@@ -58,7 +58,7 @@ extern "C" void *AIRegisterDMACallback(void *);
 extern "C" void AXRegisterAuxACallback(int, int);
 extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
-extern "C" void fn_800E4364(void *, int);
+extern "C" void AxManagerShutdownEffect(void *, int);
 extern "C" void Stop__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void **);
@@ -774,9 +774,9 @@ extern "C" void fn_800E2F84(void *self)
   if ((*((unsigned char *) (base + 0x6C30))) != 0)
   {
     AIRegisterDMACallback(*((void **) (base + 0x6C2C)));
-    fn_800E4364(self, 0);
-    fn_800E4364(self, 1);
-    fn_800E4364(self, 2);
+    AxManagerShutdownEffect(self, 0);
+    AxManagerShutdownEffect(self, 1);
+    AxManagerShutdownEffect(self, 2);
     AXRegisterAuxACallback(*((int *) (base + 0x6CF0)), *((int *) (base + 0x6CFC)));
     AXRegisterAuxBCallback(*((int *) (base + 0x6CF4)), *((int *) (base + 0x6D00)));
     AXRegisterAuxCCallback(*((int *) (base + 0x6CF8)), *((int *) (base + 0x6D04)));
@@ -972,7 +972,7 @@ extern "C" void fn_800E3228(void *arg0)
         limit = *((volatile int *) (entry + 0x6C74));
         if (limit <= value)
         {
-          fn_800E4364(arg0, i);
+          AxManagerShutdownEffect(arg0, i);
         }
         changed = 1;
       }
@@ -1168,28 +1168,55 @@ extern "C" void UnregisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3sn
 
 extern "C" void fn_80031C6C(int);
 #pragma use_lmw_stmw off
-extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10OutputMode(void *self, int mode) {
-    if (*(int *)self == mode) return;
-    *(int *)self = mode;
-    switch (mode) {
-    case 0: fn_80031C6C(0); break;
-    case 1: fn_80031C6C(1); break;
-    case 2: fn_80031C6C(2); break;
-    case 3: fn_80031C6C(0); break;
+extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10OutputMode(void *self, int mode)
+{
+  if ((*((int *) self)) == mode)
+  {
+    return;
+  }
+  *((int *) self) = mode;
+  switch (mode)
+  {
+    case 0:
+      fn_80031C6C(0);
+      break;
+
+    case 1:
+      fn_80031C6C(1);
+      break;
+
+    case 2:
+      fn_80031C6C(2);
+      break;
+
+    case 3:
+      fn_80031C6C(0);
+      break;
+
+  }
+
+  int interrupts = OSDisableInterrupts();
+  void *end = ((char *) self) + 0x18;
+  void *node = *((void **) (((char *) self) + ((((0x18 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu)));
+  while (node != end)
+  {
+    void *current = node;
+    node = *((void **) node);
+    if (current == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
     }
-    unsigned int interrupts = OSDisableInterrupts();
-    void *end = (char *)self + 0x18;
-    void *node = *(void **)((char *)self + 0x18);
-    while (node != end) {
-        void *current = node;
-        node = *(void **)node;
-        if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
-        if (*((unsigned char *)current - 0x8c) != 0) {
-            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
-            *((unsigned char *)current - 0x85) |= 0x20;
-        }
+    if ((*(((unsigned char *) current) - 0x8c)) != 0)
+    {
+      if (current == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
+      }
+      *(((unsigned char *) current) - 0x85) |= 0x20;
     }
-    OSRestoreInterrupts(interrupts);
+  }
+
+  OSRestoreInterrupts(interrupts);
 }
 
 /* Indirect int read: returns the value at the given address (used to fetch the EmissionManager mode from its instance). */
@@ -1559,16 +1586,19 @@ extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
 #pragma optimize_for_size on
-extern "C" void fn_800E4364(void *arg0, int arg1) {
+extern "C" void AxManagerShutdownEffect(void *manager, int bus) {
+    /* AxManager::ShutdownEffect: shut down every effect on one aux bus's FxList
+     * (FxBase's third virtual slot is Shutdown), clear the list, then unregister
+     * that bus's aux callback.  The bounds assert is GetEffectList's, AxManager.h:189. */
     struct Dummy {
-        virtual void first();
-        virtual void second();
-        virtual void third();
+        virtual void first();   // FxBase destructor slot
+        virtual void second();  // FxBase::StartUp
+        virtual void third();   // FxBase::Shutdown
     };
-    extern const char lbl_80322198[];
-    extern const char lbl_80322160[];
-    extern const char lbl_80322064[];
-    extern const char lbl_80322040[];
+    extern const char lbl_80322198[];        // "AxManager.h"
+    extern const char lbl_80322160[];        // "bus is out of bounds(%d)\n%d <= bus < %d not satisfied."
+    extern const char lbl_80322064[];        // "LinkList.h"
+    extern const char lbl_80322040[];        // "NW4HBM:Pointer must not be NULL "
     struct { unsigned int irq; } irqState;
     unsigned int &interrupt = irqState.irq;
     int valid;
@@ -1581,9 +1611,9 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
 
     interrupt = OSDisableInterrupts();
     valid = 0;
-    if (arg1 >= 0 && arg1 < 3) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322198, 0xBD, lbl_80322160, arg1, 0, 3);
-    base = (unsigned int)arg0 + arg1 * 0xC;
+    if (bus >= 0 && bus < 3) valid = 1;
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322198, 0xBD, lbl_80322160, bus, 0, 3);
+    base = (unsigned int)manager + bus * 0xC;
     int count = *(int *)(base + 0x6CCC);
     list = (void *)(base + 0x6CCC);
     if (count == 0) {
@@ -1598,7 +1628,7 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
         node = *(void **)node;
     }
     Clear__Q46nw4hbm2ut6detail12LinkListImplFv(list);
-    switch (arg1) {
+    switch (bus) {
     case 0: AXRegisterAuxACallback(0, 0); break;
     case 1: AXRegisterAuxBCallback(0, 0); break;
     case 2: AXRegisterAuxCCallback(0, 0); break;
