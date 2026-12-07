@@ -959,6 +959,8 @@ int fn_80277960(void *name, void *outCamera, float *outParam) {
     return 0;
 }
 
+#pragma push
+#pragma processor 750
 void fn_80277A14(void *arg0, int arg1) {
     extern float lbl_804A15C0[];
     extern unsigned char lbl_804A0C60[];
@@ -1115,6 +1117,7 @@ void fn_80277A14(void *arg0, int arg1) {
     *(struct Mtx12 *)((char *)arg0 + 0x58) = *(struct Mtx12 *)spC0;
     *(float *)((char *)arg0 + 0xBC) = f29;
 }
+#pragma pop
 
 #pragma cplusplus on
 /* Fills a CameraEntry record from a camera object's named float parameters and its name string. */ extern "C" void initCameraEntryFromConfig(void *entry, void *camera, int entryIndex) {
