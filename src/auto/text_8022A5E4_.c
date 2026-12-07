@@ -65,6 +65,7 @@ struct XmlObj2 { XmlVTab2 *vt; };
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+// UIStyle_getTextBounds (0x8022ACFC) lives below; fn_8022CA2C is UIStyle_get.
 
 __declspec(section ".sdata") extern char lbl_8055B8B0[];
 extern char lbl_80490968[];
@@ -377,7 +378,7 @@ void fn_8022ABC8(void *font, const char *text, int length) {
     #undef NO_EXTRA_SPACING
 }
 #pragma scheduling on
-extern void UIStyle_textBounds(int, char *, float *, float *, float *, float *, float, float);
+extern void UIStyle_getTextBounds(int, char *, float *, float *, float *, float *, float, float);
 #ifndef UI_STYLE_TYPES_MOVED_UP
 #define UI_STYLE_TYPES_MOVED_UP
 /* One of the 0x100 UI text styles of lbl_80490968, read from styles.val;
@@ -418,11 +419,11 @@ struct UIStyle {
 #endif
 __declspec(section ".sdata2") extern double lbl_80563590;
 void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, int *outLeft, int *outTop, int *outRight, int *outBottom) {
-    /* Convert screen coordinates to viewport rect (left, top, right, bottom) via UIStyle_textBounds. */
+    /* Convert screen coordinates to viewport rect (left, top, right, bottom) via UIStyle_getTextBounds. */
     float left, top, right, bottom;
     float fx = (float)screenX;
     float fy = (float)screenY;
-    UIStyle_textBounds(unused0, unused1, &left, &top, &right, &bottom, fx, fy);
+    UIStyle_getTextBounds(unused0, unused1, &left, &top, &right, &bottom, fx, fy);
     *outLeft = (int)left;
     *outTop = (int)top;
     *outRight = (int)right;
@@ -432,7 +433,7 @@ void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, 
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void UIStyle_textBounds(int styleIndex, char *text, float *outMinX, float *outMinY, float *outMaxX, float *outMaxY, float x0, float y0) {
+void UIStyle_getTextBounds(int styleIndex, char *text, float *outMinX, float *outMinY, float *outMaxX, float *outMaxY, float x0, float y0) {
     /* Bounding box (left, top, right, bottom) of the area UI style styleIndex's
      * text occupies at (x0, y0): the stamp or animation image drawn with the
      * text, plus the measured per-line text extents laid out by the style's
