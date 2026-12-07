@@ -752,7 +752,7 @@ typedef struct ContestEntry {
     unsigned char inUse;  /* +0x24: the entry holds a contest */
 } ContestEntry;
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Flush each myo event record's pending count into its total, then clear the
    in-use flag of every contest entry that references a myo event record. */
 void applyMyoEventCounts(void) {
