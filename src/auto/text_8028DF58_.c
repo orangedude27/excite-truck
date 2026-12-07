@@ -520,28 +520,28 @@ extern "C" void fn_8028E654(void *arg0, void *arg1) {
     };
     extern int fn_8028E594(void);
     extern char lbl_80348CE0[];
-    extern int lbl_8055C8F0, lbl_8055C8F8, lbl_8055C900, lbl_8055C908, lbl_8055C910;
     extern float lbl_80564420, lbl_80564424;
+    extern int lbl_8055C8F0, lbl_8055C8F8, lbl_8055C900, lbl_8055C908, lbl_8055C910;
     register char *base = lbl_80348CE0;
     register Obj *obj = (Obj *)arg1;
     register unsigned char *out = (unsigned char *)arg0;
     float buf[9];
-    float buf2[9];
     float inA[9];
+    float buf2[9];
     float inB[9];
     float extra[8];
     memset(arg0, 0, 0x8C);
     obj->v14((const char *)&lbl_8055C8F0);
     *(int *)out = fn_8028E594();
-    *(int *)(out + 4) = obj->v1c(base + 0x6C);
     *(float *)(out + 8) = obj->v24(base + 0x7C);
+    *(int *)(out + 4) = obj->v1c(base + 0x6C);
     *(float *)(out + 12) = obj->v24(base + 0x88);
     {
         double d1 = obj->v28(base + 0x94, lbl_80564420);
         double d2 = obj->v28(base + 0xA8, lbl_80564420);
         *(float *)(out + 0x10) = (float)d1;
-        *(float *)(out + 0x14) = (float)d2;
         *(float *)(out + 0x18) = (float)d1;
+        *(float *)(out + 0x14) = (float)d2;
     }
     {
         double d1 = obj->v28(base + 0xBC, lbl_80564420);
@@ -551,8 +551,8 @@ extern "C" void fn_8028E654(void *arg0, void *arg1) {
         *(float *)(out + 0x24) = (float)d1;
     }
     *(float *)(out + 0x28) = (float)obj->v28(base + 0xE4, lbl_80564420);
-    *(float *)(out + 0x2C) = (float)obj->v28(base + 0xF4, lbl_80564420);
     *(int *)(out + 0x44) = obj->v20(base + 0x104, 5);
+    *(float *)(out + 0x2C) = (float)obj->v28(base + 0xF4, lbl_80564420);
     *(float *)(out + 0x48) = (float)obj->v28((const char *)&lbl_8055C8F8, lbl_80564420);
     *(float *)(out + 0x30) = (float)obj->v28((const char *)&lbl_8055C900, lbl_80564420);
     *(float *)(out + 0x34) = (float)obj->v28((const char *)&lbl_8055C908, lbl_80564420);
@@ -1562,6 +1562,7 @@ extern float lbl_80564424, lbl_80564448, lbl_8056444C, lbl_80564450, lbl_8056445
 extern float lbl_8056445C;
 typedef struct { float x, y, z; unsigned int color; float u, v; } EfVtx;
 typedef struct { float m[9]; } EfMtx3;
+typedef struct { EfVec pos; unsigned int color; float u, v; } EfVtx2;
 #pragma scheduling off
 void fn_80290160(void *arg0, void *arg1, void *arg2, float farg0)
 {
@@ -1808,15 +1809,16 @@ void fn_802908CC(void *arg0, void *arg1, int arg2)
   float cs;
   int r;
   int g;
+int __repair_phase_g;
   int b;
   int a;
   int frames;
   int fr;
-  int cols;
-  int row;
+  
+  
   int col;
   {
-    float *bb = (float *) fn_802C86DC();
+    float *bb = (float *) DrawList_getCurrentMatrix();
     dsub.x = bb[3] - bb[0];
     dsub.y = bb[4] - bb[1];
     dsub.z = bb[5] - bb[2];
@@ -1841,85 +1843,88 @@ void fn_802908CC(void *arg0, void *arg1, int arg2)
   c0 = lbl_80564420;
   c255 = lbl_8056445C;
   p = (char *) arg1;
-  for (n = 0; 0 < arg2; n++, p += 0x28)
-  {
-    float *bb;
-    unsigned int col32;
-    float f0 = *((float *) (((char *) arg0) + 0x3c));
-    frames = *((int *) (((char *) arg0) + 0x84));
-    t = one - (*((float *) (p + 0x18)));
-    k = t * (*((float *) (((char *) arg0) + 0xa0)));
-    h = ((double) half) * (((*((float *) (((char *) arg0) + 0x54))) + ((*((float *) (((char *) arg0) + 0x50))) * t)) + ((half * (*((float *) (((char *) arg0) + 0x4c)))) * (t * t)));
-    fr = ((*((unsigned char *) (p + 0x1d))) + ((int) ((unsigned char) (k * (((float) frames) * (*((float *) (((char *) arg0) + 0x80)))))))) % frames;
-    fn_80290160(arg0, &pos, p, t);
-    bb = (float *) fn_802C86DC();
-    cam = *((EfCam *) bb);
-    dir.x = cam.p.x - pos.x;
-    dir.y = cam.p.y - pos.y;
-    dir.z = cam.p.z - pos.z;
-    {
-      float f1 = *((float *) (((char *) arg0) + 0x40));
-      tm = f1 + ((PSVECDotProduct((float *) (&dir), (float *) (&dir)) / (c1 + (f0 * f0))) * (c1 - f1));
-    }
-    if ((c1 + 1) <= tm)
-    {
-      tm = c1;
-    }
-    if (!(tm > c0))
-    {
-      tm = c0;
-    }
-    r = (int) (c255 * ((*((float *) (((char *) arg0) + 0x74))) + ((*((float *) (((char *) arg0) + 0x70))) * k)));
-    r = (r > 0) ? (r) : (0);
-    r = (r < 255) ? r : 255;
-    g = (int) (c255 * ((*((float *) (((char *) arg0) + 0x6c))) + ((*((float *) (((char *) arg0) + 0x68))) * k)));
-    g = (g > 0) ? (g) : (0);
-    if (g > 255)
-    {
-      g = 255;
-    }
-    b = (int) (c255 * ((*((float *) (((char *) arg0) + 0x64))) + ((*((float *) (((char *) arg0) + 0x60))) * k)));
-    b = (b > 0) ? (b) : (0);
-    if (b > 255)
-    {
-      b = 255;
-    }
-    alpha = c255 * ((*((float *) (((char *) arg0) + 0x5c))) + ((*((float *) (((char *) arg0) + 0x58))) * k));
-    a = (int) ((*((float *) (p + 0x24))) * (tm * alpha));
-    a = (a > 0) ? (a) : (0);
-    if (a > 255)
-    {
-      a = 255;
-    }
-    col32 = (((a & 0xff) << 24) | ((b & 0xff) << 16)) | (((g & 0xff) << 8) | (r & 0xff));
-    cols = *((int *) (((char *) arg0) + 0xa8));
-    row = fr / cols;
-    col = fr % cols;
-    cs = *((float *) (((char *) arg0) + 0xac));
-    u0 = ((float) col) * cs;
-    u1 = ((float) (col + 1)) * cs;
-    v0 = ((float) row) * cs;
-    v1 = ((float) (row + 1)) * cs;
-    nh = -h;
-    q[0].x = pos.x + (dsub.x * h); q[0].y = pos.y + (dsub.y * h); q[0].z = pos.z + (dsub.z * h);
-    q[1].x = pos.x + (dadd.x * h); q[1].y = pos.y + (dadd.y * h); q[1].z = pos.z + (dadd.z * h);
-    q[2].x = pos.x + (dsub.x * nh); q[2].y = pos.y + (dsub.y * nh); q[2].z = pos.z + (dsub.z * nh);
-    q[3].x = pos.x + (dadd.x * nh); q[3].y = pos.y + (dadd.y * nh); q[3].z = pos.z + (dadd.z * nh);
-    q[0].color = (q[1].color = (q[2].color = (q[3].color = col32)));
-    q[0].u = u0; q[0].v = v0;
-    q[1].u = u1; q[1].v = v0;
-    q[2].u = u1; q[2].v = v1;
-    q[3].u = u0; q[3].v = v1;
-    if (buf.count >= 8)
-    {
-      DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
-      buf.count = 0;
-    }
-    *(BufVtx *) &buf.v[(buf.count * 4) + 0] = *(BufVtx *) &q[0];
-    *(BufVtx *) &buf.v[(buf.count * 4) + 1] = *(BufVtx *) &q[1];
-    *(BufVtx *) &buf.v[(buf.count * 4) + 2] = *(BufVtx *) &q[2];
-    *(BufVtx *) &buf.v[(buf.count * 4) + 3] = *(BufVtx *) &q[3];
-    buf.count++;
+  n = 0;
+  while (0 < arg2) {
+      float *bb;
+      unsigned int col32;
+      float f0 = *((float *) (((char *) arg0) + 0x3c));
+      frames = *((int *) (((char *) arg0) + 0x84));
+      t = one - (*((float *) (p + 0x18)));
+      k = t * (*((float *) (((char *) arg0) + 0xa0)));
+      h = ((double) half) * (((*((float *) (((char *) arg0) + 0x54))) + ((*((float *) (((char *) arg0) + 0x50))) * t)) + ((half * (*((float *) (((char *) arg0) + 0x4c)))) * (t * t)));
+      col32 = ((*((unsigned char *) (p + 0x1d))) + ((int) ((unsigned char) (k * (((float) frames) * (*((float *) (((char *) arg0) + 0x80)))))))); fr = col32 % frames;
+      fn_80290160(arg0, &pos, p, t);
+      bb = (float *) DrawList_getCurrentMatrix();
+      cam = *((EfCam *) bb);
+      dir.x = cam.p.x - pos.x;
+      dir.y = cam.p.y - pos.y;
+      dir.z = cam.p.z - pos.z;
+      {
+        float f1 = *((float *) (((char *) arg0) + 0x40));
+        tm = f1 + ((PSVECDotProduct((float *) (&dir), (float *) (&dir)) / (c1 + (f0 * f0))) * (c1 - f1));
+      }
+      if ((c1 + 1) <= tm)
+      {
+        tm = c1;
+      }
+      if (!(tm > c0))
+      {
+        tm = c0;
+        c0 = tm;
+      }
+      r = (int) (c255 * ((*((float *) (((char *) arg0) + 0x74))) + ((*((float *) (((char *) arg0) + 0x70))) * k)));
+      r = (r > 0) ? (r) : (0);
+      r = (r < 255) ? r : 255;
+      g = (int) (c255 * ((*((float *) (((char *) arg0) + 0x6c))) + ((*((float *) (((char *) arg0) + 0x68))) * k)));
+      g = (g > 0) ? (g) : (0);
+      if (g > 255)
+      {
+        g = 255;
+      }
+      b = (int) (c255 * ((*((float *) (((char *) arg0) + 0x64))) + ((*((float *) (((char *) arg0) + 0x60))) * k)));
+      b = (b > 0) ? (b) : (0);
+      if (b > 255)
+      {
+        b = 255;
+      }
+      alpha = c255 * ((*((float *) (((char *) arg0) + 0x5c))) + ((*((float *) (((char *) arg0) + 0x58))) * k));
+      a = (int) ((*((float *) (p + 0x24))) * (tm * alpha));
+      a = (a > 0) ? (a) : (0);
+      if (a > 255)
+      {
+        a = 255;
+      }
+      i = r & 0xff;
+    col32 = ((((a & 0xff) << 24) | ((b & 0xff) << 16)) | ((g & 0xff) << 8)) | (i);
+      __repair_phase_g = *((int *) (((char *) arg0) + 0xa8));
+      i = fr / __repair_phase_g;
+      col = fr % __repair_phase_g;
+      cs = *((float *) (((char *) arg0) + 0xac));
+      u0 = ((float) col) * cs;
+      u1 = ((float) (col + 1)) * cs;
+      v0 = ((float) i) * cs;
+      v1 = ((float) (i + 1)) * cs;
+      nh = -h;
+      q[0].z = pos.z + (dsub.z * h); q[0].x = pos.x + (dsub.x * h); q[0].y = pos.y + (dsub.y * h);
+      q[1].x = pos.x + (dadd.x * h); q[1].y = pos.y + (dadd.y * h); q[1].z = pos.z + (dadd.z * h);
+      q[2].x = pos.x + (dsub.x * nh); q[2].y = pos.y + (dsub.y * nh); q[2].z = pos.z + (dsub.z * nh);
+      q[3].x = pos.x + (dadd.x * nh); q[3].y = pos.y + (dadd.y * nh); q[3].z = pos.z + (dadd.z * nh);
+      q[0].color = (q[1].color = (q[2].color = (q[3].color = col32)));
+      q[0].v = v0; q[0].u = u0;
+      q[1].v = v0; q[1].u = u1;
+      q[2].u = u1; q[2].v = v1;
+      q[3].v = v1; q[3].u = u0;
+      if (buf.count >= 8)
+      {
+        DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
+        buf.count = 0;
+      }
+      *(BufVtx *) &buf.v[(buf.count * 4) + 0] = *(BufVtx *) &q[0];
+      *(BufVtx *) &buf.v[(buf.count * 4) + 1] = *(BufVtx *) &q[1];
+      *(BufVtx *) &buf.v[(buf.count * 4) + 2] = *(BufVtx *) &q[2];
+      *(BufVtx *) &buf.v[(buf.count * 4) + 3] = *(BufVtx *) &q[3];
+      buf.count++;
+        n++, p += 0x28;
   }
 
   if (buf.count > 0)
@@ -1932,124 +1937,178 @@ void fn_802908CC(void *arg0, void *arg1, int arg2)
 extern float lbl_80564460, lbl_80564464, lbl_80564468, lbl_8056446C, lbl_80564470;
 extern double lbl_80564478;
 #pragma scheduling on
-void fn_80290FC4(void *arg0, void *arg1, int arg2) {
-    typedef struct { EfMtx3 m; EfVec p; } EfCam;
-    typedef struct { unsigned int x, y, z, color; float u, v; } BufVtx;
-    struct { BufVtx v[32]; short idx[48]; int count; } buf;
-    int n;
-    int i;
-    int j;
-    EfVec pos;
-    EfVec axA;
-    EfVec axB;
-    EfCam cam2;
-    EfVec dir;
-    EfVtx q[4];
-    char *p;
-    float *cam;
-    float one, k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11;
-    float t, tm, k, h, nh, ang, inv, m, ts, e10, e9;
-    int r, g, b, a;
-    float *bb;
+void fn_80290FC4(void *arg0, void *arg1, int arg2)
+{
+  EfVec __repair_entry_pos;
+  typedef struct 
+  {
+    EfMtx3 m;
+    EfVec p;
+  } EfCam;
+  typedef struct 
+  {
+    unsigned int x;
+    unsigned int y;
+    unsigned int z;
+    unsigned int color;
+    float u;
+    float v;
+  } BufVtx;
+  struct 
+  {
+    BufVtx v[32];
+    short idx[48];
+    int count;
+  } buf;
+  
+  int i;
+  int j;
+  EfVec pos;
+  EfVec axA;
+  EfVec axB;
+  EfCam cam2;
+  EfVec dir;
+  EfVtx q[4];
+  char *p;
+  float *cam;
+  float k0;
+  float k1;
+  float k2;
+  float k3;
+  float one;
+  float k4;
+  float k5;
+  float k6;
+  float k7;
+  float k8;
+  float k9;
+  float k10;
+  float k11;
+  float t;
+  float tm;
+  float k;
+  float h;
+  float nh;
+  float ang;
+  float inv;
+  float m;
+  float e10;
+  float e9;
+  int r;
+  int g;
+  int b;
+  int a;
+  float *bb;
+  cam = (float *) DrawList_getCurrentMatrix();
+  k0 = lbl_8056444C * (*((float *) (((char *) arg0) + 0x48)));
+  one = lbl_8055F738;
+  for (i = 0; i < 8; i++)
+  {
+    buf.idx[(i * 6) + 0] = i * 4;
+    buf.idx[(i * 6) + 1] = (i * 4) + 1;
+    buf.idx[(i * 6) + 2] = (i * 4) + 2;
+    buf.idx[(i * 6) + 3] = i * 4;
+    buf.idx[(i * 6) + 4] = (i * 4) + 2;
+    buf.idx[(i * 6) + 5] = (i * 4) + 3;
+  }
 
-    cam = (float *)fn_802C86DC();
-    k0 = lbl_8056444C * *(float *)((char *)arg0 + 0x48);
-    one = lbl_8055F738;
-    for (i = 0; i < 8; i++) {
-        buf.idx[i * 6 + 0] = i * 4;
-        buf.idx[i * 6 + 1] = i * 4 + 1;
-        buf.idx[i * 6 + 2] = i * 4 + 2;
-        buf.idx[i * 6 + 3] = i * 4;
-        buf.idx[i * 6 + 4] = i * 4 + 2;
-        buf.idx[i * 6 + 5] = i * 4 + 3;
+  k2 = lbl_80564424;
+  k1 = lbl_8056444C;
+  k7 = lbl_80564468;
+  k6 = lbl_80564464;
+  k5 = lbl_80564460;
+  k4 = lbl_8056445C;
+  k3 = lbl_80564420;
+  k10 = lbl_80564434;
+  k8 = lbl_8056446C;
+  k9 = lbl_80564470;
+  k11 = lbl_8056445C;
+  buf.count = 0;
+  p = (char *) arg1;
+  for (i = 0; 0 < arg2; i++, p += 0x28)
+  {
+    __repair_entry_pos = pos;
+    t = one - (*((float *) (p + 0x18)));
+    k = t * (*((float *) (((char *) arg0) + 0xa0)));
+    h = k1 * (((*((float *) (((char *) arg0) + 0x54))) + ((*((float *) (((char *) arg0) + 0x50))) * t)) + ((k1 * (*((float *) (((char *) arg0) + 0x4c)))) * (t * t)));
+    h = (h > k5) ? (h) : (k5);
+    inv = k2 / (k6 * h);
+    ang = k7 + ((float) fn_8002EFB4(((k7 * ((float) (*((unsigned char *) (p + 0x1e))))) * k8) + (((*((float *) (p + 0x20))) * t) * ((*((float *) (((char *) arg0) + 0x7c))) + ((*((float *) (((char *) arg0) + 0x78))) * k))), lbl_80564428));
+    fn_80290160(arg0, (float *) (&pos), p, t);
+    fn_8028F608((float *) (&axA), (float *) (&axB), (float (*)[3]) cam, ang);
+    bb = (float *) DrawList_getCurrentMatrix();
+    cam2 = *((EfCam *) bb);
+    dir.x = cam2.p.x - pos.x;
+    dir.y = cam2.p.y - pos.y;
+    dir.z = cam2.p.z - pos.z;
+    {
+      float c0 = *((float *) (((char *) arg0) + 0x3c));
+      float c1 = *((float *) (((char *) arg0) + 0x40));
+      tm = c1 + ((PSVECDotProduct((float *) (&dir), (float *) (&dir)) / (k2 + (c0 * c0))) * (k2 - c1));
     }
-    k2 = lbl_80564424;
-    k4 = lbl_8056445C;
-    k1 = lbl_8056444C;
-    k5 = lbl_80564460;
-    k6 = lbl_80564464;
-    k7 = lbl_80564468;
-    k8 = lbl_8056446C;
-    k3 = lbl_80564420;
-    k10 = lbl_80564434;
-    k9 = lbl_80564470;
-    k11 = lbl_8056445C;
+    if (k2 < tm)
+    {
+      tm = k2;
+    }
+    tm = (tm > k3) ? (tm) : (k3);
+    nh = -h;
+    e10 = k10 * h;
+    e9 = k9 * h;
+    q[0].x = (pos.x + (axA.x * nh)) + (axB.x * h);
+    q[0].y = (pos.y + (axA.y * nh)) + (axB.y * h);
+    q[0].z = (pos.z + (axA.z * nh)) + (axB.z * h);
+    q[1].x = q[0].x + (axA.x * e10);
+    q[1].y = q[0].y + (axA.y * e10);
+    q[1].z = q[0].z + (axA.z * e10);
+    q[2].x = (0, q[1].x + (axB.x * e9));
+    q[2].y = q[1].y + (axB.y * e9);
+    q[2].z = q[1].z + (axB.z * e9);
+    q[3].x = q[0].x + (axB.x * e9);
+    q[3].y = q[0].y + (axB.y * e9);
+    q[3].z = q[0].z + (axB.z * e9);
+    q[0].u = k3;
+    q[0].v = k3;
+    q[1].u = k2;
+    q[1].v = k3;
+    q[2].u = k2;
+    q[2].v = k2;
+    q[3].u = k3;
+    q[3].v = k2;
+    for (j = 0; j < 4; j++)
+    {
+      m = k4 * (one - (k0 * (one - (inv * (q[j].y - __repair_entry_pos.y)))));
+      a = (int) ((*((float *) (p + 0x24))) * (tm * (k11 * ((*((float *) (((char *) arg0) + 0x5c))) + ((*((float *) (((char *) arg0) + 0x58))) * k)))));
+      a = (a > 0) ? (a) : (0);
+      a = (a < 255) ? (a) : (255);
+      b = (int) (m * ((*((float *) (((char *) arg0) + 0x64))) + ((*((float *) (((char *) arg0) + 0x60))) * k)));
+      b = (b > 0) ? (b) : (0);
+      b = (b < 255) ? (b) : (255);
+      g = (int) (m * ((*((float *) (((char *) arg0) + 0x6c))) + ((*((float *) (((char *) arg0) + 0x68))) * k)));
+      g = (g > 0) ? (g) : (0);
+      g = (g < 255) ? (g) : (255);
+      r = (int) (m * ((*((float *) (((char *) arg0) + 0x74))) + ((*((float *) (((char *) arg0) + 0x70))) * k)));
+      r = (r > 0) ? (r) : (0);
+      r = (r < 255) ? (r) : (255);
+      q[j].color = ((a & 0xff) << 24) | ((r & 0xff) | (((b & 0xff) << 16) | ((g & 0xff) << 8)));
+    }
+
+    if (buf.count >= 8)
+    {
+      DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
+      buf.count = 0;
+    }
+    *((BufVtx *) (&buf.v[(buf.count * 4) + 0])) = *((BufVtx *) (&q[0]));
+    *((BufVtx *) (&buf.v[(buf.count * 4) + 1])) = *((BufVtx *) (&q[1]));
+    *((BufVtx *) (&buf.v[(buf.count * 4) + 2])) = *((BufVtx *) (&q[2]));
+    *((BufVtx *) (&buf.v[(buf.count * 4) + 3])) = *((BufVtx *) (&q[3]));
+    buf.count++;
+  }
+
+  if (buf.count > 0)
+  {
+    DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
     buf.count = 0;
-    p = (char *)arg1;
-    for (n = 0; n < arg2; n++, p += 0x28) {
-        t = one - *(float *)(p + 0x18);
-        k = t * *(float *)((char *)arg0 + 0xa0);
-        h = k1 * (*(float *)((char *)arg0 + 0x54) + *(float *)((char *)arg0 + 0x50) * t
-              + k1 * *(float *)((char *)arg0 + 0x4c) * (t * t));
-        h = (h > k5) ? h : k5;
-        inv = k2 / (k6 * h);
-        ts = *(float *)(p + 0x20) * t;
-        ang = k7 + (float)fn_8002EFB4(
-            k7 * (float)*(unsigned char *)(p + 0x1e) * k8
-              + ts * (*(float *)((char *)arg0 + 0x7c) + *(float *)((char *)arg0 + 0x78) * k),
-            lbl_80564428);
-        fn_80290160(arg0, (float *)&pos, p, t);
-        fn_8028F608((float *)&axA, (float *)&axB, (float (*)[3])cam, ang);
-        cam2 = *(EfCam *)fn_802C86DC();
-        dir.x = cam2.p.x - pos.x;
-        dir.y = cam2.p.y - pos.y;
-        dir.z = cam2.p.z - pos.z;
-        {
-            float c0 = *(float *)((char *)arg0 + 0x3c);
-            float c1 = *(float *)((char *)arg0 + 0x40);
-            tm = c1 + (PSVECDotProduct((float *)&dir, (float *)&dir) / (k2 + c0 * c0)) * (k2 - c1);
-        }
-        if (k2 < tm) tm = k2;
-        tm = (tm > k3) ? tm : k3;
-        nh = -h;
-        e10 = k10 * h;
-        e9 = k9 * h;
-        q[0].x = pos.x + axA.x * nh + axB.x * h;
-        q[0].y = pos.y + axA.y * nh + axB.y * h;
-        q[0].z = pos.z + axA.z * nh + axB.z * h;
-        q[1].x = q[0].x + axA.x * e10;
-        q[1].y = q[0].y + axA.y * e10;
-        q[1].z = q[0].z + axA.z * e10;
-        q[2].x = q[1].x + axB.x * e9;
-        q[2].y = q[1].y + axB.y * e9;
-        q[2].z = q[1].z + axB.z * e9;
-        q[3].x = q[0].x + axB.x * e9;
-        q[3].y = q[0].y + axB.y * e9;
-        q[3].z = q[0].z + axB.z * e9;
-        q[0].u = k3; q[0].v = k3;
-        q[1].u = k2; q[1].v = k3;
-        q[2].u = k2; q[2].v = k2;
-        q[3].u = k3; q[3].v = k2;
-        for (j = 0; j < 4; j++) {
-            m = k4 * (one - k0 * (one - inv * (q[j].y - pos.y)));
-            a = (int)(*(float *)(p + 0x24) * (tm * (k11 * (*(float *)((char *)arg0 + 0x5c) + *(float *)((char *)arg0 + 0x58) * k))));
-            a = a > 0 ? a : 0;
-            a = a < 255 ? a : 255;
-            b = (int)(m * (*(float *)((char *)arg0 + 0x64) + *(float *)((char *)arg0 + 0x60) * k));
-            b = b > 0 ? b : 0;
-            b = b < 255 ? b : 255;
-            g = (int)(m * (*(float *)((char *)arg0 + 0x6c) + *(float *)((char *)arg0 + 0x68) * k));
-            g = g > 0 ? g : 0;
-            g = g < 255 ? g : 255;
-            r = (int)(m * (*(float *)((char *)arg0 + 0x74) + *(float *)((char *)arg0 + 0x70) * k));
-            r = r > 0 ? r : 0;
-            r = r < 255 ? r : 255;
-            q[j].color = ((a & 0xff) << 24) | ((b & 0xff) << 16) | ((g & 0xff) << 8) | (r & 0xff);
-        }
-        if (buf.count >= 8) {
-            DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
-            buf.count = 0;
-        }
-        *(BufVtx *)&buf.v[buf.count * 4 + 0] = *(BufVtx *)&q[0];
-        *(BufVtx *)&buf.v[buf.count * 4 + 1] = *(BufVtx *)&q[1];
-        *(BufVtx *)&buf.v[buf.count * 4 + 2] = *(BufVtx *)&q[2];
-        *(BufVtx *)&buf.v[buf.count * 4 + 3] = *(BufVtx *)&q[3];
-        buf.count++;
-    }
-    if (buf.count > 0) {
-        DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
-        buf.count = 0;
-    }
+  }
 }
 extern int fn_80128668(void *);
 int fn_8029169C(int object, int deleteFlag) {
