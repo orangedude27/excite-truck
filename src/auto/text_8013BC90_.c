@@ -375,10 +375,9 @@ extern "C" void *fn_8013BFE8(char *arg0)
       tmp.h = key.h;
       idx = *((int *) (t + 0x240));
       {
-        int off = idx * 0x48;
         *((int *) (t + 0x240)) = idx + 1;
-        *((void **) (t + off)) = res;
-        e = t + off;
+        e = t + idx * 0x48;
+        *((void **) e) = res;
       }
       {
         struct Str64 { char c[64]; };
