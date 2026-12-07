@@ -7562,7 +7562,7 @@ u16 _WUDGetNotAckedSize(s8 handle) {
     return 0;
 }
 u8 _WUDGetLinkNumber(void) { return 0; }
-/* WPAD ack handler for input report 0x22 (RPTID_ACK): clear the next RX buffer, store the
+/* WPAD ack handler for input report 0x22: clear the next RX buffer, store the
  * report status word, the acknowledged report id and the error code, then complete the
  * pending read callback with the resulting status and flip the RX buffer selector. */
 void WPADiHandleAckReport(u8 chan, u8* pReport)
