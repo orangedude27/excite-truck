@@ -113,11 +113,11 @@ extern "C" s32 fn_8022D1B4(const char *);
 extern "C" const char lbl_8033D940[];
 
 extern "C" s32 stricmp(const char *, const char *);
-// Font helpers (src/auto/text_801E4A2C_.c): fn_801E4A6C adds up the s16 glyph
+// Font helpers (src/auto/text_801E4A2C_.c): fontStringWidth adds up the s16 glyph
 // widths the font keeps at +0x204 for every byte of the string, so it measures
-// the string in pixels; fn_801E4BA8 is the font's full line height.
-extern "C" s32 fn_801E4A6C(s32 font, s32 str);
-extern "C" s32 fn_801E4BA8(s32 font);
+// the string in pixels; fontLineHeight is the font's full line height.
+extern "C" s32 fontStringWidth(s32 font, s32 str);
+extern "C" s32 fontLineHeight(s32 font);
 extern "C" void fn_802328D4(void *);
 extern "C" f32 getFrameDeltaTime(void);
 extern "C" void fn_80228AEC(s32, f32);
@@ -4510,7 +4510,11 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
 /* Horizontal slider widget (vtable lbl_8033E878, constructed by constructHSlider). */
 typedef struct SliderWidget {
     void *vtable;       /* 0x000 HSlider vtable (lbl_8033E878) */
-    char pad004[0x240];
+    s32 left;           /* 0x004 widget rectangle left */
+    s32 top;            /* 0x008 widget rectangle top */
+    char pad00C[4];
+    s32 bottom;         /* 0x010 widget rectangle bottom */
+    char pad014[0x230];
     u8 dragging;      /* 0x244 non-zero while the user is dragging the thumb */
     char pad245[3];
     f32 minValue;     /* 0x248 minimum slider value */
@@ -10051,11 +10055,11 @@ extern "C" void fn_80229BE8(void *this_) {
     char *text = TB(0x244, char *);
     if (strcmp(text, (char *)this_ + 0x248) != 0) {
         strcpy((char *)this_ + 0x248, text);
-        s32 textWidth = fn_801E4A6C(TB(0x348, s32), TB(0x244, s32));
+        s32 textWidth = fontStringWidth(TB(0x348, s32), TB(0x244, s32));
         s32 ownWidth = ((TextPaneVTable *)this_)->getMinWidth();
         if (ownWidth > textWidth)
             textWidth = ownWidth;
-        setWidgetEdges(this_, textWidth, fn_801E4BA8(TB(0x348, s32)));
+        setWidgetEdges(this_, textWidth, fontLineHeight(TB(0x348, s32)));
         if (TB(0x1A, u8) != 0)
             TB(0x234, u8) = 1;
     }
@@ -10450,7 +10454,7 @@ extern "C" void fn_8022A19C(void *arg0, void *arg1) {
 extern "C" void *DrawList_getCurrentMatrix(void);
 extern "C" void MRModel_GetBoundingBoxArray(s32, f32 *);
 extern "C" void DrawList_getViewParams(f32 *, f32 *, f32 *, f32 *);
-extern "C" f64 fn_8002F234(f32);
+extern "C" f64 mslSqrt(f32);
 extern "C" f64 atan(f32);
 extern "C" f32 lbl_80563584;
 
@@ -10496,7 +10500,7 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     deltaZ = scratch[15] - scratch[14];
     temp_f31 = deltaY * deltaY + deltaX * deltaX;
     temp_f31 += deltaZ * deltaZ;
-    temp_f31 = (f32)fn_8002F234(temp_f31); temp_f31 = floatHalf * temp_f31;
+    temp_f31 = (f32)mslSqrt(temp_f31); temp_f31 = floatHalf * temp_f31;
     DrawList_getViewParams(&scratch[1], &scratch[3], &scratch[2], &scratch[0]);
     var_f30 = temp_f31 / scratch[0];
     var_f2 = temp_f31 / (f32)sin((f64)(f32)atan((scratch[1] * (f32)height) / (f32)width));
