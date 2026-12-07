@@ -1569,10 +1569,13 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
     extern const char lbl_80322160[];
     extern const char lbl_80322064[];
     extern const char lbl_80322040[];
+    struct { unsigned int irq; } irqState;
+    unsigned int &interrupt = irqState.irq;
     int valid;
-    unsigned int interrupt;
-    void *sentinel;
-    void *node;
+    struct { void *node; } cursor;
+    void *&node = cursor.node;
+    struct { void *sentinel; } sentinelHolder;
+    void *&sentinel = sentinelHolder.sentinel;
     void *list;
     unsigned int base;
 
