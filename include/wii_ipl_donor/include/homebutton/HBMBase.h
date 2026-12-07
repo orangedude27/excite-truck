@@ -68,23 +68,24 @@ typedef BOOL (*HBMSoundCallback)(int, int);
 
 typedef struct HBMDataInfo {
     void*               layoutBuf;      // 0x00
-    void*               lytLangBuf;     // 0x04
-    void*               fontBuf;        // 0x08
-    void*               spkSeBuf;       // 0x0C
-    void*               msgBuf;         // 0x10
-    void*               configBuf;      // 0x14
-    void*               mem;            // 0x18
+    void*               spkSeBuf;       // 0x04
+    void*               msgBuf;         // 0x08
+    void*               configBuf;      // 0x0C
+    void*               mem;            // 0x10
 
-    HBMSoundCallback    sound_callback; // 0x1C
+    HBMSoundCallback    sound_callback; // 0x14
 
-    int                 backFlag;       // 0x20
-    int                 region;         // 0x24
-    int                 cursor;         // 0x28
-    int                 messageFlag;    // 0x2C
-    u32                 memSize;        // 0x30
-    f32                 frameDelta;     // 0x34
-    Vec2                adjust;         // 0x38
-    MEMAllocator*       pAllocator;     // 0x40
+    int                 backFlag;       // 0x18
+    int                 region;         // 0x1C
+    int                 cursor;         // 0x20
+    int                 messageFlag;    // 0x24
+    u32                 memSize;        // 0x28
+    f32                 frameDelta;     // 0x2C
+    Vec2                adjust;         // 0x30
+    MEMAllocator*       pAllocator;     // 0x38
+
+    void*               lytLangBuf;
+    void*               fontBuf;
 } HBMDataInfo;
 
 typedef struct HBMKPadData {
