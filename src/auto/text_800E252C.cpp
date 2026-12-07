@@ -1558,6 +1558,7 @@ extern "C" void AXRegisterAuxACallback(int, int);
 extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
+#pragma optimize_for_size on
 extern "C" void fn_800E4364(void *arg0, int arg1) {
     struct Dummy {
         virtual void first();
