@@ -20,7 +20,7 @@ extern int lbl_8055FD4C;
 extern unsigned char lbl_8055FD50;
 #pragma dont_inline fn_802D2ED8
 #pragma dont_inline GXReinit
-#pragma dont_inline fn_802D1B58
+#pragma dont_inline gxLoadTexMtx1
 extern int gXfbBlock[];
 #pragma small_data off
 extern __declspec(section ".data") unsigned int lbl_804C9940;
@@ -38,7 +38,7 @@ extern void *memset(void *, int, unsigned long);
 extern int lbl_804C5650[];
 extern int lbl_804CA2D8[];
 extern int transformPoint(void *, void *, void *);
-extern int fn_80015B20(void *, void *, void *);
+extern int mat33Mul(void *, void *, void *);
 extern int transformToGXPosMtx(void *, void *);
   extern char gXformDirty;
   extern float lbl_80564F8C, lbl_80564F94, lbl_80564FCC, lbl_80564FDC;
@@ -100,7 +100,7 @@ extern unsigned long lbl_8055FDA0;
 extern unsigned char lbl_8055FD60;
 extern float lbl_80564F94;
 extern unsigned char lbl_804C5690[];
-extern unsigned char lbl_802FAC70[];
+extern unsigned char gBiasTexMtx[];
 extern unsigned char gAlphaCompareRef;
 extern void GXSetAlphaCompare(int, unsigned char, int, int, int);
 extern void GXSetZMode(int, int, int);
@@ -1872,7 +1872,7 @@ void fn_802D0C98(void) {
 
 extern float lbl_80564F94;
 extern unsigned char lbl_804C5690[];
-extern unsigned char lbl_802FAC70[];
+extern unsigned char gBiasTexMtx[];
 extern void GXSetAlphaCompare(int, unsigned char, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern unsigned char gAlphaCompareRef;
@@ -2366,10 +2366,10 @@ light_test:
 #pragma scheduling invalid_target
 /* Load a 2x4 texture matrix into GX_TEXMTX1: start from the constant half-and-half
  * bias matrix and replace the U row with the negated Y column of the view matrix. */
-void fn_802D1B58(void) {
+void gxLoadTexMtx1(void) {
     int texMtx[8];
     float *viewMtx = (float *)lbl_804C5690;
-    int *biasMtx = (int *)lbl_802FAC70;
+    int *biasMtx = (int *)gBiasTexMtx;
     texMtx[0] = biasMtx[0];
     texMtx[1] = biasMtx[1];
     texMtx[2] = biasMtx[2];
@@ -2466,7 +2466,7 @@ void gxApplyViewXform(void)
     inv.t.z *= lbl_80564F90;
           b = (GXXform *)sViewFrom_802D18E8;
       transformPoint(&comb.t, &b->t, &inv);
-    fn_80015B20(&comb, b, &inv);
+    mat33Mul(&comb, b, &inv);
     transformToGXPosMtx(sBssHead_802D18E8, &comb);
     GXLoadPosMtxImm(sBssHead_802D18E8, 0);
     if (sSurfaceMtxActive != 0)
@@ -2512,7 +2512,7 @@ void gxApplyViewXform(void)
         relInv.t.z *= lbl_80564F90;
                   b = (GXXform *)sViewFrom_802D18E8;
           transformPoint(&view.t, &b->t, &relInv);
-        fn_80015B20(&view, b, &relInv);
+        mat33Mul(&view, b, &relInv);
         transformToGXPosMtx(viewMtx, &view);
         PSMTXTranspose(viewMtx, texMtx);
         PSMTXScale(scale, lbl_80564F94, lbl_80564FD8, lbl_80564F88);
@@ -2547,7 +2547,7 @@ void gxApplyViewXform(void)
     GXLoadNrmMtxImm(nrm, 0);
     if (*(int *)(sBssGap_B0_802CF850 + 4) == 2)
     {
-      fn_802D1B58();
+      gxLoadTexMtx1();
     }
   }
 }
@@ -2990,7 +2990,7 @@ void fn_802D2ED8(int light, int index) {
     }
     viewMtx = GX_LIGHT_XF_MTX;
     transformPoint((unsigned char *)lightMtx + 0x24, (unsigned char *)light + 0x24, viewMtx);
-    fn_80015B20(lightMtx, (void *)light, viewMtx);
+    mat33Mul(lightMtx, (void *)light, viewMtx);
     transformToGXPosMtx(GX_POSMTX_SCRATCH, lightMtx);
     GXLoadPosMtxImm(GX_POSMTX_SCRATCH, (index * 4) - index);
 }
@@ -3245,16 +3245,16 @@ extern void GXSetTevOp(int, int);
 }
 
 extern float lbl_80564FE0, lbl_80564FE4;
+#pragma push
+#pragma scheduling 603
 void fn_802D3420(void) {
     register float zero = 0.0f;
     register float one = 1.0f;
     float ident[3][4], mtx[3][4], proj[4][4];
     float width, height;
-    void *p2 = ident;
-    void *p1 = mtx;
     volatile float *fifo = (volatile float *)0xCC008000;
-    ident[0][1] = zero;
     ident[0][0] = one;
+    ident[0][1] = zero;
     ident[0][2] = zero;
     ident[0][3] = zero;
     ident[1][0] = one;
@@ -3265,7 +3265,7 @@ void fn_802D3420(void) {
     ident[2][1] = zero;
     ident[2][2] = zero;
     ident[2][3] = zero;
-    transformToGXPosMtx(p1, p2);
+    transformToGXPosMtx(mtx, ident + 0);
     GXLoadPosMtxImm(mtx, 0);
     C_MTXOrtho(proj, lbl_80564F88, lbl_80564FBC, lbl_80564F88, lbl_80564FE0, lbl_80564F8C, lbl_80564FCC);
     GXSetProjection(proj, 1);
@@ -3286,7 +3286,6 @@ void fn_802D3420(void) {
     gGxParams[0] = 1;
     gXformDirty = 1;
 }
-#pragma scheduling invalid_target
 void fn_802D362C(s32 arg0) {
     volatile unsigned char color[4];
     unsigned int packed;
@@ -3548,7 +3547,7 @@ extern void OSReport(const char *, ...);
 extern void GXInitVtxDescList(int);
 extern void GXDisableBreakPt(void);
 extern void GXLoadTexObj(void *, int);
-extern volatile int lbl_8055FDD0;
+extern int lbl_8055FDD0;
 extern char lbl_8034C204[];
 /* Set the render-request +0xC flag so texcoord0 is transformed by GX_TEXMTX0. */ /* Enable texture-matrix 0 for texcoord 0 in the shared render request block
    (request +0xC selects GX_TEXMTX0 instead of GX_IDENTITY in buildDefaultTevPipeline). */
@@ -3571,17 +3570,18 @@ extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 }
 
 #pragma push
-#pragma processor 604
+#pragma opt_lifetimes off
 void fn_802D3DAC(void) {
     int id;
 
-    if ((lbl_8055FDD0 & 0x3F) == 0) {
-        OSReport(lbl_8034C204);
+    id = lbl_8055FDD0;
+    if ((id & 0x3F) == 0) {
+        OSReport(lbl_8034C204, id);
     }
-    id = lbl_8055FDD0++;
-    GXInitVtxDescList(id);
+    GXInitVtxDescList(lbl_8055FDD0++);
     GXDisableBreakPt();
 }
+#pragma pop
 /* Enable the indirect/bump stage in the render request block (+0x0D), load the tex object at +0x24 into GX_TEXMAP2, and set indirect texture matrix 1 to a diagonal S/T scale with the given exponent. */ void fn_802D3DF8(int texObj, signed char exponent, float scaleS, float scaleT) {
     /* Set indirect texture matrix 1 from scale factors and load tex object (+0x24) into map 2. */
     float indMtx[2][3];
@@ -3659,7 +3659,7 @@ extern int lbl_8055FD8C;
 extern int lbl_804CA2D8[];
 extern int lbl_804C5650[];
 extern int transformPoint(void *, void *, void *);
-extern int fn_80015B20(void *, void *, void *);
+extern int mat33Mul(void *, void *, void *);
 extern int transformToGXPosMtx(void *, void *);
 extern int GXLoadPosMtxImm(void *, int);
 extern void fn_802D2ED8(int, int);
