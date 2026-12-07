@@ -3751,7 +3751,7 @@ extern f32 lbl_805629D0;
 extern f32 lbl_805629D8;
 extern char lbl_8055AB18[], lbl_8055AB20[], lbl_8055AB24[], lbl_8055AB28[], lbl_8055AB2C[];
 extern char lbl_8055A964[], lbl_8055A968[], lbl_8055A974[], lbl_8055A984[], lbl_8055A98C[];
-extern void fn_801E8718(s32);
+extern void *fn_801E8718(s32);
 extern void DrawList_loadMatrix(void *);
 extern void fn_801EA478(s32);
 extern void fn_801E3FC8(void *, s32, f32);
