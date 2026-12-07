@@ -519,7 +519,6 @@ void fn_80253C48(void *arg0) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling 603
 void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
 {
   extern float lbl_80563A04;
@@ -570,7 +569,7 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
     buf = *srcp;
     mtx33_mult_vec((float *)&buf, (float *)(vecp + 0x42C), res);
     {
-      float s = *p2;
+      f32 s = *p2;
       buf.pos.x = (buf.pos.x + res[0]) + (buf.rot.m[3] * s);
       buf.pos.y = (buf.pos.y + res[1]) + (buf.rot.m[4] * s);
       buf.pos.z = (buf.pos.z + res[2]) + (buf.rot.m[5] * s);
