@@ -66,7 +66,7 @@ extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
 extern u16 lbl_8055ECF0;
 extern f32 lbl_80563124, lbl_8056312C;
 extern void fn_802D3ECC(u16);
-extern s32 queryMapMeshesNearby(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void queryMapMeshesNearby(void *, float (*)(int, int, int, short, float, float, float));
 extern s32 fn_802C8BD0(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
