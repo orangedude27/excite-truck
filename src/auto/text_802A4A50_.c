@@ -12,7 +12,7 @@ extern f32 PSVECDotProduct(f32 *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern f32 PSVECMag(f32 *);
 extern s32 fn_80287B5C(s32);
-extern f32 fn_80287BC8(f32, f32);
+extern f32 randFloatBetween(f32, f32);
 extern s32 fn_8028E584();
 extern void fn_802C8BD0(s32);
 extern s32 canDrawParticles(s32);
@@ -26,7 +26,7 @@ extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern void fn_802C9900(f32);
 extern void fn_802C9904(void);
 extern double cos(double), sin(double);
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 extern f32 lbl_80564858, lbl_8056485C, lbl_80564878;
 extern f32 lbl_8056487C, lbl_80564880, lbl_80564884, lbl_80564864;
 extern s32 lbl_8055F88C;
@@ -612,7 +612,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     }
     base = (u8 *)lbl_8055F88C;
     f27 = lbl_8056487C;
-    f1 = -(lbl_8056485C / (f32)fn_8002F234(PSVECDotProduct((f32 *)(base + 0x2C), (f32 *)(base + 0x2C))));
+    f1 = -(lbl_8056485C / (f32)mslSqrt(PSVECDotProduct((f32 *)(base + 0x2C), (f32 *)(base + 0x2C))));
     f29 = lbl_80564880;
     f30 = lbl_80564884;
     sp38[0] = *(f32 *)(base + 0x2C) * f1;
@@ -663,8 +663,8 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                 }
                 cnt2 = fn_80287B5C(n) + 1;
                 for (k = 0; k < cnt2; k++) {
-                    f32 r = fn_80287BC8(lbl_80564858, lbl_8056485C);
-                    f32 r2 = fn_80287BC8(lbl_80564858, lbl_8056485C);
+                    f32 r = randFloatBetween(lbl_80564858, lbl_8056485C);
+                    f32 r2 = randFloatBetween(lbl_80564858, lbl_8056485C);
                     f32 *pf = (f32 *)p;
                     sp8[0] = pf[3] + pf[6] * r;
                     sp8[1] = pf[4] + pf[7] * r;
@@ -1091,22 +1091,22 @@ void fn_802A62CC(void *arg0, s32 arg1)
   do
   {
     temp_f8 = (lbl_80564860 * temp_f29) * temp_f31; temp_f6 = temp_f31 * temp_f7; temp_f29_2 = temp_f9 - temp_f8; conversion.words.high = 0x43300000; conversion.words.low = ((u32) spC) ^ 0x80000000; temp_f3 = lbl_80564844 * (((f32) (conversion.value - lbl_80564848)) * (lbl_80564890 * temp_f31)); temp_f4 = temp_f29_2 * temp_f29_2; temp_f2 = temp_f3 * (temp_f29 - temp_f31);
-    *((f32 *) (((u8 *) arg0) + 0x28)) = (f32) (((-temp_f29_2) + ((f32) fn_8002F234(temp_f4 - ((temp_f6 - (temp_f2 / (lbl_80564860 * temp_f10))) * (temp_f30_2 * lbl_80564890))))) / (lbl_80564860 * temp_f30_2));
+    *((f32 *) (((u8 *) arg0) + 0x28)) = (f32) (((-temp_f29_2) + ((f32) mslSqrt(temp_f4 - ((temp_f6 - (temp_f2 / (lbl_80564860 * temp_f10))) * (temp_f30_2 * lbl_80564890))))) / (lbl_80564860 * temp_f30_2));
   }
   while (0);
 }
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898;
 f32 fn_802A4AD4(void);
-f32 fn_80287BC8(f32, f32);
+f32 randFloatBetween(f32, f32);
 extern f32 lbl_805648A4, lbl_805648A8;
 void fn_802A6408(void *self) {
     /* If fn_802A4AD4 returns non-zero, randomize this object's X/Z offsets (+0x14, +0x18) in [lbl_805648A4, lbl_805648A8]. */
     f32 value = ((f32 (*)(void))fn_802A4AD4)();
     f32 abs = (f32)__fabs((double)value);
     if (!(abs <= *(f32 *)(void *)&lbl_80558DC4)) {
-        *(f32 *)((u8 *)self + 0x14) = fn_80287BC8(lbl_805648A4, lbl_805648A8);
-        *(f32 *)((u8 *)self + 0x18) = fn_80287BC8(lbl_805648A4, lbl_805648A8);
+        *(f32 *)((u8 *)self + 0x14) = randFloatBetween(lbl_805648A4, lbl_805648A8);
+        *(f32 *)((u8 *)self + 0x18) = randFloatBetween(lbl_805648A4, lbl_805648A8);
     }
 }
 
@@ -1194,10 +1194,10 @@ void fn_802A6790(void *arg0) {
     /* Fill entries [count@+4, limit@+8) with random 3-float samples derived from ranges at +0x20/+0x24/+0x28. */
     *(s32 *)((u8 *)arg0 + 4) = 0;
     while (*(s32 *)((u8 *)arg0 + 4) < *(s32 *)((u8 *)arg0 + 8)) {
-        first = fn_80287BC8(*(f32 *)((u8 *)arg0 + 0x24), *(f32 *)((u8 *)arg0 + 0x28));
+        first = randFloatBetween(*(f32 *)((u8 *)arg0 + 0x24), *(f32 *)((u8 *)arg0 + 0x28));
         scaled = *(f32 *)((u8 *)arg0 + 0x20) * first;
-        second = fn_80287BC8(-scaled, scaled);
-        third = fn_80287BC8(-scaled, scaled);
+        second = randFloatBetween(-scaled, scaled);
+        third = randFloatBetween(-scaled, scaled);
         values[0] = second;
         values[1] = third;
         values[2] = first;
@@ -1236,7 +1236,7 @@ void fn_802A6838(void *arg0) {
     scale = lbl_80564850;
     one = lbl_8056485C;
     while (*(int *)(p + 4) < *(int *)(p + 8)) {
-        curve = fn_80287BC8(lbl_80564858, lbl_8056485C);
+        curve = randFloatBetween(lbl_80564858, lbl_8056485C);
         product = scale * curve;
         samples[1] = *(float *)(p + 0x54) * (scale - product);
         samples[0] = *(float *)(p + 0x50) * (scale - product);
@@ -1244,8 +1244,8 @@ void fn_802A6838(void *arg0) {
         absY = __fabs((double)samples[1]);
         ay = one - (float)absY;
         ax = one - (float)absX;
-        rx = fn_80287BC8(-ax, ax);
-        ry = fn_80287BC8(-ay, ay);
+        rx = randFloatBetween(-ax, ax);
+        ry = randFloatBetween(-ay, ay);
         end = *(float *)(p + 0x28);
         start = *(float *)(p + 0x24);
         next = start + curve * (end - start);
@@ -1384,7 +1384,7 @@ void fn_802A6A7C(void *arg0)
     obj->vel[0] = obj->axis[0] + (s * disp[0]);
     obj->vel[1] = obj->axis[1] + (disp[1] * s);
     obj->vel[2] = obj->axis[2] + (disp[2] * s);
-    s = lbl_805648B0 * (lbl_8056485C / ((f32) fn_8002F234(PSVECDotProduct(obj->vel, obj->vel))));
+    s = lbl_805648B0 * (lbl_8056485C / ((f32) mslSqrt(PSVECDotProduct(obj->vel, obj->vel))));
     obj->vel[0] = obj->vel[0] * s;
     obj->vel[1] = obj->vel[1] * s;
     obj->vel[2] = obj->vel[2] * s;
@@ -1490,7 +1490,7 @@ void fn_802A6E34(void *arg0)
   temp_f4 = temp_f29_2 * temp_f29_2;
   temp_f2 = temp_f3 * (temp_f29 - temp_f31);
   disc = temp_f4 - ((temp_f6 - (temp_f2 / (temp_f10 * lbl_80564860))) * (temp_f30_2 * lbl_80564890));
-  *((f32 *) (((u8 *) arg0) + 0x1C)) = (f32) (((-temp_f29_2) + ((f32) fn_8002F234(disc))) / (lbl_80564860 * temp_f30_2));
+  *((f32 *) (((u8 *) arg0) + 0x1C)) = (f32) (((-temp_f29_2) + ((f32) mslSqrt(disc))) / (lbl_80564860 * temp_f30_2));
 }
 #pragma pop
 extern f32 fn_802A4AD4(void);
@@ -1558,7 +1558,7 @@ check:
 #pragma scheduling on
 s32 fn_802A711C(void *object, f32 arg1, f32 arg2, f32 arg3) {
     /* Fill object entries while count (+4) < limit (+8): pick a random primary
-       value in [field18, field1C] via fn_80287BC8, scale by +0x14, then build a
+       value in [field18, field1C] via randFloatBetween, scale by +0x14, then build a
        3-float vector {rand(-scaled,scaled), rand(-scaled,scaled), primary} and
        pass it to fn_802A70E4; returns final count (+4). arg1/arg2/arg3 unused. */
     f32 values[3];
@@ -1568,10 +1568,10 @@ s32 fn_802A711C(void *object, f32 arg1, f32 arg2, f32 arg3) {
     f32 third;
     *(s32 *)((u8 *)object + 4) = 0;
     while (*(s32 *)((u8 *)object + 4) < *(s32 *)((u8 *)object + 8)) {
-        first = fn_80287BC8(*(f32 *)((u8 *)object + 0x18), *(f32 *)((u8 *)object + 0x1C));
+        first = randFloatBetween(*(f32 *)((u8 *)object + 0x18), *(f32 *)((u8 *)object + 0x1C));
         scaled = *(f32 *)((u8 *)object + 0x14) * first;
-        second = fn_80287BC8(-scaled, scaled);
-        third = fn_80287BC8(-scaled, scaled);
+        second = randFloatBetween(-scaled, scaled);
+        third = randFloatBetween(-scaled, scaled);
         values[0] = second;
         values[1] = third;
         values[2] = first;
@@ -1619,7 +1619,7 @@ void fn_802A71C4(void *arg0)
     one = lbl_8056485C;
     while (((*((volatile s32 *) (p + 4))) ^ 0) < (*((volatile s32 *) (p + 8))))
     {
-      curve = fn_80287BC8(lbl_80564858, lbl_8056485C);
+      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
       temp = scale * curve;
       a = temp;
       factor = scale - a;
@@ -1632,8 +1632,8 @@ void fn_802A71C4(void *arg0)
       ay_2 = (f32) __fabs((double) y);
       ax = one - ax;
       ay_3 = one - ay_2;
-      rx = fn_80287BC8(-ax, ax);
-      ry = fn_80287BC8(-ay_3, ay_3);
+      rx = randFloatBetween(-ax, ax);
+      ry = randFloatBetween(-ay_3, ay_3);
       end = (end = *((volatile f32 *) (p + 0x1C)));
       {
         volatile f32 *new_var = (volatile f32 *) (p + 0x18);
@@ -1652,7 +1652,7 @@ void fn_802A71C4(void *arg0)
   {
     while ((*((volatile s32 *) (p + 4))) < (*((volatile s32 *) (p + 8))))
     {
-      curve = fn_80287BC8(lbl_80564858, lbl_8056485C);
+      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
       {
         f32 localThreshold = *((volatile f32 *) (p + 0x34));
         f32 squared = curve * curve;
@@ -1663,8 +1663,8 @@ void fn_802A71C4(void *arg0)
         f32 distance = (curve + bend) * (localEnd - localStart);
         f32 v[3];
         f32 newxLocal = localStart + distance;
-        rx = fn_80287BC8(-newxLocal, newxLocal);
-        ry = fn_80287BC8(-newxLocal, newxLocal);
+        rx = randFloatBetween(-newxLocal, newxLocal);
+        ry = randFloatBetween(-newxLocal, newxLocal);
         v[2] = newxLocal;
         v[0] = speed * rx;
         v[1] = dt * ry;
@@ -1726,9 +1726,10 @@ extern "C" s32 fn_802A7370(s32 arg0, void *arg1) {
     }
     {
         s32 h = RegisterTextureByName(obj->v3(&lbl_8055CC18), 0);
-        f32 inv = lbl_80564850 / *(f32 *)(arg0 + 8);
-        *(s32 *)(arg0 + 0x2C) = h;
-        *(f32 *)(arg0 + 0x30) = (f32)fn_8002F208(inv);
+        {
+            f32 inv = (lbl_80564850, *(f32 *)(arg0 + 8), *(s32 *)(arg0 + 0x2C) = h, lbl_80564850 / *(f32 *)(arg0 + 8));
+            *(f32 *)(arg0 + 0x30) = (f32)fn_8002F208(inv);
+        }
     }
     {
         const Vec3 &c = obj->get(&lbl_8055CC20);
@@ -1747,7 +1748,7 @@ extern "C" s32 fn_802A7370(s32 arg0, void *arg1) {
     }
     *(f32 *)(arg0 + 0x38) = obj->v7(&lbl_8055CC28);
     if (fn_801EA140((void *)(arg0 + 0xC)) == 0) {
-        do { Abend_Panic(lbl_80349CC8, obj->v0()); } while (0);
+        Abend_Panic(lbl_80349CC8, obj->v0());
     }
     return arg0;
 }
@@ -1755,7 +1756,7 @@ extern "C" s32 fn_802A7370(s32 arg0, void *arg1) {
 #pragma pop
 
 #pragma scheduling on
-extern float fn_80287BC8(float, float);
+extern float randFloatBetween(float, float);
 extern void fn_802A70E4(void *, float *);
 extern s32 fn_802CAC54(s32);
 extern s32 fn_80128670(s32);
@@ -1791,9 +1792,9 @@ void fn_802A7680(s32 arg0)
     u32 addr;
     f32 rx;
     angle = *((f32 *) (object + 0x18));
-    z = (*((f32 *) (object + 0x14))) + fn_80287BC8(amplitude * (-angle), amplitude * angle);
-    y = (*((f32 *) (object + 0x10))) + fn_80287BC8(0.0f, *((f32 *) (object + 0x1C)));
-    rx = fn_80287BC8(amplitude * (-*((f32 *) (object + 0x18))), amplitude * (*((f32 *) (object + 0x18))));
+    z = (*((f32 *) (object + 0x14))) + randFloatBetween(amplitude * (-angle), amplitude * angle);
+    y = (*((f32 *) (object + 0x10))) + randFloatBetween(0.0f, *((f32 *) (object + 0x1C)));
+    rx = randFloatBetween(amplitude * (-*((f32 *) (object + 0x18))), amplitude * (*((f32 *) (object + 0x18))));
     x = (*((f32 *) (object + 0xC))) + rx;
     addr = (*((u32 *) object)) + offset;
     i++;
@@ -1806,7 +1807,7 @@ void fn_802A7680(s32 arg0)
   *((f32 *) (object + 0x3C)) = 0.0f;
 }
 extern f32 PSVECSquareDistance(const void *, const void *);
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 extern void *fn_801E8718(s32);
 extern f32 lbl_805648CC;
 extern f32 lbl_805648D0;
@@ -1863,7 +1864,7 @@ void fn_802A775C(void *arg0)
     sp18[0] = tx;
     sp18[1] = ty;
     sp18[2] = tz;
-    len = (f32) fn_8002F234(sum);
+    len = (f32) mslSqrt(sum);
     one = lbl_8056485C;
     negRadius = -obj->radius;
     ratio = one / len;
@@ -1899,7 +1900,7 @@ void fn_802A775C(void *arg0)
         f32 ry;
         f32 ptx;
         f32 pty;
-        r = fn_80287BC8(lbl_805648CC, lbl_805648D0);
+        r = randFloatBetween(lbl_805648CC, lbl_805648D0);
         sp8_z = sp8.z;
         rr = r * r;
         f28 = (one * 1.0f) - rr;
@@ -1907,7 +1908,7 @@ void fn_802A775C(void *arg0)
         if (1)
         {
         }
-        ry = fn_80287BC8(lbl_80564858, obj->unk1C);
+        ry = randFloatBetween(lbl_80564858, obj->unk1C);
         sr = sp8.x * r;
         posX = obj->posX;
         rr = posX + sr;
@@ -1926,7 +1927,7 @@ void fn_802A775C(void *arg0)
   }
   else
   {
-    f29 = obj->unk38 * (lbl_8056485C - (((f32) fn_8002F234(distSq)) / obj->radius));
+    f29 = obj->unk38 * (lbl_8056485C - (((f32) mslSqrt(distSq)) / obj->radius));
   }
   if (((unsigned int) ((*((f32 *) ((void *) (&lbl_80558DC4)))) >= ((f32) __fabs(f29)))) != ((unsigned int) ((*((f32 *) ((void *) (&lbl_80558DC4)))) >= ((f32) __fabs(obj->unk3C)))))
   {
@@ -1936,7 +1937,7 @@ void fn_802A775C(void *arg0)
   fn_802C2B78(lbl_80564850, lbl_805648D4, f29);
   obj->unk3C = f29;
 }
-s32 fn_802A79CC(s32 arg0)
+s32 drawSnowParticles(s32 arg0)
 {
   u8 *object = (u8 *) arg0;
   f32 pointScaleFactor;
