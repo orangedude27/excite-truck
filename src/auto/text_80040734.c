@@ -3181,36 +3181,17 @@ static void __GXSendFlushPrim_inl(void) {
     gxdraw->lastWriteWasXF = TRUE;
 }
 
-void GXBegin(s32 prim, unsigned char vtxfmt, unsigned short nverts)
-{
-  unsigned int *data = __GXData;
-  unsigned int *dim;
-  unsigned int new_var2[2];
-  unsigned int i;
-  unsigned short width;
-  volatile unsigned short *new_var;
-  if (data[0x5FC / 4] != 0)
-  {
-    __GXSetDirtyState();
-  }
-  if (data[0] == 0)
-  {
-    dim = *((unsigned int * volatile *) (&__GXData));
-    width = *((unsigned short *) (((char *) dim) + 4));
-    new_var2[0] = *((unsigned short *) (((char *) dim) + 6));
-    *((volatile unsigned char *) 0xCC008000) = 0x98;
-    new_var = (volatile unsigned short *) 0xCC008000;
-    new_var2[1] = ((unsigned int) width) * new_var2[0];
-    *new_var = *((volatile unsigned short *) (((char *) dim) + 4));
-    for (i = 0; i < new_var2[1]; i += 4)
-    {
-      *((volatile unsigned int *) 0xCC008000) = 0;
+void GXBegin(s32 prim, unsigned char vtxfmt, unsigned short nverts) {
+    if (gxdata->dirtyState != 0) {
+        __GXSetDirtyState();
     }
 
-    *((unsigned short *) (((char *) data) + 2)) = 1;
-  }
-  *((volatile unsigned char *) 0xCC008000) = vtxfmt | prim;
-  *((volatile unsigned short *) 0xCC008000) = nverts;
+    if (*(u32 *)__GXData == 0) {
+        __GXSendFlushPrim_inl();
+    }
+
+    WGPIPE.c = vtxfmt | prim;
+    WGPIPE.s = nverts;
 }
 
 #pragma dont_inline on
