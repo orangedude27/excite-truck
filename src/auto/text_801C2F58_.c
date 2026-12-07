@@ -3757,6 +3757,19 @@ extern void fn_801EA478(s32);
 extern void fn_801E3FC8(void *, s32, f32);
 extern void fn_801E9DC4(void *);
 extern f32 fn_801E9DDC(void *, f32, f32);
+typedef struct DebugTimelineEntry {
+    f32 time; /* +0x0 */
+    s32 rank; /* +0x4 */
+    s32 type; /* +0x8 */
+    s32 mode; /* +0xC */
+    u8 unknown0[0x204];
+    s32 field214; /* +0x214 */
+    f32 field218; /* +0x218 */
+    f32 field21C; /* +0x21C */
+    f32 field220; /* +0x220 */
+    f32 field224; /* +0x224 */
+    u8 unknown1[0xE4];
+} DebugTimelineEntry;
 void fn_801CA67C(void) {
     s32 n, q, prod;
     f32 f0, base0, f2, f1, root, inv, q3, d0, d1, d2;
