@@ -86,8 +86,8 @@ extern "C" {
 extern void **lbl_8055EC74;
 extern s32 lbl_8055EC78;
 extern u8 lbl_8055EC3C;
-extern void *lbl_8055EC4C;
-extern void *lbl_8055EC50;
+extern void *staticGobList;
+extern void *staticGobListDrawLast;
 __declspec(section ".sdata") extern char lbl_8055B398[];
 __declspec(section ".sdata") extern char lbl_8055B3A0[];
 extern u8 lbl_8033B588[];
@@ -111,7 +111,7 @@ extern "C" s32 fn_801FBD04(void);
 extern "C" s32 fn_801FBD0C(void *);
 extern "C" s32 fn_801FBD94(void *);
 extern u8 lbl_8033B5B8[];
-void fn_801F9BE8(void);
+void buildStaticGobTable(void);
 void fn_801B5D30(void *);
 void fn_801792F4(void);
 void *fn_8013184C(void);
@@ -132,8 +132,8 @@ __declspec(section ".sdata") extern char lbl_8055B300[];
 __declspec(section ".sdata") extern char lbl_8055B308[];
 __declspec(section ".sdata") extern char lbl_8055B310[];
 extern s32 lbl_8055B388;
-extern void **lbl_8055EC54;
-extern s32 lbl_8055EC58;
+extern void **staticGobIdTable;
+extern s32 staticGobCount;
 void **getQuietValueFile(void *);
 void releaseValueFile(void *);
 void fn_8013A0B0(void **, void *, void *);
@@ -264,7 +264,7 @@ extern "C" void fn_801F9A24(F92Node **);
 extern "C" s32 fn_801F9CF8(void *);
 extern "C" void fn_801FA138(void **);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
-extern "C" void *lbl_8055EC50;
+extern "C" void *staticGobListDrawLast;
 extern "C" void *lbl_8055EC5C;
 extern "C" void *lbl_8055EC60;
 extern "C" void *lbl_8055EC38;
@@ -1738,64 +1738,65 @@ struct StaticGob {
 };
 
 /* qsort comparator: order StaticGob nodes by their GOB id (+0x3C). */
-extern "C" s32 fn_801F9BD0(StaticGob **arg0, StaticGob **arg1) {
+extern "C" s32 compareStaticGobId(StaticGob **arg0, StaticGob **arg1) {
     return (*arg0)->gobId - (*arg1)->gobId;
 }
 
-#pragma scheduling invalid_target
-extern "C" void fn_801F9BE8(void) {
-    extern void *lbl_8055EC4C, *lbl_8055EC50;   // heads of the two GOB lists
-    extern void **lbl_8055EC54;                 // the sorted GOB pointer table
-    extern s32 lbl_8055EC58;                    // entries in that table
-    extern char lbl_8033B32C[];                 // "StaticGOB tab": alloc name
+#pragma push
+#pragma scheduling 603
+extern "C" void buildStaticGobTable(void) {
+    extern void *staticGobList, *staticGobListDrawLast;   // heads of the two GOB lists
+    extern void **staticGobIdTable;                 // the sorted GOB pointer table
+    extern s32 staticGobCount;                    // entries in that table
+    extern char staticGobTabTag[];                 // "StaticGOB tab": alloc name
     extern void *operatorNewArray(u32, void *);
     extern int qsort(void *, u32, u32, int (*)(const void *, const void *));
-    extern int fn_801F9BD0(const void *, const void *);
+    extern int compareStaticGobId(const void *, const void *);
     s32 index;
-    lbl_8055EC58 = 0;
+    staticGobCount = 0;
     {
-        StaticGob *node = (StaticGob *)lbl_8055EC4C;
+        StaticGob *node = (StaticGob *)staticGobList;
         while (node != 0) {
             if (node->gobId >= 0)
-                ++lbl_8055EC58;
+                ++staticGobCount;
             node = node->next;
         }
     }
     {
-        StaticGob *node = (StaticGob *)lbl_8055EC50;
+        StaticGob *node = (StaticGob *)staticGobListDrawLast;
         while (node != 0) {
             if (node->gobId >= 0)
-                ++lbl_8055EC58;
+                ++staticGobCount;
             node = node->next;
         }
     }
-    if (lbl_8055EC58 >= 1) {
-        lbl_8055EC54 = (void **)operatorNewArray(lbl_8055EC58 * 4, lbl_8033B32C);
+    if (staticGobCount >= 1) {
+        staticGobIdTable = (void **)operatorNewArray(staticGobCount * 4, staticGobTabTag);
         index = 0;
         {
-            StaticGob *node = (StaticGob *)lbl_8055EC4C;
+            StaticGob *node = (StaticGob *)staticGobList;
             while (node != 0) {
                 if (node->gobId >= 0)
-                    ((StaticGob **)lbl_8055EC54)[index++] = node;
+                    ((StaticGob **)staticGobIdTable)[index++] = node;
                 node = node->next;
             }
         }
         {
-            StaticGob *node = (StaticGob *)lbl_8055EC50;
+            StaticGob *node = (StaticGob *)staticGobListDrawLast;
             while (node != 0) {
                 if (node->gobId >= 0)
-                    ((StaticGob **)lbl_8055EC54)[index++] = node;
+                    ((StaticGob **)staticGobIdTable)[index++] = node;
                 node = node->next;
             }
         }
-        qsort(lbl_8055EC54, lbl_8055EC58, 4, fn_801F9BD0);
+        qsort(staticGobIdTable, staticGobCount, 4, compareStaticGobId);
     }
 }
 #pragma scheduling on
 
 /* EventSetStaticGobActive - event-handler registry (src/game/world/event.c) callback for
  * event type 0xC, registered by fn_801F9E04.  The script hands over a payload record;
- * binary-search the GOB id table fn_801F9BE8 built for the GOB id it names and, on a hit,
+ * binary-search the GOB id table buildStaticGobTable built for the GOB id it names and, on a hit,
  * write the record's byte into that GOB's +0x40 active flag (fn_801FA6B8 only draws a GOB
  * with the flag set, and fn_801FA1D4 starts every GOB with it set).  Always reports the
  * 8 payload bytes as consumed. */
@@ -1807,12 +1808,12 @@ extern "C" s32 fn_801F9CF8(void *payload) {
     };
     GobFlagEvent *event = (GobFlagEvent *)payload;
 
-    if (lbl_8055EC54 != 0) {
+    if (staticGobIdTable != 0) {
         s32 low = 0;
-        s32 high = lbl_8055EC58 - 1;
+        s32 high = staticGobCount - 1;
         while (low <= high) {
             s32 mid = (low + high) / 2;
-            StaticGob *node = ((StaticGob **)lbl_8055EC54)[mid];
+            StaticGob *node = ((StaticGob **)staticGobIdTable)[mid];
             if (event->gobId > node->gobId) low = mid + 1;
             else if (event->gobId < node->gobId) high = mid - 1;
             else {
@@ -1851,7 +1852,7 @@ extern "C" void fn_801F9E04(void *context) {
     /* Initializes global subsystem state, logs setup strings, allocates a small handle slot, and registers callbacks. */
     extern s32 lbl_8055EC64;
     extern void *lbl_8055EC68;
-    extern void *lbl_8055EC50;
+    extern void *staticGobListDrawLast;
     extern u8 lbl_8055EC42;
     register u32 zero = 0;
     s32 stringsBase = (s32)lbl_8033AF80;
@@ -1863,11 +1864,11 @@ extern "C" void fn_801F9E04(void *context) {
     fn_801F94CC((const char *)(stringsBase + 0x39C));
     fn_801F94CC((const char *)(stringsBase + 0x3E8));
 
-    lbl_8055EC4C = (void *)zero;
+    staticGobList = (void *)zero;
     lbl_8055EC3C = 1;
-    lbl_8055EC50 = (void *)zero;
-    lbl_8055EC54 = (void **)zero;
-    lbl_8055EC58 = zero;
+    staticGobListDrawLast = (void *)zero;
+    staticGobIdTable = (void **)zero;
+    staticGobCount = zero;
     lbl_8055EC42 = (u8)fn_801F9D70(context);
     lbl_8055B1C8 = -0x4E20;
 
@@ -1898,11 +1899,11 @@ extern "C" void fn_801F9F08(void) {
         fn_80128668();
     }
     lbl_8055EC74 = 0;
-    if (lbl_8055EC54 != 0) {
-        fn_80128670((void *)lbl_8055EC54);
+    if (staticGobIdTable != 0) {
+        fn_80128670((void *)staticGobIdTable);
     }
-    clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&lbl_8055EC4C);
-    clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&lbl_8055EC50);
+    clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobList);
+    clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobListDrawLast);
     fn_801FA010((void **)&lbl_8055EC5C);
     fn_801FA010((void **)&lbl_8055EC60);
     fn_801F9A24((F92Node **)&lbl_8055EC38);
@@ -2011,8 +2012,8 @@ extern "C" void fn_801FA138(void **arg0) {
     *arg0 = 0;
 }
 
-extern void* lbl_8055EC4C;
-extern void* lbl_8055EC50;
+extern void* staticGobList;
+extern void* staticGobListDrawLast;
 extern void* lbl_8055EC5C;
 extern s32 fn_80129D90(s32, s32);
 extern s32 fn_801E6CD0(s32, s32, f32);
@@ -2024,12 +2025,12 @@ extern "C" void fn_801FA1D4(void) {
     void *groupNode;
     s32 clipIndex;
     s32 clipCount;
-    node = (unsigned char *)lbl_8055EC4C;
+    node = (unsigned char *)staticGobList;
     while (node != 0) {
         node[0x40] = 1;
         node = *(unsigned char **)(node + 0x44);
     }
-    node = (unsigned char *)lbl_8055EC50;
+    node = (unsigned char *)staticGobListDrawLast;
     while (node != 0) {
         node[0x40] = 1;
         node = *(unsigned char **)(node + 0x44);
@@ -2197,7 +2198,7 @@ extern "C" void fn_80203FF8(void);
 extern "C" void fn_801E75C8(s32, void *);
 extern "C" u32 fn_801F7A0C(void);
 extern "C" void fn_802C70AC(s32, void *, s32, s32);
-extern "C" void *lbl_8055EC50;
+extern "C" void *staticGobListDrawLast;
 extern "C" void *lbl_8055EC5C;
 extern "C" u8 lbl_8055EC40;
 #pragma scheduling invalid_target
@@ -2205,7 +2206,7 @@ extern "C" void fn_801FA550(void) {
     /* Iterates two global lists: for each active node in the first list triggers fn_802C70AC when enabled, and for each node in the second list matching lbl_8055EC40's second byte calls fn_801E75C8. */
     void *node;
     void *otherNode;
-    node = lbl_8055EC50;
+    node = staticGobListDrawLast;
     while (node != 0) {
         if (*((u8 *)node + 0x41) == 0 &&
             *((u8 *)node + 0x40) != 0 &&
@@ -2237,7 +2238,7 @@ extern "C" void fn_801FA550(void) {
 #define GOB_GROUP_MASK      (-0xF)       /* draw groups to keep: all but the first four */
 
 /* One node of the batched object ("GOB") list chained through `next`, beside
- * the two StaticGob lists in lbl_8055EC4C and lbl_8055EC50.  Only the fields
+ * the two StaticGob lists in staticGobList and staticGobListDrawLast.  Only the fields
  * the draw passes read are named; the rest is handled by the code that builds
  * and destroys the node (its destructor is fn_801FC674). */
 struct BatchedGob {
@@ -2275,9 +2276,9 @@ extern "C" void fn_801FA618(void) {
 }
 
 #pragma scheduling on
-/* Walk the lbl_8055EC4C node list and trigger fn_802C70AC for active, unblocked nodes. */
+/* Walk the staticGobList node list and trigger fn_802C70AC for active, unblocked nodes. */
 extern "C" void fn_801FA6B8(void) {
-    void *node = lbl_8055EC4C;
+    void *node = staticGobList;
     while (node != 0) {
         if (*((u8 *)node + 0x41) == 0 && *((u8 *)node + 0x40) != 0 && fn_801F7A0C() != 0) {
             fn_802C70AC(*(s32 *)node, *(void **)((u8 *)node + 0x34) ? *(void **)((u8 *)node + 0x34) : (u8 *)node + 4, -1, -0xF);
@@ -2288,13 +2289,13 @@ extern "C" void fn_801FA6B8(void) {
 #pragma dont_inline reset
 
 extern "C" void fn_801FA738(void) {
-    // Selects mode from game flags, then iterates lbl_8055EC4C nodes (flag +0x41 set, +0x40 set) to trigger fn_802C70AC while audio/state is prepared.
+    // Selects mode from game flags, then iterates staticGobList nodes (flag +0x41 set, +0x40 set) to trigger fn_802C70AC while audio/state is prepared.
     u32 flags = *(u32 *)((u8 *)getSceneState() + 0x10);
     s32 mode = 2;
     if (flags & 2) mode = 1;
     s32 old = fn_802C9C58(mode);
     beginModelBatch();
-    void *node = lbl_8055EC4C;
+    void *node = staticGobList;
     while (node != 0) {
         if (*((u8 *)node + 0x41) != 0 && *((u8 *)node + 0x40) != 0 && fn_801F7A0C() != 0) {
             fn_802C70AC(*(s32 *)node, *(void **)((u8 *)node + 0x34) ? *(void **)((u8 *)node + 0x34) : (u8 *)node + 4, -1, -0xF);
@@ -2393,9 +2394,9 @@ extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
 extern void **lbl_8055EC74;
 extern s32 lbl_8055EC78;
 extern u8 lbl_8055EC3C;
-extern void *lbl_8055EC4C;
+extern void *staticGobList;
 extern u8 lbl_8033B5B8[];
-void fn_801F9BE8(void);
+void buildStaticGobTable(void);
 void fn_801B5D30(void *);
 void fn_801792F4(void);
 void *fn_8013184C(void);
@@ -2412,7 +2413,7 @@ extern "C" void fn_801FA978(void) {
 #define staticObjectList lbl_8055EC74
 #define staticObjectsActiveFlag lbl_8055EC3C
     /* Startup finalizer for the StaticGOB/StaticObject subsystem: build the sorted GOB table, serialize the static-object list, run the setup hook, and clear the active flag. */
-    fn_801F9BE8();
+    buildStaticGobTable();
     serializeStaticObjects(staticObjectList);
     finishStaticObjectSetup();
     staticObjectsActiveFlag = 0;
@@ -2433,9 +2434,9 @@ extern "C" u8 lbl_8033B384[];
     void *solData = fn_801A4548(lbl_8033B384);
     s32 objIndex, entryIndex;
     if (solData != 0) {
-        for (objIndex = 0; objIndex < lbl_8055EC58; objIndex++) {
+        for (objIndex = 0; objIndex < staticGobCount; objIndex++) {
             s32 entryCount = *(s32 *)solData;
-            void *staticObj = lbl_8055EC54[objIndex];
+            void *staticObj = staticGobIdTable[objIndex];
             for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
                 void *solEntry = *(void **)((u8 *)*(void **)((u8 *)solData + 4) + entryIndex * 4);
                 if (*(s32 *)((u8 *)solEntry + 0x38) == *(s32 *)((u8 *)staticObj + 0x3C)) {
@@ -2447,11 +2448,11 @@ extern "C" u8 lbl_8033B384[];
         ((void (*)(void *))(*(void **)((u8 *)solData + 0x14)))(solData);
     }
     fn_80204050();
-    for (void *node = lbl_8055EC4C; node != 0; node = *(void **)((u8 *)node + 0x44)) {
+    for (void *node = staticGobList; node != 0; node = *(void **)((u8 *)node + 0x44)) {
         if (*(s32 *)((u8 *)node + 0x34) == 0)
             fn_801EA1E0((u8 *)node + 0x2C, 0, *(f32 *)((u8 *)node + 0x28), *(f32 *)((u8 *)node + 0x30));
     }
-    for (void *node = lbl_8055EC50; node != 0; node = *(void **)((u8 *)node + 0x44)) {
+    for (void *node = staticGobListDrawLast; node != 0; node = *(void **)((u8 *)node + 0x44)) {
         if (*(s32 *)((u8 *)node + 0x34) == 0)
             fn_801EA1E0((u8 *)node + 0x2C, 0, *(f32 *)((u8 *)node + 0x28), *(f32 *)((u8 *)node + 0x30));
     }
@@ -2895,8 +2896,8 @@ needZero:
         fn_8029798C((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
     }
 tails:
-    if ((flags & 0x80) != 0) fn_801FBCF4((void **)lbl_8055EC50, obj);
-    else fn_801FBCF4((void **)lbl_8055EC4C, obj);
+    if ((flags & 0x80) != 0) fn_801FBCF4((void **)staticGobListDrawLast, obj);
+    else fn_801FBCF4((void **)staticGobList, obj);
     if ((flags & 2) != 0) fn_802981EC(par);
     if ((flags & 0x40) != 0) fn_801F4DD4(*(void **)(self + 0x194), par);
     return;
