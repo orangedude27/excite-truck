@@ -689,7 +689,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
     f32 sp8;
     void *temp_r3;
     void *temp_r3_2;
-    void *temp_r3_3;
+    register void *temp_r3_3;
 
     if (lbl_8055E2E0 != 0) {
         temp_r3 = ((Service *)lbl_8055E2E0)->lookup((const char *)text + 0xC8);
@@ -705,6 +705,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         temp_r3_3 = ((Service *)lbl_8055E2E0)->find((const char *)text + 0xF0);
         f32 value4 = *(f32 *)((u8 *)temp_r3_3 + 4);
         f32 value8 = *(f32 *)((u8 *)temp_r3_3 + 8);
+        (void)0;
         s32 valueC = *(s32 *)((u8 *)temp_r3_3 + 0xC);
         fn_80148134(&spC, &sp8, valueC, value4, value8);
         f32 firstValue = *(f32 *)((u8 *)temp_r3 + 0x10);
@@ -816,7 +817,7 @@ test_loop:
 
 #pragma cplusplus on
 extern "C" void fn_802CAC54(int);
-extern "C" void fn_80235380(int);
+extern "C" void releaseArtSet(int);
 #pragma scheduling invalid_target
 /* Loads global resource handles from named configuration entries, then calls setup() on each item in the global item list. */
 extern "C" void fn_801617BC(void) {
@@ -880,7 +881,7 @@ extern "C" void fn_801618B4(void) {
     fn_802CAC54(lbl_8055E2F0);
     fn_802CAC54(lbl_8055E2F4);
     fn_802CAC54(lbl_8055E2F8);
-    fn_80235380(lbl_8055E2FC);
+    releaseArtSet(lbl_8055E2FC);
 
     if (lbl_8055E2E0 != 0 && lbl_8055E2E0 != 0) {
         ((UIScreen *)lbl_8055E2E0)->destroy(1);
@@ -1608,7 +1609,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
         }
     }
 }
-extern "C" void fn_801625E0(void *arg0) {
+extern "C" void fn_801625E0(const void *arg0) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -1626,11 +1627,11 @@ extern "C" void fn_801625E0(void *arg0) {
     s32 i;
     s32 offset;
     float resetValue;
-    resetValue = lbl_8056184C;
     *(s32 *)((char *)arg0 + 8) = 0;
     i = 0;
     *(u8 *)((char *)arg0 + 0x10) = 0;
     offset = 0;
+    resetValue = lbl_8056184C;
     *(float *)((char *)arg0 + 0xC) = resetValue;
     while (i < *(s32 *)((char *)arg0 + 0x38)) {
         void *obj = *(void **)((char *)arg0 + 4);
@@ -1844,7 +1845,7 @@ void *fn_80162938(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void resetTutorialLevel(void *challenge) {
+/* Reset the tutorial-level challenge: rebuild the popup list from the "title" descriptor, reset every gate entry, and clear the goals and counters. */ extern "C" void resetTutorialLevel(void *challenge) {
     /* The parameter node at +4: a named-attribute tree node. */
     struct ChallengeParamNode { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void *attrString(s32 *, s32 *); };
     extern void fn_801DF380(void *, s32, void (*)(void), s32);
@@ -1861,18 +1862,18 @@ extern "C" void resetTutorialLevel(void *challenge) {
     s32 *popupEntry;
     unsigned int goalOffset;
     s32 goalIndex;
-    float resetValue;
+    float initValue;
 
     /* Reset the tutorial-level challenge: rebuild the popup list from the
      * "title" descriptor, reset every gate entry, and clear the goals and
      * counters. */
-    resetValue = -1000.0f;
+    initValue = -1000.0f;
     *(s32 *)((char *)challenge + 8) = 0;
     self = (char *)challenge;
     index = 0;
     *(u8 *)((char *)challenge + 0x10) = 0;
     entryOffset = 0;
-    *(float *)((char *)challenge + 0xC) = resetValue;
+    *(float *)((char *)challenge + 0xC) = initValue;
     while (index < *(s32 *)(self + 0x38)) {
         void *paramNode = *(void **)(self + 4);
         popupEntry = (s32 *)(*(char **)(self + 0x34) + entryOffset);
@@ -1882,13 +1883,13 @@ extern "C" void resetTutorialLevel(void *challenge) {
         index++;
     }
 
-    resetValue = 0.0f;
+    initValue = 0.0f;
     *(s32 *)(self + 0x94) = 0;
     index = 0;
-    *(float *)(self + 0x98) = resetValue;
+    *(float *)(self + 0x98) = initValue;
     gateOffset = 0;
     *(u8 *)(self + 0x88) = 0;
-    *(float *)(self + 0x8C) = resetValue;
+    *(float *)(self + 0x8C) = initValue;
     *(u8 *)(self + 0x90) = 0;
     *(u8 *)(self + 0x91) = 0;
     *(u8 *)(self + 0x9C) = 1;
@@ -1916,9 +1917,9 @@ extern "C" void resetTutorialLevel(void *challenge) {
         *((u8 *)*(void **)(self + 0x570) + goalOffset + 8) = 0;
         goalOffset += 0xC;
     }
-    resetValue = 0.0f;
+    initValue = 0.0f;
     *(s32 *)(self + 0x5AC) = 0;
-    *(float *)(self + 0x5B4) = resetValue;
+    *(float *)(self + 0x5B4) = initValue;
 }
 
 #pragma push
