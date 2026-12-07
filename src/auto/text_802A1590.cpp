@@ -59,7 +59,7 @@ extern "C" int canDrawParticles(void*);
 extern "C" void endParticleDraw(void);
 extern "C" void drawBillboardParticle(unsigned int, int, f32, f32, f32, f32);
 extern "C" f32 lbl_8056483C;
-extern "C" void fn_8028E590(int, f32 *, f32 *, f32);
+extern "C" void emitEffectEntryJittered(int, f32 *, f32 *, f32);
 extern "C" f32 randFloatInRange(s32, f32, f32);
 extern "C" f32 lbl_80564750, lbl_8056476C, lbl_805647C4, lbl_805647DC, lbl_80564804;
 extern "C" f32 lbl_805647D4, lbl_805647F4, lbl_80564798, lbl_8056479C, lbl_80564760, lbl_805647BC, lbl_805647EC, lbl_805647AC, lbl_805647F8, lbl_805647FC, lbl_80564800, lbl_805647B4;
@@ -170,7 +170,7 @@ extern "C" void *fn_802A3D3C(void *, DummyReceiver_802A3314 *);
 extern "C" void fn_80287B38(void *);
 extern "C" f32 fn_801E7E24(void);
 extern "C" int fn_802BF4F0(void);
-extern "C" f32 fn_802BF590(void);
+extern "C" f32 getWaterSurfaceY(void);
 extern "C" float __fabsf(float);
 __declspec(section ".data") extern f32 lbl_80558DC4;
 extern "C" void fn_802A1B20(void*, s32);
@@ -441,7 +441,7 @@ extern "C" void fn_802A1B20(void* arg0, s32 count) {
     /* For each entry in arg0 array (0x10 stride), when active (arg0+0xC) and a non-zero
        value from fn_801E7E24() exceeds threshold lbl_80558DC4, scans 4 subslots (0x3C stride)
        at *arg0 and, if slot enabled and item index 0..7 has handler in lbl_804BCF88 and
-       passes fn_802BF4F0/fn_802BF590 check, invokes virtual slot 5 on that handler. */
+       passes fn_802BF4F0/getWaterSurfaceY check, invokes virtual slot 5 on that handler. */
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -468,7 +468,7 @@ extern "C" void fn_802A1B20(void* arg0, s32 count) {
                         s32 item = *(s32*)((char*)obj + 0xA8);
                         if (item >= 0 && item < 8 &&
                             ((void**)&lbl_804BCF88)[item] != 0 &&
-                            (fn_802BF4F0() == 0 || *(f32*)((char*)obj + 0x80) > fn_802BF590())) {
+                            (fn_802BF4F0() == 0 || *(f32*)((char*)obj + 0x80) > getWaterSurfaceY())) {
                             ((Dummy*)((void**)&lbl_804BCF88)[*(s32*)((char*)obj + 0xA8)])->invoke(arg0, j);
                         }
                     }
@@ -684,7 +684,7 @@ loop_body:
             wheel = (char *)obj + 0x70;
             active = 4;
             j = 0;
-            threshold = fn_802BF590();
+            threshold = getWaterSurfaceY();
             do {
                 if (*(f32 *)(wheel + 0x10) < threshold) goto wheel_next;
                 if (*(u8 *)(wheel + 0x30) != 0) goto wheel_next;
@@ -756,7 +756,7 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
     f32 fa, fb, r;
     f32 x, y, z;
     s32 flag;
-    u32 take;
+    s32 take;
 
     p = *(unsigned char**)arg1 + arg2 * 0x3c;
     if (*(f32*)((char*)arg1 + 8) > lbl_80564754) return;
@@ -1178,9 +1178,9 @@ extern "C" void fn_802A2FCC(const void *arg0, const void *arg1, s32 arg2) {
     sign = lt ? 1 : -1;
     adjustment = factor * (f32)sign;
     if (*(f32 *)(entry + 0x98) > lbl_805647E4)
-        fn_8028E590(*(s32 *)((char *)arg0 + 8), (f32 *)&vec, third, adjustment);
+        emitEffectEntryJittered(*(s32 *)((char *)arg0 + 8), (f32 *)&vec, third, adjustment);
     else
-        fn_8028E590(*(s32 *)((char *)arg0 + 4), (f32 *)&vec, third, adjustment);
+        emitEffectEntryJittered(*(s32 *)((char *)arg0 + 4), (f32 *)&vec, third, adjustment);
 }
 #pragma pop
 // Effect creation descriptor for the effect builder createParticleEffect.  clearEffectArgs
@@ -1375,7 +1375,7 @@ extern "C" void fn_802A33D4(const void *arg0, const void *arg1, s32 arg2)
   angle = lbl_80564750 * (*((f32 *) (base + 0x50)));
   p[0] = p[0] + randFloatInRange(0, -angle, angle);
   p[2] = p[2] + randFloatInRange(0, -angle, angle);
-  fn_8028E590(*((s32 *) (((char *) arg0) + 4)), (f32 *) a, p, 5.0f);
+  emitEffectEntryJittered(*((s32 *) (((char *) arg0) + 4)), (f32 *) a, p, 5.0f);
   done:
   ;
 
@@ -1448,7 +1448,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802A366C(void* object, s32 deleting) {
 }
 
 extern "C" f32 lbl_80564730, lbl_80564744, lbl_8056475C, lbl_8056476C, lbl_805647C4, lbl_805647DC, lbl_80564818, lbl_8056481C;
-extern "C" void fn_8028E590(int, f32*, f32*, f32);
+extern "C" void emitEffectEntryJittered(int, f32*, f32*, f32);
 extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2)
 {
   f32 v = *((const f32 *) (((const char *) arg1) + 8));
@@ -1504,7 +1504,7 @@ extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2)
       sp[1] += (*((f32 *) (base2 + 4))) * t2;
       sp[2] += (*((f32 *) (base2 + 8))) * t2;
     }
-    fn_8028E590(*((s32 *) (((char *) arg0) + 4)), (f32 *) (p + 0x7C), sp, lbl_805647DC);
+    emitEffectEntryJittered(*((s32 *) (((char *) arg0) + 4)), (f32 *) (p + 0x7C), sp, lbl_805647DC);
   }
 
   if (1 != 0U)
@@ -1583,8 +1583,8 @@ extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelet
     return object;
 }
 
-extern "C" float fn_80287BC8(float, float);
-extern "C" void fn_8028E590(int, float *, float *, float);
+extern "C" float randFloatBetween(float, float);
+extern "C" void emitEffectEntryJittered(int, float *, float *, float);
 extern "C" float lbl_80564730, lbl_80564740, lbl_80564744, lbl_80564758, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_8056476C, lbl_8056477C, lbl_805647A4, lbl_8056481C, lbl_8056482C;
 #pragma scheduling invalid_target
 extern "C" unsigned char fn_802A3990(const void *arg0, const void *arg1, int arg2)
@@ -1647,7 +1647,7 @@ extern "C" unsigned char fn_802A3990(const void *arg0, const void *arg1, int arg
     w[0] += (*((f32 *) (obj + 0xC))) * k;
     w[1] += (*((f32 *) (obj + 0x10))) * k;
     w[2] += (*((f32 *) (obj + 0x14))) * k;
-    fn_8028E590(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * fn_80287BC8(lbl_80564744, lbl_8056477C));
+    emitEffectEntryJittered(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * randFloatBetween(lbl_80564744, lbl_8056477C));
   }
 }
 extern "C" s32 createParticleEffect(void*, void*, s32, s32);
@@ -1782,7 +1782,7 @@ extern "C" void fn_802A3E58(const void *arg0, const void *arg1, int arg2)
         w[0] += (*((f32 *) (obj + 0xC))) * k;
         w[1] += (*((f32 *) (obj + 0x10))) * k;
         w[2] += (*((f32 *) (obj + 0x14))) * k;
-        fn_8028E590(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * fn_80287BC8(lbl_80564744, lbl_8056477C));
+        emitEffectEntryJittered(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * randFloatBetween(lbl_80564744, lbl_8056477C));
       }
     }
 }
@@ -1799,8 +1799,8 @@ extern "C" void fn_802A4118(const void *particleSystem, const void *emitter)
     s32 shouldEmit = phase[2] > (1.0f - lbl_80558DC4);
     if (shouldEmit)
     {
-        f32 angleOffset = fn_80287BC8(-3.14159274f, 3.14159274f);
-        fn_8028E590(*((s32 *) (((char *) particleSystem) + 4)), (f32 *) emitter, (f32 *) (((char *) emitter) + 0xC), angleOffset);
+        f32 angleOffset = randFloatBetween(-3.14159274f, 3.14159274f);
+        emitEffectEntryJittered(*((s32 *) (((char *) particleSystem) + 4)), (f32 *) emitter, (f32 *) (((char *) emitter) + 0xC), angleOffset);
     }
     trackIndex = *((s32 *) (((char *) emitter) + 0x28));
     phase = (f32 *) (((char *) particleSystem) + (trackIndex << 2));
@@ -1993,12 +1993,12 @@ extern "C" void fn_802A4524(void *emitter) {
     *(volatile f32 *)((char *)emitter + 0x18) = value;
 }
 
-extern "C" f32 fn_80287BC8(f32, f32);
+extern "C" f32 randFloatBetween(f32, f32);
 extern "C" f32 getGameTimeSeconds(void);
 #pragma scheduling invalid_target
 extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight) {
     /* Append a 32-byte trail-particle record (position, velocity scaled by the
-     * emitter's per-axis factors plus random jitter from fn_80287BC8, current
+     * emitter's per-axis factors plus random jitter from randFloatBetween, current
      * game time from getGameTimeSeconds, and the passed weight) at the pool's write
      * index, but only when the pool has free capacity and the emitter's
      * activity value at +0x18 exceeds the 1.0 - lbl_80558DC4 threshold. */
@@ -2018,75 +2018,61 @@ extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight)
     dst[1] = posY;
     dst[2] = posZ;
     dst[3] = *(f32*)vel * *(f32*)((char*)pool + 0x1c) +
-        fn_80287BC8(-*(f32*)((char*)pool + 0x28), *(f32*)((char*)pool + 0x28));
+        randFloatBetween(-*(f32*)((char*)pool + 0x28), *(f32*)((char*)pool + 0x28));
     dst[4] = *(f32*)((char*)pool + 0x34) +
         (*(f32*)((char*)vel + 4) * *(f32*)((char*)pool + 0x20) +
-         fn_80287BC8(-*(f32*)((char*)pool + 0x2c), *(f32*)((char*)pool + 0x2c)));
+         randFloatBetween(-*(f32*)((char*)pool + 0x2c), *(f32*)((char*)pool + 0x2c)));
     dst[5] = *(f32*)((char*)vel + 8) * *(f32*)((char*)pool + 0x24) +
-        fn_80287BC8(-*(f32*)((char*)pool + 0x30), *(f32*)((char*)pool + 0x30));
+        randFloatBetween(-*(f32*)((char*)pool + 0x30), *(f32*)((char*)pool + 0x30));
     dst[6] = ((f32 (*)(void))getGameTimeSeconds)();
     dst[7] = savedWeight;
     *(s32*)((char*)pool + 4) = *(s32*)((char*)pool + 4) + 1;
 }
 
 extern "C" void fn_802A4658(s32 arg0) {
-    struct Entry { f32 x, y, z, vx, vy, vz, age, pad; };
+    struct Vec3 { f32 x, y, z; };
+    struct Entry { Vec3 pos; Vec3 vel; f32 age, pad; };
     struct List {
         struct Entry *data;
-        long count;
+        s32 count;
         f32 unk8, elapsed, unk10, advance, phase;
         f32 reserved[7];
         f32 scale, factor;
     };
     struct List *list = (struct List *)arg0;
-    register struct Entry *out;
-    register u8 *offset;
-    register s32 count;
-    register struct Entry *in;
-    f32 vz;
-    f32 vy;
-    f32 vx;
+    struct Entry *out;
+    s32 count;
     f32 elapsed;
     f32 step;
     f32 scale;
-    register f32 factor;
-    volatile f32 temp_z;
-    volatile f32 temp_y;
-    volatile f32 temp_x;
+    f32 factor;
 
     elapsed = getGameTimeSeconds() - list->elapsed;
     step = fn_801E7E24();
     scale = step * list->scale;
     factor = lbl_80564730 - (list->factor * step);
     out = list->data;
-    count = 0;
-    offset = 0;
-    while (count < list->count) {
-        in = (struct Entry *)((u32)list->data + (u32)offset);
+    for (count = 0; count < list->count; count++) {
+        struct Entry *in = &list->data[count];
         if (in->age > elapsed) {
-            vx = in->vx * factor;
-            vy = (in->vy * factor) - scale;
-            vz = in->vz * factor;
-            temp_x = vx;
-            temp_z = (vz * step, vz);
-            register temp_y = vy;
-            out->x = in->x + vx * step;
-            out->y = in->y + vy * step;
-            out->z = in->z + vz * step;
-            out->vx = vx;
-            out->vy = vy;
-            out->vz = vz;
+            Vec3 vel;
+            vel.x = in->vel.x * factor;
+            vel.y = in->vel.y * factor;
+            vel.z = in->vel.z * factor;
+            vel.y -= scale;
+            out->pos.x = in->pos.x + vel.x * step;
+            out->pos.y = in->pos.y + vel.y * step;
+            out->pos.z = in->pos.z + vel.z * step;
+            out->vel = vel;
             out->age = in->age;
             out->pad = in->pad;
-            out = (struct Entry *)((u8 *)out + 0x20);
+            out++;
         }
-        offset += 0x20;
-        ++count;
     }
     f32 one = lbl_80564730;
     f32 phase = list->phase;
     f32 advance = list->advance;
-    list->count = ((s32)out - (s32)list->data) / 32;
+    list->count = out - list->data;
     if (phase > one - lbl_80558DC4)
         list->phase = phase - one;
     list->phase = list->phase + advance;
