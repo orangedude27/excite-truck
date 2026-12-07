@@ -1004,7 +1004,7 @@ typedef struct FireText {
     /* 0x04 */ int x;           /* anchor of the line, kept as an int, drawn as a float */
     /* 0x08 */ int y;
     /* 0x0C */ char pad0C[0x0C];
-    /* 0x18 */ int fontId;      /* the text object fn_8022ACFC measures / fn_8022BD40 draws */
+    /* 0x18 */ int fontId;      /* the text object UIStyle_textBounds measures / fn_8022BD40 draws */
     /* 0x1C */ char text[0x98]; /* the line, at most 0x96 characters (fn_80265268) */
     /* 0xB4 */ int length;      /* strlen(text) */
     /* 0xB8 */ float startTime; /* the credits clock the line starts typing out at */
