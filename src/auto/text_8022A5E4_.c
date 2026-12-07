@@ -403,9 +403,9 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
     if (h) {
         int a, b, hh;
         float t;
-        fn_802C4F2C(h, &a, &b);
-        n = fn_802C4EE4(*(int *)(p + 0x64));
-        hh = fn_802C4EFC(*(int *)(p + 0x64));
+        stampGetOffsets(h, &a, &b);
+        n = stampGetWidth(*(int *)(p + 0x64));
+        hh = stampGetHeight(*(int *)(p + 0x64));
         minX = x0 - (float)a;
         if (x0 < minX) minX = x0;
         t = (float)n + (x0 - (float)a);
@@ -416,9 +416,9 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
         maxY = (y0 > t) ? maxY : t;
     } else if (*(int *)(p + 0x68) != 0) {
         float t;
-        maxX = x0 + (float)fn_802C51C0(*(int *)(p + 0x68));
+        maxX = x0 + (float)gxGetImageWidth(*(int *)(p + 0x68));
         if (x0 > maxX) maxX = x0;
-        t = y0 + (float)fn_802C5220(*(int *)(p + 0x68));
+        t = y0 + (float)gxGetImageHeight(*(int *)(p + 0x68));
         maxY = (y0 > t) ? maxY : t;
     }
     if (str != 0) {
@@ -440,7 +440,6 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
         }
         hgt = w;
         wid = lbl_8056358C;
-        one = lbl_80563588;
         for (i = 0; i < n_a1; i++) {
             char *nl = strchr(str, 10);
             int len;
@@ -451,12 +450,11 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
                 wid = (wid > v) ? wid : v;
             }
             if (*(int *)(p + 8) != 0) {
-                if (*(float *)(p + 0x34) < one) {
+                if (*(float *)(p + 0x34) < 1.0f) {
                     v = ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len);
                     wid = (wid > v) ? wid : v;
                 } else {
-                    d = (float)fontGlyphHeight(*(int *)(p + 8));
-                    v = (*(float *)(p + 0x34) * ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len)) / d;
+                    v = (*(float *)(p + 0x34) * ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len)) / (float)fontGlyphHeight(*(int *)(p + 8));
                     wid = (wid > v) ? wid : v;
                 }
             }
@@ -1066,7 +1064,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         if (base->pic70 != 0 && arg2u == 1U) {
             i18 = base->unk58;
             f29v = getPictureHeight(base->pic70, i18);
-            do { drawPictureScaled(base->pic70, i18, -1, sp20 + base->unk5C, sp1C + base->unk60, 0.0f, getPictureWidth(base->pic70, base->unk58), f29v); } while (0);
+            drawPictureScaled(base->pic70, i18, -1, sp20 + base->unk5C, sp1C + base->unk60, 0.0f, getPictureWidth(base->pic70, base->unk58), f29v);
         }
     } else if (i26 != 0) {
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp18, &sp14, f0v, f28v);
