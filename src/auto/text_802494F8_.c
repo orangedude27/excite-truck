@@ -782,10 +782,10 @@ s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
     register s32 *tableEntry;
     register s32 tableIndex;
     register s32 recordKey;
-    s32 index;
-    register s32 count;
+    s32 scanIndex;
+    register s32 entryCount;
     void *record;
-    s32 result;
+    s32 stored;
 
     *cupIndex = -1;
     *eventIndex = 0;
@@ -799,16 +799,16 @@ s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
     fn_8027BCD0(&table);
     key = -1;
 
-    index = *cupIndex;
-    if (index >= 0 && index < fn_80012818()) {
-        record = (void *)getEveRecord(index);
-        count = *eventIndex;
-        if (count >= 0 && count < *(s32 *)((u8 *)record + 0x70)) {
-            record = (void *)fn_80012870(*(volatile s32 *)cupIndex, count);
-            count = table.count;
+    scanIndex = *cupIndex;
+    if (scanIndex >= 0 && scanIndex < fn_80012818()) {
+        record = (void *)getEveRecord(scanIndex);
+        entryCount = *eventIndex;
+        if (entryCount >= 0 && entryCount < *(s32 *)((u8 *)record + 0x70)) {
+            record = (void *)fn_80012870(*(volatile s32 *)cupIndex, entryCount);
+            entryCount = table.count;
             recordKey = *(s32 *)record;
             tableEntry = (s32 *)table.data;
-            tableIndex = find_eve_entry(tableEntry, count, recordKey);
+            tableIndex = find_eve_entry(tableEntry, entryCount, recordKey);
             if (tableIndex >= 0)
                 key = recordKey;
         }
@@ -817,31 +817,31 @@ s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
     if (((s32 (*)(s32 *, s32 **))fn_8024B070)(&key, (s32 **)&table.data)) {
         *cupIndex = *(s32 *)((u8 *)getContestSlotEntry(key) + 4);
         *eventIndex = -1;
-        count = *(s32 *)((u8 *)getEveRecord(*cupIndex) + 0x70);
-        index = count;
+        entryCount = *(s32 *)((u8 *)getEveRecord(*cupIndex) + 0x70);
+        scanIndex = entryCount;
         goto event_continue;
 event_loop:
-        if (*(s32 *)fn_80012870(*cupIndex, index) == key) {
-            *eventIndex = index;
+        if (*(s32 *)fn_80012870(*cupIndex, scanIndex) == key) {
+            *eventIndex = scanIndex;
             goto event_done;
         }
 event_continue:
-        if (index-- > 0)
+        if (scanIndex-- > 0)
             goto event_loop;
 event_done:
         setIntOption(0, lbl_8055BF14, *cupIndex);
         setIntOption(0, lbl_8055BF10, *eventIndex);
         *(volatile s32 *)&table.data = 0;
-        result = 1;
+        stored = 1;
         *(volatile s32 *)&table.count = 0;
         *(volatile s32 *)&table.size = 0;
-        return result;
+        return stored;
     }
     *(volatile s32 *)&table.data = 0;
-    result = 0;
+    stored = 0;
     *(volatile s32 *)&table.count = 0;
     *(volatile s32 *)&table.size = 0;
-    return result;
+    return stored;
 }
 /* Sets -1 and returns 1 when the system is not ready, otherwise returns 0. */
 s32 fn_8024A6A4(s32 *outValue) {
