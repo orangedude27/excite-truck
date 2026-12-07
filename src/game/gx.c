@@ -2550,7 +2550,7 @@ void gxApplyViewXform(void)
         break;
     }
 
-    transformToGXPosMtx(nrm, (Xform_802D1C04 *)sViewFrom_802D18E8);
+          transformToGXPosMtx(nrm, (GXXform *)sViewFrom_802D18E8);
     nrm[3] = nrm[7] = nrm[11] = lbl_80564F88;
     GXLoadNrmMtxImm(nrm, 0);
     if (*(int *)(sBssGap_B0_802CF850 + 4) == 2)
