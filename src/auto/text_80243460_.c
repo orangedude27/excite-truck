@@ -360,7 +360,8 @@ void fn_80243C18(void) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80243C1C(void *arg0)
+#pragma cplusplus on
+extern "C" void fn_80243C1C(void *arg0)
 {
     MenuListObject *menu = (MenuListObject *)arg0;
     u8 pulseFlag;
