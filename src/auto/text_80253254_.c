@@ -57,25 +57,21 @@ static inline void removeDeadEntry(void) {
 #pragma always_inline reset
 
 static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
-    float outX;
-    float outY;
-    float outZ;
-
     if (d == v) {
         float x = v[0];
         float y = v[1];
         float z = v[2];
-        outX = (x * m[0] + y * m[3]) + z * m[6];
-        outY = (x * m[1] + y * m[4]) + z * m[7];
-        outZ = (x * m[2] + y * m[5]) + z * m[8];
+        float outX = (z * m[6]) + ((x * m[0]) + (y * m[3]));
+        float outY = (z * m[7]) + ((x * m[1]) + (y * m[4]));
+        float outZ = (z * m[8]) + ((x * m[2]) + (y * m[5]));
+        d[0] = outX;
+        d[1] = outY;
+        d[2] = outZ;
     } else {
-        outX = (v[0] * m[0] + v[1] * m[3]) + v[2] * m[6];
-        outY = (v[0] * m[1] + v[1] * m[4]) + v[2] * m[7];
-        outZ = (v[0] * m[2] + v[1] * m[5]) + v[2] * m[8];
+        d[0] = (v[2] * m[6]) + ((v[0] * m[0]) + (v[1] * m[3]));
+        d[1] = (v[2] * m[7]) + ((v[0] * m[1]) + (v[1] * m[4]));
+        d[2] = (v[2] * m[8]) + ((v[0] * m[2]) + (v[1] * m[5]));
     }
-    d[0] = outX;
-    d[1] = outY;
-    d[2] = outZ;
 }
 
 #define AO(T, o) (*(T *)((char *)arg0 + (o)))
