@@ -158,7 +158,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
   dst = (u8 *) arg0;
   params = (u8 *) arg2;
   active = 0;
-  if (((params[2] != 0) && (((s32) lbl_8055DFD4) != (-1))) && (((s32) lbl_8055DFD4) == arg1))
+  if (((params[2] == 0) || (((s32) lbl_8055DFD4) == (-1))) || (((s32) lbl_8055DFD4) == arg1))
   {
     active = 1;
   }
