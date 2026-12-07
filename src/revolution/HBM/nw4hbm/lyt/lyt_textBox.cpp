@@ -199,13 +199,13 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     NW4HBMAssertPointerValid_Line(str, 276);
     NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
 
+    ut::Rect rect;
     WriterCopy<T> copy;
     copy.buf = *reinterpret_cast<WriterMirror*>(pTextWriter);
-    ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(&copy.buf);
-    ut::Rect rect;
-    myCopy.SetCursor(0.0f, 0.0f);
+    ut::TextWriterBase<T>* pMyCopy = reinterpret_cast<ut::TextWriterBase<T>*>(&copy.buf);
+    pMyCopy->SetCursor(0.0f, 0.0f);
 
-    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
+    int ret = CalcLineRectImpl(&rect, pMyCopy, str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
     return ret;
