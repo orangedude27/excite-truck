@@ -2309,6 +2309,8 @@ namespace homebutton {
     }
 
     void HomeButton::reset_btn() {
+        /* Play the exit animations for the active button panes and for the
+           menu/option bar, clearing their pane counters. */
         int idx;
 
         for (int i = 0; i < mButtonNum; i++) {
