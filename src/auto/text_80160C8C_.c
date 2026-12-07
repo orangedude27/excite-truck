@@ -3481,7 +3481,9 @@ extern int updateUiAnimationClock();
 extern char lbl_8055A130, lbl_8055A138, lbl_8055A140, lbl_8055A148;
 extern u8 lbl_8055E308;
 #pragma cplusplus on
-/* Draws the challenge level-select menu HUD (level-select vtable slot 0x44). */
+/* Level-select vtable slot 0x44: draws the contest title and one row per challenge level
+ * (entry icon, selection sprite and a locked/unlocked marker, with the highlight pulse on
+ * the currently selected level). */
 extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  struct UiManager {virtual void m0();virtual void *getText(const char *);virtual void *getBarTop(const char *);virtual void *getBarSel(const char *);};
  struct ContestNames {virtual void g0();virtual void g1();virtual void g2();virtual void g3();virtual const char *eventName(const char *, s32);};
@@ -3492,8 +3494,8 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  struct SelIcon {s32 unk0; Pos pos; s32 unk10; f32 scaleX; f32 scaleY; u32 color;};
 #define FX(r)(*(f32*)&(r).pos.x)
 #define FY(r)(*(f32*)&(r).pos.y)
- char *uiNames=(char*)lbl_8032F588; ContestRec *contest; void *elem1,*elem2,*selBut,*arrow; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char nameBuf[10]; f32 pulse; u8 pulseAlpha;
- if(*((u8*)menu+6)!=0){s32 body=getLocalizedText(uiNames+0x680);s32 head=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(head,body);}
+ char *uiNames=(char*)lbl_8032F588; ContestRec *contest; void *baseIcon,*altIcon,*selectionSprite,*markerSprite; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char levelName[10]; f32 pulse; u8 pulseAlpha;
+ if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(headText,bodyText);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
   fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
@@ -3502,43 +3504,43 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
   ((UiManager*)lbl_8055E2E0)->getText(uiNames+0x694); fn_801476C4();
   setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,contest->names->eventName(uiNames+0x6AC,fn_80012910(contest->index)));
   ((UiManager*)lbl_8055E2E0)->getText(uiNames+UI_CONTINUE); fn_801476C4();
-  elem1=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A130); elem2=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A138);
-  selBut=((UiManager*)lbl_8055E2E0)->getBarSel(&lbl_8055A140); arrow=((UiManager*)lbl_8055E2E0)->getBarSel(uiNames+0x6BC);
-  if(elem1!=0&&elem2!=0){
-   s32 i=1; s32 notPicked; s32 itemOffset=4;
-   for(;i<=*(s32*)(subtask_list+4);itemOffset+=4,i++){
-    EntryIcon *src;
-    ((void(*)(char*,s32,const char*,...))boundedSprintf)(nameBuf,10,&lbl_8055A148,i);
-    src=(EntryIcon*)((UiManager*)lbl_8055E2E0)->getText(nameBuf);
-    if(src!=0){
-     f32 dy,dx; entry=*src;
-     dx=FX(entry)-*(f32*)&((EntryIcon*)elem1)->pos.x; dy=FY(entry)-*(f32*)&((EntryIcon*)elem1)->pos.y;
-     sel=*(SelIcon*)selBut; notPicked=(i!=*(s32*)((u8*)menu+8));
-     if(i>fn_80160CE4()&&i!=*(s32*)(subtask_list+4))sel.color=0x55FFFFFF;
-     FY(sel)+=dy; FX(sel)+=dx; fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
-     if(i>fn_80160CE4()&&i<*(s32*)(subtask_list+4))entry.color=((EntryIcon*)elem2)->color; else entry.color=((EntryIcon*)elem1)->color;
+  baseIcon=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A130); altIcon=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A138);
+  selectionSprite=((UiManager*)lbl_8055E2E0)->getBarSel(&lbl_8055A140); markerSprite=((UiManager*)lbl_8055E2E0)->getBarSel(uiNames+0x6BC);
+  if(baseIcon!=0&&altIcon!=0){
+   s32 level=1; s32 dimmed; s32 itemOffset=4;
+   for(;level<=*(s32*)(subtask_list+4);itemOffset+=4,level++){
+    EntryIcon *srcIcon;
+    ((void(*)(char*,s32,const char*,...))boundedSprintf)(levelName,10,&lbl_8055A148,level);
+    srcIcon=(EntryIcon*)((UiManager*)lbl_8055E2E0)->getText(levelName);
+    if(srcIcon!=0){
+     f32 dy,dx; entry=*srcIcon;
+     dx=FX(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.x; dy=FY(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.y;
+     sel=*(SelIcon*)selectionSprite; dimmed=(level!=*(s32*)((u8*)menu+8));
+     if(level>fn_80160CE4()&&level!=*(s32*)(subtask_list+4))sel.color=0x55FFFFFF;
+     FY(sel)+=dy; FX(sel)+=dx; fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,dimmed);
+     if(level>fn_80160CE4()&&level<*(s32*)(subtask_list+4))entry.color=((EntryIcon*)altIcon)->color; else entry.color=((EntryIcon*)baseIcon)->color;
      pulseAlpha=0xFF; pulse=0.0f;
-     if(i==*(s32*)((u8*)menu+8)){
+     if(level==*(s32*)((u8*)menu+8)){
       computeHighlightPulse(&pulseAlpha,&pulse,&entry.color,1);
       FX(sel)-=0.5f*sel.scaleX*pulse; FY(sel)-=0.5f*sel.scaleY*pulse;
       sel.scaleX=sel.scaleX*(1.0f+pulse); sel.scaleY=sel.scaleY*(1.0f+pulse);
       sel.color=(sel.color&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.color&0xFFFF);
-      fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
+      fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,dimmed);
      }
-      if(i!=*(s32*)(subtask_list+4)){
-       if(i<fn_80160CE4()){
-        markerUnlocked=*(SelIcon*)arrow; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
+      if(level!=*(s32*)(subtask_list+4)){
+       if(level<fn_80160CE4()){
+        markerUnlocked=*(SelIcon*)markerSprite; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
         fn_80147940(lbl_8055E2E0,&markerUnlocked,uiNames+0x6D8,2);
        }else{
-        bool unlocked=(i<=fn_80160CE4()); markerLocked=*(SelIcon*)arrow; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
+        bool unlocked=(level<=fn_80160CE4()); markerLocked=*(SelIcon*)markerSprite; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
         if(!unlocked)markerLocked.color=0x55FFFFFF;
         fn_80147940(lbl_8055E2E0,&markerLocked,uiNames+0x6D8,3);
        }
       }
-      if(i<*(s32*)(subtask_list+4)){
+      if(level<*(s32*)(subtask_list+4)){
        SubTask *subtask=*(SubTask**)(*(s32*)subtask_list+itemOffset);
        ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,subtask->label());
-     }else ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,getLocalizedText(uiNames+0x66C));
+      }else ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,getLocalizedText(uiNames+0x66C));
     }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,uiNames+0x6E8);}
    }
   }
