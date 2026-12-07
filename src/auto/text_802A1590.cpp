@@ -47,9 +47,9 @@ static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *
         f32 rz = (y * *(f32 *)(m + 0x14) + x * *(f32 *)(m + 8)) + z * *(f32 *)(m + 0x20);
         dst[0] = rx; dst[1] = ry; dst[2] = rz;
     } else {
-        dst[0] = z * *(f32 *)(m + 0x18) + (x * *(f32 *)m + y * *(f32 *)(m + 0xC));
-        dst[1] = z * *(f32 *)(m + 0x1C) + (dst[0] * *(f32 *)(m + 4) + y * *(f32 *)(m + 0x10));
-        dst[2] = z * *(f32 *)(m + 0x20) + (dst[0] * *(f32 *)(m + 8) + dst[1] * *(f32 *)(m + 0x14));
+        dst[0] = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
+        dst[1] = z * *(f32 *)(m + 0x1C) + (y * *(f32 *)(m + 0x10) + dst[0] * *(f32 *)(m + 4));
+        dst[2] = z * *(f32 *)(m + 0x20) + (dst[1] * *(f32 *)(m + 0x14) + dst[0] * *(f32 *)(m + 8));
     }
 }
 extern "C" f32 fn_802C9A4C(f32);
@@ -759,52 +759,50 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
     s32 take;
 
     p = *(unsigned char**)arg1 + arg2 * 0x3c;
-    if (*(f32*)((char*)arg1 + 8) > lbl_80564754) goto end;
-    if (!(*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758)) goto body;
-    goto end;
-body:
-    flag = 1;
-    if (arg2 != 2 && arg2 != 3) flag = 0;
-    var_f1 = lbl_8056475C;
-    if (*(f32*)(p + 0x70) > lbl_80564744) var_f1 = lbl_80564730;
-    if (*(f32*)(p + 0x94) > lbl_80564744) var_f1 = lbl_80564730;
-    else var_f1 = lbl_8056475C;
-    z = *(f32*)(p + 0x78) - lbl_80564760 * var_f1;
-    x = *(f32*)(p + 0x70);
-    y = lbl_80564764 + *(f32*)(p + 0x74);
-    vec[0] = x; vec[1] = y; vec[2] = z;
-    MtxMultVecLocal(*(unsigned char**)arg1, vec, vec);
-    {
-        unsigned char* base = *(unsigned char**)arg1;
-        vec[0] += *(f32*)(base + 0x24);
-        vec[1] += *(f32*)(base + 0x28);
-        vec[2] += *(f32*)(base + 0x2c);
-        fb = *(f32*)(base + 0x14c);
-        fa = *(f32*)(base + 0x110);
-        fa = (fa > fb) ? fa : fb;
-        r = (fa - lbl_80564744) / lbl_80564768;
-        r = (lbl_80564730 < r) ? lbl_80564730 : r;
-        r = (r > lbl_80564744) ? r : lbl_80564744;
-        f31 = lbl_80564740 + r * lbl_80564738;
+    if (*(f32*)((char*)arg1 + 8) > lbl_80564754) return;
+    if (!(*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758)) {
+        flag = 1;
+        if (arg2 != 2 && arg2 != 3) flag = 0;
+        var_f1 = lbl_8056475C;
+        if (*(f32*)(p + 0x70) > lbl_80564744) var_f1 = lbl_80564730;
+        if (*(f32*)(p + 0x94) > lbl_80564744) var_f1 = lbl_80564730;
+        else var_f1 = lbl_8056475C;
+        z = *(f32*)(p + 0x78) - lbl_80564760 * var_f1;
+        x = *(f32*)(p + 0x70);
+        y = lbl_80564764 + *(f32*)(p + 0x74);
+        vec[0] = x; vec[1] = y; vec[2] = z;
+        MtxMultVecLocal(*(unsigned char**)arg1, vec, vec);
+        {
+            unsigned char* base = *(unsigned char**)arg1;
+            vec[0] += *(f32*)(base + 0x24);
+            vec[1] += *(f32*)(base + 0x28);
+            vec[2] += *(f32*)(base + 0x2c);
+            fb = *(f32*)(base + 0x14c);
+            fa = *(f32*)(base + 0x110);
+            fa = (fa > fb) ? fa : fb;
+            r = (fa - lbl_80564744) / lbl_80564768;
+            r = (lbl_80564730 < r) ? lbl_80564730 : r;
+            r = (r > lbl_80564744) ? r : lbl_80564744;
+            f31 = lbl_80564740 + r * lbl_80564738;
 
-        if (*(f32*)((char*)arg1 + 8) < lbl_8056476C) {
-            fn_8028E58C((void*)*(s32*)((char*)arg0 + 4), (void*)vec, (void*)(base + 0x34), f31);
-            if (flag != 0) {
-                fn_8028E58C((void*)*(s32*)((char*)arg0 + 8), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
+            if (*(f32*)((char*)arg1 + 8) < lbl_8056476C) {
+                fn_8028E58C((void*)*(s32*)((char*)arg0 + 4), (void*)vec, (void*)(base + 0x34), f31);
+                if (flag != 0) {
+                    fn_8028E58C((void*)*(s32*)((char*)arg0 + 8), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
+                }
+            }
+        }
+        if (flag != 0) {
+            if (*(f32*)(p + 0x94) * *(f32*)(p + 0x94) > lbl_80564770) {
+                f32 lim = lbl_80564730 - lbl_80558DC4;
+                unsigned char* addr = (unsigned char*)arg0 + (*(s32*)((char*)arg1 + 4) << 4) + (arg2 - 2) * 4 + 0x14;
+                take = *(f32*)addr > lim;
+                if (take) {
+                    spawnTrailParticle((void*)*(s32*)((char*)arg0 + 0x10), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
+                }
             }
         }
     }
-    if (flag != 0) {
-        if (*(f32*)(p + 0x94) * *(f32*)(p + 0x94) > lbl_80564770) {
-            f32 lim = lbl_80564730 - lbl_80558DC4;
-            unsigned char* addr = (unsigned char*)arg0 + (*(s32*)((char*)arg1 + 4) << 4) + (arg2 - 2) * 4 + 0x14;
-            take = *(f32*)addr > lim;
-            if (take) {
-                spawnTrailParticle((void*)*(s32*)((char*)arg0 + 0x10), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
-            }
-        }
-    }
-end: ;
 }
 
 extern "C" float getGameTimeSeconds(void);
