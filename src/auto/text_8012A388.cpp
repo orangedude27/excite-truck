@@ -206,14 +206,14 @@ extern "C" void fn_8012A46C(void *data, const char *label) {
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 extern "C" s32 fn_8012A470(void *arg0, s32 arg1, void *arg2, void *arg3) {
-#pragma scheduling invalid_target
-    const char *strings = lbl_8032A630;
+#pragma scheduling 603
+    register const char *strings = lbl_8032A630;
     register char *buffer;
     s32 result;
 
     buffer = (char *)arg3 + *(s32 *)((char *)arg2 + 0x2C) - 8;
     *(void **)((char *)arg2 + 0x3C) = buffer;
-    fn_8012A46C(buffer + 8, strings);
+    fn_8012A46C(buffer + 8, &lbl_8032A630[0]);
     result = (u32)__cntlzw((u32)*(s32 *)((char *)arg2 + 0x30) -
                            (u32)computeCRC32((char *)*(void **)((char *)arg2 + 0x3C) + 8,
                                             *(s32 *)((char *)arg2 + 0x28))) >> 5;
@@ -631,7 +631,7 @@ extern "C" void fn_8012AC98(s32 parser) {
 
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" s32 fn_8012ACA0(void *arg0, void *arg1, s32 arg2) {
     char sp10[128];
     s32 spC;
@@ -1447,10 +1447,9 @@ extern "C" u8 lbl_805599D8;
 #pragma scheduling on
 extern "C" void fn_8012BF28(void) {
     s32 paths[3], header[5], inner, size;
-    register s32 *table;
-    register s32 handle;
-    s32 *pathPtr;
+    s32 *pathPtr, *table;
     u32 i;
+    s32 handle;
     char filename[128], name[128];
     char *src_a1;
     s32 rem_s1;
@@ -1525,7 +1524,7 @@ suffix_done_2:
                         }
                         if (data != 0) {
                             if ((u32)header[2] != *(u32 *)(data+8)) {
-                                if ((u32)header[3] == *(u32 *)(data+0xC)) {
+                                if (header[3] == *(u32 *)(data+0xC)) {
                                     Abend_Log(lbl_8032AF4C, filename);
                                     *(u32 *)(data+8)=header[2]; *(u32 *)(data+0x10)=header[4];
                                     fn_802E3804(inner, data+0x14, header[3]*0x44);
