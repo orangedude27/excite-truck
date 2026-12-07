@@ -47,7 +47,7 @@ static inline void fn_80264D5C_update(SparkList *l, float dt) {
 extern float lbl_80563C00;
 extern float lbl_80563BF0;
 extern float lbl_80563BF8, lbl_80563C18, lbl_80563C1C;
-extern void fn_8022ACFC(int, void *, float *, float *, float *, float *, float, float);
+extern void UIStyle_textBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int fn_8022AA84(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
 extern int fn_80265B5C(void);
