@@ -1033,7 +1033,8 @@ extern "C" unsigned long strlen(const char *);
 extern char lbl_8033C940[];
 extern float lbl_80563400, lbl_80563404, lbl_80563408, lbl_8056340C;
 extern float lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C;
-extern float lbl_80563420, lbl_80563424;
+extern float lbl_80563420;
+extern const float lbl_80563424;
 extern double lbl_80563428;
 extern char lbl_8055B680[6], lbl_8055B688[5], lbl_8055B690[6];
 extern char lbl_8055B698[3], lbl_8055B69C[4], lbl_8055B6A0[8];
@@ -1065,17 +1066,33 @@ extern "C" void fn_8021095C(void) {
         (dst).f18 = (src)->f18; \
         (dst).f1C = (src)->f1C; \
     } while (0)
+#define COPY_ROW(dst, src) do { \
+        (dst).id = (src)->id; \
+        (dst).x = (src)->x; \
+        (dst).y = (src)->y; \
+        (dst).justification = (src)->justification; \
+        (dst).scale = (src)->scale; \
+        (dst).unk14 = (src)->unk14; \
+        (dst).color = (src)->color; \
+    } while (0)
     char *base = lbl_8033C940;
     char path[0x100];
     float matrix[12];
     struct Entry e, g;
     struct Record_802101F8 row;
     struct Entry h0, h1, h2, h3;
+    float off[6];
+#define ox off[0]
+#define oy off[1]
+#define dx off[2]
+#define dy off[3]
+#define bx off[4]
+#define by off[5]
     struct Entry *a, *b, *c, *w;
     struct Record_802101F8 *d;
     unsigned long color;
-    float bx, by, dx, dy, ox, oy;
     long first, i, offset, sel, pic;
+    float limit = lbl_80563424;
 
     if (lbl_8055EEDC != 0) {
         ((void (*)(void))lbl_8055EEDC)();
@@ -1121,7 +1138,7 @@ extern "C" void fn_8021095C(void) {
             if (i - first == lbl_8055EEE0) {
                 d = layout->picture(base + 0xAC);
                 if (d != 0) {
-                    row = *d;
+                    COPY_ROW(row, d);
                     *(float *)&row.x = e.f4 + ox;
                     *(float *)&row.y = e.f8 + oy;
                     layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 9, &row);
@@ -1142,7 +1159,7 @@ extern "C" void fn_8021095C(void) {
         w = layout->entry(base + 0xB8);
         if (w != 0) {
             sel = 0;
-            if (lbl_8055EEE0 == -2 && lbl_8055EEEC == 0) sel = 1;
+            if (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 0) sel = 1;
             pic = 6;
             if (sel) pic = 3;
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xC8));
@@ -1153,7 +1170,7 @@ extern "C" void fn_8021095C(void) {
         w = layout->entry(base + 0xD4);
         if (w != 0) {
             sel = 0;
-            if (lbl_8055EEE0 == -2 && lbl_8055EEEC == 1) sel = 1;
+            if (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 1) sel = 1;
             pic = 6;
             if (sel) pic = 3;
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xE8));
@@ -1165,7 +1182,7 @@ extern "C" void fn_8021095C(void) {
             w = layout->entry(base + 0xF8);
             if (w != 0) {
                 sel = 0;
-                if (lbl_8055EEE0 == -1 && lbl_8055EEED == 0) sel = 1;
+                if (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 0) sel = 1;
                 pic = 6;
                 if (sel) pic = 3;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x104));
@@ -1176,7 +1193,7 @@ extern "C" void fn_8021095C(void) {
             w = layout->entry(base + 0x110);
             if (w != 0) {
                 sel = 0;
-                if (lbl_8055EEE0 == -1 && lbl_8055EEED == 1) sel = 1;
+                if (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 1) sel = 1;
                 pic = 6;
                 if (sel) pic = 3;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x120));
@@ -1198,6 +1215,13 @@ extern "C" void fn_8021095C(void) {
     }
     flushQueuedDrawing();
     fn_802C9904();
+#undef by
+#undef bx
+#undef dy
+#undef dx
+#undef oy
+#undef ox
+#undef COPY_ROW
 #undef COPY_ENTRY
 #undef layout
 }
