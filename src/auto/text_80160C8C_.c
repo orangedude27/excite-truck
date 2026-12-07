@@ -3514,9 +3514,9 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
      f32 dy,dx; entry=*src;
      dx=FX(entry)-*(f32*)&((EntryIcon*)elem1)->pos.x; dy=FY(entry)-*(f32*)&((EntryIcon*)elem1)->pos.y;
      sel=*(SelIcon*)selBut; notPicked=(i!=*(s32*)((u8*)menu+8));
-     if(i>fn_80160CE4()&&i!=*(s32*)(lbl_8042FDEC+4))sel.color=0x55FFFFFF;
+     if(i>fn_80160CE4()&&i!=*(s32*)(subtask_list+4))sel.color=0x55FFFFFF;
      FY(sel)+=dy; FX(sel)+=dx; fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
-     if(i>fn_80160CE4()&&i<*(s32*)(lbl_8042FDEC+4))entry.color=((EntryIcon*)elem2)->color; else entry.color=((EntryIcon*)elem1)->color;
+     if(i>fn_80160CE4()&&i<*(s32*)(subtask_list+4))entry.color=((EntryIcon*)elem2)->color; else entry.color=((EntryIcon*)elem1)->color;
      pulseAlpha=0xFF; pulse=0.0f;
      if(i==*(s32*)((u8*)menu+8)){
       computeHighlightPulse(&pulseAlpha,&pulse,&entry.color,1);
