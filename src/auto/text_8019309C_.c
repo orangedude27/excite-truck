@@ -4096,7 +4096,7 @@ int fn_80198EA4(void) { return 0; }
 extern void fn_801958D8();
 extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
-extern void updateAIDriverTarget(void *, void *);
+extern void fn_80195654(void *, void *);
 extern void fn_801933FC(void *, void *);
 extern double fn_8002F234(float);
 extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204;
