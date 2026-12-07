@@ -776,14 +776,14 @@ check:
 }
 
 void fn_802A5A90(void);
-s32 fn_802A79CC(s32);
-/* Calls fn_802A79CC for each registered "spar" object handle in lbl_804BCFA8 (count lbl_8055F890). */
+s32 drawSnowParticles(s32);
+/* Calls drawSnowParticles for each registered "spar" object handle in lbl_804BCFA8 (count lbl_8055F890). */
 void fn_802A5A90(void) {
     s32 *objectSlot = lbl_804BCFA8;
     s32 index = 0;
     goto check;
 loop:
-    fn_802A79CC(*objectSlot);
+    drawSnowParticles(*objectSlot);
     objectSlot++;
     index++;
 check:
