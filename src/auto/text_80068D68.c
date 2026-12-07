@@ -1484,7 +1484,10 @@ s32 fn_800692D0(void) {
             interruptState = OSDisableInterrupts();
             if (i < 0) goto high_record;
             if (i >= 0xA) goto high_record;
-            record = (u8 *)((uintptr_t)offset + (uintptr_t)wudCB + 0x64);
+            {
+                u8 *slot = (u8 *)((u32)wudCB + (u32)offset);
+                record = slot + 0x64;
+            }
             goto selected_record;
         high_record:
             record = (u8 *)((u32)base + ((u32)(i - 0xA) * 0x60u) + 0x424);
@@ -1518,6 +1521,7 @@ s32 fn_800692D0(void) {
 }
 
 void fn_80069408(void) {
+    u8 temp;
     typedef struct { u8 b[0x1000]; } WUDBlock;
     const u8 *strings = lbl_803130C8;
     u8 *base = wudCB;
@@ -1529,7 +1533,6 @@ void fn_80069408(void) {
         return;
     case 2: {
         BOOL interrupts;
-        u8 timer_state;
         sp30[0] = 1;
         sp30[2] = 1;
         sp30[3] = 0;
@@ -1538,18 +1541,18 @@ void fn_80069408(void) {
         } else if (state->b[0x669] == 0) {
             s32 n;
             interrupts = OSDisableInterrupts();
-            timer_state = state->b[0x665];
+            temp = state->b[0x665];
             OSRestoreInterrupts(interrupts);
             n = 5;
-            if (timer_state == 3) n = 0xA;
+            if (temp == 3) n = 0xA;
             sp30[1] = n - state->b[0x668];
         } else {
             u8 r;
             interrupts = OSDisableInterrupts();
-            timer_state = state->b[0x665];
+            temp = state->b[0x665];
             OSRestoreInterrupts(interrupts);
             r = 3;
-            if (timer_state == 3) r = 8;
+            if (temp == 3) r = 8;
             sp30[1] = r;
         }
         lbl_8055DC49 = 0;
@@ -1561,18 +1564,19 @@ void fn_80069408(void) {
     case 4: {
         u8 result = 1;
         u8 *dev = base + 0xB60;
-        if (lbl_8055DC49 != 0) {
+        if (lbl_8055DC49) {
             if (memcmp(dev + 6, strings + 0x1A0, 0x10) == 0 && (s8)lbl_8055DC48 > (s8)state->b[0x68B]) {
                 result = 5;
             }
         } else {
             BOOL interrupts;
             u8 timer_state;
-            s32 interval = 2;
+            unsigned int interval;
             interrupts = OSDisableInterrupts();
-            timer_state = state->b[0x665];
+            temp = state->b[0x665];
+            timer_state = temp;
             OSRestoreInterrupts(interrupts);
-            if (timer_state == 3) interval = 4;
+            interval = (timer_state == 3) ? 4 : 2;
             interrupts = OSDisableInterrupts();
             timer_state = state->b[0x665];
             OSRestoreInterrupts(interrupts);
@@ -1602,26 +1606,28 @@ void fn_80069408(void) {
     case 0x10: {
         u8 *info = base + 0xC68;
         u8 v = info[0x5B];
+        u8 result;
         info[0x59] = 1;
         switch (v) {
         case 0: case 2: case 4: case 5:
             if (state->b[0x669] == 0) {
                 wudRemoveDevice(info + 0x40);
-                state->b[0xC] = 0x11;
+                result = 0x11;
             } else {
                 info[0x5B] = 4;
-                state->b[0xC] = 0xF;
+                result = 0xF;
             }
             break;
         case 1: case 3:
             WUDiMoveBottomSmpDevInfoPtr_8006B98C(info);
-            wudRemoveDevice(*(u8 **)(state->b + 0x18) + 0x40);
-            state->b[0xC] = 0x11;
+            wudRemoveDevice(**(u8 ***)(state->b + 0x18) + 0x40);
+            result = 0x11;
             break;
         default:
-            state->b[0xC] = 0xF;
+            result = 0xF;
             break;
         }
+        state->b[0xC] = result;
         return;
     }
     case 0x11: {
@@ -1639,7 +1645,7 @@ void fn_80069408(void) {
         u8 result = 0xFF;
         u8 *dev = base + 0xB60;
         if (memcmp(dev + 6, strings + 0x1A0, 0x10) == 0) {
-            u8 *info = base + 0xC68;
+            register u8 *info = base + 0xC68;
             info[0x59] = 2;
             BTA_HhOpen(info + 0x40, 0, 0x12);
             result = 6;
@@ -1663,68 +1669,73 @@ void fn_80069408(void) {
     }
     case 0x13: {
         BOOL interrupts;
-        u8 v;
+        unsigned int v;
         interrupts = OSDisableInterrupts();
         v = state->b[0x13];
         OSRestoreInterrupts(interrupts);
         if (v == 6) {
-            wudRemoveDevice(*(u8 **)(state->b + 0x18) + 0x40);
+            wudRemoveDevice(**(u8 ***)(state->b + 0x18) + 0x40);
         }
         {
             void *info = WUDiGetNewDevInfo();
             memcpy(info, base + 0xC68, 0x60);
             ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
             ((void (*)(u8 *))WUDiMoveTopSmpDevInfoPtr)(info);
-            state->b[0xC] = 0x17;
             ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
+            state->b[0xC] = 0x17;
         }
         return;
     }
     case 0x14: {
         BOOL interrupts;
         u8 v;
+        u8 result;
         interrupts = OSDisableInterrupts();
         v = state->b[0x12];
         OSRestoreInterrupts(interrupts);
         if (v == 0xA) {
             state->b[0xE] = 1;
             BTM_ReadStoredLinkKey(NULL, WUDStoredLinkKeyCallback);
-            state->b[0xC] = 0xA;
+            result = 0xA;
         } else {
             void *info = WUDiGetNewDevInfo();
             memcpy(info, base + 0xC68, 0x60);
             ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
-            state->b[0xC] = 7;
             ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
+            result = 7;
         }
+        state->b[0xC] = result;
         return;
     }
     case 0x15: {
         WUDiMoveBottomSmpDevInfoPtr_8006B98C(base + 0xC68);
-        wudRemoveDevice(*(u8 **)(state->b + 0x18) + 0x40);
+        wudRemoveDevice(**(u8 ***)(state->b + 0x18) + 0x40);
         {
             BOOL interrupts;
             u8 v;
+            u8 result;
             interrupts = OSDisableInterrupts();
             v = state->b[0x12];
             OSRestoreInterrupts(interrupts);
             if (v == 0xA) {
                 state->b[0xE] = 1;
                 BTM_ReadStoredLinkKey(NULL, WUDStoredLinkKeyCallback);
-                state->b[0xC] = 0xA;
+                result = 0xA;
             } else {
                 void *info = WUDiGetNewDevInfo();
                 memcpy(info, base + 0xC68, 0x60);
                 ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
-                state->b[0xC] = 7;
                 ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
+                result = 7;
             }
+            state->b[0xC] = result;
         }
         return;
     }
     case 7: {
+        u8 result;
         if (state->b[0xE] != 0) {
-            state->b[0xC] = 7;
+            result = 7;
         } else {
             u8 *info = base + 0xC68;
             void *di = WUDiGetDevInfo(info + 0x40);
@@ -1733,12 +1744,13 @@ void fn_80069408(void) {
             DBPrintf_8006CFA8((const char *)(strings + 0x1F8), ((u8 *)di)[0x46], ((u8 *)di)[0x47], ((u8 *)di)[0x48], ((u8 *)di)[0x49], ((u8 *)di)[0x4A], ((u8 *)di)[0x4B], ((u8 *)di)[0x4C], ((u8 *)di)[0x4D], ((u8 *)di)[0x4E], ((u8 *)di)[0x4F], ((u8 *)di)[0x50], ((u8 *)di)[0x51], ((u8 *)di)[0x52], ((u8 *)di)[0x53], ((u8 *)di)[0x54], ((u8 *)di)[0x55]);
             state->b[0xE] = 2;
             BTM_WriteStoredLinkKey(1, (BD_ADDR *)((u8 *)di + 0x40), (LINK_KEY *)((u8 *)di + 0x46), WUDStoredLinkKeyCallback);
-            state->b[0xC] = 8;
+            result = 8;
         }
+        state->b[0xC] = result;
         return;
     }
     case 8: {
-        s32 result = 8;
+        unsigned long result = 8;
         if (state->b[0xE] == 0) result = 0x16;
         state->b[0xC] = result;
         return;
@@ -1757,8 +1769,8 @@ void fn_80069408(void) {
     case 0xA: {
         s32 result = 0xA;
         if (state->b[0xE] == 0) {
-            wudRemoveDevice(state->b + 0x67C);
             result = 0x14;
+            wudRemoveDevice(state->b + 0x67C);
         }
         state->b[0xC] = result;
         return;
@@ -1776,8 +1788,9 @@ void fn_80069408(void) {
         return;
     }
     case 0xFF: {
-        s32 result = 1;
+        s32 result;
         memset(base + 0xC68, 0, 0x60);
+        result = 1;
         if (state->b[0x669] == 0) result = 0xE;
         state->b[0xC] = result;
         return;
@@ -1788,6 +1801,7 @@ void fn_80069408(void) {
     case 3: {
         BOOL interrupts;
         u8 v;
+        u8 result;
         interrupts = OSDisableInterrupts();
         v = state->b[0x665];
         OSRestoreInterrupts(interrupts);
@@ -1798,11 +1812,13 @@ void fn_80069408(void) {
             if (v == 4) {
                 DBPrintf_8006CFA8((const char *)(strings + 0x250));
                 fn_80073CA8();
-                state->b[0xC] = 0x1A;
-                return;
+                result = 0x1A;
+                goto set_state3;
             }
         }
-        state->b[0xC] = 3;
+        result = 3;
+    set_state3:
+        state->b[0xC] = result;
         return;
     }
     case 6:
@@ -2640,8 +2656,8 @@ void fn_8006AED4(s32 arg0) {
         return;
     }
     L.length = (u8)(lbl_8055DC44 >= 0xFB ? 0xFB : lbl_8055DC44);
-    packet[0] = (u8)header;
     header = lbl_8055DC3C;
+    packet[0] = (u8)header;
     packet[1] = (u8)(header >> 8);
     packet[2] = (u8)(header >> 16);
     packet[3] = (u8)(header >> 24);
@@ -29334,6 +29350,9 @@ u8 fn_8006CA6C(void) {
     return linkedNum;
 }
 
+extern u16 lbl_80394680[];
+extern u16 lbl_803946A0[];
+extern u32 lbl_80393628[];
 void fn_8006CAA8(u32 event, u8 *data) {
     u8 *base = wudCB;
     u8 *strings = lbl_80313E90;
