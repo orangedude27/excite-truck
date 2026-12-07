@@ -42,25 +42,31 @@ extern int fn_802C7760(void *, float *, float *, float *, float *, float *, floa
 extern float lbl_80562CF0;
 extern void PSVECCrossProduct(const float *, const float *, float *);
 #pragma scheduling on
-void fn_801E3640(void *arg0, float *arg1) {
-    float basis[3];
-    float x = *(float *)arg0;
-    float y = *(float *)((char *)arg0 + 4);
-    float z = *(float *)((char *)arg0 + 8);
-    arg1[6] = x;
-    arg1[7] = y;
-    arg1[8] = z;
-    if (__fabs(x) < lbl_80562CF0 && __fabs(z) < lbl_80562CF0) {
-        basis[0] = lbl_80562CF4;
-        basis[1] = lbl_80562CF4;
-        basis[2] = lbl_80562CF8;
-    } else {
-        basis[0] = lbl_80562CF4;
-        basis[1] = lbl_80562CF8;
-        basis[2] = lbl_80562CF4;
-    }
-    PSVECCrossProduct(basis, arg1 + 6, arg1);
-    PSVECCrossProduct(arg1 + 6, arg1, arg1 + 3);
+void fn_801E3640(void *arg0, float *arg1)
+{
+  float basis[3];
+  float x = *((float *) arg0);
+  float y = *((float *) (((char *) arg0) + 4));
+  float z = *((float *) (((char *) arg0) + 8));
+  float *temp;
+  arg1[8] = z;
+  arg1[7] = y;
+  arg1[6] = x;
+  if ((__fabs(x) < lbl_80562CF0) && (((0, __fabs(z))) < lbl_80562CF0))
+  {
+    basis[0] = lbl_80562CF4;
+    basis[1] = lbl_80562CF4;
+    basis[2] = lbl_80562CF8;
+  }
+  else
+  {
+    basis[0] = lbl_80562CF4;
+    basis[1] = lbl_80562CF8;
+    basis[2] = lbl_80562CF4;
+  }
+  temp = arg1 + 6;
+  PSVECCrossProduct(basis, temp, arg1);
+  PSVECCrossProduct(arg1 + 6, arg1, arg1 + 3);
 }
 /* Halve the red, green and blue bytes of a packed 0xAARRGGBB colour, passing the alpha byte through. */
 #pragma push
@@ -73,7 +79,8 @@ int fn_801E36F0(int color) {
 
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling 603
+#pragma use_lmw_stmw off
 void fn_801E370C(float *arg0, int arg1, int arg2)
 {
   float outbuf[3];
@@ -320,10 +327,14 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
     float tx;
     float ty;
     float tz;
+    float temp;
+    float temp2;
 
-    delta[0] = b[0] - a[0];
-    delta[1] = b[1] - a[1];
+    temp2 = a[0];
+    temp = temp2;
+    { __typeof__(a[1]) t0 = a[1], t1 = b[1]; delta[1] = t1 - t0; }
     delta[2] = b[2] - a[2];
+    delta[0] = b[0] - temp;
     fn_801E3640(delta, &matrix[0][0]);
     matrix[2][0] = delta[0] * lbl_80562D08;
     matrix[2][1] = delta[1] * lbl_80562D08;
