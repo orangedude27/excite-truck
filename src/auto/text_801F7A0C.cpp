@@ -2407,7 +2407,6 @@ void beginModelBatch(void);
 void submitModelBatch(void);
 void fn_802C7AD4(void);
 extern "C" void fn_801FA978(void) {
-#define buildStaticGobTable fn_801F9BE8
 #define serializeStaticObjects fn_801B5D30
 #define finishStaticObjectSetup fn_801792F4
 #define staticObjectList lbl_8055EC74
