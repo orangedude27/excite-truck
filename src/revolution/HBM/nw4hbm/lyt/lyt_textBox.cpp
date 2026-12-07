@@ -189,7 +189,7 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
         u32 m;
         f32 n, o;
         u32 p, q, r;
-    };
+    } __attribute__((packed));
 
     ut::Rect rect;
     WriterMirror buf;
