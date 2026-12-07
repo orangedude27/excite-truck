@@ -984,66 +984,72 @@ void fn_8029D574(int arg0) {
 }
 #pragma pop
 void fn_8029D644(void *arg0);
-void fn_8029D644(void *arg0) {
-    char *source;
-    char *other;
-    int offset;
-    int i;
-    int count;
-    char *buffers[2];
-    char **bufferTable;
-    int mode;
-    GridRecord_8029D644 *row;
-
-    count = (*(int *)((char *)arg0 + 0x10) - 1) * (*(int *)((char *)arg0 + 0xC) * 2);
+void fn_8029D644(void *arg0)
+{
+  int offset;
+  char *source;
+  int i;
+  int count;
+  char *other;
+  char *buffers[2];
+  char **bufferTable;
+  int mode;
+  GridRecord_8029D644 *row;
+  count = ((*((int *) (((char *) arg0) + 0x10))) - 1) * ((*((int *) (((char *) arg0) + 0xC))) * 2);
+  {
+    char *result = (char *) ((void *(*)(int, int)) DrawList_getCurrentMatrix)((*((int *) (((char *) arg0) + 0x10))) - 1, *((int *) (((char *) arg0) + 0x10)));
+    *((float *) (((char *) arg0) + 0x64)) = *((float *) (result + 0x24));
+    *((float *) (((char *) arg0) + 0x68)) = *((float *) (result + 0x28));
+    *((float *) (((char *) arg0) + 0x6C)) = *((float *) (result + 0x2C));
+  }
+  fn_802C8BD0(*((int *) (((char *) arg0) + 0x74)));
+  if (beginDrawListPass(count) != 0)
+  {
+    other = *((char **) (((char *) arg0) + 0x70));
+    buffers[0] = other;
+    buffers[1] = other + ((*((int *) (((char *) arg0) + 0xC))) * 0x18);
+    for (i = 0, offset = 0; i < (*((int *) (0xC + ((char *) arg0)))); offset += 0x18, i++)
     {
-        char *result = (char *)((void *(*)(int, int))DrawList_getCurrentMatrix)(
-            *(int *)((char *)arg0 + 0x10) - 1, *(int *)((char *)arg0 + 0x10));
-        *(float *)((char *)arg0 + 0x64) = *(float *)(result + 0x24);
-        *(float *)((char *)arg0 + 0x68) = *(float *)(result + 0x28);
-        *(float *)((char *)arg0 + 0x6C) = *(float *)(result + 0x2C);
+      fn_8029DB78(arg0, other + offset, i, 0);
     }
-    fn_802C8BD0(*(int *)((char *)arg0 + 0x74));
-    if (beginDrawListPass(count) != 0) {
-        other = *(char **)((char *)arg0 + 0x70);
-        buffers[0] = other;
-        buffers[1] = other + *(int *)((char *)arg0 + 0xC) * 0x18;
-        for (i = 0, offset = 0; i < *(int *)((char *)arg0 + 0xC); offset += 0x18, i++)
-            fn_8029DB78(arg0, other + offset, i, 0);
 
-        bufferTable = buffers;
-        for (mode = 1; mode < *(int *)((char *)arg0 + 0x10); mode++) {
-            source = bufferTable[mode & 1];
-            other = bufferTable[1 - (mode & 1)];
-            for (i = 0, offset = 0; i < *(int *)((char *)arg0 + 0xC); offset += 0x18, i++) {
-                fn_8029DB78(arg0, (void *)((unsigned long)source + offset), i, mode);
-                row = (GridRecord_8029D644 *)(other + offset);
-                {
-                    float f1 = *(float *)(other + offset);
-                    unsigned int flag = (unsigned int)(i > 0);
-                    float f5 = row->f14;
-                    float f4 = row->f10;
-                    float f2 = row->f4;
-                    float f3 = row->f8;
-                    int field = row->fieldC;
-                    fn_802C8E00(field, flag, f1, f2, f3, f4, f5);
-                }
-                row = (GridRecord_8029D644 *)(source + offset);
-                {
-                    float f1 = row->f0;
-                    unsigned int flag = (unsigned int)(i > 0);
-                    float f5 = row->f14;
-                    float f4 = row->f10;
-                    float f2 = row->f4;
-                    float f3 = row->f8;
-                    int field = row->fieldC;
-                    fn_802C8E00(field, flag, f1, f2, f3, f4, f5);
-                }
-            }
+    bufferTable = buffers;
+    for (mode = 1; mode < (*((int *) (((char *) arg0) + 0x10))); mode++)
+    {
+      source = bufferTable[mode & 1];
+      other = bufferTable[1 - (mode & 1)];
+      for (i = 0, offset = 0; i < (*((int *) (((char *) arg0) + 0xC))); offset += 0x18, i++)
+      {
+        fn_8029DB78(arg0, (void *) (((unsigned long) source) + offset), i, mode);
+        row = (GridRecord_8029D644 *) (other + offset);
+        {
+          float f1 = *((float *) (other + offset));
+          unsigned int flag = (unsigned int) (i > 0);
+          float f5 = row->f14;
+          float f4 = row->f10;
+          float f2 = row->f4;
+          float f3 = row->f8;
+          int field = row->fieldC;
+          fn_802C8E00(field, flag, f1, f2, f3, f4, f5);
         }
-        DrawList_endMeshPass();
+        row = (GridRecord_8029D644 *) (source + offset);
+        {
+          float f1 = row->f0;
+          unsigned int flag = (unsigned int) (i > 0);
+          float f5 = row->f14;
+          float f4 = row->f10;
+          float f2 = row->f4;
+          float f3 = row->f8;
+          int field = row->fieldC;
+          fn_802C8E00(field, flag, f1, f2, f3, f4, f5);
+        }
+      }
+
     }
-    DrawList_RestoreNormalMode();
+
+    DrawList_endMeshPass();
+  }
+  DrawList_RestoreNormalMode();
 }
 
 extern void fn_8029E49C(int, void *, int);
@@ -1300,24 +1306,35 @@ extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
 extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
-#pragma scheduling invalid_target
-void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3) {
-    int stride;
-    short *data;
-    int index;
-    float val;
-    int cvt;
-    int out;
-    int low = -32768;
-    stride = *(int *)((char *)arg0 + 0xC);
-    data = *(short **)((char *)arg0 + 4);
-    index = arg1 + arg2 * stride;
-    val = lbl_8056469C * arg3 + (float)data[index];
-    cvt = (int)val;
-    if (cvt > -32768) low = cvt;
-    out = 32767;
-    if (low < 32767) out = low;
-    data[index] = out;
+#pragma push
+#pragma scheduling 603
+void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3)
+{
+  int low = -32768;
+  volatile unsigned int stride;
+  short *data;
+  int index;
+  float val;
+  int cvt;
+  
+  stride = *((int *) (((char *) arg0) + 0xC));
+  data = *((short **) (((char *) arg0) + 4));
+  index = arg1 + (arg2 * stride);
+  val = (lbl_8056469C * arg3) + ((float) data[index]);
+  cvt = (int) val;
+  if (cvt > (-32768))
+  {
+    if (1)
+    {
+    }
+    low = cvt;
+  }
+  cvt = 32767;
+  if (low < 32767)
+  {
+    cvt = low;
+  }
+  data[index] = cvt;
 }
 int fn_8029DFE0(void *arg0, void *arg1) {
     extern float lbl_805646A0, lbl_8056465C, lbl_80564634;
@@ -1524,6 +1541,8 @@ void fn_8029E49C(int unused, void *arg1, int arg2)
   }
 }
 
+#pragma push
+#pragma scheduling 603
 void *fn_8029E754(void *arg0, void *arg1, int arg2) {
     float *out;
     float *in;
@@ -1531,7 +1550,7 @@ void *fn_8029E754(void *arg0, void *arg1, int arg2) {
     float v[3];
     float q[3];
     float x, y, z;
-    float a, b, c, d, e, f;
+    float b, c, d, e, f;
     float qx, qy, qz;
     float half;
     float scale;
@@ -1548,20 +1567,20 @@ void *fn_8029E754(void *arg0, void *arg1, int arg2) {
     v[0] = in[5];
     v[1] = lbl_80564628;
     v[2] = in[6];
-    a = x + u[0];
+    half = x + u[0];
     b = y + u[1];
     c = z + u[2];
-    d = b + v[1];
-    e = a + v[0];
+    d = v[1] + b;
+    e = half + v[0];
     f = c + v[2];
     qx = scale * (d - y);
     qy = scale * (e - x);
     qz = scale * (f - z);
     out[0] = x;
-    out[1] = y;
     out[2] = z;
-    out[3] = a;
+    out[1] = y;
     out[4] = b;
+    out[3] = half;
     out[5] = c;
     out[6] = x + v[0];
     out[7] = y + v[1];
@@ -1573,12 +1592,13 @@ void *fn_8029E754(void *arg0, void *arg1, int arg2) {
     q[1] = y + qx;
     q[2] = z + qz;
     out[12] = q[0];
-    out[13] = q[1];
     out[14] = q[2];
+    out[13] = q[1];
     out[15] = PSQUATMultiply(out, out + 12);
     ((int *)arg0)[16] = (int)RegisterTextureByName(arg2, 0);
     return arg0;
 }
+#pragma pop
 void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888(void *self, int shouldDelete) {
     /* Destroys a J2DAnmTexPatternTIMGPointer instance and optionally deletes it. */
     if (self != 0) {
@@ -1596,9 +1616,6 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802C8E00(int, unsigned int, float, float, float, float, float);
 extern float lbl_80564658, lbl_8056465C;
-#pragma push
-#pragma processor 750
-#pragma scheduling invalid_target
 void fn_8029E8E0(float *arg0, int arg1) {
     extern void PSVECNormalize(float *, float *);
     extern double fn_8002F234(float);
@@ -1607,14 +1624,14 @@ void fn_8029E8E0(float *arg0, int arg1) {
     struct ReverseVec3 center;
     struct Vec3 diff;
     struct Vec3 sp8;
-    float radius, norm, f31, f30;
+    float f31, f30, radius, norm;
     float cx, cy, cz;
     int i;
     int a, b;
     fn_802C8BD0(*(int *)((char *)arg0 + 0x40));
-    if (fn_802C8DBC(4) != 0) {
+    if (beginDrawListPass(4) != 0) {
         struct ReverseVec3 *view;
-        view = (struct ReverseVec3 *)((char *)fn_802C86DC() + 0x24);
+        view = (struct ReverseVec3 *)((char *)DrawList_getCurrentMatrix() + 0x24);
         center = *view;
         f30 = lbl_80564658;
         i = 0;
@@ -1634,8 +1651,8 @@ void fn_8029E8E0(float *arg0, int arg1) {
                 float z2 = sp8.z * sp8.z;
                 float x2 = sp8.x * sp8.x;
                 float y = f30 + sp8.y;
-                float len2 = x2 + z2;
-                radius = y * y + len2;
+                y *= y;
+                radius = y + (x2 + z2);
                 norm = (float)fn_8002F234(radius);
                 norm = f31 / norm;
                 a = (i > 1);
@@ -1648,9 +1665,9 @@ void fn_8029E8E0(float *arg0, int arg1) {
             i++;
             arg0 += 3;
         } while ((unsigned int)i < 4);
-        fn_802C8E48();
+        DrawList_endMeshPass();
     }
-    fn_802C8D74();
+    DrawList_RestoreNormalMode();
 }
 #pragma pop
 extern void fn_8029EC64(void *, void *, int);
@@ -1850,16 +1867,16 @@ void fn_8029EC64(void *area, void *arg1, int arg2)
     m10 = f[3];
     m00 = f[0];
     m20 = f[6];
-    s.sp14 = (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[2] * m20) + (((*new_var) * m00) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * (new_var3 = m10)));
+    s.sp14 = (m[2] * m20) + (((*new_var) * m00) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * (new_var3 = m10)));
     m11 = f[4];
     m01 = f[1];
     m21 = f[7];
-    s.sp18 = (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[2] * m21) + (((*new_var) * m01) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * m11));
+    s.sp18 = (m[2] * m21) + (((*new_var) * m01) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * m11));
     m12 = f[5];
     m02 = f[2];
     m22 = f[8];
     new_var2 = ((char *) arg1) + (arg2 * 0x3C);
-    s.sp1C = (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[2] * m22) + (((*new_var) * m02) + (((float *) (new_var2 + 0x70))[1] * m12));
+    s.sp1C = (m[2] * m22) + (((*new_var) * m02) + (m[1] * m12));
   }
   temp_f2 = s.sp18;
   temp_f1 = s.sp1C;
