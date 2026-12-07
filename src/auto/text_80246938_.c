@@ -578,8 +578,6 @@ extern s32 lbl_8055B860;
 extern s32 ArtSetGet(void *);
 extern s32 fn_80246938(void);
 
-#pragma push
-#pragma scheduling 603
 s32 fn_80246AE8(void) {
     struct Header {
         s32 v[5];
