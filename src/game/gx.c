@@ -1278,9 +1278,9 @@ void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
     extern char lbl_804C97D0;
     volatile unsigned char *p = (volatile unsigned char *)&lbl_804C97D0;
     p[7] = 0xFF;
-    p[4] = a;
     p[5] = b;
     p[6] = c;
+    p[4] = a;
     p[0x5C] = 1;
 }
 void fn_802D0188(unsigned char a, unsigned char b, unsigned char c) {
@@ -2396,16 +2396,16 @@ extern unsigned char lbl_8055FD19;
 extern Mtx24_802D1C04 lbl_802FAC90;
 extern float lbl_80564F90, lbl_80564FD8, lbl_80564F88;
 #pragma push
-#pragma dont_inline on
+#pragma scheduling on
+#pragma dont_inline off
 void fn_802D1C04(void)
 {
-  unsigned char *base = (unsigned char *) lbl_804C5650;
-  if ((*((unsigned char *) (&lbl_8055FD70))) != 0)
+  if ((unsigned char)lbl_8055FD70 != 0)
   {
     Xform_802D1C04 inv;
     Xform_802D1C04 comb;
-    Xform_802D1C04 rel;
     float texMtx[12];
+    Xform_802D1C04 rel;
     Xform_802D1C04 relInv;
     Xform_802D1C04 view;
     float viewMtx[12];
@@ -2415,162 +2415,119 @@ void fn_802D1C04(void)
     Mtx33_802D1C04 rot;
     float nrm[12];
     Mtx24_802D1C04 tex;
-    Xform_802D1C04 *src = (Xform_802D1C04 *) (base + 0x70);
+    Xform_802D1C04 *src;
     Xform_802D1C04 *b;
-    float t;
-    float __repair_t_1;
-    float k;
-    inv.r = src->r;
+
     lbl_8055FD70 = 0;
-    t = (0, inv.r.m[1]); inv.r.m[1] = inv.r.m[3]; inv.r.m[3] = t;
-    __repair_t_1 = inv.r.m[2]; inv.r.m[2] = inv.r.m[6]; inv.r.m[6] = __repair_t_1;
-    t = inv.r.m[5]; inv.r.m[5] = inv.r.m[7]; inv.r.m[7] = t;
-    if ((&src->t) == (&inv.t))
-    {
-      float x = (src->t.z * src->r.m[1]) + ((src->t.x * src->r.m[0]) + (src->t.y * src->r.m[2]));
-      float y = (src->t.z * src->r.m[4]) + ((src->t.x * src->r.m[3]) + (src->t.y * src->r.m[5]));
-      float z = (src->t.z * src->r.m[7]) + ((src->t.x * src->r.m[6]) + (src->t.y * src->r.m[8]));
-      inv.t.x = x;
-      inv.t.y = y;
-      inv.t.z = z;
-    }
-    else
-    {
-      float x = (src->r.m[1] * src->t.z) + (((0, src->t.x * src->r.m[0])) + (src->r.m[2] * src->t.y));
-      float y = (src->t.z * src->r.m[4]) + ((src->t.x * src->r.m[3]) + (src->t.y * src->r.m[5]));
-      float z = (src->t.z * src->r.m[7]) + ((src->t.y * ((0, src->r.m[8]))) + (src->t.x * ((0, src->r.m[6]))));
-      inv.t.x = x;
-      inv.t.y = y;
-      inv.t.z = z;
+    inv.r = ((Xform_802D1C04 *)sViewTo_802D18E8)->r;
+    mtx33Transpose_802D1C04(inv.r.m);
+    src = (Xform_802D1C04 *)sViewTo_802D18E8;
+    if (&inv.t == &src->t) {
+      float tx, ty, tz;
+      float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+      m10 = src->r.m[1]; m11 = src->r.m[4]; m12 = src->r.m[7];
+      m00 = src->r.m[0]; m01 = src->r.m[3]; m02 = src->r.m[6];
+      m20 = src->r.m[2]; m21 = src->r.m[5]; m22 = src->r.m[8];
+      tx = src->t.x; ty = src->t.y; tz = src->t.z;
+      inv.t.x = tz * m20 + (tx * m00 + ty * m10);
+      inv.t.y = tz * m21 + (tx * m01 + ty * m11);
+      inv.t.z = tz * m22 + (tx * m02 + ty * m12);
+    } else {
+      float tx, ty, tz;
+      float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+      m10 = src->r.m[1]; m11 = src->r.m[4]; m12 = src->r.m[7];
+      m00 = src->r.m[0]; m01 = src->r.m[3]; m02 = src->r.m[6];
+      m20 = src->r.m[2]; m21 = src->r.m[5]; m22 = src->r.m[8];
+      tx = src->t.x; ty = src->t.y; tz = src->t.z;
+      inv.t.x = tz * m20 + (tx * m00 + ty * m10);
+      inv.t.y = tz * m21 + (tx * m01 + ty * m11);
+      inv.t.z = tz * m22 + (tx * m02 + ty * m12);
     }
     inv.t.x *= lbl_80564F90;
     inv.t.y *= lbl_80564F90;
     inv.t.z *= lbl_80564F90;
-    b = (Xform_802D1C04 *) (base + 0x40);
+    b = (Xform_802D1C04 *)sViewFrom_802D18E8;
     transformPoint(&comb.t, &b->t, &inv);
     fn_80015B20(&comb, b, &inv);
-    fn_802D0DD4((unsigned char *) lbl_804C5650, &comb);
-    GXLoadPosMtxImm((unsigned char *) lbl_804C5650, 0);
+    transformToGXPosMtx(sBssHead_802D18E8, &comb);
+    GXLoadPosMtxImm(sBssHead_802D18E8, 0);
     if (lbl_8055FD19 != 0)
     {
       lbl_8055FD19 = 0;
       GXSetCurrentMtx(0);
     }
-    switch (*((int *) (base + 0xB4)))
+    switch (*(int *)(sBssGap_B0_802CF850 + 4))
     {
       case 2:
-
       case 3:
-        fn_802C8588(&rel, &src->t, &b->t);
-        relInv.r = rel.r;
-        relInv.r.m[1] = relInv.r.m[3];
-        t = relInv.r.m[1];
-        relInv.r.m[3] = t;
-        relInv.r.m[2] = relInv.r.m[6];
-        t = relInv.r.m[2];
-        relInv.r.m[6] = t;
-        t = relInv.r.m[5];
-        relInv.r.m[5] = relInv.r.m[7];
-        relInv.r.m[7] = t;
-        if ((&relInv.t) == (&rel.t))
-      {
-        float x = (rel.t.z * rel.r.m[1]) + ((rel.t.x * rel.r.m[0]) + (rel.t.y * rel.r.m[2]));
-        float y = (rel.t.z * rel.r.m[4]) + ((rel.t.y * rel.r.m[5]) + (rel.t.x * rel.r.m[3]));
-        float z = (rel.t.z * rel.r.m[7]) + ((rel.r.m[6] * rel.t.x) + (rel.t.y * ((0, rel.r.m[8]))));
-        relInv.t.x = x;
-        relInv.t.y = y;
-        relInv.t.z = z;
-      }
-      else
-      {
-        float x = (rel.t.z * rel.r.m[1]) + ((rel.t.x * rel.r.m[0]) + (rel.t.y * rel.r.m[2]));
-        float y = (rel.t.z * rel.r.m[4]) + ((rel.t.x * rel.r.m[3]) + (rel.t.y * rel.r.m[5]));
-        float z = (rel.t.z * rel.r.m[7]) + ((rel.t.x * rel.r.m[6]) + (rel.t.y * rel.r.m[8]));
-        relInv.t.x = x;
-        relInv.t.y = y;
-        relInv.t.z = z;
-      }
+        fn_802C8588(&rel, &((Xform_802D1C04 *)sViewTo_802D18E8)->t, &((Xform_802D1C04 *)sViewFrom_802D18E8)->t);
+        *(double *)&relInv.r.m[0] = *(double *)&rel.r.m[0];
+        *(int *)&relInv.r.m[2] = *(int *)&rel.r.m[2];
+        *(double *)&relInv.r.m[3] = *(double *)&rel.r.m[3];
+        *(int *)&relInv.r.m[5] = *(int *)&rel.r.m[5];
+        *(double *)&relInv.r.m[6] = *(double *)&rel.r.m[6];
+        *(int *)&relInv.r.m[8] = *(int *)&rel.r.m[8];
+        mtx33Transpose_802D1C04(relInv.r.m);
+        if (&relInv.t == &rel.t) {
+          float tx, ty, tz;
+          float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+          m10 = rel.r.m[1]; m11 = rel.r.m[4]; m12 = rel.r.m[7];
+          m00 = rel.r.m[0]; m01 = rel.r.m[3]; m02 = rel.r.m[6];
+          m20 = rel.r.m[2]; m21 = rel.r.m[5]; m22 = rel.r.m[8];
+          tx = rel.t.x; ty = rel.t.y; tz = rel.t.z;
+          relInv.t.x = tz * m20 + (tx * m00 + ty * m10);
+          relInv.t.y = tz * m21 + (tx * m01 + ty * m11);
+          relInv.t.z = tz * m22 + (tx * m02 + ty * m12);
+        } else {
+          float tx, ty, tz;
+          float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+          m10 = rel.r.m[1]; m11 = rel.r.m[4]; m12 = rel.r.m[7];
+          m00 = rel.r.m[0]; m01 = rel.r.m[3]; m02 = rel.r.m[6];
+          m20 = rel.r.m[2]; m21 = rel.r.m[5]; m22 = rel.r.m[8];
+          tx = rel.t.x; ty = rel.t.y; tz = rel.t.z;
+          relInv.t.x = tz * m20 + (tx * m00 + ty * m10);
+          relInv.t.y = tz * m21 + (tx * m01 + ty * m11);
+          relInv.t.z = tz * m22 + (tx * m02 + ty * m12);
+        }
         relInv.t.x *= lbl_80564F90;
         relInv.t.y *= lbl_80564F90;
-        do
-      {
-        relInv.t.z *= lbl_80564F90; b = (Xform_802D1C04 *) (base + 0x40);
+        relInv.t.z *= lbl_80564F90;
+        b = (Xform_802D1C04 *)sViewFrom_802D18E8;
         transformPoint(&view.t, &b->t, &relInv);
         fn_80015B20(&view, b, &relInv);
-        fn_802D0DD4(viewMtx, &view);
+        transformToGXPosMtx(viewMtx, &view);
         PSMTXTranspose(viewMtx, texMtx);
         PSMTXScale(scale, lbl_80564F94, lbl_80564FD8, lbl_80564F88);
-      }
-      while (0);
         PSMTXRotRad(trans, lbl_80564F94, lbl_80564F94, lbl_80564F8C);
         PSMTXConcat(trans, scale, proj);
         GXLoadTexMtxImm(texMtx, 0x2A, 0);
-        GXLoadTexMtxImm(proj, 0x4C, k * 0);
+        GXLoadTexMtxImm(proj, 0x4C, 0);
         break;
 
       case 1:
-
       case 5:
-        if (&inv)
-      {
+        b = (Xform_802D1C04 *)sViewFrom_802D18E8;
         rot = b->r;
-        t = rot.m[1];
-        rot.m[1] = rot.m[3];
-        rot.m[3] = t;
-        t = rot.m[2];
-        rot.m[2] = rot.m[6];
-        rot.m[6] = t;
-        t = rot.m[5];
-        rot.m[5] = rot.m[7];
-        rot.m[7] = t;
-        k = lbl_80564F94;
+        mtx33Transpose_802D1C04(rot.m);
         tex = lbl_802FAC90;
-        tex.m[0][0] = k * rot.m[0];
-        tex.m[0][1] = k * rot.m[1];
-        tex.m[0][2] = k * rot.m[2];
-        tex.m[1][0] = k * rot.m[3];
-        tex.m[1][1] = k * rot.m[4];
-        tex.m[1][2] = k * rot.m[5];
+        tex.m[0][0] = 0.5f * rot.m[0];
+        tex.m[0][1] = 0.5f * rot.m[1];
+        tex.m[0][2] = 0.5f * rot.m[2];
+        tex.m[1][0] = 0.5f * rot.m[3];
+        tex.m[1][1] = 0.5f * rot.m[4];
+        tex.m[1][2] = 0.5f * rot.m[5];
         GXLoadTexMtxImm(&tex, 0x2A, 1);
         break;
-      }
-      else
-      {
-        rot = b->r;
-        t = rot.m[1];
-        rot.m[1] = rot.m[3];
-        rot.m[3] = t;
-        t = rot.m[2];
-        rot.m[2] = rot.m[6];
-        rot.m[6] = t;
-        t = rot.m[5];
-        rot.m[5] = rot.m[7];
-        rot.m[7] = t;
-        k = lbl_80564F94;
-        tex = lbl_802FAC90;
-        tex.m[0][0] = k * rot.m[0];
-        tex.m[0][1] = k * rot.m[1];
-        tex.m[0][2] = k * rot.m[2];
-        tex.m[1][0] = k * rot.m[3];
-        tex.m[1][1] = k * rot.m[4];
-        tex.m[1][2] = k * rot.m[5];
-        GXLoadTexMtxImm(&tex, 0x2A, 1);
-        break;
-      }
 
       case 4:
-        fn_802D18E8();
+        gxSetupSceneLights();
         break;
-
-      case 6:
-        break;
-
     }
 
-    fn_802D0DD4(nrm, b);
-    nrm[3] = (nrm[7] = (nrm[11] = lbl_80564F88));
+    transformToGXPosMtx(nrm, (Xform_802D1C04 *)sViewFrom_802D18E8);
+    nrm[3] = nrm[7] = nrm[11] = lbl_80564F88;
     GXLoadNrmMtxImm(nrm, 0);
-    if ((*((int *) (base + 0xB4))) == 2)
+    if (*(int *)(sBssGap_B0_802CF850 + 4) == 2)
     {
       fn_802D1B58();
     }
