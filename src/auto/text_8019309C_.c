@@ -3876,7 +3876,7 @@ void fn_80198530(void *arg0)
   {
     f30 = f30 * lbl_8056227C;
   }
-  fn_801941A8(arg0, f30);
+      smoothSteeringToward(arg0, f30);
   fn_80194170(arg0, *((float *) (&s[0x10])));
   fn_801942B8(arg0, *((float *) (&s[0xc])));
   if ((*((int *) (&s[8]))) == 1)
