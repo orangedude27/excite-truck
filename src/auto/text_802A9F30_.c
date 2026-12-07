@@ -225,6 +225,7 @@ extern float lbl_80564A38;
 extern float lbl_8055CC68;
 #pragma push
 #pragma processor 750
+#pragma opt_propagation off
 void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     Vec arr[2];
     Vec best[2];
