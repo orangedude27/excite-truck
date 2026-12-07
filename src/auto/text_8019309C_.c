@@ -1726,7 +1726,7 @@ void fn_80195830(void *arg0) {
     struct Fields { unsigned char pad[0x20]; float x; float y; unsigned char mid[0x18]; float outX; float outY; };
     struct Fields* obj = (struct Fields*)arg0;
     float length, denominator, scale;
-    ((void (*)(void*, void*))updateAIDriverTarget)(arg0, (void*)((unsigned long)arg0 + 0x20));
+    ((void (*)(void*, void*))fn_80195654)(arg0, (void*)((unsigned long)arg0 + 0x20));
     fn_801933FC(obj, &obj->x);
     obj->outX = obj->x;
     obj->outY = obj->y;
