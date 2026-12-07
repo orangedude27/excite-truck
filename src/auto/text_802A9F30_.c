@@ -223,6 +223,18 @@ extern float lbl_80564A30;
 extern float lbl_80564A34;
 extern float lbl_80564A38;
 extern float lbl_8055CC68;
+static inline void transform_802AA25C(float *m, float *src, float *dst) {
+    if (src == dst) {
+        float x = dst[0], y = dst[1], z = dst[2];
+        dst[0] = z * m[6] + (x * m[0] + y * m[3]);
+        dst[1] = z * m[7] + (x * m[1] + y * m[4]);
+        dst[2] = z * m[8] + (x * m[2] + y * m[5]);
+    } else {
+        dst[0] = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+        dst[1] = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+        dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+    }
+}
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
