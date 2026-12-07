@@ -622,9 +622,9 @@ void fn_8005E09C(s32 port)
   OSRestoreInterrupts(irq);
   if ((*((u16 *) (new_var + 0x852))) > 600)
   {
-    WPADCB *p4 = lbl_8038F4F0[port];
+    p2 = lbl_8038F4F0[port];
     irq = OSDisableInterrupts();
-    *((u8 *) (((u8 *) p4) + 0x851)) = 0;
+    *((u8 *) (((u8 *) p2) + 0x851)) = 0;
     OSRestoreInterrupts(irq);
   }
   if (changed != 0)
@@ -7562,35 +7562,35 @@ u16 _WUDGetNotAckedSize(s8 handle) {
     return 0;
 }
 u8 _WUDGetLinkNumber(void) { return 0; }
-void __a1_22_ack(u8 chan, u8* pReport)
+void WPADiHandleAckReport(u8 chan, u8* pReport)
 {
-    const char* strBase = (const char*)lbl_80312338;
+    const char* msgBase = (const char*)lbl_80312338;
     WPADCB* pCB;
     BOOL intr;
-    volatile u8* pBuf;
+    volatile u8* pRxBuf;
     u32 offset;
-    u8 type;
-    u8 ext;
+    u8 ackedRptId;
+    u8 errCode;
     s32 status;
 
     intr = OSDisableInterrupts();
-    DBPrintf_80068D68(strBase + 0x3E0);
+    DBPrintf_80068D68(msgBase + 0x3E0);
     pCB = lbl_8038F4F0[(u8)chan];
-    pBuf = (volatile u8*)pCB->rxBufs[*(u8*)((u8*)pCB + 0x806)];
+    pRxBuf = (volatile u8*)pCB->rxBufs[*(u8*)((u8*)pCB + 0x806)];
     for (offset = 0; offset < 96; offset++) {
-        pBuf[offset] = 0;
+        pRxBuf[offset] = 0;
     }
-    *(u16*)pBuf = ((u16)pReport[1] | ((u16)pReport[2] << 8)) & 0x9F1F;
-    type = pReport[3];
-    ext = pReport[4];
-    DBPrintf_80068D68(strBase + 0x3F0, type, ext);
-    status = (ext == 0) ? 0 : -3;
-    ((volatile s8*)pBuf)[0x29] = -2;
-    pBuf[0x28] = pCB->UNK_0x801;
-    if (ext) {
-        DBPrintf_80068D68(strBase + 0x41C, type, ext);
+    *(u16*)pRxBuf = ((u16)pReport[1] | ((u16)pReport[2] << 8)) & 0x9F1F;
+    ackedRptId = pReport[3];
+    errCode = pReport[4];
+    DBPrintf_80068D68(msgBase + 0x3F0, ackedRptId, errCode);
+    status = (errCode == 0) ? 0 : -3;
+    ((volatile s8*)pRxBuf)[0x29] = -2;
+    pRxBuf[0x28] = pCB->UNK_0x801;
+    if (errCode) {
+        DBPrintf_80068D68(msgBase + 0x41C, ackedRptId, errCode);
     }
-    if (*(u8*)((u8*)pCB + 0x8C7) == type) {
+    if (*(u8*)((u8*)pCB + 0x8C7) == ackedRptId) {
         WPADCallback callback = pCB->readCB;
         if (callback) {
             callback(chan, status);
@@ -7598,7 +7598,7 @@ void __a1_22_ack(u8 chan, u8* pReport)
         }
         *(u32*)((u8*)pCB + 0x7FC) = 0;
     } else {
-        DBPrintf_80068D68(strBase + 0x44C);
+        DBPrintf_80068D68(msgBase + 0x44C);
     }
     *((u8*)pCB + 0x806) = !*((u8*)pCB + 0x806);
     OSRestoreInterrupts(intr);
