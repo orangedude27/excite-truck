@@ -3484,62 +3484,62 @@ extern u8 lbl_8055E308;
 /* Draws the challenge level-select menu HUD. */
 /* Draws the challenge level-select menu (vtable slot 0x44). */
 extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
- struct M{virtual void f0();virtual void*f1(const char*);virtual void*f2(const char*);virtual void*f3(const char*);};
- struct N{virtual void g0();virtual void g1();virtual void g2();virtual void g3();virtual const char*g4(const char*,s32);};
- struct H{s32 v; s32 p[7]; N*n;};
- struct E{virtual void h0();virtual void h1();virtual void h2();virtual void h3();virtual void h4();virtual void h5();virtual void h6();virtual void h7();virtual void h8();virtual void h9();virtual void ha();virtual void hb();virtual void hc();virtual void hd();virtual void he();virtual void hf();virtual void hg();virtual void hh();virtual void hi();virtual void hj();virtual void hk();virtual s32 label();};
- struct P{s32 x; s32 y;};
- struct R{s32 a; P p; s32 d; f32 e; s32 f; u32 c; s32 h;};
- struct R7{s32 a; P p; s32 d; f32 e; f32 f; u32 c;};
-#define FX(r)(*(f32*)&(r).p.x)
-#define FY(r)(*(f32*)&(r).p.y)
- char*uiNames=(char*)lbl_8032F588; H*h; void*elem1,*elem2,*selBut,*arrow; R7 markerLocked,markerUnlocked,sel; R entry; char nameBuf[10]; f32 pulse; u8 pulseAlpha;
+ struct UiManager {virtual void m0();virtual void *getText(const char *);virtual void *getBarTop(const char *);virtual void *getBarSel(const char *);};
+ struct ContestNames {virtual void g0();virtual void g1();virtual void g2();virtual void g3();virtual const char *eventName(const char *, s32);};
+ struct ContestRec {s32 index; s32 pad[7]; ContestNames *names;};
+ struct SubTask {virtual void h0();virtual void h1();virtual void h2();virtual void h3();virtual void h4();virtual void h5();virtual void h6();virtual void h7();virtual void h8();virtual void h9();virtual void ha();virtual void hb();virtual void hc();virtual void hd();virtual void he();virtual void hf();virtual void hg();virtual void hh();virtual void hi();virtual void hj();virtual void hk();virtual s32 label();};
+ struct Pos {s32 x; s32 y;};
+ struct EntryIcon {s32 unk0; Pos pos; s32 unk10; f32 scaleX; s32 unk18; u32 color; s32 unk1C;};
+ struct SelIcon {s32 unk0; Pos pos; s32 unk10; f32 scaleX; f32 scaleY; u32 color;};
+#define FX(r)(*(f32*)&(r).pos.x)
+#define FY(r)(*(f32*)&(r).pos.y)
+ char *uiNames=(char*)lbl_8032F588; ContestRec *h; void *elem1,*elem2,*selBut,*arrow; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char nameBuf[10]; f32 pulse; u8 pulseAlpha;
  if(*((u8*)menu+6)!=0){s32 body=getLocalizedText(uiNames+0x680);s32 head=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(head,body);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
-  fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
-  fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
-  h=(H*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
-  ((M*)lbl_8055E2E0)->f1(uiNames+0x694); fn_801476C4();
-  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(uiNames+0x6AC,fn_80012910(h->v)));
-  ((M*)lbl_8055E2E0)->f1(uiNames+UI_CONTINUE); fn_801476C4();
-  elem1=((M*)lbl_8055E2E0)->f1(&lbl_8055A130); elem2=((M*)lbl_8055E2E0)->f1(&lbl_8055A138);
-  selBut=((M*)lbl_8055E2E0)->f3(&lbl_8055A140); arrow=((M*)lbl_8055E2E0)->f3(uiNames+0x6BC);
+  fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
+  fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
+  h=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
+  ((UiManager*)lbl_8055E2E0)->getText(uiNames+0x694); fn_801476C4();
+  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,h->names->eventName(uiNames+0x6AC,fn_80012910(h->index)));
+  ((UiManager*)lbl_8055E2E0)->getText(uiNames+UI_CONTINUE); fn_801476C4();
+  elem1=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A130); elem2=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A138);
+  selBut=((UiManager*)lbl_8055E2E0)->getBarSel(&lbl_8055A140); arrow=((UiManager*)lbl_8055E2E0)->getBarSel(uiNames+0x6BC);
   if(elem1!=0&&elem2!=0){
    s32 i=1; s32 notPicked; s32 itemOffset=4;
    for(;i<=*(s32*)(lbl_8042FDEC+4);itemOffset+=4,i++){
-    R*src;
+    EntryIcon *src;
     ((void(*)(char*,s32,const char*,...))boundedSprintf)(nameBuf,10,&lbl_8055A148,i);
-    src=(R*)((M*)lbl_8055E2E0)->f1(nameBuf);
+    src=(EntryIcon*)((UiManager*)lbl_8055E2E0)->getText(nameBuf);
     if(src!=0){
      f32 dy,dx; entry=*src;
-     dx=FX(entry)-*(f32*)&((R*)elem1)->p.x; dy=FY(entry)-*(f32*)&((R*)elem1)->p.y;
-     sel=*(R7*)selBut; notPicked=(i!=*(s32*)((u8*)menu+8));
-     if(i>fn_80160CE4()&&i!=*(s32*)(lbl_8042FDEC+4))sel.c=0x55FFFFFF;
+     dx=FX(entry)-*(f32*)&((EntryIcon*)elem1)->pos.x; dy=FY(entry)-*(f32*)&((EntryIcon*)elem1)->pos.y;
+     sel=*(SelIcon*)selBut; notPicked=(i!=*(s32*)((u8*)menu+8));
+     if(i>fn_80160CE4()&&i!=*(s32*)(lbl_8042FDEC+4))sel.color=0x55FFFFFF;
      FY(sel)+=dy; FX(sel)+=dx; fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
-     if(i>fn_80160CE4()&&i<*(s32*)(lbl_8042FDEC+4))entry.c=((R*)elem2)->c; else entry.c=((R*)elem1)->c;
+     if(i>fn_80160CE4()&&i<*(s32*)(lbl_8042FDEC+4))entry.color=((EntryIcon*)elem2)->color; else entry.color=((EntryIcon*)elem1)->color;
      pulseAlpha=0xFF; pulse=0.0f;
      if(i==*(s32*)((u8*)menu+8)){
-      computeHighlightPulse(&pulseAlpha,&pulse,&entry.c,1);
-      FX(sel)-=0.5f*sel.e*pulse; FY(sel)-=0.5f*sel.f*pulse;
-      sel.e=sel.e*(1.0f+pulse); sel.f=sel.f*(1.0f+pulse);
-      sel.c=(sel.c&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.c&0xFFFF);
+      computeHighlightPulse(&pulseAlpha,&pulse,&entry.color,1);
+      FX(sel)-=0.5f*sel.scaleX*pulse; FY(sel)-=0.5f*sel.scaleY*pulse;
+      sel.scaleX=sel.scaleX*(1.0f+pulse); sel.scaleY=sel.scaleY*(1.0f+pulse);
+      sel.color=(sel.color&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.color&0xFFFF);
       fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
      }
      if(i!=*(s32*)(lbl_8042FDEC+4)){
       if(i<fn_80160CE4()){
-       markerUnlocked=*(R7*)arrow; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
+       markerUnlocked=*(SelIcon*)arrow; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
        fn_80147940(lbl_8055E2E0,&markerUnlocked,uiNames+0x6D8,2);
       }else{
-       bool unlocked=(i<=fn_80160CE4()); markerLocked=*(R7*)arrow; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
-       if(!unlocked)markerLocked.c=0x55FFFFFF;
+       bool unlocked=(i<=fn_80160CE4()); markerLocked=*(SelIcon*)arrow; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
+       if(!unlocked)markerLocked.color=0x55FFFFFF;
        fn_80147940(lbl_8055E2E0,&markerLocked,uiNames+0x6D8,3);
       }
      }
      if(i<*(s32*)(lbl_8042FDEC+4)){
-      E*e=*(E**)(*(s32*)lbl_8042FDEC+itemOffset);
-      ((void(*)(R*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,e->label());
-     }else ((void(*)(R*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,getLocalizedText(uiNames+0x66C));
+      SubTask *e=*(SubTask**)(*(s32*)lbl_8042FDEC+itemOffset);
+      ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,e->label());
+     }else ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,getLocalizedText(uiNames+0x66C));
     }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,uiNames+0x6E8);}
    }
   }
