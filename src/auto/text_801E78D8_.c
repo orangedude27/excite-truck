@@ -9,6 +9,7 @@ extern long lbl_8055EB0C;
 extern void *lbl_8055EB30;
 extern float lbl_80562DA4;
 extern void *memcpy(void *, const void *, unsigned long);
+extern int getContestSlotEntry(long);
 extern long KERNEL_GetTimeMs(void);
 extern long *operatorNewArray(long, void *);
 extern void fn_8001255C(const char *, float);
@@ -1462,8 +1463,8 @@ void fn_801E96D8(long arg0)
     long tailres;
     void *slotObj;
 
-    contestSlot = (void *)getContestSlotEntry(*(long *)((char *)arg0 + 0x3E4));
     sbase = lbl_80339BA0;
+    contestSlot = (void *)getContestSlotEntry(*(long *)(arg0 + 0x3E4));
     slotObj = *(void **)((char *)contestSlot + 0x20);
     if (((long (*)(void *, void *, long))(*(void ***)slotObj)[6])(slotObj, sbase + 0x1DC, 0) != 0)
     {
