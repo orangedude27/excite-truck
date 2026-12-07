@@ -3885,10 +3885,11 @@ void fn_8011C364(s32);
 #pragma opt_propagation on
 s32 fn_8011BF4C(s32 arg0, s32 arg1, s32 arg2) {
     s32 ret = 0;
+    void *node = (void *)arg1;
     s32 save;
-    if (arg0 != 0 && arg1 != 0 && *(s32 *)(arg1 + 0x18) != 0 && *(s32 *)(arg1 + 0x14) != 0) {
+    if (arg0 != 0 && node != 0 && *(s32 *)((u8 *)node + 0x18) != 0 && *(s32 *)((u8 *)node + 0x14) != 0) {
         save = OSDisableInterrupts();
-        if (fn_8011BC4C((void *)arg0, (void *)arg1) != 0) {
+        if (fn_8011BC4C((void *)arg0, node) != 0) {
             *(s32 *)(arg0 + 0x38) -= 1;
             if ((arg2 & 1) != 0 && *(s32 *)(arg0 + 0x30) == 0) {
                 fn_8011C364(arg0);
