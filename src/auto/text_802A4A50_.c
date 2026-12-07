@@ -81,7 +81,8 @@ void fn_802A5C1C();
 void fn_802A59E0(void);
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
-s32 fn_802A7680(s32);
+#define FN_802A7680_RET s32
+FN_802A7680_RET fn_802A7680(s32);
 extern s32 lbl_8055F894, lbl_8055F898, lbl_8055F89C;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
 s32 fn_802C6CF8(void);
