@@ -26,7 +26,6 @@ extern s32 fn_8021521C(s32, s32, s32);
 #pragma small_data off
 __declspec(section ".data") extern s32 lbl_8034109C;
 #pragma pop
-extern s32 fn_80239E5C(void *, s32);
 extern s32 lbl_8055BB00;
 extern s32 lbl_8055F110;
 extern void *lbl_8055F10C;
