@@ -28,26 +28,30 @@ enum scan_states { start = 0x01, check_for_zero = 0x02, leading_zero = 0x04, nee
 #pragma exceptions on
 extern "C" unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *negative, int *overflow) {
+    /* MSL __strtoul: scan characters from ReadProc (mode 0 = read, 1 = unget)
+     * into an unsigned long in `base` (0 = infer from prefix), at most
+     * max_width chars; report sign, overflow and chars consumed via out
+     * params, returning 0 when the scan fails. */
     int c;
-    int state = 1;
+    int scan_state = start;
     int count = 0;
     int spaces = 0;
-    unsigned long acc = 0;
-    unsigned long limit = 0;
+    unsigned long value = 0;
+    unsigned long value_max = 0;
 
     *overflow = 0;
     *negative = 0;
     if (base < 0 || base == 1 || base > 36 || max_width < 1) {
-        state = 0x40;
+        scan_state = failure;
     } else {
         c = (count++, (*ReadProc)(ReadProcArg, 0, 0));
     }
     if (base != 0) {
-        limit = (unsigned long)-1 / base;
+        value_max = (unsigned long)-1 / base;
     }
-    while (count <= max_width && c != -1 && !(state & 0x60)) {
-        switch (state) {
-        case 1:
+    while (count <= max_width && c != -1 && !(scan_state & (finished | failure))) {
+        switch (scan_state) {
+        case start:
             if (strtoul_isspace(c)) {
                 c = (*ReadProc)(ReadProcArg, 0, 0);
                 spaces++;
@@ -61,77 +65,77 @@ extern "C" unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void
                 c = (*ReadProc)(ReadProcArg, 0, 0);
                 *negative = 1;
             }
-            state = 2;
+            scan_state = check_for_zero;
             break;
-        case 2:
+        case check_for_zero:
             if ((base == 0 || base == 16) && c == '0') {
-                state = 4;
+                scan_state = leading_zero;
                 count++;
                 c = (*ReadProc)(ReadProcArg, 0, 0);
             } else {
-                state = 8;
+                scan_state = need_digit;
             }
             break;
-        case 4:
+        case leading_zero:
             if (c == 'X' || c == 'x') {
                 base = 16;
-                state = 8;
+                scan_state = need_digit;
                 count++;
                 c = (*ReadProc)(ReadProcArg, 0, 0);
             } else {
                 if (base == 0) {
                     base = 8;
                 }
-                state = 0x10;
+                scan_state = digit_loop;
             }
             break;
-        case 8:
-        case 0x10:
+        case need_digit:
+        case digit_loop:
             if (base == 0) {
                 base = 10;
             }
-            if (limit == 0) {
-                limit = (unsigned long)-1 / base;
+            if (value_max == 0) {
+                value_max = (unsigned long)-1 / base;
             }
             if (strtoul_isdigit(c)) {
                 c -= '0';
                 if (c >= base) {
-                    state = (state == 0x10) ? 0x20 : 0x40;
+                    scan_state = (scan_state == digit_loop) ? finished : failure;
                     c += '0';
                     break;
                 }
             } else {
                 if (!strtoul_isalpha(c) || strtoul_toupper(c) - 0x37 >= base) {
-                    if (state == 0x10) {
-                        state = 0x20;
+                    if (scan_state == digit_loop) {
+                        scan_state = finished;
                     } else {
-                        state = 0x40;
+                        scan_state = failure;
                     }
                     break;
                 }
                 c = strtoul_toupper(c) - 0x37;
             }
-            if (acc > limit) {
+            if (value > value_max) {
                 *overflow = 1;
             }
-            acc *= base;
-            if ((unsigned long)c > (unsigned long)-1 - acc) {
+            value *= base;
+            if ((unsigned long)c > (unsigned long)-1 - value) {
                 *overflow = 1;
             }
-            acc += c;
-            state = 0x10;
+            value += c;
+            scan_state = digit_loop;
             count++;
             c = (*ReadProc)(ReadProcArg, 0, 0);
             break;
         }
     }
-    if (!(state & 0x34)) {
-        acc = 0;
+    if (!(scan_state & (leading_zero | digit_loop | finished))) {
+        value = 0;
         *chars_scanned = 0;
     } else {
         *chars_scanned = count + spaces - 1;
     }
     (*ReadProc)(ReadProcArg, c, 1);
-    return acc;
+    return value;
 }
 #pragma pop
