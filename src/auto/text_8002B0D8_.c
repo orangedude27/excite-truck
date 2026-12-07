@@ -110,7 +110,7 @@ volatile char fn_8002B0D8(unsigned char *s)
   {
     skip = 1;
   }
-  *p = (skip) ? (c) : (*((unsigned char *) (c + (*((unsigned int *) ((*((unsigned int *) (base + 0x38))) + 0x10))))));
+  *p = ((c < 0) || (c >= 256)) ? (c) : (((unsigned char *) (*((unsigned int *) ((*((unsigned int *) (base + 0x38))) + 0x10))))[c]);
   p++;
   check:
   c = (signed char) (*p);
@@ -667,15 +667,14 @@ double x, y;
     ax = __fabs(x);
     if (lx == 0) {
         if (ix == 0x7ff00000 || ix == 0 || ix == 0x3ff00000) {
-            z = ax;
-            if (hy < 0) z = pow_one / z;
+            if (hy < 0) z = pow_one / (z = ax);
             if (hx < 0) {
                 if (((ix - 0x3ff00000) | yisint) == 0) {
                     z = (z - z) / (z - z);
                 } else if (yisint == 1)
                     z = -z;
             }
-            return *(double *)&z;
+            return z;
         }
     }
 
@@ -716,12 +715,12 @@ double x, y;
         s_h = ss;
         __LO(s_h) = 0;
         t_h = pow_zero;
-        __HI(t_h) = ((ix >> 1) | 0x20000000) + 0x00080000 + (k << 18);
+        __HI(t_h) = (0x00080000 + (k << 18)) + (((ix >> 1) | 0x20000000));
         t_l = ax - (t_h - pow_bp(k));
-        s_l = v * ((u - s_h * t_h) - s_h * t_l);
+        s_l = v * (t_l * (u - s_h * t_h) - s_h);
         s2 = ss * ss;
         r = s2 * s2 * (pow_L1 + s2 * (pow_L2 + s2 * (pow_L3 + s2 * (pow_L4 + s2 * (pow_L5 + pow_L6 * s2)))));
-        r += s_l * (s_h + ss);
+        r = (s_l * (s_h + ss)) + r;
         s2 = s_h * s_h;
         t_h = pow_three + s2 + r;
         __LO(t_h) = 0;
@@ -1201,61 +1200,76 @@ double __kernel_tan(int iy, double x, double y) {
 
 extern double lbl_802EE748[];
 extern double lbl_80560A48, lbl_80560A50, lbl_80560A58, lbl_80560A60, lbl_80560A68;
+#pragma push
+#pragma opt_propagation off
 double atan(double x) {
-    struct AtanTable {
-        double atanhi[4];
-        double atanlo[4];
-        double aT[11];
+    static const double atanhi[] = {
+        4.63647609000806093515e-01,
+        7.85398163397448278999e-01,
+        9.82793723247329054082e-01,
+        1.57079632679489655800e+00,
     };
-    double w, s1, s2, z, t;
+    static const double atanlo[] = {
+        2.26987774529616870924e-17,
+        3.06161699786838301793e-17,
+        1.39033110312309984516e-17,
+        6.12323399573676603587e-17,
+    };
+    static const double aT[] = {
+        3.33333333333329318027e-01,
+       -1.99999999998764832476e-01,
+        1.42857142725034663711e-01,
+       -1.11111104054623557880e-01,
+        9.09088713343650656196e-02,
+       -7.69187620504482999495e-02,
+        6.66107313738753120669e-02,
+       -5.83357013379057348645e-02,
+        4.97687799461593236017e-02,
+       -3.65315727442169155270e-02,
+        1.62858201153657823623e-02,
+    };
+    double w, s1, s2, z;
     int ix, hx, id;
-    register struct AtanTable *tab = (struct AtanTable *)lbl_802EE748;
     hx = __HI(x);
     ix = hx & 0x7fffffff;
     if (ix >= 0x44100000) {
         if (ix > 0x7ff00000 || (ix == 0x7ff00000 && (__LO(x) != 0)))
             return x + x;
-        if (hx > 0)
-            return tab->atanhi[3] + tab->atanlo[3];
-        else
-            return -tab->atanhi[3] - tab->atanlo[3];
+        if (hx > 0) return atanhi[3] + atanlo[3];
+        else        return -atanhi[3] - atanlo[3];
     }
     if (ix < 0x3fdc0000) {
         if (ix < 0x3e200000) {
-            if (lbl_80560A48 + x > lbl_80560A50)
-                return x;
+            if (lbl_80560A48 + x > lbl_80560A50) return x;
         }
         id = -1;
     } else {
-        t = __fabs(x);
+        x = __fabs(x);
         if (ix < 0x3ff30000) {
             if (ix < 0x3fe60000) {
-                id = 0;
-                x = (lbl_80560A58 * t - lbl_80560A50) / (lbl_80560A58 + t);
+                id = 0; x = (lbl_80560A58 * x - lbl_80560A50) / (lbl_80560A58 + x);
             } else {
-                id = 1;
-                x = (t - lbl_80560A50) / (lbl_80560A50 + t);
+                id = 1; x = (x - lbl_80560A50) / (lbl_80560A50 + x);
             }
         } else {
             if (ix < 0x40038000) {
-                id = 2;
-                x = (t - lbl_80560A60) / (lbl_80560A50 + lbl_80560A60 * t);
+                id = 2; x = (x - lbl_80560A60) / (lbl_80560A50 + lbl_80560A60 * x);
             } else {
-                id = 3;
-                x = lbl_80560A68 / t;
+                id = 3; x = lbl_80560A68 / x;
             }
         }
     }
     z = x * x;
     w = z * z;
-    s1 = z * (tab->aT[0] + w * (tab->aT[2] + w * (tab->aT[4] + w * (tab->aT[6] + w * (tab->aT[8] + w * tab->aT[10])))));
-    s2 = w * (tab->aT[1] + w * (tab->aT[3] + w * (tab->aT[5] + w * (tab->aT[7] + w * tab->aT[9]))));
-    if (id < 0)
-        return x - x * (s1 + s2);
-    z = tab->atanhi[id] - ((x * (s1 + s2) - tab->atanlo[id]) - x);
-    return (hx < 0) ? -z : z;
+    s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));
+    s2 = w * (aT[1] + w * (aT[3] + w * (aT[5] + w * (aT[7] + w * aT[9]))));
+    if (id < 0) return x - x * (s1 + s2);
+    else {
+        z = atanhi[id] - ((x * (s1 + s2) - atanlo[id]) - x);
+        return (hx < 0) ? -z : z;
+    }
 }
-
+#pragma pop
 double ceil(double x) {
     /* fdlibm-style ceil: rounds x up to an integer value, raising inexact for non-integer
        finite inputs and handling signed zero, subnormals, infinities, and NaN via bit-level
