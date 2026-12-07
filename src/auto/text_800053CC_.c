@@ -78,15 +78,11 @@ void resetSessionModeFlags(void) {
 #pragma opt_unroll_loops off
 #pragma ctrloop on
 void fn_800054E0(void) {
-    volatile f32 *p = (volatile f32 *)lbl_8034EC78;
-    s32 i = 16;
-    do {
-        p[0] = lbl_8056011C; p[1] = lbl_8056011C;
-        p[2] = lbl_8056011C; p[3] = lbl_8056011C;
-        p[4] = lbl_8056011C; p[5] = lbl_8056011C;
-        p[6] = lbl_8056011C; p[7] = lbl_8056011C;
-        p += 8;
-    } while (--i != 0);
+    f32 *p = (f32 *)lbl_8034EC78;
+    s32 i;
+    for (i = 0; i < 128; i++) {
+        p[i] = 0.0f;
+    }
     *(s32 *)(lbl_8034EC78 + 0x200) = 0;
     *(s32 *)(lbl_8034EC78 + 0x204) = KERNEL_GetTimeMs();
     *(s32 *)(lbl_8034EC78 + 0x208) = 0;
