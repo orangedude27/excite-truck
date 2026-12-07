@@ -80,7 +80,7 @@ extern s32 updateEntryInfo(void);
 extern void *fn_8025007C(s32 count);
 #pragma push
 #pragma cplusplus on
-#pragma scheduling 603
+#pragma scheduling off
 extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
     typedef struct { s32 w[3]; } Tbl3;
     typedef struct { const void *label; void *items; s32 a, b, c; } Dlg;
@@ -157,10 +157,12 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     if (*(s32 *)(g + 0x18) != v) {
         *(s32 *)(g + 0x18) = v;
         p = (s32 *)(g + 0x18);
-        p[4] = 0; p[2] = 0; p[5] = 2; p[3] = 2;
-        p[8] = 0; p[6] = 0; p[9] = 2; p[7] = 2;
-        p[12] = 0; p[10] = 0; p[13] = 2; p[11] = 2;
-        p[16] = 0; p[14] = 0; p[17] = 2; p[15] = 2;
+        for (i = 0; i < 4; i++) {
+            p[i * 4 + 4] = 0;
+            p[i * 4 + 2] = 0;
+            p[i * 4 + 5] = 2;
+            p[i * 4 + 3] = 2;
+        }
     }
     *(bool *)(g + 0x1c) = ((ObjV *)obj)->v5() == 1;
     fn_8013C804();
@@ -177,7 +179,8 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     m.names[4][0] = 0;
     {
         s32 *argA = *(bool *)(g + 0x1c) ? (s32 *)(g + 0x18 + idx * 16 + 0x14) : (s32 *)(g + 0x18 + idx * 16 + 0xc);
-        s32 *argB = *(bool *)(g + 0x1c) ? (s32 *)(g + 0x18 + idx * 16 + 0x10) : (s32 *)(g + 0x18 + idx * 16 + 0x8);
+        s32 *argB = (s32 *)(g + 0x18 + idx * 16 + 0x8);
+        if (*(bool *)(g + 0x1c)) argB = (s32 *)(g + 0x18 + idx * 16 + 0x10);
         fn_8024F17C(m.screen, obj, argA, argB, m.opts, m.work);
     }
     lbl_8055F2EC = (unsigned int)m.screen;
@@ -237,7 +240,8 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             u8 *sub = m.sub;
     {
         s32 *argA = *(bool *)(g + 0x1c) ? (s32 *)(g + 0x18 + idx * 16 + 0x14) : (s32 *)(g + 0x18 + idx * 16 + 0xc);
-        s32 *argB = *(bool *)(g + 0x1c) ? (s32 *)(g + 0x18 + idx * 16 + 0x10) : (s32 *)(g + 0x18 + idx * 16 + 0x8);
+        s32 *argB = (s32 *)(g + 0x18 + idx * 16 + 0x8);
+        if (*(bool *)(g + 0x1c)) argB = (s32 *)(g + 0x18 + idx * 16 + 0x10);
         fn_8024F17C(sub, list, argA, argB, m.opts, m.work);
     }
             *(void **)sub = lbl_80344410;
