@@ -12,7 +12,7 @@ extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
 extern void fn_80195654(void *, void *);
 extern void fn_801933FC(void *, void *);
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     extern float lbl_8055E584, lbl_8055E588;
     extern float randFloatInRange(int, float, float);
     extern void fn_8013530C(void *, int);
@@ -264,7 +264,7 @@ void fn_8019321C(void *arg0, void *arg1, const void *arg2)
   float temp;
   stack[2] = x;
   stack[3] = y;
-  length = (float) fn_8002F234(magnitude);
+  length = (float) mslSqrt(magnitude);
   length = (lbl_80562148 > length) ? (lbl_80562148) : (length);
   stack[6] = *((const float *) (((const char *) arg2) + 0x24));
   scale = lbl_80562140 / length;
@@ -308,7 +308,7 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2)
   float temp2;
   stack[2] = x;
   stack[3] = y;
-  length = (float) fn_8002F234(magnitude);
+  length = (float) mslSqrt(magnitude);
   denom = (lbl_80562148 > length) ? (lbl_80562148) : (length);
   temp = *((const float *) (((const char *) arg2) + 0x24));
   stack[6] = temp;
@@ -932,7 +932,7 @@ extern int getDeitySlotCount(void);
 extern float lbl_80562198, lbl_805621B8, lbl_805621BC, lbl_805621C0, lbl_805621C4;
 static inline float Cross2D_80194324(float ax, float ay, float bx, float by) {
     float n = -ay;
-    return ax * bx + by * n;
+    return ax * bx + n * by;
 }
 #pragma cplusplus on
 extern "C" int isTipsOverlayShown(void);
@@ -942,10 +942,8 @@ extern "C" void fn_80194324(void *arg0) {
     int flag;
     float thresh;
     float limit;
-    int *temp;
     if (isTipsOverlayShown()) {
-        temp = (int *)(p + 0x2D0);
-        *temp |= 0x10;
+        *(int *)(p + 0x2D0) |= 0x10;
     }
     flag = 1;
     thresh = lbl_80562198;
@@ -1730,7 +1728,7 @@ void fn_80195830(void *arg0) {
     fn_801933FC(obj, &obj->x);
     obj->outX = obj->x;
     obj->outY = obj->y;
-    length = (float)fn_8002F234(obj->x * obj->x + obj->y * obj->y);
+    length = (float)mslSqrt(obj->x * obj->x + obj->y * obj->y);
     denominator = lbl_80562148;
     denominator = denominator > length ? denominator : length;
     scale = lbl_80562140 / denominator;
@@ -1745,7 +1743,7 @@ extern float sCurrentGameTime;
 extern float lbl_80562144;
 extern void fn_80195654(void *, void *);
 extern void fn_801933FC(void *, void *);
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern float lbl_80562140;
 extern float lbl_80562148;
 extern float lbl_80562204;
@@ -2140,7 +2138,7 @@ void fn_80195F6C(void *arg0, void *arg1)
       v[1] = (*((float *) (a + 0xC))) + (sp18.f * ((*((float *) (b + 0xC))) - (*((float *) (a + 0xC)))));
       v[2] = (*((float *) (a + 0))) + (sp18.f * ((*((float *) (b + 0))) - (*((float *) (a + 0)))));
       v[3] = (*((float *) (a + 4))) + (sp18.f * ((*((float *) (b + 4))) - (*((float *) (a + 4)))));
-      inv = 1.0f / ((float) fn_8002F234((v[0] * v[0]) + (v[1] * v[1])));
+      inv = 1.0f / ((float) mslSqrt((v[0] * v[0]) + (v[1] * v[1])));
       v[0] = v[0] * inv;
       v[1] = v[1] * inv;
       *((float *) (self + 0x48)) = v[2];
@@ -3092,7 +3090,7 @@ void steerAIDriverOutputVector(void *state, float *out) {
         obj = driverObject;
         dir[0] = *(float *)((char *)obj + 0x70);
         dir[1] = *(float *)((char *)obj + 0x78);
-        norm = (float)fn_8002F234(dir[0] * dir[0] + dir[1] * dir[1]);
+        norm = (float)mslSqrt(dir[0] * dir[0] + dir[1] * dir[1]);
         minLength = lbl_80562148;
         if (minLength > norm) {
             minLength = lbl_80562148;
@@ -3651,7 +3649,7 @@ void fn_801981A0(void *arg0, void *arg1) {
     }
     if (*(u8 *)(o + 0x11C) != 0) {
         if (*(int *)(o + 0x138) != *(int *)(o + 0x13C)) {
-            *(float *)(o + 0x14C) = fn_80129DC4(3, lbl_8055E55C, lbl_8055E560);
+            *(float *)(o + 0x14C) = randFloatInRange(3, lbl_8055E55C, lbl_8055E560);
             *(int *)(o + 0x13C) = *(int *)(o + 0x138);
         }
         var_r4 = 1;
@@ -4098,7 +4096,7 @@ extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
 extern void fn_80195654(void *, void *);
 extern void fn_801933FC(void *, void *);
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204;
 #pragma cplusplus on
 struct Dummy_8019684C {
