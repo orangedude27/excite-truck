@@ -2850,7 +2850,7 @@ extern "C" f32 fn_8015B404(void* arg0) {
             }
             u8* o = (u8*)getRegisteredObject(i);
             s32 flag;
-            s32 more = 0;
+            s32 more;
             if (o != 0) {
                 flag = !((f32)__fabs(*(f32*)(o + 0x2690)) <= lbl_80558DC4[0]);
             } else {
@@ -3332,7 +3332,7 @@ extern "C" f32 fn_8015C264(void *arg0, void *arg1) {
                     f32 f50;
                     f32 f250 = *(f32*)((char*)arg0 + 0x250);
                     temp_r0 = *(s32*)((char*)arg0 + 0x26C) + var_r4;
-                    f50 = lbl_80561750;
+                    f50 = 1.0f;
                     *(s32*)((char*)arg0 + 0x264) = temp_r0;
                     *(s32*)((char*)arg0 + 0x260) = temp_r0;
                     *(f32*)((char*)arg0 + 0x254) = f250;
@@ -3371,7 +3371,7 @@ extern "C" f32 fn_8015C264(void *arg0, void *arg1) {
             var_f31 = ((f32 (*)(void*, void*))fn_8015A368)(arg0, arg1);
         }
         if (var_r28 == 0) {
-            do { flushPendingBonusEvent((Unk8015A368C*)arg0); } while (0);
+            flushPendingBonusEvent((Unk8015A368C*)arg0);
         }
     } else if (*(s32*)((char*)arg0 + 0x264) > 0) {
         ((Fn8015889C*)arg0)->v34();
