@@ -643,14 +643,21 @@ int fn_801386D0(void *arg0, float farg0, float farg1, float farg2)
       float v = fn_801385F0(*((float *) (n + 0x1C)), f24, farg1, farg2);
       if (v > 0.0f)
       {
-        new_var[1].y = ((*((float *) (n + 0xC))) - (*((float *) (a + 0xC)))) * 0.5f + (*((float *) (a + 0xC)));
-        new_var[1].x = ((*((float *) (n + 8))) - (*((float *) (a + 8)))) * 0.5f + (*((float *) (a + 8)));
-        *((float *) (n + 0x2C)) += v * step;
-        *((double *) (&new_var[2])) = *((double *) (&new_var[1]));
+        {
+          float dy = (*((float *) (n + 0xC))) - (*((float *) (a + 0xC)));
+          float dx = (*((float *) (n + 8))) - (*((float *) (a + 8)));
+          new_var[1].y = (*((float *) (a + 0xC))) + (0.5f * dy);
+          new_var[1].x = (*((float *) (a + 8))) + (0.5f * dx);
+        }
+        {
+          double dd = *((double *) (&new_var[1]));
+          *((double *) (&new_var[2])) = dd;
+        }
         {
           float oldx = new_var[2].x;
           new_var[2].x = new_var[2].y;
           new_var[2].y = -oldx;
+          *((float *) (n + 0x2C)) += v * step;
           *((float *) n) += new_var[2].x * (v * step);
           *((float *) (n + 4)) += new_var[2].y * (v * step);
         }
