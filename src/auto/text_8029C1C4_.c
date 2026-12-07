@@ -17,28 +17,11 @@ typedef struct GridRecord_8029D644 {
 typedef struct Vec_8029D148 {
     float x, y, z;
 } Vec_8029D148;
-static __inline void addScaled_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *src, float s) {
-    dst->x += src->x * s;
-    dst->y += src->y * s;
-    dst->z += src->z * s;
-}
 static __inline void vecAddScaled2_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *a, const Vec_8029D148 *b, const Vec_8029D148 *c, float s) {
     dst->x = a->x + b->x * s + c->x * s;
     dst->y = a->y + b->y * s + c->y * s;
     dst->z = a->z + b->z * s + c->z * s;
 }
-typedef struct PoolDefaults_8029D148 {
-    float f00;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-    int texture;
-    unsigned char byte1C;
-    unsigned char byte1D;
-    unsigned char pad1E[2];
-} PoolDefaults_8029D148;
 extern float PSQUATMultiply(float *, float *);
 extern void *RegisterTextureByName(int, int);
 extern float lbl_8056465C;
