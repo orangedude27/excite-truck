@@ -206,7 +206,6 @@ int fn_80171DE4(void *point) {
     return hit;
 }
 
-#pragma scheduling invalid_target
 int fn_80171E3C(void *__restrict arg0) {
     extern int fn_802B04D4(float *);
     extern int fn_80139EC4(int, float, float);
