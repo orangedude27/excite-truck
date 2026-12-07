@@ -25,7 +25,7 @@ void fn_8020A634(void);
 s32 KERNEL_GetTimeMs(void);
 void fn_80214AF0(s32);
 void fn_80214A9C(s32);
-extern char lbl_80343600[16];
+extern char cupTileVtable[16];
 /* Menu widget for a "cup" tile: two art models, a track image and a text label. */
 typedef struct Obj_802470D4 {
     void *vtable;
@@ -39,7 +39,7 @@ typedef struct Obj_802470D4 {
     float field2C; /* chosen value as a float; cleared to 0.0 when the widget is built */
     s32 *field30;  /* text label object (uifnt_o.gtx font); [0] = string resource */
 } Obj_802470D4;
-void fn_80235380(s32);
+void releaseArtSet(s32);
 void fn_802C519C(s32);
 void fn_802328D4(s32);
 void fn_80128668(void *);
@@ -102,7 +102,7 @@ extern void fn_8023D704(s32);
 extern void fn_80129AFC(void);
 extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
-extern s32 runCupTileSelectScreenTmp(void);
+extern s32 runCupTileSelectScreen(void);
 extern s32 fn_80278A1C(const char *);
 extern s32 fn_80012818(void);
 extern void *getEveRecord(s32);
@@ -187,7 +187,7 @@ int fn_80246AA8(int object, int deleteFlag) {
 void *__dt__Q28PSSystem7SeqHeapFv_80246C48(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = lbl_80343780;
-        ((void (*)(s32, void *))fn_80235380)(*(s32 *)((char *)arg0 + 0x18), lbl_80343780);
+        ((void (*)(s32, void *))releaseArtSet)(*(s32 *)((char *)arg0 + 0x18), lbl_80343780);
         if (arg1 > 0) fn_80128668(arg0);
     }
     return arg0;
@@ -280,14 +280,14 @@ int fn_80246E0C(int object, int deleteFlag) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma optimization_level 3
-extern char lbl_80343600[];
+extern char cupTileVtable[];
 extern char tileCupShadowArtName[];
 extern char tileCupArtName[];
 extern char e3TrksImageName[];
-extern char lbl_80343938[];
-extern char lbl_8055BEF8;
+extern char uiFontTextureName[];
+extern char fontAllocName;
 extern float lbl_8056389C;
-extern s32 lbl_802FA3A0[5];
+extern s32 e3TrackMenuTemplate[5];
 extern void fn_802ECEC4(void);
 extern void fn_802ECEC0(void);
 extern int gxGetImageArt(const char *);
@@ -298,97 +298,97 @@ extern s32 ArtSetGet();
 /* Show the "cup" tile select screen: one cup tile with its two art models, a
  * track image and a text label. Returns the index the UI flow picked, or -1
  * when the flow returned neither "selected" nor "cancelled". */
-s32 runCupTileSelectScreenTmp(void) {
-    s32 text[11];
+s32 runCupTileSelectScreen(void) {
+    s32 labelText[11];
     Obj_802470D4 obj;
-    s32 item[15];
-    s32 menu[5];
-    s32 res;
-    s32 resultIndex = 0;
-    s32 *p;
+    s32 listItem[15];
+    s32 menuHeader[5];
+    s32 uiResult;
+    s32 selectedIndex = 0;
+    s32 *label;
     register float f;
 
     fn_802ECEC4();
-    text[5] = resultIndex;
-    text[0] = (s32)lbl_803436C0;
-    text[8] = 60000;
-    text[9] = 3;
-    text[10] = resultIndex;
-    text[7] = KERNEL_GetTimeMs();
-    text[10] = 3;
-    text[6] = 1;
-    obj.field14 = resultIndex;
-    obj.vtable = &lbl_80343600;
-    obj.field18 = ((s32 (*)(void *, void *))ArtSetGet)(tileCupShadowArtName, &lbl_80343600);
+    labelText[5] = selectedIndex;
+    labelText[0] = (s32)lbl_803436C0;
+    labelText[8] = 60000;
+    labelText[9] = 3;
+    labelText[10] = selectedIndex;
+    labelText[7] = KERNEL_GetTimeMs();
+    labelText[10] = 3;
+    labelText[6] = 1;
+    obj.field14 = selectedIndex;
+    obj.vtable = &cupTileVtable;
+    obj.field18 = ((s32 (*)(void *, void *))ArtSetGet)(tileCupShadowArtName, &cupTileVtable);
     obj.field1C = ArtSetGet(tileCupArtName);
     obj.field20 = gxGetImageArt(e3TrksImageName);
 
-    p = (s32 *)operatorNew(0x14, &lbl_8055BEF8);
-    if (p) {
-        p[0] = resultIndex;
-        p[1] = -1;
-        p[2] = 9;
+    label = (s32 *)operatorNew(0x14, &fontAllocName);
+    if (label) {
+        label[0] = selectedIndex;
+        label[1] = -1;
+        label[2] = 9;
         f = 1.0f;
-        ((float *)p)[3] = f;
-        ((float *)p)[4] = f;
-        p[0] = loadFontTexture(lbl_80343938);
+        ((float *)label)[3] = f;
+        ((float *)label)[4] = f;
+        label[0] = loadFontTexture(uiFontTextureName);
     }
-    obj.field30 = p;
-    ((float *)p)[3] = 0.7f;
+    obj.field30 = label;
+    ((float *)label)[3] = 0.7f;
 
     obj.field30[2] = (obj.field30[2] & ~7) | 4;
     obj.field30[2] = (obj.field30[2] & ~0x58) | 0x10;
 
     obj.field24 = 2;
-    obj.field28 = resultIndex;
-    obj.field2C = (float)resultIndex;
+    obj.field28 = selectedIndex;
+    obj.field2C = (float)selectedIndex;
 
-    item[1] = 5;
-    item[0] = resultIndex;
-    item[2] = (s32)text;
-    item[3] = resultIndex;
-    item[4] = resultIndex;
-    item[6] = 5;
-    item[5] = resultIndex;
-    item[7] = (s32)&obj;
-    item[8] = resultIndex;
-    item[9] = resultIndex;
+    listItem[1] = 5;
+    listItem[0] = selectedIndex;
+    listItem[2] = (s32)labelText;
+    listItem[3] = selectedIndex;
+    listItem[4] = selectedIndex;
+    listItem[6] = 5;
+    listItem[5] = selectedIndex;
+    listItem[7] = (s32)&obj;
+    listItem[8] = selectedIndex;
+    listItem[9] = selectedIndex;
 
-    item[10] = lbl_804988F0[0];
-    item[11] = lbl_804988F0[1];
-    item[12] = lbl_804988F0[2];
-    item[13] = lbl_804988F0[3];
-    item[14] = lbl_804988F0[4];
+    listItem[10] = lbl_804988F0[0];
+    listItem[11] = lbl_804988F0[1];
+    listItem[12] = lbl_804988F0[2];
+    listItem[13] = lbl_804988F0[3];
+    listItem[14] = lbl_804988F0[4];
 
     {
         struct S5 { s32 a[5]; };
-        *(struct S5 *)menu = *(struct S5 *)lbl_802FA3A0;
+        *(struct S5 *)menuHeader = *(struct S5 *)e3TrackMenuTemplate;
     }
-    menu[1] = (s32)item;
+    menuHeader[1] = (s32)listItem;
 
-    res = ((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(menu, -999, -999, 1);
+    uiResult = ((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(menuHeader, -999, -999, 1);
 
-    if (res == -2) {
-        resultIndex = obj.field28;
-    } else if (res == -0xEA) {
+    if (uiResult == -2) {
+        selectedIndex = obj.field28;
+    } else if (uiResult == -0xEA) {
         fn_802483E0();
-        resultIndex = -1;
+        selectedIndex = -1;
     } else {
-        resultIndex = -1;
+        selectedIndex = -1;
     }
 
     fn_802ECEC0();
-    obj.vtable = &lbl_80343600;
-    fn_80235380(obj.field18);
-    fn_80235380(obj.field1C);
+    obj.vtable = &cupTileVtable;
+    releaseArtSet(obj.field18);
+    releaseArtSet(obj.field1C);
     fn_802C519C(obj.field20);
-    p = obj.field30;
-    if (p != 0) {
-        fn_802328D4(p[0]);
-        p[0] = 0;
-        fn_80128668(p);
+    label = obj.field30;
+    if (label != 0) {
+        fn_802328D4(label[0]);
+        label[0] = 0;
+        fn_80128668(label);
     }
-    return resultIndex;
+    return selectedIndex;
 }
 
 #pragma push
@@ -398,9 +398,9 @@ s32 runCupTileSelectScreenTmp(void) {
 Obj_802470D4 *fn_802470D4(Obj_802470D4 *self, s32 deleteFlag) {
     s32 *label;
     if (self != 0) {
-        self->vtable = &lbl_80343600;
-        fn_80235380(self->field18);
-        fn_80235380(self->field1C);
+        self->vtable = &cupTileVtable;
+        releaseArtSet(self->field18);
+        releaseArtSet(self->field1C);
         fn_802C519C(self->field20);
         label = self->field30;
         if (label != 0) {
@@ -494,7 +494,7 @@ extern "C" void runKioskDemoSelection(void) {
             }
             continue;
         }
-        demoIndex = runCupTileSelectScreenTmp();
+        demoIndex = runCupTileSelectScreen();
         if (demoIndex < 0) {
             demoIndex = 1;
             continue;
@@ -639,7 +639,7 @@ s32 fn_80246AE8(void) {
     frame.args.v[1] = (s32)&frame.menu;
     runDescriptorUiFlow(frame.args.v, -0x3E7, -0x3E7, 1);
     frame.text.vtable = (s32)lbl_80343780;
-    fn_80235380(frame.text.artSet);
+    releaseArtSet(frame.text.artSet);
     return 1;
 }
 
