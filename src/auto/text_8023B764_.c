@@ -239,7 +239,6 @@ run_event:
     }
 select_event:
     if (fn_8024A4CC(&cupIndex, &eventIndex, &mirrorMode) != 0) goto run_event;
-#undef MEvent_SelectMultiplayer
 #undef MSingle_PostEvent
 #undef MSingle_RefreshDriverSlots
 #undef MRoll_SelectTrucks
