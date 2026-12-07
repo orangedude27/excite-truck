@@ -209,6 +209,7 @@ extern f32 lbl_80563470;
 extern f32 lbl_80563474;
 extern f32 lbl_80563478;
 #pragma push
+#pragma scheduling invalid_target
 #pragma fp_contract on
 s32 fn_802160AC(void)
 {
