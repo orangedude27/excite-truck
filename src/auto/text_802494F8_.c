@@ -800,18 +800,9 @@ s32 fn_8024A4CC(s32 *arg0, s32 *arg1, s32 *arg2) {
         if (count >= 0 && count < *(s32 *)((u8 *)record + 0x70)) {
             record = (void *)fn_80012870(*(volatile s32 *)arg0, count);
             count = buffer.count;
-            i = 0;
             targetKey = *(s32 *)record;
             entry = (s32 *)buffer.data;
-            for (; i < count; i++) {
-                if (*entry != targetKey)
-                    goto scan_increment;
-                goto found_entry;
-scan_increment:
-                entry = (s32 *)((u8 *)entry + 0x18);
-            }
-            i = -1;
-found_entry:
+            i = find_eve_entry(entry, count, targetKey);
             if (i >= 0)
                 key = targetKey;
         }
