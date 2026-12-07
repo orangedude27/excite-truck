@@ -1051,7 +1051,7 @@ extern "C" void fn_80207924(void *sound) {
 extern int lbl_8055ED94;
 extern char lbl_8033BD58[];
 extern "C" void Sound3D_flushQueuedMix(void *, int, int);
-extern "C" void fn_80206EE4(void *, void *, int);
+extern "C" void Sound3D_zoneUpdate(void *, void *, int);
 extern "C" void *fn_802072E4(void *, int, int);
 extern "C" void Abend_Log(const char *, ...);
 extern int lbl_8055ED94;
