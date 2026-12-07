@@ -11338,53 +11338,41 @@ done:
 #pragma opt_strength_reduction reset
 
 extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
-    s32 enabled = arg0 & 0x10000;
-    u32 first;
-    u8 *state;
-    u8 *entries;
-    u32 zero;
-    u8 *record;
     s32 i;
 
-    if (enabled != 0)
-        *(u32 *)((u8 *)vfManagerBlock + 0x38) |= 0x10000;
+    if (arg0 & 0x10000)
+        vfManagerBlock[0x38 / 4] |= 0x10000;
     else
-        *(u32 *)((u8 *)vfManagerBlock + 0x38) &= 0xFFFEFFFF;
+        vfManagerBlock[0x38 / 4] &= ~0x10000;
 
-    state = (u8 *)vfManagerBlock;
-    first = *(u32 *)vfManagerBlock;
-    entries = state + 0xA0;
-    zero = 0;
-    first |= 1;
-    *(void **)(state + 0x08) = entries;
-    *(void **)(state + 0x14) = entries;
-    *(void **)(state + 0x20) = entries;
-    *(void **)(state + 0x2C) = entries;
-    *(u32 *)vfManagerBlock = first;
-    *(u32 *)(state + 0x30) = zero;
-    *(u32 *)(state + 0x34) = zero;
+    vfManagerBlock[0x08 / 4] = (s32)&vfManagerBlock[0xA0 / 4];
+    vfManagerBlock[0x14 / 4] = (s32)&vfManagerBlock[0xA0 / 4];
+    vfManagerBlock[0x20 / 4] = (s32)&vfManagerBlock[0xA0 / 4];
+    vfManagerBlock[0x2C / 4] = (s32)&vfManagerBlock[0xA0 / 4];
+    vfManagerBlock[0] |= 1;
+    vfManagerBlock[0x30 / 4] = 0;
+    vfManagerBlock[0x34 / 4] = 0;
 
-    if (enabled != 0)
-        *(u32 *)(state + 0x38) |= 0x10000;
+    if (arg0 & 0x10000)
+        vfManagerBlock[0x38 / 4] |= 0x10000;
     else
-        *(u32 *)(state + 0x38) &= 0xFFFEFFFF;
+        vfManagerBlock[0x38 / 4] &= ~0x10000;
 
-    *(void **)((u8 *)vfManagerBlock + 0x3C) = arg1;
-    *(u32 *)((u8 *)vfManagerBlock + 0x40) = zero;
-    *(u32 *)((u8 *)vfManagerBlock + 0x44) = zero;
-    *(u32 *)((u8 *)vfManagerBlock + 0x60) = 1;
-    *(void **)((u8 *)vfManagerBlock + 0x48) = (void *)VFiPFCODE_CP932_OEM2Unicode;
-    *(void **)((u8 *)vfManagerBlock + 0x4C) = (void *)VFiPFCODE_CP932_Unicode2OEM;
-    *(void **)((u8 *)vfManagerBlock + 0x50) = (void *)fn_800B7200;
-    *(void **)((u8 *)vfManagerBlock + 0x54) = (void *)VFiPFCODE_CP932_isOEMMBchar;
-    *(void **)((u8 *)vfManagerBlock + 0x58) = (void *)fn_800B72B0;
-    *(void **)((u8 *)vfManagerBlock + 0x5C) = (void *)fn_800B72E4;
+    vfManagerBlock[0x3C / 4] = (s32)arg1;
+    vfManagerBlock[0x40 / 4] = 0;
+    vfManagerBlock[0x44 / 4] = 0;
+    vfManagerBlock[0x60 / 4] = 1;
+    vfManagerBlock[0x48 / 4] = (s32)VFiPFCODE_CP932_OEM2Unicode;
+    vfManagerBlock[0x4C / 4] = (s32)VFiPFCODE_CP932_Unicode2OEM;
+    vfManagerBlock[0x50 / 4] = (s32)fn_800B7200;
+    vfManagerBlock[0x54 / 4] = (s32)VFiPFCODE_CP932_isOEMMBchar;
+    vfManagerBlock[0x58 / 4] = (s32)fn_800B72B0;
+    vfManagerBlock[0x5C / 4] = (s32)fn_800B72E4;
 
-    record = (u8 *)vfManagerBlock + 0xA0;
-    for (i = 0; i < 0x1A; i++, record += 0x1FC8)
-        vfMemset((const char *)record, 0, 0x1FC8);
+    for (i = 0; i < 0x1A; i++)
+        vfMemset((const char *)((u8 *)&vfManagerBlock[0xA0 / 4] + i * 0x1FC8), 0, 0x1FC8);
 
-    fn_800B7710((u8 *)vfManagerBlock + 0x64);
+    fn_800B7710(&vfManagerBlock[0x64 / 4]);
     __AXDSPInitCallback_800B7860();
     return 0;
 }
@@ -13577,8 +13565,8 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
     sectors = *(u32 *)(found + 0x54) >> 9;
     groups = sectors / 255;
     *(u8 *)(out + 7) = 0x3F;
-    *(u8 *)(out + 6) = 0xFF;
     *(u32 *)(out + 0xC) = 0;
+    *(u8 *)(out + 6) = 0xFF;
     *(u32 *)(out + 0x10) = 0;
     *(u32 *)out = sectors;
     *(u16 *)(out + 8) = 0x200;
@@ -25174,9 +25162,22 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
             }
             case 1:
             case 9: {
+                s32 active;
                 if (*(s32 *)self == 0) {
                     s32 anm = findEventSlot(4, 2);
-                    if (isWait(self, f10)) {
+                    active = 1;
+                    s32 a0 = findEventSlot(4, 2);
+                    s32 a1 = findEventSlot(5, 3);
+                    s32 a2 = findEventSlot(4, 19);
+                    s32 a3 = findEventSlot(5, 20);
+                    if (f10 != 2 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
+                        active = 0;
+                    }
+                    if (active) {
                         void *pane = *(void **)(self + 0x298 + anm * 4);
                         ((void (*)(void *))fn_800CF3EC)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
@@ -25189,7 +25190,19 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                     }
                 } else if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(4, 19);
-                    if (isWait(self, f10)) {
+                    active = 1;
+                    s32 a0 = findEventSlot(4, 2);
+                    s32 a1 = findEventSlot(5, 3);
+                    s32 a2 = findEventSlot(4, 19);
+                    s32 a3 = findEventSlot(5, 20);
+                    if (f10 != 2 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
+                        active = 0;
+                    }
+                    if (active) {
                         void *pane = *(void **)(self + 0x298 + anm * 4);
                         ((void (*)(void *))fn_800CF3EC)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
@@ -25291,10 +25304,11 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
     }
     if (changed && arg2 != 0) {
         s32 *data = (s32 *)arg2;
-        if (*(u8 *)((u8 *)*(void **)(self + 0x254 + (*data) * 4) + 0x1C) == 0 &&
-            *(f32 *)(self + 0x1CC + (*data) * 4) <= 0.0f) {
-            *(f32 *)(self + 0x1BC + (*data) * 4) = 3.0f;
-            ((void (*)(void *))fn_800D155C)(*(void **)(self + 0x254 + (*data) * 4));
+        if (*(u8 *)((u8 *)*(void **)(self + 0x254 + (*data) * 4) + 0x1C) == 0) {
+            if (*(f32 *)(self + 0x1CC + (*data) * 4) <= 0.0f) {
+                *(f32 *)(self + 0x1BC + (*data) * 4) = 3.0f;
+                ((void (*)(void *))fn_800D155C)(*(void **)(self + 0x254 + (*data) * 4));
+            }
         }
     }
 #undef PLAY_FOCUS_SE
