@@ -714,53 +714,44 @@ void fn_802C6CF8(int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-int fn_801F0CC4(int unused)
-{
-  int i;
-  int j;
-  int k;
-  int offset;
-  int base;
-  int *entry;
-  i = 0;
-  offset = 0;
-  while ((i + 1) <= lbl_8055EBF0)
-  {
-    j = 0;
-    base = lbl_8055EBEC + offset;
-    base += 0x28;
-    while (j < (*((int *) ((offset + lbl_8055EBEC) + 0xE8))))
-    {
-      entry = (int *) (base + (j * 0x18));
-      for (k = 0; 0 < 2; k++)
-      {
-        if (entry[k] != (-1))
-        {
-          fn_802C6CF8(entry[k]);
+int fn_801F0CC4(int unused) {
+    struct SubEntry {
+        int a[2];
+        int b[2];
+        int c[2];
+    };
+    struct Entry2 {
+        int id;
+        int unk;
+    };
+    struct WheelMod {
+        char name[0x28];
+        struct SubEntry sub[8];
+        int subCount;
+        struct Entry2 list[8];
+        int listCount;
+        int unk[2];
+    };
+    int i, j, k, l;
+    for (i = 0; i < lbl_8055EBF0; i++) {
+        struct SubEntry *sub = ((struct WheelMod *)lbl_8055EBEC)[i].sub;
+        for (j = 0; j < ((struct WheelMod *)lbl_8055EBEC)[i].subCount; j++) {
+            for (k = 0; k < 2; k++) {
+                if (sub[j].a[k] != -1) {
+                    fn_802C6CF8(sub[j].a[k]);
+                }
+                if (sub[j].b[k] != -1) {
+                    fn_802C6CF8(sub[j].b[k]);
+                }
+            }
         }
-        if (entry[k + 2] != (-1))
-        {
-          fn_802C6CF8(entry[((unsigned long long) k) + 2]);
+        for (l = 0; l < ((struct WheelMod *)lbl_8055EBEC)[i].listCount; l++) {
+            fn_802C6CF8(((struct WheelMod *)lbl_8055EBEC)[i].list[l].id);
         }
-      }
-
-      j++;
     }
-
-    k = 0;
-    while (k < (*((int *) ((offset + lbl_8055EBEC) + 0x12C))))
-    {
-      fn_802C6CF8(*((int *) (((offset + lbl_8055EBEC) + 0xEC) + (k * 8))));
-      k++;
-    }
-
-    offset += 0x138;
-    i++;
-  }
-
-  fn_80128670(lbl_8055EBEC);
-  lbl_8055EBEC = 0;
-  lbl_8055EBF0 = 0;
+    fn_80128670(lbl_8055EBEC);
+    lbl_8055EBEC = 0;
+    lbl_8055EBF0 = 0;
 }
 #pragma pop
 int getOrCreateWheelMod(const char *);
@@ -839,7 +830,7 @@ extern float lbl_80562F30;
 extern float lbl_80562F34;
 float fn_801F159C(void **);
 void fn_80015A20();
-void fn_80015B20(void *, void *, void *);
+void mat33Mul(void *, void *, void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -964,13 +955,13 @@ void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float sca
   angles.x = lbl_80562F1C;
   angles.z = *((float *) (((char *) arg1) + 0x2c));
   fn_80015A20(matrix, (float *) (&angles));
-  fn_80015B20(((char *) arg0) + 0x18, matrix, ((char *) arg0) + 0x18);
+  mat33Mul(((char *) arg0) + 0x18, matrix, ((char *) arg0) + 0x18);
   y = (*((float *) (((char *) arg1) + 0x28))) + ((mode) ? (lbl_80562F1C) : (lbl_80562F34));
   angles2.x = lbl_80562F1C;
   angles2.y = y;
   angles2.z = lbl_80562F1C;
   fn_80015A20(matrix2, (float *) (&angles2));
-  fn_80015B20(((char *) arg0) + 0x18, matrix2, ((char *) arg0) + 0x18);
+  mat33Mul(((char *) arg0) + 0x18, matrix2, ((char *) arg0) + 0x18);
   if (!(((float) __fabs(scale - lbl_80562F18)) <= lbl_80558DC4))
   {
     c = (*((float *) (((char *) arg0) + 32))) * scale;
@@ -1161,7 +1152,7 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
         float zeroAngle = wheelmod_angle_zero;
         rollAngles.x = rollAngle; rollAngles.y = zeroAngle; rollAngles.z = zeroAngle;
         fn_80015A20(rollMatrix, &rollAngles, rollAngle);
-        fn_80015B20(worldMatrix, rollMatrix, worldMatrix);
+        mat33Mul(worldMatrix, rollMatrix, worldMatrix);
     }
     {
         float wheelWidth = wheel->mod->modelScale;
