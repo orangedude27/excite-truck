@@ -22,7 +22,6 @@ extern s32 batchVertexCount, batchIndexCount, batchDrawMode;
 void fn_801E4E44(void);
 
 extern void drawFifoTriangles(s32, s32, s32, s32);
-#pragma scheduling invalid_target
 void fn_801E4E44(void)
 {
   s32 new_var;
@@ -162,14 +161,16 @@ void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
     f32 c3 = center[3];
     Unk801E4E44Vertex *v0 = &vertices[base];
     Unk801E4E44Vertex *v1 = &vertices[(base & 0xFFFFu) + 1];
-    v0->x = arg0 - c3; v0->y = arg1; v0->z = arg2;
+    f32 temp;
+    temp = arg0 - c3;
+    v0->x = temp; v0->y = arg1; v0->z = arg2;
     v1->x = arg0 + c3; v1->y = arg1; v1->z = arg2;
     v2->x = v0->x + c0; v2->y = v0->y + c1; v2->z = v0->z + c2;
     v3->x = v1->x + c0; v3->y = v1->y + c1; v3->z = v1->z + c2;
-    v0->unk_0x10 = lbl_80562D44; v1->unk_0x10 = lbl_80562D48;
-    v2->unk_0x10 = lbl_80562D44; v3->unk_0x10 = lbl_80562D48;
-    v0->unk_0x14 = lbl_80562D48; v1->unk_0x14 = lbl_80562D44;
-    v2->unk_0x14 = lbl_80562D48; v3->unk_0x14 = lbl_80562D44;
+    v2->unk_0x10 = lbl_80562D44; v0->unk_0x10 = lbl_80562D44;
+    v3->unk_0x10 = lbl_80562D48; v0->unk_0x14 = lbl_80562D48;
+    v1->unk_0x10 = lbl_80562D48; v2->unk_0x14 = lbl_80562D48;
+    v3->unk_0x14 = lbl_80562D44; v1->unk_0x14 = lbl_80562D44;
   }
   if (count > 2)
   {
@@ -184,9 +185,9 @@ void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
   {
     index = batchIndexCount;
     *((u16 *) ((((u8 *) vertices) + 0x5a0) + (index * 2))) = ((base & 0xFFFFu) + 3) - 2;
+    batchIndexCount = index + 3;
     *((u16 *) ((((u8 *) vertices) + 0x5a0) + ((((char) index) + 1) * 2))) = count - 1;
     *((u16 *) ((0x5a0 + ((u8 *) vertices)) + ((index + 2) * 2))) = base + 3;
-    batchIndexCount = index + 3;
   }
 }
 #pragma pop
