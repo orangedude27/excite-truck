@@ -752,7 +752,6 @@ extern float fn_801EA0E8(float, float);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling 603
 void fn_802671CC(void *arg0, int arg1)
 {
   struct Scratch
