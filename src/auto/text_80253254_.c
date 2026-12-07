@@ -235,8 +235,6 @@ __declspec(section ".sdata") extern char lbl_8055C138[];
 }
 extern "C" float lbl_80563A10, lbl_80563A14, lbl_80563A18;
 #pragma push
-#pragma processor 750
-#pragma scheduling 603
 extern "C" void fn_80253510(void *arg0, unsigned char *arg1) {
     struct Stack {
         float sp8;
@@ -380,8 +378,8 @@ copy_done:
         *(float *)((unsigned char *)var_r5_2 + 0x42C) = var_f2;
         temp_f1_2 = temp_f29 * sp8;
         *(float *)((unsigned char *)var_r5_2 + 0x430) = var_f0;
-        var_r6_2 += 1;
         *(float *)((unsigned char *)var_r5_2 + 0x434) = temp_f1_2;
+        var_r6_2 += 1;
         stack.sp10 = temp_f1_2;
     }
     fn_80253890(arg0, stack.sp38);
