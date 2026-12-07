@@ -1436,6 +1436,7 @@ extern float lbl_80562E1C;
 extern float lbl_80562E20;
 #pragma push
 #pragma cplusplus on
+#pragma dont_inline off
 struct Vec2_96D8 { float x, y; };
 struct Vec_96D8 { float x, y, z; };
 struct WallMtx_96D8 { Vec_96D8 right, up, dir, pos; };
