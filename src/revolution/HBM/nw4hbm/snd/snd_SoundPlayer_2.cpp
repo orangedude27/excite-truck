@@ -228,6 +228,8 @@ detail::WaveSound* SoundPlayer::detail_AllocWaveSound(int priority, int startPri
     return sound;
 }
 
+// Set the playable sound count, clamp it to the player-heap limit, and shut
+// down the lowest-priority playing sounds until the count fits.
 void SoundPlayer::SetPlayableSoundCount(int count) {
     NW4HBMAssert_Line(count >= 0, 527);
     mPlayableCount = count;
