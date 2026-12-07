@@ -260,9 +260,9 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
     {
       if ((*((s32 *) (n + 0x10))) == 0)
       {
+        f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) / 16.0f);
         Ent *tbl = (Ent *) lbl_80435BE8;
         u32 cnt = (u32) lbl_80435BE8[0x10];
-        f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) * lbl_805625E0);
         if (cnt < 8)
         {
           Ent tmp;
@@ -1700,7 +1700,6 @@ extern u8 lbl_8055E6B0;
 extern char lbl_80335BA8[];
 extern char lbl_8055A8C0;
 extern f32 lbl_80562614;
-extern s32 fn_801B25B0(s32 *, s32 *);
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
@@ -1716,7 +1715,8 @@ extern "C" void fn_801B265C(void) {
         virtual void v6();
     };
     s32 order[8];
-    s32 j, i;
+    register s32 j;
+    s32 i;
     register f32 temp_f31;
 
     sRaceActiveFlag = 1;
