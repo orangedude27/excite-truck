@@ -2900,8 +2900,6 @@ s32 *fn_801500F8(void *vec, s32 *__restrict pValue) {
     return &data[index];
 }
 #pragma push
-#pragma optimization_level 4
-#pragma opt_pointer_aliasing off
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void *fn_8015011C(void *arg0, void *arg1) {
