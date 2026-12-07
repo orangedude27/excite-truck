@@ -2900,6 +2900,8 @@ s32 *fn_801500F8(void *vec, s32 *__restrict pValue) {
     return &data[index];
 }
 #pragma push
+#pragma optimization_level 4
+#pragma opt_pointer_aliasing off
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void *fn_8015011C(void *arg0, void *arg1) {
@@ -3214,13 +3216,13 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
                 mtx[11] = *(f32 *)(self + 0x8);
                 fn_80136594(&trackRes, track, Vec2(*(f32 *)(self + 0x0), *(f32 *)(self + 0x8)));
                 {
+                    u8 *next = *(u8 **)(trackRes.node + 0x14);
                     u8 *node = trackRes.node;
                     f32 t = trackRes.t;
-                    u8 *next = *(u8 **)(node + 0x14);
                     f32 nx = *(f32 *)(node + 8);
                     f32 dx = *(f32 *)(next + 8) - nx;
-                    f32 nextY = *(f32 *)(next + 0xC);
                     f32 ny = *(f32 *)(node + 0xC);
+                    f32 nextY = *(f32 *)(next + 0xC);
                     dir.x = nx + t * dx;
                     dir.y = ny + t * (nextY - ny);
                     f32 invLen = 1.0f / (f32)fn_8002F234(dir.x * dir.x + dir.y * dir.y);
@@ -3233,9 +3235,9 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
                     PSVECCrossProduct(vecA, vecB, cross);
                     bool isPos = cross[1] > 0.0f;
                     if (isPos) {
-                        *(f32 *)(self + 0xBC) = (f32)fn_8002EFA8(dir.x * fwd.x + dir.y * fwd.y);
+                        *(f32 *)(self + 0xBC) = (f32)fn_8002EFA8(fwd.y * dir.y + fwd.x * dir.x);
                     } else {
-                        *(f32 *)(self + 0xBC) = -(f32)fn_8002EFA8(dir.x * fwd.x + dir.y * fwd.y);
+                        *(f32 *)(self + 0xBC) = -(f32)fn_8002EFA8(fwd.y * dir.y + fwd.x * dir.x);
                     }
                 }
                 halfX = 1.0f + ((bbox[1] - bbox[0]) * 1.5f) / 2.0f;
