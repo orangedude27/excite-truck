@@ -354,35 +354,38 @@ int fn_801AEB58(const void *a, const void *b) {
 #pragma pop
 
 #pragma scheduling invalid_target
-void fn_801AEBD0(void) {
-    int value = lbl_8055E62C;
-    int count = lbl_80435780[0x3C0 / 4];
-    int i;
-    int share;
-    int remainder;
+void fn_801AEBD0(void)
+{
+  int value = lbl_8055E62C;
+  int i;
+  int share;
+  int count = lbl_80435780[0x3C0 / 4];
+  int remainder;
+  for (i = 0; i < ((char) count); i++)
+  {
+    short *item = (short *) ((*lbl_8055E624) + (i * 0x1C));
+    value -= item[0x14 / 2];
+  }
 
-    for (i = 0; i < count; i++) {
-        short *item = (short *)(*lbl_8055E624 + i * 0x1C);
-        value -= item[0x14 / 2];
-    }
-
-    share = value / 3;
-    remainder = value % 3;
-
+  share = value / 3;
+  remainder = value % 3;
+  {
+    int offset;
+    for (i = 0, offset = 0; i < (*((volatile int *) (((char *) lbl_80435780) + 0x3C0))); i++, offset += 0x1C)
     {
-        int offset;
-        for (i = 0, offset = 0;
-             i < ((volatile CompetitorTable *)lbl_80435780)->count;
-             i++, offset += 0x1C) {
-            char *entry = (char *)*(volatile int *)lbl_8055E624 + offset;
-            short type = *(short *)(entry + 0xC);
-            if (type < 4) {
-                *(short *)(entry + 0x14) += share;
-                if (type == 1)
-                    *(short *)(entry + 0x14) += remainder;
-            }
+      char *entry = ((char *) (*((volatile int *) lbl_8055E624))) + offset;
+      short type = *((short *) (entry + 0xC));
+      if (type < 4)
+      {
+        *((short *) (entry + 0x14)) += share;
+        if (type == 1)
+        {
+          *((short *) ((((char *) (*((volatile int *) lbl_8055E624))) + offset) + 0x14)) += remainder;
         }
+      }
     }
+
+  }
 }
 /* No-op callback (empty stub). */
 void fn_801AED54(void) {
@@ -576,81 +579,106 @@ void fn_801AED74(void)
     ((char *)(d))[98] = ((char *)(s))[98]; ((char *)(d))[99] = ((char *)(s))[99];
 #pragma push
 #pragma paired_single off
-void fn_801AEF28(Src *arg0) {
-    int *p, *q, i, off;
-    char *base = (char *)lbl_80435740;
-    lbl_8055E635 = 1;
-    p = (int *)operatorNew(0x24, lbl_80335980);
-    if (p != 0) { memset(p, 0, 0x20); p[8] = 8; }
-    lbl_8055E620 = p;
-    q = (int *)operatorNew(8, lbl_80335990);
-    if (q != 0) {
-        float v;
-        q[1] = 8;
-        q[0] = operatorNewArray(q[1] * 0x1C, lbl_803359CC);
-        v = lbl_80562558;
-        for (i = 0, off = 0; i < q[1]; i++, off += 0x1C) {
-            char *d = (char *)q[0] + off;
-            int sel;
-            memset(d, 0, 0x1C);
-            *(float *)(d + 8) = v;
-            *(short *)(d + 0xC) = -100;
-            sel = (i < getDeitySlotCount()) ? fn_801B3050(i) : -1;
-            *(short *)(d + 0x1A) = sel;
-        }
-    }
-    lbl_8055E624 = q;
-    lbl_8055E628 = ((int (*)(void *))fn_801AFA20)(arg0);
-    q = (int *)lbl_803359BC;
+void fn_801AEF28(Src *arg0)
+{
+  int *p;
+  int *q;
+  int i;
+  char *base = (char *) lbl_80435740;
+  lbl_8055E635 = 1;
+  q = (int *) lbl_803359BC;
+  do { p = (int *) operatorNew(0x24, lbl_80335980);
+  if (p != 0)
+  {
+    memset(p, 0, 0x20);
+    p[8] = 8;
+  }
+  lbl_8055E620 = p;
+  q = (int *) operatorNew(8, lbl_80335990);
+  if (q != 0)
+  {
+    float v;
+    q[1] = 8;
+    q[0] = operatorNewArray(q[1] * 0x1C, lbl_803359CC);
+    v = lbl_80562558;
+    for (i = 0; i < q[1]; i++)
     {
-        Ent78 *dst = (Ent78 *)(base + 0x40);
-        int *dcount = (int *)((char *)dst + 0x3C0);
-        *dcount = 0;
-        for (i = 0; i < *(int *)((char *)arg0 + 0x3E0); i++) {
-            Ent78 *s = &arg0->e[i];
-            Ent78 *d = &dst[i];
-            int id = s->id;
-            if (fn_802794AC(id, (char *)arg0 + 0x3E4) == 0)
-                break;
-            d->id = id;
-            COPY_BLOB96(d, (char *)s + 0x20);
-            d->f64 = *(int *)((char *)s + 0x64);
-            d->f68 = *(int *)((char *)s + 0x68);
-            d->f6c = *(int *)((char *)s + 0x6C);
-            d->f70 = *((char *)s + 0x70);
-            d->f74 = *(int *)((char *)s + 0x74);
-            ((int *)(base + 0x408))[i] = i;
-            (*dcount)++;
-            if (fn_801AE600(id) != 0) {
-                int *r = (int *)lbl_8055E620;
-                int *t = (int *)operatorNew(8, lbl_803359AC);
-                if (t != 0) {
-                    int k;
-                    t[1] = 0x1F5;
-                    t[0] = operatorNewArray(0xFA8, (const char *)q);
-                    for (k = 0; k < t[1]; k++)
-                        *(short *)((char *)t[0] + k * 8 + 6) = 0;
-                }
-                r[i] = (int)t;
-            }
-        }
+      int off = i * 0x1C;
+      char *d = ((char *) q[0]) + off;
+      int sel;
+      memset(d, 0, 0x1C);
+      *((float *) (d + 8)) = v;
+      *((short *) (d + 0xC)) = -100;
+      sel = (i < getDeitySlotCount()) ? (fn_801B3050(i)) : (-1);
+      *((short *) (d + 0x1A)) = sel;
     }
+
+  }
+  lbl_8055E624 = q;
+  lbl_8055E628 = ((int (*)(void *)) fn_801AFA20)(arg0); } while (0);
+  {
+    Ent78 *dst = (Ent78 *) (((char *) lbl_80435740) + 0x40);
+    int *dcount = (int *) (((char *) dst) + 0x3C0);
+    *dcount = 0;
+    for (i = 0; i < (*((int *) (((char *) arg0) + 0x3E0))); i++)
     {
-        float *fp = (float *)base;
-        int n = *(int *)((char *)base + 0x400);
-        for (i = 0; i < n; i++) {
-            *fp++ = lbl_80562560;
-            *fp++ = lbl_8056255C;
+      Ent78 *s = &arg0->e[i];
+      Ent78 *d = &dst[i];
+      int id = s->id;
+      if (fn_802794AC(id, ((char *) arg0) + 0x3E4) == 0)
+      {
+        break;
+      }
+      d->id = id & 0xFFFF;
+      COPY_BLOB96(d, ((char *) s) + 0x20);
+      d->f6c = *((int *) (((char *) s) + 0x6C));
+      d->f64 = *((int *) (((char *) s) + 0x64));
+      d->f68 = *((int *) (((char *) s) + 0x68));
+      d->f70 = *(((char *) s) + 0x70);
+      d->f74 = *((int *) (((char *) s) + 0x74));
+      ((int *) (base + 0x408))[i] = i;
+      (*dcount)++;
+      if (fn_801AE600(id) != 0)
+      {
+        int *r = (int *) lbl_8055E620;
+        int *t = (int *) operatorNew(8, lbl_803359AC);
+        if (t != 0)
+        {
+          int k;
+          t[1] = 0x1F5;
+          t[0] = operatorNewArray(0xFA8, (const char *) q);
+          for (k = 0; k < t[1]; k++)
+          {
+            *((short *) ((((char *) t[0]) + (k * 8)) + 6)) = 0;
+          }
+
         }
+        r[i] = (int) t;
+      }
     }
-    lbl_8055E634 = 0;
-    lbl_8055E630 = lbl_80562574;
-    lbl_8055E62C = -1;
+
+  }
+  {
+    float *fp = (float *) base;
+    int n = *((int *) (((char *) base) + 0x400));
+    for (i = 0; i < n; i++)
     {
-        char *p4 = base + 0x428;
-        for (i = 0; i < 4; i++, p4 += 0x10)
-            memset(p4, 0, 0x10);
+      *(fp++) = lbl_80562560;
+      *(fp++) = lbl_8056255C;
     }
+
+  }
+  lbl_8055E634 = 0;
+  lbl_8055E630 = lbl_80562574;
+  lbl_8055E62C = -1;
+  {
+    char *p4 = base + 0x428;
+    for (i = 0; i < 4; i++, p4 += 0x10)
+    {
+      memset(p4, 0, 0x10);
+    }
+
+  }
 }
 #pragma pop
 extern void fn_801AFA5C(int);
@@ -735,67 +763,81 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 extern void fn_801B3208(int, int, float);
 #pragma small_data off
 #pragma dont_inline on
-#pragma scheduling invalid_target
-void fn_801AF6FC(void) {
-    register CompetitorTable *tbl = (CompetitorTable *)((char *)lbl_80435740 + 0x40);
-    register int mode;
-    register unsigned int notTwo;
-    register float *value;
-    register int dataIndex;
-    register int entryOffset;
-    register int entryCount;
-    register int rank;
-    register int *sorted;
-    register int finalIndex;
-    register int *finalSorted;
-    mode = fn_801769B8();
-    notTwo = (unsigned int)((2 - mode) | (mode - 2)) >> 31;
-    if (notTwo == 0) {
-        fn_801AE928();
-    }
-    fn_801AF65C();
-    for (entryCount = 0, entryOffset = 0; entryCount < *(int *)((char *)lbl_8055E620 + 0x20); entryOffset += 4, entryCount++) {
-        int *entry = *(int **)((char *)lbl_8055E620 + entryOffset);
-        if (entry != 0) {
-            ((void (*)(int, int, int))fn_801AFAB0)(lbl_8055E628, entry[0], entry[1]);
-        }
-    }
-    if (notTwo == 0) {
-        ((void (*)(int, int, int))fn_801AFAB4)(lbl_8055E628, lbl_8055E624[0], lbl_8055E624[1]);
-    }
-    if (mode == 1) {
-        value = (float *)lbl_80435740;
-        for (dataIndex = 0; dataIndex < tbl->count; dataIndex++, value += 2) {
-            value[0] = fn_801AE9E0(dataIndex, value + 1);
-        }
-    }
+void fn_801AF6FC(void)
+{
+  register CompetitorTable *tbl = (CompetitorTable *) (((char *) lbl_80435740) + 0x40);
+  register int mode;
+  register unsigned int notTwo;
+  register float *value;
+  register int dataIndex;
+  register int entryOffset;
+  register int entryCount;
+  register int rank;
+  register int *sorted;
+  register int finalIndex;
+  register int *finalSorted;
+  mode = fn_801769B8();
+  notTwo = ((unsigned int) ((2 - mode) | (mode - 2))) >> 31;
+  if (notTwo == 0)
+  {
+    fn_801AE928();
+  }
+  fn_801AF65C();
+  for (entryCount = 0, entryOffset = 0; entryCount < (*((int *) (((char *) lbl_8055E620) + 0x20))); entryOffset += 4, entryCount++)
+  {
+    int *entry = *((int **) (((char *) lbl_8055E620) + entryOffset));
+    if (entry != 0)
     {
-        sorted = (int *)tbl->order;
-        qsort(sorted, tbl->count, 4, (mode == 1) ? fn_801AEB58 : fn_801AEAA4);
+      ((void (*)(int, int, int)) fn_801AFAB0)(lbl_8055E628, entry[0], entry[1]);
     }
+  }
+
+  if (notTwo == 0)
+  {
+    ((void (*)(int, int, int)) fn_801AFAB4)(lbl_8055E628, lbl_8055E624[0], lbl_8055E624[1]);
+  }
+  if (mode == 1)
+  {
+    value = (float *) lbl_80435740;
+    for (dataIndex = 0; dataIndex < tbl->count; dataIndex++, value += 2)
     {
-        rank = 0;
-        sorted = (int *)tbl->order;
-        for (; rank < tbl->count; rank++, sorted++) {
-            int index = *sorted;
-            short rankValue = rank + 1;
-            *(short *)((char *)lbl_8055E624[0] + index * 0x1C + 0xC) = rankValue;
-        }
+      value[0] = fn_801AE9E0(dataIndex, value + 1);
     }
-    fn_801AEBD0();
-    assignRaceResultPoints((int)fn_80137C4C());
-    if (notTwo == 0) {
-        ((void (*)(int, int, int))fn_801AFAB8)(lbl_8055E628, lbl_8055E624[0], lbl_8055E624[1]);
+
+  }
+  {
+    sorted = (int *) tbl->order;
+    qsort(sorted, tbl->count, 4, (mode == 1) ? (fn_801AEB58) : (fn_801AEAA4));
+  }
+  {
+    rank = 0;
+    sorted = (int *) tbl->order;
+    for (; rank < tbl->count; rank++, sorted++)
+    {
+      short index = *sorted;
+      short rankValue = rank + 1;
+      *((short *) ((((char *) lbl_8055E624[0]) + (index * 0x1C)) + 0xC)) = rankValue;
     }
-    fn_801AE79C(mode);
-    if (mode == 1) {
-        finalSorted = (int *)tbl->order;
-        for (finalIndex = 0; finalIndex < tbl->count; finalSorted++, finalIndex++) {
-            int index = *finalSorted;
-            float itemValue = fn_801AF9EC(index, 0);
-            fn_801B3208(index, finalIndex, itemValue);
-        }
+
+  }
+  fn_801AEBD0();
+  assignRaceResultPoints((int) fn_80137C4C());
+  if (notTwo == 0)
+  {
+    ((void (*)(int, int, int)) fn_801AFAB8)(lbl_8055E628, lbl_8055E624[0], lbl_8055E624[1]);
+  }
+  fn_801AE79C(mode);
+  if (mode == 1)
+  {
+    finalSorted = (int *) tbl->order;
+    for (finalIndex = 0; finalIndex < tbl->count; finalSorted++, finalIndex++)
+    {
+      int index = *finalSorted;
+      float itemValue = fn_801AF9EC(index, 0);
+      fn_801B3208(index, finalIndex, itemValue);
     }
+
+  }
 }
 #pragma scheduling on
 #pragma dont_inline reset
