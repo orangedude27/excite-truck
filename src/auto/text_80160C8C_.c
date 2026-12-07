@@ -3506,7 +3506,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
   selBut=((UiManager*)lbl_8055E2E0)->getBarSel(&lbl_8055A140); arrow=((UiManager*)lbl_8055E2E0)->getBarSel(uiNames+0x6BC);
   if(elem1!=0&&elem2!=0){
    s32 i=1; s32 notPicked; s32 itemOffset=4;
-   for(;i<=*(s32*)(lbl_8042FDEC+4);itemOffset+=4,i++){
+   for(;i<=*(s32*)(subtask_list+4);itemOffset+=4,i++){
     EntryIcon *src;
     ((void(*)(char*,s32,const char*,...))boundedSprintf)(nameBuf,10,&lbl_8055A148,i);
     src=(EntryIcon*)((UiManager*)lbl_8055E2E0)->getText(nameBuf);
