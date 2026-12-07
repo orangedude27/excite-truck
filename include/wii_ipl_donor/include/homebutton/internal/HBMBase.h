@@ -258,8 +258,8 @@ namespace homebutton {
             nw4r::snd::NandSoundArchive*            mpNandSoundArchive;                                     // 0x614
             int                                     mSoundRetryCnt;
 
-            nw4r::snd::SoundHeap*                   mpSoundHeap;                                            // 0x618
-            nw4r::snd::SoundHandle*                 mpSoundHandle;                                          // 0x61C
+            nw4r::snd::SoundHandle*                 mpSoundHandle;                                          // 0x618
+            nw4r::snd::SoundHeap*                   mpSoundHeap;                                            // 0x61C
 
             u16                                     mAppVolume[nw4r::snd::AUX_BUS_NUM];                     // 0x620
 
