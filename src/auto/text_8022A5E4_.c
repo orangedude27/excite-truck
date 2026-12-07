@@ -377,7 +377,7 @@ void fn_8022ABC8(void *font, const char *text, int length) {
     #undef NO_EXTRA_SPACING
 }
 #pragma scheduling on
-extern void fn_8022ACFC(int, char *, float *, float *, float *, float *, float, float);
+extern void UIStyle_getTextBounds(int, char *, float *, float *, float *, float *, float, float);
 #ifndef UI_STYLE_TYPES_MOVED_UP
 #define UI_STYLE_TYPES_MOVED_UP
 /* One of the 0x100 UI text styles of lbl_80490968, read from styles.val;
@@ -418,11 +418,11 @@ struct UIStyle {
 #endif
 __declspec(section ".sdata2") extern double lbl_80563590;
 void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, int *outLeft, int *outTop, int *outRight, int *outBottom) {
-    /* Convert screen coordinates to viewport rect (left, top, right, bottom) via fn_8022ACFC. */
+    /* Convert screen coordinates to viewport rect (left, top, right, bottom) via UIStyle_getTextBounds. */
     float left, top, right, bottom;
     float fx = (float)screenX;
     float fy = (float)screenY;
-    fn_8022ACFC(unused0, unused1, &left, &top, &right, &bottom, fx, fy);
+    UIStyle_getTextBounds(unused0, unused1, &left, &top, &right, &bottom, fx, fy);
     *outLeft = (int)left;
     *outTop = (int)top;
     *outRight = (int)right;
@@ -432,93 +432,97 @@ void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, 
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *outMaxX, float *outMaxY, float x0, float y0) {
+void UIStyle_getTextBounds(int styleIndex, char *text, float *outMinX, float *outMinY, float *outMaxX, float *outMaxY, float x0, float y0) {
+    /* Bounding box (left, top, right, bottom) of the area UI style styleIndex's
+     * text occupies at (x0, y0): the stamp or animation image drawn with the
+     * text, plus the measured per-line text extents laid out by the style's
+     * alignment and text-box padding. */
     int n;
-    float wid, hgt, one;
-    char *p = fn_8022CA2C(unused);
+    float wid, hgt;
+    struct UIStyle *style = fn_8022CA2C(styleIndex);
     float minX = x0, minY = y0, maxX = x0, maxY = y0;
-    int h = *(int *)(p + 0x64);
+    int h = style->picture;
     if (h) {
-        int a, b, hh;
+        int offX, offY, picH;
         float t;
-        stampGetOffsets(h, &a, &b);
-        n = stampGetWidth(*(int *)(p + 0x64));
-        hh = stampGetHeight(*(int *)(p + 0x64));
-        minX = x0 - (float)a;
+        stampGetOffsets(h, &offX, &offY);
+        n = stampGetWidth(style->picture);
+        picH = stampGetHeight(style->picture);
+        minX = x0 - (float)offX;
         if (x0 < minX) minX = x0;
-        t = (float)n + (x0 - (float)a);
+        t = (float)n + (x0 - (float)offX);
         maxX = (x0 > t) ? maxX : t;
-        t = y0 - (float)b;
+        t = y0 - (float)offY;
         minY = (y0 < t) ? minY : t;
-        t = (float)hh + (y0 - (float)b);
+        t = (float)picH + (y0 - (float)offY);
         maxY = (y0 > t) ? maxY : t;
-    } else if (*(int *)(p + 0x68) != 0) {
+    } else if (style->picture2 != 0) {
         float t;
-        maxX = x0 + (float)gxGetImageWidth(*(int *)(p + 0x68));
+        maxX = x0 + (float)gxGetImageWidth(style->picture2);
         if (x0 > maxX) maxX = x0;
-        t = y0 + (float)gxGetImageHeight(*(int *)(p + 0x68));
+        t = y0 + (float)gxGetImageHeight(style->picture2);
         maxY = (y0 > t) ? maxY : t;
     }
-    if (str != 0) {
-        int n_a1;
-        float w = lbl_8056358C, ax, ay, d;
-        int i;
-        n_a1 = fn_8022AB94(str, 10) + 1;
-        if (*(int *)(p + 4) != 0) {
-            w = (float)n_a1 * (float)fn_801E4BA8(*(int **)(p + 4));
+    if (text != 0) {
+        int lineCount;
+        float w = UI_ZERO, ax, ay, d;
+        int line;
+        lineCount = fn_8022AB94(text, 10) + 1;   /* number of lines in text */
+        if (style->bitmapFont != 0) {
+            w = (float)lineCount * (float)fn_801E4BA8(style->bitmapFont);
         }
-        n = *(int *)(p + 8);
+        n = style->vectorFont;
         if (n != 0) {
-            if (*(float *)(p + 0x34) < lbl_80563588) {
-                w = (float)n_a1 * (float)fontGlyphHeight(n);
+            if (style->fontSize < UI_FONT_SIZE_MIN) {
+                w = (float)lineCount * (float)fontGlyphHeight(n);
             } else {
                 d = (float)fontGlyphHeight(n);
-                w = (*(float *)(p + 0x34) * (float)(n_a1 * fontGlyphHeight(n))) / d;
+                w = (style->fontSize * (float)(lineCount * fontGlyphHeight(n))) / d;
             }
         }
         hgt = w;
-        wid = lbl_8056358C;
-        for (i = 0; i < n_a1; i++) {
-            char *nl = strchr(str, 10);
+        wid = UI_ZERO;
+        for (line = 0; line < lineCount; line++) {
+            char *nl = strchr(text, 10);
             int len;
             float v;
-            if (nl != 0) len = nl - str; else len = strlen(str);
-            if (*(int *)(p + 4) != 0) {
-                v = (float)fn_801E4AB0(*(int *)(p + 4), str, len);
+            if (nl != 0) len = nl - text; else len = strlen(text);
+            if (style->bitmapFont != 0) {
+                v = (float)fn_801E4AB0((int)style->bitmapFont, text, len);
                 wid = (wid > v) ? wid : v;
             }
-            if (*(int *)(p + 8) != 0) {
-                if (*(float *)(p + 0x34) < 1.0f) {
-                    v = ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len);
+            if (style->vectorFont != 0) {
+                if (style->fontSize < 1.0f) {
+                    v = ((float (*)(void *, char *, int))fn_8022ABC8)((void *)style->vectorFont, text, len);
                     wid = (wid > v) ? wid : v;
                 } else {
-                    v = (*(float *)(p + 0x34) * ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len)) / (float)fontGlyphHeight(*(int *)(p + 8));
+                    v = (style->fontSize * ((float (*)(void *, char *, int))fn_8022ABC8)((void *)style->vectorFont, text, len)) / (float)fontGlyphHeight(style->vectorFont);
                     wid = (wid > v) ? wid : v;
                 }
             }
-            str = strchr(str, 10);
-            if (str) str = str + 1;
+            text = strchr(text, 10);
+            if (text) text = text + 1;
         }
         {
-            int fl = *(int *)(p + 0x38);
-            ax = lbl_8056358C;
+            int alignFlags = style->align;
+            ax = UI_ZERO;
             ay = ax;
-            if (fl & 2) ax = -wid;
-            else if (fl & 4) ax = -wid * lbl_80563598;
-            if (fl & 0x40) ay = -hgt;
-            else if (fl & 0x10) ay = -hgt * lbl_80563598;
-            else if (fl & 0x20) {
-                ay = lbl_8056358C;
-                if (*(int *)(p + 4) != 0) ay = -(float)fn_801E4B00(*(int **)(p + 4));
-                if (*(int *)(p + 8) != 0) ay = -(float)fn_80232B78(*(int *)(p + 8));
+            if (alignFlags & UI_HALIGN_RIGHT) ax = -wid;
+            else if (alignFlags & UI_HALIGN_CENTER) ax = -wid * UI_HALF;
+            if (alignFlags & UI_VALIGN_BOTTOM) ay = -hgt;
+            else if (alignFlags & UI_VALIGN_MIDDLE) ay = -hgt * UI_HALF;
+            else if (alignFlags & UI_VALIGN_BASELINE) {
+                ay = UI_ZERO;
+                if (style->bitmapFont != 0) ay = -(float)fn_801E4B00(style->bitmapFont);
+                if (style->vectorFont != 0) ay = -(float)fn_80232B78(style->vectorFont);
             }
         }
-        wid += lbl_80563598 * (float)(fn_801E4A6C(*(int **)(p + 4), lbl_8055B8C0) + 1);
+        wid += UI_HALF * (float)(fn_801E4A6C(style->bitmapFont, lbl_8055B8C0) + 1);
         {
             int hi, lo;
             float t;
-            lo = *(int *)(p + 0x44);
-            hi = *(int *)(p + 0x4c);
+            lo = style->padLeft;
+            hi = style->padRight;
             t = x0 + ax + (float)(hi < lo ? hi : lo);
             minX = (minX < t) ? minX : t;
             t = wid + (x0 + ax) + (float)(hi > lo ? hi : lo);
@@ -527,8 +531,8 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
         {
             int hi, lo;
             float t;
-            lo = *(int *)(p + 0x48);
-            hi = *(int *)(p + 0x50);
+            lo = style->padTop;
+            hi = style->padBottom;
             t = y0 + ay + (float)(hi < lo ? hi : lo);
             minY = (minY < t) ? minY : t;
             t = hgt + (y0 + ay) + (float)(hi > lo ? hi : lo);
