@@ -8514,17 +8514,12 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
     f32 result[11];
     f32 scaled[3];
     *(u8 *)((u8 *)arg0 + 0x260) = 1;
-    void *tmp = pushIdentityUIContext();
-    f32 k = lbl_805634F8;
-    *(void **)((u8 *)arg0 + 0x25C) = tmp;
-    f32 sx = k * x;
-    f32 sy = k * y;
-    f32 sz = k * z;
-    scaled[0] = sx;
-    scaled[1] = sy;
-    scaled[2] = sz;
+    *(void **)((u8 *)arg0 + 0x25C) = pushIdentityUIContext();
+    scaled[0] = 0.017453292f * x;
+    scaled[1] = 0.017453292f * y;
+    scaled[2] = 0.017453292f * z;
     void *handle = *(void **)((u8 *)arg0 + 0x25C);
-    ((void (*)(void *, void *, f32, f32))fn_80015A20)(&result[0], &scaled[0], sx, sy);
+    ((void (*)(void *, void *, f32, f32))fn_80015A20)(&result[0], &scaled[0], scaled[0], scaled[1]);
     mat33Mul(handle, &result[0], handle);
 }
 #pragma pop
