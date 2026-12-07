@@ -7354,8 +7354,8 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
   temp_f0_3 = temp_f6 - temp_f9;
   temp_f1_3 = temp_f7 + temp_f4_2;
   arg1[0] = temp_f2_2;
-  temp_f4_3 = temp_f7 - temp_f4_2;
   temp_f3_2 = temp_f8 - temp_f11;
+  temp_f4_3 = temp_f7 - temp_f4_2;
   arg1[1] = temp_f1_3;
   temp_f2_3 = temp_f5_2 + temp_f10;
   temp_f1_4 = temp_f8 + temp_f11;
@@ -7644,6 +7644,7 @@ void fn_801237C4(s32 arg0, void *arg1, void *arg2) {
     *(f32 *)((u8 *)arg1 + r9_6) = a3_7 + a5_8;
 }
 
+#pragma opt_lifetimes off
 #pragma scheduling reset
 void fn_80123CEC(s32 count, void *dst, s32 srcIndex, void *src) {
     /* Forward FFT core: run the four quarter-size butterfly kernels over dst (count 0x40 or 0x80), taking twiddle factors from src at indices derived from srcIndex. */
@@ -8843,21 +8844,90 @@ void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
     s32 sp8[64];
     s32 *var_r12;
     s32 *var_r4;
-    s16 temp_r0, temp_r10, temp_r23, temp_r25, temp_r4, temp_r4_2, temp_r7, temp_r8, temp_r9;
-    s32 temp_r0_2, temp_r0_3, temp_r0_4, temp_r0_5, temp_r0_6, temp_r0_7;
-    s32 temp_r10_2, temp_r10_3, temp_r10_4, temp_r10_5, temp_r10_6;
+    s16 temp_r0;
+    s16 temp_r10;
+    s16 temp_r23;
+    s16 temp_r25;
+    s16 temp_r4;
+    s16 temp_r4_2;
+    s16 temp_r7;
+    s16 temp_r8;
+    s16 temp_r9;
+    s32 temp_r0_2;
+    s32 temp_r0_3;
+    s32 temp_r0_4;
+    s32 temp_r0_5;
+    s32 temp_r0_6;
+    s32 temp_r0_7;
+    s32 temp_r10_2;
+    s32 temp_r10_3;
+    s32 temp_r10_4;
+    s32 temp_r10_5;
+    s32 temp_r10_6;
     s32 temp_r11;
-    s32 temp_r11_2, temp_r11_3, temp_r11_4, temp_r11_5;
-    s32 temp_r12, temp_r12_2, temp_r12_3, temp_r12_4, temp_r12_5;
-    s32 temp_r23_2, temp_r23_3, temp_r23_4, temp_r23_5, temp_r23_6, temp_r23_7, temp_r23_8, temp_r23_9, temp_r23_10, temp_r23_11;
-    s32 temp_r24, temp_r24_2, temp_r24_3, temp_r24_4, temp_r24_5, temp_r24_6, temp_r24_7, temp_r24_8;
-    s32 temp_r25_2, temp_r25_3, temp_r25_4, temp_r25_5, temp_r25_6;
-    s32 temp_r26, temp_r26_2, temp_r26_3, temp_r27, temp_r28, temp_r29, temp_r30;
-    s32 temp_r4_3, temp_r4_4, temp_r5, temp_r5_2, temp_r6;
-    s32 temp_r7_2, temp_r7_3, temp_r7_4, temp_r7_5;
-    s32 temp_r8_2, temp_r8_3, temp_r8_4, temp_r8_5;
-    s32 temp_r9_2, temp_r9_3, temp_r9_4, temp_r9_5, temp_r9_6, temp_r9_7, temp_r9_8;
-    s32 var_ctr, var_ctr_2;
+s32 __repair_phase_temp_r11;
+    s32 temp_r11_2;
+    s32 temp_r11_3;
+    
+    s32 temp_r11_5;
+    s32 temp_r12;
+    s32 temp_r12_2;
+    s32 temp_r12_3;
+    s32 temp_r12_4;
+    s32 temp_r12_5;
+    s32 temp_r23_2;
+    s32 temp_r23_3;
+    s32 temp_r23_4;
+    s32 temp_r23_5;
+    s32 temp_r23_6;
+    s32 temp_r23_7;
+    s32 temp_r23_8;
+    s32 temp_r23_9;
+    s32 temp_r23_10;
+    s32 temp_r23_11;
+    s32 temp_r24;
+s32 __repair_phase_temp_r24;
+    s32 temp_r24_2;
+    s32 temp_r24_3;
+    s32 temp_r24_4;
+    s32 temp_r24_5;
+    s32 temp_r24_6;
+    s32 temp_r24_7;
+    s32 temp_r24_8;
+    s32 temp_r25_2;
+    s32 temp_r25_3;
+    s32 temp_r25_4;
+    s32 temp_r25_5;
+    s32 temp_r25_6;
+    s32 temp_r26;
+    s32 temp_r26_2;
+    s32 temp_r26_3;
+    s32 temp_r27;
+    s32 temp_r28;
+    s32 temp_r29;
+    s32 temp_r30;
+    s32 temp_r4_3;
+    s32 temp_r4_4;
+    s32 temp_r5;
+    s32 temp_r5_2;
+    s32 temp_r6;
+    s32 temp_r7_2;
+    s32 temp_r7_3;
+    s32 temp_r7_4;
+    s32 temp_r7_5;
+    s32 temp_r8_2;
+    s32 temp_r8_3;
+    s32 temp_r8_4;
+    s32 temp_r8_5;
+    s32 temp_r9_2;
+    s32 temp_r9_3;
+    s32 temp_r9_4;
+    s32 temp_r9_5;
+    s32 temp_r9_6;
+    s32 temp_r9_7;
+    s32 temp_r9_8;
+    s32 var_ctr;
+    s32 var_ctr_2;
     u32 temp_r11_6;
     u8 *var_r31;
     u8 *var_r3;
@@ -8886,8 +8956,8 @@ void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
             temp_r4_2 = var_r5[0];
             var_r5++;
             temp_r0_2 = var_r6[0];
-            var_r6++;
             temp_r0_3 = (s32)(temp_r4_2 * temp_r0_2) >> 11;
+            var_r6++;
             var_r12[0] = temp_r0_3;
             var_r12[8] = temp_r0_3;
             var_r12[16] = temp_r0_3;
@@ -8898,22 +8968,23 @@ void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
             var_r12[56] = temp_r0_3;
             var_r12++;
         } else {
+            s32 temp_r10_2;
             temp_r25 = var_r5[0];
             var_r5++;
             temp_r25_2 = var_r6[32];
             temp_r26 = var_r6[8];
             temp_r27 = var_r6[24];
-            temp_r11 = var_r6[48];
+            __repair_phase_temp_r11 = var_r6[48];
             temp_r28 = var_r6[40];
-            temp_r24 = temp_r23 * var_r6[16];
+            __repair_phase_temp_r24 = temp_r23 * var_r6[16];
             temp_r23_2 = temp_r25 * var_r6[0] >> 11;
             temp_r29 = var_r6[56];
             var_r6++;
-            temp_r24_2 = temp_r24 >> 11;
+            temp_r24_2 = __repair_phase_temp_r24 >> 11;
             temp_r25_3 = temp_r0 * temp_r25_2 >> 11;
             temp_r11_2 = temp_r23_2 + temp_r25_3;
             temp_r23_3 = temp_r23_2 - temp_r25_3;
-            temp_r0_4 = temp_r4 * temp_r11 >> 11;
+            temp_r0_4 = temp_r4 * __repair_phase_temp_r11 >> 11;
             temp_r25_4 = temp_r24_2 + temp_r0_4;
             temp_r0_5 = temp_r11_2 + temp_r25_4;
             temp_r11_3 = temp_r11_2 - temp_r25_4;
@@ -8928,7 +8999,7 @@ void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
             temp_r9_3 = temp_r10 * temp_r29 >> 11;
             temp_r8_2 = temp_r23_4 - temp_r9_3;
             temp_r10_2 = temp_r23_4 + temp_r9_3;
-            temp_r23_5 = temp_r10_2 + temp_r24_5;
+            temp_r23_5 = (temp_r23_4 + temp_r9_3) + temp_r24_5;
             var_r12[0] = temp_r0_5 + temp_r23_5;
             temp_r24_6 = (temp_r25_5 + temp_r8_2) * 0xEC8 >> 11;
             var_r12[56] = temp_r0_5 - temp_r23_5;
@@ -8948,7 +9019,7 @@ void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
     var_r4 = sp8;
     for (var_ctr_2 = 0; var_ctr_2 < 8; var_ctr_2++) {
         temp_r9_5 = M2C_FIELD(var_r4, s32 *, 0x18);
-        temp_r11_4 = M2C_FIELD(var_r4, s32 *, 8);
+        temp_r11 = M2C_FIELD(var_r4, s32 *, 8);
         temp_r5 = M2C_FIELD(var_r4, s32 *, 0xC);
         temp_r7_3 = M2C_FIELD(var_r4, s32 *, 0x14);
         temp_r12 = M2C_FIELD(var_r4, s32 *, 0x1C);
@@ -8958,11 +9029,11 @@ void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
         temp_r8_3 = M2C_FIELD(var_r4, s32 *, 0x10);
         temp_r5_2 = temp_r23_7 - temp_r12;
         temp_r10_3 = M2C_FIELD(var_r4, s32 *, 0);
-        temp_r24_7 = temp_r11_4 + temp_r9_5;
+        temp_r24_7 = temp_r11 + temp_r9_5;
         temp_r12_2 = temp_r23_7 + temp_r12;
         temp_r23_8 = temp_r10_3 + temp_r8_3;
+        temp_r25_6 = ((temp_r11 - temp_r9_5) * 0xB50 >> 11) - temp_r24_7;
         temp_r11_5 = temp_r10_3 - temp_r8_3;
-        temp_r25_6 = ((temp_r11_4 - temp_r9_5) * 0xB50 >> 11) - temp_r24_7;
         temp_r7_4 = temp_r23_8 + temp_r24_7;
         temp_r26_3 = temp_r12_2 + temp_r26_2;
         temp_r6 = (temp_r0_6 + temp_r5_2) * 0xEC8 >> 11;
@@ -8983,7 +9054,7 @@ void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
         temp_r9_7 = ((u8)((temp_r23_9 - temp_r8_5 + 0x7F) >> 8) & ~0xFF0000) | ((((temp_r0_7 + temp_r24_8 + 0x7F) >> 8) << 16) & 0xFF0000);
         M2C_FIELD(var_r3, s32 *, 0) = temp_r12_5;
         temp_r9_8 = temp_r9_7 | (temp_r9_7 << 8);
-        temp_r10_5 = (((temp_r23_9 + temp_r8_5 + 0x7F) << 8) & 0xFF0000 & ~0xFF) | (((temp_r0_7 - temp_r24_8 + 0x7F) >> 8) & 0xFF);
+        temp_r10_2 = (((temp_r0_7 - temp_r24_8 + 0x7F) >> 8) & 0xFF); temp_r10_5 = (((temp_r23_9 + temp_r8_5 + 0x7F) << 8) & 0xFF0000 & ~0xFF) | temp_r10_2;
         M2C_FIELD(var_r3, s32 *, 4) = temp_r9_8;
         temp_r23_11 = temp_r23_10 | (temp_r23_10 << 8);
         temp_r10_6 = temp_r10_5 | (temp_r10_5 << 8);
@@ -9017,8 +9088,8 @@ extern u8 lbl_802F7A40[];
 void fn_80125CC8(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg5)
 {
   s32 sp8[64];
-  register u8 *var_r6;
-  register u8 *var_r6_2;
+  u8 *var_r6;
+  u8 *var_r6_2;
   s16 temp_r0;
   s16 temp_r10;
   s16 temp_r11;
@@ -9037,7 +9108,6 @@ void fn_80125CC8(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg
   s32 temp_r0_9;
   s32 temp_r10_10;
   s32 temp_r10_2;
-  s32 temp_r10_3;
   s32 temp_r10_4;
   s32 temp_r10_5;
   s32 temp_r10_6;
@@ -9062,7 +9132,7 @@ void fn_80125CC8(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg
   s32 temp_r23;
   s32 temp_r23_2;
   s32 temp_r23_3;
-  volatile int temp_r24;
+  int temp_r24;
   s32 temp_r24_2;
   s32 temp_r24_3;
   s32 temp_r25;
@@ -9099,6 +9169,7 @@ void fn_80125CC8(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg
   register u8 *var_r5;
   register u8 *var_r7;
   register u8 *var_r9;
+  s16 temp;
   var_r3 = arg0;
   var_r5 = arg2;
   var_r7 = arg4;
@@ -9106,7 +9177,8 @@ void fn_80125CC8(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg
   var_r6 = (u8 *) (&sp8);
   for (var_ctr = 0; var_ctr < 8; var_ctr++)
   {
-    temp_r12 = *((s16 *) (var_r5 + 0x50));
+    temp = *((s16 *) (var_r5 + 0x50));
+    temp_r12 = temp;
     temp_r11 = *((s16 *) (var_r5 + 0x40));
     temp_r10 = *((s16 *) (var_r5 + 0x30));
     temp_r30 = *((s16 *) (var_r5 + 0x70));
@@ -9144,22 +9216,21 @@ void fn_80125CC8(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg
       temp_r26_2 = temp_r26 * t40;
       temp_r29 = ((s32) (temp_r22 * t0)) >> 0xB;
       var_r9 += 4;
-      temp_r11_2 = temp_r26_2 >> 0xB;
+      temp_r26_2 = temp_r26_2 >> 0xB;
       temp_r28 = ((s32) (temp_r11 * temp_r25)) >> 0xB;
       temp_r27 = temp_r29 + temp_r28;
       temp_r26_3 = temp_r29 - temp_r28;
       temp_r31_2 = ((s32) (temp_r31 * temp_r24)) >> 0xB;
-      temp_r24_2 = temp_r11_2 + temp_r31_2;
+      temp_r24_2 = temp_r26_2 + temp_r31_2;
       temp_r29_2 = temp_r27 + temp_r24_2;
       temp_r31_3 = temp_r27 - temp_r24_2;
-      temp_r25_2 = (((s32) ((temp_r11_2 - temp_r31_2) * 0xB50)) >> 0xB) - temp_r24_2;
+      temp_r25_2 = (((s32) ((temp_r26_2 - temp_r31_2) * 0xB50)) >> 0xB) - temp_r24_2;
       temp_r11_3 = temp_r26_3 + temp_r25_2;
       temp_r28_2 = temp_r26_3 - temp_r25_2;
       temp_r0_4 = ((s32) (temp_r0 * temp_r20)) >> 0xB;
-      temp_r10_3 = ((s32) (temp_r10 * temp_r23)) >> 0xB;
       temp_r20_2 = ((s32) (temp_r12 * temp_r22_2)) >> 0xB;
-      temp_r12_2 = temp_r20_2 - temp_r10_3;
-      temp_r23_2 = temp_r20_2 + temp_r10_3;
+      temp_r12_2 = temp_r20_2 - (((s32) (temp_r10 * temp_r23)) >> 0xB);
+      temp_r23_2 = temp_r20_2 + (((s32) (temp_r10 * temp_r23)) >> 0xB);
       temp_r10_4 = ((s32) (temp_r30 * temp_r21)) >> 0xB;
       temp_r30_2 = temp_r0_4 - temp_r10_4;
       temp_r0_5 = temp_r0_4 + temp_r10_4;
@@ -9171,7 +9242,7 @@ void fn_80125CC8(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg
       temp_r10_6 = (((s32) ((temp_r0_5 - temp_r23_2) * 0xB50)) >> 0xB) - temp_r20_4;
       *((s32 *) (var_r6 + 0x20)) = temp_r11_3 + temp_r20_4;
       *((s32 *) (var_r6 + 0xC0)) = temp_r11_3 - temp_r20_4;
-      temp_r0_6 = (((((s32) (temp_r30_2 * 0x8A9)) & 0xFFu) >> 0xB) - temp_r20_3) + temp_r10_6;
+      temp_r5_2 = (((((s32) (temp_r30_2 * 0x8A9)) & 0xFFu) >> 0xB) - temp_r20_3); temp_r0_6 = temp_r5_2 + temp_r10_6;
       *((s32 *) (var_r6 + 0x40)) = temp_r28_2 + temp_r10_6;
       *((s32 *) (var_r6 + 0xA0)) = temp_r28_2 - temp_r10_6;
       *((s32 *) (var_r6 + 0x80)) = temp_r31_3 + temp_r0_6;
@@ -9430,11 +9501,10 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
         var_r27 = var_r27 - 1; \
     } \
 } while (0)
-#pragma push
-#pragma scheduling on
+#pragma scheduling 750
 void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     u8 buf[0xC0];
-    u32 var_r31;
+    s32 var_r31;
     u32 var_r30;
     const u8 *var_r29;
     u32 var_r28;
@@ -9449,7 +9519,7 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     u32 var_r11;
     u8 temp_r25;
     u32 temp_r7, temp_shift;
-    u32 temp_r26, temp_r26_2, temp_r26_3, var_r26_2;
+    u32 temp_r26;
     s32 temp_r7_2;
     s32 var_ctr;
 
@@ -9482,123 +9552,110 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
         u8 *var_r11_2;
         temp_r7_2 = -var_r12;
         var_r26 = buf;
-        for (var_ctr = var_r31; var_ctr != 0; var_ctr--) {
+        for (var_ctr = 0; var_ctr < var_r31; var_ctr++) {
             RB8011(var_r11);
             if (var_r11 & 1) {
                 temp_r25 = *var_r26;
                 var_r25 = var_r12;
                 if ((s8)*(arg0 + temp_r25) < 0) var_r25 = temp_r7_2;
-                if (var_r30 == arg2) goto done;
-                var_r30 += 1;
-                *(arg0 + temp_r25) = *(arg0 + temp_r25) + var_r25;
+                *(arg0 + temp_r25) += var_r25;
+                if (var_r30++ == arg2) goto done;
             }
             var_r26 += 1;
         }
         var_r11_2 = var_r9;
-    loop_82:
-        if (var_r11_2 >= var_r10) goto loop_done;
-        temp_r26 = *var_r11_2;
-        if ((s32)temp_r26 == 0) goto block_81;
-        RB8011(var_r24);
-        if (var_r24 & 1) {
-            switch (temp_r26 & 3) {
-            case 0:
-                var_r26_2 = temp_r26 >> 2U;
-                *var_r11_2 = ((var_r26_2 + 4) * 4) + 1;
-            block_29:
+        while (var_r11_2 < var_r10) {
+            temp_r26 = *var_r11_2;
+            if ((s32)temp_r26 != 0) {
                 RB8011(var_r24);
                 if (var_r24 & 1) {
-                    var_r9--;
-                    *var_r9 = (s8)((var_r26_2 * 4) + 3);
-                    goto block_40;
+                    switch (temp_r26 & 3) {
+                    case 0:
+                        temp_r26 >>= 2U;
+                        *var_r11_2 = ((temp_r26 + 4) * 4) + 1;
+                        goto block_29;
+                    case 1:
+                        temp_r26 >>= 2U;
+                        *var_r11_2 = (temp_r26 * 4) + 2;
+                        *(var_r10 + 0) = ((temp_r26 + 4) * 4) + 2;
+                        *(var_r10 + 1) = ((temp_r26 + 8) * 4) + 2;
+                        *(var_r10 + 2) = ((temp_r26 + 0xC) * 4) + 2;
+                        var_r10 += 3;
+                        continue;
+                    case 2:
+                        *var_r11_2 = 0;
+                        temp_r26 >>= 2U;
+                        var_r11_2 += 1;
+                    block_29:
+                        RB8011(var_r24);
+                        if (var_r24 & 1) {
+                            var_r9--;
+                            *var_r9 = (temp_r26 * 4) + 3;
+                        } else {
+                            buf[var_r31] = temp_r26;
+                            var_r31 += 1;
+                            RB8011(var_r24);
+                            var_r25 = var_r12;
+                            if (var_r24 & 1) var_r25 = temp_r7_2;
+                            *(arg0 + temp_r26) = var_r25;
+                            if (var_r30++ == arg2) goto done;
+                        }
+                        RB8011(var_r24);
+                        if (var_r24 & 1) {
+                            var_r9--;
+                            *var_r9 = ((temp_r26 + 1) * 4) + 3;
+                        } else {
+                            buf[var_r31] = temp_r26 + 1;
+                            var_r31 += 1;
+                            RB8011(var_r24);
+                            var_r25 = var_r12;
+                            if (var_r24 & 1) var_r25 = temp_r7_2;
+                            *(arg0 + temp_r26 + 1) = var_r25;
+                            if (var_r30++ == arg2) goto done;
+                        }
+                        RB8011(var_r24);
+                        if (var_r24 & 1) {
+                            var_r9--;
+                            *var_r9 = ((temp_r26 + 2) * 4) + 3;
+                        } else {
+                            buf[var_r31] = temp_r26 + 2;
+                            var_r31 += 1;
+                            RB8011(var_r24);
+                            var_r25 = var_r12;
+                            if (var_r24 & 1) var_r25 = temp_r7_2;
+                            *(arg0 + temp_r26 + 2) = var_r25;
+                            if (var_r30++ == arg2) goto done;
+                        }
+                        RB8011(var_r24);
+                        if (var_r24 & 1) {
+                            var_r9--;
+                            *var_r9 = ((temp_r26 + 3) * 4) + 3;
+                            continue;
+                        }
+                        buf[var_r31] = temp_r26 + 3;
+                        var_r31 += 1;
+                        RB8011(var_r24);
+                        var_r25 = var_r12;
+                        if (var_r24 & 1) var_r25 = temp_r7_2;
+                        *(arg0 + temp_r26 + 3) = var_r25;
+                        if (var_r30++ == arg2) goto done;
+                        continue;
+                    case 3:
+                        temp_r26 >>= 2U;
+                        buf[var_r31] = temp_r26;
+                        var_r31 += 1;
+                        RB8011(var_r24);
+                        var_r25 = var_r12;
+                        if (var_r24 & 1) var_r25 = temp_r7_2;
+                        *(arg0 + temp_r26) = var_r25;
+                        if (var_r30++ == arg2) goto done;
+                        *var_r11_2 = 0;
+                        break;
+                    }
                 }
-                buf[var_r31] = (u8)var_r26_2;
-                var_r31 += 1;
-                RB8011(var_r24);
-                var_r25 = var_r12;
-                if (var_r24 & 1) var_r25 = temp_r7_2;
-                if (var_r30 == arg2) goto done;
-                var_r30 += 1;
-                *(arg0 + var_r26_2) = var_r25;
-            block_40:
-                RB8011(var_r24);
-                if (var_r24 & 1) {
-                    var_r9--;
-                    *var_r9 = (s8)(((var_r26_2 + 1) * 4) + 3);
-                    goto block_51;
-                }
-                buf[var_r31] = (u8)(var_r26_2 + 1);
-                var_r31 += 1;
-                RB8011(var_r24);
-                var_r25 = var_r12;
-                if (var_r24 & 1) var_r25 = temp_r7_2;
-                if (var_r30 == arg2) goto done;
-                var_r30 += 1;
-                *((s8 *)arg0 + var_r26_2 + 1) = (s8)var_r25;
-            block_51:
-                RB8011(var_r24);
-                if (var_r24 & 1) {
-                    var_r9--;
-                    *var_r9 = (s8)(((var_r26_2 + 2) * 4) + 3);
-                    goto block_62;
-                }
-                buf[var_r31] = (u8)(var_r26_2 + 2);
-                var_r31 += 1;
-                RB8011(var_r24);
-                var_r25 = var_r12;
-                if (var_r24 & 1) var_r25 = temp_r7_2;
-                if (var_r30 == arg2) goto done;
-                var_r30 += 1;
-                *((s8 *)arg0 + var_r26_2 + 2) = (s8)var_r25;
-            block_62:
-                RB8011(var_r24);
-                if (var_r24 & 1) {
-                    var_r9--;
-                    *var_r9 = (s8)(((var_r26_2 + 3) * 4) + 3);
-                    goto loop_82;
-                }
-                buf[var_r31] = (u8)(var_r26_2 + 3);
-                var_r31 += 1;
-                RB8011(var_r24);
-                var_r25 = var_r12;
-                if (var_r24 & 1) var_r25 = temp_r7_2;
-                if (var_r30 == arg2) goto done;
-                var_r30 += 1;
-                *((s8 *)arg0 + var_r26_2 + 3) = (s8)var_r25;
-                goto loop_82;
-            case 1:
-                temp_r26_2 = temp_r26 >> 2U;
-                *var_r11_2 = (temp_r26_2 * 4) + 2;
-                *(var_r10 + 0) = ((temp_r26_2 + 4) * 4) + 2;
-                *(var_r10 + 1) = (s8)(((temp_r26_2 + 8) * 4) + 2);
-                *(var_r10 + 2) = (s8)(((temp_r26_2 + 0xC) * 4) + 2);
-                var_r10 += 3;
-                goto loop_82;
-            case 2:
-                *var_r11_2 = 0;
-                var_r26_2 = temp_r26 >> 2U;
-                var_r11_2 += 1;
-                goto block_29;
-            case 3:
-                temp_r26_3 = temp_r26 >> 2U;
-                buf[var_r31] = (u8)temp_r26_3;
-                var_r31 += 1;
-                RB8011(var_r24);
-                var_r25 = var_r12;
-                if (var_r24 & 1) var_r25 = temp_r7_2;
-                if (var_r30 == arg2) goto done;
-                var_r30 += 1;
-                *(arg0 + temp_r26_3) = var_r25;
-                *var_r11_2 = 0;
-                break;
             }
-        } else {
-            goto block_81;
+            var_r11_2 += 1;
         }
-    block_81:
-        var_r11_2 += 1;
-        goto loop_82;
-    loop_done:
         var_r12 = var_r12 >> 1;
         var_r8 -= 1;
     }
@@ -9607,7 +9664,6 @@ done:
     ((BitReader8011 *)arg1)->value = var_r28;
     ((BitReader8011 *)arg1)->count = var_r27;
 }
-#pragma pop
 extern void fn_80126A10(s8 *, void *, u32);
 void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 maxCoeffs, u8 *srcBlock, s32 srcPitch) {
     // Decodes one 8x8 block of signed 8-bit residuals from the bit stream at
