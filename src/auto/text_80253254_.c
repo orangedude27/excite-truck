@@ -23,7 +23,7 @@ extern char lbl_80344B98[];
 extern char lbl_80344BC0[];
 extern void setupUICarObject(void *, s32);
 extern void fn_80015A20(void *, void *);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern float getActiveTimeSeconds(void);
 
 extern void *gCarStreamRecords[];
@@ -81,19 +81,20 @@ static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
 void fn_80253254(void) {}
 
 #pragma scheduling on
-void fn_80253258(void) {
-    extern void PSVECNormalize(float *, float *);
-    extern void DrawList_setGlobalDirection(float *);
-    float v2[3];
-    float v1[3];
-    v1[0] = 0.0f;
-    v1[1] = 250.0f;
-    v1[2] = -150.0f;
-    v2[0] = v1[0] * -1.0f;
-    v2[1] = v1[1] * -1.0f;
-    v2[2] = v1[2] * -1.0f;
-    PSVECNormalize(v2, v2);
-    DrawList_setGlobalDirection(v2);
+void fn_80253258(void)
+{
+  extern void PSVECNormalize(float *, float *);
+  extern void DrawList_setGlobalDirection(float *);
+  float v2[3];
+  float v1[3];
+  v1[0] = 0.0f;
+  v1[1] = 250.0f;
+  v1[2] = -150.0f;
+  v2[0] = v1[0] * (-1.0f);
+  v2[1] = v1[1] * ((0, -1.0f));
+  v2[2] = v1[2] * ((0, -1.0f));
+  PSVECNormalize(v2, v2);
+  DrawList_setGlobalDirection(v2);
 }
 void fn_802532BC(void *arg0) {
     #pragma scheduling invalid_target
@@ -543,49 +544,72 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
   float t1[3];
   float res[3];
   u8 *base = (u8 *)arg0;
-  struct Transform *srcp = (struct Transform *)arg1;
-  float *p2 = arg2;
-  float *p3 = (float *)arg3;
-  u8 *vecp = (u8 *)arg0;
-  u8 *sca = (u8 *)arg0;
-  u8 *outp = (u8 *)arg0;
-  float zero;
+  int *srcp = (int *)arg1;
+  float *p3;
+  float *p2;
+  u8 *vecp;
+  u8 *sca;
+  u8 *outp;
   float pi;
+  float zero;
   int i;
   int r30;
+  int *dstp = (int *)(base + 0x598);
 
-  *(struct Transform *)(base + 0x598) = *srcp;
+  {
+    int v0 = srcp[0], v1 = srcp[1], v2 = srcp[2], v3 = srcp[3];
+    int v4 = srcp[4], v5 = srcp[5], v6 = srcp[6], v7 = srcp[7];
+    int v8 = srcp[8], v9 = srcp[9], v10 = srcp[10], v11 = srcp[11];
+    dstp[0] = v0; dstp[1] = v1; dstp[2] = v2; dstp[3] = v3;
+    dstp[4] = v4; dstp[5] = v5; dstp[6] = v6; dstp[7] = v7;
+    dstp[8] = v8; dstp[9] = v9; dstp[10] = v10; dstp[11] = v11;
+  }
   mtx33_mult_vec((float *)(base + 0x598), (float *)(base + 0x420), t1);
+  zero = 0.0f;
+  pi = 3.1415927f;
   *(float *)(base + 0x5BC) += t1[0];
   *(float *)(base + 0x5C0) += t1[1];
   *(float *)(base + 0x5C4) += t1[2];
 
-  zero = lbl_80563A04;
-  pi = lbl_80563A1C;
-
+  p2 = arg2;
+  p3 = (float *)arg3;
+  vecp = (u8 *)arg0;
+  sca = (u8 *)arg0;
+  outp = (u8 *)arg0;
   for (i = 0; i < 4; i++) {
     *(float *)(sca + 0x5C8) = *p2;
     r30 = (i == 0 || i == 2);
-    buf = *srcp;
+    {
+      int *bd = (int *)&buf;
+      int v0 = srcp[0], v1 = srcp[1], v2 = srcp[2], v3 = srcp[3];
+      int v4 = srcp[4], v5 = srcp[5], v6 = srcp[6], v7 = srcp[7];
+      int v8 = srcp[8], v9 = srcp[9], v10 = srcp[10], v11 = srcp[11];
+      bd[0] = v0; bd[1] = v1; bd[2] = v2; bd[3] = v3;
+      bd[4] = v4; bd[5] = v5; bd[6] = v6; bd[7] = v7;
+      bd[8] = v8; bd[9] = v9; bd[10] = v10; bd[11] = v11;
+    }
     mtx33_mult_vec((float *)&buf, (float *)(vecp + 0x42C), res);
     {
+      f32 tx = buf.pos.x + res[0];
+      f32 ty = buf.pos.y + res[1];
+      f32 tz = buf.pos.z + res[2];
       f32 s = *p2;
-      buf.pos.x = (buf.pos.x + res[0]) + (buf.rot.m[3] * s);
-      buf.pos.y = (buf.pos.y + res[1]) + (buf.rot.m[4] * s);
-      buf.pos.z = (buf.pos.z + res[2]) + (buf.rot.m[5] * s);
+      buf.pos.x = tx + (buf.rot.m[3] * s);
+      buf.pos.y = ty + (buf.rot.m[4] * s);
+      buf.pos.z = tz + (buf.rot.m[5] * s);
     }
     if (!r30) {
       pin2[0] = zero;
       pin2[1] = pi;
       pin2[2] = zero;
       fn_80015A20(rot1, pin2);
-      fn_80015B20(&buf, rot1, &buf);
+      mat33Mul(&buf, rot1, &buf);
     }
     pin1[0] = (*p3) * (r30 ? lbl_80563A14 : lbl_80563A10);
     pin1[1] = zero;
     pin1[2] = zero;
     fn_80015A20(rot2, pin1);
-    fn_80015B20(&buf, rot2, &buf);
+    mat33Mul(&buf, rot2, &buf);
     *(struct Mtx33 *)(outp + 0x5D8) = buf.rot;
     *(struct Vec3 *)(outp + 0x5FC) = buf.pos;
     p2++;
@@ -924,7 +948,7 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
     extern void getUiCameraView(s32, void *);
     extern void buildUiViewFromVehicle(void *, int, int);
     extern void DrawList_getViewParams(void *, void *, void *, void *);
-    extern float fn_802C9A50(void);
+    extern float fn_802C9A50();
     extern float lbl_80563A04, lbl_80563A14, lbl_80563A18, lbl_80563A28, lbl_80563A40, lbl_80563A44, lbl_80563A48, lbl_80563A4C;
     u8 *arg0 = (u8 *)arg0v;
     u8 sp98[0x78];
@@ -934,15 +958,15 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
     f32 sp8;
     f32 temp_f0, temp_f1, temp_f2, temp_f3, temp_f5, temp_f6, temp_f7, temp_f9;
     f32 temp_f15, temp_f16, temp_f17, temp_f18, temp_f19, temp_f20;
-    f32 temp_f21, temp_f22, temp_f23, temp_f24, temp_f25, temp_f26, temp_f27, temp_f28, temp_f29;
+    f32 temp_f21, temp_f23, temp_f24, temp_f25, temp_f26, temp_f27, temp_f28, temp_f29;
     f32 temp_f15_2, temp_f15_3, temp_f15_4, temp_f15_5;
     f32 temp_f1_2, temp_f1_3, temp_f1_4, temp_f1_5, temp_f1_6, temp_f1_7, temp_f1_8, temp_f1_9, temp_f1_10;
     f32 temp_f22_2, temp_f23_2, temp_f23_3, temp_f24_2, temp_f24_3, temp_f25_2, temp_f26_2, temp_f27_2, temp_f28_2, temp_f29_2;
     f32 temp_f3_2, temp_f6_2, temp_f7_2;
     f32 var_f0, var_f1, var_f3, var_f21, var_f25, var_f26, var_f29, var_f31;
-    s32 temp_r6, temp_r3;
-    s32 var_r26;
     u8 *temp_r27;
+    s32 temp_r6;
+    s32 var_r26;
 
     var_f31 = farg1;
     if (((s32)sCurrentUiView != 0) || ((s32)M2C_FIELD(arg0, s32 *, 0x120) == 0)) {
@@ -950,23 +974,22 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
         var_f26 = M2C_FIELD(arg0, f32 *, 0xEC);
         var_f25 = var_f29;
         temp_r6 = (s32)(f32)ceil((f32)arg3 / fn_802C9A50());
-        temp_r3 = temp_r6 - arg3;
         temp_f28 = lbl_80563A18 * (f32)arg4;
+        temp_f3 = (f32)(arg1 - (((s32)(((unsigned int)(temp_r6 - arg3) >> 0x1FU) + (temp_r6 - arg3))) >> 1));
         temp_f23 = (f32)arg2 + temp_f28;
-        temp_f3 = (f32)(arg1 - (((s32)(((unsigned int)temp_r3 >> 0x1FU) + temp_r3)) >> 1));
         temp_f27 = lbl_80563A18 * (f32)temp_r6;
         temp_f24 = temp_f3 + temp_f27;
         ((void (*)(void *, void *, void *, void *, float, float))DrawList_getViewParams)(&spC, &sp8, &sp8, &sp8, lbl_80563A18, temp_f3);
-        temp_f22 = (spC * temp_f28) / temp_f27;
-        if (temp_f22 > spC) {
+        temp_f3 = (spC * temp_f28) / temp_f27;
+        if (temp_f3 > spC) {
             var_f31 *= lbl_80563A28;
         }
         if ((s32)M2C_FIELD(arg0, u8 *, 0x114) != 0) {
             temp_f24_2 = (f32)M2C_FIELD(arg0, s32 *, 0x100) - temp_f24;
             var_f3 = lbl_80563A40;
             temp_f23_2 = (f32)M2C_FIELD(arg0, s32 *, 0x104) - temp_f23;
-            temp_f25 = temp_f24_2 + (f32)M2C_FIELD(arg0, s32 *, 0x108);
             temp_f26 = temp_f23_2 + (f32)M2C_FIELD(arg0, s32 *, 0x10C);
+            temp_f25 = temp_f24_2 + (f32)M2C_FIELD(arg0, s32 *, 0x108);
             if (var_f3 > spC) {
             } else {
                 var_f3 = spC;
@@ -997,17 +1020,17 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
                 var_f1 = temp_f0;
             }
             var_f26 = lbl_80563A44 / var_f1;
+            var_f25 = (lbl_80563A18 * (temp_f23_2 + temp_f26) * (-temp_f3 * var_f26)) / temp_f28;
             var_f29 = (lbl_80563A18 * (temp_f24_2 + temp_f25) * (spC * var_f26)) / temp_f27;
-            var_f25 = (lbl_80563A18 * (temp_f23_2 + temp_f26) * (-temp_f22 * var_f26)) / temp_f28;
         }
         if ((s32)sCurrentUiView != 0) {
             getUiCameraView(M2C_FIELD(arg0, s32 *, 4), &sp98);
         } else {
             buildUiViewFromVehicle(&sp98, M2C_FIELD(arg0, s32 *, 0xE4), (int)M2C_FIELD(arg0, void **, 8));
         }
-        temp_f28_2 = -var_f26;
         temp_f29_2 = -var_f29;
-        temp_f21 = lbl_80563A48 * temp_f22;
+        temp_f21 = lbl_80563A48 * temp_f3;
+        temp_f28_2 = -var_f26;
         temp_f23_3 = -var_f25;
         temp_f27_2 = lbl_80563A04;
         temp_f26_2 = lbl_80563A14;
@@ -1028,8 +1051,8 @@ loop_27:
         sp90 = temp_f15_3;
         temp_f15_4 = (f32)cos(farg0);
         temp_f5 = (f32)sin(farg0);
-        M2C_FIELD(arg0, f32 *, 0xA8) = temp_f15_4;
         M2C_FIELD(arg0, f32 *, 0xAC) = temp_f27_2;
+        M2C_FIELD(arg0, f32 *, 0xA8) = temp_f15_4;
         M2C_FIELD(arg0, f32 *, 0xB4) = temp_f27_2;
         M2C_FIELD(arg0, f32 *, 0xB0) = (f32)-temp_f5;
         M2C_FIELD(arg0, f32 *, 0xB8) = temp_f26_2;
@@ -1105,15 +1128,15 @@ loop_27:
         sp20 = farg0;
         sp24 = lbl_80563A04;
         fn_80015A20(&sp4C, &sp1C);
-        fn_80015B20(arg0 + 0xA8, &sp4C, arg0 + 0xA8);
+        mat33Mul(arg0 + 0xA8, &sp4C, arg0 + 0xA8);
         sp10 = var_f31;
         sp14 = lbl_80563A04;
         sp18 = lbl_80563A04;
         fn_80015A20(&sp28, &sp10);
-        fn_80015B20(arg0 + 0xA8, &sp28, arg0 + 0xA8);
+        mat33Mul(arg0 + 0xA8, &sp28, arg0 + 0xA8);
         temp_f6 = (M2C_FIELD(arg0, f32 *, 0xD0) - M2C_FIELD(M2C_FIELD(arg0, void **, 8), f32 *, 0x594)) + M2C_FIELD(arg0, f32 *, 0xF4);
         temp_f7_2 = (M2C_FIELD(arg0, f32 *, 0xD4) - M2C_FIELD(arg0, f32 *, 0xEC)) + M2C_FIELD(arg0, f32 *, 0xF8);
-        temp_f1_10 = M2C_FIELD(arg0, f32 *, 0xCC) + M2C_FIELD(arg0, f32 *, 0xF0);
+        temp_f1_10 = M2C_FIELD(arg0, f32 *, 0xF0) + M2C_FIELD(arg0, f32 *, 0xCC);
         M2C_FIELD(arg0, f32 *, 0xD0) = temp_f6;
         M2C_FIELD(arg0, f32 *, 0xD4) = temp_f7_2;
         M2C_FIELD(arg0, f32 *, 0xCC) = temp_f1_10;
@@ -1363,8 +1386,6 @@ s32 fn_80255718(s32 ptr, s32 count) {
 
 #pragma use_lmw_stmw off
 void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
-char *__repair_addr;
-
     extern char lbl_80344B98[]; extern char lbl_803449D4[];
     extern void *gCarStreamRecords[]; extern s32 gCarStreamRecordCount;
     extern void fn_80255B5C(void *);
@@ -1372,15 +1393,13 @@ char *__repair_addr;
     extern s32 getLoadState(s32); extern void fn_8012D8A8(s32);
     extern int __cntlzw(unsigned int);
     extern void *memmove(void *, const void *, unsigned long);
-    extern void fn_802E317C(const char *, ...);
+    extern void Abend_Panic(const char *, ...);
     (void)arg2;
     if (arg0 != 0) {
         *(void **)arg0 = lbl_80344B98;
         fn_80255B5C(arg0);
         ((void *(*)(void *, s32))__dt__Q210JASDrumSet5TPercFv_802534B0)(*(void **)((u8 *)arg0 + 8), 1);
-__repair_addr = (char *)((u8 *)arg0 + 0xE8);
-
-        fn_802CAC54(*(s32 *)(__repair_addr));
+        fn_802CAC54(*(s32 *)((u8 *)arg0 + 0xE8));
 
         {
             s32 index;
@@ -1403,7 +1422,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xE8);
                 cursor++;
                 index++;
             }
-            fn_802E317C(lbl_803449D4);
+            Abend_Panic(lbl_803449D4);
         }
 
     second_pass:
@@ -1428,7 +1447,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xE8);
                 cursor2++;
                 index2++;
             }
-            fn_802E317C(lbl_803449D4);
+            Abend_Panic(lbl_803449D4);
         }
 
     finish:
