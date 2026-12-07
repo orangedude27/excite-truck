@@ -238,6 +238,7 @@ static inline void transform_802AA25C(float *m, float *src, float *dst) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma opt_propagation off
 void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     Vec arr[2];
     Vec best[2];
