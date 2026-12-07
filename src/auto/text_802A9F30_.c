@@ -225,295 +225,150 @@ extern float lbl_80564A38;
 extern float lbl_8055CC68;
 #pragma push
 #pragma processor 750
-void fn_802AA25C(void *arg0, void *arg1, float farg0)
-{
-  float sp94;
-  float sp90;
-  float sp8C;
-  float sp88;
-  float sp84;
-  float sp80;
-  float sp7C;
-  float sp78;
-  float sp74;
-  float sp70;
-  float sp6C;
-  float sp68;
-  Vec v50;
-  Vec v5C;
-  float sp4C;
-  float sp48;
-  float sp44;
-  float sp40;
-  float sp3C;
-  float sp38;
-  float sp34;
-  float sp30;
-  float sp2C;
-  float sp28;
-  float sp24;
-  float sp20;
-  float sp1C;
-  float sp18;
-  float *var_r26;
-  float sp14;
-  long sp10;
-  long spC;
-  long sp8;
-  float temp_f26;
-  float temp_f27;
-  float temp_f31;
-  long var_r25;
-  long var_r28;
-  long var_r31;
-  float *var_r27;
-  void *temp_r25;
-  float var_f29;
-  *((float *) (((char *) arg0) + 0xC0)) = (float) fn_8002EFB4((*((float *) (((char *) arg0) + 0xC0))) + (lbl_80564A08 * farg0), lbl_80564A10);
-  if ((((*((float *) (((char *) arg0) + 0xD4))) >= lbl_80564A18) && ((*((float *) (((char *) arg0) + 0xD8))) == lbl_805649F0)) && ((*((unsigned char *) (((char *) arg0) + 0xC4))) != 0))
-  {
-    float var_f4;
-    float var_f3;
-    *((unsigned char *) (((char *) arg0) + 0xC4)) = 0;
-    var_f4 = (*((float *) (((char *) arg0) + 0xC8))) + (lbl_80564A04 * farg0);
-    if (var_f4 >= lbl_805649FC)
-    {
-      var_f4 = lbl_805649FC;
+void fn_802AA25C(void *arg0, void *arg1, float farg0) {
+    Vec arr[2];
+    Vec best[2];
+    Vec v50;
+    Vec v5C;
+    Vec a;
+    Vec b;
+    Vec c;
+    Vec mid;
+    Vec callpos;
+    Vec calldir;
+    float absDelta;
+    float f29;
+    float *m;
+    int i;
+
+    *(float *)((char *)arg0 + 0xC0) = (float)fn_8002EFB4(*(float *)((char *)arg0 + 0xC0) + lbl_80564A08 * farg0, lbl_80564A10);
+    if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == lbl_805649F0 && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
+        float var_f4;
+        float var_f3;
+        *(unsigned char *)((char *)arg0 + 0xC4) = 0;
+        var_f4 = *(float *)((char *)arg0 + 0xC8) + lbl_80564A04 * farg0;
+        var_f4 = (var_f4 < lbl_805649FC) ? var_f4 : lbl_805649FC;
+        *(float *)((char *)arg0 + 0xC8) = var_f4;
+        var_f3 = (*(float *)((char *)arg0 + 0xD4) - lbl_80564A18) / lbl_80564A1C;
+        var_f3 = (lbl_805649FC < var_f3) ? lbl_805649FC : var_f3;
+        var_f3 = (var_f3 > lbl_805649F0) ? var_f3 : lbl_805649F0;
+        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0 + var_f3 * (var_f4 - lbl_805649F0);
+    } else {
+        float var_f3_2;
+        float var_f1;
+        var_f3_2 = *(float *)((char *)arg0 + 0xC8) - lbl_80564A20 * farg0;
+        var_f3_2 = (var_f3_2 > lbl_805649F0) ? var_f3_2 : lbl_805649F0;
+        *(float *)((char *)arg0 + 0xC8) = var_f3_2;
+        var_f1 = *(float *)((char *)arg0 + 0xCC) - lbl_80564A20 * farg0;
+        var_f1 = (var_f1 > lbl_805649F0) ? var_f1 : lbl_805649F0;
+        *(float *)((char *)arg0 + 0xCC) = var_f1;
     }
-    *((float *) (((char *) arg0) + ((unsigned long) 0xC8))) = var_f4;
-    var_f3 = lbl_805649FC;
-    if (var_f3 >= (((*((float *) (((char *) arg0) + 0xD4))) - lbl_80564A18) / lbl_80564A1C))
-    {
-      var_f3 = ((*((float *) (((char *) arg0) + 0xD4))) - lbl_80564A18) / lbl_80564A1C;
+    if (*(unsigned char *)((char *)arg1 + 0x118) != 0) {
+        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0;
     }
-    if (var_f3 <= lbl_805649F0)
-    {
-      var_f3 = lbl_805649F0;
+    if (*(long *)((char *)arg1 + 0x68) & 8) {
+        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0;
     }
-    *((float *) (((char *) arg0) + 0xCC)) = lbl_805649F0 + (var_f3 * (var_f4 - lbl_805649F0));
-  }
-  else
-  {
-    float var_f3_2;
-    float var_f1;
-    var_f3_2 = (*((float *) (((char *) arg0) + 0xC8))) - (lbl_80564A20 * farg0);
-    if (var_f3_2 <= lbl_805649F0)
-    {
-      var_f3_2 = lbl_805649F0;
-    }
-    *((float *) (((char *) arg0) + 0xC8)) = var_f3_2;
-    var_f1 = (*((float *) (((char *) arg0) + ((unsigned long) 0xCC)))) - (lbl_80564A20 * farg0);
-    if (var_f1 < ((0, lbl_805649F0 + 1)))
-    {
-      var_f1 = lbl_805649F0;
-    }
-    *((float *) (((char *) arg0) + 0xCC)) = var_f1;
-  }
-  if ((*((unsigned char *) (((char *) arg1) + 0x118))) != 0)
-  {
-    *((float *) (((char *) arg0) + 0xCC)) = lbl_805649F0;
-  }
-  if ((*((long *) (((char *) arg1) + 0x68))) & 8)
-  {
-    *((float *) (((char *) arg0) + 0xCC)) = lbl_805649F0;
-  }
-  if ((*((float *) (((char *) arg0) + 0xCC))) >= lbl_80564A24)
-  {
-    float bx = *((float *) (((char *) arg1) + 0xAC));
-    float by = lbl_805649F0;
-    float bz = *((float *) (((char *) arg1) + 0xB4));
-    float *m = (float *) arg1;
-    float x1;
-    float y1;
-    float z1;
-    float x2;
-    float y2;
-    float z2;
-    sp80 = bx;
-    sp84 = by;
-    sp88 = bz;
-    sp8C = *((float *) (((char *) arg1) + 0x124));
-    sp90 = by;
-    sp94 = *((float *) (((char *) arg1) + 0x12C));
-    x1 = sp80;
-    y1 = sp84;
-    z1 = sp88;
-    if ((&sp80) == (&sp80))
-    {
-      float rx = (z1 * m[6]) + ((x1 * m[0]) + (y1 * m[3]));
-      float ry = (z1 * m[7]) + ((x1 * m[1]) + (y1 * m[4]));
-      float rz = (z1 * m[8]) + ((x1 * m[2]) + ((unsigned int) (y1 * m[5])));
-      sp80 = rx;
-      sp84 = ry;
-      sp88 = rz;
-    }
-    else
-    {
-      sp80 = (m[6] * z1) + ((m[0] * x1) + (m[3] * y1));
-      sp84 = (m[7] * z1) + ((m[4] * sp80) + (m[5] * y1));
-      sp88 = (m[8] * z1) + ((m[2] * sp80) + (m[5] * sp84));
-    }
-    x2 = sp8C;
-    y2 = sp90;
-    z2 = sp94;
-    if ((&sp8C) == (&sp8C))
-    {
-      float rx = (z2 * m[6]) + ((x2 * m[0]) + (y2 * m[3]));
-      float ry = (z2 * m[7]) + ((x2 * m[1]) + (y2 * m[4 & 0xFFFFFFFFFFFFFFFF]));
-      float rz = (z2 * m[8]) + ((x2 * m[2]) + (y2 * m[5]));
-      sp8C = rx;
-      sp90 = ry;
-      sp94 = rz;
-    }
-    else
-    {
-      sp8C = (m[6] * z2) + ((m[0] * x2) + (m[3] * y2));
-      sp90 = (m[7] * z2) + ((m[1] * sp8C) + (m[4] * y2));
-      sp94 = (m[8] * z2) + ((m[2] * sp8C) + (m[5] * sp90));
-    }
-    fn_802AA100(&v5C, ((char *) arg1) + 0x40, arg1, ((char *) arg1) + 0x18);
-    if (PSVECDotProduct(&v5C, &v5C) > lbl_80564A28)
-    {
-      float dot;
-      float var_f0;
-      PSVECNormalize(&v5C, &v5C);
-      dot = PSVECDotProduct(&v5C, ((char *) arg1) + 0x18);
-      var_f0 = lbl_805649F0;
-      if (var_f0 < (dot + 1))
-      {
-        var_f0 = dot;
-      }
-      *((float *) (((char *) arg0) + 0xD0)) = var_f0;
-      var_f29 = lbl_80564A2C;
-      PSVECCrossProduct(&v5C, ((char *) arg1) + 0xC, &v50);
-      var_r26 = &sp80;
-      temp_f26 = lbl_805649F8;
-      var_r27 = var_r26;
-      var_r31 = 0;
-      __repair_rows: {
-        float mag = PSVECMag(var_r26);
-        float cosv = (float) fabs(PSVECDotProduct(&v50, var_r26) / mag);
-        if (cosv > var_f29)
+    if (*(float *)((char *)arg0 + 0xCC) >= lbl_80564A24) {
+        m = (float *)arg1;
+        arr[0].x = *(float *)((char *)arg1 + 0xAC);
+        arr[0].y = lbl_805649F0;
+        arr[0].z = *(float *)((char *)arg1 + 0xB4);
+        arr[1].x = *(float *)((char *)arg1 + 0x124);
+        arr[1].y = lbl_805649F0;
+        arr[1].z = *(float *)((char *)arg1 + 0x12C);
         {
-          float vx = var_r27[0];
-          var_f29 = cosv;
-          sp68 = vx;
-          sp6C = var_r27[1];
-          sp70 = var_r27[2];
-          sp74 = vx * temp_f26;
-          sp78 = var_r27[1] * temp_f26;
-          sp7C = var_r27[2] * temp_f26;
+            Vec *v = &arr[0];
+            float x = v->x, y = v->y, z = v->z;
+            if (v == v) {
+                float rx = z * m[6] + (x * m[0] + y * m[3]);
+                float ry = z * m[7] + (x * m[1] + y * m[4]);
+                float rz = z * m[8] + (x * m[2] + y * m[5]);
+                v->x = rx; v->y = ry; v->z = rz;
+            } else {
+                v->x = z * m[6] + (x * m[0] + y * m[3]);
+                v->y = z * m[7] + (x * m[1] + y * m[4]);
+                v->z = z * m[8] + (x * m[2] + y * m[5]);
+            }
         }
-        var_r31 += 1;
-        var_r26 += 3;
-        var_r27 += 3;
-      }
-if (var_r31 < 2) goto __repair_rows;
-      {
-        UnkAAF04Conversion conv;
-        float t28;
-        float temp_f1;
-        float temp_f29 = (float) fabs(farg0);
-        *((float *) (((char *) arg0) + 0)) = sp68 + (*((float *) (((char *) arg1) + 0x24)));
-        *((float *) (((char *) arg0) + 4)) = sp6C + (*((float *) (((char *) arg1) + 0x28)));
-        temp_f31 = lbl_80564A30;
-        *((float *) (((char *) arg0) + 8)) = sp70 + (*((float *) (((char *) arg1) + 0x2C)));
-        temp_f27 = lbl_805649FC;
-        *((float *) (((char *) arg0) + 0xC)) = sp74 + (*((float *) (((char *) arg1) + 0x24)));
-        *((float *) (((char *) arg0) + 0x10)) = sp78 + (*((float *) (((char *) arg1) + 0x28)));
-        *((float *) (((char *) arg0) + 0x14)) = sp7C + (*((float *) (((char *) arg1) + 0x2C)));
-        var_r25 = 1;
-        var_r28 = 0x18;
-        do
         {
-          float a8 = *((float *) (((char *) arg1) + 0x40));
-          float aC = *((float *) (((char *) arg1) + 0x44));
-          float a10 = *((float *) (((char *) arg1) + 0x48));
-          conv.words[0] = 0x43300000;
-          conv.words[1] = ((unsigned long) var_r25) ^ 0x8000;
-          t28 = ((float) (conv.value - lbl_80564A40)) * temp_f31;
-          temp_r25 = ((char *) arg0) + var_r28;
-          sp38 = a8;
-          sp3C = aC;
-          sp40 = a10;
-          sp2C = v5C.x;
-          sp30 = v5C.y;
-          sp34 = v5C.z;
-          temp_f1 = (-PSVECMag((float *) (((char *) arg1) + 0x34))) * lbl_8055CC68;
-          sp28 = a8;
-          sp2C = v5C.x;
-          {
-            float p10 = temp_f27 * (t28 * temp_f1);
-            float p11 = temp_f27 * ((temp_f27 - t28) * temp_f1);
-            float g6 = sp38 * p10;
-            float h9 = sp2C * p11;
-            float g7 = sp3C * p10;
-            float h8;
-            float g63;
-            float h10;
-            float h52;
-            float f34;
-            float h73;
-            float f2;
-            float h43;
-            float f17;
-            sp38 = g6;
-            h8 = sp30 * p11;
-            g63 = h9 + g6;
-            h10 = sp40 * p10;
-            h52 = h8 + g7;
-            sp3C = g7;
-            f34 = g63 * temp_f31;
-            h73 = sp34 * p11;
-            f2 = h52 * temp_f31;
-            sp40 = h10;
-            h43 = h73 + h10;
-            sp2C = h9;
-            *((float *) (((char *) temp_r25) + 0)) = (*((float *) (((char *) temp_r25) - 0x18))) + f34;
-            f17 = h43 * temp_f31;
-            sp30 = h8;
-            sp34 = h73;
-            *((float *) (((char *) temp_r25) + 4)) = (*((float *) (((char *) temp_r25) - 0x14))) + f2;
-            sp44 = g63;
-            sp48 = h52;
-            *((float *) (((char *) temp_r25) + 8)) = (*((float *) (((char *) temp_r25) - 0x10))) + f17;
-            sp4C = h43;
-            *((float *) (((char *) temp_r25) + 0xC)) = (*((float *) (((char *) temp_r25) - 0xC))) + f34;
-            *((float *) (((char *) temp_r25) + 0x10)) = (*((float *) (((char *) temp_r25) - 0x8))) + f2;
-            *((float *) (((char *) temp_r25) + 0x14)) = (*((float *) (((char *) temp_r25) - 0x4))) + f17;
-          }
-          if (((!((temp_f29 - 1) < (*((float *) lbl_80558DC4)))) && (fn_80287BC8(lbl_805649F0, temp_f27) < ((*((float *) (((char *) arg0) + 0xCC))) * (*((float *) (((char *) arg0) + 0xD0)))))) && (fn_80287BC8(lbl_805649F0, lbl_805649FC) > t28))
-          {
-            float f18 = fn_80287BC8(lbl_80564A34, lbl_80564A38);
-            float b8 = *((float *) (((char *) temp_r25) + 8));
-            float b4 = *((float *) (((char *) temp_r25) + 4));
-            float b0 = *((float *) (((char *) temp_r25) + 0));
-            float c5 = b8 + (f18 * ((*((float *) (((char *) temp_r25) + 0x14))) - b8));
-            float c4 = b4 + (f18 * ((*((float *) (((char *) temp_r25) + 0x10))) - b4));
-            float c6 = b0 + (f18 * ((*((float *) (((char *) temp_r25) + 0xC))) - b0));
-            sp28 = c5;
-            sp20 = c6 + ((*((float *) (((char *) arg1) + 0xC))) * temp_f26);
-            sp24 = c4 + ((*((float *) (((char *) arg1) + 0x10))) * temp_f26);
-            sp28 = c5 + ((*((float *) (((char *) arg1) + 0x14))) * temp_f26);
-            sp8 = *((long *) (((char *) arg1) + 0x34));
-            spC = *((long *) (((char *) arg1) + 0x38));
-            sp10 = *((long *) (((char *) arg1) + 0x3C));
-            sp14 = sp20;
-            sp18 = sp24;
-            sp1C = sp28;
-            fn_8028E584(*((long *) (((char *) lbl_8055F924) + 4)), &sp14, &sp8, sp24, sp20, *((long *) (((char *) arg1) + 0x3C)), *((long *) (((char *) arg1) + 0x38)), *((long *) (((char *) arg1) + 0x34)), c4, c6, (*((float *) (((char *) arg1) + 0xC))) * temp_f26, c4, c5, c6, b4, b8);
-          }
-          var_r25 += 1;
-          var_r28 += 0x18;
+            Vec *v = &arr[1];
+            float x = v->x, y = v->y, z = v->z;
+            if (v == v) {
+                float rx = z * m[6] + (x * m[0] + y * m[3]);
+                float ry = z * m[7] + (x * m[1] + y * m[4]);
+                float rz = z * m[8] + (x * m[2] + y * m[5]);
+                v->x = rx; v->y = ry; v->z = rz;
+            } else {
+                v->x = z * m[6] + (x * m[0] + y * m[3]);
+                v->y = z * m[7] + (x * m[1] + y * m[4]);
+                v->z = z * m[8] + (x * m[2] + y * m[5]);
+            }
         }
-        while (((char) var_r25) < 8);
-      }
-      return;
+        fn_802AA100(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
+        if (PSVECDotProduct(&v5C, &v5C) > lbl_80564A28) {
+            float dot;
+            PSVECNormalize(&v5C, &v5C);
+            dot = PSVECDotProduct(&v5C, (char *)arg1 + 0x18);
+            *(float *)((char *)arg0 + 0xD0) = (lbl_805649F0 > dot) ? lbl_805649F0 : dot;
+            f29 = lbl_80564A2C;
+            PSVECCrossProduct(&v5C, (char *)arg1 + 0xC, &v50);
+            for (i = 0; i < 2; i++) {
+                float mag = PSVECMag((float *)&arr[i]);
+                float cosv = (float)fabs(PSVECDotProduct(&v50, &arr[i]) / mag);
+                if (cosv > f29) {
+                    f29 = cosv;
+                    best[0] = arr[i];
+                    best[1].x = arr[i].x * lbl_805649F8;
+                    best[1].y = arr[i].y * lbl_805649F8;
+                    best[1].z = arr[i].z * lbl_805649F8;
+                }
+            }
+            *(float *)((char *)arg0 + 0) = best[0].x + *(float *)((char *)arg1 + 0x24);
+            *(float *)((char *)arg0 + 4) = best[0].y + *(float *)((char *)arg1 + 0x28);
+            *(float *)((char *)arg0 + 8) = best[0].z + *(float *)((char *)arg1 + 0x2C);
+            *(float *)((char *)arg0 + 0xC) = best[1].x + *(float *)((char *)arg1 + 0x24);
+            *(float *)((char *)arg0 + 0x10) = best[1].y + *(float *)((char *)arg1 + 0x28);
+            *(float *)((char *)arg0 + 0x14) = best[1].z + *(float *)((char *)arg1 + 0x2C);
+            absDelta = (float)fabs(farg0);
+            for (i = 1; i < 8; i++) {
+                float t28 = (float)i * lbl_80564A30;
+                float *dst = (float *)((char *)arg0 + i * 0x18);
+                float magNeg;
+                float p10;
+                float p11;
+                a = *(Vec *)((char *)arg1 + 0x40);
+                b = v5C;
+                magNeg = -PSVECMag((float *)((char *)arg1 + 0x34)) * lbl_8055CC68;
+                p10 = lbl_805649FC * (t28 * magNeg);
+                p11 = lbl_805649FC * ((lbl_805649FC - t28) * magNeg);
+                a.x *= p10; a.y *= p10; a.z *= p10;
+                b.x *= p11; b.y *= p11; b.z *= p11;
+                c.x = b.x + a.x; c.y = b.y + a.y; c.z = b.z + a.z;
+                dst[0] = dst[-6] + c.x * lbl_80564A30;
+                dst[1] = dst[-5] + c.y * lbl_80564A30;
+                dst[2] = dst[-4] + c.z * lbl_80564A30;
+                dst[3] = dst[-3] + c.x * lbl_80564A30;
+                dst[4] = dst[-2] + c.y * lbl_80564A30;
+                dst[5] = dst[-1] + c.z * lbl_80564A30;
+                if (absDelta > *(float *)lbl_80558DC4 && fn_80287BC8(lbl_805649F0, lbl_805649FC) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && fn_80287BC8(lbl_805649F0, lbl_805649FC) > t28) {
+                    float f18 = fn_80287BC8(lbl_80564A34, lbl_80564A38);
+                    mid.x = dst[0] + f18 * (dst[3] - dst[0]);
+                    mid.y = dst[1] + f18 * (dst[4] - dst[1]);
+                    mid.z = dst[2] + f18 * (dst[5] - dst[2]);
+                    mid.x += *(float *)((char *)arg1 + 0xC) * lbl_805649F8;
+                    mid.y += *(float *)((char *)arg1 + 0x10) * lbl_805649F8;
+                    mid.z += *(float *)((char *)arg1 + 0x14) * lbl_805649F8;
+                    calldir = *(Vec *)((char *)arg1 + 0x34);
+                    callpos = mid;
+                    ((void (*)(int, Vec *, Vec *))fn_8028E584)(*(int *)((char *)lbl_8055F924 + 4), &callpos, &calldir);
+                }
+            }
+            return;
+        }
+        *(float *)((char *)arg0 + 0xD0) = lbl_805649F0;
     }
-    *((float *) (((char *) arg0) + 0xD0)) = lbl_805649F0;
-  }
 }
-#pragma pop
 
 #pragma push
 #pragma processor 750
