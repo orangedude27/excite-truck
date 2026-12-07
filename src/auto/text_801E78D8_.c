@@ -1,6 +1,7 @@
 struct Rec78 { long tag; unsigned char b04, b05, b06, b07, b08, b09, b0a, b0b, b0c, b0d, b0e, b0f, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b1a, b1b, b1c, b1d, b1e, b1f, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b2a, b2b, b2c, b2d, b2e, b2f, b30, b31, b32, b33, b34, b35, b36, b37, b38, b39, b3a, b3b, b3c, b3d, b3e, b3f, b40, b41, b42, b43, b44, b45, b46, b47, b48, b49, b4a, b4b, b4c, b4d, b4e, b4f, b50, b51, b52, b53, b54, b55, b56, b57, b58, b59, b5a, b5b, b5c, b5d, b5e, b5f, b60, b61, b62, b63; long a64, a68, a6c; unsigned char c70; long a74; };
 struct Loc78 { struct Rec78 r; long idx; };
 struct Ctx68 { long w0, w1; unsigned char pad[0x60]; };
+struct CtxF0 { long w0, w1; unsigned char pad[0x60]; struct Rec78 r; long idx; long unkE4, unkE8; };
 extern char lbl_80339BA0[], lbl_8055AF14[4], lbl_8055AF18[4];
 extern unsigned long lbl_80487CE0[];
 extern char lbl_8055EB08, lbl_8055EB10, lbl_8055EB12, lbl_8055EB20;
@@ -1487,8 +1488,7 @@ void fn_801E96D8(long arg0)
                 prevPos.x = start2d.x;
                 prevPos.z = start2d.y;
                 prevPos.y = fn_801DCF48(0, start2d.x, start2d.y);
-                do
-                {
+                __repair_rows: {
                     boundedSprintf(keyBuf, 16, lbl_8055AF58, pointIdx);
                     hasPoint = 1;
                     if (((long (*)(void *, void *))(*(void ***)node)[3])(node, keyBuf) != 0)
@@ -1569,7 +1569,8 @@ void fn_801E96D8(long arg0)
                         prevPos.z = curPos.z;
                     }
                     PumpSystemTasks();
-                } while (!done);
+                }
+if (!done) goto __repair_rows;
                 Abend_Log(sbase + 0x1E8, count, ((char *(*)(void *))(*(void ***)node)[2])(node));
             }
             idx += 1;
