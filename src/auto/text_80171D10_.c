@@ -211,12 +211,11 @@ int fn_80171E3C(void *__restrict arg0) {
     extern int fn_802B04D4(float *);
     extern int fn_80139EC4(int, float, float);
     extern int lbl_8055E3A4;
-    extern float lbl_80561A38;
     float last = *(float *)((char *)arg0 + 4);
     float position[3];
 
     position[0] = *(float *)arg0;
-    position[1] = lbl_80561A38;
+    position[1] = 10.0f;
     position[2] = last;
     if (fn_802B04D4(position)) return 0;
     if (lbl_8055E3A4 && fn_80139EC4(lbl_8055E3A4, *(float *)arg0, *(float *)((char *)arg0 + 4))) return 0;
@@ -1766,220 +1765,316 @@ __declspec(section ".sdata") extern char lbl_8055A2E4[];
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_80174918(void *arg0, int arg1) {
-    extern int GetPlayerCarIndex(int);
-    extern int fn_80171D38(int);
-    extern void fn_80139318(void *, int, int, float);
-    extern void fn_80147940(void *, void *, void *, int);
-    extern void formatTenthsTime(void *, int, float);
-    extern void fn_801475D0(void *, void *, void *, void *, ...);
-    extern void hudDrawWidgetPair(void *, const char *, const char *, int);
-    extern void boundedSprintf(void *, int, void *, float);
-    extern void hudSetEntryText(void *, const char *, ...);
-    extern float fn_8001DAE8(void *);
-    extern float fn_8001DAF0(void *);
-    extern void notifyScoreOverlayUpdate(int, int);
-    extern float getGameTimeSeconds(void);
-    extern char lbl_80330F48[];
-    extern float lbl_8043038C[];
-    extern int lbl_8055A2A0;
-    extern const char lbl_8055A2EC[];
-    extern float lbl_80561AD8, lbl_80561AC8, lbl_80561A74, lbl_80561A54, lbl_80561A44, lbl_80561A40, lbl_80561A50, lbl_80561A3C, lbl_80561ADC;
-    char *const base = lbl_80330F48;
-    int idx = GetPlayerCarIndex(arg1);
-    int flag = 1;
-    int k;
-    int i;
-    int count;
-    void *obj;
-    void *v1;
-    void *v2;
-    void *v3;
-    unsigned char *p;
-    float x;
-    float y;
-    float val;
-    int ok;
-    float sp8, spC;
-    int sp10;
-    float sp14, sp18;
-    int sp1c;
-    float sp20, sp24;
-    int sp28;
-    int sp30;
-    float sp34, sp38;
-    int sp3c;
-    float sp40;
-    int sp44, sp48, sp4c;
-    char tmpBuf[0x20];
-    if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x10) == 0 && fn_80171D38(arg1) == 0)
-        flag = 0;
-    if (*(void **)((unsigned char *)arg0 + 0x1A8) != 0) {
-        if (flag != 0) {
-            if (((int (*)(void *, int))(*(void ***)arg0)[8])(arg0, idx) != 0)
-                fn_80139318(*(void **)((unsigned char *)arg0 + 0x1A8), *(int *)((unsigned char *)arg0 + 0x198), idx, lbl_80561AD8);
-        }
-        p = (unsigned char *)arg0 + idx * 0x1C + 0x90;
-        count = *(int *)((unsigned char *)arg0 + 0x170) - 1;
-        obj = *(void **)((unsigned char *)arg0 + 0x1A8);
-        v1 = ((void *(*)(void *, void *, void *))(*(void ***)obj)[5])(obj, base + 0x4C4, (unsigned char *)arg0 + idx * 0x1C);
-        obj = *(void **)((unsigned char *)arg0 + 0x1A8);
-        v2 = ((void *(*)(void *, void *))(*(void ***)obj)[5])(obj, base + 0x4D4);
-        if (v2 == 0)
-            v2 = v1;
-        obj = *(void **)((unsigned char *)arg0 + 0x1A8);
-        v3 = ((void *(*)(void *, void *))(*(void ***)obj)[3])(obj, base + 0x4E4);
-        {
-            float c28 = lbl_80561AC8, c29 = lbl_80561A74, c30 = lbl_80561A54;
-            for (k = 0; k < count; k++) {
-                int e8 = *(int *)(p + 8);
-                int xx = e8 ^ k;
-                int neg = (int)((unsigned int)((xx >> 1) - (xx & e8)) >> 31);
-                int m;
-                sp10 = *(int *)v1;
-                sp14 = *(float *)((unsigned char *)v1 + 4);
-                sp18 = *(float *)((unsigned char *)v1 + 8);
-                sp1c = *(int *)((unsigned char *)v1 + 12);
-                sp20 = *(float *)((unsigned char *)v1 + 16);
-                sp24 = *(float *)((unsigned char *)v1 + 20);
-                sp28 = *(int *)((unsigned char *)v1 + 24);
-                sp18 += (float)k * *(float *)((unsigned char *)v2 + 20);
-                if (neg == 0)
-                    sp28 = 0x66FFFFFF;
-                fn_80147940(*(void **)((unsigned char *)arg0 + 0x1A8), &sp10, base + 0x4F4, 0);
-                if (p[k + 0x10] != 0) {
-                    float t = sp14 + c28;
-                    float u = sp18 + c29;
-                    sp8 = sp14;
-                    spC = sp18;
-                    sp14 = t;
-                    sp18 = u;
-                    fn_80147940(*(void **)((unsigned char *)arg0 + 0x1A8), &sp10, base + 0x4F4, 0);
-                    sp14 = sp8;
-                    sp18 = spC;
-                }
-                if (neg != 0)
-                    m = *(int *)((unsigned char *)lbl_8043038C + 0x14) * (p[k + 0x10] + 1);
-                else
-                    m = 0;
-                if (m != 0) {
-                    float b1;
-                    float b2;
-                    sp30 = *(int *)v3;
-                    sp34 = *(float *)((unsigned char *)v3 + 4);
-                    sp38 = *(float *)((unsigned char *)v3 + 8);
-                    sp3c = *(int *)((unsigned char *)v3 + 12);
-                    sp40 = *(float *)((unsigned char *)v3 + 16);
-                    sp44 = *(int *)((unsigned char *)v3 + 20);
-                    sp48 = *(int *)((unsigned char *)v3 + 24);
-                    sp4c = *(int *)((unsigned char *)v3 + 28);
-                    b1 = sp14 + sp20 * c30;
-                    b2 = sp18 + sp24 * c30;
-                    sp34 = b1;
-                    sp38 = b2;
-                    ((void (*)(void *, const char *, float, float, float, ...))hudSetEntryText)(&sp30, (const char *)&lbl_8055A2A0, b1, sp18, sp14);
-                }
-            }
-        }
-        if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x18) != 0) {
-            x = *(float *)((unsigned char *)arg0 + 0x19C) - getGameTimeSeconds();
-            x = lbl_80561A44 > x ? lbl_80561A44 : x;
-            boundedSprintf(tmpBuf, 0x20, lbl_8055A2DC, x);
-        } else {
-            x = *(float *)((unsigned char *)arg0 + 0x19C) - getGameTimeSeconds();
-            x = lbl_80561A44 > x ? lbl_80561A44 : x;
-            formatTenthsTime(tmpBuf, 0x20, x);
-        }
-        count = *(int *)((unsigned char *)arg0 + 0x170);
-        i = 0;
-        {
-            unsigned char *cur = (unsigned char *)arg0;
-            int ctr;
-            for (ctr = count; ctr > 0; ctr--) {
-                if (*(unsigned char *)(cur + 0x91) == 0 && *(unsigned char *)(cur + 0x90) != 0)
-                    i++;
-                cur += 0x1C;
-            }
-        }
-        if (i > 0) {
-            fn_801475D0(*(void **)((unsigned char *)arg0 + 0x1A8), lbl_8055A2E4, (void *)lbl_8055A2EC, tmpBuf);
-            hudDrawWidgetPair(*(void **)((unsigned char *)arg0 + 0x1A8), base + 0x500, base + 0x510, 0);
-        }
-        {
-            x = fn_8001DAE8((unsigned char *)arg0 + 0x184) - *(float *)((unsigned char *)arg0 + 0x188);
-            ok = 0;
-            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x184))
-                ok = 1;
-            if (ok != 0) {
-                y = fn_8001DAF0((unsigned char *)arg0 + 0x184);
-                if (y < lbl_80561A50)
-                    val = y;
-                else if (y > lbl_80561A40)
-                    val = y;
-                else if (y > lbl_80561A44)
-                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
-                else
-                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x528), (int)(base + 0x538), 0, (double)val);
-            }
-        }
-        {
-            x = fn_8001DAE8((unsigned char *)arg0 + 0x17C) - *(float *)((unsigned char *)arg0 + 0x180);
-            ok = 0;
-            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x17C))
-                ok = 1;
-            if (ok != 0) {
-                y = fn_8001DAF0((unsigned char *)arg0 + 0x17C);
-                if (y < lbl_80561A50)
-                    val = y;
-                else if (y > lbl_80561A40)
-                    val = y;
-                else if (y > lbl_80561A44)
-                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
-                else
-                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x548), (int)(base + 0x554), 0, (double)val);
-            }
-        }
-        {
-            x = fn_8001DAE8((unsigned char *)arg0 + 0x18C) - *(float *)((unsigned char *)arg0 + 0x190);
-            ok = 0;
-            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x18C))
-                ok = 1;
-            if (ok != 0) {
-                y = fn_8001DAF0((unsigned char *)arg0 + 0x18C);
-                if (y < lbl_80561A50)
-                    val = y;
-                else if (y > lbl_80561A40)
-                    val = y;
-                else if (y > lbl_80561A44)
-                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
-                else
-                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x560), (int)(base + 0x574), 0, (double)val);
-            }
-        }
-        {
-            x = fn_8001DAE8((unsigned char *)arg0 + 0x174) - *(float *)((unsigned char *)arg0 + 0x178);
-            ok = 0;
-            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x174))
-                ok = 1;
-            if (ok != 0) {
-                y = fn_8001DAF0((unsigned char *)arg0 + 0x174);
-                if (y < lbl_80561A50)
-                    val = y;
-                else if (y > lbl_80561A40)
-                    val = y;
-                else if (y > lbl_80561A44)
-                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
-                else
-                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x588), (int)(base + 0x5A0), 0, (double)val);
-            }
-        }
+void fn_80174918(void *arg0, int arg1)
+{
+  extern int GetPlayerCarIndex(int);
+  extern int fn_80171D38(int);
+  extern void fn_80139318(void *, int, int, float);
+  extern void fn_80147940(void *, void *, void *, int);
+  extern void formatTenthsTime(void *, int, float);
+  extern void fn_801475D0(void *, void *, void *, void *, ...);
+  extern void hudDrawWidgetPair(void *, const char *, const char *, int);
+  extern void boundedSprintf(void *, int, void *, float);
+  extern void hudSetEntryText(void *, const char *, ...);
+  extern float fn_8001DAE8(void *);
+  extern float fn_8001DAF0(void *);
+  extern void notifyScoreOverlayUpdate(int, int);
+  extern float getGameTimeSeconds();
+  extern char lbl_80330F48[];
+  extern float lbl_8043038C[];
+  extern int lbl_8055A2A0;
+  extern const char lbl_8055A2EC[];
+  extern float lbl_80561AD8;
+  extern float lbl_80561AC8;
+  extern float lbl_80561A74;
+  extern float lbl_80561A54;
+  extern float lbl_80561A44;
+  extern float lbl_80561A40;
+  extern float lbl_80561A50;
+  extern float lbl_80561A3C;
+  extern float lbl_80561ADC;
+  char * const base = lbl_80330F48;
+  int idx = GetPlayerCarIndex(arg1);
+  int flag = 1;
+  int k;
+  int i;
+  int count;
+  void *obj;
+  void *v1;
+  void *v2;
+  void *v3;
+  unsigned char *p;
+  float x;
+  float y;
+  float val;
+  int ok;
+  float sp8;
+  float spC;
+  int sp10;
+  float sp14;
+  float sp18;
+  volatile int sp1c;
+  float sp20;
+  float sp24;
+  int sp28;
+  int sp30;
+  float sp34;
+  float sp38;
+  int sp3c;
+  float sp40;
+  volatile unsigned int sp44;
+  volatile int sp48;
+  int sp4c;
+  char tmpBuf[0x20];
+  if (((*((unsigned char *) (((unsigned char *) lbl_8043038C) + 0x10))) == 0) && (fn_80171D38(arg1) == 0))
+  {
+    flag = 0;
+  }
+  if ((*((void **) (((unsigned char *) arg0) + 0x1A8))) != 0)
+  {
+    if (flag != 0)
+    {
+      if (((int (*)(void *, int)) (*((void ***) arg0))[8])(arg0, idx) != 0)
+      {
+        fn_80139318(*((void **) (((unsigned char *) arg0) + 0x1A8)), *((int *) (((unsigned char *) arg0) + 0x198)), idx, lbl_80561AD8);
+      }
     }
-    GetPlayerCarIndex(arg1);
-    notifyScoreOverlayUpdate(idx, *(int *)((unsigned char *)lbl_8043038C + 0x14) * (*(int *)((unsigned char *)arg0 + idx * 0x1C + 0x9C) + *(int *)((unsigned char *)arg0 + idx * 0x1C + 0x98)));
+    count = (*((int *) (((unsigned char *) arg0) + 0x170))) - 1;
+    p = (((unsigned char *) arg0) + (idx * 0x1C)) + 0x90;
+    obj = *((void **) (((unsigned char *) arg0) + 0x1A8));
+    v1 = ((void *(*)(void *, void *, void *)) (*((void ***) obj))[5])(obj, base + 0x4C4, ((unsigned char *) arg0) + (idx * 0x1C));
+    v2 = *((void **) (((unsigned char *) arg0) + 0x1A8));
+    obj = (void *) v2;
+    v2 = ((void *(*)(void *, void *)) (*((void ***) obj))[5])(obj, base + 0x4D4);
+    if (v2 == 0)
+    {
+      v2 = v1;
+    }
+    obj = *((void **) (((unsigned char *) arg0) + 0x1A8));
+    v3 = ((void *(*)(void *, void *)) (*((void ***) obj))[3])(obj, base + 0x4E4);
+    {
+      float c28 = lbl_80561AC8;
+      float c29 = lbl_80561A74;
+      int e8 = *((int *) (p + 8));
+      float c30 = lbl_80561A54;
+      for (i = 0; 0 < count; i++)
+      {
+        int xx = e8 ^ i;
+        unsigned int neg = ((unsigned int) ((xx >> 1) - ((e8 ^ i) & e8))) >> 31;
+        int m;
+        sp10 = *((int *) v1);
+        sp1c = *((int *) (((unsigned char *) v1) + 12));
+        sp14 = *((float *) (((unsigned char *) v1) + 4));
+        sp24 = *((float *) (((unsigned char *) v1) + 20));
+        sp20 = *((float *) (((unsigned char *) v1) + 16));
+        sp28 = *((int *) (((unsigned char *) v1) + 24));
+        sp18 = (*((float *) (((unsigned char *) v1) + 8))) + (((float) i) * (*((float *) (((unsigned char *) v2) + 20))));
+        if ((((unsigned int) ((xx >> 1) - ((e8 ^ i) & e8))) >> 31) == 0)
+        {
+          fn_80147940(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
+        }
+        sp28 = 0x66FFFFFF;
+        if (p[i + 0x10] != 0)
+        {
+          float t = sp14 + c28;
+          float u = sp18 + c29;
+          sp8 = sp14;
+          spC = sp18;
+          sp14 = t;
+          sp18 = u;
+          fn_80147940(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
+          sp14 = sp8;
+          sp18 = spC;
+        }
+        if (neg != 0)
+        {
+          m = (*((int *) (((unsigned char *) lbl_8043038C) + 0x14))) * (p[i + 0x10] + 1);
+        }
+        else
+        {
+          m = 0;
+        }
+        if (m != 0)
+        {
+          float b1;
+          float b2;
+          sp30 = *((int *) v3);
+          sp34 = *((float *) (((unsigned char *) v3) + 4));
+          sp38 = *((float *) (((unsigned char *) v3) + 8));
+          sp3c = *((int *) (((unsigned char *) v3) + 12));
+          sp40 = *((float *) (((unsigned char *) v3) + 16));
+          sp48 = *((int *) (((unsigned char *) v3) + 24));
+          sp44 = *((int *) (((unsigned char *) v3) + 20));
+          sp4c = *((int *) (((unsigned char *) v3) + 28));
+          ;
+          sp28 = sp24 * c30;
+          b2 = sp18 + sp28;
+          sp34 = b1;
+          sp38 = b2;
+          ((void (*)(void *, const char *, float, float, float, ...)) hudSetEntryText)(&sp30, (const char *) (&lbl_8055A2A0), sp14 + (sp20 * c30), sp18, sp14);
+        }
+      }
+
+    }
+    if ((*((unsigned char *) (((unsigned char *) lbl_8043038C) + 0x18))) != 0)
+    {
+      x = (*((float *) (((unsigned char *) arg0) + 0x19C))) - getGameTimeSeconds();
+      x = (lbl_80561A44 > x) ? (lbl_80561A44) : (x);
+      boundedSprintf(tmpBuf, 0x20, lbl_8055A2DC, x);
+    }
+    else
+    {
+      x = (*((float *) (((unsigned char *) arg0) + 0x19C))) - getGameTimeSeconds();
+      x = (lbl_80561A44 > x) ? (lbl_80561A44) : (x);
+      formatTenthsTime(tmpBuf, 0x20, x);
+    }
+    count = *((int *) (((unsigned char *) arg0) + 0x170));
+    i = 0;
+    {
+      unsigned char *cur = (unsigned char *) arg0;
+      int ctr;
+      for (ctr = count; ctr > 0; ctr--)
+      {
+        if (((*((unsigned char *) (cur + 0x91))) == 0) && ((*((unsigned char *) (cur + 0x90))) != 0))
+        {
+          i++;
+        }
+        cur += 0x1C;
+      }
+
+    }
+    if (i > 0)
+    {
+      fn_801475D0(*((void **) (((unsigned char *) arg0) + 0x1A8)), lbl_8055A2E4, (void *) lbl_8055A2EC, tmpBuf);
+      hudDrawWidgetPair(*((void **) (((unsigned char *) arg0) + 0x1A8)), base + 0x500, base + 0x510, 0);
+    }
+    {
+      x = fn_8001DAE8(((unsigned char *) arg0) + 0x184) - (*((float *) (((unsigned char *) arg0) + 0x188)));
+      ok = 0;
+      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x184)))))
+      {
+        ok = 1;
+      }
+      if (ok != 0)
+      {
+        y = fn_8001DAF0(((unsigned char *) arg0) + 0x184);
+        if (y >= lbl_80561A50)
+        {
+            if (y > lbl_80561A40)
+        {
+          val = y;
+        }
+        else
+          if (y > lbl_80561A44)
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
+        }
+        else
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
+        }
+        } else {
+          val = y;
+        }
+        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x528), (int) (base + 0x538), 0, (double) val);
+      }
+    }
+    {
+      x = fn_8001DAE8(((unsigned char *) arg0) + 0x17C) - (*((float *) (((unsigned char *) arg0) + 0x180)));
+      ok = 0;
+      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x17C)))))
+      {
+        ok = 1;
+      }
+      if (ok != 0)
+      {
+        y = fn_8001DAF0(((unsigned char *) arg0) + 0x17C);
+        if (y < lbl_80561A50)
+        {
+          val = y;
+        }
+        else
+          if (y > lbl_80561A40)
+        {
+          val = y;
+        }
+        else
+          if (y > lbl_80561A44)
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
+        }
+        else
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
+        }
+        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x548), (int) (base + 0x554), 0, (double) val);
+      }
+    }
+    {
+      x = fn_8001DAE8(((unsigned char *) arg0) + 0x18C) - (*((float *) (((unsigned char *) arg0) + 0x190)));
+      ok = 0;
+      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x18C)))))
+      {
+        ok = 1;
+      }
+      if (ok != 0)
+      {
+        y = fn_8001DAF0(((unsigned char *) arg0) + 0x18C);
+        if (y < lbl_80561A50)
+        {
+          val = y;
+        }
+        else
+          if (y > lbl_80561A40)
+        {
+          val = y;
+        }
+        else
+          if (y > lbl_80561A44)
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
+        }
+        else
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
+        }
+        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x560), (int) (base + 0x574), 0, (double) val);
+      }
+    }
+    {
+      x = fn_8001DAE8(((unsigned char *) arg0) + 0x174) - (*((float *) (((unsigned char *) arg0) + 0x178)));
+      ok = 0;
+      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x174)))))
+      {
+        ok = 1;
+      }
+      if (ok != 0)
+      {
+        y = fn_8001DAF0(((unsigned char *) arg0) + 0x174);
+        if (y < lbl_80561A50)
+        {
+          val = y;
+        }
+        else
+          if (y > lbl_80561A40)
+        {
+          val = y;
+        }
+        else
+          if (y > lbl_80561A44)
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
+        }
+        else
+        {
+          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
+        }
+        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x588), (int) (base + 0x5A0), 0, (double) val);
+      }
+    }
+  }
+  GetPlayerCarIndex(arg1);
+  notifyScoreOverlayUpdate(idx, (*((int *) (((unsigned char *) lbl_8043038C) + 0x14))) * ((*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x9C))) + (*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x98)))));
 }
 #pragma pop
 
