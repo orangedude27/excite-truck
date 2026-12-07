@@ -80,8 +80,6 @@ struct Vec3i_80287F90 {
     Vec3i_80287F90() {}
 };
 #pragma cplusplus reset
-typedef struct Vec3POD_80287F90 { s32 x, y, z; } Vec3POD_80287F90;
-extern void *memcpy(void *, const void *, unsigned int);
 extern s32 getPlayerSlotState(s32);
 extern void fn_8028777C(void);
 extern void fn_80288218(s32);
