@@ -1273,7 +1273,6 @@ void fn_802D007C(float arg0) {
     ((void (*)(int, void *))GXSetTevColor)(1, &color);
     gRenderRequest[0] = 1;
 }
-#pragma scheduling invalid_target
 void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
     extern char lbl_804C97D0;
     volatile unsigned char *p = (volatile unsigned char *)&lbl_804C97D0;
