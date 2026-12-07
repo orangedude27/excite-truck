@@ -922,6 +922,33 @@ extern float lbl_805635BC;
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg0, float farg1, float farg2, float farg3, float farg4, float farg5) {
+    struct Style {
+        int unk0;
+        int unk4;
+        int font;
+        int color[2];
+        int pulseColor[2];
+        int unk1C;
+        int rectColor[2];
+        int unk28;
+        int unk2C;
+        int unk30;
+        float unk34;
+        int flags;
+        int mode[2];
+        int offsetX0;
+        int offsetY0;
+        int offsetX1;
+        int offsetY1;
+        int unk54;
+        int unk58;
+        float unk5C;
+        float unk60;
+        int unk64;
+        int pic68;
+        int pic6C;
+        int pic70;
+    };
     char sp38[0x400];
     float sp30;
     int sp2C;
@@ -939,8 +966,6 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     float f2v;
     float f29v;
     float f30v;
-    float f3v;
-    float t0;
     float f26v;
     int i18;
     int i21;
@@ -953,14 +978,10 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     int i30;
     int fl;
     int first;
-    int mask;
-    int v2;
-    int v3;
     int color;
-    void *base;
+    struct Style *base;
     char *i19;
     char *found;
-    char *entry;
     unsigned int arg2u;
     (void)arg0;
     (void)farg5;
@@ -969,25 +990,23 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     arg2u = (unsigned int)arg2_;
     i20 = i20_;
     i19 = (char *)i19arg;
-    base = fn_8022CA2C();
-    i30 = arg2u * 4;
+    base = (struct Style *)fn_8022CA2C();
     sp8 = 0xFF;
-    entry = (char *)base + i30;
     sp30 = 0.0f;
     i26 = arg2u & 1;
-    sp2C = *(int *)(entry + 0xC);
+    sp2C = base->color[arg2u];
     if (i26 != 0) {
-        first = *(int *)((char *)base + 0x40);
+        first = base->mode[1];
     } else {
-        first = *(int *)((char *)base + 0x3C);
+        first = base->mode[0];
     }
     if (first == 1) {
         computeHighlightPulse(&sp8, &sp30, &sp2C, 0);
     }
     if (i26 != 0) {
-        first = *(int *)((char *)base + 0x40);
+        first = base->mode[1];
     } else {
-        first = *(int *)((char *)base + 0x3C);
+        first = base->mode[0];
     }
     i25 = -1;
     if (first == 5 || first == 6) {
@@ -997,79 +1016,86 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             f2v = 1.0f - (float)sin(t);
         }
         if (i26 != 0) {
-            i25 = ((int (*)(unsigned int, unsigned int, float))fn_8022BC30)(*(int *)((char *)base + 0x18), *(int *)((char *)base + 0x10), f2v);
+            i25 = ((int (*)(unsigned int, unsigned int, float))fn_8022BC30)(base->pulseColor[1], base->color[1], f2v);
         } else {
-            i25 = ((int (*)(unsigned int, unsigned int, float))fn_8022BC30)(*(int *)((char *)base + 0x14), *(int *)((char *)base + 0xC), f2v);
+            i25 = ((int (*)(unsigned int, unsigned int, float))fn_8022BC30)(base->pulseColor[0], base->color[0], f2v);
         }
     }
-    if (*(int *)((char *)base + 0x68) != 0) {
+    if (base->pic68 != 0) {
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp28, &sp24, f0v, f28v);
-        gxDrawPictureAt(*(int *)((char *)base + 0x68), arg2u % (unsigned int)gxGetImageFrameCount(*(int *)((char *)base + 0x68)), sp28, sp24, 0.0f);
-    } else if (*(int *)((char *)base + 0x6C) != 0) {
+        gxDrawPictureAt(base->pic68, arg2u % (unsigned int)gxGetImageFrameCount(base->pic68), sp28, sp24, 0.0f);
+    } else if (base->pic6C != 0) {
         int frame;
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp20, &sp1C, f0v, f28v);
-        frame = arg2u % (unsigned int)fn_80235FD8(*(int *)((char *)base + 0x6C));
-        fl = *(int *)((char *)base + 0x38);
+        frame = arg2u % (unsigned int)fn_80235FD8(base->pic6C);
+        fl = base->flags;
         if (fl & 0x10) {
-            sp1C += getPictureHeight(*(int *)((char *)base + 0x6C), frame) * 0.5f;
+            sp1C += getPictureHeight(base->pic6C, frame) / 2.0f;
         } else if (fl & 0x40) {
-            sp1C += getPictureHeight(*(int *)((char *)base + 0x6C), frame);
+            sp1C += getPictureHeight(base->pic6C, frame);
         }
-        fl = *(int *)((char *)base + 0x38);
+        fl = base->flags;
         if (fl & 4) {
-            sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), frame)) * 0.5f;
-        } else if ((fl & 2) && i19 != 0 && *(int *)((char *)base + 8) != 0) {
+            sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, frame)) / 2.0f;
+        } else if ((fl & 2) && i19 != 0 && base->font != 0) {
+            float tw;
             f29v = fn_8022CA40(base);
-            sp20 -= ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)base + 8), i19, 1.0f) * f29v;
+            tw = ((float (*)(void *, char *, float))getTextWidth)((void *)base->font, i19, 1.0f);
+            sp20 -= tw * f29v;
         }
-        f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), frame);
-        f30v = getPictureHeight(*(int *)((char *)base + 0x6C), frame);
-        drawPictureScaled(*(int *)((char *)base + 0x6C), frame, -1, sp20, sp1C, 0.0f, f29v, f30v);
-        if (first == 1) {
-            f3v = 0.5f * sp30;
-            t0 = 1.0f + sp30;
-            mask = (sp8 << 24) | 0x00FFFFFF;
-            drawPictureScaled(*(int *)((char *)base + 0x6C), frame, mask, sp20 - f3v * f29v, sp1C + f3v * f30v, 0.0f, t0 * f29v, t0 * f30v);
+        f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, frame);
+        f30v = getPictureHeight(base->pic6C, frame);
+        drawPictureScaled(base->pic6C, frame, -1, sp20, sp1C, 0.0f, f29v, f30v);
+        switch (first) {
+        case 1:
+            drawPictureScaled(base->pic6C, frame, (sp8 << 24) | 0x00FFFFFF,
+                              sp20 - (0.5f * sp30) * f29v, sp1C + (0.5f * sp30) * f30v,
+                              0.0f, (1.0f + sp30) * f29v, (1.0f + sp30) * f30v);
+            break;
         }
         if (arg2u == 1U) {
-            i18 = *(int *)((char *)base + 0x54);
+            i18 = base->unk54;
             if (i18 >= 0) {
-                f30v = getPictureHeight(*(int *)((char *)base + 0x6C), frame);
-                f29v = getPictureWidth(*(int *)((char *)base + 0x6C), *(int *)((char *)base + 0x54));
-                drawPictureScaled(*(int *)((char *)base + 0x6C), i18, -1, sp20 + getPictureWidth(*(int *)((char *)base + 0x6C), frame), sp1C, 0.0f, f29v, f30v);
+                f30v = getPictureHeight(base->pic6C, frame);
+                f29v = getPictureWidth(base->pic6C, base->unk54);
+                drawPictureScaled(base->pic6C, i18, -1, sp20 + getPictureWidth(base->pic6C, frame), sp1C, 0.0f, f29v, f30v);
             }
         }
-        if (*(int *)((char *)base + 0x70) != 0 && arg2u == 1U) {
-            i18 = *(int *)((char *)base + 0x58);
-            f29v = getPictureHeight(*(int *)((char *)base + 0x70), i18);
-            drawPictureScaled(*(int *)((char *)base + 0x70), i18, -1, sp20 + *(float *)((char *)base + 0x5C), sp1C + *(float *)((char *)base + 0x60), 0.0f, getPictureWidth(*(int *)((char *)base + 0x70), *(int *)((char *)base + 0x58)), f29v);
+        if (base->pic70 != 0 && arg2u == 1U) {
+            i18 = base->unk58;
+            f29v = getPictureHeight(base->pic70, i18);
+            drawPictureScaled(base->pic70, i18, -1, sp20 + base->unk5C, sp1C + base->unk60, 0.0f, getPictureWidth(base->pic70, base->unk58), f29v);
         }
     } else if (i26 != 0) {
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp18, &sp14, f0v, f28v);
-        fl = *(int *)((char *)base + 0x38);
+        fl = base->flags;
         if (fl & 0x10) {
-            sp14 += farg4 * 0.5f;
+            sp14 += farg4 / 2.0f;
         } else if (fl & 0x40) {
             sp14 += farg4;
         }
-        fl = *(int *)((char *)base + 0x38);
+        fl = base->flags;
         if (fl & 4) {
-            sp18 -= (*(float *)((char *)lbl_8055E050 + 0x70) + farg3) * 0.5f;
+            sp18 -= (*(float *)((char *)lbl_8055E050 + 0x70) + farg3) / 2.0f;
         } else if (fl & 2) {
             sp18 -= *(float *)((char *)lbl_8055E050 + 0x70) + farg3;
         }
-        drawSolidRect(*(int *)(entry + 0x20), sp18, sp14, sp18 + farg3, sp14 - farg4, farg2);
+        drawSolidRect(base->rectColor[arg2u], sp18, sp14, sp18 + farg3, sp14 - farg4, farg2);
     }
-    if (i19 != 0 && *(int *)((char *)base + 8) != 0) {
-        i30 = fontGlyphHeight(*(int *)((char *)base + 8));
+    if (i19 != 0 && base->font != 0) {
+        float zero;
+        i30 = fontGlyphHeight(base->font);
         i24 = fn_8022AB94(i19, 0xA) + 1;
-        fl = *(int *)((char *)base + 0x38);
+        fl = base->flags;
         if (fl & 0x10) {
             f28v -= (float)(((i24 - 1) * i30) / 2);
         } else if (fl & 0x40) {
             f28v -= (float)((i24 - 1) * i30);
         }
+        zero = 0.0f;
         for (i23 = 0; i23 < i24; i23++) {
+            int v2, v3;
+            float tx, ty;
             found = strchr(i19, 0xA);
             if (found != 0) {
                 i21 = found - i19;
@@ -1079,19 +1105,21 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             strncpy(sp38, i19, i21);
             sp38[i21] = 0;
             if (i26 != 0) {
-                v2 = *(int *)((char *)base + 0x4C);
+                v2 = base->offsetX1;
             } else {
-                v2 = *(int *)((char *)base + 0x44);
+                v2 = base->offsetX0;
             }
+            tx = f0v + (float)v2;
             if (i26 != 0) {
-                v3 = *(int *)((char *)base + 0x50);
+                v3 = base->offsetY1;
             } else {
-                v3 = *(int *)((char *)base + 0x48);
+                v3 = base->offsetY0;
             }
-            ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp10, &spC, f0v + (float)v2, f28v + (float)v3);
-            fl = *(int *)((char *)base + 0x38);
+            ty = f28v + (float)v3;
+            ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp10, &spC, tx, ty);
+            fl = base->flags;
             i22 = 0;
-            color = *(int *)(entry + 0xC);
+            color = base->color[arg2u];
             if (fl & 1) {
                 i22 |= 1;
             }
@@ -1119,20 +1147,20 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             default:
                 f26v = fn_8022CA40(base);
                 if (i20 != 0) {
-                    drawTextLine(sp38, *(int *)((char *)base + 8), 0xFF000000, i22, 2.0f + sp10, spC - 2.0f, f26v, 0.0f, 1.0f);
+                    drawTextLine(sp38, base->font, 0xFF000000, i22, 2.0f + sp10, spC - 2.0f, f26v, zero, 1.0f);
                 }
-                drawTextLine(sp38, *(int *)((char *)base + 8), color, i22, sp10, spC, f26v, 0.0f, 1.0f);
+                drawTextLine(sp38, base->font, color, i22, sp10, spC, f26v, zero, 1.0f);
                 break;
             case 1:
             case 4:
-                drawTextLine(sp38, *(int *)((char *)base + 8), sp2C, i22, sp10, spC, fn_8022CA40(base), 0.0f, 1.0f);
+                drawTextLine(sp38, base->font, sp2C, i22, sp10, spC, fn_8022CA40(base), zero, 1.0f);
                 break;
             case 5:
             case 6:
                 if (first == 5) {
                     fn_80232928(-1);
                 }
-                drawTextLine(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), 0.0f, 1.0f);
+                drawTextLine(sp38, base->font, i25, i22, sp10, spC, fn_8022CA40(base), zero, 1.0f);
                 if (first == 5) {
                     fn_80232930();
                 }
@@ -1146,6 +1174,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         }
     }
 }
+#pragma pop
 #pragma cplusplus on
 /* Load UI text style overrides from the style config: for each "style" node, build a 0x58-byte descriptor from the lbl_802F9F58 defaults plus the node's properties and install it in the 0x100-entry style table. */ void loadTextStyleOverrides(void) {
     /* Load UI text style overrides from the style config: for each "style" node,
