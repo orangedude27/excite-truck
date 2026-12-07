@@ -186,6 +186,7 @@ int fn_801B81E0(void *__restrict arg0) {
         return 0;
     }
 }
+#pragma pop
 
 #pragma push
 #pragma cplusplus on
@@ -222,7 +223,6 @@ extern "C" void fn_801B826C(void *arg0)
 #pragma dont_inline reset
 #pragma pop
 
-#pragma pop
 #pragma cplusplus on
 /* Forward to the arena-event master (lbl_8055E744) via its f59 vtable slot. */
 extern "C" void fn_801B8318(void) {
