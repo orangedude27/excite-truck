@@ -359,43 +359,6 @@ static void FatalAlarmHandler(OSAlarm* alarm, OSContext* ctx) {
     __DVDPrintFatalMessage();
 }
 
-static void cbForStateError(u32 intType) {
-    DVDCommandBlock* block;
-
-    if (__DVDGetAutoFatalMessaging()) {
-        OSCreateAlarm(&FatalAlarm);
-        OSSetAlarm(&FatalAlarm, 1, FatalAlarmHandler);
-        return;
-    }
-
-    executing->state = DVD_STATE_FATAL;
-
-    if (intType == DVD_INTTYPE_TIME) {
-        stateTimeout();
-    } else if (intType == DVD_INTTYPE_SERR) {
-        stateSecurityError();
-    } else {
-        FatalErrorFlag = TRUE;
-
-        block = executing;
-        executing = &DummyCommandBlock;
-
-        if (block->callback != NULL) {
-            block->callback(DVD_RESULT_FATAL_ERROR, block);
-        }
-
-        if (Canceling) {
-            Canceling = FALSE;
-
-            if (CancelCallback != NULL) {
-                CancelCallback(DVD_RESULT_GOOD, block);
-            }
-        }
-
-        stateReady();
-    }
-}
-
 static void cbForStoreErrorCode1(s32 result, s32 arg1) {
 #pragma unused(result)
 #pragma unused(arg1)
@@ -817,6 +780,43 @@ static void stateOpenPartition(DVDCommandBlock* block) {
     StampCommand(COMMAND_OPEN_PARTITION, BootGameInfo->offset, 0);
     DVDLowOpenPartition(BootGameInfo->offset, NULL, 0, NULL, (ESPTmd*)TmdBuffer,
                         cbForStateOpenPartition);
+}
+
+static void cbForStateError(u32 intType) {
+    DVDCommandBlock* block;
+
+    if (__DVDGetAutoFatalMessaging()) {
+        OSCreateAlarm(&FatalAlarm);
+        OSSetAlarm(&FatalAlarm, 1, FatalAlarmHandler);
+        return;
+    }
+
+    executing->state = DVD_STATE_FATAL;
+
+    if (intType == DVD_INTTYPE_TIME) {
+        stateTimeout();
+    } else if (intType == DVD_INTTYPE_SERR) {
+        stateSecurityError();
+    } else {
+        FatalErrorFlag = TRUE;
+
+        block = executing;
+        executing = &DummyCommandBlock;
+
+        if (block->callback != NULL) {
+            block->callback(DVD_RESULT_FATAL_ERROR, block);
+        }
+
+        if (Canceling) {
+            Canceling = FALSE;
+
+            if (CancelCallback != NULL) {
+                CancelCallback(DVD_RESULT_GOOD, block);
+            }
+        }
+
+        stateReady();
+    }
 }
 
 /* Callback for the re-issued open-partition command: unlike cbForStateOpenPartition it
