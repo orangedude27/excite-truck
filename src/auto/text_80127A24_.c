@@ -40,16 +40,17 @@ int fn_80127AA0(void) {
 
 #pragma push
 #pragma dont_inline on
+#pragma scheduling 603
 int fn_80127AB8(void *arg0) {
-    int index;
-    volatile int (*table)[5];
+    int offset;
+    int (*table)[5];
     int (*row)[5];
     int *dst = (int *)arg0;
     if (fn_80127AA0() != 0) goto fail;
-    index = lbl_8055DF50;
-    table = (volatile int (*)[5])lbl_8041DF58;
-    row = (int (*)[5])table + index;
-    dst[0] = table[index][0];
+    offset = lbl_8055DF50 * 20;
+    table = lbl_8041DF58;
+    row = (int (*)[5])((char *)table + offset);
+    dst[0] = *(int *)((char *)table + offset);
     dst[1] = row[0][1];
     dst[2] = row[0][2];
     dst[3] = row[0][3];
