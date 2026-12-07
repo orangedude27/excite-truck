@@ -3482,7 +3482,7 @@ extern char lbl_8055A130, lbl_8055A138, lbl_8055A140, lbl_8055A148;
 extern u8 lbl_8055E308;
 #pragma cplusplus on
 /* Draws the challenge level-select menu HUD (level-select vtable slot 0x44). */
-extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
+extern "C" s32 drawChallengeLevelSelectMenuHud(void *menu) {
  struct UiManager {virtual void m0();virtual void *getText(const char *);virtual void *getBarTop(const char *);virtual void *getBarSel(const char *);};
  struct ContestNames {virtual void g0();virtual void g1();virtual void g2();virtual void g3();virtual const char *eventName(const char *, s32);};
  struct ContestRec {s32 index; s32 pad[7]; ContestNames *names;};
@@ -3492,15 +3492,15 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  struct SelIcon {s32 unk0; Pos pos; s32 unk10; f32 scaleX; f32 scaleY; u32 color;};
 #define FX(r)(*(f32*)&(r).pos.x)
 #define FY(r)(*(f32*)&(r).pos.y)
- char *uiNames=(char*)lbl_8032F588; ContestRec *h; void *elem1,*elem2,*selBut,*arrow; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char nameBuf[10]; f32 pulse; u8 pulseAlpha;
+ char *uiNames=(char*)lbl_8032F588; ContestRec *contest; void *elem1,*elem2,*selBut,*arrow; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char nameBuf[10]; f32 pulse; u8 pulseAlpha;
  if(*((u8*)menu+6)!=0){s32 body=getLocalizedText(uiNames+0x680);s32 head=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(head,body);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
   fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
   fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
-  h=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
+  contest=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
   ((UiManager*)lbl_8055E2E0)->getText(uiNames+0x694); fn_801476C4();
-  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,h->names->eventName(uiNames+0x6AC,fn_80012910(h->index)));
+  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,contest->names->eventName(uiNames+0x6AC,fn_80012910(contest->index)));
   ((UiManager*)lbl_8055E2E0)->getText(uiNames+UI_CONTINUE); fn_801476C4();
   elem1=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A130); elem2=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A138);
   selBut=((UiManager*)lbl_8055E2E0)->getBarSel(&lbl_8055A140); arrow=((UiManager*)lbl_8055E2E0)->getBarSel(uiNames+0x6BC);
