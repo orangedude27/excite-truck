@@ -111,7 +111,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remZ * 2 + node) + remX * 64 + 8);
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remX * 64 + (remZ * 2 + node)) + 8);
     next = *(int *)(node + 0x890);
     if (next >= 0) {
         layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
@@ -299,9 +299,7 @@ int fn_801DB74C(int arg0, int arg1, float *arg2, int *arg3, void *arg4, void *ar
 
     for (j = 0; j < 4; j++) {
         for (i = 0; i < 4; i++) {
-  int temp;
-            temp = arg0 - 1 + i;
-            if (!sample_tile(temp, arg1 - 1 + j, &grid[i][j], 0, 0)) {
+            if (!sample_tile(arg0 - 1 + i, arg1 - 1 + j, &grid[i][j], 0, 0)) {
                 grid[i][j] = sp8;
             }
         }
