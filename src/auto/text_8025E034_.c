@@ -264,84 +264,72 @@ extern "C" int fn_8025E678(void) {
         struct { char name[0x20]; int state; } rows[6];
         struct { char a[0x20]; char b[0x20]; char c[0x14]; int sel; } sub[6];
         Obj300 *objs[6];
-    };
-    char buf2[0x24];
-    char buf1[0x24];
-    char buf0[0x24];
-    int outArr[3];
-    int tmpArr[3];
-    int cnt;
-    int found;
-    char c;
 
-    if (SeqNextHasItem()) {
-        *(int *)((char *)lbl_8055F3D4 + 0x10) = *(int *)((char *)lbl_8055F3D4 + 0x10) + 1;
-        DbgCtx *ctx = (DbgCtx *)lbl_8055F3D4;
+        static void populate(void *arg0) {
+            char buf0[0x24];
+            char buf1[0x24];
+            char buf2[0x24];
+            int tmpArr[3];
+            int outArr[3];
+            int cnt;
+            int found;
+            char c;
 
-        memset((char *)ctx + 0x18, 0, 0xD8);
-        memset((char *)ctx + 0xF0, 0, 0x210);
+            memset((char *)arg0 + 0x18, 0, 0xD8);
+            memset((char *)arg0 + 0xF0, 0, 0x210);
 
-        for (int i = 0; i < (((cnt = ctx->list->vC()) >= 6) ? 6 : cnt); i++) {
-            char *src = (char *)ctx->list->get(i)->vC();
-            int temp = 0x20;
-            char *q = ctx->rows[i].name;
-            goto copyNameByte;
-            do {
-                if (--temp <= 0) {
-                    q[-1] = 0;
-                    break;
+            for (int i = 0; i < (((cnt = ((DbgCtx *)arg0)->list->vC()) >= 6) ? 6 : cnt); i++) {
+                char *src = (char *)((DbgCtx *)arg0)->list->get(i)->vC();
+                char *q = ((DbgCtx *)arg0)->rows[i].name;
+                int temp = 0x20;
+                while ((*q++ = *src++) != 0) {
+                    if (--temp <= 0) {
+                        q[-1] = 0;
+                        break;
+                    }
                 }
-            copyNameByte:
-                c = *src++;
-                *q++ = c;
-            } while (c != 0);
-            ctx->rows[i].state = (i == ctx->cur) ? 6 : 7;
-        }
+                ((DbgCtx *)arg0)->rows[i].state = (i == ((DbgCtx *)arg0)->cur) ? 6 : 7;
+            }
 
-        found = 0;
-        for (int s = 0; (int)s < 3; s++) {
-            if (ctx->seq[s]->vC() > ctx->cur) {
-                if (ctx->seq[s]->get(ctx->cur)->test() != 0) {
-                    found = 1;
+            found = 0;
+            for (int s = 0; (int)s < 3; s++) {
+                if (((DbgCtx *)arg0)->seq[s]->vC() > ((DbgCtx *)arg0)->cur) {
+                    if (((DbgCtx *)arg0)->seq[s]->get(((DbgCtx *)arg0)->cur)->test() != 0) {
+                        found = 1;
+                    }
                 }
             }
-        }
 
-        for (int j = 0; (unsigned)j < 6; j++) {
-            ctx->objs[j]->flag25 = 0;
-        }
+            for (int j = 0; (unsigned)j < 6; j++) {
+                ((DbgCtx *)arg0)->objs[j]->flag25 = 0;
+            }
 
-        if (found) {
-            Obj *item = ctx->list->get(ctx->cur);
+            if (!found) return;
+
+            Obj *item = ((DbgCtx *)arg0)->list->get(((DbgCtx *)arg0)->cur);
             for (int i = 0; i < (((cnt = item->cnt2()) >= 6) ? 6 : cnt); i++) {
                 Obj *o1 = item->get2(i);
                 char *src = (char *)o1->vC();
+                char *q = ((DbgCtx *)arg0)->sub[i].a;
                 int n = 0x20;
-                char *q = ctx->sub[i].a;
-                goto copyFirstDetailByte;
-                do {
+                while ((*q++ = *src++) != 0) {
                     if (--n <= 0) {
                         q[-1] = 0;
                         break;
                     }
-                copyFirstDetailByte:
-                    c = *src++;
-                    *q++ = c;
-                } while (c != 0);
+                }
 
-                src = ((SeqObjPlain *)o1)->get2Plain();
-                n = 0x20;
-                q = ctx->sub[i].b;
-                goto copySecondDetailByte;
-                do {
-                    if (--n <= 0) {
-                        q[-1] = 0;
-                        break;
+                {
+                    char *src2 = ((SeqObjPlain *)o1)->get2Plain();
+                    char *q2 = ((DbgCtx *)arg0)->sub[i].b;
+                    int n2 = 0x20;
+                    while ((*q2++ = *src2++) != 0) {
+                        if (--n2 <= 0) {
+                            q2[-1] = 0;
+                            break;
+                        }
                     }
-                copySecondDetailByte:
-                    c = *src++;
-                    *q++ = c;
-                } while (c != 0);
+                }
 
                 int t;
                 t = o1->v20();
@@ -351,30 +339,30 @@ extern "C" int fn_8025E678(void) {
                 t = o1->v20();
                 fn_8001BC38(buf2, fn_8000DA10((void *)t), (void *)0x20507, (void *)t, 2);
 
-                ctx->objs[i]->flag25 = 1;
+                ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
                 if (fn_8001BD6C(buf0, buf1) != 0) {
                     if (fn_8001BD6C(buf0, buf2) != 0) {
-                        fn_8001BD38(buf0, ctx->sub[i].c, 0x14);
-                        ctx->sub[i].sel = 0;
+                        fn_8001BD38(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                        ((DbgCtx *)arg0)->sub[i].sel = 0;
                     } else if (statValueIsSet(buf2) != 0) {
-                        fn_8001BD38(buf2, ctx->sub[i].c, 0x14);
-                        ctx->sub[i].sel = 2;
+                        fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                        ((DbgCtx *)arg0)->sub[i].sel = 2;
                     }
                 } else if (fn_8001BD6C(buf1, buf2) != 0) {
-                    fn_8001BD38(buf1, ctx->sub[i].c, 0x14);
-                    ctx->sub[i].sel = 1;
+                    fn_8001BD38(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                    ((DbgCtx *)arg0)->sub[i].sel = 1;
                 } else if (statValueIsSet(buf2) != 0) {
-                    fn_8001BD38(buf2, ctx->sub[i].c, 0x14);
-                    ctx->sub[i].sel = 2;
+                    fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                    ((DbgCtx *)arg0)->sub[i].sel = 2;
                 } else {
-                    formatTenthsTime(ctx->sub[i].c, 0x14, -lbl_80558DC0[0]);
-                    ctx->sub[i].sel = 0;
-                    ctx->objs[i]->flag25 = 0;
+                    formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -lbl_80558DC0[0]);
+                    ((DbgCtx *)arg0)->sub[i].sel = 0;
+                    ((DbgCtx *)arg0)->objs[i]->flag25 = 0;
                 }
 
-                if (ctx->objs[i]->flag25 != 0) {
+                if (((DbgCtx *)arg0)->objs[i]->flag25 != 0) {
                     char *chosen = 0;
-                    int sel = ctx->sub[i].sel;
+                    int sel = ((DbgCtx *)arg0)->sub[i].sel;
                     if (sel == 0) {
                         chosen = buf0;
                     } else if (sel == 1) {
@@ -386,14 +374,31 @@ extern "C" int fn_8025E678(void) {
                     tmpArr[0] = outArr[0];
                     tmpArr[1] = outArr[1];
                     tmpArr[2] = outArr[2];
-                    ctx->objs[i]->set(tmpArr);
+                    ((DbgCtx *)arg0)->objs[i]->set(tmpArr);
                 }
             }
         }
+        static int seqNextHasItem(void) {
+            int off, i, n;
+            n = *(int *)((char *)lbl_8055F3D4 + 0x10) + 1;
+            for (i = 0, off = 0; i < 3; i++, off += 4) {
+                SeqObj *o = *(SeqObj **)((char *)lbl_8055F3D4 + off + 4);
+                if (n < o->vC()) {
+                    o = *(SeqObj **)((char *)lbl_8055F3D4 + off + 4);
+                    if (o->get(n)->test() != 0) return 1;
+                }
+            }
+            return 0;
+        }
+    };
 
+    if (DbgCtx::seqNextHasItem()) {
+        *(int *)((char *)lbl_8055F3D4 + 0x10) = *(int *)((char *)lbl_8055F3D4 + 0x10) + 1;
+        DbgCtx::populate(lbl_8055F3D4);
         {
+            int e, g;
             char *r17 = (char *)lbl_8055F3D4;
-            int g, e, a;
+            int a;
             for (g = 0; g < 5; g++) {
                 a = g + 1;
                 for (e = 0; e < 3; e++) {
