@@ -583,6 +583,11 @@ void StrmPlayer::Setup(const StrmHeader* header) {
 }
 
 bool StrmPlayer::SetupPlayer(const StrmHeader* strmHeader) {
+    /* Set up stream playback from a stream header: copy per-channel ADPCM info,
+     * derive the loop/last block indices and the buffer block count from the
+     * buffer pool, allocate the playback channels and voice, and configure the
+     * voice for streaming. Returns false (with a warning) if the stream or
+     * buffer geometry is out of range or the channels cannot be allocated. */
     NW4HBMAssertPointerNonnull_Line(mBufferPool, 993);
     u32 poolBlockSize = mBufferPool->GetBlockSize();
     mStrmInfo = strmHeader->strmInfo;
