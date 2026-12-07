@@ -42,7 +42,7 @@ extern void fn_8029C934(void);
 extern void fn_8029C650(void);
 extern void fn_8029C3EC(void);
 extern void *fn_8029D464(void *, int);
-extern int lbl_8055F7F8;
+extern int waterSplashEmitter;
 extern int numWaterPools;
 extern int waterPools[];
 extern int waterModelHandle;
@@ -498,7 +498,7 @@ void fn_8029CB3C(void) {
 
 extern int createParticleEffect(void *, void *, void *, float, float, float, float);
 extern void clearEffectArgs(int *);
-extern int numWaterPools, numShallowWaterAreas, lbl_8055F7F8;
+extern int numWaterPools, numShallowWaterAreas, waterSplashEmitter;
 extern int lbl_8055CAC8, lbl_8055CAD0, lbl_8055CAD8;
 extern float lbl_8056464C, lbl_80564654, lbl_80564658, lbl_8056465C, lbl_80564660;
 #pragma push
@@ -569,11 +569,11 @@ extern "C" void fn_8029CBA0(void) {
         scratch[33].f = zero;
         scratch[31].f = zero;
         scratch[37].f = zero;
-        lbl_8055F7F8 = createParticleEffect((void *)&scratch[6], &lbl_8055CAD8, var_r31,
+        waterSplashEmitter = createParticleEffect((void *)&scratch[6], &lbl_8055CAD8, var_r31,
             low, scale, zero, high);
         return;
     }
-    lbl_8055F7F8 = 0;
+    waterSplashEmitter = 0;
 }
 #pragma small_data on
 #pragma cplusplus reset
@@ -581,9 +581,9 @@ extern "C" void fn_8029CBA0(void) {
 void fn_8029CD14(void) {
     /* Water subsystem shutdown: if the cached water effect is still allocated,
        destroy its emitter (fn_8028E398) and clear the handle. */
-    if (lbl_8055F7F8 != 0) {
-        ((void (*)(int))fn_8028E398)(lbl_8055F7F8);
-        lbl_8055F7F8 = 0;
+    if (waterSplashEmitter != 0) {
+        ((void (*)(int))fn_8028E398)(waterSplashEmitter);
+        waterSplashEmitter = 0;
     }
 }
 
@@ -596,11 +596,11 @@ void fn_8029CD14(void) {
  * are skipped, and a jittered line of particles is emitted toward an offset
  * target, with the count scaling with horizontal distance from the origin. */
 void emitWaterSplashes(void *object) {
-    extern double fn_8002F234(float); /* sqrt */
-    extern float fn_80287BC8(float, float); /* random float in [min, max] */
-    extern float fn_802BF590(void); /* water surface Y */
-    extern void fn_8028E590(int, float *, float *, float); /* emit a splash particle */
-    extern int lbl_8055F7F8; /* splash particle emitter handle */
+    extern double mslSqrt(float); /* sqrt */
+    extern float randFloatBetween(float, float); /* random float in [min, max] */
+    extern float getWaterSurfaceY(void); /* water surface Y */
+    extern void emitEffectEntryJittered(int, float *, float *, float); /* emit a jittered splash particle */
+    extern int waterSplashEmitter; /* handle of the splash particle emitter */
     struct Vec3 { float x, y, z; } emitWorld, target, startJitter, endJitter;
     struct { float x, z; } originXZ;
     int particleCount;
@@ -634,7 +634,7 @@ void emitWaterSplashes(void *object) {
         emitWorld.x += pose[9];
         emitWorld.y += pose[10];
         emitWorld.z += pose[11];
-        if (emitWorld.y > fn_802BF590())
+        if (emitWorld.y > getWaterSurfaceY())
             continue;
         emitWorld.y += 0.5f;
         if (localPoint[0] > 0.0f)
@@ -660,7 +660,7 @@ void emitWaterSplashes(void *object) {
             target.z += pose[5] * forwardOffset;
             originXZ.z = originZ;
             {
-                float distance = fn_8002F234(distSq);
+                float distance = mslSqrt(distSq);
                 if ((int)(0.25f * distance) < 6)
                     particleCount = 0.25f * distance;
                 else
@@ -668,20 +668,20 @@ void emitWaterSplashes(void *object) {
                 for (particleIndex = 0; particleIndex < particleCount; particleIndex++) {
                     float jitterStep;
                     startJitter = emitWorld;
-                    startJitter.x += fn_80287BC8(-0.5f, 0.5f);
-                    startJitter.z += fn_80287BC8(-0.5f, 0.5f);
-                    startJitter.y = fn_802BF590();
+                    startJitter.x += randFloatBetween(-0.5f, 0.5f);
+                    startJitter.z += randFloatBetween(-0.5f, 0.5f);
+                    startJitter.y = getWaterSurfaceY();
                     jitterStep = 2.0f < 0.125f * distance ? 2.0f : 0.125f * distance;
                     endJitter = target;
-                    endJitter.x += fn_80287BC8(-jitterStep, jitterStep);
-                    endJitter.y = 2.0f * fn_80287BC8(0.0f, jitterStep);
-                    endJitter.z += fn_80287BC8(-jitterStep, jitterStep);
+                    endJitter.x += randFloatBetween(-jitterStep, jitterStep);
+                    endJitter.y = 2.0f * randFloatBetween(0.0f, jitterStep);
+                    endJitter.z += randFloatBetween(-jitterStep, jitterStep);
                     if (localPoint[0] > 0.0f)
                         sideSign = 1.0f;
                     else
                         sideSign = -1.0f;
-                    fn_8028E590(lbl_8055F7F8, &startJitter.x, &endJitter.x,
-                        -sideSign * fn_80287BC8(0.0f, 3.1415927f));
+                    emitEffectEntryJittered(waterSplashEmitter, &startJitter.x, &endJitter.x,
+                        -sideSign * randFloatBetween(0.0f, 3.1415927f));
                 }
             }
         }
@@ -692,11 +692,11 @@ void emitWaterSplashes(void *object) {
  * are skipped, and a jittered line of particles is emitted toward an offset
  * target, with the count scaling with horizontal distance from the origin. */
 void fn_8029CD48(void *object) {
-    extern double fn_8002F234(float); /* sqrt */
-    extern float fn_80287BC8(float, float); /* random float in [min, max] */
-    extern float fn_802BF590(void); /* water surface Y */
-    extern void fn_8028E590(int, float *, float *, float); /* emit a splash particle */
-    extern int lbl_8055F7F8; /* splash particle emitter handle */
+    extern double mslSqrt(float); /* sqrt */
+    extern float randFloatBetween(float, float); /* random float in [min, max] */
+    extern float getWaterSurfaceY(void); /* water surface Y */
+    extern void emitEffectEntryJittered(int, float *, float *, float); /* emit a splash particle */
+    extern int waterSplashEmitter; /* splash particle emitter handle */
     struct Vec3 { float x, y, z; } emitWorld, target, startJitter, endJitter;
     struct { float x, z; } originXZ;
     int particleCount;
@@ -730,7 +730,7 @@ void fn_8029CD48(void *object) {
         emitWorld.x += pose[9];
         emitWorld.y += pose[10];
         emitWorld.z += pose[11];
-        if (emitWorld.y > fn_802BF590())
+        if (emitWorld.y > getWaterSurfaceY())
             continue;
         emitWorld.y += 0.5f;
         if (localPoint[0] > 0.0f)
@@ -756,7 +756,7 @@ void fn_8029CD48(void *object) {
             target.z += pose[5] * forwardOffset;
             originXZ.z = originZ;
             {
-                float distance = fn_8002F234(distSq);
+                float distance = mslSqrt(distSq);
                 if ((int)(0.25f * distance) < 6)
                     particleCount = 0.25f * distance;
                 else
@@ -764,20 +764,20 @@ void fn_8029CD48(void *object) {
                 for (particleIndex = 0; particleIndex < particleCount; particleIndex++) {
                     float jitterStep;
                     startJitter = emitWorld;
-                    startJitter.x += fn_80287BC8(-0.5f, 0.5f);
-                    startJitter.z += fn_80287BC8(-0.5f, 0.5f);
-                    startJitter.y = fn_802BF590();
+                    startJitter.x += randFloatBetween(-0.5f, 0.5f);
+                    startJitter.z += randFloatBetween(-0.5f, 0.5f);
+                    startJitter.y = getWaterSurfaceY();
                     jitterStep = 2.0f < 0.125f * distance ? 2.0f : 0.125f * distance;
                     endJitter = target;
-                    endJitter.x += fn_80287BC8(-jitterStep, jitterStep);
-                    endJitter.y = 2.0f * fn_80287BC8(0.0f, jitterStep);
-                    endJitter.z += fn_80287BC8(-jitterStep, jitterStep);
+                    endJitter.x += randFloatBetween(-jitterStep, jitterStep);
+                    endJitter.y = 2.0f * randFloatBetween(0.0f, jitterStep);
+                    endJitter.z += randFloatBetween(-jitterStep, jitterStep);
                     if (localPoint[0] > 0.0f)
                         sideSign = 1.0f;
                     else
                         sideSign = -1.0f;
-                    fn_8028E590(lbl_8055F7F8, &startJitter.x, &endJitter.x,
-                        -sideSign * fn_80287BC8(0.0f, 3.1415927f));
+                    emitEffectEntryJittered(waterSplashEmitter, &startJitter.x, &endJitter.x,
+                        -sideSign * randFloatBetween(0.0f, 3.1415927f));
                 }
             }
         }
@@ -789,7 +789,7 @@ void fn_8029CD48(void *object) {
 void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     extern void *operatorNewArray(int, const char *);
     extern void *memset(void *, int, unsigned int);
     extern void fn_802E317C(const char *, ...);
@@ -811,13 +811,13 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     memset((char *)arg0 + 0x14, 0, 0x20);
     sqX0 = arg2[4];
     sqX1 = arg2[3];
-    rootX = (float)fn_8002F234(sqX1 * sqX1 + sqX0 * sqX0);
+    rootX = (float)mslSqrt(sqX1 * sqX1 + sqX0 * sqX0);
     sqY1 = arg2[6];
     sqY0 = arg2[5];
     dimX = (int)(lbl_80564678 * rootX);
     ySquared = sqY0 * sqY0 + sqY1 * sqY1;
     *(int *)((char *)arg0 + 0xC) = dimX;
-    rootY = (float)fn_8002F234(ySquared);
+    rootY = (float)mslSqrt(ySquared);
     dimY = (int)(lbl_80564678 * rootY);
     *(int *)((char *)arg0 + 0x10) = dimY;
     if (*(int *)((char *)arg0 + 0xC) < 3 ||
@@ -968,7 +968,7 @@ extern void fn_8029DDB8(void *);
 #pragma push
 #pragma processor 750
 void fn_8029D574(int arg0) {
-    extern float fn_80287BC8(float, float);
+    extern float randFloatBetween(float, float);
     extern void fn_8029DF64(void *, int, int, float);
     float disturbance;
     int y;
@@ -977,7 +977,7 @@ void fn_8029D574(int arg0) {
      * spawn a random ripple within the grid and step the simulation. */
     if (*(float *)(pool + 0x34) >= 1.0f - lbl_80558DC4) {
         float range = *(float *)(pool + 0x28);
-        disturbance = fn_80287BC8(-range, range);
+        disturbance = randFloatBetween(-range, range);
         y = fn_80287B94(1, *(int *)(pool + 0x10) - 2);
         fn_8029DF64(pool, fn_80287B94(1, *(int *)(pool + 0xC) - 2), y, disturbance);
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24) - 1.0f;
@@ -1180,7 +1180,7 @@ extern float lbl_80564690;
 #pragma push
 #pragma scheduling on
 void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     extern float lbl_80564658, lbl_8056465C, lbl_8056468C;
     extern void PSVECNormalize(float *, float *);
     char *p = (char *)arg0;
@@ -1206,7 +1206,7 @@ void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     proj[2] = diff[2] + normal[2] * scale;
     PSVECNormalize(proj, proj);
     ysq = lbl_80564658 + proj[1];
-    len = (float)fn_8002F234(ysq * ysq + (proj[0] * proj[0] + proj[2] * proj[2]));
+    len = (float)mslSqrt(ysq * ysq + (proj[0] * proj[0] + proj[2] * proj[2]));
     scale = lbl_8056465C / len;
     out[4] = lbl_8056465C + proj[0] * scale;
     out[5] = lbl_8056465C + proj[2] * scale;
@@ -1376,8 +1376,8 @@ int fn_8029DFE0(void *arg0, void *arg1) {
     return result;
 }
 void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
- extern double fn_8002F234(float);
- extern float fn_80287BC8(float,float);
+ extern double mslSqrt(float);
+ extern float randFloatBetween(float,float);
  extern void fn_8028E584(int,float *,float *);
  float origin[3], outpos[3], outvel[3], delta[2], direction[2], hit[2], perpendicular[2];
  extern float lbl_80564628,lbl_80564634,lbl_80564640,lbl_8056464C,lbl_80564658,lbl_8056465C,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
@@ -1399,8 +1399,8 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
    if ((float)__fabs(magnitude) <= lbl_80558DC4) return;
  }
  x=pos[1]-height;
- reach=fn_8002F234(radius*radius-x*x);
- length=fn_8002F234(direction[0]*direction[0]+direction[1]*direction[1]);
+ reach=mslSqrt(radius*radius-x*x);
+ length=mslSqrt(direction[0]*direction[0]+direction[1]*direction[1]);
  inv=1.0f/length;
  scale=reach*inv;
  { __typeof__(direction[0]) t0 = direction[0], t1 = delta[0]; hit[0] = t1+t0*scale; }
@@ -1423,20 +1423,20 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  count=(int)(0.25f*length)<10 ? (int)(0.25f*length):10;
  vertical=0.1f*length;
  for(i=0;i<count;i++) {
-   z=origin[2]+perpendicular[1]*fn_80287BC8(-0.5f,0.5f);
-   x=perpendicular[0]*fn_80287BC8(-0.5f,0.5f);
+   z=origin[2]+perpendicular[1]*randFloatBetween(-0.5f,0.5f);
+   x=perpendicular[0]*randFloatBetween(-0.5f,0.5f);
    outpos[0]=origin[0]+x; outpos[1]=origin[1]; outpos[2]=z;
-   z=direction[1]+perpendicular[1]*(4.0f*fn_80287BC8(-spread,spread));
+   z=direction[1]+perpendicular[1]*(4.0f*randFloatBetween(-spread,spread));
    x=3.0f<vertical?3.0f:vertical;
-   x=x+2.0f*fn_80287BC8(0.0f,spread);
-   scale=4.0f*fn_80287BC8(-spread,spread);
+   x=x+2.0f*randFloatBetween(0.0f,spread);
+   scale=4.0f*randFloatBetween(-spread,spread);
    outvel[1]=x; outvel[2]=z; outvel[0]=direction[0]+perpendicular[0]*scale;
-   fn_8028E584(lbl_8055F7F8,outpos,outvel);
+   fn_8028E584(waterSplashEmitter,outpos,outvel);
  }
  }
 }
-extern float fn_80287BC8(float, float);
-extern void fn_8028E590(int, float *, float *, float);
+extern float randFloatBetween(float, float);
+extern void emitEffectEntryJittered(int, float *, float *, float);
 extern int fn_8029DFE0();
 extern float lbl_80564628;
 extern float lbl_80564634;
@@ -1539,7 +1539,7 @@ void fn_8029E49C(int unused, void *arg1, int arg2)
     {
       var_f31 = lbl_80564660;
     }
-    fn_8028E590(lbl_8055F7F8, &s.sp14, &s.sp8, (-var_f31) * fn_80287BC8(lbl_80564628, lbl_80564674));
+    emitEffectEntryJittered(waterSplashEmitter, &s.sp14, &s.sp8, (-var_f31) * randFloatBetween(lbl_80564628, lbl_80564674));
   }
 }
 
@@ -1622,7 +1622,7 @@ extern float lbl_80564658, lbl_8056465C;
 #pragma scheduling 603
 void fn_8029E8E0(float *arg0, int arg1) {
     extern void PSVECNormalize(float *, float *);
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     struct Vec3 { float x, y, z; };
     struct ReverseVec3 { float z, y, x; };
     struct ReverseVec3 center;
@@ -1657,7 +1657,7 @@ void fn_8029E8E0(float *arg0, int arg1) {
                 float y = f30 + sp8.y;
                 float len2 = x2 + z2;
                 radius = y * y + len2;
-                norm = (float)fn_8002F234(radius);
+                norm = (float)mslSqrt(radius);
                 norm = f31 / norm;
                 a = (i > 1);
                 {
@@ -1915,7 +1915,7 @@ void fn_8029EC64(void *area, void *arg1, int arg2)
     {
       var_f31 = lbl_80564660;
     }
-    fn_8028E590(lbl_8055F7F8, &s.sp14, &s.sp8, (-var_f31) * fn_80287BC8(lbl_80564628, lbl_80564674));
+    emitEffectEntryJittered(waterSplashEmitter, &s.sp14, &s.sp8, (-var_f31) * randFloatBetween(lbl_80564628, lbl_80564674));
   }
 }
 
