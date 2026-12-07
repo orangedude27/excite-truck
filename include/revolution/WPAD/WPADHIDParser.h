@@ -127,6 +127,7 @@ extern "C" {
 #define RPTID_ACK 0x22
 #define RPT22_ACKED_RPT_ID 3
 #define RPT22_ERR_CODE 4
+#define RPT22_STATUS_MASK 0x9F1F   // bits of the ack status word kept in the RX buffer
 
 // Reports 0x23-0x2F: Unused
 
