@@ -610,7 +610,7 @@ extern double fn_8002F234(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-int fn_801386D0(void *arg0, float farg0, float farg1, float farg2)
+int deformIdealLineAtPoint(void *arg0, float farg0, float farg1, float farg2)
 {
   struct Vec2
   {
@@ -732,8 +732,8 @@ int fn_801388F4(void *arg0) {
 }
 #pragma pop
 /* Forwards an object and the three components of a vec3 (an IDEAL_EXT_POINT's
- * data at +0x8) to fn_801386D0, which applies them to the object's line nodes. */
-void fn_80138958(void *object, float *vec) { fn_801386D0(object, vec[0], vec[1], vec[2]); }
+ * data at +0x8) to deformIdealLineAtPoint, which applies them to the object's line nodes. */
+void fn_80138958(void *object, float *vec) { deformIdealLineAtPoint(object, vec[0], vec[1], vec[2]); }
 
 /* The two 32-bit words at the start of an IdealLineRes ('ILIN') resource.
  * They are byte-swapped in place when the resource came from a big-endian
