@@ -519,24 +519,32 @@ void fn_80253C48(void *arg0) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma scheduling 603
 void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
 {
   extern float lbl_80563A04;
   extern float lbl_80563A10;
   extern float lbl_80563A14;
   extern float lbl_80563A1C;
-  struct Mtx34 {
-    float m[3][4];
+  struct Mtx33 {
+    float m[9];
   };
-  float res[3];
-  float t1[3];
-  float pin1[3];
-  float pin2[3];
-  float rot2[9];
+  struct Vec3 {
+    float x, y, z;
+  };
+  struct Transform {
+    struct Mtx33 rot;
+    struct Vec3 pos;
+  };
+  struct Transform buf;
   float rot1[9];
-  struct Mtx34 buf;
+  float rot2[9];
+  float pin2[3];
+  float pin1[3];
+  float t1[3];
+  float res[3];
   u8 *base = (u8 *)arg0;
-  struct Mtx34 *srcp = (struct Mtx34 *)arg1;
+  struct Transform *srcp = (struct Transform *)arg1;
   float *p2 = arg2;
   float *p3 = (float *)arg3;
   u8 *vecp = (u8 *)arg0;
@@ -547,7 +555,7 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
   int i;
   int r30;
 
-  *(struct Mtx34 *)(base + 0x598) = *srcp;
+  *(struct Transform *)(base + 0x598) = *srcp;
   mtx33_mult_vec((float *)(base + 0x598), (float *)(base + 0x420), t1);
   *(float *)(base + 0x5BC) += t1[0];
   *(float *)(base + 0x5C0) += t1[1];
@@ -561,10 +569,13 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
     r30 = (i == 0 || i == 2);
     buf = *srcp;
     mtx33_mult_vec((float *)&buf, (float *)(vecp + 0x42C), res);
-    buf.m[2][1] = (buf.m[2][1] + res[0]) + (buf.m[0][3] * (*p2));
-    buf.m[2][2] = (buf.m[2][2] + res[1]) + (buf.m[1][0] * (*p2));
-    buf.m[2][3] = (buf.m[2][3] + res[2]) + (buf.m[1][1] * (*p2));
-    if (r30 == 0) {
+    {
+      float s = *p2;
+      buf.pos.x = (buf.pos.x + res[0]) + (buf.rot.m[3] * s);
+      buf.pos.y = (buf.pos.y + res[1]) + (buf.rot.m[4] * s);
+      buf.pos.z = (buf.pos.z + res[2]) + (buf.rot.m[5] * s);
+    }
+    if (!r30) {
       pin2[0] = zero;
       pin2[1] = pi;
       pin2[2] = zero;
@@ -576,7 +587,8 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
     pin1[2] = zero;
     fn_80015A20(rot2, pin1);
     fn_80015B20(&buf, rot2, &buf);
-    *(struct Mtx34 *)(outp + 0x5D8) = buf;
+    *(struct Mtx33 *)(outp + 0x5D8) = buf.rot;
+    *(struct Vec3 *)(outp + 0x5FC) = buf.pos;
     p2++;
     sca += 4;
     vecp += 0xC;
