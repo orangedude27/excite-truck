@@ -83,7 +83,7 @@ void fn_80214A9C(s32); /* extern */
 extern char lbl_80341430[16];
 extern char lbl_8034143C[16];
 s32 fn_8023C3CC(void) {
-    /* Default callback registered in the fn_8023C3D4 table: a no-op that always reports 0 (event not handled). */
+    /* Default callback registered in the runSettingsAdjustMenu table: a no-op that always reports 0 (event not handled). */
     return 0;
 }
 
@@ -111,7 +111,7 @@ extern s32 fn_8023C3CC(void);
 extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_8023C3D4(void) {
+/* Build the settings-adjust menu (five adjustment rows plus two action rows), append the saved adjustment values to the descriptor header with a pointer to the menu, and run the descriptor UI flow. */ void runSettingsAdjustMenu(void) {
     struct Header {
         s32 v[5];
     };
@@ -243,7 +243,7 @@ void fn_8023C55C(void *arg0) {
     lbl_8055F154 = 0;
     while (1) {
         if (((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(hdr, -0x3E7, -0x3E7, 1) == 3)
-            fn_8023C3D4();
+            runSettingsAdjustMenu();
         else
             break;
     }
