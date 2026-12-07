@@ -439,7 +439,7 @@ extern "C" s32 fn_80204CF0(void);
 extern "C" char lbl_8033AFB8[];
 extern "C" char lbl_8033AFC8[];
 #pragma scheduling invalid_target
-extern "C" void fn_801F7D10(void *arg0, void *arg1, void *arg2) {
+extern "C" void buildFloatFrame(void *arg0, void *arg1, void *arg2) {
     /* Initializes output record arg1 from queried object arg2:
        if "unfloat_frame64" is present, loads base data via fn_801F7B10 then scales/adds offsets 0x0C/0x10/0x14 into 0x24/0x28/0x2C using scale at arg0+0x28;
        if "difficulty_level" is present, sets arg1+0x38 from fn_80204BB4() and finishes it, else uses fn_80204CF0();
@@ -2413,7 +2413,7 @@ extern "C" void fn_801FA978(void) {
 #define staticObjectList lbl_8055EC74
 #define staticObjectsActiveFlag lbl_8055EC3C
     /* Startup finalizer for the StaticGOB/StaticObject subsystem: build the sorted GOB table, serialize the static-object list, run the setup hook, and clear the active flag. */
-    buildStaticGobTable();
+    fn_801F9BE8();
     serializeStaticObjects(staticObjectList);
     finishStaticObjectSetup();
     staticObjectsActiveFlag = 0;
@@ -2708,9 +2708,9 @@ extern "C" s32 fn_801FB244(s32 object, s32 deleteFlag) {
 }
 
 extern "C" f32 fn_801EA0E8(f32, f32, f32, f32, f32, f32);
-extern "C" void fn_801F7D10(void *, void *, void *);
+extern "C" void buildFloatFrame(void *, void *, void *);
 extern "C" void fn_801FB284(void *arg0, void *arg1) {
-    ((void (*)(void))fn_801F7D10)();
+    ((void (*)(void))buildFloatFrame)();
     if (*(u32 *)((u8 *)arg0 + 0x190) & 0x100) {
         f32 d = -*(f32 *)((u8 *)arg0 + 0x28);
         f32 x = *(f32 *)((u8 *)arg1 + 0x24) + *(f32 *)((u8 *)arg1 + 0x0C) * d;
