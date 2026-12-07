@@ -490,7 +490,7 @@ extern "C" void fn_802A50F8(void) {
     clearEffectArgs(&frame.init);
     frame.init.a = 0;
     frame.init.c[0] = lbl_80564868;
-    frame.init.b = 256;
+    frame.init.b = 0x100;
     frame.init.c[1] = lbl_8056485C;
     frame.init.c[2] = lbl_8056486C;
     frame.init.c[3] = lbl_8056486C;
@@ -508,7 +508,9 @@ extern "C" void fn_802A50F8(void) {
     frame.init.c[25] = lbl_8056485C;
     frame.init.c[23] = lbl_8056485C;
     initPtr = &frame.init;
-    lbl_8055F894 = createParticleEffect(initPtr, base + 0x80, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
+    u8 *p1c = base + 0x1c;
+    u8 *p80 = base + 0x80;
+    lbl_8055F894 = createParticleEffect(initPtr, p80, p1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
     entry = lbl_804BCFB8;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
@@ -661,10 +663,11 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     f32 a0 = sp38[0] + sp2C[0] * t;
                     f32 a1 = sp38[1] + sp2C[1] * t;
                     f32 a2 = sp38[2] + sp2C[2] * t;
-                    f32 *mp = *(f32 **)item;
+                    f32 *mp;
                     sp20[0] = a0;
                     sp20[1] = a1;
                     sp20[2] = a2;
+                    mp = *(f32 **)item;
                     sp20[0] = mp[13] + a0 * f30;
                     sp20[1] = mp[14] + a1 * f30;
                     sp20[2] = mp[15] + a2 * f30;
@@ -800,11 +803,15 @@ check:
 
 #pragma scheduling on
 void *fn_802A5AE8(void *arg0, s32 arg1, s32 arg2) {
+char *__repair_addr;
+
     s32 size = arg1 * 0xC;
     s32 buffer = ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(size + 0x10, lbl_80349CA0, arg1, size);
     *(s32 *)arg0 = fn_8002F37C(buffer, (void *)fn_8001BA68, 0, 0xC, arg1);
     *(s32 *)((u8 *)arg0 + 8) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xC) = RegisterTextureByName((void *)lbl_8055CBBC, 0);
+__repair_addr = (char *)((u8 *)arg0 + 0xC);
+
+    *(s32 *)(__repair_addr) = RegisterTextureByName((void *)lbl_8055CBBC, 0);
     *(s32 *)((u8 *)arg0 + 0x10) = RegisterTextureByName((void *)lbl_8055CBB8, 0);
     *(s32 *)((u8 *)arg0 + 0x1C) = arg2;
     fn_802A5C1C(arg0);
@@ -812,7 +819,6 @@ void *fn_802A5AE8(void *arg0, s32 arg1, s32 arg2) {
 }
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
-s32 fn_802A7680(s32);
 #pragma scheduling 603
 s32 fn_802A5B8C(s32 arg0, s32 arg1)
 {
@@ -1061,51 +1067,50 @@ extern f32 lbl_8056489C;
 extern f32 lbl_805648A0;
 extern double lbl_80564848;
 #pragma optimization_level 4
-void fn_802A62CC(void *arg0, s32 arg1) {
-    union IntToDouble {
-        double value;
-        struct { u32 high, low; } words;
-    } conversion;
-    f32 sp14;
-    f32 sp10;
-    s32 spC;
-    f32 sp8;
-    f32 temp_f10;
-    f32 temp_f29;
-    f32 temp_f29_2;
-    f32 temp_f2;
-    f32 temp_f30;
-    f32 temp_f30_2;
-    f32 temp_f31;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f6;
-    f32 temp_f7;
-    f32 temp_f8;
-    f32 temp_f9;
-
-    temp_f30 = lbl_80564850 * fn_801E8738(*(s32 *)((u8 *)arg0 + 0x1C));
-    temp_f31 = fn_801E8874(*(s32 *)((u8 *)arg0 + 0x1C));
-    temp_f29 = fn_801E8894(*(s32 *)((u8 *)arg0 + 0x1C));
-    fn_801E88B4(&sp14, &sp10, &spC, &sp8, *(s32 *)((u8 *)arg0 + 0x1C));
-    temp_f10 = (f32)fn_8002EF30(temp_f30);
-    *(f32 *)((u8 *)arg0 + 0x20) = temp_f10;
-    temp_f7 = temp_f29 * lbl_8056489C;
-    temp_f30_2 = temp_f29 + temp_f31;
-    *(f32 *)((u8 *)arg0 + 0x24) = lbl_805648A0 + temp_f31;
-    temp_f9 = lbl_80564894 * temp_f30_2;
-    temp_f8 = lbl_80564860 * temp_f29 * temp_f31;
-    temp_f6 = temp_f31 * temp_f7;
-    temp_f29_2 = temp_f9 - temp_f8;
-    conversion.words.high = 0x43300000;
-    conversion.words.low = (u32)spC ^ 0x80000000;
-    temp_f3 = lbl_80564844 * ((f32)(conversion.value - lbl_80564848) * (lbl_80564890 * temp_f31));
-    temp_f4 = temp_f29_2 * temp_f29_2;
-    temp_f2 = temp_f3 * (temp_f29 - temp_f31);
-    *(f32 *)((u8 *)arg0 + 0x28) = (f32)((-temp_f29_2 +
-        (f32)fn_8002F234(temp_f4 -
-            (lbl_80564890 * temp_f30_2 * (temp_f6 - (temp_f2 / (lbl_80564860 * temp_f10)))))) /
-        (lbl_80564860 * temp_f30_2));
+void fn_802A62CC(void *arg0, s32 arg1)
+{
+  union IntToDouble
+  {
+    double value;
+    struct 
+    {
+      u32 low;
+      u32 high;
+    } words;
+  } conversion;
+  f32 sp14;
+  f32 sp10;
+  s32 spC;
+  f32 sp8;
+  f32 temp_f29;
+  f32 temp_f29_2;
+  f32 temp_f2;
+  f32 temp_f30;
+  f32 temp_f30_2;
+  f32 temp_f31;
+  f32 temp_f3;
+  f32 temp_f4;
+  f32 temp_f6;
+  f32 temp_f7;
+  f32 temp_f8;
+  f32 temp_f9;
+  f32 temp_f10;
+  temp_f30 = lbl_80564850 * fn_801E8738(*((s32 *) (((u8 *) arg0) + 0x1C)));
+  temp_f31 = fn_801E8874(*((s32 *) (((u8 *) arg0) + 0x1C)));
+  temp_f29 = (0, fn_801E8894(*((s32 *) (((u8 *) arg0) - (-0x1C)))));
+  fn_801E88B4(&sp14, &sp10, &spC, &sp8, *((s32 *) (((u8 *) arg0) + 0x1C)));
+  temp_f30_2 = temp_f29 + temp_f31;
+  temp_f10 = (f32) fn_8002EF30(temp_f30);
+  *((f32 *) (((u8 *) arg0) + 0x20)) = temp_f10;
+  temp_f7 = lbl_8056489C * temp_f29;
+  *((f32 *) (((u8 *) arg0) + 0x24)) = lbl_805648A0 + temp_f31;
+  temp_f9 = lbl_80564894 * temp_f30_2;
+  do
+  {
+    temp_f8 = (lbl_80564860 * temp_f29) * temp_f31; temp_f6 = temp_f31 * temp_f7; temp_f29_2 = temp_f9 - temp_f8; conversion.words.high = 0x43300000; conversion.words.low = ((u32) spC) ^ 0x80000000; temp_f3 = lbl_80564844 * (((f32) (conversion.value - lbl_80564848)) * (lbl_80564890 * temp_f31)); temp_f4 = temp_f29_2 * temp_f29_2; temp_f2 = temp_f3 * (temp_f29 - temp_f31);
+    *((f32 *) (((u8 *) arg0) + 0x28)) = (f32) (((-temp_f29_2) + ((f32) fn_8002F234(temp_f4 - ((temp_f6 - (temp_f2 / (lbl_80564860 * temp_f10))) * (temp_f30_2 * lbl_80564890))))) / (lbl_80564860 * temp_f30_2));
+  }
+  while (0);
 }
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898;
@@ -1217,53 +1222,51 @@ extern float fn_802C9A50(void);
 extern void fn_802A6758(void *, float *);
 extern double __fabs(double);
 extern float lbl_80564850, lbl_80564858, lbl_8056485C;
-void fn_802A6838(void *arg0)
-{
-  unsigned char *p = (unsigned char *) arg0;
-  float samples[2];
-  float values[3];
-  float divisor;
-  float dt;
-  float speed;
-  float scale;
-  float one;
-  float curve;
-  float product;
-  double absX;
-  double absY;
-  float ax;
-  float ay;
-  float rx;
-  float ry;
-  float end;
-  float start;
-  float next;
-  divisor = fn_802C9A50();
-  dt = *((float *) (p + 0x20));
-  speed = dt / divisor;
-  scale = lbl_80564850;
-  one = lbl_8056485C;
-  while ((*((int *) (p + 4))) < (*((int *) (p + 8))))
-  {
-    curve = fn_80287BC8(lbl_80564858, lbl_8056485C);
-    product = scale * curve;
-    samples[1] = (*((float *) (p + 0x54))) * (scale - product);
-    samples[0] = (*((float *) (p + 0x50))) * (scale - product);
-    absX = __fabs((double) samples[0]);
-    absY = __fabs((double) samples[1]);
-    ay = one - ((float) absY);
-    ax = one - ((float) absX);
-    rx = fn_80287BC8(-ax, ax);
-    ry = fn_80287BC8(-ay, ay);
-    end = *((float *) (p + 0x28));
-    start = *((float *) (p + 0x24));
-    next = start + (curve * (end - start));
-    values[2] = start + (curve * (end - start));
-    values[1] = (dt * (start + (curve * (end - start)))) * (samples[1] + ry);
-    values[0] = (speed * next) * (samples[0] + rx);
-    fn_802A6758(arg0, values);
-  }
+void fn_802A6838(void *arg0) {
+    unsigned char *p = (unsigned char *)arg0;
+    float samples[2];
+    float values[3];
+    float divisor;
+    float dt;
+    float speed;
+    float scale;
+    float one;
+    float curve;
+    float product;
+    double absX;
+    double absY;
+    float ax;
+    float ay;
+    float rx;
+    float ry;
+    float end;
+    float start;
+    float next;
 
+    divisor = fn_802C9A50();
+    dt = *(float *)(p + 0x20);
+    speed = dt / divisor;
+    scale = lbl_80564850;
+    one = lbl_8056485C;
+    while (*(int *)(p + 4) < *(int *)(p + 8)) {
+        curve = fn_80287BC8(lbl_80564858, lbl_8056485C);
+        product = scale * curve;
+        samples[1] = *(float *)(p + 0x54) * (scale - product);
+        samples[0] = *(float *)(p + 0x50) * (scale - product);
+        absX = __fabs((double)samples[0]);
+        absY = __fabs((double)samples[1]);
+        ay = one - (float)absY;
+        ax = one - (float)absX;
+        rx = fn_80287BC8(-ax, ax);
+        ry = fn_80287BC8(-ay, ay);
+        end = *(float *)(p + 0x28);
+        start = *(float *)(p + 0x24);
+        next = start + curve * (end - start);
+        values[2] = next;
+        values[1] = dt * next * (samples[1] + ry);
+        values[0] = speed * next * (samples[0] + rx);
+        fn_802A6758(arg0, values);
+    }
 }
 
 #pragma scheduling invalid_target
@@ -1437,50 +1440,49 @@ extern float lbl_80564850, lbl_8056485C, lbl_80564860, lbl_80564890, lbl_805648B
 #pragma push
 #pragma optimization_level 4
 #pragma processor 750
-void fn_802A6E34(void *arg0) {
-    f32 temp_f30;
-    f32 temp_f31;
-    f32 temp_f29;
-    union IntToDouble {
-        double value;
-        struct { u32 high, low; } words;
-    } conversion;
-    f32 sp14;
-    f32 sp10;
-    s32 spC;
-    f32 sp8;
-    f32 temp_f10;
-    f32 temp_f29_2;
-    f32 temp_f2;
-    f32 temp_f30_2;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f6;
-    f32 temp_f7;
-    f32 temp_f8;
-    f32 temp_f9;
-
-    temp_f30 = lbl_80564850 * fn_801E8738(*(s32 *)((u8 *)arg0 + 0x10));
-    temp_f31 = fn_801E8874(*(s32 *)((u8 *)arg0 + 0x10));
-    temp_f29 = fn_801E8894(*(s32 *)((u8 *)arg0 + 0x10));
-    fn_801E88B4(&sp14, &sp10, &spC, &sp8, *(s32 *)((u8 *)arg0 + 0x10));
-    temp_f10 = (f32)fn_8002EF30(temp_f30);
-    *(f32 *)((u8 *)arg0 + 0x14) = temp_f10;
-    temp_f7 = temp_f29 * lbl_805648BC;
-    temp_f30_2 = temp_f29 + temp_f31;
-    *(f32 *)((u8 *)arg0 + 0x18) = lbl_8056485C + temp_f31;
-    temp_f9 = lbl_805648B8 * temp_f30_2;
-    temp_f8 = lbl_80564860 * temp_f29 * temp_f31;
-    temp_f6 = temp_f31 * temp_f7;
-    temp_f29_2 = temp_f9 - temp_f8;
-    conversion.words.high = 0x43300000;
-    conversion.words.low = (u32)spC ^ 0x80000000;
-    temp_f3 = lbl_805648B4 * ((f32)(conversion.value - lbl_80564848) * (lbl_80564890 * temp_f31));
-    temp_f4 = temp_f29_2 * temp_f29_2;
-    temp_f2 = temp_f3 * (temp_f29 - temp_f31);
-    *(f32 *)((u8 *)arg0 + 0x1C) = (f32)((-temp_f29_2 + (f32)fn_8002F234(temp_f4 -
-        (lbl_80564890 * temp_f30_2 * (temp_f6 - (temp_f2 / (lbl_80564860 * temp_f10)))))) /
-        (lbl_80564860 * temp_f30_2));
+void fn_802A6E34(void *arg0)
+{
+  f32 sp14;
+  f32 sp10;
+  s32 spC;
+  f32 sp8;
+  u32 conv[2];
+  f32 temp_f29;
+  f32 temp_f29_2;
+  f32 temp_f2;
+  f32 temp_f30_2;
+  f32 temp_f30;
+  f32 temp_f31;
+  f32 temp_f3;
+  f32 temp_f4;
+  f32 temp_f6;
+  f32 temp_f10;
+  f32 temp_f7;
+  f32 temp_f8;
+  f32 temp_f9;
+  f32 disc;
+  s32 *temp;
+  temp = (s32 *) (((u8 *) arg0) + 0x10);
+  temp_f30 = fn_801E8738(*temp) * lbl_80564850;
+  temp_f31 = fn_801E8874(*((s32 *) (((u8 *) arg0) + 0x10)));
+  temp_f29 = fn_801E8894(*((s32 *) (((u8 *) arg0) + 0x10)));
+  fn_801E88B4(&sp14, &sp10, &spC, &sp8, *((s32 *) (((u8 *) arg0) + 0x10)));
+  temp_f30_2 = temp_f29 + temp_f31;
+  temp_f10 = (f32) fn_8002EF30(temp_f30);
+  *((f32 *) (((u8 *) arg0) + 0x14)) = temp_f10;
+  temp_f7 = lbl_805648BC * temp_f29;
+  *((f32 *) (((u8 *) arg0) + 0x18)) = lbl_8056485C + temp_f31;
+  temp_f9 = lbl_805648B8 * temp_f30_2;
+  temp_f8 = (lbl_80564860 * temp_f29) * temp_f31;
+  temp_f6 = temp_f31 * temp_f7;
+  temp_f29_2 = temp_f9 - temp_f8;
+  conv[0] = 0x43300000;
+  conv[1] = ((u32) spC) ^ 0x80000000;
+  temp_f3 = lbl_805648B4 * (((f32) ((*((double *) conv)) - lbl_80564848)) * (lbl_80564890 * temp_f31));
+  temp_f4 = temp_f29_2 * temp_f29_2;
+  temp_f2 = temp_f3 * (temp_f29 - temp_f31);
+  disc = temp_f4 - ((temp_f6 - (temp_f2 / (temp_f10 * lbl_80564860))) * (temp_f30_2 * lbl_80564890));
+  *((f32 *) (((u8 *) arg0) + 0x1C)) = (f32) (((-temp_f29_2) + ((f32) fn_8002F234(disc))) / (lbl_80564860 * temp_f30_2));
 }
 #pragma pop
 extern f32 fn_802A4AD4(void);
@@ -1589,7 +1591,9 @@ void fn_802A71C4(void *arg0)
   f32 x;
   f32 y;
   f32 ax;
-  f32 ay;
+  f32 ay_1;
+  f32 ay_2;
+  f32 ay_3;
   volatile f32 yStack;
   volatile f32 xStack;
   f32 rx;
@@ -1612,17 +1616,17 @@ void fn_802A71C4(void *arg0)
       a = temp;
       factor = scale - a;
       x = (*((volatile f32 *) (p + 0x38))) * factor;
-      ay = *((volatile f32 *) (p + 0x3C));
-      y = ay * factor;
+      ay_1 = *((volatile f32 *) (p + 0x3C));
+      y = ay_1 * factor;
       xStack = x;
       yStack = y;
       ax = (f32) __fabs((double) x);
-      ay = (f32) __fabs((double) y);
+      ay_2 = (f32) __fabs((double) y);
       ax = one - ax;
-      ay = one - ay;
+      ay_3 = one - ay_2;
       rx = fn_80287BC8(-ax, ax);
-      ry = fn_80287BC8(-ay, ay);
-      end = *((volatile f32 *) (p + 0x1C));
+      ry = fn_80287BC8(-ay_3, ay_3);
+      end = (end = *((volatile f32 *) (p + 0x1C)));
       {
         volatile f32 *new_var = (volatile f32 *) (p + 0x18);
         f32 start = *new_var;
@@ -1761,7 +1765,8 @@ void *fn_802A7614(void *obj, s32 doDelete) {
 }
 
 extern f32 lbl_80564858, lbl_805648C8;
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 s32 fn_802A7680(s32 arg0)
 {
   u8 *object = (u8 *) arg0;
@@ -1778,7 +1783,7 @@ s32 fn_802A7680(s32 arg0)
     u32 addr;
     angle = *((f32 *) (object + 0x18));
     z = (*((f32 *) (object + 0x14))) + fn_80287BC8(amplitude * (-angle), amplitude * angle);
-    y = (*((f32 *) (object + 0x10))) + fn_80287BC8(0.0f, *((f32 *) (object + 0x1C)));
+    y = fn_80287BC8(0.0f, *((f32 *) (object + 0x1C))) + (*((f32 *) (object + 0x10)));
     angle2 = *((f32 *) (object + 0x18));
     x = (*((f32 *) (object + 0xC))) + fn_80287BC8(amplitude * ((0, -angle2)), amplitude * angle2);
     addr = (*((u32 *) object)) + offset;
