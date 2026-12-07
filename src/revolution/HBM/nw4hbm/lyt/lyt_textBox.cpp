@@ -199,7 +199,8 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(&buf);
     myCopy.SetCursor(0.0f, 0.0f);
 
-    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
+    ut::Rect* pRect = &rect;
+    int ret = CalcLineRectImpl(pRect, &myCopy, str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
     myCopy.~TextWriterBase();
