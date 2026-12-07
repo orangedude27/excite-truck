@@ -3352,10 +3352,10 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
     }
 
     // hold timer: one frame less, but never below zero (lbl_8056177C is one 60 Hz frame)
-    *(f32*)((char*)arg0 + 0x254) = fn_801429D0(lbl_80561754, *(f32*)((char*)arg0 + 0x254) - lbl_8056177C);
+    arg0->m254 = fn_801429D0(lbl_80561754, arg0->m254 - lbl_8056177C);
     if ((fn_8015A404(arg1) == 0) && (((Fn8015889C*)arg0)->v37() == 0)) {
         // the car stands and this tracker may not time out: hold two frames of time left
-        *(f32*)((char*)arg0 + 0x254) = fn_801429D0(*(f32*)((char*)arg0 + 0x254), lbl_8056179C);
+        arg0->m254 = fn_801429D0(arg0->m254, lbl_8056179C);
     }
 
     score = lbl_80561754;
