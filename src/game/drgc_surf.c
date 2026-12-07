@@ -237,7 +237,7 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void drDrawSurfLayout14Skinned(struct SurfDraw *surface) {
+/* Rebuild a skinned surface's 12-byte position array by blending each 16-byte vertex between two direction-table vectors with its 0..255 weights, then bind POS/NRM/TEX0 and submit the display list. */ void drDrawSurfLayout14Skinned(struct SurfDraw *surface) {
     extern f32 lbl_804DB068[];
     register void *surf = surface;
     register u8 *vertex = (u8 *)surface->positions;
@@ -250,7 +250,7 @@ void drDrawSurfLayout14Skinned(struct SurfDraw *surface) {
         return;
     }
     {
-        register f32 *dst = posBuffer;
+        register f32 *dstVertex = posBuffer;
         for (i = 0; i < count; i++) {
             u8 weightA, dirAIndex, dirBIndex, weightB;
             f32 normWeightB, normWeightA;
@@ -263,14 +263,14 @@ void drDrawSurfLayout14Skinned(struct SurfDraw *surface) {
             dirB = (f32 *)((u8 *)lbl_804DB068 + dirBIndex * 12);
             normWeightA = (1.0f / 255.0f) * (f32)weightA;
             normWeightB = (1.0f / 255.0f) * (f32)weightB;
-            dst[0] = *(f32 *)((u8 *)vertex + 0x0) + dirA[0] * normWeightA;
-            dst[1] = *(f32 *)((u8 *)vertex + 0x4) + dirA[1] * normWeightA;
-            dst[2] = *(f32 *)((u8 *)vertex + 0x8) + dirA[2] * normWeightA;
+            dstVertex[0] = *(f32 *)((u8 *)vertex + 0x0) + dirA[0] * normWeightA;
+            dstVertex[1] = *(f32 *)((u8 *)vertex + 0x4) + dirA[1] * normWeightA;
+            dstVertex[2] = *(f32 *)((u8 *)vertex + 0x8) + dirA[2] * normWeightA;
             vertex += 0x10;
-            dst[0] += dirB[0] * normWeightB;
-            dst[1] += dirB[1] * normWeightB;
-            dst[2] += dirB[2] * normWeightB;
-            dst += 3;
+            dstVertex[0] += dirB[0] * normWeightB;
+            dstVertex[1] += dirB[1] * normWeightB;
+            dstVertex[2] += dirB[2] * normWeightB;
+            dstVertex += 3;
         }
     }
     GXSetArray(GX_VA_POS, posBuffer, 12);
