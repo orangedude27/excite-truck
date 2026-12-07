@@ -3482,7 +3482,7 @@ extern char lbl_8055A130, lbl_8055A138, lbl_8055A140, lbl_8055A148;
 extern u8 lbl_8055E308;
 #pragma cplusplus on
 /* Draws the challenge level-select menu HUD (level-select vtable slot 0x44). */
-extern "C" s32 drawChallengeLevelSelectMenuHud(void *menu) {
+extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  struct UiManager {virtual void m0();virtual void *getText(const char *);virtual void *getBarTop(const char *);virtual void *getBarSel(const char *);};
  struct ContestNames {virtual void g0();virtual void g1();virtual void g2();virtual void g3();virtual const char *eventName(const char *, s32);};
  struct ContestRec {s32 index; s32 pad[7]; ContestNames *names;};
@@ -3525,7 +3525,7 @@ extern "C" s32 drawChallengeLevelSelectMenuHud(void *menu) {
       sel.color=(sel.color&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.color&0xFFFF);
       fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
      }
-           if(i!=*(s32*)(subtask_list+4)){
+      if(i!=*(s32*)(subtask_list+4)){
        if(i<fn_80160CE4()){
         markerUnlocked=*(SelIcon*)arrow; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
         fn_80147940(lbl_8055E2E0,&markerUnlocked,uiNames+0x6D8,2);
