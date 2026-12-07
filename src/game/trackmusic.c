@@ -464,9 +464,8 @@ extern "C" void trackMusicSelectSongForEvent(void) {
 
 extern char *strncpy(char *, const char *, unsigned long);
 static inline long clampTrackDigit(long value, long limit) {
-    if ((value & ((-value & ~value) >> 31)) < limit)
-        limit = value & ((-value & ~value) >> 31);
-    return limit;
+    value = value > 0 ? value : 0;
+    return value < limit ? value : limit;
 }
 #pragma dont_inline on
 /* Initialize the current track-music slot (found by findTrackMusicEntry): store the track id, copy the display name, and copy the slot key (truncated to 0x20 bytes). */ void fn_8020FDE4(long trackId, const char *name, register char *slotKey) {
