@@ -90,8 +90,6 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_801390B0(void *, float *, float *, int, float, float);
 extern double __fabs(double);
-#pragma scheduling invalid_target
-#pragma processor 603
 #pragma use_lmw_stmw off
 void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
 #pragma dont_inline on
@@ -101,6 +99,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     float cl0, cl1, u, w;
     char *o1, *o2, *ip, *cur;
     int n;
+
     o1 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFB8);
     fn_801476D8(o1, -1, arg1);
     o2 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFC8);
@@ -139,15 +138,15 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
         v[29] = *(float *)(ip + 0x2C);
         fn_802C8BD0(arg1);
         if (beginDrawListPass(0x20) != 0) {
-            f25 = lbl_805613E0;
-            f28 = lbl_805613E4;
-            f23 = lbl_805613F0;
-            f24 = lbl_805613F4;
-            f26 = lbl_805613F8;
-            f27 = lbl_805613FC;
-            f29 = lbl_80561400;
-            f30 = lbl_80561404;
             f31 = lbl_80561408;
+            f30 = lbl_80561404;
+            f29 = lbl_80561400;
+            f27 = lbl_805613FC;
+            f26 = lbl_805613F8;
+            f24 = lbl_805613F4;
+            f23 = lbl_805613F0;
+            f28 = lbl_805613E4;
+            f25 = lbl_805613E0;
             for (n = lbl_8055E4D0 - 1; n >= 0; n--) {
                 cur = (char *)getRegisteredObject(n);
                 if (fn_801B8570(n) != 0) {
