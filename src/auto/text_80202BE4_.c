@@ -633,7 +633,7 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   *(dest++) = w9;
   *(dest++) = w10;
   *dest = w11;
-      ((void (*)(void *, float (*)(int, int, int, short, float, float, float)))queryMapMeshesNearby)((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
+      queryMapMeshesNearby((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
   fn_802C8D74();
 }
 #pragma scheduling invalid_target
