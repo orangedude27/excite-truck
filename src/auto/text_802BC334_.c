@@ -1415,12 +1415,12 @@ void fn_802BE07C(void *arg0, float (*arg1)(int, int, int, short, float, float, f
   float worldX;
   float scale;
   float weight;
-  int baseX;
-  int baseZ;
+  short baseX;
+  short baseZ;
   int zCell;
   int xCell;
-  int xOffset;
   int zOffset;
+  int xOffset;
   void *cell;
   void *node;
   void *obj;
@@ -1437,11 +1437,11 @@ void fn_802BE07C(void *arg0, float (*arg1)(int, int, int, short, float, float, f
   baseX = (short) (((((short) ((int) (worldX / scale))) / 0x80) * 0x80) + 0x40);
   weight = lbl_80564D2C;
   baseZ = (short) (((((short) ((int) (worldZ / scale))) / 0x80) * 0x80) + 0x40);
-  for (xCell = baseX - 0x80; xOffset <= 0x80; xOffset += 0x80, xCell += 0x80)
+  for (; xOffset <= 0x80; xOffset += 0x80)
   {
-    for (zOffset = -0x80, zCell = baseZ - 0x80; zOffset <= 0x80; zOffset += 0x80, zCell += 0x80)
+    for (zOffset = -0x80; zOffset <= 0x80; zOffset += 0x80)
     {
-      cell = fn_802BE844((short) xCell, (short) zCell, 0x40);
+      cell = fn_802BE844((short) (baseX + xOffset), (short) (baseZ + zOffset), 0x40);
       node = *((void **) (((char *) cell) + 4));
       while (node != 0)
       {
