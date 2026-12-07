@@ -91,12 +91,12 @@ extern int stampGetWidth(int);
 extern int gxGetImageWidth();
 extern unsigned long strlen(const char *);
 extern void stampGetOffsets(int, int *, int *);
-extern int fn_801E4AB0(int, char *, int);
+extern int fontStringWidthN(int, char *, int);
 extern char *strchr(const char *, int);
-__declspec(section ".sdata") extern char lbl_8055B8C0[];
-extern int fn_801E4B00(int *);
+__declspec(section ".sdata") extern char sSampleCharX[];
+extern int fontAscent(int *);
 extern int fn_801E4B48(int *);
-extern int fn_80232B78(int);
+extern int fontDescent(int);
 extern char lbl_8033FF98[];
 extern int stricmp(const char *, const char *);
 extern void initTextRecordFromDescriptor();
@@ -347,7 +347,7 @@ int fn_8022AB18(int styleIndex, int axis, int side) {
 #pragma push
 #pragma dont_inline on
 /* Counts occurrences of ch in the NUL-terminated str (callers pass '\n' to count lines). */
-int fn_8022AB94(const char *str, char ch) {
+int textCountChar(const char *str, char ch) {
     int count = 0;
     while (*str != 0) {
         if (*str == ch) count++;
@@ -358,7 +358,7 @@ int fn_8022AB94(const char *str, char ch) {
 #pragma pop
 
 #pragma scheduling invalid_target
-void fn_8022ABC8(void *font, const char *text, int length) {
+void measureTextWidthN(void *font, const char *text, int length) {
     /* Measure the width of the first `length` bytes of `text` with a UI
      * style's outline font (UIStyle.vectorFont, UIStyle+8).
      *
@@ -439,66 +439,66 @@ void UIStyle_getTextBounds(int styleIndex, char *text, float *outMinX, float *ou
      * text, plus the measured per-line text extents laid out by the style's
      * alignment and text-box padding. */
     int n;
-    float wid, hgt;
+    float textWidth, textHeight;
     struct UIStyle *style = UIStyle_get(styleIndex);
     float minX = x0, minY = y0, maxX = x0, maxY = y0;
-    int h = style->picture;
-    if (h) {
-        int offX, offY, picH;
-        float t;
-        stampGetOffsets(h, &offX, &offY);
+    int picId = style->picture;
+    if (picId) {
+        int offX, offY, picHeight;
+        float edge;
+        stampGetOffsets(picId, &offX, &offY);
         n = stampGetWidth(style->picture);
-        picH = stampGetHeight(style->picture);
+        picHeight = stampGetHeight(style->picture);
         minX = x0 - (float)offX;
         if (x0 < minX) minX = x0;
-        t = (float)n + (x0 - (float)offX);
-        maxX = (x0 > t) ? maxX : t;
-        t = y0 - (float)offY;
-        minY = (y0 < t) ? minY : t;
-        t = (float)picH + (y0 - (float)offY);
-        maxY = (y0 > t) ? maxY : t;
+        edge = (float)n + (x0 - (float)offX);
+        maxX = (x0 > edge) ? maxX : edge;
+        edge = y0 - (float)offY;
+        minY = (y0 < edge) ? minY : edge;
+        edge = (float)picHeight + (y0 - (float)offY);
+        maxY = (y0 > edge) ? maxY : edge;
     } else if (style->picture2 != 0) {
-        float t;
+        float edge;
         maxX = x0 + (float)gxGetImageWidth(style->picture2);
         if (x0 > maxX) maxX = x0;
-        t = y0 + (float)gxGetImageHeight(style->picture2);
-        maxY = (y0 > t) ? maxY : t;
+        edge = y0 + (float)gxGetImageHeight(style->picture2);
+        maxY = (y0 > edge) ? maxY : edge;
     }
     if (text != 0) {
         int lineCount;
-        float w = UI_ZERO, ax, ay, d;
+        float totalHeight = UI_ZERO, ax, ay, glyphHeight;
         int line;
-        lineCount = fn_8022AB94(text, 10) + 1;   /* number of lines in text */
+        lineCount = textCountChar(text, 10) + 1;   /* number of lines in text */
         if (style->bitmapFont != 0) {
-            w = (float)lineCount * (float)fn_801E4BA8(style->bitmapFont);
+            totalHeight = (float)lineCount * (float)fontLineHeight(style->bitmapFont);
         }
         n = style->vectorFont;
         if (n != 0) {
             if (style->fontSize < UI_FONT_SIZE_MIN) {
-                w = (float)lineCount * (float)fontGlyphHeight(n);
+                totalHeight = (float)lineCount * (float)fontGlyphHeight(n);
             } else {
-                d = (float)fontGlyphHeight(n);
-                w = (style->fontSize * (float)(lineCount * fontGlyphHeight(n))) / d;
+                glyphHeight = (float)fontGlyphHeight(n);
+                totalHeight = (style->fontSize * (float)(lineCount * fontGlyphHeight(n))) / glyphHeight;
             }
         }
-        hgt = w;
-        wid = UI_ZERO;
+        textHeight = totalHeight;
+        textWidth = UI_ZERO;
         for (line = 0; line < lineCount; line++) {
             char *nl = strchr(text, 10);
             int len;
-            float v;
+            float lineWidth;
             if (nl != 0) len = nl - text; else len = strlen(text);
             if (style->bitmapFont != 0) {
-                v = (float)fn_801E4AB0((int)style->bitmapFont, text, len);
-                wid = (wid > v) ? wid : v;
+                lineWidth = (float)fontStringWidthN((int)style->bitmapFont, text, len);
+                textWidth = (textWidth > lineWidth) ? textWidth : lineWidth;
             }
             if (style->vectorFont != 0) {
                 if (style->fontSize < 1.0f) {
-                    v = ((float (*)(void *, char *, int))fn_8022ABC8)((void *)style->vectorFont, text, len);
-                    wid = (wid > v) ? wid : v;
+                    lineWidth = ((float (*)(void *, char *, int))measureTextWidthN)((void *)style->vectorFont, text, len);
+                    textWidth = (textWidth > lineWidth) ? textWidth : lineWidth;
                 } else {
-                    v = (style->fontSize * ((float (*)(void *, char *, int))fn_8022ABC8)((void *)style->vectorFont, text, len)) / (float)fontGlyphHeight(style->vectorFont);
-                    wid = (wid > v) ? wid : v;
+                    lineWidth = (style->fontSize * ((float (*)(void *, char *, int))measureTextWidthN)((void *)style->vectorFont, text, len)) / (float)fontGlyphHeight(style->vectorFont);
+                    textWidth = (textWidth > lineWidth) ? textWidth : lineWidth;
                 }
             }
             text = strchr(text, 10);
@@ -508,36 +508,36 @@ void UIStyle_getTextBounds(int styleIndex, char *text, float *outMinX, float *ou
             int alignFlags = style->align;
             ax = UI_ZERO;
             ay = ax;
-            if (alignFlags & UI_HALIGN_RIGHT) ax = -wid;
-            else if (alignFlags & UI_HALIGN_CENTER) ax = -wid * UI_HALF;
-            if (alignFlags & UI_VALIGN_BOTTOM) ay = -hgt;
-            else if (alignFlags & UI_VALIGN_MIDDLE) ay = -hgt * UI_HALF;
+            if (alignFlags & UI_HALIGN_RIGHT) ax = -textWidth;
+            else if (alignFlags & UI_HALIGN_CENTER) ax = -textWidth * UI_HALF;
+            if (alignFlags & UI_VALIGN_BOTTOM) ay = -textHeight;
+            else if (alignFlags & UI_VALIGN_MIDDLE) ay = -textHeight * UI_HALF;
             else if (alignFlags & UI_VALIGN_BASELINE) {
                 ay = UI_ZERO;
-                if (style->bitmapFont != 0) ay = -(float)fn_801E4B00(style->bitmapFont);
-                if (style->vectorFont != 0) ay = -(float)fn_80232B78(style->vectorFont);
+                if (style->bitmapFont != 0) ay = -(float)fontAscent(style->bitmapFont);
+                if (style->vectorFont != 0) ay = -(float)fontDescent(style->vectorFont);
             }
         }
-        wid += UI_HALF * (float)(fn_801E4A6C(style->bitmapFont, lbl_8055B8C0) + 1);
+        textWidth += UI_HALF * (float)(fontStringWidth(style->bitmapFont, sSampleCharX) + 1);
         {
-            int hi, lo;
-            float t;
-            lo = style->padLeft;
-            hi = style->padRight;
-            t = x0 + ax + (float)(hi < lo ? hi : lo);
-            minX = (minX < t) ? minX : t;
-            t = wid + (x0 + ax) + (float)(hi > lo ? hi : lo);
-            maxX = (maxX > t) ? maxX : t;
+            int padRight, padLeft;
+            float edge;
+            padLeft = style->padLeft;
+            padRight = style->padRight;
+            edge = x0 + ax + (float)(padRight < padLeft ? padRight : padLeft);
+            minX = (minX < edge) ? minX : edge;
+            edge = textWidth + (x0 + ax) + (float)(padRight > padLeft ? padRight : padLeft);
+            maxX = (maxX > edge) ? maxX : edge;
         }
         {
-            int hi, lo;
-            float t;
-            lo = style->padTop;
-            hi = style->padBottom;
-            t = y0 + ay + (float)(hi < lo ? hi : lo);
-            minY = (minY < t) ? minY : t;
-            t = hgt + (y0 + ay) + (float)(hi > lo ? hi : lo);
-            maxY = (maxY > t) ? maxY : t;
+            int padBottom, padTop;
+            float edge;
+            padTop = style->padTop;
+            padBottom = style->padBottom;
+            edge = y0 + ay + (float)(padBottom < padTop ? padBottom : padTop);
+            minY = (minY < edge) ? minY : edge;
+            edge = textHeight + (y0 + ay) + (float)(padBottom > padTop ? padBottom : padTop);
+            maxY = (maxY > edge) ? maxY : edge;
         }
     }
     *outMinX = minX;
@@ -573,8 +573,8 @@ check:
     if ((signed char)text[charIndex - 1] != 0) goto body;
     return bestIndex;
 }
-extern int fn_801E4A6C(int *, const char *);
-extern int fn_801E4BA8(int *);
+extern int fontStringWidth(int *, const char *);
+extern int fontLineHeight(int *);
 /* Advances a cursor position over up to maxChars of text in the current UI font context, measuring glyph advance/newline height via the vector or bitmap font. */
 void fn_8022B390(const char *unusedLabel, const char *text, int maxChars, int *outX, int *outY) {
     union LocalChar {
@@ -596,13 +596,13 @@ void fn_8022B390(const char *unusedLabel, const char *text, int maxChars, int *o
             if (*(int *)((char *)ctx + 8) != 0) {
                 x += (int)((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)ctx + 8), &sp8.byte, lbl_80563588);
             } else if (*(int *)((char *)ctx + 4) != 0) {
-                x += fn_801E4A6C(*(int **)((char *)ctx + 4), &sp8.byte);
+                x += fontStringWidth(*(int **)((char *)ctx + 4), &sp8.byte);
             }
         } else {
             if (*(int *)((char *)ctx + 8) != 0) {
                 y += fontGlyphHeight(*(int *)((char *)ctx + 8));
             } else if (*(int *)((char *)ctx + 4) != 0) {
-                y += fn_801E4BA8(*(int **)((char *)ctx + 4));
+                y += fontLineHeight(*(int **)((char *)ctx + 4));
             }
             x = *(int *)((char *)ctx + 0x44);
         }
@@ -643,7 +643,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
         void *font = *(void **)((char *)style + 4);
 
         if (font != 0) {
-            textWidth = fn_801E4A6C(font, text);
+            textWidth = fontStringWidth(font, text);
         }
         if (*(void **)((char *)style + 8) != 0) {
             float scale;
@@ -723,9 +723,9 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
         if (style->bitmapFont != 0) {
             align = style->align;
             if (align & UI_VALIGN_TOP) {
-                above = fn_801E4BA8(style->bitmapFont);
+                above = fontLineHeight(style->bitmapFont);
             } else if (align & UI_VALIGN_MIDDLE) {
-                int t = fn_801E4BA8(style->bitmapFont);
+                int t = fontLineHeight(style->bitmapFont);
                 above = ((int)((unsigned int)t >> 31) + t) >> 1;
             } else {
                 int t;
@@ -762,14 +762,14 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
         if (style->bitmapFont != 0) {
             align = style->align;
             if (align & UI_VALIGN_MIDDLE) {
-                int t = fn_801E4BA8(style->bitmapFont);
+                int t = fontLineHeight(style->bitmapFont);
                 below = ((int)((unsigned int)t >> 31) + t) >> 1;
             } else if (align & UI_VALIGN_BASELINE) {
-                below = fn_801E4B00(style->bitmapFont);
+                below = fontAscent(style->bitmapFont);
             } else {
                 int t;
                 if (align & UI_VALIGN_BOTTOM) {
-                    t = fn_801E4BA8(style->bitmapFont);
+                    t = fontLineHeight(style->bitmapFont);
                 } else {
                     t = 0;
                 }
@@ -790,7 +790,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
                 prod = scale * (float)fontGlyphHeight(style->vectorFont);
                 below = (int)(prod * UI_HALF);
             } else if (align & UI_VALIGN_BASELINE) {
-                below = (int)(scale * (float)fn_80232B78(style->vectorFont));
+                below = (int)(scale * (float)fontDescent(style->vectorFont));
             } else if (align & UI_VALIGN_BOTTOM) {
                 below = (int)(scale * (float)fontGlyphHeight(style->vectorFont));
             } else {
@@ -833,8 +833,8 @@ void UIStyle_drawText(void *styleIndex, int x, int y, char *text, unsigned int f
     if (text == 0) return;
     if (*(int *)((char *)style + 8) != 0) return;
     Abend_Panic(lbl_8033FC08);
-    lineHeight = fn_801E4BA8(*(int **)((char *)style + 4));
-    lineCount = fn_8022AB94(text, 10) + 1;
+    lineHeight = fontLineHeight(*(int **)((char *)style + 4));
+    lineCount = textCountChar(text, 10) + 1;
     if (*(int *)((char *)style + 0x38) & 0x10) {
         y -= (int)((((unsigned int)(((int)lineCount - 1) * lineHeight) >> 31) +
                     ((lineCount - 1) * lineHeight))) >> 1;
@@ -1093,7 +1093,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     }
     if (i19 != 0 && base->font != 0) {
         i30 = fontGlyphHeight(base->font);
-        i24 = fn_8022AB94(i19, 0xA) + 1;
+        i24 = textCountChar(i19, 0xA) + 1;
         fl = base->flags;
         if (fl & 0x10) {
             f28v -= (float)(((i24 - 1) * i30) / 2);
