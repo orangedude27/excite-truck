@@ -422,7 +422,7 @@ void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, 
     float left, top, right, bottom;
     float fx = (float)screenX;
     float fy = (float)screenY;
-    UIStyle_textBounds(unused0, unused1, &left, &top, &right, &bottom, fx, fy);
+    fn_8022ACFC(unused0, unused1, &left, &top, &right, &bottom, fx, fy);
     *outLeft = (int)left;
     *outTop = (int)top;
     *outRight = (int)right;
