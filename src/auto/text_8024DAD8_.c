@@ -219,8 +219,8 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                 label = &lbl_80344170[0x120];
             }
             m.dlg1 = lbl_802FA56C;
-            m.dlg1.label = label;
             m.dlg1.items = m.items1;
+            m.dlg1.label = label;
             m.info1[0] = (s32)&lbl_80344170[0x148];
             m.info1[1] = fn_80128314(0);
             m.info1[2] = fn_80128314(1);
@@ -503,14 +503,14 @@ s32 fn_8024EB94(void *object) { return *(s32 *)((char *)object + 0x1C); }
    pointer is stored at `obj` + 0xCC. */
 s32 fn_8024EB9C(void *obj, s32 index) { return *(s32 *)((char *)obj + 0xCC) + index * 0x14; }
 
+#pragma push
+#pragma scheduling 603
 void fn_8024EBAC(void *arg0, s32 arg1, s32 arg2) {
     *(s32 *)((char *)arg0 + 0x2C) = arg1;
     if (arg2 != 0) {
         *(f32 *)((char *)arg0 + 0x28) = (f32)arg1;
     }
 }
-
-#pragma scheduling invalid_target
 s32 fn_8024EBE4(s32 self) {
     /* Look up a paired entry for this object and return one of its two values based on a global mode flag. */
     s32 value = findRecordByName(self + 0x60, 0);
