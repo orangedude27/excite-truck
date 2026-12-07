@@ -63,7 +63,7 @@ extern u8 lbl_80311B50[];
 BOOL lbl_8055DB38;
 u32 lbl_8055DB3C;
 u32 lbl_8055DB40;
-u32 lbl_8055DB44;
+volatile u32 lbl_8055DB44;
 u32 lbl_8055DB48;
 u32 lbl_8055DB4C;
 volatile u32 lbl_8055DB50;
@@ -843,19 +843,15 @@ void fn_8005954C(void)
   extern u16 lbl_803118DC[];
   extern SomeVIStruct lbl_8038F398;
   extern u16 lbl_8038F418[];
-  register u32 bootTv;
-  register s32 tv;
-  register VITiming *tm;
-  register u32 value;
+  u32 bootTv;
+  s32 tv;
+  VITiming *tm;
+  u32 value;
   u16 dspCfg;
   s32 prog;
   BOOL enabled;
-  s32 pad;
-  s32 coeff;
-  s32 frac;
   BOOL screenSaver;
   u16 scanBit;
-  u16 acv;
   if (lbl_8055DB38 != 0)
   {
     return;
@@ -895,10 +891,7 @@ void fn_8005954C(void)
   enabled = OSDisableInterrupts();
   if ((((u32) __VIRegs[54]) & 1) == 1)
   {
-    if (1)
-    {
-      value = 2;
-    }
+    value = 2;
   }
   else
   {
@@ -922,14 +915,7 @@ void fn_8005954C(void)
   lbl_8038F398.DispSizeY = tm->acv * 2;
   lbl_8038F398.DispPosX = (720 - lbl_8038F398.DispSizeX) / 2;
   lbl_8038F398.DispPosY = 0;
-  acv = tm->acv;
-  lbl_8038F398.AdjustedDispPosX = ((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) > (720 - lbl_8038F398.DispSizeX)) ? (720 - lbl_8038F398.DispSizeX) : (pad = (((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) < 0) ? (0) : (((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C)));
-  coeff = (lbl_8038F398.FBMode == VI_XFBMODE_SF) ? (2) : (1);
-  frac = lbl_8038F398.DispPosY & 1;
-  lbl_8038F398.AdjustedDispPosY = MAX(((s16) lbl_8038F398.DispPosY) + lbl_8055DB5E, lbl_8038F398.DispPosY & 1);
-  lbl_8038F398.AdjustedDispSizeY = (lbl_8038F398.DispSizeY + MIN((((s16) lbl_8038F398.DispPosY) + lbl_8055DB5E) - frac, 0)) - MAX(((((s16) lbl_8038F398.DispPosY) + ((s16) lbl_8038F398.DispSizeY)) + lbl_8055DB5E) - ((((s16) acv) * 2) - frac), 0);
-  lbl_8038F398.AdjustedPanPosY = lbl_8038F398.PanPosY - (MIN((lbl_8055DB5E + ((s16) lbl_8038F398.DispPosY)) - frac, 0) / coeff);
-  lbl_8038F398.AdjustedPanSizeY = (lbl_8038F398.PanSizeY + (MIN((((s16) lbl_8038F398.DispPosY) + lbl_8055DB5E) - frac, 0) / coeff)) - (MAX(((((s16) lbl_8038F398.DispPosY) + ((s16) lbl_8038F398.DispSizeY)) + lbl_8055DB5E) - ((((s16) acv) * 2) - frac), 0) / coeff);
+  AdjustPosition(tm->acv);
   lbl_8038F398.FBSizeX = 640;
   lbl_8038F398.FBSizeY = tm->acv * 2;
   lbl_8038F398.PanPosX = 0;
@@ -999,13 +985,13 @@ void fn_8005954C(void)
   lbl_8055DB50 = 0;
   lbl_8055DB54 = 0;
   lbl_8055DB44 = 1;
-  screenSaver = TRUE;
+  value = TRUE;
   (void) lbl_8055DBC4;
   if (SCGetScreenSaverMode() == 0)
   {
-    screenSaver = FALSE;
+    value = FALSE;
   }
-  lbl_8055DBC4 = screenSaver;
+  lbl_8055DBC4 = value;
   (void) lbl_8055DBC0;
   lbl_8055DBC0 = 0;
   __VISetRevolutionModeSimple();
