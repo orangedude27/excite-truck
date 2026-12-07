@@ -8,8 +8,8 @@ extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void *fn_8013184C(void);
 extern void Abend_Log(const char *, ...);
-extern const char lbl_8032C42C[];
-extern const char lbl_8032C43C[];
+extern const char sLineInfoValFile[];
+extern const char sLineInfoUsingTableMsg[];
 #pragma cplusplus on
 class CacheSrc {
 public:
@@ -21,7 +21,7 @@ public:
 struct CacheVt;
 typedef struct CacheObj { struct CacheVt *vt; } CacheObj;
 struct CacheVt { void *pad[2]; void *(*m2)(CacheObj *, char *); void *pad3; int (*m4)(CacheObj *, char *); };
-extern unsigned char lbl_8042F8C8[];
+extern unsigned char lineInfoCache[];
 extern char *strchr(const char *, int);
 extern char *gameStrrchr(char *, int);
 extern void *operatorNew(int, const char *);
@@ -32,9 +32,9 @@ extern const char lbl_8032C414[];
 /* The heap tag every LineInfo is allocated under. */
 #define LINE_INFO_TAG lbl_8032C414 /* "LineInfo" */
 
-// A LineInfo: the record the resource cache (lbl_8042F8C8) holds a resource
-// under its name, as fn_8013BE64 builds it around a loaded resource and
-// fn_8013BF40 builds the default one used when it cannot be opened.
+// A LineInfo: the record the resource cache (lineInfoCache) holds a resource
+// under its name, as buildLineInfo builds it around a loaded resource and
+// buildDefaultLineInfo builds the default one used when it cannot be opened.
 typedef struct CacheResource {
     unsigned char name[0x40];   // at 0x00: the name the entry is filed under
     unsigned char blocks[0x20]; // at 0x40: block list head and line parameters;
@@ -47,7 +47,7 @@ typedef struct CacheResource {
     int buffer;                 // at 0x74: buffer released with the resource
 } CacheResource;
 /* Copy up to arg1 chars from arg2 into arg0 (NUL-terminating on truncation), then return basename without path prefix and with extension stripped. */
-char *fn_8013BC90(char *arg0, int arg1, const char *arg2) {
+char *copyBasename(char *arg0, int arg1, const char *arg2) {
     char *base = arg0;
     char *dst = base;
     const unsigned char *src = (const unsigned char *)arg2;
@@ -136,7 +136,7 @@ extern "C" void fn_8013BD5C(void *arg0, void *arg1) {
         virtual void v18();
         virtual void v19();
         virtual void v20();
-        virtual void *select(const char *);
+        virtual void *select(char *);
     };
     class Getter {
     public:
@@ -150,12 +150,12 @@ extern "C" void fn_8013BD5C(void *arg0, void *arg1) {
         virtual void v7();
         virtual float get(const char *, float);
     };
-    const char *names = lbl_8032C3D8;
     float *v = (float *)arg0;
+    char *names = lbl_8032C3D8;
     void *p;
 
     fn_8013BD30(arg0);
-    p = ((Selector *)arg1)->select(lbl_8032C3D8);
+    p = ((Selector *)arg1)->select(names + 0 * 0xC);
     if (p != 0) {
         v[0] = ((Getter *)p)->get(lbl_80559CE0, v[0]);
         v[1] = ((Getter *)p)->get(lbl_80559CE8, v[1]);
@@ -174,7 +174,7 @@ extern const char lbl_8032C420[];
    under the given name: initializes default line parameters at +0x40, copies the
    name, loads the "exceptions" section into +0x40 and the "lineinfo" curve
    parameters into +0x60, and clears the buffer pointer at +0x74. */
-extern "C" void *fn_8013BE64(void *reader, const char *name) {
+extern "C" void *buildLineInfo(void *reader, const char *name) {
     class ResourceReader {
       public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -222,7 +222,7 @@ void fn_8013BF3C(void) {
    resource cannot be opened: a fresh record carrying that name, the default
    line parameters at +0x40 and the default curve parameters at +0x60, and no
    buffer yet.  Returns NULL when the record cannot be allocated. */
-void *fn_8013BF40(char *name) {
+void *buildDefaultLineInfo(char *name) {
     CacheResource *line = (CacheResource *)operatorNew(sizeof(CacheResource), LINE_INFO_TAG);
     int count;
     char *dst;
@@ -248,16 +248,16 @@ copied:
     return line;
 }
 #pragma scheduling on
-/* First of the two hooks the cache lookup fn_8013BFE8 runs on a freshly built
- * CacheResource before filing it in the cache table (lbl_8042F8C8); the shipped
+/* First of the two hooks the cache lookup lookupLineInfo runs on a freshly built
+ * CacheResource before filing it in the cache table (lineInfoCache); the shipped
  * game leaves it empty, as it does fn_8013BFE4. */
 void fn_8013BFE0(CacheResource *resource) {
 
 }
 
-/* Hook run on a freshly built CacheResource by the cache lookup fn_8013BFE8, just
+/* Hook run on a freshly built CacheResource by the cache lookup lookupLineInfo, just
  * after fn_8013BFE0 and before the resource is filed in the cache table
- * (lbl_8042F8C8); the shipped game leaves it empty. */
+ * (lineInfoCache); the shipped game leaves it empty. */
 void fn_8013BFE4(CacheResource *resource) {
 
 }
@@ -267,129 +267,134 @@ extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void *fn_8013184C(void);
 extern void Abend_Log(const char *, ...);
-extern const char lbl_8032C42C[];
-extern const char lbl_8032C43C[];
+extern const char sLineInfoValFile[];
+extern const char sLineInfoUsingTableMsg[];
 typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
 #pragma cplusplus on
 #pragma scheduling on
 #pragma opt_common_subs off
-extern "C" void *fn_8013BFE8(char *arg0)
+/* Look up the LineInfo cache entry filed under `arg0` and bump its reference
+ * count: return the cached CacheResource when the name is already there,
+ * otherwise build it (from the "lineinfo" value file when it can be opened,
+ * else the default one), run the two hooks on it and file it under its name.
+ * Returns NULL when nothing could be opened or built. */
+extern "C" void *lookupLineInfo(char *arg0)
 {
-  Key64 key;
-  char buf[0x80];
-  unsigned char *e;
+  Key64 keyName;
+  char baseNameBuf[0x80];
+  unsigned char *entry;
   int i;
   int count;
-  unsigned char *p;
-  CacheSrc *obj;
-  char *name;
-  void *res;
-  void *h;
-  int n;
-  char *dst;
-  unsigned char c;
-  dst = (char *) (&key);
-  n = 0x40;
+  unsigned char *cursor;
+  CacheSrc *valueFile;
+  char *baseName;
+  void *resource;
+  void *handle;
+  int left;
+  char *dest;
+  unsigned char ch;
+  dest = (char *) (&keyName);
+  left = 0x40;
   goto copy;
   count_check:
-  if ((--n) > 0)
+  if ((--left) > 0)
   {
     goto copy;
   }
 
-  dst[-1] = 0;
+  dest[-1] = 0;
   goto copied;
   copy:
-  c = (unsigned char) (*(arg0++));
+  ch = (unsigned char) (*(arg0++));
 
-  *(dst++) = c;
-  if (((signed char) c) != 0)
+  *(dest++) = ch;
+  if (((signed char) ch) != 0)
   {
     goto count_check;
   }
   copied:
-  e = 0;
+  entry = 0;
 
-  p = lbl_8042F8C8;
-  count = *((int *) (lbl_8042F8C8 + 0x240));
+  cursor = lineInfoCache;
+  count = *((int *) (lineInfoCache + 0x240));
   i = 0;
   for (; i < count; i++)
   {
-    int eq = strcmp((char *) (&key), ((char *) p) + 4) == 0;
+    int eq = strcmp((char *) (&keyName), ((char *) cursor) + 4) == 0;
     if (eq)
     {
-      e = lbl_8042F8C8 + (i * 0x48);
+      entry = lineInfoCache + (i * 0x48);
       break;
     }
-    p += 0x48;
+    cursor += 0x48;
   }
 
-  if (e == 0)
+  if (entry == 0)
   {
-    res = 0;
-    obj = (CacheSrc *) getQuietValueFile(lbl_8032C42C);
-    if (obj != 0)
+    resource = 0;
+    valueFile = (CacheSrc *) getQuietValueFile(sLineInfoValFile);
+    if (valueFile != 0)
     {
-      name = fn_8013BC90(buf, 0x80, (char *) (&key));
-      if (obj->has(name))
+      baseName = copyBasename(baseNameBuf, 0x80, (char *) (&keyName));
+      if (valueFile->has(baseName))
       {
-        h = obj->open(name);
+        handle = valueFile->open(baseName);
       }
       else
       {
-        h = 0;
+        handle = 0;
       }
-      if (h != 0)
+      if (handle != 0)
       {
-        Abend_Log(lbl_8032C43C, name);
+        Abend_Log(sLineInfoUsingTableMsg, baseName);
       }
       else
       {
-        h = fn_8013184C();
+        handle = fn_8013184C();
       }
-      res = fn_8013BE64(h, (char *) (&key));
-      releaseValueFile(obj);
+      resource = buildLineInfo(handle, (char *) (&keyName));
+      releaseValueFile(valueFile);
     }
-    if (res == 0)
+    if (resource == 0)
     {
-      res = fn_8013BF40((char *) (&key));
+      resource = buildDefaultLineInfo((char *) (&keyName));
     }
-    if (res != 0)
+    if (resource != 0)
     {
-      ((void (*)(void *)) fn_8013BFE0)(res);
-      ((void (*)(void *)) fn_8013BFE4)(res);
+      ((void (*)(void *)) fn_8013BFE0)(resource);
+      ((void (*)(void *)) fn_8013BFE4)(resource);
     }
-    if (res != 0)
+    if (resource != 0)
     {
       Key64 tmp;
       unsigned char *s = (unsigned char *) (&tmp);
-      unsigned char *t = lbl_8042F8C8;
+      unsigned char *t = lineInfoCache;
       int idx;
-      tmp.a = key.a;
-      tmp.b = key.b;
-      tmp.c = key.c;
-      tmp.d = key.d;
-      tmp.e = key.e;
-      tmp.f = key.f;
-      tmp.g = key.g;
-      tmp.h = key.h;
+      tmp.a = keyName.a;
+      tmp.b = keyName.b;
+      tmp.c = keyName.c;
+      tmp.d = keyName.d;
+      tmp.e = keyName.e;
+      tmp.f = keyName.f;
+      tmp.g = keyName.g;
+      tmp.h = keyName.h;
       idx = *((int *) (t + 0x240));
       {
         *((int *) (t + 0x240)) = idx + 1;
-        e = t + idx * 0x48;
-        *((void **) e) = res;
+        entry = t + idx * 0x48;
+        *((void **) entry) = resource;
       }
       {
         struct Str64 { char c[64]; };
-        *(struct Str64 *)(e + 4) = *(struct Str64 *)s;
+        *(struct Str64 *)(entry + 4) = *(struct Str64 *)s;
       }
-      *((int *) (e + 0x44)) = 0;
+      *((int *) (entry + 0x44)) = 0;
     }
   }
-  if (e != 0)
+  if (entry != 0)
   {
-    *((int *) (e + 0x44)) = (*((int *) (e + 0x44))) + 1;
-    return *((void **) e);
+    *((int *) (entry + 0x44)) = (*((int *) (entry + 0x44))) + 1;
+    return *((void **) entry);
   }
   return 0;
 }
@@ -398,10 +403,10 @@ extern "C" void *fn_8013BFE8(char *arg0)
 extern void fn_80128658(int);
 extern void fn_80128668(void *);
 extern void fn_8013A598(void *, int);
-extern unsigned char lbl_8042F8C8[];
+extern unsigned char lineInfoCache[];
 
 // The resource cache: CACHE_ENTRY_MAX entries with the number in use right
-// behind them. fn_8013BFE8 files a resource under its name here and CacheTable_releaseResource
+// behind them. lookupLineInfo files a resource under its name here and CacheTable_releaseResource
 // takes it back out; an entry lives until its reference count reaches zero.
 #define CACHE_ENTRY_MAX 8
 typedef struct CacheTable {
@@ -409,7 +414,7 @@ typedef struct CacheTable {
     int count; // at 0x240
 } CacheTable;
 #define CACHE_ENTRY_SIZE sizeof(CacheEntry)
-#define CACHE_COUNT (*(int *)(lbl_8042F8C8 + 0x240))
+#define CACHE_COUNT (*(int *)(lineInfoCache + 0x240))
 
 // The game's compiler copies an entry's 64-byte name (bytes 4..0x43 of the
 // entry) two bytes at a time, one register per byte and both loads before
@@ -445,13 +450,13 @@ typedef struct CacheTable {
     // entry left in the table with the table's last entry.
     int i;
     int count;
-    unsigned char *scan = lbl_8042F8C8;
+    unsigned char *scan = lineInfoCache;
     i = 0;
     count = CACHE_COUNT;
     for (; count > 0; --count) {
             if (*(void **)scan == obj) {
                 int offset = i * CACHE_ENTRY_SIZE;
-                unsigned char *entry = lbl_8042F8C8 + offset;
+                unsigned char *entry = lineInfoCache + offset;
                 int ref = *(int *)(entry + 0x44) - 1;
                 *(int *)(entry + 0x44) = ref;
                 if (ref == 0) {
@@ -467,8 +472,8 @@ typedef struct CacheTable {
                     n = CACHE_COUNT - 1;
                     CACHE_COUNT = n;
                     tail = n * CACHE_ENTRY_SIZE;
-                    dst = lbl_8042F8C8 + (unsigned int)offset;
-                    src = lbl_8042F8C8 + tail;
+                    dst = lineInfoCache + (unsigned int)offset;
+                    src = lineInfoCache + tail;
                     *(int *)dst = *(int *)(void *)src;      // the last entry moves up
                     CACHE_COPY_NAME(dst, src);
                     *(int *)(entry + 0x44) = *(int *)(void *)(src + 0x44); // with its reference count
