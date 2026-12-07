@@ -563,80 +563,83 @@ namespace homebutton {
         }
     }
 
-    void HomeButton::init() {
-        int i;
+void HomeButton::init() {
+    // Initialize the HomeButton system: reset flags/state and pane counters, init all
+    // controllers, hide unused layout panes, set the view rect, start the remote speaker,
+    // reset sound archive volumes, run the first calc pass and start the fader.
+    int i;
 
-        if (mInitFlag) {
-            return;
-        }
-
-        mInitFlag = true;
-
-        mForceSttInitProcFlag = false;
-        mForceSttFadeInProcFlag = false;
-        mForceStopSyncFlag = false;
-
-        if (mSelectBtnNum != HBM_SELECT_BTN3) {
-            mEndInitSoundFlag = false;
-        }
-
-        GXSetCullMode(GX_CULL_NONE);
-
-        for (i = 0; i < res::eBtn_Max + res::eFuncTouchPane_Max; i++) {
-            mPaneCounter[i] = 0;
-        }
-
-        mState = 0;
-        mSequence = SEQ_NORMAL;
-        mReassignedFlag = false;
-
-        updateTrigPane();
-
-        mpPaneManager->init();
-
-        reset_guiManager(-1);
-
-        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++) {
-            if (i < WPAD_MAX_CONTROLLERS) {
-                mPadDrawTime[i] = 0;
-
-                mpController[i]->setInValidPos();
-                mpController[i]->clrKpadButton();
-                mpController[i]->disconnect();
-                mpController[i]->clrBatteryFlag();
-                mpController[i]->initCallback();
-                mpController[i]->initSound();
-
-                mOnPaneVibFrame[i] = 0.0f;
-                mOnPaneVibWaitFrame[i] = 0.0f;
-            }
-        }
-
-        nw4r::ut::Rect layoutRect = mpLayout->GetLayoutRect();
-        mDrawInfo.SetViewRect(layoutRect);
-
-        mpLayout->GetRootPane()->FindPaneByName(scFuncPaneName[res::eFuncPane_let_icn_00], true)->SetVisible(false);
-
-        for (i = res::eFuncTouchPane_B_optnBtn_00; i < res::eFuncTouchPane_B_optnBtn_20 + 1; i++) {
-            mpLayout->GetRootPane()->FindPaneByName(scFuncTouchPaneName[i], true)->SetVisible(false);
-        }
-
-        for (i = 0; i < res::eFuncTextPane_Max; i++) {
-            mpLayout->GetRootPane()->FindPaneByName(scFuncTextPaneName[i], true)->SetVisible(false);
-        }
-
-        mpRemoteSpk->Start();
-
-        if (mpSoundArchivePlayer != NULL) {
-            for (i = 0; i < mpSoundArchivePlayer->GetSoundPlayerCount(); i++) {
-                mpSoundArchivePlayer->GetSoundPlayer(i).SetVolume(1.0f);
-            }
-        }
-
-        calc(NULL);
-
-        mFader.init(30.0f);
+    if (mInitFlag) {
+        return;
     }
+
+    mInitFlag = true;
+
+    mForceSttInitProcFlag = false;
+    mForceSttFadeInProcFlag = false;
+    mForceStopSyncFlag = false;
+
+    if (mSelectBtnNum != HBM_SELECT_BTN3) {
+        mEndInitSoundFlag = false;
+    }
+
+    GXSetCullMode(GX_CULL_NONE);
+
+    for (i = 0; i < res::eBtn_Max + res::eFuncTouchPane_Max; i++) {
+        mPaneCounter[i] = 0;
+    }
+
+    mState = 0;
+    mSequence = SEQ_NORMAL;
+    mReassignedFlag = false;
+
+    updateTrigPane();
+
+    mpPaneManager->init();
+
+    reset_guiManager(-1);
+
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++) {
+        if (i < WPAD_MAX_CONTROLLERS) {
+            mPadDrawTime[i] = 0;
+
+            mpController[i]->setInValidPos();
+            mpController[i]->clrKpadButton();
+            mpController[i]->disconnect();
+            mpController[i]->clrBatteryFlag();
+            mpController[i]->initCallback();
+            mpController[i]->initSound();
+
+            mOnPaneVibFrame[i] = 0.0f;
+            mOnPaneVibWaitFrame[i] = 0.0f;
+        }
+    }
+
+    nw4r::ut::Rect layoutRect = mpLayout->GetLayoutRect();
+    mDrawInfo.SetViewRect(layoutRect);
+
+    mpLayout->GetRootPane()->FindPaneByName(scFuncPaneName[res::eFuncPane_let_icn_00], true)->SetVisible(false);
+
+    for (i = res::eFuncTouchPane_B_optnBtn_00; i < res::eFuncTouchPane_B_optnBtn_20 + 1; i++) {
+        mpLayout->GetRootPane()->FindPaneByName(scFuncTouchPaneName[i], true)->SetVisible(false);
+    }
+
+    for (i = 0; i < res::eFuncTextPane_Max; i++) {
+        mpLayout->GetRootPane()->FindPaneByName(scFuncTextPaneName[i], true)->SetVisible(false);
+    }
+
+    mpRemoteSpk->Start();
+
+    if (mpSoundArchivePlayer != NULL) {
+        for (i = 0; i < mpSoundArchivePlayer->GetSoundPlayerCount(); i++) {
+            mpSoundArchivePlayer->GetSoundPlayer(i).SetVolume(1.0f);
+        }
+    }
+
+    calc(NULL);
+
+    mFader.init(30.0f);
+}
 
     void HomeButton::init_msg() {
         int i;
