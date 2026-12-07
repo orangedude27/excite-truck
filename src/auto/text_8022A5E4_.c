@@ -921,6 +921,8 @@ extern float lbl_805635BC;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma opt_propagation on
+#pragma opt_dead_assignments on
 void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg0, float farg1, float farg2, float farg3, float farg4, float farg5) {
     struct Style {
         int unk0;
