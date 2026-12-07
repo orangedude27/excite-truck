@@ -28,6 +28,20 @@
 #define DPD_CONFIG2_SIZE 2
 #define SPK_CONFIG_SIZE 7
 
+typedef struct WPADCB_8011_View {
+    u8 _unk0[0x7F8];
+    u32 dataFormat;
+    u8 _unk7FC[6];
+    u8 devMode;
+    u8 _unk803[0x35];
+    u16 filterDiffDpd;
+    u16 filterSameDpd;
+    u16 filterDiffAcc;
+    u16 filterSameAcc;
+    u16 filterDiffExt;
+    u16 filterSameExt;
+} WPADCB_8011_View;
+
 SDKDefineVersion(WPAD, "Apr 20 2010", "11:20:55");
 
 WPADCB _wpd[WPAD_MAX_CONTROLLERS];
