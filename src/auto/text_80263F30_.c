@@ -1047,7 +1047,7 @@ typedef struct FireText {
     cut = (char *)item + index; /* text[index]: the character the typing has reached */
     saved = cut[0x1C];          /* the line starts 0x1C bytes into the item */
     cut[0x1C] = 0;              /* end the string here, so only the shown part is measured */
-    UIStyle_textBounds(item->fontId, item->text, &box[0], &box[1], &box[2], &box[3], (float)item->x, (float)item->y);
+    fn_8022ACFC(item->fontId, item->text, &box[0], &box[1], &box[2], &box[3], (float)item->x, (float)item->y);
     hidden = (box[6] - box[4]) - (box[2] - box[0]); /* the width of the characters still hidden */
     x = (float)item->x;
     {
