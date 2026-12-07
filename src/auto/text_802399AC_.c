@@ -366,8 +366,8 @@ void fn_80239F74(void) {
     extern s32 fn_8023A8B0(void);
     extern void LoadFloatOption(s32, void *, void *);
     extern void LoadIntOptionValue(s32, void *, void *);
-    extern void fn_8013323C(s32, void *, f32);
-    extern void fn_80133348(s32, void *, s32);
+    extern void setFloatOption(s32, void *, f32);
+    extern void setIntOption(s32, void *, s32);
     extern s32 fn_8027B8C0(s32), hasTrackMusicSongs(void), trackMusicSetSlotStates(s32);
     extern s32 fn_802E8D84(void), writeMemCardSaveImage(void);
     extern s32 fn_8027B77C(void), fn_8000DA80(void), fn_8027B690(void);
@@ -545,10 +545,10 @@ void fn_80239F74(void) {
         switch (r + 2) {
         case 0:
         case 1:
-            fn_8013323C(4, base + 0x1C8, *(f32 *)(p + 4));
-            fn_8013323C(4, base + 0x1D8, *(f32 *)(p + 5));
+            setFloatOption(4, base + 0x1C8, *(f32 *)(p + 4));
+            setFloatOption(4, base + 0x1D8, *(f32 *)(p + 5));
             t = fn_8000DA10();
-            fn_80133348(t + 0xc, base + 0x1E8, p[8]);
+            setIntOption(t + 0xc, base + 0x1E8, p[8]);
             if (hasTrackMusicSongs() != 0) {
                 trackMusicSetSlotStates(p[6]);
                 if (fn_802E8D84() != 0) writeMemCardSaveImage();
@@ -606,7 +606,6 @@ extern s32 NullMixerSetSoundMode(s32);
 extern s32 fn_8020A5F8(float);
 extern s32 fn_802C82C4(s32);
 extern s32 lbl_8055BB00;
-extern s32 fn_80239E5C(void *, s32);
 extern void *lbl_8055F10C;
 extern s32 fn_80128668();
 extern s32 lbl_8055F110;
@@ -1357,9 +1356,9 @@ void fn_8023B574(void *option) {
 /* Menu action 0x1e/0x1d: when either list is active, mute it, then put up the
  * confirm message box for the secondary list and restore the list states. */
 s32 fn_802399DC(s32 arg0) {
+    s32 flag1D;
     s32 flag1E;
     s32 result;
-    s32 flag1D;
     s32 bodyMsg;
 
     flag1E = fn_80214A38(0x1e);
