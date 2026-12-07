@@ -1,6 +1,7 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 #include "revolution/BTE/gki/common/gki.h"
+extern "C" void fn_8028E584(void*, void*);
 extern "C" void PSVECCrossProduct(const f32 *, const f32 *, f32 *);
 extern "C" double cos(double);
 extern "C" double sin(double);
