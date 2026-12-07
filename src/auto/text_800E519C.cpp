@@ -77,6 +77,8 @@ extern "C" void AXGetAuxBCallback(void *, void *);
 extern "C" void AXGetAuxCCallback(void *, void *);
 extern "C" void DCFlushRange(void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" void fn_80033918(void *, void *);
 extern "C" void fn_800E41EC(void);
 extern const char lbl_80321F94[];
 extern const char lbl_80322130[], lbl_80322154[];
@@ -3264,6 +3266,32 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
     v.i++;
   }
 
+}
+
+extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
+    AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
+    const char *file = lbl_803221A8;
+    if (channelIndex >= 2) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x458, file + 0x258);
+    }
+
+    unsigned short loop[3];
+    if (format == 0) {
+        if (param == 0) {
+            Panic__Q26nw4hbm2dbFPCciPCce(file, 0x45C, file + 0x2A0);
+        }
+        loop[0] = param[0];
+        loop[1] = param[1];
+        loop[2] = param[2];
+    } else {
+        loop[0] = 0;
+        loop[1] = 0;
+        loop[2] = 0;
+    }
+
+    for (int i = 0; i < voice->voiceOutCount; i++) {
+        fn_80033AAC(voice->axVoice[channelIndex][i], loop);
+    }
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
