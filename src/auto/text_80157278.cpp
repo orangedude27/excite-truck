@@ -3386,18 +3386,18 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
     }
 
     if ((*(s32*)((char*)arg0 + 0x274) > 0) || ((vehicleState = *(s32*)((char*)arg1 + 0x2620), vehicleState > 0) != 0)) {
-        f32 lingerTime = *(f32*)((char*)arg0 + 0x27C) + fn_801E7E24();   // linger while events or the car keep it alive
-        *(f32*)((char*)arg0 + 0x27C) = lingerTime;
+        f32 lingerTime = arg0->m27c + fn_801E7E24();   // linger while events or the car keep it alive
+        arg0->m27c = lingerTime;
         if ((*(s32*)((char*)arg0 + 0x274) > 0) || (lingerTime > lbl_805617C4)) {
-            s32 queued = *(s32*)((char*)arg0 + 0x26C);
+            s32 queued = arg0->m26c;
             if (queued > 0) {
-                ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, *(s32*)((char*)arg0 + 4), queued);
-                *(s32*)((char*)arg0 + 0x26C) = 0;
+                ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, arg0->m4, queued);
+                arg0->m26c = 0;
             }
-            *(f32*)((char*)arg0 + 0x278) = lbl_80561754;
+            arg0->m278 = lbl_80561754;
         }
     } else if (vehicleState == 0) {
-        *(f32*)((char*)arg0 + 0x27C) = lbl_80561754;
+        arg0->m27c = lbl_80561754;
     }
     *(s32*)((char*)arg0 + 0x274) = 0;
     return score;
