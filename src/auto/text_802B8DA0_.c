@@ -327,6 +327,7 @@ int fn_802B9100(void) {
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 void fn_802B9108 ( short arg0 ) {
+  float __repair_entry_f28;
 typedef struct Node {
 void * data ;
 s32 used ;
@@ -365,6 +366,7 @@ s32 off ;
 s32 idx ;
 void * entry ;
 s32 kind ;
+s32 __repair_phase_kind;
 void * node ;
 register s32 v1 ;
 s32 v2 ;
@@ -372,8 +374,8 @@ s16 v3 ;
 s16 v4 ;
 s32 gx ;
 s32 gy ;
-s32 step ;
-s32 t ;
+
+
 void * * cell ;
 void * * p ;
 register void * item ;
@@ -390,7 +392,7 @@ s32 fy ;
 void * record ;
 register s32 savedCount ;
 Node * cellNode ;
-s32 flag ;
+
 void * obj ;
 void * glist ;
 s32 cnt ;
@@ -406,23 +408,22 @@ frame . gridCount = gridCount ;
 frame . grid = ( ( void * ( * ) ( void * , void * , int , int , int ) ) fn_8002F37C ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( gridCount * 8 + 0x10 , lbl_8055CF00 ) , fn_802B9B40 , 0 , 8 , gridCount ) ;
 mgr = operatorNew ( 0x14 , lbl_8034AA84 ) ;
 if ( mgr ) {
-recs = ( ( void * ( * ) ( void * , void * , int , int , int ) ) fn_8002F37C ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( ( cnt = ( gridCount * 6 ) / 4 ) * 0x10 + 0x10 , & lbl_8055CEF0 ) , fn_802B9B2C , ( int ) fn_802B9AD4 , 0x10 , cnt ) ;
+recs = ( ( void * ( * ) ( void * , void * , int , int , int ) ) fn_8002F37C ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( ( gy = ( gridCount * 6 ) / 4 ) * 0x10 + 0x10 , & lbl_8055CEF0 ) , fn_802B9B2C , ( int ) fn_802B9AD4 , 0x10 , gy ) ;
 ( ( void * * ) mgr ) [ 1 ] = recs ;
-( ( s32 * ) mgr ) [ 3 ] = cnt ;
+( ( s32 * ) mgr ) [ 3 ] = gy ;
 ( ( s32 * ) mgr ) [ 2 ] = 0 ;
 ( ( void * * ) mgr ) [ 4 ] = recs ;
-off = 0 ;
-( ( void * * ) mgr ) [ 0 ] = ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( cnt * 0x10 , lbl_8034AA74 ) ;
+( ( void * * ) mgr ) [ 0 ] = ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( gy * 0x10 , lbl_8034AA74 ) ;
 for ( i = 0 ;
 i < ( ( s32 * ) mgr ) [ 3 ] ;
 i ++ ) {
 idx = ( ( s32 * ) mgr ) [ 2 ] ;
 ( ( s32 * ) mgr ) [ 2 ] = idx + 1 ;
 cell = ( void * * ) ( ( char * ) recs + idx * 0x10 ) ;
-* cell = ( char * ) ( ( void * * ) mgr ) [ 0 ] + off ;
+* cell = ( char * ) ( ( void * * ) mgr ) [ 0 ] + (off = 0) ;
 off += 0x10 ;
-( ( s32 * ) cell ) [ 1 ] = 0 ;
 ( ( s32 * ) cell ) [ 2 ] = 4 ;
+( ( s32 * ) cell ) [ 1 ] = 0 ;
 }
 ( ( s32 * ) mgr ) [ 2 ] = 0 ;
 }
@@ -435,7 +436,7 @@ kind = fn_802B9ACC ( ( char * ) ( entry = * ( void * * ) ( * ( char * * ) lbl_80
 if ( kind != 2 ) {
 if ( kind < 2 ) {
 if ( 0 <= kind ) {
-if ( frame . sz == 4 ) {
+__repair_entry_f28 = f28; if ( frame . sz == 4 ) {
 node = * ( void * * ) ( ( char * ) entry + 0xC ) ;
 f27 = ( float ) frame . sz * k1 ;
 f28 = k2 * f27 ;
@@ -443,10 +444,10 @@ while ( node ) {
 fn_801602B0 ( frame . vec1 ) ;
 fn_801602B0 ( frame . vec2 ) ;
 fn_802B9AA4 ( ( ( void * ( * ) ( void * ) ) fn_802B9AC8 ) ( node ) , frame . vec1 , frame . vec2 ) ;
-v1 = ( s16 ) ( ( f27 + f28 * fn_80141C9C ( frame . vec1 [ 0 ] / f28 ) ) / k1 ) ;
-v3 = ( s16 ) ( ( f28 * fn_802B9A80 ( frame . vec2 [ 0 ] / f28 ) - f27 ) / k1 ) ;
-v4 = ( s16 ) ( ( f28 * fn_802B9A80 ( frame . vec2 [ 1 ] / f28 ) - f27 ) / k1 ) ;
-v2 = ( s16 ) ( ( f27 + f28 * fn_80141C9C ( frame . vec1 [ 1 ] / f28 ) ) / k1 ) ;
+v1 = ( s16 ) ( ( f27 + __repair_entry_f28 * fn_80141C9C ( frame . vec1 [ 0 ] / __repair_entry_f28 ) ) / k1 ) ;
+v3 = ( s16 ) ( ( __repair_entry_f28 * fn_802B9A80 ( frame . vec2 [ 0 ] / __repair_entry_f28 ) - f27 ) / k1 ) ;
+v4 = ( s16 ) ( ( __repair_entry_f28 * fn_802B9A80 ( frame . vec2 [ 1 ] / __repair_entry_f28 ) - f27 ) / k1 ) ;
+v2 = ( s16 ) ( ( f27 + __repair_entry_f28 * fn_80141C9C ( frame . vec1 [ 1 ] / __repair_entry_f28 ) ) / k1 ) ;
 for ( v1 = v1 ;
 v1 <= (unsigned)v3 ;
 v1 = ( s16 ) ( ( u32 ) v1 + frame . sz * 2 ) ) {
@@ -476,26 +477,26 @@ node = * ( void * * ) ( ( char * ) node + 0x10 ) ;
 if ( frame . sz > 4 && frame . sz <= 8 ) {
 s32 __block_gx ;
 __block_gx = frame . sz - 0x200 ;
-step = denom ;
+idx = denom ;
 for ( ;
 __block_gx < 0x200 ;
-__block_gx += step ) {
+__block_gx += idx ) {
 gy = frame . sz - 0x200 ;
 for ( ;
 gy < 0x200 ;
-gy += ( unsigned ) step ) {
+gy += ( unsigned ) idx ) {
 frame . items = frame . itemBuf ;
-frame . itemCount = 0 ;
 frame . itemCap = 0x40 ;
-for ( t = 0 ;
-t < 4 ;
-t ++ ) {
-cell = ( void * * ) fn_802B8EB8 ( ( short ) __block_gx , ( short ) gy , frame . sz , t ) ;
+frame . itemCount = 0 ;
+for ( idx = 0 ;
+idx < 4 ;
+idx ++ ) {
+cell = ( void * * ) fn_802B8EB8 ( ( short ) __block_gx , ( short ) gy , frame . sz , idx ) ;
 p = * cell ;
 while ( * p != 0 ) {
 item = * p ;
-kind = ( ( s32 * ) item ) [ 2 ] ;
-if ( ( u32 ) kind <= 1U ) {
+__repair_phase_kind = ( ( s32 * ) item ) [ 2 ] ;
+if ( ( u32 ) __repair_phase_kind <= 1U ) {
 found = - 1 ;
 for ( ii = 0 ;
 ii < frame . itemCount ;
@@ -505,7 +506,7 @@ found = ii ;
 break ;
 }
 }
-if ( found == - 1 && frame . itemCount + 1 <= frame . itemCap && ( ( u32 ) kind != 1U || frame . sz <= 4 ) ) {
+if ( found == - 1 && frame . itemCount + 1 <= frame . itemCap && ( ( u32 ) __repair_phase_kind != 1U || frame . sz <= 4 ) ) {
 frame . itemCount += 1 ;
 frame . items [ frame . itemCount ] = item ;
 }
@@ -545,13 +546,13 @@ tail -> used = tail -> used + 1 ;
 }
 if ( slot ) * ( void * * ) slot = frame . items [ ii ] ;
 }
-frame . itemCount = 0 ;
 frame . items = 0 ;
+frame . itemCount = 0 ;
 frame . itemCap = 0 ;
 }
 }
 }
-fx = ( unsigned ) arg0 - 0x200 ;
+fx = arg0 - 0x200 ;
 for ( ;
 fx < 0x200 ;
 fx += denom ) {
@@ -562,13 +563,13 @@ __block_fy < 0x200 ;
 __block_fy += denom ) {
 record = fn_802BE844 ( ( short ) fx , ( short ) __block_fy , arg0 ) ;
 glist = lbl_8055FA80 ;
-savedCount = ( ( s32 * ) glist ) [ 1 ] ;
 cnt2 = ( ( __block_fy - frame . sz + 0x200 ) / denom ) * ( 0x400 / denom ) + ( ( fx - frame . sz + 0x200 ) / denom ) ;
 cellNode = * ( Node * * ) ( ( char * ) frame . grid + cnt2 * 8 ) ;
+savedCount = ( ( s32 * ) glist ) [ 1 ] ;
 while ( cellNode ) {
-flag = cellNode -> used ;
+denom = cellNode -> used ;
 for ( ii = 0 ;
-( s32 ) ii < flag ;
+( s32 ) ii < denom ;
 ii ++ ) {
 item = ( ( void * * ) cellNode -> data ) [ ii ] ;
 knd = ( ( s32 * ) item ) [ 2 ] ;
@@ -577,12 +578,12 @@ glist = lbl_8055FA80 ;
 ( ( s32 * ) glist ) [ 1 ] = gc + 1 ;
 gc = ( ( s32 * ) glist ) [ 1 ] ;
 ( ( void * * * ) glist ) [ 0 ] [ gc ] = item ;
-flag = 0 ;
+denom = 0 ;
 if ( ( u32 ) ( ( s32 * ) item ) [ 2 ] == 2U ) {
 obj = ( ( void * ( * ) ( ) ) fn_802B59CC ) ( ) ;
-if ( ( ( s32 ( * * ) ( void * , void * , s32 ) ) ( * ( void * * ) obj ) ) [ 12 ] ( obj , lbl_8034AA90 , 1 ) != 0 ) flag = 1 ;
+if ( ( ( s32 ( * * ) ( void * , void * , s32 ) ) ( * ( void * * ) obj ) ) [ 12 ] ( obj , lbl_8034AA90 , 1 ) != 0 ) denom = 1 ;
 }
-if ( flag != 0 ) ( ( s32 * ) record ) [ 2 ] |= 0x800000 ;
+if ( denom != 0 ) ( ( s32 * ) record ) [ 2 ] |= 0x800000 ;
 }
 if ( ( u32 ) ( ( s32 * ) item ) [ 2 ] == 2U ) ( ( s32 * ) record ) [ 2 ] |= 0x1000000 ;
 }
@@ -1235,7 +1236,7 @@ extern "C" void fn_802BA560(void *);
 extern "C" char lbl_8034A9D0[];
 extern "C" char lbl_8034A9E4[];
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" void fn_802BA348(void) {
     struct Dummy { virtual void v0(); virtual void *v1(int); };
     struct {
@@ -1429,20 +1430,22 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
   f32 n_hi;
   f32 one = lbl_80564CD8;
   f32 temp;
+  f32 temp2;
   out[10] = one;
-  u = y0 / d;
+  u = y0 / ((double) d);
   ;
   t = k1 * one;
   f32 cc = lbl_80564CCC;
   out[11] = (-x0) / d;
   out[14] = t;
-  temp = x1 / d;
-  q = temp;
+  q = x1 / d;
+  
   out[9] = q;
   out[13] = (w = (-y1) / d) * k1;
   out[15] = k1 * u;
   out[12] = -((z0 * q) + (z1 * ((-x0) / d)));
-  out[16] = (((f32) (-((double) ((z1 * u) + (z0 * w))))) * k1) + cc;
+  temp2 = (f32) ((0, -((double) ((z1 * u) + (z0 * w)))));
+  out[16] = (temp2 * k1) + cc;
   lo = (lo < hi) ? (lo) : (hi);
   hi = c[0] + a[0];
   lo = (hi < lo) ? (hi) : (lo);
@@ -1452,28 +1455,31 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
   n_lo = c[1] + b[1];
   out[5] = v5;
   lo = n_lo;
-  hi = n_hi;
-  lo = (lo < hi) ? (lo) : (hi);
-  hi = c[1] + a[1];
-  lo = (hi < lo) ? (hi) : (lo);
-  hi = c[1];
-  v5 = (hi < lo) ? (hi) : (lo);
-  n_hi = b[0] + (c[0] + a[0]);
-  n_lo = c[0] + b[0];
-  out[6] = v5;
-  lo = n_lo;
-  hi = n_hi;
-  lo = (lo > hi) ? (lo) : (hi);
-  hi = c[0] + a[0];
-  lo = (hi > lo) ? (hi) : (lo);
-  hi = c[0];
-  v5 = (hi > lo) ? (hi) : (lo);
-  n_hi = b[1] + (c[1] + a[1]);
-  n_lo = c[1] + b[1];
-  out[7] = v5;
-  lo = n_lo;
-  hi = n_hi;
-  lo = (lo > hi) ? (lo) : (hi);
+  if (1)
+  {
+    hi = n_hi;
+    lo = (lo < hi) ? (lo) : (hi);
+    hi = c[1] + a[1];
+    lo = (hi < lo) ? (hi) : (lo);
+    hi = c[1];
+    v5 = (hi < lo) ? (hi) : (lo);
+    n_hi = b[0] + (c[0] + a[0]);
+    n_lo = c[0] + b[0];
+    out[6] = v5;
+    lo = n_lo;
+    hi = n_hi;
+    lo = (lo > hi) ? (lo) : (hi);
+    hi = c[0] + a[0];
+    lo = (hi > lo) ? (hi) : (lo);
+    hi = c[0];
+    v5 = (hi > lo) ? (hi) : (lo);
+    n_hi = b[1] + (c[1] + a[1]);
+    n_lo = c[1] + b[1];
+    out[7] = v5;
+    lo = n_lo;
+    hi = n_hi;
+    lo = (lo > hi) ? (lo) : (hi);
+  }
   hi = c[1] + a[1];
   lo = (hi > lo) ? (hi) : (lo);
   hi = c[1];
