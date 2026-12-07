@@ -1,6 +1,42 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 #include "revolution/BTE/gki/common/gki.h"
+extern "C" void PSVECCrossProduct(const f32 *, const f32 *, f32 *);
+extern "C" double cos(double);
+extern "C" double sin(double);
+extern "C" f32 dotProduct3(f32, f32, f32, f32, f32, f32);
+static inline void mulMat33_802A2434(f32 *dst, const f32 *left, const f32 *right) {
+    if (dst == right || dst == left) {
+        f32 t0 = dotProduct3(left[0], right[0], left[3], right[1], left[6], right[2]);
+        f32 t3 = dotProduct3(left[0], right[3], left[3], right[4], left[6], right[5]);
+        f32 t6 = dotProduct3(left[0], right[6], left[3], right[7], left[6], right[8]);
+        f32 t1 = dotProduct3(left[1], right[0], left[4], right[1], left[7], right[2]);
+        f32 t4 = dotProduct3(left[1], right[3], left[4], right[4], left[7], right[5]);
+        f32 t7 = dotProduct3(left[1], right[6], left[4], right[7], left[7], right[8]);
+        f32 t2 = dotProduct3(left[2], right[0], left[5], right[1], left[8], right[2]);
+        f32 t5 = dotProduct3(left[2], right[3], left[5], right[4], left[8], right[5]);
+        f32 t8 = dotProduct3(left[2], right[6], left[5], right[7], left[8], right[8]);
+        dst[0] = t0;
+        dst[3] = t3;
+        dst[6] = t6;
+        dst[1] = t1;
+        dst[4] = t4;
+        dst[7] = t7;
+        dst[2] = t2;
+        dst[5] = t5;
+        dst[8] = t8;
+    } else {
+        dst[0] = dotProduct3(left[0], right[0], left[3], right[1], left[6], right[2]);
+        dst[3] = dotProduct3(left[0], right[3], left[3], right[4], left[6], right[5]);
+        dst[6] = dotProduct3(left[0], right[6], left[3], right[7], left[6], right[8]);
+        dst[1] = dotProduct3(left[1], right[0], left[4], right[1], left[7], right[2]);
+        dst[4] = dotProduct3(left[1], right[3], left[4], right[4], left[7], right[5]);
+        dst[7] = dotProduct3(left[1], right[6], left[4], right[7], left[7], right[8]);
+        dst[2] = dotProduct3(left[2], right[0], left[5], right[1], left[8], right[2]);
+        dst[5] = dotProduct3(left[2], right[3], left[5], right[4], left[8], right[5]);
+        dst[8] = dotProduct3(left[2], right[6], left[5], right[7], left[8], right[8]);
+    }
+}
 extern "C" void fn_802A41D8(void *arg0, s32 arg1);
 static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *dst) {
     f32 x = src[0], y = src[1], z = src[2];
@@ -1780,11 +1816,11 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
   register f32 p14 = *((f32 *) (params + 0x14));
   register f32 p8 = *((f32 *) (params + 0x8));
   p34 /= remaining;
+  register f32 p18 = *((f32 *) (params + 0x18));
   register f32 slope54 = p44 - p40;
-  register f32 p20 = *((f32 *) (params + 0x20));
   register f32 p24 = *((f32 *) (params + 0x24));
   register f32 p28 = *((f32 *) (params + 0x28));
-  register f32 p18 = *((f32 *) (params + 0x18));
+  register f32 p20 = *((f32 *) (params + 0x20));
   register f32 p1C = *((f32 *) (params + 0x1c));
   slope54 /= p4C;
   register f32 p2C = *((f32 *) (params + 0x2c));
