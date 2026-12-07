@@ -41,7 +41,7 @@ typedef struct {
     s32 count;
 } Fn80231D84_Table;
 extern s32 gCurrentDrawColor;
-extern s8 lbl_8055F074;
+extern u8 lbl_8055F074;
 extern f32 lbl_80563690;
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void fn_80231D84(char *, void *, f32, f32, f32, f32, f32, f32, f32);
@@ -646,7 +646,7 @@ void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f3
   s32 var_r31;
   s32 temp_r30;
   u8 *var_r29;
-  u32 var_r5;
+  s32 var_r5;
   sp8 = (s32) arg0;
   spC = farg0;
   sp10 = farg1;
@@ -661,7 +661,7 @@ void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f3
   rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
   tmpRate = ((f32) ((u8 *) arg1)[4]) * farg2;
   temp_f31 = tmpRate * rate;
-  fn_80233BF0((u8 *) sp8, (u8 *) arg1, &spC, &sp10, arg3, farg2, farg4);
+  applyTextAlignmentOffset((u8 *) sp8, (u8 *) arg1, &spC, &sp10, arg3, farg2, farg4);
   while (var_r31 > (0 * 0))
   {
     var_r5 = sp14;
@@ -1333,8 +1333,8 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
         y = y - (sx * (*((f32 *) (g + (code * 0x1C)))));
         drawGlyphQuad(base, code, x, y, z, x + charW, y - (sx * (*((f32 *) ((g + (code * 0x1C)) + 4)))), z);
         g = (*((u8 **) (base + 0x10))) + off;
-        y -= sx * ((*((f32 *) (g + 4))) + (*((f32 *) (g + 8))));
         pos += next - p;
+        y -= sx * ((*((f32 *) (g + 4))) + (*((f32 *) (g + 8))));
       }
 
       fn_80233EBC();
@@ -1851,165 +1851,209 @@ extern void fn_802C8BD0(s32);
 #pragma small_data off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_802346C8(void) {
-register f32 f30 = lbl_80563688;
-register f32 f31 = lbl_8056368C;
-f32 f28;
-f32 f27;
-f32 f26;
-f32 f25;
-f32 f24;
-volatile f32 sp8;
-s32 mode;
-s32 i;
-s32 textOffset;
-s32 charIndex;
-s32 nameIndex;
-s32 glyphOffset;
-s32 *colorPtr;
-u8 *object;
-u8 *record;
-u8 *glyphDef;
-s32 fontColor;
-s8 *start;
-s32 totalChars;
-s32 charStep;
-s32 glyphIndex;
-u16 decoded;
-s32 code;
-s32 *queue;
-u8 *render;
-u8 *glyphs;
+void fn_802346C8(void)
+{
+  f32 f30 = lbl_80563688;
+  f32 f31 = lbl_8056368C;
+  f32 f28;
+  f32 f27;
+  f32 f26;
+  f32 f25;
+  f32 f24;
+  volatile f32 sp8;
+  s32 mode;
+  s32 i;
+  s32 charIndex;
+  s32 nameIndex;
+  u8 *record;
+  s32 *colorPtr;
+  u8 *object;
+  s32 glyphOffset;
+  u8 *glyphDef;
+  s32 fontColor;
+  u8 *start;
+  s32 totalChars;
+  s32 charStep;
+  s32 glyphIndex;
+  u16 decoded;
+  s32 code;
+  s32 *queue;
+  u8 *render;
+  s32 textOffset;
+  u8 *glyphs;
+  u8 *end;
+  u8 c;
+  object = (u8 *) lbl_8055F058;
+  mode = ((*((u8 **) (object + 8))) != 0) + 1;
+  goto outer_test;
+  outer_body:
+  if (mode == 2)
+  {
+    object = *((u8 **) (lbl_8055F058 + 8));
+  }
+  else
+  {
+    object = (u8 *) lbl_8055F058;
+  }
 
-s8 *end;
+  fn_802C8BD0(*((s32 *) object));
+  totalChars = fn_80234654();
+  totalChars <<= 2;
+  if ((totalChars > 0) && (beginDrawListPass(totalChars) != 0))
+  {
+    i = 0;
+    textOffset = 0;
+    goto record_test;
+    record_body:
+    record = ((u8 *) lbl_8055F06C) + textOffset;
 
-object = (u8 *)lbl_8055F058;
-mode = (*(u8 **)(object + 8) != 0) + 1;
-goto outer_test;
-outer_body:
-if (mode == 2) object = *(u8 **)(lbl_8055F058 + 8);
-else object = (u8 *)lbl_8055F058;
-fn_802C8BD0(*(s32 *)object);
-totalChars = fn_80234654();
-totalChars <<= 2;
-if (totalChars > 0 && beginDrawListPass(totalChars) != 0) {
-i = 0;
-textOffset = 0;
-goto record_test;
-record_body:
-record = (u8 *)lbl_8055F06C + textOffset;
-f26 = *(f32 *)(record + 0x44);
-f28 = (f32)object[4] * *(f32 *)(record + 0x50);
-f27 = f28 + f26;
-if (mode == 2) colorPtr = (s32 *)(record + 0x4C);
-else colorPtr = (s32 *)(record + 0x48);
-f25 = *(f32 *)(record + 0x40);
-strlen((const char *)((u8 *)lbl_8055F06C + textOffset));
-charIndex = 0;
-goto char_test;
-char_body:
-sp8 = f28;
-start = (s8 *)(record + charIndex);
-fontColor = *colorPtr;
-if ((s32)((u8 *)lbl_8055F06C + textOffset)[charIndex] == '\\') {
-nameIndex = 0;
-glyphOffset = 0;
-goto name_test;
-name_body:
-glyphDef = *(u8 **)lbl_80497F14 + glyphOffset;
-if (fn_8002B1D8((const char *)(start + 1),
-(const char *)*(u8 **)glyphDef,
-strlen((const char *)*(u8 **)glyphDef)) == 0) {
-queue = (s32 *)lbl_8049846C;
-f24 = lbl_8056368C;
-glyphIndex = queue[1];
-render = *(u8 **)queue + glyphIndex * 0x1C;
-queue[1] = glyphIndex + 1;
-*(s32 *)render = nameIndex;
-if (*(s32 *)(glyphDef + 0x0C) != 0) {
-f24 = f28 / getPictureHeight(*(s32 *)(glyphDef + 0x0C),
-*(s32 *)(glyphDef + 0x10));
-*(f32 *)(render + 0x10) = f28 * *(f32 *)(glyphDef + 4);
-*(f32 *)(render + 0x14) =
-f24 * *(f32 *)(glyphDef + 4) *
-getPictureWidth(*(s32 *)(glyphDef + 0x0C),
-*(s32 *)(glyphDef + 0x10));
-f24 = *(f32 *)(glyphDef + 4) *
-(*(f32 *)(glyphDef + 0x18) * f24);
-} else {
-*(f32 *)(render + 0x14) = f28 * *(f32 *)(glyphDef + 4);
-*(f32 *)(render + 0x10) = f28 * *(f32 *)(glyphDef + 4);
-}
-*(f32 *)(render + 4) = f25;
-*(f32 *)(render + 8) =
-f27 + f30 * (*(f32 *)(render + 0x10) - f28);
-*(f32 *)(render + 0x0C) = f31;
-*(s32 *)(render + 0x18) = fontColor;
-if (&sp8 != 0) {
-sp8 = *(f32 *)(render + 0x14) + f24;
-charStep = (s32)strlen((const char *)*(u8 **)glyphDef) + 1;
-}
-goto icon_found;
-} else {
-glyphOffset += 0x1C;
-nameIndex++;
-goto name_test;
-}
-name_test:
-if (nameIndex < ((s32 *)lbl_80497F14)[1]) goto name_body;
-}
-charStep = 0;
-icon_found:
-;
-if (charStep > 0) {
-charIndex += charStep;
-f25 += sp8;
-goto char_test;
-}
-if ((start[0] & 0xF0) == 0xE0) {
-decoded = ((start[0] & 0x0F) << 12) |
-((start[1] & 0x3F) << 6) | (start[2] & 0x3F);
-end = start + 3;
-} else if ((start[0] & 0xE0) == 0xC0) {
-decoded = ((start[0] & 0x1F) << 6) | (start[1] & 0x3F);
-end = start + 2;
-} else {
-decoded = start[0] & 0x7F;
-end = start + 1;
-}
-code = decoded;
-glyphOffset = code * 0x1C;
-glyphs = *(u8 **)(object + 0x10);
-f25 += *(f32 *)(record + 0x54) * *(f32 *)(glyphs += glyphOffset);
-f24 = f25 + *(f32 *)(record + 0x50) * *(f32 *)(glyphs + 4);
-if (code != 0x20) {
-fn_802C8E00(*colorPtr, 0, f25, f27, lbl_8056368C,
-*(f32 *)(glyphs + 0x0C), *(f32 *)(glyphs + 0x10));
-fn_802C8E00(*colorPtr, 0, f24, f27, lbl_8056368C,
-*(f32 *)(glyphs + 0x14), *(f32 *)(glyphs + 0x10));
-fn_802C8E00(*colorPtr, 1, f25, f26, lbl_8056368C,
-*(f32 *)(glyphs + 0x0C), *(f32 *)(glyphs + 0x18));
-fn_802C8E00(*colorPtr, 1, f24, f26, lbl_8056368C,
-*(f32 *)(glyphs + 0x14), *(f32 *)(glyphs + 0x18));
-}
-charIndex += end - start;
-f25 += *(f32 *)(record + 0x50) * *(f32 *)(glyphs + 4);
-f25 += *(f32 *)(record + 0x54) * *(f32 *)(glyphs + 8);
-char_test:
-if ((s8)(((u8 *)lbl_8055F06C + textOffset)[charIndex]) != 0) goto char_body;
-textOffset += 0x58;
-i++;
-record_test:
-if (i < *(s32 *)((u8 *)&lbl_8055F058 + 4)) goto record_body;
-DrawList_endMeshPass();
-}
-DrawList_RestoreNormalMode();
-if (mode == 2) fn_80231ADC();
-else fn_80231780(0);
-mode--;
-outer_test:
-if (mode > 0) goto outer_body;
-*(s32 *)((u8 *)&lbl_8055F058 + 4) = 0;
+    f26 = *((f32 *) (record + 0x44));
+    f28 = ((f32) object[4]) * (*((f32 *) (record + 0x50)));
+    f27 = f28 + f26;
+    if (mode == 2)
+    {
+      colorPtr = (s32 *) (record + 0x4C);
+    }
+    else
+    {
+      colorPtr = (s32 *) (record + 0x48);
+    }
+    f25 = *((f32 *) (record + 0x40));
+    strlen((const char *) (((u8 *) (*(volatile s32 *)&lbl_8055F06C)) + textOffset));
+    charIndex = 0;
+    goto char_test;
+    char_body:
+    sp8 = f28;
+
+    fontColor = *colorPtr;
+    if (((s32) (((u8 *) lbl_8055F06C) + textOffset)[charIndex]) == '\\')
+    {
+      start = ((u8 *) lbl_8055F06C) + textOffset + charIndex;
+      nameIndex = 0;
+      glyphOffset = 0;
+      goto name_test;
+      name_body:
+      glyphDef = (*((u8 **) lbl_80497F14)) + glyphOffset;
+
+      if (fn_8002B1D8((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
+      {
+        queue = (s32 *) lbl_8049846C;
+        f24 = lbl_8056368C;
+        glyphIndex = queue[1];
+        render = (*((u8 **) queue)) + ((14 * glyphIndex) * 2);
+        queue[1] = glyphIndex + 1;
+        *((s32 *) render) = nameIndex;
+        if ((*((s32 *) (glyphDef + 0x0C))) != 0)
+        {
+          f24 = f28 / getPictureHeight(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
+          *((f32 *) (render + 0x10)) = f28 * (*((f32 *) (glyphDef + 4)));
+          *((f32 *) (render + 0x14)) = (f24 * (*((f32 *) (glyphDef + 4)))) * getPictureWidth(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
+          f24 = (*((f32 *) (glyphDef + 4))) * ((*((f32 *) (glyphDef + 0x18))) * f24);
+        }
+        else
+        {
+          *((f32 *) (render + 0x14)) = f28 * (*((f32 *) (glyphDef + 4)));
+          *((f32 *) (render + 0x10)) = f28 * (*((f32 *) (glyphDef + 4)));
+        }
+        *((f32 *) (render + 4)) = f25;
+        *((f32 *) (render + 8)) = f27 + (f30 * ((*((f32 *) (render + 0x10))) - f28));
+        *((f32 *) (render + 0x0C)) = f31;
+        *((s32 *) (render + 0x18)) = fontColor;
+        if ((&sp8) != 0)
+        {
+          sp8 = (*((f32 *) (render + 0x14))) + f24;
+          charStep = ((s32) strlen((const char *) (*((u8 **) glyphDef)))) + 1;
+        }
+        goto icon_found;
+      }
+      else
+      {
+        glyphOffset += 0x1C;
+        nameIndex++;
+        goto name_test;
+      }
+      name_test:
+      if (nameIndex < ((s32 *) lbl_80497F14)[1])
+      {
+        goto name_body;
+      }
+
+    }
+    charStep = 0;
+    icon_found:
+    if (charStep > 0)
+    {
+      charIndex += charStep;
+      f25 += sp8;
+      goto char_test;
+    }
+    start = ((u8 *) lbl_8055F06C) + textOffset + charIndex;
+    c = start[0];
+    if ((c & 0xF0) == 0xE0)
+    {
+      decoded = (((c & 0x0F) << 12) | ((start[1] & 0x3F) << 6)) | (start[2] & 0x3F);
+      end = start + 3;
+    }
+    else if ((c & 0xE0) == 0xC0)
+    {
+      decoded = ((c & 0x1F) << 6) | (start[1] & ~0xC0);
+      end = start + 2;
+    }
+    else
+    {
+      decoded = c & 0x7F;
+      end = start + 1;
+    }
+    code = decoded;
+    glyphOffset = code * 0x1C;
+    glyphs = *((u8 **) (object + 0x10));
+    f25 += (*((f32 *) (record + 0x54))) * (*((f32 *) (glyphs += glyphOffset)));
+    f24 = f25 + ((*((f32 *) (record + 0x50))) * (*((f32 *) (glyphs + 4))));
+    charStep = end - start;
+    if (code != 0x20)
+    {
+      fn_802C8E00(*colorPtr, 0, f25, f27, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x10)));
+      fn_802C8E00(*colorPtr, 0, f24, f27, lbl_8056368C, *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x14)), *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x10)));
+      fn_802C8E00(*colorPtr, 1, f25, f26, lbl_8056368C, *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x0C)), *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x18)));
+      fn_802C8E00(*colorPtr, 1, f24, f26, lbl_8056368C, *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x14)), *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x18)));
+    }
+    charIndex += charStep;
+    glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
+    f25 += (*((f32 *) (record + 0x50))) * (*((f32 *) (glyphs + 4)));
+    f25 += (*((f32 *) (glyphs + 8))) * (*((f32 *) (record + 0x54)));
+    char_test:
+    if (((s8) (((u8 *) lbl_8055F06C) + textOffset)[charIndex]) != 0)
+    {
+      goto char_body;
+    }
+
+    textOffset += 0x58;
+    i++;
+    record_test:
+    if (i < (*((s32 *) (((u8 *) (&lbl_8055F058)) + 4))))
+    {
+      goto record_body;
+    }
+
+    DrawList_endMeshPass();
+  }
+  DrawList_RestoreNormalMode();
+  if (mode == 2)
+  {
+    fn_80231ADC();
+  }
+  else
+  {
+    fn_80231780(0);
+  }
+  mode--;
+  outer_test:
+  if (mode > 0)
+  {
+    goto outer_body;
+  }
+
+  *((s32 *) (((u8 *) (&lbl_8055F058)) + 4)) = 0;
 }
 #pragma dont_inline off
 #pragma scheduling on
