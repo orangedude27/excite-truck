@@ -885,9 +885,7 @@ void smoothSteeringToward(void *driver, float target) {
     steerValue[0] = pos;
     if (velocity < 2.0f) {
         void *vehicle = *(void **)((char *)driver + 0x294);
-        float vSteer = *(float *)((char *)vehicle + 0x25F0);
-        float p = pos;
-        if (((*(int *)&p & (int)0x80000000) == (*(int *)&vSteer & (int)0x80000000)) == 0) {
+        if (signBit(*(float *)((char *)vehicle + 0x25F0)) != signBit(pos)) {
             steerRate[0] += 0.1f;
         }
     }
