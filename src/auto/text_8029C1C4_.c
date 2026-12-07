@@ -17,19 +17,10 @@ typedef struct GridRecord_8029D644 {
 typedef struct Vec_8029D148 {
     float x, y, z;
 } Vec_8029D148;
-static __inline Vec_8029D148 vecScale_8029D148(const Vec_8029D148 *v, float s) {
-    Vec_8029D148 r;
-    r.x = v->x * s;
-    r.y = v->y * s;
-    r.z = v->z * s;
-    return r;
-}
-static __inline Vec_8029D148 vecAdd_8029D148(const Vec_8029D148 *a, const Vec_8029D148 *b) {
-    Vec_8029D148 r;
-    r.x = a->x + b->x;
-    r.y = a->y + b->y;
-    r.z = a->z + b->z;
-    return r;
+static __inline void addScaled_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *src, float s) {
+    dst->x += src->x * s;
+    dst->y += src->y * s;
+    dst->z += src->z * s;
 }
 extern float PSQUATMultiply(float *, float *);
 extern void *RegisterTextureByName(int, int);
@@ -1633,6 +1624,8 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802C8E00(int, unsigned int, float, float, float, float, float);
 extern float lbl_80564658, lbl_8056465C;
+#pragma push
+#pragma scheduling 603
 void fn_8029E8E0(float *arg0, int arg1) {
     extern void PSVECNormalize(float *, float *);
     extern double fn_8002F234(float);
@@ -1650,12 +1643,12 @@ void fn_8029E8E0(float *arg0, int arg1) {
         struct ReverseVec3 *view;
         view = (struct ReverseVec3 *)((char *)DrawList_getCurrentMatrix() + 0x24);
         center = *view;
-        f30 = lbl_80564658;
+        f30 = 1.0f;
         i = 0;
         cz = center.z;
         cy = center.y;
         cx = center.x;
-        f31 = lbl_8056465C;
+        f31 = 0.5f;
         do {
             diff.y = arg0[1] - cy;
             diff.x = arg0[0] - cz;
@@ -1668,8 +1661,8 @@ void fn_8029E8E0(float *arg0, int arg1) {
                 float z2 = sp8.z * sp8.z;
                 float x2 = sp8.x * sp8.x;
                 float y = f30 + sp8.y;
-                y *= y;
-                radius = y + (x2 + z2);
+                float len2 = x2 + z2;
+                radius = y * y + len2;
                 norm = (float)fn_8002F234(radius);
                 norm = f31 / norm;
                 a = (i > 1);
