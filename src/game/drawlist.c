@@ -305,6 +305,7 @@ void buildLookAtFrame(float *arg0, const float *arg1, const float *arg2) {
     PSVECNormalize(arg0, arg0);
     PSVECCrossProduct(arg0 + 6, arg0, arg0 + 3);
 }
+#pragma pop
 extern void fn_802D03F4(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 #pragma scheduling invalid_target
 void DrawList_loadMatrix(unsigned int *arg0) {
