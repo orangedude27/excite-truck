@@ -2428,21 +2428,21 @@ void gxApplyViewXform(void)
 {
   if ((unsigned char)gXformDirty != 0)
   {
-    Xform_802D1C04 inv;
-    Xform_802D1C04 comb;
-    float texMtx[12];
-    Xform_802D1C04 rel;
-    Xform_802D1C04 relInv;
-    Xform_802D1C04 view;
-    float viewMtx[12];
-    float trans[12];
-    float scale[12];
-    float proj[12];
-    Mtx33_802D1C04 rot;
-    float nrm[12];
-    Mtx24_802D1C04 tex;
-    Xform_802D1C04 *src;
-    Xform_802D1C04 *b;
+          GXXform inv;
+      GXXform comb;
+      float texMtx[12];
+      GXXform rel;
+      GXXform relInv;
+      GXXform view;
+      float viewMtx[12];
+      float trans[12];
+      float scale[12];
+      float proj[12];
+      GXMtx33 rot;
+      float nrm[12];
+      GXMtx24 tex;
+      GXXform *src;
+      GXXform *b;
 
     gXformDirty = 0;
     inv.r = ((Xform_802D1C04 *)sViewTo_802D18E8)->r;
