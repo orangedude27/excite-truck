@@ -932,7 +932,7 @@ extern int getDeitySlotCount(void);
 extern float lbl_80562198, lbl_805621B8, lbl_805621BC, lbl_805621C0, lbl_805621C4;
 static inline float Cross2D_80194324(float ax, float ay, float bx, float by) {
     float n = -ay;
-    return ax * bx + n * by;
+    return ax * bx + by * n;
 }
 #pragma cplusplus on
 extern "C" int isTipsOverlayShown(void);
