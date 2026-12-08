@@ -490,6 +490,7 @@ extern "C" void fn_8000F4F0(void)
   DrawList_restoreViewport(scope, -1);
 }
 #pragma cplusplus reset
+#pragma use_lmw_stmw off
 void fn_8000F884(void) {
     extern s32 fn_800167F4(void);
     extern s32 createSaveObject(s32);
