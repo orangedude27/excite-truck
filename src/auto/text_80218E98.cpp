@@ -3136,9 +3136,9 @@ extern "C" void fn_8021D040(void) { fn_8021CF9C(); }
 
 /* Initializes a multi-choice list UI object: sets base fields/vtable, copies the packed
  * string options into an allocated table, selects the initial string, and computes an id. */
-extern "C" void *initChoiceListWidget(void *obj, s32 x, s32 y, s32 selectedIndexPtr, const char *stringList,
+extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selectedIndexPtr, const char *stringList,
                              s32 width, s32 height, s32 param7, s32 param8) {
-    fn_80219568(obj, x, y, 0, width, 0, 0, param7);
+    fn_80219568(obj, left, top, 0, width, 0, 0, param7);
     *(s32 *)((u8 *)obj + 0x25C) = height;
     *(void **)obj = lbl_8033EBA0;
     *(s32 *)((u8 *)obj + 0x260) = param7;
@@ -3148,16 +3148,16 @@ extern "C" void *initChoiceListWidget(void *obj, s32 x, s32 y, s32 selectedIndex
     *(s32 *)((u8 *)obj + 0x2B8) =
         operatorNewArray((void *)(fn_8022D1B4(stringList) * 4), lbl_8033D940);
 
-    char *text;
-    for (text = (char *)stringList; *text != 0; text += strlen(text) + 1) {
-        void **table = *(void ***)((u8 *)obj + 0x2B8);
-        table[(*(u32 *)((u8 *)obj + 0x258))++] = text;
+    char *option;
+    for (option = (char *)stringList; *option != 0; option += strlen(option) + 1) {
+        void **optionTable = *(void ***)((u8 *)obj + 0x2B8);
+        optionTable[(*(u32 *)((u8 *)obj + 0x258))++] = option;
     }
 
     fn_80219440(obj, 0, (void *)selectedIndexPtr, 4);
     fn_8021D61C(obj);
     *(s32 *)((u8 *)obj + 0x2BC) = 0;
-    *(s32 *)((u8 *)obj + 0x2C0) = fn_80228F40(x, y);
+    *(s32 *)((u8 *)obj + 0x2C0) = fn_80228F40(left, top);
     return obj;
 }
 
