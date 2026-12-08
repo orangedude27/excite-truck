@@ -274,6 +274,8 @@ BOOL fn_800567BC(u32 mask) {
     return TRUE;
 }
 
+/* Queue the given channels for controller-type probing: merge in failed channels,
+ * drop already-probed ones, stop polling them, and kick off the first queued channel. */
 BOOL padStartProbe(u32 chanMask) {
     BOOL enabled = OSDisableInterrupts();
     u32 pollingMask;
