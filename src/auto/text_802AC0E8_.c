@@ -681,7 +681,7 @@ extern void DrawList_setAlpha(void);
 extern void DrawList_resetAlpha(void);
 extern void MRModel_SetInstanceTransform(int, float *);
 extern void fn_802C70AC(int, float *, int, int);
-extern int fn_8023389C(int, unsigned int, int, float *, char *, int, ...);
+extern int drawTextf(int, unsigned int, int, float *, char *, int, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -904,7 +904,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
           {
             iv = 0xFF;
           }
-          fn_8023389C(*((int *) (c + 0xC)), (col & 0x00FFFFFF) | (((unsigned int) iv) << 24), *((int *) (c + 0x10)), m, &lbl_8055CD68, *((int *) (c + 0x1C)), zero, zero, zero, f6 * (f4 * (sp14[0] * (*((float *) (c + 0x18))))), one);
+          drawTextf(*((int *) (c + 0xC)), (col & 0x00FFFFFF) | (((unsigned int) iv) << 24), *((int *) (c + 0x10)), m, &lbl_8055CD68, *((int *) (c + 0x1C)), zero, zero, zero, f6 * (f4 * (sp14[0] * (*((float *) (c + 0x18))))), one);
         }
         break;
       }
