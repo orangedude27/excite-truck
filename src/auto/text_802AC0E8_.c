@@ -627,6 +627,9 @@ void fn_802AD30C(void *arg0) {
 }
 
 #pragma scheduling invalid_target
+/* For every group of an animation, find the segment interval [start, nextStart) that contains
+   time `farg0` and, if that group's record has an output slot, write the segment's +0x34 value
+   through it. */
 void fn_802AD414(void *arg0, float farg0)
 {
   struct Entry
@@ -636,36 +639,36 @@ void fn_802AD414(void *arg0, float farg0)
     int *out;
   };
   float base = lbl_80564ACC;
-  int offset;
-  int outer = 0;
-  offset = 0;
-  while (outer < (*((int *) (((char *) arg0) + 0x24))))
+  int groupOffset;
+  int groupIndex = 0;
+  groupOffset = 0;
+  while (groupIndex < (*((int *) (((char *) arg0) + 0x24))))
   {
-    char *group = (*((char **) (((char *) arg0) + 0x28))) + offset;
-    int inner = 0;
+    char *group = (*((char **) (((char *) arg0) + 0x28))) + groupOffset;
+    int segIndex = 0;
     int byteOffset = 0;
-    int count = *((int *) (group + 4));
-    for (; inner < (count - 1); inner++)
+    int segCount = *((int *) (group + 4));
+    for (; segIndex < (segCount - 1); segIndex++)
     {
-      float a = *((volatile float *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset));
-      float b = (*((struct Entry **) (group + 8)))[inner + 1].lower;
-      if ((farg0 >= a) && (farg0 <= (base + b)))
+      float segStart = *((volatile float *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset));
+      float nextStart = (*((struct Entry **) (group + 8)))[segIndex + 1].lower;
+      if ((farg0 >= segStart) && (farg0 <= (base + nextStart)))
       {
-        int idx = *((int *) group);
+        int recordIndex = *((int *) group);
         char *records = *((char **) (((char *) arg0) + 0x20));
-        char *record = records + (idx * 0x28);
-        int *p = *((int **) (record + 4));
-        if (p)
+        char *record = records + (recordIndex * 0x28);
+        int *out = *((int **) (record + 4));
+        if (out)
         {
-          *p = *((int *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset + 0x34));
+          *out = *((int *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset + 0x34));
         }
         break;
       }
       byteOffset += 0x38;
     }
 
-    offset += 0xC;
-    outer++;
+    groupOffset += 0xC;
+    groupIndex++;
   }
 
 }
