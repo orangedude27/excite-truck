@@ -4037,7 +4037,7 @@ void JStudio_JAudio::TAdaptor_sound::endSound_fadeOut_(u32 arg0) {
 }
 
 extern "C" s32 lbl_8055A058[1];
-extern "C" void fn_8015D8B0(void *arg0) {
+extern "C" void refreshBonusTrackerPopup(void *arg0) {
     struct Obj {
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4();
         virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9();
