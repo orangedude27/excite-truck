@@ -268,7 +268,7 @@ extern void fn_802CAC54(int);
 extern void releaseFontBlock(int);
 extern void releaseArtSet(int);
 
-void fn_8001FFD0(int index, int formatId, void *buffer, int bufferSize) {
+void formatTipMessage(int index, int formatId, void *buffer, int bufferSize) {
     /* Format a 1-based index into the buffer, selecting a format string by ID from lbl_802FE138 offsets. */
     char *base = lbl_802FE138;
     switch (formatId) {
@@ -1108,7 +1108,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
      * random, avoiding an immediate repeat of the last tip. */
     tipCount = 0;
     for (;;) {
-        fn_8001FFD0(tipCount, formatId, s_tipTextBuffer, 0x40);
+        formatTipMessage(tipCount, formatId, s_tipTextBuffer, 0x40);
         if (fn_80131264(s_tipTextBuffer) == 0) break;
         tipCount++;
     }
@@ -1120,7 +1120,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
         scratch++;
     } while (scratch < 10);
     s_lastTipIndex = value;
-    fn_8001FFD0(value, formatId, s_tipTextBuffer, 0x40);
+    formatTipMessage(value, formatId, s_tipTextBuffer, 0x40);
     s_tipTextId = getLocalizedText(s_tipTextBuffer);
 }
 #pragma cplusplus off
