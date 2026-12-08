@@ -369,7 +369,7 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
 }
 #pragma scheduling on
 #pragma pop
-void *fn_8024E818(void *object, s32 destroyFlag) {
+void *destroyMenuScreen(void *object, s32 destroyFlag) {
     /* Destructor-like teardown: clear a global state word, optionally run two vtable-staged
        cleanup sequences releasing associated resources/refcounts, and conditionally perform a
        final delete/free step based on destroyFlag. */
