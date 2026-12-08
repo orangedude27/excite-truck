@@ -30,19 +30,19 @@ static inline void b5_dispatch_nonnull(void *obj) {
  * Finally record arg0 as the last dispatch time. */
 void dispatchBgTasks(int nowMs) {
 #pragma scheduling 603
-    unsigned char *entry;
+    unsigned char *taskEntry;
     int taskIndex;
     int scanIndex;
     int taskCount;
 
     ((unsigned char *)gBgTaskTable)[0] = 1;
-    entry = (unsigned char *)gBgTaskTable + 8;
-    for (taskIndex = 0; taskIndex < gBgTaskTable[1]; entry += 16, taskIndex++) {
-        void (*func)(void) = *(void (**)(void))entry;
+    taskEntry = (unsigned char *)gBgTaskTable + 8;
+    for (taskIndex = 0; taskIndex < gBgTaskTable[1]; taskEntry += 16, taskIndex++) {
+        void (*func)(void) = *(void (**)(void))taskEntry;
         if (func != 0) {
             func();
         } else {
-            void *obj = *(void **)(entry + 4);
+            void *obj = *(void **)(taskEntry + 4);
             if (obj != 0) {
                 b5_dispatch(obj);
             }
@@ -59,13 +59,13 @@ void dispatchBgTasks(int nowMs) {
                     if (((unsigned char *)gBgTaskTable)[0] != 0) {
                         scanEntry[20] = 1;
                     } else {
-                        int last = *(volatile int *)&gBgTaskTable[1] - 1;
-                        unsigned char *src = (unsigned char *)gBgTaskTable + last * 16;
-                        *(volatile int *)&gBgTaskTable[1] = last;
-                        *(int *)(scanEntry + 8) = *(int *)(src + 8);
-                        *(int *)(scanEntry + 12) = *(int *)(src + 12);
-                        *(int *)(scanEntry + 16) = *(int *)(src + 16);
-                        scanEntry[20] = src[20];
+                        int lastIndex = *(volatile int *)&gBgTaskTable[1] - 1;
+                        unsigned char *lastEntry = (unsigned char *)gBgTaskTable + lastIndex * 16;
+                        *(volatile int *)&gBgTaskTable[1] = lastIndex;
+                        *(int *)(scanEntry + 8) = *(int *)(lastEntry + 8);
+                        *(int *)(scanEntry + 12) = *(int *)(lastEntry + 12);
+                        *(int *)(scanEntry + 16) = *(int *)(lastEntry + 16);
+                        scanEntry[20] = lastEntry[20];
                     }
                 }
             } else {
