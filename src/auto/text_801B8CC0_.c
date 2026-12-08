@@ -431,7 +431,7 @@ extern "C" void fn_801B916C(void *arg0) {
     void *obj;
     int id;
     char *p;
-    int *s;
+    register int *slots;
     int i;
     int sentinel;
     float frequency;
@@ -452,12 +452,14 @@ extern "C" void fn_801B916C(void *arg0) {
         have_object:
             if (obj != 0) {
                 id = *(int *)((char *)obj + 0x1EC);
-                if (*(int *)(p + 0x74) == id)
-                    *(int *)(p + 0x74) = sentinel;
-                s = (int *)(p + 0x8C);
-                if (*(s + 0) == id) *(s + 0) = sentinel;
-                if (*(s + 6) == id) *(s + 6) = sentinel;
-                if (*(s + 12) == id) *(s + 12) = sentinel;
+                {
+                    int s;
+                    slots = (int *)(p + 0x74);
+                    for (s = 0; s < 4; s++) {
+                        if (slots[0] == id) slots[0] = sentinel;
+                        slots += 6;
+                    }
+                }
                 *(int *)(p + 0x74) = id;
                 *(float *)(p + 0x78) = frequency;
                 {
