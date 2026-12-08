@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned char lbl_802FE850[];
+extern unsigned char __current_locale[];
 #pragma scheduling invalid_target
 /* mbtowc: tail-call the current locale's mbtowc hook (ctype_cmpts +0x20). */
 int fn_80024BD4(short *pwc, const char *s, int n) {
@@ -13,7 +13,7 @@ int fn_80024BD4(short *pwc, const char *s, int n) {
         char pad[0x38];
         struct CtypeCmpts *ctypeCmpts;
     };
-    return ((struct Locale *)lbl_802FE850)->ctypeCmpts->mbtowc(pwc, s, n);
+    return ((struct Locale *)__current_locale)->ctypeCmpts->mbtowc(pwc, s, n);
 }
 #pragma scheduling on
 /* __mbtowc_noconv: convert a single byte to a wide char without charset conversion. */

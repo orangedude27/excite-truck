@@ -3,7 +3,7 @@
 
 /* Global locale state: +0x38 holds the active locale, whose +0x10 is the
  * character collation table used by the comparison below. */
-extern unsigned char lbl_802FE850[];
+extern unsigned char __current_locale[];
 /* Locale-aware strncmp: compare up to n bytes of two strings through the active
  * locale's collation table, returning -1, 0, or 1. */
 int fn_800248A4(unsigned char *str1, unsigned char *str2, int n)
@@ -13,7 +13,7 @@ int fn_800248A4(unsigned char *str1, unsigned char *str2, int n)
     register int c2;
     register signed char sc1;
     register unsigned char skip;
-    locale = *(int *)(lbl_802FE850 + 0x38);
+    locale = *(int *)(__current_locale + 0x38);
     while (n > 0) {
         skip = (c1 = (signed char)*str1, str1++, c1 < 0 || c1 >= 256);
         c1 = (skip != 0) ? c1 : (unsigned char)*(unsigned char *)(*(int *)(locale + 0x10) + c1);

@@ -206,14 +206,14 @@ extern "C" void fn_8012A46C(void *data, const char *label) {
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 extern "C" s32 fn_8012A470(void *arg0, s32 arg1, void *arg2, void *arg3) {
-#pragma scheduling 603
+#pragma scheduling invalid_target
     register const char *strings = lbl_8032A630;
     register char *buffer;
     s32 result;
 
     buffer = (char *)arg3 + *(s32 *)((char *)arg2 + 0x2C) - 8;
     *(void **)((char *)arg2 + 0x3C) = buffer;
-    fn_8012A46C(buffer + 8, &lbl_8032A630[0]);
+    fn_8012A46C(buffer + 8, strings);
     result = (u32)__cntlzw((u32)*(s32 *)((char *)arg2 + 0x30) -
                            (u32)computeCRC32((char *)*(void **)((char *)arg2 + 0x3C) + 8,
                                             *(s32 *)((char *)arg2 + 0x28))) >> 5;
@@ -345,7 +345,7 @@ extern "C" s32 FileLookup(void);
 extern "C" s32 fn_802E37C4(void);
 extern "C" void closeFileHandle(s32 *);
 extern "C" s32 fn_802E4CA8(void *, s32, s32);
-extern "C" s32 fn_802E7354(void *);
+extern "C" s32 findOrAddStreamEntry(void *);
 extern "C" s32 getStreamEntryInfo(s32, s32 *, s32 *);
 #pragma scheduling off
 extern "C" void fn_8012A7FC(void) {
@@ -614,7 +614,7 @@ extern "C" s32 fn_8012AC28(s32 parser, s32 outSize) {
     s32 streamIndex;
     startSector = -1;
     fn_802E4CA8(&name[0], parser, 0x104);
-    streamIndex = fn_802E7354(&name[0]);
+    streamIndex = findOrAddStreamEntry(&name[0]);
     if (streamIndex != -1) {
         getStreamEntryInfo(streamIndex, &startSector, &size);
         if (outSize != 0) *(s32 *)outSize = size;
@@ -636,24 +636,25 @@ extern "C" s32 fn_8012ACA0(void *arg0, void *arg1, s32 arg2) {
     char sp10[128];
     s32 spC;
     u8 sp8;
-    register u8 *temp_r3_3;
-    register const char *messages = (const char *)lbl_8032A630;
+    u8 *messages = (u8 *)lbl_8032A630;
     char *var_r4;
     s32 var_r5;
     char *var_r6;
     char *var_r4_2;
     s32 var_r5_2;
     char *var_r6_2;
+    u8 *var_r31;
+    register u8 *temp_r26;
     s32 var_r25;
     u32 var_r24, var_r26;
     u8 temp_r3, temp_r3_2;
     u8 temp_r4, temp_r4_2, temp_r4_3, temp_r4_4, temp_r4_5;
     u8 temp_r4_6, temp_r4_7, temp_r4_8, temp_r4_9, temp_r4_10;
     u32 temp_r4_11;
-    u8 *temp_r26, *var_r25_2, *var_r31;
+    u8 *temp_r3_3;
+    u8 *var_r25_2;
     char *dot;
-    s8 temp;
-    if (lbl_8055DFFC == 0) Abend_Panic(messages + 0x1D0, arg0);
+    if (lbl_8055DFFC == 0) Abend_Panic((const char *)(messages + 0x1D0), arg0);
     var_r4 = (char *)arg0; var_r6 = sp10; var_r5 = 0x80;
     goto loop_5_copy;
 loop_5_limit:
@@ -664,8 +665,7 @@ loop_5_limit:
 loop_5_copy:
     temp_r3 = *var_r4++;
     *var_r6++ = temp_r3;
-    temp = (s8)temp_r3;
-    if (temp != 0) goto loop_5_limit;
+    if ((s8)temp_r3 != 0) goto loop_5_limit;
 loop_5_done:
     dot = gameStrrchr(sp10, 0x2E);
     if ((s8)*dot != 0) {
@@ -716,13 +716,13 @@ loop_23:
 loop_23_test:
         if (var_r26 < *(u32 *)(temp_r3_3 + 0xC)) goto loop_23;
     }
-    if (temp_r3_3 == 0) Abend_Panic(messages + 0x200, arg0);
-    if (*(u32 *)(temp_r3_3 + 8) != *(u32 *)((u8 *)arg0 + 0x7C))
-        Abend_Panic(messages + 0x228, arg0);
-    if (*(u32 *)(temp_r3_3 + 0xC) != *(u32 *)((u8 *)arg0 + 0x88))
-        Abend_Panic(messages + 0x258, arg0);
-    if (*(u32 *)(temp_r3_3 + 0x10) != *(u32 *)((u8 *)arg0 + 0x8C))
-        Abend_Panic(messages + 0x288, arg0);
+    if (temp_r3_3 == 0) Abend_Panic((const char *)(messages + 0x200), arg0);
+    if (*(u32 *)((u8 *)arg0 + 0x7C) != *(u32 *)(temp_r3_3 + 8))
+        Abend_Panic((const char *)(messages + 0x228), arg0, *(u32 *)((u8 *)arg0 + 0x7C), *(u32 *)(temp_r3_3 + 8));
+    if (*(u32 *)((u8 *)arg0 + 0x88) != *(u32 *)(temp_r3_3 + 0xC))
+        Abend_Panic((const char *)(messages + 0x258), arg0, *(u32 *)((u8 *)arg0 + 0x88), *(u32 *)(temp_r3_3 + 0xC));
+    if (*(u32 *)((u8 *)arg0 + 0x8C) != *(u32 *)(temp_r3_3 + 0x10))
+        Abend_Panic((const char *)(messages + 0x288), arg0, *(u32 *)((u8 *)arg0 + 0x8C), *(u32 *)(temp_r3_3 + 0x10));
     temp_r26 = temp_r3_3 + 0x14; var_r31 = temp_r26; var_r25 = 1; var_r24 = 0;
     goto loop_37_test;
 loop_37:

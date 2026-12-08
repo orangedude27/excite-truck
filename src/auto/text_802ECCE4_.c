@@ -1,8 +1,8 @@
 #include "types.h"
 // Symbol guide (the project cannot rename game symbols yet): copyMovieName
 // (fn_802ECCE4), initMovieRecord (fn_802ECD68), popSingleMovie (fn_802ECDF4),
-// playSingleMovie (fn_802ECE48), fn_802ECEC0 (stops the current movie),
-// playUiSingleMovie (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
+// playSingleMovie (fn_802ECE48), retireSingleMovie (stops the current movie),
+// playUiSingleMovie (playUiSingleMovie), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
 // movieNameMatches (movieMatchesName), playMovie (moviePlay), destroyMovie
 // (movieDestroy), setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -39,14 +39,14 @@ extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted
 #pragma dont_inline fn_802ECD68
 #pragma dont_inline fn_802ECDF4
 #pragma dont_inline fn_802ECE48
-#pragma dont_inline fn_802ECEC0
+#pragma dont_inline retireSingleMovie
 #pragma dont_inline fn_802ECF04
 extern void fn_802ECCE4(char *, void *, s32);
 extern s32 stricmp(const char *, const char *);
 extern s32 fn_802ECEEC(void);
 // fn_802ECE48 declared at its definition below
 extern s32 fn_802ECDF4(void);
-// fn_802ECEC0 declared at its definition below
+// retireSingleMovie declared at its definition below
 extern char *lbl_8055D300; /* points at "uisingle": the movie to play when none was asked for */
 extern void *operatorNew(s32, const char *);
 extern s32 fn_802ECD68(void *, void *, s32);
@@ -123,14 +123,14 @@ s32 fn_802ECE48(char *movieName) {
 #pragma dont_inline on
 /* Retire the current single movie: tail-call fn_802ECDF4 to pop the list head,
  * returning nonzero when a movie was removed. */
-s32 fn_802ECEC0(void) {
+s32 retireSingleMovie(void) {
     return fn_802ECDF4();
 }
 #pragma dont_inline reset
 
 /* Stop the current single movie, then play the "uisingle" movie on its own. */
 void playUiSingleMovie(void) {
-    fn_802ECEC0();
+    retireSingleMovie();
     fn_802ECE48(lbl_8055D300);
 }
 
