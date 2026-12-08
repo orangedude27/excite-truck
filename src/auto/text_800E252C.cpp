@@ -1591,7 +1591,7 @@ extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
 #pragma optimize_for_size on
-extern "C" void axManagerShutdownEffect(void *manager, int bus) {
+/* AxManager::ShutdownEffect: shuts down every effect on one aux bus's FxList (FxBase's third virtual slot is Shutdown), clears the list, then unregisters that bus's aux callback. The bounds assert belongs to GetEffectList (AxManager.h:189). */ extern "C" void axManagerShutdownEffect(void *manager, int bus) {
     /* AxManager::ShutdownEffect: shuts down every effect on one aux bus's FxList
      * (FxBase's third virtual slot is Shutdown), clears the list, then unregisters
      * that bus's aux callback.  The bounds assert is GetEffectList's, AxManager.h:189. */
