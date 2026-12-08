@@ -4154,7 +4154,7 @@ extern "C" void *fn_8021EB9C(void *self, s32 deletingFlag) {
 
 extern "C" void gxCanvasSetClipRect(s32, s32, s32, s32, s32);
 extern "C" void fn_80228DC4(s32, s32, s32, s32, s32, s32);
-extern "C" void fn_8022B390(s32, s32, s32, s32*, s32*);
+extern "C" void measureTextEndPosition(s32, s32, s32, s32*, s32*);
 extern "C" void gxDrawLine(s32, s32, s32, s32, s32, s32);
 extern "C" void gxCanvasResetClipRect(s32);
 extern "C" s32 lbl_8055FBF8;
@@ -4176,7 +4176,7 @@ extern "C" s32 lbl_8055FBF8;
     gxCanvasSetClipRect(canvas, posX_3, posY_3, posX_3 + ((Vf78*)box)->get(), *(s32*)((u8*)box+0x10));
     UIStyle_drawText(*(s32*)((u8*)box+0xA58),*(s32*)((u8*)box+4),*(s32*)((u8*)box+8),*(s32*)((u8*)box+0xA54),(*(u8*)((u8*)box+0x19)!=0));
     if (*(u8*)((u8*)box+0x19)) {
-        fn_8022B390(*(s32*)((u8*)box+0xA58),*(s32*)((u8*)box+0xA54),*(s32*)((u8*)box+0x250),&outX,&outY);
+        measureTextEndPosition(*(s32*)((u8*)box+0xA58),*(s32*)((u8*)box+0xA54),*(s32*)((u8*)box+0x250),&outX,&outY);
         drawY = outY + *(s32*)((u8*)box+8);
         drawX = outX + *(s32*)((u8*)box+4);
         ((void(*)(s32,s32,s32,s32,s32))gxDrawLine)(drawX,drawY+2,drawX,drawY+0xC,lbl_8055FBF8);

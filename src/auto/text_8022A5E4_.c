@@ -104,7 +104,7 @@ extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
 extern int fn_800241CC(int);
-extern void fn_8022B390(const char *, const char *, int, int *, int *);
+extern void measureTextEndPosition(const char *, const char *, int, int *, int *);
 void fn_8022A5E4(void) {
 #pragma scheduling invalid_target
     extern unsigned char lbl_80497D68[];
@@ -550,7 +550,7 @@ extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
 extern int fn_800241CC(int);
-extern void fn_8022B390(const char *, const char *, int, int *, int *);
+extern void measureTextEndPosition(const char *, const char *, int, int *, int *);
 #pragma push
 #pragma use_lmw_stmw off
 /* Returns the character index in `text` whose measured cursor position is closest to (`targetX`, `targetY`) in Manhattan distance. */
@@ -560,7 +560,7 @@ int fn_8022B2D4(int textContext, const char *text, int targetX, int targetY) {
 body: {
         int cursorX, cursorY;
         int distance;
-        fn_8022B390((const char *)textContext, text, charIndex, &cursorX, &cursorY);
+        measureTextEndPosition((const char *)textContext, text, charIndex, &cursorX, &cursorY);
         distance = fn_800241CC(cursorX - targetX) + fn_800241CC(cursorY - targetY);
         if (bestDistance < 0 || distance < bestDistance) {
             bestIndex = charIndex;
@@ -576,7 +576,7 @@ check:
 extern int fontStringWidth(int *, const char *);
 extern int fontLineHeight(int *);
 /* Advances a cursor position over up to maxChars of text in the current UI font context, measuring glyph advance/newline height via the vector or bitmap font. */
-void fn_8022B390(const char *unusedLabel, const char *text, int maxChars, int *outX, int *outY) {
+void measureTextEndPosition(const char *unusedLabel, const char *text, int maxChars, int *outX, int *outY) {
     union LocalChar {
         short half;
         char byte;
