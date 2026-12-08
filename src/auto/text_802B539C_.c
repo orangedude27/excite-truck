@@ -23,11 +23,11 @@ int RegisterTextureByName(int, int);
 extern void releaseValueFile(int);
 extern void fn_802C6CF8(void);
 /* UMat ("unified material") resource lists: an array of `count` entries.
- * lbl_804BE454 holds the archives loadUMatArchives opened (umat.val and the
+ * s_umatArchives holds the archives loadUMatArchives opened (umat.val and the
  * "include" archives it pulls in); lbl_804BE4AC holds the
  * "unified_material_set" items fn_802B58E0 collected out of them. */
 struct UMatList { void *entries; unsigned int count; };
-#define UMatArchives   lbl_804BE454 /* struct UMatList of archive managers */
+#define UMatArchives   s_umatArchives /* struct UMatList of archive managers */
 #define UMatSetList    lbl_804BE4AC /* struct UMatList of material sets */
 #define sGlobalParameters s_globalParametersItem /* the archive's "global_parameters" item */
 
@@ -44,7 +44,7 @@ struct UMatSet {
 };                      /* 0x30 bytes */
 
 __declspec(section ".data") extern struct UMatList lbl_804BE4AC;
-__declspec(section ".data") extern struct UMatList lbl_804BE454;
+__declspec(section ".data") extern struct UMatList s_umatArchives;
 void* fn_802B59A4(unsigned int);
 
 int fn_802B539C(int handle) {
@@ -124,8 +124,8 @@ extern "C" int loadUMatArchives(const char *resourcePath) {
         (void (*)(void *))getQuietValueFile, (void *)resourcePath);
     if (manager == 0)
         goto report_error;
-    list = &lbl_804BE454;
-    entries = (void **)lbl_804BE454.entries;
+    list = &s_umatArchives;
+    entries = (void **)s_umatArchives.entries;
     count = list->count++;
     index = 0;
     entries[count] = manager;
