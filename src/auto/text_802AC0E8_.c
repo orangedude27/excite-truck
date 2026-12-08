@@ -108,8 +108,9 @@ extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
 /* Read a segment's "t" (time) attribute: resolve its string through the root attribute set's
    float entries (or atof). A leading '+' makes the value relative to baseTime; otherwise the
    attribute is an absolute start time counted from zero. Returns baseTime (or 0) when the
-   segment has no "t" attribute. */
-extern "C" float Anim_GetStartTime(void *segment, void *root, float *baseTime) {
+       segment has no "t" attribute. */
+/* (time attribute reader of the segment/root attribute interfaces) */
+extern "C" float animGetStartTime(void *segment, void *root, float *baseTime) {
     struct SegmentAttrs {
         virtual void v0();
         virtual int hasKey(const char *);
@@ -156,12 +157,12 @@ extern "C" float Anim_GetStartTime(void *segment, void *root, float *baseTime) {
 #pragma pop
 #pragma cplusplus off
 
-extern float Anim_GetStartTime(void *, void *, float *);
+extern float animGetStartTime(void *, void *, float *);
 /* Read a segment's "t" (time) attribute as an offset from the previous segment's start.
-   Forwards to Anim_GetStartTime (the time-attribute reader), which resolves named times via
+   Forwards to animGetStartTime (the time-attribute reader), which resolves named times via
    the root attribute set and applies a leading '+' as a relative offset to baseTime. */
 float Anim_GetRelativeStartTime(void *segment, void *root, float *baseTime) {
-    return Anim_GetStartTime(segment, root, baseTime);
+    return animGetStartTime(segment, root, baseTime);
 }
 
 /* Initialize the animation state globals (count/index/timestamps and playback flag). */
@@ -226,7 +227,7 @@ int fn_802AC4A8(const char *name, int table)
     extern void *loadFontTexture(const char *);
     extern void Abend_Log(const char *, ...);
     extern void Abend_Panic(const char *, ...);
-    extern float Anim_GetStartTime(void *, void *, float *);
+    extern float animGetStartTime(void *, void *, float *);
     extern float Anim_GetRelativeStartTime(void *, void *, float *);
     extern void *fn_8002F37C(void *, void *, void *, int, int);
     extern double mslSqrt(double);
@@ -395,7 +396,7 @@ copied:
         def2.x = zero;
         def2.y = zero;
         origin = ((Vec2DefFn)(*(void ***)e)[16])(e, lbl_8055CCF8, def2);
-        base = Anim_GetStartTime(e, root, 0);
+        base = animGetStartTime(e, root, 0);
         numSegs = 0;
         {
             void *s;
