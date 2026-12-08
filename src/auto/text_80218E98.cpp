@@ -5139,7 +5139,7 @@ extern "C" void fn_802208EC(void *widget) {
     }
 }
 
-extern "C" s32 fn_80220948(void *menu, s32 msg) {
+extern "C" s32 handleMenuNavigation(void *menu, s32 msg) {
     // Validate cached selection state pointer before handling menu navigation.
     s32 *selection = *(s32 **)((u8 *)menu + 0x25C);
     if (selection == 0)
