@@ -23003,7 +23003,7 @@ extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2)
 }
 
 #pragma push
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
     ARCDir dir;
     ARCDirEntry entry;
