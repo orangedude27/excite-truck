@@ -985,10 +985,10 @@ void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex)
 void createSmallFireSmoke(int *);
 /* Constructs the "misc smoke man" object: creates its two smoke effects —
  * "small fire smoke" in the first slot (createSmallFireSmoke) and "large fire smoke" in
- * the second (fn_80289D94) — then returns the object. */
+ * the second (createLargeFireSmoke) — then returns the object. */
 int fn_80289BE8(int object) {
     createSmallFireSmoke((int *)object);
-    fn_80289D94(object);
+    createLargeFireSmoke(object);
     return object;
 }
 
@@ -1019,7 +1019,7 @@ extern float lbl_80564308;
      * lfs order below is kept); createParticleEffect builds the effect from it, naming it
      * lbl_80348B44 and taking its texture from smokeTexName ("smoke.tex").
      * arg0 is the first of the two effect slots of the "misc smoke man" object
-     * fn_80289BE8 creates (fn_80289D94 puts "large fire smoke" in the second). */
+     * fn_80289BE8 creates (createLargeFireSmoke puts "large fire smoke" in the second). */
     SmokeEffectArgs frame;
     register float negPoint75;
     register float point75;
@@ -1095,7 +1095,7 @@ extern float lbl_80564308;
 extern char lbl_80348B58[];
 extern float f_3_0, f_neg_0_15, lbl_805642B8, lbl_805642D8;
 extern float lbl_80564308, lbl_8056430C, lbl_80564310;
-int fn_80289D94(void *effectSlots) {
+int createLargeFireSmoke(void *effectSlots) {
     /* Create the "large fire smoke" effect (name lbl_80348B58) and store its handle in the
      * second slot (+4) of the "misc smoke man" object built by fn_80289BE8. The 0x8C-byte
      * nw4r::ef create-args block at frame.sp20 is cleared by clearEffectArgs, then filled here
