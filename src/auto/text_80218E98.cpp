@@ -1766,7 +1766,7 @@ extern "C" void fn_8021ACC0(void *widget, s32 value) {
 #pragma scheduling invalid_target
 /* Draw an animated image widget: pick a frame index from its state flags, wrap
  * it to the image's frame count, then draw centred on the screen at its position. */
-extern "C" void fn_8021AD10(void *arg0) {
+extern "C" void drawAnimatedImageWidget(void *arg0) {
     s32 value;
     s32 screenX;
     s32 screenY;
