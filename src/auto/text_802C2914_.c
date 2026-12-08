@@ -17,7 +17,7 @@ void fn_802C2914(void *node) {
 
 /* Unlink `node` from the lbl_8055FB80 list if present, optionally free it,
    and return the original pointer. */
-int fn_802C2930(void *node, int shouldFree) {
+int removeFromList(void *node, int shouldFree) {
     void *cur;
     void **link;
     if (node != 0) {

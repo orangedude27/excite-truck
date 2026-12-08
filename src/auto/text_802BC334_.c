@@ -1086,7 +1086,7 @@ extern "C" void deleteThreads__6SystemFv_802BDCA4(void **threadSlot) {
 }
 #pragma cplusplus reset
 #pragma pop
-void fn_802C2930(void*, unsigned int);
+void removeFromList(void*, unsigned int);
 #pragma push
 #pragma scheduling invalid_target
 /* Release the pointer list stored at *slot (an owner's +4 / +8 subobject slot, see
@@ -1129,7 +1129,7 @@ int fn_802BD070(void *slot) {
  * shouldDelete=0, then if requested frees this object. Returns this. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802BDCFC(long self, long shouldDelete) {
     if (self != 0) {
-        fn_802C2930((void *)self, 0);
+        removeFromList((void *)self, 0);
         if (shouldDelete > 0) {
             fn_80128668((void *)self);
         }

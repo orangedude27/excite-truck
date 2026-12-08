@@ -28,7 +28,7 @@ extern "C" char gRingChallengeControllerVtbl[];
 extern "C" void fn_80128670(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
-extern "C" void fn_802C2930(void *, s32);
+extern "C" void removeFromList(void *, s32);
 extern "C" void *fn_8000AC38(void);
 extern "C" void *getQuietValueFile(void);
 extern "C" s32 countAvailableRingSets(void);
@@ -589,7 +589,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         }
         /* the original tests the field's address, which is never null */
         if ((u32)object + 0x14 != 0) releaseValueFile((s32)self->obstacleTable);
-        fn_802C2930(object, 0); /* unlink from the dispatch list, keep the memory */
+        removeFromList(object, 0); /* unlink from the dispatch list, keep the memory */
         if (freeFlag > 0) fn_80128668(object);
     }
     return object;
@@ -1410,7 +1410,7 @@ extern "C" void shutdownModelSubsystem(void);
 extern "C" void fn_80128670(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
-extern "C" void fn_802C2930(void *, s32);
+extern "C" void removeFromList(void *, s32);
 extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma cplusplus on
 #pragma scheduling 603
@@ -1457,7 +1457,7 @@ object = *(VObj **)((u8 *)master + 0x94); if (object != 0) { if (object != 0) ob
    object = *(VObj **)((u8 *)master + 0x4C);
    if (object != 0) { fn_80128670(*(s32 *)((u8 *)object + 0xC)); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    if ((u8 *)master + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)master + 0x44));
-   fn_802C2930((u8 *)master + 0x30, 0);
+   removeFromList((u8 *)master + 0x30, 0);
   }
   if ((u8 *)master + 4 != 0) { if ((u8 *)master + 4 != 0) { *(s32 *)((u8 *)master + 4) = 0; *(s32 *)((u8 *)master + 8) = 0; *(s32 *)((u8 *)master + 0xC) = 0; } }
   if (shouldDelete > 0) fn_80128668(master);
