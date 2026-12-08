@@ -1813,7 +1813,7 @@ done:
 extern f32 lbl_805629E4, lbl_805629F0, lbl_805629FC, lbl_80562A10, lbl_80562A14, lbl_80562A18;
 extern s32 lbl_802F9930[3];
 __declspec(section ".sdata") extern char lbl_8055AB38[];
-extern f32 fn_801E7E24(void);
+extern f32 readFrameTime(void);
 extern s32 fn_8026B0C0(s32);
 extern s32 fn_80204CF0(s32, s32, s32 *);
 extern void fn_80148070();
@@ -1842,7 +1842,7 @@ void fn_801CD970(int arg0) {
     manager = (StatHandler *)lbl_8055E884;
     if (*(s32 *)((char *)manager + 0x40) == 0) return;
     if (manager->freeList == 0) return;
-    delta = fn_801E7E24(); threshold = lbl_805629FC; active = 1; zero = 0;
+    delta = readFrameTime(); threshold = lbl_805629FC; active = 1; zero = 0;
     goto check_head;
 process_item:
     if (fn_8026B0C0(arg0) != 0) {

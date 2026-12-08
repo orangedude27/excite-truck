@@ -6,7 +6,7 @@
 extern void fn_8028C8BC(void);
 
 struct Vec3i { s32 a, b, c; };
-extern f32 fn_801E7E24(void);
+extern f32 readFrameTime(void);
 extern s32 fn_80287B5C(s32);
 extern f32 randFloatBetween(f32, f32);
 extern void PSVECNormalize(f32 *, f32 *);
@@ -574,7 +574,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
     f32 k31, k30, k29, k28, k27, k26, k25, k24, k23;
     ent = (u8 *)arg0;
     n = arg1;
-    if ((f32)__fabs(fn_801E7E24()) <= lbl_80558DC4[0]) return;
+    if ((f32)__fabs(readFrameTime()) <= lbl_80558DC4[0]) return;
     pv = &a2;
     tbl_base = (u8 *)terrainChunkTable;
     k23 = lbl_80564334;
@@ -1185,7 +1185,7 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0)
 }
 #pragma pop
 
-extern f32 fn_801E7E24(void);
+extern f32 readFrameTime(void);
 extern f32 lbl_80564328, kScalarOne, lbl_80564338, gravityAccel;
 #pragma scheduling on
 void fn_8028BFEC(s32 arg0) {
@@ -1205,7 +1205,7 @@ void fn_8028BFEC(s32 arg0) {
     f32 f8;
     volatile f32 temp[3];
     elapsed = getGameTimeSeconds() - list->time;
-    time = fn_801E7E24();
+    time = readFrameTime();
     f7 = lbl_80564338 * (gravityAccel * time);
     f8 = kScalarOne - (lbl_80564328 * time);
     out = list->data;
@@ -1268,7 +1268,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
     return;
   }
   t = getGameTimeSeconds();
-  now = fn_801E7E24();
+  now = readFrameTime();
   for (i = 0; i < 9; i++)
   {
     ((s32 *) s.m)[i] = ((s32 *) a2)[i];
@@ -1431,7 +1431,7 @@ void fn_8028C92C(void *emitter) {
  * older than shardLifetime, applies velocity damping and gravity, advances
  * positions by the frame delta, and compacts the survivors to the front. */
 extern "C" void updateGlassShards(s32 listArg) {
-  extern f32 fn_801E7E24(void);
+  extern f32 readFrameTime(void);
   extern f32 kScalarOne, gravityAccel, shardLifetime, gravityDrag;
   struct Vec3 { f32 x, y, z; };
   struct Entry { struct Vec3 pos; struct Vec3 vel; struct Vec3 spin; f32 spawnTime; };
@@ -1448,7 +1448,7 @@ extern "C" void updateGlassShards(s32 listArg) {
   f32 damping;
   f32 gravityStep;
   ageCutoff = getGameTimeSeconds() - shardLifetime;
-  deltaTime = fn_801E7E24();
+  deltaTime = readFrameTime();
   gravityScale = gravityAccel * deltaTime;
   gravityStep = gravityDrag * gravityScale;
   outEntry = list->data;

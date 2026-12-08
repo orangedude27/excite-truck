@@ -91,7 +91,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void* fn_8029B9A4(void*, int);
   extern "C" void* __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(void*, int);
   extern "C" void fn_80128668(void*);
-  extern "C" float fn_801E7E24(void);
+  extern "C" float readFrameTime(void);
     extern "C" void fn_80298B48(void*);
     extern "C" void fn_802976DC(void);
     extern "C" void fn_80128670(int);
@@ -323,7 +323,7 @@ extern "C" void fn_80298124(void) {
 
 extern "C" void fn_80298160(void) {
     /* Run per-frame updates for several global subsystems when the global time delta is non-zero. */
-    float timeDelta = fn_801E7E24();
+    float timeDelta = readFrameTime();
     if (!((float)__fabs((double)timeDelta) <= lbl_80558DC4)) {
         fn_80298B48(lbl_8055F7C8);
         fn_8029BDC4(lbl_8055F7DC);
@@ -384,7 +384,7 @@ extern void* lbl_8055F7D8;
 extern "C" void updateEmitterSlot(void*, void*, float);
 extern "C" void tickEmitterSlotPool(void *slotPool) {
     /* Updates each active (+0x28 != 0) 0x2C-byte slot in the 4-slot pool for the current frame delta time. */
-    float deltaTime = fn_801E7E24();
+    float deltaTime = readFrameTime();
     void *slot = slotPool;
     int i = 0;
     do {
@@ -995,7 +995,7 @@ extern "C" void fn_80299504(void* manager) {
 #pragma scheduling invalid_target
 extern "C" void fn_80299544(void *arg0)
 {
-  float dt = fn_801E7E24();
+  float dt = readFrameTime();
   float f2, f4, f5, f6;
   char *p = (char *) arg0;
   f5 = lbl_80564590;
@@ -2523,7 +2523,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
         goto done;
     }
     if ((state & 0xF) != 2) goto done;
-    float deltaTime = fn_801E7E24();
+    float deltaTime = readFrameTime();
     float threshold = lbl_8056459C;
     float currentTime = *(float *)(record + 0xC);
     float elapsed = currentTime - deltaTime;
@@ -2780,7 +2780,7 @@ extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float
 #pragma use_lmw_stmw off
 /* Updates per-entry animation/effect state for a batch of entries when delta time is non-zero. */
 extern "C" void fn_8029C084(void *arg0, int arg1) {
-    float temp_f31 = fn_801E7E24();
+    float temp_f31 = readFrameTime();
     if ((float)__fabs((double)temp_f31) <= lbl_80558DC4) {
         return;
     }

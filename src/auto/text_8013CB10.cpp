@@ -296,7 +296,7 @@ static inline u8 *NextPathNode(u8 *self, u8 *item) {
     PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
     return (PathNode *)item == last ? (u8 *)PathGroupAt(self)->nodes : item + 0x24;
 }
-extern "C" f32 fn_801E7E24(void);
+extern "C" f32 readFrameTime(void);
 extern "C" void fn_802981F8(void *);
 extern "C" f32 *DrawList_getCurrentMatrix(void);
 extern "C" s32 GetPlayerCarIndex(s32);
@@ -1703,7 +1703,7 @@ extern "C" void fn_8013ED74(void *arg0) {
         }
     }
     if (list.count > 0) {
-        f32 v = fn_801E7E24();
+        f32 v = readFrameTime();
         if (!((f32)__fabs((f64)v) <= *(f32 *)&lbl_80558DC4)) {
             u32 pp;
             s32 off;

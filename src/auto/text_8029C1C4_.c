@@ -53,7 +53,7 @@ extern void fn_80128670(int);
 extern void fn_80128668(void *);
 extern unsigned char lbl_80349780[];
 extern float lbl_80564648;
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 extern void fn_8029D574(int);
 extern float lbl_80558DC4;
 extern void fn_8029C570(void);
@@ -98,7 +98,7 @@ void fn_8029C22C(void) {
 /* Step every registered 3D water pool when the frame delta time is non-negligible (|dt| > epsilon). */ void WaterPool_StepAll(void) {
     int *poolSlot;
     int index;
-    float frameTime = fn_801E7E24();
+    float frameTime = readFrameTime();
     if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {
         poolSlot = (int *)&waterPools;
         for (index = 0; index < numWaterPools; index++) {
@@ -203,7 +203,7 @@ typedef struct NearObject {
    splash particles are also emitted from the object (emitWaterSplashes).
    Nothing happens while the frame time is zero (game standing still). */
 void waterSplashCallback(void *records, int recordCount) {
-    extern float fn_801E7E24(void);
+    extern float readFrameTime(void);
     extern void WaterPool_VehicleSplash(int, void **);
     extern void fn_8029EA34(void *, void **);
     extern void emitWaterSplashes(void *);
@@ -220,7 +220,7 @@ void waterSplashCallback(void *records, int recordCount) {
     int shallow;
 
     maxDistance = maxSplashDistance;
-    frameTime = fn_801E7E24();
+    frameTime = readFrameTime();
     if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {  /* 1.19e-7 */
         minSpeed = minSplashSpeed;
         numObjects = 0;
@@ -1249,7 +1249,7 @@ void fn_8029DDB8(void *arg0)
   float result;
   scale = lbl_80564634 * (*((float *) (base + 0x20)));
   center = lbl_8056462C + scale;
-  amp = ((float (*)(float, float)) fn_801E7E24)(scale, lbl_80564634);
+  amp = ((float (*)(float, float)) readFrameTime)(scale, lbl_80564634);
   y = 1;
   coeff = lbl_80564694 * (lbl_80564658 - (*((float *) (base + 0x1C))));
   amp = coeff * amp;
@@ -1297,7 +1297,7 @@ void fn_8029DDB8(void *arg0)
 }
 #pragma pop
 
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 extern void fn_8029D574(int);
 extern float lbl_80558DC4;
 extern void fn_8029C570(void);
@@ -1990,7 +1990,7 @@ void fn_8029EF54(void *object) {
 int fn_8029EF60(void *effect) {
     return *(unsigned char *)((char *)effect + 0x68);
 }
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 extern void fn_8029D574(int);
 extern float lbl_80558DC4;
 extern void fn_8029C570(void);

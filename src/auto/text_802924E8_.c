@@ -636,7 +636,7 @@ extern "C" void *fn_80293034(void *effect, void *effectArg, int modelBase) {
 #pragma cplusplus off
 #pragma scheduling on
 #pragma pop
-extern float fn_801E7E24(void*);
+extern float readFrameTime(void*);
 extern void fn_802936C4(void*);
 extern float lbl_80558DC4;
 extern int setDrawListColor(int);
@@ -672,7 +672,7 @@ void fn_8029311C(void *effect) {
 __declspec(section ".data") extern float lbl_80558DC4;
 /* Update this effect when the frame delta time is non-zero (above epsilon). */
 void fn_80293128(void* effect) {
-#define Frame_GetDeltaTime fn_801E7E24
+#define Frame_GetDeltaTime readFrameTime
 #define Effect_Update      fn_802936C4
 #define kFloatEpsilon      lbl_80558DC4
     float dt = Frame_GetDeltaTime(effect);
@@ -911,7 +911,7 @@ void fn_802936C4(void *arg0)
   int zeroI;
   unsigned r0;
   s32 temp;
-  dt = fn_801E7E24(arg0);
+  dt = readFrameTime(arg0);
   scale = lbl_805644F8 * dt;
   scale2 = lbl_805644D4 - scale;
   fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale, lbl_805644F8);
@@ -1128,7 +1128,7 @@ extern void updateTerrainChunks(void*);
  * when time actually passed: every chunk is moved by the frame time, so with
  * the frame time at zero the update would just rewrite every record in place. */
 void fn_80293AF4(ChunkSys *effect) {
-#define Frame_getFrameTime fn_801E7E24 /* fw::Frame::getFrameTime(): this frame's
+#define Frame_getFrameTime readFrameTime /* fw::Frame::getFrameTime(): this frame's
                                         * delta time, clamped by updateFrameData; the
                                         * getter itself takes no argument */
 #define FRAME_EPSILON lbl_80558DC4     /* 0x34000000, 2^-23: a span at or below
@@ -1329,7 +1329,7 @@ void updateTerrainChunks(void *effect)
     int kept;
     int iter;
 
-    dt = fn_801E7E24(effect);
+    dt = readFrameTime(effect);
     scale2 = 0.2f * dt;
     scale = 1.0f - scale2;
     fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
@@ -1516,7 +1516,7 @@ extern void stepEmitterParticles(void*);
  * (0x34000000, 2^-23) - the update is skipped and the effect keeps its place.
  */
 void fn_80294348(void* effect) {
-    float frameTime = fn_801E7E24(effect); /* fw::Frame::getFrameTime(); the
+    float frameTime = readFrameTime(effect); /* fw::Frame::getFrameTime(); the
                                             * getter takes no argument */
     float absTime = (float)__fabs((double)frameTime);
     if (!(absTime <= lbl_80558DC4)) stepEmitterParticles(effect);
@@ -1698,7 +1698,7 @@ extern unsigned char lbl_804B4030[];
   register struct Particle *particle;
   register struct Particle *write;
   register int i;
-  float dt = fn_801E7E24(emitter);
+  float dt = readFrameTime(emitter);
   float drag = 1.0f - (1.5f * dt);
   particle = (struct Particle *) (((unsigned char *) emitter) + 0x2C);
   write = particle;

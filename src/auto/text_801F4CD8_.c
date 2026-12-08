@@ -1261,7 +1261,7 @@ FN_801F6A08_RETURN fn_801F6A08(void *object, int shouldFree) {
     return object;
 }
 
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 extern unsigned char MlistIsObjectFlagged(int, int);
 #pragma push
 #pragma processor 750
@@ -1276,7 +1276,7 @@ void fn_801F6A98(void *group, int visibilityArg) {
     int windEnabled;
     void *cloth;
     int index;
-    windEnabled = !((float)__fabs((double)fn_801E7E24()) <= lbl_80558DC4);
+    windEnabled = !((float)__fabs((double)readFrameTime()) <= lbl_80558DC4);
     cloth = group;
     index = 0;
     goto check;
@@ -1400,7 +1400,7 @@ void *fn_801F6D60(void *object, int shouldFree) {
 #pragma push
 #pragma scheduling invalid_target
 // fn_801F6DF0: 0x2A0-count/0x54-stride variant of fn_801F6A98 (0x900/0x48).
-// Global enable = !(fabs(fn_801E7E24()) <= lbl_80558DC4); when enabled,
+// Global enable = !(fabs(readFrameTime()) <= lbl_80558DC4); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
 // always relaxClothConstraints/fn_801F6728 + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
 // Thunk fn_801F73F0 needs empty extern () to keep tail-call match.
@@ -1414,7 +1414,7 @@ void fn_801F6DF0(void *group, int visibilityArg) {
     int windEnabled;
     void *cloth;
     int index;
-    windEnabled = !((float)__fabs((double)fn_801E7E24()) <= lbl_80558DC4);
+    windEnabled = !((float)__fabs((double)readFrameTime()) <= lbl_80558DC4);
     cloth = group;
     index = 0;
     goto check;

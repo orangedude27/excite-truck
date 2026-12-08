@@ -1,7 +1,7 @@
 __declspec(section ".data") extern int sLightEngineSmokeName;
 extern int clearEffectArgs(int *);
 extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 __declspec(section ".data") extern int lbl_80348B24;
 extern float f_0_0, f_0_2, f_0_5, f_0_9, f_1_0, f_neg_0_1;
 extern float f_0_4, lbl_805642B0, lbl_805642C8, lbl_805642F4, lbl_805642F8;
@@ -134,7 +134,7 @@ void fn_80288A1C(void) {}
 #pragma optimize_tail_call off
 /* Init callback: reads the global level float through its getter (value discarded). */
 void fn_80288A20(void) {
-    fn_801E7E24();
+    readFrameTime();
 }
 #pragma pop
 extern void *lbl_8055F6E0;
@@ -155,7 +155,7 @@ void fn_80288A58(int effectArg, int paramArg) {
    extract a position/vector into the caller's floats but does nothing in this build. */
 void fn_80288A70(void) {}
 
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 extern int lbl_8055F6D8, lbl_8055F6DC, lbl_8055F6E4;
 extern float lbl_80558DC4, lbl_80564270;
 extern int fn_80288BF0(int, int, int);
@@ -175,7 +175,7 @@ void fn_80288A74(void **entries, int count) {
     float magnitude;
 
     /* For each entry whose flag is set and value is below the threshold, notify subsystems. */
-    magnitude = __fabs(fn_801E7E24());
+    magnitude = __fabs(readFrameTime());
     if (!(magnitude <= lbl_80558DC4)) {
         threshold = lbl_80564270;
         baseEntry = entries;

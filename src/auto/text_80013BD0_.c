@@ -37,8 +37,8 @@ extern s32 fn_802C9A58(void);
 extern void fn_80013BD0(void *, s32, s32, s32);
 typedef struct { void *vtable; s32 field4; } VtblObj;
 extern f32 lbl_80560360, lbl_80560368, lbl_8056036C, lbl_80560370, lbl_80560374, lbl_80560398;
-extern f32 fn_801E7E24(void);
-extern f32 fn_801E7E24(void);
+extern f32 readFrameTime(void);
+extern f32 readFrameTime(void);
 extern f32 lbl_80560360, lbl_80560364, lbl_80560398;
 extern u8 lbl_802FCB98[];
 extern u8 lbl_802FCE18[];
@@ -102,19 +102,19 @@ extern "C" void fn_80013BD0(void *raceOverlay, s32 currentLap, s32 totalLaps, s3
 /* Increase *value toward 1.0 over time (by delta/0.35 per frame while delta > 0), clamping at 1.0. */
 void fn_80013C98(f32 *value) {
     f32 step;
-    if (fn_801E7E24() > lbl_80560360) {
-        step = fn_801E7E24() / lbl_80560364;
+    if (readFrameTime() > lbl_80560360) {
+        step = readFrameTime() / lbl_80560364;
         step = *value + step;
         step = step < lbl_80560368 ? step : lbl_80560368;
         *value = step;
     }
 }
 
-/* Decay a value toward 0 by delta-time (fn_801E7E24 / 0.35), clamping at 0 when dt > 0. */
+/* Decay a value toward 0 by delta-time (readFrameTime / 0.35), clamping at 0 when dt > 0. */
 void fn_80013CFC(f32 *valuePtr) {
     f32 step;
-    if (fn_801E7E24() > lbl_80560360) {
-        step = fn_801E7E24() / lbl_80560364;
+    if (readFrameTime() > lbl_80560360) {
+        step = readFrameTime() / lbl_80560364;
         step = *valuePtr - step;
         step = step > lbl_80560360 ? step : lbl_80560360;
         *valuePtr = step;

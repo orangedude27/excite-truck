@@ -1020,7 +1020,7 @@ void fn_802AB770(int arg0) {
     extern double lbl_80564AA0;
     extern int lbl_804BD7B0[4];
     extern double __fabs(double);
-    extern float fn_801E7E24(void);
+    extern float readFrameTime(void);
     extern float randFloatBetween(float, float);
     extern double fn_8002EFB4(float, double);
     extern int fn_802C2C00(int);
@@ -1042,7 +1042,7 @@ void fn_802AB770(int arg0) {
     int active;
     state = (char *)(lbl_8055F928 + arg0 * 0x108);
     obj = GetCarSnapshot(arg0);
-    delta = fn_801E7E24();
+    delta = readFrameTime();
     if (!((float)__fabs(delta) <= *(float *)(void *)&lbl_80558DC4)) {
         red = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0x8C, 0xFF);
         green = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xFA, 0xFF);

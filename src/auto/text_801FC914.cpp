@@ -127,7 +127,7 @@ void fn_801FF8DC(void*, void*, int);
 void Abend_Panic(const char*, ...);
 void fn_801FCF18(void*, int, int);
 void fn_801FF484(void*, void*);
-float fn_801E7E24(void);
+float readFrameTime(void);
 extern float lbl_80558DC4;
 void fn_801FF6FC(void*, float);
 void fn_801FF3AC(void*, float);
@@ -1031,7 +1031,7 @@ extern "C" void fn_801FD5E8(void *arg0, float farg0)
 #pragma pop
 extern "C" void spawnPathProp(void*);
 extern "C" float randFloatInRange(int, void*, float, float);
-extern "C" float fn_801E7E24(void);
+extern "C" float readFrameTime(void);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" const char lbl_8033B790[];
 extern "C" void* fn_801FE188(void* obj) {
@@ -1191,7 +1191,7 @@ __declspec(section ".data") extern float lbl_80558DC4;
 extern "C" void fn_801FE448(void *spawners) {
     #define kSpawnDeltaEpsilon lbl_80558DC4
     #define kSpawnZero lbl_80563034
-    #define getDeltaTime fn_801E7E24
+    #define getDeltaTime readFrameTime
     #define spawnFromPool spawnDroneFromPool
     #define randomInRange randFloatInRange
     float deltaTime = getDeltaTime();
@@ -1342,7 +1342,7 @@ extern "C" void fn_801FE7E8(void *spawners) {
     int index = 0;
     while (index < *(int *)((char *)spawners + 0x94)) {
         if (entry->mode == PATH_SPAWN_TIMED) {
-            float remaining = entry->nextSpawn - fn_801E7E24();
+            float remaining = entry->nextSpawn - readFrameTime();
             entry->nextSpawn = remaining;
             if (remaining < threshold) {
                 typedef float (*RandomInRangeFn)(int, float, float);
@@ -1699,7 +1699,7 @@ extern "C" void fn_801FF168(void) {
 #pragma small_data off
 extern "C" void fn_801FF16C(void *obj) {
     /* Apply the current delta (if nonzero) to the subobject at offset 0xE08. */
-    float value = fn_801E7E24();
+    float value = readFrameTime();
     if (!((float)__fabs((double)value) <= lbl_80558DC4)) {
         fn_801FF3AC((char *)obj + 0xE08, value);
     }
@@ -1723,7 +1723,7 @@ extern double __fabs(double);
 #pragma small_data off
 /* Applies the current non-zero input value to the object's sub-state at offset 0x1008. */
 extern "C" void fn_801FF260(void *obj) {
-    float value = fn_801E7E24();
+    float value = readFrameTime();
     if (!((float)__fabs((double)value) <= lbl_80558DC4)) {
         fn_801FF6FC((char *)obj + 0x1008, value);
     }

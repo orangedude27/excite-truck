@@ -251,7 +251,7 @@ extern f32 lbl_80564988;
 extern s32 fn_801E85B4(void);
 extern s32 GetPlayerCarIndex(s32);
 extern void *fn_801EA9A0(void);
-extern f32 fn_801E7E24(void);
+extern f32 readFrameTime(void);
 extern void *getGameStateSub(void *);
 extern void MRModel_SetInstanceTransform(s32, void *);
 #pragma push
@@ -286,7 +286,7 @@ void fn_802A9428(void) {
     } else if (base->unk98[index].d < lbl_80564988) {
         base->unk98[index].b = base->unk98[index].c;
     } else {
-        elapsed = fn_801E7E24();
+        elapsed = readFrameTime();
         base->unk98[index].d -= elapsed;
     }
     kind = base->unk98[index].b;

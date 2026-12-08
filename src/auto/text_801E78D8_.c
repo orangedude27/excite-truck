@@ -378,7 +378,7 @@ float getGameTimeSeconds(void) {
 
 /* Returns the current frame's delta time in seconds (fw::Frame::getFrameTime / getDeltaTime),
    held in lbl_8055EB14 and refreshed each frame by updateFrameData. */
-float fn_801E7E24(void) { extern float lbl_8055EB14; return lbl_8055EB14; }
+float readFrameTime(void) { extern float lbl_8055EB14; return lbl_8055EB14; }
 
 /* Constant getter in the frame/player code: always returns -1 (the "none" sentinel). */
 long fn_801E7E2C(void) {

@@ -201,7 +201,7 @@ extern unsigned int lbl_802FABD8[], lbl_802FAC00[];
 extern float lbl_8055FAF8, lbl_80564D98, lbl_80564D80, lbl_80564D90, lbl_80564DA8, lbl_80564DAC;
 extern double lbl_80564DA0;
 extern float fn_802BEFB4(void);
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 extern double fn_8002EFB4(double, double);
 extern double cos(double);
 extern void fn_802C9648(float);
@@ -247,7 +247,7 @@ void fn_802BF160(void)
     return;
   }
   elapsed = fn_802BEFB4();
-  rate = fn_801E7E24();
+  rate = readFrameTime();
   lbl_8055FAF8 += elapsed * rate;
   src = lbl_802FABD8;
   scratch[8] = *(src++); scratch[9] = *(src++); scratch[10] = *(src++);

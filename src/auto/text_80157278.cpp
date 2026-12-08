@@ -46,7 +46,7 @@ extern "C" f32 lbl_80561760;
 extern "C" s32 lbl_8055A058[1];
 extern "C" f32 lbl_8056179C;
 extern "C" f32 lbl_805617C4;
-extern "C" f32 fn_801E7E24(void);
+extern "C" f32 readFrameTime(void);
 extern "C" f32 getDifficultySettingFloat(const char*);
 extern "C" void* formatScoreWithCommas(void*,s32,u32);
 extern "C" void* getRegisteredObject(s32);
@@ -3388,7 +3388,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
     }
 
     if ((*(s32*)((char*)tracker + 0x274) > 0) || ((vehicleState = *(s32*)((char*)player + 0x2620), vehicleState > 0) != 0)) {
-        f32 lingerTime = tracker->m27c + fn_801E7E24();   // linger while events or the car keep it alive
+        f32 lingerTime = tracker->m27c + readFrameTime();   // linger while events or the car keep it alive
         tracker->m27c = lingerTime;
         if ((*(s32*)((char*)tracker + 0x274) > 0) || (lingerTime > lbl_805617C4)) {
             s32 queued = tracker->m26c;

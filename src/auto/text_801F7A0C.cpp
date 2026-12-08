@@ -2118,7 +2118,7 @@ inline void fn_801FA2C4_setAnim(u8 *p, s32 mode) {
     else
         fn_801E6CD0(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)fn_80129D90)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), lbl_80562FF0);
 }
-extern "C" f32 fn_801E7E24(void);
+extern "C" f32 readFrameTime(void);
 extern "C" u8 *fn_801E8718(s32);
 extern "C" f32 PSVECSquareDistance(const void *, const void *);
 extern "C" void fn_801E6E9C(void *, f32);
@@ -2155,7 +2155,7 @@ extern "C" void fn_80203FF8(void);
     int statePlaying;
     int stateStopped;
     f32 dt;
-    dt = fn_801E7E24();
+    dt = readFrameTime();
     node = (u8 *)lbl_8055EC5C;
     stateStopped = 1;
     passTag = (u8 *)&lbl_8055EC40;

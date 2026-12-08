@@ -17,7 +17,7 @@ extern void fn_801E58FC(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_reapplyProjection(void);
 extern float lbl_80558DC4[];
-extern float fn_801E7E24(void);
+extern float readFrameTime(void);
 extern void fn_8028D728(void);
 extern void fn_8028D4FC(void);
 extern void fn_8028D4A0(void);
@@ -74,7 +74,7 @@ void fn_8028CF50(void) {
 /* Tick this subsystem while active, but only when the frame delta is non-zero. */
 void fn_8028CF64(void) {
     if (lbl_8055F714 != 0) {
-        float frameDelta = fn_801E7E24();
+        float frameDelta = readFrameTime();
         float absFrameDelta = (float)__fabs((double)frameDelta);
         if (!(absFrameDelta <= lbl_80558DC4[0]))
             fn_8028D728();
@@ -688,7 +688,7 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
     float value;
     float abs;
 
-    value = fn_801E7E24();
+    value = readFrameTime();
     abs = (float)__fabs((double)value);
     if (abs <= lbl_80558DC4[0])
         return;

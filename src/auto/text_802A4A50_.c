@@ -101,7 +101,7 @@ s32 RegisterTextureByName(void *, s32);
 void *fn_802AE414(void *);
 s32 fn_802C6FC0(void *, s32, s32);
 s32 fn_800216F4(void);
-f32 fn_801E7E24(void);
+f32 readFrameTime(void);
 s32 KERNEL_GetTimeMs(void);
 extern s32 lbl_8055F8A4;
 extern f32 lbl_80564840, lbl_80564844;
@@ -183,7 +183,7 @@ f32 fn_802A4A50(void) {
             return (f32)deltaMs / lbl_80564840;
         return clampedDelta;
     }
-    return fn_801E7E24();
+    return readFrameTime();
 }
 
 /* Return the cached frame delta time in seconds, refreshed each frame by fn_802A4C60 via fn_802A4A50. */
@@ -2063,6 +2063,7 @@ struct Obj802A5878 {
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_802A70E4(void *object, float *input) {
+#pragma scheduling 603
 s32 idx = ((s32 *)object)[1];
 V3A70E4 *data = *(V3A70E4 **)object;
 float z;
@@ -2072,8 +2073,9 @@ x = input[0];
 y = input[1];
 z = input[2];
 data[idx].x = x;
-data[idx].y = y;
-data[idx].z = z;
+data += idx;
+data->y = y;
+data->z = z;
 ((s32 *)object)[1] = ((s32 *)object)[1] + 1;
 }
 #pragma cplusplus off

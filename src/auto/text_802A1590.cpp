@@ -168,7 +168,7 @@ extern "C" void *fn_802A3610(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3D3C(void *, DummyReceiver_802A3314 *);
 extern "C" void fn_80287B38(void *);
-extern "C" f32 fn_801E7E24(void);
+extern "C" f32 readFrameTime(void);
 extern "C" int fn_802BF4F0(void);
 extern "C" f32 getWaterSurfaceY(void);
 extern "C" float __fabsf(float);
@@ -456,7 +456,7 @@ extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
     s32 wheelOffset;
     s32 carIndex;
     s32 wheelIndex;
-    frameDelta = __fabs(fn_801E7E24());
+    frameDelta = __fabs(readFrameTime());
     if (!(frameDelta <= lbl_80558DC4)) {
         carIndex = 0;
         while (carIndex < carCount) {
@@ -665,7 +665,7 @@ extern "C" void fn_802A1F88(void *arg0) {
     register s32 i;
     f32 stepScale;
 
-    rawStep = fn_801E7E24();
+    rawStep = readFrameTime();
     stepScale = lbl_80564748;
     p = arg0;
     scale = lbl_8056474C;
@@ -720,7 +720,7 @@ loop_test:
     }
 
     {
-        f64 rawRate = fn_801E7E24();
+        f64 rawRate = readFrameTime();
         f64 finalRate = __fabs(rawRate);
         f32 finalLimit = lbl_80558DC4;
         if (finalLimit >= (f32)finalRate) return;
@@ -2054,7 +2054,7 @@ extern "C" void advanceParticleSystem(s32 systemPtr) {
     f32 damping;
 
     elapsed = getGameTimeSeconds() - sys->elapsedTime;
-    step = fn_801E7E24();
+    step = readFrameTime();
     gravity = step * sys->gravityScale;
     damping = lbl_80564730 - (sys->drag * step);
     dst = sys->particles;
