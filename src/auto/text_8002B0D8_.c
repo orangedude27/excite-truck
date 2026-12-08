@@ -610,6 +610,7 @@ double x;
 }
 
 #pragma opt_propagation off
+#pragma opt_dead_assignments off
 double __ieee754_pow(x, y)
 double x, y;
 {
