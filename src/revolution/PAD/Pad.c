@@ -248,18 +248,18 @@ void padDeviceProbeCallback(s32 chan, u32 status) {
         }
     }
 }
-BOOL padBeginProbe(u32 mask) {
+BOOL padBeginProbe(u32 chanMask) {
     u32 disable;
     BOOL enabled = OSDisableInterrupts();
-    mask |= sProbeFailMask;
-    mask &= ~(sProbeDoneMask | sProbeSkipMask);
+    chanMask |= sProbeFailMask;
+    chanMask &= ~(sProbeDoneMask | sProbeSkipMask);
     sProbeFailMask = 0;
-    sProbeQueueMask |= mask;
+    sProbeQueueMask |= chanMask;
     disable = sProbeQueueMask & sPollChanMask;
-    sPollChanMask &= ~mask;
-    sStickZeroedMask &= ~mask;
+    sPollChanMask &= ~chanMask;
+    sStickZeroedMask &= ~chanMask;
     if (sPadSpec == 4) {
-        sRecalibrateMask |= mask;
+        sRecalibrateMask |= chanMask;
     }
     SIDisablePolling(disable);
     if (sProbeChan == 32) {
