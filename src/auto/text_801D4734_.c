@@ -106,7 +106,7 @@ typedef struct { char *name; int state; } UnkStruct_801D701C;
  * constructor installs at +0 and the state its state()/start()/update() methods step
  * through (0 unset, 1 ready, 2 running, 3 finished - see enum TimedEffectState). */
 typedef struct { char *typeInfo; int state; } AseElementHeader;
-/* One "Text_ASE" subtitle cue: initTextASE constructs it, fn_801D6DC8 reads its
+/* One "Text_ASE" subtitle cue: initTextASE constructs it, readTextASEParams reads its
  * parameters from the value file and fn_801D6EE4 copies it into the on-screen
  * display buffer lbl_80442310 when it is triggered. */
 struct TextAseElement {
@@ -2160,7 +2160,7 @@ int fn_801D6D80(int object, int shouldFree) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling invalid_target
-extern "C" int fn_801D6DC8(void *textElem, void *valueNode) {
+extern "C" int readTextASEParams(void *textElem, void *valueNode) {
     /* Text_ASE parameter reader (vtable+0xC of the cue's class): pull this
        subtitle cue's parameters out of the value-file node -- its "length" in
        seconds (default 5.0) into +8, its "title" into the 64-byte field at
