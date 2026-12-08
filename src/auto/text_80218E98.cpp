@@ -1766,30 +1766,30 @@ extern "C" void fn_8021ACC0(void *widget, s32 value) {
 #pragma scheduling invalid_target
 /* Draw an animated image widget: pick a frame index from its state flags, wrap
  * it to the image's frame count, then draw centred on the screen at its position. */
-extern "C" void drawAnimatedImageWidget(void *arg0) {
-    s32 value;
-    s32 screenX;
-    s32 screenY;
+/* Draw an animated image widget: pick a frame index from its state flags, wrap it to the image's frame count, then draw it centred on the screen at the widget's position. */ extern "C" void drawAnimatedImageWidget(void *widget) {
+    s32 frameIndex;
+    s32 drawX;
+    s32 drawY;
 
-    if (*(u8 *)((u8 *)arg0 + 0x18) != 0) {
-        value = (*(u8 *)((u8 *)arg0 + 0x244) != 0) + 2;
+    if (*(u8 *)((u8 *)widget + 0x18) != 0) {
+        frameIndex = (*(u8 *)((u8 *)widget + 0x244) != 0) + 2;
     } else {
-        value = 0;
+        frameIndex = 0;
     }
 
-    if (gxGetImageFrameCount(*(s32 *)((u8 *)arg0 + 0x250)) == 3 && value == 3) {
-        value = 1;
+    if (gxGetImageFrameCount(*(s32 *)((u8 *)widget + 0x250)) == 3 && frameIndex == 3) {
+        frameIndex = 1;
     }
 
-    if (gxGetImageFrameCount(*(s32 *)((u8 *)arg0 + 0x250)) > 0) {
-        value %= gxGetImageFrameCount(*(s32 *)((u8 *)arg0 + 0x250));
+    if (gxGetImageFrameCount(*(s32 *)((u8 *)widget + 0x250)) > 0) {
+        frameIndex %= gxGetImageFrameCount(*(s32 *)((u8 *)widget + 0x250));
     }
 
-    screenX = *(s32 *)((u8 *)arg0 + 4) - screenWidthPx / 2;
-    screenY = screenHeightPx / 2 - *(s32 *)((u8 *)arg0 + 8);
+    drawX = *(s32 *)((u8 *)widget + 4) - screenWidthPx / 2;
+    drawY = screenHeightPx / 2 - *(s32 *)((u8 *)widget + 8);
 
-    gxDrawPictureAt(*(s32 *)((u8 *)arg0 + 0x250), value,
-        (f32)screenX, (f32)screenY, zeroScalar);
+    gxDrawPictureAt(*(s32 *)((u8 *)widget + 0x250), frameIndex,
+        (f32)drawX, (f32)drawY, zeroScalar);
 }
 #pragma scheduling on
 #pragma pop
