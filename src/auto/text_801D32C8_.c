@@ -209,7 +209,7 @@ extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
 #pragma scheduling on
 #pragma cplusplus reset
 extern void resetPhobMotionState(void *);
-extern void *lbl_804421D8[];
+extern void *sPhobPool[];
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -240,13 +240,13 @@ extern "C" int fn_801D36E8(void) {
     int index;
 
     bestTimestamp = 0.0f;
-    entry = lbl_804421D8;
+    entry = sPhobPool;
     best = 0;
     index = 0;
     goto check_loop;
 loop:
     if (((struct PhobPoolObject *)*entry)->isAvailable() == 0)
-        return (int)lbl_804421D8[index];
+        return (int)sPhobPool[index];
     if (best == 0 || *(float *)((char *)*entry + 0x224) < bestTimestamp) {
         best = *entry;
         bestTimestamp = *(float *)((char *)best + 0x224);
@@ -393,7 +393,7 @@ void createPhobObject(void *arg0) {
     fn_80179F94(arg0, *(void **)((char *)arg0 + 0x244));
     *(char *)((char *)arg0 + 0x1E8) = 1;
     i = *(int *)&lbl_8055E940;
-    lbl_804421D8[i] = arg0;
+    sPhobPool[i] = arg0;
     *(int *)&lbl_8055E940 = i + 1;
 }
 
