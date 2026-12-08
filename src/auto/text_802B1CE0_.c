@@ -1382,8 +1382,8 @@ void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
     Queue *queue = (Queue *)queueArg;
     Node *tail = queue->tail;
     Pool *pool = (Pool *)lbl_8055F9BC;
-    Entry *out = 0;
-    int index; char *data; Node *node;
+    Entry *record = 0;
+    int slotIndex; char *blockData; Node *node;
     if (tail == 0 || tail->count + 1 > tail->capacity) {
         Node *newNode = 0;
         if (pool->used + 1 <= pool->capacity) {
@@ -1394,20 +1394,20 @@ void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
             if (queue->head == 0) queue->head = newNode;
             { Node *prev = queue->tail; if (prev != 0) prev->next = newNode; }
             queue->tail = newNode; newNode->next = 0;
-            node = queue->tail; index = node->count; data = (char *)node->data;
-            out = (Entry *)(data + index * 0x14);
-            node->count = index + 1;
+            node = queue->tail; slotIndex = node->count; blockData = (char *)node->data;
+            record = (Entry *)(blockData + slotIndex * 0x14);
+            node->count = slotIndex + 1;
         }
     } else {
-        index = tail->count; data = (char *)tail->data;
-        out = (Entry *)(data + index * 0x14);
-        tail->count = index + 1;
+        slotIndex = tail->count; blockData = (char *)tail->data;
+        record = (Entry *)(blockData + slotIndex * 0x14);
+        tail->count = slotIndex + 1;
     }
-    if (out != 0) {
+    if (record != 0) {
         float x = ((float *)pos)[0]; float y = ((float *)pos)[1];
-        out->x = x;
-        { float z = ((float *)pos)[2]; out->y = y; out->z = z; }
-        out->value = value; out->weight = weight;
+        record->x = x;
+        { float z = ((float *)pos)[2]; record->y = y; record->z = z; }
+        record->value = value; record->weight = weight;
     } else lbl_8055F9B8 += 1;
 }
 #pragma opt_propagation reset
