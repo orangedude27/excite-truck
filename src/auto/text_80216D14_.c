@@ -208,7 +208,7 @@ extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int
 extern void fn_802C2D94(void *);
 extern void fn_802C4C80(void *);
 extern void fn_802C2FC4(void *);
-extern void fn_802C519C(void *);
+extern void releaseImageArt(void *);
 extern void fn_80128668(void *);
 
 #pragma cplusplus on
@@ -236,7 +236,7 @@ extern "C" void *fn_80217270(void *container, int shouldFree) {
         fn_802C2D94((char *)container + 0xC);
         if (*(void **)container != 0) fn_802C4C80(*(void **)container);
         if (*(void **)((char *)container + 4) != 0) fn_802C2FC4(*(void **)((char *)container + 4));
-        if (*(void **)((char *)container + 8) != 0) fn_802C519C(*(void **)((char *)container + 8));
+        if (*(void **)((char *)container + 8) != 0) releaseImageArt(*(void **)((char *)container + 8));
         if (shouldFree > 0) fn_80128668(container);
     }
     return container;
@@ -925,7 +925,7 @@ first_test:
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-int fn_80217EC0(void *arg0, int arg1, int arg2) {
+void fn_80217EC0(void *arg0, int arg1, int arg2) {
     register int currentX;
     register int currentY;
     register char *entry;
@@ -974,7 +974,7 @@ eligible_yes:
 eligible_check:
         if (eligible != 0 && *(unsigned char *)(item + 0x1B) != 0) {
             deltaX = currentX - *(int *)(item + 4);
-            last = *(int *)(item + 8); deltaY = currentY - last;
+            deltaY = currentY - *(int *)(item + 8);
             if (arg1 != 0) {
                 direction = arg2 != 0 ? -1 : 1;
                 if (deltaX * direction <= 10) goto next_candidate;
@@ -1484,7 +1484,7 @@ extern "C" void fn_80218B88(void *container, int index, int arg2, int arg3, int 
     }
 }
 #pragma opt_lifetimes off
-void fn_80218C14(void *arg0, int arg1, void *arg2) {
+extern "C" void fn_80218C14(void *arg0, int arg1, void *arg2) {
     const unsigned int *src = (const unsigned int *)arg2;
     unsigned int a;
     unsigned int b;
