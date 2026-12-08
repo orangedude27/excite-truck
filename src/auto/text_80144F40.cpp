@@ -8,7 +8,7 @@ extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
 extern "C" void *collectNamedTextEntries(void *, const char *, s32);
-extern "C" void *fn_80146204(void *, const char *, s32);
+extern "C" void *collectNamedTextSizeEntries(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
 extern "C" u8 lbl_8055E208;
 
@@ -20,7 +20,7 @@ extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
 extern "C" void *collectNamedTextEntries(void *, const char *, s32);
-extern "C" void *fn_80146204(void *, const char *, s32);
+extern "C" void *collectNamedTextSizeEntries(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
 extern "C" void clearGartSetEntry(void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
@@ -102,7 +102,7 @@ void fn_802E3AD0(s32, const char *, ...);
 }
 
 /* Table of the collection items whose name matched, as built by
-   collectNamedItems()/collectNamedTextEntries()/fn_80146204()/buildGartSetTable(): the items live in a
+   collectNamedItems()/collectNamedTextEntries()/collectNamedTextSizeEntries()/buildGartSetTable(): the items live in a
    block that fn_8002F37C() lays out 0x10 bytes behind data (its header), so
    releasing a table frees data - 0x10 and then the table itself. */
 struct NamedItemTable80145FEC {
@@ -392,7 +392,7 @@ extern "C" s32 fn_801454E8(void *propertySource, const char *propertyName) {
 #pragma pop
 
 // One line of on-screen text given an explicit pixel size instead of a scale:
-// the 0x1C-byte entries fn_80146204 collects and fn_80145538 fills from the
+// the 0x1C-byte entries collectNamedTextSizeEntries collects and fn_80145538 fills from the
 // level's "name", "x", "y", "elem_just", "wid", "hit" and "color" keys.
 struct TextSizeEntry80145538 {
     s32 id;            /* +0x00 "name" */
@@ -849,7 +849,7 @@ extern "C" void createSaveObject(s32 arg0) {
         }
         *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), lbl_80559E30);
         *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), lbl_80559E34);
-        *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))fn_80146204)(*(void **)(object + 0x28), lbl_80559E3C);
+        *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), lbl_80559E3C);
         *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
         fn_80146824(object);
     }
@@ -963,7 +963,7 @@ extern "C" void fn_80146200(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern "C" void *fn_80146204(void *collection, const char *wantedName, s32 unused) {
+extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wantedName, s32 unused) {
     extern void fn_8014630C(void);
     struct Result { void *data; s32 count; s32 size; void *end; };
     class Collection { public: virtual void a(); virtual void *get(s32); };
@@ -1001,7 +1001,7 @@ extern "C" void *fn_80146204(void *collection, const char *wantedName, s32 unuse
 #pragma pop
 
 /* Per-element constructor for the 0x1C-byte on-screen text entries
- * (TextSizeEntry80145538) whose array fn_80146204() builds: it is handed to the
+ * (TextSizeEntry80145538) whose array collectNamedTextSizeEntries() builds: it is handed to the
  * runtime's array constructor fn_8002F37C(), which calls it as ctor(entry, 1)
  * for every element.  Empty because the entry is plain data -- fn_80145538()
  * fills each one in from the level's properties afterwards. */
