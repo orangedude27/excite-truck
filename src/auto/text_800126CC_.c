@@ -754,7 +754,7 @@ typedef struct ContestEntry {
 
 #pragma scheduling 603
 /* Flush each myo event record's pending count into its total, then clear the
-   in-use flag of every contest entry that references a myo event record. */
+   in-use flag of every contest entry whose eventId is one of those records. */
 void applyMyoEventCounts(void) {
     MyoEveRecord *record = (MyoEveRecord *)myoEveRecordTable;
     int i;
