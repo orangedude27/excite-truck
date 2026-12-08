@@ -583,8 +583,8 @@ typedef struct UITextEntry {
  * `flags` into the object's draw flags, makes its scale `height` pixels over
  * the font's own height (gText keeps that as a byte in the font block) and
  * stores `value`; returns the object, or 0 when the name is unknown. */
-void *setupUITextObject(void *mgr, const char *name, int flags, int height, int value) {
-    char *base = (char *)mgr;
+void *setupUITextObject(void *manager, const char *name, int flags, int height, int value) {
+    char *base = (char *)manager;
     int index = 0;
     int offset = 0;
     int compare;
