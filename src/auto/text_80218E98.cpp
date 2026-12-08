@@ -82,7 +82,7 @@ extern "C" s32 UIStyle_getTextOffsetX(s32, s32);
 extern "C" char lbl_8033EE50[];
 
 extern "C" u8 lbl_8033E7F4[];
-extern "C" char lbl_8033D9BC[];
+extern "C" char sliderFillImageName[];
 
 struct DummyTextBoxV { virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5(); virtual void g6(); virtual void g7(); virtual void g8(); virtual void g9(); virtual void g10(); virtual void g11(); virtual void g12(); virtual void g13(); virtual void g14(); virtual void g15(); virtual void g16(); virtual void g17(); virtual void g18(); virtual void g19(); virtual void g20(); virtual void g21(); virtual void g22(); virtual void g23(); virtual void g24(); virtual void g25(); virtual void g26(); virtual void g27(); virtual s32 g28(); };
 struct Dummy2455C { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(int, int); };
@@ -4544,7 +4544,7 @@ enum {
 };
 
 extern "C" char lbl_8033D9B0[];
-extern "C" char lbl_8033D9BC[];
+extern "C" char sliderFillImageName[];
 #pragma push
 #pragma scheduling on
 /* Build a horizontal slider widget over the rect (left, top, width, height):
@@ -4555,7 +4555,7 @@ extern "C" char lbl_8033D9BC[];
                              f32 *valuePtr, s32 steps, f32 minValue, f32 maxValue) {
     #define HSlider_vtable lbl_8033E878
     #define TrackImageName lbl_8033D9B0
-    #define FillImageName lbl_8033D9BC
+    #define FillImageName sliderFillImageName
 
     SliderWidget *slider = (SliderWidget *)self;
     s32 end;
@@ -4861,7 +4861,7 @@ extern "C" void *constructValueSlider(void *self, void *bounds, s32 type, s32 st
     *(f32 *)((u8 *)self + 0x24C) = maxValue;
     *(f32 *)((u8 *)self + 0x250) = range / (f32)steps;
     *(s32 *)((u8 *)self + 0x254) =
-        ((s32 (*)(void *, void *))gxGetImageArt)(lbl_8033D9BC, lbl_8033E7F4);
+        ((s32 (*)(void *, void *))gxGetImageArt)(sliderFillImageName, lbl_8033E7F4);
     *(s32 *)((u8 *)self + 0x258) = 0;
     *(s32 *)((u8 *)self + 0x25C) =
         packCellId(*(s32 *)((u8 *)bounds + 8),
@@ -5081,7 +5081,7 @@ extern "C" void *fn_80220778(void *self, s32 x, s32 y, s32 width, s32 height, s3
     *(s32 *)((u8 *)self + 0x254) = param254;
     fn_80219440(self, 0, (void *)param244, 4);
     *(s32 *)((u8 *)self + 0x248) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9B0);
-    *(s32 *)((u8 *)self + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9BC);
+    *(s32 *)((u8 *)self + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(sliderFillImageName);
     if (*(s32 *)((u8 *)self + 0x248) != 0) {
         s32 count = gxGetImageHeight(*(s32 *)((u8 *)self + 0x248));
         setWidgetEdges(self, ((Vf78 *)self)->get(), count);
