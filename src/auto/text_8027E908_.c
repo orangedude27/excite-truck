@@ -4033,6 +4033,7 @@ int fn_802869CC(void *obj, int request) {
 
 #pragma push
 #pragma cplusplus on
+static int fn_80286A34_size(struct Fn80283E28List *l) { return l->count; }
 extern "C" void fn_80286A34(void *arg0) {
     class Child {
     public:
