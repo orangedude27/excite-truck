@@ -4047,7 +4047,7 @@ FreeTrack__Q46nw4hbm3snd6detail20MmlSeqTrackAllocatorFPQ46nw4hbm3snd6detail8SeqT
 fn_800EE428 = .text:0x800EE428; // type:function size:0xC
 fn_800EE434 = .text:0x800EE434; // type:function size:0x8
 fn_800EE43C = .text:0x800EE43C; // type:function size:0x40
-fn_800EE47C = .text:0x800EE47C; // type:function size:0x74
+CloseNANDSoundArchive = .text:0x800EE47C; // type:function size:0x74
 fn_800EE4F0 = .text:0x800EE4F0; // type:function size:0x78
 fn_800EE568 = .text:0x800EE568; // type:function size:0x80
 fn_800EE5E8 = .text:0x800EE5E8; // type:function size:0x328

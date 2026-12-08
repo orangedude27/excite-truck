@@ -26568,7 +26568,7 @@ extern "C" void fn_800CEF60(void *object, void *archive, s32 enable) {
 
 extern "C" void CloseDVDSoundArchive(void *);
 extern "C" void ResetSoundPlayer(void);
-extern "C" void fn_800EE47C(void);
+extern "C" void CloseNANDSoundArchive(void);
 extern "C" void fn_800F83D0(void);
 extern "C" void Shutdown__Q36nw4hbm3snd18SoundArchivePlayerFv(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
@@ -26598,7 +26598,7 @@ extern "C" void HomeButton_shutdownSound(void *homeButton) {
         ((DeviceHandle *)mgr->soundPlayer)->deleteThis(-1);
     }
     if (mgr->nandSoundArchive != 0) {
-        ((void (*)(void *))fn_800EE47C)(mgr->nandSoundArchive);
+        ((void (*)(void *))CloseNANDSoundArchive)(mgr->nandSoundArchive);
         ((DeviceHandle *)mgr->nandSoundArchive)->deleteThis(-1);
     }
     if (mgr->frameHeap != 0) {

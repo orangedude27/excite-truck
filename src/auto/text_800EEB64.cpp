@@ -2518,7 +2518,7 @@ extern "C" s32 fn_800EE43C(s32 object, s32 deleteFlag) {
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" void fn_800EE47C(void* arg0) {
+extern "C" void CloseNANDSoundArchive(void* arg0) {
     /* Close the NAND file handle (at +0x14C) if open (+0x1D8), warn on NANDClose failure, then reset object state. */
     #define nandFileOpenFlag byteAt(arg0, 0x1D8)
     #define nandFileInfoPtr ((u8*)arg0 + 0x14C)
