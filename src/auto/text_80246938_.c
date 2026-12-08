@@ -27,7 +27,7 @@ void fn_80214AF0(s32);
 void fn_80214A9C(s32);
 extern char cupTileVtable[16];
 /* Menu widget for a "cup" tile: two art models, a track image and a text label. */
-typedef struct Obj_802470D4 {
+typedef struct cupTileWidget {
     void *vtable;
     char pad[0x10];
     s32 field14;   /* widget state word; cleared when the widget is built */
@@ -38,7 +38,8 @@ typedef struct Obj_802470D4 {
     s32 field28;   /* index chosen by the UI flow */
     float field2C; /* chosen value as a float; cleared to 0.0 when the widget is built */
     s32 *field30;  /* text label object (uifnt_o.gtx font); [0] = string resource */
-} Obj_802470D4;
+} cupTileWidget;
+typedef cupTileWidget Obj_802470D4;
 void releaseArtSet(s32);
 void releaseImageArt(s32);
 void releaseFontBlock(s32);
