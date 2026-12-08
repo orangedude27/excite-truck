@@ -2241,7 +2241,7 @@ extern "C" s32 fn_801634F0(void *arg0) {
     return result;
 }
 
-extern "C" void fn_80163550(TutorialLevel *level, s32 eventType, s32 carIndex, s32 progressValue) {
+extern "C" void recordTutorialProgress(TutorialLevel *level, s32 eventType, s32 carIndex, s32 progressValue) {
     /* Records tutorial goal progress for the player car when an event meets a goal's type/threshold. */
     s32 offset;
     s32 i;

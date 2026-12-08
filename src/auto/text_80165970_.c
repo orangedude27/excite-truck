@@ -70,7 +70,7 @@ extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int getDifficultySettingString(const char *);
 extern void Abend_Log(char *, ...);
-extern void fn_80163550(int);
+extern void recordTutorialProgress(int);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
 extern void *fn_8002F37C(void *, void (*)(void *), void *, int, int);
@@ -134,7 +134,7 @@ done:
 
 void fn_801659C8(int subObject) {
     /* Adjust a +0x56C subobject pointer back to its owning TutorialLevel and forward the tutorial-event arguments. */
-    fn_80163550(subObject - 0x56C);
+    recordTutorialProgress(subObject - 0x56C);
 }
 
 #pragma push
@@ -458,7 +458,7 @@ extern "C" float fn_8016618C(void *arg0) {
 #pragma pop
 
 extern void fn_80128668(void *);
-extern void fn_80163550(int);
+extern void recordTutorialProgress(int);
 extern int fn_800081F0(int);
 extern int getDeitySlot(void);
 extern void *getRegisteredObject(void);
