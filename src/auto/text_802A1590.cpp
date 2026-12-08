@@ -86,7 +86,7 @@ extern "C" const char lbl_80349A68[];
 extern "C" f32 lbl_80564808, lbl_8056480C, lbl_80564810, lbl_80564814;
 extern "C" f32 lbl_80564798, lbl_8056479C, lbl_805647A8, lbl_805647B4, lbl_805647B8, lbl_805647BC;
 extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_805647A0, lbl_805647A4;
-extern "C" int lbl_80349A00[], lbl_80349A14[];
+extern "C" int lbl_80349A00[], mediumTrailDustEffectName[];
 extern "C" f32 lbl_805647AC, lbl_805647B0;
 extern "C" int lbl_80349B50[];
 extern "C" int lbl_80349AD8[];
@@ -100,7 +100,7 @@ public:
     virtual s32 v5(const void*);
 };
 extern "C" int lbl_8055CBB0;
-extern "C" void fn_802A3500(void*, s32);
+extern "C" void createTrailGrassEffect(void*, s32);
 extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" s32 drawParticleSystem(void*);
@@ -977,37 +977,37 @@ extern "C" void createMediumTrailDustEffect(void* self, s32 value) {
     u8* config = configBuffer;
     clearEffectArgs(config + 0x18);
     *(s32*)(config + 0x1C) = 0x200;
-    *(f32*)(config + 0x20) = lbl_80564730;
-    *(f32*)(config + 0x24) = lbl_80564740;
+    *(f32*)(config + 0x20) = 1.0f;
+    *(f32*)(config + 0x24) = 0.25f;
     *(s32*)(config + 0x18) = 0;
-    *(f32*)(config + 0x60) = lbl_80564798;
+    *(f32*)(config + 0x60) = 0.9f;
     *(s32*)(config + 0x5C) = 4;
-    *(f32*)(config + 0x0C) = lbl_8056479C;
-    *(f32*)(config + 0x10) = lbl_80564760;
-    *(f32*)(config + 0x14) = lbl_8056479C;
-    *(f32*)(config + 0x28) = lbl_8056479C;
-    *(f32*)(config + 0x2C) = lbl_80564760;
-    *(f32*)(config + 0x30) = lbl_8056479C;
-    *(f32*)(config + 0x00) = lbl_80564798;
-    *(f32*)(config + 0x04) = lbl_80564734;
-    *(f32*)(config + 0x08) = lbl_80564798;
-    *(f32*)(config + 0x34) = lbl_80564798;
-    *(f32*)(config + 0x38) = lbl_80564734;
-    *(f32*)(config + 0x3C) = lbl_80564798;
-    *(f32*)(config + 0x40) = lbl_805647AC;
-    *(f32*)(config + 0x44) = lbl_805647A0;
+    *(f32*)(config + 0x0C) = 0.6f;
+    *(f32*)(config + 0x10) = 0.4f;
+    *(f32*)(config + 0x14) = 0.6f;
+    *(f32*)(config + 0x28) = 0.6f;
+    *(f32*)(config + 0x2C) = 0.4f;
+    *(f32*)(config + 0x30) = 0.6f;
+    *(f32*)(config + 0x00) = 0.9f;
+    *(f32*)(config + 0x04) = 0.5f;
+    *(f32*)(config + 0x08) = 0.9f;
+    *(f32*)(config + 0x34) = 0.9f;
+    *(f32*)(config + 0x38) = 0.5f;
+    *(f32*)(config + 0x3C) = 0.9f;
+    *(f32*)(config + 0x40) = 2.0f;
+    *(f32*)(config + 0x44) = 4.25f;
     *(f32*)(config + 0x48) = lbl_80564744;
-    *(f32*)(config + 0x4C) = lbl_80564734;
-    *(f32*)(config + 0x8C) = lbl_80564730;
-    *(f32*)(config + 0x84) = lbl_80564730;
-    *(f32*)(config + 0x7C) = lbl_80564730;
-    *(f32*)(config + 0x70) = lbl_8056475C;
-    *(f32*)(config + 0x74) = lbl_80564730;
-    *(f32*)(config + 0x68) = lbl_805647B0;
-    *(f32*)(config + 0x6C) = lbl_80564734;
-    *(f32*)(config + 0x90) = lbl_805647A8;
-    *(f32*)(config + 0x94) = lbl_80564764;
-    *(s32*)((char*)self + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(config + 0x18, lbl_80349A14, value);
+    *(f32*)(config + 0x4C) = 0.5f;
+    *(f32*)(config + 0x8C) = 1.0f;
+    *(f32*)(config + 0x84) = 1.0f;
+    *(f32*)(config + 0x7C) = 1.0f;
+    *(f32*)(config + 0x70) = -1.0f;
+    *(f32*)(config + 0x74) = 1.0f;
+    *(f32*)(config + 0x68) = 6.0f;
+    *(f32*)(config + 0x6C) = 0.5f;
+    *(f32*)(config + 0x90) = -0.2f;
+    *(f32*)(config + 0x94) = 0.2f;
+    *(s32*)((char*)self + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(config + 0x18, mediumTrailDustEffectName, value);
 }
 
 /* Initializes an effect descriptor on the stack and creates/stores the "event dust" effect in arg0+0xC. */
@@ -1310,7 +1310,7 @@ extern "C" void* fn_802A3314(void* object, DummyReceiver_802A3314* terrainObject
      * resource via lbl_8055CBB0, sets up its effect, and returns the object. */
     *(void**)object = lbl_80349B28;
     s32 result = terrainObject->v3(&lbl_8055CBB0);
-    fn_802A3500(object, result);
+    createTrailGrassEffect(object, result);
     return object;
 }
 #pragma scheduling on
@@ -1382,7 +1382,7 @@ extern "C" void fn_802A33D4(const void *arg0, const void *arg1, s32 arg2)
   ;
 }
 
-extern "C" void fn_802A3500(void *effectGroup, s32 texture) {
+extern "C" void createTrailGrassEffect(void *effectGroup, s32 texture) {
     // "trail grass": fill this effect's creation descriptor, hand it to the
     // effect builder (which allocates the effect, copies the descriptor in,
     // binds the texture resource looked up by name and registers the effect
@@ -1568,7 +1568,7 @@ extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
 
 extern "C" int lbl_80349B50[];
 extern "C" int lbl_80349AD8[];
-extern "C" void fn_802A3500(void*, s32);
+extern "C" void createTrailGrassEffect(void*, s32);
 extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelete) {
