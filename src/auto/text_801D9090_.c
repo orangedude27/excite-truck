@@ -20,14 +20,14 @@ extern int buildMorphRegions(void *, void *, const char *, int);
 #define morphUnitWeight lbl_80562B28 /* 1.0f: the weight fn_801D9120 splits over the groups */
 #define morphMinAlpha lbl_80562B30   /* 1/255: the smallest alpha a drawn variant gets */
 
-// State of the terrain morph / "wl model" system. fn_801D9284 builds all of it
+// State of the terrain morph / "wl model" system. initTerrainMorphData builds all of it
 // at startup and fn_801D9828 releases it again.
 #define morphGroupList lbl_8055E96C    /* MorphGroup * list, one node per "morph_group" item */
 #define omlList lbl_8055E964           /* fn_801D9654's list of "oml" model sets */
 #define wlMapModel lbl_8055E960        /* model handle of "wlmap.mod" (mrmodel) */
 #define morphUpdateFrozen lbl_8055E968 /* non-zero: applyMorphGroupWeight skips weight changes */
 
-// The DTB/model names fn_801D9284 reads are one run of strings in .data
+// The DTB/model names initTerrainMorphData reads are one run of strings in .data
 // (lbl_80339108, whose first bytes are the "mgroups are ..." debug strings);
 // the code walks them as offsets from its start.
 #define wlDataNames lbl_80339108
@@ -254,7 +254,7 @@ void *fn_801D9260(int steps) {
 // from mmorph.val's "morph_group" items (their regions resolved against
 // mregion.val), the "oml" model-set list from wlmodels.val, link the two
 // together (fn_801D91D8), and load the wlmap.mod model they drive.
-extern "C" void fn_801D9284(void) {
+extern "C" void initTerrainMorphData(void) {
     extern char lbl_80339108[];        // wlDataNames: the table/model names below
     extern void *lbl_8055AD60;         // the string "oml"; only its address is passed on
     extern void *getQuietValueFile(void *);  // open a DTB value table by name
@@ -263,28 +263,28 @@ extern "C" void fn_801D9284(void) {
     extern void fn_801D9654(void *head, void *table, void *name, int);
     extern int fn_802C6FC0(void *name, int, int); // mrmodel: load a model
     register char *base = wlDataNames;
-    void *regionTable; // "mregion.val": the morph region table
-    void *morphTable;  // "mmorph.val": the morph group table
-    void *modelTable;  // "wlmodels.val": the wl model table
-    void *subTable;    // the "morph_groups" / "oml_lists" sub-table of each
+    void *morphRegionTable; // "mregion.val": the morph region table
+    void *morphGroupTable;  // "mmorph.val": the morph group table
+    void *wlModelTable;     // "wlmodels.val": the wl model table
+    void *subTable;         // the "morph_groups" / "oml_lists" sub-table of each
 
     morphGroupList = 0;
-    regionTable = getQuietValueFile(base + nameRegionVal);
-    if (regionTable != 0) {
-        morphTable = getQuietValueFile(base + nameMorphVal);
-        if (morphTable != 0) {
-            subTable = ((struct DtbTable *)morphTable)->get(base + nameMorphGroups);
-            buildMorphGroupList((void **)&morphGroupList, subTable, base + nameMorphGroup, regionTable);
-            modelTable = getQuietValueFile(base + nameModelsVal);
-            if (modelTable != 0) {
-                subTable = ((struct DtbTable *)modelTable)->get(base + nameOmlLists);
+    morphRegionTable = getQuietValueFile(base + nameRegionVal);
+    if (morphRegionTable != 0) {
+        morphGroupTable = getQuietValueFile(base + nameMorphVal);
+        if (morphGroupTable != 0) {
+            subTable = ((struct DtbTable *)morphGroupTable)->get(base + nameMorphGroups);
+            buildMorphGroupList((void **)&morphGroupList, subTable, base + nameMorphGroup, morphRegionTable);
+            wlModelTable = getQuietValueFile(base + nameModelsVal);
+            if (wlModelTable != 0) {
+                subTable = ((struct DtbTable *)wlModelTable)->get(base + nameOmlLists);
                 fn_801D9654(&omlList, subTable, &lbl_8055AD60, 0);
                 fn_801D91D8();
-                releaseValueFile(modelTable);
+                releaseValueFile(wlModelTable);
             }
-            releaseValueFile(morphTable);
+            releaseValueFile(morphGroupTable);
         }
-        releaseValueFile(regionTable);
+        releaseValueFile(morphRegionTable);
     }
     wlMapModel = fn_802C6FC0(base + nameWlMapMod, 0, 0);
     morphUpdateFrozen = 0;
@@ -442,7 +442,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
     DtbItem *item;
     Node *node;
     int i = 0;
-    
+    int slot;
     int result;
     int capacity;
     int limit;
@@ -469,11 +469,11 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
                     if (result < 0)
                         break;
                     value = fn_801D9260(result);
-                    result = node->childCount;
+                    slot = node->childCount;
                     array = node->children;
                     ++i;
-                    node->childCount = result + 1;
-                    array[result] = value;
+                    node->childCount = slot + 1;
+                    array[slot] = value;
                 }
                 capacity = 1 << node->childCount;
                 limit = node->valueCapacity;
@@ -484,11 +484,11 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
                     boundedSprintf(valueName, 0x20, &lbl_8055AD88, i);
                     result = (int)item->getString(valueName);
                     value = (void *)fn_802C6FC0(result, 0, 0);
-                    result = node->valueCount;
+                    slot = node->valueCount;
                     ++i;
                     array = node->values;
-                    node->valueCount = result + 1;
-                    array[result] = value;
+                    node->valueCount = slot + 1;
+                    array[slot] = value;
                 }
                 node->active = 0;
             }
