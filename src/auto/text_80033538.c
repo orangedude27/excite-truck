@@ -172,7 +172,7 @@ void AXSetVoiceVolumeDelta(void *object, void *value) {
     OSRestoreInterrupts(enabled);
 }
 
-void fn_8003381C(void *dest, void *src) {
+void AXSetVoiceSampleAddress(void *dest, void *src) {
     int savedInterrupts;
     unsigned short mode;
     /* Copy a 16-byte command block into dest+0x1B0 and, based on src mode, initialize the

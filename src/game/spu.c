@@ -1079,7 +1079,7 @@ void fn_802E6264(void) {
     extern void fn_80033538(int, int);
     extern void fn_80033584(void *, void *);
     extern void AXSetVoiceVolumeDelta(void *, void *);
-    extern void fn_8003381C(void *, void *);
+    extern void AXSetVoiceSampleAddress(void *, void *);
     extern void fn_80033918(void *, void *);
     extern void fn_800339B0(void *, void *);
     extern void fn_80033A34(void *, float);
@@ -1172,7 +1172,7 @@ void fn_802E6264(void) {
                             sp50[7] = r16;
                             sp50[4] = u >> 16;
                             sp50[5] = u;
-                            fn_8003381C(*(void **)(v + 4), &sp50[0]);
+                            AXSetVoiceSampleAddress(*(void **)(v + 4), &sp50[0]);
                         } else if (SI(0x20) == 0 && s[0x24] != 0) {
                             unsigned int u;
                             fn_80033538(VI(4), 0);
@@ -1200,7 +1200,7 @@ void fn_802E6264(void) {
                             spD8[17] = *(unsigned short *)(s + 0x66);
                             spD8[18] = *(unsigned short *)(s + 0x68);
                             spD8[19] = *(unsigned short *)(s + 0x6A);
-                            fn_8003381C(*(void **)(v + 4), &sp40[0]);
+                            AXSetVoiceSampleAddress(*(void **)(v + 4), &sp40[0]);
                             fn_80033918(*(void **)(v + 4), &spD8[0]);
                         } else if (SI(0x20) == 1 && s[0x24] == 0) {
                             unsigned int u;
@@ -1216,7 +1216,7 @@ void fn_802E6264(void) {
                             sp30[5] = u;
                             sp30[6] = r16 >> 16;
                             sp30[7] = r16;
-                            fn_8003381C(*(void **)(v + 4), &sp30[0]);
+                            AXSetVoiceSampleAddress(*(void **)(v + 4), &sp30[0]);
                             *(float *)(s + 0xA8) = 2.0f;
                         } else if (SI(0x20) == 1) {
                             unsigned int u;
@@ -1237,7 +1237,7 @@ void fn_802E6264(void) {
                             *(float *)(s + 0xA8) = (float)sp100[2] / 22050.0f;
                             (*(void (**)(void *, unsigned int, int))(s + 0x88))(*(void **)(s + 0x90), SU(0xA0), SI(0x8C));
                             DCFlushRange(*(void **)(s + 0x90), SU(0xA0));
-                            fn_8003381C(*(void **)(v + 4), &sp20[0]);
+                            AXSetVoiceSampleAddress(*(void **)(v + 4), &sp20[0]);
                             memset(&spB0[0], 0, 0x28);
                             memcpy(&spB0[0], &sp100[7], 0x20);
                             spB0[16] = *(unsigned short *)((char *)sp100 + 0x3C);

@@ -904,11 +904,9 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
     u32 roundedHeight_2;
     u32 blockBytes;
     struct BinkObj *allocated;
-    u32 isMem;
+    u32 id;
     u32 activeFlags;
-    u8 *record, *outA, *outB, *outC, *outD;
-    u32 i, kept, dstOffset, tableOffset;
-    u32 scanIndex;
+    s32 *result;
     register s32 (*openStream)(void *, void *, s32) = fn_8011ACC4;
 
     if (!(arg1 & 0x4000)) {
@@ -954,7 +952,7 @@ err_close:
     __repair_phase_magic = *(u32 *)(local.header + 0x24);
     *(u32 *)(local.state + 0x24) = __repair_phase_magic;
     height = (width + 15); *(u32 *)(local.state + 0xC0) = height >> 4;
-    *(u32 *)(local.state + 0x20) = (arg1 & 0x8FFFFFFF) | (__repair_phase_magic & 0x20000);
+    *(u32 *)(local.state + 0x20) = (__repair_phase_magic & 0x20000) | (arg1 & 0x8FFFFFFF);
     if ((__repair_phase_magic & 0x100000) == 0)
         *(u32 *)(local.state + 0x20) &= ~0x100000;
     height = arg1 & 0x70000000;
@@ -980,8 +978,8 @@ err_close:
     }
     if (magic == 0x664B4942 || magic == 0x674B4942) *(u32 *)(local.state + 0x20) |= 0x18000;
     else if (magic == 0x684B4942) *(u32 *)(local.state + 0x20) |= 0x8000;
-    *(u32 *)(local.state + 0x8) = 0;
     *(u32 *)(local.state + 0xCC) = *(u32 *)(local.header + 0x10);
+    *(u32 *)(local.state + 0x8) = 0;
     if ((arg1 & 0x1000) && (s32)lbl_80559938 != -1) {
         *(u32 *)(local.state + 0x14) = lbl_80559938;
         *(u32 *)(local.state + 0x18) = lbl_8055DEDC;
@@ -999,7 +997,7 @@ err_close:
     *(u32 *)(local.state + 0x28) = *(u32 *)(local.header + 4);
     *(u32 *)(local.state + 0xD0) = *(u32 *)(local.header + 0x28);
     *(u32 *)(local.state + 0xC8) = *(u32 *)(local.header + 0xC);
-    roundedHeight_2 = *(u32 *)(local.state + 0xC0) * ((*(u32 *)(local.state + 4) + 15) >> 4);
+    activeFlags = ((*(u32 *)(local.state + 4) + 15) >> 4); roundedHeight_2 = activeFlags * *(u32 *)(local.state + 0xC0);
     *(u32 *)(local.state + 0xC4) = roundedHeight_2;
     *(u32 *)(local.state + 0x2E4) = roundedHeight_2 >> 2;
     *(u32 *)(local.state + 0x2AC) = __repair_phase_magic;
@@ -1144,7 +1142,6 @@ err_free_alloc:
             u32 scanIndex, listCount, entryIndex, flags2, size, inputFlags, n;
             u32 *inputA, *indices;
             s32 *table;
-            u32 id;
             s32 room, textureMode;
             u32 lastFlag;
             u32 stride;
@@ -1287,7 +1284,8 @@ err_free_alloc:
                         if (!(lastFlag >> 31) && ((lastFlag >> 28) & 1)) {
                             textureMode = 1;
                         }
-                        texture = fn_8011B584((u16)lastFlag,
+                        __repair_phase_magic = (u16)lastFlag;
+    texture = fn_8011B584(__repair_phase_magic,
                                               ((lastFlag >> 29) & 1) + 1,
                                               textureMode);
                         *(void **)((allocated->field_2F0 + dstOffset) + 0x3C) = texture;
@@ -2302,9 +2300,9 @@ s32 fn_80119994(void) { return 0; }
 /* Default no-op callback in the stream-player dispatch table: reports 0. */
 s32 fn_8011999C(void) { return 0; }
 
-/* Configures a rect parameter block and applies it to the primary target (and optional secondary target) via fn_8003381C. When useMidpointLimit is non-zero, each axis limit is set to its midpoint; otherwise it is read from the target object at +0x1BC. */
+/* Configures a rect parameter block and applies it to the primary target (and optional secondary target) via AXSetVoiceSampleAddress. When useMidpointLimit is non-zero, each axis limit is set to its midpoint; otherwise it is read from the target object at +0x1BC. */
 s32 applyVoiceSampleRange(void *obj, s32 useMidpointLimit) {
-    extern void fn_8003381C(void *, s16 *);
+    extern void AXSetVoiceSampleAddress(void *, s16 *);
     s16 rect[8];
     u32 limit;
     u32 x0;
@@ -2328,7 +2326,7 @@ s32 applyVoiceSampleRange(void *obj, s32 useMidpointLimit) {
     rect[5] = x1;
     rect[6] = limit >> 16;
     rect[7] = limit;
-    fn_8003381C(*(void **)obj, rect);
+    AXSetVoiceSampleAddress(*(void **)obj, rect);
     if (*(void **)((u8 *)obj + 4) != 0) {
         height = *(u32 *)((u8 *)obj + 0x14);
         y0 = height >> 1;
@@ -2343,7 +2341,7 @@ s32 applyVoiceSampleRange(void *obj, s32 useMidpointLimit) {
         rect[5] = y1;
         rect[6] = limit >> 16;
         rect[7] = limit;
-        fn_8003381C(*(void **)((u8 *)obj + 4), rect);
+        AXSetVoiceSampleAddress(*(void **)((u8 *)obj + 4), rect);
     }
 }
 

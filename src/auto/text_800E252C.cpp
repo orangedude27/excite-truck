@@ -2874,7 +2874,7 @@ __repair_addr = (char *)(p + 0x2C);
 }
 #pragma use_lmw_stmw reset
 extern const char lbl_80322400[];
-extern "C" void fn_8003381C(void *, void *);
+extern "C" void AXSetVoiceSampleAddress(void *, void *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
@@ -2959,7 +2959,7 @@ extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, 
     rec.curLo = cur;
     entry = self + arg1 * 0x10;
     for (i = 0; i < *(int *)(self + 0x108); entry += 4, i++) {
-        fn_8003381C(*(void **)(entry + 0xC), &rec);
+        AXSetVoiceSampleAddress(*(void **)(entry + 0xC), &rec);
     }
 }
 #pragma pop
