@@ -1600,7 +1600,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
   }
 }
 
-extern "C" void *createDynoObject(void *object, s32 flags) {
+/* Build a dynamic object ("dyno") from a level node: resolve its type definition, initialize a parameter record, reject disallowed types (unless flags allows), wrong-difficulty types or "Star", then spawn the type's object list. */ extern "C" void *createDynoObject(void *node, s32 flags) {
     struct Lookup {
         virtual void a();
         virtual void b();
@@ -1621,23 +1621,23 @@ extern "C" void *createDynoObject(void *object, s32 flags) {
     extern int strcmp(const char *, const char *);
     extern u8 lbl_8055EC42;
     register char *logBase = lbl_8033AF80;
-    char *dynoName = (char *)((Lookup *)object)->get((const char *)lbl_8055B374);
-    void *typeDef = fn_801F96C8(dynoName);
+    char *dynoName = (char *)((Lookup *)node)->get((const char *)lbl_8055B374);
+    void *dynoType = fn_801F96C8(dynoName);
     u8 params[0x40];
 
     *(s32 *)(params + 0x34) = 0;
     *(s32 *)(params + 0x30) = 0;
-    ((Dispatch *)typeDef)->init(params, object);
+    ((Dispatch *)dynoType)->init(params, node);
 
-    if (*(u8 *)((u8 *)typeDef + 0x2C) != 0 && (flags & 4) == 0) {
-        Abend_Panic(logBase + 0x2A0, typeDef);
+    if (*(u8 *)((u8 *)dynoType + 0x2C) != 0 && (flags & 4) == 0) {
+        Abend_Panic(logBase + 0x2A0, dynoType);
     }
     if (*(s32 *)(params + 0x38) != fn_80204CF0()) {
         Abend_Log(logBase + 0x2E0, dynoName);
     } else if (lbl_8055EC42 != 0 && strcmp(dynoName, (const char *)lbl_8055B37C) == 0) {
         Abend_Log(logBase + 0x318, dynoName);
     } else {
-        ((void (*)(void *, void *, u32))fn_801F973C)(typeDef, params, (u32)flags);
+        ((void (*)(void *, void *, u32))fn_801F973C)(dynoType, params, (u32)flags);
     }
 }
 
