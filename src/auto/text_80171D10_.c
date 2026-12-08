@@ -119,7 +119,7 @@ typedef struct CrushMaster {
     unsigned char flag2B8;      /* +0x2B8 */
 } CrushMaster;
 #pragma cplusplus reset
-extern double fn_8002F234(float), cos(double), sin(double);
+extern double mslSqrt(float), cos(double), sin(double);
 extern float randFloatInRange(int,float,float);
 extern unsigned long long fn_80171FF0(void *,int,float,float);
 extern int fn_80171EF8(const void *,const void *);
@@ -249,7 +249,7 @@ int fn_80171EF8(const void *arg0, const void *arg1) {
     sum = dx * dx + dy * dy;
     f.savedY = dy;
     f.savedX = dx;
-    distance = (float)fn_8002F234(sum);
+    distance = (float)mslSqrt(sum);
     step = lbl_80561A3C / distance;
     limit = lbl_80561A40 - step;
     t = step;
@@ -433,38 +433,42 @@ extern double lbl_80561A88;
 extern double lbl_80561A60;
 extern float lbl_80561A70, lbl_80561A74;
 #pragma optimization_level 4
-void fn_8017248C(int arg0)
+/* Draws a bobbing target marker over registered car `carIndex`: the 5-triangle
+   sparkle (fn_801720FC) sits at the car's position, scaled 14..28 by its camera
+   distance (200..700 units via lbl_80561A68/lbl_80561A6C), lifted by a parabolic
+   wave bob of base lbl_80561A74 (4) + amplitude lbl_80561A78 (40). */
+void drawTargetMarker(int carIndex)
 {
-  float sp[3];
-  void *state;
-  void *camera;
-  float value;
-  float clamp;
-  float temp_f31;
-  float temp_f30;
-  float temp_f29;
+  float pos[3];
+  void *car;
+  void *camVec;
+  float distance;
+  float fade;
+  float scale;
+  float bobBase;
+  float bobAmp;
   float wave;
-  float offset;
-  state = getRegisteredObject(arg0);
-  camera = ((char *) DrawList_getCurrentMatrix()) + 0x24;
-  value = (PSQUATMultiply(((char *) state) + 0x60, camera) - lbl_80561A68) / lbl_80561A6C;
-  clamp = lbl_80561A40;
-  clamp = (clamp < value) ? clamp : value;
-  clamp = (clamp > lbl_80561A44) ? clamp : lbl_80561A44;
-  temp_f31 = lbl_80561A70 + (clamp * lbl_80561A70);
-  sp[0] = *((float *) (((char *) state) + (0x60 & 0xFFFFFFFFu)));
-  temp_f30 = lbl_80561A74;
-  sp[1] = *((float *) (((char *) state) + 0x64));
-  temp_f29 = lbl_80561A78;
-  sp[2] = *((float *) (((char *) state) + 0x68));
+  float bob;
+  car = getRegisteredObject(carIndex);
+  camVec = ((char *) DrawList_getCurrentMatrix()) + 0x24;
+  distance = (PSQUATMultiply(((char *) car) + 0x60, camVec) - lbl_80561A68) / lbl_80561A6C;
+  fade = lbl_80561A40;
+  fade = (fade < distance) ? fade : distance;
+  fade = (fade > lbl_80561A44) ? fade : lbl_80561A44;
+  scale = lbl_80561A70 + (fade * lbl_80561A70);
+  pos[0] = *((float *) (((char *) car) + (0x60 & 0xFFFFFFFFu)));
+  bobBase = lbl_80561A74;
+  pos[1] = *((float *) (((char *) car) + 0x64));
+  bobAmp = lbl_80561A78;
+  pos[2] = *((float *) (((char *) car) + 0x68));
   {
-    float x = lbl_80561A7C * (lbl_80561A80 * ((float) arg0));
-    float y = sCurrentGameTime;
-    wave = ((float) fn_8002EFB4(x + y, lbl_80561A88)) - lbl_80561A40;
+    float phase = lbl_80561A7C * (lbl_80561A80 * ((float) carIndex));
+    float time = sCurrentGameTime;
+    wave = ((float) fn_8002EFB4(phase + time, lbl_80561A88)) - lbl_80561A40;
   }
-  offset = temp_f30 + (temp_f29 * (lbl_80561A40 - ((wave * wave) / lbl_80561A40)));
-  sp[1] += offset;
-  fn_801720FC(sp, -0x100, temp_f31);
+  bob = bobBase + (bobAmp * (lbl_80561A40 - ((wave * wave) / lbl_80561A40)));
+  pos[1] += bob;
+  fn_801720FC(pos, -0x100, scale);
 }
 float fn_801725C8(float arg0) {
     /* Remap arg0 from the range [lbl_8043038C[2], lbl_8043038C[3]] to
@@ -1002,8 +1006,6 @@ extern unsigned char lbl_8055A2D8;
 extern float lbl_80561AB4;
 void fn_8017353C(void *arg0)
 {
-int __repair_literal;
-
   struct Obj
   {
     unsigned char pad0[0xC];
@@ -1053,16 +1055,16 @@ int __repair_literal;
   int n;
 
   e0.kind = 3; e0.name = base + 0x320; e0.ptr = &obj->fF8;
-  u.table[0] = e0;
-  e1.kind = 3; e1.name = base + 0x32C; e1.ptr = &obj->fFC;
+  e1.kind = 3;
+  u.table[0] = e0; e1.name = base + 0x32C; e1.ptr = &obj->fFC;
   u.table[1] = e1;
   e2.kind = 3; e2.name = (const char *)&lbl_8055A2C8; e2.ptr = &obj->f100;
   u.table[2] = e2;
-  e3.kind = 3; e3.name = base + 0x338; e3.ptr = &obj->f104;
+  e3.name = base + 0x338; e3.kind = 3; e3.ptr = &obj->f104;
   u.table[3] = e3;
   e4.kind = 1; e4.name = base + 0x344; e4.ptr = obj->f30;
-  u.table[4] = e4;
-  e5.kind = 1; e5.name = base + 0x32C; e5.ptr = obj->f44;
+  e5.kind = 1;
+  u.table[4] = e4; e5.name = base + 0x32C; e5.ptr = obj->f44;
   u.table[5] = e5;
   e6.kind = 1; e6.name = base + 0x350; e6.ptr = obj->f58;
   u.table[6] = e6;
@@ -1084,14 +1086,12 @@ int __repair_literal;
   u.table[14] = e14;
   u.table[15] = *(const struct ParamEntry *)lbl_802FAA40;
 
-  dst = obj->f8A;
   src = (const char *)&lbl_8055A2D0;
   n = 0x14;
+  dst = obj->f8A;
   while ((*dst++ = *src++) != 0)
   {
-__repair_literal = 0;
-
-    if (--n <= __repair_literal)
+    if (--n <= 0)
     {
       dst[-1] = 0;
       break;
@@ -1600,7 +1600,7 @@ void fn_8017431C(int arg0, int arg1)
         dx = tgt[0] - sp38[0];
         sp30[1] = tgt[2]; sp30[0] = tgt[0];
         sp28[1] = dz; sp28[0] = dx;
-        d = (float) fn_8002F234((dx * dx) + (dz * dz));
+        d = (float) mslSqrt((dx * dx) + (dz * dz));
         if (lbl_80561AD0 > d)
         {
           dist = lbl_80561AD0;
@@ -1625,7 +1625,7 @@ void fn_8017431C(int arg0, int arg1)
       float d;
       sp20[0] = *((float *) (obj + 0x54));
       sp20[1] = *((float *) (obj + 0x5C));
-      d = (float) fn_8002F234((sp20[0] * sp20[0]) + (sp20[1] * sp20[1]));
+      d = (float) mslSqrt((sp20[0] * sp20[0]) + (sp20[1] * sp20[1]));
       if (lbl_80561AD0 > d)
       {
         dist = lbl_80561AD0;
@@ -1677,14 +1677,14 @@ extern "C" void fn_801746D0(int *arg0, int *arg1, int arg2) {
 }
 #pragma cplusplus reset
 /* When the race timer is below zero (lbl_80561A44) and not paused, draws the
-   target marker (fn_8017248C) above every active opponent car (all slots except
+   target marker (drawTargetMarker) above every active opponent car (all slots except
    the local player's car from GetPlayerCarIndex(-1) that pass virtual check f6). */
 void fn_80174794(void **crushMaster) {
     extern float fn_801B306C(void);
     extern int isTipsOverlayShown(void);
     extern int fn_801EA994(void);
     extern int GetPlayerCarIndex(int);
-    extern void fn_8017248C(int);
+    extern void drawTargetMarker(int);
     extern float lbl_80561A44;
     int carCount;
     int carIdx;
@@ -1693,7 +1693,7 @@ void fn_80174794(void **crushMaster) {
         for (carIdx = 0; carIdx < carCount; carIdx++) {
             if (carIdx != GetPlayerCarIndex(-1) &&
                 ((struct Dummy_80174794 *)crushMaster)->f6(carIdx) != 0) {
-                fn_8017248C(carIdx);
+                drawTargetMarker(carIdx);
             }
         }
     }
@@ -1720,7 +1720,7 @@ typedef struct {
    and point it back at the world origin (the key negated and normalized), then set the
    frame up as a fixed key camera.  Returns 0 if the list holds no such key. */
 int fn_8017483C(Fn8017483CKeyList *keyList, Fn8017483CFrame *frame, int index) {
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     extern void fn_801B7C8C(void *, void *, float *);
     /* lbl_80561A50 = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), lbl_80561A40 = 1.0f */
     extern float lbl_80561A40, lbl_80561A50, lbl_80561AD0;
@@ -1730,7 +1730,7 @@ int fn_8017483C(Fn8017483CKeyList *keyList, Fn8017483CFrame *frame, int index) {
         key = &keyList->keys[index];
         dirXZ[0] = key->x * lbl_80561A50;
         dirXZ[1] = key->z * lbl_80561A50;
-        length = (float)fn_8002F234(dirXZ[0] * dirXZ[0] + dirXZ[1] * dirXZ[1]);
+        length = (float)mslSqrt(dirXZ[0] * dirXZ[0] + dirXZ[1] * dirXZ[1]);
         minimum = lbl_80561AD0;
         minimum = (minimum > length) ? minimum : length;
         scale = lbl_80561A40 / minimum;
@@ -2366,7 +2366,7 @@ int fn_80175A68(void *unused, float *arg0, float *arg1, int arg2, void *unused2,
   float s;
   float af4;
   Fn8017431CV3 v;
-  p = (float *) fn_8017960C(arg2);
+  p = (float *) getRegisteredObject(arg2);
   first = p[0x54 / 4];
   s = lbl_80561AF0;
   af4 = lbl_80561AF4;
@@ -2416,7 +2416,7 @@ void fn_80175B0C(char *arg0) {
             v[1] = *(float *)(obj + 0x68);
             d[0] = *(float *)(obj + 0x54);
             d[1] = *(float *)(obj + 0x5C);
-            len = (float)fn_8002F234(d[0] * d[0] + d[1] * d[1]);
+            len = (float)mslSqrt(d[0] * d[0] + d[1] * d[1]);
             if (!((float)__fabs(len) <= lbl_80558DC4[0])) {
                 inv = f24 / len;
                 d[0] *= inv;
@@ -2500,7 +2500,7 @@ extern "C" void fn_80175D40(void *arg0) {
      v[1]=*(float *)(obj+0x68);
      d[0]=*(float *)(obj+0x54);
      d[1]=*(float *)(obj+0x5C);
-     len=(float)fn_8002F234(d[0]*d[0]+d[1]*d[1]);
+     len=(float)mslSqrt(d[0]*d[0]+d[1]*d[1]);
      if(!((float)__fabs(len)<=lbl_80558DC4[0])) {
       inv=f24/len;
       d[0]*=inv;
@@ -2550,105 +2550,156 @@ int fn_80176038(void) {
     return 0;
 }
 
-void fn_80176040(char *self, int a, int b) {
-    extern float fn_8001DAE8();
-    extern void *fn_801B2EC0();
-    extern void fn_8017B3A8(void *, float *, float *);
-    extern void buildSceneLights(void *);
-    extern float PSVECMag(float *);
-    extern float lbl_80561AC0, lbl_80561A44, lbl_80561A54, lbl_80561AF0, lbl_80561AD0, lbl_80561A40, lbl_80561B10;
-    Fn8017431CV3 sp20;
-    float sp14[3];
-    float sp8[3];
-    int n;
-    char *o;
-    char *ent;
-    char *ent2;
-    char *p;
-    int k;
-    int cnt;
-    char *q;
-    float f31;
-    float f;
-    float g;
-    float zero;
-    int i;
-    if ((*(Fn80176040Obj **)(self + 0x128))->vt->m20(*(void **)(self + 0x128), a) == 0) return;
-    if ((*(Fn80176040Obj **)(self + 0x128))->vt->m20(*(void **)(self + 0x128), b) == 0) return;
+void fn_80176040(char *self, int a, int b)
+{
+  extern float fn_8001DAE8();
+  extern void *getDeitySlot();
+  extern void fn_8017B3A8(void *, float *, float *);
+  extern void buildSceneLights(void *);
+  extern float PSVECMag(float *);
+  extern float lbl_80561AC0;
+  extern float lbl_80561A44;
+  extern float lbl_80561A54;
+  extern float lbl_80561AF0;
+  extern float lbl_80561AD0;
+  extern float lbl_80561A40;
+  extern float lbl_80561B10;
+  Fn8017431CV3 sp20;
+  float sp14[3];
+  float sp8[3];
+  int n;
+  char *o;
+  char *ent;
+  char *ent2;
+  char *p;
+  int k;
+  int cnt;
+  char *q;
+  float f31;
+  float f;
+  float g;
+  float zero;
+  int i;
+  if ((*((Fn80176040Obj **) (self + (0x128 & 0xFFFFFFFF))))->vt->m20(*((void **) (self + 0x128)), a) == 0)
+  {
+    return;
+  }
+  if ((*((Fn80176040Obj **) (self + 0x128)))->vt->m20(*((void **) (self + 0x128)), b) == 0)
+  {
+    return;
+  }
+  {
+    int c = -1;
+    if (fn_80171EC0(a) != 0)
     {
-        int c = -1;
-        if (fn_80171EC0(a) != 0) c = b;
-        else if (fn_80171EC0(b) != 0) c = a;
-        if (c == -1) return;
-        if (a == c) a = b;
-        n = fn_80172624((void *)a, c);
-        o = *(char **)(self + 0x128);
-        zero = lbl_80561AC0;
-        *(float *)(o + 0x180) = zero;
-        *(float *)(o + 0x190) = zero;
-        if (n >= 1) {
-            *(float *)(o + 0x188) = zero;
-            p = (char *)fn_801B2EC0(c);
-            ((Fn80176040Obj *)p)->vt->m30(p, a);
-            fn_80171D94(c);
-            f31 = sCurrentGameTime;
-            ent = o + c * 0x1C;
-            *(unsigned char *)(ent + 0x90) = 0;
-            *(float *)(ent + 0xA8) = f31;
-            *(float *)(o + 0x180) = fn_8001DAE8(o + 0x17C, ent);
-            ent2 = o + a * 0x1C;
-            k = *(int *)(ent2 + 0x98);
-            *(unsigned char *)(ent2 + k + 0xA0) = n == 2;
-            *(int *)(ent2 + 0x98) = k + 1;
-            if (n == 2) *(int *)(ent2 + 0x9C) = *(int *)(ent2 + 0x9C) + 1;
-            cnt = 0;
-            q = o;
-            for (i = 0; i < *(int *)(o + 0x170); i++) {
-                if (*(unsigned char *)(q + 0x91) == 0 && *(unsigned char *)(q + 0x90) != 0) cnt++;
-                q += 0x1C;
-            }
-            if (cnt == 0) {
-                f = lbl_80561A44;
-                g = *(float *)(o + 0x19C) - f31;
-                f = (f <= g) ? g : f;
-                f = lbl_80561A54 + f;
-                if (f < lbl_80561A44) g = f - lbl_80561A54;
-                else g = lbl_80561A54 + f;
-                *(int *)((o + 0x94) + (a * 0x1C)) = (int)g;
-            }
-            if (n == 2) {
-                *(float *)(o + 0x190) = fn_8001DAE8(o + 0x18C);
-                p = (char *)fn_8017960C(a);
-                sp8[0] = *(float *)(p + 0x60) + *(float *)(p + 0x54) * lbl_80561AF0;
-                sp8[1] = *(float *)(p + 0x64) + *(float *)(p + 0x58) * lbl_80561AF0;
-                sp8[2] = *(float *)(p + 0x68) + *(float *)(p + 0x5C) * lbl_80561AF0;
-                q = (char *)fn_8017960C(c);
-                sp14[0] = sp8[0] - *(float *)(q + 0x60);
-                sp14[1] = sp8[1] - *(float *)(q + 0x64);
-                sp14[2] = sp8[2] - *(float *)(q + 0x68);
-                f = PSVECMag(sp14);
-                if (lbl_80561AD0 > f) f = lbl_80561AD0;
-                f = lbl_80561A40 / f;
-                sp14[0] = sp14[0] * f;
-                sp14[1] = sp14[1] * f;
-                sp14[2] = sp14[2] * f;
-                f = (lbl_80561A78 * *(float *)(q + 0xD4)) / lbl_80561B10;
-                sp14[0] = sp14[0] * f;
-                sp14[1] = sp14[1] * f;
-                sp14[2] = sp14[2] * f;
-                sp14[1] = (lbl_80561B0C * *(float *)(q + 0xD4)) / lbl_80561B10;
-                sp20 = *(Fn8017431CV3 *)(q + 0x60);
-                sp20.a[1] = sp20.a[1] + lbl_80561A54;
-                fn_8017B3A8(q, sp14, sp20.a);
-                buildSceneLights(q);
-            }
-        } else {
-            f = fn_8001DAE8(o + 0x184) - *(float *)(o + 0x188);
-            i = 0;
-            if (f >= lbl_80561A44 && f < *(float *)(o + 0x184)) i = 1;
-            if (i == 0) *(float *)(o + 0x188) = fn_8001DAE8(o + 0x184);
-        }
+      c = b;
     }
+    else
+      if (fn_80171EC0(b) != 0)
+    {
+      c = a;
+    }
+    if (c == (-1))
+    {
+      return;
+    }
+    if (a == c)
+    {
+      a = b;
+    }
+    n = fn_80172624((void *) a, c);
+    o = *((char **) (self + 0x128));
+    zero = lbl_80561AC0;
+    *((float *) (o + 0x180)) = zero;
+    *((float *) (o + 0x190)) = zero;
+    if (n >= 1)
+    {
+      *((float *) (o + 0x188)) = zero;
+      p = (char *) getDeitySlot(c);
+      ((Fn80176040Obj *) p)->vt->m30(p, a);
+      fn_80171D94(c);
+      f31 = sCurrentGameTime;
+      ent = o + (c * 0x1C);
+      *((unsigned char *) (ent + 0x90)) = 0;
+      *((float *) (ent + 0xA8)) = f31;
+      *((float *) (o + 0x180)) = fn_8001DAE8(o + 0x17C, ent);
+      ent2 = o + (a * 0x1C);
+      k = *((int *) (ent2 + 0x98));
+      *((unsigned char *) ((ent2 + k) + 0xA0)) = n == 2;
+      *((int *) (ent2 + 0x98)) = k + 1;
+      if (n == 2)
+      {
+        *((int *) (ent2 + 0x9C)) = (*((int *) (ent2 + 0x9C))) + 1;
+      }
+      cnt = 0;
+      q = o;
+      for (i = 0; i < (*((int *) (o + 0x170))); i++)
+      {
+        if (((*((unsigned char *) (q + 0x91))) == 0) && ((*((unsigned char *) (q + 0x90))) != 0))
+        {
+          cnt++;
+        }
+        q += 0x1C;
+      }
+
+      if (cnt == 0)
+      {
+        f = lbl_80561A44;
+        g = (*((float *) (o + 0x19C))) - f31;
+        f = (f > g) ? (f) : (g);
+        f = lbl_80561A54 + f;
+        if (f < lbl_80561A44)
+        {
+          g = f - lbl_80561A54;
+        }
+        else
+        {
+          g = lbl_80561A54 + f;
+        }
+        *((int *) ((o + 0x94) + (a * 0x1C))) = (int) g;
+      }
+      if (n == 2)
+      {
+        *((float *) (o + 0x190)) = fn_8001DAE8(o + 0x18C);
+        p = (char *) getRegisteredObject(a);
+        sp8[0] = (*((float *) (p + 0x60))) + ((*((float *) (p + 0x54))) * lbl_80561AF0);
+        sp8[1] = (*((float *) (p + 0x64))) + ((*((float *) (p + 0x58))) * lbl_80561AF0);
+        sp8[2] = (*((float *) (p + 0x68))) + ((*((float *) (p + 0x5C))) * lbl_80561AF0);
+        q = (char *) getRegisteredObject(c);
+        sp14[0] = sp8[0] - (*((float *) (q + 0x60)));
+        sp14[1] = sp8[1] - (*((float *) (q + 0x64)));
+        sp14[2] = sp8[2] - (*((float *) (q + 0x68)));
+        f = PSVECMag(sp14);
+        f = (lbl_80561AD0 > f) ? lbl_80561AD0 : f;
+        f = lbl_80561A40 / f;
+        sp14[0] = sp14[0] * f;
+        sp14[1] = sp14[1] * f;
+        sp14[2] = sp14[2] * f;
+        f = (lbl_80561A78 * (*((float *) (q + 0xD4)))) / lbl_80561B10;
+        sp14[0] = sp14[0] * f;
+        sp14[1] = sp14[1] * f;
+        sp14[2] = sp14[2] * f;
+        sp14[1] = (lbl_80561B0C * (*((float *) (q + 0xD4)))) / lbl_80561B10;
+        sp20 = *((Fn8017431CV3 *) (q + 0x60));
+        sp20.a[1] = sp20.a[1] + lbl_80561A54;
+        fn_8017B3A8(q, sp14, sp20.a);
+        buildSceneLights(q);
+      }
+    }
+    else
+    {
+      f = fn_8001DAE8(o + 0x184) - (*((float *) (o + 0x188)));
+      i = 0;
+      if ((f >= lbl_80561A44) && (f < (*((float *) (o + 0x184)))))
+      {
+        i = 1;
+      }
+      if (i == 0)
+      {
+        *((float *) (o + 0x188)) = fn_8001DAE8(o + 0x184);
+      }
+    }
+  }
 }
 #pragma scheduling on
 /* No-op placeholder. */
