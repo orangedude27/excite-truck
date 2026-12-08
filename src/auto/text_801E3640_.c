@@ -441,98 +441,100 @@ void fn_801E41D8(void *from, void *to, int color, float width) {
     fn_801E4040(from, to, color, color, width);
 }
 
-void fn_801E41E0(void *arg0, int arg1, float farg0) {
-    struct LocalData {
-        unsigned short frame[3];
-        unsigned short padding;
-        TrailPt seed;
-        TrailPt points[3];
-    };
-    volatile struct LocalData local;
-    float *base = (float *)arg0;
-    float *matrix;
-    f64 seedXY = *(volatile f64 *)&local.seed.x;
-    s32 seedZ = *(volatile s32 *)&local.seed.z;
-    float x, y, z;
-    float sidePositive;
-    float negScale;
-    float depthNegative;
-    float sideNegative;
-    float zero = lbl_80562CF4;
-
-    local.seed.v = zero;
-    local.seed.u = zero;
-    local.seed.id = arg1;
-    *(volatile f64 *)&local.points[0].x = seedXY;
-    *(volatile s32 *)&local.points[0].z = seedZ;
-    local.points[0].id = arg1;
-    local.points[0].u = zero;
-    local.points[0].v = zero;
-    *(volatile f64 *)&local.points[1].x = seedXY;
-    *(volatile s32 *)&local.points[1].z = seedZ;
-    local.points[1].id = arg1;
-    local.points[1].u = zero;
-    local.points[1].v = zero;
-    *(volatile f64 *)&local.points[2].x = seedXY;
-    *(volatile s32 *)&local.points[2].z = seedZ;
-    local.points[2].id = arg1;
-    local.points[2].u = zero;
-    local.points[2].v = zero;
-    local.frame[0] = lbl_80562D20;
-    local.frame[1] = lbl_80562D22;
-    local.frame[2] = lbl_80562D24;
-
-    matrix = (float *)DrawList_getCurrentMatrix();
-    sidePositive = lbl_80562D28 * farg0;
-    negScale = -farg0;
-    depthNegative = lbl_80562D08 * negScale;
-    sideNegative = lbl_80562D28 * negScale;
-    x = base[0];
-    y = base[1];
-    z = base[2];
-
-    ((TrailPt *)(void *)local.points)[0].x = x + matrix[3] * farg0;
-    ((TrailPt *)(void *)local.points)[0].y = y + matrix[4] * farg0;
-    ((TrailPt *)(void *)local.points)[0].z = z + matrix[5] * farg0;
-
-    ((TrailPt *)(void *)local.points)[1].x = x + matrix[3] * depthNegative;
-    ((TrailPt *)(void *)local.points)[1].y = y + matrix[4] * depthNegative;
-    ((TrailPt *)(void *)local.points)[1].z = z + matrix[5] * depthNegative;
-    ((TrailPt *)(void *)local.points)[1].x += matrix[0] * sidePositive;
-    ((TrailPt *)(void *)local.points)[1].y += matrix[1] * sidePositive;
-    ((TrailPt *)(void *)local.points)[1].z += matrix[2] * sidePositive;
-
-    ((TrailPt *)(void *)local.points)[2].x = x + matrix[3] * depthNegative;
-    ((TrailPt *)(void *)local.points)[2].y = y + matrix[4] * depthNegative;
-    ((TrailPt *)(void *)local.points)[2].z = z + matrix[5] * depthNegative;
-    ((TrailPt *)(void *)local.points)[2].x += matrix[0] * sideNegative;
-    ((TrailPt *)(void *)local.points)[2].y += matrix[1] * sideNegative;
-    ((TrailPt *)(void *)local.points)[2].z += matrix[2] * sideNegative;
-
-    fn_802C8BD0(lbl_8055EA6C);
-    DrawList_SubmitTriangles((void *)local.points, 3, (void *)local.frame, 3);
-    DrawList_RestoreNormalMode();
-    fn_802C9904();
+void fn_801E41E0(void *arg0, char arg1, float farg0)
+{
+  struct LocalData
+  {
+    unsigned short frame[3];
+    unsigned short padding;
+    TrailPt seed;
+    TrailPt points[3];
+  };
+  volatile struct LocalData local;
+  float *base = (float *) arg0;
+  float *matrix;
+  f64 seedXY = *((volatile f64 *) (&local.seed.x));
+  s32 seedZ = *((volatile s32 *) (&local.seed.z));
+  float zero = lbl_80562CF4;
+  float x;
+  float y;
+  float z;
+  float sidePositive;
+  float depthNegative;
+  float temp;
+  float sideNegative;
+  float temp2;
+  local.seed.v = zero;
+  local.seed.u = zero;
+  local.seed.id = arg1 & 0xFFu;
+  *((volatile f64 *) (&local.points[0].x)) = seedXY;
+  *((volatile s32 *) (&local.points[0].z)) = seedZ;
+  local.points[0].id = arg1;
+  local.points[0].u = zero;
+  local.points[0].v = zero;
+  *((volatile f64 *) (&local.points[1].x)) = seedXY;
+  *((volatile s32 *) (&local.points[1].z)) = seedZ;
+  local.points[1].id = arg1;
+  local.points[1].u = zero;
+  local.points[1].v = zero;
+  *((volatile f64 *) (&local.points[2].x)) = seedXY;
+  *((volatile s32 *) (&local.points[2].z)) = seedZ;
+  local.points[2].id = arg1;
+  local.points[2].u = zero;
+  local.points[2].v = zero;
+  local.frame[0] = lbl_80562D20;
+  local.frame[1] = lbl_80562D22;
+  local.frame[2] = lbl_80562D24;
+  matrix = (float *) DrawList_getCurrentMatrix();
+  temp2 = lbl_80562D28 * farg0;
+  sidePositive = temp2;
+  depthNegative = (-farg0) * lbl_80562D08;
+  sideNegative = (-farg0) * lbl_80562D28;
+  temp = base[0];
+  x = temp;
+  y = base[1];
+  z = base[2];
+  ((TrailPt *) ((void *) local.points))[0].x = x + (matrix[3] * farg0);
+  ((TrailPt *) ((void *) local.points))[0].y = y + (matrix[4] * farg0);
+  ((TrailPt *) ((void *) local.points))[0].z = z + (matrix[5] * farg0);
+  ((TrailPt *) ((void *) local.points))[1].x = x + (matrix[3] * depthNegative);
+  ((TrailPt *) ((void *) local.points))[1].y = y + (matrix[4] * depthNegative);
+  ((TrailPt *) ((void *) local.points))[1].z = z + (matrix[5] * depthNegative);
+  ((TrailPt *) ((void *) local.points))[1].x += sidePositive * matrix[0];
+  ((TrailPt *) ((void *) local.points))[1].y += sidePositive * matrix[1];
+  ((TrailPt *) ((void *) local.points))[1].z += sidePositive * matrix[2];
+  ((TrailPt *) ((void *) local.points))[2].x = x + (matrix[3] * depthNegative);
+  ((TrailPt *) ((void *) local.points))[2].y = (float) (y + (matrix[4] * depthNegative));
+  ((TrailPt *) ((void *) local.points))[2].z = z + (depthNegative * matrix[5]);
+  ((TrailPt *) ((void *) local.points))[2].x += matrix[0] * sideNegative;
+  ((TrailPt *) ((void *) local.points))[2].y += matrix[1] * sideNegative;
+  ((TrailPt *) ((void *) local.points))[2].z += matrix[2] * sideNegative;
+  fn_802C8BD0(lbl_8055EA6C);
+  DrawList_SubmitTriangles((void *) local.points, 3, (void *) local.frame, 3);
+  DrawList_RestoreNormalMode();
+  fn_802C9904();
 }
 #pragma push
 #pragma opt_common_subs off
-void fn_801E43BC(const void *arg0, float scale, float alpha)
+/* Draw the three basis axes of a 3x4 transform as red/green/blue debug beams
+ * from its translation point, each scaled by `scale` and `width` wide. */
+void drawBasisAxes(const void *mat, float scale, float width)
 {
   typedef void (*LineCall)(void *, void *, int, float);
-  float p[3];
-  float *v = (float *) arg0;
-  p[0] = v[9] + (v[0] * scale);
-  p[1] = v[10] + (v[1] * scale);
-  p[2] = v[11] + (v[2] * scale);
-  ((LineCall) fn_801E41D8)(((char *) arg0) + 0x24, p, 0xFFFF0000, alpha);
-  p[0] = (v[3] * scale) + v[9];
-  p[1] = v[10] + (v[4] * scale);
-  p[2] = (v[5] * scale) + v[11];
-  ((LineCall) fn_801E41D8)(((char *) arg0) + 0x24, p, 0xFF00FF00, alpha);
-  p[0] = v[9] + (v[6] * scale);
-  p[1] = v[10] + (v[7] * scale);
-  p[2] = (v[8] * scale) + v[11];
-  ((LineCall) fn_801E41D8)(((char *) arg0) + 0x24, p, 0xFF0000FF, alpha);
+  float point[3];
+  float *m = (float *) mat;
+  point[0] = m[9] + (m[0] * scale);
+  point[1] = m[10] + (m[1] * scale);
+  point[2] = m[11] + (m[2] * scale);
+  ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFFFF0000, width);
+  point[0] = (m[3] * scale) + m[9];
+  point[1] = m[10] + (m[4] * scale);
+  point[2] = (m[5] * scale) + m[11];
+  ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFF00FF00, width);
+  point[0] = m[9] + (m[6] * scale);
+  point[1] = m[10] + (m[7] * scale);
+  point[2] = (m[8] * scale) + m[11];
+  ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFF0000FF, width);
 }
 #pragma pop
 extern void fn_801E370C();
