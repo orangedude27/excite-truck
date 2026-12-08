@@ -5267,7 +5267,7 @@ void decodeBandBlock(BandState8011 *band, BitReader8011 *reader) {
     reader->count = bitCount;
 }
 
-s32 fn_8011DF68(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+s32 binkPlaneByteSize(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     /* Compute an aligned byte size from width/count/bit-depth-like parameters. */
     u32 var_r5 = arg2;
     u32 temp;
@@ -5278,17 +5278,17 @@ s32 fn_8011DF68(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void binkInitPlaneSizes(void* output, u32 count) {
-    /* Compute and store nine size values derived from count using fn_8011DF68. */
+    /* Compute and store nine size values derived from count using binkPlaneByteSize. */
     s32* values = (s32*)output;
-    values[0] = fn_8011DF68(0x200, count, 4, 1);
-    values[1] = fn_8011DF68(0x200, count >> 1, 4, 1);
-    values[2] = fn_8011DF68(0x200, count, 8, 0x40);
-    values[3] = fn_8011DF68(0x200, count, 8, 8);
-    values[4] = fn_8011DF68(0x200, count, 5, 1);
-    values[5] = fn_8011DF68(0x200, count, 5, 1);
-    values[6] = fn_8011DF68(0x200, count, 0xB, 1);
-    values[7] = fn_8011DF68(0x200, count, 0xB, 1);
-    values[8] = fn_8011DF68(0x200, count, 4, 0x30);
+    values[0] = binkPlaneByteSize(0x200, count, 4, 1);
+    values[1] = binkPlaneByteSize(0x200, count >> 1, 4, 1);
+    values[2] = binkPlaneByteSize(0x200, count, 8, 0x40);
+    values[3] = binkPlaneByteSize(0x200, count, 8, 8);
+    values[4] = binkPlaneByteSize(0x200, count, 5, 1);
+    values[5] = binkPlaneByteSize(0x200, count, 5, 1);
+    values[6] = binkPlaneByteSize(0x200, count, 0xB, 1);
+    values[7] = binkPlaneByteSize(0x200, count, 0xB, 1);
+    values[8] = binkPlaneByteSize(0x200, count, 4, 0x30);
 }
 
 extern void fn_8011CD78(void *, void *);
