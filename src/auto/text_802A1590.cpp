@@ -1450,24 +1450,27 @@ extern "C" void* __dt__14CollisionSpaceFv_802A366C(void* object, s32 deleting) {
 
 extern "C" f32 lbl_80564730, lbl_80564744, lbl_8056475C, lbl_8056476C, lbl_805647C4, lbl_805647DC, lbl_80564818, lbl_8056481C;
 extern "C" void emitEffectEntryJittered(int, f32*, f32*, f32);
-extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2)
+/* Emit one jittered dust particle from a 0x3C-byte terrain entry when the
+ * emitter is in range and the entry's density/height thresholds pass; the
+ * entry's +0x7C position is jittered by a base offset scaled by its size. */
+extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryIndex)
 {
-  f32 v = *((const f32 *) (((const char *) arg1) + 8));
-  f32 limit = lbl_8056476C;
-  unsigned char *base = *((unsigned char **) arg1);
-  unsigned char *base2 = *((unsigned char **) arg1);
-  unsigned char *p = base + (arg2 * 0x3C);
-  f32 temp;
-  if (v > limit)
+  f32 distance = *((const f32 *) (((const char *) terrain) + 8));
+  f32 maxDistance = lbl_8056476C;
+  unsigned char *entries = *((unsigned char **) terrain);
+  unsigned char *entriesAlias = *((unsigned char **) terrain);
+  unsigned char *entry = entries + (entryIndex * 0x3C);
+  f32 density;
+  if (distance > maxDistance)
   {
     goto done;
   }
-  temp = *((f32 *) (p + 0x98));
-  if (!(temp < lbl_805647DC))
+  density = *((f32 *) (entry + 0x98));
+  if (!(density < lbl_805647DC))
   {
     goto body;
   }
-  if (!((*((f32 *) (p + 0x94))) < lbl_80564818))
+  if (!((*((f32 *) (entry + 0x94))) < lbl_80564818))
   {
     do
     {
@@ -1475,7 +1478,7 @@ extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2)
     }
     while (0);
   }
-  if (base)
+  if (entries)
   {
     goto done;
   }
@@ -1485,27 +1488,27 @@ extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2)
   }
   body:
   {
-    f32 sp[6];
-    f32 t7;
-    if ((*((f32 *) (p + 0x70))) > lbl_80564744)
+    f32 jitter[6];
+    f32 sizeScale;
+    if ((*((f32 *) (entry + 0x70))) > lbl_80564744)
     {
-      t7 = lbl_80564730;
+      sizeScale = lbl_80564730;
     }
     else
     {
-      t7 = lbl_8056475C;
+      sizeScale = lbl_8056475C;
     }
-    sp[0] = (float) ((*((f32 *) (base + 0x34))) * lbl_805647C4);
-    sp[1] = (*((f32 *) ((*((unsigned char **) arg1)) + 0x38))) * lbl_805647C4;
-    sp[2] = (*((f32 *) (base + 0x3C))) * lbl_805647C4;
+    jitter[0] = (float) ((*((f32 *) (entries + 0x34))) * lbl_805647C4);
+    jitter[1] = (*((f32 *) ((*((unsigned char **) terrain)) + 0x38))) * lbl_805647C4;
+    jitter[2] = (*((f32 *) (entries + 0x3C))) * lbl_805647C4;
     {
-      f32 t3 = t7 * (*((f32 *) (base2 + 0x50)));
-      f32 t2 = lbl_8056481C * t3;
-      sp[0] += (*((f32 *) (base2 + 0))) * t2;
-      sp[1] += (*((f32 *) (base2 + 4))) * t2;
-      sp[2] += (*((f32 *) (base2 + 8))) * t2;
+      f32 rate = sizeScale * (*((f32 *) (entriesAlias + 0x50)));
+      f32 amount = lbl_8056481C * rate;
+      jitter[0] += (*((f32 *) (entriesAlias + 0))) * amount;
+      jitter[1] += (*((f32 *) (entriesAlias + 4))) * amount;
+      jitter[2] += (*((f32 *) (entriesAlias + 8))) * amount;
     }
-    emitEffectEntryJittered(*((s32 *) (((char *) arg0) + 4)), (f32 *) (p + 0x7C), sp, lbl_805647DC);
+    emitEffectEntryJittered(*((s32 *) (((char *) effectGroup) + 4)), (f32 *) (entry + 0x7C), jitter, lbl_805647DC);
   }
 
   if (1 != 0U)
