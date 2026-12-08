@@ -1,6 +1,6 @@
 #include <types.h>
 extern int s_stageIndex, s_difficultyType;
-extern int s_lastTipIndex, s_tipTextId, s_eventNameText, lbl_8055D664;
+extern int s_lastTipIndex, s_tipTextId, s_eventNameText, s_eventSubtextId;
 extern unsigned char s_eventIsTutorial;
 extern signed char lbl_8055D647;
 extern struct lbl_8035BAD8_t { float f0; int f4; int f8; } lbl_8035BAD8;
@@ -702,7 +702,7 @@ void fn_800209A0(int arg0, float arg1)
   fn_80148134(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
   fn_80148134(lbl_80560508, lbl_80560510, &outC, &outD, 2);
   drawTextLine(s_eventNameText, lbl_8055D64C, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
-  drawTextLine(lbl_8055D664, lbl_8055D64C, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
+  drawTextLine(s_eventSubtextId, lbl_8055D64C, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
   if ((s_eventIsTutorial == 0) && (lbl_8055D647 != 0))
   {
     g = lbl_805604D8;
@@ -1078,7 +1078,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     getEventEnvironName(getEveRecord(contest->f4) + 8);
     s_eventNameText = getEventDisplayName();
     value = getCurrentEventName(contest->f0);
-    lbl_8055D664 = ((VObj *)contest->obj)->f18(config + 0x284, value);
+    s_eventSubtextId = ((VObj *)contest->obj)->f18(config + 0x284, value);
     s_eventIsTutorial = ((VObj *)contest->obj)->f0C(config + 0x294);
     if (s_eventIsTutorial != 0) {
         s_eventNameText = getLocalizedText(config + 0x2A0);
