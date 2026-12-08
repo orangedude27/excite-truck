@@ -394,7 +394,7 @@ extern f32 floatHalf;
 extern "C" void *lbl_8033EC2C[];
 #pragma pop
 extern "C" f32 getActiveTimeSeconds(void);
-extern "C" s32 fn_80228F40(s32, s32);
+extern "C" s32 packCellId(s32, s32);
 extern "C" s32 suppressUiKeySound();
 extern "C" s32 selectNextMenuEntry(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
@@ -2462,7 +2462,7 @@ extern "C" void *fn_8021BEC0(void *object, s32 x, s32 y, void *callback, s32 par
         fn_80219440(object, 0, (void *)data, size);
     fn_8021C12C(object);
     *(s32 *)((u8 *)object + 0x2A8) = 0;
-    *(s32 *)((u8 *)object + 0x2AC) = fn_80228F40(x, y);
+    *(s32 *)((u8 *)object + 0x2AC) = packCellId(x, y);
     return object;
 }
 
@@ -2660,7 +2660,7 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
     }
     fn_8021C6D0(self);
     *(s32 *)((u8 *)self + 0x2A8) = 0;
-    *(s32 *)((u8 *)self + 0x2AC) = fn_80228F40(x, y);
+    *(s32 *)((u8 *)self + 0x2AC) = packCellId(x, y);
     return self;
 }
 
@@ -3157,7 +3157,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     fn_80219440(obj, 0, (void *)selectedIndexPtr, 4);
     fn_8021D61C(obj);
     *(s32 *)((u8 *)obj + 0x2BC) = 0;
-    *(s32 *)((u8 *)obj + 0x2C0) = fn_80228F40(left, top);
+    *(s32 *)((u8 *)obj + 0x2C0) = packCellId(left, top);
     return obj;
 }
 
@@ -3249,7 +3249,7 @@ extern "C" void *fn_8021D300(void *self, s32 shouldDelete) {
  * in use, plus the screen positions of the two "blinker" arrows that flank it.
  * fn_8021D154 links the widget to the screen with fn_80217BD8, which returns
  * the slot holding the id the screen currently selects; the widget's own id is
- * fn_80228F40(x, y), so the two are equal while this is the widget being
+ * packCellId(x, y), so the two are equal while this is the widget being
  * changed. */
 struct OptionWidget {
     void *vtable;    /* 0x00 */
@@ -3414,7 +3414,7 @@ extern "C" void *fn_8021D7C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(f32 *)((u8 *)arg0 + 0x264) = value;
     *(f32 *)((u8 *)arg0 + 0x260) = value;
     *(s32 *)((u8 *)arg0 + 0x258) = 0;
-    *(s32 *)((u8 *)arg0 + 0x25C) = fn_80228F40(arg1, arg2);
+    *(s32 *)((u8 *)arg0 + 0x25C) = packCellId(arg1, arg2);
     return arg0;
 }
 #pragma optimization_level 4
@@ -4584,7 +4584,7 @@ extern "C" char lbl_8033D9BC[];
     ((void (*)(void *, s32, s32))setWidgetEdges)(self, ((Vf78 *)self)->get() - 1, count);
     ((void (*)(void *, s32, void *, s32))fn_80219440)(self, 0, (void *)valuePtr, 4);
     slider->cursorPtr = 0;
-    slider->cursorId = fn_80228F40(left, top);
+    slider->cursorId = packCellId(left, top);
 
     #undef HSlider_vtable
     #undef TrackImageName
@@ -4864,7 +4864,7 @@ extern "C" void *constructValueSlider(void *self, void *bounds, s32 type, s32 st
         ((s32 (*)(void *, void *))gxGetImageArt)(lbl_8033D9BC, lbl_8033E7F4);
     *(s32 *)((u8 *)self + 0x258) = 0;
     *(s32 *)((u8 *)self + 0x25C) =
-        fn_80228F40(*(s32 *)((u8 *)bounds + 8),
+        packCellId(*(s32 *)((u8 *)bounds + 8),
                     *(s32 *)((u8 *)bounds + 0xC));
     timeOffset = getActiveTimeSeconds() - lbl_805634E8;
     *(f32 *)((u8 *)self + 0x264) = timeOffset;
@@ -5088,7 +5088,7 @@ extern "C" void *fn_80220778(void *self, s32 x, s32 y, s32 width, s32 height, s3
     }
     *(u8 *)((u8 *)self + 0x258) = 0;
     *(s32 *)((u8 *)self + 0x25C) = 0;
-    *(s32 *)((u8 *)self + 0x260) = fn_80228F40(x, y);
+    *(s32 *)((u8 *)self + 0x260) = packCellId(x, y);
     return self;
 }
 
@@ -7181,7 +7181,7 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
     *(f32 *)(self + 0x268) = color;
 
     *(s32 *)(self + 0x254) =
-        fn_80228F40(*(s32 *)(self + 4), *(s32 *)(self + 8));
+        packCellId(*(s32 *)(self + 4), *(s32 *)(self + 8));
     zero = 0;
     *(s32 *)(self + 0x258) = zero;
     *(s32 *)(self + 0x25c) = length;
@@ -7631,7 +7631,7 @@ extern f32 lbl_805634E0;
 #define getFontHeight     fn_80232B70  /* font glyph height byte */
 #define debugNew          operatorNewArray  /* tagged heap allocate ("new[]" source) */
 #define activeTime        getActiveTimeSeconds  /* accumulated active time, in seconds */
-#define packGridId        fn_80228F40  /* (column, row) -> grid element id */
+#define packGridId        packCellId  /* (column, row) -> grid element id */
 #define UI_FONT_FILE      lbl_8033DA84 /* "uifnt.gtx" */
 #define BUTTON_INFO_TAG   lbl_8033DAEC /* "button_info": the row table's tag */
 
@@ -7682,7 +7682,7 @@ typedef struct ScrollList {
     s32            scrollDir;  /* 0x274: 0 settled, 1 rows moving down, 2 up */
     ScrollRow     *rows;       /* 0x278: rowCount of them */
     void          *entry;      /* 0x27C: entry-list handle, see fn_802258C8 */
-    s32            elementId;  /* 0x280: grid id, see fn_80228F40 */
+    s32            elementId;  /* 0x280: grid id, see packCellId */
 } ScrollList;
 
 /* Menu-item descriptor the widget factory (fn_802123B8) hands to the widget
@@ -8216,7 +8216,7 @@ extern "C" void *fn_80226630(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     /* Constructor: initialize base (fn_802224B4), set vtable, cache computed value at +0x260 and clear +0x264. */
     fn_802224B4(self, arg1, arg2, arg3, arg4, arg5, arg6, arg7, 1, 0);
     *(void **)self = (void *)&lbl_8033F7F4;
-    *(s32 *)((u8 *)self + 0x260) = fn_80228F40(arg2, arg3);
+    *(s32 *)((u8 *)self + 0x260) = packCellId(arg2, arg3);
     *(s32 *)((u8 *)self + 0x264) = 0;
     return self;
 }
@@ -9441,7 +9441,7 @@ extern "C" void fn_80228E80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 }
 
 /* Pack a screen-grid position into a unique element id (1000 columns per row). */
-extern "C" s32 fn_80228F40(s32 column, s32 row) {
+extern "C" s32 packCellId(s32 column, s32 row) {
     return column + row * 1000;
 }
 
