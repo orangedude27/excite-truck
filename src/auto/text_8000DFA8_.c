@@ -490,6 +490,41 @@ extern "C" void fn_8000F4F0(void)
   DrawList_restoreViewport(scope, -1);
 }
 #pragma cplusplus reset
+static inline void loadArtSet(s32 id, f32 color) {
+    extern s32 fn_80235FD8(s32);
+    extern f32 getPictureWidth(s32, s32);
+    extern f32 getPictureHeight(s32, s32);
+    extern void Abend_Log(const char *, ...);
+    extern char lbl_802FC5CC[];
+    extern char lbl_802FC590[];
+    s32 handle;
+    s32 len;
+    s32 n;
+    u8 *p;
+
+    handle = ArtSetGet(id);
+    lbl_80351738[0x14] = handle;
+    if (handle == 0) {
+        Abend_Log(lbl_802FC5CC, id);
+    } else if (fn_80235FD8(handle) < 4) {
+        Abend_Log(lbl_802FC590, id);
+        releaseArtSet(lbl_80351738[0x14]);
+    } else {
+        lbl_80351738[0x15] = 0x66000000;
+        len = fn_80235FD8(lbl_80351738[0x14]);
+        n = 8;
+        if (len < 8) n = len;
+        p = (u8 *)lbl_80351738 + n * 8;
+        while (p -= 8, n-- > 0) {
+            *(f32 *)(p + 0x10) = getPictureWidth(lbl_80351738[0x14], n);
+            *(f32 *)(p + 0x14) = getPictureHeight(lbl_80351738[0x14], n);
+        }
+        ((f32 *)lbl_80351738)[0] = color;
+        ((f32 *)lbl_80351738)[1] = color;
+        ((f32 *)lbl_80351738)[3] = color;
+        ((f32 *)lbl_80351738)[2] = color;
+    }
+}
 #pragma use_lmw_stmw off
 void fn_8000F884(void) {
     extern s32 fn_800167F4(void);
