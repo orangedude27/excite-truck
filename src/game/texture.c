@@ -849,7 +849,7 @@ extern char sTexOutOfTextureSlots[];
 // "in use" flag clear) after the reserved slot 0, walking the table 7 slots
 // at a time. With none left it reports that and hands back the slot in front
 // of the array, which no caller may use.
-int allocateTextureSlot(void) {
+/* Returns the address of the first free texture slot in the table, or panics if all slots are in use. */ int allocateTextureSlot(void) {
     int slotIndex = 1;                 /* slot 0 is reserved */
     int freeSlot = -1;                 /* slot number, -1 while none is free */
     int group;
