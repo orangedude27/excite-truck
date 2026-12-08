@@ -63,7 +63,10 @@ extern int stricmp(const char *, const char *);
 extern int fn_802E37C4(int);
 extern int bytesToSectors(int);
 #pragma scheduling invalid_target
-int fn_802E7354(const char *name) {
+/* Find the stream entry for a file name, registering a new entry (name, sector
+ * range and byte size) when the file is not loaded yet; returns the entry index
+ * or -1 when the file is missing. */
+int findOrAddStreamEntry(const char *name) {
     int fileIndex;
     int index;
     int remaining;
