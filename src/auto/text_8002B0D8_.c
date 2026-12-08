@@ -1200,6 +1200,12 @@ double __kernel_tan(int iy, double x, double y) {
 
 extern double lbl_802EE748[];
 extern double lbl_80560A48, lbl_80560A50, lbl_80560A58, lbl_80560A60, lbl_80560A68;
+/* e_atan.c constants (see src/MSL/e_atan.c); unnamed in the game's .sdata2. */
+#define atan_tiny     lbl_80560A48 /*  1.0e-300: raise inexact for tiny |x| */
+#define atan_one      lbl_80560A50 /*  1.0 */
+#define atan_two      lbl_80560A58 /*  2.0 */
+#define atan_1p5      lbl_80560A60 /*  1.5 */
+#define atan_negone   lbl_80560A68 /* -1.0 */
 #pragma push
 #pragma opt_propagation off
 double atan(double x) {
