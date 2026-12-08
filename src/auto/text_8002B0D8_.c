@@ -1247,15 +1247,15 @@ double atan(double x) {
         x = __fabs(x);
         if (ix < 0x3ff30000) {
             if (ix < 0x3fe60000) {
-                id = 0; x = (lbl_80560A58 * x - lbl_80560A50) / (lbl_80560A58 + x);
+                id = 0; x = (lbl_80560A58 * x - lbl_80560A50) / (lbl_80560A58 + x); FORCE_EVAL(x);
             } else {
-                id = 1; x = (x - lbl_80560A50) / (lbl_80560A50 + x);
+                id = 1; x = (x - lbl_80560A50) / (lbl_80560A50 + x); FORCE_EVAL(x);
             }
         } else {
             if (ix < 0x40038000) {
-                id = 2; x = (x - lbl_80560A60) / (lbl_80560A50 + lbl_80560A60 * x);
+                id = 2; x = (x - lbl_80560A60) / (lbl_80560A50 + lbl_80560A60 * x); FORCE_EVAL(x);
             } else {
-                id = 3; x = lbl_80560A68 / x;
+                id = 3; x = lbl_80560A68 / x; FORCE_EVAL(x);
             }
         }
     }
