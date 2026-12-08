@@ -6,7 +6,7 @@ typedef struct { unsigned int lo, hi; } U32Pair;
 extern char lbl_8055E0E8[8];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055E0F0;
-extern volatile unsigned int lbl_8055E0F4;
+extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
 unsigned int fn_80138BB0(void) {
     unsigned int *p = &lbl_8055E0F0;
