@@ -3801,28 +3801,30 @@ extern "C" void resetParticleEntry(s32 arg0, void *arg1) {
 #pragma cplusplus off
 extern f32 PSVECMag(void *);
 #pragma cplusplus on
-extern "C" void resolveCollisionResponse(void *ctx, void *objA, void *objB, void *unused, void *vec) {
-    // Handle collision response between two objects based on priority.
-    f32 mag = PSVECMag(vec);
-    s32 callA = 1;
-    s32 callB = 1;
-    if (*(s32 *)((u8 *)objA + 0x1F0) == 0x50 && *(s32 *)((u8 *)objB + 0x1F0) == 0x50) {
-        f32 valueB = *(f32 *)((u8 *)objB + 0x25D4);
-        f32 valueA = *(f32 *)((u8 *)objA + 0x25D4);
-        callA = valueA > valueB;
-        callB = !callA;
+extern "C" void resolveCollisionResponse(void *ctx, void *bodyA, void *bodyB, void *unused, void *contactVec) {
+    /* Resolves a collision between two objects: computes the contact magnitude
+       and, when both are the same type, orders the two response callbacks by
+       object priority, then dispatches each through its handler table. */
+    f32 contactMag = PSVECMag(contactVec);
+    s32 respondA = 1;
+    s32 respondB = 1;
+    if (*(s32 *)((u8 *)bodyA + 0x1F0) == 0x50 && *(s32 *)((u8 *)bodyB + 0x1F0) == 0x50) {
+        f32 priorityB = *(f32 *)((u8 *)bodyB + 0x25D4);
+        f32 priorityA = *(f32 *)((u8 *)bodyA + 0x25D4);
+        respondA = priorityA > priorityB;
+        respondB = !respondA;
     }
-    if (callA) {
-        s32 address = (s32)ctx;
-        address += *(s32 *)((u8 *)objA + 0x1EC) * 0xC0;
-        void *slot = (void *)(address + 0x9E4);
-        if (slot) ((Dummy_8015180C *)*(void **)((u8 *)slot + 0x10))->call(*(s32 *)((u8 *)objB + 0x1EC), mag);
+    if (respondA) {
+        s32 handlerBase = (s32)ctx;
+        handlerBase += *(s32 *)((u8 *)bodyA + 0x1EC) * 0xC0;
+        void *handlerSlot = (void *)(handlerBase + 0x9E4);
+        if (handlerSlot) ((Dummy_8015180C *)*(void **)((u8 *)handlerSlot + 0x10))->call(*(s32 *)((u8 *)bodyB + 0x1EC), contactMag);
     }
-    if (callB) {
-        s32 address = (s32)ctx;
-        address += *(s32 *)((u8 *)objB + 0x1EC) * 0xC0;
-        void *slot = (void *)(address + 0x9E4);
-        if (slot) ((Dummy_8015180C *)*(void **)((u8 *)slot + 0x10))->call(*(s32 *)((u8 *)objA + 0x1EC), mag);
+    if (respondB) {
+        s32 handlerBase = (s32)ctx;
+        handlerBase += *(s32 *)((u8 *)bodyB + 0x1EC) * 0xC0;
+        void *handlerSlot = (void *)(handlerBase + 0x9E4);
+        if (handlerSlot) ((Dummy_8015180C *)*(void **)((u8 *)handlerSlot + 0x10))->call(*(s32 *)((u8 *)bodyA + 0x1EC), contactMag);
     }
 }
 #pragma cplusplus off
