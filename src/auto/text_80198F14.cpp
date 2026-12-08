@@ -1937,7 +1937,7 @@ extern f32 lbl_8056232C;
     resolveSphereContact(object, shape, 0, 0);
 }
 
-extern "C" void fn_8019D378(void *self, void *context) {
+extern "C" void applyRingInfluence(void *self, void *context) {
     struct TargetBody { u8 pad[0x34]; Vec point; };
     struct OriginBody { u8 pad[0x24]; Vec point; };
     /* Compute a distance/axis-based weight into self+0x24, falling back to the max of the bounds when very close. */
@@ -2968,7 +2968,7 @@ extern "C" void dispatchShapeInfluence(s32 context, void *shape) {
         ((Fn801A401CDispatch *)shape)->Call((void *)context);
         return;
     case 'RING':
-        fn_8019D378((void *)context, shape);
+        applyRingInfluence((void *)context, shape);
         return;
     case 'RAGD':
         break;
@@ -5084,7 +5084,7 @@ extern "C" void dispatchShapeNodeByType(s32 arg0, void *arg1) {
         }
         break;
     case 'FLSR':
-        fn_8019D378(arg1, (void *)arg0);
+        applyRingInfluence(arg1, (void *)arg0);
         break;
     default:
         Abend_Panic(messageBase + 0x280, nodeType);
