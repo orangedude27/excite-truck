@@ -301,7 +301,7 @@ void orthonormalizeBasis(float *basis) {
     float forward[3];
     float up[3];
     float side[3];
-    float row0X, row0Y, row0Z, row2X, row2Y, row2Z;
+    float sideX, sideY, sideZ, forwardX, forwardY, forwardZ;
 
     worldUp[0] = 0.0f;
     worldUp[1] = 1.0f;
@@ -309,18 +309,18 @@ void orthonormalizeBasis(float *basis) {
     ((Cross3)PSVECCrossProduct)(worldUp, basis + 6, basis);
     ((Cross3)PSVECCrossProduct)(basis + 6, basis, basis + 3);
 
-    row0Z = basis[2];
-    row0Y = basis[1];
-    row0X = basis[0];
-    side[0] = row0X;
-    side[1] = row0Y;
-    side[2] = row0Z;
-    row2Z = basis[8];
-    row2Y = basis[7];
-    row2X = basis[6];
-    forward[0] = row2X;
-    forward[1] = row2Y;
-    forward[2] = row2Z;
+    sideZ = basis[2];
+    sideY = basis[1];
+    sideX = basis[0];
+    side[0] = sideX;
+    side[1] = sideY;
+    side[2] = sideZ;
+    forwardZ = basis[8];
+    forwardY = basis[7];
+    forwardX = basis[6];
+    forward[0] = forwardX;
+    forward[1] = forwardY;
+    forward[2] = forwardZ;
     ((Cross3)PSVECCrossProduct)(forward, side, up);
     PSVECNormalize(side, side);
     PSVECNormalize(up, up);
