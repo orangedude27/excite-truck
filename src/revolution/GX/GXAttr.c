@@ -215,104 +215,7 @@ void __GXCalculateVLim(void) {
     gxdt->vlim = vlim;
 }
 
-void GXGetVtxDesc(GXAttr name, GXAttrType* type) {
-    GXAttrType result;
 
-    switch (name) {
-    case GX_VA_PNMTXIDX:
-        result = GX_CP_GET_VCD_LO_POSMATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX0MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX0MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX1MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX1MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX2MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX2MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX3MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX3MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX4MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX4MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX5MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX5MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX6MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX6MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX7MTXIDX:
-        result = GX_CP_GET_VCD_LO_TEX7MATIDX(gxdt->vcdLoReg);
-        break;
-    case GX_VA_POS:
-        result = GX_CP_GET_VCD_LO_POSITION(gxdt->vcdLoReg);
-        break;
-    case GX_VA_NRM:
-        result =
-            gxdt->normal ? GX_CP_GET_VCD_LO_NORMAL(gxdt->vcdLoReg) : GX_NONE;
-        break;
-    case GX_VA_NBT:
-        result =
-            gxdt->binormal ? GX_CP_GET_VCD_LO_NORMAL(gxdt->vcdLoReg) : GX_NONE;
-        break;
-    case GX_VA_CLR0:
-        result = GX_CP_GET_VCD_LO_COLORDIFFUSED(gxdt->vcdLoReg);
-        break;
-    case GX_VA_CLR1:
-        result = GX_CP_GET_VCD_LO_COLORSPECULAR(gxdt->vcdLoReg);
-        break;
-    case GX_VA_TEX0:
-        result = GX_CP_GET_VCD_HI_TEX0COORD(gxdt->vcdHiReg);
-        break;
-    case GX_VA_TEX1:
-        result = GX_CP_GET_VCD_HI_TEX1COORD(gxdt->vcdHiReg);
-        break;
-    case GX_VA_TEX2:
-        result = GX_CP_GET_VCD_HI_TEX2COORD(gxdt->vcdHiReg);
-        break;
-    case GX_VA_TEX3:
-        result = GX_CP_GET_VCD_HI_TEX3COORD(gxdt->vcdHiReg);
-        break;
-    case GX_VA_TEX4:
-        result = GX_CP_GET_VCD_HI_TEX4COORD(gxdt->vcdHiReg);
-        break;
-    case GX_VA_TEX5:
-        result = GX_CP_GET_VCD_HI_TEX5COORD(gxdt->vcdHiReg);
-        break;
-    case GX_VA_TEX6:
-        result = GX_CP_GET_VCD_HI_TEX6COORD(gxdt->vcdHiReg);
-        break;
-    case GX_VA_TEX7:
-        result = GX_CP_GET_VCD_HI_TEX7COORD(gxdt->vcdHiReg);
-        break;
-    default:
-        result = GX_NONE;
-    }
-
-    *type = result;
-}
-
-void GXGetVtxDescv(GXVtxDescList* list) {
-    int i;
-    GXAttr attr;
-    int* new_var2;
-
-    for (i = 0; i <= GX_VA_TEX7; i++) {
-        attr = (GXAttr)i;
-        list[i].attr = attr;
-        GXGetVtxDesc(attr, &list[i].type);
-    }
-
-    list[i].attr = GX_VA_NBT;
-    GXGetVtxDesc(GX_VA_NBT, &list[i].type);
-
-    // TODO: Fakematch
-    attr = 1;
-    i = (*(new_var2 = &i)) + attr;
-    list[i].attr = GX_VA_NULL;
-}
 
 void GXClearVtxDesc(void) {
     gxdt->vcdLoReg = 0;
@@ -448,91 +351,6 @@ void __GXSetVAT(void) {
     gxdt->vatDirtyFlags = 0;
 }
 
-void GXGetVtxAttrFmt(GXVtxFmt fmt, GXAttr attr, GXCompCnt* compCnt,
-                     GXCompType* compType, u8* shift) {
-    u32* vatA;
-    u32* vatB;
-    u32* vatC;
-
-    vatA = &gxdt->vatA[fmt];
-    vatB = &gxdt->vatB[fmt];
-    vatC = &gxdt->vatC[fmt];
-
-    switch (attr) {
-    case GX_VA_POS:
-        *compCnt = GX_CP_GET_VAT_GROUP0_POS_CNT(*vatA);
-        *compType = GX_CP_GET_VAT_GROUP0_POS_TYPE(*vatA);
-        *shift = GX_CP_GET_VAT_GROUP0_POS_SHIFT(*vatA);
-        break;
-    case GX_VA_NRM:
-    case GX_VA_NBT:
-        *compCnt = GX_CP_GET_VAT_GROUP0_NRM_CNT(*vatA);
-
-        // Undoing what SETVAT did
-        if (*compCnt == GX_NRM_NBT &&
-            GX_CP_GET_VAT_GROUP0_NORMALINDEX3(*vatA)) {
-            *compCnt = GX_NRM_NBT3;
-        }
-
-        *compType = GX_CP_GET_VAT_GROUP0_NRM_TYPE(*vatA);
-        *shift = GetFracForNrm(*compType);
-        break;
-    case GX_VA_CLR0:
-        *compCnt = GX_CP_GET_VAT_GROUP0_COLORDIFF_CNT(*vatA);
-        *compType = GX_CP_GET_VAT_GROUP0_COLORDIFF_TYPE(*vatA);
-        *shift = 0;
-        break;
-    case GX_VA_CLR1:
-        *compCnt = GX_CP_GET_VAT_GROUP0_COLORSPEC_CNT(*vatA);
-        *compType = GX_CP_GET_VAT_GROUP0_COLORSPEC_TYPE(*vatA);
-        *shift = 0;
-        break;
-    case GX_VA_TEX0:
-        *compCnt = GX_CP_GET_VAT_GROUP0_TXC0_CNT(*vatA);
-        *compType = GX_CP_GET_VAT_GROUP0_TXC0_TYPE(*vatA);
-        *shift = GX_CP_GET_VAT_GROUP0_TXC0_SHIFT(*vatA);
-        break;
-    case GX_VA_TEX1:
-        *compCnt = GX_CP_GET_VAT_GROUP1_TXC1_CNT(*vatB);
-        *compType = GX_CP_GET_VAT_GROUP1_TXC1_TYPE(*vatB);
-        *shift = GX_CP_GET_VAT_GROUP1_TXC1_SHIFT(*vatB);
-        break;
-    case GX_VA_TEX2:
-        *compCnt = GX_CP_GET_VAT_GROUP1_TXC2_CNT(*vatB);
-        *compType = GX_CP_GET_VAT_GROUP1_TXC2_TYPE(*vatB);
-        *shift = GX_CP_GET_VAT_GROUP1_TXC2_SHIFT(*vatB);
-        break;
-    case GX_VA_TEX3:
-        *compCnt = GX_CP_GET_VAT_GROUP1_TXC3_CNT(*vatB);
-        *compType = GX_CP_GET_VAT_GROUP1_TXC3_TYPE(*vatB);
-        *shift = GX_CP_GET_VAT_GROUP1_TXC3_SHIFT(*vatB);
-        break;
-    case GX_VA_TEX4:
-        *compCnt = GX_CP_GET_VAT_GROUP1_TXC4_CNT(*vatB);
-        *compType = GX_CP_GET_VAT_GROUP1_TXC4_TYPE(*vatB);
-        *shift = GX_CP_GET_VAT_GROUP2_TXC4_SHIFT(*vatC);
-        break;
-    case GX_VA_TEX5:
-        *compCnt = GX_CP_GET_VAT_GROUP2_TXC5_CNT(*vatC);
-        *compType = GX_CP_GET_VAT_GROUP2_TXC5_TYPE(*vatC);
-        *shift = GX_CP_GET_VAT_GROUP2_TXC5_SHIFT(*vatC);
-        break;
-    case GX_VA_TEX6:
-        *compCnt = GX_CP_GET_VAT_GROUP2_TXC6_CNT(*vatC);
-        *compType = GX_CP_GET_VAT_GROUP2_TXC6_TYPE(*vatC);
-        *shift = GX_CP_GET_VAT_GROUP2_TXC6_SHIFT(*vatC);
-        break;
-    case GX_VA_TEX7:
-        *compCnt = GX_CP_GET_VAT_GROUP2_TXC7_CNT(*vatC);
-        *compType = GX_CP_GET_VAT_GROUP2_TXC7_TYPE(*vatC);
-        *shift = GX_CP_GET_VAT_GROUP2_TXC7_SHIFT(*vatC);
-        break;
-    default:
-        *compCnt = GX_POS_XYZ;
-        *compType = GX_U8;
-        *shift = 0;
-    }
-}
 
 static u8 GetFracForNrm(GXCompType compType) {
     switch (compType) {
@@ -546,19 +364,6 @@ static u8 GetFracForNrm(GXCompType compType) {
     }
 }
 
-void GXGetVtxAttrFmtv(GXVtxFmt fmt, GXVtxAttrFmtList* list) {
-    int i;
-    GXAttr attr;
-
-    for (i = GX_VA_POS; i <= GX_VA_TEX7; i++, list++) {
-        attr = (GXAttr)i;
-        list->attr = attr;
-        GXGetVtxAttrFmt(fmt, attr, &list->compCnt, &list->compType,
-                        &list->shift);
-    }
-
-    list->attr = GX_VA_NULL;
-}
 
 void GXSetArray(GXAttr attr, const void* base, u8 stride) {
     u32 idx;

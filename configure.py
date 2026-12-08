@@ -1352,7 +1352,7 @@ config.libs = [
             Object(Matching, "revolution/FS/fs.c"),
             Object(NonMatching, "revolution/GX/GXInit.c", cflags=cflags_rvl_donor),
             Object(NonMatching, "revolution/GX/GXFifo.c", cflags=cflags_rvl_donor),
-            Object(NonMatching, "revolution/GX/GXAttr.c"),
+            Object(Matching, "revolution/GX/GXAttr.c"),
             Object(NonMatching, "revolution/GX/GXMisc.c"),
             Object(Matching, "revolution/GX/GXGeometry.c"),
             Object(NonMatching, "revolution/GX/GXFrameBuf.c", cflags=cflags_rvl_donor),

@@ -635,9 +635,6 @@ revolution/EXI/EXIBios.c:
 	.sdata      start:0x80558E28 end:0x80558E2C
 	.sbss       start:0x8055D908 end:0x8055D90C
 
-revolution/OS/OSAlarmData.c:
-	.data       start:0x803041F8 end:0x80304208
-
 revolution/EXI/EXIUart.c:
 	.text       start:0x8003D6DC end:0x8003DA10
 	.sbss       start:0x8055D910 end:0x8055D920
@@ -653,6 +650,11 @@ revolution/GX/GXFifo.c:
 
 revolution/GX/GXAttr.c:
 	.text       start:0x8003FA34 end:0x80040734
+	.data       start:0x80303710 end:0x803038D8
+	.sdata      start:0x80558E38 end:0x80558E44
+
+revolution/OS/OSAlarmData.c:
+	.data       start:0x803041F8 end:0x80304208
 
 auto/text_80040734.c:
 	.text       start:0x80040734 end:0x80041770
