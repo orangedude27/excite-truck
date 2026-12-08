@@ -1,7 +1,7 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
 // (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (fn_802B5448),
 // isGlobalParameters (fn_802B5488), isUnifiedMaterialSet (fn_802B54CC), loadArchives
-// (fn_802B5510), callThunk (fn_802B561C), fillMaterialSet (fillUMatSet),
+// (loadUMatArchives), callThunk (fn_802B561C), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat (fn_802B5808), collectMaterialSets
 // (fn_802B58E0), getMaterialSet (fn_802B59A4), getGlobalParameters (fn_802B59CC).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -9,7 +9,7 @@
 
 extern void *lbl_8055F9E8;
 extern int fn_8012E96C(const char *);
-extern int fn_802B5510(const char *);
+extern int loadUMatArchives(const char *);
 extern int fn_8013184C(void);
 extern const char lbl_8034A588[];
 extern int stricmp(const char *, const char *);
@@ -23,7 +23,7 @@ int RegisterTextureByName(int, int);
 extern void releaseValueFile(int);
 extern void fn_802C6CF8(void);
 /* UMat ("unified material") resource lists: an array of `count` entries.
- * lbl_804BE454 holds the archives fn_802B5510 opened (umat.val and the
+ * lbl_804BE454 holds the archives loadUMatArchives opened (umat.val and the
  * "include" archives it pulls in); lbl_804BE4AC holds the
  * "unified_material_set" items fn_802B58E0 collected out of them. */
 struct UMatList { void *entries; unsigned int count; };
@@ -99,7 +99,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE18[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" int fn_802B5510(const char *resourcePath) {
+extern "C" int loadUMatArchives(const char *resourcePath) {
     /* Load a resource manager/list for the given path, register it, and recursively process/load referenced entries. */
     class Manager {
     public:
@@ -133,7 +133,7 @@ extern "C" int fn_802B5510(const char *resourcePath) {
 
 process_item:
     if (fn_802B5448(item) != 0) {
-        fn_802B5510(((Item *)item)->process(lbl_8055CE18));
+        loadUMatArchives(((Item *)item)->process(lbl_8055CE18));
     } else if (fn_802B5488(item) != 0 && lbl_8055F9E8 == 0) {
         lbl_8055F9E8 = item;
     }
@@ -231,7 +231,7 @@ extern "C" void fn_802B57B8(void) {
     int resourcePath;
     resourcePath = (int)lbl_8034A588;
     fn_8012E96C((const char *)resourcePath);
-    fn_802B5510((const char *)resourcePath);
+    loadUMatArchives((const char *)resourcePath);
     if (lbl_8055F9E8 == 0) {
         lbl_8055F9E8 = (void *)fn_8013184C();
     }
@@ -243,7 +243,7 @@ extern "C" void fn_802B57B8(void) {
 /* fn_802B5808 - UMat shutdown: hands back everything the module loaded.
  * Every material set gets its four ground/road texture loads released (each
  * marked -2 so nothing frees them twice) and its model freed; then every
- * archive fn_802B5510 opened is deleted and the two lists and the
+ * archive loadUMatArchives opened is deleted and the two lists and the
  * "global_parameters" item are cleared ready for the next load. */
 extern "C" void fn_802B5808(int arg0) {
     register int set;
