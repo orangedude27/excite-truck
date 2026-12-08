@@ -3683,31 +3683,31 @@ extern "C" void paintValueRows(u8 *self) {
 #pragma push
 #pragma scheduling on
 #pragma small_data on
-extern "C" void *constructListWidget(void *obj, s32 x, s32 y, s32 width, s32 height, void *table, void *indexPtr, void *valuePtr, s32 arg8) {
+/* Constructs a list/option widget: builds the base UI object, sizes the option grid from the style's text height, stores the option table/index/value pointers, and registers the widget's items. */ extern "C" void *constructListWidget(void *self, s32 x, s32 y, s32 width, s32 height, void *optionTable, void *indexPtr, void *value, s32 flags) {
     // Initialize a text/option list object and register its widgets.
-    fn_80218F34(obj, x, y, x + width, y + height, 0);
+    fn_80218F34(self, x, y, x + width, y + height, 0);
     f32 alpha = zeroScalar;
     void *vtable = lbl_8033EA90;
-    *(u8 *)((u8 *)obj + 0x268) = 0;
-    *(void **)obj = vtable;
-    *(s32 *)((u8 *)obj + 0x260) = 0;
-    *(f32 *)((u8 *)obj + 0x264) = alpha;
+    *(u8 *)((u8 *)self + 0x268) = 0;
+    *(void **)self = vtable;
+    *(s32 *)((u8 *)self + 0x260) = 0;
+    *(f32 *)((u8 *)self + 0x264) = alpha;
     s32 stride = UIStyle_getTextHeight(7, (const char *)&lbl_8055B880) + 2;
-    *(void **)((u8 *)obj + 0x244) = table;
-    *(s32 *)((u8 *)obj + 0x258) = stride;
-    *(void **)((u8 *)obj + 0x25C) = indexPtr;
-    *(void **)((u8 *)obj + 0x248) = valuePtr;
-    *(s32 *)((u8 *)obj + 0x250) = width / 8;
-    *(s32 *)((u8 *)obj + 0x254) = height / stride;
-    if (valuePtr) {
-        *(u32 *)valuePtr = *(u32 *)((u8 *)table + 8);
-        *(s32 *)((u8 *)valuePtr + 4) = *(s32 *)((u8 *)obj + 0x254);
-        fn_80219440(obj, 0, valuePtr, 0xC);
-        fn_8021E7D4(obj);
+    *(void **)((u8 *)self + 0x244) = optionTable;
+    *(s32 *)((u8 *)self + 0x258) = stride;
+    *(void **)((u8 *)self + 0x25C) = indexPtr;
+    *(void **)((u8 *)self + 0x248) = value;
+    *(s32 *)((u8 *)self + 0x250) = width / 8;
+    *(s32 *)((u8 *)self + 0x254) = height / stride;
+    if (value) {
+        *(u32 *)value = *(u32 *)((u8 *)optionTable + 8);
+        *(s32 *)((u8 *)value + 4) = *(s32 *)((u8 *)self + 0x254);
+        fn_80219440(self, 0, value, 0xC);
+        fn_8021E7D4(self);
     }
-    fn_80219440(obj, 0, (u8 *)indexPtr, 4);
-    fn_80219440(obj, 0, (u8 *)table + 0xC, 4);
-    return obj;
+    fn_80219440(self, 0, (u8 *)indexPtr, 4);
+    fn_80219440(self, 0, (u8 *)optionTable + 0xC, 4);
+    return self;
 }
 #pragma pop
 
