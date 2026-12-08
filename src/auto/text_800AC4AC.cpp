@@ -13839,7 +13839,7 @@ extern "C" const char lbl_8031B2B0[];
     return 0;
 }
 
-extern "C" const char lbl_8031B2EC[];
+extern "C" const char strFailedToRegistIntrHandlerRemoval[];
 #pragma dont_inline on
 extern "C" s32 sdIntrEvent2Callback(s32 arg0) {
     u8 rxByte;
@@ -13854,7 +13854,7 @@ extern "C" s32 sdIntrEvent2Callback(s32 arg0) {
     if (*(volatile s32 *)(VFiPFSD_state + 8) != 0) {
         sdIntrEventId = 1;
         if (sdRegisterIntrCallback((s32 *)*(volatile s32 *)(VFiPFSD_state + 8), (s32)sdIntrEvent1Callback, &sdIntrEventId) != 0)
-            OSReport(lbl_8031B2EC);
+            OSReport(strFailedToRegistIntrHandlerRemoval);
     }
 
     if (*(volatile s32 *)(VFiPFSD_state + 0xC) != 0) {
