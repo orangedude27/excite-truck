@@ -48,7 +48,7 @@ extern unsigned char lbl_8055D645;
 extern int lbl_8055D638;
 extern int gTipsOverlayStartTimeMs;
 extern int lbl_8055D640;
-/* Tips/results overlay state, started by fn_8001FEE8 and advanced by fn_800207B0. */
+/* Tips/results overlay state, started by startTipsOverlay and advanced by fn_800207B0. */
 #define TIPS_START_MS  gTipsOverlayStartTimeMs /* overlay start time, drives the fade-in */
 #define TIPS_CAMERA_MS lbl_8055D638 /* time the current tips camera entry began */
 #define TIPS_WAIT_MS   lbl_8055D640 /* last tick while the overlay is paused */
@@ -183,7 +183,7 @@ struct VObj_800201F0 {
     virtual VObj_800201F0 *f60(int);
 };
 #pragma cplusplus reset
-extern void fn_8001FEE8(void);
+extern void startTipsOverlay(void);
 
 #pragma scheduling invalid_target
 void fn_8001FD7C(void) {
@@ -230,7 +230,7 @@ void fn_8001FEB8(void) {
 
 #pragma dont_inline on
 /* Start/reset the tips overlay: stamp both timers with the current time, clear the pause timer, mark the overlay active and not paused. */
-void fn_8001FEE8(void) {
+void startTipsOverlay(void) {
 #pragma scheduling off
     int now;
     now = GetTimeMs();
@@ -394,7 +394,7 @@ struct TipsCamera_8035B758 {
     VObj_800201F0 *sequence;
     VObj_800201F0 *item;
     int itemIndex;
-    fn_8001FEE8();
+    startTipsOverlay();
     lbl_8055D630 = 0; /* number of entries in the sequence */
     lbl_8055D634 = 0; /* entry being shown */
     valFile = (VList_800201F0 *)getQuietValueFile(TIPS_VAL_FILE);
@@ -1073,7 +1073,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     int formatId, tipCount, scratch, value;
     /* Queue the overlay redraw and reset its fade timers. */
     s_pendingDspRequest = 1;
-    fn_8001FEE8();
+    startTipsOverlay();
     /* Event name, and the tutorial title when the event is a tutorial. */
     getEventEnvironName(getEveRecord(contest->f4) + 8);
     s_eventNameText = getEventDisplayName();
