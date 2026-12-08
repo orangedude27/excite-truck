@@ -516,9 +516,10 @@ void fn_801E41E0(void *arg0, char arg1, float farg0)
 }
 #pragma push
 #pragma opt_common_subs off
-/* Draw the three basis axes of a 3x4 transform as red/green/blue debug beams
- * from its translation point, each scaled by `scale` and `width` wide. */
-void drawBasisAxes(const void *mat, float scale, float width)
+/* Draw the three basis axes of a 3x4 transform (three axis vectors followed by
+ * a translation) as red/green/blue debug beams from the translation point, each
+ * scaled by `scale` and `width` wide. */
+void drawFrameAxes(const void *mat, float scale, float width)
 {
   typedef void (*LineCall)(void *, void *, int, float);
   float point[3];
