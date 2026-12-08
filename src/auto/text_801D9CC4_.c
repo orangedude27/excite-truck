@@ -178,7 +178,7 @@ void fn_801DA0EC(void *arg0, float farg0) {
     old = vs->cur;
     vs->cur = old + farg0;
     if (farg0 >= zero) goto forward;
-    goto backward;
+    goto backward_check;
 forward:
     goto fwd_body;
 fwd_inc:
@@ -190,18 +190,22 @@ fwd_body:
         return;
     }
     values = *(float **)((char *)o + 0x14);
-    if (*(float *)((char *)arg0 + 0xC) > values[idx * 8 + 8]) goto fwd_inc;
-    return;
+    if (*(float *)((char *)arg0 + 0xC) > values[idx * 8 + 8]) {
+        goto fwd_inc;
+    } else {
+        return;
+    }
+    goto backward_check;
 backward:
-    do {
-        --vs->idx;
-        idx = vs->idx;
-        if (idx <= 0) {
-            return;
-        }
-        o = (void *)vs->obj;
-        values = *(float **)((char *)o + 0x14);
-    } while (values[idx * 8] > *(float *)((char *)arg0 + 0xC));
+    --vs->idx;
+backward_check:
+    idx = vs->idx;
+    if (idx <= 0) {
+        return;
+    }
+    o = (void *)vs->obj;
+    values = *(float **)((char *)o + 0x14);
+    if (values[idx * 8] > *(float *)((char *)arg0 + 0xC)) goto backward;
 }
 #pragma scheduling on
 #pragma pop
@@ -264,7 +268,7 @@ int fn_801DA1F8(void *pathCursor, void **outCurrent, void **outNext, float *outT
 }
 
 extern float lbl_80562B40, lbl_80562B44, lbl_80562B48, lbl_80562B4C, lbl_80558DC4;
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern double fn_8002EFA8(double);
 extern double sin(double);
 extern double __fabs(double);
@@ -277,28 +281,36 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     float tr[3], ax[3], qb[4], qa[4], dl[3], q[4];
     float inv, sc, len, w, omt;
     float *m = (float *)arg1, *d = (float *)arg2, *r = (float *)arg3;
+    float temp;
+    float temp2;
+    float temp3;
+    float temp4;
     if (fn_801DA1F8(arg0, (void **)&a, (void **)&b, &t) != 0) {
-        tr[2] = t * (b[3] - a[3]) + a[3];
-        tr[1] = t * (b[2] - a[2]) + a[2];
-        tr[0] = t * (b[1] - a[1]) + a[1];
+        { __typeof__(a[1]) t0 = a[1], t1 = b[1]; tr[0] = t * (t1 - t0) + t0; }
+        temp3 = b[3];
+        temp2 = temp3;
+        { __typeof__(a[2]) t0 = a[2], t1 = b[2]; tr[1] = t * (t1 - t0) + t0; }
+        temp4 = a[3];
+        temp = t * (temp2 - temp4) + temp4;
+        tr[2] = temp;
         m[0xB] = tr[2];
         m[0xA] = tr[1];
         m[9] = tr[0];
         omt = 1.0f - t;
         q[3] = b[7] * t + a[7] * omt;
         q[2] = b[6] * t + a[6] * omt;
-        q[0] = b[4] * t + a[4] * omt;
         q[1] = b[5] * t + a[5] * omt;
-        inv = 1.0f / (float)fn_8002F234(q[0]*q[0] + (q[1]*q[1] + (q[3]*q[3] + q[2]*q[2])));
+        q[0] = b[4] * t + a[4] * omt;
+        inv = 1.0f / (float)mslSqrt(q[0]*q[0] + (q[1]*q[1] + (q[3]*q[3] + q[2]*q[2])));
         q[1] *= inv; q[2] *= inv; q[0] *= inv; q[3] *= inv;
         m[0] = 1.0f - (q[1]*(q[1]+q[1]) + q[2]*(q[2]+q[2]));
         m[4] = 1.0f - (q[0]*(q[0]+q[0]) + q[2]*(q[2]+q[2]));
-        m[8] = 1.0f - (q[0]*(q[0]+q[0]) + q[1]*(q[1]+q[1]));
         m[6] = q[0]*(q[2]+q[2]) + q[3]*(q[1]+q[1]);
-        m[3] = q[0]*(q[1]+q[1]) - q[3]*(q[2]+q[2]);
+        m[8] = 1.0f - (q[0]*(q[0]+q[0]) + q[1]*(q[1]+q[1]));
         m[1] = q[0]*(q[1]+q[1]) + q[3]*(q[2]+q[2]);
+        m[3] = q[0]*(q[1]+q[1]) - q[3]*(q[2]+q[2]);
+        m[2] = (q[2]+q[2]) - q[3] * q[0] * (q[1]+q[1]);
         m[7] = q[1]*(q[2]+q[2]) - q[3]*(q[0]+q[0]);
-        m[2] = q[0]*(q[2]+q[2]) - q[3]*(q[1]+q[1]);
         m[5] = q[1]*(q[2]+q[2]) + q[3]*(q[0]+q[0]);
         len = b[0] - a[0];
         w = 1e-5f;
@@ -315,8 +327,8 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
         qa[3] = a[7] * -1.0f;
         qb[0] = b[4] + qa[0];
         qb[1] = b[5] + qa[1];
-        qb[2] = b[6] + qa[2];
         qb[3] = b[7] + qa[3];
+        qb[2] = b[6] + qa[2];
         len = fn_8002EFA8(qb[3]);
         w = sin(len);
         if ((float)__fabs(w) > 1.1920929e-7f) {
