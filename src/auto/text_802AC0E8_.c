@@ -685,6 +685,10 @@ extern int fn_8023389C(int, unsigned int, int, float *, char *, int, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Evaluate an animation at time t: for every group, find the segment pair surrounding t,
+   ease the local time according to the segment's curve type, interpolate quaternion,
+   position, scale and alpha, build a model matrix and submit it to the model renderer
+   (or blend a font record's colour). */
 void fn_802AD4C4(void *arg0, int arg1, float t)
 {
   char *obj = (char *) arg0;
