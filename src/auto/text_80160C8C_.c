@@ -1805,14 +1805,17 @@ extern "C" s32 fn_801628E8(void *state) {
 #pragma cplusplus off
 #pragma scheduling on
 void *fn_80162938(void *arg0, s32 arg1) {
+    char *subObject;
+    void *table2;
+    void *table;
     if (arg0 != 0) {
-        *(void **)arg0 = (void *)lbl_8032F858;
-        *((void **)arg0 + 0x56C / 4) = (void *)(lbl_8032F858 + 0x68);
-        if ((u32)arg0 + 0x56C != 0) {
-            if ((u32)arg0 + 0x56C != 0) {
-                fn_8015857C((char *)arg0 + 0x56C);
-            }
-        }
+        table = lbl_8032F858;
+        table2 = (char *)table + 0x68;
+        *(void **)arg0 = table;
+        *((void **)arg0 + 0x56C / 4) = table2;
+        subObject = (char *)arg0;
+        if (arg0 != 0) subObject += 0x56C;
+        fn_8015857C(subObject);
         if ((u32)arg0 + 0x570 != 0) {
             if ((u32)arg0 + 0x570 != 0) {
                 *(s32 *)((char *)arg0 + 0x570) = 0;
