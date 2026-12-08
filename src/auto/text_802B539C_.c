@@ -30,7 +30,7 @@ struct UMatList { void *entries; unsigned int count; };
 #define UMatArchives   s_umatArchives /* struct UMatList of archive managers */
 #define UMatSetList    lbl_804BE4AC /* struct UMatList of material sets */
 #define UMatItemName   s_nameKey /* "name": the string member every UMat item carries */
-#define UMatLoadFailed lbl_8034A53C /* "UMat: Can't load %s" */
+#define UMatLoadFailed s_umatCantLoadMsg /* "UMat: Can't load %s" */
 #define sGlobalParameters s_globalParametersItem /* the archive's "global_parameters" item */
 
 /* One "unified_material_set" item, filled in by fillUMatSet. */
@@ -96,7 +96,7 @@ extern "C" void callOneArgThunk(void (*)(void *), void *);
 extern "C" int itemIsInclude(void *);
 extern "C" int itemIsGlobalParameters(void *);
 extern const char s_nameKey[];
-extern const char lbl_8034A53C[];
+extern const char s_umatCantLoadMsg[];
 __declspec(section ".sdata") extern const char s_nameKey[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
