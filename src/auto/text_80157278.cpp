@@ -1553,8 +1553,11 @@ extern "C" void fn_80158824(Unk801577F0* player) {
 
 extern "C" f32 lbl_8056177C;
 extern "C" s32 isNearlyZero(f32);
-/* Guarded per-frame flush of a bonus tracker: if the main progress counter is above zero, emit the record being scored (through v35/v33), notify v38 when that value is real, then zero the progress counters and advance the elapsed time by one 60 Hz frame. */ extern "C" void flushBonusTrackerIfProgress(void* player) {
-    /* If this frame player has progress, emit the current record's scaled value and reset its counters. */
+/* Guarded per-frame flush of a bonus tracker: if the main progress counter is above
+   zero, emit the record being scored (through v35/v33), notify v38 when that value
+   is real, then zero the progress counters and advance the elapsed time by one
+   60 Hz frame. */
+extern "C" void flushBonusTrackerIfProgress(void* player) {
     Fn8015889C* self = (Fn8015889C*)player;
     if (self->mProgress25C > 0.0f) {
         f32 emittedValue = 0.0f;
