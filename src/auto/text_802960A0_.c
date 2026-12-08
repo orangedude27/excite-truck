@@ -82,7 +82,7 @@ extern "C" int fn_80296308(void *node) {
 
 #pragma cplusplus on
 extern "C" int sscanf(const char *, const char *, ...);
-extern char lbl_802FE850[];
+extern char __current_locale[];
 __declspec(section ".sdata") extern char lbl_8055C9C8[];
 __declspec(section ".sdata") extern char lbl_8055C9CC[];
 #pragma scheduling invalid_target
@@ -126,7 +126,7 @@ check_invalid:
         goto test_char;
     }
 lookup:
-    localeData = *(void **)(lbl_802FE850 + 0x38);
+    localeData = *(void **)(__current_locale + 0x38);
     charMap = *(unsigned char **)((char *)localeData + 0x10);
     c = charMap[c];
 test_char:
@@ -203,7 +203,7 @@ __declspec(section ".sdata") extern char lbl_8055CA1C[];
 __declspec(section ".sdata") extern char lbl_8055CA24[];
 extern float lbl_80564550;
 extern float lbl_80564554;
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     struct Vec3 { float x, y, z; };
     class Node {
@@ -251,7 +251,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         *word |= ((Node *)node)->getInt(lbl_8055CA14);
     }
     if (((Node *)node)->has(lbl_8055C9DC))
-        *(int *)((char *)arg0 + 0x18) = fn_802CAC28(((Node *)node)->getObject(lbl_8055C9DC), 0);
+        *(int *)((char *)arg0 + 0x18) = RegisterTextureByName(((Node *)node)->getObject(lbl_8055C9DC), 0);
     else
         *(int *)((char *)arg0 + 0x18) = *(int *)((char *)arg2 + 0x18);
 
@@ -262,8 +262,9 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     } else
         dst[7] = src[7];
 
+    Vec3 vecArg = *(Vec3 *)((char *)arg2 + 0x20);
     const Vec3 &result = ((Node *)node)->getVector(
-        lbl_8055CA24, *(Vec3 *)((char *)arg2 + 0x20));
+        lbl_8055CA24, vecArg);
     dst[8] = result.x;
     dst[9] = result.y;
     dst[10] = result.z;
@@ -535,7 +536,7 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     kp[0] = 0; kp[1] = 0;
     base = *(struct KF **)((char *)arg0 + 0x24);
     count = *(int *)((char *)arg0 + 0x2C);
-    total = 0.0f;
+    total = lbl_8056456C;
     off = 0;
     for (i = 0; i < count; i++) {
         struct KF *b = *(struct KF **)((char *)arg0 + 0x24);
