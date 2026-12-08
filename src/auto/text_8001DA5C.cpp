@@ -132,10 +132,10 @@ extern "C" f32 fn_8001DAE8(void) {
 
 #pragma dont_inline on
 extern "C" f32 fn_8001DAF0(void *arg0) {
-    register f32 value = (fn_8001DAE8() - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
-    register f32 result = lbl_80560470;
+    f32 value = (fn_8001DAE8() - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
+    f32 result = lbl_80560470;
     result = result < value ? result : value;
-    result = result > lbl_80560474 ? lbl_80560474 : result;
+    result = result > lbl_80560474 ? result : lbl_80560474;
     return result;
 }
 
@@ -846,8 +846,8 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             f32 denominator = high - low;
             f32 lower = lbl_80560470;
             f32 t = numerator / denominator;
-            if (lower < t) lower = t;
-            if (lower > lbl_80560474) lower = lbl_80560474;
+            lower = (lower < t) ? t : lower;
+            lower = (lower > lbl_80560474) ? lbl_80560474 : lower;
             f32 value = lbl_80560474 + lower * lbl_80560470;
             fn_80232928(-1);
             hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], lbl_80558D08, value, work.nameA);
