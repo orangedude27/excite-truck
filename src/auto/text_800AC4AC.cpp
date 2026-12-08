@@ -11315,8 +11315,11 @@ done:
 
 extern "C" s32 initializeVfFileSystem(u32 flags, void *callback) {
     s32 i;
-    /* Initialize the VF manager block: its list heads, the CP932 conversion callbacks,
-     * the 0x1A volume name records, the lock and the DSP-table setup. */
+    /* Initialize the VF manager block: four list heads pointing at the volume
+     * records, the CP932 conversion callbacks, the 0x1A volume name records,
+     * the lock state and the DSP-table setup.  Bit 0x10000 of `flags` is copied
+     * into the block's flag word (twice, around the list-head setup) and
+     * `callback` is kept at +0x3C for the mount/attach path. */
     if (flags & 0x10000)
         vfManagerBlock[0x38 / 4] |= 0x10000;
     else
@@ -14775,6 +14778,7 @@ return result;
 extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
     const char *pathTable;
     const char *messages = sdCardMessages;
+    u32 zero = 0;
     s32 handle;
     s32 returnValue = 0;
 
@@ -14786,7 +14790,7 @@ extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
             return -4;
         }
 
-        if ((u32)*arg1 == 0) {
+        if ((u32)*arg1 == zero) {
             OSReport(messages + 0x4BC);
             return -4;
         }
@@ -17594,17 +17598,18 @@ extern "C" void fn_800C1984(s32 *arg0, s32 *arg1) {
     s32 *combinedOut = combined;
     s32 *scale = lbl_802F4060;
     s32 *filteredOut = filtered;
-    for (s32 i = 0; i < 9; i++) {
-        register s32 left = *input++;
-        register s32 k = *coeff++;
-        register s32 c = *scale++;
+    s32 i;
+    for (i = 0; i < 9; i++) {
+        s32 left = *input++;
+        s32 k = *coeff++;
+        s32 c = *scale++;
         s32 reverseIndex = 0x11 - i;
         s32 right = arg0[reverseIndex];
         s32 reverseK = lbl_802F4018[reverseIndex];
         s32 forward = fixedMul20(left, k);
         s32 reverse = fixedMul20(right, reverseK);
-        s32 delta = forward - reverse;
         *combinedOut++ = forward + reverse;
+        s32 delta = forward - reverse;
         *filteredOut++ = fixedMul20(c, delta);
     }
     decodeInterleavedSampleBlocks(combined, filtered, arg1);
