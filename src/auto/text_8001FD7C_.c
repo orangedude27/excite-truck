@@ -2,7 +2,7 @@
 extern int s_stageIndex, s_difficultyType;
 extern int s_lastTipIndex, s_tipTextId, s_eventNameText, s_eventSubtextId;
 extern unsigned char s_eventIsTutorial;
-extern signed char lbl_8055D647;
+extern signed char s_isNonExciteEvent;
 extern struct lbl_8035BAD8_t { float f0; int f4; int f8; } lbl_8035BAD8;
 extern char s_tipTextBuffer[];
 extern int getEveRecord(int);
@@ -703,7 +703,7 @@ void fn_800209A0(int arg0, float arg1)
   fn_80148134(lbl_80560508, lbl_80560510, &outC, &outD, 2);
   drawTextLine(s_eventNameText, lbl_8055D64C, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
   drawTextLine(s_eventSubtextId, lbl_8055D64C, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
-  if ((s_eventIsTutorial == 0) && (lbl_8055D647 != 0))
+  if ((s_eventIsTutorial == 0) && (s_isNonExciteEvent != 0))
   {
     g = lbl_805604D8;
     if (arg1 < lbl_805604D8)
@@ -751,7 +751,7 @@ void fn_800209A0(int arg0, float arg1)
     getTextWidth(lbl_8055D64C, lbl_8035BAF0.f4, lbl_805604B8);
     Text_drawWordWrapped(s_tipTextId, lbl_8055D64C, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
   }
-  if (((s_eventIsTutorial == 0) && ((((((lbl_8055D647 & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (fn_800167F4() == 1))
+  if (((s_eventIsTutorial == 0) && ((((((s_isNonExciteEvent & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (fn_800167F4() == 1))
   {
     g = lbl_805604D8;
     if (arg1 < lbl_805604D8)
@@ -1088,7 +1088,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
         formatId = contest->f8;
         s_difficultyType = difficultyType;
         s_stageIndex = stageIndex;
-        lbl_8055D647 = (formatId != 0x180302);
+        s_isNonExciteEvent = (formatId != 0x180302);
         slot = getContestSlotEntry(stageIndex);
     }
     /* Grade-table values for the contest slot and difficulty. */
