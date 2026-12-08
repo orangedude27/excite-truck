@@ -2051,7 +2051,7 @@ void fn_801F49F4(void) {
 
 }
 
-void drawMlistModelsWithDistanceFade(void *table, int drawContext) {
+void drawMlistModelsWithDistanceFade(void *modelList, int drawContext) {
     /* Collect records whose id passes the draw-context flag test, then for each selected item draw its model with an alpha clamped to [0,1] when its metric exceeds the threshold. */
     void *selectedItems[0x30];
     void *item;
@@ -2064,11 +2064,11 @@ void drawMlistModelsWithDistanceFade(void *table, int drawContext) {
     float minAlpha;
     float maxAlpha;
     float value;
-    record = (char *)table;
-    itemData = (char *)table + 4;
+    record = (char *)modelList;
+    itemData = (char *)modelList + 4;
     selectedCount = 0;
     recordIndex = 0;
-    while (recordIndex < *(int *)((char *)table + 0x544)) {
+    while (recordIndex < *(int *)((char *)modelList + 0x544)) {
         if (MlistIsObjectFlagged(drawContext, *(int *)((char *)record + 0x1C)) != 0) {
             selectedItems[selectedCount++] = itemData;
         }
