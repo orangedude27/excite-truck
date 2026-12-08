@@ -274,8 +274,11 @@ BOOL fn_800567BC(u32 mask) {
     return TRUE;
 }
 
-/* Queue the given channels for controller-type probing: merge in failed channels,
- * drop already-probed ones, stop polling them, and kick off the first queued channel. */
+/* SDK PADReset(mask): queue the given controller channels for type probing - merge in
+ * the channels whose probe failed, drop the ones already probed/skipped, stop polling
+ * them, arm the recalibration mask unless recalibration is disabled by the OS flags
+ * (OS_PAD_FLAGS bit 0x40, see __PADDisableRecalibration), then start type detection on
+ * the first queued channel. The PAD shutdown handler calls it with all four bits. */
 BOOL padStartProbe(u32 chanMask) {
     BOOL enabled = OSDisableInterrupts();
     u32 pollingMask;
