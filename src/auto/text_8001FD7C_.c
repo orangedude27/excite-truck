@@ -79,8 +79,8 @@ extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
 extern int RegisterTextureByName(void*, int);
 extern void fn_802CAC54(int);
-extern void fn_802328D4(int);
-extern void fn_80235380(int);
+extern void releaseFontBlock(int);
+extern void releaseArtSet(int);
 extern void boundedSprintf(void*, ...);
   extern void fn_8000B3DC(s32);
   extern unsigned char gTipsZoomActive;
@@ -211,13 +211,13 @@ void fn_8001FE20(void) {
     lbl_80558D78 = -2;
     fn_802CAC54(lbl_80558D7C);
     lbl_80558D7C = -2;
-    fn_802328D4(lbl_8055D64C);
+    releaseFontBlock(lbl_8055D64C);
     lbl_8055D64C = 0;
-    fn_802328D4(lbl_8055D650);
+    releaseFontBlock(lbl_8055D650);
     lbl_8055D650 = 0;
-    fn_80235380(lbl_8055D654);
+    releaseArtSet(lbl_8055D654);
     lbl_8055D654 = 0;
-    fn_80235380(lbl_8055D658);
+    releaseArtSet(lbl_8055D658);
     lbl_8055D658 = 0;
 }
 
@@ -265,8 +265,8 @@ extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
 extern int RegisterTextureByName(void*, int);
 extern void fn_802CAC54(int);
-extern void fn_802328D4(int);
-extern void fn_80235380(int);
+extern void releaseFontBlock(int);
+extern void releaseArtSet(int);
 
 void fn_8001FFD0(int index, int formatId, void *buffer, int bufferSize) {
     /* Format a 1-based index into the buffer, selecting a format string by ID from lbl_802FE138 offsets. */
@@ -454,7 +454,6 @@ int fn_80020434(void* arg0, float* arg1) {
     float var_f1;
     float var_f3;
     float var_f31;
-    float temp_f0;
     float temp_f1;
     float temp_f2;
     float temp_f3;
@@ -463,13 +462,12 @@ int fn_80020434(void* arg0, float* arg1) {
     float temp_f6;
     float temp_f7;
     s32 temp_r3;
-    s32 temp_r4;
-    s32 temp_r6;
     s32 temp_r0;
     void* temp_r28;
+    float temp;
 
-    mat[0] = 1.0f;
     mat[1] = 0.0f;
+    mat[0] = 1.0f;
     mat[2] = 0.0f;
     mat[3] = 0.0f;
     mat[4] = 1.0f;
@@ -480,7 +478,7 @@ int fn_80020434(void* arg0, float* arg1) {
     mat[9] = 0.0f;
     mat[10] = 0.0f;
     mat[11] = 0.0f;
-    findDecalTrackCrossing(out1, out2, lbl_805604B8);
+    findDecalTrackCrossing(out1, out2, 1.0f);
     mat[9] = out1[0];
     mat[10] = lbl_805604B4;
     mat[11] = out1[1];
@@ -489,19 +487,19 @@ int fn_80020434(void* arg0, float* arg1) {
     mat[8] = out2[1];
     ((Cross7)PSVECCrossProduct)(&mat[3], &mat[6], &mat[0], out2[0], out1[1], lbl_805604B4, out1[0]);
     temp_r3 = KERNEL_GetTimeMs();
-    temp_r6 = temp_r3 - gTipsOverlayStartTimeMs;
-    temp_r0 = temp_r6 / 50000;
-    temp_r0 = temp_r6 - temp_r0 * 50000;
+    temp_r0 = (temp_r3 - gTipsOverlayStartTimeMs) / 50000;
+    temp_r0 = (temp_r3 - gTipsOverlayStartTimeMs) - temp_r0 * 50000;
     temp_f2 = (float)temp_r0 / lbl_805604BC * lbl_805604C0;
     temp_f7 = lbl_805604C4 + (lbl_805604C8 * (-(float)cos(temp_f2) + lbl_805604B8));
     temp_f5 = mat[9];
     temp_f3 = mat[10];
-    temp_f6 = mat[6] * temp_f7;
     temp_f4 = mat[7] * temp_f7;
+    temp_f6 = mat[6] * temp_f7;
     temp_f1 = temp_f5 + temp_f6;
     temp_f2 = mat[11] + (mat[8] * temp_f7);
     mat[9] = temp_f1;
-    mat[10] = temp_f3 + temp_f4;
+    temp = temp_f3 + temp_f4;
+    mat[10] = temp;
     mat[11] = temp_f2;
     mat[10] = lbl_805604CC + fn_801EA0E8(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6, temp_f7);
     var_f1 = lbl_805604D0;
@@ -509,44 +507,35 @@ int fn_80020434(void* arg0, float* arg1) {
         temp_r28 = &lbl_8035B758[lbl_8055D634 * 0x70];
         var_f31 = lbl_805604D4 * (float)(KERNEL_GetTimeMs() - lbl_8055D638);
         if (var_f31 > *(float*)&((char*)temp_r28)[0x68]) {
-            temp_r4 = lbl_8055D634 + 1;
             lbl_8055D634 = (lbl_8055D634 + 1) % lbl_8055D630;
             lbl_8055D638 = KERNEL_GetTimeMs();
         }
-        var_f3 = lbl_805604B8;
-        temp_f0 = (var_f31 - lbl_805604B4) / (*(float*)&((char*)temp_r28)[0x68] - lbl_805604B4);
-        var_f3 = var_f3 > temp_f0 ? temp_f0 : var_f3;
-        var_f3 = var_f3 < lbl_805604B4 ? lbl_805604B4 : var_f3;
+        var_f3 = lbl_805604B8 < ((var_f31 - lbl_805604B4) / (*(float*)&((char*)temp_r28)[0x68] - lbl_805604B4)) ? lbl_805604B8 : ((var_f31 - lbl_805604B4) / (*(float*)&((char*)temp_r28)[0x68] - lbl_805604B4));
+        var_f3 = var_f3 > lbl_805604B4 ? var_f3 : lbl_805604B4;
         var_f31 = lbl_805604B4 + var_f3 * lbl_805604B8;
         if (*(unsigned char*)&((char*)temp_r28)[0x6C] != 0) {
             var_f1 = lbl_805604D8;
             if (var_f31 < var_f1) {
+                var_f1 = lbl_805604D8;
             } else if (var_f31 > lbl_805604B8) {
                 var_f1 = lbl_805604B8;
             } else if (var_f31 > lbl_805604B4) {
-                var_f1 = var_f31 * (lbl_805604DC * var_f31 * var_f31) + lbl_805604E0 * var_f31 * var_f31;
+                var_f1 = var_f31 * (var_f31 * (lbl_805604DC * var_f31)) + var_f31 * (lbl_805604E0 * var_f31);
             } else {
-                var_f1 = var_f31 * (lbl_805604DC * var_f31 * var_f31) - lbl_805604E0 * var_f31 * var_f31;
+                var_f1 = var_f31 * (var_f31 * (lbl_805604DC * var_f31)) - var_f31 * (lbl_805604E0 * var_f31);
             }
             var_f31 = var_f1;
         }
         fn_8026E22C(mat, temp_r28, (char*)temp_r28 + 0x30, var_f31);
         fn_80020070(mat);
-        temp_f1 = *(float*)&((char*)temp_r28)[0x60];
-        var_f1 = temp_f1 + var_f31 * (*(float*)&((char*)temp_r28)[0x64] - temp_f1);
+        var_f1 = *(float*)&((char*)temp_r28)[0x60] + var_f31 * (*(float*)&((char*)temp_r28)[0x64] - *(float*)&((char*)temp_r28)[0x60]);
     }
-    ((s32*)arg0)[0] = ((s32*)mat)[0];
-    ((s32*)arg0)[1] = ((s32*)mat)[1];
-    ((s32*)arg0)[2] = ((s32*)mat)[2];
-    ((s32*)arg0)[3] = ((s32*)mat)[3];
-    ((s32*)arg0)[4] = ((s32*)mat)[4];
-    ((s32*)arg0)[5] = ((s32*)mat)[5];
-    ((s32*)arg0)[6] = ((s32*)mat)[6];
-    ((s32*)arg0)[7] = ((s32*)mat)[7];
-    ((s32*)arg0)[8] = ((s32*)mat)[8];
-    ((s32*)arg0)[9] = ((s32*)mat)[9];
-    ((s32*)arg0)[10] = ((s32*)mat)[10];
-    ((s32*)arg0)[11] = ((s32*)mat)[11];
+    {
+        typedef struct { float m[9]; } Mat33;
+        typedef struct { float v[3]; } Vec3;
+        *(Mat33*)arg0 = *(Mat33*)mat;
+        *(Vec3*)((char*)arg0 + 0x24) = *(Vec3*)&mat[9];
+    }
     *arg1 = var_f1;
 }
 #pragma pop
@@ -1064,22 +1053,29 @@ int fn_800213DC(int keyCode) {
     return handled;
 }
 
-#pragma push
-#pragma opt_propagation off
-#pragma opt_common_subs off
-#pragma scheduling invalid_target
-void fn_80021464(KArg *a, int arg1) {
+#pragma cplusplus on
+extern "C" void fn_80021464(const KArg *a, int arg1) {
+    class VObj {
+    public:
+        virtual void v00(); virtual unsigned char f0C(void *arg); virtual void v08(); virtual void v0C();
+        virtual int f18(void *arg, int v);
+        virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+        virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
+        virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
+        virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50();
+        virtual int f5C(int arg);
+    };
+    char *base = lbl_802FE138;
     KArg *p;
     int sp[6];
-    int c, rk, vhh;
-    char *base = lbl_802FE138;
+    int c, n, rk, vhh;
     lbl_8055D62C = 1;
     fn_8001FEE8();
     getEventEnvironName(getEveRecord(a->f4) + 8);
     lbl_8055D660 = getEventDisplayName();
     vhh = fn_80012910(a->f0);
-    lbl_8055D664 = a->obj->vt->f18(a->obj, base + 0x284, vhh);
-    lbl_8055D646 = a->obj->vt->f0C(a->obj, base + 0x294);
+    lbl_8055D664 = ((VObj*)a->obj)->f18(base + 0x284, vhh);
+    lbl_8055D646 = ((VObj*)a->obj)->f0C(base + 0x294);
     if (lbl_8055D646 != 0) {
         lbl_8055D660 = getLocalizedText(base + 0x2A0);
     }
@@ -1093,7 +1089,7 @@ void fn_80021464(KArg *a, int arg1) {
     }
     getEveRecord(p->f4);
     lbl_8035BAD8.f8 = p->fC;
-    vhh = p->obj->vt->f5C(p->obj, getDifficultyProperty(base + 0x2B4, lbl_8055D66C, lbl_8055D668));
+    vhh = ((VObj*)p->obj)->f5C(getDifficultyProperty(base + 0x2B4, lbl_8055D66C, lbl_8055D668));
     if (vhh != 0) {
         fn_8001D884(sp, vhh);
         rk = fn_8027DED0();
@@ -1103,30 +1099,24 @@ void fn_80021464(KArg *a, int arg1) {
         lbl_8035BAD8.f4 = fn_8001DA48(sp, rk);
     }
     lbl_8035BAD8.f0 = getDifficultyValue(lbl_8055D668, arg1);
-    vhh = 0;
+    n = 0;
     for (;;) {
-        fn_8001FFD0(vhh, c, lbl_8035BB18, 0x40);
+        fn_8001FFD0(n, c, lbl_8035BB18, 0x40);
         if (fn_80131264(lbl_8035BB18) == 0) break;
-        vhh++;
+        n++;
     }
-    if (vhh == 0) vhh = 1;
-    {
-    int n = vhh;
+    if (n == 0) n = 1;
     rk = 0;
     do {
         vhh = randomInt(1, n);
         if (vhh != lbl_80558DA4) break;
         rk++;
     } while (rk < 10);
-    }
     lbl_80558DA4 = vhh;
     fn_8001FFD0(vhh, c, lbl_8035BB18, 0x40);
     lbl_8055D65C = getLocalizedText(lbl_8035BB18);
 }
-#pragma scheduling on
-#pragma opt_common_subs on
-#pragma opt_propagation on
-#pragma pop
+#pragma cplusplus off
 void fn_8002167C(void) {
     #define HideOverlay fn_8001FF24
     /* Hide the tips/results overlay: clear the on-screen flag and any pending pause. */
