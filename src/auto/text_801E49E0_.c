@@ -9,8 +9,7 @@ extern short lbl_8055EA7E;
 extern short lbl_8055EA80;
 extern int lbl_8055EA84;
 #pragma push
-#pragma scheduling off
-#pragma opt_propagation off
+#pragma scheduling 603
 void fn_801E49E0(void) {
     fn_8000D838(&lbl_8055EA70);
     *(volatile short *)&lbl_8055EA7C = 0x100;
