@@ -24,7 +24,7 @@ extern "C" f32 lbl_805619B0,lbl_805619B4,lbl_805619C8,lbl_805619CC,lbl_805619D0,
 #pragma cplusplus reset
 #pragma ppc_psq_save off
 #pragma cplusplus on
-extern "C" char lbl_80330A90[];
+extern "C" char gRingChallengeControllerVtbl[];
 extern "C" void fn_80128670(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
@@ -45,7 +45,7 @@ extern "C" f32 lbl_8056199C;
 #pragma cplusplus reset
 typedef struct PtrVec { void **data; s32 count; } PtrVec;
 extern s32 operatorNew(s32, const char *);
-extern char lbl_80330A90[];
+extern char gRingChallengeControllerVtbl[];
 extern void installBaseVtable(void **);
 extern void *initPlayerdataEntry(void *, s32);
 extern void resetPtrVecCount(void *);
@@ -56,7 +56,7 @@ extern void **appendToPtrVec(void *, void **);
 extern void registerSceneObjects(void);
 extern void loadRingSetConfig(void *);
 extern s32 createSoundObject(void *, s32);
-extern char lbl_80330990[];
+extern char gRingChallengeMasterVtbl[];
 extern s32 gRingChallengeMaster;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -485,7 +485,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
     char *strings = gRingChallengeStrings;
     if (master != 0) {
         installBaseVtable((void **)master);
-        *(void **)master = lbl_80330990;  /* the master class's own vtable */
+        *(void **)master = gRingChallengeMasterVtbl;  /* the master class's own vtable */
         initInlineItemList(master + 4);   /* playerdata list, inline storage at +0x10 */
         constructRingSetController(master + 0x30);
         initRingChallengeRoundState(master + 0xAC);
@@ -520,7 +520,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
      * RingChallengeMaster (gRingChallengeMaster); only the fields used here. */
     struct Controller {
         /* 0x00 */ void *unk_00;
-        /* 0x04 */ void *vtable;         /* lbl_80330A90 */
+        /* 0x04 */ void *vtable;         /* gRingChallengeControllerVtbl */
         /* 0x08 */ u8 pad_08[0x0C];
         /* 0x14 */ void *obstacleTable;  /* "race.res/obstacle.val" */
         /* 0x18 */ void *ringSetList;    /* { entries, count, flag, objects } */
@@ -541,16 +541,16 @@ extern "C" void *createRingChallengeMaster(void *setup) {
     register s32 freeFlag = shouldFree;
     Controller *self = (Controller *)object;
 
-    /* Destructor of the ring-challenge controller (vtable lbl_80330A90, third
+    /* Destructor of the ring-challenge controller (vtable gRingChallengeControllerVtbl, third
      * slot): gives back the "mapgems.art" set, destroys the seven sound effects,
      * frees the ring-set and gem lists -- the ring-set list's per-set objects
      * first running their destructor fn_8016C168 -- releases the obstacle table,
      * unlinks the object from the dispatch list and, with freeFlag > 0, frees
      * the object itself. */
     if (object != 0) {
-        self->vtable = lbl_80330A90; /* back to this class's own vtable */
+        self->vtable = gRingChallengeControllerVtbl; /* back to this class's own vtable */
         /* releaseArtSet only reads the set; the vtable rides along in r4. */
-        releaseArtSet(self->gemArtSet, lbl_80330A90);
+        releaseArtSet(self->gemArtSet, gRingChallengeControllerVtbl);
         sound = self->sfxRingHit;
         if (sound != 0) { if (sound != 0) sound->destroy(1); }
         sound = self->sfxLongCheer;
@@ -1113,7 +1113,7 @@ void resetPtrVecCount(void *vec) {
     return round;
 }
 
-extern char lbl_80330A90[];
+extern char gRingChallengeControllerVtbl[];
 extern f32 lbl_80561984;
 extern void fn_802C2914(void *);
 extern void *getValueFile(void *);
@@ -1133,7 +1133,7 @@ extern s32 fn_80204CF0(void);
     void *failSound;
     void *ringHitSound;
     fn_802C2914(controller);                                  /* links it as the current one */
-    *(void **)((u8 *)controller + 4) = lbl_80330A90;          /* the controller's vtable */
+    *(void **)((u8 *)controller + 4) = gRingChallengeControllerVtbl;          /* the controller's vtable */
     *(void **)((u8 *)controller + 0x14) = getValueFile(base + 0x1E0);      /* "race.res/obstacle.val" */
     *(void **)((u8 *)controller + 0x20) = ArtSetGet(base + 0x1F8);      /* the "mapgems.art" set */
     *(void **)((u8 *)controller + 0x4C) = fn_802076A0(base + 0x204, 1, 0, 0); /* "ringhit.sfx" */
@@ -1403,8 +1403,8 @@ outer_check:
 #pragma use_lmw_stmw on
 int fn_8000DA10();
 #pragma cplusplus on
-extern "C" char lbl_80330990[];
-extern "C" char lbl_80330A90[];
+extern "C" char gRingChallengeMasterVtbl[];
+extern "C" char gRingChallengeControllerVtbl[];
 extern "C" s32 gRingChallengeMaster;
 extern "C" void shutdownModelSubsystem(void);
 extern "C" void fn_80128670(s32);
@@ -1423,7 +1423,7 @@ extern "C" void *destroyRingChallengeMasterObject(void *master, s32 shouldDelete
  struct List { void *vtable; VObj **items; s32 count; };
  VObj *oldModel; VObj *object; s32 itemOffset, itemIndex;
  if (master != 0) {
-  oldModel = *(VObj **)((u8 *)master + 0xA4); *(char **)master = lbl_80330990;
+  oldModel = *(VObj **)((u8 *)master + 0xA4); *(char **)master = gRingChallengeMasterVtbl;
   if (oldModel != 0) { if (oldModel != 0) oldModel->destroy(1); }
   itemIndex = 0; itemOffset = 0;
   while (itemIndex < ((List *)master)->count) {
@@ -1432,8 +1432,8 @@ extern "C" void *destroyRingChallengeMasterObject(void *master, s32 shouldDelete
    itemOffset += 4; itemIndex += 1;
   }
   gRingChallengeMaster = 0; shutdownModelSubsystem();
-  if ((u8 *)master + 0xAC != 0) {
-   s32 entrySetHolder = *(s32 *)((u8 *)master + 0xB8);
+      if ((u8 *)master + 0xAC != 0) { /* +0xAC: embedded challenge-state sub-object */
+     s32 entrySetHolder = *(s32 *)((u8 *)master + 0xB8);
    if (entrySetHolder != 0) { destroyEntrySetHolder(entrySetHolder, 1); *(s32 *)((u8 *)master + 0xB8) = 0; }
    object = *(VObj **)((u8 *)master + 0xC0); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC0) = 0; }
 object = *(VObj **)((u8 *)master + 0xC4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC4) = 0; }
@@ -1443,8 +1443,8 @@ object = *(VObj **)((u8 *)master + 0xD4); if (object != 0) { if (object != 0) ob
 object = *(VObj **)((u8 *)master + 0xD8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD8) = 0; }
   }
   if ((u8 *)master + 0x30 != 0) {
-   *(char **)((u8 *)master + 0x34) = lbl_80330A90;
-   releaseArtSet(*(void **)((u8 *)master + 0x50), lbl_80330A90);
+   *(char **)((u8 *)master + 0x34) = gRingChallengeControllerVtbl;
+   releaseArtSet(*(void **)((u8 *)master + 0x50), gRingChallengeControllerVtbl);
    object = *(VObj **)((u8 *)master + 0x7C); if (object != 0) { if (object != 0) object->destroy(1); }
 object = *(VObj **)((u8 *)master + 0x84); if (object != 0) { if (object != 0) object->destroy(1); }
 object = *(VObj **)((u8 *)master + 0x88); if (object != 0) { if (object != 0) object->destroy(1); }
