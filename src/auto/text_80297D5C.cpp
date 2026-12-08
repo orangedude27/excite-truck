@@ -2779,16 +2779,16 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Updates per-entry animation/effect state for a batch of entries when delta time is non-zero. */
-extern "C" void updateRaceEffectEntries(void *arg0, int arg1) {
+/* Updates per-entry animation/effect state for a batch of 0x10-byte entries when frame delta time is non-zero. */ extern "C" void updateRaceEffectEntries(void *entries, int count) {
     float temp_f31 = readFrameTime();
     if ((float)__fabs((double)temp_f31) <= s_floatEpsilon) {
         return;
     }
     int i = 0;
-    while (i < arg1) {
-        void *data = *(void **)arg0;
-        void *obj = *(void **)((char *)arg0 + 4);
-        unsigned char flag = *(unsigned char *)((char *)arg0 + 0xC);
+    while (i < count) {
+        void *data = *(void **)entries;
+        void *obj = *(void **)((char *)entries + 4);
+        unsigned char flag = *(unsigned char *)((char *)entries + 0xC);
         void *ctx = lbl_8055F7C8;
         int enabled = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xB) ? 1 : 0;
         setRaceEffectEntryEnabled(ctx, obj, enabled);
@@ -2798,9 +2798,9 @@ extern "C" void updateRaceEffectEntries(void *arg0, int arg1) {
             ((void (*)(void *, void *, int))updateVehicleShadow)(gVehicleShadowState, obj, enabled2);
         }
         if (gBoostFireEffects != 0) {
-            ((void (*)(void *, void *, void *, float, float))updateBoostFireTrail)(gBoostFireEffects, obj, data, temp_f31, *(float *)((char *)arg0 + 8));
+            ((void (*)(void *, void *, void *, float, float))updateBoostFireTrail)(gBoostFireEffects, obj, data, temp_f31, *(float *)((char *)entries + 8));
         }
-        arg0 = (char *)arg0 + 0x10;
+        entries = (char *)entries + 0x10;
         i += 1;
     }
 }
