@@ -1397,12 +1397,12 @@ void fn_802337A0(f32 a, s32 b, f32 c, s32 d, f32 e, f32 f, s32 g, f32 h, const c
 #pragma processor 750
 void drawTextf(s32 x, s32 y, s32 color, s32 param, const char *fmt, f32 scaleX, f32 scaleY, f32 unkF2, f32 unkF3, f32 alpha, ...) {
     /* Format a debug text string and draw it if non-empty. */
-    char text[0x80];
+    char textBuffer[0x80];
     va_list args;
 
     va_start(args, alpha);
-    vsprintf(text, fmt, args);
-    fn_80232D3C((u8 *)text, x, y, color, param, scaleX, scaleY, unkF3, unkF2, alpha);
+    vsprintf(textBuffer, fmt, args);
+    fn_80232D3C((u8 *)textBuffer, x, y, color, param, scaleX, scaleY, unkF3, unkF2, alpha);
 }
 #pragma pop
 
