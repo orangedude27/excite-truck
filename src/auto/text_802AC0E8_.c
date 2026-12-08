@@ -107,8 +107,8 @@ extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
 #pragma cplusplus on
 /* Read a segment's "t" (time) attribute: resolve its string through the root attribute set's
    float entries (or atof). A leading '+' makes the value relative to baseTime; otherwise the
-   attribute is an absolute start time counted from zero. Returns baseTime (or 0) when the
-                   segment has no "t" attribute. */
+      attribute is an absolute start time counted from zero. Returns baseTime (or 0) when the
+   segment has no "t" attribute. */
 extern "C" float animGetStartTime(void *segment, void *root, float *baseTime) {
     struct SegmentAttrs {
         virtual void v0();
