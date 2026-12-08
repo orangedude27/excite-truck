@@ -972,43 +972,61 @@ extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
     *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(cfg + 0x18, lbl_80349A00, arg1);
 }
 
+#define EFFECT_DESC_DEFINED
+// Effect creation descriptor for the effect builder createParticleEffect.  clearEffectArgs
+// clears the 0x8C bytes that start at `mode`, and initEffectFromArgs copies them into
+// the new effect object verbatim (there at 0x00-0x89, i.e. 0x18 lower than
+// here); the six words before `mode` are not read by the builder.
+struct EffectDesc {
+    /* 0x00 */ f32 f00, f04, f08;  // left behind by the builder (0.6, 0.6, 0.6)
+    /* 0x0c */ f32 f0c, f10, f14;  // left behind by the builder (0.9, 0.4, 0.9)
+    /* 0x18 */ s32 mode;           // effect kind; 2 = looping emitter group
+    /* 0x1c */ s32 emitterCount;   // emitters of 0x28 bytes allocated for the effect
+    /* 0x20 */ f32 emitRate;       // effect+0xa0 = 1.0f / emitRate
+    /* 0x24 */ f32 phaseStep;      // effect+0x0c, added to the effect phase every frame
+    /* 0x28 */ f32 f28, f2c, f30, f34, f38, f3c;
+    /* 0x40 */ f32 f40, f44, f48, f4c, f50, f54, f58;
+    /* 0x5c */ s32 f5c;
+    /* 0x60 */ f32 f60, f64, f68, f6c, f70, f74, f78, f7c;
+    /* 0x80 */ f32 f80, f84, f88, f8c, f90, f94, f98, f9c, fa0, fa4;
+};
+
 /* Configures and creates the "medium trail dust" particle effect, storing its handle at self+8. */
 extern "C" void createMediumTrailDustEffect(void* self, s32 value) {
-    u8 configBuffer[0xA8];
-    u8* config = configBuffer;
-    clearEffectArgs(config + 0x18);
-    *(s32*)(config + 0x1C) = 0x200;
-    *(f32*)(config + 0x20) = 1.0f;
-    *(f32*)(config + 0x24) = 0.25f;
-    *(s32*)(config + 0x18) = 0;
-    *(f32*)(config + 0x60) = 0.9f;
-    *(s32*)(config + 0x5C) = 4;
-    *(f32*)(config + 0x0C) = 0.6f;
-    *(f32*)(config + 0x10) = 0.4f;
-    *(f32*)(config + 0x14) = 0.6f;
-    *(f32*)(config + 0x28) = 0.6f;
-    *(f32*)(config + 0x2C) = 0.4f;
-    *(f32*)(config + 0x30) = 0.6f;
-    *(f32*)(config + 0x00) = 0.9f;
-    *(f32*)(config + 0x04) = 0.5f;
-    *(f32*)(config + 0x08) = 0.9f;
-    *(f32*)(config + 0x34) = 0.9f;
-    *(f32*)(config + 0x38) = 0.5f;
-    *(f32*)(config + 0x3C) = 0.9f;
-    *(f32*)(config + 0x40) = 2.0f;
-    *(f32*)(config + 0x44) = 4.25f;
-    *(f32*)(config + 0x48) = 0.0f;
-    *(f32*)(config + 0x4C) = 0.5f;
-    *(f32*)(config + 0x8C) = 1.0f;
-    *(f32*)(config + 0x84) = 1.0f;
-    *(f32*)(config + 0x7C) = 1.0f;
-    *(f32*)(config + 0x70) = -1.0f;
-    *(f32*)(config + 0x74) = 1.0f;
-    *(f32*)(config + 0x68) = 6.0f;
-    *(f32*)(config + 0x6C) = 0.5f;
-    *(f32*)(config + 0x90) = -0.2f;
-    *(f32*)(config + 0x94) = 0.2f;
-    *(s32*)((char*)self + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(config + 0x18, mediumTrailDustEffectName, value);
+    EffectDesc desc;
+    clearEffectArgs(&desc.mode);
+    desc.emitterCount = 0x200;
+    desc.emitRate = 1.0f;
+    desc.phaseStep = 0.25f;
+    desc.mode = 0;
+    desc.f60 = 0.9f;
+    desc.f5c = 4;
+    desc.f0c = 0.6f;
+    desc.f10 = 0.4f;
+    desc.f14 = 0.6f;
+    desc.f28 = 0.6f;
+    desc.f2c = 0.4f;
+    desc.f30 = 0.6f;
+    desc.f00 = 0.9f;
+    desc.f04 = 0.5f;
+    desc.f08 = 0.9f;
+    desc.f34 = 0.9f;
+    desc.f38 = 0.5f;
+    desc.f3c = 0.9f;
+    desc.f40 = 2.0f;
+    desc.f44 = 4.25f;
+    desc.f48 = 0.0f;
+    desc.f4c = 0.5f;
+    desc.f8c = 1.0f;
+    desc.f84 = 1.0f;
+    desc.f7c = 1.0f;
+    desc.f70 = -1.0f;
+    desc.f74 = 1.0f;
+    desc.f68 = 6.0f;
+    desc.f6c = 0.5f;
+    desc.f90 = -0.2f;
+    desc.f94 = 0.2f;
+    *(s32*)((char*)self + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(&desc.mode, mediumTrailDustEffectName, value);
 }
 
 /* Initializes an effect descriptor on the stack and creates/stores the "event dust" effect in arg0+0xC. */
