@@ -3801,7 +3801,7 @@ extern "C" void resetParticleEntry(s32 arg0, void *arg1) {
 #pragma cplusplus off
 extern f32 PSVECMag(void *);
 #pragma cplusplus on
-extern "C" void fn_8015180C(void *ctx, void *objA, void *objB, void *unused, void *vec) {
+extern "C" void resolveCollisionResponse(void *ctx, void *objA, void *objB, void *unused, void *vec) {
     // Handle collision response between two objects based on priority.
     f32 mag = PSVECMag(vec);
     s32 callA = 1;
