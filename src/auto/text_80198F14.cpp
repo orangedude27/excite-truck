@@ -3398,7 +3398,7 @@ extern "C" void fn_801A014C(void* parent) {
 }
 
 extern s32 gFrameCount;  // current frame counter; fn_80176A34 sets it (and its seconds form sCurrentGameTime) once per frame
-extern "C" void fn_801A0160(void* group) {
+extern "C" void tickGroupChildren(void* group) {
     /* Tick the group's children once per frame.  The group keeps at +0x180 the
      * frame counter (gFrameCount) it last ran on; on a new frame it stores the
      * counter and calls the children's per-frame virtual (vtable slot 0xC) for
@@ -3616,7 +3616,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
         f32 dist2 = PSVECDotProduct(&delta, &delta);
         f32 r = *(f32 *)(self + 0x178) + *(f32 *)(other + 0x178);
         if (dist2 < r * r) {
-            ((void (*)(void *))fn_801A0160)(other);
+            ((void (*)(void *))tickGroupChildren)(other);
             s32 i = 0;
             u8 *ent = other;
             while (i < *(s32 *)(other + 0x174)) {
@@ -3648,7 +3648,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             local.x = nx;
             local.y = ny;
             local.z = nz;
-            ((void (*)(void *))fn_801A0160)(self);
+            ((void (*)(void *))tickGroupChildren)(self);
             s32 i = 0;
             u8 *ent = self;
             while (i < *(s32 *)(self + 0x174)) {
@@ -3763,7 +3763,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
     } else if (tag == 0x54554245) {
         fn_8019EA7C(other, *(void **)(self + 0x17C));
     } else if (tag == 0x52494E47) {
-        ((void (*)(void *))fn_801A0160)(self);
+        ((void (*)(void *))tickGroupChildren)(self);
         u8 *ent = self;
         s32 i = 0;
         while (i < *(s32 *)(self + 0x174)) {
@@ -3774,7 +3774,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
     } else if (tag == 0x52414744) {
         ((Fn801A401CDispatch *)other)->Call(self);
     } else if (tag == 0x504F4C59) {
-        ((void (*)(void *))fn_801A0160)(self);
+        ((void (*)(void *))tickGroupChildren)(self);
         u8 *ent = self;
         s32 i = 0;
         while (i < *(s32 *)(self + 0x174)) {
@@ -3812,7 +3812,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             } while (k < 4);
         }
     } else if (tag == 0x504D5348) {
-        ((void (*)(void *))fn_801A0160)(self);
+        ((void (*)(void *))tickGroupChildren)(self);
         u8 *ent = self;
         s32 i = 0;
         while (i < *(s32 *)(self + 0x174)) {
@@ -3888,7 +3888,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
     u8* carObj;
     s32 i;
     u8* entry;
-    fn_801A0160(group);                                  /* the children's once-per-frame tick */
+    tickGroupChildren(group);                                  /* the children's once-per-frame tick */
     entry = (u8*)group;
     for (i = 0; i < *(s32*)((u8*)group + 0x174); i++) {  /* then each child's own update */
         ((Fn801A0F10Child*)*(void**)(entry + 0x24))->Update();
@@ -3942,7 +3942,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
     }
 }
 #pragma pop
-extern "C" void fn_801A0160(void*);
+extern "C" void tickGroupChildren(void*);
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw off
@@ -3959,7 +3959,7 @@ extern "C" s32 raycastGroupChildren(void *arg0, const f32 *vec, s32 arg2, f32 *a
     f32 dot = PSVECDotProduct((const Vec *)delta, (const Vec *)(u32)arg2);
     f32 radius = *(f32 *)((u8 *)arg0 + 0x178);
     if (dot >= -radius && dot < *arg3 + radius) {
-        fn_801A0160(arg0);
+        tickGroupChildren(arg0);
         s32 hit = 0;
         s32 i = 0;
         while (i < *(s32 *)((u8 *)arg0 + 0x174)) {
