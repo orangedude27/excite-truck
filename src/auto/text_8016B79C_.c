@@ -1442,8 +1442,8 @@ object = *(VObj **)((u8 *)master + 0xD0); if (object != 0) { if (object != 0) ob
 object = *(VObj **)((u8 *)master + 0xD4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD4) = 0; }
 object = *(VObj **)((u8 *)master + 0xD8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD8) = 0; }
   }
-  if ((u8 *)master + 0x30 != 0) {
-   *(char **)((u8 *)master + 0x34) = gRingChallengeControllerVtbl;
+      if ((u8 *)master + 0x30 != 0) { /* +0x30: embedded ring-challenge controller */
+     *(char **)((u8 *)master + 0x34) = gRingChallengeControllerVtbl;
    releaseArtSet(*(void **)((u8 *)master + 0x50), gRingChallengeControllerVtbl);
    object = *(VObj **)((u8 *)master + 0x7C); if (object != 0) { if (object != 0) object->destroy(1); }
 object = *(VObj **)((u8 *)master + 0x84); if (object != 0) { if (object != 0) object->destroy(1); }
