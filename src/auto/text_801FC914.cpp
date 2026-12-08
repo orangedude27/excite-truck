@@ -330,8 +330,8 @@ extern "C" void fn_801FCB40(void *arg0, float farg0)
     q0 = q1;
     q1 = (float *) (item + 0x30);
     dir.z = q1[2] - q0[2];
-    dir.y = ((float *) (item + 0x30))[1] - q0[1];
-    dir.x = ((float *) (item + 0x30))[0] - q0[0];
+    dir.y = ((float *) ((base + (count << 5)) + 0x30))[1] - q0[1];
+    dir.x = ((float *) ((base + (count << 5)) + 0x30))[0] - q0[0];
     mag = PSVECMag(&dir);
     inv = lbl_80563030 / mag;
     float k = inv * PSVECMag(&d);
@@ -569,7 +569,7 @@ extern "C" void fn_801FD144(void *arg0, void *arg1, void *arg2, void *arg3, void
 }
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" double fn_8002F234(float);
+extern "C" double mslSqrt(float);
 extern "C" float dotProduct3(float, float, float, float, float, float);
 extern "C" void fn_801FD144(void*, void*, void*, void*, void*, float);
 extern "C" float lbl_80563040;
@@ -761,8 +761,8 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
 #pragma use_lmw_stmw off
 extern "C" void fn_801FD5E8(void *arg0, float farg0)
 {
-  float *pm_mul;
   float *prot_mul;
+  float *pm_mul;
   float *q_out;
   int off;
   char *obj = (char *) arg0;
@@ -841,14 +841,14 @@ extern "C" void fn_801FD5E8(void *arg0, float farg0)
       float qx = *((float *) (obj + 0x54));
       float qy = *((float *) (obj + 0x58));
       float qz = *((float *) (obj + 0x5C));
+      float z2 = qz + qz;
       float qw = *((float *) (obj + 0x60));
       float y2 = qy + qy;
-      float z2 = qz + qz;
       float x2 = qx + qx;
       float yy = qy * y2;
-      float xx = qx * x2;
       float zz = qz * z2;
       float wx = qw * x2;
+      float xx = qx * x2;
       float yz = qy * z2;
       float m[3][3];
       pm_mul = &m[0][0];
@@ -881,14 +881,11 @@ extern "C" void fn_801FD5E8(void *arg0, float farg0)
       rot[2][1] = lbl_80563034;
       rot[2][2] = cos_val;
       MatrixMul801FD5E8(pm_mul, pm_mul, prot_mul);
-      int j;
-      int k;
-      int i;
       float (*qm)[3] = m;
       float trace = qm[2][2] + (qm[0][0] + qm[1][1]);
       if (trace > lbl_80563034)
       {
-        float root = (float) fn_8002F234(lbl_80563030 + trace);
+        float root = (float) mslSqrt(lbl_80563030 + trace);
         float inv_root = lbl_80563040 / root;
         *((float *) (obj + 0x60)) = lbl_80563040 * root;
         *((float *) (obj + 0x54)) = inv_root * (qm[1][2] - qm[2][1]);
@@ -898,7 +895,7 @@ extern "C" void fn_801FD5E8(void *arg0, float farg0)
       else
       {
         q_out = (float *) (obj + 0x54);
-        i = 0;
+        int i = 0;
         if ((*(volatile float *)&qm[1][1]) > (*(volatile float *)&qm[0][0]))
         {
           i = 1;
@@ -907,10 +904,10 @@ extern "C" void fn_801FD5E8(void *arg0, float farg0)
         {
           i = 2;
         }
-        j = (i + 1) % 3;
-        k = (j + 1) % 3;
+        int j = (i + 1) % 3;
+        int k = (j + 1) % 3;
         float diag_sum = qm[j][j] + qm[k][k];
-        float root = (float) fn_8002F234(lbl_80563030 + (qm[i][i] - diag_sum));
+        float root = (float) mslSqrt(lbl_80563030 + (qm[i][i] - diag_sum));
         float inv_root = lbl_80563040 / root;
         q_out[i] = lbl_80563040 * root;
         q_out[3] = inv_root * (qm[j][k] - qm[k][j]);
@@ -1045,6 +1042,7 @@ extern "C" void* fn_801FE188(void* obj) {
     return obj;
 }
 
+static inline void SwapEndianRecords(unsigned char *b, int count);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
@@ -1086,7 +1084,9 @@ extern "C" void fn_801FE1D8(void *arg0, unsigned char *p)
   for (int i = 0; i < 32; i++, q += 0x18)
   {
     unsigned char x;
-    x = q[0];
+    unsigned char temp;
+    temp = q[0];
+    x = temp;
     q[0] = q[3];
     q[3] = x;
     x = q[1];
@@ -1272,7 +1272,7 @@ extern "C" void fn_801FE568(void *arg0, unsigned char *p)
 {
   unsigned char a;
   unsigned char a_b2;
-    unsigned char __repair_a_2;
+    int __repair_a_2;
       unsigned char __repair_a3_1;
           unsigned char __repair_a8_1;
   a = p[0x2c] & 0xFFFFFFFFu;
