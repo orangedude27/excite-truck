@@ -963,19 +963,22 @@ extern "C" void fn_80146200(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
+/* Collects every item in a virtual collection whose name matches wantedName
+ * (case-insensitive) and copies each match into a freshly allocated table of
+ * 0x1C-byte text entries with explicit pixel sizes, returning the result object. */
 extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wantedName, s32 unused) {
     extern void fn_8014630C(void);
-    struct Result { void *data; s32 count; s32 size; void *end; };
+    struct Result { void *data; s32 count; s32 capacity; void *end; };
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
     Result *result;
-    s32 size = countNamedItems(collection, wantedName);
+    s32 matchCount = countNamedItems(collection, wantedName);
     result = (Result *)operatorNew(0x10, overlayDsaHeapName);
     if (result != 0) {
-        s32 bytes = size * 0x1C + 0x10;
-        s32 allocator = (s32)operatorNewArray(bytes, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_8014630C, 0, 0x1C, size);
-        result->size = size;
+        s32 blockSize = matchCount * 0x1C + 0x10;
+        s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(entryBuffer, (void *)fn_8014630C, 0, 0x1C, matchCount);
+        result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
     }
@@ -983,8 +986,8 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
     while (1) {
         void *item = ((Collection *)collection)->get(i);
         if (item == 0) break;
-        const char *name = ((Item *)item)->name();
-        if (stricmp(name, wantedName) == 0) {
+        const char *itemName = ((Item *)item)->name();
+        if (stricmp(itemName, wantedName) == 0) {
             s32 count = result->count;
             void *data = result->data;
             s32 offset = count * 0x1C;
@@ -993,8 +996,6 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
         }
         i++;
     }
-    /* Build a result table of collection items whose name matches wantedName:
-       count matches, allocate header/array (0x1C-byte entries), then append each match. */
     return result;
 }
 #pragma dont_inline reset
