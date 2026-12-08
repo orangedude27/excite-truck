@@ -1427,14 +1427,14 @@ void fn_8028C92C(void *emitter) {
 #pragma paired off
 #pragma paired_single off
 #pragma cplusplus on
-/* Ages and integrates a list of glass-shard particles in place: each live entry gets damping and gravity
-   applied to its velocity, its position is advanced by the frame delta, and expired entries are compacted
-   out by shifting survivors down. */
+/* Ages and integrates the glass-shard particle list in place: drops entries
+ * older than shardLifetime, applies velocity damping and gravity, advances
+ * positions by the frame delta, and compacts the survivors to the front. */
 extern "C" void updateGlassShards(s32 listArg) {
   extern f32 fn_801E7E24(void);
   extern f32 kScalarOne, gravityAccel, shardLifetime, gravityDrag;
   struct Vec3 { f32 x, y, z; };
-  struct Entry { struct Vec3 pos; struct Vec3 vel; f32 u0, u1, u2, age; };
+  struct Entry { struct Vec3 pos; struct Vec3 vel; struct Vec3 spin; f32 spawnTime; };
   struct List { struct Entry *data; s32 count; };
   struct List *list = (struct List *)listArg;
   register struct Entry *outEntry;
@@ -1458,7 +1458,7 @@ extern "C" void updateGlassShards(s32 listArg) {
   while (liveCount < list->count)
   {
     inEntry = (struct Entry *)((u32)list->data + (u32)srcOffset);
-    if (inEntry->age > ageCutoff)
+    if (inEntry->spawnTime > ageCutoff)
     {
       newVel.x = inEntry->vel.x * damping;
       newVel.y = inEntry->vel.y * damping;
@@ -1468,10 +1468,10 @@ extern "C" void updateGlassShards(s32 listArg) {
       outEntry->pos.y = inEntry->pos.y + newVel.y * deltaTime;
       outEntry->pos.z = inEntry->pos.z + newVel.z * deltaTime;
       outEntry->vel = newVel;
-      outEntry->u0 = inEntry->u0;
-      outEntry->u1 = inEntry->u1;
-      outEntry->u2 = inEntry->u2;
-      outEntry->age = inEntry->age;
+      outEntry->spin.x = inEntry->spin.x;
+      outEntry->spin.y = inEntry->spin.y;
+      outEntry->spin.z = inEntry->spin.z;
+      outEntry->spawnTime = inEntry->spawnTime;
       outEntry = (struct Entry *)((u8 *)outEntry + 0x28);
     }
     srcOffset += 0x28;
