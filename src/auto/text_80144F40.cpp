@@ -1007,7 +1007,7 @@ extern "C" void fn_8014630C(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32 unused) {
+/* Builds the level's "gart_set" table: counts the collection items whose name matches wantedName (case-insensitively), allocates a 0x10-byte header plus a block of 0xC-byte entries (cleared by clearGartSetEntry, destroyed through the art-set destructor), then fills one entry per matching item with fillGartSetEntry. Returns the header. */ extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32 unused) {
     /* Builds a result table for items in collection whose name matches wantedName:
        counts matches, allocates 0x10-byte header and array (0xC per entry) via operatorNew/operatorNewArray/fn_8002F37C,
        then appends each matching item with fillGartSetEntry and returns the header. */
