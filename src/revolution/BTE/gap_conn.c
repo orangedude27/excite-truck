@@ -489,7 +489,7 @@ static void gap_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
 	gap_release_ccb(p_ccb);
 }
 
-static void gap_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg)
+/* Handle an incoming L2CAP data message for a GAP connection: free the buffer if the CID has no connection or the connection is not open, else queue it on the connection and notify the application's callback that data is available. */ static void gap_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg)
 {
 	tGAP_CCB *p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
