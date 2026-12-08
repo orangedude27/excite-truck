@@ -3,7 +3,7 @@
 
 extern void *activeGradeHandler;
 extern int gradeBounds[5];
-extern int fn_8027DED0(void);
+extern int getRankOverride(void);
 extern int fn_8001D9B4(int *, int);
 extern int fn_8001DA48(void *, int);
 extern int defaultGradeBounds[5];
@@ -206,7 +206,7 @@ int getStatHandlerRank(void) {
 }
 
 /* OS alarm callback: refresh the audio setting for the current rank. It
-   resolves the active rank (an override from fn_8027DED0, else the default
+   resolves the active rank (an override from getRankOverride, else the default
    rank) and passes it to the rank-value lookup getStatTableValue. The alarm itself
    is unused. */
 void fn_80160A90(void *alarm) {
@@ -214,9 +214,9 @@ void fn_80160A90(void *alarm) {
 }
 
 #pragma dont_inline on
-/* Return the rank override from fn_8027DED0 if valid, else the active stat handler's rank; the alarm argument is unused. */
+/* Return the rank override from getRankOverride if valid, else the active stat handler's rank; the alarm argument is unused. */
 int fn_80160AB4(void *alarm) {
-    int rank = fn_8027DED0();
+    int rank = getRankOverride();
     if (rank != -1) {
         return rank;
     }

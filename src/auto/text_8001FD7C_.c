@@ -32,7 +32,7 @@ extern int getLocalizedText(void *);
 extern int lookupMessageId(void *);
 extern int getDifficultyProperty(void *, int, int);
 extern void readGradeInfo(void *, int);
-extern int fn_8027DED0(void);
+extern int getRankOverride(void);
 extern int fn_8001DA48(void *, int);
 extern float getDifficultyValue(int, int);
 extern int randomInt(int, int);
@@ -1097,7 +1097,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     value = ((VObj *)slot->obj)->f5C(getDifficultyProperty(config + 0x2B4, s_difficultyType, s_stageIndex));
     if (value != 0) {
         readGradeInfo(info, value);
-        scratch = fn_8027DED0();
+        scratch = getRankOverride();
         if (scratch == -1) {
             scratch = info[5];
         }

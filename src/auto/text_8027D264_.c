@@ -711,7 +711,7 @@ void fn_8027DEAC(void *alarm) {
     fn_8027DE98(getCurrentIdentSlot(alarm));
 }
 
-void* fn_8027DED0(void) {
+void* getRankOverride(void) {
 #define rankOverride lbl_8055C790
     /* Get the temporary rank override set during scene setup (-1 = none). */
     return rankOverride;
