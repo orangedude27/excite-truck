@@ -1413,7 +1413,7 @@ extern "C" void releaseArtSet(void *, char *);
 extern "C" void fn_802C2930(void *, s32);
 extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma cplusplus on
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
 /* Destroy the ring challenge master object: release its models, entries and
