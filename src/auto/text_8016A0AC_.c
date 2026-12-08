@@ -91,7 +91,7 @@ extern char lbl_803306B4[];
 typedef struct { f32 f[9]; s32 w[3]; } Blk8016A438;
 extern f32 getGameTimeSeconds(void);
 extern void DrawList_setAlpha(f32);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern void fn_802C70AC(s32, f32*, s32, s32);
 extern f32 lbl_80561960;
 extern f32 lbl_80561970;
@@ -351,7 +351,7 @@ void fn_8016A438(void)
         {
           fn_802C70AC(*((s32 *) ((*((char **) (rec + 8))) + 0x20)), blk.f, -1, 2);
         }
-        fn_802C9904();
+        DrawList_resetAlpha();
       }
     }
 

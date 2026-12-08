@@ -210,7 +210,7 @@ extern float sampleAlphaCurve(float, int);
 extern void DrawList_setAlpha(float);
 extern void gxLoadTexMtx(void *, int);
 extern void DrawModelInstance(int);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern void gxClearTexCoordMtxFlag(void);
 extern void DrawList_reapplyProjection(void);
 #pragma scheduling invalid_target
@@ -315,7 +315,7 @@ void fn_802BF160(void)
     point += 3;
   }
   while (i < 3);
-  fn_802C9904();
+  DrawList_resetAlpha();
   fn_802D3D80();
   fn_802C967C();
 }

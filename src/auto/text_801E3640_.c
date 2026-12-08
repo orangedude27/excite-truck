@@ -1,7 +1,7 @@
 #include <math.h>
 extern void *DrawList_getCurrentMatrix(void);
 extern void DrawList_SubmitTriangles(void *, int, void *, int);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern unsigned short lbl_80562D20, lbl_80562D22, lbl_80562D24;
 extern float PSVECMag(float *);
 extern float lbl_80558DC4[];
@@ -271,7 +271,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     extern void fn_802C8BD0(int);
     extern void DrawList_SubmitTriangles(void *, int, void *, int);
     extern void DrawList_RestoreNormalMode(void);
-    extern void fn_802C9904(void);
+    extern void DrawList_resetAlpha(void);
     float vec[9];
     TrailPt pts[5];
     unsigned short frame[6];
@@ -343,7 +343,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     fn_802C8BD0(lbl_8055EA6C);
     DrawList_SubmitTriangles(pts, 5, frame, 6);
     DrawList_RestoreNormalMode();
-    fn_802C9904();
+    DrawList_resetAlpha();
 }
 #pragma scheduling reset
 void fn_801E3FC8(void *__restrict position, float radius) {
@@ -512,7 +512,7 @@ void fn_801E41E0(void *arg0, char arg1, float farg0)
   fn_802C8BD0(lbl_8055EA6C);
   DrawList_SubmitTriangles((void *) local.points, 3, (void *) local.frame, 3);
   DrawList_RestoreNormalMode();
-  fn_802C9904();
+  DrawList_resetAlpha();
 }
 #pragma push
 #pragma opt_common_subs off

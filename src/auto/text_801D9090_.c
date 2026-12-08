@@ -7,7 +7,7 @@ extern float lbl_80562B30;
 extern int lbl_8055E960;
 extern void DrawModelInstance(int);
 extern void DrawList_setAlpha(float);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern unsigned int lbl_8055AD90;
 extern const char lbl_803391EC[];
 extern int strcmp(const char *, const char *);
@@ -727,6 +727,6 @@ void drawMorphMapScene(void) {
         }
         omlSet = omlSet->next;
     }
-    fn_802C9904();
+    DrawList_resetAlpha();
 }
 #pragma pop

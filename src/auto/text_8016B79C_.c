@@ -2550,7 +2550,7 @@ extern "C" void fn_8016FE1C(void *obj) {
 extern f32 lbl_80561980, lbl_80561984, lbl_805619A4, lbl_80561A0C, lbl_805619D0, sCurrentGameTime;
 extern "C" void MRModel_SetInstanceTransform(s32, void *);
 extern "C" void DrawList_setAlpha(void);
-extern "C" void fn_802C9904(void);
+extern "C" void DrawList_resetAlpha(void);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -2563,7 +2563,7 @@ extern "C" void fn_8016FE2C(void *arg0, s32 arg1) {
     extern float sCurrentGameTime;
     extern void MRModel_SetInstanceTransform(s32, void *);
     extern void DrawList_setAlpha(void);
-    extern void fn_802C9904(void);
+    extern void DrawList_resetAlpha(void);
     f32 v3;
     f32 v2;
     f32 v0;
@@ -2635,7 +2635,7 @@ second_check:
             if (j < *(s32 *)((u8 *)*(void **)entry + 4)) {
                 goto second_body;
             }
-            fn_802C9904();
+            DrawList_resetAlpha();
         }
     }
 outer_inc:

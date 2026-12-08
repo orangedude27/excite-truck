@@ -856,7 +856,7 @@ extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern void DrawList_warnFullscreenAddUnsupported(u32);
 extern f32 *DrawList_getCurrentMatrix(void);
 extern void DrawList_setAlpha(f32);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern void fn_802B05D8(void);
 extern s32 fn_801E85B4(void);
 extern char *fn_801E7E34(void);
@@ -928,7 +928,7 @@ extern double __fabs(double);
             tmp = lbl_80562E7C * *(f32 *)(entry + 0xD8);
             DrawList_setAlpha(lbl_80562E68 < tmp ? lbl_80562E68 : tmp);
             MRModel_SetInstanceTransform(lbl_8055AFBC, l.rotMtx);
-            fn_802C9904();
+            DrawList_resetAlpha();
         }
     } else {
         fn_802B05D8();

@@ -1028,7 +1028,7 @@ extern "C" void hudSetEntryText(void *, const char *, ...);
 extern "C" void fn_801476C4(void *);
 extern "C" void setUiText(void *, const char *, const char *, ...);
 extern "C" void hudDrawWidgetPair(void *, void *, void *, long);
-extern "C" void fn_802C9904(void);
+extern "C" void DrawList_resetAlpha(void);
 extern "C" unsigned long strlen(const char *);
 extern char lbl_8033C940[];
 extern float lbl_80563400, lbl_80563404, lbl_80563408, lbl_8056340C;
@@ -1206,7 +1206,7 @@ extern "C" void fn_8021095C(void) {
         fn_801476C4(layout->entry(base + 0x194));
     }
     flushQueuedDrawing();
-    fn_802C9904();
+    DrawList_resetAlpha();
 #undef by
 #undef bx
 #undef dy

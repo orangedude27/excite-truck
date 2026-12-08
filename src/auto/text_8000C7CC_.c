@@ -21,7 +21,7 @@ extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern const char lbl_80558A74[];
 extern s32 lbl_80560210, lbl_80560214;
 extern f32 lbl_8056021C, lbl_80560220, lbl_80560224, lbl_80560228;
@@ -343,7 +343,7 @@ extern "C" void fn_8000D1DC(void) {
     }
 done:
     flushQueuedDrawing();
-    fn_802C9904();
+    DrawList_resetAlpha();
 }
 #pragma pop
 /* Handle menu/controller input: dispatch to the alternate handler when active, cycle/select the current slot for navigation keys, and run the confirm callback. */ extern "C" s32 handleMenuInput(s32 messageId) {
@@ -504,7 +504,7 @@ extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern const char lbl_80558A74[];
 extern s32 lbl_80560210, lbl_80560214;
 extern f32 lbl_8056021C, lbl_80560220, lbl_80560224, lbl_80560228;
@@ -590,7 +590,7 @@ fn_801476C4();
 fn_801476C4();
 }
 flushQueuedDrawing();
-fn_802C9904();
+DrawList_resetAlpha();
 }
 #pragma cplusplus reset
 /* Returns the index of the first active, unoccupied AX stack entry, or -1 if none is available. */

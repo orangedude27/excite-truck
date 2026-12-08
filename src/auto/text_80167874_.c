@@ -660,7 +660,7 @@ void fn_80168104(void) {
     extern unsigned int fn_802C9994(unsigned int);
     extern unsigned int fn_802C9950(unsigned int);
     extern void DrawList_setAlpha(float);
-    extern void fn_802C9904(void);
+    extern void DrawList_resetAlpha(void);
     extern void fn_802C744C(void *, void *);
     extern unsigned char gSpinMatrixTable[];
     extern float lbl_8056193C;
@@ -696,7 +696,7 @@ void fn_80168104(void) {
                     }
                     fn_802C9994(a);
                     fn_802C9950(b);
-                    fn_802C9904();
+                    DrawList_resetAlpha();
                 }
             }
         }

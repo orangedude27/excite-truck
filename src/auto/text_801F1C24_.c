@@ -1622,7 +1622,7 @@ void fn_801F3F88(void) {
 
 extern float DrawList_distanceToCamera(void *);
 extern int DrawList_setAlpha(float);
-extern int fn_802C9904(void);
+extern int DrawList_resetAlpha(void);
 #pragma push
 #pragma processor 750
 void fn_801F3F8C(void *table, void *node) {
@@ -1642,7 +1642,7 @@ void fn_801F3F8C(void *table, void *node) {
                 if (alpha > minAlpha) alpha = alpha; else alpha = minAlpha;
                 DrawList_setAlpha(alpha);
                 DrawModelInstance(*(int *)(entry + 0xC));
-                fn_802C9904();
+                DrawList_resetAlpha();
             }
         }
         node = *(void **)((char *)node + 0xC);
@@ -2089,7 +2089,7 @@ void drawMlistModelsWithDistanceFade(void *table, int drawContext) {
             value = (value > minAlpha) ? value : minAlpha;
             DrawList_setAlpha(value);
             DrawModelInstance(*(int *)((char *)item + 0xC));
-            fn_802C9904();
+            DrawList_resetAlpha();
         }
         cursor++;
         selectedIndex++;

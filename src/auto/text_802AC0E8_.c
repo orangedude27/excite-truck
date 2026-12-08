@@ -678,7 +678,7 @@ extern char lbl_8055CD68;
 extern int fn_802C2C00(int);
 extern void fn_8012F57C(float *, void *, void *, float);
 extern void DrawList_setAlpha(void);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern void MRModel_SetInstanceTransform(int, float *);
 extern void fn_802C70AC(int, float *, int, int);
 extern int fn_8023389C(int, unsigned int, int, float *, char *, int, ...);
@@ -881,7 +881,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
               fn_802C70AC(*((int *) (c + 0xC)), m, -1, 1 << r);
             }
           }
-          fn_802C9904();
+          DrawList_resetAlpha();
         }
         else
           if ((*((int *) c)) == 1)

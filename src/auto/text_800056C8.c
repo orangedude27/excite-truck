@@ -56,7 +56,7 @@ extern f32 lbl_80560124;
 extern f32 lbl_8056019C;
 extern void getGameTimeSeconds(void *, void *);
 extern void flushQueuedDrawing(void);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern void fn_800066B4(void *);
 extern s32 fn_80009C84(void);
 extern u8 lbl_8055D340[4];
@@ -1629,7 +1629,7 @@ extern "C" void fn_80007318(void) {
     ((Dummy *)*(void **)((u8 *)lbl_8034EEB8 + 0x54))->v7();
     fn_800057BC();
     flushQueuedDrawing();
-    fn_802C9904();
+    DrawList_resetAlpha();
 }
 #pragma cplusplus reset
 /* Ensures the object at lbl_8034EEB8+0x5C is in state 3 with an associated value, sets its mode (p[4]) from arg0 (0..2), then dispatches and updates. */

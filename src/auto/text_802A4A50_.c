@@ -24,7 +24,7 @@ extern s32 fn_801E85B4(void);
 extern int DrawList_getCurrentMatrix(void);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern void DrawList_setAlpha(f32);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern double cos(double), sin(double);
 extern double mslSqrt(double);
 extern f32 lbl_80564858, lbl_8056485C, lbl_80564878;
@@ -385,7 +385,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
         brightness = (brightness < fadeBrightness) ? brightness : fadeBrightness;
         DrawList_setAlpha(brightness); /* model brightness */
         MRModel_SetInstanceTransform(lbl_8055F898, modelMtx);
-        fn_802C9904();
+        DrawList_resetAlpha();
     }
 }
 #pragma scheduling on

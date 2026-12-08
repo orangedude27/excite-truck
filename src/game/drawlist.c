@@ -1114,7 +1114,7 @@ void DrawList_setAlpha(float value) {
 extern float lbl_80564EF8;
 extern void fn_802D007C(float);
 /* Reset the TEV color to full strength: call fn_802D007C with lbl_80564EF8 (1.0f). */
-void fn_802C9904(void) {
+void DrawList_resetAlpha(void) {
     fn_802D007C(lbl_80564EF8);
 }
 

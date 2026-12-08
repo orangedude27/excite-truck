@@ -217,7 +217,7 @@ extern void DrawList_reapplyProjection(void);
 extern void fn_802879E4(int);
 extern void fn_801FA6B8(void);
 extern void submitModelBatch(void);
-extern void fn_802C9904(void);
+extern void DrawList_resetAlpha(void);
 extern void fn_801FA738(void);
 void fn_802AE728(void) {
     /* Apply post-race/reset UI/view state: enable drawlist, scale camera by 1.1
@@ -229,7 +229,7 @@ void fn_802AE728(void) {
     fn_802879E4(0);
     fn_801FA6B8();
     submitModelBatch();
-    fn_802C9904();
+    DrawList_resetAlpha();
     fn_801FA738();
 }
 

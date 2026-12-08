@@ -12,7 +12,7 @@ extern int DrawList_loadMatrix(int *);
 extern int setCameraProjection(float, float, float);
 extern int drawShadowedText(int, int, int *, float, float, float);
 extern int flushQueuedDrawing(void);
-extern int fn_802C9904(void);
+extern int DrawList_resetAlpha(void);
 extern int lbl_80558A48;
 extern float lbl_805601F8, lbl_80560200, lbl_80560208, lbl_8056020C;
 #pragma push
@@ -1122,7 +1122,7 @@ void fn_8000C5CC(void) {
     ((int (*)(int, int, const char *, ...))drawShadowedText)(-0x100, 9, (const char *)&lbl_80558A48,
         lbl_805601F8, lbl_80560208, lbl_8056020C);
     flushQueuedDrawing();
-    fn_802C9904();
+    DrawList_resetAlpha();
 }
 
 #pragma scheduling on
@@ -1133,7 +1133,7 @@ int DrawList_loadMatrix(int *);
 int setCameraProjection(float, float, float);
 int drawShadowedText(int, int, int *, float, float, float);
 int flushQueuedDrawing(void);
-int fn_802C9904(void);
+int DrawList_resetAlpha(void);
 extern int lbl_80558A48;
 extern float lbl_805601F8, lbl_80560200, lbl_80560208, lbl_8056020C;
 void queuePlayerGameOverride(int value, int playerIndex) {
