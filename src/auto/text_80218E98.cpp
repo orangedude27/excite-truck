@@ -3184,35 +3184,40 @@ extern "C" s32 fn_8021D1B0(void *widget) {
     return 4;
 }
 
-/* Handles input/navigation for a UI selection list: validates the active list state and updates the selected index or switches tabs. */
-extern "C" s32 fn_8021D1F0(void *arg0, s32 arg1) {
-    s32 *temp_r6 = *(s32 **)((u8 *)arg0 + 0x2BC);
-    if (temp_r6 == 0)
+/* Key handler of the option widget initChoiceListWidget builds: only the widget
+ * the screen currently selects reacts (its linked selection id at +0x2BC is set
+ * and equals its own id at +0x2C0).  RIGHT/LEFT then step the index of the
+ * option in use (+0x254) through the option count (+0x258), wrapping at both
+ * ends; UP/DOWN page the parent menu group (+0x2C) while it holds more than one
+ * page.  Returns 1 when the key was handled. */
+extern "C" s32 OptionWidget_handleKey(void *widgetObj, s32 key) {
+    s32 *selectedId = *(s32 **)((u8 *)widgetObj + 0x2BC);
+    if (selectedId == 0)
         return 0;
-    if (*(s32 *)((u8 *)arg0 + 0x2C0) != *temp_r6)
+    if (*(s32 *)((u8 *)widgetObj + 0x2C0) != *selectedId)
         return 0;
-    switch (arg1) {
-    case 0x127:
-        if (*(*(s32 **)((u8 *)arg0 + 0x254)) < *(s32 *)((u8 *)arg0 + 0x258) - 1)
-            ++*(*(s32 **)((u8 *)arg0 + 0x254));
+    switch (key) {
+    case MENU_KEY_RIGHT:
+        if (*(*(s32 **)((u8 *)widgetObj + 0x254)) < *(s32 *)((u8 *)widgetObj + 0x258) - 1)
+            ++*(*(s32 **)((u8 *)widgetObj + 0x254));
         else
-            *(*(s32 **)((u8 *)arg0 + 0x254)) = 0;
+            *(*(s32 **)((u8 *)widgetObj + 0x254)) = 0;
         return 1;
-    case 0x125:
-        if (*(*(s32 **)((u8 *)arg0 + 0x254)) > 0)
-            --*(*(s32 **)((u8 *)arg0 + 0x254));
+    case MENU_KEY_LEFT:
+        if (*(*(s32 **)((u8 *)widgetObj + 0x254)) > 0)
+            --*(*(s32 **)((u8 *)widgetObj + 0x254));
         else
-            *(*(s32 **)((u8 *)arg0 + 0x254)) = *(s32 *)((u8 *)arg0 + 0x258) - 1;
+            *(*(s32 **)((u8 *)widgetObj + 0x254)) = *(s32 *)((u8 *)widgetObj + 0x258) - 1;
         return 1;
-    case 0x126:
-        if (*(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x2C) + 0x494) > 1) {
-            selectPreviousMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C));
+    case MENU_KEY_UP:
+        if (*(s32 *)((u8 *)*(void **)((u8 *)widgetObj + 0x2C) + 0x494) > 1) {
+            selectPreviousMenuEntry(*(s32 *)((u8 *)widgetObj + 0x2C));
             return 1;
         }
         goto done;
-    case 0x128:
-        if (*(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x2C) + 0x494) > 1) {
-            selectNextMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C));
+    case MENU_KEY_DOWN:
+        if (*(s32 *)((u8 *)*(void **)((u8 *)widgetObj + 0x2C) + 0x494) > 1) {
+            selectNextMenuEntry(*(s32 *)((u8 *)widgetObj + 0x2C));
             return 1;
         }
     done:
@@ -7425,12 +7430,12 @@ extern "C" s32 fn_80224B0C(void *widget, s32 action) {
 extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     s32 first;
     void *p2 = arg2;
-    u8 *self = (u8 *)arg0;
+    volatile u8 *self = (volatile u8 *)arg0;
     f32 sp10;
     f32 spC;
     f32 sp8;
     ((void *(*)(void *, void *))fn_80218F80)((void *)self, p2);
-    *(void **)self = lbl_8033E1C4;
+    *(void *volatile *)self = lbl_8033E1C4;
     strcpy((char *)(self + 0x259), &lbl_8055B88C);
     self[0x258] = 0;
     switch (*(s32 *)((u8 *)p2 + 0xA0)) {
@@ -7452,7 +7457,7 @@ extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     *(s32 *)(self + 0x24C) = *(s32 *)((u8 *)p2 + 0x90);
     *(s32 *)(self + 0x250) = *(s32 *)((u8 *)p2 + 4);
     {
-        s32 ticks = ((s32 (*)(void))fn_80232B70)();
+        s32 ticks = ((s32 (*)(void))fontGlyphHeight)();
         *(u8 *)(self + 0x299) = 0;
         *(s32 *)(self + 0x29C) = 0;
         *(f32 *)(self + 0x254) = *(f32 *)((u8 *)p2 + 0x1C) / (f32)ticks;
