@@ -70,10 +70,10 @@ int findOrAddStreamEntry(const char *name) {
     int index;
     int remaining;
     char *dst;
-    unsigned char c;
+    unsigned char ch;
     unsigned char *entry;
     int size;
-    int blocks;
+    int sectorCount;
     entry = sStreamEntries;
     index = 0;
     goto search_test;
@@ -99,15 +99,15 @@ dec:
         goto done;
     }
 copy_start:
-    c = (unsigned char)*name++;
-    *dst++ = (char)c;
-    if ((signed char)c != 0)
+    ch = (unsigned char)*name++;
+    *dst++ = (char)ch;
+    if ((signed char)ch != 0)
         goto dec;
 done:
     size = getFileSize(fileIndex);
-    blocks = bytesToSectors(size);
+    sectorCount = bytesToSectors(size);
     *(int *)entry = sStreamNextSector;
-    sStreamNextSector += blocks;
+    sStreamNextSector += sectorCount;
     *(int *)(entry + 4) = sStreamNextSector;
     *(int *)(entry + 8) = size;
     closeFileHandle(&fileIndex);
