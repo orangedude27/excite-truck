@@ -452,7 +452,7 @@ extern "C" void fn_801455B8(void *entry, void *propertySource) {
 #pragma dont_inline reset
 #pragma scheduling on
 #pragma use_lmw_stmw reset
-extern "C" void fn_80145670(void *outEntry, void *propertySource) {
+extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
     /* One 0xC-byte entry of a level's "gart_set" table (buildGartSetTable collects the
        items named "gart_set", fn_8014595C dumps each as "\t%s %s"). */
     struct GArtSetEntry {
@@ -1010,7 +1010,7 @@ extern "C" void fn_8014630C(void) {
 extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32 unused) {
     /* Builds a result table for items in collection whose name matches wantedName:
        counts matches, allocates 0x10-byte header and array (0xC per entry) via operatorNew/operatorNewArray/fn_8002F37C,
-       then appends each matching item with fn_80145670 and returns the header. */
+       then appends each matching item with fillGartSetEntry and returns the header. */
     struct Result {
         void *data;
         s32 count;
@@ -1051,7 +1051,7 @@ extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32
             void *data = result->data;
             s32 offset = count * 0xC;
             result->count = count + 1;
-            fn_80145670((char *)data + offset, item);
+            fillGartSetEntry((char *)data + offset, item);
         }
         i++;
     }
