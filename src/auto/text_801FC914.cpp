@@ -123,7 +123,7 @@ void* memset(void*, int, unsigned long);
 void fn_801FF5D4(void*, void*, float);
 void fn_801FCA54(void*, int, int);
 void fn_801FF7D4(void*, void*);
-void fn_801FF8DC(void*, void*, int);
+void initDronePool(void*, void*, int);
 void Abend_Panic(const char*, ...);
 void fn_801FCF18(void*, int, int);
 void addPathObjectToPool(void*, void*);
@@ -1936,7 +1936,7 @@ found:
             Abend_Panic(STR_PATH_POOL_LIMIT, DMGR_POOL_MAX);
         }
         pool = (DronePool *)poolTable + DMGR_POOL_TABLE_COUNT(poolTable);
-        fn_801FF8DC(poolTable, pool, *(int *)segment);
+        initDronePool(poolTable, pool, *(int *)segment);
         DMGR_POOL_TABLE_COUNT(poolTable) += 1;
     }
     if (pool->unusedCount + 1 > DMGR_POOL_OBJECT_MAX) {
@@ -1946,7 +1946,7 @@ found:
     pool->unused[count] = segment;
     pool->unusedCount = count + 1;
 }
-extern "C" void fn_801FF8DC(void *arg0, void *dest, int src) {
+extern "C" void initDronePool(void *arg0, void *dest, int src) {
     /* Initialize a named container slot: copy up to 16 chars of the name, terminate it,
      * and clear the two counters at +0x90/+0x94 (e.g. item count / secondary count). */
     strncpy((char *)dest, (const char *)src, 0x10);
