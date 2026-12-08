@@ -11313,8 +11313,8 @@ done:
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 initializeVfFileSystem(u32 flags, void *callback) {
-    s32 i;
+/* Initialize the VF manager block: set up the four volume list heads, the CP932 conversion callbacks, the 0x1A volume name records, the lock state, and the DSP table; flags bit 0x10000 is mirrored into the block's flag word and callback is kept for the mount/attach path. */ extern "C" s32 initializeVfFileSystem(u32 flags, void *callback) {
+    s32 volumeIndex;
     /* Initialize the VF manager block: four list heads pointing at the volume
      * records, the CP932 conversion callbacks, the 0x1A volume name records,
      * the lock state and the DSP-table setup.  Bit 0x10000 of `flags` is copied
@@ -11349,8 +11349,8 @@ extern "C" s32 initializeVfFileSystem(u32 flags, void *callback) {
     vfManagerBlock[0x58 / 4] = (s32)fn_800B72B0;
     vfManagerBlock[0x5C / 4] = (s32)fn_800B72E4;
 
-    for (i = 0; i < 0x1A; i++)
-        vfMemset((const char *)((u8 *)&vfManagerBlock[0xA0 / 4] + i * 0x1FC8), 0, 0x1FC8);
+    for (volumeIndex = 0; volumeIndex < 0x1A; volumeIndex++)
+        vfMemset((const char *)((u8 *)&vfManagerBlock[0xA0 / 4] + volumeIndex * 0x1FC8), 0, 0x1FC8);
 
     fn_800B7710(&vfManagerBlock[0x64 / 4]);
     __AXDSPInitCallback_800B7860();
