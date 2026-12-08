@@ -3947,7 +3947,7 @@ extern "C" void fn_801A0160(void*);
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" s32 fn_801A1148(void *arg0, const f32 *vec, s32 arg2, f32 *arg3, s32 arg4) {
+extern "C" s32 raycastGroupChildren(void *arg0, const f32 *vec, s32 arg2, f32 *arg3, s32 arg4) {
     /* Test a sphere-swept query against the object's children: compute the projected
      * distance from the base position to vec, and if within the radius range check
      * each child entry with fn_8019DDFC, returning 1 if any child is hit. */
