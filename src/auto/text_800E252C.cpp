@@ -863,20 +863,24 @@ extern "C" void TRKSetCCMask2(unsigned short);
 extern "C" void TRKSetCCMask3(unsigned short);
 extern "C" void fn_800E3228(void *arg0)
 {
-  int status = DVDGetDriveStatus();
+  int status;
+  unsigned char temp;
+  unsigned char *temp2;
+  status = DVDGetDriveStatus();
   if (status == 0)
   {
-    if ((*(((unsigned char *) arg0) + 0x6C33)) != 0)
+    temp = *(((unsigned char *) arg0) + 0x6C33);
+    if (temp != 0)
     {
       unsigned char *node;
       unsigned char *current;
       unsigned char *sentinel;
       unsigned int interruptState;
-      *(((unsigned char *) arg0) + 0x6C33) = 0;
-      interruptState = OSDisableInterrupts();
-      current = *((unsigned char **) (((unsigned char *) arg0) + 0x18));
-      sentinel = ((unsigned char *) arg0) + 0x18;
-      while (current != sentinel)
+      temp2 = (unsigned char *) arg0;
+      *(temp2 + 0x6C33) = 0;
+      interruptState = (((((((((((OSDisableInterrupts() & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
+      current = *((unsigned char **) (temp2 + 0x18));
+      while (current != (sentinel = ((unsigned char *) arg0) + 0x18))
       {
         node = current;
         current = *((unsigned char **) node);
@@ -907,7 +911,7 @@ extern "C" void fn_800E3228(void *arg0)
     *(((unsigned char *) arg0) + 0x6C33) = 1;
     interruptState = OSDisableInterrupts();
     current = *((unsigned char **) (((unsigned char *) arg0) + 0x18));
-    sentinel = ((unsigned char *) arg0) + 0x18;
+    sentinel = ((unsigned char *) arg0) + (((((0x18 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu);
     while (current != sentinel)
     {
       node = current;
@@ -941,9 +945,10 @@ extern "C" void fn_800E3228(void *arg0)
     scale = lbl_80560F30;
     for (; i < 3; i++, entry += 0x10)
     {
-      int changed = 0;
+      int changed;
       int limit;
       int value;
+      changed = 0;
       volatile int *v = (volatile int *) (entry + 0x6CA8);
       value = *v;
       limit = *((volatile int *) (entry + 0x6CA4));
@@ -992,8 +997,7 @@ extern "C" void fn_800E3228(void *arg0)
         }
         else
         {
-          float start = *((float *) (entry + 0x6C9C));
-          first = start + ((((float) count) * ((*((float *) (entry + 0x6CA0))) - start)) / ((float) total));
+          first = (*((float *) (entry + 0x6C9C))) + ((((float) count) * ((*((float *) (entry + 0x6CA0))) - (*((float *) (entry + 0x6C9C))))) / ((float) total));
         }
         if (first > upper)
         {
@@ -1009,21 +1013,20 @@ extern "C" void fn_800E3228(void *arg0)
         total = *((volatile int *) (entry + 0x6C74));
         if (count >= total)
         {
-          second = *((float *) (entry + 0x6C70));
+          do { do { second = *((float *) (entry + 0x6C70)); } while (0); } while (0);
         }
         else
         {
-          float start = *((float *) (entry + 0x6C6C));
-          second = start + ((((float) count) * ((*((float *) (entry + 0x6C70))) - start)) / ((float) total));
+          do { do { second = (*((float *) (entry + 0x6C6C))) + ((((float) count) * ((*((float *) (entry + 0x6C70))) - (*((float *) (entry + 0x6C6C))))) / ((float) total)); } while (0); } while (0);
         }
         if (second > upper)
         {
-          second = upper;
+          do { second = upper; } while (0);
         }
         else
           if (second < lower)
         {
-          second = lower;
+          do { do { second = lower; } while (0); } while (0);
         }
         product *= second;
         value = (int) (scale * product);
@@ -1048,7 +1051,8 @@ extern "C" void fn_800E3228(void *arg0)
 
   }
   {
-    int changed = 0;
+    int changed;
+    changed = (status != 1) * 0;
     volatile int *v;
     int value;
     v = (volatile int *) (((unsigned char *) arg0) + 0x6C50);
@@ -1056,7 +1060,7 @@ extern "C" void fn_800E3228(void *arg0)
     if (value < (*((volatile int *) (((unsigned char *) arg0) + 0x6C4C))))
     {
       value = *v;
-      if (value < (*((volatile int *) (((unsigned char *) arg0) - -0x6C4C))))
+      if (value < (*((volatile int *) (((unsigned char *) arg0) + 0x6C4C))))
       {
         *v = value + 1;
       }
@@ -1064,7 +1068,7 @@ extern "C" void fn_800E3228(void *arg0)
     }
     v = (volatile int *) (((unsigned char *) arg0) + 0x6C60);
     value = *v;
-    if (value < (*((volatile int *) (((unsigned char *) arg0) + (((((((((0x6C5C & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF)))))
+    if (value < (*((volatile int *) (((unsigned char *) arg0) + 0x6C5C))))
     {
       value = *v;
       if (value < (*((volatile int *) (((unsigned char *) arg0) + 0x6C5C))))
@@ -1088,7 +1092,8 @@ extern "C" void fn_800E3228(void *arg0)
     {
       unsigned char *node;
       unsigned char *current;
-      unsigned int interruptState = OSDisableInterrupts();
+      unsigned int interruptState;
+      interruptState = OSDisableInterrupts();
       node = *((unsigned char **) ((unsigned char *) arg0 += 0x18));
       while (node != arg0)
       {
@@ -1587,7 +1592,7 @@ extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
 #pragma optimize_for_size on
 extern "C" void axManagerShutdownEffect(void *manager, int bus) {
-    /* AxManager::ShutdownEffect: shuts down each effect on one aux bus's FxList
+    /* AxManager::ShutdownEffect: shuts down every effect on one aux bus's FxList
      * (FxBase's third virtual slot is Shutdown), clears the list, then unregisters
      * that bus's aux callback.  The bounds assert is GetEffectList's, AxManager.h:189. */
     struct Dummy {
