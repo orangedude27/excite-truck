@@ -279,7 +279,7 @@ BOOL fn_800567BC(u32 mask) {
  * them, arm the recalibration mask unless recalibration is disabled by the OS flags
  * (OS_PAD_FLAGS bit 0x40, see __PADDisableRecalibration), then start type detection on
  * the first queued channel. The PAD shutdown handler calls it with all four bits. */
-BOOL padStartProbe(u32 chanMask) {
+/* Queue the given controller channels for type probing (merging failed probes), stop polling them, arm recalibration unless disabled, and start async type detection on the first queued channel. */ BOOL padStartProbe(u32 chanMask) {
     BOOL enabled = OSDisableInterrupts();
     u32 pollingMask;
 
