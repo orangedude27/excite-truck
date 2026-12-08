@@ -1204,10 +1204,10 @@ extern "C" void fn_80190EAC(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 
-/* Thunk: initialize the car-table entry for this car via fn_80191758, which
+/* Thunk: initialize the car-table entry for this car via initCarParameters, which
  * copies its name into the table and seeds the default tuning values. */
 void fn_80190F90(void *car) {
-    fn_80191758(car);
+    initCarParameters(car);
 }
 
 #pragma cplusplus on
@@ -1821,7 +1821,7 @@ extern unsigned char lbl_804A16E8[];
 /* Fill this car's 0xA0-byte record in the global car table: copy its name from
  * the racer object, then initialise the four groups of float parameters to
  * 0/1 defaults.  Returns the destination record pointer. */
-int fn_80191758(void *car) {
+int initCarParameters(void *car) {
     unsigned char *dst;
     dst = sCarTable + *(int *)((char *)car + 0x28) * 0xA0;
     strcpy((char *)dst, *(char **)((char *)car + 0x20) + 0x234);
