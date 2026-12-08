@@ -5844,7 +5844,7 @@ done:
         *(u8 *)((u8 *)arg0 + 0x234) = 1;
 }
 
-extern "C" void fn_80222234(void *widget, s32 x, s32 y) {
+extern "C" void updateGridMenuSelection(void *widget, s32 x, s32 y) {
     /* Hit-test the grid menu at pointer (x,y): above the rows set the selected column (+0x24C), otherwise set the selected row (+0x250) within the current column's 50px band. */
     s32 left, columnIndex, top, columnCount, rowIndex, hitColumn;
     s32 *state = (s32 *)widget;
