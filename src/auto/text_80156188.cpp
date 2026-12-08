@@ -602,7 +602,7 @@ extern "C" void fn_80156B54(void) {
 
 extern "C" void fn_80128658(void*);
 extern u8 lbl_8032E424[];
-extern "C" void* deleteConfigContainer(void* arg0, s32 arg1) {
+/* Deleting destructor for the config container: releases entries and objects, clears the arrays, and frees the container when deleteFlag is positive. */ extern "C" void* deleteConfigContainer(void* config, s32 deleteFlag) {
     /* Deleting destructor for the config container: install the final vtable,
        free every entry and owned object, clear both arrays, then free the
        container itself when the delete flag is positive. */
@@ -615,28 +615,28 @@ extern "C" void* deleteConfigContainer(void* arg0, s32 arg1) {
         volatile s32 objectCount;
         volatile s32 objectCapacity;
     };
-    s32 i;
-    s32 offset;
-    s32 j;
-    s32 offset2;
+    s32 entryIndex;
+    s32 entryOffset;
+    s32 objectIndex;
+    s32 objectOffset;
     s32 zero = 0;
-    if (arg0 != 0) {
-        ConfigObj *self = (ConfigObj *)arg0;
+    if (config != 0) {
+        ConfigObj *self = (ConfigObj *)config;
         self->vtable = lbl_8032E424;
-        i = 0;
-        offset = 0;
-        while (i < self->entryCount) {
-            fn_c_linkage::fn_80138AD8((char *)self->entries + offset);
-            offset += 8;
-            i++;
+        entryIndex = 0;
+        entryOffset = 0;
+        while (entryIndex < self->entryCount) {
+            fn_c_linkage::fn_80138AD8((char *)self->entries + entryOffset);
+            entryOffset += 8;
+            entryIndex++;
         }
         self->entryCount = 0;
-        j = 0;
-        offset2 = 0;
-        while (j < self->objectCount) {
-            fn_c_linkage::fn_80128658(*(void **)((char *)self->objects + offset2));
-            offset2 += 4;
-            j++;
+        objectIndex = 0;
+        objectOffset = 0;
+        while (objectIndex < self->objectCount) {
+            fn_c_linkage::fn_80128658(*(void **)((char *)self->objects + objectOffset));
+            objectOffset += 4;
+            objectIndex++;
         }
         self->objectCount = zero;
         if (&self->objects != 0) {
@@ -653,10 +653,10 @@ extern "C" void* deleteConfigContainer(void* arg0, s32 arg1) {
                 *(s32 *)((char *)self + 0xC) = zero;
             }
         }
-        if (arg1 > 0)
+        if (deleteFlag > 0)
             fn_c_linkage::fn_80128668(self);
     }
-    return arg0;
+    return config;
 }
 
 extern "C" s32 fn_80156C60(void *config, s32 index) {
