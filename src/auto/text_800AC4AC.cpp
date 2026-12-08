@@ -7768,12 +7768,12 @@ extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
 #pragma pop
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
 extern "C" s32 fn_800B5618(void *, void *, u32, u16, s32);
-extern "C" s32 setFatEntry16(void *cache, s32 sampleIndex, u16 value, void *state, s32 arg4) {
+extern "C" s32 setFatEntry16(void *cache, s32 cluster, u16 value, void *state, s32 arg4) {
     u8 *obj = (u8 *)cache;
     u8 *ctx = (u8 *)state;
-    u32 scaled = (u32)sampleIndex << 1;
-    u16 block = (u16)(*(u32 *)(obj + 0x28) + (scaled >> obj[0x20]));
-    u16 index = (u16)(scaled & (*(u16 *)obj - 1));
+    u32 entryOffset = (u32)cluster << 1;
+    u16 block = (u16)(*(u32 *)(obj + 0x28) + (entryOffset >> obj[0x20]));
+    u16 blockOffset = (u16)(entryOffset & (*(u16 *)obj - 1));
     s32 result = 0;
     u32 i;
     s32 savedError = 0;
@@ -7792,8 +7792,8 @@ extern "C" s32 setFatEntry16(void *cache, s32 sampleIndex, u16 value, void *stat
         *(u32 *)(ctx + 0x18) = block;
         result = fn_800B5260(cache, (void *)*bufferHandle, block, 0, *(u16 *)obj);
     }
-    *(u8 *)(*bufferHandle + index) = (u8)value;
-    *(u8 *)(*bufferHandle + index + 1) = (u8)(value >> 8);
+    *(u8 *)(*bufferHandle + blockOffset) = (u8)value;
+    *(u8 *)(*bufferHandle + blockOffset + 1) = (u8)(value >> 8);
     if (result != 0)
         savedError = result;
     return savedError;
