@@ -602,7 +602,7 @@ extern "C" void fn_80156B54(void) {
 
 extern "C" void fn_80128658(void*);
 extern u8 lbl_8032E424[];
-extern "C" void* fn_80156B58(void* arg0, s32 arg1) {
+extern "C" void* deleteConfigContainer(void* arg0, s32 arg1) {
     /* Deleting destructor for the config container: install the final vtable,
        free every entry and owned object, clear both arrays, then free the
        container itself when the delete flag is positive. */
@@ -827,6 +827,7 @@ extern "C" void fn_80156F6C(void *arg0) {
         virtual void unused();
         virtual Object *call();
     };
+                s32 index;
     u8 *out;
     s32 i;
     u8 *base = (u8 *)arg0;
@@ -848,34 +849,43 @@ extern "C" void fn_80156F6C(void *arg0) {
         Object *obj = (Object *)fn_801B2ED0(i);
         obj = obj->call();
         s32 category;
-        if (*(f32 *)((u8 *)obj + 0x34) > threshold) category = 1;
-        else if (*(f32 *)((u8 *)obj + 0x34) <= threshold) category = 0;
+        if (*(f32 *)((u8 *)obj + 0x34) > threshold) {
+            category = 1;
+        } else {
+            if (*(f32 *)((u8 *)obj + 0x34) <= threshold) {
+                category = 0;
+            }
+        }
         s32 offset = 0;
         s32 j = 0;
         while (j < *(s32 *)(base + 8) && count + 1 <= max) {
-            u8 *entry = *(u8 **)(base + 4) + offset;
+            u8 *entry;
+            entry = *(u8 **)(base + 4) + offset;
             if (category == *(s32 *)(entry + 4)) {
-                s32 index = count;
-                u32 *array = values;
+                u32 *array;
+                index = count;
+                array = values;
                 count = index + 1;
                 array[index] = *(volatile u32 *)entry;
             }
-            offset += 8;
             j++;
+            offset += 8;
         }
         s32 divisor = count;
         if (divisor > 0) {
-            s32 index = i % divisor;
-            u32 selected = values[index];
+            s32 index;
+            
+            index = i % divisor;
+            category = values[index];
             f32 result = ((f32 (*)(s32, f32, f32))randFloatInRange)(
                 4, *(f32 *)(base + 0xDC), *(f32 *)(base + 0xE0));
             *(f32 *)(out + 0xE4) = addValue + result;
-            *(u32 *)(out + 0xE8) = selected;
+            *(u32 *)(out + 0xE8) = category;
         }
         values = (u32 *)0;
         count = 0;
         max = 0;
-        out += 8;
+        do { out += 8; } while (0);
         i++;
     }
 }
