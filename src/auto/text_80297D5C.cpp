@@ -1366,7 +1366,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
     }
 }
 /* The 0x44-byte shadow record shared by the functions below (fn_8029A114,
- * fn_8029A17C, fn_8029A208, attachVehicleShadow, fn_8029A60C):
+ * fn_8029A17C, updateVehicleShadow, attachVehicleShadow, fn_8029A60C):
  *   +0x00 9 floats  the vehicle's 3x3 orientation, copied from its object record
  *   +0x24 3 floats  the object record's translation (transformShadowAnchor's a[9..11])
  *   +0x30 3 floats  anchor point: the model's bounding-box min corner (a[12..14])
@@ -1419,7 +1419,7 @@ extern "C" void fn_8029A17C(void* arg0) {
 }
 
 extern "C" void attachVehicleShadow(void*, int);
-extern "C" void fn_8029A208(void *arg0, int arg1, int arg2) {
+extern "C" void updateVehicleShadow(void *arg0, int arg1, int arg2) {
     int index;
     unsigned char *entry;
     /* If arg2 is set and slot +0x40 is free (-1), assign via attachVehicleShadow(arg0,arg1).
@@ -2772,7 +2772,7 @@ extern "C" int fn_8029C054(int *__restrict arg0) {
 
   extern "C" void setRaceEffectEntryEnabled(void*, void*, int);
     extern "C" void updateRaceEffectRecord(void*, void*, int);
-  extern "C" void fn_8029A208(void*, int, int);
+  extern "C" void updateVehicleShadow(void*, int, int);
 extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float farg1);
 #pragma push
 #pragma processor 750
@@ -2795,7 +2795,7 @@ extern "C" void updateRaceEffectEntries(void *arg0, int arg1) {
         updateRaceEffectRecord(lbl_8055F7D8, obj, flag);
         if (gVehicleShadowState != 0) {
             int enabled2 = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xC) ? 1 : 0;
-            ((void (*)(void *, void *, int))fn_8029A208)(gVehicleShadowState, obj, enabled2);
+            ((void (*)(void *, void *, int))updateVehicleShadow)(gVehicleShadowState, obj, enabled2);
         }
         if (gBoostFireEffects != 0) {
             ((void (*)(void *, void *, void *, float, float))fn_8029A904)(gBoostFireEffects, obj, data, temp_f31, *(float *)((char *)arg0 + 8));
