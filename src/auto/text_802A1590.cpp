@@ -76,7 +76,7 @@ extern "C" int lbl_80349B00[];
 extern "C" s32 fn_80128668(void);
 extern "C" void fn_8028E398(void*);
 extern "C" int lbl_80349B28[];
-extern "C" void* lbl_804BCF88[];
+extern "C" void* s_terrainTrailHandlers[];
 extern "C" int fn_801EF024(void*);
 extern "C" s32 fn_802A1C30(void*);
 extern "C" void fn_802A1DC0(void);
@@ -194,8 +194,8 @@ extern "C" void fn_802A1590(void) {
     /* Initialize the 8 terrain handler slots: for each "terrain_%d", look up the
        object, fetch its "trail" sub-object (v21), create/cache a handler via
        createTerrainTrailHandler, then register the terrain update and event callbacks. */
-    memset(lbl_804BCF88, 0, 0x20);
-    slot = lbl_804BCF88;
+    memset(s_terrainTrailHandlers, 0, 0x20);
+    slot = s_terrainTrailHandlers;
     slotIndex = 0;
 loop:
     ((void (*)(void *, s32, const char *, ...))boundedSprintf)(terrainName, 0x20, lbl_80349928, slotIndex);
@@ -229,7 +229,7 @@ extern "C" void fn_802A1660(void) {
     register int nullSlot = 0;
     fn_801EF024((void *)fn_802A1C30);
     fn_802A1DC0();
-    slot = lbl_804BCF88;
+    slot = s_terrainTrailHandlers;
     slotIndex = 0;
     goto loop;
 loop:
@@ -261,7 +261,7 @@ extern "C" s32 fn_802A16EC(s32 object, s32 deleteFlag) {
 
 extern "C" void fn_802A172C(void) {
     /* Call the vtable slot 2 method on each non-null object in the 8-entry global object table. */
-    void ***entry = (void ***)&lbl_804BCF88;
+    void ***entry = (void ***)&s_terrainTrailHandlers;
     s32 index = 0;
     struct Dispatch {
         virtual void f0();
@@ -286,11 +286,11 @@ extern "C" void fn_802A1794(void) {
         virtual void f2();
         virtual void call();
     };
-    void **entry = lbl_804BCF88;
+    void **entry = s_terrainTrailHandlers;
     s32 index = 0;
 
     /* Calls virtual method slot 0x14 on each non-null object in the 8-entry
-     * table at lbl_804BCF88. */
+     * table at s_terrainTrailHandlers. */
     do {
         void *obj = *entry;
         if (obj != 0) {
@@ -302,14 +302,14 @@ extern "C" void fn_802A1794(void) {
 }
 
 /* No-op method stub among the dispatch helpers that fan virtual calls out over
- * the global 8-entry handler table lbl_804BCF88; this one does nothing, so it
+ * the global 8-entry handler table s_terrainTrailHandlers; this one does nothing, so it
  * compiles to a bare 'blr'. */
 extern "C" void fn_802A17F8(void) {
 }
 
 extern "C" void fn_802A17FC(void) {
-    /* Call virtual slot 4 on each non-null object in the 8-entry lbl_804BCF88 table. */
-    void ***entry = (void ***)&lbl_804BCF88;
+    /* Call virtual slot 4 on each non-null object in the 8-entry s_terrainTrailHandlers table. */
+    void ***entry = (void ***)&s_terrainTrailHandlers;
     s32 index = 0;
     struct Dispatch {
         virtual void f0();
@@ -381,7 +381,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
 
     receiver->findType((const char *)&lbl_8055CBA4);
     trailType = ((s32 (*)())fn_802A1864)();
-    handlerSlots = lbl_804BCF88;
+    handlerSlots = s_terrainTrailHandlers;
     i = 0;
 
     while (i < 8) {
@@ -389,7 +389,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
         if (slotItem != 0 && ((Item *)slotItem)->getType() == (u32)trailType) {
             result = operatorNew(8, nameStrings + 0x2C);
             if (result != 0) {
-                void *matchedItem = ((void **)lbl_804BCF88)[i];
+                void *matchedItem = ((void **)s_terrainTrailHandlers)[i];
                 ((Entry *)result)->vtable = lbl_80349BA0;
                 ((Entry *)result)->item = matchedItem;
             }
@@ -441,7 +441,7 @@ extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
     /* Per frame (skipped while paused), for every active car entry (0x10 stride, active flag
        at +0xC) step the four wheel trails (0x3C stride, enabled flag at +0xA0) of that car:
        the wheel's terrain handler (terrain index at +0xA8 selects one of the 8 handlers in
-       lbl_804BCF88) is asked to spawn a trail effect when the wheel rides above the water
+       s_terrainTrailHandlers) is asked to spawn a trail effect when the wheel rides above the water
        surface. */
     struct TrailHandler {
         virtual void f0();
@@ -468,9 +468,9 @@ extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
                     if (*(u8*)((char*)wheelTrail + 0xA0) != 0) {
                         s32 terrainIndex = *(s32*)((char*)wheelTrail + 0xA8);
                         if (terrainIndex >= 0 && terrainIndex < 8 &&
-                            ((void**)&lbl_804BCF88)[terrainIndex] != 0 &&
+                            ((void**)&s_terrainTrailHandlers)[terrainIndex] != 0 &&
                             (isSplashSystemActive() == 0 || *(f32*)((char*)wheelTrail + 0x80) > getWaterSurfaceY())) {
-                            ((TrailHandler*)((void**)&lbl_804BCF88)[*(s32*)((char*)wheelTrail + 0xA8)])->emit(carEntries, wheelIndex);
+                            ((TrailHandler*)((void**)&s_terrainTrailHandlers)[*(s32*)((char*)wheelTrail + 0xA8)])->emit(carEntries, wheelIndex);
                         }
                     }
                     wheelIndex++;
@@ -498,7 +498,7 @@ extern "C" s32 fn_802A1C30(void* arg0) {
     };
     s32 handlerIndex = *(s32*)((char*)arg0 + 0x2C);
     if (handlerIndex >= 0 && handlerIndex < 8) {
-        TPlaneSubHandler* handler = (TPlaneSubHandler*)lbl_804BCF88[handlerIndex];
+        TPlaneSubHandler* handler = (TPlaneSubHandler*)s_terrainTrailHandlers[handlerIndex];
         if (handler != 0) {
             if (*(f32*)((char*)arg0 + 0x24) > lbl_80564728) handler->v6(arg0);
             else handler->v7(arg0);
