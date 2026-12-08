@@ -1007,10 +1007,12 @@ extern "C" void fn_8014630C(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-/* Builds the level's "gart_set" table: counts the collection items whose name matches wantedName (case-insensitively), allocates a 0x10-byte header plus a block of 0xC-byte entries (cleared by clearGartSetEntry, destroyed through the art-set destructor), then fills one entry per matching item with fillGartSetEntry. Returns the header. */ extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32 unused) {
-    /* Builds a result table for items in collection whose name matches wantedName:
-       counts matches, allocates 0x10-byte header and array (0xC per entry) via operatorNew/operatorNewArray/fn_8002F37C,
-       then appends each matching item with fillGartSetEntry and returns the header. */
+extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32 unused) {
+    /* Builds the level's "gart_set" table: counts the collection items whose name
+       matches wantedName (case-insensitively), allocates a 0x10-byte header plus a
+       block of 0xC-byte entries (cleared by clearGartSetEntry, destroyed through the
+       art-set destructor), then fills one entry per matching item with
+       fillGartSetEntry. Returns the header. */
     struct Result {
         void *data;
         s32 count;
@@ -1027,35 +1029,35 @@ extern "C" void fn_8014630C(void) {
         virtual const char *name();
     };
 
-    Result *result;
-    s32 size = countNamedItems(collection, wantedName);
-    result = (Result *)operatorNew(0x10, overlayDsaHeapName);
-    if (result != 0) {
-        void *arena = operatorNewArray(size * 0xC + 0x10, dsaBufHeapName);
-        result->data = ((void *(*)(void *, void *, void *, s32, s32))fn_8002F37C)(
-            arena, (void *)clearGartSetEntry,
-            (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C, 0xC, size);
-        result->size = size;
-        result->count = 0;
-        result->end = result->data;
+    Result *table;
+    s32 matchCount = countNamedItems(collection, wantedName);
+    table = (Result *)operatorNew(0x10, overlayDsaHeapName);
+    if (table != 0) {
+        void *entryBlock = operatorNewArray(matchCount * 0xC + 0x10, dsaBufHeapName);
+        table->data = ((void *(*)(void *, void *, void *, s32, s32))fn_8002F37C)(
+            entryBlock, (void *)clearGartSetEntry,
+            (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C, 0xC, matchCount);
+        table->size = matchCount;
+        table->count = 0;
+        table->end = table->data;
     }
 
-    s32 i = 0;
+    s32 index = 0;
     while (1) {
-        void *item = ((Collection *)collection)->get(i);
+        void *item = ((Collection *)collection)->get(index);
         if (item == 0)
             break;
         const char *name = ((Item *)item)->name();
         if (stricmp(name, wantedName) == 0) {
-            s32 count = result->count;
-            void *data = result->data;
+            s32 count = table->count;
+            void *data = table->data;
             s32 offset = count * 0xC;
-            result->count = count + 1;
+            table->count = count + 1;
             fillGartSetEntry((char *)data + offset, item);
         }
-        i++;
+        index++;
     }
-    return result;
+    return table;
 }
 #pragma dont_inline reset
 #pragma pop
