@@ -9,7 +9,7 @@ extern "C" void fn_80146824(void *);
 extern "C" void *fn_80145FEC(void *, const char *, s32);
 extern "C" void *fn_801460F8(void *, const char *, s32);
 extern "C" void *fn_80146204(void *, const char *, s32);
-extern "C" void *fn_80146310(void *, const char *, s32);
+extern "C" void *buildGartSetTable(void *, const char *, s32);
 extern "C" u8 lbl_8055E208;
 
 extern "C" void *operatorNew(u32, void *);
@@ -21,7 +21,7 @@ extern "C" void fn_80146824(void *);
 extern "C" void *fn_80145FEC(void *, const char *, s32);
 extern "C" void *fn_801460F8(void *, const char *, s32);
 extern "C" void *fn_80146204(void *, const char *, s32);
-extern "C" void *fn_80146310(void *, const char *, s32);
+extern "C" void *buildGartSetTable(void *, const char *, s32);
 extern "C" void fn_8014647C(void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
 extern "C" {
@@ -102,7 +102,7 @@ void fn_802E3AD0(s32, const char *, ...);
 }
 
 /* Table of the collection items whose name matched, as built by
-   fn_80145FEC()/fn_801460F8()/fn_80146204()/fn_80146310(): the items live in a
+   fn_80145FEC()/fn_801460F8()/fn_80146204()/buildGartSetTable(): the items live in a
    block that fn_8002F37C() lays out 0x10 bytes behind data (its header), so
    releasing a table frees data - 0x10 and then the table itself. */
 struct NamedItemTable80145FEC {
@@ -453,7 +453,7 @@ extern "C" void fn_801455B8(void *entry, void *propertySource) {
 #pragma scheduling on
 #pragma use_lmw_stmw reset
 extern "C" void fn_80145670(void *outEntry, void *propertySource) {
-    /* One 0xC-byte entry of a level's "gart_set" table (fn_80146310 collects the
+    /* One 0xC-byte entry of a level's "gart_set" table (buildGartSetTable collects the
        items named "gart_set", fn_8014595C dumps each as "\t%s %s"). */
     struct GArtSetEntry {
         const char *name;         /* +0x00 "name" */
@@ -850,7 +850,7 @@ extern "C" void createSaveObject(s32 arg0) {
         *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))fn_80145FEC)(*(void **)(object + 0x28), lbl_80559E30);
         *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))fn_801460F8)(*(void **)(object + 0x28), lbl_80559E34);
         *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))fn_80146204)(*(void **)(object + 0x28), lbl_80559E3C);
-        *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))fn_80146310)(*(void **)(object + 0x28), lbl_8032D0FC);
+        *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
         fn_80146824(object);
     }
     fn_80145D8C(object);
@@ -1007,7 +1007,7 @@ extern "C" void fn_8014630C(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern "C" void *fn_80146310(void *collection, const char *wantedName, s32 unused) {
+extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32 unused) {
     /* Builds a result table for items in collection whose name matches wantedName:
        counts matches, allocates 0x10-byte header and array (0xC per entry) via operatorNew/operatorNewArray/fn_8002F37C,
        then appends each matching item with fn_80145670 and returns the header. */
