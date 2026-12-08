@@ -1730,10 +1730,10 @@ int fn_8029EAE8(void *object) {
  * (2^-23); the surface is area[1] - 0.1f (lbl_80564634). Callers use it to decide
  * whether a water splash should be emitted at the point. */
 
-int isPointInWaterArea(void *arg0, void *arg1)
+/* True when pos (world x,y,z) lies inside water area's XZ footprint (widened by FLT_EPSILON) and below its surface (area[1] - 0.1f). */ int isPointInWaterArea(void *area, void *pos)
 {
-  float *region = (float *) arg0;
-  float *point = (float *) arg1;
+  float *region = (float *) area;
+  float *point = (float *) pos;
   float testCoord;
   float maxX;
   float minX;
