@@ -399,9 +399,9 @@ void gxCanvasFillRect16(s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
   pixel = color >> 16;
   width = x1 - x0;
   height = y1 - y0;
-  if (((char) (*((u8 *) lbl_8055FC00))) == ((0, 3)))
+  if ((s8) (*((u8 *) lbl_8055FC00)) == 3)
   {
-    pixel = (long long) ((u16) color);
+    pixel = (u16) color;
   }
   p = (u16 *) gxCanvasGetPixelAddr((void *) lbl_8055FC00, x0, y0);
   skip = ((*((s32 *) (((u8 *) lbl_8055FC00) + 0x10))) - (width * 2)) / 2;
