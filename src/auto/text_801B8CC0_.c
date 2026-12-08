@@ -426,55 +426,55 @@ extern "C" void *fn_801B8D80(void) {
 }
 #pragma push
 #pragma scheduling on
-extern "C" void refreshDamageCarSlots(void *arg0) {
-    void **table;
-    void *obj;
-    int id;
-    char *p;
+/* Refreshes each damage-car record's four effect slots when the session flag is set: resolves the record's car object, clears duplicate slots holding the same car id, then fills the first slot with the car id, LFO frequency and modulation parameters. */ extern "C" void refreshDamageCarSlots(void *manager) {
+    void **objectTable;
+    void *carObject;
+    int carId;
+    char *record;
     register int *slots;
-    int i;
-    int sentinel;
-    float frequency;
+    int recordIndex;
+    int emptyId;
+    float slotFrequency;
     if (((int *)__AXFXGetLfoSinTable_801769CC())[1] & 0x400) {
-        p = (char *)arg0 + 4;
-        table = lbl_80436D28;
-        frequency = lbl_80562764;
-        i = 0;
-        sentinel = -1;
-        while (i < *(int *)((char *)arg0 + 0x394)) {
-            int index = *(int *)(p + 0x60);
-            if (index < 0) goto no_object;
-            if (index >= lbl_8055E774) goto no_object;
-            obj = table[index];
+        record = (char *)manager + 4;
+        objectTable = lbl_80436D28;
+        slotFrequency = lbl_80562764;
+        recordIndex = 0;
+        emptyId = -1;
+        while (recordIndex < *(int *)((char *)manager + 0x394)) {
+            int carIndex = *(int *)(record + 0x60);
+            if (carIndex < 0) goto no_object;
+            if (carIndex >= lbl_8055E774) goto no_object;
+            carObject = objectTable[carIndex];
             goto have_object;
         no_object:
-            obj = 0;
+            carObject = 0;
         have_object:
-            if (obj != 0) {
-                id = *(int *)((char *)obj + 0x1EC);
+            if (carObject != 0) {
+                carId = *(int *)((char *)carObject + 0x1EC);
                 {
                     int s;
-                    slots = (int *)(p + 0x74);
+                    slots = (int *)(record + 0x74);
                     for (s = 0; s < 4; s++) {
-                        if (slots[0] == id) slots[0] = sentinel;
+                        if (slots[0] == carId) slots[0] = emptyId;
                         slots += 6;
                     }
                 }
-                *(int *)(p + 0x74) = id;
-                *(float *)(p + 0x78) = frequency;
+                *(int *)(record + 0x74) = carId;
+                *(float *)(record + 0x78) = slotFrequency;
                 {
                     float value0;
                     float value1;
-                    value0 = *(float *)((char *)obj + 0x2690);
-                    *(float *)(p + 0x7C) = value0;
-                    value1 = *(float *)((char *)obj + 0x2694);
-                    *(float *)(p + 0x80) = value1;
-                    *(float *)(p + 0x84) = value0 - value1;
+                    value0 = *(float *)((char *)carObject + 0x2690);
+                    *(float *)(record + 0x7C) = value0;
+                    value1 = *(float *)((char *)carObject + 0x2694);
+                    *(float *)(record + 0x80) = value1;
+                    *(float *)(record + 0x84) = value0 - value1;
                 }
-                *(int *)(p + 0x88) = *(int *)((char *)obj + 0x268C);
+                *(int *)(record + 0x88) = *(int *)((char *)carObject + 0x268C);
             }
-            p += 0xE0;
-            i++;
+            record += 0xE0;
+            recordIndex++;
         }
     }
 }
