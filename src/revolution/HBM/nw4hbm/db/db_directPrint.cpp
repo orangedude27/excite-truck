@@ -170,6 +170,9 @@ void DirectPrint_ChangeXfb(void* framebuf) { sFrameBufferInfo.frameMemory = stat
 
 void DirectPrint_StoreCache(void) { DCStoreRange(sFrameBufferInfo.frameMemory, sFrameBufferInfo.frameSize); }
 
+// Draws a variadic formatted string at (posh, posv) with the built-in debug
+// font; turnOver wraps long lines at the right edge instead of stopping at a
+// newline.  Does nothing until the XFB framebuffer is set up.
 void DirectPrint_DrawString(int posh, int posv, bool turnOver, char const* format, ...) {
     if (sFrameBufferInfo.frameMemory) {
         va_list vargs;
