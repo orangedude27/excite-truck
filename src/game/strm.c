@@ -59,7 +59,8 @@ int findStreamEntryBySector(int sector) {
 #pragma scheduling on
 extern int stricmp(const char *, const char *);
 extern int getFileSize(int); /* byte size of the open file */
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 /* Find the stream entry for a file name, registering a new entry (name, sector
  * range and byte size) when the file is not loaded yet; returns the entry index
  * or -1 when the file is missing. */
