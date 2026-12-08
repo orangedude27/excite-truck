@@ -7,7 +7,7 @@ struct VT_C { void *v0; void *v4; void *v8; int (*fC)(void *, void *); };
 struct VT_20 { void *v0; void *v4; void *v8; void *vc; void *v10; void *v14; void *v18; void *v1c; int (*f20)(void *, void *, int); };
 __declspec(section ".sdata") extern const char lbl_8055B2A8[], lbl_8055B2B0[], lbl_8055B2B8[], lbl_8055B2C0[];
 extern s32 lbl_8055EC48;
-extern "C" s32 fn_802C6B44(void *);
+extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" s32 lbl_8055EC64;
 extern "C" const char lbl_8033AFDC[];
@@ -404,34 +404,78 @@ extern s32 fn_801F7A88(void *, s32, void *, s32);
 extern void fn_801F7A14(void *);
 __declspec(section ".sdata") extern const char lbl_8055B280[], lbl_8055B288[], lbl_8055B290[], lbl_8055B298[];
 #pragma use_lmw_stmw off
-extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2) {
-    volatile u8 *dst = (volatile u8 *)arg0;
-    s32 i;
-    F7B10Obj *obj = (F7B10Obj *)arg1;
-    if (fn_801F7A88(arg1, arg2, arg0, 0x30) != 0) {
-        volatile u8 *p = dst;
-        for (i = 0; i < 2; i++) {
-            u8 t;
-            t=p[0];p[0]=p[3];p[3]=t;t=p[1];p[1]=p[2];p[2]=t;
-            t=p[4];p[4]=p[7];p[7]=t;t=p[5];p[5]=p[6];p[6]=t;
-            t=p[8];p[8]=p[0xB];p[0xB]=t;t=p[9];p[9]=p[0xA];p[0xA]=t;
-            t=p[0xC];p[0xC]=p[0xF];p[0xF]=t;t=p[0xD];p[0xD]=p[0xE];p[0xE]=t;
-            t=p[0x10];p[0x10]=p[0x13];p[0x13]=t;t=p[0x11];p[0x11]=p[0x12];p[0x12]=t;
-            t=p[0x14];p[0x14]=p[0x17];p[0x17]=t;t=p[0x15];p[0x15]=p[0x16];p[0x16]=t;
-            p += 0x18;
-        }
-    } else {
-        f32 *o = (f32 *)arg0;
-        const F7B10Vec &a = obj->getVec(lbl_8055B280);
-        o[0] = a.x; o[1] = a.y; o[2] = a.z;
-        const F7B10Vec &b = obj->getVec(lbl_8055B288);
-        o[3] = b.x; o[4] = b.y; o[5] = b.z;
-        const F7B10Vec &c = obj->getVec(lbl_8055B290);
-        o[6] = c.x; o[7] = c.y; o[8] = c.z;
-        const F7B10Vec &d = obj->getVec(lbl_8055B298);
-        o[9] = d.x; o[10] = d.y; o[11] = d.z;
+extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
+{
+  volatile u8 *dst = (volatile u8 *) arg0;
+  s32 i;
+  F7B10Obj *const obj = (F7B10Obj *) arg1;
+  if (fn_801F7A88(arg1, (char) arg2, arg0, 0x30) != 0)
+  {
+    volatile u8 *p = dst;
+    for (i = 0; i < 2; i++)
+    {
+      u8 t;
+      t = p[0];
+      p[0] = p[3];
+      p[3] = t;
+      t = p[1];
+      p[1] = p[2];
+      p[2] = t;
+      t = p[4];
+      p[4] = p[7];
+      p[7] = t;
+      t = p[5];
+      p[5] = p[6];
+      p[6] = t;
+      t = p[8];
+      p[8] = p[0xB];
+      p[0xB] = t;
+      t = p[9];
+      p[9] = p[0xA];
+      p[0xA] = t;
+      t = p[0xC];
+      p[0xC] = p[0xF];
+      p[0xF] = t;
+      t = p[0xD];
+      p[0xD] = p[0xE];
+      p[0xE] = t;
+      t = p[0x10];
+      p[0x10] = p[0x13];
+      p[0x13] = t;
+      t = p[0x11];
+      p[0x11] = p[0x12];
+      p[0x12] = t;
+      t = p[0x14];
+      p[0x14] = p[0x17];
+      p[0x17] = t;
+      t = p[0x15];
+      p[0x15] = p[0x16];
+      p[0x16] = t;
+      p += 0x18;
     }
-    fn_801F7A14(arg0);
+
+  }
+  else
+  {
+    f32 *o = (f32 *) arg0;
+    const F7B10Vec &a = obj->getVec(lbl_8055B280);
+    o[0] = a.x;
+    o[1] = a.y;
+    o[2] = a.z;
+    const F7B10Vec &b = obj->getVec(lbl_8055B288);
+    o[3] = b.x;
+    o[4] = b.y;
+    o[5] = b.z;
+    const F7B10Vec &c = obj->getVec(lbl_8055B290);
+    o[6] = c.x;
+    o[7] = c.y;
+    o[8] = c.z;
+    const F7B10Vec &d = obj->getVec(lbl_8055B298);
+    o[9] = d.x;
+    o[10] = d.y;
+    o[11] = d.z;
+  }
+  fn_801F7A14(arg0);
 }
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80204BB4(void);
@@ -439,7 +483,7 @@ extern "C" s32 fn_80204CF0(void);
 extern "C" char lbl_8033AFB8[];
 extern "C" char lbl_8033AFC8[];
 #pragma scheduling invalid_target
-extern "C" void buildFloatFrame(void *arg0, void *arg1, void *arg2) {
+/* Initializes output frame record from the queried source object: if it has an "unfloat_frame64" entry, load the base 3x4 matrix and add the scaled 0x0C/0x10/0x14 offsets into 0x24/0x28/0x2C (scale from config+0x28); set frame+0x38 from the difficulty level (or the current scene type when absent); store the source object at frame+0x34. */ extern "C" void buildFloatFrame(void *config, void *frame, void *source) {
     /* Initializes output record arg1 from queried object arg2:
        if "unfloat_frame64" is present, loads base data via fn_801F7B10 then scales/adds offsets 0x0C/0x10/0x14 into 0x24/0x28/0x2C using scale at arg0+0x28;
        if "difficulty_level" is present, sets arg1+0x38 from fn_80204BB4() and finishes it, else uses fn_80204CF0();
@@ -450,23 +494,23 @@ extern "C" void buildFloatFrame(void *arg0, void *arg1, void *arg2) {
         virtual void slot2();
         virtual void finish(const char *);
     };
-    if (((VTable *)arg2)->check(lbl_8033AFB8) != 0) {
-        fn_801F7B10(arg1, arg2, (s32)lbl_8033AFB8);
-        f32 scale = *(f32 *)((u8 *)arg0 + 0x28);
-        *(f32 *)((u8 *)arg1 + 0x24) =
-            *(f32 *)((u8 *)arg1 + 0x24) + *(f32 *)((u8 *)arg1 + 0x0C) * scale;
-        *(f32 *)((u8 *)arg1 + 0x28) =
-            *(f32 *)((u8 *)arg1 + 0x28) + *(f32 *)((u8 *)arg1 + 0x10) * scale;
-        *(f32 *)((u8 *)arg1 + 0x2C) =
-            *(f32 *)((u8 *)arg1 + 0x2C) + *(f32 *)((u8 *)arg1 + 0x14) * scale;
+    if (((VTable *)source)->check(lbl_8033AFB8) != 0) {
+        fn_801F7B10(frame, source, (s32)lbl_8033AFB8);
+        f32 scale = *(f32 *)((u8 *)config + 0x28);
+        *(f32 *)((u8 *)frame + 0x24) =
+            *(f32 *)((u8 *)frame + 0x24) + *(f32 *)((u8 *)frame + 0x0C) * scale;
+        *(f32 *)((u8 *)frame + 0x28) =
+            *(f32 *)((u8 *)frame + 0x28) + *(f32 *)((u8 *)frame + 0x10) * scale;
+        *(f32 *)((u8 *)frame + 0x2C) =
+            *(f32 *)((u8 *)frame + 0x2C) + *(f32 *)((u8 *)frame + 0x14) * scale;
     }
-    if (((VTable *)arg2)->check(lbl_8033AFC8) != 0) {
-        ((VTable *)arg2)->finish(lbl_8033AFC8);
-        *(s32 *)((u8 *)arg1 + 0x38) = fn_80204BB4();
+    if (((VTable *)source)->check(lbl_8033AFC8) != 0) {
+        ((VTable *)source)->finish(lbl_8033AFC8);
+        *(s32 *)((u8 *)frame + 0x38) = fn_80204BB4();
     } else {
-        *(s32 *)((u8 *)arg1 + 0x38) = fn_80204CF0();
+        *(s32 *)((u8 *)frame + 0x38) = fn_80204CF0();
     }
-    *(void **)((u8 *)arg1 + 0x34) = arg2;
+    *(void **)((u8 *)frame + 0x34) = source;
 }
 #pragma scheduling on
 extern "C" void fn_801F7E20(void *arg0, void *arg1) {
@@ -475,7 +519,7 @@ extern "C" void fn_801F7E20(void *arg0, void *arg1) {
     f32 temp;
     f32 value;
     if (*(s8 *)(obj + 0x61) != 0) {
-        temp = -*(f32 *)((u8 *)fn_802C6B44(obj + 0x61) + 0x34);
+        temp = -*(f32 *)((u8 *)MRModel_LoadModel(obj + 0x61) + 0x34);
         value = lbl_80562FF8 + temp;
         *(f32 *)(obj + 0x28) = value;
         MRModel_ReleaseResource(temp);
@@ -641,7 +685,7 @@ done:
 extern "C" int stricmp(const char *, const char *);
 extern "C" const char lbl_8033B00C[];
 extern "C" __declspec(section ".sdata") const char lbl_8055B2C4[];
-extern "C" s32 fn_802C6B44(void *);
+extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" void fn_80128668(void);
 extern "C" const char lbl_8033AFDC[];
@@ -1208,7 +1252,7 @@ typeChecked:
     case 11:
     {
         void *model = (void *)mgr->get(lbl_8055B2A8);
-        res = (void *)fn_802C6B44(model);
+        res = (void *)MRModel_LoadModel(model);
         memcpy(dest + 0x58, (u8 *)res + 0x2C, 0x1C);
         *(f32 *)(dest + 0x70) = mgr->getFD(base + 0x1D8, lbl_80562FF0);
         ((void (*)(void *))MRModel_ReleaseResource)(res);
@@ -2632,7 +2676,7 @@ extern "C" void fn_801FAAC4(char *dest, void *mgr) {
     case 11:
     {
         void *modeName = ((FAAMgr *)mgr)->get(lbl_8055B2A8);
-        void *model = (void *)fn_802C6B44(modeName);
+        void *model = (void *)MRModel_LoadModel(modeName);
         memcpy(dest + 0x58, (u8 *)model + 0x2C, 0x1C);
         *(f32 *)(dest + 0x70) = ((FAAMgr *)mgr)->getFD(keyBase + 0x1D8, lbl_80562FF0);
         ((void (*)(void *))MRModel_ReleaseResource)(model);
@@ -3124,7 +3168,7 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
 #pragma optimization_level reset
 extern f32 lbl_80563014, lbl_80563018;
 extern u8 lbl_803338C0[], lbl_8033B55C[];
-extern "C" f64 fn_8002F234(void);
+extern "C" f64 mslSqrt(void);
 extern u8 lbl_803338C0[], lbl_3B55C[], lbl_8033B55C[];
 #pragma scheduling invalid_target
 extern "C" void *fn_801FC12C(void *arg0) {
@@ -3155,7 +3199,7 @@ extern "C" void *fn_801FC12C(void *arg0) {
         *(f32 *)(obj + 0x2C) = z;
         *(u32 *)(obj + 0x34) = 0;
         sum = (z * z) + ((x * x) + (y * y));
-        *(f32 *)(obj + 0x30) = lbl_80563014 + (f32)((f64 (*)(f32))fn_8002F234)(sum);
+        *(f32 *)(obj + 0x30) = lbl_80563014 + (f32)((f64 (*)(f32))mslSqrt)(sum);
     }
     return obj;
 }
@@ -3409,7 +3453,7 @@ extern "C" void fn_801FC720(BatchedGob *node) {
 
 extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
-extern "C" f64 fn_8002F234(void);
+extern "C" f64 mslSqrt(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
 extern f32 lbl_80558DC4;
 extern f32 lbl_80563020;
@@ -3418,7 +3462,7 @@ extern f32 lbl_80563020;
 __declspec(section ".data") extern f32 lbl_80558DC4;
 extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
-extern "C" f64 fn_8002F234(void);
+extern "C" f64 mslSqrt(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
 #pragma push
 #pragma processor 750
@@ -3440,7 +3484,7 @@ extern "C" void fn_801FC774(void *arg0)
   new_var3 = DrawList_squaredDistanceToCamera(((u8 *) arg0) + 0x28);
   if ((new_var3 * speed2) > ((*((f32 *) (((u8 *) arg0) + 0x4C))) * (*((f32 *) (((u8 *) arg0) + 0x4C)))))
   {
-    time = (f32) fn_8002F234();
+    time = (f32) mslSqrt();
     current = *((f32 *) (((u8 *) arg0) + 0x4C));
     diff = time - current;
     start = *((f32 *) new_var2);
