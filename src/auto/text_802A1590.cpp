@@ -105,7 +105,7 @@ extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" s32 drawParticleSystem(void*);
 extern "C" void fn_802A2AE8(void*, s32);
-extern "C" void fn_802A2BF4(void*, s32);
+extern "C" void createMediumTrailDustEffect(void*, s32);
 extern "C" void fn_802A2D04(void*, s32);
 extern "C" void fn_802A2E08(void*, s32);
 extern "C" void *fn_802A44B8(void*, s32);
@@ -173,7 +173,7 @@ extern "C" int fn_802BF4F0(void);
 extern "C" f32 getWaterSurfaceY(void);
 extern "C" float __fabsf(float);
 __declspec(section ".data") extern f32 lbl_80558DC4;
-extern "C" void fn_802A1B20(void*, s32);
+extern "C" void emitWheelTrailEffects(void*, s32);
 extern "C" void fn_802A1CC4(void);
 extern "C" void clearEffectArgs(void*);
 extern "C" void Event_RegisterHandler(void *, s32);
@@ -210,7 +210,7 @@ loop:
     slot++;
     if (slotIndex < 8)
         goto loop;
-    fn_80287B38((void *)fn_802A1B20);
+    fn_80287B38((void *)emitWheelTrailEffects);
     fn_802A1CC4();
     {
         register void *callback = (void *)fn_802A1C30;
@@ -437,7 +437,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_802A1B20(void* arg0, s32 count) {
+extern "C" void emitWheelTrailEffects(void* arg0, s32 count) {
     /* For each entry in arg0 array (0x10 stride), when active (arg0+0xC) and a non-zero
        value from fn_801E7E24() exceeds threshold lbl_80558DC4, scans 4 subslots (0x3C stride)
        at *arg0 and, if slot enabled and item index 0..7 has handler in lbl_804BCF88 and
@@ -557,35 +557,35 @@ extern "C" s32 lbl_8055D430;
 extern "C" f32 lbl_80564738, lbl_8056473C;
 #pragma scheduling invalid_target
 extern "C" void fn_802A1CC4(void) {
-    EfSettings cfg;
+    u8 config[0x90];
     void *name = lbl_803499E8;
     s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
     if (enabled != 0) {
-        clearEffectArgs(&cfg);
-        cfg.maxEntries = 0x80;
-        cfg.life = lbl_8056472C;
-        cfg.phaseStep = lbl_80564730;
-        cfg.type = 0;
-        cfg.spawnRadiusX = lbl_80564730;
-        cfg.spawnHeight = lbl_80564730;
-        cfg.spawnRadiusZ = lbl_80564730;
-        cfg.spreadX = lbl_80564730;
-        cfg.spreadY = lbl_80564730;
-        cfg.spreadZ = lbl_80564730;
-        cfg.gravity = lbl_80564734;
-        cfg.priority = 5;
-        cfg.sizeSpeed = lbl_80564730;
-        cfg.size = lbl_80564738;
-        cfg.alphaFade = lbl_8056473C;
-        cfg.alpha = lbl_80564740;
-        cfg.redFade = lbl_80564744;
-        cfg.greenFade = lbl_80564744;
-        cfg.blueFade = lbl_80564744;
-        cfg.green = lbl_80564730;
-        cfg.blue = lbl_80564730;
-        cfg.red = lbl_80564744;
+        clearEffectArgs(config);
+        *(int *)(config + 0x04) = 0x80;
+        *(f32 *)(config + 0x08) = lbl_8056472C;
+        *(f32 *)(config + 0x0C) = lbl_80564730;
+        *(int *)(config + 0x00) = 0;
+        *(f32 *)(config + 0x10) = lbl_80564730;
+        *(f32 *)(config + 0x14) = lbl_80564730;
+        *(f32 *)(config + 0x18) = lbl_80564730;
+        *(f32 *)(config + 0x1C) = lbl_80564730;
+        *(f32 *)(config + 0x20) = lbl_80564730;
+        *(f32 *)(config + 0x24) = lbl_80564730;
+        *(f32 *)(config + 0x30) = lbl_80564734;
+        *(int *)(config + 0x44) = 5;
+        *(f32 *)(config + 0x50) = lbl_80564730;
+        *(f32 *)(config + 0x54) = lbl_80564738;
+        *(f32 *)(config + 0x58) = lbl_8056473C;
+        *(f32 *)(config + 0x5C) = lbl_80564740;
+        *(f32 *)(config + 0x70) = lbl_80564744;
+        *(f32 *)(config + 0x68) = lbl_80564744;
+        *(f32 *)(config + 0x60) = lbl_80564744;
+        *(f32 *)(config + 0x6C) = lbl_80564730;
+        *(f32 *)(config + 0x64) = lbl_80564730;
+        *(f32 *)(config + 0x74) = lbl_80564744;
         lbl_8055F870 = ((int (*)(void *, void *, void *, int, f32, f32, f32, f32, f32, f32))createParticleEffect)(
-            &cfg, lbl_803499F4, name, 0,
+            config, lbl_803499F4, name, 0,
             lbl_80564740, lbl_8056473C, lbl_80564738,
             lbl_80564734, lbl_80564730, lbl_8056472C);
     } else {
@@ -608,7 +608,7 @@ extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
     *(void **)self = lbl_80349B78;
     s32 value = arg1->v3(&lbl_8055CBB0);
     fn_802A2AE8(self, value);
-    fn_802A2BF4(self, value);
+    createMediumTrailDustEffect(self, value);
     fn_802A2D04(self, value);
     fn_802A2E08(self, value);
     return self;
@@ -971,10 +971,10 @@ extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
     *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(cfg + 0x18, lbl_80349A00, arg1);
 }
 
-/* Initializes an effect configuration on the stack and creates an effect instance stored at arg0+8. */
-extern "C" void fn_802A2BF4(void* arg0, s32 arg1) {
-    u8 space[0xA8];
-    u8* config = space;
+/* Configures and creates the "medium trail dust" particle effect, storing its handle at self+8. */
+extern "C" void createMediumTrailDustEffect(void* self, s32 value) {
+    u8 configBuffer[0xA8];
+    u8* config = configBuffer;
     clearEffectArgs(config + 0x18);
     *(s32*)(config + 0x1C) = 0x200;
     *(f32*)(config + 0x20) = lbl_80564730;
@@ -1007,7 +1007,7 @@ extern "C" void fn_802A2BF4(void* arg0, s32 arg1) {
     *(f32*)(config + 0x6C) = lbl_80564734;
     *(f32*)(config + 0x90) = lbl_805647A8;
     *(f32*)(config + 0x94) = lbl_80564764;
-    *(s32*)((char*)arg0 + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(config + 0x18, lbl_80349A14, arg1);
+    *(s32*)((char*)self + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(config + 0x18, lbl_80349A14, value);
 }
 
 /* Initializes an effect descriptor on the stack and creates/stores the "event dust" effect in arg0+0xC. */
