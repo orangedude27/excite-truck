@@ -351,7 +351,7 @@ void fn_80177F40(void)
   extern float lbl_80561B58;
   extern float lbl_80561B5C;
   int other;
-  unsigned char saved;
+  int saved;
   char *base = (char *) lbl_80430590;
   float *dst;
   unsigned active;
@@ -361,13 +361,17 @@ void fn_80177F40(void)
   int __repair_phase_i;
   fn_80176A6C();
   fn_80177A54();
-  lbl_8055E458 = (void *) ((((int) lbl_8055E458) + 1) & (~((((int) ((-((int) lbl_8055E3BD)) | lbl_8055E3BD)) >> 31) & 0xFFu)));
+  {
+    int f = lbl_8055E3BD;
+    f = (-f | f) >> 31;
+    lbl_8055E458 = (void *) ((((int) lbl_8055E458) + 1) & ~f);
+  }
   fn_8026C014(1);
   lbl_8055E45D = lbl_8055E45C;
   lbl_8055E45F = lbl_8055E45E;
-  fn_80177AE4(0, lbl_8055E45C);
+  expireReplayHistory(0, lbl_8055E45C);
   saved = lbl_8055E3BD;
-  active = fn_802D3EBC();
+  active = isTileCaptureActive();
   if (active != 0)
   {
     lbl_8055E3BD = 1;
@@ -378,8 +382,8 @@ void fn_80177F40(void)
   updateGreenFlag();
   fn_8026B6E4();
   fn_801CEDDC();
-  fn_801D2214();
-  fn_8020C59C();
+  reportSoeventSpawns();
+  musicPreRaceUpdate();
   fn_801DEFE0();
   if (flag)
   {
@@ -405,7 +409,8 @@ void fn_80177F40(void)
     cur = lbl_8055A300;
     if ((cur >= 0) && (cur < 0x4B))
     {
-      float s = (float) sin(lbl_80561B54 * (lbl_80561B58 * sCurrentGameTime));
+      float w = lbl_80561B58 * sCurrentGameTime;
+      float s = (float) sin(lbl_80561B54 * w);
       setMorphAudioWeight(cur, lbl_80561B5C + (lbl_80561B5C * s));
     }
     fn_801B8BF4();
@@ -443,7 +448,8 @@ void fn_80177F40(void)
     while (registeredElementCount > __repair_phase_i)
     {
       void **obj = *((void ***) (((char *) registeredElements) + off));
-      char *r = ((char *(*)(void **)) (*((char ***) obj))[0x3C / 4])(obj);
+      char *(*method)(void **) = *((char *(**)(void **)) (((char *) *((void ***) obj)) + 0x3C));
+      char *r = method(obj);
       if (r != 0)
       {
         *((int *) (r + 0x1E4)) = zero;
@@ -781,7 +787,6 @@ int fn_801787B4(void *arg0)
     extern s64 fn_80178BBC(s32 *);
     extern s32 gFrameCount;
     extern s32 lbl_8055D430;
-    extern float lbl_80561B48;
     extern float lbl_80561B5C;
     extern float lbl_80561B68;
     extern float lbl_80561B6C;
@@ -882,14 +887,14 @@ int fn_801787B4(void *arg0)
                     if (result < -16) {
                         s64 t2;
                         s64 t3;
-                        u32 diff;
-                        s64 sum;
                         Abend_Log(tbl + 0x14C, result);
                         t2 = fn_80178BBC(p);
                         Abend_Log(tbl + 0x178, (s32)t2, (s32)(t2 >> 32), (s32)t2);
-                        diff = gFrameCount - p[0];
-                        sum = (s64)(s32)diff * 0x412B + *(s64 *)(p + 2);
-                        Abend_Log(tbl + 0x19C, (s32)diff * 0x412B, (s32)(sum >> 32), (s32)sum);
+                        {
+                            u32 diff = gFrameCount - p[0];
+                            s64 sum = (s64)(s32)diff * 0x412B + *(s64 *)(p + 2);
+                            Abend_Log(tbl + 0x19C, (s32)diff * 0x412B, (s32)(sum >> 32), (s32)sum);
+                        }
                         t3 = KERNEL_GetTimeUs();
                         Abend_Log(tbl + 0x1C0, (s32)t3, (s32)(t3 >> 32), (s32)t3);
                     }
@@ -960,22 +965,22 @@ void* fn_80178CA4(void) {
 }
 
 #pragma use_lmw_stmw off
-void swapCarStatePairTmp(void *carA, void *carB)
+/* Swap two cars: repoint any of the four camera subjects that track either car, then exchange the cars' type (+0x1F0), +0x10 field and attached subobject (+0x270C) and refresh each car's entry in the car manager. */ void swapCarStatePairTmp(void *carA, void *carB)
 {
   /* Swap two cars: repoint any of the four camera subjects that track either car,
    * then exchange the two car data objects' fields at +0x1F0, +0x10 and +0x270C
    * and refresh each car's entry in the car manager. */
   int field10A;
   int field10B;
-  int field270CA;
-  int field270CB;
+  int carASubobject;
+  int carBSubobject;
   int *cameraSubject;
   int cameraIndex;
   void *carAObj;
   void *carAData;
   void *carBObj;
-  int field1F0A;
-  int field1F0B;
+  int carAType;
+  int carBType;
   cameraSubject = lbl_80430590;
   for (cameraIndex = 0; cameraIndex < 4; cameraIndex++, cameraSubject++)
   {
@@ -995,22 +1000,22 @@ void swapCarStatePairTmp(void *carA, void *carB)
   carAData = (void *) getRegisteredObject((int) carA);
   carAObj = carAData;
   carBObj = (void *) getRegisteredObject((int) carB);
-  field1F0A = *((int *) (((char *) carAObj) + 0x1F0));
-  field1F0B = *((int *) (((char *) carBObj) + 0x1F0));
+  carAType = *((int *) (((char *) carAObj) + 0x1F0));
+  carBType = *((int *) (((char *) carBObj) + 0x1F0));
   field10A = *((int *) (((char *) carAObj) + 0x10));
   field10B = *((int *) (((char *) carBObj) + 0x10));
-  field270CB = *((int *) (((char *) carBObj) + 0x270C));
-  field270CA = *((int *) (((char *) carAObj) + 0x270C));
+  carBSubobject = *((int *) (((char *) carBObj) + 0x270C));
+  carASubobject = *((int *) (((char *) carAObj) + 0x270C));
   fn_801A5300(carAData, 0);
   fn_801A5300(carBObj, 0);
-  fn_801A5300(carAObj, field270CB);
-  fn_801A5300(carBObj, field270CA);
-  *((int *) (((char *) carAObj) + 0x1F0)) = field1F0B;
-  *((int *) (((char *) carBObj) + 0x1F0)) = field1F0A;
+  fn_801A5300(carAObj, carBSubobject);
+  fn_801A5300(carBObj, carASubobject);
+  *((int *) (((char *) carAObj) + 0x1F0)) = carBType;
+  *((int *) (((char *) carBObj) + 0x1F0)) = carAType;
   *((int *) (((char *) carAData) + 0x10)) = field10B;
   *((int *) (((char *) carBObj) + 0x10)) = field10A;
-  fn_801EAA94((int) carA, field1F0B);
-  fn_801EAA94((int) carB, field1F0A);
+  fn_801EAA94((int) carA, carBType);
+  fn_801EAA94((int) carB, carAType);
 }
 /* Stores weight at index in both parallel tables: lbl_804305D4 here and
    terrainWeights through fn_801DCEC8. */
@@ -1076,7 +1081,7 @@ extern void fn_801D0E0C(void);
 extern void fn_801D21C0(void);
 extern void fn_801D4734(void);
 extern void fn_801D47F4(void);
-extern void initTerrainMorphSystem(void);
+extern void initTerrainMorphData(void);
 extern void fn_801DA6EC(void);
 extern void fn_801DE0A4(void);
 extern void fn_801DEC18(void);
@@ -1140,7 +1145,7 @@ int __repair_result_value;
     fn_801CEC80(); fn_80181F30(); fn_801DE0A4();
     __AXFXGetLfoSinTable_801769CC(); fn_801B2024(); PumpSystemTasks();
     fn_801C4AD0(); fn_8020C41C(); fn_8026B644(); fn_801C1B9C();
-    fn_801D21C0(); __AXDSPInitCallback_801D32D0(); initTerrainMorphSystem();
+    fn_801D21C0(); __AXDSPInitCallback_801D32D0(); initTerrainMorphData();
     fn_801D4734(); fn_801CB2D8(); fn_801DEC18(); PumpSystemTasks();
     fn_801E0710(); fn_801B8318(); fn_801FA978();
 
