@@ -68,8 +68,8 @@ void fn_802BC3DC(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_802BC3E0(short x, short y, short cellSize, char *node) {
-    /* Insert `node` at the head of the linked list stored in the grid cell
+void insertGridCellNode(short x, short y, short cellSize, char *node) {
+    /* Insert `node` at the head of the linked list stored in the FanInfo grid cell
      * for (x, y, cellSize): node's next pointer (at +0) becomes the old head,
      * and the cell's head (at +4) is set to `node`. */
     char *cell = findGridCell(x, y, cellSize);
@@ -98,7 +98,7 @@ void fn_802BC44C(void *table) {
     goto check;
 loop:
     entry = *(char **)table + offset;
-    fn_802BC3E0(*(short *)(entry + 4), *(short *)(entry + 6), fn_802BC424(*(short *)(entry + 4)), entry);
+    insertGridCellNode(*(short *)(entry + 4), *(short *)(entry + 6), fn_802BC424(*(short *)(entry + 4)), entry);
     offset += 0x10;
     index++;
 check:
@@ -1423,7 +1423,7 @@ extern float worldToCellDivisor, halfExtentScale;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void queryMapMeshesNearby(void *position, float (*meshCallback)(int, int, int, short, float, float, float))
+void queryNearbyMapMeshes(void *position, float (*meshCallback)(int, int, int, short, float, float, float))
 {
   float worldZ;
   float worldX;
@@ -1549,7 +1549,6 @@ extern "C" void fn_802BD814(void)
 {
   float constant40;
   float constant3C;
-  float constant48;
   float constant30;
   float new_var3;
   float new_var2;
@@ -1563,17 +1562,17 @@ extern "C" void fn_802BD814(void)
   float transform[12];
   float matrix[12];
   int entryIndex;
-  constant18 = lbl_80564D18;
-  new_var = lbl_80564D14;
-  constant14 = new_var;
   new_var2 = lbl_80564D40;
+  new_var = lbl_80564D14;
+  constant18 = lbl_80564D18;
+  constant14 = new_var;
   constant40 = new_var2;
   constant44 = lbl_80564D44;
-  constant48 = lbl_80564D48;
+  new_var2 = lbl_80564D48;
   constant30 = lbl_80564D30;
   constant3C = lbl_80564D3C;
-  constant34 = lbl_80564D34;
   constant38 = lbl_80564D38;
+  constant34 = lbl_80564D34;
   lbl_8055FAAC = 0;
   lbl_8055FAA8 = 0;
   for (entryIndex = 0; entryIndex < entries->count; ++entryIndex)
@@ -1646,7 +1645,7 @@ extern "C" void fn_802BD814(void)
         int visible = group->time >= constant14;
         if (visible)
         {
-          float t = (group->time - constant44) / constant48;
+          float t = (group->time - constant44) / new_var2;
           float alpha;
           if (constant18 < t)
           {
