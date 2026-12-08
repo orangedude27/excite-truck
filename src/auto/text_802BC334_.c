@@ -1444,7 +1444,7 @@ void queryMapMeshesNearby(void *position, float (*meshCallback)(int, int, int, s
   short gridZ;
   float meshWidth;
   float meshDepth;
-  /* Visit every map mesh object in the 3x3 grid of cells around a world position and hand its model, map data and half-extents to the mesh callback. */
+  /* Visit every map mesh object in the 3x3 grid of cells around a world position and hand its model, map data and half-extents to the mesh callback. Skips objects without map data; the callback gets (object id, map instance record, stride 0x44, cell z, half width, depth, width). */
   worldX = *((volatile float *) position);
   worldToCellScale = worldToCellDivisor;
   xOffset = -0x80;
