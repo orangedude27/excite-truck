@@ -1,6 +1,6 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
 // (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
-// isGlobalParameters (fn_802B5488), isUnifiedMaterialSet (fn_802B54CC), loadArchives
+// isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat (fn_802B5808), collectMaterialSets
 // (fn_802B58E0), getMaterialSet (fn_802B59A4), getGlobalParameters (fn_802B59CC).
@@ -72,7 +72,7 @@ extern "C" int itemIsInclude(void *item) {
     return stricmp((char *)&lbl_8055CE10, ((UMatNamedItem *)item)->getName()) == 0;
 }
 #pragma cplusplus on
-extern "C" int fn_802B5488(void *arg0) {
+extern "C" int itemIsGlobalParameters(void *arg0) {
     /* Returns nonzero if the item's vtable name is "global_parameters". */
     class UMatNamedItem {
     public:
@@ -92,7 +92,7 @@ extern "C" int fn_802B54CC(void *arg0) {
 
 extern "C" void callOneArgThunk(void (*)(void *), void *);
 extern "C" int itemIsInclude(void *);
-extern "C" int fn_802B5488(void *);
+extern "C" int itemIsGlobalParameters(void *);
 extern const char lbl_8055CE18[];
 extern const char lbl_8034A53C[];
 __declspec(section ".sdata") extern const char lbl_8055CE18[];
@@ -134,7 +134,7 @@ extern "C" int loadUMatArchives(const char *resourcePath) {
 process_item:
     if (itemIsInclude(item) != 0) {
         loadUMatArchives(((Item *)item)->process(lbl_8055CE18));
-    } else if (fn_802B5488(item) != 0 && lbl_8055F9E8 == 0) {
+    } else if (itemIsGlobalParameters(item) != 0 && lbl_8055F9E8 == 0) {
         lbl_8055F9E8 = item;
     }
     index++;
