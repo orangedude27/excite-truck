@@ -362,7 +362,7 @@ extern void *GetMixerDevice(s32);
 extern char *strcpy(char *, const char *);
 extern u8 lbl_8055BB98;
 /* Refreshes this object's cached field pointers and copies the selected item's name (or "N/A") into its name buffer. */
-void fn_8023D1FC(void *obj) {
+void refreshSoundOptionPanel(void *obj) {
     s32 itemIndex;
     void *item;
     fn_80221EA0(obj, 2, *(s32 *)((u8 *)obj + 0x24), 4);
@@ -391,8 +391,8 @@ extern void SetSelectedMixerDevice(int);
 extern void fn_8020A5F8(float *, float);
 
 /* Sound-options panel (vtable lbl_803415E8: deleting destructor fn_8023D134,
- * refresh fn_8023D1FC, apply-field applySoundOptionField).  Its fields 0..6 are the value
- * pointers fn_8023D1FC registers with fn_80221EA0; applySoundOptionField pushes the field
+ * refresh refreshSoundOptionPanel, apply-field applySoundOptionField).  Its fields 0..6 are the value
+ * pointers refreshSoundOptionPanel registers with fn_80221EA0; applySoundOptionField pushes the field
  * the player changed into the sound code. */
 typedef struct SoundOptions {
     u8 pad00[0x14];
