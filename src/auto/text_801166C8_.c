@@ -808,7 +808,7 @@ extern u32 lbl_8041D608[0x100];
 extern u32 lbl_8055DED8;
 extern u8 lbl_802F6528[];
 extern void fn_8011FE20(u32 **, u32);
-extern void fn_8011DFAC(void *, u32);
+extern void binkInitPlaneSizes(void *, u32);
 extern void memset(void *, int, unsigned int);
 extern s32 fn_8011ACC4(void *, void *, s32);
 extern s32 lbl_80559938;
@@ -1012,7 +1012,7 @@ err_close:
     fn_8011FE20((u32 **)(local.state + 0x2CC), (*(u32 *)(local.state + 0x2AC)) * 4);
     fn_8011FE20((u32 **)(local.state + 0x2F0), (lbl_80559944 ? lbl_80559944 : 1) * 0x17C);
     fn_8011FE20((u32 **)(local.state + 0x244), lbl_80559944 * 4);
-    fn_8011DFAC(local.state + 0x300, (*(u32 *)(local.state + 0) + 15) & ~15);
+    binkInitPlaneSizes(local.state + 0x300, (*(u32 *)(local.state + 0) + 15) & ~15);
     fn_8011FE20((u32 **)(local.state + 0x300), *(u32 *)(local.state + 0x300));
     fn_8011FE20((u32 **)(local.state + 0x304), *(u32 *)(local.state + 0x304));
     fn_8011FE20((u32 **)(local.state + 0x308), *(u32 *)(local.state + 0x308));
@@ -5277,7 +5277,7 @@ s32 fn_8011DF68(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     return (((u32)(arg0 * var_r5) >> 3) + ((temp * (arg1 >> 3)) >> 3) + 3) & 0xFFFFFFFC;
 }
 
-void fn_8011DFAC(void* output, u32 count) {
+void binkInitPlaneSizes(void* output, u32 count) {
     /* Compute and store nine size values derived from count using fn_8011DF68. */
     s32* values = (s32*)output;
     values[0] = fn_8011DF68(0x200, count, 4, 1);
