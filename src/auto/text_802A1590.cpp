@@ -104,7 +104,7 @@ extern "C" void createTrailGrassEffect(void*, s32);
 extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" s32 drawParticleSystem(void*);
-extern "C" void fn_802A2AE8(void*, s32);
+extern "C" void createSmallTrailDustEffect(void*, s32);
 extern "C" void createMediumTrailDustEffect(void*, s32);
 extern "C" void fn_802A2D04(void*, s32);
 extern "C" void fn_802A2E08(void*, s32);
@@ -608,7 +608,7 @@ extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
     register void *self = arg0;
     *(void **)self = lbl_80349B78;
     s32 value = arg1->v3(&lbl_8055CBB0);
-    fn_802A2AE8(self, value);
+    createSmallTrailDustEffect(self, value);
     createMediumTrailDustEffect(self, value);
     fn_802A2D04(self, value);
     fn_802A2E08(self, value);
@@ -931,7 +931,7 @@ extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
     }
     *phase += 0.1f;
 }
-extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
+extern "C" void createSmallTrailDustEffect(void* arg0, s32 arg1) {
     /* Builds effect/config params in a stack buffer (0xA8 bytes), initializes via clearEffectArgs,
        fills many fields from lbl_805647xx float constants, then creates/stores an effect object
        for "small trail dust" (lbl_80349A00) using createParticleEffect into arg0+4. */
