@@ -808,30 +808,32 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
 }
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
-#pragma scheduling 603
+#pragma push
+#pragma scheduling 604
 s32 fn_802A5B8C(s32 arg0, s32 arg1)
 {
   s32 temp;
-  s32 *p = (s32 *) arg0;
+  s32 *p = (s32 *)arg0;
   if (arg0 != 0)
   {
     fn_802CAC54(p[4]);
     p[4] = -1;
-    fn_802CAC54((0, p[3] & 0xFFFF));
+    fn_802CAC54(p[3]);
     temp = p[0];
     p[3] = -1;
-    if (temp != (0 & 0xFFFFFFFFFFFFFFFFu))
+    if (temp != 0)
     {
       fn_80128670(temp - 0x10);
     }
     p[0] = 0;
     if (arg1 > 0)
     {
-      fn_80128668((void *) arg0);
+      fn_80128668((void *)arg0);
     }
   }
   return arg0;
 }
+#pragma pop
 /* Initialize a snow/weather particle emitter: default depth range (0.5..5.0), spread and offsets, then seed noise triplets and generate particle points. */
 void fn_802A5C1C(void *emitter) {
     f32 zero = 0.0f;
