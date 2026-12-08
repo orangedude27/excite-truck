@@ -306,7 +306,7 @@ s32 runCupTileSelectScreen(void) {
     s32 uiResult;
     s32 selectedIndex = 0;
     s32 *label;
-    register float f;
+    register float scale;
 
     playUiSingleMovie();
     labelText[5] = selectedIndex;
@@ -328,9 +328,9 @@ s32 runCupTileSelectScreen(void) {
         label[0] = selectedIndex;
         label[1] = -1;
         label[2] = 9;
-        f = 1.0f;
-        ((float *)label)[3] = f;
-        ((float *)label)[4] = f;
+        scale = 1.0f;
+        ((float *)label)[3] = scale;
+        ((float *)label)[4] = scale;
         label[0] = loadFontTexture(uiFontTextureName);
     }
     obj.field30 = label;
