@@ -492,7 +492,7 @@ extern "C" void fn_8000F4F0(void)
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
 void fn_8000F884(void) {
-    extern s32 fn_800167F4(void);
+    extern s32 fn_800167F4();
     extern s32 createSaveObject(s32);
     extern s32 fn_80235FD8(s32);
     extern f32 getPictureWidth(s32, s32);
@@ -507,9 +507,10 @@ void fn_8000F884(void) {
     s32 *tab = lbl_802FC2A8;
     char *base = (char *)tab;
     s32 count;
-    s32 id;
+    u32 id;
+u32 __repair_phase_id;
     s32 handle;
-    s32 len;
+    
     f32 c;
     u8 *p;
     s32 n;
@@ -535,9 +536,9 @@ void fn_8000F884(void) {
             releaseArtSet(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;
-            len = fn_80235FD8(lbl_80351738[0x14]);
+            handle = fn_80235FD8(lbl_80351738[0x14]);
             n = 8;
-            if (len < 8) n = len;
+            if (handle < 8) n = handle;
             p = (u8 *)lbl_80351738 + n * 8;
             while (p -= 8, n-- > 0) {
                 *(f32 *)(p + 0x10) = getPictureWidth(lbl_80351738[0x14], n);
@@ -550,19 +551,19 @@ void fn_8000F884(void) {
             ((f32 *)lbl_80351738)[2] = c;
         }
     } else {
-        id = lbl_80558A9C;
-        handle = ArtSetGet(id);
+        __repair_phase_id = lbl_80558A9C;
+        handle = ArtSetGet(__repair_phase_id);
         lbl_80351738[0x14] = handle;
         if (handle == 0) {
-            Abend_Log(lbl_802FC5CC, id);
+            Abend_Log(lbl_802FC5CC, __repair_phase_id);
         } else if (fn_80235FD8(handle) < 4) {
-            Abend_Log(lbl_802FC590, id);
+            Abend_Log(lbl_802FC590, __repair_phase_id);
             releaseArtSet(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;
-            len = fn_80235FD8(lbl_80351738[0x14]);
+            handle = fn_80235FD8(lbl_80351738[0x14]);
             n = 8;
-            if (len < 8) n = len;
+            if (handle < 8) n = handle;
             p = (u8 *)lbl_80351738 + n * 8;
             while (p -= 8, n-- > 0) {
                 *(f32 *)(p + 0x10) = getPictureWidth(lbl_80351738[0x14], n);
@@ -641,13 +642,13 @@ void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
     f32 temp_f31;
     f32 temp_f30;
     f32 temp_f29;
-    f32 temp_f28;
     f32 temp_f3;
     f32 temp;
 
-    temp_f28 = arg1 + lbl_80560264;
-    temp_f3 = getPictureHeight(lbl_8055D4CC, 4) * arg2;
-    temp = temp_f28 + (temp_f3 * lbl_8056025C);
+    arg1 += lbl_80560264;
+    temp_f3 = getPictureHeight(lbl_8055D4CC, 4);
+    temp_f3 = temp_f3 * arg2;
+    temp = arg1 + (temp_f3 * lbl_8056025C);
     temp_f31 = lbl_805602F8 + temp_f3;
     temp_f29 = lbl_80560290 + temp;
     temp_f30 = arg0 - lbl_80560290;
