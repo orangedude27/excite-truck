@@ -635,7 +635,24 @@ void fn_8024A2BC(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 extern char lbl_80343E7C[];
-static inline s32 find_eve_entry(s32 *entry, s32 count, s32 key);
+extern int fn_80012870();
+static inline s32 find_eve_entry_early(s32 *entry, s32 count, s32 key) {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        if (*entry == key)
+            return i;
+        entry = (s32 *)((u8 *)entry + 0x18);
+    }
+    return -1;
+}
+static inline s32 find_archive_index(void *record, s32 count) {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        if (record == (void *)fn_80012870(*(int *)((char *)record + 4), i))
+            return i;
+    }
+    return -1;
+}
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
