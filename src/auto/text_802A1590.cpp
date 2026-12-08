@@ -991,7 +991,7 @@ struct EffectDesc {
 };
 
 /* Configures and creates the "medium trail dust" particle effect, storing its handle at self+8. */
-extern "C" void createMediumTrailDustEffect(void* self, s32 effectSeed) {
+/* Configures and creates the "medium trail dust" particle effect, storing its handle at effectGroup+8. */ extern "C" void createMediumTrailDustEffect(void* effectGroup, s32 effectRes) {
     EffectDesc desc;
     clearEffectArgs(&desc.mode);
     desc.emitterCount = 0x200;
@@ -1025,7 +1025,7 @@ extern "C" void createMediumTrailDustEffect(void* self, s32 effectSeed) {
     desc.f6c = 0.5f;
     desc.f90 = -0.2f;
     desc.f94 = 0.2f;
-    *(s32*)((char*)self + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(&desc.mode, mediumTrailDustEffectName, effectSeed);
+    *(s32*)((char*)effectGroup + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(&desc.mode, mediumTrailDustEffectName, effectRes);
 }
 
 /* Fill the "event dust" effect descriptor and store the created effect at self+0xC. */
