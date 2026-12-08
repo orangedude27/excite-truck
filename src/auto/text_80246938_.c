@@ -361,8 +361,8 @@ s32 runCupTileSelectScreen(void) {
     listItem[14] = lbl_804988F0[4];
 
     {
-        struct S5 { s32 a[5]; };
-        *(struct S5 *)menuHeader = *(struct S5 *)e3TrackMenuTemplate;
+        struct MenuWords { s32 words[5]; };
+        *(struct MenuWords *)menuHeader = *(struct MenuWords *)e3TrackMenuTemplate;
     }
     menuHeader[1] = (s32)listItem;
 
