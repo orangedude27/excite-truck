@@ -798,7 +798,7 @@ extern void *fn_802230A4(void *, s32, s32, s32, s32);
 extern void *fn_80223AB4(void *, void *, s32);
 extern void *MovieWidget_construct(void *, void *, s32);
 extern f32 fn_80212248(s32);
-extern void *fn_8021FF34(void *, void *, s32, s32, f32, f32);
+extern void *constructValueSlider(void *, void *, s32, s32, f32, f32);
 extern "C" float fn_80212248(s32);
 #pragma dont_inline fn_80212248
 extern "C" char lbl_8055B7E0;
@@ -1466,7 +1466,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             if (first != 0) width = *(f32 *)((char *)first + 0xC);
             else width = lbl_80563434;
             s32 value = second != 0 ? **(s32 **)((char *)second + 8) : 10;
-            node = (void *)fn_8021FF34(node, arg1,
+            node = (void *)constructValueSlider(node, arg1,
                 first != 0 ? *(s32 *)((char *)first + 8) : 0,
                 value, width, height);
         }

@@ -4844,7 +4844,7 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 /* Construct a slider widget: set up base bounds and vtable, then store its type,
  * value range and per-step size, load the slider2.img handle, assign a packed cell
  * id, and cache the current time minus a fixed 0.3s offset. */
-extern "C" void *fn_8021FF34(void *self, void *bounds, s32 type, s32 steps, f32 minValue, f32 maxValue) {
+extern "C" void *constructValueSlider(void *self, void *bounds, s32 type, s32 steps, f32 minValue, f32 maxValue) {
     f32 timeOffset;
     f32 range;
     s32 left;
@@ -4988,7 +4988,7 @@ extern "C" void fn_802200AC(void *arg0) {
 }
 #pragma pop
 extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
-    /* Key handler of the continuous-value slider built by fn_8021FF34 (vtable
+    /* Key handler of the continuous-value slider built by constructValueSlider (vtable
      * lbl_8033E7F4). While its cached selection entry (+0x258) still matches the
      * id at +0x25C: LEFT/RIGHT step the value at *+0x244 by +0x250 within the
      * bounds +0x248/+0x24C and stamp the decrease/increase time at +0x260/+0x264
