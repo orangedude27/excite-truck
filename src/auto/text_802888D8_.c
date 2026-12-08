@@ -1095,7 +1095,7 @@ extern float lbl_80564308;
 extern char lbl_80348B58[];
 extern float f_3_0, f_neg_0_15, lbl_805642B8, lbl_805642D8;
 extern float lbl_80564308, lbl_8056430C, lbl_80564310;
-int createLargeFireSmoke(void *effectSlots) {
+int createLargeFireSmoke(void *effectSlot) {
     /* Create the "large fire smoke" effect (name lbl_80348B58) and store its handle in the
      * second slot (+4) of the "misc smoke man" object built by fn_80289BE8. The 0x8C-byte
      * nw4r::ef create-args block at frame.sp20 is cleared by clearEffectArgs, then filled here
@@ -1166,7 +1166,7 @@ int createLargeFireSmoke(void *effectSlots) {
     frame.sp74 = three;
     frame.sp98 = negPoint75;
     frame.sp9C = one;
-    *(int *)((char *)effectSlots + 4) = ((int (*)(int *, const char *, int))createParticleEffect)(
+    *(int *)((char *)effectSlot + 4) = ((int (*)(int *, const char *, int))createParticleEffect)(
         (int *)&frame.sp20, lbl_80348B58 /* "large fire smoke" */, smokeTexName /* "smoke.tex" */);
 }
 
