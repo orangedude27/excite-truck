@@ -7964,7 +7964,7 @@ extern "C" s32 VFiPFFAT_SetEntry32Page(void *volume, u32 cluster, u32 entryValue
     if (VF_PAGE_FIRST(pageFields) != sector) {
         u16 copy;
         for (copy = 0; copy < VF_VOL_FAT_COUNT(vol); copy++) {
-            s32 copyResult = fn_800B5618(volume, VF_PAGE_DATA(pageFields),
+            s32 copyResult = VFiPFCACHE_WritePage(volume, VF_PAGE_DATA(pageFields),
                 VF_PAGE_FIRST(pageFields) + copy * VF_VOL_FAT_SECTOR_STEP(vol),
                 0, VF_VOL_SECTOR_SIZE(vol));
             if (copyResult && !firstError) firstError = copyResult;
