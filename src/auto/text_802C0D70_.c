@@ -6,7 +6,7 @@ extern const float lbl_8055FB10;   /* minimum sun elevation angle, radians */
 extern float lbl_80564E30;         /* degrees-per-radian factor (180) */
 extern float lbl_80564E34;
 extern char lbl_8034AE98[];
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 extern double atan(double);
 extern double cos(double);
 extern double sin(double);
@@ -30,7 +30,7 @@ void fn_802C0D70(float *direction) {
     float zSquared, xSquared;
     zSquared = vec->z * vec->z;
     xSquared = vec->x * vec->x;
-    horizontalLength = (float)fn_8002F234((double)(xSquared + zSquared));
+    horizontalLength = (float)mslSqrt((double)(xSquared + zSquared));
     negY = -vec->y;
     if ((float)atan(negY / horizontalLength) < lbl_8055FB10) {
         Abend_Log(lbl_8034AE98, lbl_80564E30 * (float)atan(negY / horizontalLength) / lbl_80564E34,

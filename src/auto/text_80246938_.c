@@ -40,8 +40,8 @@ typedef struct Obj_802470D4 {
     s32 *field30;  /* text label object (uifnt_o.gtx font); [0] = string resource */
 } Obj_802470D4;
 void releaseArtSet(s32);
-void fn_802C519C(s32);
-void fn_802328D4(s32);
+void releaseImageArt(s32);
+void releaseFontBlock(s32);
 void fn_80128668(void *);
 s32 MatchKeySequence(unsigned short *, unsigned short, unsigned short, unsigned short, unsigned short);
 void fn_8020C918(s32);
@@ -108,7 +108,7 @@ extern s32 fn_80012818(void);
 extern void *getEveRecord(s32);
 extern void fn_8020C91C(s32);
 extern void gameDoEvent(s32, s32);
-extern void fn_802483E0(void);
+extern void startLogoMover(void);
 extern void fn_80248668(s32);
 extern void Abend_Panic(const char *, ...);
 #pragma push
@@ -202,7 +202,7 @@ void fn_80246CAC(float volume) {
 }
 #pragma dont_inline reset
 
-extern char lbl_803436C0[];
+extern char textElementVtable[];
 extern void fn_80216CA8(void);
 extern void runDescriptorUiFlow(void *, s32, s32, s32);
 #pragma push
@@ -219,7 +219,7 @@ void fn_80246CB8(void *layoutName) {
     s32 textAddr = (s32)text;
     s32 layoutAddr = (s32)layoutName;
     text[5] = 0;
-    text[0] = (s32)lbl_803436C0;
+    text[0] = (s32)textElementVtable;
     text[8] = 2500;
     text[9] = 1;
     text[10] = 0;
@@ -288,8 +288,8 @@ extern char uiFontTextureName[];
 extern char fontAllocName;
 extern float lbl_8056389C;
 extern s32 e3TrackMenuTemplate[5];
-extern void fn_802ECEC4(void);
-extern void fn_802ECEC0(void);
+extern void playUiSingleMovie(void);
+extern void retireSingleMovie(void);
 extern int gxGetImageArt(const char *);
 extern s32 loadFontTexture(const char *);
 extern void *operatorNew(unsigned long, void *);
@@ -308,9 +308,9 @@ s32 runCupTileSelectScreen(void) {
     s32 *label;
     register float f;
 
-    fn_802ECEC4();
+    playUiSingleMovie();
     labelText[5] = selectedIndex;
-    labelText[0] = (s32)lbl_803436C0;
+    labelText[0] = (s32)textElementVtable;
     labelText[8] = 60000;
     labelText[9] = 3;
     labelText[10] = selectedIndex;
@@ -371,20 +371,20 @@ s32 runCupTileSelectScreen(void) {
     if (uiResult == -2) {
         selectedIndex = obj.field28;
     } else if (uiResult == -0xEA) {
-        fn_802483E0();
+        startLogoMover();
         selectedIndex = -1;
     } else {
         selectedIndex = -1;
     }
 
-    fn_802ECEC0();
+    retireSingleMovie();
     obj.vtable = &cupTileVtable;
     releaseArtSet(obj.field18);
     releaseArtSet(obj.field1C);
-    fn_802C519C(obj.field20);
+    releaseImageArt(obj.field20);
     label = obj.field30;
     if (label != 0) {
-        fn_802328D4(label[0]);
+        releaseFontBlock(label[0]);
         label[0] = 0;
         fn_80128668(label);
     }
@@ -395,16 +395,16 @@ s32 runCupTileSelectScreen(void) {
 #pragma scheduling invalid_target
 /* Destructor for the "cup" menu tile: releases its two art models, its track
    image and its text label, then deletes the object itself when deleteFlag > 0. */
-Obj_802470D4 *fn_802470D4(Obj_802470D4 *self, s32 deleteFlag) {
+Obj_802470D4 *destroyCupTileWidget(Obj_802470D4 *self, s32 deleteFlag) {
     s32 *label;
     if (self != 0) {
         self->vtable = &cupTileVtable;
         releaseArtSet(self->field18);
         releaseArtSet(self->field1C);
-        fn_802C519C(self->field20);
+        releaseImageArt(self->field20);
         label = self->field30;
         if (label != 0) {
-            fn_802328D4(*label);
+            releaseFontBlock(*label);
             *label = 0;
             fn_80128668(label);
         }
@@ -531,7 +531,7 @@ loop_done:
     fn_8020C91C(selectedResource);
     fn_8020A634();
     gameDoEvent(selectedRootIndex, 0);
-    fn_802483E0();
+    startLogoMover();
     fn_8020C91C(-1);
     lbl_8055F260 = 0;
 }
@@ -556,7 +556,7 @@ s32 fn_8024739C(void) {
 extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
 extern unsigned int lbl_8055D430, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
-extern void fn_8020A600(void), fn_802ECEC4(void), fn_80019708(void);
+extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
 extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
 extern void fn_8027DDCC(int), fn_80260954(int), fn_8023BEA8(void);
 extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
@@ -670,7 +670,7 @@ s32 fn_80246AE8(void) {
 
     gDemoRunning = 1;
     fn_8020A600();  /* let the music play */
-    fn_802ECEC4();  /* and show the "uisingle" movie on its own */
+    playUiSingleMovie();  /* and show the "uisingle" movie on its own */
     goto check_a;
     for (;;) {
         int action, saved, menuFlag;
@@ -1153,7 +1153,7 @@ void *fn_80248140(void *object, int shouldDelete) {
     return object;
 }
 
-/* "logo_mover" (fn_802483E0): the animation of the "thankyou.lyt" text.  While
+/* "logo_mover" (startLogoMover): the animation of the "thankyou.lyt" text.  While
  * it runs it installs warpTextPosition as the text drawer's position-warp hook. */
 extern s32 animationStartMs;                /* ms stamp of when the animation started */
 extern float lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805638B8;
@@ -1168,7 +1168,7 @@ extern float lbl_80563898, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805638B
 #pragma push
 #pragma processor 750
 /* Position-warp hook of the "logo_mover" animation of the "thankyou.lyt" text
- * (installed by fn_802483E0 with fn_80232B80): the text drawer (fn_80231AF0)
+ * (installed by startLogoMover with fn_80232B80): the text drawer (fn_80231AF0)
  * runs every glyph position it places through here.  The time since the
  * animation started, less a 1500 ms delay, is turned into a 0..1 progress over
  * the following second, and `remaining` counts that back down from 1 to 0.  The
@@ -1177,7 +1177,7 @@ extern float lbl_80563898, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805638B
  * settles onto the position it was given; outside that one-second window the
  * clamps leave `remaining` at 0 and the glyph passes through untouched. */
 /* Shimmer-warp hook for the thankyou.lyt text: shake and offset a glyph position by the logo curve. */ void warpTextPosition(float *outX, float *outY, float x, float y) {
-#define startTime   animationStartMs /* ms stamp fn_802483E0 took at the start */
+#define startTime   animationStartMs /* ms stamp startLogoMover took at the start */
 #define one         lbl_80563898 /* 1.0f */
 #define msPerSecond lbl_805638AC /* 1000.0f */
 #define zero        lbl_805638B0 /* 0.0f */
@@ -1258,7 +1258,7 @@ extern s32 lbl_802FA478[5];
 extern float lbl_8055BEF4;
 extern void fn_80232B80(s32);
 #pragma scheduling invalid_target
-void fn_802483E0(void)
+void startLogoMover(void)
 {
   struct Object
   {
@@ -1291,7 +1291,7 @@ void fn_802483E0(void)
   register s32 one;
   register struct Object *objectPtr;
   textPtr[5] = zero;
-  textPtr[0] = (s32) lbl_803436C0;
+  textPtr[0] = (s32) textElementVtable;
   textPtr[8] = 0x1388;
   textPtr[9] = zero;
   textPtr[10] = zero;
@@ -1406,12 +1406,12 @@ void fn_80248668(s32 arg0) {
     if (fn_8020A640() != 0)
         return;
     fn_8020A600();
-    text[0] = (s32)lbl_803436C0;
+    text[0] = (s32)textElementVtable;
     text[8] = 30000;
     text[5] = 0;
     text[9] = 1;
     text[10] = 0;
-    text[7] = ((s32 (*)(void *))KERNEL_GetTimeMs)(lbl_803436C0);
+    text[7] = ((s32 (*)(void *))KERNEL_GetTimeMs)(textElementVtable);
     text[6] = 1;
     item[1] = 5;
     item[0] = 0;

@@ -35,7 +35,7 @@ void fn_801E4A2C(s32 *fontObject) {
 /* Returns the total width of the whole null-terminated text string. If fontTable
  * is non-null, sums per-character widths from the 16-bit table at offset 0x204
  * indexed by each text byte; if null, falls back to the canvas string width. */
-s32 fn_801E4A6C(s32 *fontTable, const u8 *text) {
+s32 fontStringWidth(s32 *fontTable, const u8 *text) {
     s32 charIndex;
     if (fontTable) {
         s32 totalWidth = 0;
@@ -51,7 +51,7 @@ s32 fn_801E4A6C(s32 *fontTable, const u8 *text) {
  * is non-null, sums per-character widths from the 16-bit table at
  * fontTable[byte + 0x102]; if null, falls back to canvas string width.
  * (Original name Font_MeasureStringN.) */
-s32 fn_801E4AB0(s32 *fontTable, const u8 *text, s32 count) {
+s32 fontStringWidthN(s32 *fontTable, const u8 *text, s32 count) {
     if (fontTable != 0) {
         s32 sum = 0;
         const s16 *widthTable = (const s16 *)fontTable;
@@ -67,7 +67,7 @@ s32 fn_801E4AB0(s32 *fontTable, const u8 *text, s32 count) {
 }
 #pragma scheduling invalid_target
 /* Return the glyph/advance width for a font object, or the default canvas char width when no object is provided. */
-s32 fn_801E4B00(s32 *fontObject) {
+s32 fontAscent(s32 *fontObject) {
     s32 scratch;
     s32 width;
     if (fontObject != 0) {
@@ -96,9 +96,9 @@ s32 fn_801E4B48(s32 *fontObject) {
 #pragma dont_inline on
 /* Returns the full line height of a bitmap font: baseline offset plus the
  * glyph/advance width (original name BitmapFont_GetLineHeight). */
-s32 fn_801E4BA8(s32 *fontObject) {
+s32 fontLineHeight(s32 *fontObject) {
     s32 baseline = fn_801E4B48(fontObject);
-    s32 lineHeight = fn_801E4B00(fontObject);
+    s32 lineHeight = fontAscent(fontObject);
     lineHeight += baseline;
     return lineHeight;
 }
@@ -127,7 +127,7 @@ void drawFormattedText(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const c
     vsprintf(text, format, args);
     va_end(args);
 
-    value = fn_801E4A6C((s32 *)font, (u8 *)text);
+    value = fontStringWidth((s32 *)font, (u8 *)text);
     if (align & HALIGN_RIGHT) {
         x -= value;
     } else if (align & HALIGN_CENTER) {
@@ -137,9 +137,9 @@ void drawFormattedText(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const c
         x -= half;
     }
     if (align & VALIGN_TOP) {
-        y += fn_801E4B00((s32 *)font);
+        y += fontAscent((s32 *)font);
     } else if (align & VALIGN_MIDDLE) {
-        value = fn_801E4B00((s32 *)font);
+        value = fontAscent((s32 *)font);
         half = fn_801E4B48((s32 *)font);
         half = value - half;
         half = ((unsigned int)half >> 31) + half;
