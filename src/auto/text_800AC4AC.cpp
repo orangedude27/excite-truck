@@ -19846,10 +19846,10 @@ extern "C" void *__ct__Q34nw4r3lyt8DrawInfoFv(void *);
 /* Initializes a HomeButton-like object: stores the owner pointer, clears state and
  * display fields, constructs the embedded nw4r::lyt::DrawInfo at +0x200, creates
  * the per-controller OSAlarm pairs plus a final alarm, and clears tail state. */
-extern "C" void *constructHomeButton(void *obj, void *owner) {
-    u8 *self = (u8 *)obj;
+/* Constructs a home-button state object: stores its HBM data info, resets state/display fields, builds the embedded DrawInfo and per-controller OSAlarms, and returns the object. */ extern "C" void *constructHomeButton(void *homeButton, void *dataInfo) {
+    u8 *self = (u8 *)homeButton;
     s32 offset, i;
-    M2C_FIELD(self, void **, 4) = owner;
+    M2C_FIELD(self, void **, 4) = dataInfo;
     M2C_FIELD(self, u32 *, 0x1E0) = 0;
     M2C_FIELD(self, u32 *, 0x1F8) = 0;
     __ct__Q34nw4r3lyt8DrawInfoFv(self + 0x200);
@@ -19883,7 +19883,7 @@ extern "C" void *constructHomeButton(void *obj, void *owner) {
     M2C_FIELD(self, u32 *, 0x5CC) = 0;
     M2C_FIELD(self, u32 *, 0x5D0) = 0;
     M2C_FIELD(self, u32 *, 0x5D4) = 0;
-    return obj;
+    return homeButton;
 }
 
 extern "C" void *fn_800D0F1C(void *, s32);
