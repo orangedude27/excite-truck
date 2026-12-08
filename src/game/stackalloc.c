@@ -757,7 +757,7 @@ void *fn_802DA704(int owner, void *data, int count) {
    table gBoneMatrixTable.  Allocates the record from the BoneHandleAlloc arena and
    returns it, or 0 if the arena is full; fn_802DAA18 applies it later through
    the copyMtx callback (elemType 1). */
-struct StackAllocRecord *fn_802DA80C(int index, void *data, int count) {
+struct StackAllocRecord *StackAlloc_queueMtx(int index, void *data, int count) {
     struct StackAllocRecord *record;
     volatile struct StackAlloc *alloc;
     int savedInitialized;

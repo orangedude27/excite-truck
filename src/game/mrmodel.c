@@ -1945,10 +1945,10 @@ extern void mrModelClearNameOverrides(void);
  * BoneHandleAlloc arena; the caller's arguments pass straight through. */
 void fn_802C7A34(void) { fn_802DA704(); }
 
-extern void fn_802DA80C(void);
-/* Tail-call thunk: forward to fn_802DA80C, the model stack-record allocator
+extern void StackAlloc_queueMtx(void);
+/* Tail-call thunk: forward to StackAlloc_queueMtx, the model stack-record allocator
    (records of 0x30 bytes per element, tagged kind 7). */
-void fn_802C7A38(void) { fn_802DA80C(); }
+void fn_802C7A38(void) { StackAlloc_queueMtx(); }
 
 extern void fn_802DA918(void);
 /* Tail-call thunk: branches to the stack-allocator helper fn_802DA918, which
@@ -1957,7 +1957,7 @@ extern void fn_802DA918(void);
  * this as void *(*)(float, float, float). */
 void fn_802C7A3C(void) { fn_802DA918(); }
 
-extern void fn_802DA80C(void);
+extern void StackAlloc_queueMtx(void);
 extern void fn_802DA918(void);
 extern void fn_802DA550(void);
 /* Tail-call thunk: branches straight to fn_802DA550, the stack-allocator helper
