@@ -1793,7 +1793,7 @@ extern "C" s32 compareStaticGobId(StaticGob **arg0, StaticGob **arg1) {
  * event handler (fn_801F9CF8) can binary-search it. */
 #pragma push
 #pragma scheduling 603
-extern "C" void buildStaticGobTable(void) {
+/* Counts the valid-id nodes of the two static GOB lists, allocates a table for them and sorts it by GOB id. */ extern "C" void buildStaticGobTable(void) {
     extern void *staticGobList, *staticGobListDrawLast;   // heads of the two GOB lists
     extern void **staticGobIdTable;                 // the sorted GOB pointer table
     extern s32 staticGobCount;                    // entries in that table
@@ -1801,7 +1801,7 @@ extern "C" void buildStaticGobTable(void) {
     extern void *operatorNewArray(u32, void *);
     extern int qsort(void *, u32, u32, int (*)(const void *, const void *));
     extern int compareStaticGobId(const void *, const void *);
-    s32 index;
+    s32 tableIndex;
     staticGobCount = 0;
     {
         StaticGob *node = (StaticGob *)staticGobList;
@@ -1821,12 +1821,12 @@ extern "C" void buildStaticGobTable(void) {
     }
     if (staticGobCount >= 1) {
         staticGobIdTable = (void **)operatorNewArray(staticGobCount * 4, staticGobTabTag);
-        index = 0;
+        tableIndex = 0;
         {
             StaticGob *node = (StaticGob *)staticGobList;
             while (node != 0) {
                 if (node->gobId >= 0)
-                    ((StaticGob **)staticGobIdTable)[index++] = node;
+                    ((StaticGob **)staticGobIdTable)[tableIndex++] = node;
                 node = node->next;
             }
         }
@@ -1834,7 +1834,7 @@ extern "C" void buildStaticGobTable(void) {
             StaticGob *node = (StaticGob *)staticGobListDrawLast;
             while (node != 0) {
                 if (node->gobId >= 0)
-                    ((StaticGob **)staticGobIdTable)[index++] = node;
+                    ((StaticGob **)staticGobIdTable)[tableIndex++] = node;
                 node = node->next;
             }
         }
