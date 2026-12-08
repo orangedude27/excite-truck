@@ -3947,32 +3947,32 @@ extern "C" void tickGroupChildren(void*);
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" s32 raycastGroupChildren(void *arg0, const f32 *vec, s32 arg2, f32 *arg3, s32 arg4) {
+/* Ray-cast a group's child shapes: reject the whole group with a bounding-sphere test against the ray, then test each child with intersectRaySphere, keeping the nearest hit in *hitDist / *hitPoint. */ extern "C" s32 raycastGroupChildren(void *group, const f32 *rayOrigin, s32 rayDir, f32 *hitDist, s32 hitPoint) {
     /* Test a sphere-swept query against the object's children: compute the projected
      * distance from the base position to vec, and if within the radius range check
      * each child entry with intersectRaySphere, returning 1 if any child is hit. */
-    f32 delta[3];
-    void *base = *(void **)((u8 *)arg0 + 0xC);
-    delta[0] = *(f32 *)((u8 *)base + 0x24) - vec[0];
-    delta[1] = *(f32 *)((u8 *)base + 0x28) - vec[1];
-    delta[2] = *(f32 *)((u8 *)base + 0x2C) - vec[2];
-    f32 dot = PSVECDotProduct((const Vec *)delta, (const Vec *)(u32)arg2);
-    f32 radius = *(f32 *)((u8 *)arg0 + 0x178);
-    if (dot >= -radius && dot < *arg3 + radius) {
-        tickGroupChildren(arg0);
-        s32 hit = 0;
-        s32 i = 0;
-        while (i < *(s32 *)((u8 *)arg0 + 0x174)) {
-            void *entry = (u8 *)arg0 + i * 4;
-            void *item = *(void **)((u8 *)entry + 0x24);
-            if (((s32 (*)(s32, s32, s32, s32, void *, f32))intersectRaySphere)((s32)vec, arg2, (s32)arg3, arg4,
-                            (u8 *)item + 0x34,
-                            *(f32 *)((u8 *)item + 0x24)) != 0) {
-                hit = 1;
+    f32 centerDelta[3];
+    void *baseNode = *(void **)((u8 *)group + 0xC);
+    centerDelta[0] = *(f32 *)((u8 *)baseNode + 0x24) - rayOrigin[0];
+    centerDelta[1] = *(f32 *)((u8 *)baseNode + 0x28) - rayOrigin[1];
+    centerDelta[2] = *(f32 *)((u8 *)baseNode + 0x2C) - rayOrigin[2];
+    f32 centerProj = PSVECDotProduct((const Vec *)centerDelta, (const Vec *)(u32)rayDir);
+    f32 boundRadius = *(f32 *)((u8 *)group + 0x178);
+    if (centerProj >= -boundRadius && centerProj < *hitDist + boundRadius) {
+        tickGroupChildren(group);
+        s32 anyHit = 0;
+        s32 childIndex = 0;
+        while (childIndex < *(s32 *)((u8 *)group + 0x174)) {
+            void *childSlot = (u8 *)group + childIndex * 4;
+            void *child = *(void **)((u8 *)childSlot + 0x24);
+            if (((s32 (*)(s32, s32, s32, s32, void *, f32))intersectRaySphere)((s32)rayOrigin, rayDir, (s32)hitDist, hitPoint,
+                            (u8 *)child + 0x34,
+                            *(f32 *)((u8 *)child + 0x24)) != 0) {
+                anyHit = 1;
             }
-            i++;
+            childIndex++;
         }
-        return hit;
+        return anyHit;
     }
     return 0;
 }
