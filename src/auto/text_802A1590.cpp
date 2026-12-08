@@ -646,7 +646,7 @@ extern "C" void fn_802A1F00(void *arg0) {
 }
 #pragma processor reset
 extern "C" void* GetCarSnapshot(s32);
-extern "C" void updateParticleSystem(s32);
+extern "C" void advanceParticleSystem(s32);
 extern "C" f32 lbl_80564730, lbl_80564748, lbl_8056474C, lbl_80564750;
 #pragma cplusplus on
 #pragma push
@@ -724,7 +724,7 @@ loop_test:
         f32 finalLimit = lbl_80558DC4;
         if (finalLimit >= (f32)finalRate) return;
     }
-    updateParticleSystem(*(s32 *)((char *)arg0 + 0x10));
+    advanceParticleSystem(*(s32 *)((char *)arg0 + 0x10));
 }
 #pragma pop
 extern "C" void fn_802A2118(void *owner) {
@@ -2033,7 +2033,7 @@ extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight)
  * (velocity damped by the system drag, gravity on Y, position by
  * velocity * step), compact the expired ones out of the list, then wrap
  * and advance the phase accumulator. */
-extern "C" void updateParticleSystem(s32 systemArg) {
+extern "C" void advanceParticleSystem(s32 systemArg) {
     struct Vec3 { f32 x, y, z; };
     struct Particle { Vec3 pos; Vec3 vel; f32 age, pad; };
     struct ParticleSystem {
@@ -2085,7 +2085,7 @@ extern "C" void updateParticleSystem(s32 systemArg) {
 /* Draw a particle system's live particles: set the draw state, then for each
  * 0x20-byte particle turn its age into two ramped factors that drive its alpha
  * and size, and submit it to the billboard renderer. */
-/* Draw every live particle in a system, ramping each particle's alpha and size from its age and submitting it as a billboard. */ extern "C" s32 drawParticleSystem(void *arg0) {
+extern "C" s32 drawParticleSystem(void *arg0) {
     char *system = (char *)arg0;
     s32 offset, i, rawAlpha, clampedAlpha;
     struct { f32 value; } limitStorage;
