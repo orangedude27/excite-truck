@@ -32,6 +32,7 @@ LinkListImpl::Iterator LinkListImpl::Erase(LinkListImpl::Iterator itFirst, LinkL
     return itLast;
 }
 
+/* Remove every node from the list by erasing the range [begin, end). */
 void LinkListImpl::Clear() { Erase(GetBeginIter(), GetEndIter()); }
 
 LinkListImpl::Iterator LinkListImpl::Insert(Iterator it, LinkListNode* p) {
