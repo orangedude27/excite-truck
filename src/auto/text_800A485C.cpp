@@ -3605,10 +3605,13 @@ extern "C" s32 fn_800A95B4(void *arg0) {
     } local;
 
     u8 *object = (u8 *)arg0;
-    u8 *volume;
     s32 result;
     s32 index;
     s32 offset;
+    u32 key0;
+    u32 key1;
+    u16 key2;
+    u8 *volume;
 
     local.valueC = 0;
     local.value8 = 0;
@@ -3623,34 +3626,29 @@ extern "C" s32 fn_800A95B4(void *arg0) {
     }
     fn_800A4D4C(local.path, object + 0x1C);
     goto process;
-
+    do {
 retry:
-    if (M2C_FIELD(arg0, u32 *, 0x10) >= 0xF423F) {
-        return 10;
-    }
+        if (!(M2C_FIELD(arg0, u32 *, 0x10) < 0xF423F)) {
+            return 10;
+        }
 
 process:
-    *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
-    fn_800AF530(local.input, local.temp,
-                (s32)M2C_FIELD(arg0, void **, 8),
-                (s32)(local.parsed + 0x234));
-    result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
-        local.input, local.parsed, (s32)M2C_FIELD(arg0, u32 *, 0x10),
-        (s32)local.path, (s32)M2C_FIELD(arg0, u8 *, 0x1B), 0,
-        &local.valueC, (s32 *)&local.value8);
-    if (result != 0) {
-        return result;
-    }
-    M2C_FIELD(arg0, u32 *, 0x10) = local.value8 + 1;
-    if ((local.value8 - 0xF0000) == 0x423F) {
-        return 3;
-    }
-    {
-        u32 limit = 0xF423F;
-        if (local.value8 < (s32)limit) {
-            goto retry;
+        *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
+        fn_800AF530(local.input, local.temp,
+                    (s32)M2C_FIELD(arg0, void **, 8),
+                    (s32)(local.parsed + 0x234));
+        result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
+            local.input, local.parsed, (s32)M2C_FIELD(arg0, u32 *, 0x10),
+            (s32)local.path, (s32)M2C_FIELD(arg0, u8 *, 0x1B), 0,
+            &local.valueC, (s32 *)&local.value8);
+        if (result != 0) {
+            return result;
         }
-    }
+        M2C_FIELD(arg0, u32 *, 0x10) = local.value8 + 1;
+        if ((local.value8 - 0xF0000) == 0x423F) {
+            return 3;
+        }
+    } while (local.value8 < 0xF423F);
 
     strCopyBytes((char *)(object + 0x22D), (char *)(local.parsed + 0x20E));
     if ((M2C_FIELD(arg0, u32 *, 0x14) & 2) == 2) {
@@ -3680,9 +3678,6 @@ process:
 
     volume = (u8 *)M2C_FIELD(arg0, void **, 8);
     if (*(s32 *)(volume + 0x161C) != 0) {
-        u32 key0;
-        u32 key1;
-        u16 key2;
         key0 = *(u32 *)(local.parsed + 0x22C);
         key1 = *(u32 *)(local.parsed + 0x238);
         index = 0;
@@ -19265,10 +19260,10 @@ extern "C" void fn_800C55D8(void *sumBlock, void *diffBlock, s32 *scalePtr) {
     }
 }
 
-extern "C" void permuteFftInput(void *arg0, void *arg1, s32 arg2) {
-    /* Copy 16 or 32 u32 words from src to dst in a fixed permuted order; arg2 == 1 copies only the first block. */
-    s32 *dstWords = (s32 *)arg0;
-    s32 *srcWords = (s32 *)arg1;
+    extern "C" void permuteFftInput(void *dst, void *src, s32 singleBlock) {
+    /* Copy 16 or 32 u32 words from src to dst in a fixed permuted order; singleBlock == 1 copies only the first block. */
+    s32 *dstWords = (s32 *)dst;
+    s32 *srcWords = (s32 *)src;
 
     dstWords[0] = srcWords[0];
     dstWords[1] = srcWords[1];
@@ -19287,7 +19282,7 @@ extern "C" void permuteFftInput(void *arg0, void *arg1, s32 arg2) {
     dstWords[14] = srcWords[11];
     dstWords[15] = srcWords[10];
 
-    if (arg2 != 1) {
+    if (singleBlock != 1) {
         dstWords[16] = srcWords[31];
         dstWords[17] = srcWords[30];
         dstWords[18] = srcWords[28];
