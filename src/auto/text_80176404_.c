@@ -20,8 +20,8 @@ extern volatile s32 lbl_8055E3A0;
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void fn_80176404(void) {
-    register s32 zero;
-    register s32 v;
+    s32 zero;
+    s32 v;
     s32 *p;
     fn_8000D838(&lbl_8055E390);
     p = (s32 *)&lbl_80430378 + 1;

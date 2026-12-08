@@ -108,6 +108,7 @@ extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg
         int id;
     } *out = (Gauge *)outp;
     char *const base = lbl_8033A060;
+    int i = 0;
     float a, b, c, d;
     char buf[0x20];
     GaugePoint *entry;
@@ -123,7 +124,7 @@ extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg
     a = lbl_80562E88;
     b = lbl_80562E88;
     if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(name), lbl_8055AFCC, &a, &b) != 2)
-        Abend_Panic(base, name);
+        Abend_Panic(base + i, name);
     out->handle = createModelHandle(arg2, name, -1);
     scale = f1 - f2;
     zero = lbl_80562E88;
@@ -965,19 +966,21 @@ struct DPair_1ED718 {
 void fn_801ED718(void *arg0)
 {
   char *o = (char *) arg0;
-  float v[24];
+  struct Vec3_1ED718 big[23];
   double dv[12];
   float m[12];
-  float t[3];
-  float dir[3];
+  float v[24];
   unsigned short idx[6];
-  float big[0x3C];
+  struct Vec3_1ED718 dir2;
+  float dir[3];
+  float t[3];
   int i;
-  fn_802C974C(lbl_80562E9C, lbl_80562EA0, fn_801E8738(-1));
-  fn_802C88BC(2);
+  int res;
+  setCameraProjection(lbl_80562E9C, lbl_80562EA0, fn_801E8738(-1));
+  HomeMenu_applySavedFade(2);
   if (fn_801E7E2C() != (-1))
   {
-    v[0] = lbl_80562EA4; v[1] = lbl_80562EA8; v[2] = lbl_80562E88;
+    v[1] = lbl_80562EA8; v[2] = lbl_80562E88; v[0] = lbl_80562EA4;
     *((int *) (&v[3])) = -1;
     v[4] = lbl_80562E88; v[5] = lbl_80562EAC;
     v[6] = lbl_80562EB0; v[7] = lbl_80562EA8; v[8] = lbl_80562E88;
@@ -991,7 +994,7 @@ void fn_801ED718(void *arg0)
     v[22] = lbl_80562E88; v[23] = lbl_80562E88;
     for (i = 0; i < 12; i++)
     {
-      dv[i] = *((double *) (&v[i * 2]));
+      ((double *) dv)[i] = *((double *) (&v[i * 2]));
     }
 
     for (i = 0; i < 6; i++)
@@ -1001,30 +1004,64 @@ void fn_801ED718(void *arg0)
 
     for (i = 0; i < 12; i++)
     {
-      m[i] = ((float *) (o + 4))[i];
+      ((unsigned int *) m)[i] = ((unsigned int *) (o + 4))[i];
     }
 
     dir[0] = lbl_80562EB8; dir[1] = lbl_80562EBC; dir[2] = lbl_80562EC0;
-    t[0] = ((dir[0] * m[0]) + (dir[1] * m[3])) + (dir[2] * m[6]);
-    t[1] = ((dir[0] * m[1]) + (dir[1] * m[4])) + (dir[2] * m[7]);
-    t[2] = ((dir[2] * m[8]) + (m[5] * dir[1])) + (dir[0] * m[2]);
+    if (t != dir) {
+      t[0] = ((dir[0] * m[0]) + (dir[1] * m[3])) + (dir[2] * m[6]);
+      t[1] = ((dir[0] * m[1]) + (dir[1] * m[4])) + (dir[2] * m[7]);
+      t[2] = ((dir[2] * m[8]) + (m[5] * dir[1])) + (dir[0] * m[2]);
+    } else {
+      t[0] = ((dir[0] * m[0]) + (dir[1] * m[3])) + (dir[2] * m[6]);
+      t[1] = ((dir[0] * m[1]) + (dir[1] * m[4])) + (dir[2] * m[7]);
+      t[2] = ((dir[2] * m[8]) + (m[5] * dir[1])) + (dir[0] * m[2]);
+    }
     m[9] += t[0]; m[10] += t[1]; m[11] += t[2];
     fn_802C8B98(m, 0, 0, 0, 0);
     DrawList_SubmitTriangles(dv, 4, idx, 6);
-    fn_802C8D74();
+    DrawList_RestoreNormalMode();
   }
   if (((char) lbl_8055AFC8) == 0)
   {
-    fn_802C70AC(*((int *) (o + 0x178)), o + 4, (*((unsigned short *) ((*((char **) (o + 0x3C))) + 0x6E))) * 0, 5);
+    fn_802C70AC(*((int *) (o + 0x178)), o + 4, 0, 5);
   }
   else
   {
-    for (i = 0; i < 0x3C; i++)
+    for (i = 0; i < 23; i++)
     {
-      big[i] = lbl_80562E88;
+      big[i].x = lbl_80562E88;
+      big[i].y = lbl_80562E88;
+      big[i].z = lbl_80562E88;
     }
-
-    fn_802C70AC(*((int *) (o + 0x178)), o + 4, 0, -1);
+    dir2.x = lbl_80562E88;
+    dir2.y = lbl_80562E8C;
+    dir2.z = lbl_80562EC4;
+    {
+      float s1 = *(float *)(*(char **)(o + 0x3C) + 0x38);
+      big[1].x = dir2.x * s1;
+      big[1].y = dir2.y * s1;
+      big[1].z = dir2.z * s1;
+    }
+    {
+      float s2 = *(float *)(*(char **)(o + 0x3C) + 0x40);
+      big[2].x = dir2.x * s2;
+      big[2].y = dir2.y * s2;
+      big[2].z = dir2.z * s2;
+    }
+    {
+      float s3 = lbl_80562E90 - *(float *)(*(char **)(o + 0x3C) + 0x44);
+      big[3].x = dir2.x * s3;
+      big[3].y = dir2.y * s3;
+      big[3].z = dir2.z * s3;
+    }
+    big[20].x = big[1].x;
+    big[20].y = big[1].y;
+    big[20].z = big[1].z;
+    fn_801EC714(o + 0x3D8, &big[4].x, &big[5].x);
+    res = ((int (*)(int, void *, int))fn_802C7A34)(1, &big[1], 0x16);
+    fn_802C70AC(*((int *) (o + 0x178)), o + 4, res, -1);
+    fn_802C70AC(*((int *) (*((char **) (o + 0x16C)) + 4)), o + 4, 0, *((int *) (*((char **) (o + 0x3C)) + 0x29C)) & ~0x20060);
   }
   fn_801EC4A8(o + 0x18C, (long) (o + 4));
   fn_801EC4A8(o + 0x1E0, (long) (o + 4));

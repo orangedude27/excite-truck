@@ -3,7 +3,7 @@
 #include <types.h>
 #include <stdarg.h>
 
-__declspec(section ".data") extern int lbl_802FE850;
+__declspec(section ".data") extern int __current_locale;
 
 enum justification_options { left_justification, right_justification, zero_fill };
 
@@ -37,7 +37,7 @@ typedef struct {
 
 /* MSL <cctype>: the C locale table reached through the global locale object. */
 static inline int msl_isdigit(int c) {
-    int locale = *(int *)((char *)&lbl_802FE850 + 0x38);
+    int locale = *(int *)((char *)&__current_locale + 0x38);
     return (c < 0 || c >= 0x100) ? 0
                                  : (*(unsigned short *)(*(int *)(locale + 8) + c * 2) & 8);
 }

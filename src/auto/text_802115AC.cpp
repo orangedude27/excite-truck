@@ -50,8 +50,8 @@ extern "C" void fn_8022DD38(s32, s32);
 extern "C" void fn_8021676C(void);
 extern "C" void fn_8022A7D0(void);
 extern "C" void fn_8020A550(void);
-extern "C" void fn_80235380(s32);
-extern "C" void fn_802C519C(s32);
+extern "C" void releaseArtSet(s32);
+extern "C" void releaseImageArt(s32);
 extern "C" void fn_80238920(void);
 extern "C" void fn_8012BF24(void *);
 extern "C" void destroySimpleHeap(void);
@@ -485,13 +485,13 @@ extern "C" void shutdownUISubsystem(int mode) {
     fn_8022A7D0();
     fn_8020A550();
     if (!isMinimalShutdown) {
-        if (lbl_8055EF1C != 0) fn_80235380(lbl_8055EF1C); /* the two menu-arrow art sets */
+        if (lbl_8055EF1C != 0) releaseArtSet(lbl_8055EF1C); /* the two menu-arrow art sets */
         lbl_8055EF1C = 0;
-        if (lbl_8055EF20 != 0) fn_80235380(lbl_8055EF20);
+        if (lbl_8055EF20 != 0) releaseArtSet(lbl_8055EF20);
         lbl_8055EF20 = 0;
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 4; j++) {
-                fn_802C519C(((s32 (*)[4])s_artSets)[i][j]);
+                releaseImageArt(((s32 (*)[4])s_artSets)[i][j]);
                 ((s32 (*)[4])s_artSets)[i][j] = 0;
             }
         }
@@ -499,9 +499,9 @@ extern "C" void shutdownUISubsystem(int mode) {
         fn_8012BF24(lbl_8033CC10); /* "uiaction.res" */
     } else {
         /* Mode 0 loaded nothing but the two blinker images. */
-        fn_802C519C(s_artSets[8]); /* "blinkerlt.img" */
+        releaseImageArt(s_artSets[8]); /* "blinkerlt.img" */
         s_artSets[8] = 0;
-        fn_802C519C(s_artSets[9]); /* "blinkerrt.img" */
+        releaseImageArt(s_artSets[9]); /* "blinkerrt.img" */
         s_artSets[9] = 0;
     }
     heapBytesInUse = fn_80128314(0);
@@ -1543,7 +1543,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                     v28 = gxGetImageWidth((void *)res);
                     v27 = gxGetImageHeight((void *)res);
                 }
-                fn_802C519C(res);
+                releaseImageArt(res);
             }
         }
     }
@@ -1798,8 +1798,8 @@ extern "C" u8 lbl_8055B860;
 #pragma scheduling invalid_target
 extern "C" s32 fn_8021481C(void *arg0) {
     struct MapS { s32 a; s32 pad; s32 b; s32 c; s32 d; };
-    s32 *values;
     struct MapS *map;
+    s32 *values;
     s32 args[20];
     u8 *base = lbl_8033CAE8;
     if (fn_802ECEEC() == 0) {
@@ -1807,8 +1807,9 @@ extern "C" s32 fn_8021481C(void *arg0) {
         Abend_Log((const char *)(base + 0x72C), arg0);
         args[6] = 3;
         args[5] = (s32)(base + 0x750);
+        map = (struct MapS *)lbl_802F9EA4;
         values = lbl_80490510;
-        m0 = (map = (struct MapS *)lbl_802F9EA4)->a;
+        m0 = map->a;
         m2 = map->b;
         m3 = map->c;
         m4 = map->d;

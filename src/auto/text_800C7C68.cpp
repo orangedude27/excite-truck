@@ -441,7 +441,7 @@ extern "C" const char sArcResourceAssertMsg[];
 extern "C" { DECL_SECTION(".sdata") extern const char sArcCurrentDir[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char sArcParentDir[]; }
 extern "C" u32 fn_80116BCC(void *);
-extern "C" s32 fn_800B5CB4(u32, void *);
+extern "C" s32 initializeVfFileSystem(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
@@ -610,7 +610,7 @@ extern "C" void fn_800C5298(s32 *, s32 *, s32 *);
 extern "C" void fn_800C5430(s32 *, s32 *, s32 *);
 extern "C" void fn_800C5508(void *, void *, void *);
 extern "C" void fn_800C55D8(void *, void *, s32 *);
-extern "C" void fn_800C56A4(void *, void *, s32);
+extern "C" void permuteFftInput(void *, void *, s32);
 extern "C" u32 fn_80060CC0(void*, u32, u32);
 extern "C" void *lbl_80407780[];
 extern "C" f32 lbl_80560E20;
@@ -5612,7 +5612,7 @@ keepGoing:
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
 #define VFiPFFAT_SetEntry16        fn_800AFFE0   /* FAT16: write a 16-bit entry through a page */
-#define VFiPFFAT_SetEntry32        fn_800B0488   /* FAT32: write a 28-bit entry through a page */
+#define VFiPFFAT_SetEntry32        VFiPFFAT_SetEntry32Page   /* FAT32: write a 28-bit entry through a page */
 /* The entry of a position of a file's cluster chain, followed from the start of
  * the cached page that holds it; *found says whether the chain reaches it. */
 #define VFiPFFAT_GetChainEntryPage VFiPFFAT_GetClusterAtOffset
@@ -5624,7 +5624,7 @@ keepGoing:
  * (the volume's VFiPFVolume fields, further down, say how many there are). */
 #define VFiPFFAT_SetEntry12NoPage  VFiPF_setFatEntry12  /* FAT12: write a 12-bit entry to the FAT */
 #define VFiPFFAT_SetEntry16NoPage  fn_800AFF28  /* FAT16: write a 16-bit entry to the FAT */
-#define VFiPFFAT_SetEntry32NoPage  fn_800B037C  /* FAT32: write a 28-bit entry to the FAT */
+#define VFiPFFAT_SetEntry32NoPage  setFatEntry32NoPage  /* FAT32: write a 28-bit entry to the FAT */
 
 /* Volume fields the FAT code reads (VFiPFVolume is described further down). */
 #define VF_VOL_CLUSTER_COUNT(v)    (*(u32 *)((u8 *)(v) + 0x34)) /* clusters the volume holds */
@@ -6128,7 +6128,7 @@ extern "C" s32 VFiPFFAT_ReadClusterPage(void *arg0, u32 arg1, s32 arg2, s32 *arg
 
 extern "C" s32 VFiPF_setFatEntry12(void *, s32, s32);
 extern "C" s32 fn_800AFF28(void *, s32, u16);
-extern "C" s32 fn_800B037C(void *, s32, s32);
+extern "C" s32 setFatEntry32NoPage(void *, s32, s32);
 /* Write one FAT entry of a file's cluster, and keep the file's chain cache in
  * step with it.
  *
@@ -6234,7 +6234,7 @@ extern "C" s32 VFiPFFAT_WriteCluster(void *object, s32 clusterNum, s32 chainPos,
 
 extern "C" s32 VFiPFFAT_SetEntry12Page(void *, s32, u32, void *);
 extern "C" s32 fn_800AFFE0(void *, s32, u16, void *, s32);
-extern "C" s32 fn_800B0488(void *, u32, u32, void *, s32);
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *, u32, u32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
 /* Write one FAT entry through a cache page, and keep the file's chain cache in
@@ -7183,7 +7183,7 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
         return ((s32 (*)(void *, s32))fn_800AFF28)(ctx, idx);
     case 2:
         if (value > 0xFFFFFFF) return 0x10;
-        return ((s32 (*)(void *, s32))fn_800B037C)(ctx, idx);
+        return ((s32 (*)(void *, s32))setFatEntry32NoPage)(ctx, idx);
     }
     return 0xF;
 }
@@ -7224,7 +7224,7 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
         break;
     case 2:
         if (entryValue > 0xFFFFFFF) result = 0x10;
-        else result = ((s32 (*)(void *, s32, u32))fn_800B037C)(volume, 0, entryValue);
+        else result = ((s32 (*)(void *, s32, u32))setFatEntry32NoPage)(volume, 0, entryValue);
         break;
     default:
         result = 0xF;
@@ -7245,7 +7245,7 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
         break;
     case 2:
         if (entryValue > 0xFFFFFFF) result = 0x10;
-        else result = ((s32 (*)(void *, s32, u32))fn_800B037C)(volume, 1, entryValue);
+        else result = ((s32 (*)(void *, s32, u32))setFatEntry32NoPage)(volume, 1, entryValue);
         break;
     default:
         result = 0xF;
@@ -7259,7 +7259,7 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
 s32 vfClearRootDirectory(void *);
 extern "C" s32 VFiPF_setFatEntry12(void *arg0, s32 arg1, s32 arg2);
 extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2);
-extern "C" s32 fn_800B037C(void *arg0, s32 arg1, s32 arg2);
+extern "C" s32 setFatEntry32NoPage(void *arg0, s32 arg1, s32 arg2);
 /* Clear the root directory as part of formatting: end the root directory's FAT
  * chain with the FAT type's end-of-chain value, flush the volume's FAT pages,
  * then claim a cache page, zero it and write it over every sector of the root
@@ -7922,7 +7922,7 @@ retryCheck:
  * The entry is read back first so the four reserved high bits are kept; the
  * new word, in the FAT's little-endian form, then goes into every FAT copy the
  * volume keeps, and the first error met is handed back (0 when all took it). */
-extern "C" s32 fn_800B037C(void *volume, s32 cluster, s32 value) {
+extern "C" s32 setFatEntry32NoPage(void *volume, s32 cluster, s32 value) {
     u8 *vol = (u8 *)volume;
     u32 entry;
     u32 entryByte = (u32)cluster << 2;
@@ -7947,7 +7947,7 @@ extern "C" s32 fn_800B037C(void *volume, s32 cluster, s32 value) {
     return saved;
 }
 
-extern "C" s32 fn_800B0488(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4) {
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4) {
     u8 *obj = (u8 *)arg0, *ctx = (u8 *)arg3;
     u32 bytes = arg1 << 2;
     u32 value = *(u32 *)(obj + 0x28) + (bytes >> obj[0x20]);
@@ -8065,11 +8065,11 @@ fetch:
 
 extern "C" void fn_800B0748(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
- * fn_800B5CB4: it sets up the manager block at vfManagerBlock (its list heads,
+ * initializeVfFileSystem: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
 void fn_800B0748(void) {
-    ((void (*)(void))fn_800B5CB4)();
+    ((void (*)(void))initializeVfFileSystem)();
 }
 
 extern "C" s32 VFiPFFILE_Cursor_AdvanceToRead(void *cursor, s32 byteCount, s32 startCluster) {
@@ -11306,7 +11306,7 @@ done:
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
+extern "C" s32 initializeVfFileSystem(u32 arg0, void *arg1) {
     s32 i;
 
     if (arg0 & 0x10000)
@@ -19099,7 +19099,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     s32 temp_r6;
     s32 *out = (s32 *)arg1;
 
-    fn_800C56A4(sp, (void *)arg0, 0);
+    permuteFftInput(sp, (void *)arg0, 0);
     fn_800C51BC(sp, sp + 16, (s32 *)lbl_8031D7C0);
     fn_800C5298(sp, sp + 8, (s32 *)((u8 *)lbl_8031D7C0 + 0x40));
     fn_800C5430(sp, sp + 4, (s32 *)((u8 *)lbl_8031D7C0 + 0x60));
@@ -19261,7 +19261,7 @@ extern "C" void fn_800C55D8(void *sumBlock, void *diffBlock, s32 *scalePtr) {
     }
 }
 
-extern "C" void fn_800C56A4(void *arg0, void *arg1, s32 arg2) {
+extern "C" void permuteFftInput(void *arg0, void *arg1, s32 arg2) {
     /* Copy 16 or 32 u32 words from src to dst in a fixed permuted order; arg2 == 1 copies only the first block. */
     s32 *dstWords = (s32 *)arg0;
     s32 *srcWords = (s32 *)arg1;

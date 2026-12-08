@@ -217,18 +217,18 @@ extern "C" void Clear__Q46nw4hbm2ut6detail12LinkListImplFv(void *self)
 }
 #pragma use_lmw_stmw off
 extern "C" void* Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void* arg0, void** arg1, void* arg2) {
-    extern const char lbl_80328680[1];
+    extern const char lbl_80328680[];
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-    const char (&name)[1] = *(const char (*)[1])lbl_80328680;
+    const char* file = lbl_80328680;
     void* node;
     void* prev;
-    if (arg2 == 0) Panic__Q26nw4hbm2dbFPCciPCce(name, 0x4A, name + 0x34);
+    if (arg2 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x4A, file + 0x34);
     node = *arg1;
-    if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(name, 0x4C, name + 0xFC);
+    if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x4C, file + 0xFC);
     prev = *(void**)((char*)node + 4);
-    if (prev == 0) Panic__Q26nw4hbm2dbFPCciPCce(name, 0x4F, name + 0x124);
-    if (*(void**)arg2 != 0) Panic__Q26nw4hbm2dbFPCciPCce(name, 0x51, name + 0x150);
-    if (*(void**)((char*)arg2 + 4) != 0) Panic__Q26nw4hbm2dbFPCciPCce(name, 0x52, name + 0x17C);
+    if (prev == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x4F, file + 0x124);
+    if (*(void**)arg2 != 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x51, file + 0x150);
+    if (*(void**)((char*)arg2 + 4) != 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x52, file + 0x17C);
     *(void**)arg2 = node;
     *(void**)((char*)arg2 + 4) = prev;
     *(void**)((char*)node + 4) = arg2;
@@ -240,17 +240,17 @@ extern "C" void* Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12
 extern "C" void* Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(int* arg0, void* arg1) {
     extern const char lbl_80328680[];
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-    const char (&file)[1] = *(const char (*)[1])lbl_80328680;
+    const char* file = lbl_80328680;
     void* next;
     void* prev;
-    if (*arg0 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x60, (const char*)file + 0x10);
-    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x61, (const char*)file + 0x34);
-    if (arg1 == (char*)arg0 + 4) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x62, (const char*)file + 0x58);
+    if (*arg0 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x60, file + 0x10);
+    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x61, file + 0x34);
+    if (arg1 == (char*)arg0 + 4) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x62, file + 0x58);
     next = *(void**)arg1;
     prev = *(void**)((char*)arg1 + 4);
-    if (next == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x65, (const char*)file + 0x80);
+    if (next == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x65, file + 0x80);
     *(void**)((char*)next + 4) = prev;
-    if (prev == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x67, (const char*)file + 0xA8);
+    if (prev == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x67, file + 0xA8);
     *(void**)prev = next;
     --*arg0;
     *(void**)arg1 = 0;
@@ -285,26 +285,28 @@ void nw4hbm::ut::List_Init(nw4hbm::ut::List *list, unsigned short linkOffset) {
     *(unsigned short *)((char *)list + 8) = 0;
 }
 
+#pragma push
+#pragma opt_propagation off
 void nw4hbm::ut::List_Append(nw4hbm::ut::List *list, void *item)
 {
   const char *file = lbl_80328828;
   if (list == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(file, 0x59, file + 0xC);
+    Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x59, file + 0xC);
   }
   if (item == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(file, 0x5A, file + 0x34);
+    Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x5A, file + 0x34);
   }
   if ((*((void **) list)) == 0)
   {
     if (list == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(file, 0x40, file + 0xC);
+      Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x40, file + 0xC);
     }
     if (item == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(file, 0x41, file + 0x34);
+      Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x41, file + 0x34);
     }
     u16 stride = *((u16 *) (((char *) list) + 0xA));
     void *node = ((char *) item) + stride;
@@ -317,20 +319,15 @@ void nw4hbm::ut::List_Append(nw4hbm::ut::List *list, void *item)
   }
   else
   {
-    volatile long stride = *((u16 *) (((char *) list) + 0xA));
-    void *tail = *((void **) (((char *) list) + 4));
-    void *node = ((char *) item) + stride;
-    *((void **) node) = tail;
-    *((void **) (((char *) node) + 4)) = 0;
-    *((void **) ((((char *) tail) + stride) + 4)) = item;
-    u16 count = *((u16 *) (((char *) list) + 8));
-    *((void **) (((char *) list) + 4)) = item;
-    *((u16 *) (((char *) list) + 8)) = count + 1;
+    ListLink *node = (ListLink *)((char *)item + list->nodeOffset);
+    node->prev = list->tail;
+    node->next = 0;
+    ((ListLink *)((char *)list->tail + list->nodeOffset))->next = item;
+    list->tail = item;
+    list->count++;
   }
 }
-
-#pragma push
-#pragma opt_propagation off
+#pragma pop
 void nw4hbm::ut::List_Remove(nw4hbm::ut::List* list, void* item) {
     const char* file = lbl_80328828;
     if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0xcb, file + 0xc);
@@ -1244,18 +1241,11 @@ void nw4hbm::ut::detail::ResFontBase::SetLineFeed(int lineFeed) {
 
 #pragma push
 #pragma scheduling off
-extern "C" s8 fn_8010B2BC(void *arg0) {
-    struct V { virtual u32 a0()=0; virtual u32 a1()=0; virtual u32 a2()=0; virtual u32 a3()=0; virtual u32 a4()=0; virtual u32 a5()=0; virtual u32 a6()=0; virtual u32 a7()=0; virtual u32 a8()=0; virtual u32 a9()=0; virtual u32 a10()=0; virtual u32 a11()=0; virtual u32 a12()=0; virtual u32 a13()=0; virtual u32 a14()=0; virtual u32 a15()=0; virtual u32 a16()=0; virtual u32 f()=0; };
-    u32 value = ((V *)arg0)->f();
-    volatile u8 c;
-    volatile u8 b;
-    volatile u8 a;
-    a = (u8)(value >> 24);
-    b = (u8)(value >> 16);
-    u8 t = (u8)(value >> 8);
-    s8 r = t;
-    c = t;
-    return r;
+extern "C" int fn_8010B2BC(void *arg0) {
+    struct S { s8 a; u8 b; u8 c; };
+    struct V { virtual S a0()=0; virtual S a1()=0; virtual S a2()=0; virtual S a3()=0; virtual S a4()=0; virtual S a5()=0; virtual S a6()=0; virtual S a7()=0; virtual S a8()=0; virtual S a9()=0; virtual S a10()=0; virtual S a11()=0; virtual S a12()=0; virtual S a13()=0; virtual S a14()=0; virtual S a15()=0; virtual S a16()=0; virtual S f()=0; };
+    S s = ((V *)arg0)->f();
+    return (s8)s.c;
 }
 #pragma pop
 extern "C" const char lbl_80329140[];
@@ -1715,12 +1705,12 @@ extern "C" s32 fn_8010C82C(s32 arg0, s32 arg1, void *arg2) {
 extern "C" s32 fn_8010CBAC(void *self, void *arg0, s32 arg1, void *arg2) {
  extern const char lbl_80329458[];
  extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*,int,const char*,...);
- extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(s32), GetLineHeight__Q36nw4hbm2ut10CharWriterCFv(s32);
+ extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(s32), fn_8010D9E4(s32);
  extern s32 GetFont__Q36nw4hbm2ut10CharWriterCFv_8010DB5C(s32), IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
  extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32,f32,f32); extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
  const char *base=lbl_80329458;
  s32 r4,r5,r6,r7,r8,r9,r10;
- u32 p=(u32)arg0, hi=p&0xFF000000;
+ register u32 p=(u32)arg0, hi=p&0xFF000000;
  r5=1; r6=1; r7=1; r8=1; r9=1; r10=1;
  if(hi!=0x80000000U && (p&0xFF800000)!=0x81000000U) r10=0;
  if(r10==0 && (p&0xF8000000)!=0x90000000U) r9=0;
@@ -1745,21 +1735,21 @@ extern "C" s32 fn_8010CBAC(void *self, void *arg0, s32 arg1, void *arg2) {
   *(f32*)((char*)arg0+8)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj);
   *(f32*)((char*)arg0+4)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(obj);
   r5=0; if(qi==0x80000000U || (q&0xFF800000)==0x81000000U || (q&0xF8000000)==0x90000000U || qi==0xC0000000U || (q&0xFF800000)==0xC1000000U || (q&0xF8000000)==0xD0000000U || (q&0xFFFFC000)==0xE0000000U) r5=1;
-  if(!r5) Panic__Q26nw4hbm2dbFPCciPCce(base,0xC3,base+0x40,arg2);
-  s32 o=*(s32*)q; f32 y=*(f32*)(q+8), w=GetLineHeight__Q36nw4hbm2ut10CharWriterCFv(o); SetCursor__Q36nw4hbm2ut10CharWriterFff(o,y,GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(o)+w);
+  if(r5 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base,0xC3,base+0x40,arg2);
+  s32 o=*(s32*)q; f32 y=*(f32*)(q+8), w=fn_8010D9E4((*(s32*)q)); SetCursor__Q36nw4hbm2ut10CharWriterFff(o,y,GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(o)+w);
   f32 left=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj);
   *(f32*)arg0=left; f32 right=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(obj)+GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(*(s32*)q);
   f32 t=*(f32*)((char*)arg0+4), b=*(f32*)((char*)arg0+8), x=right-t, z=b-left;
   *(f32*)((char*)arg0+4)=__fsel(x,t,right); *(f32*)arg0=__fsel(z,left,b); *(f32*)((char*)arg0+8)=__fsel(z,b,left); *(f32*)((char*)arg0+12)=__fsel(x,right,t); return 3;
  }
  case 9: {
-  s32 obj=*(s32*)q;
+  unsigned obj=*(s32*)q;
   *(f32*)arg0=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj);
   r5=0; if(qi==0x80000000U || (q&0xFF800000)==0x81000000U || (q&0xF8000000)==0x90000000U || qi==0xC0000000U || (q&0xFF800000)==0xC1000000U || (q&0xF8000000)==0xD0000000U || (q&0xFFFFC000)==0xE0000000U) r5=1;
   if(!r5) Panic__Q26nw4hbm2dbFPCciPCce(base,0xD3,base+0x40,arg2);
   s32 o=*(s32*)q;
   s32 font=GetFont__Q36nw4hbm2ut10CharWriterCFv_8010DB5C(o);
-  if(font>0) { f32 fw=IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(o)?GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(o):GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(o); f32 y=*(f32*)((char*)arg0+8); f32 width=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(o)-y; f32 step=(f32)font*fw; s32 n=(s32)(width/step); SetCursorX__Q36nw4hbm2ut10CharWriterFf(o,y+step*(f32)(n+1)); }
+  if(font>0) { f32 fw=IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(o)?GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(o):GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(o); f32 width=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(o)-*(f32*)(q+8); f32 step=(f32)font*fw; s32 n=(s32)(width/step); SetCursorX__Q36nw4hbm2ut10CharWriterFf(o,*(f32*)(q+8)+step*(f32)(n+1)); }
   *(f32*)((char*)arg0+8)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj); *(f32*)((char*)arg0+4)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(obj);
   f32 t=*(f32*)((char*)arg0+4), left=*(f32*)arg0, right=t+GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(obj), b=*(f32*)((char*)arg0+8), y=right-t, x=b-left;
   *(f32*)arg0=__fsel(x,left,b); *(f32*)((char*)arg0+8)=__fsel(x,b,left); *(f32*)((char*)arg0+4)=__fsel(y,t,right); *(f32*)((char*)arg0+12)=__fsel(y,right,t); return 1;
@@ -1849,15 +1839,17 @@ extern "C" s32 fn_8010D130(s32 arg0, s32 arg1, void *arg2) {
     }
 }
 #pragma opt_propagation reset
-extern "C" s32 fn_8010D4B0(const void *self, void *arg0, s32 arg1, void *arg2) {
+extern "C" s32 fn_8010D4B0(void *self, void *arg0, s32 arg1, void *arg2) {
+int __repair_literal;
+
  extern const char lbl_80329458[];
  extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*,int,const char*,...);
- extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(s32), GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(s32);
+ extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(s32), fn_80111C10(s32);
  extern s32 GetFont__Q36nw4hbm2ut10CharWriterCFv_801120E8(s32), IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
  extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32,f32,f32); extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
  const char *base=lbl_80329458;
  s32 r4,r5,r6,r7,r8,r9,r10;
- u32 p=(u32)arg0, hi=p&0xFF000000;
+ register u32 p=(u32)arg0, hi=p&0xFF000000;
  r5=1; r6=1; r7=1; r8=1; r9=1; r10=1;
  if(hi!=0x80000000U && (p&0xFF800000)!=0x81000000U) r10=0;
  if(r10==0 && (p&0xF8000000)!=0x90000000U) r9=0;
@@ -1866,7 +1858,9 @@ extern "C" s32 fn_8010D4B0(const void *self, void *arg0, s32 arg1, void *arg2) {
  if(r7==0 && (p&0xF8000000)!=0xD0000000U) r6=0;
  if(r6==0 && (p&0xFFFFC000)!=0xE0000000U) r5=0;
  if(r5==0) Panic__Q26nw4hbm2dbFPCciPCce(base,0x84,base+0x78,arg0);
- if(arg1>=32) Panic__Q26nw4hbm2dbFPCciPCce(base,0x85,base+0x18);
+__repair_literal = 32;
+
+ if(arg1>=__repair_literal) Panic__Q26nw4hbm2dbFPCciPCce(base,0x85,base+0x18);
  u32 q=(u32)arg2, qi=q&0xFF000000; s32 a4,a5,a6,a7,a8,a9;
  a9=a8=a7=a6=a5=a4=1;
  if(qi!=0x80000000U && (q&0xFF800000)!=0x81000000U) a9=0;
@@ -1882,21 +1876,21 @@ extern "C" s32 fn_8010D4B0(const void *self, void *arg0, s32 arg1, void *arg2) {
   *(f32*)((char*)arg0+8)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj);
   *(f32*)((char*)arg0+4)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(obj);
   r5=0; if(qi==0x80000000U || (q&0xFF800000)==0x81000000U || (q&0xF8000000)==0x90000000U || qi==0xC0000000U || (q&0xFF800000)==0xC1000000U || (q&0xF8000000)==0xD0000000U || (q&0xFFFFC000)==0xE0000000U) r5=1;
-  if(!r5) Panic__Q26nw4hbm2dbFPCciPCce(base,0xC3,base+0x40,arg2);
-  s32 o=*(s32*)q; f32 y=*(f32*)(q+8), w=GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(o); SetCursor__Q36nw4hbm2ut10CharWriterFff(o,y,GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(o)+w);
+  if(r5 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base,0xC3,base+0x40,arg2);
+  s32 o=*(s32*)q; f32 y=*(f32*)(q+8), w=fn_80111C10((*(s32*)q)); SetCursor__Q36nw4hbm2ut10CharWriterFff(o,y,GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(o)+w);
   f32 left=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj);
   *(f32*)arg0=left; f32 right=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(obj)+GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(*(s32*)q);
   f32 t=*(f32*)((char*)arg0+4), b=*(f32*)((char*)arg0+8), x=right-t, z=b-left;
   *(f32*)((char*)arg0+4)=__fsel(x,t,right); *(f32*)arg0=__fsel(z,left,b); *(f32*)((char*)arg0+8)=__fsel(z,b,left); *(f32*)((char*)arg0+12)=__fsel(x,right,t); return 3;
  }
  case 9: {
-  s32 obj=*(s32*)q;
+  unsigned obj=*(s32*)q;
   *(f32*)arg0=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj);
   r5=0; if(qi==0x80000000U || (q&0xFF800000)==0x81000000U || (q&0xF8000000)==0x90000000U || qi==0xC0000000U || (q&0xFF800000)==0xC1000000U || (q&0xF8000000)==0xD0000000U || (q&0xFFFFC000)==0xE0000000U) r5=1;
   if(!r5) Panic__Q26nw4hbm2dbFPCciPCce(base,0xD3,base+0x40,arg2);
   s32 o=*(s32*)q;
   s32 font=GetFont__Q36nw4hbm2ut10CharWriterCFv_801120E8(o);
-  if(font>0) { f32 fw=IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(o)?GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(o):GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(o); f32 y=*(f32*)((char*)arg0+8); f32 width=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(o)-y; f32 step=(f32)font*fw; s32 n=(s32)(width/step); SetCursorX__Q36nw4hbm2ut10CharWriterFf(o,y+step*(f32)(n+1)); }
+  if(font>0) { f32 fw=IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(o)?GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(o):GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(o); f32 width=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(o)-*(f32*)(q+8); f32 step=(f32)font*fw; s32 n=(s32)(width/step); SetCursorX__Q36nw4hbm2ut10CharWriterFf(o,*(f32*)(q+8)+step*(f32)(n+1)); }
   *(f32*)((char*)arg0+8)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(obj); *(f32*)((char*)arg0+4)=GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(obj);
   f32 t=*(f32*)((char*)arg0+4), left=*(f32*)arg0, right=t+GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(obj), b=*(f32*)((char*)arg0+8), y=right-t, x=b-left;
   *(f32*)arg0=__fsel(x,left,b); *(f32*)((char*)arg0+8)=__fsel(x,b,left); *(f32*)((char*)arg0+4)=__fsel(y,t,right); *(f32*)((char*)arg0+12)=__fsel(y,right,t); return 1;

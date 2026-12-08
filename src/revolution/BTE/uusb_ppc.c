@@ -445,7 +445,7 @@ static void uusb_WriteCtrlDataCB(long result, void* p_data)
         return;
 
     p_buf = GKI_dequeue(&usb.intr_buffer_q);
-    p_buffer = (UINT8*)(p_buf + 1) + p_buf->offset;
+    p_buffer = (UINT8*)(p_buf + 1) + (u16)p_buf->offset;
 
     ret = IUSB_WriteCtrlMsgAsync(usb.fd, 0x20, 0, 0, 0, p_buf->len, p_buffer, uusb_WriteCtrlDataCB, p_buf);
 

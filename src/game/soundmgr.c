@@ -4,7 +4,7 @@
 // (+ .ctors slot 0x802ED37C) remains in auto/text_80208A10_.c pending promotion.
 extern void *operatorNewArray(signed long, const char *);
 extern void SoundMgr_setSlotData(void *, void *, signed long);
-extern void fn_80127CF4(void *, const char *, signed long);
+extern void addBgObject(void *, const char *, signed long);
 extern void *memset(void *, int, unsigned long);
 extern char lbl_8033BEE8[];
 extern char lbl_8033BDD8[];
@@ -202,7 +202,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     object->slots[7].ptr = object->fieldC;
     object->slots[8].ptr = object->fieldC;
     object->field8 = i;
-    fn_80127CF4(object, lbl_8033BDF0, i);
+    addBgObject(object, lbl_8033BDF0, i);
     object->field4 = ((struct Callback *)arg1)->f4();
     return arg0;
 }
@@ -212,7 +212,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
 extern void fn_80207DE0(void*);
 extern void Abend_Log(const char*, ...);
 extern void fn_80128670(void);
-extern void fn_80127E28(void*);
+extern void removeBgObject(void*);
 extern char lbl_8033BE08[];
 extern char lbl_8033BEE8[];
 #pragma push
@@ -252,7 +252,7 @@ extern char lbl_8033BEE8[];
         ptr = *(void**)((char*)self + 0x90);
         *(signed long*)((char*)self + 0x10) = 0;
         if (ptr != 0) ((Obj*)ptr)->f7();
-        fn_80127E28(self);
+        removeBgObject(self);
         *(char*)((char*)self + 4) = 0;
         if (shouldFree > 0) ((void (*)(void*))fn_80128668)(self);
     }
@@ -492,7 +492,6 @@ void fn_80207F34(void *arg0)
   }
   memset(sel, 0, 0x24);
   {
-    SlotLimits *entry = (SlotLimits *) (((char *) lbl_802F9DC8) + off);
     do
     {
       done = 1;
@@ -502,24 +501,25 @@ void fn_80207F34(void *arg0)
         signed long c = counts[row];
         if (c)
         {
+          SlotLimits *entry = (SlotLimits *) (((char *) lbl_802F9DC8) + off);
           signed long lim = entry->lim[row];
           take = rem;
           if (lim < rem)
           {
             take = lim;
           }
-          if (!(c > take))
-          {
-            sel[row] += c;
-            rem -= counts[row];
-            counts[row] = 0;
-          }
-          else
+          if (c > take)
           {
             done = 0;
             rem -= take;
             counts[row] = counts[row] - sel[row];
             sel[row] = sel[row] + ((unsigned) take);
+          }
+          else
+          {
+            sel[row] += c;
+            rem -= counts[row];
+            counts[row] = 0;
           }
         }
         ++row;
@@ -530,10 +530,10 @@ void fn_80207F34(void *arg0)
   }
   {
     char *p3 = obj + 0x14;
-    for (row = 0; 0 < 9; row++)
+    for (row = 0; row < 9; row++)
     {
       register signed long n = *((signed long *) (p3 + 4));
-      for (j = 0; ((int) 0) < n; j++)
+      for (j = 0; ((int) j) < n; j++)
       {
         char *item = *((char **) ((*((char **) p3)) + (j * 4)));
         if ((*((unsigned char *) (item + 0x18))) != 0)

@@ -88,14 +88,9 @@ void fn_80238BF4(const void *arg0, const u8 *arg1) {
 
     record = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) + (*(u16 *)arg1 * 0x28);
     color = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x20) + (*(u16 *)(arg1 + 2) * 8);
-    pointOffset = 0;
-    recordOffset = 0;
-    count = 0;
     for (count = 0; count < record[2]; count++) {
-        u8 *vertex = record + recordOffset;
-        f32 x = *(f32 *)(vertex + 8);
-        f32 y = *(f32 *)(vertex + 0xC);
-        recordOffset += 8;
+        f32 x = *(f32 *)(record + count * 8 + 8);
+        f32 y = *(f32 *)(record + count * 8 + 0xC);
         points[count][0] = *(f32 *)(arg1 + 0x14) + (x * *(f32 *)(arg1 + 4) + y * *(f32 *)(arg1 + 0xC));
         points[count][1] = *(f32 *)(arg1 + 0x18) + (x * *(f32 *)(arg1 + 8) + y * *(f32 *)(arg1 + 0x10));
         points[count][2] = 0.0f;
@@ -143,9 +138,7 @@ void fn_80238FCC(u32 arg0, u32 arg1) {
     u8 *entry = (u8 *)(*(s32 *)(data + 0x24) + (s32)((arg1 % (u32)stride) * 0xC));
     s32 i = 0;
     while (i < *(u16 *)entry) {
-        void *temp;
-        temp = (void *)arg0;
-        fn_80238BF4(temp, *(u8 **)(entry + 8) + offset);
+        fn_80238BF4((void *)arg0, *(u8 **)(entry + 8) + offset);
         offset += 0x1C;
         i++;
     }

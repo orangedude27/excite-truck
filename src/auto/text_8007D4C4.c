@@ -1232,7 +1232,7 @@ extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
 /* Debug printf stub for this unit/build: discards formatted output. */
-void DBPrintf_80068D68(const char *fmt, ...) {
+void WPADDbgPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
 
@@ -12767,9 +12767,9 @@ tBTM_STATUS BTM_ChangeEScoLinkParms(u16 sco_inx, tBTM_CHG_ESCO_PARAMS *p_parms) 
     wrong_mode:
         return BTM_WRONG_MODE;
     }
-    p_setup = p_sco + 0x1868;
     if (*(u8 *)(p_sco + 0x1882) == 0 || lbl_803C0F78[0x1908] == 0) {
         *(u16 *)(p_setup + 0xC) = (*(u16 *)(pp + 2) & (*(u16 *)(lbl_803C0F78 + 0x656) & 7));
+        p_setup = p_sco + 0x1868;
         if (lbl_803C0F78[0x27C0] >= 3) {
             fn_8007096C(0xD0002, strBase + 0x248, *(u16 *)(p_sco + 0x185E), *(u16 *)(p_setup + 0xC));
         }

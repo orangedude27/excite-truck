@@ -216,9 +216,12 @@ test:
 #pragma scheduling on
 void fn_8028DF58(void) {
     char *base = (char *)&lbl_804B34B0;
-    fn_8028ED74(base);
-    do { fn_8028ED74(base + 0x104); } while (0);
-    fn_8028EE1C(base + 0x208);
+    char *p = base;
+    fn_8028ED74(*(char (*)[0x104])&lbl_804B34B0);
+    p += 0x104;
+    fn_8028ED74(p);
+    p += 0x104;
+    fn_8028EE1C(p);
     lbl_8055F740 = 0;
     lbl_8055F744 = 1;
     lbl_8055F748 = 0;
@@ -458,7 +461,7 @@ void fn_8028E58C(void *emitter, int posA, float *basePos, float angle) {
 extern void fn_8028FC40(void *, int, float *, float);
 /* Forwarder: emit a particle from the emitter when its index range and probability
    allow it, applying the given angle offset (fn_8028FC40). */
-void fn_8028E590(void *emitter, int param, float *basePos, float angleOffset) {
+void emitEffectEntryJittered(void *emitter, int param, float *basePos, float angleOffset) {
     fn_8028FC40(emitter, param, basePos, angleOffset);
 }
 
@@ -1118,25 +1121,20 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
 }
 #pragma pop
 int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
-char *__repair_addr;
-
+    EfEffect *e0 = (EfEffect *)arg0;
+    EfEffect *e1 = (EfEffect *)arg1;
     int count;
     void *buffer;
     void *result;
 
     ((int (*)(void *))clearEffectArgs)(arg0);
     ((void (*)(void *, void *))initEffectFromArgs)(arg0, arg1);
-__repair_addr = (char *)((char *)arg1 + 4);
-
-    count = *(int *)(__repair_addr);
+    count = e1->emitterCount;
     buffer = operatorNewArray(count * 0x28 + 0x10, lbl_80348FC4);
-    result = fn_8002F37C(buffer, (void *)fn_8028F854, 0, 0x28, (*(int *)((char *)arg1 + 4)));
-    *(void **)((char *)arg0 + 0x8c) = result;
-    {
-        int tmp = count;
-        *(int *)((char *)arg0 + 0x98) = tmp;
-    }
-    *(void **)((char *)arg0 + 0xa4) = (void *)RegisterTextureByName(arg2, 0);
+    result = fn_8002F37C(buffer, (void *)fn_8028F854, 0, 0x28, e1->emitterCount);
+    e0->particles = result;
+    e0->poolCount = count;
+    e0->texHandle = (int)RegisterTextureByName(arg2, 0);
     return (int)arg0;
 }
 #pragma pop
@@ -1316,7 +1314,7 @@ void fn_8028FB98(void *emitter, int posA, float *basePos, float spread) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern float fn_80287BC8(float, float);
+extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -1337,7 +1335,7 @@ void fn_8028FC40(void *emitter, int param, float *basePos, float angleOffset) {
                     *(float *)((char *)emitter + 0x28), lbl_80564424);
         range = *(float *)((char *)emitter + 0x2C);
         appendParticleEntry(emitter, param, pos,
-                    angleOffset + fn_80287BC8(-range, range),
+                    angleOffset + randFloatBetween(-range, range),
                     lbl_80564424);
     }
 }
@@ -1640,7 +1638,7 @@ void fn_80290160(void *arg0, void *arg1, void *arg2, float farg0)
   ac = *((volatile float *) (((char *) arg2) + 8));
   ad = s * y;
   ae = u * y;
-  new_var = x * y; af = new_var;
+  af = (new_var = x * y);
   ag = v * ab;
   ah = ae * farg0;
   spill8 = ae;
@@ -1661,21 +1659,35 @@ extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern float PSVECDotProduct(float *, float *);
 #pragma push
 #pragma processor 750
+#pragma use_lmw_stmw off
+#pragma scheduling on
 void fn_80290224(void *arg0, void *arg1, int arg2) {
-    struct { EfVtx v[32]; short idx[48]; } buf;
-    volatile int count;
-    int n;
-    int i;
-    EfVec pos;
+    typedef struct {
+        EfMtx3 m;
+        EfVec p;
+    } EfCam;
+    typedef struct {
+        float x, y, z;
+        unsigned int color;
+    } BufVtxHead;
+    typedef struct {
+        BufVtxHead h;
+        float u, v;
+    } BufVtx;
+    struct {
+        BufVtx v[32];
+        short idx[48];
+        int count;
+    } buf;
+    EfVtx q[4];
+    EfCam cam;
     EfVec dsub;
     EfVec dadd;
-    EfMtx3 mtx;
-    EfVec campos;
+    EfVec pos;
     EfVec dir;
-    EfVtx q[4];
+    int i;
     char *p;
-    float one;
-    float t, tm, k, alpha, h, nh;
+    float t, tm, k, alpha, nh, one, h;
     int r, g, b, a;
 
     {
@@ -1696,69 +1708,90 @@ void fn_80290224(void *arg0, void *arg1, int arg2) {
         buf.idx[i * 6 + 4] = i * 4 + 2;
         buf.idx[i * 6 + 5] = i * 4 + 3;
     }
-    count = 0;
+    buf.count = 0;
     p = (char *)arg1;
-    for (n = 0; n < arg2; n++, p += 0x28) {
+    for (i = 0; i < arg2; i++, p += 0x28) {
         float *bb;
         float fa, fb, fc, fd;
         unsigned int col;
+        unsigned char cr, cg, cb;
         t = one - *(float *)(p + 0x18);
-        h = lbl_8056444C * (*(float *)((char *)arg0 + 0x54) + *(float *)((char *)arg0 + 0x50) * t
-              + lbl_8056444C * *(float *)((char *)arg0 + 0x4c) * (t * t));
+        h = 0.5f * (*(float *)((char *)arg0 + 0x54) + *(float *)((char *)arg0 + 0x50) * t
+              + 0.5f * *(float *)((char *)arg0 + 0x4c) * (t * t));
         k = t * *(float *)((char *)arg0 + 0xa0);
         fn_80290160(arg0, &pos, p, t);
         bb = (float *)DrawList_getCurrentMatrix();
-        mtx = *(EfMtx3 *)bb;
-        campos = *(EfVec *)(bb + 9);
-        dir.x = campos.x - pos.x;
-        dir.y = campos.y - pos.y;
-        dir.z = campos.z - pos.z;
-        {
-            float c0 = *(float *)((char *)arg0 + 0x3c);
-            float c1 = *(float *)((char *)arg0 + 0x40);
-            tm = c1 + (PSVECDotProduct((float *)&dir, (float *)&dir) / (lbl_80564424 + c0 * c0)) * (lbl_80564424 - c1);
-        }
-        if (lbl_80564424 < tm) tm = lbl_80564424;
-        if (!(tm > lbl_80564420)) tm = lbl_80564420;
-        r = (int)(lbl_8056445C * (*(float *)((char *)arg0 + 0x74) + *(float *)((char *)arg0 + 0x70) * k));
-        r = r > 0 ? r : 0; if (r > 255) r = 255;
-        g = (int)(lbl_8056445C * (*(float *)((char *)arg0 + 0x6c) + *(float *)((char *)arg0 + 0x68) * k));
-        g = g > 0 ? g : 0; if (g > 255) g = 255;
-        b = (int)(lbl_8056445C * (*(float *)((char *)arg0 + 0x64) + *(float *)((char *)arg0 + 0x60) * k));
-        b = b > 0 ? b : 0; if (b > 255) b = 255;
-        alpha = lbl_8056445C * (*(float *)((char *)arg0 + 0x5c) + *(float *)((char *)arg0 + 0x58) * k);
+        cam = *(EfCam *)bb;
+        dir.x = cam.p.x - pos.x;
+        dir.y = cam.p.y - pos.y;
+        dir.z = cam.p.z - pos.z;
+        tm = *(float *)((char *)arg0 + 0x40)
+             + (PSVECDotProduct((float *)&dir, (float *)&dir)
+                / (1.0f + *(float *)((char *)arg0 + 0x3c) * *(float *)((char *)arg0 + 0x3c)))
+               * (1.0f - *(float *)((char *)arg0 + 0x40));
+        if (1.0f < tm) tm = 1.0f;
+        tm = tm > 0.0f ? tm : 0.0f;
+        r = (int)(255.0f * (*(float *)((char *)arg0 + 0x74) + *(float *)((char *)arg0 + 0x70) * k));
+        r = r > 0 ? r : 0; r = r < 255 ? r : 255;
+        cr = r;
+        g = (int)(255.0f * (*(float *)((char *)arg0 + 0x6c) + *(float *)((char *)arg0 + 0x68) * k));
+        g = g > 0 ? g : 0; g = g < 255 ? g : 255;
+        cg = g;
+        b = (int)(255.0f * (*(float *)((char *)arg0 + 0x64) + *(float *)((char *)arg0 + 0x60) * k));
+        b = b > 0 ? b : 0; b = b < 255 ? b : 255;
+        cb = b;
+        alpha = 255.0f * (*(float *)((char *)arg0 + 0x5c) + *(float *)((char *)arg0 + 0x58) * k);
         a = (int)(*(float *)(p + 0x24) * (tm * alpha));
-        a = a > 0 ? a : 0; if (a > 255) a = 255;
-        col = (a << 24) | ((b & 0xff) << 16) | ((g & 0xff) << 8) | (r & 0xff);
-        {
-            unsigned char fl = *(unsigned char *)(p + 0x1c);
-            int ia = ((fl + 1) & 2) >> 1;
-            int ib = (fl >> 1) & 1;
-            fa = (float)ia; fb = (float)ib; fc = (float)(1 - ib); fd = (float)(1 - ia);
-        }
+        a = a > 0 ? a : 0; a = a < 255 ? a : 255;
+        col = (a << 24) | (cb << 16) | (cg << 8) | cr;
         nh = -h;
         q[0].x = pos.x + dsub.x * h; q[0].y = pos.y + dsub.y * h; q[0].z = pos.z + dsub.z * h;
         q[1].x = pos.x + dadd.x * h; q[1].y = pos.y + dadd.y * h; q[1].z = pos.z + dadd.z * h;
         q[2].x = pos.x + dsub.x * nh; q[2].y = pos.y + dsub.y * nh; q[2].z = pos.z + dsub.z * nh;
         q[3].x = pos.x + dadd.x * nh; q[3].y = pos.y + dadd.y * nh; q[3].z = pos.z + dadd.z * nh;
         q[0].color = q[1].color = q[2].color = q[3].color = col;
-        q[0].u = fa; q[0].v = fb;
-        q[1].u = fc; q[1].v = fa;
-        q[2].u = fd; q[2].v = fc;
-        q[3].u = fb; q[3].v = fd;
-        if (count >= 8) {
-            DrawList_SubmitTriangles(buf.v, count * 4, buf.idx, count * 6);
-            count = 0;
+        {
+            unsigned char fl = *(unsigned char *)(p + 0x1c);
+            int ia = ((fl + 1) & 2) >> 1;
+            int ib = (fl >> 1) & 1;
+            q[0].u = q[1].v = (float)ia;
+            q[0].v = q[3].u = (float)ib;
+            q[1].u = q[2].v = (float)(1 - ib);
+            q[2].u = q[3].v = (float)(1 - ia);
         }
-        buf.v[count * 4 + 0] = q[0];
-        buf.v[count * 4 + 1] = q[1];
-        buf.v[count * 4 + 2] = q[2];
-        buf.v[count * 4 + 3] = q[3];
-        count++;
+        if (buf.count >= 8) {
+            DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
+            buf.count = 0;
+        }
+        {
+            BufVtx *dst = &buf.v[buf.count * 4 + 0];
+            dst->h = *(BufVtxHead *)&q[0];
+            dst->u = q[0].u;
+            dst->v = q[0].v;
+        }
+        {
+            BufVtx *dst = &buf.v[buf.count * 4 + 1];
+            dst->h = *(BufVtxHead *)&q[1];
+            dst->u = q[1].u;
+            dst->v = q[1].v;
+        }
+        {
+            BufVtx *dst = &buf.v[buf.count * 4 + 2];
+            dst->h = *(BufVtxHead *)&q[2];
+            dst->u = q[2].u;
+            dst->v = q[2].v;
+        }
+        {
+            BufVtx *dst = &buf.v[buf.count * 4 + 3];
+            dst->h = *(BufVtxHead *)&q[3];
+            dst->u = q[3].u;
+            dst->v = q[3].v;
+        }
+        buf.count++;
     }
-    if (count > 0) {
-        DrawList_SubmitTriangles(buf.v, count * 4, buf.idx, count * 6);
-        count = 0;
+    if (buf.count > 0) {
+        DrawList_SubmitTriangles(buf.v, buf.count * 4, buf.idx, buf.count * 6);
+        buf.count = 0;
     }
 }
 #pragma pop

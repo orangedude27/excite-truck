@@ -7,10 +7,10 @@ extern char lbl_8055E7D0;
 extern s32 lbl_8055E7D8;
 extern s32 lbl_8055E7DC;
 
-#pragma scheduling off
+#pragma push
+#pragma scheduling 603
 void fn_801CB2A4(void) {
     fn_8000D838(&lbl_8055E7D0);
-    lbl_8055E7DC = 0x7F000000;
-    lbl_8055E7D8 = -65536;
+    *(u64 *)&lbl_8055E7D8 = 0xFFFF00007F000000ULL;
 }
-#pragma scheduling reset
+#pragma pop

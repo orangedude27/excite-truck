@@ -164,8 +164,9 @@ extern "C" void fn_801D4734(void) {
     void *obj;
     void *manager;
     Mgr *m;
+    int zero = 0;
     lbl_8055E954 = 1;
-    obj = fn_802077A4(&base[0], 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
+    obj = fn_802077A4(&base[zero], 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
     *(void **)lbl_804422F0 = obj;
     if (obj != 0) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
@@ -1985,7 +1986,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         virtual Vec3 vector2(char *, Vec3 = Vec3(f32Zero, f32Zero, f32Zero));
     };
     char *base = &lbl_80338460;
-    unsigned int id;
+    int id;
     Dummy *obj = (Dummy *)object;
     float first;
     float second;
@@ -2358,7 +2359,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern float f32Zero;
     extern float lbl_80562AEC;
     extern int createSoundObject(char *, int);
-    extern void fn_802E30C8(char *);
+    extern void Abend_Log(char *);
     Dummy *obj;
     char *src;
     int remaining;
@@ -2367,7 +2368,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
 
     obj = (Dummy *)arg1;
     if (obj->check(&lbl_8055AC80) == 0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(lbl_80338888);
+        ((void (*)(const char *, ...))Abend_Log)(lbl_80338888);
         return 0;
     }
     src = obj->get(&lbl_8055AC80);
@@ -2387,12 +2388,9 @@ copy_done:
     second = -1.0f;
     *(float *)((char *)arg0 + 0x30) = obj->value(&lbl_8055ACB0, second);
     *(float *)((char *)arg0 + 0x2C) = 0.0f;
-    {
-        char *sfx = lbl_803388C8;
-        *(int *)((char *)arg0 + 4) = 1;
-        *((char *)arg0 + 0x34) = 0;
-        *(int *)((char *)arg0 + 0x38) = createSoundObject(sfx, 1);
-    }
+    *(int *)((char *)arg0 + 4) = 1;
+    *((char *)arg0 + 0x34) = 0;
+    *(int *)((char *)arg0 + 0x38) = createSoundObject(lbl_803388C8, 1);
     return 1;
 }
 
@@ -2929,13 +2927,14 @@ extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
     Manager *obj = (Manager *)arg1;
     char *base = &lbl_80338460;
     const char *name;
-    int index;
+    int index, initial = 0;
     float value;
-    char *key = &lbl_80338460;
-    *(int *)((char *)arg0 + 4) = 0;
+    int *temp;
+    int *temp_b1;
+    temp = (int *)((char *)arg0 + 4);
+    *temp_b1 = initial;
     *(int *)((char *)arg0 + 8) = -1;
-    key += 0x994;
-    if (obj->has(key)) {
+    if (obj->has(base + 0x994)) {
         name = obj->name(base + 0x994);
         *(void **)((char *)arg0 + 4) = fn_801D9A54(name);
         if (*(void **)((char *)arg0 + 4) == 0) {

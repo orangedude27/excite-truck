@@ -30,6 +30,10 @@ typedef enum {
 
 typedef enum { EXI_CHAN_0, EXI_CHAN_1, EXI_CHAN_2, EXI_MAX_CHAN } EXIChannel;
 
+/* The three device slots of a channel.  EXI_DEV_EXT is the plug-in port; the
+   other two are built in.  EXIInit() reads the ID of channel 0's EXI_DEV_NET
+   device (its "serial port 1", which the barnacle debug interface is reached
+   through) into IDSerialPort1, and EXIGetID() answers that pair from the cache. */
 typedef enum { EXI_DEV_EXT, EXI_DEV_INT, EXI_DEV_NET, EXI_MAX_DEV } EXIDev;
 
 typedef enum { EXI_READ, EXI_WRITE, EXI_TYPE_2, EXI_MAX_TYPE } EXIType;

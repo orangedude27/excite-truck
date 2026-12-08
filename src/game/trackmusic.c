@@ -1155,10 +1155,8 @@ extern "C" void fn_8021095C(void) {
         }
         w = layout->entry(base + 0xB8);
         if (w != 0) {
-            sel = 0;
-            if (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 0) sel = 1;
-            pic = 6;
-            if (sel) pic = 3;
+            sel = (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 0) ? 1 : 0;
+            pic = (sel) ? 3 : 6;
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xC8));
             COPY_ENTRY(h0, w);
             if (sel) h0.f18 = color;
@@ -1166,10 +1164,8 @@ extern "C" void fn_8021095C(void) {
         }
         w = layout->entry(base + 0xD4);
         if (w != 0) {
-            sel = 0;
-            if (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 1) sel = 1;
-            pic = 6;
-            if (sel) pic = 3;
+            sel = (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 1) ? 1 : 0;
+            pic = (sel) ? 3 : 6;
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xE8));
             COPY_ENTRY(h1, w);
             if (sel) h1.f18 = color;
@@ -1178,10 +1174,8 @@ extern "C" void fn_8021095C(void) {
         if (fn_8020F6F8() > 0) {
             w = layout->entry(base + 0xF8);
             if (w != 0) {
-                sel = 0;
-                if (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 0) sel = 1;
-                pic = 6;
-                if (sel) pic = 3;
+                sel = (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 0) ? 1 : 0;
+                pic = (sel) ? 3 : 6;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x104));
                 COPY_ENTRY(h2, w);
                 if (sel) h2.f18 = color;
@@ -1189,10 +1183,8 @@ extern "C" void fn_8021095C(void) {
             }
             w = layout->entry(base + 0x110);
             if (w != 0) {
-                sel = 0;
-                if (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 1) sel = 1;
-                pic = 6;
-                if (sel) pic = 3;
+                sel = (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 1) ? 1 : 0;
+                pic = (sel) ? 3 : 6;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x120));
                 COPY_ENTRY(h3, w);
                 if (sel) h3.f18 = color;

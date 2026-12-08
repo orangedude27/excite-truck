@@ -5,8 +5,11 @@ extern char lbl_8055F798[4];
 extern float lbl_8055F7A0;
 extern float lbl_8056458C;
 void fn_8000D838(void *);
-#pragma scheduling 603
+#pragma push
+#pragma cplusplus on
 void fn_80297D30(void) {
     fn_8000D838(&lbl_8055F798);
     lbl_8055F7A0 = lbl_8056458C;
 }
+#pragma cplusplus off
+#pragma pop

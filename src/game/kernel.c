@@ -517,7 +517,8 @@ void fn_802E27B8(void *ring) {
 #undef slotCount
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling on
 void fn_802E27F0(void) {
     extern char lbl_8034CD00[];
     int local[2];
@@ -538,7 +539,7 @@ void fn_802E27F0(void) {
         (int *)((char *)(*(int **)((char *)sStackGuardInfo + 4)) +
                 (-(count - 1) * 4));
 }
-#pragma scheduling on
+#pragma pop
 /* At shutdown, scan stack-guard words from deepest to shallowest and report
  * measured stack usage at the first guard word whose magic value was overwritten. */
 void KERNEL_ReportStackUsage(void) {
@@ -585,7 +586,7 @@ void fn_802E2A58(void) {}
 
 extern void OSInit(void);
 extern void LCEnable(void);
-extern void fn_8005954C(void);
+extern void initializeVI(void);
 extern void fn_802E77A8(void);
 extern void fn_802E3498(void);
 extern void fn_801293B4(void);
@@ -593,9 +594,9 @@ extern void Abend_InitLog(void);
 extern void fn_802E2A54(void);
 extern void fn_8012820C(int);
 extern void ConfigReadSystemSettings(void);
-extern void fn_802E7318(void);
+extern void StreamBegin(void);
 extern void fn_802E46B0(void);
-extern void fn_80127C8C(void);
+extern void initBgTasks(void);
 extern void fn_802E8CA8(void);
 extern void fn_80127538(void);
 extern void fn_80129790(void);
@@ -606,7 +607,7 @@ extern void fn_802CF600(void);
 extern void initHomeButtonChannel2(void);
 extern void KERNEL_ReadStartupCalendar(void *);
 extern void fn_802E27F0(void);
-extern void fn_80127C90(void *, void *);
+extern void addBgCallback(void *, void *);
 extern char lbl_8034CCE0[];
 
 /* The halfword-packed calendar KERNEL_ReadStartupCalendar writes (struct OSTimeCalendar above
@@ -641,7 +642,7 @@ int KERNEL_Init(void) {
     struct StartupCalendar startTime;
     char * const base = lbl_8034CCE0;
     OSInit();
-    fn_8005954C();
+    initializeVI();
     LCEnable();
     fn_802E77A8();
     fn_802E3498();
@@ -650,9 +651,9 @@ int KERNEL_Init(void) {
     fn_802E2A54();
     fn_8012820C(0x02000000);
     ConfigReadSystemSettings();
-    fn_802E7318();
+    StreamBegin();
     fn_802E46B0();
-    fn_80127C8C();
+    initBgTasks();
     fn_802E8CA8();
     fn_80127538();
     fn_80129790();
@@ -665,11 +666,11 @@ int KERNEL_Init(void) {
     Abend_Log(KERNEL_DATE_FORMAT, startTime.month, startTime.day, startTime.year, startTime.weekDay);
     Abend_Log(KERNEL_TIME_FORMAT, startTime.hour, startTime.minute, startTime.second);
     fn_802E27F0();
-    fn_80127C90(fn_802E2A1C, KERNEL_STACK_CHECK_NAME);
+    addBgCallback(fn_802E2A1C, KERNEL_STACK_CHECK_NAME);
     return 1;
 }
 extern void DCStoreRange(void *, int);
-extern void fn_80127D58(void *);
+extern void removeBgCallback(void *);
 extern void KERNEL_ReportStackUsage(void);
 extern void fn_802EC7AC(void);
 extern void fn_802CFBA8(void);
@@ -679,7 +680,7 @@ extern void Spu_Shutdown(void);
 extern void fn_80129864(void);
 extern void Profiler_PrintCountersReport(void);
 extern void NandSaveShutdown(void);
-extern void fn_80127EF8(void);
+extern void reportLeakedBgHooks(void);
 extern void fn_802E46E4(void);
 extern void StreamEnd(void);
 extern void ConfigShutdown(void);
@@ -696,7 +697,7 @@ extern void fn_80004E20(void);
 extern void KERNEL_Shutdown(void);
 /* Shut down every engine/kernel subsystem in reverse startup order; unregister the stack-overrun check first. */
 void KERNEL_Shutdown(void) {
-    fn_80127D58((void *)fn_802E2A1C); /* unregister stack check callback */
+    removeBgCallback((void *)fn_802E2A1C); /* unregister stack check callback */
     KERNEL_ReportStackUsage();
     fn_802EC7AC();
     fn_802CFBA8();
@@ -706,7 +707,7 @@ void KERNEL_Shutdown(void) {
     fn_80129864();
     Profiler_PrintCountersReport();
     NandSaveShutdown();
-    fn_80127EF8();
+    reportLeakedBgHooks();
     fn_802E46E4();
     StreamEnd();
     ConfigShutdown();
@@ -932,7 +933,7 @@ extern int initGXTexObj(int, int, int, int, void *, int);
 extern void DCFlushRange(void *, int);
 
 extern void DCStoreRange(void *, int);
-extern void fn_80127D58(void *);
+extern void removeBgCallback(void *);
 extern void KERNEL_ReportStackUsage(void);
 extern void fn_802EC7AC(void);
 extern void fn_802CFBA8(void);
@@ -942,7 +943,7 @@ extern void Spu_Shutdown(void);
 extern void fn_80129864(void);
 extern void Profiler_PrintCountersReport(void);
 extern void NandSaveShutdown(void);
-extern void fn_80127EF8(void);
+extern void reportLeakedBgHooks(void);
 extern void fn_802E46E4(void);
 extern void StreamEnd(void);
 extern void ConfigShutdown(void);

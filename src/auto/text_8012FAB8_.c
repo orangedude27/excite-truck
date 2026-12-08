@@ -113,7 +113,7 @@ void refreshMessageCache(void *arg0)
     {
       fn_80131318(e);
     }
-    *((char **) (dstBase + 0xB0)) = (char *) e[1];
+    *((char **) (dstBase + 0xB0)) = (char *) ((int *) (srcBase - 0x3C0C))[1];
   }
   {
     int *e = (int *) (srcBase - 0x3C00);
@@ -125,7 +125,7 @@ void refreshMessageCache(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BF4);
-    if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -200,14 +200,13 @@ void refreshMessageCache(void *arg0)
     Obj *child;
     Obj *parent;
     Rec10 *records;
+    records = (Rec10 *) (srcBase - 0x3B88);
     parent = getValueFile(arg0);
     if (parent != 0)
     {
       long index;
       index = 1;
       child = (Obj *) parent->vt->getChild(parent, 0);
-      records = (Rec10 *) (srcBase - 0x3B88);
-srcBase = 0;
       while (child != 0)
       {
         if (stricmp(lbl_80559A5C, child->vt->getName(child)) == 0)
@@ -924,7 +923,7 @@ void fn_80131318(int *arg0) {
     arg0[2] = cacheGeneration;
 }
 
-__declspec(section ".data") extern int lbl_802FE850;
+__declspec(section ".data") extern int __current_locale;
 extern int atoi(const char *);
 extern int strlen(const char *);
 extern int fn_8002B1D8(const char *, const char *, int);
@@ -949,7 +948,7 @@ void fn_80131368(char *arg0)
   }
   else
   {
-    isNumber = (*((unsigned short *) ((*((int *) ((*((int *) (((char *) (&lbl_802FE850)) + 0x38))) + 8))) + (((signed char) c) * 2)))) & 8;
+    isNumber = (*((unsigned short *) ((*((int *) ((*((int *) (((char *) (&__current_locale)) + 0x38))) + 8))) + (((signed char) c) * 2)))) & 8;
   }
   if (isNumber)
   {

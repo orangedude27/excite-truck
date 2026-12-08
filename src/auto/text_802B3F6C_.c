@@ -207,7 +207,6 @@ void fn_802B40F8(void)
   void *sub;
   int i;
   int k;
-  int __repair_phase_k;
   int a;
   void *list;
   float f29;
@@ -228,6 +227,7 @@ void fn_802B40F8(void)
   list = (void *) VT(obj, 2)(obj, cb + 0x58);
   if (list != NULL)
   {
+    int __repair_phase_k;
     __repair_result___repair_literal = VT(list, 7)(list, cb + 0x68);
     grid = (int *) operatorNew(0x10, cb + 0x78);
     if (grid != NULL)
@@ -240,10 +240,10 @@ void fn_802B40F8(void)
     }
     GRID = grid;
     sub = fn_802B4014(list);
-    f29 = lbl_80564C30;
-    f30 = lbl_80564C40;
     f31 = lbl_80564C44;
+    f30 = lbl_80564C40;
     f28 = lbl_80564C48;
+    f29 = lbl_80564C30;
     for (i = 0; i < GRID[2]; i++)
     {
       blk = (int *) operatorNew(0x10, cb + 0x88);
@@ -300,14 +300,12 @@ void fn_802B40F8(void)
             float u;
             float v;
             float ax;
-            float ay;
             char *t = ((char *) blk[0]) + (k * 0x24);
             float *mx;
             int c1;
             ax = (*((float *) t)) - f4;
-            ay = (*((float *) (t + 4))) - f4;
-            c1 = (ax + ay) > f31;
-            c2 = ((-ax) + ay) > f31;
+            c1 = (ax + ((*((float *) (t + 4))) - f4)) > f31;
+            c2 = ((-ax) + ((*((float *) (t + 4))) - f4)) > f31;
             if (c1)
             {
               code |= 1;
@@ -317,9 +315,9 @@ void fn_802B40F8(void)
               code |= 2;
             }
             sel[0] = lbl_80564C38;
-            sel[1] = lbl_80564C3A & 0xFF;
             sel[2] = lbl_80564C3C;
             sel[3] = lbl_80564C3E;
+            sel[1] = lbl_80564C3A & 0xFF;
             s = sel[code];
             *((unsigned short *) (t + 0xA)) = s;
             u = ((*((float *) t)) - f4) / f29;
@@ -371,16 +369,15 @@ void fn_802B40F8(void)
           {
             char base = lbl_804BE248[sz / 2];
             int x;
-            int y;
             memset(t, 0, 0x2000);
             for (x = 0; x < 0x20; x += sz)
             {
-              for (y = 0; y < 0x20; y = y + sz)
+              for (__repair_phase___repair_literal = 0; __repair_phase___repair_literal < 0x20; __repair_phase___repair_literal = __repair_phase___repair_literal + sz)
               {
                 void *res;
                 for (__repair_literal = 0; __repair_literal < 4; __repair_literal++)
                 {
-                  int *c = (int *) fn_802B4BC0(base, (short) (x + ((sz * ((int *) tab)[__repair_literal]) / 2)), (short) (y + ((sz * ((int *) tab)[__repair_literal + 4]) / 2)));
+                  int *c = (int *) fn_802B4BC0(base, (short) (x + ((sz * ((int *) tab)[__repair_literal]) / 2)), (short) (__repair_phase___repair_literal + ((sz * ((int *) tab)[__repair_literal + 4]) / 2)));
                   sp20[__repair_literal] = c[0];
                   sp30[__repair_literal] = c + 1;
                 }
@@ -390,8 +387,8 @@ void fn_802B40F8(void)
                 {
                   res = fn_802B47A0(res, sp20, m, sz, sp30);
                 }
-                *((int *) fn_802B4BC0((int) t, (short) x, (short) y)) = (int) res;
-                ((int *) fn_802B4BC0((int) t, (short) x, (short) y))[1] = 0;
+                *((int *) fn_802B4BC0((int) t, (short) x, (short) __repair_phase___repair_literal)) = (int) res;
+                ((int *) fn_802B4BC0((int) t, (short) x, (short) __repair_phase___repair_literal))[1] = 0;
               }
 
             }
@@ -412,7 +409,8 @@ void fn_802B40F8(void)
 int fn_80129D90(int, int, int);
 #pragma processor 750
 int fn_802B475C(void* arg0) {
-    int index = fn_80129D90(0, 0, *(int*)((char*)arg0 + 4));
+    int count = *(int*)((char*)arg0 + 4);
+    int index = fn_80129D90(0, 0, count);
     return ((int*)*(void**)arg0)[index];
 }
 extern void fn_802B4BD8(void);
@@ -439,7 +437,6 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   unsigned short sel[4];
   float quad[4];
   int *out = (int *) arg0;
-  int a;
   int cnt;
   int n;
   int lane;
@@ -456,26 +453,27 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   float f26;
   float *tab = lbl_802FAAD0;
   int (**vt)(void *, void *) = *((int (***)(void *, void *)) arg2);
-  a = vt[7](arg2, lbl_8034A4A0);
-  t1 = arg3 * a;
-  a = (arg3 * t1) / 10;
-  t1 = vt[7](arg2, lbl_8034A4AC);
-  t1 = ((arg3 * (arg3 * t1)) / 10) + 1;
-  cnt = fn_80129D90(0, a, t1);
-  operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
-  out[0] = (int) fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
-  out[3] = out[0];
-  out[2] = cnt;
-  out[1] = 0;
+  int temp;
+  __repair_literal = vt[7](arg2, lbl_8034A4A0);
+  lane = arg3 * __repair_literal;
+  __repair_literal = (arg3 * lane) / 10;
+  lane = vt[7](arg2, lbl_8034A4AC);
+  temp = ((arg3 * (arg3 * lane)) / 10) + 1;
+  lane = temp;
+  cnt = fn_80129D90(0, __repair_literal, lane);
+  operatorNewArray(((cnt * 0x24) & 0xFFu) + 0x10, lbl_8055CE08);
+  ((int *) arg0)[0] = (int) fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
+  ((int *) arg0)[3] = ((int *) arg0)[0];
+  ((int *) arg0)[1] = 0;
   f28 = ((float) (arg3 / 2)) * lbl_80564C30;
   f27 = ((float) arg3) * lbl_80564C30;
   sp[0] = (sp[1] = (sp[2] = (sp[3] = 0)));
+  ((int *) arg0)[2] = cnt;
   __repair_result_lane = fn_80129D90(0, 0, 4);
   f29 = lbl_80564C40;
   f30 = f28 * f29;
   f25 = f27 * f29;
   f26 = lbl_80564C44;
-  lane = cnt;
   for (k = 0; k < out[2]; k++)
   {
     char *src;
@@ -489,20 +487,22 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
     float u;
     float v;
     float d0;
-    float d1;
     unsigned short code;
     unsigned short s;
     int *lanep;
     tries = 0;
     do
     {
-      lane = (lane + 1) & 3;
+      if (1)
+      {
+        lane = (lane + 1) & 3;
+      }
       tries++;
     }
     while (((tries + 1) <= 100) && (sp[lane] >= ((int *) arg1[lane])[1]));
     lanep = (int *) arg1[lane];
+    k = out[1] * 0x24; dst = ((char *) out[0]) + k;
     src = ((char *) lanep[0]) + (sp[lane] * 0x24);
-    dst = ((char *) out[0]) + (out[1] * 0x24);
     out[1]++;
     *((unsigned short *) (dst + 8)) = *((unsigned short *) (src + 8));
     memcpy(dst + 0xc, src + 0xc, 0x18);
@@ -519,13 +519,14 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
     quad[2] = ex;
     quad[3] = ey;
     d0 = ex - f25;
-    d1 = ey - f25;
     code = 0;
-    if ((d0 + d1) >= f26)
+    t1 = ((d0 + (ey - f25)) >= f26);
+    q2 = (((-d0) + (ey - f25)) >= f26);
+    if (t1)
     {
       code |= 1;
     }
-    if (((-d0) + d1) >= f26)
+    if (q2)
     {
       code |= 2;
     }
@@ -535,9 +536,9 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
     sel[3] = lbl_80564C3E;
     u = (quad[2] - f25) / f27;
     v = (quad[3] - f25) / f27;
-    st[0] = u;
     st[1] = v;
     s = sel[code];
+    st[0] = u;
     *((unsigned short *) (dst + 0xa)) = s;
     sp[lane] += 1;
     *((float *) dst) = (tab[8 + (s * 2)] * u) + (tab[9 + (s * 2)] * v);

@@ -99,7 +99,7 @@ s32 fn_801EB0E8(void) { return 0; }
 #pragma dont_inline on
 // Returns nonzero when modelType is a recognized graphics model type (0..0x17);
 // used before indexing the model-type table and reporting unknown types.
-s32 fn_801EB0F0(s32 modelType) {
+s32 isKnownModelType(s32 modelType) {
     s32 isKnown = 0;
     if ((modelType >= 0) && (modelType < 0x18)) isKnown = 1;
     return isKnown;
@@ -156,7 +156,7 @@ void fn_801EB13C(void *arg0, s32 arg1) {
 extern "C" void fn_801EB634(void *, s32);
 extern "C" void fn_801EB66C(void *, s32);
 extern "C" void fn_801EB13C(void *, s32);
-extern "C" s32 fn_801EB0F0(s32);
+extern "C" s32 isKnownModelType(s32);
 extern "C" s32 fn_801EB110(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void Abend_Log(const char *, ...);
@@ -321,7 +321,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             }
             modelNode = (u8 *)*(u32 *)NODE->data;
             if (modelNode != 0 && *(s32 *)modelNode == 1) {
-                if (fn_801EB0F0(((struct GrafModel *)modelNode)->type) != 0) {
+                if (isKnownModelType(((struct GrafModel *)modelNode)->type) != 0) {
                     modelSystem = (void *)fn_801EB110(modelNode);
                     struct ModelSystem { virtual void f0(); virtual void f1(void *); };
                     ((ModelSystem *)modelSystem)->f1(modelNode);
@@ -404,12 +404,13 @@ extern "C" void fn_801EB6A8(s32 arg0) {
         virtual void unused8();
         virtual void dispatch(s32 *, s32, s32, s32, s32);
     };
-    register s32 type = 0;
-    register s32 *item = 0;
+    register s32 *item;
     register s32 *node;
-    register s32 *context = 0;
-    register s32 *child = 0;
-    register s32 i = 0;
+    register s32 *context;
+    register s32 *child;
+    s32 type;
+    register s32 i;
+
     node = (s32 *)arg0;
     while (node != 0) {
         type = node[0];

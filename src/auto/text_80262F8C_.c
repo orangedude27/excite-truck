@@ -18,7 +18,7 @@ extern s32 fn_80214AF0(s32);
 extern s32 fn_80128668(void);
 extern s32 getLocalizedText(const u8 *name); /* resource/text lookup by name */
 extern void drawTextIntArgs(s32 style, s32 x, s32 y, s32 w, s32 h, s32 param5, s32 text, s32 index, s32 flags, f32 scale);
-extern s32 fn_802328D4(s32);
+extern s32 releaseFontBlock(s32);
 extern const u8 lbl_80346324[];
 extern const u8 lbl_80346120[];
 extern f32 lbl_80563BD4;
@@ -342,7 +342,7 @@ void fn_8026311C(void) {
         }
     }
     s.sp6C = (s32 *)lbl_80346120;
-    fn_802328D4(s.sp84);
+    releaseFontBlock(s.sp84);
     s.sp84 = 0;
     s.sp38 = (s32 *)lbl_80346048;
     if (s.sp68 != 0) {
@@ -351,13 +351,13 @@ void fn_8026311C(void) {
         }
     }
     s.sp38 = (s32 *)lbl_80346120;
-    fn_802328D4(s.sp50);
+    releaseFontBlock(s.sp50);
     s.spD0 = (s32 *)lbl_80346120;
     s.sp50 = 0;
-    fn_802328D4(s.spE8);
+    releaseFontBlock(s.spE8);
     s.spE8 = 0;
     s.spA0 = (s32 *)lbl_80346120;
-    fn_802328D4(s.spB8);
+    releaseFontBlock(s.spB8);
     s.spB8 = 0;
 }
 
@@ -388,7 +388,7 @@ extern "C" void *fn_80263698(void *obj, s32 shouldDelete) {
     cleanup:
         if (obj != 0) {
             *(void **)obj = (void *)lbl_80346120;
-            ((s32 (*)(s32, const u8 *))fn_802328D4)(*(s32 *)((char *)obj + 0x18), lbl_80346120);
+            ((s32 (*)(s32, const u8 *))releaseFontBlock)(*(s32 *)((char *)obj + 0x18), lbl_80346120);
             *(s32 *)((char *)obj + 0x18) = 0;
         }
         if (shouldDelete > 0)
@@ -410,7 +410,7 @@ void *fn_80263740(void *this, s32 deleting) {
     if (this != 0) {
         if (this != 0) {
             *(const u8 **)this = lbl_80346120;
-            fn_802328D4(*(s32 *)((u8 *)this + 0x18));
+            releaseFontBlock(*(s32 *)((u8 *)this + 0x18));
             *(s32 *)((u8 *)this + 0x18) = 0;
         }
         if (deleting > 0) ((s32 (*)(void *))fn_80128668)(this);
@@ -422,7 +422,7 @@ void *fn_80263740(void *this, s32 deleting) {
 void *fn_802637B0(void *obj, s32 doDelete) {
     if (obj != 0) {
         *(const u8 **)obj = lbl_80346120;
-        fn_802328D4(*(s32 *)((u8 *)obj + 0x18));
+        releaseFontBlock(*(s32 *)((u8 *)obj + 0x18));
         *(s32 *)((u8 *)obj + 0x18) = 0;
         if (doDelete > 0) ((s32 (*)(void *))fn_80128668)(obj);
     }
@@ -703,43 +703,87 @@ void fn_80263D14(void) {}
 extern const u8 lbl_80346310[], lbl_803462FC[], lbl_803462E8[], lbl_803462D4[];
 #pragma push
 #pragma scheduling invalid_target
-void fn_80263D18(void *arg0, int arg_sp0) {
-    struct Object {
-        int unk0; int field4; int field8; int fieldC; int field10;
-        int unk14; int unk18; int field1C; int field20; int unk24;
-        unsigned char field28; unsigned char field29;
-    };
-    struct Object *obj = (struct Object *)arg0;
-    int var_r31, var_r30;
-    int a, b, c, d, e;
-    if (obj->field29) {
-        if (obj->field28) { var_r31=3; var_r30=0; }
-        else { var_r31=0; var_r30=3; }
-    } else if (obj->field28) { var_r31=2; var_r30=0; }
-    else { var_r31=0; var_r30=2; }
+void fn_80263D18(void *arg0, int arg_sp0)
+{
+  struct Object
+  {
+    int unk0;
+    int field4;
+    int field8;
+    int fieldC;
+    int field10;
+    int unk14;
+    int unk18;
+    int field1C;
+    int field20;
+    int unk24;
+    unsigned char field28;
+    unsigned char field29;
+  };
+  struct Object *obj = (struct Object *) arg0;
+  int var_r31;
+  int var_r30;
+  int a;
+  int __repair_phase_a;
+  int d;
+  int c;
+  int b;
+  int __repair_phase_b;
+  int __repair_phase_c;
+  int __repair_phase_d;
+  int e;
+  int __repair_phase_e;
+  if (obj->field29)
+  {
+    if (obj->field28)
     {
-        int value = obj->field20;
-        int sign = (int)((unsigned int)value >> 31);
-        int low = value & 1;
-        if (((low ^ sign) - sign) != 0) {
-            a=obj->field10; b=obj->fieldC; c=obj->field8; d=obj->field4;
-            e=((int (*)(const u8 *))getLocalizedText)(lbl_80346310);
-            ((void (*)(s32,s32,s32,s32,s32,s32,s32,s32,s32,f32))drawTextIntArgs)(
-                0xC9,d,c,0,b,a,e,obj->field1C,0,1.0f);
-        } else {
-            a=obj->field10; b=obj->fieldC; c=obj->field8; d=obj->field4;
-            e=((int (*)(const u8 *))getLocalizedText)(lbl_803462FC);
-            ((void (*)(s32,s32,s32,s32,s32,s32,s32,s32,s32,f32))drawTextIntArgs)(
-                0xC9,d,c,0,b,a,e,obj->field1C,0,1.0f);
-        }
+      var_r31 = 3; var_r30 = 0;
     }
-    a=obj->field10; b=obj->fieldC; c=obj->field8; d=obj->field4;
-    e=((int (*)(const u8 *))getLocalizedText)(lbl_803462E8);
-    ((void (*)(s32,s32,s32,s32,s32,s32,s32,s32,s32,f32))drawTextIntArgs)(
-        0xCA,d+0x159,c+2,0,b,a,e,var_r31,0,1.0f);
-    a=obj->field10; b=obj->fieldC; c=obj->field8; d=obj->field4;
-    e=((int (*)(const u8 *))getLocalizedText)(lbl_803462D4);
-    ((void (*)(s32,s32,s32,s32,s32,s32,s32,s32,s32,f32))drawTextIntArgs)(
-        0xCA,d+0x1BD,c+2,0,b,a,e,var_r30,0,1.0f);
+    else
+    {
+      var_r31 = 0; var_r30 = 3;
+    }
+  }
+  else
+    if (obj->field28)
+  {
+    var_r31 = 2; var_r30 = 0;
+  }
+  else
+  {
+    var_r31 = 0; var_r30 = 2;
+  }
+  {
+    int value = obj->field20;
+    int sign = (int) (((unsigned int) value) >> 31);
+    int low = value & 1;
+    if (((low ^ sign) - sign) != 0)
+    {
+      c = obj->field8;
+      b = obj->fieldC;
+      a = obj->field10;
+      d = obj->field4;
+      e = ((int (*)(const u8 *)) getLocalizedText)(lbl_80346310);
+      ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, f32)) drawTextIntArgs)(0xC9, d, c, 0, b, a, e, obj->field1C, 0, 1.0f);
+    }
+    else
+    {
+      a = obj->field10;
+      b = obj->fieldC;
+      c = obj->field8;
+      d = (0, obj->field4);
+      e = ((int (*)(const u8 *)) getLocalizedText)(lbl_803462FC);
+      ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, f32)) drawTextIntArgs)(0xC9, d, c, 0, b, a, e, obj->field1C, 0, 1.0f);
+    }
+  }
+  a = obj->field10;
+  b = obj->fieldC;
+  c = obj->field8;
+  d = obj->field4;
+  e = ((int (*)(const u8 *)) getLocalizedText)(lbl_803462E8);
+  ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, f32)) drawTextIntArgs)(0xCA, d + 0x159, c + 2, 0, b, a, e, var_r31, 0, 1.0f);
+  __repair_phase_a = obj->field10; __repair_phase_b = obj->fieldC; __repair_phase_c = obj->field8; __repair_phase_d = obj->field4;
+  __repair_phase_e = ((int (*)(const u8 *)) getLocalizedText)(lbl_803462D4);
+  ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, f32)) drawTextIntArgs)(0xCA, __repair_phase_d + 0x1BD, __repair_phase_c + 2, 0, __repair_phase_b, __repair_phase_a, __repair_phase_e, var_r30, 0, 1.0f);
 }
 #pragma pop

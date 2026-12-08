@@ -7,7 +7,7 @@ extern float lbl_80562738;
 void fn_801B7760(int, int, float, float);
 #pragma dont_inline fn_801B78EC
 void fn_801B78EC(int, int, int, float, float, float);
-double fn_8002F234(float);
+double mslSqrt(float);
 void fn_801B7C8C(int, float *, float *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_801769A8(void);
@@ -82,7 +82,7 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
   value[0] = p->z + (t * (p->next->z - p->z));
   value[1] = p->w + (t * (p->next->w - p->w));
   {
-    float length = fn_8002F234((value[0] * value[0]) + (value[1] * value[1]));
+    float length = mslSqrt((value[0] * value[0]) + (value[1] * value[1]));
     float scale = lbl_80562704 / length;
     float z;
     value[0] *= scale;
@@ -92,10 +92,11 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
     {
       float normZ = ((float *) (&temp))[0];
       float normW = ((float *) (&temp))[1];
+      float negZ = (float) (-((double) normZ));
       value[2] += normW * offset;
       value[3] += ((float) (-((double) normZ))) * offset;
       ((float *) (&temp))[0] = normW;
-      ((float *) (&temp))[1] = -((double) normZ);
+      ((float *) (&temp))[1] = (float) (-((double) normZ));
     }
     offset = (float) cos(angle);
     {
@@ -265,69 +266,120 @@ int fn_801E9E30(void *, float *);
 void fn_801E9E78(void *, float *, float *, int *);
 void fn_801B7BA8(float *, float *, float *);
 extern float lbl_80562710, lbl_80562724, lbl_80562728, lbl_8056272C;
-void fn_801B7C8C(int arg0, float *arg1, float *arg2) {
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
+#pragma ppc_psq_save off
+void fn_801B7C8C(int arg0, float *arg1, float *arg2)
+{
 #pragma opt_common_subs off
-    struct XF { float m[9]; float p[3]; } xf;
-    struct V2 { float x, y; };
-    float pts[9];
-    float normal[3];
-    float delta1[3];
-    float delta2[3];
-    struct V2 d;
-    int sp8;
-    register int i;
-    float a, b, z;
+#pragma opt_loop_invariants off
+  struct M3
+  {
+    float m[9];
+  };
+  struct V3
+  {
+    float x;
+    float y;
+    float z;
+  };
+  struct XF
+  {
+    struct M3 m;
+    struct V3 p;
+  } xf;
+  struct V2
+  {
+    float x;
+    float y;
+  };
+  float pts[9];
+  float normal[3];
+  float delta1[3];
+  float delta2[3];
+  struct V2 d;
+  struct V2 v;
+  int sp8;
+  float *p;
+  int failed;
+  register int i;
+  float a;
+  float b;
+  float z;
 
-    d = *(struct V2 *)arg2;
-    a = arg1[0];
-    b = arg1[1];
-    z = -d.x;
-    normal[0] = 0.0f;
-    normal[1] = 1.0f;
-    normal[2] = 0.0f;
-    pts[0] = a + arg2[0] * lbl_80562724;
-    pts[1] = 0.0f;
-    pts[2] = b + arg2[1] * lbl_80562724;
-    pts[3] = a + arg2[0] * lbl_80562710 + d.y * lbl_80562710;
-    pts[4] = 0.0f;
-    pts[5] = b + arg2[1] * lbl_80562710 + z * lbl_80562710;
-    pts[6] = pts[3] + d.y * lbl_80562728;
-    pts[7] = 0.0f;
-    pts[8] = pts[5] + z * lbl_80562728;
-    xf.p[0] = a;
-    xf.p[1] = 0.0f;
-    xf.p[2] = b;
-    d.x = d.y;
-    d.y = z;
-    ((void (*)(void *))fn_801E9DC4)((char *)arg0 + 0x40);
-    for (i = 0; i < 3; i++) {
-        if (fn_801E9E30((char *)arg0 + 0x40, &pts[i * 3]) == 0) break;
+  float p0x;
+  float p0z;
+  float p1x;
+  float p1z;
+
+  d = *((struct V2 *) arg2);
+  z = -d.x;
+  a = arg1[0];
+  b = arg1[1];
+  p1x = (a + (arg2[0] * 0.5f)) + (d.y * 0.5f);
+  p1z = (b + (arg2[1] * 0.5f)) + (z * 0.5f);
+  p0x = a + (arg2[0] * -0.5f);
+  p0z = b + (arg2[1] * -0.5f);
+  xf.p.x = a;
+  xf.p.y = lbl_80562708;
+  xf.p.z = b;
+  normal[0] = lbl_80562708;
+  normal[1] = 1.0f;
+  normal[2] = lbl_80562708;
+  d.x = d.y;
+  d.y = z;
+  pts[0] = p0x;
+  pts[1] = lbl_80562708;
+  pts[2] = p0z;
+  pts[3] = p1x;
+  pts[4] = lbl_80562708;
+  pts[5] = p1z;
+  v.x = p1x + (d.x * -1.0f);
+  v.y = p1z + (d.y * -1.0f);
+  pts[6] = v.x;
+  pts[7] = lbl_80562708;
+  pts[8] = v.y;
+  ((void (*)(void *)) fn_801E9DC4)(((char *) arg0) + 0x40);
+  failed = 0;
+  for (i = 0, p = pts; i < 3; i++, p += 3)
+  {
+    if (fn_801E9E30(((char *) arg0) + 0x40, p) == 0)
+    {
+      failed = 1;
+      break;
     }
-    if (i == 3) {
-        fn_801E9E78((char *)arg0 + 0x40, xf.p, normal, &sp8);
-        delta1[0] = pts[3] - pts[0];
-        delta1[1] = pts[4] - pts[1];
-        delta1[2] = pts[5] - pts[2];
-        delta2[0] = pts[6] - pts[0];
-        delta2[1] = pts[7] - pts[1];
-        delta2[2] = pts[8] - pts[2];
-        PSVECCrossProduct(delta2, delta1, normal);
-        PSVECNormalize(normal, normal);
-    } else {
-        ((void (*)(void *))fn_801E9DC4)((char *)arg0 + 0x40);
-        fn_801E9E78((char *)arg0 + 0x40, xf.p, normal, &sp8);
-    }
-    fn_801B7BA8(xf.m, normal, arg2);
-    xf.p[0] += xf.m[3] * lbl_8056272C;
-    xf.p[1] += xf.m[4] * lbl_8056272C;
-    xf.p[2] += xf.m[5] * lbl_8056272C;
-    *(struct XF *)arg0 = xf;
-    ((int *)arg0)[0xF] = 0;
-    ((float *)arg0)[0xC] = 0.0f;
-    ((float *)arg0)[0xD] = 0.0f;
-    ((float *)arg0)[0xE] = 0.0f;
+  }
+
+  if (failed == 0)
+  {
+    fn_801E9E78(((char *) arg0) + 0x40, &xf.p.x, normal, &sp8);
+    delta1[0] = pts[3] - pts[0];
+    delta1[1] = pts[4] - pts[1];
+    delta1[2] = pts[5] - pts[2];
+    delta2[0] = pts[6] - pts[0];
+    delta2[1] = pts[7] - pts[1];
+    delta2[2] = pts[8] - pts[2];
+    PSVECCrossProduct(delta2, delta1, normal);
+    PSVECNormalize(normal, normal);
+  }
+  else
+  {
+    ((void (*)(void *)) fn_801E9DC4)(((char *) arg0) + 0x40);
+    fn_801E9E78(((char *) arg0) + 0x40, &xf.p.x, normal, &sp8);
+  }
+  fn_801B7BA8(xf.m.m, normal, arg2);
+  xf.p.x += xf.m.m[3] * lbl_8056272C;
+  xf.p.y += xf.m.m[4] * lbl_8056272C;
+  xf.p.z += xf.m.m[5] * lbl_8056272C;
+  *((struct M3 *) arg0) = xf.m;
+  *((struct V3 *) (((char *) arg0) + 0x24)) = xf.p;
+  ((int *) arg0)[0xF] = 0;
+  ((float *) arg0)[0xC] = 0.0f;
+  ((float *) arg0)[0xD] = 0.0f;
+  ((float *) arg0)[0xE] = 0.0f;
 }
-
+#pragma pop
 extern void *fn_80178C9C(void);
 extern void fn_801B78EC(int, int, int, float, float, float);
 extern void fn_801B8054(int, int, float, float);
@@ -397,7 +449,7 @@ void fn_801B8054(int obj, int source, float offset, float interp) {
     position[1] = posZ;
     direction[0] = dirX;
     direction[1] = dirZ;
-    dirLen = (float)((double (*)(float, float, float, float, float))fn_8002F234)(
+    dirLen = (float)((double (*)(float, float, float, float, float))mslSqrt)(
         dirLenSq, dirZ, dirX, posZ, posX);
     invDirLen = (lbl_80562738 > dirLen) ? lbl_80562738 : dirLen;
     invDirLen = lbl_80562704 / invDirLen;

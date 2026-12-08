@@ -27,7 +27,7 @@ extern void GXLoadTexObj(void *, int);
 extern void fn_80128670(void *);
 extern void *sDrTexRecordPool;
 extern void *lbl_8055FE18;
-extern void fn_802D7564(void);
+extern void drDebugDumpTexSlots(void);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern char lbl_8034C460[];
@@ -53,7 +53,7 @@ extern void GXInitTlutObj(void *, void *, int, unsigned short);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-/* Debug-dump every in-use drgc texture slot, printing its index, address and S/T wrap modes. */ void fn_802D7564(void) {
+/* Debug-dump every in-use drgc texture slot, printing its index, address and S/T wrap modes. */ void drDebugDumpTexSlots(void) {
     /* Debug-dumps active drgc texture table entries, printing index, entry, and S/T wrap modes. */
     int byteOffset;
     int index;
@@ -94,7 +94,7 @@ void *drAllocTexSlot(void *requesterName) {
         }
         texEntry += 0xF4;
     }
-    fn_802D7564();
+    drDebugDumpTexSlots();
     Abend_Panic(lbl_8034C494, requesterName);
     return 0;
 }
@@ -853,8 +853,7 @@ void drTexCacheShutdown(void) {
 
 extern void fn_802D81C4(void *, int);
 extern void prepareC8TextureForGx(void *, int);
-#pragma processor 750
-#pragma scheduling invalid_target
+#pragma processor 603
 void fn_802D8DCC(void *arg0, int arg1) {
  unsigned char *p = *(unsigned char **)((char *)arg0 + 0x2C);
  unsigned char t;
@@ -870,7 +869,7 @@ t=p[9]; p[9]=p[10]; p[10]=t;
 if (*(int *)(p+8) != 0) *(unsigned char **)(p+8) = p + *(int *)(p+8);
 kind=*(unsigned int *)arg0;
 if (kind == 0x40 || kind == 0) fn_802D81C4(arg0,arg1);
-else if (kind == 0x41 || kind == 1) fn_802D86BC(arg0,arg1);
+else if (kind == 0x41 || kind == 1) prepareC8TextureForGx(arg0,arg1);
 }
 extern void *drCreatePaletteTexture(void *, void *);
 extern void *drCreateLinearTexture(void *, void *);
@@ -1219,9 +1218,9 @@ void fn_802D9628(register void *arg0, register int arg1, register int arg2, regi
   int pixel;
   unsigned int value;
   int base;
-
+  unsigned char temp;
   mip = GXGetTexObjMipMap(((char *) arg0) + 0x24);
-  wrap = GXGetTexObjWrapS(((char *) arg0) + 0x24) & 0xFFFF;
+  wrap = GXGetTexObjWrapS(((char *) arg0) + 0x24) & (0xFFFF & 0xFFu);
   GXGetTexObjWrapT(((char *) arg0) + 0x24);
   base = ((int) GXGetTexObjFmt(((char *) arg0) + 0x24)) - 0x40000000;
   if (mip == 0)
@@ -1229,7 +1228,8 @@ void fn_802D9628(register void *arg0, register int arg1, register int arg2, regi
     tile = (arg1 / 8) + ((arg2 / 8) * (wrap / 8));
     base += tile << 5;
     pixel = (((arg1 % 8) + ((arg2 % 8) * 8)) * 4) / 8;
-    value = (unsigned char) arg3;
+    temp = (unsigned char) arg3;
+    value = temp;
     if ((arg1 & 1) == 0)
     {
       unsigned char old = *((unsigned char *) (base + pixel));

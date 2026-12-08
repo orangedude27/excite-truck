@@ -18,6 +18,7 @@ extern "C" {
 typedef struct OSContext OSContext;
 
 void DCEnable(void);
+/* Invalidate the data cache for len bytes starting at buf. */
 void DCInvalidateRange(const void* buf, u32 len);
 void DCFlushRange(const void* buf, u32 len);
 void DCStoreRange(const void* buf, u32 len);

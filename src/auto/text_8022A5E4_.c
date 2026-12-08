@@ -887,7 +887,7 @@ extern double lbl_805635A0;
 /* Lerp between two packed 0xAARRGGBB colors: each of the four bytes is
  * interpolated from fromColor to toColor by t, truncated, and repacked in the
  * same byte order. */
-unsigned int lerpColor(unsigned int fromColor, unsigned int toColor, float t) {
+unsigned int lerpColorARGB(unsigned int fromColor, unsigned int toColor, float t) {
     float toB, toG, toR, toA, fromB, fromG, fromR, fromA;
     float mixB, mixG, mixR, mixA;
     int outG, outB, outR, outA;
@@ -1029,9 +1029,9 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             f2v = 1.0f - (float)sin(t);
         }
         if (i26 != 0) {
-            i25 = ((int (*)(unsigned int, unsigned int, float))lerpColor)(base->pulseColor[1], base->color[1], f2v);
+            i25 = ((int (*)(unsigned int, unsigned int, float))lerpColorARGB)(base->pulseColor[1], base->color[1], f2v);
         } else {
-            i25 = ((int (*)(unsigned int, unsigned int, float))lerpColor)(base->pulseColor[0], base->color[0], f2v);
+            i25 = ((int (*)(unsigned int, unsigned int, float))lerpColorARGB)(base->pulseColor[0], base->color[0], f2v);
         }
     }
     if (base->pic68 != 0) {

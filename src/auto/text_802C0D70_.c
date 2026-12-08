@@ -98,14 +98,14 @@ void fn_802C0F4C(void) {
     extern int fn_802B2C34(void *, char (*)[4]);
     extern int fn_802C6DC4(char (*)[4], int, int);
     extern void fn_802C0E68(int);
-    extern void fn_802C6B44(void);
+    extern void MRModel_LoadModel(void);
     void *resourceName;
     s32 resourceId = -1;
 
     *(s32 *)lbl_8055FB18 = -1;
     if (fn_8012C33C(&lbl_8055CF98) != 0) {
         resourceName = &lbl_8055CF98;
-        resourceId = fn_802B2C34((void *)fn_802C6B44, (char (*)[4])resourceName);
+        resourceId = fn_802B2C34((void *)MRModel_LoadModel, (char (*)[4])resourceName);
         if (resourceId != 0) {
             resourceId = ((int (*)(char (*)[4], int, int, int))fn_802C6DC4)((char (*)[4])resourceName, resourceId, 0, 0);
         } else {
@@ -152,7 +152,7 @@ extern void PSVECNormalize(float *, float *);
 extern void fn_802C0D70(float *);
 extern void DrawList_setGlobalDirection(float *);
 extern void fn_802C0F4C(void);
-extern void fn_802C6B44(void);
+extern void MRModel_LoadModel(void);
 extern float lbl_80564E48;
 #pragma push
 #pragma opt_propagation off

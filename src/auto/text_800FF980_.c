@@ -4,17 +4,30 @@
 extern void __register_global_object(void* p, void* dtor, void* allocator);
 #include <types.h>
 extern void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8(void*, s32);
-extern unsigned char lbl_8041D4A0[];
-extern unsigned char lbl_8041D4AC[];
+extern u8 lbl_8041D4A0[];
+extern u8 lbl_8041D4AC[];
+
+/* The static nw4hbm::snd::MemorySoundArchive and the node the PowerPC C++ runtime
+ * uses to chain it into its global-destructor list (__register_global_object). */
+#define gSoundArchive       lbl_8041D4AC
+#define gSoundArchiveRegNode lbl_8041D4A0
+
+/* Byte offsets of the LinkListImpl sentinel at the head of the archive. mNext
+ * and mPrev are self-links into the (initially empty) doubly linked list. */
+#define ARCHIVE_HEAD 0
+#define ARCHIVE_NEXT 4
+#define ARCHIVE_PREV 8
+/* Compiler-generated global constructor: initialise the static
+ * nw4hbm::snd::MemorySoundArchive's LinkListImpl sentinel to point at itself,
+ * then register the archive's destructor with the C++ runtime. */
 void fn_800FF980(void) {
-    void* sentinel = &lbl_8041D4AC[4];
-    /* Construct the global player list: clear its size, self-link the sentinel, and register the archive destructor. */
-    *(void**)&lbl_8041D4AC[4] = 0;
-    *(void**)&lbl_8041D4AC[8] = 0;
-    *(void**)&lbl_8041D4AC[0] = 0;
-    *(void**)&lbl_8041D4AC[4] = sentinel;
-    *(void**)&lbl_8041D4AC[8] = sentinel;
-    __register_global_object(&lbl_8041D4AC,
+    void* selfNode = &gSoundArchive[ARCHIVE_NEXT];
+    *(void**)&gSoundArchive[ARCHIVE_NEXT] = 0;
+    *(void**)&gSoundArchive[ARCHIVE_PREV] = 0;
+    *(void**)&gSoundArchive[ARCHIVE_HEAD] = 0;
+    *(void**)&gSoundArchive[ARCHIVE_NEXT] = selfNode;
+    *(void**)&gSoundArchive[ARCHIVE_PREV] = selfNode;
+    __register_global_object(&gSoundArchive,
                              (void*)&__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8,
-                             &lbl_8041D4A0);
+                             &gSoundArchiveRegNode);
 }

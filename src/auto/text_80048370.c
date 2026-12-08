@@ -328,66 +328,74 @@ static inline MEMiExpHeapMBlock *InsertAfterMBlock_(MEMiExpHeapMBlockList *list,
     return mblock;
 }
 
-void *AllocUsedBlockFromFreeBlock_(MEMiExpHeapHead *exp, MEMiExpHeapMBlock *blk, void *mem, u32 size, u16 direction) {
-    MEMiExpHeapMBlock *usedStart;
-    u8 *after = (u8 *)((u32)mem + size);
-    u8 *end;
-    MEMiExpHeapMBlock *newBlk = (MEMiExpHeapMBlock *)((u8 *)mem - sizeof(MEMiExpHeapMBlock));
-    MEMiExpHeapMBlock *prev = blk->prev;
-    u8 *start = (u8 *)blk - blk->align;
-    MEMiExpHeapMBlock *next = blk->next;
-    MEMiExpHeapMBlock *fb;
-
-    size = blk->size;
-    end = (u8 *)blk + size + sizeof(MEMiExpHeapMBlock);
-    usedStart = newBlk;
-    if (prev != 0) {
-        prev->next = next;
-    } else {
-        exp->freeMBlocks.head = next;
-    }
-    if (next != 0) {
-        next->prev = prev;
-    } else {
-        exp->freeMBlocks.tail = prev;
-    }
-
-    if ((u32)newBlk - (u32)start < 0x14) {
-        usedStart = (MEMiExpHeapMBlock *)start;
-    } else {
-        fb = (MEMiExpHeapMBlock *)start;
-        fb->state = 0x4652;
-        fb->settings = 0;
-        fb->size = (u32)newBlk - ((u32)start + sizeof(MEMiExpHeapMBlock));
-        fb->next = 0;
-        prev = InsertAfterMBlock_(&exp->freeMBlocks, prev, fb);
-    }
-
-    if ((u32)end - (u32)after < 0x14) {
-        after = end;
-    } else {
-        fb = (MEMiExpHeapMBlock *)after;
-        fb->state = 0x4652;
-        fb->settings = 0;
-        fb->size = (u32)end - ((u32)after + sizeof(MEMiExpHeapMBlock));
-        fb->next = 0;
-        prev = InsertAfterMBlock_(&exp->freeMBlocks, prev, fb);
-    }
-
-    if (((MEMiHeapHead *)exp)[-1].attribute & 1) {
-        memset(usedStart, 0, after - (u8 *)usedStart);
-    }
-
-    newBlk->state = 0x5544;
-    newBlk->size = after - (u8 *)mem;
-    newBlk->prev = 0;
-    newBlk->next = 0;
-    newBlk->settings = 0;
-    newBlk->allocDir = direction;
-    newBlk->align = (u8 *)newBlk - (u8 *)usedStart;
-    newBlk->group = exp->group;
-    InsertAfterMBlock_(&exp->usedMBlocks, exp->usedMBlocks.tail, newBlk);
-    return mem;
+void *AllocUsedBlockFromFreeBlock_(MEMiExpHeapHead *exp, MEMiExpHeapMBlock *blk, void *mem, u32 size, u16 direction)
+{
+  MEMiExpHeapMBlock *usedStart;
+  u8 *after = (u8 *) ((((((size + ((u32) mem)) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu);
+  u8 *end;
+  MEMiExpHeapMBlock *newBlk = (MEMiExpHeapMBlock *) (((u8 *) mem) - (sizeof(MEMiExpHeapMBlock)));
+  MEMiExpHeapMBlock *prev = blk->prev;
+  u8 *start = ((u8 *) blk) - blk->align;
+  MEMiExpHeapMBlock *next = (0, blk->next);
+  MEMiExpHeapMBlock *fb;
+  end = (((u8 *) blk) + blk->size) + (sizeof(MEMiExpHeapMBlock));
+  usedStart = newBlk;
+  if (prev != 0)
+  {
+    prev->next = next;
+  }
+  else
+  {
+    exp->freeMBlocks.head = next;
+  }
+  if (next != 0)
+  {
+    next->prev = prev;
+  }
+  else
+  {
+    exp->freeMBlocks.tail = prev;
+  }
+  if ((((u32) newBlk) - ((u32) start)) < 0x14)
+  {
+    usedStart = (MEMiExpHeapMBlock *) start;
+  }
+  else
+  {
+    fb = (MEMiExpHeapMBlock *) start;
+    fb->state = 0x4652;
+    fb->settings = 0;
+    fb->size = ((u32) newBlk) - (((u32) start) + (sizeof(MEMiExpHeapMBlock)));
+    fb->next = 0;
+    prev = InsertAfterMBlock_(&exp->freeMBlocks, prev, fb);
+  }
+  if ((((u32) end) - ((u32) after)) < 0x14)
+  {
+    after = end;
+  }
+  else
+  {
+    fb = (MEMiExpHeapMBlock *) after;
+    fb->state = 0x4652;
+    fb->settings = 0;
+    fb->size = ((u32) end) - (((u32) after) + (sizeof(MEMiExpHeapMBlock)));
+    fb->next = 0;
+    prev = InsertAfterMBlock_(&exp->freeMBlocks, prev, fb);
+  }
+  if (((MEMiHeapHead *) exp)[-1].attribute & 1)
+  {
+    memset(usedStart, 0, after - ((u8 *) usedStart));
+  }
+  newBlk->state = 0x5544;
+  newBlk->prev = 0;
+  newBlk->size = ((u32) after) - (((u32) newBlk) + (sizeof(MEMiExpHeapMBlock)));
+  newBlk->next = 0;
+  newBlk->settings = 0;
+  newBlk->allocDir = direction;
+  newBlk->align = ((u8 *) newBlk) - ((u8 *) usedStart);
+  newBlk->group = exp->group;
+  InsertAfterMBlock_(&exp->usedMBlocks, (0, exp->usedMBlocks.tail), newBlk);
+  return mem;
 }
 #pragma opt_propagation reset
 static inline void* RoundUpPtr_(void* ptr, s32 align) {
@@ -416,10 +424,11 @@ void* AllocFromHead_(MEMiHeapHead* heap, u32 size, s32 align) {
     bestBlkSize = 0xFFFFFFFF;
     bestBlkMemPtr = 0;
     for (it = exp->freeMBlocks.head; it != 0; it = it->next) {
-        void* start = it + 1;
-        void* end = (void*)((align + (u32)start - 1) & ~(align - 1));
-        if (it->size >= size + ((u32)end - (u32)start) && bestBlkSize > it->size) {
-            bestBlk = it;
+        void* start;
+        void* end;
+        do { do { start = it + 1; } while (0); } while (0);
+        if (it->size >= size + ((u32)(end = (void*)((align + (u32)start - 1) & ~(align - 1))) - (u32)start) && bestBlkSize > it->size) {
+            do { bestBlk = it; } while (0);
             bestBlkSize = it->size;
             bestBlkMemPtr = end;
             if (isFastAlloc || bestBlkSize == size) break;

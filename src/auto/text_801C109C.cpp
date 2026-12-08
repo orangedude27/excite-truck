@@ -197,7 +197,7 @@ void fn_801C1320(void *arg0) {
 }
 extern "C" float PSVECDotProduct(float *, float *);
 extern "C" float PSVECMag(float *);
-extern "C" double fn_8002F234();
+extern "C" double mslSqrt();
 extern "C" float lbl_80562904, lbl_8056290C, lbl_80562918, lbl_8056291C, lbl_80562920, lbl_80562924;
 #pragma push
 #pragma processor 750
@@ -442,7 +442,7 @@ void fn_801C1364(int arg0)
           d1[2] += (*((float *) (base + 0x6C))) * dm;
           if (PSVECDotProduct(d1, d1) > c920)
           {
-            float denom = (float) fn_8002F234();
+            float denom = (float) mslSqrt();
             float r = c924 / denom;
             if (c90C < r)
             {
@@ -547,58 +547,28 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
     *(int *)(base + 0x1C) = 0;
     *(int *)(base + 0x20) = 0;
     if (arg1 > 0) {
-        unsigned int count = (unsigned int)arg1 >> 1;
-        int index;
-        float x, y, z;
-        for (; count != 0; count--) {
-#pragma unroll 2
-            for (int pairIter = 0; pairIter < 2; pairIter++) {
-                float (*p)[3];
-                index = *(int *)(base + 0x14);
-                index++;
-                *(int *)(base + 0x14) = index;
-                p = (float (*)[3])*(char **)(base + 0x24);
-                p[index - 1][0] = x = *(float *)(src + 0);
-                p[index - 1][1] = y = *(float *)(src + 4);
-                p[index - 1][2] = z = *(float *)(src + 8);
-                p = (float (*)[3])*(char **)(base + 0x28);
-                p[index - 1][0] = x;
-                p[index - 1][1] = y;
-                p[index - 1][2] = z;
-                p = (float (*)[3])*(char **)(base + 0x2C);
-                p[index - 1][0] = zero;
-                p[index - 1][1] = zero;
-                p[index - 1][2] = zero;
-                (*(float **)(base + 0x30))[index - 1] = *(float *)(src + 0x10);
-                (*(float **)(base + 0x34))[index - 1] = *(float *)(src + 0xC);
-                (*(int **)(base + 0x38))[index - 1] = one;
-                src += 0x14;
-            }
-        }
-        int odd = arg1 & 1;
-        if (odd != 0) {
-            do {
-                float (*p)[3];
-                index = *(int *)(base + 0x14);
-                index++;
-                *(int *)(base + 0x14) = index;
-                p = (float (*)[3])*(char **)(base + 0x24);
-                p[index - 1][0] = x = *(float *)(src + 0);
-                p[index - 1][1] = y = *(float *)(src + 4);
-                p[index - 1][2] = z = *(float *)(src + 8);
-                p = (float (*)[3])*(char **)(base + 0x28);
-                p[index - 1][0] = x;
-                p[index - 1][1] = y;
-                p[index - 1][2] = z;
-                p = (float (*)[3])*(char **)(base + 0x2C);
-                p[index - 1][0] = zero;
-                p[index - 1][1] = zero;
-                p[index - 1][2] = zero;
-                (*(float **)(base + 0x30))[index - 1] = *(float *)(src + 0x10);
-                (*(float **)(base + 0x34))[index - 1] = *(float *)(src + 0xC);
-                (*(int **)(base + 0x38))[index - 1] = one;
-                odd--;
-            } while (odd != 0);
+        int i;
+        for (i = 0; i < arg1; i++) {
+            int index = *(int *)(base + 0x14);
+            float x, y, z;
+            float (*p)[3];
+            *(int *)(base + 0x14) = index + 1;
+            p = (float (*)[3])*(char **)(base + 0x24);
+            p[index][0] = x = *(float *)(src + 0);
+            p[index][1] = y = *(float *)(src + 4);
+            p[index][2] = z = *(float *)(src + 8);
+            p = (float (*)[3])*(char **)(base + 0x28);
+            p[index][0] = x;
+            p[index][1] = y;
+            p[index][2] = z;
+            p = (float (*)[3])*(char **)(base + 0x2C);
+            p[index][0] = zero;
+            p[index][1] = zero;
+            p[index][2] = zero;
+            (*(float **)(base + 0x30))[index] = *(float *)(src + 0x10);
+            (*(float **)(base + 0x34))[index] = *(float *)(src + 0xC);
+            (*(int **)(base + 0x38))[index] = one;
+            src += 0x14;
         }
     }
     {
@@ -606,8 +576,8 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
         int i;
         float bound = -0.001f;
         for (i = 0; i < arg3; i++) {
-            float factor;
             float v;
+            float factor;
             char *q;
             int idx, first, second;
             if ((float)__fabs((factor = *(float *)(p + 0xC))) <= lbl_80558DC4[0])
@@ -629,16 +599,17 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
     }
     {
         char *rec = (char *)arg6;
-        int i = 0;
-        for (; i < arg5; i++) {
-            int first = *(int *)rec;
+        int i;
+        for (i = 0; i < arg5; i++) {
             char *object = *(char **)(rec + 8);
             int index;
             char *q;
             float x, y, z;
+            int first;
             if (object != 0) {
                 float *mat = (float *)*(int *)(rec + 4);
                 Vec3 t;
+                first = *(int *)rec;
                 index = *(int *)(base + 0x1C);
                 t.x = *(float *)object - mat[9];
                 t.y = *((float *)object + 1) - mat[10];
@@ -659,8 +630,10 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
                 *(float *)(q + 0x10) = t.z;
             } else {
                 float *mat = (float *)*(int *)(rec + 4);
-                char *points = *(char **)(base + 0x24) + first * 12;
+                char *points;
                 Vec3 t;
+                first = *(int *)rec;
+                points = *(char **)(base + 0x24) + first * 12;
                 index = *(int *)(base + 0x1C);
                 q = *(char **)(base + 0x4C) + index * 0x18;
                 t.x = *(float *)points - mat[9];
@@ -690,98 +663,116 @@ extern "C" double __fabs(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_801C2170(void *arg0, void *arg1, float *m) {
-    #pragma scheduling invalid_target
+extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
+#pragma scheduling 603
+    struct B0 { float x, y, z, e, d; };
+    struct B1 { int first, second; float d, e; };
+    struct B2 { int first; int unk4; float *v; };
+    struct B3 { int first, second; float d, f1, f2, f3; int unk18; };
+    struct Arg1 {
+        B0 *arr0;
+        B1 *arr4;
+        B2 *arr8;
+        B3 *arrC;
+        int count0;
+        int count1;
+        int count2;
+        int count3;
+    };
     char *a = (char *)arg0;
-    char *b = (char *)arg1;
-    char *p, *q;
+    Arg1 *b = (Arg1 *)arg1;
+    char *q;
+    float out[3], x, y, z, zero, e, d;
     register float bound;
-    float out[3], x, y, z, d, e, zero, x0,x1,x2,y0,y1,y2,z0,z1,z2;
-    float *v, *dst, *base;
-    int i, j, index, first, second;
+    const float *v;
+    float *dst, *base;
+    int i, index, first, second;
     int k;
-    int count = *(int *)(b + 0x10);
+    int count = b->count0;
     *(int *)(a + 0x14) = 0;
     *(int *)(a + 0x18) = 0;
     *(int *)(a + 0x1c) = 0;
     *(int *)(a + 0x20) = 0;
+    i = 0;
     if (count > 0) {
-    zero = 0.0f;
-    for (i = 0; i < *(int *)(b + 0x10); i++) {
-        p = *(char **)b + i * 0x14;
-        v = (float *)p;
-        if (out == v) {
-            y = v[1]; x = v[0]; z = v[2];
-            y0=y*m[3]; y1=y*m[4];
-            x0=x*m[0]; x1=x*m[1]; x2=x*m[2]; y2=y*m[5];
-            z0=z*m[6]; z1=z*m[7]; z2=z*m[8];
-            out[0] = z0 + (x0 + y0);
-            out[1] = z1 + (x1 + y1);
-            out[2] = z2 + (x2 + y2);
-        } else {
-            out[0] = v[2]*m[6] + (v[0]*m[0] + v[1]*m[3]);
-            out[1] = v[2]*m[7] + (v[0]*m[1] + v[1]*m[4]);
-            out[2] = v[2]*m[8] + (v[0]*m[2] + v[1]*m[5]);
+        zero = lbl_80562904;
+        for (; i < b->count0; i++) {
+            B0 *p = &b->arr0[i];
+            v = (const float *)p;
+            if (out == v) {
+                float m3, y_, x_, m0, m1, m4, z_, m6, m7, m2, m5, m8;
+                m3 = m[3]; y_ = v[1]; m4 = m[4]; m5 = m[5];
+                m0 = m[0]; x_ = v[0]; m1 = m[1]; m2 = m[2];
+                m6 = m[6]; z_ = v[2]; m7 = m[7]; m8 = m[8];
+                out[0] = (z_ * m6) + ((x_ * m0) + (y_ * m3));
+                out[1] = (z_ * m7) + ((x_ * m1) + (y_ * m4));
+                out[2] = (z_ * m8) + ((x_ * m2) + (y_ * m5));
+            } else {
+                float m0, m1, m3, m4, m6, m7, m2, m5, m8;
+                m3 = m[3]; m0 = m[0]; m6 = m[6];
+                m4 = m[4]; m1 = m[1]; m7 = m[7];
+                m5 = m[5]; m2 = m[2]; m8 = m[8];
+                out[0] = v[2]*m6 + (v[0]*m0 + v[1]*m3);
+                out[1] = v[2]*m7 + (v[0]*m1 + v[1]*m4);
+                out[2] = v[2]*m8 + (v[0]*m2 + v[1]*m5);
+            }
+            x = out[0] + m[9]; y = out[1] + m[10]; z = out[2] + m[11];
+            out[0] = x; out[1] = y; out[2] = z;
+            e = v[3]; d = v[4];
+            index = (*(int *)(a + 0x14))++;
+            dst = (float *)((char *)*(float **)(a + 0x24) + index * 12);
+            dst[0] = out[0]; dst[1] = out[1]; dst[2] = out[2];
+            dst = (float *)((char *)*(float **)(a + 0x28) + index * 12);
+            dst[0] = out[0]; dst[1] = out[1]; dst[2] = out[2];
+            dst = (float *)((char *)*(float **)(a + 0x2c) + index * 12);
+            dst[0] = zero; dst[1] = zero; dst[2] = zero;
+            (*(float **)(a + 0x30))[index] = d;
+            (*(float **)(a + 0x34))[index] = e;
+            (*(int **)(a + 0x38))[index] = 1;
         }
-        x = out[0] + m[9]; y = out[1] + m[10]; z = out[2] + m[11];
-        out[0] = x; out[1] = y; out[2] = z;
-        e = v[3]; d = v[4];
-        index = (*(int *)(a + 0x14))++;
-        dst = (float *)((char *)*(float **)(a + 0x24) + index * 12);
-        dst[0] = out[0]; dst[1] = out[1]; dst[2] = out[2];
-        dst = (float *)((char *)*(float **)(a + 0x28) + index * 12);
-        dst[0] = out[0]; dst[1] = out[1]; dst[2] = out[2];
-        dst = (float *)((char *)*(float **)(a + 0x2c) + index * 12);
-        dst[0] = zero; dst[1] = zero; dst[2] = zero;
-        (*(float **)(a + 0x30))[index] = d;
-        (*(float **)(a + 0x34))[index] = e;
-        (*(int **)(a + 0x38))[index] = 1;
     }
-    }
-    bound = lbl_80562928;
-    for (k = 0; k < *(int *)(b + 0x14); k++) {
+    bound = -0.001f;
+    for (i = 0; i < b->count1; i++) {
         char *qbase = *(char **)(a + 0x48);
-        p = *(char **)(b + 4) + k * 0x10;
+        B1 *p = &b->arr4[i];
         index = *(int *)(a + 0x18);
-        e = *(float *)(p + 12); d = *(float *)(p + 8);
-        second = *(int *)(p + 4); first = *(int *)p;
+        e = p->e; d = p->d;
+        second = p->second; first = p->first;
         *(int *)(a + 0x18) = index + 1;
         *(int *)(qbase + index * 0x14) = first;
         *(int *)(qbase + index * 0x14 + 4) = second;
         base = *(float **)(a + 0x24);
-        x = PSQUATMultiply((float *)((char *)base + first*12), (float *)((char *)base + second*12), (void *)first);
+        x = ((float (*)(void *, void *))PSQUATMultiply)((float *)((char *)base + first*12), (float *)((char *)base + second*12));
         y = (float)__fabs(e);
         *(float *)(qbase + index * 0x14 + 8) = d + x;
         *(float *)(qbase + index * 0x14 + 0x10) = y;
         *(unsigned char *)(qbase + index * 0x14 + 0xc) = e < bound;
     }
-    j = 0;
-    for (i = 0; i < *(int *)(b + 0x18); j += 0xc, i++) {
-        p = *(char **)(b + 8) + j;
+    for (i = 0; i < b->count2; i++) {
         index = *(int *)(a + 0x1c);
         q = *(char **)(a + 0x4c) + index * 0x18;
-        first = *(int *)p;
-        v = *(float **)(p + 8);
+        first = b->arr8[i].first;
+        v = b->arr8[i].v;
         *(int *)(a + 0x1c) = index + 1;
         *(unsigned char *)(q + 0x14) = 1;
         *(int *)q = first;
-        *(float **)(q + 4) = m;
+        *(float **)(q + 4) = (float *)m;
         *(float *)(q + 8) = v[0]; *(float *)(q + 0xc) = v[1]; *(float *)(q + 0x10) = v[2];
         (*(int **)(a + 0x38))[first] = 0;
     }
-    for (i = 0; i < *(int *)(b + 0x1c); i++) {
-        char *p2 = *(char **)(b + 0xc) + i * 0x1c;
+    for (i = 0; i < b->count3; i++) {
+        B3 *p2 = &b->arrC[i];
         char *qbase = *(char **)(a + 0x50);
         index = *(int *)(a + 0x20);
-        d = *(float *)(p2 + 8); second = *(int *)(p2 + 4); first = *(int *)p2;
+        d = p2->d; second = p2->second; first = p2->first;
         *(int *)(a + 0x20) = index + 1;
         *(int *)(qbase + index * 0x1c) = first;
         *(int *)(qbase + index * 0x1c + 4) = second;
         *(float *)(qbase + index * 0x1c + 8) = d;
-        *(float *)(qbase + index * 0x1c + 12) = *(float *)(p2 + 0xc);
-        *(float *)(qbase + index * 0x1c + 16) = *(float *)(p2 + 0x10);
-        *(float *)(qbase + index * 0x1c + 20) = *(float *)(p2 + 0x14);
-        *(float **)(qbase + index * 0x1c + 24) = m;
+        *(float *)(qbase + index * 0x1c + 12) = p2->f1;
+        *(float *)(qbase + index * 0x1c + 16) = p2->f2;
+        *(float *)(qbase + index * 0x1c + 20) = p2->f3;
+        *(float **)(qbase + index * 0x1c + 24) = (float *)m;
     }
 }
 #pragma pop
@@ -808,7 +799,9 @@ loop:
         float cy = arg2[1];
         float cx = arg2[0];
         float cz = arg2[2];
-        delta[0] = *(float *)(sourceData + offset) - cx;
+        float temp;
+        temp = *(float *)(sourceData + offset);
+        delta[0] = temp - cx;
         delta[1] = *(float *)(sourceData + offset + 4) - cy;
         delta[2] = *(float *)(sourceData + offset + 8) - cz;
         PSVECCrossProduct(arg3, delta, (float *)cross);
@@ -823,7 +816,8 @@ loop:
         char *srcBase = *(char **)(base + 0x24);
         char *dstBase = *(char **)(base + 0x28);
         char *dst = dstBase + offset;
-        char *src = srcBase + offset;        float sourceOutX = *(float *)(srcBase + offset);
+        char *src = srcBase + offset;
+        float sourceOutX = *(float *)(srcBase + offset);
         *(float *)(dstBase + offset) = sourceOutX + xs;
         offset += 0xC;
         *(float *)(dst + 4) = *(float *)(src + 4) + cross[1] * scale;
@@ -1066,7 +1060,7 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
     }
 }
 #pragma push
-#pragma processor 750
+#pragma opt_common_subs off
 extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
     int color;
     int count = *(int *)((char *)arg0 + 0x18);

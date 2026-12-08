@@ -1,13 +1,23 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_8055DE20;
-extern unsigned int lbl_8055DE88;
-/* Point a sound pointer global at the nw4r sound library's shared dummy value. */
-void fn_800FFE88(void) {
+#include <types.h>
+
+/* The nw4r sound library's shared dummy value: several sound-library pointer
+ * globals default to pointing at it, so their getters never hand back NULL.
+ * Its address is returned by fn_800E9C24. */
 #define s_sndDummy lbl_8055DE20
+extern u32 s_sndDummy;
+
+/* Sound-library pointer global handed out by fn_800FFE80; this module's
+ * static constructor gives it its default target. */
 #define gpSndPointer lbl_8055DE88
+extern u32 gpSndPointer;
+
+void fn_800FFE88(void);
+
+/* Static constructor: point the sound-library pointer global at the shared
+ * nw4r sound dummy value. */
+void fn_800FFE88(void) {
     gpSndPointer = (unsigned int)&s_sndDummy;
-#undef gpSndPointer
-#undef s_sndDummy
 }

@@ -717,63 +717,52 @@ extern int strcmp(const char *, const char *);
 extern char lbl_80559970, lbl_80559974;
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80128C5C(void *arg0, int arg1, int arg2)
-{
-  void *base = arg0;
-  register char *text = lbl_8032A000;
-  int used;
-  int count;
-  int offset;
-  int equal;
-  int useAlt;
-  void *message;
-  if ((arg1 & 1) != 0)
-  {
-    ((void (*)(void *, ...)) Abend_Log)(text + 0x348);
-    offset = 0;
-    used = 0;
-    count = 0;
-    goto check;
+void fn_80128C5C(void *arg0, int arg1, int arg2) {
+    register char *text = lbl_8032A000;
+    register int used;
+    register int count;
+    register int offset;
+    int equal;
+    int useAlt;
+    void *message;
+    if ((arg1 & 1) != 0) {
+        ((void (*)(void *, ...))Abend_Log)(text + 0x348);
+        offset = 0;
+        used = 0;
+        count = 0;
+        goto check;
     loop:
-    {
-      char *record = (*((char **) (((char *) arg0) + 0xC))) + offset;
-      if ((*((unsigned int *) record)) != 0x53544B41)
-      {
-        ((void (*)(void *, ...)) Abend_Panic)(text + 0x380, record);
-      }
-      equal = !strcmp(record + 4, text + 0x5C);
-      useAlt = 0;
-      if ((*((unsigned char *) (record + 0x24))) != 0)
-      {
-        if (equal == 0)
         {
-          useAlt = 1;
+            char *record = *(char **)((char *)arg0 + 0xC) + offset;
+            if (*(unsigned int *)record != 0x53544B41)
+                ((void (*)(void *, ...))Abend_Panic)(text + 0x380, record);
+            equal = !strcmp(record + 4, text + 0x5C);
+            useAlt = 0;
+            if (*(unsigned char *)(record + 0x24) != 0) {
+                if (equal == 0)
+                    useAlt = 1;
+            }
+            message = useAlt ? (void *)&lbl_80559970 : (void *)&lbl_80559974;
+            Abend_Log(text + 0x394, message,
+                        record + 4, (void *)*(int *)(record + 0x28), record);
+            if (*(unsigned char *)(record + 0x24) == 0)
+                used += *(int *)(record + 0x28) + 0x40;
+            count++;
+            offset += *(int *)(record + 0x28) + 0x40;
+            if ((offset & 0x1F) == 0)
+                KERNEL_WaitMilliseconds(1);
         }
-      }
-      message = (useAlt) ? ((void *) (&lbl_80559970)) : ((void *) (&lbl_80559974));
-      Abend_Log(text + 0x394, message, record + 4, (void *) (*((int *) (record + 0x28))), record);
-      if ((*((unsigned char *) (record + 0x24))) == 0)
-      {
-        used += (*((int *) (record + 0x28))) + 0x40;
-      }
-      count++;
-      offset += (*((int *) (record + 0x28))) + 0x40;
-      if ((offset & 0x1F) == 0)
-      {
-        KERNEL_WaitMilliseconds(1);
-      }
-    }
-
     check:
-    if (offset < (*((int *) (((char *) arg0) + 4))))
-    {
-      goto loop;
+        if (offset < *(int *)((char *)arg0 + 4))
+            goto loop;
+        Abend_Log(text + 0x3B4,
+                    (void *)(*(int *)((char *)arg0 + 4) / 1024),
+                    (void *)(*(int *)((char *)arg0 + 8) / 1024),
+                    (void *)((*(int *)((char *)arg0 + 8) - *(int *)((char *)arg0 + 4)) / 1024),
+                    (void *)(used / 1024));
+        ((void (*)(void *, ...))Abend_Log)(text + 0x3E8, (void *)count);
+        ((void (*)(void *, ...))Abend_Log)(text + 0x3F8);
     }
-
-    Abend_Log(text + 0x3B4, (void *) ((*((int *) (((char *) arg0) + 4))) / 1024), (void *) ((*((int *) (((char *) arg0) + 8))) / 1024), (void *) (((*((int *) (((char *) arg0) + 8))) - (*((int *) (((char *) arg0) + 4)))) / 1024), (void *) (used / 1024));
-    ((void (*)(void *, ...)) Abend_Log)(text + 0x3E8, (void *) count);
-    ((void (*)(void *, ...)) Abend_Log)(text + 0x3F8);
-  }
 }
 #pragma pop
 void fn_80128DCC(void *heap) {

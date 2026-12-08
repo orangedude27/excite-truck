@@ -10,6 +10,8 @@ extern s32 lbl_8055F8E8;
 extern s32 lbl_8055F8EC;
 // split_file divides it into the game's real files (file_status shows its range).
 
+__declspec(section ".data") extern s32 lbl_80349D88;
+__declspec(section ".data") extern s32 lbl_804BD6F8;
 void fn_802A95B4(int arg0) {
     #pragma use_lmw_stmw off
     struct Rec { s32 ptr; s32 id; };

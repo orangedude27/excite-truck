@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern unsigned char lbl_8041E098[];
+extern unsigned char gBgTaskTable[];
 extern unsigned char lbl_8055DF68;
 void fn_80127FC8(void) {
     unsigned char *end;
@@ -22,19 +22,19 @@ void fn_80127FC8(void) {
     int tailCount;
 
     fn_8000D838(&lbl_8055DF68);
-    end = lbl_8041E098 + 0xA8;
-    p = lbl_8041E098 + 0x18;
-    *(int *)(lbl_8041E098 + 0x10) = 0;
-    *(int *)(lbl_8041E098 + 8) = 0;
-    *(int *)(lbl_8041E098 + 0xC) = 0;
-    lbl_8041E098[0x14] = 0;
+    end = gBgTaskTable + 0xA8;
+    p = gBgTaskTable + 0x18;
+    *(int *)(gBgTaskTable + 0x10) = 0;
+    *(int *)(gBgTaskTable + 8) = 0;
+    *(int *)(gBgTaskTable + 0xC) = 0;
+    gBgTaskTable[0x14] = 0;
 
     if (p < end) {
-        start = lbl_8041E098 + 0x18;
+        start = gBgTaskTable + 0x18;
         length = (int)(end - start);
         rounded = (length + 0xF) / 16;
         countPlusOne = rounded + 1;
-        bulkEnd = lbl_8041E098 + 0x28;
+        bulkEnd = gBgTaskTable + 0x28;
         if (countPlusOne > 8) {
             bulkOK = 0;
             rangeOK = 0;
@@ -99,7 +99,7 @@ void fn_80127FC8(void) {
                 }
             }
         }
-        tailEnd = lbl_8041E098 + 0xA8;
+        tailEnd = gBgTaskTable + 0xA8;
         tailCount = (unsigned int)((tailEnd + 0xF) - p) >> 4;
         if (p < tailEnd) {
             do {
@@ -112,6 +112,6 @@ void fn_80127FC8(void) {
             } while (tailCount != 0);
         }
     }
-    lbl_8041E098[0] = 0;
-    *(int *)(lbl_8041E098 + 4) = 0;
+    gBgTaskTable[0] = 0;
+    *(int *)(gBgTaskTable + 4) = 0;
 }

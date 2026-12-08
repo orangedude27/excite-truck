@@ -7,7 +7,7 @@ extern s32 copyPadStateRecord(f32 *, s32);
 extern s32 fn_801769B8(void);
 extern s32 fn_801EA994(void);
 extern u8 lbl_8034EE84[];
-extern void fn_8002F234();
+extern void mslSqrt();
 extern void queueColoredQuad(s32, f32, f32, f32, f32);
 extern f32 lbl_80560110;
 extern f32 lbl_80560114;
@@ -42,7 +42,7 @@ void fn_800053CC(void) {
         float markSize = kMarkSize;
         float markLeft = kMarkScaleX * buf[0];
         float markTop = kMarkScaleY * buf[1];
-        fn_8002F234(sumSquares, kMarkScaleY, buf[0], kMarkScaleX, xSquared);
+        mslSqrt(sumSquares, kMarkScaleY, buf[0], kMarkScaleX, xSquared);
         queueColoredQuad(0x800000FF, markLeft, markTop, markSize, markSize);
     }
 }

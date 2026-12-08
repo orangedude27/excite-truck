@@ -228,19 +228,20 @@ extern f32 fabs(f32);
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern float __fabsf(float);
-void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
     struct Tail { s32 w[9]; f32 v[3]; } tail;
-    register u8 *arg0 = a0;
-    register f32 *arg1 = a1;
+    register u8 *arg0 = (u8 *)a0;
+    register f32 *arg1 = (f32 *)a1;
     register s32 *arg2 = (s32 *)a2;
-    register f32 *arg3 = a3;
+    register f32 *arg3 = (f32 *)a3;
     f32 sp2C[3];
     f32 sp20[3];
     f32 sp14[3];
     s32 sp8[3];
     f32 inv, a, b, c, d;
-    f32 c9C;
-    register f32 c98;
+    register f32 c9C, c98;
     u8 *e;
     void *r7;
     s32 r24;
@@ -250,7 +251,6 @@ void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
     s32 i;
     #define sp38 tail.w
     #define sp5C tail.v
-    c9C = lbl_80562A9C;
     c98 = lbl_80562A98;
     sp38[0] = src[1];
     sp38[1] = src[2];
@@ -262,16 +262,21 @@ void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
     sp38[6] = src[7]; sp38[7] = src[8]; sp38[8] = src[9];
     i = 0;
     if (*(s32 *)(arg0 + 0x490) > 0) {
+        c9C = lbl_80562A9C;
         e = arg0 + 0x40;
         for (; i < *(s32 *)(arg0 + 0x490); i++, e += 0x5C) {
             sp20[0] = *(f32 *)(e + 0x38) * c9C;
             sp20[1] = *(f32 *)(e + 0x3C) * c9C;
             sp20[2] = *(f32 *)(e + 0x40) * c9C;
             if (sp5C == (f32 *)(e + 0x38)) {
+                f32 x, y, z;
                 a = *(f32 *)(e + 0x38); b = *(f32 *)(e + 0x3C); c = *(f32 *)(e + 0x40);
-                sp5C[0] = a * arg1[1] + b * arg1[4] + c * arg1[7];
-                sp5C[1] = a * arg1[2] + b * arg1[5] + c * arg1[8];
-                sp5C[2] = a * arg1[3] + b * arg1[6] + c * arg1[9];
+                x = a * arg1[1] + b * arg1[4] + c * arg1[7];
+                y = a * arg1[2] + b * arg1[5] + c * arg1[8];
+                z = a * arg1[3] + b * arg1[6] + c * arg1[9];
+                sp5C[0] = x;
+                sp5C[1] = y;
+                sp5C[2] = z;
             } else {
                 sp5C[0] = *(f32 *)(e + 0x38) * arg1[1] + *(f32 *)(e + 0x3C) * arg1[4] + *(f32 *)(e + 0x40) * arg1[7];
                 sp5C[1] = *(f32 *)(e + 0x38) * arg1[2] + *(f32 *)(e + 0x3C) * arg1[5] + *(f32 *)(e + 0x40) * arg1[8];
@@ -282,7 +287,7 @@ void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
             sp5C[2] += arg1[12];
             if (*e != 0) { r7 = e + 4; } else { r7 = arg0 + 8; }
             if (*e != 0) { r24 = *(s32 *)(e + 0x20); } else { r24 = *(s32 *)(arg0 + 0x24); }
-            obj = fn_801D32E0(*(s32 *)(arg0 + 0x3C), *(s32 *)(e + 0x58), (f32 *)sp38, sp20, r7, arg1);
+            obj = (u8 *)fn_801D32E0(*(s32 *)(arg0 + 0x3C), *(s32 *)(e + 0x58), (f32 *)sp38, sp20, r7, arg1);
             d = *(f32 *)(e + 0x50);
             sp14[0] = sp2C[0] * d; sp14[1] = sp2C[1] * d; sp14[2] = sp2C[2] * d;
             sp8[0] = arg2[0]; sp8[1] = arg2[1]; sp8[2] = arg2[2];
@@ -296,7 +301,7 @@ void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
             g2 = randFloatInRange(4, lbl_80562A90, lbl_80562A94);
             g1 = randFloatInRange(4, lbl_80562A90, lbl_80562A94);
             sp14[0] = g1; sp14[1] = g2; sp14[2] = g3;
-            if (!((f32)__fabsf(PSVECDotProduct(sp14, sp14)) <= lbl_80558DC4[0])) {
+            if (!((f32)__fabs(PSVECDotProduct(sp14, sp14)) <= lbl_80558DC4[0])) {
                 PSVECNormalize(sp14, sp14);
                 d = randFloatInRange(4, lbl_80562A90, *(f32 *)(e + 0x54));
                 sp14[0] *= d; sp14[1] *= d; sp14[2] *= d;
@@ -307,9 +312,8 @@ void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
     #undef sp38
     #undef sp5C
 }
+#pragma cplusplus off
 #pragma pop
-
-#pragma dont_inline on
 extern void fn_801D2AD4(void *);
 extern void fn_801D2C04(void);
 /* The three static buffers initialized here live back to back in one block. */

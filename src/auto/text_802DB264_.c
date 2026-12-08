@@ -8,9 +8,16 @@ extern short lbl_8055FE72;
 extern short lbl_8055FE74;
 #pragma scheduling off
 void fn_802DB264(void) {
-    fn_8000D838(&lbl_8055FE68);
-    lbl_8055FE70 = 0x100;
+    loop_goto_1:
+    {
+ fn_8000D838(&lbl_8055FE68);
+    }
+    if (0)
+    {
+        goto loop_goto_1;
     lbl_8055FE74 = 0x401;
+    }
+    lbl_8055FE70 = 0x100;
     lbl_8055FE72 = 0x405;
 }
 #pragma scheduling reset

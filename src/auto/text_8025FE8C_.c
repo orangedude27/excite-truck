@@ -467,11 +467,11 @@ typedef struct {
 void *fn_80260854(SelectorGroupRow *row, s32 deleteFlag) {
     if (row != 0) {
         row->vtable = &SELECTOR_GROUP_VTABLE;
-        /* fn_80235380 only reads its first argument; the vtable is what the
+        /* releaseArtSet only reads its first argument; the vtable is what the
          * store above leaves in the second register. */
-        fn_80235380((s32)row->art, (s32 *)&SELECTOR_GROUP_VTABLE);
+        releaseArtSet((s32)row->art, (s32 *)&SELECTOR_GROUP_VTABLE);
         row->art = 0;
-        fn_802328D4((s32)row->font);
+        releaseFontBlock((s32)row->font);
         row->font = 0;
         if (deleteFlag > 0) fn_80128668(row);
     }
@@ -479,8 +479,8 @@ void *fn_80260854(SelectorGroupRow *row, s32 deleteFlag) {
 }
 #pragma pop
 extern s32 fn_80128668(void);
-extern s32 fn_802328D4(s32);
-extern s32 fn_80235380(s32, s32 *);
+extern s32 releaseFontBlock(s32);
+extern s32 releaseArtSet(s32, s32 *);
 /* --- one item row of the challenge-difficulty selector ------------------- */
 /* 0x28 bytes, allocated by Selector_buildWidgetLists with the vtable named below; the group
    rows (SelectorGroupRow, above) have the same shape plus their group number
@@ -508,11 +508,11 @@ typedef struct {
 void *fn_802608D4(SelectorItem *item, s32 deleteFlag) {
     if (item != 0) {
         *(void **)item = &SELECTOR_ITEM_VTABLE;
-        /* fn_80235380 only reads its first argument; the vtable is what the
+        /* releaseArtSet only reads its first argument; the vtable is what the
          * store above leaves in the second register. */
-        fn_80235380((s32)item->art, (s32 *)&SELECTOR_ITEM_VTABLE);
+        releaseArtSet((s32)item->art, (s32 *)&SELECTOR_ITEM_VTABLE);
         item->art = 0;
-        fn_802328D4((s32)item->font);
+        releaseFontBlock((s32)item->font);
         item->font = 0;
         if (deleteFlag > 0) ((void (*)(void *))fn_80128668)(item);
     }
@@ -572,13 +572,13 @@ extern "C" void fn_80260954(s32 arg0) {
               s32 word[5];
           } Obj20;
           typedef struct {
-              s32 header[6];
               s32 bufA[9];
+              s32 header[6];
               s32 bufB[15];
               Obj20 objects[19];
           } Frame;
       
-          s32 *table = lbl_802FA6C0;
+          s32 *table;
           s32 initialMode;
           u8 *stringBase = (u8 *)&lbl_80345B40;
           Frame frame;
@@ -591,7 +591,8 @@ extern "C" void fn_80260954(s32 arg0) {
           void *object;
           s32 value;
           s32 result;
-
+          
+          
         initialMode = fn_80012810();
           if (initialMode != 0x130) {
               if (initialMode != 0x134) {
@@ -604,8 +605,8 @@ extern "C" void fn_80260954(s32 arg0) {
           fn_8026213C(frame.bufA);
           fn_80262120(frame.bufB);
           *(void **)&lbl_8055F420 = &header[0];
-          header[4] = arg0;
           header[1] = 0;
+          header[4] = arg0;
           header[0] = 0;
           header[5] = 0;
           Selector_buildWidgetLists(header);
@@ -637,7 +638,7 @@ extern "C" void fn_80260954(s32 arg0) {
            fn_802619E8(&frame.objects[5], (s32)(stringBase + 0x1E8), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 1);
            fn_802619E8(&frame.objects[6], (s32)(stringBase + 0x1F8), value);
-          value = *(s32 *)(u32)fn_802619D8(frame.bufA, 2);
+          value = *(s32 *)fn_802619D8(frame.bufA, 2);
            fn_802619E8(&frame.objects[7], (s32)(stringBase + 0x208), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 3);
            fn_802619E8(&frame.objects[8], (s32)(stringBase + 0x218), value);

@@ -153,7 +153,7 @@ void GXResetTevSwapModes0To4(void) {
 /* Set up the single-texture TEV pipeline: texcoord 0 comes from TEX0 through the
  * identity matrix, stage 0 outputs TEXC with the raster alpha, and standard
  * SRCALPHA/INVSRCALPHA blending is enabled. */
-void fn_802DEE88(void) {
+void GXSetupSingleTextureTevPipeline(void) {
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY,
                       GX_FALSE, GX_PTIDENTITY);
     GXSetNumTexGens(1);
@@ -172,7 +172,7 @@ void fn_802DEE88(void) {
 #pragma scheduling invalid_target
 /* Reset TEV stage 0 to the identity colour/alpha swap, then reapply the
    currently configured blend mode. */
-void fn_802DEF70(void) {
+void GXResetTevSwapModeAndBlend(void) {
 #define gxApplyBlendMode fn_802D3144
     GXSetTevSwapMode(0, 0, 0);
     gxApplyBlendMode();
@@ -784,7 +784,7 @@ extern char lbl_8034BB28[];
 #pragma push
 #pragma optimization_level 3
 void *fn_802E0C04(u32 size) {
-    register int needed;
+    int needed;
     volatile int *head;
     char *link;
     int best;
@@ -1179,7 +1179,7 @@ void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
   u32 *temp_r5_3;
   u32 *temp_r3;
   temp_r31 = fn_802E0BA4();
-  fn_802D3360();
+  gxInitRenderState();
   if ((*((u32 **) (((u8 *) temp_r31) + 4))) != 0)
   {
     fn_802C8C04(-1);
@@ -1274,15 +1274,15 @@ void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
 
     {
       register volatile const u16 *indexPtr = lbl_802FAE28;
-      sp20[0] = *(indexPtr++);
       sp20[1] = *(indexPtr++);
+      sp20[0] = *(indexPtr++);
       sp20[2] = *(indexPtr++);
       sp20[3] = *(indexPtr++);
       sp20[4] = *(indexPtr++);
       sp20[5] = *(indexPtr++);
     }
-    fn_802C8DB8(sp30, 4, sp20, 6, sp20[4], sp20[3], sp20[2], sp20[5]);
-    fn_802C8D74();
+    DrawList_SubmitTriangles(sp30, 4, sp20, 6, sp20[4], sp20[3], sp20[2] & 0xFF, sp20[5]);
+    DrawList_RestoreNormalMode();
     temp_r5_3 = *((u32 **) (((u8 *) temp_r31) + 4));
     temp_f1 = (f32) temp_r5_3[0];
     temp_f2 = (f32) temp_r5_3[1];
@@ -1313,8 +1313,8 @@ void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
     GXSetTevKColor(1, kColor);
     GXSetTevKColor(2, kColor);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
-    fn_802D3360();
-    fn_802E2C20();
+    gxInitRenderState();
+    KERNEL_GetTimeMs();
   }
 }
 extern void Abend_Log(const char *, ...);

@@ -1567,7 +1567,7 @@ int fn_8028A330(int *arg0, int arg1)
     {
       sp8[0] = (sp8[2] * mat[6]) + ((sp8[1] * mat[3]) + (sp8[0] * mat[0]));
       sp8[1] = (sp8[2] * mat[7]) + ((sp8[0] * mat[1]) + (sp8[1] * mat[4]));
-      sp8[2] = (sp8[2] * mat[8]) + ((sp8[0] * mat[2]) + (sp8[1] * mat[5]));
+      sp8[2] = (sp8[2] * mat[8]) + ((sp8[1] * mat[5]) + (sp8[0] * mat[2]));
     }
   }
   {

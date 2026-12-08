@@ -196,7 +196,7 @@ test:
 
 extern void *DrawList_getCurrentMatrix(void);
 extern float GetPlayerSpeed(int);
-extern double fn_8002F234(void);
+extern double mslSqrt(void);
 extern float PSVECSquareDistance(void *, void *);
 extern void fn_802C7AE0(int, void *, int);
 extern const float lbl_80564580;
@@ -237,7 +237,7 @@ void fn_80297AFC(void) {
         speed = speed * speed;
         if (PSVECSquareDistance(&cameraPosition, record + 0x2C) * speed >
             *(float *)(record + 0x3C) * *(float *)(record + 0x3C)) {
-            tmp = (float)fn_8002F234();
+            tmp = (float)mslSqrt();
             cur = *(float *)(record + 0x38);
             t = ((tmp - *(float *)(record + 0x3C)) - zero) / five;
             if (one < t) {
@@ -250,11 +250,8 @@ void fn_80297AFC(void) {
             value = *(float *)(record + 0x38);
         }
 
-        {
-            double d = (double)value;
-            if (!((float)__fabs(d) <= *(float *)lbl_80558DC4)) {
-                fn_802C7AE0(*(int *)record, record + 8, *(int *)(record + 4));
-            }
+        if (!((float)__fabs((double)value) <= *(float *)lbl_80558DC4)) {
+            fn_802C7AE0(*(int *)record, record + 8, *(int *)(record + 4));
         }
     }
 }

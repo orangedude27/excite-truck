@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "types.h"
 
-extern double fn_8002F234(float, float, float);
+extern double mslSqrt(float, float, float);
 extern void *fn_801284E8(void *, s32);
 __declspec(section ".data") extern unsigned int lbl_8032C108;
 extern f32 lbl_80562C78;
@@ -294,13 +294,13 @@ void fn_801E0710(void) {
     void *base;
     void *row;
     if (((u32 *)__AXFXGetLfoSinTable_801769CC())[1] & 0x200000) {
-        obj = operatorNew(0xB78, (u8 *)lbl_80339780 + 0);
+        obj = operatorNew(0xB78, ref + 0);
         if (obj != 0) {
             fn_801E1038((void **)obj);
             *(void **)obj = lbl_80339818;
             fn_801E0FC4((u8 *)obj + 0x7C);
-            *(s32 *)((u8 *)obj + 4) = fn_802CAC28(ref + 0xC, 0);
-            *(s32 *)((u8 *)obj + 8) = fn_802CAC28(ref + 0x1C, 0);
+            *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(ref + 0xC, 0);
+            *(s32 *)((u8 *)obj + 8) = RegisterTextureByName(ref + 0x1C, 0);
             fn_801E0890(obj);
             base = obj;
             row = (u8 *)obj + 0xC;
@@ -310,8 +310,8 @@ void fn_801E0710(void) {
                 fn_801E0864(row);
             }
             fn_801777CC(obj);
-            lbl_8055EA10 = obj;
         }
+        lbl_8055EA10 = obj;
     }
 }
 extern void fn_80128658();
@@ -475,7 +475,7 @@ int fn_801E0ED4(int minValue, int value) {
 #pragma scheduling on
 float fn_801E0EE4(const void *pointA, const void *pointB) {
     /* Return the 2D distance between two boost-area quad points (sqrt of dx^2 + dy^2). */
-#define Sqrt fn_8002F234
+#define Sqrt mslSqrt
     const Vec2_801E0890 *a = (const Vec2_801E0890 *)pointA;
     const Vec2_801E0890 *b = (const Vec2_801E0890 *)pointB;
     Vec2_801E0890 d;
@@ -665,7 +665,7 @@ void fn_801E1384(s32 arg0, s32 arg1)
   {
     s32 width = *((volatile s32 *) (((char *) desc) + 8));
     height = *((volatile s32 *) (((char *) desc) + 0xC));
-    fn_802C8DBC(height * ((width - 1) << 1));
+    beginDrawListPass(height * ((width - 1) << 1));
     for (x = 1; x < (*((volatile s32 *) (((char *) desc) + 8))); x++)
     {
       height = (((((((*((volatile s32 *) (((char *) desc) + 0xC))) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF;
@@ -715,7 +715,7 @@ void fn_801E1384(s32 arg0, s32 arg1)
 
     }
 
-    fn_802C8E48();
+    DrawList_endMeshPass();
   }
 }
 /* Return the address of boost-area record `index` from a list whose data pointer is at *listData (records are 0x1C bytes). */

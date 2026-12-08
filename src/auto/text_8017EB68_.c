@@ -1932,9 +1932,7 @@ extern "C" float fn_80181498(void *arg0) {
     b = (b < -1.0f) ? -1.0f : b;
     a = (a < (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10))) ? (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10)) : a;
     a = (a > b) ? b : a;
-    if (((Callback *)arg0)->f21() != 0) {
-        a = *(float *)((char *)arg0 + 0xC);
-    }
+    a = (((Callback *)arg0)->f21() != 0) ? *(float *)((char *)arg0 + 0xC) : a;
     return a;
 }
 #pragma pop

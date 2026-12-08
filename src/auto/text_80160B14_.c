@@ -1,6 +1,6 @@
 #include <revolution/MTX/mtxtypes.h>
 extern float lbl_80561830;
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -19,7 +19,7 @@ void fn_80160B18(float *arg0) {
     float temp_f2;
     temp_f0 = arg0[1];
     temp_f1 = arg0[0];
-    temp_f2 = lbl_80561830 / (float) fn_8002F234((temp_f1 * temp_f1) + (temp_f0 * temp_f0));
+    temp_f2 = lbl_80561830 / (float) mslSqrt((temp_f1 * temp_f1) + (temp_f0 * temp_f0));
     arg0[0] = arg0[0] * temp_f2;
     arg0[1] = arg0[1] * temp_f2;
 }
@@ -48,19 +48,19 @@ void fn_80160BBC(float *out, float *a, float *b) {
     out[1] = y;
 }
 
-float fn_80160BE0(float *arg0, float *arg1) {
-    float dx = arg0[1] - arg1[1];
-    float dy = arg0[0] - arg1[0];
-    return dx * dx + dy * dy;
+/* Return the squared 2D distance between points a and b (dx*dx + dy*dy).
+ * Keeping the square avoids a sqrt in nearest-point comparisons. */
+float fn_80160BE0(const Vec2 *a, const Vec2 *b) {
+    Vec2 d;
+    d.y = a->y - b->y;
+    d.x = a->x - b->x;
+    return d.x * d.x + d.y * d.y;
 }
 /* Return zero: the default/null value for this accessor stub. */
 long fn_80160C18(void) {
     return 0;
 }
 
-extern float lbl_80561834;
-extern float lbl_80561830;
-double fn_8002F234(float);
 /* Return the constant 5.0f (the original keeps it as a .sdata2 float, lbl_80561834). */
 float fn_80160C20(void) {
     return 5.0f;
@@ -69,5 +69,3 @@ float fn_80160C20(void) {
 /* Empty stub. */
 void fn_80160C28(void) {
 }
-extern float lbl_80561830;
-extern double fn_8002F234(float);

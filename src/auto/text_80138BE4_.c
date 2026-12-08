@@ -21,7 +21,7 @@ typedef struct MotionPair {
 
 #define motion_is_zero fn_80138BFC /* |x| <= 10 * 2^-24 */
 #define opposite_signs fn_80138BE4 /* arg0 * arg1 < 0 */
-#define motion_sqrt    fn_8002F234 /* MSL sqrt() */
+#define motion_sqrt    mslSqrt /* MSL sqrt() */
 
 #define ZERO        lbl_805613B8 /* 0.0f */
 #define HALF        lbl_805613C0 /* 0.5f */
@@ -53,7 +53,7 @@ extern float lbl_805613C0;
 extern float lbl_805613C8;
 extern float lbl_805613D0;
 extern float lbl_805613C4, lbl_805613CC;
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern double fabs(double);
 #pragma push
 #pragma scheduling invalid_target

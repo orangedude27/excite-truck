@@ -19,25 +19,26 @@ void fn_80234CEC(void);
 void fn_80234C94(void);
 void __register_global_object(void *, void (*)(void), void *);
 #pragma scheduling invalid_target
-void fn_80234BD0(void) {
-    register unsigned int *base asm("r29") = (unsigned int *)lbl_80497F08;
-    StaticObj *obj;
-    fn_8000D838(lbl_8055F038);
-    obj = (StaticObj *)(base + 3);
-    obj->next = (char *)obj + 0xC;
-    lbl_8055F040 = 0x100;
-    lbl_8055F042 = 0x405;
-    lbl_8055F044 = 0x401;
-    lbl_8055F048 = 0x7F000000;
-    lbl_8055F04C = 0xFF000000;
-    obj->unk8 = 0x30;
-    obj->unk4 = 0;
-    __register_global_object(obj, fn_80234CEC, base);
-    obj = (StaticObj *)(base + 0x159);
-    obj->unk4 = 0;
-    obj->next = (char *)obj + 0xC;
-    obj->unk8 = 0x10;
-    __register_global_object(obj, fn_80234C94, base + 0x156);
-    lbl_8055F060 = 0xFF000000;
+void fn_80234BD0(void)
+{
+  register unsigned int *base asm("r29") = (unsigned int *) lbl_80497F08;
+  StaticObj *obj;
+  fn_8000D838(lbl_8055F038);
+  obj = (StaticObj *) (base + 3);
+  obj->next = ((char *) obj) + 0xC;
+  lbl_8055F040 = 0x100;
+  lbl_8055F042 = 0x405;
+  lbl_8055F044 = 0x401;
+  lbl_8055F048 = 0x7F000000;
+  lbl_8055F04C = 0xFF000000;
+  obj->unk8 = 0x30;
+  obj->unk4 = 0;
+  __register_global_object(obj, fn_80234CEC, base);
+  obj = (StaticObj *) (base + 0x159);
+  obj->unk4 = 0;
+  obj->next = ((char *) ((StaticObj *) (base + 0x159))) + 0xC;
+  ((StaticObj *) (base + 0x159))->unk8 = 0x10;
+  __register_global_object((StaticObj *) (base + 0x159), fn_80234C94, base + 0x156);
+  lbl_8055F060 = 0xFF000000;
 }
 #pragma scheduling on

@@ -813,12 +813,16 @@ extern s32 lbl_8055F890;
 s32 fn_802A5B8C(s32 arg0, s32 arg1)
 {
   s32 temp;
+  s32 v3;
   s32 *p = (s32 *)arg0;
+  s32 temp2;
   if (arg0 != 0)
   {
     fn_802CAC54(p[4]);
+    temp2 = p[3];
+    v3 = temp2;
     p[4] = -1;
-    fn_802CAC54(p[3]);
+    fn_802CAC54(v3);
     temp = p[0];
     p[3] = -1;
     if (temp != 0)

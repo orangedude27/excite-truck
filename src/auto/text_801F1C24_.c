@@ -1181,7 +1181,7 @@ void fn_801F3514(void *arg0) {
   extern int fn_802923C4();
   extern int fn_802C9A1C();
   extern void fn_802E30C8(const char *, ...);
-  extern double fn_8002F234(float);
+  extern double mslSqrt(float);
   extern double atan(double);
   extern double sin(double);
   extern double cos(double);
@@ -1224,7 +1224,7 @@ void fn_801F3514(void *arg0) {
   v[2] = s->z * lbl_80562F48;
   PSVECNormalize(v, v);
   sq = v[2] * v[2];
-  f30 = (float)fn_8002F234(v[0] * v[0] + sq);
+  f30 = (float)mslSqrt(v[0] * v[0] + sq);
   f31 = -v[1];
   if ((float)atan(f31 / f30) < lbl_8055EC04)
   {
@@ -1474,7 +1474,7 @@ void fn_801F3CAC(void *unused, void *list) {
     extern float getGameTimeSeconds(void);
     extern void fn_80144DC8(void *);
     extern void fn_80015EB0(void *, float);
-    extern void fn_80015B20(void *, void *, void *);
+    extern void mat33Mul(void *, void *, void *);
     extern void MRModel_SetInstanceTransform(int, void *);
     struct Buffers {
         char sp8[0x24];
@@ -1490,7 +1490,7 @@ void fn_801F3CAC(void *unused, void *list) {
         scale = *(float *)((char *)node + 0x30) * getGameTimeSeconds();
         fn_80144DC8(buffers.sp8);
         fn_80015EB0(buffers.sp8, scale);
-        fn_80015B20(buffers.sp8, buffers.sp8, (char *)node + 0x34);
+        mat33Mul(buffers.sp8, buffers.sp8, (char *)node + 0x34);
         fn_80144DAC(buffers.sp2c, (float *)((char *)node + 0x20));
         MRModel_SetInstanceTransform(*(int *)((char *)node + 4), buffers.sp8);
         node = *(void **)((char *)node + 0xC);
@@ -1830,12 +1830,12 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4
         virtual void v16() = 0;
         virtual float get(int) = 0;
     };
-    unsigned value;
-    int count;
     void *path;
     void *obj;
     register void *newobj;
     void *item;
+    unsigned value;
+    int count;
     float f;
 
     obj = *(void **)((char *)arg0 + 4);

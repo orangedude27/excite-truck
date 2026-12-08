@@ -266,7 +266,7 @@ extern f32 lbl_80561B80, lbl_80561B84, lbl_80561B88, lbl_80561B8C;
 extern f32 lbl_80561B98, lbl_80561B9C;
 extern f32 lbl_80558DC4[];
 extern f64 fn_8002EFA8(f64);
-extern f32 fn_8002F234(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
+extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f64 lbl_80561B90;
 extern f32 PSVECMag(f32 *);
 extern f64 sin(f64);
@@ -480,17 +480,16 @@ s32 fn_8017A804(void *arg0, void *arg1) {
     f32 v[3], q[4];
     f32 *qp;
     f32 (*m)[3] = (f32 (*)[3])((u8 *)arg0 + 0x3C);
-    f32 c0 = lbl_80561B7C;
     f32 trace, t, scale, angle, si, x, y, z;
     s32 k, i, j;
     *(f32 *)((u8 *)arg1+8)=*(f32 *)((u8 *)arg0+0x60);
     *(f32 *)((u8 *)arg1+12)=*(f32 *)((u8 *)arg0+0x64);
     *(f32 *)((u8 *)arg1+16)=*(f32 *)((u8 *)arg0+0x68);
     trace=m[2][2]+(m[0][0]+m[1][1]);
-    if(trace>c0){
-        t=(f32)((double (*)(float))fn_8002F234)(lbl_80561B78+trace);
-        scale=lbl_80561B98/t;
-        q[3]=lbl_80561B98*t;
+    if(trace>0.0f){
+        t=(f32)((double (*)(float))mslSqrt)(1.0f+trace);
+        scale=0.5f/t;
+        q[3]=0.5f*t;
         q[0]=scale*(m[1][2]-m[2][1]);
         q[1]=scale*(m[2][0]-m[0][2]);
         q[2]=scale*(m[0][1]-m[1][0]);
@@ -499,10 +498,11 @@ s32 fn_8017A804(void *arg0, void *arg1) {
         i=0;
         if(*(volatile f32 *)&m[1][1]>*(volatile f32 *)&m[0][0])i=1;
         if(*(volatile f32 *)&m[2][2]>*(volatile f32 *)&m[i][i])i=2;
-        j=(i+1)%3; k=(j+1)%3;
-        t=(f32)((double (*)(float))fn_8002F234)(lbl_80561B78+(m[i][i]-(m[j][j]+m[k][k])));
-        scale=lbl_80561B98/t;
-        qp[i]=lbl_80561B98*t;
+        j=(i+1)%3;
+        k=(j+1)%3;
+        t=(f32)((double (*)(float))mslSqrt)(1.0f+(m[i][i]-(m[j][j]+m[k][k])));
+        scale=0.5f/t;
+        qp[i]=0.5f*t;
         qp[3]=scale*(m[j][k]-m[k][j]);
         qp[j]=scale*(m[i][j]+m[j][i]);
         qp[k]=scale*(m[i][k]+m[k][i]);
@@ -510,21 +510,21 @@ s32 fn_8017A804(void *arg0, void *arg1) {
     angle=(f32)fn_8002EFA8(q[3]);
     si=(f32)sin(angle);
     if((f32)__fabs(si)>lbl_80558DC4[0]){
-        scale=(lbl_80561B9C*angle)/si;
+        scale=(2.0f*angle)/si;
         v[0]=q[0]*scale; v[1]=q[1]*scale; v[2]=q[2]*scale;
-    }else{v[0]=lbl_80561B7C;v[1]=lbl_80561B7C;v[2]=lbl_80561B7C;}
+    }else{v[0]=0.0f;v[1]=0.0f;v[2]=0.0f;}
     x=(v[0]-lbl_80561B84)/lbl_80561B88;
-    x=lbl_80561B78<x?lbl_80561B78:x;
-    x=x>lbl_80561B7C?x:lbl_80561B7C;
+    x=1.0f<x?1.0f:x;
+    x=x>0.0f?x:0.0f;
     y=(v[1]-lbl_80561B84)/lbl_80561B88;
-    ((s16*)arg1)[0]=(s16)(lbl_80561B98+(lbl_80561B7C+x*lbl_80561B80));
-    y=lbl_80561B78<y?lbl_80561B78:y;
-    y=y>lbl_80561B7C?y:lbl_80561B7C;
+    ((s16*)arg1)[0]=(s16)(0.5f+(lbl_80561B7C+x*lbl_80561B80));
+    y=1.0f<y?1.0f:y;
+    y=y>0.0f?y:0.0f;
     z=(v[2]-lbl_80561B84)/lbl_80561B88;
-    ((s16*)arg1)[1]=(s16)(lbl_80561B98+(lbl_80561B7C+y*lbl_80561B80));
-    z=lbl_80561B78<z?lbl_80561B78:z;
-    z=z>lbl_80561B7C?z:lbl_80561B7C;
-    ((s16*)arg1)[2]=(s16)(lbl_80561B98+(lbl_80561B7C+z*lbl_80561B80));
+    ((s16*)arg1)[1]=(s16)(0.5f+(lbl_80561B7C+y*lbl_80561B80));
+    z=1.0f<z?1.0f:z;
+    z=z>0.0f?z:0.0f;
+    ((s16*)arg1)[2]=(s16)(0.5f+(lbl_80561B7C+z*lbl_80561B80));
     return 20;
 }
 #pragma pop
@@ -612,7 +612,7 @@ typedef struct { int a, b; } Pair8;
 extern void *operatorNew(int, void *);
 extern void fn_80179F94(void *, void *);
 extern void Abend_Log(const char *, ...);
-extern f32 fn_8002F234(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
+extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80561BA0, lbl_80561BA4;
 extern const char lbl_80331BF8[], lbl_80331C04[], lbl_80333B98[], lbl_803338C0[];
 #pragma dont_inline fn_80179F94
@@ -660,7 +660,7 @@ void fn_8017AD08(void *dst, void *src) {
             *(float *)((unsigned char *)obj + 0x2C) = z;
             *(int *)((unsigned char *)obj + 0x34) = zero;
             *(float *)((unsigned char *)obj + 0x30) = 0.2f +
-                (float)((double (*)(float))fn_8002F234)(x * x + y * y + z * z);
+                (float)((double (*)(float))mslSqrt)(x * x + y * y + z * z);
             fn_80179F94(dst, obj);
             return;
         }
@@ -687,8 +687,19 @@ void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0)
     float sp14[3];
     float sp20[3];
   } temp;
+  float t8;
   register int i;
-  float t0, t2, t3, t4_1, t4_2, t5, t6, t7, t8, t9, t10, t11;
+  float t0;
+  float t2;
+  float t3;
+  float t4_1;
+  float t4_2;
+  float t5;
+  float t6;
+  float t7;
+  float t9;
+  float t10;
+  float t11;
   for (i = 0; i < 2; i++)
   {
     t0 = b[0];
@@ -722,7 +733,7 @@ void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0)
     t0 = farg0 * t0;
     out[1] = t9;
     t7 = t8 + t7;
-    t5 = (t5) + (t6);
+    t5 = t5 + t6;
     t3 = t4_2 + t3;
     out[2] = t7;
     t0 = t2 + t0;

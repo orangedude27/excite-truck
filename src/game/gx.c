@@ -381,7 +381,9 @@ void gxDrawDoneCallback(void) {
     } while ((unsigned short)gDrawSyncToken != targetToken);
 }
 
-#pragma scheduling reset
+#pragma push
+#pragma processor 750
+#pragma scheduling 750
 void fn_802CED50(int arg0, int arg1, int arg2, int arg3) {
     volatile unsigned char *state = lbl_804C5710;
     *(volatile int *)(state + 4) = arg0;
@@ -391,6 +393,7 @@ void fn_802CED50(int arg0, int arg1, int arg2, int arg3) {
     state[0] = 1;
     state[1] = 1;
 }
+#pragma pop
 extern void KPADSetBtnRepeat(int *, int *, int *, int *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -515,90 +518,131 @@ void fn_802CF104(void) {
     fn_802CF048(1);
 }
 
-void fn_802CF10C(void) {
-    unsigned char* st;
-    int j;
-    fn_802CEF90();
-    if ((int)lbl_8055FD44 == 0xFA0) {
-        OSReport(lbl_8034BF80);
+void fn_802CF10C(void)
+{
+  int fb1;
+  int i;
+  unsigned char *st;
+  
+  fn_802CEF90();
+  if (((int) lbl_8055FD44) == 0xFA0)
+  {
+    OSReport(lbl_8034BF80);
+  }
+  st = lbl_804C5710;
+  lbl_8055FD44++;
+  lbl_8055FD4C++;
+  if (lbl_8055FD4C < 5)
+  {
+    return;
+  }
+  if (lbl_8055FD50 == 0)
+  {
+    if (st[1] == 0)
+    {
+      return;
     }
-    st = lbl_804C5710;
-    lbl_8055FD44++;
-    lbl_8055FD4C++;
-    if (lbl_8055FD4C < 5) {
-        return;
+  }
+  if (lbl_804C5710[0] != 0)
+  {
+    int *sti = (int *) st;
+    int *fb = gXfbBlock;
+    
+    
+    st[0] = 0;
+    DCInvalidateRange((void *) fb[1], (fb[2] * fb[3]) * 2);
+    fb1 = fb[1];
+    for (i = 0; i < sti[4]; i++)
+    {
+      memcpy((st + 0x14) + ((i * sti[3]) * 2), (((unsigned char *) fb1) + (sti[1] * 2)) + ((fb[2] * (i + sti[2])) * 2), sti[3] * 2);
     }
-    if (lbl_8055FD50 != 0 || st[1] != 0) {
-        if (st[0] != 0) {
-            int* sti = (int*)st;
-            int* fb = gXfbBlock;
-            int fb1;
-            int i;
-            st[0] = 0;
-            DCInvalidateRange((void*)fb[1], fb[2] * fb[3] * 2);
-            fb1 = fb[1];
-            for (i = 0; i < sti[4]; i++) {
-                memcpy(st + 0x14 + i * sti[3] * 2, (unsigned char*)fb1 + sti[1] * 2 + fb[2] * (i + sti[2]) * 2, sti[3] * 2);
-            }
-        }
-        if (st[1] != 0) {
-            if (lbl_8055FD4C % 60 != 0 && lbl_8055FD4C % 60 != 45) {
-                return;
-            }
-        } else if (lbl_8055FD4C % 2 != 0) {
-            return;
-        }
+
+  }
+  if (st[1] != 0)
+  {
+    if (((lbl_8055FD4C % 60) != 0) && ((lbl_8055FD4C % 60) != 45))
+    {
+      return;
+    }
+  }
+  else
+    if ((lbl_8055FD4C % 2) != 0)
+  {
+    return;
+  }
+  {
+    int *fb = gXfbBlock;
+    unsigned char *fbBase = (unsigned char *) fb[1];
+    DCInvalidateRange((void *) fbBase, (fb[2] * fb[3]) * 2);
+    {
+      int r5 = (((unsigned) lbl_8055FD4C) >> 2) & 1;
+      if (lbl_8055FD50 != 0)
+      {
+        for (; r5 < fb[3]; r5 += 2)
         {
-            int* fb = gXfbBlock;
-            unsigned char* fbBase = (unsigned char*)fb[1];
-            DCInvalidateRange((void*)fbBase, fb[2] * fb[3] * 2);
+          int r6;
+          for (r6 = 0; r6 < fb[2]; r6++)
+          {
+            unsigned short *ptr = (unsigned short *) (fbBase + ((r6 + (r5 * fb[2])) * 2));
+            unsigned short v = (unsigned long) (*ptr);
+            int t = v - 0x400;
+            if ((v & 0xFF) > t)
             {
-                int r5 = ((unsigned)lbl_8055FD4C >> 2) & 1;
-                if (lbl_8055FD50 != 0) for (; r5 < fb[3]; r5 += 2) {
-                    int r6;
-                    for (r6 = 0; r6 < fb[2]; r6++) {
-                        unsigned short* ptr = (unsigned short*)(fbBase + (r6 + r5 * fb[2]) * 2);
-                        unsigned short v = *ptr;
-                        int t = v - 0x400;
-                        if ((v & 0xFF) > t) {
-                            t = v & 0xFF;
-                        }
-                        *ptr = t;
-                    }
-                }
+              t = (v & 0xFFFFFFFFu) & 0xFF;
             }
-            if (st[1] != 0) {
-                int* sti = (int*)st;
-                if (lbl_8055FD4C % 60 < 30) {
-                    int off = 0;
-                    int count = sti[3];
-                    unsigned int k;
-                    for (k = 0; k < sti[4]; k++) {
-                        unsigned short* src = (unsigned short*)(st + 0x14 + off * 2);
-                        unsigned short* dst = (unsigned short*)(fbBase + (sti[1] + fb[2] * (sti[2] + k)) * 2);
-                        for (j = 0; j < count; j++) {
-                            dst[j] = src[j];
-                        }
-                        off += count;
-                    }
-                } else {
-                    unsigned short fill = *(unsigned short*)(st + 0x14);
-                    int count = sti[3];
-                    unsigned int m;
-                    for (m = 0; m < sti[4]; m++) {
-                        unsigned short* dst = (unsigned short*)(fbBase + (sti[1] + fb[2] * (sti[2] + m)) * 2);
-                        for (j = 0; j < count; j++) {
-                            dst[j] = fill;
-                        }
-                    }
-                }
-            }
-            {
-                int* fbFlush = gXfbBlock;
-                DCFlushRange((void*)fbFlush[1], fbFlush[4] * (fbFlush[2] * fbFlush[3]));
-            }
+            *ptr = t;
+          }
+
         }
+
+      }
     }
+    if (st[1] != 0)
+    {
+      int *sti = (int *) st;
+      if (((lbl_8055FD4C % 60) + 1) < (30 + 1))
+      {
+        int off = 0;
+        int count = sti[3];
+        
+        for (i = 0; i < sti[4]; i++)
+        {
+          unsigned short *src = (unsigned short *) ((st + 0x14) + ((off & 0xFFFF) * 2));
+          unsigned short *dst = (unsigned short *) (fbBase + ((sti[1] + (fb[2] * (sti[2] + i))) * 2));
+          for (fb1 = 0; fb1 < count; fb1++)
+          {
+            dst[fb1] = src[fb1];
+          }
+
+          off = off + count;
+        }
+
+      }
+      else
+      {
+        unsigned short fill = *((unsigned short *) (st + 0x14));
+        int count = sti[3];
+        int m;
+        for (m = 0; m < sti[4]; m++)
+        {
+          unsigned short *dst = (unsigned short *) (fbBase + ((sti[1] + (fb[2] * (sti[2] + m))) * 2));
+          for (fb1 = 0; fb1 < count; fb1++)
+          {
+            dst[fb1] = fill;
+          }
+
+        }
+
+        if (1)
+        {
+        }
+      }
+    }
+    {
+      int *fbFlush = gXfbBlock;
+      DCFlushRange((void *) fbFlush[1], fbFlush[4] * (fbFlush[2] * fbFlush[3]));
+    }
+  }
 }
 
 #pragma dont_inline reset
@@ -646,14 +690,14 @@ void fn_802CF600(void) {
     extern void *lbl_8055FD68, *lbl_8055FD20;
     extern unsigned long lbl_8055FDAC;
     extern void fn_802CF830(void), fn_802CF10C(void), fn_802D9A50(void), fn_802CEC44(void);
-    extern void fn_80127468(void), fn_8005954C(void), fn_801282EC(int), fn_801282F4(void);
+    extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
     extern void fn_802D8D1C(void), fn_802D6810(void), fn_802CF850(void), fn_802D0BD8(void);
     extern void fn_802CFF10(void), fn_802DACD4(void), fn_802D9C18(void), fn_802DA2F4(void);
     extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), fn_802DD4FC(void), fn_802DB168(void);
     extern void *fn_8002F37C(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
     extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
-    extern void fn_800591AC(int), fn_80127C90(void (*)(void), void *);
+    extern void fn_800591AC(int), addBgCallback(void (*)(void), void *);
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
     extern void fn_802E30C8(const char *, ...);
@@ -671,7 +715,7 @@ void fn_802CF600(void) {
     gCurrentRenderMode = 0;
     gBoundTexObj = 0;
     fn_80127468();
-    fn_8005954C();
+    initializeVI();
     fn_802CEAC4();
     fn_80127468();
     VIConfigure(gCurrentRenderMode);
@@ -721,7 +765,7 @@ void fn_802CF600(void) {
     fn_802DD4FC();
     lbl_8055FD40 = negative;
     fn_80127468();
-    fn_80127C90(fn_802D9A50, &lbl_8055D104);
+    addBgCallback(fn_802D9A50, &lbl_8055D104);
     fn_802DB168();
     lbl_8055FD48 = zero;
     VISetBlack(zero);
@@ -953,7 +997,7 @@ void fn_802CF850(void) {
  * block. */
 void fn_802CFBA8(void) {
     extern void monitorDvdDriveAndPower(void);
-    extern void fn_80127D58(void (*)(void));
+    extern void removeBgCallback(void (*)(void));
     extern void fn_800591AC(int);
     extern void Abend_Log(const char *, ...);
     extern void fn_802DD5F4(void);
@@ -967,7 +1011,7 @@ void fn_802CFBA8(void) {
     extern void fn_802DAE18(void);
     extern void drTexCacheShutdown(void);
     extern char lbl_8034C038[];
-    fn_80127D58(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
+    removeBgCallback(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
     fn_802D9C4C();                     /* AIRegisterDMACallback(0) */
     fn_800591AC(0);                    /* VISetPreRetraceCallback(0) */
     Abend_Log(lbl_8034C038, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
@@ -1274,6 +1318,8 @@ void fn_802D007C(float arg0) {
     ((void (*)(int, void *))GXSetTevColor)(1, &color);
     gRenderRequest[0] = 1;
 }
+#pragma push
+#pragma cplusplus on
 void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
     extern char lbl_804C97D0;
     volatile unsigned char *p = (volatile unsigned char *)&lbl_804C97D0;
@@ -1283,17 +1329,18 @@ void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
     p[4] = a;
     p[0x5C] = 1;
 }
+#pragma push
+#pragma scheduling 603
 void fn_802D0188(unsigned char a, unsigned char b, unsigned char c) {
     extern char lbl_804C97D0;
-    volatile unsigned char *p = (volatile unsigned char *)&lbl_804C97D0;
-    p[2] = c;
+    volatile unsigned char *p = (unsigned char *)&lbl_804C97D0;
     p[1] = b;
+    p[2] = c;
     p[3] = 0;
     p[0x5C] = 1;
-    lbl_804C97D0 = a;
+    p[0] = a;
 }
-#pragma push
-#pragma opt_propagation off
+#pragma pop
 void gxSetDefaultLightDirection(float *p, float v) {
     extern char lbl_804C97D0;
     float z, y, x;
@@ -1494,8 +1541,8 @@ void fn_802D0610(int arg0)
   if (arg0 != 0)
   {
     int *d;
-    rec8 = ((unsigned char *) lbl_8055FDB0) + ((arg0 - 1) * 0x4C);
-    rec32 = (int *) rec8;
+    rec32 = (int *) (((char *) lbl_8055FDB0) + ((arg0 - 1) * 0x4C));
+    rec8 = (unsigned char *) rec32;
     d = (int *) lbl_804C5690;
     {
       int t1, t0;
@@ -1693,71 +1740,57 @@ void fn_802D0914(int arg0, short arg1, short arg2) {
 void fn_802D09E4(void) {
 }
 
-void fn_802D09E8(void)
-{
-  char *base = gxMessageStrings;
-  int temp_r0;
-  unsigned int div;
-  int rem;
-  int val;
-  union
-  {
-    double d;
-    unsigned int w[2];
-  } cvt;
-  if (((unsigned char) lbl_8055FD90) == 0)
-  {
-    return;
-  }
-  if (((long) tileCaptureIndex) < 0)
-  {
-    lbl_8055FD90 = 0;
-    ((void (*)(void)) fn_802D09E4)();
-    return;
-  }
-  temp_r0 = lbl_8055FDC0 + 1;
-  lbl_8055FDC0 = temp_r0;
-  if (temp_r0 > 2)
-  {
-    lbl_8055FDC0 = 0;
-    if (tileCaptureIndex == 0)
-    {
-      int r = FileOpenSecondary(lbl_804C9830);
-      lbl_8055D10C = r;
-      if (r == (-1))
-      {
-        Abend_Log(base + 0x428, lbl_804C9830);
+void fn_802D09E8(void) {
+    char *base = gxMessageStrings;
+    int temp_r0, div, rem, val;
+    union { double d; unsigned int w[2]; } cvt;
+    if ((unsigned char)lbl_8055FD90 == 0) return;
+    if ((long)tileCaptureIndex < 0) {
         lbl_8055FD90 = 0;
-        tileCaptureIndex = -1;
+        ((void (*)(void))fn_802D09E4)();
         return;
-      }
-      lbl_8055FDC4 = KERNEL_GetTimeMs();
-      Abend_Log(base + 0x43C, lbl_804C9830);
-      if (gTileGridMode == 0)
-      {
-        ((void (*)(int, int, int)) fn_802D0914)(lbl_8055D10C, gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
-      }
     }
-    if (((long) tileCaptureIndex) < ((long) (gTileGridWidth * gTileGridHeight)))
-    {
-      rem = ((long) tileCaptureIndex) % gTileGridWidth;
-      div = ((long) tileCaptureIndex) / gTileGridWidth;
-      Abend_Log(base + 0x458, (char *) (tileCaptureIndex + 1));
-      ((void (*)(int, int, int, int, int, int)) fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div, gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight, gXfbBlock[2]);
-      tileCaptureIndex++;
+    temp_r0 = lbl_8055FDC0 + 1;
+    lbl_8055FDC0 = temp_r0;
+    if (temp_r0 > 2) {
+        lbl_8055FDC0 = 0;
+        if (tileCaptureIndex == 0) {
+            int r = FileOpenSecondary(lbl_804C9830);
+            lbl_8055D10C = r;
+            if (r == -1) {
+                Abend_Log(base + 0x428, lbl_804C9830);
+                lbl_8055FD90 = 0;
+                tileCaptureIndex = -1;
+                return;
+            }
+            lbl_8055FDC4 = KERNEL_GetTimeMs();
+            Abend_Log(base + 0x43C, lbl_804C9830);
+            if (gTileGridMode == 0) {
+                ((void (*)(int, int, int))fn_802D0914)(lbl_8055D10C,
+                    gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
+            }
+        }
+        if ((long)tileCaptureIndex < (long)(gTileGridWidth * gTileGridHeight)) {
+            rem = (long)tileCaptureIndex % gTileGridWidth;
+            div = (long)tileCaptureIndex / gTileGridWidth;
+            Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
+            ((void (*)(int,int,int,int,int,int))fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
+                        gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight,
+                        gXfbBlock[2]);
+            tileCaptureIndex++;
+        }
+        if ((long)tileCaptureIndex >= (long)(gTileGridWidth * gTileGridHeight)) {
+            lbl_8055FD90 = 0;
+            tileCaptureIndex = -1;
+            closeFileHandle(&lbl_8055D10C);
+            lbl_8055D10C = -1;
+            val = KERNEL_GetTimeMs();
+            cvt.w[0] = 0x43300000;
+            cvt.w[1] = (unsigned int)(val - lbl_8055FDC4) ^ 0x80000000U;
+            Abend_Log(base + 0x468, lbl_804C9830, lbl_8055FDC4,
+                        lbl_80564F80 * (cvt.d - lbl_80564FB0));
+        }
     }
-    if (((long) tileCaptureIndex) >= ((long) (gTileGridWidth * gTileGridHeight)))
-    {
-      lbl_8055FD90 = 0;
-      tileCaptureIndex = -1;
-      closeFileHandle(&lbl_8055D10C);
-      lbl_8055D10C = -1;
-      val = KERNEL_GetTimeMs();
-      cvt.w[0] = 0x43300000;
-      cvt.w[1] = ((unsigned int) (val - lbl_8055FDC4)) ^ 0x80000000U;
-      Abend_Log(base + 0x468, lbl_804C9830, lbl_8055FDC4, lbl_80564F80 * (cvt.d - lbl_80564FB0));
-    }
-  }
 }
 
 void fn_802D0BD8(void) {
@@ -3289,7 +3322,7 @@ void fn_802D3420(void) {
 void fn_802D362C(s32 arg0) {
     volatile unsigned char color[4];
     unsigned int packed;
-    void *colorPtr;
+    unsigned int temp;
 
     GXSetTexCopySrc((u16)*(int *)(gGxParams + 0x1C), (u16)*(int *)(gGxParams + 0x20), (u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28));
     GXSetTexCopyDst((u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28), 0x27, 0);
@@ -3309,13 +3342,13 @@ void fn_802D362C(s32 arg0) {
     GXSetBlendMode(1, 4, 5, 3);
     GXSetZMode(0, 3, 0);
     GXSetTexCoordGen2(0, 1, 0xC, 0x3C, 0, 0x7D);
-    colorPtr = (void *)color;
     packed = ((unsigned int (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0);
     color[3] = packed;
-    color[0] = packed >> 24;
-    color[1] = packed >> 16;
+    temp = packed >> 24;
+    color[0] = temp;
     color[2] = packed >> 8;
-    ((void (*)(int, void *))GXSetTevColor)(1, colorPtr);
+    color[1] = packed >> 16;
+    ((void (*)(int, void *))GXSetTevColor)(1, (void *)color);
     fn_802D3420();
 }
 
@@ -3423,10 +3456,8 @@ extern float lbl_80564F88, lbl_80564F8C, lbl_80564FE8, lbl_80564FEC;
 int fn_802D3A5C(void *arg0, const float *arg1)
 {
   extern unsigned char gGxParams[];
-  float xValue = arg1[0];
-  float scaledY = 448.0f * arg1[1];
-  int x = (int) xValue;
-  int y = (int) (scaledY / 480.0f);
+  int x = (int) arg1[0];
+  int y = (int) (448.0f * arg1[1] / 480.0f);
   float target;
   if (*(((unsigned char *) arg0) + 0xD))
   {

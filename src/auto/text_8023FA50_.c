@@ -57,11 +57,26 @@ void fn_8023FA9C(void) {
 
 int fn_8023FAD4(char *arg0, int arg1) {
     #pragma use_lmw_stmw off
-    unsigned int l[35];
+    struct Header {
+        int v[5];
+    };
+    struct MenuEntry {
+        void *label;
+        int type;
+        void *value;
+        int flags;
+        int id;
+    };
+    struct Menu {
+        struct MenuEntry entries[6];
+        struct Header footer;
+    };
+    struct Menu menu;
     char buf[0x14];
-    W5 h;
+    struct Header header;
     void *obj;
     int r;
+    int i;
     char *s = lbl_80342278;
 
     ((void (*)(char *, char *))fn_80028E00)(arg0, lbl_8055BD38);
@@ -71,51 +86,49 @@ int fn_8023FAD4(char *arg0, int arg1) {
     }
     *(void **)&lbl_8055F1E0 = obj;
     fn_8022D228(buf, 10, 0x20);
-    {
-        int i = 0;
-        do {
-            fn_8022D350(buf, s + 0x20, 0);
-            i++;
-        } while (i < 10);
-    }
-    l[0] = (unsigned int)lbl_8055BAC0;
-    l[2] = (unsigned int)fn_8023FA9C;
-    l[1] = 8;
-    l[8] = 4;
-    l[5] = (unsigned int)lbl_8055BD40;
-    l[6] = 3;
-    l[7] = (unsigned int)lbl_8055BD3C;
-    l[3] = 0;
-    l[4] = 0;
-    l[9] = 0;
-    l[11] = 5;
-    l[10] = (unsigned int)(s + 0x2c);
-    l[12] = *(unsigned int *)&lbl_8055F1E0;
-    l[13] = 0;
-    l[14] = 0;
-    l[16] = 10;
-    l[15] = (unsigned int)(s + 0x38);
-    l[17] = (unsigned int)buf;
-    l[18] = 0;
-    l[19] = 0;
-    l[21] = 8;
-    l[20] = (unsigned int)lbl_8055BAB8;
-    l[22] = (unsigned int)fn_80236914;
-    l[23] = 2;
-    l[24] = 0;
-    l[26] = 6;
-    l[25] = (unsigned int)lbl_8055B860;
-    l[27] = 0;
-    l[28] = -1;
-    l[29] = 0x1b;
-    l[30] = lbl_804987F8[0];
-    l[31] = lbl_804987F8[1];
-    l[32] = lbl_804987F8[2];
-    l[33] = lbl_804987F8[3];
-    l[34] = lbl_804987F8[4];
-    h = *(W5 *)lbl_802FA2E8;
-    h.w[1] = (unsigned int)l;
-    r = fn_802146BC(&h, -999, -999, 1) != -1;
+    i = 0;
+    do {
+        fn_8022D350(buf, s + 0x20, 0);
+        i++;
+    } while (i < 10);
+    menu.entries[0].label = &lbl_8055BAC0;
+    menu.entries[0].value = (void *)fn_8023FA9C;
+    menu.entries[0].type = 8;
+    menu.entries[1].flags = 4;
+    menu.entries[1].label = &lbl_8055BD40;
+    menu.entries[1].type = 3;
+    menu.entries[1].value = &lbl_8055BD3C;
+    menu.entries[0].flags = 0;
+    menu.entries[0].id = 0;
+    menu.entries[1].id = 0;
+    menu.entries[2].type = 5;
+    menu.entries[2].label = s + 0x2c;
+    menu.entries[2].value = (void *)lbl_8055F1E0;
+    menu.entries[2].flags = 0;
+    menu.entries[2].id = 0;
+    menu.entries[3].type = 10;
+    menu.entries[3].label = s + 0x38;
+    menu.entries[3].value = buf;
+    menu.entries[3].flags = 0;
+    menu.entries[3].id = 0;
+    menu.entries[4].type = 8;
+    menu.entries[4].label = &lbl_8055BAB8;
+    menu.entries[4].value = (void *)fn_80236914;
+    menu.entries[4].flags = 2;
+    menu.entries[4].id = 0;
+    menu.entries[5].type = 6;
+    menu.entries[5].label = &lbl_8055B860;
+    menu.entries[5].value = 0;
+    menu.entries[5].flags = -1;
+    menu.entries[5].id = 0x1b;
+    menu.footer.v[0] = lbl_804987F8[0];
+    menu.footer.v[1] = lbl_804987F8[1];
+    menu.footer.v[2] = lbl_804987F8[2];
+    menu.footer.v[3] = lbl_804987F8[3];
+    menu.footer.v[4] = lbl_804987F8[4];
+    header = *(struct Header *)lbl_802FA2E8;
+    header.v[1] = (int)&menu;
+    r = runDescriptorUiFlow(header.v, -999, -999, 1) != -1;
     if (*(void **)&lbl_8055F1E0 != 0) {
         void *o = *(void **)&lbl_8055F1E0;
         (*(void (**)(void *, int))(*(char **)o + 8))(o, 1);

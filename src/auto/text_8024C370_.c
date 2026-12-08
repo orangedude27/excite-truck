@@ -11,7 +11,7 @@ extern char *fn_8000DC70(int); /* per-slot display name, 0x12 bytes */
 extern void fn_8000DA1C(void *);
 extern int fn_802E8D84(void);
 extern void fn_802E7128(void);
-void fn_802328D4(void *);
+void releaseFontBlock(void *);
 void fn_80128668(void *);
 int fn_8000DA10(void);
 int fn_8000DB34(int);
@@ -49,11 +49,11 @@ void *fn_8024C374(void *self, int freeSelf) {
 
     if (self != 0) {
         if (&obj->field_78 != 0) {
-            fn_802328D4(obj->field_78);
+            releaseFontBlock(obj->field_78);
             obj->field_78 = 0;
         }
         if (&obj->field_18 != 0 && &obj->field_4C != 0) {
-            fn_802328D4(obj->field_4C);
+            releaseFontBlock(obj->field_4C);
             obj->field_4C = 0;
         }
         if (freeSelf > 0) {
@@ -68,7 +68,7 @@ void *fn_8024C3FC(void *object, int deleteFlag) {
     struct Local { char pad[0x34]; void *owned; } *obj = object;
     if (object != 0) {
         if (&obj->owned != 0) {
-            fn_802328D4(obj->owned);
+            releaseFontBlock(obj->owned);
             obj->owned = 0;
         }
         if (deleteFlag > 0)
@@ -837,7 +837,7 @@ extern char lbl_80343F00[];
 extern void *memset(void *, int, unsigned int);
 extern void *memmove(void *, const void *, unsigned int);
 extern int __cntlzw(unsigned int);
-#pragma scheduling on
+#pragma scheduling 603
 int fn_8024D394(void *arg0, int arg1) {
     char *base = lbl_80343F00;
 
@@ -935,7 +935,6 @@ int fn_8024D394(void *arg0, int arg1) {
 handled:
     return 1;
 }
-#pragma scheduling invalid_target
 extern void fn_80234AFC(void *, const char *, float, float, ...);
 extern float lbl_80563940, lbl_80563944, lbl_80563948, lbl_80563950, lbl_80563954;
 extern double lbl_80563938;

@@ -18,6 +18,7 @@ extern double __fabs(double);
 #pragma push
 #pragma processor 750
 s32 fn_801E9C84(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
+    #pragma scheduling invalid_target
     s32 original[3];
     f32 normal[3];
     f32 delta[3];
@@ -160,10 +161,11 @@ f32 QueryGroundHeightAtXZ(const s16 *groundIndexPtr, f32 worldX, f32 worldZ) {
         return resultPos[1];
     return 0.0f;
 }
-#pragma scheduling 603
+#pragma push
+#pragma scheduling on
 void fn_801EA03C(s16 *arg0, void *arg1) {
-    register f32 v = 0.0f;
     s16 index = *arg0;
+    register f32 v = 0.0f;
     struct V { s32 a, b, c; } data = *(struct V *)arg1;
     *(f32 *)((char *)arg1 + 4) = v;
     ((s32 (*)(s16 *, struct V *, void *, s32, s32))fn_801DCE14)(&index, &data, arg1, 0, 0);

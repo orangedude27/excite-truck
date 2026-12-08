@@ -158,9 +158,9 @@ extern "C" void Setup__Q46nw4hbm3snd6detail8SeqSoundFPQ46nw4hbm3snd6detail17SeqT
         virtual void slot19() = 0;
         virtual void method() = 0;
     };
-    char *panicBase = (char *)lbl_80324060;
-    if (arg4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(&((char (*)[1])panicBase)[0][0], 0x57, panicBase + 0x14);
-    if (*(s32 *)((u8 *)arg0 + 0x10) == 0) Panic__Q26nw4hbm2dbFPCciPCce(&((char (*)[1])panicBase)[0][0], 0x58, panicBase + 0x40);
+    char (*panicBase)[0x40] = (char (*)[0x40])lbl_80324060;
+    if (arg4 == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)&(*panicBase)[0], 0x57, (const char *)&(*panicBase)[0x14]);
+    if (*(s32 *)((u8 *)arg0 + 0x10) == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)&(*panicBase)[0], 0x58, (const char *)&(*panicBase)[0x40]);
     ((VtableProxy *)arg0)->method();
     Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqTrackAllocatorUliPQ46nw4hbm3snd6detail14NoteOnCallback((u8 *)arg0 + 0xD8, (unsigned long)arg1, (int)arg2, arg3, arg4);
 }
@@ -212,13 +212,13 @@ extern "C" void NotifyLoadAsyncEndSeqData__Q46nw4hbm3snd6detail8SeqSoundFbPCvlPv
         virtual void s4(int);
     };
     const char *f = (const char *)lbl_80324060;
-    if (arg3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(&((char (*)[1])f)[0][0], 0x9A, f + 0xA0);
+    if (arg3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(f + 0, 0x9A, f + 0xA0);
     *(u8 *)((u8 *)arg3 + 0x1E8) = 0;
     if (arg0 == 0) {
         ((Vt *)arg3)->s4(0);
         return;
     }
-    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(&((char (*)[1])f)[0][0], 0x70, f + 0x74);
+    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(f + 0, 0x70, f + 0x74);
     SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl((u8 *)arg3 + 0xD8, arg1, (s32)arg2);
 }
 #pragma pop

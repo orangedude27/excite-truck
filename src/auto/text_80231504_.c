@@ -218,7 +218,7 @@ extern void *lbl_8055F060;
 extern s32 lbl_8055F058;
 extern s32 lbl_8055F06C;
 extern char lbl_80340614[];
-extern void fn_802328D4(s32);
+extern void releaseFontBlock(s32);
 extern u32 strlen(const char *);
 static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
     Fn80231AF0_Table *table = (Fn80231AF0_Table *)lbl_80497F14;
@@ -751,7 +751,7 @@ void fn_80232230(void) {
     }
 }
 #pragma pop
-extern void fn_80235380(void);
+extern void releaseArtSet(void);
 #pragma push
 #pragma scheduling invalid_target
 void fn_8023243C(void) {
@@ -763,7 +763,7 @@ void fn_8023243C(void) {
     while (i < *(s32 *)(lbl_80497F14 + 4)) {
         void *resource = *(void **)(*(u8 **)lbl_80497F14 + offset + 0xC);
         if (resource != 0) {
-            ((void (*)(void *))fn_80235380)(resource);
+            ((void (*)(void *))releaseArtSet)(resource);
         }
         if (*(s32 *)(*(u8 **)lbl_80497F14 + offset + 8) != -1) {
             fn_802CAC54(*(void **)(*(u8 **)lbl_80497F14 + offset + 8));
@@ -925,7 +925,7 @@ extern u32 lbl_8055B9D4;
  * outline variant linked at +8, dropping that link once the cache has really
  * released it, then the block itself (fn_802316A4 releases one block and
  * answers 0 when it is not filed in the cache). */
-void fn_802328D4(s32 arg0) {
+void releaseFontBlock(s32 arg0) {
     GTexBlock *block = (GTexBlock *)arg0;
     GTexBlock *outline = block->outline;
     if (outline != 0 && fn_802316A4(outline) != 0) {
@@ -1037,7 +1037,7 @@ u8 fontGlyphHeight(void *font) {
 }
 
 /* Return a font's baseline byte (offset +5), the descent used for baseline text alignment and layout. */
-u8 fn_80232B78(void *font) {
+u8 fontDescent(void *font) {
     return ((u8 *)font)[5];
 }
 
@@ -1753,7 +1753,7 @@ void fn_8023441C(const char *arg0) {
 #pragma pop
 void fn_80234470(void) {
     /* Release the active font and free the text-queue buffer, clearing both globals. */
-    fn_802328D4(gActiveFont);
+    releaseFontBlock(gActiveFont);
     gActiveFont = 0;
     fn_80128670((void *)gTextQueue);
     gTextQueue = 0;
@@ -1761,7 +1761,7 @@ void fn_80234470(void) {
 
 extern s32 lbl_8055F06C;
 extern s32 lbl_8055F058;
-extern void fn_802328D4(s32);
+extern void releaseFontBlock(s32);
 extern char lbl_80340614[];
 extern u32 strlen(const char *);
 s32 fn_802344B0(void) {

@@ -751,8 +751,8 @@ void InitMetroTRKCommTable(void)
   void *e[3];
   struct TRKBases
   {
-    u8 *b0;
     u8 *b1;
+    u8 *b0;
     u8 *b2;
   };
   struct TRKBases bs;
@@ -763,9 +763,9 @@ void InitMetroTRKCommTable(void)
   bs.b1 = bs.b0 + 0xD80;
   bs.b2 = bs.b0 + 0x1B00;
   lbl_8055D700 = bs.b2 + i8;
+  lbl_8055D70C = bs.b0 + i4;
   lbl_8055D708 = bs.b1 + i8;
   lbl_8055D710 = bs.b0 + i8;
-  lbl_8055D70C = bs.b0 + i4;
   lbl_8055D6FC = bs.b2 + i4;
   lbl_8055D704 = bs.b1 + i4;
   if (lbl_8055D728 != 0)
@@ -798,7 +798,7 @@ void InitMetroTRKCommTable(void)
   }
   if (lbl_8055D724 != 0)
   {
-    u8 *b2 = base + 0x1B00;
+    u8 *b2 = base + (0x1B00 & 0xFF);
     u8 *b1 = base + 0xD80;
     if (((u32) lbl_8055D740) == 2)
     {

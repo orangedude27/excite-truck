@@ -1,7 +1,7 @@
 #include "src/review_kpad.h"
 #include "src/review___kpad.h"
 
-extern f64 fn_8002F234(f32); /* MSL sqrt(): the game's shared double-precision square root */
+extern f64 mslSqrt(f32); /* MSL sqrt(): the game's shared double-precision square root */
 
 extern u16 lbl_80560BF4, lbl_80560BF6, lbl_80560BF8;
 extern u16 lbl_80560BFC, lbl_80560BFE, lbl_80560C00;
@@ -11,7 +11,7 @@ extern f32 lbl_80558EEC, lbl_80558EF0;
 extern f32 lbl_80558EA4, lbl_80558EAC, lbl_8055D994;
 extern u16 lbl_80558EB0;
 
-#define kp_sqrt fn_8002F234
+#define kp_sqrt mslSqrt
 
 #define kp_core_gravity_x lbl_80560BF4 /* s16 256: default core 1G unit (1G == 256) */
 #define kp_core_gravity_y lbl_80560BF6

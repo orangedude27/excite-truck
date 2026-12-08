@@ -1,5 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+// MSL's strtold: a scanning state machine that turns a character stream into a long double,
+// handling signs, INF/NAN, decimal and C99 hexadecimal floats, and overflow reporting.
 #include "strtold.h"
 #include "ansi_fp.h"
 #include "locale.h"
@@ -12,13 +13,7 @@
 #ifndef ERANGE
 #define ERANGE 34
 #endif
-extern struct lconv __lconv;
-extern unsigned long __double_huge[];
-
-extern double nan(const char*);
 extern double __dec2num(const decimal* d);
-#define HUGE_VALF (*(float*)__float_huge)
-#define HUGE_VAL (*(double*)__double_huge)
 
 #define TARGET_FLOAT_BITS 64
 #define TARGET_FLOAT_BYTES (TARGET_FLOAT_BITS / 8)
@@ -68,7 +63,7 @@ enum hex_scan_states {
     (count - 1 > 2 && scan_state & (hex_leading_sig_zeroes | hex_int_digit_loop | hex_frac_digit_loop | \
                                     hex_leading_exp_zeroes | hex_exp_digit_loop))
 
-extern __Locale lbl_802FE850;
+extern __Locale __current_locale;
 extern struct lconv lbl_802FE6A0;
 extern unsigned long lbl_80558DB4[];
 extern unsigned long lbl_80558DB8[];
@@ -79,8 +74,8 @@ extern double fn_8002F230(const char*);
 #undef HUGE_VAL
 #define HUGE_VALF (*(float*)lbl_80558DB4)
 #define HUGE_VAL (*(double*)lbl_80558DB8)
-#define toupper(c) (((c) < 0 || (c) >= 256) ? (c) : (*(const unsigned char**)((char*)lbl_802FE850.cmap + 12))[(c)])
-#define __ctype_test(c, mask) (((c) < 0 || (c) >= 256) ? 0 : ((*(const unsigned short**)((char*)lbl_802FE850.cmap + 8))[(c)] & (mask)))
+#define toupper(c) (((c) < 0 || (c) >= 256) ? (c) : (*(const unsigned char**)((char*)__current_locale.cmap + 12))[(c)])
+#define __ctype_test(c, mask) (((c) < 0 || (c) >= 256) ? 0 : ((*(const unsigned short**)((char*)__current_locale.cmap + 8))[(c)] & (mask)))
 #define isspace(c) __ctype_test(c, 0x100)
 #define isdigit(c) __ctype_test(c, 8)
 #define isalpha(c) __ctype_test(c, 1)

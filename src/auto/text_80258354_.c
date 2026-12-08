@@ -10,8 +10,8 @@ extern float lbl_80563ACC;
 extern void fn_802354A0(int, int, int, float, float, float, float, float);
 extern float fn_80235EF0(int, int);
 extern float fn_80235F64(int, int);
-extern void fn_80235380(int);
-extern void fn_802328D4(int);
+extern void releaseArtSet(int);
+extern void releaseFontBlock(int);
 extern void fn_80128668(void *);
 extern int lbl_80344D98;
 __declspec(section ".data") extern int lbl_80344D98;
@@ -95,7 +95,7 @@ extern "C" void *destroyUIObjects(void *mgr, int freeManager, int arg2) {
         offset = 0;
         goto L_check1;
 L_loop1:
-        fn_80235380(*(int *)(*(char **)(base + 4) + offset + 0x40));
+        releaseArtSet(*(int *)(*(char **)(base + 4) + offset + 0x40));
         offset += 0x48;
         entry += 1;
 L_check1:
@@ -110,7 +110,7 @@ L_check1:
 L_loop2:
         entry = *(int *)(*(char **)(base + 0x910) + offset + 0x20);
         if (entry != 0) {
-            fn_802328D4(*(int *)entry);
+            releaseFontBlock(*(int *)entry);
             *(int *)entry = zero;
             fn_80128668((void *)entry);
         }

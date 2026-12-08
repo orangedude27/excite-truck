@@ -4,7 +4,7 @@
 typedef struct { float x, y, z; } Vec;
 extern void fn_80272354(void);
 extern void __array_delete(void *, void *, int, int);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern void transformPoint(void *, void *, void *);
 extern float PSVECMag(float *);
 extern double sin(double);
@@ -98,7 +98,7 @@ void fn_80273B48(void) {
 #pragma dont_inline on
 void fn_80273B4C(void *arg0) {
     extern void fn_80015A20(void *, float *, float, float);
-    extern void fn_80015B20(void *, void *, void *);
+    extern void mat33Mul(void *, void *, void *);
     extern float lbl_80563FA8, lbl_80563FAC, lbl_80563FB4;
     void *linkedObj = *(void **)((char *)arg0 + 0x140);
     char rotationMatrix[0x24];
@@ -116,7 +116,7 @@ void fn_80273B4C(void *arg0) {
         angles[2] = lbl_80563FB0;
         fn_80015A20(rotationMatrix, angles, yAngle, lbl_80563FB0);
         transform = (char *)arg0 + 0x58;
-        fn_80015B20(transform, rotationMatrix, transform);
+        mat33Mul(transform, rotationMatrix, transform);
     }
 }
 #pragma dont_inline reset
@@ -266,13 +266,13 @@ void fn_80273BD0(void *arg0) {
     local.sp48[1] = lbl_80563FB0;
     local.sp48[2] = lbl_80563FB0;
     fn_80015A20(local.sp9C, local.sp48, local.sp48[0], lbl_80563FB0);
-    fn_80015B20((char *)arg0 + 0x58, local.sp9C, (char *)arg0 + 0x58);
+    mat33Mul((char *)arg0 + 0x58, local.sp9C, (char *)arg0 + 0x58);
     if (*(unsigned char *)(*(char **)((char *)arg0 + 0x140) + 0x260C) != 0) {
         local.sp3C[0] = lbl_80563FB0;
         local.sp3C[1] = lbl_80563FE0;
         local.sp3C[2] = lbl_80563FB0;
         fn_80015A20(local.sp78, local.sp3C, lbl_80563FB0, lbl_80563FB0);
-        fn_80015B20((char *)arg0 + 0x58, local.sp78, (char *)arg0 + 0x58);
+        mat33Mul((char *)arg0 + 0x58, local.sp78, (char *)arg0 + 0x58);
     }
 }
 #pragma pop
@@ -365,7 +365,7 @@ void applyFlippedTransform(void *obj) {
 #pragma scheduling on
     /* Mode-3 placement: copy the source 3x4 transform at +0xC0 over the live one at +0x58,
      * compose a half-turn about Y into it (fn_80015A20 builds the Euler (0, pi, 0) matrix,
-     * fn_80015B20 the 3x3 product), then add the (0, 0.8, 0) offset rotated into the flipped
+     * mat33Mul the 3x3 product), then add the (0, 0.8, 0) offset rotated into the flipped
      * basis to the translation column at +0x7C. */
     struct MtxWords { unsigned int word[12]; };
     struct TransformObj {
@@ -387,7 +387,7 @@ void applyFlippedTransform(void *obj) {
     work.angles[1] = 3.1415927f;
     work.angles[2] = 0.0f;
     ((void (*)(void *, float *))fn_80015A20)(work.rotMtx, work.angles);
-    fn_80015B20((char *)obj + 0x58, work.rotMtx, (char *)obj + 0x58);
+    mat33Mul((char *)obj + 0x58, work.rotMtx, (char *)obj + 0x58);
     x = 0.0f;
     y = 0.8f;
     z = 0.0f;
@@ -466,7 +466,7 @@ void fn_80274660(void *unused, void *object) {
     vec[1] = 0.0f;
     vec[2] = 0.0f;
     fn_80015A20(matrix, vec, 0.0f, 1.0f);
-    fn_80015B20(p + 0x58, matrix, p + 0x58);
+    mat33Mul(p + 0x58, matrix, p + 0x58);
     *(float *)(p + 0x7C) = *(float *)(p + 0xE4);
     *(float *)(p + 0x80) = *(float *)(p + 0xE8);
     *(float *)(p + 0x84) = *(float *)(p + 0xEC);
@@ -809,11 +809,13 @@ static inline void helper_80274F74(void *arg0, void *arg1) {
     }
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 void fn_80274F74(void *arg0, void *arg1, float angle) {
     helper_80274F74(arg0, arg1);
     *(float *)((char *)arg0 + 0xBC) = angle;
 }
+#pragma pop
 extern float PSVECDotProduct(float *, float *);
 extern void fn_8026E850(float *, float *, void *, float *);
 #pragma processor 7400
@@ -893,7 +895,7 @@ void fn_802751AC(void *arg0)
     matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
   }
   transformPoint(((char *) arg0) + 0x7C, axis, ((char *) arg0) + 0xC0);
-  fn_80015B20(self + 0x58, matrix, self + 0xC0);
+  mat33Mul(self + 0x58, matrix, self + 0xC0);
   *((float *) (((char *) arg0) + 0xBC)) = (*((float *) (&params[6]))) * lbl_80564024;
 }
 
@@ -971,7 +973,7 @@ void fn_80275410(const void *arg0)
     w.matrix[6] = lbl_80563FB0; w.matrix[7] = lbl_80563FB0; w.matrix[8] = lbl_80563FAC;
   }
   transformPoint(self + 0x7C, w.axis, self + 0xC0);
-  fn_80015B20(self + 0x58, w.matrix, self + 0xC0);
+  mat33Mul(self + 0x58, w.matrix, self + 0xC0);
   *((float *) (self + 0xBC)) = w.params.a[6] * lbl_80564024;
 }
 #pragma pop
@@ -1061,7 +1063,7 @@ void fn_802756A4(const void *arg0)
     w.matrix[8] = lbl_80563FAC;
   }
   transformPoint(self + 0x7C, w.axis, self + 0xC0);
-  fn_80015B20(self + 0x58, w.matrix, self + 0xC0);
+  mat33Mul(self + 0x58, w.matrix, self + 0xC0);
   *((float *) (self + 0xBC)) = w.params.a[6] * lbl_80564024;
 }
 
@@ -1132,7 +1134,7 @@ void fn_80275938(void *arg0)
     matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
   }
   transformPoint(self + 0x7C, axis, self + 0xC0);
-  fn_80015B20(((char *) arg0) + 0x58, matrix, ((char *) arg0) + 0xC0);
+  mat33Mul(((char *) arg0) + 0x58, matrix, ((char *) arg0) + 0xC0);
   *((float *) (((char *) arg0) + 0xBC)) = (*((float *) (&params[6]))) * lbl_80564024;
 }
 #pragma pop
@@ -1290,7 +1292,7 @@ void fn_80275D0C(void *arg0, void *arg1)
     work.matrix[8] = one;
   }
   transformPoint(((char *) arg0) + 0x7C, work.sp84, work.sp30);
-  fn_80015B20(((char *) arg0) + 0x58, work.matrix, work.sp30);
+  mat33Mul(((char *) arg0) + 0x58, work.matrix, work.sp30);
   *((float *) (((char *) arg0) + 0xBC)) = ((float *) (&work.local_14))[6] * lbl_80564024;
 }
 #pragma pop

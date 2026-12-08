@@ -255,7 +255,7 @@ extern const char lbl_80340724[];
 extern const char lbl_80340760[];
 extern int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
-extern void fn_80235380(void *);
+extern void releaseArtSet(void *);
 #pragma scheduling invalid_target
 void fn_8023509C(void) {
     /* Abort with "gArt started twice" if the art-resource tracking list is
@@ -272,7 +272,7 @@ void fn_802350BC(void) {
         Abend_Log(lbl_80340724);
     while (lbl_8055F084 != 0) {
         Abend_Log(lbl_80340760, *(unsigned int *)lbl_8055F084);
-        fn_80235380(*(void **)lbl_8055F084);
+        releaseArtSet(*(void **)lbl_8055F084);
     }
 }
 
@@ -320,7 +320,7 @@ void *ArtSetGet(const char *resourceName) {
 
 /* Releases one reference to an art set: frees its picture list, texture handle,
  * and tracker entry, then frees the set itself when the refcount reaches zero. */
-void fn_80235380(void *artSet) {
+void releaseArtSet(void *artSet) {
     int refCount;
     ArtPicture *picture;
     ArtPicture *nextPicture;
@@ -536,7 +536,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
     ids = *(Idx_80235CBC *)lbl_802FA008;
 
     DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
-    fn_802C8D74();
+    DrawList_RestoreNormalMode();
 }
 #pragma pop
 

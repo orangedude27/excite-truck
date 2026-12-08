@@ -2668,58 +2668,128 @@ extern "C" void SetTexture__Q36nw4hbm3lyt8MaterialFUcRC9_GXTexObj(void* self, u8
     ((void (*)(void*, int))GXGetTexObjWidth)(dst, 0);
 }
 
-extern "C" void SetColorElement__Q36nw4hbm3lyt8MaterialFUls(void *arg0, s32 arg1, s16 arg2) {
-    u32 flags;
-    u32 info;
-    u32 index;
-    u32 component;
-    u8 *base;
-    s32 value;
-    s32 byte;
-    if (arg1 < 0x10) {
-        if (arg1 < 4) {
-            if (arg1 < 0) return;
-            flags = *(u32 *)((u8 *)arg0 + 0x50);
-            if (((flags >> 7) & 1) < 1) return;
-            info = *(u32 *)((u8 *)arg0 + 0x4C);
-            base = (u8 *)((((info >> 24) & 0xF) * 0x14) + ((info >> 6) & 4)
-                + (*(s32 *)((u8 *)arg0 + 0x58) + (((info >> 18) & 0x3C) + ((info >> 23) & 0x1E0))));
-            value = arg2 & ~(arg2 >> 31);
-            byte = 0xFF;
-            if ((s16)value <= 0xFF) byte = value;
-            byte &= 0xFF;
-            switch (arg1 & 3) {
-            case 0: base[0] = byte; return;
-            case 1: base[1] = byte; return;
-            case 2: base[2] = byte; return;
-            case 3: base[3] = byte; return;
-            }
-        }
-        arg1 -= 4;
-        component = arg1 & 3;
-        index = (u32)arg1 >> 2;
-        switch (component) {
-        case 0: *(s16 *)((u8 *)arg0 + index * 8 + 0x24) = arg2; return;
-        case 1: *(s16 *)((u8 *)arg0 + index * 8 + 0x26) = arg2; return;
-        case 2: *(s16 *)((u8 *)arg0 + index * 8 + 0x28) = arg2; return;
-        case 3: *(s16 *)((u8 *)arg0 + index * 8 + 0x2A) = arg2; return;
-        }
-    } else if (arg1 >= 0x20) {
+extern "C" void SetColorElement__Q36nw4hbm3lyt8MaterialFUls(void *arg0, s32 arg1, s16 arg2)
+{
+  u32 flags;
+  u32 info;
+  u32 index;
+  u32 component;
+  u8 *base;
+  s32 value;
+  s32 byte;
+  switch (arg1)
+  {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+      flags = *((u32 *) (((u8 *) arg0) + 0x50));
+      if (((flags >> 7) & 1) < 1)
+      {
         return;
-    } else {
-        s32 adjusted = arg1 - 0x10;
-        value = arg2 & ~(arg2 >> 31);
-        byte = 0xFF;
-        if ((s16)value <= 0xFF) byte = value;
-        index = (u32)adjusted >> 2;
-        component = adjusted & 3;
-        switch (component) {
-        case 0: *((u8 *)arg0 + index * 4 + 0x3C) = byte; return;
-        case 1: *((u8 *)arg0 + index * 4 + 0x3D) = byte; return;
-        case 2: *((u8 *)arg0 + index * 4 + 0x3E) = byte; return;
-        case 3: *((u8 *)arg0 + index * 4 + 0x3F) = byte; return;
+      }
+      info = *((u32 *) (((u8 *) arg0) + 0x4C));
+      base = (*((u8 **) (((u8 *) arg0) + 0x58))) + (((info >> 23) & 0x1E0) + ((info >> 18) & 0x3C) + ((info >> 6) & 4) + (((info >> 24) & 0xF) * 0x14));
+      byte = 0xFF;
+      value = arg2 & (~(arg2 >> 31));
+      if (((s16) value) <= 0xFF)
+      {
+        byte = value;
+      }
+      byte &= 0xFF;
+      switch (arg1 & 3)
+      {
+        case 0:
+          base[0] = byte;
+          return;
+        case 1:
+          base[1] = byte;
+          return;
+        case 2:
+          base[2] = byte;
+          return;
+        case 3:
+          base[3] = byte;
+          return;
+      }
+      break;
+
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+      arg1 -= 4;
+      component = arg1 & 3;
+      index = ((u32) arg1) >> 2;
+      switch (component)
+      {
+        case 0:
+          *((s16 *) ((((u8 *) arg0) + (index * 8)) + 0x24)) = arg2;
+          return;
+        case 1:
+          *((s16 *) ((((u8 *) arg0) + (index * 8)) + 0x26)) = arg2;
+          return;
+        case 2:
+          *((s16 *) ((((u8 *) arg0) + (index * 8)) + 0x28)) = arg2;
+          return;
+        case 3:
+          *((s16 *) ((((u8 *) arg0) + (index * 8)) + 0x2A)) = arg2;
+          return;
+      }
+      break;
+
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+    case 30:
+    case 31:
+      index = ((u32) (arg1 - 0x10)) >> 2;
+      value = arg2 & (~(arg2 >> 31));
+      byte = 0xFF;
+      if (((s16) value) <= 0xFF)
+      {
+        byte = value;
+      }
+      {
+        u8 c = byte;
+        component = (arg1 - 0x10) & 3;
+        switch (component)
+        {
+          case 0:
+            *((((u8 *) arg0) + (index * 4)) + 0x3C) = c;
+            return;
+          case 1:
+            *((((u8 *) arg0) + (index * 4)) + 0x3D) = c;
+            return;
+          case 2:
+            *((((u8 *) arg0) + (index * 4)) + 0x3E) = c;
+            return;
+          case 3:
+            *((((u8 *) arg0) + (index * 4)) + 0x3F) = c;
+            return;
         }
-    }
+      }
+      break;
+  }
 }
 
 #pragma push

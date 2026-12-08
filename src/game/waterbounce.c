@@ -110,7 +110,7 @@ void *fn_8020DE74(void *arg0) {
     is_race = *(u32 *)((u8 *)arg0 + 0x10) == 0x50434152;
 
     if (is_race != 0) {
-        obj->waterBounce = fn_802077A4(labels, 5, left, right);
+        obj->waterBounce = fn_802077A4(lbl_8033C7A0, 5, left, right);
         obj->airtime = fn_802077A4(labels + 0x10, 8, left, right);
     } else {
         obj->waterBounce = 0;
@@ -314,7 +314,7 @@ extern int hasSelectedTrackMusicSong(void);
 extern int hasNoSelectedTrackMusicSong(void);
 extern void fn_8020C910(float);
 extern int fn_802BF4F0(void);
-extern float fn_802BF590(float, float);
+extern float getWaterSurfaceY(float, float);
 extern float PSVECMag(void *);
 extern float PSVECDotProduct(void *, void *);
 extern double fabs(double);
@@ -365,15 +365,14 @@ extern "C" int hasSelectedTrackMusicSong(void);
 extern "C" int hasNoSelectedTrackMusicSong(void);
 extern "C" void fn_8020C910(float);
 extern "C" int fn_802BF4F0(void);
-extern "C" float fn_802BF590(float, float);
+extern "C" float getWaterSurfaceY(float, float);
 extern "C" float PSVECMag(void *);
 extern "C" float PSVECDotProduct(void *, void *);
 extern "C" double fabs(double);
 #pragma processor 750
 extern "C" void fn_8020E598(void *arg0) {
-char *__repair_addr;
-
     void *truck;
+void *__repair_phase_truck;
     void *s54;
     void *s48;
     void *s0c;
@@ -390,11 +389,11 @@ char *__repair_addr;
     float t;
     float t2;
     float nvx, nvy, nvz, mag, inv;
-    float outx, outy, outz;
+    float outx, outy;
     int eq;
     int r28flag;
     int want;
-    int i;
+    
     char *p;
     truck = *(void **)((char *)arg0 + 4);
     s54 = *(void **)((char *)arg0 + 0x54);
@@ -417,8 +416,8 @@ char *__repair_addr;
         } else {
             int eq0 = (*(float *)((char *)truck + 0x25BC) > lbl_80558DC4);
             if (eq0 == 0) {
-                s54 = *(void **)((char *)arg0 + 0x54);
                 *(unsigned char *)((char *)arg0 + 0x58) = 0;
+                s54 = *(void **)((char *)arg0 + 0x54);
                 *(unsigned char *)((char *)s54 + 0x4A) = 1;
                 *(unsigned char *)((char *)s54 + 0x4C) = 0;
             }
@@ -431,10 +430,8 @@ char *__repair_addr;
             base = lbl_80563374;
         else
             base = lbl_80563378;
+        t = (*(float *)((char *)truck + 0x25A0) - base) / ((lbl_8056337C + base) - base);
         v = lbl_80563368;
-__repair_addr = (char *)((char *)truck + 0x25A0);
-
-        t = (*(float *)(__repair_addr) - base) / ((lbl_8056337C + base) - base);
         v = (v < t) ? v : t;
         v = (v > lbl_80563370) ? v : lbl_80563370;
         t2 = lbl_80563380;
@@ -464,10 +461,12 @@ __repair_addr = (char *)((char *)truck + 0x25A0);
         if (eq != 0) {
             *(float *)((char *)arg0 + 0x64) = lbl_80563368;
         } else {
-            v = lbl_80563370;
-            t = *(float *)((char *)arg0 + 0x64) - lbl_80563390;
-            v = (v > t) ? v : t;
-            *(float *)((char *)arg0 + 0x64) = v;
+            float t_a1;
+            float v_a1;
+            v_a1 = lbl_80563370;
+            t_a1 = *(float *)((char *)arg0 + 0x64) - lbl_80563390;
+            v_a1 = (v_a1 > t_a1) ? v : t_a1;
+            *(float *)((char *)arg0 + 0x64) = v_a1;
         }
         if ((eq != 0) || (*(float *)((char *)arg0 + 0x64) > lbl_8056338C)) {
             if (*(unsigned char *)((char *)s0c + 0x19) == 0) {
@@ -509,11 +508,11 @@ __repair_addr = (char *)((char *)truck + 0x25A0);
         *(float *)((char *)arg0 + 0x68) = lbl_80563368;
         if (*(unsigned char *)((char *)truck + 0x259C) != 0) {
             float sq = *(float *)((char *)truck + 0x25A0);
+            s18 = *(void **)((char *)arg0 + 0x18);
             *(unsigned char *)((char *)s18 + 0x4A) = 0;
+            t = lbl_80563374 + (lbl_80563374 * (sq * sq));
             *(unsigned char *)((char *)s18 + 0x4B) = 1;
             *(unsigned char *)((char *)s18 + 0x49) = 1;
-            s18 = *(void **)((char *)arg0 + 0x18);
-            t = lbl_80563374 + (lbl_80563374 * (sq * sq));
             v = *(float *)((char *)arg0 + 0x68);
             if (v != *(float *)((char *)s18 + 8)) {
                 *(unsigned char *)((char *)s18 + 0x4D) = 1;
@@ -540,8 +539,8 @@ __repair_addr = (char *)((char *)truck + 0x25A0);
             v = (v < t) ? v : t;
             v = (v > lbl_80563370) ? v : lbl_80563370;
             a = lbl_80563368;
-            t = (f31 - lbl_80563394) / lbl_805633A0;
             b = lbl_80563370 + (v * a);
+            t = (f31 - lbl_80563394) / lbl_805633A0;
             a = (a < t) ? a : t;
             a = (a > lbl_80563370) ? a : lbl_80563370;
             t = (lbl_80563370 + (a * lbl_80563368)) * b;
@@ -625,26 +624,25 @@ __repair_addr = (char *)((char *)truck + 0x25A0);
         int isHit = 0;
         float *fin;
         p = (char *)truck + 0x23AC;
-        i = 0;
+        eq = 0;
         do {
             fin = (float *)(p + 0x30);
             truck = *(void **)((char *)arg0 + 4);
             outx = (fin[2] * *(float *)((char *)truck + 0x54)) + ((*(float *)p * *(float *)((char *)truck + 0x3C)) + (fin[1] * *(float *)((char *)truck + 0x48)));
-            outy = (fin[2] * *(float *)((char *)truck + 0x58)) + ((*(float *)p * *(float *)((char *)truck + 0x40)) + (fin[1] * *(float *)((char *)truck + 0x4C)));
-            outz = (fin[2] * *(float *)((char *)truck + 0x5C)) + ((*(float *)p * *(float *)((char *)truck + 0x44)) + (fin[1] * *(float *)((char *)truck + 0x50)));
+            outy = (*(float *)((char *)truck + 0x58) * fin[2]) + ((*(float *)p * *(float *)((char *)truck + 0x40)) + (fin[1] * *(float *)((char *)truck + 0x4C)));
             sp8 = outx;
             spC = outy;
-            sp10 = outz;
-            sp8 += *(float *)((char *)truck + 0x60);
-            spC += *(float *)((char *)truck + 0x64);
+            sp10 = ((fin[2] * *(float *)((char *)truck + 0x5C)) + ((*(float *)p * *(float *)((char *)truck + 0x44)) + (fin[1] * *(float *)((char *)truck + 0x50))));
+            sp8 += *(volatile float *)((char *)truck + 0x60);
+            spC += *(volatile float *)((char *)truck + 0x64);
             sp10 += *(float *)((char *)truck + 0x68);
-            if (spC < fn_802BF590(sp10, spC)) {
+            if (spC < getWaterSurfaceY(sp10, spC)) {
                 isHit = 1;
                 break;
             }
-            i++;
+            eq++;
             p += 0x74;
-        } while (i < 4);
+        } while (eq < 4);
         s34 = *(void **)((char *)arg0 + 0x34);
         if (s34 != 0 && fn_802BF4F0() != 0) {
             if (isHit != 0) {
@@ -694,10 +692,10 @@ __repair_addr = (char *)((char *)truck + 0x25A0);
         if (s40 != 0) {
             int ok = 0;
             float speed;
-            truck = *(void **)((char *)arg0 + 4);
-            speed = *(float *)((char *)truck + 0x25D4);
-            if ((float)fabs(*(float *)((char *)truck + 0x2690)) == lbl_80558DC4 && speed > lbl_805633DC && *(int *)((char *)truck + 0x2620) > 1 && isHit == 0) {
-                float dot = (float)fabs(PSVECDotProduct((void *)((char *)truck + 0x118), (void *)((char *)truck + 0x3C)));
+            __repair_phase_truck = *(void **)((char *)arg0 + 4);
+            speed = *(float *)((char *)__repair_phase_truck + 0x25D4);
+            if ((float)fabs(*(float *)((char *)__repair_phase_truck + 0x2690)) == lbl_80558DC4 && speed > lbl_805633DC && *(int *)((char *)__repair_phase_truck + 0x2620) > 1 && isHit == 0) {
+                float dot = (float)fabs(PSVECDotProduct((void *)((char *)__repair_phase_truck + 0x118), (void *)((char *)__repair_phase_truck + 0x3C)));
                 float base;
                 if ((float)fabs(*(float *)((char *)arg0 + 0x60)) == lbl_80558DC4)
                     base = lbl_805633E0;

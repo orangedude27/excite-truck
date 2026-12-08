@@ -374,7 +374,6 @@ void fn_801B02E0(void *arg0)
   s32 active;
   if ((*((u8 *) (self + 0x1F8))) != 0)
   {
-    s32 active;
     f32 v12c;
     fn_8017B81C();
     if ((*((f32 *) (self + 0x64))) < lbl_80562598)

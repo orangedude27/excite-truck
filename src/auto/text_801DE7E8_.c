@@ -277,7 +277,7 @@ extern "C" void fn_801DEC18(void) {
         virtual Node *get(int);
     };
     float sp8;
-    char *base = lbl_803394B0; // test opt_common_subs
+    char *base = lbl_803394B0;
     char *name;
     Handle *h;
     int n;

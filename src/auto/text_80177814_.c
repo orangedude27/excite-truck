@@ -987,13 +987,13 @@ void* fn_80178CA4(void) {
     if (((int) carA) == (*cameraSubject))
     {
       *cameraSubject = (int) carB;
-      fn_8026A248((int) carB, cameraIndex);
+      cameraSetWantedSubject((int) carB, cameraIndex);
     }
     else
       if (((int) carB) == (*cameraSubject))
     {
       *cameraSubject = (int) carA;
-      fn_8026A248((int) carA, cameraIndex);
+      cameraSetWantedSubject((int) carA, cameraIndex);
     }
   }
 
@@ -1414,7 +1414,7 @@ void fn_80179320(void) {
         offset = 0;
         while (offset < (int)lbl_8055E430) {
             old = *(int *)i;
-            fn_8026A248(old, offset);
+            cameraSetWantedSubject(old, offset);
             i += 4;
             offset += 1;
         }

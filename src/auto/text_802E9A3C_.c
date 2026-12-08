@@ -288,7 +288,7 @@ body:
         goto check;
     }
     src++;
-    next = *(volatile unsigned char *)src;
+    next = *src;
     count--;
     *dst = 0x3F;
     dst++;
@@ -1105,7 +1105,7 @@ void fn_802EBE2C(void)
   extern int OSCreateThread();
   extern void KERNEL_AddResetCallback();
   extern void OSResumeThread(void *);
-  extern void fn_80127C90();
+  extern void addBgCallback();
   extern int fn_802EB7D4();
   extern void fn_802EAB28(void);
   extern void fn_802E9EB8(void);
@@ -1167,7 +1167,7 @@ void fn_802EBE2C(void)
   }
   KERNEL_AddResetCallback(fn_802EBE00, &lbl_8055D2E8);
   OSResumeThread(&lbl_805584B8);
-  fn_80127C90(fn_802E9EB8, &lbl_8055D2E8);
+  addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
 }
 
 extern int lbl_80560088, lbl_8056009C, lbl_805600A8;
@@ -1175,7 +1175,7 @@ extern void fn_802E61D8(int);
 extern void fn_802E6138(int);
 extern void Spu_freeStreamBuffer(int);
 extern void fn_802E9EB8(void);
-extern void fn_80127D58(void (*)(void));
+extern void removeBgCallback(void (*)(void));
 extern void fn_802E9DDC(void);
 extern void fn_80128670(int);
 void fn_802EC038(void) {
@@ -1198,7 +1198,7 @@ void fn_802EC038(void) {
         slotHandle++;
         slotState++;
     } while (i < 2);
-    fn_80127D58(fn_802E9EB8);
+    removeBgCallback(fn_802E9EB8);
     fn_802EBD40();
     fn_802E9DDC();
     fn_80128670(lbl_8056009C);
@@ -1295,24 +1295,20 @@ extern void OSSleepTicks(unsigned long long);
 #pragma push
 #pragma dont_inline on
 void fn_802EC1E4(void) {
-    register unsigned int *timebase;
-    register int start;
-    register unsigned int multiplier;
-    unsigned int clock;
+    unsigned int *timebase;
+    int start;
     int current;
     requestMp3Abort();
     ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E95C);
-    start = fn_802E2C20();
-    multiplier = 0x10624DD3;
+    start = KERNEL_GetTimeMs();
     timebase = (unsigned int *)0x80000000;
     while ((unsigned char)lbl_805600C8 != 0) {
-        current = fn_802E2C20();
+        current = KERNEL_GetTimeMs();
         if (current - start > 0xBB8) {
             ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E980);
             break;
         }
-        clock = *(volatile unsigned int *)((char *)timebase + 0xF8) >> 2;
-        ((void (*)(int, int))OSSleepTicks)(0, (clock / 1000) + ((clock / 250) & 0x0FFFFFFC));
+        ((void (*)(int, int))OSSleepTicks)(0, (timebase[0x3E] >> 2) / 1000 + (((timebase[0x3E] >> 2) / 250) & 0x0FFFFFFC));
     }
 }
 #pragma pop

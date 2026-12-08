@@ -58,7 +58,7 @@ static inline int SeqNextHasItem(void) {
 extern char lbl_80345A30[];
 extern char lbl_80345A1C[];
 extern void* ArtSetGet(const char*);
-extern void fn_80235380(void*, void*);
+extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 extern void *operatorNew(int, const char *);
 extern void *lbl_8055F2E4;
@@ -205,7 +205,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_8025E614(void* arg0, int arg1) {
        object at +0x2C, and optionally free the storage when arg1 > 0. */
     if (arg0 != 0) {
         *(void**)arg0 = lbl_80345A30;
-        fn_80235380(*(void**)((char*)arg0 + 0x2C), lbl_80345A30);
+        releaseArtSet(*(void**)((char*)arg0 + 0x2C), lbl_80345A30);
         if (arg1 > 0) {
             fn_80128668(arg0);
         }
@@ -423,11 +423,9 @@ extern "C" int fn_8025ECBC(void)
   int tmpArr[3];
   char *base;
   char *recPtr;
-  char *dest1;
   char *dest2;
   char *dest3;
   char *p;
-  char *q;
   char *src;
   char *chosen;
   char *arr;
@@ -441,7 +439,7 @@ extern "C" int fn_8025ECBC(void)
   int i;
   int found;
   int cnt;
-  int n;
+  
   int sel;
   int foundIdx;
   int byteOff;
@@ -452,6 +450,7 @@ extern "C" int fn_8025ECBC(void)
   temp = *((int *) (((char *) lbl_8055F3D4) + 0x10));
   if (temp > 0)
   {
+    char *dest1;
     *((int *) (((char *) lbl_8055F3D4) + 0x10)) -= 1;
     base = (char *) lbl_8055F3D4;
     memset(base + 0x18, 0, 0xD8);
@@ -461,15 +460,16 @@ extern "C" int fn_8025ECBC(void)
     i = 0;
     while (i < (((cnt = (*((Obj **) base))->vC()) >= 6) ? (6) : (cnt)))
     {
+    char *q;
       obj = *((Obj **) base);
       item = obj->get(i);
       src = (char *) item->vC();
       q = dest1;
-      n = 0x20;
+      temp = 0x20;
       goto copyNameByte;
       do
       {
-        if ((--n) <= 0)
+        if ((--temp) <= 0)
         {
           q[-1] = 0;
           break;
@@ -493,11 +493,11 @@ extern "C" int fn_8025ECBC(void)
     {
       obj = *((Obj **) (recPtr + 4));
       temp2 = *((int *) (base + 0x10));
-      n = temp2;
-      if (obj->vC() > n)
+      temp = temp2;
+      if (obj->vC() > temp)
       {
         obj = *((Obj **) (recPtr + 4));
-        item = obj->get(n);
+        item = obj->get(temp);
         if (item->test() != 0)
         {
           found = 1;
@@ -521,8 +521,8 @@ extern "C" int fn_8025ECBC(void)
       char *q_a1;
       char *dest1_a1;
       char *recPtr_a1;
-      char c_a1;
-      int n_a1;
+      
+      
       int i_a1;
       obj_a1 = *((Obj **) base);
       item_a1 = obj_a1->get(*((int *) (base + 0x10)));
@@ -536,38 +536,38 @@ extern "C" int fn_8025ECBC(void)
         o1 = item_a1->get2(i_a1);
         src_a1 = (char *) o1->vC();
         q_a1 = dest1_a1;
-        n_a1 = 0x20;
+        cnt = 0x20;
         goto copyFirstDetailByte;
         do
         {
-          if ((--n_a1) <= 0)
+          if ((--cnt) <= 0)
           {
             q_a1[-1] = 0;
             break;
           }
           copyFirstDetailByte:
-          c_a1 = *(src_a1++);
+          c = *(src_a1++);
 
-          *(q_a1++) = c_a1;
+          *(q_a1++) = c;
         }
-        while (c_a1 != 0);
+        while (c != 0);
         src_a1 = ((char *(*)(Obj *)) (*((void ***) o1))[7])(o1);
         q_a1 = dest2;
-        n_a1 = 0x20;
+        cnt = 0x20;
         goto copySecondDetailByte;
         do
         {
-          if ((--n_a1) <= 0)
+          if ((--cnt) <= 0)
           {
             q_a1[-1] = 0;
             break;
           }
           copySecondDetailByte:
-          c_a1 = *(src_a1++);
+          c = *(src_a1++);
 
-          *(q_a1++) = c_a1;
+          *(q_a1++) = c;
         }
-        while (c_a1 != 0);
+        while (c != 0);
         t = o1->v20();
         fn_8001BC38(buf0, fn_8000DA10((void *) t), (void *) 0x20507, (void *) t, 0);
         t = o1->v20();
@@ -653,9 +653,9 @@ extern "C" int fn_8025ECBC(void)
           *((int *) (((char *) obj300) + 0x28)) = *((int *) ((((char *) o1) + ((*((int *) (((char *) obj300) + 0x20))) * 4)) + 0x64));
         }
         dest3 += 0x58;
-        dest1_a1 += 0x58;
-        base += 4;
         dest2 += 0x58;
+        base += 4;
+        dest1_a1 += 0x58;
         recPtr_a1 += 0x58;
         i_a1++;
       }
@@ -1066,78 +1066,123 @@ static inline void setRecordIds_8025FA18(char *dst, int index) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void *fn_8025FA18(void) {
-    int index, count;
-    void *heap;
-    ParamItem_8025FA18 *entry;
-    ParamDir_8025FA18 *set;
-    char *dst, *src, *q;
-    int n;
-    char c;
-    int *record;
-    if (lbl_8055F2E8 == 0) {
-        heap = operatorNew(8, lbl_8055C114);
-        if (heap != 0) {
-            set = (ParamDir_8025FA18 *)getValueFile(lbl_80344760);
-            *(int *)((char *)heap + 4) = 0;
-            *(void **)heap = operatorNewArray(0xAF0, lbl_8055C10C);
-            for (count = 0; (entry = set->getAt(count)) != 0; count++) {
-                if (strcmp(entry->getName(), lbl_8055C108) == 0) {
-                    index = 0;
-                    do {
-                        int nn = *(int *)((char *)heap + 4);
-                        record = (int *)((char *)*(void **)heap + nn * 0x38);
-                        *(int *)((char *)heap + 4) = nn + 1;
-                        src = entry->getParam(lbl_8055C100);
-                        dst = (char *)record;
-                        q = dst;
-                        n = 0x20;
-                        goto copy1_check;
-                    copy1_dec:
-                        if (--n <= 0) { q[-1] = 0; goto copy1_done; }
-                    copy1_check:
-                        c = *src++;
-                        *q++ = c;
-                        if (c != 0) goto copy1_dec;
-                    copy1_done:
-                        if (index != 0) {
-                            n = 0x20;
-                            q = (char *)record;
-                            goto scan_check;
-                        scan_dec:
-                            n--;
-                            q++;
-                        scan_check:
-                            c = *q;
-                            if (c != 0) goto scan_dec;
-                            if (n > 0) {
-                                src = lbl_8055C0FC;
-                                goto copy2_check;
-                            copy2_dec:
-                                if (--n <= 0) { q[-1] = 0; goto copy2_done; }
-                            copy2_check:
-                                c = *src++;
-                                *q++ = c;
-                                if (c != 0) goto copy2_dec;
-                            copy2_done: ;
-                            }
-                        }
-                        record[8] = RegisterTextureByName(index ? lbl_80344750 : lbl_80344740, 0);
-                        record[9] = RegisterTextureByName(index ? lbl_80344730 : lbl_80344720, 0);
-                        *(float *)((char *)record + 0x28) = entry->getFloat(lbl_8055C0F8);
-                        *(float *)((char *)record + 0x2C) = entry->getFloat(lbl_8055C0F4);
-                        *(float *)((char *)record + 0x30) = entry->getFloat(lbl_8055C0F0);
-                        *(float *)((char *)record + 0x34) = entry->getFloat(lbl_8055C0EC);
-                        index++;
-                    } while (index < 2);
-                }
+extern "C" void *fn_8025FA18(void)
+{
+  int index;
+  int count;
+  void *heap;
+  ParamItem_8025FA18 *entry;
+  ParamDir_8025FA18 *set;
+  char *dst;
+  char *src;
+  char c;
+  int n;
+  char *q;
+  int *record;
+  if (lbl_8055F2E8 == 0)
+  {
+    heap = operatorNew(8, lbl_8055C114);
+    if (heap != 0)
+    {
+      set = (ParamDir_8025FA18 *) getValueFile(lbl_80344760);
+      *((int *) (((char *) heap) + 4)) = 0;
+      *((void **) heap) = operatorNewArray(0xAF0, lbl_8055C10C);
+      for (count = 0; entry = set->getAt(count); count++)
+      {
+        if (strcmp(entry->getName(), lbl_8055C108) == 0)
+        {
+          index = 0;
+          do
+          {
+            int nn = *((int *) (((char *) heap) + 4));
+            record = (0, (int *) (((char *) (*((void **) heap))) + (nn * 0x38)));
+            *((int *) (((char *) heap) + 4)) = (*((int *) (((char *) heap) + 4))) + 1;
+            src = entry->getParam(lbl_8055C100);
+            dst = (char *) record;
+            q = dst;
+            n = 0x20;
+            goto copy1_check;
+            copy1_dec:
+            if ((--n) <= 0)
+            {
+              q[-1] = 0;
+              goto copy1_done;
             }
-            releaseValueFile(set);
+
+            copy1_check:
+            c = *(src++);
+
+            *(q++) = c;
+            if (c != 0)
+            {
+              goto copy1_dec;
+            }
+            copy1_done:
+            if (index != 0)
+            {
+              n = 0x20;
+              q = (char *) record;
+              goto scan_check;
+              scan_dec:
+              n--;
+
+              q++;
+              scan_check:
+              c = *q;
+
+              if (c != 0)
+              {
+                goto scan_dec;
+              }
+              if (n > 0)
+              {
+                char *src_a1;
+                char c_a1;
+                src_a1 = lbl_8055C0FC;
+                goto copy2_check;
+                copy2_dec:
+                if ((--n) <= 0)
+                {
+                  q[-1] = 0;
+                  goto copy2_done;
+                }
+
+                copy2_check:
+                c_a1 = (0, *(src_a1++));
+
+                *(q++) = c_a1;
+                if (c_a1 != 0)
+                {
+                  goto copy2_dec;
+                }
+                copy2_done:
+                ;
+
+                ;
+                ;
+                ;
+                ;
+              }
+            }
+
+            record[8] = RegisterTextureByName((index) ? (lbl_80344750) : (lbl_80344740), 0);
+            record[9] = RegisterTextureByName((index) ? (lbl_80344730) : (lbl_80344720), 0);
+            *((float *) (((char *) record) + 0x28)) = entry->getFloat(lbl_8055C0F8);
+            *((float *) (((char *) record) + 0x2C)) = entry->getFloat(lbl_8055C0F4);
+            *((float *) (((char *) record) + 0x30)) = entry->getFloat(lbl_8055C0F0);
+            *((float *) (((char *) record) + 0x34)) = entry->getFloat(lbl_8055C0EC);
+            index++;
+          }
+          while (index < 2);
         }
-        lbl_8055F2E4 = heap;
+      }
+
+      releaseValueFile(set);
     }
-    lbl_8055F2E8++;
-    return lbl_8055F2E4;
+    lbl_8055F2E4 = heap;
+  }
+  lbl_8055F2E8++;
+  return lbl_8055F2E4;
 }
 extern float lbl_80563B70;
 extern float lbl_80563B74;

@@ -307,7 +307,7 @@ extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFb(void *arg0, uns
 
 #pragma processor gekko
 extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *arg0) {
-    unsigned char *self = (unsigned char *)arg0;
+    register unsigned char *self = (unsigned char *)arg0;
     float f31 = lbl_80561128;
     f31 *= (*(WsdPlayerIface **)(self + 0x2C))->m44();
     float f30 = lbl_80561128;
@@ -332,7 +332,7 @@ extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *arg0) {
     f26 += (*(WsdPlayerIface **)(self + 0x2C))->m58();
     float f25 = lbl_8056112C;
     f25 += (*(WsdPlayerIface **)(self + 0x2C))->m5C();
-    register unsigned char b3 = self[0x29];
+    unsigned char b3 = self[0x29];
     pl = *(WsdPlayerIface **)(self + 0x2C);
     float f24 = lbl_80561128;
     f24 += ((float)b3 / lbl_80561138) - f24;
@@ -342,14 +342,13 @@ extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *arg0) {
     float lo[4];
     float hi[4];
     col[0] = self[0x26]; col[1] = self[0x27]; col[2] = self[0x28];
-    float zero1 = lbl_8056112C;
     float k255 = lbl_80561138;
-    unsigned char *cp = col;
+    float zero1 = lbl_8056112C;
     float *ap = acc;
+    unsigned char *cp = col;
     for (int i = 0; i < 3; i++) {
-        register unsigned char cb = *cp;
         *ap = zero1;
-        *ap += (float)cb / k255;
+        *ap += (float)*cp / k255;
         *ap += (*(WsdPlayerIface **)(self + 0x2C))->m88(i);
         cp++; ap++;
     }
@@ -520,7 +519,8 @@ extern "C" int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderU
     return 1;
 }
 
-#pragma opt_peephole off
+#pragma push
+#pragma opt_peephole reset
 extern "C" unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
     const char *base=lbl_80328030;
     unsigned int value=(unsigned int)arg0;
@@ -541,7 +541,7 @@ extern "C" unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(void 
     if(l==0&&(v&0xF8000000U)!=0x90000000U)k=0;
     if(k==0&&t2!=0xC0000000U)j=0;
     if(j==0&&(v&0xFF800000U)!=0xC1000000U)i=0;
-    if(i==0&&(v&0xF8000000U)!=0x90000000U+0x40000000U)h=0;
+    if(i==0&&(v&0xF8000000U)!=0xD0000000U)h=0;
     if(h==0&&(v&0xFFFFC000U)!=0xE0000000U)g=0;
     if(g==0)Panic__Q26nw4hbm2dbFPCciPCce(base,0x4D,base+0x50);
     unsigned char * volatile *pp=(unsigned char * volatile *)arg0;
@@ -560,6 +560,7 @@ extern "C" unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(void 
     *pp=*pp+3;
     return r;
 }
+#pragma pop
 extern "C" unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
     const char *file = lbl_80328030;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
@@ -589,9 +590,9 @@ extern "C" unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(void
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x83, file + 0xFC);
     }
 
-    const unsigned short *p = *(const unsigned short **)arg0;
+    unsigned short *p = *(unsigned short **)arg0;
     unsigned short ch = *p;
-    *(const unsigned short **)arg0 = *(const unsigned short **)arg0 + 1;
+    *(unsigned short **)arg0 = p + 1;
     return ch;
 }
 
@@ -599,27 +600,28 @@ extern "C" const char lbl_80328030[];
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
-    const CharStrmReaderMsgs *msgs = (const CharStrmReaderMsgs *)lbl_80328030;
+  s32 sentinel_const0 = 2147483648;
+    const char *file = lbl_80328030;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = (unsigned int)arg0 & 0xFF000000U;
-    if (top != 0x80000000U && ((unsigned int)arg0 & 0xFF800000U) != 0x81000000U) r10 = 0;
+    if (top != sentinel_const0 && ((unsigned int)arg0 & 0xFF800000U) != 0x81000000U) r10 = 0;
     if (r10 == 0 && ((unsigned int)arg0 & 0xF8000000U) != 0x90000000U) r9 = 0;
     if (r9 == 0 && top != 0xC0000000U) r8 = 0;
     if (r8 == 0 && ((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U) r7 = 0;
     if (r7 == 0 && ((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U) r6 = 0;
     if (r6 == 0 && ((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U) r5 = 0;
-    if (r5 == 0) Panic__Q26nw4hbm2dbFPCciPCce(msgs->file, 0x9B, msgs->msgThis, arg0);
+    if (r5 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x9B, file + 0x18, arg0);
     int f4 = 1, f5 = 1;
     unsigned int value = *(unsigned int *)arg0;
     int f6 = 1, f7 = 1, f8 = 1, f9 = 1;
     unsigned int top2 = value & 0xFF000000U;
-    if (top2 != 0x80000000U && (value & 0xFF800000U) != 0x81000000U) f9 = 0;
+    if (top2 != sentinel_const0 && (value & 0xFF800000U) != 0x81000000U) f9 = 0;
     if (f9 == 0 && (value & 0xF8000000U) != 0x90000000U) f8 = 0;
     if (f8 == 0 && top2 != 0xC0000000U) f7 = 0;
     if (f7 == 0 && (value & 0xFF800000U) != 0xC1000000U) f6 = 0;
     if (f6 == 0 && (value & 0xF8000000U) != 0xD0000000U) f5 = 0;
     if (f5 == 0 && (value & 0xFFFFC000U) != 0xE0000000U) f4 = 0;
-    if (f4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(msgs->file, 0x9C, msgs->msgStrm);
+    if (f4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x9C, file + 0x50);
     volatile unsigned int *vp = (volatile unsigned int *)arg0;
     unsigned int v1 = *vp;
     unsigned int v2 = *vp;
@@ -642,7 +644,7 @@ extern "C" unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(void 
     if (r8 == 0 && ((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U) r7 = 0;
     if (r7 == 0 && ((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U) r6 = 0;
     if (r6 == 0 && ((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U) r5 = 0;
-    if (r5 == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)((unsigned long)file), 0xB4, &file[0x18], arg0);
+    if (r5 == 0) Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0xB4, &file[0x18], arg0);
 
     int f4 = 1, f5 = 1;
     unsigned int value = *(unsigned int *)arg0;
@@ -654,7 +656,7 @@ extern "C" unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(void 
     if (f8 == 0 && (value & 0xFF800000U) != 0xC1000000U) f7 = 0;
     if (f7 == 0 && (value & 0xF8000000U) != 0xD0000000U) f5 = 0;
     if (f5 == 0 && (value & 0xFFFFC000U) != 0xE0000000U) f4 = 0;
-    if (f4 == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)((unsigned long)file), 0xB5, file + 0x50);
+    if (f4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0xB5, file + 0x50);
 
     const unsigned char *s = *(const unsigned char **)arg0;
     unsigned char c = *s;
@@ -1356,6 +1358,7 @@ extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
 
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = (unsigned int)self & 0xFF000000U;
+    float temp;
     if (top != 0x80000000U && ((unsigned int)self & 0xFF800000U) != 0x81000000U) r10 = 0;
     if (r10 == 0 && ((unsigned int)self & 0xF8000000U) != 0x90000000U) r9 = 0;
     if (r9 == 0 && top != 0xC0000000U) r8 = 0;
@@ -1383,7 +1386,8 @@ extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
 
     const FontVTable *f = *(const FontVTable **)((char *)self + 0x48);
     int width = f->GetWidth();
-    return *(float *)((char *)self + 0x24) * (float)width;
+    temp = *(float *)((char *)self + 0x24) * (float)width;
+    return temp;
 }
 #pragma opt_peephole off
 extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(void *arg0) {
@@ -1405,7 +1409,7 @@ extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(void *arg0) 
     if (r6 == 0 && ((unsigned int)self & 0xFFFFC000U) != 0xE0000000U) r5 = 0;
     if (r5 == 0) {
         void *s = self;
-        Panic__Q26nw4hbm2dbFPCciPCce(base + 0x0, 0x26A, base + 0x14, s);
+        Panic__Q26nw4hbm2dbFPCciPCce(base, 0x26A, base + 0x14, s);
     }
 
     {
@@ -1419,7 +1423,7 @@ extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(void *arg0) 
         if (f8 == 0 && ((unsigned int)font & 0xFF800000U) != 0xC1000000U) f7 = 0;
         if (f7 == 0 && ((unsigned int)font & 0xF8000000U) != 0xD0000000U) f5 = 0;
         if (f5 == 0 && ((unsigned int)font & 0xFFFFC000U) != 0xE0000000U) f4 = 0;
-        if (f4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x0, 0x26B, base + 0xF4);
+        if (f4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base, 0x26B, base + 0xF4);
     }
 
     const FontVTable *f = *(const FontVTable **)((char *)self + 0x48);
@@ -1711,18 +1715,17 @@ extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5C
     unsigned char f1, f2, f3;
     unsigned char *p0 = (unsigned char *)arg0;
     unsigned char *p1 = (unsigned char *)arg1;
+    int fogType;
     if ((signed char)lbl_8055DE90 == 0) {
         *(int *)&lbl_8055DE94 = 0;
         __register_global_object(&lbl_8055DE94, &fn_800D2DD4, &lbl_8041D4D0);
         lbl_8055DE90 = 1;
     }
-    {
-        int fogType = lbl_8055DE94;
-        f3=lbl_8055DE97; f2=lbl_8055DE96; f1=lbl_8055DE95;
-        sp8[0]=fogType; sp8[1]=f1; sp8[2]=f2; sp8[3]=f3;
-        fogType = 0;
-        GXSetFog(fogType, sp8, f2, f1, lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
-    }
+    fogType = lbl_8055DE94;
+    f3=lbl_8055DE97; f2=lbl_8055DE96; f1=lbl_8055DE95;
+    sp8[0]=fogType; sp8[1]=f1; sp8[2]=f2; sp8[3]=f3;
+    fogType = 0;
+    GXSetFog(fogType, sp8, f2, f1, lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
     GXSetTevSwapModeTable(0,0,1,2,3); GXSetZTexture(0,0x11,0); GXSetNumChans(1);
     GXSetChanCtrl(4,0,0,1,0,0,2); GXSetChanCtrl(5,0,0,0,0,0,2);
     GXSetNumTexGens(1); GXSetTexCoordGen2(0,1,4,0x3c,0,0x7d); GXSetNumIndStages(0);

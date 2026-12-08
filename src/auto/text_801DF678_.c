@@ -68,25 +68,23 @@ __declspec(section ".sdata") extern const char lbl_8055AE44[], lbl_8055AE4C[];
 extern void *gEffectManager;
 #pragma use_lmw_stmw off
 void fn_801DF6FC(void) {
+    int zero = 0;
+    char *base = lbl_803395D8;
+    void *obj;
+    int j;
     void *entry;
     void *list;
     void *iter;
-    char *p;
-    int zero;
-    char *base;
-    void *obj;
-    int j;
     int i;
-    char *q;
+    char *p;
     char *entry_dst;
+    int i_a1;
     int n;
     float f, keep;
-    base = lbl_803395D8;
-    
-    obj = operatorNew(0x1B4, base);
+    obj = operatorNew(0x1B4, (void *)&base[0]);
     if (obj) {
         *(void **)obj = lbl_803381C0;
-        fn_801D0DDC((zero = 0, obj));
+        fn_801D0DDC(obj);
         *(void **)obj = lbl_80339744;
         gEffectManager = obj;
         *(int *)((char *)obj + 0xE4) = createSaveObject(base + 0xC);
@@ -107,17 +105,19 @@ void fn_801DF6FC(void) {
             for (j = 0; (entry = ((void *(*)(void *, int))(*(void ***)list)[0x18])(list, j)) != 0; j++) {
                 p = ((char *(*)(void *))(*(void ***)entry)[2])(entry);
                 if (stricmp(p, lbl_8055AE44) == 0) {
+      char *q;
+                    char *p_a1;
                     keep = ((float (*)(void *, const char *))(*(void ***)entry)[9])(entry, lbl_8055AE44);
-                    p = ((char *(*)(void *, const char *))(*(void ***)entry)[5])(entry, lbl_8055AE4C);
+                    p_a1 = ((char *(*)(void *, const char *))(*(void ***)entry)[5])(entry, lbl_8055AE4C);
                     f = ((float (*)(void *, const char *))(*(void ***)entry)[9])(entry, base + 0x9C);
                     n = *(int *)((char *)obj + 0x1B0);
                     *(int *)((char *)obj + 0x1B0) = n + 1;
                     entry_dst = (char *)obj + n * 0x28;
                     *(float *)(entry_dst + 0x110) = f;
                     q = entry_dst + 0x114;
-                    i = 0x20;
-                    while ((*q++ = *p++) != 0) {
-                        if (--i <= 0) {
+                    i_a1 = 0x20;
+                    while ((*q++ = *p_a1++) != 0) {
+                        if (--i_a1 <= 0) {
                             q[-1] = zero;
                             break;
                         }

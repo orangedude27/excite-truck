@@ -79,7 +79,7 @@ void insertGridCellNode(short x, short y, short cellSize, char *node) {
 #pragma scheduling on
 /* Grid cell size from a coordinate: the power of two equal to the lowest set bit
  * of (coord + 512) within 9 bits, or 512 when no such bit is set. */
-short fn_802BC424(int coord) {
+short gridCellSizeFromCoord(int coord) {
     int mask = 0x1FF;
     short biased = coord + 0x200;
     while ((biased & mask) != 0)
@@ -98,7 +98,7 @@ void fn_802BC44C(void *table) {
     goto check;
 loop:
     entry = *(char **)table + offset;
-    insertGridCellNode(*(short *)(entry + 4), *(short *)(entry + 6), fn_802BC424(*(short *)(entry + 4)), entry);
+    insertGridCellNode(*(short *)(entry + 4), *(short *)(entry + 6), gridCellSizeFromCoord(*(short *)(entry + 4)), entry);
     offset += 0x10;
     index++;
 check:
@@ -413,7 +413,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
 }
 #pragma opt_common_subs reset
 extern void getQuietValueFile(void);
-extern void fn_802C6B44(void);
+extern void MRModel_LoadModel(void);
 extern void *fn_802B561C(void *, const char *);
 extern void *fn_802B2C34(void *, int);
 extern int fn_802BC4E0(void *);
@@ -485,12 +485,12 @@ extern "C" void fn_802BCBDC(void) {
             *(void **)entry = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, lbl_8055CF40);
             *(void **)(entry + 4) = ((void *(*)(void *, const char *))(*(void ***)item)[23])(item, rdata + 0x38);
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x44);
-            *(void **)(entry + 0x18) = fn_802B2C34(fn_802C6B44, (int)value);
+            *(void **)(entry + 0x18) = fn_802B2C34(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0x1C) = fn_802BC4D4(*(void **)(entry + 0x18));
             *(int *)(entry + 0x20) = fn_802BC4E0(*(void **)(entry + 0x18));
             *(int *)(entry + 0x24) = fn_802B1DA0(*(void **)(entry + 0x1C));
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x50);
-            *(void **)(entry + 8) = fn_802B2C34(fn_802C6B44, (int)value);
+            *(void **)(entry + 8) = fn_802B2C34(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0xC) = fn_802BC4D4(*(void **)(entry + 8));
             *(int *)(entry + 0x10) = fn_802BC4E0(*(void **)(entry + 8));
             *(int *)(entry + 0x14) = fn_802B1DA0(*(void **)(entry + 0xC));

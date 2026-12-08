@@ -15,7 +15,7 @@ extern void fn_801282F4(void);
 extern void fn_801282EC(int);
 extern int operatorNewArray(int, const char *);
 extern void fn_802E6B50(void);
-extern void fn_80127C90(void *, void *);
+extern void addBgCallback(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);
 extern int fn_802E8C6C(int);
 extern char lbl_8034DED4[];
@@ -26,7 +26,7 @@ extern char lbl_8034DEC4[];
 extern char lbl_8034DF00[];
 extern int lbl_80560020;
 extern void MemCardShutdown(void);
-extern void fn_80127D58(void *);
+extern void removeBgCallback(void *);
 extern void fn_80128670(int);
 
 extern int lbl_8056002C;
@@ -363,7 +363,7 @@ void rmemcardCorruptReset(void) {
     fn_801282EC(0x80);
     lbl_80560020 = operatorNewArray(0x55730, lbl_8034DEF4);
     fn_802E6B50();
-    fn_80127C90((void *)rmemcardPumpAsync, &lbl_8055D248);
+    addBgCallback((void *)rmemcardPumpAsync, &lbl_8055D248);
     KERNEL_AddResetCallback((void *)fn_802E8C6C, &lbl_8055D250);
 }
 
@@ -373,7 +373,7 @@ void rmemcardCorruptReset(void) {
 void NandSaveShutdown(void) {
 #define sMemCardEndOpName lbl_8034DF00
 #define sNandSaveAsyncBuffer lbl_80560020
-#define removeAsyncCallback fn_80127D58
+#define removeAsyncCallback removeBgCallback
 #define memFree fn_80128670
     ((int (*)(void *, void (*)(void)))rmemcardWaitAsync)(sMemCardEndOpName, rmemcardYield);
     removeAsyncCallback((void *)rmemcardPumpAsync);
@@ -413,12 +413,12 @@ extern char lbl_8034E130[];
 extern void Abend_Panic(const char *, ...);
 extern void MemCardShutdown(void);
 extern void fn_802E6B50(void);
-extern void fn_80127D58(void *);
+extern void removeBgCallback(void *);
 extern void fn_80128670(int);
 extern void fn_801282F4(void);
 extern void fn_801282EC(int);
 extern int operatorNewArray(int, const char *);
-extern void fn_80127C90(void *, void *);
+extern void addBgCallback(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);
 extern int NANDInit(void);
 extern void rmemcardYield(void);
@@ -974,27 +974,37 @@ struct NandSaveState {
     char pad[0x258];
     int field;
 };
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 void fn_802E97B4(void) {
-    struct SaveState { int status; char reserved[0x258]; int result; };
     if (lbl_80560035 == 0) {
         switch (HomeMenu_isActive()) {
-        case 0: break;
-        default: return;
+        case 0:
+            break;
+        default:
+            return;
         }
         lbl_80560035 = 1;
-        if (((struct SaveState *)&lbl_80507288)->status == 1) {
-            switch (((struct SaveState *)&lbl_80507288)->result) {
-            case 0: break;
-            case -9: fn_802E888C(6); break;
-            case -11: fn_802E888C(5); break;
-            default: Abend_Log(lbl_8034E0BC); break;
+        if (lbl_80507288 == 1) {
+            switch (*(int *)((char *)&lbl_80507288 + 0x25C)) {
+            case 0:
+                break;
+            case -9:
+                fn_802E888C(6);
+                break;
+            case -11:
+                fn_802E888C(5);
+                break;
+            default:
+                Abend_Log(lbl_8034E0BC);
+                break;
             }
         }
-        ((struct SaveState *)&lbl_80507288)->result = 0;
+        *(int *)((char *)&lbl_80507288 + 0x25C) = 0;
         lbl_80560035 = 0;
     }
 }
+#pragma pop
 /* No-op NAND-save hook: game-menu init passes this a callback pointer (fn_8023E7A8), but this build discards it. */
 void fn_802E986C(void) {}
 

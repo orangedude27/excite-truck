@@ -698,6 +698,8 @@ extern const char lbl_802FD8C4[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void *fn_8001C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+char *__repair_addr;
+
     s32 *descriptor;
     char c;
     s32 room;
@@ -705,8 +707,8 @@ void *fn_8001C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     char *out;
     char *p;
     char *freeEntry;
-    s32 val = arg2;
     char *name = (char *)arg1;
+    s32 val = arg2;
     char *record;
 
     if (arg0 < 0) {
@@ -741,14 +743,13 @@ void *fn_8001C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *((u8 *)descriptor + 8) = 0;
     p = *(char **)descriptor;
     while (*p != 0 && (p - *(char **)descriptor) < descriptor[1]) {
-        if (stricmp(p, name) != 0) {
-            while (*p != 0) {
-                p++;
-            }
-            p++;
-        } else {
+        if (stricmp(p, name) == 0) {
             goto found;
         }
+        while (*p != 0) {
+            p++;
+        }
+        p++;
     }
     out = p;
     room = descriptor[1] - (p - *(char **)descriptor) - 1;
@@ -763,7 +764,9 @@ void *fn_8001C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 found:
     *(char **)freeEntry = p;
-    *(s32 *)(freeEntry + 4) = val;
+__repair_addr = (char *)(freeEntry + 4);
+
+    *(s32 *)(__repair_addr) = val;
     *(u8 *)(freeEntry + 0x70) = 1;
     return freeEntry;
 }
@@ -789,15 +792,16 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern int getLocalizedText();
     extern int boundedSprintf();
     extern int fn_800122B4();
-    extern s32 fn_802E317C(const char *);
+    extern s32 Abend_Panic(const char *);
     char *base = sRealStatInvalidCompareFmt;
     s32 a3 = arg3;
     s32 a2 = arg2;
     s32 a1 = arg1;
+    s32 sp8 = arg1;
     s32 outer = arg0 & 0x300;
     switch (outer) {
     case 0x100: {
-        f32 f = *(f32 *)&a1;
+        f32 f = *(f32 *)&sp8;
         switch (arg0 & 0x1FC00) {
         case 0x400:
             ((void (*)(void *, s32, f32))formatTenthsTime)((void *)a2, a3, f);
@@ -806,7 +810,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             ((void (*)(void *, s32, s32, f32))fn_801308E4)((void *)a2, a3, 1, f);
             break;
         default:
-            ((void (*)(const char *))fn_802E317C)(base + 0x218);
+            ((void (*)(const char *))Abend_Panic)(base + 0x218);
         case 0x4000:
             ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CA4, f);
             break;
@@ -834,7 +838,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             break;
         }
         default:
-            ((void (*)(const char *))fn_802E317C)(base + 0x294);
+            ((void (*)(const char *))Abend_Panic)(base + 0x294);
         case 0x4000:
             ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CCC, a1);
             break;
@@ -842,7 +846,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         break;
     }
     default:
-        ((void (*)(const char *, ...))fn_802E317C)(base + 0x2D8, arg0 & 0x300);
+        ((void (*)(const char *, ...))Abend_Panic)(base + 0x2D8, arg0 & 0x300);
         ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, base + 0x2FC);
         break;
     }

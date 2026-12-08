@@ -89,7 +89,11 @@ void fn_801D1540(Obj801D *p, int idx)
     float t;
     float u;
     float z;
-    float zero = lbl_80562A58, dscale = lbl_80562A68, cscale = lbl_80562A64, last = lbl_80562A60, step = lbl_80562A5C;
+    float zero = lbl_80562A58;
+    float dscale = lbl_80562A68;
+    float cscale = lbl_80562A64;
+    float last = lbl_80562A60;
+    float step = lbl_80562A5C;
     Rec801D *r = p->rec;
     unsigned char *prev = (unsigned char *) p;
     int count;

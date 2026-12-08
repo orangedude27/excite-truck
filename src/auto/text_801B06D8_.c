@@ -260,9 +260,9 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
     {
       if ((*((s32 *) (n + 0x10))) == 0)
       {
-        f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) / 16.0f);
         Ent *tbl = (Ent *) lbl_80435BE8;
         u32 cnt = (u32) lbl_80435BE8[0x10];
+        f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) / 16.0f);
         if (cnt < 8)
         {
           Ent tmp;
@@ -696,7 +696,7 @@ void fn_801B1318(void) {
 
 extern s32 fn_801B526C(void);
 extern s32 fn_8026A344(void);
-extern void fn_8026A248(s32, s32);
+extern void cameraSetWantedSubject(s32, s32);
 extern s32 fn_8026A27C(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -710,7 +710,7 @@ void fn_801B1390(s32 trackIndex, s32 offset) {
     s32 currentIndex = fn_8026A344();
     if (fn_801B526C() != 0) {
         s32 newIndex = ((s32)sDeitySlotCount + offset + currentIndex) % (s32)sDeitySlotCount;
-        fn_8026A248(newIndex, trackIndex);
+        cameraSetWantedSubject(newIndex, trackIndex);
     } else {
         s32 mappedIndex = 0;
         if (currentIndex >= 0 && currentIndex < (s32)sDeitySlotCount) {
@@ -719,7 +719,7 @@ void fn_801B1390(s32 trackIndex, s32 offset) {
             mappedIndex = *(s32 *)((u8 *)result + 4) - 1;
         }
         mappedIndex = ((s32)sDeitySlotCount + offset + mappedIndex) % (s32)sDeitySlotCount;
-        fn_8026A248(lbl_80435C30[mappedIndex], trackIndex);
+        cameraSetWantedSubject(lbl_80435C30[mappedIndex], trackIndex);
     }
 }
 
@@ -830,9 +830,10 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
     register s32 copied;
     s32 one;
     s32 resource;
+    s32 count;
 
     if (*(state + 0x78) == 0 && *(state + 0x79) == 0) {
-        s32 count = *(s32 *)(state + 0x14);
+        count = *(s32 *)(state + 0x14);
         if (count == *(s32 *)(state + 0x68)) {
             if (count > 0) {
                 register f32 threshold;
@@ -851,48 +852,43 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
 
                 ((Progress *)*(void **)(state + 0x5C))->update();
                 fn_8000D7F8(*(s32 *)(state + 0x60), delta);
+            }
+            count = *(s32 *)(state + 0x14) + 1;
+            *(s32 *)(state + 0x14) = count;
+            if (count > *(s32 *)&lbl_8055E694) {
+                *(s32 *)&lbl_8055E694 = count;
+                if (count == (s32)sDeitySlotCutoff + 1)
+                    lbl_8055E698 = 1;
+            }
+            *(s32 *)(state + 0x68) = copied = *(s32 *)(state + 0x14);
+            if (copied == (s32)sDeitySlotCutoff + 1) {
+                Abend_Log(lbl_80335AD8, *(s32 *)(state + 0x60), farg0);
+                one = 1;
+                resource = *(s32 *)(state + 0x5C);
+                *(state + 0x79) = one;
+                *(s32 *)(state + 0x28) = 3;
+                fn_8018B0D0(resource, 3);
 
-                count = *(s32 *)(state + 0x14) + 1;
-                *(s32 *)(state + 0x14) = count;
-                if (count > *(s32 *)&lbl_8055E694) {
-                    *(s32 *)&lbl_8055E694 = count;
-                    if (count == (s32)sDeitySlotCutoff + 1)
-                        lbl_8055E698 = 1;
-                }
-                {
-                    copied = *(volatile s32 *)(state + 0x14);
-                    *(s32 *)(state + 0x68) = copied;
-                    if (copied == (s32)sDeitySlotCutoff + 1) {
+                ((Manager *)fn_801B83A0())->complete(
+                    *(s32 *)(state + 0x5C), *(s32 *)(state + 8));
 
-                        Abend_Log(lbl_80335AD8, *(s32 *)(state + 0x60), farg0);
-                        one = 1;
-                        resource = *(s32 *)(state + 0x5C);
-                        *(state + 0x79) = one;
-                        *(s32 *)(state + 0x28) = 3;
-                        fn_8018B0D0(resource, 3);
+                fn_801CB55C(*(s32 *)(state + 0x60), *(s32 *)(state + 8));
+                fn_801CB360(*(s32 *)(state + 0x60));
 
-                        ((Manager *)fn_801B83A0())->complete(
-                            *(s32 *)(state + 0x5C), *(s32 *)(state + 8));
-
-                        fn_801CB55C(*(s32 *)(state + 0x60), *(s32 *)(state + 8));
-                        fn_801CB360(*(s32 *)(state + 0x60));
-
-                        if (*(s32 *)((u8 *)*(void **)(state + 0x5C) + 0x10) == 0x50434152) {
-                            lbl_8055E69C += 1;
-                            if (lbl_8055E69C == sPcarSlotCount) {
-                                s32 offset, i;
-                                Abend_Log(lbl_80335B04);
-                                for (i = 0, offset = 0; i < (s32)sDeitySlotCount; i++, offset += 0x80) {
-                                    u8 *base = (u8 *)sDeitySlotTable;
-                                    *(base + offset + 0x78) = one;
-                                }
-                            }
+                if (*(s32 *)((u8 *)*(void **)(state + 0x5C) + 0x10) == 0x50434152) {
+                    lbl_8055E69C += 1;
+                    if (lbl_8055E69C == sPcarSlotCount) {
+                        s32 offset, i;
+                        Abend_Log(lbl_80335B04);
+                        for (i = 0, offset = 0; i < (s32)sDeitySlotCount; i++, offset += 0x80) {
+                            u8 *base = (u8 *)sDeitySlotTable;
+                            *(base + offset + 0x78) = one;
                         }
                     }
                 }
-            } else {
-                *(s32 *)(state + 0x14) = count + 1;
             }
+        } else {
+            *(s32 *)(state + 0x14) = count + 1;
         }
     }
 }
@@ -1798,9 +1794,9 @@ extern "C" void fn_801B2910(void) {
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         ((Obj *)((u8 *)sDeitySlotTable + j))->v0();
     }
-    for (i = 0; i < (s32)sDeitySlotCount; i++) {
-        u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (i << 7) + 8) - 1;
-        lbl_80435C30[idx] = i;
+    for (s32 m = 0; m < (s32)sDeitySlotCount; m++) {
+        u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (m << 7) + 8) - 1;
+        lbl_80435C30[idx] = m;
     }
     if (lbl_8055E68C != 0) {
         ((Obj *)lbl_8055E68C)->v7();

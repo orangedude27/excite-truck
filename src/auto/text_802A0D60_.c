@@ -296,7 +296,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
 #pragma pop
 
 extern double fn_8002F208(double);
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 extern void fn_801E9DC4(void *);
 extern s32 fn_802A0FBC(void);
 extern void findDecalTrackCrossing(float *, float *);
@@ -337,8 +337,8 @@ void fn_802A1290(void) {
         b = lbl_805646EC * (lbl_80564718 * sz);
         d = a - b;
         k = lbl_80564708;
-        hi = lbl_805646F4;
         lo = lbl_805646F0;
+        hi = lbl_805646F4;
         scale = lbl_8056471C;
         for (i = 0; i < n; i++) {
             for (j = 0; j < 3; j++) {
@@ -350,7 +350,7 @@ void fn_802A1290(void) {
                 sp18[1] += offsetY;
                 sp10[1] = sp18[1] - lbl_8055F850[1];
                 sp10[0] = sp18[0] - lbl_8055F850[0];
-                t = ((float)fn_8002F234(sp10[0] * sp10[0] + sp10[1] * sp10[1]) - b) / d;
+                t = ((float)mslSqrt(sp10[0] * sp10[0] + sp10[1] * sp10[1]) - b) / d;
                 t = hi < t ? hi : t;
                 t = t > lo ? t : lo;
                 fn_802A0D60((s32)sp8, sp18, lbl_8055F858, lbl_8055F860, (i + j) & 1, lbl_80564708, hi + t * scale);

@@ -8,9 +8,6 @@ extern void *lbl_8041E140[];
 extern void *lbl_8041E160[];
 #pragma scheduling 603
 void fn_80129290(void) {
-    void *v;
     fn_8000D838(&lbl_8055DF78);
-    v = lbl_8032A4B8;
-    lbl_8041E140[0] = v;
-    lbl_8041E160[0] = v;
+    lbl_8041E160[0] = lbl_8041E140[0] = lbl_8032A4B8;
 }

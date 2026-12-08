@@ -9,8 +9,6 @@ extern void Block_link(void*, void*);
 extern void __sys_free(void*);
 
 #define sFixedPoolSizes lbl_802ED860
-
-#define sFixedPoolSizes lbl_802ED860
 void deallocate_from_fixed_pools(void ***, unsigned char *, unsigned int);
 
 typedef struct {
@@ -41,7 +39,7 @@ struct ET_FixBlock {
 #pragma section ".extab"
 #pragma section ".extabindex"
 /* Returns a suballocation to its fixed-size pool and, when its block becomes empty, unlinks and frees the backing heap block if it is now a standalone free region. */
-void deallocate_from_fixed_pools(void ***heapList, unsigned char *ptr, unsigned int size) {
+void deallocate_from_fixed_pools(void ***pool_obj, unsigned char *ptr, unsigned int size) {
     register unsigned int *sizes = sFixedPoolSizes;
     register unsigned int i = 0;
     ET_FixSubBlock *subBlock;
@@ -58,7 +56,7 @@ void deallocate_from_fixed_pools(void ***heapList, unsigned char *ptr, unsigned 
     }
     subBlock = (ET_FixSubBlock *)(ptr - 4);
     fixBlock = subBlock->block_;
-    poolList = (unsigned char *)heapList + i * 8;
+    poolList = (unsigned char *)pool_obj + i * 8;
     if (fixBlock->start_ == 0) {
         ET_FixBlock *head = *(ET_FixBlock **)(poolList + 8);
         if (head != fixBlock) {
@@ -103,8 +101,8 @@ void deallocate_from_fixed_pools(void ***heapList, unsigned char *ptr, unsigned 
             unsigned char *prev = *(unsigned char **)(heapBlock + 4);
             if (prev == (unsigned char *)heapBlock)
                 prev = 0;
-            if ((unsigned char *)*heapList == heapBlock)
-                *heapList = (void **)prev;
+            if ((unsigned char *)*pool_obj == heapBlock)
+                *pool_obj = (void **)prev;
             if (prev != 0) {
                 next = *(unsigned char **)heapBlock;
                 *(unsigned char **)prev = next;

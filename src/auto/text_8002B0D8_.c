@@ -8,7 +8,7 @@ extern double lbl_805606D8, lbl_805606E0, lbl_805606E8, lbl_805606F0, lbl_805606
 extern int lbl_80558DB0[];
 extern double fabs(double);
 extern double __fabs(double);
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 
 static const double huge = 1.0e300;
 
@@ -93,11 +93,11 @@ extern int __ieee754_rem_pio2(double, double *);
 #define trig_inf_hi  0x7ff00000 /* high word of +Inf; |x| at or above it is Inf or NaN */
 
 
-extern unsigned char lbl_802FE850[];
+extern unsigned char __current_locale[];
 extern double lbl_805609D8, lbl_805609E0, lbl_805609E8, lbl_805609F0, lbl_805609F8, lbl_80560A00, lbl_80560A08;
 volatile char fn_8002B0D8(unsigned char *s)
 {
-  unsigned char *base = lbl_802FE850;
+  unsigned char *base = __current_locale;
   int c;
   unsigned char *p = s;
   unsigned skip;
@@ -128,7 +128,7 @@ int stricmp(unsigned char *str1, unsigned char *str2) {
     register int c2;
     register signed char sc1;
     register unsigned char skip;
-    locale = *(int *)(lbl_802FE850 + 0x38);
+    locale = *(int *)(__current_locale + 0x38);
     for (;;) {
         skip = (c1 = (signed char)*str1, str1++, c1 < 0 || c1 >= 256);
         c1 = (skip != 0) ? c1 : (unsigned char)*(unsigned char *)(*(int *)(locale + 0x10) + c1);
@@ -147,7 +147,7 @@ void fn_8002B1D8(void) {
     fn_800248A4();
 }
 
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 
 /* MSL e_acos.c constants (see src/MSL/e_acos.c); the game's .sdata2 keeps
  * them unnamed, so alias them to the reference names. */
@@ -168,7 +168,7 @@ extern double fn_8002F234(double);
 #define acos_pio2_lo   lbl_80560670 /*  6.12323399573676603587e-17 */
 #define acos_half      lbl_80560678 /*  0.5 */
 #define acos_nan       (*(float *)&lbl_80558DB0) /* MSL NAN: a float quiet NaN */
-#define acos_sqrt      fn_8002F234               /* sqrt(): b __ieee754_sqrt */
+#define acos_sqrt      mslSqrt               /* sqrt(): b __ieee754_sqrt */
 
 /* acos(x), from MSL's e_acos.c: pi/2 - asin(x), evaluated with e_asin.c's
  * rational R(z) = pS(z)/qS(z).  |x| <= 0.5 uses it on x*x directly; past 0.5
@@ -248,7 +248,7 @@ double x;
     t = lbl_805606F8 * w;
     p = t * (lbl_805606A8 + t * (lbl_805606B0 + t * (lbl_805606B8 + t * (lbl_805606C0 + t * (lbl_805606C8 + lbl_805606D0 * t)))));
     q = lbl_805606A0 + t * (lbl_805606D8 + t * (lbl_805606E0 + t * (lbl_805606E8 + lbl_805606F0 * t)));
-    s = fn_8002F234(t);
+    s = mslSqrt(t);
     if (ix >= 0x3FEF3333) {
         r = p / q;
         *(volatile double *)&w = r;
@@ -660,7 +660,7 @@ double x, y;
         if (hy == 0x40000000) return x * x;
         if (hy == 0x3fe00000) {
             if (hx >= 0)
-                return fn_8002F234(x);
+                return mslSqrt(x);
         }
     }
 
@@ -1706,7 +1706,7 @@ extern double lbl_80560648, lbl_80560650, lbl_80560658, lbl_80560660, lbl_805606
 extern double lbl_80560678, lbl_80560680;
 extern double __ieee754_sqrt(double);
 /* MSL sqrt() wrapper: tail-call the fdlibm square-root kernel on x. */
-double fn_8002F234(double x) {
+double mslSqrt(double x) {
     /* MSL sqrt() wrapper: tail-call the fdlibm square-root kernel. */
     return __ieee754_sqrt(x);
 }

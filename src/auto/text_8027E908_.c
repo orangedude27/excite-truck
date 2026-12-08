@@ -2898,7 +2898,7 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
         virtual void setup(int, int, int);
         virtual void finish(int, int);
     };
-    int var_r31 = 0;
+    int var_r31;
     struct Options { int fields[5]; } options;
     register int copy0;
     unsigned long copy1;
@@ -2921,6 +2921,7 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
     Child *child;
     Sequence *sequence;
 
+    list = (List *)arg1;
     lbl_8055F67C = 0;
     options.fields[0] = (copy0 = arg2[0]);
     options.fields[1] = (copy1 = arg2[1]);
@@ -2968,8 +2969,8 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
             while (var_r30 < node->count()) {
                 child = node->at(var_r30);
                 if (*arg0 == child->value()) {
-                    spC = var_r26_3;
                     sp8 = var_r30;
+                    spC = var_r26_3;
                 }
                 var_r30 += 1;
             }
@@ -3506,8 +3507,8 @@ void fn_802857A8(void *arg0) {
     int mode, i, count;
     float alpha;
     char *d;
-    const char *s;
     long n;
+    const char *s;
     char ch;
     char tmp0[0x64], tmp1[0x64], tmp2[0x64], tmp3[0x64], other[0x14], *stack;
     p[0x18] = 1;
@@ -3562,7 +3563,7 @@ void fn_802857A8(void *arg0) {
                 d = (char *)(p + 0x6c);
                 n = 0x1e;
                 while (*d != 0) { --n; ++d; }
-                if (0 < n) {
+                if (n > 0) {
                     s = other + 1;
                     while ((*d++ = *s++) != 0) {
                         if (--n <= 0) { d[-1] = 0; break; }
@@ -3574,7 +3575,7 @@ void fn_802857A8(void *arg0) {
                         ((Drawer *)fn_8027ED70())->v12(base + 0x1bc);
                         s = base + 0xb00;
                         boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
-                            fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
+                            fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
                         fn_80236954(tmp0);
                         fn_8027F204(tmp0);
                     }
@@ -3585,7 +3586,7 @@ void fn_802857A8(void *arg0) {
                         ((Drawer *)fn_8027ED70())->v12(base + 0x1e0);
                         s = base + 0xb10;
                         boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
-                            fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
+                            fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
                         fn_80236954(tmp1);
                         fn_8027F204(tmp1);
                     }
@@ -3595,34 +3596,36 @@ void fn_802857A8(void *arg0) {
                 else *(int *)(p + 0x9c) = 0;
                 c = (Child *)*(void **)(p + 0x60);
                 mode = c->v9();
-                if (mode >= 0 && mode < 5) {
-                    stack = (char *)__AXGetStackHead();
-                    if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(p + 0x8a)) != 0) {
-                        if (!mode) {
-                            ((Drawer *)fn_8027ED70())->v12(base + 0x1a0);
-                            s = base + 0xb24;
-                            boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
-                                fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
-                            fn_80236954(tmp2);
-                            fn_8027F204(tmp2);
-                        } else {
-                            ((Drawer *)fn_8027ED70())->v12(base + 0x180);
-                            s = base + 0xb30;
-                            boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
-                                fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
-                            fn_80236954(tmp3);
-                            fn_8027F204(tmp3);
+                if (mode >= 0) {
+                    if (mode < 5) {
+                        stack = (char *)__AXGetStackHead();
+                        if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(p + 0x8a)) != 0) {
+                            if (!mode) {
+                                ((Drawer *)fn_8027ED70())->v12(base + 0x1a0);
+                                s = base + 0xb24;
+                                boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
+                                    fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
+                                fn_80236954(tmp2);
+                                fn_8027F204(tmp2);
+                            } else {
+                                ((Drawer *)fn_8027ED70())->v12(base + 0x180);
+                                s = base + 0xb30;
+                                boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
+                                    fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
+                                fn_80236954(tmp3);
+                                fn_8027F204(tmp3);
+                            }
                         }
-                    }
-                    {
-                        register char *dst = (char *)(p + 0x8a);
-                        n = 10;
-                        while ((*dst++ = *stack++) != 0) {
-                            if ((int)--n <= 0) { dst[-1] = 0; break; }
+                        {
+                            register char *dst = (char *)(p + 0x8a);
+                            n = 10;
+                            while ((*dst++ = *stack++) != 0) {
+                                if ((int)--n <= 0) { dst[-1] = 0; break; }
+                            }
                         }
                     }
                 }
-                *(int *)(p + 0x94) = ((void *)p == lbl_8055F698);
+                *(int *)(p + 0x94) = (arg0 == lbl_8055F698);
             } else {
                 p[0x6c] = 0;
                 p[0x8a] = 0;

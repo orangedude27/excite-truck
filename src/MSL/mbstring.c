@@ -2,7 +2,7 @@
 #include <wchar.h>
 
 /* REXE01 MSL multibyte conversion. The active implementation uses the
- * locale codec at lbl_802FE850, rather than the UTF-8 implementation found in
+ * locale codec at __current_locale, rather than the UTF-8 implementation found in
  * later TP MSL sources. */
 typedef int (*WctombCallback)(char*, wchar_t);
 
@@ -16,13 +16,13 @@ typedef struct WcLocale {
     WcLocaleCodec* codec;
 } WcLocale;
 
-extern WcLocale lbl_802FE850;
+extern WcLocale __current_locale;
 
 size_t wcstombs(char* dst, const wchar_t* src, size_t limit) {
     char converted[8];
     size_t written = 0;
     const wchar_t* current = src;
-    WcLocaleCodec* codec = lbl_802FE850.codec;
+    WcLocaleCodec* codec = __current_locale.codec;
 
     if (dst == 0 || src == 0) {
         return 0;

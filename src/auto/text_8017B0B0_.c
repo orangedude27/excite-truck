@@ -1126,7 +1126,7 @@ void fn_8017D160(void *arg0, unsigned char *arg1, unsigned char *arg2, int *arg3
     dy = sx1 - fx1;
     sz = farg0 * dz;
     dx = sx0 - fx0;
-    scale = lbl_80561BDC;
+    scale = 9.9899988f;
     sy = farg0 * dy;
     out2 = fx2 + sz;
     sx = farg0 * dx;

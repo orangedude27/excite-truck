@@ -7,7 +7,7 @@ extern void OSDisableScheduler(void);
 extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
 extern void __OSStopAudioSystem(void);
-extern void fn_8005954C(void);
+extern void initializeVI(void);
 extern void __OSUnmaskInterrupts(int);
 extern void VISetBlack(int);
 extern void VIFlush(void);
@@ -257,7 +257,7 @@ void OSFatal(GXColor textColor, GXColor bgColor, const char *msg) {
     OSClearContext(lbl_8038E060);
     OSSetCurrentContext(lbl_8038E060);
     __OSStopAudioSystem();
-    fn_8005954C();
+    initializeVI();
     __OSUnmaskInterrupts(0x80);
     VISetBlack(1);
     VIFlush();
@@ -862,16 +862,20 @@ void OSGetFontTexel(char *arg0, unsigned char *arg1, int arg2, int arg3, int *ar
       s32 val;
       unsigned char old;
       unsigned char *p;
+      unsigned char *src;
       int mask = 0xF0;
-      byte = data[((((srcY / 8) * ((((*((unsigned short *) (spC + 0x1E))) / 8) * 32) / 2)) + ((srcX / 8) * 16)) + ((srcY % 8) * 2)) + ((srcX % 8) / 4)];
+      src = data + ((((*((unsigned short *) (spC + 0x1E))) / 8) * 32) / 2) * (srcY / 8);
+      src += (srcX / 8) * 16;
+      src += (srcY % 8) * 2;
+      byte = src[(srcX % 8) / 4];
       val = table[(byte >> (6 - ((srcX % 4) * 2))) & 3];
-      p = (((arg1 + ((i / 8) * (32 * ((arg3 * 4) / 8)))) - (-((dx / 8) * 32))) + ((i % 8) * 4)) + ((dx % 8) / 2);
-      old = *p;
+      p = ((arg1 + ((i / 8) * tileRowBytes)) - (-((dx / 8) * 32))) + ((i % 8) * 4);
+      old = p[(dx % 8) / 2];
       if ((dx % 2) != 0)
       {
         mask = 0xF;
       }
-      *((((arg1 + ((i / 8) * (32 * ((arg3 * 4) / 8)))) - (-((dx / 8) * 32))) + ((i % 8) * 4)) + ((dx % 8) / 2)) = old | ((unsigned char) (val & mask));
+      p[(dx % 8) / 2] = old | ((unsigned char) (val & mask));
     }
 
   }

@@ -620,13 +620,14 @@ extern s32 fn_802C9A68(void);
 extern f32 lbl_8055D020, lbl_80563610, lbl_80563614, lbl_8056365C;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
 void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+    s32 temp;
     #pragma scheduling invalid_target
     f32 f2, f0, f1, f3, f4;
     s32 r5, r6;
     f32 mode = fn_802C9A68() ? 0.9f : 0.85f;
     f0 = 1.0f;
-    f2 = 640.0f;
     f3 = f0 - mode;
+    f2 = 640.0f;
     f0 = 480.0f;
     f1 = 0.5f;
     f2 = f2 * f3;
@@ -635,7 +636,8 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     f0 = f1 * f0;
     f2 = f1 + f2;
     f0 = f1 + f0;
-    r5 = (s32)f2;
+    temp = (s32)f2;
+    r5 = temp;
     r6 = (s32)f0;
     *arg2 = r5;
     *arg3 = r5;

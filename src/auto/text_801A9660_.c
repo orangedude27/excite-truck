@@ -129,71 +129,191 @@ static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
 extern f32 lbl_80562478, lbl_8056247C;
 #pragma push
 #pragma processor 750
-void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    struct Node_801A9798 { void *next; f32 values[9]; };
-    struct Node_801A9798 *node;
-    volatile f32 sp64, sp60, sp5c, sp58, sp54, sp50, sp4c, sp48, sp44;
-    volatile f32 sp40, sp3c, sp38, sp34, sp30, sp2c, sp28, sp24, sp20;
-    volatile f32 sp1c, sp18, sp14, sp10, spC, sp8;
-    f32 constA, constB;
-    sp60 = farg1; sp5c = -farg0; sp64 = -farg2;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp5c; node->values[1] = sp60; node->values[2] = sp64; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
-    sp50 = farg0; sp54 = farg1; sp58 = -farg2;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp50; node->values[1] = sp54; node->values[2] = sp58; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
-    sp48 = farg1; sp44 = -farg0; sp4c = farg2;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp44; node->values[1] = sp48; node->values[2] = sp4c; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
-    sp38 = farg0; sp3c = farg1; sp40 = farg2;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp38; node->values[1] = sp3c; node->values[2] = sp40; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
-    sp2c = -farg0; sp30 = -farg1; sp34 = -farg2;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp2c; node->values[1] = sp30; node->values[2] = sp34; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
-    sp20 = farg0; sp24 = -farg1; sp28 = -farg2;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp20; node->values[1] = sp24; node->values[2] = sp28; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
-    sp1c = farg2; sp14 = -farg0; sp18 = -farg1;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp14; node->values[1] = sp18; node->values[2] = sp1c; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
-    sp8 = farg0; spC = -farg1; sp10 = farg2;
-    node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = sp8; node->values[1] = spC; node->values[2] = sp10; node->values[3] = farg3;
-    constA = lbl_80562478; node->values[4] = constA;
-    constB = lbl_8056247C; node->values[6] = constB; node->values[7] = constB; node->values[8] = constB; node->values[5] = constB;
-    node->next = *(void **)((u8 *)arg0 + 0xD0); *(void **)((u8 *)arg0 + 0xD0) = node;
+void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
+{
+  struct Node_801A9798
+  {
+    void *next;
+    f32 values[9];
+  };
+  struct Node_801A9798 *node;
+  volatile f32 sp64;
+  volatile f32 sp60;
+  volatile f32 sp5c;
+  volatile f32 sp58;
+  volatile f32 sp54;
+  volatile f32 sp50;
+  volatile f32 sp4c;
+  volatile f32 sp48;
+  volatile f32 sp44;
+  volatile f32 sp3c;
+  volatile f32 sp40;
+  volatile f32 sp38;
+  volatile f32 sp34;
+  volatile f32 sp30;
+  volatile f32 sp2c;
+  volatile f32 sp28;
+  volatile f32 sp20;
+  volatile f32 sp24;
+  volatile f32 sp1c;
+  volatile f32 sp18;
+  volatile f32 sp14;
+  volatile f32 sp8;
+  volatile f32 spC;
+  volatile f32 sp10;
+  f32 constA_1;
+  f32 constA_2;
+  f32 constA_3;
+  f32 constA_4;
+  f32 constA_5;
+  f32 constA_6;
+  f32 constA_7;
+  f32 constA_8;
+  f32 constB;
+  sp5c = -farg0;
+  sp60 = farg1;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp5c;
+  node->values[1] = sp60;
+  node->values[2] = (sp64 = -farg2);
+  constB = lbl_8056247C;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = (constA_1 = lbl_80562478);
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
+  sp58 = -((double) farg2);
+  sp50 = farg0;
+  sp54 = farg1;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp50;
+  node->values[1] = sp54;
+  constB = lbl_8056247C;
+  node->values[2] = sp58;
+  constA_2 = lbl_80562478;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = constA_2;
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
+  sp48 = farg1;
+  sp4c = farg2;
+  sp44 = -farg0;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp44;
+  node->values[1] = sp48;
+  constB = lbl_8056247C;
+  node->values[2] = sp4c;
+  constA_3 = lbl_80562478;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = constA_3;
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
+  sp38 = farg0;
+  sp40 = farg2;
+  sp3c = farg1;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp38;
+  node->values[1] = (0, sp3c);
+  node->values[2] = sp40;
+  constB = lbl_8056247C;
+  constA_4 = lbl_80562478;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = constA_4;
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
+  sp2c = -farg0;
+  sp30 = -farg1;
+  sp34 = -farg2;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp2c;
+  node->values[1] = sp30;
+  constB = lbl_8056247C;
+  node->values[2] = sp34;
+  constA_5 = lbl_80562478;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = constA_5;
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
+  sp20 = farg0;
+  sp24 = -farg1;
+  sp28 = -farg2;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp20;
+  node->values[1] = sp24;
+  constB = lbl_8056247C;
+  node->values[2] = sp28;
+  constA_6 = lbl_80562478;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = constA_6;
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
+  sp1c = farg2;
+  sp14 = -farg0;
+  sp18 = -farg1;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp14;
+  node->values[1] = sp18;
+  constB = lbl_8056247C;
+  node->values[2] = sp1c;
+  constA_7 = lbl_80562478;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = constA_7;
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
+  sp8 = farg0;
+  spC = -farg1;
+  sp10 = farg2;
+  node = (struct Node_801A9798 *) fn_801AE180();
+  node->values[3] = farg3;
+  node->values[0] = sp8;
+  node->values[1] = spC;
+  constB = lbl_8056247C;
+  node->values[2] = sp10;
+  constA_8 = lbl_80562478;
+  node->values[7] = constB;
+  node->values[6] = constB;
+  node->values[4] = constA_8;
+  node->values[8] = constB;
+  node->values[5] = constB;
+  node->next = *((void **) (((u8 *) arg0) + 0xD0));
+  *((void **) (((u8 *) arg0) + 0xD0)) = node;
 }
 #pragma pop
 void fn_801A9AB0(void *self, void *cfg) {
     extern void fn_8017B0F8(void *, void *);
     extern void updateNodeTransform(void *);
     extern void fn_8019EECC(void *, void *);
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     extern double lbl_805624B8;
     extern double cos(double), sin(double);
-    extern void *fn_802C6B44(void *);
+    extern void *MRModel_LoadModel(void *);
     extern void MRModel_ReleaseResource(void *);
     extern double __fabs(double);
     extern float lbl_80562488;
@@ -326,7 +446,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                 *(float *)(o + 0x24) = f25;
                 *(float *)(o + 0x28) = f26;
                 *(float *)(o + 0x2C) = f27;
-                *(float *)(o + 0x30) = (float)fn_8002F234(norm) + 0.2f;
+                *(float *)(o + 0x30) = (float)mslSqrt(norm) + 0.2f;
                 *(unsigned int *)(o + 0x34) = 0;
                 *(void **)(o + 0x0) = lbl_803338C0;
             }
@@ -760,7 +880,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             struct Collection { unsigned char pad[0x10]; unsigned int count; void **items; };
             struct Record { unsigned int tag; unsigned int unk; unsigned int count; unsigned char pad[0x44]; float point[3]; };
             struct PushNode { void *next; float values[9]; };
-            struct Collection *collection = (struct Collection *)fn_802C6B44(c + 0x6C);
+            struct Collection *collection = (struct Collection *)MRModel_LoadModel(c + 0x6C);
             unsigned int outer = 0;
             mode = 0;
             while (outer < collection->count) {
@@ -1407,8 +1527,6 @@ extern float lbl_805624AC, lbl_805624F0, lbl_805624F4, lbl_805624F8;
 #pragma opt_lifetimes off
 void fn_801AC544(void *arg0)
 {
-int __repair_literal;
-
   struct Point
   {
     float x;
@@ -1440,8 +1558,12 @@ int __repair_literal;
   int nanchors;
   int i;
   int j;
+  int temp;
+  float temp2;
+  float temp3;
   fn_801AC184(arg0);
-  if (((*((int *) (((char *) arg0) + 0x250))) == (lbl_8055E5EC - 1)) && (lbl_8055E5F0 != 0))
+  temp = *((int *) (((char *) arg0) + 0x250));
+  if ((temp == (lbl_8055E5EC - 1)) && (lbl_8055E5F0 != 0))
   {
     float divisor = lbl_805624F4;
     float one = lbl_805624AC;
@@ -1452,7 +1574,7 @@ int __repair_literal;
     npoints = (nlinks = (nanchors = 0));
     {
       void **iter = lbl_80435628;
-      for (i = 0; i < lbl_8055E5EC; i++, iter++)
+      for (i = 0; i < lbl_8055E5EC; iter++, i++)
       {
         char *obj = *iter;
         float *m = (float *) (obj + 0x1ec);
@@ -1481,14 +1603,16 @@ int __repair_literal;
         }
         else
         {
-          a.x = (v[2] * m[6]) + ((v[0] * m[0]) + (v[1] * m[3]));
-          a.y = (v[2] * m[7]) + ((v[0] * m[1]) + (v[1] * m[4]));
-          a.z = (v[2] * m[8]) + ((v[0] * m[2]) + (v[1] * m[5]));
+          temp2 = m[6];
+          temp3 = m[0];
+          a.x = (v[2] * temp2) + ((v[1] * m[3]) + (v[0] * temp3));
+          a.y = (m[7] * v[2]) + ((m[1] * v[0]) + (((0, v[1])) * m[4]));
+          a.z = (m[8] * v[2]) + ((v[0] * m[2]) + (v[1] * m[5]));
         }
         a.x += m[9];
         a.y += m[10];
         a.z += m[11];
-        parent = *((char **) (obj + 0x23c));
+        parent = (0, *((char **) (obj + 0x23c)));
         if (parent)
         {
           float d = base + (factor * PSQUATMultiply(obj + 0x210, parent + 0x210));
@@ -1509,7 +1633,7 @@ int __repair_literal;
             float p2 = z * m[6];
             float xx = p2 + (p0 + p1);
             float q0 = x * m[1];
-            float q1 = y * m[4];
+            float q1 = m[4] * y;
             float q2 = z * m[7];
             float yy = q2 + (q0 + q1);
             float r0 = x * m[2];
@@ -1522,8 +1646,8 @@ int __repair_literal;
           }
           else
           {
-            b.x = (v[2] * m[6]) + ((v[0] * m[0]) + (v[1] * m[3]));
-            b.y = (v[2] * m[7]) + ((v[0] * m[1]) + (v[1] * m[4]));
+            b.x = (v[2] * ((0, m[6]))) + ((v[0] * ((float) m[0])) + (v[1] * m[3]));
+            b.y = (v[2] * m[7]) + ((v[0, 0] * m[1]) + (v[1] * m[4]));
             b.z = (v[2] * m[8]) + ((v[0] * m[2]) + (v[1] * ((0, m[5]))));
           }
           b.x += m[9];
@@ -1531,9 +1655,7 @@ int __repair_literal;
           b.z += m[11];
           for (j = 0; j < 5; j++)
           {
-__repair_literal = 0;
-
-            if (j > __repair_literal)
+            if (j > 0)
             {
               float t = ((float) j) / divisor;
               float s = one - t;
@@ -1544,16 +1666,17 @@ __repair_literal = 0;
               points[npoints].b = one;
               npoints++;
             }
-            links[nlinks].a = npoints;
             links[nlinks].b = npoints - 1;
             links[nlinks].distance = zero;
+            links[nlinks].a = npoints;
             links[nlinks].value = val;
             nlinks++;
           }
+
         }
-        anchors[nanchors].index = npoints;
         anchors[nanchors].matrix = obj + 0x3c;
         anchors[nanchors].unused = 0;
+        anchors[nanchors].index = npoints;
         nanchors++;
         *((int *) (obj + 0x254)) = npoints;
         points[npoints].x = a.x;
@@ -1563,12 +1686,14 @@ __repair_literal = 0;
         points[npoints].b = one;
         npoints++;
       }
+
     }
     for (i = 0; i < nlinks; i++)
     {
       PSQUATMultiply(&points[links[i].a], &points[links[i].b]);
       links[i].distance = zero;
     }
+
     fn_801C1CBC(lbl_8055E5F0, npoints, points, nlinks, links, nanchors, anchors);
   }
 }
@@ -1888,7 +2013,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
    bodies, into the other body the other way round. */
 #pragma scheduling invalid_target
 /* Measure a spring between a body anchor and its target, store its stretch/flat distance, and apply the damping plus stretch force to both connected bodies. */ void applySpringForce(Spring *spring) {
-    extern double fn_8002F234(float);              /* sqrt */
+    extern double mslSqrt(float);              /* sqrt */
     extern float lbl_8056247C;                     /* 0.0f */
     extern float lbl_805624A4;                     /* -1.0f */
     extern float lbl_805624AC;                     /* 1.0f */
@@ -1930,7 +2055,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     length = PSVECMag(&delta);
     dz2 = delta.z * delta.z;
     dx2 = delta.x * delta.x;
-    flatDistance = (float) fn_8002F234(dx2 + dz2);
+    flatDistance = (float) mslSqrt(dx2 + dz2);
     restLength = spring->restLength;
     minLength = lbl_80562518;
     stretch = length - restLength;
@@ -2024,20 +2149,29 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
         virtual void v15();
         virtual void v16(float *, float *, int, int);
     };
-    float scale = 5.0f;
-    float factor = 0.8f;
+    register float scale = 5.0f;
+    register float factor = 0.8f;
     float sp14[3];
     float sp8[3];
+    register float temp_f2;
+    register float temp_f1;
+    register float temp_f0;
+    float temp;
+    float temp2;
+    float temp3;
 
     sp14[0] = *(float *)((char *)arg0 + 4) * scale;
     sp14[1] = *(float *)((char *)arg0 + 8) * scale;
     sp14[2] = *(float *)((char *)arg0 + 0xC) * scale;
-    float temp_f2 = *(float *)((char *)arg0 + 0x18) + (factor * (*(float *)((char *)arg1 + 0x68) - *(float *)((char *)arg0 + 0x18)));
-    float temp_f1 = *(float *)((char *)arg0 + 0x14) + (factor * (*(float *)((char *)arg1 + 0x64) - *(float *)((char *)arg0 + 0x14)));
-    float temp_f0 = *(float *)((char *)arg0 + 0x10) + (factor * (*(float *)((char *)arg1 + 0x60) - *(float *)((char *)arg0 + 0x10)));
-    sp8[2] = temp_f2;
+    temp3 = *(float *)((char *)arg1 + 0x64);
+    temp = *(float *)((char *)arg0 + 0x14);
+    temp2 = *(float *)((char *)arg0 + 0x18) + (factor * (*(float *)((char *)arg1 + 0x68) - *(float *)((char *)arg0 + 0x18)));
+    temp_f2 = temp2;
+    temp_f1 = temp + (factor * (temp3 - temp));
+    temp_f0 = *(float *)((char *)arg0 + 0x10) + (factor * (*(float *)((char *)arg1 + 0x60) - *(float *)((char *)arg0 + 0x10)));
     sp8[0] = temp_f0;
     sp8[1] = temp_f1;
+    sp8[2] = temp_f2;
     ((Obj *)arg1)->v16(sp14, sp8,
                        *(int *)((char *)arg0 + 0x1C),
                        *(int *)((char *)arg0 + 0x20));

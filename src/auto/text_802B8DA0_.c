@@ -18,7 +18,7 @@ void fn_802B9B2C(void *);
 void *fn_802B9AD4(void *, s32);
 void insertRoadObjectIntoGrid(void *, s32, s32, s32);
 float fn_802B9A80(float);
-void *fn_802BE844(s32, s32, s32);
+void *findGridCell(s32, s32, s32);
 void fn_802B9960(void);
 void fn_802B9AC8(void);
 int fn_802B9100(void);
@@ -149,7 +149,7 @@ int fn_802B8E50(int path) {
     return -2;
 }
 
-void *fn_802BE844(s32, s32, s32);
+void *findGridCell(s32, s32, s32);
 /* Look up the spatial-grid cell at one corner of a span-sized box centered at
    (centerX, centerY). halfSpan is the box half-size (rounded toward -infinity);
    cornerFlags bit 0 offsets x by +halfSpan instead of -halfSpan, bit 1 does the
@@ -170,7 +170,7 @@ void *fn_802B8EB8(s32 centerX, s32 centerY, u32 span, s32 cornerFlags) {
     if (cornerFlags & 2) {
         queryY = centerY + halfSpan;
     }
-    return fn_802BE844(shortQueryX, (s16)queryY, halfSpan);
+    return findGridCell(shortQueryX, (s16)queryY, halfSpan);
 }
 
 #pragma push
@@ -561,7 +561,7 @@ __block_fy = arg0 - 0x200 ;
 for ( ;
 __block_fy < 0x200 ;
 __block_fy += denom ) {
-record = fn_802BE844 ( ( short ) fx , ( short ) __block_fy , arg0 ) ;
+record = findGridCell ( ( short ) fx , ( short ) __block_fy , arg0 ) ;
 glist = lbl_8055FA80 ;
 cnt2 = ( ( __block_fy - frame . sz + 0x200 ) / denom ) * ( 0x400 / denom ) + ( ( fx - frame . sz + 0x200 ) / denom ) ;
 cellNode = * ( Node * * ) ( ( char * ) frame . grid + cnt2 * 8 ) ;
@@ -1034,7 +1034,7 @@ extern "C" void *fn_80138B4C(void *, void *);
 extern "C" void *fn_802B8EF0(int, void *);
 extern "C" void fn_80136414(void *, void *, int);
 extern "C" void fn_8013530C(void *, int);
-extern "C" double fn_8002F234(void *, void *, short, float, float, float);
+extern "C" double mslSqrt(void *, void *, short, float, float, float);
 extern "C" double fn_8002EFB4(void *, float, double, float);
 extern "C" void Abend_Log(void *, ...);
 extern "C" void *lbl_8055FA78;
@@ -1051,7 +1051,7 @@ extern void *fn_80138B4C(void *, void *);
 extern void *fn_802B8EF0(int, void *);
 extern void fn_80136414(void *, void *, int);
 extern void fn_8013530C(void *, int);
-extern double fn_8002F234(void *, void *, short, float, float, float);
+extern double mslSqrt(void *, void *, short, float, float, float);
 extern double fn_8002EFB4(void *, float, double, float);
 extern void *lbl_8055FA78;
 extern char lbl_8034A9C0[];
@@ -1095,7 +1095,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
             out->x = dx;
             float dy = n->dir.y + f * (n->next->dir.y - n->dir.y);
             out->y = dy;
-            float invLen = 1.0f / (float)((double (*)(double))fn_8002F234)(dx * dx + dy * dy);
+            float invLen = 1.0f / (float)((double (*)(double))mslSqrt)(dx * dx + dy * dy);
             out->x *= invLen;
             out->y *= invLen;
         }
@@ -1562,7 +1562,9 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     struct VolatileRenderList { RenderEntry **items; volatile int count; };
     VolatileRenderList *list = (VolatileRenderList *)&lbl_804BFFF4;
     for (index = 0; index < list->count; index++) {
-        cand = (int *)list->items[index];
+        int *temp;
+        temp = (int *)list->items[index];
+        cand = temp;
         if (stricmp((char *)cand[0], name) == 0) {
             entry = cand;
             goto found;
@@ -1737,14 +1739,16 @@ void fn_802BAFF8(void ***arg0, int *arg1) {
     int zero = 0;
     arg0 = (void ***)*arg0;
     while (*(void **)arg0 != 0) {
-        int *slot = 0;
         void *entry = *(void **)arg0;
         void *queue = *(void **)((char *)entry + 4);
+        int *slot = 0;
         void *pool = *(void * volatile *)&lbl_8055FA74;
         int count;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
             void *node = 0;
-            if (*(volatile int *)((char *)pool + 8) + 1 <= *(volatile int *)((char *)pool + 0xC)) {
+            int temp;
+            temp = *(volatile int *)((char *)pool + 8) + 1;
+            if (temp <= *(volatile int *)((char *)pool + 0xC)) {
                 node = (char *)*(void **)((char *)pool + 4) + (*(volatile int *)((char *)pool + 8))++ * 0x10;
                 *(int *)((char *)node + 4) = zero;
                 *(int *)((char *)node + 0xC) = zero;
@@ -1778,73 +1782,137 @@ void fn_802BAFF8(void ***arg0, int *arg1) {
 #pragma scheduling invalid_target
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802BB0FC(int a, int b) {
-    int i, off;
-    RenderNode *node;
-    RenderBatch *batch;
-    RenderEntry *entry;
-    int j, v;
-    u16 **items;
-    RenderMatrix matrix;
-    for (off = 0, i = 0; i < *(s32 *)(lbl_804BFFF4 + 4); i++, off += 4) {
-        entry = *(RenderEntry **)(*(char **)lbl_804BFFF4 + off);
-        if (entry->kind != 999) continue;
-        node = entry->nodes;
-        if (node == 0) continue;
-        if (entry->state == -2) goto clear_nodes;
-        switch (node->type) { case 0: case 1: {
-            fn_802C8BD0(); fn_802DC130();
-            node = entry->nodes;
-            while (node) {
-                if (node->batches) {
-                    if (node->enabled) {
-                        ((void (*)(int,void *))gxLoadTexMtx)(0, (char *)node + 0x24);
-                        batch = node->batches;
-                        do {
-                            for (j = 0; j < batch->count; j++) {
-                                items = batch->items;
-                                drawCpuLightIndexedMode0(a,b,items[j],*items[j]+1);
-                                v = *items[j] - 1;
-                                lbl_8055FA6C += v & ~(v >> 31);
-                            }
-                            batch = batch->next;
-                        } while (batch);
-                    }
-                    node->count = 0; node->batches = 0;
-                }
-                node = node->next;
-            }
-            fn_802DC134(); DrawList_RestoreNormalMode();
-        break; } case 2: {
-            fn_802C28C0(); fn_802C8BD0(); fn_802DC278();
-            fn_802CADD0(entry->state,1);
-            fn_802CADD0(((int (*)(void))fn_802C21B8)(),2);
-            matrix = *(RenderMatrix *)lbl_802FAB40;
-            ((void (*)(int,void *))gxLoadTexMtx)(2,&matrix);
-            node = entry->nodes;
-            while (node) {
-                if (node->batches) {
-                    ((void (*)(int,void *))gxLoadTexMtx)(0,(char *)node + 0x34);
-                    batch = node->batches;
-                    do {
-                        for (j = 0; j < batch->count; j++) {
-                            items = batch->items;
-                            drawCpuLightIndexedMode1(a,b,items[j],*items[j]+1);
-                            v = *items[j] - 1;
-                            lbl_8055FA6C += v & ~(v >> 31);
-                        }
-                        batch = batch->next;
-                    } while (batch);
-                    node->count = 0; node->batches = 0;
-                }
-                node = node->next;
-            }
-            fn_802CADD0(-1,1); fn_802CADD0(-1,2); fn_802DC27C(); DrawList_RestoreNormalMode();
-        break; } }
-        continue;
-clear_nodes:
-        while (node) { node->count = 0; node->batches = 0; node = node->next; }
+unsigned int fn_802BB0FC(int a, int b)
+{
+  int i;
+  int i_arm;
+  int off;
+  RenderNode *node;
+  RenderBatch *batch;
+  RenderEntry *entry;
+  int j;
+  int v;
+  u16 **items;
+  RenderMatrix matrix;
+  for (off = 0, i = 0; i < (*((s32 *) (lbl_804BFFF4 + 4))); i++, off += 4)
+  {
+    if (batch || node->batches)
+    {
+      entry = *((RenderEntry **) ((*((char **) lbl_804BFFF4)) + off));
     }
+    else
+    {
+      entry = *((RenderEntry **) ((*((char **) lbl_804BFFF4)) + off));
+    }
+    if (entry->kind != 999)
+    {
+      continue;
+    }
+    node = entry->nodes;
+    if (node == 0)
+    {
+      continue;
+    }
+    if (entry->state == (-2))
+    {
+      goto clear_nodes;
+    }
+    switch (node->type)
+    {
+      case 0:
+
+      case 1:
+      {
+        fn_802C8BD0();
+        fn_802DC130();
+        node = entry->nodes;
+        while (node)
+        {
+          if (node->batches != 0)
+          {
+            if (node->enabled)
+            {
+              ((void (*)(int, void *)) gxLoadTexMtx)(0, ((char *) node) + 0x24);
+              batch = node->batches;
+              do
+              {
+                for (j = 0; j < batch->count; j++)
+                {
+                  items = batch->items;
+                  drawCpuLightIndexedMode0(a, b, items[j], (*items[j]) + 1);
+                  i_arm = (v = (*items[j]) - 1) & (~(v >> 31)); lbl_8055FA6C += i_arm;
+                }
+
+                batch = batch->next;
+              }
+              while (batch);
+            }
+            node->count = 0;
+            node->batches = 0;
+          }
+          node = node->next;
+        }
+
+        fn_802DC134();
+        DrawList_RestoreNormalMode();
+        break;
+      }
+
+      case 2:
+      {
+        fn_802C28C0();
+        fn_802C8BD0();
+        fn_802DC278();
+        fn_802CADD0(entry->state, 1);
+        fn_802CADD0(((int (*)(void)) fn_802C21B8)(), 2);
+        matrix = *((RenderMatrix *) lbl_802FAB40);
+        ((void (*)(int, void *)) gxLoadTexMtx)(2, &matrix);
+        node = entry->nodes;
+        while (node)
+        {
+          if (node->batches)
+          {
+            ((void (*)(int, void *)) gxLoadTexMtx)(0, ((char *) node) + 0x34);
+            batch = node->batches;
+            do
+            {
+              for (j = 0; j < batch->count; j++)
+              {
+                items = batch->items;
+                drawCpuLightIndexedMode1(a, b, items[j], (*items[j]) + 1);
+                lbl_8055FA6C += (0, (v = (*items[j]) - 1) & (~(v >> 31)));
+              }
+
+              batch = batch->next;
+            }
+            while (batch);
+            node->count = 0;
+            node->batches = 0;
+          }
+          node = node->next;
+        }
+
+        fn_802CADD0(-1, 1);
+        fn_802CADD0(-1, 2);
+        fn_802DC27C();
+        DrawList_RestoreNormalMode();
+        break;
+      }
+
+    }
+
+    continue;
+    clear_nodes:
+    while (node)
+    {
+      node->count = 0;
+      node->batches = 0;
+      node = node->next;
+    }
+
+
+  }
+
 }
 #pragma push
 #pragma scheduling on

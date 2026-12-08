@@ -122,7 +122,7 @@ extern "C" int fn_802917C0(void *arg0, void *arg1, void *arg2) {
     register float initial;
     register float result2;
     register float scale;
-    register float best;
+    float best;
     register float result1;
     register float result3;
     best = lbl_80564484;
@@ -144,7 +144,7 @@ loop:
     entry->color = ((int)(result2 * scale) << 24) | 0x00FFFFFF;
     entry->value1 = query_object->getFloat((char *)&lbl_8055C938, result1);
     entry->value2 = query_object->getFloat((char *)&lbl_8055C940, result3);
-    if (best > entry->value1) best = entry->value1;
+    best = (best > entry->value1) ? best : entry->value1;
     *(int *)((char *)base + 0x120) = *(int *)((char *)base + 0x120) + 1;
 check_count:
     if (*(int *)((char *)base + 0x120) < 8) goto loop;

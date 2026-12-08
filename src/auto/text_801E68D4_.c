@@ -24,7 +24,7 @@ extern s32 lbl_80487CC0[8];
 
 extern s32 fn_801E5E24(s32, void*, s32, void*);
 extern void transformPoint(void*, void*, s32);
-extern void fn_80015B20(void*, void*, s32);
+extern void mat33Mul(void*, void*, s32);
 extern void fn_802C70AC(s32, void*, s32, s32);
 extern void Abend_Panic(const char*, ...);
 extern char lbl_80339A20[]; /* "anim: release_buffer: unknown buffer %p" */
@@ -293,7 +293,7 @@ extern void runResourceStreamPrefetch(s32);
 extern s32 fn_8012EE78(s32);
 extern s32 fn_8012EFB0(s32, void *, s32);
 extern void Abend_Log(const char *, ...);
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 
 #define NORM(v) (((float)(u32)(v) - lbl_80562D78) / lbl_80562D80)
 #define CLAMP(v) \
@@ -523,7 +523,7 @@ void fn_801E6E9C(AnimPlayer *obj, float dt)
       obj->out[i][1] = (k->a[1] * r) + (k->b[1] * s);
       obj->out[i][2] = (k->a[2] * r) + (k->b[2] * s);
       obj->out[i][3] = (k->a[3] * r) + (k->b[3] * s);
-      len = (float) fn_8002F234((obj->out[i][0] * obj->out[i][0]) + ((obj->out[i][1] * obj->out[i][1]) + ((obj->out[i][3] * obj->out[i][3]) + (obj->out[i][2] * obj->out[i][2]))));
+      len = (float) mslSqrt((obj->out[i][0] * obj->out[i][0]) + ((obj->out[i][1] * obj->out[i][1]) + ((obj->out[i][3] * obj->out[i][3]) + (obj->out[i][2] * obj->out[i][2]))));
       len = 1.0f / len;
       obj->out[i][0] *= len;
       obj->out[i][1] *= len;
@@ -550,7 +550,7 @@ void fn_801E75C8(void* node, s32 param) {
     temp_r31 = fn_801E5E24(*(s32*)((u8*)node + 4), (u8*)node + 0x53c,
                              *(s32*)((u8*)node + 8), sp + 0x30);
     transformPoint(sp + 0x24, sp + 0x54, param);
-    fn_80015B20(sp, sp + 0x30, param);
+    mat33Mul(sp, sp + 0x30, param);
     fn_802C70AC(*(s32*)node, sp, temp_r31, -1);
 }
 #pragma scheduling reset

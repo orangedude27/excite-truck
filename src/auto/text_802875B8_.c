@@ -474,7 +474,7 @@ s32 fn_80287B94(s32 min, s32 max) {
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
-f32 fn_80287BC8(f32 min, f32 max) {
+f32 randFloatBetween(f32 min, f32 max) {
     /* Return a pseudo-random float in [min, max]: take a 17-bit sample of the
      * global RNG, scale it to [0,1] with lbl_80564250 (131071.0f), and
      * interpolate between the two bounds. */
@@ -527,9 +527,9 @@ void fn_80287CE8(int effectSlot, void *carName, int effectId, int flags) {
   #pragma scheduling invalid_target
 void fn_80287D70(void *arg0, int arg1, int arg2) {
     char name[0x20];
-    const char *format = (arg2 & 0x100000) ? lbl_80348A30 : lbl_80348A40;
+    const char *format = ((arg2 & 0x100000) != 0) ? lbl_80348A30 : lbl_80348A40;
 
-    if (arg2 & 0x100000) {
+    if ((arg2 & 0x100000) != 0) {
         *(volatile int *)((char *)arg0 + 0x24) = 0;
         return;
     }
@@ -762,7 +762,7 @@ void fn_802882A0(void) {
 /* Rebuild the global per-car snapshot pool: copy each car's physics state, normalized velocity, flags and four wheel records into its 0x160-byte snapshot slot. */ void CarSnapshotPool_rebuild(void) {
     extern u8 *fn_801EA9CC(s32);
     extern f32 PSVECDotProduct(void *, void *);
-    extern double fn_8002F234(double); /* sqrt */
+    extern double mslSqrt(double); /* sqrt */
     extern f32 fn_801EE0D0(void *, s32);
     extern f32 lbl_80564264, lbl_80564260;
     extern f32 lbl_80558DC4[];
@@ -821,7 +821,7 @@ void fn_802882A0(void) {
         *(f32 *)(snapshot + 0x38) = *(f32 *)(physics + 0x74);
         *(f32 *)(snapshot + 0x3C) = *(f32 *)(physics + 0x78);
         if (!((f32)__fabs(PSVECDotProduct(physics + 0x70, physics + 0x70)) <= FLOAT_EPSILON)) {
-            f32 invLength = one / (f32)fn_8002F234(PSVECDotProduct(physics + 0x70, physics + 0x70));
+            f32 invLength = one / (f32)mslSqrt(PSVECDotProduct(physics + 0x70, physics + 0x70));
             *(f32 *)(snapshot + 0x40) = *(f32 *)(physics + 0x70) * invLength;
             *(f32 *)(snapshot + 0x44) = *(f32 *)(physics + 0x74) * invLength;
             *(f32 *)(snapshot + 0x48) = *(f32 *)(physics + 0x78) * invLength;

@@ -74,17 +74,20 @@ void fn_8024BDFC(void* subobject) {
     __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC((char*)subobject - 0x18);
 }
 
-#pragma scheduling invalid_target
+extern void fn_802C8BD0(int);
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
 void fn_8024BE04(void) {
     unsigned short *tbl;
     char *base;
     float *mp;
     int h;
     int i;
-    float m[12];
     Vtx v[4];
-    volatile Vec3 p3, p2, p1, p0;
+    float m[12];
     unsigned short idx[6];
+    volatile Vec3 p0, p1, p2, p3;
     float one, zero, z;
     base = lbl_80343E90;
     Abend_Log(base);
@@ -103,25 +106,30 @@ void fn_8024BE04(void) {
         setCameraProjection(lbl_80563914, lbl_80563918, lbl_8056391C);
         mp = m;
         DrawList_loadMatrix(mp);
-        p0.x = zero; p0.y = zero; p0.z = zero;
-        p1.x = one; p1.y = zero; p1.z = zero;
-        p2.x = zero; p2.y = one; p2.z = zero;
-        p3.x = one; p3.y = one; p3.z = zero;
-        v[0].x = zero; v[0].y = zero; v[0].z = zero; v[0].color = -1; v[0].u = zero; v[0].v = zero;
+        v[0].z = zero; v[0].x = zero; v[0].y = zero;
         *(double *)&v[1].x = *(double *)&v[0].x; *(int *)&v[1].z = *(int *)&v[0].z;
         *(double *)&v[2].x = *(double *)&v[0].x; *(int *)&v[2].z = *(int *)&v[0].z;
-        v[1].x = one; v[1].y = zero; v[1].z = zero; v[1].color = -1; v[1].u = one; v[1].v = zero;
-        v[2].x = zero; v[2].y = one; v[2].z = zero; v[2].color = -1; v[2].u = zero; v[2].v = one;
+        v[2].z = zero; v[2].x = zero; v[2].y = one;
+        v[0].u = zero; v[0].v = zero; v[0].color = -1;
         *(double *)&v[3].x = *(double *)&v[2].x; *(int *)&v[3].z = *(int *)&v[2].z;
-        v[3].x = one; v[3].y = one; v[3].z = zero; v[3].color = -1; v[3].u = one; v[3].v = one;
-        tbl = lbl_802FA510;
-        idx[0] = tbl[0];
-        idx[1] = tbl[1];
-        idx[2] = tbl[2];
-        idx[3] = tbl[3];
-        idx[4] = tbl[4];
-        idx[5] = tbl[5];
-        fn_802C8BD0(h, tbl[4], tbl[3], tbl[2], tbl[1], tbl[0], v[2].z, v[0].z);
+        p0.x = zero; p0.y = zero; p0.z = zero;
+        v[1].color = -1; v[1].v = zero;
+        p1.x = one; p1.y = zero; p1.z = zero;
+        v[1].x = one; v[1].y = zero; v[1].z = zero; v[1].u = one;
+        v[2].color = -1; v[2].u = zero;
+        p2.x = zero; p2.y = one; p2.z = zero;
+        v[2].v = one;
+        v[3].color = -1; v[3].v = one;
+        p3.x = one; p3.y = one; p3.z = zero;
+        v[3].x = one; v[3].y = one; v[3].z = zero; v[3].u = one;
+        tbl = lbl_802FA510 - 1;
+        idx[0] = *++tbl;
+        idx[1] = *++tbl;
+        idx[2] = *++tbl;
+        idx[3] = *++tbl;
+        idx[4] = *++tbl;
+        idx[5] = *++tbl;
+        fn_802C8BD0(h);
         DrawList_SubmitTriangles((float*)v, 4, idx, 6);
         DrawList_RestoreNormalMode();
         DrawList_shutdown();
@@ -133,3 +141,4 @@ void fn_8024BE04(void) {
     fn_802CAC54(h);
     Abend_Log(base + 0x24);
 }
+#pragma pop

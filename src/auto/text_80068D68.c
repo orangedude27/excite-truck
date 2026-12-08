@@ -1232,7 +1232,7 @@ extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
 /* Debug printf stub for this unit/build: discards formatted output. */
-void DBPrintf_80068D68(const char *fmt, ...) {
+void WPADDbgPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
 
@@ -1419,7 +1419,7 @@ u8 fn_80068F94(void) {
 s32 fn_80069178(void) {
     s32 status;
     BOOL interrupts;
-    register const u8 *device_info;
+    register u8 *device_info;
     register const u8 *record;
     register u8 count;
     register s32 index;
@@ -29357,9 +29357,10 @@ void fn_8006CAA8(u32 event, u8 *data) {
     u8 *base = wudCB;
     u8 *strings = lbl_80313E90;
     u8 *pInfo;
+    struct S1 { char c; };
     switch (event) {
     case 0:
-        DBPrintf_8006CFA8((char *)lbl_80313E90);
+        DBPrintf_8006CFA8((char *)strings);
         *(u32 *)(base + 0x6C0) |= 1;
         break;
     case 1:
@@ -29404,8 +29405,8 @@ void fn_8006CAA8(u32 event, u8 *data) {
                 if (WUDiGetDevInfo(data) != 0 && data[6] == 12) {
                     wudRemoveDevice(data);
                     base[0x665]--;
-                    base[0xC] = 0xFF;
                 }
+                base[0xC] = 0xFF;
             }
         }
         break;

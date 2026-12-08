@@ -81,7 +81,7 @@ struct ResBlockHeader { s32 words[13]; };
 extern "C" const char lbl_8032ADF4[];
 extern "C" const char lbl_8032AE20[];
 extern "C" void fn_80128660(s32);
-extern "C" s32 fn_802E748C(s32, s32, void *);
+extern "C" s32 StreamRead(s32, s32, void *);
 extern "C" s32 KERNEL_GetTimeMs(void);
 extern "C" void fn_8002B0D8(char *);
 extern "C" char *gameStrrchr(char *, int);
@@ -100,7 +100,7 @@ extern "C" u8 lbl_8032ACD0[];
 extern "C" u8 lbl_8032ACB0[];
 namespace nw4r { namespace ef { class Effect; } }
 extern "C" nw4r::ef::Effect *gResTocManager;
-extern "C" void fn_80127CF4(s32, s32);
+extern "C" void addBgObject(s32, s32);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void **fn_8012A13C(void *, void *, u32, u32);
 extern "C" void *fn_8012A2D8(void **);
@@ -342,7 +342,7 @@ extern "C" void fn_8012A80C(s32);
 extern "C" s32 validateRst0Header(s32, s32, s32);
 extern "C" s32 fn_8012AB34(s32, s32, s32, s32);
 extern "C" s32 FileLookup(void);
-extern "C" s32 fn_802E37C4(void);
+extern "C" s32 getFileSize(void);
 extern "C" void closeFileHandle(s32 *);
 extern "C" s32 fn_802E4CA8(void *, s32, s32);
 extern "C" s32 findOrAddStreamEntry(void *);
@@ -588,7 +588,7 @@ extern "C" s32 fn_8012AB34(s32 fileHandle, s32 headerBuffer, s32 fileName, s32 e
 extern "C" s32 fn_8012ABB0(const char *name, void *headerBuffer) {
     /* The engine file API, as this open-check-and-maybe-close sequence uses it. */
     #define File_open       FileLookup  /* open `name`: file handle, or -1 */
-    #define File_size       fn_802E37C4  /* size of the file the handle has open */
+    #define File_size       getFileSize  /* size of the file the handle has open */
     #define File_close      closeFileHandle  /* close it; the handle goes back to -1 */
     #define Rst0_readHeader fn_8012AB34  /* read the RST0 header and validate it */
     s32 handle = ((s32 (*)(const char *))File_open)(name);
@@ -1739,7 +1739,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
             *(s32 *)(self + 0xC0) = value;
             if (value > *(s32 *)(self + 0xC0))
                 goto parse_next;
-            handle = ((s32 (*)(s32, void *, s32))fn_802E748C)(temp, *(void **)(self + 0xC8), value);
+            handle = ((s32 (*)(s32, void *, s32))StreamRead)(temp, *(void **)(self + 0xC8), value);
             *(s32 *)(self + 0xB4) = handle;
             if (handle != -1) {
                 *(s32 *)(self + 0xB8) = 2;
@@ -1789,7 +1789,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
                 *(u8 *)(self + 0xB0) = 1;
                 *(s32 *)(self + 0x68) = 0;
                 *(u8 *)(self + 0xB1) = 0;
-                *(s32 *)self = KERNEL_GetTimeMs() + *(s32 *)(self + 0xC0) / 3000 + 0x1F4;
+                *(s32 *)self = KERNEL_GetTimeMs()  + 0x1F4 + *(s32 *)(self + 0xC0) / 3000;
             }
         }
     parse_next:
@@ -1838,7 +1838,7 @@ extern "C" s32 loadResourceFromNameList(void *request, s32 nameList, s32 arg2) {
             *(s32 *)(req + LOAD_REQ_LOADED_VALUE) = timestamp;
             if (timestamp > *(s32 *)(req + LOAD_REQ_LOADED_VALUE))
                 goto parse_next;
-            s32 handle = ((s32 (*)(s32, void *, s32))fn_802E748C)(startSector, *(void **)(req + LOAD_REQ_DIRECTORY), timestamp);
+            s32 handle = ((s32 (*)(s32, void *, s32))StreamRead)(startSector, *(void **)(req + LOAD_REQ_DIRECTORY), timestamp);
             *(s32 *)(req + LOAD_REQ_HANDLE) = handle;
             if (handle != -1) {
                 *(s32 *)(req + LOAD_REQ_STATUS) = 2;
@@ -1895,7 +1895,7 @@ func_exit:
     return loaded;
 }
 
-extern "C" s32 fn_802E748C(s32 arg0, s32 arg1, void *arg2);
+extern "C" s32 StreamRead(s32 arg0, s32 arg1, void *arg2);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
@@ -1929,8 +1929,8 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
     value = *(s32 *)((u8 *)arg0 + 0xCC);
     *(s32 *)((u8 *)arg0 + 0xC0) = value;
 
-    // Load handle from fn_802E748C
-    result = fn_802E748C(result, *(s32 *)((u8 *)arg0 + 0xC8), NULL);
+    // Load handle from StreamRead
+    result = StreamRead(result, *(s32 *)((u8 *)arg0 + 0xC8), NULL);
     *(s32 *)((u8 *)arg0 + 0xB4) = result;
 
     if (result != -1) {
@@ -2213,7 +2213,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
             object[0xC0 / 4] = value;
             if (value > object[0xC0 / 4])
                 goto parse_next;
-            handle = ((s32 (*)(s32, void *))fn_802E748C)(temp, *(void **)(self + 0xC8));
+            handle = ((s32 (*)(s32, void *))StreamRead)(temp, *(void **)(self + 0xC8));
             object[0xB4 / 4] = handle;
             if (handle != -1) {
                 source = self + 4;
@@ -2485,7 +2485,7 @@ extern "C" void fn_8012DBD0(void) {
             *(u32 *)((char *)queue + 0x14) = (u32)entryBase;
             *(s32 *)((char *)queue + 0xA18) = 0;
             *(u32 *)((char *)queue + 0xA1C) = endAddress;
-            fn_80127CF4((s32)queue, (s32)lbl_8032ACD0);
+            addBgObject((s32)queue, (s32)lbl_8032ACD0);
             *(u8 *)((char *)queue + 0xA20) = 0;
         }
         gResTocManager = (nw4r::ef::Effect *)queue;
@@ -2502,7 +2502,7 @@ extern "C" s32 fn_8012DCC0(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void fn_80127E28(void *);
+extern "C" void removeBgObject(void *);
 extern "C" void fn_80128660(s32);
 extern "C" void fn_80128670(s32);
 extern "C" void fn_8012C90C(void *);
@@ -2550,7 +2550,7 @@ extern "C" void *__dt__Q34nw4r2ef6EffectFv(nw4r::ef::Effect *effect, s32 deleteF
      * registry and frees it when the hidden delete flag is set. */
     if (effect) {
         *(void **)effect = lbl_8032ACB0; // nw4r::ef::Effect's vtable
-        fn_80127E28(effect);
+        removeBgObject(effect);
         if (deleteFlag > 0) fn_80128668(effect); // operator delete
     }
     return effect;
@@ -3573,7 +3573,7 @@ extern "C" s32 getResourceSizeAligned(void *handle) {
 #undef ALIGN_UP
 }
 
-extern "C" s32 fn_802E748C(s32, s32, void *);
+extern "C" s32 StreamRead(s32, s32, void *);
 extern "C" const char lbl_8032AC34[];
 extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fileOffset) {
     /* Start or satisfy a stream read request: queue a disc read unless the file is resident, then copy resident data. */
@@ -3589,7 +3589,7 @@ extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fil
         context = (void *)*(volatile s32 *)((u8 *)context + 0x80);
         offset = (s32)context + adjustedOffset;
         context = *(void * volatile *)((u8 *)request + 8);
-        *(s32 *)((u8 *)request + 0xC) = ((s32 (*)(s32, s32, s32, s32))fn_802E748C)(
+        *(s32 *)((u8 *)request + 0xC) = ((s32 (*)(s32, s32, s32, s32))StreamRead)(
             *(volatile s32 *)((u8 *)context + 0xA4) + offset / 2048, buffer, size, fileOffset);
         *(s32 *)((u8 *)request + 0x10) = buffer + (offset & 0x7FF);
         *(s32 *)((u8 *)request + 0x14) = size;

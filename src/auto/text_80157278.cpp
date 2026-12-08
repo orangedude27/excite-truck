@@ -1166,9 +1166,7 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
   };
   u8 *end = ((u8 *) arg0) + 0x244;
   u8 *ptr = ((u8 *) arg0) + 0x14;
-  void **temp;
-  temp = (void **) arg0;
-  *temp = lbl_8032F2BC;
+  *((void **) arg0) = lbl_8032F2BC;
   *((void **) (((u8 *) arg0) + 8)) = ptr;
   *((s32 *) (((u8 *) arg0) + 0x10)) = 10;
   *((s32 *) (((u8 *) arg0) + 0x0C)) = 0;
@@ -1194,7 +1192,8 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
 }
 #pragma pop
 extern "C" f32 lbl_8056176C;
-#pragma scheduling on
+#pragma push
+#pragma scheduling 603
 extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     struct Tail {
         u8 pad244[0x244];
@@ -1241,11 +1240,11 @@ extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
             zeroPtr[0x4D] = 1;
             *(f32 *)(zeroPtr + 8) = 305.0f;
         }
-        ((Tail *)arg0)->field26C = 0;
     }
+    ((Tail *)arg0)->field26C = 0;
     return arg0;
 }
-#pragma scheduling invalid_target
+#pragma pop
 extern "C" void* fn_80158218(void* self, s32 shouldDelete) {
     // Destroy/clear an embedded object: zero its pointer/count fields, then optionally free it.
     if (self != 0) {

@@ -3,44 +3,19 @@
 #include <types.h>
 
 #include <MSL/ctype.h>
+#include <MSL/scan_format.h>
 
-extern __Locale lbl_802FE850;
+extern __Locale __current_locale; /* MSL current locale (_current_locale), .data:0x802FE850 */
 
-enum argument_options {
-    normal_argument,
-    char_argument,
-    short_argument,
-    long_argument,
-    intmax_argument,
-    size_t_argument,
-    ptrdiff_argument,
-    long_long_argument,
-    double_argument,
-    long_double_argument,
-    wchar_argument
-};
-
-typedef unsigned char char_map[32];
-
-typedef struct {
-    unsigned char suppress_assignment;
-    unsigned char field_width_specified;
-    unsigned char argument_options;
-    unsigned char conversion_char;
-    int           field_width;
-    char_map char_set;
-} scan_format;
-
-#define set_char_map(map, ch) map[(unsigned char)ch >> 3] |= (1 << (ch & 7))
-
-/* MSL <cctype>: the C locale table reached through the global locale object. */
+/* MSL isdigit: digit test through the current C locale's character-type table. */
 static inline int msl_isdigit(int c) {
-    return (c < 0 || c >= 256) ? 0 : (*(const unsigned short **)((char *)lbl_802FE850.cmap + 8))[c] & 8;
+    return (c < 0 || c >= 256) ? 0 : (*(const unsigned short **)((char *)__current_locale.cmap + 8))[c] & 8;
 }
 
-/* Parse one scanf conversion specification from *format_string into *format
-   (assignment suppression, field width, length modifier, conversion and scanset),
-   returning a pointer just past the specifier; conversion_char 0xFF flags a bad spec. */
+/* MSL scanf's conversion-specification parser (printf's is parse_format_80025258).
+   Parses one scanf spec from *format_string into *format (assignment suppression, field
+   width, length modifier, conversion and scanset), returning a pointer just past it;
+   conversion_char 0xFF flags a bad spec. */
 const char* parse_format_80109DEC(const char* format_string, scan_format *format) {
     const char* s = format_string;
     int c;

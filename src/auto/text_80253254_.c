@@ -96,8 +96,8 @@ void fn_80253258(void)
   PSVECNormalize(v2, v2);
   DrawList_setGlobalDirection(v2);
 }
+#pragma scheduling 603
 void fn_802532BC(void *arg0) {
-    #pragma scheduling invalid_target
     struct Struct_802532BC_Offset28 {
         char pad[0x28];
         int val;
@@ -105,7 +105,6 @@ void fn_802532BC(void *arg0) {
     extern void *memset(void *, int, unsigned long);
     extern float lbl_80563A04;
     extern float lbl_80563A14;
-    unsigned long len;
 
     *(unsigned char *)((char *)arg0 + 0x0) = 0;
     *(int *)((char *)arg0 + 0x14) = -1;
@@ -120,78 +119,92 @@ void fn_802532BC(void *arg0) {
         float one = lbl_80563A14;
 
         ((struct Struct_802532BC_Offset28 *)arg0)->val = -1;
-        len = 312;
 
         *(float *)((char *)arg0 + 0x598) = one;
         *(float *)((char *)arg0 + 0x59C) = zero;
         *(float *)((char *)arg0 + 0x5A0) = zero;
         *(float *)((char *)arg0 + 0x5A4) = zero;
+
         *(float *)((char *)arg0 + 0x5A8) = one;
         *(float *)((char *)arg0 + 0x5AC) = zero;
         *(float *)((char *)arg0 + 0x5B0) = zero;
         *(float *)((char *)arg0 + 0x5B4) = zero;
+
         *(float *)((char *)arg0 + 0x5B8) = one;
         *(float *)((char *)arg0 + 0x5BC) = zero;
         *(float *)((char *)arg0 + 0x5C0) = zero;
         *(float *)((char *)arg0 + 0x5C4) = zero;
+
         *(float *)((char *)arg0 + 0x5D8) = one;
         *(float *)((char *)arg0 + 0x5DC) = zero;
         *(float *)((char *)arg0 + 0x5E0) = zero;
         *(float *)((char *)arg0 + 0x5E4) = zero;
+
         *(float *)((char *)arg0 + 0x5E8) = one;
         *(float *)((char *)arg0 + 0x5EC) = zero;
         *(float *)((char *)arg0 + 0x5F0) = zero;
         *(float *)((char *)arg0 + 0x5F4) = zero;
+
         *(float *)((char *)arg0 + 0x5F8) = one;
         *(float *)((char *)arg0 + 0x5FC) = zero;
         *(float *)((char *)arg0 + 0x600) = zero;
         *(float *)((char *)arg0 + 0x604) = zero;
+
         *(float *)((char *)arg0 + 0x608) = one;
         *(float *)((char *)arg0 + 0x60C) = zero;
         *(float *)((char *)arg0 + 0x610) = zero;
         *(float *)((char *)arg0 + 0x614) = zero;
+
         *(float *)((char *)arg0 + 0x618) = one;
         *(float *)((char *)arg0 + 0x61C) = zero;
         *(float *)((char *)arg0 + 0x620) = zero;
         *(float *)((char *)arg0 + 0x624) = zero;
+
         *(float *)((char *)arg0 + 0x628) = one;
         *(float *)((char *)arg0 + 0x62C) = zero;
         *(float *)((char *)arg0 + 0x630) = zero;
         *(float *)((char *)arg0 + 0x634) = zero;
+
         *(float *)((char *)arg0 + 0x638) = one;
         *(float *)((char *)arg0 + 0x63C) = zero;
         *(float *)((char *)arg0 + 0x640) = zero;
         *(float *)((char *)arg0 + 0x644) = zero;
+
         *(float *)((char *)arg0 + 0x648) = one;
         *(float *)((char *)arg0 + 0x64C) = zero;
         *(float *)((char *)arg0 + 0x650) = zero;
         *(float *)((char *)arg0 + 0x654) = zero;
+
         *(float *)((char *)arg0 + 0x658) = one;
         *(float *)((char *)arg0 + 0x65C) = zero;
         *(float *)((char *)arg0 + 0x660) = zero;
         *(float *)((char *)arg0 + 0x664) = zero;
+
         *(float *)((char *)arg0 + 0x668) = one;
         *(float *)((char *)arg0 + 0x66C) = zero;
         *(float *)((char *)arg0 + 0x670) = zero;
         *(float *)((char *)arg0 + 0x674) = zero;
+
         *(float *)((char *)arg0 + 0x678) = one;
         *(float *)((char *)arg0 + 0x67C) = zero;
         *(float *)((char *)arg0 + 0x680) = zero;
         *(float *)((char *)arg0 + 0x684) = zero;
+
         *(float *)((char *)arg0 + 0x688) = one;
         *(float *)((char *)arg0 + 0x68C) = zero;
         *(float *)((char *)arg0 + 0x690) = zero;
         *(float *)((char *)arg0 + 0x694) = zero;
+
         *(float *)((char *)arg0 + 0x420) = zero;
         *(float *)((char *)arg0 + 0x424) = zero;
         *(float *)((char *)arg0 + 0x428) = zero;
     }
 
-    memset((char *)arg0 + 0x45C, 0, len);
+    memset((char *)arg0 + 0x45C, 0, 0x138);
 
     *(float *)((char *)arg0 + 0x594) = lbl_80563A04;
 }
-
+#pragma scheduling invalid_target
 /* Initializes a wheel buffer object: sets up base state, captures a timing value, and creates front/rear wheel buffers. */
 void *fn_8025343C(void *obj) {
     extern void fn_802532BC(void *);
@@ -380,8 +393,8 @@ copy_done:
         *(float *)((unsigned char *)var_r5_2 + 0x42C) = var_f2;
         temp_f1_2 = temp_f29 * sp8;
         *(float *)((unsigned char *)var_r5_2 + 0x430) = var_f0;
-        *(float *)((unsigned char *)var_r5_2 + 0x434) = temp_f1_2;
         var_r6_2 += 1;
+        *(float *)((unsigned char *)var_r5_2 + 0x434) = temp_f1_2;
         stack.sp10 = temp_f1_2;
     }
     fn_80253890(arg0, stack.sp38);
@@ -724,22 +737,17 @@ void fn_80254354(void *vehicle) {
 #pragma scheduling on
 void fn_802543FC(void *arg0)
 {
-  extern void *fn_802C86DC(void);
+  extern void *DrawList_getCurrentMatrix(void);
   extern s32 fn_802C7A34(s32, void *, s32);
   extern void fn_802C70AC(s32, void *, s32, s32);
   extern float lbl_80563A04;
   extern float lbl_80563A10;
+  struct Vec3 { float x, y, z; };
   u8 *base = (u8 *) arg0;
   u8 *vertices = base + 0x598;
   void *v;
   void *p;
-  union _PermuterAnon1
-  {
-    s32 i;
-    float f;
-  } c;
-  union _PermuterAnon1 b;
-  union _PermuterAnon1 a;
+  struct Vec3 vec;
   s32 index;
   u8 *point;
   float difference;
@@ -747,19 +755,16 @@ void fn_802543FC(void *arg0)
   float scale;
   if ((*((s32 *) (base + 0x28))) != (-1))
   {
-    v = fn_802C86DC();
-    a.i = *((s32 *) (((u8 *) v) + 0));
-    b.i = *((s32 *) (((u8 *) v) + 4));
-    c.i = *((s32 *) (((u8 *) v) + 8));
+    vec = *(struct Vec3 *)DrawList_getCurrentMatrix();
     point = base + ((*((s32 *) (base + 0x2C))) * 12);
-    *((float *) (point + 0x3C)) = a.f;
-    *((float *) (point + 0x40)) = b.f;
-    *((float *) (point + 0x44)) = c.f;
+    *((float *) (point + 0x3C)) = vec.x;
+    *((float *) (point + 0x40)) = vec.y;
+    *((float *) (point + 0x44)) = vec.z;
     scale = lbl_80563A10;
     point = base + ((*((s32 *) (base + 0x30))) * 12);
-    *((float *) (point + 0x3C)) = a.f * scale;
-    *((float *) (point + 0x40)) = b.f * scale;
-    *((float *) (point + 0x44)) = scale * c.f;
+    *((float *) (point + 0x3C)) = vec.x * scale;
+    *((float *) (point + 0x40)) = vec.y * scale;
+    *((float *) (point + 0x44)) = scale * vec.z;
     p = *((void **) (base + 0x3FC));
     if (p != 0)
     {
@@ -831,6 +836,7 @@ struct Info545C4 {
 };
 void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
 {
+    f32 __repair_pin_0 = 0.2032f;
   extern void *memset(void *, int, unsigned long);
   extern void PSVECCrossProduct(float *, float *, float *);
   extern float fn_801F159C(s32);
@@ -866,7 +872,7 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
       (&v->v40)[i] = inf->f58C;
       if (arg1 != (-1))
       {
-        (&v->v40)[i] -= 0.2032f;
+        (&v->v40)[i] -= (__repair_pin_0 = 0.2032f);
       }
     }
   }
@@ -878,9 +884,9 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
     fn_80254568(stack.sp20, arg1, lbl_8055C180);
     fn_80254568(stack.sp14, arg1, lbl_8055C188);
     {
-      float m0 = stack.sp20[0] + (0.5f * (stack.sp2c[0] - stack.sp20[0]));
-      float m1 = stack.sp20[1] + (0.5f * (stack.sp2c[1] - stack.sp20[1]));
-      float m2 = stack.sp20[2] + (0.5f * (stack.sp2c[2] - stack.sp20[2]));
+      float m1 = stack.sp20[1] + (lbl_80563A18 * (stack.sp2c[1] - stack.sp20[1]));
+      float m0 = stack.sp20[0] + (lbl_80563A18 * (stack.sp2c[0] - stack.sp20[0]));
+      float m2 = stack.sp20[2] + (lbl_80563A18 * (stack.sp2c[2] - stack.sp20[2]));
       stack.sp8[0] = m0;
       v->v18 = m0 - stack.sp14[0];
       stack.sp8[1] = m1;
@@ -905,9 +911,9 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
     if (inf->flag0 != 0)
     {
       float distance = fn_801F159C(inf->id18);
-      float scale = -(0.1524f + inf->f440);
-      float zero = 0.0f;
+      float scale = -(lbl_80563A3C + inf->f440);
       float lateral;
+      float zero = 0.0f;
       float v24 = stack.sp8[0] + (v->v18 * scale);
       float v28 = stack.sp8[1] + (v->v1C * scale);
       float v2C = stack.sp8[2] + (v->v20 * scale);

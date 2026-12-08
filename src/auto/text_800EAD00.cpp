@@ -784,16 +784,14 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *, int);
 
 #pragma use_lmw_stmw off
 extern "C" void UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv(void) {
-    register void *node;
-    register void *end;
-    register int one;
-    register int zero;
     register ChannelManagerLayout *manager;
+    register int zero;
+    register int one;
+    register void *end;
+    register void *node;
     register void *current;
-    signed char temp;
 
-    temp = (signed char)lbl_8055DE28;
-    if (temp == 0) {
+    if ((signed char)lbl_8055DE28 == 0) {
         manager = (ChannelManagerLayout *)lbl_80412778;
         *(volatile void **)&manager->idle.head.next = 0;
         char *activeSentinel = (char *)manager + 0x10;

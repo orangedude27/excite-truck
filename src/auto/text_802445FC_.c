@@ -95,7 +95,7 @@ void fn_8024477C(void *arg0) {
     extern int lbl_80342E28[];
 #define raceResName lbl_80342E28
     WaitForNamedResource(&raceResName);
-    fn_80021464(*(int *)((char *)arg0 + 0x18), *(int *)((char *)arg0 + 0x1C));
+    setupTipsOverlay(*(int *)((char *)arg0 + 0x18), *(int *)((char *)arg0 + 0x1C));
     *(int *)((char *)arg0 + 0x20) = KERNEL_GetTimeMs();
 #undef raceResName
 }

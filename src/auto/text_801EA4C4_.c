@@ -192,14 +192,14 @@ void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
     active = 1;
     if (version != 0x50) {
         allow = 0;
-        if ((*(s32 *)arg2) == 0x52 && fn_80265D7C() != 0) allow = 1;
+        if (version == 0x52 && fn_80265D7C() != 0) allow = 1;
         if (allow == 0) active = 0;
     }
     entry[0] = active;
     *(s32 *)(entry + 8) = arg1;
     *(s32 *)(entry + 4) = arg0;
-    if (arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E0)) *(s32 *)(base + 0x5E0) = arg0 + 1;
-    if (fn_802794AC(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(base + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
+    if (arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E0)) *(s32 *)(lbl_8055EB78 + 0x5E0) = arg0 + 1;
+    if (fn_802794AC(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
 }
 #pragma pop
 /* Return CarMgrTail.realCount: one past the highest car record whose type is real. */

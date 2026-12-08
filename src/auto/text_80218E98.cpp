@@ -4785,8 +4785,9 @@ extern "C" void fn_8021FC40(void *arg0, s32 arg1) {
     temp_r29 = (s32)((stepf * (**(f32 **)((u8 *)arg0 + 0x250) - *(f32 *)((u8 *)arg0 + 0x248))) /
         (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248)));
 
+    var_r28 = 0;
     temp_r5 = *(s32 **)((u8 *)arg0 + 0x274);
-    var_r28 = (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) ? 1 : 0;
+    if (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) { var_r28 = 1; }
     if (var_r28 != 0) {
         temp_r31 = *(s32 *)((u8 *)arg0 + 8);
         temp_r30 = *(s32 *)((u8 *)arg0 + 4);
@@ -5535,17 +5536,17 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
         if (self->flag == 0) {
             s32 left = self->x + 1;
             s32 top = self->y;
-            f32 scale = (f32)(self->end - top) / (f32)childBase;
+            f32 scale = (f32)(self->end - (self->y)) / (f32)childBase;
             s32 scroll = ((Vf78 *)arg0)->get();
             s32 right = self->x + scroll - 1;
             child = self->child;
             s32 y0 = top + (s32)(scale * (f32)child->offset) + 5;
             s32 y1 = top + (s32)(scale * (f32)(child->offset + child->length)) - 5;
-            if (y1 - 1 > y0 + 1 && right - 1 > left + 1) {
+            if (y1 - 1 > y0 + 1 && right - 1 > (self->x + 1) + 1) {
                 s32 overlay = self->overlay;
                 if (overlay != 0) {
                     s32 diff = gxGetImageWidth(self->texture) - gxGetImageWidth(overlay);
-                    fn_80228E80(arg1, overlay, left + ((diff + (diff < 0)) >> 1),
+                    fn_80228E80(arg1, overlay, (self->x + 1) + ((diff + (diff < 0)) >> 1),
                                 y0, y1 - y0, 0);
                 } else {
                     gxCanvasFillRect(left, y0, right, y1, lbl_8055FBDC);
@@ -5562,9 +5563,9 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
             child = self->child;
             f32 scale = (f32)scroll / (f32)childBase;
             s32 left = self->x + (s32)(scale * (f32)child->offset) + 5;
-            s32 right = self->x + (s32)(scale * (f32)(child->offset + child->length)) - 5;
             s32 top = self->y + 1;
             s32 bottom = self->end - 1;
+            s32 right = self->x + (s32)(scale * (f32)(child->offset + child->length)) - 5;
             if (right - 1 > left + 1 && bottom - 1 > top + 1) {
                 s32 overlay = self->overlay;
                 if (overlay != 0) {

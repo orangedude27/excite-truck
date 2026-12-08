@@ -881,6 +881,7 @@ void fn_802936C4(void *arg0)
   extern float lbl_805644F8;
   extern float lbl_80564500;
   extern float lbl_805644FC;
+  unsigned char type;
   extern float lbl_80564504;
   extern float lbl_80564508;
   extern void *lbl_8055C958;
@@ -902,14 +903,14 @@ void fn_802936C4(void *arg0)
   float dt;
   long iter;
   struct Tpl *src;
-  unsigned kept;
   int mode;
-  unsigned char type;
+  unsigned kept;
   float tmp[9];
   float par[3];
   short entry;
   int zeroI;
   unsigned r0;
+  s32 temp;
   dt = fn_801E7E24(arg0);
   scale = lbl_805644F8 * dt;
   scale2 = lbl_805644D4 - scale;
@@ -941,14 +942,16 @@ void fn_802936C4(void *arg0)
     }
     do_work:
     ageDt = age + dt;
-    mode = cur->mode;
+
+    temp = cur->mode;
+    mode = temp;
     type = cur->type;
     tmp[6] = cur->vx * scale;
     tmp[7] = cur->vy * scale;
     tmp[8] = cur->vz * scale;
-    gravTerm = (gravF * dt) * (*((float *) (((unsigned char *) arg0) + 4)));
+    gravTerm = (dt * gravF) * (*((float *) (((unsigned char *) arg0) + 4)));
     tmp[7] = tmp[7] - gravTerm;
-    ((unsigned int *) tmp)[3] = ((unsigned int *) cur)[9];
+    ((unsigned int *) tmp)[3] = ((((((((unsigned int *) cur)[9] & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
     ((unsigned int *) tmp)[4] = ((unsigned int *) cur)[10];
     ((unsigned int *) tmp)[5] = ((unsigned int *) cur)[11];
     entry = cur->idx;

@@ -1,6 +1,3 @@
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
 int fn_800241DC(int arg0, int arg1, unsigned int arg2, unsigned int arg3, int (*arg4)()) {
     /* Binary-search an array at arg1 (arg2 elements, arg3-byte stride) using
      * comparator arg4; returns the matching element pointer, arg1, or 0. */

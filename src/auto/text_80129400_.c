@@ -16,10 +16,10 @@ extern f32 lbl_80561248;
 extern f32 lbl_8056124C;
 extern void fn_80129400(void);
 void fn_802E7C64(void);
-void fn_80127C90(void *, void *);
+void addBgCallback(void *, void *);
 void fn_80129458(void);
 void rjoyInitFieldOffsets(void *);
-void fn_80127D58(void *);
+void removeBgCallback(void *);
 void fn_802E7D0C(void);
 
 extern u8 lbl_80422380[0x20];
@@ -40,7 +40,7 @@ void fn_80129400(void) {
     } while (controllerIndex < 4);
 }
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void fn_80129458(void) {
     lbl_80422380[0] = 1;
     *(u16 *)(lbl_80422380 + 6) = 0x58;
@@ -196,7 +196,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
  * buffer at lbl_804223C0 to -1, and passes it to rjoyInitFieldOffsets. */
 void fn_80129790(void) {
     fn_802E7C64();
-    fn_80127C90(fn_80129400, lbl_8032A5B0);
+    addBgCallback(fn_80129400, lbl_8032A5B0);
     fn_80129458();
     lbl_8055DFD0 = 1;
     memset(lbl_804223C0, -1, 0x38);
@@ -220,7 +220,7 @@ u8 fn_80129800(void *recordId, int fieldIndex) {
 
 /* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (fn_80129400), then reset/close the WPAD controllers (fn_802E7D0C). */
 void fn_80129864(void) {
-    fn_80127D58(fn_80129400);
+    removeBgCallback(fn_80129400);
     fn_802E7D0C();
 }
 

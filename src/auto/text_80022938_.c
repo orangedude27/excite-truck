@@ -6,16 +6,14 @@ typedef struct {
     void (*function)(decimal*, const decimal*, const decimal*);
     unsigned int size;
     const unsigned long long *extab;
-} ET_ExtabIndex;
+} TimesDecExtabIndex;
 
 #pragma section ".extab"
 DECL_SECTION(".extab") static const unsigned long long etb_80004570 = 0x1808000000000000ULL;
 #pragma section ".extabindex"
-DECL_SECTION(".extabindex") static const ET_ExtabIndex eti_80004778 = {
+DECL_SECTION(".extabindex") static const TimesDecExtabIndex eti_80004778 = {
     __timesdec, 0x288, &etb_80004570
 };
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
 
 #pragma opt_propagation off
 /* MSL: multiply two decimals.  Each sig.text byte holds one decimal digit, most

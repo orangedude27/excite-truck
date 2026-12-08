@@ -51,7 +51,7 @@ extern float lbl_80561D30, lbl_80561D34;
 extern float lbl_8055E460, lbl_80561CCC, lbl_80561D9C, lbl_80561EF8;
 extern int gFrameCount;
 extern unsigned char lbl_8055E4F5;
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern void fn_8018DA5C(void *, void *);
 extern void fn_8018A9F0(void *, void *);
 extern char lbl_803322B0[];
@@ -269,17 +269,21 @@ void fn_8018185C(void *arg0, const float *arg1)
 }
 #pragma scheduling on
 
-void fn_801819A0(void *dst, float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
+void fn_801819A0(void *dst, const float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
     float b, a, d, c;
     float values[6];
+    float temp;
+    float temp2;
     a = arg1[0x54 / 4];
     b = arg1[0x50 / 4];
     c = arg1[0x5C / 4];
     d = arg1[0x58 / 4];
     values[4] = arg1[0x68 / 4];
     values[5] = arg1[0x60 / 4];
-    values[0] = (a * scale) / lbl_80561CC4;
-    values[2] = (b * scale) / lbl_80561CC8;
+    temp = (a * scale) / lbl_80561CC4;
+    values[0] = temp;
+    temp2 = (b * scale) / lbl_80561CC8;
+    values[2] = temp2;
     values[1] = c * farg2;
     values[3] = d * farg1;
     fn_8018185C(dst, values);
@@ -2005,7 +2009,7 @@ void fn_80188E2C(void *arg0, void *arg1)
     flags |= 0x20;
   }
   *((float *) (dst + 0x34)) = *((float *) (a0 + 0x25D0));
-  *((float *) (dst + 0x4C)) = (float) fn_8002F234(((*((float *) (a0 + 0x118))) * (*((float *) (a0 + 0x118)))) + ((*((float *) (a0 + 0x120))) * (*((float *) (a0 + 0x120)))));
+  *((float *) (dst + 0x4C)) = (float) mslSqrt(((*((float *) (a0 + 0x118))) * (*((float *) (a0 + 0x118)))) + ((*((float *) (a0 + 0x120))) * (*((float *) (a0 + 0x120)))));
   *((float *) (dst + 0x3C)) = *((float *) (a0 + 0x25F0));
   *((float *) (dst + 0x38)) = *((float *) (a0 + 0x25F4));
   *((float *) (dst + 0x40)) = *((float *) (a0 + 0x25E4));
@@ -2595,21 +2599,9 @@ extern "C" void fn_8018A180(void *arg0, float a1, float a2, float a3, float a4, 
         *(float *)((char *)arg0 + 0x330) / lbl_80561D58,
         *(float *)((char *)arg0 + 0x334) / lbl_80561D58,
         *(float *)((char *)arg0 + 0x338) / lbl_80561D58);
-    struct Obj {
-        char pad0[0xD4];
-        float fD4;
-        char padD8[0xE4 - 0xD8];
-        float fE4;
-        char padE8[0x1EC - 0xE8];
-        int idx;
-        char pad1F0[0x32C - 0x1F0];
-        float f32C;
-    };
-    Obj *obj = (Obj *)arg0;
-    x = obj->f32C;
-    obj->fD4 = x;
-    obj->fE4 = lbl_80561CD0 / x;
-    fn_801BDA74(obj->idx, &obj->f32C, x);
+    x = *(float *)((char *)arg0 + 0x32C);
+    *(float *)((char *)arg0 + 0xE4) = lbl_80561CD0 / (*(float *)((char *)arg0 + 0xD4) = x);
+    fn_801BDA74(*(int *)((char *)arg0 + 0x1EC), (void *)((unsigned int)arg0 + 0x32C), x);
     fn_801D11D8((char *)lbl_8055E908 + *(int *)((char *)arg0 + 0x1EC) * 0x34, *(int *)((char *)arg0 + 0x1EC));
     fn_801D1540((char *)lbl_8055E918 + *(int *)((char *)arg0 + 0x1EC) * 0x9C, *(int *)((char *)arg0 + 0x1EC));
 }

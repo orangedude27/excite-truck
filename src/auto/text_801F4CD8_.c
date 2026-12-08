@@ -725,9 +725,13 @@ void fn_801F5970(void *arg0, void *arg1) {
     int total = count * 2;
     int i, j;
     char *mem;
+    int temp;
+    float temp2;
+    float temp3;
 
-    mem = operatorNewArray(total * 12 + 0x10, lbl_8033ADD4);
-    mem = fn_8002F37C(fn_8001BA68, 0, 12, total);
+    temp = total * 12 + 0x10;
+    mem = operatorNewArray(temp, lbl_8033ADD4);
+    mem = fn_8002F37C(mem, fn_8001BA68, 0, 12, total);
     *(char **)(self + 0) = mem;
     *(char **)(self + 4) = mem;
     *(char **)(self + 8) = mem + count * 12;
@@ -739,22 +743,28 @@ void fn_801F5970(void *arg0, void *arg1) {
         Vertex_801F4F9C v0 = quad[0], v1 = quad[1], v2 = quad[2], v3 = quad[3];
         Vertex_801F4F9C left = lerp_vertex(&v0, &v2, t);
         Vertex_801F4F9C right = lerp_vertex(&v1, &v3, t);
-        for (j = 0; j < *(int *)(self + 0x2C); j++) {
+        j = 0;
+        loop_goto_1:
+        if (j < *(int *)(self + 0x2C))
+        {
             int n = (j + i * *(int *)(self + 0x2C)) * 12;
             float s = (float)j / (float)(*(int *)(self + 0x2C) - 1);
             float *pos = (float *)(*(char **)(self + 8) + n);
             float *cpy = (float *)(*(char **)(self + 4) + n);
             float *uvc = (float *)(*(char **)(self + 0xC) + n);
             Vertex_801F4F9C m = lerp_vertex(&left, &right, s);
-            pos[0] = m.pos.x;
+            temp3 = m.pos.x;
+            pos[0] = temp3;
             pos[1] = m.pos.y;
-            pos[2] = m.pos.z;
             cpy[0] = m.pos.x;
-            cpy[1] = pos[1];
-            cpy[2] = pos[2];
+            pos[2] = m.pos.z;
+            cpy[1] = (pos[1]);
             uvc[0] = m.uv.x;
+            cpy[2] = pos[2];
             uvc[1] = m.uv.y;
             *(unsigned int *)(uvc + 2) = m.color;
+            j++;
+            goto loop_goto_1;
         }
     }
 }
@@ -1088,7 +1098,7 @@ void fn_801F6728(void *cloth) {
 #pragma dont_inline off
 
 extern void fn_801E8CB8(float *, float *);
-extern float fn_80287BC8(float, float);
+extern float randFloatBetween(float, float);
 extern float lbl_80562FE4;
 #pragma push
 #pragma processor 750
@@ -1132,9 +1142,9 @@ void fn_801F6778(float *out, int count, float *angles, float offset, float scale
   i = 0;
   while (i < count)
   {
-    out[0] = f31 + fn_80287BC8(-f28, f28);
-    out[1] = f30 + fn_80287BC8(-f27, f27);
-    out[2] = f29 + fn_80287BC8(-f26, f26);
+    out[0] = f31 + randFloatBetween(-f28, f28);
+    out[1] = f30 + randFloatBetween(-f27, f27);
+    out[2] = f29 + randFloatBetween(-f26, f26);
     i++;
     out += 3;
   }
@@ -1142,41 +1152,79 @@ void fn_801F6778(float *out, int count, float *angles, float offset, float scale
 }
 #pragma push
 #pragma processor 750
-void fn_801F6880(void *arg0) {
+void fn_801F6880(void *rawArg) {
+    typedef struct {
+        float x, y, z;
+    } ClothVec_801F6880;
+    typedef struct {
+        float u, v;
+        int color;
+    } ClothTex_801F6880;
+    typedef struct {
+        char pad00[4];
+        ClothVec_801F6880 *vertices;
+        char pad08[4];
+        ClothTex_801F6880 *texcoords;
+        char pad10[0x14];
+        void *tex;
+        float scale;
+        int cols;
+        int rows;
+    } ClothObj_801F6880;
     extern float fn_802C9A4C(float);
     extern void fn_802C8BD0(void *);
     extern int beginDrawListPass(int);
     extern void fn_802C8E00(int, int, void *, float, float, float, float, float);
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
-    float scale = *(float *)((char *)arg0 + 0x28);
-    float temp_f31;
-    int temp_r0, temp_r0_2, temp_r3, temp_r4, temp_r5_2;
-    int var_r31, var_r30, var_r28;
-    void *temp_r3_2, *temp_r3_3, *temp_r5, *temp_r5_3;
-    temp_f31 = fn_802C9A4C(scale);
-    fn_802C8BD0(*(void **)((char *)arg0 + 0x24));
-    if (beginDrawListPass((*(int *)((char *)arg0 + 0x30) - 1) * (*(int *)((char *)arg0 + 0x2C) * 2)) != 0) {
-        for (var_r31 = 1; var_r31 < *(int *)((char *)arg0 + 0x30); var_r31++) {
-            var_r28 = var_r31 - 1;
-            for (var_r30 = 0; var_r30 < *(int *)((char *)arg0 + 0x2C); var_r30++) {
-                temp_r0 = *(int *)((char *)arg0 + 0x2C);
-                temp_r4 = (var_r30 + var_r28 * temp_r0) * 0xC;
-                temp_r0_2 = *(int *)((char *)arg0 + 0xC);
-                temp_r3 = *(int *)((char *)arg0 + 4);
-                temp_r3_2 = (void *)(temp_r3 + temp_r4);
-                temp_r5 = (void *)(temp_r0_2 + temp_r4);
-                fn_802C8E00(*(int *)((char *)temp_r5 + 8), var_r30 > 0, temp_r5, *(float *)(temp_r3 + temp_r4), *(float *)((char *)temp_r3_2 + 4), *(float *)((char *)temp_r3_2 + 8), *(float *)(temp_r4 + temp_r0_2), *(float *)((char *)temp_r5 + 4));
-                temp_r5_2 = (var_r30 + var_r31 * *(int *)((char *)arg0 + 0x2C)) * 0xC;
-                temp_r3_3 = (void *)(*(int *)((char *)arg0 + 0xC) + temp_r5_2);
-                temp_r5_3 = (void *)(*(int *)((char *)arg0 + 4) + temp_r5_2);
-                fn_802C8E00(*(int *)((char *)temp_r3_3 + 8), var_r30 > 0, temp_r5_3, *(float *)temp_r5_3, *(float *)((char *)temp_r5_3 + 4), *(float *)((char *)temp_r5_3 + 8), *(float *)temp_r3_3, *(float *)((char *)temp_r3_3 + 4));
+
+    ClothObj_801F6880 *arg0 = (ClothObj_801F6880 *)rawArg;
+    float scale = arg0->scale;
+    float saved;
+    int i, j;
+
+    saved = fn_802C9A4C(scale);
+    fn_802C8BD0(arg0->tex);
+    if (beginDrawListPass((arg0->rows - 1) * (arg0->cols * 2)) != 0) {
+        for (i = 1; i < arg0->rows; i++) {
+            for (j = 0; j < arg0->cols; j++) {
+                int idx1 = j + (i - 1) * arg0->cols;
+                float vx1 = arg0->vertices[idx1].x;
+                float tu1 = arg0->texcoords[idx1].u;
+                float tv1 = arg0->texcoords[idx1].v;
+                float vy1 = arg0->vertices[idx1].y;
+                float vz1 = arg0->vertices[idx1].z;
+                int idx2;
+                fn_802C8E00(
+                    arg0->texcoords[idx1].color,
+                    j > 0,
+                    &arg0->texcoords[idx1],
+                    vx1,
+                    vy1,
+                    vz1,
+                    tu1,
+                    tv1
+                );
+                {
+                    float tv2 = arg0->texcoords[j + i * arg0->cols].v;
+                    float tu2 = arg0->texcoords[j + i * arg0->cols].u;
+                    fn_802C8E00(
+                        arg0->texcoords[j + i * arg0->cols].color,
+                        j > 0,
+                        &arg0->vertices[j + i * arg0->cols],
+                        arg0->vertices[j + i * arg0->cols].x,
+                        arg0->vertices[j + i * arg0->cols].y,
+                        arg0->vertices[j + i * arg0->cols].z,
+                        tu2,
+                        tv2
+                    );
+                }
             }
         }
         DrawList_endMeshPass();
     }
     DrawList_RestoreNormalMode();
-    fn_802C9A4C(temp_f31);
+    fn_802C9A4C(saved);
 }
 #pragma pop
 

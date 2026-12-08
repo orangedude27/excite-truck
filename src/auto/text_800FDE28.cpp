@@ -423,13 +423,15 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
     unsigned int count = 0;
     s32 offset = 0;
     void *node;
+    void *temp;
     for (; (s32)count < 3; count++, offset += 0xC) {
         void *current;
         u8 *adjusted;
         u8 *base = (u8 *)mgr->GetTaskListBase((TaskManager::TaskPriority)count);
         u8 *list = base + 0x20;
         void *sentinel = list + 4;
-        node = *(void **)(base + 0x24);
+        temp = *(void **)(base + 0x24);
+        node = temp;
         while (node != sentinel) {
             current = node;
             node = *(void **)node;

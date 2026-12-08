@@ -30,9 +30,11 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
     int color;
     float f1, f2, f3, f4;
     char *tbl = lbl_8032BFAC;
+    float temp;
     if (arg3 != 0) tbl = lbl_8032BFA0;
     obj = ((Obj390 *)arg0)->v2(tbl);
-    f3 = farg0 * *(float *)(obj + 0x14) * lbl_805613E8;
+    temp = farg0 * *(float *)(obj + 0x14);
+    f3 = temp * lbl_805613E8;
     f4 = farg0 * *(float *)(obj + 0x10) * lbl_805613E8;
     d[2] = arg2[0] * f3;
     d[3] = arg2[1] * f3;
@@ -81,7 +83,7 @@ extern void fn_801476D8(void *, int, int);
 extern int getRegisteredObject(int);
 extern int fn_801392F8(void *);
 extern void *fn_801E8718(long);
-extern double fn_8002F234(float x);
+extern double mslSqrt(float x);
 extern float PSVECMag(void *);
 extern int fn_801B8570(int);
 extern void fn_802C8BD0(int);
@@ -121,7 +123,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
         v[6] = ex;
         v[7] = ey;
         ez = *(float *)(ip + 0x24);
-        inv = lbl_805613E0 / (float)fn_8002F234(ex * ex + ey * ey);
+        inv = lbl_805613E0 / (float)mslSqrt(ex * ex + ey * ey);
         vx = v[6] * inv;
         vy = v[7] * inv;
         v[25] = lbl_805613E4;
@@ -166,7 +168,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
                     }
                     v[4] = v[15];
                     v[5] = v[17] * f23;
-                    mag = (float)fn_8002F234(v[15] * v[15] + v[5] * v[5]);
+                    mag = (float)mslSqrt(v[15] * v[15] + v[5] * v[5]);
                     if (f24 > mag) mag = f24;
                     k = f25 / mag;
                     v[4] *= k;

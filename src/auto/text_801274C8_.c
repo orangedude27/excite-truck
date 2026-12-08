@@ -3,7 +3,7 @@
 
 #include <types.h>
 struct State { s32 *next; s32 size; s32 zero; };
-extern struct State lbl_8041DEE0;
+extern struct State gProfilerIndexList;
 
 struct Channel {
     u8 pad0[0x10];
@@ -35,17 +35,17 @@ struct SoundSystem {
     struct SoundGroup groups[2];
 };
 extern u8 lbl_8041D790[];
-extern void fn_80127968(void);
+extern void Profiler_Update(void);
 extern void *memset(void*, int, unsigned long);
 extern u32 lbl_8055DF1C;
-extern s32 lbl_8055DF44;
+extern s32 gProfilerTraceCount;
 extern const char lbl_80329EF4[];
 extern const char lbl_80329E30[];
 extern u8 lbl_8041D790[];
 extern u8 lbl_8041DC10[];
 extern s32 lbl_8041DF30[];
-extern void fn_80127C90(void (*)(void), const char*);
-extern void fn_80127D58(void (*)(void));
+extern void addBgCallback(void (*)(void), const char*);
+extern void removeBgCallback(void (*)(void));
 extern void Abend_Log(const char*, ...);
 extern s32 KERNEL_GetTimeMs(void);
 extern u64 lbl_8055DF28;
@@ -58,17 +58,17 @@ extern u32 lbl_8055DF34;
 extern u64 lbl_8055DF38;
 extern s32 lbl_8055DF3C;
 extern s32 lbl_8055DF40;
-extern u64 lbl_8055DF18;
-extern u64 lbl_8055DF20;
+extern u64 gProfilerTotalUs;
+extern u64 gProfilerLastSampleUs;
 extern u64 KERNEL_GetTimeUs(void);
 
 #pragma dont_inline on
 s32 fn_801274C8(void) {
     register u8 *base = lbl_8041D790;
-    s32 * const end = lbl_8041DEE0.next + lbl_8041DEE0.zero;
+    s32 * const end = gProfilerIndexList.next + gProfilerIndexList.zero;
     s32 i = 0;
     s32 *p;
-    while ((p = (lbl_8041DEE0.zero - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL) {
+    while ((p = (gProfilerIndexList.zero - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL) {
         base[*p * 0x48 + 0x42] = 1;
         i++;
     }
@@ -77,14 +77,14 @@ s32 fn_801274C8(void) {
 #pragma scheduling invalid_target
 s32 fn_80127538(void) {
     /* Initialize the profiler / background-task subsystem: clear the profiling
-     * data regions, sample the initial time, register fn_80127968 as the
+     * data regions, sample the initial time, register Profiler_Update as the
      * "ProfUpdate" background task, zero the time counters, return success. */
     memset(lbl_8041D790, 0, 0x480);
     memset(lbl_8041DC10, 0, 0x10);
-    fn_80127968();
-    fn_80127C90(fn_80127968, lbl_80329EF4);
+    Profiler_Update();
+    addBgCallback(Profiler_Update, lbl_80329EF4);
     lbl_8055DF1C = 0;
-    *(u32 *)&lbl_8055DF18 = 0;
+    *(u32 *)&gProfilerTotalUs = 0;
     lbl_8055DF30 = 0;
     lbl_8055DF34 = 0;
     return 1;
@@ -98,14 +98,14 @@ s32 fn_80127538(void) {
     s32 *counter;
     s32 index;
 
-    fn_80127D58(fn_80127968);
-    if (lbl_8055DF44 == 0)
+    removeBgCallback(Profiler_Update);
+    if (gProfilerTraceCount == 0)
         return;
     Abend_Log(messages + 0xD0);
-    Abend_Log(messages + 0x108, lbl_8055DF44);
+    Abend_Log(messages + 0x108, gProfilerTraceCount);
     counter = lbl_8041DF30;
     index = 0;
-    while (index < lbl_8055DF44) {
+    while (index < gProfilerTraceCount) {
         s32 startTime = counter[2];
         Abend_Log(messages + 0x11C, startTime, counter[5] - startTime, counter[0], counter[1]);
         counter += 3;
@@ -175,7 +175,7 @@ void fn_8012766C(void) {
         r3 += 0x240;
     }
 
-    lbl_8055DF18 = 0;
+    gProfilerTotalUs = 0;
     r5 = base + 0x490;
     lbl_8055DF30 = 0;
     lbl_8055DF34 = 0;
@@ -183,7 +183,7 @@ void fn_8012766C(void) {
     lbl_8055DF38 = 0;
 
     idx = 0;
-    for (i = 0, idx = 0; i < 2; i++, idx += 7) {
+    for (i = 0; i < 2; i++, idx += 7) {
         if (r5[0x00] != 0) **(u32**)(r5 + 0x24) = 0;
         if (r5[0x2C] != 0) **(u32**)(r5 + 0x50) = 0;
         if (r5[0x58] != 0) **(u32**)(r5 + 0x7C) = 0;
@@ -195,7 +195,7 @@ void fn_8012766C(void) {
         r5 += 0x160;
     }
 
-    lbl_8055DF40 = fn_802E2C20();
+    lbl_8055DF40 = KERNEL_GetTimeMs();
 
     c.p = (void (**)(s32))(base + 0x480);
     c.n = 0;
@@ -240,10 +240,10 @@ void fn_80127964(void) {
 }
 
 /* Accumulates elapsed time into the running total and updates the last-sampled timestamp. */
-void fn_80127968(void) {
+void Profiler_Update(void) {
     u64 currentTime = KERNEL_GetTimeUs();
-    lbl_8055DF18 += currentTime - lbl_8055DF20;
-    lbl_8055DF20 = currentTime;
+    gProfilerTotalUs += currentTime - gProfilerLastSampleUs;
+    gProfilerLastSampleUs = currentTime;
 }
 
 /* Increment the persistent call counter; on wraparound to zero, invoke fn_80127954 (the elapsed-time refresh callback). */
@@ -259,9 +259,9 @@ void fn_801279D0(void) {
     lbl_8055DF30 += 1;
 }
 extern u32 lbl_8055DF1C;
-extern s32 lbl_8055DF44;
-extern void fn_80127C90(void (*)(void), const char*);
-extern void fn_80127D58(void (*)(void));
+extern s32 gProfilerTraceCount;
+extern void addBgCallback(void (*)(void), const char*);
+extern void removeBgCallback(void (*)(void));
 extern void Abend_Log(const char*, ...);
 extern const char lbl_80329EF4[];
 extern const char lbl_80329E30[];

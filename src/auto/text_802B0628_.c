@@ -306,8 +306,7 @@ void *fn_802B0AC0(void *object, int shouldDelete) {
 
 void fn_802B0B20(void *arg0, void *arg1) {
     char *sbase = lbl_8034A078;
-    int *tbl = (int *)&gEntryList;
-    if (tbl[1] + 1 <= tbl[2]) {
+    if (((int *)&gEntryList)[1] + 1 <= ((int *)&gEntryList)[2]) {
         char *obj = (char *)operatorNew(0xA40, sbase + 0x5C);
         if (obj != 0) {
             int idx;
@@ -325,93 +324,102 @@ void fn_802B0B20(void *arg0, void *arg1) {
             *(int *)(obj + 0x934) = 0;
             {
                 int *p = (int *)(obj + 0x938);
-                int *end = (int *)(obj + 0xA38);
-                while (p < end) *p++ = 0;
+                if (p < (int *)(obj + 0xA38)) {
+                    do {
+                        *p = 0;
+                        p++;
+                    } while (p < (int *)(obj + 0xA38));
+                }
             }
-            *obj = (fn_802B05E4() == 0 && ((int (*)(void))fn_802B06D4)() == 0);
+            *obj = (((int (*)(void))fn_802B05E4)() == 0 && ((int (*)(void))fn_802B06D4)() == 0);
             idx = 1;
             while (1) {
                 void *mat;
-                void *gr;
-                void *mat2;
-                int id;
-                char *row;
-                float f0, f1, f2, f3;
                 boundedSprintf(buf, 0x10, lbl_8055CDA8, idx);
-                if (((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf) == 0)
+                if ((((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf) ? 1 : 0) == 0) {
                     break;
+                }
                 mat = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
-                if (((void *(*)(void *, char *))((void **)*(void ***)mat)[23])(mat, lbl_8055CDA0) == 0) {
-                    Abend_Panic(sbase + 0x178, buf);
-                    idx++;
-                    continue;
-                }
-                mat2 = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
-                gr = ((void *(*)(void *, char *))((void **)*(void ***)mat)[23])(mat, lbl_8055CD98);
-                id = ((int (*)(void *))((void **)*(void ***)mat2)[2])(mat2);
-                row = *(char **)(obj + 0xC) + (*(int *)(obj + 0x10) * 0x80);
-                (*(int *)(obj + 0x10))++;
-                f0 = lbl_80564BC0; f1 = lbl_80564BC4; f2 = lbl_80564BC8; f3 = lbl_80564BCC;
-                if (arg1 != 0) {
-                    f0 = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x6C);
-                    f1 = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x78);
-                    f2 = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x84);
-                    f3 = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x90);
-                }
-                ((void (*)(void *, char *, char *))((void **)*(void ***)gr)[6])(gr, sbase + 0x9C, sbase + 0xA8);
-                *(int *)(row + 0x7C) = ((int (*)(void))fn_802B0628)();
-                {
-                    int t = 1;
-                    char tbuf[0x10];
-                    float *pa = &f1;
-                    float *pb = &f3;
-                    while (1) {
-                        boundedSprintf(tbuf, 0x10, lbl_8055CD90, t);
-                        if (((int (*)(void *, char *))((void **)*(void ***)gr)[3])(gr, tbuf) == 0)
-                            break;
-                        {
-                            void *tex = ((void *(*)(void *, char *))((void **)*(void ***)gr)[5])(gr, tbuf);
-                            int n = *(int *)(row + 8);
-                            char *base = *(char **)(row + 4);
-                            char *item = base + n * 0x10;
-                            int v;
-                            (*(int *)(row + 8)) = n + 1;
-                            *(float *)(item + 4) = *(pa - 1);
-                            *(float *)(item + 8) = *(pb - 1);
-                            *(int *)(item + 0xC) = t - 1;
-                            v = ((int (*)(void *, void *))fn_802B110C)((void *)fn_802B0628, tex);
-                            *(int *)item = v;
-                            if (v == -2)
-                                Abend_Panic(sbase + 0xB4, tex);
-                            else if (t == 1 && fn_802CAF8C() != 0 && ((int (*)(void))fn_802B06D4)() == 0)
-                                Abend_Panic(sbase + 0xD8, tex);
-                            pa++; pb++; t++;
+                if ((((void *(*)(void *, char *))((void **)*(void ***)mat)[23])(mat, lbl_8055CDA0) ? 1 : 0) != 0) {
+                    void *mat_g = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
+                    void *gr = ((void *(*)(void *, char *))((void **)*(void ***)mat_g)[23])(mat_g, lbl_8055CD98);
+                    void *mat2 = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
+                    int id = ((int (*)(void *))((void **)*(void ***)mat2)[2])(mat2);
+                    char *row = *(char **)(obj + 0xC) + ((*(int *)(obj + 0x10))++ * 0x80);
+                    float arrB[2] = { 0.2f, 0.05f };
+                    float arrA[2] = { 0.2f, 0.05f };
+                    if (arg1 != 0) {
+                        arrA[0] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x6C);
+                        arrA[1] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x78);
+                        arrB[0] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x84);
+                        arrB[1] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x90);
+                    }
+                    ((void (*)(void *, char *, char *))((void **)*(void ***)gr)[6])(gr, sbase + 0x9C, sbase + 0xA8);
+                    *(int *)(row + 0x7C) = ((int (*)(void))fn_802B0628)();
+                    {
+                        int t = 1;
+                        char tbuf[0x10];
+                        float *pa = &arrA[1];
+                        float *pb = &arrB[1];
+                        while (1) {
+                            boundedSprintf(tbuf, 0x10, lbl_8055CD90, t);
+                            if (((int (*)(void *, char *))((void **)*(void ***)gr)[3])(gr, tbuf) == 0) {
+                                break;
+                            }
+                            {
+                                void *tex = ((void *(*)(void *, char *))((void **)*(void ***)gr)[5])(gr, tbuf);
+                                int n = *(int *)(row + 8);
+                                char *base = *(char **)(row + 4);
+                                char *item = base + n * 0x10;
+                                int v;
+                                float fb;
+                                *(int *)(row + 8) = n + 1;
+                                fb = *(pb - 1);
+                                *(float *)(item + 4) = *(pa - 1);
+                                *(float *)(item + 8) = fb;
+                                *(int *)(item + 0xC) = t - 1;
+                                v = ((int (*)(void *, void *))fn_802B110C)((void *)fn_802B0628, tex);
+                                *(int *)item = v;
+                                if (*(int *)item == -2) {
+                                    Abend_Panic(sbase + 0xB4, tex);
+                                }
+                                if (t == 1 && *(int *)item != -2 && fn_802CAF8C() != 0 && ((int (*)(void))fn_802B06D4)() == 0) {
+                                    Abend_Panic(sbase + 0xD8, tex);
+                                }
+                                pa++;
+                                pb++;
+                                t++;
+                            }
                         }
                     }
+                    *(int *)(row + 0x70) = id;
+                    memset(row + 0x74, 0, 8);
+                    *(int *)(row + 0x78) = ((int (*)(void *, char *, int))((void **)*(void ***)gr)[8])(gr, sbase + 0x118, 2);
+                    *(int *)(row + 0x74) = ((int (*)(void *, char *, int))((void **)*(void ***)gr)[8])(gr, sbase + 0x130, 0);
+                } else {
+                    Abend_Panic(lbl_8034A210, buf);
                 }
-                *(int *)(row + 0x70) = id;
-                memset(row + 0x74, 0, 8);
-                *(int *)(row + 0x78) = ((int (*)(void *, char *, int))((void **)*(void ***)gr)[8])(gr, sbase + 0x118, 2);
-                *(int *)(row + 0x74) = ((int (*)(void *, char *, int))((void **)*(void ***)gr)[8])(gr, sbase + 0x130, 0);
                 idx++;
             }
-            if (*(int *)(obj + 0x10) == 0)
-                Abend_Panic(sbase + 0x158, *(void **)(obj + 0xA3C));
+            if (*(int *)(obj + 0x10) == 0) {
+                Abend_Panic(lbl_8034A1F0, *(void **)(obj + 0xA3C));
+            }
             *(void **)(obj + 0xA3C) = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[5])(arg0, lbl_8055CDB0);
-            ((void (*)(void *, char *, void *))((void **)*(void ***)arg0)[6])(arg0, sbase + 0x1CC, 0);
+            ((void (*)(void *, char *, void *))((void **)*(void ***)arg0)[6])(arg0, lbl_8034A264, 0);
             *(int *)(obj + 4) = ((int (*)(void))fn_802B0628)();
-            ((void (*)(void *, char *, char *))((void **)*(void ***)arg0)[6])(arg0, sbase + 0x1C0, sbase + 0x1B0);
+            ((void (*)(void *, char *, char *))((void **)*(void ***)arg0)[6])(arg0, lbl_8034A258, lbl_8034A248);
             {
                 int v = ((int (*)(void))fn_802B0628)();
                 *(int *)(obj + 8) = v;
-                if (v == -2)
+                if (v == -2) {
                     *(int *)(obj + 8) = *(int *)(obj + 4);
+                }
             }
         }
         {
-            int c = tbl[1];
-            tbl[1] = c + 1;
-            ((void **)tbl[0])[c] = obj;
+            int c = ((int *)&gEntryList)[1];
+            ((int *)&gEntryList)[1] = c + 1;
+            ((void **)gEntryList)[c] = obj;
         }
     }
 }
@@ -749,13 +757,10 @@ extern float fn_801DCF48(int, float, float);
 #pragma push
 #pragma processor 750
 void fn_802B1758(void *arg0) {
-char *__repair_addr;
-
-    union { int state; void *node; int i; } v;
-    register int cacheCount;
-    register void *cache;
-    register char *entry;
-    register unsigned offset;
+    int cacheCount;
+    void *cache;
+    char *entry;
+    unsigned offset;
     float setupA[3];
     float setupB[3];
     int sign;
@@ -766,11 +771,11 @@ char *__repair_addr;
     float x;
     unsigned short values[14];
 
-    v.node = *(void **)((char *)arg0 + 0x934);
-__repair_addr = (char *)((char *)arg0 + 4);
-
-    if (v.node != 0 && *(int *)(__repair_addr) != -2) {
-        v.state = *(int *)((char *)arg0 + 4);
+    if (*(void **)((char *)arg0 + 0x934) != 0 && *(int *)((char *)arg0 + 4) != -2) {
+        void *v_node_a1;
+        int v_i_a1;
+        int v_state_a1;
+        v_state_a1 = *(int *)((char *)arg0 + 4);
         setupA[2] = lbl_80564BD0;
         setupA[0] = lbl_80564BD0 / (lbl_80564BD4 * lbl_80564BB8);
         setupA[1] = lbl_80564BD8;
@@ -778,34 +783,36 @@ __repair_addr = (char *)((char *)arg0 + 4);
         fn_802DAA18();
         fn_802C28C0();
         fn_802C8BD0();
-        fn_802DC3C0(v.state);
+        fn_802DC3C0(v_state_a1);
 
         cache = *(void **)((char *)arg0 + 0x318);
         cacheCount = *(int *)((char *)arg0 + 0x31C);
-        v.node = *(void **)((char *)arg0 + 0x934);
-        while (v.node) {
-            fn_802DC464(cache, cacheCount, *(void **)v.node, *(int *)((char *)v.node + 4));
-            v.node = *(void **)((char *)v.node + 0xC);
+        v_node_a1 = *(void **)((char *)arg0 + 0x934);
+        while (v_node_a1) {
+            CpuLight_DrawFadeFans(cache, cacheCount, *(void **)v_node_a1, *(int *)((char *)v_node_a1 + 4));
+            v_node_a1 = *(void **)((char *)v_node_a1 + 0xC);
         }
-        v.i = 0;
+        v_i_a1 = 0;
         offset = 0;
-        while (v.i < *(int *)((char *)arg0 + 0x328)) {
+        while (v_i_a1 < *(int *)((char *)arg0 + 0x328)) {
             entry = (char *)*(void **)((char *)arg0 + 0x324) + offset;
             setupA[2] = *(float *)(entry + 4);
             fn_802DA704(1, setupA, 1);
             fn_802DAA18();
-            fn_802DC464(cache, cacheCount, *(void **)entry, *(unsigned short *)*(void **)entry + 1);
+            CpuLight_DrawFadeFans(cache, cacheCount, *(void **)entry, *(unsigned short *)*(void **)entry + 1);
             offset += 8;
-            v.i++;
+            v_i_a1++;
         }
-        fn_802DC440();
-        fn_802C8D74();
+        CpuLight_ResetVideoState();
+        DrawList_RestoreNormalMode();
     }
 
     if (*(unsigned char *)arg0 != 0) {
-        v.state = *(int *)((char *)arg0 + 8);
-        if (v.state != -2) {
-            if (v.state == *(int *)((char *)arg0 + 4))
+        int v_state_a2;
+        v_state_a2 = *(int *)((char *)arg0 + 8);
+        if (v_state_a2 != -2) {
+            int v_i_a2;
+            if (v_state_a2 == *(int *)((char *)arg0 + 4))
                 setupB[0] = lbl_80564BD0 / (lbl_80564BD4 * lbl_80564BB8);
             else
                 setupB[0] = lbl_80564BDC / (lbl_80564BD4 * lbl_80564BB8);
@@ -815,7 +822,7 @@ __repair_addr = (char *)((char *)arg0 + 4);
             fn_802DAA18();
             fn_802C28C0();
             fn_802C8BD0();
-            fn_802DC3C0(v.state);
+            fn_802DC3C0(v_state_a2);
 
             {
                 float t = lbl_80564BD4 * lbl_80564BB8;
@@ -823,10 +830,10 @@ __repair_addr = (char *)((char *)arg0 + 4);
                 radius = lbl_80564BE0 + radius;
             }
             point = lbl_804BE190;
-            for (v.i = 0; v.i < 4; v.i++) {
-                sign = (v.i & 1) ? -1 : 1;
+            for (v_i_a2 = 0; v_i_a2 < 4; v_i_a2++) {
+                sign = (v_i_a2 & 1) ? -1 : 1;
                 x = (float)sign * radius;
-                sign = (v.i & 2) ? -1 : 1;
+                sign = (v_i_a2 & 2) ? -1 : 1;
                 z = (float)sign * radius;
                 y = fn_801DCF48(0, x, z);
                 point[0] = x;
@@ -837,10 +844,10 @@ __repair_addr = (char *)((char *)arg0 + 4);
 
             radius = lbl_80564BE8 * lbl_80564BB8;
             point = (float *)((char *)lbl_804BE190 + 0x30);
-            for (v.i = 4; v.i < 8; v.i++) {
-                sign = (v.i & 1) ? -1 : 1;
+            for (v_i_a2 = 4; v_i_a2 < 8; v_i_a2++) {
+                sign = (v_i_a2 & 1) ? -1 : 1;
                 x = radius * (float)sign;
-                sign = (v.i & 2) ? -1 : 1;
+                sign = (v_i_a2 & 2) ? -1 : 1;
                 z = radius * (float)sign;
                 y = fn_801DCF48(0, x, z);
                 point[0] = x;
@@ -866,9 +873,9 @@ __repair_addr = (char *)((char *)arg0 + 4);
                 values[12] = *p++;
                 values[13] = *p++;
             }
-            fn_802DC464(lbl_804BE190, 8, values, 0xE);
-            fn_802DC440();
-            fn_802C8D74();
+            CpuLight_DrawFadeFans(lbl_804BE190, 8, values, 0xE);
+            CpuLight_ResetVideoState();
+            DrawList_RestoreNormalMode();
         }
     }
     *(int *)((char *)arg0 + 0x328) = 0;

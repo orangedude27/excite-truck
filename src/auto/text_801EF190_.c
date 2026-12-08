@@ -39,7 +39,7 @@ float fn_801EF190(int boundsId) {
 #pragma scheduling on
 void **createXrayContext(void **arg0, void *arg1) {
     Lbl801EF *L = (Lbl801EF *)lbl_8033A380;
-    *arg0 = operatorNew(0x4C, (const char *)&lbl_8033A380);
+    *arg0 = operatorNew(0x4C, &L->s0[0]);
     *(void **)*arg0 = fn_802C6FC0(arg1, 0, 0);
     *((float *)*arg0 + 9) = -1.0f;
     *((void **)*arg0 + 1) = fn_802C6FC0(L->s10, 0, 0);
@@ -91,7 +91,7 @@ int *destroyXrayContext(int *contextPtr, int freeContext) {
 extern float lbl_80562EE4;
 extern float lbl_80562EF0, lbl_80562EF4, lbl_80562EF8, lbl_80562EFC, lbl_80562F00;
 extern void fn_80015A20(void *, Vec801EF *);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern void MRModel_SetInstanceTransform(void *, void *);
 extern void fn_801E3440(Vec801EF *, void *, Matrix801EF *);
 extern void fn_801E353C(void *, float);
@@ -105,85 +105,106 @@ extern float cos(float);
 extern float sin(float);
 #pragma push
 #pragma processor 750
-void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2) {
-    void **arg0 = (void **)p0;
-    Matrix801EF *arg2 = (Matrix801EF *)p2;
-    Matrix801EF m;
-    Vec801EF a, b, d, zv, R[3], S[3], out[3];
-    float scale = *(float *)((char *)arg0 + 0x20);
-    float k = lbl_80562EF0 * -scale;
-    float s, r, f31;
-    m = *arg2;
-    m.pos.x += arg1->x.z * k;
-    m.pos.y += arg1->x.x * k;
-    m.pos.z += arg1->x.y * k;
-    if (scale > lbl_80562EE4) {
-        zv.x = lbl_80562EE4; zv.y = lbl_80562EF4; zv.z = lbl_80562EE4;
-        fn_80015A20(&d, &zv);
-        fn_80015B20(&m, &d, &m);
-    }
-    MRModel_SetInstanceTransform(arg0[0], &m);
-    a.x = m.pos.y + m.y.x * lbl_80562EFC;
-    a.y = m.pos.z + m.y.y * lbl_80562EFC;
-    a.z = m.pos.x + m.y.z * lbl_80562EFC;
-    fn_801E3440(&b, arg0[1], arg1);
-    d.x = a.x - b.x; d.y = a.y - b.y; d.z = a.z - b.z;
-    PSVECNormalize(&d, &d);
-    s = scale * PSVECDotProduct(&d, &arg1->x);
-    r = (float)fn_8002EFB0(s, PSVECDotProduct(&d, &arg1->y));
-    f31 = lbl_80562EF8;
-    fn_801E353C(arg0[1], scale * r - scale * f31);
-    a.x = m.pos.y + m.y.x * lbl_80562F00;
-    a.y = m.pos.z + m.y.y * lbl_80562F00;
-    a.z = m.pos.x + m.y.z * lbl_80562F00;
-    fn_801E3440(&b, arg0[2], arg1);
-    d.x = a.x - b.x; d.y = a.y - b.y; d.z = a.z - b.z;
-    PSVECNormalize(&d, &d);
-    s = scale * PSVECDotProduct(&d, &arg1->x);
-    r = (float)fn_8002EFB0(s, PSVECDotProduct(&d, &arg1->y));
-    f31 = scale * r;
-    fn_801E353C(arg0[2], f31);
-    fn_801E3440(&b, arg0[5], arg1);
-    fn_801E3440(&a, arg0[4], arg1);
-    d.x = a.x - b.x; d.y = a.y - b.y; d.z = a.z - b.z;
-    PSVECNormalize(&d, &d);
-    {
-        float f24 = PSVECDotProduct(&d, &arg1->y);
-        float dotx = PSVECDotProduct(&d, &arg1->x);
-        float fv = -scale * (float)fn_8002EFB0(scale * dotx, f24);
-        fn_801E353C(arg0[5], fv - f31);
-        fn_801E353C(arg0[4], fv);
-    }
-    fn_801E3440(&b, arg0[3], arg1);
-    fn_801E3440(&a, arg0[6], arg1);
-    d.x = a.x - b.x; d.y = a.y - b.y; d.z = a.z - b.z;
-    {
-        float f25 = PSVECDotProduct(&d, &arg1->y) / *(float *)((char *)arg0 + 0x1C);
-        float cc = cos(-f31);
-        float ss = sin(-f31);
-        float e4 = lbl_80562EE4, eC = lbl_80562EEC;
-        R[0].x = cc; R[0].y = ss; R[0].z = e4;
-        R[1].x = -ss; R[1].y = cc; R[1].z = e4;
-        R[2].x = e4; R[2].y = e4; R[2].z = eC;
-        S[0].x = eC; S[0].y = e4; S[0].z = e4;
-        S[1].x = e4; S[1].y = f25; S[1].z = e4;
-        S[2].x = e4; S[2].y = e4; S[2].z = eC;
-        out[0].x = dotProduct3(R[0].x, S[0].x, R[1].x, S[0].y, R[2].x, S[0].z);
-        out[1].x = dotProduct3(R[0].x, S[1].x, R[1].x, S[1].y, R[2].x, S[1].z);
-        out[2].x = dotProduct3(R[0].x, S[2].x, R[1].x, S[2].y, R[2].x, S[2].z);
-        out[0].y = dotProduct3(R[0].y, S[0].x, R[1].y, S[0].y, R[2].y, S[0].z);
-        out[1].y = dotProduct3(R[0].y, S[1].x, R[1].y, S[1].y, R[2].y, S[1].z);
-        out[2].y = dotProduct3(R[0].y, S[2].x, R[1].y, S[2].y, R[2].y, S[2].z);
-        out[0].z = dotProduct3(R[0].z, S[0].x, R[1].z, S[0].y, R[2].z, S[0].z);
-        out[1].z = dotProduct3(R[0].z, S[1].x, R[1].z, S[1].y, R[2].z, S[1].z);
-        out[2].z = dotProduct3(R[0].z, S[2].x, R[1].z, S[2].y, R[2].z, S[2].z);
-    }
-    fn_801E35D4(arg0[3], out);
-    fn_801E34E4(arg0[1], arg1);
-    fn_801E34E4(arg0[2], arg1);
-    fn_801E34E4(arg0[5], arg1);
-    fn_801E34E4(arg0[3], arg1);
-    fn_801E34E4(arg0[4], arg1);
+void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
+{
+  void **arg0 = (void **) p0;
+  Vec801EF d;
+  Matrix801EF *arg2 = (Matrix801EF *) p2;
+  Matrix801EF m;
+  Vec801EF zv;
+  Vec801EF a;
+  Vec801EF S[3];
+  Vec801EF b;
+  Vec801EF out[3];
+  Vec801EF R[3];
+  float scale = *((float *) (((char *) ((void **) p0)) + 0x20));
+  float k = (-scale) * lbl_80562EF0;
+  float s;
+  float r;
+  float f31;
+  void **temp;
+  m = *arg2;
+  m.pos.x += arg1->x.x * k;
+  m.pos.y += arg1->x.y * k;
+  m.pos.z += arg1->x.z * k;
+  if ((((((scale + 1) - 1) - 1) + 1) + 1) > ((((((0, ((lbl_80562EE4 - (-1)) + -1) - ((0, 1)))) + 1) - 1) + 1) + 1))
+  {
+    zv.x = lbl_80562EE4; zv.y = lbl_80562EF4; zv.z = lbl_80562EE4;
+    fn_80015A20(&d, &zv);
+    mat33Mul(&m, &d, &m);
+  }
+  temp = (void **) p0;
+  MRModel_SetInstanceTransform(temp[0], &m);
+  a.x = m.pos.x + (m.y.x * lbl_80562EFC);
+  a.y = m.pos.y + (m.y.y * lbl_80562EFC);
+  a.z = m.pos.z + (m.z.y * lbl_80562EFC);
+  fn_801E3440(&b, ((void **) p0)[1], arg1);
+  d.x = a.x - b.x;
+  d.y = a.y - b.y;
+  d.z = a.z - b.z;
+  PSVECNormalize(&d, &d);
+  s = scale * PSVECDotProduct(&d, &arg1->x);
+  r = (float) fn_8002EFB0(s, PSVECDotProduct(&d, &arg1->y));
+  f31 = lbl_80562EF8;
+  fn_801E353C(((void **) p0)[1], (r * scale) - (scale * f31));
+  a.x = m.pos.x + (m.y.x * lbl_80562F00);
+  a.y = (m.y.y * lbl_80562F00) + m.pos.y;
+  a.z = m.pos.z + (m.z.y * lbl_80562F00);
+  fn_801E3440(&b, ((void **) p0)[2], arg1);
+  d.x = a.x - b.x;
+  d.y = a.y - b.y;
+  d.z = a.z - b.z;
+  PSVECNormalize(&d, &d);
+  s = scale * PSVECDotProduct(&d, &arg1->x);
+  r = (float) fn_8002EFB0(s, PSVECDotProduct(&d, &arg1->y));
+  f31 = r * scale;
+  fn_801E353C(((void **) p0)[2], f31);
+  fn_801E3440(&b, ((void **) p0)[5], arg1);
+  fn_801E3440(&a, ((void **) p0)[4], arg1);
+  d.x = a.x - b.x;
+  d.y = a.y - b.y;
+  d.z = a.z - b.z;
+  PSVECNormalize(&d, &d);
+  {
+    float f24 = PSVECDotProduct(&d, &arg1->y);
+    float dotx = PSVECDotProduct(&d, &arg1->x);
+    float fv = (-scale) * ((float) fn_8002EFB0(scale * dotx, f24));
+    fn_801E353C(arg0[5], fv - f31);
+    fn_801E353C(arg0[4], fv);
+  }
+  fn_801E3440(&b, ((void **) p0)[3], arg1);
+  fn_801E3440(&a, ((void **) p0)[6], arg1);
+  d.x = a.x - b.x;
+  d.y = a.y - b.y;
+  d.z = a.z - b.z;
+  {
+    float f25 = PSVECDotProduct(&d, &arg1->y) / (*((float *) (((char *) arg0) + 0x1C)));
+    float cc = cos(-f31);
+    float ss = sin(-f31);
+    float e4 = lbl_80562EE4;
+    float eC = lbl_80562EEC;
+    R[0].x = cc; R[0].y = ss; R[0].z = e4;
+    R[1].x = -ss; R[1].y = cc; R[1].z = e4;
+    R[2].x = e4; R[2].y = e4; R[2].z = eC;
+    S[0].x = eC; S[0].y = e4; S[0].z = e4;
+    S[1].x = e4; S[1].y = f25; S[1].z = e4;
+    S[2].x = e4; S[2].y = e4; S[2].z = eC;
+    out[0].x = dotProduct3(R[0].x, S[0].x, R[1].x, S[0].y, R[2].x, S[0].z);
+    out[1].x = (unsigned int) dotProduct3(R[0].x, S[1].x, R[1].x, S[1].y, R[2].x, S[1].z);
+    out[2].x = dotProduct3(R[0].x, S[2].x, R[1].x, (0, S[2].y), R[2].x, S[2].z);
+    out[0].y = dotProduct3(R[0].y, S[0].x, R[1].y, S[0].y, R[2].y, S[0].z);
+    out[1].y = dotProduct3(R[0].y, S[1].x, R[1].y, S[1].y, R[2].y, S[1].z);
+    out[2].y = dotProduct3(R[0].y, (0, S[2].x), R[1].y, S[2].y, R[2].y, S[2].z);
+    out[0].z = dotProduct3(R[0].z, S[0].x, R[1].z, S[0].y, R[2].z, S[0].z);
+    out[1].z = dotProduct3(R[0].z, S[1].x, R[1].z, S[1].y, R[2].z, S[1].z);
+    out[2].z = dotProduct3(R[0].z, S[2].x, R[1].z, S[2].y, R[2].z, S[2].z);
+  }
+  fn_801E35D4(((void **) p0)[3], out);
+  fn_801E34E4(((void **) p0)[1], arg1);
+  fn_801E34E4(((void **) p0)[2], arg1);
+  fn_801E34E4(((void **) p0)[5], arg1);
+  fn_801E34E4(((void **) p0)[3], arg1);
+  fn_801E34E4(((void **) p0)[4], arg1);
 }
 #pragma pop
 

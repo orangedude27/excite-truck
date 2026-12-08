@@ -626,108 +626,107 @@ void fn_801D3E8C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
         }
     }
 }
-void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *arg5, int arg6) {
-    float fa;
-    float fb;
-    float fc;
-    float fd;
-    float fe;
-    int temp_r21;
-    int temp_r22;
-    int temp_r23;
-    int temp_r24;
-    int temp_r25;
-    int temp_r26;
-    int temp_r27;
-    int temp_r12;
-    int temp_r11;
-    int temp_r7;
-    int temp_r6;
-    int temp_r4;
-    int temp_r4_2;
-    int temp_r5;
-    int temp_r6_2;
-    int r0;
-    int zero;
-    int t0;
-    int t1;
-    int t2;
-    int t3;
-
-    temp_r7 = 0;
-    temp_r11 = ((int *)arg3)[0];
-    temp_r27 = ((int *)arg3)[1];
-    temp_r26 = ((int *)arg3)[2];
-    temp_r25 = ((int *)arg3)[3];
-    temp_r24 = ((int *)arg3)[4];
-    temp_r23 = ((int *)arg3)[5];
-    temp_r22 = ((int *)arg3)[6];
-    temp_r21 = ((int *)arg3)[7];
-    zero = ((int *)arg3)[8];
-    r0 = ((int *)arg3)[9];
-    temp_r12 = ((int *)arg3)[10];
-    temp_r6 = ((int *)arg3)[11];
-
-    *(int *)((char *)arg0 + 0x1EC) = arg1;
-    temp_r4 = *(int *)((char *)arg5 + 0x28);
-    *(int *)((char *)arg0 + 0x1F4) = temp_r11;
-    fc = *(float *)((char *)arg5 + 0);
-    *(int *)((char *)arg0 + 0x1F0) = arg2;
-    t0 = *(int *)((char *)arg5 + 0x24);
-    *(int *)((char *)arg0 + 0x1F8) = temp_r27;
-    fb = *(float *)((char *)arg5 + 4);
-    *(int *)((char *)arg0 + 0x1FC) = temp_r26;
-    fa = *(float *)((char *)arg5 + 8);
-    *(int *)((char *)arg0 + 0x200) = temp_r25;
-    fd = *(float *)((char *)arg5 + 0xC);
-    *(int *)((char *)arg0 + 0x204) = temp_r24;
-    fe = *(float *)((char *)arg5 + 0x10);
-    *(int *)((char *)arg0 + 0x208) = temp_r23;
-    *(int *)((char *)arg0 + 0x20C) = temp_r22;
-    *(int *)((char *)arg0 + 0x210) = temp_r21;
-    *(int *)((char *)arg0 + 0x214) = zero;
-    *(int *)((char *)arg0 + 0x218) = r0;
-    *(int *)((char *)arg0 + 0x21C) = temp_r12;
-    *(int *)((char *)arg0 + 0x220) = temp_r6;
-    *(float *)((char *)arg0 + 0x224) = sCurrentGameTime;
-    *(int *)((char *)arg0 + 0x228) = arg6;
-    *(int *)((char *)arg0 + 0x22C) = temp_r7;
-    *(int *)((char *)arg0 + 0x230) = temp_r4;
-    *(float *)((char *)arg0 + 0x234) = fc;
-    *(int *)((char *)arg0 + 0x238) = t0;
-    fn_8017B2D0(arg0, fb, fa, fd, fe);
-    fn_801D4294(arg0, arg5);
-    fa = *(float *)((char *)arg4 + 0);
-    fb = *(float *)((char *)arg4 + 4);
-    fc = *(float *)((char *)arg4 + 8);
-    *(float *)((char *)arg0 + 0x30) = fa;
-    *(float *)((char *)arg0 + 0x34) = fb;
-    *(float *)((char *)arg0 + 0x38) = fc;
-    fn_8017A57C(arg0);
-    t0 = ((int *)arg3)[0];
-    t1 = temp_r27;
-    temp_r6_2 = ((int *)arg3)[8];
-    temp_r5 = ((int *)arg3)[9];
-    temp_r4_2 = ((int *)arg3)[10];
-    t2 = temp_r26;
-    t3 = temp_r25;
-    zero = ((int *)arg3)[11];
-    temp_r24 = temp_r24;
-    t1 = t1;
-    temp_r4 = temp_r4;
-    *(int *)((char *)arg0 + 0x3C) = t0;
-    *(int *)((char *)arg0 + 0x40) = t1;
-    *(int *)((char *)arg0 + 0x44) = t2;
-    *(int *)((char *)arg0 + 0x48) = t3;
-    *(int *)((char *)arg0 + 0x4C) = temp_r24;
-    *(int *)((char *)arg0 + 0x50) = temp_r23;
-    *(int *)((char *)arg0 + 0x54) = temp_r22;
-    *(int *)((char *)arg0 + 0x58) = temp_r21;
-    *(int *)((char *)arg0 + 0x5C) = temp_r6_2;
-    *(int *)((char *)arg0 + 0x60) = temp_r5;
-    *(int *)((char *)arg0 + 0x64) = temp_r4_2;
-    *(int *)((char *)arg0 + 0x68) = zero;
-    updateNodeTransform(arg0, temp_r4_2, temp_r5, temp_r6_2, temp_r21, temp_r22, temp_r23, temp_r24);
+void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *arg5, int arg6)
+{
+  float fa;
+  float fb;
+  float fc;
+  float fd;
+  float fe;
+  int temp_r21;
+  int temp_r22;
+  int temp_r23;
+  int temp_r24;
+  int temp_r25;
+  int temp_r26;
+  int temp_r27;
+  int temp_r12;
+  int temp_r11;
+  int temp_r7;
+  volatile unsigned short temp_r6;
+  int temp_r4;
+  int temp_r4_2;
+  int temp_r5;
+  int temp_r6_2;
+  int r0;
+  int zero;
+  int t0;
+  int t1;
+  int t2;
+  int t3;
+  temp_r27 = ((int *) arg3)[1];
+  temp_r7 = 0;
+  temp_r26 = ((int *) arg3)[2];
+  temp_r25 = ((int *) arg3)[3];
+  temp_r24 = ((int *) arg3)[4];
+  temp_r11 = ((int *) arg3)[0];
+  temp_r22 = ((int *) arg3)[6];
+  temp_r21 = ((int *) arg3)[7];
+  zero = ((int *) arg3)[8];
+  r0 = ((int *) arg3)[9];
+  temp_r23 = ((int *) arg3)[5];
+  temp_r12 = ((int *) arg3)[10];
+  temp_r6 = ((int *) arg3)[11];
+  *((int *) (((char *) arg0) + 0x1EC)) = arg1;
+  temp_r4 = *((int *) (((char *) arg5) + 0x28));
+  *((int *) (((char *) arg0) + 0x1F4)) = temp_r11;
+  fc = *((float *) (((char *) arg5) + 0));
+  *((int *) (((char *) arg0) + 0x1F0)) = arg2;
+  t0 = *((int *) (((char *) arg5) + 0x24));
+  *((int *) (((char *) arg0) + 0x1F8)) = temp_r27;
+  fb = *((float *) (((char *) arg5) + 4));
+  *((int *) (((char *) arg0) + 0x1FC)) = temp_r26;
+  fa = *((float *) (((char *) arg5) + 8));
+  *((int *) (((char *) arg0) + 0x200)) = temp_r25;
+  fd = *((float *) (((char *) arg5) + 0xC));
+  *((int *) (((char *) arg0) + 0x204)) = temp_r24;
+  fe = *((float *) (((char *) arg5) + 0x10));
+  *((int *) (((char *) arg0) + 0x208)) = temp_r23;
+  *((int *) (((char *) arg0) + 0x20C)) = temp_r22;
+  *((int *) (((char *) arg0) + 0x210)) = temp_r21;
+  *((int *) (((char *) arg0) + 0x214)) = zero;
+  *((int *) (((char *) arg0) + 0x218)) = r0;
+  *((int *) (((char *) arg0) + 0x220)) = temp_r6;
+  *((int *) (((char *) arg0) + 0x21C)) = temp_r12;
+  *((float *) (((char *) arg0) + 0x224)) = sCurrentGameTime;
+  *((int *) (((char *) arg0) + 0x228)) = arg6;
+  *((int *) (((char *) arg0) + 0x230)) = temp_r4;
+  *((int *) (((char *) arg0) + 0x22C)) = temp_r7;
+  *((float *) (((char *) arg0) + 0x234)) = fc;
+  *((int *) (((char *) arg0) + 0x238)) = t0;
+  fn_8017B2D0(arg0, fb, fa, fd, fe);
+  fn_801D4294(arg0, arg5);
+  fa = *((float *) (((char *) arg4) + 0));
+  fb = *((float *) (((char *) arg4) + 4));
+  fc = *((float *) (((char *) arg4) + 8));
+  *((float *) (((char *) arg0) + 0x30)) = fa;
+  *((float *) (((char *) arg0) + 0x34)) = fb;
+  *((float *) (((char *) arg0) + 0x38)) = fc;
+  fn_8017A57C(arg0);
+  t0 = ((int *) arg3)[0];
+  t1 = temp_r27;
+  temp_r4_2 = ((int *) arg3)[10];
+  temp_r6_2 = ((int *) arg3)[8];
+  temp_r5 = ((int *) arg3)[9];
+  t2 = temp_r26;
+  t3 = temp_r25;
+  zero = ((int *) arg3)[11];
+  temp_r24 = temp_r24;
+  t1 = t1;
+  temp_r4 = temp_r4;
+  *((int *) (((char *) arg0) + 0x40)) = t1;
+  *((int *) (((char *) arg0) + 0x3C)) = t0;
+  *((int *) (((char *) arg0) + 0x44)) = t2;
+  *((int *) (((char *) arg0) + 0x48)) = t3;
+  *((int *) (((char *) arg0) + 0x4C)) = temp_r24;
+  *((int *) (((char *) arg0) + 0x50)) = temp_r23;
+  *((int *) (((char *) arg0) + 0x54)) = temp_r22;
+  *((int *) (((char *) arg0) + 0x58)) = temp_r21;
+  *((int *) (((char *) arg0) + 0x5C)) = temp_r6_2;
+  *((int *) (((char *) arg0) + 0x60)) = temp_r5;
+  *((int *) (((char *) arg0) + 0x64)) = temp_r4_2;
+  *((int *) (((char *) arg0) + 0x68)) = zero;
+  updateNodeTransform(arg0, temp_r4_2, temp_r5, temp_r6_2 & 0xFF, temp_r21, temp_r22, temp_r23, temp_r24);
 }
 
 #pragma push
@@ -795,14 +794,14 @@ void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *a
 }
 #pragma pop
 
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern void fn_8019F564(void *, void *, float *, void *, float, float, float, float, float, float);
 extern void Abend_Panic(const char *, ...);
 extern float lbl_80562AAC, lbl_80562AB8, lbl_80562ABC, lbl_80562AC4;
 extern char lbl_8033837C[];
 extern int lbl_80333918[];
 #pragma cplusplus on
-extern "C" double fn_8002F234(float);
+extern "C" double mslSqrt(float);
 extern "C" void fn_8019EECC(void *, void *);
 extern "C" void fn_8019F564(void *, void *, float *, void *, float, float, float, float, float, float);
 extern "C" void Abend_Panic(const char *, ...);
@@ -873,7 +872,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
         float xx = x * x;
         float yy = y * y;
         *(unsigned int *)(self + 0x23C) = 0x54554245;
-        *(float *)(self + 0x240) = (float)fn_8002F234(yy + xx);
+        *(float *)(self + 0x240) = (float)mslSqrt(yy + xx);
         resource = *(void **)(self + 0x244);
         if (resource) {
             unsigned char *p = (unsigned char *)resource;
@@ -904,7 +903,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
         float yy = y * y;
         register float xx = x * x;
         *(unsigned int *)(self + 0x23C) = 0x54554245;
-        *(float *)(self + 0x240) = (float)fn_8002F234(yy + xx);
+        *(float *)(self + 0x240) = (float)mslSqrt(yy + xx);
         resource = *(void **)(self + 0x244);
         if (resource) {
             register unsigned char *p = (unsigned char *)resource;
@@ -988,9 +987,6 @@ void fn_801D4598(void *arg0, float farg0)
     float f6;
     float step;
     float f7;
-    float py;
-    float px;
-    float pz;
     PSVECCrossProduct(p + 0x54, p + 0x20C, sp8);
     scale = dot - lbl_80562ACC;
     {
@@ -1005,25 +1001,24 @@ void fn_801D4598(void *arg0, float farg0)
     f7 = (*((float *) (p + 0x124))) * scale;
     f6 = (*((float *) (p + 0x128))) * scale;
     f5 = (*((float *) (p + 0x12C))) * scale;
-    step = lbl_80562AD4;
-    *((float *) (p + 0x124)) = f7;
-    py = *((float *) (p + 0x21C));
-    *((float *) (p + 0x128)) = f6;
-    px = *((float *) (p + 0x218));
-    *((float *) (p + 0x12C)) = f5;
-    pz = *((float *) (p + 0x220));
-    *((float *) (p + 0x124)) = f7 + (sp8[0] * step);
-    *((float *) (p + 0x128)) = f6 + (sp8[1] * step);
-    f5 += sp8[2] * step;
-    *((float *) (p + 0x64)) = py;
-    *((float *) (p + 0x60)) = px;
-    *((float *) (p + 0x68)) = pz;
-    *((float *) (p + 0x12C)) = f5;
+ do { step = lbl_80562AD4; *((float *) (p + 0x124)) = f7; *((float *) (p + 0x128)) = f6; *((float *) (p + 0x12C)) = f5; } while (0);
+    {
+      float py = *((float *) (p + 0x21C));
+      float px = *((float *) (p + 0x218));
+      float pz = *((float *) (p + 0x220));
+      *((float *) (p + 0x124)) = f7 + (sp8[0] * step);
+      *((float *) (p + 0x128)) = f6 + (sp8[1] * step);
+      f5 += sp8[2] * step;
+      *((float *) (p + 0x64)) = py;
+      *((float *) (p + 0x60)) = px;
+      *((float *) (p + 0x68)) = pz;
+      *((float *) (p + 0x12C)) = f5;
+    }
     updateNodeTransform(arg0);
   }
   else
   {
-    fn_801D411C(arg0);
+    resetPhobMotionState(arg0);
   }
 }
 #pragma pop

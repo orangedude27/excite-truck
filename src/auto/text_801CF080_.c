@@ -74,10 +74,15 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
     s32 maxCount;
     s32 node;
     register f32 zero;
+    Vec801CF proj;
     Vec801CF cp;
+    f32 temp;
+    f32 temp2;
 
     if (mtx) {
-        local.x = pos[0] - mtx[9];
+        temp = mtx[9];
+        temp2 = pos[0];
+        local.x = temp2 - temp;
         local.y = pos[1] - mtx[10];
         local.z = pos[2] - mtx[11];
         fn_801CF080_rot((f32 *)&local, mtx);
@@ -89,25 +94,24 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
     maxCount = *count;
     zero = lbl_80562A38;
     n = 0;
-    for (node = 0, nodeOff = 0; (unsigned)node < *(s32 *)(mesh + 4); node++, nodeOff += 0x18) {
+    for (node = 0, nodeOff = 0; (unsigned)node < *(s32 *)(mesh + 4); nodeOff += 0x18, node++) {
         u8 *nd = *(u8 **)mesh + nodeOff;
         register f32 sq;
         f32 rr;
-        s32 t;
+        
         long triOff;
         sq = PSVECSquareDistance((f32 *)nd, (f32 *)&local);
         rr = *(f32 *)(nd + 0xC) + radius;
         if (sq > rr * rr) {
             continue;
         }
-        t = *(s32 *)(nd + 0x10);
-        triOff = t * 0x3C;
-        for (; t < *(s32 *)(nd + 0x14); t++, triOff += 0x3C) {
+        nodeOff = *(s32 *)(nd + 0x10);
+        triOff = nodeOff * 0x3C;
+        for (; nodeOff < *(s32 *)(nd + 0x14); nodeOff++, triOff += 0x3C) {
             u8 *tri = *(u8 **)(mesh + 0x10) + triOff;
             f32 dist = *(f32 *)(tri + 0x14) - PSVECDotProduct((f32 *)&local, (f32 *)(tri + 8));
             f32 ad = -dist;
             f32 *edge;
-            Vec801CF proj;
             f32 p[3][3];
             s32 outs[3];
             f32 d[3];
@@ -150,7 +154,7 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
                 }
                 if (dd >= zero) {
                     outs[nout] = k;
-                    ++nout;
+                    nout++;
                 } else {
                     last = k;
                 }
@@ -170,9 +174,9 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
                 Vec801CF a, b;
                 f32 s = -d[o];
                 f32 dAB, dA, dB;
-                cp.x = proj.x + edge[o * 3] * s;
                 cp.y = proj.y + edge[o * 3 + 1] * s;
                 a = *(Vec801CF *)p[o];
+                cp.x = proj.x + edge[o * 3] * s;
                 nx = (o + 1) % 3;
                 b = *(Vec801CF *)p[nx];
                 cp.z = proj.z + edge[o * 3 + 2] * s;
@@ -206,9 +210,9 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
                     goto next;
                 }
                 s = -d[o];
-                cp.x = proj.x + edge[o * 3] * s;
-                cp.y = proj.y + edge[o * 3 + 1] * s;
                 cp.z = proj.z + edge[o * 3 + 2] * s;
+                cp.y = proj.y + edge[o * 3 + 1] * s;
+                cp.x = proj.x + edge[o * 3] * s;
             }
             if (PSVECSquareDistance((f32 *)&cp, (f32 *)&local) < radius * radius && n < maxCount) {
                 Vec801CF res;
@@ -357,51 +361,69 @@ static inline void Mesh_SwapVec(volatile Vec *v) {
 }
 
 #pragma push
-void fn_801CFA48(void *arg0) {
-    s32 i;
-    s32 off;
-    MeshNode *nodes;
-    Vec *verts;
-    volatile Mesh *mesh = (volatile Mesh *)arg0;
-
-    Mesh_Swap32(&mesh->nodes);
-    Mesh_Swap32(&mesh->nodeCount);
-    Mesh_Swap32(&mesh->verts);
-    Mesh_Swap32(&mesh->vertCount);
-    Mesh_Swap32(&mesh->tris);
-    Mesh_Swap32(&mesh->triCount);
-    nodes = (MeshNode *)((u8 *)arg0 + sizeof(Mesh));
+void fn_801CFA48(void *arg0)
+{
+  volatile Mesh *mesh = (volatile Mesh *) arg0;
+  MeshNode *nodes;
+  Vec *verts;
+  s32 i;
+  s32 off;
+  Mesh_Swap32(&mesh->nodes);
+  Mesh_Swap32(&mesh->nodeCount);
+  Mesh_Swap32(&mesh->verts);
+  Mesh_Swap32(&mesh->vertCount);
+  Mesh_Swap32(&mesh->tris);
+  Mesh_Swap32(&mesh->triCount);
+  nodes = (MeshNode *) (((u8 *) arg0) + (sizeof(Mesh)));
+  {
+    s32 nodeCount = mesh->nodeCount;
+    s32 vertCount = mesh->vertCount;
+    if (mesh || off)
     {
-        s32 nodeCount = mesh->nodeCount;
-        s32 vertCount = mesh->vertCount;
-        mesh->nodes = nodes;
-        verts = (Vec *)(nodes + nodeCount);
-        mesh->verts = verts;
-        mesh->tris = (MeshTri *)(verts + vertCount);
+      mesh->nodes = nodes;
+      verts = (Vec *) (nodes + nodeCount);
+      mesh->verts = verts;
+      mesh->tris = (MeshTri *) (verts + vertCount);
     }
+    else
+    {
+      mesh->nodes = nodes;
+      verts = (Vec *) (nodes + nodeCount);
+      mesh->verts = verts;
+      mesh->tris = (MeshTri *) (verts + vertCount);
+    }
+  }
+  for (i = 0, off = 0; i < mesh->nodeCount; i++, off += sizeof(MeshNode))
+  {
+    volatile MeshNode *node = (volatile MeshNode *) (((u8 *) mesh->nodes) + off);
+    Mesh_SwapVec(&node->center);
+    Mesh_Swap32(&node->radius);
+    Mesh_Swap32(&node->triStart);
+    Mesh_Swap32(&node->triEnd);
+  }
 
-    for (i = 0, off = 0; i < mesh->nodeCount; i++, off += sizeof(MeshNode)) {
-        volatile MeshNode *node = (volatile MeshNode *)((u8 *)mesh->nodes + off);
-        Mesh_SwapVec(&node->center);
-        Mesh_Swap32(&node->radius);
-        Mesh_Swap32(&node->triStart);
-        Mesh_Swap32(&node->triEnd);
+  for (i = 0, off = 0; i < mesh->vertCount; i++, off += sizeof(Vec))
+  {
+    Mesh_SwapVec((volatile Vec *) (((u8 *) mesh->verts) + off));
+  }
+
+  for (i = 0, off = 0; i < mesh->triCount; i++, off += sizeof(MeshTri))
+  {
+    volatile MeshTri *tri = (0, (volatile MeshTri *) (((u8 *) mesh->tris) + off));
+    Mesh_Swap16(&tri->edgeFlags);
+    Mesh_Swap16(&tri->vidx[0]);
+    if (1)
+    {
+      Mesh_SwapVec(&tri->edgeNormal[0]);
+      Mesh_Swap16(&tri->vidx[1]);
     }
-    for (i = 0, off = 0; i < mesh->vertCount; i++, off += sizeof(Vec)) {
-        Mesh_SwapVec((volatile Vec *)((u8 *)mesh->verts + off));
-    }
-    for (i = 0, off = 0; i < mesh->triCount; i++, off += sizeof(MeshTri)) {
-        volatile MeshTri *tri = (volatile MeshTri *)((u8 *)mesh->tris + off);
-        Mesh_Swap16(&tri->edgeFlags);
-        Mesh_Swap16(&tri->vidx[0]);
-        Mesh_SwapVec(&tri->edgeNormal[0]);
-        Mesh_Swap16(&tri->vidx[1]);
-        Mesh_SwapVec(&tri->edgeNormal[1]);
-        Mesh_Swap16(&tri->vidx[2]);
-        Mesh_SwapVec(&tri->edgeNormal[2]);
-        Mesh_SwapVec(&tri->normal);
-        Mesh_Swap32(&tri->planeDist);
-    }
+    Mesh_SwapVec(&tri->edgeNormal[1]);
+    Mesh_Swap16(&tri->vidx[2]);
+    Mesh_SwapVec(&tri->edgeNormal[2]);
+    Mesh_SwapVec(&tri->normal);
+    Mesh_Swap32(&tri->planeDist);
+  }
+
 }
 #pragma pop
 
@@ -449,6 +471,7 @@ void fn_801CFF18(void *arg0, float *arg1)
   float tx;
   float threshold;
   float new_var;
+  unsigned int pad;
   int offset;
   int i;
   if (arg1 != 0)
@@ -488,7 +511,7 @@ void fn_801CFF18(void *arg0, float *arg1)
   tx = ((float *) m)[9];
   ty = ((float *) m)[10];
   tz = ((float *) m)[11];
-  threshold = 0.0f;
+  threshold = lbl_80562A38;
   for (i = 0, offset = 0; i < (*((int *) (((char *) arg0) + 0x14))); offset += 0x3C, i++)
   {
     char *index = ((char *) (*((void **) (((char *) arg0) + 0x10)))) + offset;
@@ -496,13 +519,24 @@ void fn_801CFF18(void *arg0, float *arg1)
     int j;
     for (j = 0; j < 3; j++)
     {
-      int indexValue = *((short *) (index - -2));
+      int indexValue = *((short *) (index - (-2)));
       char *vertices = *((char **) (((char *) arg0) + 8));
       float *src = (float *) (vertices + (indexValue * 0xC));
       float *matrix = (float *) m;
       if (dst == src)
       {
-        float m10, x, m00, y, m11, m20, z, m01, m21, m02, m12, m22;
+        float m10;
+        float x;
+        float m00;
+        float y;
+        float m11;
+        float m20;
+        float z;
+        float m01;
+        float m21;
+        float m02;
+        float m12;
+        float m22;
         m10 = matrix[3];
         y = src[1];
         m00 = matrix[0];
@@ -521,7 +555,12 @@ void fn_801CFF18(void *arg0, float *arg1)
       }
       else
       {
-        float y, x, m00, m10, m20, z;
+        float y;
+        float x;
+        float m00;
+        float m10;
+        float m20;
+        float z;
         m10 = matrix[3];
         y = src[1];
         m00 = matrix[0];
@@ -530,8 +569,8 @@ void fn_801CFF18(void *arg0, float *arg1)
         z = src[2];
         new_var = matrix[8];
         dst[0] = (z * m20) + ((x * m00) + (y * m10));
-        dst[1] = ((matrix[4] * src[1]) + (matrix[1] * src[0])) + (matrix[7] * src[2]);
-        dst[2] = ((matrix[5] * src[1]) + (matrix[2] * src[0])) + (new_var * src[2]);
+        dst[1] = ((src[1] * matrix[4]) + (matrix[1] * src[0])) + (matrix[7] * src[2]);
+        dst[2] = ((matrix[5] * src[1]) + (matrix[2] * src[0])) + (src[2] * new_var);
       }
       dst[0] += tx;
       dst[1] += ty;

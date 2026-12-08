@@ -17,7 +17,7 @@ extern int __fpclassifyd(double);
 double __dec2num(const decimal *dec) {
     const decimal *d = dec;
     unsigned char *end;
-    short exp;
+    int exp;
     double nan_code;
     double num;
     double trend;
@@ -38,6 +38,7 @@ double __dec2num(const decimal *dec) {
     case 'N':
         *(unsigned long long *)&nan_code = 0x7FF0000000000000ULL;
         if (d->sign) {
+            *(volatile unsigned long *)((char *)&nan_code + 4) = 0;
             *(unsigned long long *)&nan_code |= 0x8000000000000000ULL;
         }
         *(unsigned long long *)&nan_code |= 0x0008000000000000ULL;
@@ -51,8 +52,8 @@ double __dec2num(const decimal *dec) {
             *p = *p - '0';
             p++;
         }
-        exp = temp.exp + temp.sig.length - 1;
-        temp.exp = exp;
+        temp.exp += temp.sig.length - 1;
+        exp = temp.exp;
         __str2dec(&max, lbl_802ED878 + 0xB8, 308);
         if (__less_dec(&max, &temp)) {
             return copysign((double)*(float *)&lbl_80558DB4, d->sign == 0 ? lbl_80560578 : lbl_80560580);
@@ -60,9 +61,9 @@ double __dec2num(const decimal *dec) {
         num = (double)temp.sig.text[0];
         p = temp.sig.text + 1;
         while (p < end) {
-            int chunk = (end - p) % 8;
-            int val = 0;
+            unsigned long val = 0;
             int i;
+            int chunk = (end - p) % 8;
             double scaled;
             double sum;
             if (chunk == 0) {
@@ -73,7 +74,7 @@ double __dec2num(const decimal *dec) {
             }
             scaled = num * lbl_802FE660[chunk - 1];
             sum = scaled + (double)val;
-            if (val != 0 && sum == scaled) {
+            if (val != 0 && scaled == sum) {
                 break;
             }
             num = sum;
@@ -84,56 +85,61 @@ double __dec2num(const decimal *dec) {
         } else {
             num *= fn_8002EFBC(lbl_80560588, (double)exp);
         }
-        num = ldexp(num, exp);
+        *(volatile double *)&num = ldexp(num, exp);
     }
     if (__fpclassifyd(num) == 2) {
-        num = lbl_80560590;
+        *(volatile double *)&num = lbl_80560590;
     }
-    __num2dec_internal(&mid, num);
-    if (!__equals_dec(&mid, &temp)) {
-        int adjust;
-        adjust = __less_dec(&mid, &temp);
-        trend = num;
-        for (;;) {
-            if (adjust) {
-                *(unsigned long long *)&trend += 1;
-                if (__fpclassifyd(trend) == 2) {
-                    break;
-                }
-            } else {
-                *(unsigned long long *)&trend -= 1;
+    {
+        int adjust = 0;
+        __num2dec_internal(&mid, num);
+        if (!__equals_dec(&mid, &temp)) {
+            if (__less_dec(&mid, &temp)) {
+                adjust = 1;
             }
-            __num2dec_internal(&high, trend);
-            if (!adjust || __less_dec(&high, &temp)) {
-                if (!adjust && !__less_dec(&temp, &high)) {
-                    double tmp;
-                    low = mid;
+            trend = num;
+            for (;;) {
+                if (adjust) {
+                    *(unsigned long long *)&trend += 1;
+                    if (__fpclassifyd(trend) == 2) {
+                        goto done;
+                    }
+                } else {
+                    *(unsigned long long *)&trend -= 1;
+                }
+                __num2dec_internal(&high, trend);
+                if (!adjust || __less_dec(&high, &temp)) {
+                    if (!adjust && !__less_dec(&temp, &high)) {
+                        double tmp;
+                        low = mid;
+                        mid = high;
+                        high = low;
+                        tmp = num;
+                        *(volatile double *)&num = trend;
+                        trend = tmp;
+                        goto check;
+                    }
                     mid = high;
-                    high = low;
-                    tmp = num;
-                    num = trend;
-                    trend = tmp;
-                    goto check;
+                    *(volatile double *)&num = trend;
+                    continue;
                 }
-                mid = high;
-                num = trend;
-                continue;
-            }
-        check:
-            __minus_dec(&low, &temp, &mid);
-            __minus_dec(&diff, &high, &temp);
-            if (__equals_dec(&low, &diff)) {
-                if (((int *)&num)[1] & 1) {
-                    num = trend;
+            check:
+                __minus_dec(&low, &temp, &mid);
+                __minus_dec(&diff, &high, &temp);
+                if (__equals_dec(&low, &diff)) {
+                    if (((int *)&num)[1] & 1) {
+                        *(volatile double *)&num = trend;
+                    }
+                } else if (!__less_dec(&low, &diff)) {
+                    *(volatile double *)&num = trend;
                 }
-            } else if (!__less_dec(&low, &diff)) {
-                num = trend;
+                break;
             }
-            break;
         }
     }
+done:
     if (temp.sign) {
-        num = -num;
+        *(volatile double *)&num = -num;
     }
     return num;
 }

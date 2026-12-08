@@ -1,13 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_8055DDF8;
-extern unsigned int lbl_8055DE00;
-/* Initialize a pointer global so it aliases the shared storage word. */
+#include <types.h>
+
+extern u32 lbl_8055DDF8; /* shared storage word that several pointer globals alias */
+extern u32 lbl_8055DE00; /* sentinel that ends a layout's pane list */
+
+/* Static initializer: point the layout list-end sentinel at the shared storage word. */
 void fn_800DCE04(void) {
 #define gSharedStorageWord lbl_8055DDF8
-#define gpSharedPointer lbl_8055DE00
-    gpSharedPointer = (unsigned int)&gSharedStorageWord;
-#undef gpSharedPointer
+#define gLayoutListEnd lbl_8055DE00
+    gLayoutListEnd = (unsigned int)&gSharedStorageWord;
+#undef gLayoutListEnd
 #undef gSharedStorageWord
 }

@@ -11,7 +11,7 @@ extern void __dt__Q210JASDrumSet5TPercFv(void *, int);
 extern char lbl_80330ED8[];
 void *fn_80171698(void) {
 #pragma scheduling invalid_target
-    extern void *fn_801284F8(int, void *);
+    extern void *operatorNew(int, void *);
     extern void fn_801414A4(void *);
     extern void fn_801777CC(void *);
     extern char lbl_80330EC8[];
@@ -34,7 +34,7 @@ void *fn_80171698(void) {
     s32 check;
     s32 hi;
 
-    obj = (volatile struct Object *)fn_801284F8(0xA1C, lbl_80330EC8);
+    obj = (volatile struct Object *)operatorNew(0xA1C, lbl_80330EC8);
     if (obj != 0) {
         obj->vtable = lbl_80330ED8;
         obj->vtable2 = lbl_80330ED8 + 0x10;
@@ -50,8 +50,8 @@ void *fn_80171698(void) {
             s32 temp;
             hi = ((diff = (s32)(end - start)) + 0x27); n = hi / 40;
             temp = n + 1;
-            m = temp;
-            if (m > 8) {
+            temp = temp;
+            if (temp > 8) {
                 check = 0;
                 if (start <= end) {
                     flag = 1;
@@ -64,7 +64,7 @@ void *fn_80171698(void) {
                 if (check != 0) {
                     n = n & (s32)0x80000000;
                     flag = 1;
-                    if (n == 0 && n != (m & (s32)0x80000000))
+                    if (n == 0 && n != (temp & (s32)0x80000000))
                         flag = 0;
                     if (flag != 0)
                         fn_801414A4((char *)obj + 0xA14);
@@ -72,8 +72,12 @@ void *fn_80171698(void) {
             }
         }
     }
-    if (obj != 0)
-        fn_801777CC((char *)obj + 4);
+    {
+        void *p = (void *)obj;
+        if (obj != 0)
+            p = (char *)obj + 4;
+        fn_801777CC(p);
+    }
     return (void *)obj;
 }
 

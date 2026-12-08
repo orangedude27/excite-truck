@@ -21,7 +21,7 @@ extern void fn_801476C4(void);
 extern u8 lbl_80558BBC[6];
 extern u8 lbl_802FCDB4[];
 extern void fn_80015E30(void *, f32);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern f64 cos(void);
 extern f64 sin(f32);
 extern void *lbl_803577E0[];
@@ -402,7 +402,7 @@ void fn_80014638(void *arg0) {
 extern u8 lbl_802FCE18[];
 extern void TruckDraw_destroyRecord(void *);
 extern void fn_802CAC54(s32);
-extern void fn_80235380(void *);
+extern void releaseArtSet(void *);
 extern void fn_80128668(void *);
 #pragma push
 #pragma cplusplus on
@@ -425,13 +425,13 @@ extern "C" void *fn_80014664(void *object, s32 deleting) {
         *(void **)((u8 *)object + 0x48) = 0;
         fn_802CAC54(*(s32 *)((u8 *)object + 0x44));
         *(s32 *)((u8 *)object + 0x44) = -2;
-        fn_80235380(*(void **)((u8 *)object + 0x40));
+        releaseArtSet(*(void **)((u8 *)object + 0x40));
         *(void **)((u8 *)object + 0x40) = 0;
-        fn_80235380(*(void **)((u8 *)object + 0x3C));
+        releaseArtSet(*(void **)((u8 *)object + 0x3C));
         *(void **)((u8 *)object + 0x3C) = 0;
-        fn_80235380(*(void **)((u8 *)object + 0x34));
+        releaseArtSet(*(void **)((u8 *)object + 0x34));
         *(void **)((u8 *)object + 0x34) = 0;
-        fn_80235380(*(void **)((u8 *)object + 0x38));
+        releaseArtSet(*(void **)((u8 *)object + 0x38));
         *(void **)((u8 *)object + 0x38) = 0;
         if (deleting > 0) fn_80128668(object);
     }
@@ -1314,7 +1314,7 @@ void fn_80015EB0(void *, f32);
 #pragma scheduling on
 /* Build a 3x3 rotation matrix in outMatrix from the Euler angles in angles:
    start with the Y rotation, then multiply in an X rotation and a Z rotation,
-   each built into a scratch matrix and applied with fn_80015B20. */
+   each built into a scratch matrix and applied with mat33Mul. */
 void fn_80015A20(void *outMatrix, const Vec3_80015A20 *angles) {
     f32 stepMatrix[9];
     f32 yaw = angles->y;
@@ -1322,15 +1322,15 @@ void fn_80015A20(void *outMatrix, const Vec3_80015A20 *angles) {
     f32 roll = angles->z;
     fn_80015EB0(outMatrix, yaw);
     fn_80015E30(stepMatrix, pitch);
-    fn_80015B20(outMatrix, stepMatrix, outMatrix);
+    mat33Mul(outMatrix, stepMatrix, outMatrix);
     fn_80015AA0(stepMatrix, roll);
-    fn_80015B20(outMatrix, stepMatrix, outMatrix);
+    mat33Mul(outMatrix, stepMatrix, outMatrix);
 }
 extern void fn_801476C4(void);
 extern u8 lbl_80558BBC[];
 extern u8 lbl_802FCDB4[];
 extern void fn_80015E30(void *, f32);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern f64 cos(void);
 extern f64 sin(f32);
 #pragma scheduling on
@@ -1357,15 +1357,16 @@ void fn_80015AA0(void *outMatrix, f32 angle) {
     *(f32 *)((u8 *)outMatrix + 0x1C) = zero;
     *(f32 *)((u8 *)outMatrix + 0x20) = one;
 }
-void fn_80015B20(void *arg0, void *arg1, void *arg2) {
+void mat33Mul(void *arg0, void *arg1, void *arg2) {
     f32 *out = (f32 *)arg0;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
 
     if ((arg0 == arg1) || (arg0 == arg2)) {
-        register f32 temp_f10, temp_f1, temp_f19, temp_f12, temp_f3, temp_f9, temp_f0, temp_f20;
-        register f32 temp_f11, temp_f18, temp_f7, temp_f6, temp_f1_2, temp_f0_2, temp_f2;
-        register f32 temp_f4, temp_f5, temp_f8;
+        f32 temp_f10, temp_f1, temp_f19, temp_f12, temp_f3, temp_f9, temp_f0, temp_f20;
+        /* baseline recompile probe */
+        f32 temp_f11, temp_f18, temp_f7, temp_f6, temp_f1_2, temp_f0_2, temp_f2;
+        f32 temp_f4, temp_f5, temp_f8;
 
         temp_f10 = a[1]; temp_f1 = b[3]; temp_f19 = a[4]; temp_f12 = b[4];
         temp_f3 = a[7]; temp_f9 = a[0]; temp_f0 = b[0]; temp_f20 = a[3];
@@ -1383,15 +1384,15 @@ void fn_80015B20(void *arg0, void *arg1, void *arg2) {
         out[5] = (temp_f8 * temp_f2) + ((temp_f6 * temp_f20) + (temp_f7 * temp_f19));
         out[8] = (temp_f8 * temp_f4) + ((temp_f6 * temp_f18) + (temp_f7 * temp_f3));
     } else {
-        out[0] = (b[6] * a[2]) + ((b[0] * a[0]) + (b[3] * a[1]));
-        out[3] = (b[7] * a[2]) + ((b[1] * a[0]) + (b[4] * a[1]));
-        out[6] = (b[8] * a[2]) + ((b[2] * a[0]) + (b[5] * a[1]));
-        out[1] = (b[6] * a[5]) + ((b[0] * a[3]) + (b[3] * a[4]));
-        out[4] = (b[7] * a[5]) + ((b[1] * a[3]) + (b[4] * a[4]));
-        out[7] = (b[8] * a[5]) + ((b[2] * a[3]) + (b[5] * a[4]));
-        out[2] = (b[6] * a[8]) + ((b[0] * a[6]) + (b[3] * a[7]));
-        out[5] = (b[7] * a[8]) + ((b[1] * a[6]) + (b[3] * a[7]));
-        out[8] = (b[8] * a[8]) + ((b[2] * a[6]) + (b[5] * a[7]));
+        { f32 a2, a0, a1; a1 = a[1]; a0 = a[0]; a2 = a[2]; out[0] = (b[6] * a2) + ((b[0] * a0) + (b[3] * a1)); }
+        { f32 a5, a3, a4; a4 = a[4]; a3 = a[3]; a5 = a[5]; out[3] = (b[6] * a5) + ((b[0] * a3) + (b[3] * a4)); }
+        { f32 a8, a6, a7; a7 = a[7]; a6 = a[6]; a8 = a[8]; out[6] = (b[6] * a8) + ((b[0] * a6) + (b[3] * a7)); }
+        { f32 a2, a0, a1; a1 = a[1]; a0 = a[0]; a2 = a[2]; out[1] = (b[7] * a2) + ((b[1] * a0) + (b[4] * a1)); }
+        { f32 a5, a3, a4; a4 = a[4]; a3 = a[3]; a5 = a[5]; out[4] = (b[7] * a5) + ((b[1] * a3) + (b[4] * a4)); }
+        { f32 a8, a6, a7; a7 = a[7]; a6 = a[6]; a8 = a[8]; out[7] = (b[7] * a8) + ((b[1] * a6) + (b[4] * a7)); }
+        { f32 a2, a0, a1; a1 = a[1]; a0 = a[0]; a2 = a[2]; out[2] = (b[8] * a2) + ((b[2] * a0) + (b[5] * a1)); }
+        { f32 a5, a3, a4; a4 = a[4]; a3 = a[3]; a5 = a[5]; out[5] = (b[8] * a5) + ((b[2] * a3) + (b[5] * a4)); }
+        { f32 a8, a6, a7; a7 = a[7]; a6 = a[6]; a8 = a[8]; out[8] = (b[8] * a8) + ((b[2] * a6) + (b[5] * a7)); }
     }
 }
 #pragma scheduling on

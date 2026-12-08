@@ -59,7 +59,7 @@ extern s32 gSongChangeTimeMs;          /* ms stamp of that request; fn_8020A100 
     }
 }
 #pragma scheduling on
-s32 fn_80127D58(void*);
+s32 removeBgCallback(void*);
 s32 releaseResourceSet(void*);
 void fn_80207924();
 int sprintf(char*, const char*, ...);
@@ -91,7 +91,7 @@ extern char lbl_8055B568;
     s8 *flag;
     s32 i;
 
-    fn_80127D58(fn_8020A100);
+    removeBgCallback(fn_8020A100);
     zero = 0;
     lbl_8055EDD0 = zero;
     slot = lbl_804892C0;
@@ -119,7 +119,7 @@ f32 fn_8020A5F0(void) {
 }
 
 s32 fn_80128670(s32);               /* free an allocation made by operatorNewArray */
-s32 fn_801336E0(s32, void*);        /* unregister callback arg1 under handle arg0 */
+s32 releaseCallbackSlot(s32, void*);        /* unregister callback arg1 under handle arg0 */
 void fn_8020A634(void);             /* clear the "music: play!" flag */
 void fn_80209FFC(void);             /* "Music" volume callback */
 extern s32 lbl_8055B550;            /* handle of the volume callback, -1 when none */
@@ -136,7 +136,7 @@ extern char lbl_8055B580;
 extern const char lbl_8033C278[];
 extern f32 lbl_80563290;
 s32 operatorNewArray(s32, void*);
-s32 fn_8013323C(s32, void*, f32);
+s32 setFloatOption(s32, void*, f32);
 s32 fn_8013365C(void*, void*);
 s32 fn_8000DBC8(void*);
 extern void fn_8020A03C(s32, s32);
@@ -179,8 +179,8 @@ void fn_8020A100(void) {
                 scale = lbl_80563294 + t * lbl_805632A0;
             }
         }
-        one = lbl_8056329C;
         slot = lbl_804892C0;
+        one = lbl_8056329C;
         i = 0;
         flag = (u8 *)&lbl_8055EDD4;
         name = &lbl_8055B560;
@@ -255,7 +255,7 @@ void fn_8020A368(void) {
     defaultVolume = DEFAULT_VOLUME;
     PLAY_FLAG = 0;
     MUSIC_VOLUME = defaultVolume;
-    fn_8013323C(4, (void *)VOLUME_KEY, defaultVolume);
+    setFloatOption(4, (void *)VOLUME_KEY, defaultVolume);
     volumeCallback = (void *)fn_80209FFC;
     MUSIC_CB_HANDLE = fn_8013365C((void *)&MUSIC_CB_NAME, volumeCallback);
     fn_8000DBC8((void *)fn_8020A03C);
@@ -279,7 +279,7 @@ void fn_8020A400(void) {
     s32 slotIndex;
 
     fn_8020A634();
-    fn_801336E0(MUSIC_CB_HANDLE, fn_80209FFC);
+    releaseCallbackSlot(MUSIC_CB_HANDLE, fn_80209FFC);
     MUSIC_CB_HANDLE = -1;
     musicSlot = (MusicSlot*)MUSIC_SLOTS;
     slotIndex = 0;
@@ -296,7 +296,7 @@ void fn_8020A400(void) {
 extern int sprintf(char*, const char*, ...);
 extern void queueResourceSetTocLoad(void*);
 extern void WaitForNamedResource(void*);
-extern void fn_80127C90(void*, const char*);
+extern void addBgCallback(void*, const char*);
 extern const char lbl_8033C2DC[];
 extern const char lbl_8033C2F0[];
 extern const char lbl_8055B588;
@@ -330,7 +330,7 @@ extern const char lbl_8055B588;
         trackIdPtr++;
         loadedFlagPtr++;
     } while (trackIdx < 2);
-    fn_80127C90(fn_8020A100, &lbl_8055B588);
+    addBgCallback(fn_8020A100, &lbl_8055B588);
     sprintf(local.songNameBuf, &lbl_8055B568, lbl_8055B560);
     WaitForNamedResource(local.songNameBuf);
 }
@@ -348,16 +348,16 @@ extern "C" void fn_8020A03C(s32 musicObj, s32 event) {
     switch (event) {
     case 3:
         LoadFloatOption(musicObj + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, &volume);
-        fn_8013323C(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
+        setFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
         fn_8020A5F8(volume);
         break;
     case 1:
     case 2:
         LoadFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, &volume);
-        fn_8013323C(musicObj + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, volume);
+        setFloatOption(musicObj + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, volume);
         break;
     case 0:
-        fn_8013323C(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
+        setFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
         fn_8020A5F8(volume);
         break;
     }

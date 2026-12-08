@@ -53,7 +53,8 @@ void fn_801CECE0(void) {
     }
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 void fn_801CEDDC(void)
 {
   extern int lbl_8055E890;
@@ -109,6 +110,7 @@ void fn_801CEDDC(void)
   }
 
 }
+#pragma pop
 extern float lbl_80562A20;
 extern void *getRegisteredObject(void);
 extern void fn_801B916C(void *);

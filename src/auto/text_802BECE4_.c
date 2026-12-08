@@ -399,7 +399,7 @@ extern "C" void fn_802BF508(void) {
 #pragma cplusplus reset
 /* Returns the water surface height (world Y), the "gen_surf" scale loaded at
    startup (default 0.7) that callers compare against to test submersion. */
-float fn_802BF590(void) { return lbl_8055FAF4; }
+float getWaterSurfaceY(void) { return lbl_8055FAF4; }
 
 #pragma cplusplus on
 /* Invoke virtual method 1 on the current slot's object, if one is present. */
@@ -426,7 +426,7 @@ extern "C" void fn_802BF600(void *arg0, void *dst, void *src)
   extern float lbl_8055FAE0;
   int t4 = *((int *) (((char *) src) + 4));
   int t1c = *((int *) (((char *) src) + 0x1C));
-  int t10 = *((int *) (((char *) src) + 0x10));
+  int t10 = (0, *((int *) (((char *) src) + 0x10)));
   short t28 = *((int *) (((char *) src) + 0x28));
   float s1c;
   float f10;
@@ -445,10 +445,8 @@ extern "C" void fn_802BF600(void *arg0, void *dst, void *src)
   int ic;
   int i8;
   int i0;
-  int *temp;
   scale = lbl_80564DA8;
-  temp = (int *) (4 + ((char *) dst));
-  *temp = t4;
+  *((int *) (4 + ((char *) dst))) = t4;
   *((int *) (((char *) dst) + 0x10)) = t10;
   *((int *) (((char *) dst) + 0x1C)) = t1c;
   *((volatile int *) (((char *) dst) + 0x28)) = t28;
@@ -1094,7 +1092,7 @@ extern float lbl_80564DF4, lbl_80564E00, lbl_80564E04, lbl_80564E08;
 extern double lbl_80564DF8;
 extern int fn_802DD42C(int, float);
 extern void DrawList_getViewParams(float *, float *, float *, float *, float);
-extern double fn_8002F234(double, double);
+extern double mslSqrt(double, double);
 extern unsigned int fn_802C9C50(void);
 extern unsigned int fn_802C9C40(void);
 extern unsigned int fn_802C9C38(void);
@@ -1179,7 +1177,7 @@ extern void fn_802C03F0(void *arg0)
   s[126] = f14 * s[91];
   s[127] = s[3];
   f14 = lbl_80564DF4 * s[4];
-  f1 = (float) fn_8002F234(lbl_80564DF8, lbl_80564DF4);
+  f1 = (float) mslSqrt(lbl_80564DF8, lbl_80564DF4);
   s[5] *= f1;
   verts = (unsigned char *) ((int) fn_802DD42C(0x6000, f1));
   f29 = (float) fn_802C9C50();

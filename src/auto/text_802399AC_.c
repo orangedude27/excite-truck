@@ -49,7 +49,7 @@ extern s32 fn_8000DA80(void);
 extern s32 fn_8023C94C(void);
 extern s32 fn_802E4A10(void);
 extern s32 fn_8023D4B8(void);
-extern s32 fn_8023C3D4(void);
+extern s32 runSettingsAdjustMenu(void);
 extern s32 fn_80278A24(void);
 extern s32 fn_802449A0(void);
 extern s32 fn_8024C070(void);
@@ -168,7 +168,7 @@ void fn_80239AC0(void)
             fn_8023D4B8();
             break;
         case 10:
-            fn_8023C3D4();
+            runSettingsAdjustMenu();
             break;
         case 18:
             fn_80278A24();
@@ -232,12 +232,12 @@ s32 fn_80239DE4(void) {
 }
 #pragma pop
 #pragma dont_inline on
-s32 fn_80239E5C(void *__restrict arg0, s32 arg1) {
+void fn_80239E5C(void *__restrict arg0, s32 arg1) {
     s32 *p = (s32 *)arg0;
     SetEffectsVolume(*(float *)((char *)arg0 + 0x14));
     fn_8020A5F8(*(float *)((char *)arg0 + 0x10));
     if (arg1 != 0 || ((s32 *)arg0)[0] != p[1]) {
-        ((s32 (*)(s32, ...))Abend_Log)((s32)&lbl_8055BB00, p[0]);
+        Abend_Log((s32)&lbl_8055BB00, p[0]);
         fn_802C82C4(p[0]);
     }
     if (arg1 != 0 || p[2] != p[3]) NullMixerSetSoundMode(p[2]);
@@ -371,7 +371,7 @@ void fn_80239F74(void) {
     extern s32 fn_802E8D84(void), writeMemCardSaveImage(void);
     extern s32 fn_8027B77C(void), fn_8000DA80(void), fn_8027B690(void);
     extern s32 fn_8026311C(void), startCredits(s32, s32, s32);
-    extern s32 fn_80128670(s32), fn_802328D4(s32);
+    extern s32 fn_80128670(s32), releaseFontBlock(s32);
     extern s32 lbl_803410D8, sVideoListCustomVTable;
     extern f32 lbl_80563734;
     Frame s;
@@ -595,7 +595,7 @@ void fn_80239F74(void) {
         fn_80128670(s.sE0[4]);
         s.buf0[0] = (s32)&sVideoListCustomVTable;
         fn_80128670(s.buf0[6]);
-        fn_802328D4(s.buf0[9]);
+        releaseFontBlock(s.buf0[9]);
         s.buf0[9] = 0;
     }
 }
@@ -665,7 +665,7 @@ s32 fn_8023A734(s32 object, s32 deleteFlag) {
 
 extern s32 fn_80128670(s32);
 __declspec(section ".data") extern s32 sVideoListCustomVTable;
-extern s32 fn_802328D4(s32);
+extern s32 releaseFontBlock(s32);
 #pragma small_data off
 __declspec(section ".data") extern s32 lbl_8034109C;
 void *__dt__Q28PSSystem7SeqHeapFv_8023A774(void *object, s32 shouldDelete) {
@@ -700,7 +700,7 @@ void *fn_8023A83C(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(s32 **)arg0 = &sVideoListCustomVTable;
         fn_80128670(*(s32 *)((char *)arg0 + 0x18));
-        fn_802328D4(*(s32 *)((char *)arg0 + 0x24));
+        releaseFontBlock(*(s32 *)((char *)arg0 + 0x24));
         *(s32 *)((char *)arg0 + 0x24) = 0;
         if (arg1 > 0) fn_80128668(arg0);
     }

@@ -1232,7 +1232,7 @@ extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
 /* Debug printf stub for this unit/build: discards formatted output. */
-void DBPrintf_80068D68(const char *fmt, ...) {
+void WPADDbgPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
 
@@ -16456,50 +16456,44 @@ BOOLEAN btsnd_hcic_reset(UINT8 local_controller_id) {
 
 BOOLEAN btsnd_hcic_set_event_filter(void *p_buf, UINT8 filt_type, UINT8 cond_type, UINT8 *p_cond, UINT8 cond_len) {
     BT_HDR *p = (BT_HDR *)p_buf;
-    UINT8 *raw = (UINT8 *)p_buf;
+    UINT8 *pp = (UINT8 *)(p + 1);
     UINT8 *src = p_cond;
     UINT8 *dst;
     s32 len = cond_len;
-    register int ijk;
     p->offset = 0;
-    raw[8] = 5;
-    raw[9] = 0xC;
+    UINT16_TO_STREAM(pp, 0x0C05);
     if (filt_type != 0) {
         p->len = cond_len + 5;
-        raw[0xA] = cond_len + 2;
-        raw[0xB] = filt_type;
-        raw[0xC] = cond_type;
-        dst = raw + 0xD;
+        UINT8_TO_STREAM(pp, cond_len + 2);
+        UINT8_TO_STREAM(pp, filt_type);
+        UINT8_TO_STREAM(pp, cond_type);
+        dst = pp;
         if (cond_type == 1) {
-            dst[0] = src[2];
+            UINT8_TO_STREAM(dst, src[2]);
             len = (UINT8)(len - 6);
             src += 6;
-            dst[1] = p_cond[1];
-            dst[2] = p_cond[0];
-            dst[3] = p_cond[5];
-            dst[4] = p_cond[4];
-            dst[5] = p_cond[3];
-            dst += 6;
+            UINT8_TO_STREAM(dst, p_cond[1]);
+            UINT8_TO_STREAM(dst, p_cond[0]);
+            UINT8_TO_STREAM(dst, p_cond[5]);
+            UINT8_TO_STREAM(dst, p_cond[4]);
+            UINT8_TO_STREAM(dst, p_cond[3]);
         } else if (cond_type == 2) {
-            dst[0] = src[5];
+            UINT8_TO_STREAM(dst, src[5]);
             len = (UINT8)(len - 6);
             src += 6;
-            dst[1] = p_cond[4];
-            dst[2] = p_cond[3];
-            dst[3] = p_cond[2];
-            dst[4] = p_cond[1];
-            dst[5] = p_cond[0];
-            dst += 6;
+            UINT8_TO_STREAM(dst, p_cond[4]);
+            UINT8_TO_STREAM(dst, p_cond[3]);
+            UINT8_TO_STREAM(dst, p_cond[2]);
+            UINT8_TO_STREAM(dst, p_cond[1]);
+            UINT8_TO_STREAM(dst, p_cond[0]);
         }
         if (len != 0) {
-            for (ijk = 0; ijk < len; ijk++) {
-                *dst++ = src[ijk];
-            }
+            ARRAY_TO_STREAM(dst, src, len);
         }
     } else {
         p->len = 4;
-        raw[0xA] = 1;
-        raw[0xB] = filt_type;
+        UINT8_TO_STREAM(pp, 1);
+        UINT8_TO_STREAM(pp, filt_type);
     }
     btu_hcif_send_cmd(p_buf);
 }

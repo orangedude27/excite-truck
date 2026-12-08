@@ -44,7 +44,7 @@ extern const char lbl_8034B34C[];
 int MRModel_ReleaseResource(int);
 int DrawList_isOutsideScene(void);
 int Abend_Log(const char *, int);
-int fn_802C6B44(int);
+int MRModel_LoadModel(int);
 int fn_802C6DC4(int, int, int, int);
 void fn_802C6C38(int);
 extern float *DrawList_getGlobalDrawDirection(void);
@@ -111,12 +111,14 @@ int instanceId;
 }
 #pragma scheduling invalid_target
 void fn_802C53C4(void *a, void *b, int x, int y, signed char z) {
+    unsigned char *entry;
     register int count = gDisplayEntryPool[0];
     register int limit = gDisplayEntryPool[1];
-    unsigned char *entry;
+    unsigned char *base;
+    register int offset;
     if (count < limit) {
-        register int offset = count * 0x14;
-        unsigned char *base = (unsigned char *)(unsigned long)gDisplayEntryPool[2];
+        offset = count * 0x14;
+        base = (unsigned char *)(unsigned long)gDisplayEntryPool[2];
         gDisplayEntryPool[0] = count + 1;
         entry = base + offset;
     } else {
@@ -821,138 +823,315 @@ extern void fn_802C6AE4(s32 *, s32);
 extern void fn_802C6B14(s32 *, s32);
 extern void fn_802C6B2C(s32 *, s32);
 #pragma opt_lifetimes off
-void fn_802C61BC(void *arg0, int arg1) {
-    unsigned char *p = (unsigned char *)arg0;
-    unsigned char *base;
-    unsigned char t0, t2, t3, t5, t6, t8, t9, t10, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28;
-    unsigned char s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21;
-    int i, j, k, tag, ctr;
-    int sp10, sp8, spC;
-    (void)arg1;
-    if (*(unsigned int *)p >= 0x3E80) return;
-    if (*(unsigned int *)(p + 0x10) < 0x3E80) return;
-    t0 = p[0xE]; t16 = p[0xD]; sp10 = t0;
-    t2 = p[0x1B]; t22 = p[0x18]; sp8 = t2;
-    t3 = p[0x1A]; t15 = p[0x19]; spC = t3;
-    t28 = p[0];
-    p[0xD] = t0;
-    t21 = p[1];
-    p[0x18] = t2;
-    t27 = p[4]; t20 = p[5]; t10 = p[6];
-    t26 = p[0x10]; t9 = p[0x13]; t19 = p[0x11]; t8 = p[0x12];
-    t25 = p[0x14]; t18 = p[0x15];
-    t24 = p[8]; t17 = p[9]; t23 = p[0xC]; t14 = p[0xF];
-    p[0] = p[3]; p[3] = t28;
-    p[1] = p[2]; p[2] = t21;
-    p[4] = p[7]; p[7] = t27;
-    p[5] = t10; p[6] = t20;
-    p[0x10] = t9; p[0x13] = t26; p[0x11] = t8; p[0x12] = t19;
-    p[0x14] = p[0x17]; p[0x17] = t25; p[0x15] = p[0x16]; p[0x16] = t18;
-    p[8] = p[0xB]; p[0xB] = t24; p[9] = p[0xA]; p[0xA] = t17;
-    p[0xC] = p[0xF]; p[0xF] = t23; p[0xE] = t16;
-    p[0x1B] = t22; p[0x19] = t3; p[0x1A] = t15;
-    s1 = p[0x1C]; p[0x1C] = p[0x1F]; p[0x1F] = s1;
-    s2 = p[0x1D]; p[0x1D] = p[0x1E]; p[0x1E] = s2;
-    s3 = p[0x20]; p[0x20] = p[0x23]; p[0x23] = s3;
-    s4 = p[0x21]; p[0x21] = p[0x22]; p[0x22] = s4;
-    s5 = p[0x24]; p[0x24] = p[0x27]; p[0x27] = s5;
-    s6 = p[0x25]; p[0x25] = p[0x26]; p[0x26] = s6;
-    s7 = p[0x28]; p[0x28] = p[0x2B]; p[0x2B] = s7;
-    s8 = p[0x29]; p[0x29] = p[0x2A]; p[0x2A] = s8;
-    s9 = p[0x2C]; p[0x2C] = p[0x2F]; p[0x2F] = s9;
-    s10 = p[0x2D]; p[0x2D] = p[0x2E]; p[0x2E] = s10;
-    s11 = p[0x30]; p[0x30] = p[0x33]; p[0x33] = s11;
-    s12 = p[0x31]; p[0x31] = p[0x32]; p[0x32] = s12;
-    s13 = p[0x34]; p[0x34] = p[0x37]; p[0x37] = s13;
-    s14 = p[0x35]; p[0x35] = p[0x36]; p[0x36] = s14;
-    s15 = p[0x38]; p[0x38] = p[0x3B]; p[0x3B] = s15;
-    s16 = p[0x39]; p[0x39] = p[0x3A]; p[0x3A] = s16;
-    s17 = p[0x3C]; p[0x3C] = p[0x3F]; p[0x3F] = s17;
-    s18 = p[0x3D]; p[0x3D] = p[0x3E]; p[0x3E] = s18;
-    s19 = p[0x40]; p[0x40] = p[0x43]; p[0x43] = s19;
-    s20 = p[0x41]; p[0x41] = p[0x42]; p[0x42] = s20;
-    s21 = p[0x44]; p[0x44] = p[0x47]; p[0x47] = s21;
-    p[0x45] = p[0x46];
-    mrRelocatePointer((s32 *)(p + 4), (s32)arg0);
-    base = *(unsigned char **)(p + 4);
-    for (i = 0; i < *(int *)p; i++) {
-        unsigned char *e = base + i * 0x10;
-        SW4(e, 0); SW4(e, 4); SW4(e, 8); SW4(e, 0xC);
-        mrRelocateEntryPtr((s32 *)(e + 0xC), (s32)arg0);
-        fn_802D6B80(*(unsigned char **)(e + 0xC), (s32)arg0, arg1);
-        fn_802C6AFC((s32 *)(e + 8), (s32)arg0);
-    }
-    mrRelocateTablePtr((s32 *)(p + 0x14), (s32)arg0);
-    for (j = 0; j < *(int *)(p + 0x10); j++) {
-        unsigned char *r = (unsigned char *)(*(u32 *)(p + 0x14) + j * 4);
-        unsigned char *q;
-        SW4(r, 0);
-        fn_802C6ACC((s32 *)r, (s32)arg0);
-        q = *(unsigned char **)r;
-        SW4(q, 0); SW4(q, 4);
-        switch (*(s32 *)q) {
-        case 0x4D524A54: {
-            unsigned char *s;
-            SW4(q, 8);
-            s = q + 0x2C;
-            for (k = 0; k < *(int *)(q + 8); k++) {
-                ctr = 2;
-                do {
-                    SW4(s, 0); SW4(s, 4); SW4(s, 8);
-                    SW4(s, 0xC); SW4(s, 0x10); SW4(s, 0x14);
-                    s += 0x18;
-                } while (--ctr != 0);
-                s += 0x50;
+void fn_802C61BC(void *arg0, int arg1)
+{
+  unsigned char *p = (unsigned char *) arg0;
+  unsigned char *base;
+  s32 t2;
+  s32 t3;
+  s32 t5;
+  s32 t6;
+  s32 t8;
+  s32 t9;
+  s32 t10;
+  s32 t14;
+  s32 t15;
+  s32 t16;
+  s32 t17;
+  s32 t26;
+  s32 t18;
+  s32 t19;
+  s32 t22;
+  s32 t20;
+  s32 t23;
+  s32 t24;
+  s32 t25;
+  s32 t28;
+  s32 s6;
+  s32 __repair_t15_1;
+  s32 s9;
+  s32 s12;
+  unsigned int s13;
+  s32 s14;
+  s32 s15;
+  s32 s16;
+  s32 s17;
+  s32 s18;
+  s32 t0;
+  s32 s19;
+  s32 s20;
+  s32 s21;
+  int i;
+  int j_1;
+  int j;
+  int k;
+  int tag;
+  unsigned char pad;
+  int ctr;
+  int ctr_0x4D52424E;
+  int sp10;
+  int sp8;
+  int spC;
+  int k_1;
+  unsigned char *q2;
+  (void) arg1;
+  if ((*((unsigned int *) p)) >= 0x3E80)
+  {
+ do { return; } while (0);
+  }
+  if ((*((unsigned int *) (p + 0x10))) < 0x3E80)
+  {
+    return;
+  }
+  t0 = p[0xE];
+  sp10 = (0, t0);
+  t2 = p[0x1B];
+  sp8 = t2;
+  t2 = sp8;
+  t3 = p[0x1A];
+  t15 = p[0x19];
+  spC = t3;
+  t3 = spC;
+  t28 = p[0];
+  p[0xD] = t0;
+  t0 = p[1];
+  p[0x18] = t2;
+  t20 = p[5];
+  t26 = p[0x10];
+  t10 = p[6];
+  t2 = p[4];
+  t9 = p[0x13];
+  t19 = p[0x11];
+  t8 = p[0x12];
+  t25 = p[0x14];
+  t18 = p[0x15];
+  t24 = p[8];
+  t17 = p[9];
+  t23 = p[0xC];
+  t14 = p[0xF];
+  p[3] = t28;
+  p[0] = p[3];
+  p[1] = p[2];
+  p[2] = t0;
+  p[4] = p[7];
+  p[7] = t2;
+  p[5] = t10;
+  p[6] = t20;
+  p[0x10] = t9;
+  p[0x13] = t26;
+  p[0x11] = t8;
+  p[0x12] = t19;
+  p[0x14] = p[0x17];
+  p[0x16] = t18;
+  p[0x17] = t25;
+  p[0x15] = p[0x16];
+  p[8] = p[0xB];
+  p[0xB] = t24;
+  p[9] = p[0xA];
+  p[0xA] = t17;
+  p[0xC] = p[0xF];
+  p[0xF] = t23;
+  t16 = p[0xD];
+  p[0xE] = t16;
+  t22 = p[0x18];
+  p[0x1B] = t22;
+  p[0x19] = t3;
+  p[0x1A] = t15;
+  __repair_t15_1 = p[0x1C];
+  p[0x1C] = p[0x1F];
+  p[0x1F] = __repair_t15_1;
+  t15 = p[0x1D];
+  p[0x1D] = p[0x1E];
+  p[0x1E] = t15;
+  t15 = p[0x20];
+  p[0x20] = p[0x23];
+  p[0x23] = t15;
+  t15 = p[0x21];
+  p[0x21] = p[0x22];
+  p[0x22] = t15;
+  t15 = p[0x24];
+  p[0x24] = p[0x27];
+  p[0x27] = t15;
+  s6 = p[0x25];
+  p[0x25] = p[0x26];
+  p[0x26] = s6;
+  s6 = p[0x28];
+  p[0x28] = p[0x2B];
+  p[0x2B] = s6;
+  s6 = p[0x29];
+  p[0x29] = p[0x2A];
+  p[0x2A] = s6;
+  s9 = p[0x2C];
+  p[0x2C] = p[0x2F];
+  p[0x2F] = s9;
+  s9 = p[0x2D];
+  p[0x2D] = p[0x2E];
+  p[0x2E] = s9;
+  s9 = p[0x30];
+  p[0x30] = p[0x33];
+  p[0x33] = s9;
+  s12 = p[0x31];
+  p[0x31] = p[0x32];
+  p[0x32] = s12;
+  s13 = p[0x34];
+  p[0x34] = p[0x37];
+  p[0x37] = s13;
+  s14 = p[0x35];
+  p[0x35] = p[0x36];
+  p[0x36] = s14;
+  s15 = p[0x38];
+  p[0x38] = p[0x3B];
+  p[0x3B] = s15;
+  s16 = p[0x39];
+  p[0x39] = p[0x3A];
+  p[0x3A] = s16;
+  s17 = p[0x3C];
+  p[0x3C] = p[0x3F];
+  p[0x3F] = s17;
+  s18 = p[0x3D];
+  p[0x3D] = p[0x3E];
+  p[0x3E] = s18;
+  s19 = p[0x40];
+  p[0x40] = p[0x43];
+  p[0x43] = s19;
+  s20 = p[0x41];
+  p[0x41] = p[0x42];
+  p[0x42] = s20;
+  s21 = p[0x44];
+  p[0x44] = p[0x47];
+  p[0x47] = s21;
+  p[0x45] = p[0x46];
+  mrRelocatePointer((s32 *) (p + 4), (s32) arg0);
+  base = *((unsigned char **) (p + 4));
+  i = 0;
+  while (0 < (*((int *) p)))
+  {
+    unsigned char *e = base + (i * 0x10);
+    SW4(e, 0);
+    SW4(e, 4);
+    SW4(e, 8);
+    SW4(e, 0xC);
+    mrRelocateEntryPtr((s32 *) (e + 0xC), (s32) arg0);
+    fn_802D6B80(*((unsigned char **) (e + 0xC)), (s32) arg0, arg1);
+    fn_802C6AFC((s32 *) (e + 8), (s32) arg0);
+    i++;
+  }
+
+  mrRelocateTablePtr((s32 *) (p + 0x14), (s32) arg0);
+  {
+    for (j_1 = 0; j_1 < (*((int *) (p + 0x10))); j_1++)
+    {
+      unsigned char *r = (unsigned char *) ((*((u32 *) (p + 0x14))) + (j_1 * 4));
+      unsigned char *q;
+      SW4(r, 0);
+      fn_802C6ACC((s32 *) r, (s32) arg0);
+      q = *((unsigned char **) r);
+      SW4(q, 0);
+      SW4(q, 4);
+      switch (*((s32 *) q))
+      {
+        case 0x4D524A54:
+        {
+          unsigned char *s;
+          SW4(q, 8);
+          s = q + 0x2C;
+          {
+            for (k_1 = 0; k_1 < (*((int *) (q + 8))); k_1++)
+            {
+              ctr = 2;
+              do
+              {
+                SW4(s, 0);
+                SW4(s, 4);
+                SW4(s, 8);
+                SW4(s, 0xC);
+                SW4(s, 0x10);
+                SW4(s, 0x14);
+                s += 0x18;
+              }
+              while ((--ctr) != 0);
+              s += 0x50;
             }
-            break;
+
+          }
+          break;
         }
-        case 0x4D52424E: {
-            unsigned char *s;
-            SW4(q, 8);
-            s = q + 0x10;
-            for (k = 0; k < *(int *)(q + 8); k++) {
-                ctr = 2;
-                do {
-                    SW4(s, 0); SW4(s, 4); SW4(s, 8);
-                    SW4(s, 0xC); SW4(s, 0x10); SW4(s, 0x14);
-                    s += 0x18;
-                } while (--ctr != 0);
-                SW4(s, 0x18); SW4(s, 0x1C); SW4(s, 0x20); SW4(s, 0x24);
-                s += 0x38;
+
+        case 0x4D52424E:
+        {
+          unsigned char *s;
+          SW4(q, 8);
+          s = q + 0x10;
+          for (j = 0; j < (*((int *) (q + 8))); j++)
+          {
+            k = 2;
+            do
+            {
+              SW4(s, 0);
+              SW4(s, 4);
+              SW4(s, 8);
+              SW4(s, 0xC);
+              SW4(s, 0x10);
+              SW4(s, 0x14);
+              s += 0x18;
             }
-            break;
+            while ((--k) != 0);
+            SW4(s, 0x18);
+            SW4(s, 0x1C);
+            SW4(s, 0x20);
+            SW4(s, 0x24);
+            s += 0x38;
+          }
+
+          break;
         }
-        case 0x5350484C: {
-            unsigned char *s = q + 8;
-            for (k = 0; k < *(int *)p; k++) {
-                SW4(s, 0); SW4(s, 4); SW4(s, 8); SW4(s, 0xC);
-                s += 0x10;
-            }
-            break;
+
+        case 0x5350484C:
+        {
+          unsigned char *s = q + 8;
+          for (j = 0; (j + 1) < ((*((int *) p)) + 1); j++)
+          {
+            SW4(s, 0);
+            SW4(s, 4);
+            SW4(s, 8);
+            SW4(s, 0xC);
+            s += 0x10;
+          }
+
+          break;
         }
+
         default:
-            Abend_Panic(lbl_8034B2BC, (s32)arg0, arg1);
-            break;
-        }
+          Abend_Panic(lbl_8034B2BC, (s32) arg0, arg1);
+          break;
+
+      }
+
     }
-    fn_802C6AE4((s32 *)(p + 0xC), (s32)arg0);
-    for (j = 0; j < *(int *)(p + 8); j++) {
-        unsigned char *r = (unsigned char *)(*(u32 *)(p + 0xC) + j * 4);
-        unsigned char *q;
-        SW4(r, 0);
-        fn_802C6AFC((s32 *)r, (s32)arg0);
-        q = *(unsigned char **)r;
-        SW4(q, 0); SW4(q, 4);
-        fn_802C6B14((s32 *)(q + 4), (s32)arg0);
-        for (k = 0; k < *(int *)q; k++) {
-            unsigned char *r2 = (unsigned char *)(*(u32 *)(q + 4) + k * 4);
-            unsigned char *q2;
-            SW4(r2, 0);
-            fn_802C6B2C((s32 *)r2, (s32)arg0);
-            q2 = *(unsigned char **)r2;
-            SW4(q2, 0);
-        }
+
+  }
+  fn_802C6AE4((s32 *) (p + 0xC), (s32) arg0);
+  for (j = 0; j < (*((int *) (p + 8))); j++)
+  {
+    unsigned char *r = (unsigned char *) ((*((u32 *) (p + 0xC))) + (j * 4));
+    unsigned char *q;
+    SW4(r, 0);
+    fn_802C6AFC((s32 *) r, (s32) arg0);
+    q = *((unsigned char **) r);
+    SW4(q, 0);
+    SW4(q, 4);
+    fn_802C6B14((s32 *) (q + 4), (s32) arg0);
+    for (k = 0; k < (*((int *) q)); k++)
+    {
+      unsigned char *r2 = (unsigned char *) ((*((u32 *) (q + 4))) + (k * 4));
+      SW4(r2, 0);
+      fn_802C6B2C((s32 *) r2, (s32) arg0);
+      q2 = *((unsigned char **) r2);
+      SW4(q2, 0);
     }
+
+  }
+
 }
 /* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */
 /* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocatePointer(s32 *value, s32 delta) {
@@ -1021,7 +1200,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 /* Load a MODL model resource by path; on a swapped-endian load verify version
  * 12, flush the cache and byte-fix the data, and on a first reference walk its
  * group list. */
-int fn_802C6B44(int modelPath) {
+int MRModel_LoadModel(int modelPath) {
 #define modlTag         0x4D4F444C
 #define expectedVersion 0xC
 #define fixupResource   fn_802C61BC
@@ -1165,8 +1344,9 @@ int fn_802C6DC4(int arg0, int arg1, int arg2, int arg3) {
     int count = gModelInstances[0];
     char *scan = (char *)(unsigned long)gModelInstances[2];
     char *found = 0;
+    char *empty;
     int i;
-    char *empty = 0;
+    empty = 0;
 
     for (i = 0; i < count; i++) {
         if (*(int *)scan > 0) {
@@ -1186,7 +1366,7 @@ int fn_802C6DC4(int arg0, int arg1, int arg2, int arg3) {
         if (empty == 0) {
             int *context = gModelInstances;
             if (count < context[1]) {
-                int next = gModelInstances[0];
+                int next = *(volatile int *)&gModelInstances[0];
                 char *base = (char *)(unsigned long)context[2];
                 gModelInstances[0] = next + 1;
                 empty = base + next * 0x10;
@@ -1255,7 +1435,7 @@ extern void mrModelNoopGroupHook(void);
 
 #define Abend_warn(fmt, arg) ((int (*)(const char *, ...))Abend_Log)(fmt, arg)
 #define sModelLoadInSceneFmt lbl_8034B3DC
-#define mrModelLoadResource fn_802C6B44
+#define mrModelLoadResource MRModel_LoadModel
 #define mrModelCreateInstance fn_802C6DC4
 
 /* Loads a MODL model resource by path and creates a model instance, warning when called during an active scene render pass. */
@@ -1277,7 +1457,7 @@ int Abend_Log(const char*, int);
 extern const char lbl_8034B34C[];
 int MRModel_GetInstanceGroupList();
 int MRModel_ReleaseResource(int);
-int fn_802C6B44(int);
+int MRModel_LoadModel(int);
 extern const char lbl_8034B3DC[];
 int isPointInViewVolume(void*, unsigned char*, float*, float);
 void MRModel_SubmitInstance(int, int, int, unsigned char, float);
@@ -1297,7 +1477,6 @@ void DrawModelInstance(int instanceId) {
 
 #pragma opt_propagation reset
 void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
-    extern void *fn_802C5390(int);
     extern int fn_802D0514(void *);
     struct LocalResult {
         unsigned char status;
@@ -1306,8 +1485,8 @@ void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
         float vector[3];
     } local;
     const float *rot;
-    register float *out;
     const float *input;
+    register float *out;
     void *manager;
     void *groupHeader;
     unsigned long previousMask;
@@ -1317,7 +1496,7 @@ void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
         return;
     previousMask = lbl_8055D008;
     lbl_8055D008 = (int)arg3;
-    manager = fn_802C5390(arg0);
+    manager = MRModel_GetInstance(arg0);
     groupHeader = *(void **)((char *)manager + 4);
     rot = (const float *)((char *)groupHeader + 0x20);
     input = (const float *)arg1;
@@ -1361,14 +1540,14 @@ void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
     {
         float tx = out[0] + input[9];
         float ty = out[1] + input[10];
-        register float tz = out[2] + input[11];
+        register float tz = input[11] + out[2];
         out[0] = tx;
         out[1] = ty;
         out[2] = tz;
     }
-    ok = fn_802C94A0(out, &local.status, &local.scalar, *(float *)((char *)groupHeader + 0x1C));
+    ok = isPointInViewVolume(out, &local.status, &local.scalar, *(float *)((char *)groupHeader + 0x1C));
     if (ok)
-        fn_802C57B4(arg0, fn_802D0514(arg1), arg2, local.status, local.scalar);
+        MRModel_SubmitInstance(arg0, fn_802D0514(arg1), arg2, local.status, local.scalar);
     lbl_8055D008 = previousMask;
 }
 extern unsigned char gModelDrawContext[];
@@ -1490,7 +1669,6 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
 
 #pragma scheduling on
 void fn_802C74D8(int arg0, void *arg1, int arg2) {
-    int i;
     struct LocalResult {
         unsigned char status;
         unsigned char padding[3];
@@ -1504,57 +1682,66 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
     float *input;
     int a2 = arg2;
     void *a1 = arg1;
-    void *inst = MRModel_GetInstance(arg0);
-    rot = (float *)((char *)*(void **)((char *)inst + 4) + 0x20);
-    entry = *(void **)((char *)inst + 4);
+    struct ModelInstance *inst = (struct ModelInstance *)MRModel_GetInstance(arg0);
+    rot = (float *)((char *)*(struct GroupList * volatile *)&inst->groups + 0x20);
     out = local.vector;
+    entry = inst->groups;
     input = (float *)a1;
-    if (local.vector == rot) {
-        float y0 = input[3];
-        float y1 = input[4];
-        float y2 = input[5];
-        float x0 = input[0];
-        float x1 = input[1];
-        float x2 = input[2];
-        float z0 = input[6];
-        float z1 = input[7];
-        float z2 = input[8];
-
-        float my0 = rot[1] * y0;
-        float my1 = rot[1] * y1;
-        float mx0 = rot[0] * x0;
-        float mx1 = rot[0] * x1;
-        float mx2 = rot[0] * x2;
-        float my2 = rot[1] * y2;
-        float mz0 = rot[2] * z0;
-        float mz1 = rot[2] * z1;
-        float mz2 = rot[2] * z2;
-
-        out[0] = mz0 + (mx0 + my0);
-        out[2] = mz2 + (mx2 + my2);
-        out[1] = mz1 + (mx1 + my1);
+    if (out == rot) {
+        float x, y, z;
+        float m0, m3, m6, m1, m4, m7, m2, m5, m8;
+        m3 = input[3];
+        m4 = input[4];
+        m5 = input[5];
+        m0 = input[0];
+        m1 = input[1];
+        m2 = input[2];
+        m6 = input[6];
+        m7 = input[7];
+        m8 = input[8];
+        x = rot[0];
+        y = rot[1];
+        z = rot[2];
+        out[0] = z * m6 + (x * m0 + y * m3);
+        out[1] = z * m7 + (x * m1 + y * m4);
+        out[2] = z * m8 + (x * m2 + y * m5);
     } else {
-        out[0] = rot[2] * input[6] + (rot[0] * input[0] + rot[1] * input[3]);
-        out[1] = rot[2] * input[7] + (rot[1] * input[4] + rot[0] * input[1]);
-        out[2] = rot[2] * input[8] + (rot[1] * input[5] + rot[0] * input[2]);
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        float y;
+        m10 = input[3];
+        m00 = input[0];
+        m20 = input[6];
+        m11 = input[4];
+        m01 = input[1];
+        m21 = input[7];
+        m12 = input[5];
+        m02 = input[2];
+        m22 = input[8];
+        out[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
+        y = rot[1];
+        out[1] = rot[2] * m21 + (rot[0] * m01 + y * m11);
+        y = rot[1];
+        out[2] = rot[2] * m22 + (rot[0] * m02 + y * m12);
     }
     {
         float tx = out[0] + input[9];
         float ty = out[1] + input[10];
-        float tz = out[2] + input[11];
+        float tz = input[11] + out[2];
         out[0] = tx;
         out[1] = ty;
         out[2] = tz;
     }
-    if (fn_802C94A0(out, &local.status, &local.scalar, *(float *)((char *)entry + 0x1C))) {
+    if (isPointInViewVolume(local.vector, &local.status, &local.scalar, *(float *)((char *)*(void **)((char *)inst + 4) + 0x1C))) {
         if ((u8)gModelBatchActive != 0) {
+            int i_a1;
             node = fn_802C5EFC(a2);
             a1 = (void *)fn_802D0514(a1);
-            for (i = 0; i < *(int *)entry; i++) {
-                char *item = *(char **)((char *)entry + 4) + i * 0x10;
-                fn_802C53C4(item, node, (int)a1, -1, local.status);
+            for (i_a1 = 0; i_a1 < *(int *)entry; i_a1++) {
+                char *item = *(char **)((char *)entry + 4) + i_a1 * 0x10;
+                ((void (*)(void *, void *, int, int, int))fn_802C53C4)(item, node, (int)a1, -1, local.status);
             }
         } else {
+            int i;
             fn_802C8B98(a2, a1);
             fn_802DB2BC(local.status);
             for (i = 0; i < *(int *)entry; i++) {
@@ -1912,16 +2099,19 @@ extern float PSQUATMultiply(void *, void *);
 #pragma use_lmw_stmw off
 #pragma dont_inline fn_802C53C4
 void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, float fc) {
-    struct ModelInstance *instance;
-    unsigned char entryStatus;
+    register void *instance2;
+    void *node;
     int j;
     struct ElementList *inner_info;
     int offset;
     int nodeSlotOffset;
     int inner_offset;
+    void *r21;
+    int r20;
     struct GroupList *groups;
     int i;
     struct GroupEntry *entry;
+    unsigned char entryStatus;
     struct {
         unsigned char status;
         unsigned char pad[3];
@@ -1929,42 +2119,58 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
         float vec2[3];
         float vec1[3];
     } local;
-    void *instance2;
-    void *r21;
-    int r20;
-    const float *rot;
+    struct ModelInstance *instance;
+    float *rot;
     float *out;
     const float *input;
     float savedScalar;
     int savedCull;
-    int savedMask;
-    float *groupOut;
+    unsigned long savedMask;
+
     r21 = ((void *(*)(float, float, float))fn_802C7A3C)(fa, fb, fc);
     savedCull = fn_802C9C58(arg2);
     savedMask = lbl_8055D008;
     lbl_8055D008 = 8;
     instance2 = MRModel_GetInstance(arg0);
+    rot = (float *)((char *)*(void **)((char *)instance2 + 4) + 0x20);
     instance = (struct ModelInstance *)instance2;
-    rot = (const float *)((char *)*(void **)((char *)instance2 + 4) + 0x20);
     out = local.vec1;
     input = arg1;
     if (out == rot) {
-        float y0 = input[3] * rot[1];
-        float y1 = input[4] * rot[1];
-        float x0 = input[0] * rot[0];
-        float x1 = input[1] * rot[0];
-        float x2 = input[2] * rot[0];
-        float y2 = input[5] * rot[1];
-        float z0 = input[6] * rot[2];
-        float z1 = input[7] * rot[2];
-        float z2 = input[8] * rot[2];
-        out[0] = (x0 + y0) + z0;
-        out[1] = (x1 + y1) + z1;
-        out[2] = (x2 + y2) + z2;
+        float x, y, z;
+        float m0, m3, m6, m1, m4, m7, m2, m5, m8;
+        m3 = input[3];
+        m4 = input[4];
+        m5 = input[5];
+        m0 = input[0];
+        m1 = input[1];
+        m2 = input[2];
+        m6 = input[6];
+        m7 = input[7];
+        m8 = input[8];
+        x = rot[0];
+        y = rot[1];
+        z = rot[2];
+        out[0] = z * m6 + (x * m0 + y * m3);
+        out[1] = z * m7 + (x * m1 + y * m4);
+        out[2] = z * m8 + (x * m2 + y * m5);
     } else {
-        out[0] = (input[3] * rot[1] + input[0] * rot[0]) + input[6] * rot[2];
-        out[1] = (input[4] * rot[1] + input[1] * rot[0]) + input[7] * rot[2];
-        out[2] = (input[5] * rot[1] + input[2] * rot[0]) + input[8] * rot[2];
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        float y;
+        m10 = input[3];
+        m00 = input[0];
+        m20 = input[6];
+        m11 = input[4];
+        m01 = input[1];
+        m21 = input[7];
+        m12 = input[5];
+        m02 = input[2];
+        m22 = input[8];
+        out[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
+        y = rot[1];
+        out[1] = rot[2] * m21 + (rot[0] * m01 + y * m11);
+        y = rot[1];
+        out[2] = rot[2] * m22 + (rot[0] * m02 + y * m12);
     }
     {
         float tx = out[0] + input[9];
@@ -1976,12 +2182,11 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
     }
     if (isPointInViewVolume(out, &local.status, &local.scalar, rot[-1]) != 0) {
         r20 = fn_802D0514((void *)arg1);
+        groups = instance->groups;
         if ((unsigned char)gModelBatchActive == 0) {
             mrModelResetDisplayEntries();
         }
-        groups = instance->groups;
         nodeSlotOffset = instance->nodeSlot << 2;
-        groupOut = local.vec2;
         for (i = 0, offset = 0; i < groups->count; offset += 0x10, i++) {
             int bitIndex;
             int ok;
@@ -1994,40 +2199,59 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
                 if (posBase == 0) {
                     ok = 1;
                 } else {
-                    const float *grot = (const float *)(posBase + offset);
-                    if (groupOut == grot) {
-                        float y0 = input[3] * grot[1];
-                        float y1 = input[4] * grot[1];
-                        float x0 = input[0] * grot[0];
-                        float x1 = input[1] * grot[0];
-                        float x2 = input[2] * grot[0];
-                        float y2 = input[5] * grot[1];
-                        float z0 = input[6] * grot[2];
-                        float z1 = input[7] * grot[2];
-                        float z2 = input[8] * grot[2];
-                        groupOut[0] = (x0 + y0) + z0;
-                        groupOut[1] = (x1 + y1) + z1;
-                        groupOut[2] = (x2 + y2) + z2;
+                    float *grot = (float *)(posBase + offset);
+                    if (local.vec2 == grot) {
+                        float x, y, z;
+                        float m0, m3, m6, m1, m4, m7, m2, m5, m8;
+                        m3 = input[3];
+                        m4 = input[4];
+                        m5 = input[5];
+                        m0 = input[0];
+                        m1 = input[1];
+                        m2 = input[2];
+                        m6 = input[6];
+                        m7 = input[7];
+                        m8 = input[8];
+                        x = grot[0];
+                        y = grot[1];
+                        z = grot[2];
+                        local.vec2[0] = z * m6 + (x * m0 + y * m3);
+                        local.vec2[1] = z * m7 + (x * m1 + y * m4);
+                        local.vec2[2] = z * m8 + (x * m2 + y * m5);
                     } else {
-                        groupOut[0] = (input[3] * grot[1] + input[0] * grot[0]) + input[6] * grot[2];
-                        groupOut[1] = (input[4] * grot[1] + input[1] * grot[0]) + input[7] * grot[2];
-                        groupOut[2] = (input[5] * grot[1] + input[2] * grot[0]) + input[8] * grot[2];
+                        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+                        float y;
+                        m10 = input[3];
+                        m00 = input[0];
+                        m20 = input[6];
+                        m11 = input[4];
+                        m01 = input[1];
+                        m21 = input[7];
+                        m12 = input[5];
+                        m02 = input[2];
+                        m22 = input[8];
+                        local.vec2[0] = grot[2] * m20 + (grot[0] * m00 + grot[1] * m10);
+                        y = grot[1];
+                        local.vec2[1] = grot[2] * m21 + (grot[0] * m01 + y * m11);
+                        y = grot[1];
+                        local.vec2[2] = grot[2] * m22 + (grot[0] * m02 + y * m12);
                     }
                     {
-                        float tx = groupOut[0] + input[9];
-                        float ty = groupOut[1] + input[10];
-                        float tz = groupOut[2] + input[11];
-                        groupOut[0] = tx;
-                        groupOut[1] = ty;
-                        groupOut[2] = tz;
+                        float tx = local.vec2[0] + input[9];
+                        float ty = local.vec2[1] + input[10];
+                        float tz = local.vec2[2] + input[11];
+                        local.vec2[0] = tx;
+                        local.vec2[1] = ty;
+                        local.vec2[2] = tz;
                     }
                     {
-                        float dist = PSQUATMultiply(groupOut, (char *)DrawList_getCurrentMatrix() + 0x24);
+                        float *matPos = (float *)DrawList_getCurrentMatrix() + 9;
+                        float dist = PSQUATMultiply(local.vec2, matPos);
                         float tol = *(const float *)(posBase + offset + 12);
                         ok = (dist - tol) < fc;
                     }
                 }
-                if (ok == 0)
+                if (!ok)
                     continue;
                 savedScalar = local.scalar;
                 inner_info = entry->elements;
@@ -2052,9 +2276,9 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
                         if (skip) valid = 0;
                     }
                     if (valid) {
-                        void *node = *(void **)(nodeSlotOffset + (int)elem + 0x14);
                         void *r4;
-                        fn_802C53C4(entry, node, r20, (int)r21, entryStatus);
+                        node = *(void **)(nodeSlotOffset + (int)elem + 0x14);
+                        ((void (*)(void *, void *, int, int, int))fn_802C53C4)(entry, node, r20, (int)r21, entryStatus);
                         r4 = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
                         fn_802CC550(*(int *)node, r4, savedScalar, *(float *)((char *)r4 + 0x18));
                     }

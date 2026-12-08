@@ -270,6 +270,8 @@ void fn_80136E8C(void *proxer, s32 carIndex, signed char active) {
     *(signed char *)((char *)*(s32 *)((char *)proxer + 0x10) + carIndex * *(s32 *)((char *)proxer + 0xC) + 0x15) = active;
 }
 
+#pragma push
+#pragma scheduling 603
 void fn_80136EA4(void *arg0, s32 arg1) {
     s32 values[3];
     s32 *source;
@@ -285,12 +287,11 @@ void fn_80136EA4(void *arg0, s32 arg1) {
     stride = *(s32 *)((char *)arg0 + 0xC);
     index = *(s32 *)arg0;
     base = *(s32 *)((char *)arg0 + 0x10);
-    destination = base; destination += arg1 * stride;
+    destination = base + arg1 * stride;
     destination += index * 8;
     destination += 0x18;
     fn_801376A8((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
 }
-
 extern void *fn_801B2ED0(int);
 extern void fn_8013776C(void*);
 #pragma push

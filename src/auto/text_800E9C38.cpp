@@ -294,49 +294,22 @@ extern f32 lbl_80560FD0;
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
-    f32 temp_f31;
-    f32 var_f30;
-    f32 temp_f29;
-    f32 var_f28;
-    f32 temp_f27;
-    f32 temp_f26;
-    f32 temp_f25;
-    f32 temp_f24;
-    f32 temp_f23;
-    f32 temp_f22;
-    f32 temp_f21;
-    f32 temp_f20;
-    f32 var_f19;
-    f32 temp_f1, temp_f1_2, temp_f1_3, temp_f2;
+    f32 temp_f31, var_f30, temp_f29, var_f28, temp_f27, temp_f26, temp_f25;
+    f32 temp_f24, temp_f23, temp_f22, temp_f21, temp_f20, var_f19;
     volatile f32 remoteOut[3], remoteVolume[4], remoteSend[4], remoteFx[4];
-    volatile f32 *var_r28;
-    volatile f32 *var_r28_2;
-    volatile f32 *var_r29_2;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r31;
-    s32 temp_r3_3;
-    s32 temp_r4_2;
-    s32 var_r27;
-    s32 var_r29;
-    s32 var_r31;
-    unsigned short temp_r3;
-    unsigned short temp_r3_2;
-    unsigned short temp_r4;
-    unsigned char temp_r5;
-    unsigned char var_r0;
+    volatile f32 *var_r28, *var_r28_2, *var_r29_2;
+    s32 temp_r0, temp_r0_2, temp_r0_3, temp_r31, temp_r3_3, temp_r4_2;
+    s32 var_r27, var_r29, var_r31;
+    unsigned short temp_r3, temp_r3_2, temp_r4;
+    unsigned char temp_r5, var_r0;
 
     var_r31 = arg1;
     if ((s32) *(unsigned char *)((char *)arg0 + 0x3A) != 0) {
-        if ((s32) *(unsigned char *)((char *)arg0 + 0x39) != 0) {
-            var_r31 = 0;
-        }
+        if ((s32) *(unsigned char *)((char *)arg0 + 0x39) != 0) var_r31 = 0;
         temp_f22 = GetValue__Q46nw4hbm3snd6detail3LfoCFv(((char *)arg0 + 0x20));
         temp_r3 = *(unsigned short *)((char *)arg0 + 0xC8);
-        if (temp_r3 < (unsigned short) *(unsigned short *)((char *)arg0 + 0xC6)) {
-            *(unsigned short *)((char *)arg0 + 0xC8) = (unsigned short) (temp_r3 + 1);
-        }
+        if (temp_r3 < (unsigned short) *(unsigned short *)((char *)arg0 + 0xC6))
+            *(unsigned short *)((char *)arg0 + 0xC8) = (unsigned short)(temp_r3 + 1);
         temp_f31 = lbl_80560FC4;
         temp_f31 *= *(f32 *)((char *)arg0 + 0xB4);
         temp_f31 *= *(f32 *)((char *)arg0 + 0x40);
@@ -346,55 +319,41 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
             var_r0 = *(unsigned char *)((char *)arg0 + 0xC5);
         } else {
             temp_r5 = *(unsigned char *)((char *)arg0 + 0xC4);
-            var_r0 = temp_r5 + ((s32) (temp_r3_2 * (*(unsigned char *)((char *)arg0 + 0xC5) - temp_r5)) / (s32) temp_r4);
+            var_r0 = temp_r5 + ((s32)(temp_r3_2 * (*(unsigned char *)((char *)arg0 + 0xC5) - temp_r5)) / (s32)temp_r4);
         }
-        temp_f1 = (f32) var_r0;
+        temp_f31 *= (f32)var_r0 / lbl_80560FC8;
         var_f30 = lbl_80560FC4;
-        temp_f31 *= temp_f1 / lbl_80560FC8;
         var_f30 *= fn_800EB430(((char *)arg0 + 8));
-        if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1) {
+        if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1)
             var_f30 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560FCC * temp_f22);
-        }
         if (((s32) *(s32 *)((char *)((char *)arg0 + 8)) == 3) && (lbl_80560FC0 == (temp_f31 * var_f30))) {
             Stop__Q46nw4hbm3snd6detail7ChannelFv(arg0);
             return;
         }
         var_f19 = lbl_80560FC0;
-        temp_f1_2 = *(f32 *)((char *)arg0 + 0xA8);
         temp_f20 = lbl_80560FC0;
-        temp_f20 += (f32) (*(s32 *)((char *)arg0 + 0xCC) - *(s32 *)((char *)arg0 + 0xD0));
-        if (var_f19 == temp_f1_2) {
-
+        temp_f20 += (f32)(*(s32 *)((char *)arg0 + 0xCC) - *(s32 *)((char *)arg0 + 0xD0));
+        if (var_f19 == *(f32 *)((char *)arg0 + 0xA8)) {
         } else {
             temp_r0 = *(s32 *)((char *)arg0 + 0xAC);
             temp_r3_3 = *(s32 *)((char *)arg0 + 0xB0);
             if (temp_r0 >= temp_r3_3) {
-
             } else {
-                var_f19 = temp_f1_2 * (f32) (temp_r3_3 - temp_r0);
-                if (temp_r3_3 == 0) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_803228E8, 0x1B3, lbl_803228F8);
-                }
+                var_f19 = *(f32 *)((char *)arg0 + 0xA8) * (f32)(temp_r3_3 - temp_r0);
+                if (temp_r3_3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803228E8, 0x1B3, lbl_803228F8);
                 var_f19 /= (f32) *(s32 *)((char *)arg0 + 0xB0);
             }
         }
         temp_f20 += var_f19;
         temp_f20 += *(f32 *)((char *)arg0 + 0xA4);
-        if ((s32) *(unsigned char *)((char *)arg0 + 0x38) == 0) {
-            temp_f20 += temp_f22;
-        }
-        temp_f2 = *(f32 *)((char *)arg0 + 0xC0);
-        temp_f1_3 = *(f32 *)((char *)arg0 + 0x44);
-        var_f19 = lbl_80560FC4;
-        var_f19 *= temp_f2;
-        var_f19 *= temp_f1_3;
-        temp_f29 = CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi((s32) (lbl_80560FD0 * temp_f20)) * var_f19;
+        if ((s32) *(unsigned char *)((char *)arg0 + 0x38) == 0) temp_f20 += temp_f22;
+        var_f19 = lbl_80560FC4 * *(f32 *)((char *)arg0 + 0xC0);
+        var_f19 *= *(f32 *)((char *)arg0 + 0x44);
+        temp_f29 = CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi((s32)(lbl_80560FD0 * temp_f20)) * var_f19;
         var_f28 = lbl_80560FC0;
         var_f28 += *(f32 *)((char *)arg0 + 0xB8);
         var_f28 += *(f32 *)((char *)arg0 + 0x48);
-        if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 2) {
-            var_f28 += temp_f22;
-        }
+        if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 2) var_f28 += temp_f22;
         remoteVolume[0] = lbl_80560FC4;
         temp_f27 = lbl_80560FC0;
         temp_f27 += *(f32 *)((char *)arg0 + 0xBC);
@@ -429,9 +388,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
                 temp_r4_2 = *(s32 *)((char *)arg0 + 0xB0);
                 temp_r0_2 = *(s32 *)((char *)arg0 + 0xAC) + 3;
                 *(s32 *)((char *)arg0 + 0xAC) = temp_r0_2;
-                if (temp_r0_2 > temp_r4_2) {
-                    *(s32 *)((char *)arg0 + 0xAC) = temp_r4_2;
-                }
+                if (temp_r0_2 > temp_r4_2) *(s32 *)((char *)arg0 + 0xAC) = temp_r4_2;
             }
             Update__Q44nw4r3snd6detail3LfoFi(((char *)arg0 + 0x20), 3);
             Update__Q46nw4hbm3snd6detail12EnvGeneratorFi(((char *)arg0 + 8), 3);
@@ -439,9 +396,8 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
         temp_f21 = GetValue__Q46nw4hbm3snd6detail3LfoCFv(((char *)arg0 + 0x20));
         var_f19 = lbl_80560FC4;
         var_f19 = var_f19 * fn_800EB430(((char *)arg0 + 8));
-        if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1) {
+        if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1)
             var_f19 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560FCC * temp_f21);
-        }
         temp_r31 = OSDisableInterrupts();
         temp_r0_3 = *(s32 *)((char *)arg0 + 0xE0);
         if (temp_r0_3 != 0) {
@@ -460,8 +416,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
             var_r29 = 0;
             do {
                 SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(*(s32 *)((char *)arg0 + 0xE0), var_r29, *var_r28);
-                var_r29 += 1;
-                var_r28 += 1;
+                var_r29 += 1; var_r28 += 1;
             } while (var_r29 < 3);
             var_r29_2 = &remoteVolume[0];
             var_r28_2 = &remoteSend[0];
@@ -470,9 +425,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
                 SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(*(s32 *)((char *)arg0 + 0xE0), var_r27, *var_r29_2);
                 SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(*(s32 *)((char *)arg0 + 0xE0), var_r27, *var_r28_2);
                 SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(*(s32 *)((char *)arg0 + 0xE0), var_r27, *var_r28_2);
-                var_r27 += 1;
-                var_r28_2 += 1;
-                var_r29_2 += 1;
+                var_r27 += 1; var_r28_2 += 1; var_r29_2 += 1;
             } while (var_r27 < 4);
         }
         OSRestoreInterrupts(temp_r31);
@@ -645,6 +598,7 @@ extern "C" void fn_800EA8A0(void *channel, int frameLimit, signed char slideFlag
     *(int *)((char *)channel + 0xAC) = 0;
 }
 
+#pragma opt_lifetimes off
 extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7ChannelFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv(void *arg0, int arg1, void *arg2)
 {
   int zero = 0;
@@ -700,8 +654,8 @@ extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7ChannelFPQ46nw4hbm3snd6detai
     *(((char *) globalManager) + (((0x10 & 0xFFu) & 0xFFu) & 0xFFu)) = 0;
     *((int *) (((char *) globalManager) + 0xC)) = zero;
     *((void * volatile *) (((char *) globalManager) + 0x14)) = 0;
-    *((void **) (((char *) globalManager) + 0x4)) = idleSentinel;
     *((void **) (((char *) globalManager) + 0x8)) = idleSentinel;
+    *((void **) (((char *) globalManager) + 0x4)) = idleSentinel;
     *((void **) (((char *) globalManager) + 0x10)) = activeSentinel;
     *((void **) (((char *) globalManager) + 0x14)) = activeSentinel;
     ((void (*)(void *, void *, void *, void *, void *)) __register_global_object)(globalManager, &__dt__Q46nw4hbm3snd6detail14ChannelManagerFv, lbl_8040EC78, activeSentinel, idleSentinel);
@@ -727,7 +681,7 @@ extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7ChannelFPQ46nw4hbm3snd6detai
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(manager, &head, channel);
   }
 }
-
+#pragma opt_lifetimes reset
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void **);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void *Instance__15EmissionManagerFv(void);
@@ -741,17 +695,15 @@ extern "C" char lbl_803229D0[];
 extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl_vUl(int arg0, int arg1, int arg2, void (*arg3)(void *, int, unsigned long), unsigned long arg4)
 {
 #pragma use_lmw_stmw off
-  char **new_var;
-  char *file = lbl_803228E8;
+  char *const file = lbl_803228E8;
   int valid = 0;
-  new_var = &file;
   if ((arg2 >= 0) && (arg2 <= 0xFF))
   {
     valid = 1;
   }
   if (valid == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(*new_var, 0x1F9, file + 0x64, arg2, 0, 0xFF);
+    Panic__Q26nw4hbm2dbFPCciPCce(file, 0x1F9, file + 0x64, arg2, 0, 0xFF);
   }
   int irq = OSDisableInterrupts();
   if (((signed char) lbl_8055DE28) == 0)
@@ -774,7 +726,7 @@ extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6
   }
   char *manager = lbl_80412778;
   void *channel;
-  void *insertPos;
+  char *insertPosVal;
   void *iter;
   if ((*((int *) manager)) == 0)
   {
@@ -797,12 +749,14 @@ extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6
     }
     iter = *((void * volatile *) (manager + 4));
     Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(manager, &iter);
-    insertPos = manager + 0x10;
+    insertPosVal = manager + 0x10;
     if (channel == 0)
     {
       Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AD8, 0x233, lbl_80322AB4);
     }
-    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(manager + 0xC, &insertPos, channel);
+    void *insertPos[1];
+    insertPos[0] = insertPosVal;
+    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(manager + 0xC, insertPos, channel);
   }
   if (channel == 0)
   {
@@ -841,14 +795,21 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *, int);
 
 #pragma use_lmw_stmw off
 extern "C" void UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv(void) {
+    register LinkListNode *node;
+    register LinkListNode *end;
+    register void *zero = 0;
+    register ChannelManagerLayout *manager;
+    register LinkListNode *current;
+    register int one = 1;
+
     if ((signed char)lbl_8055DE28 == 0) {
-        ChannelManagerLayout *manager = (ChannelManagerLayout *)lbl_80412778;
-        *(volatile void **)&manager->idle.head.next = 0;
+        manager = (ChannelManagerLayout *)lbl_80412778;
+        *(volatile void **)&manager->idle.head.next = zero;
         char *activeSentinel = (char *)manager + 0x10;
         char *idleSentinel = (char *)manager + 4;
-        *(volatile void **)&manager->idle.head.prev = 0;
-        *(volatile void **)&manager->active.head.next = 0;
-        *(volatile void **)&manager->active.head.prev = 0;
+        *(volatile void **)&manager->idle.head.prev = zero;
+        *(volatile void **)&manager->active.head.next = zero;
+        *(volatile void **)&manager->active.head.prev = zero;
         *(volatile int *)lbl_80412778 = 0;
         manager->idle.head.next = idleSentinel;
         manager->idle.head.prev = idleSentinel;
@@ -856,28 +817,26 @@ extern "C" void UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv(void) {
         manager->active.head.next = activeSentinel;
         manager->active.head.prev = activeSentinel;
         ((void (*)(void *, void *, void *))__register_global_object)(manager, &__dt__Q46nw4hbm3snd6detail14ChannelManagerFv, lbl_8040EC78);
-        lbl_8055DE28 = 1;
+        lbl_8055DE28 = one;
     }
-    void *end = &((ChannelManagerLayout *)lbl_80412778)->active.head;
-    void *node = ((ChannelManagerLayout *)lbl_80412778)->active.head.next;
+    node = (LinkListNode *)((ChannelManagerLayout *)lbl_80412778)->active.head.next;
+    end = &((ChannelManagerLayout *)lbl_80412778)->active.head;
     goto loop_cond;
 loop_top:
-    {
-        void *current = node;
-        node = *(void **)node;
-        if (current == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803229D0, 0x23D, lbl_803229AC);
-        Update__Q46nw4hbm3snd6detail7ChannelFb(current, 1);
-    }
+    current = node;
+    node = (LinkListNode *)*((void **)node);
+    if (current == 0)
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803229D0, 0x23D, lbl_803229AC);
+    Update__Q46nw4hbm3snd6detail7ChannelFb(current, 1);
 loop_cond:
     if ((signed char)lbl_8055DE28 == 0) {
-        ChannelManagerLayout *manager = (ChannelManagerLayout *)lbl_80412778;
-        *(volatile void **)&manager->idle.head.next = 0;
+        manager = (ChannelManagerLayout *)lbl_80412778;
+        *(volatile void **)&manager->idle.head.next = zero;
         char *activeSentinel = (char *)manager + 0x10;
         char *idleSentinel = (char *)manager + 4;
-        *(volatile void **)&manager->idle.head.prev = 0;
-        *(volatile void **)&manager->active.head.next = 0;
-        *(volatile void **)&manager->active.head.prev = 0;
+        *(volatile void **)&manager->idle.head.prev = zero;
+        *(volatile void **)&manager->active.head.next = zero;
+        *(volatile void **)&manager->active.head.prev = zero;
         *(volatile int *)lbl_80412778 = 0;
         manager->idle.head.next = idleSentinel;
         manager->idle.head.prev = idleSentinel;
@@ -885,7 +844,7 @@ loop_cond:
         manager->active.head.next = activeSentinel;
         manager->active.head.prev = activeSentinel;
         ((void (*)(void *, void *, void *))__register_global_object)(manager, &__dt__Q46nw4hbm3snd6detail14ChannelManagerFv, lbl_8040EC78);
-        lbl_8055DE28 = 1;
+        lbl_8055DE28 = one;
     }
     if (node != end) goto loop_top;
 }

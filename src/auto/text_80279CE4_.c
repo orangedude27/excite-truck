@@ -195,8 +195,8 @@ void fn_80279F58(void *arg0, void *arg1)
   int *w = (int *)arg0;
   Vec3_80279F58 tmpVec;
   char name[24];
-  float *dest;
   char *base = lbl_80347848;
+  float *dest;
   File_80279F58 *file = (File_80279F58 *) arg1;
   Res_80279F58 *res;
   int i;
@@ -207,9 +207,6 @@ void fn_80279F58(void *arg0, void *arg1)
   f32 v2;
   f32 t;
   f32 d;
-  register f32 cB0;
-  register f32 cA0;
-  register f32 c8;
   register f32 c;
   register f32 b;
   register f32 a;
@@ -220,7 +217,7 @@ void fn_80279F58(void *arg0, void *arg1)
   f[1] = lbl_8056419C * (lbl_8056419C * (lbl_80564198 * res->getFloat(lbl_8055C6F8)));
   f[2] = lbl_8056419C * (lbl_8056419C * (lbl_80564198 * res->getFloat(lbl_8055C6FC)));
   f[3] = lbl_8056419C * (lbl_8056419C * (lbl_80564198 * res->getFloat(lbl_8055C700)));
-  f[6] = lbl_805641A0 * res->getFloat(base);
+  f[6] = lbl_805641A0 * res->getFloat(lbl_80347848);
   f[4] = lbl_805641A0 * res->getFloat(lbl_8055C704);
   {
     f32 tmp5 = lbl_805641A0 * res->getFloat(lbl_8055C70C);
@@ -267,8 +264,8 @@ void fn_80279F58(void *arg0, void *arg1)
   f[31] = v / lbl_805641A0;
   v = res->getFloatDefault(base + 0x100, lbl_805641D4);
   v31 = lbl_805641A0 * v;
-  f32 negY = -(f[7] - lbl_8056411C);
   f32 negZ = -f[8];
+  f32 negY = -(f[7] - lbl_8056411C);
   f[75] = lbl_805641D8;
   f[76] = negZ;
   f[77] = negY * f[6];
@@ -282,9 +279,6 @@ void fn_80279F58(void *arg0, void *arg1)
   file->getRes(lbl_8055C748);
   ((File_80279F58 *) arg1)->getRes(lbl_8055C750);
   dest = f + 32;
-  cB0 = lbl_805641B0;
-  cA0 = lbl_805641A0;
-  c8 = lbl_805641C8;
   for (i = 0; i < 4; i++)
   {
     useAlt = ((i != 0) && (i != 1)) ? 0 : 1;
@@ -298,13 +292,13 @@ void fn_80279F58(void *arg0, void *arg1)
       dName = base + 0x158;
     }
     d = res->getFloatDefault(dName, t);
-    dest[6] = c8;
+    dest[6] = lbl_805641C8;
     dest[1] = dest[1] * a;
     dest[2] = dest[2] * c;
     dest[3] = dest[3] * d;
     dest[0] = v31;
-    dest[4] = cA0 * res->getFloatDefault(base + 0x178, lbl_805641DC);
-    dest[5] = (cB0 * res->getFloatDefault(base + 0x188, lbl_805641D8)) / cA0;
+    dest[4] = lbl_805641A0 * res->getFloatDefault(base + 0x178, lbl_805641DC);
+    dest[5] = (lbl_805641B0 * res->getFloatDefault(base + 0x188, lbl_805641D8)) / lbl_805641A0;
     dest += 9;
   }
 
@@ -403,22 +397,21 @@ void fn_8027A888(float *matrix) {
 #pragma scheduling invalid_target
 void fn_8027A8B4(float *arg0, const float *arg1) {
     float pF8, pD4, pF4, pF0, pD0, pAC, pCC, pB0, pA8, p8C, p88, p84;
-    float p114, p30, p50, p54, pC, p8, p4, p0, p110;
+    float p114, p30, p50, p54, p8, p4, p0, p110;
 
     p0 = arg0[0] * arg1[0];
-    p4 = arg0[1] * arg1[1];
+    p4 = arg1[1] * arg0[1];
     p8 = arg0[2] * arg1[1];
-    pC = arg0[3] * arg1[1];
-    p54 = arg0[0x54/4] * arg1[2];
     p50 = arg0[0x50/4] * arg1[2];
+    p54 = arg0[0x54/4] * arg1[2];
     p30 = arg0[0x30/4] * arg1[3];
     p114 = arg0[0x114/4] * arg1[8];
     p110 = arg0[0x110/4] * arg1[7];
+    pAC = arg0[0xAC/4] * arg1[4];
     pA8 = arg0[0xA8/4] * arg1[6];
     p84 = arg0[0x84/4] * arg1[6];
     pCC = arg0[0xCC/4] * arg1[6];
     p88 = arg0[0x88/4] * arg1[4];
-    pAC = arg0[0xAC/4] * arg1[4];
     pD0 = arg0[0xD0/4] * arg1[4];
     pF0 = arg0[0xF0/4] * arg1[6];
     pF4 = arg0[0xF4/4] * arg1[4];
@@ -426,12 +419,12 @@ void fn_8027A8B4(float *arg0, const float *arg1) {
     pB0 = arg0[0xB0/4] * arg1[5];
     pD4 = arg0[0xD4/4] * arg1[5];
     pF8 = arg0[0xF8/4] * arg1[5];
+    arg0[3] = (arg0[3] * arg1[1]);
+    arg0[2] = p8;
     arg0[0] = p0;
     arg0[1] = p4;
-    arg0[2] = p8;
-    arg0[3] = pC;
-    arg0[0x54/4] = p54;
     arg0[0x50/4] = p50;
+    arg0[0x54/4] = p54;
     arg0[0x30/4] = p30;
     arg0[0x110/4] = p110;
     arg0[0x114/4] = p114;

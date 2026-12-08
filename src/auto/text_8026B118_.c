@@ -129,6 +129,12 @@ extern "C" void fn_8026B260(void) {
     public:
         virtual const char *getName();
     };
+    struct Pool {
+        char ui[0xC];
+        char effectsVolume[0x28];
+        char heartSfx[0x28];
+        char whoshSfx[0x28];
+    };
     char name[12];
     char *base = (char *)lbl_80346988;
     register int iteratorOrZero = 0;
@@ -141,7 +147,7 @@ extern "C" void fn_8026B260(void) {
     lbl_8055F4C8 = iteratorOrZero;
     obj = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     nameObj = *(FileName **)((char *)obj + 0x20);
-    dot = nameObj->getFileName(base, 0);
+    dot = nameObj->getFileName(((Pool *)base)->ui, 0);
     if (dot != 0) {
         strncpy(name, dot, 11);
         dot = strchr(name, '.');

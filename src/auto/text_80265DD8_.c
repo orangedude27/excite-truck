@@ -1162,94 +1162,188 @@ extern float lbl_8055E460, lbl_80563C68, lbl_80563C70, lbl_80563C74, lbl_80563C7
  extern double fn_8002EF30(float), __fabs(double);
 #pragma push
 #pragma opt_unroll_loops off
-void fn_802678E8(void *arg0, int arg1) {
- struct Frame { unsigned char flag; char gap0[3]; float height; char gap1[4]; float y; char gap2[12]; float z; int object; void *matrix; void *extra; float x; char gap3[8]; MP_80267EF8 transform; } frame;
- char *p, *entity; int flags, i; float height, t;
- fn_802670A0(arg0, arg1);
- if (fn_801C5B68(arg0,arg1)) { fn_80267130(arg0); return; }
- p = fn_80267EE4(arg1);
- *(float *)(p+0x1a0) = -1.0f;
- fn_8026B768(*(int *)(p+0x20), arg1);
- if (gFrameCount != *(int *)(p+0xb8)) {
-   *(R9_80267EF8 *)(p+0x88) = *(R9_80267EF8 *)(p+0x58);
-   *(V3_80267EF8 *)(p+0xac) = *(V3_80267EF8 *)(p+0x7c);
-   *(int *)(p+0xb8) = gFrameCount;
- }
- if (*(int *)(p+0x14) < 0 || *(int *)(p+0x14) >= 0x22) *(int *)(p+0x14) = 4;
- *(int *)((char *)arg0+0x5c) = *(int *)(p+0x1c);
- lbl_8055F480 = 0;
- *(int *)(p+0x20) = *(int *)(p+0x24);
- *(int *)(p+0x10) = *(int *)(p+0x14);
- *(float *)(p+0xbc) = 1.7017f;
- *(void **)(p+0x140) = getRegisteredObject(*(int *)(p+0x20));
- { float z = *(float *)(p+0x84), y = *(float *)(p+0x80), x = *(float *)(p+0x7c);
- frame.x = x; frame.flag = 0; entity = *(char **)(p+0x140); frame.y = y; frame.z = z; }
- if (entity) {
-   ((void (*)(void *, void *, int))fn_802693F4)(p, &frame.flag, arg1);
-   flags = ((int (*)(int))fn_80267EE0)(*(int *)(p+0x10));
-   if (*(unsigned char *)(*(char **)(p+0x140)+0x260c)) flags |= 0x20;
- } else flags = ((int (*)(int))fn_80267EE0)(*(int *)(p+0x10));
- fn_80268E94(p,arg1);
- frame.object = *(int *)(p+0x20); frame.matrix = p+0x58; frame.extra = p+0x120;
- fn_8020655C(&frame.object,arg1);
- if (*(int *)(p+0x10) != 0x11) {
-   float scale = lbl_8055E460;
-   float *cur = (float *)(p+0x58);
-   float *prev = (float *)(p+0x88);
-   float *out = (float *)&frame.transform;
-   for (i=0;i<2;i++) {
-     out[0]=prev[0]+scale*(cur[0]-prev[0]); out[1]=prev[1]+scale*(cur[1]-prev[1]);
-     out[2]=prev[2]+scale*(cur[2]-prev[2]); out[3]=prev[3]+scale*(cur[3]-prev[3]);
-     out[4]=prev[4]+scale*(cur[4]-prev[4]); out[5]=prev[5]+scale*(cur[5]-prev[5]);
-     out+=6; cur+=6; prev+=6;
-   }
-   *(R9_80267EF8 *)arg0 = *(R9_80267EF8 *)&frame.transform;
-   *(V3_80267EF8 *)((char *)arg0+0x24) = frame.transform.pos;
- } else { *(R9_80267EF8 *)arg0 = *(R9_80267EF8 *)(p+0x58);
-   *(V3_80267EF8 *)((char *)arg0+0x24) = *(V3_80267EF8 *)(p+0x7c); }
- *(float *)((char *)arg0+0x30) = *(float *)(p+0xbc);
- *(float *)((char *)arg0+0x34) = fn_8002EF30(0.5f * *(float *)(p+0xbc));
- if (isPhysicsReady() == 0) {
-   if (fn_8026B734(*(int *)(p+0x20), &frame.height)) {
-     height = frame.height;
-     goto set_height;
-   } else {
-     int valid = 0;
-     int mode = *(int *)(p+0x10);
-     if ((mode >= 0 && mode < 10) || mode == 14) valid = 1;
-     if (valid) {
-       frame.height = fn_801B8950(*(int *)(p+0x20));
-       t = ((float)__fabs(PSVECDotProduct(p+0x70,p+0xd8))-0.97f)/lbl_80563C74;
-       t = (1.0f < t) ? 1.0f : t;
-       t = (t > 0.0f) ? t : 0.0f;
-       height = frame.height * (1.0f + t * -0.5f);
-       goto set_height;
-     }
-   }
- }
- height = 0.0f;
-set_height:
- *(float *)((char *)arg0+0x50) = height;
- *(float *)((char *)arg0+0x54) = *(float *)(p+0x1a0);
- if (*(unsigned char *)(p+0x138)) flags |= 0x10;
- *(char *)(p+0x138)=0; *(char *)(p+0x139)=0;
- *(int *)((char *)arg0+0x58)=*(int *)(p+0x10);
- *(int *)((char *)arg0+0x60)=*(int *)(p+0x20);
- *(int *)((char *)arg0+0x68)=flags;
- if (frame.flag) *(short *)((char *)arg0+0x64)=*(short *)(p+0x1ec);
- else *(short *)((char *)arg0+0x64)=*(short *)(*(char **)(p+0x140)+0x6c);
- if (!isPhysicsReady()) {
-       float *q=lbl_80499980; float dec=lbl_80563C7C, zero=lbl_80563C20;
-    int n = 2;
-    i = 0; do {
-      t=q[0]-dec; if (t<zero) t=zero; q[0]=t;
-      t=q[1]-dec; if (t<zero) t=zero; q[1]=t;
-      t=q[2]-dec; if (t<zero) t=zero; q[2]=t;
-      t=q[3]-dec; if (t<zero) t=zero; q[3]=t;
-      q+=4; i+=3;
-    } while (--n != 0);
- }
- fn_80267130(arg0); ((void (*)(void *))fn_802671CC)(arg0);
+void fn_802678E8(void *arg0, int arg1)
+{
+  struct Frame
+  {
+    unsigned char flag;
+    char gap0[3];
+    float height;
+    char gap1[4];
+    float y;
+    char gap2[12];
+    float z;
+    int object;
+    void *matrix;
+    void *extra;
+    float x;
+    char gap3[8];
+    MP_80267EF8 transform;
+  } frame;
+  char *p;
+  char *entity;
+  int flags;
+  int i;
+  float height;
+  float t;
+  fn_802670A0(arg0, arg1);
+  if (fn_801C5B68(arg0, arg1))
+  {
+    fn_80267130(arg0);
+    return;
+  }
+  p = fn_80267EE4(arg1);
+  *((float *) (p + 0x1a0)) = -1.0f;
+  fn_8026B768(*((int *) (p + 0x20)), arg1);
+  if (gFrameCount != (*((int *) (p + 0xb8))))
+  {
+    *((R9_80267EF8 *) (p + 0x88)) = *((R9_80267EF8 *) (p + 0x58));
+    *((V3_80267EF8 *) (p + 0xac)) = *((V3_80267EF8 *) (p + 0x7c));
+    *((int *) (p + 0xb8)) = gFrameCount;
+  }
+  if (((*((int *) (p + 0x14))) < 0) || ((*((int *) (p + 0x14))) >= 0x22))
+  {
+    *((int *) (p + 0x14)) = 4;
+  }
+  *((int *) (((char *) arg0) + 0x5c)) = *((int *) (p + 0x1c));
+  lbl_8055F480 = 0;
+  *((int *) (p + 0x20)) = *((int *) (p + 0x24));
+  *((int *) (p + 0x10)) = *((int *) (p + 0x14));
+  *((float *) (p + 0xbc)) = 1.7017f;
+  *((void **) (p + 0x140)) = getRegisteredObject(*((int *) (p + 0x20)));
+  {
+    float z = *((float *) (p + 0x84));
+    float y = *((float *) (p + 0x80));
+    float x = *((float *) (p + 0x7c));
+    frame.x = x; frame.flag = 0; entity = *((char **) (p + 0x140)); frame.y = y; frame.z = z;
+  }
+  if (entity)
+  {
+    ((void (*)(void *, void *, int)) fn_802693F4)(p, &frame.flag, arg1);
+    flags = ((int (*)(int)) fn_80267EE0)(*((int *) (p + 0x10)));
+    if (*((unsigned char *) ((*((char **) (p + 0x140))) + 0x260c)))
+    {
+      flags |= 0x20;
+    }
+  }
+  else
+  {
+    flags = ((int (*)(int)) fn_80267EE0)(*((int *) (p + 0x10)));
+  }
+  fn_80268E94(p, arg1);
+  frame.object = *((int *) (p + 0x20)); frame.matrix = p + 0x58; frame.extra = p + 0x120;
+  fn_8020655C(&frame.object, arg1);
+  if ((*((int *) (p + 0x10))) != 0x11)
+  {
+    float scale = lbl_8055E460;
+    float *cur = (float *) (p + 0x58);
+    float *prev = (float *) (p + 0x88);
+    float *out = (float *) (&frame.transform);
+    for (i = 0; i < 2; i++)
+    {
+      out[0] = prev[0] + (scale * (cur[0] - prev[0])); out[1] = prev[1] + (scale * (cur[1] - prev[1]));
+      out[2] = prev[2] + (scale * (cur[2] - prev[2])); out[3] = prev[3] + (scale * (cur[3] - prev[3]));
+      out[4] = prev[4] + (scale * (cur[4] - prev[4])); out[5] = prev[5] + (scale * (cur[5] - prev[5]));
+      out += 6; cur += 6; prev += 6;
+    }
+
+    *((R9_80267EF8 *) arg0) = *((R9_80267EF8 *) (&frame.transform));
+    *((V3_80267EF8 *) (((char *) arg0) + 0x24)) = frame.transform.pos;
+  }
+  else
+  {
+    *((R9_80267EF8 *) arg0) = *((R9_80267EF8 *) (p + 0x58));
+    *((V3_80267EF8 *) (((char *) arg0) + 0x24)) = *((V3_80267EF8 *) (p + 0x7c));
+  }
+  *((float *) (((char *) arg0) + 0x30)) = *((float *) (p + 0xbc));
+  *((float *) (((char *) arg0) + 0x34)) = fn_8002EF30(0.5f * (*((float *) (p + 0xbc))));
+  if (isPhysicsReady() == 0)
+  {
+    if (fn_8026B734(*((int *) (p + 0x20)), &frame.height))
+    {
+      height = frame.height;
+      goto set_height;
+    }
+    else
+    {
+      int valid = 0;
+      int mode = *((int *) (p + 0x10));
+      if (((mode >= 0) && (mode < 10)) || (mode == 14))
+      {
+        valid = 1;
+      }
+      if (valid)
+      {
+        frame.height = fn_801B8950(*((int *) (p + 0x20)));
+        t = (((float) __fabs(PSVECDotProduct(p + 0x70, p + 0xd8))) - 0.97f) / lbl_80563C74;
+        t = (1.0f < t) ? (1.0f) : (t);
+        t = (t > 0.0f) ? (t) : (0.0f);
+        height = frame.height * (1.0f + ((-0.5f) * t));
+        goto set_height;
+      }
+    }
+  }
+  height = 0.0f;
+  set_height:
+  *((float *) (((char *) arg0) + 0x50)) = height;
+
+  *((float *) (((char *) arg0) + 0x54)) = *((float *) (p + 0x1a0));
+  if (*((unsigned char *) (p + 0x138)))
+  {
+    flags |= 0x10;
+  }
+  *((char *) (p + 0x138)) = 0;
+  *((char *) (p + 0x139)) = 0;
+  *((int *) (((char *) arg0) + 0x58)) = *((int *) (p + 0x10));
+  *((int *) (((char *) arg0) + 0x60)) = *((int *) (p + 0x20));
+  *((int *) (((char *) arg0) + 0x68)) = flags;
+  if (frame.flag)
+  {
+    *((short *) (((char *) arg0) + 0x64)) = *((short *) (p + 0x1ec));
+  }
+  else
+  {
+    *((short *) (((char *) arg0) + 0x64)) = *((short *) ((*((char **) (p + 0x140))) + 0x6c));
+  }
+  if (!isPhysicsReady())
+  {
+    float *q = lbl_80499980;
+    float dec = lbl_80563C7C;
+    float zero = lbl_80563C20;
+    volatile long n = 2;
+    i = 0;
+    do
+    {
+      t = q[0] - dec;
+      if (t < zero)
+      {
+        t = zero;
+      }
+      q[0] = t;
+      t = q[1] - dec;
+      if (t < zero)
+      {
+        t = zero;
+      }
+      q[1] = t;
+      t = q[2] - dec;
+      if (t < zero)
+      {
+        t = zero;
+      }
+      q[2] = t;
+      t = q[3] - dec;
+      if (t < zero)
+      {
+        t = zero;
+      }
+      q[3] = t;
+      q += 4; i += 3;
+    }
+    while ((--n) != 0);
+  }
+  fn_80267130(arg0);
+  ((void (*)(void *)) fn_802671CC)(arg0);
 }
 #pragma opt_unroll_loops reset
 #pragma push
@@ -2156,7 +2250,7 @@ void requestCameraMode(int value, int objectIndex, int state) {
 
 #pragma dont_inline on
 /* Point the indexed camera at the object with index subjectIndex. */
-void fn_8026A248(int subjectIndex, int cameraIndex) {
+void cameraSetWantedSubject(int subjectIndex, int cameraIndex) {
     ((Camera *)fn_80267EE4(cameraIndex))->wantedSubject = subjectIndex;
 }
 extern void fn_802735F4(int, int);

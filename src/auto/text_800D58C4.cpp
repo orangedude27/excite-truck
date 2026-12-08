@@ -449,23 +449,21 @@ extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void* self, const 
     p[1] = (top < count) ? count : top;
     s32 offset = 0;
     s32 n = count;
-    if (n > 0) {
-        do {
-            void* coord0 = *(void**)(p + 4);
-            *(f32*)((u8*)coord0 + offset) = ((const f32*)src)[0];
-            ((f32*)((u8*)coord0 + offset))[1] = ((const f32*)src)[1];
-            void* coord1 = *(void**)(p + 4);
-            ((f32*)((u8*)coord1 + offset))[2] = ((const f32*)src)[2];
-            ((f32*)((u8*)coord1 + offset))[3] = ((const f32*)src)[3];
-            src = (const u8*)src + 0x20;
-            void* coord2 = *(void**)(p + 4);
-            ((f32*)((u8*)coord2 + offset))[4] = ((const f32*)src)[-4];
-            ((f32*)((u8*)coord2 + offset))[5] = ((const f32*)src)[-3];
-            void* coord3 = *(void**)(p + 4);
-            ((f32*)((u8*)coord3 + offset))[6] = ((const f32*)src)[-2];
-            ((f32*)((u8*)coord3 + offset))[7] = ((const f32*)src)[-1];
-            offset += 0x20;
-        } while (--n != 0);
+    while (--n >= 0) {
+        void* coord0 = *(void**)(p + 4);
+        *(f32*)((u8*)coord0 + offset) = ((const f32*)src)[0];
+        ((f32*)((u8*)coord0 + offset))[1] = ((const f32*)src)[1];
+        void* coord1 = *(void**)(p + 4);
+        ((f32*)((u8*)coord1 + offset))[2] = ((const f32*)src)[2];
+        ((f32*)((u8*)coord1 + offset))[3] = ((const f32*)src)[3];
+        src = (const u8*)src + 0x20;
+        void* coord2 = *(void**)(p + 4);
+        ((f32*)((u8*)coord2 + offset))[4] = ((const f32*)src)[-4];
+        ((f32*)((u8*)coord2 + offset))[5] = ((const f32*)src)[-3];
+        void* coord3 = *(void**)(p + 4);
+        ((f32*)((u8*)coord3 + offset))[6] = ((const f32*)src)[-2];
+        ((f32*)((u8*)coord3 + offset))[7] = ((const f32*)src)[-1];
+        offset += 0x20;
     }
 }
 #pragma pop
@@ -640,10 +638,10 @@ extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3
   f32 h = *((f32 *) (((u8 *) arg1) + 4));
   *fifo = y0;
   f32 y1 = y0 + h;
-  *fifo = x1;
   *fifo = y0;
   *fifo = x1;
   *fifo = y1;
+  *fifo = x1;
   *fifo = x0;
   *fifo = y1;
   *fifo = x0;
@@ -2374,10 +2372,10 @@ extern "C" s32 fn_800D93F4(void *arg0) {
     volatile s32 *pBase = (volatile s32 *)((u8 *)arg0 + 0x58);
     u32 x = *pCap;
     s32 y = *pBase;
-    u32 a = ((*pCap) >> 0xC) & 4;
-    u32 b = ((*pCap) >> 5) & 4;
+    u32 a = (x >> 0xC) & 4;
+    u32 b = (x >> 5) & 4;
     u32 c = (x >> 6) & 4;
-    u32 flags = c + b + a;
+    u32 flags = b + c + a;
     u32 srt = ((x >> 0x18) & 0xF) * 0x14;
     u32 gen = (x >> 0x12) & 0x3C;
     u32 tex = (x >> 0x17) & 0x1E0;
@@ -2394,27 +2392,30 @@ extern "C" s32 fn_800D9434(void *arg0) {
 
 extern "C" s32 fn_800D947C(void *arg0)
 {
-  s32 x = *((s32 *) (((u8 *) arg0) + 0x4C));
-  unsigned long long base = *((s32 *) (((u8 *) arg0) + 0x58));
-  s32 high = (x >> 24) & 0xF;
+  s32 x = *((volatile s32 *) (((u8 *) arg0) + 0x4C));
+  s32 base = *((volatile s32 *) (((u8 *) arg0) + 0x58));
+  s32 high = (x >> 24) & (0xF & 0xFFFFFFFFFFFFFFFF);
   s32 low1 = (x >> 4) & 4;
   s32 scaled = high * 0x14;
   s32 low2 = (x >> 6) & 4;
   s32 low3 = (x >> 12) & 4;
   s32 low4 = (x >> 5) & 4;
   s32 mid = (x >> 18) & 0x3C;
-  s32 top = (x >> 23) & 0x1E0;
-  top = mid + top;
-  low4 = low3 + low4;
+  s32 top = ((x & 0xFF) >> 23) & 0x1E0;
+  s32 temp;
+  
+  s32 temp3;
+  temp3 = mid + top;
+  top = temp3;
+  temp = low3 + low4;
+  low4 = temp;
   low1 = low1 + low2;
   s32 low5 = (x >> 3) & 4;
   low4 = low4 + low1;
-  top = scaled + top;
+  temp = (scaled & 0xFFu); top = temp + top;
+  temp = base + top;
+  top = temp;
   low4 = low5 + low4;
-  top = base + top;
-  if (1)
-  {
-  }
   return low4 + top;
 }
 
@@ -2457,7 +2458,9 @@ extern "C" s32 fn_800D9524(void* arg0) {
     u32 h = (x >> 4) & 4;
     u32 i = (x >> 3) & 4;
     u32 j = (x >> 13) & 0x1C;
-    return (((a + b) * 0x14) + c) +
+    u32 temp;
+    temp = (a + b) * 0x14;
+    return (temp + c) +
            ((d + e) + ((h + i) + j)) +
            (base + (f + g));
 }
@@ -2580,29 +2583,41 @@ extern "C" void fn_800D9844(void *arg0, u32 arg1, s32 arg2)
   }
 }
 
-extern "C" void fn_800D9ACC(void* arg0, u32 arg1) {
-    u8* p = (u8*)arg0;
-    const char *msg = lbl_8031F990;
-    if (arg1 > ((*(u32*)(p + 0x4C) >> 15) & 7))
-        Panic__Q26nw4hbm2dbFPCciPCce(msg + 0, 0x3BE, msg + 0x3F8);
-    if (arg1 != 0) {
-        if (*(void**)(p + 0x58) == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(msg + 0, 0x3C1, msg + 0x360);
-        u32 fmt = *(u32*)(p + 0x4C);
-        u32 count = (*(u32*)(p + 0x50) >> 15) & 7;
-        u32 width = (fmt >> 24) & 15;
-        u8* base = (u8*)(width * 0x14 + ((fmt >> 18) & 0x3C) + ((fmt >> 23) & 0x1E0));
-        base += ((fmt >> 4) & 4) + ((fmt >> 6) & 4) + ((fmt >> 12) & 4) + ((fmt >> 5) & 4) + ((fmt >> 3) & 4);
-        base += (u32)*(void**)(p + 0x58);
-        if (count < arg1) {
-            u32 i = count;
-            for (; i < arg1; i++) {
-                base[i * 4] = 0; base[i * 4 + 1] = 0; base[i * 4 + 2] = 0; base[i * 4 + 3] = 0;
-            }
-        }
-        struct CountWord { u32 before:14; u32 count:3; u32 after:15; };
-        ((CountWord*)(p + 0x50))->count = arg1;
+extern "C" void fn_800D9ACC(void *arg0, u32 arg1)
+{
+  u8 *p = (u8 *) arg0;
+  const char *msg = lbl_8031F990;
+  if (arg1 > (((*((u32 *) (p + 0x4C))) >> 15) & 7))
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(msg + 0, 0x3BE, msg + 0x3F8);
+  }
+  if (arg1 != 0)
+  {
+    if (!(*((void **) (p + 0x58))))
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(msg + 0, 0x3C1, msg + 0x360);
     }
+    u32 fmt = *((u32 *) (p + 0x4C));
+    u32 width = (fmt >> 24) & 15;
+    u8 *base = (u8 *) ((width * 0x14) + (((fmt >> 18) & 0x3C) + ((fmt >> 23) & 0x1E0)));
+    u32 count = ((*((u32 *) (p + 0x50))) >> 15) & 7;
+    base += (((((fmt >> 6) & 4) + ((fmt >> 3) & 4)) + ((fmt >> 12) & 4)) + (((fmt & 0xFFFFu) >> 5) & 4)) + ((fmt >> 4) & 4);
+    base += (u32) (*((void **) (p + 0x58)));
+    for (u32 i = count; i < arg1; i++)
+    {
+      base[i * 4] = 0;
+      base[(i * 4) + 1] = 0;
+      base[(i * 4) + 2] = 0;
+      base[(i * 4) + 3] = 0;
+    }
+    struct CountWord
+    {
+      u32 before : 14;
+      u32 count : 3;
+      u32 after : 15;
+    };
+    ((CountWord *) (p + 0x50))->count = arg1;
+  }
 }
 
 #pragma dont_inline InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl
@@ -3555,12 +3570,12 @@ extern "C" void fn_800DB76C(f32 *out, void *self, f32 *arg2) {
     *(volatile f64 *)&pos = *(volatile f64 *)&returned;
     f32 h = arg2[0xE];
     f32 w = arg2[0x10];
-    f32 diff = w - h;
     f32 sw = *(f32 *)((u8 *)self + 0x4C);
     f32 sh = *(f32 *)((u8 *)self + 0x50);
     f32 x = pos.x;
     f32 y = pos.y;
-    f32 nx = x + sw;
+    f32 diff = w - h;
+    f32 nx = sw + x;
     f32 ny = y + sh;
     out[0] = x;
     out[1] = y;
@@ -3711,38 +3726,30 @@ extern "C" void* FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const c
 }
 
 void nw4hbm::lyt::Pane::CalculateMtx(const nw4hbm::lyt::DrawInfo &arg1) {
+    u8 *pane = (u8 *)this;
+    u8 *info = (u8 *)&arg1;
+    volatile const u8 *flagInfo = (volatile const u8 *)info;
+    u8 scaleByte;
+    u32 scaleX, scaleY;
+    f32 *sx = (f32 *)&scaleX;
+    f32 *sy = (f32 *)&scaleY;
     struct Local {
         f32 mtx10[12];
         f32 mtx40[12];
         f32 mtx70[12];
     } frame;
-    u8 *pane = (u8 *)this;
-    u8 *info = (u8 *)&arg1;
-    volatile const u8 *flagInfo = (volatile const u8 *)info;
-    u32 scaleY;
-    u32 scaleX;
-    f32 *sx = (f32 *)&scaleX;
-    f32 *sy = (f32 *)&scaleY;
-    s32 flags = pane[0xCF];
-    int scaleFlag;
-    u32 bitsX;
-    u32 bitsY;
-    u8 scaleByte;
     union { struct { u32 hi, lo; } words; f64 number; } alphaBits;
     f32 opacity;
     s32 saveBit;
     s32 changeOpacity;
     register u8 *node;
 
-    if ((flags & 1) == 0 && ((flagInfo[0x50] >> 4) & 1) != 0) {
+    if ((pane[0xCF] & 1) == 0 && ((flagInfo[0x50] >> 4) & 1) != 0) {
         scaleByte = flagInfo[0x50];
-        bitsX = *(volatile u32 *)(pane + 0x44);
-        scaleFlag = (scaleByte >> 5) & 1;
-        bitsY = *(volatile u32 *)(pane + 0x48);
-        scaleX = bitsX;
-        scaleY = bitsY;
-        if (scaleFlag) {
-            if ((flags & 4) != 0) {
+        scaleX = *(volatile u32 *)(pane + 0x44);
+        scaleY = *(volatile u32 *)(pane + 0x48);
+        if (((scaleByte >> 5) & 1) != 0) {
+            if ((pane[0xCF] & 4) != 0) {
                 *sx *= *(const f32 *)(info + 0x44);
                 *sy *= *(const f32 *)(info + 0x48);
             }
@@ -3792,8 +3799,8 @@ void nw4hbm::lyt::Pane::CalculateMtx(const nw4hbm::lyt::DrawInfo &arg1) {
         if ((pane[0xCF] & 2) != 0 && pane[0xCD] != 0xFF)
             changeOpacity = 1;
         if (changeOpacity != 0) {
-            info[0x50] |= 0x40;
             alphaBits.words.hi = 0x43300000;
+            info[0x50] |= 0x40;
             alphaBits.words.lo = pane[0xCD];
             *(f32 *)(info + 0x4C) = lbl_80560EB4 * (opacity * (f32)(alphaBits.number - lbl_80560EB8));
         }
@@ -4221,7 +4228,7 @@ extern "C" GetVtxPosResult GetVtxPos__Q34nw4r3lyt4PaneCFv(void* self) {
         break;
     }
     s32 q = n / 3;
-    switch (q) {
+    switch (n / 3) {
     case 0:
     default:
         result.y = 0.0f;

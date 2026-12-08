@@ -595,8 +595,8 @@ void fn_802B257C(void *arg0)
         int n = ((struct ArgLayout *) arg0)->shuffle[k & 0x7F] % lim;
         for (j = 0; j < n; j++)
         {
-          *((int *) ((((char *) arg0) + bytePos) + 0x208)) = 0;
           bytePos += 4;
+          *((int *) ((((char *) arg0) + bytePos) + 0x208)) = 0;
           pos++;
         }
 
@@ -606,8 +606,8 @@ void fn_802B257C(void *arg0)
         int j;
         for (j = 0; j < (*obj); j++)
         {
-          *((int **) ((((char *) arg0) + bytePos) + 0x208)) = obj;
           bytePos += 4;
+          *((int **) ((((char *) arg0) + bytePos) + 0x208)) = obj;
           pos++;
         }
 
@@ -670,7 +670,7 @@ void **fn_802B2934(void *vec, void **__restrict pValue) {
 
 extern void fn_802B2C34(void (*)(void *), void *);
 extern char lbl_8055CDE0[8], lbl_8055CDE8[4], lbl_8055CDEC[4];
-extern void fn_802C6B44(void *);
+extern void MRModel_LoadModel(void *);
 extern int fn_802B110C(void *, int);
 extern int ResourceEntry_GetName(void *);
 extern void Abend_Panic(const char *, ...);
@@ -697,7 +697,7 @@ extern "C" void *fn_802B2958(void *arg0, void *arg1) {
         if (stricmp(name, lbl_8055CDE8) == 0) {
             *(void **)p = 0;
         } else {
-            item = ((void *(*)(void *, void *))fn_802B2C34)((void *)fn_802C6B44, (void *)name);
+            item = ((void *(*)(void *, void *))fn_802B2C34)((void *)MRModel_LoadModel, (void *)name);
             *(void **)p = item;
             if (item != 0) {
                 child = *(void **)((char *)item + 4);
@@ -756,7 +756,7 @@ extern "C" void *fn_802B2958(void *arg0, void *arg1) {
 #pragma scheduling invalid_target
 /* Generic trampoline: invoke `callback` with `arg`. Callers cast this to other
  * function-pointer types so the same bridge can adapt a callback's signature
- * or return value (e.g. resolving a resource by name through fn_802C6B44). */
+ * or return value (e.g. resolving a resource by name through MRModel_LoadModel). */
 void fn_802B2C34(void (*callback)(void *), void *arg) {
     callback(arg);
 }
@@ -1107,14 +1107,13 @@ int fn_802B3340(int arg)
   int idx;
   int k;
   int pos;
+  int pos_1;
   int i;
   int **list;
   if (p[5] != p[4])
   {
-    int temp;
-    temp = *((int *) (((char *) p) + 0x40C));
     total = 0;
-    i = temp;
+    i = *((int *) (((char *) p) + 0x40C));
     for (list = *((int ***) (((char *) p) + 0x408)); i > 0; i--)
     {
       total += *list[0], list++;
@@ -1193,7 +1192,7 @@ int fn_802B3340(int arg)
     i = *((int *) (((char *) p) + 0x40C));
     for (list = *((int ***) (((char *) p) + 0x408)); i > 0; i--)
     {
-      total += *list[0], list++;
+      dbl = *list[0], list++; total += dbl;
     }
 
     if (total > 0x80)
@@ -1215,14 +1214,14 @@ int fn_802B3340(int arg)
     memset(((char *) p) + 0x208, 0, 0x200);
     remain = 0x80 - total;
     dbl = remain * 2;
-    pos = 0;
+    pos_1 = 0;
     for (k = 0; k < (*((int *) (((char *) p) + 0x40C))); k++)
     {
       int *obj = (*((int ***) (((char *) p) + 0x408)))[k];
       volatile int lim = dbl / (*((int *) (((char *) p) + 0x40C)));
       int c;
       int j;
-      if (lim > remain)
+      if (remain < lim)
       {
         lim = remain;
       }
@@ -1231,14 +1230,14 @@ int fn_802B3340(int arg)
         int n = sp8[k & 0x7F] % lim;
         for (j = 0; j < n; j++)
         {
-          sp8[pos++] = 0;
+          sp8[pos_1++] = 0;
         }
 
         remain -= n;
       }
       for (j = 0; j < (c = *obj); j++)
       {
-        sp8[pos++] = (int) obj;
+        sp8[pos_1++] = (int) obj;
       }
 
     }
@@ -1320,7 +1319,7 @@ int fn_802B3340(int arg)
       while (sp20C > 0)
       {
         int idx2 = ((int *) (((char *) p) + 8))[i];
-        if (((unsigned) sp8[idx2]) == ((unsigned) sp414[0]))
+        if (((unsigned) sp8[idx2]) == ((unsigned) ((int *) sp414)[0]))
         {
           sp8[idx2] = sp208[0];
           if ((sp20C - 1) != 0)

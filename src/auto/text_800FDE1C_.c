@@ -1,13 +1,28 @@
+// One static constructor of the nw4hbm sound library's streaming-sound module:
+// it gives a sound-library object pointer its default target, the shared nw4r
+// sound dummy value.
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_8055DE20;
-extern unsigned int lbl_8055DE70;
-/* Point a sound-library pointer global (lbl_8055DE70, returned by fn_800FDE14) at the shared nw4r sound dummy value lbl_8055DE20. */
+#include <types.h>
+
+/* The nw4r sound library's shared dummy value: several sound-library pointer
+ * globals default to pointing at it, so their getters never hand back NULL. */
+#define s_sndDummy lbl_8055DE20
+extern u32 s_sndDummy;
+
+/* Sound-library object pointer, handed out by fn_800FDE14 (StrmSound unit);
+ * this module's static constructor gives it its default target. */
+#define gpSndObject lbl_8055DE70
+extern u32 gpSndObject;
+
+void fn_800FDE1C(void);
+
+/* This module's static constructor runs at startup through this .ctors entry. */
+DECL_SECTION(".ctors") funcptr_t D_802ED0FC = fn_800FDE1C;
+
+/* Static constructor InitSndObjectPointer: point the sound-library object
+ * pointer at the nw4r sound library's shared dummy value. */
 void fn_800FDE1C(void) {
-    #define s_sndDummy lbl_8055DE20
-    #define gpSndPointer lbl_8055DE70
-    gpSndPointer = (unsigned int)&s_sndDummy;
-    #undef gpSndPointer
-    #undef s_sndDummy
+    gpSndObject = (u32)&s_sndDummy;
 }

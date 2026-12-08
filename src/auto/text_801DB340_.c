@@ -502,7 +502,7 @@ extern float lbl_80562B60, lbl_80562B64, lbl_80562B80, lbl_80562B84, lbl_80562B8
 extern void *operatorNew(int, const char *);
 extern void *operatorNewArray(int, const char *);
 extern void *memset(void *, int, unsigned int);
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -567,7 +567,7 @@ int fn_801DCA60(void)
       radius = (((float) dx) * ((float) dx)) + (((float) dz) * ((float) dz));
       if ((radius > minR) && (radius < maxR))
       {
-        radius = (float) fn_8002F234(radius);
+        radius = (float) mslSqrt(radius);
         if (radius > peak)
         {
           if (1)
@@ -764,8 +764,8 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
   extern float lbl_80562B84;
   extern float lbl_80562BBC;
   char *state = (char *) lbl_8055E990;
-  char *node;
   char *layer;
+  char *node;
   float sp8;
   float var_f31;
   float var_f7;
@@ -796,8 +796,10 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
       sp8 = lbl_80562B84;
       if (arg0 != 0)
       {
-        float zero = lbl_80562B84;
-        float one = lbl_80562B70;
+        float zero;
+        float one;
+        zero = lbl_80562B84;
+        one = lbl_80562B70;
         ((float *) arg0)[0] = zero;
         ((float *) arg0)[1] = one;
         ((float *) arg0)[2] = zero;
@@ -810,11 +812,11 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
   z = (*((float *) (state + 0xC))) * (farg1 + (*((float *) (state + 4))));
   if (x < lbl_80562B84)
   {
-    roundedX = x - lbl_80562B64;
+    do { do { roundedX = x - lbl_80562B64; } while (0); } while (0);
   }
   else
   {
-    roundedX = lbl_80562B64 + x;
+    do { roundedX = lbl_80562B64 + x; } while (0);
   }
   ix = (int) roundedX;
   if (z < lbl_80562B84)
@@ -855,8 +857,10 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
   {
     if (arg0 != 0)
     {
-      float one = lbl_80562B70;
-      float zero = lbl_80562B84;
+      float one;
+      float zero;
+      zero = lbl_80562B84;
+      one = lbl_80562B70;
       ((float *) arg0)[0] = zero;
       ((float *) arg0)[1] = one;
       ((float *) arg0)[2] = zero;
@@ -875,15 +879,14 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
     var_f7 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + otherX) + deltaZ) + 8)))));
     if ((*((int *) (node + 0x890))) >= 0)
     {
-      layer = ((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
-      do
+      layer = ((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
+      while (layer != 0)
       {
-        var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((layer + deltaX) + deltaZ) + 8))))));
-        var_f7 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((layer + otherX) + deltaZ) + 8))))));
-        var_f8 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((layer + deltaX) + otherZ) + 8))))));
-        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
+        var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8))))));
+        var_f7 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((otherX + deltaZ) + layer) + 8))))));
+        var_f8 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + otherZ) + layer) + 8))))));
+        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
       }
-      while (layer != 0);
     }
     var_f7 -= var_f31;
     var_f8 -= var_f31;
@@ -906,18 +909,17 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
   }
   else
   {
-    deltaX = remX << 6;
     deltaZ = remZ << 1;
-    var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX) + deltaZ) + 8)))));
+    deltaX = remX << 6;
+    var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaZ) + deltaX) + 8)))));
     if ((*((int *) (node + 0x890))) >= 0)
     {
-      layer = ((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
-      do
+      layer = ((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
+      while (layer != 0)
       {
-        var_f31 += ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8)))))) * terrainWeights[*((int *) (layer + 0x808))];
-        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
+        var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8))))));
+        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
       }
-      while (layer != 0);
     }
   }
   done:

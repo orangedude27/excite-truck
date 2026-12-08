@@ -419,31 +419,30 @@ extern void updateWind(void);
 #pragma paired_single off
 #pragma use_lmw_stmw off
 void updateFrameData(void) {
-char *__repair_addr;
-
     extern float lbl_80562DB8;
     extern double lbl_80562DC8;
     extern float lbl_8055EB28;
+    float *temp2;
     typedef struct { long a[8]; } Copy32;
     typedef struct { long a[2]; } Copy8;
     char *obj;
     long long t0, t1;
-    float f, g, h;
     long i, j;
+    float g, h;
     char *dst;
     char *src;
     float scale;
     unsigned long idx;
     t0 = ((long long (*)())KERNEL_GetTimeUs)();
     obj = (char *)waitForPhysicsInit();
-    f = *(float *)obj - lbl_8055EB18;
-    if (lbl_80562DB4 < f) g = f; else g = lbl_80562DB4;
+    if (lbl_80562DB4 < ((*(float *)obj) - lbl_8055EB18)) g = ((*(float *)obj) - lbl_8055EB18); else g = lbl_80562DB4;
     if (g > lbl_80562DB8) g = lbl_80562DB8; else g = g;
     h = (float)(double)g;
     if (h > lbl_80562DBC) h = lbl_80562DBC; else h = h;
     lbl_8055EB14 = h;
-    lbl_8055EB18 = *(float *)obj;
-    lbl_8055EB04 = (float *)obj;
+    temp2 = (float *)obj;
+    lbl_8055EB18 = *temp2;
+    lbl_8055EB04 = temp2;
     if ((long)lbl_8055EB2C != *(long *)(obj + 0x394)) {
         fn_802C2C60();
         lbl_8055EB2C = (void *)*(long *)(obj + 0x394);
@@ -455,9 +454,7 @@ char *__repair_addr;
     while (i < (long)lbl_8055EB2C) {
         src = (char *)lbl_8055EB04 + j;
         if (*(long *)((char *)getSceneState() + 0x10) & 2) {
-__repair_addr = (char *)(src + 4);
-
-            *(float *)(__repair_addr) *= scale;
+            *(float *)(src + 4) *= scale;
             *(float *)(src + 8) *= scale;
             *(float *)(src + 12) *= scale;
         }
@@ -785,7 +782,7 @@ void* fn_801E85B4(void) {
 extern long fn_8026A298(long);
 extern long GetPlayerCarIndex(long);
 extern unsigned char *fn_801EA9A0(long);
-extern long fn_8026A248(long, long);
+extern long cameraSetWantedSubject(long, long);
 extern long fn_8026A2C8(void);
 extern unsigned long lbl_80487CE0[];
 /* Queue a backward (-1) track-selection delta for a player, using the current player when the index is negative. */
@@ -820,7 +817,7 @@ loop:
     count = fn_8026A2C8();
     idx = idx % count;
     if (*fn_801EA9A0(idx) == 0 && idx != startIdx) goto loop;
-    fn_8026A248(idx, playerId);
+    cameraSetWantedSubject(idx, playerId);
 }
 
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
@@ -858,7 +855,7 @@ long pollSlotConfigChange(long index, unsigned long *outHi, unsigned long *outLo
 void fn_801E86E8(long subjectIndex, long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
-    fn_8026A248(subjectIndex, playerIndex);
+    cameraSetWantedSubject(subjectIndex, playerIndex);
 #undef CurrentPlayerIndex
 }
 

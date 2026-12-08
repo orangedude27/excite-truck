@@ -147,7 +147,11 @@ void fn_8013477C(void *arg0) {
     value = fn_80134B58((s32)(strings + 0x0C), lbl_805612F0);
     lbl_8055E0A0 = value;
     if (value < lbl_805612F4) {
+#pragma peephole off
+#pragma opt_peephole off
         temp = lbl_805612E8 * fn_80134B58((s32)(strings + 0), lbl_805612EC);
+#pragma opt_peephole reset
+#pragma peephole reset
         lbl_8055E0A0 = fn_8013672C() - temp;
     }
     f1 = fn_80134B58((s32)(strings + 0x1C), lbl_805612FC);
@@ -169,8 +173,9 @@ void fn_8013477C(void *arg0) {
         if (*(s32 *)entry != 0x53) {
             slot = operatorNew(8, strings + 0x58);
             if (slot != 0) {
-                *out = ((void *(*)(void *, s32))fn_8013471C)(slot, i);
+                slot = ((void *(*)(void *, s32))fn_8013471C)(slot, i);
             }
+            *out = slot;
         }
         entry += 0x78;
         out++;

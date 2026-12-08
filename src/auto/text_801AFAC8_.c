@@ -14,32 +14,37 @@ extern char lbl_803359E0[];
 #define ALLOC_HEADER_SIZE 0x10
 
 #pragma opt_strength_reduction off
-void fn_801AFAC8(void) {
-    lbl_8055E640 = ((int (*)(int, int, int, int, int))fn_8002F37C)(operatorNewArray(0xC90, lbl_803359E0), 0, 0, 0x64, 0x20);
+volatile unsigned int fn_801AFAC8(void)
+{
+  int temp;
+  lbl_8055E640 = ((int (*)(int, int, int, int, int)) fn_8002F37C)(fn_8012850C(0xC90, lbl_803359E0), 0, 0, 0x64, 0x20);
+  {
+    int off = 0;
+    int i;
+    for (i = 0; i < 2; i++)
     {
-        int off = 0;
-        int i;
-        for (i = 0; i < 2; i++) {
-            *(int *)(lbl_8055E640 + off + 0x50) = 0;
-            *(int *)(lbl_8055E640 + off + 0xB4) = 0;
-            *(int *)(lbl_8055E640 + off + 0x118) = 0;
-            *(int *)(lbl_8055E640 + off + 0x17C) = 0;
-            *(int *)(lbl_8055E640 + off + 0x1E0) = 0;
-            *(int *)(lbl_8055E640 + off + 0x244) = 0;
-            *(int *)(lbl_8055E640 + off + 0x2A8) = 0;
-            *(int *)(lbl_8055E640 + off + 0x30C) = 0;
-            off += 0x320;
-            *(int *)(lbl_8055E640 + off + 0x50) = 0;
-            *(int *)(lbl_8055E640 + off + 0xB4) = 0;
-            *(int *)(lbl_8055E640 + off + 0x118) = 0;
-            *(int *)(lbl_8055E640 + off + 0x17C) = 0;
-            *(int *)(lbl_8055E640 + off + 0x1E0) = 0;
-            *(int *)(lbl_8055E640 + off + 0x244) = 0;
-            *(int *)(lbl_8055E640 + off + 0x2A8) = 0;
-            *(int *)(lbl_8055E640 + off + 0x30C) = 0;
-            off += 0x320;
-        }
+      *((int *) ((lbl_8055E640 + off) + 0x50)) = 0;
+      temp = lbl_8055E640 + off;
+      *((int *) (temp + 0xB4)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x118)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x17C)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x1E0)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x2A8)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x244)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x30C)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x50)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0xB4)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x118)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x17C)) = 0;
+      *((int *) ((lbl_8055E640 + off) + ((short) 0x1E0))) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x244)) = 0;
+      *((int *) ((lbl_8055E640 + off) + 0x2A8)) = 0;
+      off += 0x320;
+      *((int *) (((lbl_8055E640 + off) + 0x30C) & 0xFFFFFFFFFFFFFFFFu)) = 0;
+      off += 0x320;
     }
+
+  }
 }
 #pragma opt_strength_reduction reset
 /* Release the heap-allocated "tire_list" table (undoing its 0x10 allocator header)

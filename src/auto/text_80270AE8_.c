@@ -336,80 +336,99 @@ void smoothAdjacentCameraSlots(void *entryA, void *entryB, float margin) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-int fn_80270EC4(void *arg0, int arg1) {
-    struct SortEntry {
-        char *record;
-        unsigned char special;
-        unsigned char pad[3];
-    };
-    extern char lbl_80346B00[];
-    extern char cameraSlotTable[];
-    extern int cameraSlotCount;
-    extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
-    struct SortEntry entries[64];
-    extern char *lbl_80346B00_;
-    register int flags = arg1;
-    register int category, groupOffset, one, zero, count, byteOffset, i;
-    register char *name = lbl_80346B00;
-    buildCameraSlotTable(arg0, flags);
-    if ((flags & 0x100) != 0) {
-        category = 0;
-        groupOffset = 0;
-        one = 1;
-        zero = 0;
-        do {
-            char *record = cameraSlotTable;
-            count = 0;
-            byteOffset = 0;
-            i = 0;
-            while (i < *(volatile int *)&cameraSlotCount) {
-                if (category == fn_80270D1C(*(int *)(*(char **)record + 0x5C))) {
-                    struct SortEntry *out = (struct SortEntry *)((char *)entries + byteOffset);
-                    out->record = record;
-                    out->special = zero;
-                    if (*(unsigned char *)(record + 0x14) != 0) {
-                        byteOffset += 8;
-                        out = (struct SortEntry *)((char *)entries + byteOffset);
-                        out->record = out[-1].record;
-                        out->special = one;
-                        count++;
-                    }
-                    count++;
-                    byteOffset += 8;
-                }
-                record += 0x1C;
-                i++;
-            }
-            if (count > 0) {
-                int j;
-                int last;
-                qsort(entries, count, 8, (int (*)(const void *, const void *))fn_80270D4C);
-                last = count - 1;
-                {
-                    float threshold = *(float *)((char *)*(void **)((char *)arg0 + 0x2C) + groupOffset + 8);
-                    for (j = 0; j < last; j++) {
-                        smoothAdjacentCameraSlots(&entries[j], &entries[j + 1], threshold);
-                    }
-                    smoothAdjacentCameraSlots(&entries[last], &entries[0], threshold);
-                }
-            }
-            category++;
-            groupOffset += 4;
-        } while (category < 3);
-        DBPrintf_80270B00(name + 0x250, cameraSlotCount);
+int fn_80270EC4(void *arg0, int arg1)
+{
+  struct SortEntry
+  {
+    char *record;
+    unsigned char special;
+    unsigned char pad[3];
+  };
+  extern char lbl_80346B00[];
+  extern char cameraSlotTable[];
+  extern int cameraSlotCount;
+  extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
+  struct SortEntry entries[64];
+  register char *name = lbl_80346B00;
+  register int flags = arg1;
+  register int groupOffset;
+  register int one;
+  register int zero;
+  register int category;
+  register int count;
+  register int byteOffset;
+  register int i;
+  buildCameraSlotTable(arg0, flags);
+  if ((flags & 0x100) != 0)
+  {
+    category = 0;
+    one = 1;
+    groupOffset = 0;
+    zero = 0;
+    do
+    {
+      int __block_byteOffset;
+      char *record = cameraSlotTable;
+      count = 0;
+      __block_byteOffset = 0;
+      i = 0;
+      while (i < cameraSlotCount)
+      {
+        if (category == fn_80270D1C(*((int *) ((*((char **) record)) + 0x5C))))
         {
-            int j;
-            char *record = cameraSlotTable;
-            for (j = 0; j < *(volatile int *)&cameraSlotCount; record += 0x1C, j++) {
-                DBPrintf_80270B00(name + 0x268, j,
-                                  *(float *)(record + 4), *(float *)(record + 8));
-                if (*(unsigned char *)(record + 0x14) != 0) {
-                    DBPrintf_80270B00(name + 0x27C, j,
-                                      *(float *)(record + 0xC), *(float *)(record + 0x10));
-                }
-            }
+          struct SortEntry *out = (struct SortEntry *) (((char *) entries) + __block_byteOffset);
+          ((struct SortEntry *) (((char *) entries) + __block_byteOffset))->record = record;
+          out->special = zero;
+          if ((*((unsigned char *) (record + 0x14))) != 0)
+          {
+            __block_byteOffset += 8;
+            out = (struct SortEntry *) (((char *) entries) + __block_byteOffset);
+            out->record = out[-1].record;
+            ((struct SortEntry *) (((char *) entries) + __block_byteOffset))->special = one;
+            count++;
+          }
+          count++;
+          __block_byteOffset += 8;
         }
+        record += 0x1C;
+        i++;
+      }
+
+      if (count > 0)
+      {
+        int j;
+        int last;
+        qsort(entries, count, 8, (int (*)(const void *, const void *)) fn_80270D4C);
+        last = count - 1;
+        {
+          float threshold = *((float *) ((((char *) (*((void **) (((char *) arg0) + 0x2C)))) + groupOffset) + 8));
+          for (j = 0; j < last; j++)
+          {
+            smoothAdjacentCameraSlots(&entries[j], &entries[j + 1], threshold);
+          }
+
+          smoothAdjacentCameraSlots(&entries[last], &entries[0], threshold);
+        }
+      }
+      category++;
+      groupOffset += 4;
     }
+    while (category < 3);
+    DBPrintf_80270B00(name + 0x250, cameraSlotCount);
+    {
+      int j;
+      char *record = cameraSlotTable;
+      for (j = 0; j < (*((volatile int *) (&cameraSlotCount))); record += 0x1C, j++)
+      {
+        DBPrintf_80270B00(name + 0x268, j, *((float *) (record + 4)), *((float *) (record + 8)));
+        if ((*((unsigned char *) (record + 0x14))) != 0)
+        {
+          DBPrintf_80270B00(name + 0x27C, j, *((float *) (record + 0xC)), *((float *) (record + 0x10)));
+        }
+      }
+
+    }
+  }
 }
 
 #pragma cplusplus on
@@ -697,7 +716,7 @@ extern "C" void fn_80275B9C(void *, float, float, float);
 extern "C" void fn_80275D0C(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void transformPoint(void *, float *, void *);
-extern "C" void fn_80015B20(void *, float *, void *);
+extern "C" void mat33Mul(void *, float *, void *);
 extern "C" float PSVECDotProduct(const float *, const float *);
 struct W12 { int w[12]; };
 extern "C" void fn_80271624(int mode, void *arg1)
@@ -958,7 +977,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
             m[7] = lbl_80563F44;
             m[8] = lbl_80563F48;
             transformPoint(o + 0x7C, a, o + 0xC0);
-            fn_80015B20(o + 0x58, m, o + 0xC0);
+            mat33Mul(o + 0x58, m, o + 0xC0);
             for (w = 0; w < 12; w++)
                 ((int *)lbl_80499050)[w] = ((int *)(o + 0x58))[w];
         }
@@ -1021,26 +1040,26 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     DBPrintf_80270B00(name + 0x430, name + 0x424);
     return 0;
   }
-  *((float *) output) = parser->getFloat(name + 0x424);
+  ((float *) output)[0] = parser->getFloat(name + 0x424);
   if (parser->has(name + 0x464) == 0)
   {
     DBPrintf_80270B00(name + 0x430, name + 0x464);
     return 0;
   }
-  *((float *) (((char *) output) + 4)) = parser->getFloat(name + 0x464);
+  ((float *) output)[1] = parser->getFloat(name + 0x464);
   if (parser->has(name + 0x470) == 0)
   {
     DBPrintf_80270B00(name + 0x430, name + 0x470);
     return 0;
   }
-  *((float *) (((char *) output) + 8)) = parser->getFloat(name + 0x470);
+  ((float *) output)[2] = parser->getFloat(name + 0x470);
   if (parser->has(&lbl_8055C5A4) == 0)
   {
     DBPrintf_80270B00(name + 0x430, &lbl_8055C5A4);
     return 0;
   }
-  *((float *) (((char *) output) + 0xC)) = parser->getFloat(&lbl_8055C5A4);
-  *((int *) (((char *) output) + 0x5C)) = parser->getOption(&lbl_8055C5AC, 2);
+  ((float *) output)[3] = parser->getFloat(&lbl_8055C5A4);
+  ((int *) output)[0x17] = parser->getOption(&lbl_8055C5AC, 2);
   index = 0;
   while (parser->enumerate(index, &path, &hash) != 0)
   {
@@ -1050,11 +1069,11 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
       bit = fn_80008050(hash);
       if (((int) bit) < 0x20)
       {
-        *((int *) (((char *) output) + 0x10)) |= 1 << bit;
+        ((int *) output)[4] |= 1 << bit;
       }
       else
       {
-        *((int *) (((char *) output) + 0x14)) |= 1 << (bit - 0x20);
+        ((int *) output)[5] |= 1 << (bit - 0x20);
       }
     }
     index++;
@@ -1065,9 +1084,9 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     DBPrintf_80270B00(name + 0x430, name + 0x47C);
     return 0;
   }
-  *((int *) (((char *) output) + 0x58)) = parser->getCount(name + 0x47C);
+  ((int *) output)[0x16] = parser->getCount(name + 0x47C);
   p = (char *) arg0;
-  for (j = 0; j < (*((int *) (((char *) arg0) + 0x58))); j++)
+  for (j = 0; j < (((int *) arg0)[0x16]); j++)
   {
     sprintf(buffer, name + 0x48C, j);
     if (parser->has(buffer) == 0)
@@ -1285,7 +1304,7 @@ int fn_802726EC(float value, float boundA, float boundB) {
 extern float lbl_80558DC4[];
 extern float lbl_80563F40, lbl_80563F48, lbl_80563F50, lbl_80563F8C, lbl_80563F90;
 extern double fabs(double);
-extern double fn_8002F234(void);
+extern double mslSqrt(void);
 extern void fn_801355C0(void *, void *, int, void **, int);
 extern void *memmove(void *, void *, int);
 void computeCameraSlotAim(void *arg0, register void *arg1) {
@@ -1382,7 +1401,7 @@ void computeCameraSlotAim(void *arg0, register void *arg1) {
         disc = b * b - (4.0f * a) * (ca.x * ca.x + ca.y * ca.y - radiusSq);
 
         if (!((float)__fabs((double)a) <= lbl_80558DC4[0]) && disc > zero) {
-            float sqrtDisc = (float)((double (*)(double))fn_8002F234)(disc);
+            float sqrtDisc = (float)((double (*)(double))mslSqrt)(disc);
             numRoots = 2;
             roots[0] = (-b - sqrtDisc) / (2.0f * a);
             roots[1] = (-b + sqrtDisc) / (2.0f * a);
@@ -1851,7 +1870,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern float PSVECMag(float *);
   extern double sin(float);
   extern double cos(float);
-  extern void fn_80015B20(void *, float *, void *);
+  extern void mat33Mul(void *, float *, void *);
   extern void transformPoint(void *, float *, void *);
   extern void fn_802704D0();
   extern void fn_802704D4(s32, void *);
@@ -1955,7 +1974,7 @@ void fn_80273604(void *arg0, s32 arg1)
         scratch.matrix[8] = lbl_80563F50;
       }
       transformPoint(((u8 *) arg0) + 0x7C, scratch.pos, ((u8 *) arg0) + 0xC0);
-      fn_80015B20(((u8 *) arg0) + 0x58, scratch.matrix, ((u8 *) arg0) + 0xC0);
+      mat33Mul(((u8 *) arg0) + 0x58, scratch.matrix, ((u8 *) arg0) + 0xC0);
       *((float *) (((u8 *) arg0) + 0xBC)) = (*((float *) (state + 0x20))) * lbl_80563F4C;
       return;
     }

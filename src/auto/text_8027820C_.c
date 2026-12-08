@@ -177,7 +177,6 @@ void fn_80278360(const void *arg0)
   int offset;
   float f;
   unsigned char temp;
-  temp = *((volatile unsigned char *) (&lbl_8055F5B8));
   state = *((volatile unsigned char *) (&lbl_8055F5B8));
   if (state == 0)
   {

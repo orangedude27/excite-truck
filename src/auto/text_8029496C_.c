@@ -43,6 +43,16 @@ void fn_8029496C(void) {
 #pragma use_lmw_stmw off
 void fn_80294970(void)
 {
+  struct TexNames
+  {
+    char lights[12];
+    char glow[12];
+    char leftHead[16];
+    char rightHead[16];
+    char leftTail[16];
+    char rightTail[16];
+    char acc[16];
+  };
   extern char lbl_804B42F0[];
   extern char lbl_803492D0[];
   extern int lbl_8055C994;
@@ -58,7 +68,7 @@ void fn_80294970(void)
   extern void *fn_801E1F44(void);
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
-  char *base = lbl_803492D0;
+  struct TexNames *base = (struct TexNames *)lbl_803492D0;
   char *obj = lbl_804B42F0;
   int i;
 
@@ -68,14 +78,14 @@ void fn_80294970(void)
     obj += 0x184;
   }
 
-  lbl_8055C990 = RegisterTextureByName(base, 0);
-  lbl_8055C994 = RegisterTextureByName(base + 0xC, 0);
+  lbl_8055C990 = RegisterTextureByName(base->lights, 0);
+  lbl_8055C994 = RegisterTextureByName(base->glow, 0);
   if ((*((unsigned char *)fn_801E1F44() + 4) != 0) || (*((int *)fn_801E1F44()) == 1))
   {
     int i_a1;
     int truck_id;
     char *truck = lbl_804B42F0;
-    const char *accFmt = base + 0x58;
+    const char *accFmt = base->acc;
     for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
     {
       char name[64];
@@ -107,10 +117,10 @@ void fn_80294970(void)
       p_acc.z = 1.0f;
 
       truck_id = getNoteTrack(i_a1);
-      fn_80295CC4(truck, truck_id, base + 0x18, c_head, 0, p_head, 0.35f);
-      fn_80295CC4(truck, truck_id, base + 0x28, c_head, 0, p_head, 0.35f);
-      fn_80295CC4(truck, truck_id, base + 0x38, c_tail, 0, p_tail, 0.15f);
-      fn_80295CC4(truck, truck_id, base + 0x48, c_tail, 0, p_tail, 0.15f);
+      fn_80295CC4(truck, truck_id, base->leftHead, c_head, 0, p_head, 0.35f);
+      fn_80295CC4(truck, truck_id, base->rightHead, c_head, 0, p_head, 0.35f);
+      fn_80295CC4(truck, truck_id, base->leftTail, c_tail, 0, p_tail, 0.15f);
+      fn_80295CC4(truck, truck_id, base->rightTail, c_tail, 0, p_tail, 0.15f);
       for (j = 0; j < 8; j++)
       {
         boundedSprintf(name, 0x40, accFmt, j + 1);

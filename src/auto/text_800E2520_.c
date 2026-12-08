@@ -3,7 +3,12 @@
 
 extern unsigned int lbl_8055DDF8;
 extern unsigned int lbl_8055DE10;
-// Static constructor: point lbl_8055DE10 at the shared storage word lbl_8055DDF8 that several globals alias.
+/* Static constructor: point the global sentinel pointer at the shared storage
+ * word that several globals alias. */
 void fn_800E2520(void) {
-    lbl_8055DE10 = (unsigned int)&lbl_8055DDF8;
+#define gSharedStorageWord lbl_8055DDF8
+#define gpSharedPointer lbl_8055DE10
+    gpSharedPointer = (unsigned int)&gSharedStorageWord;
+#undef gpSharedPointer
+#undef gSharedStorageWord
 }

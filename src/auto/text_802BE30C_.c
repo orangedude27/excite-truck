@@ -211,7 +211,7 @@ void fn_802BE7F8(void) {
 void fn_802BE840(void) { fn_802BE72C(); }
 
 /* Returns a pointer to the cell entry for (x, y) in the grid for the given cell size, or a fallback entry if out of range. */
-void *fn_802BE844(s32 x, s32 y, s32 cellSize) {
+void *findGridCell(s32 x, s32 y, s32 cellSize) {
     if (x < -0x200 || x >= 0x200 || y < -0x200 || y >= 0x200)
         return &lbl_804C07E4;
     return (char *)lbl_804C06E0[cellSize] + fn_802BE7C4(x, y, cellSize) * 0xC;
@@ -235,6 +235,7 @@ void fn_802BE8B4(s16 arg0, s16 arg1, s32 arg2)
   s32 counts[6];
   s32 *countPtr;
   s32 flags;
+  Cell *entry;
   s16 x;
   s16 y;
   s32 i;
@@ -243,13 +244,15 @@ void fn_802BE8B4(s16 arg0, s16 arg1, s32 arg2)
   s32 xOffset;
   s32 yOffset;
   s32 best;
-  Cell *entry;
   flags = 0;
   memset(counts, 0, 0x18);
   if (arg2 == 4)
   {
-    x = arg0 - arg2;
-    while (x <= (arg2 + arg0))
+    if (1)
+    {
+      x = arg0 - arg2;
+    }
+    while (x <= (arg0 + arg2))
     {
       y = arg1 - arg2;
       while (y <= (arg1 + arg2))
@@ -283,11 +286,11 @@ void fn_802BE8B4(s16 arg0, s16 arg1, s32 arg2)
       xOffset = (i & 1) ? (half) : (-half);
       temp = arg0 + xOffset;
       yOffset = (i & 2) ? (half) : (-half);
-      entry = fn_802BE844((s16) temp, (s16) (arg1 + yOffset), half);
+      entry = findGridCell((s16) temp, (s16) (arg1 + yOffset), half);
       value = *((u32 *) (((char *) entry) + 8));
       i++;
-      countPtr = counts + ((value >> 6) & 7);
-      (*countPtr)++;
+      countPtr = counts + (((value >> 5) >> 1) & 7);
+      (*(counts + (((value >> 5) >> 1) & 7)))++;
       flags |= value & 0x3f;
     }
     while (i < 4);
@@ -314,7 +317,7 @@ void fn_802BE8B4(s16 arg0, s16 arg1, s32 arg2)
   {
     best = 5;
   }
-  entry = (Cell *) (((char *) fn_802BE844(arg0, arg1, arg2)) + 8);
+  entry = (Cell *) (((char *) findGridCell(arg0, arg1, arg2)) + 8);
   entry->raw = (entry->raw & (~0x3fU)) | flags;
   entry->raw &= ~0x1c0U;
   entry->b.best = best;
@@ -337,8 +340,8 @@ void fn_802BEAB0(void) {
             step = size * 2;
             for (; x < 0x200; x += step) {
                 for (y = start; y < 0x200; y += step) {
-                    fn_802BE844(x, y, size);
-                    p = fn_802BE844(x, y, size);
+                    findGridCell(x, y, size);
+                    p = findGridCell(x, y, size);
                     value = *(s32 *)((char *)p + 8);
                     *(s32 *)((char *)p + 8) = (((value & ~0x3F) | 2) & ~0x1C0) | 0x40;
                 }
@@ -400,7 +403,7 @@ void fn_802BEB70(void)
   goto y_check;
   y_loop:
   {
-    void *cell = fn_802BE844(x, y, size);
+    void *cell = findGridCell(x, y, size);
     f32 height = fn_801DCF48(0, ((f32) x) * scale, ((f32) y) * scale) - offset;
     if (height < threshold)
     {

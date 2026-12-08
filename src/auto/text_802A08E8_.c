@@ -48,54 +48,28 @@ extern void Event_RegisterHandler(int, unsigned int);
 extern void fn_802A0AF8(void);
 extern char lbl_803498E0[];
 extern char lbl_803498EC[];
+#pragma push
+#pragma scheduling off
 void fn_802A09B0(void) {
-    s32 offset = 0;
-    s32 zero = 0;
-    s32 counter = 4;
-    u8 *base;
+    s32 i;
     lbl_8055F834 = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))fn_8002F37C)(
         (void *)((s32 (*)(void *, void *))operatorNewArray)((void *)0x1510, lbl_803498E0),
         fn_802A0AF8, 0, 0x54, 0x40);
-    for (; counter != 0; --counter) {
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 8) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x5C) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0xB0) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x104) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x158) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x1AC) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x200) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x254) = zero;
-        offset += 0x2A0;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 8) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x5C) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0xB0) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x104) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x158) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x1AC) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x200) = zero;
-        base = *(u8 * volatile *)&lbl_8055F834 + offset;
-        *(s32 *)(base + 0x254) = zero;
-        offset += 0x2A0;
+    for (i = 0; i < 8; i++) {
+        u8 *p = *(u8 * volatile *)&lbl_8055F834 + i * 0x2A0;
+        *(s32 *)(p + 8) = 0;
+        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x5C) = 0;
+        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0xB0) = 0;
+        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x104) = 0;
+        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x158) = 0;
+        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x1AC) = 0;
+        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x200) = 0;
+        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x254) = 0;
     }
     lbl_8055CB68 = RegisterTextureByName(lbl_803498EC, 0);
     Event_RegisterHandler((int)fn_802A0944, 6);
 }
-
+#pragma pop
 void fn_802A0AF8(void) {
     /* Empty per-element initializer callback passed to fn_8002F37C when
        fn_802A09B0 allocates the 64-element array of 0x54-byte chain-link
@@ -181,68 +155,76 @@ typedef struct {
 #pragma scheduling invalid_target
 #pragma ppc_psq_save off
 void fn_802A0B54(void) {
+    typedef struct {
+        f32 x, y, z;
+    } Vec3Tmp;
     Fn802A0B54Work work;
-    int offset;
+    unsigned int offset;
     int outer;
     int first;
     int count;
-
-    float scale;
-    float add;
+    
     float size;
+    float add;
+    float scale;
     float base;
     float f3;
-    float f0;
     float f4;
     u8 *record;
+    int temp;
     fn_802C8BD0(lbl_8055CB68);
     scale = lbl_805646D8;
     add = lbl_805646DC;
+    outer = 0;
     size = lbl_805646D0;
     base = lbl_805646D4;
     offset = 0;
-    outer = 0;
     do {
         record = lbl_8055F834 + offset;
         count = *(int *)(record + 8);
+        
         if (count > 1) {
+            u8 *rec2 = record;
+            int vOff = 0;
+            int iOff = 0;
+            int first_1;
             first = *(int *)record;
             f3 = size * (float)first;
-            f0 = size + f3;
+            
             f4 = base + (float)(first * 6);
-            for (first = 0; first < *(int *)(record + 8); first++) {
-                Fn802A0B54Vertex *v = &work.vertices[first];
-                float f = ((float)first / scale) * f4;
-                v->f0 = *(float *)(record + 0xC);
-                v->f4 = *(float *)(record + 0x10);
-                v->f8 = *(float *)(record + 0x14);
+            for (first_1 = 0; first_1 < *(int *)(record + 8); first_1++) {
+                Fn802A0B54Vertex *v = (Fn802A0B54Vertex *)((u8 *)work.vertices + vOff);
+                float f = ((float)first_1 / scale) * f4;
+                v->f0 = *(float *)(rec2 + 0xC);
+                v->f4 = *(float *)(rec2 + 0x10);
+                v->f8 = *(float *)(rec2 + 0x14);
                 v->f10 = f;
                 v->f14 = f3;
                 v->unk0C = -1;
-                *(int *)((u8 *)v + 0x18) = *(int *)((u8 *)v + 0x0);
-                *(int *)((u8 *)v + 0x1C) = *(int *)((u8 *)v + 0x4);
-                *(int *)((u8 *)v + 0x20) = *(int *)((u8 *)v + 0x8);
+                *(Vec3Tmp *)((u8 *)v + 0x18) = *(Vec3Tmp *)((u8 *)v + 0x0);
                 v->unk24 = -1;
                 v->f28 = (float)f;
                 *(float *)((u8 *)v + 0x1C) = *(float *)((u8 *)v + 0x1C) + add;
-                v->f2C = f0;
-                if (first > 0) {
-                    short *idx = work.indices + (first - 1) * 6;
-                    int baseIdx = (first - 1) * 2;
+                v->f2C = (size + f3);
+                if (first_1 > 0) {
+                    int baseIdx = (first_1 - 1) * 2;
+                    short *idx = work.indices + (iOff - 6);
                     idx[0] = (short)baseIdx;
                     idx[1] = (short)(baseIdx + 2);
                     idx[2] = (short)(baseIdx + 1);
-                    idx[3] = (short)(baseIdx + 1);
                     idx[4] = (short)(baseIdx + 2);
+                    idx[3] = (short)(baseIdx + 1);
                     idx[5] = (short)(baseIdx + 3);
                 }
-                record += 0xC;
+                vOff += 0x30;
+                rec2 += 0xC;
+                iOff += 6;
             }
-            DrawList_SubmitTriangles(work.vertices, count * 2, work.indices, (count - 1) * 6);
+            fn_802C8DB8(work.vertices, count * 2, work.indices, (count - 1) * 6);
         }
         outer++;
         offset += 0x54;
     } while (outer < 0x40);
-    DrawList_RestoreNormalMode();
+    fn_802C8D74();
 }
 #pragma pop

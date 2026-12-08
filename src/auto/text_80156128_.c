@@ -23,8 +23,8 @@ void fn_80156128(void) {
     lbl_8042FC70[2] = 0;
     lbl_8042FC70[3] = 0;
     lbl_8042FC70[4] = 0;
-    *(unsigned int *)&lbl_8055E254 = 0xFFFFFFFFU;
-    *(unsigned int *)&lbl_8055E234 = 0x7F000000U;
+    *(volatile int *)&lbl_8055E254 = -1;
+    lbl_8055E234 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset

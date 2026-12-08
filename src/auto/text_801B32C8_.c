@@ -245,26 +245,10 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
   f32 f;
   void *r31;
   void *r26;
-  s32 ok;
   s32 in;
-  u32 ax;
-  u32 az;
-  u32 ay;
-  u32 bx;
-  u32 by;
-  u32 bz;
-  ax = ((u32 *) arg3)[0];
-  bz = ((u32 *) arg4)[2];
-  az = ((u32 *) arg3)[2];
-  by = ((u32 *) arg4)[1];
-  bx = ((u32 *) arg4)[0];
-  ((u32 *) (&a))[0] = ax;
-  ay = ((u32 *) arg3)[1];
-  ((u32 *) (&a))[1] = ay;
-  ((u32 *) (&a))[2] = az;
-  ((u32 *) (&b))[0] = bx;
-  ((u32 *) (&b))[1] = by;
-  ((u32 *) (&b))[2] = bz;
+  s32 ok;
+  a = *arg3;
+  b = *arg4;
   if ((*((s32 *) (((u8 *) arg0) + 4))) == 0)
   {
     void *sw = arg0;
@@ -298,13 +282,13 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
   d = PSVECDotProduct(&b, &a);
   {
     u32 kindIndex = ((u32) arg5) - 0x6B;
-    in = 0;
     ok = 1;
+    in = 0;
     if ((kindIndex <= 3) && (((1U << kindIndex) & 0xD) != 0))
     {
       in = 1;
     }
-    if (((in & 1) == 0) && (arg5 >= 8))
+    if ((in == 0) && (arg5 >= 8))
     {
       ok = 0;
     }
@@ -345,39 +329,39 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
         scale = lbl_80562630;
         firstX = first * scale;
       }
-      firstY = p1.y * scale;
-      secondX = p2.x * scale;
       firstZ = p1.z * scale;
-      secondY = p2.y * scale;
+      firstY = p1.y * scale;
       secondZ = p2.z * scale;
+      secondY = p2.y * scale;
+      secondX = p2.x * scale;
       combinedX = firstX + secondX;
       ;
       combinedZ = firstZ + secondZ;
       ax = a.x;
       px = pos->x;
+      pz = pos->z;
       ay = a.y;
       az = a.z;
-      py = pos->y;
-      pz = pos->z;
       by = b.y;
-      bx = b.x;
+      py = pos->y;
       bz = b.z;
+      bx = b.x;
       ev.a.x = combinedX;
-      ev.a.y = firstY + secondY;
       ev.a.z = combinedZ;
+      ev.a.y = firstY + secondY;
       ev.c.x = ax;
       ev.c.y = ay;
       ev.c.z = az;
       ev.b.x = px;
-      ev.b.y = py;
       ev.b.z = pz;
       ev.d.x = bx;
       ev.d.y = by;
       ev.d.z = bz;
+      ev.b.y = py;
     }
     ev.kind = arg5;
     ev.id = *((s32 *) (((u8 *) r31) + 0x1EC));
-    fn_801796CC(1, &ev, 0x38);
+    fn_801796CC(1, (0, &ev), 0x38);
     cp1.d0 = s->d0;
     cp1.w0 = s->w0;
     cp1.d1 = s->d1;

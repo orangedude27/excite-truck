@@ -3275,14 +3275,14 @@ void fn_8011AF94(f32 *arg0, s32 arg1, void *arg2, f32 *arg3, s32 arg4) {
     u32 var_r24;
     f32 *var_r4;
     f32 *var_r4_2;
-    f32 *var_r8;
+    u32 *var_r7;
     s32 var_r5_3;
     f32 var_f1;
     f32 var_f29;
     f32 var_f28;
-    u32 *var_r5;
     u32 *var_r5_2;
-    u32 *var_r7;
+    u32 *var_r5;
+    f32 *var_r8;
     s32 temp_r0;
     s32 temp_r18;
     s32 temp_r4;
@@ -3294,17 +3294,17 @@ void fn_8011AF94(f32 *arg0, s32 arg1, void *arg2, f32 *arg3, s32 arg4) {
     s32 var_r0_2;
     s32 var_r0_3;
     f32 temp_f31;
-    u32 temp_r10;
+    u32 temp_r9;
     u32 temp_r5;
     u32 temp_r5_2;
-    u32 temp_r9;
+    u32 temp_r10;
     u32 var_r0;
     u32 var_r24_2;
     u32 var_r4_3;
     u32 var_r3;
 
-    var_f28 = lbl_805611E0;
-    var_f29 = var_f28;
+    var_f29 = lbl_805611E0;
+    var_f28 = var_f29;
     var_r26 = ((BitReader8011 *)arg2)->next;
     var_r25 = ((BitReader8011 *)arg2)->value;
     var_r24 = ((BitReader8011 *)arg2)->count;
@@ -3376,15 +3376,15 @@ decode:
 
     if (!var_r0_3) {
         register s32 temp_r18 = var_r29 - var_r3;
-        memset(var_r27, 0, temp_r18 * 4);
+        memset(var_r27, 0, temp_r18 << 2);
         var_r4_2 = arg3 + var_r28;
         var_r3 = var_r29;
         var_r27 += temp_r18;
         var_r5_2 = (u32 *)arg4 + var_r28;
         while (var_r29 > (u32)(*var_r5_2 * 2)) {
             var_f29 = *var_r4_2;
-            var_r5_2++;
             var_r4_2++;
+            var_r5_2++;
             var_r28++;
             var_f28 = -var_f29;
         }
@@ -3431,7 +3431,7 @@ decode:
                     *var_r27 = (f32)var_r5_3 * var_f1;
                     var_r27++;
                 } else {
-                    *var_r27 = temp_f31;
+                    *var_r27 = 0.0f;
                     var_r27++;
                 }
                 var_r3++;
@@ -8740,7 +8740,8 @@ void fn_801252D8(s32 n, f32 *a, s32 m, f32 *w) {
         p += 2;
     }
 }
-#pragma pop
+#pragma push
+#pragma opt_lifetimes off
 void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
 {
   f32 *tw = arg3;
@@ -8750,10 +8751,15 @@ void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
   s32 step = arg2 / arg0;
   s32 half = arg0 >> 1;
   f32 temp;
-
+  f32 temp2;
   for (i = 1; i < half; i++)
   {
-    f32 b, a, e, f, c, d;
+    f32 b;
+    f32 a;
+    f32 e;
+    f32 f;
+    f32 c;
+    f32 d;
     j += step;
     b = *(tw += step);
     temp = arg3[arg2 - j];
@@ -8762,12 +8768,14 @@ void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
     f = b + a;
     c = *out;
     d = arg1[arg0 - i];
-    *out++ = (e * c) + (f * d);
-    arg1[arg0 - i] = (f * c) - (e * d);
+    *(out++) = ((b + a) * d) + (e * c);
+    temp2 = f * c;
+    arg1[arg0 - i] = temp2 - (e * d);
   }
+
   arg1[half] *= *arg3;
 }
-
+#pragma pop
 void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
     u8 *out = outp;
     s32 stride = (s32)stridep;

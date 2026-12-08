@@ -16,7 +16,7 @@ extern float lbl_805636F4;
 extern unsigned char lbl_8055F0D8;
 __declspec(section ".sdata") extern unsigned int sScreenWidth;
 __declspec(section ".sdata") extern unsigned int sScreenHeight;
-extern int fn_802328D4(void);
+extern int releaseFontBlock(void);
 extern int fn_80230B5C(void *);
 extern int setCameraProjection(float, float, float);
 extern int DrawList_loadMatrix(void *, unsigned int, float);
@@ -82,7 +82,7 @@ void fn_8023889C(void) {
 void fn_80238920(void) {
 #define uiFont lbl_8055F0D4
 #define uiFontLoaded lbl_8055F0D9
-#define releaseFontTexture fn_802328D4
+#define releaseFontTexture releaseFontBlock
     int value = *(volatile int *)&uiFont;
     uiFontLoaded = 0;
     if (value != 0)

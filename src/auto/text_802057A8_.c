@@ -243,30 +243,27 @@ extern float lbl_805631D4, lbl_805631EC;
 #pragma processor 750
 void fn_80205D5C(void)
 {
-  float new_var2;
   int rawr[4];
   float off[4];
   float a[3];
   float b[3];
   float c[3];
   float d[3];
-  float f29;
   float f3;
   float f0;
-  float new_var;
   float f31;
-  float f30;
   int i;
   float temp;
   fn_802C8CBC(-1);
-  fn_802C8DBC(0x10);
-  temp = lbl_805631D4 * ((float) sScreenWidth);
-  f3 = temp * lbl_80563198;
-  new_var = (float) sScreenWidth;
-  f31 = new_var * lbl_80563198;
-  f29 = lbl_805631A8;
+  beginDrawListPass(0x10);
+  f3 = 0.01f * ((float) sScreenWidth);
+  f3 *= 0.5f;
   {
-    typedef struct
+    float new_var = (float) sScreenWidth;
+    f31 = new_var / 2.0f;
+  }
+  {
+    typedef struct 
     {
       int x0;
       int x1;
@@ -275,7 +272,7 @@ void fn_80205D5C(void)
     } FourInts;
     *((FourInts *) rawr) = *((FourInts *) lbl_802F9D90);
   }
-  f0 = lbl_805631EC * f3;
+  f0 = 1.5f * f3;
   off[0] = f0;
   off[1] = f3;
   off[2] = f3;
@@ -284,30 +281,28 @@ void fn_80205D5C(void)
   {
     a[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     a[0] = f31 + off[i];
-    a[2] = f29;
-    new_var2 = a[2];
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, a[0], a[1], new_var2, f29, f29);
+    a[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, a[0], a[1], a[2], 0.0f, 0.0f);
     b[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     b[0] = f31;
-    b[2] = f29;
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, b[1], f29, f29, f29);
+    b[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, b[1], b[2], 0.0f, 0.0f);
   }
 
-  f30 = lbl_805631A8;
   for (i = 0; i < 4; i++)
   {
     c[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     c[0] = f31 - off[i];
-    c[2] = f30;
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, c[0], c[1], c[2], f30, f30);
+    c[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, c[0], c[1], c[2], 0.0f, 0.0f);
     d[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     d[0] = f31;
-    d[2] = f30;
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, d[1], f30, f30, f30);
+    d[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, d[1], d[2], 0.0f, 0.0f);
   }
 
-  fn_802C8E48();
-  fn_802C8D74();
+  DrawList_endMeshPass();
+  DrawList_RestoreNormalMode();
 }
 #pragma pop
 extern float lbl_80563198, lbl_805631A0, lbl_805631CC, lbl_805631E4, lbl_805631F0, lbl_805631F4;
@@ -357,7 +352,7 @@ void fn_80205FCC(void) {
         lbl_8055ED71 = 1;
     }
     if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_804891DC);
-    fn_80010188(-1, 0xC, *(int *)(lbl_804891DC + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)sScreenHeight);
+    fn_80010188(-1, 0xC, ((int *)lbl_804891DC)[1], lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)sScreenHeight);
     f31 = lbl_805631A0 * (float)sScreenHeight + lbl_805631F4;
     if (*(unsigned int *)(lbl_804891D0 + 8) != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_804891D0);
     fn_80010188(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, f31);

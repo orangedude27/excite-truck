@@ -38,7 +38,7 @@ extern int fn_80128668(void *);
 extern int lbl_80345158;
 extern float lbl_80563AE0;
 extern float lbl_80563B14;
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 extern float PSVECDotProduct();
 #pragma push
 #pragma cplusplus on
@@ -142,21 +142,21 @@ extern "C" int fn_80259224(void **arg0) {
         virtual void destroy(int);
     };
     unsigned int frame[0x9E];
-    void *button;
-    void *buttonA;
-    void *buttonB;
-    int size;
-    int result;
     unsigned int i;
-    unsigned char *src;
-    unsigned char *dst;
+    register unsigned char *src;
+    long size;
+    void *button;
+    int n;
+    void *buttonA;
+    register void *buttonB;
+    register unsigned char *dst;
     unsigned char c;
     int count;
-    int n;
+    register unsigned int result;
     void *dialog = (char *)frame + 0xC0 - 8;
 
-    *(char **)(dialog) = (char *)&lbl_80345158;
     *(int *)(((char *)frame + 0x110 - 8)) = -1;
+    *(char **)(dialog) = (char *)&lbl_80345158;
     *(float *)(((char *)frame + 0x144 - 8)) = lbl_80563AE0;
     *(float *)(((char *)frame + 0x148 - 8)) = lbl_80563AE4;
     *(float *)(((char *)frame + 0x14C - 8)) = lbl_80563AE4;
@@ -174,7 +174,7 @@ extern "C" int fn_80259224(void **arg0) {
 
     if (fn_8025921C() != 0) {
         buttonA = operatorNew(0x78, (char *)lbl_80344DE0 + 0x114);
-        if (buttonA != 0) {
+        if (buttonA) {
             int owner = *(int *)((char *)arg0 + 0x18);
             *(int *)((char *)buttonA + 0x14) = 0;
             *(void **)buttonA = lbl_803450F8;
@@ -187,15 +187,15 @@ extern "C" int fn_80259224(void **arg0) {
         button = buttonA;
     } else {
         buttonB = operatorNew(0x78, (char *)lbl_80344DE0 + 0x114);
-        if (buttonB != 0) {
+        if (buttonB) {
             int owner;
             size = *(int *)((char *)arg0 + 0xC8);
             owner = *(int *)((char *)arg0 + 0x18);
             *(int *)((char *)buttonB + 0x14) = 0;
             *(void **)buttonB = lbl_803450F8;
             *(void **)((char *)buttonB + 0x18) = dialog;
-            *(int *)((char *)buttonB + 0x70) = owner;
             *(int *)((char *)buttonB + 0x1C) = size;
+            *(int *)((char *)buttonB + 0x70) = owner;
             *(unsigned char *)((char *)buttonB + 0x20) = 0;
             *(int *)((char *)buttonB + 0x74) = size;
         }
@@ -203,14 +203,14 @@ extern "C" int fn_80259224(void **arg0) {
     }
 
     size = *(int *)((char *)arg0 + 0xC8);
-    *(volatile int *)(((char *)frame + 0x10C - 8)) = size;
+    *(volatile int *)(((char *)frame + 0x10C - 8)) = (int)size;
     src = getAchievementLevelName(*(int *)((char *)arg0 + 0x18), size);
-    if (src != 0) {
+    if (src) {
         dst = (unsigned char *)(((char *)frame + 0xC4 - 8));
         count = 0x32;
         for (;;) {
             --count;
-            if (count <= 0) {
+            if (0 >= count) {
                 dst[-1] = 0;
                 break;
             }
@@ -239,13 +239,13 @@ extern "C" int fn_80259224(void **arg0) {
     *(void **)(((char *)frame + 0x16C - 8)) = lbl_8055BAB8;
     *(int *)(((char *)frame + 0x178 - 8)) = 2;
     *(int *)(((char *)frame + 0x17C - 8)) = 0;
-    *(int *)(((char *)frame + 0x184 - 8)) = 5;
     *(int *)(((char *)frame + 0x180 - 8)) = 0;
+    *(int *)(((char *)frame + 0x184 - 8)) = 5;
     *(int *)(((char *)frame + 0x18C - 8)) = 0;
     *(int *)(((char *)frame + 0x190 - 8)) = 0;
     *(void **)(((char *)frame + 0x194 - 8)) = lbl_8055C264;
-    *(int *)(((char *)frame + 0x198 - 8)) = 0x13;
     *(void **)(((char *)frame + 0x19C - 8)) = dialog;
+    *(int *)(((char *)frame + 0x198 - 8)) = 0x13;
     *(int *)(((char *)frame + 0x1A0 - 8)) = 0;
     *(int *)(((char *)frame + 0x1A4 - 8)) = 0;
     *(int *)(((char *)frame + 0x1AC - 8)) = 3;
@@ -260,14 +260,14 @@ extern "C" int fn_80259224(void **arg0) {
     *(int *)(((char *)frame + 0x1C0 - 8)) = 3;
     *(void **)(((char *)frame + 0x1BC - 8)) = (char *)lbl_80344DE0 + 0x134;
     *(int *)(((char *)frame + 0x1C4 - 8)) = result;
-    *(int *)(((char *)frame + 0x1C8 - 8)) = 0;
     *(int *)(((char *)frame + 0x1CC - 8)) = 0;
+    *(int *)(((char *)frame + 0x1C8 - 8)) = 0;
     *(int *)(((char *)frame + 0x1D4 - 8)) = 3;
     *(void **)(((char *)frame + 0x1D0 - 8)) = (char *)lbl_80344DE0 + 0x148;
     *(int *)(((char *)frame + 0x1D8 - 8)) = *((int *)((char *)lbl_80344DE0 + 0xC0 +
                                     *(int *)((char *)arg0 + 0x24) * 8) + 1);
-    *(int *)(((char *)frame + 0x1DC - 8)) = 0;
     *(int *)(((char *)frame + 0x1E0 - 8)) = 0;
+    *(int *)(((char *)frame + 0x1DC - 8)) = 0;
     *(int *)(((char *)frame + 0x1E8 - 8)) = 3;
     *(void **)(((char *)frame + 0x1E4 - 8)) = lbl_8055C26C;
     *(void **)(((char *)frame + 0x1EC - 8)) = ((char *)frame + 0x20 - 8);
@@ -305,15 +305,15 @@ extern "C" int fn_80259224(void **arg0) {
     *(int *)(((char *)frame + 0x26C - 8)) = lbl_80498E98[4];
 
     *(int *)(((char *)frame + 0x08 - 8)) = lbl_802FA63C[0];
-    *(void **)(((char *)frame + 0x0C - 8)) = ((char *)frame + 0x16C - 8);
     *(int *)(((char *)frame + 0x10 - 8)) = lbl_802FA63C[2];
-    *(int *)(((char *)frame + 0x14 - 8)) = lbl_802FA63C[3];
+    *(void **)(((char *)frame + 0x0C - 8)) = ((char *)frame + 0x16C - 8);
     *(int *)(((char *)frame + 0x18 - 8)) = lbl_802FA63C[4];
+    *(int *)(((char *)frame + 0x14 - 8)) = lbl_802FA63C[3];
     fn_802368E0();
     fn_80216CA8();
     n = runDescriptorUiFlow((int *)(((char *)frame + 0x08 - 8)), -0x3E7, -0x3E7, 1);
 
-    if (button != 0)
+    if (button)
         ((Dialog_80259224 *)button)->destroy(1);
 
     *(char **)(dialog) = (char *)&lbl_80345158;
@@ -383,432 +383,464 @@ typedef signed char s8;
 typedef int (*fn9c8_t)(int, void *, void *, void *, void *, void *, void *, void *);
 #define EF9C8 ((fn9c8_t)fn_8001EF9C)
 #define D8 ((int (*)(char *, int, const char *, ...))boundedSprintf)
-int fn_8025978C(void **arg0) {
-    unsigned int frame[0x190];
-    int size, size2, result, n, i;
-    unsigned char *src, *dst;
-    unsigned char c;
-    void *sub;
-    int *p30;
-    lbl_8055F3A0 = 0;
-    FS(void *, 0x1B4) = (void *)&lbl_80345158;
-    FS(int, 0x204) = -1;
-    FS(float, 0x238) = lbl_80563AE0;
-    FS(float, 0x23C) = lbl_80563AE4;
-    FS(float, 0x240) = lbl_80563AE4;
-    FS(float, 0x244) = lbl_80563AE4;
-    FS(float, 0x248) = lbl_80563AE0;
-    FS(float, 0x24C) = lbl_80563AE4;
-    FS(float, 0x250) = lbl_80563AE4;
-    FS(float, 0x254) = lbl_80563AE4;
-    FS(float, 0x258) = lbl_80563AE0;
-    FS(u8, 0x1B8) = 0;
-    FS(char, 0x1EA) = 0;
-    FS(int, 0x25C) = RegisterTextureByName((char *)lbl_80344DE0 + 0x108, 0, lbl_80563AE0);
-    FS(int, 0x200) = 5;
-    FS(s8, 0x1FE) = 0;
-    FS(void *, 0x108) = (void *)&lbl_80345158;
-    FS(int, 0x158) = -1;
-    FS(float, 0x18C) = lbl_80563AE0;
-    FS(float, 0x190) = lbl_80563AE4;
-    FS(float, 0x194) = lbl_80563AE4;
-    FS(float, 0x198) = lbl_80563AE4;
-    FS(float, 0x19C) = lbl_80563AE0;
-    FS(float, 0x1A0) = lbl_80563AE4;
-    FS(float, 0x1A4) = lbl_80563AE4;
-    FS(float, 0x1A8) = lbl_80563AE4;
-    FS(float, 0x1AC) = lbl_80563AE0;
-    FS(u8, 0x10C) = 0;
-    FS(char, 0x13E) = 0;
-    FS(int, 0x1B0) = RegisterTextureByName((char *)lbl_80344DE0 + 0x108, 0, lbl_80563AE0);
-    FS(s8, 0x152) = (*(u8 *)((char *)arg0 + 0xC4) == 0);
-    FS(void *, 0xE0) = (void *)&lbl_80345038;
-    FS(void **, 0xF8) = (void **)&FS(void *, 0x1B4);
-    FS(void *, 0xFC) = arg0;
-    FS(int, 0x100) = *(int *)((char *)arg0 + 0x18);
-    FS(int, 0x104) = *(int *)((char *)arg0 + 0xC8);
-    FS(int, 0xCC) = 0;
-    FS(void *, 0xB8) = (void *)&lbl_80345038;
-    FS(void **, 0xD0) = (void **)&FS(void *, 0x108);
-    FS(void *, 0xD4) = arg0;
-    FS(int, 0xD8) = *(int *)((char *)arg0 + 0x18);
-    FS(int, 0xDC) = *(int *)((char *)arg0 + 0xC8);
-    size = *(int *)((char *)arg0 + 0xC8);
-    FS(int, 0x200) = size;
-    src = getAchievementLevelName(*(int *)((char *)arg0 + 0x18), size);
-    if (src != 0) {
-        dst = (unsigned char *)&FS(u8, 0x1B8);
-        i = 0x32;
-        for (;;) {
-            c = *src++;
-            *dst++ = c;
-            if ((signed char)c == 0) break;
-            i--;
-            if (i <= 0) { dst[-1] = 0; break; }
-        }
-    } else {
-        FS(u8, 0x1B8) = 0;
+int fn_8025978C(void **arg0)
+{
+  unsigned int frame[0x190];
+  int size;
+  int size2;
+  int result;
+  int n;
+  int i;
+  unsigned char *src;
+  unsigned char *dst;
+  unsigned long long c;
+  void *sub;
+  int *p30;
+  lbl_8055F3A0 = 0;
+  *((void **) ((((char *) frame) + 0x1B4) - 8)) = (void *) (&lbl_80345158);
+  *((int *) ((((char *) frame) + 0x204) - 8)) = -1;
+  *((float *) ((((char *) frame) + 0x23C) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x238) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x240) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x244) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x248) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x24C) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x250) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x254) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x258) - 8)) = lbl_80563AE0;
+  *((u8 *) ((((char *) frame) + 0x1B8) - 8)) = 0;
+  *((char *) ((((char *) frame) + 0x1EA) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x25C) - 8)) = RegisterTextureByName(((char *) lbl_80344DE0) + 0x108, 0, lbl_80563AE0);
+  *((s8 *) ((((char *) frame) + 0x1FE) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x200) - 8)) = 5;
+  *((void **) ((((char *) frame) + 0x108) - 8)) = (void *) (&lbl_80345158);
+  *((int *) ((((char *) frame) + 0x158) - 8)) = -1;
+  *((float *) ((((char *) frame) + 0x18C) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x190) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x194) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x198) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x19C) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x1A0) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x1A4) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x1A8) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x1AC) - 8)) = lbl_80563AE0;
+  *((u8 *) ((((char *) frame) + 0x10C) - 8)) = 0;
+  *((char *) ((((char *) frame) + 0x13E) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x1B0) - 8)) = RegisterTextureByName(((char *) lbl_80344DE0) + 0x108, 0, lbl_80563AE0);
+  *((s8 *) ((((char *) frame) + 0x152) - 8)) = (*((u8 *) (((char *) arg0) + 0xC4))) == 0;
+  *((void **) ((((char *) frame) + 0xE0) - 8)) = (void *) (&lbl_80345038);
+  *((void ***) ((((char *) frame) + 0xF8) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0x1B4) - 8))));
+  *((void **) ((((char *) frame) + 0xFC) - 8)) = arg0;
+  *((int *) ((((char *) frame) + 0x100) - 8)) = (*((int *) (((char *) arg0) + 0x18))) & 0xFFFFu;
+  *((int *) ((((char *) frame) + 0x104) - 8)) = *((int *) (((char *) arg0) + 0xC8));
+  *((int *) ((((char *) frame) + 0xCC) - 8)) = 0;
+  *((void **) ((((char *) frame) + 0xB8) - 8)) = (void *) (&lbl_80345038);
+  *((void ***) ((((char *) frame) + 0xD0) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0x108) - 8))));
+  *((void **) ((((char *) frame) + 0xD4) - 8)) = arg0;
+  *((int *) ((((char *) frame) + 0xD8) - 8)) = *((int *) (((char *) arg0) + 0x18));
+  *((int *) ((((char *) frame) + 0xDC) - 8)) = *((int *) (((char *) arg0) + 0xC8));
+  size = *((int *) (((char *) arg0) + 0xC8));
+  *((int *) ((((char *) frame) + 0x200) - 8)) = size;
+  src = getAchievementLevelName(*((int *) (((char *) arg0) + 0x18)), size);
+  if (src == 0)
+  {
+    *((u8 *) ((((char *) frame) + 0x1B8) - 8)) = 0;
+  }
+  else
+  {
+    dst = (unsigned char *) (&(*((u8 *) ((((char *) frame) + 0x1B8) - 8))));
+    i = 0x32;
+    for (;;)
+    {
+      c = *(src++);
+      *(dst++) = c;
+      if (((signed char) c) == 0)
+      {
+        break;
+      }
+      i--;
+      if (i <= 0)
+      {
+        dst[-1] = 0;
+        break;
+      }
     }
-    if (size > 0) {
-        D8((char *)&FS(char, 0x1EA), 0x14, (char *)lbl_80344DE0 + 0x128, size);
-    } else {
-        FS(char, 0x1EA) = 0;
+
+  }
+  if ((size - 1) >= 0)
+  {
+    if (1)
+    {
     }
-    size2 = *(int *)((char *)arg0 + 0xC8);
-    FS(int, 0x154) = size2;
-    src = getAchievementLevelName(*(int *)((char *)arg0 + 0x18), size2);
-    if (src != 0) {
-        dst = (unsigned char *)&FS(u8, 0x10C);
-        i = 0x32;
-        for (;;) {
-            c = *src++;
-            *dst++ = c;
-            if ((signed char)c == 0) break;
-            i--;
-            if (i <= 0) { dst[-1] = 0; break; }
-        }
-    } else {
-        FS(u8, 0x10C) = 0;
+    D8((char *) (&(*((char *) ((((char *) frame) + 0x1EA) - 8)))), 0x14, ((char *) lbl_80344DE0) + 0x128, size);
+  }
+  else
+  {
+    *((char *) ((((char *) frame) + 0x1EA) - 8)) = 0;
+  }
+  size2 = *((int *) (((char *) arg0) + 0xC8));
+  *((int *) ((((char *) frame) + 0x154) - 8)) = size2;
+  src = getAchievementLevelName(*((int *) (((char *) arg0) + 0x18)), size2);
+  if (src == 0)
+  {
+    *((u8 *) ((((char *) frame) + 0x10C) - 8)) = 0;
+  }
+  else
+  {
+    dst = (unsigned char *) (&(*((u8 *) ((((char *) frame) + 0x10C) - 8))));
+    i = 0x32;
+    for (;;)
+    {
+      *(dst++) = (c = *(src++));
+      if (((signed char) c) == 0)
+      {
+        break;
+      }
+      i--;
+      if ((i - 1) < 0)
+      {
+        dst[-1] = 0;
+        break;
+      }
     }
-    if (size2 > 0) {
-        D8((char *)&FS(char, 0x13E), 0x14, (char *)lbl_80344DE0 + 0x128, size2);
-    } else {
-        FS(char, 0x13E) = 0;
+
+  }
+  if (size2 > 0)
+  {
+    D8((char *) (&(*((char *) ((((char *) frame) + 0x13E) - 8)))), 0x14, ((char *) lbl_80344DE0) + 0x128, size2);
+  }
+  else
+  {
+    *((char *) ((((char *) frame) + 0x13E) - 8)) = 0;
+  }
+  D8((char *) (&(*((char *) ((((char *) frame) + 0x98) - 8)))), 0x20, lbl_8055C294, (*((int *) (((char *) arg0) + 0x20))) - (*((int *) (((char *) arg0) + 0x1C))), getLocalizedText(((char *) lbl_80344DE0) + 0x160) + 1);
+  for (i = 0; i < 7; i++)
+  {
+    int v = *((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8)));
+    if ((*((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8)))) == (*((int *) (((char *) arg0) + 0x18))))
+    {
+      *((int *) (((((char *) frame) + 0x60) - 8) + (i * 4))) = 8;
+      *((int *) (((((char *) frame) + 0x7C) - 8) + (i * 4))) = 9;
+      *((void **) (((((char *) frame) + 0x28) - 8) + (i * 4))) = ((char *) arg0) + 0xC8;
     }
-    D8((char *)&FS(char, 0x98), 0x20, lbl_8055C294,
-       *(int *)((char *)arg0 + 0x20) - *(int *)((char *)arg0 + 0x1C),
-       getLocalizedText((char *)lbl_80344DE0 + 0x160) + 1);
-    for (i = 0; i < 7; i++) {
-        int v = *(int *)((char *)lbl_80344DE0 + 0xC0 + i * 8);
-        if (v == *(int *)((char *)arg0 + 0x18)) {
-            *(int *)((char *)frame + 0x7C - 8 + i * 4) = 9;
-            *(int *)((char *)frame + 0x60 - 8 + i * 4) = 8;
-            *(void **)((char *)frame + 0x28 - 8 + i * 4) = (char *)arg0 + 0xC8;
-        } else {
-            int sel;
-            *(int *)((char *)frame + 0x7C - 8 + i * 4) = 0xA;
-            *(int *)((char *)frame + 0x60 - 8 + i * 4) = 0xB;
-            FS(int, 8) = v;
-            fn_8001EFB0((void *)&FS(int, 8));
-            sel = (*(int *)((char *)arg0 + 0x18) > v) ? FS(int, 0x10) : FS(int, 0xC);
-            *(int *)((char *)frame + 0x44 - 8 + i * 4) = getAchievementLevel(v, sel);
-            *(void **)((char *)frame + 0x28 - 8 + i * 4) = (char *)frame + 0x44 - 8 + i * 4;
-        }
+    else
+    {
+      int sel;
+      *((int *) (((((char *) frame) + 0x60) - 8) + (i * 4))) = 0xB;
+      *((int *) (((((char *) frame) + 0x7C) - 8) + (i * 4))) = 0xA;
+      *((int *) ((((char *) frame) + 8) - 8)) = (*((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8))));
+      fn_8001EFB0((void *) (&(*((int *) ((((char *) frame) + 8) - 8)))));
+      sel = ((*((int *) (((char *) arg0) + 0x18))) > (*((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8))))) ? (*((int *) ((((char *) frame) + 0x10) - 8))) : (*((int *) ((((char *) frame) + 0xC) - 8)));
+      *((int *) (((((char *) frame) + 0x44) - 8) + (i * 4))) = getAchievementLevel((*((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8)))), sel);
+      *((void **) (((((char *) frame) + 0x28) - 8) + (i * 4))) = ((((char *) frame) + 0x44) - 8) + (i * 4);
     }
-    if (*(u8 *)((char *)arg0 + 0xC4) != 0 && *(u8 *)((char *)arg0 + 0xC5) != 0) {
-        fn_80236910((char *)lbl_80344DE0 + 0x170);
+  }
+
+  if (((*((u8 *) (((char *) arg0) + 0xC4))) != 0) && ((*((u8 *) (((char *) arg0) + 0xC5))) != 0))
+  {
+    fn_80236910(((char *) lbl_80344DE0) + 0x170);
+  }
+  *((void **) ((((char *) frame) + 0x274) - 8)) = ((char *) lbl_80344DE0) + 0x188;
+  sub = ((char *) lbl_80344DE0) + 0x19C;
+  *((int *) ((((char *) frame) + 0x270) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x278) - 8)) = 5;
+  *((void **) ((((char *) frame) + 0x268) - 8)) = (void *) fn_80259740;
+  *((void **) ((((char *) frame) + 0x264) - 8)) = ((char *) arg0) + 0x60;
+  *((int *) ((((char *) frame) + 0x260) - 8)) = 8;
+  *((void **) ((((char *) frame) + 0x25C) - 8)) = (void *) lbl_8055BAB8;
+  *((void **) ((((char *) frame) + 0x27C) - 8)) = arg0;
+  *((int *) ((((char *) frame) + 0x280) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x26C) - 8)) = 2;
+  p30 = (int *) (((char *) lbl_80344DE0) + 0xC0);
+  *((int *) ((((char *) frame) + 0x284) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x28C) - 8)) = 5;
+  *((int *) ((((char *) frame) + 0x288) - 8)) = 0;
+  *((void ***) ((((char *) frame) + 0x290) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0xE0) - 8))));
+  *((int *) ((((char *) frame) + 0x298) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x294) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2A0) - 8)) = 5;
+  *((void ***) ((((char *) frame) + 0x2A4) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0xB8) - 8))));
+  *((int *) ((((char *) frame) + 0x2A8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2AC) - 8)) = 0;
+  *((void **) ((((char *) frame) + 0x2B0) - 8)) = lbl_8055C264;
+  *((int *) ((((char *) frame) + 0x2B4) - 8)) = 0x13;
+  *((void ***) ((((char *) frame) + 0x2B8) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0x1B4) - 8))));
+  *((int *) ((((char *) frame) + 0x2BC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2C0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2C8) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x2C4) - 8)) = lbl_8055C264;
+  *((void **) ((((char *) frame) + 0x2CC) - 8)) = ((char *) arg0) + 0x60;
+  *((int *) ((((char *) frame) + 0x2D0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2D4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2DC) - 8)) = 0x13;
+  *((void **) ((((char *) frame) + 0x2D8) - 8)) = sub;
+  *((void ***) ((((char *) frame) + 0x2E0) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0x108) - 8))));
+  *((int *) ((((char *) frame) + 0x2E4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2E8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2F0) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x2EC) - 8)) = sub;
+  *((void **) ((((char *) frame) + 0x2F4) - 8)) = ((char *) (*((void **) ((((char *) frame) + 0xD4) - 8)))) + 0x60;
+  *((int *) ((((char *) frame) + 0x2F8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x2FC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x304) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x300) - 8)) = ((char *) lbl_80344DE0) + 0x148;
+  *((int *) ((((char *) frame) + 0x308) - 8)) = *((int *) ((((char *) p30) + ((*((int *) (((char *) arg0) + 0x24))) * 8)) + 4));
+  *((int *) ((((char *) frame) + 0x30C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x310) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x31C) - 8)) = EF9C8(*((int *) (((char *) arg0) + 0x18)), (void *) (&(*((void **) ((((char *) frame) + 0x108) - 8)))), ((char *) arg0) + 0x60, (void *) (&(*((void **) ((((char *) frame) + 0x1B4) - 8)))), (void *) 0x13, (void *) (&(*((void **) ((((char *) frame) + 0xB8) - 8)))), (void *) (&(*((void **) ((((char *) frame) + 0xE0) - 8)))), (void *) 5);
+  *((void **) ((((char *) frame) + 0x314) - 8)) = ((char *) lbl_80344DE0) + 0x134;
+  *((int *) ((((char *) frame) + 0x320) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x318) - 8)) = 3;
+  *((int *) ((((char *) frame) + 0x324) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x32C) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x328) - 8)) = ((char *) lbl_80344DE0) + 0x1A8;
+  *((void **) ((((char *) frame) + 0x330) - 8)) = ((char *) arg0) + 0x2C;
+  *((int *) ((((char *) frame) + 0x334) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x338) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x340) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x33C) - 8)) = ((char *) lbl_80344DE0) + 0x1BC;
+  *((void **) ((((char *) frame) + 0x344) - 8)) = ((char *) arg0) + 0x40;
+  *((int *) ((((char *) frame) + 0x348) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x34C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x354) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x350) - 8)) = ((char *) lbl_80344DE0) + 0x1D0;
+  *((void **) ((((char *) frame) + 0x358) - 8)) = (char *) (&(*((char *) ((((char *) frame) + 0x98) - 8))));
+  *((int *) ((((char *) frame) + 0x35C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x360) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x368) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x364) - 8)) = lbl_8055C29C;
+  *((void ***) ((((char *) frame) + 0x36C) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x60) - 8))));
+  *((int *) ((((char *) frame) + 0x370) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x374) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x37C) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x378) - 8)) = lbl_8055C2A4;
+  *((void ***) ((((char *) frame) + 0x380) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x7C) - 8))));
+  *((int *) ((((char *) frame) + 0x384) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x388) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x390) - 8)) = 2;
+  *((void **) ((((char *) frame) + 0x38C) - 8)) = lbl_8055C2AC;
+  *((void ***) ((((char *) frame) + 0x394) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0x28) - 8))));
+  *((int *) ((((char *) frame) + 0x398) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x39C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3A4) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x3A0) - 8)) = lbl_8055C2A4;
+  *((int *) ((((char *) frame) + 0x3A8) - 8)) = *((int *) p30);
+  *((int *) ((((char *) frame) + 0x3AC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3B0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3BC) - 8)) = EF9C8(*((int *) lbl_80344DE0), (void *) (&(*((void **) ((((char *) frame) + 0x28) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x7C) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x60) - 8)))), (void *) (&(*((char *) ((((char *) frame) + 0x98) - 8)))), ((char *) arg0) + 0x40, ((char *) arg0) + 0x2C, ((char *) lbl_80344DE0) + 0x1A8);
+  *((int *) ((((char *) frame) + 0x3B8) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x3B4) - 8)) = lbl_8055C2B8;
+  *((int *) ((((char *) frame) + 0x3C0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3C4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3CC) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x3C8) - 8)) = lbl_8055C2C0;
+  *((void ***) ((((char *) frame) + 0x3D0) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x64) - 8))));
+  *((int *) ((((char *) frame) + 0x3D4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3D8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3E0) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x3DC) - 8)) = lbl_8055C2C8;
+  *((void ***) ((((char *) frame) + 0x3E4) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x80) - 8))));
+  *((int *) ((((char *) frame) + 0x3E8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3EC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x3F4) - 8)) = 2;
+  *((void **) ((((char *) frame) + 0x3F0) - 8)) = lbl_8055C2D0;
+  *((void ***) ((((char *) frame) + 0x3F8) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x2C) - 8))));
+  *((int *) ((((char *) frame) + 0x3FC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x400) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x408) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x404) - 8)) = lbl_8055C2C8;
+  *((int *) ((((char *) frame) + 0x40C) - 8)) = *((int *) (((char *) p30) + 0xC));
+  *((int *) ((((char *) frame) + 0x410) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x414) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x420) - 8)) = EF9C8(*((int *) (((char *) p30) + 8)), (void *) (&(*((int *) ((((char *) frame) + 0x2C) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x80) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x64) - 8)))), lbl_8055C2B8, lbl_8055C2C0, lbl_8055C2C8, lbl_8055C2D0);
+  *((int *) ((((char *) frame) + 0x41C) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x418) - 8)) = lbl_8055C2D8;
+  *((int *) ((((char *) frame) + 0x424) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x428) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x430) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x42C) - 8)) = lbl_8055C2E0;
+  *((void ***) ((((char *) frame) + 0x434) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x68) - 8))));
+  *((int *) ((((char *) frame) + 0x438) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x43C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x444) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x440) - 8)) = lbl_8055C2E8;
+  *((void ***) ((((char *) frame) + 0x448) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x84) - 8))));
+  *((int *) ((((char *) frame) + 0x44C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x450) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x458) - 8)) = 2;
+  *((void **) ((((char *) frame) + 0x454) - 8)) = lbl_8055C2F0;
+  *((void ***) ((((char *) frame) + 0x45C) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x30) - 8))));
+  *((int *) ((((char *) frame) + 0x460) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x464) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x46C) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x468) - 8)) = lbl_8055C2E8;
+  *((int *) ((((char *) frame) + 0x470) - 8)) = *((int *) (((char *) p30) + 0x14));
+  *((int *) ((((char *) frame) + 0x474) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x478) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x484) - 8)) = EF9C8(*((int *) (((char *) p30) + 0x10)), (void *) (&(*((int *) ((((char *) frame) + 0x30) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x84) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x68) - 8)))), lbl_8055C2D8, lbl_8055C2E0, lbl_8055C2E8, lbl_8055C2F0);
+  *((int *) ((((char *) frame) + 0x480) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x47C) - 8)) = lbl_8055C2F8;
+  *((int *) ((((char *) frame) + 0x488) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x48C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x494) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x490) - 8)) = lbl_8055C300;
+  *((void ***) ((((char *) frame) + 0x498) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x6C) - 8))));
+  *((int *) ((((char *) frame) + 0x49C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4A0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4A8) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x4A4) - 8)) = lbl_8055C308;
+  *((void ***) ((((char *) frame) + 0x4AC) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x88) - 8))));
+  *((int *) ((((char *) frame) + 0x4B0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4B4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4BC) - 8)) = 2;
+  *((void **) ((((char *) frame) + 0x4B8) - 8)) = lbl_8055C310;
+  *((void ***) ((((char *) frame) + 0x4C0) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x34) - 8))));
+  *((int *) ((((char *) frame) + 0x4C4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4C8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4D0) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x4CC) - 8)) = lbl_8055C308;
+  *((int *) ((((char *) frame) + 0x4D4) - 8)) = *((int *) (((char *) p30) + 0x1C));
+  *((int *) ((((char *) frame) + 0x4D8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4DC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4E8) - 8)) = EF9C8(*((int *) (((char *) p30) + 0x18)), (void *) (&(*((int *) ((((char *) frame) + 0x34) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x88) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x6C) - 8)))), lbl_8055C2F8, lbl_8055C300, lbl_8055C308, lbl_8055C310);
+  *((int *) ((((char *) frame) + 0x4E4) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x4E0) - 8)) = lbl_8055C318;
+  *((int *) ((((char *) frame) + 0x4EC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4F0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x4F8) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x4F4) - 8)) = lbl_8055C320;
+  *((void ***) ((((char *) frame) + 0x4FC) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x70) - 8))));
+  *((int *) ((((char *) frame) + 0x500) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x504) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x50C) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x508) - 8)) = lbl_8055C328;
+  *((void ***) ((((char *) frame) + 0x510) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x8C) - 8))));
+  *((int *) ((((char *) frame) + 0x514) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x518) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x520) - 8)) = 2;
+  *((void **) ((((char *) frame) + 0x51C) - 8)) = lbl_8055C330;
+  *((void ***) ((((char *) frame) + 0x524) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x38) - 8))));
+  *((int *) ((((char *) frame) + 0x528) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x52C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x534) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x530) - 8)) = lbl_8055C328;
+  *((int *) ((((char *) frame) + 0x538) - 8)) = *((int *) (((char *) p30) + 0x24));
+  *((int *) ((((char *) frame) + 0x53C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x540) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x54C) - 8)) = EF9C8(*((int *) (((char *) p30) + 0x20)), (void *) (&(*((int *) ((((char *) frame) + 0x38) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x8C) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x70) - 8)))), lbl_8055C318, lbl_8055C320, lbl_8055C328, lbl_8055C330);
+  *((int *) ((((char *) frame) + 0x548) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x544) - 8)) = lbl_8055C338;
+  *((int *) ((((char *) frame) + 0x550) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x554) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x55C) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x558) - 8)) = lbl_8055C340;
+  *((void ***) ((((char *) frame) + 0x560) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x74) - 8))));
+  *((int *) ((((char *) frame) + 0x564) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x568) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x570) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x56C) - 8)) = lbl_8055C348;
+  *((void ***) ((((char *) frame) + 0x574) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x90) - 8))));
+  *((int *) ((((char *) frame) + 0x578) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x57C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x584) - 8)) = 2;
+  *((void **) ((((char *) frame) + 0x580) - 8)) = lbl_8055C350;
+  *((void ***) ((((char *) frame) + 0x588) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x3C) - 8))));
+  *((int *) ((((char *) frame) + 0x58C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x590) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x598) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x594) - 8)) = lbl_8055C348;
+  *((int *) ((((char *) frame) + 0x59C) - 8)) = *((int *) (((char *) p30) + 0x2C));
+  *((int *) ((((char *) frame) + 0x5A0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5A4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5B0) - 8)) = EF9C8(*((int *) (((char *) p30) + 0x28)), (void *) (&(*((int *) ((((char *) frame) + 0x3C) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x90) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x74) - 8)))), lbl_8055C338, lbl_8055C340, lbl_8055C348, lbl_8055C350);
+  *((int *) ((((char *) frame) + 0x5AC) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x5A8) - 8)) = lbl_8055C358;
+  *((int *) ((((char *) frame) + 0x5B4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5B8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5C0) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x5BC) - 8)) = lbl_8055C360;
+  *((void ***) ((((char *) frame) + 0x5C4) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x78) - 8))));
+  *((int *) ((((char *) frame) + 0x5C8) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5CC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5D4) - 8)) = 0x14;
+  *((void **) ((((char *) frame) + 0x5D0) - 8)) = lbl_8055C368;
+  *((void ***) ((((char *) frame) + 0x5D8) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x94) - 8))));
+  *((int *) ((((char *) frame) + 0x5DC) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5E0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5E8) - 8)) = 2;
+  *((void **) ((((char *) frame) + 0x5E4) - 8)) = lbl_8055C370;
+  *((void ***) ((((char *) frame) + 0x5EC) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x40) - 8))));
+  *((int *) ((((char *) frame) + 0x5F0) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5F4) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x5FC) - 8)) = 3;
+  *((void **) ((((char *) frame) + 0x5F8) - 8)) = lbl_8055C368;
+  *((int *) ((((char *) frame) + 0x600) - 8)) = *((int *) (((char *) p30) + 0x34));
+  *((int *) ((((char *) frame) + 0x604) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x608) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x610) - 8)) = 3;
+  *((int *) ((((char *) frame) + 0x618) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x61C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x614) - 8)) = EF9C8(*((int *) (((char *) p30) + 0x30)), (void *) (&(*((int *) ((((char *) frame) + 0x40) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x94) - 8)))), (void *) (&(*((int *) ((((char *) frame) + 0x78) - 8)))), lbl_8055C358, lbl_8055C360, lbl_8055C368, lbl_8055C370);
+  *((void **) ((((char *) frame) + 0x60C) - 8)) = lbl_8055C378;
+  *((int *) ((((char *) frame) + 0x620) - 8)) = lbl_80498E98[0];
+  *((int *) ((((char *) frame) + 0x624) - 8)) = lbl_80498E98[1];
+  *((int *) ((((char *) frame) + 0x628) - 8)) = lbl_80498E98[2];
+  *((int *) ((((char *) frame) + 0x62C) - 8)) = lbl_80498E98[3];
+  *((int *) ((((char *) frame) + 0x630) - 8)) = lbl_80498E98[4];
+  *((void **) ((((char *) frame) + 0x14) - 8)) = 0;
+  *((void ***) ((((char *) frame) + 0x18) - 8)) = (void **) (&(*((int *) ((((char *) frame) + 0x260) - 8))));
+  *((int *) ((((char *) frame) + 0x1C) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x20) - 8)) = 0;
+  *((int *) ((((char *) frame) + 0x24) - 8)) = 0;
+  sub = ((char *) lbl_80344DE0) + 0x1F0;
+  if ((*((u8 *) (((char *) arg0) + 0xC4))) != 0)
+  {
+    sub = ((char *) lbl_80344DE0) + 0x1E0;
+  }
+  *((void **) ((((char *) frame) + 0x14) - 8)) = sub;
+  fn_802368E0();
+  if ((*((u8 *) (((char *) arg0) + 0xC4))) != 0)
+  {
+    fn_80216CA8();
+  }
+  n = runDescriptorUiFlow((int *) (&(*((void **) ((((char *) frame) + 0x14) - 8)))), -0x3E7, -0x3E7, 1);
+  result = n;
+  i = 1;
+  while (i != 0)
+  {
+    if (result == (-2))
+    {
+      int skip = 0;
+      if (((*((float *) (((char *) arg0) + 0xCC))) < lbl_80563AE8) && ((*((u8 *) (((char *) arg0) + 0xC5))) != 0))
+      {
+        skip = 1;
+      }
+      if (skip == 0)
+      {
+        i = 0;
+      }
     }
-    FS(void *, 0x274) = (char *)lbl_80344DE0 + 0x188;
-    sub = (char *)lbl_80344DE0 + 0x19C;
-    FS(int, 0x270) = 0;
-    FS(int, 0x278) = 5;
-    FS(void *, 0x268) = (void *)fn_80259740;
-    FS(void *, 0x264) = (char *)arg0 + 0x60;
-    FS(int, 0x260) = 8;
-    FS(void *, 0x25C) = (void *)lbl_8055BAB8;
-    FS(void *, 0x27C) = arg0;
-    FS(int, 0x280) = 0;
-    FS(int, 0x26C) = 2;
-    p30 = (int *)((char *)lbl_80344DE0 + 0xC0);
-    FS(int, 0x284) = 0;
-    FS(int, 0x28C) = 5;
-    FS(int, 0x288) = 0;
-    FS(void **, 0x290) = (void **)&FS(void *, 0xE0);
-    FS(int, 0x294) = 0;
-    FS(int, 0x298) = 0;
-    FS(int, 0x2A0) = 5;
-    FS(void **, 0x2A4) = (void **)&FS(void *, 0xB8);
-    FS(int, 0x2A8) = 0;
-    FS(int, 0x2AC) = 0;
-    FS(int, 0x2B4) = 0x13;
-    FS(void *, 0x2B0) = lbl_8055C264;
-    FS(void **, 0x2B8) = (void **)&FS(void *, 0x1B4);
-    FS(int, 0x2BC) = 0;
-    FS(int, 0x2C0) = 0;
-    FS(int, 0x2C8) = 3;
-    FS(void *, 0x2C4) = lbl_8055C264;
-    FS(void *, 0x2CC) = (char *)arg0 + 0x60;
-    FS(int, 0x2D0) = 0;
-    FS(int, 0x2D4) = 0;
-    FS(int, 0x2DC) = 0x13;
-    FS(void *, 0x2D8) = sub;
-    FS(void **, 0x2E0) = (void **)&FS(void *, 0x108);
-    FS(int, 0x2E4) = 0;
-    FS(int, 0x2E8) = 0;
-    FS(int, 0x2F0) = 3;
-    FS(void *, 0x2EC) = sub;
-    FS(void *, 0x2F4) = (char *)FS(void *, 0xD4) + 0x60;
-    FS(int, 0x2F8) = 0;
-    FS(int, 0x2FC) = 0;
-    FS(int, 0x304) = 3;
-    FS(void *, 0x300) = (char *)lbl_80344DE0 + 0x148;
-    FS(int, 0x308) = *(int *)((char *)p30 + *(int *)((char *)arg0 + 0x24) * 8 + 4);
-    FS(int, 0x30C) = 0;
-    FS(int, 0x310) = 0;
-    FS(int, 0x31C) = EF9C8(*(int *)((char *)arg0 + 0x18),
-                          (void *)&FS(void *, 0x108), (char *)arg0 + 0x60,
-                          (void *)&FS(void *, 0x1B4), (void *)0x13,
-                          (void *)&FS(void *, 0xB8), (void *)&FS(void *, 0xE0), (void *)5);
-    FS(void *, 0x314) = (char *)lbl_80344DE0 + 0x134;
-    FS(int, 0x320) = 0;
-    FS(int, 0x318) = 3;
-    FS(int, 0x324) = 0;
-    FS(int, 0x32C) = 3;
-    FS(void *, 0x328) = (char *)lbl_80344DE0 + 0x1A8;
-    FS(void *, 0x330) = (char *)arg0 + 0x2C;
-    FS(int, 0x334) = 0;
-    FS(int, 0x338) = 0;
-    FS(int, 0x340) = 3;
-    FS(void *, 0x33C) = (char *)lbl_80344DE0 + 0x1BC;
-    FS(void *, 0x344) = (char *)arg0 + 0x40;
-    FS(int, 0x348) = 0;
-    FS(int, 0x34C) = 0;
-    FS(int, 0x354) = 3;
-    FS(void *, 0x350) = (char *)lbl_80344DE0 + 0x1D0;
-    FS(void *, 0x358) = (char *)&FS(char, 0x98);
-    FS(int, 0x35C) = 0;
-    FS(int, 0x360) = 0;
-    FS(int, 0x368) = 0x14;
-    FS(void *, 0x364) = lbl_8055C29C;
-    FS(void **, 0x36C) = (void **)&FS(int, 0x60);
-    FS(int, 0x370) = 0;
-    FS(int, 0x374) = 0;
-    FS(int, 0x37C) = 0x14;
-    FS(void *, 0x378) = lbl_8055C2A4;
-    FS(void **, 0x380) = (void **)&FS(int, 0x7C);
-    FS(int, 0x384) = 0;
-    FS(int, 0x388) = 0;
-    FS(int, 0x390) = 2;
-    FS(void *, 0x38C) = lbl_8055C2AC;
-    FS(void **, 0x394) = (void **)&FS(void *, 0x28);
-    FS(int, 0x398) = 0;
-    FS(int, 0x39C) = 0;
-    FS(int, 0x3A4) = 3;
-    FS(void *, 0x3A0) = lbl_8055C2A4;
-    FS(int, 0x3A8) = *(int *)p30;
-    FS(int, 0x3AC) = 0;
-    FS(int, 0x3B0) = 0;
-    FS(int, 0x3BC) = EF9C8(*(int *)lbl_80344DE0,
-                          (void *)&FS(void *, 0x28), (void *)&FS(int, 0x7C),
-                          (void *)&FS(int, 0x60), (void *)&FS(char, 0x98),
-                          (char *)arg0 + 0x40, (char *)arg0 + 0x2C,
-                          (char *)lbl_80344DE0 + 0x1A8);
-    FS(int, 0x3B8) = 3;
-    FS(void *, 0x3B4) = lbl_8055C2B8;
-    FS(int, 0x3C0) = 0;
-    FS(int, 0x3C4) = 0;
-    FS(int, 0x3CC) = 0x14;
-    FS(void *, 0x3C8) = lbl_8055C2C0;
-    FS(void **, 0x3D0) = (void **)&FS(int, 0x64);
-    FS(int, 0x3D4) = 0;
-    FS(int, 0x3D8) = 0;
-    FS(int, 0x3E0) = 0x14;
-    FS(void *, 0x3DC) = lbl_8055C2C8;
-    FS(void **, 0x3E4) = (void **)&FS(int, 0x80);
-    FS(int, 0x3E8) = 0;
-    FS(int, 0x3EC) = 0;
-    FS(int, 0x3F4) = 2;
-    FS(void *, 0x3F0) = lbl_8055C2D0;
-    FS(void **, 0x3F8) = (void **)&FS(int, 0x2C);
-    FS(int, 0x3FC) = 0;
-    FS(int, 0x400) = 0;
-    FS(int, 0x408) = 3;
-    FS(void *, 0x404) = lbl_8055C2C8;
-    FS(int, 0x40C) = *(int *)((char *)p30 + 0xC);
-    FS(int, 0x410) = 0;
-    FS(int, 0x414) = 0;
-    FS(int, 0x420) = EF9C8(*(int *)((char *)p30 + 8),
-                          (void *)&FS(int, 0x2C), (void *)&FS(int, 0x80),
-                          (void *)&FS(int, 0x64), lbl_8055C2B8, lbl_8055C2C0,
-                          lbl_8055C2C8, lbl_8055C2D0);
-    FS(int, 0x41C) = 3;
-    FS(void *, 0x418) = lbl_8055C2D8;
-    FS(int, 0x424) = 0;
-    FS(int, 0x428) = 0;
-    FS(int, 0x430) = 0x14;
-    FS(void *, 0x42C) = lbl_8055C2E0;
-    FS(void **, 0x434) = (void **)&FS(int, 0x68);
-    FS(int, 0x438) = 0;
-    FS(int, 0x43C) = 0;
-    FS(int, 0x444) = 0x14;
-    FS(void *, 0x440) = lbl_8055C2E8;
-    FS(void **, 0x448) = (void **)&FS(int, 0x84);
-    FS(int, 0x44C) = 0;
-    FS(int, 0x450) = 0;
-    FS(int, 0x458) = 2;
-    FS(void *, 0x454) = lbl_8055C2F0;
-    FS(void **, 0x45C) = (void **)&FS(int, 0x30);
-    FS(int, 0x460) = 0;
-    FS(int, 0x464) = 0;
-    FS(int, 0x46C) = 3;
-    FS(void *, 0x468) = lbl_8055C2E8;
-    FS(int, 0x470) = *(int *)((char *)p30 + 0x14);
-    FS(int, 0x474) = 0;
-    FS(int, 0x478) = 0;
-    FS(int, 0x484) = EF9C8(*(int *)((char *)p30 + 0x10),
-                          (void *)&FS(int, 0x30), (void *)&FS(int, 0x84),
-                          (void *)&FS(int, 0x68), lbl_8055C2D8, lbl_8055C2E0,
-                          lbl_8055C2E8, lbl_8055C2F0);
-    FS(int, 0x480) = 3;
-    FS(void *, 0x47C) = lbl_8055C2F8;
-    FS(int, 0x488) = 0;
-    FS(int, 0x48C) = 0;
-    FS(int, 0x494) = 0x14;
-    FS(void *, 0x490) = lbl_8055C300;
-    FS(void **, 0x498) = (void **)&FS(int, 0x6C);
-    FS(int, 0x49C) = 0;
-    FS(int, 0x4A0) = 0;
-    FS(int, 0x4A8) = 0x14;
-    FS(void *, 0x4A4) = lbl_8055C308;
-    FS(void **, 0x4AC) = (void **)&FS(int, 0x88);
-    FS(int, 0x4B0) = 0;
-    FS(int, 0x4B4) = 0;
-    FS(int, 0x4BC) = 2;
-    FS(void *, 0x4B8) = lbl_8055C310;
-    FS(void **, 0x4C0) = (void **)&FS(int, 0x34);
-    FS(int, 0x4C4) = 0;
-    FS(int, 0x4C8) = 0;
-    FS(int, 0x4D0) = 3;
-    FS(void *, 0x4CC) = lbl_8055C308;
-    FS(int, 0x4D4) = *(int *)((char *)p30 + 0x1C);
-    FS(int, 0x4D8) = 0;
-    FS(int, 0x4DC) = 0;
-    FS(int, 0x4E8) = EF9C8(*(int *)((char *)p30 + 0x18),
-                          (void *)&FS(int, 0x34), (void *)&FS(int, 0x88),
-                          (void *)&FS(int, 0x6C), lbl_8055C2F8, lbl_8055C300,
-                          lbl_8055C308, lbl_8055C310);
-    FS(int, 0x4E4) = 3;
-    FS(void *, 0x4E0) = lbl_8055C318;
-    FS(int, 0x4EC) = 0;
-    FS(int, 0x4F0) = 0;
-    FS(int, 0x4F8) = 0x14;
-    FS(void *, 0x4F4) = lbl_8055C320;
-    FS(void **, 0x4FC) = (void **)&FS(int, 0x70);
-    FS(int, 0x500) = 0;
-    FS(int, 0x504) = 0;
-    FS(int, 0x50C) = 0x14;
-    FS(void *, 0x508) = lbl_8055C328;
-    FS(void **, 0x510) = (void **)&FS(int, 0x8C);
-    FS(int, 0x514) = 0;
-    FS(int, 0x518) = 0;
-    FS(int, 0x520) = 2;
-    FS(void *, 0x51C) = lbl_8055C330;
-    FS(void **, 0x524) = (void **)&FS(int, 0x38);
-    FS(int, 0x528) = 0;
-    FS(int, 0x52C) = 0;
-    FS(int, 0x534) = 3;
-    FS(void *, 0x530) = lbl_8055C328;
-    FS(int, 0x538) = *(int *)((char *)p30 + 0x24);
-    FS(int, 0x53C) = 0;
-    FS(int, 0x540) = 0;
-    FS(int, 0x54C) = EF9C8(*(int *)((char *)p30 + 0x20),
-                          (void *)&FS(int, 0x38), (void *)&FS(int, 0x8C),
-                          (void *)&FS(int, 0x70), lbl_8055C318, lbl_8055C320,
-                          lbl_8055C328, lbl_8055C330);
-    FS(int, 0x548) = 3;
-    FS(void *, 0x544) = lbl_8055C338;
-    FS(int, 0x550) = 0;
-    FS(int, 0x554) = 0;
-    FS(int, 0x55C) = 0x14;
-    FS(void *, 0x558) = lbl_8055C340;
-    FS(void **, 0x560) = (void **)&FS(int, 0x74);
-    FS(int, 0x564) = 0;
-    FS(int, 0x568) = 0;
-    FS(int, 0x570) = 0x14;
-    FS(void *, 0x56C) = lbl_8055C348;
-    FS(void **, 0x574) = (void **)&FS(int, 0x90);
-    FS(int, 0x578) = 0;
-    FS(int, 0x57C) = 0;
-    FS(int, 0x584) = 2;
-    FS(void *, 0x580) = lbl_8055C350;
-    FS(void **, 0x588) = (void **)&FS(int, 0x3C);
-    FS(int, 0x58C) = 0;
-    FS(int, 0x590) = 0;
-    FS(int, 0x598) = 3;
-    FS(void *, 0x594) = lbl_8055C348;
-    FS(int, 0x59C) = *(int *)((char *)p30 + 0x2C);
-    FS(int, 0x5A0) = 0;
-    FS(int, 0x5A4) = 0;
-    FS(int, 0x5B0) = EF9C8(*(int *)((char *)p30 + 0x28),
-                          (void *)&FS(int, 0x3C), (void *)&FS(int, 0x90),
-                          (void *)&FS(int, 0x74), lbl_8055C338, lbl_8055C340,
-                          lbl_8055C348, lbl_8055C350);
-    FS(int, 0x5AC) = 3;
-    FS(void *, 0x5A8) = lbl_8055C358;
-    FS(int, 0x5B4) = 0;
-    FS(int, 0x5B8) = 0;
-    FS(int, 0x5C0) = 0x14;
-    FS(void *, 0x5BC) = lbl_8055C360;
-    FS(void **, 0x5C4) = (void **)&FS(int, 0x78);
-    FS(int, 0x5C8) = 0;
-    FS(int, 0x5CC) = 0;
-    FS(int, 0x5D4) = 0x14;
-    FS(void *, 0x5D0) = lbl_8055C368;
-    FS(void **, 0x5D8) = (void **)&FS(int, 0x94);
-    FS(int, 0x5DC) = 0;
-    FS(int, 0x5E0) = 0;
-    FS(int, 0x5E8) = 2;
-    FS(void *, 0x5E4) = lbl_8055C370;
-    FS(void **, 0x5EC) = (void **)&FS(int, 0x40);
-    FS(int, 0x5F0) = 0;
-    FS(int, 0x5F4) = 0;
-    FS(int, 0x5FC) = 3;
-    FS(void *, 0x5F8) = lbl_8055C368;
-    FS(int, 0x600) = *(int *)((char *)p30 + 0x34);
-    FS(int, 0x604) = 0;
-    FS(int, 0x608) = 0;
-    FS(int, 0x610) = 3;
-    FS(int, 0x618) = 0;
-    FS(int, 0x61C) = 0;
-    FS(int, 0x614) = EF9C8(*(int *)((char *)p30 + 0x30),
-                          (void *)&FS(int, 0x40), (void *)&FS(int, 0x94),
-                          (void *)&FS(int, 0x78), lbl_8055C358, lbl_8055C360,
-                          lbl_8055C368, lbl_8055C370);
-    FS(void *, 0x60C) = lbl_8055C378;
-    FS(int, 0x620) = lbl_80498E98[0];
-    FS(int, 0x624) = lbl_80498E98[1];
-    FS(int, 0x628) = lbl_80498E98[2];
-    FS(int, 0x62C) = lbl_80498E98[3];
-    FS(int, 0x630) = lbl_80498E98[4];
-    FS(void *, 0x14) = 0;
-    FS(void **, 0x18) = (void **)&FS(int, 0x260);
-    FS(int, 0x1C) = 0;
-    FS(int, 0x20) = 0;
-    FS(int, 0x24) = 0;
-    sub = (char *)lbl_80344DE0 + 0x1F0;
-    if (*(u8 *)((char *)arg0 + 0xC4) != 0) {
-        sub = (char *)lbl_80344DE0 + 0x1E0;
+    else
+    {
+      i = 0;
     }
-    FS(void *, 0x14) = sub;
-    fn_802368E0();
-    if (*(u8 *)((char *)arg0 + 0xC4) != 0) {
-        fn_80216CA8();
-    }
-    n = runDescriptorUiFlow((int *)&FS(void *, 0x14), -0x3E7, -0x3E7, 1);
-    result = n;
-    i = 1;
-    while (i != 0) {
-        if (result != -2) {
-            i = 0;
-        } else {
-            int skip = 0;
-            if (*(float *)((char *)arg0 + 0xCC) < lbl_80563AE8 && *(u8 *)((char *)arg0 + 0xC5) != 0) skip = 1;
-            if (skip == 0) i = 0;
-        }
-    }
-    FS(void *, 0x108) = (void *)&lbl_80345158;
-    if (FS(int, 0x158) != -1) {
-        fn_802C6CF8(FS(int, 0x158));
-        FS(int, 0x158) = -1;
-    }
-    fn_802CAC54(FS(int, 0x1B0));
-    FS(void *, 0x1B4) = (void *)&lbl_80345158;
-    if (FS(int, 0x204) != -1) {
-        fn_802C6CF8(FS(int, 0x204));
-        FS(int, 0x204) = -1;
-    }
-    fn_802CAC54(FS(int, 0x25C));
-    return result;
+  }
+
+  *((void **) ((((char *) frame) + 0x108) - 8)) = (void *) (&lbl_80345158);
+  if ((*((int *) ((((char *) frame) + 0x158) - 8))) != (-1))
+  {
+    fn_802C6CF8(*((int *) ((((char *) frame) + 0x158) - 8)));
+    *((int *) ((((char *) frame) + 0x158) - 8)) = -1;
+  }
+  fn_802CAC54(*((int *) ((((char *) frame) + 0x1B0) - 8)));
+  *((void **) ((((char *) frame) + 0x1B4) - 8)) = (void *) (&lbl_80345158);
+  if ((*((int *) ((((char *) frame) + 0x204) - 8))) != (-1))
+  {
+    fn_802C6CF8(*((int *) ((((char *) frame) + 0x204) - 8)));
+    *((int *) ((((char *) frame) + 0x204) - 8)) = -1;
+  }
+  fn_802CAC54(*((int *) ((((char *) frame) + 0x25C) - 8)));
+  return result;
 }
 #pragma pop
 
@@ -834,7 +866,7 @@ int fn_8025A1C4(int object, int deleteFlag) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_8025A204(void) {
-    extern unsigned char *fn_8001EFAC(int, int);
+    extern unsigned char *getAchievementLevelName(int, int);
     struct State {
         char pad0[0x0C]; volatile int state; volatile int object; volatile int selected; volatile int next;
         volatile int index; float number; char shortText[0x14]; char spareText[0x14];
@@ -844,7 +876,7 @@ void fn_8025A204(void) {
     } state;
     float base;
     int *entry;
-    int index, current, result, firstResult, secondResult, changed;
+    int index, current, firstResult, result;
     char *src;
     int count;
     char *dst;
@@ -872,19 +904,18 @@ void fn_8025A204(void) {
         fn_8001EFB0((void *)&state.object);
         if (lbl_8055F67C != 0) {
             state.next = state.selected + 0x32;
-            firstResult = fn_8001EFA0(state.object, state.next);
-            secondResult = fn_8001EFA0(state.object, state.selected);
+            firstResult = getAchievementLevel(state.object, state.next);
         }
-        state.difference = (firstResult != secondResult);
+        state.difference = (firstResult != getAchievementLevel(state.object, state.selected));
         state.number = (float)(int)state.selected;
         current = (int)(state.number + lbl_80558DC4);
         fn_80130FCC(state.shortText, 0x14, current);
-        changed = 1;
+        firstResult = 1;
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
-            changed = zero;
-        current = fn_8001EFA0(state.object, current);
+            firstResult = zero;
+        current = getAchievementLevel(state.object, current);
         state.saved = current;
-        result = fn_8001EFA4(state.object, current + 1);
+        result = getAchievementLevelValue(state.object, current + 1);
         if (result >= 0) {
             fn_80130FCC(state.spareText, 0x14, result);
         } else {
@@ -896,8 +927,8 @@ void fn_8025A204(void) {
                 if (count <= 0) { dst[-1] = (char)zero; break; }
             }
         }
-        src = (char *)fn_8001EFAC(state.object, state.saved);
-        if (src != 0 && changed != 0) {
+        src = (char *)getAchievementLevelName(state.object, state.saved);
+        if (src != 0 && firstResult != 0) {
             dst = state.title;
             count = 0x32;
             while ((*dst++ = *src++) != 0) {
@@ -958,7 +989,7 @@ void fn_8025A50C(void) {
     float base;
     int index;
     unsigned int running;
-    int current, result, objectValue, firstResult, secondResult, changed;
+    int current, firstResult, secondResult, result, objectValue, changed;
     char *src;
     int count;
     char *dst;
@@ -973,7 +1004,6 @@ void fn_8025A50C(void) {
     index = 0;
     running = 1;
     while (running != 0) {
-        int temp;
         state.state = zero;
         objectValue = lbl_80344EA0[index * 2];
         text = lbl_80345098;
@@ -995,9 +1025,8 @@ void fn_8025A50C(void) {
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
             changed = zero;
         current = getAchievementLevel(state.object, current);
-        temp = current + 1;
         state.saved = current;
-        result = getAchievementLevelValue(state.object, temp);
+        result = getAchievementLevelValue(state.object, current + 1);
         if (result >= 0) {
             fn_80130FCC(state.spareText, 0x14, result);
         } else {
@@ -1204,7 +1233,7 @@ extern void fn_801C0E4C(void *, void *, void *);
 extern float fn_8014C8B4(float, float, float, float, float);
 extern void fn_8025AD3C(float *, float *, float *, float);
 extern void fn_80015EB0(void *, float);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern void *DrawList_getCurrentMatrix(void);
 extern float lbl_8055F398;
 extern float lbl_80563AEC, lbl_80563B08, lbl_80563B0C, lbl_80563B10;
@@ -1227,8 +1256,9 @@ void fn_8025AA90(void *arg0, float farg0) {
     unsigned int flags40, flags50;
     float color0, color1, sum, d1;
     if (*(int *)((char *)arg0 + 0x50) != -1) {
-        if (((unsigned char *)arg0)[0x4A] != 0) {
-            if (fn_801298E8(info, 0) != 0) {
+        if (((unsigned char *)arg0)[0x4A] == 0) return;
+        {
+            if (copyPadStateRecord(info, 0) != 0) {
                 flags40 = *(int *)(info + 0x40);
                 color0 = (flags40 & 2) ? lbl_80563AE0 : lbl_80563AE4;
                 color1 = (flags40 & 8) ? lbl_80563AEC : lbl_80563AE4;
@@ -1271,8 +1301,8 @@ void fn_8025AA90(void *arg0, float farg0) {
                 fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
             }
             fn_80015EB0(rot, lbl_8055F398);
-            fn_80015B20((char *)arg0 + 0x84, rot, (char *)arg0 + 0x84);
-            fn_80015B20((char *)arg0 + 0x84, (char *)arg0 + 0x84, (void *)fn_802C86DC());
+            mat33Mul((char *)arg0 + 0x84, rot, (char *)arg0 + 0x84);
+            mat33Mul((char *)arg0 + 0x84, (char *)arg0 + 0x84, DrawList_getCurrentMatrix());
         }
     }
 }
@@ -1319,9 +1349,11 @@ void fn_8025AD8C(void *unused, float *out, float *a, float *b, float t)
   float rz;
   float max;
   float scale;
+  do {
   scale = lbl_80563B14 * t;
   max = lbl_80563AE0;
   max = (max < scale) ? (max) : (scale);
+  } while (0);
   bx = b[0]; ax = a[0]; by = b[1];
   dx = ((float) bx) - ax;
   ay = a[1]; bz = b[2]; dy = by - ay; az = a[2]; dz = bz - az;
@@ -1333,7 +1365,7 @@ void fn_8025AD8C(void *unused, float *out, float *a, float *b, float t)
 #pragma scheduling on
 float fn_8025ADF4(float value) {
     // Single-precision square root: call the double sqrt wrapper and round the result back to float.
-    return (float)fn_8002F234(value);
+    return (float)mslSqrt(value);
 }
 
 extern float lbl_802FA628[5];
@@ -1377,12 +1409,12 @@ void fn_8025AE18(void *arg0) {
     int a, b, index;
     float ratio, size, x, z, y, old, t;
     if (*(int *)(obj + 0x50) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
-    fn_8025B0E8(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
+    copyNineWords(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
     other = (char *)getCurrentUIContext();
     x = *(float *)(other + 0x38);
     fn_80144D80(matrix, x, x, x);
-    fn_80015B20(obj + 0x54, obj + 0x54, matrix);
-    fn_802C77F0(*(int *)(obj + 0x50), ranges);
+    mat33Mul(obj + 0x54, obj + 0x54, matrix);
+    MRModel_GetBoundingBoxArray(*(int *)(obj + 0x50), ranges);
     *(struct RenderWords5 *)values = *(struct RenderWords5 *)lbl_802FA628;
     index = *(int *)(obj + 0x4C);
     if (index <= 0) {
@@ -1394,7 +1426,7 @@ void fn_8025AE18(void *arg0) {
         ratio = size / fn_8025B0C4(lbl_80563B1C * lbl_8055F39C);
         temp = lbl_80563B20 + size;
         size = temp;
-        camera = (char *)fn_802C86DC();
+        camera = (char *)DrawList_getCurrentMatrix();
         fn_801429D0(ratio, size);
         fn_801C2B9C(obj + 0x78, camera + 0x24, camera + 0x18);
         fn_8001BA68(vec);
@@ -1407,22 +1439,22 @@ void fn_8025AE18(void *arg0) {
         fn_801BFE7C(obj + 0x78, obj + 0x78, other + 0x24);
     }
     color[0] = lbl_80563B24; color[1] = lbl_80563B28; color[2] = lbl_80563B2C;
-    a = fn_802C9950(0xFF646464);
-    b = fn_802C9994(0xFFB4B4B4);
+    a = setDrawListColor(0xFF646464);
+    b = setLightAmbientColor(0xFFB4B4B4);
     old = fn_802C99E8(lbl_80563AE0);
-    *(struct RenderWords3 *)oldcolor = *(struct RenderWords3 *)fn_802C9A40();
-    fn_802C9A1C(color);
+    *(struct RenderWords3 *)oldcolor = *(struct RenderWords3 *)DrawList_getGlobalDrawDirection();
+    DrawList_setGlobalDirection(color);
     fn_802D7554(1);
-    fn_802CA294(*(int *)(obj + 0xA8));
+    getTextureSlotTexObj(*(int *)(obj + 0xA8));
     fn_802D9230();
-    fn_802C9694(state, lbl_80563B20, lbl_80563B30, lbl_8055F39C);
-    fn_802C744C(*(int *)(obj + 0x50), obj + 0x54);
+    DrawList_saveProjection(state, lbl_80563B20, lbl_80563B30, lbl_8055F39C);
+    MRModel_SetInstanceTransform(*(int *)(obj + 0x50), obj + 0x54);
     fn_802D7554(0);
-    fn_802C9A1C(oldcolor);
+    DrawList_setGlobalDirection(oldcolor);
     fn_802C99E8(old);
-    fn_802C9994(b);
-    fn_802C9950(a);
-    fn_802C96DC(state, -1);
+    setLightAmbientColor(b);
+    setDrawListColor(a);
+    DrawList_restoreProjection(state, -1);
 }
 #pragma pop
 

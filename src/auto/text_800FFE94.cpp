@@ -605,56 +605,85 @@ extern "C" char lbl_80327C7C[], lbl_80327C58[];
 extern "C" int ParseNextTick__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(void *, int, int, int);
 extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *);
 #pragma opt_common_subs off
-extern "C" void fn_80101130(void) {
-    char *strings = lbl_80327930;
-    char *node = *(char **)(lbl_8041D4C4 + 4);
-    char *end = lbl_8041D4C4 + 4;
-    while (node != end) {
-        unsigned char *entry = (unsigned char *)node;
-        node = *(char **)node;
-        if (entry == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327C7C, 0x23D, lbl_80327C58);
-        unsigned char *track = entry - 0x14;
-        if (entry[9] == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327930, 0x216, strings + 0x148);
-        if (track[0x1F] == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327930, 0x217, strings + 0x16C);
-        if (track[0x1D] != 0 && track[0x1F] != 0) {
-            if (track[0x20] != 0 || track[0x21] != 0 ||
-                (track[0x1C] == 0 && ((unsigned char *)Instance__15EmissionManagerFv())[0x6C32] != 0))
-                goto update;
-            int completed = 0;
-            if (ParseNextTick__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(
-                    track + 0x9C, *(int *)(track + 0x94), *(int *)(track + 0x98), 1) >= 0)
-                completed = 1;
-            else
-                Close__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
-            if (completed == 0) {
-                int interruptState = OSDisableInterrupts();
-                if (track[0x1F] != 0) {
-                    if (track == 0)
-                        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327CAC, 0x233, lbl_80327C88);
-                    Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(
-                        lbl_8041D4C4, track + 0x14);
-                }
-                if (track[0x1D] != 0) {
-                    void *callback = track;
-                    if (track != 0)
-                        callback = track + 8;
-                    UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(
-                        GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(), callback);
-                }
-                OSRestoreInterrupts(interruptState);
-                Close__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
-                track[0x1D] = 0;
-                goto next;
-            }
-        }
-update:
-        UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
-next:
-        ;
+extern "C" void fn_80101130(void)
+{
+  char *node;
+          void *callback;
+  char *end;
+  char *strings;
+  strings = lbl_80327930;
+  node = *((char **) (lbl_8041D4C4 + 4));
+  end = lbl_8041D4C4 + 4;
+  while (node != end)
+  {
+    unsigned char *entry;
+    entry = (unsigned char *) node;
+    node = *((char **) node);
+    if (entry == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327C7C, 0x23D, lbl_80327C58);
     }
+    unsigned char *track = (0, entry - 0x14);
+    if (entry[9] == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327930, 0x216, strings + 0x148);
+    }
+    if (track[0x1F] == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327930, 0x217, strings + 0x16C);
+    }
+    if ((track[0x1D] != 0) && (track[0x1F] != 0))
+    {
+      if (((track[0x20] != 0) || (track[0x21] != 0)) || ((track[0x1C] == 0) && (((unsigned char *) Instance__15EmissionManagerFv())[0x6C32] != 0)))
+      {
+        goto update;
+      }
+      int completed = 0;
+      if (ParseNextTick__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(track + 0x9C, *((int *) (track + 0x94)), *((int *) (track + 0x98)), 1) >= 0)
+      {
+        completed = 1;
+      }
+      else
+      {
+        Close__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
+      }
+      if (completed == 0)
+      {
+        int interruptState;
+        interruptState = OSDisableInterrupts();
+        if (track[0x1F] != 0)
+        {
+          if (track == 0)
+          {
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327CAC, 0x233, lbl_80327C88);
+          }
+          Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(lbl_8041D4C4, 0x14 + track);
+        }
+        if (track[0x1D] != 0)
+        {
+          callback = track;
+          if (track != 0)
+          {
+            callback = track + 8;
+          }
+          do { do { UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(), callback); } while (0); } while (0);
+        }
+        OSRestoreInterrupts(interruptState);
+        Close__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
+        track[0x1D] = 0;
+        goto next;
+      }
+    }
+    update:
+    UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
+
+    next:
+    ;
+
+    ;
+    ;
+  }
+
 }
 extern "C" char lbl_80327C58[];
 extern "C" char lbl_80327C7C[];

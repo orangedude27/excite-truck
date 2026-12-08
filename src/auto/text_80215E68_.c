@@ -218,8 +218,7 @@ s32 fn_802160AC(void)
   f32 a;
   f32 *new_var;
   f32 b;
-  register s32 cond = (s32)sPrimaryUiGroup;
-  if (cond != 0)
+  if (sPrimaryUiGroup != 0)
   {
     temp_r31 = fn_8021832C();
   }
@@ -241,7 +240,7 @@ s32 fn_802160AC(void)
   b = lbl_80563478 - b;
   if (temp_r31 != 0)
   {
-    do { gxDrawPictureAt(temp_r31, 0, a, b, lbl_80563458); } while (0);
+    gxDrawPictureAt(temp_r31, 0, a, b, lbl_80563458);
   }
   else
   {
@@ -573,7 +572,7 @@ s32 fn_802168F0(void *arg0) {
     if (getGamePadState() != 0) return -1;
     if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) fn_80214D50(5);
     else fn_8023660C();
-    fn_802D3E9C(0);
+    gxResetFrameCopyState(0);
     *(u8 *)&lbl_8055EF98 = 1;
     fn_80127A84(&sPointerScreenX, &sPointerScreenY, &sp8);
     prev = sPrimaryUiGroup;
@@ -593,7 +592,7 @@ s32 fn_802168F0(void *arg0) {
     f28 = lbl_80563468;
     f29 = f28 / f2;
     f30 = lbl_80563468;
-    f28 = (f32)__fabs(sp[0]) <= lbl_80558DC4 ? f28 : lbl_80563458;
+    f28 = (f32)__fabs(sp[0]) <= lbl_80558DC4 ? lbl_80563468 : lbl_80563458;
     flag = 0;
     lbl_8055EF94 = f28;
     f31 = lbl_80563488;

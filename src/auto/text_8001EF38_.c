@@ -243,11 +243,11 @@ void fn_8001EFF0(void) {
         s32 idx;
         char *base;
         s32 j;
+        VObj *child;
         VObj *obj;
         s32 i;
         SrcCoef *p;
         u32 n;
-        VObj *child;
     } l;
 
     l.n = 0;

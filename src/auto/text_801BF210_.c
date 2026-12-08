@@ -9,7 +9,7 @@ static inline void fv3_sub(const FV3 *a, const FV3 *b, FV3 *out) {
 }
 extern float PSVECDotProduct(void *, void *);
 extern void PSVECNormalize(void *, void *);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern float lbl_805628B8, lbl_805628BC, lbl_805628CC;
 extern void fn_8019EECC(void *, void *);
 extern void updateNodeTransform(int, int, int, int, int, int);
@@ -400,7 +400,7 @@ extern float dotProduct3(float, float, float, float, float, float);
 }
 #pragma pop
 void transformPoint(float *, float *, const float *);
-/* Build a 3x4 basis matrix from four indexed points in `points` (indices held in `base` at 0x21C/0x220/0x224/0x228): orthonormalize the two edge vectors when their cross product is non-degenerate, else use identity axes, then store the translation and rotation through transformPoint/fn_80015B20. */
+/* Build a 3x4 basis matrix from four indexed points in `points` (indices held in `base` at 0x21C/0x220/0x224/0x228): orthonormalize the two edge vectors when their cross product is non-degenerate, else use identity axes, then store the translation and rotation through transformPoint/mat33Mul. */
 void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
     float normal[3], axis1[3], axis0[3];
     float basis[12];
@@ -444,7 +444,7 @@ void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
         basis[8] = one;
     }
     transformPoint(out + 9, (float *)(base + 0x254), basis);
-    fn_80015B20(out, base + 0x230, basis);
+    mat33Mul(out, base + 0x230, basis);
 }
 
 #pragma dont_inline off
@@ -812,18 +812,19 @@ void fn_801C02F4(void *arg0) {
     };
     extern float lbl_805628B8, lbl_805628BC, lbl_805628E8, lbl_805628EC;
     extern void fn_8017B164(void *);
-    register void *self = arg0;
+    void *self;
     struct Mat43 mat;
     float f = lbl_805628E8;
 
     *(int *)((char *)arg0 + 0x1EC) = 0;
+    self = arg0;
     *(float *)((char *)arg0 + 0x218) = f;
     if (*(int *)((char *)self + 0x1EC) != 0) {
         *(int *)((char *)arg0 + 0x1F0) = 0;
     } else {
         *(int *)((char *)arg0 + 0x1F0) = -1;
     }
-    fn_8017B164(self);
+    fn_8017B164(arg0);
 
     mat.m[0][0] = lbl_805628BC;
     mat.m[0][1] = lbl_805628B8;
@@ -878,7 +879,7 @@ int fn_801C0454(void *arg0) {
     extern int fn_801E9E78(void *, float *, float *, void *, int);
     extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
     extern float fn_80144CC8(float);
-    extern void fn_801C092C(void *, void *, void *, int);
+    extern void concatTransform34(void *, void *, void *, int);
     extern void fn_801C0D3C(void *);
     extern void fn_801C0D6C(void *);
     extern float fn_801C0E44(FV3 *v);
@@ -946,7 +947,7 @@ int fn_801C0454(void *arg0) {
                 } else {
                     fn_801C0D3C(&frame.sp100[0]);
                 }
-                ((void (*)(void *, void *, void *))fn_801C092C)(frame.sp130, (char *)arg0 + 0x230, &frame.sp100[0]);
+                ((void (*)(void *, void *, void *))concatTransform34)(frame.sp130, (char *)arg0 + 0x230, &frame.sp100[0]);
                 {
                     struct Pt *dst = (struct Pt *)((char *)arg0 + 0x3C);
                     struct Pt *src = (struct Pt *)frame.sp130;

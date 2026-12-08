@@ -79,7 +79,7 @@ extern char lbl_804A4380[];
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
-#pragma scheduling invalid_target
+#pragma scheduling 603
     extern char lbl_80347A50[];
     class First {
     public:
@@ -120,7 +120,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
 
     *(void **)(a0 + 8) = arg1;
     *(unsigned char *)(a0 + 4) = 1;
-    if (stricmp(((First *)arg1)->m0(), &lbl_80347A50[0]) == 0) {
+    if (stricmp(((First *)arg1)->m0(), &(base)[0]) == 0) {
         name = ((First *)arg1)->m3(base + 0xC);
         *(long *)(a0 + 0x30) = fn_8027D1F4();
         found = 0;
@@ -234,7 +234,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
             while ((obj = ((Source *)arg1)->at(i)) != 0) {
                 long n = *(volatile long *)(a0 + 0x1C);
                 char *list = *(char **)(a0 + 0x18);
-                *(volatile long *)(a0 + 0x1C) = n + 1;
+                *(volatile long *)(a0 + 0x1C) = 1 + n;
                 if (((long (*)(char *, void *))fn_8027AD4C)(list + n * 0x3C, obj) == 0) {
                     register long idx = *(volatile long *)(a0 + 0x1C) - 1;
                     if (idx >= 0) {
@@ -280,8 +280,8 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
                         off++;
                     }
                 }
-                *(char *)(a0 + 0x1F3) = rate > 0;
                 fn_8027D158(*(long *)(a0 + 0x10), a0 + 0x18C, 0x64);
+                *(char *)(a0 + 0x1F3) = rate > 0;
             } else {
                 *(unsigned char *)(a0 + 4) = 0;
             }
@@ -375,10 +375,10 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
     virtual void v0();
     virtual Item *at(long);
   };
+  ((char *) arg0)[0xBCC] = arg2;
   register char *self = (char *) arg0;
   long i;
   Item *item;
-  ((char *) arg0)[0xBCC] = arg2;
   *((ValueFile **) (self + 4)) = (ValueFile *) getQuietValueFile(arg1);
   if ((*((ValueFile **) (self + 4))) == 0)
   {
@@ -409,16 +409,11 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
             char *src = base2 + (last * 0x1F4);
             long offset;
             long j;
-            long v8, vC, v10, v14;
             dst[4] = src[4];
-            v8 = *((long *) (src + 8));
-            *((long *) (dst + 8)) = v8;
-            vC = *((long *) (src + 0xC));
-            *((long *) (dst + 0xC)) = vC;
-            v10 = *((long *) (src + 0x10));
-            *((long *) (dst + 0x10)) = v10;
-            v14 = *((long *) (src + 0x14));
-            *((long *) (dst + 0x14)) = v14;
+            *((long *) (dst + 8)) = *((long *) (src + 8));
+            *((long *) (dst + 0xC)) = *((long *) (src + 0xC));
+            *((long *) (dst + 0x10)) = *((long *) (src + 0x10));
+            *((long *) (dst + 0x14)) = *((long *) (src + 0x14));
             if ((src + 0x18) != (dst + 0x18))
             {
               long len = *((long *) (src + 0x1C));
@@ -892,8 +887,8 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
                 idx = -1;
             found:
                 if (idx == -1) {
-                    register long cnt = *(long *)(a0 + 4);
-                    register long baseAddr = *(long *)a0;
+                    long cnt = *(long *)(a0 + 4);
+                    long baseAddr = *(long *)a0;
                     rec = (char *)(baseAddr + cnt * 0x18);
                     *(long *)(a0 + 4) = cnt + 1;
                     *(long *)(rec + 0) = obj->m6();
@@ -1181,7 +1176,7 @@ struct Ctx8027C2B8 {
 #pragma cplusplus on
 extern "C" void fn_8027C2B8(void *arg0, long arg1, void *arg2) {
     extern char lbl_80347A50[];
-    extern void *fn_80131808(void *);
+    extern void *getValueFile(void *);
     struct Ctx8027C2B8 *ctx = (struct Ctx8027C2B8 *)arg0;
     int tableCount;
     void *outerList;
@@ -1195,7 +1190,7 @@ extern "C" void fn_8027C2B8(void *arg0, long arg1, void *arg2) {
     int innerIndex;
     int itemCount;
     void **tableArray;
-    outerList = fn_80131808(arg2);
+    outerList = getValueFile(arg2);
     if (outerList == 0)
         return;
     outerCount = ctx->outerCount;

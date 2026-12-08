@@ -243,74 +243,74 @@ extern float lbl_805618CC;
 #pragma small_data on
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_80165B78(void **arg0)
-{
-  char *strings = lbl_8032FCC0;
-  char *match;
-  char *text;
-  Dummy80165B78 *obj2;
-  Dummy80165B78 *obj;
-  float scale;
-  float value;
-  obj = ((Dummy80165B78 *) arg0)->getObject(&lbl_8055A170);
-  value = obj->getFloat(strings + 0);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x28)) = value;
-  value = obj->getFloat(strings + 0x10);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x2c)) = value;
-  value = obj->getFloatDefault(strings + 0x20, lbl_805618A4);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x3c)) = value;
-  value = obj->getFloat(strings + 0x30);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x34)) = value;
-  value = obj->getFloatDefault(strings + 0x3C, lbl_805618A8);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x38)) = value;
-  value = obj->getFloatDefault(strings + 0x50, *((float *) (((char *) (&lbl_8042FE38)) + 0x2c)));
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x30)) = value;
-  value = obj->getFloatDefault(strings + 0x60, lbl_805618AC);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x44)) = value;
-  value = obj->getFloatDefault(strings + 0x70, lbl_805618AC);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x40)) = value;
-  value = obj->getFloat(strings + 0x84);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x48)) = value;
-  value = obj->getFloatDefault(strings + 0x98, lbl_805618B0);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x64)) = value;
-  value = obj->getFloatDefault(&lbl_8055A178, lbl_805618B0);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x68)) = value;
-  value = obj->getFloatDefault(strings + 0xA8, lbl_805618B4);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x50)) = value;
-  text = obj->getString(strings + 0x84);
-  match = strchr(text, 0x4C);
-  if (match != 0)
-  {
-    scale = fn_8013672C((int) match);
-    {
-      float parsed = (float) atof(text);
-      value = parsed * scale;
+extern "C" void fn_80165B78(void **arg0) {
+    char *strings = lbl_8032FCC0;
+    char *text;
+    char *match;
+    Dummy80165B78 *obj2;
+    Dummy80165B78 *obj;
+    float scale;
+    float value;
+
+    obj = ((Dummy80165B78 *)arg0)->getObject(&lbl_8055A170);
+    value = obj->getFloat(strings);
+    *(float *)((char *)&lbl_8042FE38 + 0x28) = value;
+    value = obj->getFloat(strings + 0x10);
+    *(float *)((char *)&lbl_8042FE38 + 0x2c) = value;
+    value = obj->getFloatDefault(strings + 0x20, lbl_805618A4);
+    *(float *)((char *)&lbl_8042FE38 + 0x3c) = value;
+    value = obj->getFloat(strings + 0x30);
+    *(float *)((char *)&lbl_8042FE38 + 0x34) = value;
+    value = obj->getFloatDefault(strings + 0x3C, lbl_805618A8);
+    *(float *)((char *)&lbl_8042FE38 + 0x38) = value;
+    value = obj->getFloatDefault(strings + 0x50, *(float *)((char *)&lbl_8042FE38 + 0x2c));
+    *(float *)((char *)&lbl_8042FE38 + 0x30) = value;
+    value = obj->getFloatDefault(strings + 0x60, lbl_805618AC);
+    *(float *)((char *)&lbl_8042FE38 + 0x44) = value;
+    value = obj->getFloatDefault(strings + 0x70, lbl_805618AC);
+    *(float *)((char *)&lbl_8042FE38 + 0x40) = value;
+    value = obj->getFloat(strings + 0x84);
+    *(float *)((char *)&lbl_8042FE38 + 0x48) = value;
+    value = obj->getFloatDefault(strings + 0x98, lbl_805618B0);
+    *(float *)((char *)&lbl_8042FE38 + 0x64) = value;
+    value = obj->getFloatDefault(&lbl_8055A178, lbl_805618B0);
+    *(float *)((char *)&lbl_8042FE38 + 0x68) = value;
+    value = obj->getFloatDefault(strings + 0xA8, lbl_805618B4);
+    *(float *)((char *)&lbl_8042FE38 + 0x50) = value;
+
+    text = obj->getString(strings + 0x84);
+    match = strchr(text, 0x4C);
+    if (match != 0) {
+        scale = fn_8013672C((int)match);
+        { float parsed = (float)atof(text); value = parsed * scale; }
+    } else {
+        value = (float)atof(text);
     }
-  }
-  else
-  {
-    value = (float) atof(text);
-  }
-  *((volatile float *) (0x48 + ((volatile char *) (&lbl_8042FE38)))) = lbl_8055E324 - value;
-  *(((volatile unsigned char *) (&lbl_8042FE38)) + 0x4C) = obj->getFlag(strings + 0xC0, 1);
-  *(((volatile unsigned char *) (&lbl_8042FE38)) + 0x4D) = obj->getFlag(strings + 0xD8, 1);
-  *(((volatile unsigned char *) (&lbl_8042FE38)) + 0x4E) = obj->getFlag(strings + 0xEC, 0);
-  obj2 = obj->getObject(strings + 0x100);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x0)) = obj2->getFloat(strMinLonKey);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x8)) = obj2->getFloat(&lbl_8055A180);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x4)) = obj2->getFloat(strMaxLonKey);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0xc)) = obj2->getFloat(&lbl_8055A188);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x10)) = obj2->getFloat(strings + 0x10C);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x14)) = obj2->getFloat(strings + 0x118);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x18)) = obj2->getFloatDefault(strings + 0x124, lbl_805618A8);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x1c)) = obj2->getFloatDefault(strings + 0x134, lbl_805618B8);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x20)) = obj2->getFloatDefault(strings + 0x144, lbl_805618BC);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x24)) = obj2->getFloatDefault(strings + 0x154, lbl_805618C0);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x54)) = getDifficultySettingFloat(strings + 0x164);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x58)) = getDifficultySettingFloat(strings + 0x178);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x5c)) = obj->getFloatDefault(strings + 0x194, lbl_805618C4);
-  value = (float) ((Dummy80165B78D *) obj)->getFloatDefaultDouble(strings + 0x1A8, lbl_805618C8);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x60)) = value * lbl_805618CC;
+    *(volatile float *)((volatile char *)&lbl_8042FE38 + 0x48) = lbl_8055E324 - value;
+
+    *((volatile unsigned char *)&lbl_8042FE38 + 0x4C) =
+        obj->getFlag(strings + 0xC0, 1);
+    *((volatile unsigned char *)&lbl_8042FE38 + 0x4D) =
+        obj->getFlag(strings + 0xD8, 1);
+    *((volatile unsigned char *)&lbl_8042FE38 + 0x4E) =
+        obj->getFlag(strings + 0xEC, 0);
+
+    obj2 = obj->getObject(strings + 0x100);
+    *(float *)((char *)&lbl_8042FE38 + 0x0) = obj2->getFloat(strMinLonKey);
+    *(float *)((char *)&lbl_8042FE38 + 0x8) = obj2->getFloat(&lbl_8055A180);
+    *(float *)((char *)&lbl_8042FE38 + 0x4) = obj2->getFloat(strMaxLonKey);
+    *(float *)((char *)&lbl_8042FE38 + 0xc) = obj2->getFloat(&lbl_8055A188);
+    *(float *)((char *)&lbl_8042FE38 + 0x10) = obj2->getFloat(strings + 0x10C);
+    *(float *)((char *)&lbl_8042FE38 + 0x14) = obj2->getFloat(strings + 0x118);
+    *(float *)((char *)&lbl_8042FE38 + 0x18) = obj2->getFloatDefault(strings + 0x124, lbl_805618A8);
+    *(float *)((char *)&lbl_8042FE38 + 0x1c) = obj2->getFloatDefault(strings + 0x134, lbl_805618B8);
+    *(float *)((char *)&lbl_8042FE38 + 0x20) = obj2->getFloatDefault(strings + 0x144, lbl_805618BC);
+    *(float *)((char *)&lbl_8042FE38 + 0x24) = obj2->getFloatDefault(strings + 0x154, lbl_805618C0);
+    *(float *)((char *)&lbl_8042FE38 + 0x54) = getDifficultySettingFloat(strings + 0x164);
+    *(float *)((char *)&lbl_8042FE38 + 0x58) = getDifficultySettingFloat(strings + 0x178);
+    *(float *)((char *)&lbl_8042FE38 + 0x5c) = obj->getFloatDefault(strings + 0x194, lbl_805618C4);
+    value = (float)((Dummy80165B78D *)obj)->getFloatDefaultDouble(strings + 0x1A8, lbl_805618C8);
+    *(float *)((char *)&lbl_8042FE38 + 0x60) = value * lbl_805618CC;
 }
 
 #pragma push
@@ -757,10 +757,10 @@ extern "C" void fn_80166A24(void)
   unsigned char *object;
   int wasActive;
   unsigned char *var_r27;
-  int var_r28;
-  int var_r29;
-  int var_r30;
-  unsigned char *temp_r31;
+  register int var_r28;
+  register int var_r29;
+  register int var_r30;
+  register unsigned char *temp_r31;
   unsigned char *params;
   float time;
   float delta;
@@ -776,7 +776,7 @@ extern "C" void fn_80166A24(void)
   }
   wasActive = ((int (*)(void)) fn_8016616C)();
   gameClock = sCurrentGameTime;
-  lbl_8055E31C = 1.0f;
+  lbl_8055E31C = lbl_805618D0;
   if ((*(((unsigned char *) (&lbl_8042FE38)) + 0x4D)) != 0)
   {
     lbl_8055E31C *= fn_80166274();
@@ -798,6 +798,9 @@ extern "C" void fn_80166A24(void)
 
   }
   ((void (*)(void)) fn_801662FC)();
+  previous = lbl_80561898;
+  emptyValue = lbl_805618D0;
+  var_r28 = 0;
   params = (unsigned char *) (&lbl_8042FE38);
   for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r29 += 0x88, var_r30++)
   {
@@ -816,8 +819,8 @@ extern "C" void fn_80166A24(void)
       delta = time - stateValue;
       if (fn_80166F78((float *) (temp_r31 + 0x1C)))
       {
-        firstValue = fn_801429D0(0.0f, (*((float *) (params + 0x10))) - 0.5f);
-        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, 0.5f + (*((float *) (params + 0x10))));
+        firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
+        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
         amount = fn_8014C8B4(*((float *) (&lbl_8042FE38)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
         active = (time > (*((float *) (params + 0x18)))) && (time < (*((float *) (params + 0x1C))));
         temp_r31[5] = active;
@@ -847,15 +850,15 @@ extern "C" void fn_80166A24(void)
         {
           ((Dummy8016707C *) fn_80156A40())->v5(*((int *) temp_r31), 0);
         }
-        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x20), 7.0f, 15.0f);
+        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x20), lbl_805618EC, lbl_805618E0);
       }
       if (active)
       {
-        fn_80166E68((float *) (temp_r31 + 0x34), 1.0f);
+        fn_80166E68((float *) (temp_r31 + 0x34), lbl_805618D0);
       }
       else
       {
-        fn_80166E68((float *) (temp_r31 + 0x34), 0.0f);
+        fn_80166E68((float *) (temp_r31 + 0x34), lbl_8056189C);
       }
       *((float *) (temp_r31 + 0x24)) = fn_80166DD4(temp_r31 + 8);
       temp_r31[0x5D] = delta > (*((float *) (params + 0x34)));
@@ -866,13 +869,13 @@ extern "C" void fn_80166A24(void)
     }
     else
     {
-      temp_r31[0x5C] = 0;
-      temp_r31[0x5E] = 0;
-      temp_r31[0x5D] = 0;
-      temp_r31[0x5F] = 0;
-      temp_r31[0x60] = 0;
-      *((float *) (temp_r31 + 0x24)) = 1.0f;
-      memset(temp_r31 + 0x64, 0, 0x24);
+      temp_r31[0x5C] = var_r28;
+      temp_r31[0x5E] = var_r28;
+      temp_r31[0x5D] = var_r28;
+      temp_r31[0x5F] = var_r28;
+      temp_r31[0x60] = var_r28;
+      *((float *) (temp_r31 + 0x24)) = emptyValue;
+      memset(temp_r31 + 0x64, var_r28, 0x24);
     }
   }
 

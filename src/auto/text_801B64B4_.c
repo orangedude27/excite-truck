@@ -7,7 +7,7 @@ extern int fn_801E3CB4(void *, void *, int, float);
 extern int fn_801E3FC8(void *, int, float);
 extern int fn_801E4040(void *, void *, int, int, float);
 extern int fn_801E41E0(void *, int, float);
-extern int fn_801E43BC(void *, float, float);
+extern int drawFrameAxes(void *, float, float);
 extern void fn_802C8E70(void *, float *);
 extern int fn_802C8FF4(float *, float);
 extern void drawEventMessage(int, int, void *);
@@ -49,7 +49,7 @@ int fn_801B64B4(const void *p) {
     }
     case 5: {
         float f = *(const float *)((const unsigned char *)p + 0x34);
-        fn_801E43BC((void *)((const unsigned char *)p + 4), f, lbl_805626C4);
+        drawFrameAxes((void *)((const unsigned char *)p + 4), f, lbl_805626C4);
         return 0x38;
     }
     default:

@@ -105,7 +105,7 @@ extern float lbl_80562F18;
 extern char lbl_8033A400[];
 extern char lbl_8033A410[];
 extern int lbl_8055B0C0;
-extern void *fn_802C6B44(void);
+extern void *MRModel_LoadModel(void);
 extern int MRModel_ReleaseResource(void *);
 extern int mrModelRegisterNameOverrides(void *, int);
 extern int ResourceEntry_GetName(int);
@@ -131,7 +131,7 @@ extern "C" void fn_801F004C(int unused, int recordId, void *provider) {
     int terminator;
     char record[0x2c];
 
-    list = fn_802C6B44();
+    list = MRModel_LoadModel();
     terminator = 0;
     index = 0;
     entryOffset = 0;
@@ -1039,31 +1039,30 @@ void fn_801F1474(int *objectHandle, void *param) {
 
 #pragma push
 #pragma processor 750
-int fn_801F1494(int arg0, void *arg1, short arg2) {
+void fn_801F1494(int arg0, void *arg1, short arg2) {
     short saved = arg2;
-    int base = *(int *)arg0;
-    char *table = (char *)(base + 0xEC);
-    float speed = ((float (*)(int, int))GetPlayerSpeed)(-1, base);
+    char *table = (char *)(*(int *)arg0 + 0xEC);
+    float speed = GetPlayerSpeed(-1);
     float squared = speed * speed;
-    float value = ((float (*)(void *))DrawList_squaredDistanceToCamera)((char *)arg0 + 0x3C);
+    float value = DrawList_squaredDistanceToCamera((int)((char *)arg0 + 0x3C));
     char *cursor;
     int index;
-    int vx, vy, vz;
+    int vz, vy, vx;
     Vec vec;
     value = value * squared;
     index = *(int *)(table + 0x40) - 1;
-    cursor = (void *)(table); cursor = (void *)((char *)cursor + (s32)(index * 8));
+    cursor = table + index * 8;
     while (index >= 0 && value < *(float *)(cursor + 4)) {
         cursor -= 8;
         index--;
     }
     if (value < *(float *)(table + 0x48) && index >= 0) {
-        vz = *(int *)((char *)arg1 + 0x2C);
-        vy = *(int *)((char *)arg1 + 0x28);
         vx = *(int *)((char *)arg1 + 0x24);
-        *(int *)&vec.x = vx;
-        *(int *)&vec.y = vy;
+        vy = *(int *)((char *)arg1 + 0x28);
+        vz = *(int *)((char *)arg1 + 0x2C);
         *(int *)&vec.z = vz;
+        *(int *)&vec.y = vy;
+        *(int *)&vec.x = vx;
         if (fn_801EA03C(&saved, &vec)) {
             float second = *(float *)((char *)arg1 + 0x28);
             if (second > vec.y) {

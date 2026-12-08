@@ -29,7 +29,5 @@ void fn_802739B8(void) {
     fn_8002F53C(base + 0x4B70, fn_80273ABC, 0, 0x60, 0x20);
     fn_8002F53C(base + 0x5780, fn_80273AA4, fn_80273978, 0x1C, 0x20);
     __register_global_object(0, fn_80273A88, base + 0x5770);
-#pragma opt_propagation reset
     lbl_8055F560 = lbl_80563F9C;
-#pragma opt_propagation off
 }

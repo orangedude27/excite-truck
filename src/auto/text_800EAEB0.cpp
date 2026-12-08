@@ -330,7 +330,7 @@ extern "C" void Dispose__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPvUlPv(voi
             return it;
         }
         Callback* operator->() const {
-            if (mPointer == 0)
+            if (!mPointer)
                 Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80322B44, 0x23D, (const char*)lbl_80322B20);
             return (Callback*)mPointer;
         }

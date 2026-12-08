@@ -2640,13 +2640,15 @@ void fn_8029BE54(void *arg0, void *arg1)
     key = *((volatile unsigned int *) (((char *) arg1) + 0xC));
     if (key == (*((unsigned int *) (scan + 0x10))))
     {
+      i *= 0x14;
       register unsigned int c;
       register unsigned int b;
       register unsigned int a;
-      char *dst = ((char *) arg0) + i * 0x14;
       a = *((volatile unsigned int *) arg1);
       b = *((volatile unsigned int *) (((char *) arg1) + 4));
       c = *((volatile unsigned int *) (((char *) arg1) + 8));
+      char *dst = (char *) arg0;
+      dst += i;
       *((unsigned int *) (dst + 4)) = a;
       register unsigned char d = *((volatile unsigned char *) (((char *) arg1) + 0x10));
       *((unsigned int *) (dst + 8)) = b;
@@ -2658,7 +2660,9 @@ void fn_8029BE54(void *arg0, void *arg1)
     scan += 0x14;
   }
 
-  char *dst = ((char *) arg0) + count * 0x14;
+  key = count * 0x14;
+  char *dst = (char *) arg0;
+  dst += key;
   register unsigned int a = *((volatile unsigned int *) arg1);
   register unsigned int b = *((volatile unsigned int *) (((char *) arg1) + 4));
   register unsigned int c = (0, *((volatile unsigned int *) (((char *) arg1) + 8)));

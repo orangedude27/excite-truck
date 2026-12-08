@@ -359,86 +359,94 @@ extern unsigned int lbl_8055D7E8;
 extern void TRKReadBuffer(void);
 extern void DCFlushRange(void *, unsigned int);
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw off
-#pragma unroll off
-#pragma ctrloop on
-void fn_800331A0(void) {
-    unsigned int i;
-    int j;
-    s32 *p;
-    s32 ctr;
-    lbl_8055D7E8 = *(unsigned int *)0x800000F8 / 667;
-    lbl_8055D7E4 = 0;
-    p = (s32 *)lbl_80363C60;
-    ctr = 0x200;
-    do {
-        p[0]=0; p[1]=0; p[2]=0; p[3]=0; p[4]=0; p[5]=0; p[6]=0; p[7]=0; p[8]=0;
-        p += 9;
-    } while (--ctr != 0);
-    p = (s32 *)lbl_8036C460;
-    ctr = 0x80;
-    do {
-        p[0]=0; p[1]=0; p[2]=0; p[3]=0; p[4]=0; p[5]=0; p[6]=0; p[7]=0;
-        p += 8;
-    } while (--ctr != 0);
-    p = (s32 *)lbl_8036D460;
-    ctr = 0x3c0;
-    do {
-        p[0]=0; p[1]=0; p[2]=0; p[3]=0; p[4]=0; p[5]=0; p[6]=0; p[7]=0; p[8]=0; p[9]=0;
-        p += 10;
-    } while (--ctr != 0);
-    for (i = 0; i < 0x40; i++) {
-        unsigned char *vpb = lbl_8036D460 + i * 0x258;
-        unsigned char *buf = lbl_80363C60 + i * 0x120;
-        unsigned char *b2 = lbl_8036C460 + i * 0x40;
-        unsigned char *b3 = lbl_80368460 + i * 0x100;
-        *(unsigned int *)(vpb + 0x18) = i;
-        *(void **)(vpb + 0x134) = b2;
-        *(short *)(vpb + 0x148) = 0;
-        *(short *)(vpb + 0x17C) = 0;
-        *(int *)(vpb + 0x1C) = 0x115000A4;
-        *(int *)(vpb + 0x28) = 0;
-        *(int *)(vpb + 0x24) = 0;
-        *(int *)(vpb + 0x30) = (int)(vpb + 0x34);
-        *(short *)(vpb + 0x18E) = 0;
-        *(short *)(vpb + 0x18C) = 0;
-        *(short *)(vpb + 0x18A) = 0;
-        *(short *)(vpb + 0x1FC) = 0;
-        *(short *)(vpb + 0x204) = 0;
-        *(short *)(vpb + 0x20C) = 0;
-        *(short *)(vpb + 0x240) = 0;
-        *(short *)(vpb + 0x242) = 0;
-        *(short *)(vpb + 0x244) = 0;
-        *(short *)(vpb + 0x246) = 0;
-        *(short *)(vpb + 0x248) = 0;
-        if (i == 0x3F) {
-            *(unsigned short *)(buf + 2) = 0;
-            *(unsigned short *)(vpb + 0x13A) = 0;
-            *(unsigned short *)(buf + 0) = 0;
-            *(unsigned short *)(vpb + 0x138) = 0;
-        } else {
-            unsigned int next = (unsigned int)(buf + 0x120);
-            *(unsigned short *)(vpb + 0x138) = next >> 16;
-            *(unsigned short *)(buf + 0) = next >> 16;
-            *(unsigned short *)(vpb + 0x13A) = next;
-            *(unsigned short *)(buf + 2) = next;
-        }
-        *(unsigned short *)(vpb + 0x13C) = (unsigned int)buf >> 16;
-        *(unsigned short *)(vpb + 0x13E) = (unsigned int)buf;
-        *(unsigned short *)(buf + 4) = (unsigned int)buf >> 16;
-        *(unsigned short *)(buf + 6) = (unsigned int)buf;
-        *(unsigned short *)(vpb + 0x17E) = (unsigned int)b2 >> 16;
-        *(unsigned short *)(vpb + 0x180) = (unsigned int)b2;
-        *(unsigned short *)(buf + 0x46) = (unsigned int)b2 >> 16;
-        *(unsigned short *)(buf + 0x48) = (unsigned int)b2;
-        *(unsigned short *)(vpb + 0x190) = (unsigned int)b3 >> 16;
-        *(unsigned short *)(vpb + 0x192) = (unsigned int)b3;
-        *(unsigned short *)(buf + 0x58) = (unsigned int)b3 >> 16;
-        *(unsigned short *)(buf + 0x5A) = (unsigned int)b3;
-        *(int *)(vpb + 0xC) = 1;
-        TRKReadBuffer();
+void fn_800331A0(void)
+{
+  unsigned int i;
+  int j;
+  s32 *p;
+  s32 ctr;
+  lbl_8055D7E8 = (*((unsigned int *) 0x800000F8)) / 667;
+  lbl_8055D7E4 = 0;
+  p = (s32 *) lbl_80363C60;
+  for (ctr = 0; ctr < 0x200; ctr++)
+  {
+    p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0;
+    p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0;
+    p += 9;
+  }
+  p = (s32 *) lbl_8036C460;
+  for (ctr = 0; ctr < 0x80; ctr++)
+  {
+    p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0;
+    p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0;
+    p += 8;
+  }
+  p = (s32 *) lbl_8036D460;
+  for (ctr = 0; ctr < 0x3c0; ctr++)
+  {
+    p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0;
+    p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0;
+    p += 10;
+  }
+  for (i = 0; i < 0x40; i++)
+  {
+    unsigned char *buf = (i * 0x120) + lbl_80363C60;
+    unsigned char *b2 = lbl_8036C460 + (i * 0x40);
+    unsigned char *b3 = lbl_80368460 + (i * 0x100);
+    unsigned char *vpb = (0, lbl_8036D460 + (i * 0x258));
+    *((unsigned int *) (vpb + 0x18)) = i;
+    *((void **) (vpb + 0x134)) = b2;
+    *((short *) (vpb + 0x148)) = 0;
+    *((short *) (vpb + 0x17C)) = 0;
+    *((int *) (vpb + 0x28)) = 0;
+    *((int *) (vpb + 0x1C)) = 0x115000A4;
+    *((int *) (vpb + 0x24)) = 0;
+    *((int *) (vpb + 0x30)) = (int) (vpb + 0x34);
+    *((short *) (vpb + 0x18E)) = 0;
+    *((short *) (vpb + 0x18C)) = 0;
+    *((short *) (vpb + 0x18A)) = 0;
+    *((short *) (vpb + 0x1FC)) = 0;
+    *((short *) (vpb + 0x204)) = 0;
+    *((short *) (vpb + 0x20C)) = 0;
+    *((short *) (vpb + 0x240)) = 0;
+    *((short *) (vpb + 0x242)) = 0;
+    *((short *) (vpb + 0x244)) = 0;
+    *((short *) (vpb + 0x246)) = 0;
+    *((short *) (vpb + 0x248)) = 0;
+    if (i == 0x3F)
+    {
+      *((unsigned short *) (buf + 2)) = 0;
+      *((unsigned short *) (vpb + 0x13A)) = 0;
+      *((unsigned short *) (buf + 0)) = 0;
+      *((unsigned short *) (vpb + 0x138)) = 0;
     }
-    DCFlushRange(lbl_80363C60, 0x4800);
+    else
+    {
+      unsigned int next = (unsigned int) (buf + 0x120);
+      *((unsigned short *) (vpb + 0x138)) = next >> 16;
+      *((unsigned short *) (buf + 0)) = next >> 16;
+      *((unsigned short *) (vpb + 0x13A)) = next;
+      *((unsigned short *) (buf + 2)) = next;
+    }
+    *((unsigned short *) (vpb + 0x13C)) = ((unsigned int) buf) >> 16;
+    *((unsigned short *) (vpb + 0x13E)) = (unsigned int) buf;
+    *((unsigned short *) (buf + 4)) = ((unsigned int) buf) >> 16;
+    *((unsigned short *) (buf + 6)) = (unsigned int) buf;
+    *((unsigned short *) (vpb + 0x17E)) = ((unsigned int) b2) >> 16;
+    *((unsigned short *) (vpb + 0x180)) = (unsigned int) b2;
+    *((unsigned short *) (buf + 0x46)) = ((unsigned int) b2) >> 16;
+    *((unsigned short *) (buf + 0x48)) = (unsigned int) b2;
+    *((unsigned short *) (vpb + 0x190)) = ((unsigned int) b3) >> 16;
+    *((unsigned short *) (vpb + 0x192)) = (unsigned int) b3;
+    *((unsigned short *) (buf + 0x58)) = ((unsigned int) b3) >> 16;
+    *((unsigned short *) (buf + 0x5A)) = (unsigned int) b3;
+    *((int *) (vpb + 0xC)) = 1;
+    TRKReadBuffer();
+  }
+
+  DCFlushRange(lbl_80363C60, 0x4800);
 }
 #pragma pop
 

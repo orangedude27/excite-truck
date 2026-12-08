@@ -1,6 +1,7 @@
+/* MSL's sprintf (CodeWarrior's printf.c): format into an unbounded string
+ * buffer and NUL-terminate it. */
+
 #include <stdarg.h>
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned int __pformatter_800269DC(void *, void **, const char *, void *);
 extern void __StringWrite(void);

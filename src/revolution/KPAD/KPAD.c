@@ -8,7 +8,7 @@ void KPADSetSensorHeight(KPADInsideStatus* kp) {
 
     sx = 1.0f;
     sy = 0.75f;
-    kp->dpd2pos_scale = (f32)fn_8002F234((f64)(sx * sx + sy * sy));
+    kp->dpd2pos_scale = (f32)mslSqrt((f64)(sx * sx + sy * sy));
 
     if (kp->center_org.x < 0.0f) {
         sx += kp->center_org.x;

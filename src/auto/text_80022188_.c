@@ -38,7 +38,8 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
     n23 = cnt;
     {
       unsigned int *tbl = lbl_802ED860;
-      sz = (0, (*((volatile unsigned int *) (&tbl[i]))) + 4);
+      unsigned int i4 = i * 4;
+      sz = (0, (*((volatile unsigned int *) ((char *)tbl + i4))) + 4);
       while (cnt >= 10)
       {
         p29 = (unsigned char *) fn_80021F88(arg0, (cnt * sz) + 0x14, &spC);
@@ -58,12 +59,12 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
 
       if (p29 == 0)
       {
-        sz = tbl[i] + 4;
-        sz2 = tbl[i] + 0x18;
+        sz = *(unsigned int *) ((char *)tbl + i4) + 4;
+        sz2 = *(unsigned int *) ((char *)tbl + i4) + 0x18;
         for (;;)
         {
           unsigned int temp;
-          p29 = (unsigned char *) fn_80021D48(arg0, (n23 * sz) + 0x14, &sp8);
+          p29 = (unsigned char *) memAlloc(arg0, (n23 * sz) + 0x14, &sp8);
           if (p29 != 0)
           {
             break;

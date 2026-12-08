@@ -22,4 +22,3 @@ void fn_8026A584(void) {
     *(float *)&lbl_803467E8[0x38] = lbl_80563D00;
     *(float *)&lbl_803467E8[0x58] = lbl_80563D04;
 }
-#pragma scheduling on

@@ -4,7 +4,7 @@ typedef int M2C_UNK;
 #define M2C_ERROR(msg) ((void)0)
 #define M2C_BITWISE(t, v) (v)
 extern f32 lbl_805617D4;
-extern f64 fn_8002F234(f32, f32, f32);
+extern f64 mslSqrt(f32, f32, f32);
 struct Hit { float x; s32 y; };
 typedef struct { float x, y; } V2_;
 static inline void sub2_(V2_ *o, const V2_ *p, const V2_ *q) {
@@ -392,7 +392,7 @@ void fillTubeParamEntry(void *out, void * __restrict candidate)
     f32 angle;
     predicted[0] = velX;
     predicted[1] = velZ;
-    speed = (f32) ((double (*)(f32)) fn_8002F234)((velX * velX) + (velZ * velZ));
+    speed = (f32) ((double (*)(f32)) mslSqrt)((velX * velX) + (velZ * velZ));
     scaledSpeed = 3.05f * speed;
     angle = baseAngle + (0.5f * scaledSpeed);
     *((f32 *) (((char *) out) + 0xC)) = angle;
@@ -419,7 +419,7 @@ void fillTubeParamEntry(void *out, void * __restrict candidate)
     *((u16 *) (((char *) out) + 2)) = 0;
 }
 void fillTubeParamEntry();
-extern f64 fn_8002F234(f32, f32, f32);
+extern f64 mslSqrt(f32, f32, f32);
 void fn_8015EC50(unsigned short *, void *);
 int fn_8015ECC0(void *);
 void fillTubeParamEntry(void *, void *);
@@ -664,18 +664,19 @@ void fn_8015F79C(void) {
 extern f32 lbl_805617D4, lbl_805617E4, lbl_805617E8, lbl_805617EC, lbl_805617F0;
 extern const f64 lbl_805617F8;
 extern f32 lbl_8056182C;
-extern f64 fn_8002F234(f32, f32, f32);
+extern f64 mslSqrt(f32, f32, f32);
 f32 PSVECDotProduct(void *, void *);
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-s32 fn_8015F7A0(s32 arg0, void *arg1, void *arg2) {
-    f32 scale = (f32)arg0 * lbl_805617E4;
-    f32 t = (PSVECDotProduct(arg1, arg2) - lbl_805617EC) / lbl_805617F0;
-    f32 clamp = lbl_805617E8;
-    clamp = (clamp < t) ? clamp : t;
-    clamp = (clamp > lbl_805617D4) ? clamp : lbl_805617D4;
-    return (s32)(-scale + clamp * (scale - -scale));
+s32 fn_8015F7A0(s32 arg0, void *arg1, void *arg2)
+{
+  f32 scale = ((f32) (arg0 & 0xFFFFFFFF)) * lbl_805617E4;
+  f32 t = (PSVECDotProduct(arg1, arg2) - lbl_805617EC) / lbl_805617F0;
+  f32 clamp = lbl_805617E8;
+  clamp = (clamp < t) ? (clamp) : (t);
+  clamp = (clamp > lbl_805617D4) ? (clamp) : (lbl_805617D4);
+  return (s32) ((-scale) + (clamp * (scale - (-scale))));
 }
 #pragma pop
 extern f32 lbl_8055E2A4;
@@ -1165,6 +1166,7 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   float height;
   float pos;
   float t;
+float __repair_t_1;
   s16 type;
   int first;
   int i;
@@ -1189,12 +1191,12 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
         {
           case 0:
             t = low;
-            t = pos - height;
-            t = (t - low) / (high - t);
+            __repair_t_1 = pos - height;
+            __repair_t_1 = (__repair_t_1 - low) / (high - __repair_t_1);
             new_var2 = ((char *) arg1) + 0xC;
-            t = (t > lbl_805617E8) ? (t) : (lbl_805617E8);
-            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
-            first = (int) (lbl_805617D4 + (t * lbl_80561828));
+            __repair_t_1 = (__repair_t_1 > lbl_805617E8) ? (__repair_t_1) : (lbl_805617E8);
+            __repair_t_1 = (__repair_t_1 < lbl_805617D4) ? (__repair_t_1) : (lbl_805617D4);
+            first = (int) (lbl_805617D4 + (__repair_t_1 * lbl_80561828));
             t = ((lbl_8055E2A4 + (pos + (*((float *) new_var2)))) - ((-lbl_80561800) * lbl_805617DC)) / ((lbl_80561800 * lbl_805617DC) - ((-lbl_80561800) * lbl_805617DC));
             new_var = lbl_805617E8;
             t = (new_var < t) ? (t) : (lbl_805617E8);
@@ -1205,7 +1207,7 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
           case 2:
             first = 0;
             t = ((pos + lbl_8055E2A4) - low) / (high - low);
-            t = (t > lbl_805617E8) ? (t) : (lbl_805617E8);
+            t = (t > ((0, lbl_805617E8))) ? (t) : (lbl_805617E8);
             t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
             last = (int) (lbl_805617D4 + (t * lbl_80561828));
             break;
@@ -1291,7 +1293,7 @@ void *fn_8016060C(void *arg0, void *arg1)
   f32 normalizedX;
   dst[0] = x;
   dst[1] = y;
-  magnitude = (f32) fn_8002F234((((double) x) * x) + (y * y), y, x);
+  magnitude = (f32) mslSqrt((((double) x) * x) + (y * y), y, x);
   limit = lbl_8056182C;
   if (limit > magnitude)
   {

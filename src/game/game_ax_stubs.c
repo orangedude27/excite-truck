@@ -21,7 +21,7 @@ extern u8 lbl_8034F520[0x80];
 extern u8 lbl_802FC200[];
 extern u16 lbl_80363C60[];
 
-extern u32 lbl_8055D62C;
+extern u32 s_pendingDspRequest;
 extern u32 lbl_8055D770;
 extern u32 lbl_8055DA44;
 
@@ -42,7 +42,7 @@ s32* __AXFXGetLfoSinTable_8003313C(void) {
 }
 
 void __AXDSPInitCallback_800216B8(void) {
-    lbl_8055D62C = 2;
+    s_pendingDspRequest = 2;
 }
 
 void __AXDSPInitCallback_80031F90(void) {

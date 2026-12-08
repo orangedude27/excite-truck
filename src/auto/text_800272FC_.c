@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "MSL/ansi_files.h"
 #include "MSL/stdarg.h"
+#include "MSL/wchar_io.h"
 
 extern int __FileWrite(void *file, const char *buffer, size_t char_num);
-extern int fwide(FILE *stream, int mode);
 extern int __pformatter_800269DC(void *writeProc, void *file, const char *format, va_list args);
 
 /* MSL vprintf: run the library's format engine over stdout, pulling the

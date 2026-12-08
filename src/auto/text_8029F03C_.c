@@ -867,6 +867,7 @@ extern float lbl_805646BC;
 #pragma opt_lifetimes off
 extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Unk802A0794Params *arg1)
 {
+#pragma opt_lifetimes on
   float span = arg0[1] * PSVECMag(&arg1->values[3]);
   float width = lbl_805646BC;
   width = (width < span) ? (width) : (span);
@@ -883,14 +884,14 @@ extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Unk80
   out->data[9] = arg0[9] + (arg0[11] * width);
 }
 #pragma opt_lifetimes reset
-extern "C" float fn_80287BC8(float, float);
+extern "C" float randFloatBetween(float, float);
 extern void fn_802A0098(void *, void *, Unk802A0794Params *);
 extern int fn_8028E584(int, float *, float *);
-extern int fn_8028E590(int, float *, float *, float);
+extern int emitEffectEntryJittered(int, float *, float *, float);
 extern float lbl_805646C4;
 #pragma push
 #pragma cplusplus off
-extern float fn_80287BC8(float, float);
+extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
 #pragma cplusplus off
@@ -908,23 +909,23 @@ void fn_802A01C8(void *arg0, Unk802A0794Params *params) {
 
     fn_802A0098(&out, arg0, params);
     for (i = 0; i < out.count; i++) {
-        a2 = out.data[2] + fn_80287BC8(-out.data[6], out.data[6]);
-        a1 = out.data[1] + fn_80287BC8(-out.data[7], out.data[7]);
-        a0 = out.data[0] + fn_80287BC8(-out.data[6], out.data[6]);
+        a2 = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
+        a1 = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
+        a0 = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
         a[0] = a0;
         a[1] = a1;
         a[2] = a2;
 
-        b2 = out.data[5] + fn_80287BC8(-out.data[8], out.data[8]);
-        b1 = out.data[4] + fn_80287BC8(-out.data[9], out.data[9]);
-        b0 = out.data[3] + fn_80287BC8(-out.data[8], out.data[8]);
+        b2 = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
+        b1 = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
+        b0 = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
         b[1] = b1;
         flag = *(unsigned char *)((char *)arg0 + 0x68);
         b[2] = b2;
         b[0] = b0;
 
         if (flag != 0) {
-            fn_8028E590(*(int *)((char *)arg0 + 0x64), a, b, lbl_805646C4);
+            emitEffectEntryJittered(*(int *)((char *)arg0 + 0x64), a, b, lbl_805646C4);
         } else {
             fn_8028E584(*(int *)((char *)arg0 + 0x64), a, b);
         }
@@ -934,6 +935,7 @@ void fn_802A01C8(void *arg0, Unk802A0794Params *params) {
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
+#pragma scheduling 603
 extern "C" void fn_802A02F4(void *arg0, Unk802A0794Params *params) {
     class TargetObj {
     public:
@@ -954,16 +956,16 @@ extern "C" void fn_802A02F4(void *arg0, Unk802A0794Params *params) {
     out.data[4] += *(float *)((char *)arg0 + 0x74);
 
     for (i = 0; i < out.count; i++) {
-        a2 = out.data[2] + fn_80287BC8(-out.data[6], out.data[6]);
-        a1 = out.data[1] + fn_80287BC8(-out.data[7], out.data[7]);
-        a0 = out.data[0] + fn_80287BC8(-out.data[6], out.data[6]);
+        a2 = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
+        a1 = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
+        a0 = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
         a[1] = a1;
         a[2] = a2;
         a[0] = a0;
 
-        b2 = out.data[5] + fn_80287BC8(-out.data[8], out.data[8]);
-        b1 = out.data[4] + fn_80287BC8(-out.data[9], out.data[9]);
-        b0 = out.data[3] + fn_80287BC8(-out.data[8], out.data[8]);
+        b2 = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
+        b1 = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
+        b0 = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
         b[1] = b1;
         b[2] = b2;
         b[0] = b0;

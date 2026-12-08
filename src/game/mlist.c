@@ -342,169 +342,184 @@ extern "C" void fn_802CD254(void *list) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, float farg1) {
-    float f[0x5A];
-    int v, i;
-    int *q;
-    float *p;
-    float *r;
+    typedef struct { float x, y, z; } Vec3;
+    typedef struct { float x, y, z, w; } Vec4;
+    typedef struct { float m[9]; } Mtx33;
+    typedef struct { Mtx33 r; Vec3 t; } Xform;
+    typedef struct { unsigned char flags[0x64]; int handles[0x100]; } DrawCtx;
+
+    float spC;
     unsigned char sp9;
     unsigned char sp8;
-    int ctr, k, n;
-    void **entries;
-    int *out;
+    int v;
+    int i;
+    int j;
     int idx;
+    int n;
+    int cnt1;
+    void *entries;
+    float id[12];
+    Xform src;
+    Xform inv;
+    Vec4 v0;
+    Vec4 v1;
+    Vec4 v2;
+    Vec4 pair;
+    float *p;
+    DrawCtx *drawCtx;
+    char *base;
+    unsigned char *out;
+    float t8;
+    float t42;
+    float t52;
+
     fn_801293C8(lbl_8034BBE0);
     gCurrentMlistContext = arg0;
-    f[78] = lbl_80564F58; f[79] = lbl_80564F5C; f[80] = lbl_80564F5C; f[81] = lbl_80564F5C;
-    f[82] = lbl_80564F58; f[83] = lbl_80564F5C; f[84] = lbl_80564F5C; f[85] = lbl_80564F5C;
-    f[86] = lbl_80564F58; f[87] = lbl_80564F5C; f[88] = lbl_80564F5C; f[89] = lbl_80564F5C;
-    v = ((int (*)(void *, float))fn_802D0514)(&f[78], lbl_80564F58);
-    *(int *)(gDrawContext + 0x64) = v;
+    drawCtx = (DrawCtx *)gDrawContext;
+    base = lbl_804C1480;
+    id[0] = lbl_80564F58; id[1] = lbl_80564F5C; id[2] = lbl_80564F5C; id[3] = lbl_80564F5C;
+    id[4] = lbl_80564F58; id[5] = lbl_80564F5C; id[6] = lbl_80564F5C; id[7] = lbl_80564F5C;
+    id[8] = lbl_80564F58; id[9] = lbl_80564F5C; id[10] = lbl_80564F5C; id[11] = lbl_80564F5C;
+    v = ((int (*)(void *))fn_802D0514)(id);
+    drawCtx->handles[0] = v;
+
     p = arg2;
-    q = (int *)gDrawContext;
-    i = 0;
-    while (i < arg3) {
-        *(q + 0x1A) = ((int (*)(void *, float))fn_802D0514)(p, 0.0f);
-        p += 0x30 / 4;
-        q += 1;
-        i++;
-    }
-    if (arg3 < 0x100) {
-        int rem = 0x100 - arg3;
-        int *dst = (int *)(gDrawContext + arg3 * 4);
-        if (rem > 8) {
-            ctr = (0xFF - arg3) >> 3;
-            if (arg3 < 0xF8) {
-                do {
-                    dst[0x19] = v; dst[0x1A] = v; dst[0x1B] = v; dst[0x1C] = v;
-                    dst[0x1D] = v; dst[0x1E] = v; dst[0x1F] = v; dst[0x20] = v;
-                    dst += 8;
-                    ctr--;
-                } while (ctr != 0);
-            }
-        }
-        ctr = 0x100 - arg3;
-        if (arg3 < 0x100) {
-            do { dst[0x19] = v; dst++; ctr--; } while (ctr != 0);
+    {
+        DrawCtx *q = drawCtx;
+        for (i = 0; i < arg3; i++) {
+            q->handles[1] = ((int (*)(void *))fn_802D0514)(p);
+            p += 12;
+            q = (DrawCtx *)((char *)q + 4);
         }
     }
-    f[6] = *(int *)((char *)arg0 + 0x10);
-    entries = *(void ***)((char *)arg0 + 0x14);
-    r = (float *)DrawList_getCurrentMatrix(f[6]);
-    {
-        float *g = (float *)(lbl_804C1480 + 0x4190);
-        for (k = 0; k < 12; k++) { g[k] = r[k]; f[66 + k] = r[k]; }
+    for (i = arg3; i < 0x100; i++) {
+        drawCtx->handles[i] = v;
     }
+
+    cnt1 = *(int *)((char *)arg0 + 0x10);
+    entries = *(void **)((char *)arg0 + 0x14);
+    src = *(Xform *)((void *(*)(void))DrawList_getCurrentMatrix)();
+    *(Xform *)(base + 0x4190) = src;
+    inv.r = src.r;
     {
-        float x = f[75], y = f[63], z = f[77];
-        f[63] = z * f[68] + (x * f[66] + y * f[67]);
-        f[64] = z * f[71] + (x * f[69] + y * f[70]);
-        f[65] = z * f[74] + (x * f[72] + y * f[73]);
+        float t;
+        t = inv.r.m[1]; inv.r.m[1] = inv.r.m[3]; inv.r.m[3] = t;
+        t = inv.r.m[2]; inv.r.m[2] = inv.r.m[6]; inv.r.m[6] = t;
+        t = inv.r.m[5]; inv.r.m[5] = inv.r.m[7]; inv.r.m[7] = t;
     }
-    f[63] *= lbl_80564F60; f[64] *= lbl_80564F60; f[65] *= lbl_80564F60;
-    DrawList_getViewParams(&lbl_8055FCD4, &lbl_8055D0A0, &lbl_8055D0A4, &f[1], f[64], f[63], lbl_80564F60);
-    {
-        float t8 = (lbl_8055D0A4 + lbl_8055D0A0) / (lbl_8055D0A4 - lbl_8055D0A0);
-        float t42 = lbl_80564F58 / lbl_8055FCD4;
-        float t52 = lbl_8055D0A4 * (lbl_80564F58 - t8);
-        f[42] = lbl_80564F5C; f[43] = lbl_80564F5C;
-        f[52] = t8; f[46] = lbl_80564F5C; f[47] = lbl_80564F5C;
-        f[50] = t42; f[51] = t42;
-        f[44] = lbl_80564F58 / f[1];
-        f[48] = t52;
-        *(double *)&f[26] = f[42]; *(double *)&f[28] = f[44];
-        *(double *)&f[30] = f[46]; *(double *)&f[32] = f[48];
-        *(double *)&f[34] = f[50]; *(double *)&f[36] = f[52];
-        ((void (*)(float *, double *, double *, double *, float, float, float, float, float, float, float, float))fn_802CCBC0)(&f[57], (double *)&f[34], (double *)&f[30], (double *)&f[26], f[50], f[48], f[46], f[44], t52, lbl_8055D0A4, f[1], t8);
+    if (&inv.t == &src.t) {
+        float x = src.t.z * src.r.m[2] + (src.t.x * src.r.m[0] + src.t.y * src.r.m[1]);
+        float y = src.t.z * src.r.m[5] + (src.t.x * src.r.m[3] + src.t.y * src.r.m[4]);
+        float z = src.t.z * src.r.m[8] + (src.t.x * src.r.m[6] + src.t.y * src.r.m[7]);
+        inv.t.x = x;
+        inv.t.y = y;
+        inv.t.z = z;
+    } else {
+        float x = src.t.z * src.r.m[2] + (src.t.x * src.r.m[0] + src.t.y * src.r.m[1]);
+        float y = src.t.z * src.r.m[5] + (src.t.x * src.r.m[3] + src.t.y * src.r.m[4]);
+        float z = src.t.z * src.r.m[8] + (src.t.x * src.r.m[6] + src.t.y * src.r.m[7]);
+        inv.t.x = x;
+        inv.t.y = y;
+        inv.t.z = z;
     }
-    *gDrawContext = 0x81;
-    out = (int *)(gDrawContext + 1);
-    n = 0;
+    inv.t.x *= lbl_80564F60;
+    inv.t.y *= lbl_80564F60;
+    inv.t.z *= lbl_80564F60;
+
+    ((void (*)(void *, void *, void *, void *))DrawList_getViewParams)(&lbl_8055FCD4, &lbl_8055D0A0, &lbl_8055D0A4, &spC);
+    t8 = (lbl_8055D0A4 + lbl_8055D0A0) / (lbl_8055D0A4 - lbl_8055D0A0);
+    t42 = lbl_80564F58 / lbl_8055FCD4;
+    t52 = lbl_8055D0A4 * (lbl_80564F58 - t8);
+    v2.x = lbl_80564F5C; v2.y = lbl_80564F5C; v2.z = lbl_80564F58 / spC;
+    v1.x = lbl_80564F5C; v1.y = lbl_80564F5C; v1.z = t52;
+    v0.x = t42; v0.y = t42; v0.z = t8;
+    ((void (*)(void *, Vec4, Vec4, Vec4))fn_802CCBC0)(&inv.r, v0, v1, v2);
+
+    drawCtx->flags[0] = 0x81;
+    out = drawCtx->flags + 1;
     idx = 1;
     {
-        void *e = entries[0];
-        while (n < f[6]) {
-            float a = ((float *)e)[0], b = ((float *)e)[1], c = ((float *)e)[2], dd = ((float *)e)[3];
-            f[22] = a; f[23] = b; f[24] = c; f[25] = dd;
-            f[11] = f[22]; f[12] = f[23]; f[13] = f[24];
-            if (isPointInViewVolume(&f[11], &sp9, &lbl_8055FCE0, c, b, a, dd, f[23], f[22]) != 0) {
-                int res = sp9 ? 0x81 : 1;
+        Vec4 *e = (Vec4 *)entries;
+        for (n = 0; n < cnt1; n++) {
+            Vec4 cur = *e;
+            Vec3 pos;
+            unsigned char res;
+            pos.x = cur.x;
+            pos.y = cur.y;
+            pos.z = cur.z;
+            if (((int (*)(void *, void *, void *, float))isPointInViewVolume)(&pos, &sp9, &lbl_8055FCE0, cur.w) != 0) {
+                res = sp9 ? 0x81 : 1;
                 lbl_8055FCDC = res;
-                *out = res;
             } else {
+                res = 0;
                 lbl_8055FCDC = 0;
-                *out = 0;
             }
-            e = (char *)e + 0x10;
-            n++;
+            *out++ = res;
+            e++;
             idx++;
-            out++;
         }
     }
-    out = (int *)(gDrawContext + idx);
-    n = 0;
+
+    out = (idx + drawCtx->flags);
     {
         void *e2 = *(void **)((char *)arg0 + 0x1C);
         int cnt2 = *(int *)((char *)arg0 + 0x18);
-        f[38] = f[75]; f[39] = f[63]; f[40] = f[77]; f[41] = lbl_80564F5C;
-        while (n < cnt2) {
-            int res;
-            if (*(signed char *)(gDrawContext + *(unsigned short *)((char *)e2 + 0xC)) != 0) {
-                float px = f[38], pz = f[40];
-                float pair[2];
-                pair[0] = px; pair[1] = pz;
-                res = MlistTestEntryCullRadius(e2, pair, farg0, farg1);
+        pair.x = src.t.x;
+        pair.y = src.t.y;
+        pair.z = src.t.z;
+        pair.w = lbl_80564F5C;
+        for (n = 0; n < cnt2; n++) {
+            unsigned char res;
+            if (drawCtx->flags[*(unsigned short *)((char *)e2 + 0xC)] != 0) {
+                Vec4 pairCopy = pair;
+                res = MlistTestEntryCullRadius(e2, (float *)&pairCopy, farg0, farg1);
             } else {
                 res = 0;
             }
-            *out = res;
+            *out++ = res;
             e2 = (char *)e2 + 0x20;
-            n++;
             idx++;
-            out++;
         }
     }
-    out = (int *)(gDrawContext + idx);
+
     {
         void *e3 = *(void **)((char *)arg0 + 0x24);
         int cnt3 = *(int *)((char *)arg0 + 0x20);
         int off = idx * 4;
-        n = 0;
-        while (n < cnt3) {
-            float a, b, c, dd;
-            int res;
-            if (*(unsigned short *)((char *)e3 + 0x12) == (*(unsigned char *)(gDrawContext + *(unsigned short *)((char *)e3 + 0x10)) & 0x7F)) {
-                a = ((float *)e3)[0]; b = ((float *)e3)[1]; c = ((float *)e3)[2]; dd = ((float *)e3)[3];
-                f[10] = a; f[11] = b; f[12] = c;
-                if (isPointInViewVolume(&f[10], &sp8, &lbl_8055FCE0, c, b, a, dd, b, a) != 0) {
+        float *distOut = (float *)(base + 0x4000);
+        out = drawCtx->flags + idx;
+        for (i = 0; i < cnt3; i++) {
+            if (*(unsigned short *)((char *)e3 + 0x12) == (drawCtx->flags[*(unsigned short *)((char *)e3 + 0x10)] & 0x7F)) {
+                Vec4 cur = *(Vec4 *)e3;
+                Vec3 pos;
+                unsigned char res;
+                pos.x = cur.x;
+                pos.y = cur.y;
+                pos.z = cur.z;
+                if (((int (*)(void *, void *, void *, float))isPointInViewVolume)(&pos, &sp8, &lbl_8055FCE0, cur.w) != 0) {
                     res = sp8 ? 0x81 : 1;
                     lbl_8055FCDC = res;
                 } else {
                     res = 0;
                     lbl_8055FCDC = 0;
                 }
-                *(float *)(lbl_804C1480 + 0x4000 + off) = lbl_8055FCE0;
-                off += 4;
+                *(float *)((char *)distOut + off) = lbl_8055FCE0;
                 *out = res;
-                out++;
             } else {
                 *out = 0;
-                off += 4;
-                out++;
             }
+            off += 4;
+            out++;
             e3 = (char *)e3 + 0x20;
-            n++;
         }
     }
-    {
-        int j = 0, cnt4 = *(int *)((char *)arg0 + 0x88);
-        while (j < cnt4) {
-            void **cb = *(void ***)((char *)arg0 + 0x90) + j;
-            ((void (*)(void **, void *))((void **)*cb)[3])(*cb, arg0);
-            j++;
-        }
+
+    for (j = 0; j < *(int *)((char *)arg0 + 0x88); j++) {
+        void *cb = (*(void ***)((char *)arg0 + 0x90))[j];
+        ((void (*)(void *, void *))(*(void ***)cb)[3])(cb, arg0);
     }
-    fn_801293DC(lbl_804C1480);
+
+    fn_801293DC(base);
     __AXDSPInitCallback_801293D0();
 }
 #pragma pop
@@ -901,8 +916,8 @@ void fn_802CDDC8(void *arg0, int arg1)
   t_25 = base[0x8d]; base[0x8d] = base[0x8e]; base[0x8e] = t_25;
   t_26 = base[0x90]; base[0x90] = base[0x93]; base[0x93] = t_26;
   t_27 = base[0x91]; base[0x91] = base[0x92]; base[0x92] = t_27;
-  fn_802CE260((int *) (base + 0x14), arg1);
-  fn_802CE278((int *) (base + 0x1C), arg1);
+  mlistRelocatePointer((int *) (base + 0x14), arg1);
+  mlistRelocatePointer1C((int *) (base + 0x1C), arg1);
   fn_802CE290((int *) (base + 0x24), arg1);
   fn_802CE2A8((int *) (base + 0x2C), arg1);
   offset = 0;

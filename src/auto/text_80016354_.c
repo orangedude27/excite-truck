@@ -522,7 +522,7 @@ extern "C" void fn_80016D14(void **arg0) {
     }
 }
 #pragma cplusplus reset
-extern __Locale lbl_802FE850;
+extern __Locale __current_locale;
 extern char lbl_802FCF04[];
 __declspec(section ".sdata") extern char lbl_80558BE8[];
 extern int sscanf(const char *, const char *, ...);
@@ -536,7 +536,7 @@ int fn_80016DD8(const char *arg0) {
     int result = 0xFF008040;
     if (first == '0') {
         c = arg0[1];
-        c = (c < 0 || c >= 256) ? c : lbl_802FE850.cmap->to_lower_table[c];
+        c = (c < 0 || c >= 256) ? c : __current_locale.cmap->to_lower_table[c];
         if (c == 'x') {
             const char *p = arg0 + 2;
             if (sscanf(p, lbl_80558BE8, &hex) == 1) result = hex;
@@ -648,11 +648,11 @@ extern "C" void fn_80017010(void *arg0) {
     char *entry;
     char *r26;
     int off, eidx;
-    int c;
     int flag;
+    int c;
     int count;
-    base = lbl_802FCEA8;
     count = (int)lbl_8055D550;
+    base = lbl_802FCEA8;
     entry = (char *)lbl_8055D544 + count * 0xA8;
     *(int *)entry = count;
     *(int *)(entry + 4) = (int)lbl_8055D550 | 0x40000000;
@@ -672,7 +672,7 @@ extern "C" void fn_80017010(void *arg0) {
     switch (flag) {
     case 0:
         {
-            unsigned char *tbl = *(unsigned char **)((char *)lbl_802FE850.cmap + 0xC);
+            unsigned char *tbl = *(unsigned char **)((char *)__current_locale.cmap + 0xC);
             c = tbl[c];
             *(unsigned char *)(entry + 0x2C) = c;
         }

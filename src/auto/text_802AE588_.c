@@ -13,7 +13,7 @@ extern double fn_8002EF30(double);
 extern double atan(double);
 extern double sin(double);
 extern double fabs(double);
-extern void *fn_802BE844();
+extern void *findGridCell();
 extern void fn_802AFE64(int *, short, short, short, short, int, int, int, float, int);
 extern void fn_802AFEA4(int *, short);
 extern int fn_802AFEC0(int);
@@ -41,7 +41,7 @@ extern float lbl_80564B38;
 extern int lbl_804BDFF0[8];
 extern int lbl_8055CD7C;
 extern int operatorNewArray(int, void *);
-extern double fn_8002F234(float, float, float);
+extern double mslSqrt(float, float, float);
 extern void *lbl_8055CD78;
 extern void fn_80128668(void*);
 extern char lbl_8055F981;
@@ -199,7 +199,7 @@ void fn_802AE690(void *obj) {
 #pragma scheduling invalid_target
 float fn_802AE6E0(const void *pointA, const void *pointB) {
     /* Return the 2D distance between two points in the XZ plane (sqrt of dx^2 + dz^2). */
-#define Sqrt fn_8002F234
+#define Sqrt mslSqrt
     const float *a = (const float *)pointA;
     const float *b = (const float *)pointB;
     float dz = a[2] - b[2];
@@ -763,7 +763,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
         if (temp_r3_6 >= 0) {
             temp_r5_2 = (s32) (((u32) temp_r3_6 >> 0x1FU) + temp_r3_6) >> 1;
             if ((temp_r5_2 >= 4) && (temp_r5_2 <= 0x40)) {
-                sp140 = fn_802BE844(*(s16 *)((u8 *)temp_r3_5 + 4), *(s16 *)((u8 *)temp_r26 + 2));
+                sp140 = findGridCell(*(s16 *)((u8 *)temp_r3_5 + 4), *(s16 *)((u8 *)temp_r26 + 2));
             }
             temp_r3_7 = *(s16 *)((u8 *)(temp_r26) + (4));
             var_f17_2 = lbl_80564B38;
@@ -1443,7 +1443,7 @@ void fn_802B0288(void *matSet) {
 }
 
 extern int fn_802AE7AC(void);
-extern void *fn_802BE844();
+extern void *findGridCell();
 extern float lbl_80564B6C;
 extern float lbl_80564B84;
 #pragma dont_inline on
@@ -1488,7 +1488,7 @@ s32 fn_802B02C8(void *position) {
             cellZ = (s32)(zCoord / scratch);
             blockX = (s16)((s16)(cellX & ~7) + 4);
             blockZ = (s16)((s16)(cellZ & ~7) + 4);
-            tileFlags = *(u32 *)((u8 *)fn_802BE844(blockX, blockZ, 4) + 8);
+            tileFlags = *(u32 *)((u8 *)findGridCell(blockX, blockZ, 4) + 8);
             return (u32)__cntlzw(tileFlags & 0x01000000) >> 5;
         }
         return 1;
@@ -1538,7 +1538,7 @@ extern s32 fn_802B1C50(s32, s32, s32);
             cellZ = (s32)(zCoord / lbl_80564AF0);
             blockX = (s16)((s16)(cellX & ~7) + 4);
             blockZ = (s16)((s16)(cellZ & ~7) + 4);
-            tileFlags = *(u32 *)((u8 *)fn_802BE844(blockX, blockZ, 4) + 8);
+            tileFlags = *(u32 *)((u8 *)findGridCell(blockX, blockZ, 4) + 8);
             result = fn_802B1C50(*(s32 *)((char *)gActiveMaterialSet + 4),
                                   (tileFlags >> 6) & 7,
                                   ((tileFlags >> 24) & 1) ^ 1);

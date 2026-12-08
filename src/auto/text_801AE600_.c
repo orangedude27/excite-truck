@@ -440,7 +440,6 @@ void fn_801AED74(void)
   register int byteOffset;
   register float value;
   register int zero;
-  int selected;
   if ((*((unsigned char *) (&lbl_8055E634))) == 0)
   {
     base = lbl_8055E624;
@@ -449,12 +448,13 @@ void fn_801AED74(void)
     offset = 0;
     for (; i < base[1]; i++)
     {
+      int selected;
       data = ((char *) base[0]) + offset;
       memset(data, 0, 0x1C);
       *((float *) (((char *) data) + 8)) = value;
       count = -100;
       *((short *) (((char *) data) + 0xC)) = count;
-      if (i < fn_801B2F24())
+      if (i < getDeitySlotCount())
       {
         selected = fn_801B3050(i);
       }

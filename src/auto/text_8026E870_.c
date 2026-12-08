@@ -106,8 +106,8 @@ void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
         Vec forward;
         Vec position;
     };
-    struct Output *out = (struct Output *)arg2;
     Vec delta;
+    struct Output *out = (struct Output *)arg2;
     Vec up;
     Vec forward;
     Vec side;
@@ -116,15 +116,19 @@ void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
     f32 a1y, a1z;
     f32 sideX, sideY, sideZ;
     f32 upX, upY, upZ;
+    f32 temp;
+    f32 temp2;
 
     x = arg0->x;
     z = arg0->z;
     out->position.x = x;
+    temp = arg0->y;
+    out->position.y = temp;
     a1y = arg1->y;
-    out->position.y = arg0->y;
     a1z = arg1->z;
     out->position.z = z;
-    delta.x = arg1->x - x;
+    temp2 = arg1->x;
+    delta.x = temp2 - x;
     delta.y = a1y - out->position.y;
     delta.z = a1z - out->position.z;
     dot = PSVECDotProduct(&delta, &delta);
@@ -149,7 +153,7 @@ void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
     up.y = upY;
     up.z = upZ;
     PSVECCrossProduct(&up, &side, &forward);
-    PSVECNormalize(&side, &side);
+    do { PSVECNormalize(&side, &side); } while (0);
     PSVECNormalize(&forward, &forward);
     PSVECCrossProduct(&side, &forward, &up);
     out->side.x = side.x;
@@ -516,6 +520,7 @@ s32 fn_8026F408(s32 objectType) { return objectType <= 8; }
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
+f32 temp;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma opt_common_subs off
@@ -536,7 +541,7 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     f32 f1_poly;
     f32 f0;
     f32 f6;
-    f32 f5;
+    register f32 f5;
     f32 f2;
     register Vec spC;
     f32 f29;
@@ -557,7 +562,8 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         break;
     }
     is_seven = (arg0 == 7);
-    sp8 = f1 + *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5B4);
+    temp = f1 + *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5B4);
+    sp8 = temp;
     f1 = *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x2688);
     f31 = *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5B8);
     cond24 = f1 > lbl_80563E78;
@@ -664,13 +670,16 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     if (isPhysicsReady() == 0) {
         if (flag != 0 || PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x70)) >= lbl_80563E78) {
             scale = (s32)lbl_80563ECC * PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58));
+            *(f32 *)((char *)arg2 + 0x7C) += *(f32 *)((char *)arg2 + 0x58) * scale;
+            *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
+            *(f32 *)((char *)arg2 + 0x84) += *(f32 *)((char *)arg2 + 0x60) * scale;
         } else {
             sign = PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58)) > lbl_80563E78 ? lbl_80563E30 : lbl_80563E6C;
             scale = lbl_80563ECC * sign;
+            *(f32 *)((char *)arg2 + 0x7C) += *(f32 *)((char *)arg2 + 0x58) * scale;
+            *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
+            *(f32 *)((char *)arg2 + 0x84) += *(f32 *)((char *)arg2 + 0x60) * scale;
         }
-        *(f32 *)((char *)arg2 + 0x7C) += *(f32 *)((char *)arg2 + 0x58) * scale;
-        *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
-        *(f32 *)((char *)arg2 + 0x84) += *(f32 *)((char *)arg2 + 0x60) * scale;
     }
     sp24.x = lbl_80563E78;
     sp24.y = lbl_80563E30;
@@ -786,11 +795,6 @@ void *arg2;
     extern f32 fn_8026ECE4(void *, f32 *);
     extern void Abend_Log(char *, ...);
     extern s32 fn_8018B06C(void *);
-    extern f32 lbl_80563E44, lbl_80563E58, lbl_80563E68, lbl_80563E6C;
-    extern f32 lbl_80563EA8, lbl_80563ED0, lbl_80563EEC, lbl_80563EF0;
-    extern f32 lbl_80563EF4, lbl_80563EF8, lbl_80563EFC, lbl_80563F00, lbl_80563F04;
-    extern f32 lbl_80563F08, lbl_80563F0C, lbl_80563F10, lbl_80563F14, lbl_80563F18;
-    extern f32 lbl_80563EA4, lbl_80563E50, lbl_80563E60;
     extern char lbl_80346AE0[];
     Vec sp6C;
     Vec sp60;
@@ -804,116 +808,104 @@ void *arg2;
     f32 sp8;
     f32 f31;
     f32 f30;
-    s32 cond30;
-    s32 cond29;
-    void *sub;
+    s32 bit;
     void *lfo;
-    s32 r28, r29, r30, r31;
-    unsigned int bit;
-
-    r28 = arg0;
-    r29 = arg1;
-    r31 = (s32)arg2;
+    Car *car = (Car *)arg2;
+    unsigned long cond30;
+    long cond29;
 
     lfo = __AXFXGetLfoSinTable_801769CC();
     bit = ((*(unsigned int *)((char *)lfo + 4) >> 0x11U) & 1);
-    if (!((fn_80178CA4() > 4 || bit != 0) && r28 == 4)) {
-        fn_8026F420(r28, r29, (void *)r31);
+    if (!((fn_80178CA4() > 4 || bit != 0) && arg0 == 4)) {
+        fn_8026F420(arg0, arg1, car);
         return;
     }
 
     {
-        f32 c = *(f32 *)(r31 + 0x13C);
         f32 v;
-        switch (r28) {
+        v = car->unk13C;
+        switch (arg0) {
         case 8:
-            v = lbl_80563E30 - lbl_80563E68 * c;
+            v = 1.0f - 0.25f * v;
             break;
         default:
-            v = lbl_80563E30 - lbl_80563ED0 * c;
+            v = 1.0f - 0.35f * v;
             break;
         }
-        sub = *(void **)(r31 + 0x140);
-        sp8 = (*(f32 *)((char *)sub + 0x5B4) * v) + lbl_80563EEC;
+        sp8 = 7.0f + (*(f32 *)((char *)car->sub + 0x5B4) * v);
     }
-    f30 = lbl_80563EF0 + *(f32 *)((char *)*(void **)(r31 + 0x140) + 0x5B8);
-    *(f32 *)(r31 + 0xBC) = fn_8026ECE4((void *)r31, &sp8);
+    f30 = 2.7f + *(f32 *)((char *)car->sub + 0x5B8);
+    car->unkBC = fn_8026ECE4(car, &sp8);
 
-    sp6C = *(Vec *)(r31 + 0xE4);
-    sp6C.y += lbl_80563EF4;
+    sp6C = car->vE4;
+    sp6C.y += 1.5f;
 
-    if (r29 != r28) {
-        if (r29 <= 0xB) {
-            Abend_Log(lbl_80346AE0, r29, r28, 0xB);
-            *(s32 *)(r31 + 0x114) = *(s32 *)(r31 + 0xE4);
-            *(s32 *)(r31 + 0x118) = *(s32 *)(r31 + 0xE8);
-            *(s32 *)(r31 + 0x11C) = *(s32 *)(r31 + 0xEC);
-            *(f32 *)(r31 + 0x114) += *(f32 *)(r31 + 0xD8) * lbl_80563E44;
-            *(f32 *)(r31 + 0x118) += *(f32 *)(r31 + 0xDC) * lbl_80563E44;
-            *(f32 *)(r31 + 0x11C) += *(f32 *)(r31 + 0xE0) * lbl_80563E44;
-            *(s32 *)(r31 + 0xF0) = *(s32 *)(r31 + 0xC0);
-            *(s32 *)(r31 + 0xF4) = *(s32 *)(r31 + 0xC4);
-            *(s32 *)(r31 + 0xF8) = *(s32 *)(r31 + 0xC8);
-            *(s32 *)(r31 + 0xFC) = *(s32 *)(r31 + 0xCC);
-            *(s32 *)(r31 + 0x100) = *(s32 *)(r31 + 0xD0);
-            *(s32 *)(r31 + 0x104) = *(s32 *)(r31 + 0xD4);
-            *(s32 *)(r31 + 0x108) = *(s32 *)(r31 + 0xD8);
-            *(s32 *)(r31 + 0x10C) = *(s32 *)(r31 + 0xDC);
-            *(s32 *)(r31 + 0x110) = *(s32 *)(r31 + 0xE0);
+    if (arg1 != arg0) {
+        if (arg1 <= 0xB) {
+            f32 x, y, z;
+            Abend_Log(lbl_80346AE0, arg1, arg0, 0xB);
+            car->v114 = car->vE4;
+            x = car->v114.x + car->vD8.x * -10.0f;
+            y = car->v114.y + car->vD8.y * -10.0f;
+            z = car->v114.z + car->vD8.z * -10.0f;
+            *(Mat3x3 *)car->mF0 = *(Mat3x3 *)car->mC0;
+            car->v114.x = x;
+            car->v114.y = y;
+            car->v114.z = z;
         }
     }
 
     {
-        f32 dot = PSVECDotProduct((Vec *)(r31 + 0xD8), (Vec *)(r31 + 0x12C));
-        if (!(dot > lbl_80563EF8) && !(dot < lbl_80563EFC)) {
-        } else if (dot < lbl_80563E78) {
+        f32 dot = PSVECDotProduct(&car->vD8, &car->v12C);
+        f32 unused = 0.0f;
+        if (dot > (32.0f / 9.0f) || dot < (-16.0f / 3.0f)) {
+            unused = (dot < 0.0f) ? -1.0f : 1.0f;
         }
     }
 
-    sub = *(void **)(r31 + 0x140);
     {
         f32 f2;
-        if (fn_8018B06C(sub) < 0) {
-            f2 = lbl_80563E6C;
+        if (fn_8018B06C(car->sub) < 0) {
+            f2 = -1.0f;
         } else {
-            f2 = lbl_80563E30;
+            f2 = 1.0f;
         }
-        if (*(u8 *)((char *)sub + 0x260C) != 0) {
-            f2 *= lbl_80563E6C;
+        if (*(u8 *)((char *)car->sub + 0x260C) != 0) {
+            f2 *= -1.0f;
         }
         {
-            f32 f1 = *(f32 *)(r31 + 0x19C) + lbl_80563EA8 * (f2 - *(f32 *)(r31 + 0x19C));
-            *(f32 *)(r31 + 0x19C) = f1;
-            cond30 = (f1 < lbl_80563E78);
+            f32 f1 = car->unk19C + 0.1f * (f2 - car->unk19C);
+            car->unk19C = f1;
+            cond30 = (f1 < 0.0f);
         }
     }
 
     {
-        f32 dot = PSVECDotProduct((Vec *)(r31 + 0x108), (Vec *)(r31 + 0x12C));
-        cond29 = (dot < lbl_80563E78);
+        register f32 dot = PSVECDotProduct(&car->v108, &car->v12C);
+        cond29 = (dot < 0.0f);
     }
     {
-        f32 dot = PSVECDotProduct((Vec *)(r31 + 0x108), (Vec *)(r31 + 0xD8));
-        if (dot < lbl_80563E78) {
-            cond29 = (cond29 == 0);
+        f32 dot = PSVECDotProduct(&car->v108, &car->vD8);
+        if (dot < 0.0f) {
+            cond29 = (!cond29);
         }
     }
 
-    if (cond29 == 0) {
-        sp60.x = sp6C.x - *(f32 *)(r31 + 0x114);
-        sp60.y = sp6C.y - *(f32 *)(r31 + 0x118);
-        sp60.z = sp6C.z - *(f32 *)(r31 + 0x11C);
+    if (!cond29) {
+        sp60.x = sp6C.x - car->v114.x;
+        sp60.y = sp6C.y - car->v114.y;
+        sp60.z = sp6C.z - car->v114.z;
     } else {
         f32 d;
-        sp60.x = sp6C.x - *(f32 *)(r31 + 0x114);
-        sp60.y = sp6C.y - *(f32 *)(r31 + 0x118);
-        sp60.z = sp6C.z - *(f32 *)(r31 + 0x11C);
-        d = PSVECDotProduct(&sp60, (Vec *)(r31 + 0x108));
+        sp60.x = sp6C.x - car->v114.x;
+        sp60.y = sp6C.y - car->v114.y;
+        sp60.z = sp6C.z - car->v114.z;
+        d = PSVECDotProduct(&sp60, &car->v108);
         {
-            f32 f6 = lbl_80563E58 * d;
-            sp54.x = *(f32 *)(r31 + 0x114) + *(f32 *)(r31 + 0x108) * f6;
-            sp54.y = *(f32 *)(r31 + 0x118) + *(f32 *)(r31 + 0x10C) * f6;
-            sp54.z = *(f32 *)(r31 + 0x11C) + *(f32 *)(r31 + 0x110) * f6;
+            f32 f6 = 2.0f * d;
+            sp54.x = car->v114.x + car->v108.x * f6;
+            sp54.y = car->v114.y + car->v108.y * f6;
+            sp54.z = car->v114.z + car->v108.z * f6;
             sp60.x = sp54.x - sp6C.x;
             sp60.y = sp54.y - sp6C.y;
             sp60.z = sp54.z - sp6C.z;
@@ -923,110 +915,113 @@ void *arg2;
     {
         f32 mag = PSVECMag(&sp60);
         f32 inv;
-        mag = mag > lbl_80563EA8 ? mag : lbl_80563EA8;
-        inv = lbl_80563E30 / mag;
-        *(f32 *)(r31 + 0x108) = sp60.x * inv;
-        *(f32 *)(r31 + 0x10C) = sp60.y * inv;
-        *(f32 *)(r31 + 0x110) = sp60.z * inv;
+        mag = mag > 0.1f ? mag : 0.1f;
+        inv = 1.0f / mag;
+        car->v108.x = sp60.x * inv;
+        car->v108.y = sp60.y * inv;
+        car->v108.z = sp60.z * inv;
     }
 
     {
-        f32 mag = PSVECMag((Vec *)(r31 + 0x12C));
-        f32 t = (mag - lbl_80563F00) / lbl_80563F04;
-        f32 f1 = lbl_80563E30;
+        f32 mag = PSVECMag(&car->v12C);
+        f32 t = (mag - (4.0f / 3.0f)) / (80.0f / 3.0f);
+        f32 f1 = 1.0f;
         f1 = f1 < t ? f1 : t;
-        f1 = f1 > lbl_80563E78 ? f1 : lbl_80563E78;
-        f31 = fn_8026FCE0(f1, lbl_80563F08);
-        *(f32 *)(r31 + 0x198) = f31 + lbl_80563F0C * (*(f32 *)(r31 + 0x198) - f31);
-        f31 = *(f32 *)(r31 + 0x198);
+        f1 = f1 > 0.0f ? f1 : 0.0f;
+        f31 = fn_8026FCE0(f1, -0.5f);
+        car->unk198 = f31 + 0.9f * (car->unk198 - f31);
+        f31 = car->unk198;
     }
 
-    sp48 = *(Vec *)(r31 + 0xD8);
+    sp48 = car->vD8;
     if (cond30 != 0) {
-        sp48.x *= lbl_80563E6C;
-        sp48.y *= lbl_80563E6C;
-        sp48.z *= lbl_80563E6C;
+        sp48.x *= -1.0f;
+        sp48.y *= -1.0f;
+        sp48.z *= -1.0f;
     }
-    sp48.y *= lbl_80563EA4;
+    sp48.y *= 0.2f;
     {
         f32 mag = PSVECMag(&sp48);
-        f32 m = lbl_80563E60;
-        f32 inv;
+        f32 m = 0.05f;
+        register f32 inv;
         m = m > mag ? m : mag;
-        inv = lbl_80563E30 / m;
+        inv = 1.0f / m;
         sp48.x *= inv;
         sp48.y *= inv;
         sp48.z *= inv;
     }
 
     {
-        f32 dot = PSVECDotProduct(&sp48, (Vec *)(r31 + 0x108));
-        if (dot > lbl_80563F10) {
-            f32 s = f31 + lbl_80563F14 * (lbl_80563E30 - f31);
-            sp18.x = sp48.x + s * (*(f32 *)(r31 + 0x108) - sp48.x);
-            sp18.y = sp48.y + s * (*(f32 *)(r31 + 0x10C) - sp48.y);
-            sp18.z = sp48.z + s * (*(f32 *)(r31 + 0x110) - sp48.z);
-            *(f32 *)(r31 + 0x108) = sp18.x;
-            *(f32 *)(r31 + 0x10C) = sp18.y;
-            *(f32 *)(r31 + 0x110) = sp18.z;
+        f32 dot = PSVECDotProduct(&sp48, &car->v108);
+        if (dot > -0.95f) {
+            register f32 s = f31 + 0.7f * (1.0f - f31);
+            sp18.z = sp48.z + s * (car->v108.z - sp48.z);
+            sp18.y = sp48.y + s * (car->v108.y - sp48.y);
+            sp18.x = sp48.x + s * (car->v108.x - sp48.x);
+            car->v108.x = sp18.x;
+            car->v108.z = sp18.z;
+            car->v108.y = sp18.y;
         } else {
+            f32 x = car->v108.x;
+            f32 y = car->v108.y;
+            f32 z = car->v108.z;
             f32 sgn;
-            sp3C.x = *(f32 *)(r31 + 0x110);
-            sp3C.y = *(f32 *)(r31 + 0x10C);
-            sp3C.z = -*(f32 *)(r31 + 0x108);
-            sgn = (PSVECDotProduct(&sp3C, &sp48) > lbl_80563E78) ? lbl_80563E30 : lbl_80563E6C;
+            sp3C.x = z;
+            sp3C.y = y;
+            sp3C.z = -x;
+            sgn = (PSVECDotProduct(&sp3C, &sp48) > 0.0f) ? 1.0f : -1.0f;
             {
-                f32 f4 = lbl_80563EA8 * sgn;
-                *(f32 *)(r31 + 0x108) += sp3C.x * f4;
-                *(f32 *)(r31 + 0x10C) += sp3C.y * f4;
-                *(f32 *)(r31 + 0x110) += sp3C.z * f4;
+                f32 f4 = 0.1f * sgn;
+                car->v108.x += sp3C.x * f4;
+                car->v108.y += sp3C.y * f4;
+                car->v108.z += sp3C.z * f4;
             }
         }
     }
 
     {
-        Vec *d = (Vec *)(r31 + 0x108);
+        Vec *d = &car->v108;
         f32 mag = PSVECMag(d);
-        f32 m = lbl_80563E60;
+        f32 m = 0.05f;
         f32 inv;
         m = m > mag ? m : mag;
-        inv = lbl_80563E30 / m;
+        inv = 1.0f / m;
         d->x *= inv;
         d->y *= inv;
         d->z *= inv;
     }
 
     {
-        *(f32 *)(r31 + 0x114) = sp6C.x + *(f32 *)(r31 + 0x108) * lbl_80563F18;
-        *(f32 *)(r31 + 0x118) = sp6C.y + *(f32 *)(r31 + 0x10C) * lbl_80563F18;
-        *(f32 *)(r31 + 0x11C) = sp6C.z + *(f32 *)(r31 + 0x110) * lbl_80563F18;
+        car->v114.x = sp6C.x + car->v108.x * -13.0f;
+        car->v114.y = sp6C.y + car->v108.y * -13.0f;
+        car->v114.z = sp6C.z + car->v108.z * -13.0f;
     }
 
-    sp30 = *(Vec *)(r31 + 0x108);
+    sp30 = car->v108;
     {
         f32 f6 = -sp8;
-        *(f32 *)(r31 + 0x7C) = *(f32 *)(r31 + 0xE4) + sp30.x * f6;
-        *(f32 *)(r31 + 0x84) = *(f32 *)(r31 + 0xEC) + sp30.z * f6;
-        *(f32 *)(r31 + 0x80) = *(f32 *)(r31 + 0xE8) + sp30.y * f6;
-        *(f32 *)(r31 + 0x80) += f30;
-        sp24 = *(Vec *)(r31 + 0x7C);
+        car->v7C.x = car->vE4.x + sp30.x * f6;
+        car->v7C.z = car->vE4.z + sp30.z * f6;
+        car->v7C.y = car->vE4.y + sp30.y * f6;
+        car->v7C.y += f30;
+        sp24 = car->v7C;
     }
 
-    if (fn_801EA03C((char *)*(void **)(r31 + 0x140) + 0x6C, &sp24) != 0) {
-        f32 lim = (lbl_80563E50 + sp24.y);
-        f32 cur = *(f32 *)(r31 + 0x80);
+    if (fn_801EA03C((char *)car->sub + 0x6C, &sp24) != 0) {
+        register f32 lim = 0.5f + sp24.y;
+        f32 cur = car->v7C.y;
         cur = cur > lim ? cur : lim;
         sp24.y = cur;
     } else {
-        sp24.x = *(f32 *)(r31 + 0x7C);
-        sp24.y = *(f32 *)(r31 + 0x80);
-        sp24.z = *(f32 *)(r31 + 0x84);
+        sp24.x = car->v7C.x;
+        sp24.y = car->v7C.y;
+        sp24.z = car->v7C.z;
     }
 
-    spC.x = lbl_80563E78;
-    spC.y = lbl_80563E30;
-    spC.z = lbl_80563E78;
-    fn_8026E870(&sp24, &sp6C, (void *)r31, &spC);
+    spC.x = 0.0f;
+    spC.y = 1.0f;
+    spC.z = 0.0f;
+    fn_8026E870(&sp24, &sp6C, car, &spC);
 }
 #pragma pop
 extern f32 lbl_80563ED8;

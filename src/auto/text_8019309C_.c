@@ -1148,19 +1148,20 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   float scale;
   float alt;
   float weight;
+  float __repair_weight_1;
   float sample;
   float a;
   float b;
   float factor;
-  float c184;
-  float c1C0;
   float v2e4;
+  float c1C0;
   float v2cc;
   float mul;
   float c184A488;
   float c1C0A488;
   float scalePart;
-  int flag;
+  float c184;
+  unsigned int flag;
   int mode;
   current = f[0x228 / 4];
   t = (f[0x26C / 4] - f[0x22C / 4]) / f[0x230 / 4];
@@ -1169,8 +1170,8 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   f[0x220 / 4] = current + (factor * (high - current));
   weight = sampleAutomationEntry(*((int *) (((char *) arg0) + 0x290)), &sample);
   c184 = lbl_80562184;
-  c1C0 = lbl_805621C0;
   v2e4 = f[0x2E4 / 4];
+  c1C0 = lbl_805621C0;
   v2cc = f[0x2CC / 4];
   f[0x220 / 4] = f[0x220 / 4] + (weight * (sample - f[0x220 / 4]));
   c184A488 = c184 * lbl_8055A488;
@@ -1178,8 +1179,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   scalePart = c184A488 * v2e4;
   alt = c1C0A488 * lbl_8055E568;
   scale = lbl_8055E544 * scalePart;
-  weight = ((float (*)(float, float, float, float, float, float, float))fn_801931EC)(
-      arg2, v2cc, c1C0A488, lbl_8055E544, scalePart, c184A488, lbl_8055A488);
+  __repair_weight_1 = ((float (*)(float, float, float, float, float, float, float)) fn_801931EC)(arg2, v2cc, c1C0A488, lbl_8055E544, scalePart, c184A488, lbl_8055A488);
   flag = 1;
   mode = *((int *) (((char *) arg0) + 0x268));
   if ((mode != 0) && (mode != 3))
@@ -1188,17 +1188,17 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   }
   if (flag != 0)
   {
-    weight *= scale;
+    __repair_weight_1 *= scale;
   }
   else
   {
-    weight *= alt;
+    __repair_weight_1 *= alt;
   }
   adjust = lbl_80562144;
   if (arg1 && (*(((unsigned char *) arg0) + 0x14)))
   {
     value = f[2];
-    t = ((weight * lbl_8056215C) + ((float) __fabs(value))) - f[0x274 / 4];
+    t = ((__repair_weight_1 * lbl_8056215C) + ((float) __fabs(value))) - f[0x274 / 4];
     t = (t > adjust) ? (t) : (adjust);
     mul = (value > lbl_80562144) ? (lbl_80562140) : (-lbl_805621A4);
     t = mul * t;
@@ -1206,7 +1206,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   }
   *((int *) (&lim[0])) = 0;
   *((int *) (&lim[1])) = 0;
-  out += adjust + (f[0x220 / 4] * weight);
+  out += adjust + (f[0x220 / 4] * __repair_weight_1);
   high = f[0x144 / 4];
   out += high * f[0x2E8 / 4];
   if (arg1)
@@ -1226,7 +1226,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
     }
   }
   f[0x238 / 4] = out;
-  return out;
+  return (double) out;
 }
 #pragma pop
 
@@ -2919,7 +2919,7 @@ void fn_80196DC4(void *arg0)
     }
     if ((*((u8 *) L.info.e)) != 0)
     {
-      if ((L.cnt.a > 0) && (fn_8019703C(arg0, &L.info) != 0))
+      if ((L.cnt.a > 0) && (considerDriverTargetCandidate(arg0, &L.info) != 0))
       {
         L.cnt.a--;
       }
@@ -3419,13 +3419,17 @@ extern int fn_8019309C(void *, int, signed char);
 #pragma cplusplus on
 void fn_80197BD0(void *arg0, void *arg1)
 {
+int __repair_literal;
+
   float f31 = lbl_8055A488;
   float f30 = 1.1f * lbl_8055A48C;
   int done = 1;
 
   if (*((u8 *) (((char *) arg0) + 0xfc)))
   {
-    if (((*((float *) (((char *) arg0) + 0xec))) < 4.0f) || ((*((int *) (((char *) arg0) + 0x100))) > 1))
+__repair_literal = 1;
+
+    if (((*((float *) (((char *) arg0) + 0xec))) < 4.0f) || ((*((int *) (((char *) arg0) + 0x100))) > __repair_literal))
     {
       int i;
       void *p;

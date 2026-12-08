@@ -1232,7 +1232,7 @@ extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
 /* Debug printf stub for this unit/build: discards formatted output. */
-void DBPrintf_80068D68(const char *fmt, ...) {
+void WPADDbgPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
 
@@ -28977,94 +28977,76 @@ extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
 extern u8 lbl_8031AC98[];
 s32 __InitParams(void *arg0) {
-    f32 temp_f0, temp_f0_2, temp_f0_3, temp_f0_4, temp_f0_5, temp_f0_6;
-    f32 temp_f1, temp_f2, temp_f29, temp_f30, temp_f31, temp_f3, temp_f4;
-    s32 temp_r6, temp_r8, var_r25, var_r27;
-    u32 temp_r0, temp_r4, var_r24;
-    u8 *base;
-    u8 *cfg;
-    void *temp_r3, *temp_r4_2, *temp_r5, *temp_r7, *var_r26, *var_r28;
-
-    temp_r4 = *(u32 *)((u8 *)arg0 + 0x110);
-    base = lbl_8031ABD8;
-    cfg = arg0;
-    if (temp_r4 >= 8U) return 0;
-    temp_f4 = *(f32 *)(cfg + 0x118);
-    if (temp_f4 < lbl_80560D5C || temp_f4 > *(f32 *)(cfg + 0x114)) return 0;
-    if (*(u32 *)(cfg + 0x11C) >= 6U) return 0;
-    if (*(f32 *)(cfg + 0x120) < lbl_80560D5C) return 0;
-    temp_f0 = *(f32 *)(cfg + 0x124);
-    if (temp_f0 < lbl_80560D5C || temp_f0 > lbl_80560D60) return 0;
-    temp_f0_2 = *(f32 *)(cfg + 0x128);
-    if (temp_f0_2 < lbl_80560D5C || temp_f0_2 > lbl_80560D60) return 0;
-    temp_f0_3 = *(f32 *)(cfg + 0x12C);
-    if (temp_f0_3 < lbl_80560D5C || temp_f0_3 > lbl_80560D60) return 0;
-    temp_f3 = *(f32 *)(cfg + 0x130);
-    if (temp_f3 < lbl_80560D5C || temp_f3 > lbl_80560D60) return 0;
-    temp_f0_4 = *(f32 *)(cfg + 0x134);
-    if (temp_f0_4 < lbl_80560D5C || temp_f0_4 > lbl_80560D60) return 0;
-    temp_f0_5 = *(f32 *)(cfg + 0x140);
-    if (temp_f0_5 < lbl_80560D5C || temp_f0_5 > lbl_80560D60) return 0;
-    temp_f0_6 = *(f32 *)(cfg + 0x144);
-    if (temp_f0_6 < lbl_80560D5C || temp_f0_6 > lbl_80560D60) return 0;
-
-    temp_f0 = lbl_80560D58;
-    temp_f2 = lbl_80560D64;
-    var_r27 = 0;
-    temp_f1 = temp_f0 * temp_f4;
-    temp_r8 = temp_r4 * 0xC;
-    temp_r5 = base + 0x60;
-    temp_r7 = base + temp_r8;
-    temp_r6 = *(s32 *)((u8 *)temp_r7 + 8);
-    temp_r4_2 = (u8 *)temp_r5 + temp_r8;
-    *(s32 *)(cfg + 0x18) = temp_r6;
-    *(s32 *)(cfg + 0xC) = temp_r6 - *(s32 *)(base + temp_r8);
-    *(f32 *)(cfg + 0x20) = temp_f3 * *(f32 *)((u8 *)temp_r5 + temp_r8) * temp_f2;
-    *(s32 *)(cfg + 0x10) = temp_r6 - *(s32 *)((u8 *)temp_r7 + 4);
-    *(f32 *)(cfg + 0x24) = temp_f3 * *(f32 *)((u8 *)temp_r4_2 + 4) * temp_f2;
-    *(s32 *)(cfg + 0x14) = temp_r6 - *(s32 *)((u8 *)temp_r7 + 8);
-    *(s32 *)(cfg + 0x38) = var_r27;
-    *(f32 *)(cfg + 0x28) = temp_f3 * *(f32 *)((u8 *)temp_r4_2 + 8) * temp_f2;
-    *(u32 *)(cfg + 0x3C) = __cvt_fp2unsigned(temp_f1);
-
-    var_r26 = cfg;
-    temp_f29 = lbl_80560D90;
-    var_r28 = base + 0xC0;
-    temp_f30 = lbl_80560D78;
-    var_r24 = 0;
-    temp_f31 = lbl_80560D58;
-    var_r25 = 0;
-    do {
-        *(s32 *)((u8 *)var_r26 + 0x68) = var_r27;
-        temp_r0 = *(u32 *)((u8 *)var_r28 + (*(u32 *)(cfg + 0x11C) << 5) + var_r25);
-        *(u32 *)((u8 *)var_r26 + 0x74) = temp_r0;
-        var_r24 += 1;
-        var_r25 += 4;
-        temp_f0 = *(f32 *)(cfg + 0x120);
-        *(f32 *)((u8 *)var_r26 + 0x8C) = (f32)fn_8002EFBC(lbl_80560D80,
-            (temp_f30 * (f32)temp_r0) / (temp_f31 * temp_f0));
-        var_r26 = (u8 *)var_r26 + 4;
-    } while (var_r24 < 3U);
-
-    *(s32 *)(cfg + 0xB0) = 0;
-    temp_r3 = (u8 *)var_r28 + (*(u32 *)(cfg + 0x11C) << 5);
-    temp_f1 = lbl_80560D60 - *(f32 *)(cfg + 0x128);
-    *(s32 *)(cfg + 0xB8) = *(s32 *)((u8 *)temp_r3 + 0xC);
-    *(s32 *)(cfg + 0xB4) = 0;
-    *(s32 *)(cfg + 0xBC) = *(s32 *)((u8 *)temp_r3 + 0x10);
-    *(s32 *)(cfg + 0xD4) = 0;
-    *(s32 *)(cfg + 0xE0) = *(s32 *)((u8 *)temp_r3 + 0x14);
-    *(s32 *)(cfg + 0xD8) = 0;
-    *(s32 *)(cfg + 0xE4) = *(s32 *)((u8 *)temp_r3 + 0x18);
-    *(s32 *)(cfg + 0xDC) = 0;
-    *(s32 *)(cfg + 0xE8) = *(s32 *)((u8 *)temp_r3 + 0x1C);
-    *(f32 *)(cfg + 0xF8) = *(f32 *)(cfg + 0x124);
-    *(f32 *)(cfg + 0x108) = temp_f1;
-    if (temp_f1 > lbl_80560D88) *(f32 *)(cfg + 0x108) = lbl_80560D88;
-    *(f32 *)(cfg + 0xFC) = lbl_80560D5C;
-    *(f32 *)(cfg + 0x100) = lbl_80560D5C;
-    *(f32 *)(cfg + 0x104) = lbl_80560D5C;
-    return 1;
+  f32 temp_f0_3, temp_f0_4, temp_f0_5, temp_f0_6;
+  f32 temp_f1, temp_f3, temp_f4;
+  s32 temp_r6, temp_r8;
+  u32 temp_r0, temp_r4, var_r24;
+  u8 *base;
+  u8 *cfg;
+  u8 *temp_r3, *temp_r4_2, *temp_r5, *temp_r7, *var_r26, *var_r28;
+  temp_r4 = *(u32 *)((u8 *)arg0 + 0x110);
+  base = lbl_8031ABD8;
+  cfg = (u8 *)arg0;
+  if (temp_r4 >= 8U) return 0;
+  temp_f4 = *(f32 *)(cfg + 0x118);
+  if (temp_f4 < 0.0f || temp_f4 > *(f32 *)(cfg + 0x114)) return 0;
+  if (*(u32 *)(cfg + 0x11C) >= 6U) return 0;
+  if (*(f32 *)(cfg + 0x120) < 0.0f) return 0;
+  if ((*(f32 *)(cfg + 0x124)) < 0.0f || (*(f32 *)(cfg + 0x124)) > 1.0f) return 0;
+  if ((*(f32 *)(cfg + 0x128)) < 0.0f || (*(f32 *)(cfg + 0x128)) > 1.0f) return 0;
+  temp_f0_3 = *(f32 *)(cfg + 0x12C);
+  if (temp_f0_3 < 0.0f || temp_f0_3 > 1.0f) return 0;
+  temp_f3 = *(f32 *)(cfg + 0x130);
+  if (temp_f3 < 0.0f || temp_f3 > 1.0f) return 0;
+  temp_f0_4 = *(f32 *)(cfg + 0x134);
+  if (temp_f0_4 < 0.0f || temp_f0_4 > 1.0f) return 0;
+  temp_f0_5 = *(f32 *)(cfg + 0x140);
+  if (temp_f0_5 < 0.0f || temp_f0_5 > 1.0f) return 0;
+  temp_f0_6 = *(f32 *)(cfg + 0x144);
+  if (temp_f0_6 < 0.0f || temp_f0_6 > 1.0f) return 0;
+  temp_r8 = temp_r4 * 0xC;
+  temp_r5 = base + 0x60;
+  temp_r7 = base + temp_r8;
+  temp_r6 = *(s32 *)(temp_r7 + 8);
+  temp_r4_2 = temp_r5 + temp_r8;
+  *(s32 *)(cfg + 0x18) = temp_r6;
+  *(s32 *)(cfg + 0xC) = temp_r6 - *(s32 *)(base + temp_r8);
+  *(f32 *)(cfg + 0x20) = temp_f3 * *(f32 *)(temp_r5 + (u32)temp_r8) * 0.6f;
+  *(s32 *)(cfg + 0x10) = temp_r6 - *(s32 *)(temp_r7 + 4);
+  *(f32 *)(cfg + 0x24) = temp_f3 * *(f32 *)(temp_r4_2 + 4) * 0.6f;
+  *(s32 *)(cfg + 0x14) = temp_r6 - *(s32 *)(temp_r7 + 8);
+  *(f32 *)(cfg + 0x28) = temp_f3 * *(f32 *)(temp_r4_2 + 8) * 0.6f;
+  *(s32 *)(cfg + 0x38) = 0;
+  *(u32 *)(cfg + 0x3C) = (u32)(32000.0f * temp_f4);
+  var_r26 = cfg;
+  var_r28 = base + 0xC0;
+  for (var_r24 = 0; var_r24 < 3U; var_r24++)
+  {
+    *(s32 *)(var_r26 + 0x68) = 0;
+    temp_r0 = *(u32 *)(var_r28 + (*(u32 *)(cfg + 0x11C) << 5) + var_r24 * 4);
+    *(u32 *)(var_r26 + 0x74) = temp_r0;
+    *(f32 *)(var_r26 + 0x8C) = (f32)fn_8002EFBC(10.0, (-3.0f * (f32)temp_r0) / (32000.0f * (*(f32 *)(cfg + 0x120))));
+    var_r26 += 4;
+  }
+  *(s32 *)(cfg + 0xB0) = 0;
+  temp_r3 = base + 0xC0 + (*(u32 *)(cfg + 0x11C) << 5);
+  *(s32 *)(cfg + 0xB8) = *(s32 *)(temp_r3 + 0xC);
+  *(s32 *)(cfg + 0xB4) = 0;
+  *(s32 *)(cfg + 0xBC) = *(s32 *)(temp_r3 + 0x10);
+  *(s32 *)(cfg + 0xD4) = 0;
+  *(s32 *)(cfg + 0xE0) = *(s32 *)(temp_r3 + 0x14);
+  *(s32 *)(cfg + 0xD8) = 0;
+  *(s32 *)(cfg + 0xE4) = *(s32 *)(temp_r3 + 0x18);
+  *(s32 *)(cfg + 0xDC) = 0;
+  *(s32 *)(cfg + 0xE8) = *(s32 *)(temp_r3 + 0x1C);
+  *(f32 *)(cfg + 0xF8) = *(f32 *)(cfg + 0x124);
+  temp_f1 = 1.0f - *(f32 *)(cfg + 0x128);
+  *(f32 *)(cfg + 0x108) = temp_f1;
+  if (temp_f1 > 0.95f) *(f32 *)(cfg + 0x108) = 0.95f;
+  *(f32 *)(cfg + 0xFC) = 0.0f;
+  *(f32 *)(cfg + 0x100) = 0.0f;
+  *(f32 *)(cfg + 0x104) = 0.0f;
+  return 1;
 }
 
 /* Default AXFX allocation hook: allocate `size` bytes from the current OS heap. */

@@ -133,7 +133,7 @@ int fn_802E6CA8(void)
   flags[5] = 0; flags[6] = 0; flags[7] = 0; flags[8] = 0; flags[9] = 0;
   success = 0;
   readError = 0;
-  if (fn_802E8D8C((void *) lbl_8055D200, allocation, size) == 0)
+  if (rmemcardReadFile((void *) lbl_8055D200, allocation, size) == 0)
   {
     Abend_Log(messages + 0x50);
     readError = 1;
@@ -264,7 +264,7 @@ int fn_802E6CA8(void)
     }
     else
     {
-      fn_802E6FBC();
+      writeMemCardSaveImage();
     }
   }
   return 0;

@@ -102,7 +102,7 @@ extern s32 fn_8002F37C(void *, void *, s32, s32);
 extern void fn_8016B4FC(void *);
 extern s32 fn_802BAA68(s32, void *);
 extern void fn_8016CDE0(void *);
-extern void *fn_8016C168(void *, s32);
+extern void *destroyObjectWithChildren(void *, s32);
 extern void *fn_8016C29C(void *, int);
 extern int fn_8016C25C(int, int);
 extern f32 lbl_80561984;
@@ -544,7 +544,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
     /* Destructor of the ring-challenge controller (vtable gRingChallengeControllerVtbl, third
      * slot): gives back the "mapgems.art" set, destroys the seven sound effects,
      * frees the ring-set and gem lists -- the ring-set list's per-set objects
-     * first running their destructor fn_8016C168 -- releases the obstacle table,
+     * first running their destructor destroyObjectWithChildren -- releases the obstacle table,
      * unlinks the object from the dispatch list and, with freeFlag > 0, frees
      * the object itself. */
     if (object != 0) {
@@ -568,7 +568,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         /* the ring-set list: destroy its per-set objects, then the record */
         list = self->ringSetList;
         if (list != 0) {
-            ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)list + 0xC), fn_8016C168);
+            ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)list + 0xC), destroyObjectWithChildren);
             if (list != 0) { /* entries, count and flag of the record */
                 *(s32 *)list = 0;
                 *((s32 *)list + 1) = 0;
@@ -602,7 +602,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
 
 #pragma cplusplus reset
 
-void *fn_8016C168(void *arg0, s32 arg1) {
+void *destroyObjectWithChildren(void *arg0, s32 arg1) {
     void *child;
     void *child2;
 
@@ -1011,7 +1011,7 @@ s32 fn_8016CD4C(void *arg0) {
 
 /* Builds an "rc_object_files" set: allocates count entries of 0x14 bytes behind
  * the runtime's 0x10-byte array header and has the array constructor
- * fn_8002F37C build each one with fn_8016CDE0 (fn_8016C168 is what takes an
+ * fn_8002F37C build each one with fn_8016CDE0 (destroyObjectWithChildren is what takes an
  * entry apart again), then points the 0x10-byte container operatorNew just
  * allocated at them: data/data2 the entries, count how many there are and
  * index the next one fn_8016CD4C hands out. */
@@ -1021,7 +1021,7 @@ void *fn_8016CD68(void *container, s32 count, s32 allocName) {
     s32 size = count * 0x14;
     void *buffer = (void *)operatorNewArray(size + 0x10, allocName);
     temp = ((s32 (*)(void *, void *, void *, s32, s32))fn_8002F37C)(
-        buffer, fn_8016CDE0, fn_8016C168, 0x14, count);
+        buffer, fn_8016CDE0, destroyObjectWithChildren, 0x14, count);
     list->data = temp;
     list->data2 = temp;
     list->count = count;
@@ -1418,7 +1418,7 @@ extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma opt_common_subs off
 /* Destroy the ring challenge master object: release its models, entries and
    resources, then free it when shouldDelete > 0. Returns the object. */
-extern "C" void *destroyRingChallengeMasterObject(void *master, s32 shouldDelete) {
+extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
  class VObj { public: virtual void destroy(int); };
  struct List { void *vtable; VObj **items; s32 count; };
  VObj *oldModel; VObj *object; s32 itemOffset, itemIndex;
@@ -1453,7 +1453,7 @@ object = *(VObj **)((u8 *)master + 0x8C); if (object != 0) { if (object != 0) ob
 object = *(VObj **)((u8 *)master + 0x90); if (object != 0) { if (object != 0) object->destroy(1); }
 object = *(VObj **)((u8 *)master + 0x94); if (object != 0) { if (object != 0) object->destroy(1); }
    object = *(VObj **)((u8 *)master + 0x48);
-   if (object != 0) { ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)object + 0xC), fn_8016C168); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
+   if (object != 0) { ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)object + 0xC), destroyObjectWithChildren); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    object = *(VObj **)((u8 *)master + 0x4C);
    if (object != 0) { fn_80128670(*(s32 *)((u8 *)object + 0xC)); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    if ((u8 *)master + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)master + 0x44));

@@ -148,7 +148,6 @@ extern "C" int fn_802044E8(void) {
  char *area, *entry;
  int start, count, result, end, i;
  float step;
- int temp;
  fn_80230B5C(matrix);
  DrawList_loadMatrix(matrix);
  setCameraProjection(lbl_80563168, lbl_80563170, lbl_80563188);
@@ -161,21 +160,20 @@ extern "C" int fn_802044E8(void) {
    c = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B438);
    area = (char *)((Gui80204 *)lbl_8055ED44)->v3(lbl_8055B440);
    if (a && b && c && area) {
-    temp = a->color;
-    normal = temp; selected = b->color;
+    normal = a->color; selected = b->color;
     fn_802043B0(&normal); fn_802043B0(&selected);
     step = b->y - a->y;
     count = (int)(*(float *)(area+0x14)/step);
     label.unk_0x0=a->unk_0x0;
-    { int t1=a->unk_0x4; int t2=*(int *)&a->y; label.unk_0x4=t1; *(int *)&label.y=t2; }
-    label.unk_0xc=a->unk_0xc; label.unk_0x10=a->unk_0x10; label.unk_0x14=a->unk_0x14; label.color=a->color; label.unk_0x1c=a->unk_0x1c;
-    start = lbl_8055ED40 - lbl_8055ED40 % count;
+    { int t1=a->unk_0x4; int t2=*(int *)&a->y; *(int *)&label.y=t2; label.unk_0x4=t1; }
+    label.unk_0xc=a->unk_0xc; label.unk_0x10=a->unk_0x10; label.unk_0x14=a->unk_0x14; label.color=a->color; start = lbl_8055ED40 - lbl_8055ED40 % count;
+    label.unk_0x1c=a->unk_0x1c;
     value.unk_0x0=c->unk_0x0;
     { int t1=c->unk_0x4; int t2=*(int *)&c->y; value.unk_0x4=t1; *(int *)&value.y=t2; }
     value.unk_0xc=c->unk_0xc; value.unk_0x10=c->unk_0x10; value.unk_0x14=c->unk_0x14; value.color=c->color; value.unk_0x1c=c->unk_0x1c;
     entry = lbl_80488BD0 + start*0x18;
     end = start + count;
-    for (i=start; i<end && i<lbl_8055ED3C; ++i,entry+=0x18) {
+    for (i=start; i<end && i<lbl_8055ED3C; entry+=0x18,++i) {
      if (i==lbl_8055ED40) label.color=value.color=selected;
      else label.color=value.color=normal;
      hudSetEntryText(&label,lbl_8055B448,*(char **)entry);

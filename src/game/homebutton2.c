@@ -29,7 +29,7 @@ void PumpSystemTasks(void);
   void boundedSprintf(void *, s32, void *, s32);
   s32 FileLookup(void *);
   void Abend_Panic(void *, void *);
-  s32 fn_802E37C4(s32);
+  s32 getFileSize(s32);
   void fn_801282EC(s32);
   s32 operatorNewArray(s32, void *);
   void fn_802E3804(s32, s32, s32);
@@ -44,18 +44,18 @@ s32 HomeMenu_isWidescreen(void) {
 s32 fn_802EC4E8(s32 arg0) {
     char sp10[0x40];
     char *base = lbl_8034E9E0;
-    s32 sp8;
     s32 temp_r30;
+    s32 sp8;
     s32 temp_r31;
     ((void (*)(void *, s32, void *, ...))boundedSprintf)(sp10, 0x40, base, arg0);
-    sp8 = fn_802E36D8(sp10);
+    sp8 = FileLookup(sp10);
     if (sp8 == -1)
         ((void (*)(void *, ...))Abend_Panic)(base + 0x10, sp10);
-    temp_r30 = fn_802E37C4(sp8);
+    temp_r30 = getFileSize(sp8);
     fn_801282EC(0x20);
-    temp_r31 = fn_8012850C(temp_r30, base + 0x28);
+    temp_r31 = operatorNewArray(temp_r30, base + 0x28);
     fn_802E3804(sp8, temp_r31, temp_r30);
-    fn_802E3734(&sp8);
+    closeFileHandle(&sp8);
     return temp_r31;
 }
 #pragma dont_inline reset
@@ -75,7 +75,7 @@ extern void *memset(void *, int, unsigned int);
 extern void boundedSprintf(void *, s32, void *, s32);
 extern s32 FileLookup(void *);
 extern void Abend_Panic(void *, void *);
-extern s32 fn_802E37C4(s32);
+extern s32 getFileSize(s32);
 extern void fn_801282EC(s32);
 extern s32 operatorNewArray(s32, void *);
 extern void fn_802E3804(s32, s32, s32);

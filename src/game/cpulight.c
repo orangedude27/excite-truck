@@ -843,13 +843,13 @@ void fn_802DC8B4(void)
       }
       data = ((void *(*)(void *)) fn_802DC628)(*((void **) (lbl_804DB480 + 0x214)));
       n = *((int *) (lbl_804DB480 + 4));
+      temp_f29 = lbl_80565040;
       colorOut = colors;
+      temp_f30 = lbl_8056504C;
+      temp_f31 = lbl_80565044;
       coordOut = coords;
       i = 0;
       byteOffset = 0;
-      temp_f29 = lbl_80565040;
-      temp_f30 = lbl_8056504C;
-      temp_f31 = lbl_80565044;
       while (i < n)
       {
         unsigned char *r = (*((unsigned char **) lbl_804DB480)) + byteOffset;

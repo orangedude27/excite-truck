@@ -58,7 +58,7 @@ extern "C" void *AIRegisterDMACallback(void *);
 extern "C" void AXRegisterAuxACallback(int, int);
 extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
-extern "C" void AxManagerShutdownEffect(void *, int);
+extern "C" void axManagerShutdownEffect(void *, int);
 extern "C" void Stop__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void **);
@@ -774,9 +774,9 @@ extern "C" void fn_800E2F84(void *self)
   if ((*((unsigned char *) (base + 0x6C30))) != 0)
   {
     AIRegisterDMACallback(*((void **) (base + 0x6C2C)));
-    AxManagerShutdownEffect(self, 0);
-    AxManagerShutdownEffect(self, 1);
-    AxManagerShutdownEffect(self, 2);
+    axManagerShutdownEffect(self, 0);
+    axManagerShutdownEffect(self, 1);
+    axManagerShutdownEffect(self, 2);
     AXRegisterAuxACallback(*((int *) (base + 0x6CF0)), *((int *) (base + 0x6CFC)));
     AXRegisterAuxBCallback(*((int *) (base + 0x6CF4)), *((int *) (base + 0x6D00)));
     AXRegisterAuxCCallback(*((int *) (base + 0x6CF8)), *((int *) (base + 0x6D04)));
@@ -972,7 +972,7 @@ extern "C" void fn_800E3228(void *arg0)
         limit = *((volatile int *) (entry + 0x6C74));
         if (limit <= value)
         {
-          AxManagerShutdownEffect(arg0, i);
+          axManagerShutdownEffect(arg0, i);
         }
         changed = 1;
       }
@@ -1559,7 +1559,7 @@ extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
 #pragma optimization_level 3
-extern "C" void AxManagerShutdownEffect(void *manager, int bus) {
+extern "C" void axManagerShutdownEffect(void *manager, int bus) {
     /* AxManager::ShutdownEffect: shut down every effect on one aux bus's FxList
      * (FxBase's third virtual slot is Shutdown), clear the list, then unregister
      * that bus's aux callback.  The bounds assert is GetEffectList's, AxManager.h:189. */

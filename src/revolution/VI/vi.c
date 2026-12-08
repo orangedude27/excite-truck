@@ -1066,6 +1066,7 @@ void fn_80059D90(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 p
     u16 actualAcv;
     u16 c;
     u16 d;
+    u16 reg0;
 
     if ((regs[54] & 1) != 0) {
         c = 1;

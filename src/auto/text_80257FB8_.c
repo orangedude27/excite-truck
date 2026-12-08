@@ -129,14 +129,14 @@ void fn_8025812C(void) {
     args.entries[2].flags = 1;
     args.entries[2].id = 0;
 
-    args.entries[3].type = 0;
     args.entries[3].label = &lbl_8055C248;
+    args.entries[3].type = 0;
     args.entries[3].value = 0;
-    args.entries[3].flags = 2;
+    args.entries[4].label = &lbl_8055C250;
     args.entries[3].id = 0;
 
     args.entries[4].type = 0;
-    args.entries[4].label = &lbl_8055C250;
+    args.entries[3].flags = 2;
     args.entries[4].value = 0;
     args.entries[4].flags = 3;
     args.entries[4].id = 0;

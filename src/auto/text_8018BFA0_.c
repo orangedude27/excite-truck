@@ -785,7 +785,7 @@ void fn_8018CB3C(char *arg0) {
 extern float lbl_80561FC8, lbl_80561FCC, lbl_80561FD8, lbl_80561FDC, lbl_80561FE0, lbl_80561FE4, lbl_80561FE8, lbl_8055E460;
 extern float lbl_80561FD0, lbl_80561FD4;
 __declspec(section ".data") extern float lbl_80558DC4;
-#pragma push
+#pragma scheduling 603
 void fn_8018DA5C(char *arg0, char *arg1)
 {
   char *p = arg0;
@@ -828,14 +828,13 @@ void fn_8018DA5C(char *arg0, char *arg1)
       float dist;
       float t;
       char *entry = (*((char **) (((char *) arg0) + 0x26c))) + (n * 0x34);
-      float ey = *((float *) (((char *) entry) + 0x24));
       float ez = *((float *) (((char *) entry) + 0x28));
       vec.x = cached;
       dist = (float) fabs(ez);
       t = dist - 0.7f;
-      vec.x = 0.0f + (scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x20))) * t)));
-      vec.y = 0.0f + (scale * ((-0.3f) * (ey * t)));
-      vec.z = 0.0f + (((-0.5f) * ez) * scale);
+      vec.x += scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x20))) * t));
+      vec.y = cached + (scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x24))) * t)));
+      vec.z = cached + (((-0.5f) * ez) * scale);
       t = 3.0f - dist;
       if (cached > t)
       {
@@ -855,15 +854,16 @@ void fn_8018DA5C(char *arg0, char *arg1)
 
   }
   *((int *) (((char *) arg1) + 0x29c)) |= *((int *) (((char *) arg0) + 0x1e40));
-  *((int *) (((char *) arg1) + 0xa78)) = 0;
   {
     typedef struct { float m[9]; } Mtx33_8018;
     typedef struct { Mtx33_8018 rot; Vec_8018 pos; } Transform8018;
     float blend = lbl_8055E460;
     float one = 1.0f;
-    char *entry = arg0 + 0x152c;
     char *table = (char *) lbl_80332840;
-    for (n = 0; n < 17; n++, entry += 0x80, table += 0x40)
+    char *entry = arg0 + 0x152c;
+    int i;
+    *((int *) (((char *) arg1) + 0xa78)) = 0;
+    for (i = 0; i < 17; i++, table += 0x40, entry += 0x80)
     {
       int state;
       if (!(*((int *) (((char *) entry) + 0))))
@@ -892,9 +892,9 @@ void fn_8018DA5C(char *arg0, char *arg1)
         else
         {
           Transform8018 tmp;
-          float *a = (float *) (entry + 0x18);
-          float *b = (float *) (entry + 0x48);
           float *d = tmp.rot.m;
+          float *b = (float *) (entry + 0x48);
+          float *a = (float *) (entry + 0x18);
           int k;
           for (k = 0; k < 12; k++)
           {
@@ -910,7 +910,6 @@ void fn_8018DA5C(char *arg0, char *arg1)
 
   }
 }
-#pragma pop
 extern float PSVECMag(void *);
 extern void PSVECNormalize(float *, float *);
 extern float lbl_80561F74, lbl_80561F88, velocityDamping;
@@ -1893,9 +1892,9 @@ void fn_8018F538(void *arg0, void *arg1) {
     int word;
     int i;
 
-    src = (unsigned char *)arg0;
+    src = (unsigned char *)arg0 + 0;
     lower = *(volatile float *)&lbl_80561F88;
-    dst = (unsigned char *)arg1;
+    dst = (unsigned char *)arg1 + 0;
     first = *(float *)(src + 0x2690);
     upper = *(volatile float *)&lbl_80561F74;
     i = 0;

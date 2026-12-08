@@ -119,8 +119,8 @@ f32 fn_80134B58(f32 *, f32);                     /* value set for this key, or t
 
 #pragma scheduling on
 void *fn_8013A264(void *arg0) {
-    register u8 *base = (u8 *)lbl_8032C118;
-    *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58((f32 *)&base[0], 1.0f);
+    u8 *base = (u8 *)lbl_8032C118;
+    *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58((f32 *)(base + 0u), 1.0f);
     *(f32 *)((u8 *)arg0 + 8) = fn_80134B58((f32 *)(base + 0x10), 1.0f);
     *(f32 *)((u8 *)arg0 + 0x10) = fn_80134B58((f32 *)(base + 0x20), 1.0f);
     {

@@ -12,7 +12,7 @@ static inline void init_obj_8001971C(struct OBJ_8001971C *o) { o->f8 = 0x20; o->
 void fn_8001971C(void) {
     char *base = (char *)&lbl_80357E00;
     struct OBJ_8001971C *o1, *o2;
-    fn_8000D838(&lbl_8055D580);
+    do { fn_8000D838(&lbl_8055D580); } while (0);
     o1 = (struct OBJ_8001971C *)(base + 0xC);
     *(char **)(base + 0xC) = (char *)o1 + 0xC;
     init_obj_8001971C(o1);

@@ -687,9 +687,9 @@ outer_body:
                      *(int *)((char *)object + 0x14) * 0xC + 0x24) =
                 archiveIndex;
             {
-                register int tableOffset = 0;
-                register int tableIndex = 0;
-                register void *table = lbl_8055F28C;
+                int tableOffset = 0;
+                int tableIndex = 0;
+                void *table = lbl_8055F28C;
                 int tableCount = *(int *)((char *)table + 4);
                 while (tableIndex < tableCount) {
                     int temp;

@@ -389,7 +389,7 @@ void fn_801381B4(void *arg0)
 
   fn_80138434(base + 0x1C);
   fn_80138434(base + 0x20);
-  fn_80137D58(*((void **) (base + 0x1C)), (int) base);
+  byteSwapLoadedNode(*((void **) (base + 0x1C)), (int) base);
   for (mode = 0; mode < 3; mode++)
   {
     found = 0;
@@ -399,7 +399,7 @@ void fn_801381B4(void *arg0)
       if (node[0x34] == mode)
       {
         found = 1;
-        do { do { do { fn_80137D58(node, (int) base); } while (0); } while (0); } while (0);
+        do { do { do { byteSwapLoadedNode(node, (int) base); } while (0); } while (0); } while (0);
       }
       else
         if (found != 0)
@@ -419,7 +419,7 @@ void fn_801381B4(void *arg0)
   {
     while (node[0x34] == 3)
     {
-      fn_80137D58(node, (int) base);
+      byteSwapLoadedNode(node, (int) base);
       node = *((unsigned char **) (node + 0x14));
     }
 

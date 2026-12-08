@@ -30,8 +30,8 @@ int PackArgs(void* base, int count, char** args, int unused) {
     char* str;
     char* strings;
     char* table;
-    int original;
     unsigned int copied;
+    int original;
     memset(base, 0, 0x2000);
     if (count == 0) {
         *(int*)((char*)base + 8) = 0;

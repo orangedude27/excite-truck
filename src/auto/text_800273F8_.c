@@ -1,9 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef unsigned int u32;
-typedef unsigned char u8;
-typedef int s32;
+#include "types.h"
+
 extern u32 __pformatter_800269DC(void *, void **, const char *, void *);
 extern void __StringWrite(void);
 /* Format into an unbounded string buffer (no size limit) and return the number

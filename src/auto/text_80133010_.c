@@ -85,7 +85,7 @@ typedef struct OptionTable {
 //                  copied back over the table after the card's data is loaded
 //   lbl_8055E080 - how many of those entries there are (fn_80133024 zeroes it)
 //   lbl_8042F718 - 8 {name, call-back} slots (fn_8013365C adds one,
-//                  fn_801336E0 clears one, fn_80133144 complains about the ones
+//                  releaseCallbackSlot clears one, fn_80133144 complains about the ones
 //                  still set at shutdown); each call-back is run after the
 //                  options have been reloaded so its module reads them again
 
@@ -337,7 +337,7 @@ int fn_8013365C(int name, int callback) {
 }
 
 #pragma scheduling invalid_target
-void fn_801336E0(int arg0, int arg1)
+void releaseCallbackSlot(int arg0, int arg1)
 {
   int offset = arg0 * 8;
   int *entry = (0, &lbl_8042F718[arg0 * 2]);
@@ -352,8 +352,7 @@ void fn_801336E0(int arg0, int arg1)
   entry[1] = 0;
 }
 #pragma push
-#pragma processor 750
-#pragma scheduling on
+#pragma scheduling 603
 int fn_80133780(void *arg0, void *arg1)
 {
   int result = (*((int *) (((char *) arg0) + 4))) - (*((int *) (((char *) arg1) - ((-4) & 0xFFFF))));
@@ -380,9 +379,9 @@ void fn_801337C8(void) {
     qsort(table->entries, table->count, sizeof(OptionEntry), fn_80133780);
 }
 #pragma scheduling on
-__declspec(section ".data") extern int lbl_802FE850;
+__declspec(section ".data") extern int __current_locale;
 static inline int is_line_space(int c) {
-    int table = *(int *)((char *)&lbl_802FE850 + 0x38);
+    int table = *(int *)((char *)&__current_locale + 0x38);
     return (c < 0 || c >= 256) ? 0 :
         (*(unsigned short *)(*(int *)(table + 8) + c * 2) & 0x100);
 }
@@ -400,7 +399,7 @@ char *fn_801337E4(char *str) {
     char *p = str;
     unsigned char byte;
     int c;
-    int ctypeTable = *(int *)((char *)&lbl_802FE850 + 0x38);
+    int ctypeTable = *(int *)((char *)&__current_locale + 0x38);
     while ((byte = *p, c = (signed char)byte) && ((c < 0 || c >= 0x100) ? 0 : (*(unsigned short *)(*(int *)(ctypeTable + 8) + c * 2) & 0x100)))
         p++;
     return p;
@@ -424,7 +423,7 @@ check_invalid:
     if (invalid != 0)
         isDigit = 0;
     else {
-        ctypeTable = *(int *)((char *)&lbl_802FE850 + 0x38);
+        ctypeTable = *(int *)((char *)&__current_locale + 0x38);
         isDigit = (*(unsigned short *)(*(int *)(ctypeTable + 8) + (c * 2)) & 8);
     }
     if (isDigit != 0)
@@ -449,7 +448,7 @@ check_invalid:
     if (isnum != 0)
         isDigit = 0;
     else {
-        isDigit = *(unsigned short *)(*(int *)((ctypeTable = *(int *)((char *)&lbl_802FE850 + 0x38)) + 8) + (c << 1)) & 8;
+        isDigit = *(unsigned short *)(*(int *)((ctypeTable = *(int *)((char *)&__current_locale + 0x38)) + 8) + (c << 1)) & 8;
     }
     if (isDigit != 0 || *p == '-')
         return atoi(p);
@@ -460,35 +459,49 @@ extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-float optionStringToFloat(const char *arg0) {
-    char *p = fn_801337E4((char *)arg0);
-    unsigned char c = *p;
-    int value = 0;
-    int ch = (signed char)c;
+float optionStringToFloat(const char *arg0)
+{
+  char *p = fn_801337E4((char *) arg0);
+  unsigned int c = *p;
+  register int ch = (signed char) c;
+  register int value = 0;
+  if (ch < 0)
+  {
+    goto set_invalid;
+  }
+  if (ch < 0x100)
+  {
+    goto check_invalid;
+  }
+  set_invalid:
+  value = 1;
 
-    if (ch < 0)
-        goto set_invalid;
-    if (ch < 0x100)
-        goto check_invalid;
-set_invalid:
-    value = 1;
-check_invalid:
-    switch (value) {
+  check_invalid:
+  switch (value)
+  {
     case 0:
-        goto lookup;
+      goto lookup;
+
     default:
-        value = 0;
-        goto test_char;
-    }
-lookup:
-    {
-        int table = *(int *)((char *)&lbl_802FE850 + 0x38);
-        value = *(unsigned short *)(*(int *)(table + 8) + ch * 2) & 8;
-    }
-test_char:
-    if (value || (unsigned char)(c - 0x2d) <= 1)
-        return (float)atof(p);
-    return (float)(unsigned int)optionStringToBool(p);
+      value = 0;
+      goto test_char;
+
+  }
+
+
+  lookup:
+  {
+    int table = *((int *) (((char *) (&__current_locale)) + 0x38));
+    value = (*((unsigned short *) ((*((int *) (table + 8))) + (ch * 2)))) & 8;
+  }
+
+  test_char:
+  if (value || (((unsigned char) (c - 0x2d)) <= 1))
+  {
+    return (float) atof(p);
+  }
+
+  return (float) ((unsigned int) optionStringToBool(p));
 }
 #pragma opt_propagation off
 /* Read one line from the text at *srcPtr into dst for readOptionsFile's BOPT parser: skip leading whitespace (ctype table bit 0x100), copy up to dstCapacity-1 bytes until CR/LF, NUL-terminate, advance the source cursor, and return whether any bytes were copied. */
@@ -501,7 +514,7 @@ int fn_80133A08(char **srcPtr, int srcRemaining, char *dst, int dstCapacity) {
     char *dstLimit;
     src = *srcPtr;
     dstLimit = dst + dstCapacity - 1;
-    ctypeTable = *(int *)((char *)&lbl_802FE850 + 0x38);
+    ctypeTable = *(int *)((char *)&__current_locale + 0x38);
     dstStart = dst;
     srcEnd = src + srcRemaining;
     while (src < srcEnd && ((ch = (signed char)*src, outOfRange = (ch < 0 || ch >= 256), isSpace = outOfRange ? 0 : (*(unsigned short *)(*(int *)(ctypeTable + 8) + ch * 2) & 0x100), isSpace)))

@@ -4827,7 +4827,7 @@ extern "C" void *__dt__Q36nw4hbm3snd11SoundPlayerFv(void *arg0, s32 arg1) {
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)arg0 + 0xC, 0);
         if (arg0)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(arg0, 0);
-        if (0 < arg1)
+        if (arg1 > 0)
             ((void (*)(void *))fn_80128668)(arg0);
     }
     return arg0;

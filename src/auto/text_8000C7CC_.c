@@ -516,7 +516,6 @@ extern "C" void fn_8000C964(void) {
 class Dummy { public: virtual void *f2(); virtual s32 *get3(const char *); virtual void *f4(); virtual s32 *get5(const char *); };
 struct Info { u32 a, b, c, d; f32 e; u32 f, g, h; };
 struct Update { u32 value, x, y, flags; f32 z, w; u32 color; };
-struct Base { u8 pad[0x40]; s32 entry[1]; };
 f32 matrix[12];
 char name0[0x20], name1[0x20];
 struct Info item;
@@ -526,7 +525,6 @@ u8 alpha;
 f32 baseVal, scale, factor, selectedVal;
 f32 temp_f0, temp_f1, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, temp_f7;
 s32 temp_r8, drawMode;
-register int addr;
 register u8 *base = lbl_802FC058;
 register s32 *labelp;
 register s32 i, selected;
@@ -538,7 +536,7 @@ fn_800109E4(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
 if (lbl_8055D414 != 0) {
 labels[0] = lbl_80560210;
 labels[1] = lbl_80560214;
-setUiText(lbl_8055D414, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((Base *)base)->entry[lbl_8055D400]));
+setUiText(lbl_8055D414, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((s32 *)(base + 0x40))[lbl_8055D400]));
 setUiText(lbl_8055D414, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
 factor = lbl_80560234;
 labelp = labels;
@@ -546,8 +544,7 @@ scale = lbl_80560238;
 i = 0;
 baseVal = lbl_80560218;
 do {
-addr = (int)lbl_802FC058;
-boundedSprintf(name0, 0x20, (char *)(addr + 0x94), i + 1);
+boundedSprintf(name0, 0x20, (char *)(base + 0x94), i + 1);
 boundedSprintf(name1, 0x20, lbl_80558A74, i + 1);
 obj = ((Dummy *)lbl_8055D414)->get3(name1);
 selected = 0;
@@ -562,26 +559,26 @@ obj = ((Dummy *)lbl_8055D414)->get5(name0);
 if (obj != 0) {
 if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
 drawMode = ((-selected | selected) >> 31) + 2;
-addr = (int)lbl_802FC058;
-((void (*)(void *, void *, const char *, s32))fn_80147940)(lbl_8055D414, obj, (char *)(addr + 0xA4), drawMode);
+((void (*)(void *, void *, const char *, s32))fn_80147940)(lbl_8055D414, obj, (char *)(base + 0xA4), drawMode);
 if (selected != 0) {
 out.value = obj[0]; out.x = obj[1]; out.y = obj[2]; out.flags = obj[3]; out.z = ((f32 *)obj)[4];
 temp_f0 = baseVal + selectedVal;
+temp_f4 = *(f32 *)&out.x;
 temp_f2 = *(f32 *)&out.y;
 temp_f1 = out.z;
+temp_f5 = (scale * temp_f1) * selectedVal;
 temp_f7 = ((f32 *)obj)[5];
-temp_f5 = scale * temp_f1 * selectedVal;
+out.w = temp_f7;
 temp_r8 = obj[6];
-temp_f4 = *(f32 *)&out.x - temp_f5;
-temp_f3 = scale * temp_f7 * selectedVal;
+temp_f3 = (scale * temp_f7) * selectedVal;
 out.z = temp_f1 * temp_f0;
+temp_f4 = temp_f4 - temp_f5;
 temp_f1_2 = temp_f2 - temp_f3;
 *(f32 *)&out.x = temp_f4;
 *(f32 *)&out.y = temp_f1_2;
 out.w = temp_f7 * temp_f0;
 out.color = (temp_r8 & 0x00FF0000) | ((u32)alpha << 24) | (temp_r8 & 0xFFFF);
-addr = (int)lbl_802FC058;
-((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(lbl_8055D414, &out, (char *)(addr + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
+((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(lbl_8055D414, &out, (char *)(base + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
 }
 }
 hudSetEntryText(&item, lbl_80558A70, (const char *)getLocalizedText(*labelp));
@@ -635,7 +632,8 @@ struct ConfigService {
     virtual void *open(const char *);
     virtual void *find(const char *);
 };
-#pragma opt_strength_reduction off
+#pragma push
+#pragma scheduling 603
 extern "C" void fn_8000CD24(void) {
     struct ConfigService {
         virtual void slot0();
@@ -644,9 +642,9 @@ extern "C" void fn_8000CD24(void) {
         virtual void *open(const char *);
         virtual void *find(const char *);
     };
-    void *object;
     ConfigService *service;
     u8 *base = lbl_802FC058;
+    void *object;
     void *temp;
     f32 out0;
     f32 out1;
@@ -679,3 +677,4 @@ extern "C" void fn_8000CD24(void) {
         name);
     flushQueuedDrawing();
 }
+#pragma pop

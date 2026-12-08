@@ -386,14 +386,17 @@ extern "C" void fn_801B5B04(void *arg0, void **arg1, s32 arg2) {
     };
     f32 outA[3];
     f32 outB[3];
+    f32 base;
     void **item;
     s32 i;
     void *obj;
-    register f32 base = 4.0f;
 
+    base = lbl_805626A0;
     item = arg1;
     for (i = 0; i < arg2; i++) {
-        obj = *item;
+        void *temp;
+        temp = *item;
+        obj = temp;
         obj = *(void **)((u8 *)obj + 0x3C);
         ((V *)obj)->m12(outA, outB);
         lbl_80435EB8[1] = outA[2] - base;
@@ -514,12 +517,12 @@ void *fn_801B5D30(s32 *arg0)
   obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((lbl_8055E6EC * 2) + (lbl_8055E6E8 * 8)) + size) + 0x18);
   obj->count = count;
   p = ((u8 *) obj) + 0x18;
-  q = ((u8 *) p) + (count * 4U);
+  ;
   ec = lbl_8055E6EC;
   obj->e6ec = ec;
-  obj->p = (s32) p;
-  obj->q = (s32) q;
-  obj->tail = (s32) (((u8 *) q) + (ec * 2));
+  obj->p = (s32) (((u8 *) obj) + 0x18);
+  obj->q = (s32) (((u8 *) (((u8 *) obj) + 0x18)) + (count * 4U));
+  obj->tail = (s32) (((u8 *) (((u8 *) (((u8 *) obj) + 0x18)) + (count * 4U))) + (ec * 2));
   obj->callback = (s32) fn_801B5C58;
   fn_801B5BDC(p, count, (void *) (*arg0));
   tmp2[1] = 0;

@@ -1,12 +1,36 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int frexp(int *);
-extern int ldexp(int);
-// FDLIBM scalbn: return x * 2^n. x arrives in f1 (implicit arg to frexp) and the result leaves in f1.
-void fn_8002B060(int n) {
+#include <macros.h>
+
+extern double frexp(double, int *);
+extern double ldexp(double, int);
+
+double fn_8002B060(double x, int n);
+
+/* CodeWarrior's exception-handling tables for this object: an extab holding one
+ * C-language entry (the routine catches nothing itself), and the extabindex
+ * record tying it to scalbn and to the size of its code. */
+typedef struct {
+    double (*function)(double, int);
+    unsigned int size;
+    const unsigned long long *extab;
+} ScalbnExtabIndex;
+
+#pragma section ".extab"
+DECL_SECTION(".extab") const unsigned long long etb_800046A8 = 0x0808000000000000ULL;
+#pragma section ".extabindex"
+DECL_SECTION(".extabindex") const ScalbnExtabIndex eti_8000494C = {
+    fn_8002B060, 0x40, &etb_800046A8
+};
+
+/* MSL scalbn (fdlibm s_scalbn.c, frexp+ldexp form): return x * 2**n by
+ * splitting x with frexp and reassembling with ldexp. The mantissa is frexp's
+ * return value in f1 and ldexp's argument in f1, so it never touches memory —
+ * the code holds x in f1 across both calls. */
+double fn_8002B060(double x, int n) {
     int exponent;
-    frexp(&exponent);
+    x = frexp(x, &exponent);
     exponent += n;
-    ldexp(exponent);
+    return ldexp(x, exponent);
 }

@@ -45,7 +45,7 @@ struct DummyVec2 {
     f32 y;
 };
 
-extern "C" double fn_8002F234(f32);
+extern "C" double mslSqrt(f32);
 
 struct PickupVec2 {
     f32 x;
@@ -63,7 +63,7 @@ struct PickupVec2 {
         return x * x + y * y;
     }
     f32 Length() const {
-        return (f32)fn_8002F234(LengthSq());
+        return (f32)mslSqrt(LengthSq());
     }
     static f32 DistSq(const PickupVec2 &a, const PickupVec2 &b) {
         PickupVec2 d(a.x - b.x, a.y - b.y);
@@ -202,7 +202,7 @@ extern int stricmp(const char *, const char *);
 extern unsigned long long fn_80139C5C(s32 *);
 extern s32 fn_801698B8(s32, s32, s32, s32);
 extern s32 fn_80169928(s32, s32, s32, s32);
-extern double fn_8002F234(f32);
+extern double mslSqrt(f32);
 
 int sscanf(const char *, const char *, ...);
 void fn_801E9E30(void *, f32 *);
@@ -656,7 +656,7 @@ group_check:
 #pragma scheduling invalid_target
 void fn_80168104(void) {
     extern void *fn_802C86DC(void);
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     extern unsigned int fn_802C9994(unsigned int);
     extern unsigned int fn_802C9950(unsigned int);
     extern void fn_802C9900(float);
@@ -678,7 +678,7 @@ void fn_80168104(void) {
         unsigned char *entry = *(unsigned char **)((unsigned char *)lbl_8055E354 + 0x1D4CC) + offset;
         int j;
         if (entry[4] == 0) continue;
-        if (entry[0x1C] == 0 || (d.y = pos.y - *(float *)(entry + 0xC), d.x = pos.x - *(float *)(entry + 8), (float)fn_8002F234(d.x * d.x + d.y * d.y) - *(float *)(entry + 0x10) < limit)) {
+        if (entry[0x1C] == 0 || (d.y = pos.y - *(float *)(entry + 0xC), d.x = pos.x - *(float *)(entry + 8), (float)mslSqrt(d.x * d.x + d.y * d.y) - *(float *)(entry + 0x10) < limit)) {
             for (j = 0; j < *(int *)(*(unsigned char **)((unsigned char *)lbl_8055E354 + 0x1D4CC) + offset + 0x18); j++) {
                 unsigned char *record = *(unsigned char **)lbl_8055E354 + (*(int *)(*(unsigned char **)((unsigned char *)lbl_8055E354 + 0x1D4CC) + offset + 0x14) + j) * 0x18;
                 unsigned char *obj = *(unsigned char **)record;
@@ -760,130 +760,120 @@ void fn_801683F4(void *arg0, s32 arg1) {
     extern s32 lbl_8055E354;
     extern f32 lbl_80561924;
     extern f32 lbl_80561950;
-    extern f64 fn_8002F234(f32);
-    extern void *fn_8017960C(s32);
-    s32 counts[7];
-    unsigned offset;
-    void *resource;
-    register u32 j;
-    s32 num;
-    void *record;
+    extern f64 mslSqrt(f32);
+    extern void *getRegisteredObject(s32);
+    struct Result {
+        s32 counts[5];
+        s32 num;
+    } result;
+    struct Vec3 {
+        f32 x, y, z;
+    };
+    struct Vec2 {
+        f32 x, z;
+    };
+    struct Vec3 delta;
+    struct Vec3 local;
+    struct Vec2 pos;
+    struct Vec2 min;
+    struct Vec2 max;
+    struct Vec2 d;
     s32 tableIndex;
+    u32 offset;
+    s32 num;
     s32 i;
-    register void *bounds;
+    s32 j;
     void *object;
-    void *entry;
-    unsigned int index;
+    void *bounds;
+    void *resource;
+    u8 *entry;
+    u8 *record;
     void *recordObject;
-    volatile f32 x;
-    volatile f32 z;
-    volatile f32 minX;
-    volatile f32 minZ;
-    volatile f32 maxX;
-    volatile f32 maxZ;
-    volatile f32 ty;
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 tx;
-    register f32 tz;
     f32 radius;
-    memset(counts, 0, 0x18);
-    object = fn_8017960C(arg1);
+    f32 dx, dy, dz;
+    f32 tx, ty, tz;
+    f32 r;
+    s32 count;
+    s32 canCollect;
+
+    memset(&result, 0, sizeof(result));
+    object = getRegisteredObject(arg1);
     tableIndex = arg1 * 4;
-    if (lbl_80430260[tableIndex] == (u32)gFrameCount - 1) {
-        x = *(f32 *)((u8 *)object + 0x60);
+    if (lbl_80430260[tableIndex] == gFrameCount - 1) {
+        pos.x = *(f32 *)((u8 *)object + 0x60);
         num = 0;
-        z = *(f32 *)((u8 *)object + 0x68);
-        minX = lbl_80561924;
-        maxX = lbl_80561924;
-        maxZ = lbl_80561924;
-        minZ = lbl_80561924;
-        ty = lbl_80561924;
+        pos.z = *(f32 *)((u8 *)object + 0x68);
+        min.x = lbl_80561924;
+        min.z = lbl_80561924;
+        max.x = lbl_80561924;
+        max.z = lbl_80561924;
         radius = lbl_80561924;
         bounds = *(s32 *)((u8 *)object + 0x24) > 0 ? *(void **)((u8 *)object + 0x14) : 0;
-        if (bounds) {
-            dx = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 4) - *(f32 *)((u8 *)object + 0x60);
-            dy = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 8) - *(f32 *)((u8 *)object + 0x64);
-            tx = (dz = *(f32 *)((u8 *)lbl_80430260 + (arg1 * 4) * 4 + 0xC) - *(f32 *)((u8 *)object + 0x68)) * *(f32 *)((u8 *)object + 0x44)
-               + (dx * *(f32 *)((u8 *)object + 0x3C)
-               + dy * *(f32 *)((u8 *)object + 0x40));
-            tz = dz * *(f32 *)((u8 *)object + 0x5C)
-               + (dx * *(f32 *)((u8 *)object + 0x54)
-               + dy * *(f32 *)((u8 *)object + 0x58));
-            ty = dz * *(f32 *)((u8 *)object + 0x50)
-               + (dx * *(f32 *)((u8 *)object + 0x48)
-               + dy * *(f32 *)((u8 *)object + 0x4C));
+        if (bounds != 0) {
+            delta.x = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 4) - *(f32 *)((u8 *)object + 0x60);
+            delta.y = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 8) - *(f32 *)((u8 *)object + 0x64);
+            delta.z = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 0xC) - *(f32 *)((u8 *)object + 0x68);
+            tx = delta.x * *(f32 *)((u8 *)object + 0x3C) + delta.y * *(f32 *)((u8 *)object + 0x40) + delta.z * *(f32 *)((u8 *)object + 0x44);
+            ty = delta.x * *(f32 *)((u8 *)object + 0x48) + delta.y * *(f32 *)((u8 *)object + 0x4C) + delta.z * *(f32 *)((u8 *)object + 0x50);
+            tz = delta.x * *(f32 *)((u8 *)object + 0x54) + delta.y * *(f32 *)((u8 *)object + 0x58) + delta.z * *(f32 *)((u8 *)object + 0x5C);
+            delta.x = tx + delta.z * *(f32 *)((u8 *)object + 0x44);
+            delta.y = ty + delta.z * *(f32 *)((u8 *)object + 0x50);
+            delta.z = tz + delta.z * *(f32 *)((u8 *)object + 0x5C);
             resource = *(void **)((u8 *)bounds + 0x17C);
-            minX = tx < lbl_80561924 ? lbl_80561924 : tx;
-            minX -= lbl_80561950 * *(f32 *)((u8 *)resource + 0x24);
-            minZ = tz < lbl_80561924 ? lbl_80561924 : tz;
-            minZ -= lbl_80561950 * *(f32 *)((u8 *)resource + 0x2C);
-            maxX = tx > lbl_80561924 ? lbl_80561924 : tx;
-            maxX += lbl_80561950 * *(f32 *)((u8 *)resource + 0x24);
-            maxZ = tz > lbl_80561924 ? lbl_80561924 : tz;
-            maxZ += lbl_80561950 * *(f32 *)((u8 *)resource + 0x2C);
-            radius = (f32)fn_8002F234(
+            min.x = (delta.x < lbl_80561924 ? delta.x : lbl_80561924) - lbl_80561950 * *(f32 *)((u8 *)resource + 0x24);
+            min.z = (delta.z < lbl_80561924 ? delta.z : lbl_80561924) - lbl_80561950 * *(f32 *)((u8 *)resource + 0x2C);
+            max.x = (delta.x > lbl_80561924 ? delta.x : lbl_80561924) + lbl_80561950 * *(f32 *)((u8 *)resource + 0x24);
+            max.z = (delta.z > lbl_80561924 ? delta.z : lbl_80561924) + lbl_80561950 * *(f32 *)((u8 *)resource + 0x2C);
+            radius = (f32)mslSqrt(
                 *(f32 *)((u8 *)resource + 0x24) * *(f32 *)((u8 *)resource + 0x24)
               + *(f32 *)((u8 *)resource + 0x2C) * *(f32 *)((u8 *)resource + 0x2C));
         }
         i = 0;
         offset = 0;
         while (i < *(s32 *)((u8 *)lbl_8055E354 + 0x1D4D0)) {
-            entry = (u8 *)*(void **)((u8 *)lbl_8055E354 + 0x1D4CC) + offset;
-            if (*(u8 *)((u8 *)entry + 0x1D) != 0) {
-                ++num;
-            } else if (*(u8 *)((u8 *)entry + 4) != 0 &&
-                (*(u8 *)((u8 *)entry + 0x1C) == 0 ||
-                 (f32)fn_8002F234(
-                    (z - *(f32 *)((u8 *)entry + 0xC)) * (z - *(f32 *)((u8 *)entry + 0xC))
-                  + (x - *(f32 *)((u8 *)entry + 8)) * (x - *(f32 *)((u8 *)entry + 8))
-                 ) < radius + *(f32 *)((u8 *)entry + 0x10))) {
-                j = 0;
-                while (j < *(s32 *)((u8 *)entry + 0x18)) {
-                    record = (u8 *)(void *)*(void **)(u32)lbl_8055E354 +
-                        (*(s32 *)((u8 *)entry + 0x14) + j) * 0x18;
+            entry = *(u8 **)((u8 *)lbl_8055E354 + 0x1D4CC) + offset;
+            if (entry[0x1D] != 0) {
+                num++;
+            } else if (entry[4] != 0 &&
+                (entry[0x1C] == 0 ||
+                 (d.z = pos.z - *(f32 *)(entry + 0xC),
+                  d.x = pos.x - *(f32 *)(entry + 8),
+                  (f32)mslSqrt(d.x * d.x + d.z * d.z) < radius + *(f32 *)(entry + 0x10)))) {
+                count = *(s32 *)(entry + 0x18);
+                for (j = 0; j < count; j++) {
+                    record = *(u8 **)lbl_8055E354 + (*(s32 *)(*(u8 **)((u8 *)lbl_8055E354 + 0x1D4CC) + offset + 0x14) + j) * 0x18;
                     recordObject = *(void **)record;
-                    if (recordObject != 0 &&
-                        *(s32 *)((u8 *)recordObject + 0x10) != 0 &&
-                        *(u8 *)((u8 *)record + 0x14) == 0) {
-                        dx = *(f32 *)((u8 *)record + 4) - *(f32 *)((u8 *)object + 0x60);
-                        dy = *(f32 *)((u8 *)record + 8) - *(f32 *)((u8 *)object + 0x64);
-                        dz = *(f32 *)((u8 *)record + 0xC) - *(f32 *)((u8 *)object + 0x68);
-                        tx = dz * *(f32 *)((u8 *)object + 0x44)
-                           + (dx * *(f32 *)((u8 *)object + 0x3C)
-                           + dy * *(f32 *)((u8 *)object + 0x40));
-                        tz = dz * *(f32 *)((u8 *)object + 0x5C)
-                           + (dx * *(f32 *)((u8 *)object + 0x54)
-                           + dy * *(f32 *)((u8 *)object + 0x58));
-                        ty = dz * *(f32 *)((u8 *)object + 0x50)
-                           + (dx * *(f32 *)((u8 *)object + 0x48)
-                           + dy * *(f32 *)((u8 *)object + 0x4C));
-                        radius = *(f32 *)((u8 *)recordObject + 0x14);
-                        if (tx + radius > minX && tx - radius < maxX &&
-                            tz + radius > minZ && tz - radius < maxZ) {
-                            *(u8 *)((u8 *)record + 0x14) = 1;
-                            index = *(s32 *)recordObject;
-                            counts[index]++;
+                    canCollect = (recordObject != 0 && record[0x14] == 0);
+                    if (canCollect) {
+                        dx = *(f32 *)(record + 4) - *(f32 *)((u8 *)object + 0x60);
+                        dy = *(f32 *)(record + 8) - *(f32 *)((u8 *)object + 0x64);
+                        dz = *(f32 *)(record + 0xC) - *(f32 *)((u8 *)object + 0x68);
+                        tx = dx * *(f32 *)((u8 *)object + 0x3C) + dy * *(f32 *)((u8 *)object + 0x40);
+                        ty = dx * *(f32 *)((u8 *)object + 0x48) + dy * *(f32 *)((u8 *)object + 0x4C);
+                        tz = dx * *(f32 *)((u8 *)object + 0x54) + dy * *(f32 *)((u8 *)object + 0x58);
+                        local.y = ty + dz * *(f32 *)((u8 *)object + 0x50);
+                        local.x = tx + dz * *(f32 *)((u8 *)object + 0x44);
+                        local.z = tz + dz * *(f32 *)((u8 *)object + 0x5C);
+                        r = recordObject != 0 ? *(f32 *)((u8 *)recordObject + 0x14) : lbl_80561924;
+                        if (local.x + r > min.x && local.x - r < max.x &&
+                            local.z + r > min.z && local.z - r < max.z) {
+                            record[0x14] = 1;
+                            result.counts[*(void **)record != 0 ? *(s32 *)(*(void **)record) : 6]++;
+                            break;
                         }
                     }
-                    ++j;
                 }
             }
             offset += 0x20;
-            i += 1;
+            i++;
         }
+        result.num = num;
     }
     *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 4) = *(f32 *)((u8 *)object + 0x60);
     *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 8) = *(f32 *)((u8 *)object + 0x64);
     *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 0xC) = *(f32 *)((u8 *)object + 0x68);
     lbl_80430260[tableIndex] = gFrameCount;
-    ((s32 *)arg0)[1] = counts[1];
-    ((s32 *)arg0)[0] = counts[0];
-    ((s32 *)arg0)[3] = counts[3];
-    ((s32 *)arg0)[2] = counts[2];
-    ((s32 *)arg0)[4] = counts[4];
-    ((s32 *)arg0)[5] = num;
+    *(struct Result *)arg0 = result;
 }
 #pragma use_lmw_stmw reset
 #pragma processor reset
@@ -1040,7 +1030,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     for (i = 1; i < n; i++) {
         d0.y = pts[1].y - pts[0].y;
         d0.x = pts[1].x - pts[0].x;
-        total += (f32)fn_8002F234(d0.x * d0.x + d0.y * d0.y);
+        total += (f32)mslSqrt(d0.x * d0.x + d0.y * d0.y);
         pts++;
     }
     segCount = 1;
@@ -1074,7 +1064,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             entry->f10 = entry->f10 > d2 ? entry->f10 : d2;
             cur += 2;
         }
-        entry->f10 = lbl_80561950 * (f32)fn_8002F234(entry->f10);
+        entry->f10 = lbl_80561950 * (f32)mslSqrt(entry->f10);
     } else {
         f32 z0;
         entry->byte1C = 0;
@@ -1100,14 +1090,14 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     for (i = 0; i <= segCount; i++) {
         last = *values - 1;
         while (seg < last && (d.y = pts[1].y - pts[0].y, d.x = pts[1].x - pts[0].x,
-                              len = (f32)fn_8002F234(d.x * d.x + d.y * d.y), len < pos)) {
+                              len = (f32)mslSqrt(d.x * d.x + d.y * d.y), len < pos)) {
             pos -= len;
             pts++;
             seg++;
         }
         d1.y = pts[1].y - pts[0].y;
         d1.x = pts[1].x - pts[0].x;
-        t = pos / (f32)fn_8002F234(d1.x * d1.x + d1.y * d1.y);
+        t = pos / (f32)mslSqrt(d1.x * d1.x + d1.y * d1.y);
         if (one < t)
             t = one;
         dir.x = pts[1].x - pts[0].x;
@@ -1118,7 +1108,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             f32 inv;
             normal.x = normal.y;
             normal.y = -tmp;
-            inv = one / (f32)fn_8002F234(normal.x * normal.x + normal.y * normal.y);
+            inv = one / (f32)mslSqrt(normal.x * normal.x + normal.y * normal.y);
             normal.x *= inv;
             normal.y *= inv;
         }
@@ -1186,6 +1176,7 @@ s32 fn_80169108(s32 unused, s32 name) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 *arg3) {
+    f32 __repair_pin_0 = 0.5f;
     class DummyCheck {
     public:
         virtual void v0();
@@ -1193,21 +1184,24 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     };
 
     char *strBase = lbl_80330000;
+    s32 outerCount;
     PickupPoly2D *values;
     f32 dist[4];
     s32 off;
     s32 idx0;
     s32 idx2;
     f32 total;
-    s32 outerCount;
     s32 (*selector)(s32, s32, s32, s32);
     f32 outerRem;
+    f32 outerRem_1;
     DummyEntry *entry;
     PickupVec2 a;
     PickupVec2 b;
     PickupVec2 p;
     s32 i;
     s32 j;
+    s32 temp;
+    s32 temp2;
 
     if (((DummyCheck *)arg0)->check(arg1->getName()) == 0) {
         Abend_Log(strBase + 0x370, arg1->getName());
@@ -1225,8 +1219,10 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     dist[3] = PickupVec2(values->pts[0].x - values->pts[3].x, values->pts[0].y - values->pts[3].y).Length();
 
     off = !(dist[0] + dist[2] > dist[1] + dist[3]);
-    idx2 = (off + 2) % 4;
-    idx0 = off % 4;
+    temp = (off + 2) % 4;
+    idx2 = temp;
+    temp2 = off % 4;
+    idx0 = temp2;
     total = 0.5f * (dist[idx0] + dist[idx2]);
     outerCount = 1;
     {
@@ -1234,7 +1230,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         if (tmp > 1)
             outerCount = tmp;
     }
-    outerRem = total - (f32)outerCount * *arg3;
+    outerRem_1 = total - (f32)outerCount * *arg3;
     selector = fn_80169928;
     if (stricmp(arg1->getName(), strBase + 0x3E0) == 0)
         selector = fn_801698B8;
@@ -1246,9 +1242,9 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         entry->f10 = 0.0f;
         for (s32 k = 0; k < values->count; k++) {
             f32 d2 = PickupVec2::DistSq(*(PickupVec2 *)&entry->f8, values->pts[k]);
-            entry->f10 = (d2 > entry->f10) ? d2 : entry->f10;
+            entry->f10 = (entry->f10 > d2) ? entry->f10 : d2;
         }
-        entry->f10 = 1.1f * (f32)fn_8002F234(entry->f10);
+        entry->f10 = 1.1f * (f32)mslSqrt(entry->f10);
     } else {
         entry->byte1C = 0;
         entry->f8 = 0.0f;
@@ -1256,12 +1252,12 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         entry->f10 = 0.0f;
     }
     entry->recordStart = arg2->recordCount;
+    outerRem = 0.5f * outerRem_1;
     entry->recordCount = 0;
     entry->byte1D = 0;
     entry->id = -1;
     entry->active = 1;
     arg2->flag1E158 = 1;
-    outerRem = 0.5f * outerRem;
     {
         s32 idx1 = (off + 1) % 4;
         s32 idx3 = (off + 3) % 4;
@@ -1280,7 +1276,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                 if (tmp > 1)
                     innerCount = tmp;
             }
-            f32 innerStart = 0.5f * (segLen - (f32)innerCount * *arg3);
+            f32 innerStart = (__repair_pin_0 = 0.5f) * (segLen - (f32)innerCount * *arg3);
             for (j = 0; j <= innerCount; j++) {
                 f32 v = (innerStart + (f32)j * *arg3) / segLen;
                 p = PickupVec2(a.x + v * (b.x - a.x), a.y + v * (b.y - a.y));

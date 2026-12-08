@@ -48,6 +48,6 @@ extern u8 lbl_8037C808[];
 extern Vec2 lbl_8055D988;
 extern f32 lbl_8055D990;
 extern u16 lbl_80558EB0;
-extern f64 fn_8002F234(f64);
+extern f64 mslSqrt(f64);
 
 #endif

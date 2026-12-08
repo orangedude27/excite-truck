@@ -6,7 +6,7 @@ extern char lbl_803583C8[];
 #pragma small_data on
 extern int lbl_8055D5B8;
 extern void *lbl_8055D5B4;
-extern void fn_80235380(int);
+extern void releaseArtSet(int);
 extern void fn_80128668(void *);
 extern void fn_802CAC54(int);
 extern void freeTextureSlot(int);
@@ -137,7 +137,7 @@ extern "C" void* fn_80019C68(int arg0) {
  union { unsigned long long bits; float f[2]; } xy;
  fn_80019BBC();
  if(lbl_8055D5B8==0) {
- lbl_8055D5B4=new(*(HeapName*)base) TrackMarker;
+ lbl_8055D5B4=new(*(HeapName*)&base[arg0-arg0]) TrackMarker;
  ++lbl_8055D5B8;
  } else ++lbl_8055D5B8;
  alloc=base+12;
@@ -214,7 +214,7 @@ extern "C" void TruckDraw_destroyRecord(int *record) {
     if (gTrackMarkerRefs == 0) {
         int *lastMarker = (int *)gTrackMarker;
         if (lastMarker != 0) {
-            fn_80235380(lastMarker[0]); /* the ArtSet the marker was built from */
+            releaseArtSet(lastMarker[0]); /* the ArtSet the marker was built from */
             fn_80128668(lastMarker);
         }
         gTrackMarker = 0;
@@ -245,7 +245,7 @@ extern "C" void TruckDraw_destroyRecord(int *record) {
         field = *(char **)(field + 0x10);
         if (field != 0) {
             if (field != 0) {
-                fn_80235380(*(int *)field); /* the TruckDraw's own ArtSet */
+                releaseArtSet(*(int *)field); /* the TruckDraw's own ArtSet */
                 fn_80128668(field);
             }
             *(char **)((char *)record + 0x10) = 0;
@@ -771,7 +771,7 @@ extern void fn_8013530C(void *, int);
 extern void beginDrawListPass(int);
 extern void fn_802C8E00(int, int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 extern float lbl_80560418, lbl_80560420, lbl_80560424, lbl_80560440;
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -825,7 +825,7 @@ void fn_8001B478(int arg0, float farg0) {
             a[2] = s[0] + t * (e[0] - s[0]);
             a[3] = s[1] + t * (e[1] - s[1]);
             ratio2 = a[0] * a[0] + a[1] * a[1];
-            inv = x / (float)fn_8002F234(ratio2);
+            inv = x / (float)mslSqrt(ratio2);
             ratio2 = a[0] * inv;
             a[0] = a[1] * inv;
             a[1] = -ratio2;

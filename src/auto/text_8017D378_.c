@@ -106,7 +106,7 @@ extern void *getRegisteredObject(int);
 extern void gatherPhobLists(void *, int *, float *);
 extern float PSVECDotProduct(float *, float *);
 extern void PSVECNormalize(float *, float *);
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
 extern void fn_8017B5D4(void *, int, int, float *, float *, int, int, void *, float);
 extern float lbl_80561BF0, lbl_80561BF4, lbl_80561BF8, lbl_80561BFC, lbl_80561C00;
@@ -150,7 +150,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                 dist = PSVECDotProduct(diff, diff);
                 if (dist < radius*radius && dist > zero) {
                     if ((unsigned int)obj == (unsigned int)target) factor = lbl_80561BF4;
-                    else factor = one - (float)fn_8002F234(dist)/radius;
+                    else factor = one - (float)mslSqrt(dist)/radius;
                     PSVECNormalize(diff, diff);
                     contact[0] = *(float *)(obj+0x60) + diff[0];
                     contact[1] = *(float *)(obj+0x64) + diff[1];
@@ -204,14 +204,14 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
     char *b = (char *)arg1;
     float v[3];
     float pos[3];
-    float f31, f30, f29;
+    float f31, f30, f29, f5, sq;
     char *obj;
     void *sub;
     fn_8017B0F8();
-    float f5 = 4.45f * *(float *)(b + 0x24) / 0.0254f;
-    f30 = 0.0254f * *(float *)(b + 0x20);
+    f5 = 4.45f * *(float *)(b + 0x24) / 0.0254f;
     f31 = *(float *)(b + 0x2C);
-    float sq = *(float *)(b + 0x28) * *(float *)(b + 0x28);
+    f30 = 0.0254f * *(float *)(b + 0x20);
+    sq = *(float *)(b + 0x28) * *(float *)(b + 0x28);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
@@ -726,7 +726,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   extern void *getDeitySlot(int);
   extern int fn_801E9E30(void *, void *);
   extern void fn_801E9DC4(void *);
-  extern double fn_8002F234(float);
+  extern double mslSqrt(float);
   extern float lbl_80561C30;
   extern float lbl_80561C34;
   extern float lbl_80561C38;
@@ -793,7 +793,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
   bd[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
   bd[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-  e = lbl_80561BF4 / (float) fn_8002F234((bd[0] * bd[0]) + (bd[1] * bd[1]));
+  e = lbl_80561BF4 / (float) mslSqrt((bd[0] * bd[0]) + (bd[1] * bd[1]));
   {
     float z = bd[0];
     bd[0] = bd[1] * e;
@@ -812,7 +812,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
     bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
     bd2[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-    e = lbl_80561BF4 / (float) fn_8002F234((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
+    e = lbl_80561BF4 / (float) mslSqrt((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
     {
       float z2 = bd2[0];
       bd2[0] = bd2[1] * e;

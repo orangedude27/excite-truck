@@ -3,8 +3,10 @@
 
 extern unsigned int lbl_8055DDF8;
 extern unsigned int lbl_8055DE08;
-/* Static initializer: point the global sentinel pointer lbl_8055DE08 at the shared storage word lbl_8055DDF8. */
-void fn_800DFC5C(void) {
+/* Static initializer: point the global sentinel pointer at the shared storage
+ * word that several globals alias. */
+#define initSharedPointer fn_800DFC5C
+void initSharedPointer(void) {
 #define gSharedStorageWord lbl_8055DDF8
 #define gpSharedPointer lbl_8055DE08
     gpSharedPointer = (unsigned int)&gSharedStorageWord;

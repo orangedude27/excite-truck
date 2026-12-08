@@ -1078,7 +1078,7 @@ void fn_802E6264(void) {
     extern void fn_80033408(void *, int);
     extern void fn_80033538(int, int);
     extern void fn_80033584(void *, void *);
-    extern void fn_800337C4(void *, void *);
+    extern void AXSetVoiceVolumeDelta(void *, void *);
     extern void fn_8003381C(void *, void *);
     extern void fn_80033918(void *, void *);
     extern void fn_800339B0(void *, void *);
@@ -1142,7 +1142,7 @@ void fn_802E6264(void) {
                 AXSetVoiceState(VI(4), 0);
                 wasPlaying = 0;
                 memset(&spC[0], 0, 4);
-                fn_800337C4(*(void **)(v + 4), &spC[0]);
+                AXSetVoiceVolumeDelta(*(void **)(v + 4), &spC[0]);
             }
             if (VU8(0x20) != 0) {
                 if (VU8(0x21) != 0 && VU8(0x22) == 0) {
@@ -1265,7 +1265,7 @@ void fn_802E6264(void) {
                         sp8[1] = 0;
                         sp8[0] = 0.75f * (32767.0f * f0);
                         if (mixed != 0) sp8[0] = 0;
-                        fn_800337C4(*(void **)(v + 4), &sp8[0]);
+                        AXSetVoiceVolumeDelta(*(void **)(v + 4), &sp8[0]);
                         memset(&sp80[0], 0, 0x30);
                         f1 = 1.0f - VF(0xC);
                         f1 = f1 < 1.0f ? f1 : 1.0f;

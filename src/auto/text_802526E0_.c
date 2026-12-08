@@ -2,7 +2,7 @@
 #include "types.h"
 extern f32 lbl_805639DC, lbl_805639E4, lbl_805639E0;
 extern f32 lbl_80558DC4[];
-extern f32 fn_8002F234(f32);
+extern f32 mslSqrt(f32);
 extern f32 PSVECDotProduct(void *, void *);
 typedef struct { f32 x, y, z, w; } Vec4_80252;
 extern f32 lbl_805639C8, lbl_805639D0, lbl_805639D4, lbl_805639D8;
@@ -79,52 +79,60 @@ void fn_802526E0(void *arg0) {
 #pragma push
 #pragma processor 750
 void fn_8025280C(void *arg0,f32 amount) {
-    Quaternion position, lateral, result, temp, lateralTemp;
     Vec normal, forward, right, velocity;
+    Quaternion position, lateral, result, temp, lateralTemp;
     Vec2 direction, unit, perpendicular;
-    f32 length, scale, height, a, b, a3, b3;
-    f32 len[1];
+    f32 length, scale, height, a, b, a3;
+    f32 len;
     f32 *self=arg0;
-    position.z=self[2]; position.y=self[1]; position.x=self[0];
+    f32 temp2;
+    f32 temp3;
+    temp2 = self[2];
+    position.y=self[1]; position.x=self[0]; position.z=temp2;
     direction.x=position.x; direction.y=position.z;
     if(direction.x*direction.x+direction.y*direction.y<1.0f) {
         direction.x=1.0f; direction.y=0.0f;
     }
-    len[0]=(f32)fn_8002F234(direction.x*direction.x+direction.y*direction.y);
-    if (!((f32)__fabs(len[0])<=lbl_80558DC4[0])) {
-        scale=lbl_805639C8/len[0];
+    len=(f32)((f64 (*)(f64))mslSqrt)(direction.x*direction.x+direction.y*direction.y);
+    if (!((f32)__fabs(len)<=lbl_80558DC4[0])) {
+        scale=325.0f/len;
         direction.x*=scale; direction.y*=scale;
     }
     position.x=direction.x; position.z=direction.y;
     temp.x=position.x; temp.y=position.y; temp.z=position.z;
     self[0]=temp.x; self[1]=temp.y; self[2]=temp.z; self[3]=temp.w;
     unit.x=direction.x; unit.y=direction.y;
-    len[0]=(f32)fn_8002F234(unit.x*unit.x+unit.y*unit.y);
-    scale=1.0f/len[0];
-    unit.x*=scale; unit.y*=scale;
+    len=(f32)((f64 (*)(f64))mslSqrt)(unit.x*unit.x+unit.y*unit.y);
+    temp3 = len;
+    scale=1.0f/temp3;
+    unit.y*=scale; unit.x*=scale;
     *(f64 *)&perpendicular=*(f64 *)&unit;
-    perpendicular.x=-unit.y; perpendicular.y=unit.x;
-    len[0]=(f32)fn_8002F234(perpendicular.x*perpendicular.x+perpendicular.y*perpendicular.y);
-    if (!((f32)__fabs(len[0])<=lbl_80558DC4[0])) {
-        scale=amount/len[0];
+    {
+        f32 tmp = perpendicular.x;
+        perpendicular.x=-perpendicular.y;
+        perpendicular.y=tmp;
+    }
+    len=(f32)((f64 (*)(f64))mslSqrt)(perpendicular.x*perpendicular.x+perpendicular.y*perpendicular.y);
+    if (!((f32)__fabs(len)<=lbl_80558DC4[0])) {
+        scale=amount/len;
         perpendicular.x*=scale; perpendicular.y*=scale;
     }
-    lateral.x=perpendicular.x; lateral.y=self[0x54/4]; lateral.z=perpendicular.y;
-    lateralTemp.x=lateral.x; lateralTemp.y=lateral.y; lateralTemp.z=lateral.z;
+    lateral.z=perpendicular.y; lateral.x=perpendicular.x; lateral.y=self[0x54/4];
+    lateralTemp.x=lateral.x; lateralTemp.y=lateral.y; lateralTemp.z=lateral.z; lateralTemp.w=self[23];
     self[20]=lateralTemp.x; self[21]=lateralTemp.y; self[22]=lateralTemp.z; self[23]=lateralTemp.w;
     forward.x=self[12]; forward.y=self[13]; forward.z=self[14];
-    velocity.x=self[24]; velocity.y=self[25]; velocity.z=self[26];
+    velocity.z=self[26]; velocity.x=self[24]; velocity.y=self[25];
     right.x=self[4]; right.y=self[5]; right.z=self[6];
-    velocity.y=lbl_805639DC*(forward.x*unit.x+forward.z*unit.y);
+    velocity.y=-2.5f*(forward.x*unit.x+forward.z*unit.y);
     height=position.y-((f32 (*)(void *, f32, f32))fn_801DCF48)(&normal,position.x,position.z);
     height=0.0f>height?0.0f:height;
-    if(height>lbl_805639E0) {
+    if(height>1.5f) {
         a=PSVECDotProduct(&normal,&forward);
         b=-PSVECDotProduct(&normal,&right);
-        a3=a*a*a; b3=b*b*b;
-        velocity.x=(velocity.x+right.x*a3+forward.x*b3)*lbl_805639E4;
-        velocity.y=(velocity.y+right.y*a3+forward.y*b3)*lbl_805639E4;
-        velocity.z=(velocity.z+right.z*a3+forward.z*b3)*lbl_805639E4;
+        height=b*b*b; a3=a*a*a;
+        velocity.x=(velocity.x+right.x*a3+forward.x*height)*0.98f;
+        velocity.y=(velocity.y+right.y*a3+forward.y*height)*0.98f;
+        velocity.z=(velocity.z+right.z*a3+forward.z*height)*0.98f;
     }
     result.x=velocity.x; result.y=velocity.y; result.z=velocity.z;
     self[24]=result.x; self[25]=result.y; self[26]=result.z; self[27]=result.w;
@@ -191,56 +199,109 @@ extern double lbl_805639F0;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_80252C90(void) {
-    int a,b,c,d,count;
-    int i,j;
-    u8 *dst;
-    float phase;
-    fn_801BEDA8(&a,&b,&c,&d,&count);
-    for (i=0;i<count;i++)
-        fn_8025280C((void *)(a+i*0xb0), *(float *)(&lbl_8055F300+4));
-    fn_801BEDD4();
-    phase = lbl_805639D0;
-    dst=lbl_80498D00;
-    for(i=0;i<count;i++,dst+=0x78) {
-        float *angles=(float *)(b+i*0x1f0);
-        float *src=(float *)(a+i*0xb0);
-        float *wheel=(float *)(c+i*0x190);
-        Vec4_80252 previous; Vec4_80252 current;
-        float *out=(float *)dst;
-        { float z=src[2], y=src[1], x=src[0]; out[11]=z;
-        out[10]=y;
-        out[9]=x; }
-        { float z=src[6], y=src[5], x=src[4]; out[2]=z;
-        out[1]=y;
-        out[0]=x; }
-        { float z=src[10], y=src[9], x=src[8]; out[5]=z;
-        out[4]=y;
-        out[3]=x; }
-        { float z=src[14], y=src[13], x=src[12]; out[8]=z;
-        out[7]=y;
-        out[6]=x; }
-        { float z=src[22], y=src[21], x=src[20]; out[26]=z;
-        out[25]=y;
-        out[24]=x; }
-        { float z=src[26], y=src[25], x=src[24]; out[29]=z;
-        out[28]=y;
-        out[27]=x; }
-        current=*(Vec4_80252 *)(angles+4);
-        previous=*(Vec4_80252 *)angles;
-        out[20]=current.x; out[21]=current.y; out[22]=current.z; out[23]=current.w;
-        for (j=0;j<4;j++) {
-          s32 j_x4 = j * 4;
-            out[20+j]=(float)fn_8002EFB4(phase+out[20+j],lbl_805639F0);
-            out[16+j]=wheel[j_x4+1]+((float *)&previous)[j];
+void fn_80252C90(void)
+{
+  int a;
+  int b;
+  int c;
+  int d;
+  int count;
+  int i;
+  int j;
+  u8 *dst;
+  float phase;
+  fn_801BEDA8(&a, &b, &c, &d, &count);
+  for (i = 0; i < count; i++)
+  {
+    fn_8025280C((void *) (a + ((i & 0xFFFFFFFFu) * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));
+  }
+
+  carPostUpdate();
+  phase = lbl_805639D0;
+  dst = lbl_80498D00;
+  {
+      int i_1;
+      for (i_1 = 0; i_1 < count; i_1++, dst += 0x78)
+      {
+        float *angles = (float *) (b + (i_1 * 0x1f0));
+        float *src = (float *) (a + (i_1 * 0xb0));
+        float *wheel = (float *) (c + (i_1 * 0x190));
+        Vec4_80252 previous;
+        Vec4_80252 current;
+        float *out = (float *) dst;
+        {
+          float x = src[0];
+          float y = src[1];
+          float z = src[2];
+          out[9] = x;
+          out[10] = y;
+          out[11] = z;
         }
-        { float w=out[23], z=out[22], y=out[21], x=out[20]; angles[7]=w;
-        angles[6]=z;
-        angles[5]=y;
-        angles[4]=x; }
-        dst[0x30]=1;
-    }
-    fn_801BF1B4();
+        {
+          float x = src[4];
+          float y = src[5];
+          float z = src[6];
+          out[0] = x;
+          out[1] = y;
+          out[2] = z;
+        }
+        {
+          float x = src[8];
+          float y = src[9];
+          float z = src[10];
+          out[3] = x;
+          out[4] = y;
+          out[5] = z;
+        }
+        {
+          float x = src[12];
+          float y = src[13];
+          float z = src[14];
+          out[6] = x;
+          out[7] = y;
+          out[8] = z;
+        }
+        {
+          float x = src[20];
+          float y = src[21];
+          float z = src[22];
+          out[24] = x;
+          out[25] = y;
+          out[26] = z;
+        }
+        {
+          float x = src[24];
+          float y = src[25];
+          float z = src[26];
+          out[27] = x;
+          out[28] = y;
+          out[29] = z;
+        }
+        current = *((Vec4_80252 *) (angles + 4));
+        previous = *((Vec4_80252 *) angles);
+        out[21] = current.y; out[22] = current.z; out[20] = current.x; out[23] = current.w;
+        for (j = 0; j < 4; j++)
+        {
+          s32 j_x4 = j * 4;
+          out[20 + j] = (float) fn_8002EFB4(phase + out[20 + j], lbl_805639F0);
+          out[16 + j] = wheel[j_x4 + 1] + ((float *) (&previous))[j];
+        }
+    
+        {
+          float w = out[23];
+          float z = out[22];
+          float y = out[21];
+          float x = out[20];
+          angles[7] = w;
+          angles[6] = z;
+          angles[5] = y;
+          angles[4] = x;
+        }
+        dst[0x30] = 1;
+      }
+  }
+
+  fn_801BF1B4();
 }
 #pragma pop
 
@@ -346,15 +407,15 @@ typedef struct {
     Vec pos;
     u8 rest[0x38];
 } CamEntry80253104;
-#pragma scheduling invalid_target
-#pragma dont_inline on
+#pragma scheduling on
+#pragma inline_depth(0)
 void fn_80253104(s32 arg0, void *arg1) {
     f32 z, y, x;
     CamEntry80253104 *cam;
     CamBasis80253104 basis;
-    x = *(volatile f32 *)((u8 *)arg1 + 0x12C);
-    y = *(volatile f32 *)((u8 *)arg1 + 0x130);
-    z = *(volatile f32 *)((u8 *)arg1 + 0x134);
+    x = *(f32 *)((u8 *)arg1 + 0x12C);
+    y = *(f32 *)((u8 *)arg1 + 0x130);
+    z = *(f32 *)((u8 *)arg1 + 0x134);
     ((CamEntry80253104 *)lbl_80498D00)[arg0].pos.x = x;
     ((CamEntry80253104 *)lbl_80498D00)[arg0].pos.y = y;
     ((CamEntry80253104 *)lbl_80498D00)[arg0].pos.z = z;

@@ -7,7 +7,7 @@ extern f32 lbl_80563E20;
 extern f32 lbl_80563E24;
 extern f32 lbl_80563E2C;
 extern f32 lbl_80563E28;
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 extern void fn_8012F57C(float *, float *, float *, float);
 
 static inline void mtx_to_quat(float m[3][3], float *q) {
@@ -15,7 +15,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
     float sn, inv;
     int i, j, k;
     if (sum > lbl_80563E20) {
-        sn = (float)fn_8002F234(lbl_80563E24 + sum);
+        sn = (float)mslSqrt(lbl_80563E24 + sum);
         inv = lbl_80563E28 / sn;
         q[3] = lbl_80563E28 * sn;
         q[0] = inv * (m[1][2] - m[2][1]);
@@ -27,7 +27,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
         if (m[2][2] > m[i][i]) i = 2;
         j = (i + 1) % 3;
         k = (j + 1) % 3;
-        sn = (float)fn_8002F234(lbl_80563E24 + (m[i][i] - (m[j][j] + m[k][k])));
+        sn = (float)mslSqrt(lbl_80563E24 + (m[i][i] - (m[j][j] + m[k][k])));
         inv = lbl_80563E28 / sn;
         q[i] = lbl_80563E28 * sn;
         q[3] = inv * (m[j][k] - m[k][j]);

@@ -47,7 +47,7 @@ extern f32 fn_80011E1C(s32);
 extern f32 fn_80011DC0(s32);
 extern s32 lbl_8055D498;
 extern void fn_80234470(void);
-extern void fn_802328D4();
+extern void releaseFontBlock();
 
 extern s32 lbl_8055D4A8;
 extern s32 lbl_8055D484;
@@ -80,11 +80,11 @@ extern s32 lbl_8055D4C0;
 extern s32 lbl_8055D4C4;
 extern s32 lbl_8055D4C8;
 extern s32 ArtSetGet();
-extern void fn_80235380();
+extern void releaseArtSet();
 __declspec(section ".data") extern s32 lbl_80350F88;
 __declspec(section ".data") extern s32 lbl_80351214;
 /* 3-2-1 countdown state: file handle opened by fn_8000F1E0 and released by
- * fn_8000F22C (fn_80235380 drops one reference to it). */
+ * fn_8000F22C (releaseArtSet drops one reference to it). */
 extern s32 lbl_8055D4BC;
 /* Any object whose vtable begins with the two destructor slots; the first
  * declared method therefore sits at vtable+0x8. */
@@ -99,7 +99,7 @@ struct UnkF22C {
 };
 extern UnkF22C *lbl_8055D4B4; /* Sound for "321low.sfx" (each countdown step) */
 extern UnkF22C *lbl_8055D4B8; /* Sound for "321high.sfx" ("GO!") */
-  extern void fn_802328D4();
+  extern void releaseFontBlock();
   extern char lbl_802FC414[];
 extern s32 loadFontTexture(s32);
 extern s32 lbl_80351738[0x54];
@@ -179,7 +179,7 @@ void fn_8000F1E0(void) {
 #pragma push
 #pragma cplusplus on
 /* Shut the 3-2-1 countdown down: drop the file handle fn_8000F1E0 opened
- * (fn_80235380 releases a refcounted file handle) and destroy the two Sound
+ * (releaseArtSet releases a refcounted file handle) and destroy the two Sound
  * objects it made from "321low.sfx" and "321high.sfx".  Each destroy is the
  * virtual destructor (vtable slot 0x8) called with the delete flag, behind
  * the usual double null check. */
@@ -190,7 +190,7 @@ extern "C" void fn_8000F22C(void) {
 #define highSound lbl_8055D4B8
     void *sound;
     if (countdownFileHandle != 0) {
-        fn_80235380(countdownFileHandle);
+        releaseArtSet(countdownFileHandle);
     }
     countdownFileHandle = 0;
     sound = lowSound;
@@ -222,8 +222,8 @@ void fn_8000F2A8(s32 fileId0, s32 fileId1) {
 
 /* Releases the two refcounted file handles stored in lbl_80350F88 and lbl_80351214, if set. */
 void fn_8000F2EC(void) {
-    if (lbl_80350F88 != 0) fn_80235380(lbl_80350F88);
-    if (lbl_80351214 != 0) fn_80235380(lbl_80351214);
+    if (lbl_80350F88 != 0) releaseArtSet(lbl_80350F88);
+    if (lbl_80351214 != 0) releaseArtSet(lbl_80351214);
 }
 
 /* Load the resources the two bottom-of-screen banners are drawn from, the same
@@ -231,7 +231,7 @@ void fn_8000F2EC(void) {
  * draw as their end caps, opened as a refcounted archive file handle
  * (ArtSetGet; getPictureWidth / getPictureHeight give one of its frames' size), and the
  * gText font taken twice, once per banner, so each holds a reference of its own
- * (fn_802328D4 drops one).  The names come from the string table at
+ * (releaseFontBlock drops one).  The names come from the string table at
  * lbl_802FC2A8 -- "interlude.art" and, for both font slots, the "uifnt.gtx" UI
  * font; the caller fn_8000F884 passes that one name twice.
  * (rename_symbol is refused here, so the suggested name
@@ -251,15 +251,15 @@ void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
 /* Free the interlude banner resources (art set and two font objects) loaded by fn_8000F330. */
 void fn_8000F384(void) {
     if (lbl_8055D4C0 != 0) {
-        fn_80235380(lbl_8055D4C0);
+        releaseArtSet(lbl_8055D4C0);
         lbl_8055D4C0 = 0;
     }
     if (lbl_8055D4C4 != 0) {
-        fn_802328D4(lbl_8055D4C4);
+        releaseFontBlock(lbl_8055D4C4);
         lbl_8055D4C4 = 0;
     }
     if (lbl_8055D4C8 != 0) {
-        fn_802328D4(lbl_8055D4C8);
+        releaseFontBlock(lbl_8055D4C8);
         lbl_8055D4C8 = 0;
     }
 }
@@ -272,7 +272,7 @@ void fn_8000F3E8(const char *resourceName) {
 void fn_8000F40C(void) {
     /* Release the global ArtSet created by fn_8000F3E8 and clear its pointer. */
     if (lbl_8055D4D0 != 0) {
-        fn_80235380(lbl_8055D4D0);
+        releaseArtSet(lbl_8055D4D0);
         lbl_8055D4D0 = 0;
     }
 }
@@ -297,7 +297,7 @@ void fn_8000F440(const char *resourceName) {
 /* Releases the globally cached ArtSet (lbl_8055D4CC) on teardown, if one is loaded. */
 void fn_8000F464(void) {
     if (lbl_8055D4CC != 0) {
-        fn_80235380(lbl_8055D4CC);
+        releaseArtSet(lbl_8055D4CC);
         lbl_8055D4CC = 0;
     }
 }
@@ -327,7 +327,7 @@ void fn_8000F498(const char *name) {
  * shutdown fn_8000FB44. */
 void fn_8000F4BC(void) {
 #define frameArtSet    lbl_8055D4D4
-#define ArtSet_release fn_80235380
+#define ArtSet_release releaseArtSet
     if (frameArtSet != 0) {
         ArtSet_release(frameArtSet);
         frameArtSet = 0;
@@ -416,40 +416,43 @@ extern "C" void fn_8000F4F0(void)
     }
     else
       if ((-time) < lbl_805602B8)
+    {
+      f32 x;
+      f32 y;
+      f32 temp;
+      number = 0;
+      if (lbl_80558A98 != 0)
       {
-        f32 x;
-        f32 y;
-        number = 0;
-        if (lbl_80558A98 != 0)
-        {
-          u8 *obj = (u8 *) lbl_8055D4B8;
-          obj[0x49] = 1;
-          obj[0x4B] = 0;
-          obj[0x4A] = 0;
-        }
-        x = ((-time) - lbl_8056025C) / lbl_80560264;
-        x = (lbl_80560264 < x) ? (lbl_80560264) : (x);
-        x = (x > lbl_80560280) ? (x) : (lbl_80560280);
-        scale = lbl_80560280 + (x * lbl_80560264);
-        y = lbl_805602B8;
-        y = y - (-time);
-        if (y < lbl_805602D4)
-        {
-          alpha = (s32)(((f32)alpha) * (y / lbl_805602D4));
-        }
-        src = fn_80131268(strBase + 0x1A4);
-        dst = text;
-        count = 32;
-        while ((*(dst++) = *(src++)) != 0)
-        {
-          if ((--count) <= 0)
-          {
-            dst[-1] = 0;
-            break;
-          }
-        }
-
+        u8 *obj = (u8 *) lbl_8055D4B8;
+        obj[0x49] = 1;
+        obj[0x4B] = 0;
+        obj[0x4A] = 0;
       }
+      x = ((-time) - lbl_8056025C) / lbl_80560264;
+      x = (lbl_80560264 < x) ? (lbl_80560264) : (x);
+      x = (x > lbl_80560280) ? (x) : (lbl_80560280);
+      temp = lbl_80560280 + (x * lbl_80560264);
+      scale = temp;
+      y = lbl_805602B8 - (-time);
+      if (y < lbl_805602D4)
+      {
+        f32 temp2;
+        temp2 = y / lbl_805602D4;
+        alpha = (s32)(((f32)alpha) * temp2);
+      }
+      src = fn_80131268(strBase + 0x1A4);
+      dst = text;
+      count = 32;
+      while ((*(dst++) = *(src++)) != 0)
+      {
+        if ((--count) <= 0)
+        {
+          dst[-1] = 0;
+          break;
+        }
+      }
+
+    }
   }
   lbl_80558A98 = number;
   if (lbl_8055D4B0)
@@ -469,8 +472,8 @@ extern "C" void fn_8000F4F0(void)
       b.unk_0x00 = q->unk_0x00;
       b4 = q->unk_0x04;
       b8 = q->unk_0x08;
-      b.unk_0x04 = b4;
       b.unk_0x08 = b8;
+      b.unk_0x04 = b4;
       b.unk_0x0C = q->unk_0x0C;
       b.unk_0x10 = q->unk_0x10;
       b.unk_0x14 = q->unk_0x14;
@@ -527,7 +530,7 @@ void fn_8000F884(void) {
             Abend_Log(lbl_802FC5CC, id);
         } else if (fn_80235FD8(handle) < 4) {
             Abend_Log(lbl_802FC590, id);
-            fn_80235380(lbl_80351738[0x14]);
+            releaseArtSet(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;
             len = fn_80235FD8(lbl_80351738[0x14]);
@@ -552,7 +555,7 @@ void fn_8000F884(void) {
             Abend_Log(lbl_802FC5CC, id);
         } else if (fn_80235FD8(handle) < 4) {
             Abend_Log(lbl_802FC590, id);
-            fn_80235380(lbl_80351738[0x14]);
+            releaseArtSet(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;
             len = fn_80235FD8(lbl_80351738[0x14]);
@@ -598,10 +601,10 @@ extern "C" void fn_8000FB44(void) {
     /* Release dash/UI resources (audio handle, font context, UI object) and shut down submodules. */
     handle = lbl_80351738[0x14];
     if (handle != 0) {
-        ((void (*)(s32))fn_80235380)(handle);
+        ((void (*)(s32))releaseArtSet)(handle);
     }
     lbl_80351738[0x14] = 0;
-    fn_802328D4(dashFont, lbl_80351738);
+    releaseFontBlock(dashFont, lbl_80351738);
     dashFont = 0;
     if (lbl_8055D4B0 != 0) {
         if (lbl_8055D4B0 != 0) {
@@ -629,7 +632,7 @@ void drawCountdownTimer(void) {
 
 #pragma scheduling invalid_target
 void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
-    extern f32 fn_80235F64(s32, s32);
+    extern f32 getPictureHeight(s32, s32);
     extern s32 lbl_8055D4CC;
     extern f32 lbl_80560290, lbl_805602F8, lbl_805602FC;
     extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
@@ -641,7 +644,7 @@ void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
     f32 temp;
 
     temp_f28 = arg1 + lbl_80560264;
-    temp_f3 = fn_80235F64(lbl_8055D4CC, 4) * arg2;
+    temp_f3 = getPictureHeight(lbl_8055D4CC, 4) * arg2;
     temp = temp_f28 + (temp_f3 * lbl_8056025C);
     temp_f31 = lbl_805602F8 + temp_f3;
     temp_f29 = lbl_80560290 + temp;
@@ -1224,8 +1227,8 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
         temp_f6 = (f32)(double)farg2;
         temp_f5 = temp_f0 + farg0;
         temp_f4 = farg1 - temp_f0;
-        current = (Unk0x18 *)((u8 *)base + offset);
-        word = ((u32 *)&lbl_802ED758)[3];
+        current = &base[index];
+        word = configA[3];
         current->unk_0x00 = temp_f8;
         configB = (u32 *)&lbl_802ED770;
         *(volatile u32 *)&sp2C = word;
@@ -1284,22 +1287,24 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
     volatile f32 sp2C, sp28, sp24, sp20;
     volatile s32 sp1C, sp18;
     volatile f32 sp14, sp10, spC, sp8;
-    register Unk0x18 *base;
+    register s32 index, next, offset;
     register u32 *configA;
     register u32 *configB;
-    register s32 index, next, offset;
+    register Unk0x18 *base;
     register Unk0x18 *current;
     register Unk0x18 *following;
     register s32 value484;
     register s32 value488;
-    register f32 temp_f0;
-    register f32 temp_f5;
-    register f32 temp_f6;
-    register f32 temp_f4;
+    f32 temp_f0;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f4_2;
+    f32 temp_f4_1;
     u32 word;
 
     index = lbl_8055D4A8;
     if (index < 0xFF) {
+        f32 temp;
         configA = (u32 *)&lbl_802ED788;
         value484 = *(volatile s32 *)&lbl_8055D484;
         temp_f0 = (f32)farg0;
@@ -1318,32 +1323,33 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
         current->unk_0x0C = temp_f6;
         current->unk_0x10 = value484;
         current->unk_0x14 = value484;
-        temp_f4 = *(volatile f32 *)&lbl_80560264;
-        temp_f5 = temp_f4 + (f32)farg0;
-        temp_f4 = (f32)farg1 - temp_f4;
+        temp_f4_1 = *(volatile f32 *)&lbl_80560264;
+        temp = temp_f4_1 + (f32)farg0;
+        temp_f5 = temp;
+        temp_f4_2 = (f32)farg1 - temp_f4_1;
         configB = (u32 *)&lbl_802ED7A0;
         *(volatile u32 *)&sp10 = configB[2];
         offset = next * 0x18;
         following = (Unk0x18 *)((u8 *)base + offset);
-        following->unk_0x00 = temp_f5;
         *(volatile u32 *)&sp20 = configA[0];
-        following->unk_0x04 = temp_f4;
-        following->unk_0x08 = sp10;
-        following->unk_0x0C = temp_f6;
+        following->unk_0x04 = temp_f4_2;
+        following->unk_0x00 = temp_f5;
         *(volatile u32 *)&sp24 = configA[1];
         *(volatile u32 *)&sp2C = configA[3];
+        following->unk_0x08 = sp10;
+        following->unk_0x0C = temp_f6;
         *(volatile u32 *)&sp8 = configB[0];
         *(volatile u32 *)&spC = configB[1];
         *(volatile u32 *)&sp14 = configB[3];
         following->unk_0x10 = value488;
-        sp20 = (f32)farg0;
-        sp24 = (f32)farg1;
-        sp2C = (f32)farg2;
+        sp20 = farg0;
+        sp24 = farg1;
+        sp2C = farg2;
         sp30 = value484;
         sp34 = value484;
         sp8 = temp_f5;
-        spC = temp_f4;
-        sp14 = (f32)farg2;
+        spC = temp_f4_2;
+        sp14 = farg2;
         sp18 = value488;
         sp1C = value488;
         lbl_8055D4A8 = next + 1;
@@ -1579,79 +1585,78 @@ void drawUiFrameAlt(s32 color) {
 
 extern f32 getPictureWidth(s32, s32);
 #pragma scheduling invalid_target
-void fn_80011280(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    volatile f32 spC;
-    volatile f32 sp8;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f1_10;
-    f32 temp_f1_11;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    f32 temp_f1_4;
-    f32 temp_f1_5;
-    f32 temp_f1_6;
-    f32 temp_f1_7;
-    f32 temp_f1_9;
-    f32 temp_f26;
-    f32 temp_f26_2;
-    f32 temp_f26_3;
-    f32 temp_f26_4;
-    f32 temp_f26_5;
-    f32 temp_f27;
-    f32 temp_f2;
-    f32 temp_f5;
-
-    temp_f26 = getPictureWidth(arg1, 0);
-    temp_f5 = getPictureHeight(arg1, 0);
-    sp8 = farg0;
-    spC = farg1;
-    drawPictureScaled(arg1, 0, arg0, (f32)(f64)farg0, (f32)(f64)farg1, lbl_80560280, temp_f26, temp_f5);
-    temp_f1 = getPictureWidth(arg1, 1);
-    spC = farg1;
-    sp8 = (farg0 + farg2) - temp_f1;
-    drawPictureScaled(arg1, 1, arg0, sp8, (f32)(f64)farg1, lbl_80560280, temp_f1, getPictureHeight(arg1, 1));
-    temp_f26_2 = getPictureWidth(arg1, 2);
-    temp_f1_2 = getPictureHeight(arg1, 2);
-    sp8 = farg0;
-    spC = temp_f1_2 + (farg1 - farg3);
-    drawPictureScaled(arg1, 2, arg0, farg0, spC, lbl_80560280, temp_f26_2, getPictureHeight(arg1, 2));
-    temp_f1_3 = getPictureWidth(arg1, 3);
-    sp8 = (farg0 + farg2) - temp_f1_3;
-    temp_f2 = getPictureHeight(arg1, 3);
-    spC = temp_f2 + (farg1 - farg3);
-    drawPictureScaled(arg1, 3, arg0, sp8, spC, lbl_80560280, temp_f1_3, getPictureHeight(arg1, 3));
-    temp_f1_4 = getPictureWidth(arg1, 0);
-    temp_f0 = farg0 + temp_f1_4;
-    spC = farg1;
-    sp8 = temp_f0;
-    temp_f26_3 = farg2 - (temp_f1_4 + getPictureWidth(arg1, 1));
-    drawPictureScaled(arg1, 4, arg0, sp8, (f32)(f64)farg1, lbl_80560280, temp_f26_3, getPictureHeight(arg1, 0));
-    temp_f1_5 = getPictureWidth(arg1, 2);
-    sp8 = farg0 + temp_f1_5;
-    temp_f26_4 = farg2 - (temp_f1_5 + getPictureWidth(arg1, 3));
-    temp_f1_6 = getPictureHeight(arg1, 2);
-    temp_f2 = temp_f1_6 + (farg1 - farg3);
-    spC = temp_f2;
-    drawPictureScaled(arg1, 5, arg0, sp8, temp_f2, lbl_80560280, temp_f26_4, temp_f1_6);
-    temp_f26_5 = getPictureWidth(arg1, 0);
-    temp_f1_7 = getPictureHeight(arg1, 0);
-    temp_f0_2 = farg1 - temp_f1_7;
-    sp8 = farg0;
-    spC = temp_f0_2;
-    drawPictureScaled(arg1, 6, arg0, farg0, spC, lbl_80560280, temp_f26_5, farg3 - (temp_f1_7 + getPictureHeight(arg1, 2)));
-    temp_f26_5 = getPictureWidth(arg1, 1);
-    sp8 = (farg0 + farg2) - temp_f26_5;
-    temp_f1_9 = getPictureHeight(arg1, 1);
-    spC = farg1 - temp_f1_9;
-    drawPictureScaled(arg1, 7, arg0, sp8, spC, lbl_80560280, temp_f26_5, farg3 - (temp_f1_9 + getPictureHeight(arg1, 3)));
-    temp_f1_10 = getPictureWidth(arg1, 0);
-    sp8 = farg0 + temp_f1_10;
-    temp_f27 = (farg2 - temp_f1_10) - getPictureWidth(arg1, 1);
-    temp_f1_11 = getPictureHeight(arg1, 0);
-    spC = farg1 - temp_f1_11;
-    drawPictureScaled(arg1, 8, arg0, sp8, spC, lbl_80560280, temp_f27, (farg3 - temp_f1_11) - getPictureHeight(arg1, 2));
+void fn_80011280(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
+{
+  volatile f32 spC;
+  volatile f32 sp8;
+  f32 temp_f0;
+  f32 temp_f0_2;
+  f32 temp_f1;
+  f32 temp_f1_10;
+  f32 temp_f1_11;
+  f32 temp_f1_2;
+  f32 temp_f1_3;
+  f32 temp_f1_4;
+  f32 temp_f1_5;
+  f32 temp_f1_6;
+  f32 temp_f1_7;
+  f32 temp_f1_9;
+  f32 temp_f26;
+  f32 temp_f26_2;
+  f32 temp_f26_3;
+  f32 temp_f26_4;
+  f32 temp_f27;
+  f32 temp_f2;
+  f32 temp_f5;
+  temp_f26 = getPictureWidth(arg1, 0);
+  temp_f5 = getPictureHeight(arg1, 0);
+  sp8 = farg0;
+  spC = farg1;
+  drawPictureScaled(arg1, 0, arg0, (f32) ((f64) farg0), (f32) ((f64) farg1), lbl_80560280, temp_f26, temp_f5);
+  temp_f1 = getPictureWidth(arg1, 1);
+  spC = farg1;
+  sp8 = (farg0 + farg2) - temp_f1;
+  drawPictureScaled(arg1, 1, arg0, sp8, (f32) ((f64) farg1), lbl_80560280, temp_f1, getPictureHeight(arg1, 1));
+  temp_f26_2 = getPictureWidth(arg1, 2);
+  temp_f1_2 = getPictureHeight(arg1, 2);
+  sp8 = farg0;
+  spC = temp_f1_2 + (farg1 - farg3);
+  drawPictureScaled(arg1, 2, arg0, farg0, spC, lbl_80560280, temp_f26_2, getPictureHeight(arg1, 2));
+  temp_f1_3 = getPictureWidth(arg1, 3);
+  sp8 = (farg0 + farg2) - temp_f1_3;
+  temp_f2 = getPictureHeight(arg1, 3);
+  spC = temp_f2 + (farg1 - farg3);
+  drawPictureScaled(arg1, 3, arg0, sp8, spC, lbl_80560280, temp_f1_3, getPictureHeight(arg1, 3));
+  temp_f1_4 = getPictureWidth(arg1, 0);
+  temp_f0 = farg0 + temp_f1_4;
+  spC = farg1;
+  sp8 = temp_f0;
+  temp_f26_3 = farg2 - (temp_f1_4 + getPictureWidth(arg1, 1));
+  drawPictureScaled(arg1, 4, arg0, sp8, (f32) ((f64) farg1), lbl_80560280, temp_f26_3, getPictureHeight(arg1, 0));
+  temp_f1_5 = getPictureWidth(arg1, 2);
+  sp8 = farg0 + temp_f1_5;
+  temp_f26_4 = farg2 - (temp_f1_5 + getPictureWidth(arg1, 3));
+  temp_f1_6 = getPictureHeight(arg1, 2);
+  temp_f2 = temp_f1_6 + (farg1 - farg3);
+  drawPictureScaled(arg1, 5, arg0, sp8, temp_f2, lbl_80560280, temp_f26_4, temp_f1_6);
+  spC = temp_f2;
+  temp_f2 = getPictureWidth(arg1, 0);
+  temp_f1_7 = getPictureHeight(arg1, 0);
+  temp_f0_2 = farg1 - temp_f1_7;
+  sp8 = farg0;
+  spC = temp_f0_2;
+  drawPictureScaled(arg1, 6, arg0, farg0, spC, lbl_80560280, temp_f2, farg3 - (temp_f1_7 + getPictureHeight(arg1, 2)));
+  temp_f2 = getPictureWidth(arg1, 1);
+  sp8 = (farg0 + farg2) - temp_f2;
+  temp_f1_9 = getPictureHeight(arg1, 1);
+  spC = farg1 - temp_f1_9;
+  drawPictureScaled(arg1, 7, arg0, sp8, spC, lbl_80560280, temp_f2, farg3 - (temp_f1_9 + getPictureHeight(arg1, 3)));
+  temp_f1_10 = getPictureWidth(arg1, 0);
+  sp8 = farg0 + temp_f1_10;
+  temp_f27 = (farg2 - temp_f1_10) - getPictureWidth(arg1, 1);
+  temp_f1_11 = getPictureHeight(arg1, 0);
+  spC = farg1 - temp_f1_11;
+  drawPictureScaled(arg1, 8, arg0, (0, sp8), spC, lbl_80560280, temp_f27, (farg3 - temp_f1_11) - getPictureHeight(arg1, 2));
 }
 #pragma scheduling on
 extern f64 sin(f32);
@@ -1709,7 +1714,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
   if (arg1 > 0)
   {
     fn_802C8B98(arg2, getCurrentUIContext());
-    fn_801E4F20(arg1 * 4);
+    beginMeshPass(arg1 * 4);
     w = farg4;
     temp_f25 = (f32) sin(w);
     temp_f1 = cos(w);
@@ -1801,8 +1806,8 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
       var_r31++;
     }
     while (var_r31 < arg1);
-    fn_801E4FF4();
-    fn_802C8D74();
+    endMeshPass();
+    DrawList_RestoreNormalMode();
   }
 }
 #pragma scheduling invalid_target
@@ -2312,7 +2317,7 @@ void fn_8000F158(void) {
        text queue, then clear the cached default UI font handle. */
 #define bigTextTextureHandle lbl_8055D498
 #define defaultUiFontHandle  lbl_8055D490
-    fn_802328D4(bigTextTextureHandle);
+    releaseFontBlock(bigTextTextureHandle);
     fn_80234470();
     defaultUiFontHandle = 0;
 #undef defaultUiFontHandle

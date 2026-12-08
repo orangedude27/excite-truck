@@ -6,7 +6,7 @@ extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 extern unsigned char fn_80129D90(int, int, int);
-extern float fn_80287BC8(float, float);
+extern float randFloatBetween(float, float);
 extern double fn_8002EFB4(float, double);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -235,10 +235,9 @@ static inline void transform_802AA25C(float *m, float *src, float *dst) {
         dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
     }
 }
-#pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     Vec arr[2];
     Vec best[2];
@@ -266,7 +265,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         var_f3 = (*(float *)((char *)arg0 + 0xD4) - lbl_80564A18) / lbl_80564A1C;
         var_f3 = (1.0f < var_f3) ? 1.0f : var_f3;
         var_f3 = (var_f3 > 0.0f) ? var_f3 : 0.0f;
-        *(float *)((char *)arg0 + 0xCC) = 0.0f + var_f3 * (var_f4 - 0.0f);
+        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0 + var_f3 * (var_f4 - lbl_805649F0);
     } else {
         float var_f3_2;
         float var_f1;
@@ -290,8 +289,48 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         arr[1].x = *(float *)((char *)arg1 + 0x124);
         arr[1].y = 0.0f;
         arr[1].z = *(float *)((char *)arg1 + 0x12C);
-        transform_802AA25C((float *)arg1, (float *)arr, (float *)&arr[0]);
-        transform_802AA25C((float *)arg1, (float *)(arr + 1), (float *)&arr[1]);
+        {
+            float *m = (float *)arg1;
+            float *src = (float *)arr;
+            float *dst = (float *)&arr[0];
+            if (src == dst) {
+                float x = dst[0], y = dst[1], z = dst[2];
+                float tx = z * m[6] + (x * m[0] + y * m[3]);
+                float ty = z * m[7] + (x * m[1] + y * m[4]);
+                float tz = z * m[8] + (x * m[2] + y * m[5]);
+                dst[0] = tx;
+                dst[1] = ty;
+                dst[2] = tz;
+            } else {
+                float tx = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+                float ty = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+                float tz = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+                dst[0] = tx;
+                dst[1] = ty;
+                dst[2] = tz;
+            }
+        }
+        {
+            float *m = (float *)arg1;
+            float *src = (float *)(arr + 1);
+            float *dst = (float *)&arr[1];
+            if (src == dst) {
+                float x = dst[0], y = dst[1], z = dst[2];
+                float tx = z * m[6] + (x * m[0] + y * m[3]);
+                float ty = z * m[7] + (x * m[1] + y * m[4]);
+                float tz = z * m[8] + (x * m[2] + y * m[5]);
+                dst[0] = tx;
+                dst[1] = ty;
+                dst[2] = tz;
+            } else {
+                float tx = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+                float ty = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+                float tz = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+                dst[0] = tx;
+                dst[1] = ty;
+                dst[2] = tz;
+            }
+        }
         ((void (*)(void *, void *, void *, void *))fn_802AA100)(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
         if (PSVECDotProduct(&v5C, &v5C) > lbl_80564A28) {
             float dot;
@@ -320,38 +359,43 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
             *(float *)((char *)arg0 + 0x10) = best[1].y + *(float *)((char *)arg1 + 0x28);
             *(float *)((char *)arg0 + 0x14) = best[1].z + *(float *)((char *)arg1 + 0x2C);
             absDelta = (float)fabs(farg0);
-            for (i = 1; i < 8; i++) {
-                float t28 = (float)i * 0.125f;
-                float *dst = (float *)((char *)arg0 + i * 0x18);
-                float magNeg;
-                float p10;
-                float p11;
-                a = *(Vec *)((char *)arg1 + 0x40);
-                b = v5C;
-                magNeg = -PSVECMag((float *)((char *)arg1 + 0x34)) * lbl_8055CC68;
-                p10 = 1.0f * (t28 * magNeg);
-                p11 = 1.0f * ((1.0f - t28) * magNeg);
-                a.x *= p10; a.y *= p10; a.z *= p10;
-                b.x *= p11; b.y *= p11; b.z *= p11;
-                c.x = b.x + a.x; c.y = b.y + a.y; c.z = b.z + a.z;
-                dst[0] = dst[-6] + c.x * 0.125f;
-                dst[1] = dst[-5] + c.y * 0.125f;
-                dst[2] = dst[-4] + c.z * 0.125f;
-                dst[3] = dst[-3] + c.x * 0.125f;
-                dst[4] = dst[-2] + c.y * 0.125f;
-                dst[5] = dst[-1] + c.z * 0.125f;
-                if (absDelta <= *(float *)lbl_80558DC4) continue;
-                if (fn_80287BC8(0.0f, 1.0f) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && fn_80287BC8(0.0f, 1.0f) > t28) {
-                    float f18 = fn_80287BC8(lbl_80564A34, lbl_80564A38);
-                    mid.x = dst[0] + f18 * (dst[3] - dst[0]);
-                    mid.y = dst[1] + f18 * (dst[4] - dst[1]);
-                    mid.z = dst[2] + f18 * (dst[5] - dst[2]);
-                    mid.x += *(float *)((char *)arg1 + 0xC) * -1.0f;
-                    mid.y += *(float *)((char *)arg1 + 0x10) * -1.0f;
-                    mid.z += *(float *)((char *)arg1 + 0x14) * -1.0f;
-                    calldir = *(Vec *)((char *)arg1 + 0x34);
-                    callpos = mid;
-                    ((void (*)(int, Vec *, Vec *))fn_8028E584)(*(int *)((char *)lbl_8055F924 + 4), &callpos, &calldir);
+            {
+                int offset = 0x18;
+                for (i = 1; i < 8; i++) {
+                    float t28 = (float)i / 8.0f;
+                    float *dst = (float *)((char *)arg0 + offset);
+                    float magNeg;
+                    float p10;
+                    float p11;
+                    a = *(Vec *)((char *)arg1 + 0x40);
+                    b = v5C;
+                    magNeg = -PSVECMag((float *)((char *)arg1 + 0x34)) * lbl_8055CC68;
+                    p10 = 1.0f * (t28 * magNeg);
+                    p11 = 1.0f * ((1.0f - t28) * magNeg);
+                    a.x *= p10; a.y *= p10; a.z *= p10;
+                    b.x *= p11; b.y *= p11; b.z *= p11;
+                    c.x = b.x + a.x; c.y = b.y + a.y; c.z = b.z + a.z;
+                    *(float *)((char *)arg0 + offset) = dst[-6] + c.x / 8.0f;
+                    dst[1] = dst[-5] + c.y / 8.0f;
+                    dst[2] = dst[-4] + c.z / 8.0f;
+                    dst[3] = dst[-3] + c.x / 8.0f;
+                    dst[4] = dst[-2] + c.y / 8.0f;
+                    dst[5] = dst[-1] + c.z / 8.0f;
+                    if (absDelta > *(float *)lbl_80558DC4) {
+                        if (randFloatBetween(0.0f, 1.0f) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && randFloatBetween(0.0f, 1.0f) > t28) {
+                            float f18 = randFloatBetween(lbl_80564A34, lbl_80564A38);
+                            mid.x = dst[0] + f18 * (dst[3] - dst[0]);
+                            mid.y = dst[1] + f18 * (dst[4] - dst[1]);
+                            mid.z = dst[2] + f18 * (dst[5] - dst[2]);
+                            mid.x += *(float *)((char *)arg1 + 0xC) * -1.0f;
+                            mid.y += *(float *)((char *)arg1 + 0x10) * -1.0f;
+                            mid.z += *(float *)((char *)arg1 + 0x14) * -1.0f;
+                            calldir = *(Vec *)((char *)arg1 + 0x34);
+                            callpos = mid;
+                            ((void (*)(int, Vec *, Vec *))fn_8028E584)(*(int *)((char *)lbl_8055F924 + 4), &callpos, &calldir);
+                        }
+                    }
+                    offset += 0x18;
                 }
             }
             return;
@@ -359,15 +403,13 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         *(float *)((char *)arg0 + 0xD0) = 0.0f;
     }
 }
-#pragma opt_propagation reset
-#pragma pop
 
 #pragma push
 #pragma processor 750
 /* Per-frame update for the stun spark emitter: ramp the emission amount toward 0 or 1, then place the emitter in the object's local space and dispatch a particle emission when the amount clears a random threshold. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
     extern float lbl_805649F4, lbl_80564A08, lbl_80564A04, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
-    extern float fn_80287BC8(float, float);
-    extern void fn_8028E590(int, Vec *, Vec *, float);
+    extern float randFloatBetween(float, float);
+    extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     /* Per-frame emitter update: ramp the emission amount toward 0 or 1 at
      * 8.0/sec (clamped), then, while the amount is above a random threshold,
      * place the emitter in the object's local space (forward*halfWidth,
@@ -390,9 +432,9 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     }
 
     if ((float)fabs(delta) <= *(float *)lbl_80558DC4) return;
-    if (!(fn_80287BC8(lbl_805649F0, lbl_805649FC) < arg0->amount)) return;
+    if (!(randFloatBetween(lbl_805649F0, lbl_805649FC) < arg0->amount)) return;
 
-    angle = fn_80287BC8(lbl_80564A48, lbl_80564A4C);
+    angle = randFloatBetween(lbl_80564A48, lbl_80564A4C);
     forward = *(Vec *)arg1;
     side = *(Vec *)((char *)arg1 + 0x18);
     pos = *(Vec *)((char *)arg1 + 0x24);
@@ -407,7 +449,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     pos.y += side.y * scale;
     pos.z += side.z * scale;
 
-    scale = fn_80287BC8(lbl_805649F0, lbl_80564A04 * height);
+    scale = randFloatBetween(lbl_805649F0, lbl_80564A04 * height);
     pos.x += *(float *)((char *)arg1 + 0xC) * scale;
     pos.y += *(float *)((char *)arg1 + 0x10) * scale;
     pos.z += *(float *)((char *)arg1 + 0x14) * scale;
@@ -416,7 +458,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     if (*(float *)((char *)arg1 + 0x4C) >= lbl_80564A50 - *(float *)lbl_80558DC4) {
         calldir = dir;
         callpos = pos;
-        fn_8028E590(*(int *)lbl_8055F924, &callpos, &calldir, lbl_805649FC);
+        emitEffectEntryJittered(*(int *)lbl_8055F924, &callpos, &calldir, lbl_805649FC);
     }
 }
 #pragma pop
@@ -978,11 +1020,11 @@ void fn_802AB770(int arg0) {
     extern double lbl_80564AA0;
     extern int lbl_804BD7B0[4];
     extern double __fabs(double);
-    extern float fn_801E7E24();
-    extern float fn_80287BC8(float, float);
+    extern float fn_801E7E24(void);
+    extern float randFloatBetween(float, float);
     extern double fn_8002EFB4(float, double);
     extern int fn_802C2C00(int);
-    extern int fn_802C990C(int);
+    extern int setModelColor(int);
     extern void fn_802C2BB8(int *, int *, int *);
     extern void fn_802C2B78(float, float, float);
     char *state;
@@ -1010,12 +1052,12 @@ void fn_802AB770(int arg0) {
     angle = *(float *)((char *)obj + 0x4C);
     if (lbl_8055F92C != 0) angle = lbl_80564A98;
     if (*(float *)(state + 0xE4) > lbl_805649F4)
-        *(float *)(state + 0xE4) = fn_80287BC8(lbl_80564A8C, lbl_80564A68);
+        *(float *)(state + 0xE4) = randFloatBetween(lbl_80564A8C, lbl_80564A68);
     else
         *(float *)(state + 0xE4) += lbl_80564A34 * delta;
     wave = lbl_805649F0;
     if (!((float)__fabs(delta) <= *(float *)(void *)&lbl_80558DC4))
-        wave = lbl_80564A9C * (float)(int)fn_80287BC8(wave, lbl_805649FC);
+        wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, lbl_805649FC);
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
     if (angleBelowLimit != 0) {
@@ -1028,7 +1070,7 @@ void fn_802AB770(int arg0) {
     if (active != 0) result = lbl_80564AA8 * *(float *)(state + 0xE4) - wave;
     obj = *(int *)(state + 0xE8);
     lbl_8055F92D = fn_802C2C00(1);
-    lbl_804BD7B0[0] = fn_802C990C(obj);
+    lbl_804BD7B0[0] = setModelColor(obj);
     fn_802C2BB8(&lbl_804BD7B0[1], &lbl_804BD7B0[2], &lbl_804BD7B0[3]);
     fn_802C2B78(result, lbl_80564AAC + result, lbl_805649FC);
 }
@@ -1189,8 +1231,8 @@ void fn_802ABC2C(void) {
 
 #pragma processor 750
 void emitStunParticleInBox(const void *object, const void *direction, float halfWidth, float halfDepth, float halfHeight) {
-    extern float fn_80287BC8(float, float);
-    extern void fn_8028E590(int, Vec *, Vec *, float);
+    extern float randFloatBetween(float, float);
+    extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     extern float lbl_80564A04, lbl_80564A48, lbl_80564A4C, lbl_805649F0, lbl_805649FC;
     extern void *lbl_8055F924;
     extern double cos(double), sin(double);
@@ -1198,7 +1240,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
     float angle, scale;
     /* Emit one stun particle at a random point in the object's local box
      * (forward*halfWidth, side*halfDepth, up*halfHeight), in the given direction. */
-    angle = fn_80287BC8(lbl_80564A48, lbl_80564A4C);
+    angle = randFloatBetween(lbl_80564A48, lbl_80564A4C);
     forwardAxis = *(Vec *)object;
     sideAxis = *(Vec *)((char *)object + 0x18);
     pos = *(Vec *)((char *)object + 0x24);
@@ -1210,25 +1252,27 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
     pos.x += sideAxis.x * scale;
     pos.y += sideAxis.y * scale;
     pos.z += sideAxis.z * scale;
-    scale = fn_80287BC8(lbl_805649F0, lbl_80564A04 * halfHeight);
+    scale = randFloatBetween(lbl_805649F0, lbl_80564A04 * halfHeight);
     pos.x += ((float *)((char *)object + 0xC))[0] * scale;
     pos.y += ((float *)((char *)object + 0xC))[1] * scale;
     pos.z += ((float *)((char *)object + 0xC))[2] * scale;
     dirVec = *(Vec *)direction;
     emitPos = pos;
-    fn_8028E590(*(int *)lbl_8055F924, &emitPos, &dirVec, lbl_805649FC);
+    emitEffectEntryJittered(*(int *)lbl_8055F924, &emitPos, &dirVec, lbl_805649FC);
 }
 
 /* Draw the primary particle-emitter list (mode 0) via the particle draw routine. */
 void fn_802ABE50(void) { fn_8028E240(0); }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling on
 void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float delta) {
     unsigned char green;
     unsigned char red;
     unsigned char blue;
+    unsigned int color;
+    unsigned int low;
     float angle;
-    float dummy;
     float current;
     float magnitude;
     float wave;
@@ -1242,22 +1286,27 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
     red = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0x8C, 0xFF);
     green = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xFA, 0xFF);
     blue = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xF0, 0xFF);
+    color = ((unsigned int)blue << 16) | 0xFF000000;
     angle = lbl_80564A98;
-    *arg2 = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
+    low = (unsigned int)red | ((unsigned int)green << 8);
+    *arg2 = low | color;
 
-    if (*(volatile unsigned char *)&lbl_8055F92C == 0)
-        dummy = angle;
+    {
+        float dummy;
+        if (*(volatile unsigned char *)&lbl_8055F92C == 0)
+            dummy = angle;
+    }
     current = *arg0;
     if (current > lbl_805649F4)
-        *arg0 = fn_80287BC8(lbl_80564A8C, lbl_80564A68);
+        *arg0 = randFloatBetween(lbl_80564A8C, lbl_80564A68);
     else
         *arg0 = current + lbl_80564A34 * delta;
 
     magnitude = (float)fabs(delta);
     wave = lbl_805649F0;
     withinTolerance = magnitude <= *(float *)(void *)&lbl_80558DC4;
-    if ((unsigned short)withinTolerance == 0)
-        wave = lbl_80564A9C * (float)(int)fn_80287BC8(lbl_805649F0, lbl_805649FC);
+    if (withinTolerance == 0)
+        wave = lbl_80564A9C * (float)(int)randFloatBetween(lbl_805649F0, lbl_805649FC);
 
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
@@ -1318,5 +1367,5 @@ extern float lbl_805649F4, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A9
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 unsigned char fn_80129D90(int, int, int);
-float fn_80287BC8(float, float);
+float randFloatBetween(float, float);
 double fn_8002EFB4(float, double);

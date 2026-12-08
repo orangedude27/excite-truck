@@ -249,7 +249,7 @@ void fn_802C83CC(void) {
     }
 }
 extern int fn_80133010(void);
-extern void fn_801336E0(int, void (*)(void));
+extern void releaseCallbackSlot(int, void (*)(void));
 extern void fn_802C6080(void);
 extern int sDrawlistCallbackId;
 extern int fn_802C9E94(void *, int, int, float, float, float, float, float);
@@ -257,7 +257,7 @@ extern int fn_801E7894(int);
 void DrawList_UnregisterCallbackAndShutdown(void) {
     /* Unregister the "mr" drawlist callback (fn_802C82C0) while the options table is active, invalidate its id, then shut down drawlists via fn_802C6080. */
     if (fn_80133010() != 0) {
-        fn_801336E0(sDrawlistCallbackId, fn_802C82C0);
+        releaseCallbackSlot(sDrawlistCallbackId, fn_802C82C0);
         sDrawlistCallbackId = -1;
     }
     fn_802C6080();
@@ -1437,58 +1437,64 @@ int *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(int *sel
 
 extern void fn_801E7890(void);
 #pragma scheduling invalid_target
-int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4) {
-    struct State {
-        void *callback;
-        float x;
-        float y;
-        float z;
-        float w;
-        int count;
-    };
-    struct State *state = (struct State *)arg0;
-    float q[3];
-    float diff[3];
-    float result;
-    float step;
-    float new_w;
-    int old_count;
-
-    if (state->count == 0) {
-        float zero = lbl_80564F00;
-        state->x = farg0;
-        state->y = farg1;
-        state->z = farg2;
-        state->w = zero;
-    } else {
-        q[0] = farg0;
-        q[1] = farg1;
-        q[2] = farg2;
-        result = ((float (*)(void *, float *))PSQUATMultiply)(&state->x, q);
-        if (result > state->w) {
-            float temp;
-            diff[0] = q[0] - state->x;
-            diff[1] = q[1] - state->y;
-            diff[2] = q[2] - state->z;
-            PSVECNormalize(diff, diff);
-            step = lbl_80564F18 * (result - state->w);
-            temp = state->x + diff[0] * step;
-            new_w = lbl_80564F18 * (state->w + result);
-            state->x = temp;
-            state->y = state->y + diff[1] * step;
-            {
-                float z_step = diff[2] * step;
-                state->w = new_w;
-                state->z = (z_step) + (state->z);
-            }
+int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4)
+{
+  struct State
+  {
+    void *callback;
+    float x;
+    float y;
+    float z;
+    float w;
+    int count;
+  };
+  struct State *state = (struct State *) arg0;
+  float q[3];
+  float diff[3];
+  float result;
+  float step;
+  float new_w;
+  int old_count;
+  if (state->count == 0)
+  {
+    float zero = lbl_80564F00;
+    state->x = farg0;
+    state->y = farg1;
+    state->z = farg2;
+    state->w = zero;
+  }
+  else
+  {
+    q[0] = farg0;
+    q[1] = farg1;
+    q[2] = farg2;
+    result = ((float (*)(void *, float *)) PSQUATMultiply)(&state->x, q);
+    if (result > state->w)
+    {
+      float temp;
+      diff[0] = q[0] - state->x;
+      diff[1] = q[1] - state->y;
+      diff[2] = q[2] - state->z;
+      PSVECNormalize(diff, diff);
+      {
+        float w = state->w;
+        step = lbl_80564F18 * (result - w);
+        temp = state->x + (diff[0] * step);
+        new_w = lbl_80564F18 * (w + result);
+        state->x = temp;
+        state->y = ((float) state->y) + (diff[1] * step);
+        {
+          float z_step = diff[2] * step;
+          state->w = new_w;
+          state->z = z_step + state->z;
         }
+      }
     }
-
-    ((void (*)(void *, int, int, float, float, float, float, float))fn_801E7890)(
-        state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
-    old_count = state->count;
-    state->count = old_count + 1;
-    return old_count;
+  }
+  ((void (*)(void *, int, int, float, float, float, float, float)) fn_801E7890)(state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
+  old_count = state->count;
+  state->count = old_count + 1;
+  return old_count;
 }
 /* Submit the object's draw handle at +0 only when its position at +4 is inside
  * the view volume (tolerance at +0x10). */

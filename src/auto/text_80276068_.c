@@ -34,7 +34,7 @@ done:
 }
 #pragma scheduling on
 extern float lbl_80558DC4[], lbl_80564048, lbl_8056404C, lbl_80564050;
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern float PSVECSquareDistance(void *, void *);
 extern float lbl_80558DC4[], lbl_80564048, lbl_8056404C, lbl_80564050, sCurrentGameTime;
 extern float PSVECSquareDistance(void *, void *), fabsf(float);
@@ -90,7 +90,7 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     float d2;
     float w;
     float temp;
-    root = fn_8002F234(lbl_8056404C + trace);
+    root = mslSqrt(lbl_8056404C + trace);
     inv = lbl_80564050 / root;
     d0 = a[1][2] - a[2][1]; temp = inv * d0; w = lbl_80564050 * root;
     d1 = a[2][0] - a[0][2]; d2 = a[0][1] - a[1][0];
@@ -120,7 +120,7 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     if (1)
     {
       k = (j + 1) % 3;
-      root = fn_8002F234(lbl_8056404C + (a[i][i] - (a[k][k] + a[j][j])));
+      root = mslSqrt(lbl_8056404C + (a[i][i] - (a[k][k] + a[j][j])));
       inv = lbl_80564050 / root;
       t0 = a[j][k] - a[k][j]; w = lbl_80564050 * root;
     }
@@ -147,13 +147,15 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     float d1;
     float d2;
     float w;
-    root = fn_8002F234(lbl_8056404C + trace);
+    float temp;
+    root = mslSqrt(lbl_8056404C + trace);
     inv = lbl_80564050 / root;
     d0 = b[1][2] - b[2][1];
+    temp = inv * d0;
     w = lbl_80564050 * root;
     d1 = b[2][0] - b[0][2]; d2 = b[0][1] - b[1][0];
     *((float *) (&lbl_8049FD58[off + 0x20])) = w;
-    *((float *) (&lbl_8049FD58[off + 0x14])) = inv * d0;
+    *((float *) (&lbl_8049FD58[off + 0x14])) = temp;
     *((float *) (&lbl_8049FD58[off + 0x18])) = inv * d1;
     *((float *) (&lbl_8049FD58[off + 0x1c])) = inv * d2;
   }
@@ -164,6 +166,7 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     float t1;
     float t2;
     float w;
+    float temp2;
     i = 0;
     if (b[1][1] > b[0][0])
     {
@@ -175,22 +178,22 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     }
     j = (i + 1) % 3;
     k = (j + 1) % 3;
-    root = fn_8002F234(lbl_8056404C + (b[i][i] - (b[j][j] + b[k][k])));
+    root = mslSqrt(lbl_8056404C + (b[i][i] - (b[j][j] + b[k][k])));
     inv = lbl_80564050 / root;
     t0 = b[j][k] - b[k][j]; w = lbl_80564050 * root;
     t1 = b[i][j] + b[j][i]; t2 = b[i][k] + b[k][i];
+    temp2 = inv * t0;
     o[i] = w;
-    o[3] = inv * t0;
+    o[3] = temp2;
     o[j] = inv * t1;
     o[k] = inv * t2;
   }
   {
     float bx = b[3][0];
     float by = b[3][1];
-    float bz = b[3][2];
     *((float *) (&lbl_8049FD58[off + 0x30])) = bx;
     *((float *) (&lbl_8049FD58[off + 0x34])) = by;
-    *((float *) (&lbl_8049FD58[off + 0x38])) = bz;
+    *((float *) (&lbl_8049FD58[off + 0x38])) = b[3][2];
   }
   *((float *) (&lbl_8049FD58[off + 0x40])) = arg3;
   *((int *) (&lbl_8049FD58[off + 0x4C])) = arg6;
@@ -248,7 +251,7 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     trace = (m[0][0] + m[1][1]) + m[2][2];
     if (trace > lbl_80564048)
     {
-      root = (float) fn_8002F234(lbl_8056404C + trace);
+      root = (float) mslSqrt(lbl_8056404C + trace);
       inv = lbl_80564050 / root;
       *((float *) (&lbl_8049FD58[off + 0x20])) = lbl_80564050 * root;
       *((float *) (&lbl_8049FD58[off + 0x14])) = inv * (m[1][2] - m[2][1]);
@@ -269,7 +272,7 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
       }
       j = (i + 1) % 3;
       k = (j + 1) % 3;
-      root = (float) fn_8002F234(lbl_8056404C + (m[i][i] - (m[j][j] + m[k][k])));
+      root = (float) mslSqrt(lbl_8056404C + (m[i][i] - (m[j][j] + m[k][k])));
       __repair_phase_inv = lbl_80564050 / root;
       q[i] = lbl_80564050 * root;
       q[3] = __repair_phase_inv * (m[j][k] - m[k][j]);
@@ -518,7 +521,7 @@ extern float PSVECMag(void *);
 extern double sin(double);
 extern double cos(double);
 extern void transformPoint(void *, void *, void *);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern void fn_801C7254(void *);
 extern void fn_80144CD0(void *, void *, void *);
 extern float lbl_802FA818[];
@@ -816,12 +819,12 @@ void fn_80276DC8(int arg0)
   }
   target = (((char *) base) + 0x17A8) + (arg0 * 0x30);
   transformPoint(((char *) target) + 0x24, &axis, &v_right);
-  fn_80015B20(target, rot, &v_right);
+  mat33Mul(target, rot, &v_right);
   trans[0][0] = v[0].x; trans[0][1] = v[0].y; trans[0][2] = v[0].z;
   trans[1][0] = v[1].x; trans[1][1] = v[1].y; trans[1][2] = v[1].z;
   trans[2][0] = v[2].x; trans[2][1] = v[2].y; trans[2][2] = v[2].z;
   fn_801C7254(trans);
-  fn_80015B20(target, target, trans);
+  mat33Mul(target, target, trans);
   fn_80144CD0(((char *) target) + 0x24, ((char *) target) + 0x24, &v[0]);
   fn_80276098(((char *) src) + 0x58, rot, src->unk_BC, lbl_80564068 * lbl_802FA818[6], lbl_80564060, arg0, 0x22);
 }
@@ -959,17 +962,35 @@ int fn_80277960(void *name, void *outCamera, float *outParam) {
     return 0;
 }
 
-#pragma push
+#pragma use_lmw_stmw off
 #pragma processor 750
 void fn_80277A14(void *arg0, int arg1) {
+    struct Mat3 { float m[9]; };
+    struct Vec3 { float v[3]; };
+    struct CamPose { struct Mat3 rot; struct Vec3 pos; };
+    struct CamRec {
+        unsigned char pad0[0x10];
+        int f10;
+        int f14;
+        unsigned char pad18[0x8];
+        int f20;
+        int f24;
+        unsigned char pad28[0x30];
+        unsigned char f58[0x64];
+        float fBC;
+        unsigned char padC0[0x80];
+        void *f140;
+        unsigned char pad144[0xE4];
+    };
     extern float lbl_804A15C0[];
-    extern unsigned char lbl_804A0C60[];
+    extern struct CamRec lbl_804A0C60[];
+    extern float lbl_80564048;
     extern float PSVECMag(void *);
     extern double atan(double);
     extern double cos(double);
     extern double sin(double);
     extern void fn_80015A20(void *, const void *);
-    extern void fn_80015B20(void *, void *, void *);
+    extern void mat33Mul(void *, void *, void *);
     extern void fn_80020434(void *, void *);
     extern double fn_8002EF30(double);
     extern double fn_8002EFB0(double, double);
@@ -982,51 +1003,47 @@ void fn_80277A14(void *arg0, int arg1) {
     extern void fn_8026E688(void *, void *, void *, void *, float);
     extern float fn_80277704(int);
 
-    struct Mtx12 { unsigned int words[12]; };
     signed char sp8;
-    float spC[3];
-    float sp18[3];
-    float sp24[3];
-    float sp30[3];
-    float sp3C[3];
-    float sp48[9];
+    struct CamPose spC0;
+    struct CamPose camPose;
     float sp6C[9];
-    float sp90[9];
-    float spB4[3];
-    float spC0[12];
+    float sp48[9];
+    float sp3C[3];
+    float sp30[3];
+    float sp24[3];
+    float sp18[3];
+    float spC[3];
+    #define sp90 camPose.rot.m
+    #define spB4 camPose.pos.v
 
     float *cam = (float *)arg0;
-    unsigned char *rec = lbl_804A0C60 + arg1 * 0x228;
     void *truck;
+    float *vel;
     float f0, f1, f2, f3, f4, f5, f6, f7;
     float f29, f30, f31;
 
-    *(int *)(rec + 0x20) = *(int *)(rec + 0x24);
-    *(int *)(rec + 0x10) = *(int *)(rec + 0x14);
-    *(void **)(rec + 0x140) = getRegisteredObject(*(int *)(rec + 0x20));
+    lbl_804A0C60[arg1].f20 = lbl_804A0C60[arg1].f24;
+    lbl_804A0C60[arg1].f10 = lbl_804A0C60[arg1].f14;
+    lbl_804A0C60[arg1].f140 = getRegisteredObject(lbl_804A0C60[arg1].f20);
     sp8 = 0;
-    fn_8026A51C(rec, &sp8, arg1);
+    fn_8026A51C(&lbl_804A0C60[arg1], &sp8, arg1);
     if (fn_801B89F8() != 0) {
         fn_80020434((char *)arg0 + 0x58, (char *)arg0 + 0xBC);
         return;
     }
 
-    f1 = fn_80277704(arg1);
+    f1 = ((float (*)(int))fn_80277704)(arg1);
     f2 = 1.0f;
     f2 = (f2 < f1) ? f2 : f1;
     f2 = (f2 > 0.0f) ? f2 : 0.0f;
-    f31 = -1.0f;
-    if (f2 < f31) {
-    } else {
+    if (f2 < -1.0f) {
+        f31 = -1.0f;
+    } else if (f2 > 1.0f) {
         f31 = 1.0f;
-        if (f2 > f31) {
-        } else {
-            if (f2 > 0.0f) {
-                f31 = f2 * ((-2.0f * f2) * f2) + (3.0f * f2) * f2;
-            } else {
-                f31 = f2 * ((-2.0f * f2) * f2) - (3.0f * f2) * f2;
-            }
-        }
+    } else if (f2 > 0.0f) {
+        f31 = f2 * ((-2.0f * f2) * f2) + (3.0f * f2) * f2;
+    } else {
+        f31 = f2 * ((-2.0f * f2) * f2) - (3.0f * f2) * f2;
     }
 
     spB4[0] = cam[0x39];
@@ -1034,62 +1051,88 @@ void fn_80277A14(void *arg0, int arg1) {
     spB4[2] = cam[0x3B];
 
     f30 = (float)fn_8002EFB0(cam[0x36], cam[0x38]);
-    f29 = (float)cos(f30);
+    {
+    float *rot = sp90;
+    float c = (float)cos(f30);
     f4 = (float)sin(f30);
     f2 = -f4;
-    sp90[0] = f29; sp90[1] = 0.0f; sp90[2] = f2;
+    sp90[0] = c; sp90[1] = 0.0f; sp90[2] = f2;
     sp90[3] = 0.0f; sp90[4] = 1.0f; sp90[5] = 0.0f;
-    sp90[6] = f4; sp90[7] = 0.0f; sp90[8] = f29;
+    sp90[6] = f4; sp90[7] = 0.0f; sp90[8] = c;
 
     sp3C[0] = 0.0f;
     sp3C[1] = f31 * 2.6179938f;
     sp3C[2] = 0.0f;
     fn_80015A20(sp6C, sp3C);
-    fn_80015B20(sp90, sp6C, sp90);
+    mat33Mul(rot, sp6C, rot);
 
     sp30[0] = 0.2617994f;
     sp30[1] = 0.0f;
     sp30[2] = 0.0f;
     fn_80015A20(sp48, sp30);
-    fn_80015B20(sp90, sp48, sp90);
+    mat33Mul(rot, sp48, rot);
+    }
 
     sp24[0] = 0.0f;
     sp24[1] = 0.0f;
     sp24[2] = -8.0f;
     if (spC == sp24) {
-        float x = sp24[2] * sp90[6] + (sp24[0] * sp90[0] + sp24[1] * sp90[3]);
-        float y = sp24[2] * sp90[7] + (sp24[0] * sp90[1] + sp24[1] * sp90[4]);
-        float z = sp24[2] * sp90[8] + (sp24[0] * sp90[2] + sp24[1] * sp90[5]);
-        spC[0] = x;
-        spC[1] = y;
-        spC[2] = z;
+        float m3 = sp90[3];
+        float m0 = sp90[0];
+        float m1 = sp90[1];
+        float m4 = sp90[4];
+        float m2 = sp90[2];
+        float m5 = sp90[5];
+        float m6 = sp90[6];
+        float m7 = sp90[7];
+        float m8 = sp90[8];
+        float x = sp24[0];
+        float y = sp24[1];
+        float z = sp24[2];
+        spC[0] = z * m6 + (x * m0 + y * m3);
+        spC[1] = z * m7 + (x * m1 + y * m4);
+        spC[2] = z * m8 + (x * m2 + y * m5);
     } else {
-        spC[0] = sp24[2] * sp90[6] + (sp24[0] * sp90[0] + sp24[1] * sp90[3]);
-        spC[1] = sp24[2] * sp90[7] + (sp24[0] * sp90[1] + sp24[1] * sp90[4]);
-        spC[2] = sp24[2] * sp90[8] + (sp24[0] * sp90[2] + sp24[1] * sp90[5]);
+        float m3 = sp90[3];
+        float m0 = sp90[0];
+        float m1 = sp90[1];
+        float m4 = sp90[4];
+        float m2 = sp90[2];
+        float m5 = sp90[5];
+        float m6 = sp90[6];
+        float m7 = sp90[7];
+        float m8 = sp90[8];
+        float x = sp24[0];
+        float y = sp24[1];
+        float z = sp24[2];
+        spC[0] = z * m6 + (x * m0 + y * m3);
+        spC[1] = z * m7 + (x * m1 + y * m4);
+        spC[2] = z * m8 + (x * m2 + y * m5);
     }
 
     spB4[0] += spC[0];
     spB4[1] += spC[1];
     spB4[2] += spC[2];
 
-    truck = *(void **)((char *)arg0 + 0x140);
-    f1 = PSVECMag((char *)truck + 0x118);
+    {
+    float pitch;
+    float fov;
+    vel = (float *)((char *)*(void **)((char *)arg0 + 0x140) + 0x118);
+    f1 = PSVECMag(vel);
     f0 = 1.0f;
-    if (f0 < f1) {
-        f0 = f1;
-    }
-    f29 = *(float *)((char *)truck + 0x11C) / f0;
-    if (*(int *)((char *)truck + 0x2620) == 0 && *(float *)((char *)truck + 0x11C) < 0.0f) {
-        f0 = ((-(cam[0x3A] - fn_801EA0E8(cam[0x39], cam[0x3B])) / *(float *)((char *)truck + 0x11C)) - f29) / (0.0f - f29);
+    f0 = (f0 > f1) ? f0 : f1;
+    pitch = vel[1] / f0;
+    truck = *(void **)((char *)arg0 + 0x140);
+    if (*(int *)((char *)truck + 0x2620) == 0 && vel[1] < 0.0f) {
+        f0 = ((-(cam[0x3A] - fn_801EA0E8(cam[0x39], cam[0x3B])) / vel[1]) - pitch) / (lbl_80564048 - pitch);
         f3 = 1.0f;
         f3 = (f3 < f0) ? f3 : f0;
         f3 = (f3 > 0.0f) ? f3 : 0.0f;
-        f29 = 1.25f + f3 * -1.0f;
+        pitch = 1.25f + f3 * -1.0f;
     }
 
     f7 = lbl_804A15C0[arg1];
-    f6 = f29 - f7;
+    f6 = pitch - f7;
     f5 = f7 + 0.1f * f6;
     f4 = 8.0f * f5;
     lbl_804A15C0[arg1] = f5;
@@ -1103,21 +1146,22 @@ void fn_80277A14(void *arg0, int arg1) {
     sp18[2] = 0.0f;
     fn_8026E688(sp90, spB4, (char *)arg0 + 0xE4, sp18, 0.0f);
 
-    f29 = 1.0471976f;
-    fn_8026E22C(spC0, (char *)rec + 0x58, sp90, f31);
-    f1 = *(float *)(rec + 0xBC);
-    f29 = f1 + f31 * (f29 - f1);
+    fov = 1.0471976f;
+    fn_8026E22C(&spC0, lbl_804A0C60[arg1].f58, sp90, f31);
+    f1 = lbl_804A0C60[arg1].fBC;
+    fov = f1 + f31 * (fov - f1);
     if (fn_80178CA4() == 2) {
         f3 = f31 * -0.35000002f;
-        f1 = (float)fn_8002EF30(f29 * 0.5f);
-        f29 = 1.0f + f3;
-        f29 = 2.0f * (float)atan(f29 * f1);
+        f1 = fov / 2.0f;
+        fov = 1.0f + f3;
+        fov = 2.0f * (float)atan(fov * (float)fn_8002EF30(f1));
     }
 
-    *(struct Mtx12 *)((char *)arg0 + 0x58) = *(struct Mtx12 *)spC0;
-    *(float *)((char *)arg0 + 0xBC) = f29;
+    ((struct CamPose *)((char *)arg0 + 0x58))->rot = spC0.rot;
+    ((struct CamPose *)((char *)arg0 + 0x58))->pos = spC0.pos;
+    *(float *)((char *)arg0 + 0xBC) = fov;
+    }
 }
-#pragma pop
 
 #pragma cplusplus on
 /* Fills a CameraEntry record from a camera object's named float parameters and its name string. */ extern "C" void initCameraEntryFromConfig(void *entry, void *camera, int entryIndex) {

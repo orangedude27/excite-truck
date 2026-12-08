@@ -50,7 +50,7 @@ extern void DBPrintf_800343C8(const char *, ...);
 extern u8 *FstStart_8055D840;
 extern u8 *FstStringStart_8055D83C;
 extern u32 MaxEntryNum_8055D838;
-extern __Locale lbl_802FE850;
+extern __Locale __current_locale;
 extern s32 lbl_8055D828;
 extern BOOL __DVDLongFileNameFlag;
 __declspec(section ".sdata") extern char lbl_80558DF8[];
@@ -87,7 +87,7 @@ typedef struct DVDNode {
 
 static inline int DVDPathLower(int c) {
     return (c < 0 || c >= 256) ? c :
-           (int)lbl_802FE850.cmap->to_lower_table[c];
+           (int)__current_locale.cmap->to_lower_table[c];
 }
 
 static inline BOOL DVDPathSame(const char *lhs, const char *rhs) {
@@ -624,7 +624,7 @@ void __DSP_boot_task(void *arg0) {
     while (DSPCheckMailToDSP() != 0) {}
     DSPSendMailToDSP(*(u16 *)((u8 *)arg0 + 0x24));
     while (DSPCheckMailToDSP() != 0) {}
-    DBPrintf_800343C8(fmt + (0U * 1U), arg0);
+    DBPrintf_800343C8(fmt + 0, arg0);
     DBPrintf_800343C8(fmt + 0x20, task[3]);
     DBPrintf_800343C8(fmt + 0x50, task[5]);
     DBPrintf_800343C8(fmt + 0x80, task[4]);

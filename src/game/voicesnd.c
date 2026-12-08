@@ -387,16 +387,17 @@ extern "C" void fn_8020AC2C(void *arg0) {
     void *p;
     int i, j, mode, now;
     void *handle;
-    int *slot = (int *)((char *)arg0 + 8);
+    int temp;
     lbl_8055B590 = getEffectiveMasterVolume();
     lbl_8055B594 = fn_802091CC();
     lbl_8055EDF8++;
     now = KERNEL_GetTimeMs();
-    lbl_8055EE00 = now - *slot;
+    temp = now - (*(int *)((char *)(arg0) + (8)));
+    lbl_8055EE00 = temp;
     if (lbl_8055EE00 > 200U) lbl_8055EE00 = 200;
     high = fVolumeDefault;
     low = lbl_805632B0;
-    *slot = now;
+    (*(int *)((char *)(arg0) + (8))) = now;
     for (i = 0; i < 512; i++) {
         p = (*(void ***)((char *)(arg0) + (4)))[i];
         if (p) {

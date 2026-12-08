@@ -18,7 +18,7 @@ __declspec(section ".data") extern f32 lbl_80558DC4;
 extern f32 lbl_80564928, lbl_8056494C;
 extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
-extern f32 fn_80287BC8(f32, f32);
+extern f32 randFloatBetween(f32, f32);
 extern f32 lbl_80564944, lbl_80564948, lbl_80564950;
 extern void *getQuietValueFile(void *);
 extern void *operatorNew(int, void *);
@@ -254,8 +254,8 @@ void fn_802A86A4(void)
     ((f32 *) entry)[0] = p_arr[0];
     ((f32 *) entry)[1] = p_arr[1];
     ((f32 *) entry)[2] = p_arr[2];
-    z0 = fn_80287BC8(lbl_80564944, lbl_80564948);
-    ((f32 *) entry)[3] = fn_80287BC8(lbl_80564944, lbl_80564948);
+    z0 = randFloatBetween(lbl_80564944, lbl_80564948);
+    ((f32 *) entry)[3] = randFloatBetween(lbl_80564944, lbl_80564948);
     ((f32 *) entry)[4] = zero;
     ((f32 *) entry)[5] = z0;
     if (((f32) __fabs(PSVECDotProduct(entry + 0xc, entry + 0xc))) <= lbl_80558DC4)
@@ -279,9 +279,9 @@ void fn_802A86A4(void)
       f32 p1;
       f32 p2;
       v = (f32 *) ((*((u32 *) (entry + 0x6c))) + suboffset);
-      z = fn_80287BC8(-scale, scale);
-      y = fn_80287BC8(-scale, scale);
-      x = fn_80287BC8(-scale, scale);
+      z = randFloatBetween(-scale, scale);
+      y = randFloatBetween(-scale, scale);
+      x = randFloatBetween(-scale, scale);
       p0 = ((f32 *) entry)[0] + ((f32) x);
       p1 = ((f32 *) entry)[1] + ((f32) y);
       p2 = ((f32 *) entry)[2] + ((f32) z);
@@ -289,8 +289,8 @@ void fn_802A86A4(void)
       p_arr[0] = p0; p_arr[1] = p1; p_arr[2] = p2;
       memcpy(v + 6, &sp, 0x10);
       v[0] = p_arr[0]; v[1] = p_arr[1]; v[2] = p_arr[2];
-      z0 = fn_80287BC8(lbl_80564944, lbl_80564948);
-      v[3] = fn_80287BC8(lbl_80564944, lbl_80564948);
+      z0 = randFloatBetween(lbl_80564944, lbl_80564948);
+      v[3] = randFloatBetween(lbl_80564944, lbl_80564948);
       v[4] = zero; v[5] = z0;
       if (((f32) __fabs(PSVECDotProduct(v + 3, v + 3))) <= lbl_80558DC4)
       {
@@ -343,7 +343,7 @@ s32 fn_802A8A3C(s32 *basePtr, s32 index) {
     return *basePtr + index * 0x28;
 }
 
-extern f64 fn_8002F234(f32), cos(f64), sin(f64);
+extern f64 mslSqrt(f32), cos(f64), sin(f64);
 extern f32 lbl_80564958, lbl_80564968, lbl_8056496C;
 extern f64 lbl_80564960;
 #pragma push
@@ -373,7 +373,7 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   f32 px, py, pz;
   f32 r2;
   v[0] = a[3]; v[1] = a[5];
-  scale = lbl_8056494C / ((f32) fn_8002F234((v[0] * v[0]) + (v[1] * v[1])));
+  scale = lbl_8056494C / ((f32) mslSqrt((v[0] * v[0]) + (v[1] * v[1])));
   v[0] *= scale; v[1] *= scale;
   p[0] = a[0]; p[1] = a[2];
   q[0] = b[0]; q[1] = b[2];
@@ -381,11 +381,11 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   length = (d[0] * d[0]) + (d[1] * d[1]);
   if (!(((f32) __fabs(length)) <= lbl_80558DC4))
   {
-    scale = lbl_8056494C / ((f32) fn_8002F234(length));
+    scale = lbl_8056494C / ((f32) mslSqrt(length));
     d[0] *= scale; d[1] *= scale;
   }
   dot = (v[1] * d[1]) + (v[0] * d[0]);
-  angle = fn_80287BC8(lbl_80564928, lbl_8056494C);
+  angle = randFloatBetween(lbl_80564928, lbl_8056494C);
   t = a[6] * lbl_80564958;
   if ((length > (t * t)) && (dot > ((f32) cos(lbl_80564960))))
   {
@@ -397,11 +397,19 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   scale = (length - t) / (r2 - t);
   scale = (lbl_8056494C < scale) ? (lbl_8056494C) : (scale);
   scale = (scale > lbl_80564928) ? (scale) : (lbl_80564928);
-  angle = lbl_8055F8D4 * ((lbl_80564928 + (scale * (angle - lbl_80564928))) * (lbl_8056496C * a[7]));
+  {
+    f32 turn = a[7];
+    f32 s1 = lbl_80564928 + (scale * (angle - lbl_80564928));
+    f32 s0 = lbl_8056496C * turn;
+    angle = lbl_8055F8D4 * (s1 * s0);
+  }
   c = (f32) cos(angle); s = (f32) sin(angle);
-  m[0] = c; m[1] = lbl_80564928; m[2] = -s;
-  m[3] = lbl_80564928; m[4] = lbl_8056494C; m[5] = lbl_80564928;
-  m[6] = s; m[7] = lbl_80564928; m[8] = c;
+  {
+    f32 ns = -s;
+    m[0] = c; m[1] = lbl_80564928; m[2] = ns;
+    m[3] = lbl_80564928; m[4] = lbl_8056494C; m[5] = lbl_80564928;
+    m[6] = s; m[7] = lbl_80564928; m[8] = c;
+  }
   transform_802A8A4C(m, (f32 *) (((u8 *) a) + 0xC), a + 3);
   PSVECNormalize(a + 3, a + 3);
   {
@@ -443,12 +451,12 @@ void fn_802A8DE8(void) {
     f32 crossOut[3];
     f32 fx;
     f32 fy;
-    register s32 i;
-    register s32 *table;
-    register s32 offset;
-    register u8 *vec;
-    register void *entry;
-    register s32 j;
+    s32 i;
+    s32 *table;
+    s32 offset;
+    u8 *vec;
+    void *entry;
+    s32 j;
 
     fy = lbl_80564928;
     fx = lbl_8056494C;
@@ -477,7 +485,7 @@ void fn_802A8DE8(void) {
             crossIn[1] = fx;
             crossIn[2] = fy;
             PSVECCrossProduct(crossIn, &vecData[0], crossOut);
-            fn_802C744C(*(s32 *)(*(u32 *)((u8 *)entry + 0x28) + ((j % *(s32 *)((u8 *)entry + 0x2C)) * 4)), crossOut);
+            MRModel_SetInstanceTransform(*(s32 *)(*(u32 *)((u8 *)entry + 0x28) + ((j % *(s32 *)((u8 *)entry + 0x2C)) * 4)), crossOut);
             vec = (u8 *)((u32)vec + 0x28);
             j++;
         }

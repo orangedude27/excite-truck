@@ -559,6 +559,7 @@ s32 fn_8016AC90(s32 unused) {
     void *sub;
     register BEntry *bEnt;
     void *cfg;
+    AEntry *p2;
     AEntry *aEnt;
     void *iter;
     s32 k2;
@@ -588,11 +589,11 @@ s32 fn_8016AC90(s32 unused) {
     aMgr->limit = aMgr->cap;
     aMgr->count = 0;
     if (bMgr->ptr10 != 0) {
-        fn_8002F6AC(bMgr->ptr10, (void*(*)(void*,s32))fn_8016B4FC);
         bMgr->cap = 0;
+        fn_8002F6AC(bMgr->ptr10, (void*(*)(void*,s32))fn_8016B4FC);
         bMgr->ptr10 = 0;
-        bMgr->data = 0;
         bMgr->count = 0;
+        bMgr->data = 0;
         bMgr->limit = 0;
     }
     bMgr->cap = 0x24;
@@ -601,7 +602,7 @@ s32 fn_8016AC90(s32 unused) {
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;
     obj = *(void **)((char *)fn_8000AC38() + 0x20);
-    cfg = (void*)fn_80204EA0((char*)lbl_80330460 + 0x14);
+    cfg = getDifficultySettingString((char*)lbl_80330460 + 0x14);
     if (((s32 (*)(void*, void*, s32))(*(void ***)obj)[3])(obj, cfg, 0) != 0) {
         ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, cfg);
         iter = getQuietValueFile();
@@ -618,13 +619,17 @@ s32 fn_8016AC90(s32 unused) {
                     bEnt->flag = 0;
                     if (((void *(*)(void*, char*))(*(void ***)item)[2])(item, lbl_8055A1E0) != 0) {
                         char *nm = ((char *(*)(void*, void*))(*(void ***)item)[5])(item, lbl_8055A1D8);
-                        unsigned k = 0x1e;
                         char *dst = bEnt->name;
-                        while (k-- > 0) {
+                        unsigned k = 0x1e;
+                        loop_goto_1:
+                        if (k-- > 0)
+                        {
                             char c = *nm++;
                             *dst++ = c;
-                            if (c == 0) break;
+                            if (c == 0) goto loop_goto_end_1;
+                            goto loop_goto_1;
                         }
+                        loop_goto_end_1:;
                         dst[-1] = 0;
                         bEnt->first = aMgr->count;
                         bEnt->count = 0;
@@ -656,7 +661,6 @@ s32 fn_8016AC90(s32 unused) {
                                         {
                                             register s32 found = -1;
                                             s32 ctr = ((Ctr804302F0 *)(lbl_804302E0 + 0x10))->count;
-                                            AEntry *p2;
                                             for (p2 = (AEntry *)((Ctr804302F0 *)(lbl_804302E0 + 0x10))->data; ctr > 0; p2++, ctr--) {
                                                 if (p2->ptr4 == aEnt->ptr4) { found = (s32)(p2 - (AEntry *)((Ctr804302F0 *)(lbl_804302E0 + 0x10))->data); break; }
                                             }
@@ -711,7 +715,7 @@ s32 fn_8016AC90(s32 unused) {
                     }
                 }
             }
-            fn_80131818(iter);
+            releaseValueFile(iter);
             goto __shared_return_0;
         }
         Abend_Log(&lbl_80330460[0x30], ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, &lbl_80330460[0x58]));

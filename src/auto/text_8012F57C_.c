@@ -7,7 +7,7 @@
 extern double sin(double);
 extern double fabs(double);
 extern double __fabs(double);
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern double fn_8002EFB0(float, float);
 extern float lbl_805612B8;
 extern float lbl_805612BC;
@@ -19,8 +19,8 @@ extern float lbl_80558DC4[];
 #pragma processor 750
 void fn_8012F57C(float *out, float *a, const float *b, float t)
 {
-  float qb[4];
   float qa[4];
+  float qb[4];
   float d;
   float a3 = a[3];
   float s;
@@ -31,9 +31,7 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
   float a1 = a[1];
   float a2 = a[2];
   float temp;
-  float temp2;
-  temp2 = (((a3 * b[3]) + (a0 * b[0])) + (a1 * b[1])) + (a2 * b[2]);
-  temp = temp2;
+  temp = (((a3 * b[3]) + (a0 * b[0])) + (a1 * b[1])) + (a2 * b[2]);
   d = temp;
   if ((d - 1) < (lbl_805612B8 - 1))
   {
@@ -47,13 +45,17 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
     a[2] = a2;
     a[3] = a3;
   }
-  s = fn_8002F234(__fabs(lbl_805612C0 - (d * d)));
+  s = mslSqrt(__fabs(lbl_805612C0 - (d * d)));
   if (((float) __fabs(s)) < lbl_80558DC4)
   {
-    out[0] = a[0];
-    out[1] = a[1];
-    out[2] = a[2];
-    out[3] = a[3];
+    float t0 = a[0];
+    float t1 = a[1];
+    float t2 = a[2];
+    float t3 = a[3];
+    out[0] = t0;
+    out[1] = t1;
+    out[2] = t2;
+    out[3] = t3;
     return;
   }
   ang = fn_8002EFB0(s, d);
@@ -77,7 +79,7 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
   s = (((out[3] * out[3]) + (out[2] * out[2])) + (out[1] * out[1])) + (out[0] * out[0]);
   if (!(((float) __fabs(s)) <= lbl_80558DC4))
   {
-    s = lbl_805612C0 / ((float) fn_8002F234(s));
+    s = lbl_805612C0 / ((float) mslSqrt(s));
     out[0] = out[0] * s;
     out[1] = out[1] * s;
     out[2] = out[2] * s;

@@ -64,7 +64,7 @@ extern float lbl_80563D58;
 extern float lbl_80563D5C;
 extern double lbl_80563D60;
 extern void fn_80015A20(void *, void *);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern double fn_8002EFB0(float, float);
 extern int fn_801784AC(void *, void *, void *, void *, void *, void *, int);
 extern int fn_801EA03C(void *, void *);
@@ -243,10 +243,10 @@ int fn_8026A698(void *arg0, int arg1) {
     mtx138[3]=lbl_80563D18;mtx138[4]=lbl_80563D20;mtx138[5]=lbl_80563D18;
     mtx138[6]=lbl_80563D18;mtx138[7]=lbl_80563D18;mtx138[8]=lbl_80563D20;
     fn_80015A20(mtx114, ang114);
-    fn_80015B20(mtx138, mtx114, mtx138);
+    mat33Mul(mtx138, mtx114, mtx138);
     angF0[0]=lbl_80563D44; angF0[1]=lbl_80563D18; angF0[2]=lbl_80563D18;
     fn_80015A20(mtxF0, angF0);
-    fn_80015B20(mtx138, mtxF0, mtx138);
+    mat33Mul(mtx138, mtxF0, mtx138);
     sp18[0] = lbl_80563D48 * mtx138[6] + (lbl_80563D18 * mtx138[0] + lbl_80563D18 * mtx138[3]);
     sp18[1] = lbl_80563D48 * mtx138[7] + (lbl_80563D18 * mtx138[1] + lbl_80563D18 * mtx138[4]);
     sp18[2] = lbl_80563D48 * mtx138[8] + (lbl_80563D18 * mtx138[2] + lbl_80563D18 * mtx138[5]);
@@ -262,7 +262,7 @@ int fn_8026A698(void *arg0, int arg1) {
         angCC[1] = lbl_80563D18;
         angCC[2] = lbl_80563D18;
         fn_80015A20(mtxCC, angCC);
-        fn_80015B20(mtx138, mtxCC, mtx138);
+        mat33Mul(mtx138, mtxCC, mtx138);
     }
     fn_80176A24(lbl_80563D08);
     fn_80176A00(2);

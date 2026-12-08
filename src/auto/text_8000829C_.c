@@ -21,14 +21,13 @@ struct Hdr {
 void fn_8000829C(void) {
     register int *src = (int *)lbl_802FB6E0;
     register int *dst = (int *)lbl_8034EF20;
-    register int *dst2 = dst;
     fn_8000D838(&lbl_8055D358);
-    dst2[1] = 0x7b;
-    dst2[0] = 0;
-    dst2[2] = 0;
-    dst2[3] = 0;
-    dst2[4] = 0;
-    initLocalizedMessage(dst + 0x80, src + 0x44, dst);
+    dst[1] = 0x7b;
+    dst[0] = 0;
+    dst[2] = 0;
+    dst[3] = 0;
+    dst[4] = 0;
+    initLocalizedMessage(dst + 0x80, ((int *)lbl_802FB6E0) + 0x44, dst);
     initLocalizedMessage(dst + 0x83, src + 0x49);
     initLocalizedMessage(dst + 0x86, src + 0x4E);
     initLocalizedMessage(dst + 0x89, src + 0x53);

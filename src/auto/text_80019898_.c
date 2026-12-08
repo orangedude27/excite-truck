@@ -4,7 +4,7 @@
 extern unsigned int lbl_8055D5A0;
 extern int strlen(const char *);
 extern int strncmp(const char *, const char *, unsigned int);
-extern unsigned char lbl_802FE850[];
+extern unsigned char __current_locale[];
 #pragma use_lmw_stmw off
 char *fn_80019898(const char *s, const char *needle)
 {
@@ -18,7 +18,7 @@ char *fn_80019898(const char *s, const char *needle)
   unsigned char *new_var;
   const unsigned short *table;
   byte = strlen(nd);
-  tableRoot = *((void **) (lbl_802FE850 + 0x38));
+  tableRoot = *((void **) (__current_locale + 0x38));
   goto candidate;
   main_loop:
   p++;
@@ -140,10 +140,12 @@ void fn_800199B8(const char *arg0) {
     int flag;
     void *tableRoot;
     const unsigned short *table;
+    unsigned int *temp;
     lbl_8055D5A0 = 0;
-    entry = (unsigned int *)lbl_802FD528;
+    temp = (unsigned int *)lbl_802FD528;
+    entry = temp;
     input = (unsigned char *)arg0;
-    localeBase = lbl_802FE850;
+    localeBase = __current_locale;
     while (entry[0] != 0) {
         result = ((char *(*)(const char *))fn_80019898)((const char *)input);
         if (result != 0) {

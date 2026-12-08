@@ -310,7 +310,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     int pr[100];
     float sp8[2];
     float f31;
-    register int *a;
+    int *a;
     int count, n, i, pairs;
     int *q;
     int *pp;

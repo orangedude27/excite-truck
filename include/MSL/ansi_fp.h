@@ -3,14 +3,19 @@
 
 #define SIGDIGLEN 36
 
+/* A decimal value: sign is 0 for non-negative and non-zero for negative, and
+ * sig.text holds sig.length digits as 0..9 byte values, most significant
+ * first.  exp is the power of ten of the most significant digit, so the value
+ * is 0.<digits> x 10^(exp+1); rounding that carries out of that digit (0.999..
+ * -> 1.0..) raises it.  The pad fields only hold the layout together. */
 typedef struct decimal {
 	char sign;
-	char unk1;
+	char pad1;
 	short exp;
 	struct {
 		unsigned char length;
-		unsigned char text[36];
-		unsigned char unk41;
+		unsigned char text[SIGDIGLEN];
+		unsigned char pad41;
 	} sig;
 } decimal;
 

@@ -13,7 +13,7 @@
 
 /* Affine transform in the row-vector convention: three basis rows followed by
  * a translation row, so a point moves as out = in * basis + translation.
- * fn_80015B20 multiplies two basis parts and transformPoint transforms a
+ * mat33Mul multiplies two basis parts and transformPoint transforms a
  * translation row by a whole transform. */
 typedef struct QuadMtx {
     f32 m[4][3];
@@ -88,7 +88,7 @@ void updateOverlayQuadWander();
 float getFrameDeltaTime(void);
 void fn_80015EB0();
 void fn_80015E30(void *, float);
-void fn_80015B20(void *, void *, void *);
+void mat33Mul(void *, void *, void *);
 void fn_80015AA0(void *, float);
 char *stricmp(const char *, const char *);
 void Abend_Panic();
@@ -365,11 +365,11 @@ void fn_8022F824(void *quad) {
 }
 
 /* Copy/configure the transform/related block at +0x24 from src to dst using the
- * current context from getCurrentUIContext, then run the follow-up step fn_80015B20. */
+ * current context from getCurrentUIContext, then run the follow-up step mat33Mul. */
 void fn_8022F868(void *dst, void *src) {
     int context = getCurrentUIContext();
     transformPoint((char *)dst + 0x24, (char *)src + 0x24, context);
-    fn_80015B20(dst, src, (void *)context);
+    mat33Mul(dst, src, (void *)context);
 }
 
 #pragma push
@@ -498,7 +498,7 @@ int fn_80129D90(int, int, int);
 extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
 extern void fn_8022FF10(void *, void *);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 /* One frame of a quad's scroll and drift, run by fn_8022FFE8 right after
  * updateOverlayQuadWander has wandered the two values: the scroll offset becomes a turn
  * about Z of scrollOffset * dt composed into the quad's transform, and the
@@ -520,7 +520,7 @@ extern void fn_80015B20(void *, void *, void *);
     eulers[2] = quad->scrollOffset * dt;
     if (quad->scrollOn) {
         fn_8022FF10(rot, eulers);
-        fn_80015B20(quad, quad, rot);
+        mat33Mul(quad, quad, rot);
     }
     step[0] = quad->driftVelX * dt;
     step[1] = quad->driftVelY * dt;
@@ -569,9 +569,9 @@ void fn_8022FF10(void *arg0, void *arg1) {
     f32 roll = angles->z;
     fn_80015EB0(arg0, yaw);
     fn_80015E30(stepMatrix, pitch);
-    fn_80015B20(arg0, arg0, stepMatrix);
+    mat33Mul(arg0, arg0, stepMatrix);
     fn_80015AA0(stepMatrix, roll);
-    fn_80015B20(arg0, arg0, stepMatrix);
+    mat33Mul(arg0, arg0, stepMatrix);
 }
 void fn_8022FF90(void *quad) {
     float zero = lbl_805635FC;

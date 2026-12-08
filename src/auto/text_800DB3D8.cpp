@@ -3637,7 +3637,7 @@ extern "C" void fn_800DB76C(f32 *out, void *self, f32 *arg2) {
     out[3] = c;
     VR2 pos;
     VR2 returned = ((VR2 (*)(void *))GetVtxPos__Q34nw4r3lyt4PaneCFv)(self);
-    *(volatile f64 *)&pos = *(volatile f64 *)&returned;
+    *(f64 *)&pos = *(f64 *)&returned;
     f32 h = arg2[0xE];
     f32 w = arg2[0x10];
     f32 sw = *(f32 *)((u8 *)self + 0x4C);

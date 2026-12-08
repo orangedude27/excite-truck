@@ -10,11 +10,11 @@ void relocateCarMesh(void *arg0, long arg1)
   volatile unsigned char *record;
   int i;
   int __repair_i_2;
-  register unsigned char *base asm("r0");
   unsigned char *relocRecord;
   unsigned char a;
   unsigned char b;
   unsigned int value;
+  register unsigned char *base asm("r0");
   if (fields[0] != 0)
   {
     ((unsigned int *) arg0)[0] = arg1 + fields[0];
@@ -25,9 +25,7 @@ void relocateCarMesh(void *arg0, long arg1)
   }
   if (fields[1] != 0)
   {
-    unsigned int temp;
-    temp = arg1 + fields[1];
-    fields[1] = temp;
+    fields[1] = arg1 + fields[1];
   }
   else
   {
@@ -260,7 +258,6 @@ void relocateCarMesh(void *arg0, long arg1)
   {
     goto loop28;
   }
-
 }
 void *getResourceData(unsigned int, int *, int, int, unsigned char *);
 void Abend_Panic(const char *, ...);

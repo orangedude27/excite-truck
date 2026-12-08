@@ -166,7 +166,7 @@ extern "C" int fn_802B110C(int (*)(int), int);
 extern "C" int fn_802B2C34(void *, void *);
 extern "C" int fn_802C6DC4(void *, int, int, int);
 extern "C" int fn_802B539C(int);
-extern "C" void *fn_802C6B44(void *);
+extern "C" void *MRModel_LoadModel(void *);
 extern const char lbl_8055CE20[];
 __declspec(section ".sdata") extern const char lbl_8055CE20[];
 #pragma opt_propagation off
@@ -215,7 +215,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     } while (texIndex < 4);
     modelItem = (int)manager->getNamed(labelTable + 0x6C, 0);
     if (modelItem != 0) {
-        lookupResult = fn_802B2C34(fn_802C6B44, (void *)modelItem);
+        lookupResult = fn_802B2C34(MRModel_LoadModel, (void *)modelItem);
     } else {
         lookupResult = 0;
     }

@@ -1,16 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef unsigned long long u64;
+#include <types.h>
 extern u64 __mod2u(u64, u64);
 extern u64 __div2u(u64, u64);
 void __ull2dec(u8 *decimal, u32 unused, u64 value) {
     u32 digitCount;
     u32 high;
     u32 low;
-    u64 result;
+    u64 scratch;
     u8 *tail;
     u8 *head;
 
@@ -22,12 +20,12 @@ void __ull2dec(u8 *decimal, u32 unused, u64 value) {
     while (value != 0) {
         high = (u32)(value >> 32);
         low = (u32)value;
-        result = ((u64 (*)(u32, u32, u64))__mod2u)(high, low, 10);
+        scratch = ((u64 (*)(u32, u32, u64))__mod2u)(high, low, 10);
         digitCount = decimal[4];
-        decimal[5 + digitCount] = (u8)result;
+        decimal[5 + digitCount] = (u8)scratch;
         decimal[4] = digitCount + 1;
-        result = ((u64 (*)(u32, u32, u64))__div2u)(high, low, 10);
-        value = result;
+        scratch = ((u64 (*)(u32, u32, u64))__div2u)(high, low, 10);
+        value = scratch;
     }
     digitCount = decimal[4];
     tail = decimal + digitCount + 5;

@@ -1295,18 +1295,18 @@ extern "C" s32 fn_800ECB90(void *arg0, s32 arg1) {
     extern void Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv(void *, const void *);
     extern void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(void *, s32);
     extern void SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
+    extern void SetStringChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
     const char *file = (const char *)lbl_803230E8;
-    extern void fn_800F2EAC(void *, const void *, u32);
-    if (!arg1) {
+    if (arg1 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x43, file + 0x1C);
     }
     if (((u32)arg1 & 3) != 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x44, file + 0x50, arg1);
+        Panic__Q26nw4hbm2dbFPCciPCce(&file[0x50] - 0x50, 0x44, file + 0x50, arg1);
     }
     Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv((u8 *)arg0 + 0x10C, (const void *)arg1);
     detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(arg0, (s32)((u8 *)arg0 + 0x10C));
     SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl((u8 *)arg0 + 0x10C, (const void *)(*(u32 *)((u8 *)arg0 + 0x124) + (u32)arg1), *(u32 *)((u8 *)arg0 + 0x128));
-    fn_800F2EAC((u8 *)arg0 + 0x10C, (const void *)(*(u32 *)((u8 *)arg0 + 0x11C) + (u32)arg1), *(u32 *)((u8 *)arg0 + 0x120));
+    SetStringChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl((u8 *)arg0 + 0x10C, (const void *)(*(u32 *)((u8 *)arg0 + 0x11C) + (u32)arg1), *(u32 *)((u8 *)arg0 + 0x120));
     *(s32 *)((u8 *)arg0 + 0x108) = arg1;
     return 1;
 }

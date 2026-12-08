@@ -69,7 +69,7 @@ extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32,
 extern "C" void fn_80148DFC(void *);
   extern "C" void fn_80148E6C(void *);
   extern "C" void fn_80148EDC(void *);
-  extern "C" void fn_80235380();
+  extern "C" void releaseArtSet();
   extern "C" void fn_80128668(void *);
   extern "C" void deleteThreads__6SystemFv(void *);
 
@@ -651,14 +651,16 @@ extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 fn_801452A0(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 lbl_80559E1C;
-extern "C" void fn_80145B50(void *arg0, s32 arg1)
+extern "C" void fn_80145B50(const void *arg0, s32 arg1)
 {
-  f32 value = (f32) (s32) arg1;
+  f32 value;
   f32 multiplier = lbl_80561608;
+  f32 temp;
+  temp = multiplier * ((f32) (arg1 & 0xFF));
   *((f32 *) (((u8 *) arg0) + 4)) = lbl_805615D4;
   *((f32 *) (((u8 *) arg0) + 0xC)) = multiplier;
   *((f32 *) (((u8 *) arg0) + 8)) = multiplier;
-  *((f32 *) arg0) = multiplier * value;
+  *((f32 *) arg0) = temp;
 }
 
 #pragma dont_inline on
@@ -841,7 +843,8 @@ extern "C" void createSaveObject(s32 arg0) {
         if (((Config *)*(void **)(object + 0x28))->has(lbl_80559E20) != 0) {
             void *properties = ((Config *)*(void **)(object + 0x28))->getObject(lbl_80559E20);
             s32 value = ((Properties *)properties)->set(lbl_80559E28, 1) ^ 1;
-            value = -((value & 1) - (value >> 1));
+            s32 half = value >> 1;
+            value = (value & 1) - half;
             lbl_8055E208 = (s8)((u32)value >> 31);
         }
         *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))fn_80145FEC)(*(void **)(object + 0x28), lbl_80559E30);
@@ -1062,7 +1065,7 @@ extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *cacheTable, s
     if (cacheTable != NULL) {
         void *mtxAnmCache = *(void **)((u8 *)cacheTable + 8);
         if (mtxAnmCache != NULL) {
-            ((void (*)(void *))fn_80235380)(mtxAnmCache);
+            ((void (*)(void *))releaseArtSet)(mtxAnmCache);
         }
         if (shouldDelete > 0) {
             fn_80128668(cacheTable);
@@ -1372,7 +1375,8 @@ extern "C" void fn_80146824(void *arg0) {
     s32 zero = 0;
     first = lbl_805615D4;
     Record *records;
-    Data *queue = owner->proxy->data;
+    Data *queue;
+    queue = owner->proxy->data;
     records = queue->records;
     second = lbl_8056160C;
     s32 count = queue->count;
@@ -1388,7 +1392,7 @@ extern "C" void fn_80146824(void *arg0) {
     last->fC = third;
 }
 extern "C" f32 scaledTextWidth(const char *, f32);
-extern "C" void fn_80235380();
+extern "C" void releaseArtSet();
 extern "C" void fn_80145B94(void *, u32);
 extern "C" void fn_80146BD4(u8 *dst, const s8 *src, s32 maxLen) {
     /* Bounded string copy: copy bytes from src to dst until NUL, or NUL-terminate at maxLen on truncation. */
@@ -1468,8 +1472,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         void *end;
     };
     extern s32 fn_801454E8(void *, const char *);
-    s32 i;
-    s32 count;
+    register s32 i;
+    register s32 count;
     Object *object = (Object *)operatorNew(0x18, (char *)lbl_8032CEC8 + 0x26C);
     if (object != 0) {
         char *base = lbl_8032CEC8;
@@ -1484,19 +1488,15 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         {
             count = 0;
             i = 0;
-            loop_goto_1:
-            if (1)
-            {
+            while (1) {
                 void *item = ((Collection *)arg1)->get(i);
                 if (item == 0)
-                    goto loop_goto_end_1;
+                    break;
                 const char *name = ((Item *)item)->name();
                 if (stricmp(name, search0) == 0)
                     count++;
                 i++;
-                goto loop_goto_1;
             }
-            loop_goto_end_1:;
 
             Result *result0 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result0 != 0) {

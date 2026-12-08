@@ -47,14 +47,14 @@ static inline void fn_80264D5C_update(SparkList *l, float dt) {
 extern float lbl_80563C00;
 extern float lbl_80563BF0;
 extern float lbl_80563BF8, lbl_80563C18, lbl_80563C1C;
-extern void UIStyle_textBounds(int, void *, float *, float *, float *, float *, float, float);
+extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int fn_8022AA84(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
 extern int fn_80265B5C(void);
 extern void suppressUiKeySound(void);
 extern void *lbl_8055F444;
 extern void *lbl_8055F448;
-extern void fn_80235380(void *);
+extern void releaseArtSet(void *);
 extern void fn_80128670(void *);
 extern void *lbl_8055C458;
 extern void fn_80236914(void);
@@ -616,7 +616,7 @@ void *fn_80264968(void *obj, int freeFlag) {
         lbl_8055F448 = 0;
         if ((char *)obj + 0x78 != 0) {
             if (self->resourceB4 != 0) {
-                fn_80235380(self->resourceB4);
+                releaseArtSet(self->resourceB4);
                 self->resourceB4 = 0;
             }
             if (&self->bufferB8 != 0) {
@@ -630,7 +630,7 @@ void *fn_80264968(void *obj, int freeFlag) {
         }
         if ((char *)obj + 0x18 != 0) {
             if (self->resource54 != 0) {
-                fn_80235380(self->resource54);
+                releaseArtSet(self->resource54);
                 self->resource54 = 0;
             }
             if (&self->buffer58 != 0) {
@@ -1004,7 +1004,7 @@ typedef struct FireText {
     /* 0x04 */ int x;           /* anchor of the line, kept as an int, drawn as a float */
     /* 0x08 */ int y;
     /* 0x0C */ char pad0C[0x0C];
-    /* 0x18 */ int fontId;      /* the text object UIStyle_textBounds measures / fn_8022BD40 draws */
+    /* 0x18 */ int fontId;      /* the text object UIStyle_getTextBounds measures / fn_8022BD40 draws */
     /* 0x1C */ char text[0x98]; /* the line, at most 0x96 characters (fn_80265268) */
     /* 0xB4 */ int length;      /* strlen(text) */
     /* 0xB8 */ float startTime; /* the credits clock the line starts typing out at */
@@ -1035,7 +1035,7 @@ typedef struct FireText {
     now = fn_80264588(); /* the credits clock */
     if (now < item->startTime) return;
     typed = lbl_80563C18 * (now - item->startTime); /* how many characters are up by now */
-    UIStyle_textBounds(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
+    UIStyle_getTextBounds(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
     index = (int)typed;
     length = item->length;
     done = index > length;
@@ -1047,7 +1047,7 @@ typedef struct FireText {
     cut = (char *)item + index; /* text[index]: the character the typing has reached */
     saved = cut[0x1C];          /* the line starts 0x1C bytes into the item */
     cut[0x1C] = 0;              /* end the string here, so only the shown part is measured */
-    UIStyle_textBounds(item->fontId, item->text, &box[0], &box[1], &box[2], &box[3], (float)item->x, (float)item->y);
+    UIStyle_getTextBounds(item->fontId, item->text, &box[0], &box[1], &box[2], &box[3], (float)item->x, (float)item->y);
     hidden = (box[6] - box[4]) - (box[2] - box[0]); /* the width of the characters still hidden */
     x = (float)item->x;
     {

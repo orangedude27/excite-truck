@@ -2,10 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8055D598[4];
-extern void fn_8000D838(void *queue);
+extern void fn_8000D838(void *record);
+/* Register this module's static-destructor record so its destructor runs at program exit. */
 void fn_80019BB4(void) {
-#define sStaticDtorRecord lbl_8055D598
-    /* Register the static object at sStaticDtorRecord so its destructor runs at program exit. */
-    fn_8000D838(sStaticDtorRecord);
-#undef sStaticDtorRecord
+#define sDtorRecord lbl_8055D598
+    fn_8000D838(sDtorRecord);
+#undef sDtorRecord
 }

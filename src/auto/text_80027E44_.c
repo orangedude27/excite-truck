@@ -4,52 +4,28 @@
 #include <stdarg.h>
 #include <MSL/scanf.h>
 #include <MSL/ctype.h>
+#include <MSL/scan_format.h>
+#include <MSL/strtoul.h>
+#include <MSL/strtold.h>
 
 typedef long long intmax_t;
 
-enum argument_options {
-    normal_argument,
-    char_argument,
-    short_argument,
-    long_argument,
-    intmax_argument,
-    size_t_argument,
-    ptrdiff_argument,
-    long_long_argument,
-    double_argument,
-    long_double_argument,
-    wchar_argument
-};
+/* MSL's global locale object; its cmap (+0x38) reaches the C character maps. */
+extern __Locale __current_locale;
 
-typedef unsigned char char_map[32];
-
-typedef struct {
-    unsigned char suppress_assignment;
-    unsigned char field_width_specified;
-    unsigned char argument_options;
-    unsigned char conversion_char;
-    int           field_width;
-    char_map char_set;
-} scan_format;
-
-#define set_char_map(map, ch) map[(unsigned char)ch >> 3] |= (1 << (ch & 7))
-#define tst_char_map(map, ch) (map[(unsigned char)ch >> 3] &  (1 << (ch & 7)))
-
-extern __Locale lbl_802FE850;
+/* MSL <cctype>: the C locale table reached through the global locale object. */
 static inline int isspace(int c) {
-    return (c < 0 || c >= 256) ? 0 : (*(const unsigned short **)((char *)lbl_802FE850.cmap + 8))[c] & 0x100;
+    return (c < 0 || c >= 256) ? 0 : (*(const unsigned short **)((char *)__current_locale.cmap + 8))[c] & 0x100;
 }
 
+/* MSL's NAN constant: the quiet-NaN bit pattern 0x7fffffff stored as data. */
 extern int lbl_80558DB0[];
 #define NAN (*(float*)&lbl_80558DB0)
 
+/* MSL scanf's parse_format (src/auto/text_80027790_.c). */
 extern const char* parse_format_80109DEC(const char* format_string, scan_format *format);
-extern unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void*, int, int),
-                               void* ReadProcArg, int* chars_scanned, int* negative, int* overflow);
-extern unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void*, int, int),
-                                     void* ReadProcArg, int* chars_scanned, int* negative, int* overflow);
-extern long double __strtold(int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg,
-                             int* chars_scanned, int* overflow);
+
+/* MSL mbtowc (src/auto/text_80024BD4_.c), reached through the locale's codec. */
 extern int fn_80024BD4(wchar_t *pwc, const char *s, size_t n);
 #define mbtowc fn_80024BD4
 
@@ -512,7 +488,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void * ReadProcArg, const ch
                         case long_long_argument: * (long long *) arg_ptr = chars_read; break;
                     }
                 continue;
-            case 0xFF:
+            case 0xFF: /* parse_format flagged a bad conversion specifier */
             default:
                 goto exit;
         }

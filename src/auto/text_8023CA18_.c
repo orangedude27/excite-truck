@@ -42,27 +42,26 @@ extern void SetSoundQuality(s32);
 #pragma push
 #pragma scheduling invalid_target
 void fn_8023CA54(void) {
-    struct Hdr { s32 f0; char pad[12]; };
     s32 zero = 0;
     char *base = (char *)&lbl_803414D0;
     lbl_8055F160 = zero;
-    fn_801333E8(4, (s32 *)&((struct Hdr *)base)[0].f0, &lbl_8055F160);
+    fn_801333E8(4, (s32 *)&base[0], &lbl_8055F160);
     lbl_8055F164 = lbl_80563738;
-    LoadFloatOption(4, &base[0x10], &lbl_8055F164);
+    LoadFloatOption(4, base + 0x10, &lbl_8055F164);
     lbl_8055F168 = lbl_80563738;
-    LoadFloatOption(4, &base[0x20], &lbl_8055F168);
+    LoadFloatOption(4, base + 0x20, &lbl_8055F168);
     lbl_8055F16C = lbl_80563738;
-    LoadFloatOption(4, &base[0x30], &lbl_8055F16C);
+    LoadFloatOption(4, base + 0x30, &lbl_8055F16C);
     SetEffectsVolume(lbl_8055F16C);
     lbl_8055F17C = zero;
     LoadIntOptionValue(4, &lbl_8055BB70, &lbl_8055F17C);
     SetSoundQuality(lbl_8055F17C);
     lbl_8055F170 = lbl_80563738;
-    LoadFloatOption(4, &base[0x40], &lbl_8055F170);
+    LoadFloatOption(4, base + 0x40, &lbl_8055F170);
     lbl_8055F174 = lbl_80563738;
-    LoadFloatOption(4, &base[0x4C], &lbl_8055F174);
+    LoadFloatOption(4, base + 0x4C, &lbl_8055F174);
     lbl_8055F178 = 1;
-    LoadIntOptionValue(4, &base[0x5C], &lbl_8055F178);
+    LoadIntOptionValue(4, base + 0x5C, &lbl_8055F178);
 }
 #pragma pop
 s32 fn_8023CB54(void) {
@@ -96,9 +95,9 @@ extern s32 GetSelectedMixerDevice(void);
 extern void fn_8022D228(void *, s32, s32);
 extern void fn_8022D350(void *, void *, s32);
 extern void fn_8022D2BC(void *, s32);
-extern void fn_8013323C(s32, void *, f32);
+extern void setFloatOption(s32, void *, f32);
 extern void fn_80133460(s32, void *, u8);
-extern void fn_80133348(s32, void *, s32);
+extern void setIntOption(s32, void *, s32);
 extern void fn_80236914(void);
 extern void fn_8023CA54(void);
 extern void fn_8023CBA4(void);
@@ -302,12 +301,12 @@ void fn_8023CC84(char *arg0) {
         fn_8023CBA4();
     }
     lbl_8055F160 = (lbl_8055F164 > lbl_80563740) ? 1 : 0;
-    fn_8013323C(4, lbl_803414D0 + 0x10, lbl_8055F164);
+    setFloatOption(4, lbl_803414D0 + 0x10, lbl_8055F164);
     fn_80133460(4, lbl_803414D0, lbl_8055F160);
-    fn_8013323C(4, lbl_803414D0 + 0x20, lbl_8055F168);
-    fn_8013323C(4, lbl_803414D0 + 0x40, lbl_8055F170);
-    fn_8013323C(4, lbl_803414D0 + 0x4C, lbl_8055F174);
-    fn_80133348(4, lbl_803414D0 + 0x5C, lbl_8055F178);
+    setFloatOption(4, lbl_803414D0 + 0x20, lbl_8055F168);
+    setFloatOption(4, lbl_803414D0 + 0x40, lbl_8055F170);
+    setFloatOption(4, lbl_803414D0 + 0x4C, lbl_8055F174);
+    setIntOption(4, lbl_803414D0 + 0x5C, lbl_8055F178);
     fn_8022D2BC(fr.obj.a48, -1);
     fr.obj.a5c = (s32)lbl_803415E8;
     if (fr.obj.a70[9] != 0) {

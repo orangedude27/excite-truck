@@ -32,7 +32,7 @@ extern f32 lbl_805630DC;
 extern f32 lbl_805630E0;
 extern double lbl_805630E8;
 extern double fn_8002EFAC(double);
-extern void fn_802D94E4(f32, s32, s32);
+extern void drBlendTextures(f32, s32, s32);
 typedef struct { s32 w0; s32 w1; } lbl_8048897C_entry;
 struct lbl_8048897C_t { lbl_8048897C_entry* ptr; s32 count; s32 unk_08; s32 unk_0C; };
 extern struct lbl_8048897C_t lbl_8048897C;
@@ -66,7 +66,7 @@ extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
 extern u16 lbl_8055ECF0;
 extern f32 lbl_80563124, lbl_8056312C;
 extern void fn_802D3ECC(u16);
-extern void queryMapMeshesNearby(void *, float (*)(int, int, int, short, float, float, float));
+extern void queryNearbyMapMeshes(void *, float (*)(int, int, int, short, float, float, float));
 extern s32 fn_802C8BD0(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
@@ -198,7 +198,7 @@ void fn_80202D50(f32 *arg0) {
             t = lbl_805630CC + u * lbl_805630D4;
             ha = ((s32 (*)(s32))getTextureSlotTexObj)(a->w0);
             hb = ((s32 (*)(s32))getTextureSlotTexObj)(b->w0);
-            ((void (*)(s32, s32, s32, f32))fn_802D94E4)(
+            ((void (*)(s32, s32, s32, f32))drBlendTextures)(
                 ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C), hb, ha, t);
             r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C);
             break;
@@ -633,7 +633,7 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   *(dest++) = w9;
   *(dest++) = w10;
   *dest = w11;
-      queryMapMeshesNearby((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
+      queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
   fn_802C8D74();
 }
 #pragma scheduling invalid_target

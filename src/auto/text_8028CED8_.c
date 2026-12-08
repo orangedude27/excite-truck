@@ -427,7 +427,9 @@ void fn_8028D7C0(int arg0) {
     outer = 0;
     outerOffset = 0;
     while (outer < lbl_8055F724) {
-        group = (int *)((char *)table[5] + outerOffset);
+        int *temp;
+        temp = (int *)((char *)table[5] + outerOffset);
+        group = temp;
         inner = 0;
         offset = 0;
         while (inner < group[1]) {
@@ -479,7 +481,6 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
   float crossB[3];
   float crossC[3];
   float t;
-  float lim;
   float gt;
   float e98;
   float v0;
@@ -548,14 +549,10 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
       }
       gt = *((float *) (group + 0xc));
       e98 = *((float *) (entry + 0x98));
-      lim = (lbl_805643F0 > gt) ? (lbl_805643F0) : (gt);
-      t = e98 - lim;
+      t = e98 - ((lbl_805643F0 > gt) ? (lbl_805643F0) : (gt));
       i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
       clamped = i & (((-i) & (~i)) >> 31);
-      if (clamped < 0xFFFF)
-      {
-        *((unsigned short *) (item + 0x24)) = clamped;
-      }
+      *((unsigned short *) (item + 0x24)) = (clamped < 0xFFFF) ? clamped : 0xFFFF;
       *((unsigned char *) (item + 0x26)) = 1;
       *((int *) (g + 4)) = (*((int *) (g + 4))) + 1;
       *((int *) (group + 0x18)) = (*((int *) (group + 0x18))) + 1;
@@ -592,14 +589,10 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
       }
       gt = *((float *) (group + 0xc));
       e98 = *((float *) (entry + 0x98));
-      lim = (lbl_805643F0 > gt) ? (lbl_805643F0) : (gt);
-      t = e98 - lim;
+      t = e98 - ((lbl_805643F0 > gt) ? (lbl_805643F0) : (gt));
       i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
       clamped = i & (((-i) & (~i)) >> 31);
-      if (clamped < 0xFFFF)
-      {
-        *((unsigned short *) (item + 0x24)) = clamped;
-      }
+      *((unsigned short *) (item + 0x24)) = (clamped < 0xFFFF) ? clamped : 0xFFFF;
     }
   }
   else
@@ -634,14 +627,10 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
     }
     gt = *((float *) (group + 0xc));
     e98 = *((float *) (entry + 0x98));
-    lim = (lbl_805643F0 > gt) ? (lbl_805643F0) : (gt);
-    t = e98 - lim;
+    t = e98 - ((lbl_805643F0 > gt) ? (lbl_805643F0) : (gt));
     i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
     clamped = i & (((-i) & (~i)) >> 31);
-    if (clamped < 0xFFFF)
-    {
-      *((unsigned short *) (itemC + 0x24)) = clamped;
-    }
+    *((unsigned short *) (itemC + 0x24)) = (clamped < 0xFFFF) ? clamped : 0xFFFF;
     *((unsigned char *) (itemC + 0x26)) = 0;
     *((float *) (next + 0)) = *((float *) (itemC + 0));
     *((float *) (next + 4)) = *((float *) (itemC + 4));
@@ -706,10 +695,10 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
 
     threshold = lbl_80564414;
     result = getGameTimeSeconds();
-    invalid = -1;
-    i = 0;
     slot = lbl_804B3490;
+    i = 0;
     while (i < arg1) {
+        invalid = -1;
         if (entry->f8 < threshold &&
             (void *)(unsigned long)entry->items[0x19] == (void *)slot[entry->index] &&
             entry->c != 0) {

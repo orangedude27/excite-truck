@@ -358,14 +358,16 @@ extern "C" void fn_802C1550(void) {
         virtual void u20();
         virtual Dispatch *find(const char *);
     };
-    register char *entry = lbl_804C0810;
+    register char *entry;
     int outer = 0;
     register unsigned long zero = 0;
-    register char *names = lbl_8034AED0;
+    register char *names;
     register f32 depth;
     f32 blank;
     register f32 diagonal;
     f32 pos[12];
+    entry = lbl_804C0810;
+    names = lbl_8034AED0;
     diagonal = lbl_80564E54;
     blank = lbl_80564E50;
     depth = lbl_80564E58;
@@ -428,7 +430,7 @@ extern "C" void fn_802C1550(void) {
 #pragma pop
 extern "C" f64 sin(f32);
 extern "C" void fn_8022FF10(void *, void *);
-extern "C" void fn_80015B20(void *, void *, void *);
+extern "C" void mat33Mul(void *, void *, void *);
 extern f32 lbl_80564E50, lbl_80564E54, lbl_80564E5C, lbl_80564E60;
 extern f32 lbl_80564E64, lbl_80564E68, lbl_80564E6C;
 #pragma push
@@ -488,7 +490,7 @@ extern "C" void updateTreeHitSwings(float time)
         s.vec[1] = hit->axis[1] * swingAngle;
         s.vec[2] = hit->axis[2] * swingAngle;
         fn_8022FF10(s.rot, s.vec);
-        fn_80015B20(&s.pose, &s.pose, s.rot);
+        mat33Mul(&s.pose, &s.pose, s.rot);
         *(struct Pose *)hit->tree = s.pose;
       }
       else

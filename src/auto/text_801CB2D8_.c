@@ -416,7 +416,10 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
         s32 best2;
     } c;
     s32 mode;
-    void *item;
+    void *item_1;
+    void *item_2;
+    void *item_3;
+    void *item_4;
 
     mode = arg0 & 0x300;
     c.arg1 = arg1;
@@ -425,16 +428,16 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
 
     switch (mode) {
     default:
-        ((void (*)(char *, ...))fn_802E317C)(c.base, c.arg0);
+        ((void (*)(char *, ...))Abend_Panic)(c.base, c.arg0, mode);
     case 0x200: {
         s32 sp2[9], sp[9];
         c.result = operatorNew(0x10, c.base + 0x40);
         if (c.result) {
-            item = operatorNew(0x24, c.base + 0x4C);
-            if (item) {
-                item = fn_8001C070(item, fn_8000DA10(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
+            item_1 = operatorNew(0x24, c.base + 0x4C);
+            if (item_1) {
+                item_1 = fn_8001C070(item_1, fn_8000DA10(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
-            *(void **)c.result = item;
+            *(void **)c.result = item_1;
             *(void **)((char *)c.result + 4) = lbl_80338024;
             *(void **)((char *)c.result + 8) = 0;
             *(s32 *)((char *)c.result + 0xC) = 0;
@@ -463,11 +466,11 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                 }
             }
             if (c.best >= 0) {
-                item = operatorNew(0x24, c.base + 0x4C);
-                if (item) {
-                    item = fn_8001C070(item, fn_8000DA10(), c.arg0, c.best, c.best2);
+                item_2 = operatorNew(0x24, c.base + 0x4C);
+                if (item_2) {
+                    item_2 = fn_8001C070(item_2, fn_8000DA10(), c.arg0, c.best, c.best2);
                 }
-                *(void **)((char *)c.result + 8) = item;
+                *(void **)((char *)c.result + 8) = item_2;
             }
         }
         return c.result;
@@ -476,18 +479,18 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
         s32 sp2[9], sp[9];
         c.result = operatorNew(0x10, c.base + 0x58);
         if (c.result) {
-            item = operatorNew(0x24, c.base + 0x64);
-            if (item) {
-                item = fn_8001BE94(item, fn_8000DA10(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
+            item_3 = operatorNew(0x24, c.base + 0x64);
+            if (item_3) {
+                item_3 = fn_8001BE94(item_3, fn_8000DA10(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
-            *(void **)c.result = item;
+            *(void **)c.result = item_3;
             *(void **)((char *)c.result + 4) = lbl_80338010;
             *(void **)((char *)c.result + 8) = 0;
             *(s32 *)((char *)c.result + 0xC) = 0;
             c.i = 0;
             c.j = 0;
-            c.best2 = -1;
             c.best = -1;
+            c.best2 = -1;
             for (c.j = 0; c.j < 3; c.j++) {
                 for (c.i = 0; c.i < getContestSlotCount(); c.i++) {
                     if (c.i == *(s32 *)c.arg1 && c.j == *(s32 *)((char *)c.arg1 + 4)) {
@@ -509,11 +512,11 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                 }
             }
             if (c.best >= 0) {
-                item = operatorNew(0x24, c.base + 0x64);
-                if (item) {
-                    item = fn_8001BE94(item, fn_8000DA10(), c.arg0, c.best, c.best2);
+                item_4 = operatorNew(0x24, c.base + 0x64);
+                if (item_4) {
+                    item_4 = fn_8001BE94(item_4, fn_8000DA10(), c.arg0, c.best, c.best2);
                 }
-                *(void **)((char *)c.result + 8) = item;
+                *(void **)((char *)c.result + 8) = item_4;
             }
         }
         return c.result;
@@ -704,7 +707,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     case 3:
         break;
     default:
-        ((void (*)(char *, ...))fn_802E317C)(strings + 0x16C, *(s32 *)obj);
+        ((void (*)(char *, ...))Abend_Panic)(strings + 0x16C, *(s32 *)obj);
         break;
     }
     if (valid) {
@@ -1155,7 +1158,7 @@ check_second:
         goto second_loop;
 }
 #pragma scheduling on
-extern void fn_80235380(void);
+extern void releaseArtSet(void);
 extern void deleteThreads__6SystemFv(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -1187,7 +1190,7 @@ extern "C" void fn_801CCCAC(void) {
     manager = (ManagerState *)lbl_8055E884;
     if (manager != 0) {
         activeHandle = manager->activeHandle;
-        if (activeHandle != 0) ((void (*)(int))fn_80235380)(activeHandle);
+        if (activeHandle != 0) ((void (*)(int))releaseArtSet)(activeHandle);
         manager->activeHandle = 0;
         firstObject = (FirstObject *)manager->firstObject;
         if (firstObject != 0) {
@@ -1827,7 +1830,7 @@ void fn_801CD970(int arg0) {
     typedef struct { s32 field0; f32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14; s32 field18; s32 field1C; } DataB;
     typedef struct { u8 field0; u8 active; u8 pad2[2]; f32 timer; void *data; u32 padC; void *next; } Item;
     typedef struct { s32 v[3]; } Choices;
-    void *manager; Item *item;
+    StatHandler *manager; Item *item;
     f32 threshold, delta, temp, ratio, value, blend, clamp;
     char *strings;
     DataA *record0; DataB *recordA, *recordB, *recordC;
@@ -1836,22 +1839,21 @@ void fn_801CD970(int arg0) {
     s32 index, zero, active;
     strings = lbl_80337AC8;
     if (fn_801CE898() != 0) return;
-    manager = lbl_8055E884;
+    manager = (StatHandler *)lbl_8055E884;
     if (*(s32 *)((char *)manager + 0x40) == 0) return;
-    if (*(s32 *)((char *)manager + 0x29C) == 0) return;
+    if (manager->freeList == 0) return;
     delta = fn_801E7E24(); threshold = lbl_805629FC; active = 1; zero = 0;
     goto check_head;
 process_item:
     if (fn_8026B0C0(arg0) != 0) {
         if (*(u8 *)((char *)item + 1) != 0) {
             if (*(f32 *)((char *)item + 4) < lbl_80562A0C) {
-                Item *head = *(Item **)((char *)manager + 0x29C);
-                __repair_head = head;
-                if (__repair_head != 0) {
-                    Item *next = *(Item **)((char *)__repair_head + 0x10);
-                    *(Item **)((char *)manager + 0x29C) = next;
-                    if (next == 0) *(void **)((char *)manager + 0x2A0) = (char *)manager + 0x29C;
-                    *(void **)((char *)__repair_head + 0x10) = (void *)0;
+                Item *head = (Item *)manager->freeList;
+                if (head != 0) {
+                    Item *next = *(Item **)((char *)head + 0x10);
+                    manager->freeList = next;
+                    if (next == 0) manager->freeListTail = &manager->freeList;
+                    *(void **)((char *)head + 0x10) = (void *)0;
                 }
                 *(f32 *)((char *)item + 4) = lbl_80562A10;
                 *(u8 *)item = (u8)0;
@@ -1865,24 +1867,25 @@ process_item:
     temp = *(f32 *)((char *)item + 4) - delta;
     *(f32 *)((char *)item + 4) = temp;
     if (temp < threshold) {
-        Item *head = *(Item **)((char *)manager + 0x29C);
+        Item *head = (Item *)manager->freeList;
         if (head != 0) {
             Item *next = *(Item **)((char *)head + 0x10);
-            *(Item **)((char *)manager + 0x29C) = next;
-            if (next == 0) *(void **)((char *)manager + 0x2A0) = (char *)manager + 0x29C;
+            manager->freeList = next;
+            if (next == 0) manager->freeListTail = &manager->freeList;
             *(void **)((char *)head + 0x10) = (void *)zero;
         }
         *(u8 *)item = (u8)zero;
         goto check_head;
+    } else {
+        goto render_item;
     }
-    goto render_item;
 check_head:
-    item = *(Item **)((char *)manager + 0x29C);
+    item = (Item *)manager->freeList;
     if (item != 0) goto process_item;
     item = 0;
 render_item:
     if (item != 0) {
-        record0 = (DataA *)fn_801CD970_v5(*(void **)((char *)manager + 0x40), strings + 0x310);
+        record0 = (DataA *)fn_801CD970_v3(*(void **)((char *)manager + 0x40), strings + 0x310);
         if (record0 != 0) {
             value = *(f32 *)((char *)item + 4);
             value = (value < lbl_80562A0C) ? value : (lbl_805629F0 - value);

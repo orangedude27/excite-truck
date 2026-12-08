@@ -112,10 +112,7 @@ static Diffs2_80135278 fn_80135278_diff(float *b, float *c) {
 }
 
 float fn_80135278(float *a, float *b, float *c) {
-    PathVec d;
-    d.x = b[0] - c[0];
-    d.y = b[1] - c[1];
-    return a[0] * d.x + a[1] * d.y;
+    return a[0] * (b[0] - c[0]) + a[1] * (b[1] - c[1]);
 }
 #pragma scheduling invalid_target
 #pragma scheduling on
@@ -742,7 +739,8 @@ void fn_8013605C(void *follower) {
     *(signed char *)((char *)follower + 0x64) = 0;
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 volatile int fn_80136068(void *arg0, void *arg1, int arg2)
 {
   extern float sCurrentGameTime;
@@ -874,7 +872,7 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
     keep = 1;
     if (!changed)
     {
-      if ((((*((unsigned char *) ((*((char **) (self + ((0, 4))))) + 0x35))) == (*((unsigned char *) (locals.node + 0x35)))) && ((*((unsigned char *) ((*((char **) (self + 4))) + 0x34))) == (*((unsigned char *) (locals.node + 0x34))))) != 0U)
+      if ((((*((unsigned char *) ((*((char **) (self + ((0, 4))))) + 0x35))) == (*((unsigned char *) (locals.node + 0x35)))) && ((*((unsigned char *) ((*((char **) (self + 4))) + ((0, 0x34))))) == (*((unsigned char *) (locals.node + 0x34))))) != 0U)
       {
         keep = 0;
       }
@@ -888,7 +886,7 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
       {
         *((float *) (self + 0x4C)) = value + edge;
       }
-      delta = lbl_80561344 * ((*((float *) (self + 0x40))) - old40);
+      delta = ((float) lbl_80561344) * ((*((float *) (self + 0x40))) - old40);
       *((float *) (self + 0x4C)) *= lbl_80561344;
       *((float *) (self + 0x44)) = delta + (lbl_80561348 * ((*((float *) (self + 0x44))) - delta));
     }
@@ -896,9 +894,7 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
   *((char **) (self + 0x60)) = *((char **) (self + 4));
   return status;
 }
-#pragma push
-#pragma processor 750
-#pragma scheduling invalid_target
+#pragma pop
 int fn_801363A0(void *follower, void *__restrict sample) {
     /* Interpolate the integer value of the path node at sample's position toward
      * the next node's value (PathSample/PathNode), using the follower's default

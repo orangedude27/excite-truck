@@ -109,7 +109,7 @@ void fn_8013C8B8(void);
 void fn_80018B24(void);
 void __array_delete(void *, void *, s32, s32);
 void *MRollStatLabel_deletingDestructor(void *, s32);
-s32 fn_80235380(s32, s32);
+s32 releaseArtSet(s32, s32);
 void *fn_80255758(void *, s32);
 extern char lbl_803425B8[];
 extern s32 lbl_80498810[];
@@ -147,7 +147,7 @@ struct MRollCarIconCpp {
         secondaryVtable = lbl_803426B0 + 0x18;
         lastId = lbl_8055F1F4;
         lbl_8055F1F4 = lastId - 1;
-        fn_80235380(carIconResource, lastId);
+        releaseArtSet(carIconResource, lastId);
     }
 };
 struct MRollContainer {
@@ -509,7 +509,7 @@ extern "C" void *fn_80240830(MRollRecordOption *self, s32 shouldFree) {
 extern char sMRollRecordOptionVtable[];
 extern char lbl_803426B0[];
 extern s32 lbl_8055F1F4;
-extern s32 fn_80235380(s32, s32);
+extern s32 releaseArtSet(s32, s32);
 /* Deleting destructor of a player's MRollCarIcon (the "caricona.art" car icon of
    the roll screen): installs this class's two vtables, hands the id it was given
    back to the next-id counter, releases the car-icon resource owned at +0x44
@@ -517,7 +517,7 @@ extern s32 fn_80235380(s32, s32);
 /* Deleting destructor for a player's roll-screen car icon: restore vtables, recycle its id and release the art resource, freeing the object when deleteFlag > 0. */ void *MRollCarIcon_deletingDestructor(MRollCarIcon *self, s32 deleteFlag) {
 #define CarIcon_vtable lbl_803426B0 /* this class's vtable; the secondary base's is at +0x18 */
 #define sNextCarIconId lbl_8055F1F4 /* next id handed out by fn_802410F8 */
-#define Resource_release fn_80235380 /* drops one reference on a loaded resource */
+#define Resource_release releaseArtSet /* drops one reference on a loaded resource */
     s32 lastId;
     if (self != 0) {
         self->vtable = CarIcon_vtable;
@@ -534,9 +534,9 @@ extern s32 fn_80235380(s32, s32);
 }
 
 extern char lbl_80342734[];
-extern s32 fn_802328D4(s32, s32);
+extern s32 releaseFontBlock(s32, s32);
 #define sMRollStatLabelVtable lbl_80342734
-#define Font_release fn_802328D4
+#define Font_release releaseFontBlock
 #define Memory_free fn_80128668
 
 enum {
@@ -1091,7 +1091,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
   s32 direction = arg1;
   s32 active = 0;
   void *child;
-  char c;
+  unsigned char c;
   int n;
   char *dst;
   char *src;

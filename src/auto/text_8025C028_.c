@@ -32,7 +32,7 @@ extern int lbl_8055F2E8;
 extern int lbl_8055F2E4;
 extern void *operatorNew(int, void *);
 extern char lbl_803453B8[];
-extern void fn_80235380(void*, void*);
+extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 
 /* Menu action: capture the active window's current menu index (fn_80214D04)
@@ -52,7 +52,7 @@ void fn_8025C04C(void) {
 void* __dt__Q28PSSystem7SeqHeapFv_8025CC14(void* self, int shouldDelete) {
     if (self != 0) {
         *(void**)self = lbl_803453B8;
-        fn_80235380(*(void**)((char*)self + 0x28), lbl_803453B8);
+        releaseArtSet(*(void**)((char*)self + 0x28), lbl_803453B8);
         if (shouldDelete > 0) {
             fn_80128668(self);
         }
@@ -113,15 +113,16 @@ void fn_8025C054(void)
 {
   int running;
   Menu menu;
+  void *temp;
   menu.entries[0].type = 8;
   menu.entries[0].label = &lbl_8055BAC0;
   menu.entries[0].value = (void *) fn_8025C04C;
   menu.entries[0].flags = 0;
   menu.entries[0].id = 0;
   menu.entries[1].type = 8;
-  menu.entries[1].id = 0;
   menu.entries[1].label = &lbl_8055BABC;
   menu.entries[1].value = (void *) fn_8025C028;
+  menu.entries[1].id = 0;
   menu.entries[1].flags = 1;
   menu.entries[2].type = 0;
   menu.entries[2].label = lbl_80345264;
@@ -130,8 +131,8 @@ void fn_8025C054(void)
   menu.entries[2].id = 0;
   menu.entries[3].type = 0;
   menu.entries[3].id = 0;
-  menu.entries[3].label = &lbl_8055C394;
   menu.entries[3].value = 0;
+  menu.entries[3].label = &lbl_8055C394;
   menu.entries[3].flags = 1;
   menu.entries[4].type = 0;
   menu.entries[4].label = &lbl_8055C39C;
@@ -593,11 +594,11 @@ void fn_8025C204(int arg0, int arg1) {
         }
         lbl_8055F2E4 = 0;
     }
-    objs[4].vtable = lbl_803453B8; ((void (*)(void *))fn_80235380)(objs[4].f28);
-    objs[3].vtable = lbl_803453B8; ((void (*)(void *))fn_80235380)(objs[3].f28);
-    objs[2].vtable = lbl_803453B8; ((void (*)(void *))fn_80235380)(objs[2].f28);
-    objs[1].vtable = lbl_803453B8; ((void (*)(void *))fn_80235380)(objs[1].f28);
-    objs[0].vtable = lbl_803453B8; ((void (*)(void *))fn_80235380)(objs[0].f28);
+    objs[4].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[4].f28);
+    objs[3].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[3].f28);
+    objs[2].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[2].f28);
+    objs[1].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[1].f28);
+    objs[0].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[0].f28);
 }
 
 #pragma pop

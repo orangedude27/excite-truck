@@ -12,31 +12,33 @@ extern FileNode __files;
 extern int fclose(FileNode *);
 extern void free(void *);
 
+/* Close every open FILE in the global __files list.  Dynamically allocated
+   nodes are freed; static ones are marked unavailable, and their link is cut
+   when the following node is dynamic. */
 void __close_all(void) {
-    /* Close all open FILEs in the global __files list; free dynamically-allocated
-     * file nodes, or mark static ones unavailable and unlink trailing dynamic nodes. */
+    /* Overlay of the MSL FILE layout for just the fields touched here. */
     struct CloseFile {
-        int unk0;
+        int handle;
         unsigned int : 7;
-        unsigned int mode : 3;
+        unsigned int fileKind : 3;  /* 0 = closed, 3 = unavailable */
         unsigned int : 22;
-        void *unk8;
-        volatile unsigned char unkC[0x40];
-        struct CloseFile * volatile next;
+        void *fileState;
+        volatile unsigned char bytes[0x40]; /* bytes[0] = is_dynamically_allocated */
+        struct CloseFile * volatile nextFile;
     };
     struct CloseFile *file = (struct CloseFile *)&__files;
     struct CloseFile *current;
     while (file != 0) {
-        if (file->mode != 0)
+        if (file->fileKind != 0)
             fclose((FileNode *)file);
         current = file;
-        file = current->next;
-        if (current->unkC[0] != 0) {
+        file = current->nextFile;
+        if (current->bytes[0] != 0) {
             free(current);
         } else {
-            current->mode = 3;
-            if (file != 0 && file->unkC[0] != 0)
-                current->next = 0;
+            current->fileKind = 3;
+            if (file != 0 && file->bytes[0] != 0)
+                current->nextFile = 0;
         }
     }
 }

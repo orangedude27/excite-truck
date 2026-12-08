@@ -19,7 +19,7 @@ typedef void *(*M2CPtr2)(void *, const char *, s32);
 extern f32 lbl_8056323C;
 extern int strcmp(const char *, const char *);
 extern void *memset(void *, int, unsigned int);
-extern void fn_80127C90(void *, const char *);
+extern void addBgCallback(void *, const char *);
 extern void *operatorNew(s32, const char *);
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
@@ -57,7 +57,7 @@ f32 z, scale, height; f32 width, half, e, d, c, b, a, y, x;
 result = (MyClass *)operatorNew(0x158, (const char *)&lbl_8055B500);
 if (result != 0) {
 result->vtable = (void *)&lbl_8033C1E0;
-if (lbl_8055EDBC == 0) { lbl_8055EDB8 = lbl_80563238; fn_80127C90((void *)fn_80209904, (const char *)&lbl_8055B520); }
+if (lbl_8055EDBC == 0) { lbl_8055EDB8 = lbl_80563238; addBgCallback((void *)fn_80209904, (const char *)&lbl_8055B520); }
 lbl_8055EDBC++;
 result->arg0 = arg0; result->count = 0;
 object = M2C_FIELD(M2C_FIELD(arg0, void **, 0x26C), void **, 0x2134);
@@ -158,7 +158,7 @@ void fn_80209904(void) {
 }
 
 extern "C" void fn_80209904(void);
-extern "C" void fn_80127D58(void *);
+extern "C" void removeBgCallback(void *);
 extern "C" void fn_80128668(void *);
 extern "C" s32 lbl_8055EDBC;
 extern "C" u8 lbl_8033C1E0[];
@@ -187,7 +187,7 @@ extern "C" void *fn_8020999C(void *collection, s32 shouldFree) {
         if (blockIndex < *(s32 *)((u8 *)collection + 0x13C))
             goto loop;
         if (--lbl_8055EDBC == 0)
-            fn_80127D58((void *)fn_80209904);
+            removeBgCallback((void *)fn_80209904);
         if (shouldFree > 0)
             fn_80128668(collection);
     }

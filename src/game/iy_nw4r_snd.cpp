@@ -20,7 +20,7 @@ extern u8 lbl_80349B28[];
 extern "C" void fn_801E323C(void* this_, u32 a);
 extern "C" void fn_801E4A2C(void* this_, u32 a);
 extern "C" void fn_801E7888(void* this_, u32 a);
-extern "C" void fn_80235380(void* this_, u32 a);
+extern "C" void releaseArtSet(void* this_, u32 a);
 extern "C" void fn_8028E398(void* this_, u32 a);
 extern "C" void fn_802C6CF8(void* this_, u32 a);
 extern "C" void fn_802C9D88(void* this_);
@@ -1859,7 +1859,7 @@ extern "C" void destroyVehicleRenderObject(void* this_, u32 a);
 extern "C" void fn_8012A260(void* this_, u32 a);
 extern "C" void fn_801CBD04(void* this_);
 extern "C" void fn_801D0DFC(void* this_);
-extern "C" void fn_80127E28(void* this_);
+extern "C" void removeBgObject(void* this_);
 extern "C" void fn_8027AF94(void* this_);
 extern "C" void fn_802916E4(void* this_);
 extern "C" void fn_8021915C(void* this_, u32 a);
@@ -1869,8 +1869,8 @@ extern "C" void fn_802CAC54(void* this_, u32 a);
 extern "C" void fn_80128658(void* this_, u32 a);
 extern "C" void fn_802C4C80(void* this_, u32 a);
 extern "C" void fn_8022A8E4(void* this_);
-extern "C" void fn_802328D4(void* this_, u32 a);
-extern "C" void fn_802C519C(void* this_, u32 a);
+extern "C" void releaseFontBlock(void* this_, u32 a);
+extern "C" void releaseImageArt(void* this_, u32 a);
 extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv(void* this_, s32 flag);  /* forward */
 extern "C" void fn_80223208(void* this_, u32 a);
 extern "C" void fn_80128668(void*);
@@ -1913,7 +1913,7 @@ extern "C" void* __dt__Q34nw4r2ef6EffectFv_801D0D7C(void* this_, s32 flag) {
 extern "C" void* __dt__Q34nw4r2ef6EffectFv(void* this_, s32 flag) {
     if (this_) {
         *(u32*)this_ = (u32)lbl_8032ACB0;
-        fn_80127E28(this_);
+        removeBgObject(this_);
 
         if (flag > 0) {
             fn_80128668(this_);
@@ -2345,7 +2345,7 @@ extern "C" void* __dt__14CollisionSpaceFv_80222584(void* this_, s32 flag) {
         vtable = (void*)lbl_80343040;
         *(u32*)this_ = (u32)vtable;
         field_0x4 = *(void**)((u8*)this_ + 4);
-        fn_802328D4(field_0x4, (u32)vtable);
+        releaseFontBlock(field_0x4, (u32)vtable);
 
         if (flag > 0) {
             fn_80128668(this_);
@@ -2487,7 +2487,7 @@ extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv_8022003C(void* this_, s32 
         vtable = (void*)lbl_8033E7F4;
         *(u32*)this_ = (u32)vtable;
         field_0x254 = *(void**)((u8*)this_ + 0x254);
-        fn_802C519C(field_0x254, 0);
+        releaseImageArt(field_0x254, 0);
         fn_8021915C(this_, 0);
 
         if (flag > 0) {
@@ -2505,7 +2505,7 @@ extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv_80222C8C(void* this_, s32 
         vtable = (void*)lbl_8033EAC0;
         *(u32*)this_ = (u32)vtable;
         field_0x254 = *(void**)((u8*)this_ + 0x254);
-        fn_802328D4(field_0x254, 0);
+        releaseFontBlock(field_0x254, 0);
         fn_8021915C(this_, 0);
 
         if (flag > 0) {
@@ -2751,7 +2751,7 @@ extern "C" void* __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448(void* this_, s32 fl
 extern "C" void* __dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void* this_, s32 flag) {
     if (this_) {
         void* field_8 = *(void**)((u8*)this_ + 8);
-        if (field_8) fn_80235380(field_8, 0);
+        if (field_8) releaseArtSet(field_8, 0);
 
         if (flag > 0) {
             fn_80128668(this_);
@@ -2867,7 +2867,7 @@ extern "C" void* __dt__Q28PSSystem7SeqHeapFv_80246C48(void* this_, s32 flag) {
         void* field_0x18;
         *(u32*)this_ = (u32)vtable;
         field_0x18 = *(void**)((u8*)this_ + 0x18);
-        fn_80235380(field_0x18, 0);
+        releaseArtSet(field_0x18, 0);
 
         if (flag > 0) {
             fn_80128668(this_);
@@ -2883,7 +2883,7 @@ extern "C" void* __dt__Q28PSSystem7SeqHeapFv_8025CC14(void* this_, s32 flag) {
         void* field_0x28;
         *(u32*)this_ = (u32)vtable;
         field_0x28 = *(void**)((u8*)this_ + 0x28);
-        fn_80235380(field_0x28, 0);
+        releaseArtSet(field_0x28, 0);
 
         if (flag > 0) {
             fn_80128668(this_);
@@ -2899,7 +2899,7 @@ extern "C" void* __dt__Q28PSSystem7SeqHeapFv_8025DA88(void* this_, s32 flag) {
         void* field_0x28;
         *(u32*)this_ = (u32)vtable;
         field_0x28 = *(void**)((u8*)this_ + 0x28);
-        fn_80235380(field_0x28, 0);
+        releaseArtSet(field_0x28, 0);
 
         if (flag > 0) {
             fn_80128668(this_);

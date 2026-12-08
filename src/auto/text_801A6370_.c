@@ -185,7 +185,7 @@ void fn_801A6558(void *arg0) {
     *(float *)((char *)arg0 + 0x2720) = zero;
     *(float *)((char *)arg0 + 0x2724) = zero;
     *(float *)((char *)arg0 + 0x2728) = zero;
-    memset(*(void **)((char *)arg0 + 0x2700), 0, 0xE7);
+    memset(*(void **)((char *)arg0 + 0x2700), 0);
     if (*(unsigned char *)((char *)arg0 + 0x2740))
         fn_801A67B0(arg0);
 }
@@ -248,7 +248,7 @@ void *fn_801A669C(void *object, int shouldFree) {
 int fn_801A6724(void *arg0) {
 char *__repair_addr;
 
-    int flag = *(int *)((char *)arg0 + 0x2704);
+    int flag = *(const int *)((char *)arg0 + 0x2704);
     int ret;
     if (flag > 0) {
         float v = fn_801A6390(gFrameCount, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4));
@@ -748,79 +748,134 @@ float fn_801A70EC(int outQuat, const void *fromKey, void *toKey, int nowTick) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 #pragma scheduling invalid_target
-void fn_801A7178(void *arg0, float *arg1) {
-    int time = gFrameCount;
-    float a[4], b[4], q[4], rot[4];
-    float *rotp;
-    float (*m)[3];
-    char *p = arg0;
-    char *data;
-    float trace, t, scale, blend, tick, step, thr;
-    float m00, m11, m22, tmp;
-    int k,j,i;
-    float *mk,*mj,*mi;
-    float x,y,z,w,xy,wz,xz,wy,yz,wx,zz,yy,xx,one,x2,y2,z2;
-    float d0,d1,d2, a0,a1,a2,a3,a4,a5;
-    data = *(char **)(p + 0x2700);
-    fn_801A70EC((int)a, data+0x4d, data, time);
-    data = *(char **)(p + 0x2700);
-    fn_801A70EC((int)b, data+0x9a, data+0x4d, time);
-    fn_8012F57C((int)q,b,a,*(float *)(p+0x2738));
-    m = (float (*)[3])(p+0x3c);
-    thr = lbl_80562430;
-    m00 = *(volatile float *)&m[0][0];
-    m11 = *(volatile float *)&m[1][1];
-    tick = *(volatile float *)(p+0x2738);
-    tmp = m00 + m11;
-    m22 = *(volatile float *)&m[2][2];
-    step = *(volatile float *)(p+0x273c);
-    trace = m22 + tmp;
-    blend = *arg1;
-    *(float *)(p+0x2738) = tick+step;
-    if (trace > thr) {
-        t = (float)fn_8002F234(lbl_8056242C + trace);
-        scale = lbl_80562418 / t;
-        rot[3] = lbl_80562418 * t;
-        rot[0] = scale * (m[1][2] - m[2][1]);
-        rot[1] = scale * (m[2][0] - m[0][2]);
-        rot[2] = scale * (m[0][1] - m[1][0]);
-    } else {
-        rotp=rot;
-        i=0;
-        if (*(volatile float *)&m[1][1] > *(volatile float *)&m[0][0]) i=1;
-        if (m[2][2] > m[i][i]) i=2;
-        j=(i+1)%3;
-        k=(j+1)%3;
-        mk=m[k]; mj=m[j]; mi=m[i];
-        t=(float)fn_8002F234(lbl_8056242C + (mi[i] - (mj[j]+mk[k])));
-        scale=lbl_80562418/t;
-        rotp[i]=lbl_80562418*t;
-        rotp[3]=scale*(mj[k]-mk[j]);
-        rotp[j]=scale*(mi[j]+mj[i]);
-        rotp[k]=scale*(mi[k]+mk[i]);
+void fn_801A7178(void *arg0, float *arg1)
+{
+  float a[4];
+  float b[4];
+  float q[4];
+  float rot[4];
+  float *rotp;
+  float (*m)[3];
+  char *p = arg0;
+  char *data;
+  int time = gFrameCount;
+  float trace;
+  float t;
+  float scale;
+  float tick;
+  float blend;
+  float thr;
+  float m00;
+  float m11;
+  float m22;
+  float tmp;
+  int k;
+  int j;
+  int i;
+  float *mk;
+  float *mi;
+  float wy;
+  float x;
+  float z;
+  float y;
+  float w;
+  float xy;
+  float xz;
+  float wz;
+  float yz;
+  float zz;
+  float wx;
+  float yy;
+  float xx;
+  float one;
+  float step;
+  float x2;
+  float z2;
+  float y2;
+  float d0;
+  float d1;
+  float a3;
+  float d2;
+  float a0;
+  float a1;
+  float a2;
+  float a4;
+  float a5;
+  float *mj;
+  char *temp;
+  temp = p + 0x2700;
+  data = *((char **) temp);
+  fn_801A70EC((int) a, data + 0x4d, data, time);
+  data = *((char **) (p + 0x2700));
+  fn_801A70EC((int) b, data + 0x9a, data + 0x4d, time);
+  fn_8012F57C((int) q, b, a, *((float *) (p + 0x2738)));
+  m = (float (*)[3]) (p + 0x3c);
+  thr = lbl_80562430;
+  m00 = *((volatile float *) (&m[1 * 0][0]));
+  m11 = *((volatile float *) (&m[1][1]));
+  tick = *((volatile float *) (p + 0x2738));
+  tmp = m00 + m11;
+  m22 = *((volatile float *) (&m[2][2]));
+  step = *((volatile float *) (p + 0x273c));
+  trace = tmp + m22;
+  blend = *arg1;
+  *((float *) (p + 0x2738)) = tick + step;
+  if (trace > thr)
+  {
+    t = (float) mslSqrt(lbl_8056242C + trace);
+    scale = lbl_80562418 / t;
+    rot[3] = lbl_80562418 * t;
+    rot[0] = scale * (m[1][2] - m[2][1]);
+    rot[1] = scale * (m[2][0] - m[0][2]);
+    rot[2] = scale * (m[0][1] - m[1][0]);
+  }
+  else
+    if (1)
+  {
+    rotp = rot;
+    i = 0;
+    if ((*((volatile float *) (&m[1][1]))) > (*((volatile float *) (&m[0 & 0xFFFFFFFFu][0]))))
+    {
+      i = 1;
     }
-    fn_8012F57C((int)q,rot,q,blend);
-    x=q[0]; y=q[1]; z=q[2]; w=q[3];
-    x2=x+x; y2=y+y; z2=z+z;
-    xx=x*x2; yy=y*y2; zz=z*z2;
-    one=lbl_8056242C;
-    wx=w*x2; yz=y*z2;
-    d0=one-(yy+zz); d1=one-(xx+zz); d2=one-(xx+yy);
-    a0=yz-wx; a1=yz+wx;
-    wy=w*y2; xz=x*z2; wz=w*z2;
-    xy=x*y2;
-    a2=xz+wy; a3=xz-wy; a4=xy-wz; a5=xy+wz;
-    *(float *)(p+0x3c)=d0;
-    *(float *)(p+0x4c)=d1;
-    *(float *)(p+0x58)=a0;
-    *(float *)(p+0x54)=a2;
-    *(float *)(p+0x48)=a4;
-    *(float *)(p+0x40)=a5;
-    *(float *)(p+0x44)=a3;
-    *(float *)(p+0x50)=a1;
-    *(float *)(p+0x5c)=d2;
+    if (m[2][2] > m[i][i])
+    {
+      i = 2;
+    }
+    j = (i + 1) % 3;
+    k = (1 + j) % 3;
+    mk = (0, m[k]); mj = m[j]; mi = m[i];
+    t = (float) mslSqrt(lbl_8056242C + (mi[i] - (mj[j] + mk[k])));
+    scale = lbl_80562418 / t;
+    rotp[i] = lbl_80562418 * t;
+    rotp[3] = scale * (mj[k] - mk[j]);
+    rotp[j] = (mi[j] + mj[i]) * scale;
+    rotp[k] = scale * (mi[k] + mk[i]);
+  }
+  fn_8012F57C((int) q, rot, q, blend);
+  x = q[0]; y = q[1]; z = q[2]; w = (0, q[3]);
+  x2 = x + x; y2 = y + y; z2 = z + z;
+  xx = x * x2; yy = y * y2; zz = z * z2;
+  one = lbl_8056242C;
+  wx = w * x2; yz = y * z2;
+  ;
+  d2 = one - (xx + yy); a0 = yz - wx;
+  d1 = one - (xx + zz);
+  ;
+  wy = w * y2; xz = x * z2; wz = w * z2;
+  xy = (double) (x * y2);
+  a2 = xz + wy; a3 = xz - wy; a4 = xy - wz; a5 = xy + wz;
+  *((float *) (p + 0x3c)) = one - (yy + zz);
+  *((float *) (p + 0x4c)) = d1;
+  *((float *) (p + 0x58)) = a0;
+  *((float *) (p + 0x54)) = a2;
+  *((float *) (p + 0x48)) = a4;
+  *((float *) (p + 0x40)) = a5;
+  *((float *) (p + 0x44)) = a3;
+  *((float *) (p + 0x50)) = yz + wx;
+  *((float *) (p + 0x5c)) = d2;
 }
 extern float lbl_8056242C, lbl_80562430, lbl_80562448;
 extern void fn_801A69F4(void *, float *);

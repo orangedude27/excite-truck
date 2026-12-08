@@ -109,38 +109,53 @@ extern double lbl_80561268, lbl_80561278, lbl_80561280, lbl_80561290, lbl_805612
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-int fn_80129E34(void *arg0, int arg1, int arg2) {
-    extern double fn_8002EFB4(double, double);
-    extern float lbl_80561260, lbl_80561270;
-    extern double lbl_80561268, lbl_80561278, lbl_80561280, lbl_80561290, lbl_805612A0;
-    int a = (int)(float)fn_8002EFB4((float)arg1 / lbl_80561260, lbl_80561268) + 2;
-    int b = (int)(float)fn_8002EFB4((float)arg1, lbl_80561268) + 2;
-    int c = (int)(float)fn_8002EFB4((float)arg2 / lbl_80561270, lbl_80561278) + 1;
-    int d = (int)(float)fn_8002EFB4((float)arg2, lbl_80561280);
-    float *out = (float *)arg0;
-    float k125c = 0.0f;
-    float k1298 = 1.0f;
-    float k129c = 53.0f;
-    float k12a8 = 32.0f;
-    float k1288 = 0.5f;
-    int i, j;
-    for (i = 0; i <= 0x60; ++i) {
-        float total = 0.0f, v = 0.5f;
-        for (j = 0; j <= 0x17; ++j) {
-            int m = (int)(float)fn_8002EFB4((float)c * (float)fn_8002EFB4((float)(a * b), lbl_80561290), lbl_80561290);
-            a = b; b = c; c = m;
-            d = (int)(float)fn_8002EFB4(1.0f + 53.0f * (float)d, lbl_80561280);
-            if ((float)fn_8002EFB4((float)(d * m), lbl_805612A0) >= 32.0f) total += v;
-            v *= 0.5f;
-        }
-        *++out = total;
+int fn_80129E34(void *arg0, int arg1, int arg2)
+{
+  extern double fn_8002EFB4(double, double);
+  extern float lbl_80561260;
+  extern float lbl_80561270;
+  extern double lbl_80561268;
+  extern double lbl_80561278;
+  extern double lbl_80561280;
+  extern double lbl_80561290;
+  extern double lbl_805612A0;
+  int a = ((int) ((float) fn_8002EFB4(((float) arg1) / lbl_80561260, lbl_80561268))) + 2;
+  int b = ((int) ((float) fn_8002EFB4((float) arg1, lbl_80561268))) + 2;
+  int c = ((int) ((float) fn_8002EFB4(((float) arg2) / lbl_80561270, lbl_80561278))) + 1;
+  int d = (int) ((float) fn_8002EFB4((float) arg2, lbl_80561280));
+  float *out = (float *) arg0;
+  float k125c = 0.0f;
+  float k1298 = 1.0f;
+  float k129c = 53.0f;
+  float k12a8 = 32.0f;
+  float k1288 = 0.5f;
+  int i;
+  int j;
+  for (i = 0; i <= 0x60; ++i)
+  {
+    float v = 0.5f;
+    float total = 0.0f;
+    for (j = 0; j <= 0x17; ++j)
+    {
+      int m = (int) ((float) fn_8002EFB4(((float) c) * ((float) fn_8002EFB4((float) (a * b), lbl_80561290)), lbl_80561290));
+      a = b; b = c; c = m;
+      d = (int) ((float) fn_8002EFB4(1.0f + (53.0f * ((float) d)), lbl_80561280));
+      if (((float) fn_8002EFB4((float) (d * m), lbl_805612A0)) >= 32.0f)
+      {
+        total += v;
+      }
+      v = v * (0.5f);
     }
-    *(float *)((char *)arg0 + 0x188) = 0.021602630615234375f;
-    *(float *)((char *)arg0 + 0x18c) = 0.45629203224182129f;
-    *(float *)((char *)arg0 + 0x190) = 0.99999982118606567f;
-    *(int *)((char *)arg0 + 0x194) = 0x60;
-    *(int *)((char *)arg0 + 0x198) = 0x20;
-    *(char *)arg0 = 1;
+
+    *(++out) = total;
+  }
+
+  *((float *) (((char *) arg0) + 0x188)) = 0.021602630615234375f;
+  *((float *) (((char *) arg0) + 0x18c)) = 0.45629203224182129f;
+  *((float *) (((char *) arg0) + 0x190)) = 0.99999982118606567f;
+  *((int *) (((char *) arg0) + 0x194)) = 0x60;
+  *((int *) (((char *) arg0) + 0x198)) = 0x20;
+  *((char *) arg0) = 1;
 }
 #pragma pop
 extern float lbl_8056125C;

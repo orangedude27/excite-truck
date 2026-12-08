@@ -88,7 +88,6 @@ void fn_801DA758(int arg0, unsigned char *arg1, int arg2) {
     char *text;
     unsigned char flag;
     float result;
-    float fv;
 
     space = (char *)lbl_8055E984;
     i = *(int *)(space + 0x5808);
@@ -131,8 +130,7 @@ copied:
     record[0x18] = record[0x19];
     flag = record[0x19];
     if (flag != 0) {
-        fv = lbl_80562B50;
-        *(float *)(record + 0x1C) = fv;
+        *(float *)(record + 0x1C) = lbl_80562B50;
         record[0x10] = 0;
     } else {
         zero[0] = flag;

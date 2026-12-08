@@ -22,14 +22,16 @@ extern int lbl_8055F258;
 void fn_80249468(void) {
     unsigned char *base = lbl_804988F0;
     unsigned char *obj;
+
+    (void)*(volatile unsigned char *)base;
     fn_8000D838(&lbl_8055F250);
     obj = base + 0x68;
     *(void **)(obj + 0x24) = obj;
     *(int *)(base + 0x00) = 0;
-    *(int *)(base + 0x04) = 0x7B;
-    *(int *)(base + 0x08) = 0;
-    *(int *)(base + 0x0C) = 0;
-    *(int *)(base + 0x10) = 0;
+    ((int *)base)[1] = 0x7B;
+    ((int *)base)[2] = 0;
+    ((int *)base)[3] = 0;
+    ((int *)base)[4] = 0;
     lbl_8055F258 = 0x7F000000;
     *(char *)(obj + 0x14) = 0;
     *(int *)(obj + 0x18) = -1;

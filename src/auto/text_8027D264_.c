@@ -40,7 +40,7 @@ extern unsigned char lbl_8055F66C;
 extern void fn_8027B834(void);
 
 /* Game modes: ids of the entries in the mode-info table at lbl_802FC638
- * (looked up by getModeInfo; loaded by fn_80012790, unloaded by fn_80012794). */
+ * (looked up by lookupModeInfoEntry; loaded by fn_80012790, unloaded by fn_80012794). */
 #define MODE_ARCADE    0x12F
 #define MODE_CAREER    0x130
 #define MODE_MULTI     0x131
@@ -564,25 +564,29 @@ void fn_8027DAF4(void) {
     fn_8000DBC8(fn_8027D9A4);
 }
 
+#pragma cplusplus on
 #pragma use_lmw_stmw off
-void *createRecordCollection(int arg0)
+extern "C" void *createRecordCollection(int arg0)
 {
+  class Handle {
+  public:
+    virtual void release(int flag);
+    virtual void add(int id, int a, int b);
+  };
   int flagA;
   int bit2;
   int i;
   int cnt;
   int limit;
-  int filtered;
+  unsigned char filtered;
   int bit1;
   int bit1Zero;
   Ent_8027DB40 *e;
   int *info;
-  Obj_8027DB40 *obj;
+  Handle *obj;
   int b;
   int c;
-  int temp;
-  temp = arg0 & 1;
-  flagA = temp;
+  flagA = arg0 & 1;
   bit1 = (arg0 >> 1) & 1;
   bit2 = (arg0 >> 2) & 1;
   if (fn_80019714() != 0)
@@ -613,7 +617,7 @@ void *createRecordCollection(int arg0)
   {
     cnt++;
   }
-  obj = (0, (Obj_8027DB40 *) fn_8025007C(cnt));
+  obj = (0, (Handle *) fn_8025007C(cnt));
   bit1Zero = !bit1;
   for (i = 0; i < fn_80019088(); i++)
   {
@@ -640,20 +644,21 @@ void *createRecordCollection(int arg0)
       {
         c = 1;
       }
-      obj->vt->add(obj, e->id, bit1, c);
+      obj->add(e->id, bit1, c);
     }
   }
 
   if (fn_800194CC() != 0)
   {
-    obj->vt->add(obj, fn_80019534(), 1, 0);
+    obj->add(fn_80019534(), 1, 0);
   }
   if (fn_80019604() != 0)
   {
-    obj->vt->add(obj, fn_80019664(), 1, 0);
+    obj->add(fn_80019664(), 1, 0);
   }
   return obj;
 }
+#pragma cplusplus off
 /* Runs fn_8027E0C8's task under "career" mode: switches the current game mode
  * to career (loading it if a different one is active), invokes the task with
  * fn_8027B834 as its data-block callback for the given screen, then restores
@@ -879,6 +884,7 @@ int __repair_phase_bab1;
   int a194CC;
   void *item;
   int idx14;
+  int idx16;
   int spE8;
   unsigned char buf[0xB0];
   unsigned char frame[0x14];
@@ -1010,7 +1016,7 @@ int __repair_phase_bab1;
         obj29 = fn_8025007C(2);
         if ((flag29 == 0) && (cnt30 != 0))
         {
-          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, fn_80019098(((char *) (info & 0xFFFF)) + 0x2C), 1, 0);
+          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, fn_80019098((char *) (info + 0x2C)), 1, 0);
           info = fn_8001931C(((char *) info) + 0x2C);
           ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, info);
         }
@@ -1020,7 +1026,7 @@ int __repair_phase_bab1;
           a194CC = fn_800195C0();
           ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, a194CC);
         }
-        fn_80284580(z[1], z[2], obj29, &spC);
+        buildAndPlaySequenceBuffer(z[1], z[2], obj29, &spC);
         if (obj29 != 0)
         {
           ((void (*)(void *, int)) (*((void **) (((char *) (*((void **) obj29))) + 8))))(obj29, 1);

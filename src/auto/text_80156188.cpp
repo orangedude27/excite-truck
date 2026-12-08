@@ -683,10 +683,10 @@ extern "C" f32 lbl_80561744;
 extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
     s32 off = arg1 * 8;
     f32 f31 = sCurrentGameTime;
-    u8 *element = (u8 *)arg0 + off;
+    f32 *element = (f32 *)((u8 *)arg0 + off);
     void *self = arg0;
 
-    if (f31 >= *(f32 *)(element + 0xE4)) {
+    if (f31 >= element[0x39]) {
         void *r29 = getRegisteredObject(arg1);
         s32 found;
         s32 i;
@@ -712,19 +712,19 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
                 idx = next % divisor;
                 i = *(s32 *)((u8 *)table + idx * 8);
             }
-            *(f32 *)(element + 0xE4) = f31 +
+            element[0x39] = f31 +
                 ((f32 (*)(s32, f32, f32))randFloatInRange)(
                     4, *(f32 *)((u8 *)self + 0xDC), *(f32 *)((u8 *)self + 0xE0));
-            *(s32 *)((u8 *)self + off + 0xE8) = i;
+            ((s32 *)self)[arg1 * 2 + 0x3A] = i;
         } else {
-            *(f32 *)(element + 0xE4) += lbl_80561740;
+            element[0x39] += lbl_80561740;
         }
     }
 
     if (fn_801B306C() > lbl_80561744) {
         return *(s32 *)((u8 *)self + 0xE8);
     }
-    return *(s32 *)((u8 *)self + off + 0xE8);
+    return ((s32 *)self)[arg1 * 2 + 0x3A];
 }
 #pragma pop
 extern s32 fn_80129D90(s32, s32, s32);

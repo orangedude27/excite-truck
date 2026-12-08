@@ -117,18 +117,19 @@ void fn_8020C2AC(void) {
     s32 *base;
     s32 idx;
     u8 *flag;
+    s32 one;
     f32 f31val;
-    s32 tmp;
+    char tmp;
     void *o1;
     void *o2;
-    s32 one;
 
     lbl_8055EE40 = 0;
     lbl_8055EE48 = fn_8020A5F0();
     base = (s32 *)&sPreRaceTrackTable;
     f31val = lbl_805632DC;
     lbl_8055EE4C = lbl_805632F0;
-    idx = 0, one = 1;
+    idx = 0;
+    one = 1;
     lbl_8055EE50 = lbl_805632F0;
     lbl_8055EE54 = lbl_805632F0;
     do {

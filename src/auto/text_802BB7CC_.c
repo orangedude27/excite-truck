@@ -295,7 +295,6 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
     short y;
     int x2;
     int y2;
-    unsigned char invalid;
     register int result;
 
     if ((unsigned char)lbl_8055FA90 != 0)
@@ -305,6 +304,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
     slot = lbl_804C00B0 + arg2;
     value = *slot;
     if (value != 0) {
+        unsigned char invalid;
         x = fn_802BB928(arg0);
         y = fn_802BB93C(arg1);
         invalid = 0;

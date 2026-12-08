@@ -3,7 +3,7 @@ typedef struct { int id, category, flags; } Record8025;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80345718[];
-extern void fn_80235380(void*, void*);
+extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 extern int lbl_8055F3C4;
 extern void fn_80128668(void *);
@@ -471,19 +471,19 @@ void fn_8025CE78(void)
   sp38 = 0;
   sp3C = 0;
   *((void **) (buf6 + 0x40C)) = &lbl_80345718;
-  ((void (*)(void *)) fn_80235380)(*((void **) (buf6 + 0x434)));
+  ((void (*)(void *)) releaseArtSet)(*((void **) (buf6 + 0x434)));
   *((void **) (buf5 + 0x40C)) = &lbl_80345718;
-  ((void (*)(void *)) fn_80235380)(*((void **) (buf5 + 0x434)));
+  ((void (*)(void *)) releaseArtSet)(*((void **) (buf5 + 0x434)));
   *((void **) (buf4 + 0x40C)) = &lbl_80345718;
-  ((void (*)(void *)) fn_80235380)(*((void **) (buf4 + 0x434)));
+  ((void (*)(void *)) releaseArtSet)(*((void **) (buf4 + 0x434)));
   *((void **) (buf3 + 0x40C)) = &lbl_80345718;
-  ((void (*)(void *)) fn_80235380)(*((void **) (buf3 + 0x434)));
+  ((void (*)(void *)) releaseArtSet)(*((void **) (buf3 + 0x434)));
   *((void **) (buf2 + 0x40C)) = &lbl_80345718;
-  ((void (*)(void *)) fn_80235380)(*((void **) (buf2 + 0x434)));
+  ((void (*)(void *)) releaseArtSet)(*((void **) (buf2 + 0x434)));
   *((void **) (buf1 + 0x40C)) = &lbl_80345718;
-  ((void (*)(void *)) fn_80235380)(*((void **) (buf1 + 0x434)));
+  ((void (*)(void *)) releaseArtSet)(*((void **) (buf1 + 0x434)));
   *((void **) (buf0 + 0x40C)) = &lbl_80345718;
-  ((void (*)(void *)) fn_80235380)(*((void **) (buf0 + 0x434)));
+  ((void (*)(void *)) releaseArtSet)(*((void **) (buf0 + 0x434)));
 }
 #undef sp8
 #undef spC
@@ -565,7 +565,7 @@ void *fn_8025D9D0(void *self) {
 void* __dt__Q28PSSystem7SeqHeapFv_8025DA88(void* seqHeap, int shouldDelete) {
     if (seqHeap != 0) {
         *(void**)seqHeap = lbl_80345718;
-        fn_80235380(*(void**)((char*)seqHeap + 0x28), lbl_80345718);
+        releaseArtSet(*(void**)((char*)seqHeap + 0x28), lbl_80345718);
         if (shouldDelete > 0) {
             fn_80128668(seqHeap);
         }
@@ -682,9 +682,9 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
         return;
     screenToCentered(&spC, &sp8, *(int *)((char *)arg0 + 4), *(int *)((char *)arg0 + 8));
     f25 = (float)*(int *)((char *)arg0 + 0xC);
-    tmpA = spC - lbl_80563B58;
     tmpB = lbl_80563B58 + sp8;
     f24 = (float)*(int *)((char *)arg0 + 0x10);
+    tmpA = spC - lbl_80563B58;
     drawPictureScaled(*(int *)((char *)arg0 + 0x28), *(unsigned char *)((char *)arg0 + 0x2C), -1,
         tmpA, tmpB, lbl_80563B5C,
         lbl_80563B60 + f25, lbl_80563B60 + f24);

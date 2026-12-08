@@ -421,7 +421,7 @@ void fn_802B5F98(void) {
     float u, v;
     float points[3];
 
-    handle = fn_802E3D68(base + 0x2c);
+    handle = FileOpenSecondary(base + 0x2c);
     if (handle == -1) return;
     fn_802E3AD0(handle, lbl_8055CE58);
     fn_802E3AD0(handle, base + 0x3c);
@@ -449,7 +449,7 @@ void fn_802B5F98(void) {
     fn_802E3AD0(handle, lbl_8055CE60);
     fn_802B5F24(handle);
     fn_802E3AD0(handle, lbl_8055CE60);
-    fn_802E3734(&handle);
+    closeFileHandle(&handle);
 }
 #pragma pop
 /* Re-selects the material set the "tedash.val" debug viewer is on, then toggles
@@ -2303,7 +2303,6 @@ void fn_802B8AE0(const char *arg0, s32 arg1)
     volatile s32 zero;
   } local;
   s32 count;
-  s32 off;
   char *base;
   char *dst;
   volatile u8 *src;
@@ -2368,8 +2367,7 @@ void fn_802B8AE0(const char *arg0, s32 arg1)
   b4 = src[4];
   *(volatile s32 *) (((u8 *) (&lbl_804BFA70)) + 4) = count + 1;
   b5 = src[5];
-  off = count * 0x28;
-  dst = base + off;
+  dst = (char *)((count * 0x28) + (s32)base);
   dst[0] = b0;
   b6 = src[6];
   dst[1] = b1;
@@ -2422,16 +2420,16 @@ void fn_802B8AE0(const char *arg0, s32 arg1)
   b30 = src[30];
   dst[25] = b25;
   b31 = src[31];
-  (base + off)[26] = b26;
-  (base + off)[27] = b27;
-  (base + off)[28] = b28;
-  (base + off)[29] = b29;
-  (base + off)[30] = b30;
-  (base + off)[31] = b31;
-  *((s32 *) ((base + off) + 0x20)) = arg1;
+  (base + (count * 0x28))[26] = b26;
+  (base + (count * 0x28))[27] = b27;
+  (base + (count * 0x28))[28] = b28;
+  (base + (count * 0x28))[29] = b29;
+  (base + (count * 0x28))[30] = b30;
+  (base + (count * 0x28))[31] = b31;
+  *((s32 *) ((base + (count * 0x28)) + 0x20)) = arg1;
   local.savedArg = arg1;
   local.zero = 0;
-  *((s32 *) ((base + off) + 0x24)) = 0;
+  *((s32 *) ((base + (count * 0x28)) + 0x24)) = 0;
 }
 #pragma small_data on
 extern s32 lbl_8055CEA0;

@@ -219,6 +219,8 @@ extern int Abend_Log();
 #pragma scheduling invalid_target
 void fn_8000AF1C(void *arg0)
 {
+int __repair_literal;
+
   int zero = 0;
   char *config = lbl_802FBC90;
   int active;
@@ -236,7 +238,6 @@ void fn_8000AF1C(void *arg0)
   callback = fn_8000AEC4;
   startupMessage = config + 0x21C;
   fn_801E8818(callback, startupMessage);
-startupMessage = 0;
   WaitForNamedResource(config + 0x228);
   fn_8000AB44();
   fn_8023889C();
@@ -261,7 +262,9 @@ startupMessage = 0;
     {
       goto invalid;
     }
-    if ((*((int *) (&lbl_8034F5D8))) < 0)
+__repair_literal = 0;
+
+    if ((*((int *) (&lbl_8034F5D8))) < __repair_literal)
     {
       invalid:
       ((int (*)(const char *, ...)) Abend_Log)(config + 0x248, i);
@@ -279,18 +282,22 @@ startupMessage = 0;
     entry += 2;
   }
   while (i < 4);
-  lbl_8055D3D5 = 0;
-  sGameLoopRunning = 1;
-  sActiveGameState = 0;
-  if (active != 0)
   {
-    fn_8000ADE0(0xD);
-    fn_80265D74();
-    fn_80128678();
-    fn_80206454();
-    fn_80127930();
-    gxResetFrameCopyState(0);
+    int state = 0;
+    lbl_8055D3D5 = 0;
+    sGameLoopRunning = 1;
+    sActiveGameState = 0;
+    if (active != 0)
+    {
+      state = 0xD;
+    }
+    fn_8000ADE0(state);
   }
+  fn_80265D74();
+  fn_80128678();
+  fn_80206454();
+  fn_80127930();
+  gxResetFrameCopyState(0);
 }
 #pragma scheduling on
 #pragma dont_inline reset
@@ -299,7 +306,7 @@ startupMessage = 0;
   extern void fn_80127954(void);
 extern void fn_80128684(void);
 extern void fn_80265D78(void);
-extern int fn_80133348(int, int, int);
+extern int setIntOption(int, int, int);
 extern void fn_802B87A0(void);
 extern void destroyTrackMusicResource(void);
 extern void fn_8020D1C8(void);
@@ -324,7 +331,7 @@ void fn_8000B09C(int arg0) {
     entry = sPlayerRecords;
     i = 0;
     do {
-        fn_80133348(i + 0xC, (int)lbl_802FBEC8, *entry);
+        setIntOption(i + 0xC, (int)lbl_802FBEC8, *entry);
         i++;
         entry += 2;
     } while (i < 4);

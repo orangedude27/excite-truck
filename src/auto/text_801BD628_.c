@@ -200,11 +200,11 @@ extern char lbl_8055E7A0_c[];
 #pragma scheduling 603
 void fn_801BDA74(int idx, float *p)
 {
+int __repair_literal;
+
   float *o30 = (float *) (lbl_8055E794 + (idx * 0xB0));
   float *o28 = (float *) (lbl_8055E79C + (idx * 0x190));
   float stk[96];
-  float B = lbl_80562858;
-  float A = lbl_8056285C;
   float f1;
   float f2;
   float __repair_f2_2;
@@ -226,35 +226,32 @@ void fn_801BDA74(int idx, float *p)
   f2 = p[1]; f6 = p[2]; f7 = p[3]; f8 = p[0];
   f9 = 1.0f / f2; f10 = 1.0f / f6; f11 = 1.0f / f7; f1 = 1.0f / f8;
   o30[28] = f2; o30[29] = f6; o30[30] = f7; o30[31] = f8;
-  o30[32] = f9; o30[33] = f10; o28[16] = A; o30[34] = f11;
-  o30[35] = f1; o28[17] = A; o28[18] = A; o28[19] = A;
-  o28[20] = B; o28[21] = B; o28[22] = B;
+  o30[32] = f9; o30[33] = f10; o28[16] = lbl_8056285C; o30[34] = f11;
+  o30[35] = f1; o28[17] = lbl_8056285C; o28[18] = lbl_8056285C; o28[19] = lbl_8056285C;
+  o28[20] = lbl_80562858; o28[21] = lbl_80562858; o28[22] = lbl_80562858;
   s[92] = f2; s[93] = f6; s[94] = f7; s[95] = f8;
   s[88] = f9; s[89] = f10; s[90] = f11; s[91] = f1;
-  s[84] = A; s[85] = A; s[86] = A; s[87] = A;
-  s[80] = B; s[81] = B; s[82] = B; s[83] = B;
-  o28[23] = B;
+  s[84] = lbl_8056285C; s[85] = lbl_8056285C; s[86] = lbl_8056285C; s[87] = lbl_8056285C;
+  s[80] = lbl_80562858; s[81] = lbl_80562858; s[82] = lbl_80562858; s[83] = lbl_80562858;
+  o28[23] = lbl_80562858;
+  for (i = 0; i < 4; i += 2)
   {
-    float c60 = lbl_80562860;
-    float c64 = lbl_80562864;
-    float c68 = lbl_80562868;
-    for (i = 0; i < 4; i += 2)
-    {
-      s[76] = c60 * ((i & 1) ? (1.0f) : (-1.0f));
-      s[78] = c68 * ((i & 2) ? (-1.0f) : (1.0f));
-      s[77] = c64 - 0.0f;
-      o28[(i * 4) + 0] = s[76];
-      o28[(i * 4) + 1] = s[77];
-      o28[((i & 0xFFFF) * 4) + 2] = s[78];
-      o28[(i * 4) + 3] = s[79];
-      s[76] = c60 * (((i + 1) & 1) ? (1.0f) : (-1.0f));
-      s[77] = c64 - 0.0f;
-      s[78] = c68 * (((i + 1) & 2) ? (-1.0f) : (1.0f));
-      o28[(i * 4) + 4] = s[76];
-      o28[(i * 4) + 5] = s[77];
-      o28[(i * 4) + 6] = s[78];
-      o28[(i * 4) + 7] = s[79];
-    }
+    s[76] = lbl_80562860 * ((i & 1) ? (1.0f) : (-1.0f));
+    s[78] = lbl_80562868 * ((i & 2) ? (-1.0f) : (1.0f));
+    s[77] = lbl_80562864 - 0.0f;
+__repair_literal = 4;
+
+    o28[(i * __repair_literal) + 0] = s[76];
+    o28[(i * 4) + 1] = s[77];
+    o28[((i & 0xFFFF) * 4) + 2] = s[78];
+    o28[(i * 4) + 3] = s[79];
+    s[76] = lbl_80562860 * (((i + 1) & 1) ? (1.0f) : (-1.0f));
+    s[77] = lbl_80562864 - 0.0f;
+    s[78] = lbl_80562868 * (((i + 1) & 2) ? (-1.0f) : (1.0f));
+    o28[(i * 4) + 4] = s[76];
+    o28[(i * 4) + 5] = s[77];
+    o28[(i * 4) + 6] = s[78];
+    o28[(i * 4) + 7] = s[79];
   }
 
   f10 = (float) sin(p[74]);
@@ -302,7 +299,6 @@ void fn_801BDA74(int idx, float *p)
   {
     float *q = p + 32;
     float *dst = o28;
-    float c98 = lbl_80562898;
     {
       int i_1;
       i_1 = 0;
@@ -312,7 +308,7 @@ void fn_801BDA74(int idx, float *p)
         int lo = (i_1 & 2) == 0;
         int ev = (i_1 & 1) == 0;
         f4 = (lo) ? (p[7]) : (1.0f - p[7]);
-        f5 = c98 * ((0.5f * f4) * p[0]);
+        f5 = lbl_80562898 * ((0.5f * f4) * p[0]);
         f2 = (lo) ? (p[4]) : (p[5]);
         f12 = (0.5f * f2) * ((ev) ? (-1.0f) : (1.0f));
         f11 = (lo) ? (1.0f) : (-1.0f);
@@ -361,7 +357,7 @@ void fn_801BDA74(int idx, float *p)
 }
 #pragma pop
 extern float lbl_80562838, lbl_8056283C, lbl_80562854;
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern signed char lbl_8055E7A8;
 #pragma scheduling invalid_target
 void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
@@ -374,12 +370,12 @@ void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
     float m00 = m[0][0], m11 = m[1][1], m22 = m[2][2];
     dst = (float *)(lbl_8055E794 + index * 0xB0);
     pos.x = *(volatile float *)&m[3][0]; pos.y = *(volatile float *)&m[3][1]; pos.z = *(volatile float *)&m[3][2];
-    t = m00 + m11 + m22;
+    t = m11 + m00 + m22;
     dst[0] = pos.x; dst[1] = pos.y; dst[2] = pos.z; dst[3] = pos.w;
-    if (t > lbl_80562838) {
-        q = fn_8002F234(lbl_8056283C + t);
-        inv = lbl_80562854 / q;
-        out[3] = lbl_80562854 * q;
+    if (t > 0.0f) {
+        q = mslSqrt(1.0f + t);
+        inv = 0.5f / q;
+        out[3] = 0.5f * q;
         out[0] = inv * (m[1][2] - m[2][1]);
         out[1] = inv * (m[2][0] - m[0][2]);
         out[2] = inv * (m[0][1] - m[1][0]);
@@ -387,9 +383,9 @@ void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
         o = out;
         i = 0; if (m[1][1] > m[0][0]) i = 1; if (m[2][2] > m[i][i]) i = 2;
         j = (i + 1) % 3; k = (j + 1) % 3;
-        q = fn_8002F234(lbl_8056283C + (m[i][i] - (m[j][j] + m[k][k])));
-        inv = lbl_80562854 / q;
-        o[i] = lbl_80562854 * q;
+        q = mslSqrt(1.0f + (m[i][i] - (m[j][j] + m[k][k])));
+        inv = 0.5f / q;
+        o[i] = 0.5f * q;
         o[3] = inv * (m[j][k] - m[k][j]);
         o[j] = inv * (m[i][j] + m[j][i]);
         o[k] = inv * (m[i][k] + m[k][i]);
@@ -445,7 +441,7 @@ void fn_801BE400(int index, float *m, float scale)
   __stage_cmp_float = z + 1;
   if (t >= __stage_cmp_float)
   {
-    q = (float) fn_8002F234(lbl_8056283C + t);
+    q = (float) mslSqrt(lbl_8056283C + t);
     inv = lbl_80562854 / q;
     s[111] = lbl_80562854 * q;
     s[108] = inv * (m[5] - m[7]);
@@ -473,7 +469,7 @@ void fn_801BE400(int index, float *m, float scale)
     ;
     pk = m + (k * 3);
     fsum = pj[j] + pk[k];
-    q = (float) fn_8002F234(lbl_8056283C + (pi[i] - fsum));
+    q = (float) mslSqrt(lbl_8056283C + (pi[i] - fsum));
     inv = lbl_80562854 / q;
     s[108 + i] = lbl_80562854 * q;
     s[111] = inv * ((m + (((i + 1) % 3) * 3))[k] - ((double) pk[j]));
