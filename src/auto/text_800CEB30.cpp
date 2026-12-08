@@ -5611,7 +5611,7 @@ keepGoing:
 #define VFiPFFAT_GetEntry16        fn_800B00E8   /* FAT16: the 16-bit entry of a cluster */
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
-#define VFiPFFAT_SetEntry16        fn_800AFFE0   /* FAT16: write a 16-bit entry through a page */
+#define VFiPFFAT_SetEntry16        setFatEntry16   /* FAT16: write a 16-bit entry through a page */
 #define VFiPFFAT_SetEntry32        VFiPFFAT_SetEntry32Page   /* FAT32: write a 28-bit entry through a page */
 /* The entry of a position of a file's cluster chain, followed from the start of
  * the cached page that holds it; *found says whether the chain reaches it. */
@@ -6233,7 +6233,7 @@ extern "C" s32 VFiPFFAT_WriteCluster(void *object, s32 clusterNum, s32 chainPos,
 }
 
 extern "C" s32 VFiPFFAT_SetEntry12Page(void *, s32, u32, void *);
-extern "C" s32 fn_800AFFE0(void *, s32, u16, void *, s32);
+extern "C" s32 setFatEntry16(void *, s32, u16, void *, s32);
 extern "C" s32 VFiPFFAT_SetEntry32Page(void *, u32, u32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
@@ -7768,7 +7768,7 @@ extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
 #pragma pop
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
 extern "C" s32 fn_800B5618(void *, void *, u32, u16, s32);
-extern "C" s32 fn_800AFFE0(void *cache, s32 sampleIndex, u16 value, void *state, s32 arg4) {
+extern "C" s32 setFatEntry16(void *cache, s32 sampleIndex, u16 value, void *state, s32 arg4) {
     u8 *obj = (u8 *)cache;
     u8 *ctx = (u8 *)state;
     u32 scaled = (u32)sampleIndex << 1;
