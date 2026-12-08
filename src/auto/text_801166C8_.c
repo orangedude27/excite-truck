@@ -62,8 +62,8 @@ void AXFXSetHooks_8011FFB8();
 void fn_80120084();
 extern void *lbl_8055DEF8;
 extern void *lbl_8055DEFC;
-extern void fn_80127F70(void*);
-extern void fn_80127F94(void*);
+extern void dispatchBgTasksOnAlarm(void*);
+extern void dispatchBgTasksIfDue(void*);
 extern s32 fn_8011A7CC(DVDFileInfo *);
 extern s32 OSDisableInterrupts(void);
 void fn_80127440(void*);
@@ -170,7 +170,7 @@ BOOL ARCFastOpen(ARCHandle *handle, s32 entrynum, ARCFileInfo *info) {
     return TRUE;
 }
 
-extern u8 lbl_802FE850[];
+extern u8 __current_locale[];
 
 /* ARC path comparison helper */
 static inline BOOL isSame(const char *lhs, const char *rhs, u8 *locale) {
@@ -186,7 +186,7 @@ static inline BOOL isSame(const char *lhs, const char *rhs, u8 *locale) {
 }
 
 /* Resolve an archive path to a file-system entry number: handle '/', '.' and '..' components relative to handle->currDir, then walk the FST sibling chain for each name using locale-aware comparison. Returns -1 if any component is not found. */ /* Resolve an archive path to a file-system entry number: handle '/', '.' and '..' components relative to handle->currDir, then walk the FST sibling chain for each name using locale-aware comparison. Returns -1 if any component is not found. */ s32 ARCConvertPathToEntrynum(ARCHandle *handle, const char *path) {
-    u8 *locale = *(u8 **)(lbl_802FE850 + 0x38);
+    u8 *locale = *(u8 **)(__current_locale + 0x38);
     const char *name_end;
     BOOL name_delimited_by_slash;
     s32 name_length;
@@ -511,40 +511,35 @@ s8 *fn_80116EE4(s8 *out, s16 *in, u32 byteCount) {
 extern void memset(void *, int, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
-u32 fn_80116F8C(void *arg0)
-{
-  s32 temp_r30;
-  u32 temp_r29;
-  s32 temp_r28;
-  u32 temp_r0;
-  u32 temp_r4;
-  u32 temp_r6;
-  u32 temp_r9;
-  u32 *data = (u32 *) arg0;
-  temp_r4 = data[0x4C / 4];
-  temp_r0 = data[0x40 / 4];
-  if (temp_r0 < temp_r4)
-  {
-    temp_r30 = temp_r4 - temp_r0;
-    temp_r29 = (((u32) (temp_r30 * 0x3E8)) & 0xFFFF) / ((u32) ((data[0x78 / 4] * (data[0x70 / 4] * data[0x74 / 4])) >> 3));
-    temp_r6 = data[0x38 / 4] - temp_r30;
-    temp_r9 = data[0x2C / 4];
-    data[0x38 / 4] = temp_r6;
-    if (temp_r6 < temp_r9)
-    {
-      temp_r28 = temp_r9 - temp_r6;
-      data[0x38 / 4] = temp_r6 + data[0x28 / 4];
-      memset((void *) temp_r9, 0, temp_r30 - temp_r28);
-      memset((void *) data[0x38 / 4], 0, temp_r28);
+u32 fn_80116F8C(void *arg0) {
+    s32 temp_r30;
+    u32 temp_r29;
+    s32 temp_r28;
+    u32 temp_r0;
+    u32 temp_r4;
+    u32 temp_r6;
+    u32 temp_r9;
+    u32 *data = (u32 *)arg0;
+    temp_r4 = data[0x4C / 4];
+    temp_r0 = data[0x40 / 4];
+    if (temp_r0 < temp_r4) {
+        temp_r30 = temp_r4 - temp_r0;
+        temp_r29 = (temp_r30 * 0x3E8) / ((data[0x78 / 4] * (data[0x70 / 4] * data[0x74 / 4])) >> 3);
+        temp_r6 = data[0x38 / 4] - temp_r30;
+        temp_r9 = data[0x2C / 4];
+        data[0x38 / 4] = temp_r6;
+        if (temp_r6 < temp_r9) {
+            temp_r28 = temp_r9 - temp_r6;
+            data[0x38 / 4] = temp_r6 + data[0x28 / 4];
+            memset((void *)temp_r9, 0, temp_r30 - temp_r28);
+            memset((void *)data[0x38 / 4], 0, temp_r28);
+        } else {
+            memset((void *)temp_r6, 0, temp_r30);
+        }
+        data[0x40 / 4] = data[0x40 / 4] + temp_r30;
+        return temp_r29;
     }
-    else
-    {
-      memset((void *) temp_r6, 0, temp_r30);
-    }
-    data[0x40 / 4] = data[0x40 / 4] + temp_r30;
-    return temp_r29;
-  }
-  return 0;
+    return 0;
 }
 #pragma pop
 // Refills the output buffer of every active stream in the manager. Runs only
@@ -2490,7 +2485,7 @@ void fn_80119D40(void *arg0) {
     }
 }
 
-extern s32 TRKInitializeMessageBuffers(s32, s32, s32);
+extern s32 TRKInitializeMessageBuffers(s32, s32, s32); /* AX message buffers */
 extern void fn_80033408(s32, s32);
 extern void fn_800339B0(s32, void *);
 extern void fn_80033A34(s32, f32);
@@ -2990,8 +2985,8 @@ extern void fn_8011A1A0(u32 *, u32);
 u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     DvdStream *stream = (DvdStream *)arg0;
     u32 seek = (u32)arg2;
-    u32 work;
     volatile u32 *rd;
+    u32 work;
     u32 total = 0;
     u8 *buf0 = (u8 *)arg3;
     u32 t0;
@@ -3027,9 +3022,9 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
                 capacity = locked->capacity;
                 locked->consumerOffset = seek;
                 locked->freeSpace = capacity;
-                locked->fill = 0;
-                locked->consumerPtr = start;
                 locked->writePtr = start;
+                locked->consumerPtr = start;
+                locked->fill = 0;
             }
             OSRestoreInterrupts(en);
         }
@@ -3054,7 +3049,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
                 direct->totalRead = bytesRead + total;
             }
             if (rate != 0)
-                fn_8011A45C(arg0, total, work);
+                dvdStreamPaceRead(arg0, total, work);
         }
         {
             u32 now = binkGetTimeMs();
@@ -3065,7 +3060,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     } else {
         rd = &stream->consumerOffset;
         while (arg4 != 0 && stream->error == 0) {
-            fn_8011A6A0(arg0);
+            dvdStreamQueueRead(arg0);
             work = stream->fill;
             if (work != 0) {
                 if ((u32)work > arg4)
@@ -3475,7 +3470,7 @@ s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 outpu
             bits.count += 30;
             bits.next++;
         } else {
-            bits.value = (s32)bits.value >> 2;
+            bits.value = (s16)bits.value >> 2;
             bits.count -= 2;
         }
     }
@@ -4655,7 +4650,6 @@ void fn_8011CE18(void *arg0, void *arg1) {
 
 void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
  u32 *p;
- u32 *ent;
  u32 bits, n, width, tree, rem, sign, mask, code;
  s32 out;
  u32 w2;
@@ -4673,24 +4667,23 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
   mask=-1U>>(32-w2);
   do {
    u32 w;
-   ent=(u32*)((u8*)arg2+tree*4);
-   w=ent[0x40];
+   w=*(u32*)((u8*)arg2+tree*4+0x100);
    out--;
    if(n>=w){
-    code=((u8*)ent[0x50])[bits&(-1U>>(32-w))];
-    tree=((u8 (*)[16])arg2)[tree][code&15]; rem=code>>4; bits>>=rem; n-=rem;
+    code=(*(u8**)((u8*)arg2+tree*4+0x140))[bits&(-1U>>(32-w))];
+    tree=((u8 (*)[16])arg2)[tree][code&15]; code>>=4; bits>>=code; n-=code;
    } else {
     u32 x=*p;
-    code=((u8*)ent[0x50])[(bits|(x<<n))&(-1U>>(32-w))];
-    tree=((u8 (*)[16])arg2)[tree][code&15]; rem=code>>4;
-    if(n>=rem){bits>>=rem;n-=rem;} else {p++; bits=x>>(rem-n); n=n+32-rem;}
+    code=(*(u8**)((u8*)arg2+tree*4+0x140))[(bits|(x<<n))&(-1U>>(32-w))];
+    tree=((u8 (*)[16])arg2)[tree][code&15]; code>>=4;
+    if(n>=code){bits>>=code;n-=code;} else {p++; bits=x>>(code-n); n=n+32-code;}
    }
    if(n>=w2){
-    c=table[bits&mask]; v=lut[c&15]; rem=c>>4; bits>>=rem; n-=rem;
+    c=table[bits&mask]; v=lut[c&15]; c>>=4; bits>>=c; n-=c;
    } else {
     u32 x=*p;
-    c=table[(bits|(x<<n))&mask]; v=lut[c&15]; rem=c>>4;
-    if(n>=rem){bits>>=rem;n-=rem;} else {p++; bits=x>>(rem-n); n=n+32-rem;}
+    c=table[(bits|(x<<n))&mask]; v=lut[c&15]; c>>=4;
+    if(n>=c){bits>>=c;n-=c;} else {p++; bits=x>>(c-n); n=n+32-c;}
    }
    c=v|(tree<<4); v=c&127; if(c&128)v=(u8)(-v); *dst++=v+128;
   } while(out>0);
@@ -4702,16 +4695,12 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
 
 #pragma opt_propagation off
 void fn_8011D378(void *arg0, void *arg1, void *arg2) {
-char *__repair_addr;
-
     u32 *src;
     u32 value, remain, index, node, bit, mask;
     s32 count;
     u32 width;
     u8 *out, *lookup, *table;
-__repair_addr = (char *)((u8 *)arg0 + 4);
-
-    if (*(u32 *)arg0 != *(u32 *)(__repair_addr)) return;
+    if (*(u32 *)arg0 != *(u32 *)((u8 *)arg0 + 4)) return;
     remain = *(u32 *)((u8 *)arg1 + 8);
     index = *(u32 *)((u8 *)arg0 + 0x28);
     src = *(u32 **)((u8 *)arg1 + 4);
@@ -5936,9 +5925,9 @@ void fn_80121400(s32 n, s32 *map, f32 *data) {
     f32 *a = data;
     int j, j1, j2, k, k1, l, m, m2;
     float xr, xi, yr, yi;
+    ip[0] = 0;
     l = n;
     m = 1;
-    ip[0] = 0;
     while ((m << 3) < l) {
         l >>= 1;
         for (j = 0; j < m; j++) {
@@ -8785,11 +8774,13 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
     s16 *in = inp;
     s32 *quant = quantp;
     s32 tmp[64];
-    s32 *t = tmp;
-    s32 s25, s26, s26b, s7, s0, s23, s24, s12, s7b, s0b, s7c, s25b, s9, s10, s11, s23b, s9b, s8, s10b, s25c, s23c, s11b, s9c, s7d, v24;
+    s32 *t;
+    s32 *t2;
     s32 i;
+
+    t = tmp;
     for (i = 0; i < 8; i++) {
-        if ((in[8] | in[24] | in[16] | in[32] | in[48] | in[40] | in[56]) == 0) {
+        if (((in[8] | in[24] | in[16] | in[32]) | (in[48] | in[40] | in[56])) == 0) {
             s32 dc = (in[0] * quant[0]) >> 11;
             in++;
             quant++;
@@ -8803,56 +8794,57 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
             t[56] = dc;
             t++;
         } else {
-            v24 = (in[0] * quant[0]) >> 11;
-            s25 = (in[16] * quant[16]) >> 11;
-            s9 = (in[24] * quant[24]) >> 11;
-            s0 = (in[48] * quant[48]) >> 11;
-            s25b = (in[8] * quant[8]) >> 11;
-            s26 = (in[32] * quant[32]) >> 11;
-            s10 = (in[40] * quant[40]) >> 11;
-            s9b = (in[56] * quant[56]) >> 11;
+            s32 v0 = (in[0] * quant[0]) >> 11;
+            s32 v2 = (in[16] * quant[16]) >> 11;
+            s32 v4 = (in[32] * quant[32]) >> 11;
+            s32 v6 = (in[48] * quant[48]) >> 11;
+            s32 e0 = v0 + v4;
+            s32 e1 = v0 - v4;
+            s32 e2 = v2 + v6;
+            s32 e3 = (((v2 - v6) * 0xB50) >> 11) - e2;
+            s32 f0 = e0 + e2;
+            s32 f1 = e0 - e2;
+            s32 f2 = e1 + e3;
+            s32 f3 = e1 - e3;
+            s32 v1 = (in[8] * quant[8]) >> 11;
+            s32 v3 = (in[24] * quant[24]) >> 11;
+            s32 v5 = (in[40] * quant[40]) >> 11;
+            s32 v7 = (in[56] * quant[56]) >> 11;
+            s32 o0 = v5 - v3;
+            s32 o1 = v5 + v3;
+            s32 o2 = v1 - v7;
+            s32 o3 = v1 + v7;
+            s32 g0 = o3 + o1;
+            s32 g1 = o3 - o1;
+            s32 h0 = ((o0 + o2) * 0xEC8) >> 11;
+            s32 h1 = (h0 + ((o0 * -0x14E8) >> 11)) - g0;
+            s32 h2 = ((g1 * 0xB50) >> 11) - h1;
+            s32 h3 = (((o2 * 0x8A9) >> 11) - h0) + h2;
             in++;
             quant++;
-            s7 = v24 + s26;
-            s26b = v24 - s26;
-            s23 = (s0) + (s25);
-            s24 = s7 + s23;
-            s12 = s7 - s23;
-            s7b = (((s25 - s0) * 0xB50) >> 11) - s23;
-            s0b = s26b + s7b;
-            s7c = s26b - s7b;
-            s11 = s10 - s9;
-            s23b = s10 + s9;
-            s8 = s25b - s9b;
-            s10b = s25b + s9b;
-            s25c = s10b + s23b;
-            t[0] = s24 + s25c;
-            s23c = ((s11 + s8) * 0xEC8) >> 11;
-            t[56] = s24 - s25c;
-            s11b = (s23c + ((s11 * -0x14E8) >> 11)) - s25c;
-            t[8] = s0b + s11b;
-            t[48] = s0b - s11b;
-            s9c = (((s10b - s23b) * 0xB50) >> 11) - s11b;
-            t[16] = s7c + s9c;
-            t[40] = s7c - s9c;
-            s7d = (((s8 * 0x8A9) >> 11) - s23c) + s9c;
-            t[32] = s12 + s7d;
-            t[24] = s12 - s7d;
+            t[0] = f0 + g0;
+            t[56] = f0 - g0;
+            t[8] = f2 + h1;
+            t[48] = f2 - h1;
+            t[16] = f3 + h2;
+            t[40] = f3 - h2;
+            t[32] = f1 + h3;
+            t[24] = f1 - h3;
             t++;
         }
     }
     t = tmp;
     for (i = 0; i < 8; i++) {
         s32 r27 = t[2] + t[6];
-        s32 r26 = t[0] + t[4];
-        s32 r25 = t[5] + t[3];
-        s32 r24 = t[1] + t[7];
+        s32 r28 = (((t[2] - t[6]) * 0xB50) >> 11) - r27;
         s32 r30 = t[5] - t[3];
+        s32 r25 = t[5] + t[3];
         s32 r6 = t[1] - t[7];
+        s32 r24 = t[1] + t[7];
+        s32 r26 = t[0] + t[4];
         s32 r25b = t[0] - t[4];
         s32 r29 = r24 + r25;
         s32 r11 = r26 + r27;
-        s32 r28 = (((t[2] - t[6]) * 0xB50) >> 11) - r27;
         s32 r7 = ((r30 + r6) * 0xEC8) >> 11;
         s32 r24b = r25b + r28;
         s32 r9 = (r7 + ((r30 * -0x14E8) >> 11)) - r29;
@@ -8865,10 +8857,10 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
         out[1] = (r24b + r9 + 0x7F) >> 8;
         out[6] = ((r24b - r9) + 0x7F) >> 8;
         out[2] = (r25c + r26b + 0x7F) >> 8;
-        t += 8;
         out[5] = ((r25c - r26b) + 0x7F) >> 8;
         out[4] = (r0 + r24c + 0x7F) >> 8;
         out[3] = ((r0 - r24c) + 0x7F) >> 8;
+        t += 8;
         out += stride;
     }
 }
@@ -9838,8 +9830,8 @@ void fn_80127434(void) {
 
 #pragma dont_inline on
 void fn_80127440(void* alarm) {
-    /* Periodic alarm callback: drain home-button work (HomeMenu_drainHandover), then dispatch pending background tasks (fn_80127F94). */
-    fn_80127F94(HomeMenu_drainHandover(alarm));
+    /* Periodic alarm callback: drain home-button work (HomeMenu_drainHandover), then dispatch pending background tasks (dispatchBgTasksIfDue). */
+    dispatchBgTasksIfDue(HomeMenu_drainHandover(alarm));
 }
 #pragma dont_inline reset
 
@@ -9850,8 +9842,8 @@ void PumpSystemTasks(void *alarm) {
 
 void fn_80127468(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    /* Alarm callback: drain pending home-button work via HomeMenu_drainHandover, then hand off to fn_80127F70. */
-    fn_80127F70(HomeMenu_drainHandover(alarm));
+    /* Alarm callback: drain pending home-button work via HomeMenu_drainHandover, then hand off to dispatchBgTasksOnAlarm. */
+    dispatchBgTasksOnAlarm(HomeMenu_drainHandover(alarm));
 }
 
 /* Platform exit hook: run the registered exit callbacks for this group, then
