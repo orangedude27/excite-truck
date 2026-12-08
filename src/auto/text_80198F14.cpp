@@ -1937,39 +1937,42 @@ extern f32 lbl_8056232C;
     resolveSphereContact(object, shape, 0, 0);
 }
 
-extern "C" void applyRingInfluence(void *self, void *context) {
-    struct TargetBody { u8 pad[0x34]; Vec point; };
-    struct OriginBody { u8 pad[0x24]; Vec point; };
-    /* Compute a distance/axis-based weight into self+0x24, falling back to the max of the bounds when very close. */
-    TargetBody *target = (TargetBody *)self;
-    OriginBody *origin = (OriginBody *)*(void **)((u8 *)context + 0xC);
-    Vec *originPoint = &origin->point;
+extern "C" void applyRingInfluence(void *shapeNode, void *object) {
+    struct ShapeBody { u8 pad[0x34]; Vec position; };
+    struct ObjectBody { u8 pad[0x24]; Vec position; };
+    /* Ring ('RING') influence pass: aim the shape node's collision radius (+0x24) by
+       projecting the normalized shape-to-object vector onto the shape's influence axis
+       and lerping between its min (+0x54) and max (+0x58) radius (or taking the larger
+       when very close), then run the ring contact resolver. */
+    ShapeBody *shape = (ShapeBody *)shapeNode;
+    ObjectBody *objectBody = (ObjectBody *)*(void **)((u8 *)object + 0xC);
+    Vec *objectPoint = &objectBody->position;
     f32 delta[3];
-    delta[0] = originPoint->x - target->point.x;
-    delta[1] = originPoint->y - target->point.y;
-    f32 targetZ = target->point.z;
-    f32 originZ = originPoint->z;
-    delta[2] = originZ - targetZ;
-    f32 distance = PSVECSquareDistance(originPoint, &target->point);
-    f32 result;
-    if (distance > lbl_8056232C) {
-        f32 scale = lbl_805622E0 / (f32)mslSqrt(distance);
-        delta[0] *= scale;
-        delta[1] *= scale;
-        delta[2] *= scale;
-        Vec *axis = (Vec *)((u8 *)*(void **)((u8 *)self + 0xC) + 0xC);
-        f32 dot = PSVECDotProduct((Vec *)delta, axis);
-        f32 high = *(f32 *)((u8 *)self + 0x58);
-        f32 low = *(f32 *)((u8 *)self + 0x54);
-        f32 magnitude = (f32)__fabs((f64)dot);
-        result = low + magnitude * (high - low);
+    delta[0] = objectPoint->x - shape->position.x;
+    delta[1] = objectPoint->y - shape->position.y;
+    f32 shapeZ = shape->position.z;
+    f32 objectZ = objectPoint->z;
+    delta[2] = objectZ - shapeZ;
+    f32 squareDistance = PSVECSquareDistance(objectPoint, &shape->position);
+    f32 radius;
+    if (squareDistance > lbl_8056232C) {
+        f32 invDistance = lbl_805622E0 / (f32)mslSqrt(squareDistance);
+        delta[0] *= invDistance;
+        delta[1] *= invDistance;
+        delta[2] *= invDistance;
+        Vec *influenceAxis = (Vec *)((u8 *)*(void **)((u8 *)shapeNode + 0xC) + 0xC);
+        f32 alignment = PSVECDotProduct((Vec *)delta, influenceAxis);
+        f32 maxRadius = *(f32 *)((u8 *)shapeNode + 0x58);
+        f32 minRadius = *(f32 *)((u8 *)shapeNode + 0x54);
+        f32 strength = (f32)__fabs((f64)alignment);
+        radius = minRadius + strength * (maxRadius - minRadius);
     } else {
-        f32 high = *(f32 *)((u8 *)self + 0x58);
-        f32 low = *(f32 *)((u8 *)self + 0x54);
-        result = (low > high) ? low : high;
+        f32 maxRadius = *(f32 *)((u8 *)shapeNode + 0x58);
+        f32 minRadius = *(f32 *)((u8 *)shapeNode + 0x54);
+        radius = (minRadius > maxRadius) ? minRadius : maxRadius;
     }
-    *(f32 *)((u8 *)self + 0x24) = result;
-    fn_8019C854(self, context);
+    *(f32 *)((u8 *)shapeNode + 0x24) = radius;
+    fn_8019C854(shapeNode, object);
 }
 
 extern "C" void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
