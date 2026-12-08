@@ -47,7 +47,7 @@ extern unsigned char lbl_8055C0C0;
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void *lbl_8055F2E4;
 extern s32 lbl_8055F2E8;
-extern unsigned int lbl_8055F2EC;
+extern unsigned int gMenuScreen;
 extern void *fn_80018A8C(void *, void *);
 extern s32 fn_80019258(void *, s32 *, s32 *);
 extern void *fn_8001EFC0(s32, void *);
@@ -183,7 +183,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
         if (*(bool *)(g + 0x1c)) argB = (s32 *)(g + 0x18 + idx * 16 + 0x10);
         fn_8024F17C(m.screen, obj, argA, argB, m.opts, m.work);
     }
-    lbl_8055F2EC = (unsigned int)m.screen;
+    gMenuScreen = (unsigned int)m.screen;
     *(void **)m.screen = lbl_80344474;
 
     for (;;) {
@@ -315,7 +315,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
         fn_80257C10(m.screen + 0x60);
     }
 
-    lbl_8055F2EC = 0;
+    gMenuScreen = 0;
     *(void **)m.screen = lbl_803444D8;
     fn_80128670(*(s32 *)(m.screen + 0xcc));
     if (--lbl_8055F2E8 == 0) {
@@ -373,14 +373,14 @@ void *destroyMenuScreen(void *object, s32 destroyFlag) {
     /* Destructor-like teardown: clear a global state word, optionally run two vtable-staged
        cleanup sequences releasing associated resources/refcounts, and conditionally perform a
        final delete/free step based on destroyFlag. */
-    extern unsigned int lbl_8055F2EC;
+    extern unsigned int gMenuScreen;
     extern unsigned char lbl_8034453C[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
     extern s32 fn_802CAC54(s32);
     extern s32 fn_80128668(void *);
     if (object != 0) {
-        lbl_8055F2EC = 0;
+        gMenuScreen = 0;
         if (object != 0) {
             *(void **)object = lbl_803444D8;
             fn_80128670(*(s32 *)((u8 *)object + 0xCC));
@@ -530,7 +530,7 @@ public:
 /* Gate check: returns 1 when required mode flags are set or the current object's
  * callback accepts; otherwise performs the fallback transition and returns 0. */
 extern "C" s32 fn_8024EC3C(void) {
-    extern unsigned int lbl_8055F2EC;
+    extern unsigned int gMenuScreen;
     extern s32 fn_80129800(void *, int);
     extern s32 fn_802E4A10(void);
     extern void suppressUiKeySound(void);
@@ -540,7 +540,7 @@ extern "C" s32 fn_8024EC3C(void) {
         if (fn_80129800((void *)fn_802E4A10(), 6) != 0) flagsSatisfied = 1;
     }
     if (flagsSatisfied == 0) {
-        u8 *stateBase = (u8 *)lbl_8055F2EC;
+        u8 *stateBase = (u8 *)gMenuScreen;
         void *targetObject = *(void **)(stateBase + 0xD0);
         s32 callbackArg = *(s32 *)(stateBase + 0x2C);
         if (((Dummy_8024EC3C *)targetObject)->f5(callbackArg) == 0) goto do_fallback;
@@ -561,7 +561,7 @@ extern "C" s32 randomInt(s32, s32);
 #pragma use_lmw_stmw off
 /*
  * UpdateEntryInfo (proposed name; game symbols can't be renamed yet).
- * Refreshes the info panel of the entry list (lbl_8055F2EC) for the entry the
+ * Refreshes the info panel of the entry list (gMenuScreen) for the entry the
  * cursor is on.  Asks the list (base + 0xD0) which entry that is, looks its name
  * up in the entry records, copies the name (base + 0x60, 32 bytes) and the asset
  * path or description (base + 0x80, 64 bytes) into the screen, loads the entry's
@@ -628,11 +628,11 @@ extern "C" s32 randomInt(s32, s32);
     u8 *nameBase;
     u8 *values;
     u8 *table;
-    u8 *base;           // the screen object, lbl_8055F2EC
+    u8 *base;           // the screen object, gMenuScreen
 
     // where the cursor has animated to, kept inside the list
-    index = randomInt(1, M2C_FIELD(lbl_8055F2EC, s32, 0x1C) - 1);
-    base = (u8 *)lbl_8055F2EC;
+    index = randomInt(1, M2C_FIELD(gMenuScreen, s32, 0x1C) - 1);
+    base = (u8 *)gMenuScreen;
     M2C_FIELD(base, s32, 0x2C) = index;
     name = (*(EntryList **)(base + 0xD0))->getName(index);
     prevRecord = findRecordByName((s32)name, 0);
