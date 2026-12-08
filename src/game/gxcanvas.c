@@ -750,8 +750,8 @@ void gxCanvasBlitRect32(s32 srcCanvas, s32 srcX, s32 srcY, s32 srcRight, s32 src
         srcPixel = (s32 *)gxCanvasGetPixelAddr32((void *)srcCanvas, clipSrcX, clipSrcY);
         dstPixel = (s32 *)gxCanvasGetPixelAddr32((void *)dstCanvas, clipDstX, clipDstY);
         rowBytes = blitWidth * 4;
-        srcSkip = (*(s32 *)((char *)srcCanvas + 0x10) - rowBytes) / 4;
-        dstSkip = (*(s32 *)((char *)dstCanvas + 0x10) - rowBytes) / 4;
+        srcSkip = (((GxCanvas *)srcCanvas)->rowBytes - rowBytes) / 4;
+        dstSkip = (((GxCanvas *)dstCanvas)->rowBytes - rowBytes) / 4;
         do {
             pixelsLeft = blitWidth;
 loop_3:
