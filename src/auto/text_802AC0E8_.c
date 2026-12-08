@@ -109,7 +109,7 @@ extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
    float entries (or atof). A leading '+' makes the value relative to baseTime; otherwise the
       attribute is an absolute start time counted from zero. Returns baseTime (or 0) when the
    segment has no "t" attribute. */
-extern "C" float animGetStartTime(void *segment, void *root, float *baseTime) {
+/* Read a segment's "t" (time) attribute and return its start time: a leading '+' makes it relative to baseTime, otherwise it is absolute; falls back to baseTime (or 0) when the attribute is missing. */ extern "C" float animGetStartTime(void *segment, void *root, float *baseTime) {
     struct SegmentAttrs {
         virtual void v0();
         virtual int hasKey(const char *);
@@ -127,31 +127,31 @@ extern "C" float animGetStartTime(void *segment, void *root, float *baseTime) {
         virtual float getFloat(const char *);
     };
 
-    float defaultTime;
-    float result;
-    char *timeStr;
+    float fallbackTime;
+    float startTime;
+    char *timeValue;
 
     if (baseTime != 0) {
-        defaultTime = *baseTime;
+        fallbackTime = *baseTime;
     } else {
-        defaultTime = sZeroF;
+        fallbackTime = sZeroF;
     }
 
     if (((SegmentAttrs *)segment)->hasKey(&sAnimTimeKey) != 0) {
-        timeStr = ((SegmentAttrs *)segment)->getKey(&sAnimTimeKey);
-        result = sZeroF;
-        if (*timeStr == '+') {
-            result = defaultTime;
-            timeStr++;
+        timeValue = ((SegmentAttrs *)segment)->getKey(&sAnimTimeKey);
+        startTime = sZeroF;
+        if (*timeValue == '+') {
+            startTime = fallbackTime;
+            timeValue++;
         }
-        if (root != 0 && ((RootAttrs *)root)->hasEntry(timeStr) != 0) {
-            result += ((RootAttrs *)root)->getFloat(timeStr);
+        if (root != 0 && ((RootAttrs *)root)->hasEntry(timeValue) != 0) {
+            startTime += ((RootAttrs *)root)->getFloat(timeValue);
         } else {
-            result += (float)atof(timeStr);
+            startTime += (float)atof(timeValue);
         }
-        return result;
+        return startTime;
     }
-    return defaultTime;
+    return fallbackTime;
 }
 #pragma pop
 #pragma cplusplus off
@@ -660,9 +660,7 @@ void fn_802AD414(void *arg0, float farg0)
         int *p = *((int **) (record + 4));
         if (p)
         {
-          int temp;
-          temp = *((int *) (((char *) entry) + 0x34));
-          *p = temp;
+          *p = *((int *) (((char *) entry) + 0x34));
         }
         break;
       }
