@@ -140,6 +140,8 @@ void fn_801EA18C(void *, s32, s32);
 #pragma scheduling invalid_target
 void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const float *arg4)
 {
+    float c;
+    float scale;
   float sp14[3];
   float sp8[3];
   float one;
@@ -179,16 +181,16 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
     float x2 = arg0[2];
     float x3 = arg0[3];
     float x4 = arg0[4];
-    float x1 = arg0[1];
     float x5 = arg0[5];
+    float x1 = arg0[1];
     float x6 = arg0[6];
     float x7 = arg0[7];
-    float a = arg4[13];
     float b = arg4[14];
+    float a = arg4[13];
     float x8 = arg0[8];
-    float c = arg4[15];
+    c = arg4[15];
     sp8[0] = ((x3 * b) + (a * x0)) + (c * x6);
-    sp8[1] = ((b * x4) + (a * x1)) + (c * x7);
+    sp8[1] = ((b * x4) + (x1 * a)) + (c * x7);
     sp8[2] = ((x2 * a) + (x5 * b)) + (c * x8);
   }
   else
@@ -201,8 +203,8 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
     }
     {
       float tb = arg0[4] * arg4[14];
-      float ta = arg0[1] * arg4[13];
       float tc = arg0[7] * arg4[15];
+      float ta = arg0[1] * arg4[13];
       sp8[1] = tc + (ta + tb);
     }
     {
@@ -213,7 +215,7 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
     }
   }
   {
-    float scale = arg3[4];
+    scale = arg3[4];
     sp8[0] *= scale;
     sp8[1] *= scale;
     sp8[2] *= scale;
@@ -227,16 +229,16 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
     float x2 = arg0[2];
     float x3 = arg0[3];
     float x4 = arg0[4];
-    float x1 = arg0[1];
     float x5 = arg0[5];
+    float x1 = arg0[1];
     float x6 = arg0[6];
     float x7 = arg0[7];
     float x8 = arg0[8];
     float a = arg4[16];
     float b = arg4[17];
-    float c = arg4[18];
+    c = arg4[18];
     arg1[6] = ((x3 * b) + (a * x0)) + (c * x6);
-    arg1[7] = ((b * x4) + (a * x1)) + (c * x7);
+    arg1[7] = ((b * x4) + (a * x1)) + (x7 * c);
     arg1[8] = ((a * x2) + (b * x5)) + (c * x8);
   }
   else
@@ -272,7 +274,7 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
   PSVECNormalize((Vec *) (arg1 + 3), (Vec *) (arg1 + 3));
   PSVECNormalize((Vec *) arg1, (Vec *) arg1);
   {
-    float scale = arg3[4];
+    scale = arg3[4];
     arg0[0] *= scale;
     arg0[1] *= scale;
     arg0[2] *= scale;
@@ -642,85 +644,107 @@ void *fn_802BD194(void *treeList, const char *name) {
 
 #pragma push
 #pragma processor 750
-int fn_802BD210(void *arg0) {
-    #pragma unused(arg0)
-    extern void *fn_8012C370(void *, unsigned int, unsigned int *, int, int, unsigned char *);
-    extern void *fn_801284F8(int, int);
-    extern void fn_802BD414(int, volatile int *);
-    extern void fn_802BD478(int, volatile int *);
-    extern void fn_802BD4DC(void *, int);
-    extern void fn_80127464(void);
-    register char *strings = (char *)&lbl_8034AB38;
-    unsigned int spC = 0;
-    unsigned char sp8;
-    void *object = fn_8012C370(strings + 0x8C, 0x544C5354, &spC, 0, 0, &sp8);
-    lbl_8055FAB8 = (int)object;
-    if (object != 0) {
-        if (spC == 2) {
-            if (sp8 != 0)
-                fn_802BD4DC(object, (int)((char *)object + 8));
+int fn_802BD210(void *arg0)
+{
+  extern void *getResourceData(void *, unsigned int, unsigned int *, int, int, unsigned char *);
+  extern void *operatorNew(int, int);
+  extern void fn_802BD414(int, volatile int *);
+  extern void fn_802BD478(int, volatile int *);
+  extern void fn_802BD4DC(void *, int);
+  extern void PumpSystemTasks(void);
+  register char *strings = (char *) (&lbl_8034AB38);
+  unsigned int spC = 0;
+  unsigned char sp8;
+  void *object = getResourceData(strings + 0x8C, 0x544C5354, &spC, 0, 0, &sp8);
+  lbl_8055FAB8 = (int) object;
+  if (object != 0)
+  {
+    if (spC == 2)
+    {
+      if (sp8 != 0)
+      {
+        fn_802BD4DC(object, (int) (((char *) object) + 8));
+      }
+      {
+        register float normalization = lbl_80564D18;
+        register void *zero = 0;
+        register int offset = 0;
+        register int index = 0;
+        while (index < (*((int *) (((char *) (&lbl_804C00D4)) + 4))))
+        {
+          register char *entry = (*((char **) (&lbl_804C00D4))) + offset;
+          const char *name = *((const char **) entry);
+          void *descriptor = fn_802BD194((void *) lbl_8055FAB8, name);
+          if (descriptor != 0)
+          {
+            void *wrapper = operatorNew(0xC, (int) (strings + 0x9C));
+            if (wrapper != 0)
             {
-                register float normalization = lbl_80564D18;
-                register void *zero = 0;
-                register int offset = 0;
-                register int index = 0;
-                while (index < *(int *)((char *)&lbl_804C00D4 + 4)) {
-                    register char *entry = *(char **)&lbl_804C00D4 + offset;
-                    const char *name = *(const char **)entry;
-                    void *descriptor = fn_802BD194((void *)lbl_8055FAB8, name);
-                    if (descriptor != 0) {
-                        void *wrapper = fn_801284F8(0xC, (int)(strings + 0x9C));
-                        if (wrapper != 0) {
-                            *(void **)wrapper = ((void *(*)(int, volatile int *))fn_802BD414)((int)(strings + 0xA8), (volatile int *)((char *)descriptor + 0x20));
-                            *(void **)((char *)wrapper + 4) = ((void *(*)(int, volatile int *))fn_802BD478)((int)(strings + 0xB8), (volatile int *)((char *)descriptor + 0x28));
-                            *(void **)((char *)wrapper + 8) = ((void *(*)(int, volatile int *))fn_802BD478)((int)(strings + 0xB8), (volatile int *)((char *)descriptor + 0x30));
-                            {
-                                int pointCount = *(int *)((char *)*(void **)wrapper + 4);
-                                int pointIndex = 0;
-                                int pointOffset = 0;
-                                volatile float sp[5];
-                                while (pointIndex < pointCount) {
-                                    char *point = *(char **)*(void **)wrapper + pointOffset;
-                                    volatile float *pointValues = (volatile float *)point;
-                                    float x, xx, z, zz, xValue, zValue, scale;
-                                    double root;
-                                    sp[0] = *(float *)(point + 0x30);
-                                    sp[1] = *(float *)(point + 0x38);
-                                    sp[4] = PSVECMag((const Vec *)(point + 0x24));
-                                    x = pointValues[9];
-                                    sp[2] = x;
-                                    xx = x * x;
-                                    z = pointValues[11];
-                                    sp[3] = z;
-                                    zz = z * z;
-                                    root = mslSqrt(xx + zz, z);
-                                    xValue = sp[2];
-                                    zValue = sp[3];
-                                    scale = normalization / (float)root;
-                                    sp[2] = xValue * scale;
-                                    sp[3] = zValue * scale;
-                                    fn_802BCA8C(*(char **)*(void **)wrapper + pointOffset, (void *)sp, (struct Arg2 *)entry);
-                                    if ((pointIndex & 0x3F) == 0)
-                                        fn_80127464();
-                                    pointOffset += 0x44;
-                                    pointIndex += 1;
-                                }
-                            }
-                            fn_802BC44C(*(void **)((char *)wrapper + 4));
-                            fn_802BC44C(*(void **)((char *)wrapper + 8));
-                        }
-                        *(void **)(entry + 0x58) = wrapper;
-                    } else {
-                        *(void **)(entry + 0x58) = zero;
-                    }
-                    offset += 0x60;
-                    index += 1;
+              *((void **) wrapper) = ((void *(*)(int, volatile int *)) fn_802BD414)((int) (strings + 0xA8), (volatile int *) (((char *) descriptor) + 0x20));
+              *((void **) (((char *) wrapper) + 4)) = ((void *(*)(int, volatile int *)) fn_802BD478)((int) (strings + 0xB8), (volatile int *) (((char *) descriptor) + 0x28));
+              *((void **) (((char *) wrapper) + 8)) = ((void *(*)(int, volatile int *)) fn_802BD478)((int) (strings + 0xB8), (volatile int *) (((char *) descriptor) + 0x30));
+              {
+                int pointCount = *((int *) (((char *) (*((void **) wrapper))) + 4));
+                int pointIndex = 0;
+                int pointOffset = 0;
+                volatile float sp[5];
+                while (pointIndex < pointCount)
+                {
+                  char *point = (*((char **) (*((void **) wrapper)))) + pointOffset;
+                  volatile float *pointValues = (volatile float *) point;
+                  float x;
+                  float xx;
+                  float z;
+                  float zz;
+                  float xValue;
+                  float zValue;
+                  float scale;
+                  double root;
+                  sp[0] = *((float *) (point + 0x30));
+                  sp[1] = *((float *) (point + 0x38));
+                  sp[4] = PSVECMag((const Vec *) (point + 0x24));
+                  x = pointValues[9];
+                  sp[2] = x;
+                  xx = x * x;
+                  z = pointValues[11];
+                  sp[3] = z;
+                  zz = z * z;
+                  root = mslSqrt(zz + xx, z);
+                  xValue = sp[2];
+                  zValue = sp[3];
+                  scale = normalization / ((float) root);
+                  sp[2] = xValue * scale;
+                  sp[3] = zValue * scale;
+                  fn_802BCA8C((*((char **) (*((void **) wrapper)))) + pointOffset, (void *) sp, (struct Arg2 *) entry);
+                  if ((pointIndex & 0x3F) == 0)
+                  {
+                    PumpSystemTasks();
+                  }
+                  pointOffset += 0x44;
+                  pointIndex += 1;
                 }
+
+              }
+              fn_802BC44C(*((void **) (((char *) wrapper) + 4)));
+              fn_802BC44C(*((void **) (((char *) wrapper) + 8)));
             }
-        } else {
-            ((void (*)(void *))Abend_Panic)(strings + 0xC8);
+            *((void **) (entry + 0x58)) = wrapper;
+          }
+          else
+          {
+            *((void **) (entry + 0x58)) = zero;
+          }
+          offset += 0x60;
+          index += 1;
         }
+
+      }
     }
+    else
+    {
+      ((void (*)(void *)) Abend_Panic)(strings + 0xC8);
+    }
+  }
 }
 #pragma pop
 
@@ -1431,8 +1455,6 @@ void queryNearbyMapMeshes(void *position, float (*meshCallback)(int, int, int, s
   float halfWidth;
   short cellBaseX;
   short cellBaseZ;
-  int zCell;
-  int xCell;
   int zOffset;
   int xOffset;
   void *cell;
