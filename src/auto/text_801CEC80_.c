@@ -113,15 +113,15 @@ void fn_801CEDDC(void)
 #pragma pop
 extern float lbl_80562A20;
 extern void *getRegisteredObject(void);
-extern void fn_801B916C(void *);
+extern void refreshDamageCarSlots(void *);
 extern void *getRegisteredObject();
-extern void fn_801B916C();
+extern void refreshDamageCarSlots();
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Populate the 4 damage-car slots (+0x74, stride 0x18) of each 0xE0-byte record in manager
  * from the dmg_car_info table (lbl_8055E890) and the referenced car object (getRegisteredObject),
- * then invoke fn_801B916C. */
+ * then invoke refreshDamageCarSlots. */
 void fn_801CEEC8(void *manager) {
     register float zeroFloat;
     register char *record;
@@ -163,6 +163,6 @@ outer_body:
 outer_check:
     if (recordIndex < *(int *)((char *)manager + 0x394))
         goto outer_body;
-    fn_801B916C(manager);
+    refreshDamageCarSlots(manager);
 }
 #pragma pop

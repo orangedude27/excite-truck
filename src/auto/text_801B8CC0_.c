@@ -426,7 +426,7 @@ extern "C" void *fn_801B8D80(void) {
 }
 #pragma push
 #pragma scheduling on
-extern "C" void fn_801B916C(void *arg0) {
+extern "C" void refreshDamageCarSlots(void *arg0) {
     void **table;
     void *obj;
     int id;
