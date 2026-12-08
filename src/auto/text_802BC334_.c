@@ -58,7 +58,7 @@ extern "C" int fn_802BC39C(void *item) {
 #pragma cplusplus reset
 #pragma pop
 
-void *fn_802BE844(short, short, short);
+void *findGridCell(short, short, short);
 int fn_802BC39C();
 /* Receiver-preserving tail call to fn_802BC39C (UMatItem_IsDyno): forwards the
    material item in r3 and its boolean result in r3, acting as the "is a dyno item"
@@ -72,7 +72,7 @@ void fn_802BC3E0(short x, short y, short cellSize, char *node) {
     /* Insert `node` at the head of the linked list stored in the grid cell
      * for (x, y, cellSize): node's next pointer (at +0) becomes the old head,
      * and the cell's head (at +4) is set to `node`. */
-    char *cell = fn_802BE844(x, y, cellSize);
+    char *cell = findGridCell(x, y, cellSize);
     *(char **)node = *(char **)(cell + 4);
     *(char **)(cell + 4) = node;
 }
@@ -433,7 +433,7 @@ __declspec(section ".sdata") extern const char lbl_8055CF48[];
 __declspec(section ".sdata") extern const char lbl_8055CF50[];
 __declspec(section ".sdata") extern const char lbl_8055CF58[];
 __declspec(section ".sdata") extern const char lbl_8055CF60[];
-extern float lbl_80564D2C;
+extern float halfExtentScale;
 __declspec(section ".data") extern int lbl_8034AB38;
 __declspec(section ".data") extern int lbl_804C00D4;
 extern void *fn_802BC4D4(void *);
@@ -455,7 +455,9 @@ extern "C" void fn_802BCBDC(void) {
         virtual void m8();
         virtual void m9();
         virtual void m10();
-        virtual Vec get(const char *, ...);
+        virtual void m11();
+        virtual void m12();
+        virtual Vec get(const char *);
     };
     char *entry;
     register s32 count;
@@ -474,7 +476,7 @@ extern "C" void fn_802BCBDC(void) {
     lbl_8055FAB4 = list;
     if (!list)
         return;
-    half = lbl_80564D2C;
+    half = halfExtentScale;
     for (i = 0; (item = ((void *(*)(void *, int))(*(void ***)lbl_8055FAB4)[3])(lbl_8055FAB4, i)) != 0; i++) {
         if (((int (*)(void *))fn_802BC3DC)(item) != 0) {
             count = *(int *)((char *)&lbl_804C00D4 + 4);
@@ -498,9 +500,9 @@ extern "C" void fn_802BCBDC(void) {
             *(int *)(entry + 0x2C) = fn_801D04D0();
             *(int *)(entry + 0x28) = fn_802C143C(item);
             *(Vec *)&bounds[0].x = ((Query *)item)->get(lbl_8055CF50);
-            *(Vec *)&bounds[1].x = ((Query *)item)->get(lbl_8055CF58, *(unsigned int *)&bounds[0].x, *(unsigned int *)&bounds[0].y, *(unsigned int *)&bounds[0].z);
+            *(Vec *)&bounds[1].x = ((Query *)item)->get(lbl_8055CF58);
             {
-                register float minX = bounds[0].x, minY = bounds[0].y, minZ = bounds[0].z;
+                float minX = bounds[0].x, minY = bounds[0].y, minZ = bounds[0].z;
                 float maxX = bounds[1].x, maxY = bounds[1].y, maxZ = bounds[1].z;
                 dx = maxX - minX;
                 nx = minX - maxX;
@@ -525,7 +527,6 @@ extern "C" void fn_802BCBDC(void) {
             *(float *)(entry + 0x54) = ((float (*)(void *, const char *))(*(void ***)item)[9])(item, rdata + 0x80);
             *(int *)(entry + 0x58) = 0;
         }
-        ++i;
     }
 }
 
@@ -1389,7 +1390,7 @@ void fn_802BDFF4(void *node, int value) {
 }
 
 #pragma scheduling invalid_target
-void *fn_802BE008(void *arg0) {
+void *findMapObjectById(void *arg0) {
 int __repair_literal;
 
     int count = *(int *)((char *)&lbl_804C00D4 + 4);
@@ -1416,13 +1417,13 @@ __repair_literal = 0x10;
     return 0;
 }
 #pragma scheduling on
-extern void *fn_802BE008(void *);
-extern void *fn_802BE844(short, short, short);
-extern float lbl_80564D10, lbl_80564D2C;
+extern void *findMapObjectById(void *);
+extern void *findGridCell(short, short, short);
+extern float worldToCellDivisor, halfExtentScale;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void visitMapMeshesNearby(void *position, float (*meshCallback)(int, int, int, short, float, float, float))
+void queryMapMeshesNearby(void *position, float (*meshCallback)(int, int, int, short, float, float, float))
 {
   float worldZ;
   float worldX;
@@ -1443,23 +1444,23 @@ void visitMapMeshesNearby(void *position, float (*meshCallback)(int, int, int, s
   short gridZ;
   float meshWidth;
   float meshDepth;
-  /* Visit every map mesh object in the 3x3 grid of cells around a world position and hand its map data and half-extents to the mesh callback. */
+  /* Visit every map mesh object in the 3x3 grid of cells around a world position and hand its model, map data and half-extents to the mesh callback. */
   worldX = *((volatile float *) position);
-  worldToCellScale = lbl_80564D10;
+  worldToCellScale = worldToCellDivisor;
   xOffset = -0x80;
   worldZ = *((volatile float *) (((char *) position) + 8));
   cellBaseX = (short) (((((short) ((int) (worldX / worldToCellScale))) / 0x80) * 0x80) + 0x40);
-  halfWidth = lbl_80564D2C;
+  halfWidth = halfExtentScale;
   cellBaseZ = (short) (((((short) ((int) (worldZ / worldToCellScale))) / 0x80) * 0x80) + 0x40);
   for (; xOffset <= 0x80; xOffset += 0x80)
   {
     for (zOffset = -0x80; zOffset <= 0x80; zOffset += 0x80)
     {
-      cell = fn_802BE844((short) (cellBaseX + xOffset), (short) (cellBaseZ + zOffset), 0x40);
+      cell = findGridCell((short) (cellBaseX + xOffset), (short) (cellBaseZ + zOffset), 0x40);
       node = *((void **) (((char *) cell) + 4));
       while (node != 0)
       {
-        object = fn_802BE008(node);
+        object = findMapObjectById(node);
         mapData = *((void **) (((char *) object) + 0x58));
         if ((mapData != 0) && ((*((int *) (((char *) object) + 0x24))) <= 10))
         {
