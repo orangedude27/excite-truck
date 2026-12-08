@@ -290,7 +290,7 @@ BOOL padStartProbe(u32 chanMask) {
     pollingMask = sProbeQueueMask & sPollChanMask;
     sPollChanMask &= ~chanMask;
     sStickZeroedMask &= ~chanMask;
-    if ((OS_PAD_FLAGS & 0x40) == 0) {
+    if ((OS_PAD_FLAGS & PAD_FLAG_NO_RECALIBRATE) == 0) {
         sRecalibrateMask |= chanMask;
     }
     SIDisablePolling(pollingMask);
