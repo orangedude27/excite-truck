@@ -1054,6 +1054,8 @@ int fn_800213DC(int keyCode) {
 }
 
 #pragma cplusplus on
+/* Set up the tips overlay for the current contest: event name and tutorial flag,
+ * grade-table values, then a random tip that avoids repeating the previous one. */
 extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     class VObj {
     public:
