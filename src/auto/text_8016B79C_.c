@@ -1416,7 +1416,8 @@ extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-/* Destroy the ring challenge master: release its models, entries and resources, then optionally free it. */
+/* Destroy the ring challenge master object: release its models, entries and
+   resources, then free it when shouldDelete > 0. Returns the object. */
 extern "C" void *destroyRingChallengeMasterObject(void *master, s32 shouldDelete) {
  class VObj { public: virtual void destroy(int); };
  struct List { void *vtable; VObj **items; s32 count; };
