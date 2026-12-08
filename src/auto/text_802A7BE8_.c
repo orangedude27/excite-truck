@@ -4,10 +4,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80235380(void *);
+extern void releaseArtSet(void *);
 extern s32 lbl_8055F8BC;
 extern s32 lbl_8055F8C0;
-extern void fn_802328D4(s32);
+extern void releaseFontBlock(s32);
 extern long loadFontTexture(void *);
 extern long ArtSetGet(void *);
 extern long lbl_80349CF0[];
@@ -29,8 +29,8 @@ void fn_802A7BE8(void) {
 void fn_802A7C24(void) {
     #define sRankFont          lbl_8055F8BC
     #define gCarMarkerArtSet   lbl_8055F8C0
-    #define GTexBlock_release  fn_802328D4
-    #define ArtSet_release     fn_80235380
+    #define GTexBlock_release  releaseFontBlock
+    #define ArtSet_release     releaseArtSet
     /* Release the car-marker texture block and art set, then clear both globals. */
     GTexBlock_release(sRankFont);
     sRankFont = 0;

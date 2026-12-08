@@ -5,27 +5,27 @@ void SubBlock_merge_next(unsigned int *subBlock, void **freeListHead) {
     /* Merge subBlock with the following subblock when it is free, updating the
        combined size/flags, boundary tags, and removing the next subblock from
        the free list if needed. */
-    unsigned int size;
-    unsigned int next;
-    unsigned int offset;
+    unsigned int thisWord;
+    unsigned int nextWord;
+    unsigned int thisSize;
     unsigned int *nextBlock;
-    unsigned int combined;
-    unsigned int flags;
-    size = *subBlock;
-    offset = size & ~7u;
-    nextBlock = (unsigned int *)((unsigned char *)subBlock + offset);
-    next = *nextBlock;
-    if (next & 2)
+    unsigned int combinedSize;
+    unsigned int combinedWord;
+    thisWord = *subBlock;
+    thisSize = thisWord & ~7u;
+    nextBlock = (unsigned int *)((unsigned char *)subBlock + thisSize);
+    nextWord = *nextBlock;
+    if (nextWord & 2)
         return;
-    combined = offset + (next & ~7u);
-    flags = (combined & ~7u) | (size & 7u);
-    *subBlock = flags;
-    if (!(flags & 2))
-        *(unsigned int *)((unsigned char *)subBlock + combined - 4) = combined;
+    combinedSize = thisSize + (nextWord & ~7u);
+    combinedWord = (combinedSize & ~7u) | (thisWord & 7u);
+    *subBlock = combinedWord;
+    if (!(combinedWord & 2))
+        *(unsigned int *)((unsigned char *)subBlock + combinedSize - 4) = combinedSize;
     if (!(*subBlock & 2))
-        *(unsigned int *)((unsigned char *)subBlock + combined) &= ~4;
+        *(unsigned int *)((unsigned char *)subBlock + combinedSize) &= ~4;
     else
-        *(unsigned int *)((unsigned char *)subBlock + combined) |= 4;
+        *(unsigned int *)((unsigned char *)subBlock + combinedSize) |= 4;
     if (*freeListHead == nextBlock)
         *freeListHead = *(void **)((unsigned char *)*freeListHead + 12);
     if (*freeListHead == nextBlock)

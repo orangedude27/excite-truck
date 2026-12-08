@@ -2,7 +2,7 @@
 // Recovered TU window 0x802C5130..0x802C5364+thunk (see docs/attribution_analysis.md).
 // Static-init thunk fn_802C5364 (+ .ctors slot 0x802ED5A0) remains in
 // auto/text_802C5364_.c pending a promotion pass.
-extern void fn_80235380(void);
+extern void releaseArtSet(void);
 extern int fn_80235FD8(void);
 typedef float f32;
 extern f32 getPictureWidth(int);
@@ -30,11 +30,11 @@ int gxGetImageArt(char* imageName) {
     return ArtSetGet(imageName);
 }
 #pragma pop
-/* Release the referenced art set through fn_80235380 when `artSet` is non-null;
+/* Release the referenced art set through releaseArtSet when `artSet` is non-null;
    a null handle is ignored. */
-/* Release an image art-set handle when it is non-null; ignore null. */ void fn_802C519C(void* artSet) {
+/* Release an image art-set handle when it is non-null; ignore null. */ void releaseImageArt(void* artSet) {
     if (artSet == 0) return;
-    fn_80235380();
+    releaseArtSet();
 }
 
 /* Returns the number of frames in the image resource set behind @p image

@@ -708,8 +708,12 @@ static void UnlockedHandler(EXIChannel chan, OSContext* ctx) {
 // An external device on channel 0 or 1 is answered from the channel block while
 // the OS's insertion time (OS_EXI_LAST_INSERT) has not changed since the ID was
 // read; otherwise the device is probed and attached, its ID is read off the bus
-// and cached with that insertion time. Channel 0's internal device is answered
-// with the ID EXIInit() cached in IDSerialPort1.
+// and cached with that insertion time. Channel 0's built-in EXI_DEV_NET device
+// is answered with the ID EXIInit() cached in IDSerialPort1.
+//
+// Reading the ID is the usual EXI transaction: lock the channel for the device,
+// select it at 1 MHz, send the two-byte command 0x0000, read the four bytes the
+// peripheral answers with, deselect and unlock.
 //
 // @return the channel's insertion time for an external device (0 when there is
 //         no device), 1 on success and 0 on failure for the internal ones.
@@ -717,9 +721,11 @@ s32 EXIGetID(EXIChannel chan, u32 dev, u32* id) {
     EXIData* exi = &Ecb[chan];
     u32 idCmd;
     s32 ret;
-    s32 insertTime;
-    BOOL enabled;
+    s32 insertionTime;
+    BOOL intsEnabled;
 
+    // Channel 0's built-in serial port 1: EXIInit() read its ID before anything
+    // else could claim the channel, so hand back that one.
     if (chan == EXI_CHAN_0 && dev == EXI_DEV_NET && IDSerialPort1 != 0) {
         *id = IDSerialPort1;
         return 1;
@@ -742,10 +748,12 @@ s32 EXIGetID(EXIChannel chan, u32 dev, u32* id) {
             return 0;
         }
 
-        insertTime = OS_EXI_LAST_INSERT[chan];
+        insertionTime = OS_EXI_LAST_INSERT[chan];
     }
 
-    enabled = OSDisableInterrupts();
+    // The transaction below is not reentrant: nothing else may get the channel
+    // while the ID command is on the bus.
+    intsEnabled = OSDisableInterrupts();
     // A newly inserted external device hands the channel back through
     // UnlockedHandler(), which reads its ID once the channel is free again.
     ret = !EXILock(chan, dev,
@@ -755,6 +763,7 @@ s32 EXIGetID(EXIChannel chan, u32 dev, u32* id) {
         ret = !EXISelect(chan, dev, EXI_FREQ_1MHZ);
         if (ret == 0) {
             // A peripheral answers a two-byte 0x0000 command with its 4-byte ID.
+            // Any failed step leaves a bit set in ret for the caller to see.
             idCmd = 0x00000000;
             ret |= !EXIImm(chan, &idCmd, sizeof(u16), EXI_WRITE, NULL);
             ret |= !EXISync(chan);
@@ -765,22 +774,25 @@ s32 EXIGetID(EXIChannel chan, u32 dev, u32* id) {
         EXIUnlock(chan);
     }
 
-    OSRestoreInterrupts(enabled);
+    OSRestoreInterrupts(intsEnabled);
 
     if (chan < EXI_CHAN_2 && dev == EXI_DEV_EXT) {
         EXIDetach(chan);
 
-        // Cache the ID only while the device stayed inserted throughout.
-        enabled = OSDisableInterrupts();
-        ret |= insertTime != OS_EXI_LAST_INSERT[chan];
+        // Cache the ID only while the device stayed inserted throughout, so an
+        // ID read halfway through a removal cannot outlive the device.
+        intsEnabled = OSDisableInterrupts();
+        ret |= insertionTime != OS_EXI_LAST_INSERT[chan];
         if (ret == 0) {
             exi->id = *id;
-            exi->lastInsert = insertTime;
+            exi->lastInsert = insertionTime;
         }
 
-        OSRestoreInterrupts(enabled);
+        OSRestoreInterrupts(intsEnabled);
         return ret != 0 ? 0 : exi->lastInsert;
     }
 
+    // An internal device has no insertion time to report: 1 on success, 0 on
+    // any step that failed.
     return ret == 0;
 }

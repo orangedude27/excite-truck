@@ -13,7 +13,7 @@
    way away leave a plain "0". */
 void round_decimal(decimal* dec, int new_length) {
     char digit;
-    char* digitPos;
+    char* digit_pos;
     int carry;
 
     if (new_length < 0) {
@@ -28,26 +28,26 @@ void round_decimal(decimal* dec, int new_length) {
         return;
     }
 
-    digitPos = (char*)dec->sig.text + new_length + 1;
-    digit = *--digitPos - '0';
+    digit_pos = (char*)dec->sig.text + new_length + 1;
+    digit = *--digit_pos - '0';
 
     if (digit == 5) {
-        char* lastNonZero = &((char*)dec->sig.text)[dec->sig.length];
+        char* last_non_zero = &((char*)dec->sig.text)[dec->sig.length];
 
-        while (--lastNonZero > digitPos && *lastNonZero == '0')
+        while (--last_non_zero > digit_pos && *last_non_zero == '0')
             ;
-        carry = (lastNonZero == digitPos) ? digitPos[-1] & 1 : 1;
+        carry = (last_non_zero == digit_pos) ? digit_pos[-1] & 1 : 1;
     } else {
         carry = (digit > 5);
     }
 
     while (new_length != 0) {
-        digit = *--digitPos - '0' + carry;
+        digit = *--digit_pos - '0' + carry;
 
         if ((carry = (digit > 9)) != 0 || digit == 0) {
             --new_length;
         } else {
-            *digitPos = digit + '0';
+            *digit_pos = digit + '0';
             break;
         }
     }

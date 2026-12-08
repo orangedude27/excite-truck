@@ -1,8 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8041E098[];
-extern int lbl_8055DF70;
+extern int gBgTaskTable[];
+extern int gBgLastDispatchMs;
 extern char lbl_80329FC0[];
 extern void Abend_Panic(const char *, ...);
 extern char lbl_80329FA0[];
@@ -23,16 +23,16 @@ static inline void b5_dispatch_nonnull(void *obj) {
 #pragma cplusplus off
 
 #pragma use_lmw_stmw off
-void fn_80127B5C(int arg0) {
+void dispatchBgTasks(int arg0) {
 #pragma scheduling 603
     unsigned char *entry;
     int i;
     int j;
     int count;
 
-    ((unsigned char *)lbl_8041E098)[0] = 1;
-    entry = (unsigned char *)lbl_8041E098 + 8;
-    for (i = 0; i < lbl_8041E098[1]; entry += 16, i++) {
+    ((unsigned char *)gBgTaskTable)[0] = 1;
+    entry = (unsigned char *)gBgTaskTable + 8;
+    for (i = 0; i < gBgTaskTable[1]; entry += 16, i++) {
         void (*func)(void) = *(void (**)(void))entry;
         if (func != 0) {
             func();
@@ -44,19 +44,19 @@ void fn_80127B5C(int arg0) {
         }
     }
 
-    ((unsigned char *)lbl_8041E098)[0] = 0;
+    ((unsigned char *)gBgTaskTable)[0] = 0;
     {
-        unsigned char *entry2 = (unsigned char *)lbl_8041E098;
+        unsigned char *entry2 = (unsigned char *)gBgTaskTable;
         j = 0;
-        while (j < (count = *(volatile int *)&lbl_8041E098[1])) {
+        while (j < (count = *(volatile int *)&gBgTaskTable[1])) {
             if (entry2[20] != 0) {
                 if (j >= 0 && j < count) {
-                    if (((unsigned char *)lbl_8041E098)[0] != 0) {
+                    if (((unsigned char *)gBgTaskTable)[0] != 0) {
                         entry2[20] = 1;
                     } else {
-                        int last = *(volatile int *)&lbl_8041E098[1] - 1;
-                        unsigned char *src = (unsigned char *)lbl_8041E098 + last * 16;
-                        *(volatile int *)&lbl_8041E098[1] = last;
+                        int last = *(volatile int *)&gBgTaskTable[1] - 1;
+                        unsigned char *src = (unsigned char *)gBgTaskTable + last * 16;
+                        *(volatile int *)&gBgTaskTable[1] = last;
                         *(int *)(entry2 + 8) = *(int *)(src + 8);
                         *(int *)(entry2 + 12) = *(int *)(src + 12);
                         *(int *)(entry2 + 16) = *(int *)(src + 16);
@@ -70,12 +70,12 @@ void fn_80127B5C(int arg0) {
         }
     }
 
-    lbl_8055DF70 = arg0;
+    gBgLastDispatchMs = arg0;
 }
 #pragma use_lmw_stmw reset
 /* Start-up hook of the "bg" background-task manager (the module whose log
  * strings read "bg: too many tasks (adding %s)" and "bg: Unfreed hook! \"%s\"").
- * It has nothing to do: the hook table at lbl_8041E098 sits in .bss (168 bytes =
+ * It has nothing to do: the hook table at gBgTaskTable sits in .bss (168 bytes =
  * an 8-byte header -- iteration flag at +0, entry count at +4 -- followed by 10
  * 16-byte entries of callback/object/name/deleted), so it is already empty when
  * the kernel start-up sequence (KERNEL_Init) calls this.  fn_80127EF8 is the
@@ -95,7 +95,7 @@ void fn_80127C90(int callback, int arg) {
     int value;
     unsigned int available;
     char *entry;
-    base = lbl_8041E098;
+    base = gBgTaskTable;
     count = base[1];
     value = count ^ 10;
     masked = value & 10;
@@ -121,7 +121,7 @@ void fn_80127CF4(int arg0, int arg1) {
     int value;
     unsigned int available;
     char *entry;
-    base = lbl_8041E098;
+    base = gBgTaskTable;
     count = base[1];
     value = count ^ 10;
     masked = value & 10;
@@ -139,11 +139,11 @@ void fn_80127CF4(int arg0, int arg1) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80329FC0);
 }
 /* Remove the alarm entry whose id matches arg0 and whose object slot (+0xC) is 0.
- * If the table is currently iterating (lbl_8041E098 byte 0 set), mark the entry
+ * If the table is currently iterating (gBgTaskTable byte 0 set), mark the entry
  * for deferred deletion (byte at +0x14). Otherwise swap-remove it with the last
  * entry and decrement the count at +4. Entries are 16 bytes. */
 void fn_80127D58(unsigned int arg0) {
-    char *entry = (char *)lbl_8041E098;
+    char *entry = (char *)gBgTaskTable;
     int i = 0;
     int count = *(int *)(entry + 4);
     for (; i < count; entry += 16, i++) {
@@ -155,8 +155,8 @@ void fn_80127D58(unsigned int arg0) {
                 return;
             if (i >= count)
                 return;
-            if (*(unsigned char *)lbl_8041E098 != 0) {
-                char *mark = (char *)lbl_8041E098;
+            if (*(unsigned char *)gBgTaskTable != 0) {
+                char *mark = (char *)gBgTaskTable;
                 mark += i * 16;
                 mark[20] = 1;
                 return;
@@ -164,7 +164,7 @@ void fn_80127D58(unsigned int arg0) {
             {
                 char *dest;
                 int last;
-                char *base = (char *)lbl_8041E098;
+                char *base = (char *)gBgTaskTable;
                 last = *(int *)(base + 4);
                 dest = base + i * 16;
                 last--;
@@ -186,11 +186,11 @@ void fn_80127D58(unsigned int arg0) {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Remove the object-task entry whose object pointer (+0xC) matches arg0 and whose
- * callback slot (+8) is 0. If the table is currently iterating (lbl_8041E098 byte 0
+ * callback slot (+8) is 0. If the table is currently iterating (gBgTaskTable byte 0
  * set), mark the entry for deferred deletion (byte at +0x14). Otherwise swap-remove
  * it with the last entry and decrement the count at +4. Entries are 16 bytes. */
 void fn_80127E28(unsigned int object) {
-    char *cursor = (char *)lbl_8041E098;
+    char *cursor = (char *)gBgTaskTable;
     int i = 0;
     int count = *(int *)(cursor + 4);
     for (; i < count; cursor += 16, i++) {
@@ -202,8 +202,8 @@ void fn_80127E28(unsigned int object) {
                 return;
             if (i >= count)
                 return;
-            if (*(unsigned char *)lbl_8041E098 != 0) {
-                char *mark = (char *)lbl_8041E098;
+            if (*(unsigned char *)gBgTaskTable != 0) {
+                char *mark = (char *)gBgTaskTable;
                 mark += i * 16;
                 mark[20] = 1;
                 return;
@@ -211,7 +211,7 @@ void fn_80127E28(unsigned int object) {
             {
                 char *dest;
                 int last;
-                char *base = (char *)lbl_8041E098;
+                char *base = (char *)gBgTaskTable;
                 last = *(volatile int *)(base + 4);
                 dest = base + i * 16;
                 last--;
@@ -230,19 +230,19 @@ void fn_80127E28(unsigned int object) {
 }
 #pragma pop
 extern int KERNEL_GetTimeMs();
-extern void fn_80127B5C();
-extern int lbl_8055DF70;
-extern int lbl_8041E098[];
+extern void dispatchBgTasks();
+extern int gBgLastDispatchMs;
+extern int gBgTaskTable[];
 extern char lbl_80329FE8[];
 extern char lbl_80329FC0[];
 extern char lbl_80329FA0[];
 extern void Abend_Log();
 void fn_80127EF8(void) {
     /* Log each hook that was not freed before shutdown. */
-    int *hookEntry = lbl_8041E098;
+    int *hookEntry = gBgTaskTable;
     int i;
 
-    for (i = 0; i < lbl_8041E098[1]; hookEntry += 4, i++) {
+    for (i = 0; i < gBgTaskTable[1]; hookEntry += 4, i++) {
         ((void (*)(const char *, ...))Abend_Log)(lbl_80329FE8, hookEntry[4]);
     }
 }
@@ -250,12 +250,12 @@ void fn_80127EF8(void) {
 /* OSAlarm callback: dispatch pending background tasks, recording the current
  * elapsed-millisecond time (KERNEL_GetTimeMs) as the last dispatch time. */
 void fn_80127F70(void* alarm) {
-    fn_80127B5C(KERNEL_GetTimeMs(alarm));
+    dispatchBgTasks(KERNEL_GetTimeMs(alarm));
 }
 
 void fn_80127F94(void) {
-    /* Dispatch pending background tasks when over 16 ms have elapsed since the last dispatch (lbl_8055DF70). */
-    if (KERNEL_GetTimeMs() - lbl_8055DF70 > 0x10)
-        fn_80127B5C();
+    /* Dispatch pending background tasks when over 16 ms have elapsed since the last dispatch (gBgLastDispatchMs). */
+    if (KERNEL_GetTimeMs() - gBgLastDispatchMs > 0x10)
+        dispatchBgTasks();
 }
 

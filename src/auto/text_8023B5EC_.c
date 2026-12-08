@@ -40,7 +40,7 @@ extern int getGamePadState(void);
 extern void fn_80127434(void);
 extern int isBootOption400Set(void);
 extern void fn_8027B77C(void);
-extern void fn_802ECEC0(void);
+extern void retireSingleMovie(void);
 extern char lbl_803412D8[];
 extern char lbl_803412EC[];
 #pragma dont_inline on
@@ -83,6 +83,6 @@ void fn_8023B6B0(void) {
         fn_8023B640();
     }
     fn_8027B77C();
-    fn_802ECEC0();
+    retireSingleMovie();
 }
 #pragma dont_inline off

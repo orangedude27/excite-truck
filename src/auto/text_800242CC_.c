@@ -1,7 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void __prep_buffer(void *file) {
+#include <ansi_files.h>
+
+void __prep_buffer(FILE *file) {
     /* Prepare a FILE's buffer for I/O: buffer_ptr = buffer,
        buffer_length = buffer_size - (position & buffer_alignment), and
        buffer_position = position. Word indices map to the FILE fields at
