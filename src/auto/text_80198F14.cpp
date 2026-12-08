@@ -1771,36 +1771,43 @@ struct CollisionObject {
     resolveSphereContact(object, shape, 0, 0);
 }
 
-extern "C" void aimShapeRadiusAtObject(void *arg0, void *arg1) {
-    struct Origin { u8 pad[0x24]; Vec point; };
-    struct Target { u8 pad[0x34]; Vec point; };
-    Origin *origin = (Origin *)*(void **)((u8 *)arg0 + 0xC);
-    Target *target = (Target *)arg1;
-    f32 delta[3];
-    delta[0] = origin->point.x - target->point.x;
-    delta[1] = origin->point.y - target->point.y;
-    delta[2] = origin->point.z - target->point.z;
-    f32 distance = PSVECSquareDistance(&origin->point, &target->point);
-    f32 result;
-    /* Computes a distance/axis-based weight into target+0x24, falling back to max of bounds when very close. */
-    if (distance > lbl_8056232C) {
-        f32 scale = lbl_805622E0 / (f32)mslSqrt(distance);
-        delta[0] *= scale;
-        delta[1] *= scale;
-        delta[2] *= scale;
-        Vec *axis = (Vec *)((u8 *)*(void **)((u8 *)arg1 + 0xC) + 0xC);
-        f32 dot = PSVECDotProduct((Vec *)delta, axis);
-        f32 high = *(f32 *)((u8 *)arg1 + 0x58);
-        f32 low = *(f32 *)((u8 *)arg1 + 0x54);
-        f32 magnitude = (f32)__fabs((f64)dot);
-        result = low + magnitude * (high - low);
+/* Aim a shape node's collision radius at another collision object: the vector from
+ * the object's matrix translation (the object's +0xC is its matrix, position at
+ * +0x24) to the shape's cached world position (+0x34) is normalised (1/distance)
+ * and projected on the shape's influence axis (row +0xC of its matrix); how well
+ * the two line up (|dot|, 0..1) picks a radius between the shape's min (+0x54)
+ * and max (+0x58) radius, and objects closer than 0.1 (squared) simply get the
+ * larger of the two.  The radius is stored at +0x24, which the narrow-phase
+ * contact fn_8019CE3C then runs with. */
+extern "C" void aimShapeRadiusAtObject(void *object, void *shapeNode) {
+    struct ObjectBody { u8 pad[0x24]; Vec point; };
+    struct ShapeBody { u8 pad[0x34]; Vec point; };
+    ObjectBody *objectBody = (ObjectBody *)*(void **)((u8 *)object + 0xC);
+    ShapeBody *shape = (ShapeBody *)shapeNode;
+    f32 toObject[3];
+    toObject[0] = objectBody->point.x - shape->point.x;
+    toObject[1] = objectBody->point.y - shape->point.y;
+    toObject[2] = objectBody->point.z - shape->point.z;
+    f32 squareDistance = PSVECSquareDistance(&objectBody->point, &shape->point);
+    f32 radius;
+    if (squareDistance > lbl_8056232C /* 0.1f */) {
+        f32 invDistance = lbl_805622E0 /* 1.0f */ / (f32)mslSqrt(squareDistance);
+        toObject[0] *= invDistance;
+        toObject[1] *= invDistance;
+        toObject[2] *= invDistance;
+        Vec *influenceAxis = (Vec *)((u8 *)*(void **)((u8 *)shapeNode + 0xC) + 0xC);
+        f32 alignment = PSVECDotProduct((Vec *)toObject, influenceAxis);
+        f32 maxRadius = *(f32 *)((u8 *)shapeNode + 0x58);
+        f32 minRadius = *(f32 *)((u8 *)shapeNode + 0x54);
+        f32 strength = (f32)__fabs((f64)alignment);
+        radius = minRadius + strength * (maxRadius - minRadius);
     } else {
-        f32 high = *(f32 *)((u8 *)arg1 + 0x58);
-        f32 low = *(f32 *)((u8 *)arg1 + 0x54);
-        result = (low > high) ? low : high;
+        f32 maxRadius = *(f32 *)((u8 *)shapeNode + 0x58);
+        f32 minRadius = *(f32 *)((u8 *)shapeNode + 0x54);
+        radius = (minRadius > maxRadius) ? minRadius : maxRadius;
     }
-    *(f32 *)((u8 *)arg1 + 0x24) = result;
-    fn_8019CE3C(arg1, (s32)arg0);
+    *(f32 *)((u8 *)shapeNode + 0x24) = radius;
+    fn_8019CE3C(shapeNode, (s32)object);
 }
 
 extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
