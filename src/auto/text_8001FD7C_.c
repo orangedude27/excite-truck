@@ -1,10 +1,10 @@
 #include <types.h>
-extern int lbl_8055D668, lbl_8055D66C;
-extern int lbl_80558DA4, lbl_8055D65C, lbl_8055D660, lbl_8055D664;
-extern unsigned char lbl_8055D646;
+extern int s_stageIndex, s_difficultyType;
+extern int s_lastTipIndex, s_tipTextId, s_eventNameText, lbl_8055D664;
+extern unsigned char s_eventIsTutorial;
 extern signed char lbl_8055D647;
 extern struct lbl_8035BAD8_t { float f0; int f4; int f8; } lbl_8035BAD8;
-extern char lbl_8035BB18[];
+extern char s_tipTextBuffer[];
 extern int getEveRecord(int);
 extern void getEventEnvironName(int);
 extern int getEventDisplayName(void);
@@ -70,7 +70,7 @@ extern int lbl_80558D78;
 extern int lbl_80558D7C;
 extern int lbl_80558D80;
 extern int lbl_80558D84;
-extern int lbl_8055D62C;
+extern int s_pendingDspRequest;
 extern int lbl_8055D650;
 extern int lbl_8055D654;
 extern int lbl_8055D658;
@@ -202,7 +202,7 @@ void fn_8001FD7C(void) {
 
 /* Tear down UI resources: clear init state, release four texture handles (set to -2) and free font/resource handles. */
 void fn_8001FE20(void) {
-    lbl_8055D62C = 0;
+    s_pendingDspRequest = 0;
     fn_802CAC54(lbl_80558D84);
     lbl_80558D84 = -2;
     fn_802CAC54(lbl_80558D80);
@@ -256,7 +256,7 @@ extern int lbl_80558D78;
 extern int lbl_80558D7C;
 extern int lbl_80558D80;
 extern int lbl_80558D84;
-extern int lbl_8055D62C;
+extern int s_pendingDspRequest;
 extern int lbl_8055D650;
 extern int lbl_8055D654;
 extern int lbl_8055D658;
@@ -385,7 +385,7 @@ struct TipsCamera_8035B758 {
    archive, walks the items of its "tips_sequence" list and turns every "camera"
    item into one TipsCamera_8035B758 entry - the two cameras it names looked up
    by name, plus its duration and hermite flag.  Afterwards it (re)arms the tips
-   flag lbl_8055D644 from the game-option bits, unless lbl_8055D646 forces tips
+   flag lbl_8055D644 from the game-option bits, unless s_eventIsTutorial forces tips
    off. */
 /* Load the tips camera sequence from camera3.val into the tips-camera array and arm the tips overlay from the game options */ extern "C" void Tips_LoadCameraSequence(void) {
     int tipsEnabled;
@@ -432,7 +432,7 @@ struct TipsCamera_8035B758 {
     }
     /* __cntlzw(x) >> 5 is just "x != 0", written as a 0/1 byte */
     *(signed char *)&lbl_8055D644 = (unsigned int)__cntlzw(tipsEnabled) >> 5;
-    if (lbl_8055D646 != 0) {
+    if (s_eventIsTutorial != 0) {
         lbl_8055D644 = 0;
         gTipsZoomActive = 1;
     }
@@ -588,8 +588,8 @@ void drawLoadbackPicture(int arg0) {
 #pragma push
 #pragma scheduling invalid_target
 void fn_800208F0(int arg0, unsigned char *arg1, int arg2) {
-    /* Look up a string/value for arg0 via fn_8001BA90(fn_8000DA10(), arg0, lbl_8055D668,
-     * lbl_8055D66C, -1). If found, copy it with fn_8001BA70; otherwise copy the
+    /* Look up a string/value for arg0 via fn_8001BA90(fn_8000DA10(), arg0, s_stageIndex,
+     * s_difficultyType, -1). If found, copy it with fn_8001BA70; otherwise copy the
      * fallback string at lbl_80558D8C into the output buffer, truncating to arg2. */
     char ch;
     int remaining;
@@ -599,7 +599,7 @@ void fn_800208F0(int arg0, unsigned char *arg1, int arg2) {
 
     remaining = arg2;
     dst = arg1;
-    index = fn_8001BA90(fn_8000DA10(), arg0, lbl_8055D668, lbl_8055D66C, -1);
+    index = fn_8001BA90(fn_8000DA10(), arg0, s_stageIndex, s_difficultyType, -1);
     if ((unsigned int)((s32)index + 0x10000) != 0xFFFF) {
         fn_8001BA70(arg0, index, dst, remaining);
         return;
@@ -625,8 +625,8 @@ loop_body:
 
 extern int fn_802C9A58(void);
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
-extern int sScreenHeight, lbl_8055D66C;
-extern unsigned char lbl_8055D646;
+extern int sScreenHeight, s_difficultyType;
+extern unsigned char s_eventIsTutorial;
 extern float lbl_805604B8, lbl_805604F8, lbl_805604FC, lbl_80560500, lbl_80560504;
 extern float lbl_80560508, lbl_8056050C, lbl_80560510, lbl_80560514, lbl_80560518;
 extern float lbl_8056051C, lbl_80560520, lbl_80560524, lbl_80560528, lbl_8056052C;
@@ -690,8 +690,8 @@ void fn_800209A0(int arg0, float arg1)
   colorTable[0] = 0xff259327;
   colorTable[1] = 0xffb71b00;
   colorTable[2] = 0xff003fa8;
-  color2 = colorTable[lbl_8055D66C];
-  if (lbl_8055D646 == 0)
+  color2 = colorTable[s_difficultyType];
+  if (s_eventIsTutorial == 0)
   {
     color2 = 0;
   }
@@ -701,9 +701,9 @@ void fn_800209A0(int arg0, float arg1)
   drawTexturedQuad(lbl_80558D7C, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   fn_80148134(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
   fn_80148134(lbl_80560508, lbl_80560510, &outC, &outD, 2);
-  drawTextLine(lbl_8055D660, lbl_8055D64C, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
+  drawTextLine(s_eventNameText, lbl_8055D64C, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
   drawTextLine(lbl_8055D664, lbl_8055D64C, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
-  if ((lbl_8055D646 == 0) && (lbl_8055D647 != 0))
+  if ((s_eventIsTutorial == 0) && (lbl_8055D647 != 0))
   {
     g = lbl_805604D8;
     if (arg1 < lbl_805604D8)
@@ -749,9 +749,9 @@ void fn_800209A0(int arg0, float arg1)
       fn_80131318();
     }
     getTextWidth(lbl_8055D64C, lbl_8035BAF0.f4, lbl_805604B8);
-    Text_drawWordWrapped(lbl_8055D65C, lbl_8055D64C, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
+    Text_drawWordWrapped(s_tipTextId, lbl_8055D64C, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
   }
-  if (((lbl_8055D646 == 0) && ((((((lbl_8055D647 & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (fn_800167F4() == 1))
+  if (((s_eventIsTutorial == 0) && ((((((lbl_8055D647 & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (fn_800167F4() == 1))
   {
     g = lbl_805604D8;
     if (arg1 < lbl_805604D8)
@@ -863,7 +863,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 9:
-          res = fn_8001BB58(fn_8000DA10(), lbl_8055D668, lbl_8055D66C, 0);
+          res = fn_8001BB58(fn_8000DA10(), s_stageIndex, s_difficultyType, 0);
         {
           char *d = buf;
           char *s;
@@ -896,7 +896,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 10:
-          res = fn_8001BB58(fn_8000DA10(), lbl_8055D668, lbl_8055D66C, 0);
+          res = fn_8001BB58(fn_8000DA10(), s_stageIndex, s_difficultyType, 0);
           if ((res != 0) && ((*((int *) (((char *) res) + 4))) >= 0))
         {
           fn_80130FCC(buf, 0x40, *((int *) (((char *) res) + 4)));
@@ -1054,7 +1054,7 @@ int fn_800213DC(int keyCode) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80021464(const KArg *a, int arg1) {
+extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     class VObj {
     public:
         virtual void v00(); virtual unsigned char f0C(void *arg); virtual void v08(); virtual void v0C();
@@ -1065,56 +1065,61 @@ extern "C" void fn_80021464(const KArg *a, int arg1) {
         virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50();
         virtual int f5C(int arg);
     };
-    char *base = lbl_802FE138;
-    KArg *p;
-    int sp[6];
-    int c, n, rk, vhh;
-    lbl_8055D62C = 1;
+    char *config = lbl_802FE138;
+    KArg *slot;
+    int info[6];
+    int formatId, tipCount, scratch, value;
+    /* Queue the overlay redraw and reset its fade timers. */
+    s_pendingDspRequest = 1;
     fn_8001FEE8();
-    getEventEnvironName(getEveRecord(a->f4) + 8);
-    lbl_8055D660 = getEventDisplayName();
-    vhh = fn_80012910(a->f0);
-    lbl_8055D664 = ((VObj*)a->obj)->f18(base + 0x284, vhh);
-    lbl_8055D646 = ((VObj*)a->obj)->f0C(base + 0x294);
-    if (lbl_8055D646 != 0) {
-        lbl_8055D660 = getLocalizedText(base + 0x2A0);
+    /* Event name, and the tutorial title when the event is a tutorial. */
+    getEventEnvironName(getEveRecord(contest->f4) + 8);
+    s_eventNameText = getEventDisplayName();
+    value = fn_80012910(contest->f0);
+    lbl_8055D664 = ((VObj *)contest->obj)->f18(config + 0x284, value);
+    s_eventIsTutorial = ((VObj *)contest->obj)->f0C(config + 0x294);
+    if (s_eventIsTutorial != 0) {
+        s_eventNameText = getLocalizedText(config + 0x2A0);
     }
     {
-        int course = a->f0;
-        c = a->f8;
-        lbl_8055D66C = arg1;
-        lbl_8055D668 = course;
-        lbl_8055D647 = (c != 0x180302);
-        p = getContestSlotEntry(course);
+        int stageIndex = contest->f0;
+        formatId = contest->f8;
+        s_difficultyType = difficultyType;
+        s_stageIndex = stageIndex;
+        lbl_8055D647 = (formatId != 0x180302);
+        slot = getContestSlotEntry(stageIndex);
     }
-    getEveRecord(p->f4);
-    lbl_8035BAD8.f8 = p->fC;
-    vhh = ((VObj*)p->obj)->f5C(getDifficultyProperty(base + 0x2B4, lbl_8055D66C, lbl_8055D668));
-    if (vhh != 0) {
-        fn_8001D884(sp, vhh);
-        rk = fn_8027DED0();
-        if (rk == -1) {
-            rk = sp[5];
+    /* Grade-table values for the contest slot and difficulty. */
+    getEveRecord(slot->f4);
+    lbl_8035BAD8.f8 = slot->fC;
+    value = ((VObj *)slot->obj)->f5C(getDifficultyProperty(config + 0x2B4, s_difficultyType, s_stageIndex));
+    if (value != 0) {
+        fn_8001D884(info, value);
+        scratch = fn_8027DED0();
+        if (scratch == -1) {
+            scratch = info[5];
         }
-        lbl_8035BAD8.f4 = fn_8001DA48(sp, rk);
+        lbl_8035BAD8.f4 = fn_8001DA48(info, scratch);
     }
-    lbl_8035BAD8.f0 = getDifficultyValue(lbl_8055D668, arg1);
-    n = 0;
+    lbl_8035BAD8.f0 = getDifficultyValue(s_stageIndex, difficultyType);
+    /* Count the tip messages that exist for this format, then pick one at
+     * random, avoiding an immediate repeat of the last tip. */
+    tipCount = 0;
     for (;;) {
-        fn_8001FFD0(n, c, lbl_8035BB18, 0x40);
-        if (fn_80131264(lbl_8035BB18) == 0) break;
-        n++;
+        fn_8001FFD0(tipCount, formatId, s_tipTextBuffer, 0x40);
+        if (fn_80131264(s_tipTextBuffer) == 0) break;
+        tipCount++;
     }
-    if (n == 0) n = 1;
-    rk = 0;
+    if (tipCount == 0) tipCount = 1;
+    scratch = 0;
     do {
-        vhh = randomInt(1, n);
-        if (vhh != lbl_80558DA4) break;
-        rk++;
-    } while (rk < 10);
-    lbl_80558DA4 = vhh;
-    fn_8001FFD0(vhh, c, lbl_8035BB18, 0x40);
-    lbl_8055D65C = getLocalizedText(lbl_8035BB18);
+        value = randomInt(1, tipCount);
+        if (value != s_lastTipIndex) break;
+        scratch++;
+    } while (scratch < 10);
+    s_lastTipIndex = value;
+    fn_8001FFD0(value, formatId, s_tipTextBuffer, 0x40);
+    s_tipTextId = getLocalizedText(s_tipTextBuffer);
 }
 #pragma cplusplus off
 void fn_8002167C(void) {
@@ -1133,7 +1138,7 @@ void fn_80021680(void) {
 
 /* Audio-DSP init callback: queue request kind 2, serviced by soundRunPendingRequest. */
 void __AXDSPInitCallback_800216B8(void) {
-    #define audioDspRequest lbl_8055D62C
+    #define audioDspRequest s_pendingDspRequest
     audioDspRequest = 2;
     #undef audioDspRequest
 }
@@ -1150,7 +1155,7 @@ void fn_800216C8(void) {
     /* Audio-DSP request case 2: redraw only the "Tips:LOADING" text overlay. */
     fn_8001FF34(-1);
 }
-extern int lbl_8055D668, lbl_8055D66C;
+extern int s_stageIndex, s_difficultyType;
 extern char *lbl_80558D8C;
 extern int fn_8000DA10(void);
 extern int fn_8001BA90(int, int, int, int, int);
@@ -1184,10 +1189,10 @@ int soundRunPendingRequest(void) {
     extern void fn_80230B38_0(void);
     char buffer[0x38];
 
-    if (lbl_8055D62C != 0) {
+    if (s_pendingDspRequest != 0) {
         fn_80230B5C(buffer);
         fn_80230AD8(buffer);
-        switch (lbl_8055D62C) {
+        switch (s_pendingDspRequest) {
         case 2:
             fn_800216C8();
             break;
