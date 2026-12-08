@@ -315,15 +315,15 @@ extern char lbl_80558B60[4];
 void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
 {
   char *obj = (char *) arg0;
-  void *a2 = arg2;
   int a1 = arg1;
+  void *a2 = arg2;
   void *a3 = arg3;
   register char *base = evesValStrings;
   char spD0[0x100];
   char buf10[0xC0];
+    void *ch;
   int spC;
   int sp8;
-  char *entry;
   char c;
   int i;
   char *s;
@@ -436,11 +436,11 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
   cnt = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) a2))) + 0x20))))(a2, base + 0x2C8, 0);
   __repair_phase_idx = 0;
   {
-    register void *ch;
     while ((ch = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) a2))) + 0x60))))(a2, __repair_phase_idx)) != 0)
     {
       if (stricmp(((char *(*)(void *)) (*((void **) (((char *) (*((void **) ch))) + 8))))(ch), lbl_80558B40) == 0)
       {
+    char *entry;
         if (contestEntryCount >= 0xFA)
         {
           Abend_Panic(base + 0x2D8);
@@ -755,21 +755,21 @@ typedef struct ContestEntry {
 #pragma scheduling 603
 /* Flush each myo event record's pending count into its total, then clear the
    in-use flag of every contest entry whose eventId is one of those records. */
-void applyMyoEventCounts(void) {
+/* Flush each myo event record's pending count into its total, then clear the in-use flag of every contest entry whose eventId is one of those records. */ void applyMyoEventCounts(void) {
     MyoEveRecord *record = (MyoEveRecord *)myoEveRecordTable;
-    int i;
-    for (i = 0; i < myoEveCount; i++, record++) {
+    int recordIndex;
+    for (recordIndex = 0; recordIndex < myoEveCount; recordIndex++, record++) {
         record->totalCount += record->pendingCount;
         record->pendingCount = 0;
     }
     {
         ContestEntry *entry = (ContestEntry *)contestEntryTable;
         MyoEveRecord *match;
-        int x;
-        for (x = 0; x < contestEntryCount; entry++, x++) {
-            int y;
+        int entryIndex;
+        for (entryIndex = 0; entryIndex < contestEntryCount; entry++, entryIndex++) {
+            int matchIndex;
             match = (MyoEveRecord *)myoEveRecordTable;
-            for (y = 0; y < myoEveCount; y++, match++) {
+            for (matchIndex = 0; matchIndex < myoEveCount; matchIndex++, match++) {
                 if (entry->eventId == match->id)
                     entry->inUse = 0;
             }
