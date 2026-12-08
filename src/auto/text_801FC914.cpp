@@ -62,7 +62,7 @@ struct DronePath {
 // The larger "DroneManager" fn_801FEEC0 builds: up to 64 drone path segments
 // from +4 with the count at +0x1004, and a table of up to 8 named pools at
 // +0x1008 (its own count at +0x4C0) that each file the segments under their
-// name (fn_801FF7D4). fn_801FF014 builds a smaller one: 32 segments of 0x70
+// name (addDroneToPool). fn_801FF014 builds a smaller one: 32 segments of 0x70
 // bytes, count at +0xE04, pools at +0xE08 (the PathPoolTable above).
 struct DroneManager {
     void *vtable;              // +0x000
@@ -122,7 +122,7 @@ extern const char lbl_8033B790[];
 void* memset(void*, int, unsigned long);
 void fn_801FF5D4(void*, void*, float);
 void fn_801FCA54(void*, int, int);
-void fn_801FF7D4(void*, void*);
+void addDroneToPool(void*, void*);
 void initDronePool(void*, void*, int);
 void Abend_Panic(const char*, ...);
 void fn_801FCF18(void*, int, int);
@@ -1740,7 +1740,7 @@ extern "C" void fn_801FF2B8(void* manager, int record, int name) {
  char* mgr = (char*)manager;
  if (DMGR_PATH_COUNT(mgr) >= DMGR_PATH_MAX) Abend_Panic(STR_PATH_DRONE_LIMIT);
  fn_801FCA54(DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)), record, name);
- fn_801FF7D4(DMGR_POOLS(mgr), DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)));
+ addDroneToPool(DMGR_POOLS(mgr), DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)));
  ++DMGR_PATH_COUNT(mgr);
 }
 
@@ -1916,7 +1916,7 @@ extern "C" int stricmp(const char *, const char *);
  * looks for the pool of that name (count at +0x4C0), opening a new one when the
  * name is new, and appends the segment to that pool's object list.  Past 8 pools,
  * or 16 objects in one pool, the game logs the overflow and stores it anyway. */
-void fn_801FF7D4(void *poolTable, void *segment) {
+void addDroneToPool(void *poolTable, void *segment) {
     const char *name = *(const char **)segment;
     int i = 0;
     DronePool *scan = (DronePool *)poolTable;
