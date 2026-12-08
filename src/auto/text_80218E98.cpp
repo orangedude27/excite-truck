@@ -590,7 +590,7 @@ extern "C" s32 gxGetImageWidth(s32);
 extern "C" s32 gxGetImageHeight(s32);
 extern "C" s32 gxCanvasSwitch(s32);
 extern f32 zeroScalar;
-extern f32 lbl_805634E8;
+extern f32 highlightFadeSeconds;
 extern int lbl_8033F6E0[];
 extern "C" char lbl_8033EBA0[];
 extern "C" char lbl_8033F658[];
@@ -1637,10 +1637,10 @@ extern "C" void fn_8021A910(void *arg0, s32 arg1) {
     s32 soundId = *(s32 *)((u8 *)arg0 + 0x258);
     if (*(s32 *)*(s32 **)((u8 *)arg0 + 0x254) == soundId) {
         fn_80218968(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
-                    arg1 == 2 ? zeroScalar : lbl_805634E8);
+                    arg1 == 2 ? zeroScalar : highlightFadeSeconds);
     } else {
         fn_8021889C(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
-                    arg1 == 2 ? zeroScalar : lbl_805634E8);
+                    arg1 == 2 ? zeroScalar : highlightFadeSeconds);
     }
     ((VfObj *)arg0)->vf31();
 }
@@ -1681,7 +1681,7 @@ extern "C" s32 fn_8021A9A4(void *arg0) {
     u8 *p = (u8 *)widget;
     s32 *cursor = *(s32 **)(p + 0x254);
     if (cursor && *cursor == *(s32 *)(p + 0x258)) selected = 1;
-    if (((u8 *)fn_80216708())[0] == 0 && selected == 0) transform.x *= lbl_805634E8;
+    if (((u8 *)fn_80216708())[0] == 0 && selected == 0) transform.x *= highlightFadeSeconds;
     pushUIContext((s32 *)&transform);
     s32 height;
     s32 boxSpan;
@@ -1860,7 +1860,7 @@ extern "C" void fn_8021AE18(AnimClock_8021AE18 *clock) {
         f32 initialStep;
         f32 initialTime;
         initialTime = zeroScalar;
-        initialStep = lbl_805634E8;
+        initialStep = highlightFadeSeconds;
         clock->time = initialTime;
         clock->step = initialStep;
     }
@@ -3598,7 +3598,7 @@ extern "C" void paintValueRows(u8 *self) {
     drawWidgetText(self);
     s32 row0Style;
     if (selection != 0) {
-        if (lbl_805634E8 + *(f32 *)(self + 0x260) >= getActiveTimeSeconds())
+        if (highlightFadeSeconds + *(f32 *)(self + 0x260) >= getActiveTimeSeconds())
             row0Style = 2;
         else
             row0Style = 1;
@@ -3606,7 +3606,7 @@ extern "C" void paintValueRows(u8 *self) {
         row0Style = 0;
     }
     if (selection != 0) {
-        if (lbl_805634E8 + *(f32 *)(self + 0x264) >= getActiveTimeSeconds())
+        if (highlightFadeSeconds + *(f32 *)(self + 0x264) >= getActiveTimeSeconds())
             row1Style = 2;
         else
             row1Style = 1;
@@ -3617,13 +3617,13 @@ extern "C" void paintValueRows(u8 *self) {
     s32 row1Art = fn_80211660(1);
     f32 nowSlide0 = getActiveTimeSeconds();
     f32 slideFade0 = oneScalar;
-    f32 slideT0 = ((lbl_805634E8 + *(f32 *)(self + 0x260)) - nowSlide0 - zeroScalar) / lbl_805634E8;
+    f32 slideT0 = ((highlightFadeSeconds + *(f32 *)(self + 0x260)) - nowSlide0 - zeroScalar) / highlightFadeSeconds;
     slideFade0 = (slideFade0 < slideT0) ? slideFade0 : slideT0;
     slideFade0 = (slideFade0 > zeroScalar) ? slideFade0 : zeroScalar;
     slide0 = zeroScalar + slideFade0 * lbl_805634C8;
     f32 nowSlide1 = getActiveTimeSeconds();
     f32 slideFade1 = oneScalar;
-    f32 slideT1 = ((lbl_805634E8 + *(f32 *)(self + 0x264)) - nowSlide1 - zeroScalar) / lbl_805634E8;
+    f32 slideT1 = ((highlightFadeSeconds + *(f32 *)(self + 0x264)) - nowSlide1 - zeroScalar) / highlightFadeSeconds;
     slideFade1 = (slideFade1 < slideT1) ? slideFade1 : slideT1;
     slideFade1 = (slideFade1 > zeroScalar) ? slideFade1 : zeroScalar;
     slide1 = zeroScalar + slideFade1 * lbl_805634C8;
@@ -4866,7 +4866,7 @@ extern "C" void *constructValueSlider(void *self, void *bounds, s32 type, s32 st
     *(s32 *)((u8 *)self + 0x25C) =
         packCellId(*(s32 *)((u8 *)bounds + 8),
                     *(s32 *)((u8 *)bounds + 0xC));
-    timeOffset = getActiveTimeSeconds() - lbl_805634E8;
+    timeOffset = getActiveTimeSeconds() - highlightFadeSeconds;
     *(f32 *)((u8 *)self + 0x264) = timeOffset;
     *(f32 *)((u8 *)self + 0x260) = timeOffset;
     return self;
@@ -4924,7 +4924,7 @@ extern "C" void fn_802200AC(void *arg0) {
     if (mode2 != 0 && *mode2 == *(s32 *)((u8 *)arg0 + 0x25C))
         check = 1;
     if (check != 0) {
-        if (lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x260) > getActiveTimeSeconds())
+        if (highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x260) > getActiveTimeSeconds())
             enabled = 2;
         else
             enabled = 1;
@@ -4936,7 +4936,7 @@ extern "C" void fn_802200AC(void *arg0) {
     if (mode3 != 0 && *mode3 == *(s32 *)((u8 *)arg0 + 0x25C))
         check2 = 1;
     if (check2 != 0) {
-        if (lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x264) > getActiveTimeSeconds())
+        if (highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x264) > getActiveTimeSeconds())
             stateB = 2;
         else
             stateB = 1;
@@ -4945,13 +4945,13 @@ extern "C" void fn_802200AC(void *arg0) {
     }
     f32 timeA = getActiveTimeSeconds();
     f32 cA = oneScalar;
-    f32 tA = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x260)) - timeA - zeroScalar) / lbl_805634E8;
+    f32 tA = ((highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x260)) - timeA - zeroScalar) / highlightFadeSeconds;
     cA = (cA < tA) ? cA : tA;
     cA = (cA > zeroScalar) ? cA : zeroScalar;
     height = zeroScalar + cA * lbl_805634C8;
     f32 timeB = getActiveTimeSeconds();
     f32 cB = oneScalar;
-    f32 tB = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - zeroScalar) / lbl_805634E8;
+    f32 tB = ((highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - zeroScalar) / highlightFadeSeconds;
     cB = (cB < tB) ? cB : tB;
     cB = (cB > zeroScalar) ? cB : zeroScalar;
     progress = zeroScalar + cB * lbl_805634C8;
@@ -6767,7 +6767,7 @@ struct MenuSoundList {
 };
 
 // Unmutes the sound of the row the cursor is on and mutes every other row's.
-// zeroScalar is 0.0 and lbl_805634E8 is 0.3: mode 2 switches the sounds at
+// zeroScalar is 0.0 and highlightFadeSeconds is 0.3: mode 2 switches the sounds at
 // once, any other mode fades them over 0.3 (see fn_80219358 / fn_802193C8).
 #pragma push
 #pragma processor 750
@@ -6778,12 +6778,12 @@ extern "C" void fn_802238D0(MenuSoundList *list, s32 mode) {
     while (row < fn_802237E8(list)) {
         if (row == *list->selected) {
             if (mode == 2) level = zeroScalar;
-            else level = lbl_805634E8;
+            else level = highlightFadeSeconds;
             soundMgr = list->soundMgr;
             fn_80218968(soundMgr, fn_802237F0((s32)list, row), level);
         } else {
             if (mode == 2) level = zeroScalar;
-            else level = lbl_805634E8;
+            else level = highlightFadeSeconds;
             soundMgr = list->soundMgr;
             fn_8021889C(soundMgr, fn_802237F0((s32)list, row), level);
         }
@@ -8660,7 +8660,7 @@ extern "C" void *fn_80227244(void *object, s32 shouldFree) {
 }
 
 extern "C" f32 floatHalf;
-extern "C" f32 lbl_805634E8;
+extern "C" f32 highlightFadeSeconds;
 extern "C" f32 lbl_805634FC;
 extern "C" f32 lbl_80563560;
 #pragma dont_inline off
