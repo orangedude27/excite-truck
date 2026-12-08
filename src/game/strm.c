@@ -58,7 +58,7 @@ int findStreamEntryBySector(int sector) {
 }
 #pragma scheduling on
 extern int stricmp(const char *, const char *);
-extern int fn_802E37C4(int);
+extern int getFileSize(int); /* byte size of the open file */
 #pragma scheduling invalid_target
 /* Find the stream entry for a file name, registering a new entry (name, sector
  * range and byte size) when the file is not loaded yet; returns the entry index
@@ -102,7 +102,7 @@ copy_start:
     if ((signed char)c != 0)
         goto dec;
 done:
-    size = fn_802E37C4(fileIndex);
+    size = getFileSize(fileIndex);
     blocks = bytesToSectors(size);
     *(int *)entry = sStreamNextSector;
     sStreamNextSector += blocks;
