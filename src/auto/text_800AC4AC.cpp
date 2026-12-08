@@ -7925,26 +7925,26 @@ retryCheck:
 extern "C" s32 setFatEntry32NoPage(void *volume, s32 cluster, s32 value) {
     u8 *vol = (u8 *)volume;
     u32 entry;
-    u32 entryByte = (u32)cluster << 2;
-    u32 sector = (u16)(VF_VOL_FAT_FIRST_SECTOR(vol) + (entryByte >> VF_VOL_SECTOR_SHIFT(vol)));
-    u16 offset = (u16)(entryByte & (VF_VOL_SECTOR_SIZE(vol) - 1));
-    u16 copy;
-    s32 saved;
+    u32 entryOffset = (u32)cluster << 2;
+    u32 sector = (u16)(VF_VOL_FAT_FIRST_SECTOR(vol) + (entryOffset >> VF_VOL_SECTOR_SHIFT(vol)));
+    u16 offset = (u16)(entryOffset & (VF_VOL_SECTOR_SIZE(vol) - 1));
+    u16 fatCopy;
+    s32 firstError;
     s32 result = VFiPFCACHE_ReadPage(volume, &entry, sector, offset, 4);
     if (result != 0)
         return result;
-    saved = 0;
+    firstError = 0;
     entry = VF_SWAP32(entry);
     entry &= VF_FAT32_RESERVED_MASK;
     entry |= (u32)(value & VF_FAT32_CLUSTER_MASK);
     entry = VF_SWAP32(entry);
-    for (copy = 0; copy < VF_VOL_FAT_COUNT(vol); copy++) {
+    for (fatCopy = 0; fatCopy < VF_VOL_FAT_COUNT(vol); fatCopy++) {
         result = VFiPFCACHE_WritePage(volume, &entry, sector, offset, 4);
-        if (result != 0 && saved == 0)
-            saved = result;
+        if (result != 0 && firstError == 0)
+            firstError = result;
         sector += VF_VOL_FAT_SECTOR_STEP(vol);
     }
-    return saved;
+    return firstError;
 }
 
 /* VFiPFFAT_SetEntry32Page: writes `entryValue`, a 28-bit cluster number, into
