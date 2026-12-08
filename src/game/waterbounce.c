@@ -313,7 +313,7 @@ extern int fn_801796C4(void);
 extern int hasSelectedTrackMusicSong(void);
 extern int hasNoSelectedTrackMusicSong(void);
 extern void fn_8020C910(float);
-extern int fn_802BF4F0(void);
+extern int isSplashSystemActive(void);
 extern float getWaterSurfaceY(float, float);
 extern float PSVECMag(void *);
 extern float PSVECDotProduct(void *, void *);
@@ -364,7 +364,7 @@ extern "C" int fn_801796C4(void);
 extern "C" int hasSelectedTrackMusicSong(void);
 extern "C" int hasNoSelectedTrackMusicSong(void);
 extern "C" void fn_8020C910(float);
-extern "C" int fn_802BF4F0(void);
+extern "C" int isSplashSystemActive(void);
 extern "C" float getWaterSurfaceY(float, float);
 extern "C" float PSVECMag(void *);
 extern "C" float PSVECDotProduct(void *, void *);
@@ -644,7 +644,7 @@ void *__repair_phase_truck;
             p += 0x74;
         } while (eq < 4);
         s34 = *(void **)((char *)arg0 + 0x34);
-        if (s34 != 0 && fn_802BF4F0() != 0) {
+        if (s34 != 0 && isSplashSystemActive() != 0) {
             if (isHit != 0) {
                 truck = *(void **)((char *)arg0 + 4);
                 t = lbl_805633C8 * *(float *)((char *)truck + 0x25D4);
@@ -676,13 +676,13 @@ void *__repair_phase_truck;
             }
         }
         s38 = *(void **)((char *)arg0 + 0x38);
-        if (s38 != 0 && fn_802BF4F0() != 0 && isHit != 0 && *(unsigned char *)((char *)arg0 + 0x70) == 0) {
+        if (s38 != 0 && isSplashSystemActive() != 0 && isHit != 0 && *(unsigned char *)((char *)arg0 + 0x70) == 0) {
             *(unsigned char *)((char *)s38 + 0x49) = 1;
             *(unsigned char *)((char *)s38 + 0x4B) = 0;
             *(unsigned char *)((char *)s38 + 0x4A) = 0;
         }
         s3c = *(void **)((char *)arg0 + 0x3C);
-        if (s3c != 0 && fn_802BF4F0() != 0 && *(unsigned char *)((char *)arg0 + 0x70) != 0 && isHit == 0 && sCurrentGameTime > lbl_80563380) {
+        if (s3c != 0 && isSplashSystemActive() != 0 && *(unsigned char *)((char *)arg0 + 0x70) != 0 && isHit == 0 && sCurrentGameTime > lbl_80563380) {
             *(unsigned char *)((char *)s3c + 0x49) = 1;
             *(unsigned char *)((char *)s3c + 0x4B) = 0;
             *(unsigned char *)((char *)s3c + 0x4A) = 0;

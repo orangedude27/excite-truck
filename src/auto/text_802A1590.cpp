@@ -169,7 +169,7 @@ extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3D3C(void *, DummyReceiver_802A3314 *);
 extern "C" void fn_80287B38(void *);
 extern "C" f32 readFrameTime(void);
-extern "C" int fn_802BF4F0(void);
+extern "C" int isSplashSystemActive(void);
 extern "C" f32 getWaterSurfaceY(void);
 extern "C" float __fabsf(float);
 __declspec(section ".data") extern f32 lbl_80558DC4;
@@ -469,7 +469,7 @@ extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
                         s32 terrainIndex = *(s32*)((char*)wheelTrail + 0xA8);
                         if (terrainIndex >= 0 && terrainIndex < 8 &&
                             ((void**)&lbl_804BCF88)[terrainIndex] != 0 &&
-                            (fn_802BF4F0() == 0 || *(f32*)((char*)wheelTrail + 0x80) > getWaterSurfaceY())) {
+                            (isSplashSystemActive() == 0 || *(f32*)((char*)wheelTrail + 0x80) > getWaterSurfaceY())) {
                             ((TrailHandler*)((void**)&lbl_804BCF88)[*(s32*)((char*)wheelTrail + 0xA8)])->emit(carEntries, wheelIndex);
                         }
                     }
@@ -678,7 +678,7 @@ extern "C" void fn_802A1F88(void *arg0) {
 loop_body:
     {
         void *obj = GetCarSnapshot(i);
-        if (fn_802BF4F0() != 0) {
+        if (isSplashSystemActive() != 0) {
             register s32 active;
             register s32 j;
             f32 threshold;

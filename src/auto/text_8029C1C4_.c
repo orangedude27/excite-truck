@@ -61,7 +61,7 @@ extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
 extern void fn_8029C664(void);
-extern int fn_802BF4F0(void);
+extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
@@ -77,7 +77,7 @@ void fn_8029C1C4(void) {
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
     fn_8029C570(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); fn_8029C664();
-    if (fn_802BF4F0() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
+    if (isSplashSystemActive() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
     fn_80287B38(waterSplashCallback);
 }
 
@@ -199,7 +199,7 @@ typedef struct NearObject {
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
    and still flagged is reported to each 3D water pool (waterPools,
    numWaterPools of them) and to each shallow water area (shallowWaterAreas,
-   numShallowWaterAreas of them); when the splash effect system is up (fn_802BF4F0)
+   numShallowWaterAreas of them); when the splash effect system is up (isSplashSystemActive)
    splash particles are also emitted from the object (emitWaterSplashes).
    Nothing happens while the frame time is zero (game standing still). */
 void waterSplashCallback(void *records, int recordCount) {
@@ -207,7 +207,7 @@ void waterSplashCallback(void *records, int recordCount) {
     extern void WaterPool_VehicleSplash(int, void **);
     extern void fn_8029EA34(void *, void **);
     extern void emitWaterSplashes(void *);
-    extern int fn_802BF4F0(void);
+    extern int isSplashSystemActive(void);
     extern int numWaterPools, numShallowWaterAreas;
     extern int waterPools[], shallowWaterAreas[];
     extern float lbl_80558DC4, maxSplashDistance, minSplashSpeed;
@@ -239,7 +239,7 @@ void waterSplashCallback(void *records, int recordCount) {
                     fn_8029EA34((void *)shallowWaterAreas[shallow], (void **)record);
                     shallow++;
                 }
-                if (fn_802BF4F0() != 0) {
+                if (isSplashSystemActive() != 0) {
                     emitWaterSplashes(record->object);
                 }
             }
@@ -527,7 +527,7 @@ extern "C" void fn_8029CBA0(void) {
         var_r31 = obj->get((void *)&lbl_80349698, var_r31);
         var_f31 = obj->get2(&lbl_8055CAD0, var_f31);
     }
-    if (fn_802BF4F0() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
+    if (isSplashSystemActive() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
         register float zero, high, scale, low, far;
         register int two, five;
         register unsigned short size;
@@ -1305,7 +1305,7 @@ extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
 extern void fn_8029C664(void);
-extern int fn_802BF4F0(void);
+extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
@@ -1998,7 +1998,7 @@ extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
 extern void fn_8029C664(void);
-extern int fn_802BF4F0(void);
+extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
