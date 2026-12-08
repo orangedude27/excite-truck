@@ -1208,6 +1208,16 @@ extern double lbl_80560A48, lbl_80560A50, lbl_80560A58, lbl_80560A60, lbl_80560A
 #define atan_negone   lbl_80560A68 /* -1.0 */
 #pragma push
 #pragma opt_propagation off
+/*
+ * atan(x): arc tangent in radians (MSL/fdlibm e_atan.c).
+ * For |x| >= 7/16 the argument is first folded by one of four identities
+ * (id 0..3: (2x-1)/(2+x), (x-1)/(x+1), (x-1.5)/(1+1.5x), -1/x) down to a
+ * value below 7/16; the result is atanhi[id] plus a polynomial correction.
+ * atan(z) ~ z - z*(s1+s2), where the minimax coefficients aT are split into
+ * the even powers (s1, in z) and the odd powers (s2, in z*z); atanhi/atanlo
+ * carry the folded angle back to nearly full precision, and folding through
+ * FORCE_EVAL keeps the rounded intermediate from being kept in a register.
+ */
 double atan(double x) {
     static const double atanhi[] = {
         4.63647609000806093515e-01,
@@ -1236,32 +1246,32 @@ double atan(double x) {
     };
     double w, s1, s2, z;
     int ix, hx, id;
-    hx = __HI(x);
-    ix = hx & 0x7fffffff;
-    if (ix >= 0x44100000) {
+    hx = __HI(x);                       /* high word of x */
+    ix = hx & 0x7fffffff;               /* high word of |x| */
+    if (ix >= 0x44100000) {             /* |x| >= 2^66 */
         if (ix > 0x7ff00000 || (ix == 0x7ff00000 && (__LO(x) != 0)))
-            return x + x;
-        if (hx > 0) return atanhi[3] + atanlo[3];
-        else        return -atanhi[3] - atanlo[3];
+            return x + x;                           /* NaN */
+        if (hx > 0) return atanhi[3] + atanlo[3];   /* atan(+inf) = +pi/2 */
+        else        return -atanhi[3] - atanlo[3];  /* atan(-inf) = -pi/2 */
     }
-    if (ix < 0x3fdc0000) {
-        if (ix < 0x3e200000) {
-            if (lbl_80560A48 + x > lbl_80560A50) return x;
+    if (ix < 0x3fdc0000) {              /* |x| < 7/16: no folding needed */
+        if (ix < 0x3e200000) {          /* |x| < 2^-27: atan(x) ~ x */
+            if (atan_tiny + x > atan_one) return x;
         }
         id = -1;
     } else {
         x = __fabs(x);
-        if (ix < 0x3ff30000) {
-            if (ix < 0x3fe60000) {
-                id = 0; x = (lbl_80560A58 * x - lbl_80560A50) / (lbl_80560A58 + x); FORCE_EVAL(x);
-            } else {
-                id = 1; x = (x - lbl_80560A50) / (lbl_80560A50 + x); FORCE_EVAL(x);
+        if (ix < 0x3ff30000) {          /* |x| < 1.1875 */
+            if (ix < 0x3fe60000) {      /* 7/16 <= |x| < 11/16 */
+                id = 0; x = (atan_two * x - atan_one) / (atan_two + x); FORCE_EVAL(x);
+            } else {                    /* 11/16 <= |x| < 19/16 */
+                id = 1; x = (x - atan_one) / (atan_one + x); FORCE_EVAL(x);
             }
         } else {
-            if (ix < 0x40038000) {
-                id = 2; x = (x - lbl_80560A60) / (lbl_80560A50 + lbl_80560A60 * x); FORCE_EVAL(x);
-            } else {
-                id = 3; x = lbl_80560A68 / x; FORCE_EVAL(x);
+            if (ix < 0x40038000) {      /* |x| < 2.4375 */
+                id = 2; x = (x - atan_1p5) / (atan_one + atan_1p5 * x); FORCE_EVAL(x);
+            } else {                    /* 2.4375 <= |x| < 2^66 */
+                id = 3; x = atan_negone / x; FORCE_EVAL(x);
             }
         }
     }
@@ -1269,7 +1279,7 @@ double atan(double x) {
     w = z * z;
     s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));
     s2 = w * (aT[1] + w * (aT[3] + w * (aT[5] + w * (aT[7] + w * aT[9]))));
-    if (id < 0) return x - x * (s1 + s2);
+    if (id < 0) return x - x * (s1 + s2);           /* no folding: direct series */
     else {
         z = atanhi[id] - ((x * (s1 + s2) - atanlo[id]) - x);
         return (hx < 0) ? -z : z;
