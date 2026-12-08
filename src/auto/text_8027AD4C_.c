@@ -32,7 +32,7 @@ extern int fn_80204BB4(const char *);
 extern long fn_8027D0E0(long);
 extern long fn_8027D068(long);
 extern void fn_8027D158(long, char *, long);
-long fn_8000DA10(void);
+long getCurrentIdentSlot(void);
 void *fn_8001BB58(long, long, long, long);
 long operatorNew(long, char *);
 void *fn_8027C41C(void *, long);
@@ -154,7 +154,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
         *(char *)(a0 + 0x10) = fn_8027CEC4((long)name);
         *(char *)(a0 + 0x11) = fn_8027CE4C((long)name);
         *(char *)(a0 + 0x12) = fn_8027CF3C((long)name);
-        res = fn_8001BB58(fn_8000DA10(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
+        res = fn_8001BB58(getCurrentIdentSlot(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
         if (res != 0) {
             *(long *)(a0 + 0x34) = *(long *)((char *)res + 4);
             *(unsigned char *)(a0 + 0x38) = 1;
@@ -623,7 +623,7 @@ void fn_8027B77C(void) {
 /* RealName: GetPlayerGroupSlot_8027B834 */
 void *fn_8027B834(void *slotIndex) {
     /* Return the slot at the given index within the current player's group block. */
-    return lbl_804A4380 + fn_8000DA10() * 0x3B10 + (long)slotIndex * 0xBD0;
+    return lbl_804A4380 + getCurrentIdentSlot() * 0x3B10 + (long)slotIndex * 0xBD0;
 }
 
 #pragma scheduling on
@@ -632,7 +632,7 @@ void *fn_8027B834(void *slotIndex) {
 #pragma scheduling invalid_target
 /* Returns the slot at index `slotIndex` within the current player's 0x3B10-byte block in lbl_804A4380, offset by 0x2370. */
 void *fn_8027B878(long slotIndex) {
-    long playerOffset = fn_8000DA10() * 0x3B10;
+    long playerOffset = getCurrentIdentSlot() * 0x3B10;
     char *playerBase = lbl_804A4380 + playerOffset;
     long slotOffset = slotIndex * 0xBD0;
     playerBase += slotOffset;
@@ -652,7 +652,7 @@ void fn_8027B8C0(void* groupIndex) {
  * against the *current* player, so this temporarily makes `player` current,
  * runs the check, and then restores the previously current player. */
 long fn_8027B8E4(void *groupIndex, long player) {
-#define CurrentPlayer fn_8000DA10
+#define CurrentPlayer getCurrentIdentSlot
 #define SetCurrentPlayer selectIdentSlot
 #define CurrentPlayerGroupList fn_8027B834
 #define AreAllEntriesValid fn_8027BAB8
@@ -671,7 +671,7 @@ long fn_8027B8E4(void *groupIndex, long player) {
 #pragma dont_inline reset
 
 void fn_8027B94C(void *groupIndex) {
-#define CurrentPlayer fn_8000DA10
+#define CurrentPlayer getCurrentIdentSlot
 #define AreAllPlayerGroupEntriesValid fn_8027B8E4
     /* Validate every entry of the current player's primary group list at groupIndex (result passes through r3 to callers). */
     AreAllPlayerGroupEntriesValid(groupIndex, CurrentPlayer());
@@ -687,7 +687,7 @@ void fn_8027B94C(void *groupIndex) {
 long fn_8027B984(void *listIndex, long player) {
     long savedPlayer;
     long allValid;
-    savedPlayer = fn_8000DA10();
+    savedPlayer = getCurrentIdentSlot();
     selectIdentSlot(player);
     allValid = fn_8027BAB8(fn_8027B878((long)listIndex));
     selectIdentSlot(savedPlayer);
@@ -696,7 +696,7 @@ long fn_8027B984(void *listIndex, long player) {
 #pragma dont_inline reset
 
 void fn_8027B9EC(void *listIndex) {
-#define CurrentPlayer fn_8000DA10
+#define CurrentPlayer getCurrentIdentSlot
 #define AreAllPlayerEntriesValid fn_8027B984
     /* Validate every entry of the current player's secondary list at listIndex (result passes through r3 to callers). */
     AreAllPlayerEntriesValid(listIndex, CurrentPlayer());
@@ -784,7 +784,7 @@ extern "C" long fn_8027BAB8(void *list) {
         while (innerIndex < inner->count()) {
             item = (Item *)inner->item(innerIndex);
             key = item->id();
-            resource = fn_8001BB58(fn_8000DA10(), key, slotIndex, 0);
+            resource = fn_8001BB58(getCurrentIdentSlot(), key, slotIndex, 0);
             if (resource != 0) {
                 if (clampToSize != 0) {
                     size = ((SizedItem *)item)->size();
@@ -943,7 +943,7 @@ void fn_8027BF38(void) {
         col = 0;
         while (col < getContestSlotCount()) {
             ((long (*)(float, long, long, long, long, long, long))fn_8001BBB4)(
-                lbl_805641F0, fn_8000DA10(), col, row, (long)&lbl_8055C768, 0x1F4, 0);
+                lbl_805641F0, getCurrentIdentSlot(), col, row, (long)&lbl_8055C768, 0x1F4, 0);
             col++;
         }
         row++;
@@ -1351,7 +1351,7 @@ extern "C" long fn_8027C650(void *contest) {
     char gradeInfo[0x18];
 
     /* Check whether the contest's current grade meets the grade-table requirement. */
-    resource = fn_8001BB58(fn_8000DA10(), *(long *)((char *)contest + 4), contextValue, 0);
+    resource = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contest + 4), contextValue, 0);
     if (resource != 0) {
         gradeId = getDifficultyProperty(lbl_80347AB0,
                               *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
@@ -1372,7 +1372,7 @@ long fn_8027C71C(void *event) {
     long flag;
 
     contextValue = fn_8027D1F4();
-    result = fn_8001BB58(fn_8000DA10(), *(long *)((char *)event + 4), contextValue, 0);
+    result = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)event + 4), contextValue, 0);
     flag = 0;
     if (result != 0 && *(long *)((char *)result + 8) == 0) {
         flag = 1;
@@ -1509,7 +1509,7 @@ done:
 
 #pragma cplusplus on
 extern "C" long fn_8027D1F4(void);
-extern "C" long fn_8000DA10(void);
+extern "C" long getCurrentIdentSlot(void);
 extern "C" void *fn_8001BB58(long, long, long, long);
 extern "C" long fn_8001D7EC(void);
 #pragma cplusplus on
@@ -1529,7 +1529,7 @@ extern "C" long fn_8027CA1C(void *contestEvent) {
     void *contestRecord;
 
     contextValue = fn_8027D1F4();
-    contestRecord = fn_8001BB58(fn_8000DA10(), *(long *)((char *)contestEvent + 4),
+    contestRecord = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contestEvent + 4),
                                 contextValue, 0);
     gradeMet = 0;
     if (contestRecord != 0) {
@@ -1547,7 +1547,7 @@ long fn_8027CAB4(void *event) {
     long flag;
 
     value = fn_8027D1F4();
-    result = fn_8001BB58(fn_8000DA10(), *(long *)((char *)event + 4), value, 0);
+    result = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)event + 4), value, 0);
     flag = 0;
     if (result != 0 && *(long *)((char *)result + 8) == 0) {
         flag = 1;
@@ -1676,7 +1676,7 @@ void fn_8027CCB4(long arg0, long arg1, long arg2, long arg3) {
         if (savedMode != 0x134) fn_80012794();
         fn_80012790(0x130);
     }
-    savedContext = fn_8000DA10();
+    savedContext = getCurrentIdentSlot();
     if (savedContext != arg1) selectIdentSlot(arg1);
     fn_8027C59C(arg2);
     fn_8027B2F8(arg0, &lbl_80347B4C, 1);
@@ -1703,7 +1703,7 @@ void fn_8027CD80(long arg0, long arg1, long arg2, long arg3) {
         if (temp_r3 != 0x134) fn_80012794();
         fn_80012790(0x130);
     }
-    temp_r3_2 = fn_8000DA10();
+    temp_r3_2 = getCurrentIdentSlot();
     if (temp_r3_2 != arg1) selectIdentSlot(arg1);
     fn_8027C59C(arg2);
     fn_8027B2F8(arg0, &lbl_80347B5C, 1);

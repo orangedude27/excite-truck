@@ -13,7 +13,7 @@ extern int fn_802E8D84(void);
 extern void fn_802E7128(void);
 void releaseFontBlock(void *);
 void fn_80128668(void *);
-int fn_8000DA10(void);
+int getCurrentIdentSlot(void);
 int fn_8000DB34(int);
 int fn_8000DB8C(int);
 int fn_8000DBAC(int);
@@ -91,7 +91,7 @@ void fn_8024C464(void) {
     int stateActive = 2;
     do {
         boundedSprintf(nameBuf, 0x12, lbl_8055C018, fn_8000DB34(slot));
-        if (fn_8000DBAC(slot) == 0 && slot == fn_8000DA10()) {
+        if (fn_8000DBAC(slot) == 0 && slot == getCurrentIdentSlot()) {
             if (fn_8000DB8C(slot) != 0)
                 *stateBuf = stateActive;
             else
@@ -180,7 +180,7 @@ void fn_8024C628(void) {
     int activeIndex;
 
     /* Update menu item states for 4 players based on completion, and select the active one. */
-    currentPlayer = fn_8000DA10();
+    currentPlayer = getCurrentIdentSlot();
     playerIndex = 0;
     menuOffset = 0;
     for (; playerIndex < 4; ++playerIndex) {
@@ -458,7 +458,7 @@ extern unsigned char lbl_8055F2D0;
 int fn_80214B44(int);
 int fn_80214CB4(void);
 // For each of the 4 per-slot flags in lbl_8055F2D0, if clear calls fn_80214B44(slot+1),
-// then calls fn_8000DA10 and fn_80214CB4.
+// then calls getCurrentIdentSlot and fn_80214CB4.
 void fn_8024CBF4(void) {
     unsigned char *p = &lbl_8055F2D0;
     int i = 0;
@@ -468,7 +468,7 @@ void fn_8024CBF4(void) {
         i++;
         p++;
     } while (i < 4);
-    fn_8000DA10();
+    getCurrentIdentSlot();
     fn_80214CB4();
 }
 

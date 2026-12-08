@@ -29,7 +29,7 @@ extern long gTrackMusicCurrentSong;
 // split_file divides it into the game's real files (file_status shows its range).
   
 extern void *findTrackMusicEntry();
-extern long fn_8000DA10(void);
+extern long getCurrentIdentSlot(void);
 extern long fn_8020F9F4(void);
 extern int stricmp(const char *, const char *);
 // Track-music file list: m_entries is an array of m_count char* song paths
@@ -281,7 +281,7 @@ void fn_8020F730(void)
     long nextIndex5;
     long nextIndex6;
 
-    groupSlots = (char *)getTrackMusicBuffer(fn_8000DA10());
+    groupSlots = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
     slotIndex = 0;
     for (groupIndex = 0; groupIndex < 8; groupIndex++) {
         if ((signed char)groupSlots[4] == 0) {
@@ -328,7 +328,7 @@ void *findTrackMusicEntry(key)
 char *key;
 {
     char *entry;
-    char *entries = (char *)getTrackMusicBuffer(fn_8000DA10());
+    char *entries = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
     long index = 0;
     entry = entries;
     for (;;) {
@@ -610,7 +610,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
         fn_8020FDE4(0, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
         if ((unsigned char)RESET_ON_OFF != 0) {
-            TrackMusic_clearContext(0, fn_8000DA10());
+            TrackMusic_clearContext(0, getCurrentIdentSlot());
         }
     } else if (request == -1) {
         audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
@@ -618,7 +618,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
         fn_8020FDE4(1, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
         if ((unsigned char)RESET_ON_RANDOM != 0) {
-            TrackMusic_clearContext(1, fn_8000DA10());
+            TrackMusic_clearContext(1, getCurrentIdentSlot());
         }
     } else {
         songIndex = request + PAGE * SONGS_PER_PAGE;
@@ -821,49 +821,53 @@ void fn_80210510(float volume) {
 void trackMusicSetSlotStates(int slotState) {
     switch (slotState) {
     case 0:
-        TrackMusic_clearContext(0, fn_8000DA10());
+        TrackMusic_clearContext(0, getCurrentIdentSlot());
         break;
     case 1:
-        TrackMusic_clearContext(1, fn_8000DA10());
+        TrackMusic_clearContext(1, getCurrentIdentSlot());
         break;
     case 2:
         break;
     }
 }
 
-#pragma push
-#pragma opt_strength_reduction off
+#pragma opt_dead_assignments off
 long fn_80210570(void) {
     long val = 3;
-    char *ptr = (char *)getTrackMusicBuffer(fn_8000DA10());
+    char *ptr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
     long i;
-    long ctr;
-    long k;
-    for (i = 0, ctr = 0; ctr < 16; ctr++, i += 3) {
-        for (k = 0; k < 1; k++) {
+    long j;
+
+    for (i = 0; i < 48; i += 3) {
+        for (j = 0; j < 1; j++) {
             if (val == 3) {
                 val = *(long *)(ptr + 0x000);
             } else if (*(long *)(ptr + 0x000) != val) {
                 return 2;
             }
+
             if (val == 3) {
                 val = *(long *)(ptr + 0x064);
             } else if (*(long *)(ptr + 0x064) != val) {
                 return 2;
             }
+
             if (val == 3) {
                 val = *(long *)(ptr + 0x0C8);
             } else if (*(long *)(ptr + 0x0C8) != val) {
                 return 2;
             }
+
             if (val == 3) {
                 val = *(long *)(ptr + 0x12C);
             } else if (*(long *)(ptr + 0x12C) != val) {
                 return 2;
             }
         }
+
         ptr += 0x190;
     }
+
     switch (val) {
     case 0:
         return 0;
@@ -875,7 +879,6 @@ long fn_80210570(void) {
         return 0;
     }
 }
-#pragma pop
 /* Per-frame track-music update: load any unloaded song bank, rebuild the song
  * list when the dash's song count changes, and while a song is selected hand
  * it to the music system when nothing is on hold and the race is outside the
@@ -959,7 +962,7 @@ struct Dummy_80210904 {
       virtual void f1(long);
   };
 #pragma cplusplus off
-extern long fn_8000DA10(void);
+extern long getCurrentIdentSlot(void);
 extern long lbl_8033C9BC[];
 extern long lbl_8033C9C8[];
 extern long lbl_8055EED4;

@@ -1275,7 +1275,7 @@ void fn_8001D298(s32 contextIndex) {
     /* Save the current context index, switch to contextIndex, run its finalize step,
        then restore the previous context. */
     s32 savedContextIndex;
-    savedContextIndex = fn_8000DA10();
+    savedContextIndex = getCurrentIdentSlot();
     selectIdentSlot(contextIndex);
     fn_8000DB18();
     selectIdentSlot(savedContextIndex);

@@ -106,7 +106,7 @@ extern void *destroyObjectWithChildren(void *, s32);
 extern void *fn_8016C29C(void *, int);
 extern int fn_8016C25C(int, int);
 extern f32 lbl_80561984;
-extern int fn_8000DA10();
+extern int getCurrentIdentSlot();
 typedef struct { s32 w[12]; } Blk8016C768;
 // A fixed array of same-sized entries, built by fn_8016CD68/fn_8016C768: the
 // entries come from operatorNewArray(count * entrySize + 0x10) and the runtime's
@@ -1068,7 +1068,7 @@ extern char lbl_803308A0[];
  * then return the entry. */
 void *initPlayerdataEntry(void *entry, s32 index) {
     *(s32 *)((u8 *)entry + 4) = index;
-    fn_8000DA10();
+    getCurrentIdentSlot();
     *(f32 *)((u8 *)entry + 0xC) = lbl_80561980;
     return entry;
 }
@@ -1401,7 +1401,7 @@ outer_check:
     if (setIndex < LIST_COUNT(setList)) goto outer_setup;
 }
 #pragma use_lmw_stmw on
-int fn_8000DA10();
+int getCurrentIdentSlot();
 #pragma cplusplus on
 extern "C" char gRingChallengeMasterVtbl[];
 extern "C" char gRingChallengeControllerVtbl[];
@@ -1428,7 +1428,7 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
   itemIndex = 0; itemOffset = 0;
   while (itemIndex < ((List *)master)->count) {
    object = *(VObj **)((u8 *)((List *)master)->items + itemOffset);
-   if (object != 0) { fn_8000DA10(); fn_80128668(object); }
+   if (object != 0) { getCurrentIdentSlot(); fn_80128668(object); }
    itemOffset += 4; itemIndex += 1;
   }
   gRingChallengeMaster = 0; shutdownModelSubsystem();

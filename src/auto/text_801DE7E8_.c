@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 __declspec(section ".data") extern int lbl_80339570;
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(int, int*, int*);
 extern int gPopupSoundIndex;
 extern void *getQuietValueFile(void *);
@@ -285,7 +285,7 @@ extern "C" void fn_801DEC18(void) {
     unsigned int j;
     void *obj;
 
-    LoadIntOptionValue(fn_8000DA10() + 0xC, (int *)(base + 0xC0), &gPopupsSeen);
+    LoadIntOptionValue(getCurrentIdentSlot() + 0xC, (int *)(base + 0xC0), &gPopupsSeen);
     name = base + 0xCC;
     h = (Handle *)getQuietValueFile(name);
     lbl_8055E9E4 = (int)h;
@@ -410,7 +410,7 @@ extern "C" void shutdownPopups(void) {
     }
     clearValue = 0;
     gPopupId = clearValue;
-    setIntOption(fn_8000DA10() + 0xC, (int)&lbl_80339570, gPopupsSeen);
+    setIntOption(getCurrentIdentSlot() + 0xC, (int)&lbl_80339570, gPopupsSeen);
     gPopupsSeen = clearValue;
 }
 #pragma cplusplus reset
@@ -421,7 +421,7 @@ void fn_801DEF98(void) {
 #define sPopupsSeenFlags gPopupsSeen
 #define sPopupQueueIndex gPopupQueueIndex
 #define sPopupQueue      gPopupQueue
-#define GetSaveDataBase  fn_8000DA10
+#define GetSaveDataBase  getCurrentIdentSlot
 #define LoadIntOption    LoadIntOptionValue
     extern char lbl_80339570_arr[];
     int *popupsSeenKey = (int *)lbl_80339570_arr;
@@ -476,7 +476,7 @@ extern int GetRacerCount(void);
 extern int setSoundGroupVolume(int, float);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void Sound_start(void);
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(int, int*, int*);
 /* Return nonzero while a popup is being shown (gPopupId holds the active popup id, 0 when none). */
 int fn_801DF060(void) {
@@ -646,7 +646,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned long long KERNEL_GetTimeUs(int);
 extern void LoadFloatOption(int, int *, float *);
 extern int lbl_80339570;
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(int, int*, int*);
 extern int gPopupsSeen;
 extern int gPopupQueueIndex;

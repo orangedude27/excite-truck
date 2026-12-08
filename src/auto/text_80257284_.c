@@ -120,7 +120,7 @@ void fn_80257284(void)
   frame.entries[4].value = (int) p99;
   frame.entries[4].flags = 1;
   frame.entries[4].id = 0;
-  fn_8000DA10((int) p99, (int) p21, (int) p7, (float) 13, &lbl_8055C1D8, &lbl_8055C1E0, &lbl_8055C1E8, &lbl_8055C1F0);
+  getCurrentIdentSlot((int) p99, (int) p21, (int) p7, (float) 13, &lbl_8055C1D8, &lbl_8055C1E0, &lbl_8055C1E8, &lbl_8055C1F0);
   result = fn_8000DB34();
   frame.entries[5].value = result;
   table = (int *) (((char *) (&lbl_802FA5E0)) - 4);
@@ -391,7 +391,7 @@ return_one:
  * Adding count before the modulo keeps negative steps positive. */
 void fn_80257A6C(int *index, int delta, int count) { *index = (*index + (count + delta)) % count; }
 
-int fn_8000DA10(void);
+int getCurrentIdentSlot(void);
 int fn_8001BA74(int);
 void *fn_8001BA6C(void);
 void fn_8001BC38(void *, int, int, int, int);
@@ -448,7 +448,7 @@ void fn_80257A8C(struct UITable *table) {
     do {
         record = fn_8001BA74(row + 1);
         UITable_WriteCell(table, row, 0, fn_8001BA6C(), 0);
-        fn_8001BC38(&recordValue, fn_8000DA10(), record, table->recordSet, 0);
+        fn_8001BC38(&recordValue, getCurrentIdentSlot(), record, table->recordSet, 0);
         if (statValueIsSet(&recordValue) != 0) {
             UITable_WriteCell(table, row, 1, fn_8001BD38(&recordValue, text, 0x14), 0);
         } else {

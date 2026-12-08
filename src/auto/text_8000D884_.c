@@ -116,7 +116,7 @@ check:
     notifyIdentCallbacks(3);
 }
 #pragma pop
-int fn_8000DA10(void) {
+int getCurrentIdentSlot(void) {
     /* Return the currently selected IdentInfo slot (table of 0x18-byte records). */
     #define gIdentInfoSlots identSlots
     return *gIdentInfoSlots;

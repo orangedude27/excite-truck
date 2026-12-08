@@ -37,7 +37,7 @@ extern int fn_8001DA48(void *, int);
 extern float getDifficultyValue(int, int);
 extern int randomInt(int, int);
 extern char *lbl_80558D8C;
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern int fn_8001BA90(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -588,7 +588,7 @@ void drawLoadbackPicture(int arg0) {
 #pragma push
 #pragma scheduling invalid_target
 void fn_800208F0(int arg0, unsigned char *arg1, int arg2) {
-    /* Look up a string/value for arg0 via fn_8001BA90(fn_8000DA10(), arg0, s_stageIndex,
+    /* Look up a string/value for arg0 via fn_8001BA90(getCurrentIdentSlot(), arg0, s_stageIndex,
      * s_difficultyType, -1). If found, copy it with fn_8001BA70; otherwise copy the
      * fallback string at lbl_80558D8C into the output buffer, truncating to arg2. */
     char ch;
@@ -599,7 +599,7 @@ void fn_800208F0(int arg0, unsigned char *arg1, int arg2) {
 
     remaining = arg2;
     dst = arg1;
-    index = fn_8001BA90(fn_8000DA10(), arg0, s_stageIndex, s_difficultyType, -1);
+    index = fn_8001BA90(getCurrentIdentSlot(), arg0, s_stageIndex, s_difficultyType, -1);
     if ((unsigned int)((s32)index + 0x10000) != 0xFFFF) {
         fn_8001BA70(arg0, index, dst, remaining);
         return;
@@ -863,7 +863,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 9:
-          res = fn_8001BB58(fn_8000DA10(), s_stageIndex, s_difficultyType, 0);
+          res = fn_8001BB58(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
         {
           char *d = buf;
           char *s;
@@ -896,7 +896,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 10:
-          res = fn_8001BB58(fn_8000DA10(), s_stageIndex, s_difficultyType, 0);
+          res = fn_8001BB58(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
           if ((res != 0) && ((*((int *) (((char *) res) + 4))) >= 0))
         {
           fn_80130FCC(buf, 0x40, *((int *) (((char *) res) + 4)));
@@ -1159,7 +1159,7 @@ void fn_800216C8(void) {
 }
 extern int s_stageIndex, s_difficultyType;
 extern char *lbl_80558D8C;
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern int fn_8001BA90(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
 #pragma dont_inline on

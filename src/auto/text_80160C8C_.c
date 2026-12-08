@@ -179,7 +179,7 @@ struct TutorialLevel {
 #define CAR_TAG_PLAYER_CAR 0x50434152 /* 'PCAR' */
 #pragma cplusplus off
 
-extern s32 fn_8000DA10(void);
+extern s32 getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(s32, s32, s32 *);
 extern void fn_80160CF4(void);
 extern s32 lbl_8055A0B0;
@@ -739,7 +739,7 @@ test:
 }
 
 void fn_80161618(void) {
-    /* Initialize runtime state: read a base value via fn_8000DA10 and register
+    /* Initialize runtime state: read a base value via getCurrentIdentSlot and register
        it (value+0xC) with LoadIntOptionValue using lbl_8055A0B0/lbl_8055A0B8, clear
        flags, run fn_80160CF4, cache the first item/id from the list at
        lbl_8042FDEC (or clear if count <= 1), then iterate all list items and
@@ -748,7 +748,7 @@ void fn_80161618(void) {
     s32 i;
     s32 value;
     void *item;
-    value = fn_8000DA10();
+    value = getCurrentIdentSlot();
     lbl_8055A0B8 = 1;
     LoadIntOptionValue(value + 0xC, lbl_8055A0B0, &lbl_8055A0B8);
     lbl_8055E2DC = 0;
@@ -790,7 +790,7 @@ void fn_801616FC(void) {
     register s32 index;
     void *item;
 
-    setIntOption(fn_8000DA10() + 0xC, lbl_8055A0B0, lbl_8055A0B8);
+    setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, lbl_8055A0B8);
     itemCount = (s32 *)((u8 *)lbl_8042FDEC + 4);
     index = 0;
     itemOffset = 0;
@@ -1219,7 +1219,7 @@ extern "C" void **fn_80161C94(void) {
 }
 #pragma cplusplus off
 /* Reads the current player's "tutorial_level" option.  The options live in the
-   player's own section (OPTIONS_SECTION_PLAYER0 + the player index fn_8000DA10
+   player's own section (OPTIONS_SECTION_PLAYER0 + the player index getCurrentIdentSlot
    answers with), and LoadIntOptionValue writes the value it is handed back into the
    table when that option isn't in it yet, so an option that was never written
    reads back as the default 1. */
@@ -1227,7 +1227,7 @@ s32 fn_80161D14(void) {
 #define OPT_TUTORIAL_LEVEL lbl_8055A0B0 /* points at the name "tutorial_level" */
 #define OPTIONS_SECTION_PLAYER0 12      /* [PLAYER0]; + player index picks [PLAYER<n>] */
     s32 tutorialLevel;
-    s32 playerIndex = fn_8000DA10();
+    s32 playerIndex = getCurrentIdentSlot();
     tutorialLevel = 1;
     LoadIntOptionValue(playerIndex + OPTIONS_SECTION_PLAYER0, OPT_TUTORIAL_LEVEL, &tutorialLevel);
     return tutorialLevel;
@@ -1280,7 +1280,7 @@ void fn_80161DE4(void) {
     dataSize = fn_801615B4(fn_80161ECC() - 1);
     fn_80161E40(fn_80161ECC() - 1);
     dataSize = (s32)((char *)fn_8016208C() + dataSize);
-    setIntOption(fn_8000DA10() + 0xC, lbl_8055A0B0, dataSize + 1);
+    setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, dataSize + 1);
 }
 
 s32 fn_80161E40(s32 targetValue) {
@@ -1384,7 +1384,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
         index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(label2);
         selection = *(s32 *)((char *)fn_80016544((s32)item) + index * 4 + 0x64);
     }
-    fn_8000DA10();
+    getCurrentIdentSlot();
     ((s32 (*)(s32, s32))fn_800169F8)(fn_8000DB34(), 0);
     fn_80016970(0, (s32)manager, (s32)item, selection);
     lbl_8055A0BC = arg0;

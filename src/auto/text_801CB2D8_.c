@@ -63,7 +63,7 @@ typedef struct {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int isBootOption400Set(void);
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_800167F4(void);
 extern int evaluateIntStat(int);
@@ -435,7 +435,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
         if (c.result) {
             item_1 = operatorNew(0x24, c.base + 0x4C);
             if (item_1) {
-                item_1 = fn_8001C070(item_1, fn_8000DA10(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
+                item_1 = fn_8001C070(item_1, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
             *(void **)c.result = item_1;
             *(void **)((char *)c.result + 4) = lbl_80338024;
@@ -450,13 +450,13 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                     if (c.i == *(s32 *)c.arg1 && c.j == *(s32 *)((char *)c.arg1 + 4)) {
                         continue;
                     }
-                    fn_8001BC38(sp, fn_8000DA10(), c.arg0, c.i, c.j);
+                    fn_8001BC38(sp, getCurrentIdentSlot(), c.arg0, c.i, c.j);
                     if (statValueIsSet(sp)) {
                         if (c.best < 0) {
                             c.best = c.i;
                             c.best2 = c.j;
                         } else {
-                            fn_8001BC38(sp2, fn_8000DA10(), c.arg0, c.best, c.best2);
+                            fn_8001BC38(sp2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                             if (fn_8001BD6C(sp, sp2)) {
                                 c.best = c.i;
                                 c.best2 = c.j;
@@ -468,7 +468,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
             if (c.best >= 0) {
                 item_2 = operatorNew(0x24, c.base + 0x4C);
                 if (item_2) {
-                    item_2 = fn_8001C070(item_2, fn_8000DA10(), c.arg0, c.best, c.best2);
+                    item_2 = fn_8001C070(item_2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                 }
                 *(void **)((char *)c.result + 8) = item_2;
             }
@@ -481,7 +481,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
         if (c.result) {
             item_3 = operatorNew(0x24, c.base + 0x64);
             if (item_3) {
-                item_3 = fn_8001BE94(item_3, fn_8000DA10(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
+                item_3 = fn_8001BE94(item_3, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
             *(void **)c.result = item_3;
             *(void **)((char *)c.result + 4) = lbl_80338010;
@@ -496,13 +496,13 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                     if (c.i == *(s32 *)c.arg1 && c.j == *(s32 *)((char *)c.arg1 + 4)) {
                         continue;
                     }
-                    fn_8001BC38(sp, fn_8000DA10(), c.arg0, c.i, c.j);
+                    fn_8001BC38(sp, getCurrentIdentSlot(), c.arg0, c.i, c.j);
                     if (statValueIsSet(sp)) {
                         if (c.best < 0) {
                             c.best = c.i;
                             c.best2 = c.j;
                         } else {
-                            fn_8001BC38(sp2, fn_8000DA10(), c.arg0, c.best, c.best2);
+                            fn_8001BC38(sp2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                             if (fn_8001BD6C(sp, sp2)) {
                                 c.best = c.i;
                                 c.best2 = c.j;
@@ -514,7 +514,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
             if (c.best >= 0) {
                 item_4 = operatorNew(0x24, c.base + 0x64);
                 if (item_4) {
-                    item_4 = fn_8001BE94(item_4, fn_8000DA10(), c.arg0, c.best, c.best2);
+                    item_4 = fn_8001BE94(item_4, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                 }
                 *(void **)((char *)c.result + 8) = item_4;
             }
@@ -598,7 +598,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     if (*(s32 *)(obj + 8) == 0 || lbl_8055E884 == 0) {
         return;
     }
-    fn_8001BE94(sp8, fn_8000DA10(), 0x20507, key[0], key[1]);
+    fn_8001BE94(sp8, getCurrentIdentSlot(), 0x20507, key[0], key[1]);
     isX = *(s32 *)((u8 *)getContestSlotEntry(key[0]) + 8) == 0x180302;
     s2 = isX ? getLocalizedText(strings + 0x108) : getLocalizedText(strings + 0x120);
     s1 = isX ? getLocalizedText(strings + 0xC4) : getLocalizedText(strings + 0xE0);
@@ -631,10 +631,10 @@ void fn_801CBD48(void *arg0, void *arg1) {
     } else {
         formatTenthsTime(obj + 0x174, 0x14, -lbl_80558DC0[0]);
     }
-    fn_8001BB0C(fn_8000DA10(), key[0], key[1]);
+    fn_8001BB0C(getCurrentIdentSlot(), key[0], key[1]);
     slot = obj + 0x20;
     for (i = 0; i < 5; i++, slot += 0x3C) {
-        s32 *e = (s32 *)((void *(*)(int, s32, s32, s32))fn_8001BB58)(fn_8000DA10(), key[0], key[1], i);
+        s32 *e = (s32 *)((void *(*)(int, s32, s32, s32))fn_8001BB58)(getCurrentIdentSlot(), key[0], key[1], i);
         if (e != 0) {
             formatGroupedInt(slot, 0x14, e[1]);
             STRNCPY_801CBD48(slot + 0x14, e[2] != -1 ? __AXGetStackHead(e[2]) : lbl_8055AB30, 0x14);
@@ -645,7 +645,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
             formatTenthsTime(slot + 0x28, 0x14, -lbl_80558DC0[0]);
         }
     }
-    STRNCPY_801CBD48(obj + 0x264, fn_8000DB34(fn_8000DA10()), 0x12);
+    STRNCPY_801CBD48(obj + 0x264, fn_8000DB34(getCurrentIdentSlot()), 0x12);
     valid = 0;
     idx = *(s32 *)((u8 *)lbl_8055E884 + 0x2B4);
     if ((int)idx >= 0 && (u32)idx < 5) {
@@ -1147,7 +1147,7 @@ second_loop:
     object = fn_801EA9A0(i);
     if (*(s32 *)((u8 *)object + 0x44) == 0x50) {
         ((int (*)(s32, s32, s32, void *, s32, s32, f32))fn_8001BBB4)(
-            fn_8000DA10(), *(s32 *)((u8 *)awardsState + 0), *(s32 *)((u8 *)awardsState + 4), (u8 *)object + 0x48,
+            getCurrentIdentSlot(), *(s32 *)((u8 *)awardsState + 0), *(s32 *)((u8 *)awardsState + 4), (u8 *)object + 0x48,
             *(s32 *)((u8 *)awardsState + 0x2AC), *(s32 *)((u8 *)awardsState + 0x2B0),
             *(f32 *)((u8 *)awardsState + 0x2B8));
         return;
@@ -1697,7 +1697,7 @@ extern void fn_8001EFC4();
     if (*(int *)(awardsState + 0x2B4) < 0 && awardsState[0x2BC] != 0) {
         entrySlot = *(int *)(awardsState + 0x2AC);
         if (entrySlot >= 0) {
-            currentSlot = fn_8000DA10();
+            currentSlot = getCurrentIdentSlot();
             *(int *)(awardsState + 0x2B4) =
                 ((int (*)(int, int, int, int, float))fn_8001BBB8)(
                     currentSlot, *(int *)awardsState, *((int *)awardsState + 1), entrySlot,
@@ -1795,7 +1795,7 @@ found:
         if (awards->unknown2B4 < 0 && awards->hasValue != 0) {
             score = awards->newCount;
             if (score >= 0) {
-                current = fn_8000DA10();
+                current = getCurrentIdentSlot();
                 awards->unknown2B4 = ((s32 (*)(s32, s32, s32, s32, f32))fn_8001BBB8)(
                     current, awards->unknown0[0], awards->unknown0[1], score, awards->value);
             }
@@ -2041,13 +2041,13 @@ void fn_801CDE00(s32 arg0) {
     dest[99] = t4.field0; dest[100] = t4.field4; dest[101] = t4.field8;
     ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&t5, (s32)lbl_8055AB4C, (s32)((char *)arg0 + 0x338), t4.field4);
     dest[102] = t5.field0; dest[103] = t5.field4; dest[104] = t5.field8;
-    dest[105] = lbl_802FAA40[0]; dest[106] = lbl_802FAA40[1]; dest[107] = lbl_802FAA40[2];
+    dest[107] = lbl_802FAA40[2]; dest[106] = lbl_802FAA40[1]; dest[105] = lbl_802FAA40[0];
     *(s32 *)((char *)arg0 + 0x1c) = fn_802ADF34(*(void **)((char *)arg0 + 8), base + 0x504, dest);
     *(void **)((char *)arg0 + 0xc) = createSoundObject((void *)(base + 0x514), 1);
     *(void **)((char *)arg0 + 0x10) = createSoundObject((void *)(base + 0x528), 1);
     *(void **)((char *)arg0 + 0x14) = createSoundObject((void *)(base + 0x53c), 1);
-    zero = lbl_805629FC;
     one = lbl_805629E4;
+    zero = lbl_805629FC;
     *(s32 *)arg0 = 0;
     *(f32 *)((char *)arg0 + 4) = zero;
     *(s32 *)((char *)arg0 + 0x18) = 0;
@@ -2214,7 +2214,7 @@ unsigned int fn_801CE898(void) {
 }
 
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern void *fn_8001BB58(s32, s32, s32);
 extern int fn_80160AB4(void);
 extern void fn_801CD730(s32 *, s32 *);
@@ -2234,7 +2234,7 @@ int fn_801CE8CC(void) {
     limit = fn_80160AB4();
     lfoTable2 = __AXFXGetLfoSinTable_801769CC();
     lfoTable1 = __AXFXGetLfoSinTable_801769CC();
-    candidate = (void *)fn_8000DA10();
+    candidate = (void *)getCurrentIdentSlot();
     candidate = ((void *(*)(int, s32, s32, s32))fn_8001BB58)((int)candidate, *lfoTable1, lfoTable2[2], 0);
     if (candidate != NULL) {
         value = ((s32 *)candidate)[2];

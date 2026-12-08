@@ -2629,7 +2629,7 @@ increment:
 
 #pragma scheduling reset
 #pragma cplusplus on
-extern "C" int fn_8000DA10(void);
+extern "C" int getCurrentIdentSlot(void);
 extern "C" int statValueIsSet(void *);
 extern "C" int fn_8001BE94(void *, int, int, int, int);
 extern "C" int getStatCurrentValue(void *);
@@ -2705,7 +2705,7 @@ extern "C" int fn_80283B58(void) {
                 }
                 a = obj->sub->f9();
                 b = obj->sub->f8();
-                fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
+                fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
@@ -2806,7 +2806,7 @@ extern "C" int fn_80283E28(void) {
                 }
                 a = obj->sub->f9();
                 b = obj->sub->f8();
-                fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
+                fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
@@ -4097,7 +4097,7 @@ extern "C" void fn_80286A34(void *arg0) {
                 idx = *(int *)(self + 0x17C);
                 if (idx >= 0) {
                     Obj *obj;
-                    if (idx >= 0 && idx < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx]->sub != 0)
+                    if (idx >= 0 && idx < fn_80286A34_size((struct Fn80283E28List *)(base + 0xE0)) && ((List *)(base + 0xE0))->items[idx]->sub != 0)
                         lbl_8055F698 = (void *)((List *)(base + 0xE0))->items[idx];
                     else
                         lbl_8055F698 = 0;
@@ -4115,7 +4115,7 @@ extern "C" void fn_80286A34(void *arg0) {
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             a = obj->sub->f9();
                             b = obj->sub->f8();
-                            fn_8001BE94(tmp.buf, fn_8000DA10(), 0x20507, b, a);
+                            fn_8001BE94(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
                             if (statValueIsSet(tmp.buf) != 0) {
                                 getStatCurrentValue(tmp.buf);
                                 fn_80130980(base + 0x140, 0x14, 3);
@@ -4153,7 +4153,7 @@ extern "C" void fn_80286A34(void *arg0) {
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             a = obj->sub->f9();
                             b = obj->sub->f8();
-                            fn_8001BE94(tmp.buf, fn_8000DA10(), 0x20507, b, a);
+                            fn_8001BE94(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
                             if (statValueIsSet(tmp.buf) != 0) {
                                 getStatCurrentValue(tmp.buf);
                                 fn_80130980(base + 0x140, 0x14, 3);
@@ -4240,7 +4240,7 @@ static inline void fn_80286A34_select(int idx) {
             for (c = 0x20;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
             a = obj->sub->vt->v9(obj->sub);
             b = obj->sub->vt->v8(obj->sub);
-            fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
+            fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
             if (statValueIsSet(tmp) != 0) {
                 getStatCurrentValue(tmp);
                 fn_80130980(base + 0x140, 0x14, 3);

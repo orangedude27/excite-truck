@@ -38,7 +38,7 @@ typedef struct AchThresholdList {
  * Statistics live in ACH_BLOCK_SIZE-byte blocks: ACH_COUNTER_COUNT lifetime
  * counters at the head, then ACH_ENTRY_COUNT named per-object entries.
  * lbl_80358698 holds one block per profile (4 of them, indexed by
- * fn_8000DA10), lbl_8035A718 the block in play and sPendingAchievementsBlock this
+ * getCurrentIdentSlot), lbl_8035A718 the block in play and sPendingAchievementsBlock this
  * session's pending additions, merged into it by fn_8001F724/fn_8001F5BC. */
 #define ACH_BLOCK_SIZE 0x820  /* size of one statistics block */
 #define ACH_COUNTER_COUNT 0x14 /* lifetime counters, indexed by counter id */
@@ -55,7 +55,7 @@ typedef struct AchEntry {
 
 extern SrcCoef lbl_802FDF30[8];
 extern s32 lbl_8055D610;
-extern s32 fn_8000DA10(void);
+extern s32 getCurrentIdentSlot(void);
 void fn_80128668(void*);
 void fn_80128670(s32);
 void releaseValueFile(s32);
@@ -120,7 +120,7 @@ void fn_8001EF5C(void) {
 }
 
 void fn_8001EF60(void* alarm) {
-#define CurrentPlayer      fn_8000DA10
+#define CurrentPlayer      getCurrentIdentSlot
 #define GetAchCounterValue fn_8001F89C
     /* Alarm callback: read the current player's stored achievements counter value for the counter id carried by alarm. */
     GetAchCounterValue(alarm, CurrentPlayer());
@@ -495,7 +495,7 @@ extern void fn_8000DB18(void);
 void fn_8001F780(void) {
     typedef struct { char data[ACH_BLOCK_SIZE]; } AchBlock;
     AchBlock *base = (AchBlock *)lbl_80358698;
-    AchBlock *blk = &base[fn_8000DA10()];
+    AchBlock *blk = &base[getCurrentIdentSlot()];
     char *p = blk->data;
     ((void (*)())fn_8001F5BC)((blk->data), base[4].data);
     ((void (*)())fn_8001F5BC)((blk->data), base[5].data);
@@ -507,7 +507,7 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
 #define sCapExcitePoints          lbl_8055D614
 #define sMaxExcitePoints          lbl_8055D618
 #define GetAchCounterValue        fn_8001F89C
-#define CurrentPlayer             fn_8000DA10
+#define CurrentPlayer             getCurrentIdentSlot
 #define DebugPrint                Abend_Log
 #define kScoringLimiterMsg        lbl_802FE060
     /* RealName: Achievements_AddPendingCounterValue. Add `amount` to lifetime
@@ -554,7 +554,7 @@ void fn_8001F908(void *arg0)
 {
   int *p = (int *) arg0;
   int *tbl = (int *) lbl_80358698;
-  int idx = fn_8000DA10();
+  int idx = getCurrentIdentSlot();
   if ((idx >= 0) && (((u32) idx) < 4U))
   {
     p[1] = tbl[((0, idx * 0x208)) + p[0]];
@@ -654,7 +654,7 @@ int __repair_phase_arg0;
 
     name = (char *)resolveRecordName(arg1);
     total = 0;
-    region = table + fn_8000DA10() * 0x820;
+    region = table + getCurrentIdentSlot() * 0x820;
     offset = arg0 * 4;
     nameTable = region + 0x50;
     valueTable = region + offset;

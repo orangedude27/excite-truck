@@ -84,7 +84,7 @@ typedef struct {
     MenuHeader footer;
 } MenuArgs;
 
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern int fn_80161F10(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_8055F368;
@@ -104,7 +104,7 @@ void fn_8025812C(void) {
     MenuHeader hdr, ftr;
 
     lbl_8055F368 = fn_80257FB8();
-    current = fn_8000DA10();
+    current = getCurrentIdentSlot();
     if (((int *)&lbl_8055F370)[1] != current) {
         int old = *(volatile int *)&lbl_8055F368;
         ((volatile int *)&lbl_8055F370)[1] = current;

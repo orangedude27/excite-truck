@@ -561,7 +561,7 @@ extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
 extern void fn_8027DDCC(int), fn_80260954(int), fn_8023BEA8(void);
 extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
 extern void fn_80214FD8(void *, void *), fn_80239F74(void);
-extern s32 fn_8000DA10(void);
+extern s32 getCurrentIdentSlot(void);
 extern int fn_8000DBAC(void);
 extern void writeMemCardSaveImage(void), fn_80137C78(int);
 extern char *fn_8000DC70(int);
@@ -705,13 +705,13 @@ s32 fn_80246AE8(void) {
                 gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 7: /* a profile screen: save and leave the demo once the current
                      * profile slot reports itself unloaded */
-                fn_80239F74(); fn_8000DA10();
+                fn_80239F74(); getCurrentIdentSlot();
                 if (fn_8000DBAC()) { writeMemCardSaveImage(); again = 0; } break;
             case 8: writeMemCardSaveImage(); break;    /* write the memory-card save */
             case 9: /* hand the current profile slot over to player 1 */
                 saved = gMenuFlag; menuFlag = saved & 1; gMenuFlag = saved | 1;
                 fn_800169F8(fn_8000DC70(0), 0); fn_80137C78(1);
-                priorSlot = fn_8000DA10(); fn_80137C84(fn_802E4A10(), priorSlot);
+                priorSlot = getCurrentIdentSlot(); fn_80137C84(fn_802E4A10(), priorSlot);
                 fn_80129AEC(fn_802E4A10()); fn_8023BCEC(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 10: fn_8025812C(); break;
             case 11: fn_8025C054(); break;
@@ -1095,7 +1095,7 @@ int fn_80247C18() {
  flag = 0; if (b == 0 && lbl_8055BEA8 >= 5) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 14; entry->enabled = flag;
  entry = &frame.entries[frame.count++]; entry->id = 15; entry->enabled = b;
  entry = &frame.entries[frame.count++]; entry->id = 16; entry->enabled = 0;
- v = fn_8000DA10();
+ v = getCurrentIdentSlot();
  if (lbl_8055BEC0 < 0 || lbl_8055BEC0 != v) lbl_8055BEAC = (void *)table[0];
  lbl_8055BEC0 = v;
  frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[4] = 0; frame.items[3] = 0;

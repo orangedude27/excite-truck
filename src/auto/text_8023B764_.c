@@ -293,7 +293,7 @@ void fn_8023BCEC(void) {
     while (fn_8024A4C4((s32)&selA, (s32)&selB, (s32)&selC) != 0) {
         if (((int (*)(s32 *, s32 *, s32 *, s32))fn_8023BC24)(&driverId, &vehicleParam, &trackParam, 0) != 0) {
             savedFlag = lbl_8055F291;
-            fn_8000DA10();
+            getCurrentIdentSlot();
             fn_800169F8(fn_8000DB34(), 0);
             fn_80016970(0, driverId, vehicleParam, trackParam);
             MSingle_DoEvent(selA, selB, (s32)eventParamBuf, selC, savedFlag);

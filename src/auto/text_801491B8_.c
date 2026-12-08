@@ -4970,7 +4970,7 @@ struct VLfo10_80154754 {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern void *fn_8000DA10();
+extern void *getCurrentIdentSlot();
 extern void *fn_8001BB58(void *, void *, void *, s32);
 extern void resetAnimPlayer(void *);
 extern u8 lbl_8032E05C[];
@@ -5041,7 +5041,7 @@ extern "C" void fn_80154754(u8 *self) {
         *(f32 *)(c.slot + 0xA44) = 0.0f;
         c.lfo1 = __AXFXGetLfoSinTable_801769CC();
         c.lfo2 = __AXFXGetLfoSinTable_801769CC();
-        res = fn_8001BB58(fn_8000DA10(), c.lfo2[0], c.lfo1[2], 0);
+        res = fn_8001BB58(getCurrentIdentSlot(), c.lfo2[0], c.lfo1[2], 0);
         if (res != 0) {
             *(s32 *)(c.slot + 0xA08) = *(s32 *)((u8 *)res + 4);
         } else {
@@ -5226,7 +5226,7 @@ extern void *fn_802076A0(void *,s32,s32,s32);
 extern s32 RegisterTextureByName(void *,s32);
 extern s32 BonusGroup_create(void *,s32,void *);
 extern void fn_801EA1E0(void *,s32,f32,f32);
-extern void *fn_8000DA10(void);
+extern void *getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(void *,void *,s32 *);
 extern char *strncpy(char *,const char *,unsigned long);
 #pragma cplusplus off
@@ -5292,7 +5292,7 @@ void fn_80154D30(char *p) {
         name=getEveRecord(*(s32 *)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())+4))+8;
         found=0;
         ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path,0x40,(char *)strings+0xd78);
-        LoadIntOptionValue((char *)fn_8000DA10()+12,path,&found);
+        LoadIntOptionValue((char *)getCurrentIdentSlot()+12,path,&found);
         if(!found) *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0);
         else {
             memset(shortname,0,8); strncpy(shortname,name,3);

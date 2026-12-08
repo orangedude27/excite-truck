@@ -19,7 +19,7 @@ extern s32 fn_80214A38(s32);
 extern s32 fn_80214A9C(s32);
 extern s32 fn_80214AF0(s32);
 extern s32 getLocalizedText(void *);
-extern s32 fn_8000DA10(void);
+extern s32 getCurrentIdentSlot(void);
 extern s32 fn_8000DB34(void);
 extern s32 fn_8021521C(s32, s32, s32);
 #pragma push
@@ -84,7 +84,7 @@ extern s32 fn_80214A38(s32);
 extern s32 fn_80214A9C(s32);
 extern s32 fn_80214AF0(s32);
 extern s32 getLocalizedText(void *);
-extern s32 fn_8000DA10(void);
+extern s32 getCurrentIdentSlot(void);
 extern s32 fn_8000DB34(void);
 extern s32 fn_8021521C(s32, s32, s32);
 extern s32 fn_8027B9EC(s32);
@@ -147,7 +147,7 @@ void fn_80239AC0(void)
         r = runDescriptorUiFlow(&args, -999, -999, 1);
         switch (r + 2) {
         case 17:
-            fn_8000DA10();
+            getCurrentIdentSlot();
             fn_8023FCFC();
             break;
         case 2:
@@ -417,7 +417,7 @@ void fn_80239F74(void) {
     *(u8 *)((char *)s.desc2 + 0x20) = 0;
     lbl_8055F10C = s.desc2;
     p[8] = 0;
-    t = fn_8000DA10();
+    t = getCurrentIdentSlot();
     LoadIntOptionValue(t + 0xc, base + 0x1E8, p + 8);
     a = getLocalizedText(base + 0x204);
     b = getLocalizedText(base + 0x1F4);
@@ -546,7 +546,7 @@ void fn_80239F74(void) {
         case 1:
             setFloatOption(4, base + 0x1C8, *(f32 *)(p + 4));
             setFloatOption(4, base + 0x1D8, *(f32 *)(p + 5));
-            t = fn_8000DA10();
+            t = getCurrentIdentSlot();
             setIntOption(t + 0xc, base + 0x1E8, p[8]);
             if (hasTrackMusicSongs() != 0) {
                 trackMusicSetSlotStates(p[6]);
@@ -1369,7 +1369,7 @@ s32 fn_802399DC(s32 arg0) {
         fn_80214A9C(0x1d);
     }
     bodyMsg = getLocalizedText(lbl_80340B58);
-    fn_8000DA10();
+    getCurrentIdentSlot();
     result = fn_8021521C(fn_8000DB34(), bodyMsg, 0);
     if (flag1D) {
         fn_80214AF0(0x1d);

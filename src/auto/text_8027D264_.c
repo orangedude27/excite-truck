@@ -153,7 +153,7 @@ void *__dt__Q34nw4r2ef6EffectFv_8027D434(void *this, int deleteFlag) {
 void *fn_8027D494(void *playerBlock) {
     /* Constructor of one player's 0x3B10-byte block in the global list array
      * lbl_804A4380 (4 blocks; the selected player's is at
-     * lbl_804A4380 + fn_8000DA10() * 0x3B10): builds the block's 3 main lists at
+     * lbl_804A4380 + getCurrentIdentSlot() * 0x3B10): builds the block's 3 main lists at
      * +0 and its 2 secondary lists at +0x2370 -- five 0xBD0-byte lists in all.
      * Each list is built by fn_8027D504 (a header plus 6 inline 0x1F4-byte
      * entries, each holding 6 items) and destroyed by fn_8027D304.  The static
@@ -525,7 +525,7 @@ void fn_8027DA08(void) {
     int j;
     int playerIndex;
     int clampedScore;
-    playerIndex = fn_8000DA10() << 3;
+    playerIndex = getCurrentIdentSlot() << 3;
     playerEntry = (int *)((char *)&lbl_804B2FD8 + playerIndex);
     playerEntry[0] = 0;
     i = 0;
@@ -704,11 +704,11 @@ int fn_8027DE98(int playerIndex) {
 #pragma dont_inline reset
 
 /* OS alarm callback: refresh the value tied to the currently selected ident.
-   Reads the active index with fn_8000DA10 and reads that entry's first word
+   Reads the active index with getCurrentIdentSlot and reads that entry's first word
    from the 8-byte-record table at lbl_804B2FD8 via fn_8027DE98. The alarm
    itself is unused. */
 void fn_8027DEAC(void *alarm) {
-    fn_8027DE98(fn_8000DA10(alarm));
+    fn_8027DE98(getCurrentIdentSlot(alarm));
 }
 
 void* fn_8027DED0(void) {
@@ -844,7 +844,7 @@ extern void *fn_80016464(int arg0);
 extern void *fn_80016510(void *arg0);
 extern void *fn_80016544(int arg0);
 extern void fn_80016970(int arg0, int arg1, int arg2, int arg3);
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern void fn_8000DB34(void);
 extern void fn_800169F8(int arg0);
 extern void fn_802E4A10(void);
@@ -968,7 +968,7 @@ int __repair_phase_bab1;
       a19604old = fn_80019604();
       fn_802840F8();
       fn_80016970(0, spE8, sp10, spC);
-      fn_8000DA10();
+      getCurrentIdentSlot();
       ((void (*)(int, int)) fn_800169F8)(((int (*)(void)) fn_8000DB34)(), 0);
       ((void (*)(int, int)) fn_80137C84)(((int (*)(void)) fn_802E4A10)(), 0);
       fn_8001FD4C(((int (*)(int)) fn_8027DE68)(0) == 0);

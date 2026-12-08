@@ -85,7 +85,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     typedef struct { s32 w[3]; } Tbl3;
     typedef struct { const void *label; void *items; s32 a, b, c; } Dlg;
     typedef struct { const void *label; s32 type; void *value; s32 lo; s32 hi; } Item;
-    extern int fn_8000DA10(void);
+    extern int getCurrentIdentSlot(void);
     extern unsigned char lbl_80498C30[];
     extern unsigned char lbl_80344170[];
     extern unsigned char lbl_80344410[];
@@ -153,7 +153,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
         virtual void v4();
         virtual s32 v5();
     };
-    v = fn_8000DA10();
+    v = getCurrentIdentSlot();
     if (*(s32 *)(g + 0x18) != v) {
         *(s32 *)(g + 0x18) = v;
         p = (s32 *)(g + 0x18);

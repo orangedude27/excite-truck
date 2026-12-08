@@ -225,7 +225,7 @@ __declspec(section ".sdata") extern char lbl_8055C3B8[], lbl_8055C3C0[], lbl_805
 
 extern int __AXGetStackHead(int);
 extern int getEventDisplayName(int);
-extern int fn_8000DA10(void);
+extern int getCurrentIdentSlot(void);
 extern char *getEveRecord(int);
 extern void *getContestSlotEntry(int);
 extern char *fn_80016510(int);
@@ -398,7 +398,7 @@ void fn_8025C204(int arg0, int arg1) {
         copyStr_8025C204(recs[i].name, lbl_8055C3A4, 0x14);
         recs[i].icon = lbl_8055C3A4;
         bestTime = -lbl_80558DC0;
-        recEntry = fn_8001BB58(fn_8000DA10(), arg0, arg1, i);
+        recEntry = fn_8001BB58(getCurrentIdentSlot(), arg0, arg1, i);
         if (recEntry != 0) {
             formatGroupedInt(recs[i].name, 0x14, *(int *)((char *)recEntry + 4));
             if (*(int *)((char *)recEntry + 8) != -1) {
@@ -438,7 +438,7 @@ void fn_8025C204(int arg0, int arg1) {
     if (isNotSpecial) {
         s = getLocalizedText(base + 0x5C);
     }
-    fn_8001BE94(rec48, fn_8000DA10(), 0x20507, arg0, arg1);
+    fn_8001BE94(rec48, getCurrentIdentSlot(), 0x20507, arg0, arg1);
     if (statValueIsSet(rec48) != 0) {
         fn_80130980(str14, 0x14, 3, getStatCurrentValue(rec48));
     } else {
