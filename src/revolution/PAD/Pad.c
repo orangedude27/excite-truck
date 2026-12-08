@@ -24,7 +24,7 @@ void padProbeCallback(s32 chan, u32 status);
 void padDeviceProbeCallback(s32 chan, u32 status);
 void padTypeCallback(s32 chan, u32 type);
 BOOL fn_800567BC(u32 mask);
-BOOL padQueueProbe(u32 chanMask);
+BOOL padStartProbe(u32 chanMask);
 BOOL fn_800569D0(void);
 void SPEC0_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 void SPEC1_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
