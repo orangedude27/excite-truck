@@ -116,7 +116,6 @@ fail:
     return -1;
 }
 /* Report the start sector (in 2048-byte units) and byte size of stream entry `index`. */ void getStreamEntryInfo(int index, int *outStartSector, int *outSize) {
-    /* Report the start sector (in 2048-byte units) and byte size of stream entry `index`. */
     StreamEntry *entry = (StreamEntry *)(sStreamEntries + index * 0x90);
     *outStartSector = entry->startSector;
     *outSize = entry->size;
@@ -125,7 +124,7 @@ fail:
 #pragma push
 #pragma use_lmw_stmw off
 /* Read from the stream: find the stream entry covering this sector, open its file, seek to the byte offset within it and read up to maxBytes into dst; return the file handle (or -1 on failure). */
-int fn_802E748C(int sector, void *dst, int maxBytes, int arg3) {
+int StreamRead(int sector, void *dst, int maxBytes, int arg3) {
     unsigned char *entry;
     int bytesToRead;
     int entryIndex;
