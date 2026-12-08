@@ -12,7 +12,7 @@ extern f32 randFloatBetween(f32, f32);
 extern void PSVECNormalize(f32 *, f32 *);
 extern f64 fabs(f64);
 extern f32 lbl_80558DC4[];
-extern f32 lbl_80564328, lbl_8056432C, lbl_80564334, lbl_80564338, lbl_8056433C;
+extern f32 lbl_80564328, kScalarOne, lbl_80564334, lbl_80564338, lbl_8056433C;
 extern f32 lbl_80564340, lbl_80564344, lbl_80564348, lbl_80564350, lbl_80564354;
 extern f32 lbl_80564358, lbl_8056435C, lbl_80564360;
 extern f32 lbl_80564364, lbl_805643BC, lbl_805643C0, lbl_805643C4;
@@ -217,7 +217,7 @@ extern s32 fn_80128668(void);
     extern char lbl_8055C8A0;
     extern s32 lbl_804B32B8[];
     extern s32 shortSparkSystem, longSparkSystem, glassShardSystem, explosionSequence;
-    extern f32 lbl_80564328, lbl_8056432C;
+    extern f32 lbl_80564328, kScalarOne;
     extern void *operatorNew(s32, void *);
     extern void *createSparkSystem(void *, s32, f32);
     extern void *createShardSystem(void *, s32);
@@ -236,7 +236,7 @@ extern s32 fn_80128668(void);
     if (handle != 0) handle = createSparkSystem(handle, 0x80, lbl_80564328);
     shortSparkSystem = (s32)handle;
     handle = operatorNew(0xDC, "long sparks");
-    if (handle != 0) handle = createSparkSystem(handle, 0x60, lbl_8056432C);
+    if (handle != 0) handle = createSparkSystem(handle, 0x60, kScalarOne);
     longSparkSystem = (s32)handle;
     handle = operatorNew(0x14, "glass shards\0\0\0");
     if (handle != 0) handle = createShardSystem(handle, 0x60);
@@ -605,7 +605,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                 if (FLD(e, 0x28) > FLD(t, 4) && roll < *(s32 *)(t + 8)) {
                     f32 r;
                     *(struct Vec3i *)a1 = *(struct Vec3i *)(e + 0xC);
-                    r = randFloatBetween(lbl_80564338, lbl_8056432C);
+                    r = randFloatBetween(lbl_80564338, kScalarOne);
                     b1[0] = FLD(m, 0xC) * r;
                     b1[1] = FLD(m, 0x10) * r;
                     b1[2] = FLD(m, 0x14) * r;
@@ -625,7 +625,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     c1[1] = FLD(m, 0x38) * k24;
                     c1[2] = FLD(m, 0x3C) * k24;
                     c1[1] += k25;
-                    f4 = (FLD(e, 0) > k26) ? lbl_8056432C : lbl_80564340;
+                    f4 = (FLD(e, 0) > k26) ? kScalarOne : lbl_80564340;
                     c1[0] += FLD(m, 0) * f4;
                     c1[1] += FLD(m, 4) * f4;
                     c1[2] += FLD(m, 8) * f4;
@@ -645,7 +645,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     b2[0] = FLD(m, 0x18) * k30;
                     b2[1] = FLD(m, 0x1C) * k30;
                     b2[2] = FLD(m, 0x20) * k30;
-                    r = randFloatBetween(lbl_80564328, lbl_8056432C);
+                    r = randFloatBetween(lbl_80564328, kScalarOne);
                     b2[0] += FLD(m, 0xC) * r;
                     b2[1] += FLD(m, 0x10) * r;
                     b2[2] += FLD(m, 0x14) * r;
@@ -656,7 +656,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     b2[0] += FLD(m, 0x34) * k31;
                     b2[1] += FLD(m, 0x38) * k31;
                     b2[2] += FLD(m, 0x3C) * k31;
-                    f4 = (FLD(e, 0) > k26) ? lbl_8056432C : lbl_80564340;
+                    f4 = (FLD(e, 0) > k26) ? kScalarOne : lbl_80564340;
                     b2[0] += FLD(m, 0) * f4;
                     b2[1] += FLD(m, 4) * f4;
                     b2[2] += FLD(m, 8) * f4;
@@ -683,7 +683,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
-    extern f32 lbl_8056432C, lbl_80564328, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
+    extern f32 kScalarOne, lbl_80564328, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
@@ -693,7 +693,7 @@ void createPaintSplatEffect(void) {
         clearEffectArgs(&cfg);
         cfg.maxEntries = 0x80;
         cfg.life = lbl_80564328;
-        cfg.phaseStep = lbl_8056432C;
+        cfg.phaseStep = kScalarOne;
         cfg.type = 0;
         cfg.spawnRadiusX = lbl_80564364;
         cfg.spawnHeight = lbl_80564364;
@@ -704,14 +704,14 @@ void createPaintSplatEffect(void) {
         cfg.gravity = lbl_80564328;
         cfg.priority = 5;
         cfg.sizeSpeed = lbl_80564330;
-        cfg.size = lbl_8056432C;
+        cfg.size = kScalarOne;
         cfg.alphaFade = lbl_8056436C;
         cfg.alpha = lbl_80564370;
         cfg.redFade = lbl_8056434C;
         cfg.greenFade = lbl_8056434C;
         cfg.blueFade = lbl_8056434C;
-        cfg.green = lbl_8056432C;
-        cfg.blue = lbl_8056432C;
+        cfg.green = kScalarOne;
+        cfg.blue = kScalarOne;
         cfg.red = lbl_8056434C;
         lbl_8055F704 = createParticleEffect(&cfg, lbl_80348C1C, texture);
     } else {
@@ -734,7 +734,7 @@ void fn_8028B4CC(void) {
 }
 
 #pragma cplusplus on
-extern "C" f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern "C" f32 kScalarOne, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 extern "C" s32 shortSparkSystem, longSparkSystem;
 extern "C" void *effectEmitter;
 extern "C" f32 PSVECMag(f32 *);
@@ -743,7 +743,7 @@ extern "C" void *GetCarSnapshot(s32);
 extern "C" f32 randFloatBetween(f32, f32);
 extern "C" void fn_8028BED4(void *, s32, void *, void *, f32);
 extern void *GetCarSnapshot(s32);
-extern f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern f32 kScalarOne, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -784,7 +784,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
         if (kind == 0x6e || kind < 8) limit = lbl_80564380;
         zero = lbl_8056434C;
         for (i = 0; i < count; i++) {
-            scale = randFloatBetween(lbl_80564384, lbl_8056432C);
+            scale = randFloatBetween(lbl_80564384, kScalarOne);
             x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
             v[0] = x; v[1] = y; v[2] = z;
             v[0] += randFloatBetween(-spread, spread);
@@ -821,7 +821,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
             spread2 = spread2 < lbl_80564394 ? spread2 : lbl_80564394;
             zero2 = lbl_8056434C;
             for (i = 0; i < n; i++) {
-                scale = randFloatBetween(lbl_80564384, lbl_8056432C);
+                scale = randFloatBetween(lbl_80564384, kScalarOne);
                 x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
                 w[0] = x; w[1] = y; w[2] = z;
                 w[0] += randFloatBetween(-spread2, spread2);
@@ -1008,7 +1008,7 @@ s32 fn_8028BC1C(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-extern f32 lbl_8056432C;
+extern f32 kScalarOne;
 #pragma push
 #pragma scheduling on
 /* Initialize this object's transform/state block: clear the flag at +4 and set the 0x30-float sequence at +0x1C to identity-like rows (1,0,0,0 repeating). */
@@ -1186,7 +1186,7 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0)
 #pragma pop
 
 extern f32 fn_801E7E24(void);
-extern f32 lbl_80564328, lbl_8056432C, lbl_80564338, gravityAccel;
+extern f32 lbl_80564328, kScalarOne, lbl_80564338, gravityAccel;
 #pragma scheduling on
 void fn_8028BFEC(s32 arg0) {
     struct Entry { f32 x, y, z, vx, vy, vz, age; };
@@ -1207,7 +1207,7 @@ void fn_8028BFEC(s32 arg0) {
     elapsed = getGameTimeSeconds() - list->time;
     time = fn_801E7E24();
     f7 = lbl_80564338 * (gravityAccel * time);
-    f8 = lbl_8056432C - (lbl_80564328 * time);
+    f8 = kScalarOne - (lbl_80564328 * time);
     out = list->data;
     for (count = 0, offset = 0; count < list->count; offset += 0x1C, count++) {
         in = (struct Entry *)((u32)list->data + (u32)offset);
@@ -1322,7 +1322,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
     s32 color;
     k0 = lbl_805643C0;
     thresh = lbl_8056434C;
-    one = lbl_8056432C;
+    one = kScalarOne;
     k1 = lbl_805643C4;
     for (i = 0, off = 0; i < (*((s32 *) (((u8 *) arg0) + 4))); i++, off += 0x1C)
     {
@@ -1345,7 +1345,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
       dot = PSVECDotProduct(a1 + 3, &s.a0);
       if (dot > thresh)
       {
-        factor = lbl_8056432C;
+        factor = kScalarOne;
       }
       else
       {
@@ -1363,10 +1363,10 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
       s.o[9] = s.o[6] + (a1[0] * k1);
       s.o[10] = s.o[7] + (a1[1] * k1);
       s.o[11] = s.o[8] + (a1[2] * k1);
-      fn_802C8E00(color, 0, s.o[0], s.o[1], s.o[2], lbl_8056434C, lbl_8056432C, s.o[7], s.o[6], s.o[2] + s.a2, s.o[5], a1[2] * k1, s.o[4], a1[1] * k1, s.o[3]);
+      fn_802C8E00(color, 0, s.o[0], s.o[1], s.o[2], lbl_8056434C, kScalarOne, s.o[7], s.o[6], s.o[2] + s.a2, s.o[5], a1[2] * k1, s.o[4], a1[1] * k1, s.o[3]);
       fn_802C8E00(color, 0, s.o[3], s.o[4], s.o[5], lbl_8056434C, lbl_8056434C);
       fn_802C8E00(color, 1, s.o[6], s.o[7], s.o[8], lbl_8056434C, lbl_8056434C);
-      fn_802C8E00(color, 1, s.o[9], s.o[10], s.o[11], lbl_8056432C, lbl_8056434C);
+      fn_802C8E00(color, 1, s.o[9], s.o[10], s.o[11], kScalarOne, lbl_8056434C);
     }
   }
   DrawList_endMeshPass();
@@ -1432,7 +1432,7 @@ void fn_8028C92C(void *emitter) {
    out by shifting survivors down. */
 extern "C" void updateGlassShards(s32 listArg) {
   extern f32 fn_801E7E24(void);
-  extern f32 lbl_8056432C, gravityAccel, shardLifetime, gravityDrag;
+  extern f32 kScalarOne, gravityAccel, shardLifetime, gravityDrag;
   struct Vec3 { f32 x, y, z; };
   struct Entry { struct Vec3 pos; struct Vec3 vel; f32 u0, u1, u2, age; };
   struct List { struct Entry *data; s32 count; };
@@ -1452,7 +1452,7 @@ extern "C" void updateGlassShards(s32 listArg) {
   gravityScale = gravityAccel * deltaTime;
   gravityStep = gravityDrag * gravityScale;
   outEntry = list->data;
-  damping = lbl_8056432C;
+  damping = kScalarOne;
   liveCount = 0;
   srcOffset = 0;
   while (liveCount < list->count)
@@ -1499,7 +1499,7 @@ void fn_8028CA70(s32 arg0) {
     extern void *fn_802C9A40(void);
     extern f32 fn_802C9A4C(f32);
     extern f64 sin(f32);
-    extern f32 lbl_8056432C, lbl_8056434C, lbl_80564358, lbl_805643D8, lbl_805643DC;
+    extern f32 kScalarOne, lbl_8056434C, lbl_80564358, lbl_805643D8, lbl_805643DC;
     struct Stack { f32 out[3]; f32 diff[3]; s32 axisX, axisY, axisZ; f32 sp2C, sp30, sp34, sp38, sp3C, sp40, sp44, sp48, sp4C; } stack;
     struct Axis { s32 x, y, z; };
     struct Entry { f32 f[10]; };
@@ -1517,7 +1517,7 @@ void fn_8028CA70(s32 arg0) {
         if (fn_802C8DBC((temp_r3 * 4) - temp_r3) != 0) {
             *(struct Axis *)&stack.axisX = *(struct Axis *)fn_802C9A40();
             time = getGameTimeSeconds();
-            one = lbl_8056432C;
+            one = kScalarOne;
             threshold = lbl_805643D8;
             zero = lbl_8056434C;
             alphaScale = lbl_805643DC;
@@ -1579,7 +1579,7 @@ void fn_8028CA70(s32 arg0) {
             temp_r3_3 = temp_r4_2 & ((-temp_r4_2 & ~temp_r4_2) >> 31);
             var_r0 = (temp_r3_3 < 0xFF) ? temp_r3_3 : 0xFF;
             temp_r30 = (var_r0 << 24) | 0x00FFFFFF;
-            fn_802C8E00(temp_r30, 0, *(f32 *)temp_r27, *(f32 *)((u8 *)temp_r27 + 4), *(f32 *)((u8 *)temp_r27 + 8), lbl_8056434C, lbl_8056432C);
+            fn_802C8E00(temp_r30, 0, *(f32 *)temp_r27, *(f32 *)((u8 *)temp_r27 + 4), *(f32 *)((u8 *)temp_r27 + 8), lbl_8056434C, kScalarOne);
             temp_f6_3 = stack.sp2C * drawScale;
             temp_f1_4 = *(f32 *)temp_r27 + temp_f6_3;
             temp_f2_2 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp30 * drawScale);
@@ -1587,7 +1587,7 @@ void fn_8028CA70(s32 arg0) {
             stack.out[0] = temp_f1_4;
             stack.out[1] = temp_f2_2;
             stack.out[2] = temp_f3_3;
-            fn_802C8E00(temp_r30, 0, temp_f1_4, temp_f2_2, temp_f3_3, lbl_8056432C, lbl_8056432C, temp_f6_3);
+            fn_802C8E00(temp_r30, 0, temp_f1_4, temp_f2_2, temp_f3_3, kScalarOne, kScalarOne, temp_f6_3);
             temp_f6_4 = stack.sp44 * drawScale;
             temp_f1_5 = *(f32 *)temp_r27 + temp_f6_4;
             temp_f2_3 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp48 * drawScale);
