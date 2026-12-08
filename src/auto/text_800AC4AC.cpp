@@ -13806,7 +13806,7 @@ extern "C" s32 sdRegisterIntrCallback(s32 *, s32, s32 *);
 extern "C" u8 querySdStatusByte(s32, u8 *, s32);
 extern "C" s32 sdIntrEvent2Callback(s32);
 extern "C" s32 sdIntrEventId;
-extern "C" const char lbl_8031B2B0[];
+extern "C" const char strFailedToRegistIntrHandlerInter[];
 /* Callback invoked for status bit 1: (re)registers the interrupt handler if needed,
  * lazily reads and stores a state byte, performs cleanup and user notification, then marks ready. */
 /* SD interrupt handler for status bit 1: registers the event-2 handler, reads a pending status byte, marks the entry busy, notifies the user status callback, then marks the driver ready. */ extern "C" s32 sdIntrEvent1Callback(s32 status) {
@@ -13819,7 +13819,7 @@ extern "C" const char lbl_8031B2B0[];
         sdIntrEventId = 2;
         if (sdRegisterIntrCallback((s32 *)*(volatile s32 *)((u8 *)VFiPFSD_state + 8),
                         (s32)sdIntrEvent2Callback, &sdIntrEventId) != 0)
-            OSReport(lbl_8031B2B0);
+            OSReport(strFailedToRegistIntrHandlerInter);
     }
 
     if (*(volatile s32 *)((u8 *)VFiPFSD_state + 0xC) != 0) {
@@ -13882,7 +13882,7 @@ extern "C" s32 fn_800BB3F4(s32);
     void *device;
     s32 status;
     s32 result;
-    const char *errorMessages = lbl_8031B2B0;
+    const char *errorMessages = strFailedToRegistIntrHandlerInter;
     if (deviceId == zero) {
         result = 1;
     } else if (*(volatile u32 *)VFiPFSD_state & 1) {
@@ -13942,7 +13942,7 @@ extern "C" s32 initSdCardDevice(s32 doInit) {
     s16 ioctlShortValue;
     s32 ioctlResult;
     u32 retryCount;
-    const char *logBase = lbl_8031B2B0;
+    const char *logBase = strFailedToRegistIntrHandlerInter;
 
     if (doInit == 0)
         return 1;
@@ -14052,7 +14052,7 @@ extern "C" s32 getSdCardCapacity(u32 *, u16 *);
 extern "C" s32 getSdCardInfo(s32 driveIndex, u32 *info) {
     u32 statusFlags;
     s32 result;
-    const char *logBase = lbl_8031B2B0;
+    const char *logBase = strFailedToRegistIntrHandlerInter;
 
     if (driveIndex == 0 || info == 0)
         return 1;
@@ -14244,7 +14244,7 @@ extern "C" s32 fn_800BB4B0(s32,s32,s32,s32);
 extern "C" s32 fn_800BB4C8(s32,s32,s32,s32);
 extern "C" u8 lbl_80407360[];
 extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
-    const char *str = lbl_8031B2B0;
+    const char *str = strFailedToRegistIntrHandlerInter;
     u32 count = (u32)countv;
     s32 total, off, r;
     u32 i;
@@ -14313,7 +14313,7 @@ extern "C" s32 fn_800BB4D4(s32, s32, s32, s32);
 /* SD card read helper: reads count sectors of given size from lba into addr (or via temp buffer if unaligned), returning status and count read in out. */
 extern "C" s32 VFiPFSD_readSectors(void *count, s32 addr, s32 lba, s32 size, s32 *sectorsDone) {
     /* Read `countp` sectors of `size` bytes from `lba` into `addr`, returning status and bytes/blocks read in `out`. */
-    const char *str = lbl_8031B2B0;
+    const char *str = strFailedToRegistIntrHandlerInter;
     u32 sectorCount = (u32)count;
     s32 totalBytes, byteOffset, result;
     u32 i;
