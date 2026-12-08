@@ -7954,7 +7954,7 @@ extern "C" s32 setFatEntry32NoPage(void *volume, s32 cluster, s32 value) {
  * entry's sector is read in.  The entry's four reserved high bits are kept;
  * the word is stored in the FAT's little-endian order.  Returns the first
  * error met, 0 when all took it. */
-extern "C" s32 VFiPFFAT_SetEntry32Page(void *volume, u32 cluster, u32 entryValue, void *page, s32 unused) {
+/* VFiPFFAT_SetEntry32Page: writes entryValue (a 28-bit cluster number) into the FAT entry of `cluster` of `volume` through the caller-held FAT cache page; if the held page is on another sector it is flushed to every FAT copy and the entry's sector is read in. The entry's four reserved high bits are kept and the word is stored in the FAT's little-endian order. Returns the first error met, 0 when all took it. */ extern "C" s32 VFiPFFAT_SetEntry32Page(void *volume, u32 cluster, u32 entryValue, void *page, s32 unused) {
     u8 *vol = (u8 *)volume, *pageFields = (u8 *)page;
     u32 entryByte = cluster << 2;
     u32 sectorIndex = VF_VOL_FAT_FIRST_SECTOR(vol) + (entryByte >> VF_VOL_SECTOR_SHIFT(vol));
