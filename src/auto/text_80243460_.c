@@ -17,6 +17,18 @@ typedef MenuTableEntry MenuTable[5][16];
 /* The table under its entry type. */
 #define MENU_TABLE (*(MenuTable *)lbl_803428B0)
 
+/* Input codes a menu list handles. The arrows are the Windows virtual-key codes
+ * with a 0x100 base; Return and Escape keep their plain ASCII codes.
+ * Left/right walk the 16 entries of the current group, up/down switch groups. */
+enum {
+    MENU_KEY_RETURN = 0xD,
+    MENU_KEY_ESCAPE = 0x1B,
+    MENU_KEY_LEFT = 0x125,
+    MENU_KEY_UP = 0x126,
+    MENU_KEY_RIGHT = 0x127,
+    MENU_KEY_DOWN = 0x128
+};
+
 /* The menu list widget the functions in this file drive. */
 typedef struct MenuListObject {
     /* 0x00 */ void *vtable;
