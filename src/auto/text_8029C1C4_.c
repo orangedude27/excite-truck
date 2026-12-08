@@ -1226,8 +1226,8 @@ void fn_8029DDB8(void *arg0)
 {
   short *new_var2;
   unsigned char *base = (unsigned char *) arg0;
-  int rowMinus;
   int rowPlus;
+  int rowMinus;
   short *cell;
   short *dst;
   int width;
@@ -1877,7 +1877,7 @@ void fn_8029EC64(void *area, void *arg1, int arg2)
     m11 = f[4];
     m01 = f[1];
     m21 = f[7];
-    s.sp18 = (m[2] * m21) + (((*new_var) * m01) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * m11));
+    s.sp18 = (m[2] * m21) + (((*new_var) * m01) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * (new_var3 = m11)));
     m12 = f[5];
     m02 = f[2];
     m22 = f[8];
