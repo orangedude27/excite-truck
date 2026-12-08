@@ -427,7 +427,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
 #pragma scheduling on
 extern void *DrawList_getCurrentMatrix(void);
 extern double fn_8002EFB4(float, double);
-extern float lbl_80561A44, lbl_80561A68, lbl_80561A6C;
+extern float lbl_80561A44, targetMarkerFadeNear, lbl_80561A6C;
 extern float lbl_80561A70, lbl_80561A74, lbl_80561A7C;
 extern double lbl_80561A88;
 extern double lbl_80561A60;
@@ -435,8 +435,9 @@ extern float lbl_80561A70, lbl_80561A74;
 #pragma optimization_level 4
 /* Draws a bobbing target marker over registered car `carIndex`: the 5-triangle
    sparkle (fn_801720FC) sits at the car's position, scaled 14..28 by its camera
-   distance (200..700 units via lbl_80561A68/lbl_80561A6C), lifted by a parabolic
-   wave bob of base lbl_80561A74 (4) + amplitude lbl_80561A78 (40). */
+   distance (200..700 units via targetMarkerFadeNear/lbl_80561A6C), lifted by a parabolic
+   wave bob of base lbl_80561A74 (4) + amplitude lbl_80561A78 (40); drawn by
+   fn_801720FC in yellow (colour -0x100 = 0xFFFFFF00) at scale 14..28. */
 void drawTargetMarker(int carIndex)
 {
   float pos[3];
@@ -451,7 +452,7 @@ void drawTargetMarker(int carIndex)
   float bob;
   car = getRegisteredObject(carIndex);
   camVec = ((char *) DrawList_getCurrentMatrix()) + 0x24;
-  distance = (PSQUATMultiply(((char *) car) + 0x60, camVec) - lbl_80561A68) / lbl_80561A6C;
+  distance = (PSQUATMultiply(((char *) car) + 0x60, camVec) - targetMarkerFadeNear) / lbl_80561A6C;
   fade = lbl_80561A40;
   fade = (fade < distance) ? fade : distance;
   fade = (fade > lbl_80561A44) ? fade : lbl_80561A44;
