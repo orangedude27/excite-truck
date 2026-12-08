@@ -65,7 +65,7 @@ extern float lbl_805604AC;
 extern float lbl_805604B0;
 extern float lbl_805604B4;
 extern float lbl_805604B8;
-extern char lbl_802FE138[];
+extern char s_tipsConfig[];
 extern int lbl_80558D78;
 extern int lbl_80558D7C;
 extern int lbl_80558D80;
@@ -187,7 +187,7 @@ extern void startTipsOverlay(void);
 
 #pragma scheduling invalid_target
 void fn_8001FD7C(void) {
-    struct cfg_t* p = (struct cfg_t*) lbl_802FE138;
+    struct cfg_t* p = (struct cfg_t*) s_tipsConfig;
     WaitForNamedResource(p);
     lbl_8055D64C = loadFontTexture(p->f1);
     lbl_8055D650 = loadFontTexture(p->f2);
@@ -251,7 +251,7 @@ void fn_8001FF24(void) {
 }
 #pragma dont_inline off
 
-extern char lbl_802FE138[];
+extern char s_tipsConfig[];
 extern int lbl_80558D78;
 extern int lbl_80558D7C;
 extern int lbl_80558D80;
@@ -269,8 +269,8 @@ extern void releaseFontBlock(int);
 extern void releaseArtSet(int);
 
 void formatTipMessage(int index, int formatId, void *buffer, int bufferSize) {
-    /* Format a 1-based index into the buffer, selecting a format string by ID from lbl_802FE138 offsets. */
-    char *base = lbl_802FE138;
+    /* Format a 1-based index into the buffer, selecting a format string by ID from s_tipsConfig offsets. */
+    char *base = s_tipsConfig;
     switch (formatId) {
         case 0x180303:
             ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0x98, index + 1);
@@ -354,7 +354,7 @@ int computeOverlayFade(void) {
 }
 
 /* Names and messages the tips loader uses; they sit in .data right after this
-   module's config block (lbl_802FE138), so they are reached as offsets from it. */
+   module's config block (s_tipsConfig), so they are reached as offsets from it. */
 #define TIPS_VAL_FILE     (base + 0xE4)  /* "camera3.val" */
 #define TIPS_SEQ_NAME     (base + 0xF0)  /* "tips_sequence" */
 #define TIPS_MSG_GOT_SEQ  (base + 0x100) /* "tips: got tips sequence" */
@@ -389,7 +389,7 @@ struct TipsCamera_8035B758 {
    off. */
 /* Load the tips camera sequence from camera3.val into the tips-camera array and arm the tips overlay from the game options */ extern "C" void Tips_LoadCameraSequence(void) {
     int tipsEnabled;
-    char *base = lbl_802FE138;
+    char *base = s_tipsConfig;
     VList_800201F0 *valFile;
     VObj_800201F0 *sequence;
     VObj_800201F0 *item;
@@ -677,7 +677,7 @@ void fn_800209A0(int arg0, float arg1)
   int svals[3];
   void *res;
   char ch;
-  char *base = lbl_802FE138;
+  char *base = s_tipsConfig;
   f5 = (fn_802C9A58() != 0) ? (lbl_80560500) : (lbl_805604B4);
   t1 = (f32) sScreenHeight;
   f27 = lbl_805604FC * t1;
@@ -1067,7 +1067,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
         virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50();
         virtual int f5C(int arg);
     };
-    char *config = lbl_802FE138;
+    char *config = s_tipsConfig;
     KArg *slot;
     int info[6];
     int formatId, tipCount, scratch, value;
