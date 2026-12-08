@@ -356,7 +356,7 @@ void fn_8023D1C0(void) {
  * this slot has no behaviour for the sound-options panel. */
 void fn_8023D1F8(void) {}
 
-extern void fn_80221EA0(void *, s32, s32, s32);
+extern void registerPanelField(void *, s32, s32, s32);
 extern s32 GetMixerDeviceCount(void);
 extern void *GetMixerDevice(s32);
 extern char *strcpy(char *, const char *);
@@ -365,13 +365,13 @@ extern u8 lbl_8055BB98;
 void refreshSoundOptionPanel(void *obj) {
     s32 itemIndex;
     void *item;
-    fn_80221EA0(obj, 2, *(s32 *)((u8 *)obj + 0x24), 4);
-    fn_80221EA0(obj, 0, *(s32 *)((u8 *)obj + 0x18), 4);
-    fn_80221EA0(obj, 1, *(s32 *)((u8 *)obj + 0x20), 4);
-    fn_80221EA0(obj, 3, *(s32 *)((u8 *)obj + 0x1c), 4);
-    fn_80221EA0(obj, 4, *(s32 *)((u8 *)obj + 0x2c), 4);
-    fn_80221EA0(obj, 5, *(s32 *)((u8 *)obj + 0x30), 4);
-    fn_80221EA0(obj, 6, *(s32 *)((u8 *)obj + 0x34), 4);
+    registerPanelField(obj, 2, *(s32 *)((u8 *)obj + 0x24), 4);
+    registerPanelField(obj, 0, *(s32 *)((u8 *)obj + 0x18), 4);
+    registerPanelField(obj, 1, *(s32 *)((u8 *)obj + 0x20), 4);
+    registerPanelField(obj, 3, *(s32 *)((u8 *)obj + 0x1c), 4);
+    registerPanelField(obj, 4, *(s32 *)((u8 *)obj + 0x2c), 4);
+    registerPanelField(obj, 5, *(s32 *)((u8 *)obj + 0x30), 4);
+    registerPanelField(obj, 6, *(s32 *)((u8 *)obj + 0x34), 4);
     itemIndex = **(s32 **)((u8 *)obj + 0x24);
     if (itemIndex >= 0 && itemIndex < GetMixerDeviceCount()) {
         item = GetMixerDevice(itemIndex);
@@ -392,11 +392,11 @@ extern void fn_8020A5F8(float *, float);
 
 /* Sound-options panel (vtable lbl_803415E8: deleting destructor fn_8023D134,
  * refresh refreshSoundOptionPanel, apply-field applySoundOptionField).  Its fields 0..6 are the value
- * pointers refreshSoundOptionPanel registers with fn_80221EA0; applySoundOptionField pushes the field
+ * pointers refreshSoundOptionPanel registers with registerPanelField; applySoundOptionField pushes the field
  * the player changed into the sound code. */
 typedef struct SoundOptions {
     u8 pad00[0x14];
-    void *fieldList;     /* 0x14 field list fn_80221EA0 passes on */
+    void *fieldList;     /* 0x14 field list registerPanelField passes on */
     f32 *effectsVolume;  /* 0x18 field 0: "effects_volume" */
     f32 *musicVolume;    /* 0x1C field 3: music volume */
     s32 *speakerMode;    /* 0x20 field 1: 0..2 */
