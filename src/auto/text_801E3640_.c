@@ -523,18 +523,18 @@ void drawFrameAxes(const void *mat, float scale, float width)
 {
   typedef void (*LineCall)(void *, void *, int, float);
   float point[3];
-  float *m = (float *) mat;
-  point[0] = m[9] + (m[0] * scale);
-  point[1] = m[10] + (m[1] * scale);
-  point[2] = m[11] + (m[2] * scale);
+  float *matrix = (float *) mat;
+  point[0] = matrix[9] + (matrix[0] * scale);
+  point[1] = matrix[10] + (matrix[1] * scale);
+  point[2] = matrix[11] + (matrix[2] * scale);
   ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFFFF0000, width);
-  point[0] = (m[3] * scale) + m[9];
-  point[1] = m[10] + (m[4] * scale);
-  point[2] = (m[5] * scale) + m[11];
+  point[0] = (matrix[3] * scale) + matrix[9];
+  point[1] = matrix[10] + (matrix[4] * scale);
+  point[2] = (matrix[5] * scale) + matrix[11];
   ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFF00FF00, width);
-  point[0] = m[9] + (m[6] * scale);
-  point[1] = m[10] + (m[7] * scale);
-  point[2] = (m[8] * scale) + m[11];
+  point[0] = matrix[9] + (matrix[6] * scale);
+  point[1] = matrix[10] + (matrix[7] * scale);
+  point[2] = (matrix[8] * scale) + matrix[11];
   ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFF0000FF, width);
 }
 #pragma pop
