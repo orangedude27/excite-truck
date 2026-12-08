@@ -117,6 +117,10 @@ typedef struct Camera {
 #define CAMERA_SIZE       0x228
 #define CAMERA_MODE_NONE  10      /* nothing chosen yet */
 #define sCameras          lbl_80499080 /* Camera[CAMERA_COUNT] */
+/* Eight countdown timers, one per camera slot: ticked down to zero every frame
+ * by fn_802678E8, restarted to HALF_SECOND by fn_8026A554 and read back through
+ * the bounds-checked fn_8026A520.  Camera_ResetSlots clears them all to 0.0f. */
+#define sCameraTimers     lbl_80499980
 #define FLOAT_ZERO        lbl_80563C20 /* 0.0f */
 #define FLOAT_ONE         lbl_80563C2C /* 1.0f */
 #define CAMERA_VIEW_ANGLE lbl_80563C54 /* 1.1781f = 3*pi/8, the default view angle */
