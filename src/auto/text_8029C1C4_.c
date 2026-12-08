@@ -1805,31 +1805,40 @@ int isPointInWaterArea(void *arg0, void *arg1)
   return result;
 }
 
-void fn_8029EC64(void *area, void *arg1, int arg2)
+/* Emit a water splash at one of an object's four water-contact points.
+ * "object" is a pose: a 3x3 basis at [0..8] plus its world position at [9..11];
+ * the contact point for "pointIndex" is the float triple at +0x70 + pointIndex*0x3C.
+ * The point is rotated into world space and translated by the pose position, then
+ * tested against the water area. When it lies inside the water, a jittered line of
+ * splash particles is emitted from the point toward a target offset sideways and
+ * forward by pose[20]-scaled distances, the side sign coming from the point's own X.
+ * pointHead/pitchCopy/entryBase repeat the point address and a matrix element only
+ * to keep MWCC's register allocation identical to the original. */
+void fn_8029EC64(void *area, void *object, int pointIndex)
 {
   struct Locals
   {
-    float sp8;
-    float spC;
-    float sp10;
-    float sp14;
-    float sp18;
-    float sp1C;
+    float startX;
+    float startY;
+    float startZ;
+    float worldX;
+    float worldY;
+    float worldZ;
   } s;
-  float *f = (float *) arg1;
-  float *m = (float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70);
-  float temp_f1;
-  float temp_f2;
-  float temp_f3;
-  float temp_f0_2;
-  float var_f1;
-  float var_f31;
-  float *new_var;
-  float var_f5;
-  float new_var3;
-  char *new_var2;
-  new_var = &((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[0];
-  if (((unsigned char *) (&s.sp14)) == ((unsigned char *) ((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))))
+  float *pose = (float *) object;
+  float *point = (float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70);
+  float savedZ;
+  float savedY;
+  float sideOffset;
+  float forwardLimit;
+  float sideSign;
+  float emitSideSign;
+  float *pointHead;
+  float forwardOffset;
+  float pitchCopy;
+  char *entryBase;
+  pointHead = &((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[0];
+  if (((unsigned char *) (&s.worldX)) == ((unsigned char *) ((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))))
   {
     float x;
     float y;
@@ -1843,21 +1852,21 @@ void fn_8029EC64(void *area, void *arg1, int arg2)
     float m02;
     float m12;
     float m22;
-    m10 = f[3];
-    m11 = f[4];
-    m12 = f[5];
-    m00 = f[0];
-    m01 = f[1];
-    m02 = f[2];
-    m20 = f[6];
-    m21 = f[7];
-    m22 = f[8];
-    x = m[0];
-    y = m[1];
-    z = m[2];
-    s.sp14 = (z * m20) + ((x * m00) + (y * m10));
-    s.sp18 = (z * m21) + ((x * m01) + (y * m11));
-    s.sp1C = (z * m22) + ((x * m02) + (y * m12));
+    m10 = pose[3];
+    m11 = pose[4];
+    m12 = pose[5];
+    m00 = pose[0];
+    m01 = pose[1];
+    m02 = pose[2];
+    m20 = pose[6];
+    m21 = pose[7];
+    m22 = pose[8];
+    x = point[0];
+    y = point[1];
+    z = point[2];
+    s.worldX = (z * m20) + ((x * m00) + (y * m10));
+    s.worldY = (z * m21) + ((x * m01) + (y * m11));
+    s.worldZ = (z * m22) + ((x * m02) + (y * m12));
   }
   else
   {
@@ -1870,55 +1879,55 @@ void fn_8029EC64(void *area, void *arg1, int arg2)
     float m20;
     float m21;
     float m22;
-    m10 = f[3];
-    m00 = f[0];
-    m20 = f[6];
-    s.sp14 = (m[2] * m20) + (((*new_var) * m00) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * (new_var3 = m10)));
-    m11 = f[4];
-    m01 = f[1];
-    m21 = f[7];
-    s.sp18 = (m[2] * m21) + (((*new_var) * m01) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * (new_var3 = m11)));
-    m12 = f[5];
-    m02 = f[2];
-    m22 = f[8];
-    new_var2 = ((char *) arg1) + (arg2 * 0x3C);
-    s.sp1C = (m[2] * m22) + (((*new_var) * m02) + (m[1] * m12));
+    m10 = pose[3];
+    m00 = pose[0];
+    m20 = pose[6];
+    s.worldX = (point[2] * m20) + (((*pointHead) * m00) + (((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[1] * (pitchCopy = m10)));
+    m11 = pose[4];
+    m01 = pose[1];
+    m21 = pose[7];
+    s.worldY = (point[2] * m21) + (((*pointHead) * m01) + (((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[1] * (pitchCopy = m11)));
+    m12 = pose[5];
+    m02 = pose[2];
+    m22 = pose[8];
+    entryBase = ((char *) object) + (pointIndex * 0x3C);
+    s.worldZ = (point[2] * m22) + (((*pointHead) * m02) + (point[1] * m12));
   }
-  temp_f2 = s.sp18;
-  temp_f1 = s.sp1C;
-  s.sp14 += f[9];
-  s.sp18 = temp_f2 + f[10];
-  s.sp1C = temp_f1 + f[11];
-  if (isPointInWaterArea(area, &s.sp14))
+  savedY = s.worldY;
+  savedZ = s.worldZ;
+  s.worldX += pose[9];
+  s.worldY = savedY + pose[10];
+  s.worldZ = savedZ + pose[11];
+  if (isPointInWaterArea(area, &s.worldX))
   {
-    s.sp18 += lbl_8056465C;
-    if ((*((float *) m)) > lbl_80564628)
+    s.worldY += lbl_8056465C;
+    if ((*((float *) point)) > lbl_80564628)
     {
-      var_f1 = lbl_80564658;
+      sideSign = lbl_80564658;
     }
     else
     {
-      var_f1 = lbl_80564660;
+      sideSign = lbl_80564660;
     }
-    var_f5 = lbl_80564668;
-    temp_f3 = lbl_80564664 + (lbl_80564634 * (f[20] * var_f1));
-    s.sp8 = f[13] + (f[0] * temp_f3);
-    s.spC = f[14] + (f[1] * temp_f3);
-    s.sp10 = f[15] + (f[2] * temp_f3);
-    temp_f0_2 = lbl_80564664 + (lbl_80564634 * f[20]);
-    var_f5 = (var_f5 < temp_f0_2) ? (var_f5) : (temp_f0_2);
-    s.sp8 += f[3] * var_f5;
-    s.spC += f[4] * var_f5;
-    s.sp10 += f[5] * var_f5;
-    if ((*((float *) ((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70)))) > lbl_80564628)
+    forwardOffset = lbl_80564668;
+    sideOffset = lbl_80564664 + (lbl_80564634 * (pose[20] * sideSign));
+    s.startX = pose[13] + (pose[0] * sideOffset);
+    s.startY = pose[14] + (pose[1] * sideOffset);
+    s.startZ = pose[15] + (pose[2] * sideOffset);
+    forwardLimit = lbl_80564664 + (lbl_80564634 * pose[20]);
+    forwardOffset = (forwardOffset < forwardLimit) ? (forwardOffset) : (forwardLimit);
+    s.startX += pose[3] * forwardOffset;
+    s.startY += pose[4] * forwardOffset;
+    s.startZ += pose[5] * forwardOffset;
+    if ((*((float *) ((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70)))) > lbl_80564628)
     {
-      var_f31 = lbl_80564658;
+      emitSideSign = lbl_80564658;
     }
     else
     {
-      var_f31 = lbl_80564660;
+      emitSideSign = lbl_80564660;
     }
-    emitEffectEntryJittered(waterSplashEmitter, &s.sp14, &s.sp8, (-var_f31) * randFloatBetween(lbl_80564628, lbl_80564674));
+    emitEffectEntryJittered(waterSplashEmitter, &s.worldX, &s.startX, (-emitSideSign) * randFloatBetween(lbl_80564628, lbl_80564674));
   }
 }
 
