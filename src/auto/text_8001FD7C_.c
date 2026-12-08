@@ -293,7 +293,7 @@ typedef void (*Cross3)(float *, float *, float *);
 typedef void (*Cross4)(float *, float *, float *, float);
 typedef void (*Cross5)(float *, float *, float *, float, float);
 typedef void (*Cross7)(float *, float *, float *, float, float, float, float);
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Orthonormalizes a 3x3 basis in place: keeps its third vector (forward), rebuilds
  * the first from the world up axis (0,1,0), then makes all three unit and perpendicular. */
 void orthonormalizeBasis(float *basis) {
