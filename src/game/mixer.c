@@ -25,7 +25,7 @@ extern char lbl_80489258[];
  * A sound subsystem opens one with fn_802090D4(name) to scale the master
  * volume, sets its value with setSoundGroupVolume and gives it back with
  * fn_80209110; fn_80208A18 multiplies the handles that have a name (an empty
- * name means the slot is free) and fn_80208D80 dumps the ones still held at
+ * name means the slot is free) and shutdownMixer dumps the ones still held at
  * shutdown ("mixer: "%s" never destroyed their volume handle").
  * The number of slots in use is the int at +0x40. */
 struct MixerVolumeHandle {
@@ -61,7 +61,7 @@ extern char lbl_8033BEF8[];
 extern char lbl_8033BF08[];
 extern char lbl_8055B4E0;
 extern void LoadFloatOption(int, void *, float *);
-extern void fn_8013323C(int, void *, float);
+extern void setFloatOption(int, void *, float);
 extern void LoadIntOptionValue(int, void *, void *);
 extern void SetEffectsVolume(float);
 extern void SetSoundQuality(int);
@@ -126,16 +126,16 @@ void fn_80208AC8(int playerSlot, int event) {
     switch (event) {
     case 3:
         LoadFloatOption(playerSlot + 12, CONFIG_KEY_PLAYER_SFX_VOL, &volume);
-        fn_8013323C(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, volume);
+        setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, volume);
         SetEffectsVolume(volume);
         break;
     case 1:
     case 2:
         LoadFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, &volume);
-        fn_8013323C(playerSlot + 12, CONFIG_KEY_PLAYER_SFX_VOL, volume);
+        setFloatOption(playerSlot + 12, CONFIG_KEY_PLAYER_SFX_VOL, volume);
         break;
     case 0:
-        fn_8013323C(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, volume);
+        setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, volume);
         SetEffectsVolume(volume);
         break;
     }
@@ -206,7 +206,7 @@ void initSoundMixer(int initBackends) {
         if (selected < 0 || selected >= registry[MIXER_DEVICE_MAX])
             *(int *)((char *)MIXER_DEVICES + MIXER_SELECTED_OFFSET) = 0;
     }
-    fn_8013323C(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, DEFAULT_EFFECTS_VOLUME);
+    setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, DEFAULT_EFFECTS_VOLUME);
     ReloadMixerSettings();
     gMixerReloadSlot = fn_8013365C((int)&MIXER_CALLBACK_NAME, (int)ReloadMixerSettings);
     fn_8000DBC8((void *)fn_80208AC8);
@@ -239,37 +239,37 @@ extern const char lbl_8033BF28[];
 extern char lbl_8055B4E8;
 extern int lbl_8055B4DC;
 extern void Abend_Panic(const char *, ...);
-extern void fn_80133348(int, void *, int);
-extern void fn_801336E0(int, void (*)(void));
+extern void setIntOption(int, void *, int);
+extern void releaseCallbackSlot(int, void (*)(void));
 #pragma scheduling default
 #pragma cplusplus on
 extern "C" const char lbl_8033BF28[];
 extern "C" char lbl_8055B4E8;
 extern "C" int lbl_8055B4DC;
 extern "C" void Abend_Panic(const char *, ...);
-extern "C" void fn_80133348(int, void *, int);
-extern "C" void fn_801336E0(int, void (*)(void));
+extern "C" void setIntOption(int, void *, int);
+extern "C" void releaseCallbackSlot(int, void (*)(void));
 #pragma cplusplus reset
 #pragma scheduling default
 #pragma cplusplus on
-extern "C" void fn_80208D80(int closeDevices) {
-    /* Mixer shutdown: warn about volume handles still held, optionally close
-     * every registered sound device, then persist the selected device ("mixer"),
-     * effects volume and sound quality ("quality") to config and re-register the
-     * settings-reload callback. */
+extern "C" void shutdownMixer(int closeDevices) {
+    /* Mixer shutdown: report every volume handle still held by a sound group,
+     * optionally close all registered sound devices, then persist the selected
+     * device ("mixer"), the effects volume and the sound quality ("quality") to
+     * config and give the settings-reload callback slot back. */
     void **deviceIt;
     void *device;
-    char *handleIt = lbl_80489258;
-    int handleName;
+    struct MixerVolumeHandle *handleIt = MIXER_VOLUME_HANDLES;
+    const char *handleName;
     int i = 0;
     int j;
 
     while (i < MIXER_VOLUME_HANDLE_COUNT) {
-        handleName = *(int *)(handleIt + 4);
+        handleName = handleIt->name;
         if (handleName != 0) {
             Abend_Panic(lbl_8033BF28, handleName);
         }
-        handleIt += 8;
+        handleIt++;
         i++;
     }
 
@@ -289,10 +289,10 @@ extern "C" void fn_80208D80(int closeDevices) {
         }
     }
 
-    fn_80133348(OPTIONS_SECTION_SOUND, &CONFIG_KEY_MIXER, MIXER_SELECTED_DEVICE);
-    fn_8013323C(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, lbl_8055B4D0);
-    fn_80133348(OPTIONS_SECTION_SOUND, &CONFIG_KEY_QUALITY, (int)gSoundQuality);
-    fn_801336E0(gMixerReloadSlot, ReloadMixerSettings);
+    setIntOption(OPTIONS_SECTION_SOUND, &CONFIG_KEY_MIXER, MIXER_SELECTED_DEVICE);
+    setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, lbl_8055B4D0);
+    setIntOption(OPTIONS_SECTION_SOUND, &CONFIG_KEY_QUALITY, (int)gSoundQuality);
+    releaseCallbackSlot(gMixerReloadSlot, ReloadMixerSettings);
 }
 
 #pragma cplusplus on
@@ -368,7 +368,7 @@ void SetEffectsVolume(float volume) {
     float clamped = 1.0f < volume ? 1.0f : volume;
     clamped = clamped > MIN_EFFECTS_VOLUME ? clamped : MIN_EFFECTS_VOLUME;
     gEffectsVolume = clamped;
-    fn_8013323C(4, CONFIG_KEY_EFFECTS_VOLUME, (float)(double)clamped);
+    setFloatOption(4, CONFIG_KEY_EFFECTS_VOLUME, (float)(double)clamped);
     ((void (*)(void))UpdateMasterVolume)();
 }
 #undef CONFIG_KEY_EFFECTS_VOLUME
@@ -493,12 +493,11 @@ extern float lbl_8055B4D0;
 extern void LoadIntOptionValue(int, void *, void *);
 #pragma scheduling on
 int fn_8020921C(void) {
-    struct Config { int pad; int value; volatile unsigned int version; };
+    struct Config { int pad; int value; unsigned int version; };
     extern struct Config lbl_8048929C;
     extern unsigned int cacheGeneration;
     extern void fn_80131318(void);
-    struct Config *c = &lbl_8048929C;
-    if (c->version != cacheGeneration)
+    if (lbl_8048929C.version != cacheGeneration)
         fn_80131318();
     return lbl_8048929C.value;
 }
