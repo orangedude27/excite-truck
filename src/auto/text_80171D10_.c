@@ -433,11 +433,11 @@ extern double lbl_80561A88;
 extern double lbl_80561A60;
 extern float lbl_80561A70, lbl_80561A74;
 #pragma optimization_level 4
-/* Draws a bobbing target marker over registered car `carIndex`: the 5-triangle
+/* Draws the bobbing target marker above registered car `carIndex`: the 5-triangle
    sparkle (fn_801720FC) sits at the car's position, scaled 14..28 by its camera
-   distance (200..700 units via targetMarkerFadeNear/lbl_80561A6C), lifted by a parabolic
-   wave bob of base lbl_80561A74 (4) + amplitude lbl_80561A78 (40); drawn by
-   fn_801720FC in yellow (colour -0x100 = 0xFFFFFF00) at scale 14..28. */
+   distance (200..700 units via targetMarkerFadeNear/lbl_80561A6C) and lifted by a
+   parabolic wave bob (base lbl_80561A74 = 4, amplitude lbl_80561A78 = 40); drawn in
+   yellow (colour -0x100 = 0xFFFFFF00) by fn_801720FC. */
 void drawTargetMarker(int carIndex)
 {
   float pos[3];
