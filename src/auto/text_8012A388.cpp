@@ -1372,7 +1372,8 @@ extern "C" void *fn_8012B32C(const char *);
 extern "C" void fn_8012748C(s32);
 extern "C" const char lbl_8032AB2C[];
 extern "C" const char lbl_8032AB58[];
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
     void *p;
     s32 tries;
@@ -1399,6 +1400,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
     } else ++*(s32 *)((char *)p + 0x9C);
     return p;
 }
+#pragma pop
 extern "C" s32 fn_8012BE90(void) {
     /* Initialize the TOC library/resources subsystem and its async effect queue; returns success. */
     fn_8012A648();
@@ -2563,7 +2565,7 @@ extern "C" void *loadTocFile(void *, const char *);
 extern "C" s32 getLoadState(s32);
 extern "C" void *fn_8012E3D4(void *);
 extern "C" void fn_8012E40C(void *, s32);
-extern "C" void fn_8012E2CC(void *);
+extern "C" void waitForResLoadQueue(void *);
 extern "C" void *fn_8012E460(void *);
 extern "C" s32 readListSlot(s32 *);
 extern "C" const char lbl_8032ACE0[];
@@ -2593,7 +2595,7 @@ extern "C" void queueResourceSetTocLoad(s32 setName) {
     Abend_Log(lbl_8032ACE0, (const char *)setName);
     mountNode = (ResTocMount *)fn_8012E460((ResTocNodePool *)&tocManager->pool);
     if (mountNode == 0) {
-        fn_8012E2CC(tocManager);
+        waitForResLoadQueue(tocManager);
         mountNode = (ResTocMount *)fn_8012E460((ResTocNodePool *)&tocManager->pool);
     }
     if (mountNode == 0) goto check;
@@ -2778,7 +2780,7 @@ entries_test:
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8012E2CC(void *arg0) {
+extern "C" void waitForResLoadQueue(void *arg0) {
     /* Process pending resource-load requests queued at +0xA18: wait until the current
      * request's handle is ready, then for each queued entry start loads (status 0),
      * attach completed resources (status 2) into gResourceSetList by name, or ignore others,
