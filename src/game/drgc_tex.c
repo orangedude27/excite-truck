@@ -1147,7 +1147,7 @@ extern float texBlendScale;
  * 8-bit channels are interpolated with fixed-point weights 256*mix and 256-256*mix;
  * the word count (width*height/2) comes from the destination's wrap fields, which
  * store the size the way copyTextureToEFB reads them. */
-void drBlendTextures(void *dstSlot, void *srcSlotA, void *srcSlotB, float mix)
+/* Blends two textures into a destination texture: each 32-bit word's four 8-bit channels are interpolated with fixed-point weights 256*mix and 256-256*mix over width*height/2 words. */ void drBlendTextures(void *dstSlot, void *srcSlotA, void *srcSlotB, float mix)
 {
   struct TexSlot
   {
@@ -1156,9 +1156,9 @@ void drBlendTextures(void *dstSlot, void *srcSlotA, void *srcSlotB, float mix)
   } *dstTex = dstSlot;
   struct TexSlot *srcTexA = srcSlotA;
   struct TexSlot *srcTexB = srcSlotB;
-  unsigned int *dst;
-  unsigned int *src1;
-  unsigned int *src2;
+  unsigned int *dstWords;
+  unsigned int *srcWordsA;
+  unsigned int *srcWordsB;
   int width;
   int height;
   int wordCount;
@@ -1173,22 +1173,22 @@ void drBlendTextures(void *dstSlot, void *srcSlotA, void *srcSlotB, float mix)
     unsigned int c1;
     unsigned int c2;
     unsigned int out;
-    unsigned int invRaw;
+    unsigned int invWeightRaw;
     width = GXGetTexObjWrapS(&dstTex->tex);
     height = GXGetTexObjWrapT(&dstTex->tex);
     wordCount = ((height * width) * 16) / 32;
-    dst = (unsigned int *) (((char *) GXGetTexObjFmt(&dstTex->tex)) - 0x40000000);
-    src1 = (unsigned int *) (((char *) GXGetTexObjFmt(&srcTexA->tex)) - 0x40000000);
-    src2 = (unsigned int *) (((char *) GXGetTexObjFmt(&srcTexB->tex)) - 0x40000000);
+    dstWords = (unsigned int *) (((char *) GXGetTexObjFmt(&dstTex->tex)) - 0x40000000);
+    srcWordsA = (unsigned int *) (((char *) GXGetTexObjFmt(&srcTexA->tex)) - 0x40000000);
+    srcWordsB = (unsigned int *) (((char *) GXGetTexObjFmt(&srcTexB->tex)) - 0x40000000);
     mixWeight = (unsigned int) (texBlendScale * mix);  // texBlendScale is 256.0f
-    invRaw = 256 - mixWeight;
-    invWeight = invRaw;
+    invWeightRaw = 256 - mixWeight;
+    invWeight = invWeightRaw;
     for (i = 0; i < wordCount; i++)
     {
-      wordA = *src1;
-      src1++;
-      wordB = *src2;
-      src2++;
+      wordA = *srcWordsA;
+      srcWordsA++;
+      wordB = *srcWordsB;
+      srcWordsB++;
       c0 = ((wordA & 255) * invWeight) + ((wordB & 255) * mixWeight);
       wordA >>= 8;
       wordB >>= 8;
@@ -1200,8 +1200,8 @@ void drBlendTextures(void *dstSlot, void *srcSlotA, void *srcSlotB, float mix)
       out |= c1 & 0xFFFFFF00;
       out |= (c2 << 8) & 0xFFFF0000;
       out |= (((((wordA >> 8) & 255) * invWeight) + (((wordB >> 8) & 255) * mixWeight)) << 16) & 0xFF000000;
-      *dst = out;
-      dst++;
+      *dstWords = out;
+      dstWords++;
     }
 
   }
