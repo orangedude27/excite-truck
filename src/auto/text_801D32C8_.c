@@ -349,7 +349,7 @@ struct Obj3910 {
     float unk50;
 };
 #pragma scheduling invalid_target
-void fn_801D3910(void *arg0) {
+void createPhobObject(void *arg0) {
     char *p;
     int i;
 
