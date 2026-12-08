@@ -21,3 +21,7 @@ void fn_8027D204(void) {
     __register_global_object(0, fn_8027D264, lbl_804A4370);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8027D204_0)(void) = fn_8027D204;
+#pragma force_active reset

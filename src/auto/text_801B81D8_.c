@@ -7,3 +7,7 @@ void fn_801B81D8(void) {
     /* Register the global object lbl_8055E730 as a static-destructor record on the global chain. */
     fn_8000D838(lbl_8055E730);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801B81D8_0)(void) = fn_801B81D8;
+#pragma force_active reset

@@ -9,3 +9,7 @@ void fn_800E9C2C(void) {
     s_sndDummy = 0;
     #undef s_sndDummy
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800E9C2C_0)(void) = fn_800E9C2C;
+#pragma force_active reset

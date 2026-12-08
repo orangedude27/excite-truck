@@ -14,3 +14,7 @@ void fn_800F0E58(void) {
 #undef gpSndPointer
 #undef s_sndDummy
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800F0E58_0)(void) = fn_800F0E58;
+#pragma force_active reset

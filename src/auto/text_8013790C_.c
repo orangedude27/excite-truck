@@ -17,3 +17,7 @@ void fn_8013790C(void) {
     *destination++ = *source++;
     *destination = *source;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8013790C_0)(void) = fn_8013790C;
+#pragma force_active reset

@@ -17,3 +17,7 @@ void fn_801BF1C4(void) {
     fn_8002F53C(lbl_80436D48, fn_801BF210, 0, 0x10, 0x100);
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801BF1C4_0)(void) = fn_801BF1C4;
+#pragma force_active reset

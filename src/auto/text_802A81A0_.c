@@ -26,3 +26,7 @@ void fn_802A81A0(void) {
 #undef poolCtor
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802A81A0_0)(void) = fn_802A81A0;
+#pragma force_active reset

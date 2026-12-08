@@ -9,3 +9,7 @@ extern int fn_8000D838(void*);
 void fn_80134204(void) {
     fn_8000D838(lbl_8055E070);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80134204_0)(void) = fn_80134204;
+#pragma force_active reset

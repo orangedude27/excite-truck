@@ -25,3 +25,7 @@ void fn_80253210(void) {
     #undef ObjectCtor
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80253210_0)(void) = fn_80253210;
+#pragma force_active reset

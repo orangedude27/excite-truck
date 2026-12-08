@@ -16,3 +16,7 @@ void fn_800D58B8(void) {
     /* gSharedStorageWord / gpSharedPointer: see sibling ctor files. */
     lbl_8055DDE0 = (u32)&lbl_8055DDF8;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800D58B8_0)(void) = fn_800D58B8;
+#pragma force_active reset

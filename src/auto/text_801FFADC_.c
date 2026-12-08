@@ -14,3 +14,7 @@ void fn_801FFADC(void) {
 #undef sColor
 #undef sDtorRecord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801FFADC_0)(void) = fn_801FFADC;
+#pragma force_active reset

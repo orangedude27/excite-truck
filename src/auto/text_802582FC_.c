@@ -26,3 +26,7 @@ void fn_802582FC(void) {
     sentinels = &lbl_8055F370;
     sentinels[1] = -1;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802582FC_0)(void) = fn_802582FC;
+#pragma force_active reset

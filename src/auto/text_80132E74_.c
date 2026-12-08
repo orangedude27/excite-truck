@@ -12,3 +12,7 @@ void fn_80132E74(void) {
 #undef s_dtorRecord
 #undef RegisterStaticDtor
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80132E74_0)(void) = fn_80132E74;
+#pragma force_active reset

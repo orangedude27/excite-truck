@@ -17,3 +17,7 @@ void fn_8001D7A8(void) {
 #undef sDtorRecord
 #undef RegisterStaticDtor
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8001D7A8_0)(void) = fn_8001D7A8;
+#pragma force_active reset

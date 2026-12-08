@@ -31,3 +31,7 @@ void fn_800FF980(void) {
                              (void*)&__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8,
                              &gSoundArchiveRegNode);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800FF980_0)(void) = fn_800FF980;
+#pragma force_active reset

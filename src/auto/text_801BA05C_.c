@@ -11,3 +11,7 @@ void fn_801BA05C(void) {
     lbl_8055E770 = STATIC_DTOR_LIST_END;
 #undef STATIC_DTOR_LIST_END
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801BA05C_0)(void) = fn_801BA05C;
+#pragma force_active reset

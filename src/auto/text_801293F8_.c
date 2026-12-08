@@ -7,3 +7,7 @@ void fn_801293F8(void) {
     /* Static initializer: register this unit's static-destructor record (lbl_8055DFB8) on the global chain. */
     fn_8000D838(lbl_8055DFB8);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801293F8_0)(void) = fn_801293F8;
+#pragma force_active reset

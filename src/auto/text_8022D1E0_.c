@@ -21,3 +21,7 @@ void fn_8022D1E0(void) {
 }
 #pragma opt_propagation reset
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8022D1E0_0)(void) = fn_8022D1E0;
+#pragma force_active reset

@@ -12,3 +12,7 @@ void fn_800E2520(void) {
 #undef gpSharedPointer
 #undef gSharedStorageWord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800E2520_0)(void) = fn_800E2520;
+#pragma force_active reset

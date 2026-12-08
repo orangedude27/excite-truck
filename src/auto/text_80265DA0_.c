@@ -11,3 +11,7 @@ void fn_80265DA0(void)
     fn_8000D838(&lbl_8055F458);
     lbl_8055F460 = 0x7f000000;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80265DA0_0)(void) = fn_80265DA0;
+#pragma force_active reset

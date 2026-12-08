@@ -17,3 +17,7 @@ void fn_80167784(void) {
     __register_global_object((void *)roleEntryTable, (void *)fn_801677DC, (void *)&lbl_8042FEA4[0]);
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80167784_0)(void) = fn_80167784;
+#pragma force_active reset

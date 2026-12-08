@@ -9,3 +9,7 @@ void fn_801EA4BC(void) {
     fn_8000D838(gStaticObject);
 #undef gStaticObject
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801EA4BC_0)(void) = fn_801EA4BC;
+#pragma force_active reset

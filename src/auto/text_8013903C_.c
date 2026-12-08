@@ -14,3 +14,7 @@ void fn_8013903C(void) {
 
 #pragma section ".ctors$00"
 DECL_SECTION(".ctors$00") funcptr_t D_802ED18C = fn_8013903C;
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8013903C_0)(void) = fn_8013903C;
+#pragma force_active reset

@@ -14,3 +14,7 @@ void fn_800DCE04(void) {
 #undef gLayoutListEnd
 #undef gSharedStorageWord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800DCE04_0)(void) = fn_800DCE04;
+#pragma force_active reset

@@ -13,3 +13,7 @@ void fn_80167848(void) {
 #undef s_value
 #undef s_initRecord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80167848_0)(void) = fn_80167848;
+#pragma force_active reset

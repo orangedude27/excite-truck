@@ -9,3 +9,7 @@ void fn_802BECDC(void) {
     fn_8000D838(gStaticObject);
 #undef gStaticObject
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802BECDC_0)(void) = fn_802BECDC;
+#pragma force_active reset

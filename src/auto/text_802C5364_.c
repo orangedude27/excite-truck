@@ -14,3 +14,7 @@ void fn_802C5364(void)
 #undef s_value
 #undef s_initRecord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802C5364_0)(void) = fn_802C5364;
+#pragma force_active reset

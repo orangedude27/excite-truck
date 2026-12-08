@@ -9,3 +9,7 @@ void fn_801345D0(void) {
     fn_8000D838(sStaticDtorRecord);
 #undef sStaticDtorRecord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801345D0_0)(void) = fn_801345D0;
+#pragma force_active reset

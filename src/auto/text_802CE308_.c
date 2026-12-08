@@ -28,3 +28,7 @@ void fn_802CE308(void) {
 #undef angleRad
 #undef RegisterNode
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802CE308_0)(void) = fn_802CE308;
+#pragma force_active reset

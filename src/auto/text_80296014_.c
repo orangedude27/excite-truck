@@ -45,3 +45,7 @@ void fn_80296014(void) {
 #undef Pool_ConstructEntry
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80296014_0)(void) = fn_80296014;
+#pragma force_active reset

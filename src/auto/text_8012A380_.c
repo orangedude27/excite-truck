@@ -7,3 +7,7 @@ extern void fn_8000D838(void *queue);
 void fn_8012A380(void) {
     fn_8000D838(lbl_8055DFE8);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8012A380_0)(void) = fn_8012A380;
+#pragma force_active reset

@@ -25,3 +25,7 @@ void fn_802CA0A4(void) {
 #undef minusOneFloat
 #undef RegisterNode
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802CA0A4_0)(void) = fn_802CA0A4;
+#pragma force_active reset

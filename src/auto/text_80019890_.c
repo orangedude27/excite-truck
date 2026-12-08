@@ -12,3 +12,7 @@ extern void fn_8000D838(void *record);
 void fn_80019890(void) {
     registerStaticDtor(sStaticDtorRecord);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80019890_0)(void) = fn_80019890;
+#pragma force_active reset

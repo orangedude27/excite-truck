@@ -19,3 +19,7 @@ void fn_802DAC70(void) {
     fn_8002F53C(lbl_804DB068, fn_8001BA68, 0, 0xC, 0x51);
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802DAC70_0)(void) = fn_802DAC70;
+#pragma force_active reset

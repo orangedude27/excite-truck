@@ -11,3 +11,7 @@ extern void fn_8000D838(void *record); /* push a static-destructor record onto t
 void fn_801274C0(void) {
     fn_8000D838(lbl_8055DF00);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801274C0_0)(void) = fn_801274C0;
+#pragma force_active reset

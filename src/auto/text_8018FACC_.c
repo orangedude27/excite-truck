@@ -14,3 +14,7 @@ void fn_8018FACC(void) {
     *(float *)(lbl_80332840 + 0x210) = lbl_80562060;
     *(float *)(lbl_80332840 + 0x250) = lbl_80562064;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8018FACC_0)(void) = fn_8018FACC;
+#pragma force_active reset

@@ -24,3 +24,7 @@ void fn_802D3ED4(void) {
     fn_8002F53C(lbl_804CA088, &fn_802D3F30, 0, 0x14, 7);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802D3ED4_0)(void) = fn_802D3ED4;
+#pragma force_active reset

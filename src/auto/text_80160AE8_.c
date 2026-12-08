@@ -14,3 +14,7 @@ void fn_80160AE8(void) {
 #undef sColor
 #undef sDtorRecord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80160AE8_0)(void) = fn_80160AE8;
+#pragma force_active reset

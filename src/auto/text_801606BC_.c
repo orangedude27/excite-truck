@@ -17,3 +17,7 @@ void fn_801606BC(void) {
     lbl_8055E2A4 = lbl_80561800 * lbl_80561804;
     lbl_8055E2A8 = (int)(lbl_80561828 * (lbl_80561808 / lbl_80561800)) + 1;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801606BC_0)(void) = fn_801606BC;
+#pragma force_active reset

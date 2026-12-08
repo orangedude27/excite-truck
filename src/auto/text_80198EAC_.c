@@ -30,3 +30,7 @@ void fn_80198EAC(void) {
     __register_global_object(lbl_80434A10, __dt__Q36PSGame10SoundTable11CategoryMgrFv, lbl_80434A04);
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80198EAC_0)(void) = fn_80198EAC;
+#pragma force_active reset

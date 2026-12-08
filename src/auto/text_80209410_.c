@@ -16,3 +16,7 @@ void fn_80209410(void) {
     fn_8000D838(&lbl_8055EDA0);
     initLocalizedMessage(lbl_8048929C, lbl_8033C1B0);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80209410_0)(void) = fn_80209410;
+#pragma force_active reset

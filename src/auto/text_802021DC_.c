@@ -22,3 +22,7 @@ void fn_802021DC(void) {
 #undef zeroFloat
 #undef RegisterNode
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802021DC_0)(void) = fn_802021DC;
+#pragma force_active reset

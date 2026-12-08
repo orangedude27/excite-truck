@@ -14,3 +14,7 @@ void fn_80107180(void) {
 #undef gpNextChainNode
 #undef gpSentinelPointer
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80107180_0)(void) = fn_80107180;
+#pragma force_active reset

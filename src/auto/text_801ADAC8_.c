@@ -9,3 +9,7 @@ void fn_801ADAC8(void) {
     fn_8000D838(&lbl_8055E5D8);
     lbl_8055E5E0 = 0xFFFF0000;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801ADAC8_0)(void) = fn_801ADAC8;
+#pragma force_active reset

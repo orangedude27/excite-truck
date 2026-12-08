@@ -21,3 +21,7 @@ void fn_8000D800(void)
 #undef STATIC_DTOR_LIST_END
 #undef s_initRecord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8000D800_0)(void) = fn_8000D800;
+#pragma force_active reset

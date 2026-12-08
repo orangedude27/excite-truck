@@ -13,3 +13,7 @@ void fn_8013C714(void) {
     lineInfoCache.entryCount = 0;
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8013C714_0)(void) = fn_8013C714;
+#pragma force_active reset

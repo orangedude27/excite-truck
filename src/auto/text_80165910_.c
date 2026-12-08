@@ -20,3 +20,7 @@ void fn_80165910(void) {
     __register_global_object(&lbl_8042FDEC, &fn_80165970, &lbl_8042FDE0);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80165910_0)(void) = fn_80165910;
+#pragma force_active reset

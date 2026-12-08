@@ -19,3 +19,7 @@ void fn_801072C4(void) {
 #undef gpObjectChainNode
 #undef sLeafObject
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801072C4_0)(void) = fn_801072C4;
+#pragma force_active reset

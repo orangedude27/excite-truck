@@ -13,3 +13,7 @@ void initSharedPointer(void) {
 #undef gpSharedPointer
 #undef gSharedStorageWord
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800DFC5C_0)(void) = fn_800DFC5C;
+#pragma force_active reset

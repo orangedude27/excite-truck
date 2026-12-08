@@ -24,3 +24,7 @@ void fn_800FD990(void) {
                              (void*)&__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FD9C8,
                              &lbl_80415060);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800FD990_0)(void) = fn_800FD990;
+#pragma force_active reset

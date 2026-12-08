@@ -8,3 +8,7 @@ void fn_801076C4(void) {
     sLeafObject = 0;
 #undef sLeafObject
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801076C4_0)(void) = fn_801076C4;
+#pragma force_active reset

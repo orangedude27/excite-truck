@@ -34,3 +34,7 @@ void fn_800218FC(void) {
     constructArray(sTipsCameras, defaultTipsCameraCtor, 0, 0x70, 8);
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_800218FC_0)(void) = fn_800218FC;
+#pragma force_active reset

@@ -71,3 +71,7 @@ extern void initLocalizedMessage(void *, void *);
     initLocalizedMessage(entries + 0x5CC, keys + 0x17F8);
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_bindMessageCacheKeys_0)(void) = bindMessageCacheKeys;
+#pragma force_active reset

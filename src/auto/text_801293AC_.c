@@ -18,3 +18,7 @@ extern void fn_8000D838(struct StaticDtorRecord *record);
 void fn_801293AC(void) {
     fn_8000D838(lbl_8055DFB0);
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801293AC_0)(void) = fn_801293AC;
+#pragma force_active reset

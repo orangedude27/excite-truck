@@ -12,3 +12,7 @@ void fn_8022F21C(void) {
     fn_8000D838(&lbl_8055EFE8);
     lbl_8055EFF0 = 0x7F000000;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8022F21C_0)(void) = fn_8022F21C;
+#pragma force_active reset

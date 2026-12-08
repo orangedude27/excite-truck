@@ -20,3 +20,7 @@ void fn_8015EB98(void) {
     __register_global_object(&lbl_8042FD34, &fn_8015EBF8, &lbl_8042FD28);
 }
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8015EB98_0)(void) = fn_8015EB98;
+#pragma force_active reset

@@ -13,3 +13,7 @@ void fn_801E2BEC(void) {
     lbl_8055EA30 = 0xFFFF0000;
     lbl_8055EA34 = 0xFFFF0000;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801E2BEC_0)(void) = fn_801E2BEC;
+#pragma force_active reset

@@ -28,3 +28,7 @@ void fn_8023995C(void) {
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8023995C_0)(void) = fn_8023995C;
+#pragma force_active reset

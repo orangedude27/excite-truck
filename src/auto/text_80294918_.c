@@ -35,3 +35,7 @@ void fn_80294918(void) {
     fn_8002F53C(lbl_804B4030, fn_8029496C, 0, sizeof(RotationAxis), ROTATION_AXIS_COUNT);
     *(s32 *)(gChunkCache + 0x180) = 0;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80294918_0)(void) = fn_80294918;
+#pragma force_active reset
