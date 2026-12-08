@@ -635,10 +635,12 @@ void fn_8024A2BC(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 extern char lbl_80343E7C[];
+static inline s32 find_eve_entry(s32 *entry, s32 count, s32 key);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
     extern unsigned char lbl_8055F290;
+    extern const char *getEventEnvironName(s32);
     int zero = 0;
     register void *object;
     register int index;
@@ -658,8 +660,8 @@ void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
         offset = zero;
         goto outer_check;
 outer_body:
-        if (stricmp((char *)fn_800081BC(
-                        *(void **)((char *)*(void **)*list + offset)),
+        if (stricmp((char *)getEventEnvironName(
+                        (s32)*(void **)((char *)*(void **)*list + offset)),
                     *(char **)((char *)object + 0x1C)) == 0) {
             void *header = *list;
             int itemCount = *(int *)((char *)object + 0x14);
@@ -674,12 +676,11 @@ outer_body:
                              *(int *)((char *)record + 4)) + 0x70);
             archiveIndex = 0;
             while (archiveCount > archiveIndex) {
-                if (record != (void *)fn_80012870(
+                if (record == (void *)fn_80012870(
                         *(int *)((char *)record + 4), archiveIndex)) {
-                    archiveIndex++;
-                } else {
                     goto archive_done;
                 }
+                archiveIndex++;
             }
             archiveIndex = -1;
 archive_done:
@@ -692,14 +693,13 @@ archive_done:
                 void *table = lbl_8055F28C;
                 int tableCount = *(int *)((char *)table + 4);
                 while (tableIndex < tableCount) {
-  int temp;
+                    int temp;
                     temp = *(int *)(*(char **)table + tableOffset);
-                    if (temp !=
-                        *(int *)record) {
+                    if (temp == *(int *)record) {
+                        goto table_found;
+                    } else {
                         tableOffset += 0x18;
                         tableIndex += 1;
-                    } else {
-                        goto table_found;
                     }
                 }
                 tableIndex = -1;
