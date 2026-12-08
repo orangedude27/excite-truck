@@ -18,6 +18,4 @@ void fn_801E49E0(void) {
     *(int *)&lbl_8055EA78 = 0xFFFF0000;
     *(volatile short *)&lbl_8055EA80 = 0x401;
 }
-#pragma opt_propagation reset
-#pragma scheduling on
 #pragma pop
