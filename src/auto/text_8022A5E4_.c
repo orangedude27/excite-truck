@@ -887,7 +887,7 @@ extern double lbl_805635A0;
 /* Lerp between two packed 0xAARRGGBB colors: each of the four bytes is
  * interpolated from fromColor to toColor by t, truncated, and repacked in the
  * same byte order (least-significant byte first). */
-unsigned int lerpColorARGB(unsigned int fromColor, unsigned int toColor, float t) {
+/* Lerps between two packed 0xAARRGGBB colors, interpolating each byte and repacking it in the same order. */ unsigned int lerpColorARGB(unsigned int fromColor, unsigned int toColor, float t) {
     float toB, toG, toR, toA, fromB, fromG, fromR, fromA;
     float mixB, mixG, mixR, mixA;
     int outG, outB, outR, outA;
