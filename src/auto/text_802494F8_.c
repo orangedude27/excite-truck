@@ -636,7 +636,7 @@ void fn_8024A2BC(void *arg0, s32 arg1, s32 arg2) {
 #pragma pop
 extern char lbl_80343E7C[];
 extern int fn_80012870();
-static inline s32 find_eve_entry_early(void *table, s32 key) {
+static s32 find_eve_entry_early(void *table, s32 key) {
     s32 i;
     for (i = 0; i < *(s32 *)((char *)table + 4); i++) {
         if (*(s32 *)(*(s32 *)table + i * 0x18) == key)
@@ -690,16 +690,7 @@ outer_body:
             }
             archiveCount = *(int *)((char *)getEveRecord(
                              *(int *)((char *)record + 4)) + 0x70);
-            archiveIndex = 0;
-            while (archiveCount > archiveIndex) {
-                if (record == (void *)fn_80012870(
-                        *(int *)((char *)record + 4), archiveIndex)) {
-                    goto archive_done;
-                }
-                archiveIndex++;
-            }
-            archiveIndex = -1;
-archive_done:
+            archiveIndex = find_archive_index(record, archiveCount);
             *(int *)((char *)object +
                      *(int *)((char *)object + 0x14) * 0xC + 0x24) =
                 archiveIndex;
