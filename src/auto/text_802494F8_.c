@@ -636,14 +636,6 @@ void fn_8024A2BC(void *arg0, s32 arg1, s32 arg2) {
 #pragma pop
 extern char lbl_80343E7C[];
 extern int fn_80012870();
-static s32 find_eve_entry_early(void *table, s32 key) {
-    s32 i;
-    for (i = 0; i < *(s32 *)((char *)table + 4); i++) {
-        if (*(s32 *)(*(s32 *)table + i * 0x18) == key)
-            return i;
-    }
-    return -1;
-}
 static inline s32 find_archive_index(void *record, s32 count) {
     s32 i;
     for (i = 0; i < count; i++) {
@@ -695,9 +687,9 @@ outer_body:
                      *(int *)((char *)object + 0x14) * 0xC + 0x24) =
                 archiveIndex;
             {
-                int tableOffset = 0;
-                int tableIndex = 0;
-                void *table = lbl_8055F28C;
+                register int tableOffset = 0;
+                register int tableIndex = 0;
+                register void *table = lbl_8055F28C;
                 int tableCount = *(int *)((char *)table + 4);
                 while (tableIndex < tableCount) {
                     int temp;
