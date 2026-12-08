@@ -145,7 +145,7 @@ int fn_801DF93C(int arg0)
   extern float lbl_80562C34;
   extern float lbl_80562C38;
   extern float fn_8014AEC8(void *);
-  extern int fn_80141F7C(float);
+  extern int isNearlyZero(float);
   extern void *GetRacerCount(void);
   extern void fn_8014C72C(void *, void *);
   extern float fn_8014C8F8(float, float, float);
@@ -213,7 +213,7 @@ int fn_801DF93C(int arg0)
   mgr = gEffectManager;
   base = lbl_803395D8;
   subject = GetPlayerCarIndex(arg0);
-  if (fn_80141F7C(fn_8014AEC8((void *) fn_801DFF08(subject))) != 0)
+  if (isNearlyZero(fn_8014AEC8((void *) fn_801DFF08(subject))) != 0)
   {
     return 0;
   }
@@ -268,7 +268,7 @@ int fn_801DF93C(int arg0)
     {
       fn_8014C72C(*((void **) (((char *) mgr) + 0xE4)), base + 0xE4);
     }
-    if (fn_80141F7C(f31) != 0)
+    if (isNearlyZero(f31) != 0)
     {
       rem = ((float (*)(float, float)) fn_801DFE94)((lbl_80562C2C * getGameTimeSeconds()) * fn_80176A2C(), lbl_80562C20);
       if (rem < lbl_80562C30)
@@ -309,7 +309,7 @@ int fn_801DF93C(int arg0)
       fn_8014C72C(*((void **) (((char *) mgr) + 0xE4)), base + 0x13C);
     }
   }
-  if ((fn_80141F7C(f31) == 0) && ((*((unsigned char *) (entry + 0xC))) != 0))
+  if ((isNearlyZero(f31) == 0) && ((*((unsigned char *) (entry + 0xC))) != 0))
   {
     t = lbl_8055AE40 / fn_80176A2C();
     interp = fn_8014C8B4(t - f30, t - (t * lbl_80562C30), lbl_80562C1C, lbl_80562C20, f31);

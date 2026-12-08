@@ -2885,7 +2885,7 @@ extern "C" void fn_80141CC0(char *);
 extern "C" void fn_80141DAC(char *);
 extern "C" s32 fn_80141E90(f32 *, f32);
 extern "C" void *fn_80141EB0(RingBuf8013D2C4 *);
-extern "C" s32 fn_80141F7C(f32);
+extern "C" s32 isNearlyZero(f32);
 extern "C" u8 fn_80141FA0(void *);
 extern "C" s32 suddenDeathAdjustLevel(void *, f32);
 extern "C" s32 fn_801420D4(void *);
@@ -3028,7 +3028,7 @@ extern "C" void fn_80141574(char *arg0) {
                         *(f32 *)(e + 0x108) = fn_801429D0(vf, *(f32 *)(e + 0x108) - f29);
                         if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
                             fn_80142B60((void *)*(s32 *)(self + 0x27C));
-                        if (lbl_8055E1BC == 0 && fn_80141F7C(*(f32 *)(e + 0x108)) != 0)
+                        if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(e + 0x108)) != 0)
                             *(f32 *)(e + 0x94) = f31;
                         u32 rr = (u32)fn_80141F28((RingBuf8013D2C4 *)(self + 0xC0), 0);
                         if (rr != 0) {
@@ -3048,9 +3048,9 @@ extern "C" void fn_80141574(char *arg0) {
                     }
                     if (fn_80142978(self + 0x74) != 0 && fn_80142978(self + 0x6C) != 0)
                         fn_80142948(self + 0x6C);
-                    if (flag != 0 || fn_80141F7C(*(f32 *)(e + 0x94)) != 0 ||
+                    if (flag != 0 || isNearlyZero(*(f32 *)(e + 0x94)) != 0 ||
                         *(s32 *)(cfg + 0x14) == *(s32 *)(self + 0x68) || *(s32 *)(e + 0x124) < 0) {
-                        if (fn_80141F7C(*(f32 *)(e + 0x94)) != 0)
+                        if (isNearlyZero(*(f32 *)(e + 0x94)) != 0)
                             fn_80141DAC((char *)(self + 0x134));
                         else
                             fn_80141CC0((char *)(self + 0x134));
@@ -3282,7 +3282,7 @@ extern "C" s32 fn_80141F28(RingBuf8013D2C4 *rb, s32 n) {
     return (s32)base + index * 12;
 }
 #pragma small_data off
-extern "C" s32 fn_80141F7C(f32 value) {
+extern "C" s32 isNearlyZero(f32 value) {
 #define FLOAT_EPS lbl_80558DC4[0]
     /* True when value is effectively zero (its magnitude is within 2^-23). */
     return (f32)__fabs((f64)value) <= FLOAT_EPS;

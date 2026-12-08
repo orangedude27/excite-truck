@@ -3,7 +3,7 @@
 #include <types.h>
 static inline s32 F2I_80159708(f32 f) { return (s32)f; }
 extern "C" void fn_8014AEC8(void*);
-extern "C" s32 fn_80141F7C(f32);
+extern "C" s32 isNearlyZero(f32);
 extern "C" s32 getBonusTrackerRecordCount(void*);
 extern "C" void stepBonusTrackerAward(void*);
 extern "C" f32 emitBonusTrackerValue(void*, void*);
@@ -1552,7 +1552,7 @@ extern "C" void fn_80158824(Unk801577F0* player) {
 }
 
 extern "C" f32 lbl_8056177C;
-extern "C" s32 fn_80141F7C(f32);
+extern "C" s32 isNearlyZero(f32);
 extern "C" void flushBonusTrackerIfProgress(void* arg0) {
     /* If this frame player has progress, emit the current record's scaled value and reset its counters. */
     Fn8015889C* self = (Fn8015889C*)arg0;
@@ -1564,7 +1564,7 @@ extern "C" void flushBonusTrackerIfProgress(void* arg0) {
                 self->v35(&value); self->v33();
             }
         }
-        if (fn_80141F7C(value) == 0) self->v38(self->mProgress25C);
+        if (isNearlyZero(value) == 0) self->v38(self->mProgress25C);
         f32 frameTime;
         f32 elapsed;
         f32 zero;
@@ -1676,7 +1676,7 @@ extern "C" f32 BonusTracker_updateFromPlayer(void* tracker, void* player) {
     BonusTrackerVtbl* self = (BonusTrackerVtbl*)tracker;
     flag272 = 0;
     fn_8014AEC8(player);
-    if (((s32 (*)(void))fn_80141F7C)() != 0 && self->canTrackPlayer(player) != 0) {
+    if (((s32 (*)(void))isNearlyZero)() != 0 && self->canTrackPlayer(player) != 0) {
         if (playerProgress > playerLevel) self->onLevelReached();
         f32 speed = getFramePlayerSpeed(player);
         f32 scale = lbl_8056177C;
@@ -1694,7 +1694,7 @@ extern "C" f32 BonusTracker_updateFromPlayer(void* tracker, void* player) {
             if (listener != 0) clearBonusListenerPending(listener);
         }
         emitted = 0.0f;
-    } else if (((s32 (*)(f32))fn_80141F7C)(playerTime) != 0) {
+    } else if (((s32 (*)(f32))isNearlyZero)(playerTime) != 0) {
         emitted = emitBonusTrackerValue(tracker, player);
     } else {
         self->onIdleFrame();
@@ -1978,7 +1978,7 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
    self->v35(&value);
    self->v33();
   }
-  if (!fn_80141F7C(value)) self->v38(*(f32*)(bytes+0x25c));
+  if (!isNearlyZero(value)) self->v38(*(f32*)(bytes+0x25c));
   f32 newTime=*(f32*)(bytes+0x258)+lbl_8056177C, zero=0.0f;
   *(f32*)(bytes+0x25c)=zero; *(f32*)(bytes+0x264)=zero; *(f32*)(bytes+0x258)=newTime;
   result=value;
@@ -1998,7 +1998,7 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
    value = *(f32*)(bytes+0x250)*self->v20(self->v23());
    self->v35(&value); self->v33();
   }
-  if (!fn_80141F7C(value)) self->v38(*(f32*)(bytes+0x25c));
+  if (!isNearlyZero(value)) self->v38(*(f32*)(bytes+0x25c));
   f32 newTime=*(f32*)(bytes+0x258)+lbl_8056177C, zero=0.0f;
   *(f32*)(bytes+0x25c)=zero; *(f32*)(bytes+0x264)=zero; *(f32*)(bytes+0x258)=newTime;
   result=value;
@@ -2019,7 +2019,7 @@ extern "C" void fn_80159AB4(void* arg0) {
             self->v35((f32*)&value); self->v33();
         }
     }
-    if (fn_80141F7C(value) == 0) self->v38(self->mProgress25C);
+    if (isNearlyZero(value) == 0) self->v38(self->mProgress25C);
     f32 frameTime;
     f32 elapsed;
     f32 zero;
@@ -2222,7 +2222,7 @@ skip_reset:
         s32 current = ((Fn8015889C*)a)->v23();
         if (current == last) end = 1;
     }
-    if (fn_80141F7C(*(f32*)(p+0x254)) || end) {
+    if (isNearlyZero(*(f32*)(p+0x254)) || end) {
         if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))fn_8015A368)(a,arg1);
         if (!end) flushPendingBonusEvent((Unk8015A368C*)a);
     } else if (*(s32*)(p+0x264) > 0) {
@@ -2529,7 +2529,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
         s32 current = ((Fn8015889C*)tracker)->v23();
         if (current == last) end = 1;
     }
-    if (fn_80141F7C(*(f32*)(p+0x254)) || end) {
+    if (isNearlyZero(*(f32*)(p+0x254)) || end) {
         if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))fn_8015A368)(tracker,playerCar);
         if (!end) flushPendingBonusEvent((Unk8015A368C*)tracker);
     } else if (*(s32*)(p+0x264) > 0) {
@@ -2666,7 +2666,7 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
         cur = self->v23();
         if (cur == nlast) end = 1;
     }
-    if (fn_80141F7C(*(f32 *)(p + 0x254)) || end) {
+    if (isNearlyZero(*(f32 *)(p + 0x254)) || end) {
         if (*(s32 *)(p + 0x264) > 0) result = ((f32 (*)(void *, void *))fn_8015A368)(a, (void *)arg1);
         if (!end) flushPendingBonusEvent((Unk8015A368C *)a);
     } else if (*(s32 *)(p + 0x264) > 0) {
@@ -3369,7 +3369,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
         }
     }
 
-    if ((fn_80141F7C(tracker->m254) != 0) || (atLastRecord != 0)) {   // hold timer expired
+    if ((isNearlyZero(tracker->m254) != 0) || (atLastRecord != 0)) {   // hold timer expired
         if (tracker->m264 > 0) {
             score = ((f32 (*)(void*, void*))fn_8015A368)(tracker, player);
         }
@@ -3777,7 +3777,7 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
         s32 current = ((BonusTracker *)tracker)->getIndex();
         if (current == lastRecord) atLastRecord = 1;
     }
-    if (fn_80141F7C(*(f32 *)(p + 0x254)) || atLastRecord) {
+    if (isNearlyZero(*(f32 *)(p + 0x254)) || atLastRecord) {
         if (*(s32 *)(p + 0x264) > 0) score = ((f32 (*)(void *, void *))fn_8015A368)(tracker, truck);
         if (!atLastRecord) flushPendingBonusEvent((Unk8015A368C *)tracker);
     } else if (*(s32 *)(p + 0x264) > 0) ((BonusTracker *)tracker)->refreshDisplay();

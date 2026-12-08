@@ -31,7 +31,7 @@ extern void fn_8014AF60(void *, void *, s32);
 extern s32 fn_8014AD64(void *);
 extern f32 fn_8014AD6C(void *);
 extern void fn_8014AD74(void *);
-extern s32 fn_80141F7C(f32);
+extern s32 isNearlyZero(f32);
 extern int fn_801476C4();
 extern u8 *__AXGetStackHead();
 extern void formatGroupedInt(void *, s32, s32);
@@ -898,7 +898,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
             {
               getRegisteredObject(*((s32 *) (r24 + 0x1268)));
               fn_8014AEC8(it);
-              if (!fn_80141F7C(fn_8014AEC8(it)))
+              if (!isNearlyZero(fn_8014AEC8(it)))
               {
                 fn_8014AF58(it);
                 if (fn_8014AEC0(it) == 0xD)
@@ -1690,7 +1690,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
             t = (Rect *)mgr->rect(strings + 0x1fc);
             if (t != 0) {
                 fn_801460F4(&r170);
-                if (fn_80141F7C(f30) != 0) {
+                if (isNearlyZero(f30) != 0) {
                     Rect *found;
                     f24 = fn_8014C8B4(lbl_80561648, lbl_80561658, lbl_80561648, lbl_8056164C, f25);
                     found = 0;
@@ -3925,7 +3925,7 @@ void fn_80151A40(void *arg0) {
 
 #pragma cplusplus off
 #pragma pop
-extern s32 fn_80141F7C(f32); /* true when a float is effectively zero */
+extern s32 isNearlyZero(f32); /* true when a float is effectively zero */
 extern void fn_80149650(void); /* frame-driven sine oscillation, period 0x40 (result in f1) */
 extern void fn_80151C98(void *, s32); /* apply a packed appearance value to an entry */
 extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor t */
@@ -3989,7 +3989,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
  while (entryIndex < *(s32 *)((s32)manager + 0x18)) {
      entry = *(void **)(*(s32 *)((s32)manager + 0x14) + entryOffset);
      blend = *(f32 *)((u8 *)entry + 0x34);
-     if (fn_80141F7C(blend) != 0 && animateColors != 0 && ((u8 *)entry)[0xCC] != 0) {
+     if (isNearlyZero(blend) != 0 && animateColors != 0 && ((u8 *)entry)[0xCC] != 0) {
          blend = ((f32 (*)(void))fn_80149650)();
          colorRecordA = fn_801538E4(entry);
          colorRecordB = fn_801538E4(entry);
@@ -6577,6 +6577,7 @@ void fn_8014F194(void *arg0) {
     *(s32 *)(p + 0x18) = (s32)createSoundObject(lbl_8032D358 + 0xA9C, 1);
 }
 
+#pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_8014FB7C(void *arg0) {
     class VObj {
@@ -6616,7 +6617,6 @@ extern "C" void fn_8014FB7C(void *arg0) {
         obj -= 0x240;
     } while (i >= 0);
 }
-
 extern "C" f32 lbl_8055E24C;
 extern "C" f32 lbl_805616D4, lbl_805616D8, lbl_805616DC;
 extern "C" s32 lbl_80559F88;
