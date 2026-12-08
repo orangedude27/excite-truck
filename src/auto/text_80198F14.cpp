@@ -120,7 +120,7 @@ inline void fn_8019AC44_compat(f32* a, f32* b, f32 c) {}
 static inline void fn_8019AC44_3(f32* a, f32* b, f32 c) {}
 extern char lbl_803339B8[];
 extern void fn_8019F03C();
-extern "C" s32 fn_8019DDFC(s32, s32, s32, s32, void*, void*, f32);
+extern "C" s32 intersectRaySphere(s32, s32, s32, s32, void*, void*, f32);
 extern "C" f64 mslSqrt(f32);
 extern "C" void fn_8019ECC4(void*, s32, s32);
 extern char sSphrShapeVtable[];
@@ -2217,7 +2217,7 @@ extern f32 lbl_80562354;
 extern f32 lbl_80562358;
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" s32 fn_8019DDFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void * __restrict arg4, void *arg5, f32 farg0) {
+extern "C" s32 intersectRaySphere(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void * __restrict arg4, void *arg5, f32 farg0) {
     f32 * __restrict vec0 = (f32 *)arg0;
     f32 * __restrict vec2 = (f32 *)arg4;
     register f32 x = vec0[0];
@@ -2883,10 +2883,10 @@ extern "C" void fn_8019F1A4(void* obj) {
     fn_8019AC44(obj, (u8*)obj + 0x34, (u8*)obj + 0x40, *(f32*)((u8*)obj + 0x24));
 }
 
-/* Forward to the collision-response helper fn_8019DDFC, supplying obj's embedded
+/* Forward to the collision-response helper intersectRaySphere, supplying obj's embedded
  * position vector (obj+0x34) and radius/scale (obj+0x24); arg1-arg4 pass through. */
 extern "C" void fn_8019F1B4(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    fn_8019DDFC(arg1, arg2, arg3, arg4, (u8 *)obj + 0x34, obj, *(f32 *)((u8 *)obj + 0x24));
+    intersectRaySphere(arg1, arg2, arg3, arg4, (u8 *)obj + 0x34, obj, *(f32 *)((u8 *)obj + 0x24));
 }
 
 #pragma processor reset
@@ -3950,7 +3950,7 @@ extern "C" void tickGroupChildren(void*);
 extern "C" s32 raycastGroupChildren(void *arg0, const f32 *vec, s32 arg2, f32 *arg3, s32 arg4) {
     /* Test a sphere-swept query against the object's children: compute the projected
      * distance from the base position to vec, and if within the radius range check
-     * each child entry with fn_8019DDFC, returning 1 if any child is hit. */
+     * each child entry with intersectRaySphere, returning 1 if any child is hit. */
     f32 delta[3];
     void *base = *(void **)((u8 *)arg0 + 0xC);
     delta[0] = *(f32 *)((u8 *)base + 0x24) - vec[0];
@@ -3965,7 +3965,7 @@ extern "C" s32 raycastGroupChildren(void *arg0, const f32 *vec, s32 arg2, f32 *a
         while (i < *(s32 *)((u8 *)arg0 + 0x174)) {
             void *entry = (u8 *)arg0 + i * 4;
             void *item = *(void **)((u8 *)entry + 0x24);
-            if (((s32 (*)(s32, s32, s32, s32, void *, f32))fn_8019DDFC)((s32)vec, arg2, (s32)arg3, arg4,
+            if (((s32 (*)(s32, s32, s32, s32, void *, f32))intersectRaySphere)((s32)vec, arg2, (s32)arg3, arg4,
                             (u8 *)item + 0x34,
                             *(f32 *)((u8 *)item + 0x24)) != 0) {
                 hit = 1;
