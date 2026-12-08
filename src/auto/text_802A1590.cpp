@@ -931,10 +931,11 @@ extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
     }
     *phase += 0.1f;
 }
-extern "C" void createSmallTrailDustEffect(void* arg0, s32 arg1) {
-    /* Builds effect/config params in a stack buffer (0xA8 bytes), initializes via clearEffectArgs,
-       fills many fields from lbl_805647xx float constants, then creates/stores an effect object
-       for "small trail dust" (lbl_80349A00) using createParticleEffect into arg0+4. */
+extern "C" void createSmallTrailDustEffect(void* effectGroup, s32 effectRes) {
+    /* Builds the "small trail dust" effect config in a 0xA8-byte stack buffer,
+       initializes it via clearEffectArgs, fills its fields from the lbl_805647xx
+       tuning constants, then creates the effect (name lbl_80349A00) and stores
+       its handle in the effect group at +4. */
     u8 space[0xA8];
     u8* cfg = space;
     clearEffectArgs(cfg + 0x18);
@@ -969,7 +970,7 @@ extern "C" void createSmallTrailDustEffect(void* arg0, s32 arg1) {
     *(f32*)(cfg + 0x6C) = lbl_80564734;
     *(f32*)(cfg + 0x90) = lbl_805647A8;
     *(f32*)(cfg + 0x94) = lbl_80564764;
-    *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(cfg + 0x18, lbl_80349A00, arg1);
+    *(s32*)((char*)effectGroup + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(cfg + 0x18, lbl_80349A00, effectRes);
 }
 
 // Effect creation descriptor for the effect builder createParticleEffect.  clearEffectArgs
