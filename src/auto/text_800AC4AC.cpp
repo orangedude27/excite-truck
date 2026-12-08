@@ -19241,7 +19241,7 @@ extern "C" void fn_800C55D8(void *sumBlock, void *diffBlock, s32 *scalePtr) {
     }
 }
 
-extern "C" void permuteFftInput(void *dst, void *src, s32 singleBlock) {
+extern "C" void permuteFftInput(void *dst, void *src, s32 isSingleBlock) {
     /* Copy 16 or 32 u32 words from src to dst in the FFT's internal (Gray-code) order; singleBlock == 1 copies only the first half. */
     s32 *dstWords = (s32 *)dst;
     s32 *srcWords = (s32 *)src;
@@ -19263,7 +19263,7 @@ extern "C" void permuteFftInput(void *dst, void *src, s32 singleBlock) {
     dstWords[14] = srcWords[11];
     dstWords[15] = srcWords[10];
 
-    if (singleBlock != 1) {
+    if (isSingleBlock != 1) {
         dstWords[16] = srcWords[31];
         dstWords[17] = srcWords[30];
         dstWords[18] = srcWords[28];
