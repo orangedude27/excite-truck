@@ -57,7 +57,7 @@ void fn_802924E8(void) {
     fn_80292EA8(gChunkCache);
 }
 
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
 extern float lbl_805644D0, lbl_805644D4, lbl_805644D8, lbl_805644DC, lbl_805644E0;
 #pragma processor 750
@@ -70,10 +70,10 @@ static inline void init_all_802924F4(float one, float offset) {
     int i;
     for (i = 0; i < 6; i++, p += 0x34) {
         float x = randFloatInRange(0, lbl_805644D0, lbl_805644D4);
-        float y = (float)fn_8002F234((one - x * x) - offset);
-        float z = (float)fn_8002F234((one - x * x) - offset);
+        float y = (float)mslSqrt((one - x * x) - offset);
+        float z = (float)mslSqrt((one - x * x) - offset);
         float w = randFloatInRange(0, -z, y);
-        float q = (float)fn_8002F234((one - x * x) - w * w);
+        float q = (float)mslSqrt((one - x * x) - w * w);
         float factor = (randFloatInRange(0, lbl_805644D0, lbl_805644D4) > offset) ? lbl_805644D4 : lbl_805644D0;
         v.x = x;
         *(float *)(p + 0) = (float)(double)x;
@@ -95,10 +95,10 @@ void fn_802924F4(void) {
 
     for (i = 0; i < 6; i++, p += 0x34) {
         register float x = randFloatInRange(0, lbl_805644D0, lbl_805644D4);
-        float y = (float)fn_8002F234((one - x * x) - offset);
-        float z = (float)fn_8002F234((one - x * x) - offset);
+        float y = (float)mslSqrt((one - x * x) - offset);
+        float z = (float)mslSqrt((one - x * x) - offset);
         float w = randFloatInRange(0, -z, y);
-        float q = (float)fn_8002F234((one - x * x) - w * w);
+        float q = (float)mslSqrt((one - x * x) - w * w);
         float factor = (randFloatInRange(0, lbl_805644D0, lbl_805644D4) > offset) ? lbl_805644D4 : lbl_805644D0;
         v.x = x;
         *(float *)(p + 0) = (float)(double)x;
@@ -144,6 +144,8 @@ extern "C" float PSVECMag(float *);
 extern "C" double sin(float);
 extern "C" double cos(float);
 extern float lbl_805644E4;
+#pragma push
+#pragma scheduling 603
 extern "C" void fn_80292698(void) {
     class Dummy_80292698 {
     public:
@@ -209,7 +211,6 @@ extern "C" void fn_80292698(void) {
         }
     }
 }
-
 extern "C" void fn_80292864(void) {
     /* Call virtual method 3 on the object stored in each 0x18-byte entry of the global object list. */
     class Dummy_80292864 {
@@ -380,14 +381,13 @@ int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     float y = arg2[1];
     float x = arg2[0];
     float a0 = arg0[0];
-    float t0 = a0 - x;
     float z = arg2[2];
     float t1;
     float t2;
     double absd;
     register float firstDot, secondDot;
     register float ay, az, nx, s1, k, abs2, s2;
-    delta[0] = t0;
+    delta[0] = a0 - x;
     t1 = arg0[1] - y;
     delta[1] = t1;
     t2 = arg0[2] - z;
@@ -413,52 +413,57 @@ int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     }
     return 0;
 }
-extern void *fn_802C6B44(void);
+extern void *MRModel_LoadModel(void);
 extern void MRModel_ReleaseResource(void *);
 extern int mrModelRegisterNameOverrides(void *, int);
 extern char *ResourceEntry_GetName(int);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
-/* Enumerate the resource list and submit one 0x2C-byte record per entry: the
- * entry's name at +0, the caller's id at +0x10 and secondaryName at +0x14. */
-void fn_80292CD8(void *unused, int recordId, unsigned char *secondaryName) {
-    void *resourceList;
+/* Tell the model system how to rename the groups of one model, e.g. for a chunk
+ * whose profile remaps its textures.  The model resource named by modelName is
+ * loaded (its path is still in r3, so the loader needs no argument here) and one
+ * record is submitted per group of its resource list: an all-zero 0x2C-byte
+ * record holding the group name at +0, the instance id at +0x10 (0 for the later
+ * groups, which are numbered 0, 1, 2, ...) and the remap texture name, copied in
+ * at most 16 bytes with the last one forced to NUL, at +0x14. */
+void registerModelNameOverrides(void *modelName, int instanceId, unsigned char *remapTexture) {
+    void *modelResource;
     char record[0x2C];
     char *entryName;
     char ch;
-    int count;
-    register char *secondaryDst;
-    register int count2;
+    int remapLimit;
+    register char *remapCursor;
+    register int nameLimit;
     char *nameDst;
-    int indexOrId = recordId;
-    int entryOffset = (int)secondaryName;
-    resourceList = fn_802C6B44();
+    int entryIndex = instanceId;
+    int entryOffset = (int)remapTexture;
+    modelResource = MRModel_LoadModel();
     memset(record, 0, 0x2C);
-    secondaryDst = record + 0x14;
-    count = 0x10;
+    remapCursor = record + 0x14;
+    remapLimit = 0x10;
     goto copy_secondary;
 count_secondary:
-    count -= 1;
-    if (count > 0) goto copy_secondary;
-    secondaryDst[-1] = 0;
+    remapLimit -= 1;
+    if (remapLimit > 0) goto copy_secondary;
+    remapCursor[-1] = 0;
     goto copied_secondary;
 copy_secondary:
     ch = *(char *)entryOffset++;
-    *secondaryDst++ = ch;
+    *remapCursor++ = ch;
     if ((signed char)ch != 0) goto count_secondary;
 copied_secondary:
-    *(int *)(record + 0x10) = indexOrId;
-    indexOrId = 0;
+    *(int *)(record + 0x10) = entryIndex;
+    entryIndex = 0;
     entryOffset = 0;
     goto check_list;
 copy_first:
-    entryName = ResourceEntry_GetName(*(int *)((char *)resourceList + 4) + entryOffset);
+    entryName = ResourceEntry_GetName(*(int *)((char *)modelResource + 4) + entryOffset);
     nameDst = record;
-    count2 = 0x10;
+    nameLimit = 0x10;
     goto copy_entry;
 count_entry:
-    count2--;
-    if (count2 > 0) goto copy_entry;
+    nameLimit--;
+    if (nameLimit > 0) goto copy_entry;
     nameDst[-1] = 0;
     goto copied_entry;
 copy_entry:
@@ -468,10 +473,10 @@ copy_entry:
 copied_entry:
     mrModelRegisterNameOverrides(record, 1);
     entryOffset += 0x10;
-    indexOrId++;
+    entryIndex++;
 check_list:
-    if (indexOrId < *(int *)resourceList) goto copy_first;
-    MRModel_ReleaseResource(resourceList);
+    if (entryIndex < *(int *)modelResource) goto copy_first;
+    MRModel_ReleaseResource(modelResource);
 }
 #pragma scheduling on
 /* One row of gChunkTypes: a chunk type's name and the id the chunk system uses
@@ -1210,7 +1215,7 @@ void spawnTerrainChunk(void *effect, const float *position, const float *velocit
 #pragma optimize_for_size reset
 extern int fn_8012C33C(void *);
 extern void boundedSprintf(void *, int, const char *, int, int);
-extern void fn_80292CD8(void *, int, u8 *);
+extern void registerModelNameOverrides(void *, int, u8 *);
 extern int fn_802C6FC0(void *, int, int);
 extern char lbl_80349250[];
 /* Loads the terrain chunk effect's chunk models.  The profile gives a base name
@@ -1233,7 +1238,7 @@ loop:
     if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)
-        fn_80292CD8(name, instance, (u8 *)remapTexture);
+        registerModelNameOverrides(name, instance, (u8 *)remapTexture);
     chunkSys->models[chunkSys->modelCount] = fn_802C6FC0(name, instance, 0);
     count = chunkSys->modelCount;
     count++;
@@ -1614,7 +1619,7 @@ loop:
     if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)
-        fn_80292CD8(name, instance, (u8 *)remapTexture);
+        registerModelNameOverrides(name, instance, (u8 *)remapTexture);
     sys->models[sys->modelCount] = fn_802C6FC0(name, instance, 0);
     count = sys->modelCount;
     count++;
