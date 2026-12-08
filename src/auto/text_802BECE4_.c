@@ -36,7 +36,7 @@ extern void fn_802CAC54(int);
 extern char lbl_8034AE20[];
 typedef unsigned int u32;
 extern int sscanf(const char *, const char *, ...);
-extern float lbl_8055FAF4;
+extern float s_waterSurfaceY;
 extern float lbl_8055FAE0;
 extern int lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0;
 extern float lbl_80564D84;
@@ -131,7 +131,7 @@ extern "C" void fn_802BEDFC(void) {
         }
         releaseValueFile(resource);
     }
-    lbl_8055FAF4 = lbl_8055FAE0;
+    s_waterSurfaceY = lbl_8055FAE0;
 }
 #pragma scheduling on
 #pragma cplusplus reset
@@ -399,7 +399,7 @@ extern "C" void fn_802BF508(void) {
 #pragma cplusplus reset
 /* Returns the water surface height (world Y), the "gen_surf" scale loaded at
    startup (default 0.7) that callers compare against to test submersion. */
-float getWaterSurfaceY(void) { return lbl_8055FAF4; }
+float getWaterSurfaceY(void) { return s_waterSurfaceY; }
 
 #pragma cplusplus on
 /* Invoke virtual method 1 on the current slot's object, if one is present. */
@@ -1172,7 +1172,7 @@ extern void fn_802C03F0(void *arg0)
   float *q;
 
   DrawList_copyCurrentMatrix(&s[84]);
-  f14 = s[94] - lbl_8055FAF4;
+  f14 = s[94] - s_waterSurfaceY;
   DrawList_getViewParams(&s[5], &s[3], &s[4], &s[2], s[94]);
   s[126] = f14 * s[91];
   s[127] = s[3];
@@ -1224,7 +1224,7 @@ extern void fn_802C03F0(void *arg0)
   do
   {
     s[55] = s[94];
-    s[55] = lbl_8055FAF4;
+    s[55] = s_waterSurfaceY;
     s[54] = s[93];
     s[56] = s[95];
     if (r27 == 0x3F)
@@ -1325,7 +1325,7 @@ extern void fn_802C03F0(void *arg0)
     f8 = s[76];
   }
   s[31] = s[79];
-  f8 = (lbl_8055FAF4 - s[37]) / f8;
+  f8 = (s_waterSurfaceY - s[37]) / f8;
   f7 = s[75] * f8;
   f6 = s[36] + f7;
   f5 = s[76] * f8;
