@@ -288,7 +288,7 @@ extern char lbl_8032A0A0[];
 void freeRingHeapBlock(void *, u8 *, s32, s32);
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void fn_80128584(s32 ptr, s32 arg1) {
+void MemFreeRing(s32 ptr, s32 arg1) {
     s32 inPrimaryBuffer;
     u32 bufferStart;
     u32 bufferEnd;
@@ -457,32 +457,32 @@ extern "C" void fn_8012921C(void *arg0, s32 arg1) {
 }
 #pragma scheduling on
 #pragma cplusplus off
-void fn_80128584(s32, s32);
+void MemFreeRing(s32, s32);
 
 void fn_80128658(s32 block) {
     /* Free a "MemAlloc" heap block (allocation source id 1) through the ring-buffer free routine. */
-    fn_80128584(block, 1);
+    MemFreeRing(block, 1);
 }
 
 /* Free a block that was allocated through MemAllocPhys (allocator source id 2):
-   hand it and its source id to fn_80128584, which routes it to the right heap. */
+   hand it and its source id to MemFreeRing, which routes it to the right heap. */
 void fn_80128660(s32 block) {
     /* Free a "MemAllocPhys" heap block (allocation source id 2) through the ring-buffer free routine. */
-    fn_80128584(block, 2);
+    MemFreeRing(block, 2);
 }
 
 /* Frees an object using allocator mode 3. */
 void fn_80128668(s32 object) {
     /* Free a C++ "new" object (allocation source id 3) through the ring-buffer free routine. */
-    fn_80128584(object, 3);
+    MemFreeRing(object, 3);
 }
 
 /* Free a block that was allocated through new[]: the allocator source id 0
-   ("new[]" in the fn_801281A0 name table) is passed on to fn_80128584, which
+   ("new[]" in the fn_801281A0 name table) is passed on to MemFreeRing, which
    frees it and reports any mismatch with the id recorded in the block header.
    The siblings pick the other sources: 1 MemAlloc, 2 MemAllocPhys, 3 new. */
 void fn_80128670(s32 block) {
-    fn_80128584(block, 0);
+    MemFreeRing(block, 0);
 }
 
 #pragma scheduling invalid_target

@@ -96,7 +96,7 @@ extern void *getDeitySlot(int);
 extern int getDeitySlotCount(void);
   extern char lbl_80338C78[];
 extern char lbl_80338BD0[];
-/* The delete entry point: fn_80128584(object, 3), i.e. MemFree on the object's
+/* The delete entry point: MemFreeRing(object, 3), i.e. MemFree on the object's
  * heap.  The destructor helpers below call it with no argument because the
  * object is already in the argument register where they branch out to it. */
 extern int fn_80128668(void);

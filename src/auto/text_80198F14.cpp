@@ -1675,37 +1675,40 @@ extern "C" s32 fn_8019C854(void* arg0, void* arg1) {
     }
     return 0;
 }
-extern "C" s32 fn_8019CCCC(void* arg0, Vec* arg1, void* arg2, f32 farg0) {
+extern "C" s32 fn_8019CCCC(void *arg0, Vec *arg1, void *arg2, f32 farg0)
+{
   f32 temp;
-    if (fn_8019B08C(arg0, arg1, arg2, farg0) != 0) {
-        return 1;
-    }
-    CornerV3 pos, neg;
-    u32 axisBits[3];
-    u32 transBits[3];
-    u32* m = *(u32**)((u8*)arg2 + 0xC);
-    f32 dim = *(f32*)((u8*)arg2 + 0x28);
-    f32 negDim = -dim;
-    axisBits[2] = m[8];
-    axisBits[0] = m[6];
-    axisBits[1] = m[7];
-    transBits[1] = m[10];
-    transBits[0] = m[9];
-    transBits[2] = m[11];
-    f32 radius = *(f32*)((u8*)arg2 + 0x24);
-    f32* axis = (f32*)axisBits;
-    f32* trans = (f32*)transBits;
-    temp = trans[0];
-    pos.x = temp + axis[0] * dim;
-    neg.x = trans[0] + axis[0] * negDim;
-    pos.y = trans[1] + axis[1] * dim;
-    neg.y = trans[1] + axis[1] * negDim;
-    pos.z = trans[2] + axis[2] * dim;
-    neg.z = trans[2] + axis[2] * negDim;
-    u32 result = 0;
-    result = (result | fn_8019AA34(arg0, arg1, arg2, &pos, 0, 0, farg0, radius)) != 0;
-    result = (result | fn_8019AA34(arg0, arg1, arg2, &neg, 0, 0, farg0, radius)) != 0;
-    return result;
+  if (fn_8019B08C(arg0, arg1, arg2, farg0) != 0)
+  {
+    return 1;
+  }
+  CornerV3 pos;
+  CornerV3 neg;
+  u32 axisBits[3];
+  u32 transBits[3];
+  u32 *m = *((u32 **) (((u8 *) arg2) + 0xC));
+  f32 dim = *((f32 *) (((u8 *) arg2) + 0x28));
+  f32 negDim = -dim;
+  axisBits[2] = m[8];
+  axisBits[0] = m[6];
+  axisBits[1] = m[7];
+  transBits[0] = m[9];
+  transBits[1] = m[10];
+  transBits[2] = m[11];
+  f32 radius = *((f32 *) (((u8 *) arg2) + 0x24));
+  f32 *axis = (f32 *) axisBits;
+  f32 *trans;
+  temp = trans[0];
+  pos.x = temp + (axis[0] * dim);
+  neg.x = ((f32 *) transBits)[0] + (axis[0] * negDim);
+  pos.y = ((f32 *) transBits)[1] + (axis[1] * dim);
+  neg.y = ((f32 *) transBits)[1] + (axis[1] * negDim);
+  pos.z = ((f32 *) transBits)[2] + (axis[2] * dim);
+  neg.z = ((f32 *) transBits)[2] + (axis[2] * negDim);
+  s32 result = 0;
+  result = (result | fn_8019AA34(arg0, arg1, arg2, &pos, 0, 0, farg0, radius)) != 0;
+  result = (result | fn_8019AA34(arg0, arg1, arg2, &neg, 0, 0, farg0, radius)) != 0;
+  return result;
 }
 #pragma pop
 
@@ -2524,7 +2527,7 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
 #pragma pop
 extern "C" s32 fn_8019E834(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -4729,7 +4732,7 @@ extern "C" void *fn_801A2354(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 far
 #pragma scheduling on
 extern "C" s32 fn_801A2434(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -6319,7 +6322,7 @@ extern "C" s32 fn_801A4E88(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
 extern "C" s32 fn_801A4F00(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -6328,7 +6331,7 @@ extern "C" s32 fn_801A4F00(s32 object, s32 shouldDestroy) {
 
 extern "C" s32 fn_801A4F40(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -6337,7 +6340,7 @@ extern "C" s32 fn_801A4F40(s32 object, s32 shouldDestroy) {
 
 extern "C" s32 fn_801A4F80(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }

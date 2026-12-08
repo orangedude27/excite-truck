@@ -586,7 +586,7 @@ s32 fn_80005FE0(s32 object, s32 deleteFlag) {
 
 s32 fn_80006020(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -595,7 +595,7 @@ s32 fn_80006020(s32 object, s32 shouldDestroy) {
 
 s32 fn_80006060(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -1774,7 +1774,7 @@ s32 fn_80007664(s32 ptr, s32 shouldDelete) {
 
 s32 fn_800076A4(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -1799,7 +1799,7 @@ s32 fn_80007724(s32 value, s32 count) {
 
 s32 fn_80007764(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
@@ -1949,7 +1949,7 @@ extern "C" void *fn_800079F0(void *self, s32 deletingFlag) {
 #pragma cplusplus reset
 s32 fn_80007A84(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls fn_80128584 with mode 3). Returns the object. */
+     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }

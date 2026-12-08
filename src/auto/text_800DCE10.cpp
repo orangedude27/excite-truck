@@ -91,7 +91,7 @@ struct SoundEntry60 {
 
 /* CodeWarrior's "delete" helper for destructors (nw4hbm::lyt classes call it at
  * the end of their __dt__): frees `object` with the game's heap free
- * (fn_80128668 -> fn_80128584(obj, 3), "MemFree") when the destructor ran with
+ * (fn_80128668 -> MemFreeRing(obj, 3), "MemFree") when the destructor ran with
  * the deleting flag set.  The free is declared argument-less above, so the
  * pointer stays in r3 for the tail call. */
 extern "C" void *fn_800DCE10(void *object, s32 deleteFlag) {
