@@ -124,7 +124,7 @@ extern int Abend_Panic(const char *, ...);
 extern int GXInitLightDir(unsigned short, unsigned short, unsigned long *);
 extern float lbl_80564FAC, lbl_80564FA8, lbl_80564F88;
 #pragma small_data off
-extern char lbl_804C97D0;
+extern char lbl_804C97D0[0x60];
 extern char lbl_804C97D1;
 extern char lbl_804C97D2;
 extern char lbl_804C97D3;
@@ -384,15 +384,18 @@ void gxDrawDoneCallback(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling 750
+#pragma push
+#pragma scheduling generic
 void fn_802CED50(int arg0, int arg1, int arg2, int arg3) {
-    volatile unsigned char *state = lbl_804C5710;
-    *(volatile int *)(state + 4) = arg0;
-    *(volatile int *)(state + 8) = arg1;
-    *(volatile int *)(state + 0xC) = arg2;
-    *(volatile int *)(state + 0x10) = arg3;
+    unsigned char *state = lbl_804C5710;
+    *(int *)(state + 4) = arg0;
+    *(int *)(state + 8) = arg1;
+    *(int *)(state + 0xC) = arg2;
+    *(int *)(state + 0x10) = arg3;
     state[0] = 1;
     state[1] = 1;
 }
+#pragma pop
 #pragma pop
 extern void KPADSetBtnRepeat(int *, int *, int *, int *);
 #pragma push
@@ -1288,12 +1291,12 @@ void fn_802D0014(float startValue, float endValue, float delta) {
 }
 #pragma push
 #pragma small_data off
-extern __declspec(section ".data") char lbl_804C97D0;
+extern __declspec(section ".data") char lbl_804C97D0[0x60];
 #pragma opt_deadstores off
 void fn_802D007C(float arg0) {
     extern float lbl_80564FA8;
     extern float lbl_80564F88;
-    extern char lbl_804C97D0;
+    extern char lbl_804C97D0[0x60];
     extern unsigned char gRenderRequest[];
     unsigned char *tev;
     float temp_f0;
@@ -1320,29 +1323,35 @@ void fn_802D007C(float arg0) {
 }
 #pragma push
 #pragma cplusplus on
-void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
-    extern char lbl_804C97D0;
-    volatile unsigned char *p = (volatile unsigned char *)&lbl_804C97D0;
-    p[7] = 0xFF;
-    p[5] = b;
-    p[6] = c;
-    p[4] = a;
-    p[0x5C] = 1;
-}
 #pragma push
-#pragma scheduling 603
+#pragma cplusplus off
+#pragma scheduling generic
+typedef struct GxLightState_802D0160 {
+    unsigned char c0[4];
+    unsigned char c1[4];
+    unsigned char pad[0x54];
+    unsigned char dirty;
+} GxLightState_802D0160;
+void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
+    extern char lbl_804C97D0[0x60];
+    GxLightState_802D0160 *p = (GxLightState_802D0160 *)&lbl_804C97D0;
+    p->c1[0] = a;
+    p->c1[1] = b;
+    p->c1[2] = c;
+    p->c1[3] = 0xFF;
+    p->dirty = 1;
+}
 void fn_802D0188(unsigned char a, unsigned char b, unsigned char c) {
-    extern char lbl_804C97D0;
-    volatile unsigned char *p = (unsigned char *)&lbl_804C97D0;
-    p[1] = b;
-    p[2] = c;
-    p[3] = 0;
-    p[0x5C] = 1;
-    p[0] = a;
+    extern char lbl_804C97D0[0x60];
+    lbl_804C97D0[0] = a;
+    lbl_804C97D0[1] = b;
+    lbl_804C97D0[2] = c;
+    lbl_804C97D0[3] = 0;
+    lbl_804C97D0[0x5C] = 1;
 }
 #pragma pop
 void gxSetDefaultLightDirection(float *p, float v) {
-    extern char lbl_804C97D0;
+    extern char lbl_804C97D0[0x60];
     float z, y, x;
     float *out;
     x = p[0];
@@ -2971,13 +2980,13 @@ void fn_802D2B0C(void) {
 }
 
 #pragma small_data off
-extern char lbl_804C97D0;
+extern char lbl_804C97D0[0x60];
 #pragma small_data off
-__declspec(section ".rodata") extern char lbl_804C97D0;
+__declspec(section ".rodata") extern char lbl_804C97D0[0x60];
 /* Return the default light's direction vector (its float pos field at +0xC). */ void *gxGetDefaultLightDirection(void) {
 #define sDefaultLight lbl_804C97D0
     /* Return the default light's direction vector (its float pos field at +0xC). */
-    return &sDefaultLight + 0xC;
+    return sDefaultLight + 0xC;
 #undef sDefaultLight
 }
 #pragma small_data on
