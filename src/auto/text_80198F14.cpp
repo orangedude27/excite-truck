@@ -137,7 +137,7 @@ extern "C" void applySphereInfluence(void*, void*);
 extern "C" void fn_8019BD54(void*, void*, s32, s32);
 extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" void resolveSphereContact(void*, void*, s32, s32);
-extern "C" void fn_8019CE3C(void*, s32);
+extern "C" void testShapeNodeContact(void*, s32);
 extern "C" void Abend_Panic(const char*, ...);
 __declspec(section ".sdata") extern char lbl_8055A4C4[];
 extern "C" const char lbl_803335EC[];
@@ -1712,7 +1712,7 @@ extern "C" s32 fn_8019CCCC(void* arg0, Vec* arg1, void* arg2, f32 farg0) {
 #pragma scheduling on
 extern void fn_8019CCCC(void*, f32, s32);
 extern void fn_8019CCCC(void*, void*, s32, f32);
-void fn_8019CE3C(void *shapeNode, s32 object) {
+void testShapeNodeContact(void *shapeNode, s32 object) {
     /* Collision test: forward the shape node's transform block (+0x34) and
        radius (+0x24) to fn_8019CCCC along with the object. */
     fn_8019CCCC(shapeNode, (u8*)shapeNode + 0x34, object, *(f32*)((u8*)shapeNode + 0x24));
@@ -1778,7 +1778,7 @@ struct CollisionObject {
  * the two line up (|dot|, 0..1) picks a radius between the shape's min (+0x54)
  * and max (+0x58) radius, and objects closer than 0.1 (squared) simply get the
  * larger of the two.  The radius is stored at +0x24, which the narrow-phase
- * contact fn_8019CE3C then runs with. */
+ * contact testShapeNodeContact then runs with. */
 extern "C" void aimShapeRadiusAtObject(void *object, void *shapeNode) {
     struct ObjectBody { u8 pad[0x24]; Vec point; };
     struct ShapeBody { u8 pad[0x34]; Vec point; };
@@ -1807,7 +1807,7 @@ extern "C" void aimShapeRadiusAtObject(void *object, void *shapeNode) {
         radius = (minRadius > maxRadius) ? minRadius : maxRadius;
     }
     *(f32 *)((u8 *)shapeNode + 0x24) = radius;
-    fn_8019CE3C(shapeNode, (s32)object);
+    testShapeNodeContact(shapeNode, (s32)object);
 }
 
 extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
@@ -2846,7 +2846,7 @@ extern "C" void fn_8019F03C(void* sphereShape) {
         resolveSphereContact(object, shape, 0, 0);
         return;
     case 'TUBE':
-        fn_8019CE3C(object, (s32)shape);
+        testShapeNodeContact(object, (s32)shape);
         return;
     case 'BOX ':
         fn_8019BD54(object, shape, 0, 0);
@@ -4326,7 +4326,7 @@ extern "C" void fn_801A18D4(const void *arg0, f32 *arg1, f32 *arg2)
 }
 extern "C" void aimShapeRadiusAtObject(void*, void*);
 extern "C" s32 fn_8019DC04(void*, void*);
-extern "C" void fn_8019CE3C(void*, s32);
+extern "C" void testShapeNodeContact(void*, s32);
 extern "C" void Abend_Log(const char*, ...);
 extern "C" const char lbl_80333650[];
 #pragma scheduling on
@@ -4345,7 +4345,7 @@ extern "C" void fn_801A1ABC(void* object, void* shapeNode) {
         aimShapeRadiusAtObject(object, shapeNode);
         break;
     case 'SPHR':
-        fn_8019CE3C(shapeNode, (s32)object);
+        testShapeNodeContact(shapeNode, (s32)object);
         break;
     case 'BOX ':
         fn_8019EA7C(object, shapeNode);
