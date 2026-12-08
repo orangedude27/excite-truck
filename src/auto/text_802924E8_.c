@@ -426,11 +426,11 @@ extern void *memset(void *, int, unsigned int);
  * record holding the group name at +0, the instance id at +0x10 (0 for the later
  * groups, which are numbered 0, 1, 2, ...) and the remap texture name, copied in
  * at most 16 bytes with the last one forced to NUL, at +0x14. */
-void registerModelNameOverrides(void *modelName, int instanceId, unsigned char *remapTexture) {
+/* Registers name overrides for every group of a model resource: an all-zero 0x2C-byte record per group holding the group name, the instance id (first group only) and the remap texture name. */ void registerModelNameOverrides(void *modelName, int instanceId, unsigned char *remapTexture) {
     void *modelResource;
     char record[0x2C];
     char *entryName;
-    char ch;
+    char copiedChar;
     int remapLimit;
     register char *remapCursor;
     register int nameLimit;
@@ -448,9 +448,9 @@ count_secondary:
     remapCursor[-1] = 0;
     goto copied_secondary;
 copy_secondary:
-    ch = *(char *)entryOffset++;
-    *remapCursor++ = ch;
-    if ((signed char)ch != 0) goto count_secondary;
+    copiedChar = *(char *)entryOffset++;
+    *remapCursor++ = copiedChar;
+    if ((signed char)copiedChar != 0) goto count_secondary;
 copied_secondary:
     *(int *)(record + 0x10) = entryIndex;
     entryIndex = 0;
@@ -467,9 +467,9 @@ count_entry:
     nameDst[-1] = 0;
     goto copied_entry;
 copy_entry:
-    ch = *entryName++;
-    *nameDst++ = ch;
-    if ((signed char)ch != 0) goto count_entry;
+    copiedChar = *entryName++;
+    *nameDst++ = copiedChar;
+    if ((signed char)copiedChar != 0) goto count_entry;
 copied_entry:
     mrModelRegisterNameOverrides(record, 1);
     entryOffset += 0x10;
