@@ -711,7 +711,7 @@ VIRetraceCallback AIRegisterDMACallback_800591F0(VIRetraceCallback callback)
 }
 
 // Return a pointer/offset into lbl_80311738 based on the given index.
-u32 fn_80059234(u32 index)
+u32 getVITiming(u32 index)
 {
     switch (index) {
     case 0x0:
@@ -768,7 +768,7 @@ void __VIInit(VITVMode mode)
     scanMode = mode & 3;
     tvFormat = (u32)mode >> 2;
     *(u32 *)0x800000CC = tvFormat;
-    timing = (VITiming *)fn_80059234(mode);
+    timing = (VITiming *)getVITiming(mode);
     __VIRegs[1] = 2;
     for (i = 0; i < 1000; i++) {
     }
@@ -903,7 +903,7 @@ static inline BOOL VIEnableDimmingInline(BOOL enable)
     lbl_8038F398.tv = 5;
   }
   tv = (lbl_8038F398.tv == 3) ? (0) : (lbl_8038F398.tv);
-  tm = (VITiming *) fn_80059234((tv << 2) + lbl_8038F398.nonInter);
+  tm = (VITiming *) getVITiming((tv << 2) + lbl_8038F398.nonInter);
   lbl_8038F398.timing = tm;
   lbl_8038F418[1] = dspCfg;
   CurrTiming = tm;
@@ -1351,7 +1351,7 @@ void VIConfigure(const GXRenderModeObj *rm)
   }
   HorVer.DispSizeY = dispSizeY;
   HorVer.threeD = HorVer.nonInter == 3;
-  tm = (VITiming *) fn_80059234((HorVer.tv * 4) + HorVer.nonInter);
+  tm = (VITiming *) getVITiming((HorVer.tv * 4) + HorVer.nonInter);
   HorVer.timing = tm;
   AdjustPosition(tm->acv);
   setInterruptRegs(tm);
