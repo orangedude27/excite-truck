@@ -437,7 +437,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
+/* Per frame, for every active car entry, ask each enabled wheel's terrain handler to spawn a trail splash effect when the wheel rides above the water. */ extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
     /* Per frame (skipped while paused), for every active car entry (0x10 stride, active flag
        at +0xC) step the four wheel trails (0x3C stride, enabled flag at +0xA0) of that car:
        the wheel's terrain handler (terrain index at +0xA8 selects one of the 8 handlers in
