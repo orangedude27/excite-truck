@@ -1001,6 +1001,10 @@ extern int fn_8026A554(int *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma processor 750
+/* Resets all four camera slots to their defaults: identity view matrix, default
+ * view angle and start value, cleared noise/spline cursors, and no subject
+ * target.  Also resets the shared camera state, sound group volume, noise
+ * points and the 8-float output buffer. */
 void Camera_ResetSlots(void) {
     extern float lbl_80563C54, lbl_80563C58, lbl_80563C64;
     extern const float lbl_80563C5C, lbl_80563C60;
@@ -1013,40 +1017,40 @@ void Camera_ResetSlots(void) {
     extern void setSoundGroupVolume(int, float);
     extern void fn_80268B94(int);
     extern void fn_80270484(void);
-    PhysCam *p;
+    PhysCam *cam;
     volatile float matrix[12];
-    int i;
+    int slot;
     float start, angle, one, zero;
     fn_802733C8();
     zero = lbl_80563C20;
     one = lbl_80563C2C;
-    p = (PhysCam *)lbl_80499080;
+    cam = (PhysCam *)lbl_80499080;
     angle = lbl_80563C54;
     start = lbl_80563C58;
-    for (i = 0; i < 4; i++) {
-        p->unk008 = zero;
-        p->unk00C = zero;
-        p->mode144 = 0;
-        p->subjectId = -1;
-        p->resetFlag0 = 1;
-        p->resetFlag1 = 1;
-        p->unk13C = zero;
-        p->pos40[0] = zero;
-        p->pos40[1] = zero;
-        p->pos40[2] = zero;
-        p->up[0] = zero;
-        p->up[1] = one;
-        p->up[2] = zero;
-        p->mode148 = 0;
-        p->viewAngle = angle;
-        NoiseWalk_Reset(p->noiseWalk);
-        SplineCursor_Reset(p->splineCursor);
-        p->startVal = start;
-        p->slotIndexF = (float)i;
-        p->unk198 = zero;
-        p->unk19C = zero;
-        p->target14C = -1;
-        p->target150 = -1;
+    for (slot = 0; slot < 4; slot++) {
+        cam->unk008 = zero;
+        cam->unk00C = zero;
+        cam->mode144 = 0;
+        cam->subjectId = -1;
+        cam->resetFlag0 = 1;
+        cam->resetFlag1 = 1;
+        cam->unk13C = zero;
+        cam->pos40[0] = zero;
+        cam->pos40[1] = zero;
+        cam->pos40[2] = zero;
+        cam->up[0] = zero;
+        cam->up[1] = one;
+        cam->up[2] = zero;
+        cam->mode148 = 0;
+        cam->viewAngle = angle;
+        NoiseWalk_Reset(cam->noiseWalk);
+        SplineCursor_Reset(cam->splineCursor);
+        cam->startVal = start;
+        cam->slotIndexF = (float)slot;
+        cam->unk198 = zero;
+        cam->unk19C = zero;
+        cam->target14C = -1;
+        cam->target150 = -1;
         if (fn_801796B4() == 0) {
             matrix[0] = one;
             matrix[1] = zero;
@@ -1060,24 +1064,24 @@ void Camera_ResetSlots(void) {
             matrix[9] = zero;
             matrix[10] = zero;
             matrix[11] = zero;
-            fn_80276BE4((int)p->helperMatA, (int)p->helperMatB);
+            fn_80276BE4((int)cam->helperMatA, (int)cam->helperMatB);
         }
-        fn_801E9DC4(&p->unk1EC);
-        p->viewMatrix[0] = one;
-        p->viewMatrix[1] = zero;
-        p->viewMatrix[2] = zero;
-        p->viewMatrix[3] = zero;
-        p->viewMatrix[4] = one;
-        p->viewMatrix[5] = zero;
-        p->viewMatrix[6] = zero;
-        p->viewMatrix[7] = zero;
-        p->viewMatrix[8] = one;
-        p->viewMatrix[9] = zero;
-        p->viewMatrix[10] = zero;
-        p->viewMatrix[11] = zero;
-        p->limit1F4 = lbl_80563C5C;
-        p->bottom1F0 = lbl_80563C60;
-        p++;
+        fn_801E9DC4(&cam->unk1EC);
+        cam->viewMatrix[0] = one;
+        cam->viewMatrix[1] = zero;
+        cam->viewMatrix[2] = zero;
+        cam->viewMatrix[3] = zero;
+        cam->viewMatrix[4] = one;
+        cam->viewMatrix[5] = zero;
+        cam->viewMatrix[6] = zero;
+        cam->viewMatrix[7] = zero;
+        cam->viewMatrix[8] = one;
+        cam->viewMatrix[9] = zero;
+        cam->viewMatrix[10] = zero;
+        cam->viewMatrix[11] = zero;
+        cam->limit1F4 = lbl_80563C5C;
+        cam->bottom1F0 = lbl_80563C60;
+        cam++;
     }
     lbl_8055F488 = 0;
     lbl_8055F48C = lbl_80563C64;
