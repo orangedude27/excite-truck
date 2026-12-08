@@ -10,8 +10,8 @@ extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
 unsigned int fn_80138BB0(void) {
     unsigned int *p = &lbl_8055E0F0;
-    do { fn_8000D838(&lbl_8055E0E8);
+    fn_8000D838(&lbl_8055E0E8);
     p[1] = 0x7F000000;
-    p[0] = 0xFFFF0000; } while (0);
+    p[0] = 0xFFFF0000;
     return 0xFFFF0000;
 }
