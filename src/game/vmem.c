@@ -15,12 +15,12 @@ extern char lbl_8034D204[];            /* "vmem_buf" backing-buffer heap tag */
 extern char lbl_8034D1F0[];            /* "VirtualMemory: %d K" */
 
 /* No-op stub: called with a flag at the start of the per-tick system/physics
-   update (fn_80176CC8); the argument is ignored and the body does nothing. */
+   update (stepPhysicsStateMachine); the argument is ignored and the body does nothing. */
 void fn_802E4C14(void) {
 }
 
 /* No-op vmem hook: called with a flag at frame end (fn_802C2B48) and tick start
- * (fn_80176CC8); the argument is ignored and the body does nothing. */
+ * (stepPhysicsStateMachine); the argument is ignored and the body does nothing. */
 void fn_802E4C18(void) {
 }
 

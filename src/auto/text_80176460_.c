@@ -75,7 +75,7 @@ extern void fn_80179110(void);
 extern void globalShutdown(void);
 extern void fn_80179140(void);
 extern void fn_801B235C(void);
-void fn_80176CC8(void);
+void stepPhysicsStateMachine(void);
 void Abend_Panic(const char *, ...);
 s32 fn_8017ED00(f32);
 void fn_80177138(void);
@@ -258,7 +258,7 @@ void fn_801765B8(void) {
 #pragma dont_inline on
 /* Step the physics state machine once. */
 void stepPhysicsState(void) {
-    fn_80176CC8();
+    stepPhysicsStateMachine();
 }
 #pragma dont_inline reset
 
@@ -271,7 +271,7 @@ void stepPhysicsState(void) {
     ticks = 0;
     goto loop_test;
 loop_body:
-    fn_80176CC8();
+    stepPhysicsStateMachine();
     ticks++;
     if (ticks >= 10) Abend_Panic(lbl_803315C8);
 loop_test:
@@ -290,7 +290,7 @@ void fn_801766C4(void) {
     lbl_8055E3F4 = 7;
     goto check_state;
 loop:
-    fn_80176CC8();
+    stepPhysicsStateMachine();
     i += 1;
     if (i >= 10)
         Abend_Panic(lbl_803315E8);
@@ -360,7 +360,7 @@ void fn_8017685C(s32 arg0) {
         i = 0;
         goto first_test;
     first_body:
-        fn_80176CC8();
+        stepPhysicsStateMachine();
         i += 1;
         if (i >= 10) {
             Abend_Panic(lbl_803316EC);
@@ -375,7 +375,7 @@ void fn_8017685C(s32 arg0) {
     i = 0;
     goto second_test;
 second_body:
-    fn_80176CC8();
+    stepPhysicsStateMachine();
     i += 1;
     if (i >= 10) {
         Abend_Panic(lbl_8033170C);
@@ -836,7 +836,7 @@ void fn_80176C4C(void) {
     lbl_8055E3F4 = 3;
 }
 /* Updates the physics/system state each tick: consumes a pending command (if set), dispatches the current state (lbl_8055E3F4) to its handler(s), logs unknown states, and applies deferred flags. */
-void fn_80176CC8(void) {
+void stepPhysicsStateMachine(void) {
     fn_802E4C14(1);
     if (lbl_80430418 != 0) {
         u8 *pending = (u8 *)&lbl_80430418;
