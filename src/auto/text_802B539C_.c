@@ -101,7 +101,7 @@ __declspec(section ".sdata") extern const char s_nameKey[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" int loadUMatArchives(const char *resourcePath) {
+/* Load the UMat archive manager for a resource path, register it in s_umatArchives, then recursively load any archive items it includes. */ extern "C" int loadUMatArchives(const char *resourcePath) {
     /* Open the UMat archive at resourcePath, append its manager to UMatArchives and
      * walk the archive's items: each "include" item names another archive that is
      * loaded recursively, and the first "global_parameters" item is kept in
