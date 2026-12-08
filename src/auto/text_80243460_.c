@@ -281,8 +281,8 @@ void fn_80243A38(void *arg0) {
     s32 group;
     s32 i;
 
-    *(s32 *)((u8 *)arg0 + 0x20) = fn_80232578((s32)(globalBase + 0x3C0));
-    *(s32 *)((u8 *)arg0 + 0x24) = fn_802C5130((s32)(globalBase + 0x3CC));
+    *(s32 *)((u8 *)arg0 + 0x20) = loadFontTexture((s32)(globalBase + 0x3C0));
+    *(s32 *)((u8 *)arg0 + 0x24) = gxGetImageArt((s32)(globalBase + 0x3CC));
     if (*(s32 *)((u8 *)arg0 + 0x24) == 0)
         Abend_Log(globalBase + 0x3D8);
     fn_80243938(*(char **)((u8 *)arg0 + 0x18), *(char **)((u8 *)arg0 + 0x1C));
@@ -292,7 +292,7 @@ void fn_80243A38(void *arg0) {
     do {
         entry = base;
         i = 0;
-        while (i < fn_80243478(group)) {
+        while (i < getMenuTableEntryCount(group)) {
             switch (entry[2]) {
             case 3:
                 if (entry[0] == 0 || strlen((char *)entry[0]) < 1)
@@ -318,16 +318,16 @@ void fn_80243A38(void *arg0) {
 }
 #pragma optimize_for_size reset
 #pragma pop
-extern s32 fn_802328D4(char *);
-extern s32 fn_802C519C(char *);
+extern s32 releaseFontBlock(char *);
+extern s32 releaseImageArt(char *);
 /* MenuList_ReleaseResources: the menu list widget's release method (vtable
  * lbl_80342CEC slot +0x10, the counterpart of the load in fn_80243A38).
  * Drops the '_' marker left on the text the player typed and gives back the
  * image handle and the gText font block the widget loaded, clearing both. */
 void fn_80243B84(void *arg0) {
 #define MenuList_TrimTrailingMarker fn_802438EC
-#define Image_ReleaseHandle fn_802C519C
-#define GTex_ReleaseFont fn_802328D4
+#define Image_ReleaseHandle releaseImageArt
+#define GTex_ReleaseFont releaseFontBlock
     MenuListObject *menuList = (MenuListObject *)arg0;
     MenuList_TrimTrailingMarker(menuList->text);
     Image_ReleaseHandle(menuList->image);
@@ -341,8 +341,8 @@ void fn_80243B84(void *arg0) {
 
 extern s32 fn_80128668(void);
 extern void fn_80221E7C(void);
-extern s32 fn_802328D4(char*);
-extern s32 fn_802C519C(char*);
+extern s32 releaseFontBlock(char*);
+extern s32 releaseImageArt(char*);
 extern char lbl_80342CEC[];
 s32 fn_80243BD8(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
@@ -364,27 +364,26 @@ void fn_80243C18(void) {
 extern "C" void fn_80243C1C(void *arg0)
 {
     MenuListObject *menu = (MenuListObject *)arg0;
-    u8 pulseFlag;
-    char ch[2];
-    s32 pulseColor;
-    float pulseScale;
-    float baseY;
     float baseX;
+    float baseY;
+    float pulseScale;
+    s32 pulseColor;
+    u8 pulseFlag;
     char buffer[32];
+    u32 selected;
+    s32 (*rowPtr)[16][3];
+    s32 *entry;
+    char *str;
     s32 page;
     s32 row;
-    s32 (*rowPtr)[16][3];
     s32 col;
-    float curX;
+    s32 textColor;
     float curY;
-    u32 selected;
-    char *str;
+    float curX;
     s32 kind;
     float textScale;
-    s32 textColor;
-    char *dst;
-    char *src;
     s32 left;
+    char *dst;
     s32 rectColor;
     float dx;
     float dy;
@@ -392,19 +391,19 @@ extern "C" void fn_80243C1C(void *arg0)
     float inputY;
     s32 limit;
     s32 len;
-    s32 maxIdx;
-    s32 blinkOn;
+    register s32 maxIdx;
+    register s32 blinkOn;
     s32 idx;
     s32 drawCursor;
 
     screenToCentered(&baseX, &baseY, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
 
-    rowPtr = lbl_803428B0;
     page = 0;
     do {
+        rowPtr = lbl_803428B0;
         row = 0;
         do {
-            s32 *entry = (*rowPtr)[0];
+            entry = (*rowPtr)[0];
             curX = baseX;
             curY = baseY - 38.0f * (float)row;
             col = 0;
@@ -415,8 +414,7 @@ extern "C" void fn_80243C1C(void *arg0)
                 }
                 str = (char *)entry[0];
                 if (str != 0) {
-                    kind = entry[2];
-                    if (kind == 1) {
+                    if (entry[2] == 1) {
                         textScale = 0.6f;
                     } else {
                         textScale = 0.45f;
@@ -425,14 +423,13 @@ extern "C" void fn_80243C1C(void *arg0)
                     if (selected != 0) {
                         textColor = 0xE00000FF;
                     }
-                    if (kind == 1 && strlen(str) == 2) {
+                    if (entry[2] == 1 && strlen(str) == 2) {
                         buffer[0] = str[menu->toggle];
                         buffer[1] = 0;
                     } else {
                         dst = buffer;
-                        src = str;
                         left = 32;
-                        while ((*dst++ = *src++) != 0) {
+                        while ((*dst++ = *str++) != 0) {
                             if (--left <= 0) {
                                 dst[-1] = 0;
                                 break;
@@ -446,9 +443,9 @@ extern "C" void fn_80243C1C(void *arg0)
                         computeHighlightPulse((signed char *)&pulseFlag, &pulseScale, (long)&pulseColor, 0);
                         textColor = pulseColor;
                         rectColor = 0xFFC34C05;
-                    } else if (kind == 1) {
+                    } else if (entry[2] == 1) {
                         rectColor = 0x50000000;
-                    } else if ((kind == 5 || kind == 2) && MenuList_GetTextLength(arg0) == 0) {
+                    } else if ((entry[2] == 5 || entry[2] == 2) && MenuList_GetTextLength(arg0) == 0) {
                         rectColor = 0x78000000;
                         textColor = 0x28000000;
                     } else {
@@ -460,7 +457,7 @@ extern "C" void fn_80243C1C(void *arg0)
                         if (page == 1) {
                             dx = 32.0f * pulseScale;
                             dy = 38.0f * pulseScale;
-                            rectColor = (rectColor & 0x00FFFFFF) | ((s32)pulseFlag << 24);
+                            rectColor = ((u32)pulseFlag << 24) | (rectColor & 0x00FF0000) | (rectColor & 0xFFFF);
                         }
                         drawSolidRect(
                             (void *)rectColor,
@@ -510,11 +507,7 @@ extern "C" void fn_80243C1C(void *arg0)
         if (drawCursor) {
             textColor = 0xFF000000;
         }
-        {
-            char tmp[2] = {0, 0};
-            ch[0] = tmp[0];
-            ch[1] = tmp[1];
-        }
+        char ch[2] = {0, 0};
         ch[0] = menu->text[idx];
         if (drawCursor) {
             drawSolidRect(
@@ -679,7 +672,9 @@ void fn_8024442C(void *menu) {
 extern s32 MenuList_GetTextLength(void *);
 #pragma push
 #pragma cplusplus on
-struct Dummy_80244440 {
+/* Vtable-only view of the menu list, so slots can be called by index:
+ * f22 handles Enter, f23 handles Esc while the text field is non-empty. */
+struct MenuListInputVtable {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -706,19 +701,21 @@ struct Dummy_80244440 {
     virtual void f23();
 };
 #pragma cplusplus on
-extern "C" s32 fn_80244440(void *object, s32 inputCode) {
-    /* Dispatch input codes to movement/action/cancel handlers. */
+/* Handle one input event for the menu list: directional events move the
+ * cursor, Enter and Esc go to vtable slots f22/f23 (Esc only with text).
+ * Returns 1 when the event was handled, 0 otherwise. */
+extern "C" s32 menuListHandleInput(void *menu, s32 inputCode) {
     switch (inputCode) {
-          case 0x125: moveMenuCursor(&((MenuListObject *)object)->entryIndex, &((MenuListObject *)object)->groupIndex, -1, 0); goto handled;
-      case 0x127: moveMenuCursor(&((MenuListObject *)object)->entryIndex, &((MenuListObject *)object)->groupIndex, 1, 0); goto handled;
-      case 0x126: moveMenuCursor(&((MenuListObject *)object)->entryIndex, &((MenuListObject *)object)->groupIndex, 0, -1); goto handled;
-      case 0x128: moveMenuCursor(&((MenuListObject *)object)->entryIndex, &((MenuListObject *)object)->groupIndex, 0, 1); goto handled;
-    case 0xD:
-        ((Dummy_80244440 *)object)->f22();
+    case 0x125: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, -1, 0); goto handled;
+    case 0x127: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 1, 0); goto handled;
+    case 0x126: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, -1); goto handled;
+    case 0x128: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, 1); goto handled;
+    case 0xD: /* Enter */
+        ((MenuListInputVtable *)menu)->f22();
         goto handled;
-    case 0x1B:
-        if (MenuList_GetTextLength(object) > 0) {
-            ((Dummy_80244440 *)object)->f23();
+    case 0x1B: /* Esc */
+        if (MenuList_GetTextLength(menu) > 0) {
+            ((MenuListInputVtable *)menu)->f23();
             goto handled;
         }
         return 0;
