@@ -1416,51 +1416,51 @@ extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-extern "C" void *fn_8016D658(void *arg0, s32 arg1) {
+extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
  class VObj { public: virtual void destroy(int); };
  struct List { void *vtable; VObj **items; s32 count; };
- VObj *old; VObj *p; s32 offset, i;
- if (arg0 != 0) {
-  old = *(VObj **)((u8 *)arg0 + 0xA4); *(char **)arg0 = lbl_80330990;
-  if (old != 0) { if (old != 0) old->destroy(1); }
-  i = 0; offset = 0;
-  while (i < ((List *)arg0)->count) {
-   p = *(VObj **)((u8 *)((List *)arg0)->items + offset);
-   if (p != 0) { fn_8000DA10(); fn_80128668(p); }
-   offset += 4; i += 1;
+ VObj *oldModel; VObj *object; s32 itemOffset, itemIndex;
+ if (master != 0) {
+  oldModel = *(VObj **)((u8 *)master + 0xA4); *(char **)master = lbl_80330990;
+  if (oldModel != 0) { if (oldModel != 0) oldModel->destroy(1); }
+  itemIndex = 0; itemOffset = 0;
+  while (itemIndex < ((List *)master)->count) {
+   object = *(VObj **)((u8 *)((List *)master)->items + itemOffset);
+   if (object != 0) { fn_8000DA10(); fn_80128668(object); }
+   itemOffset += 4; itemIndex += 1;
   }
   gRingChallengeMaster = 0; shutdownModelSubsystem();
-  if ((u8 *)arg0 + 0xAC != 0) {
-   s32 value = *(s32 *)((u8 *)arg0 + 0xB8);
-   if (value != 0) { destroyEntrySetHolder(value, 1); *(s32 *)((u8 *)arg0 + 0xB8) = 0; }
-   p = *(VObj **)((u8 *)arg0 + 0xC0); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xC0) = 0; }
-p = *(VObj **)((u8 *)arg0 + 0xC4); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xC4) = 0; }
-p = *(VObj **)((u8 *)arg0 + 0xC8); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xC8) = 0; }
-p = *(VObj **)((u8 *)arg0 + 0xD0); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xD0) = 0; }
-p = *(VObj **)((u8 *)arg0 + 0xD4); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xD4) = 0; }
-p = *(VObj **)((u8 *)arg0 + 0xD8); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xD8) = 0; }
+  if ((u8 *)master + 0xAC != 0) {
+   s32 entrySetHolder = *(s32 *)((u8 *)master + 0xB8);
+   if (entrySetHolder != 0) { destroyEntrySetHolder(entrySetHolder, 1); *(s32 *)((u8 *)master + 0xB8) = 0; }
+   object = *(VObj **)((u8 *)master + 0xC0); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC0) = 0; }
+object = *(VObj **)((u8 *)master + 0xC4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC4) = 0; }
+object = *(VObj **)((u8 *)master + 0xC8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC8) = 0; }
+object = *(VObj **)((u8 *)master + 0xD0); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD0) = 0; }
+object = *(VObj **)((u8 *)master + 0xD4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD4) = 0; }
+object = *(VObj **)((u8 *)master + 0xD8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD8) = 0; }
   }
-  if ((u8 *)arg0 + 0x30 != 0) {
-   *(char **)((u8 *)arg0 + 0x34) = lbl_80330A90;
-   releaseArtSet(*(void **)((u8 *)arg0 + 0x50), lbl_80330A90);
-   p = *(VObj **)((u8 *)arg0 + 0x7C); if (p != 0) { if (p != 0) p->destroy(1); }
-p = *(VObj **)((u8 *)arg0 + 0x84); if (p != 0) { if (p != 0) p->destroy(1); }
-p = *(VObj **)((u8 *)arg0 + 0x88); if (p != 0) { if (p != 0) p->destroy(1); }
-p = *(VObj **)((u8 *)arg0 + 0x80); if (p != 0) { if (p != 0) p->destroy(1); }
-p = *(VObj **)((u8 *)arg0 + 0x8C); if (p != 0) { if (p != 0) p->destroy(1); }
-p = *(VObj **)((u8 *)arg0 + 0x90); if (p != 0) { if (p != 0) p->destroy(1); }
-p = *(VObj **)((u8 *)arg0 + 0x94); if (p != 0) { if (p != 0) p->destroy(1); }
-   p = *(VObj **)((u8 *)arg0 + 0x48);
-   if (p != 0) { ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)p + 0xC), fn_8016C168); if (p != 0) { *(s32 *)p = 0; *(s32 *)((u8 *)p + 4) = 0; *(s32 *)((u8 *)p + 8) = 0; } fn_80128668(p); }
-   p = *(VObj **)((u8 *)arg0 + 0x4C);
-   if (p != 0) { fn_80128670(*(s32 *)((u8 *)p + 0xC)); if (p != 0) { *(s32 *)p = 0; *(s32 *)((u8 *)p + 4) = 0; *(s32 *)((u8 *)p + 8) = 0; } fn_80128668(p); }
-   if ((u8 *)arg0 + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)arg0 + 0x44));
-   fn_802C2930((u8 *)arg0 + 0x30, 0);
+  if ((u8 *)master + 0x30 != 0) {
+   *(char **)((u8 *)master + 0x34) = lbl_80330A90;
+   releaseArtSet(*(void **)((u8 *)master + 0x50), lbl_80330A90);
+   object = *(VObj **)((u8 *)master + 0x7C); if (object != 0) { if (object != 0) object->destroy(1); }
+object = *(VObj **)((u8 *)master + 0x84); if (object != 0) { if (object != 0) object->destroy(1); }
+object = *(VObj **)((u8 *)master + 0x88); if (object != 0) { if (object != 0) object->destroy(1); }
+object = *(VObj **)((u8 *)master + 0x80); if (object != 0) { if (object != 0) object->destroy(1); }
+object = *(VObj **)((u8 *)master + 0x8C); if (object != 0) { if (object != 0) object->destroy(1); }
+object = *(VObj **)((u8 *)master + 0x90); if (object != 0) { if (object != 0) object->destroy(1); }
+object = *(VObj **)((u8 *)master + 0x94); if (object != 0) { if (object != 0) object->destroy(1); }
+   object = *(VObj **)((u8 *)master + 0x48);
+   if (object != 0) { ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)object + 0xC), fn_8016C168); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
+   object = *(VObj **)((u8 *)master + 0x4C);
+   if (object != 0) { fn_80128670(*(s32 *)((u8 *)object + 0xC)); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
+   if ((u8 *)master + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)master + 0x44));
+   fn_802C2930((u8 *)master + 0x30, 0);
   }
-  if ((u8 *)arg0 + 4 != 0) { if ((u8 *)arg0 + 4 != 0) { *(s32 *)((u8 *)arg0 + 4) = 0; *(s32 *)((u8 *)arg0 + 8) = 0; *(s32 *)((u8 *)arg0 + 0xC) = 0; } }
-  if (arg1 > 0) fn_80128668(arg0);
+  if ((u8 *)master + 4 != 0) { if ((u8 *)master + 4 != 0) { *(s32 *)((u8 *)master + 4) = 0; *(s32 *)((u8 *)master + 8) = 0; *(s32 *)((u8 *)master + 0xC) = 0; } }
+  if (shouldDelete > 0) fn_80128668(master);
  }
- return arg0;
+ return master;
 }
 #pragma opt_common_subs on
  #pragma scheduling on
