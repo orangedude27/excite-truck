@@ -125,6 +125,27 @@ struct SparkSystem {
     f32 log2Value;       /* +0x18 log2(40/3) */
 };
 
+/* One glass shard in a shard table's pool (0x28 bytes): fn_8028CD80 spawns it at
+   a hit position with a jittered velocity and a random spin per axis,
+   updateGlassShards integrates the ones spawned within the shard lifetime. */
+struct Shard {
+    struct V3 pos;           /* +0x00 world position */
+    struct V3 vel;           /* +0x0C velocity */
+    f32 spinX, spinY, spinZ; /* +0x18 spin per axis, +-4pi radians */
+    f32 spawnTime;           /* +0x24 game time the shard was spawned at */
+};
+
+/* Glass-shard table created by createShardSystem ("glass shards", 0x60 shards).
+   fn_8028CD80 appends new shards at `live`, updateGlassShards then packs the
+   shards still alive down to the front and lowers `live` to their number. */
+struct ShardSystem {
+    struct Shard *shard; /* +0x00 shard pool, from the "glass shards" heap tag */
+    s32 live;            /* +0x04 shards spawned so far, i.e. the update's loop bound */
+    s32 capacity;        /* +0x08 pool size, fixed at 0x60 by initEffectResources */
+    s32 texture;         /* +0x0C texture handle registered for "shard.tex" */
+    f32 scale;           /* +0x10 float scale derived from 2.5625 */
+};
+
 /* Settings handed to the particle emitter factory createParticleEffect; clearEffectArgs
    clears the first 0x8C bytes and initEffectFromArgs copies them into the new
    emitter, which keeps them at the same offsets.  fn_8028E654 reads the same
