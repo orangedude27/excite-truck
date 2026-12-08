@@ -2780,49 +2780,49 @@ entries_test:
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void waitForResLoadQueue(void *arg0) {
+/* Blocking drain of the external-TOC load queue: waits until the mount at the head has finished reading in, then starts the read for an idle head mount and retires completed mounts, handing each one's use count to its resource set. The pumping flag at +0xA20 keeps it from re-entering. */ extern "C" void waitForResLoadQueue(void *tocManager) {
     /* Process pending resource-load requests queued at +0xA18: wait until the current
      * request's handle is ready, then for each queued entry start loads (status 0),
      * attach completed resources (status 2) into gResourceSetList by name, or ignore others,
      * guarding re-entry with the busy flag at +0xA20. */
-    u8 *obj = (u8 *)arg0;
-    void *currentRequest;
-    void *entry;
-    void *resource;
-    s32 status;
+    u8 *manager = (u8 *)tocManager;
+    void *headMount;
+    void *mount;
+    void *resourceSet;
+    s32 state;
 
-    currentRequest = *(void **)(obj + 0xA18);
-    if (currentRequest == 0) return;
+    headMount = *(void **)(manager + 0xA18);
+    if (headMount == 0) return;
     goto check_status;
 retry_status:
     PumpSystemTasks();
     KERNEL_WaitMilliseconds(0xA);
 check_status:
-    if (getLoadState(*(s32 *)((u8 *)currentRequest + 0x4C)) != 2) goto retry_status;
-    if (obj[0xA20] != 0) return;
-    obj[0xA20] = 1;
+    if (getLoadState(*(s32 *)((u8 *)headMount + 0x4C)) != 2) goto retry_status;
+    if (manager[0xA20] != 0) return;
+    manager[0xA20] = 1;
     do {
-        currentRequest = 0;
-        entry = (void *)readListSlot((s32 *)(obj + 0xA18));
-        if (entry != 0) {
-            status = getLoadState(*(s32 *)((u8 *)entry + 0x4C));
-            switch (status) {
+        headMount = 0;
+        mount = (void *)readListSlot((s32 *)(manager + 0xA18));
+        if (mount != 0) {
+            state = getLoadState(*(s32 *)((u8 *)mount + 0x4C));
+            switch (state) {
             case 0:
-                fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
+                fn_8012E40C((void *)*(s32 *)((u8 *)mount + 0x4C), (s32)((u8 *)mount + 0xC));
                 break;
             case 2:
-                resource = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
-                *(s32 *)((u8 *)resource + 0x9C) = *(s32 *)((u8 *)entry + 8);
-                *(u8 *)((u8 *)resource + 0xAD) = 1;
-                fn_8012E3D4(obj + 0xA18);
-                currentRequest = (void *)1;
+                resourceSet = findResourceSetByName(gResourceSetList, (const char *)((u8 *)mount + 0xC));
+                *(s32 *)((u8 *)resourceSet + 0x9C) = *(s32 *)((u8 *)mount + 8);
+                *(u8 *)((u8 *)resourceSet + 0xAD) = 1;
+                fn_8012E3D4(manager + 0xA18);
+                headMount = (void *)1;
                 break;
             default:
                 break;
             }
         }
-    } while (currentRequest != 0);
-    obj[0xA20] = 0;
+    } while (headMount != 0);
+    manager[0xA20] = 0;
 }
 #pragma pop
 
