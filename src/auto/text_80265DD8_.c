@@ -1,3 +1,5 @@
+#include "game/physcam.h"
+
 extern char lbl_80499080[];
 typedef struct { int w[0x8A]; } Rec_80269BB0;
 typedef struct {
@@ -366,24 +368,22 @@ weight_done:
     path->y = current->y + (float)(double)weight * (next->y - current->y);
 }
 #pragma scheduling on
-void fn_80266070(void *arg0, void *arg1, void *arg2, void *arg3) {
-    volatile float scaled[3];
+void fn_80266070(PhysCamOffsetCfg *cfg, float *out, float *base, float *vec) {
+    float scaled[3];
     float mag;
     float f;
     float y;
     float xOut;
     float yOut;
     float zOut;
-    float *out = (float *)arg1;
-    float *base = (float *)arg2;
-    float scale = *(float *)((char *)arg0 + 0x10);
-    scaled[0] = *(float *)((char *)arg3 + 0) * scale;
-    scaled[1] = *(float *)((char *)arg3 + 4) * scale;
-    scaled[2] = *(float *)((char *)arg3 + 8) * scale;
-    mag = PSVECMag(arg3);
-    f = *(float *)((char *)arg0 + 0x14) * mag;
+    float scale = cfg->scale;
+    scaled[0] = vec[0] * scale;
+    scaled[1] = vec[1] * scale;
+    scaled[2] = vec[2] * scale;
+    mag = PSVECMag(vec);
+    f = cfg->liftScale * mag;
     y = scaled[1] + f;
-    xOut = scaled[0] + base[0];
+    xOut = base[0] + scaled[0];
     yOut = base[1] + y;
     zOut = base[2] + scaled[2];
     out[0] = xOut;
@@ -752,7 +752,7 @@ extern float fn_801EA0E8(float, float);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802671CC(void *arg0, int arg1)
+void fn_802671CC(PhysCamFrame *frame, int arg1)
 {
   struct Scratch
   {
@@ -770,12 +770,12 @@ void fn_802671CC(void *arg0, int arg1)
   float ystep;
   float best;
   int i;
-  matrix = (float *) arg0;
-  z = *((float *) (((char *) arg0) + 0x48));
-  delta = z * (*((float *) (((char *) arg0) + 0x34)));
+  matrix = frame->rot;
+  z = frame->nearZ;
+  delta = z * frame->fovTan;
   xstep = delta / lbl_8055D020;
-  widthValue = (float) (*((int *) (((char *) arg0) + 0x44)));
-  ystep = (widthValue * delta) / (heightValue = (float) (*((int *) (((char *) arg0) + 0x40))));
+  widthValue = (float) frame->width;
+  ystep = (widthValue * delta) / (heightValue = (float) frame->height);
   out = scratch.output;
   in = scratch.input;
   best = lbl_80563C20;
@@ -820,7 +820,7 @@ void fn_802671CC(void *arg0, int arg1)
       m20 = matrix[6];
       m21 = matrix[7];
       m22 = matrix[8];
-      o0 = (tz * m20) + ((ty * m10) + (tx * m00));
+      o0 = (tz * m20) + ((tx * m00) + (ty * m10));
       o1 = (tz * m21) + ((tx * m01) + (ty * m11));
       o2 = (tz * m22) + ((tx * m02) + (ty * m12));
       out[0] = o0;
@@ -852,9 +852,9 @@ void fn_802671CC(void *arg0, int arg1)
     best = (best > heightDiff) ? best : heightDiff;
   }
 
-  if (((*((int *) (((char *) arg0) + 0x58))) != 0x11) && ((*((int *) (((char *) arg0) + 0x58))) != 0x15))
+  if ((frame->mode != 0x11) && (frame->mode != 0x15))
   {
-    *((float *) (((char *) arg0) + 0x28)) += best;
+    frame->pos[1] += best;
   }
   (void) arg1;
 }
@@ -875,7 +875,7 @@ extern int fn_8026A554(int *);
  * view angle.  Then the camera helpers in the 0x8026E870..0x80278214 units
  * are initialised, the two ambience sounds the cameras drive are opened -
  * a volume slot for "crash_vol" and a sound object for "cheer3.sfx" - the
- * module installs its category-13 callback (fn_8026A554), and fn_80267680
+ * module installs its category-13 callback (fn_8026A554), and Camera_ResetSlots
  * lays the per-frame defaults on top.
  */
 /* Initialise the camera module at boot: reset all camera records to identity transforms and no subject/mode, set the default view angle, initialise the camera helpers and ambience sounds, install the camera callback and apply per-frame defaults. */ void Camera_Init(void) {
@@ -885,7 +885,7 @@ extern int fn_8026A554(int *);
     extern void *sCheerSound;
     extern char STR_CRASH_VOL[], STR_CHEER3_SFX[];
     extern void fn_80276B8C(void), fn_80278214(void), fn_80273354(void), fn_8027045C(void);
-    extern void fn_80267680(void), fn_80268D94(void), fn_80268E00(void);
+    extern void Camera_ResetSlots(void), fn_80268D94(void), fn_80268E00(void);
     extern int sound_volume_open(void *);
     extern void *sound_object_create(void *, int);
     extern void callback_install(void *, int);
@@ -988,7 +988,7 @@ extern int fn_8026A554(int *);
     sCrashVolume = sound_volume_open(STR_CRASH_VOL);
     sCheerSound = sound_object_create(STR_CHEER3_SFX, 0);
     callback_install((void *)fn_8026A554, 0xD);
-    fn_80267680();
+    Camera_ResetSlots();
 }
 #pragma pop
 
@@ -997,8 +997,9 @@ extern int fn_8026A554(int *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma processor 750
-void fn_80267680(void) {
-    extern float lbl_80563C54, lbl_80563C58, lbl_80563C5C, lbl_80563C60, lbl_80563C64;
+void Camera_ResetSlots(void) {
+    extern float lbl_80563C54, lbl_80563C58, lbl_80563C64;
+    extern const float lbl_80563C5C, lbl_80563C60;
     extern double lbl_80563C38;
     extern int lbl_8055F494;
     extern float lbl_8055F48C;
@@ -1008,45 +1009,40 @@ void fn_80267680(void) {
     extern void setSoundGroupVolume(int, float);
     extern void fn_80268B94(int);
     extern void fn_80270484(void);
-    char *p;
+    PhysCam *p;
     volatile float matrix[12];
     int i;
-    float bottom, limit;
-    double bias;
     float start, angle, one, zero;
     fn_802733C8();
     zero = lbl_80563C20;
     one = lbl_80563C2C;
-    p = lbl_80499080;
+    p = (PhysCam *)lbl_80499080;
     angle = lbl_80563C54;
     start = lbl_80563C58;
-    bias = lbl_80563C38;
-    limit = lbl_80563C5C;
-    bottom = lbl_80563C60;
     for (i = 0; i < 4; i++) {
-        *(float *)(p + 8) = zero;
-        *(float *)(p + 0xC) = zero;
-        *(int *)(p + 0x144) = 0;
-        *(int *)(p + 0xB8) = -1;
-        *(unsigned char *)(p + 0x138) = 1;
-        *(unsigned char *)(p + 0x139) = 1;
-        *(float *)(p + 0x13C) = zero;
-        *(float *)(p + 0x40) = zero;
-        *(float *)(p + 0x44) = zero;
-        *(float *)(p + 0x48) = zero;
-        *(float *)(p + 0x28) = zero;
-        *(float *)(p + 0x2C) = one;
-        *(float *)(p + 0x30) = zero;
-        *(int *)(p + 0x148) = 0;
-        *(float *)(p + 0x194) = angle;
-        NoiseWalk_Reset(p + 0x160);
-        SplineCursor_Reset(p + 0x178);
-        *(float *)(p + 0x158) = start;
-        *(float *)(p + 0x15C) = (float)i;
-        *(float *)(p + 0x198) = zero;
-        *(float *)(p + 0x19C) = zero;
-        *(int *)(p + 0x14C) = -1;
-        *(int *)(p + 0x150) = -1;
+        p->unk008 = zero;
+        p->unk00C = zero;
+        p->mode144 = 0;
+        p->subjectId = -1;
+        p->resetFlag0 = 1;
+        p->resetFlag1 = 1;
+        p->unk13C = zero;
+        p->pos40[0] = zero;
+        p->pos40[1] = zero;
+        p->pos40[2] = zero;
+        p->up[0] = zero;
+        p->up[1] = one;
+        p->up[2] = zero;
+        p->mode148 = 0;
+        p->viewAngle = angle;
+        NoiseWalk_Reset(p->noiseWalk);
+        SplineCursor_Reset(p->splineCursor);
+        p->startVal = start;
+        p->slotIndexF = (float)i;
+        p->unk198 = zero;
+        p->unk19C = zero;
+        p->target14C = -1;
+        p->target150 = -1;
         if (fn_801796B4() == 0) {
             matrix[0] = one;
             matrix[1] = zero;
@@ -1060,24 +1056,24 @@ void fn_80267680(void) {
             matrix[9] = zero;
             matrix[10] = zero;
             matrix[11] = zero;
-            fn_80276BE4((int)(p + 0x1A4), (int)(p + 0x1D4));
+            fn_80276BE4((int)p->helperMatA, (int)p->helperMatB);
         }
-        fn_801E9DC4((int *)(p + 0x1EC));
-        *(float *)(p + 0x1F8) = one;
-        *(float *)(p + 0x1FC) = zero;
-        *(float *)(p + 0x200) = zero;
-        *(float *)(p + 0x204) = zero;
-        *(float *)(p + 0x208) = one;
-        *(float *)(p + 0x20C) = zero;
-        *(float *)(p + 0x210) = zero;
-        *(float *)(p + 0x214) = zero;
-        *(float *)(p + 0x218) = one;
-        *(float *)(p + 0x21C) = zero;
-        *(float *)(p + 0x220) = zero;
-        *(float *)(p + 0x224) = zero;
-        *(float *)(p + 0x1F4) = limit;
-        *(float *)(p + 0x1F0) = bottom;
-        p += 0x228;
+        fn_801E9DC4(&p->unk1EC);
+        p->viewMatrix[0] = one;
+        p->viewMatrix[1] = zero;
+        p->viewMatrix[2] = zero;
+        p->viewMatrix[3] = zero;
+        p->viewMatrix[4] = one;
+        p->viewMatrix[5] = zero;
+        p->viewMatrix[6] = zero;
+        p->viewMatrix[7] = zero;
+        p->viewMatrix[8] = one;
+        p->viewMatrix[9] = zero;
+        p->viewMatrix[10] = zero;
+        p->viewMatrix[11] = zero;
+        p->limit1F4 = lbl_80563C5C;
+        p->bottom1F0 = lbl_80563C60;
+        p++;
     }
     lbl_8055F488 = 0;
     lbl_8055F48C = lbl_80563C64;
@@ -1310,37 +1306,11 @@ void fn_802678E8(void *arg0, int arg1)
     float *q = lbl_80499980;
     float dec = lbl_80563C7C;
     float zero = lbl_80563C20;
-    volatile long n = 2;
-    i = 0;
-    do
+    for (i = 0; i < 8; i++)
     {
-      t = q[0] - dec;
-      if (t < zero)
-      {
-        t = zero;
-      }
-      q[0] = t;
-      t = q[1] - dec;
-      if (t < zero)
-      {
-        t = zero;
-      }
-      q[1] = t;
-      t = q[2] - dec;
-      if (t < zero)
-      {
-        t = zero;
-      }
-      q[2] = t;
-      t = q[3] - dec;
-      if (t < zero)
-      {
-        t = zero;
-      }
-      q[3] = t;
-      q += 4; i += 3;
+      t = q[i] - dec;
+      q[i] = (t > zero) ? t : zero;
     }
-    while ((--n) != 0);
   }
   fn_80267130(arg0);
   ((void (*)(void *)) fn_802671CC)(arg0);

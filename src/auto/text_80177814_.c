@@ -1464,7 +1464,7 @@ void fn_80179320(void) {
     }
 
     fn_801B2910();
-    fn_80267680();
+    Camera_ResetSlots();
     if (fn_801CF064() == 0) {
         i = (int)base;
         offset = 0;
