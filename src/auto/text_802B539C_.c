@@ -29,6 +29,8 @@ extern void fn_802C6CF8(void);
 struct UMatList { void *entries; unsigned int count; };
 #define UMatArchives   s_umatArchives /* struct UMatList of archive managers */
 #define UMatSetList    lbl_804BE4AC /* struct UMatList of material sets */
+#define UMatItemName   lbl_8055CE18 /* "name": the string member every UMat item carries */
+#define UMatLoadFailed lbl_8034A53C /* "UMat: Can't load %s" */
 #define sGlobalParameters s_globalParametersItem /* the archive's "global_parameters" item */
 
 /* One "unified_material_set" item, filled in by fillUMatSet. */
