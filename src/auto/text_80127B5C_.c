@@ -23,16 +23,21 @@ static inline void b5_dispatch_nonnull(void *obj) {
 #pragma cplusplus off
 
 #pragma use_lmw_stmw off
-void dispatchBgTasks(int arg0) {
+/* Run every registered background task (function callbacks, or objects dispatched
+ * through their virtual call), then compact the task table: with the iteration
+ * flag clear, each entry marked deleted (byte +0x14) is swap-removed with the last
+ * entry and the count is decremented; entries re-marked during iteration are kept.
+ * Finally record arg0 as the last dispatch time. */
+void dispatchBgTasks(int nowMs) {
 #pragma scheduling 603
     unsigned char *entry;
-    int i;
-    int j;
-    int count;
+    int taskIndex;
+    int scanIndex;
+    int taskCount;
 
     ((unsigned char *)gBgTaskTable)[0] = 1;
     entry = (unsigned char *)gBgTaskTable + 8;
-    for (i = 0; i < gBgTaskTable[1]; entry += 16, i++) {
+    for (taskIndex = 0; taskIndex < gBgTaskTable[1]; entry += 16, taskIndex++) {
         void (*func)(void) = *(void (**)(void))entry;
         if (func != 0) {
             func();
@@ -46,31 +51,31 @@ void dispatchBgTasks(int arg0) {
 
     ((unsigned char *)gBgTaskTable)[0] = 0;
     {
-        unsigned char *entry2 = (unsigned char *)gBgTaskTable;
-        j = 0;
-        while (j < (count = *(volatile int *)&gBgTaskTable[1])) {
-            if (entry2[20] != 0) {
-                if (j >= 0 && j < count) {
+        unsigned char *scanEntry = (unsigned char *)gBgTaskTable;
+        scanIndex = 0;
+        while (scanIndex < (taskCount = *(volatile int *)&gBgTaskTable[1])) {
+            if (scanEntry[20] != 0) {
+                if (scanIndex >= 0 && scanIndex < taskCount) {
                     if (((unsigned char *)gBgTaskTable)[0] != 0) {
-                        entry2[20] = 1;
+                        scanEntry[20] = 1;
                     } else {
                         int last = *(volatile int *)&gBgTaskTable[1] - 1;
                         unsigned char *src = (unsigned char *)gBgTaskTable + last * 16;
                         *(volatile int *)&gBgTaskTable[1] = last;
-                        *(int *)(entry2 + 8) = *(int *)(src + 8);
-                        *(int *)(entry2 + 12) = *(int *)(src + 12);
-                        *(int *)(entry2 + 16) = *(int *)(src + 16);
-                        entry2[20] = src[20];
+                        *(int *)(scanEntry + 8) = *(int *)(src + 8);
+                        *(int *)(scanEntry + 12) = *(int *)(src + 12);
+                        *(int *)(scanEntry + 16) = *(int *)(src + 16);
+                        scanEntry[20] = src[20];
                     }
                 }
             } else {
-                entry2 += 16;
-                j++;
+                scanEntry += 16;
+                scanIndex++;
             }
         }
     }
 
-    gBgLastDispatchMs = arg0;
+    gBgLastDispatchMs = nowMs;
 }
 #pragma use_lmw_stmw reset
 /* Start-up hook of the "bg" background-task manager (the module whose log
