@@ -714,18 +714,18 @@ struct MenuListInputVtable {
 /* Handle one input event for the menu list: directional events move the
  * cursor, Enter and Esc go to vtable slots f22/f23 (Esc only with text).
  * Returns 1 when the event was handled, 0 otherwise. */
-extern "C" s32 menuListHandleInput(void *menu, s32 inputCode) {
-    switch (inputCode) {
-    case MENU_KEY_LEFT: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, -1, 0); goto handled;
-    case MENU_KEY_RIGHT: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 1, 0); goto handled;
-    case MENU_KEY_UP: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, -1); goto handled;
-    case MENU_KEY_DOWN: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, 1); goto handled;
+/* Handle one input event for the menu list: arrow keys move the cursor, Enter and Esc go to vtable slots f22/f23 (Esc only when the text field is non-empty). Returns 1 when the event was handled, 0 otherwise. */ extern "C" s32 menuListHandleInput(void *list, s32 key) {
+    switch (key) {
+    case MENU_KEY_LEFT: moveMenuCursor(&((MenuListObject *)list)->entryIndex, &((MenuListObject *)list)->groupIndex, -1, 0); goto handled;
+    case MENU_KEY_RIGHT: moveMenuCursor(&((MenuListObject *)list)->entryIndex, &((MenuListObject *)list)->groupIndex, 1, 0); goto handled;
+    case MENU_KEY_UP: moveMenuCursor(&((MenuListObject *)list)->entryIndex, &((MenuListObject *)list)->groupIndex, 0, -1); goto handled;
+    case MENU_KEY_DOWN: moveMenuCursor(&((MenuListObject *)list)->entryIndex, &((MenuListObject *)list)->groupIndex, 0, 1); goto handled;
     case MENU_KEY_RETURN:
-        ((MenuListInputVtable *)menu)->f22();
+        ((MenuListInputVtable *)list)->f22();
         goto handled;
     case MENU_KEY_ESCAPE:
-        if (MenuList_GetTextLength(menu) > 0) {
-            ((MenuListInputVtable *)menu)->f23();
+        if (MenuList_GetTextLength(list) > 0) {
+            ((MenuListInputVtable *)list)->f23();
             goto handled;
         }
         return 0;
