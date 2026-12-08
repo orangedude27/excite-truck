@@ -26158,7 +26158,7 @@ extern "C" void fn_800F83D0(void);
 extern "C" void Shutdown__Q36nw4hbm3snd18SoundArchivePlayerFv(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
 extern "C" void ShutdownSoundSystemImpl(void);
-extern "C" void HomeButton_shutdownSound(void *homeButton) {
+/* Tears down every sound object owned by the home-button manager, then shuts the nw4hbm sound system down. */ extern "C" void HomeButton_shutdownSound(void *homeButton) {
     /* ShutdownHomeButtonSound: tear down every sound object owned by the
        home-button manager (lbl_8055DD98), then shut the nw4hbm sound system down. */
     struct HomeButtonSoundSlots {
