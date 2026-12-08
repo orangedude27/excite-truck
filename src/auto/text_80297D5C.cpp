@@ -1720,7 +1720,7 @@ extern float lbl_80564614;
 #pragma scheduling invalid_target
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float farg1) {
+extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float farg0, float farg1) {
     int limit;
     float* point;
     unsigned char* entry;
@@ -2773,7 +2773,7 @@ extern "C" int fn_8029C054(int *__restrict arg0) {
   extern "C" void setRaceEffectEntryEnabled(void*, void*, int);
     extern "C" void updateRaceEffectRecord(void*, void*, int);
   extern "C" void updateVehicleShadow(void*, int, int);
-extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float farg1);
+extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float farg0, float farg1);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -2798,7 +2798,7 @@ extern "C" void updateRaceEffectEntries(void *arg0, int arg1) {
             ((void (*)(void *, void *, int))updateVehicleShadow)(gVehicleShadowState, obj, enabled2);
         }
         if (gBoostFireEffects != 0) {
-            ((void (*)(void *, void *, void *, float, float))fn_8029A904)(gBoostFireEffects, obj, data, temp_f31, *(float *)((char *)arg0 + 8));
+            ((void (*)(void *, void *, void *, float, float))updateBoostFireTrail)(gBoostFireEffects, obj, data, temp_f31, *(float *)((char *)arg0 + 8));
         }
         arg0 = (char *)arg0 + 0x10;
         i += 1;
