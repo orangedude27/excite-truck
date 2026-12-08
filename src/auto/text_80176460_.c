@@ -836,7 +836,7 @@ void fn_80176C4C(void) {
     lbl_8055E3F4 = 3;
 }
 /* Updates the physics/system state each tick: consumes a pending command (if set), dispatches the current state (lbl_8055E3F4) to its handler(s), logs unknown states, and applies deferred flags. */
-void stepPhysicsStateMachine(void) {
+/* One tick of the physics state machine: runs the pending car-state pair swap, dispatches the current state (lbl_8055E3F4) to its handler, panics on an unknown state, then applies the deferred scene-change flags. */ void stepPhysicsStateMachine(void) {
     fn_802E4C14(1);
     if (lbl_80430418 != 0) {
         u8 *pending = (u8 *)&lbl_80430418;
