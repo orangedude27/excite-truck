@@ -7,8 +7,8 @@ extern int sAnimViewerTimerStart;
 extern int sAnimViewerTimerFrozen;
 extern signed char sAnimViewerPaused;
 extern const char lbl_8055CC88;
-extern const char lbl_8055CCB8;
-extern float lbl_80564AB0;
+extern const char sAnimTimeKey;
+extern float sZeroF;
 extern double atof(const char *);
 extern int KERNEL_GetTimeMs(void);
 extern int sscanf(const char *, const char *, ...);
@@ -105,14 +105,18 @@ extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-/* Reads a segment's "t" (time) attribute: resolves its string through root's float attributes (or atof), and a leading '+' makes the result relative to baseTime instead of zero. */ extern "C" float fn_802AC344(void *segment, void *root, float *baseTime) {
-    struct InterfaceA {
+/* Read a segment's "t" (time) attribute: resolve its string through the root attribute set's
+   float entries (or atof). A leading '+' makes the value relative to baseTime; otherwise the
+   attribute is an absolute start time counted from zero. Returns baseTime (or 0) when the
+   segment has no "t" attribute. */
+extern "C" float Anim_GetStartTime(void *segment, void *root, float *baseTime) {
+    struct SegmentAttrs {
         virtual void v0();
         virtual int hasKey(const char *);
         virtual void v2();
         virtual char *getKey(const char *);
     };
-    struct InterfaceB {
+    struct RootAttrs {
         virtual void v0();
         virtual int hasEntry(const char *);
         virtual void v2();
@@ -130,18 +134,18 @@ extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
     if (baseTime != 0) {
         defaultTime = *baseTime;
     } else {
-        defaultTime = lbl_80564AB0;
+        defaultTime = sZeroF;
     }
 
-    if (((InterfaceA *)segment)->hasKey(&lbl_8055CCB8) != 0) {
-        timeStr = ((InterfaceA *)segment)->getKey(&lbl_8055CCB8);
-        result = lbl_80564AB0;
+    if (((SegmentAttrs *)segment)->hasKey(&sAnimTimeKey) != 0) {
+        timeStr = ((SegmentAttrs *)segment)->getKey(&sAnimTimeKey);
+        result = sZeroF;
         if (*timeStr == '+') {
             result = defaultTime;
             timeStr++;
         }
-        if (root != 0 && ((InterfaceB *)root)->hasEntry(timeStr) != 0) {
-            result += ((InterfaceB *)root)->getFloat(timeStr);
+        if (root != 0 && ((RootAttrs *)root)->hasEntry(timeStr) != 0) {
+            result += ((RootAttrs *)root)->getFloat(timeStr);
         } else {
             result += (float)atof(timeStr);
         }
@@ -152,12 +156,12 @@ extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
 #pragma pop
 #pragma cplusplus off
 
-extern float fn_802AC344(void *, void *, float *);
+extern float Anim_GetStartTime(void *, void *, float *);
 /* Read a segment's "t" (time) attribute as an offset from the previous segment's start.
-   Forwards to fn_802AC344 (the time-attribute reader), which resolves named times via
+   Forwards to Anim_GetStartTime (the time-attribute reader), which resolves named times via
    the root attribute set and applies a leading '+' as a relative offset to baseTime. */
-float fn_802AC454(void *segment, void *root, float *baseTime) {
-    return fn_802AC344(segment, root, baseTime);
+float Anim_GetRelativeStartTime(void *segment, void *root, float *baseTime) {
+    return Anim_GetStartTime(segment, root, baseTime);
 }
 
 /* Initialize the animation state globals (count/index/timestamps and playback flag). */
@@ -222,10 +226,10 @@ int fn_802AC4A8(const char *name, int table)
     extern void *loadFontTexture(const char *);
     extern void Abend_Log(const char *, ...);
     extern void Abend_Panic(const char *, ...);
-    extern float fn_802AC344(void *, void *, float *);
-    extern float fn_802AC454(void *, void *, float *);
+    extern float Anim_GetStartTime(void *, void *, float *);
+    extern float Anim_GetRelativeStartTime(void *, void *, float *);
     extern void *fn_8002F37C(void *, void *, void *, int, int);
-    extern double fn_8002F234(double);
+    extern double mslSqrt(double);
     extern float PSVECDotProduct(const LVec3 *, const LVec3 *);
     extern double sin(double);
     extern double cos(double);
@@ -288,7 +292,7 @@ copied:
 
     {
         float scale = lbl_80564AB8;
-        float zero = lbl_80564AB0;
+        float zero = sZeroF;
     for (k = 0; k < numRecs; k++) {
         LRec *rec;
         char *type;
@@ -371,7 +375,7 @@ copied:
 
     {
         float degToRad = lbl_80564ABC;
-        float zero = lbl_80564AB0;
+        float zero = sZeroF;
         float half = lbl_80564AC0;
         float one = lbl_80564AB4;
         float cx = lbl_80564AC4;
@@ -391,7 +395,7 @@ copied:
         def2.x = zero;
         def2.y = zero;
         origin = ((Vec2DefFn)(*(void ***)e)[16])(e, lbl_8055CCF8, def2);
-        base = fn_802AC344(e, root, 0);
+        base = Anim_GetStartTime(e, root, 0);
         numSegs = 0;
         {
             void *s;
@@ -409,17 +413,17 @@ copied:
             LSeg *seg = &grp->segs[j];
             LSeg *prev = j > 0 ? &grp->segs[j - 1] : 0;
             void *s = segSrc[j];
-            seg->start = base + fn_802AC454(s, root, (float *)prev);
+            seg->start = base + Anim_GetRelativeStartTime(s, root, (float *)prev);
             if (((HasFn)(*(void ***)s)[3])(s, lbl_8055CD38)) {
                 LVec3 axis;
                 float d;
-                float ang = degToRad * ((FltDefFn)(*(void ***)s)[10])(s, lbl_8055CD38, lbl_80564AB0);
+                float ang = degToRad * ((FltDefFn)(*(void ***)s)[10])(s, lbl_8055CD38, sZeroF);
                 axis.x = zero;
                 axis.y = zero;
                 axis.z = -ang;
                 d = PSVECDotProduct(&axis, &axis);
                 if (!((float)__fabs(d) <= lbl_80558DC4[0])) {
-                    float len = fn_8002F234(d);
+                    float len = mslSqrt(d);
                     float h = half * len;
                     float sn = sin(h);
                     float cs = cos(h);
@@ -508,7 +512,7 @@ copied:
         if (((HasFn)(*(void ***)g)[3])(g, lbl_8055CCF8)) {
             volatile LVec2 v;
             v = ((Vec2Fn)(*(void ***)g)[15])(g, lbl_8055CCF8);
-            off.z = lbl_80564AB0;
+            off.z = sZeroF;
             off.x = v.x;
             off.y = -v.y;
         } else if (((HasFn)(*(void ***)g)[3])(g, lbl_8055CCF0)) {
@@ -518,9 +522,9 @@ copied:
             off.y = p.y;
             off.z = p.z;
         } else {
-            off.x = lbl_80564AB0;
-            off.y = lbl_80564AB0;
-            off.z = lbl_80564AB0;
+            off.x = sZeroF;
+            off.y = sZeroF;
+            off.z = sZeroF;
         }
         sc = ((FltDefFn)(*(void ***)g)[10])(g, lbl_8055CCE8, lbl_80564AB4);
         sa = ((FltDefFn)(*(void ***)g)[10])(g, lbl_8055CD58, lbl_80564AB4);
@@ -539,7 +543,7 @@ copied:
             }
         }
     }
-    anim->length = lbl_80564AB0;
+    anim->length = sZeroF;
     for (k = 0; k < anim->numGroups; k++) {
         LGroup *grp = &anim->groups[k];
         float last = grp->segs[grp->count - 1].start;
@@ -568,7 +572,7 @@ extern void *operatorNewArray(int, void *);
 extern int fn_802AC4A8(const char *, int);
 extern void fn_80128668(void *);
 extern void fn_80128670(void *);
-extern void fn_802328D4(void *);
+extern void releaseFontBlock(void *);
 extern void fn_802C6CF8(void *);
 /* No-op element constructor: the array builder fn_8002F37C calls it once per
  * 0x38-byte LSeg record while building an animation group's segment array. */
@@ -598,7 +602,7 @@ void fn_802AD30C(void *arg0) {
         sAnimViewerCount = (char *)sAnimViewerCount - 1;
         for (i = 0; i < *(int *)((char *)arg0 + 0x1C); i++) {
             if ((*(struct Record **)((char *)arg0 + 0x20))[i].type == 1) {
-                fn_802328D4((*(struct Record **)((char *)arg0 + 0x20))[i].ptr);
+                releaseFontBlock((*(struct Record **)((char *)arg0 + 0x20))[i].ptr);
             } else if ((*(struct Record **)((char *)arg0 + 0x20))[i].type == 2) {
                 fn_802C6CF8((*(struct Record **)((char *)arg0 + 0x20))[i].ptr);
             }
@@ -687,7 +691,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
   float sp14[3];
   float sp8[3];
   int h;
-  int i;
+  
   int boff;
   float one;
   float lo;
@@ -697,24 +701,23 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
   float zero;
   float half;
   float lerp;
+  float temp;
   h = fn_802C2C00(0);
-  one = lbl_80564AB4;
   eps = lbl_80564ACC;
-  lo = lbl_80564AD0;
+  one = lbl_80564AB4;
   c1 = lbl_80564AD4;
+  lo = lbl_80564AD0;
   c2 = lbl_80564AD8;
-  zero = lbl_80564AB0;
+  zero = sZeroF;
   boff = 0;
-  for (i = 0; i < (*((int *) (obj + 0x24))); i++, boff += 0xC)
+  for (arg1 = 0; arg1 < (*((int *) (obj + 0x24))); boff += 0xC, arg1++)
   {
     char *seg = (*((char **) (obj + 0x28))) + boff;
     int n = (*((int *) (seg + 4))) - 1;
-    int j;
-    int jo = 0;
-    for (j = 0; j < n; j++, jo += 0x38)
+    for (arg1 = 0; arg1 < n; arg1++)
     {
-      char *a = (*((char **) (seg + 8))) - (-jo);
-      char *b = (*((char **) (seg + 8))) + ((j + 1) * 0x38);
+      char *a = (*((char **) (seg + 8))) - (-(arg1 * 56));
+      char *b = (*((char **) (seg + 8))) + ((arg1 + 1) * 0x38);
       float f23;
       float u;
       float f4;
@@ -745,7 +748,8 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
           else
             if (f23 > zero)
           {
-            f23 = (f23 * ((c1 * f23) * f23)) + ((c2 * f23) * f23);
+            temp = c1 * f23;
+            f23 = (f23 * (temp * f23)) + ((c2 * f23) * f23);
           }
           else
           {
@@ -762,18 +766,14 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
         {
           f23 = one - ((one - f23) * (one - f23));
         }
-
         fn_8012F57C(sp30, a + 0x20, b + 0x20, f23);
         sp20[2] = (*((float *) (a + 0x1C))) + (f23 * ((*((float *) (b + 0x1C))) - (*((float *) (a + 0x1C)))));
         sp20[1] = (*((float *) (a + 0x18))) + (f23 * ((*((float *) (b + 0x18))) - (*((float *) (a + 0x18)))));
         sp20[0] = (*((float *) (a + 0x14))) + (f23 * ((*((float *) (b + 0x14))) - (*((float *) (a + 0x14)))));
+        f4 = lbl_80564AB4;
         if (off != 0)
         {
           f4 = off[0];
-        }
-        else
-        {
-          f4 = lbl_80564AB4;
         }
         if (off)
         {
@@ -799,16 +799,16 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
           float yz = y * z2;
           float xz = x * z2;
           float xy = x * y2;
-          m[0] = one - (yy + zz);
-          m[4] = one - ((x * x2) + zz);
-          m[7] = yz - (w * x2);
           m[8] = one - ((x * x2) + yy);
-          m[5] = yz + (w * x2);
-          m[2] = xz - wy;
+          m[7] = yz - (w * x2);
           m[6] = xz + wy;
+          m[5] = yz + (w * x2);
+          m[4] = one - ((x * x2) + zz);
           m[3] = xy - wz;
+          m[2] = xz - wy;
           m[1] = (x * y2) + wz;
           m[9] = sp20[0] * f4;
+          m[0] = one - (yy + zz);
           m[10] = sp20[1] * f4;
           m[11] = sp20[2] * f4;
         }
@@ -824,7 +824,8 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
           m[10] += p2[2] * f4;
           m[11] += p2[3] * f4;
           f6 = one * (*((float **) (c + 8)))[0];
-        }        if ((*((int *) c)) == 2)
+        }
+        if ((*((int *) c)) == 2)
         {
           if (sp8 == ((float *) (c + 0x14)))
           {
@@ -837,7 +838,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
           }
           else
           {
-            sp8[0] = ((*((float *) (c + 0x1C))) * m[6]) + (((*((float *) (c + 0x14))) * m[0]) + ((*((float *) (c + 0x18))) * m[3]));
+            sp8[0] = ((*((float *) (c + 0x1C))) * ((0, m[6]))) + (((*((float *) (c + 0x14))) * m[0]) + ((*((float *) (c + 0x18))) * m[3]));
             sp8[1] = ((*((float *) (c + 0x1C))) * m[7]) + (((*((float *) (c + 0x14))) * m[1]) + ((*((float *) (c + 0x18))) * m[4]));
             sp8[2] = ((*((float *) (c + 0x1C))) * m[8]) + (((*((float *) (c + 0x14))) * m[2]) + ((*((float *) (c + 0x18))) * ((float) m[5])));
           }
@@ -865,7 +866,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
             }
             if (r < 0)
             {
-              fn_802C744C(*((int *) (c + 0xC)), m);
+              MRModel_SetInstanceTransform(*((int *) (c + 0xC)), m);
             }
             else
             {
@@ -890,8 +891,8 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
             v = half + v;
           }
           iv = (int) v;
-          iv = (iv < 0) ? 0 : iv;
-          if (iv > 0xFF)
+          iv = (iv < 0) ? (0) : (iv);
+          if ((iv - 1) >= 0xFF)
           {
             iv = 0xFF;
           }
