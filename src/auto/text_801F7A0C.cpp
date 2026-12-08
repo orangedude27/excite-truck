@@ -26,7 +26,7 @@ void *fn_802077A4(s32, s32, void *, void *);
 extern "C" void fn_801EF024(void *);
 extern "C" {
 extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
-extern u8 lbl_80333B98[], lbl_803337C8[], lbl_80333918[];
+extern u8 sBaseShapeVtable[], lbl_803337C8[], lbl_80333918[];
 extern const f32 lbl_80563010;
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
@@ -3067,7 +3067,7 @@ extern "C" void fn_801FBEA8(void *arg0) {
     if (obj != 0) {
         f32 x, y;
         x = *(f32 *)((char *)arg0 + 0x58);
-        *(void **)obj = lbl_80333B98;
+        *(void **)obj = sBaseShapeVtable;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
         *(s32 *)((char *)obj + 8) = 0;
@@ -3087,7 +3087,7 @@ extern "C" void fn_801FBF48(void *arg0) {
     if (obj != 0) {
         f32 x, y;
         x = *(f32 *)((char *)arg0 + 0x58);
-        *(void **)obj = lbl_80333B98;
+        *(void **)obj = sBaseShapeVtable;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
         *(s32 *)((char *)obj + 8) = 0;
@@ -3132,7 +3132,7 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
         f32 value, zero, x;
         value = lbl_80563014;
         zero = lbl_80562FF0;
-        *(volatile void **)obj = lbl_80333B98;
+        *(volatile void **)obj = sBaseShapeVtable;
         *(volatile s32 *)((u8 *)obj + 0xC) = 0;
         *(volatile s32 *)((u8 *)obj + 4) = 0;
         *(volatile s32 *)((u8 *)obj + 8) = 0;
@@ -3178,7 +3178,7 @@ extern "C" void *fn_801FC12C(void *arg0) {
         register f32 sum;
         void **temp;
         temp = (void **)obj;
-        *temp = lbl_80333B98;
+        *temp = sBaseShapeVtable;
         *(u32 *)(obj + 0xC) = 0;
         *(u32 *)(obj + 0x4) = 0;
         x = *(f32 *)((u8 *)arg0 + 0x58) * half;
@@ -3504,7 +3504,7 @@ extern "C" void fn_801FC774(void *arg0)
 #pragma pop
 extern "C" {
 extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
-extern u8 lbl_80333B98[], lbl_803337C8[], lbl_80333918[];
+extern u8 sBaseShapeVtable[], lbl_803337C8[], lbl_80333918[];
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
 }

@@ -321,7 +321,7 @@ void *fn_801D3894(void *thisPtr, int shouldFree) {
 extern void fn_8017B0F8(void);
 extern void fn_8019EECC(void *, void *);
 extern void fn_80179F94(void *, void *);
-extern char lbl_80333B98[];
+extern char sBaseShapeVtable[];
 extern int sSphrShapeVtable[];
 extern float lbl_80562AAC, lbl_80562AB8;
 struct Obj3910 {
@@ -360,7 +360,7 @@ void createPhobObject(void *arg0) {
         float value = 1.0f;
         float zero = 0.0f;
         volatile float temp[3];
-        void *initialVtable = lbl_80333B98;
+        void *initialVtable = sBaseShapeVtable;
 
         *(volatile void **)p = initialVtable;
         temp[0] = zero;

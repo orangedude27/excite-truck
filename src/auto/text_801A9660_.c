@@ -328,7 +328,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern void fn_80179F94(void *, void *);
     extern void *fn_801A3190(void *, void *, void *, int, void *, void *, float, float);
     extern char lbl_80335528[];
-    extern char sSphrShapeVtable[], lbl_803338C0[], lbl_80333B98[], lbl_80333918[], lbl_80333AF8[];
+    extern char sSphrShapeVtable[], lbl_803338C0[], sBaseShapeVtable[], lbl_80333918[], lbl_80333AF8[];
     extern char lbl_8055A888[];
     extern float lbl_80562484;
     struct StackSpace {

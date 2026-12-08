@@ -2671,7 +2671,7 @@ extern "C" void fn_8019ECBC(void* obj, s32 value) {
     *(s32*)((u8*)obj + 0xC) = value;
 }
 
-extern char lbl_80333B98[];
+extern char sBaseShapeVtable[];
 #pragma use_lmw_stmw off
 extern "C" void fn_8019ECC4(void* shape, s32 owner, s32 swapBytes) {
     /* Shared base constructor: install the vtable at +0, optionally byte-swap
@@ -2682,7 +2682,7 @@ extern "C" void fn_8019ECC4(void* shape, s32 owner, s32 swapBytes) {
     // gets its own register and all ten reads happen before any write.
     u8 b18, b10, b14, b20, b1c;
     u8 b19, b11, b15, b21, b1d;
-    *(void**)shape = &lbl_80333B98;
+    *(void**)shape = &sBaseShapeVtable;
     if (swapBytes != 0) {
         b18 = *(u8*)((u8*)shape + 0x18);
         b19 = *(u8*)((u8*)shape + 0x19);
