@@ -127,7 +127,7 @@ extern void findDecalTrackCrossing(float*, float*, float);
 extern double cos(double);
 extern float fn_801EA0E8(float, float, float, float, float, float, float);
 extern void fn_8026E22C(float*, void*, void*, float);
-extern void fn_80020070(float*);
+extern void orthonormalizeBasis(float*);
 extern double lbl_805604E8;
 void fn_80176734(void);
 int initLocalizedMessage(void*, void*);
@@ -294,14 +294,14 @@ typedef void (*Cross4)(float *, float *, float *, float);
 typedef void (*Cross5)(float *, float *, float *, float, float);
 typedef void (*Cross7)(float *, float *, float *, float, float, float, float);
 #pragma scheduling invalid_target
-/* Rebuilds and orthonormalizes a 3x3 basis matrix in-place using the world up axis (0,1,0)
- * and the basis's third vector, producing three mutually perpendicular unit vectors. */
-void fn_80020070(float *basis) {
+/* Orthonormalizes a 3x3 basis in place: keeps its third vector (forward), rebuilds
+ * the first from the world up axis (0,1,0), then makes all three unit and perpendicular. */
+void orthonormalizeBasis(float *basis) {
     float worldUp[3];
-    float tempZ[3];
-    float tempY[3];
-    float tempX[3];
-    float x, y, z, a, b, c;
+    float forward[3];
+    float up[3];
+    float side[3];
+    float row0X, row0Y, row0Z, row2X, row2Y, row2Z;
 
     worldUp[0] = 0.0f;
     worldUp[1] = 1.0f;
@@ -309,32 +309,32 @@ void fn_80020070(float *basis) {
     ((Cross3)PSVECCrossProduct)(worldUp, basis + 6, basis);
     ((Cross3)PSVECCrossProduct)(basis + 6, basis, basis + 3);
 
-    z = basis[2];
-    y = basis[1];
-    x = basis[0];
-    tempX[0] = x;
-    tempX[1] = y;
-    tempX[2] = z;
-    c = basis[8];
-    b = basis[7];
-    a = basis[6];
-    tempZ[0] = a;
-    tempZ[1] = b;
-    tempZ[2] = c;
-    ((Cross3)PSVECCrossProduct)(tempZ, tempX, tempY);
-    PSVECNormalize(tempX, tempX);
-    PSVECNormalize(tempY, tempY);
-    ((Cross3)PSVECCrossProduct)(tempX, tempY, tempZ);
+    row0Z = basis[2];
+    row0Y = basis[1];
+    row0X = basis[0];
+    side[0] = row0X;
+    side[1] = row0Y;
+    side[2] = row0Z;
+    row2Z = basis[8];
+    row2Y = basis[7];
+    row2X = basis[6];
+    forward[0] = row2X;
+    forward[1] = row2Y;
+    forward[2] = row2Z;
+    ((Cross3)PSVECCrossProduct)(forward, side, up);
+    PSVECNormalize(side, side);
+    PSVECNormalize(up, up);
+    ((Cross3)PSVECCrossProduct)(side, up, forward);
 
-    basis[0] = tempX[0];
-    basis[1] = tempX[1];
-    basis[2] = tempX[2];
-    basis[3] = tempY[0];
-    basis[4] = tempY[1];
-    basis[5] = tempY[2];
-    basis[6] = tempZ[0];
-    basis[7] = tempZ[1];
-    basis[8] = tempZ[2];
+    basis[0] = side[0];
+    basis[1] = side[1];
+    basis[2] = side[2];
+    basis[3] = up[0];
+    basis[4] = up[1];
+    basis[5] = up[2];
+    basis[6] = forward[0];
+    basis[7] = forward[1];
+    basis[8] = forward[2];
 }
 /* Disable the AXFX audio hooks by requesting the disabled state (enabled = 0). */
 void fn_8002017C(void) {
@@ -527,7 +527,7 @@ int fn_80020434(void* arg0, float* arg1) {
             var_f31 = var_f1;
         }
         fn_8026E22C(mat, temp_r28, (char*)temp_r28 + 0x30, var_f31);
-        fn_80020070(mat);
+        orthonormalizeBasis(mat);
         var_f1 = *(float*)&((char*)temp_r28)[0x60] + var_f31 * (*(float*)&((char*)temp_r28)[0x64] - *(float*)&((char*)temp_r28)[0x60]);
     }
     {
