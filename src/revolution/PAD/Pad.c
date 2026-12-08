@@ -248,7 +248,7 @@ void padDeviceProbeCallback(s32 chan, u32 status) {
         }
     }
 }
-BOOL padBeginProbe(u32 chanMask) {
+/* Queue channels for a controller-type probe: fold in pending masks, stop polling them, and start the next pending channel's async type query. */ BOOL padBeginProbe(u32 chanMask) {
     u32 disable;
     BOOL enabled = OSDisableInterrupts();
     chanMask |= sProbeFailMask;
