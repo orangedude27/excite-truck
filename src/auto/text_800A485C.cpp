@@ -26577,7 +26577,7 @@ extern "C" void CloseNANDSoundArchive(void);
 extern "C" void fn_800F83D0(void);
 extern "C" void Shutdown__Q36nw4hbm3snd18SoundArchivePlayerFv(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
-extern "C" void fn_800FA350(void);
+extern "C" void ShutdownSoundSystemImpl(void);
 extern "C" void HomeButton_shutdownSound(void *homeButton) {
     /* ShutdownHomeButtonSound: tear down every sound object owned by the
        home-button manager (lbl_8055DD98), then shut the nw4hbm sound system down. */
@@ -26617,7 +26617,7 @@ extern "C" void HomeButton_shutdownSound(void *homeButton) {
     if (mgr->soundHandle != 0)
         if (mgr->soundHandle != 0)
             ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(mgr->soundHandle);
-    fn_800FA350();
+    ShutdownSoundSystemImpl();
 }
 
 /* No-op virtual stub: empty method slot at +0x18 of the homebutton vtables

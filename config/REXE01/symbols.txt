@@ -4282,7 +4282,7 @@ detail_AppendPlayerHeap__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10Playe
 detail_FreePlayerHeap__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound = .text:0x800FA0D4; // type:function size:0xC4
 detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo = .text:0x800FA198; // type:function size:0x6C
 InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll = .text:0x800FA204; // type:function size:0x14C
-fn_800FA350 = .text:0x800FA350; // type:function size:0x98
+ShutdownSoundSystemImpl = .text:0x800FA350; // type:function size:0x98
 GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv = .text:0x800FA3E8; // type:function size:0x7C
 __dt__10TitleSceneFv = .text:0x800FA464; // type:function size:0x60
 Create__Q46nw4hbm3snd6detail11SoundThreadFl = .text:0x800FA4C4; // type:function size:0x12C

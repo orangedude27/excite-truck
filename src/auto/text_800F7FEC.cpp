@@ -6263,7 +6263,7 @@ extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32 arg0, s32 arg
         Panic__Q26nw4hbm2dbFPCciPCce(labels, 0x82, labels + 0x48);
 }
 #pragma pop
-extern "C" void fn_800FA350(void) {
+extern "C" void ShutdownSoundSystemImpl(void) {
     void *instance;
 
     /* Shut down nw4hbm sound system subsystems if initialized. */
