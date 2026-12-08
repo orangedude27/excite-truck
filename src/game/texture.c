@@ -850,26 +850,26 @@ extern char lbl_8034B940[];
 // at a time. With none left it reports that and hands back the slot in front
 // of the array, which no caller may use.
 int allocateTextureSlot(void) {
-    int index = 1;                    /* slot 0 is reserved */
+    int slotIndex = 1;                 /* slot 0 is reserved */
     int freeSlot = -1;                 /* slot number, -1 while none is free */
     int group;
-    unsigned char *groupStart = (unsigned char *)textureSlots + texSlotSize;
+    unsigned char *groupBase = (unsigned char *)textureSlots + texSlotSize;
     for (group = 0; group < texSlotGroups; group++) {
-        if (*(int *)groupStart == 0) { freeSlot = index; goto found; }
-        index++;
-        if (*(int *)(groupStart + texSlotSize) == 0) { freeSlot = index; goto found; }
-        index++;
-        if (*(int *)(groupStart + 2 * texSlotSize) == 0) { freeSlot = index; goto found; }
-        index++;
-        if (*(int *)(groupStart + 3 * texSlotSize) == 0) { freeSlot = index; goto found; }
-        index++;
-        if (*(int *)(groupStart + 4 * texSlotSize) == 0) { freeSlot = index; goto found; }
-        index++;
-        if (*(int *)(groupStart + 5 * texSlotSize) == 0) { freeSlot = index; goto found; }
-        index++;
-        if (*(int *)(groupStart + 6 * texSlotSize) == 0) { freeSlot = index; goto found; }
-        groupStart += 7 * texSlotSize;
-        index++;
+        if (*(int *)groupBase == 0) { freeSlot = slotIndex; goto found; }
+        slotIndex++;
+        if (*(int *)(groupBase + texSlotSize) == 0) { freeSlot = slotIndex; goto found; }
+        slotIndex++;
+        if (*(int *)(groupBase + 2 * texSlotSize) == 0) { freeSlot = slotIndex; goto found; }
+        slotIndex++;
+        if (*(int *)(groupBase + 3 * texSlotSize) == 0) { freeSlot = slotIndex; goto found; }
+        slotIndex++;
+        if (*(int *)(groupBase + 4 * texSlotSize) == 0) { freeSlot = slotIndex; goto found; }
+        slotIndex++;
+        if (*(int *)(groupBase + 5 * texSlotSize) == 0) { freeSlot = slotIndex; goto found; }
+        slotIndex++;
+        if (*(int *)(groupBase + 6 * texSlotSize) == 0) { freeSlot = slotIndex; goto found; }
+        groupBase += 7 * texSlotSize;
+        slotIndex++;
     }
 found:
     if (freeSlot < 0)
