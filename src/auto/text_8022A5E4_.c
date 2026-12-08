@@ -246,10 +246,10 @@ int UIStyle_allocate(void *params) {
 void fn_8022A8E4(int arg0) {
     extern unsigned char lbl_80497D68[];
     extern void fn_801E4A2C(void *);
-    extern void fn_802328D4(void *);
+    extern void releaseFontBlock(void *);
     extern void fn_802C4C80(void *);
-    extern void fn_802C519C(void *);
-    extern void fn_80235380(void *);
+    extern void releaseImageArt(void *);
+    extern void releaseArtSet(void *);
     unsigned long offset;
     unsigned char *entry;
     register const unsigned int *source;
@@ -260,11 +260,11 @@ void fn_8022A8E4(int arg0) {
     offset = arg0 * 0x74;
     entry = (unsigned char *)lbl_80490968 + offset;
     if (*(void **)(entry + 4) != 0) fn_801E4A2C(*(void **)(entry + 4));
-    if (*(void **)(entry + 8) != 0) fn_802328D4(*(void **)(entry + 8));
+    if (*(void **)(entry + 8) != 0) releaseFontBlock(*(void **)(entry + 8));
     if (*(void **)(entry + 0x64) != 0) fn_802C4C80(*(void **)(entry + 0x64));
-    if (*(void **)(entry + 0x68) != 0) fn_802C519C(*(void **)(entry + 0x68));
-    if (*(void **)(entry + 0x6c) != 0) fn_80235380(*(void **)(entry + 0x6c));
-    if (*(void **)(entry + 0x70) != 0) fn_80235380(*(void **)(entry + 0x70));
+    if (*(void **)(entry + 0x68) != 0) releaseImageArt(*(void **)(entry + 0x68));
+    if (*(void **)(entry + 0x6c) != 0) releaseArtSet(*(void **)(entry + 0x6c));
+    if (*(void **)(entry + 0x70) != 0) releaseArtSet(*(void **)(entry + 0x70));
 
     entry[0] = *(unsigned char *)lbl_80497D68;
     source = (const unsigned int *)lbl_80497D68;
@@ -884,27 +884,30 @@ void fn_8022BB60(float *arg0, float *arg1, float farg0, float farg1) {
 extern double lbl_805635A0;
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-unsigned int fn_8022BC30(unsigned int arg0, unsigned int arg1, float farg0) {
-    float b0, b1, b2, b3, a0, a1, a2, a3;
-    float f0, f1, f2, f3;
-    int r1, r0, r2, r3;
-    b0 = (float)(unsigned char)arg1;
-    a0 = (float)(unsigned char)arg0;
-    f0 = a0 + farg0 * (b0 - a0);
-    b1 = (float)(unsigned char)(arg1 >> 8);
-    a1 = (float)(unsigned char)(arg0 >> 8);
-    f1 = a1 + farg0 * (b1 - a1);
-    r0 = (int)f0;
-    b2 = (float)(unsigned char)(arg1 >> 16);
-    a2 = (float)(unsigned char)(arg0 >> 16);
-    r1 = (int)f1;
-    f2 = a2 + farg0 * (b2 - a2);
-    b3 = (float)(unsigned char)(arg1 >> 24);
-    a3 = (float)(unsigned char)(arg0 >> 24);
-    r2 = (int)f2;
-    f3 = a3 + farg0 * (b3 - a3);
-    r3 = (int)f3;
-    return ((r0 & 0xFF) | ((r1 & 0xFF) << 8)) | (((r3 & 0xFF) << 24) | ((r2 & 0xFF) << 16));
+/* Lerp between two packed 0xAARRGGBB colors: each of the four bytes is
+ * interpolated from fromColor to toColor by t, truncated, and repacked in the
+ * same byte order. */
+unsigned int lerpColor(unsigned int fromColor, unsigned int toColor, float t) {
+    float toB, toG, toR, toA, fromB, fromG, fromR, fromA;
+    float mixB, mixG, mixR, mixA;
+    int outG, outB, outR, outA;
+    toB = (float)(unsigned char)toColor;
+    fromB = (float)(unsigned char)fromColor;
+    mixB = fromB + t * (toB - fromB);
+    toG = (float)(unsigned char)(toColor >> 8);
+    fromG = (float)(unsigned char)(fromColor >> 8);
+    mixG = fromG + t * (toG - fromG);
+    outB = (int)mixB;
+    toR = (float)(unsigned char)(toColor >> 16);
+    fromR = (float)(unsigned char)(fromColor >> 16);
+    outG = (int)mixG;
+    mixR = fromR + t * (toR - fromR);
+    toA = (float)(unsigned char)(toColor >> 24);
+    fromA = (float)(unsigned char)(fromColor >> 24);
+    outR = (int)mixR;
+    mixA = fromA + t * (toA - fromA);
+    outA = (int)mixA;
+    return ((outB & 0xFF) | ((outG & 0xFF) << 8)) | (((outA & 0xFF) << 24) | ((outR & 0xFF) << 16));
 }
 extern double fn_8002EFB4(float arg0, double arg1);
 extern float getActiveTimeSeconds(void);
@@ -1026,9 +1029,9 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             f2v = 1.0f - (float)sin(t);
         }
         if (i26 != 0) {
-            i25 = ((int (*)(unsigned int, unsigned int, float))fn_8022BC30)(base->pulseColor[1], base->color[1], f2v);
+            i25 = ((int (*)(unsigned int, unsigned int, float))lerpColor)(base->pulseColor[1], base->color[1], f2v);
         } else {
-            i25 = ((int (*)(unsigned int, unsigned int, float))fn_8022BC30)(base->pulseColor[0], base->color[0], f2v);
+            i25 = ((int (*)(unsigned int, unsigned int, float))lerpColor)(base->pulseColor[0], base->color[0], f2v);
         }
     }
     if (base->pic68 != 0) {
