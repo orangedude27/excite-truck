@@ -2051,7 +2051,7 @@ void fn_801F49F4(void) {
 
 }
 
-void fn_801F49F8(void *table, int drawContext) {
+void drawMlistModelsWithDistanceFade(void *table, int drawContext) {
     /* Collect records whose id passes the draw-context flag test, then for each selected item draw its model with an alpha clamped to [0,1] when its metric exceeds the threshold. */
     void *selectedItems[0x30];
     void *item;
