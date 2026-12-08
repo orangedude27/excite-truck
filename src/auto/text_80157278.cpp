@@ -4037,40 +4037,44 @@ void JStudio_JAudio::TAdaptor_sound::endSound_fadeOut_(u32 arg0) {
 }
 
 extern "C" s32 lbl_8055A058[1];
-extern "C" void refreshBonusTrackerPopup(void *arg0) {
-    struct Obj {
-        virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4();
-        virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9();
-        virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14();
-        virtual void p15(); virtual void p16(); virtual s32 lower();
-        virtual void p18(); virtual void p19(); virtual void p20(); virtual s32 upper();
-        virtual void noop(); virtual s32 progress();
-        virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28();
-        virtual s32 type();
+extern "C" void refreshBonusTrackerPopup(void *object) {
+    // The tracker's virtual interface; only the slots used here are named.
+    struct Tracker {
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+        virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+        virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+        virtual void v15(); virtual void v16(); virtual s32 getRecordCount();
+        virtual void v18(); virtual void v19(); virtual void v20(); virtual s32 getIndex();
+        virtual void refresh(); virtual const char *getName();
+        virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+        virtual s32 GetType();
     };
-    struct Adaptor {
-        virtual void a0();
-        virtual void a1();
-        virtual void format(int, ...);
-        virtual void a3();
-        virtual void clear();
-        virtual void a5();
-        virtual void setProgress(s32);
-        virtual void a7();
-        virtual void setState(s32);
+    // The bonus popup this tracker drives (object+0x248; NULL while none is up).
+    struct Popup {
+        virtual void v0();
+        virtual void v1();
+        virtual void printCount(s32 fmt, ...);
+        virtual void v3();
+        virtual void update();
+        virtual void v5();
+        virtual void setProgress(s32 type);
+        virtual void v7();
+        virtual void setState(s32 state);
     };
-    Obj *obj = (Obj *)arg0;
-    s32 limit, current;
-    /* Updates the attached UI adaptor with progress/type and marks complete when upper >= lower. */
-    if (*(void **)((char *)arg0 + 0x248) != 0) {
-        (*(Adaptor **)((char *)arg0 + 0x248))->format((int)&lbl_8055A058[0], obj->progress());
-        (*(Adaptor **)((char *)arg0 + 0x248))->setProgress(obj->type());
-        obj->noop();
-        (*(Adaptor **)((char *)arg0 + 0x248))->clear();
-        limit = obj->lower();
-        current = obj->upper();
-        if (current >= limit) {
-            (*(Adaptor **)((char *)arg0 + 0x248))->setState(1);
+    Tracker *tracker = (Tracker *)object;
+    s32 recordCount, index;
+    /* Redraws the bonus popup: prints the tracker's name, sets the progress bar from its
+       category, refreshes and commits the popup, and marks it complete once every record
+       has been scored. */
+    if (*(Popup **)((char *)object + 0x248) != 0) {
+        (*(Popup **)((char *)object + 0x248))->printCount((s32)BONUS_TEXT_FMT, tracker->getName());
+        (*(Popup **)((char *)object + 0x248))->setProgress(tracker->GetType());
+        tracker->refresh();
+        (*(Popup **)((char *)object + 0x248))->update();
+        recordCount = tracker->getRecordCount();
+        index = tracker->getIndex();
+        if (index >= recordCount) {
+            (*(Popup **)((char *)object + 0x248))->setState(1);
         }
     }
 }
