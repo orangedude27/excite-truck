@@ -527,7 +527,7 @@ int fn_80020434(void* arg0, float* arg1) {
             var_f31 = var_f1;
         }
         fn_8026E22C(mat, temp_r28, (char*)temp_r28 + 0x30, var_f31);
-        orthonormalizeBasis(mat);
+        fn_80020070(mat);
         var_f1 = *(float*)&((char*)temp_r28)[0x60] + var_f31 * (*(float*)&((char*)temp_r28)[0x64] - *(float*)&((char*)temp_r28)[0x60]);
     }
     {
