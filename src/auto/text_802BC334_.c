@@ -416,7 +416,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
 #pragma opt_common_subs reset
 extern void getQuietValueFile(void);
 extern void MRModel_LoadModel(void);
-extern void *fn_802B561C(void *, const char *);
+extern void *callOneArgThunk(void *, const char *);
 extern void *fn_802B2C34(void *, int);
 extern int fn_802BC4E0(void *);
 void fn_802BCFB0(int *);
@@ -474,7 +474,7 @@ extern "C" void fn_802BCBDC(void) {
     float cx, cy, cz;
     void *value;
 
-    list = fn_802B561C(getQuietValueFile, rdata + 0x28);
+    list = callOneArgThunk(getQuietValueFile, rdata + 0x28);
     lbl_8055FAB4 = list;
     if (!list)
         return;
@@ -532,7 +532,7 @@ extern "C" void fn_802BCBDC(void) {
     }
 }
 
-#pragma scheduling on
+#pragma scheduling 603
 extern "C" void fn_802BCF04(void) {
     char *entry;
     int offset;
@@ -760,22 +760,11 @@ void fn_802BD414(int arg0, volatile int *arg1)
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
   {
-    int second;
     int first = arg1[0];
-    if (arg1)
-    {
-      result[0] = arg1[1];
-      result[2] = first;
-      result[1] = 0;
-      result[1] = result[1] + arg1[0];
-    }
-    else
-    {
-      result[0] = arg1[1];
-      result[2] = first;
-      result[1] = 0;
-      result[1] = result[1] + arg1[0];
-    }
+    result[0] = arg1[1];
+    result[2] = first;
+    result[1] = 0;
+    result[1] = result[1] + arg1[0];
   }
 }
 #pragma pop

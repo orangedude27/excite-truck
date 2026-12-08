@@ -1,7 +1,7 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
 // (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (fn_802B5448),
 // isGlobalParameters (fn_802B5488), isUnifiedMaterialSet (fn_802B54CC), loadArchives
-// (loadUMatArchives), callThunk (fn_802B561C), fillMaterialSet (fillUMatSet),
+// (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat (fn_802B5808), collectMaterialSets
 // (fn_802B58E0), getMaterialSet (fn_802B59A4), getGlobalParameters (fn_802B59CC).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -90,7 +90,7 @@ extern "C" int fn_802B54CC(void *arg0) {
     return stricmp(lbl_8034A524, ((UMatNamedItem *)arg0)->getName()) == 0;
 }
 
-extern "C" void fn_802B561C(void (*)(void *), void *);
+extern "C" void callOneArgThunk(void (*)(void *), void *);
 extern "C" int fn_802B5448(void *);
 extern "C" int fn_802B5488(void *);
 extern const char lbl_8055CE18[];
@@ -120,7 +120,7 @@ extern "C" int loadUMatArchives(const char *resourcePath) {
     void *item;
     int index;
 
-    manager = (Manager *)((void *(*)(void (*)(void *), void *))fn_802B561C)(
+    manager = (Manager *)((void *(*)(void (*)(void *), void *))callOneArgThunk)(
         (void (*)(void *))getQuietValueFile, (void *)resourcePath);
     if (manager == 0)
         goto report_error;
@@ -153,7 +153,7 @@ report_error:
 /* Generic call-through thunk: invoke a one-argument callback with its argument.
  * Callers cast this to several signatures to bridge C/C++ call sites that need a
  * plain function-pointer adapter. */
-void fn_802B561C(void (*callback)(void *), void *arg) {
+void callOneArgThunk(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 
