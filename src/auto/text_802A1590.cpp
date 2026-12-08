@@ -82,7 +82,7 @@ extern "C" s32 fn_802A1C30(void*);
 extern "C" void fn_802A1DC0(void);
 extern "C" f32 lbl_80564728; extern "C" f32 lbl_8056472C, lbl_80564750, lbl_80564788, lbl_805647E8, lbl_805647EC, lbl_805647F0, lbl_805647C4; extern "C" char lbl_80349A40[]; 
 extern "C" const char lbl_80349A28[];
-extern "C" const char lbl_80349A68[];
+extern "C" const char trailGrassEffectName[];
 extern "C" f32 lbl_80564808, lbl_8056480C, lbl_80564810, lbl_80564814;
 extern "C" f32 lbl_80564798, lbl_8056479C, lbl_805647A8, lbl_805647B4, lbl_805647B8, lbl_805647BC;
 extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_805647A0, lbl_805647A4;
@@ -1387,7 +1387,7 @@ extern "C" void createTrailGrassEffect(void *effectGroup, s32 texture) {
     // "trail grass": fill this effect's creation descriptor, hand it to the
     // effect builder (which allocates the effect, copies the descriptor in,
     // binds the texture resource looked up by name and registers the effect
-    // under its name) and keep the new effect handle in the group object at +4.
+    // under trailGrassEffectName) and keep the new effect handle in the group object at +4.
     EffectDesc desc;
     clearEffectArgs(&desc.mode);
     desc.emitterCount = 0x12c;
@@ -1422,7 +1422,7 @@ extern "C" void createTrailGrassEffect(void *effectGroup, s32 texture) {
     desc.f90 = 0.0f;
     desc.f94 = 1.0f;
     *(s32 *)((char *)effectGroup + 4) =
-        ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, (void *)lbl_80349A68, texture);
+        ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, (void *)trailGrassEffectName, texture);
 }
 
 extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void fn_802A37C8(void*, s32); }
