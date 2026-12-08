@@ -986,12 +986,12 @@ extern "C" void fn_802194FC(void* widget) {
     UiGroup_SetCurrentWidget(*(s32*)((u8*)widget + 0x2C), 0);
 }
 
-extern "C" void fn_80217AC0(s32);
+extern "C" void UiGroup_FocusPreviousWidget(s32);
 #pragma dont_inline on
 // Tab navigation: hand the menu-group pointer held by this widget at +0x2C to
 // the group's selectable-widget focus search.
 extern "C" void focusPreviousWidget(void* widget) {
-    fn_80217AC0(*(s32*)((u8*)widget + 0x2C));
+    UiGroup_FocusPreviousWidget(*(s32*)((u8*)widget + 0x2C));
 }
 #pragma dont_inline reset
 
@@ -1702,7 +1702,7 @@ extern "C" s32 fn_8021AB88(void) { return 0; }
  * (stored at widget+0x2C): step the selection back to the previous widget on UP
  * and forward to the next on DOWN; every other message goes to the base
  * widget's handler. */
-#define SelectPrevWidget fn_80217AC0
+#define SelectPrevWidget UiGroup_FocusPreviousWidget
 #define SelectNextWidget focusNextSelectableWidget
 #define BaseOnMessage baseWidgetOnMessage
 

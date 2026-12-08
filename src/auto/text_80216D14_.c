@@ -696,7 +696,7 @@ error:
 #pragma dont_inline on
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void fn_80217AC0(void *menuGroup) {
+extern "C" void UiGroup_FocusPreviousWidget(void *menuGroup) {
     /* Move menu selection to the previous eligible widget, scanning backward from the current one. */
     class Dummy {
     public:
