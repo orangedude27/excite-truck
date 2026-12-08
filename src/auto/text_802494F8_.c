@@ -708,7 +708,7 @@ table_found:
                              *(int *)((char *)object + 0x14) * (unsigned short)0xC + 0x28) =
                         *(int *)(*(char **)table + tableIndex * 0x18 + 4);
                 } else {
-                    int key = fn_80012910(*(int *)record);
+                    int key = getCurrentEventName(*(int *)record);
                     void *dispatchObject =
                         *(void **)((char *)record + 0x20);
                     int (*method)(void *, char *, int) =

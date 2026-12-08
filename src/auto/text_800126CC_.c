@@ -169,7 +169,7 @@ extern int fn_80012938(float);
 extern volatile float lbl_80560358;
 /* Look up the display name for the current contest record's event type
  * (field +0x8); the lookup logs a message for unknown IDs. */
-void fn_80012910(void) {
+void getCurrentEventName(void) {
     fn_80007FF0(*(int *)((char *)getContestSlotEntry() + 8));
 }
 

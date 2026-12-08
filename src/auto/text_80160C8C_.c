@@ -508,7 +508,7 @@ extern "C" void fn_80160CF4(void) {
                 *(s32 *)(o + 0xE8) = 0x10;
                 *(s32 *)(o + 0xE4) = 0;
                 if (valid) {
-                    diff = (s32)(end - start); nn = (diff + 0x47) / 72; mm = nn + 1;
+                    diff = (s32)(end - start); i = (diff + 0x47); nn = i / 72; mm = nn + 1;
                     if (mm > 8) {
                         check = 0;
                         if (start <= end) {
@@ -598,6 +598,7 @@ extern "C" void fn_80160CF4(void) {
             lst = *(s32 *)(lbl_8042FDEC + 4);
             *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
             *(s32 *)(*(s32 *)lbl_8042FDEC + lst * 4) = (s32)o2;
+#pragma dont_inline on
         }
     }
 }
@@ -3484,7 +3485,7 @@ extern void fn_80147940(void *, void *, const char *, s32);
 extern void computeHighlightPulse(void *, void *, void *, s32);
 extern void hudSetEntryText(void *, const char *, s32);
 extern int fn_801E8838(void);
-extern s32 fn_80012910(s32);
+extern s32 getCurrentEventName(s32);
 extern int updateUiAnimationClock();
 extern char lbl_8055A130, lbl_8055A138, lbl_8055A140, lbl_8055A148;
 extern u8 lbl_8055E308;
@@ -3510,7 +3511,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
   fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
   contest=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
   ((UiManager*)lbl_8055E2E0)->getText(uiNames+0x694); fn_801476C4();
-  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,contest->names->eventName(uiNames+0x6AC,fn_80012910(contest->index)));
+  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,contest->names->eventName(uiNames+0x6AC,getCurrentEventName(contest->index)));
   ((UiManager*)lbl_8055E2E0)->getText(uiNames+UI_CONTINUE); fn_801476C4();
   baseIcon=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A130); altIcon=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A138);
   selectionSprite=((UiManager*)lbl_8055E2E0)->getBarSel(&lbl_8055A140); markerSprite=((UiManager*)lbl_8055E2E0)->getBarSel(uiNames+0x6BC);

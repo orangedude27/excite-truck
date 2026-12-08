@@ -8,7 +8,7 @@ extern char s_tipTextBuffer[];
 extern int getEveRecord(int);
 extern void getEventEnvironName(int);
 extern int getEventDisplayName(void);
-extern int fn_80012910(int);
+extern int getCurrentEventName(int);
 typedef struct KObj KObj;
 struct KVt {
     char pad0[0xC];
@@ -1077,7 +1077,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     /* Event name, and the tutorial title when the event is a tutorial. */
     getEventEnvironName(getEveRecord(contest->f4) + 8);
     s_eventNameText = getEventDisplayName();
-    value = fn_80012910(contest->f0);
+    value = getCurrentEventName(contest->f0);
     lbl_8055D664 = ((VObj *)contest->obj)->f18(config + 0x284, value);
     s_eventIsTutorial = ((VObj *)contest->obj)->f0C(config + 0x294);
     if (s_eventIsTutorial != 0) {
