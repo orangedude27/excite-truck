@@ -1,5 +1,5 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
-// (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (fn_802B5448),
+// (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
 // isGlobalParameters (fn_802B5488), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat (fn_802B5808), collectMaterialSets
@@ -63,7 +63,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE10[];
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" int fn_802B5448(void *item) {
+extern "C" int itemIsInclude(void *item) {
     /* RealName: UMatItem_IsInclude (returns nonzero if the item's name is "include"). */
     class UMatNamedItem {
     public:
@@ -91,7 +91,7 @@ extern "C" int fn_802B54CC(void *arg0) {
 }
 
 extern "C" void callOneArgThunk(void (*)(void *), void *);
-extern "C" int fn_802B5448(void *);
+extern "C" int itemIsInclude(void *);
 extern "C" int fn_802B5488(void *);
 extern const char lbl_8055CE18[];
 extern const char lbl_8034A53C[];
@@ -132,7 +132,7 @@ extern "C" int loadUMatArchives(const char *resourcePath) {
     goto fetch_item;
 
 process_item:
-    if (fn_802B5448(item) != 0) {
+    if (itemIsInclude(item) != 0) {
         loadUMatArchives(((Item *)item)->process(lbl_8055CE18));
     } else if (fn_802B5488(item) != 0 && lbl_8055F9E8 == 0) {
         lbl_8055F9E8 = item;
