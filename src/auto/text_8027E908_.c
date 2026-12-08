@@ -1825,7 +1825,7 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
 
 extern "C" FN81138_RET fn_80281138(void) {
     extern int boundedSprintf(char *, int, const char *, const char *, int);
-    extern int fn_802368EC(void);
+    extern int fn_802368EC();
     extern void fn_80236954(char *);
     extern void *lbl_8055F694;
     extern char lbl_8034848C[];
@@ -3418,6 +3418,9 @@ extern "C" void fn_802849E8(void *arg0) {
     }
 }
 #pragma pop
+#pragma push
+#pragma paired off
+#pragma paired_single off
 extern "C" void fn_802854E0(void *arg0) {
     class Item { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
