@@ -146,6 +146,6 @@ int StreamRead(int sector, void *dst, int maxBytes, int arg3) {
  * the handle in r3 (the branch keeps the argument register intact). */
 void streamCloseThunk(void) { fn_802E3990(); }
 
-/* Close the file/stream handle by value; closeFileHandle takes the handle by address and invalidates it. */
-/* Close a file/stream handle passed by value: forward its address so closeFileHandle invalidates the local copy. */ void closeStreamHandle(int handle) { closeFileHandle(&handle); }
+/* Close a file/stream handle passed by value: forward its address so closeFileHandle invalidates the local copy. */
+void closeStreamHandle(int handle) { closeFileHandle(&handle); }
 
