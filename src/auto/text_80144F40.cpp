@@ -6,7 +6,7 @@ extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
-extern "C" void *fn_80145FEC(void *, const char *, s32);
+extern "C" void *collectNamedItems(void *, const char *, s32);
 extern "C" void *fn_801460F8(void *, const char *, s32);
 extern "C" void *fn_80146204(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
@@ -18,7 +18,7 @@ extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
-extern "C" void *fn_80145FEC(void *, const char *, s32);
+extern "C" void *collectNamedItems(void *, const char *, s32);
 extern "C" void *fn_801460F8(void *, const char *, s32);
 extern "C" void *fn_80146204(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
@@ -102,7 +102,7 @@ void fn_802E3AD0(s32, const char *, ...);
 }
 
 /* Table of the collection items whose name matched, as built by
-   fn_80145FEC()/fn_801460F8()/fn_80146204()/buildGartSetTable(): the items live in a
+   collectNamedItems()/fn_801460F8()/fn_80146204()/buildGartSetTable(): the items live in a
    block that fn_8002F37C() lays out 0x10 bytes behind data (its header), so
    releasing a table frees data - 0x10 and then the table itself. */
 struct NamedItemTable80145FEC {
@@ -847,7 +847,7 @@ extern "C" void createSaveObject(s32 arg0) {
             value = (value & 1) - half;
             lbl_8055E208 = (s8)((u32)value >> 31);
         }
-        *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))fn_80145FEC)(*(void **)(object + 0x28), lbl_80559E30);
+        *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), lbl_80559E30);
         *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))fn_801460F8)(*(void **)(object + 0x28), lbl_80559E34);
         *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))fn_80146204)(*(void **)(object + 0x28), lbl_80559E3C);
         *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
@@ -872,7 +872,7 @@ extern "C" char dsaBufHeapName[];
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 /* Builds a result object containing copies of all collection items whose name matches wantedName (0x28-byte entries). */
-extern "C" void *fn_80145FEC(void *collection, const char *wantedName, s32 unused) {
+extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32 unused) {
     extern void fn_801460F4(void);
     struct Result { void *data; s32 count; s32 size; void *end; };
     class Collection { public: virtual void a(); virtual void *get(s32); };
@@ -907,7 +907,7 @@ extern "C" void *fn_80145FEC(void *collection, const char *wantedName, s32 unuse
 #pragma dont_inline reset
 #pragma pop
 /* Empty per-element destructor callback passed to the array allocator fn_8002F37C
- * by fn_80145FEC for its 0x28-byte result entries; they need no cleanup, so this
+ * by collectNamedItems for its 0x28-byte result entries; they need no cleanup, so this
  * does nothing (a bare 'blr'). */
 extern "C" void fn_801460F4(void) {
 }
