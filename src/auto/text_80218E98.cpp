@@ -173,7 +173,7 @@ extern "C" s32 createOverlayQuad(s32, s32, s32, s32, f32);
 extern f32 lbl_805634E4;
 
 extern "C" void *fn_8021525C(void);
-extern "C" void fn_80218FEC(void *, s32, s32, s32, s32, s32);
+extern "C" void initUiWidgetFields(void *, s32, s32, s32, s32, s32);
 
 extern "C" s32 drawOverlayQuad(s32);
 extern "C" s32 fn_8022FFE8(s32);
@@ -692,7 +692,7 @@ extern "C" void fn_80218EE0(void *arg0, s32 left, s32 top, s32 right, s32 bottom
 extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
     /* Construct a UI/widget object: install its vtable, initialize base fields, cache a shared object, and clear its state. */
     *(void **)object = lbl_8033FB38;
-    fn_80218FEC(object, left, top, right, bottom, flags);
+    initUiWidgetFields(object, left, top, right, bottom, flags);
     *(void **)((u8 *)object + 0x23C) = fn_8021525C();
     *(s32 *)((u8 *)object + 0x240) = 0;
     return (s32)object;
@@ -709,7 +709,7 @@ extern "C" void *fn_80218F80(void *arg0, void *arg1) {
     register void *bounds = arg1;
     s32 y = *(s32 *)((u8 *)arg1 + 0xC);
     s32 x = *(s32 *)((u8 *)arg1 + 8);
-    fn_80218FEC(arg0, x, y,
+    initUiWidgetFields(arg0, x, y,
                 x + *(s32 *)((u8 *)bounds + 0x14),
                 y + *(s32 *)((u8 *)bounds + 0x18),
                 *(s32 *)((u8 *)bounds + 0x10));
@@ -721,7 +721,7 @@ extern "C" void *fn_80218F80(void *arg0, void *arg1) {
 #define fn_80218F80() ((void (*)(void))fn_80218F80)()
 
 /* Initializes UI bounds/state fields: enables flags, sets default scales/extents, stores bounds/flags, and clears transient state. */
-extern "C" void fn_80218FEC(void *obj, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
+extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
     *(u8 *)((u8 *)obj + 0x1A) = 1;
     *(u8 *)((u8 *)obj + 0x1B) = 1;
     *(f32 *)((u8 *)obj + 0x1C) = -1.0f;
