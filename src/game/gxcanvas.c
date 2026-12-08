@@ -6,7 +6,7 @@
 extern const char lbl_8034B078[];
 extern const char lbl_8034B0E4[];
 extern void gxCanvasCopy16to16(s32,s32,s32,s32,s32,s32,s32,s32);
-extern void fn_802C3C68(s32,s32,s32,s32,s32,s32,s32,s32);
+extern void gxCanvasBlitRect32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasCopy16to32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void fn_802C3F00(s32,s32,s32,s32,s32,s32,s32,s32);
 
@@ -504,7 +504,7 @@ void fn_802C3754(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBo
         }
     }
     if ((s8)srcFormat == CANVAS_FORMAT_RGBA && (s32)*(u8 *)dstCanvas == CANVAS_FORMAT_RGBA) {
-        fn_802C3C68(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop); /* 4-byte -> 4-byte */
+        gxCanvasBlitRect32(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop); /* 4-byte -> 4-byte */
         return;
     }
     is16Bit = 0;
@@ -733,7 +733,7 @@ conv4444To565:
 // Keep the target scheduling and helper calls: these reproduce the original copy loop.
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void fn_802C3C68(s32 srcCanvas, s32 srcX, s32 srcY, s32 srcRight, s32 srcBottom,
+void gxCanvasBlitRect32(s32 srcCanvas, s32 srcX, s32 srcY, s32 srcRight, s32 srcBottom,
                  s32 dstCanvas, s32 dstX, s32 dstY) {
     /* Blit a 32bpp rectangle from (srcX,srcY)-(srcRight,srcBottom) on srcCanvas
      * to (dstX,dstY) on dstCanvas, clipped to dstCanvas bounds. */
@@ -1534,7 +1534,7 @@ extern void Abend_Panic(const char *, ...);
 extern void fn_802C3850();
 extern const char lbl_8034B078[];
 extern void gxCanvasCopy16to16(s32,s32,s32,s32,s32,s32,s32,s32);
-extern void fn_802C3C68(s32,s32,s32,s32,s32,s32,s32,s32);
+extern void gxCanvasBlitRect32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasCopy16to32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void fn_802C3F00(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void fn_802DB2C8(void);
