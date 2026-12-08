@@ -2241,13 +2241,13 @@ extern "C" s32 fn_801634F0(void *arg0) {
     return result;
 }
 
-extern "C" void recordTutorialProgress(TutorialLevel *level, s32 eventType, s32 carIndex, s32 progressValue) {
+/* Records tutorial goal progress for the player car: for each unmet goal whose event type matches (or maps via the paired-event rules), marks it met once the progress value reaches its target. */ extern "C" void recordTutorialProgress(TutorialLevel *level, s32 eventType, s32 carIndex, s32 progressValue) {
     /* Records tutorial goal progress for the player car when an event meets a goal's type/threshold. */
     s32 offset;
     s32 i;
     s32 type;
     TutorialGoal *goal;
-    s32 met;
+    s32 goalMet;
 
     if (*(u32 *)(lbl_804348E8[carIndex] + 0x10) != CAR_TAG_PLAYER_CAR)
         return;
@@ -2258,7 +2258,7 @@ extern "C" void recordTutorialProgress(TutorialLevel *level, s32 eventType, s32 
 
     i = 0;
     offset = 0;
-    met = 1;
+    goalMet = 1;
     goto loop_check;
 
 loop_body:
@@ -2269,7 +2269,7 @@ loop_body:
             (type == 4 && eventType == 5) ||
             (type == 11 && eventType == 12)) {
             if (goal->target <= progressValue) {
-                goal->met = met;
+                goal->met = goalMet;
                 level->metCount = level->metCount + 1;
             }
         }
