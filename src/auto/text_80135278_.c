@@ -111,10 +111,13 @@ static Diffs2_80135278 fn_80135278_diff(float *b, float *c) {
     return r;
 }
 
-#pragma scheduling invalid_target
 float fn_80135278(float *a, float *b, float *c) {
-    return a[0] * (b[0] - c[0]) + a[1] * (b[1] - c[1]);
+    PathVec d;
+    d.x = b[0] - c[0];
+    d.y = b[1] - c[1];
+    return a[0] * d.x + a[1] * d.y;
 }
+#pragma scheduling invalid_target
 #pragma scheduling on
 void *fn_801352B8(Unk_80135278 *follower) {
     /* Construct a path follower: install the PathFollower vtable, initialise its
@@ -1009,7 +1012,7 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
   register s32 unk34;
   register s32 offset;
   register void *data;
-  s32 count;
+  register s32 count;
   register s32 pos;
   register s32 same;
   s32 i;
@@ -1027,7 +1030,7 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
   unk34 = a->unk_34;
   pos = *((s32 *) (((char *) p) + 0x10));
   same = p == ((Unk_80135278 *) (*b).unk_4);
-  offset = same ? -2 : -1;
+  offset = (0, (((-same) | same) >> 31) - 1);
   if (unk34 != 0)
   {
     length = *((unsigned long *) (((char *) data) + 0x18));
