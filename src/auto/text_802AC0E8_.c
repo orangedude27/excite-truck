@@ -108,7 +108,7 @@ extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
 /* Read a segment's "t" (time) attribute: resolve its string through the root attribute set's
    float entries (or atof). A leading '+' makes the value relative to baseTime; otherwise the
    attribute is an absolute start time counted from zero. Returns baseTime (or 0) when the
-               segment has no "t" attribute. */
+                   segment has no "t" attribute. */
 extern "C" float animGetStartTime(void *segment, void *root, float *baseTime) {
     struct SegmentAttrs {
         virtual void v0();
@@ -638,36 +638,39 @@ void fn_802AD414(void *arg0, float farg0)
     int *out;
   };
   float base = lbl_80564ACC;
-  int groupOffset;
-  int groupIndex = 0;
-  groupOffset = 0;
-  while (groupIndex < (*((int *) (((char *) arg0) + 0x24))))
+  int offset;
+  int outer = 0;
+  offset = 0;
+  while (outer < (*((int *) (((char *) arg0) + 0x24))))
   {
-    char *group = (*((char **) (((char *) arg0) + 0x28))) + groupOffset;
-    int segIndex = 0;
+    char *group = (*((char **) (((char *) arg0) + 0x28))) + offset;
+    int inner = 0;
     int byteOffset = 0;
-    int segCount = *((int *) (group + 4));
-    for (; segIndex < (segCount - 1); segIndex++)
+    int count = *((int *) (group + 4));
+    for (; inner < (count - 1); inner++)
     {
-      float segStart = *((volatile float *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset));
-      float nextStart = (*((struct Entry **) (group + 8)))[segIndex + 1].lower;
-      if ((farg0 >= segStart) && (farg0 <= (base + nextStart)))
+      float a = *((volatile float *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset));
+      float b = (*((struct Entry **) (group + 8)))[inner + 1].lower;
+      char *entry = ((char *) (*((struct Entry **) (group + 8)))) + byteOffset;
+      if ((farg0 >= a) && (farg0 <= (base + b)))
       {
-        int recordIndex = *((int *) group);
+        int idx = *((int *) group);
         char *records = *((char **) (((char *) arg0) + 0x20));
-        char *record = records + (recordIndex * 0x28);
-        int *out = *((int **) (record + 4));
-        if (out)
+        char *record = records + (idx * 0x28);
+        int *p = *((int **) (record + 4));
+        if (p)
         {
-          *out = *((int *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset + 0x34));
+          int temp;
+          temp = *((int *) (((char *) entry) + 0x34));
+          *p = temp;
         }
         break;
       }
       byteOffset += 0x38;
     }
 
-    groupOffset += 0xC;
-    groupIndex++;
+    offset += 0xC;
+    outer++;
   }
 
 }
