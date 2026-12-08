@@ -39,7 +39,6 @@ typedef struct cupTileWidget {
     float field2C; /* chosen value as a float; cleared to 0.0 when the widget is built */
     s32 *field30;  /* text label object (uifnt_o.gtx font); [0] = string resource */
 } cupTileWidget;
-typedef cupTileWidget Obj_802470D4;
 void releaseArtSet(s32);
 void releaseImageArt(s32);
 void releaseFontBlock(s32);
