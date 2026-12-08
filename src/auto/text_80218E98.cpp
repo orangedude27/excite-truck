@@ -3683,7 +3683,7 @@ extern "C" void paintValueRows(u8 *self) {
 #pragma push
 #pragma scheduling on
 #pragma small_data on
-extern "C" void *fn_8021E0C0(void *obj, s32 x, s32 y, s32 width, s32 height, void *table, void *indexPtr, void *valuePtr, s32 arg8) {
+extern "C" void *constructListWidget(void *obj, s32 x, s32 y, s32 width, s32 height, void *table, void *indexPtr, void *valuePtr, s32 arg8) {
     // Initialize a text/option list object and register its widgets.
     fn_80218F34(obj, x, y, x + width, y + height, 0);
     f32 alpha = zeroScalar;

@@ -775,7 +775,7 @@ extern "C" char lbl_8055B7B0[];
 extern "C" s32 initTextEditWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80218F34(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80222BDC(void *, void *, s32);
-extern "C" s32 fn_8021E0C0(void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 constructListWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 initPanelWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021B1C4(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7C0[];
@@ -1295,7 +1295,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
         void *third = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xB);
         void *node = operatorNew(0x26C, lbl_8055B7D0);
-        if (node != 0) node = (void *)fn_8021E0C0(node,
+        if (node != 0) node = (void *)constructListWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18),
             third != 0 ? *(s32 *)((char *)third + 8) : (s32)((char *)lbl_8033CAE8 + 0x380),
