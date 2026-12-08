@@ -3190,34 +3190,34 @@ extern "C" s32 fn_8021D1B0(void *widget) {
  * option in use (+0x254) through the option count (+0x258), wrapping at both
  * ends; UP/DOWN page the parent menu group (+0x2C) while it holds more than one
  * page.  Returns 1 when the key was handled. */
-extern "C" s32 OptionWidget_handleKey(void *widgetObj, s32 key) {
-    s32 *selectedId = *(s32 **)((u8 *)widgetObj + 0x2BC);
+extern "C" s32 OptionWidget_handleKey(void *widget, s32 key) {
+    s32 *selectedId = *(s32 **)((u8 *)widget + 0x2BC);
     if (selectedId == 0)
         return 0;
-    if (*(s32 *)((u8 *)widgetObj + 0x2C0) != *selectedId)
+    if (*(s32 *)((u8 *)widget + 0x2C0) != *selectedId)
         return 0;
     switch (key) {
     case MENU_KEY_RIGHT:
-        if (*(*(s32 **)((u8 *)widgetObj + 0x254)) < *(s32 *)((u8 *)widgetObj + 0x258) - 1)
-            ++*(*(s32 **)((u8 *)widgetObj + 0x254));
+        if (*(*(s32 **)((u8 *)widget + 0x254)) < *(s32 *)((u8 *)widget + 0x258) - 1)
+            ++*(*(s32 **)((u8 *)widget + 0x254));
         else
-            *(*(s32 **)((u8 *)widgetObj + 0x254)) = 0;
+            *(*(s32 **)((u8 *)widget + 0x254)) = 0;
         return 1;
     case MENU_KEY_LEFT:
-        if (*(*(s32 **)((u8 *)widgetObj + 0x254)) > 0)
-            --*(*(s32 **)((u8 *)widgetObj + 0x254));
+        if (*(*(s32 **)((u8 *)widget + 0x254)) > 0)
+            --*(*(s32 **)((u8 *)widget + 0x254));
         else
-            *(*(s32 **)((u8 *)widgetObj + 0x254)) = *(s32 *)((u8 *)widgetObj + 0x258) - 1;
+            *(*(s32 **)((u8 *)widget + 0x254)) = *(s32 *)((u8 *)widget + 0x258) - 1;
         return 1;
     case MENU_KEY_UP:
-        if (*(s32 *)((u8 *)*(void **)((u8 *)widgetObj + 0x2C) + 0x494) > 1) {
-            selectPreviousMenuEntry(*(s32 *)((u8 *)widgetObj + 0x2C));
+        if (*(s32 *)((u8 *)*(void **)((u8 *)widget + 0x2C) + 0x494) > 1) {
+            selectPreviousMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
             return 1;
         }
         goto done;
     case MENU_KEY_DOWN:
-        if (*(s32 *)((u8 *)*(void **)((u8 *)widgetObj + 0x2C) + 0x494) > 1) {
-            selectNextMenuEntry(*(s32 *)((u8 *)widgetObj + 0x2C));
+        if (*(s32 *)((u8 *)*(void **)((u8 *)widget + 0x2C) + 0x494) > 1) {
+            selectNextMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
             return 1;
         }
     done:
