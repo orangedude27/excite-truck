@@ -2035,7 +2035,7 @@ extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight)
  * (velocity damped by the system drag, gravity on Y, position by
  * velocity * step), compact the expired ones out of the list, then wrap
  * and advance the phase accumulator. */
-extern "C" void advanceParticleSystem(s32 systemArg) {
+extern "C" void advanceParticleSystem(s32 systemPtr) {
     struct Vec3 { f32 x, y, z; };
     struct Particle { Vec3 pos; Vec3 vel; f32 age, pad; };
     struct ParticleSystem {
@@ -2045,7 +2045,7 @@ extern "C" void advanceParticleSystem(s32 systemArg) {
         f32 reserved[7];
         f32 gravityScale, drag;
     };
-    struct ParticleSystem *sys = (struct ParticleSystem *)systemArg;
+    struct ParticleSystem *sys = (struct ParticleSystem *)systemPtr;
     struct Particle *dst;
     s32 i;
     f32 elapsed;
