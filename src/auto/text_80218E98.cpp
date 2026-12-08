@@ -5844,7 +5844,7 @@ done:
         *(u8 *)((u8 *)arg0 + 0x234) = 1;
 }
 
-extern "C" void updateGridMenuSelection(void *widget, s32 pointerX, s32 y) {
+extern "C" void updateGridMenuSelection(void *widget, s32 pointerX, s32 pointerY) {
     /* Hit-test the grid menu at pointer (x,y): above the rows set the selected column (+0x24C), otherwise set the selected row (+0x250) within the current column's 50px band. */
     s32 left, columnIndex, top, columnCount, rowIndex, hitColumn;
     s32 *state = (s32 *)widget;
@@ -5856,7 +5856,7 @@ extern "C" void updateGridMenuSelection(void *widget, s32 pointerX, s32 y) {
     columnCount = columns[0x120 / 4];
     if (columnIndex >= columnCount) state[0x24C / 4] = -1;
     top = state[2];
-    if (y < top + 10) {
+    if (pointerY < top + 10) {
         left = state[1];
         hitColumn = (pointerX - left) / 50;
         if (hitColumn < 0) return;
@@ -5875,7 +5875,7 @@ extern "C" void updateGridMenuSelection(void *widget, s32 pointerX, s32 y) {
     s32 colRight = (columnIndex + 1) * 50;
     colRight += left;
     if (pointerX > colRight) goto fail_x;
-    s32 deltaY = y - top;
+    s32 deltaY = pointerY - top;
     columns = *(s32 **)((u8 *)widget + 0x244);
     columnEntry = *(s32 **)((u8 *)columns + columnIndex * 0x24);
     rowIndex = (deltaY - 10) / 10;
