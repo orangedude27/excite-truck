@@ -996,7 +996,7 @@ extern "C" void createMediumTrailDustEffect(void* self, s32 value) {
     *(f32*)(config + 0x3C) = 0.9f;
     *(f32*)(config + 0x40) = 2.0f;
     *(f32*)(config + 0x44) = 4.25f;
-    *(f32*)(config + 0x48) = lbl_80564744;
+    *(f32*)(config + 0x48) = 0.0f;
     *(f32*)(config + 0x4C) = 0.5f;
     *(f32*)(config + 0x8C) = 1.0f;
     *(f32*)(config + 0x84) = 1.0f;
