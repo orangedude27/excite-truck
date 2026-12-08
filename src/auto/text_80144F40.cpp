@@ -206,7 +206,7 @@ extern "C" s32 fn_801450A0(u32 from, u32 to, f32 weight) {
     return (u8)((masked < 0xFF) ? masked : 0xFF);
 }
 
-extern "C" s32 fn_80145140(void *container, const char *name) {
+extern "C" s32 countNamedItems(void *container, const char *name) {
     // Count items in a virtual container whose virtual name string matches `name` (case-insensitive).
     struct Container {
         virtual void *v0(s32);
@@ -863,7 +863,7 @@ extern "C" void createSaveObject(s32 arg0) {
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *fn_8002F37C(void *, s32, s32, s32);
-extern "C" s32 fn_80145140(void *, const char *);
+extern "C" s32 countNamedItems(void *, const char *);
 extern "C" void fn_80145438(void *, void *);
 extern "C" void fn_801460F4(void);
 extern "C" char lbl_8032D108[];
@@ -878,7 +878,7 @@ extern "C" void *fn_80145FEC(void *collection, const char *wantedName, s32 unuse
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
     Result *result;
-    s32 size = fn_80145140(collection, wantedName);
+    s32 size = countNamedItems(collection, wantedName);
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = size * 0x28 + 0x10;
@@ -922,7 +922,7 @@ extern "C" void *fn_801460F8(void *collection, const char *wantedName, s32 unuse
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
     Result *result;
-    s32 size = fn_80145140(collection, wantedName);
+    s32 size = countNamedItems(collection, wantedName);
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = (size << 5) + 0x10;
@@ -965,7 +965,7 @@ extern "C" void *fn_80146204(void *collection, const char *wantedName, s32 unuse
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
     Result *result;
-    s32 size = fn_80145140(collection, wantedName);
+    s32 size = countNamedItems(collection, wantedName);
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = size * 0x1C + 0x10;
@@ -1028,7 +1028,7 @@ extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32
     };
 
     Result *result;
-    s32 size = fn_80145140(collection, wantedName);
+    s32 size = countNamedItems(collection, wantedName);
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         void *arena = operatorNewArray(size * 0xC + 0x10, lbl_80559E48);
