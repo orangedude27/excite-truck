@@ -1028,42 +1028,42 @@ extern "C" void createMediumTrailDustEffect(void* self, s32 effectSeed) {
     *(s32*)((char*)self + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(&desc.mode, mediumTrailDustEffectName, effectSeed);
 }
 
-/* Initializes an effect descriptor on the stack and creates/stores the "event dust" effect in arg0+0xC. */
-void fn_802A2D04(void *arg0, s32 arg1) {
-    char config[0xA8];
+/* Fill the "event dust" effect descriptor and store the created effect at self+0xC. */
+void fn_802A2D04(void *self, s32 effectSeed) {
+    EffectDesc desc;
 
-    clearEffectArgs(&config[0x18]);
-    *(s32 *)(config + 0x1c) = 0x100;
-    *(f32 *)(config + 0x20) = lbl_80564730;
-    *(f32 *)(config + 0x24) = lbl_80564730;
-    *(s32 *)(config + 0x18) = 0;
-    *(f32 *)(config + 0x60) = lbl_80564798;
-    *(s32 *)(config + 0x5c) = 4;
-    *(f32 *)(config + 0x0c) = lbl_8056479C;
-    *(f32 *)(config + 0x10) = lbl_80564760;
-    *(f32 *)(config + 0x14) = lbl_8056479C;
-    *(f32 *)(config + 0x28) = lbl_8056479C;
-    *(f32 *)(config + 0x2c) = lbl_80564760;
-    *(f32 *)(config + 0x30) = lbl_8056479C;
-    *(f32 *)(config + 0x00) = lbl_80564730;
-    *(f32 *)(config + 0x04) = lbl_80564730;
-    *(f32 *)(config + 0x08) = lbl_80564730;
-    *(f32 *)(config + 0x34) = lbl_80564730;
-    *(f32 *)(config + 0x38) = lbl_80564730;
-    *(f32 *)(config + 0x3c) = lbl_80564730;
-    *(f32 *)(config + 0x40) = lbl_805647B4;
-    *(f32 *)(config + 0x48) = lbl_80564744;
-    *(f32 *)(config + 0x4c) = lbl_80564738;
-    *(f32 *)(config + 0x8c) = lbl_80564730;
-    *(f32 *)(config + 0x84) = lbl_80564730;
-    *(f32 *)(config + 0x7c) = lbl_80564730;
-    *(f32 *)(config + 0x70) = lbl_805647B8;
-    *(f32 *)(config + 0x74) = lbl_80564738;
-    *(f32 *)(config + 0x68) = lbl_805647BC;
-    *(f32 *)(config + 0x6c) = lbl_80564738;
-    *(f32 *)(config + 0x90) = lbl_805647A8;
-    *(f32 *)(config + 0x94) = lbl_80564764;
-    *(s32 *)((char *)arg0 + 0xc) = ((s32 (*)(void *, void *, s32))createParticleEffect)(&config[0x18], (void *)lbl_80349A28, arg1);
+    clearEffectArgs(&desc.mode);
+    desc.emitterCount = 0x100;
+    desc.emitRate = lbl_80564730;
+    desc.phaseStep = lbl_80564730;
+    desc.mode = 0;
+    desc.f60 = lbl_80564798;
+    desc.f5c = 4;
+    desc.f0c = lbl_8056479C;
+    desc.f10 = lbl_80564760;
+    desc.f14 = lbl_8056479C;
+    desc.f28 = lbl_8056479C;
+    desc.f2c = lbl_80564760;
+    desc.f30 = lbl_8056479C;
+    desc.f00 = lbl_80564730;
+    desc.f04 = lbl_80564730;
+    desc.f08 = lbl_80564730;
+    desc.f34 = lbl_80564730;
+    desc.f38 = lbl_80564730;
+    desc.f3c = lbl_80564730;
+    desc.f40 = lbl_805647B4;
+    desc.f48 = lbl_80564744;
+    desc.f4c = lbl_80564738;
+    desc.f8c = lbl_80564730;
+    desc.f84 = lbl_80564730;
+    desc.f7c = lbl_80564730;
+    desc.f70 = lbl_805647B8;
+    desc.f74 = lbl_80564738;
+    desc.f68 = lbl_805647BC;
+    desc.f6c = lbl_80564738;
+    desc.f90 = lbl_805647A8;
+    desc.f94 = lbl_80564764;
+    *(s32 *)((char *)self + 0xC) = ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, (void *)lbl_80349A28, effectSeed);
 }
 
 extern "C" void fn_802A44B4(void);
