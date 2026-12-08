@@ -23,7 +23,7 @@ void UpdateOrigin(s32 chan);
 void padProbeCallback(s32 chan, u32 status);
 void padDeviceProbeCallback(s32 chan, u32 status);
 void padTypeCallback(s32 chan, u32 type);
-BOOL fn_800567BC(u32 mask);
+BOOL padBeginProbe(u32 mask);
 BOOL padStartProbe(u32 chanMask);
 BOOL fn_800569D0(void);
 void SPEC0_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
@@ -248,7 +248,7 @@ void padDeviceProbeCallback(s32 chan, u32 status) {
         }
     }
 }
-BOOL fn_800567BC(u32 mask) {
+BOOL padBeginProbe(u32 mask) {
     u32 disable;
     BOOL enabled = OSDisableInterrupts();
     mask |= sProbeFailMask;
@@ -347,7 +347,7 @@ BOOL fn_800569D0(void) {
     lbl_8038F0C0[3] = id | 0x4DC00000;
     SIRefreshSamplingRate();
     OSRegisterShutdownFunction(&sPadShutdownInfo);
-    return fn_800567BC(0xF0000000);
+    return padBeginProbe(0xF0000000);
 }
 void SPEC0_MakeStatus(s32 chan, PADStatus *status, u32 data[2])
 {
