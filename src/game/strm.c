@@ -114,6 +114,7 @@ done:
 fail:
     return -1;
 }
+#pragma pop
 /* Report the start sector (in 2048-byte units) and byte size of stream entry `index`. */ void getStreamEntryInfo(int index, int *outStartSector, int *outSize) {
     StreamEntry *entry = (StreamEntry *)(sStreamEntries + index * 0x90);
     *outStartSector = entry->startSector;
