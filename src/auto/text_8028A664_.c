@@ -1413,13 +1413,14 @@ void fn_8028C92C(void *emitter) {
 #pragma scheduling invalid_target
 #pragma paired off
 #pragma paired_single off
+#define gravityMultiplier lbl_805643D4  /* 0.75: scales gravity for shard velocity integration */
 #pragma cplusplus on
 /* Ages and integrates a list of glass-shard particles in place: each live entry gets damping and gravity
    applied to its velocity, its position is advanced by the frame delta, and expired entries are compacted
    out by shifting survivors down. */
 extern "C" void updateGlassShards(s32 listArg) {
   extern f32 fn_801E7E24(void);
-  extern f32 lbl_8056432C, gravityAccel, lbl_805643D0, lbl_805643D4;
+  extern f32 lbl_8056432C, gravityAccel, shardLifetime, gravityDrag;
   struct Vec3 { f32 x, y, z; };
   struct Entry { struct Vec3 pos; struct Vec3 vel; f32 u0, u1, u2, age; };
   struct List { struct Entry *data; s32 count; };
@@ -1434,10 +1435,10 @@ extern "C" void updateGlassShards(s32 listArg) {
   f32 gravityScale;
   f32 damping;
   f32 gravityStep;
-  ageCutoff = getGameTimeSeconds() - lbl_805643D0;
+  ageCutoff = getGameTimeSeconds() - shardLifetime;
   deltaTime = fn_801E7E24();
   gravityScale = gravityAccel * deltaTime;
-  gravityStep = lbl_805643D4 * gravityScale;
+  gravityStep = gravityDrag * gravityScale;
   outEntry = list->data;
   damping = lbl_8056432C;
   liveCount = 0;
