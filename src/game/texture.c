@@ -62,7 +62,7 @@ typedef struct SimpleHeap {
     /* +0x08 */ SimpleHeapBlock *freeList;       /* free blocks */
     /* +0x0C */ SimpleHeapBlock *allocList;      /* blocks handed out */
 } SimpleHeap;
-/* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ /* Initialize the 0x200-entry texture record table, load the null and lightmap textures, and select the lightmap. */ void fn_802CA0E4(void) {
+/* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ void fn_802CA0E4(void) {
     char *messages = lbl_8034B538;
     int recordOffset;
     int slotIndex;
@@ -1638,7 +1638,6 @@ void *fn_802CC2C8(void *arg0, int arg1)
   int best = ((int) node) - 1;
   char **choice = 0;
   int s2;
-  int temp;
   while (node != 0)
   {
     int start = *((int *) (node + 4));
@@ -1657,8 +1656,7 @@ void *fn_802CC2C8(void *arg0, int arg1)
     char *next = *((char **) (block + 8));
     char *split = 0;
     int remaining = (*((int *) (block + 4))) - aligned;
-    temp = (mask & (size + 0x10)) + 0x20;
-    if (remaining > temp)
+    if (remaining > ((mask & (size + 0x10)) + 0x20))
     {
       char *p = (block + size) + aligned;
       *((int *) (p + 1)) = 0xABCFEED0;
