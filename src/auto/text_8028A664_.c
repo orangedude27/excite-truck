@@ -128,9 +128,10 @@ struct SparkSystem {
 /* One glass shard in a shard table's pool (0x28 bytes): fn_8028CD80 spawns it at
    a hit position with a jittered velocity and a random spin per axis,
    updateGlassShards integrates the ones spawned within the shard lifetime. */
+struct Vec3 { f32 x, y, z; };
 struct Shard {
-    struct V3 pos;           /* +0x00 world position */
-    struct V3 vel;           /* +0x0C velocity */
+    struct Vec3 pos;         /* +0x00 world position */
+    struct Vec3 vel;         /* +0x0C velocity */
     f32 spinX, spinY, spinZ; /* +0x18 spin per axis, +-4pi radians */
     f32 spawnTime;           /* +0x24 game time the shard was spawned at */
 };
