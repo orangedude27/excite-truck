@@ -197,7 +197,7 @@ extern void fn_8028AB14(void);
 #define updateSpawnQueue fn_8028AB14
 extern void fn_8028BD5C(s32);
 extern void fn_8028BFEC(s32);
-extern void fn_8028C938(s32);
+extern void updateGlassShards(s32);
 
 extern void fn_80288A70(void *, f32 *, f32);
 extern void fn_8028AA6C(void *, s32, f32);
@@ -329,7 +329,7 @@ extern "C" void fn_8028A92C(void) {
     class Dummy { public: virtual void v0(); virtual void v1(); virtual void v2(); };
     fn_8028BD5C(shortSparkSystem);
     fn_8028BD5C(longSparkSystem);
-    fn_8028C938(glassShardSystem);
+    updateGlassShards(glassShardSystem);
     ((Dummy *)effectEmitter)->v2();
     void **slot = (void **)terrainChunkTable;
     s32 i = 0;
@@ -1173,7 +1173,7 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0) {
 #pragma pop
 
 extern f32 fn_801E7E24(void);
-extern f32 lbl_80564328, lbl_8056432C, lbl_80564338, lbl_805643B8;
+extern f32 lbl_80564328, lbl_8056432C, lbl_80564338, gravityAccel;
 #pragma scheduling on
 void fn_8028BFEC(s32 arg0) {
     struct Entry { f32 x, y, z, vx, vy, vz, age; };
@@ -1193,7 +1193,7 @@ void fn_8028BFEC(s32 arg0) {
     volatile f32 temp[3];
     elapsed = getGameTimeSeconds() - list->time;
     time = fn_801E7E24();
-    f7 = lbl_80564338 * (lbl_805643B8 * time);
+    f7 = lbl_80564338 * (gravityAccel * time);
     f8 = lbl_8056432C - (lbl_80564328 * time);
     out = list->data;
     for (count = 0, offset = 0; count < list->count; offset += 0x1C, count++) {
@@ -1414,54 +1414,57 @@ void fn_8028C92C(void *emitter) {
 #pragma paired off
 #pragma paired_single off
 #pragma cplusplus on
-extern "C" void fn_8028C938(s32 arg0) {
+/* Ages and integrates a list of glass-shard particles in place: each live entry gets damping and gravity
+   applied to its velocity, its position is advanced by the frame delta, and expired entries are compacted
+   out by shifting survivors down. */
+extern "C" void updateGlassShards(s32 listArg) {
   extern f32 fn_801E7E24(void);
-  extern f32 lbl_8056432C, lbl_805643B8, lbl_805643D0, lbl_805643D4;
+  extern f32 lbl_8056432C, gravityAccel, lbl_805643D0, lbl_805643D4;
   struct Vec3 { f32 x, y, z; };
   struct Entry { struct Vec3 pos; struct Vec3 vel; f32 u0, u1, u2, age; };
   struct List { struct Entry *data; s32 count; };
-  struct List *list = (struct List *)arg0;
-  register struct Entry *out;
-  register u8 *offset;
-  register s32 count;
-  register struct Entry *in;
-  struct Vec3 vel;
-  f32 elapsed;
-  f32 step;
-  f32 scale;
-  f32 factor;
-  f32 delta;
-  elapsed = getGameTimeSeconds() - lbl_805643D0;
-  step = fn_801E7E24();
-  scale = lbl_805643B8 * step;
-  delta = lbl_805643D4 * scale;
-  out = list->data;
-  factor = lbl_8056432C;
-  count = 0;
-  offset = 0;
-  while (count < list->count)
+  struct List *list = (struct List *)listArg;
+  register struct Entry *outEntry;
+  register u8 *srcOffset;
+  register s32 liveCount;
+  register struct Entry *inEntry;
+  struct Vec3 newVel;
+  f32 ageCutoff;
+  f32 deltaTime;
+  f32 gravityScale;
+  f32 damping;
+  f32 gravityStep;
+  ageCutoff = getGameTimeSeconds() - lbl_805643D0;
+  deltaTime = fn_801E7E24();
+  gravityScale = gravityAccel * deltaTime;
+  gravityStep = lbl_805643D4 * gravityScale;
+  outEntry = list->data;
+  damping = lbl_8056432C;
+  liveCount = 0;
+  srcOffset = 0;
+  while (liveCount < list->count)
   {
-    in = (struct Entry *)((u32)list->data + (u32)offset);
-    if (in->age > elapsed)
+    inEntry = (struct Entry *)((u32)list->data + (u32)srcOffset);
+    if (inEntry->age > ageCutoff)
     {
-      vel.x = in->vel.x * factor;
-      vel.y = in->vel.y * factor;
-      vel.z = in->vel.z * factor;
-      vel.y -= delta;
-      out->pos.x = in->pos.x + vel.x * step;
-      out->pos.y = in->pos.y + vel.y * step;
-      out->pos.z = in->pos.z + vel.z * step;
-      out->vel = vel;
-      out->u0 = in->u0;
-      out->u1 = in->u1;
-      out->u2 = in->u2;
-      out->age = in->age;
-      out = (struct Entry *)((u8 *)out + 0x28);
+      newVel.x = inEntry->vel.x * damping;
+      newVel.y = inEntry->vel.y * damping;
+      newVel.z = inEntry->vel.z * damping;
+      newVel.y -= gravityStep;
+      outEntry->pos.x = inEntry->pos.x + newVel.x * deltaTime;
+      outEntry->pos.y = inEntry->pos.y + newVel.y * deltaTime;
+      outEntry->pos.z = inEntry->pos.z + newVel.z * deltaTime;
+      outEntry->vel = newVel;
+      outEntry->u0 = inEntry->u0;
+      outEntry->u1 = inEntry->u1;
+      outEntry->u2 = inEntry->u2;
+      outEntry->age = inEntry->age;
+      outEntry = (struct Entry *)((u8 *)outEntry + 0x28);
     }
-    offset += 0x28;
-    count++;
+    srcOffset += 0x28;
+    liveCount++;
   }
-  list->count = ((s32)out - (s32)list->data) / 40;
+  list->count = ((s32)outEntry - (s32)list->data) / 40;
 }
 #pragma cplusplus off
 #pragma pop
