@@ -7573,7 +7573,7 @@ extern "C" s32 VFiPF_setFatEntry12(void *volume, s32 clusterIndex, s32 entryValu
 
 #pragma use_lmw_stmw off
 /* Write a 12-bit FAT entry for a cluster into the cached FAT page, reloading/flushing sectors as needed. */
-extern "C" s32 VFiPFFAT_SetEntry12Page(void *fatCtx, s32 clusterNum, u32 newValue, void *fatPage) {
+/* Write a 12-bit FAT entry for `clusterNum` through the caller-held FAT cache page, flushing the page to every FAT copy and moving it to the entry's sector when needed, handling entries that straddle a sector boundary; returns the first error met. */ extern "C" s32 VFiPFFAT_SetEntry12Page(void *fatCtx, s32 clusterNum, u32 newValue, void *fatPage) {
     extern s32 fn_800B5260(void *, void *, u32, u32, s32);
     extern s32 fn_800B5618(void *, void *, u32, u32, s32);
     s32 entryByteOffset = (clusterNum + (clusterNum >> 1)) & 0xFFFF;
