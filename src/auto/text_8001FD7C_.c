@@ -1069,7 +1069,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     };
     char *config = s_tipsConfig;
     KArg *slot;
-    int info[6];
+    int gradeInfo[6];
     int formatId, tipCount, scratch, value;
     /* Queue the overlay redraw and reset its fade timers. */
     s_pendingDspRequest = 1;
@@ -1096,12 +1096,12 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     s_overlayStats.f8 = slot->fC;
     value = ((VObj *)slot->obj)->f5C(getDifficultyProperty(config + 0x2B4, s_difficultyType, s_stageIndex));
     if (value != 0) {
-        readGradeInfo(info, value);
+        readGradeInfo(gradeInfo, value);
         scratch = getRankOverride();
         if (scratch == -1) {
-            scratch = info[5];
+            scratch = gradeInfo[5];
         }
-        s_overlayStats.f4 = getArrayElement(info, scratch);
+        s_overlayStats.f4 = getArrayElement(gradeInfo, scratch);
     }
     s_overlayStats.f0 = getDifficultyValue(s_stageIndex, difficultyType);
     /* Count the tip messages that exist for this format, then pick one at
