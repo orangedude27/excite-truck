@@ -2300,48 +2300,54 @@ s32 fn_80119994(void) { return 0; }
 /* Default no-op callback in the stream-player dispatch table: reports 0. */
 s32 fn_8011999C(void) { return 0; }
 
-/* Configures a rect parameter block and applies it to the primary target (and optional secondary target) via AXSetVoiceSampleAddress. When useMidpointLimit is non-zero, each axis limit is set to its midpoint; otherwise it is read from the target object at +0x1BC. */
-s32 applyVoiceSampleRange(void *obj, s32 useMidpointLimit) {
+/* Point the stream's AX voice pair at the sample window inside the PCM ring. Each
+ * voice gets a 16-byte sample-range block with the window's start, its end and the
+ * address to continue from: with useMidpoint that address is the start of the
+ * window (where a parked voice restarts), otherwise it stays wherever the voice is
+ * reading now.  The right voice is skipped when the stream is mono. */
+s32 applyVoiceSampleRange(void *voices, s32 useMidpoint) {
     extern void AXSetVoiceSampleAddress(void *, s16 *);
-    s16 rect[8];
-    u32 limit;
-    u32 x0;
-    u32 x1;
-    u32 width;
-    u32 height;
-    u32 y0;
-    u32 y1;
-    rect[0] = 1;
-    rect[1] = 10;
-    width = *(u32 *)((u8 *)obj + 0x10);
-    x0 = width >> 1;
-    x1 = ((width + *(u32 *)((u8 *)obj + 0x1C)) >> 1) - 1;
-    if (useMidpointLimit != 0)
-        limit = x0;
+    /* {u16 1, u16 10 (also reset the voice's loop state), u32 start, u32 end,
+       u32 currentAddress}; the 32-bit values are split into halfwords. */
+    s16 sampleRange[8];
+    u32 current;
+    u32 start0;
+    u32 end0;
+    u32 length0;
+    u32 length1;
+    u32 start1;
+    u32 end1;
+    sampleRange[0] = 1;
+    sampleRange[1] = 10;
+    length0 = *(u32 *)((u8 *)voices + 0x10);
+    start0 = length0 >> 1;
+    end0 = ((length0 + *(u32 *)((u8 *)voices + 0x1C)) >> 1) - 1;
+    if (useMidpoint != 0)
+        current = start0;
     else
-        limit = *(u32 *)(*(u32 *)obj + 0x1BC);
-    rect[2] = x0 >> 16;
-    rect[3] = x0;
-    rect[4] = x1 >> 16;
-    rect[5] = x1;
-    rect[6] = limit >> 16;
-    rect[7] = limit;
-    AXSetVoiceSampleAddress(*(void **)obj, rect);
-    if (*(void **)((u8 *)obj + 4) != 0) {
-        height = *(u32 *)((u8 *)obj + 0x14);
-        y0 = height >> 1;
-        y1 = ((height + *(u32 *)((u8 *)obj + 0x1C)) >> 1) - 1;
-        if (useMidpointLimit != 0)
-            limit = y0;
+        current = *(u32 *)(*(u32 *)voices + 0x1BC);
+    sampleRange[2] = start0 >> 16;
+    sampleRange[3] = start0;
+    sampleRange[4] = end0 >> 16;
+    sampleRange[5] = end0;
+    sampleRange[6] = current >> 16;
+    sampleRange[7] = current;
+    AXSetVoiceSampleAddress(*(void **)voices, sampleRange);
+    if (*(void **)((u8 *)voices + 4) != 0) {
+        length1 = *(u32 *)((u8 *)voices + 0x14);
+        start1 = length1 >> 1;
+        end1 = ((length1 + *(u32 *)((u8 *)voices + 0x1C)) >> 1) - 1;
+        if (useMidpoint != 0)
+            current = start1;
         else
-            limit = *(u32 *)(*(u32 *)((u8 *)obj + 4) + 0x1BC);
-        rect[2] = y0 >> 16;
-        rect[3] = y0;
-        rect[4] = y1 >> 16;
-        rect[5] = y1;
-        rect[6] = limit >> 16;
-        rect[7] = limit;
-        AXSetVoiceSampleAddress(*(void **)((u8 *)obj + 4), rect);
+            current = *(u32 *)(*(u32 *)((u8 *)voices + 4) + 0x1BC);
+        sampleRange[2] = start1 >> 16;
+        sampleRange[3] = start1;
+        sampleRange[4] = end1 >> 16;
+        sampleRange[5] = end1;
+        sampleRange[6] = current >> 16;
+        sampleRange[7] = current;
+        AXSetVoiceSampleAddress(*(void **)((u8 *)voices + 4), sampleRange);
     }
 }
 
