@@ -717,14 +717,14 @@ struct MenuListInputVtable {
  * Returns 1 when the event was handled, 0 otherwise. */
 extern "C" s32 menuListHandleInput(void *menu, s32 inputCode) {
     switch (inputCode) {
-    case 0x125: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, -1, 0); goto handled;
-    case 0x127: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 1, 0); goto handled;
-    case 0x126: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, -1); goto handled;
-    case 0x128: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, 1); goto handled;
-    case 0xD: /* Enter */
+    case MENU_KEY_LEFT: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, -1, 0); goto handled;
+    case MENU_KEY_RIGHT: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 1, 0); goto handled;
+    case MENU_KEY_UP: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, -1); goto handled;
+    case MENU_KEY_DOWN: moveMenuCursor(&((MenuListObject *)menu)->entryIndex, &((MenuListObject *)menu)->groupIndex, 0, 1); goto handled;
+    case MENU_KEY_RETURN:
         ((MenuListInputVtable *)menu)->f22();
         goto handled;
-    case 0x1B: /* Esc */
+    case MENU_KEY_ESCAPE:
         if (MenuList_GetTextLength(menu) > 0) {
             ((MenuListInputVtable *)menu)->f23();
             goto handled;
