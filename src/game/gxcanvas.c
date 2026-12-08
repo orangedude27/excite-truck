@@ -380,27 +380,44 @@ void gxCanvasFillRect(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
 #pragma push
 #pragma processor 750
 #pragma inline_depth(0)
-void gxCanvasFillRect16(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
-    u32 pixel;
-    s32 width, height, skip, n;
-    u16 *p;
-    if (x1 == x0 || y1 == y0) return;
-    if (!fn_802C307C((void *)lbl_8055FC00, &x0, &y0, &x1, &y1)) return;
-    pixel = color >> 16;
-    width = x1 - x0;
-    height = y1 - y0;
-    if (*(u8 *)lbl_8055FC00 == 3) pixel = (u16)color;
-    p = (u16 *)gxCanvasGetPixelAddr((void *)lbl_8055FC00, x0, y0);
-    skip = (*(s32 *)((u8 *)lbl_8055FC00 + 0x10) - width * 2) / 2;
-    do {
-        n = width;
-        do {
-            --n;
-            *p++ = pixel;
-        } while (n > 0);
-        --height;
-        p += skip;
-    } while (height > 0);
+void gxCanvasFillRect16(s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
+{
+  u32 pixel;
+  s32 width;
+  s32 height;
+  s32 skip;
+  s32 n;
+  u16 *p;
+  if ((x1 == x0) || (y1 == y0))
+  {
+    return;
+  }
+  if (!fn_802C307C((void *) lbl_8055FC00, &x0, &y0, &x1, &y1))
+  {
+    return;
+  }
+  pixel = color >> 16;
+  width = x1 - x0;
+  height = y1 - y0;
+  if (((char) (*((u8 *) lbl_8055FC00))) == ((0, 3)))
+  {
+    pixel = (long long) ((u16) color);
+  }
+  p = (u16 *) gxCanvasGetPixelAddr((void *) lbl_8055FC00, x0, y0);
+  skip = ((*((s32 *) (((u8 *) lbl_8055FC00) + 0x10))) - (width * 2)) / 2;
+  do
+  {
+    n = width;
+    do
+    {
+      --n;
+      *(p++) = pixel;
+    }
+    while (n > 0);
+    --height;
+    p += skip;
+  }
+  while (height > 0);
 }
 #pragma pop
 
@@ -441,7 +458,8 @@ void gxCanvasFillRectRGBA(s32 x0, s32 y0, s32 x1, s32 y1, u32 packedColor) {
 #pragma optimize_for_size off
 void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
     s32 low;
-    u32 packed, pixel;
+    register u32 packed;
+    u32 pixel;
     s32 width, height, n;
     u32 skip;
     u16 *p;
@@ -914,7 +932,8 @@ void gxCanvasAlphaBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
         sCurrentCanvas, dstX, dstY);
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling on
 void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   s32 sp1C;
@@ -932,9 +951,9 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
   u32 d;
   s32 a;
   u32 s;
-  u32 b;
-  u32 g;
-  u32 r;
+  s32 b;
+  s32 g;
+  s32 r;
   s32 st0;
   s32 st1;
   sp8 = arg1;
@@ -943,11 +962,11 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
   sp14 = arg7;
   sp1C = arg3 - arg1;
   sp18 = arg4 - arg2;
-  if (fn_802C3170((void *) arg5, &sp10, &sp14, &sp8, &spC, &sp1C, &sp18) != 0)
+  if (gxCanvasClipBlitRect((void *) arg5, &sp10, &sp14, &sp8, &spC, &sp1C, &sp18) != 0)
   {
     u8 fmt;
-    src = (u16 *) fn_802C3044((void *) arg0, sp8, spC);
-    dst = (u16 *) fn_802C3044((void *) arg5, sp10, sp14);
+    src = (u16 *) gxCanvasGetPixelAddr((void *) arg0, sp8, spC);
+    dst = (u16 *) gxCanvasGetPixelAddr((void *) arg5, sp10, sp14);
     st0 = *((s32 *) (((u8 *) arg0) + 0x10));
     st1 = *((s32 *) (((u8 *) arg5) + 0x10));
     skipSrc = (st0 - (sp1C * 2)) / 2;
@@ -966,10 +985,10 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
           i--;
           a = ((s32) ((s >> 8) & 0xF0)) >> 4;
           ia = 15 - a;
-          b = ((ia * ((d << 3) & 0xF8)) + (a * ((s << 4) & 0xF0))) / 15;
-          r = ((ia * ((d >> 2) & 0xF8)) + (a * (s & 0xF0))) / 15;
-          ;
-          *dst = (((s32) (b & 0xFF)) >> 3) | (((((s32) (((ia * ((d >> 7) & 0xF8)) + (a * ((s >> 4) & 0xF0))) / 15) >> 3) << 5) & 0x3E0) | ((((s32) (r & 0xFF)) >> 3) << 10));
+          b = (u8) (((ia * ((d << 3) & 0xF8)) + (a * ((s << 4) & 0xF0))) / 15);
+          g = (u8) (((ia * ((d >> 2) & 0xF8)) + (a * (s & 0xF0))) / 15);
+          r = (u8) (((ia * ((d >> 7) & 0xF8)) + (a * ((s >> 4) & 0xF0))) / 15);
+          *dst = (((r >> 3) << 10) | ((g >> 3) << 5)) | (b >> 3);
           dst++;
         }
         while (i > 0);
@@ -993,10 +1012,10 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
           i--;
           a = ((s32) ((s >> 8) & 0xF0)) >> 4;
           ia = 15 - a;
-          b = ((ia * ((d << 3) & 0xF8)) + (a * ((s << 4) & 0xF0))) / 15;
-          r = ((ia * ((d >> 3) & 0xFC)) + (a * (s & 0xF0))) / 15;
-          g = ((ia * ((d >> 8) & 0xF8)) + (a * ((s >> 4) & 0xF0))) / 15;
-          *dst = (((s32) (b & 0xFF)) >> 3) | (((g << 3) & 0x7E0) | ((r << 8) & 0xF800));
+          b = (u8) (((ia * ((d << 3) & 0xF8)) + (a * ((s << 4) & 0xF0))) / 15);
+          g = (u8) (((ia * ((d >> 3) & 0xFC)) + (a * (s & 0xF0))) / 15);
+          r = (u8) (((ia * ((d >> 8) & 0xF8)) + (a * ((s >> 4) & 0xF0))) / 15);
+          *dst = (((r & 0xF8) << 8) | ((g & 0xFC) << 3)) | ((b & 0xF8) >> 3);
           dst++;
         }
         while (i > 0);
@@ -1007,11 +1026,10 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
       while (sp18 > 0);
       return;
     }
-    fn_802E317C(lbl_8034B124);
+    Abend_Panic(lbl_8034B124);
   }
 }
-
-#pragma scheduling invalid_target
+#pragma pop
 void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
 {
   s32 w;
@@ -1031,12 +1049,12 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
   ty = dy;
   w = x2 - x;
   h = y2 - y;
-  if (!fn_802C3170((void *) dst, &tx, &ty, &sx, &sy, &w, &h))
+  if (!gxCanvasClipBlitRect((void *) dst, &tx, &ty, &sx, &sy, &w, &h))
   {
     return;
   }
-  sp = (u32 *) fn_802C3060((void *) src, sx, sy);
-  dp = (u16 *) fn_802C3044((void *) dst, tx, ty);
+  sp = (u32 *) gxCanvasGetPixelAddr32((void *) src, sx, sy);
+  dp = (u16 *) gxCanvasGetPixelAddr((void *) dst, tx, ty);
   srcskip = ((*((s32 *) (((u8 *) src) + 0x10))) - (w * 4)) / 4;
   dstskip = ((*((s32 *) (((u8 *) dst) + 0x10))) - (w * 2)) / 2;
   if ((*((s8 *) dst)) == 3)
@@ -1086,7 +1104,7 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
   }
   else
   {
-    fn_802E317C(lbl_8034B124);
+    Abend_Panic(lbl_8034B124);
   }
 }
 #pragma scheduling on
@@ -1138,16 +1156,16 @@ void fn_802C4610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
       var_r31++;
       var_r0 = *var_r3;
       temp_r30 = temp_r8 >> 24;
-      do {
-        if (temp_r30 == 0)
-        {
-          break;
-        }
+      if (temp_r30 == 0)
+      {
+      }
+      else
         if (temp_r30 == 0xFF)
-        {
-          var_r0 = (var_r0 & 0xFF000000) | (temp_r8 & 0x00FFFFFF);
-          break;
-        }
+      {
+        var_r0 = (var_r0 & 0xFF000000) | (temp_r8 & 0x00FFFFFF);
+      }
+      else
+      {
         temp_r29 = 0xFF - temp_r30;
         temp_r10 = (u8) (((temp_r29 * ((u8) (var_r0 >> 16))) + (temp_r30 * ((u8) (temp_r8 >> 16)))) >> 8);
         red = (u8) temp_r10;
@@ -1156,14 +1174,14 @@ void fn_802C4610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
         green = (u8) temp_r11;
         temp_r11 = green + (((s32) green) >> 7);
         var_r7 = (u8) temp_r8;
-        temp_r12 = (u8) (((temp_r29 * ((u8) var_r0)) + (temp_r30 * (var_r7))) >> 8);
+    temp_r12 = (u8) (((temp_r29 * ((u8) var_r0)) + (temp_r30 * (var_r7))) >> 8);
         var_r7 = ((u32) temp_r10) << 16;
         blue = (u8) temp_r12;
         temp_r12 = blue + (((s32) blue) >> 7);
         var_r0 = (var_r0 & 0xFF000000) | (temp_r12 & 0xFF);
         var_r7 |= ((u32) temp_r11) << 8;
         var_r0 |= var_r7 & 0xFFFF;
-      } while (0);
+      }
       var_r6--;
       *var_r3 = var_r0;
       var_r3++;
