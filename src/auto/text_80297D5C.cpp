@@ -124,7 +124,7 @@ extern "C" void transformTwoPoints(int, int, void*);
       extern "C" void fn_80299628(void*);
   extern "C" void updateEmitterSlot(void*, void*, float);
     extern "C" void fn_8029840C(void*, int);
-    extern "C" double fn_8002F234(float);
+    extern "C" double mslSqrt(float);
   extern "C" float randFloatInRange(int, float, float);
     extern "C" void fn_802994C0(void*, unsigned int);
     extern "C" void fn_80299338(void*, unsigned int, void*, void*, void*, short);
@@ -516,7 +516,7 @@ extern "C" int fn_802984D0(void* unused, void* arg1, void* arg2, void* arg3, voi
     *(float *)(slotRec + 0x24) = timeLeft - deltaTime;
     float dirA = randFloatInRange(0, -1.0f, 1.0f);
     float dirASq = dirA * dirA;
-    float discRadius = (float)fn_8002F234(1.0f - dirASq);
+    float discRadius = (float)mslSqrt(1.0f - dirASq);
     float dirB = randFloatInRange(0, -discRadius, discRadius);
     volatile float zeroVec[3];
     volatile float spawnPos[3];
@@ -1728,8 +1728,10 @@ extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float
     int i;
     unsigned j;
     float dt;
+    register float x, y, z;
     float delta[3];
     float pos[3];
+    register float gravity;
     entry = (unsigned char*)arg0 + arg1 * 0x2C;
     if (!((float)fabs(*(float*)((char*)arg2 + 0x58)) <= lbl_80558DC4)) {
         entry[0x28] = 0;
@@ -1745,13 +1747,13 @@ extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float
             limit = 4;
             if (count < 4) limit = count;
             dt = farg0 / (float)limit;
+            gravity = lbl_80564614;
             for (i = 0; i < limit; i++) {
                 float square;
                 float time = (float)-i * dt;
-                square = time * time;
                 delta[2] = velocity[2] * time;
                 delta[0] = velocity[0] * time;
-                delta[1] = velocity[1] * time + -0.5f * square;
+                delta[1] = velocity[1] * time + -0.5f * (square = time * time);
                 point = (float*)entry;
                 for (j = 0; j < 2; j++, point += 3) {
                     pos[0] = point[0] + delta[0];
@@ -2018,8 +2020,8 @@ extern "C" int drawExhaustTorchMan(int managerPtr) {
 #pragma pop
 extern "C" int GetCarSnapshot(int);
 extern "C" void transformPoint(void*, void*, int);
-extern "C" void fn_80015B20(void*, void*, int);
-extern "C" float fn_80287BC8(float, float);
+extern "C" void mat33Mul(void*, void*, int);
+extern "C" float randFloatBetween(float, float);
 extern "C" int fn_80287B5C(int);
 extern float lbl_80564620;
 extern float lbl_805645EC;
@@ -2035,8 +2037,8 @@ extern "C" void updateRaceEffectSlot(void* arg0, int arg1, void* arg2) {
     if (arg2 != 0) {
         value = GetCarSnapshot(arg1);
         transformPoint(item + 0x24, (char*)arg2 + 0x24, value);
-        fn_80015B20(item, arg2, value);
-        float f = lbl_80564590 + fn_80287BC8(lbl_80564620, lbl_805645EC);
+        mat33Mul(item, arg2, value);
+        float f = lbl_80564590 + randFloatBetween(lbl_80564620, lbl_805645EC);
         float scaled = lbl_8056461C * *(float*)((char*)arg0 + arg1 * 4 + 0x1C0);
         *(float*)(item + 0x30) = scaled * f;
         *(unsigned char*)(item + 0x34) = (unsigned char)fn_80287B5C(0x10);
@@ -2191,8 +2193,8 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   temp2 = p[9] + (a * neg);
   b = p[7];
   c = p[8];
-  v[1] = p[10] + (b * neg);
   h = lbl_8056460C * f;
+  v[1] = p[10] + (b * neg);
   v[0] = temp2;
   v[2] = p[11] + (c * neg);
   v[3] = v[0] + (p[3] * h);
@@ -2313,7 +2315,7 @@ extern "C" void fn_8029B274(void *arg0, float *arg1, unsigned char arg2, void *a
                 note = (struct Note *)getTrackNote(track, noteIndex);
                 trackMatrix = GetCarSnapshot(trackIndex);
                 transformPoint(&slot->position, &note->position, trackMatrix);
-                fn_80015B20(slot, note, trackMatrix);
+                mat33Mul(slot, note, trackMatrix);
                 scale = entry->scale;
                 center[0] = slot->position.x + slot->yAxis.x * scale;
                 center[1] = slot->position.y + slot->yAxis.y * scale;
@@ -2350,7 +2352,7 @@ extern "C" void fn_8029B824(void *arg0)
   float x;
   float y;
   float z;
-  volatile float scratch[12];
+  float scratch[12];
   entry = (char *) arg0;
   item = (char *) arg0;
   i = 0;
@@ -2366,15 +2368,15 @@ extern "C" void fn_8029B824(void *arg0)
         object = getTrackNote(info, j);
         value = GetCarSnapshot(i);
         transformPoint(item + 0x24, ((char *) object) + 0x24, value);
-        fn_80015B20(item, object, value);
+        mat33Mul(item, object, value);
         scale = *((float *) (entry + 0x30));
         az = (*((float *) (item + 0x14))) * scale;
         x = (*((float *) (item + 0x24))) + ((*((float *) (item + 0x0C))) * scale);
         z = (*((float *) (item + 0x2C))) + az;
         y = (*((float *) (item + 0x28))) + ((*((float *) (item + 0x10))) * scale);
         scratch[6] = x;
-        scratch[5] = z;
         scratch[1] = y;
+        scratch[5] = z;
         fn_8029B43C(arg0, entry, *((unsigned char *) (entry + 0x34)), scale, az, y, x, (*((float *) (item + 0x0C))) * scale);
         ++j;
       }
@@ -2475,8 +2477,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     if (index >= count)
         return;
     record = (char *)arg0 + index * 0x14;
-    flag = *(int *)(record + 4) & 0xF;
-    switch (flag) {
+    switch (*(volatile unsigned int *)(record + 4) & 0xF) {
     case 1:
         info = getNoteTrack(index);
         index = ((const Args *)arg1)->index;
@@ -2486,7 +2487,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
         if (value < 0) {
             *(int *)(record + 4) = 2;
             *(float *)(record + 8) = ((const Args *)arg1)->rate;
-            *(float *)(record + 0xC) = fn_80287BC8(lbl_80564598, lbl_80564590);
+            *(float *)(record + 0xC) = randFloatBetween(lbl_80564598, lbl_80564590);
             value = fn_80287B5C(size);
             *(int *)(record + 0x10) = value;
             value = ((int *)lbl_802FA9F0)[value] % size;
@@ -2494,14 +2495,11 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
         } else {
             *(int *)(record + 4) = 0x12;
             *(float *)(record + 8) = ((const Args *)arg1)->rate;
-            *(float *)(record + 0xC) = fn_80287BC8(lbl_805645C4, lbl_805645C0);
+            *(float *)(record + 0xC) = randFloatBetween(lbl_805645C4, lbl_805645C0);
             *(int *)(record + 0x10) = 0;
             value = ((const Args *)arg1)->value % size;
             *(int *)(record + 0x14) = (int)getTrackNote(info, value);
         }
-        break;
-    default:
-        break;
     }
 }
 #pragma scheduling invalid_target
@@ -2617,6 +2615,18 @@ extern "C" void fn_8029BA94(void*, void*);
 extern "C" int fn_8029C024(int*);
 extern "C" int fn_8029C054(int*);
 extern "C" void* createFXSequence(char*);
+struct TorchFireRecord {
+    unsigned int f0;
+    unsigned int f4;
+    unsigned int f8;
+    unsigned int key;
+    unsigned char flag;
+};
+struct TorchFireMan {
+    void *owner;
+    TorchFireRecord recs[8];
+    int count;
+};
 extern "C" void fn_8029BE54(void*, void*);
 #pragma scheduling invalid_target
 void fn_8029BE54(void *arg0, void *arg1)
@@ -2630,15 +2640,13 @@ void fn_8029BE54(void *arg0, void *arg1)
     key = *((volatile unsigned int *) (((char *) arg1) + 0xC));
     if (key == (*((unsigned int *) (scan + 0x10))))
     {
-      i *= 0x14;
       register unsigned int c;
       register unsigned int b;
       register unsigned int a;
+      char *dst = ((char *) arg0) + i * 0x14;
       a = *((volatile unsigned int *) arg1);
       b = *((volatile unsigned int *) (((char *) arg1) + 4));
       c = *((volatile unsigned int *) (((char *) arg1) + 8));
-      char *dst = (char *) arg0;
-      dst += i;
       *((unsigned int *) (dst + 4)) = a;
       register unsigned char d = *((volatile unsigned char *) (((char *) arg1) + 0x10));
       *((unsigned int *) (dst + 8)) = b;
@@ -2650,9 +2658,7 @@ void fn_8029BE54(void *arg0, void *arg1)
     scan += 0x14;
   }
 
-  key = count * 0x14;
-  char *dst = (char *) arg0;
-  dst += key;
+  char *dst = ((char *) arg0) + count * 0x14;
   register unsigned int a = *((volatile unsigned int *) arg1);
   register unsigned int b = *((volatile unsigned int *) (((char *) arg1) + 4));
   register unsigned int c = (0, *((volatile unsigned int *) (((char *) arg1) + 8)));
