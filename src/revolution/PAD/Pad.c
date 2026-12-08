@@ -24,7 +24,7 @@ void padProbeCallback(s32 chan, u32 status);
 void padDeviceProbeCallback(s32 chan, u32 status);
 void padTypeCallback(s32 chan, u32 type);
 BOOL fn_800567BC(u32 mask);
-BOOL fn_800568C4(u32 chanMask);
+BOOL padStartProbe(u32 chanMask);
 BOOL fn_800569D0(void);
 void SPEC0_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 void SPEC1_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
@@ -75,7 +75,7 @@ BOOL sPadCallback;
 u32 __PADSpec;
 u32 sStickZeroedMask;
 u32 sProbeFailMask;
-u32 lbl_8055DB04;
+u32 sProbeSkipMask;
 u32 sProbeDoneMask;
 u32 sRecalibrateMask;
 u32 sProbeQueueMask;
@@ -252,7 +252,7 @@ BOOL fn_800567BC(u32 mask) {
     u32 disable;
     BOOL enabled = OSDisableInterrupts();
     mask |= sProbeFailMask;
-    mask &= ~(sProbeDoneMask | lbl_8055DB04);
+    mask &= ~(sProbeDoneMask | sProbeSkipMask);
     sProbeFailMask = 0;
     sProbeQueueMask |= mask;
     disable = sProbeQueueMask & sPollChanMask;
@@ -274,18 +274,18 @@ BOOL fn_800567BC(u32 mask) {
     return TRUE;
 }
 
-BOOL fn_800568C4(u32 chanMask) {
+BOOL padStartProbe(u32 chanMask) {
     BOOL enabled = OSDisableInterrupts();
     u32 pollingMask;
 
     chanMask |= sProbeFailMask;
     sProbeFailMask = 0;
-    chanMask &= ~(sProbeDoneMask | lbl_8055DB04);
+    chanMask &= ~(sProbeDoneMask | sProbeSkipMask);
     sProbeQueueMask |= chanMask;
     pollingMask = sProbeQueueMask & sPollChanMask;
     sPollChanMask &= ~chanMask;
     sStickZeroedMask &= ~chanMask;
-    if (((*(volatile u8*)0x800030E3) & 0x40) == 0) {
+    if ((OS_PAD_FLAGS & 0x40) == 0) {
         sRecalibrateMask |= chanMask;
     }
     SIDisablePolling(pollingMask);
@@ -565,7 +565,7 @@ BOOL fn_800572DC(BOOL final, u32 event) {
             ready = TRUE;
         }
         if (!sReprobeStarted && ready) {
-            sReprobeStarted = fn_800568C4(0xF0000000);
+            sReprobeStarted = padStartProbe(0xF0000000);
             return FALSE;
         }
         return ready;
