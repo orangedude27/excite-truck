@@ -124,8 +124,8 @@ fail:
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Open the stream entry containing arg0, seek to its byte offset, and read up to arg2 bytes into arg1. */
-/* StreamRead: find the stream entry covering this sector, open its file, seek to the byte offset within it and read up to maxBytes into dst; return the file handle (or -1 on failure). */ int fn_802E748C(int sector, void *dst, int maxBytes, int arg3) {
+/* Read from the stream: find the stream entry covering this sector, open its file, seek to the byte offset within it and read up to maxBytes into dst; return the file handle (or -1 on failure). */
+int fn_802E748C(int sector, void *dst, int maxBytes, int arg3) {
     unsigned char *entry;
     int bytesToRead;
     int entryIndex;
