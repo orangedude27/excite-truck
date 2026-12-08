@@ -349,52 +349,52 @@ struct Obj3910 {
     float unk50;
 };
 #pragma scheduling invalid_target
-void createPhobObject(void *arg0) {
-    char *p;
-    int i;
+/* Creates a mut_phob physics object: initializes its base state, attaches the embedded SPHR sphere shape at +0x248 (base vtable then sSphrShapeVtable, tag "SPHR"), links it into the object's child list and registers it in the global phob pool. */ void createPhobObject(void *phob) {
+    char *sphere;
+    int poolIndex;
 
     fn_8017B0F8();
-    p = (char *)arg0 + 0x248;
-    *(void **)((char *)arg0 + 0x244) = p;
-    if (p != 0) {
-        float value = 1.0f;
+    sphere = (char *)phob + 0x248;
+    *(void **)((char *)phob + 0x244) = sphere;
+    if (sphere != 0) {
+        float one = 1.0f;
         float zero = 0.0f;
         volatile float temp[3];
-        void *initialVtable = sBaseShapeVtable;
+        void *baseVtable = sBaseShapeVtable;
 
-        *(volatile void **)p = initialVtable;
+        *(volatile void **)sphere = baseVtable;
         temp[0] = zero;
         temp[1] = zero;
         temp[2] = zero;
-        *(void **)(p + 0xC) = (char *)arg0 + 0x3C;
-        *(void **)(p + 4) = arg0;
-        *(int *)(p + 8) = 0;
-        *(int *)(p + 0x18) = 0x53504852;
-        *(float *)(p + 0x10) = value;
-        *(float *)(p + 0x14) = value;
-        *(int *)(p + 0x20) = 100;
-        *(int *)(p + 0x1C) = 0;
-        *(void **)p = sSphrShapeVtable;
-        *(float *)(p + 0x24) = value;
-        *(float *)(p + 0x34) = zero;
-        *(float *)(p + 0x38) = zero;
-        *(float *)(p + 0x3C) = zero;
-        *(float *)(p + 0x40) = zero;
-        *(float *)(p + 0x44) = zero;
-        *(float *)(p + 0x48) = zero;
-        *(char *)(p + 0x4C) = 0;
-        *(float *)(p + 0x50) = zero;
-        *(float *)(p + 0x28) = zero;
-        *(float *)(p + 0x2C) = zero;
-        *(float *)(p + 0x30) = zero;
-        if (arg0 != 0)
-            fn_8019EECC(arg0, p + 0x28);
+        *(void **)(sphere + 0xC) = (char *)phob + 0x3C;
+        *(void **)(sphere + 4) = phob;
+        *(int *)(sphere + 8) = 0;
+        *(int *)(sphere + 0x18) = 0x53504852;
+        *(float *)(sphere + 0x10) = one;
+        *(float *)(sphere + 0x14) = one;
+        *(int *)(sphere + 0x20) = 100;
+        *(int *)(sphere + 0x1C) = 0;
+        *(void **)sphere = sSphrShapeVtable;
+        *(float *)(sphere + 0x24) = one;
+        *(float *)(sphere + 0x34) = zero;
+        *(float *)(sphere + 0x38) = zero;
+        *(float *)(sphere + 0x3C) = zero;
+        *(float *)(sphere + 0x40) = zero;
+        *(float *)(sphere + 0x44) = zero;
+        *(float *)(sphere + 0x48) = zero;
+        *(char *)(sphere + 0x4C) = 0;
+        *(float *)(sphere + 0x50) = zero;
+        *(float *)(sphere + 0x28) = zero;
+        *(float *)(sphere + 0x2C) = zero;
+        *(float *)(sphere + 0x30) = zero;
+        if (phob != 0)
+            fn_8019EECC(phob, sphere + 0x28);
     }
-    fn_80179F94(arg0, *(void **)((char *)arg0 + 0x244));
-    *(char *)((char *)arg0 + 0x1E8) = 1;
-    i = *(int *)&lbl_8055E940;
-    sPhobPool[i] = arg0;
-    *(int *)&lbl_8055E940 = i + 1;
+    fn_80179F94(phob, *(void **)((char *)phob + 0x244));
+    *(char *)((char *)phob + 0x1E8) = 1;
+    poolIndex = *(int *)&lbl_8055E940;
+    sPhobPool[poolIndex] = phob;
+    *(int *)&lbl_8055E940 = poolIndex + 1;
 }
 
 #pragma opt_propagation off
