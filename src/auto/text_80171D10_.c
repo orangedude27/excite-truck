@@ -339,14 +339,14 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
         float v1[3];
         Elem_801720FC e[5];
     } L;
-    Elem_801720FC *p;
-    unsigned short *src;
-    unsigned int t;
     float scale;
+    Elem_801720FC *p;
     float mag;
+    register unsigned short *src;
+    unsigned long t;
+    unsigned int r;
+    register int i;
     float k;
-    int r;
-    int i;
 
     scale = lbl_80561A4C * arg2;
     L.v1[0] = lbl_80561A44;
@@ -416,9 +416,9 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     DrawList_SubmitTriangles(L.e, 5, L.s, 6);
     DrawList_RestoreNormalMode();
     t = L.e[0].w; *(volatile unsigned int *)&L.e[0].w = t & 0x3FFFFFFF;
-    t = L.e[1].w; *(volatile unsigned int *)&L.e[1].w = t & 0x3FFFFFFF;
     t = L.e[2].w; *(volatile unsigned int *)&L.e[2].w = t & 0x3FFFFFFF;
     t = L.e[3].w; *(volatile unsigned int *)&L.e[3].w = t & 0x3FFFFFFF;
+    t = L.e[1].w; *(volatile unsigned int *)&L.e[1].w = t & 0x3FFFFFFF;
     t = L.e[4].w; *(volatile unsigned int *)&L.e[4].w = t & 0x3FFFFFFF;
     fn_802C8BD0(-1);
     DrawList_SubmitTriangles(L.e, 5, L.s, 6);
@@ -438,11 +438,11 @@ extern float lbl_80561A70, lbl_80561A74;
    distance (200..700 units via targetMarkerFadeNear/lbl_80561A6C) and lifted by a
    parabolic wave bob (base lbl_80561A74 = 4, amplitude lbl_80561A78 = 40); drawn in
    yellow (colour -0x100 = 0xFFFFFF00) by fn_801720FC. */
-void drawTargetMarker(int carIndex)
+/* Draws the bobbing target marker above a registered car: scale fades with camera distance, the marker bobs on a sine wave, and the 5-triangle sparkle is submitted in yellow. */ void drawTargetMarker(int carIndex)
 {
   float pos[3];
   void *car;
-  void *camVec;
+  void *camPosition;
   float distance;
   float fade;
   float scale;
@@ -451,8 +451,8 @@ void drawTargetMarker(int carIndex)
   float wave;
   float bob;
   car = getRegisteredObject(carIndex);
-  camVec = ((char *) DrawList_getCurrentMatrix()) + 0x24;
-  distance = (PSQUATMultiply(((char *) car) + 0x60, camVec) - targetMarkerFadeNear) / lbl_80561A6C;
+  camPosition = ((char *) DrawList_getCurrentMatrix()) + 0x24;
+  distance = (PSQUATMultiply(((char *) car) + 0x60, camPosition) - targetMarkerFadeNear) / lbl_80561A6C;
   fade = lbl_80561A40;
   fade = (fade < distance) ? fade : distance;
   fade = (fade > lbl_80561A44) ? fade : lbl_80561A44;
