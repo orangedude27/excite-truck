@@ -173,7 +173,7 @@ extern "C" int fn_802BF4F0(void);
 extern "C" f32 getWaterSurfaceY(void);
 extern "C" float __fabsf(float);
 __declspec(section ".data") extern f32 lbl_80558DC4;
-extern "C" void emitWheelTrailEffects(void*, s32);
+extern "C" void emitWheelTrailEffectsPerFrame(void*, s32);
 extern "C" void fn_802A1CC4(void);
 extern "C" void clearEffectArgs(void*);
 extern "C" void Event_RegisterHandler(void *, s32);
@@ -210,7 +210,7 @@ loop:
     slot++;
     if (slotIndex < 8)
         goto loop;
-    fn_80287B38((void *)emitWheelTrailEffects);
+    fn_80287B38((void *)emitWheelTrailEffectsPerFrame);
     fn_802A1CC4();
     {
         register void *callback = (void *)fn_802A1C30;
@@ -437,7 +437,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void emitWheelTrailEffects(void* carEntries, s32 carCount) {
+extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
     /* Per frame (skipped while paused), for every active car entry (0x10 stride, active flag
        at +0xC) step the four wheel trails (0x3C stride, enabled flag at +0xA0) of that car:
        the wheel's terrain handler (terrain index at +0xA8 selects one of the 8 handlers in
@@ -1188,6 +1188,7 @@ extern "C" void fn_802A2FCC(const void *arg0, const void *arg1, s32 arg2) {
 // clears the 0x8C bytes that start at `mode`, and initEffectFromArgs copies them into
 // the new effect object verbatim (there at 0x00-0x89, i.e. 0x18 lower than
 // here); the six words before `mode` are not read by the builder.
+#ifndef EFFECT_DESC_DEFINED
 struct EffectDesc {
     /* 0x00 */ f32 f00, f04, f08;  // left behind by the builder (0.6, 0.6, 0.6)
     /* 0x0c */ f32 f0c, f10, f14;  // left behind by the builder (0.9, 0.4, 0.9)
@@ -1201,6 +1202,7 @@ struct EffectDesc {
     /* 0x60 */ f32 f60, f64, f68, f6c, f70, f74, f78, f7c;
     /* 0x80 */ f32 f80, f84, f88, f8c, f90, f94, f98, f9c, fa0, fa4;
 };
+#endif
 
 extern "C" void createSmallTrailSmokeEffect(void *effectGroup, s32 effectRes) {
     // "small trail smoke" (lbl_80349A40): fill this effect's creation descriptor,
