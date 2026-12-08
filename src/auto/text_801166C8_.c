@@ -5277,18 +5277,22 @@ s32 binkPlaneByteSize(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     return (((u32)(arg0 * var_r5) >> 3) + ((temp * (arg1 >> 3)) >> 3) + 3) & 0xFFFFFFFC;
 }
 
-void binkInitPlaneSizes(void* output, u32 count) {
-    /* Compute and store nine size values derived from count using binkPlaneByteSize. */
-    s32* values = (s32*)output;
-    values[0] = binkPlaneByteSize(0x200, count, 4, 1);
-    values[1] = binkPlaneByteSize(0x200, count >> 1, 4, 1);
-    values[2] = binkPlaneByteSize(0x200, count, 8, 0x40);
-    values[3] = binkPlaneByteSize(0x200, count, 8, 8);
-    values[4] = binkPlaneByteSize(0x200, count, 5, 1);
-    values[5] = binkPlaneByteSize(0x200, count, 5, 1);
-    values[6] = binkPlaneByteSize(0x200, count, 0xB, 1);
-    values[7] = binkPlaneByteSize(0x200, count, 0xB, 1);
-    values[8] = binkPlaneByteSize(0x200, count, 4, 0x30);
+/* Compute the nine Bink frame-buffer sizes the decoder keeps at state+0x300..0x320
+ * for a frame `width` pixels wide: a full-width and a half-width (chroma) plane at
+ * the 4-bit depth, the two 8-bit planes, the two 5-bit planes, the two 16-bit
+ * (0xB) planes and the 4-bit masked plane.  Each size is a plane's pitch plus its
+ * scaled row data, rounded up to 4 bytes. */
+void binkInitPlaneSizes(void *planeSizes, u32 width) {
+    s32 *sizes = (s32 *)planeSizes;
+    sizes[0] = binkPlaneByteSize(0x200, width, 4, 1);
+    sizes[1] = binkPlaneByteSize(0x200, width >> 1, 4, 1);
+    sizes[2] = binkPlaneByteSize(0x200, width, 8, 0x40);
+    sizes[3] = binkPlaneByteSize(0x200, width, 8, 8);
+    sizes[4] = binkPlaneByteSize(0x200, width, 5, 1);
+    sizes[5] = binkPlaneByteSize(0x200, width, 5, 1);
+    sizes[6] = binkPlaneByteSize(0x200, width, 0xB, 1);
+    sizes[7] = binkPlaneByteSize(0x200, width, 0xB, 1);
+    sizes[8] = binkPlaneByteSize(0x200, width, 4, 0x30);
 }
 
 extern void fn_8011CD78(void *, void *);
