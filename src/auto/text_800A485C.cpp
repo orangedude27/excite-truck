@@ -441,7 +441,7 @@ extern "C" const char sArcResourceAssertMsg[];
 extern "C" { DECL_SECTION(".sdata") extern const char sArcCurrentDir[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char sArcParentDir[]; }
 extern "C" u32 fn_80116BCC(void *);
-extern "C" s32 fn_800B5CB4(u32, void *);
+extern "C" s32 initializeVfFileSystem(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
@@ -1029,18 +1029,16 @@ extern "C" s32 fn_800A59FC(void *arg0) {
 extern "C" s32 fn_800A59FC(void *);
 extern "C" s32 isValidBootSector(void *);
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
+extern "C" s32 fn_800A5AE4(void *arg0, void *arg1)
 {
   s32 var_r30 = 0;
-  u16 temp;
   u16 var_r3;
   u16 var_r3_2;
   u16 var_r3_3;
-  u16 var_r3_4;
+  u32 var_r3_4;
   u16 var_r3_6;
   u32 var_r3_5;
   u16 var_r3_7;
-  u16 var_r3_8;
   u16 var_r3_9;
   u16 var_r5;
   u16 temp_r3;
@@ -1064,8 +1062,8 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
     }
     else
     {
-      temp = *((u16 *) (((u8 *) (*new_var)) + 0xC));
-      var_r3 = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
+      var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0xC));
+      var_r3 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
     }
     *((u16 *) (((u8 *) arg0) + 0)) = var_r3;
     *((u8 *) (((u8 *) arg0) + 6)) = *((u8 *) (((u8 *) (*new_var)) + 0xD));
@@ -1075,8 +1073,8 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
     }
     else
     {
-      temp = *((u16 *) (((u8 *) (*new_var)) + 0xE));
-      var_r3_2 = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
+      var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0xE));
+      var_r3_2 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
     }
     *((u16 *) (((u8 *) arg0) + 2)) = var_r3_2;
     *((u8 *) (((u8 *) arg0) + 7)) = *((u8 *) (((u8 *) (*new_var)) + 0x10));
@@ -1086,8 +1084,8 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
     }
     else
     {
-      temp = *((u16 *) (((u8 *) (*new_var)) + 0x12));
-      var_r3_3 = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
+      var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x12));
+      var_r3_3 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
     }
     *((u16 *) (((u8 *) arg0) + 4)) = var_r3_3;
     *((u8 *) (((u8 *) arg0) + 0x1A)) = *((u8 *) (((u8 *) (*(&arg1))) + 0x15));
@@ -1097,8 +1095,8 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
     }
     else
     {
-      temp = *((u16 *) (((u8 *) arg1) + 0x14));
-      raw = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
+      var_r5 = *((u16 *) (((u8 *) arg1) + 0x14));
+      raw = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
     }
     var_r3_4 = (u16) raw;
     if (var_r3_4 == 0)
@@ -1117,8 +1115,8 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
     }
     else
     {
-      temp = *((u16 *) (((u8 *) arg1) + 0x16));
-      raw = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
+      var_r5 = *((u16 *) (((u8 *) arg1) + 0x16));
+      raw = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
     }
     var_r3_6 = (u16) raw;
     if (var_r3_6 == 0)
@@ -1136,69 +1134,74 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
     switch (temp_r0_6)
     {
       case 0:
+
       case 1:
         if (var_r3_6 == 0)
-        {
-          var_r30 = 4;
-        }
+      {
+        var_r30 = 4;
+      }
         break;
+
       case 2:
         if ((var_r3_4 != 0) || (var_r3_6 != 0))
-        {
-          var_r30 = 4;
-        }
+      {
+        var_r30 = 4;
+      }
         if ((((u32) (*(&arg1))) + 0x2A) & 1)
-        {
-          raw = ((*((u8 *) (((u8 *) arg1) + 0x2A))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 43))) << 8) & 0xFF00);
-        }
-        else
-        {
-          temp = *((u16 *) (((u8 *) arg1) + 0x2A));
-          raw = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
-        }
+      {
+        raw = ((*((u8 *) (((u8 *) arg1) + 0x2A))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 43))) << 8) & 0xFF00);
+      }
+      else
+      {
+        var_r5 = *((u16 *) (((u8 *) arg1) + 0x2A));
+        raw = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
+      }
         var_r3_7 = (u16) raw;
         if ((((u32) (*(&arg1))) + 0x28) & 1)
-        {
-          var_r3_8 = ((*((u8 *) (((u8 *) (*new_var)) + 0x28))) & 0xFF) | (((*((u8 *) (((u8 *) arg1) + 41))) << 8) & 0xFF00);
-        }
-        else
-        {
-          temp = *((u16 *) (((u8 *) (*new_var)) + 0x28));
-          var_r3_8 = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
-        }
-        *((u16 *) (((u8 *) arg0) + 0x18)) = var_r3_8;
+      {
+        temp_r4_3 = ((*((u8 *) (((u8 *) (*new_var)) + 0x28))) & 0xFF) | (((*((u8 *) (((u8 *) arg1) + 41))) << 8) & 0xFF00);
+      }
+      else
+      {
+        var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x28));
+        temp_r4_3 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
+      }
+        *((u16 *) (((u8 *) arg0) + 0x18)) = temp_r4_3;
         temp_r4_3 = *((u32 *) (((u8 *) arg1) + 0x2C));
         *((s32 *) (((u8 *) arg0) + 0x10)) = ((temp_r4_3 >> 24) & 0xFF) | ((temp_r4_3 >> 8) & 0xFF00) | ((temp_r4_3 << 8) & 0xFF0000) | (temp_r4_3 << 24);
         if ((((u32) arg1) + 0x30) & 1)
-        {
-          var_r3_9 = ((*((u8 *) (((u8 *) arg1) + 0x30))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 49))) << 8) & 0xFF00);
-        }
-        else
-        {
-          temp = *((u16 *) (((u8 *) (*new_var)) + 0x30));
-          var_r3_9 = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
-        }
+      {
+        var_r3_9 = ((*((u8 *) (((u8 *) arg1) + 0x30))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 49))) << 8) & 0xFF00);
+      }
+      else
+      {
+        var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x30));
+        var_r3_9 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
+      }
         *((u16 *) (((u8 *) arg0) + 0x14)) = var_r3_9;
         if ((((u32) (*(&arg1))) + 0x32) & 1)
-        {
-          var_r5 = ((*((u8 *) (((u8 *) arg1) + 0x32))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 51))) << 8) & 0xFF00);
-        }
-        else
-        {
-          temp = *((u16 *) (((u8 *) (*new_var)) + 0x32));
-          var_r5 = ((temp >> 8) & 0xFF) | ((temp & 0xFF) << 8);
-        }
+      {
+        var_r5 = ((*((u8 *) (((u8 *) arg1) + 0x32))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 51))) << 8) & 0xFF00);
+      }
+      else
+      {
+        var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x32));
+        var_r5 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
+      }
         *((u16 *) (((u8 *) arg0) + 0x16)) = var_r5;
         *((s32 *) (((u8 *) arg0) + 0x2C)) = (*((s32 *) (((u8 *) arg0) + 0x30))) + (((*((s32 *) (((u8 *) arg0) + 0x10))) - 2) << (*((u8 *) (((u8 *) arg0) + 0x21))));
         if (var_r3_7 != 0)
-        {
-          var_r30 = 4;
-        }
+      {
+        var_r30 = 4;
+      }
         break;
+
       default:
         var_r30 = 4;
         break;
+
     }
+
     temp_r3 = *((u16 *) (((u8 *) arg0) + 0x18));
     if (temp_r3 & 0x80)
     {
@@ -1876,20 +1879,20 @@ extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
     fn_800A6298(*(void **)((u8 *)arg0 + 4), &value);
     if (arg2 == value)
         return arg1 + M2C_FIELD(arg0, u32 *, 0xC);
-    u32 shiftUp = (value >> 9) & 0x7F;
+    u32 shift = (value >> 9) & 0x7F;
     u32 result = M2C_FIELD(arg0, u32 *, 0xC);
-    if (shiftUp == 2)
+    if (shift == 2)
         result <<= 1;
-    else if (shiftUp == 4)
+    else if (shift == 4)
         result <<= 2;
-    else if (shiftUp == 8)
+    else if (shift == 8)
         result <<= 3;
-    u32 shiftDown = (arg2 >> 9) & 0x7F;
-    if (shiftDown == 2)
+    u32 shift2 = (arg2 >> 9) & 0x7F;
+    if (shift2 == 2)
         result >>= 1;
-    else if (shiftDown == 4)
+    else if (shift2 == 4)
         result >>= 2;
-    else if (shiftDown == 8)
+    else if (shift2 == 8)
         result >>= 3;
     return arg1 + result;
 }
@@ -2191,10 +2194,9 @@ extern "C" void fn_800A76B4(void *arg0, s32 arg1) {
     for (index = 0; index < 0x1A; index++) {
         u8 *entry = (u8 *)resourceManagerState + index * 0x28;
         s32 flags = *(s32 *)(entry + 0x61C);
-        s32 *flagsAddr = (s32 *)(entry + 0x61C);
 
         if ((flags & 1) != 0 && *(void **)(entry + 0x620) == arg0) {
-            *flagsAddr = flags | 2;
+            *(s32 *)(entry + 0x61C) = flags | 2;
             if (arg1 == 0 && *(void (**)(void))(entry + 0x640) != 0) {
                 (*(void (**)(void))(entry + 0x640))();
             } else if (*(void (**)(void))(entry + 0x63C) != 0) {
@@ -2263,31 +2265,31 @@ extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count
 return 0;
 }
 
-extern "C" s32 VFiPFCACHE_SearchForPage(s32 arg0, s32 arg1, s32 arg2) {
+/* Find the cached page covering `sector` in the page-cache list, point its data pointer at that sector and return the page node; NULL when no cached page covers it. */ extern "C" s32 VFiPFCACHE_SearchForPage(s32 volume, s32 headPage, s32 sector) {
     /* Searches the page-cache list starting at listHead for targetPage; on hit, updates
        the node's current data pointer from its base and page offset and returns the node. */
-    u32 targetPage = (u32)arg2;
+    u32 targetPage = (u32)sector;
     u32 pageNode;
     u32 pageStart;
 
     if (targetPage + 0x10000 == 0xFFFFU)
         return 0;
-    if ((*(u16 *)arg1 & 1) == 0)
+    if ((*(u16 *)headPage & 1) == 0)
         return 0;
 
-    pageStart = *(u32 *)(arg1 + 0x18);
-    if (pageStart <= targetPage && pageStart + *(u32 *)(arg1 + 0x14) - 1 >= targetPage) {
-        *(u32 *)(arg1 + 8) = *(u32 *)(arg1 + 4) + ((targetPage - pageStart) << *(u8 *)(arg0 + 0x20));
-        return arg1;
+    pageStart = *(u32 *)(headPage + 0x18);
+    if (pageStart <= targetPage && pageStart + *(u32 *)(headPage + 0x14) - 1 >= targetPage) {
+        *(u32 *)(headPage + 8) = *(u32 *)(headPage + 4) + ((targetPage - pageStart) << *(u8 *)(volume + 0x20));
+        return headPage;
     }
 
-    pageNode = *(u32 *)(arg1 + 0x20);
-    while (pageNode != (u32)arg1) {
+    pageNode = *(u32 *)(headPage + 0x20);
+    while (pageNode != (u32)headPage) {
         if ((*(u16 *)pageNode & 1) == 0)
             return 0;
         pageStart = *(u32 *)(pageNode + 0x18);
         if (pageStart <= targetPage && pageStart + *(u32 *)(pageNode + 0x14) - 1 >= targetPage) {
-            *(u32 *)(pageNode + 8) = *(u32 *)(pageNode + 4) + ((targetPage - pageStart) << *(u8 *)(arg0 + 0x20));
+            *(u32 *)(pageNode + 8) = *(u32 *)(pageNode + 4) + ((targetPage - pageStart) << *(u8 *)(volume + 0x20));
             return pageNode;
         }
         pageNode = *(u32 *)(pageNode + 0x20);
@@ -2927,7 +2929,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   u32 temp_r7;
   var_r29 = arg4;
   request_length = arg4;
-  temp_r31 = arg3 + arg4;
+  temp_r31 = arg3 + var_r29;
   *((volatile s32 *) arg5) = (s32) (var_r30 = 0);
   loop_1:
   if (var_r30 == 0)
@@ -3972,23 +3974,29 @@ extern "C" void fn_800AA4EC(u8 *p_entry, const u8 *p_buffer) {
     }
 }
 #pragma push
-#pragma scheduling on
+#pragma opt_propagation off
 extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf) {
     u32 word;
     u32 h1A;
     u32 h14;
+    u8 *d0, *d1, *d2, *d3, *d4;
+    d0 = p_ent + 0x21E;
+    d1 = p_ent + 0x220;
+    d2 = p_ent + 0x222;
+    d3 = p_ent + 0x224;
+    d4 = p_ent + 0x226;
+    h14 = *(u16 *)(p_buf + 0x14);
+    h1A = *(u16 *)(p_buf + 0x1A);
+    word = *(u32 *)(p_buf + 0x1C);
     p_ent[0x21C] = p_buf[0xB];
     p_ent[0x21B] = p_buf[0xC];
     p_ent[0x21D] = p_buf[0xD];
-    __sthbrx(*(u16 *)(p_buf + 0xE), p_ent + 0x21E, 0);
-    __sthbrx(*(u16 *)(p_buf + 0x10), p_ent + 0x220, 0);
-    h1A = *(u16 *)(p_buf + 0x1A);
-    word = *(u32 *)(p_buf + 0x1C);
-    __sthbrx(*(u16 *)(p_buf + 0x12), p_ent + 0x222, 0);
-    h14 = *(u16 *)(p_buf + 0x14);
-    __sthbrx(*(u16 *)(p_buf + 0x16), p_ent + 0x224, 0);
-    __sthbrx(*(u16 *)(p_buf + 0x18), p_ent + 0x226, 0);
-    *(u32 *)(p_ent + 0x228) = ((*(u32 *)(p_buf + 0x1C)) >> 24) | ((word >> 8) & 0xFF00) | ((word & 0xFF00) << 8) | (word << 24);
+    __sthbrx(*(u16 *)(p_buf + 0xE), d0, 0);
+    __sthbrx(*(u16 *)(p_buf + 0x10), d1, 0);
+    __sthbrx(*(u16 *)(p_buf + 0x12), d2, 0);
+    __sthbrx(*(u16 *)(p_buf + 0x16), d3, 0);
+    __sthbrx(*(u16 *)(p_buf + 0x18), d4, 0);
+    *(u32 *)(p_ent + 0x228) = (word >> 24) | ((word >> 8) & 0xFF00) | ((word & 0xFF00) << 8) | (word << 24);
     *(u32 *)(p_ent + 0x234) = (h1A >> 8) | ((h1A & 255) << 8) | ((h14 >> 8) << 16) | ((h14 & 255) << 24);
 }
 #pragma pop
@@ -4966,10 +4974,10 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     u8 temp_r6_2;
     void *temp_r5;
     void *temp_r5_3;
-    LocalIter *p0 = (LocalIter *)arg0;
-    LocalEntry *p1 = (LocalEntry *)arg1;
+    s32 p5 = arg5;
     void *p4 = (void *)arg4;
-    void *p5 = (void *)arg5;
+    LocalEntry *p1 = (LocalEntry *)arg1;
+    LocalIter *p0 = (LocalIter *)arg0;
     void *p3 = (void *)arg3;
     s32 temp_r21;
     if (VFiPFSTR_StrNCmp(arg3, &lbl_805591F8, 1, 1, 1) == 0) {
@@ -5613,7 +5621,7 @@ keepGoing:
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
 #define VFiPFFAT_SetEntry16        fn_800AFFE0   /* FAT16: write a 16-bit entry through a page */
-#define VFiPFFAT_SetEntry32        fn_800B0488   /* FAT32: write a 28-bit entry through a page */
+#define VFiPFFAT_SetEntry32        VFiPFFAT_SetEntry32Page   /* FAT32: write a 28-bit entry through a page */
 /* The entry of a position of a file's cluster chain, followed from the start of
  * the cached page that holds it; *found says whether the chain reaches it. */
 #define VFiPFFAT_GetChainEntryPage VFiPFFAT_GetClusterAtOffset
@@ -6235,7 +6243,7 @@ extern "C" s32 VFiPFFAT_WriteCluster(void *object, s32 clusterNum, s32 chainPos,
 
 extern "C" s32 VFiPFFAT_SetEntry12Page(void *, s32, u32, void *);
 extern "C" s32 fn_800AFFE0(void *, s32, u16, void *, s32);
-extern "C" s32 fn_800B0488(void *, u32, u32, void *, s32);
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *, u32, u32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
 /* Write one FAT entry through a cache page, and keep the file's chain cache in
@@ -7948,7 +7956,7 @@ extern "C" s32 fn_800B037C(void *volume, s32 cluster, s32 value) {
     return saved;
 }
 
-extern "C" s32 fn_800B0488(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4)
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4)
 {
   u8 *obj = (u8 *) arg0;
   u8 *ctx = (u8 *) arg3;
@@ -8092,11 +8100,11 @@ fetch:
 
 extern "C" void fn_800B0748(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
- * fn_800B5CB4: it sets up the manager block at vfManagerBlock (its list heads,
+ * initializeVfFileSystem: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
 void fn_800B0748(void) {
-    ((void (*)(void))fn_800B5CB4)();
+    ((void (*)(void))initializeVfFileSystem)();
 }
 
 extern "C" s32 VFiPFFILE_Cursor_AdvanceToRead(void *cursor, s32 byteCount, s32 startCluster) {
@@ -11284,7 +11292,7 @@ extern "C" s32 unmountVfiPFVolume(void *volume, s32 force) {
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
+extern "C" s32 initializeVfFileSystem(u32 arg0, void *arg1) {
     s32 enabled = arg0 & 0x10000;
     u32 first;
     u8 *state;
@@ -28048,13 +28056,13 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
     s8 shortName[16];
     char local0[16];
     struct Iter iter;
-    void *context = *(void **)((u8 *)arg0 + 0x34);
     u32 tilde, end, digits, i, index;
     s8 ch, terminal;
     s32 state;
     u32 mask;
     u32 *dst = iter.sub;
     u32 a, b;
+    void *context = *(void **)((u8 *)arg0 + 0x34);
 
     vfMemset((const char *)bitmap, 0, *(u32 *)((u8 *)context + 0x1F74) * 4);
     b = ((u32 *)arg0)[0]; a = ((u32 *)arg0)[1]; dst[0] = b; dst[1] = a;
