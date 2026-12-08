@@ -27,7 +27,7 @@ extern void fn_8017B164(void);
 extern void updateNodeTransform(void *, f32);
 extern s32 fn_8017D274(u8 *);
 extern f32 lbl_8056257C, lbl_80562580, lbl_80562584;
-extern char lbl_803359F0[], lbl_80333B48[];
+extern char lbl_803359F0[], sSphrShapeVtable[];
 extern void *operatorNew(s32, char *);
 extern void fn_8019EECC(void *, void *);
 extern void fn_80179F94(void *, void *);
@@ -168,7 +168,7 @@ void fn_801AFDCC(void *arg0, void *arg1)
     allocated->field14 = temp_f29;
     allocated->field20 = 0x64;
     allocated->field1C = 0;
-    allocated->vtable = lbl_80333B48;
+    allocated->vtable = sSphrShapeVtable;
     allocated->field24 = temp_f31;
     allocated->field34 = 0.0f;
     allocated->field38 = 0.0f;

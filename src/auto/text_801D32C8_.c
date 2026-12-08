@@ -322,7 +322,7 @@ extern void fn_8017B0F8(void);
 extern void fn_8019EECC(void *, void *);
 extern void fn_80179F94(void *, void *);
 extern char lbl_80333B98[];
-extern int lbl_80333B48[];
+extern int sSphrShapeVtable[];
 extern float lbl_80562AAC, lbl_80562AB8;
 struct Obj3910 {
     void *vtable;
@@ -374,7 +374,7 @@ void createPhobObject(void *arg0) {
         *(float *)(p + 0x14) = value;
         *(int *)(p + 0x20) = 100;
         *(int *)(p + 0x1C) = 0;
-        *(void **)p = lbl_80333B48;
+        *(void **)p = sSphrShapeVtable;
         *(float *)(p + 0x24) = value;
         *(float *)(p + 0x34) = zero;
         *(float *)(p + 0x38) = zero;
@@ -424,7 +424,7 @@ void createPhobObject(void *arg0) {
         *(volatile float *)(sphere + 0x14) = one;
         *(int *)(sphere + 0x20) = 100;
         *(int *)(sphere + 0x1C) = 0;
-        *(void **)sphere = lbl_80333B48;
+        *(void **)sphere = sSphrShapeVtable;
         *(volatile float *)(sphere + 0x24) = one;
         *(volatile float *)(sphere + 0x34) = zero;
         *(volatile float *)(sphere + 0x38) = zero;
@@ -847,7 +847,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
         *(float *)(p + 0x14) = posy;
         *(unsigned int *)(p + 0x20) = 0x64;
         *(unsigned int *)(p + 0x1C) = z;
-        *(void **)p = (void *)&lbl_80333B48;
+        *(void **)p = (void *)&sSphrShapeVtable;
         *(volatile float *)(p + 0x28) = sp8;
         *(volatile float *)(p + 0x2C) = spc;
         *(volatile float *)(p + 0x30) = sp10;

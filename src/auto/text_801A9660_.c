@@ -328,7 +328,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern void fn_80179F94(void *, void *);
     extern void *fn_801A3190(void *, void *, void *, int, void *, void *, float, float);
     extern char lbl_80335528[];
-    extern char lbl_80333B48[], lbl_803338C0[], lbl_80333B98[], lbl_80333918[], lbl_80333AF8[];
+    extern char sSphrShapeVtable[], lbl_803338C0[], lbl_80333B98[], lbl_80333918[], lbl_80333AF8[];
     extern char lbl_8055A888[];
     extern float lbl_80562484;
     struct StackSpace {
@@ -391,7 +391,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
             x = *(float *)(c + 0x58);
-            *(void **)(o + 0x0) = lbl_80333B48;
+            *(void **)(o + 0x0) = sSphrShapeVtable;
             *(void **)(o + 0x4) = self;
             *(void **)(o + 0x8) = 0;
             *(void **)(o + 0xC) = p + 0x3C;
@@ -478,7 +478,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                 *(float *)(o + 0x48) = 0.0f;
                 *(unsigned char *)(o + 0x4C) = 0;
                 *(float *)(o + 0x50) = 0.0f;
-                *(void **)(o + 0x0) = lbl_80333B48;
+                *(void **)(o + 0x0) = sSphrShapeVtable;
                 if (self != 0) fn_8019EECC(self, o + 0x28);
             }
         }
@@ -640,7 +640,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             *(float *)(o + 0x14) = f28;
             *(unsigned int *)(o + 0x20) = 100;
             *(unsigned int *)(o + 0x1C) = 0;
-            *(void **)(o + 0x0) = lbl_80333B48;
+            *(void **)(o + 0x0) = sSphrShapeVtable;
             *(float *)(o + 0x24) = f25;
             *(float *)(o + 0x28) = stack.v1b8[0];
             *(float *)(o + 0x2C) = stack.v1b8[1];
@@ -674,7 +674,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             *(float *)(o + 0x14) = f28;
             *(unsigned int *)(o + 0x20) = 100;
             *(unsigned int *)(o + 0x1C) = 0;
-            *(void **)(o + 0x0) = lbl_80333B48;
+            *(void **)(o + 0x0) = sSphrShapeVtable;
             *(float *)(o + 0x24) = maximum;
             *(float *)(o + 0x28) = 0.0f;
             *(float *)(o + 0x2C) = 0.0f;
@@ -926,7 +926,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                         *(float *)(o + 0x14) = f28;
                         *(unsigned int *)(o + 0x20) = 100;
                         *(unsigned int *)(o + 0x1C) = 0;
-                        *(void **)(o + 0x0) = lbl_80333B48;
+                        *(void **)(o + 0x0) = sSphrShapeVtable;
                         *(float *)(o + 0x24) = maximum;
                         *(float *)(o + 0x28) = 0.0f;
                         *(float *)(o + 0x2C) = 0.0f;
@@ -957,7 +957,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                         *(float *)(o + 0x14) = f28;
                         *(unsigned int *)(o + 0x20) = 100;
                         *(unsigned int *)(o + 0x1C) = 0;
-                        *(void **)(o + 0x0) = lbl_80333B48;
+                        *(void **)(o + 0x0) = sSphrShapeVtable;
                         *(float *)(o + 0x24) = x;
                         *(float *)(o + 0x28) = 0.0f;
                         *(float *)(o + 0x2C) = 0.0f;

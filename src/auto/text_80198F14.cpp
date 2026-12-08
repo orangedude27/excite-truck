@@ -123,7 +123,7 @@ extern void fn_8019F03C();
 extern "C" s32 fn_8019DDFC(s32, s32, s32, s32, void*, void*, f32);
 extern "C" f64 mslSqrt(f32);
 extern "C" void fn_8019ECC4(void*, s32, s32);
-extern char lbl_80333B48[];
+extern char sSphrShapeVtable[];
 extern f32 lbl_80562314;
 extern f32 lbl_80562318;
 extern f32 lbl_8056235C, lbl_80562360, lbl_80562364, lbl_80562368;
@@ -2729,7 +2729,7 @@ extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
     void *self = arg0;
     u8 second, first, opposite, other;
     ((void(*)(void*,s32,s32))fn_8019ECC4)(self, (s32)arg1, copyFlag);
-    *(void **)self = &lbl_80333B48;
+    *(void **)self = &sSphrShapeVtable;
     if (copyFlag != 0) {
         first = *(volatile u8 *)((u8 *)self + 0x24);
         opposite = *(volatile u8 *)((u8 *)self + 0x27);
@@ -3079,7 +3079,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
     py = *((f32 *) (((u8 *) arg2) + 4));
     pz = *((f32 *) (((u8 *) arg2) + 8));
     rad = 0.5f * m;
-    *((void **) arg0) = lbl_80333B48;
+    *((void **) arg0) = sSphrShapeVtable;
     *((f32 *) (((u8 *) arg0) + 0x24)) = rad;
     *((f32 *) (((u8 *) arg0) + 0x34)) = 0.0f;
     *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
@@ -3489,7 +3489,7 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
         object->field14 = farg2;
         object->field20 = 100;
         object->field1C = 0;
-        object->vtable = lbl_80333B48;
+        object->vtable = sSphrShapeVtable;
         object->field24 = farg0;
         object->field34 = zero; object->field38 = zero;
         object->field3C = zero; object->field40 = zero;

@@ -26,7 +26,7 @@ extern float lbl_80561BE0;
 extern float lbl_80561C04;
 extern float lbl_80561C08;
 extern char lbl_80331DB4[];
-extern char lbl_80333B48[];
+extern char sSphrShapeVtable[];
 extern char lbl_80331DA4[];
 extern char lbl_80331D98[];
 extern char lbl_80331D8C[];
@@ -239,7 +239,7 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
         *(float *)(obj + 0x14) = f31;
         *(int *)(obj + 0x20) = 0x64;
         *(int *)(obj + 0x1C) = 0;
-        *(void **)obj = lbl_80333B48;
+        *(void **)obj = sSphrShapeVtable;
         *(float *)(obj + 0x24) = f30;
         *(float *)(obj + 0x34) = 0.0f;
         *(float *)(obj + 0x38) = 0.0f;

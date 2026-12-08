@@ -3114,7 +3114,7 @@ extern "C" void fn_801FBFE8(void* spawn) {
 }
 #pragma pop
 
-extern u8 lbl_8033B54C[], lbl_80333B48[];
+extern u8 lbl_8033B54C[], sSphrShapeVtable[];
 extern f32 lbl_80563014;
 extern "C" void fn_8019EECC(void);
 #pragma push
@@ -3142,7 +3142,7 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
         *(volatile f32 *)((u8 *)obj + 0x14) = value;
         *(volatile s32 *)((u8 *)obj + 0x20) = 0x64;
         *(volatile s32 *)((u8 *)obj + 0x1C) = 0;
-        *(volatile void **)obj = lbl_80333B48;
+        *(volatile void **)obj = sSphrShapeVtable;
         *(volatile f32 *)((u8 *)obj + 0x34) = zero;
         *(volatile f32 *)((u8 *)obj + 0x24) = x;
         *(volatile f32 *)((u8 *)obj + 0x38) = zero;
