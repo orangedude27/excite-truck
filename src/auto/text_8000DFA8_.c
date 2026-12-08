@@ -3,7 +3,7 @@
 
 #include <types.h>
 #include <stdarg.h>
-/* diagnostic line shift test */
+extern void Text_drawWordWrapped();
 extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260, lbl_80560264;
 extern s32 lbl_80558AA4;
 extern s32 lbl_802FC2A8[];
