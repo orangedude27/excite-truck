@@ -91,7 +91,7 @@ void fn_80127C8C(void) {
 
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_80127C90(int callback, int arg) {
+void addBgCallback(int callback, int name) {
     /* Register a callback task in the bg task table if space is available; log overflow otherwise. */
     int count;
     int *base;
@@ -111,13 +111,13 @@ void fn_80127C90(int callback, int arg) {
         entry = (char *)base + count * 16;
         *(int *)(entry + 8) = callback;
         *(int *)(entry + 12) = 0;
-        *(int *)(entry + 16) = arg;
+        *(int *)(entry + 16) = name;
         entry[20] = 0;
     }
     if (available == 0)
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80329FA0);
 }
-void fn_80127CF4(int arg0, int arg1) {
+void addBgObject(int arg0, int arg1) {
     /* Register an object task in the bg task table if space is available; log overflow otherwise. */
     int count;
     int *base;
@@ -147,7 +147,7 @@ void fn_80127CF4(int arg0, int arg1) {
  * If the table is currently iterating (gBgTaskTable byte 0 set), mark the entry
  * for deferred deletion (byte at +0x14). Otherwise swap-remove it with the last
  * entry and decrement the count at +4. Entries are 16 bytes. */
-void fn_80127D58(unsigned int arg0) {
+void removeBgCallback(unsigned int arg0) {
     char *entry = (char *)gBgTaskTable;
     int i = 0;
     int count = *(int *)(entry + 4);
@@ -194,7 +194,7 @@ void fn_80127D58(unsigned int arg0) {
  * callback slot (+8) is 0. If the table is currently iterating (gBgTaskTable byte 0
  * set), mark the entry for deferred deletion (byte at +0x14). Otherwise swap-remove
  * it with the last entry and decrement the count at +4. Entries are 16 bytes. */
-void fn_80127E28(unsigned int object) {
+void removeBgObject(unsigned int object) {
     char *cursor = (char *)gBgTaskTable;
     int i = 0;
     int count = *(int *)(cursor + 4);
