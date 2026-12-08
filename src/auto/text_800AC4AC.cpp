@@ -7969,7 +7969,7 @@ extern "C" s32 VFiPFFAT_SetEntry32Page(void *volume, u32 cluster, u32 entryValue
                 0, VF_VOL_SECTOR_SIZE(vol));
             if (copyResult && !firstError) firstError = copyResult;
         }
-        readResult = fn_800B5260(volume, VF_PAGE_DATA(pageFields), sector, 0, VF_VOL_SECTOR_SIZE(vol));
+        readResult = VFiPFCACHE_ReadPage(volume, VF_PAGE_DATA(pageFields), sector, 0, VF_VOL_SECTOR_SIZE(vol));
         if (readResult) return readResult;
         VF_PAGE_FIRST(pageFields) = sector;
     }
