@@ -917,20 +917,22 @@ extern "C" void fn_801460F4(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
+/* Collects every item in a virtual collection whose name matches wantedName
+ * (case-insensitive) and copies each match into a freshly allocated table of
+ * 0x20-byte extended text entries, returning the result object. */
 extern "C" void *collectNamedTextEntries(void *collection, const char *wantedName, s32 unused) {
-    /* Build a table of 0x20-byte entries for collection items whose name matches wantedName. */
     extern void fn_80146200(void);
-    struct Result { void *data; s32 count; s32 size; void *end; };
+    struct Result { void *data; s32 count; s32 capacity; void *end; };
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
     Result *result;
-    s32 size = countNamedItems(collection, wantedName);
+    s32 matchCount = countNamedItems(collection, wantedName);
     result = (Result *)operatorNew(0x10, overlayDsaHeapName);
     if (result != 0) {
-        s32 bytes = (size << 5) + 0x10;
-        s32 allocator = (s32)operatorNewArray(bytes, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_80146200, 0, 0x20, size);
-        result->size = size;
+        s32 blockSize = (matchCount << 5) + 0x10;
+        s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(entryBuffer, (void *)fn_80146200, 0, 0x20, matchCount);
+        result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
     }
@@ -938,8 +940,8 @@ extern "C" void *collectNamedTextEntries(void *collection, const char *wantedNam
     while (1) {
         void *item = ((Collection *)collection)->get(i);
         if (item == 0) break;
-        const char *name = ((Item *)item)->name();
-        if (stricmp(name, wantedName) == 0) {
+        const char *itemName = ((Item *)item)->name();
+        if (stricmp(itemName, wantedName) == 0) {
             s32 count = result->count;
             void *data = result->data;
             s32 offset = count * 0x20;
