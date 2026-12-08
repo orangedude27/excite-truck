@@ -757,17 +757,17 @@ void *fn_802DA704(int owner, void *data, int count) {
    table gBoneMatrixTable.  Allocates the record from the BoneHandleAlloc arena and
    returns it, or 0 if the arena is full; fn_802DAA18 applies it later through
    the copyMtx callback (elemType 1). */
-struct StackAllocRecord *StackAlloc_queueMtx(int index, void *data, int count) {
+/* Queue a deferred matrix write: allocate a StackAllocRecord for `count` 3x4 bone matrices (elemType 1, copyMtx) starting at `index`, copy `data` in, and return the record (0 if the arena is full). The record is applied later by fn_802DAA18. */ struct StackAllocRecord *StackAlloc_queueMtx(int index, void *data, int count) {
     struct StackAllocRecord *record;
     volatile struct StackAlloc *alloc;
     int savedInitialized;
     unsigned char *blockBase;
     int payloadBytes;
-    int used;
+    int usedBytes;
     int recordSize;
     int roundedSize;
     int alignedSize;
-    unsigned int blockOffset;
+    unsigned int arenaOffset;
     int newUsed;
 
     alloc = (volatile struct StackAlloc *)boneHandleAlloc;
@@ -776,23 +776,23 @@ struct StackAllocRecord *StackAlloc_queueMtx(int index, void *data, int count) {
     alloc->initialized = 0;
     recordSize = payloadBytes + 0x18;
     roundedSize = recordSize + 3;
-    used = alloc->used;
+    usedBytes = alloc->used;
     alignedSize = roundedSize & ~3;
-    if (alignedSize + used + 8 > alloc->capacity) {
+    if (alignedSize + usedBytes + 8 > alloc->capacity) {
         int capacity = alloc->capacity;
         Abend_Panic(lbl_80346798, alloc->name, recordSize, capacity / 1024);
         record = 0;
     } else {
-        blockOffset = (unsigned int)alloc->buffer;
+        arenaOffset = (unsigned int)alloc->buffer;
         blockBase = (unsigned char *)alloc->used;
-        blockBase += blockOffset;
+        blockBase += arenaOffset;
         *(int *)blockBase = 1;
         record = (struct StackAllocRecord *)(blockBase + 4);
-        blockOffset = (unsigned int)alloc->buffer;
-        used = alloc->used;
-        used = blockOffset + used;
-        blockOffset = used + alignedSize;
-        *(int *)(blockOffset + 4) = alignedSize;
+        arenaOffset = (unsigned int)alloc->buffer;
+        usedBytes = alloc->used;
+        usedBytes = arenaOffset + usedBytes;
+        arenaOffset = usedBytes + alignedSize;
+        *(int *)(arenaOffset + 4) = alignedSize;
         newUsed = alignedSize + alloc->used;
         alloc->used = newUsed + 8;
     }
