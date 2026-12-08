@@ -29,7 +29,7 @@ typedef struct KArg {
 } KArg;
 extern KArg *getContestSlotEntry(int);
 extern int getLocalizedText(void *);
-extern int fn_80131264(void *);
+extern int lookupMessageId(void *);
 extern int getDifficultyProperty(void *, int, int);
 extern void fn_8001D884(void *, int);
 extern int fn_8027DED0(void);
@@ -1109,7 +1109,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     tipCount = 0;
     for (;;) {
         formatTipMessage(tipCount, formatId, s_tipTextBuffer, 0x40);
-        if (fn_80131264(s_tipTextBuffer) == 0) break;
+        if (lookupMessageId(s_tipTextBuffer) == 0) break;
         tipCount++;
     }
     if (tipCount == 0) tipCount = 1;

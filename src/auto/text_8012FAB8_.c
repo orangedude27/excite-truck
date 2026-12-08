@@ -885,7 +885,7 @@ void *getLocalizedText(void *key) {
 #pragma scheduling on
 /* Return the message id registered for a locale key (0 when the key is absent
  * from the loaded message table); callers use it to test key existence. */
-int fn_80131264(void *key) {
+int lookupMessageId(void *key) {
     return fn_801302E0(key);
 }
 
