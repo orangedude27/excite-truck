@@ -1413,7 +1413,6 @@ void fn_8028C92C(void *emitter) {
 #pragma scheduling invalid_target
 #pragma paired off
 #pragma paired_single off
-#define gravityMultiplier lbl_805643D4  /* 0.75: scales gravity for shard velocity integration */
 #pragma cplusplus on
 /* Ages and integrates a list of glass-shard particles in place: each live entry gets damping and gravity
    applied to its velocity, its position is advanced by the frame delta, and expired entries are compacted
