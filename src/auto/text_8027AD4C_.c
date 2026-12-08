@@ -39,7 +39,7 @@ void *fn_8027C41C(void *, long);
 long fn_8027C4B4(long, long);
 extern long lbl_8055F658;
 extern char lbl_80347AB0[];
-long fn_8001D884(void *, long);
+long readGradeInfo(void *, long);
 long fn_8001DA48(void *, long);
 long getDifficultyProperty(char *, long, long);
 extern char lbl_80347B68[];
@@ -1357,7 +1357,7 @@ extern "C" long fn_8027C650(void *contest) {
                               *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
         courseManager = getContestSlotEntry(*(long *)((char *)contest + 4));
         gradeTable = *(GradeTableList **)((char *)courseManager + 0x20);
-        fn_8001D884(gradeInfo, gradeTable->lookup(gradeId));
+        readGradeInfo(gradeInfo, gradeTable->lookup(gradeId));
         requiredGrade = *(volatile long *)(gradeInfo + 0x14);
         currentGrade = *(volatile long *)((char *)resource + 8);
         return requiredGrade >= currentGrade;
@@ -1784,7 +1784,7 @@ extern "C" long fn_8027CFB4(long arg0) {
     Fn8027CFB4List *gradeTable = *(Fn8027CFB4List **)((char *)courseManager + 0x20);
     char gradeInfo[0x18];
     long i;
-    fn_8001D884(gradeInfo, gradeTable->lookup(gradeId));
+    readGradeInfo(gradeInfo, gradeTable->lookup(gradeId));
     i = 0;
     do {
         long found = fn_8001DA48(gradeInfo, i);

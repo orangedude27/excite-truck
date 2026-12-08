@@ -9,7 +9,7 @@ extern int fn_8001DA48(void *, int);
 extern int defaultGradeBounds[5];
 extern const char gradeScheduleStrings[];
 extern int operatorNew(int, const char *);
-extern int fn_8001D884(void *);
+extern int readGradeInfo(void *);
 extern int fn_80128668(void);
 extern void releaseGradeHandler(void);
 extern int __AXGetStackHead(int);
@@ -35,7 +35,7 @@ extern "C" void buildGradeHandler(void *sourceObj) {
     void *gradeHandler;
     void *mem = (void *)operatorNew(0x18, gradeScheduleStrings);
     if (mem != 0) {
-        gradeHandler = (void *)((int (*)(void *, void *))fn_8001D884)(mem, sourceObj);
+        gradeHandler = (void *)((int (*)(void *, void *))readGradeInfo)(mem, sourceObj);
     }
     activeGradeHandler = gradeHandler;
     ObjV *obj = (ObjV *)sourceObj;
