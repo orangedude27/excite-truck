@@ -1792,7 +1792,7 @@ extern "C" void fn_801FF420(void* arg0) {
     }
 }
 
-extern "C" void fn_801FF58C(void*, char*, const char*);
+extern "C" void initPathPool(void*, char*, const char*);
 #pragma use_lmw_stmw off
 /* Files a path prop under its pool name in a spawner's pool table: looks for the
  * PathPool of that name (count at +0x2C0), opening a new one when the name is new,
@@ -1818,7 +1818,7 @@ found:
             Abend_Panic(STR_PATH_POOL_LIMIT, PATH_POOL_MAX);
         }
         pool = (PathPool *)poolTable + PATH_POOL_TABLE_COUNT(poolTable);
-        fn_801FF58C(poolTable, (char *)pool, *(const char **)object);
+        initPathPool(poolTable, (char *)pool, *(const char **)object);
         PATH_POOL_TABLE_COUNT(poolTable) += 1;
     }
     if (pool->unusedCount + 1 > PATH_POOL_OBJECT_MAX) {
@@ -1829,7 +1829,7 @@ found:
     pool->unusedCount = count + 1;
 }
 /* Initialize a named pool slot: copy up to 16 bytes of the name, terminate it, and clear its item/in-use counts. */
-extern "C" void fn_801FF58C(void* unused, char* slot, const char* name) {
+extern "C" void initPathPool(void* unused, char* slot, const char* name) {
     strncpy(slot, name, 0x10);
     slot[0xF] = 0;
     *(int*)(slot + 0x50) = 0;
