@@ -545,12 +545,12 @@ void fn_802CAC54(int arg0)
     offset = arg0 * 0x4C;
     base = (char *) gTextureSlotTable;
     entry = (int *) (base + offset);
-    if (entry[0] <= 0)
+    if ((entry[0] - 1) <= (0 - 1))
     {
       Abend_Panic(lbl_8034B8E0, (base + offset) + 4);
     }
   }
-  offset = arg0 * ((long) 0x4C);
+  offset = arg0 * 0x4C;
   entry = (int *) (((char *) gTextureSlotTable) + offset);
   if ((*((unsigned char *) (((char *) entry) + 0x30))) != 0)
   {
@@ -835,7 +835,7 @@ extern int lbl_8055D070;
     return *(char *)(*(int *)(slots + slotOffset + 0x2C) + 9);
 }
 
-extern char lbl_8034B940[];
+extern char sTexOutOfTextureSlots[];
 // The texture slot table: 0x200 slots of texSlotSize bytes, allocated as one
 // block by fn_802CA0E4. Slot 0 is the reserved "no texture" slot, so
 // allocation starts at 1. A slot is
@@ -873,7 +873,7 @@ int allocateTextureSlot(void) {
     }
 found:
     if (freeSlot < 0)
-        Abend_Panic(lbl_8034B940); /* "tex: Out of texture slots" */
+        Abend_Panic(sTexOutOfTextureSlots); /* "tex: Out of texture slots" */
     return (int)((unsigned char *)textureSlots + freeSlot * texSlotSize);
 }
 #pragma pop
@@ -1806,32 +1806,32 @@ extern int KERNEL_GetTimeMs(void);
 void fn_802CC60C(void) {
     float f = 1000000000000.0f;
     int offset = 0;
-    int i;
     int counter;
+    int i;
+    int zero = 0;
     int next;
     void *root;
 
     for (i = 0; i < 0x40; i++) {
         *(float *)((char *)gTextureSlotTable + offset + 0x38) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0x48) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0x48) = zero;
         *(float *)((char *)gTextureSlotTable + offset + 0x84) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0x94) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0x94) = zero;
         *(float *)((char *)gTextureSlotTable + offset + 0xD0) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0xE0) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0xE0) = zero;
         *(float *)((char *)gTextureSlotTable + offset + 0x11C) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0x12C) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0x12C) = zero;
         *(float *)((char *)gTextureSlotTable + offset + 0x168) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0x178) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0x178) = zero;
         *(float *)((char *)gTextureSlotTable + offset + 0x1B4) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0x1C4) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0x1C4) = zero;
         *(float *)((char *)gTextureSlotTable + offset + 0x200) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0x210) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0x210) = zero;
         *(float *)((char *)gTextureSlotTable + offset + 0x24C) = f;
-        *(int *)((char *)gTextureSlotTable + offset + 0x25C) = 0;
+        *(int *)((char *)gTextureSlotTable + offset + 0x25C) = zero;
         offset += 0x260;
     }
 
-#pragma scheduling off
     root = *(void **)gTextureManager;
     *(int *)((char *)root + 0x2844) = 0;
     counter = lbl_8055FCC0;
@@ -1841,7 +1841,6 @@ void fn_802CC60C(void) {
     lbl_8055FCC0 = next;
     if ((unsigned char)counter == 0)
         *(int *)((char *)root + 0x1C) = KERNEL_GetTimeMs();
-#pragma scheduling on
 }
 
 /* Set the texture-system flag (lbl_8055D07D): zero disables per-entry texture
