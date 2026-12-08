@@ -437,47 +437,48 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void emitWheelTrailEffects(void* arg0, s32 count) {
-    /* For each entry in arg0 array (0x10 stride), when active (arg0+0xC) and a non-zero
-       value from fn_801E7E24() exceeds threshold lbl_80558DC4, scans 4 subslots (0x3C stride)
-       at *arg0 and, if slot enabled and item index 0..7 has handler in lbl_804BCF88 and
-       passes fn_802BF4F0/getWaterSurfaceY check, invokes virtual slot 5 on that handler. */
-    struct Dummy {
+extern "C" void emitWheelTrailEffects(void* carEntries, s32 carCount) {
+    /* Per frame (skipped while paused), for every active car entry (0x10 stride, active flag
+       at +0xC) step the four wheel trails (0x3C stride, enabled flag at +0xA0) of that car:
+       the wheel's terrain handler (terrain index at +0xA8 selects one of the 8 handlers in
+       lbl_804BCF88) is asked to spawn a trail effect when the wheel rides above the water
+       surface. */
+    struct TrailHandler {
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void f3();
         virtual void f4();
-        virtual void invoke(void*, s32);
+        virtual void emit(void*, s32);
     };
-    f32 value;
-    void* obj;
-    s32 off;
-    s32 i;
-    s32 j;
-    value = __fabs(fn_801E7E24());
-    if (!(value <= lbl_80558DC4)) {
-        i = 0;
-        while (i < count) {
-            if (*(u8*)((char*)arg0 + 0xC) != 0) {
-                j = 0;
-                off = 0;
+    f32 frameDelta;
+    void* wheelTrail;
+    s32 wheelOffset;
+    s32 carIndex;
+    s32 wheelIndex;
+    frameDelta = __fabs(fn_801E7E24());
+    if (!(frameDelta <= lbl_80558DC4)) {
+        carIndex = 0;
+        while (carIndex < carCount) {
+            if (*(u8*)((char*)carEntries + 0xC) != 0) {
+                wheelIndex = 0;
+                wheelOffset = 0;
                 do {
-                    obj = (char*)*(void**)arg0 + off;
-                    if (*(u8*)((char*)obj + 0xA0) != 0) {
-                        s32 item = *(s32*)((char*)obj + 0xA8);
-                        if (item >= 0 && item < 8 &&
-                            ((void**)&lbl_804BCF88)[item] != 0 &&
-                            (fn_802BF4F0() == 0 || *(f32*)((char*)obj + 0x80) > getWaterSurfaceY())) {
-                            ((Dummy*)((void**)&lbl_804BCF88)[*(s32*)((char*)obj + 0xA8)])->invoke(arg0, j);
+                    wheelTrail = (char*)*(void**)carEntries + wheelOffset;
+                    if (*(u8*)((char*)wheelTrail + 0xA0) != 0) {
+                        s32 terrainIndex = *(s32*)((char*)wheelTrail + 0xA8);
+                        if (terrainIndex >= 0 && terrainIndex < 8 &&
+                            ((void**)&lbl_804BCF88)[terrainIndex] != 0 &&
+                            (fn_802BF4F0() == 0 || *(f32*)((char*)wheelTrail + 0x80) > getWaterSurfaceY())) {
+                            ((TrailHandler*)((void**)&lbl_804BCF88)[*(s32*)((char*)wheelTrail + 0xA8)])->emit(carEntries, wheelIndex);
                         }
                     }
-                    j++;
-                    off += 0x3C;
-                } while (j < 4);
+                    wheelIndex++;
+                    wheelOffset += 0x3C;
+                } while (wheelIndex < 4);
             }
-            arg0 = (char*)arg0 + 0x10;
-            i++;
+            carEntries = (char*)carEntries + 0x10;
+            carIndex++;
         }
     }
 }
