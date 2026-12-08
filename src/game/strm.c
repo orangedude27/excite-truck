@@ -53,7 +53,6 @@ int findStreamEntryBySector(int sector) {
 
 #pragma scheduling invalid_target
 /* End streaming: clear sStreamActive and log how many of the 0x100 stream entries are in use and how many sectors were consumed. */ void StreamEnd(void) {
-    /* Stop stream loading, clear the active flag, and log the entries used out of 0x100 plus the sectors used. */
     sStreamActive = 0;
     Abend_Log(lbl_8034D7D8, sStreamEntryCount, 0x100, sStreamNextSector);
 }
