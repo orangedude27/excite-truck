@@ -112,7 +112,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* lbl_8055F7DC;
   extern void* lbl_8055F7C4;
   extern void* lbl_8055F7C0;
-  extern void* lbl_8055F7D0;
+  extern void* gVehicleShadowState;
   extern void* lbl_8055F7D8;
   extern void* lbl_8055F7D4;
   extern "C" int drawExhaustTorchMan(int);
@@ -276,7 +276,7 @@ extern "C" void fn_80297FA4(void) {
     /* Release/destroy all active UI animation/state objects and clear their global pointers. */
     if (lbl_8055F7E0) { fn_8028E398(lbl_8055F7E0); lbl_8055F7E0 = 0; }
     if (lbl_8055F7D4) { fn_8029A820(lbl_8055F7D4, 1); lbl_8055F7D4 = 0; }
-    if (lbl_8055F7D0) { if (lbl_8055F7D0) fn_80128668(lbl_8055F7D0); lbl_8055F7D0 = 0; }
+    if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (lbl_8055F7CC) { fn_802998F4(lbl_8055F7CC, 1); lbl_8055F7CC = 0; }
     if (lbl_8055F7C4) { fn_802992C4(lbl_8055F7C4, 1); lbl_8055F7C4 = 0; }
     if (lbl_8055F7C0) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(lbl_8055F7C0, 1); lbl_8055F7C0 = 0; }
@@ -299,8 +299,8 @@ extern "C" void fn_802980A0(void) {
     if (lbl_8055F7CC != 0) {
         ((void (*)(void *))fn_80299988)(lbl_8055F7CC);
     }
-    if (lbl_8055F7D0 != 0) {
-        fn_8029A114(lbl_8055F7D0);
+    if (gVehicleShadowState != 0) {
+        fn_8029A114(gVehicleShadowState);
     }
     if (lbl_8055F7D4 != 0) {
         fn_8029A8B8(lbl_8055F7D4);
@@ -330,7 +330,7 @@ extern "C" void fn_80298160(void) {
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
         if (lbl_8055F7C0 != 0) tickEmitterSlotPool(lbl_8055F7C0);
         if (lbl_8055F7CC != 0) fn_8029998C(lbl_8055F7CC);
-        if (lbl_8055F7D0 != 0) fn_8029A17C(lbl_8055F7D0);
+        if (gVehicleShadowState != 0) fn_8029A17C(gVehicleShadowState);
     }
 }
 
@@ -2793,9 +2793,9 @@ extern "C" void updateRaceEffectEntries(void *arg0, int arg1) {
         int enabled = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xB) ? 1 : 0;
         setRaceEffectEntryEnabled(ctx, obj, enabled);
         updateRaceEffectRecord(lbl_8055F7D8, obj, flag);
-        if (lbl_8055F7D0 != 0) {
+        if (gVehicleShadowState != 0) {
             int enabled2 = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xC) ? 1 : 0;
-            ((void (*)(void *, void *, int))fn_8029A208)(lbl_8055F7D0, obj, enabled2);
+            ((void (*)(void *, void *, int))fn_8029A208)(gVehicleShadowState, obj, enabled2);
         }
         if (lbl_8055F7D4 != 0) {
             ((void (*)(void *, void *, void *, float, float))fn_8029A904)(lbl_8055F7D4, obj, data, temp_f31, *(float *)((char *)arg0 + 8));
