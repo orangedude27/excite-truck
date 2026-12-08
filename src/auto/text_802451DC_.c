@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_80214CB4(int);
-extern int fn_80235380(int);
+extern int releaseArtSet(int);
 extern int fn_80128668(void *);
 extern int fn_80214A9C(int);
 extern int fn_80214AF0(int);
@@ -11,9 +11,9 @@ extern void *lbl_803430E8[];
 extern void *lbl_8055F244;
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
-extern int fn_802C519C(void *);
+extern int releaseImageArt(void *);
 extern void Abend_Log(const char *, ...);
-extern int fn_802328D4(void *);
+extern int releaseFontBlock(void *);
 extern int fn_802451DC(void *, int);
 extern int fn_8024521C(void *, int);
 extern int fn_80216CA8();
@@ -141,8 +141,8 @@ struct Menu {
 
 /* MenuTextContext_release: release the layout images and gText font handles held by a menu drawing context and clear their slots. */
 void fn_802452E4(struct MenuTextContext *context) {
-#define Image_release fn_802C519C
-#define GText_releaseFont fn_802328D4
+#define Image_release releaseImageArt
+#define GText_releaseFont releaseFontBlock
     void *image;
     image = (void *)context->image;
     if (image) Image_release(image);
@@ -811,7 +811,7 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
     runDescriptorUiFlow((int *)frame.args, -0x3E7, -0x3E7, 1);
     frame.state.object = &lbl_803430E8;
     if (frame.state.result != 0)
-        fn_80235380(frame.state.result);
+        releaseArtSet(frame.state.result);
 }
 #pragma scheduling on
 #pragma small_data on
@@ -822,7 +822,7 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
  * releases the owned resource handle at +0x1C, and optionally frees the object. */
 void *fn_80246428(void *object, int shouldDelete) {
 #define UIWidget_vtable lbl_803430E8
-#define UIWidget_releaseResource fn_80235380
+#define UIWidget_releaseResource releaseArtSet
 #define Mem_freeObject fn_80128668
     int ownedResource;
 
