@@ -13841,12 +13841,12 @@ extern "C" const char strFailedToRegistIntrHandlerInter[];
 
 extern "C" const char strFailedToRegistIntrHandlerRemoval[];
 #pragma dont_inline on
-extern "C" s32 sdIntrEvent2Callback(s32 arg0) {
-    u8 rxByte;
+/* SD card-removal interrupt callback (status bit 1): clears the ready flag, re-registers the inter-event handler, caches a pending status byte, clears the busy entry and notifies the user removal callback. */ extern "C" s32 sdIntrEvent2Callback(s32 status) {
+    u8 statusByte;
 
     /* Handle a specific control/event flag: clear state, run pending callback work, and
        optionally deliver a received byte to the registered handler. */
-    if ((arg0 & 2) != 2)
+    if ((status & 2) != 2)
         return 0;
 
     *(volatile s32 *)(VFiPFSD_state + 0x10) = 0;
@@ -13859,8 +13859,8 @@ extern "C" s32 sdIntrEvent2Callback(s32 arg0) {
 
     if (*(volatile s32 *)(VFiPFSD_state + 0xC) != 0) {
         if (*(volatile s8 *)(VFiPFSD_state + 0x14) == 0 &&
-            (*querySdStatusByte)(*(volatile s32 *)(VFiPFSD_state + 0xC), &rxByte, 1) == 1)
-            *(volatile u8 *)(VFiPFSD_state + 0x14) = rxByte;
+            (*querySdStatusByte)(*(volatile s32 *)(VFiPFSD_state + 0xC), &statusByte, 1) == 1)
+            *(volatile u8 *)(VFiPFSD_state + 0x14) = statusByte;
         clearEntryBusyAndNotify((void *)*(volatile s32 *)(VFiPFSD_state + 0xC));
         if (*(volatile s8 *)(VFiPFSD_state + 0x14) != 0 && sdCardStatusCallback2 != 0)
             ((void (*)(s8))sdCardStatusCallback2)(*(volatile s8 *)(VFiPFSD_state + 0x14));
