@@ -851,7 +851,7 @@ extern char lbl_8034B940[];
 // of the array, which no caller may use.
 int allocateTextureSlot(void) {
     int index = 1;                    /* slot 0 is reserved */
-    int freeSlot = -1;                  /* slot number, -1 while none is free */
+    int freeSlot = -1;                 /* slot number, -1 while none is free */
     int group;
     unsigned char *groupStart = (unsigned char *)textureSlots + texSlotSize;
     for (group = 0; group < texSlotGroups; group++) {
