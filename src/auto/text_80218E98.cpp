@@ -32,6 +32,7 @@ extern "C" f64 lbl_805634B8;
 extern "C" char lbl_8033DAD8[];
 extern "C" s32 fn_80129D90(s32, s32, s32);
 extern "C" s32 getLocalizedText(void *);
+extern "C" s32 fontGlyphHeight(void *);
 extern "C" void fn_80224DDC(void *, f32, f32, f32);
 extern f32 lbl_805634E0;
 extern "C" s32 lbl_80490920[];
@@ -118,7 +119,7 @@ extern "C" s32 stricmp(const char *, const char *);
 // the string in pixels; fontLineHeight is the font's full line height.
 extern "C" s32 fontStringWidth(s32 font, s32 str);
 extern "C" s32 fontLineHeight(s32 font);
-extern "C" void fn_802328D4(void *);
+extern "C" void releaseFontBlock(void *);
 extern "C" f32 getFrameDeltaTime(void);
 extern "C" void fn_80228AEC(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
@@ -600,7 +601,7 @@ extern "C" void updateWidgetFadeTimers(void *);
 #pragma small_data off
 extern "C" char lbl_8033F548[];
 #pragma pop
-extern "C" void fn_802C519C(void *);
+extern "C" void releaseImageArt(void *);
 extern "C" s32 fn_80128668(void *);
 extern "C" void *lbl_8033EDC8[];
 extern "C" void *lbl_8033ED44[];
@@ -1328,7 +1329,7 @@ extern "C" void *fn_80219E44(void *obj, s32 shouldDelete) {
         case 4:
         case 5:
             if (*(void **)((u8 *)obj + 0x248) != 0)
-                fn_802328D4(*(void **)((u8 *)obj + 0x248));
+                releaseFontBlock(*(void **)((u8 *)obj + 0x248));
             break;
         }
         *(void **)((u8 *)obj + 0x248) = 0;
@@ -2284,7 +2285,7 @@ extern "C" void *fn_8021BBA0(void *object, s32 shouldDelete) {
         {
             void *ownedPtr = *(void **)((u8 *)object + 0x258);
             if (ownedPtr != 0) {
-                fn_802C519C(ownedPtr);
+                releaseImageArt(ownedPtr);
             }
         }
         fn_8021915C(object, 0);
@@ -2902,7 +2903,7 @@ extern "C" void *fn_8021CA0C(void *obj, s32 x, s32 y, s32 w, s32 h, void *resour
     return obj;
 }
 
-extern "C" void fn_802C519C(void *);
+extern "C" void releaseImageArt(void *);
 extern "C" s32 fn_80128668(void *);
 /* Deleting destructor of the slider/tab widget fn_8021CA0C builds: restore its vtable,
  * release the two images it loaded, run the base Widget destructor and, when the deleting
@@ -2919,7 +2920,7 @@ extern "C" void *fn_8021CAD4(void *self, s32 deletingFlag) {
         void *tabImage;    /* +0x250 HGTab.img */
     };
     #define Slider_vtable lbl_8033ED44
-    #define Image_release fn_802C519C
+    #define Image_release releaseImageArt
 
     if (self != NULL) {
         ((SliderWidget *)self)->vtable = Slider_vtable;
@@ -4136,9 +4137,9 @@ extern "C" char lbl_8033E988[];
 extern "C" void *fn_8021EB9C(void *self, s32 deletingFlag) {
     if (self != 0) {
         *(void **)self = lbl_8033E988;
-        fn_802C519C(*(void **)((u8 *)self + 0xA5C));
+        releaseImageArt(*(void **)((u8 *)self + 0xA5C));
         if (*(void **)((u8 *)self + 0xA60) != 0)
-            fn_802C519C(*(void **)((u8 *)self + 0xA60));
+            releaseImageArt(*(void **)((u8 *)self + 0xA60));
         fn_8021915C(self, 0);
         if (deletingFlag > 0)
             fn_80128668(self);
@@ -4869,7 +4870,7 @@ extern "C" u8 lbl_8033E7F4[];
 extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv_8022003C(void* self, s32 shouldDelete) {
     if (self != 0) {
         *(void**)self = lbl_8033E7F4;
-        fn_802C519C(*(void**)((u8*)self + 0x254));
+        releaseImageArt(*(void**)((u8*)self + 0x254));
         fn_8021915C(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
@@ -5104,7 +5105,7 @@ extern "C" void *fn_80220874(void *self, s32 deletingFlag) {
         s32 maxValue;     /* +0x254 one past the highest */
     };
     #define SliderBar_vtable lbl_8033E668
-    #define Image_release    fn_802C519C
+    #define Image_release    releaseImageArt
 
     if (self != NULL) {
         ((SliderBarWidget *)self)->vtable = SliderBar_vtable;
@@ -5983,7 +5984,7 @@ extern "C" void *fn_802224B4(void *self, s32 value25C, s32 x, s32 y,
     return self;
 }
 #pragma scheduling invalid_target
-extern "C" void fn_802328D4(void*);
+extern "C" void releaseFontBlock(void*);
 extern "C" s32 lbl_8033F9E0[];
 extern "C" s32 loadFontTexture(s32);
 #pragma scheduling invalid_target
@@ -6013,7 +6014,7 @@ extern "C" void *fn_80222530(void *self, const char *fontName, const char *text)
 extern "C" void* __dt__14CollisionSpaceFv_80222584(void* self, s32 shouldDelete) {
     if (self != 0) {
         *(void**)self = &lbl_8033F9E0;
-        fn_802328D4(((void**)self)[1]);
+        releaseFontBlock(((void**)self)[1]);
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(self);
         }
@@ -6117,7 +6118,7 @@ extern "C" int lbl_8033F998[];
 extern "C" void* __dt__14CollisionSpaceFv_80222998(void* this_, s32 flag) {
     if (this_ != 0) {
         *(void**)this_ = &lbl_8033F998;
-        fn_802C519C(((void**)this_)[1]);
+        releaseImageArt(((void**)this_)[1]);
         if (flag > 0) {
             ((s32 (*)(void*))fn_80128668)(this_);
         }
@@ -6225,11 +6226,11 @@ extern "C" void *fn_80222BDC(void *resource, void *params, s32 resourceId) {
 #pragma pop
 extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80222C8C(void *arg0, s32 arg1) {
     /* Deleting destructor for the object using vtable lbl_8033E560: reset the
-       vtable, destroy the owned object at +0x248 (fn_802328D4), run the base
+       vtable, destroy the owned object at +0x248 (releaseFontBlock), run the base
        destructor (fn_8021915C), and delete if arg1 > 0. */
     if (arg0 != 0) {
         *(void **)arg0 = lbl_8033E560;
-        fn_802328D4((void *)*(s32 *)((u8 *)arg0 + 0x248));
+        releaseFontBlock((void *)*(s32 *)((u8 *)arg0 + 0x248));
         fn_8021915C(arg0, 0);
         if (arg1 > 0) fn_80128668(arg0);
     }
@@ -6473,7 +6474,7 @@ next:
  * destructor and frees the object when called through delete. */
 extern "C" void *fn_80223208(void *self, unsigned int deletingFlag) {
     #define TextWidgetVTable lbl_8033E4DC /* this widget's vtable */
-    #define ReleaseFontBlock fn_802328D4  /* gText: drop a loaded font block */
+    #define ReleaseFontBlock releaseFontBlock  /* gText: drop a loaded font block */
     #define WidgetBaseDtor fn_8021915C    /* the widget base class destructor */
     #define HeapFree fn_80128668          /* operator delete */
     if (self != 0) {
@@ -6869,7 +6870,7 @@ extern "C" void *fn_80223B94(void *self, s32 deleting) {
         void *ownedPtr = *(void **)((u8 *)self + 0x250);
         *(void **)self = lbl_8033E3D4;
         if (ownedPtr != 0)
-            fn_802C519C(ownedPtr);
+            releaseImageArt(ownedPtr);
         *(void **)((u8 *)self + 0x250) = 0;
         fn_8022EE98(*(void **)((u8 *)self + 0x260));
         fn_8021915C(self, 0);
@@ -7123,7 +7124,7 @@ extern "C" void *fn_802242A4(void *self, s32 deleteFlag) {
         ownedResource = *(s32 *)((u8 *)self + 0x254);
         *(void ***)self = lbl_8033E2CC;
         if (ownedResource)
-            fn_802C519C((void *)ownedResource);
+            releaseImageArt((void *)ownedResource);
         *(s32 *)((u8 *)self + 0x254) = 0;
         fn_8021915C(self, 0);
         if (deleteFlag > 0)
@@ -7204,7 +7205,7 @@ extern "C" void *fn_802244C8(void *self, s32 shouldDelete) {
         void *ownedPtr = *(void **)((u8 *)self + 0x280);
         *(void **)self = lbl_8033E248;
         if (ownedPtr != 0)
-            fn_802C519C(ownedPtr);
+            releaseImageArt(ownedPtr);
         *(void **)((u8 *)self + 0x280) = 0;
         fn_8022EE98(*(void **)((u8 *)self + 0x288));
         fn_8022EE98(*(void **)((u8 *)self + 0x284));
@@ -7477,7 +7478,7 @@ extern "C" void *fn_80224D40(void *obj, s32 deleteFlags) {
             fn_8022EE98(*(void **)((u8 *)obj + 0x29C));
         }
 
-        fn_802328D4(*(void **)((u8 *)obj + 0x248));
+        releaseFontBlock(*(void **)((u8 *)obj + 0x248));
         *(s32 *)((u8 *)obj + 0x248) = 0;
 
         char *nameDst = (char *)obj + 0x259;
@@ -7790,7 +7791,7 @@ extern "C" void *fn_80225828(void *self, s32 deleting) {
         void *fontRes = list->fontRes;
         list->rows = 0;
         if (fontRes != 0) {
-            fn_802328D4(fontRes);
+            releaseFontBlock(fontRes);
         }
         list->fontRes = 0;
         list->rowTable = 0;
@@ -8356,7 +8357,7 @@ extern "C" void *fn_80226AD0(void *arg0, s32 arg1) {
 
         void *resource244 = *(void **)((u8 *)arg0 + 0x244);
         if (resource244 != 0)
-            fn_802C519C(resource244);
+            releaseImageArt(resource244);
         *(volatile u32 *)((u8 *)arg0 + 0x244) = 0;
 
         register void *self = arg0;
@@ -8911,7 +8912,7 @@ extern "C" void *fn_80227F5C(void *obj, s32 shouldFree) {
         s32 resource0 = *(s32 *)((u8 *)obj + 0x250);
         *(void **)obj = lbl_8033DF30;
         if (resource0 != 0) {
-            fn_802328D4((void *)resource0);
+            releaseFontBlock((void *)resource0);
         }
         s32 resource1 = *(s32 *)((u8 *)obj + 0x254);
         *(s32 *)((u8 *)obj + 0x250) = 0;
@@ -9961,7 +9962,7 @@ extern "C" void fn_802299FC(void *arg0) {
 
 extern "C" void *lbl_8033DF30[];
 extern "C" void *lbl_8033DEAC[];
-extern "C" void fn_802328D4(void *);
+extern "C" void releaseFontBlock(void *);
 extern "C" void fn_80227C9C(s32, f32, f32, f32, f32);
 extern "C" f64 lbl_805634B8;
 extern "C" void fn_80229A94(void *self) {
@@ -10306,7 +10307,7 @@ extern "C" s32 fn_80229F60(void *widget) {
  * widget when deletingFlag > 0. */
 extern "C" void *fn_80229F78(void *self, s32 deletingFlag) {
     #define Slider_vtable lbl_8033E878
-    #define Image_release fn_802C519C
+    #define Image_release releaseImageArt
 
     if (self != NULL) {
         *(void **)self = Slider_vtable;
@@ -10372,7 +10373,7 @@ extern "C" void *fn_8022A054(void *self, s32 deletingFlag) {
         void *thumbImage; /* +0x24C vthumb.img (mode 0) or hthumb.img (mode 1) */
     };
     #define ScrollBar_vtable lbl_8033E770
-    #define Image_release    fn_802C519C
+    #define Image_release    releaseImageArt
 
     if (self != NULL) {
         ((ScrollBarWidget *)self)->vtable = ScrollBar_vtable;
