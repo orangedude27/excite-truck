@@ -562,3 +562,4 @@ void fn_801E44F4(const void *mat, void *color, float xScale, float yScale, float
     scaled[8] = m[0x08] * zScale;
     fn_801E370C(scaled, (int)color, (int)color);
 }
+
