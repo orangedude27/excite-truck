@@ -270,7 +270,7 @@ extern "C" void fn_8028A784(void) {
     extern s32 fn_8028B93C(const f32 *);
     extern void fn_8028B4CC(void), fn_8028AD78(void);
     extern void fn_802976DC(s32);
-    extern void *fn_8028C8C0(void *, s32);
+    extern void *destroyEffectObject(void *, s32);
     extern s32 fn_8028BC1C(s32, s32);
     void *object;
 
@@ -286,7 +286,7 @@ extern "C" void fn_8028A784(void) {
     object = effectEmitter;
     if (object) ((Obj *)object)->v0(1);
     effectEmitter = 0;
-    fn_8028C8C0((void *)glassShardSystem, 1);
+    destroyEffectObject((void *)glassShardSystem, 1);
     glassShardSystem = 0;
     fn_8028BC1C(shortSparkSystem, 1);
     shortSparkSystem = 0;
@@ -1391,15 +1391,15 @@ extern char lbl_80348C40[];
 extern f64 lbl_805643C8;
 extern void fn_8028C8BC(void);
 /* Destroys an owned effect object: releases its texture handle at +0xC, frees its owned buffer stored at +0 (allocated with a 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
-void *fn_8028C8C0(void *arg0, s32 arg1) {
+void *destroyEffectObject(void *object, s32 shouldDelete) {
     s32 ownedBuffer;
-    if (arg0 != 0) {
-        fn_802CAC54(((s32 *)arg0)[3]);
-        ownedBuffer = *(s32 *)arg0;
+    if (object != 0) {
+        fn_802CAC54(((s32 *)object)[3]);
+        ownedBuffer = *(s32 *)object;
         if (ownedBuffer != 0) fn_80128670(ownedBuffer - 0x10);
-        if (arg1 > 0) ((s32 (*)(void *))fn_80128668)(arg0);
+        if (shouldDelete > 0) ((s32 (*)(void *))fn_80128668)(object);
     }
-    return arg0;
+    return object;
 }
 
 /* Empty the rotating 3-D trail emitter: reset its live entry count to zero. */
