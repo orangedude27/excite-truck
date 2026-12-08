@@ -22,7 +22,7 @@ extern "C" void *fn_80145FEC(void *, const char *, s32);
 extern "C" void *fn_801460F8(void *, const char *, s32);
 extern "C" void *fn_80146204(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
-extern "C" void fn_8014647C(void *);
+extern "C" void clearGartSetEntry(void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
 extern "C" {
 __declspec(section ".sdata") extern char lbl_80559E48[];
@@ -1033,7 +1033,7 @@ extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32
     if (result != 0) {
         void *arena = operatorNewArray(size * 0xC + 0x10, lbl_80559E48);
         result->data = ((void *(*)(void *, void *, void *, s32, s32))fn_8002F37C)(
-            arena, (void *)fn_8014647C,
+            arena, (void *)clearGartSetEntry,
             (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C, 0xC, size);
         result->size = size;
         result->count = 0;
@@ -1074,8 +1074,8 @@ extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *cacheTable, s
     return cacheTable;
 }
 
-extern "C" void fn_8014647C(void *);
-extern "C" void fn_8014647C(void *entry) {
+extern "C" void clearGartSetEntry(void *);
+extern "C" void clearGartSetEntry(void *entry) {
     /* Zero one 0xC-byte "gart_set" table entry (name, resource_name, resource) before it is filled. */
     struct GArtSetEntry {
         void *name;
