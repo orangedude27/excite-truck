@@ -1365,14 +1365,14 @@ void fn_80250108(void *arg0) {
 extern double fn_8002EFB4(double, double);
 extern double fabs(double);
 extern double lbl_80563978;
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" s32 fn_80250204(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
     typedef signed char s8;
-    extern f32 lbl_80558DC4;
+    extern f32 s_floatEpsilon;
     extern void suppressUiKeySound(void);
     extern s32 fn_80214D50(s32);
 
@@ -1844,7 +1844,7 @@ copy_c127_continue: ;
             temp_r3_25 = (u8 *)M2C_FIELD(arg0, u8 *, 0x18) + (temp_r22 * 0xC);
             abs_value = __fabs(M2C_FIELD(temp_r3_25, f32, 8));
             remainder = fn_8002EFB4(abs_value, lbl_80563978);
-            compare_result = __fabs(remainder) <= M2C_FIELD(&lbl_80558DC4, f32, 0);
+            compare_result = __fabs(remainder) <= M2C_FIELD(&s_floatEpsilon, f32, 0);
             if (compare_result != 0) {
                 var_r3 = 0;
                 if (((s32) M2C_FIELD(temp_r21, u8, 8) == 0) && ((s32) temp_r23_2 != 0)) {
@@ -2464,7 +2464,7 @@ extern void *operatorNew(u32, void *);
 extern void *operatorNewArray(s32, void *);
 extern void initLocalizedMessage(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern char lbl_8055C0E0[];
 extern char lbl_80344378[], lbl_80344384[], lbl_80344690[], lbl_803443B0[];
 typedef struct InitTail {
@@ -2763,7 +2763,7 @@ copy7_end: ;
         f32 tmp = M2C_FIELD(arg0, f32, 0x194) - getFrameDeltaTime();
         f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
         M2C_FIELD(arg0, f32, 0x194) = lim;
-        if ((f32)__fabs((double)lim) <= lbl_80558DC4) {
+        if ((f32)__fabs((double)lim) <= s_floatEpsilon) {
             fn_80214AF0(0x1F);
         }
     }
@@ -2771,7 +2771,7 @@ copy7_end: ;
         f32 tmp = M2C_FIELD(arg0, f32, 0x198) - getFrameDeltaTime();
         f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
         M2C_FIELD(arg0, f32, 0x198) = lim;
-        if ((f32)__fabs((double)lim) <= lbl_80558DC4) {
+        if ((f32)__fabs((double)lim) <= s_floatEpsilon) {
             fn_80214AF0(0x1F);
         }
     }
@@ -2787,7 +2787,7 @@ s32 fn_80252238(void *object, s32 inputCode) {
     /* On confirm input (13), close this selector with result 0 and report handled if either decaying value has settled to ~0. */
     #define valueA       (*(f32 *)((char *)object + 0x194))
     #define valueB       (*(f32 *)((char *)object + 0x198))
-    #define restEpsilon  lbl_80558DC4
+    #define restEpsilon  s_floatEpsilon
     #define requestClose fn_80221F94
 
     if (inputCode == 13 &&

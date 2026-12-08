@@ -6,7 +6,7 @@ struct VObj_8017D93C { virtual void d0(int); };
 #pragma cplusplus reset
 
 #pragma small_data off
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 #pragma small_data on
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -830,7 +830,7 @@ void fn_8017E764(void *arg0, int arg1)
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
   float delta = lbl_8055E460 - ((0, lbl_80561BF4));
-  if (((float) __fabs((0, (double) delta))) <= lbl_80558DC4)
+  if (((float) __fabs((0, (double) delta))) <= s_floatEpsilon)
   {
     struct Rot { float m[9]; };
     struct Pos { float p[3]; };

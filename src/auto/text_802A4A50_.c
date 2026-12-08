@@ -146,7 +146,7 @@ static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
     }
 }
 extern f32 __fabsf(f32);
-extern char lbl_80558DC4[];
+extern char s_floatEpsilon[];
 extern f32 lbl_80564854;
 extern s32 sScreenWidth, sScreenHeight;
 void fn_802A5A90(void);
@@ -284,7 +284,7 @@ void fn_802A4D08(void) {
     }
 
     fadeValue = *(f32 *)((u8 *)fn_801E7E34() + 0xDC);
-    if (!((f32)__fabs((double)fadeValue) <= *(f32 *)(void *)&lbl_80558DC4)) {
+    if (!((f32)__fabs((double)fadeValue) <= *(f32 *)(void *)&s_floatEpsilon)) {
         scaledAlpha = (s32)(lbl_80564850 * (lbl_80564854 * fadeValue));
         nonnegativeAlpha = scaledAlpha & ((-scaledAlpha & ~scaledAlpha) >> 31);
         alpha = 0xFF;
@@ -312,7 +312,7 @@ typedef struct SnowLayer {
 
 /* Constants of the snow pass; the game keeps the floats in the small-data pool. */
 #define SNOW_LAYER_SIZE 0xE0                   /* bytes per weather entry */
-#define FLOAT_EPSILON (*(f32 *)lbl_80558DC4)   /* 2^-15: |x| at or below this counts as zero */
+#define FLOAT_EPSILON (*(f32 *)s_floatEpsilon)   /* 2^-15: |x| at or below this counts as zero */
 #define FADE_TO_ALPHA lbl_80564854             /* 255.0f: 0..1 fade -> 8-bit alpha */
 #define FLOAT_ZERO lbl_80564858                /* 0.0f */
 #define FLOAT_ONE lbl_8056485C                 /* 1.0f */
@@ -607,7 +607,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     f32 mag;
     f32 *mat;
     s32 j;
-    if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&lbl_80558DC4 || !lbl_8055F894) {
+    if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&s_floatEpsilon || !lbl_8055F894) {
         return;
     }
     base = (u8 *)lbl_8055F88C;
@@ -1110,7 +1110,7 @@ void fn_802A6408(void *self) {
     /* If fn_802A4AD4 returns non-zero, randomize this object's X/Z offsets (+0x14, +0x18) in [lbl_805648A4, lbl_805648A8]. */
     f32 value = ((f32 (*)(void))fn_802A4AD4)();
     f32 abs = (f32)__fabs((double)value);
-    if (!(abs <= *(f32 *)(void *)&lbl_80558DC4)) {
+    if (!(abs <= *(f32 *)(void *)&s_floatEpsilon)) {
         *(f32 *)((u8 *)self + 0x14) = randFloatBetween(lbl_805648A4, lbl_805648A8);
         *(f32 *)((u8 *)self + 0x18) = randFloatBetween(lbl_805648A4, lbl_805648A8);
     }
@@ -1935,7 +1935,7 @@ void fn_802A775C(void *arg0)
   {
     f29 = obj->unk38 * (lbl_8056485C - (((f32) mslSqrt(distSq)) / obj->radius));
   }
-  if (((unsigned int) ((*((f32 *) ((void *) (&lbl_80558DC4)))) >= ((f32) __fabs(f29)))) != ((unsigned int) ((*((f32 *) ((void *) (&lbl_80558DC4)))) >= ((f32) __fabs(obj->unk3C)))))
+  if (((unsigned int) ((*((f32 *) ((void *) (&s_floatEpsilon)))) >= ((f32) __fabs(f29)))) != ((unsigned int) ((*((f32 *) ((void *) (&s_floatEpsilon)))) >= ((f32) __fabs(obj->unk3C)))))
   {
     new_var2 = obj;
     fn_802C990C(new_var2->unk34);

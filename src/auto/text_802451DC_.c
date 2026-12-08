@@ -103,7 +103,7 @@ extern int KERNEL_GetTimeMs(void);
 extern double sin(double);
 extern void gxDrawPictureAt(int, int, float, float, float);
 extern void fn_802337A0(int, int, int, void *, void *, float, float, float, float, float, ...);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern char lbl_8055BE60, lbl_8055BE64;
 extern void DrawList_beginFrame(void);
 extern void DrawList_setViewport(int, int, int, int);
@@ -477,7 +477,7 @@ void fn_8024590C(int *a, int *b)
   }
 
   f = ((float *) b)[2];
-  if (!(((float) __fabs(f)) <= lbl_80558DC4[0]))
+  if (!(((float) __fabs(f)) <= s_floatEpsilon[0]))
   {
     strcpy(tail, &lbl_8055BE60);
     for (i = 0; i < ((int) (lbl_80563888 * f)); i++)

@@ -81,7 +81,7 @@ void fn_80221F94(void *, s32);
 #pragma small_data off
 extern float lbl_805638CC;
 #pragma pop
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -1609,7 +1609,7 @@ void fn_80248C0C(void *obj) {
         *timer -= getFrameDeltaTime();
         fn_80214AF0(0x1E);
     }
-    if (*timer < lbl_80558DC4[0]) {
+    if (*timer < s_floatEpsilon[0]) {
         fn_80221F94(obj, 0);
     }
 }

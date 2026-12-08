@@ -157,11 +157,11 @@ void fn_80288A70(void) {}
 
 extern float readFrameTime(void);
 extern int lbl_8055F6D8, lbl_8055F6DC, lbl_8055F6E4;
-extern float lbl_80558DC4, lbl_80564270;
+extern float s_floatEpsilon, lbl_80564270;
 extern int fn_80288BF0(int, int, int);
 extern int fn_80289558(int, int);
 extern void fn_80289FC4(int **, int, int);
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -176,7 +176,7 @@ void fn_80288A74(void **entries, int count) {
 
     /* For each entry whose flag is set and value is below the threshold, notify subsystems. */
     magnitude = __fabs(readFrameTime());
-    if (!(magnitude <= lbl_80558DC4)) {
+    if (!(magnitude <= s_floatEpsilon)) {
         threshold = lbl_80564270;
         baseEntry = entries;
         entry = entries;

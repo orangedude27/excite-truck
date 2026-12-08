@@ -11,7 +11,7 @@ extern float lbl_8055F398;
 extern float lbl_80563AEC;
 extern float lbl_80563AF0;
 __declspec(section ".sdata2") extern double lbl_80563B00;
-__declspec(section ".rodata") extern float lbl_80558DC4;
+__declspec(section ".rodata") extern float s_floatEpsilon;
 __declspec(section ".sdata") extern unsigned char lbl_8055C380[];
 extern unsigned char lbl_8055F67C;
 
@@ -908,7 +908,7 @@ void fn_8025A204(void) {
         }
         state.difference = (firstResult != getAchievementLevel(state.object, state.selected));
         state.number = (float)(int)state.selected;
-        current = (int)(state.number + lbl_80558DC4);
+        current = (int)(state.number + s_floatEpsilon);
         fn_80130FCC(state.shortText, 0x14, current);
         firstResult = 1;
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
@@ -1019,7 +1019,7 @@ void fn_8025A50C(void) {
         }
         state.difference = (firstResult != secondResult);
         state.number = (float)(int)state.selected;
-        current = (int)(state.number + lbl_80558DC4);
+        current = (int)(state.number + s_floatEpsilon);
         fn_80130FCC(state.shortText, 0x14, current);
         changed = 1;
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
@@ -1779,7 +1779,7 @@ extern char lbl_80344E20[];
     // The row starts at its start value rather than counting up to it from zero.
     start = (float)row->startValue;
     row->progress = start;
-    value = (int)(start + lbl_80558DC4);  // 2^-23 bias, then truncate
+    value = (int)(start + s_floatEpsilon);  // 2^-23 bias, then truncate
     fn_80130FCC(row->progressText, 0x14, value);
     // A results-screen row keeps its threshold name hidden until it is finished.
     showName = 1;
@@ -1935,7 +1935,7 @@ shown_done:;
         row->progress = amount;
     }
     wasDone = row->done;
-    row->done = (int)(row->progress + lbl_80558DC4) < row->goal;
+    row->done = (int)(row->progress + s_floatEpsilon) < row->goal;
     row->timer += getFrameDeltaTime();
     if (row->done) {
         // Still counting: keep the banner filled to the shared progress.
@@ -1956,7 +1956,7 @@ shown_done:;
         fn_80236958(ctx + 0x464);
         requestFade(row->soundId);
     }
-    value = (int)(row->progress + lbl_80558DC4);
+    value = (int)(row->progress + s_floatEpsilon);
     fn_80130FCC(row->progressText, 0x14, value);
     // A results-screen row only shows its threshold name once it is finished.
     showName = 1;

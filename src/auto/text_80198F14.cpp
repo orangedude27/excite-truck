@@ -81,7 +81,7 @@ public:
 };
 
 #pragma opt_tail_call on
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern f32 lbl_805622DC;
 extern f32 lbl_805622E8;
 extern f32 lbl_805622E0;
@@ -1223,7 +1223,7 @@ extern "C" s32 fn_8019AA34(void *obj, void *pos, void *other, void *otherPos, s3
     s32 result = 0;
     if (adx < sum && (f32)__fabs((f64)dz) < sum && (f32)__fabs((f64)dy) < sum) {
         f32 length = PSVECMag(&delta);
-        if (!((f32)__fabs((f64)length) <= lbl_80558DC4)) {
+        if (!((f32)__fabs((f64)length) <= s_floatEpsilon)) {
             f32 depth = otherRadius + (-length + radius);
             if (depth > lbl_805622D0) {
                 f32 scale = lbl_805622E0 / length;
@@ -1346,7 +1346,7 @@ extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
     f32 mag = (f32) mslSqrt((local.x * local.x) + (local.y * local.y));
     f64 temp4;
     temp4 = (f64) mag;
-    if (((f32) __fabs(temp4)) > lbl_80558DC4)
+    if (((f32) __fabs(temp4)) > s_floatEpsilon)
     {
       f32 radius = *((f32 *) (((u8 *) objB) + 0x24));
       f32 depth = farg0 + ((-mag) + radius);
@@ -2080,7 +2080,7 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
         t1 = PSVECDotProduct(&bAxis, &db);
     } else {
         f32 tmp;
-        if ((f32)__fabs((f64)den) <= lbl_80558DC4) return 0;
+        if ((f32)__fabs((f64)den) <= s_floatEpsilon) return 0;
         tmp = cross.y * diff.z - diff.y * cross.z;
         t0 = (cross.x * (diff.y * bAxis.z - bAxis.y * diff.z) + diff.x * (bAxis.y * cross.z - cross.y * bAxis.z) + bAxis.x * tmp) / den;
         t1 = (cross.x * (diff.y * aAxis.z - aAxis.y * diff.z) + diff.x * (aAxis.y * cross.z - cross.y * aAxis.z) + aAxis.x * tmp) / den;
@@ -2100,7 +2100,7 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
         f32 dist = PSVECMag(&delta);
         f32 depth;
         f32 scale;
-        if ((f32)__fabs((f64)dist) <= lbl_80558DC4) return 0;
+        if ((f32)__fabs((f64)dist) <= s_floatEpsilon) return 0;
         depth = *(f32*)((u8*)arg0 + 0x24) + *(f32*)((u8*)arg1 + 0x24) - dist;
         if (depth < lbl_805622D0) return 0;
         scale = lbl_805622DC / dist;
@@ -2330,7 +2330,7 @@ extern "C" f32 fn_8019DF88(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *ar
 
 extern "C" s32 fn_8019E1F4(f32* minT, f32* maxT, f32 origin, f32 dir, f32 extent) {
     /* Clip a ray parameter interval against one axis-aligned slab; updates [*minT, *maxT] and returns nonzero if it remains valid. */
-    if ((f32)__fabs(dir) <= lbl_80558DC4) {
+    if ((f32)__fabs(dir) <= s_floatEpsilon) {
         if (origin < -extent) goto ret0;
         if (!(origin > extent)) goto ret1;
 ret0:

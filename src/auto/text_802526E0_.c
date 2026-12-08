@@ -1,7 +1,7 @@
 #include <revolution/MTX/mtxtypes.h>
 #include "types.h"
 extern f32 lbl_805639DC, lbl_805639E4, lbl_805639E0;
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern f32 mslSqrt(f32);
 extern f32 PSVECDotProduct(void *, void *);
 typedef struct { f32 x, y, z, w; } Vec4_80252;
@@ -94,7 +94,7 @@ void fn_8025280C(void *arg0,f32 amount) {
         direction.x=1.0f; direction.y=0.0f;
     }
     len=(f32)((f64 (*)(f64))mslSqrt)(direction.x*direction.x+direction.y*direction.y);
-    if (!((f32)__fabs(len)<=lbl_80558DC4[0])) {
+    if (!((f32)__fabs(len)<=s_floatEpsilon[0])) {
         scale=325.0f/len;
         direction.x*=scale; direction.y*=scale;
     }
@@ -113,7 +113,7 @@ void fn_8025280C(void *arg0,f32 amount) {
         perpendicular.y=tmp;
     }
     len=(f32)((f64 (*)(f64))mslSqrt)(perpendicular.x*perpendicular.x+perpendicular.y*perpendicular.y);
-    if (!((f32)__fabs(len)<=lbl_80558DC4[0])) {
+    if (!((f32)__fabs(len)<=s_floatEpsilon[0])) {
         scale=amount/len;
         perpendicular.x*=scale; perpendicular.y*=scale;
     }

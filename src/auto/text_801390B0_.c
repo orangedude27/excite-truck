@@ -69,7 +69,7 @@ int fn_801392F8(void *vehicle) {
 
 extern char lbl_8032BFB8[];
 extern char lbl_8032BFC8[];
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern int lbl_8055E4D0;
 extern float lbl_805613E0;
 extern float lbl_805613F0;
@@ -114,8 +114,8 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     v[8] = v[10] + v[0];
     v[9] = v[11] + v[1];
     ip = fn_801E8718(fn_801392F8((void *)getRegisteredObject(arg2)));
-    if (lbl_80558DC4 <= (float)__fabs((double)*(float *)(ip + 0x18)) ||
-        lbl_80558DC4 <= (float)__fabs((double)*(float *)(ip + 0x20))) {
+    if (s_floatEpsilon <= (float)__fabs((double)*(float *)(ip + 0x18)) ||
+        s_floatEpsilon <= (float)__fabs((double)*(float *)(ip + 0x20))) {
         float temp;
         temp = *(float *)(ip + 0x18);
         ex = temp;
@@ -192,7 +192,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
                     f21 = f25 + cl1 * f31;
                     if (mag > farg0) {
                         t4 = PSVECMag((void *)&v[12]);
-                        if (lbl_80558DC4 < (float)__fabs((double)t4)) {
+                        if (s_floatEpsilon < (float)__fabs((double)t4)) {
                             k = farg0 / t4;
                             v[12] *= k;
                             v[13] *= k;

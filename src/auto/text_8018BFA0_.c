@@ -784,7 +784,7 @@ void fn_8018CB3C(char *arg0) {
 
 extern float lbl_80561FC8, lbl_80561FCC, lbl_80561FD8, lbl_80561FDC, lbl_80561FE0, lbl_80561FE4, lbl_80561FE8, lbl_8055E460;
 extern float lbl_80561FD0, lbl_80561FD4;
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 #pragma scheduling 603
 void fn_8018DA5C(char *arg0, char *arg1)
 {
@@ -884,7 +884,7 @@ void fn_8018DA5C(char *arg0, char *arg1)
       {
         int index = (*((int *) (((char *) arg1) + 0xa78)))++;
         char *dest = (arg1 + (index * 0x34)) + 0xa7c;
-        if (((float) fabs(blend - one)) <= lbl_80558DC4)
+        if (((float) fabs(blend - one)) <= s_floatEpsilon)
         {
           ((Transform8018 *) dest)->rot = ((Transform8018 *) (((char *) entry) + 0x18))->rot;
           ((Transform8018 *) dest)->pos = ((Transform8018 *) (((char *) entry) + 0x18))->pos;
@@ -1137,7 +1137,7 @@ void fn_8018F76C(void *, int);                   /* extern */
 int fn_801B8610(int, int);                      /* extern */
 void fn_801BF2A4(void *, int, float *, void *, void *, int, void *, float, float, float); /* extern */
 void Abend_Log(void *, int);                   /* extern */
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern float lbl_8055A460;
 extern float lbl_80561F98;
 extern float lbl_80561FC4;
@@ -1166,7 +1166,7 @@ extern float lbl_80562034;
 void fn_8018E3EC(char *arg0, float *arg1, void *arg2, int arg3, int arg4, int arg5, int arg_sp0) {
     extern float __fabsf(float);
 extern float lbl_80561FE8;
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern float lbl_8055A460;
 extern float lbl_80561F74;
 extern float lbl_80561F88;
@@ -1369,12 +1369,12 @@ extern float lbl_80562034;
     M2C_FIELD(arg0, float *, 0x26F8) = (float) (M2C_FIELD(arg0, float *, 0x26F8) + temp_f1);
     if (fn_80189BDC(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6) != 0) {
         0;
-        if ((__fabsf(M2C_FIELD(arg0, float *, 0x2690)) <= lbl_80558DC4) && (((M2C_FIELD(arg0, float *, 0x4C) < lbl_80561F74) && (arg5 != 0x6D)) || (arg5 == 0x3E7))) {
+        if ((__fabsf(M2C_FIELD(arg0, float *, 0x2690)) <= s_floatEpsilon) && (((M2C_FIELD(arg0, float *, 0x4C) < lbl_80561F74) && (arg5 != 0x6D)) || (arg5 == 0x3E7))) {
             fn_8018E330(arg0);
         }
         if (arg5 == 0x73) {
             var_r4 = 1;
-            if (((int) M2C_FIELD(arg0, unsigned char *, 0x25C8) == 0) && (M2C_FIELD(arg0, float *, 0x25BC) <= lbl_80558DC4)) {
+            if (((int) M2C_FIELD(arg0, unsigned char *, 0x25C8) == 0) && (M2C_FIELD(arg0, float *, 0x25BC) <= s_floatEpsilon)) {
                 var_r4 = 0;
             }
             if (var_r4 == 0) {
@@ -1400,7 +1400,7 @@ block_11:
             spC4 = M2C_FIELD(arg2, float *, 8);
             temp_f24 = PSVECMag(&spC8);
             if (!(M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) & 0x4000) && (M2C_FIELD(arg0, float *, 0x2690) < lbl_80561FFC)) {
-                if (!(temp_f24 < lbl_80562000) && (sCurrentGameTime >= (lbl_80561FE8 + M2C_FIELD(arg0, float *, 0x26D8))) && ((arg4 < 0) || (M2C_FIELD(arg0, float *, 0x25BC) <= lbl_80558DC4))) {
+                if (!(temp_f24 < lbl_80562000) && (sCurrentGameTime >= (lbl_80561FE8 + M2C_FIELD(arg0, float *, 0x26D8))) && ((arg4 < 0) || (M2C_FIELD(arg0, float *, 0x25BC) <= s_floatEpsilon))) {
                     spB4 = spCC;
                     var_f1 = lbl_80561F74;
                     spB0 = spC8;
@@ -1415,13 +1415,13 @@ block_11:
                     var_f22 = temp_f1_2;
                     if (arg4 >= 0) {
                         var_f22 = temp_f1_2 * lbl_80561F98;
-                        if (((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) && (M2C_FIELD(arg0, float *, 0x25BC) <= lbl_80558DC4) && ((M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > lbl_80558DC4) || (var_f22 > lbl_80562004)) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25D4) > M2C_FIELD(arg0, float *, 0x25D4))) {
+                        if (((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) && (M2C_FIELD(arg0, float *, 0x25BC) <= s_floatEpsilon) && ((M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > s_floatEpsilon) || (var_f22 > lbl_80562004)) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25D4) > M2C_FIELD(arg0, float *, 0x25D4))) {
                             fn_8018A174(arg0);
                         }
                     } else if (arg5 == 0x73) {
                         var_f22 = temp_f1_2 * lbl_8055A460;
                     }
-                    if ((((arg4 >= 0) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > lbl_80558DC4)) || (!(var_f22 < lbl_80562008) && ((arg4 >= 0) || !(M2C_FIELD(arg0, float *, 0x25D4) < lbl_8056200C) || !(var_f22 < lbl_80562010)))) && (((unsigned int) (M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) + 0xFFE80000) != 0x304U) || ((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) || (arg4 < 0))) {
+                    if ((((arg4 >= 0) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > s_floatEpsilon)) || (!(var_f22 < lbl_80562008) && ((arg4 >= 0) || !(M2C_FIELD(arg0, float *, 0x25D4) < lbl_8056200C) || !(var_f22 < lbl_80562010)))) && (((unsigned int) (M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) + 0xFFE80000) != 0x304U) || ((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) || (arg4 < 0))) {
                         fn_8018E330(arg0);
                         goto block_43;
                     }
@@ -1587,7 +1587,7 @@ loop_80:
                             if (PSVECDotProduct((int *)(temp_r3_3), temp_r3_3) > (temp_f0_5 * temp_f0_5)) {
                                 temp_r3_4 = (float *)((char *)var_r21_2 + 0xC);
                                 0;
-                                if ((float) fabs(PSVECDotProduct((int *)(temp_r3_4), temp_r3_4)) != lbl_80558DC4) {
+                                if ((float) fabs(PSVECDotProduct((int *)(temp_r3_4), temp_r3_4)) != s_floatEpsilon) {
                                     if ((unsigned int) M2C_FIELD(var_r21_2, unsigned int *, 0) <= 1U) {
                                         if ((int) M2C_FIELD(var_r22, int *, 0x7C) != 2) {
                                             M2C_FIELD(var_r22, int *, 0x7C) = 2;

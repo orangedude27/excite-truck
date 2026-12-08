@@ -70,7 +70,7 @@ extern s32 fn_802B02C8(void *);
 extern s32 fn_801796C4(void);
 extern void fn_801B86A4(s32);
 extern u8 lbl_8055E522;
-extern f32 lbl_80558DC4;
+extern f32 s_floatEpsilon;
 extern char lbl_80332EC4[];
 extern double fabs(double);
 extern double __fabs(double);
@@ -864,7 +864,7 @@ extern "C" void fn_80190388(void *arg0)
         f30 = newF30;
         f29 = newF30 - *(f32 *)(self + 0x30);
         c2 = (*(int *)((RaceSub *)*(void **)((char *)*(void **)(self + 0x20) + 0x270))->s10() >> 2); bit29 = c2 & 1;
-        c2 = ((f32)__fabs((double)*(f32 *)((char *)*(void **)(self + 0x20) + 0x2690)) <= lbl_80558DC4);
+        c2 = ((f32)__fabs((double)*(f32 *)((char *)*(void **)(self + 0x20) + 0x2690)) <= s_floatEpsilon);
         if (c2 != 0) {
             c2 = ((limit - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8)) >= lbl_8056207C);
         }
@@ -2030,7 +2030,7 @@ extern f32 lbl_8056210C, lbl_80562110, lbl_80562114, lbl_80562118;
 extern f64 lbl_80562120;
 extern f32 lbl_80562128, lbl_8056212C, lbl_80562130, lbl_80562134;
 #pragma scheduling invalid_target
-extern f32 lbl_80558DC4, lbl_80562098, lbl_805620A8, lbl_805620BC, lbl_805620C0;
+extern f32 s_floatEpsilon, lbl_80562098, lbl_805620A8, lbl_805620BC, lbl_805620C0;
 extern f32 __fabsf(f32);
 #pragma scheduling invalid_target
 void fn_80191AB4(void *arg0) {
@@ -2451,7 +2451,7 @@ void fn_80191AB4(void *arg0) {
     temp_f26 = (*(f32 *)((char *)(arg0) + 0x40)) + temp_f1_12;
     fn_8018AE54((*(void **)((char *)(arg0) + 0x34)), temp_f1_12);
     temp_r29 = ((u32) gFrameCount >> 1U) & 1;
-    if ((fn_801796B4() == 0) && (fn_801CF050() != 0) && (fn_801796C4() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= lbl_80558DC4)) {
+    if ((fn_801796B4() == 0) && (fn_801CF050() != 0) && (fn_801796C4() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= s_floatEpsilon)) {
         fn_8002EFB4(sCurrentGameTime, lbl_80562120);
         if (temp_r29 != 0) {
             var_f2_2 = lbl_80562094;

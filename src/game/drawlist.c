@@ -683,7 +683,7 @@ void fn_802C8E70(const float *arg0, float *arg1)
    by viewport setup and used to scale projected vertical coordinates. */
 float fn_802C8FEC(void) { return lbl_8055FC6C; }
 
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float lbl_8055FC38, lbl_8055FC3C;
 #pragma scheduling on
 int fn_802C8FF4(float *arg0, float arg1) {
@@ -693,8 +693,8 @@ int fn_802C8FF4(float *arg0, float arg1) {
     int result = 0;
 
     z = arg0[2];
-    if (z > lbl_8055FC38 + (*(float *)&lbl_80558DC4) &&
-        z < lbl_8055FC3C - (*(float *)&lbl_80558DC4)) {
+    if (z > lbl_8055FC38 + (*(float *)&s_floatEpsilon) &&
+        z < lbl_8055FC3C - (*(float *)&s_floatEpsilon)) {
         x = arg0[0];
         if (x >= (float)(int)lbl_8055FC5C - arg1 &&
             x < arg1 + (float)((int)lbl_8055FC5C + (int)lbl_8055FC64)) {
@@ -1017,7 +1017,7 @@ extern int fn_802CC518();
 #define gHalfPi      lbl_80564F28
 #define gRadPerDeg   lbl_80564F18
 #define gRadInv      lbl_80564F24
-#define gEpsilon     lbl_80558DC4
+#define gEpsilon     s_floatEpsilon
 #define gFarValue    lbl_8055D020
 #define gNearValue   lbl_8055D024
 #define gTanDivisor  lbl_8055FC6C

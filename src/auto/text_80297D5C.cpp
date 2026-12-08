@@ -141,7 +141,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern float lbl_805645B0;
     extern float lbl_805645B4;
     extern float lbl_805645E0;
-    __declspec(section ".data") extern float lbl_80558DC4;
+    __declspec(section ".data") extern float s_floatEpsilon;
     #pragma scheduling invalid_target
 extern "C" int fn_80297D5C(void *rootOut, int square) {
     /* If square is the square of an integer 1..15, store its root through rootOut and return 1; otherwise return 0. */
@@ -324,7 +324,7 @@ extern "C" void fn_80298124(void) {
 extern "C" void fn_80298160(void) {
     /* Run per-frame updates for several global subsystems when the global time delta is non-zero. */
     float timeDelta = readFrameTime();
-    if (!((float)__fabs((double)timeDelta) <= lbl_80558DC4)) {
+    if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
         fn_80298B48(lbl_8055F7C8);
         fn_8029BDC4(lbl_8055F7DC);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
@@ -483,7 +483,7 @@ extern "C" int fn_802984D0(void* unused, void* arg1, void* arg2, void* arg3, voi
     fn_801E9DD8();
     e1[0] = p1[0] - p0[0]; e1[1] = p1[1] - p0[1]; e1[2] = p1[2] - p0[2];
     e2[0] = p2[0] - p0[0]; e2[1] = p2[1] - p0[1]; e2[2] = p2[2] - p0[2];
-    if ((float)fabs(PSVECDotProduct(e1, e1)) <= lbl_80558DC4 || (float)fabs(PSVECDotProduct(e2, e2)) <= lbl_80558DC4) {
+    if ((float)fabs(PSVECDotProduct(e1, e1)) <= s_floatEpsilon || (float)fabs(PSVECDotProduct(e2, e2)) <= s_floatEpsilon) {
         return 0;
     }
     out[0] = p0[0]; out[1] = p0[1]; out[2] = p0[2];
@@ -1325,7 +1325,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
        fn_8028E584/fn_80288A58, then advance the cycle timer; otherwise step the timer. */
     float upper = 1.0f;
     float time = *(float *)((char *)ring + 0x98);
-    if (time > upper - lbl_80558DC4) {
+    if (time > upper - s_floatEpsilon) {
         register void *obj = ring;
         register char *entry = (char *)obj;
         register int i = 0;
@@ -1713,7 +1713,7 @@ extern "C" void fn_8029A8B8(void *state) {
     *(unsigned char *)((char *)state + 0x15C) = 0;
 }
 
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern float lbl_80564610;
 extern float lbl_80564614;
 #pragma push
@@ -1733,7 +1733,7 @@ extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float
     float pos[3];
     register float gravity;
     entry = (unsigned char*)arg0 + arg1 * 0x2C;
-    if (!((float)fabs(*(float*)((char*)arg2 + 0x58)) <= lbl_80558DC4)) {
+    if (!((float)fabs(*(float*)((char*)arg2 + 0x58)) <= s_floatEpsilon)) {
         entry[0x28] = 0;
         *(float*)(((unsigned char*)arg0 + arg1 * 0x2C) + 0x24) = 0.0f;
     }
@@ -2781,7 +2781,7 @@ extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float
 /* Updates per-entry animation/effect state for a batch of entries when delta time is non-zero. */
 extern "C" void fn_8029C084(void *arg0, int arg1) {
     float temp_f31 = readFrameTime();
-    if ((float)__fabs((double)temp_f31) <= lbl_80558DC4) {
+    if ((float)__fabs((double)temp_f31) <= s_floatEpsilon) {
         return;
     }
     int i = 0;

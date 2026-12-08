@@ -13,7 +13,7 @@ extern "C" s32 fn_80179630(s32);
 extern "C" void fn_801CB5DC(s32, s32, s32);
 extern "C" void fn_801CB648(s32, s32, f32);
 extern "C" f32 lbl_8056158C, lbl_80561590;
-extern "C" f32 lbl_80558DC4[];
+extern "C" f32 s_floatEpsilon[];
 extern "C" u8 lbl_802F93B0[];
 struct SubArray8013D2C4 {
     void **ptr;
@@ -314,7 +314,7 @@ extern "C" void destroyEntrySetHolder(int, int);
 extern "C" void fn_8001DAE0(void *, f32);
 extern "C" f32 lbl_805614FC;
 extern "C" f32 lbl_80561500;
-extern "C" f32 lbl_80558DC4[];
+extern "C" f32 s_floatEpsilon[];
 extern "C" f32 lbl_805614A4;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 lbl_805614BC;
@@ -328,7 +328,7 @@ extern "C" void **operatorNew(s32, void *);
 extern "C" f32 lbl_80561498;
 extern "C" f32 lbl_805614A4;
 extern "C" f32 lbl_805614AC;
-extern "C" f32 lbl_80558DC4[];
+extern "C" f32 s_floatEpsilon[];
 extern "C" u8 lbl_8055E1BC; /* sudden-death mode is active */
 extern "C" char lbl_8032CA64[]; /* "sudden_death" object name */
 extern "C" f32 fn_8001DAE8(void *);
@@ -796,7 +796,7 @@ extern "C" s32 fn_8013D224(f32 a, f32 b) {
 
     diff = a - b;
     absDiff = (f32)__fabs((f64)diff);
-    if (absDiff <= lbl_80558DC4[0]) {
+    if (absDiff <= s_floatEpsilon[0]) {
         return 0;
     }
     if (diff > lbl_805614A4) {
@@ -1704,7 +1704,7 @@ extern "C" void fn_8013ED74(void *arg0) {
     }
     if (list.count > 0) {
         f32 v = readFrameTime();
-        if (!((f32)__fabs((f64)v) <= *(f32 *)&lbl_80558DC4)) {
+        if (!((f32)__fabs((f64)v) <= *(f32 *)&s_floatEpsilon)) {
             u32 pp;
             s32 off;
             k = 0;
@@ -1771,7 +1771,7 @@ extern "C" unsigned int fn_8013EFC8(const void *zoneMaster, int index) {
         virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21();
         virtual void d22(); virtual void d23(); virtual int needsContinue();
     };
-#define kFloatEps        lbl_80558DC4
+#define kFloatEps        s_floatEpsilon
 #define StopEffects      fn_802AE220
 #define ShowContinueMenu fn_8001DFCC
     /* RealName: CheckZoneMasterMotion. When the master's motion (+0x250) is
@@ -3074,7 +3074,7 @@ extern "C" void fn_80141574(char *arg0) {
         f32 v = lbl_805614A4;
         v = v < f0 ? f0 : v;
         *(f32 *)(self + 0x250) = v;
-        if ((f32)__fabs((f64)v) <= lbl_80558DC4[0]) {
+        if ((f32)__fabs((f64)v) <= s_floatEpsilon[0]) {
             updateResultsOverlayRow(self + 0x134, (void *)(*(u8 **)(self + 0xB8) + fn_80179630(0) * 0x12C));
         }
     }
@@ -3283,7 +3283,7 @@ extern "C" s32 fn_80141F28(RingBuf8013D2C4 *rb, s32 n) {
 }
 #pragma small_data off
 extern "C" s32 isNearlyZero(f32 value) {
-#define FLOAT_EPS lbl_80558DC4[0]
+#define FLOAT_EPS s_floatEpsilon[0]
     /* True when value is effectively zero (its magnitude is within 2^-23). */
     return (f32)__fabs((f64)value) <= FLOAT_EPS;
 #undef FLOAT_EPS
@@ -3323,11 +3323,11 @@ extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
         }
         newLevel = (f32)__fabs((f64)(f32)(f64)newLevel);
         {
-            s32 decayedToZero = newLevel <= *(f32 *)&lbl_80558DC4;
+            s32 decayedToZero = newLevel <= *(f32 *)&s_floatEpsilon;
             if (decayedToZero == 0) goto done;
         }
         oldLevel = (f32)__fabs((f64)oldLevel);
-        if (oldLevel <= *(f32 *)&lbl_80558DC4) goto done;
+        if (oldLevel <= *(f32 *)&s_floatEpsilon) goto done;
         {
             s32 pendingCount = *(volatile s32 *)(base + 0xE4);
             if (pendingCount > 0) {
@@ -3348,8 +3348,8 @@ done:
 }
 extern "C" s32 fn_801420D4(void *entity) {
     /* Nonzero when the entity's float field at 0x2690 is meaningfully nonzero,
-       i.e. its magnitude exceeds the near-zero epsilon in lbl_80558DC4[0]. */
-    return !((f32)__fabs((f64)*(f32 *)((u8 *)entity + 0x2690)) <= lbl_80558DC4[0]);
+       i.e. its magnitude exceeds the near-zero epsilon in s_floatEpsilon[0]. */
+    return !((f32)__fabs((f64)*(f32 *)((u8 *)entity + 0x2690)) <= s_floatEpsilon[0]);
 }
 
 /* Clears the three pending-event counters on the zone object at +0xE8, +0x104 and +0x100. */
@@ -3486,9 +3486,9 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
         if (x < (f32)r) {
             *(f32 *)(b + 0xEC) = (f32)r - x;
         } else {
-            long close = *(f32*)&lbl_80558DC4 >= (f32)__fabs(r);
+            long close = *(f32*)&s_floatEpsilon >= (f32)__fabs(r);
             if (close != 0) {
-                if (!(*(f32*)&lbl_80558DC4 >= (f32)__fabs((f64)x))) {
+                if (!(*(f32*)&s_floatEpsilon >= (f32)__fabs((f64)x))) {
                     if (*(s32 *)(b + 0xE4) > 0) {
                         *(s32 *)(b + 0xF4) = *(s32 *)(b + 0xE4);
                         *(f32 *)(b + 0xF0) = fn_8013CB3C();
@@ -3538,10 +3538,10 @@ extern "C" void fn_80142650(void *arg0)
       }
       else
       {
-        s32 close = ((f32) __fabs(r)) <= (*((f32 *) (&lbl_80558DC4)));
+        s32 close = ((f32) __fabs(r)) <= (*((f32 *) (&s_floatEpsilon)));
         if (close != 0)
         {
-          if (!(((0, (f32) __fabs((f64) x))) <= (*((f32 *) (&lbl_80558DC4)))))
+          if (!(((0, (f32) __fabs((f64) x))) <= (*((f32 *) (&s_floatEpsilon)))))
           {
             if ((*((s32 *) (base + 0xE4))) > 0)
             {
@@ -3689,10 +3689,10 @@ extern "C" void fn_801429F0(void *arg0) {
         goto done;
     }
     var_f2 = (f32)__fabs((f64)(f32)(f64)var_f2);
-    s32 close = var_f2 <= lbl_80558DC4[0];
+    s32 close = var_f2 <= s_floatEpsilon[0];
     if (close == 0) goto done;
     old = (f32)__fabs((f64)old);
-    if (old <= lbl_80558DC4[0]) goto done;
+    if (old <= s_floatEpsilon[0]) goto done;
 
     temp_r0 = *(s32 *)(p + 0xE4);
     if (temp_r0 > 0) {
@@ -4860,7 +4860,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
     float scale = lbl_80561498 * PSQUATMultiply(vectors, vectors + 0xC);
     float sum = (direction[1] * direction[1]) + (((0, new_var = direction[0])) * direction[0]);
     float length = (float) mslSqrt(sum);
-    if (!(((float) __fabs(length)) <= lbl_80558DC4[0]))
+    if (!(((float) __fabs(length)) <= s_floatEpsilon[0]))
     {
       float ratio = scale / length;
       direction[0] *= ratio;

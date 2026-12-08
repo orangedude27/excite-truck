@@ -264,7 +264,7 @@ check:
 
 extern f32 lbl_80561B80, lbl_80561B84, lbl_80561B88, lbl_80561B8C;
 extern f32 lbl_80561B98, lbl_80561B9C;
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern f64 fn_8002EFA8(f64);
 extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f64 lbl_80561B90;
@@ -509,7 +509,7 @@ s32 fn_8017A804(void *arg0, void *arg1) {
     }
     angle=(f32)fn_8002EFA8(q[3]);
     si=(f32)sin(angle);
-    if((f32)__fabs(si)>lbl_80558DC4[0]){
+    if((f32)__fabs(si)>s_floatEpsilon[0]){
         scale=(2.0f*angle)/si;
         v[0]=q[0]*scale; v[1]=q[1]*scale; v[2]=q[2]*scale;
     }else{v[0]=0.0f;v[1]=0.0f;v[2]=0.0f;}

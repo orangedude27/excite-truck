@@ -122,7 +122,7 @@ extern const f32 lbl_805625BC;
 extern f32 lbl_805625C0, lbl_805625C4;
 extern f32 lbl_80562600;
 extern char lbl_80335AD8[], lbl_80335B04[];
-extern f32 lbl_80558DC4;
+extern f32 s_floatEpsilon;
 #pragma push
 #pragma processor 750
 s32 fn_801B06D8(void *origin, void *direction, s32 unused) {
@@ -615,7 +615,7 @@ extern "C" s32 fn_801B1130(s32 slotIndex) {
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 /* qsort comparator ranking deity/AI-truck slots: slots whose +0x68 matches the
    active cutoff sort by their +0x70 score (within a 52.0 tolerance) and come
    first; the remaining slots sort by resource sort key, then scheduled time. */
@@ -654,7 +654,7 @@ extern "C" s32 compareDeitySlotRank(const void *aSlotIndex, const void *bSlotInd
         f32 scoreA = *(f32 *)((u8 *)slotA + 0x70);
         f32 scoreB = *(f32 *)((u8 *)slotB + 0x70);
         f32 scoreDelta = (f32)(double)__fabsf(scoreA - scoreB);
-        if (scoreDelta <= lbl_80558DC4) return 0;
+        if (scoreDelta <= s_floatEpsilon) return 0;
         if (scoreB < scoreA) return 1;
         return -1;
     }
@@ -1754,7 +1754,7 @@ extern "C" void fn_801B265C(void) {
                 }
                 other = *(f32 *)(*(u8 **)(obj + 0x5C) + 0x254);
                 mag = (f32)(double)__fabsf(other);
-                if (!(mag <= lbl_80558DC4)) {
+                if (!(mag <= s_floatEpsilon)) {
                     value = other;
                 }
                 *(f32 *)(obj + 0x24) = value;

@@ -1222,7 +1222,7 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   deltaA.x = dx;
   squareY = dy * dy;
   deltaA.y = dy;
-  tmpD = __fabs((double) (argR - (squareX + squareY)));
+  tmpD = __fabs((double) (argR - (squareY + squareX)));
   distA = (float) tmpD;
   if (distA < lbl_8055F560)
   {
@@ -1244,7 +1244,9 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   deltaB.y = dy;
   tmpD = __fabs((double) (argR - (squareX + squareY)));
   distB = (float) tmpD;
- if (distB < lbl_8055F560) { return argB;
+  if (distB < lbl_8055F560)
+  {
+    return argB;
   }
   if (argA > argB)
   {
@@ -1301,13 +1303,15 @@ int fn_802726EC(float value, float boundA, float boundB) {
     return inRange;
 }
 
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float lbl_80563F40, lbl_80563F48, lbl_80563F50, lbl_80563F8C, lbl_80563F90;
 extern double fabs(double);
 extern double mslSqrt(void);
 extern void fn_801355C0(void *, void *, int, void **, int);
 extern void *memmove(void *, void *, int);
-void computeCameraSlotAim(void *arg0, register void *arg1) {
+void computeCameraSlotAim(void *arg0, void *arg1) {
+char *__repair_addr;
+
     typedef struct {
         float x;
         float y;
@@ -1341,7 +1345,7 @@ void computeCameraSlotAim(void *arg0, register void *arg1) {
     float totalLen;
     float radius;
     float radiusSq;
-    register Seg *head;
+    Seg *head;
     Seg *cur;
     int count;
     int done;
@@ -1356,7 +1360,9 @@ void computeCameraSlotAim(void *arg0, register void *arg1) {
         center.x = cx;
         center.y = cy;
     }
-    radius = *(float *)((char *)slot->def + 0xC);
+__repair_addr = (char *)((char *)slot->def + 0xC);
+
+    radius = *(float *)(__repair_addr);
     totalLen = *(float *)((char *)*(void **)((char *)arg1 + 0x2C) + 8);
     radiusSq = radius * radius;
     *(int *)((char *)arg1 + 0xC) = fn_80270D1C(*(int *)((char *)slot->def + 0x5C));
@@ -1365,9 +1371,9 @@ void computeCameraSlotAim(void *arg0, register void *arg1) {
     two = lbl_80563F8C;
     head = *(Seg **)((char *)*(void **)((char *)arg1 + 0x2C) + 0x1C);
     done = 0;
-    zero = lbl_80563F48;
     one = lbl_80563F50;
     four = lbl_80563F90;
+    zero = lbl_80563F48;
     cur = head;
 
     do {
@@ -1385,11 +1391,12 @@ void computeCameraSlotAim(void *arg0, register void *arg1) {
         float c;
         float disc;
         int i;
+        float temp2;
 
-        pA.x = cur->x + zero * dx;
+        pA.x = (cur->x + zero * dx);
         pA.y = cur->y + zero * dy;
-        pB.x = cur->x + one * dx;
         pB.y = cur->y + one * dy;
+        pB.x = cur->x + one * dx;
 
         ab.x = pB.x - pA.x;
         ab.y = pB.y - pA.y;
@@ -1400,7 +1407,7 @@ void computeCameraSlotAim(void *arg0, register void *arg1) {
         b = 2.0f * (ca.x * ab.x + ca.y * ab.y);
         disc = b * b - (4.0f * a) * (ca.x * ca.x + ca.y * ca.y - radiusSq);
 
-        if (!((float)__fabs((double)a) <= lbl_80558DC4[0]) && disc > zero) {
+        if (!((float)__fabs((double)a) <= s_floatEpsilon[0]) && disc > zero) {
             float sqrtDisc = (float)((double (*)(double))mslSqrt)(disc);
             numRoots = 2;
             roots[0] = (-b - sqrtDisc) / (2.0f * a);
@@ -1412,7 +1419,7 @@ void computeCameraSlotAim(void *arg0, register void *arg1) {
                 float dist = cur->segOffset + cur->segLen * roots[i];
                 if (count < 4) {
                     slot->vals[count++] = dist;
-                    DBPrintf_80270B00(base + 0x578, slot->vals[count - 1]);
+                    DBPrintf_80270B00(lbl_80346B00 + 0x578, slot->vals[count - 1]);
                 } else {
                     DBPrintf_80270B00(base + 0x590, dist);
                 }

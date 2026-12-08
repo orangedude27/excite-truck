@@ -4,7 +4,7 @@
 typedef struct { float x, y, z; } Vec3;
 
 extern "C" float PSQUATMultiply(void *, void *, void *);
-extern "C" float lbl_80558DC4[];
+extern "C" float s_floatEpsilon[];
 extern float lbl_80562928;
 extern "C" {
 void GXInitLightAttnA_80144B44(void *, float, float, float);
@@ -580,7 +580,7 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
             float factor;
             char *q;
             int idx, first, second;
-            if ((float)__fabs((factor = *(float *)(p + 0xC))) <= lbl_80558DC4[0])
+            if ((float)__fabs((factor = *(float *)(p + 0xC))) <= s_floatEpsilon[0])
                 factor = 1.0f;
             idx = *(int *)(base + 0x18);
             first = *(int *)p;

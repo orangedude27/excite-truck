@@ -237,7 +237,7 @@ int fn_802AC4A8(const char *name, int table)
     extern void *sAnimViewerAnims[];
     extern void *sAnimViewerCount;
     extern char lbl_80349E38[];
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     extern int sEmptyName;
     char *str = lbl_80349E38;
     LAnim *anim;
@@ -422,7 +422,7 @@ copied:
                 axis.y = zero;
                 axis.z = -ang;
                 d = PSVECDotProduct(&axis, &axis);
-                if (!((float)__fabs(d) <= lbl_80558DC4[0])) {
+                if (!((float)__fabs(d) <= s_floatEpsilon[0])) {
                     float len = mslSqrt(d);
                     float h = half * len;
                     float sn = sin(h);

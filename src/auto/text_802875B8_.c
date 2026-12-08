@@ -765,7 +765,7 @@ void fn_802882A0(void) {
     extern double mslSqrt(double); /* sqrt */
     extern f32 fn_801EE0D0(void *, s32);
     extern f32 lbl_80564264, lbl_80564260;
-    extern f32 lbl_80558DC4[];
+    extern f32 s_floatEpsilon[];
     /* Rebuilds the global pool of per-car snapshot records (gCarSnapshotPool:
      * record base at +0, record count at +4, update flag at +8, 0x160-byte
      * records).  For every CarMgr car it takes the car's live physics state
@@ -787,7 +787,7 @@ void fn_802882A0(void) {
      * The pool's update flag is cleared while the records are rewritten. */
     #define ZERO_F        lbl_80564264 /* 0.0f */
     #define ONE_F         lbl_80564260 /* 1.0f */
-    #define FLOAT_EPSILON lbl_80558DC4[0] /* "too small to divide by" */
+    #define FLOAT_EPSILON s_floatEpsilon[0] /* "too small to divide by" */
     #define gCarSnapshotPool  sCarSnapshotPool
     #define gCarRenderObjects lbl_80488648
     typedef struct { s32 words[9]; } IdentityBlock; /* render object +0x04 */

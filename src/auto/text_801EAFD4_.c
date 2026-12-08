@@ -844,7 +844,7 @@ void fn_801EBEF4(f32 scale) {
     gRenderScaleFactors[0] = scale * scale;
 }
 
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern f32 lbl_80562E74;
 extern f32 lbl_80562E78;
 extern f32 lbl_80562E7C;
@@ -903,7 +903,7 @@ extern double __fabs(double);
         entry = fn_801E7E34() + fn_801E85B4() * 0xE0;
         fade = *(f32 *)(entry + 0xD8);
         magnitude = (f32)__fabs((double)fade);
-        if (!(magnitude <= lbl_80558DC4[0])) {
+        if (!(magnitude <= s_floatEpsilon[0])) {
             scaled = (s32)(lbl_80562E78 * fade);
             scaled = scaled > 0 ? scaled : 0;
             intensity = 0xFF;

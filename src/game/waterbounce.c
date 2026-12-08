@@ -273,7 +273,7 @@ void *fn_8020DE74(void *arg0) {
     return snd;
 }
 
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern float sCurrentGameTime;
 extern float lbl_80563374;
 extern float lbl_80563378;
@@ -320,7 +320,7 @@ extern float PSVECDotProduct(void *, void *);
 extern double fabs(double);
 #pragma push
 #pragma small_data off
-extern "C" float lbl_80558DC4;
+extern "C" float s_floatEpsilon;
 #pragma pop
 extern "C" float sCurrentGameTime;
 extern "C" float lbl_80563368;
@@ -414,7 +414,7 @@ void *__repair_phase_truck;
                 *(unsigned char *)((char *)arg0 + 0x72) = 0;
             }
         } else {
-            int eq0 = (*(float *)((char *)truck + 0x25BC) > lbl_80558DC4);
+            int eq0 = (*(float *)((char *)truck + 0x25BC) > s_floatEpsilon);
             if (eq0 == 0) {
                 *(unsigned char *)((char *)arg0 + 0x58) = 0;
                 s54 = *(void **)((char *)arg0 + 0x54);
@@ -694,10 +694,10 @@ void *__repair_phase_truck;
             float speed;
             __repair_phase_truck = *(void **)((char *)arg0 + 4);
             speed = *(float *)((char *)__repair_phase_truck + 0x25D4);
-            if ((float)fabs(*(float *)((char *)__repair_phase_truck + 0x2690)) == lbl_80558DC4 && speed > lbl_805633DC && *(int *)((char *)__repair_phase_truck + 0x2620) > 1 && isHit == 0) {
+            if ((float)fabs(*(float *)((char *)__repair_phase_truck + 0x2690)) == s_floatEpsilon && speed > lbl_805633DC && *(int *)((char *)__repair_phase_truck + 0x2620) > 1 && isHit == 0) {
                 float dot = (float)fabs(PSVECDotProduct((void *)((char *)__repair_phase_truck + 0x118), (void *)((char *)__repair_phase_truck + 0x3C)));
                 float base;
-                if ((float)fabs(*(float *)((char *)arg0 + 0x60)) == lbl_80558DC4)
+                if ((float)fabs(*(float *)((char *)arg0 + 0x60)) == s_floatEpsilon)
                     base = lbl_805633E0;
                 else
                     base = lbl_805633E4;

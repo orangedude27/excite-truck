@@ -26,7 +26,7 @@ extern void fn_80179D08(void);
 extern char lbl_80331CC4[];
 extern void PSVECCrossProduct();
 extern float PSVECDotProduct(const void *, const void *);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 typedef struct Vec { float x, y, z; } Vec;
 
 void *fn_8017B0B0(void *arg0) {
@@ -184,7 +184,7 @@ void fn_8017B3A8(void *body, const float *force, const float *point) {
     float delta[3];
     float torque[3];
 
-    if (!((float)__fabs(PSVECDotProduct(force, force)) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs(PSVECDotProduct(force, force)) <= s_floatEpsilon[0])) {
         float pointX, pointY, pointZ, dx;
         float x, y, z;
 
@@ -444,7 +444,7 @@ float __repair_temp_f3_1;
         (*(void (**)(void *))((char *)(*var_r3) + 0x14))(var_r3);
     }
     temp_f1 = (*(float *)((char *)(arg0) + 0x1A0));
-    if (!((float) __fabs(temp_f1) <= ((float *)&lbl_80558DC4)[0])) {
+    if (!((float) __fabs(temp_f1) <= ((float *)&s_floatEpsilon)[0])) {
         var_r4 = arg0;
         var_r6 = 0;
         scale = lbl_80561BBC;
@@ -841,7 +841,7 @@ void fn_8017C7C8(void *arg0, void *arg1, void *arg2) {
         (*(void (**)(void *))((char *)(*var_r3) + 0x14))(var_r3);
     }
     temp_f1 = *(float *)((char *)arg0 + 0x1A0);
-    if (!((float) __fabs(temp_f1) <= ((float *)&lbl_80558DC4)[0])) {
+    if (!((float) __fabs(temp_f1) <= ((float *)&s_floatEpsilon)[0])) {
         temp_f31 = lbl_80561BB4;
         scale = lbl_80561BBC;
         var_r29 = arg0;

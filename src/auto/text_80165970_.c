@@ -84,7 +84,7 @@ extern char lbl_8032FCC0[];
 
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 #pragma pop
 extern void fn_80128668(void *);
 extern void fn_80128670(void *);
@@ -517,7 +517,7 @@ void fn_801662FC(void)
   lbl_8055E329 = (unsigned char) flag;
   if (flag && lbl_8055E328)
   {
-    if (!(((float) __fabs(lbl_8055E31C - lbl_805618D0)) <= lbl_80558DC4))
+    if (!(((float) __fabs(lbl_8055E31C - lbl_805618D0)) <= s_floatEpsilon))
     {
       Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *((float *) (((char *) (&lbl_8042FE38)) + 0x48)), fn_80166274());
     }
@@ -891,7 +891,7 @@ float fn_80166DD4(void *entry) {
     /* Remap the global input from this entry's input range into its output range, clamping t to [0,1]; a degenerate range returns outStart. */
     rangeEnd = *(float *)((char *)entry + 0xC);
     rangeStart = *(float *)((char *)entry + 8);
-    if ((float)__fabs(rangeStart - rangeEnd) <= lbl_80558DC4) return *(float *)entry;
+    if ((float)__fabs(rangeStart - rangeEnd) <= s_floatEpsilon) return *(float *)entry;
     normalized = (gameClock - rangeStart) / (rangeEnd - rangeStart);
     outEnd = *(float *)((char *)entry + 4);
     outStart = *(float *)entry;
@@ -918,13 +918,13 @@ void fn_80166E68(float *ramp, float newTarget)
   float oldTarget;
   float clampedT;
   float t;
-  if (((float) __fabs(newTarget - ramp[1])) <= lbl_80558DC4)
+  if (((float) __fabs(newTarget - ramp[1])) <= s_floatEpsilon)
   {
     return;
   }
   startTime = ramp[2];
   endTime = ramp[3];
-  if (((float) __fabs(ramp[2] - endTime)) <= lbl_80558DC4)
+  if (((float) __fabs(ramp[2] - endTime)) <= s_floatEpsilon)
   {
     value = ramp[0];
   }
@@ -1193,7 +1193,7 @@ typedef struct LfoEntry {
 #define FLOAT_NEG_ONE lbl_805618F4    /* -1.0f */
 #define SMOOTHSTEP_C1 lbl_805618F8    /* -2.0f / 3.0f: smoothstep(t) = -2t^3 + 3t^2 */
 #define SMOOTHSTEP_C2 lbl_805618FC
-#define CLOCK_EPSILON lbl_80558DC4    /* 2^-15: a time span at or below this is empty */
+#define CLOCK_EPSILON s_floatEpsilon    /* 2^-15: a time span at or below this is empty */
 
 #pragma push
 #pragma scheduling invalid_target

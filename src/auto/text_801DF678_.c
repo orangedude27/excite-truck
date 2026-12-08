@@ -429,7 +429,7 @@ void fn_801DFF1C(int index) {
 
 extern float lbl_8055AE40, lbl_80562C18, lbl_80562C4C, lbl_80562C1C;
 extern double __fabs(double);
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern float lbl_80562C30, lbl_80562C20, lbl_80562C28;
 extern double lbl_80562C50;
 extern int sScreenWidth;
@@ -459,7 +459,7 @@ extern "C" void drawWhiteoutFlash(void) {
     #define WO_ALPHA_SCALE   lbl_80562C28
     #define WO_FADE_SCALE    lbl_80562C30
     #define WO_TIME_OFFSET   lbl_80562C4C
-    #define WO_EPSILON       lbl_80558DC4
+    #define WO_EPSILON       s_floatEpsilon
     #define WO_REF_WIDTH     sScreenWidth
 
     register int subjectIndex;
@@ -619,7 +619,7 @@ extern void *fn_801B83A0(void);
 extern double __fabs(double);
 extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, sCurrentGameTime;
 extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C68, lbl_80562C6C, lbl_80562C70, lbl_80562C74;
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void fn_8014E61C(int, int, float);
@@ -673,7 +673,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
     fadeStep = lbl_80562C70; timerValue = lbl_80562C74; timeDiv = lbl_80562C18; fullCharge = lbl_80562C20;
     for (; i < lbl_8055E4D0; vehicles++, entry++, i++) {
         vehicle = (char *)*vehicles;
-        if ((float)__fabs((double)*(float *)(vehicle + 0x2690)) <= lbl_80558DC4) continue;
+        if ((float)__fabs((double)*(float *)(vehicle + 0x2690)) <= s_floatEpsilon) continue;
         entry->elapsed += frameTime;
         if (entry->started == 0) {
             float spin = PSVECMag(vehicle + 0x124);

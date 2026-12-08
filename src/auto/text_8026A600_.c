@@ -33,7 +33,7 @@ float fn_8026A63C(const float *point, const float *origin, const float *directio
     return PSVECDotProduct(diff, direction);
 }
 
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern int gFrameCount;
 extern float lbl_80563D18;
 extern float lbl_80563D10;
@@ -118,7 +118,7 @@ int fn_8026A698(void *arg0, int arg1) {
     s = (unsigned)((inv >> 1) - (inv & r)) >> 31;
     use = 0;
     t = *(float *)(o + 0x2690);
-    if ((float)fabs(t) > lbl_80558DC4) {
+    if ((float)fabs(t) > s_floatEpsilon) {
         if (fn_801B8570(*(int *)(o + 0x1EC)) != 0) use = 1;
     }
     if (use == 0) {

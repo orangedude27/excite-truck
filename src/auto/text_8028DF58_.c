@@ -1163,10 +1163,10 @@ void fn_8028F8C4(int playbackState) {
     *(volatile float *)((char *)playbackState + 0x9C) = initialPhase;
 }
 
-extern float lbl_80558DC4;
-__declspec(section ".data") extern float lbl_80558DC4;
+extern float s_floatEpsilon;
+__declspec(section ".data") extern float s_floatEpsilon;
 /* Advance one emitter's timed playback cursor by the frame time: wrap the 0..1 phase at
- * +0x9C (with lbl_80558DC4 as the wrap tolerance) and add its per-frame step (+0xC), then
+ * +0x9C (with s_floatEpsilon as the wrap tolerance) and add its per-frame step (+0xC), then
  * move the cursor (+0x90) to the first path entry whose time (entry+0x18, stride 0x28 from
  * the array at +0x8C) has been reached, i.e. is not below (timeNow - start time at +8).
  * Entries [0, +0x94) emit this frame, [+0x94, +0x98) are path-only samples, so running past
@@ -1178,7 +1178,7 @@ void advanceEmitterPlayback(int playbackState, float timeNow) {
     float threshold;
     int cursor, activeCount, totalCount, i, j;
 
-    if (*phase >= lbl_80564424 - lbl_80558DC4) {
+    if (*phase >= lbl_80564424 - s_floatEpsilon) {
         *phase = *phase - lbl_80564424;
     }
     cursor = *(int *)(p + 0x90);
@@ -1260,7 +1260,7 @@ done:
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Emit one effect entry when the emitter's wrapped phase at +0x9C has reached
- * 1.0 (1.0 - lbl_80558DC4) and its playback index at +0x90 differs from the entry
+ * 1.0 (1.0 - s_floatEpsilon) and its playback index at +0x90 differs from the entry
  * count at +0x94: build a random 3D value from the +0x10/+0x1C/+0x28 fields and
  * forward it with appendParticleEntry. */
 void fn_8028FAE4(void *emitter, int posA, float *basePos, float angle) {
@@ -1269,7 +1269,7 @@ void fn_8028FAE4(void *emitter, int posA, float *basePos, float angle) {
     int shouldEmit = 0;
 
     if (*(float *)((char *)emitter + 0x9C) >=
-            1.0f - lbl_80558DC4 &&
+            1.0f - s_floatEpsilon &&
         *(int *)((char *)emitter + 0x90) != *(int *)((char *)emitter + 0x94))
         shouldEmit = 1;
     if (shouldEmit != 0) {
@@ -1286,19 +1286,19 @@ void fn_8028FAE4(void *emitter, int posA, float *basePos, float angle) {
 #pragma push
 #pragma dont_inline on
 /* Emit one effect entry when the emitter's wrapped phase at +0x9C has reached
- * 1.0 (1.0 - lbl_80558DC4) and its playback index at +0x90 differs from the
+ * 1.0 (1.0 - s_floatEpsilon) and its playback index at +0x90 differs from the
  * entry count at +0x94: build a random 3D value from the +0x10/+0x1C/+0x28
  * fields, scaled by `spread`, and forward it with appendParticleEntry. */
 void fn_8028FB98(void *emitter, int posA, float *basePos, float spread) {
     extern void appendParticleEntry(void *, int, float *, float, float);
     extern float lbl_80564424;
-    extern float lbl_80558DC4;
+    extern float s_floatEpsilon;
     extern float lbl_80564420;
     float generatedPos[2];
     int shouldEmit = 0;
 
     if (*(float *)((char *)emitter + 0x9C) >=
-            1.0f - lbl_80558DC4 &&
+            1.0f - s_floatEpsilon &&
         *(int *)((char *)emitter + 0x90) != *(int *)((char *)emitter + 0x94))
         shouldEmit = 1;
     if (shouldEmit != 0) {
@@ -1325,7 +1325,7 @@ void fn_8028FC40(void *emitter, int param, float *basePos, float angleOffset) {
     float pos[3];
     float range;
     int shouldEmit = 0;
-    if (*(float *)((char *)emitter + 0x9C) >= 1.0f - lbl_80558DC4 &&
+    if (*(float *)((char *)emitter + 0x9C) >= 1.0f - s_floatEpsilon &&
         *(int *)((char *)emitter + 0x90) != *(int *)((char *)emitter + 0x94)) {
         shouldEmit = 1;
     }

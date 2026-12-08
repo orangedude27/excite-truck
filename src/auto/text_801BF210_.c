@@ -86,7 +86,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern float lbl_805628C4;
   extern float lbl_805628C8;
   extern float lbl_805628B8;
-  extern char lbl_80558DC4[];
+  extern char s_floatEpsilon[];
   extern long long lbl_802F98D0[];
   extern char lbl_80437D48[];
   extern int lbl_8055E7BC;
@@ -108,11 +108,11 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   } frame;
   register void *found;
   long cb;
-  if (((float) fabs(arg3[0] - arg4[0])) <= (*((float *) lbl_80558DC4)))
+  if (((float) fabs(arg3[0] - arg4[0])) <= (*((float *) s_floatEpsilon)))
   {
-    if (((float) fabs(arg3[1] - arg4[1])) <= (*((float *) lbl_80558DC4)))
+    if (((float) fabs(arg3[1] - arg4[1])) <= (*((float *) s_floatEpsilon)))
     {
-      if (((float) fabs(arg3[2] - arg4[2])) <= (*((float *) lbl_80558DC4)))
+      if (((float) fabs(arg3[2] - arg4[2])) <= (*((float *) s_floatEpsilon)))
       {
         return 0;
       }
@@ -1120,13 +1120,13 @@ void fn_801C0E94(void *arg0, int arg1)
 {
   extern float lbl_805628BC;
   extern float lbl_8055E460;
-  extern char lbl_80558DC4[];
+  extern char s_floatEpsilon[];
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
   float base = lbl_805628BC;
   float top = lbl_8055E460;
   float delta = top - base;
-  if (((float) fabs(delta)) <= (*((float *) lbl_80558DC4)))
+  if (((float) fabs(delta)) <= (*((float *) s_floatEpsilon)))
   {
     struct Mtx33
     {

@@ -1746,7 +1746,7 @@ void fn_801ACA48(void *self) {
     }
 }
 #pragma pop
-extern float lbl_80558DC4, lbl_8055E460, lbl_805624AC;
+extern float s_floatEpsilon, lbl_8055E460, lbl_805624AC;
 struct Pair_801ACB30 { int a, b; };
 static inline void transform_801ACB30(const float *m, const float *src, float *dst) {
     if (dst == src) {
@@ -1761,7 +1761,7 @@ static inline void transform_801ACB30(const float *m, const float *src, float *d
     }
     dst[0] += m[9]; dst[1] += m[10]; dst[2] += m[11];
 }
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 void fn_801ACB30(void *arg0, int arg1) {
     char *p = (char *)arg0;
     float *out = (float *)(arg1 + *(int *)(p + 8));
@@ -1769,7 +1769,7 @@ void fn_801ACB30(void *arg0, int arg1) {
     float tmp[12], st[3], st2[3];
     struct Pair_801ACB30 *sp, *dp;
     int j, k;
-    if ((float)__fabs(t) <= lbl_80558DC4) {
+    if ((float)__fabs(t) <= s_floatEpsilon) {
         sp = (struct Pair_801ACB30 *)(p + 0x70);
         dp = (struct Pair_801ACB30 *)out;
         for (j = 0; j < 6; j++) dp[j] = sp[j];

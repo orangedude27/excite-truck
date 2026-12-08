@@ -3442,7 +3442,7 @@ extern "C" void fn_802854E0(void *arg0) {
     extern double cos(double), sin(double), __fabs(double);
     extern float lbl_80564228, lbl_80564230, lbl_80564234, lbl_80564238;
     extern float lbl_8056423C, lbl_80564240, lbl_805641FC;
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     extern int lbl_80347EF0[], lbl_80347F10[];
     float half, step, cx, cy, radius, base, one, zero, angle, x, y;
     char *q;
@@ -3463,7 +3463,7 @@ extern "C" void fn_802854E0(void *arg0) {
                 x = cx + radius * (float)cos(angle);
                 y = cy + radius * (float)sin(angle);
                 if ((*(List **)(p+0x60))->get(i)->active()) {
-                    if (!((float)__fabs(*(float *)(q+0xb4)-zero) <= lbl_80558DC4[0])) {
+                    if (!((float)__fabs(*(float *)(q+0xb4)-zero) <= s_floatEpsilon[0])) {
                         ((Draw *)((void *(*)(void))fn_8027ED70)())->draw(lbl_80347EF0,20,-1,x,y);
                         ((Draw *)((void *(*)(void))fn_8027ED70)())->blend(lbl_80347F10,20,-1,x,y,one-*(float *)(q+0xb4));
                     } else {
@@ -3999,7 +3999,7 @@ extern "C" void fn_802869B8(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v17();
 }
 #pragma cplusplus off
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float getFrameDeltaTime(void);
 extern void requestFade(int);
 extern char lbl_8055C874[4];
@@ -4088,7 +4088,7 @@ extern "C" void fn_80286A34(void *arg0) {
                 float m = lbl_80564200;
                 m = (m > t) ? m : t;
                 *(float *)(self + 0x178) = m;
-                flag = (*(float *)(self + 0x178) > lbl_80558DC4[0]);
+                flag = (*(float *)(self + 0x178) > s_floatEpsilon[0]);
             }
         check_flag:
             if (flag == 0) {
@@ -4216,7 +4216,7 @@ extern "C" void fn_80286A34(void *arg0) {
     }
 }
 #pragma pop
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float getFrameDeltaTime(void);
 extern void requestFade(int);
 extern char lbl_8055C874[];

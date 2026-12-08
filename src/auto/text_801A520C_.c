@@ -331,7 +331,7 @@ extern "C" void fn_801A5660(void *wrapper) {
 }
 
 extern float lbl_805623CC, lbl_805623D0, lbl_805623D4, lbl_805623D8, lbl_805623DC, lbl_805623E0, lbl_805623E4, lbl_805623E8, lbl_805623F0;
-extern int lbl_80558DC4[]; /* MSL __float_epsilon: FLT_EPSILON */
+extern int s_floatEpsilon[]; /* MSL __float_epsilon: FLT_EPSILON */
 extern double __fabs(double);
 #pragma push
 #pragma processor 750
@@ -359,7 +359,7 @@ extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *p
 #define kForceScale      0.8f
 #define kReleaseDelay    0.2f
 #define kHalfPi          1.5707964f
-#define kEpsilon         (*(float *)lbl_80558DC4)
+#define kEpsilon         (*(float *)s_floatEpsilon)
     float relativeVel[3], futurePoint[3], force[3], impulse[3], forcePoint[3];
     Vec3 direction;
     float normalSpeed, blend, movement, temp, push, limit, bounce, impulseScale, mass;

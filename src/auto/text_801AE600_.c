@@ -13,7 +13,7 @@ extern int fn_801B2C70(void *);
 extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
-extern char lbl_80558DC4[];
+extern char s_floatEpsilon[];
 extern float lbl_8055E630;
 extern float lbl_8056255C;
   extern float lbl_80562558;
@@ -284,7 +284,7 @@ extern void fn_801AE894(void *);
 extern int fn_801EA994(void);
 extern double __fabs(double);
 int fn_801AEA64(float a, float b) {
-#define gZeroEpsilon lbl_80558DC4
+#define gZeroEpsilon s_floatEpsilon
     /* Three-way compare for qsort: values within the zero epsilon are equal, otherwise ordered by magnitude. */
     float diff = a - b;
     float magnitude = (float)__fabs((double)diff);

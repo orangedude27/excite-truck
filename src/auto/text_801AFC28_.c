@@ -6,7 +6,7 @@
 #include <math.h>
 
 typedef struct { f32 v[12]; } Blend12;
-extern f32 lbl_8055E460, lbl_80558DC4[];
+extern f32 lbl_8055E460, s_floatEpsilon[];
 extern f32 PSVECDotProduct(void *, void *);
 
 extern void *lbl_8055E650;
@@ -199,7 +199,7 @@ void fn_801AFF64(void *arg0, int arg1) {
     unsigned char *src = (unsigned char *)arg0;
     unsigned char *dst = (unsigned char *)arg1 + *(unsigned int *)(src + 8);
     float t = lbl_8055E460;
-    if ((float)fabs(t - 1.0f) <= lbl_80558DC4[0]) {
+    if ((float)fabs(t - 1.0f) <= s_floatEpsilon[0]) {
         struct WordPair *s = (struct WordPair *)(src + 0x70);
         struct WordPair *d = (struct WordPair *)dst;
         d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];

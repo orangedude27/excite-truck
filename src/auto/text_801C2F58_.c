@@ -162,7 +162,7 @@ extern f32 lbl_80562994;
 extern f32 lbl_80562974;
 extern f32 lbl_805629C8;
 extern s32 lbl_80437E24[3];
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern double mslSqrt(float);
 extern void fn_8012F57C(float *, float *, float *, float);
 extern f32 lbl_8056296C, lbl_80562974;
@@ -269,7 +269,7 @@ f32 fn_801C3450(f32 value) {
 s32 fn_801C34CC(f32 a, f32 b) {
     f32 difference = a - b;
     f64 absDifference = __fabs((f64)difference);
-    return (f32)absDifference <= lbl_80558DC4[0];
+    return (f32)absDifference <= s_floatEpsilon[0];
 }
 #pragma dont_inline reset
 
@@ -1227,7 +1227,7 @@ void fn_801C56AC(void)
       o = *((float *) (((u8 *) obj) + 0x25D4));
       fabs_tmp = __fabs((double) var_f23);
       absf = (float) fabs_tmp;
-      if (!(absf <= lbl_80558DC4[0]))
+      if (!(absf <= s_floatEpsilon[0]))
       {
         float a;
         float b;
@@ -1652,7 +1652,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
         }
     }
     
-    if (((f32) __fabs((*(f32 *)((char *)(state) + 0x64)))  > lbl_80558DC4[0]) && (var_f29 < (*(f32 *)((char *)(state) + 0x64)))) {
+    if (((f32) __fabs((*(f32 *)((char *)(state) + 0x64)))  > s_floatEpsilon[0]) && (var_f29 < (*(f32 *)((char *)(state) + 0x64)))) {
         var_f23 = var_f29 / (*(f32 *)((char *)(state) + 0x64));
         if ((s32) (*(s32 *)((char *)(state) + 0x60)) == 1) {
             var_f0_2 = lbl_80562990;
@@ -2278,13 +2278,13 @@ void fn_801C7C04(void) {
         a[0] = e[0] - f[0]; a[1] = e[1] - f[1];
         q = g; p = a;
         len = a[0]*a[0] + a[1]*a[1];
-        if (!((f32)__fabs((f64)(len-lbl_8056296C)) <= lbl_80558DC4[0])) {
+        if (!((f32)__fabs((f64)(len-lbl_8056296C)) <= s_floatEpsilon[0])) {
             i[0] = a[0]; i[1] = a[1];
             scale = lbl_8056296C / (f32)mslSqrt(len);
             i[0] *= scale; i[1] *= scale; p = i;
         }
         len = g[1]*g[1] + g[0]*g[0];
-        if (!((f32)__fabs((f64)(len-lbl_8056296C)) <= lbl_80558DC4[0])) {
+        if (!((f32)__fabs((f64)(len-lbl_8056296C)) <= s_floatEpsilon[0])) {
             h[0] = g[0]; h[1] = g[1];
             scale = lbl_8056296C / (f32)mslSqrt(len);
             h[0] *= scale; h[1] *= scale; q = h;
@@ -3507,7 +3507,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         }
         angle = (f32)fn_8002EFA8(quatBuf[3]);
         sv = (f32)sin(angle);
-        if ((f32)__fabs((f64)sv) > lbl_80558DC4[0]) {
+        if ((f32)__fabs((f64)sv) > s_floatEpsilon[0]) {
             scale = (lbl_805629BC * angle) / sv;
             vec[0] = quatBuf[0] * scale;
             vec[1] = quatBuf[1] * scale;
@@ -3854,7 +3854,7 @@ void fn_801CA67C(void)
     mtx_to_quat((float (*)[3]) lbl_80499050, quat);
     angle = (f32) fn_8002EFA8(quat[3]);
     sinAngle = sin(angle);
-    if ((f32) __fabs((f64) sinAngle) > lbl_80558DC4[0]) {
+    if ((f32) __fabs((f64) sinAngle) > s_floatEpsilon[0]) {
         scale = lbl_805629BC * angle / sinAngle;
         color[0] = quat[0] * scale;
         color[1] = quat[1] * scale;
@@ -4254,7 +4254,7 @@ void fn_801C6E40(void) {
         }
         angle = (f32)fn_8002EFA8(quat[3]);
         sv = (f32)((f64 (*)(f64))sin)(angle);
-        if ((f32)__fabs((double)sv) > lbl_80558DC4[0]) {
+        if ((f32)__fabs((double)sv) > s_floatEpsilon[0]) {
             scale = (2.0f * angle) / sv;
             obj->angVel.x = quat[0] * scale;
             obj->angVel.y = quat[1] * scale;

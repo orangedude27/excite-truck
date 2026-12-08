@@ -1,4 +1,4 @@
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern void *DrawList_getCurrentMatrix(void);
 extern void fn_802C8BD0(int);
 extern int beginDrawListPass(int);
@@ -55,7 +55,7 @@ extern unsigned char lbl_80349780[];
 extern float lbl_80564648;
 extern float readFrameTime(void);
 extern void fn_8029D574(int);
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern void fn_8029C570(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
@@ -99,7 +99,7 @@ void fn_8029C22C(void) {
     int *poolSlot;
     int index;
     float frameTime = readFrameTime();
-    if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {
+    if (!((float)__fabs((double)frameTime) <= s_floatEpsilon)) {
         poolSlot = (int *)&waterPools;
         for (index = 0; index < numWaterPools; index++) {
             fn_8029D574(*poolSlot);
@@ -210,7 +210,7 @@ void waterSplashCallback(void *records, int recordCount) {
     extern int isSplashSystemActive(void);
     extern int numWaterPools, numShallowWaterAreas;
     extern int waterPools[], shallowWaterAreas[];
-    extern float lbl_80558DC4, maxSplashDistance, minSplashSpeed;
+    extern float s_floatEpsilon, maxSplashDistance, minSplashSpeed;
     float minSpeed;    /* minSplashSpeed = 2.5 */
     float frameTime;
     float maxDistance; /* maxSplashDistance = 2500.0 */
@@ -221,7 +221,7 @@ void waterSplashCallback(void *records, int recordCount) {
 
     maxDistance = maxSplashDistance;
     frameTime = readFrameTime();
-    if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {  /* 1.19e-7 */
+    if (!((float)__fabs((double)frameTime) <= s_floatEpsilon)) {  /* 1.19e-7 */
         minSpeed = minSplashSpeed;
         numObjects = 0;
         record = (NearObject *)records;
@@ -976,7 +976,7 @@ void fn_8029D574(int arg0) {
     char *pool = (char *)arg0;
     /* Advance the water pool's disturbance timer and, when it crosses 1.0,
      * spawn a random ripple within the grid and step the simulation. */
-    if (*(float *)(pool + 0x34) >= 1.0f - lbl_80558DC4) {
+    if (*(float *)(pool + 0x34) >= 1.0f - s_floatEpsilon) {
         float range = *(float *)(pool + 0x28);
         disturbance = randFloatBetween(-range, range);
         y = fn_80287B94(1, *(int *)(pool + 0x10) - 2);
@@ -1299,7 +1299,7 @@ void fn_8029DDB8(void *arg0)
 
 extern float readFrameTime(void);
 extern void fn_8029D574(int);
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern void fn_8029C570(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
@@ -1359,14 +1359,14 @@ int fn_8029DFE0(void *arg0, void *arg1) {
 
     delta.x = x;
     delta.z = z;
-    if (u >= lbl_8056465C - lbl_80558DC4 &&
-        u <= upper + lbl_80558DC4)
+    if (u >= lbl_8056465C - s_floatEpsilon &&
+        u <= upper + s_floatEpsilon)
         test = 1;
     if (test) {
         float upper2 = (float)*(int *)((char *)arg0 + 0x10) - lbl_805646A0;
         test = 0;
-        if (v >= lbl_8056465C - lbl_80558DC4 &&
-            v <= upper2 + lbl_80558DC4)
+        if (v >= lbl_8056465C - s_floatEpsilon &&
+            v <= upper2 + s_floatEpsilon)
             test = 1;
         if (test) inside = 1;
     }
@@ -1397,7 +1397,7 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
    delta[0] = pos[0] - *(float *)(obj + 0x38);
    direction[0] = vx;
    direction[1] = vz;
-   if ((float)__fabs(magnitude) <= lbl_80558DC4) return;
+   if ((float)__fabs(magnitude) <= s_floatEpsilon) return;
  }
  x=pos[1]-height;
  reach=mslSqrt(radius*radius-x*x);
@@ -1726,7 +1726,7 @@ int fn_8029EAE8(void *object) {
 }
 /* Whether point (x,y,z) is inside water area's XZ footprint and below its surface.
  * The footprint is the box spanned by the corners area[0..2] and area[9..11] (x,z
- * ranges taken in either order), widened by the float epsilon lbl_80558DC4
+ * ranges taken in either order), widened by the float epsilon s_floatEpsilon
  * (2^-23); the surface is area[1] - 0.1f (lbl_80564634). Callers use it to decide
  * whether a water splash should be emitted at the point. */
 
@@ -1762,7 +1762,7 @@ int fn_8029EAE8(void *object) {
   }
   testCoord = point[0];
   inXRange = 0;
-  if ((testCoord >= (minX - lbl_80558DC4)) && (testCoord <= (maxX + lbl_80558DC4)))
+  if ((testCoord >= (minX - s_floatEpsilon)) && (testCoord <= (maxX + s_floatEpsilon)))
   {
     inXRange = 1;
   }
@@ -1789,7 +1789,7 @@ int fn_8029EAE8(void *object) {
     }
     testCoord = point[2];
     inZRange = 0;
-    if ((testCoord >= (minZ - lbl_80558DC4)) && (testCoord <= (maxZ + lbl_80558DC4)))
+    if ((testCoord >= (minZ - s_floatEpsilon)) && (testCoord <= (maxZ + s_floatEpsilon)))
     {
       inZRange = 1;
     }
@@ -1992,7 +1992,7 @@ int fn_8029EF60(void *effect) {
 }
 extern float readFrameTime(void);
 extern void fn_8029D574(int);
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern void fn_8029C570(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);

@@ -410,10 +410,19 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     f32 f28;
     f32 f27;
     f32 f26;
-    f32 f4;
+    f32 f4_1;
+    f32 f4_2;
+    f32 f4_3;
+    f32 f4_4;
+    f32 f4_5;
     f32 f3;
     f32 f2;
-    f32 f1;
+    f32 f1_1;
+    f32 f1_2;
+    f32 f1_3;
+    f32 f1_4;
+    f32 f1_5;
+    f32 f1_6;
     f32 f0;
     void *sub;
     s32 flag;
@@ -422,8 +431,8 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     sub = *(void **)((char *)arg0 + 0x140);
     entry = lbl_8049A218 + (*(s32 *)arg0 * 4);
     if (isPhysicsReady() == 0) {
-        sp48 = *(Vec *)((char *)sub + 0x60);
         flag = *(s32 *)((char *)sub + 0x2620) > 0;
+        sp48 = *(Vec *)((char *)sub + 0x60);
         f30 = sp48.z;
         f31 = sp48.y;
         rec = (char *)sub + 0x6C;
@@ -462,27 +471,30 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
         } else {
             entry[2] = entry[2] + lbl_80563E88;
         }
-        f4 = entry[0] + (sp48.y - f2);
+        f4_1 = entry[0] + (sp48.y - f2);
         f0 = (entry[2] - lbl_80563E78) / lbl_80563E30;
         f3 = lbl_80563E30;
         f3 = f3 < f0 ? f3 : f0;
         f3 = f3 > lbl_80563E78 ? f3 : lbl_80563E78;
-        f1 = lbl_80563E88 * (lbl_80563E8C + f3 * lbl_80563E90);
-        if (flag != 0) {
+        f1_1 = lbl_80563E88 * (lbl_80563E8C + f3 * lbl_80563E90);
+        if (flag) {
             f2 = lbl_80563E94;
         } else {
             f2 = lbl_80563E98;
         }
-        if (f4 < entry[1]) {
-            f4 = f4 > entry[1] - f2 ? f4 : entry[1] - f2;
+        if (f4_1 < entry[1]) {
+            f0 = entry[1] - f2;
+            f4_1 = f4_1 > f0 ? f4_1 : f0;
+            entry[1] = f4_1;
         } else {
-            f4 = f4 < entry[1] + f1 ? f4 : entry[1] + f1;
+            f0 = entry[1] + f1_1;
+            f4_1 = f4_1 < f0 ? f4_1 : f0;
+            entry[1] = f4_1;
         }
-        entry[1] = f4;
         if ((f32)(unsigned int)(fn_8026A520(*(s32 *)((char *)sub + 0x1EC)) > lbl_80563E78) != lbl_80563E78) {
-            f1 = lbl_80563E9C + entry[3];
-            f1 = f1 < lbl_80563E30 ? f1 : lbl_80563E30;
-            entry[3] = f1;
+            f1_2 = lbl_80563E9C + entry[3];
+            f1_3 = f1_2 < lbl_80563E30 ? f1_2 : lbl_80563E30;
+            entry[3] = f1_3;
         } else {
             f0 = entry[3] - lbl_80563EA0;
             f0 = f0 > lbl_80563E78 ? f0 : lbl_80563E78;
@@ -495,17 +507,17 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     f3 = ((f32 *)lbl_8049A208)[3];
     f0 = lbl_80563EA8 + ((f32 *)lbl_8049A208)[2];
     f3 = f3 > f0 ? f3 : f0;
-    f4 = lbl_80563E30;
-    f1 = (f2 - ((f32 *)lbl_8049A208)[2]) / (f3 - ((f32 *)lbl_8049A208)[2]);
-    f4 = f4 < f1 ? f4 : f1;
-    f4 = f4 > lbl_80563E78 ? f4 : lbl_80563E78;
-    f4 = lbl_80563E78 + f4 * lbl_80563E30;
-    f0 = lbl_80563E4C * f4;
-    ((Vec *)arg1)->y = ((Vec *)arg1)->y + ((f32 *)lbl_8049A208)[0] * f4;
-    ((Vec *)arg2)->y = ((Vec *)arg2)->y + ((f32 *)lbl_8049A208)[1] * f4;
-    f1 = lbl_80563E30;
-    f1 = f1 < f0 ? f1 : f0;
-    fn_8026ED64((s32 *)arg0, (Vec *)arg1, (Vec *)arg2, f1);
+    f4_2 = lbl_80563E30;
+    f1_4 = (f2 - ((f32 *)lbl_8049A208)[2]) / (f3 - ((f32 *)lbl_8049A208)[2]);
+    f4_3 = f4_2 < f1_4 ? f4_2 : f1_4;
+    f4_4 = f4_3 > lbl_80563E78 ? f4_3 : lbl_80563E78;
+    f4_5 = lbl_80563E78 + f4_4 * lbl_80563E30;
+    f0 = lbl_80563E4C * f4_5;
+    ((Vec *)arg1)->y = ((Vec *)arg1)->y + ((f32 *)lbl_8049A208)[0] * f4_5;
+    ((Vec *)arg2)->y = ((Vec *)arg2)->y + ((f32 *)lbl_8049A208)[1] * f4_5;
+    f1_5 = f1_4 < f0 ? f1_4 : f0;
+    f1_6 = lbl_80563E30;
+    fn_8026ED64((s32 *)arg0, (Vec *)arg1, (Vec *)arg2, f1_6);
 }
 #pragma pop
 
@@ -1083,7 +1095,7 @@ f32 fn_802704E0(s32 typeId, void *sub, f32 value) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern f32 lbl_80563EA4;
 extern f32 lbl_80563F00;
 extern f32 lbl_80563F04;
@@ -1147,9 +1159,9 @@ void fn_802704E4(Car *car) {
     f0 = *(f32 *)((char *)car->sub + 0x5E4);
     f1 = cond ? lbl_80563F24 : lbl_80563E58;
     sp48.y += f0 * f1;
-    if ((f32)__fabs(f31 - car->unk19C) <= lbl_80558DC4[0]) {
+    if ((f32)__fabs(f31 - car->unk19C) <= s_floatEpsilon[0]) {
         cond29 = *(f32 *)((char *)car->sub + 0x25D8) < lbl_80563F28;
-        cond = !((f32)__fabs(f31) <= lbl_80558DC4[0]);
+        cond = !((f32)__fabs(f31) <= s_floatEpsilon[0]);
         sp3C.x = sp48.x - car->v114.x;
         sp3C.y = sp48.y - car->v114.y;
         sp3C.z = sp48.z - car->v114.z;

@@ -14,7 +14,7 @@ extern "C" f32 fn_801429D0(f32, f32);
 extern "C" f64 lbl_80561780;
 extern "C" char lbl_8032F39C[];
 extern "C" f32 lbl_8042FD08[];
-extern "C" f32 lbl_80558DC4[];
+extern "C" f32 s_floatEpsilon[];
 extern "C" f32 PSVECDotProduct(const void *, const void *);
 extern "C" f32 lbl_80561750, lbl_80561754, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_80561790, lbl_80561794, lbl_80561798;
 // The bonus trackers' two shared multipliers, used from the first reset below.
@@ -22,7 +22,7 @@ extern "C" f32 lbl_80561750, lbl_80561754, lbl_8056177C, lbl_80561788, lbl_80561
 #define BONUS_NONE  lbl_80561754 // .sdata2: 0.0f
  #define FRAME_TIME  lbl_8056177C // .sdata2: 0.0166834f, one 60 Hz frame
  // Constants of the drift test, shared with fn_80159624.
- #define DRIFT_EPSILON     lbl_80558DC4[0] // .sdata: 2^-23, the "is zero" tolerance
+ #define DRIFT_EPSILON     s_floatEpsilon[0] // .sdata: 2^-23, the "is zero" tolerance
  #define DRIFT_MIN_SPEED   lbl_80561788    // .sdata2: 5.0f, least speed a drift counts at
  #define DRIFT_MAX_TIME    lbl_80561760    // .sdata2: 0.5f, most the ground timer may read
  #define DRIFT_KEEP_SLIP   lbl_8056178C    // .sdata2: 0.15f, sideways share of speed that keeps a drift going
@@ -510,7 +510,7 @@ extern f32 lbl_80561750;
 extern f32 lbl_80561754;
 extern f32 lbl_8056177C;
 extern f32 lbl_805617C8;
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern f32 sCurrentGameTime;
 extern "C" void Abend_Log(const char *, ...);
 extern "C" __declspec(section ".data") char lbl_8032E4E0[];
@@ -1961,7 +1961,7 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
  Fn8015889C* self = (Fn8015889C*)arg0;
  u8* bytes = (u8*)arg0;
  f32 result = 0.0f;
- if ((f32)__fabs(*(f32*)((u8*)arg1+0x2690)) <= lbl_80558DC4[0] && self->v37()) {
+ if ((f32)__fabs(*(f32*)((u8*)arg1+0x2690)) <= s_floatEpsilon[0] && self->v37()) {
   if (*(f32*)(bytes+0x25c) > *(f32*)(bytes+0x24c)) self->v32();
   f32 speed = *(f32*)((u8*)arg1+0x25d4);
   f32 delta = lbl_8056177C * speed;
@@ -1974,7 +1974,7 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
    if (*(u8**)(bytes+0x26c)) *(s32*)(*(u8**)(bytes+0x26c)+8)=0;
   }
   result = 0.0f;
- } else if ((f32)__fabs(*(f32*)(bytes+0x258)) <= lbl_80558DC4[0]) {
+ } else if ((f32)__fabs(*(f32*)(bytes+0x258)) <= s_floatEpsilon[0]) {
   f32 value = 0.0f;
   if (*(f32*)(bytes+0x25c) > *(f32*)(bytes+0x24c) && self->v23()>0) {
    value = *(f32*)(bytes+0x250) * self->v20(self->v23());
@@ -2074,7 +2074,7 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
  }
  result = lbl_80561754; done = 0;
  if (arg0->v37() != 0) { n = *(s32*)((u8*)arg0 + 0xc); s32 cur = arg0->v21(); if (cur == n - 1) done = 1; }
- if ((f32)__fabs(arg0->m254) <= lbl_80558DC4[0] || done) {
+ if ((f32)__fabs(arg0->m254) <= s_floatEpsilon[0] || done) {
   if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = lbl_80561750; arg0->m264 = 0; arg0->m25c = full; result = temp; }
   if (!done) { if (arg0->m260 > 0) { s32 res = arg0->m258; if (res != 0) fn_801CB6E4((void*)res, *(s32*)((u8*)arg0 + 4)); arg0->m260 = 0; } }
  } else if (arg0->m264 > 0) arg0->v32();
@@ -2148,7 +2148,7 @@ extern "C" f32 fn_80159F2C(void* a, void* arg1, void* arg2) {
         f32 limit = lbl_805617A0;
         f32 elapsed = now - *(f32*)(p+0x2d4);
         if (!(elapsed > limit)) {
-            bool fast = *(f32*)(player+0x25bc) > lbl_80558DC4[0];
+            bool fast = *(f32*)(player+0x25bc) > s_floatEpsilon[0];
             if (fast) goto skip_reset;
         }
         p[0x2d1] = 0;
@@ -2350,7 +2350,7 @@ extern "C" void recordTreeRunBonusEvent(void *tracker, void *player, s32 eventTy
 #define sFullSpeed lbl_8055A02C /* .sdata: 100 */
 #define sMinSpeedFraction lbl_805617B4 /* .sdata2: 4/9 of full speed */
 #define sRepeatWindow lbl_80561788 /* .sdata2: 5 s, how long a repeat id is ignored */
-#define sSameFrameEps lbl_80558DC4 /* .sdata2: 2^-23, "same frame" tolerance */
+#define sSameFrameEps s_floatEpsilon /* .sdata2: 2^-23, "same frame" tolerance */
     if (!(*(f32*)((u8*)player + 0x25d4) > (sMinSpeedFraction * sFullSpeed))) {
         return;
     }
@@ -2387,9 +2387,9 @@ extern "C" void recordTreeRunBonusEvent(void *tracker, void *player, s32 eventTy
     oldest->flag = recordedThisFrame;
     oldest->id = eventId;
 }
-// lbl_80558DC4 is the "has this float moved at all" tolerance; sCurrentGameTime is
+// s_floatEpsilon is the "has this float moved at all" tolerance; sCurrentGameTime is
 // the running game clock, saved here as the tracker's start time.
-#define MOVE_SPEED_EPS  lbl_80558DC4  // .sdata: 2^-23, "is the player moving" tolerance
+#define MOVE_SPEED_EPS  s_floatEpsilon  // .sdata: 2^-23, "is the player moving" tolerance
 #define GAME_TIME       sCurrentGameTime  // .sbss: current game time, advanced every frame
 // Latch a tree-run bonus tracker's "started" flag and save the current time as its
 // start time the first frame the player's speed rises above the movement tolerance.
@@ -2767,7 +2767,7 @@ extern "C" void fn_8015B23C(Unk8015A368C* object) {
 /* Return the tracker's result: max int once a slot has finished (+0x294), else
    the best finished value (+0x290) if above zero, else the best active value (+0x28C). */
 extern "C" s32 fn_8015B2E0(void* __restrict tracker) {
-#define kZeroEpsilon lbl_80558DC4[0]
+#define kZeroEpsilon s_floatEpsilon[0]
     if (*(u8*)((char*)tracker + 0x294)) return 0x7fffffff;
     f32 best = *(f32*)((char*)tracker + 0x290);
     if (best > kZeroEpsilon) return (s32)best;
@@ -2812,7 +2812,7 @@ static inline BOOL isSlotMoving_8015B404(s32 i) {
     BOOL moving;
     u8* o = (u8*)getRegisteredObject(i);
     if (o != 0) {
-        moving = !((f32)__fabs(*(f32*)(o + 0x2690)) <= lbl_80558DC4[0]);
+        moving = !((f32)__fabs(*(f32*)(o + 0x2690)) <= s_floatEpsilon[0]);
     } else {
         moving = FALSE;
     }
@@ -2820,7 +2820,7 @@ static inline BOOL isSlotMoving_8015B404(s32 i) {
 }
 
 static inline BOOL isSlotActive_8015B404(u8* p) {
-    return *(f32*)(p + 0x24C) > lbl_80558DC4[0];
+    return *(f32*)(p + 0x24C) > s_floatEpsilon[0];
 }
 
 extern "C" f32 fn_8015B404(void* arg0) {
@@ -2834,13 +2834,13 @@ extern "C" f32 fn_8015B404(void* arg0) {
     *(f32*)(base + 0x290) = zero;
     *(f32*)(base + 0x28C) = zero;
     for (i = 0; i < 8; i++, p += 8) {
-        s32 active = *(f32*)(p + 0x24C) > lbl_80558DC4[0];
+        s32 active = *(f32*)(p + 0x24C) > s_floatEpsilon[0];
         if (active) {
             f32 a = *(f32*)(p + 0x250);
             f32 b = *(f32*)(base + 0x28C);
             b = (b > a) ? b : a;
             *(f32*)(base + 0x28C) = b;
-            s32 still = *(f32*)(p + 0x24C) > lbl_80558DC4[0];
+            s32 still = *(f32*)(p + 0x24C) > s_floatEpsilon[0];
             if (still) {
                 f32 t = *(volatile f32*)(p + 0x24C);
                 *(f32*)(p + 0x24C) = t - one;
@@ -2849,11 +2849,11 @@ extern "C" f32 fn_8015B404(void* arg0) {
             s32 flag;
             s32 more;
             if (o != 0) {
-                flag = !((f32)__fabs(*(f32*)(o + 0x2690)) <= lbl_80558DC4[0]);
+                flag = !((f32)__fabs(*(f32*)(o + 0x2690)) <= s_floatEpsilon[0]);
             } else {
                 flag = 0;
             }
-            if (flag != 0 || (more = *(f32*)(p + 0x24C) > lbl_80558DC4[0]) == 0) {
+            if (flag != 0 || (more = *(f32*)(p + 0x24C) > s_floatEpsilon[0]) == 0) {
                 *(f32*)(p + 0x24C) = zero;
                 *(u8*)(base + 0x294) = flag;
                 f32 d = *(f32*)(p + 0x250);
@@ -2864,10 +2864,10 @@ extern "C" f32 fn_8015B404(void* arg0) {
         }
     }
     f32 result = 0.0f;
-    if (*(f32*)(base + 0x28C) > lbl_80558DC4[0]) {
+    if (*(f32*)(base + 0x28C) > s_floatEpsilon[0]) {
         self->v30();
         self->v32();
-        if (*(f32*)(base + 0x290) > lbl_80558DC4[0]) {
+        if (*(f32*)(base + 0x290) > s_floatEpsilon[0]) {
             f32 sp8 = self->v18(self->v21());
             self->v33(&sp8);
             self->v31();
@@ -2895,7 +2895,7 @@ extern "C" void fn_8015B618(void *arg0, void *context) {
     s32 itemId;
 
     /* If the active timer/value at 0x28C is above threshold, refresh selection via vtable hooks. */
-    if (*(f32*)((u8*)arg0 + 0x28C) > lbl_80558DC4[0]) {
+    if (*(f32*)((u8*)arg0 + 0x28C) > s_floatEpsilon[0]) {
         selectedIndex = ((LocalVtable*)arg0)->v21();
         selectedValue = ((LocalVtable*)arg0)->v18(selectedIndex);
         ((LocalVtable*)arg0)->v33(&selectedValue);
@@ -2942,7 +2942,7 @@ extern "C" void fn_8015B788(void* arg0, s32 arg1, f32 farg0) {
     BOOL invalid;
 
     if (obj != 0) {
-        invalid = !((f32)__fabs(*(f32*)((u8*)obj + 0x2690)) <= lbl_80558DC4[0]);
+        invalid = !((f32)__fabs(*(f32*)((u8*)obj + 0x2690)) <= s_floatEpsilon[0]);
     } else {
         invalid = FALSE;
     }
@@ -2951,7 +2951,7 @@ extern "C" void fn_8015B788(void* arg0, s32 arg1, f32 farg0) {
     }
 
     u8* p = (u8*)arg0 + arg1 * 8;
-    if ((f32)__fabs(*(f32*)(p + 0x24C)) <= lbl_80558DC4[0]) {
+    if ((f32)__fabs(*(f32*)(p + 0x24C)) <= s_floatEpsilon[0]) {
         *(f32*)(p + 0x250) = farg0;
     } else {
         f32 cur = *(f32*)(p + 0x250);
@@ -3112,7 +3112,7 @@ struct ArrayTracker {
 // Globals the bonus trackers share.
 #define CFG_SCORE_SCALE  lbl_8032F39C  // .data: "score_scale", config key of the global score multiplier
 #define BONUS_TYPE_SCALE lbl_8042FD08  // .bss: score multiplier per bonus category, indexed by tracker+0x4
-#define BONUS_EPSILON    lbl_80558DC4  // .sdata: 2^-23; |value| <= this means nothing was scored
+#define BONUS_EPSILON    s_floatEpsilon  // .sdata: 2^-23; |value| <= this means nothing was scored
 #define BONUS_TEXT_FMT   lbl_8055A058  // .sdata: "%s", format of the popup's print* setters
 #define BONUS_TEXT2_FMT  lbl_8055A05C  // .sdata: "%s %d", the same line with a second value after it
 #define BONUS_QUEUED_STEP 0x168        // 360, taken per event queued since the last frame
@@ -3315,7 +3315,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
     f32 magnitude = (f32)__fabs(accumulated);
     struct V13 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(void*); };
 
-    if (!(magnitude <= lbl_80558DC4[0])) {
+    if (!(magnitude <= s_floatEpsilon[0])) {
         f32 zero = lbl_80561754;
         s32 pending = tracker->m26c;
         s32 events = *(s32*)((char*)tracker + 0x274);      // bonus events counted since the last frame
@@ -4322,7 +4322,7 @@ extern "C" s32 fn_80161C4C(void);
     #define TRUCK_SLOT_OK     fn_801B8570
     #define CHALLENGE_OVER    fn_80161BB8
     #define CHALLENGE_RUNNING fn_80161C4C
-    #define SPEED_EPSILON     lbl_80558DC4[0]
+    #define SPEED_EPSILON     s_floatEpsilon[0]
     f32 total = lbl_80561754;
     s32 itemOffset = 0;
     s32 index = 0;
@@ -4812,7 +4812,7 @@ extern "C" f32 lbl_80561790;
 //   +0x2690 f32   its spin, which has to be still for a drift to count
 //
 // The globals the drift test compares those against.
-#define DRIFT_EPSILON    lbl_80558DC4[0]  // .sdata: 2^-23, the "is zero" tolerance
+#define DRIFT_EPSILON    s_floatEpsilon[0]  // .sdata: 2^-23, the "is zero" tolerance
 #define DRIFT_MIN_SPEED  lbl_80561788     // .sdata2: 5.0f, the least speed a drift counts at
 #define DRIFT_MAX_TIME   lbl_80561760     // .sdata2: 0.5f, the most the ground timer may read
 #define DRIFT_KEEP_SLIP  lbl_8056178C     // .sdata2: 0.15f, sideways share of the speed that

@@ -582,7 +582,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     extern f32 lbl_80558DC0[];
     extern char lbl_8055AB34[4];
     extern void *fn_8001BB58(s32, s32, s32);
-    extern f32 lbl_80558DC4[];
+    extern f32 s_floatEpsilon[];
     char *strings = lbl_80337AC8;
     u8 *obj = (u8 *)arg0;
     s32 *key = (s32 *)arg1;
@@ -699,7 +699,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     case 2: {
         f32 t = lbl_805629E0 + *(f32 *)(obj + 4);
         *(f32 *)(obj + 4) = (lbl_805629E4 < t) ? lbl_805629E4 : t;
-        if ((f32)__fabs(*(f32 *)(obj + 4) - lbl_805629E4) <= lbl_80558DC4[0]) {
+        if ((f32)__fabs(*(f32 *)(obj + 4) - lbl_805629E4) <= s_floatEpsilon[0]) {
             *(s32 *)obj = 3;
         }
         break;

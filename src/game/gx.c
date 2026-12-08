@@ -1049,7 +1049,7 @@ extern double __fabs(double);
 void HomeMenu_beginFrame(void *alarm) {
     /* GX draw-sync callback: reset per-frame state, arm the FIFO break point,
      * and flag a sensor-threshold exceed once per enabled frame. */
-    extern char lbl_80558DC4[];
+    extern char s_floatEpsilon[];
     char fifoBuffer[0x80];
     int fifoReadPtr;
     int fifoWritePtr;
@@ -1059,7 +1059,7 @@ void HomeMenu_beginFrame(void *alarm) {
 #define sGxDrawSyncCount  lbl_8055FD30
 #define sRenderRequest    gRenderRequest
 #define sSensorStatus     gGxFogState
-#define sJitterThreshold  lbl_80558DC4
+#define sJitterThreshold  s_floatEpsilon
     drInvalidateVertexFormatCache();
     *(volatile unsigned char *)&lbl_8055FE39 = 1;
     sGxFifoFlushStart = lbl_8055FD94;
@@ -1273,10 +1273,10 @@ void fn_802CFFAC(int arg0, int arg1, int arg2)
 /* Set up a float interpolation in the GX state block (start +8, step +0x10, per-step increment +0xC), active only when |delta| exceeds the jitter threshold. */
 void fn_802D0014(float startValue, float endValue, float delta) {
     extern unsigned char gGxFogState[];
-    extern char lbl_80558DC4[];
+    extern char s_floatEpsilon[];
     float absDelta = (float)__fabs((double)delta);
     ((float *)gGxFogState)[2] = startValue;
-    if (!(absDelta <= *(float *)lbl_80558DC4)) {
+    if (!(absDelta <= *(float *)s_floatEpsilon)) {
         gGxFogState[0] = 1;
         ((float *)gGxFogState)[3] = startValue + ((endValue - startValue) / delta);
     } else {
@@ -2218,12 +2218,13 @@ extern float lbl_80564F80, lbl_80564F88, lbl_80564F8C, lbl_80564F90, lbl_80564F9
 extern double lbl_80564FA0;
 #pragma push
 #pragma processor 750
-void gxInitPointLight(void *light, float *a, float *b, unsigned char *color, float scale) {
+void gxInitPointLight(void *light, const float *a, const float *b, const unsigned char *color, float scale) {
+#pragma opt_lifetimes on
     unsigned char rgba[4];
     float vec[3];
     float bx, by, bz, x, y, z, mag, nz;
-    float vz, vx, vy, k;
-    rgba[1]=color[1]; rgba[0]=color[0]; rgba[2]=color[2]; rgba[3]=color[3];
+    float vx, vy, vz, k;
+    rgba[0]=color[0]; rgba[1]=color[1]; rgba[2]=color[2]; rgba[3]=color[3];
     GXInitLightColor(light, rgba);
     x=a[0]+b[0];
     y=a[1]+b[1];
@@ -2604,19 +2605,18 @@ void gxApplyPendingClear(void)
   float sp60[12];
   float sp20[16];
   volatile float sp18;
-  volatile float sp14;
-  volatile float sp10;
-  Color802D2218 fogColor;
   unsigned char tevColor[4];
+  Color802D2218 fogColor;
   float temp_f1;
   float temp_f1_2;
   float vertexZ;
+  volatile float sp10;
   register volatile float *fifo;
+  float temp_f30;
   float temp_f31;
   int var_ctr;
   int var_r0;
   int var_r0_2;
-  float temp_f30;
   int var_r0_3;
   int var_r0_4;
   int var_r4;
@@ -2646,8 +2646,7 @@ void gxApplyPendingClear(void)
     GXSetColorUpdate(sClearState_802D2218.clearColor);
     GXSetAlphaUpdate(sClearState_802D2218.clearColor);
     GXSetZMode(1, 7, sClearState_802D2218.clearZ);
-    fogColor = *((Color802D2218 *) (&sFogState_802D2218[1]));
-    ((void (*)(int, Color802D2218, float, float, float, float)) GXSetFog)(0, fogColor, lbl_80564F88, lbl_80564F88, lbl_80564F88, lbl_80564F88);
+    ((void (*)(int, Color802D2218, float, float, float, float)) GXSetFog)(0, (fogColor = *((Color802D2218 *) (&sFogState_802D2218[1]))), lbl_80564F88, lbl_80564F88, lbl_80564F88, lbl_80564F88);
     GXSetNumTevStages(1);
     GXSetNumTexGens(0);
     tevColor[0] = sClearState_802D2218.color[0];
@@ -2660,17 +2659,19 @@ void gxApplyPendingClear(void)
     GXSetTevColorOp(0, 0, 0, 0, 0, 0);
     GXSetTevAlphaIn(0, 7, 7, 7, 1);
     GXSetTevAlphaOp(0, 0, 0, 0, 0, 0);
-    new_var = 0;
     GXSetCullMode(0);
+    var_r4 = 0;
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
     GXBegin(0x98, 0, 4);
     vertexZ = lbl_80564FDC;
     fifo = (volatile float *) 0xCC010000;
-    var_r4 = new_var;
+    
     for (var_ctr = 0; var_ctr != 2; var_ctr++)
     {
+    volatile float sp14;
+    float temp;
       var_r0 = 1;
       if (var_r4 & 1)
       {
@@ -2682,9 +2683,10 @@ void gxApplyPendingClear(void)
       {
         var_r0_2 = -1;
       }
+      temp = temp_f30 * ((float) var_r0_2);
       fifo[-0x2000] = sp10;
       sp18 = vertexZ;
-      temp_f1 = temp_f30 * ((float) var_r0_2);
+      temp_f1 = temp;
       fifo[-0x2000] = temp_f1;
       sp14 = temp_f1;
       fifo[-0x2000] = vertexZ;

@@ -132,7 +132,7 @@ extern void applyMorphGroupWeight(void *, float);
 extern void setMorphAudioWeight(int, float);
 extern char lbl_804422F0[];
   extern float f32Zero;
-  __declspec(section ".rodata") extern float lbl_80558DC4;
+  __declspec(section ".rodata") extern float s_floatEpsilon;
 extern int fn_801D56C0(void*);
     extern float PSVECDotProduct(void *, void *);
     extern void PSVECNormalize(void *, void *);
@@ -1423,7 +1423,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
 #define kObstacles      0x70  /* the group's obstacles; count at +0x74 */
 #define kObstacleCount  0x74
 #define kRandomSlot     4     /* the RNG slot randFloatInRange() draws from */
-#define kNearZero       lbl_80558DC4 /* 2.35e-38: bound under which it is zero */
+#define kNearZero       s_floatEpsilon /* 2.35e-38: bound under which it is zero */
 #define kBlendMin       f32Zero /* 0.0f */
 #define kBlendMax       f32One /* 1.0f */
 #define gFrameTick      gFrameCount /* global frame-tick counter */

@@ -68,7 +68,7 @@ extern char lbl_80434990[];
 extern float lbl_80561CDC;
 extern float lbl_80561DE0;
 extern float sWaveAmplitudeZ;
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_8017D2C8();
 extern float sCurrentGameTime;
@@ -1436,7 +1436,7 @@ void fn_80183E7C(void *arg0) {
         float step = *(float *)(self + 0x2650) - lbl_80561D9C;
         if (step < lbl_80561CAC) step = lbl_80561CAC;
         *(float *)(self + 0x2650) = step;
-        if (!(fabsf(step) <= lbl_80558DC4) && *(float *)(self + 0x25d4) < lbl_80561DA0) {
+        if (!(fabsf(step) <= s_floatEpsilon) && *(float *)(self + 0x25d4) < lbl_80561DA0) {
             if (step < lbl_80561CDC) step = lbl_80561CDC;
             *(float *)(self + 0x2650) = step;
             if (*(int *)(self + 0x2620) > 2) {
@@ -1499,10 +1499,10 @@ void fn_80183E7C(void *arg0) {
         unsigned int flags = *(unsigned int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4);
         int active;
         if ((flags & 0x20000) == 0)
-            active = fabsf(*(float *)(self + 0x2690)) <= lbl_80558DC4;
+            active = fabsf(*(float *)(self + 0x2690)) <= s_floatEpsilon;
         else
-            active = fabsf(*(float *)(self + 0x2690) - lbl_80561CD0) <= lbl_80558DC4;
-        if (!(fabsf(*(float *)(self + 0x2650)) <= lbl_80558DC4) && active) {
+            active = fabsf(*(float *)(self + 0x2690) - lbl_80561CD0) <= s_floatEpsilon;
+        if (!(fabsf(*(float *)(self + 0x2650)) <= s_floatEpsilon) && active) {
             if (*(unsigned int *)(self + 0x10) == 0x50434152) {
                 void *obj = *(void **)(self + 0x270);
                 int *vt = *(int **)obj;
@@ -1511,7 +1511,7 @@ void fn_80183E7C(void *arg0) {
                     float speed = *(float *)(self + 0x4c);
                     if (state <= 2 && speed < lbl_80561DB4) {
                         if (state == 0) *(float *)(self + 0x2614) = lbl_80561CAC;
-                        else if (fabsf(*(float *)(self + 0x2614)) <= lbl_80558DC4) {
+                        else if (fabsf(*(float *)(self + 0x2614)) <= s_floatEpsilon) {
                             if (speed < lbl_80561CAC) {
                                 float next = *(float *)(self + 0x2614) + lbl_80561D9C;
                                 if (*(float *)(self + 0x25d4) < lbl_80561D50) next += lbl_80561DB8;
@@ -1563,7 +1563,7 @@ void fn_80183E7C(void *arg0) {
                 vec[0] = *(float *)(self + 0x124) * lbl_80561DBC;
                 vec[1] = *(float *)(self + 0x128) * lbl_80561DBC;
                 vec[2] = *(float *)(self + 0x12c) * lbl_80561DBC;
-                if (!(fabsf(*(float *)(self + 0x2650)) <= lbl_80558DC4))
+                if (!(fabsf(*(float *)(self + 0x2650)) <= s_floatEpsilon))
                     fn_8017B4AC(self, vec);
                 *(int *)(self + 0x2648) = mode + 1;
                 {
@@ -1940,7 +1940,7 @@ void fn_80188E2C(void *arg0, void *arg1)
   memset(dst, 0, 0xFA8u);
   base = a1 + (*((int *) (a0 + 8)));
   t = lbl_8055E460;
-  if (((float) __fabs((double) (t - lbl_80561CD0))) <= lbl_80558DC4)
+  if (((float) __fabs((double) (t - lbl_80561CD0))) <= s_floatEpsilon)
   {
     int *bp = (int *) base;
     int *ap = (int *) (a0 + 0x70);
@@ -2004,7 +2004,7 @@ void fn_80188E2C(void *arg0, void *arg1)
   {
     flags |= 0x40;
   }
-  if (!(((float) __fabs((double) (*((float *) (a0 + 0x2690))))) <= lbl_80558DC4))
+  if (!(((float) __fabs((double) (*((float *) (a0 + 0x2690))))) <= s_floatEpsilon))
   {
     flags |= 0x20;
   }
@@ -2056,7 +2056,7 @@ void fn_80188E2C(void *arg0, void *arg1)
   *((float *) (dst + 0x290)) = *((float *) (a0 + 0x2694));
   *((float *) (dst + 0x294)) = *((float *) (a0 + 0x2698));
   *((int *) (dst + 0x298)) = *((int *) (a0 + 0x268C));
-  if ((*((float *) (a0 + 0x25BC))) > lbl_80558DC4)
+  if ((*((float *) (a0 + 0x25BC))) > s_floatEpsilon)
   {
     *((float *) (dst + 0x2D4)) = *((float *) (a0 + 0x25BC));
   }
@@ -2704,14 +2704,14 @@ extern "C" void CarPhysics_registerTunables(void *car, void **collector) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
+#pragma push
+#pragma opt_propagation off
 void fn_8018A654(void *arg0, void *arg1) {
     void *result;
     int count;
 
-    char *p = (char *)arg1 + 0xec;
-
-    if (*(volatile signed char *)p != 0) {
-        result = loadCarMesh(p);
+    if (*(volatile signed char *)((char *)arg1 + 0xec) != 0) {
+        result = loadCarMesh((char *)arg1 + 0xec);
         *(void **)((char *)arg0 + 0x26c0) = result;
         if (*(int *)((char *)result + 0x10) > 0) {
             *(int *)((char *)arg0 + 0x26c4) = fn_801C1C1C();
@@ -2731,7 +2731,7 @@ void fn_8018A654(void *arg0, void *arg1) {
         *(int *)((char *)arg0 + 0x26c8) = 0;
     }
 }
-
+#pragma pop
 /* Release texture-pattern/animation resources owned by this object, if present. */
 void fn_8018A6F4(void *object) {
     int texPattern = *(int *)((unsigned char *)object + 0x26c8);
@@ -3135,7 +3135,7 @@ float fn_8018AE7C(void *object) {
     if (*(u32 *)((u8 *)table + 4) - 0x00180000U == 0x304U) {
         return lbl_80561DE0;
     }
-    cond = (*(float *)((u8 *)object + 0x25bc) > lbl_80558DC4);
+    cond = (*(float *)((u8 *)object + 0x25bc) > s_floatEpsilon);
     if (cond) {
         return lbl_80561DE0;
     }
@@ -3670,14 +3670,14 @@ void fn_8018BDEC(void *object) {
 extern float __fabsf(float);
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern void fn_801A1474(void *, float);
 /* Update the object's scale factor and recompute cached values derived from it when the new scale differs significantly. */
 void fn_8018BE54(void *arg0, float newScale) {
     char *p = (char *)arg0;
     double d = __fabsf(*(float *)(p + 0x5E4) - newScale);
     float diff = (float)d;
-    if (!(diff <= lbl_80558DC4)) {
+    if (!(diff <= s_floatEpsilon)) {
         double scaleDouble = newScale;
         float scale;
         float scaleSquared;

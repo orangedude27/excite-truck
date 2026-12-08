@@ -14,7 +14,7 @@ static inline void transform_802A8A4C(f32 *m, f32 *src, f32 *dst) {
 }
 extern f32 PSVECDotProduct(const void *, const void *);
 extern void PSVECNormalize(const void *, void *);
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern f32 lbl_80564928, lbl_8056494C;
 extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -228,15 +228,17 @@ void fn_802A86A4(void)
   f32 speed;
   f32 z0;
   f32 half;
+  f32 __repair_entry_scale;
   f32 scale;
   f32 one;
   f32 zero;
-  zero = lbl_80564928;
   one = lbl_8056494C;
+  zero = lbl_80564928;
   half = lbl_80564950;
   i = 0; offset = 0;
   while (i < lbl_804BD6C4[1])
   {
+    __repair_entry_scale = scale;
     entry = *((u8 **) (((u32) lbl_804BD6C4[0]) + offset));
     memset(&sp, 0, 0);
     x = *((f32 *) (entry + 0x60));
@@ -258,7 +260,7 @@ void fn_802A86A4(void)
     ((f32 *) entry)[3] = randFloatBetween(lbl_80564944, lbl_80564948);
     ((f32 *) entry)[4] = zero;
     ((f32 *) entry)[5] = z0;
-    if (((f32) __fabs(PSVECDotProduct(entry + 0xc, entry + 0xc))) <= lbl_80558DC4)
+    if (((f32) __fabs(PSVECDotProduct(entry + 0xc, entry + 0xc))) <= s_floatEpsilon)
     {
       ((f32 *) entry)[3] = one;
     }
@@ -279,20 +281,20 @@ void fn_802A86A4(void)
       f32 p1;
       f32 p2;
       v = (f32 *) ((*((u32 *) (entry + 0x6c))) + suboffset);
-      z = randFloatBetween(-scale, scale);
-      y = randFloatBetween(-scale, scale);
-      x = randFloatBetween(-scale, scale);
+      z = randFloatBetween(-__repair_entry_scale, __repair_entry_scale);
+      y = randFloatBetween(-__repair_entry_scale, __repair_entry_scale);
+      x = randFloatBetween(-__repair_entry_scale, __repair_entry_scale);
       p0 = ((f32 *) entry)[0] + ((f32) x);
       p1 = ((f32 *) entry)[1] + ((f32) y);
-      p2 = ((f32 *) entry)[2] + ((f32) z);
+      p2 = ((f32) z) + ((f32 *) entry)[2];
       v_arr[0] = x; v_arr[1] = y; v_arr[2] = z;
       p_arr[0] = p0; p_arr[1] = p1; p_arr[2] = p2;
       memcpy(v + 6, &sp, 0x10);
       v[0] = p_arr[0]; v[1] = p_arr[1]; v[2] = p_arr[2];
       z0 = randFloatBetween(lbl_80564944, lbl_80564948);
       v[3] = randFloatBetween(lbl_80564944, lbl_80564948);
-      v[4] = zero; v[5] = z0;
-      if (((f32) __fabs(PSVECDotProduct(v + 3, v + 3))) <= lbl_80558DC4)
+      v[5] = z0; v[4] = zero;
+      if (((f32) __fabs(PSVECDotProduct(v + 3, v + 3))) <= s_floatEpsilon)
       {
         v[3] = one;
       }
@@ -379,7 +381,7 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   q[0] = b[0]; q[1] = b[2];
   d[0] = q[0] - p[0]; d[1] = q[1] - p[1];
   length = (d[0] * d[0]) + (d[1] * d[1]);
-  if (!(((f32) __fabs(length)) <= lbl_80558DC4))
+  if (!(((f32) __fabs(length)) <= s_floatEpsilon))
   {
     scale = lbl_8056494C / ((f32) mslSqrt(length));
     d[0] *= scale; d[1] *= scale;
@@ -435,10 +437,10 @@ extern f32 PSVECDotProduct(const void *, const void *);
 extern void PSVECNormalize(const void *, void *);
 extern void PSVECCrossProduct(const void *, const void *, void *);
 extern void MRModel_SetInstanceTransform(s32 arg0, void *arg1);
-extern f32 lbl_80558DC4;
+extern f32 s_floatEpsilon;
 extern f32 lbl_80564928;
 extern f32 lbl_8056494C;
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -475,7 +477,7 @@ void fn_802A8DE8(void) {
             vecData[0] = src[3];
             vecData[1] = src[4];
             vecData[2] = src[5];
-            if ((f32)__fabs((f64)PSVECDotProduct(&vecData[0], &vecData[0])) <= lbl_80558DC4) {
+            if ((f32)__fabs((f64)PSVECDotProduct(&vecData[0], &vecData[0])) <= s_floatEpsilon) {
                 vecData[0] = fy;
                 vecData[1] = fy;
                 vecData[2] = fx;

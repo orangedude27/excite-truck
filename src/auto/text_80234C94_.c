@@ -351,12 +351,12 @@ extern int applyGlobalBrightness(int);
 extern void fn_802C8C04(int);
 extern unsigned short lbl_802FA008[6];
 extern Idx_80235CBC lbl_802FA020;
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern float lbl_805636B0;
 extern float lbl_805636B4;
 extern void *getCurrentUIContext(void);
 static inline int is_close(float a, float b) {
-    if ((float)__fabs(a - b) <= lbl_80558DC4)
+    if ((float)__fabs(a - b) <= s_floatEpsilon)
         return 1;
     return 0;
 }
@@ -427,7 +427,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   objScale = *((float *) (((char *) drawObj) + 0x38));
   unitScale = lbl_805636B0;
   scaleDiff = objScale - unitScale;
-  if (((float) __fabs(scaleDiff)) <= lbl_80558DC4)
+  if (((float) __fabs(scaleDiff)) <= s_floatEpsilon)
   {
     scaleMatches = 1;
   }
@@ -513,7 +513,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
     index = applyGlobalBrightness(arg2);
 
     skip = 0;
-    if ((float)__fabs(*(float *)((char *)obj + 0x38) - lbl_805636B0) <= lbl_80558DC4) {
+    if ((float)__fabs(*(float *)((char *)obj + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
         skip = 1;
     }
     if (!skip) {
@@ -828,7 +828,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     fn_802C8B98(handle, (int)transform);
     renderIdx = applyGlobalBrightness(-1);
     is_close = 0;
-    if ((float)__fabs(*(float *)((char *)transform + 0x38) - lbl_805636B0) <= lbl_80558DC4) {
+    if ((float)__fabs(*(float *)((char *)transform + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
         is_close = 1;
     }
     if (is_close == 0) {

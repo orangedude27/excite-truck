@@ -33,10 +33,10 @@ done:
     return isValid;
 }
 #pragma scheduling on
-extern float lbl_80558DC4[], lbl_80564048, lbl_8056404C, lbl_80564050;
+extern float s_floatEpsilon[], lbl_80564048, lbl_8056404C, lbl_80564050;
 extern double mslSqrt(float);
 extern float PSVECSquareDistance(void *, void *);
-extern float lbl_80558DC4[], lbl_80564048, lbl_8056404C, lbl_80564050, sCurrentGameTime;
+extern float s_floatEpsilon[], lbl_80564048, lbl_8056404C, lbl_80564050, sCurrentGameTime;
 extern float PSVECSquareDistance(void *, void *), fabsf(float);
 extern float lbl_80564054, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
@@ -59,20 +59,20 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
   int k;
   int eq;
   int off;
-  if (((float) __fabs(arg2 - arg3)) <= lbl_80558DC4[0])
+  if (((float) __fabs(arg2 - arg3)) <= s_floatEpsilon[0])
   {
-    eq = ((float) __fabs(PSVECSquareDistance(((char *) arg0) + 0x24, ((char *) arg1) + 0x24))) <= lbl_80558DC4[0];
+    eq = ((float) __fabs(PSVECSquareDistance(((char *) arg0) + 0x24, ((char *) arg1) + 0x24))) <= s_floatEpsilon[0];
     if (eq)
     {
-      eq = ((float) __fabs(PSVECSquareDistance(arg0, arg1))) <= lbl_80558DC4[0];
+      eq = ((float) __fabs(PSVECSquareDistance(arg0, arg1))) <= s_floatEpsilon[0];
     }
     if (eq)
     {
-      eq = ((float) __fabs(PSVECSquareDistance(((char *) arg0) + 0xC, ((char *) arg1) + 0xC))) <= lbl_80558DC4[0];
+      eq = ((float) __fabs(PSVECSquareDistance(((char *) arg0) + 0xC, ((char *) arg1) + 0xC))) <= s_floatEpsilon[0];
     }
     if (eq)
     {
-      eq = ((float) __fabs(PSVECSquareDistance(((char *) arg0) + 0x18, ((char *) arg1) + 0x18))) <= lbl_80558DC4[0];
+      eq = ((float) __fabs(PSVECSquareDistance(((char *) arg0) + 0x18, ((char *) arg1) + 0x18))) <= s_floatEpsilon[0];
     }
     if (eq)
     {

@@ -50,7 +50,7 @@ extern void *lbl_8055EC10;
 extern void *lbl_8055EC1C;
 extern void *lbl_8055EC20;
 extern char lbl_8033ACE8[32];
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern void fn_801E8C84(float *);
 extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
@@ -1270,13 +1270,13 @@ void fn_801F6A98(void *group, int visibilityArg) {
      * 0x48): when the global wind is strong enough, build a scaled wind force per
      * ClothEntry and apply it, then relax constraints, re-pin vertices and set
      * each entry's active flag from the visibility test. */
-    extern float lbl_80558DC4;
+    extern float s_floatEpsilon;
     float windVec[6];
     float windOffset, windScale;
     int windEnabled;
     void *cloth;
     int index;
-    windEnabled = !((float)__fabs((double)readFrameTime()) <= lbl_80558DC4);
+    windEnabled = !((float)__fabs((double)readFrameTime()) <= s_floatEpsilon);
     cloth = group;
     index = 0;
     goto check;
@@ -1400,7 +1400,7 @@ void *fn_801F6D60(void *object, int shouldFree) {
 #pragma push
 #pragma scheduling invalid_target
 // fn_801F6DF0: 0x2A0-count/0x54-stride variant of fn_801F6A98 (0x900/0x48).
-// Global enable = !(fabs(readFrameTime()) <= lbl_80558DC4); when enabled,
+// Global enable = !(fabs(readFrameTime()) <= s_floatEpsilon); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
 // always relaxClothConstraints/fn_801F6728 + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
 // Thunk fn_801F73F0 needs empty extern () to keep tail-call match.
@@ -1409,12 +1409,12 @@ void fn_801F6DF0(void *group, int visibilityArg) {
      * 0x54): when the global wind is strong enough, build per-entry wind angles
      * and apply them, then relax constraints, re-pin vertices and set each
      * entry's active flag from the visibility test. */
-    extern float lbl_80558DC4;
+    extern float s_floatEpsilon;
     float sp[96];
     int windEnabled;
     void *cloth;
     int index;
-    windEnabled = !((float)__fabs((double)readFrameTime()) <= lbl_80558DC4);
+    windEnabled = !((float)__fabs((double)readFrameTime()) <= s_floatEpsilon);
     cloth = group;
     index = 0;
     goto check;

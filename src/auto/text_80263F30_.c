@@ -22,13 +22,13 @@ typedef struct SparkList {
     int count;
 } SparkList;
 extern float getFrameDeltaTime(void);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 static inline void fn_80264D5C_update(SparkList *l, float dt) {
     int i = 0;
     while (i < l->count) {
         SparkParticle *p = &l->items[i];
         p->life -= dt;
-        if (p->life < lbl_80558DC4[0]) {
+        if (p->life < s_floatEpsilon[0]) {
             int count = l->count;
             if (i >= 0 && i < count) {
                 if (i != count - 1) {
@@ -390,12 +390,12 @@ float fn_80264588(void) {
 }
 
 int fn_802645C0(void) {
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     /* True when the current credits object's gate field (+0x18) is within float
-     * epsilon of zero (lbl_80558DC4[0] = 2^-23), i.e. the gate is open. */
+     * epsilon of zero (s_floatEpsilon[0] = 2^-23), i.e. the gate is open. */
     float gate = *(float *)((char *)lbl_8055F444 + 0x18);
     double absGate = __fabs((double)gate);
-    return (float)absGate <= lbl_80558DC4[0];
+    return (float)absGate <= s_floatEpsilon[0];
 }
 
 void fn_802645EC(void) {
@@ -425,7 +425,7 @@ void fn_802645FC(void *obj) {
 }
 #pragma dont_inline on
 void fn_80264618(void *obj) {
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     extern float lbl_80563BF0;
     extern float getFrameDeltaTime(void);
     extern int fn_802645C0(void);
@@ -438,7 +438,7 @@ void fn_80264618(void *obj) {
 
     /* If the timer/counter at +0x1C has reached zero, clear state and run callback; then decay fields at +0x18,+0x20,+0x1C by frame delta down to min. */
     value = (float)__fabs((double)*(float *)((char *)obj + 0x1C));
-    if (value <= lbl_80558DC4[0]) {
+    if (value <= s_floatEpsilon[0]) {
         fn_80221F94(obj, 0);
         fn_80216CA8();
     }
@@ -659,7 +659,7 @@ void* fn_80264A54(void) {
 #pragma processor 750
 #pragma cplusplus on
 void fn_80264A5C(float farg0, float farg1) {
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     extern float lbl_80563BF0;
     extern float lbl_80563C08;
     extern float lbl_80563C0C;
@@ -697,7 +697,7 @@ void fn_80264A5C(float farg0, float farg1) {
     void *temp_r31_2;
     void *temp_r30;
     void *temp_r30_2;
-    if (!((float)__fabs((double)getFrameDeltaTime()) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs((double)getFrameDeltaTime()) <= s_floatEpsilon[0])) {
         screenToCentered(&spC, &sp8, (int)farg0, (int)farg1);
         temp_f4 = spC + (farg0 - (float)(int)farg0);
         temp_f3 = sp8 - (farg1 - (float)(int)farg1);
@@ -776,7 +776,7 @@ int __repair_phase_i;
   {
     p = (SparkParticle *) (((char *) l->items) + off);
     p->life -= dt;
-    if (p->life < lbl_80558DC4[0])
+    if (p->life < s_floatEpsilon[0])
     {
       if ((i >= 0) && (i < l->count))
       {
@@ -819,7 +819,7 @@ int __repair_phase_i;
   {
     p = (SparkParticle *) (((char *) l->items) + __repair_phase_off);
     p->life -= dt;
-    if (p->life < lbl_80558DC4[0])
+    if (p->life < s_floatEpsilon[0])
     {
       if ((__repair_phase_i >= 0) && (__repair_phase_i < l->count))
       {
@@ -1150,10 +1150,10 @@ void fn_80265618(void *timer) {
 #pragma dont_inline on
 /* Advance a countdown timer and mark it complete when it expires. */
 void fn_8026562C(void *timer) {
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     extern float getFrameDeltaTime();
     fn_802645EC();
-    if (*(float *)((char *)timer + 0x18) > lbl_80558DC4[0]) {
+    if (*(float *)((char *)timer + 0x18) > s_floatEpsilon[0]) {
         *(float *)((char *)timer + 0x18) -= getFrameDeltaTime();
     } else {
         *(unsigned char *)((char *)timer + 0x20) = 1;

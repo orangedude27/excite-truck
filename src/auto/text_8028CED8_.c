@@ -16,7 +16,7 @@ extern void fn_8028D7C0(int);
 extern void fn_801E58FC(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_reapplyProjection(void);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float readFrameTime(void);
 extern void fn_8028D728(void);
 extern void fn_8028D4FC(void);
@@ -76,7 +76,7 @@ void fn_8028CF64(void) {
     if (lbl_8055F714 != 0) {
         float frameDelta = readFrameTime();
         float absFrameDelta = (float)__fabs((double)frameDelta);
-        if (!(absFrameDelta <= lbl_80558DC4[0]))
+        if (!(absFrameDelta <= s_floatEpsilon[0]))
             fn_8028D728();
     }
 }
@@ -690,7 +690,7 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
 
     value = readFrameTime();
     abs = (float)__fabs((double)value);
-    if (abs <= lbl_80558DC4[0])
+    if (abs <= s_floatEpsilon[0])
         return;
 
     threshold = lbl_80564414;

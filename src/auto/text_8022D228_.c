@@ -16,7 +16,7 @@ void fn_80128668(void);
 extern char *fn_8022D82C(void *, int, int);
 extern char *strncpy(char *, const char *, unsigned long);
 extern double fabs(double);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern void *operatorNewArray(int, const char *);
 extern char lbl_80340108[];
 extern char lbl_80340114[];
@@ -444,7 +444,7 @@ void fn_8022DE1C(void *gauge) {
     *value = (minValue > snapped) ? minValue : snapped;
 }
 int fn_8022DE88(void *object) {
-#define gZeroEpsilon lbl_80558DC4
+#define gZeroEpsilon s_floatEpsilon
     /* Return 0 when |the float at +0x10 minus the float pointed to by +0x18| is within the zero epsilon, else 1. */
     float current = *(float *)((char *)object + 0x10);
     float *value_ptr = *(float **)((char *)object + 0x18);
@@ -460,7 +460,7 @@ extern double __fabs(double);
 #pragma push
 #pragma optimization_level 1
 int fn_8022DEC4(void *object) {
-#define gZeroEpsilon lbl_80558DC4
+#define gZeroEpsilon s_floatEpsilon
     /* Return 0 when |the float at +0xC minus the float pointed to by +0x18| is within the zero epsilon, else 1. */
     float current = *(float *)((char *)object + 0xC);
     float *value_ptr = *(float **)((char *)object + 0x18);

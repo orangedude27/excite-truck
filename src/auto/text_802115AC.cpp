@@ -760,7 +760,7 @@ extern "C" s32 fn_800241CC(s32);
 extern "C" char lbl_8055B7A0[];
 extern "C" char lbl_8055B7A8[];
 extern "C" s32 lbl_8055EF50;
-extern "C" f32 lbl_80558DC4;
+extern "C" f32 s_floatEpsilon;
 extern "C" f32 lbl_80563454;
 extern "C" void fn_80215298(s32 *, s32 *, s32 *, s32 *, s32, s32, u32);
 extern "C" s32 fn_8021D7C8(void *, s32, s32, s32, s32, s32, s32);
@@ -1082,7 +1082,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             value2 = *(f32 *)((char *)child + 0x10);
         }
         f32 diff = __fabsf(value1 - value2);
-        if (diff > lbl_80558DC4 && *(s32 *)((char *)arg1 + 0x9C) != 0) {
+        if (diff > s_floatEpsilon && *(s32 *)((char *)arg1 + 0x9C) != 0) {
             s32 delta = *(s32 *)((char *)arg1 + 0x14) - 0x25;
             if (delta > 10) {
                 void *node = operatorNew(0x27C, lbl_8055B7A0);

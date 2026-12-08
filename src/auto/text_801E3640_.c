@@ -4,7 +4,7 @@ extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void DrawList_resetAlpha(void);
 extern unsigned short lbl_80562D20, lbl_80562D22, lbl_80562D24;
 extern float PSVECMag(float *);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -258,7 +258,7 @@ void fn_801E3C88(void) {
 #pragma processor 750
 #pragma scheduling invalid_target
 void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     extern float lbl_80562CF4;
     extern float lbl_80562CF8;
     extern float lbl_80562CFC;
@@ -285,21 +285,21 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     fn_801E3640(arg1, vec);
     scale = lbl_80562D0C * farg0;
     mag = PSVECMag(&vec[6]);
-    if (!((float)__fabs((double)mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
         s = -farg0 / mag;
         vec[6] = vec[6] * s;
         vec[7] = vec[7] * s;
         vec[8] = vec[8] * s;
     }
     mag = PSVECMag(&vec[0]);
-    if (!((float)__fabs((double)mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
         s = (scale * lbl_80562D08) / mag;
         vec[0] = vec[0] * s;
         vec[1] = vec[1] * s;
         vec[2] = vec[2] * s;
     }
     mag = PSVECMag(&vec[3]);
-    if (!((float)__fabs((double)mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
         s = (scale * lbl_80562D08) / mag;
         vec[3] = vec[3] * s;
         vec[4] = vec[4] * s;
@@ -406,14 +406,14 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
     matrix[2][1] = delta[1] * lbl_80562D08;
     matrix[2][2] = delta[2] * lbl_80562D08;
     mag = PSVECMag(&matrix[0][0]);
-    if (!((float)__fabs((double)mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
         scale = (farg0 * lbl_80562D08) / mag;
         matrix[0][0] *= scale;
         matrix[0][1] *= scale;
         matrix[0][2] *= scale;
     }
     mag = PSVECMag(&matrix[1][0]);
-    if (!((float)__fabs((double)mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
         scale = (farg0 * lbl_80562D08) / mag;
         matrix[1][0] *= scale;
         matrix[1][1] *= scale;

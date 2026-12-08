@@ -1,6 +1,6 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
-extern char lbl_80558DC4[];
+extern char s_floatEpsilon[];
 extern float lbl_805649F4, lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
@@ -381,7 +381,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                     dst[3] = dst[-3] + c.x / 8.0f;
                     dst[4] = dst[-2] + c.y / 8.0f;
                     dst[5] = dst[-1] + c.z / 8.0f;
-                    if (absDelta > *(float *)lbl_80558DC4) {
+                    if (absDelta > *(float *)s_floatEpsilon) {
                         if (randFloatBetween(0.0f, 1.0f) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && randFloatBetween(0.0f, 1.0f) > t28) {
                             float f18 = randFloatBetween(lbl_80564A34, lbl_80564A38);
                             mid.x = dst[0] + f18 * (dst[3] - dst[0]);
@@ -431,7 +431,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         arg0->amount = v > lbl_805649F0 ? v : lbl_805649F0;
     }
 
-    if ((float)fabs(delta) <= *(float *)lbl_80558DC4) return;
+    if ((float)fabs(delta) <= *(float *)s_floatEpsilon) return;
     if (!(randFloatBetween(lbl_805649F0, lbl_805649FC) < arg0->amount)) return;
 
     angle = randFloatBetween(lbl_80564A48, lbl_80564A4C);
@@ -455,7 +455,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     pos.z += *(float *)((char *)arg1 + 0x14) * scale;
 
     dir = *(Vec *)((char *)arg1 + 0x34);
-    if (*(float *)((char *)arg1 + 0x4C) >= lbl_80564A50 - *(float *)lbl_80558DC4) {
+    if (*(float *)((char *)arg1 + 0x4C) >= lbl_80564A50 - *(float *)s_floatEpsilon) {
         calldir = dir;
         callpos = pos;
         emitEffectEntryJittered(*(int *)lbl_8055F924, &callpos, &calldir, lbl_805649FC);
@@ -1043,7 +1043,7 @@ void fn_802AB770(int arg0) {
     state = (char *)(lbl_8055F928 + arg0 * 0x108);
     obj = GetCarSnapshot(arg0);
     delta = readFrameTime();
-    if (!((float)__fabs(delta) <= *(float *)(void *)&lbl_80558DC4)) {
+    if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
         red = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0x8C, 0xFF);
         green = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xFA, 0xFF);
         blue = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xF0, 0xFF);
@@ -1056,7 +1056,7 @@ void fn_802AB770(int arg0) {
     else
         *(float *)(state + 0xE4) += lbl_80564A34 * delta;
     wave = lbl_805649F0;
-    if (!((float)__fabs(delta) <= *(float *)(void *)&lbl_80558DC4))
+    if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon))
         wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, lbl_805649FC);
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
@@ -1304,7 +1304,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 
     magnitude = (float)fabs(delta);
     wave = lbl_805649F0;
-    withinTolerance = magnitude <= *(float *)(void *)&lbl_80558DC4;
+    withinTolerance = magnitude <= *(float *)(void *)&s_floatEpsilon;
     if (withinTolerance == 0)
         wave = lbl_80564A9C * (float)(int)randFloatBetween(lbl_805649F0, lbl_805649FC);
 

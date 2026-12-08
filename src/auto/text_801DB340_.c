@@ -926,7 +926,7 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
   return var_f31;
 
 }
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1000,7 +1000,7 @@ void fn_801DD3BC(float *value, int flag, float x, float z)
   {
     *weights = one;
     delta = ((float (*)(float, float)) fn_801DCF0C)(x, z) - base;
-    if (!(((float) fabs(delta)) <= lbl_80558DC4[0]))
+    if (!(((float) fabs(delta)) <= s_floatEpsilon[0]))
     {
       if (count >= 3)
       {
@@ -1071,7 +1071,7 @@ void fn_801DD3BC(float *value, int flag, float x, float z)
   }
 
   {
-    float threshold = lbl_80558DC4[0];
+    float threshold = s_floatEpsilon[0];
     int any = 0;
     float magnitude = (float) fabs(*((float *) (slot + 12)));
     p = terrainWeights + i;

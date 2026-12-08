@@ -3452,11 +3452,11 @@ extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
 extern "C" f64 mslSqrt(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
-extern f32 lbl_80558DC4;
+extern f32 s_floatEpsilon;
 extern f32 lbl_80563020;
 #pragma push
 #pragma processor 750
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
 extern "C" f64 mslSqrt(void);
@@ -3495,7 +3495,7 @@ extern "C" void fn_801FC774(void *arg0)
   {
     value = *((f32 *) new_var2);
   }
-  if (!(((f32) __fabs((f64) value)) <= lbl_80558DC4))
+  if (!(((f32) __fabs((f64) value)) <= s_floatEpsilon))
   {
     new_var = ((u8 *) arg0) + 0x44;
     ((void (*)(s32, void *, s32, f32)) fn_802C7AE0)(*((s32 *) new_var), ((u8 *) arg0) + 4, -1, value);

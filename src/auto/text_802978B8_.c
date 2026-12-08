@@ -202,7 +202,7 @@ extern void fn_802C7AE0(int, void *, int);
 extern const float lbl_80564580;
 extern const float lbl_80564584;
 extern const float lbl_80564588;
-extern char lbl_80558DC4[];
+extern char s_floatEpsilon[];
 #pragma paired_single off
 extern double __fabs(double);
 #pragma push
@@ -250,7 +250,7 @@ void fn_80297AFC(void) {
             value = *(float *)(record + 0x38);
         }
 
-        if (!((float)__fabs((double)value) <= *(float *)lbl_80558DC4)) {
+        if (!((float)__fabs((double)value) <= *(float *)s_floatEpsilon)) {
             fn_802C7AE0(*(int *)record, record + 8, *(int *)(record + 4));
         }
     }

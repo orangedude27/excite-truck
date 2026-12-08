@@ -1519,7 +1519,7 @@ extern f32 PSVECSquareDistance(void *, void *);
 extern s32 fn_80139B5C(void *, s32);
 extern void *fn_801B83A0(void);
 extern f32 lbl_80561840, lbl_80561850, lbl_80561854, lbl_80561858;
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -1590,7 +1590,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
             mgr[0x88]=1;
         }
     } else {
-        if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=lbl_80558DC4[0]) {
+        if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
             fn_80276DC8(0);
             for (resetCarIndex=0,resetCarTable=lbl_804348E8;resetCarIndex<getDeitySlotCount();resetCarTable++,resetCarIndex++) {
                 Dummy_801638A0 *manager=(Dummy_801638A0 *)fn_801B83A0();
@@ -2014,7 +2014,7 @@ done:
             mgr[0x88] = 1;
         }
     } else {
-        if ((f32)__fabs(*(f32 *)(mgr + 0x8C)) <= *(f32 *)&lbl_80558DC4) {
+        if ((f32)__fabs(*(f32 *)(mgr + 0x8C)) <= *(f32 *)&s_floatEpsilon) {
             fn_80276DC8(0);
             for (index = 0, introCarTable = lbl_804348E8; index < getDeitySlotCount(); introCarTable++, index++) {
                 void *manager = fn_801B83A0();
@@ -2476,7 +2476,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
             mgr[0x88]=1;
         }
     } else {
-        if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=lbl_80558DC4[0]) {
+        if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
             fn_80276DC8(0);
             for (carIndex=0,resetCarTable=lbl_804348E8;carIndex<getDeitySlotCount();resetCarTable++,carIndex++) {
                 Dummy_801638A0 *manager=(Dummy_801638A0 *)fn_801B83A0();

@@ -12,7 +12,7 @@ static inline float Vec2Dot_802A0F7C(const float *a, const float *b) {
 extern double fabs(double);
 extern float lbl_805646F0;
 extern double __fabs(double);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float lbl_805646E8, lbl_805646EC, lbl_805646F4;
 extern double lbl_805646F8;
 extern void fn_801E9E30(s32, float *);
@@ -45,7 +45,7 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
     float temp;
     float temp2;
     float temp3;
-    if (arg4 != 0 && !((float)__fabs(farg1) <= lbl_80558DC4[0])) {
+    if (arg4 != 0 && !((float)__fabs(farg1) <= s_floatEpsilon[0])) {
         v = lbl_805646E8 * farg1;
         if (v < lbl_805646F0)
             v = v - lbl_805646EC;

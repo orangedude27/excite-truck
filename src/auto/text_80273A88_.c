@@ -487,9 +487,9 @@ extern float PSQUATMultiply(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern double atan(double), fn_8002EF30(float), fabs(double);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float  lbl_80563FC4, lbl_80563FD8, lbl_80563FFC, lbl_80564000, lbl_80564004, lbl_80564008, lbl_8056400C;
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float  lbl_80563FC4, lbl_80563FD8, lbl_80563FFC, lbl_80564000, lbl_80564004, lbl_80564008, lbl_8056400C;
 #pragma push
 #pragma processor 750
@@ -500,7 +500,7 @@ int fn_80274730(void *arg0, float arg1, float arg2, float arg3, float arg4) {
     float th;
     x=(*(float *)(p+0x4c))-(*(float *)(p+0x7c)); y=(*(float *)(p+0x50))-(*(float *)(p+0x80)); z=(*(float *)(p+0x54))-(*(float *)(p+0x84));
     (*(float *)(p+0x70))=x; (*(float *)(p+0x74))=y; (*(float *)(p+0x78))=z;
-    th=lbl_80558DC4[0];
+    th=s_floatEpsilon[0];
     if ((float)__fabs(x)<=th && (float)__fabs(z)<=th) {
         (*(float *)(p+0x70))=(*(float *)(p+0xd8)); (*(float *)(p+0x78))=(*(float *)(p+0xe0));
     }

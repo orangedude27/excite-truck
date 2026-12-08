@@ -7,7 +7,7 @@
 #include <revolution/MTX/mtxtypes.h> /* Vec */
 extern float PSVECDotProduct(const float *, const float *);
 typedef Vec Vec801CF;
-extern f32 lbl_80558DC4[]; /* [0] = 2^-23: "outside the triangle" tolerance */
+extern f32 s_floatEpsilon[]; /* [0] = 2^-23: "outside the triangle" tolerance */
 extern f32 lbl_80562A38, lbl_80562A3C; /* 0.0f and 0.001f */
 extern float PSVECSquareDistance(const float *, const float *);
 
@@ -317,7 +317,7 @@ f32 fn_801CF778(const float *point, const float *origin, const float *dir) {
                     toPoint.x = point.x - vert.x;
                     toPoint.y = point.y - vert.y;
                     toPoint.z = point.z - vert.z;
-                    if (PSVECDotProduct((f32 *)&toPoint, (f32 *)edge) > lbl_80558DC4[0]) {
+                    if (PSVECDotProduct((f32 *)&toPoint, (f32 *)edge) > s_floatEpsilon[0]) {
                         inside = 0;
                     }
                     vidx++;

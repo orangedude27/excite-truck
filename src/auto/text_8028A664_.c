@@ -11,7 +11,7 @@ extern s32 fn_80287B5C(s32);
 extern f32 randFloatBetween(f32, f32);
 extern void PSVECNormalize(f32 *, f32 *);
 extern f64 fabs(f64);
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern f32 lbl_80564328, kScalarOne, lbl_80564334, lbl_80564338, lbl_8056433C;
 extern f32 lbl_80564340, lbl_80564344, lbl_80564348, lbl_80564350, lbl_80564354;
 extern f32 lbl_80564358, lbl_8056435C, lbl_80564360;
@@ -595,7 +595,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
     f32 k31, k30, k29, k28, k27, k26, k25, k24, k23;
     ent = (u8 *)arg0;
     n = arg1;
-    if ((f32)__fabs(readFrameTime()) <= lbl_80558DC4[0]) return;
+    if ((f32)__fabs(readFrameTime()) <= s_floatEpsilon[0]) return;
     pv = &a2;
     tbl_base = (u8 *)terrainChunkTable;
     k23 = lbl_80564334;

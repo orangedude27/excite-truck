@@ -172,7 +172,7 @@ extern "C" f32 readFrameTime(void);
 extern "C" int isSplashSystemActive(void);
 extern "C" f32 getWaterSurfaceY(void);
 extern "C" float __fabsf(float);
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern "C" void emitWheelTrailEffectsPerFrame(void*, s32);
 extern "C" void fn_802A1CC4(void);
 extern "C" void clearEffectArgs(void*);
@@ -457,7 +457,7 @@ extern "C" void emitWheelTrailEffectsPerFrame(void* carEntries, s32 carCount) {
     s32 carIndex;
     s32 wheelIndex;
     frameDelta = __fabs(readFrameTime());
-    if (!(frameDelta <= lbl_80558DC4)) {
+    if (!(frameDelta <= s_floatEpsilon)) {
         carIndex = 0;
         while (carIndex < carCount) {
             if (*(u8*)((char*)carEntries + 0xC) != 0) {
@@ -705,10 +705,10 @@ wheel_next:
             speed = speed * step;
             speed = (amount < speed) ? amount : speed;
             if (max < speed) speed = max;
-            if (*(f32 *)((char *)p + 0x14) > bound - lbl_80558DC4)
+            if (*(f32 *)((char *)p + 0x14) > bound - s_floatEpsilon)
                 *(f32 *)((char *)p + 0x14) -= bound;
             *(f32 *)((char *)p + 0x14) += speed;
-            if (*(f32 *)((char *)p + 0x18) > bound - lbl_80558DC4)
+            if (*(f32 *)((char *)p + 0x18) > bound - s_floatEpsilon)
                 *(f32 *)((char *)p + 0x18) -= bound;
             *(f32 *)((char *)p + (unsigned)0x18) += speed;
         }
@@ -722,7 +722,7 @@ loop_test:
     {
         f64 rawRate = readFrameTime();
         f64 finalRate = __fabs(rawRate);
-        f32 finalLimit = lbl_80558DC4;
+        f32 finalLimit = s_floatEpsilon;
         if (finalLimit >= (f32)finalRate) return;
     }
     advanceParticleSystem(*(s32 *)((char *)arg0 + 0x10));
@@ -798,7 +798,7 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
         }
         if (flag != 0) {
             if (*(f32*)(p + 0x94) * *(f32*)(p + 0x94) > lbl_80564770) {
-                f32 lim = lbl_80564730 - lbl_80558DC4;
+                f32 lim = lbl_80564730 - s_floatEpsilon;
                 unsigned char* addr = (unsigned char*)arg0 + (*(s32*)((char*)arg1 + 4) << 4) + (arg2 - 2) * 4 + 0x14;
                 take = *(f32*)addr > lim;
                 if (take) {
@@ -901,7 +901,7 @@ void fn_802A2434(void *arg0, void *arg1) {
     }
 }
 #pragma pop
-extern "C" f32 lbl_80558DC4;
+extern "C" f32 s_floatEpsilon;
 extern "C" f32 lbl_80564730;
 extern "C" f32 lbl_80564750;
 extern "C" f32 lbl_80564744;
@@ -915,7 +915,7 @@ extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
     f32 wrapPoint = 1.0f;
     s32 trackIndex = *(const s32*)((const char*)emitter + 0x28);
     f32* phase = (f32*)((char*)particleSystem + (trackIndex << 4) + 0x20);
-    f32 wrapThreshold = wrapPoint - lbl_80558DC4;
+    f32 wrapThreshold = wrapPoint - s_floatEpsilon;
     f32 currentPhase = *phase;
     int shouldEmit = currentPhase > wrapThreshold;
     if (shouldEmit) {
@@ -924,7 +924,7 @@ extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
     }
     trackIndex = *(const s32*)((const char*)emitter + 0x28);
     phase = (f32*)((char*)particleSystem + (trackIndex << 4) + 0x20);
-    f32 wrapThreshold2 = 1.0f - lbl_80558DC4;
+    f32 wrapThreshold2 = 1.0f - s_floatEpsilon;
     f32 phase2 = *phase;
     if (phase2 > wrapThreshold2) {
         *phase = phase2 - 1.0f;
@@ -1798,7 +1798,7 @@ extern "C" void fn_802A4118(const void *particleSystem, const void *emitter)
      * incrementing it. */
     s32 trackIndex = *((s32 *) (((char *) emitter) + 0x28));
     f32 *phase = (f32 *) (((char *) particleSystem) + (trackIndex << 2));
-    s32 shouldEmit = phase[2] > (1.0f - lbl_80558DC4);
+    s32 shouldEmit = phase[2] > (1.0f - s_floatEpsilon);
     if (shouldEmit)
     {
         f32 angleOffset = randFloatBetween(-3.14159274f, 3.14159274f);
@@ -1806,9 +1806,9 @@ extern "C" void fn_802A4118(const void *particleSystem, const void *emitter)
     }
     trackIndex = *((s32 *) (((char *) emitter) + 0x28));
     phase = (f32 *) (((char *) particleSystem) + (trackIndex << 2));
-    if (phase[2] > (1.0f - lbl_80558DC4))
+    if (phase[2] > (1.0f - s_floatEpsilon))
     {
-        if (phase || lbl_80558DC4)
+        if (phase || s_floatEpsilon)
         {
             phase[2] = phase[2] - 1.0f;
         }
@@ -2003,13 +2003,13 @@ extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight)
      * emitter's per-axis factors plus random jitter from randFloatBetween, current
      * game time from getGameTimeSeconds, and the passed weight) at the pool's write
      * index, but only when the pool has free capacity and the emitter's
-     * activity value at +0x18 exceeds the 1.0 - lbl_80558DC4 threshold. */
+     * activity value at +0x18 exceeds the 1.0 - s_floatEpsilon threshold. */
     f32 savedWeight = weight;
     long writeIndex = *(s32*)((char*)pool + 4);
     if (writeIndex >= *(s32*)((char*)pool + 8))
         return;
     s32 isActive = *(f32*)((char*)pool + 0x18) >
-        lbl_80564730 - lbl_80558DC4;
+        lbl_80564730 - s_floatEpsilon;
     if (!isActive)
         return;
     f32 posX = *(f32*)pos;
@@ -2079,7 +2079,7 @@ extern "C" void advanceParticleSystem(s32 systemPtr) {
     f32 phase = sys->phase;
     f32 advance = sys->phaseStep;
     sys->liveCount = dst - sys->particles;
-    if (phase > one - lbl_80558DC4)
+    if (phase > one - s_floatEpsilon)
         sys->phase = phase - one;
     sys->phase = sys->phase + advance;
 }

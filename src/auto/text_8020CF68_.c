@@ -53,7 +53,7 @@ extern char lbl_8055EE94;
 extern float lbl_8055EE84, lbl_8055EE88, lbl_8055EE8C, lbl_8055EE90, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_8056331C, lbl_80563320;
 extern float lbl_8056332C;
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 __declspec(section ".sdata") extern double lbl_80563360;
 extern int KERNEL_GetTimeMs(void);
 extern void activateDashSoundSlot(void);
@@ -473,7 +473,7 @@ extern "C" void fn_8020D2D4(void)
             switch (i)
             {
               case 0:
-                if (((float) __fabs((double) lbl_8055EE8C)) <= lbl_80558DC4)
+                if (((float) __fabs((double) lbl_8055EE8C)) <= s_floatEpsilon)
               {
                 a = 0;
               }
@@ -484,7 +484,7 @@ extern "C" void fn_8020D2D4(void)
                 break;
 
               case 1:
-                if (((float) __fabs((double) lbl_8055EE90)) <= lbl_80558DC4)
+                if (((float) __fabs((double) lbl_8055EE90)) <= s_floatEpsilon)
               {
                 a = 0;
               }
@@ -630,7 +630,7 @@ int volumeMenuHandleMessage(int msg) {
 #define volTimeVolumeDn lbl_8055EE98
 #define volTimeVolumeUp lbl_8055EE9C
 #define menuCallback    lbl_8055EE7C
-#define volumeEps       lbl_80558DC4
+#define volumeEps       s_floatEpsilon
 #define volumeMax       lbl_8056331C
 #define volumeRateMs    lbl_8056332C
     int consumed = 1;

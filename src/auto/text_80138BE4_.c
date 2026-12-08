@@ -30,7 +30,7 @@ typedef struct MotionPair {
 #define NO_CROSSING lbl_805613CC /* -1.0f: no crossing time ahead */
 
 extern int motionStateCode;
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 extern float lbl_805613BC;
 extern const float lbl_805613B8;
 void fn_80138F38();
@@ -43,9 +43,9 @@ int fn_80138BE4(float a, float b) {
 
 #pragma dont_inline on
 /* Near-zero test for the motion-crossing solver (motion_is_zero): true when
- * |value| is within the small tolerance 10 * lbl_80558DC4[0]. */
+ * |value| is within the small tolerance 10 * s_floatEpsilon[0]. */
 int fn_80138BFC(float value) {
-    return (float)__fabs((double)value) <= lbl_805613BC * lbl_80558DC4[0];
+    return (float)__fabs((double)value) <= lbl_805613BC * s_floatEpsilon[0];
 }
 #pragma dont_inline reset
 

@@ -128,7 +128,7 @@ void Abend_Panic(const char*, ...);
 void fn_801FCF18(void*, int, int);
 void fn_801FF484(void*, void*);
 float readFrameTime(void);
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 void fn_801FF6FC(void*, float);
 void fn_801FF3AC(void*, float);
     float fabs(float);
@@ -1179,17 +1179,17 @@ extern "C" void fn_801FE3B8(void *container, void *arg1) {
 }
 
 extern "C" void spawnDroneFromPool(void*);
-extern "C" float lbl_80558DC4;
+extern "C" float s_floatEpsilon;
 #pragma push
 #pragma processor 750
 extern "C" double __fabs(double);
 #pragma push
 #pragma processor 750
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_801FE448(void *spawners) {
-    #define kSpawnDeltaEpsilon lbl_80558DC4
+    #define kSpawnDeltaEpsilon s_floatEpsilon
     #define kSpawnZero lbl_80563034
     #define getDeltaTime readFrameTime
     #define spawnFromPool spawnDroneFromPool
@@ -1700,7 +1700,7 @@ extern "C" void fn_801FF168(void) {
 extern "C" void fn_801FF16C(void *obj) {
     /* Apply the current delta (if nonzero) to the subobject at offset 0xE08. */
     float value = readFrameTime();
-    if (!((float)__fabs((double)value) <= lbl_80558DC4)) {
+    if (!((float)__fabs((double)value) <= s_floatEpsilon)) {
         fn_801FF3AC((char *)obj + 0xE08, value);
     }
 }
@@ -1724,7 +1724,7 @@ extern double __fabs(double);
 /* Applies the current non-zero input value to the object's sub-state at offset 0x1008. */
 extern "C" void fn_801FF260(void *obj) {
     float value = readFrameTime();
-    if (!((float)__fabs((double)value) <= lbl_80558DC4)) {
+    if (!((float)__fabs((double)value) <= s_floatEpsilon)) {
         fn_801FF6FC((char *)obj + 0x1008, value);
     }
 }

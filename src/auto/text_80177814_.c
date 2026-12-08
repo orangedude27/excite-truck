@@ -1096,104 +1096,160 @@ extern void Camera_Init(void);
 extern void fn_8026B644(void);
  #pragma push
  #pragma use_lmw_stmw off
-void fn_80178DD4(int arg0) {
-    register char *table = jumptable_803318F8;
-    register char *base = (char *)lbl_80430590;
-    register int var_r28;
-    register int var_r27_1;
-    register int var_r27_2;
-    register int var_r26_1;
-    register int var_r26_2;
-    register int var_r31;
-    register int version;
-    int value;
-int __repair_result_value;
-    int *field;
-    void *object;
+void fn_80178DD4(int arg0)
+{
+  register char *table = jumptable_803318F8;
+  register char *base = (0, (char *) lbl_80430590);
+  register int var_r28;
+  register int var_r27_1;
+  register int var_r27_2;
+  register int var_r26_1;
+  register int var_r26_2;
+  register int var_r31;
+  register int version;
+  int value;
+  int __repair_result_value;
+  int *field;
+  void *object;
+  __AXDSPInitCallback_801D0CF0();
+  activeCarCount = *fn_801769D8();
+  fn_80181FEC();
+  fn_801DF6FC();
+  fn_801DA6EC();
+  fn_801D0E0C();
+  PumpSystemTasks();
+  fn_801CEFAC();
+  fn_80177814(&lbl_8055E418);
+  fn_80177814(&lbl_8055E420);
+  fn_80177814(&lbl_8055E428);
+  __repair_result_value = operatorNew(0x68, table + 0x220);
+  if (__repair_result_value != 0)
+  {
+    value = fn_80135DC4(value, 0, 0);
+  }
+  lbl_8055E414 = (void *) value;
+  memset(base + 0x32F0, 0, 0x840);
+  field = (int *) (&lbl_8055E418);
+  fn_80129C80(4, lbl_8055E418, field[1]);
+  field = (int *) (&lbl_8055E420);
+  fn_80129C80(3, lbl_8055E420, field[1]);
+  field = (int *) (&lbl_8055E428);
+  fn_80129C80(5, lbl_8055E428, field[1]);
+  var_r28 = (int) (((char *) lbl_80430590) + 0);
+  var_r26_1 = 0;
+  var_r31 = -1;
+  do
+  {
+    *((int *) var_r28) = var_r31;
+    memset((void *) (((int) (base + 0x10)) + (var_r26_1 * 8)), 0, 8);
+    var_r26_1 += 1;
+    var_r28 += 4;
+  }
+  while (var_r26_1 < 4);
+  lbl_8055E430 = (void *) fn_80137C74();
+  var_r31 = 0;
+  gRotationSweepIndex = var_r31;
+  PumpSystemTasks();
+  fn_801B5274();
+  fn_801B5FA0();
+  fn_801B3448();
+  fn_801A4E28();
+  fn_801AFAC8();
+  fn_801B06C8();
+  fn_801B8B84();
+  fn_801CEC80();
+  fn_80181F30();
+  fn_801DE0A4();
+  __AXFXGetLfoSinTable_801769CC();
+  fn_801B2024();
+  PumpSystemTasks();
+  fn_801C4AD0();
+  fn_8020C41C();
+  fn_8026B644();
+  fn_801C1B9C();
+  fn_801D21C0();
+  __AXDSPInitCallback_801D32D0();
+  initTerrainMorphData();
+  fn_801D4734();
+  fn_801CB2D8();
+  fn_801DEC18();
+  PumpSystemTasks();
+  fn_801E0710();
+  fn_801B8318();
+  fn_801FA978();
+  registeredElements = (void **) operatorNewArray(0x800, table + 0x230);
+  fn_801E2188();
+  field = (int *) (base + 0x2A0);
+  *field = var_r31;
+  field[1] = var_r31;
+  field[2] = var_r31;
+  field[3] = var_r31;
+  field[4] = var_r31;
+  field[5] = var_r31;
+  field[6] = var_r31;
+  field[7] = var_r31;
+  lbl_8055E45E = var_r31;
+  lbl_8055E45F = var_r31;
+  lbl_8055E45C = var_r31;
+  lbl_8055E45D = var_r31;
+  registeredElementCount = var_r31;
+  *((int *) (base + 0x22E8)) = var_r31;
+  *((int *) (base + 0x2E0)) = var_r31;
+  *((int *) (base + 0x12E4)) = var_r31;
+  var_r26_2 = fn_8012F3CC(arg0);
+  fn_801AE4C4();
+  PumpSystemTasks();
+  var_r27_2 = 0;
+  do
+  {
+    fn_8012F43C((void *) var_r26_2);
+    while (fn_80178678((void *) var_r26_2, &object, var_r27_2) != 0)
+    {
+      if (object != (4 * 0))
+      {
+        fn_801785A4((void **) object);
+      }
+    }
 
-    __AXDSPInitCallback_801D0CF0();
-    activeCarCount = *fn_801769D8();
-    fn_80181FEC(); fn_801DF6FC(); fn_801DA6EC(); fn_801D0E0C();
-    PumpSystemTasks(); fn_801CEFAC();
-    fn_80177814(&lbl_8055E418); fn_80177814(&lbl_8055E420); fn_80177814(&lbl_8055E428);
-    __repair_result_value = operatorNew(0x68, table + 0x220);
-    if (__repair_result_value != 0) value = fn_80135DC4(value, 0, 0);
-    lbl_8055E414 = (void *)value;
-    memset(base + 0x32F0, 0, 0x840);
-    field = (int *)&lbl_8055E418;
-    fn_80129C80(4, lbl_8055E418, field[1]);
-    field = (int *)&lbl_8055E420;
-    fn_80129C80(3, lbl_8055E420, field[1]);
-    field = (int *)&lbl_8055E428;
-    fn_80129C80(5, lbl_8055E428, field[1]);
-
-    var_r28 = (int)(((char *)lbl_80430590) + 0);
-    var_r26_1 = 0;
-    var_r31 = -1;
-    do {
-        *(int *)var_r28 = var_r31;
-        memset((void *)((int)(base + 0x10) + var_r26_1 * 8), 0, 8);
-        var_r26_1 += 1;
-        var_r28 += 4;
-    } while (var_r26_1 < 4);
-
-    lbl_8055E430 = (void *)fn_80137C74();
-    var_r31 = 0;
-    gRotationSweepIndex = var_r31;
-    PumpSystemTasks(); fn_801B5274(); fn_801B5FA0(); fn_801B3448();
-    fn_801A4E28(); fn_801AFAC8(); fn_801B06C8(); fn_801B8B84();
-    fn_801CEC80(); fn_80181F30(); fn_801DE0A4();
-    __AXFXGetLfoSinTable_801769CC(); fn_801B2024(); PumpSystemTasks();
-    fn_801C4AD0(); fn_8020C41C(); fn_8026B644(); fn_801C1B9C();
-    fn_801D21C0(); __AXDSPInitCallback_801D32D0(); initTerrainMorphData();
-    fn_801D4734(); fn_801CB2D8(); fn_801DEC18(); PumpSystemTasks();
-    fn_801E0710(); fn_801B8318(); fn_801FA978();
-
-    registeredElements = (void **)operatorNewArray(0x800, table + 0x230);
-    fn_801E2188();
-    field = (int *)(base + 0x2A0);
-    *field = var_r31;
-    field[1] = var_r31; field[2] = var_r31; field[3] = var_r31;
-    field[4] = var_r31; field[5] = var_r31; field[6] = var_r31; field[7] = var_r31;
-    lbl_8055E45E = var_r31; lbl_8055E45F = var_r31; lbl_8055E45C = var_r31; lbl_8055E45D = var_r31;
-    registeredElementCount = var_r31;
-    *(int *)(base + 0x22E8) = var_r31;
-    *(int *)(base + 0x2E0) = var_r31;
-    *(int *)(base + 0x12E4) = var_r31;
-
-    var_r26_2 = fn_8012F3CC(arg0);
-    fn_801AE4C4(); PumpSystemTasks();
-    var_r27_2 = 0;
-    do {
-        fn_8012F43C((void *)var_r26_2);
-        while (fn_80178678((void *)var_r26_2, &object, var_r27_2) != 0) {
-            if (object != 0) fn_801785A4((void **)object);
-        }
-        var_r27_2 += 1;
-    } while (var_r27_2 < 3);
-
-    PumpSystemTasks(); fn_8012F418((void *)var_r26_2); fn_801B52CC();
-    fn_801E21BC(); PumpSystemTasks(); fn_8017D2CC(0x200);
-    lbl_8055E448 = var_r31;
-    value = 1;
-    version = (int)lbl_8055E430;
-    if (version > 1) value = version;
-    lbl_8055E440 = value; lbl_8055E444 = (void *)value;
-    fn_80267420();
-    gameStateBlock = fn_801284E8(table + 0x23C, lbl_8055E3CC + 0x2EE8);
-    fn_801AD5EC(); PumpSystemTasks(); fn_801B2320(); fn_801C4B10();
-    field = (int *)(base + 0x2C0);
-    *((unsigned char *)field + 0x14) = 1;
-    field[4] = var_r31;
-    field[7] = var_r31; field[6] = var_r31;
-    fn_801E1D38(field, 1);
-    fn_801D47F4(); fn_801B5364(9, (void *)fn_80178C4C);
-    field = (int *)&lbl_8055E418;
-    fn_80129C80(4, lbl_8055E418, field[1]);
-    field = (int *)&lbl_8055E420;
-    fn_80129C80(3, lbl_8055E420, field[1]);
-    fn_80129C80(5, lbl_8055E428, *(int *)((char *)&lbl_8055E428 + 4));
-    PumpSystemTasks(); fn_80179320();
+    var_r27_2 += 1;
+  }
+  while (var_r27_2 < 3);
+  PumpSystemTasks();
+  fn_8012F418((void *) var_r26_2);
+  fn_801B52CC();
+  fn_801E21BC();
+  PumpSystemTasks();
+  fn_8017D2CC(0x200);
+  lbl_8055E448 = var_r31;
+  value = 1;
+  version = (int) lbl_8055E430;
+  if (version > 1)
+  {
+    value = version;
+  }
+  lbl_8055E440 = value;
+  lbl_8055E444 = (void *) value;
+  Camera_Init();
+  gameStateBlock = fn_801284E8(table + 0x23C, lbl_8055E3CC + 0x2EE8);
+  fn_801AD5EC();
+  PumpSystemTasks();
+  fn_801B2320();
+  fn_801C4B10();
+  field = (int *) (base + 0x2C0);
+  *(((unsigned char *) field) + 0x14) = 1;
+  field[4] = var_r31;
+  field[7] = var_r31;
+  field[6] = var_r31;
+  fn_801E1D38(field, 1);
+  fn_801D47F4();
+  fn_801B5364(9, (void *) fn_80178C4C);
+  field = (int *) (&lbl_8055E418);
+  fn_80129C80(4, lbl_8055E418, field[1]);
+  field = (int *) (&lbl_8055E420);
+  fn_80129C80(3, lbl_8055E420, field[1]);
+  fn_80129C80(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
+  PumpSystemTasks();
+  fn_80179320();
 }
 #pragma pop
 extern void fn_801B2C6C(void);
@@ -1745,7 +1801,7 @@ void *fn_80179824(void) {
 #pragma pop
 extern float lbl_80561B6C;
 extern float lbl_8055E460;
-extern char lbl_80558DC4[];
+extern char s_floatEpsilon[];
 #pragma push
 #pragma opt_common_subs on
 void fn_80179AF4(void *arg0, int arg1)
@@ -1759,7 +1815,7 @@ void fn_80179AF4(void *arg0, int arg1)
   {
     float v[12];
   };
-  extern char lbl_80558DC4[];
+  extern char s_floatEpsilon[];
   extern float lbl_8055E460;
   extern float lbl_80561B6C;
   unsigned char *src = (unsigned char *) arg0;
@@ -1768,7 +1824,7 @@ void fn_80179AF4(void *arg0, int arg1)
   float top = lbl_8055E460;
   float delta = top - base;
   float temp2;
-  if (((float) __fabs((double) delta)) <= (*((float *) lbl_80558DC4)))
+  if (((float) __fabs((double) delta)) <= (*((float *) s_floatEpsilon)))
   {
     do
     {

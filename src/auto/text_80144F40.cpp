@@ -2508,7 +2508,7 @@ extern "C" u8 fn_80148624(void *obj) { return ((u8 *)obj)[4]; }
 
 extern "C" s32 PumpAndPopPointerEvent(void *);
 extern "C" void queueColoredQuad(s32, f32, f32, f32, f32);
-extern "C" f32 lbl_80558DC4;
+extern "C" f32 s_floatEpsilon;
 extern "C" f32 __fabsf(f32);
 extern "C" f32 lbl_80561614;
 extern "C" f32 lbl_8056161C;
@@ -2551,7 +2551,7 @@ extern "C" void fn_8014862C(void *arg0)
   {
     return;
   }
-  f32 eps = lbl_80558DC4;
+  f32 eps = s_floatEpsilon;
   f32 zero = lbl_805615D4;
   (void) zero;
   while (PumpAndPopPointerEvent(arg0) != 0)

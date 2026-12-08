@@ -22,7 +22,7 @@ extern float getEffectiveMasterVolume(void), fn_802091CC(void);
 extern int fn_802090CC(void), KERNEL_GetTimeMs(void);
 extern void fn_802E625C(int);
 extern void spuSetVoicePan(void *, float), spuSetVoiceSurroundPan(void *, float), fn_802E6234(void *, float), fn_802E6238(void *, float), fn_802E623C(void *, float), spuSetVoiceRate(void *, float), spuSetVoiceAuxFlags(void *, int);
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern float lbl_8055B590, lbl_8055B594, lbl_805632B8;
 extern int lbl_8055EDF8;
 extern unsigned int lbl_8055EE00;
@@ -448,7 +448,7 @@ extern "C" void fn_8020AC2C(void *arg0) {
             }
             if ((*(int *)((char *)(p) + (4))) == 1) {
                 (*(int *)((char *)(p) + (0x44)))++;
-                if (!(*(unsigned char *)((char *)(p) + (0x3e))) && !((float)__fabs((*(float *)((char *)(p) + (0x24)))) <= lbl_80558DC4)) (*(unsigned int *)((char *)(p) + (0x50))) += lbl_8055EE00;
+                if (!(*(unsigned char *)((char *)(p) + (0x3e))) && !((float)__fabs((*(float *)((char *)(p) + (0x24)))) <= s_floatEpsilon)) (*(unsigned int *)((char *)(p) + (0x50))) += lbl_8055EE00;
                 if (!(*(unsigned char *)((char *)(p) + (0x3d))) && (*(unsigned int *)((char *)(p) + (0x50))) > (*(unsigned int *)((char *)(p) + (0x4c))))
                     ((VoiceObj *)p)->v6();
             } else {

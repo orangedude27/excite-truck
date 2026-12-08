@@ -68,7 +68,7 @@ extern char lbl_8033D7EC[];
 extern void fn_80218464();
 extern u32 lbl_8055EF98;
 extern char lbl_8055EF99;
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern u32 sPointerScreenX;
 extern u32 sPointerScreenY;
 
@@ -554,7 +554,7 @@ extern void fn_80217478(void *);
 extern void fn_80236848(void);
 extern void fn_80236600(void);
 extern f32 lbl_80563484, lbl_80563488;
-extern f32 lbl_80558DC4;
+extern f32 s_floatEpsilon;
 extern double __fabs(double);
 #pragma push
 #pragma processor 750
@@ -592,7 +592,7 @@ s32 fn_802168F0(void *arg0) {
     f28 = lbl_80563468;
     f29 = f28 / f2;
     f30 = lbl_80563468;
-    f28 = (f32)__fabs(sp[0]) <= lbl_80558DC4 ? lbl_80563468 : lbl_80563458;
+    f28 = (f32)__fabs(sp[0]) <= s_floatEpsilon ? lbl_80563468 : lbl_80563458;
     flag = 0;
     lbl_8055EF94 = f28;
     f31 = lbl_80563488;
@@ -629,7 +629,7 @@ s32 fn_802168F0(void *arg0) {
     f2 = sp[1] > lbl_80563484 ? sp[1] : lbl_80563484;
     f30 = lbl_80563468;
     f31 = f30 / f2;
-    if ((f32)__fabs(sp[1]) <= lbl_80558DC4) f30 = lbl_80563458;
+    if ((f32)__fabs(sp[1]) <= s_floatEpsilon) f30 = lbl_80563458;
     lbl_8055EF94 = f30;
     if (*(u8 *)&lbl_8055EF99 == 0) fn_80214D50(4);
     else *(u8 *)&lbl_8055EF99 = 0;

@@ -304,7 +304,7 @@ extern int lbl_8055B0E0;
 extern int lbl_8055B0E8;
 extern int lbl_80562F20;
 extern int lbl_80562F24;
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern char lbl_8033A3F0[];
 /* Names loadWheelModels reads.  The pool behind `strings` is the "detached wheel." block in
  * .data; the formats and keys below are fixed offsets into it, so they expand to exactly
@@ -319,7 +319,7 @@ extern char lbl_8033A3F0[];
 #define wheelmod_fmt_one lbl_8055B0E8     /* .sdata: "%s1.mod"   -> "wheel1.mod"  */
 #define wheelmod_label_left ((const char *)lbl_80562F20)  /* .sdata2: pointer to "L" */
 #define wheelmod_label_right ((const char *)lbl_80562F24) /* .sdata2: pointer to "R" */
-#define wheelmod_zero lbl_80558DC4        /* 0.0f */
+#define wheelmod_zero s_floatEpsilon        /* 0.0f */
 #define WHEELMOD_LOD_SLOW_SLOT 0x28       /* &((WheelMod *)0)->lods[side].slowRemap[0] */
 #define WHEELMOD_LOD_FAST_SLOT 0x30       /* ... .fastRemap[0]; the LOD table starts at 0x28 */
 extern "C" int sprintf(char *, const char *, ...);
@@ -962,7 +962,7 @@ void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float sca
   angles2.z = lbl_80562F1C;
   fn_80015A20(matrix2, (float *) (&angles2));
   mat33Mul(((char *) arg0) + 0x18, matrix2, ((char *) arg0) + 0x18);
-  if (!(((float) __fabs(scale - lbl_80562F18)) <= lbl_80558DC4))
+  if (!(((float) __fabs(scale - lbl_80562F18)) <= s_floatEpsilon))
   {
     c = (*((float *) (((char *) arg0) + 32))) * scale;
     b = (*((float *) (((char *) arg0) + 28))) * scale;

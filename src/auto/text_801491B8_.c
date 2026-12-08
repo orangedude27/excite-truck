@@ -1392,13 +1392,13 @@ s32 fn_8014C848(void *iter) {
     return ((void **)iter)[1] != 0;
 }
 
-extern f32 lbl_80558DC4[];
+extern f32 s_floatEpsilon[];
 extern float fabsf(float);
 // Returns true when a and b are equal within the floating-point epsilon tolerance.
 s32 fn_8014C88C(f32 a, f32 b) {
     f32 difference = a - b;
     f64 absDifference = __fabs((f64)difference);
-    return (f32)absDifference <= lbl_80558DC4[0];
+    return (f32)absDifference <= s_floatEpsilon[0];
 }
 
 f32 fn_8014C8B4(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
@@ -3982,7 +3982,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
  } else if (*(s32 *)(stateEntry + 4) == 1) {
      animateColors = 1;
  } else {
-     animateColors = (f32)__fabs((f64)(*(f32 *)(stateEntry + 0x1C) - lbl_8056164C)) <= lbl_80558DC4[0];
+     animateColors = (f32)__fabs((f64)(*(f32 *)(stateEntry + 0x1C) - lbl_8056164C)) <= s_floatEpsilon[0];
  }
  entryIndex = 0;
  entryOffset = 0;
@@ -5391,7 +5391,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
     u8 *entry,*flags,*owner,*node,*next,*prev,*obj;
     if(state==0)flag=0;
     else if(state==1)flag=1;
-    else flag=(f32)__fabs(*(const f32 *)((const u8 *)(p)-0x8c)-lbl_8056164C)<=lbl_80558DC4[0];
+    else flag=(f32)__fabs(*(const f32 *)((const u8 *)(p)-0x8c)-lbl_8056164C)<=s_floatEpsilon[0];
     if(flag){
         i=0;
         while(i<*(const s32 *)((const u8 *)(arg0)+0x18)){
@@ -5399,8 +5399,8 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
             id=*(s32 *)((u8 *)(entry)+0xC0);
             if(id==((s32(*)(void*,void*))(*(void***)arg1)[9])(arg1,entry)){
                 entry=(*(u8***)((const u8*)arg0+0x14))[i];
-                if(lbl_80558DC4[0]>=(f32)__fabs(*(f32 *)((u8 *)(entry)+0x34))){
-                    if(lbl_80558DC4[0]>=(f32)__fabs(*(f32 *)((u8 *)(lbl_804348E8[index])+0x2690)) && fn_80161BB8()==0)
+                if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(entry)+0x34))){
+                    if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(lbl_804348E8[index])+0x2690)) && fn_80161BB8()==0)
                         entry[index+0xC4]=1;
                 }
             }
@@ -5408,7 +5408,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
         }
     }
     if(((s32(*)(void*))(*(void***)arg1)[8])(arg1)==0x73){
-        positive=*(f32 *)((u8 *)(lbl_804348E8[index])+0x25BC)>lbl_80558DC4[0];
+        positive=*(f32 *)((u8 *)(lbl_804348E8[index])+0x25BC)>s_floatEpsilon[0];
         p=(const u8*)arg0+0xa8c+offset;
         flags=(u8*)(p+0x0);
         if(*flags){
@@ -5532,7 +5532,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
     k.arg1 = (u8 *)arg1;
     k.index = index;
     k.player = (u8 *)getRegisteredObject(k.index);
-    if (k.player && (f32)__fabs(*(f32 *)(k.player+0x2690)) <= lbl_80558DC4[0] &&
+    if (k.player && (f32)__fabs(*(f32 *)(k.player+0x2690)) <= s_floatEpsilon[0] &&
         ((VArg0 *)k.self)->v6(k.index) &&
         fn_80161BB8() == 0 && *(s32 *)(k.player+0x1F0) == 0x50) {
         one=lbl_8056164C; zero=lbl_80561648; height=lbl_8056172C; duration=lbl_80561730; threshold=lbl_8056163C;

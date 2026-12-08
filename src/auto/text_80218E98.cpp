@@ -2555,7 +2555,7 @@ extern "C" void fn_8021C12C(void *arg0) {
         *(u8 *)((u8 *)arg0 + 0x234) = 1;
 }
 
-extern "C" char lbl_80558DC4[];
+extern "C" char s_floatEpsilon[];
 #pragma push
 #pragma processor 750
 /* Key handler of a widget that steps through a selector: the widget's cached
@@ -2589,14 +2589,14 @@ extern "C" char lbl_80558DC4[];
     switch (msg) {
     case 0x127:
         ((Selector *)*(void **)((u8 *)widget + 0x2A4))->moveNext();
-        /* lbl_80558DC4 is an epsilon (0x34 read as a float, about 7e-43), so this
+        /* s_floatEpsilon is an epsilon (0x34 read as a float, about 7e-43), so this
            is "the position did not change": suppressUiKeySound mutes the UI key sound */
-        if ((f32)FN8021C18C_ABS((double)(before - ((Selector *)*(void **)((u8 *)widget + 0x2A4))->value())) <= *(f32 *)&lbl_80558DC4)
+        if ((f32)FN8021C18C_ABS((double)(before - ((Selector *)*(void **)((u8 *)widget + 0x2A4))->value())) <= *(f32 *)&s_floatEpsilon)
             suppressUiKeySound();
         return 1;
     case 0x125:
         ((Selector *)*(void **)((u8 *)widget + 0x2A4))->movePrev();
-        if ((f32)FN8021C18C_ABS((double)(before - ((Selector *)*(void **)((u8 *)widget + 0x2A4))->value())) <= *(f32 *)&lbl_80558DC4)
+        if ((f32)FN8021C18C_ABS((double)(before - ((Selector *)*(void **)((u8 *)widget + 0x2A4))->value())) <= *(f32 *)&s_floatEpsilon)
             suppressUiKeySound();
         return 1;
     case 0x126:
@@ -2822,7 +2822,7 @@ extern "C" f32 fabsf(f32);
     case MENU_KEY_RIGHT:
         if (item->editing) {
             item->value->increment();
-            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
+            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&s_floatEpsilon) suppressUiKeySound();
             return 1;
         }
         if (item->screen->entryCount > 1) { ((void (*)(MenuScreen *))MoveSelectionRight)(item->screen); return 1; }
@@ -2830,7 +2830,7 @@ extern "C" f32 fabsf(f32);
     case MENU_KEY_LEFT:
         if (item->editing) {
             item->value->decrement();
-            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
+            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&s_floatEpsilon) suppressUiKeySound();
             return 1;
         }
         if (item->screen->entryCount > 1) { ((void (*)(MenuScreen *))MoveSelectionLeft)(item->screen); return 1; }
@@ -3667,12 +3667,12 @@ extern "C" void paintValueRows(u8 *self) {
         alphaFade = (alphaFade > zeroScalar) ? alphaFade : zeroScalar;
         color1 = ((s32)(lbl_80563508 + alphaFade * lbl_8056350C) << 24) | 0xFFFFFF;
     }
-    if ((*(ValueSource **)(self + 0x254) == 0 || (*(ValueSource **)(self + 0x254))->isRow0Hidden() != 0 || (f32)__fabs((double)slide0) > *(f32 *)&lbl_80558DC4) && row0Art != 0) {
+    if ((*(ValueSource **)(self + 0x254) == 0 || (*(ValueSource **)(self + 0x254))->isRow0Hidden() != 0 || (f32)__fabs((double)slide0) > *(f32 *)&s_floatEpsilon) && row0Art != 0) {
         f32 arrowWidth = getPictureWidth(row0Art, row0Style);
         f32 arrowHeight = getPictureHeight(row0Art, row0Style);
         drawPictureScaled(row0Art, row0Style, color0, arrow0X, originY + arrowHeight * floatHalf, zeroScalar, arrowWidth, arrowHeight);
     }
-    if ((*(ValueSource **)(self + 0x254) == 0 || (*(ValueSource **)(self + 0x254))->isRow1Hidden() != 0 || (f32)__fabs((double)slide1) > *(f32 *)&lbl_80558DC4) && row1Art != 0) {
+    if ((*(ValueSource **)(self + 0x254) == 0 || (*(ValueSource **)(self + 0x254))->isRow1Hidden() != 0 || (f32)__fabs((double)slide1) > *(f32 *)&s_floatEpsilon) && row1Art != 0) {
         f32 arrowWidth = getPictureWidth(row1Art, row1Style);
         f32 arrowHeight = getPictureHeight(row1Art, row1Style);
         drawPictureScaled(row1Art, row1Style, color1, arrow1X, originY + arrowHeight * floatHalf, zeroScalar, arrowWidth, arrowHeight);
@@ -4642,7 +4642,7 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
         t = *((f32 *) (((u8 *) arg0) + 0x24c));
       }
       *value = t;
-      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&lbl_80558DC4))))
+      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&s_floatEpsilon))))
       {
         suppressUiKeySound();
       }
@@ -4667,7 +4667,7 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
         t = *((f32 *) (((u8 *) arg0) + 0x24c));
       }
       *value = t;
-      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&lbl_80558DC4))))
+      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&s_floatEpsilon))))
       {
         suppressUiKeySound();
       }
@@ -4959,7 +4959,7 @@ extern "C" void fn_802200AC(void *arg0) {
     step = progress + (sp14 + step);
     colorA = -1;
     colorB = -1;
-    if (scale <= *(f32 *)&lbl_80558DC4) {
+    if (scale <= *(f32 *)&s_floatEpsilon) {
         f32 timeC = getActiveTimeSeconds();
         f32 c = oneScalar;
         f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - zeroScalar) / lbl_80563504;
@@ -4967,7 +4967,7 @@ extern "C" void fn_802200AC(void *arg0) {
         c = (c > zeroScalar) ? c : zeroScalar;
         colorA = ((s32)(lbl_80563508 + c * lbl_8056350C) << 24) | 0xFFFFFF;
     }
-    if (scale >= oneScalar - *(f32 *)&lbl_80558DC4) {
+    if (scale >= oneScalar - *(f32 *)&s_floatEpsilon) {
         f32 timeD = getActiveTimeSeconds();
         f32 c = oneScalar;
         f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - zeroScalar) / lbl_80563504;
@@ -7466,9 +7466,9 @@ extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     memcpy(&sp10, (u8 *)p2 + 0xA4, 4);
     memcpy(&spC, (u8 *)p2 + 0xA8, 4);
     memcpy(&sp8, (u8 *)p2 + 0xAC, 4);
-    if (!(*(f32 *)&lbl_80558DC4 >= (f32)FN8021C18C_ABS((double)sp10)) ||
-        !(*(f32 *)&lbl_80558DC4 >= (f32)FN8021C18C_ABS((double)spC)) ||
-        !(*(f32 *)&lbl_80558DC4 >= (f32)FN8021C18C_ABS((double)sp8))) {
+    if (!(*(f32 *)&s_floatEpsilon >= (f32)FN8021C18C_ABS((double)sp10)) ||
+        !(*(f32 *)&s_floatEpsilon >= (f32)FN8021C18C_ABS((double)spC)) ||
+        !(*(f32 *)&s_floatEpsilon >= (f32)FN8021C18C_ABS((double)sp8))) {
         fn_80224DDC((void *)self, sp10, spC, sp8);
     }
     return (void *)self;
@@ -7933,7 +7933,7 @@ extern "C" void fn_80225B6C(void *arg0)
     updateScrollListTween(arg0);
 
     if (*(u8 *)((u8 *)arg0 + 0x1B) == 0) {
-        if ((f32)FN8021C18C_ABS((double)list->fade) <= *(f32 *)&lbl_80558DC4 ||
+        if ((f32)FN8021C18C_ABS((double)list->fade) <= *(f32 *)&s_floatEpsilon ||
             getActiveTimeSeconds() < list->time)
             list->time = getActiveTimeSeconds();
         f32 t = list->fade + lbl_80563534 * (getActiveTimeSeconds() - list->time);
@@ -7942,7 +7942,7 @@ extern "C" void fn_80225B6C(void *arg0)
         list->fade = v;
         list->time = getActiveTimeSeconds();
     } else {
-        if ((f32)FN8021C18C_ABS((double)(list->fade - *(volatile f32 *)&oneScalar)) <= *(f32 *)&lbl_80558DC4 ||
+        if ((f32)FN8021C18C_ABS((double)(list->fade - *(volatile f32 *)&oneScalar)) <= *(f32 *)&s_floatEpsilon ||
             getActiveTimeSeconds() < list->time)
             list->time = getActiveTimeSeconds();
         f32 v = lbl_80563550;
@@ -8489,7 +8489,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     memcpy(&x, arg + 0xA4, 4);
     memcpy(&y, arg + 0xA8, 4);
     memcpy(&z, arg + 0xAC, 4);
-    f32 lim = *(f32 *)lbl_80558DC4;
+    f32 lim = *(f32 *)s_floatEpsilon;
     if (! (lim >= (f32)__fabs((double)x)) || ! (lim >= (f32)__fabs((double)y)) || ! (lim >= (f32)__fabs((double)z)))
         fn_80227044(self, x, y, z);
     return self;

@@ -123,7 +123,7 @@ extern double mslSqrt(float), cos(double), sin(double);
 extern float randFloatInRange(int,float,float);
 extern unsigned long long fn_80171FF0(void *,int,float,float);
 extern int fn_80171EF8(const void *,const void *);
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 #pragma push
 #pragma small_data off
 extern char lbl_80330F54[];
@@ -359,21 +359,21 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     L.v3[1] = lbl_80561A44;
     L.v3[2] = lbl_80561A40;
     mag = PSVECMag(L.v1);
-    if (!((float)__fabs(mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs(mag) <= s_floatEpsilon[0])) {
         k = -arg2 / mag;
         L.v1[0] *= k;
         L.v1[1] *= k;
         L.v1[2] *= k;
     }
     mag = PSVECMag(L.v2);
-    if (!((float)__fabs(mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs(mag) <= s_floatEpsilon[0])) {
         k = scale * lbl_80561A54 / mag;
         L.v2[0] *= k;
         L.v2[1] *= k;
         L.v2[2] *= k;
     }
     mag = PSVECMag(L.v3);
-    if (!((float)__fabs(mag) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs(mag) <= s_floatEpsilon[0])) {
         k = scale * lbl_80561A54 / mag;
         L.v3[0] *= k;
         L.v3[1] *= k;
@@ -1212,7 +1212,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     extern char lbl_80330F48[];
     extern unsigned char lbl_8055A2A4;
     extern float lbl_80561A44, lbl_80561AB8, lbl_80561ABC, sCurrentGameTime;
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     struct Dummy { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual int f7(); };
     int i, n;
     char *e;
@@ -1313,7 +1313,7 @@ extern "C" void fn_80173ACC(void *arg0) {
         }
         x = *(float *)(p + 0x19C) - one;
         if (lbl_80561A44 > x) x = lbl_80561A44;
-        if ((float)__fabs(x) <= lbl_80558DC4[0]) {
+        if ((float)__fabs(x) <= s_floatEpsilon[0]) {
             n = 0;
             e = p;
             for (i = 0; i < *(int *)(p + 0x170); i++, e += 0x1C) {
@@ -1483,9 +1483,9 @@ extern void resetAnimPlayer(void);
 #pragma processor reset
 #pragma pop
 /* Returns nonzero if the indexed entry at +0x90 is active and the clamped
- * difference (state->field_19C - sCurrentGameTime) exceeds lbl_80558DC4[0]. */
+ * difference (state->field_19C - sCurrentGameTime) exceeds s_floatEpsilon[0]. */
 int fn_80174298(void *state, int index) {
-    extern float lbl_80558DC4[];
+    extern float s_floatEpsilon[];
     extern float sCurrentGameTime;
     extern float lbl_80561A44;
     int result = *((unsigned char *)state + index * 0x1C + 0x90);
@@ -1494,7 +1494,7 @@ int fn_80174298(void *state, int index) {
         float value = *(float *)((char *)state + 0x19C) - one;
         float limit = lbl_80561A44;
         limit = limit > value ? limit : value;
-        result = !((float)__fabs(limit) <= lbl_80558DC4[0]);
+        result = !((float)__fabs(limit) <= s_floatEpsilon[0]);
     }
     return result;
 }
@@ -2418,7 +2418,7 @@ void fn_80175B0C(char *arg0) {
             d[0] = *(float *)(obj + 0x54);
             d[1] = *(float *)(obj + 0x5C);
             len = (float)mslSqrt(d[0] * d[0] + d[1] * d[1]);
-            if (!((float)__fabs(len) <= lbl_80558DC4[0])) {
+            if (!((float)__fabs(len) <= s_floatEpsilon[0])) {
                 inv = f24 / len;
                 d[0] *= inv;
                 d[1] *= inv;
@@ -2502,7 +2502,7 @@ extern "C" void fn_80175D40(void *arg0) {
      d[0]=*(float *)(obj+0x54);
      d[1]=*(float *)(obj+0x5C);
      len=(float)mslSqrt(d[0]*d[0]+d[1]*d[1]);
-     if(!((float)__fabs(len)<=lbl_80558DC4[0])) {
+     if(!((float)__fabs(len)<=s_floatEpsilon[0])) {
       inv=f24/len;
       d[0]*=inv;
       d[1]*=inv;

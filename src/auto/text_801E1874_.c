@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern char lbl_8055EA21;
 extern float sCurrentGameTime;
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern float lbl_80562CB0, lbl_80562CB4, lbl_80562CB8, lbl_80562CBC, lbl_80562CC0, lbl_80562CC4;
 extern int randomInt(int, int);
 extern float randFloatInRange(int, float, float);
@@ -196,7 +196,7 @@ extern double __fabs(double);
     gForceWeather = zero;
     if (*(int *)sound != 1) {
         if (WeatherAbs(*(float *)(sound + 4) - *(float *)(sound + 8)) < lbl_80562CC4) {
-            if (WeatherAbs(*(float *)(sound + 8)) <= lbl_80558DC4) {
+            if (WeatherAbs(*(float *)(sound + 8)) <= s_floatEpsilon) {
                 goto set_mode;
             }
             *(float *)(sound + 8) = lbl_80562CAC;
@@ -349,7 +349,7 @@ int *fn_801E1F44(void) {
 
 extern char lbl_8055EA21;
 extern float sCurrentGameTime;
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern float lbl_80562CB0, lbl_80562CB4, lbl_80562CB8, lbl_80562CBC, lbl_80562CC0, lbl_80562CC4;
 extern int randomInt(int, int);
 extern float randFloatInRange(int, float, float);

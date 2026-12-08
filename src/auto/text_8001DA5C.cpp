@@ -77,7 +77,7 @@ extern "C" void* operatorNew(u32, void*);
 extern "C" void* RegisterTextureByName(void*, s32);
 extern "C" void* createSoundObject(void*, s32);
 extern char lbl_80558D08[4];
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern f32 lbl_8056047C;
 extern f32 lbl_80560480;
 extern f32 lbl_80560484;
@@ -99,7 +99,7 @@ extern f64 lbl_80560468;
 #define OVERLAY_ALPHA_MAX lbl_80560484  /* 255.0f: the text's alpha at a full level */
 #define OVERLAY_FADE_TIME lbl_80560488  /* 0.4: seconds the text takes to fade in */
 #define OVERLAY_WARN_MIN  lbl_8056048C  /* 0.66: above this the warn pane shows */
-#define FLOAT_EPS         lbl_80558DC4  /* 2^-23: "has this float moved at all" */
+#define FLOAT_EPS         s_floatEpsilon  /* 2^-23: "has this float moved at all" */
 #define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, fn_8001DAE8() */
 #define STR_PERCENT_S     lbl_80558D08  /* "%s" */
 #define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse fn_8001DA5C(0x40) */

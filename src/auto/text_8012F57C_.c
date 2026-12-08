@@ -12,8 +12,8 @@ extern double fn_8002EFB0(float, float);
 extern float lbl_805612B8;
 extern float lbl_805612BC;
 extern float lbl_805612C0;
-extern float lbl_80558DC4[];
-#define lbl_80558DC4 lbl_80558DC4[0]
+extern float s_floatEpsilon[];
+#define s_floatEpsilon s_floatEpsilon[0]
 
 #pragma push
 #pragma processor 750
@@ -46,7 +46,7 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
     a[3] = a3;
   }
   s = mslSqrt(__fabs(lbl_805612C0 - (d * d)));
-  if (((float) __fabs(s)) < lbl_80558DC4)
+  if (((float) __fabs(s)) < s_floatEpsilon)
   {
     float t0 = a[0];
     float t1 = a[1];
@@ -77,7 +77,7 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
   out[2] = qa[2] + qb[2];
   out[3] = qa[3] + qb[3];
   s = (((out[3] * out[3]) + (out[2] * out[2])) + (out[1] * out[1])) + (out[0] * out[0]);
-  if (!(((float) __fabs(s)) <= lbl_80558DC4))
+  if (!(((float) __fabs(s)) <= s_floatEpsilon))
   {
     s = lbl_805612C0 / ((float) mslSqrt(s));
     out[0] = out[0] * s;

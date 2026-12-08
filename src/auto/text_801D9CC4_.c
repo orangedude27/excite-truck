@@ -267,7 +267,7 @@ int fn_801DA1F8(void *pathCursor, void **outCurrent, void **outNext, float *outT
     return 0;
 }
 
-extern float lbl_80562B40, lbl_80562B44, lbl_80562B48, lbl_80562B4C, lbl_80558DC4;
+extern float lbl_80562B40, lbl_80562B44, lbl_80562B48, lbl_80562B4C, s_floatEpsilon;
 extern double mslSqrt(float);
 extern double fn_8002EFA8(double);
 extern double sin(double);

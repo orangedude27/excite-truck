@@ -60,7 +60,7 @@ void fn_801EFC90(long, long, void *);
 extern float lbl_80488668[3]; /* saved render state; [2] = draw scale */
 extern unsigned int lbl_8055EBC8;
 long fn_801ECB60();
-extern float lbl_80558DC4[];
+extern float s_floatEpsilon[];
 /* UI default light colours (packed RGB): muted blue-gray diffuse and warm
  * cream ambient, used as the saved render state for the vehicle effect pass. */
 #define UI_LIGHT_DIFFUSE_MODE0 0x00555766
@@ -499,10 +499,10 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
 }
 
 /* 1 when the vehicle render object's owner data (+0x3C) still has its +0x2D4
- * float above the global threshold lbl_80558DC4 (0x34 in .sdata, so any
+ * float above the global threshold s_floatEpsilon (0x34 in .sdata, so any
  * positive value passes). */
 long fn_801ECB60(void *vehicleRender) {
-    return *(float *)(*(char **)((char *)vehicleRender + 0x3C) + 0x2D4) > *(float *)&lbl_80558DC4;
+    return *(float *)(*(char **)((char *)vehicleRender + 0x3C) + 0x2D4) > *(float *)&s_floatEpsilon;
 }
 
 #pragma pop
@@ -555,7 +555,7 @@ long fn_801ECC8C(unsigned int vehicleRender) {
      * per-player effect pass of drawVehiclesForPass (called there with key 0) - the
      * player's own car, remembered in lbl_8055EBC8 when the 'PCAR' object is
      * created, plus any vehicle whose owner data (+0x3C) still has the float
-     * at +0x2D4 above the global threshold lbl_80558DC4 - and 0 for the plain
+     * at +0x2D4 above the global threshold s_floatEpsilon - and 0 for the plain
      * ones (key 1). */
     long usesEffect = 0;
     if (fn_801ECB60((void *)vehicleRender) != 0 || vehicleRender == lbl_8055EBC8)
@@ -693,7 +693,7 @@ void drawVehicleParts(void *vehicleRender) {
     #define Model           (*(char **)(self + 0x3C)) /* the model being drawn */
     #define ModelDrawMin    lbl_80562E94    /* 0.01f: a model below this is skipped */
     #define MirrorScale     lbl_80562E98    /* -1.0f: what flips a mirrored pose */
-    #define ZeroEps         *(float *)&lbl_80558DC4 /* 1.19e-7: near enough to zero */
+    #define ZeroEps         *(float *)&s_floatEpsilon /* 1.19e-7: near enough to zero */
     #define SkipRestOfParts lbl_8055E614    /* set: leave the bits no group drew */
     #define PartKeyParam    lbl_8055EBC0    /* the second word of every part key */
     #define SetDrawScale    fn_801ECC70     /* this model's scale for the pass */
@@ -1112,7 +1112,7 @@ extern float __fabsf(float);
     fn_801EABA8(effect, *(void **)((char *)effect + 0x3C));
     scale = *(float *)((char *)data + 0x2D0);
     *(float *)((char *)effect + 0x4D0) = scale;
-    if ((float)__fabs((double)(scale - 1.0f)) <= lbl_80558DC4[0]) {
+    if ((float)__fabs((double)(scale - 1.0f)) <= s_floatEpsilon[0]) {
         *(unsigned int *)((char *)effect + 0x4A0) = *(unsigned int *)((char *)effect + 4);
         *(unsigned int *)((char *)effect + 0x4A4) = *(unsigned int *)((char *)effect + 8);
         *(unsigned int *)((char *)effect + 0x4A8) = *(unsigned int *)((char *)effect + 0xC);
@@ -1599,34 +1599,38 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
 #pragma cplusplus reset
 #pragma scheduling on
 
-#pragma scheduling on
-long fn_801EEE38(void) {
-    long *entries;
-    long context;
-    unsigned int i;
-    long value;
+#pragma push
+#pragma scheduling 603
+long fn_801EEE38(void)
+{
+  long *entries;
+  long context;
+  unsigned short i;
+  long value;
+  context = fn_80179CB0();
+  entries = lbl_80488648;
+  i = 0;
+  goto check;
+  loop:
+  fn_801EECAC(value, context);
 
-    context = fn_80179CB0();
-    entries = lbl_80488648;
-    i = 0;
+  { long *__fence_entries; do { __fence_entries = entries; } while (0); __fence_entries++; }
+  i++;
+  if (i < 8u)
+  {
     goto check;
+  }
+  return 0;
+  check:
+  value = *entries;
 
-loop:
-    fn_801EECAC(value, context);
-    entries++;
-    i++;
-    if (i < 8u) {
-        goto check;
-    }
-    return 0;
-
-check:
-    value = *entries;
-    if (value != 0) {
-        goto loop;
-    }
-    return value;
+  if (value != 0)
+  {
+    goto loop;
+  }
+  return value;
 }
+#pragma pop
 extern void *fn_801EC750();
 extern int lbl_8033A2D4[64];
 #pragma scheduling off

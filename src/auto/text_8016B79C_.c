@@ -3604,13 +3604,13 @@ extern f32 lbl_80561A24;
     return 0;
 }
 #pragma pop
-extern f32 lbl_80558DC4;
+extern f32 s_floatEpsilon;
 extern f32 lbl_80561A28;
 extern f32 PSVECDotProduct(const void *, const void *, f32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-__declspec(section ".data") extern f32 lbl_80558DC4;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -3648,7 +3648,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     if (v > ((Base *)arg0)->f12() && *(u8 *)((u8 *)arg0 + 0x78) == 0) {
         index = arg1 * 4;
         data = (void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4));
-        cond = ((f32)__fabs((f64)*(f32 *)((u8 *)data + 0x2690)) <= lbl_80558DC4);
+        cond = ((f32)__fabs((f64)*(f32 *)((u8 *)data + 0x2690)) <= s_floatEpsilon);
         if (cond) {
             obj = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
             r4v = *(s32 *)((u8 *)arg0 + 0x5C);

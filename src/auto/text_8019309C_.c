@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
     // split_file divides it into the game's real files (file_status shows its range).
 
+#include "game/ai_driver.h"
+
                       extern void fn_801958D8();
 extern void fn_8018A174(void *);
 extern void fn_801961F8(void);
@@ -20,7 +22,7 @@ extern void fn_801933FC(void *, void *);
     extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204, lbl_805621E4;
 extern const float lbl_80562208;
 
-      extern void fn_80194FD0(unsigned char *, float *, float);
+      extern void fn_80194FD0(AIDriver *, float *, float);
 typedef struct { void *a; float b; int c; } Samp80194FD0;
 extern void *getRegisteredObject();
 extern int fn_80137788(void *, int, float *);
@@ -932,50 +934,50 @@ extern int getDeitySlotCount(void);
 extern float lbl_80562198, lbl_805621B8, lbl_805621BC, lbl_805621C0, lbl_805621C4;
 static inline float Cross2D_80194324(float ax, float ay, float bx, float by) {
     float n = -ay;
-    return ax * bx + by * n;
+    return ax * bx + n * by;
 }
 #pragma cplusplus on
 extern "C" int isTipsOverlayShown(void);
 extern "C" void *fn_801B83A0(void);
 extern "C" void fn_80194324(void *arg0) {
-    char *p = (char *)arg0;
+    AIDriver *p = (AIDriver *)arg0;
     int flag;
     float thresh;
     float limit;
     if (isTipsOverlayShown()) {
-        *(int *)(p + 0x2D0) |= 0x10;
+        p->flags |= 0x10;
     }
     flag = 1;
     thresh = lbl_80562198;
     limit = lbl_805621B8;
-    if (!(*(int *)(p + 0x2D0) & 0x10)) {
-        flag = *(float *)(*(char **)(p + 0x294) + 0x25D4) > lbl_805621BC;
+    if (!(p->flags & 0x10)) {
+        flag = p->vehicle->metric25D4 > lbl_805621BC;
         if (flag) {
             float v;
-            float t = *(float *)(p + 0x26C) - *(float *)(p + 0x1D0);
+            float t = p->currentTime - p->crossStartTime;
             int lt = t < lbl_805621C0;
             if (lt) {
                 float k = t / lbl_805621C0;
-                float a = Cross2D_80194324(*(float *)(p + 0x1B0), *(float *)(p + 0x1AC), *(float *)(p + 0x1B4), *(float *)(p + 0x1B8));
-                float b = Cross2D_80194324(*(float *)(p + 0x17C), *(float *)(p + 0x178), *(float *)(p + 0x180), *(float *)(p + 0x184));
+                float a = Cross2D_80194324(p->currCrossAX, p->currCrossAY, p->currCrossBX, p->currCrossBY);
+                float b = Cross2D_80194324(p->prevCrossAX, p->prevCrossAY, p->prevCrossBX, p->prevCrossBY);
                 v = b + k * (a - b);
             } else {
-                v = Cross2D_80194324(*(float *)(p + 0x1B0), *(float *)(p + 0x1AC), *(float *)(p + 0x1B4), *(float *)(p + 0x1B8));
+                v = Cross2D_80194324(p->currCrossAX, p->currCrossAY, p->currCrossBX, p->currCrossBY);
             }
             flag = (float)__fabs(v) < thresh;
         }
         if (!flag) {
-            if (*(float *)(p + 0x1D8) >= limit) {
-                ((Vt_80194324 *)fn_801B83A0())->v41(*(void **)(p + 0x290));
-                *(float *)(p + 0x1D8) = lbl_80562144;
+            if (p->stuckTimer >= limit) {
+                ((Vt_80194324 *)fn_801B83A0())->v41((void *)p->carIndex);
+                p->stuckTimer = lbl_80562144;
             }
         }
     }
     if (!flag) {
-        *(float *)(p + 0x1D8) = *(float *)(p + 0x1D8) + lbl_805621C4;
+        p->stuckTimer = p->stuckTimer + lbl_805621C4;
     } else {
-        float x = *(float *)(p + 0x1D8) - lbl_805621C4;
-        *(float *)(p + 0x1D8) = (x > lbl_80562144) ? x : lbl_80562144;
+        float x = p->stuckTimer - lbl_805621C4;
+        p->stuckTimer = (x > lbl_80562144) ? x : lbl_80562144;
     }
 }
 #pragma cplusplus reset
@@ -1427,15 +1429,15 @@ void fn_80194FC8(void *driver) {
     fn_8013B744(*(int *)((unsigned char *)driver + 0x290));
 }
 
-void fn_80194FD0(unsigned char *self, float *out, float dt)
+void fn_80194FD0(AIDriver *o, float *out, float dt)
 {
-  unsigned char *cfg = P80194FD0(self, 0x2C8);
-  Samp80194FD0 b2;
-  Samp80194FD0 a2;
-  Samp80194FD0 b3;
-  Samp80194FD0 a3;
-  Samp80194FD0 s0;
-  Samp80194FD0 sc;
+  AIConfig *cfg = o->config;
+  AIPathSample b2;
+  AIPathSample a2;
+  AIPathSample b3;
+  AIPathSample a3;
+  AIPathSample s0;
+  AIPathSample sc;
   float q1_2[2];
   float q0_2[2];
   float p1_2[2];
@@ -1451,7 +1453,6 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
   } v28;
   float r_2[2];
   float r_3[2];
-  int new_var;
   float info[2];
   struct V2 v8;
   float f31;
@@ -1461,143 +1462,141 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
   float k;
   int ok;
   int lt;
-  int idx;
-  s0.a = 0;
-  s0.c = 0x2710;
-  s0.b = 0.0f;
-  advancePathFollower(P80194FD0(self, 0x164), 0, 0, 0, &s0, F80194FD0(cfg, 0x70) + (F80194FD0(cfg, 0x6C) * F80194FD0(self, 0x270)));
+  s0.node = 0;
+  s0.limit = 0x2710;
+  s0.t = 0.0f;
+  advancePathFollower(o->pathFollower, 0, 0, 0, &s0, cfg->lookaheadBase + (cfg->lookaheadScale * o->speed));
   {
-    void *x = P80194FD0(P80194FD0(self, 0x164), 0x2C);
-    ret = ((Fn931AC) fn_801931AC)(x, s0.a, P80194FD0(s0.a, 0x14), F80194FD0(s0.a, 0x24) + (s0.b * (F80194FD0(P80194FD0(s0.a, 0x14), 0x24) - F80194FD0(s0.a, 0x24))), F80194FD0(cfg, 0x60), F80194FD0(cfg, 0x64), F80194FD0(x, 0x14));
+    void *x = P80194FD0(o->pathFollower, 0x2C);
+    ret = ((Fn931AC) fn_801931AC)(x, s0.node, s0.node->next, s0.node->param24 + (s0.t * (s0.node->next->param24 - s0.node->param24)), cfg->lookaheadParam60, cfg->lookaheadParam64, F80194FD0(x, 0x14));
   }
-  out[3] = F80194FD0(self, 0x2F0) * ret;
-  t = out[3] * F80194FD0(self, 0x270);
-  f30 = F80194FD0(P80194FD0(self, 0x2C8), 0x68);
+  out[3] = o->speedScale * ret;
+  t = out[3] * o->speed;
+  f30 = o->config->minLookahead;
   f30 = (f30 > t) ? (f30) : (t);
-  f31 = F80194FD0(self, 0x26C);
-  lt = (f31 - F80194FD0(self, 0x1D0)) < 1.5f;
+  f31 = o->currentTime;
+  lt = (f31 - o->crossStartTime) < 1.5f;
   if (lt)
   {
-    a2.a = 0;
-    a2.c = 0x2710;
-    a2.b = 0.0f;
-    b2.a = 0;
-    b2.c = 0x2710;
-    b2.b = 0.0f;
-    advancePathFollower(self + 0x168, p0_2, q0_2, &r_2[0], &a2, f30);
-    advancePathFollower(self + 0x19C, p1_2, q1_2, &r_2[1], &b2, f30);
+    a2.node = 0;
+    a2.limit = 0x2710;
+    a2.t = 0.0f;
+    b2.node = 0;
+    b2.limit = 0x2710;
+    b2.t = 0.0f;
+    advancePathFollower(&o->prevFollowerPad[0], p0_2, q0_2, &r_2[0], &a2, f30);
+    advancePathFollower(&o->currFollowerPad[0], p1_2, q1_2, &r_2[1], &b2, f30);
     if ((out + 2) != 0)
     {
-      k = (f31 - F80194FD0(self, 0x1D0)) / 1.5f;
+      k = (f31 - o->crossStartTime) / 1.5f;
       out[2] = (k * (r_2[1] - r_2[0])) + r_2[0];
     }
     if (out != 0)
     {
-      k = (f31 - F80194FD0(self, 0x1D0)) / 1.5f;
-      v8.y = p0_2[1] + (k * (p1_2[1] - ((0, p0_2[1]))));
+      k = (f31 - o->crossStartTime) / 1.5f;
+      v8.y = p0_2[1] + (k * (p1_2[1] - p0_2[1]));
       v8.x = p0_2[0] + (k * (p1_2[0] - p0_2[0]));
       *((double *) (&v28)) = *((double *) (&v8));
       out[0] = v28.x;
       out[1] = v28.y;
     }
-    if ((self + 8) != 0)
+    if (&o->pathSlope != 0)
     {
-      void *eb = b2.a;
+      AIPathNode *eb = b2.node;
       float va;
       float vb;
-      k = (f31 - F80194FD0(self, 0x1D0)) / 1.5f;
-      vb = F80194FD0(eb, 0x2C) + (b2.b * (F80194FD0(P80194FD0(eb, 0x14), 0x2C) - F80194FD0(eb, 0x2C)));
-      va = F80194FD0(a2.a, 0x2C) + (a2.b * (F80194FD0(P80194FD0(a2.a, 0x14), 0x2C) - F80194FD0(a2.a, 0x2C)));
-      F80194FD0(self, 8) = va + (k * (vb - va));
+      k = (f31 - o->crossStartTime) / 1.5f;
+      vb = eb->param2C + (b2.t * (eb->next->param2C - eb->param2C));
+      va = a2.node->param2C + (a2.t * (a2.node->next->param2C - a2.node->param2C));
+      o->pathSlope = va + (k * (vb - va));
     }
   }
   else
-    if ((self + 8) != 0)
+    if (&o->pathSlope != 0)
   {
-    sc.a = 0;
-    sc.c = 0x2710;
-    sc.b = 0.0f;
-    advancePathFollower(self + 0x19C, out, 0, out + 2, &sc, f30);
-    F80194FD0(self, 8) = F80194FD0(sc.a, 0x2C) + ((F80194FD0(P80194FD0(sc.a, 0x14), 0x2C) - F80194FD0(sc.a, 0x2C)) * sc.b);
+    sc.node = 0;
+    sc.limit = 0x2710;
+    sc.t = 0.0f;
+    advancePathFollower(&o->currFollowerPad[0], out, 0, out + 2, &sc, f30);
+    o->pathSlope = sc.node->param2C + ((sc.node->next->param2C - sc.node->param2C) * sc.t);
   }
   else
   {
-    advancePathFollower(self + 0x19C, out, 0, out + 2, 0, f30);
+    advancePathFollower(&o->currFollowerPad[0], out, 0, out + 2, 0, f30);
   }
-  f31 = F80194FD0(self, 0x26C);
-  F80194FD0(self, 0xC) = out[0];
-  F80194FD0(self, 0x10) = out[1];
-  *((unsigned char *) (self + 0x14)) = 1;
-  lt = (f31 - F80194FD0(self, 0x1D0)) < 1.5f;
+  f31 = o->currentTime;
+  o->targetX = out[0];
+  o->targetY = out[1];
+  o->hasTarget = 1;
+  lt = (f31 - o->crossStartTime) < 1.5f;
   if (lt)
   {
-    a3.a = 0;
-    a3.c = 0x2710;
-    a3.b = 0.0f;
-    b3.a = 0;
-    b3.c = 0x2710;
-    b3.b = 0.0f;
-    advancePathFollower(self + 0x168, p0_3, q0_3, &r_3[0], &a3, lbl_805621F0 * f30);
-    advancePathFollower(self + 0x19C, p1_3, q1_3, &r_3[1], &b3, lbl_805621F0 * f30);
+    a3.node = 0;
+    a3.limit = 0x2710;
+    a3.t = 0.0f;
+    b3.node = 0;
+    b3.limit = 0x2710;
+    b3.t = 0.0f;
+    advancePathFollower(&o->prevFollowerPad[0], p0_3, q0_3, &r_3[0], &a3, lbl_805621F0 * f30);
+    advancePathFollower(&o->currFollowerPad[0], p1_3, q1_3, &r_3[1], &b3, lbl_805621F0 * f30);
     if ((out + 2) != 0)
     {
-      k = (f31 - F80194FD0(self, 0x1D0)) / 1.5f;
+      k = (f31 - o->crossStartTime) / 1.5f;
       out[2] = r_3[0] + (k * (r_3[1] - r_3[0]));
     }
   }
   else
   {
-    advancePathFollower(self + 0x19C, 0, 0, out + 2, 0, lbl_805621F0 * f30);
+    advancePathFollower(&o->currFollowerPad[0], 0, 0, out + 2, 0, lbl_805621F0 * f30);
   }
-  out[2] = out[2] * ((Fn94FC8) fn_80194FC8)(self);
-  if ((*((unsigned char *) (self + 0x2A6))) != 0)
+  out[2] = out[2] * ((Fn94FC8) fn_80194FC8)(o);
+  if (o->activeState != 0)
   {
-    float top = lbl_8056217C + F80194FD0(self, 0x1EC);
-    float u = (F80194FD0(self, 0x26C) - F80194FD0(self, 0x1EC)) / (top - F80194FD0(self, 0x1EC));
+    float top = lbl_8056217C + o->activeStartTime;
+    float u = (o->currentTime - o->activeStartTime) / (top - o->activeStartTime);
     float w = 1.0f;
     w = (w < u) ? (w) : (u);
     w = (w > 0.0f) ? (w) : (0.0f);
-    out[2] = out[2] * (1.0f + (((0, 0.0f) + (w * (0, 1.0f))) * lbl_805621F4));
+    out[2] = out[2] * (1.0f + (w * lbl_805621F4));
   }
-  ret = ((Fn948B0) fn_801948B0)(self, 0, dt);
-  out[0] = out[0] + (F80194FD0(self, 0x58) * ret);
-  out[1] = out[1] + (F80194FD0(self, 0x5C) * ret);
-  if ((*((int *) (self + 0x268))) == 3)
+  ret = ((Fn948B0) fn_801948B0)(o, 0, dt);
+  out[0] = out[0] + (o->rightDirX * ret);
+  out[1] = out[1] + (o->rightDirY * ret);
+  if (o->aiMode == 3)
   {
-    float top = lbl_805621F8 + F80194FD0(self, 0x1DC);
-    float u = (F80194FD0(self, 0x26C) - F80194FD0(self, 0x1DC)) / (top - F80194FD0(self, 0x1DC));
+    float top = lbl_805621F8 + o->mode3StartTime;
+    float u = (o->currentTime - o->mode3StartTime) / (top - o->mode3StartTime);
     float w = 1.0f;
     w = (w < u) ? (w) : (u);
     w = (w > 0.0f) ? (w) : (0.0f);
     out[2] = out[2] * (1.0f + (w * (-0.3f)));
   }
   ok = ((lbl_8055D430 & 1) && (lbl_8055D430 & 0x20)) ? 1 : 0;
-  new_var = 0x290;
-  if ((ok != 0) && ((*((int *) (self + 0x2C4))) != (-1)))
+  if ((ok != 0) && (o->ignoreCarId != (-1)))
   {
     unsigned char *tbl = (unsigned char *) defaultProxer;
-    void *ent = *((void **) ((((*((unsigned char **) (tbl + 0x10))) + ((*((int *) (self + new_var))) * (*((int *) (tbl + 0xC))))) + ((*((int *) (self + 0x2C4))) * 4)) + 0x18));
+    void *ent = *((void **) ((((*((unsigned char **) (tbl + 0x10))) + (o->carIndex * (*((int *) (tbl + 0xC))))) + (o->ignoreCarId * 4)) + 0x18));
     if (F80194FD0(ent, 0x18) < 2500.0f)
     {
-      unsigned char *o = getRegisteredObject();
-      fn_80137788(ent, *((int *) (self + new_var)), info);
+      AIVehicle *veh = (AIVehicle *)getRegisteredObject();
+      fn_80137788(ent, o->carIndex, info);
       if (info[1] > 0.0f)
       {
-        out[0] = F80194FD0(o, 0x60);
-        out[1] = F80194FD0(o, 0x68);
-        out[2] = ((0, F80194FD0(o, 0x25CC))) + 22.2222f;
+        out[0] = veh->pos[0];
+        out[1] = veh->pos[2];
+        out[2] = veh->speed25CC + 22.2222f;
       }
       else
       {
-        float z = F80194FD0(o, 0x25CC) - lbl_80562160;
+        float z = veh->speed25CC - lbl_80562160;
         z = (z > lbl_80562160) ? (z) : (lbl_80562160);
         out[2] = z;
       }
     }
   }
   {
-    void ***ctl = (void ***) P80194FD0(self, 0x28C);
-    ((void (*)(void *, float *, float *, void *)) (*ctl)[10])(ctl, out, out + 2, self + 0x2D0);
+    void ***ctl = (void ***) o->controller;
+    ((void (*)(void *, float *, float *, void *)) (*ctl)[10])(ctl, out, out + 2, &o->flags);
   }
 }
 
@@ -1612,8 +1611,8 @@ void fn_801955F0(void *obj, float *outPos) {
 
 extern void fn_801971AC(void *, void *);
 extern void fn_801981A0(void *, void *);
-extern void fn_8019743C(void *, void *);
-extern void fn_80197BD0(void *, void *);
+extern void fn_8019743C(AIDriver *, void *);
+extern void fn_80197BD0(AIDriver *, AIDriverControlOut *);
 extern void steerAIDriverOutputVector(void *, float *);
 extern unsigned char fn_80167544(int);
 /* Compute the AI driver's target position by blending the path waypoint values at +0x24 of the
@@ -1824,7 +1823,7 @@ void fn_801958D8(void *arg0) {
 /* Updates a state machine/object step, applying damage/offroad checks and idle tracking. */
 /* Update one truck-driver substep: clear a stale countdown, flag an invalid steer value, pick a new target, apply offroad/damage checks through the driver state machine, and track whether the linked vehicle is idle. */ void updateDriverState(void *arg0) {
     extern double __fabs(double);
-    extern char lbl_80558DC4[];
+    extern char s_floatEpsilon[];
     extern float lbl_80562140, lbl_80562144, lbl_805621DC;
     extern char lbl_803332F8[];
     extern char lbl_8055A4B0;
@@ -1844,7 +1843,7 @@ void fn_801958D8(void *arg0) {
     }
 
     vehicle = *(void **)(driver + 0x294);
-    if (!((float)__fabs((double)*(float *)((char *)vehicle + 0x2690)) <= *(float *)lbl_80558DC4))
+    if (!((float)__fabs((double)*(float *)((char *)vehicle + 0x2690)) <= *(float *)s_floatEpsilon))
         ((void (*)(void *, const char *))fn_801961F8)(arg0, lbl_803332F8);
 
     fn_80195B28(arg0, lbl_80562144);
@@ -2227,9 +2226,9 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
   float temp_f5;
   double mag0;
   float abs0;
-  float spC;
-  int var_r0;
   float sp8;
+  int var_r0;
+  float spC;
   temp_f5 = farg0 - farg1;
   temp_f5 += 1.33333f;
   temp_f5 /= farg2;
@@ -2536,7 +2535,7 @@ typedef union GroundPoint {
 }
 
 extern void fn_80196AA0(void *);
-extern void fn_80198530(void *);
+extern void fn_80198530(AIDriver *);
 void fn_801967A4(void *controller) {
     /* Dispatch the controller's per-tick update based on its current state. */
     int state = *(int *)((char *)controller + 0x210);
@@ -2595,17 +2594,17 @@ extern "C" void fn_8019684C(void) {
     inactive.count = 0;
     mode = fn_801796B4();
     for (i = 0; i < 8; i++) {
-        void *obj = ((void **)lbl_804349C0)[i];
-        if (obj && fn_80134A44(i) && *((unsigned char *)obj + 0x2A4)) {
-            if (mode || *((unsigned char *)obj + 0x2A5)) inactive.entry[inactive.count++] = obj;
+        AIDriver *obj = ((AIDriver **)lbl_804349C0)[i];
+        if (obj && fn_80134A44(i) && obj->enabled) {
+            if (mode || obj->inactiveFlag) inactive.entry[inactive.count++] = obj;
             else active.entry[active.count++] = obj;
         }
     }
     for (i = 0; i < inactive.count; i++) ((void (*)(void *))fn_8019639C)(inactive.entry[i]);
     for (i = 0; i < active.count; i++) ((void (*)(void *))fn_8019639C)(active.entry[i]);
-    for (i = 0; (unsigned)i < inactive.count; i++) fn_80196328(inactive.entry[i]);
+    for (i = 0; i < inactive.count; i++) fn_80196328(inactive.entry[i]);
     for (i = 0; i < active.count; i++) fn_801963A0(active.entry[i]);
-    for (i = 0; (u32)i < active.count; i++) fn_80196414(active.entry[i]);
+    for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196418(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_801967A4(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_801967FC(active.entry[i]);
@@ -2643,14 +2642,14 @@ void fn_80196AA0(void *arg0)
     goto out;
   }
   state = 1;
-  if (!(difference < limits[1]))
+  if (difference >= limits[1])
   {
     state = 2;
   }
   out:
   {
     void *flags = *((void **) (((char *) arg0) + 0x298));
-    if (((*((unsigned char *) (((char *) flags) + 0x17C))) != 0) && ((*((unsigned char *) (((char *) flags) + 0x108))) == 0))
+    if (((*((unsigned char *) (((char *) flags) + 0x17C))) == 0) || ((*((unsigned char *) (((char *) flags) + 0x108))) == 0))
     {
       state = -1;
     }
@@ -2695,7 +2694,7 @@ void fn_80196AA0(void *arg0)
     float high = lbl_80562144;
     float low = lbl_80562140;
     float value = low;
-    float result = -((low * (*((float *) (((char *) arg0) + 0x40)))) + ((-high) * (*((float *) (((char *) arg0) + 0x44)))));
+    float result = -((low * (*((float *) (((char *) arg0) + 0x40)))) + ((*((float *) (((char *) arg0) + 0x44))) * (-high)));
     slots[0] = high;
     slots[1] = low;
     value = (value < result) ? (result) : (value);
@@ -2732,6 +2731,7 @@ void fn_80196AA0(void *arg0)
   done:
   ;
 
+  ;
   ;
   ;
   ;
@@ -3190,99 +3190,100 @@ extern void fn_80198488(void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8019743C(void *p, void *arg1) {
+void fn_8019743C(AIDriver *o, void *arg1) {
     float *out = (float *)arg1;
     float diff=lbl_80562144, scale, limit, f, t, v;
-    unsigned char *side;
+    AISideData *side;
     int decay=1, active=0, fw, sw, md;
-    if(((u8 *)p)[0x9c] || ((u8 *)p)[0x74]) active=1;
+    if(o->secondarySide.active || o->primarySide.active) active=1;
     if(active) {
-        fn_80198488(p);
-        if(((u8 *)p)[0x74]) {
-            { float a=*(float *)((u8 *)p+0x84); float m=lbl_8056215C*a; float pos=m+*(float *)((u8 *)p+0x7c); float margin=lbl_805621DC+lbl_8055A488; float pp=*(float *)((u8 *)p+0x278)+pos; limit=margin+pp; }
-            f=*(float *)((u8 *)p+0xc4);
+        fn_80198488(o);
+        if(o->primarySide.active) {
+            { float a=o->primarySide.data.vel; float m=lbl_8056215C*a; float pos=m+o->primarySide.data.pos; float margin=lbl_805621DC+lbl_8055A488; float pp=o->baseHeight+pos; limit=margin+pp; }
+            f=o->leftBound;
             f = f>limit ? f : limit;
-            *(float *)((u8 *)p+0xc4)=f;
+            o->leftBound=f;
         }
-        if(((u8 *)p)[0x9c]) {
-            { float a=*(float *)((u8 *)p+0xac); float m=lbl_8056215C*a; float pos=m+*(float *)((u8 *)p+0xa4); float pp=*(float *)((u8 *)p+0x278)+pos; float margin=lbl_805621DC+lbl_8055A488; limit=pp-margin; }
-            f=*(float *)((u8 *)p+0xc8);
+        if(o->secondarySide.active) {
+            { float a=o->secondarySide.data.vel; float m=lbl_8056215C*a; float pos=m+o->secondarySide.data.pos; float pp=o->baseHeight+pos; float margin=lbl_805621DC+lbl_8055A488; limit=pp-margin; }
+            f=o->rightBound;
             f = f<limit ? f : limit;
-            *(float *)((u8 *)p+0xc8)=f;
+            o->rightBound=f;
         }
-        t=*(float *)((u8 *)p+0xe8);
+        t=o->avoidDelta;
         if(t>lbl_80562144) {
-            limit=*(float *)((u8 *)p+0x278)+t; f=*(float *)((u8 *)p+0xc4);
+            limit=o->baseHeight+t; f=o->leftBound;
             f = f>limit ? f : limit;
-            *(float *)((u8 *)p+0xc4)=f;
+            o->leftBound=f;
         } else if(t<lbl_80562144) {
-            limit=*(float *)((u8 *)p+0x278)+t; f=*(float *)((u8 *)p+0xc8);
+            limit=o->baseHeight+t; f=o->rightBound;
             f = f<limit ? f : limit;
-            *(float *)((u8 *)p+0xc8)=f;
+            o->rightBound=f;
         }
         side=0; fw=0;
         scale=lbl_80562174;
-        if(*(float *)((u8 *)p+0xc8)<*(float *)((u8 *)p+0xc4)) {
-            if(((u8 *)p)[0x74] && ((u8 *)p)[0x9c]) {
-                fw=*(int *)((u8 *)p+0x90);
-                sw=(unsigned char)fn_80193110(p,*(int *)((u8 *)p+0xb8));
-                sw|=((unsigned char)fn_80193110(p,fw))<<1;
+        if(o->rightBound<o->leftBound) {
+            if(o->primarySide.active && o->secondarySide.active) {
+                fw=o->primarySide.data.carId;
+                sw=(unsigned char)fn_80193110(o,o->secondarySide.data.carId);
+                sw|=((unsigned char)fn_80193110(o,fw))<<1;
                 if(sw && sw!=3) {
                     sw=(sw>>1)&1;
-                    if(sw) side=(u8 *)p+0xa0; else side=(u8 *)p+0x78;
-                    fw=*(int *)(side+0x18);
-                    md=((int (*)(void *, int))fn_801930DC)(p,fw);
-                    fw=((int (*)(void *, int, int))fn_8019309C)(p,fw,md)==0;
+                    if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
+                    fw=side->carId;
+                    md=((int (*)(void *, int))fn_801930DC)(o,fw);
+                    fw=((int (*)(void *, int, int))fn_8019309C)(o,fw,md)==0;
                 } else {
-                    if((sw&2) && ((int (*)(void *, int))fn_801930DC)(p,*(int *)((u8 *)p+0x90))) { sw=1; md=1; }
-                    else if((sw&1) && ((int (*)(void *, int))fn_801930DC)(p,*(int *)((u8 *)p+0xb8))) {sw=0; md=1;}
+                    if((sw&2) && ((int (*)(void *, int))fn_801930DC)(o,o->primarySide.data.carId)) { sw=1; md=1; }
+                    else if((sw&1) && ((int (*)(void *, int))fn_801930DC)(o,o->secondarySide.data.carId)) {sw=0; md=1;}
                     else {sw=1;md=0;}
-                    if(sw) side=(u8 *)p+0xa0; else side=(u8 *)p+0x78;
-                    fw=((int (*)(void *, int, int))fn_8019309C)(p,*(int *)(side+0x18),md)==0;
+                    if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
+                    fw=((int (*)(void *, int, int))fn_8019309C)(o,side->carId,md)==0;
                 }
             } else {
-                sw=!((u8 *)p)[0x74];
-                if(((u8 *)p)[0x74]) side=(u8 *)p+0x78; else side=(u8 *)p+0xa0;
-                fw=((int (*)(void *, int, int))fn_8019309C)(p,*(int *)(side+0x18),1)==0;
+                sw=!o->primarySide.active;
+                if(o->primarySide.active) side=&o->primarySide.data; else side=&o->secondarySide.data;
+                fw=((int (*)(void *, int, int))fn_8019309C)(o,side->carId,1)==0;
             }
-            if(sw) *(float *)((u8 *)p+0xc8)=*(float *)((u8 *)p+0xc4);
-            else *(float *)((u8 *)p+0xc4)=*(float *)((u8 *)p+0xc8);
+            if(sw) o->rightBound=o->leftBound;
+            else o->leftBound=o->rightBound;
         } else {
-            if(((u8 *)p)[0x74] && (unsigned char)fn_80193110(p,*(int *)((u8 *)p+0x90))) scale*=lbl_80562174;
-            if(((u8 *)p)[0x9c] && (unsigned char)fn_80193110(p,*(int *)((u8 *)p+0xb8))) scale*=lbl_80562174;
+            if(o->primarySide.active && (unsigned char)fn_80193110(o,o->primarySide.data.carId)) scale*=lbl_80562174;
+            if(o->secondarySide.active && (unsigned char)fn_80193110(o,o->secondarySide.data.carId)) scale*=lbl_80562174;
         }
-        if(fw) { t=*(float *)(side+8); if(((u8 *)p)[0x2fd] || t<lbl_805621DC) *(int *)((u8 *)p+0x2d0)|=0x40; }
-        t=*(float *)((u8 *)p+0x278)+lbl_8056215C**(float *)((u8 *)p+0x27c);
-        f=*(float *)((u8 *)p+0xc4);
+        if(fw) { t=side->dist; if(o->unk2FD || t<lbl_805621DC) o->flags|=0x40; }
+        t=o->baseHeight+lbl_8056215C*o->heightRate;
+        f=o->leftBound;
         if(t<f) diff=f-t;
-        else { f=*(float *)((u8 *)p+0xc8); if(t>f) diff=f-t; }
+        else { f=o->rightBound; if(t>f) diff=f-t; }
         if((float)__fabs(diff)>lbl_80562148) {
-            if(fn_8019700C(*(int *)((u8 *)p+0xdc))) {
-                *(int *)((u8 *)p+0x2d0)|=0x40;
+            if(fn_8019700C(o->sideCarId)) {
+                o->flags|=0x40;
                 out[2]-=lbl_80562170;
             }
-            *(float *)((u8 *)p+0xe4)=*(float *)((u8 *)p+0x278)+diff;
-            *(float *)((u8 *)p+0xe8)=lbl_80562144;
+            o->avoidOffset=o->baseHeight+diff;
+            o->avoidDelta=lbl_80562144;
             t=(float)__fabs(diff)/lbl_805621DC;
             f=lbl_80562140; f=f<t?f:t;
             f=f>lbl_80562144?f:lbl_80562144;
-            v=*(float *)((u8 *)p+0xe0);
-            if(v<f) {t=lbl_80562140-lbl_80562148*scale; *(float *)((u8 *)p+0xe0)=f+t*t*(v-f);}
-            else *(float *)((u8 *)p+0xe0)=f+lbl_80562270*(v-f);
+            v=o->avoidBlend;
+            if(v<f) {t=lbl_80562140-lbl_80562148*scale; o->avoidBlend=f+t*t*(v-f);}
+            else o->avoidBlend=f+lbl_80562270*(v-f);
             decay=0;
-        } else *(float *)((u8 *)p+0xe8)=lbl_80562144;
-    } else *(float *)((u8 *)p+0xe8)=lbl_80562144;
-    if(*(float *)((u8 *)p+0xe0)>lbl_80562274) {
-        float ef = *(float *)((u8 *)p+0xe4);
-        float xx = *(float *)((u8 *)p+0x48)+*(float *)((u8 *)p+0x58)*ef;
-        ((u8 *)p)[0x250]=1;
+        } else o->avoidDelta=lbl_80562144;
+    } else o->avoidDelta=lbl_80562144;
+    if(o->avoidBlend>lbl_80562274) {
+        volatile int blending = (o->currentTime - o->crossStartTime) < lbl_805621C0;
+        float ef = o->avoidOffset;
+        float xx = o->originX+o->rightDirX*ef;
+        o->steeringOverride=1;
         {
-            float yy = *(float *)((u8 *)p+0x4c)+*(float *)((u8 *)p+0x5c)*ef;
-            float ee = *(float *)((u8 *)p+0xe0);
+            float yy = o->originY+o->rightDirY*ef;
+            float ee = o->avoidBlend;
             float o0 = out[0];
             float o1 = out[1];
-            float n0 = o0 + ee*(xx-o0);
             float n1 = o1 + ee*(yy-o1);
+            float n0 = o0 + ee*(xx-o0);
             float buf[2];
             double dd;
             volatile float va0, va1, vb0, vb1;
@@ -3293,7 +3294,7 @@ void fn_8019743C(void *p, void *arg1) {
             out[1]=((float *)&dd)[1];
         }
     }
-    if(decay) *(float *)((u8 *)p+0xe0)*=lbl_80562278;
+    if(decay) o->avoidBlend*=lbl_80562278;
 }
 #pragma pop
 
@@ -3363,7 +3364,7 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
         virtual void d3();
         virtual void *call();
     };
-    unsigned char *p = (unsigned char *)arg0;
+    AIDriver *p = (AIDriver *)arg0;
     float vals[2];
     float rate;
     float motion;
@@ -3377,12 +3378,12 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
     int update;
     void *obj;
     void *result;
-    *(int *)(p + 0x100) += 1;
+    p->targetHitCount += 1;
     update = 1;
-    if (p[0xFC] != 0)
-        update = *(float *)(p + 0xEC) > farg0;
+    if (p->hasTargetHit != 0)
+        update = p->targetHitTime > farg0;
     if (update) {
-        *(float *)(p + 0xEC) = farg0;
+        p->targetHitTime = farg0;
         obj = getRegisteredObject(arg1);
         vals[0] = *(float *)((char *)obj + 0x88);
         vals[1] = *(float *)((char *)obj + 0x90);
@@ -3390,8 +3391,8 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
         result = ((VObj *)obj)->call();
         if (result) {
             float v0, v1, k;
-            p[0xFC] = 1;
-            rate = *(float *)(p + 0x27C);
+            p->hasTargetHit = 1;
+            rate = p->heightRate;
             motion = rate * farg0;
             v1 = vals[1];
             field3C = *(float *)((char *)result + 0x3C);
@@ -3399,15 +3400,15 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
             v0 = vals[0];
             term1 = field3C * v1;
             v0 *= field38;
-            height = *(float *)(p + 0x278) + motion;
+            height = p->baseHeight + motion;
             sum = v0 + term1;
-            *(float *)(p + 0xF8) = farg1;
-            *(int *)(p + 0x114) = arg1;
+            p->targetHitOffset = farg1;
+            p->targetHitId = arg1;
             k = 1.1f;
             output = k * sum;
-            *(float *)(p + 0x108) = height;
-            *(float *)(p + 0x110) = farg2;
-            *(float *)(p + 0x104) = output;
+            p->targetHitHeight = height;
+            p->targetHitArg2 = farg2;
+            p->targetHitOutput = output;
         }
     }
 }
@@ -3417,41 +3418,36 @@ extern float lbl_8055A48C, lbl_80562194, lbl_8056227C, lbl_80562280, lbl_8056214
 extern void fn_8019315C(void *, int);
 extern int fn_8019309C(void *, int, signed char);
 #pragma cplusplus on
-void fn_80197BD0(void *arg0, void *arg1)
+void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
 {
-int __repair_literal;
-
   float f31 = lbl_8055A488;
   float f30 = 1.1f * lbl_8055A48C;
   int done = 1;
 
-  if (*((u8 *) (((char *) arg0) + 0xfc)))
+  if (o->hasTargetHit)
   {
-__repair_literal = 1;
-
-    if (((*((float *) (((char *) arg0) + 0xec))) < 4.0f) || ((*((int *) (((char *) arg0) + 0x100))) > __repair_literal))
+    if ((o->targetHitTime < 4.0f) || (o->targetHitCount > 1))
     {
       int i;
-      void *p;
+      AIDriver *other;
       int special;
       int cmp;
       float diff;
-float __repair_diff_1;
       float curX;
       float lerpWidth;
       float temp;
       float absDiff;
       float limit;
 
-      fn_8019315C(arg0, *((int *) (((char *) arg0) + 0x114)));
-      i = *((int *) (((char *) arg0) + 0x114));
-      p = lbl_804349C0[i];
-      lerpWidth = f31 + (((float) __fabs((double) (*((float *) (((char *) arg0) + 0x104))))) * (f30 - f31));
-      special = p && ((*((int *) (((char *) arg0) + 0x290))) == (*((int *) (((char *) p) + 0x114))));
-      curX = *((float *) (((char *) arg0) + 0xf8));
-      temp = *((float *) (((char *) arg0) + 0x108));
+      fn_8019315C(o, o->targetHitId);
+      i = o->targetHitId;
+      other = (AIDriver *)lbl_804349C0[i];
+      lerpWidth = f31 + (((float) __fabs((double) o->targetHitOutput)) * (f30 - f31));
+      special = other && (o->carIndex == other->targetHitId);
+      curX = o->targetHitOffset;
+      temp = o->targetHitHeight;
       diff = curX - temp;
-      cmp = ((float) __fabs((double) curX)) > ((*((float *) (((char *) arg0) + 0x274))) - (0.6f * (lbl_8055A488 + lerpWidth)));
+      cmp = ((float) __fabs((double) curX)) > (o->trackHalfWidth - (0.6f * (lbl_8055A488 + lerpWidth)));
       if (cmp)
       {
         float s2;
@@ -3460,14 +3456,14 @@ float __repair_diff_1;
         s2 = diff;
         if ((((*((int *) (&s1))) & ((int) 0x80000000U)) != ((*((int *) (&s2))) & ((int) 0x80000000U))) && (!special))
         {
-          __repair_diff_1 = (curX > 0.0f) ? 1.0f : -1.0f;
+          diff = (curX > 0.0f) ? 1.0f : -1.0f;
         }
       }
-      if ((((*((int *) (((char *) arg0) + 0x114))) != (*((int *) (((char *) arg0) + 0x118)))) || ((*((float *) (((char *) arg0) + 0xec))) > 1.1f)) != 0)
+      if (((o->targetHitId != o->prevTargetHitId) || (o->targetHitTime > 1.1f)) != 0)
       {
-        *((float *) (((char *) arg0) + 0x10c)) = __repair_diff_1;
+        o->targetHitSign = diff;
       }
-      absDiff = (float) __fabs((double) __repair_diff_1);
+      absDiff = (float) __fabs((double) diff);
       limit = 0.915f + (0.5f * (lerpWidth + lbl_8055A488));
       if (absDiff < limit)
       {
@@ -3479,36 +3475,36 @@ float __repair_diff_1;
         float u;
         float curBlend;
 
-        if (((*((u8 *) (((char *) arg0) + 0x9c))) || (*((u8 *) (((char *) arg0) + 0x74)))) != 0)
+        if ((o->secondarySide.active || o->primarySide.active) != 0)
         {
-          float s3 = __repair_diff_1;
-          float s4 = *((float *) (((char *) arg0) + 0xcc));
+          float s3 = diff;
+          float s4 = o->sideBias;
           if (((*((int *) (&s4))) & ((int) 0x80000000U)) != ((*((int *) (&s3))) & ((int) 0x80000000U)))
           {
-            fn_8019309C(arg0, *((int *) (((char *) arg0) + 0xdc)), 0);
+            fn_8019309C(o, o->sideCarId, 0);
           }
         }
-        d54 = *((float *) (((char *) arg0) + 0x54));
-        sign = ((*((float *) (((char *) arg0) + 0x10c))) > 0.0f) ? 1.0f : -1.0f;
-        targetX = (*((float *) (((char *) arg0) + 0xf8))) - (limit * sign);
-        t = (d54 - lbl_80562144) / ((*((float *) (((char *) arg0) + 0xec))) - lbl_80562144);
-        baseX = *((float *) (((char *) arg0) + 0x278));
-        t = (1.0f < t) ? 1.0f : t;
-        t = (t > 0.0f) ? t : 0.0f;
-        *((float *) (((char *) arg0) + 0xf4)) = baseX + (t * (targetX - baseX));
-        u = ((*((float *) (((char *) arg0) + 0xec))) - 4.0f) / -3.3f;
+        d54 = o->lookaheadTime;
+        sign = (o->targetHitSign > 0.0f) ? 1.0f : -1.0f;
+        targetX = o->targetHitOffset - (limit * sign);
+        t = (d54 - lbl_80562144) / (o->targetHitTime - lbl_80562144);
+        baseX = o->baseHeight;
+        t = (lbl_80562140 < t) ? lbl_80562140 : t;
+        t = (t > lbl_80562144) ? t : lbl_80562144;
+        o->targetHitDist = baseX + (t * (targetX - baseX));
+        u = (o->targetHitTime - 4.0f) / -3.3f;
         u = (1.0f < u) ? 1.0f : u;
         u = (u > 0.0f) ? u : 0.0f;
-        curBlend = *((float *) (((char *) arg0) + 0xf0));
-        *((float *) (((char *) arg0) + 0xf0)) = curBlend + (0.5f * ((lbl_80562144 + (u * lbl_80562140)) - curBlend));
-        if (!((int (*)(void *, int)) fn_80193184)(arg0, *((int *) (((char *) arg0) + 0x114))))
+        curBlend = o->targetHitBlend;
+        o->targetHitBlend = curBlend + (0.5f * ((lbl_80562144 + (u * lbl_80562140)) - curBlend));
+        if (!((int (*)(void *, int)) fn_80193184)(o, o->targetHitId))
         {
-          float z = *((float *) (((char *) arg1) + 8));
+          float z = out->speedOrThrottle;
           float b;
           float targetZ;
-          targetZ = (*((float *) (((char *) arg0) + 0x270))) + (*((float *) (((char *) arg0) + 0x110)));
-          b = *((float *) (((char *) arg0) + 0xf0));
-          *((float *) (((char *) arg1) + 8)) = z + (b * ((targetZ + ((0.9f / (*((int *) (((char *) arg0) + 0x100)))) * (z - targetZ))) - z));
+          targetZ = o->speed + o->targetHitArg2;
+          b = o->targetHitBlend;
+          out->speedOrThrottle = z + (b * ((targetZ + ((0.9f / o->targetHitCount) * (z - targetZ))) - z));
         }
         done = 0;
       }
@@ -3516,12 +3512,12 @@ float __repair_diff_1;
   }
   else
   {
-    *((int *) (((char *) arg0) + 0x114)) = -1;
-    *((int *) (((char *) arg0) + 0x118)) = -1;
+    o->targetHitId = -1;
+    o->prevTargetHitId = -1;
   }
 
   {
-    float blend = *((float *) (((char *) arg0) + 0xf0));
+    float blend = o->targetHitBlend;
     if (blend > 0.05f)
     {
       union V2 { float f[2]; double d; };
@@ -3529,15 +3525,15 @@ float __repair_diff_1;
       union V2 q;
       union V2 r;
       union V2 *v;
-      float dist = *((float *) (((char *) arg0) + 0xf4));
+      float dist = o->targetHitDist;
       float ty;
       float tx;
-      *((u8 *) (((char *) arg0) + 0x250)) = 1;
-      tx = (*((float *) (((char *) arg0) + 0x48))) + ((*((float *) (((char *) arg0) + 0x58))) * dist);
-      ty = (*((float *) (((char *) arg0) + 0x4c))) + ((*((float *) (((char *) arg0) + 0x5c))) * dist);
+      o->steeringOverride = 1;
+      tx = o->originX + (o->rightDirX * dist);
+      ty = o->originY + (o->rightDirY * dist);
       t.f[1] = ty;
       t.f[0] = tx;
-      v = (union V2 *) arg1;
+      v = (union V2 *) out;
       {
         float vx = v->f[0];
         float vy = v->f[1];
@@ -3547,14 +3543,14 @@ float __repair_diff_1;
         r.f[1] = ry;
       }
       q.d = r.d;
-      *((float *) arg1) = q.f[0];
-      *((float *) (((char *) arg1) + 4)) = q.f[1];
+      out->targetX = q.f[0];
+      out->targetY = q.f[1];
     }
   }
 
   if (done)
   {
-    *((float *) (((char *) arg0) + 0xf0)) *= 0.972196f;
+    o->targetHitBlend *= 0.972196f;
   }
 }
 #pragma cplusplus reset
@@ -3643,13 +3639,14 @@ int fn_80197FE4(void *arg0, void *arg1)
 #pragma push
 #pragma scheduling gekko
 void fn_8019813C(void *arg0, void *arg1, float arg2, float arg3) {
+    AIDriver *o = (AIDriver *)arg0;
     int should_update = 1;
     float event_time;
     float result;
     float weight;
     int index;
 
-    if (*((u8 *)arg0 + 0x11C) != 0 && arg2 > *((float *)((char *)arg0 + 0x124))) {
+    if (o->followActive != 0 && arg2 > o->unk124) {
         should_update = 0;
     }
     if (should_update == 0) {
@@ -3658,92 +3655,93 @@ void fn_8019813C(void *arg0, void *arg1, float arg2, float arg3) {
     event_time = *((float *)((char *)arg1 + 0x10));
     weight = *((volatile float *)((char *)arg1 + 4));
     index = *((int *)((char *)arg1 + 0x18));
-    result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
+    result = (o->speed + event_time) - *((volatile float *)&lbl_805621E4);
 
-    *((u8 *)arg0 + 0x11C) = 1;
-    *((float *)((char *)arg0 + 0x128)) = arg3;
-    *((float *)((char *)arg0 + 0x124)) = arg2;
-    *((float *)((char *)arg0 + 0x12C)) = weight;
-    *((float *)((char *)arg0 + 0x130)) = result;
-    *((int *)((char *)arg0 + 0x138)) = index;
+    o->followActive = 1;
+    o->followDist = arg3;
+    o->unk124 = arg2;
+    o->followLateral = weight;
+    o->followTargetX = result;
+    o->followCarId = index;
 }
 #pragma pop
 extern float lbl_80562298, lbl_8056229C, lbl_805622A0, lbl_805622A4, lbl_8056227C, lbl_8056221C;
 #pragma push
 #pragma opt_common_subs off
 void fn_801981A0(void *arg0, void *arg1) {
-#define o ((char *)arg0)
-#define p ((char *)arg1)
-    float temp_f3, c;
+    AIDriver *o = (AIDriver *)arg0;
+    AIDriverControlOut *p = (AIDriverControlOut *)arg1;
+    float c, temp_f3;
     float var_f4, var_f5, temp_f6, temp_f7, temp_f2, temp_f0, temp_f0_2, temp_f0_3, temp_f1;
     float var_f0, var_f1, temp_f3b, temp_f3c, one;
     int temp_r5, var_r0, var_r4;
 
-    temp_r5 = *(int *)(o + 0x140);
+    temp_r5 = o->followCooldown;
     if (temp_r5 > 0) {
-        *(int *)(o + 0x140) = temp_r5 - 1;
+        o->followCooldown = temp_r5 - 1;
     }
-    if (*(u8 *)(o + 0x11C) != 0) {
-        if (*(int *)(o + 0x138) != *(int *)(o + 0x13C)) {
-            *(float *)(o + 0x14C) = randFloatInRange(3, lbl_8055E55C, lbl_8055E560);
-            *(int *)(o + 0x13C) = *(int *)(o + 0x138);
+    if (o->followActive != 0) {
+        if (o->followCarId != o->prevFollowCarId) {
+            o->followRand = randFloatInRange(3, lbl_8055E55C, lbl_8055E560);
+            o->prevFollowCarId = o->followCarId;
         }
         var_r4 = 1;
         c = lbl_8055A48C;
-        temp_f6 = c + (lbl_80562298 * *(float *)(o + 0x2EC) * c);
-        if (*(u8 *)(o + 0xFC) != 0 && *(int *)(o + 0x114) == *(int *)(o + 0x138)) {
+        {
+            float scaled = lbl_80562298 * o->followRangeScale;
+            temp_f6 = c + (scaled * c);
+        }
+        if (o->hasTargetHit != 0 && o->targetHitId == o->followCarId) {
             var_r4 = 0;
         }
-        if (*(int *)(o + 0x138) != *(int *)(o + 0x2C4) && var_r4 != 0 &&
-            (float)__fabs(*(float *)(o + 0x12C)) < lbl_8055E570 * lbl_8055A488) {
+        if (o->followCarId != o->ignoreCarId && var_r4 != 0 &&
+            (float)__fabs(o->followLateral) < lbl_8055E570 * lbl_8055A488) {
             var_f4 = lbl_80562140;
-            temp_f7 = *(float *)(p + 8);
-            temp_f3 = *(float *)(o + 0x130);
-            temp_f0 = (*(float *)(o + 0x128) - c) / (temp_f6 - c);
+            temp_f7 = p->speedOrThrottle;
+            temp_f3 = o->followTargetX;
+            temp_f0 = (o->followDist - c) / (temp_f6 - c);
             var_f4 = (var_f4 < temp_f0) ? var_f4 : temp_f0;
             var_f4 = (var_f4 > lbl_80562144) ? var_f4 : lbl_80562144;
             var_f5 = lbl_80562140;
             temp_f3c = temp_f3 + var_f4 * (temp_f7 - temp_f3);
-            *(float *)(p + 8) = temp_f3c;
-            *(float *)(o + 0x120) = temp_f3c;
-            temp_f2 = *(float *)(o + 0x134);
-            temp_f3b = *(float *)(p + 0xC);
-            temp_f0_2 = (*(float *)(o + 0x128) - c) / (temp_f6 - c);
+            p->speedOrThrottle = temp_f3c;
+            o->followBlendX = temp_f3c;
+            temp_f2 = o->followTargetY;
+            temp_f3b = p->steerOrTarget;
+            temp_f0_2 = (o->followDist - c) / (temp_f6 - c);
             var_f5 = (var_f5 < temp_f0_2) ? var_f5 : temp_f0_2;
             var_f5 = (var_f5 > lbl_80562144) ? var_f5 : lbl_80562144;
-            *(float *)(p + 0xC) = temp_f2 + var_f5 * (temp_f3b - temp_f2);
-            if (*(u8 *)(o + 0x9C) != 0) {
-                *(int *)(o + 0x140) = 0x1E;
+            p->steerOrTarget = temp_f2 + var_f5 * (temp_f3b - temp_f2);
+            if (o->secondarySide.active != 0) {
+                o->followCooldown = 0x1E;
             }
-            if (*(int *)(o + 0x140) == 0 && *(int *)(o + 0x268) != 3) {
+            if (o->followCooldown == 0 && o->aiMode != 3) {
                 var_f4 = lbl_8056227C * lbl_8055A488 * lbl_8055E564;
                 var_f5 = lbl_8056217C - lbl_80562140;
-                temp_f0_3 = (var_f5 * ((temp_f7 - *(float *)(o + 0x130)) - lbl_8056229C)) / lbl_805622A0;
+                temp_f0_3 = (var_f5 * ((temp_f7 - o->followTargetX) - lbl_8056229C)) / lbl_805622A0;
                 var_f5 = (var_f5 < temp_f0_3) ? var_f5 : temp_f0_3;
                 var_f5 = (var_f5 > lbl_80562144) ? var_f5 : lbl_80562144;
                 var_f5 = lbl_80562140 + var_f5;
-                temp_f1 = *(float *)(o + 0x150);
+                temp_f1 = o->followTimer;
                 var_r0 = 0;
-                if (temp_f1 < lbl_80562144 || *(float *)(o + 0x26C) > temp_f1) {
+                if (temp_f1 < lbl_80562144 || o->currentTime > temp_f1) {
                     var_r0 = 1;
                 }
                 if (var_r0 != 0) {
                     one = lbl_805621A4;
-                    *(float *)(o + 0x150) = one;
-                    var_f1 = (*(int *)(o + 0x18) == 1) ? one : lbl_80562140;
-                    var_f0 = ((*(float *)(o + 0x12C) - (lbl_8056221C * (lbl_80562174 * var_f1))) > lbl_80562144) ? lbl_80562140 : lbl_805621A4;
-                    var_f1 = *(float *)(o + 0x144) + (lbl_805622A4 * var_f5 * -var_f0);
+                    o->followTimer = one;
+                    var_f1 = (o->laneSide == 1) ? one : lbl_80562140;
+                    var_f0 = ((o->followLateral - (lbl_8056221C * (lbl_80562174 * var_f1))) > lbl_80562144) ? lbl_80562140 : lbl_805621A4;
+                    var_f1 = o->followBias + (lbl_805622A4 * var_f5 * -var_f0);
                     var_f1 = (var_f4 < var_f1) ? var_f4 : var_f1;
                     temp_f0_3 = -var_f4;
                     var_f1 = (var_f1 > temp_f0_3) ? var_f1 : temp_f0_3;
-                    *(float *)(o + 0x144) = var_f1;
+                    o->followBias = var_f1;
                 }
             }
         }
     }
-    *(u8 *)(o + 0x154) = 0;
-#undef o
-#undef p
+    o->followFlag = 0;
 }
 #pragma pop
 /* If the combined slot counts exceed the limit in +0x2F4, pick a fallback index
@@ -3777,283 +3775,304 @@ extern float lbl_805621A0, lbl_80562268, lbl_80562274;
 extern float lbl_805622A8, lbl_805622AC, lbl_805622B0, lbl_805622B4, lbl_805622B8, lbl_805622BC, lbl_805622C4, lbl_805622C8;
 extern void fn_8018AE08(void *);
 extern void fn_8018ADCC(void *, float);
-extern char lbl_80558DC4[];
+extern char s_floatEpsilon[];
 extern float lbl_805622B4, lbl_805622C0, lbl_805622C4, lbl_805622C8;
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(const void *);
 extern void fn_801DCF48(float *, float, float);
-#define SUBPTR (*(char **)(p + 0x294))
 extern int fn_80167594(int), fn_801675E4(int), fn_80167634(int), fn_80167728(int);
 extern int fn_80167758(void), fn_80167768(float);
-void fn_80198530(void *arg0)
+void fn_80198530(AIDriver *o)
 {
-  char s[0x50];
-  char *p = (char *) arg0;
+  float pushImpulse[3];
+  float normalVec[3];
+  float dirVec[3];
+  float crossVec[3];
+  float vec18[2];
+  float throttle;
+  float brake;
+  int gearDir;
   int c4;
   int c0;
   float f30;
   float f31;
-  *((float *) (&s[0x10])) = lbl_80562140;
-  *((float *) (&s[0xc])) = lbl_80562144;
-  c4 = (*((float *) (p + 0x28))) < (*((float *) (&s[0xc])));
+  throttle = 1.0f;
+  brake = 0.0f;
+  c4 = o->input28 < brake;
   if (c4)
   {
-    c0 = (*((float *) (p + 0x24))) < lbl_805621A4;
+    c0 = o->input24 < lbl_805621A4;
   }
   else
   {
-    c0 = (*((float *) (p + 0x24))) > (*((float *) (&s[0x10])));
+    c0 = o->input24 > throttle;
   }
   if (c0)
   {
-    float f4 = lbl_80562140;
-    float f2 = lbl_80562144;
-    float f3 = (f4 * (*((float *) (p + 0x40)))) - (f2 * (*((float *) (p + 0x44))));
-    *((float *) (&s[0x18])) = f2;
-    *((float *) (&s[0x1c])) = f4;
+    float f2 = 0.0f;
+    float f4 = 1.0f;
+    float f3 = (f4 * o->vec40) - (f2 * o->vec44);
+    vec18[0] = f2;
+    vec18[1] = f4;
     if (c4)
     {
-      float t = (((float) __fabsf(*((float *) (&s[0xc])))) - f2) / lbl_80562274;
+      float t = (((float) __fabsf(brake)) - f2) / lbl_80562274;
       f4 = f4 < t ? f4 : t;
       f4 = f4 > f2 ? f4 : f2;
-      f30 = lbl_80562140;
-      *((float *) (&s[0x10])) = f30 + (f4 * lbl_805621A4);
+      f30 = 1.0f;
+      throttle = f30 + (f4 * lbl_805621A4);
       {
-        float t2 = (f3 + (lbl_80562268 * (*((float *) (SUBPTR + 0x128))))) / (*((float *) (p + 0x24c)));
+        float t2 = (f3 + (lbl_80562268 * o->vehicle->speed128)) / o->scale24C;
         f30 = f30 < t2 ? f30 : t2;
         f30 = f30 > lbl_805621A4 ? f30 : lbl_805621A4;
       }
     }
     else
     {
-      f30 = f3 / (*((float *) (p + 0x24c)));
+      f30 = f3 / o->scale24C;
     }
   }
   else
   {
-    float t = *((float *) (p + 0x20));
-    f30 = lbl_80562140;
+    float t = o->input20;
+    f30 = 1.0f;
     f30 = f30 < t ? f30 : t;
     f30 = f30 > lbl_805621A4 ? f30 : lbl_805621A4;
-    *((float *) (p + 0x1d4)) = *((float *) (p + 0x26c));
-    if ((*((float *) (p + 0x278))) > lbl_80562144)
+    o->unk1D4 = o->currentTime;
+    if (o->baseHeight > 0.0f)
     {
-      *((float *) (p + 0x1e0)) = lbl_805621A0;
+      o->timer1E0 = lbl_805621A0;
     }
-    *((u32 *) (p + 0x2d0)) |= 0x800;
+    o->flags |= 0x800;
   }
-  fn_801961FC(arg0);
-  if (lbl_80562144 != (*((float *) (p + 0x120))))
+  fn_801961FC(o);
+  if (0.0f != o->followBlendX)
   {
-    float v = *((float *) (p + 0x28));
-    v = v < (*((float *) (p + 0x120))) ? v : (*((float *) (p + 0x120)));
-    *((float *) (p + 0x28)) = v;
+    float v = o->input28;
+    v = v < o->followBlendX ? v : o->followBlendX;
+    o->input28 = v;
   }
-  *((int *) (&s[8])) = 1;
-  fn_80196250((float *) (&s[0x10]), (float *) (&s[0xc]), (int *) (&s[8]), *((float *) (p + 0x28)), PSVECDotProduct(SUBPTR + 0x54, SUBPTR + 0x118), *((float *) (p + 0x2c)));
-  f31 = lbl_80562144;
-  if (((*((int *) (p + 0x268))) == 1) && (fn_801B3064() < (*((float *) (p + 0x26c)))))
+  gearDir = 1;
+  fn_80196250(&throttle, &brake, &gearDir, o->input28, PSVECDotProduct(o->vehicle->dir, o->vehicle->vel), o->input2C);
+  f31 = 0.0f;
+  if ((o->aiMode == 1) && (fn_801B3064() < o->currentTime))
   {
-    float f4_2 = lbl_80562140;
-    float t = (PSVECDotProduct(SUBPTR + 0x54, SUBPTR + 0x118) - (lbl_80562230 + (*((float *) (p + 0x28))))) / ((lbl_805622A8 + (*((float *) (p + 0x28)))) - (lbl_80562230 + (*((float *) (p + 0x28)))));
-    *((float *) (&s[0xc])) = lbl_80562144;
+    float f4_2;
+    float t;
+    brake = 0.0f;
+    f4_2 = 1.0f;
+    t = (PSVECDotProduct(o->vehicle->dir, o->vehicle->vel) - (lbl_80562230 + o->input28)) / ((lbl_805622A8 + o->input28) - (lbl_80562230 + o->input28));
     f4_2 = f4_2 < t ? f4_2 : t;
-    f4_2 = f4_2 > lbl_80562144 ? f4_2 : lbl_80562144;
-    f31 = lbl_80562144 + (f4_2 * lbl_80562140);
-    if (__fabsf(*((float *) (p + 0x28))) <= (*((float *) lbl_80558DC4)))
+    f4_2 = f4_2 > 0.0f ? f4_2 : 0.0f;
+    f31 = 0.0f + (f4_2 * 1.0f);
+    if (__fabsf(o->input28) <= (*((float *) s_floatEpsilon)))
     {
-      *((float *) (&s[0xc])) = lbl_80562140;
+      brake = 1.0f;
     }
   }
   {
-    u8 c = *((u8 *) (p + 0x304));
+    u8 c = o->throttleHoldFrames;
     if (c != 0)
     {
       u8 c2 = c - 1;
-      *((u8 *) (p + 0x304)) = c - 1;
+      o->throttleHoldFrames = c - 1;
       if (c2 > 10)
       {
-        float v2 = ((*((float *) (p + 0x2f4))) < lbl_80562174) ? (lbl_8056229C) : (lbl_80562160);
-        if (((*((float *) (p + 0x28))) - (*((float *) (p + 0x270)))) < v2)
+        float v2 = (o->maxSlotCount < lbl_80562174) ? (lbl_8056229C) : (lbl_80562160);
+        if ((o->input28 - o->speed) < v2)
         {
-          *((float *) (&s[0x10])) = lbl_80562144;
+          throttle = 0.0f;
         }
       }
     }
   }
-  if ((*((u32 *) (p + 0x2d0))) & 0x40)
+  if (o->flags & 0x40)
   {
-    *((float *) (&s[0x10])) = lbl_80562144;
+    throttle = 0.0f;
   }
-  if (((*((u32 *) (p + 0x2d0))) & 0x1150) == 0x1150)
+  if ((o->flags & 0x1150) == 0x1150)
   {
-    f30 = lbl_80562144;
-    *((float *) (&s[0xc])) = lbl_80562140;
+    f30 = 0.0f;
+    brake = 1.0f;
   }
-  if ((*((int *) (p + 0x268))) != 3)
+  if (o->aiMode != 3)
   {
-    float t = *((float *) (p + 0x2a8));
-    float v = *((float *) (&s[0xc]));
+    float t = o->brakeDecay;
+    float v = brake;
     v = v > t ? v : t;
-    *((float *) (&s[0xc])) = v;
+    brake = v;
   }
+  switch (o->brakeMode)
   {
-    int mode = *((int *) (p + 0x260));
-    if (mode == 2)
+  case 2:
+    brake = lbl_8056215C;
+    throttle = 0.0f;
+    break;
+  case 1:
+    if (o->speed > lbl_805622AC)
     {
-      *((float *) (&s[0xc])) = lbl_8056215C;
-      *((float *) (&s[0x10])) = lbl_80562144;
-    }
-    else
-      if ((mode == 1) && ((*((float *) (p + 0x270))) > lbl_805622AC))
-    {
-      float v = *((float *) (&s[0x10]));
+      float v = throttle;
       v = v < lbl_805621B0 ? v : lbl_805621B0;
-      *((float *) (&s[0x10])) = v;
+      throttle = v;
     }
+    break;
   }
-  *((float *) (p + 0x2a8)) = (*((float *) (p + 0x2a8))) * lbl_805622B0;
-  if ((*((float *) (&s[0xc]))) > lbl_80562148)
+  o->brakeDecay = o->brakeDecay * lbl_805622B0;
+  if (brake > lbl_80562148)
   {
-    *((float *) (&s[0x10])) = lbl_80562144;
+    throttle = 0.0f;
   }
-  if ((*((int *) (SUBPTR + 0x2620))) == 0)
+  if (o->vehicle->wheelContactCount == 0)
   {
     f30 = f30 * lbl_8056227C;
   }
-      smoothSteeringToward(arg0, f30);
-  fn_80194170(arg0, *((float *) (&s[0x10])));
-  fn_801942B8(arg0, *((float *) (&s[0xc])));
-  if ((*((int *) (&s[8]))) == 1)
+  smoothSteeringToward(o, f30);
+  fn_80194170(o, throttle);
+  fn_801942B8(o, brake);
+  if (gearDir == 1)
   {
-    fn_8018AE08(SUBPTR);
+    fn_8018AE08(o->vehicle);
   }
   else
   {
-    fn_8018ADD4(SUBPTR, *((int *) (&s[8])));
+    fn_8018ADD4(o->vehicle, gearDir);
   }
-  fn_8018ADC4((int) SUBPTR, lbl_80562140);
-  if ((*((int *) (&s[8]))) == (-1))
+  fn_8018ADC4((int) o->vehicle, 1.0f);
+  if (gearDir == (-1))
   {
-    if (((*((int *) (SUBPTR + 0x2620))) >= 3) && ((*((float *) (SUBPTR + 0x25d4))) < lbl_805622B4))
+    if ((o->vehicle->wheelContactCount >= 3) && (o->vehicle->metric25D4 < lbl_805622B4))
     {
-      float f2_2 = lbl_80562140;
+      float f2_2 = 1.0f;
       float f1;
-      f2_2 = f2_2 < (*((float *) (&s[0x10]))) ? (*((float *) (&s[0x10]))) : f2_2;
-      f2_2 = f2_2 > lbl_80562144 ? f2_2 : lbl_80562144;
+      f2_2 = f2_2 < throttle ? throttle : f2_2;
+      f2_2 = f2_2 > 0.0f ? f2_2 : 0.0f;
       f1 = lbl_805622B8 * f2_2;
-      *((float *) (&s[0x44])) = (*((float *) (SUBPTR + 0x54))) * f1;
-      *((float *) (&s[0x48])) = (*((float *) (SUBPTR + 0x58))) * f1;
-      *((float *) (&s[0x4c])) = (*((float *) (SUBPTR + 0x5c))) * f1;
-      fn_8017B3A8(SUBPTR, (float *) (&s[0x44]), SUBPTR + 0x60, f1);
+      pushImpulse[0] = o->vehicle->dir[0] * f1;
+      pushImpulse[1] = o->vehicle->dir[1] * f1;
+      pushImpulse[2] = o->vehicle->dir[2] * f1;
+      fn_8017B3A8(o->vehicle, pushImpulse, o->vehicle->pos, f1);
     }
   }
-  if (((*((u32 *) (p + 0x2d0))) & 0x140) == 0x140)
+  if ((o->flags & 0x140) == 0x140)
   {
-    fn_801942F0(arg0, 0);
-    fn_8018ADCC(SUBPTR, lbl_80562140);
+    fn_801942F0(o, 0);
+    fn_8018ADCC(o->vehicle, 1.0f);
   }
   else
   {
-    fn_8018ADCC(SUBPTR, f31);
+    fn_8018ADCC(o->vehicle, f31);
   }
   {
     int v = 0;
-    if (((*((int *) (SUBPTR + 0x1f0))) == 0x50) && (((*((float *) (p + 0x26c))) - (*((float *) (SUBPTR + 0x26d8)))) < lbl_805621D4))
+    if ((o->vehicle->state1F0 == 0x50) && ((o->currentTime - o->vehicle->lastState50Time) < lbl_805621D4))
     {
       v = 1;
     }
     if (v != 0)
     {
-      *((u32 *) (p + 0x2d0)) |= 0x800;
+      o->flags |= 0x800;
     }
   }
-  if (!((*((u32 *) (p + 0x2d0))) & 0x800))
+  if (!(o->flags & 0x800))
   {
-    float f29 = lbl_8056227C;
-    int r28 = 0;
-    int r4 = (((u32 *) __AXFXGetLfoSinTable_801769CC())[1] >> 19) & 1;
-    if (((*((float *) (p + 0x26c))) > (*((float *) (p + 0x200)))) && ((*((int *) (SUBPTR + 0x1f0))) != 0x50))
+    float f29;
+    int r28;
+    int r4;
+    if (fn_80167594(o->carIndex) != 0)
+    {
+      o->vehicle->turboMeter25A0 = 0.0f;
+    }
+    f29 = lbl_8056227C;
+    r28 = 0;
+    r4 = (((u32 *) __AXFXGetLfoSinTable_801769CC())[1] >> 19) & 1;
+    if ((o->currentTime > o->boostCooldownTime) && (o->vehicle->state1F0 != 0x50))
     {
       r28 = 1;
     }
-    if (r4 && (((*((float *) (p + 0x26c))) - (*((float *) (p + 0x1fc)))) > f29))
+    if (r4 && ((o->currentTime - o->boostWaitTime) > f29))
     {
       int r29 = fn_80167758();
       int r30 = 0;
-      if ((fn_80167768(*((float *) (p + 0x240))) != 0) && ((r29 == 0) || (((*((float *) (p + 0x26c))) - (*((float *) (p + 0x204)))) > lbl_805622BC)))
+      if ((fn_80167768(o->boostThreshold) != 0) && ((r29 == 0) || ((o->currentTime - o->boostCheckTime) > lbl_805622BC)))
       {
         r30 = 1;
       }
-      if (r30 != 0)
       {
-        if (((*((float *) (SUBPTR + 0x25a0))) >= lbl_805622C0) && r28)
+        int turboReady = o->vehicle->turboMeter25A0 >= lbl_805622C0;
+        if (r30 != 0)
         {
-          *((u32 *) (p + 0x2d0)) |= 0x400;
-          *((float *) (p + 0x1fc)) = lbl_805621A0;
-        }
-        else
-          if ((*((float *) (p + 0x1fc))) < lbl_80562144)
-        {
-          *((float *) (p + 0x1fc)) = *((float *) (p + 0x26c));
+          if (turboReady && r28)
+          {
+            o->flags |= 0x400;
+            o->boostWaitTime = lbl_805621A0;
+          }
+          else if (o->boostWaitTime < 0.0f)
+          {
+            o->boostWaitTime = o->currentTime;
+          }
         }
       }
-      if ((*((float *) (SUBPTR + 0x2588))) > lbl_80562144)
       {
-        float t = *((float *) (p + 0x26c));
-        *((float *) (p + 0x1fc)) = t;
-        *((float *) (p + 0x200)) = t + fn_80193D20();
+        int hasTurbo = o->vehicle->turboTimer2588 > 0.0f;
+        if (hasTurbo)
+        {
+          float cooldown = fn_80193D20();
+          float t = o->currentTime;
+          o->boostWaitTime = t;
+          o->boostCooldownTime = t + cooldown;
+        }
       }
     }
   }
-  fn_8018AE24((int) SUBPTR, ((*((u32 *) (p + 0x2d0))) >> 10) & 1);
-  if (fn_801675E4(*((int *) (p + 0x290))) != 0)
+  fn_8018AE24((int) o->vehicle, ((unsigned int) o->flags >> 10) & 1);
+  if (fn_801675E4(o->carIndex) != 0)
   {
-    *((int *) (SUBPTR + 0x24)) = 0;
+    o->vehicle->field24 = 0;
   }
   else
   {
-    *((int *) (SUBPTR + 0x24)) = *((int *) (SUBPTR + 0x28));
+    o->vehicle->field24 = o->vehicle->field28;
   }
-  if (fn_80167634(*((int *) (p + 0x290))) != 0)
+  if (fn_80167634(o->carIndex) != 0)
   {
-    *((float *) (SUBPTR + 0x5f0)) = lbl_80562144;
+    o->vehicle->boostScale5F0 = 0.0f;
   }
   else
   {
-    *((float *) (SUBPTR + 0x5f0)) = lbl_80562140;
+    o->vehicle->boostScale5F0 = 1.0f;
   }
-  if ((*((float *) (p + 0x270))) > lbl_805622C4)
+  if (o->speed > lbl_805622C4)
   {
     float v = lbl_805622C8;
-    float diff = (*((float *) (p + 0x28))) - (*((float *) (p + 0x270)));
+    float diff = o->input28 - o->speed;
     v = v < diff ? v : diff;
-    v = v > lbl_80562144 ? v : lbl_80562144;
-    if (((v > lbl_80562144) && (__fabsf(f30) < lbl_80562274)) && (fn_80167728(*((int *) (p + 0x290))) != 0))
+    v = v > 0.0f ? v : 0.0f;
+    if (((v > 0.0f) && (__fabsf(f30) < lbl_80562274)) && (fn_80167728(o->carIndex) != 0))
     {
-      float *a5 = *((float **) (p + 0x1a0));
+      float *a5;
       float mag;
-      fn_801DCF48((float *) (&s[0x38]), *((float *) (SUBPTR + 0x60)), *((float *) (SUBPTR + 0x68)));
-      *((float *) (&s[0x2c])) = a5[2];
-      *((float *) (&s[0x30])) = lbl_80562144;
-      *((float *) (&s[0x34])) = a5[3];
-      PSVECCrossProduct((float *) (&s[0x38]), (float *) (&s[0x2c]), (float *) (&s[0x20]));
-      PSVECCrossProduct((float *) (&s[0x20]), (float *) (&s[0x38]), (float *) (&s[0x2c]));
-      mag = PSVECMag((float *) (&s[0x2c]));
+      fn_801DCF48(normalVec, o->vehicle->pos[0], o->vehicle->pos[2]);
+      a5 = o->currPathTangent;
+      dirVec[0] = a5[2];
+      dirVec[1] = 0.0f;
+      dirVec[2] = a5[3];
+      PSVECCrossProduct(normalVec, dirVec, crossVec);
+      PSVECCrossProduct(crossVec, normalVec, dirVec);
+      mag = PSVECMag(dirVec);
       {
         float f2 = lbl_80562148;
         float inv;
         f2 = f2 < mag ? f2 : mag;
-        inv = lbl_80562140 / f2;
-        *((float *) (&s[0x2c])) = (*((float *) (&s[0x2c]))) * inv;
-        *((float *) (&s[0x34])) = (*((float *) (&s[0x34]))) * inv;
-        *((float *) (&s[0x30])) = ((*((float *) (&s[0x30]))) * inv) * lbl_80562194;
+        inv = 1.0f / f2;
+        dirVec[0] = dirVec[0] * inv;
+        dirVec[2] = dirVec[2] * inv;
+        dirVec[1] = (dirVec[1] * inv) * lbl_80562194;
         {
-          float scale = (v * (*((float *) (SUBPTR + 0xd4)))) / lbl_805622BC;
-          *((float *) (&s[0x2c])) = (*((float *) (&s[0x2c]))) * scale;
-          *((float *) (&s[0x30])) = (*((float *) (&s[0x30]))) * scale;
-          *((float *) (&s[0x34])) = (*((float *) (&s[0x34]))) * scale;
-          fn_8017B3A8(SUBPTR, (float *) (&s[0x2c]), SUBPTR + 0x60, *((float *) (&s[0x30])));
+          float scale = (v * o->vehicle->massScaleD4) / lbl_805622BC;
+          dirVec[0] = dirVec[0] * scale;
+          dirVec[1] = dirVec[1] * scale;
+          dirVec[2] = dirVec[2] * scale;
+          fn_8017B3A8(o->vehicle, dirVec, o->vehicle->pos, dirVec[1]);
         }
       }
     }

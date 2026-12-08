@@ -524,7 +524,7 @@ extern "C" void fn_801D3BF0(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 extern float lbl_8055E460;
-extern char lbl_80558DC4[];
+extern char s_floatEpsilon[];
 #pragma processor 750
 #pragma scheduling on
 void fn_801D3CB8(void *arg0, char *arg1) {
@@ -535,7 +535,7 @@ void fn_801D3CB8(void *arg0, char *arg1) {
     unsigned int w8, w9a, w9b, w11;
     g.a = lbl_80562AAC;
     g.blend = lbl_8055E460;
-    if ((float)fabs((double)(g.blend - g.a)) <= *(float *)lbl_80558DC4) {
+    if ((float)fabs((double)(g.blend - g.a)) <= *(float *)s_floatEpsilon) {
         *(struct E8 *)out = *(struct E8 *)((char *)arg0 + 0x70);
         w8 = *(unsigned int *)((char *)arg0 + 0x90);
         *(unsigned int *)(out + 0x20) = w8;

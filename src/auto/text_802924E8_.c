@@ -638,7 +638,7 @@ extern "C" void *fn_80293034(void *effect, void *effectArg, int modelBase) {
 #pragma pop
 extern float readFrameTime(void*);
 extern void fn_802936C4(void*);
-extern float lbl_80558DC4;
+extern float s_floatEpsilon;
 extern int setDrawListColor(int);
 extern int setLightAmbientColor(int);
 extern int MRModel_SetInstanceTransform(void*, void*);
@@ -669,12 +669,12 @@ void fn_8029311C(void *effect) {
 #pragma push
 #pragma small_data off
 #pragma pop
-__declspec(section ".data") extern float lbl_80558DC4;
+__declspec(section ".data") extern float s_floatEpsilon;
 /* Update this effect when the frame delta time is non-zero (above epsilon). */
 void fn_80293128(void* effect) {
 #define Frame_GetDeltaTime readFrameTime
 #define Effect_Update      fn_802936C4
-#define kFloatEpsilon      lbl_80558DC4
+#define kFloatEpsilon      s_floatEpsilon
     float dt = Frame_GetDeltaTime(effect);
     float absDt = (float)__fabs((double)dt);
     if (!(absDt <= kFloatEpsilon)) Effect_Update(effect);
@@ -1131,7 +1131,7 @@ void fn_80293AF4(ChunkSys *effect) {
 #define Frame_getFrameTime readFrameTime /* fw::Frame::getFrameTime(): this frame's
                                         * delta time, clamped by updateFrameData; the
                                         * getter itself takes no argument */
-#define FRAME_EPSILON lbl_80558DC4     /* 0x34000000, 2^-23: a span at or below
+#define FRAME_EPSILON s_floatEpsilon     /* 0x34000000, 2^-23: a span at or below
                                         * this is taken for no time at all */
 #define ChunkSys_ter_update updateTerrainChunks /* integrates every chunk record of the
                                          * "ter" system (count at +0x4C2C) */
@@ -1512,14 +1512,14 @@ extern void stepEmitterParticles(void*);
  * @brief nw4r::ef::Effect::calc(): advance this effect's particles one frame.
  *
  * Every particle is moved by the frame time, so when no time has passed - the
- * frame time sitting at zero within the game's float epsilon lbl_80558DC4
+ * frame time sitting at zero within the game's float epsilon s_floatEpsilon
  * (0x34000000, 2^-23) - the update is skipped and the effect keeps its place.
  */
 void fn_80294348(void* effect) {
     float frameTime = readFrameTime(effect); /* fw::Frame::getFrameTime(); the
                                             * getter takes no argument */
     float absTime = (float)__fabs((double)frameTime);
-    if (!(absTime <= lbl_80558DC4)) stepEmitterParticles(effect);
+    if (!(absTime <= s_floatEpsilon)) stepEmitterParticles(effect);
 }
 
 #pragma scheduling invalid_target
