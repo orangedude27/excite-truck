@@ -3966,7 +3966,7 @@ RegisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm
 UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase = .text:0x800EB040; // type:function size:0x7C
 Dispose__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPvUlPv = .text:0x800EB0BC; // type:function size:0x158
 DisposeWave__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPvUlPv_800EB214 = .text:0x800EB214; // type:function size:0x158
-fn_800EB36C = .text:0x800EB36C; // type:function size:0x40
+CloseDVDSoundArchive = .text:0x800EB36C; // type:function size:0x40
 fn_800EB3AC = .text:0x800EB3AC; // type:function size:0x38
 fn_800EB3E4 = .text:0x800EB3E4; // type:function size:0x38
 fn_800EB41C = .text:0x800EB41C; // type:function size:0x14
