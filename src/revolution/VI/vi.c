@@ -711,9 +711,9 @@ VIRetraceCallback AIRegisterDMACallback_800591F0(VIRetraceCallback callback)
 }
 
 // Return a pointer/offset into lbl_80311738 based on the given index.
-u32 getVITiming(u32 index)
+/* Map a VI TV mode index ((format << 2) | scan) to its VITiming entry in the static timing[] table; mode 0xE uses a custom pointer, unknown modes give NULL. */ u32 getVITiming(u32 mode)
 {
-    switch (index) {
+    switch (mode) {
     case 0x0:
     case 0x14:
         return (u32)lbl_80311738;
