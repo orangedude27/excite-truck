@@ -3,7 +3,7 @@ extern int s_stageIndex, s_difficultyType;
 extern int s_lastTipIndex, s_tipTextId, s_eventNameText, s_eventSubtextId;
 extern unsigned char s_eventIsTutorial;
 extern signed char s_isNonExciteEvent;
-extern struct lbl_8035BAD8_t { float f0; int f4; int f8; } lbl_8035BAD8;
+extern struct lbl_8035BAD8_t { float f0; int f4; int f8; } s_overlayStats;
 extern char s_tipTextBuffer[];
 extern int getEveRecord(int);
 extern void getEventEnvironName(int);
@@ -828,7 +828,7 @@ void fn_800209A0(int arg0, float arg1)
 
         case 6:
           textId = getLocalizedText(&base[0x1b4]);
-          fn_80130FCC(buf, 0x40, lbl_8035BAD8.f8);
+          fn_80130FCC(buf, 0x40, s_overlayStats.f8);
           break;
 
         case 7:
@@ -846,7 +846,7 @@ void fn_800209A0(int arg0, float arg1)
         else
         {
           textId = getLocalizedText(&base[((((((((0x1c4 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu]);
-          fn_80130FCC(buf, 0x40, lbl_8035BAD8.f4);
+          fn_80130FCC(buf, 0x40, s_overlayStats.f4);
         }
           break;
 
@@ -854,7 +854,7 @@ void fn_800209A0(int arg0, float arg1)
           if (fn_800167F4() == 1)
         {
           textId = getLocalizedText(&base[0x1d4]);
-          fn_80130980(buf, 0x40, 2, lbl_8035BAD8.f0);
+          fn_80130980(buf, 0x40, 2, s_overlayStats.f0);
         }
         else
         {
@@ -1093,7 +1093,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     }
     /* Grade-table values for the contest slot and difficulty. */
     getEveRecord(slot->f4);
-    lbl_8035BAD8.f8 = slot->fC;
+    s_overlayStats.f8 = slot->fC;
     value = ((VObj *)slot->obj)->f5C(getDifficultyProperty(config + 0x2B4, s_difficultyType, s_stageIndex));
     if (value != 0) {
         readGradeInfo(info, value);
@@ -1101,9 +1101,9 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
         if (scratch == -1) {
             scratch = info[5];
         }
-        lbl_8035BAD8.f4 = getArrayElement(info, scratch);
+        s_overlayStats.f4 = getArrayElement(info, scratch);
     }
-    lbl_8035BAD8.f0 = getDifficultyValue(s_stageIndex, difficultyType);
+    s_overlayStats.f0 = getDifficultyValue(s_stageIndex, difficultyType);
     /* Count the tip messages that exist for this format, then pick one at
      * random, avoiding an immediate repeat of the last tip. */
     tipCount = 0;
