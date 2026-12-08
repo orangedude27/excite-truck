@@ -1417,14 +1417,18 @@ extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
 /* Destroy the ring challenge master object: release its models, entries and
-   resources, then free it when shouldDelete > 0. Returns the object. */
+   resources, then free it when shouldDelete > 0. Returns the object.
+   The "+0xAC/+0x30/+4 != 0" guards compare embedded-member addresses against
+   zero (always true in the original code); they are kept for matching. */
 extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
  class VObj { public: virtual void destroy(int); };
  struct List { void *vtable; VObj **items; s32 count; };
  VObj *oldModel; VObj *object; s32 itemOffset, itemIndex;
  if (master != 0) {
+  /* Revert the master vtable and destroy the old model object. */
   oldModel = *(VObj **)((u8 *)master + 0xA4); *(char **)master = gRingChallengeMasterVtbl;
   if (oldModel != 0) { if (oldModel != 0) oldModel->destroy(1); }
+  /* Free every ident-slot entry held in the master's list. */
   itemIndex = 0; itemOffset = 0;
   while (itemIndex < ((List *)master)->count) {
    object = *(VObj **)((u8 *)((List *)master)->items + itemOffset);
@@ -1432,26 +1436,27 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
    itemOffset += 4; itemIndex += 1;
   }
   gRingChallengeMaster = 0; shutdownModelSubsystem();
-      if ((u8 *)master + 0xAC != 0) { /* +0xAC: embedded challenge-state sub-object */
-     s32 entrySetHolder = *(s32 *)((u8 *)master + 0xB8);
+  if ((u8 *)master + 0xAC != 0) { /* +0xAC: embedded challenge-state sub-object */
+   s32 entrySetHolder = *(s32 *)((u8 *)master + 0xB8);
    if (entrySetHolder != 0) { destroyEntrySetHolder(entrySetHolder, 1); *(s32 *)((u8 *)master + 0xB8) = 0; }
    object = *(VObj **)((u8 *)master + 0xC0); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC0) = 0; }
-object = *(VObj **)((u8 *)master + 0xC4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC4) = 0; }
-object = *(VObj **)((u8 *)master + 0xC8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC8) = 0; }
-object = *(VObj **)((u8 *)master + 0xD0); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD0) = 0; }
-object = *(VObj **)((u8 *)master + 0xD4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD4) = 0; }
-object = *(VObj **)((u8 *)master + 0xD8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD8) = 0; }
+   object = *(VObj **)((u8 *)master + 0xC4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC4) = 0; }
+   object = *(VObj **)((u8 *)master + 0xC8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xC8) = 0; }
+   object = *(VObj **)((u8 *)master + 0xD0); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD0) = 0; }
+   object = *(VObj **)((u8 *)master + 0xD4); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD4) = 0; }
+   object = *(VObj **)((u8 *)master + 0xD8); if (object != 0) { if (object != 0) object->destroy(1); *(VObj **)((u8 *)master + 0xD8) = 0; }
   }
-      if ((u8 *)master + 0x30 != 0) { /* +0x30: embedded ring-challenge controller */
-     *(char **)((u8 *)master + 0x34) = gRingChallengeControllerVtbl;
+  if ((u8 *)master + 0x30 != 0) { /* +0x30: embedded ring-challenge controller */
+   /* Restore the controller vtable, release its art set, then destroy its owned sub-objects. */
+   *(char **)((u8 *)master + 0x34) = gRingChallengeControllerVtbl;
    releaseArtSet(*(void **)((u8 *)master + 0x50), gRingChallengeControllerVtbl);
    object = *(VObj **)((u8 *)master + 0x7C); if (object != 0) { if (object != 0) object->destroy(1); }
-object = *(VObj **)((u8 *)master + 0x84); if (object != 0) { if (object != 0) object->destroy(1); }
-object = *(VObj **)((u8 *)master + 0x88); if (object != 0) { if (object != 0) object->destroy(1); }
-object = *(VObj **)((u8 *)master + 0x80); if (object != 0) { if (object != 0) object->destroy(1); }
-object = *(VObj **)((u8 *)master + 0x8C); if (object != 0) { if (object != 0) object->destroy(1); }
-object = *(VObj **)((u8 *)master + 0x90); if (object != 0) { if (object != 0) object->destroy(1); }
-object = *(VObj **)((u8 *)master + 0x94); if (object != 0) { if (object != 0) object->destroy(1); }
+   object = *(VObj **)((u8 *)master + 0x84); if (object != 0) { if (object != 0) object->destroy(1); }
+   object = *(VObj **)((u8 *)master + 0x88); if (object != 0) { if (object != 0) object->destroy(1); }
+   object = *(VObj **)((u8 *)master + 0x80); if (object != 0) { if (object != 0) object->destroy(1); }
+   object = *(VObj **)((u8 *)master + 0x8C); if (object != 0) { if (object != 0) object->destroy(1); }
+   object = *(VObj **)((u8 *)master + 0x90); if (object != 0) { if (object != 0) object->destroy(1); }
+   object = *(VObj **)((u8 *)master + 0x94); if (object != 0) { if (object != 0) object->destroy(1); }
    object = *(VObj **)((u8 *)master + 0x48);
    if (object != 0) { ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)object + 0xC), destroyObjectWithChildren); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    object = *(VObj **)((u8 *)master + 0x4C);
@@ -1459,6 +1464,7 @@ object = *(VObj **)((u8 *)master + 0x94); if (object != 0) { if (object != 0) ob
    if ((u8 *)master + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)master + 0x44));
    removeFromList((u8 *)master + 0x30, 0);
   }
+  /* Clear the master's name/handle fields, then optionally free the master itself. */
   if ((u8 *)master + 4 != 0) { if ((u8 *)master + 4 != 0) { *(s32 *)((u8 *)master + 4) = 0; *(s32 *)((u8 *)master + 8) = 0; *(s32 *)((u8 *)master + 0xC) = 0; } }
   if (shouldDelete > 0) fn_80128668(master);
  }
