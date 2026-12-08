@@ -942,7 +942,6 @@ int fn_802CB128(int width, int height, int unused, int flagsMask) {
     slot[0] = 0;
 }
 
-/* Return the larger of a texture slot's width and height (its longest side). */
 /* Return the larger of a texture slot's width and height (its longest side). */ int getTextureSlotLongestSide(int slotIndex) {
     int *slotData = (int *)(textureSlots + slotIndex * texSlotSize);
     unsigned short *dimensions = (unsigned short *)slotData[0x2C / 4];
