@@ -1517,46 +1517,44 @@ extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2)
     ;
   }
 }
-extern "C" void fn_802A37C8(void* arg0, s32 arg1) {
-    /* Build an effect descriptor on the stack, initialize it, and create/store the
-       "trail sand" effect instance in the target object. */
-    u8 descBuf[0xA8];
-    u8* desc = descBuf;
+extern "C" void fn_802A37C8(void* self, s32 effectSeed) {
+    /* Fill the "trail sand" effect descriptor and store the created effect at self+4. */
+    EffectDesc desc;
 
-    clearEffectArgs(desc + 0x18);
-    *(s32*)(desc + 0x1C) = 0xC0;
-    *(f32*)(desc + 0x20) = lbl_80564820;
-    *(f32*)(desc + 0x24) = lbl_8056479C;
-    *(s32*)(desc + 0x18) = 2;
-    *(f32*)(desc + 0x60) = lbl_80564734;
-    *(s32*)(desc + 0x5C) = 4;
-    *(f32*)(desc + 0x0C) = lbl_80564824;
-    *(f32*)(desc + 0x10) = lbl_80564738;
-    *(f32*)(desc + 0x14) = lbl_80564824;
-    *(f32*)(desc + 0x28) = lbl_80564824;
-    *(f32*)(desc + 0x2C) = lbl_80564738;
-    *(f32*)(desc + 0x30) = lbl_80564824;
-    *(f32*)(desc + 0x00) = lbl_80564730;
-    *(f32*)(desc + 0x04) = lbl_80564730;
-    *(f32*)(desc + 0x08) = lbl_80564730;
-    *(f32*)(desc + 0x34) = lbl_80564730;
-    *(f32*)(desc + 0x38) = lbl_80564730;
-    *(f32*)(desc + 0x3C) = lbl_80564730;
-    *(f32*)(desc + 0x40) = lbl_80564828;
-    *(f32*)(desc + 0x44) = lbl_805647A0;
-    *(f32*)(desc + 0x48) = lbl_80564734;
-    *(f32*)(desc + 0x4C) = lbl_80564734;
-    *(f32*)(desc + 0x8C) = lbl_80564730;
-    *(f32*)(desc + 0x84) = lbl_80564730;
-    *(f32*)(desc + 0x7C) = lbl_80564730;
-    *(f32*)(desc + 0x70) = lbl_805647F0;
-    *(f32*)(desc + 0x74) = lbl_805647C4;
-    *(f32*)(desc + 0x68) = lbl_80564828;
-    *(f32*)(desc + 0x6C) = lbl_80564730;
-    *(f32*)(desc + 0x90) = lbl_805647B8;
-    *(f32*)(desc + 0x94) = lbl_80564730;
+    clearEffectArgs(&desc.mode);
+    desc.emitterCount = 0xC0;
+    desc.emitRate = lbl_80564820;
+    desc.phaseStep = lbl_8056479C;
+    desc.mode = 2;
+    desc.f60 = lbl_80564734;
+    desc.f5c = 4;
+    desc.f0c = lbl_80564824;
+    desc.f10 = lbl_80564738;
+    desc.f14 = lbl_80564824;
+    desc.f28 = lbl_80564824;
+    desc.f2c = lbl_80564738;
+    desc.f30 = lbl_80564824;
+    desc.f00 = lbl_80564730;
+    desc.f04 = lbl_80564730;
+    desc.f08 = lbl_80564730;
+    desc.f34 = lbl_80564730;
+    desc.f38 = lbl_80564730;
+    desc.f3c = lbl_80564730;
+    desc.f40 = lbl_80564828;
+    desc.f44 = lbl_805647A0;
+    desc.f48 = lbl_80564734;
+    desc.f4c = lbl_80564734;
+    desc.f8c = lbl_80564730;
+    desc.f84 = lbl_80564730;
+    desc.f7c = lbl_80564730;
+    desc.f70 = lbl_805647F0;
+    desc.f74 = lbl_805647C4;
+    desc.f68 = lbl_80564828;
+    desc.f6c = lbl_80564730;
+    desc.f90 = lbl_805647B8;
+    desc.f94 = lbl_80564730;
 
-    *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(desc + 0x18, lbl_80349A74, arg1);
+    *(s32*)((char*)self + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(&desc.mode, (void *)lbl_80349A74, effectSeed);
 }
 
 extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
