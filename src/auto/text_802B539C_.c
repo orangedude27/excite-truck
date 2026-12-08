@@ -102,7 +102,10 @@ __declspec(section ".sdata") extern const char s_nameKey[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" int loadUMatArchives(const char *resourcePath) {
-    /* Load a resource manager/list for the given path, register it, and recursively process/load referenced entries. */
+    /* Open the UMat archive at resourcePath, append its manager to UMatArchives and
+     * walk the archive's items: each "include" item names another archive that is
+     * loaded recursively, and the first "global_parameters" item is kept in
+     * sGlobalParameters.  Failing to open the archive is fatal. */
     class Manager {
     public:
         virtual void f0();
@@ -115,40 +118,40 @@ extern "C" int loadUMatArchives(const char *resourcePath) {
         virtual void f2();
         virtual const char *process(const char *);
     };
-    Manager *manager;
-    struct UMatList *list;
-    void **entries;
-    unsigned int count;
-    void *item;
-    int index;
+    Manager *archive;
+    struct UMatList *archiveList;
+    void **entryList;
+    unsigned int slot;
+    void *entry;
+    int itemIndex;
 
-    manager = (Manager *)((void *(*)(void (*)(void *), void *))callOneArgThunk)(
+    archive = (Manager *)((void *(*)(void (*)(void *), void *))callOneArgThunk)(
         (void (*)(void *))getQuietValueFile, (void *)resourcePath);
-    if (manager == 0)
+    if (archive == 0)
         goto report_error;
-    list = &s_umatArchives;
-    entries = (void **)s_umatArchives.entries;
-    count = list->count++;
-    index = 0;
-    entries[count] = manager;
+    archiveList = &UMatArchives;
+    entryList = (void **)UMatArchives.entries;
+    slot = archiveList->count++;
+    itemIndex = 0;
+    entryList[slot] = archive;
     goto fetch_item;
 
 process_item:
-    if (itemIsInclude(item) != 0) {
-        loadUMatArchives(((Item *)item)->process(s_nameKey));
-    } else if (itemIsGlobalParameters(item) != 0 && s_globalParametersItem == 0) {
-        s_globalParametersItem = item;
+    if (itemIsInclude(entry) != 0) {
+        loadUMatArchives(((Item *)entry)->process(UMatItemName));
+    } else if (itemIsGlobalParameters(entry) != 0 && sGlobalParameters == 0) {
+        sGlobalParameters = entry;
     }
-    index++;
+    itemIndex++;
 
 fetch_item:
-    item = manager->get(index);
-    if (item != 0)
+    entry = archive->get(itemIndex);
+    if (entry != 0)
         goto process_item;
     return;
 
 report_error:
-    Abend_Panic(lbl_8034A53C, resourcePath);
+    Abend_Panic(UMatLoadFailed, resourcePath);
 }
 
 #pragma scheduling invalid_target
