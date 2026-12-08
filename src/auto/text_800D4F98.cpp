@@ -441,7 +441,7 @@ extern "C" const char sArcResourceAssertMsg[];
 extern "C" { DECL_SECTION(".sdata") extern const char sArcCurrentDir[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char sArcParentDir[]; }
 extern "C" u32 fn_80116BCC(void *);
-extern "C" s32 fn_800B5CB4(u32, void *);
+extern "C" s32 initializeVfFileSystem(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
@@ -5611,7 +5611,7 @@ keepGoing:
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
 #define VFiPFFAT_SetEntry16        fn_800AFFE0   /* FAT16: write a 16-bit entry through a page */
-#define VFiPFFAT_SetEntry32        fn_800B0488   /* FAT32: write a 28-bit entry through a page */
+#define VFiPFFAT_SetEntry32        VFiPFFAT_SetEntry32Page   /* FAT32: write a 28-bit entry through a page */
 /* The entry of a position of a file's cluster chain, followed from the start of
  * the cached page that holds it; *found says whether the chain reaches it. */
 #define VFiPFFAT_GetChainEntryPage VFiPFFAT_GetClusterAtOffset
@@ -6233,7 +6233,7 @@ extern "C" s32 VFiPFFAT_WriteCluster(void *object, s32 clusterNum, s32 chainPos,
 
 extern "C" s32 VFiPFFAT_SetEntry12Page(void *, s32, u32, void *);
 extern "C" s32 fn_800AFFE0(void *, s32, u16, void *, s32);
-extern "C" s32 fn_800B0488(void *, u32, u32, void *, s32);
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *, u32, u32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
 /* Write one FAT entry through a cache page, and keep the file's chain cache in
@@ -7946,7 +7946,7 @@ extern "C" s32 fn_800B037C(void *volume, s32 cluster, s32 value) {
     return saved;
 }
 
-extern "C" s32 fn_800B0488(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4)
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4)
 {
   u8 *obj = (u8 *) arg0;
   u8 *ctx = (u8 *) arg3;
@@ -8090,11 +8090,11 @@ fetch:
 
 extern "C" void fn_800B0748(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
- * fn_800B5CB4: it sets up the manager block at vfManagerBlock (its list heads,
+ * initializeVfFileSystem: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
 void fn_800B0748(void) {
-    ((void (*)(void))fn_800B5CB4)();
+    ((void (*)(void))initializeVfFileSystem)();
 }
 
 extern "C" s32 VFiPFFILE_Cursor_AdvanceToRead(void *cursor, s32 byteCount, s32 startCluster) {
@@ -11282,7 +11282,7 @@ extern "C" s32 unmountVfiPFVolume(void *volume, s32 force) {
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
+extern "C" s32 initializeVfFileSystem(u32 arg0, void *arg1) {
     s32 enabled = arg0 & 0x10000;
     u32 first;
     u8 *state;
@@ -23003,7 +23003,7 @@ extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2)
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
     ARCDir dir;
     ARCDirEntry entry;
