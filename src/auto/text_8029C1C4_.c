@@ -520,7 +520,7 @@ extern "C" void fn_8029CBA0(void) {
     union ScratchValue { float f; int i; };
     ScratchValue scratch[40];
     register float var_f31 = 0.75f;
-    register int *var_r31 = (int *)&lbl_8034968C;
+    int *var_r31 = (int *)&lbl_8034968C;
     Dummy *obj;
     obj = (Dummy *)fn_802AE414(&lbl_8055CAC8);
     if (obj != 0) {
@@ -554,8 +554,8 @@ extern "C" void fn_8029CBA0(void) {
         scratch[1].f = zero;
         scratch[2].f = zero;
         scratch[13].f = zero;
-        scratch[15].f = zero;
         scratch[14].f = zero;
+        scratch[15].f = zero;
         scratch[16].f = scale;
         scratch[18].f = high;
         scratch[19].f = scale;
@@ -1724,11 +1724,13 @@ int fn_8029EAE8(void *object) {
     }
     return inView;
 }
-/* Tests whether a point lies within the XZ bounds of a region and below its Y threshold.
- * The region's X range is [min(a[0],a[9]), max(a[0],a[9])] and Z range is
- * [min(a[2],a[11]), max(a[2],a[11])], each expanded by lbl_80558DC4. Returns 1 if the
- * point is inside those bounds and its Y is less than a[1] - lbl_80564634. */
-int fn_8029EB54(void *arg0, void *arg1)
+/* Whether point (x,y,z) is inside water area's XZ footprint and below its surface.
+ * The footprint is the box spanned by the corners area[0..2] and area[9..11] (x,z
+ * ranges taken in either order), widened by the float epsilon lbl_80558DC4
+ * (2^-23); the surface is area[1] - 0.1f (lbl_80564634). Callers use it to decide
+ * whether a water splash should be emitted at the point. */
+
+int isPointInWaterArea(void *arg0, void *arg1)
 {
   float *region = (float *) arg0;
   float *point = (float *) arg1;
@@ -1887,7 +1889,7 @@ void fn_8029EC64(void *area, void *arg1, int arg2)
   s.sp14 += f[9];
   s.sp18 = temp_f2 + f[10];
   s.sp1C = temp_f1 + f[11];
-  if (fn_8029EB54(area, &s.sp14))
+  if (isPointInWaterArea(area, &s.sp14))
   {
     s.sp18 += lbl_8056465C;
     if ((*((float *) m)) > lbl_80564628)
