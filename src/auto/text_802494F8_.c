@@ -636,12 +636,11 @@ void fn_8024A2BC(void *arg0, s32 arg1, s32 arg2) {
 #pragma pop
 extern char lbl_80343E7C[];
 extern int fn_80012870();
-static inline s32 find_eve_entry_early(s32 *entry, s32 count, s32 key) {
+static inline s32 find_eve_entry_early(void *table, s32 key) {
     s32 i;
-    for (i = 0; i < count; i++) {
-        if (*entry == key)
+    for (i = 0; i < *(s32 *)((char *)table + 4); i++) {
+        if (*(s32 *)(*(s32 *)table + i * 0x18) == key)
             return i;
-        entry = (s32 *)((u8 *)entry + 0x18);
     }
     return -1;
 }
