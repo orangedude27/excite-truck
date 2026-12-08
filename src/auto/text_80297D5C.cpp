@@ -114,7 +114,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* lbl_8055F7C0;
   extern void* gVehicleShadowState;
   extern void* lbl_8055F7D8;
-  extern void* lbl_8055F7D4;
+  extern void* gBoostFireEffects;
   extern "C" int drawExhaustTorchMan(int);
     extern "C" float getGameTimeSeconds(void);
   extern "C" int GetCarSnapshot(int);
@@ -261,7 +261,7 @@ extern "C" void fn_80297ED8(void) {
     if (allocatedObject != 0) {
         allocatedObject = (int)setupBoostFireEffects((void *)allocatedObject);
     }
-    lbl_8055F7D4 = (void *)allocatedObject;
+    gBoostFireEffects = (void *)allocatedObject;
 
     if ((unsigned int)(*(unsigned int *)((char *)getSceneState() + 4) - 0x00180000) == 0x201) {
         fn_80297E90();
@@ -275,7 +275,7 @@ extern "C" void fn_80297ED8(void) {
 extern "C" void fn_80297FA4(void) {
     /* Release/destroy all active UI animation/state objects and clear their global pointers. */
     if (lbl_8055F7E0) { fn_8028E398(lbl_8055F7E0); lbl_8055F7E0 = 0; }
-    if (lbl_8055F7D4) { fn_8029A820(lbl_8055F7D4, 1); lbl_8055F7D4 = 0; }
+    if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (lbl_8055F7CC) { fn_802998F4(lbl_8055F7CC, 1); lbl_8055F7CC = 0; }
     if (lbl_8055F7C4) { fn_802992C4(lbl_8055F7C4, 1); lbl_8055F7C4 = 0; }
@@ -302,8 +302,8 @@ extern "C" void fn_802980A0(void) {
     if (gVehicleShadowState != 0) {
         fn_8029A114(gVehicleShadowState);
     }
-    if (lbl_8055F7D4 != 0) {
-        fn_8029A8B8(lbl_8055F7D4);
+    if (gBoostFireEffects != 0) {
+        fn_8029A8B8(gBoostFireEffects);
     }
 }
 
@@ -2743,11 +2743,11 @@ int fn_8029BFF8(void* payload) {
 #undef backfireTable
 }
 
-extern void* lbl_8055F7D4;
+extern void* gBoostFireEffects;
 #pragma dont_inline on
 extern "C" int fn_8029C024(int *__restrict arg0) {
 #define ResetSlotFloat fn_8029A890
-#define gAnimTable     lbl_8055F7D4
+#define gAnimTable     gBoostFireEffects
     /* Event 0xD handler: reset one slot's float field in the global animation
      * table, taking the slot index from the 4-byte payload. */
     int value = *arg0;
@@ -2758,7 +2758,7 @@ extern "C" int fn_8029C024(int *__restrict arg0) {
 }
 #pragma dont_inline reset
 extern "C" int fn_8029C054(int *__restrict arg0) {
-#define gTorchFireState lbl_8055F7D4
+#define gTorchFireState gBoostFireEffects
 #define markSlotActive  fn_8029A8A4
     /* Event handler (type 0xE) of the global torch-fire effect manager: read a
      * slot index from the payload, set the +0x28 active flag of that 0x2C-byte
@@ -2797,8 +2797,8 @@ extern "C" void updateRaceEffectEntries(void *arg0, int arg1) {
             int enabled2 = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xC) ? 1 : 0;
             ((void (*)(void *, void *, int))fn_8029A208)(gVehicleShadowState, obj, enabled2);
         }
-        if (lbl_8055F7D4 != 0) {
-            ((void (*)(void *, void *, void *, float, float))fn_8029A904)(lbl_8055F7D4, obj, data, temp_f31, *(float *)((char *)arg0 + 8));
+        if (gBoostFireEffects != 0) {
+            ((void (*)(void *, void *, void *, float, float))fn_8029A904)(gBoostFireEffects, obj, data, temp_f31, *(float *)((char *)arg0 + 8));
         }
         arg0 = (char *)arg0 + 0x10;
         i += 1;
