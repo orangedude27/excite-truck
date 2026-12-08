@@ -126,7 +126,7 @@ void fn_801FF7D4(void*, void*);
 void fn_801FF8DC(void*, void*, int);
 void Abend_Panic(const char*, ...);
 void fn_801FCF18(void*, int, int);
-void fn_801FF484(void*, void*);
+void addPathObjectToPool(void*, void*);
 float readFrameTime(void);
 extern float s_floatEpsilon;
 void fn_801FF6FC(void*, float);
@@ -1714,7 +1714,7 @@ extern "C" void fn_801FF1C4(void* arg0, int arg1, int arg2) {
         Abend_Panic(&lbl_8033B8C8[0]);
     }
     fn_801FCF18(p + *(int*)(p + 0xE04) * 0x70 + 4, arg1, arg2);
-    fn_801FF484(p + 0xE08, p + *(int*)(p + 0xE04) * 0x70 + 4);
+    addPathObjectToPool(p + 0xE08, p + *(int*)(p + 0xE04) * 0x70 + 4);
     ++*(int*)(p + 0xE04);
 }
 
@@ -1798,7 +1798,7 @@ extern "C" void fn_801FF58C(void*, char*, const char*);
  * PathPool of that name (count at +0x2C0), opening a new one when the name is new,
  * and appends the prop to that pool's unused list.  Past 8 pools, or 8 objects in
  * one pool, the game logs the overflow and stores it anyway. */
-extern "C" void fn_801FF484(void *poolTable, void *object) {
+extern "C" void addPathObjectToPool(void *poolTable, void *object) {
     const char *name = *(const char **)object;
     int i = 0;
     PathPool *scan = (PathPool *)poolTable;
