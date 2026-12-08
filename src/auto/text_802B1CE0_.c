@@ -1365,7 +1365,7 @@ void *fn_802B3DA4(void *container, int slot, int index) {
 }
 
 #pragma opt_propagation off
-void fn_802B3E00(void *queueArg, void *pos, short value, float weight) {
+void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
     extern int lbl_8055F9B8;
     extern void *lbl_8055F9BC;
     /* Append a {value,x,y,z,weight} record to a per-object queue: take a 0x14-byte

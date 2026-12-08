@@ -1078,9 +1078,9 @@ loop_119:
                                     fn_801C2B9C(&spB0, &sp120, &spF0 + (*(u16 *)((u8 *)(temp_r3_11) + (0xA)) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (0)));
                                     fn_801C2B9C(&spB0, &spB0, &spF0 + (((*(u16 *)((u8 *)(temp_r3_11) + (0xA)) + 1) & 3) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (4)));
                                     if (var_r15_3 < sp10) {
-                                        fn_802B3E00(*(s32 *)((u8 *)(temp_r17) + (0xC)), &spB0, *(u16 *)((u8 *)(temp_r3_11) + (8)), lbl_80564B80);
+                                        queueParticleRecord(*(s32 *)((u8 *)(temp_r17) + (0xC)), &spB0, *(u16 *)((u8 *)(temp_r3_11) + (8)), lbl_80564B80);
                                     } else {
-                                        fn_802B3E00(*(s32 *)((u8 *)(temp_r17) + (0xC)), &spB0, *(u16 *)((u8 *)(temp_r3_11) + (8)), temp_f21);
+                                        queueParticleRecord(*(s32 *)((u8 *)(temp_r17) + (0xC)), &spB0, *(u16 *)((u8 *)(temp_r3_11) + (8)), temp_f21);
                                     }
                                 }
                                 var_r15_3 += 1;
