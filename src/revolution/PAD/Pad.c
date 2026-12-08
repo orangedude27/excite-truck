@@ -75,7 +75,7 @@ BOOL sPadCallback;
 u32 __PADSpec;
 u32 sStickZeroedMask;
 u32 sProbeFailMask;
-u32 sProbeSkipMask;
+u32 sProbeSkipMask;   /* channels kept out of the probe queue along with sProbeDoneMask (never written) */
 u32 sProbeDoneMask;
 u32 sRecalibrateMask;
 u32 sProbeQueueMask;
