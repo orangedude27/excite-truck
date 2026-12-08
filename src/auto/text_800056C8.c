@@ -37,7 +37,7 @@ extern u8 lbl_802FB69C[]; /* "Your car is impaired." */
 extern s32 fn_80011A5C(s32);
 extern s32 fn_801B84A4(s32);
 extern s32 fn_80230DA0(void);
-extern void fn_80235380(s32);
+extern void releaseArtSet(s32);
 extern u8 lbl_802FB478[];
 extern u8 lbl_8034EE84[0x100];
 extern u8 lbl_8055F024;
@@ -877,7 +877,7 @@ extern "C" s32 fn_80006408(void *unusedSelf, s32 playerIndex, u32 message, u32 p
 void fn_800064A8(void *arg0) {
     s32 *p = (s32 *)arg0;
     if (p[2] != p[1]) {
-        p[1] = p[2];
+        *((s32 *)arg0 + 2) = *((s32 *)arg0 + 1);
         p[3] = fn_80009C84() != 0 ? lbl_8055D348 : KERNEL_GetTimeMs();
     }
     flushQueuedDrawing();
@@ -1938,8 +1938,8 @@ extern "C" void *fn_800079F0(void *self, s32 deletingFlag) {
                 ((Entry *)child)->destroy(1);
             }
         }
-        fn_80235380(*(s32 *)((u8 *)self + 0x18));
-        fn_80235380(*(s32 *)((u8 *)self + 0x14));
+        releaseArtSet(*(s32 *)((u8 *)self + 0x18));
+        releaseArtSet(*(s32 *)((u8 *)self + 0x14));
         if (deletingFlag > 0) {
             ((s32 (*)(void *))fn_80128668)(self);
         }
