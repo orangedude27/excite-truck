@@ -1800,16 +1800,16 @@ extern "C" void initPathPool(void*, char*, const char*);
  * one pool, the game logs the overflow and stores it anyway. */
 extern "C" void addPathObjectToPool(void *poolTable, void *object) {
     const char *name = *(const char **)object;
-    int i = 0;
-    PathPool *scan = (PathPool *)poolTable;
+    int poolIndex = 0;
+    PathPool *poolScan = (PathPool *)poolTable;
     PathPool *pool;
-    while (i < PATH_POOL_TABLE_COUNT(poolTable)) {
-        if (stricmp(name, (char *)scan) == 0) {
-            pool = (PathPool *)poolTable + i;
+    while (poolIndex < PATH_POOL_TABLE_COUNT(poolTable)) {
+        if (stricmp(name, (char *)poolScan) == 0) {
+            pool = (PathPool *)poolTable + poolIndex;
             goto found;
         }
-        scan++;
-        i++;
+        poolScan++;
+        poolIndex++;
     }
     pool = 0;
 found:
@@ -1824,9 +1824,9 @@ found:
     if (pool->unusedCount + 1 > PATH_POOL_OBJECT_MAX) {
         Abend_Panic(STR_PATH_POOL_OBJECT_LIMIT, PATH_POOL_OBJECT_MAX);
     }
-    int count = pool->unusedCount;
-    pool->unused[count] = object;
-    pool->unusedCount = count + 1;
+    int slotIndex = pool->unusedCount;
+    pool->unused[slotIndex] = object;
+    pool->unusedCount = slotIndex + 1;
 }
 /* Initialize a named pool slot: copy up to 16 bytes of the name, terminate it, and clear its item/in-use counts. */
 extern "C" void initPathPool(void* unused, char* slot, const char* name) {
