@@ -849,7 +849,7 @@ extern char lbl_8034B940[];
 // "in use" flag clear) after the reserved slot 0, walking the table 7 slots
 // at a time. With none left it reports that and hands back the slot in front
 // of the array, which no caller may use.
-/* Allocate a texture slot: return the address of the first free one (in-use flag clear) from slot 1 onward, checking seven slots per group; on exhaustion panic and return the address just before the table. */ int fn_802CB018(void) {
+int allocateTextureSlot(void) {
     int index = 1;                    /* slot 0 is reserved */
     int freeSlot = -1;                  /* slot number, -1 while none is free */
     int group;
@@ -894,7 +894,7 @@ int fn_802CB128(int width, int height, int unused, int flagsMask) {
 #define rtargName       lbl_8055D05C
 #define rtTexName       lbl_8055D064
 #define nextTexId       lbl_8055FCAA
-#define allocTexSlot    fn_802CB018
+#define allocTexSlot    allocateTextureSlot
 #define makeTexDesc     fn_802CB2FC
 #define createTexture   fn_802CA4E0
     int mipCount;
