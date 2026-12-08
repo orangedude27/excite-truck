@@ -377,11 +377,11 @@ void fn_8027D880(void *effect) {
     fn_8001D9B4((char *)effect + 0x14);
 }
 
-extern void fn_8001DA48(void *);
-/* Effect method: index the embedded int array at +0x14 via fn_8001DA48
+extern void getArrayElement(void *);
+/* Effect method: index the embedded int array at +0x14 via getArrayElement
    (the index argument passes through unchanged in r4). */
 void fn_8027D888(void *effect) {
-    fn_8001DA48((char *)effect + 0x14);
+    getArrayElement((char *)effect + 0x14);
 }
 
 /* Return the int field at offset 0xC of the nw4r::ef effect object. */
@@ -399,7 +399,7 @@ int fn_8027D8A0(void *effect) {
 
 #pragma cplusplus on
 extern "C" void fn_8027D8A8(void *arg0) {
-    /* Forward v12() result to fn_8001DA48 on the embedded object at +0x14. */
+    /* Forward v12() result to getArrayElement on the embedded object at +0x14. */
     class Obj {
     public:
         virtual void v0();
@@ -417,7 +417,7 @@ extern "C" void fn_8027D8A8(void *arg0) {
         virtual int v12();
     };
     int value = ((Obj *)arg0)->v12();
-    ((int (*)(void *, int))fn_8001DA48)((char *)arg0 + 0x14, value);
+    ((int (*)(void *, int))getArrayElement)((char *)arg0 + 0x14, value);
 }
 #pragma cplusplus off
 /* Return the int field at offset 0x2C of the nw4r::ef effect object. */

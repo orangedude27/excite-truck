@@ -102,7 +102,7 @@ int fn_8001D9B4(int *values, int maxValue) {
     return -1;
 }
 
-int fn_8001DA48(int *values, int index) {
+int getArrayElement(int *values, int index) {
     /* Return the element at index of an int array (e.g. the 5-entry effect data block). */
     return values[index];
 }

@@ -40,7 +40,7 @@ long fn_8027C4B4(long, long);
 extern long lbl_8055F658;
 extern char lbl_80347AB0[];
 long readGradeInfo(void *, long);
-long fn_8001DA48(void *, long);
+long getArrayElement(void *, long);
 long getDifficultyProperty(char *, long, long);
 extern char lbl_80347B68[];
 extern char lbl_80347BD0[];
@@ -1787,7 +1787,7 @@ extern "C" long fn_8027CFB4(long arg0) {
     readGradeInfo(gradeInfo, gradeTable->lookup(gradeId));
     i = 0;
     do {
-        long found = fn_8001DA48(gradeInfo, i);
+        long found = getArrayElement(gradeInfo, i);
         if (found >= 0)
             return found;
         i++;

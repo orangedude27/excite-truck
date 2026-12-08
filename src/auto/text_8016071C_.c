@@ -5,7 +5,7 @@ extern void *activeGradeHandler;
 extern int gradeBounds[5];
 extern int getRankOverride(void);
 extern int fn_8001D9B4(int *, int);
-extern int fn_8001DA48(void *, int);
+extern int getArrayElement(void *, int);
 extern int defaultGradeBounds[5];
 extern const char gradeScheduleStrings[];
 extern int operatorNew(int, const char *);
@@ -177,7 +177,7 @@ extern "C" void initGradeSchedule(void) {
 /* Return the value at `index` in the active handler's 5-entry table, or in the static fallback table when no handler is bound. */
 int getStatTableValue(int index) {
     if (activeGradeHandler != 0)
-        return fn_8001DA48(activeGradeHandler, index);
+        return getArrayElement(activeGradeHandler, index);
     return gradeBounds[index];
 }
 #pragma dont_inline off

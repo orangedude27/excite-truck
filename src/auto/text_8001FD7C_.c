@@ -33,7 +33,7 @@ extern int lookupMessageId(void *);
 extern int getDifficultyProperty(void *, int, int);
 extern void readGradeInfo(void *, int);
 extern int getRankOverride(void);
-extern int fn_8001DA48(void *, int);
+extern int getArrayElement(void *, int);
 extern float getDifficultyValue(int, int);
 extern int randomInt(int, int);
 extern char *lbl_80558D8C;
@@ -1101,7 +1101,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
         if (scratch == -1) {
             scratch = info[5];
         }
-        lbl_8035BAD8.f4 = fn_8001DA48(info, scratch);
+        lbl_8035BAD8.f4 = getArrayElement(info, scratch);
     }
     lbl_8035BAD8.f0 = getDifficultyValue(s_stageIndex, difficultyType);
     /* Count the tip messages that exist for this format, then pick one at
