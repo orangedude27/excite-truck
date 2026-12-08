@@ -51,12 +51,13 @@ int findStreamEntryBySector(int sector) {
     sStreamActive = 1;
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 /* End streaming: clear sStreamActive and log how many of the 0x100 stream entries are in use and how many sectors were consumed. */ void StreamEnd(void) {
     sStreamActive = 0;
     Abend_Log(lbl_8034D7D8, sStreamEntryCount, 0x100, sStreamNextSector);
 }
-#pragma scheduling on
+#pragma pop
 extern int stricmp(const char *, const char *);
 extern int getFileSize(int); /* byte size of the open file */
 #pragma push
