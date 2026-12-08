@@ -35,17 +35,6 @@ struct ChannelManagerLayout {
     LinkListImpl active;  // +0x0C: channels being updated
 };
 
-namespace nw4hbm {
-namespace snd {
-namespace detail {
-class Channel {
-public:
-    Channel();
-    void Stop();
-};
-}
-}
-}
 
 extern "C" void fn_800EB3AC(void *);
 extern "C" void fn_800EC890(void *);
@@ -795,21 +784,23 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *, int);
 
 #pragma use_lmw_stmw off
 extern "C" void UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv(void) {
-    register LinkListNode *node;
-    register LinkListNode *end;
-    register void *zero = 0;
+    register void *node;
+    register void *end;
+    register int one;
+    register int zero;
     register ChannelManagerLayout *manager;
-    register LinkListNode *current;
-    register int one = 1;
+    register void *current;
+    signed char temp;
 
-    if ((signed char)lbl_8055DE28 == 0) {
+    temp = (signed char)lbl_8055DE28;
+    if (temp == 0) {
         manager = (ChannelManagerLayout *)lbl_80412778;
-        *(volatile void **)&manager->idle.head.next = zero;
+        *(volatile void **)&manager->idle.head.next = 0;
         char *activeSentinel = (char *)manager + 0x10;
         char *idleSentinel = (char *)manager + 4;
-        *(volatile void **)&manager->idle.head.prev = zero;
-        *(volatile void **)&manager->active.head.next = zero;
-        *(volatile void **)&manager->active.head.prev = zero;
+        *(volatile void **)&manager->idle.head.prev = 0;
+        *(volatile void **)&manager->active.head.next = 0;
+        *(volatile void **)&manager->active.head.prev = 0;
         *(volatile int *)lbl_80412778 = 0;
         manager->idle.head.next = idleSentinel;
         manager->idle.head.prev = idleSentinel;
@@ -817,26 +808,26 @@ extern "C" void UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv(void) {
         manager->active.head.next = activeSentinel;
         manager->active.head.prev = activeSentinel;
         ((void (*)(void *, void *, void *))__register_global_object)(manager, &__dt__Q46nw4hbm3snd6detail14ChannelManagerFv, lbl_8040EC78);
-        lbl_8055DE28 = one;
+        lbl_8055DE28 = 1;
     }
-    node = (LinkListNode *)((ChannelManagerLayout *)lbl_80412778)->active.head.next;
     end = &((ChannelManagerLayout *)lbl_80412778)->active.head;
+    node = ((ChannelManagerLayout *)lbl_80412778)->active.head.next;
     goto loop_cond;
 loop_top:
     current = node;
-    node = (LinkListNode *)*((void **)node);
+    node = *(void **)node;
     if (current == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803229D0, 0x23D, lbl_803229AC);
     Update__Q46nw4hbm3snd6detail7ChannelFb(current, 1);
 loop_cond:
     if ((signed char)lbl_8055DE28 == 0) {
         manager = (ChannelManagerLayout *)lbl_80412778;
-        *(volatile void **)&manager->idle.head.next = zero;
-        char *activeSentinel = (char *)manager + 0x10;
+        *(volatile void **)&manager->idle.head.next = 0;
         char *idleSentinel = (char *)manager + 4;
-        *(volatile void **)&manager->idle.head.prev = zero;
-        *(volatile void **)&manager->active.head.next = zero;
-        *(volatile void **)&manager->active.head.prev = zero;
+        char *activeSentinel = (char *)manager + 0x10;
+        *(volatile void **)&manager->idle.head.prev = 0;
+        *(volatile void **)&manager->active.head.next = 0;
+        *(volatile void **)&manager->active.head.prev = 0;
         *(volatile int *)lbl_80412778 = 0;
         manager->idle.head.next = idleSentinel;
         manager->idle.head.prev = idleSentinel;
@@ -844,7 +835,7 @@ loop_cond:
         manager->active.head.next = activeSentinel;
         manager->active.head.prev = activeSentinel;
         ((void (*)(void *, void *, void *))__register_global_object)(manager, &__dt__Q46nw4hbm3snd6detail14ChannelManagerFv, lbl_8040EC78);
-        lbl_8055DE28 = one;
+        lbl_8055DE28 = 1;
     }
     if (node != end) goto loop_top;
 }
