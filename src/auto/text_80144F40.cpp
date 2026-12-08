@@ -25,7 +25,7 @@ extern "C" void *buildGartSetTable(void *, const char *, s32);
 extern "C" void clearGartSetEntry(void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
 extern "C" {
-__declspec(section ".sdata") extern char lbl_80559E48[];
+__declspec(section ".sdata") extern char dsaBufHeapName[];
 }
 extern "C" void *fn_80146490(void *);
 extern "C" void fn_80145D8C(void *);
@@ -867,7 +867,7 @@ extern "C" s32 countNamedItems(void *, const char *);
 extern "C" void fn_80145438(void *, void *);
 extern "C" void fn_801460F4(void);
 extern "C" char overlayDsaHeapName[];
-extern "C" char lbl_80559E48[];
+extern "C" char dsaBufHeapName[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
@@ -882,7 +882,7 @@ extern "C" void *fn_80145FEC(void *collection, const char *wantedName, s32 unuse
     result = (Result *)operatorNew(0x10, overlayDsaHeapName);
     if (result != 0) {
         s32 bytes = size * 0x28 + 0x10;
-        s32 allocator = (s32)operatorNewArray(bytes, &lbl_80559E48);
+        s32 allocator = (s32)operatorNewArray(bytes, &dsaBufHeapName);
         result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_801460F4, 0, 0x28, size);
         result->size = size;
         result->count = 0;
@@ -926,7 +926,7 @@ extern "C" void *fn_801460F8(void *collection, const char *wantedName, s32 unuse
     result = (Result *)operatorNew(0x10, overlayDsaHeapName);
     if (result != 0) {
         s32 bytes = (size << 5) + 0x10;
-        s32 allocator = (s32)operatorNewArray(bytes, &lbl_80559E48);
+        s32 allocator = (s32)operatorNewArray(bytes, &dsaBufHeapName);
         result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_80146200, 0, 0x20, size);
         result->size = size;
         result->count = 0;
@@ -969,7 +969,7 @@ extern "C" void *fn_80146204(void *collection, const char *wantedName, s32 unuse
     result = (Result *)operatorNew(0x10, overlayDsaHeapName);
     if (result != 0) {
         s32 bytes = size * 0x1C + 0x10;
-        s32 allocator = (s32)operatorNewArray(bytes, &lbl_80559E48);
+        s32 allocator = (s32)operatorNewArray(bytes, &dsaBufHeapName);
         result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_8014630C, 0, 0x1C, size);
         result->size = size;
         result->count = 0;
@@ -1031,7 +1031,7 @@ extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32
     s32 size = countNamedItems(collection, wantedName);
     result = (Result *)operatorNew(0x10, overlayDsaHeapName);
     if (result != 0) {
-        void *arena = operatorNewArray(size * 0xC + 0x10, lbl_80559E48);
+        void *arena = operatorNewArray(size * 0xC + 0x10, dsaBufHeapName);
         result->data = ((void *(*)(void *, void *, void *, s32, s32))fn_8002F37C)(
             arena, (void *)clearGartSetEntry,
             (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C, 0xC, size);
@@ -1267,7 +1267,7 @@ extern "C" f32 lbl_8056160C;
 extern "C" f32 lbl_80561610;
 extern "C" char lbl_8032D114[];
 extern "C" char lbl_8032D124[];
-extern "C" __declspec(section ".sdata") char lbl_80559E48[];
+extern "C" __declspec(section ".sdata") char dsaBufHeapName[];
 extern "C" __declspec(section ".sdata") char lbl_8055E20C[];
 extern "C" __declspec(section ".sdata") char lbl_8055E210[];
 extern "C" __declspec(section ".sdata") char lbl_8055E214[];
@@ -1307,7 +1307,7 @@ extern "C" void fn_80146824(void *arg0) {
         n34, n30 * 4, n30, n2C);
     if (data != 0) {
         s32 total = size34 + size2C + size30 + 1;
-        data->records = (Record *)operatorNewArray(total * 0x18, lbl_80559E48);
+        data->records = (Record *)operatorNewArray(total * 0x18, dsaBufHeapName);
         data->capacity = total;
         data->count = 0;
         data->recordsAgain = data->records;
@@ -1500,7 +1500,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
             Result *result0 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result0 != 0) {
-                void *data = operatorNewArray(count * 8, lbl_80559E48);
+                void *data = operatorNewArray(count * 8, dsaBufHeapName);
                 result0->data = data;
                 result0->size = count;
                 result0->count = 0;
@@ -1541,7 +1541,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
             Result *result1 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result1 != 0) {
-                void *data = operatorNewArray(count * 12, lbl_80559E48);
+                void *data = operatorNewArray(count * 12, dsaBufHeapName);
                 result1->data = data;
                 result1->size = count;
                 result1->count = 0;
@@ -1583,7 +1583,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
             Result *result2 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result2 != 0) {
-                void *data = operatorNewArray(count * 12, lbl_80559E48);
+                void *data = operatorNewArray(count * 12, dsaBufHeapName);
                 result2->data = data;
                 result2->size = count;
                 result2->count = 0;
