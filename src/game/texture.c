@@ -451,7 +451,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
 
     entry = &((struct Entry *)gTextureSlotTable)[best];
     entry->flag = flag;
-    { int repair_store_value = 1; entry->refCount = repair_store_value; }
+    entry->refCount = 1;
     entry->unk48 = 0;
     entry->type = arg1;
 
@@ -1859,7 +1859,10 @@ char fn_802CC744(void) {
     return lbl_8055D07D;
 }
 
-int fn_802CC74C(void) { int result = 0; char *p = *(char **)gTextureManager; if (p != 0) { if (*(int *)(p + 4) != 0) result = 1; } return result; }
+int fn_802CC74C(void) {
+    char *p = *(char **)gTextureManager;
+    return p == 0 || *(int *)(p + 4) != 0;
+}
 extern float lbl_80564F4C;
 extern float lbl_80564F50;
 #pragma push
