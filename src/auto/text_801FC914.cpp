@@ -1042,7 +1042,6 @@ extern "C" void* fn_801FE188(void* obj) {
     return obj;
 }
 
-static inline void SwapEndianRecords(unsigned char *b, int count);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
