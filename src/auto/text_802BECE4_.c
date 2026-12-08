@@ -58,7 +58,7 @@ extern int fn_801E85B4(void);
 extern void fn_802BF160(void);
 extern int fn_802C2C00(int);
 extern void fn_802C6CF8();
-extern void *lbl_804C07F0[];
+extern void *s_splashEffectTable[];
 extern unsigned char lbl_8055CF70;
 extern int lbl_8055FADC;
 extern int lbl_8055CF6C;
@@ -325,8 +325,8 @@ void fn_802BF350(void) {
     fn_802BEDFC();
     lbl_8055FADC = getSceneEntryCount();
     for (i = 0; i < lbl_8055FADC; i++) {
-        lbl_804C07F0[i] = (void *)fn_802C00A4();
-        if (i == 0 && lbl_804C07F0[i] != 0) {
+        s_splashEffectTable[i] = (void *)fn_802C00A4();
+        if (i == 0 && s_splashEffectTable[i] != 0) {
             Abend_Log(lbl_8034AD78);
         }
     }
@@ -349,12 +349,12 @@ extern "C" void fn_802BF40C(void) {
     void *obj;
     int handle;
     for (i = 0; i < lbl_8055FADC; i++) {
-        obj = lbl_804C07F0[i];
+        obj = s_splashEffectTable[i];
         if (obj != 0) {
             if (obj != 0) {
                 ((Obj *)obj)->f0(1);
             }
-            lbl_804C07F0[i] = 0;
+            s_splashEffectTable[i] = 0;
         }
     }
     handle = lbl_8055CF6C;
@@ -375,7 +375,7 @@ int fn_802BF4B0(int object, int deleteFlag) {
 
 int isSplashSystemActive(void) {
     /* Return nonzero when the water/splash effect instance table is present (the splash system is active). */
-    return (int)(unsigned int)lbl_804C07F0 != 0;
+    return (int)(unsigned int)s_splashEffectTable != 0;
 }
 
 #pragma cplusplus on
@@ -388,9 +388,9 @@ extern "C" void fn_802BF508(void) {
         virtual void onUpdate();
     };
     int slotIndex = fn_801E85B4();
-    if (lbl_804C07F0[slotIndex] != 0 && lbl_8055CF70 != 0) {
+    if (s_splashEffectTable[slotIndex] != 0 && lbl_8055CF70 != 0) {
         int previousState = fn_802C2C00(0);
-        SlotObject *slotObject = (SlotObject *)lbl_804C07F0[slotIndex];
+        SlotObject *slotObject = (SlotObject *)s_splashEffectTable[slotIndex];
         slotObject->onUpdate();
         fn_802C2C00(previousState);
     }
@@ -410,7 +410,7 @@ extern "C" void fn_802BF598(int param, float value) {
         virtual void f1(int, float);
     };
     int slotIndex = fn_801E85B4();
-    Dummy *slotObject = (Dummy *)lbl_804C07F0[slotIndex];
+    Dummy *slotObject = (Dummy *)s_splashEffectTable[slotIndex];
     if (slotObject != 0) {
         slotObject->f1(param, value);
     }
@@ -510,7 +510,7 @@ extern "C" int fn_802BF6AC(void) {
 #pragma cplusplus reset
 extern void *operatorNew(int, const char*);
 extern const char lbl_8034AD90[];
-extern void* lbl_804C07F0[];
+extern void* s_splashEffectTable[];
 extern float lbl_80564DA8, lbl_80564DB0, lbl_8055FAE0;
 int fn_802BF740(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
