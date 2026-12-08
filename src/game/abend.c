@@ -73,7 +73,7 @@ extern void exit(int);
 #pragma scheduling on
 #pragma dont_inline reset
 /* Report a fatal "PANIC" with a formatted message, then print "ABEND" and halt. */
-/* Fatal panic: log the formatted message under the "PANIC: " prefix, then emit the ABEND banner (which faults and hangs); exit(-1) is a fallback. */ /* Fatal panic: log the formatted message under the "PANIC: " prefix, then emit the ABEND banner (which faults and hangs); exit(-1) is a fallback. */ /* Fatal panic: log the formatted message under the "PANIC: " prefix, then emit the ABEND banner (which faults and hangs); exit(-1) is a fallback. */ void Abend_Panic(int fmt, ...) {
+void Abend_Panic(int fmt, ...) {
     va_list args;
 
     va_start(args, fmt);
