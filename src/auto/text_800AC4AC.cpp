@@ -920,7 +920,7 @@ extern "C" u32 lbl_8031F428[];
 extern "C" void Clear__Q46nw4hbm2ut6detail12LinkListImplFv(void*);
 extern "C" void Update__Q36nw4hbm3snd18SoundArchivePlayerFv(void*);
 extern "C" void updateSound__Q210homebutton10ControllerFv(void*);
-extern "C" void* fn_800C6914(void*, void* = 0);
+extern "C" void* constructHomeButton(void*, void* = 0);
 extern "C" void *deleteHomeButtonController(void*, s32);
 extern "C" void fn_800C6CE8(void*);
 extern "C" void fn_800C7998(void*);
@@ -19663,7 +19663,7 @@ extern "C" void fn_800C64F4(void *homeButtonInfo) {
     homeButtonObj = MEMAllocFromAllocator(&lbl_804075E0, 0x758);
     if (homeButtonObj != NULL) {
         if (homeButtonObj != NULL) {
-            homeButtonObj = fn_800C6914(homeButtonObj, homeButtonInfo);
+            homeButtonObj = constructHomeButton(homeButtonObj, homeButtonInfo);
         }
         lbl_8055DD98 = homeButtonObj;
     }
@@ -19846,7 +19846,7 @@ extern "C" void *__ct__Q34nw4r3lyt8DrawInfoFv(void *);
 /* Initializes a HomeButton-like object: stores the owner pointer, clears state and
  * display fields, constructs the embedded nw4r::lyt::DrawInfo at +0x200, creates
  * the per-controller OSAlarm pairs plus a final alarm, and clears tail state. */
-extern "C" void *fn_800C6914(void *obj, void *owner) {
+extern "C" void *constructHomeButton(void *obj, void *owner) {
     u8 *self = (u8 *)obj;
     s32 offset, i;
     M2C_FIELD(self, void **, 4) = owner;
