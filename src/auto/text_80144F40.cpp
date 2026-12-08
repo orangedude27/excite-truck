@@ -1100,7 +1100,7 @@ extern "C" void fn_80146638(void *);
 extern "C" void fn_801466B4(void *);
 extern "C" void fn_80146730(void *);
 extern "C" void fn_801467AC(void *);
-extern "C" void fn_8002F6AC(s32, void *);
+extern "C" void freeArrayWithCallback(s32, void *);
 
 extern "C" void *fn_80146490(void *obj) {
     /* Returns obj if valid (flag at +0x28 nonzero); if the flag is zero,
@@ -1240,13 +1240,13 @@ extern "C" void fn_80146730(void *slot) {
 }
 
 /* Releases an array-holding object stored in *slot: destroys its array at +0xC
-   with __dt__24J3DUMtxAnmCacheTableBaseFv_8014641C via fn_8002F6AC, clears the
+   with __dt__24J3DUMtxAnmCacheTableBaseFv_8014641C via freeArrayWithCallback, clears the
    object's fields, frees the object, and leaves the slot empty. */
 extern "C" void fn_801467AC(void *slot) {
     void *object = *(void **)slot;
     if (object != 0) {
         if (object != 0) {
-            fn_8002F6AC(((s32 *)object)[3], (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C);
+            freeArrayWithCallback(((s32 *)object)[3], (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C);
             if (object != 0) {
                 ((s32 *)object)[0] = 0;
                 ((s32 *)object)[1] = 0;
@@ -1615,7 +1615,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 }
 #pragma opt_deadstores reset
 #pragma opt_common_subs reset
-extern "C" void fn_8002F6AC(s32, void *);
+extern "C" void freeArrayWithCallback(s32, void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
 extern "C" s32 fn_80147070(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */

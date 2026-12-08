@@ -110,7 +110,7 @@ void registerSceneObjects(void* unused) {
     fn_8016AC90(fn_8016A8F8(unused));
 }
 
-extern void fn_8002F6AC(void*, void *(*)(void*, s32));
+extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
 extern void* fn_8016B550(void*, s32);
 extern char lbl_80430318[];
 extern Ctr804302F0 lbl_804302F0;
@@ -464,20 +464,20 @@ s32 fn_8016A878(const char* name) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8016A8F8(void* alarm) {
-    s32 cur;
     void* obj;
     Entry28* entry;
     volatile Ctr804302F0* vc;
     u8* d;
     u8* s;
     s32 sj;
+    s32 cur;
     s32 i;
-    s32 n;
+    register s32 n;
     s32 var24;
     obj = *(void**)((char*)fn_8000AC38() + 0x20);
     lbl_8055E364 = ((ObjVt*)obj)->f(&lbl_80330460, 0);
     if (lbl_804302F0.ptr10 != 0) {
-        fn_8002F6AC(lbl_804302F0.ptr10, fn_8016AC24);
+        freeArrayWithCallback(lbl_804302F0.ptr10, fn_8016AC24);
         lbl_804302F0.ptr10 = 0;
         lbl_804302F0.cap = 0;
         lbl_804302F0.data = 0;
@@ -491,9 +491,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
     lbl_804302F0.count = 0;
     var24 = 1;
     while (lbl_804302F0.count + 1 <= lbl_804302F0.limit && var24 < 0x64) {
-        cur = ((volatile Ctr804302F0 *)&lbl_804302F0)->count;
-        entry = &lbl_804302F0.data[cur];
-        lbl_804302F0.count = cur + 1;
+        entry = &lbl_804302F0.data[((volatile Ctr804302F0 *)&lbl_804302F0)->count++];
         if (entry->flag != 0) {
             fn_802C6CF8((void*)entry->handle);
             entry->flag = 0;
@@ -576,7 +574,7 @@ s32 fn_8016AC90(s32 unused) {
     aMgr = (Ctr804302F0 *)(lbl_804302E0 + 0x38);
     bMgr = (Ctr804302F0 *)(lbl_804302E0 + 0x60);
     if (aMgr->ptr10 != 0) {
-        fn_8002F6AC(aMgr->ptr10, fn_8016B550);
+        freeArrayWithCallback(aMgr->ptr10, fn_8016B550);
         aMgr->ptr10 = 0;
         aMgr->cap = 0;
         aMgr->data = 0;
@@ -590,7 +588,7 @@ s32 fn_8016AC90(s32 unused) {
     aMgr->count = 0;
     if (bMgr->ptr10 != 0) {
         bMgr->cap = 0;
-        fn_8002F6AC(bMgr->ptr10, (void*(*)(void*,s32))fn_8016B4FC);
+        freeArrayWithCallback(bMgr->ptr10, (void*(*)(void*,s32))fn_8016B4FC);
         bMgr->ptr10 = 0;
         bMgr->count = 0;
         bMgr->data = 0;
@@ -762,7 +760,7 @@ int fn_8016B598(void) {
     #define gModelEntryManager lbl_80430340
     #define gModelRecordManager lbl_80430318
     if (*(void **)((char *)&gModelEntryManager + 0x10) != 0) {
-        fn_8002F6AC(*(void **)((char *)&gModelEntryManager + 0x10), (void *(*)(void *, s32))fn_8016B4FC);
+        freeArrayWithCallback(*(void **)((char *)&gModelEntryManager + 0x10), (void *(*)(void *, s32))fn_8016B4FC);
         *(s32 *)((char *)&gModelEntryManager + 0x10) = 0;
         *(s32 *)((char *)&gModelEntryManager + 0x14) = 0;
         gModelEntryManager.unk_0x0 = 0;
@@ -772,7 +770,7 @@ int fn_8016B598(void) {
     {
         void *recordArray = *(void **)(gModelRecordManager + 0x10);
         if (recordArray != 0) {
-            fn_8002F6AC(recordArray, fn_8016B550);
+            freeArrayWithCallback(recordArray, fn_8016B550);
             *(s32 *)(gModelRecordManager + 0x10) = 0;
             *(s32 *)(gModelRecordManager + 0x14) = 0;
             *(s32 *)gModelRecordManager = 0;
@@ -804,7 +802,7 @@ void fn_8016B634(s32 arg0) {
         count++;
     }
     if (lbl_804302F0.ptr10 != 0) {
-        fn_8002F6AC(lbl_804302F0.ptr10, fn_8016AC24);
+        freeArrayWithCallback(lbl_804302F0.ptr10, fn_8016AC24);
         lbl_804302F0.ptr10 = 0;
         lbl_804302F0.cap = 0;
         lbl_804302F0.data = 0;

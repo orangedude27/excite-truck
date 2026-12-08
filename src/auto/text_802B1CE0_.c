@@ -290,7 +290,7 @@ void destroyMaterialRegistry(void) {
 
 void fn_80128670(void *);
 void fn_802B218C(void *);
-void fn_8002F6AC(int, void (*)(void));
+void freeArrayWithCallback(int, void (*)(void));
 void *fn_802B1F68(void *, int);
 void fn_80128668(void *);
 void destroyMaterialPool(void **arg0);
@@ -309,7 +309,7 @@ void destroyMaterialPool(void **objectSlot) {
         if (object != 0) {
             fn_802B218C(object);
             if ((char *)object + 4 != 0) {
-                fn_8002F6AC(((int *)object)[4], (void (*)(void))fn_802B1F68);
+                freeArrayWithCallback(((int *)object)[4], (void (*)(void))fn_802B1F68);
                 if ((char *)object + 4 != 0) {
                     ((int *)object)[1] = 0;
                     ((int *)object)[2] = 0;

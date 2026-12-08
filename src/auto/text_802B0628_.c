@@ -30,7 +30,7 @@ extern void fn_802BB3B8(int, int);
 extern void *gBlockPoolManager;
 void fn_802B087C(void **arg0);
 void fn_802AE64C(void *);
-void fn_8002F6AC(int, void (*)(void));
+void freeArrayWithCallback(int, void (*)(void));
 void *fn_802B0808(void *, int);
 void fn_80128668(void *);
 int fn_8012C33C(void);
@@ -113,38 +113,40 @@ extern char lbl_8034A27C[];
 extern int lbl_8055CD88;
 #pragma push
 #pragma scheduling 603
-void fn_802B0710(void) {
-    void *obj;
-    int *fields;
-    int n = 0x54;
-    int i;
-    int offset;
-    int *entry;
-
-    obj = operatorNew(0x14, lbl_8034A0A8);
-    if (obj != 0) {
-        fields = (int *)fn_8002F37C(operatorNewArray(0x550, &lbl_8055CD88),
-            fn_802B0860, fn_802B0808, 0x10, n);
-        ((int **)obj)[1] = fields;
-        ((int *)obj)[3] = n;
-        ((int *)obj)[2] = 0;
-        ((int **)obj)[4] = fields;
-        ((void **)obj)[0] = operatorNewArray(((int *)obj)[3] << 10, lbl_8034A27C);
-        offset = 0;
-        for (i = 0; i < ((int *)obj)[3]; i++) {
-            int idx = ((int *)obj)[2];
-            char *base = (char *)((void **)obj)[0];
-            int *flds = (int *)((void **)obj)[1];
-            entry = flds + idx * 4;
-            ((int *)obj)[2] = idx + 1;
-            flds[idx * 4] = (int)(base + offset);
-            offset += 0x400;
-            entry[2] = 0x200;
-            entry[1] = 0;
-        }
-        ((int *)obj)[2] = 0;
+void fn_802B0710(void)
+{
+  void *obj;
+  int *fields;
+  int n = 0x54;
+  int i;
+  int offset;
+  int *entry;
+  obj = operatorNew(0x14, lbl_8034A0A8);
+  if (obj != 0)
+  {
+    fields = (int *) fn_8002F37C(operatorNewArray(0x550, &lbl_8055CD88), fn_802B0860, fn_802B0808, 0x10, n);
+    ((int **) obj)[1] = fields;
+    ((int *) obj)[3] = n;
+    ((int *) obj)[2] = 0;
+    ((int **) obj)[4] = fields;
+    ((void **) obj)[0] = operatorNewArray(((int *) obj)[3] << 10, lbl_8034A27C);
+    offset = 0;
+    for (i = 0; i < ((int *) obj)[3]; i++)
+    {
+      char *base = (char *) ((void **) obj)[0];
+      int *flds = (int *) ((void **) obj)[1];
+      int idx = ((int *) obj)[2];
+      ((int *) obj)[2] = idx + 1;
+      entry = flds + (idx * 4);
+      entry[2] = 0x200;
+      flds[idx * 4] = (int) (base + offset);
+      offset += 0x400;
+      entry[1] = 0;
     }
-    gBlockPoolManager = obj;
+
+    ((int *) obj)[2] = 0;
+  }
+  gBlockPoolManager = obj;
 }
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
@@ -185,7 +187,7 @@ void fn_802B087C(void **objectPtr) {
         if (obj != 0) {
             fn_802AE64C(obj);
             if ((char *)obj + 4 != 0) {
-                fn_8002F6AC(((int *)obj)[4], (void (*)(void))fn_802B0808);
+                freeArrayWithCallback(((int *)obj)[4], (void (*)(void))fn_802B0808);
                 if ((char *)obj + 4 != 0) {
                     ((int *)obj)[1] = 0;
                     ((int *)obj)[2] = 0;

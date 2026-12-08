@@ -96,7 +96,7 @@ extern void fn_8016A15C(char *);
 extern void fn_802BAF98(void *, s8);
 void *fn_80128668(void *);
 void fn_802C6CF8(int);
-extern s32 fn_8002F6AC(void *);
+extern s32 freeArrayWithCallback(void *);
 extern void *fn_80128668(void *);
 extern s32 fn_8002F37C(void *, void *, s32, s32);
 extern void fn_8016B4FC(void *);
@@ -156,7 +156,7 @@ void *fn_8016B79C(void *obj, s32 deleteFlag) {
     if (obj != 0) {
         s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);
         if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))fn_8002F6AC)(ownedArray, fn_8016B4FC);
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, fn_8016B4FC);
             *(s32 *)((u8 *)obj + 0x10) = 0;
             *(s32 *)((u8 *)obj + 0x14) = 0;
             *(s32 *)obj = 0;
@@ -186,13 +186,13 @@ typedef struct {
 void *fn_8016B834(void *arg0, s32 arg1) {
     /* Deleting destructor for the global container object at lbl_804302E0+0x28:
        destroys its owned element array (element destructor fn_8016B550 via the
-       runtime array-delete fn_8002F6AC), clears the container fields, and frees
+       runtime array-delete freeArrayWithCallback), clears the container fields, and frees
        the object itself when arg1 > 0. */
     if (arg0 != 0) {
         ObjArray *obj = (ObjArray *)arg0;
         s32 ownedArray = (s32)obj->array;
         if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))fn_8002F6AC)(ownedArray, fn_8016B550);
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, fn_8016B550);
             obj->array = 0;
             obj->cap = 0;
             obj->data = 0;
@@ -215,7 +215,7 @@ void *fn_8016B8CC(void *obj, s32 shouldDelete) {
     if (obj != 0) {
         s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);
         if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))fn_8002F6AC)(ownedArray, fn_8016AC24);
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, fn_8016AC24);
             *(s32 *)((u8 *)obj + 0x10) = 0;
             *(s32 *)((u8 *)obj + 0x14) = 0;
             *(s32 *)obj = 0;
@@ -568,7 +568,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         /* the ring-set list: destroy its per-set objects, then the record */
         list = self->ringSetList;
         if (list != 0) {
-            ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)list + 0xC), destroyObjectWithChildren);
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)list + 0xC), destroyObjectWithChildren);
             if (list != 0) { /* entries, count and flag of the record */
                 *(s32 *)list = 0;
                 *((s32 *)list + 1) = 0;
@@ -612,7 +612,7 @@ void *destroyObjectWithChildren(void *arg0, s32 arg1) {
             child = *(void **)arg0;
             *((u8 *)arg0 + 8) = 0;
             if (child != 0) {
-                ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)child + 0xC), fn_8016C29C);
+                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)child + 0xC), fn_8016C29C);
                 if (child != 0) {
                     *(s32 *)child = 0;
                     *((s32 *)child + 1) = 0;
@@ -623,7 +623,7 @@ void *destroyObjectWithChildren(void *arg0, s32 arg1) {
             child2 = *((void **)arg0 + 1);
             *(void **)arg0 = 0;
             if (child2 != 0) {
-                ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)child2 + 0xC), fn_8016C25C);
+                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)child2 + 0xC), fn_8016C25C);
                 if (child2 != 0) {
                     *(s32 *)child2 = 0;
                     *((s32 *)child2 + 1) = 0;
@@ -1453,7 +1453,7 @@ object = *(VObj **)((u8 *)master + 0x8C); if (object != 0) { if (object != 0) ob
 object = *(VObj **)((u8 *)master + 0x90); if (object != 0) { if (object != 0) object->destroy(1); }
 object = *(VObj **)((u8 *)master + 0x94); if (object != 0) { if (object != 0) object->destroy(1); }
    object = *(VObj **)((u8 *)master + 0x48);
-   if (object != 0) { ((s32 (*)(s32, void *))fn_8002F6AC)(*(s32 *)((u8 *)object + 0xC), destroyObjectWithChildren); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
+   if (object != 0) { ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)object + 0xC), destroyObjectWithChildren); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    object = *(VObj **)((u8 *)master + 0x4C);
    if (object != 0) { fn_80128670(*(s32 *)((u8 *)object + 0xC)); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    if ((u8 *)master + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)master + 0x44));

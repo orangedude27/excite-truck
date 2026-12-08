@@ -97,7 +97,7 @@ extern void *lbl_8055FA74;
 int RegisterTextureByName(int, int);
 void fn_802B9FC0(void *);
 int fn_80128668(void *);
-void fn_8002F6AC(int, void (*)(void));
+void freeArrayWithCallback(int, void (*)(void));
 extern char lbl_804BFFE8[];
 extern int lbl_804C0088[];
 extern char lbl_8055CEC8;
@@ -599,7 +599,7 @@ gc = ( ( s32 * ) glist ) [ 1 ] ;
 if ( mgr ) {
 fn_802B98D0 ( mgr ) ;
 if ( ( char * ) mgr + 4 != 0 ) {
-fn_8002F6AC ( ( ( s32 * ) mgr ) [ 4 ] , ( void ( * ) ( void ) ) fn_802B9AD4 ) ;
+freeArrayWithCallback ( ( ( s32 * ) mgr ) [ 4 ] , ( void ( * ) ( void ) ) fn_802B9AD4 ) ;
 if ( ( char * ) mgr + 4 != 0 ) {
 ( ( s32 * ) mgr ) [ 2 ] = 0 ;
 ( ( s32 * ) mgr ) [ 1 ] = 0 ;
@@ -985,7 +985,7 @@ void fn_802B9F38(void **managerSlot) {
     };
     struct RecordManager *manager = (struct RecordManager *)*managerSlot;
     /* Shuts the record manager down: frees its slot pool, destroys the record
-     * array with the MSL array helper fn_8002F6AC (__vec_delete), which runs the
+     * array with the MSL array helper freeArrayWithCallback (__vec_delete), which runs the
      * record destructor fn_802B9C9C over every record and frees the block, then
      * clears the bookkeeping, frees the manager itself and leaves *managerSlot
      * NULL.  fn_802B9D08 calls it with &lbl_8055FA74. */
@@ -993,7 +993,7 @@ void fn_802B9F38(void **managerSlot) {
         if (manager != 0) {
             fn_802B9FC0(manager);
             if ((char *)manager + 4 != 0) {
-                fn_8002F6AC((int)manager->recordArray, (void (*)(void))fn_802B9C9C);
+                freeArrayWithCallback((int)manager->recordArray, (void (*)(void))fn_802B9C9C);
                 if ((char *)manager + 4 != 0) {
                     manager->records = 0;
                     manager->nextRecord = 0;

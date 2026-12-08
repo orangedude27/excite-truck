@@ -1467,7 +1467,7 @@ extern "C" void *fn_8013E6E4(void *self) {
 #pragma pop
 extern "C" void fn_802C6CF8(s32);
 extern "C" void fn_802CAC54(s32);
-extern "C" void fn_8002F6AC(s32, void *);
+extern "C" void freeArrayWithCallback(s32, void *);
 extern "C" void *fn_8013E33C(void *, s32);
 extern "C" void *__dt__Q210JASDrumSet5TPercFv(void *, s32);
 extern "C" u8 lbl_8032CAF0[];
@@ -1505,7 +1505,7 @@ extern "C" s32 lbl_8055E1C0;
         fn_802CAC54(*(s32 *)(self+0xB0));
         obj=*(VObj **)(self+0x64);  /* the path data ... */
         if (obj != 0) {
-            fn_8002F6AC(*(s32 *)((u8 *)obj+4),(void *)fn_8013E33C);  /* ... whose groups were allocated with fn_8013E33C as their destructor */
+            freeArrayWithCallback(*(s32 *)((u8 *)obj+4),(void *)fn_8013E33C);  /* ... whose groups were allocated with fn_8013E33C as their destructor */
             *(s32 *)((u8 *)obj+4)=0;
             ((void (*)(void *))fn_80128668)(obj);
         }

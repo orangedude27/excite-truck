@@ -9,7 +9,7 @@ extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
 extern s32 fn_80296D28(s32 flipBook); /* FlipBook_release: drop one reference */
 extern s32 fn_80128668(void *);
-extern s32 fn_8002F6AC(s32, void *);
+extern s32 freeArrayWithCallback(s32, void *);
 void *fn_80297654(void *, s32);
 extern char lbl_803493C0[];
 /* FlipBookElem -- the 8-byte element fn_802971B0 builds for a "FlipBookElem"
@@ -250,7 +250,7 @@ extern char lbl_803493B4[];
                 if (allValid != 0)
                     *(float *)((u8 *)sequence + 8) = fn_8029748C(sequence);
                 else {
-                    fn_8002F6AC(*(s32 *)sequence, (void *)fn_80297654);
+                    freeArrayWithCallback(*(s32 *)sequence, (void *)fn_80297654);
                     fn_80128668(sequence);
                     sequence = 0;
                 }
@@ -292,7 +292,7 @@ void fn_802976D0(void *entry) {
 
 /* Deleting destructor for the entry holder: destroy its array of entries, then free the holder. */
 void fn_802976DC(s32 *self) {
-#define destroyObjectArray fn_8002F6AC
+#define destroyObjectArray freeArrayWithCallback
 #define destroyFlipBookEntry fn_80297654
     destroyObjectArray(*self, &destroyFlipBookEntry);
     Mem_freeObject(self);

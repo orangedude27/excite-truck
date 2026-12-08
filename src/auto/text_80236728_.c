@@ -53,7 +53,7 @@ extern int stricmp(const char *, const char *);
 extern char lbl_8034094C[];
 extern void *operatorNew(int, char *);
 extern float lbl_805636E0;
-extern void fn_8002F6AC(void *, void (*)(void));
+extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
 extern void *fn_80237968(void *, int);
 extern void *fn_80237A08(void *, int);
@@ -1002,7 +1002,7 @@ void *fn_80237FF8(void *object, int destroyFlag) {
     if (object != 0) {
         cachedResource = *(int *)((char *)object + 4);
         *(void **)object = lbl_80340970;
-        if (cachedResource != 0) fn_8002F6AC((void *)cachedResource, (void (*)(void))fn_80237A08);
+        if (cachedResource != 0) freeArrayWithCallback((void *)cachedResource, (void (*)(void))fn_80237A08);
         {
             float initial = lbl_805636E0;
             *(int *)((char *)object + 4) = 0;
@@ -1102,7 +1102,7 @@ void *fn_80238370(void *self, int deleteFlag) {
     if (self != 0) {
         ownedArray = *(int *)((char *)self + 4);
         *(void **)self = lbl_8034095C;
-        if (ownedArray != 0) fn_8002F6AC((void *)ownedArray, (void (*)(void))fn_80237968);
+        if (ownedArray != 0) freeArrayWithCallback((void *)ownedArray, (void (*)(void))fn_80237968);
         *(int *)((char *)self + 4) = 0;
         *(int *)((char *)self + 8) = 0;
         if (deleteFlag > 0) fn_80128668(self);
@@ -1224,7 +1224,7 @@ void fn_802383FC(TrailMgr *mgr) {
 #pragma pop
 extern void fn_80236960();
 extern float lbl_805636E0;
-extern void fn_8002F6AC(void *, void (*)(void));
+extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
 extern void *fn_80237968(void *, int);
 extern char lbl_8034095C[];

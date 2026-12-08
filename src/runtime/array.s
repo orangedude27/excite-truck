@@ -673,7 +673,7 @@
 # extabindex:0x0 | 0x80004994 | size: 0xC
 .obj "@eti_80004994", local
 .hidden "@eti_80004994"
-	.4byte fn_8002F6AC
+	.4byte freeArrayWithCallback
 	.4byte 0x00000080
 	.4byte "@etb_800046F8"
 .endobj "@eti_80004994"
@@ -683,7 +683,7 @@
 .balign 4
 
 # .text:0x0 | 0x8002F6AC | size: 0x80
-.fn fn_8002F6AC, global
+.fn freeArrayWithCallback, global
 /* 8002F6AC 0002B30C  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 8002F6B0 0002B310  7C 08 02 A6 */	mflr r0
 /* 8002F6B4 0002B314  2C 03 00 00 */	cmpwi r3, 0x0
@@ -720,7 +720,7 @@
 /* 8002F720 0002B380  7C 08 03 A6 */	mtlr r0
 /* 8002F724 0002B384  38 21 00 20 */	addi r1, r1, 0x20
 /* 8002F728 0002B388  4E 80 00 20 */	blr
-.endfn fn_8002F6AC
+.endfn freeArrayWithCallback
 
 
 
