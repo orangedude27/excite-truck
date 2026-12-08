@@ -972,7 +972,6 @@ extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
     *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(cfg + 0x18, lbl_80349A00, arg1);
 }
 
-#define EFFECT_DESC_DEFINED
 // Effect creation descriptor for the effect builder createParticleEffect.  clearEffectArgs
 // clears the 0x8C bytes that start at `mode`, and initEffectFromArgs copies them into
 // the new effect object verbatim (there at 0x00-0x89, i.e. 0x18 lower than
