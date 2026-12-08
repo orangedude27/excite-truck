@@ -7,7 +7,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055F9E8;
+extern void *s_globalParametersItem;
 extern int fn_8012E96C(const char *);
 extern int loadUMatArchives(const char *);
 extern int fn_8013184C(void);
@@ -29,7 +29,7 @@ extern void fn_802C6CF8(void);
 struct UMatList { void *entries; unsigned int count; };
 #define UMatArchives   lbl_804BE454 /* struct UMatList of archive managers */
 #define UMatSetList    lbl_804BE4AC /* struct UMatList of material sets */
-#define sGlobalParameters lbl_8055F9E8 /* the archive's "global_parameters" item */
+#define sGlobalParameters s_globalParametersItem /* the archive's "global_parameters" item */
 
 /* One "unified_material_set" item, filled in by fillUMatSet. */
 struct UMatSet {
@@ -134,8 +134,8 @@ extern "C" int loadUMatArchives(const char *resourcePath) {
 process_item:
     if (itemIsInclude(item) != 0) {
         loadUMatArchives(((Item *)item)->process(lbl_8055CE18));
-    } else if (itemIsGlobalParameters(item) != 0 && lbl_8055F9E8 == 0) {
-        lbl_8055F9E8 = item;
+    } else if (itemIsGlobalParameters(item) != 0 && s_globalParametersItem == 0) {
+        s_globalParametersItem = item;
     }
     index++;
 
@@ -232,8 +232,8 @@ extern "C" void fn_802B57B8(void) {
     resourcePath = (int)lbl_8034A588;
     fn_8012E96C((const char *)resourcePath);
     loadUMatArchives((const char *)resourcePath);
-    if (lbl_8055F9E8 == 0) {
-        lbl_8055F9E8 = (void *)fn_8013184C();
+    if (s_globalParametersItem == 0) {
+        s_globalParametersItem = (void *)fn_8013184C();
     }
 }
 
@@ -349,7 +349,7 @@ void *fn_802B59A4(unsigned int index) {
 }
 
 #pragma scheduling reset
-/* Returns the archive's cached "global_parameters" item (lbl_8055F9E8). */
+/* Returns the archive's cached "global_parameters" item (s_globalParametersItem). */
 void* fn_802B59CC(void) {
     return sGlobalParameters;
 }
