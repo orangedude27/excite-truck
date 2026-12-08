@@ -29,7 +29,7 @@ extern void fn_802C6CF8(void);
 struct UMatList { void *entries; unsigned int count; };
 #define UMatArchives   s_umatArchives /* struct UMatList of archive managers */
 #define UMatSetList    lbl_804BE4AC /* struct UMatList of material sets */
-#define UMatItemName   lbl_8055CE18 /* "name": the string member every UMat item carries */
+#define UMatItemName   s_nameKey /* "name": the string member every UMat item carries */
 #define UMatLoadFailed lbl_8034A53C /* "UMat: Can't load %s" */
 #define sGlobalParameters s_globalParametersItem /* the archive's "global_parameters" item */
 
@@ -95,9 +95,9 @@ extern "C" int fn_802B54CC(void *arg0) {
 extern "C" void callOneArgThunk(void (*)(void *), void *);
 extern "C" int itemIsInclude(void *);
 extern "C" int itemIsGlobalParameters(void *);
-extern const char lbl_8055CE18[];
+extern const char s_nameKey[];
 extern const char lbl_8034A53C[];
-__declspec(section ".sdata") extern const char lbl_8055CE18[];
+__declspec(section ".sdata") extern const char s_nameKey[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -135,7 +135,7 @@ extern "C" int loadUMatArchives(const char *resourcePath) {
 
 process_item:
     if (itemIsInclude(item) != 0) {
-        loadUMatArchives(((Item *)item)->process(lbl_8055CE18));
+        loadUMatArchives(((Item *)item)->process(s_nameKey));
     } else if (itemIsGlobalParameters(item) != 0 && s_globalParametersItem == 0) {
         s_globalParametersItem = item;
     }
@@ -197,7 +197,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     register int lookupResult;
     manager = (Manager *)setItem;
     labelTable = lbl_8034A510;
-    *(void **)outSet = manager->getName(lbl_8055CE18);
+    *(void **)outSet = manager->getName(s_nameKey);
     texItem = manager->getLarge(labelTable + 0x40);
     fn_802B0B20(manager, texItem);
     buildMatListFromModel(manager);
