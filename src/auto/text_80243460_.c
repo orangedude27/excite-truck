@@ -700,7 +700,6 @@ struct MenuListInputVtable {
     virtual void f22();
     virtual void f23();
 };
-#pragma cplusplus on
 /* Handle one input event for the menu list: directional events move the
  * cursor, Enter and Esc go to vtable slots f22/f23 (Esc only with text).
  * Returns 1 when the event was handled, 0 otherwise. */
