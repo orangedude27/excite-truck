@@ -577,7 +577,7 @@ extern char lbl_8033D878[];
 extern "C" void *lbl_8033E770[];
 extern char lbl_8033F768[];
 extern "C" u32 *fn_80216708(void);
-extern "C" s32 fn_80218F34(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructUiWidgetBase(void *, s32, s32, s32, s32, s32);
 extern "C" void UIStyle_drawText(s32, s32, s32, s32, s32);
 extern "C" s32 gxGetImageFrameCount(s32);
 extern "C" s32 gxDrawPictureAt(s32, s32, f32, f32, f32);
@@ -689,7 +689,7 @@ extern "C" void fn_80218EE0(void *arg0, s32 left, s32 top, s32 right, s32 bottom
 }
 
 #pragma dont_inline on
-extern "C" s32 fn_80218F34(void *object, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
+extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
     /* Construct a UI/widget object: install its vtable, initialize base fields, cache a shared object, and clear its state. */
     *(void **)object = lbl_8033FB38;
     fn_80218FEC(object, left, top, right, bottom, flags);
@@ -1024,7 +1024,7 @@ __repair_addr = (char *)((u8*)target + 0x454);
 }
 extern "C" void *fn_80219568(void *obj, s32 x, s32 y, s32 arg3, s32 arg4, s32 width, s32 height, s32 arg7) {
     /* Initialize a menu text widget: set up base bounds, vtable, and fields at 0x244-0x250. */
-    fn_80218F34(obj, x, y, x + width, y + height, arg3);
+    constructUiWidgetBase(obj, x, y, x + width, y + height, arg3);
     *(s32 *)((u8 *)obj + 0x244) = 0;
     *(void **)obj = lbl_8033FA28;
     *(s32 *)((u8 *)obj + 0x248) = 0;
@@ -1500,7 +1500,7 @@ extern "C" u8 lbl_8033F3B0[];
 extern "C" u8 lbl_8033F434[];
 /* Initialize an object: run base setup, install lbl_8033F3B0 vtable, and store the provided config fields. */
 extern "C" void *fn_8021A5B8(void *object, s32 id, u8 flagA, u8 flagB, s32 value, f32 amount) {
-    fn_80218F34(object, 0, 0, 0, 0, (s32)amount);
+    constructUiWidgetBase(object, 0, 0, 0, 0, (s32)amount);
     *(s32 *)((u8 *)object + 0x248) = id;
     *(void **)object = lbl_8033F3B0;
     *(f32 *)((u8 *)object + 0x24C) = amount;
@@ -1745,7 +1745,7 @@ extern "C" void *fn_8021AC24(void *widget, s32 x, s32 y, s32 imageId, s32 unused
     u8 *base = (u8 *)widget;
     s32 height = gxGetImageHeight(imageId);
     s32 width = gxGetImageWidth(imageId);
-    fn_80218F34(widget, x, y, x + width, y + height, 0);
+    constructUiWidgetBase(widget, x, y, x + width, y + height, 0);
     *(void **)base = lbl_8033F6E0;
     *(s32 *)(base + 0x250) = imageId;
     *(u8 *)(base + 0x244) = 0;
@@ -2364,7 +2364,7 @@ extern "C" void fn_8021BD48(void *widget, s32 textStyle) {
 
 /* Text readout widget (0x2B4 bytes), built by fn_8021CEEC (vtable lbl_8033ECB8,
  * UI layout node type 7, alloc tag lbl_8033CAE8 + 0x44C) and by fn_8021BD98
- * (vtable lbl_8033EF68).  The base widget (fn_80218F34 / fn_80219568) keeps its box
+ * (vtable lbl_8033EF68).  The base widget (constructUiWidgetBase / fn_80219568) keeps its box
  * at +0x04/+0x08 (left/top) and +0x10, the values it watches at +0x30 (stride 0x10,
  * count +0x230, added by fn_80219440), a text scroll offset at +0x244/+0x248, a draw
  * style at +0x250 and a redraw request at +0x234.  This class adds the readout
@@ -2887,7 +2887,7 @@ extern "C" void *fn_8021CA0C(void *obj, s32 x, s32 y, s32 w, s32 h, void *resour
         virtual void get_dims(s32 *, s32 *);
     };
 
-    fn_80218F34(obj, x, y, x + w, y + h, 0);
+    constructUiWidgetBase(obj, x, y, x + w, y + h, 0);
     *(void **)((u8 *)obj + 0x248) = resource;
     *(void **)obj = lbl_8033ED44;
     *(u8 *)((u8 *)obj + 0x244) = 0;
@@ -3685,7 +3685,7 @@ extern "C" void paintValueRows(u8 *self) {
 #pragma small_data on
 /* Constructs a list/option widget: builds the base UI object, sizes the option grid from the style's text height, stores the option table/index/value pointers, and registers the widget's items. */ extern "C" void *constructListWidget(void *self, s32 x, s32 y, s32 width, s32 height, void *optionTable, void *indexPtr, void *value, s32 flags) {
     // Initialize a text/option list object and register its widgets.
-    fn_80218F34(self, x, y, x + width, y + height, 0);
+    constructUiWidgetBase(self, x, y, x + width, y + height, 0);
     f32 alpha = zeroScalar;
     void *vtable = lbl_8033EA90;
     *(u8 *)((u8 *)self + 0x268) = 0;
@@ -4112,7 +4112,7 @@ extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 hei
     s32 *fields = (s32 *)self;
 
     /* Initialize a text edit control: set bounds and vtable, optionally clear the buffer, load slider/caret images, and seed its text content. */
-    fn_80218F34(self, x, y, x + width, y + height + 3, 0);
+    constructUiWidgetBase(self, x, y, x + width, y + height + 3, 0);
     *(void **)self = lbl_8033E988;
     if (clearText != 0)
         *textBuffer = 0;
@@ -4561,7 +4561,7 @@ extern "C" char lbl_8033D9BC[];
     s32 end;
     s32 count;
     s32 len;
-    fn_80218F34(self, left, top, left + width, top + height, 0);
+    constructUiWidgetBase(self, left, top, left + width, top + height, 0);
     slider->vtable = HSlider_vtable;
     slider->valuePtr = valuePtr;
     slider->minValue = minValue;
@@ -4851,7 +4851,7 @@ extern "C" void *constructValueSlider(void *self, void *bounds, s32 type, s32 st
     s32 top;
     top = *(s32 *)((u8 *)bounds + 0xC);
     left = *(s32 *)((u8 *)bounds + 8);
-    fn_80218F34(self, left, top,
+    constructUiWidgetBase(self, left, top,
                 left + *(s32 *)((u8 *)bounds + 0x14),
                 top + *(s32 *)((u8 *)bounds + 0x18), 0);
     range = maxValue - minValue;
@@ -5074,7 +5074,7 @@ extern "C" void fn_8022071C(void *widget) {
 extern "C" void *fn_80220778(void *self, s32 x, s32 y, s32 width, s32 height, s32 param244, s32 param250, s32 param254) {
     extern void *lbl_8033E668[];
     /* Initializes a slider-like UI object: sets bounds, vtable, image resources, and an initial value. */
-    fn_80218F34(self, x, y, x + width, y + height, 0);
+    constructUiWidgetBase(self, x, y, x + width, y + height, 0);
     *(s32 *)((u8 *)self + 0x244) = param244;
     *(void **)self = lbl_8033E668;
     *(s32 *)((u8 *)self + 0x250) = param250;
@@ -5325,7 +5325,7 @@ extern "C" void fn_80220E08(void *widget, s32 canvasState) {
     char *strBase = lbl_8033D878;
     s32 value = arg5;
     s32 mode = arg6;
-    fn_80218F34(arg0, arg1, arg2, arg1 + arg3, arg2 + arg4, 0);
+    constructUiWidgetBase(arg0, arg1, arg2, arg1 + arg3, arg2 + arg4, 0);
     *(void **)p = lbl_8033E770;
     if (mode == 0) {
         *(s32 *)(p + 0x248) = ((s32 (*)(void *))gxGetImageArt)(strBase + 0x150);
@@ -5931,7 +5931,7 @@ extern "C" void *fn_80222340(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
         virtual void v30();
         virtual void Init();
     };
-    fn_80218F34(arg0, arg1, arg2, arg1 + arg4, arg2 + arg5, arg3);
+    constructUiWidgetBase(arg0, arg1, arg2, arg1 + arg4, arg2 + arg5, arg3);
     *(s32 *)((u8 *)arg0 + 0x248) = arg1;
     *(void **)arg0 = lbl_8033F90C;
     *(s32 *)((u8 *)arg0 + 0x24C) = arg2;
@@ -6420,7 +6420,7 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     register f32 lastValue;
     f32 resetValue;
 
-    fn_80218F34(obj, arg1, arg2, 0, 0, 0);
+    constructUiWidgetBase(obj, arg1, arg2, 0, 0, 0);
     count = *(s32 *)(input + 8);
     *(void **)obj = lbl_8033E4DC;
     *(s32 *)(obj + 0x2CC) = data;

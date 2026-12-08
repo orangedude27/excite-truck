@@ -773,7 +773,7 @@ extern "C" s32 fn_8021CA0C(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021C97C(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7B0[];
 extern "C" s32 initTextEditWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_80218F34(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructUiWidgetBase(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80222BDC(void *, void *, s32);
 extern "C" s32 constructListWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 initPanelWidget(void *, s32, s32, s32, s32, s32, s32);
@@ -1266,7 +1266,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         }
         node = operatorNew(0x248, lbl_8055B7C8);
         if (node != 0) {
-            fn_80218F34(node, *(s32 *)((char *)arg1 + 8),
+            constructUiWidgetBase(node, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC),
                 *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14),
                 *(s32 *)((char *)arg1 + 0xC) + *(s32 *)((char *)arg1 + 0x18),
@@ -1595,7 +1595,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                     void *rec = operatorNew(0x248, lbl_8055B7C8);
                     if (rec != NULL) {
                         void *in8 = *(void **)(q + 8);
-                        fn_80218F34(rec, 0, 0, 0, 0, 0);
+                        constructUiWidgetBase(rec, 0, 0, 0, 0, 0);
                         *(void **)rec = lbl480;
                         *(void **)((u8 *)rec + 0x244) = in8;
                         *(void **)((u8 *)in8 + 0x14) = rec;
@@ -1645,7 +1645,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                     void *a8 = *(void **)(q + 8);
                     s32 aC = *(s32 *)(q + 0xC);
                     u16 a10 = (u16)*(s32 *)(q + 0x10);
-                    fn_80218F34(rec, 0, 0, 0, 0, 0);
+                    constructUiWidgetBase(rec, 0, 0, 0, 0, 0);
                     *(void **)rec = lbl590;
                     *(s32 *)((u8 *)rec + 0x24C) = aC;
                     *(void **)((u8 *)rec + 0x248) = a8;
@@ -1683,7 +1683,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                     void *rec = operatorNew(0x248, lbl_8055B7C8);
                     if (rec != NULL) {
                         void *in8 = *(void **)(q + 8);
-                        fn_80218F34(rec, 0, 0, 0, 0, 0);
+                        constructUiWidgetBase(rec, 0, 0, 0, 0, 0);
                         *(void **)rec = lbl480b;
                         *(void **)((u8 *)rec + 0x244) = in8;
                         *(void **)((u8 *)in8 + 0x14) = rec;
