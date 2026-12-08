@@ -83,9 +83,9 @@ void dispatchBgTasks(int nowMs) {
  * It has nothing to do: the hook table at gBgTaskTable sits in .bss (168 bytes =
  * an 8-byte header -- iteration flag at +0, entry count at +4 -- followed by 10
  * 16-byte entries of callback/object/name/deleted), so it is already empty when
- * the kernel start-up sequence (KERNEL_Init) calls this.  fn_80127EF8 is the
+ * the kernel start-up sequence (KERNEL_Init) calls this.  reportLeakedBgHooks is the
  * matching shut-down, which reports the hooks that were never removed. */
-void fn_80127C8C(void) {
+void initBgTasks(void) {
 
 }
 
@@ -242,23 +242,23 @@ extern char lbl_80329FE8[];
 extern char lbl_80329FC0[];
 extern char lbl_80329FA0[];
 extern void Abend_Log();
-void fn_80127EF8(void) {
-    /* Log each hook that was not freed before shutdown. */
+/* Log each hook that was not freed before shutdown. */
+void reportLeakedBgHooks(void) {
     int *hookEntry = gBgTaskTable;
-    int i;
+    int entryIndex;
 
-    for (i = 0; i < gBgTaskTable[1]; hookEntry += 4, i++) {
+    for (entryIndex = 0; entryIndex < gBgTaskTable[1]; hookEntry += 4, entryIndex++) {
         ((void (*)(const char *, ...))Abend_Log)(lbl_80329FE8, hookEntry[4]);
     }
 }
 
 /* OSAlarm callback: dispatch pending background tasks, recording the current
  * elapsed-millisecond time (KERNEL_GetTimeMs) as the last dispatch time. */
-void fn_80127F70(void* alarm) {
+void dispatchBgTasksOnAlarm(void* alarm) {
     dispatchBgTasks(KERNEL_GetTimeMs(alarm));
 }
 
-void fn_80127F94(void) {
+void dispatchBgTasksIfDue(void) {
     /* Dispatch pending background tasks when over 16 ms have elapsed since the last dispatch (gBgLastDispatchMs). */
     if (KERNEL_GetTimeMs() - gBgLastDispatchMs > 0x10)
         dispatchBgTasks();
