@@ -1821,47 +1821,47 @@ extern unsigned char lbl_804A16E8[];
 /* Fill this car's 0xA0-byte record in the global car table: copy its name from
  * the racer object, then initialise the four groups of float parameters to
  * 0/1 defaults.  Returns the destination record pointer. */
-int initCarParameters(void *car) {
-    unsigned char *dst;
-    dst = sCarTable + *(int *)((char *)car + 0x28) * 0xA0;
-    strcpy((char *)dst, *(char **)((char *)car + 0x20) + 0x234);
-    dst = sCarTable + *(int *)((char *)car + 0x28) * 0xA0;
-    *(float *)(dst + 0x28) = kInitZero;
-    *(float *)(dst + 0x24) = kInitZero;
-    *(float *)(dst + 0x20) = kInitZero;
-    *(float *)(dst + 0x34) = kInitOne;
-    *(float *)(dst + 0x30) = kInitOne;
-    *(float *)(dst + 0x2C) = kInitOne;
-    *(float *)(dst + 0x38) = kInitOne;
-    *(float *)(dst + 0x3C) = kInitOne;
-    dst = sCarTable + *(int *)((char *)car + 0x28) * 0xA0;
-    *(float *)(dst + 0x48) = kInitZero;
-    *(float *)(dst + 0x44) = kInitZero;
-    *(float *)(dst + 0x40) = kInitZero;
-    *(float *)(dst + 0x54) = kInitOne;
-    *(float *)(dst + 0x50) = kInitOne;
-    *(float *)(dst + 0x4C) = kInitOne;
-    *(float *)(dst + 0x58) = kInitOne;
-    *(float *)(dst + 0x5C) = kInitOne;
-    dst = sCarTable + *(int *)((char *)car + 0x28) * 0xA0;
-    *(float *)(dst + 0x68) = kInitZero;
-    *(float *)(dst + 0x64) = kInitZero;
-    *(float *)(dst + 0x60) = kInitZero;
-    *(float *)(dst + 0x74) = kInitOne;
-    *(float *)(dst + 0x70) = kInitOne;
-    *(float *)(dst + 0x6C) = kInitOne;
-    *(float *)(dst + 0x78) = kInitOne;
-    *(float *)(dst + 0x7C) = kInitOne;
-    dst = sCarTable + *(int *)((char *)car + 0x28) * 0xA0;
-    *(float *)(dst + 0x88) = kInitZero;
-    *(float *)(dst + 0x84) = kInitZero;
-    *(float *)(dst + 0x80) = kInitZero;
-    *(float *)(dst + 0x94) = kInitOne;
-    *(float *)(dst + 0x90) = kInitOne;
-    *(float *)(dst + 0x8C) = kInitOne;
-    *(float *)(dst + 0x98) = kInitOne;
-    *(float *)(dst + 0x9C) = kInitOne;
-    return (int)dst;
+/* Fills this car's 0xA0-byte record in the global car table: copies its name from the racer object and initialises four groups of float parameters to 0/1 defaults; returns the record pointer. */ int initCarParameters(void *racer) {
+    unsigned char *record;
+    record = sCarTable + *(int *)((char *)racer + 0x28) * 0xA0;
+    strcpy((char *)record, *(char **)((char *)racer + 0x20) + 0x234);
+    record = sCarTable + *(int *)((char *)racer + 0x28) * 0xA0;
+    *(float *)(record + 0x28) = kInitZero;
+    *(float *)(record + 0x24) = kInitZero;
+    *(float *)(record + 0x20) = kInitZero;
+    *(float *)(record + 0x34) = kInitOne;
+    *(float *)(record + 0x30) = kInitOne;
+    *(float *)(record + 0x2C) = kInitOne;
+    *(float *)(record + 0x38) = kInitOne;
+    *(float *)(record + 0x3C) = kInitOne;
+    record = sCarTable + *(int *)((char *)racer + 0x28) * 0xA0;
+    *(float *)(record + 0x48) = kInitZero;
+    *(float *)(record + 0x44) = kInitZero;
+    *(float *)(record + 0x40) = kInitZero;
+    *(float *)(record + 0x54) = kInitOne;
+    *(float *)(record + 0x50) = kInitOne;
+    *(float *)(record + 0x4C) = kInitOne;
+    *(float *)(record + 0x58) = kInitOne;
+    *(float *)(record + 0x5C) = kInitOne;
+    record = sCarTable + *(int *)((char *)racer + 0x28) * 0xA0;
+    *(float *)(record + 0x68) = kInitZero;
+    *(float *)(record + 0x64) = kInitZero;
+    *(float *)(record + 0x60) = kInitZero;
+    *(float *)(record + 0x74) = kInitOne;
+    *(float *)(record + 0x70) = kInitOne;
+    *(float *)(record + 0x6C) = kInitOne;
+    *(float *)(record + 0x78) = kInitOne;
+    *(float *)(record + 0x7C) = kInitOne;
+    record = sCarTable + *(int *)((char *)racer + 0x28) * 0xA0;
+    *(float *)(record + 0x88) = kInitZero;
+    *(float *)(record + 0x84) = kInitZero;
+    *(float *)(record + 0x80) = kInitZero;
+    *(float *)(record + 0x94) = kInitOne;
+    *(float *)(record + 0x90) = kInitOne;
+    *(float *)(record + 0x8C) = kInitOne;
+    *(float *)(record + 0x98) = kInitOne;
+    *(float *)(record + 0x9C) = kInitOne;
+    return (int)record;
 }
 
 #pragma cplusplus on
