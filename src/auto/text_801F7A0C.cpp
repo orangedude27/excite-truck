@@ -291,7 +291,7 @@ int stricmp(const char *, const char *);
           void fn_801F96A8(void *node);
               void *fn_801F93FC(void *node = 0);
         }
-extern "C" void *fn_801F981C(void *node, s32 arg);
+extern "C" void *createDynoObject(void *node, s32 arg);
 extern "C" void fn_801F9928(void *list, s32 arg);
 extern "C" void fn_801F9440(F92Node **list, F92Node *node);
 
@@ -1600,7 +1600,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
   }
 }
 
-extern "C" void *fn_801F981C(void *object, s32 flags) {
+extern "C" void *createDynoObject(void *object, s32 flags) {
     struct Lookup {
         virtual void a();
         virtual void b();
@@ -1642,7 +1642,7 @@ extern "C" void *fn_801F981C(void *object, s32 flags) {
 }
 
 #pragma dont_inline on
-/* Scans nodeList by index and applies fn_801F981C to the node named "object" (lbl_8055B36C). */
+/* Scans nodeList by index and applies createDynoObject to the node named "object" (lbl_8055B36C). */
 extern "C" void fn_801F9928(void *nodeList, s32 flags) {
     class Node {
     public:
@@ -1681,7 +1681,7 @@ extern "C" void fn_801F9928(void *nodeList, s32 flags) {
 body:
     nodeName = (char *)((Node *)node)->getName();
     if (stricmp(nodeName, (const char *)&lbl_8055B36C) == 0) {
-        fn_801F981C(node, flags);
+        createDynoObject(node, flags);
     }
     index++;
 get_cur:
