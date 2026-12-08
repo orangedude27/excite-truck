@@ -210,6 +210,9 @@ static u8* SearchParam_(u8* lineTop, u32 argNum, u8 splitter) {
     return 0;
 }
 
+/* Parse a hexadecimal number (digits 0-9, a-z, A-Z) from str through the db
+ * character reader GetCharPtr_; returns the value accumulated so far when a
+ * non-hex character is reached, or 0 if the value would overflow a u32. */
 static u32 XStrToU32_(u8 const* str) {
     u32 val = 0;
 
