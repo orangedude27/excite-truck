@@ -7,7 +7,7 @@ extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
-extern "C" void *fn_801460F8(void *, const char *, s32);
+extern "C" void *collectNamedTextEntries(void *, const char *, s32);
 extern "C" void *fn_80146204(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
 extern "C" u8 lbl_8055E208;
@@ -19,7 +19,7 @@ extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
-extern "C" void *fn_801460F8(void *, const char *, s32);
+extern "C" void *collectNamedTextEntries(void *, const char *, s32);
 extern "C" void *fn_80146204(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
 extern "C" void clearGartSetEntry(void *);
@@ -102,7 +102,7 @@ void fn_802E3AD0(s32, const char *, ...);
 }
 
 /* Table of the collection items whose name matched, as built by
-   collectNamedItems()/fn_801460F8()/fn_80146204()/buildGartSetTable(): the items live in a
+   collectNamedItems()/collectNamedTextEntries()/fn_80146204()/buildGartSetTable(): the items live in a
    block that fn_8002F37C() lays out 0x10 bytes behind data (its header), so
    releasing a table frees data - 0x10 and then the table itself. */
 struct NamedItemTable80145FEC {
@@ -848,7 +848,7 @@ extern "C" void createSaveObject(s32 arg0) {
             lbl_8055E208 = (s8)((u32)value >> 31);
         }
         *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), lbl_80559E30);
-        *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))fn_801460F8)(*(void **)(object + 0x28), lbl_80559E34);
+        *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), lbl_80559E34);
         *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))fn_80146204)(*(void **)(object + 0x28), lbl_80559E3C);
         *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
         fn_80146824(object);
@@ -917,7 +917,7 @@ extern "C" void fn_801460F4(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern "C" void *fn_801460F8(void *collection, const char *wantedName, s32 unused) {
+extern "C" void *collectNamedTextEntries(void *collection, const char *wantedName, s32 unused) {
     /* Build a table of 0x20-byte entries for collection items whose name matches wantedName. */
     extern void fn_80146200(void);
     struct Result { void *data; s32 count; s32 size; void *end; };
@@ -953,7 +953,7 @@ extern "C" void *fn_801460F8(void *collection, const char *wantedName, s32 unuse
 #pragma dont_inline reset
 #pragma pop
 
-/* Empty destructor callback passed to the array allocator fn_8002F37C by fn_801460F8 for its 0x20-byte result-table entries; the elements need no cleanup, so this does nothing (compiles to a bare 'blr'). */
+/* Empty destructor callback passed to the array allocator fn_8002F37C by collectNamedTextEntries for its 0x20-byte result-table entries; the elements need no cleanup, so this does nothing (compiles to a bare 'blr'). */
 extern "C" void fn_80146200(void) {
 
 }
