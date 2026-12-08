@@ -1226,8 +1226,8 @@ void fn_8029DDB8(void *arg0)
 {
   short *new_var2;
   unsigned char *base = (unsigned char *) arg0;
-  int rowPlus;
   int rowMinus;
+  int rowPlus;
   short *cell;
   short *dst;
   int width;

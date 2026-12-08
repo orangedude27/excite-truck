@@ -1012,44 +1012,50 @@ static void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, VIXF
 /* The SDK's setNextFrameBuffer: works out where the top and bottom blanking
    intervals of the frame buffer (and, in 3D, of the right-eye buffer) start, and
    writes the four base addresses into the shadow registers 14-21. */
-void fn_80059AD8(SomeVIStruct* HorVer, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb) {
-    u32 shifted;
-
-    calcFbbs(HorVer->bufAddr, HorVer->PanPosX, HorVer->AdjustedPanPosY, HorVer->wordPerLine, HorVer->FBMode, HorVer->AdjustedDispPosY, tfbb, bfbb);
-    if (HorVer->threeD) {
-        calcFbbs(HorVer->rbufAddr, HorVer->PanPosX, HorVer->AdjustedPanPosY, HorVer->wordPerLine, HorVer->FBMode, HorVer->AdjustedDispPosY, rtfbb, rbfbb);
-    }
-
-    if (*tfbb < 0x01000000U && *bfbb < 0x01000000U && *rtfbb < 0x01000000U && *rbfbb < 0x01000000U) {
-        shifted = 0;
-    } else {
-        shifted = 1;
-    }
-    if (shifted) {
-        *tfbb >>= 5;
-        *bfbb >>= 5;
-        *rtfbb >>= 5;
-        *rbfbb >>= 5;
-    }
-
-    regs[15] = (u16)*tfbb & 0xFFFF;
-    MARK_CHANGED(15);
-    regs[14] = (shifted << 12) | ((*tfbb >> 16) | (HorVer->xof << 8));
-    MARK_CHANGED(14);
-    regs[19] = (u16)*bfbb & 0xFFFF;
-    MARK_CHANGED(19);
-    regs[18] = (*bfbb >> 16);
-    MARK_CHANGED(18);
-    if (HorVer->threeD) {
-        regs[17] = (u16)*rtfbb & 0xFFFF;
-        MARK_CHANGED(17);
-        regs[16] = *rtfbb >> 16;
-        MARK_CHANGED(16);
-        regs[21] = (u16)*rbfbb & 0xFFFF;
-        MARK_CHANGED(21);
-        regs[20] = *rbfbb >> 16;
-        MARK_CHANGED(20);
-    }
+void fn_80059AD8(SomeVIStruct *HorVer, u32 *tfbb, u32 *bfbb, u32 *rtfbb, u32 *rbfbb)
+{
+  u32 shifted;
+  u32 temp;
+  calcFbbs(HorVer->bufAddr, HorVer->PanPosX, HorVer->AdjustedPanPosY, HorVer->wordPerLine, HorVer->FBMode, HorVer->AdjustedDispPosY, tfbb, bfbb);
+  if (HorVer->threeD)
+  {
+    calcFbbs(HorVer->rbufAddr, HorVer->PanPosX, HorVer->AdjustedPanPosY, HorVer->wordPerLine, HorVer->FBMode, HorVer->AdjustedDispPosY, rtfbb, rbfbb);
+  }
+  temp = *tfbb;
+  if ((((temp < 0x01000000U) && ((*bfbb) < 0x01000000U)) && ((*rtfbb) < 0x01000000U)) && (((*rbfbb) + 1) <= ((((0x01000000U & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF)))
+  {
+    shifted = 0;
+  }
+  else
+  {
+    shifted = 1;
+  }
+  if (shifted)
+  {
+    *tfbb >>= 5;
+    *bfbb >>= 5;
+    *rtfbb >>= 5;
+    *rbfbb >>= 5;
+  }
+  regs[15] = ((u16) (*tfbb)) & 0xFFFF;
+  MARK_CHANGED(15);
+  regs[14] = (shifted << 12) | (((*tfbb) >> 16) | (HorVer->xof << 8));
+  MARK_CHANGED(14);
+  regs[19] = ((u16) (*bfbb)) & 0xFFFF;
+  MARK_CHANGED(19);
+  regs[18] = (*bfbb) >> 16;
+  MARK_CHANGED(18);
+  if (HorVer->threeD)
+  {
+    regs[17] = ((u16) (*rtfbb)) & 0xFFFF;
+    MARK_CHANGED(17);
+    regs[16] = (*rtfbb) >> 16;
+    MARK_CHANGED(16);
+    regs[21] = ((u16) (*rbfbb)) & 0xFFFF;
+    MARK_CHANGED(21);
+    regs[20] = (*rbfbb) >> 16;
+    MARK_CHANGED(20);
+  }
 }
 
 /* Recomputes the vertical porch/blanking shadow registers (0 and 6-9) for the

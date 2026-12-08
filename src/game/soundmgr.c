@@ -191,7 +191,6 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
         i += 1;
     } while (i < 4);
     memset(object->tail94, 0, 0x84);
-    i = 0;
     object->slots[0].ptr = object->fieldC;
     object->slots[1].ptr = object->fieldC;
     object->slots[2].ptr = object->fieldC;
@@ -201,8 +200,8 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     object->slots[6].ptr = object->fieldC;
     object->slots[7].ptr = object->fieldC;
     object->slots[8].ptr = object->fieldC;
-    object->field8 = i;
-    addBgObject(object, lbl_8033BDF0, i);
+    object->field8 = 0;
+    addBgObject(object, lbl_8033BDF0, 0);
     object->field4 = ((struct Callback *)arg1)->f4();
     return arg0;
 }

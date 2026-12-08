@@ -2162,7 +2162,7 @@ void fn_801195A0(void *voices) {
 
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. fn_8011943C sets both voices' AX state, clearVoicePcmRange clears a range
-   of the buffers and fn_801199A4 re-applies their sample-range parameters.
+   of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
    The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
@@ -2294,7 +2294,7 @@ extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
 extern void fn_80119288(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
-extern s32 fn_801199A4(void *, s32);
+extern s32 applyVoiceSampleRange(void *, s32);
 
 /* Default no-op callback in the stream-player dispatch table: reports 0. */
 s32 fn_80119994(void) { return 0; }
@@ -2303,7 +2303,7 @@ s32 fn_80119994(void) { return 0; }
 s32 fn_8011999C(void) { return 0; }
 
 /* Configures a rect parameter block and applies it to the primary target (and optional secondary target) via fn_8003381C. When useMidpointLimit is non-zero, each axis limit is set to its midpoint; otherwise it is read from the target object at +0x1BC. */
-s32 fn_801199A4(void *obj, s32 useMidpointLimit) {
+s32 applyVoiceSampleRange(void *obj, s32 useMidpointLimit) {
     extern void fn_8003381C(void *, s16 *);
     s16 rect[8];
     u32 limit;
@@ -2388,11 +2388,11 @@ extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
 extern void fn_80119288(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
-extern s32 fn_801199A4(void *, s32);
+extern s32 applyVoiceSampleRange(void *, s32);
 
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. fn_8011943C sets both voices' AX state, clearVoicePcmRange clears a range
-   of the buffers and fn_801199A4 re-applies their sample-range parameters.
+   of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
    The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
@@ -2418,7 +2418,7 @@ s32 fn_80119C0C(StreamPlayer *arg0, s32 start) {
     if (start == 0 && arg0->playing != 0) {
         VoicePair *voices = &arg0->voices;
         fn_8011943C(voices, 0);
-        fn_801199A4(&self->voices, 1);
+        applyVoiceSampleRange(&self->voices, 1);
         clearVoicePcmRange(&self->voices, 0, self->voices.length);
         self->playing = 0;
     }
@@ -2550,7 +2550,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(u32 *)(ctx + 0xA8) = 0x67F8;
     *(u32 *)(ctx + 0xAC) = 0x67F8;
     ((void (*)(void *))fn_80119288)(arg0);
-    fn_801199A4(ctx + 0x7C, 1);
+    applyVoiceSampleRange(ctx + 0x7C, 1);
     buffer = (u32 *)(ctx + 0x7C);
     for (i = 0; i < *(u32 *)(ctx + 0x78); i++) {
         memset(scratch.work, 0, 0x28);
@@ -9866,5 +9866,5 @@ extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
 extern void fn_80119288(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
-extern s32 fn_801199A4(void *, s32);
+extern s32 applyVoiceSampleRange(void *, s32);
 extern void fn_8011C4A0(s32, s32, s32, s32);

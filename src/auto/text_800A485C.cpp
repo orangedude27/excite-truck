@@ -19662,7 +19662,7 @@ extern "C" void* fn_800C64DC(u32 size) {
 #undef s_hbmAllocator
 }
 
-extern "C" void fn_800CF170(void*);
+extern "C" void HomeButton_shutdownSound(void*);
 extern "C" void* lbl_804075F0[];
 extern "C" u32 lbl_8055DD90;
 
@@ -19838,7 +19838,7 @@ extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
 #pragma pop
 extern "C" void fn_800C687C(void) {
     /* Shut down the home-button sound manager, then destroy the frame heap backing its allocator. */
-    fn_800CF170(lbl_8055DD98);
+    HomeButton_shutdownSound(lbl_8055DD98);
     MEMDestroyFrmHeap(*(MEMiHeapHead **)(lbl_804075F0 + 1));
 }
 
@@ -26583,7 +26583,7 @@ extern "C" void fn_800F83D0(void);
 extern "C" void Shutdown__Q36nw4hbm3snd18SoundArchivePlayerFv(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
 extern "C" void fn_800FA350(void);
-extern "C" void fn_800CF170(void *homeButton) {
+extern "C" void HomeButton_shutdownSound(void *homeButton) {
     /* ShutdownHomeButtonSound: tear down every sound object owned by the
        home-button manager (lbl_8055DD98), then shut the nw4hbm sound system down. */
     struct HomeButtonSoundSlots {

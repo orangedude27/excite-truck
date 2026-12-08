@@ -2708,8 +2708,10 @@ void fn_8018A654(void *arg0, void *arg1) {
     void *result;
     int count;
 
-    if (*(volatile signed char *)((char *)arg1 + 0xec) != 0) {
-        result = loadCarMesh((char *)arg1 + 0xec);
+    char *p = (char *)arg1 + 0xec;
+
+    if (*(volatile signed char *)p != 0) {
+        result = loadCarMesh(p);
         *(void **)((char *)arg0 + 0x26c0) = result;
         if (*(int *)((char *)result + 0x10) > 0) {
             *(int *)((char *)arg0 + 0x26c4) = fn_801C1C1C();

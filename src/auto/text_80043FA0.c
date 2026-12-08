@@ -5820,13 +5820,11 @@ void GXSetFog(int type, GXColor color, f32 start, f32 end, f32 near, f32 far) {
 
     u32 fsel = GX_FOG_GET_FSEL(type);
     int ortho = GX_FOG_GET_PROJ(type);
-    float temp;
 
     if (ortho) {
         if (far == near || end == start) {
-            temp = 0.0f;
-            a = temp;
-            c = temp;
+            a = 0.0f;
+            c = 0.0f;
         } else {
             a = (1.0f / (end - start)) * (far - near);
             c = (1.0f / (end - start)) * (start - near);
@@ -5866,8 +5864,11 @@ void GXSetFog(int type, GXColor color, f32 start, f32 end, f32 near, f32 far) {
         GX_BP_SET_OPCODE(fogParamReg2, GX_BP_REG_FOGPARAM2);
     }
 
-    a_bits = *(u32*)&a;
     c_bits = *(u32*)&c;
+    a_bits = *(u32*)&a;
+
+    GX_BP_SET_FOGCOLOR_RGB(fogColorReg, *(u32*)&color >> 8);
+    GX_BP_SET_OPCODE(fogColorReg, GX_BP_REG_FOGCOLOR);
 
     GX_BP_SET_FOGPARAM3_C_MANT(fogParamReg3, c_bits >> 12 & 0x7FF);
     GX_BP_SET_FOGPARAM3_C_EXP(fogParamReg3, c_bits >> 23 & 0xFF);
@@ -5880,9 +5881,6 @@ void GXSetFog(int type, GXColor color, f32 start, f32 end, f32 near, f32 far) {
     GX_BP_SET_FOGPARAM0_A_EXP(fogParamReg0, a_bits >> 23 & 0xFF);
     GX_BP_SET_FOGPARAM0_A_SIGN(fogParamReg0, a_bits >> 31);
     GX_BP_SET_OPCODE(fogParamReg0, GX_BP_REG_FOGPARAM0);
-
-    GX_BP_SET_FOGCOLOR_RGB(fogColorReg, *(u32*)&color >> 8);
-    GX_BP_SET_OPCODE(fogColorReg, GX_BP_REG_FOGCOLOR);
 
     GX_BP_LOAD_REG(fogParamReg0);
     GX_BP_LOAD_REG(fogParamReg1);
