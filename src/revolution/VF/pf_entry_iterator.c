@@ -504,7 +504,7 @@ s32 VFiPFENT_ITER_IteratorInitialize(struct PF_ENT_ITER* p_iter, u32 index_start
     return err;
 }
 
-u32 VFiPFENT_ITER_IsAtLogicalEnd(struct PF_ENT_ITER* p_iter) {
+/* True if the entry iterator is past the last non-empty FAT entry; skips empty slots/sectors and reports end-of-file (1) when none remain. */ u32 VFiPFENT_ITER_IsAtLogicalEnd(struct PF_ENT_ITER* p_iter) {
     s32 err;
     u32 save_index;
     u32 save_fsindex;
