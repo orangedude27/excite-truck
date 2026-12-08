@@ -28,7 +28,7 @@ int bytesToSectors(int byteCount) {
 }
 
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Find the stream entry whose sector range [startSector, endSector) contains
  * `sector`; return its index in the entry table, or -1 if none matches. */
 int findStreamEntryBySector(int sector) {
