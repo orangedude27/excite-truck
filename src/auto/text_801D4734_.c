@@ -2180,33 +2180,33 @@ extern "C" int readTextASEParams(void *textElem, void *valueNode) {
     ValueNode *node = (ValueNode *)valueNode;
     TextAseElement *cue = (TextAseElement *)textElem;
     char *src;
-    int remaining1;
-    char *dst1;
-    int remaining2;
-    char *dst2;
+    int titleRemaining;
+    char *titleDst;
+    int textRemaining;
+    char *textDst;
 
     cue->length = node->getFloat(&lbl_8055ACB0, 5.0f);
     src = node->getString(&lbl_8055ACE8, &lbl_8055ACF0);
-    dst1 = cue->title;
-    remaining1 = 0x40;
+    titleDst = cue->title;
+    titleRemaining = 0x40;
     goto copy_title;
 count_title:
-    if (--remaining1 > 0) goto copy_title;
-    dst1[-1] = 0;
+    if (--titleRemaining > 0) goto copy_title;
+    titleDst[-1] = 0;
     goto done_title;
 copy_title:
-    if ((signed char)(*dst1++ = *src++) != 0) goto count_title;
+    if ((signed char)(*titleDst++ = *src++) != 0) goto count_title;
 done_title:
     src = node->getString(&lbl_8055ACF4, &lbl_8055ACF0);
-    dst2 = cue->text;
-    remaining2 = 0x40;
+    textDst = cue->text;
+    textRemaining = 0x40;
     goto copy_text;
 count_text:
-    if (--remaining2 > 0) goto copy_text;
-    dst2[-1] = 0;
+    if (--textRemaining > 0) goto copy_text;
+    textDst[-1] = 0;
     goto done_text;
 copy_text:
-    if ((signed char)(*dst2++ = *src++) != 0) goto count_text;
+    if ((signed char)(*textDst++ = *src++) != 0) goto count_text;
 done_text:
     cue->state = 1;
     return 1;
