@@ -230,9 +230,10 @@ extern "C" void fn_8027E908(void) {
         virtual void v4();
         virtual void v5();
     };
+    #pragma opt_propagation off
     const char *base = lbl_80347E50;
     const char *idName;
-    lbl_8055F680 = ((void *(*)(const char *))fn_80258354)(base);
+    lbl_8055F680 = ((void *(*)(void))fn_80258354)();
     ((InitObj *)lbl_8055F680)->v1(base, base+0x14, 4);
     ((InitObj *)lbl_8055F680)->v1(base+0x24, base+0x14, 3);
     ((InitObj *)lbl_8055F680)->v1(base+0x30, base+0x14, 1);
@@ -1461,8 +1462,8 @@ extern "C" int fn_802808D0(void) {
 
     index = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
     if (index >= 0) {
-        int active = 0;
         void *entry = lbl_804B3048.items[index];
+        int active = 0;
         if (*(void **)((char *)entry + 0x60) != 0) {
             if (fn_80019714() == 0 &&
                 ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
@@ -1815,7 +1816,7 @@ finish:
 #pragma pop
 static inline int fn_80281138_find(void **items, int count, void *key) {
     int i;
-    for (i = 0; i < count; ++i, ++items) {
+    for (i = 0; i < count; ++items, ++i) {
         if (*items == key)
             return i;
     }
@@ -4023,24 +4024,51 @@ int fn_802869CC(void *obj, int request) {
     return 0;
 }
 
+#pragma push
 #pragma cplusplus on
 extern "C" void fn_80286A34(void *arg0) {
-    char *base = (char *)&lbl_804B2FF8;
+    class Child {
+    public:
+        virtual void d0();
+        virtual char *f3();
+        virtual void d1(); virtual void d2(); virtual void d3();
+        virtual char *f7();
+        virtual int f8();
+        virtual int f9();
+    };
+    struct Obj { char pad[0x60]; Child *sub; };
+    struct List {
+        Obj **items;
+        int count;
+        int size() { return count; }
+    };
+    struct Span {
+        int start;
+        int end;
+        float rate;
+        unsigned char flag;
+        float pos;
+        int getCurrent() {
+            int v = (int)((float)start + pos);
+            int e = end;
+            if (v < e) e = v;
+            return e;
+        }
+    };
+    struct StatKey { char buf[0x24]; };
     char *strs = (char *)lbl_80347E50;
+    char *base = (char *)&lbl_804B2FF8;
     char *self = (char *)arg0;
-    char *st = *(char **)(self + 0x20);
+    Span *st = *(Span **)(self + 0x20);
     if (st != 0) {
         if (*(unsigned char *)(self + 0x29) == 0) {
-            int v = (int)((float)*(int *)st + *(float *)(st + 0x10));
-            int lim = *(int *)(st + 4);
-            if (v < lim) lim = v;
-            if (lim == *(int *)(st + 4)) {
+            if (st->getCurrent() == *(int *)((char *)st + 4)) {
                 *(unsigned char *)(self + 0x29) = 1;
                 ((Fn86A34Draw *)((void *(*)(void))fn_8027ED70)())->use(strs + 0x164);
             }
         } else if (*(unsigned char *)(self + 0x2A) == 0) {
             int i, off, flag;
-            for (i = 0, off = 0; i < *(int *)(self + 0x44); i++, off += 0x1e) {
+            for (i = 0, off = 0; i < *(int *)(self + 0x44); off += 0x1e, i++) {
                 if (fn_8023695C((char *)(*(int *)(self + 0x40) + off)) != 0) {
                     *(float *)(self + 0x178) = lbl_805641FC;
                     flag = 1;
@@ -4050,7 +4078,7 @@ extern "C" void fn_80286A34(void *arg0) {
             {
                 float t = *(float *)(self + 0x178) - getFrameDeltaTime();
                 float m = lbl_80564200;
-                if (!(m > t)) m = t;
+                m = (m > t) ? m : t;
                 *(float *)(self + 0x178) = m;
                 flag = (*(float *)(self + 0x178) > lbl_80558DC4[0]);
             }
@@ -4060,37 +4088,36 @@ extern "C" void fn_80286A34(void *arg0) {
                 fn_80214AF0(0x1F);
                 idx = *(int *)(self + 0x17C);
                 if (idx >= 0) {
-                    struct Fn80283E28Obj **items = *(struct Fn80283E28Obj ***)(base + 0xE0);
-                    struct Fn80283E28Obj *obj;
-                    if (idx >= 0 && idx < ((struct Fn80283E28List *)(base + 0xE0))->count && items[idx]->sub != 0)
-                        lbl_8055F698 = (void *)items[idx];
+                    Obj *obj;
+                    if (idx >= 0 && idx < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx]->sub != 0)
+                        lbl_8055F698 = (void *)((List *)(base + 0xE0))->items[idx];
                     else
                         lbl_8055F698 = 0;
-                    if (idx >= 0 && idx < ((struct Fn80283E28List *)(base + 0xE0))->count && items[idx]->sub != 0) {
-                        obj = items[idx];
+                    if (idx >= 0 && idx < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx]->sub != 0) {
+                        obj = ((List *)(base + 0xE0))->items[idx];
                         if (obj != 0) {
-                            char *s; char *d; int c; int a, b; char tmp[0x20];
-                            s = obj->sub->vt->v3(obj->sub);
+                            char *s; int c; char *d; int a, b; StatKey tmp;
+                            s = obj->sub->f3();
+                            c = 0x20;
                             d = base + 0x100;
-                            c = 0x20;
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
-                            s = obj->sub->vt->v7(obj->sub);
+                            s = obj->sub->f7();
+                            c = 0x20;
                             d = base + 0x120;
-                            c = 0x20;
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
-                            a = obj->sub->vt->v9(obj->sub);
-                            b = obj->sub->vt->v8(obj->sub);
-                            fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
-                            if (statValueIsSet(tmp) != 0) {
-                                getStatCurrentValue(tmp);
+                            a = obj->sub->f9();
+                            b = obj->sub->f8();
+                            fn_8001BE94(tmp.buf, fn_8000DA10(), 0x20507, b, a);
+                            if (statValueIsSet(tmp.buf) != 0) {
+                                getStatCurrentValue(tmp.buf);
                                 fn_80130980(base + 0x140, 0x14, 3);
                             } else {
                                 s = (char *)getLocalizedText((int)(strs + 0x7DC));
-                                d = base + 0x140;
                                 c = 0x14;
+                                d = base + 0x140;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             }
-                            lbl_8055C7E0 = obj->sub->vt->v8(obj->sub);
+                            lbl_8055C7E0 = obj->sub->f8();
                         } else {
                             base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
                         }
@@ -4099,37 +4126,36 @@ extern "C" void fn_80286A34(void *arg0) {
                     }
                 } else {
                     int idx2 = *(int *)(self + 0x24);
-                    struct Fn80283E28Obj **items = *(struct Fn80283E28Obj ***)(base + 0xE0);
-                    struct Fn80283E28Obj *obj;
-                    if (idx2 >= 0 && idx2 < ((struct Fn80283E28List *)(base + 0xE0))->count && items[idx2]->sub != 0)
-                        lbl_8055F698 = (void *)items[idx2];
+                    Obj *obj;
+                    if (idx2 >= 0 && idx2 < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx2]->sub != 0)
+                        lbl_8055F698 = (void *)((List *)(base + 0xE0))->items[idx2];
                     else
                         lbl_8055F698 = 0;
-                    if (idx2 >= 0 && idx2 < ((struct Fn80283E28List *)(base + 0xE0))->count && items[idx2]->sub != 0) {
-                        obj = items[idx2];
+                    if (idx2 >= 0 && idx2 < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx2]->sub != 0) {
+                        obj = ((List *)(base + 0xE0))->items[idx2];
                         if (obj != 0) {
-                            char *s; char *d; int c; int a, b; char tmp[0x20];
-                            s = obj->sub->vt->v3(obj->sub);
+                            char *s; int c; char *d; int a, b; StatKey tmp;
+                            s = obj->sub->f3();
+                            c = 0x20;
                             d = base + 0x100;
-                            c = 0x20;
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
-                            s = obj->sub->vt->v7(obj->sub);
+                            s = obj->sub->f7();
+                            c = 0x20;
                             d = base + 0x120;
-                            c = 0x20;
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
-                            a = obj->sub->vt->v9(obj->sub);
-                            b = obj->sub->vt->v8(obj->sub);
-                            fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
-                            if (statValueIsSet(tmp) != 0) {
-                                getStatCurrentValue(tmp);
+                            a = obj->sub->f9();
+                            b = obj->sub->f8();
+                            fn_8001BE94(tmp.buf, fn_8000DA10(), 0x20507, b, a);
+                            if (statValueIsSet(tmp.buf) != 0) {
+                                getStatCurrentValue(tmp.buf);
                                 fn_80130980(base + 0x140, 0x14, 3);
                             } else {
                                 s = (char *)getLocalizedText((int)(strs + 0x7DC));
-                                d = base + 0x140;
                                 c = 0x14;
+                                d = base + 0x140;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             }
-                            lbl_8055C7E0 = obj->sub->vt->v8(obj->sub);
+                            lbl_8055C7E0 = obj->sub->f8();
                         } else {
                             base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
                         }
@@ -4148,17 +4174,13 @@ extern "C" void fn_80286A34(void *arg0) {
         }
         if (lbl_8055F684 != 0) {
             float dt = getFrameDeltaTime();
-            char *p = *(char **)(self + 0x20);
-            int lo = *(int *)(p + 4);
+            Span *p = *(Span **)(self + 0x20);
+            int lo = p->getCurrent();
             int hi, i;
-            int v = (int)((float)*(int *)p + *(float *)(p + 0x10));
-            if (v < lo) lo = v;
-            if (lo < *(int *)(p + 4)) {
-                *(float *)(p + 0x10) += *(float *)(p + 8) * dt;
-                hi = *(int *)(p + 4);
-                v = (int)((float)*(int *)p + *(float *)(p + 0x10));
-                if (v < hi) hi = v;
-                if (*(unsigned char *)(p + 0xC) != 0) {
+            if (lo < *(int *)((char *)p + 4)) {
+                p->pos += p->rate * dt;
+                hi = p->getCurrent();
+                if (p->flag != 0) {
                     for (i = 0; i < fn_80019088(); i++) {
                         int *e = (int *)fn_80019054(i);
                         char name[0x14];
@@ -4166,15 +4188,15 @@ extern "C" void fn_80286A34(void *arg0) {
                         if (lo < e[2] && hi >= e[2]) {
                             if (((int (*)(char *, char *))stricmp)((char *)e[0], (char *)&lbl_8055C860) == 0) {
                                 char *s = (char *)getLocalizedText((int)(strs + 0xB3C));
-                                char *d = name; int c = 0x14;
+                                int c = 0x14; char *d = name;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
-                                s = (char *)e[1]; d = text; c = 0xc8;
+                                s = (char *)e[1]; c = 0xc8; d = text;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             } else if (((int (*)(char *, char *))stricmp)((char *)e[0], lbl_8055C874) == 0) {
                                 char *s = (char *)getLocalizedText((int)(strs + 0xB58));
-                                char *d = name; int c = 0x14;
+                                int c = 0x14; char *d = name;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
-                                s = (char *)e[1]; d = text; c = 0xc8;
+                                s = (char *)e[1]; c = 0xc8; d = text;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             }
                             ((void (*)(char *, char *))fn_8027ED78)(name, text);
@@ -4185,7 +4207,7 @@ extern "C" void fn_80286A34(void *arg0) {
         }
     }
 }
-#pragma cplusplus off
+#pragma pop
 extern float lbl_80558DC4[];
 extern float getFrameDeltaTime(void);
 extern void requestFade(int);
