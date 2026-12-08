@@ -301,7 +301,7 @@ extern s32 ArtSetGet();
  * when the flow returned neither "selected" nor "cancelled". */
 s32 runCupTileSelectScreen(void) {
     s32 labelText[11];
-    Obj_802470D4 obj;
+    cupTileWidget obj;
     s32 listItem[15];
     s32 menuHeader[5];
     s32 uiResult;
