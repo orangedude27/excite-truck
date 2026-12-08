@@ -659,7 +659,7 @@ void fn_80168104(void) {
     extern double mslSqrt(float);
     extern unsigned int fn_802C9994(unsigned int);
     extern unsigned int fn_802C9950(unsigned int);
-    extern void fn_802C9900(float);
+    extern void DrawList_setAlpha(float);
     extern void fn_802C9904(void);
     extern void fn_802C744C(void *, void *);
     extern unsigned char gSpinMatrixTable[];
@@ -686,7 +686,7 @@ void fn_80168104(void) {
                     unsigned int token = obj ? *(unsigned int *)(obj + 8) : (unsigned int)-1;
                     unsigned int a = fn_802C9994(token);
                     unsigned int b = fn_802C9950((((token >> 25) & 0x7F) << 24) | (((token >> 17) & 0x7F) << 16) | (((token >> 9) & 0x7F) << 8) | ((token >> 1) & 0x7F));
-                    fn_802C9900((float)(token >> 24) / scale);
+                    DrawList_setAlpha((float)(token >> 24) / scale);
                     {
                         unsigned char *out = gSpinMatrixTable + ((*(int *)record / 12) & 0xF) * 0x30;
                         *(float *)(out + 0x24) = *(float *)(record + 4);

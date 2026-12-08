@@ -855,7 +855,7 @@ extern void DrawList_copyCurrentMatrix(f32 *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern void DrawList_warnFullscreenAddUnsupported(u32);
 extern f32 *DrawList_getCurrentMatrix(void);
-extern void fn_802C9900(f32);
+extern void DrawList_setAlpha(f32);
 extern void fn_802C9904(void);
 extern void fn_802B05D8(void);
 extern s32 fn_801E85B4(void);
@@ -926,7 +926,7 @@ extern double __fabs(double);
             l.rotMtx[7] = lbl_80562E74;
             l.rotMtx[8] = cosine;
             tmp = lbl_80562E7C * *(f32 *)(entry + 0xD8);
-            fn_802C9900(lbl_80562E68 < tmp ? lbl_80562E68 : tmp);
+            DrawList_setAlpha(lbl_80562E68 < tmp ? lbl_80562E68 : tmp);
             MRModel_SetInstanceTransform(lbl_8055AFBC, l.rotMtx);
             fn_802C9904();
         }

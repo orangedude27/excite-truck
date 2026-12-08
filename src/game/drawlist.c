@@ -1106,7 +1106,7 @@ extern int fn_802CC518();
 
 void fn_802D007C(float);
 /* Tail-call wrapper: forward the alpha/brightness value to fn_802D007C, which sets the TEV color. */
-void fn_802C9900(float value) {
+void DrawList_setAlpha(float value) {
     fn_802D007C(value);
 }
 

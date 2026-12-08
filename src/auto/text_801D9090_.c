@@ -6,7 +6,7 @@ extern float lbl_80562B28;
 extern float lbl_80562B30;
 extern int lbl_8055E960;
 extern void DrawModelInstance(int);
-extern void fn_802C9900(float);
+extern void DrawList_setAlpha(float);
 extern void fn_802C9904(void);
 extern unsigned int lbl_8055AD90;
 extern const char lbl_803391EC[];
@@ -167,7 +167,9 @@ void fn_801D9120(float *out, float *values, int count, float weight)
   volatile short pad;
   float *last = (values + count) - 1;
   float value = *((values + count) - 1);
-  if ((count & 0xFFu) == (1 & 0xFFu))
+  unsigned int temp;
+  temp = count & 0xFFu;
+  if (temp == (1 & 0xFFu))
   {
     float inv = lbl_80562B28 - value;
     if (lbl_80562B28 || count)
@@ -708,14 +710,14 @@ void drawMorphMapScene(void) {
                 float firstAlpha = blend[2];
                 if (minAlpha > firstAlpha)
                     firstAlpha = minAlpha;
-                fn_802C9900(firstAlpha);
+                DrawList_setAlpha(firstAlpha);
             }
             DrawModelInstance(*omlSet->models);
             variantWeight = blend + 3;
             variantIdx = 1;
             variantOffset = 4;
             while (variantIdx < (count = omlSet->modelCount)) {
-                fn_802C9900(*variantWeight);
+                DrawList_setAlpha(*variantWeight);
                 DrawModelInstance(*(int *)((char *)omlSet->models + variantOffset));
                 ++variantWeight;
                 variantOffset += 4;

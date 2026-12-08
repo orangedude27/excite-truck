@@ -90,7 +90,7 @@ extern char lbl_803306A0[];
 extern char lbl_803306B4[];
 typedef struct { f32 f[9]; s32 w[3]; } Blk8016A438;
 extern f32 getGameTimeSeconds(void);
-extern void fn_802C9900(f32);
+extern void DrawList_setAlpha(f32);
 extern void fn_802C9904(void);
 extern void fn_802C70AC(s32, f32*, s32, s32);
 extern f32 lbl_80561960;
@@ -327,7 +327,7 @@ void fn_8016A438(void)
       scale = ((*((u8 *) (rec + 0x3C))) != 0) ? (scale) : (c60 - scale);
       if (scale > c78)
       {
-        fn_802C9900((float) scale);
+        DrawList_setAlpha((float) scale);
         blk = *((Blk8016A438 *) (rec + 0xC));
         blk.f[0] *= scale;
         blk.f[1] *= scale;

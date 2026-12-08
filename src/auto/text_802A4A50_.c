@@ -23,7 +23,7 @@ extern f32 lbl_80564860;
 extern s32 fn_801E85B4(void);
 extern int DrawList_getCurrentMatrix(void);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
-extern void fn_802C9900(f32);
+extern void DrawList_setAlpha(f32);
 extern void fn_802C9904(void);
 extern double cos(double), sin(double);
 extern double mslSqrt(double);
@@ -383,7 +383,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
         brightness = FLOAT_ONE;
         fadeBrightness = FADE_TO_BRIGHTNESS * layer->modelFade;
         brightness = (brightness < fadeBrightness) ? brightness : fadeBrightness;
-        fn_802C9900(brightness); /* model brightness */
+        DrawList_setAlpha(brightness); /* model brightness */
         MRModel_SetInstanceTransform(lbl_8055F898, modelMtx);
         fn_802C9904();
     }

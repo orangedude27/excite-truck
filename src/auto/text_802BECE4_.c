@@ -207,7 +207,7 @@ extern double cos(double);
 extern void fn_802C9648(float);
 extern void gxSetTexCoordMtxFlag(void);
 extern float sampleAlphaCurve(float, int);
-extern void fn_802C9900(float);
+extern void DrawList_setAlpha(float);
 extern void gxLoadTexMtx(void *, int);
 extern void DrawModelInstance(int);
 extern void fn_802C9904(void);
@@ -308,7 +308,7 @@ void fn_802BF160(void)
     ((volatile float *) scratch)[3] = f2;
     ((volatile float *) scratch)[5] = f0;
     ((volatile float *) scratch)[7] = f4;
-    fn_802C9900(sampleAlphaCurve(f27, (int) m6));
+    DrawList_setAlpha(sampleAlphaCurve(f27, (int) m6));
     gxLoadTexMtx(0, (int) scratch);
     fn_802C7040(lbl_8055CF6C);
     ++i;
