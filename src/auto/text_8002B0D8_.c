@@ -790,6 +790,7 @@ double x, y;
     return s * z;
 }
 #pragma opt_propagation reset
+#pragma opt_dead_assignments reset
 /* Constants of fdlibm's e_rem_pio2.c (see the reference copy in
  * src/MSL/e_rem_pio2.c); the game keeps them in .sdata2 / .rodata, so they
  * are only reachable through these labels. Aliased with macros -- the game's
