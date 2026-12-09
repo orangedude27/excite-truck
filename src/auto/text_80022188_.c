@@ -3,7 +3,7 @@
 
 extern unsigned int lbl_802ED860[];
 extern void *memAlloc(void *, unsigned int, unsigned int *);
-extern void *fn_80021F88(void *, unsigned int, unsigned int *);
+extern void *allocFromExistingBlocks(void *, unsigned int, unsigned int *);
 extern void initBlockPool(void *, void *, void *, int, void *, int);
 void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
 {
@@ -42,7 +42,7 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
       sz = (0, (*((volatile unsigned int *) ((char *)tbl + i4))) + 4);
       while (cnt >= 10)
       {
-        p29 = (unsigned char *) fn_80021F88(arg0, (cnt * sz) + 0x14, &spC);
+        p29 = (unsigned char *) allocFromExistingBlocks(arg0, (cnt * sz) + 0x14, &spC);
         if (p29 != 0)
         {
           break;
