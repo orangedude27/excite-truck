@@ -493,12 +493,12 @@ void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
 void gxCanvasBlitRect(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
                  s32 dstCanvas, s32 dstLeft, s32 dstTop) {
     u8 srcFormat = *(u8 *)srcCanvas;
-    s32 is16Bit = 0;
-    if ((s8)srcFormat != CANVAS_FORMAT_RGBA && (s8)srcFormat != CANVAS_FORMAT_NONE) is16Bit = 1;
-    if (is16Bit) {
-        is16Bit = 0;
-        if (*(s8 *)dstCanvas != CANVAS_FORMAT_RGBA && *(s8 *)dstCanvas != CANVAS_FORMAT_NONE) is16Bit = 1;
-        if (is16Bit) {
+    s32 is16BitFormat = 0;
+    if ((s8)srcFormat != CANVAS_FORMAT_RGBA && (s8)srcFormat != CANVAS_FORMAT_NONE) is16BitFormat = 1;
+    if (is16BitFormat) {
+        is16BitFormat = 0;
+        if (*(s8 *)dstCanvas != CANVAS_FORMAT_RGBA && *(s8 *)dstCanvas != CANVAS_FORMAT_NONE) is16BitFormat = 1;
+        if (is16BitFormat) {
             gxCanvasCopy16to16(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop);
             return;
         }
@@ -507,16 +507,16 @@ void gxCanvasBlitRect(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 
         gxCanvasBlitRect32(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop); /* 4-byte -> 4-byte */
         return;
     }
-    is16Bit = 0;
-    if ((s8)srcFormat != CANVAS_FORMAT_RGBA && (s8)srcFormat != CANVAS_FORMAT_NONE) is16Bit = 1;
-    if (is16Bit && (s32)*(u8 *)dstCanvas == CANVAS_FORMAT_RGBA) {
+    is16BitFormat = 0;
+    if ((s8)srcFormat != CANVAS_FORMAT_RGBA && (s8)srcFormat != CANVAS_FORMAT_NONE) is16BitFormat = 1;
+    if (is16BitFormat && (s32)*(u8 *)dstCanvas == CANVAS_FORMAT_RGBA) {
         gxCanvasCopy16to32(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop); /* 16-bit -> 4-byte */
         return;
     }
     if ((s8)srcFormat == CANVAS_FORMAT_RGBA) {
-        is16Bit = 0;
-        if (*(s8 *)dstCanvas != CANVAS_FORMAT_RGBA && *(s8 *)dstCanvas != CANVAS_FORMAT_NONE) is16Bit = 1;
-        if (is16Bit) {
+        is16BitFormat = 0;
+        if (*(s8 *)dstCanvas != CANVAS_FORMAT_RGBA && *(s8 *)dstCanvas != CANVAS_FORMAT_NONE) is16BitFormat = 1;
+        if (is16BitFormat) {
             fn_802C3F00(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop); /* 4-byte -> 16-bit */
             return;
         }
