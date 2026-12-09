@@ -278,7 +278,7 @@ extern "C" int fn_80012AB4(void *object) {
 #pragma cplusplus reset
 
 extern void fn_8022D0D8(void *arg0, int arg1);
-extern void fn_8022D0E8(void *arg0, int arg1, int arg2);
+extern void appendSuffixToStringList(void *arg0, int arg1, int arg2);
 extern int fn_80137C54(int arg0);
 extern int fn_800080E8(void *arg0);
 extern int fn_8013C9A4(void);
@@ -339,7 +339,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
   i = 0;
   do
   {
-    fn_8022D0E8(spD0, 0x100, fn_80137C54(i) + 8);
+    appendSuffixToStringList(spD0, 0x100, fn_80137C54(i) + 8);
     i++;
   }
   while (i < 4);
