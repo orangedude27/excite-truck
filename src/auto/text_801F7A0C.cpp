@@ -1872,7 +1872,7 @@ extern "C" s32 applyStaticGobActiveEvent(void *payload) {
 }
 
 extern "C" void *fn_80016544(s32);
-extern "C" s32 fn_801F9D70(void *arg0) {
+extern "C" s32 checkStageItemsEnabled(void *arg0) {
     /* Scan the 0x78-byte item list at arg0+0x20 (count at +0x3c0): if any item has type 0x50, require flag bit 4 in fn_80016544(item[+0x6c])+0xa0 and return 1 only when all such items satisfy it. */
     char *item;
     s32 allRequiredFlagsSet = 0;
@@ -1915,7 +1915,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
     staticGobListDrawLast = (void *)zero;
     staticGobIdTable = (void **)zero;
     staticGobCount = zero;
-    lbl_8055EC42 = (u8)fn_801F9D70(context);
+    lbl_8055EC42 = (u8)checkStageItemsEnabled(context);
     lbl_8055B1C8 = -0x4E20;
 
     allocated = operatorNew(4, (void *)(stringsBase + 0x3F8));
