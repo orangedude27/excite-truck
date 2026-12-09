@@ -825,7 +825,7 @@ extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void drawUITextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
+/* Format a string with vsprintf into a stack buffer, then draw it as one line of default UI text (scaled size, zero spacing, alpha 1) at the given position. */ void drawUITextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
     char textBuffer[0x200];
     va_list args;
 
