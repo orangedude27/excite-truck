@@ -360,7 +360,7 @@ extern int modPoolEvictOldestModel(int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_80202924(void) {
+void refreshModPoolAroundRequestedPos(void) {
     /* Refresh visible modpool slots around a requested position when enabled, then service the pool. */
     int nearestIndex, baseIndex, iterIndex, slotIndex;
     int *slotRecord;

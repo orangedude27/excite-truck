@@ -405,7 +405,7 @@ extern void fn_801EA400(void);
 extern void EventRunScript(void *);
 extern void updateStageDistanceAnims(void);
 extern void fn_801F4DC4(void);
-extern void fn_80202924(void);
+extern void refreshModPoolAroundRequestedPos(void);
 extern void fn_80134994(void);
 extern void fn_8000D7FC(void);
 extern void setRequestedPos(long);
@@ -492,7 +492,7 @@ void updateFrameData(void) {
         idx = GetPlayerCarIndex(0);
         setRequestedPos((idx < 8 ? (long)gCarEffectIdTable[idx] : 0) + 0x28);
     }
-    fn_80202924();
+    refreshModPoolAroundRequestedPos();
     fn_80134994();
     fn_8000D7FC();
     t1 = ((long long (*)())KERNEL_GetTimeUs)();
