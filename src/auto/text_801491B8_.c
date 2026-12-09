@@ -36,7 +36,7 @@ extern int drawEntryText();
 extern u8 *__AXGetStackHead();
 extern void formatGroupedInt(void *, s32, s32);
 extern void fn_801308F8(void *, s32, s32);
-extern u8 *fn_80130FE0(s32);
+extern u8 *getOrdinalText(s32);
 extern u8 *getLocalizedText(void *);
 extern void fn_802ADFF4(s32, s32);
 extern void fn_802AE02C(s32, s32);
@@ -592,7 +592,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     if (*(s32 *)(self + 8) == 0) return 0;
     id = *(s32 *)(params + 4);
     boundedSprintf(self + 0x2C, 0x14, lbl_80559F04, id);
-    StrCopyN80149658(self + 0x40, fn_80130FE0(id), 5);
+    StrCopyN80149658(self + 0x40, getOrdinalText(id), 5);
     if (fn_80179650() == 1) {
         boundedSprintf(buf, 0x32, msgTable + 0x30, *(s32 *)(params + 4));
         StrCopyN80149658(self + 0x1FD, getLocalizedText(buf), 0x28);

@@ -807,7 +807,7 @@ extern void fn_80014820(void *);
 extern void drawCarProgressBars(void *);
 extern void fn_8001A1F4(s32, f32, f32, f32, f32);
 extern void fn_8001DF84(s32);
-extern s32 fn_80130FE0(s32);
+extern s32 getOrdinalText(s32);
 extern s32 fn_80144F2C(void);
 extern void *fn_801B83A0(void);
 extern void fn_801D490C(void);
@@ -907,7 +907,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 setUiText(overlay->layout, base + NAME_PLACE_NUMBER, FMT_INT,
                             *(s32 *)((u8 *)gSession->standing + 0x4));
                 setUiText(overlay->layout, base + NAME_PLACE_SUFFIX, FMT_STR,
-                            fn_80130FE0(*(s32 *)((u8 *)gSession->standing + 0x4)));
+                            getOrdinalText(*(s32 *)((u8 *)gSession->standing + 0x4)));
             }
             if (gSession->hudMask & HUD_LAP) {
                 s32 lap = 1;

@@ -787,7 +787,7 @@ void fn_80130FCC(char *dst, int size, int value) {
 extern int lbl_802F8EE0[];
 extern char lbl_8032B300[];
 #pragma scheduling invalid_target
-int fn_80130FE0(int arg0) {
+int getOrdinalText(int arg0) {
     int ordinalTable[10];
     int *entry;
     int tens;
@@ -815,11 +815,11 @@ int fn_80130FE0(int arg0) {
 }
 #pragma scheduling on
 /* Format an ordinal ("21st", "3rd", ...) into buffer: "%d%s" of the number and
-   the localized ordinal suffix fn_80130FE0 gives for it.  That function's
+   the localized ordinal suffix getOrdinalText gives for it.  That function's
    strings carry the digit first ("21st"), so +1 skips down to the suffix. */
 void fn_801310B4(char *buffer, int bufferSize, int number) {
 #define ordinalFormat (&lbl_80559AF8)
-    char *suffix = (char *)fn_80130FE0(number);
+    char *suffix = (char *)getOrdinalText(number);
     boundedSprintf(buffer, bufferSize, ordinalFormat, number, suffix + 1);
 #undef ordinalFormat
 }

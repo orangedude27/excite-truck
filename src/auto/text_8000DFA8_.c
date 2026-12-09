@@ -133,7 +133,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern f32 lbl_805602C0;
 extern s32 createSoundObject(void *, s32);
 extern void fn_801310B4(void *, s32, s32);
-extern s32 fn_80130FE0(s32);
+extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
 extern f32 lbl_805602B8;
 extern f32 lbl_805602BC;
@@ -2312,7 +2312,7 @@ s32 fn_800122B4(s32 number, s32 outBuffer) {
     struct { char sp8[0x14]; volatile s32 sp1C; } frame;
 
     fn_801310B4(frame.sp8, 0x14, number);
-    frame.sp1C = fn_80130FE0(number);
+    frame.sp1C = getOrdinalText(number);
     strcpy((char *)outBuffer, frame.sp8);
     return outBuffer;
 }
@@ -2328,7 +2328,7 @@ void fn_8000F158(void) {
 }
 
 extern void fn_801310B4(void *, s32, s32);
-extern s32 fn_80130FE0(s32);
+extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
 extern f32 lbl_805602B8;
 extern f32 lbl_805602BC;
