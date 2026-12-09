@@ -7,7 +7,7 @@ extern void closeFileHandle(int *);
 extern void fn_80128658(void *);
 extern int fn_802B4FD0(void *, int *, int *);
 extern void *fn_802B51E4(int, int);
-extern int fn_802B50E8(int, int, int);
+extern int readTgaPixelData(int, int, int);
 extern void *fn_801284E8(void *, int);
 
 /* The image files this module reads and writes carry the 18-byte header of an
@@ -80,7 +80,7 @@ out:
     return result;
 }
 /* Reads a count of values from an open file into output, using 32-bit or 24-bit entries based on the header. */
-int fn_802B50E8(int unused, int output, int count) {
+int readTgaPixelData(int unused, int output, int count) {
     int result = 0;
     int fileHandle;
     char header[0x12];
@@ -130,7 +130,7 @@ void *fn_802B5240(void *path) {
     void *image = 0;
     if (fn_802B4FD0(path, &width, &height) != 0) {
         image = fn_802B51E4(width, height);
-        fn_802B50E8((int)path, *(int *)((char *)image + 8),
+        readTgaPixelData((int)path, *(int *)((char *)image + 8),
                     *(int *)image * *(int *)((char *)image + 4));
     }
     return image;
