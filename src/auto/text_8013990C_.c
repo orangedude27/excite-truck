@@ -15,7 +15,7 @@ extern __declspec(section ".data") unsigned char lbl_8042F7C0; /* the path it wa
 #define gResourcePath   lbl_8042F7C0
 #define CloseResourceTable releaseValueFile
 extern const char lbl_8032BFD8[];
-extern const char lbl_8032C018[];
+extern const char warnTooManyBoundPoints[];
 extern const char boundNameFormat[];
 extern __declspec(section ".sdata") const char boundNameFormat[];
 #pragma scheduling invalid_target
@@ -48,7 +48,7 @@ extern "C" int countBoundEntries(void *arg0) {
     }
     if (exists != 0) {
         char *name = namedObject->getName();
-        Abend_Log(lbl_8032C018, name);
+        Abend_Log(warnTooManyBoundPoints, name);
     }
     return slotIndex;
 }
