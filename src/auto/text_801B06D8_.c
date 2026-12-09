@@ -439,7 +439,7 @@ extern "C" s32 fn_801B0DF0(s32 arg0) {
 extern s32 fn_801B2F40(s32);
 extern s32 fn_801B0DF0(s32);
 #pragma cplusplus on
-extern "C" s32 reserveDeityRank(s32 slotIndex, s32 *minRank) {
+/* Reserve a deity slot's rank: fail if a player car blocks from this rank up, otherwise lower the request rank past the first player-car slot and succeed. */ extern "C" s32 reserveDeityRank(s32 slotIndex, s32 *minRank) {
     struct DeitySlot {
         virtual void d0();
         virtual void d1();
