@@ -527,7 +527,7 @@ struct Sound3D {
     unsigned char unused2cDirty; /* at 0x34 */
     unsigned char unused30Dirty; /* at 0x35 */
     unsigned char unused34Dirty; /* at 0x36 */
-    char pad37[0x44 - 0x37];
+    char name[13];               /* at 0x37 up to 12 characters of the sound's name, NUL at 0x43 */
     int handle44;                /* at 0x44 what the sound was made with; 0 = no slot */
     unsigned char muted;         /* at 0x48 the sound is to be muted */
     unsigned char playPending;   /* at 0x49 start it on the next update */
