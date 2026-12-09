@@ -540,7 +540,7 @@ s32 mat33Mul(void *, void *, s32);
 extern "C" void mat33Mul(void *, void *, void *);
 #pragma scheduling invalid_target
 /* Gets "local_frame" via vtable slot get() into a 3x4 matrix (out); on success fills from frame64 data, else writes identity. If arg is non-null, transforms the translation/rotation parts with arg and returns 1 when a frame or arg was applied. */
-extern "C" s32 fn_801F7EB0(void *out, void *self, s32 arg) {
+extern "C" s32 buildPlacementMatrix(void *out, void *self, s32 arg) {
     struct VCall {
         virtual s32 f0();
         virtual s32 f1();
@@ -735,7 +735,7 @@ struct PlacedObj {
     f32 dropHeight;       /* 0x28 height the object may drop, from "drop_height" */
     u8 forbidden;         /* 0x2C "forbidden_in_objects_file" flag */
     u8 pad2D[3];
-    f32 placement[12];    /* 0x30 3x4 placement matrix built by fn_801F7EB0 */
+    f32 placement[12];    /* 0x30 3x4 placement matrix built by buildPlacementMatrix */
     u8 hasPlacement;      /* 0x60 set when the placement came from the node */
     char model[0x10];     /* 0x61 "model" */
     u8 pad71[0x78 - 0x71];
@@ -800,7 +800,7 @@ copyModel:
             *d++ = c;
             if ((s8)c == 0) break;
         }
-        obj->hasPlacement = fn_801F7EB0(obj->placement, node, transform);
+        obj->hasPlacement = buildPlacementMatrix(obj->placement, node, transform);
         fn_801F7E20(node, obj);
         obj->forbidden = ((Node *)node)->getFlag(OBJ_KEY_FORBIDDEN, 0);
         if (((Node *)node)->getNode(OBJ_KEY_SHADOW) != 0) {
@@ -1336,7 +1336,7 @@ extern "C" void *fn_801F92AC(F92Obj *obj) {
     return obj;
 }
 #pragma scheduling on
-extern "C" s32 fn_801F7EB0(void *out, void *self, s32 arg);
+extern "C" s32 buildPlacementMatrix(void *out, void *self, s32 arg);
 extern "C" int strcmp(const char *, const char *);
 #pragma use_lmw_stmw off
 extern "C" void *fn_801F9338(void *self) {
@@ -1379,7 +1379,7 @@ extern "C" void *fn_801F9338(void *self) {
     s32 index;
 
     transform = 0;
-    if (fn_801F7EB0(frameData, self, 0) != 0) {
+    if (buildPlacementMatrix(frameData, self, 0) != 0) {
         transform = frameData;
     }
     head = 0;
