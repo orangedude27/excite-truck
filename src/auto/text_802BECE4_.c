@@ -1108,7 +1108,7 @@ extern int lbl_802FAC30[], lbl_802FAC50[];
 extern float lbl_8055CF74, lbl_80564DD8;
 extern double lbl_80564DE0;
 extern float lbl_80564E1C, lbl_80564E20, lbl_80564E24, lbl_80564E28, lbl_80564D78;
-extern void fn_802C8BD0(int), fn_802DBECC(void);
+extern void DrawList_ResetAndBeginMode2(int), fn_802DBECC(void);
 extern int CpuLight_BeginIndirectPass(int, int, int, int, float, float);
 extern void CpuLight_DrawIndexedTriangles(void *, int, void *, int), CpuLight_EndIndirectPass(void);
 extern void fn_802C03F0(void *arg0);
@@ -1305,7 +1305,7 @@ extern void fn_802C03F0(void *arg0)
   r25 = (unsigned char *) ((int) fn_80147C50(0, lbl_8055FAEC, lbl_80564D80 / f1));
   vo = *((void ***) (((char *) arg0) + 0x2C58));
   ((void (*)(void **)) ((void **) vo[0])[4])(vo);
-  fn_802C8BD0(-1);
+  DrawList_ResetAndBeginMode2(-1);
   vo = *((void ***) (((char *) arg0) + 0x2C58));
   vr = ((int (*)(void **)) ((void **) vo[0])[4])(vo);
   CpuLight_BeginIndirectPass(vr, *((int *) (((char *) arg0) + 0x2C54)), *((int *) (((char *) arg0) + 0x2C50)), (int) r25, lbl_8055CF74, lbl_80564D80 / (lbl_80564E20 * lbl_80564D78));
@@ -1369,7 +1369,7 @@ extern void fn_802C03F0(void *arg0)
     q += 6;
   }
   while (i < 4);
-  fn_802C8BD0(-1);
+  DrawList_ResetAndBeginMode2(-1);
   DrawList_SubmitTriangles(&s[96], 4, idx, 6);
   DrawList_RestoreNormalMode();
 }

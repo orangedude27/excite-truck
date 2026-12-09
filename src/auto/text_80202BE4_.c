@@ -67,7 +67,7 @@ extern u16 lbl_8055ECF0;
 extern f32 lbl_80563124, lbl_8056312C;
 extern void fn_802D3ECC(u16);
 extern void queryNearbyMapMeshes(void *, float (*)(int, int, int, short, float, float, float));
-extern s32 fn_802C8BD0(s32);
+extern s32 DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
 extern void gxEnableDstAlpha(s32);
@@ -280,7 +280,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[8].u = work[5].u;
         work[9].u = work[6].u;
         fn_80202D50((void *)&work[7].f);
-        fn_802C8BD0(lbl_8055ED00);
+        DrawList_ResetAndBeginMode2(lbl_8055ED00);
         zero = lbl_805630CC;
         one = lbl_805630D4;
         (*(f32 *)((u8 *)arg2 + 4)) = zero;
@@ -391,7 +391,7 @@ void fn_80203380(void *argp) {
     s32 count;
     u32 first, second, third, fourth;
 
-    fn_802C8BD0(-1);
+    DrawList_ResetAndBeginMode2(-1);
     data = lbl_802F9D58;
     first = *data++;
     second = data[0];
@@ -512,7 +512,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     if (arg0 != lbl_8055ED1C) {
         lbl_8055ED1C = arg0;
         DrawList_RestoreNormalMode();
-        fn_802C8BD0(lbl_8055ED1C);
+        DrawList_ResetAndBeginMode2(lbl_8055ED1C);
         fn_802D3ECC(lbl_8055ECF0);
     }
     if (((s32 (*)(s32))beginDrawListPass)(arg3 * 8) != 0) {
@@ -607,7 +607,7 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   s32 w10;
   unsigned short w11;
   lbl_8055ED1C = -1;
-  fn_802C8BD0(-1);
+  DrawList_ResetAndBeginMode2(-1);
   w0 = arg1->w[0];
   w1 = arg1->w[1];
   w2 = arg1->w[2];

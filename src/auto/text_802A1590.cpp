@@ -53,7 +53,7 @@ static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *
     }
 }
 extern "C" f32 fn_802C9A4C(f32);
-extern "C" void fn_802C8BD0(void*);
+extern "C" void DrawList_ResetAndBeginMode2(void*);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int canDrawParticles(void*);
 extern "C" void endParticleDraw(void);
@@ -2092,7 +2092,7 @@ extern "C" s32 drawParticleSystem(void *arg0) {
 
     if (*(s32 *)(system + 4) >= 1) {
         savedState = fn_802C9A4C(*(f32 *)(system + 0x64));
-        fn_802C8BD0((void *)*(s32 *)(system + 0x60));
+        DrawList_ResetAndBeginMode2((void *)*(s32 *)(system + 0x60));
         if (canDrawParticles((void *)*(s32 *)(system + 4))) {
             now = ((f32 (*)())getGameTimeSeconds)();
             minValue = lbl_80564744;

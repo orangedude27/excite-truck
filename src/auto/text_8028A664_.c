@@ -1098,7 +1098,7 @@ extern s32 getCurrentPlayerIndex(void);
 extern void *fn_801E8718(void);
 extern s32 fn_801E8758(s32);
 extern void fn_8028C11C(void *, s32 *, s32 *);
-extern void fn_802C8BD0(s32);
+extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern f32 fn_802C9A4C(f32);
 #pragma push
@@ -1130,7 +1130,7 @@ extern f32 fn_802C9A4C(f32);
 
     if (*(s32 *)(emitter + 4) > 0) {
         f32 saved = fn_802C9A4C(*(f32 *)(emitter + 0x18));
-        fn_802C8BD0(*(s32 *)(emitter + 0x14));
+        DrawList_ResetAndBeginMode2(*(s32 *)(emitter + 0x14));
         if (fn_801E8758(playerIndex) == 0)
             fn_8028C11C((void *)emitter, (s32 *)&transform, (s32 *)(emitter + playerIndex * 0x30 + 0x1C));
         else
@@ -1513,7 +1513,7 @@ void fn_8028CA70(s32 arg0) {
     extern f32 PSVECMag(f32 *);
     extern f64 cos(f32);
     extern f32 getGameTimeSeconds(void);
-    extern void fn_802C8BD0(s32);
+    extern void DrawList_ResetAndBeginMode2(s32);
     extern void fn_802C8D74(void);
     extern s32 fn_802C8DBC(s32);
     extern void fn_802C8E00();
@@ -1534,7 +1534,7 @@ void fn_8028CA70(s32 arg0) {
     long firstCount = *(s32 *)(arg0 + 4);
     if (firstCount >= 1) {
         saved = fn_802C9A4C(*(f32 *)(arg0 + 0x10));
-        fn_802C8BD0(*(s32 *)(arg0 + 0xC));
+        DrawList_ResetAndBeginMode2(*(s32 *)(arg0 + 0xC));
         temp_r3 = *(s32 *)(arg0 + 4);
         if (fn_802C8DBC((temp_r3 * 4) - temp_r3) != 0) {
             *(struct Axis *)&stack.axisX = *(struct Axis *)fn_802C9A40();

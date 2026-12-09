@@ -329,7 +329,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     extern float fltOne, lbl_80561A44, lbl_80561A4C, fltNegOne, lbl_80561A54, lbl_80561A58;
     extern double lbl_80561A60;
     extern unsigned short lbl_802F9520[];
-    extern void fn_802C8BD0(int);
+    extern void DrawList_ResetAndBeginMode2(int);
     extern void DrawList_SubmitTriangles(void *, int, void *, int);
     extern void DrawList_RestoreNormalMode(void);
     struct {
@@ -412,7 +412,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     L.s[3] = *src++;
     L.s[4] = *src++;
     L.s[5] = *src++;
-    fn_802C8BD0(*(int *)&lbl_8055E3A8);
+    DrawList_ResetAndBeginMode2(*(int *)&lbl_8055E3A8);
     DrawList_SubmitTriangles(L.e, 5, L.s, 6);
     DrawList_RestoreNormalMode();
     t = L.e[0].w; *(volatile unsigned int *)&L.e[0].w = t & 0x3FFFFFFF;
@@ -420,7 +420,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     t = L.e[3].w; *(volatile unsigned int *)&L.e[3].w = t & 0x3FFFFFFF;
     t = L.e[1].w; *(volatile unsigned int *)&L.e[1].w = t & 0x3FFFFFFF;
     t = L.e[4].w; *(volatile unsigned int *)&L.e[4].w = t & 0x3FFFFFFF;
-    fn_802C8BD0(-1);
+    DrawList_ResetAndBeginMode2(-1);
     DrawList_SubmitTriangles(L.e, 5, L.s, 6);
     DrawList_RestoreNormalMode();
 }

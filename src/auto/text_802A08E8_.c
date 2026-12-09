@@ -119,7 +119,7 @@ void fn_802A0B50(void) {
 
 extern float lbl_805646D0, lbl_805646D4, lbl_805646D8, lbl_805646DC;
 extern double lbl_805646E0;
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_SubmitTriangles(void *, int, short *, int);
 typedef struct {
@@ -172,7 +172,7 @@ void fn_802A0B54(void) {
     float f4;
     u8 *record;
     int temp;
-    fn_802C8BD0(lbl_8055CB68);
+    DrawList_ResetAndBeginMode2(lbl_8055CB68);
     scale = lbl_805646D8;
     add = lbl_805646DC;
     outer = 0;

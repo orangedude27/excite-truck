@@ -1631,7 +1631,7 @@ extern "C" s32 fn_80147070(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void fn_802C8BD0(s32);
+extern "C" void DrawList_ResetAndBeginMode2(s32);
 extern "C" s32 beginDrawListPass(s32);
 extern "C" void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
 extern "C" void DrawList_endMeshPass(void);
@@ -1644,7 +1644,7 @@ extern "C" void DrawList_RestoreNormalMode(void);
     f32 screenY;
 
     /* Draw an axis-aligned quad as four vertices (two triangles/strip) when the draw state is ready. */
-    fn_802C8BD0(texSlot);
+    DrawList_ResetAndBeginMode2(texSlot);
     if (beginDrawListPass(4) != 0) {
         screenY = fn_801452B4(y);
         fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))fn_801451DC)(mode, x), screenY, lbl_805615D4, u0, v0);
@@ -1787,7 +1787,7 @@ extern "C" void drawEntryText(void *entry) {
 #pragma scheduling on
 void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     extern s32 beginDrawListPass(s32);
-    extern void fn_802C8BD0(s32);
+    extern void DrawList_ResetAndBeginMode2(s32);
     extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
@@ -1795,7 +1795,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     f32 angle;
     register f32 tx;
     if (arg0 != 0) {
-        fn_802C8BD0(arg2);
+        DrawList_ResetAndBeginMode2(arg2);
         if (beginDrawListPass(4) != 0) {
             angle = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
             {

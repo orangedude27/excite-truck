@@ -64,7 +64,7 @@ extern "C" int fn_8029C190(void*);
 
   extern "C" int getTrackCount(void);
   extern "C" void fn_80299830(void*, int);
-  extern "C" void fn_802C8BD0(int);
+  extern "C" void DrawList_ResetAndBeginMode2(int);
   extern "C" int beginDrawListPass(int);
   extern "C" void DrawList_endMeshPass(void);
   extern "C" void DrawList_RestoreNormalMode(void);
@@ -1058,7 +1058,7 @@ extern "C" void fn_80299544(void *arg0)
 extern "C" void fn_80299628(void *arg0) {
     /* Bind draw state for arg0+0x100, then (if draw-list mode 0x14 is active) draw each of the 4
        0x40-byte slots whose +0x34 value is set, finalize drawing, and tear down draw state. */
-    fn_802C8BD0(*(int *)((char *)arg0 + 0x100));
+    DrawList_ResetAndBeginMode2(*(int *)((char *)arg0 + 0x100));
     if (beginDrawListPass(0x14) != 0) {
         void *slotPtr = arg0;
         int slotIndex = 0;
@@ -1179,7 +1179,7 @@ extern "C" void fn_80299830(void* arg0, int arg1) {
 }
 
 extern "C" void fn_80299830(void*, int);
-extern "C" void fn_802C8BD0(int);
+extern "C" void DrawList_ResetAndBeginMode2(int);
 extern "C" int beginDrawListPass(int);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
@@ -2030,13 +2030,13 @@ extern "C" int drawExhaustTorchMan(int managerPtr) {
         int rawValue = *(int *)((char *)manager + 0x1EC);
         float ratio = (float)(-rawValue) / lbl_80564618;
         float converted = ((float (*)(float))fn_802C9A4C)(ratio);
-        fn_802C8BD0(*(int *)((char *)manager + 0x1E8));
+        DrawList_ResetAndBeginMode2(*(int *)((char *)manager + 0x1E8));
         if (beginDrawListPass(totalCount * 4)) {
             drawNoteSprites(manager);
             DrawList_endMeshPass();
         }
         DrawList_RestoreNormalMode();
-        fn_802C8BD0(*(int *)((char *)manager + 0x1E4));
+        DrawList_ResetAndBeginMode2(*(int *)((char *)manager + 0x1E4));
         if (beginDrawListPass(totalCount * 8)) {
             fn_8029B824(manager);
             DrawList_endMeshPass();

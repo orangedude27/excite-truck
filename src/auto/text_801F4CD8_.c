@@ -1172,7 +1172,7 @@ void fn_801F6880(void *rawArg) {
         int rows;
     } ClothObj_801F6880;
     extern float fn_802C9A4C(float);
-    extern void fn_802C8BD0(void *);
+    extern void DrawList_ResetAndBeginMode2(void *);
     extern int beginDrawListPass(int);
     extern void fn_802C8E00(int, int, void *, float, float, float, float, float);
     extern void DrawList_endMeshPass(void);
@@ -1184,7 +1184,7 @@ void fn_801F6880(void *rawArg) {
     int i, j;
 
     saved = fn_802C9A4C(scale);
-    fn_802C8BD0(arg0->tex);
+    DrawList_ResetAndBeginMode2(arg0->tex);
     if (beginDrawListPass((arg0->rows - 1) * (arg0->cols * 2)) != 0) {
         for (i = 1; i < arg0->rows; i++) {
             for (j = 0; j < arg0->cols; j++) {

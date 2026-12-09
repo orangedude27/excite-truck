@@ -612,7 +612,7 @@ extern s32 GetPlayerCarIndex(void);
 extern void drawBoostArea(s32, s32);
 extern s32 boostAreaRecordAt(s32 *, s32);
 extern s32 boostAreaListCount(void *);
-extern void fn_802C8BD0(void *);
+extern void DrawList_ResetAndBeginMode2(void *);
 extern void DrawList_RestoreNormalMode(void);
 #pragma scheduling invalid_target
 /* Redraw every boost area into the two boost draw lists, tinted with the
@@ -626,13 +626,13 @@ void redrawBoostAreas(void) {
     if (man != 0) {
         slot = getCurrentPlayerIndex();
         man->slotArea[slot] = ((s32 (*)(s32))GetPlayerCarIndex)(slot);
-        fn_802C8BD0(man->lineList);
+        DrawList_ResetAndBeginMode2(man->lineList);
         colors = (BoostColors_801E12A4 *)((u8 *)man + slot * 0x18);
         for (i = 0; i < boostAreaListCount(&man->areas); i++) {
             drawBoostArea(boostAreaRecordAt((s32 *)&man->areas, i), colors->lineColor);
         }
         DrawList_RestoreNormalMode();
-        fn_802C8BD0(man->arrowList);
+        DrawList_ResetAndBeginMode2(man->arrowList);
         for (i = 0; i < boostAreaListCount(&man->areas); i++) {
             drawBoostArea(boostAreaRecordAt((s32 *)&man->areas, i), colors->arrowColor);
         }

@@ -74,7 +74,7 @@ void fn_8024BDFC(void* subobject) {
     __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC((char*)subobject - 0x18);
 }
 
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -129,7 +129,7 @@ void fn_8024BE04(void) {
         idx[3] = *++tbl;
         idx[4] = *++tbl;
         idx[5] = *++tbl;
-        fn_802C8BD0(h);
+        DrawList_ResetAndBeginMode2(h);
         DrawList_SubmitTriangles((float*)v, 4, idx, 6);
         DrawList_RestoreNormalMode();
         DrawList_shutdown();

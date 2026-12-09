@@ -916,7 +916,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern void fn_80144B54(void *,void *);
     extern int fn_80144DAC();
     extern void transformPoint(void *,void *,void *);
-    extern void fn_802C8BD0(int);
+    extern void DrawList_ResetAndBeginMode2(int);
     extern void DrawList_SubmitTriangles(void *,int,void *,int);
     extern void DrawList_RestoreNormalMode(void);
     unsigned int vertices[4][6];
@@ -963,7 +963,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         transformPoint(vertices[1],GXInitLightAttnA_80144B44(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);
         transformPoint(vertices[2],GXInitLightAttnA_80144B44(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
         transformPoint(vertices[3],GXInitLightAttnA_80144B44(t4,lbl_80562F64,lbl_80562F48,lbl_80562F40),matrix);
-        fn_802C8BD0(*(int *)((char *)arg0+4));
+        DrawList_ResetAndBeginMode2(*(int *)((char *)arg0+4));
         DrawList_SubmitTriangles(vertices,4,indices,6);
         DrawList_RestoreNormalMode();
         p=*(void **)((char *)p+12);

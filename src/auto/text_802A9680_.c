@@ -8,7 +8,7 @@ extern float PSVECSquareDistance(float *, float *);
 extern void beginMeshPass(int);
 extern void addMeshVertex(int, int, float, float, float, float, float);
 extern void endMeshPass(void);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern const float lbl_80564998, lbl_805649B4, lbl_805649B8, lbl_805649BC;
 extern const float lbl_805649CC, lbl_805649D0, lbl_805649D4;
@@ -54,7 +54,7 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
     w_camA24.v = (u8 *)DrawList_getCurrentMatrix() + 0x24;
     camB = DrawList_getCurrentMatrix();
     camC = DrawList_getCurrentMatrix();
-    fn_802C8BD0(arg3);
+    DrawList_ResetAndBeginMode2(arg3);
     e18 = getGameTimeSeconds();
     f31v = lbl_80564998 - (float)fn_8002EFB4(e18, lbl_80564990);
     f30v = lbl_8056499C + f31v;
@@ -148,7 +148,7 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
         s32 n;
         s32 m;
         s32 col;
-        fn_802C8BD0(arg4);
+        DrawList_ResetAndBeginMode2(arg4);
         beginDrawListPass(count * 4);
         c98b = lbl_80564998;
         lowb = (u32)colorArg & 0xFFFFFF;
@@ -254,7 +254,7 @@ void fn_802A9BFC(const void *arg0, const void *arg1, int arg2, int arg3, int arg
   }
   fraction = (farg0 - lbl_805649BC) / lbl_805649B8;
   weight = (fraction < lbl_80564998) ? (fraction) : (lbl_80564998);
-  weight = (weight < lbl_805649BC) ? (lbl_805649BC) : (weight);
+  weight = (weight > lbl_805649BC) ? (weight) : (lbl_805649BC);
   color = (((int) (lbl_805649BC + (weight * lbl_805649B4))) << 24) | 0x0FFFFFFF;
   scaleA = ((float) arg3) * lbl_805649D4;
   scaleB = ((float) arg5) * lbl_805649D4;
@@ -262,14 +262,14 @@ void fn_802A9BFC(const void *arg0, const void *arg1, int arg2, int arg3, int arg
   scaleD = ((float) arg6) * lbl_805649D4;
   fraction = PSQUATMultiply((float *) work.vecA, (float *) work.vecB) / lbl_805649D8;
   fraction = (((float) (arg6 - arg4)) * fraction) / lbl_805649DC;
-  fn_802C8BD0(arg2);
-  fn_801E4F20(4);
+  DrawList_ResetAndBeginMode2(arg2);
+  beginMeshPass(4);
   addMeshVertex(color, 0, ((float *) work.vecA)[0], ((float *) work.vecA)[1], ((float *) work.vecA)[2], scaleA, scaleD);
   addMeshVertex(color, 0, ((float *) work.vecB)[0], ((float *) work.vecB)[1], ((float *) work.vecB)[2], scaleB, scaleC);
   addMeshVertex(color, 1, ((float *) work.vecA)[0], ((float *) work.vecA)[1] + fraction, ((float *) work.vecA)[2], scaleA, scaleC);
   addMeshVertex(color, 1, ((float *) work.vecB)[0], ((float *) work.vecB)[1] + fraction, ((float *) work.vecB)[2], scaleB, scaleC);
-  fn_801E4FF4();
-  fn_802C8D74();
+  endMeshPass();
+  DrawList_RestoreNormalMode();
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset

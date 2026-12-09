@@ -15,7 +15,7 @@ extern const unsigned short lbl_802FA9B0[];
 extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void *DrawList_getCurrentMatrix(void);
 extern float DrawList_squaredDistanceToCamera(void *);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern char lbl_804B42F0[];
 extern float lbl_80564518, lbl_8056452C, lbl_80564538, lbl_8056453C, lbl_80564540;
@@ -410,7 +410,7 @@ void fn_80294ED4(void)
   temp_r3 = DrawList_getCurrentMatrix();
   spD4 = *((Vec80295 *) temp_r3);
   spC8 = *((Vec80295 *) (((unsigned char *) temp_r3) + 0xC));
-  fn_802C8BD0(lbl_8055C990);
+  DrawList_ResetAndBeginMode2(lbl_8055C990);
   temp_f29 = lbl_80564518;
   temp_f30 = lbl_8056451C;
   temp_f31 = lbl_80564540;
@@ -611,7 +611,7 @@ void fn_80294ED4(void)
   }
   while (spF0 < getTrackCount());
   DrawList_RestoreNormalMode();
-  fn_802C8BD0(lbl_8055C994);
+  DrawList_ResetAndBeginMode2(lbl_8055C994);
   temp_f29_2 = lbl_80564518;
   temp_f28_2 = lbl_8056451C;
   var_r14 = (unsigned char *) lbl_804B42F0;

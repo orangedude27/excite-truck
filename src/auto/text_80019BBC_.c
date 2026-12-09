@@ -10,7 +10,7 @@ extern void releaseArtSet(int);
 extern void fn_80128668(void *);
 extern void releaseTextureRef(int);
 extern void freeTextureSlot(int);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
 extern float PSVECDotProduct(const void *, const void *);
@@ -538,9 +538,9 @@ subtractCheck:
         *(unsigned short *)((u8 *)&frame + 0x118 + offset) = (unsigned short)(flag + 21); offset += 2;
     } while (++index < 20);
     if (*(s32 *)((u8 *)obj + 4) != -2)
-        fn_802C8BD0(*(s32 *)((u8 *)obj + 4));
+        DrawList_ResetAndBeginMode2(*(s32 *)((u8 *)obj + 4));
     else
-        fn_802C8BD0(*(s32 *)obj);
+        DrawList_ResetAndBeginMode2(*(s32 *)obj);
     DrawList_SubmitTriangles((u8 *)&frame + 0x280, 0x29, (unsigned short *)((u8 *)&frame + 0x118), 0xB4);
     DrawList_RestoreNormalMode();
     record = getCarRecord(s.resource);
@@ -901,7 +901,7 @@ extern void DrawList_saveViewport(int *, int, int, int, int);
 extern void fn_802C88CC(int);
 extern int setViewRangeEnabled(int);
 extern void DrawList_loadMatrix(float *, float, float);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern int fn_8001B754(float);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_restoreViewport(int *, int);
@@ -943,10 +943,10 @@ void bakeTrackMarkerTexture(void *obj) {
     frame.modelMtx[3] = MARKER_ZERO; frame.modelMtx[4] = MARKER_ZERO; frame.modelMtx[5] = MARKER_ONE;
     frame.modelMtx[6] = MARKER_ZERO; frame.modelMtx[7] = MARKER_NEG_ONE; frame.modelMtx[8] = MARKER_ZERO;
     DrawList_loadMatrix(frame.modelMtx, MARKER_ONE, MARKER_ZERO);
-    fn_802C8BD0(*(int *)((char *)obj + 0xC));
+    DrawList_ResetAndBeginMode2(*(int *)((char *)obj + 0xC));
     fn_8001B754(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
     ((void (*)(int))fn_8001B7B8)(0);
-    fn_802C8BD0(*(int *)((char *)obj + 8));
+    DrawList_ResetAndBeginMode2(*(int *)((char *)obj + 8));
     fn_8001B754(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
     ((void (*)(int))fn_8001B7B8)(1);
     setViewRangeEnabled(savedState); selectViewTexture(-2, 0);

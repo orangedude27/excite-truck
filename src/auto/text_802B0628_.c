@@ -19,7 +19,7 @@ extern int setViewRangeEnabled(int);
 extern void fn_802CADD0(int, int);
 extern int __AXGetStackHead_802BC30C(int);
 extern void fn_802C28C0(void);
-extern void fn_802C8BD0();
+extern void DrawList_ResetAndBeginMode2();
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802DBF00(void);
 extern void CpuLight_ResetFrameState(void);
@@ -689,9 +689,9 @@ void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
         fn_802B1B60(materialSet);
         savedState = setViewRangeEnabled(0);
         if (gDebugAltDrawPath != 0) {
-            fn_802C8BD0(*(int *)((char *)materialSet + 4));
+            DrawList_ResetAndBeginMode2(*(int *)((char *)materialSet + 4));
         } else {
-            fn_802C8BD0();
+            DrawList_ResetAndBeginMode2();
             fn_802C28C0();
         }
         fn_802B05EC();
@@ -750,7 +750,7 @@ extern double lbl_80564BF0;
 extern float lbl_804BE190[];
 extern unsigned short lbl_802FAAB0[];
 extern void fn_802C28C0(void);
-extern void fn_802C8BD0();
+extern void DrawList_ResetAndBeginMode2();
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802DC3C0(int);
 extern void CpuLight_ResetVideoState(void);
@@ -784,7 +784,7 @@ void fn_802B1758(void *arg0) {
         StackAlloc_queueVec3(1, setupA, 1);
         fn_802DAA18();
         fn_802C28C0();
-        fn_802C8BD0();
+        DrawList_ResetAndBeginMode2();
         fn_802DC3C0(v_state_a1);
 
         cache = *(void **)((char *)arg0 + 0x318);
@@ -823,7 +823,7 @@ void fn_802B1758(void *arg0) {
             StackAlloc_queueVec3(1, setupB, 1);
             fn_802DAA18();
             fn_802C28C0();
-            fn_802C8BD0();
+            DrawList_ResetAndBeginMode2();
             fn_802DC3C0(v_state_a2);
 
             {

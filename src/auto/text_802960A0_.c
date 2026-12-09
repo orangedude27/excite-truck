@@ -17,7 +17,7 @@ __declspec(section ".sdata") extern char lbl_8055C9C0[];
 extern float lbl_80564548, lbl_8056454C;
 extern unsigned short lbl_802FA9C0[6];
 extern "C" void *DrawList_getCurrentMatrix(void);
-extern "C" void fn_802C8BD0(int);
+extern "C" void DrawList_ResetAndBeginMode2(int);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" void DrawList_SubmitTriangles(void *, int, void *, int);
 #pragma push
@@ -51,7 +51,7 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
     vtx[2].u = u1; vtx[2].v = v1;
     vtx[3].u = u0; vtx[3].v = v1;
     vtx[0].color = color; vtx[1].color = color; vtx[2].color = color; vtx[3].color = color;
-    fn_802C8BD0(tex);
+    DrawList_ResetAndBeginMode2(tex);
     idx[0] = lbl_802FA9C0[0]; idx[1] = lbl_802FA9C0[1]; idx[2] = lbl_802FA9C0[2];
     idx[3] = lbl_802FA9C0[3]; idx[4] = lbl_802FA9C0[4]; idx[5] = lbl_802FA9C0[5];
     DrawList_SubmitTriangles(vtx, 4, idx, 6);

@@ -253,13 +253,17 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     float f29;
     int i;
     unsigned int ui;
+    float *temp;
 
-    *(float *)((char *)arg0 + 0xC0) = (float)fn_8002EFB4(*(float *)((char *)arg0 + 0xC0) + lbl_80564A08 * farg0, lbl_80564A10);
+    temp = (float *)((char *)arg0 + 0xC0);
+    *temp = (float)fn_8002EFB4(*temp + lbl_80564A08 * farg0, lbl_80564A10);
     if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == 0.0f && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
         float var_f4;
         float var_f3;
+        float temp2;
+        temp2 = *(float *)((char *)arg0 + 0xC8) + lbl_80564A04 * farg0;
+        var_f4 = temp2;
         *(unsigned char *)((char *)arg0 + 0xC4) = 0;
-        var_f4 = *(float *)((char *)arg0 + 0xC8) + lbl_80564A04 * farg0;
         var_f4 = (var_f4 < 1.0f) ? var_f4 : 1.0f;
         *(float *)((char *)arg0 + 0xC8) = var_f4;
         var_f3 = (*(float *)((char *)arg0 + 0xD4) - lbl_80564A18) / lbl_80564A1C;
@@ -283,10 +287,10 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         *(float *)((char *)arg0 + 0xCC) = 0.0f;
     }
     if (*(float *)((char *)arg0 + 0xCC) >= lbl_80564A24) {
-        arr[0].x = *(float *)((char *)arg1 + 0xAC);
         arr[0].y = 0.0f;
-        arr[0].z = *(float *)((char *)arg1 + 0xB4);
+        arr[0].x = *(float *)((char *)arg1 + 0xAC);
         arr[1].x = *(float *)((char *)arg1 + 0x124);
+        arr[0].z = *(float *)((char *)arg1 + 0xB4);
         arr[1].y = 0.0f;
         arr[1].z = *(float *)((char *)arg1 + 0x12C);
         {
@@ -370,8 +374,8 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                     a = *(Vec *)((char *)arg1 + 0x40);
                     b = v5C;
                     magNeg = -PSVECMag((float *)((char *)arg1 + 0x34)) * lbl_8055CC68;
-                    p10 = 1.0f * (t28 * magNeg);
                     p11 = 1.0f * ((1.0f - t28) * magNeg);
+                    p10 = 1.0f * (t28 * magNeg);
                     a.x *= p10; a.y *= p10; a.z *= p10;
                     b.x *= p11; b.y *= p11; b.z *= p11;
                     c.x = b.x + a.x; c.y = b.y + a.y; c.z = b.z + a.z;
@@ -517,7 +521,7 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
 #pragma fp_relaxed on
 void fn_802AAD5C(int arg0, int arg1, int arg2) {
     extern void fn_801E866C(int);
-    extern void fn_802C8BD0(int);
+    extern void DrawList_ResetAndBeginMode2(int);
     extern void fn_802C8DBC(int);
     extern void fn_802C8E00(unsigned int, int, float, float, float, float, float);
     extern void fn_802C8E48(void);
@@ -532,7 +536,7 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
     float temp_f31, temp_f30, temp_f29, temp_f28, temp_f27;
     register double temp_f26;
     int i, n, alpha, color;
-    fn_802C8BD0(lbl_8055CC60);
+    DrawList_ResetAndBeginMode2(lbl_8055CC60);
     fn_801E866C(-1);
     if (*(float *)((char *)arg1 + 0xCC) > lbl_80564A24) {
         fn_802C8DBC(0x10);
@@ -580,7 +584,7 @@ extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma scheduling invalid_target
 void fn_802AAF04(int arg0, int arg1, int arg2)
 {
-  extern void fn_802C8BD0(int);
+  extern void DrawList_ResetAndBeginMode2(int);
   extern void beginDrawListPass(int);
   extern void fn_802C8E00(unsigned int, int, float, float, float, float, float);
   double sp68;
@@ -662,7 +666,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
   frame.words[11] = *((unsigned int *) (data + 0x2C));
   if ((*((float *) (obj + 0xF0))) > lbl_80564A58)
   {
-    fn_802C8BD0(lbl_8055CC64);
+    DrawList_ResetAndBeginMode2(lbl_8055CC64);
     var_r28 = 0;
     sp58 = (double) (*((float *) (&frame.words[9])));
     temp_f20 = *((float *) (&frame.words[0]));

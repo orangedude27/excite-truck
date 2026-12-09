@@ -792,7 +792,7 @@ extern float randFloatInRange(float, float);
 extern float getGameTimeSeconds(void);
 extern void buildCameraBasis(float *);
 extern void fn_802C28C0(void);
-extern void fn_802C8BD0(void);
+extern void DrawList_ResetAndBeginMode2(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802DC71C(int, int);
 extern void fn_802DC8B4(void);
@@ -956,7 +956,7 @@ int fn_802B2E08(int arg0)
       while (((unsigned int) j) < 16U);
     }
     fn_802C28C0();
-    fn_802C8BD0();
+    DrawList_ResetAndBeginMode2();
     fn_802DC71C(*((int *) ((*((char **) (obj + 0xC))) + 4)), *((int *) ((*((char **) (obj + 0xC))) + 8)));
     do
     {

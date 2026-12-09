@@ -69,7 +69,7 @@ extern Unk0x18 lbl_8034F6B0[0x100];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
 extern void fn_80010B74(void);
 extern void fn_80010B7C(void);
-extern void fn_802C8BD0(s32);
+extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_80234AEC(void);
 extern void *fn_80010BEC(void *);
@@ -1142,7 +1142,7 @@ void drawGradientQuad(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s3
 #pragma pop
 /* Reset the draw list with no texture slot selected (-1) before drawing a quad. */
 void fn_80010B74(void) {
-    fn_802C8BD0(-1);
+    DrawList_ResetAndBeginMode2(-1);
 }
 
 /* Tail-call wrapper for DrawList_RestoreNormalMode: restores the

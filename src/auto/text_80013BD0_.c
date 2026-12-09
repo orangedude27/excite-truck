@@ -46,7 +46,7 @@ extern void fn_80130FCC(void *, s32, s32);
 extern void setUiText(void *, void *, ...);
 extern char lbl_80558BA4, lbl_80558BA8, lbl_80558BAC, lbl_80558BB4;
 extern f32 lbl_805603B8;
-extern void fn_802C8BD0(s32);
+extern void DrawList_ResetAndBeginMode2(s32);
 extern void beginMeshPass(s32);
 extern void addMeshVertex(s32, s32, f32, f32, f32, f32, f32);
 extern void endMeshPass(void);
@@ -1297,7 +1297,7 @@ void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c)
     p += 3;
   }
 
-  fn_802C8BD0(*((s32 *) (((u8 *) arg0) + 0x44)));
+  DrawList_ResetAndBeginMode2(*((s32 *) (((u8 *) arg0) + 0x44)));
   beginMeshPass(4);
   p = verts[0];
   for (i = 0; i < 4; i++)

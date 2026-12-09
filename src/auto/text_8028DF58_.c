@@ -12,7 +12,7 @@ extern int Abend_Panic(const char *, ...);
 #define PARTICLE_TYPE_COUNT   3
 #define PARTICLE_TYPE_UNKNOWN 3
 extern float fn_802C9A4C(float);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int fn_8028FA1C(int);
 extern char lbl_80348FD0[];
@@ -312,7 +312,7 @@ void fn_8028E240(void) {
     }
     savedState = fn_802C9A4C(lbl_80564420);
     currentSlot = *(int *)((char *)lbl_8055F740 + 0xa4);
-    fn_802C8BD0(currentSlot);
+    DrawList_ResetAndBeginMode2(currentSlot);
     entry = &lbl_804B34B0;
     base = entry;
     index = (int)(base - base);
@@ -321,7 +321,7 @@ loop:
     textureSlot = *(int *)((char *)*entry + 0xa4);
     if (textureSlot != currentSlot) {
         DrawList_RestoreNormalMode();
-        fn_802C8BD0(textureSlot);
+        DrawList_ResetAndBeginMode2(textureSlot);
         currentSlot = textureSlot;
     }
     fn_8028FA1C(*entry);
@@ -348,7 +348,7 @@ int createParticleEffect(int initData, int postArg, int resourceId) {
 }
 
 extern float fn_802C9A4C(float);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int fn_8028FA1C(int);
 extern int operatorNew(int, void *);

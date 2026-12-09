@@ -7,7 +7,7 @@ extern int fontGlyphHeight(int); /* fontHeight: a font's height byte (u8 at font
 extern int fn_802344B0(void);
 extern int fn_802346C8(void);
 extern int fn_802344C4(int);
-extern int fn_802C8BD0(int);
+extern int DrawList_ResetAndBeginMode2(int);
 extern int DrawList_RestoreNormalMode(void);
 extern int drawSolidScreenQuad(int, int, int, int, int);
 extern int lbl_8055F0D4;   /* uiFont: UI font fn_8023889C loaded, 0 until then */
@@ -170,7 +170,7 @@ void drawScreenRect(int x0, int y0, int x1, int y1, int screen) {
      * expects, then flush the draw list. */
     int halfHeight;
     int halfWidth;
-    fn_802C8BD0(-1);
+    DrawList_ResetAndBeginMode2(-1);
     halfHeight = (int)sScreenHeight / 2;
     halfWidth = (int)sScreenWidth / 2;
     drawSolidScreenQuad(x0 - halfWidth, halfHeight - y0, x1 - halfWidth, halfHeight - y1, screen);

@@ -2123,7 +2123,7 @@ extern "C" s32 fn_8013FD20(const void *arg0, s32 index) {
     return result;
 }
 
-extern "C" void fn_802C8BD0(s32);
+extern "C" void DrawList_ResetAndBeginMode2(s32);
 extern "C" s32 beginDrawListPass(s32);
 extern "C" void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
 extern "C" void DrawList_endMeshPass(void);
@@ -2150,7 +2150,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         void *node;
         f32 x, y, h, w;
         s32 tex;
-        fn_802C8BD0(*(s32 *)(a + 0xA0));
+        DrawList_ResetAndBeginMode2(*(s32 *)(a + 0xA0));
         if (beginDrawListPass(0x10) == 0) return;
         node = ((VStr *)*(void **)(a + 0x54))->get(base + 0x464);
         x = fn_8013EFB0(*(f32 *)((char *)node + 4));

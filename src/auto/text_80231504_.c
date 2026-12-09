@@ -1847,7 +1847,7 @@ s32 fn_80234654(void) {
 extern s32 fn_8002B1D8(const char *, const char *, s32);
 extern f32 getPictureWidth(s32, s32);
 extern f32 getPictureHeight(s32, s32);
-extern void fn_802C8BD0(s32);
+extern void DrawList_ResetAndBeginMode2(s32);
 #pragma cplusplus reset
 #pragma push
 #pragma processor 750
@@ -1900,7 +1900,7 @@ void fn_802346C8(void)
     object = (u8 *) lbl_8055F058;
   }
 
-  fn_802C8BD0(*((s32 *) object));
+  DrawList_ResetAndBeginMode2(*((s32 *) object));
   totalChars = fn_80234654();
   totalChars <<= 2;
   if ((totalChars > 0) && (beginDrawListPass(totalChars) != 0))

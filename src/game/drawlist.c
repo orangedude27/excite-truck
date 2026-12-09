@@ -560,7 +560,7 @@ void DrawList_setupMode2(void) {
  * then run the mode-2 draw-list setup: select texture slot `texSlot` and set
  * the draw mode to 2. Like fn_802C8B98, but resets to the default instead of
  * applying a queued draw record first. */
-/* Resets GX material/vertex state to its default (fn_802C7758), then runs mode-2 draw-list setup on texSlot. Like fn_802C8B98, but resets to the default instead of applying a queued draw record first. */ void fn_802C8BD0(int texSlot) {
+/* Resets GX material/vertex state to its default (fn_802C7758), then runs mode-2 draw-list setup on texSlot. Like fn_802C8B98, but resets to the default instead of applying a queued draw record first. */ void DrawList_ResetAndBeginMode2(int texSlot) {
     fn_802C7758(texSlot);
     ((void (*)(int))DrawList_setupMode2)(texSlot);
 }
@@ -580,7 +580,7 @@ void fn_802C8C04(int texSlot) {
     sDrawListMatrixSaved = 1;
     fn_802C89E8(orthoMtx);
     DrawList_loadMatrix((unsigned int *)orthoMtx);
-    ((void (*)(int))fn_802C8BD0)(texSlot);
+    ((void (*)(int))DrawList_ResetAndBeginMode2)(texSlot);
 }
 
 #pragma use_lmw_stmw off
@@ -594,7 +594,7 @@ void fn_802C8C04(int texSlot) {
     sDrawListMatrixSaved = 1;
     fn_802C88FC(projMtx);
     DrawList_loadMatrix((unsigned int *)projMtx);
-    ((void (*)(int))fn_802C8BD0)(texSlot);
+    ((void (*)(int))DrawList_ResetAndBeginMode2)(texSlot);
 }
 
 #pragma dont_inline on

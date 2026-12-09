@@ -11,7 +11,7 @@ extern float s_floatEpsilon[];
 
 extern float lbl_80562CF4, lbl_80562CF8, lbl_80562CFC, lbl_80562D00, lbl_80562D04, lbl_80562D28;
 extern int beginDrawListPass(int);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802C8E00(int, int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
@@ -90,7 +90,7 @@ void fn_801E370C(const float *arg0, int arg1, int arg2)
   float c;
   float half;
   int i;
-  fn_802C8BD0(lbl_8055EA6C);
+  DrawList_ResetAndBeginMode2(lbl_8055EA6C);
   if (beginDrawListPass(0x11) != 0)
   {
     out = outbuf;
@@ -268,7 +268,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     extern void fn_801E3640(void *, float *);
     extern int fn_801E36F0(int);
     extern unsigned short lbl_802F99E8[];
-    extern void fn_802C8BD0(int);
+    extern void DrawList_ResetAndBeginMode2(int);
     extern void DrawList_SubmitTriangles(void *, int, void *, int);
     extern void DrawList_RestoreNormalMode(void);
     extern void DrawList_resetAlpha(void);
@@ -340,7 +340,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
             frame[i] = *up++;
         }
     }
-    fn_802C8BD0(lbl_8055EA6C);
+    DrawList_ResetAndBeginMode2(lbl_8055EA6C);
     DrawList_SubmitTriangles(pts, 5, frame, 6);
     DrawList_RestoreNormalMode();
     DrawList_resetAlpha();
@@ -509,7 +509,7 @@ void fn_801E41E0(void *arg0, char arg1, float farg0)
   ((TrailPt *) ((void *) local.points))[2].x += matrix[0] * sideNegative;
   ((TrailPt *) ((void *) local.points))[2].y += matrix[1] * sideNegative;
   ((TrailPt *) ((void *) local.points))[2].z += matrix[2] * sideNegative;
-  fn_802C8BD0(lbl_8055EA6C);
+  DrawList_ResetAndBeginMode2(lbl_8055EA6C);
   DrawList_SubmitTriangles((void *) local.points, 3, (void *) local.frame, 3);
   DrawList_RestoreNormalMode();
   DrawList_resetAlpha();

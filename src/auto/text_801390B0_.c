@@ -86,7 +86,7 @@ extern void *fn_801E8718(long);
 extern double mslSqrt(float x);
 extern float PSVECMag(void *);
 extern int fn_801B8570(int);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern int beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
@@ -140,7 +140,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
         v[27] = ez;
         v[28] = *(float *)(ip + 0x28);
         v[29] = *(float *)(ip + 0x2C);
-        fn_802C8BD0(arg1);
+        DrawList_ResetAndBeginMode2(arg1);
         if (beginDrawListPass(0x20) != 0) {
             f31 = lbl_80561408;
             f30 = lbl_80561404;

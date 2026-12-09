@@ -14,7 +14,7 @@ extern f32 PSVECMag(f32 *);
 extern s32 fn_80287B5C(s32);
 extern f32 randFloatBetween(f32, f32);
 extern s32 fn_8028E584();
-extern void fn_802C8BD0(s32);
+extern void DrawList_ResetAndBeginMode2(s32);
 extern s32 canDrawParticles(s32);
 extern void endParticleDraw(void);
 extern void drawBillboardParticle(void *, s32, f32, double, double, double);
@@ -1998,7 +1998,7 @@ s32 drawSnowQuadBillboards(s32 arg0)
       savedRate = fn_802C9A4C(emitter->rate);
     }
     while (0);
-    fn_802C8BD0(emitter->drawState);
+    DrawList_ResetAndBeginMode2(emitter->drawState);
     if (canDrawParticles(emitter->pointCount) != 0)
     {
       radius = emitter->radius;

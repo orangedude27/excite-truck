@@ -1991,7 +1991,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     extern void fn_802ABFF8(int, float);
     extern void fn_802ABE50(void);
     extern void fn_802AC070(void);
-    extern void fn_802C8BD0(int);
+    extern void DrawList_ResetAndBeginMode2(int);
     extern void fn_802C8DB8(void *, int, void *, int);
     extern void fn_802C8D74(void);
     extern double cos(double), sin(double);
@@ -2070,7 +2070,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
         p[5]=c; p[6]=c; p[7]=b; p[8]=b+2;
         for (j=0; j<9; j++) if (p[j] > 300) p[j] -= 300;
     }
-    fn_802C8BD0(*(int *)((char *)arg0 + 0xe8));
+    DrawList_ResetAndBeginMode2(*(int *)((char *)arg0 + 0xe8));
     fn_802C8DB8(vertices, 301, indices, 1350);
     fn_802C8D74();
 }

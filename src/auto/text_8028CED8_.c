@@ -10,7 +10,7 @@ extern float lbl_8055F710, lbl_805643E8, lbl_805643EC;
 extern float GetPlayerSpeed(int);
 extern float fn_802C9A4C(float);
 extern void fn_802C9648(float);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern int fn_801E5370(int, int, float);
 extern void fn_8028D7C0(int);
 extern void fn_801E58FC(void);
@@ -97,7 +97,7 @@ void fn_8028CFB0(void) {
         scale = lbl_805643EC;
         for (i = 0; i < *(volatile int *)&sSkidHandlerCount; i++) {
             if (entry[6] > 1) {
-                fn_802C8BD0(entry[0]);
+                DrawList_ResetAndBeginMode2(entry[0]);
                 if (fn_801E5370(entry[6], 4, scale * GetPlayerSpeed(-1)) != 0) {
                     fn_8028D7C0(i);
                     fn_801E58FC();

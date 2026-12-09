@@ -73,7 +73,7 @@ typedef struct RoadObject {
 #define Mem_freeObject      fn_80128668
 #define Mem_freeArray       freeNewArrayBlock
 extern int lbl_802FAB40[];
-extern void fn_802C21B8(void), fn_802C28C0(void), fn_802C8BD0(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
+extern void fn_802C21B8(void), fn_802C28C0(void), DrawList_ResetAndBeginMode2(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
 extern void fn_802CADD0(int,int), gxLoadTexMtx(int,void*,...);
 extern void drawCpuLightIndexedMode0(int,int,void*,int), drawCpuLightIndexedMode1(int,int,void*,int);
 int fn_8012C33C(void);
@@ -1824,7 +1824,7 @@ unsigned int fn_802BB0FC(int a, int b)
 
       case 1:
       {
-        fn_802C8BD0();
+        DrawList_ResetAndBeginMode2();
         fn_802DC130();
         node = entry->nodes;
         while (node)
@@ -1862,7 +1862,7 @@ unsigned int fn_802BB0FC(int a, int b)
       case 2:
       {
         fn_802C28C0();
-        fn_802C8BD0();
+        DrawList_ResetAndBeginMode2();
         fn_802DC278();
         fn_802CADD0(entry->state, 1);
         fn_802CADD0(((int (*)(void)) fn_802C21B8)(), 2);
@@ -1934,7 +1934,7 @@ void fn_802BB3B8(int a, int b) {
         if (!node) continue;
         if (entry->state == -2) goto clear_nodes;
         switch (node->type) { case 0: case 1: {
-            fn_802C8BD0(); fn_802DC130();
+            DrawList_ResetAndBeginMode2(); fn_802DC130();
             node = entry->nodes;
             while (node) {
                 if (node->batches) {
@@ -1957,7 +1957,7 @@ void fn_802BB3B8(int a, int b) {
             }
             fn_802DC134(); DrawList_RestoreNormalMode();
         break; } case 2: {
-            fn_802C28C0(); fn_802C8BD0(); fn_802DC278();
+            fn_802C28C0(); DrawList_ResetAndBeginMode2(); fn_802DC278();
             fn_802CADD0(entry->state,1);
             fn_802CADD0(((int (*)(void))fn_802C21B8)(),2);
             matrix = *(RenderMatrix *)lbl_802FAB40;

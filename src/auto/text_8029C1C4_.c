@@ -1,6 +1,6 @@
 __declspec(section ".data") extern float s_floatEpsilon;
 extern void *DrawList_getCurrentMatrix(void);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern int beginDrawListPass(int);
 extern void fn_802C8E00(int, unsigned int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
@@ -1008,7 +1008,7 @@ void fn_8029D644(void *arg0)
     *((float *) (((char *) arg0) + 0x68)) = *((float *) (result + 0x28));
     *((float *) (((char *) arg0) + 0x6C)) = *((float *) (result + 0x2C));
   }
-  fn_802C8BD0(*((int *) (((char *) arg0) + 0x74)));
+  DrawList_ResetAndBeginMode2(*((int *) (((char *) arg0) + 0x74)));
   if (beginDrawListPass(count) != 0)
   {
     other = *((char **) (((char *) arg0) + 0x70));
@@ -1614,7 +1614,7 @@ void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888(void *s
 }
 
 extern void *DrawList_getCurrentMatrix(void);
-extern void fn_802C8BD0(int);
+extern void DrawList_ResetAndBeginMode2(int);
 extern int beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
@@ -1634,7 +1634,7 @@ void fn_8029E8E0(float *arg0, int arg1) {
     float cx, cy, cz;
     int i;
     int a, b;
-    fn_802C8BD0(*(int *)((char *)arg0 + 0x40));
+    DrawList_ResetAndBeginMode2(*(int *)((char *)arg0 + 0x40));
     if (beginDrawListPass(4) != 0) {
         struct ReverseVec3 *view;
         view = (struct ReverseVec3 *)((char *)DrawList_getCurrentMatrix() + 0x24);
