@@ -59,7 +59,7 @@ long fn_8027C788(void *);
 long *fn_8027C120(long, long);
 long fn_8027C8B0(void);
 void Abend_Panic(char *, long);
-extern unsigned char lbl_8055F650;
+extern unsigned char gEventPathInitialized;
 long fn_80019B3C(void);
 extern char lbl_80347A5C[];
 extern char lbl_8055C758;
@@ -559,7 +559,7 @@ void initPlayerGroupEventEntries(void) {
         playerBase += 0x3B10;
         playerIndex++;
     } while (playerIndex < 4);
-    lbl_8055F650 = 1;
+    gEventPathInitialized = 1;
     currentMode = fn_80012810();
     if (savedMode != currentMode) {
         if (currentMode != 0x134)
@@ -585,7 +585,7 @@ void fn_8027B77C(void) {
     char *slot;
     unsigned int groupIndex;
     unsigned int slotIndex;
-    if (fn_80019B3C() == 0 || lbl_8055F650 != 0) {
+    if (fn_80019B3C() == 0 || gEventPathInitialized != 0) {
         groupBase = gEventPathGroups;
         groupIndex = 0;
         do {
@@ -610,7 +610,7 @@ void fn_8027B77C(void) {
             groupIndex++;
             groupBase += PLAYER_GROUP_SIZE;
         } while (groupIndex < PLAYER_GROUP_COUNT);
-        lbl_8055F650 = 0;
+        gEventPathInitialized = 0;
     }
 #undef PLAYER_GROUP_COUNT
 #undef PLAYER_GROUP_SIZE
