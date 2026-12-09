@@ -1257,7 +1257,7 @@ extern "C" int showCreditsPage(void *valueList) {
 extern char lbl_8055C4A8[4];
 extern void fn_80236954(void *queue);
 /* Start the "fade_in" trail: activate its named table entry and clear its group. */
-void fn_802658FC(void) {
+void startFadeInTrail(void) {
     fn_80236954(lbl_8055C4A8);
 }
 
@@ -1276,7 +1276,7 @@ extern int lbl_80498F58[5];
 extern int lbl_802FA73C[5];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055BAB8[];
-extern void fn_802658FC(void);
+extern void startFadeInTrail(void);
 extern void fn_80265904(void);
 #pragma push
 #pragma use_lmw_stmw off
@@ -1304,7 +1304,7 @@ void startFadeIn(void)
 
   menu.entries[0].label = (void *)lbl_8055BAC0;
   menu.entries[0].type = 8;
-  menu.entries[0].value = (void *)fn_802658FC;
+  menu.entries[0].value = (void *)startFadeInTrail;
   menu.entries[0].flags = 0;
   menu.entries[0].id = 0;
 
