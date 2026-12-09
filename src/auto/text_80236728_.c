@@ -1028,7 +1028,7 @@ extern void fn_80214C54(void *, void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8023808C(void *arg0, float value) {
+void applyUiAnimeTracks(void *arg0, float value) {
     struct Pos {float x,y;};
     union Pair { double d; struct Pos p; };
     struct Key { float time, scale, z; struct Pos pos; };
@@ -1132,7 +1132,7 @@ void fn_802383FC(TrailMgr *mgr) {
     union Pair ipos;
     struct Pos pos2, pos1;
     union Pair interpolated;
-    register float zero, now, one, t, epsilon;
+    register float zero, one, now, t, epsilon;
     register int falseVal;
 
     now = getActiveTimeSeconds();
@@ -1182,17 +1182,18 @@ void fn_802383FC(TrailMgr *mgr) {
                     struct Key *first = &((struct Key *)e->keys)[index];
                     struct Key *next = &((struct Key *)e->keys)[index + 1];
                     float delta = next->time - first->time;
-                    float z0, z1, s1, s0, x0, x1, y1, y0;
-                    register float z, scale, tt;
+                    float tt, z0, z1, s1, ds, s0, x0, x1, y0, y1, y, z, scale;
 
                     delta = delta > epsilon ? delta : epsilon;
                     tt = (t - first->time) / delta;
                     y1 = next->pos.y; y0 = first->pos.y;
                     x1 = next->pos.x; x0 = first->pos.x;
-                    s1 = next->scale; s0 = first->scale;
                     z1 = next->z; z0 = first->z;
-                    interpolated.p.y = y0 + tt * (y1 - y0);
-                    scale = s0 + tt * (s1 - s0);
+                    y = y0 + tt * (y1 - y0);
+                    interpolated.p.y = y;
+                    s1 = next->scale; s0 = first->scale;
+                    ds = s1 - s0;
+                    scale = s0 + tt * ds;
                     interpolated.p.x = x0 + tt * (x1 - x0);
                     z = z0 + tt * (z1 - z0);
                     ipos.d = interpolated.d;
