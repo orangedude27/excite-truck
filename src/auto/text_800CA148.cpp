@@ -24513,32 +24513,32 @@ extern "C" void fn_800CA148(OSAlarm *alarm, OSContext *ctx) {
 
 extern "C" void fn_8005EE6C(void);
 extern "C" void fn_8005EE70(void);
-extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
+/* Home-button sync alarm (~100ms): start WPAD fast-simple-sync when the alarm user data is clear, stop it otherwise; re-arm while no sync is active. */ extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
     /* OSAlarm callback: check sync state and reschedule itself after ~100ms if inactive. */
-    u8 *base = (u8 *)lbl_8055DD98;
+    u8 *homeButton = (u8 *)lbl_8055DD98;
     void *userData;
-    s32 active;
+    s32 syncActive;
     u32 ticks;
     u32 period;
 
     userData = OSGetAlarmUserData(alarm);
-    active = 0;
+    syncActive = 0;
     if (userData == 0) {
         if (((s32 (*)(void))fn_8005EE6C)() != 0) {
-            base[0x89] = 1;
-            active = 1;
+            homeButton[0x89] = 1;
+            syncActive = 1;
         }
     } else if (((s32 (*)(void))fn_8005EE70)() != 0) {
-        active = 1;
+        syncActive = 1;
     }
 
-    if (active == 0) {
-        OSCancelAlarm((OSAlarm *)(base + 0x590));
-        OSSetAlarmUserData((OSAlarm *)(base + 0x590), userData);
+    if (syncActive == 0) {
+        OSCancelAlarm((OSAlarm *)(homeButton + 0x590));
+        OSSetAlarmUserData((OSAlarm *)(homeButton + 0x590), userData);
         ticks = *(volatile u32 *)0x800000F8;
         period = ((ticks >> 2) / 1000U) * 100;
         ((void (*)(OSAlarm *, u32, u32, s32, OSAlarmHandler))OSSetAlarm)(
-            (OSAlarm *)(base + 0x590), 0x10624DD3, 0, period, homeButtonSyncAlarmCallback);
+            (OSAlarm *)(homeButton + 0x590), 0x10624DD3, 0, period, homeButtonSyncAlarmCallback);
     }
 }
 
