@@ -117,7 +117,6 @@ s32 getMenuTableEntryOffset(s32 entryIndex, s32 group) {
  * group, find the entry whose width range contains it, falling back to the
  * last entry that has a nonzero width. */
 s32 getMenuTableEntryAtOffset(s32 offset, s32 group) {
-#pragma scheduling invalid_target
     s32 width;
     s32 startOffset = 0;
     s32 lastEntry = 0;
