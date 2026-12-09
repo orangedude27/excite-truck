@@ -802,6 +802,9 @@ void StrmPlayer::VoiceCallbackFunc(AxVoice* voice, AxVoice::CallbackStatus statu
 }
 
 void StrmPlayer::LoadCommand::NotifyAsyncEnd(bool result) {
+    /* Finish an async stream load command: remove it from the fill list under an
+       interrupt lock, count down the prepare counter (or force-stop on failure),
+       and return it to the free list. */
     ut::AutoInterruptLock lock;
 
     mPlayer->mFillBufferCommandList.Erase(this);
