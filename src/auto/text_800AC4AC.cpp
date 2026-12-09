@@ -8288,7 +8288,6 @@ extern "C" s32 VFiPFFILE_ReadSectorTail(VFiPFCursor *cursor, s32 destAddr, u32 l
 
 extern "C" s32 VFiPFFILE_ReadWholeSectors(void *, s32, u32, u32 *);
 extern "C" s32 fn_800B0DEC(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg4) {
-    /* Fix note: keep the remaining byte count in the original size parameter across reads. */
     u32 sp8;
     u16 *var_r27;
     void *temp_r7;
@@ -8310,7 +8309,7 @@ extern "C" s32 fn_800B0DEC(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg4) 
     else
         var_r27 = *(u16 **)((u8 *)*(void **)((u8 *)arg0 + 8) + 0x268);
 
-    for (;;) {
+    while (arg2 >= *var_r27) {
         result = VFiPFFILE_ReadWholeSectors(arg0, arg1 + *arg3, arg2, &sp8);
         *arg3 += sp8;
         if (result != 0)
@@ -8318,8 +8317,6 @@ extern "C" s32 fn_800B0DEC(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg4) 
         if (!sp8)
             break;
         arg2 -= sp8;
-        if (arg2 < *var_r27)
-            break;
     }
 
     result = VFiPFFILE_ReadSectorTail((VFiPFCursor *)arg0, arg1 + *arg3, arg2, &sp8);
