@@ -84,7 +84,7 @@ static void RFCOMM_ConnectInd(BD_ADDR bd_addr, UINT16 lcid, UINT16 psm,
 	rfc_mx_sm_execute(p_mcb, RFC_MX_EVENT_CONN_IND, &id);
 }
 
-static void RFCOMM_ConnectCnf(UINT16 lcid, UINT16 result)
+/* Handle the L2CAP connect confirmation for an RFCOMM multiplexer: look up the channel by LCID, record it, and drive the multiplexer state machine with the connection result. */ static void RFCOMM_ConnectCnf(UINT16 lcid, UINT16 result)
 {
 	tRFC_MCB *p_mcb = rfc_find_lcid_mcb(lcid);
 
