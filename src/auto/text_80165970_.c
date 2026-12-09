@@ -923,7 +923,7 @@ void fn_80166E54(void *state) {
 /* Retarget a time-based float ramp. The ramp stores {value, target, startTime, endTime, rate}
    in ramp[0..4]. If the target changes, advance toward it from the current interpolated
    value and recompute the end time from the remaining distance and rate. */
-void retargetFloatRamp(float *ramp, float newTarget)
+/* Retarget a {value,target,start,end,rate} float ramp, resuming from the current interpolated value. */ void retargetFloatRamp(float *ramp, float newTarget)
 {
   float value;
   float startTime;
