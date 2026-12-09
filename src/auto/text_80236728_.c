@@ -1116,12 +1116,12 @@ void *fn_80238370(void *self, int deleteFlag) {
 }
 
 /* Constant getter: returns 0.0f (s_zeroTime), a zero value used by the
- * TrailMgr code (e.g. fn_802383FC) as an initial/reset amount. */
+ * TrailMgr code (e.g. updateTrailContexts) as an initial/reset amount. */
 float fn_802383F4(void) { return s_zeroTime; }
 
 #pragma push
 #pragma processor 750
-void fn_802383FC(TrailMgr *mgr) {
+void updateTrailContexts(TrailMgr *mgr) {
     struct Pos { float x, y; };
     union Pair { double d; struct Pos p; };
     struct Key { float time, scale, z; struct Pos pos; };
