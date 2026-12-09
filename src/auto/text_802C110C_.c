@@ -543,11 +543,10 @@ void updateTreeHits(void) {
         goto check;
     loop:
         {
-            int *tree = (int *)*(int *)((char *)(int *)gTreeList + byteOffset);
-            if (*(f32 *)((char *)tree + 0x28) < cutY) {
-                *(f32 *)((char *)tree + 0x28) -= drop;
-                ((void (*)(int *, int))setOwnerFlag)(
-                    (int *)*(int *)((char *)(int *)gTreeList + byteOffset), 1);
+            struct TreeObject *tree = (struct TreeObject *)*(int *)((char *)gTreeList + byteOffset);
+            if (tree->pos[1] < cutY) {
+                tree->pos[1] -= drop;
+                setOwnerFlag((struct TreeObject *)*(int *)((char *)gTreeList + byteOffset), 1);
             }
         }
         byteOffset += 4;
