@@ -85,7 +85,7 @@ typedef struct SoundSlot801B3DC0 {
     f32            time;        /* 0x28: game time (sCurrentGameTime) it was played at */
 } SoundSlot801B3DC0;            /* 0x2C */
 
-void fn_801B435C(void*);
+void resetCollisionSoundHistory(void*);
 void fn_801B3DBC(void*);
 
 typedef void (*Dtor1Arg)(void*, s32);
@@ -580,7 +580,7 @@ void* fn_801B3D24(void* obj, s32 shouldFree) {
 #pragma scheduling reset
 void fn_801B3DBC(void* collisionManager) {
     /* Reset this manager's collision-sound history by clearing its 16 recent-collision records. */
-    fn_801B435C(collisionManager);
+    resetCollisionSoundHistory(collisionManager);
 }
 
 /* hasRecentSoundSlot: TRUE if one of the manager's 16 sound slots is already
@@ -789,7 +789,7 @@ void fn_801B42D0(void *owner) {
 }
 #pragma pop
 /* Clear the 16 recent-collision records at +0x31C: object, key, and play time (-5.0f = never). */
-void fn_801B435C(void *arg0) {
+void resetCollisionSoundHistory(void *arg0) {
     struct CollisionRecord {
         s32 object;
         s32 key;
