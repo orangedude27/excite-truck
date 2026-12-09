@@ -752,34 +752,31 @@ int fn_802BD210(void *arg0)
 void *operatorNew(int, int);
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
-#pragma push
-#pragma scheduling 603
+#pragma scheduling 7400
 void *fn_802BD414(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
   {
-    int first = arg1[0];
+    int first;
+    first = arg1[0];
     result[0] = arg1[1];
-    result[2] = first;
+    do { result[2] = first; } while (0);
     result[1] = 0;
     result[1] = result[1] + arg1[0];
   }
   return (void *) result;
 }
-#pragma pop
 void *fn_802BD478(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
   {
-    int second;
     int first = arg1[0];
     result[0] = arg1[1];
     result[2] = first;
     result[1] = 0;
     result[1] = result[1] + arg1[0];
-    (void)0;
   }
   return (void *) result;
 }
@@ -1415,15 +1412,19 @@ static inline int mapBlockContains(void *p, char *block) {
 }
 
 void *findMapObjectById(void *arg0) {
+    int count = *(int *)((char *)&lbl_804C00D4 + 4);
     int found;
     char *entry = *(char **)&lbl_804C00D4;
     int i;
-    char *item;
-    for (i = 0; i < *(int *)((char *)&lbl_804C00D4 + 4); i++, entry += 0x60) {
-        if (*(char **)(entry + 0x58) != 0) {
-            item = *(char **)(*(char **)(entry + 0x58) + 8);
+    unsigned *item;
+    for (i = 0; i < count; i++, entry += 0x60) {
+        item = *(unsigned **)(entry + 0x58);
+        if (item != 0) {
+            unsigned start;
+            item = *(unsigned **)((char *)item + 8);
             found = 0;
-            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + ((unsigned)*(int *)(item + 4) << 4)) {
+            start = item[0];
+            if ((unsigned)arg0 >= start && (unsigned)arg0 < start + item[1] * 0x10) {
                 found = 1;
             }
             if (found != 0) {
