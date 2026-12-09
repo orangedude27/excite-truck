@@ -12,7 +12,7 @@ extern const char lbl_8034B2E8[];
 extern const char lbl_8034B314[];
 #pragma push
 #pragma small_data off
-extern void fn_802D6C48(void);
+extern void mrModelEmptyGroupHook(void);
 extern void mrModelNoopGroupHook(void);
 extern void fn_802D6C4C(float);
 #pragma pop
@@ -1205,7 +1205,7 @@ int MRModel_LoadModel(int modelPath) {
 #define expectedVersion 0xC
 #define fixupResource   mrModelFixupResource
 #define forEachGroup    VisitGroupIds
-#define groupHook       fn_802D6C48
+#define groupHook       mrModelEmptyGroupHook
     void *modelData;
     int dataSize;
     u32 version;
@@ -1420,11 +1420,11 @@ int fn_802C6DC4(int arg0, int arg1, int arg2, int arg3) {
 #pragma small_data off
 #pragma pop
 /* Registers a model's textures: visits every group in
- * groupList through VisitGroupIds with the per-group hook fn_802D6C48. */
+ * groupList through VisitGroupIds with the per-group hook mrModelEmptyGroupHook. */
 void mrModelRegisterTextures(void *groupList) {
     /* Register a model's textures by walking every group in its group list
-     * through VisitGroupIds with the no-op per-group hook fn_802D6C48. */
-    ((void (*)(void *, void *))VisitGroupIds)(groupList, fn_802D6C48);
+     * through VisitGroupIds with the no-op per-group hook mrModelEmptyGroupHook. */
+    ((void (*)(void *, void *))VisitGroupIds)(groupList, mrModelEmptyGroupHook);
 }
 
 extern void mrModelNoopGroupHook(void);
