@@ -57,7 +57,7 @@ void fn_802924E8(void) {
     fn_80292EA8(gChunkCache);
 }
 
-extern double mslSqrt(float);
+extern double mslSqrt(double);
 extern float randFloatInRange(int, float, float);
 extern float lbl_805644D0, lbl_805644D4, lbl_805644D8, lbl_805644DC, lbl_805644E0;
 #pragma processor 750
@@ -96,7 +96,6 @@ extern "C" void fn_802924F4(void) {
     };
     unsigned char *p = lbl_804B4030;
     int i;
-    float *temp;
     for (i = 0; i < 6; i++, p += 0x34) {
         Vec v;
         float x = randFloatInRange(0, -1.0f, 1.0f);
@@ -107,8 +106,7 @@ extern "C" void fn_802924F4(void) {
         v.y = y;
         v.z = z * sign;
         *(Vec *)p = v;
-        temp = (float *)(p + 0xC);
-        *temp = randFloatInRange(0, 3.0f, 10.0f);
+        *(float *)(p + 0xC) = randFloatInRange(0, 3.0f, 10.0f);
     }
 }
 #pragma pop
