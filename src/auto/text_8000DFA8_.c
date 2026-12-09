@@ -107,7 +107,7 @@ extern s32 lbl_80351738[0x54];
 extern s32 dashFont;
 extern char lbl_802FC518[];
 extern s32 lbl_80558AA4;
-extern f32 lbl_80560280;
+extern f32 gFloatZero;
 extern f32 gFloatOne;
 extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 extern UnkF22C *lbl_8055D4B0;
@@ -386,7 +386,7 @@ extern "C" void fn_8000F4F0(void)
   *((s32 *) (text - (-20))) = 0;
   *((s32 *) (text + 24)) = 0;
   *((s32 *) (text + 28)) = 0;
-  scale = lbl_80560280;
+  scale = gFloatZero;
   alpha = 255;
   if (!(time > lbl_805602CC))
   {
@@ -431,8 +431,8 @@ extern "C" void fn_8000F4F0(void)
       }
       x = ((-time) - lbl_8056025C) / gFloatOne;
       x = (gFloatOne < x) ? (gFloatOne) : (x);
-      x = (x > lbl_80560280) ? (x) : (lbl_80560280);
-      temp = lbl_80560280 + (x * gFloatOne);
+      x = (x > gFloatZero) ? (x) : (gFloatZero);
+      temp = gFloatZero + (x * gFloatOne);
       scale = temp;
       y = lbl_805602B8 - (-time);
       if (y < lbl_805602D4)
@@ -690,14 +690,14 @@ void drawValueBanner(s32 value, s32 arg1) {
         totalIconWidth = iconWidth + getPictureWidth(lbl_8055D4C0, 1);
         iconX = baseX - (lbl_8056025C * totalIconWidth);
         iconY = (baseY - lbl_80560304) + (lbl_8056025C * getPictureHeight(lbl_8055D4C0, 0));
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 0, iconX, iconY, lbl_80560280, lbl_80560280);
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 1, iconX + iconWidth, iconY, lbl_80560280, lbl_80560280);
+        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 0, iconX, iconY, gFloatZero, gFloatZero);
+        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
     }
     drawFormattedTextLine(lbl_805602B0 + baseX, lbl_8055D4C4, baseY - lbl_805602B0,
-                0xFF000000, lbl_80560280, textScale, 0xC, gFloatOne,
+                0xFF000000, gFloatZero, textScale, 0xC, gFloatOne,
                 (const char *)&lbl_80558AA4, value);
     drawFormattedTextLine(baseX, lbl_8055D4C4, baseY, -1,
-                lbl_80560280, textScale, 0xC, gFloatOne,
+                gFloatZero, textScale, 0xC, gFloatOne,
                 (const char *)&lbl_80558AA4, value);
 }
 
@@ -723,7 +723,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 #define TEXT_SHADOW_OFFSET lbl_805602B0 /* 2.0f: how far above the base line the text sits */
 #define ONE_PIXEL gFloatOne /* 1.0f: the shadow's pixel offset, and the text draw's default spacing */
 #define HALF_PIXEL lbl_8056025C /* 0.5f */
-#define DEFAULT_SCALE lbl_80560280 /* 0.0f: "unscaled" for the sprite draw fn_80010E94 */
+#define DEFAULT_SCALE gFloatZero /* 0.0f: "unscaled" for the sprite draw fn_80010E94 */
 #define COLOR_PANEL 0x66000000 /* black at 40% alpha */
 #define COLOR_TEXT_SHADOW 0xFF000000 /* opaque black */
 #define COLOR_TEXT (-1) /* 0xFFFFFFFF: opaque white */
@@ -834,7 +834,7 @@ void drawUITextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     vsprintf(textBuffer, fmt, args);
     drawTextLine(textBuffer, gDefaultUiFont, color, lineHeight,
                 x, y, gUITextScale * scale,
-                lbl_80560280, gFloatOne);
+                gFloatZero, gFloatOne);
 }
 
 #pragma push
@@ -854,7 +854,7 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
         if (strlen(buffer) >= 0x200)
             Abend_Panic((void *)lbl_802FC518, strlen(buffer), fmt);
         drawFormattedTextLine(x, dashFont, scale, color,
-                    lbl_80560280, y, fontId, gFloatOne,
+                    gFloatZero, y, fontId, gFloatOne,
                     (const char *)&lbl_80558AA4, buffer);
     }
 }
@@ -879,7 +879,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
     Text_drawWordWrapped(message, gDefaultUiFont,
                 x, y, width,
                 gUITextScale * scale,
-                lbl_80560280, gFloatOne,
+                gFloatZero, gFloatOne,
                 color, flags, 1);
 }
 
@@ -897,7 +897,7 @@ void fn_800104B0(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     va_list args;
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
-    drawTextLine(textBuffer, lbl_8055D498, color, lineHeight, x, y, scale, lbl_80560280, gFloatOne);
+    drawTextLine(textBuffer, lbl_8055D498, color, lineHeight, x, y, scale, gFloatZero, gFloatOne);
 }
 #pragma scheduling on
 #pragma pop
@@ -966,7 +966,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
 #pragma use_lmw_stmw reset
 #pragma pop
 extern void fn_80010FDC(char *, s32);
-extern f32 lbl_80560280;
+extern f32 gFloatZero;
 extern f32 getTextWidth(s32, f32);
 extern f32 getPictureHeight(s32, s32);
 extern f32 lbl_8056025C;
@@ -1397,7 +1397,7 @@ typedef struct Unk80350F88 {
 } Unk80350F88;
 extern char *strncpy(char *, const char *, unsigned long);
 extern f32 gFloatOne;
-extern f32 lbl_80560280;
+extern f32 gFloatZero;
 extern void drawPicture(f32, f32, f32, f32, f32, f32);
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
@@ -1615,51 +1615,51 @@ void fn_80011280(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   temp_f5 = getPictureHeight(arg1, 0);
   sp8 = farg0;
   spC = farg1;
-  drawPictureScaled(arg1, 0, arg0, (f32) ((f64) farg0), (f32) ((f64) farg1), lbl_80560280, temp_f26, temp_f5);
+  drawPictureScaled(arg1, 0, arg0, (f32) ((f64) farg0), (f32) ((f64) farg1), gFloatZero, temp_f26, temp_f5);
   temp_f1 = getPictureWidth(arg1, 1);
   spC = farg1;
   sp8 = (farg0 + farg2) - temp_f1;
-  drawPictureScaled(arg1, 1, arg0, sp8, (f32) ((f64) farg1), lbl_80560280, temp_f1, getPictureHeight(arg1, 1));
+  drawPictureScaled(arg1, 1, arg0, sp8, (f32) ((f64) farg1), gFloatZero, temp_f1, getPictureHeight(arg1, 1));
   temp_f26_2 = getPictureWidth(arg1, 2);
   temp_f1_2 = getPictureHeight(arg1, 2);
   sp8 = farg0;
   spC = temp_f1_2 + (farg1 - farg3);
-  drawPictureScaled(arg1, 2, arg0, farg0, spC, lbl_80560280, temp_f26_2, getPictureHeight(arg1, 2));
+  drawPictureScaled(arg1, 2, arg0, farg0, spC, gFloatZero, temp_f26_2, getPictureHeight(arg1, 2));
   temp_f1_3 = getPictureWidth(arg1, 3);
   sp8 = (farg0 + farg2) - temp_f1_3;
   temp_f2 = getPictureHeight(arg1, 3);
   spC = temp_f2 + (farg1 - farg3);
-  drawPictureScaled(arg1, 3, arg0, sp8, spC, lbl_80560280, temp_f1_3, getPictureHeight(arg1, 3));
+  drawPictureScaled(arg1, 3, arg0, sp8, spC, gFloatZero, temp_f1_3, getPictureHeight(arg1, 3));
   temp_f1_4 = getPictureWidth(arg1, 0);
   temp_f0 = farg0 + temp_f1_4;
   spC = farg1;
   sp8 = temp_f0;
   temp_f26_3 = farg2 - (temp_f1_4 + getPictureWidth(arg1, 1));
-  drawPictureScaled(arg1, 4, arg0, sp8, (f32) ((f64) farg1), lbl_80560280, temp_f26_3, getPictureHeight(arg1, 0));
+  drawPictureScaled(arg1, 4, arg0, sp8, (f32) ((f64) farg1), gFloatZero, temp_f26_3, getPictureHeight(arg1, 0));
   temp_f1_5 = getPictureWidth(arg1, 2);
   sp8 = farg0 + temp_f1_5;
   temp_f26_4 = farg2 - (temp_f1_5 + getPictureWidth(arg1, 3));
   temp_f1_6 = getPictureHeight(arg1, 2);
   temp_f2 = temp_f1_6 + (farg1 - farg3);
-  drawPictureScaled(arg1, 5, arg0, sp8, temp_f2, lbl_80560280, temp_f26_4, temp_f1_6);
+  drawPictureScaled(arg1, 5, arg0, sp8, temp_f2, gFloatZero, temp_f26_4, temp_f1_6);
   spC = temp_f2;
   temp_f2 = getPictureWidth(arg1, 0);
   temp_f1_7 = getPictureHeight(arg1, 0);
   temp_f0_2 = farg1 - temp_f1_7;
   sp8 = farg0;
   spC = temp_f0_2;
-  drawPictureScaled(arg1, 6, arg0, farg0, spC, lbl_80560280, temp_f2, farg3 - (temp_f1_7 + getPictureHeight(arg1, 2)));
+  drawPictureScaled(arg1, 6, arg0, farg0, spC, gFloatZero, temp_f2, farg3 - (temp_f1_7 + getPictureHeight(arg1, 2)));
   temp_f2 = getPictureWidth(arg1, 1);
   sp8 = (farg0 + farg2) - temp_f2;
   temp_f1_9 = getPictureHeight(arg1, 1);
   spC = farg1 - temp_f1_9;
-  drawPictureScaled(arg1, 7, arg0, sp8, spC, lbl_80560280, temp_f2, farg3 - (temp_f1_9 + getPictureHeight(arg1, 3)));
+  drawPictureScaled(arg1, 7, arg0, sp8, spC, gFloatZero, temp_f2, farg3 - (temp_f1_9 + getPictureHeight(arg1, 3)));
   temp_f1_10 = getPictureWidth(arg1, 0);
   sp8 = farg0 + temp_f1_10;
   temp_f27 = (farg2 - temp_f1_10) - getPictureWidth(arg1, 1);
   temp_f1_11 = getPictureHeight(arg1, 0);
   spC = farg1 - temp_f1_11;
-  drawPictureScaled(arg1, 8, arg0, (0, sp8), spC, lbl_80560280, temp_f27, (farg3 - temp_f1_11) - getPictureHeight(arg1, 2));
+  drawPictureScaled(arg1, 8, arg0, (0, sp8), spC, gFloatZero, temp_f27, (farg3 - temp_f1_11) - getPictureHeight(arg1, 2));
 }
 #pragma scheduling on
 extern f64 sin(f32);
@@ -1669,7 +1669,7 @@ extern void fn_802C8B98(s32, s32);
 extern s32 beginMeshPass(s32);
 extern s32 addMeshVertex(s32, s32, f32, f32, f32, f32, f32);
 extern void endMeshPass(void);
-extern f32 lbl_8056025C, gFloatOne, lbl_80560280, lbl_805602E0, lbl_805602E4;
+extern f32 lbl_8056025C, gFloatOne, gFloatZero, lbl_805602E0, lbl_805602E4;
 extern f32 lbl_805602E0;
 extern f32 lbl_805602E4;
  #pragma scheduling on
@@ -1730,30 +1730,30 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     sp8 = temp_f4_1 * farg2;
     temp_f0 = (temp_f4_1 - lbl_805602E0) * lbl_8056025C;
     var_f5 = (var_f5 < temp_f0) ? (var_f5) : (temp_f0);
-    var_f5 = (var_f5 > lbl_80560280) ? (var_f5) : (lbl_80560280);
+    var_f5 = (var_f5 > gFloatZero) ? (var_f5) : (gFloatZero);
     temp_f29 = farg6 + (var_f5 * (arg_sp8 - farg6));
     temp_f0_2 = sp14;
     var_f3 = gFloatOne;
     temp_f0_2 = (temp_f0_2 - var_f3) / lbl_805602E4;
     var_f3 = (var_f3 < temp_f0_2) ? (var_f3) : (temp_f0_2);
-    var_f3 = (var_f3 > lbl_80560280) ? (var_f3) : (lbl_80560280);
+    var_f3 = (var_f3 > gFloatZero) ? (var_f3) : (gFloatZero);
     temp_f0_2 = var_f3 * (arg_spC - farg7);
-    addMeshVertex(arg0, 0, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f29, farg7 + temp_f0_2);
+    addMeshVertex(arg0, 0, farg0 + sp8, farg1 + spC, gFloatZero, temp_f29, farg7 + temp_f0_2);
     var_f4 = gFloatOne;
     temp_f0_3 = ((w * sp10) - lbl_805602E0) * lbl_8056025C;
     var_f4 = (var_f4 < temp_f0_3) ? (var_f4) : (temp_f0_3);
-    var_f4 = (var_f4 > lbl_80560280) ? (var_f4) : (lbl_80560280);
+    var_f4 = (var_f4 > gFloatZero) ? (var_f4) : (gFloatZero);
     temp_f29 = farg6 + (var_f4 * (arg_sp8 - farg6));
     var_f5_2 = gFloatOne;
     temp_f0_4 = ((w * sp14) - var_f5_2) / lbl_805602E4;
     var_f5_2 = (var_f5_2 < temp_f0_4) ? (var_f5_2) : (temp_f0_4);
-    var_f5_2 = (var_f5_2 > lbl_80560280) ? (var_f5_2) : (lbl_80560280);
+    var_f5_2 = (var_f5_2 > gFloatZero) ? (var_f5_2) : (gFloatZero);
     temp_f0_2 = var_f5_2 * (arg_spC - farg7);
-    addMeshVertex(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f29, (0, farg7 + temp_f0_2));
+    addMeshVertex(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), gFloatZero, temp_f29, (0, farg7 + temp_f0_2));
     temp_f29 = arg_sp8 - farg6;
     temp_f25_2 = gFloatOne;
     temp_f31 = arg_spC - farg7;
-    temp_f28 = lbl_80560280;
+    temp_f28 = gFloatZero;
     temp_f26 = lbl_805602E0;
     temp_f27 = lbl_8056025C;
     var_r31 = 0;
@@ -1790,7 +1790,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
       }
       var_f0 = (var_f0 > temp_f28) ? (var_f0) : (temp_f28);
       ;
-      addMeshVertex(arg0, 1, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f4_2, (0, farg7 + (var_f0 * temp_f31)));
+      addMeshVertex(arg0, 1, farg0 + sp8, farg1 + spC, gFloatZero, temp_f4_2, (0, farg7 + (var_f0 * temp_f31)));
       var_f1_2 = ((w * sp10) - temp_f26) * temp_f27;
       if (temp_f25_2 < var_f1_2)
       {
@@ -1805,7 +1805,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
       }
       var_f0_2 = (var_f0_2 > temp_f28) ? (var_f0_2) : (temp_f28);
       ;
-      addMeshVertex(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f4_2, farg7 + (((double) var_f0_2) * temp_f31));
+      addMeshVertex(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), gFloatZero, temp_f4_2, farg7 + (((double) var_f0_2) * temp_f31));
       var_r31++;
     }
     while (var_r31 < arg1);
@@ -1837,7 +1837,7 @@ void resetMessageState(void) {
 extern void fn_80231094(s32 *, s32 *, s32 *, s32 *);
 extern s32 lbl_8055D4A0;
 extern s8 lbl_8055D4A4;
-extern f32 lbl_80560280, lbl_80560290, lbl_805602F4, lbl_805602FC;
+extern f32 gFloatZero, lbl_80560290, lbl_805602F4, lbl_805602FC;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
 extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
 extern f32 lbl_80560340, lbl_80560344;
@@ -1895,10 +1895,10 @@ void fn_80011A5C(s32 arg0)
   else if (arg0 == 2)
   {
     sp[0] = temp_f7;
-    sp[3] = lbl_80560280;
+    sp[3] = gFloatZero;
     sp[1] = temp_f5;
     sp[2] = temp_f6;
-    sp[5] = lbl_80560280;
+    sp[5] = gFloatZero;
     sp[8] = temp_f8;
     sp[6] = temp_f5;
     sp[7] = temp_f6;
@@ -1908,18 +1908,18 @@ void fn_80011A5C(s32 arg0)
   else
   {
     sp[0] = temp_f7;
-    sp[3] = lbl_80560280;
+    sp[3] = gFloatZero;
     sp[1] = temp_f5;
     sp[2] = lbl_80560290;
     sp[5] = temp_f7;
-    sp[8] = lbl_80560280;
+    sp[8] = gFloatZero;
     sp[6] = lbl_80560290;
     sp[7] = temp_f6;
-    sp[10] = lbl_80560280;
+    sp[10] = gFloatZero;
     sp[13] = temp_f8;
     sp[11] = temp_f5;
     sp[12] = lbl_80560290;
-    sp[15] = lbl_80560280;
+    sp[15] = gFloatZero;
     sp[18] = temp_f8;
     sp[16] = lbl_80560290;
     sp[17] = temp_f6;
@@ -2451,7 +2451,7 @@ int __repair_literal;
     extern f32 lbl_80560260;
     extern f32 gFloatOne;
     extern f32 lbl_80560270;
-    extern f32 lbl_80560280;
+    extern f32 gFloatZero;
     extern f32 lbl_80560284;
     extern f32 lbl_80560288;
     extern f32 lbl_8056028C;
@@ -2493,14 +2493,14 @@ __repair_literal = 1;
     a = fn_8000DFA8(0);
     h = getPictureHeight(lbl_80350F88, a);
     limit = fn_80011EC8(arg0) - h;
-    v = lbl_80560280;
+    v = gFloatZero;
     v = v < limit ? v : limit;
     y = v + y - lbl_80560284;
     if (arg0 < 0) width = fn_80011E34();
     else width = fn_80011DD4(arg0);
     base = (char *)&lbl_80350F88;
-    inset = *(u8 *)(base + 4) ? lbl_80560288 : lbl_80560280;
-    limit = lbl_80560280;
+    inset = *(u8 *)(base + 4) ? lbl_80560288 : gFloatZero;
+    limit = gFloatZero;
     entry = base + 8;
     for (i = 0; i < *(s32 *)(base + 0x288); entry += 0x40, i++) {
         a = fn_8000DFA8(*(s32 *)(entry + 0x38));
@@ -2769,7 +2769,7 @@ void fn_8000EF74(s32 arg0) {
         else temp_f29 = fn_80011E04(arg0);
         root = (u8 *)&lbl_803514A0;
         entry1 = root;
-        temp_f30 = lbl_80560280;
+        temp_f30 = gFloatZero;
         i1 = 0;
         while (i1 < *(s32 *)(root + 0x288)) {
             temp_f30 += fn_8000EDC0(*(s32 *)(entry1 + 0x40));
