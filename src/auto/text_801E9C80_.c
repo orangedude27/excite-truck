@@ -128,7 +128,7 @@ extern f32 lbl_80562E30;
  * if that hits, test again from the resulting contact point. Returns 1 only when
  * both probes succeed, filling contactPoint and normalOut; handle identifies the
  * object for the second probe. */
-s32 probeContactTwice(void *context, void *position, void *contactPoint, s32 normalOut, s32 handle, f32 threshold) {
+s32 probeContactTwice(void *context, void *position, void *contactPoint, f32 *normalOut, s32 handle, f32 threshold) {
     f32 candidate[4];
     f32 candZ, candY, candX;
     volatile f32 *positionFloats = (volatile f32 *)position;
@@ -138,11 +138,11 @@ s32 probeContactTwice(void *context, void *position, void *contactPoint, s32 nor
     candidate[0] = candX;
     candidate[2] = candZ;
     candidate[1] = candY - (lbl_80562E30 + threshold);
-    if (probeContact(candidate, position, contactPoint, normalOut, (s32)context, 0, threshold) != 0) {
+    if (probeContact(candidate, position, contactPoint, (s32)normalOut, (s32)context, 0, threshold) != 0) {
         candidate[0] = *(f32 *)contactPoint;
         candidate[1] = *((f32 *)contactPoint + 1);
         candidate[2] = *((f32 *)contactPoint + 2);
-        if (probeContact(candidate, position, contactPoint, normalOut, (s32)context, handle, threshold) != 0) {
+        if (probeContact(candidate, position, contactPoint, (s32)normalOut, (s32)context, handle, threshold) != 0) {
             return 1;
         }
     }
