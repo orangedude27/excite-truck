@@ -4,7 +4,7 @@
 extern void *sSelectedLeague;         /* index of the selected AI league, or -1 for none */
 extern void *sLeagueTable[4];      /* per-league data blocks (Dirt, Modified, Truck, Cup) */
 extern int sContextLeagueMap[4];        /* context -> league map, 4 means "not assigned" */
-extern unsigned char lbl_8055E0E0; /* set once the league tables have been built */
+extern unsigned char sLeagueTablesBuilt; /* set once the league tables have been built */
 extern int lbl_80559C04;           /* "Cup" */
 extern int lbl_80559C08;           /* "Truck" */
 extern int lbl_80559C10;           /* "Dirt" */
@@ -110,7 +110,7 @@ void fn_80137B14(void) {
 /* Build the AI driver's four league entries: allocate one block per league
  * (Dirt, Modified, Truck, Cup) under the heap name "league", store the name
  * that loadLeagueCarInfo opens as "<name>.val", and read that file's Info entry
- * (car_wid/car_len) into it.  Marks the table built (lbl_8055E0E0), leaves no
+ * (car_wid/car_len) into it.  Marks the table built (sLeagueTablesBuilt), leaves no
  * league selected and no context assigned to one; fn_80137BE4 frees it again. */
 void fn_80137B20(void) {
     // One entry of the league table, as allocated here.
@@ -121,7 +121,7 @@ void fn_80137B20(void) {
     } League;
     League **slot = (League **)sLeagueTable;
     int league = 0;
-    lbl_8055E0E0 = 1;
+    sLeagueTablesBuilt = 1;
     sSelectedLeague = (void *)-1;  // no league selected
     do {
         *slot = operatorNew(sizeof(League), lbl_80559C38);  // "league"
@@ -153,7 +153,7 @@ void fn_80137BE4(void) {
         slot++;
     } while (index < 4);
 
-    lbl_8055E0E0 = 0;
+    sLeagueTablesBuilt = 0;
 }
 
 /* Return the index of the currently selected AI driver league held in sSelectedLeague
