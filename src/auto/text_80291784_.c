@@ -81,7 +81,7 @@ extern float lbl_80564484;
 extern float lbl_80564490;
 extern char lbl_80349158[];
 extern int lbl_8055C938;
-extern int lbl_8055C948;
+extern int gSunQueryKey;
 extern void *fn_802AE414(int *);
 extern int RegisterTextureByName(int *, int);
 extern int fn_802D39A4(float);
@@ -172,7 +172,7 @@ void fn_802919AC(void *list) {
 #pragma push
 #pragma processor 750
 void fn_80291A1C(void) {
-#define querySun  lbl_8055C948
+#define querySun  gSunQueryKey
 #define keyRadius lbl_8055C938
 #define kBurstTex lbl_80349158
 #define gSunFlare lbl_804B4010
@@ -460,8 +460,8 @@ extern "C" void initLensFlareSystem(void) {
     if (active != 0) {
         object = getQuietValueFile(&lbl_80349164);
         if (object != 0) {
-            if (((QueryObject_80292114 *)object)->f2(&lbl_8055C948) != 0) {
-                int value = ((QueryObject_80292114 *)object)->f0(&lbl_8055C948);
+            if (((QueryObject_80292114 *)object)->f2(&gSunQueryKey) != 0) {
+                int value = ((QueryObject_80292114 *)object)->f0(&gSunQueryKey);
                 ((int (*)(void *, void *))fn_802917C0)(&gFlareTable, (void *)value);
             }
             releaseValueFile(object);
