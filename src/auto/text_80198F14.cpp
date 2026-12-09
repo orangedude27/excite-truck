@@ -4423,7 +4423,7 @@ extern "C" void fn_801A1CA0(void* arg0) {
 #pragma scheduling on
 extern char lbl_803338C0[];
 #pragma use_lmw_stmw off
-extern "C" void* fn_801A1CE4(void *shape, s32 owner, s32 swap) {
+extern "C" void* initBoxShape(void *shape, s32 owner, s32 swap) {
     // The ten bytes kept aside while reversing: b24 is the byte at 0x24, and so
     // on. The five first bytes of the words are declared before the five second
     // ones because that declaration order is what gives each of them its own
@@ -6271,7 +6271,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
     if (arg1) Swap4((u8*)&magic);
     switch (magic) {
     case 0x424F5820:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))fn_801A1CE4)(arg2, arg0, arg1);
+        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initBoxShape)(arg2, arg0, arg1);
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x53504852:
