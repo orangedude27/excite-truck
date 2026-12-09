@@ -262,7 +262,7 @@ void fn_802A4D00(void) { setViewRangeEnabled(0); }
 
 #pragma scheduling invalid_target
 /* Draws the active overlay/hint UI each frame, using state flags and fade amount. */
-void fn_802A4D08(void) {
+void drawWeatherEffects(void) {
     u8 *state = (u8 *)fn_801E1F44();
     s32 selectedFlag;
     f32 fadeValue;
