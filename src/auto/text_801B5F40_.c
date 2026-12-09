@@ -50,7 +50,7 @@ extern void NWC24Data_Init_801B6098(s32 *);
 extern void fn_801B608C(s32 *);
 extern s32 lbl_8055A8D0;
 #pragma scheduling invalid_target
-void fn_801B5FA0(void) {
+void initPhobPools(void) {
     /* Initialize the Phob (physics object) node pools and free list. */
     s32 count;
     s32 offset;

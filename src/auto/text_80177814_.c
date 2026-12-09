@@ -1074,7 +1074,7 @@ extern void fn_801B3448(void);
 extern void fn_801B5274(void);
 extern void fn_801B52CC(void);
 extern void fn_801B5364(int, void *);
-extern void fn_801B5FA0(void);
+extern void initPhobPools(void);
 extern void fn_801B8318(void);
 extern void fn_801B8B84(void);
 extern void fn_801C1B9C(void);
@@ -1157,7 +1157,7 @@ void fn_80178DD4(int arg0)
   gRotationSweepIndex = var_r31;
   PumpSystemTasks();
   fn_801B5274();
-  fn_801B5FA0();
+  initPhobPools();
   fn_801B3448();
   fn_801A4E28();
   fn_801AFAC8();
