@@ -5,7 +5,7 @@
 
 extern u8 lbl_80422180[0x200];
 extern u8 lbl_804223A0[0x20];
-void fn_80129690(void *arg0, s32 arg1, void *arg2);
+void updatePadState(void *arg0, s32 arg1, void *arg2);
 s32 RjoyIsPadConnected(s32);
 
 void *copyPadStateRecord(void *arg0, int arg1);
@@ -145,7 +145,7 @@ void updateAutoRepeat(void *state) {
 
 extern void updateAnalogStickDirections(void *, s32, void *);
 #pragma use_lmw_stmw off
-void fn_80129690(void *arg0, s32 arg1, void *arg2)
+void updatePadState(void *arg0, s32 arg1, void *arg2)
 {
   u16 type;
   u8 value;
@@ -316,7 +316,7 @@ void fn_80129AFC(void) {
     u8 *entry = lbl_80422180;
     s32 index = 0;
     do {
-        fn_80129690(entry, index, lbl_804223A0);
+        updatePadState(entry, index, lbl_804223A0);
         index++;
         entry += 0x80;
     } while (index < 4);
@@ -328,7 +328,7 @@ void fn_80129B60(void) {
     u8 *entry = lbl_80422180;
     s32 index = 0;
     do {
-        fn_80129690(entry, index, lbl_80422380);
+        updatePadState(entry, index, lbl_80422380);
         index++;
         entry += 0x80;
     } while (index < 4);
