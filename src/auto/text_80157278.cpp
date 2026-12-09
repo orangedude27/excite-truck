@@ -2017,25 +2017,25 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
 // progress counter has passed the level, hand the current record's value to
 // v35 and let v33 emit it, notify v38 when that value is not zero, then clear
 // the progress counters and advance the elapsed time by one 60 Hz frame.
-extern "C" void BonusTracker_updateStandalone(void* arg0) {
-    Fn8015889C* self = (Fn8015889C*)arg0;
-    volatile f32 value = 0.0f;
+extern "C" void BonusTracker_updateStandalone(void* tracker) {
+    Fn8015889C* self = (Fn8015889C*)tracker;
+    volatile f32 recordValue = 0.0f;
     if (self->mProgress25C > self->mLevel24C) {
         if (self->v23() > 0) {
-            value = self->mGain250 * self->v20(self->v23());
-            self->v35((f32*)&value); self->v33();
+            recordValue = self->mGain250 * self->v20(self->v23());
+            self->v35((f32*)&recordValue); self->v33();
         }
     }
-    if (isNearlyZero(value) == 0) self->v38(self->mProgress25C);
-    f32 frameTime;
-    f32 elapsed;
-    f32 zero;
-    elapsed = self->mTime258;
-    frameTime = lbl_8056177C;
-    zero = lbl_80561754;
-    self->mProgress25C = zero;
-    self->mProgress264 = zero;
-    self->mTime258 = elapsed + frameTime;
+    if (isNearlyZero(recordValue) == 0) self->v38(self->mProgress25C);
+    f32 frameDelta;
+    f32 elapsedTime;
+    f32 zeroValue;
+    elapsedTime = self->mTime258;
+    frameDelta = lbl_8056177C;
+    zeroValue = lbl_80561754;
+    self->mProgress25C = zeroValue;
+    self->mProgress264 = zeroValue;
+    self->mTime258 = elapsedTime + frameDelta;
 }
 
 extern "C" void fn_80159BB4(Unk801577F0* self) {
