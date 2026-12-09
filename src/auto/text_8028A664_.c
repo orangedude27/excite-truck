@@ -85,9 +85,9 @@ extern char lbl_80348C34[], lbl_80348C40[];
 extern f64 lbl_805643C8;
 
 extern f32 getGameTimeSeconds(void);
-extern s32 lbl_804B32B8[];
+extern s32 fxSpawnQueue[];
 
-/* Queue of live explosion-effect instances, at lbl_804B32B8. fn_8028AA6C
+/* Queue of live explosion-effect instances, at fxSpawnQueue. fn_8028AA6C
    appends one per explosion (fn_8028BA44's callback), updateExplosionSpawns plays and
    retires them; all 16 slots plus the count are cleared on init. */
 struct FxSpawn {
@@ -100,7 +100,7 @@ struct FxSpawnQueue {
     s32 count;                      /* +0x140 live instances */
 };
 /* the live instance count: word 0x50 of the queue, right after the 16 slots */
-#define FX_SPAWN_COUNT (lbl_804B32B8[0x50])
+#define FX_SPAWN_COUNT (fxSpawnQueue[0x50])
 
 /* One spark in a spark emitter's pool: fn_8028BED4 spawns them, fn_8028BFEC
    ages them (dropping the ones older than the emitter's life) and fn_8028C11C
@@ -237,7 +237,7 @@ extern s32 fn_80128668(void);
     /* Initialize effect pools/resources (short sparks, long sparks, glass shards, debris,
        explosion sequence) and register effect callbacks. */
     extern char lbl_8055C8A0;
-    extern s32 lbl_804B32B8[];
+    extern s32 fxSpawnQueue[];
     extern s32 shortSparkSystem, longSparkSystem, glassShardSystem, explosionSequence;
     extern f32 kScalarHalf, kScalarOne;
     extern void *operatorNew(s32, void *);
@@ -266,7 +266,7 @@ extern s32 fn_80128668(void);
     effectEmitter = createChunk(1, &lbl_8055C8A0, 0, 0);
     handle = createFXSequence("expseq.val");
     *(volatile s32 *)&explosionSequence = (s32)handle;
-    *(volatile s32 *)&lbl_804B32B8[0x50] = 0;
+    *(volatile s32 *)&fxSpawnQueue[0x50] = 0;
     initTerrainChunks(handle);
     createPaintSplatEffect();
     Event_RegisterHandler((s32)fn_8028B93C, 0);
@@ -401,8 +401,8 @@ extern "C" void fn_8028A9F4(void) {
     } while (slotIndex < 8);
 }
 void fn_8028AA6C(void *pos, s32 sequence, f32 unused) {
-    /* Append an explosion spawn entry (time, world position, sequence) to the FX spawn queue at lbl_804B32B8 if there is space. */
-    if (sequence != 0 && (u32)lbl_804B32B8[0x50] < 0x10U) {
+    /* Append an explosion spawn entry (time, world position, sequence) to the FX spawn queue at fxSpawnQueue if there is space. */
+    if (sequence != 0 && (u32)fxSpawnQueue[0x50] < 0x10U) {
         f32 spawnTime = getGameTimeSeconds();
         f32 z;
         f32 y;
@@ -411,15 +411,15 @@ void fn_8028AA6C(void *pos, s32 sequence, f32 unused) {
         x = ((f32 *)pos)[0];
         y = ((f32 *)pos)[1];
         z = ((f32 *)pos)[2];
-        count = *(volatile s32 *)&lbl_804B32B8[0x50];
-        ((f32 *)lbl_804B32B8)[count * 5] = spawnTime;
-        count = *(volatile s32 *)&lbl_804B32B8[0x50];
-        ((f32 *)lbl_804B32B8)[count * 5 + 1] = x;
-        ((f32 *)lbl_804B32B8)[count * 5 + 2] = y;
-        ((f32 *)lbl_804B32B8)[count * 5 + 3] = z;
-        count = *(volatile s32 *)&lbl_804B32B8[0x50];
-        lbl_804B32B8[count * 5 + 4] = sequence;
-        lbl_804B32B8[0x50]++;
+        count = *(volatile s32 *)&fxSpawnQueue[0x50];
+        ((f32 *)fxSpawnQueue)[count * 5] = spawnTime;
+        count = *(volatile s32 *)&fxSpawnQueue[0x50];
+        ((f32 *)fxSpawnQueue)[count * 5 + 1] = x;
+        ((f32 *)fxSpawnQueue)[count * 5 + 2] = y;
+        ((f32 *)fxSpawnQueue)[count * 5 + 3] = z;
+        count = *(volatile s32 *)&fxSpawnQueue[0x50];
+        fxSpawnQueue[count * 5 + 4] = sequence;
+        fxSpawnQueue[0x50]++;
     }
 }
 
@@ -440,11 +440,11 @@ extern s32 updateFXSequence(void *sequence, void *pos, f32 elapsed);
    sequence has finished are dropped, the last queued one moving into their slot. */
 void updateExplosionSpawns(void) {
     f32 now = getGameTimeSeconds();
-    struct FxSpawn *spawn = (struct FxSpawn *)lbl_804B32B8;
+    struct FxSpawn *spawn = (struct FxSpawn *)fxSpawnQueue;
     s32 i = 0;
     while (i < FX_SPAWN_COUNT) {
         if (!updateFXSequence(spawn->sequence, &spawn->pos, now - spawn->spawnTime)) {
-            struct FxSpawn *last = (struct FxSpawn *)lbl_804B32B8 + --FX_SPAWN_COUNT;
+            struct FxSpawn *last = (struct FxSpawn *)fxSpawnQueue + --FX_SPAWN_COUNT;
             spawn->spawnTime = last->spawnTime;
             spawn->pos = last->pos;
             spawn->sequence = last->sequence;
@@ -921,7 +921,7 @@ s32 fn_8028BA44(void *arg0) {
 }
 #pragma pop
 extern f32 getGameTimeSeconds(void);
-extern s32 lbl_804B32B8[];
+extern s32 fxSpawnQueue[];
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
 extern s32 fn_80287B94(s32, s32, f32, f32, f32);
