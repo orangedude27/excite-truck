@@ -4254,48 +4254,41 @@ int fn_801D8DC8(int object, int deleteFlag) {
 
 #pragma cplusplus on
 extern "C" int readTriggerASEParams(void *arg0, void *arg1);
-extern "C" int readTriggerASEParams(void *arg0, void *arg1) {
-    extern char lbl_8055ACF0;
-    extern char lbl_8055AD50;
-    extern char lbl_8055ACB8;
-    extern float f32Zero;
-    extern char lbl_8033908C[];
+extern "C" int readTriggerASEParams(void *trigger, void *valueNode) {
+    /* Trigger_ASE parameter reader (the factory's accept step): copy the name of the
+       "actseq" value to trigger (default "") into the 20-byte field at +0x8, truncated
+       to 19 characters plus a NUL; an empty name logs "TriggerActionSequenceEvent: no
+       actseq value found" and refuses the element.  Otherwise read "delay" (default 0)
+       into +0x1C, zero +0x20 and mark the element ready (state = 1). */
+    /* The value-file node: its two leading vtable entries are the destructor pair, so
+     * getString sits at +0x10 (string key with a default string) and getFloat at +0x20
+     * (float key with a default value). */
+    struct ValueNode {
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual char *getString(char *, char *);   /* 0x10 */
+        virtual void v5(); virtual void v6(); virtual void v7();
+        virtual float getFloat(char *, float);     /* 0x20 */
+    };
+    struct TriggerAse {
+        void *typeInfo;       /* 0x00 the class's type/vtable table */
+        int state;            /* 0x04: 1 once the parameters are read */
+        char name[0x14];      /* 0x08 the "actseq" value name to trigger */
+        float delay;          /* 0x1C the "delay" in seconds */
+        float field20;        /* 0x20 zeroed here */
+    };
+    extern char lbl_8055AD50;    /* "actseq" */
+    extern char lbl_8055ACB8;    /* "delay" */
+    extern char lbl_8055ACF0;    /* "" - the default string */
+    extern char lbl_8033908C[];  /* "TriggerActionSequenceEvent: no actseq value found" */
     extern void Abend_Log();
-    struct Lookup {
-        virtual void f0();
-        virtual void f1();
-        virtual void f2();
-        virtual void f3();
-        virtual char *get(char *, char *);
-    };
-    struct Measure {
-        virtual void f0();
-        virtual void f1();
-        virtual void f2();
-        virtual void f3();
-        virtual void f4();
-        virtual void f5();
-        virtual void f6();
-        virtual void f7();
-        virtual float get(char *, float);
-    };
-    struct Obj {
-        int f0;
-        int f4;
-        char name[0x14];
-        float f1C;
-        float f20;
-    };
+    TriggerAse *triggerCue = (TriggerAse *)trigger;
+    ValueNode *node = (ValueNode *)valueNode;
     char *src;
     int count;
     char *dst;
-    Lookup *lookup;
-    Measure *measure;
 
-    lookup = (Lookup *)arg1;
-    src = lookup->get(&lbl_8055AD50, &lbl_8055ACF0);
-    Obj *obj = (Obj *)arg0;
-    dst = obj->name;
+    src = node->getString(&lbl_8055AD50, &lbl_8055ACF0);
+    dst = triggerCue->name;
     count = 0x14;
     goto copy;
 count_check:
@@ -4309,15 +4302,15 @@ copy:
     if ((signed char)dst[-1] != 0)
         goto count_check;
 copied:
-    if ((signed char)*((char *)arg0 + 8) == 0) {
+    if ((signed char)triggerCue->name[0] == 0) {
         ((void (*)(const char *, ...))Abend_Log)(lbl_8033908C);
         return 0;
     }
-    float val = ((Measure *)arg1)->get(&lbl_8055ACB8, 0.0f);
+    float val = node->getFloat(&lbl_8055ACB8, 0.0f);
     float def = 0.0f;
-    *(float *)((char *)arg0 + 0x1C) = val;
-    *(float *)((char *)arg0 + 0x20) = def;
-    *(int *)((char *)arg0 + 4) = 1;
+    triggerCue->delay = val;
+    triggerCue->field20 = def;
+    triggerCue->state = 1;
     return 1;
 }
 #pragma cplusplus reset
