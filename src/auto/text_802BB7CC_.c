@@ -193,7 +193,7 @@ void loadMatMapLayers(void) {
     #define sNoTextureFmt sNoMatMapTexturePanicMsg
     #define sMatMapPrefix sMatMapNamePrefix
     #define sMatMap2Prefix sMatMap2NamePrefix
-    #define sLayerHandles lbl_804C0098
+    #define sLayerHandles sMatMapLayerHandles
     #define sLayerTextures lbl_804C00B0
     #define sChannelSuffixes lbl_8055CF30
     #define sSoftWaterMapPresent lbl_8055FA90
@@ -270,10 +270,10 @@ void loadMatMapLayers(void) {
 #pragma scheduling invalid_target
 #pragma inline_depth(0)
 void fn_802BBCC4(void) {
-    /* Release up to 6 tracked resource handles in lbl_804C0098 and clear their corresponding flags in lbl_804C00B0. */
-    extern int lbl_804C0098[];
+    /* Release up to 6 tracked resource handles in sMatMapLayerHandles and clear their corresponding flags in lbl_804C00B0. */
+    extern int sMatMapLayerHandles[];
     extern int lbl_804C00B0[];
-    int *handle = lbl_804C0098;
+    int *handle = sMatMapLayerHandles;
     int *flag = lbl_804C00B0;
     int i = 0;
     do {
@@ -323,7 +323,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
     }
     return (unsigned char)result;
 }
-  extern int lbl_804C0098[];
+  extern int sMatMapLayerHandles[];
 extern void fn_802BB8E4(int*);
 extern int fn_802D972C(void *, int, int);
 extern int Abend_Log(const char*, ...);
@@ -550,9 +550,9 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
     return result;
 }
 #pragma pop
-extern int lbl_804C0098[4];
-/* Return the stored file handle of material-map layer index from the sLayerHandles table (lbl_804C0098). */
-int __AXGetStackHead_802BC30C(int index) { return lbl_804C0098[index]; }
+extern int sMatMapLayerHandles[4];
+/* Return the stored file handle of material-map layer index from the sLayerHandles table (sMatMapLayerHandles). */
+int __AXGetStackHead_802BC30C(int index) { return sMatMapLayerHandles[index]; }
 extern int fn_802CAC54(int);
 extern int lbl_804C00B0[6];
 extern int fn_802D9628(short, short, unsigned int);
