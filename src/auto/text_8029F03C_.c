@@ -1135,7 +1135,7 @@ check:
 #pragma inline off
 /* Dispatch an effect request: read its id and parameters, look up the effect record, run its base update plus any enabled handlers, and log a warning if the id is unknown. */
 void fn_802A0794(void *request) {
-    Unk802A0794Params params;
+    EffectEventParams params;
     unsigned char *pEffect;
     params.unk_0x18 = *(short *)((char *)request + 0x2C);
     params.values[0] = *(float *)((char *)request + 4);
