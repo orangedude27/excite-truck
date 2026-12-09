@@ -263,29 +263,29 @@ void fn_802A4D00(void) { setViewRangeEnabled(0); }
 #pragma scheduling invalid_target
 /* Draws the active overlay/hint UI each frame, using state flags and fade amount. */
 void drawWeatherEffects(void) {
-    u8 *state = (u8 *)fn_801E1F44();
-    s32 selectedFlag;
-    f32 fadeValue;
+    u8 *weather = (u8 *)fn_801E1F44();
+    s32 activeSystem;
+    f32 fade;
     s32 scaledAlpha;
     s32 nonnegativeAlpha;
     s32 alpha;
 
     fn_802A5A90();
-    if (state[0x18] != 0)
+    if (weather[0x18] != 0)
         gxDisableFog();
 
-    selectedFlag = gRainSystem;
-    if (selectedFlag != 0) {
-        fn_802A6D68((void *)selectedFlag);
+    activeSystem = gRainSystem;
+    if (activeSystem != 0) {
+        fn_802A6D68((void *)activeSystem);
     } else {
-        selectedFlag = gSnowSystem;
-        if (selectedFlag != 0)
-            ((void (*)(s32))fn_802A5FE4)(selectedFlag);
+        activeSystem = gSnowSystem;
+        if (activeSystem != 0)
+            ((void (*)(s32))fn_802A5FE4)(activeSystem);
     }
 
-    fadeValue = *(f32 *)((u8 *)fn_801E7E34() + 0xDC);
-    if (!((f32)__fabs((double)fadeValue) <= *(f32 *)(void *)&s_floatEpsilon)) {
-        scaledAlpha = (s32)(lbl_80564850 * (lbl_80564854 * fadeValue));
+    fade = *(f32 *)((u8 *)fn_801E7E34() + 0xDC);
+    if (!((f32)__fabs((double)fade) <= *(f32 *)(void *)&s_floatEpsilon)) {
+        scaledAlpha = (s32)(lbl_80564850 * (lbl_80564854 * fade));
         nonnegativeAlpha = scaledAlpha & ((-scaledAlpha & ~scaledAlpha) >> 31);
         alpha = 0xFF;
         if (nonnegativeAlpha < 0xFF)
