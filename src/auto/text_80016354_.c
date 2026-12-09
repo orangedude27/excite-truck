@@ -524,7 +524,7 @@ extern "C" void fn_80016D14(void **arg0) {
 #pragma cplusplus reset
 extern __Locale __current_locale;
 extern char lbl_802FCF04[];
-__declspec(section ".sdata") extern char lbl_80558BE8[];
+__declspec(section ".sdata") extern char hexColorFormat[];
 extern int sscanf(const char *, const char *, ...);
 #pragma push
 #pragma processor gekko
@@ -539,7 +539,7 @@ int parseColorString(const char *arg0) {
         c = (c < 0 || c >= 256) ? c : __current_locale.cmap->to_lower_table[c];
         if (c == 'x') {
             const char *p = arg0 + 2;
-            if (sscanf(p, lbl_80558BE8, &hex) == 1) result = hex;
+            if (sscanf(p, hexColorFormat, &hex) == 1) result = hex;
             goto done;
         }
     }
