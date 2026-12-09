@@ -220,19 +220,14 @@ struct HomeBtn2Resources {
  * callback the game left registered, then frees the archive buffer, the four
  * opened files and the two home-button UI resources. */
 void fn_802EC7AC(void) {
-#define gHomeBtn2Resources lbl_80558860
-#define gHomeBtn2Callbacks lbl_805588D8
-#define gHomeBtn2UiBuffer  lbl_805600E0
-#define gHomeBtn2UiRes     lbl_805600E4
-#define gHomeBtn2Ready     lbl_805600EC
     s32 *callback;
     s32 i;
     struct HomeBtn2Resources *res;
 
-    gHomeBtn2Ready = 0;
+    lbl_805600EC = 0;
     fn_800C657C();
 
-    callback = (s32 *)gHomeBtn2Callbacks;
+    callback = (s32 *)lbl_805588D8;
     i = 0;
     do {
         if (*callback != 0)
@@ -241,22 +236,17 @@ void fn_802EC7AC(void) {
         ++callback;
     } while (i < HOMEBTN2_CALLBACK_COUNT);
 
-    res = (struct HomeBtn2Resources *)&gHomeBtn2Resources;
+    res = (struct HomeBtn2Resources *)&lbl_80558860;
     freeNewArrayBlock((s32)res->archive);
-    freeNewArrayBlock(*(s32 *)gHomeBtn2Resources);
-    if (*(s32 *)(gHomeBtn2Resources + 4) != 0)
-        freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 4));
-    freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 8));
-    freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 12));
-    if (gHomeBtn2UiBuffer != 0)
-        freeNewArrayBlock(gHomeBtn2UiBuffer);
-    if (gHomeBtn2UiRes != 0)
-        freeNewArrayBlock(gHomeBtn2UiRes);
-#undef gHomeBtn2Resources
-#undef gHomeBtn2Callbacks
-#undef gHomeBtn2UiBuffer
-#undef gHomeBtn2UiRes
-#undef gHomeBtn2Ready
+    freeNewArrayBlock(*(s32 *)lbl_80558860);
+    if (*(s32 *)(lbl_80558860 + 4) != 0)
+        freeNewArrayBlock(*(s32 *)(lbl_80558860 + 4));
+    freeNewArrayBlock(*(s32 *)(lbl_80558860 + 8));
+    freeNewArrayBlock(*(s32 *)(lbl_80558860 + 12));
+    if (lbl_805600E0 != 0)
+        freeNewArrayBlock(lbl_805600E0);
+    if (lbl_805600E4 != 0)
+        freeNewArrayBlock(lbl_805600E4);
 }
 #pragma scheduling on
 #pragma small_data on
