@@ -1995,19 +1995,19 @@ void fn_801815DC(void *obj, float level) {
 }
 
 extern int inputPressedOnce(void *);
-extern void fn_801797F8(int, int, int);
+extern void queueInputEvent(int, int, int);
 void fn_8018160C(void *arg0) {
-    /* Poll input/state slots on this object and queue events through fn_801797F8
+    /* Poll input/state slots on this object and queue events through queueInputEvent
      * (using the id at +0x4) when inputPressedOnce reports a triggered edge. */
     char *slotPtr;
     int slotIndex;
-    if (inputPressedOnce((char *)arg0 + 0x25c)) fn_801797F8(*(int *)((char *)arg0 + 4), 2, 0);
-    if (inputPressedOnce((char *)arg0 + 0x26c)) fn_801797F8(*(int *)((char *)arg0 + 4), 1, 0);
-    if (inputPressedOnce((char *)arg0 + 0x27c)) fn_801797F8(*(int *)((char *)arg0 + 4), 3, 0);
-    if (inputPressedOnce((char *)arg0 + 0x24c)) fn_801797F8(*(int *)((char *)arg0 + 4), 0, 0);
+    if (inputPressedOnce((char *)arg0 + 0x25c)) queueInputEvent(*(int *)((char *)arg0 + 4), 2, 0);
+    if (inputPressedOnce((char *)arg0 + 0x26c)) queueInputEvent(*(int *)((char *)arg0 + 4), 1, 0);
+    if (inputPressedOnce((char *)arg0 + 0x27c)) queueInputEvent(*(int *)((char *)arg0 + 4), 3, 0);
+    if (inputPressedOnce((char *)arg0 + 0x24c)) queueInputEvent(*(int *)((char *)arg0 + 4), 0, 0);
     for (slotPtr = (char *)arg0 + 0x2cc, slotIndex = 0; slotIndex < 4; slotIndex++, slotPtr += 0x10) {
         if (inputPressedOnce(slotPtr)) {
-            fn_801797F8(*(int *)((char *)arg0 + 4), 4, slotIndex);
+            queueInputEvent(*(int *)((char *)arg0 + 4), 4, slotIndex);
             break;
         }
     }

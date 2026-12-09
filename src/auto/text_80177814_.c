@@ -1680,7 +1680,7 @@ void DBPrintf_801797A8(const char *format, ...) {
 extern int lbl_804305A0[];
 extern int gameStateBlock;
 /* Record an event for a slot id: store the packed (event type << 16 | parameter) word, then return and bump that slot's queued-event count. */
-int fn_801797F8(int slotId, int eventType, int param) {
+int queueInputEvent(int slotId, int eventType, int param) {
     int (*table)[2];
     (table = (int (*)[2])lbl_804305A0)[slotId][0] = (eventType << 16) | (param & 0xFFFF);
     return table[slotId][1]++;
