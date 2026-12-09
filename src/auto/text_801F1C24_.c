@@ -1372,12 +1372,12 @@ void fn_801F3A30(void *arg0, int arg1) {
 }
 
 float fn_801F3A94(void *params) {
-    extern float fn_802923EC(float);
+    extern float setSunFlareIntensity(float);
     /* Apply the value from params (+8) when its override flag (+4) is set, otherwise the default 1.0. */
     if (*(unsigned char *)((char *)params + 4) != 0) {
-        return fn_802923EC(*(float *)((char *)params + 8));
+        return setSunFlareIntensity(*(float *)((char *)params + 8));
     }
-    return fn_802923EC(lbl_80562F44);
+    return setSunFlareIntensity(lbl_80562F44);
 }
 
 #pragma scheduling invalid_target

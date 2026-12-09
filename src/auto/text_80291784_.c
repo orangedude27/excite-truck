@@ -598,7 +598,7 @@ void fn_802923C4(int color) {
 extern float lbl_8056449C;
 extern double lbl_805644C8;
 __declspec(section ".data") extern int gFlareTable;
-void fn_802923EC(float scale) {
+void setSunFlareIntensity(float scale) {
     /* When enabled, clamp scale to [0,1] and update packed alpha bytes for settings and all entries. */
     register int *settingsPtr;
     register int scaledAlpha;
