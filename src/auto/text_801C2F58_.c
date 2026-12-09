@@ -15,7 +15,7 @@ extern char lbl_8055AA48[];
 extern void DBPrintf_80179758(const char *, ...);
 
 /* Debug event timeline drawn by this unit: 0x30C-byte entries appended by
- * fn_801C3C80 and kept sorted by fn_801C3B7C on the time at entry+0x0.
+ * appendTimelineEntry and kept sorted by fn_801C3B7C on the time at entry+0x0.
  * entry+0x4 is the rank among entries sharing a time, entry+0x8 the event type
  * (0..7, which selects the fields drawEntryDetails prints). */
 #define sTimelineEntries   lbl_8055E7F8 /* entry table, 0xC300 bytes = 100 entries */
@@ -132,7 +132,7 @@ extern f32 lbl_8055F47C;
 extern s32 lbl_80499050[];
 extern s32 lbl_80438220[];
 extern s32 lbl_80437E24[];
-extern void *fn_801C3C80(void);
+extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
 extern s32 fn_801C3B7C(const void *, const void *);
 extern s32 parseInterludeWhoMask(char *);
@@ -464,7 +464,7 @@ void fn_801C3C14(s32 arg0) {
 extern char lbl_8055E80D;
 extern f32 lbl_8055E810;
 #pragma scheduling invalid_target
-void *fn_801C3C80(void) {
+void *appendTimelineEntry(void) {
     /* Allocate the next 0x30C-byte entry in lbl_8055E7F8, initialize its key at +0,
        then assign a rank at +4 one higher than any existing entry with the same key. */
     register s32 byteOffset;
@@ -1792,7 +1792,7 @@ void fn_801C7288(void) {
 
 /* Set the selected entry to type 2, format its fadeout timestamp, and resort the entry table. */
 void fn_801C7290(void) {
-    void *entry = fn_801C3C80();
+    void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 2;
     sprintf(lbl_80437FC0, lbl_80336EC8, ((f32 *)entry)[0]);
     qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
@@ -1801,7 +1801,7 @@ void fn_801C7290(void) {
 extern char lbl_80336EE8[];
 void fn_801C72F0(void) {
     /* Initializes a race/event text entry (type 7), copies its label, formats a timestamp message, sorts the entry table, and refreshes display state. */
-    void *entry = fn_801C3C80();
+    void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 7;
     strncpy((char *)entry + 0x10C, consoleLine, 0x1FF);
     sprintf(lbl_80437FC0, lbl_80336EE8, (double)((f32 *)entry)[0]);
@@ -2073,7 +2073,7 @@ extern char lbl_80336F24[];
 /* Append a sound sample entry to the debug timeline (random or numbered), format a status message, and sort the timeline. */
 void fn_801C77FC(void) {
     char sampleName[0x10];
-    void *entry = fn_801C3C80();
+    void *entry = appendTimelineEntry();
     s32 flag;
 
     *(s32 *)((char *)entry + 8) = 3;
@@ -2252,7 +2252,7 @@ void fn_801C7C04(void) {
     f32 len, scale;
     lbl_8055E84C = sTimelineTimeScale * (f32)atof(base + 0x368);
     fn_801C957C(0);
-    obj = fn_801C3C80();
+    obj = appendTimelineEntry();
     *(s32 *)(obj + 8) = 4;
     *(s32 *)(obj + 0x210) = lbl_8055E848;
     strcpy(obj + 0x10, base + 0x4F8);
@@ -2349,7 +2349,7 @@ void fn_801C7FE4(void) {
     Unk_80437D88 *base = &lbl_80437D88;
     void *obj;
     lbl_8055E83A = 0;
-    obj = fn_801C3C80();
+    obj = appendTimelineEntry();
     *(s32 *)((char *)obj + 8) = 6;
     *(s32 *)((char *)obj + 0xC) = lbl_8055E850;
     strcpy((char *)obj + 0x14, (char *)base + 0x4F8);
@@ -2488,7 +2488,7 @@ void fn_801C82E0(void) {
     f32 value = (f32)atof((char *)base + 0x368);
     sInterludeTime = sTimelineTimeScale * value;
     /* Create an AI-think interlude command entry, fill its fields, sort entries, and reset interlude state. */
-    obj = fn_801C3C80();
+    obj = appendTimelineEntry();
     *(s32 *)((char *)obj + 8) = 5;
     *(s32 *)((char *)obj + 0x210) = lbl_8055E854;
     strcpy((char *)obj + 0x10, (char *)base + 0x720);
@@ -4083,7 +4083,7 @@ extern void drawValueBanner(const char*);
 extern void drawInterludeBanner(const char*);
 extern f32 fn_801C3B6C(void);
 
-extern void *fn_801C3C80(void);
+extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
 extern s32 fn_801C3B7C(const void *, const void *);
 extern char lbl_80437FC0[304];
@@ -4206,7 +4206,7 @@ void fn_801C6E40(void) {
     f32 inv;
 
     lbl_8055E830 = (f32)atof(base + 0x368);
-    obj = (Obj_t *)fn_801C3C80();
+    obj = (Obj_t *)appendTimelineEntry();
     mat = (Transform_t *)(base + 0x468);
     obj->f08 = 1;
     obj->f54 = lbl_8055E834;
