@@ -117,7 +117,10 @@ extern char *strncpy(char *, const char *, unsigned int);
 /* Enumerate entries in a model/resource list and submit a 0x2C-byte name record
  * (primary name, associated id, secondary name) for each entry accepted by the
  * provider's vtable checks. */
-extern "C" void registerEntryNameOverrides(int unused, int recordId, void *provider) {
+extern "C" void registerEntryNameOverrides(int modelName, int recordId, void *provider) {
+    /* For each entry of the model resource that the provider accepts, register a
+       0x2C-byte name-override record: entry name at +0x00, remap group id at +0x10,
+       mapped name at +0x14. */
     class ProviderVTable {
     public:
         virtual void v0();
@@ -126,31 +129,31 @@ extern "C" void registerEntryNameOverrides(int unused, int recordId, void *provi
         virtual void *getEntryObject(int entryName);
     };
     int entryOffset;
-    void *list;
+    void *modelList;
     int index;
-    int terminator;
+    int nul;
     char record[0x2c];
 
-    list = MRModel_LoadModel();
-    terminator = 0;
+    modelList = MRModel_LoadModel();
+    nul = 0;
     index = 0;
     entryOffset = 0;
-    while (index < *(int *)list) {
-        int entryName = ResourceEntry_GetName(*(int *)((char *)list + 4) + entryOffset);
+    while (index < *(int *)modelList) {
+        int entryName = ResourceEntry_GetName(*(int *)((char *)modelList + 4) + entryOffset);
         if (((ProviderVTable *)provider)->acceptsEntry(entryName)) {
             void *entryObject = ((ProviderVTable *)provider)->getEntryObject(entryName);
             memset(record, 0, 0x2c);
             strncpy(record, (char *)entryName, 0x10);
-            record[0xf] = terminator;
+            record[0xf] = nul;
             strncpy(record + 0x14, (char *)entryObject, 0x10);
-            record[0x23] = terminator;
+            record[0x23] = nul;
             *(int *)(record + 0x10) = recordId;
             mrModelRegisterNameOverrides(record, 1);
         }
         entryOffset += 0x10;
         index++;
     }
-    MRModel_ReleaseResource(list);
+    MRModel_ReleaseResource(modelList);
 }
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int sscanf(const char *, const char *, ...);
