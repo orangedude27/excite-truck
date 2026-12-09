@@ -465,12 +465,12 @@ extern void Abend_Panic(const char *, ...);
 #pragma push
 #pragma processor 750
 /* Rebuilds vehicle-related lookup data: resets counts, loads driver/vehicle tables if present, resolves each entry's vehicle index, then finalizes initialization. */
-void buildDriverVehicleTables(void) {
-    int entryOffset;
+/* Rebuild the driver/vehicle tables: reset both counts, load entries from the driver and vehicle config sections, resolve each driver's vehicle index (falling back to a round-robin assignment), then check for duplicate numbers and release the car-class search manager. */ void buildDriverVehicleTables(void) {
+    int driverOffset;
     unsigned char *vehiclePtr;
-    int entryIndex;
-    unsigned char *entryPtr;
-    int foundMatch, vehicleIndex;
+    int driverIndex;
+    unsigned char *driverPtr;
+    int foundVehicle, vehicleIndex;
     int vehicleCount;
 
     fn_8013C804();
@@ -479,19 +479,19 @@ void buildDriverVehicleTables(void) {
     if (lbl_8055D538 != 0) fn_80016D14(lbl_8055D538);
     if (lbl_8055D53C != 0) fn_80016D14(lbl_8055D53C);
     if (lbl_8055D550 == 0) Abend_Panic(lbl_802FCEEC);
-    for (entryIndex = 0, entryOffset = 0; entryIndex < (int)lbl_8055D54C; entryOffset += 0x5C, entryIndex++) {
+    for (driverIndex = 0, driverOffset = 0; driverIndex < (int)lbl_8055D54C; driverOffset += 0x5C, driverIndex++) {
         vehicleCount = (int)lbl_8055D550;
-        foundMatch = 0;
-        entryPtr = lbl_8055D540 + entryOffset;
+        foundVehicle = 0;
+        driverPtr = lbl_8055D540 + driverOffset;
         vehiclePtr = lbl_8055D544;
         for (vehicleIndex = 0; vehicleIndex < vehicleCount; vehiclePtr += 0xA8, vehicleIndex++) {
-            if (*(int *)(vehiclePtr + 4) == *(int *)(entryPtr + 0x4C)) {
-                *(int *)(entryPtr + 0x4C) = vehicleIndex;
-                foundMatch = 1;
+            if (*(int *)(vehiclePtr + 4) == *(int *)(driverPtr + 0x4C)) {
+                *(int *)(driverPtr + 0x4C) = vehicleIndex;
+                foundVehicle = 1;
                 break;
             }
         }
-        if (!foundMatch) *(int *)(entryPtr + 0x4C) = entryIndex % (int)lbl_8055D550;
+        if (!foundVehicle) *(int *)(driverPtr + 0x4C) = driverIndex % (int)lbl_8055D550;
     }
     checkDuplicateNumbers();
     fn_8013C8B8();
