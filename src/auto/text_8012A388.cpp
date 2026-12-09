@@ -79,7 +79,7 @@ struct Fn8012AFE0Ent { u8 pad[0x34]; u32 flags; u8 pad2[0xC]; };
 /* 13-word resource block header copied into a load request at +0x6C. */
 struct ResBlockHeader { s32 words[13]; };
 extern "C" const char lbl_8032ADF4[];
-extern "C" const char lbl_8032AE20[];
+extern "C" const char sExtractedResNotFreedMsg[];
 extern "C" void fn_80128660(s32);
 extern "C" s32 StreamRead(s32, s32, void *);
 extern "C" s32 KERNEL_GetTimeMs(void);
@@ -836,7 +836,7 @@ done2:
                     n = 0;
                     while (var_r31 < *(s32 *)(node + 0x88)) {
                         u8 *e = (u8 *)*(void **)(node + 0x60) + n;
-                        if (*(u32 *)(e + 0x34) & 4) Abend_Panic(lbl_8032AE20, e);
+                        if (*(u32 *)(e + 0x34) & 4) Abend_Panic(sExtractedResNotFreedMsg, e);
                         var_r31 += 1;
                         e = (u8 *)*(void **)(node + 0x60) + n;
                         u32 fl = *(u32 *)(e + 0x34);
@@ -1286,7 +1286,7 @@ extern "C" void freeResourceSetNode(s32 listHead, void *node) {
             entry = *(u8 **)((u8 *)node + 0x60) + entryOffset;
             flags = *(u32 *)(entry + 0x34);
             if ((flags & 4) != 0) {
-                Abend_Panic(lbl_8032AE20, entry);
+                Abend_Panic(sExtractedResNotFreedMsg, entry);
             }
             i++;
             entry = *(u8 **)((u8 *)node + 0x60) + entryOffset;
@@ -1681,7 +1681,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
     record_body_two:
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(lbl_8032AE20);
+            Abend_Panic(sExtractedResNotFreedMsg);
         count++;
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         index += 0x44;
@@ -1708,7 +1708,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
     record_body_three:
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(lbl_8032AE20);
+            Abend_Panic(sExtractedResNotFreedMsg);
         count++;
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         index += 0x44;
@@ -2012,7 +2012,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
         for (i = 0, off = 0; i < *(s32 *)(self + 0x8C); i++, off += 0x44) {
             u32 *r = (u32 *)(*(s32 *)(self + 0x64) + off);
             if (r[0x34 / 4] & 4) {
-                Abend_Panic(lbl_8032AE20, r);
+                Abend_Panic(sExtractedResNotFreedMsg, r);
             }
             r = (u32 *)(*(s32 *)(self + 0x64) + off);
             r[0x34 / 4] &= ~0xF;
@@ -2031,7 +2031,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
         for (i = 0, off = 0; i < *(s32 *)(self + 0x8C); i++, off += 0x44) {
             u32 *r = (u32 *)(*(s32 *)(self + 0x64) + off);
             if (r[0x34 / 4] & 4) {
-                Abend_Panic(lbl_8032AE20, r);
+                Abend_Panic(sExtractedResNotFreedMsg, r);
             }
             r = (u32 *)(*(s32 *)(self + 0x64) + off);
             r[0x34 / 4] &= ~0xF;
@@ -2161,7 +2161,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
     record_body_two:
         record = (s32 *)(object[0x64 / 4] + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(lbl_8032AE20);
+            Abend_Panic(sExtractedResNotFreedMsg);
         count++;
         record = (s32 *)(object[0x64 / 4] + index);
         value = record[0x34 / 4];
@@ -2185,7 +2185,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
     record_body_three:
         record = (s32 *)(object[0x64 / 4] + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(lbl_8032AE20);
+            Abend_Panic(sExtractedResNotFreedMsg);
         count++;
         record = (s32 *)(object[0x64 / 4] + index);
         value = record[0x34 / 4];
@@ -3716,7 +3716,7 @@ extern "C" s32 fn_8012CAA0(s32 requestedSize, void *source) {
     return (s32)obj;
 }
 
-extern "C" const char lbl_8032AE20[];
+extern "C" const char sExtractedResNotFreedMsg[];
 #pragma scheduling invalid_target
 extern "C" void *fn_8012CB44(void *resourceSet, s32 shouldFree) {
     s32 entryIndex, entryOffset;
@@ -3732,7 +3732,7 @@ extern "C" void *fn_8012CB44(void *resourceSet, s32 shouldFree) {
                 base = *(void **)((char *)resourceSet + 0x60);
                 entry = (char *)base + entryOffset;
                 flags = *(u32 *)((char *)entry + 0x34);
-                if ((flags & 4) != 0) Abend_Panic(lbl_8032AE20, entry);
+                if ((flags & 4) != 0) Abend_Panic(sExtractedResNotFreedMsg, entry);
                 base = *(void **)((char *)resourceSet + 0x60);
                 entry = (char *)base + entryOffset;
                 flags = *(u32 *)((char *)entry + 0x34);
