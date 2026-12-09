@@ -287,7 +287,7 @@ static inline void transformBasis(f32 *dst, const f32 *src,
 extern s32 GetPlayerCarIndex(s32);
 extern void *fn_801E8718(s32);
 extern double fn_8002EFB0(f32, f32);
-extern void *fn_801EA9A0(s32);
+extern void *getCarRecord(s32);
 extern s32 fn_801EA994(void);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_8055D5B4;
@@ -372,7 +372,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     destination[10] = k; destination[11] = l;
     result = (f32)fn_8002EFB0(angle, result);
     *(f32 *)((u8 *)s.global + 0x10) = result;
-    record = fn_801EA9A0(s.resource);
+    record = getCarRecord(s.resource);
     *(u32 *)((u8 *)s.global + 4) = *(u32 *)((u8 *)record + 0x1C);
     s.data = *(s32 **)((u8 *)obj + 0x10);
     s.obj = obj;
@@ -382,7 +382,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     offset = 0;
     goto recordCheck;
 recordLoop:
-    record = fn_801EA9A0(index);
+    record = getCarRecord(index);
     part = (void *)fn_80016474(*(s32 *)((u8 *)record + 0xAC));
     *(u32 *)((u8 *)s.data + offset + 4) = *(u32 *)((u8 *)part + 0x50);
     part = *(void **)((u8 *)record + 8);
@@ -418,11 +418,11 @@ subtractLoop:
 subtractCheck:
     if (index < *(s32 *)((u8 *)s.data + 0x44)) goto subtractLoop;
     *(s32 *)((u8 *)s.data + 0x48) = s.resource;
-    record = fn_801EA9A0(s.resource);
+    record = getCarRecord(s.resource);
     desc = *(void **)((u8 *)record + 8);
     f21 = *(f32 *)((u8 *)desc + 0x2C8);
     f25 = lbl_80560424 / (*(f32 *)((u8 *)obj + 0x28) * lbl_80560420);
-    record = fn_801EA9A0(s.resource);
+    record = getCarRecord(s.resource);
     part = *(void **)((u8 *)record + 8);
     ratio = ((*(f32 *)((u8 *)part + 0x4C) / lbl_8056043C) - *(f32 *)((u8 *)obj + 0x2C)) /
             (*(f32 *)((u8 *)obj + 0x30) - *(f32 *)((u8 *)obj + 0x2C));
@@ -543,11 +543,11 @@ subtractCheck:
         fn_802C8BD0(*(s32 *)obj);
     DrawList_SubmitTriangles((u8 *)&frame + 0x280, 0x29, (unsigned short *)((u8 *)&frame + 0x118), 0xB4);
     DrawList_RestoreNormalMode();
-    record = fn_801EA9A0(s.resource);
+    record = getCarRecord(s.resource);
     index = 0;
     do {
         if (index == GetPlayerCarIndex(s.objKey)) break;
-        record = fn_801EA9A0(index);
+        record = getCarRecord(index);
         actor = getRegisteredObject(index);
         px = *(f32 *)((u8 *)actor + 0x60) - *(f32 *)((u8 *)s.global + 8);
         py = *(f32 *)((u8 *)actor + 0x64) - *(f32 *)((u8 *)s.global + 0xC);

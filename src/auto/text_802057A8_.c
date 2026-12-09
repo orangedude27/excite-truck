@@ -76,7 +76,7 @@ int fn_80205964(void) {
 }
 extern float getPathProgress(void);
 extern void *getGameStateSub(void);
-extern void *fn_801EA9A0(int);
+extern void *getCarRecord(int);
 extern float lbl_80563194,lbl_805631A8,lbl_805631B8,lbl_805631C4,lbl_805631C8,lbl_805631CC,lbl_805631D0,lbl_805631D4,lbl_805631D8,lbl_805631DC,lbl_805631E0,lbl_805631E4,lbl_805631E8;
 extern double lbl_805631B0;
 #pragma push
@@ -140,7 +140,7 @@ void fn_802059C0(void)
     {
       continue;
     }
-    obj = fn_801EA9A0(idx);
+    obj = getCarRecord(idx);
     cnt = *((int *) (((char *) obj) + 0x1C));
     f1 = *((float *) (((char *) (*((void **) (((char *) obj) + 8)))) + 0x2C8));
     if (cnt == 0)

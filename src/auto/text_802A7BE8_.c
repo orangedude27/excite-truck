@@ -63,7 +63,7 @@ void fn_802A7C68(void) {
     #undef dbgDrawCarMarkers
 }
 
-extern void *fn_801EA9A0(void);
+extern void *getCarRecord(void);
 extern void fn_802C8E70(float *, float *);
 extern int fn_802C8FF4(float *, float);
 extern void drawArtPicture(void *, int, float, float, float, float, float);
@@ -90,7 +90,7 @@ extern float lbl_8056490C;
   float scaleFactor;
   float markerSize;
   unsigned int color;
-  carObj = *((void **) (((char *) fn_801EA9A0()) + 8));
+  carObj = *((void **) (((char *) getCarRecord()) + 8));
   posXBits = *((unsigned int *) (((char *) carObj) + 0x24));
   worldPos[1] = *((unsigned int *) (((char *) carObj) + 0x28));
   temp = *((float *) (&worldPos[1]));
@@ -140,7 +140,7 @@ void drawFontTextf(s32 a, f32 b, s32 c, f32 d, ...);
 
 /* ---- what CarMarkers_Draw draws its markers from ----
    Its cars are the records of the CarMgrEntry table of
-   src/auto/text_801EA4C4_.c (fn_801EA9A0(index) is one record); fn_801EA9DC
+   src/auto/text_801EA4C4_.c (getCarRecord(index) is one record); fn_801EA9DC
    refreshes 0x0C-0x40 of a record from the live car object every frame. */
 struct CarRecord {
     u8 field00[4];              /* 0x00 */
@@ -200,7 +200,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
     float f;
     fn_801E85B4();
     manager = (s32)fn_802678C0();
-    obj = *(void **)((char *)((void *(*)(int))fn_801EA9A0)(*arg0) + 8);
+    obj = *(void **)((char *)((void *(*)(int))getCarRecord)(*arg0) + 8);
     x = *(unsigned int *)((char *)obj + 0x24);
     a[1] = *(unsigned int *)((char *)obj + 0x28);
     f = *(float *)&a[1];
@@ -209,7 +209,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
     a[2] = *(unsigned int *)((char *)obj + 0x2C);
     *(float *)&a[1] = f;
     dist = PSVECSquareDistance((Vec *)a, (Vec *)(manager + 0x24));
-    obj = *(void **)((char *)((void *(*)(int))fn_801EA9A0)(*arg1) + 8);
+    obj = *(void **)((char *)((void *(*)(int))getCarRecord)(*arg1) + 8);
     ((float *)a)[0] = *(float *)((char *)obj + 0x24);
     ((float *)a)[1] = *(float *)((char *)obj + 0x28);
     ((float *)a)[2] = *(float *)((char *)obj + 0x2C);
@@ -286,7 +286,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
             continue;
         }
 
-        car = ((void *(*)(int))fn_801EA9A0)(carIndex);
+        car = ((void *(*)(int))getCarRecord)(carIndex);
         carObject = car->object;
         if (carObject->flags & 0x40) {
             continue;
@@ -328,7 +328,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
             alpha = (alpha > zero) ? alpha : zero;
             team = car->team;
             teamFade = one + alpha * slope;
-            myTeam = ((struct CarRecord *)((void *(*)(int))fn_801EA9A0)(GetPlayerCarIndex(-1)))->team;
+            myTeam = ((struct CarRecord *)((void *(*)(int))getCarRecord)(GetPlayerCarIndex(-1)))->team;
 
             lookupRegistryEntry(myTeam);
             if (fn_8027AC50() != 0) {

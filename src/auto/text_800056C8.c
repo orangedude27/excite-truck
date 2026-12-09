@@ -29,7 +29,7 @@ extern void *fn_801B83A0(void); /* the global arena-event master object */
 extern void *lbl_8055D350; /* session state: [7] player index, +0x10 time window, +0x30 HUD object */
 extern f32 lbl_8056011C; /* zero, pooled as a read-only float constant */
 extern s32 GetPlayerCarIndex(void);
-extern void *fn_801EA9A0(void);
+extern void *getCarRecord(void);
 extern s32 fn_801B84D8(s32, s32);
 extern s32 fn_801B8570(s32);
 extern u8 lbl_8034EEB8_arr[]; /* arena overlay object table, indexed by player */
@@ -130,7 +130,7 @@ typedef struct SessionState { /* lbl_8034EE84, what lbl_8055D350 points at */
 #define SESSION     ((SessionState *)lbl_8055D350)
 #define gSessionState lbl_8034EE84
 #define Player_getCarSlot GetPlayerCarIndex
-#define Car_getEntry fn_801EA9A0
+#define Car_getEntry getCarRecord
 #define Hud_queryPlayerFlags fn_801B84D8
 #define OverlayMgr_hasArenaOverlay hasArenaOverlay
 #define Hud_checkArenaCar fn_801B8570
@@ -1621,7 +1621,7 @@ extern "C" void fn_80007318(void) {
     state = (u32 *)lbl_8034EE84;
     state[0x1C / 4] = 0;
     state[0x24 / 4] = ((s32 (*)(s32))GetPlayerCarIndex)(0);
-    ((u32 *)lbl_8034EE84)[0x28 / 4] = (u32)((void *(*)(void *))fn_801EA9A0)(*(void **)((u8 *)lbl_8055D350 + 0x24));
+    ((u32 *)lbl_8034EE84)[0x28 / 4] = (u32)((void *(*)(void *))getCarRecord)(*(void **)((u8 *)lbl_8055D350 + 0x24));
     manager = (u32 **)lbl_8055D350;
     state[0x2C / 4] = *(u32 *)((u8 *)manager[0x28 / 4] + 8);
     state[0x30 / 4] = (u32)((u8 *)manager[0x28 / 4] + 0xC);

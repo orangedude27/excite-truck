@@ -691,7 +691,7 @@ extern "C" s32 fn_8001E974(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void* fn_801EA9A0(s32);
+extern "C" void* getCarRecord(s32);
 extern "C" f32 getGameTimeSeconds(void);
 extern "C" void* getGameStateSub(void);
 extern "C" void boundedSprintf(char*, s32, const char*, ...);
@@ -725,7 +725,7 @@ static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
 extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
     char* base = lbl_802FDB68;
     register s32* record;
-    register void* object = fn_801EA9A0(arg1);
+    register void* object = getCarRecord(arg1);
     f32 now = getGameTimeSeconds();
     s32 offset = arg1 << 3;
     record = (s32*)((u8*)arg0 + offset);

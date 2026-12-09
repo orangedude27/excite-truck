@@ -79,7 +79,7 @@ extern void fn_8001BF0C(int, f32);
 extern int isChallengeTaskActive(void);
 extern void pushAwardsRaceTime(int, int, f32);
 extern s32 *sStatHandler;
-extern unsigned char *fn_801EA9A0();
+extern unsigned char *getCarRecord();
 extern int fn_801EA994(void);
 extern void fn_801CCBA4(void);
 extern void fn_801CCAEC(int);
@@ -1067,7 +1067,7 @@ void fn_801CCAEC(int arg0) {
     char *uiStateBase;
     (void)arg0;
     uiStateBase = (char *)sStatHandler;
-    raceMgr = fn_801EA9A0();
+    raceMgr = getCarRecord();
     if (*raceMgr != 0) {
         racerIndex = raceMgr[0xB4] & 3;
     } else {
@@ -1087,7 +1087,7 @@ void fn_801CCB48(int playerIndex) {
     u8 *entry;
     StatHandler *handler;
     handler = (StatHandler *)sStatHandler;
-    entry = ((u8 *(*)(int))fn_801EA9A0)(playerIndex);
+    entry = ((u8 *(*)(int))getCarRecord)(playerIndex);
     if (entry[0] != 0) {
         slotIndex = entry[0xB4] & 3;
     } else {
@@ -1144,7 +1144,7 @@ check_first:
     i = 0;
     goto check_second;
 second_loop:
-    object = fn_801EA9A0(i);
+    object = getCarRecord(i);
     if (*(s32 *)((u8 *)object + 0x44) == 0x50) {
         ((int (*)(s32, s32, s32, void *, s32, s32, f32))fn_8001BBB4)(
             getCurrentIdentSlot(), *(s32 *)((u8 *)awardsState + 0), *(s32 *)((u8 *)awardsState + 4), (u8 *)object + 0x48,
@@ -1252,7 +1252,7 @@ register unsigned char *var_r5;
 
 if ((fn_801CE898() == 0) &&
 (temp_r31 = sStatHandler, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
-temp_r3 = ((void *(*)(s32))fn_801EA9A0)(arg1);
+temp_r3 = ((void *(*)(s32))getCarRecord)(arg1);
 if (*(unsigned char *)temp_r3 != 0)
 var_r0 = *(unsigned char *)((unsigned char *)temp_r3 + 0xB4) & 3;
 else
@@ -1438,7 +1438,7 @@ register unsigned char *var_r7;
 
 if ((fn_801CE898() == 0) &&
 (temp_r31 = sStatHandler, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
-temp_r3 = ((void *(*)(s32))fn_801EA9A0)(arg1);
+temp_r3 = ((void *(*)(s32))getCarRecord)(arg1);
 if (*(unsigned char *)temp_r3 != 0)
 var_r0 = *(unsigned char *)((unsigned char *)temp_r3 + 0xB4) & 3;
 else
@@ -1621,7 +1621,7 @@ void queueAwardPlace(int playerIndex, int place) {
     awardsBase = (u8 *)sStatHandler;
     if (awardsBase[0x10] != 0) return;
 
-    entry = ((u8 *(*)(s32))fn_801EA9A0)(playerIndex);
+    entry = ((u8 *(*)(s32))getCarRecord)(playerIndex);
     if (entry[0] != 0) {
         slotIndex = entry[0xB4] & 3;
     } else {
@@ -1635,7 +1635,7 @@ void queueAwardPlace(int playerIndex, int place) {
     }
     if (slotState != 0) return;
 
-    entry = ((u8 *(*)(s32))fn_801EA9A0)(playerIndex);
+    entry = ((u8 *(*)(s32))getCarRecord)(playerIndex);
     if (entry[0] == 0) return;
 
     if (*(s32 *)(awardsBase + 0x2A8) == 0) {
@@ -1664,7 +1664,7 @@ extern void fn_8001EFC4();
     if (awardsState[0x10] != 0)
         return;
 
-    entry = ((unsigned char *(*)(int))fn_801EA9A0)(playerIndex);
+    entry = ((unsigned char *(*)(int))getCarRecord)(playerIndex);
     if (entry[0] != 0)
         entrySlot = entry[0xB4] & 3;
     else
@@ -1676,7 +1676,7 @@ extern void fn_8001EFC4();
     if (entryStatus != 0)
         return;
 
-    entry = ((unsigned char *(*)(int))fn_801EA9A0)(playerIndex);
+    entry = ((unsigned char *(*)(int))getCarRecord)(playerIndex);
     if (entry[0] == 0)
         return;
     if (*(int *)(awardsState + 0x2AC) != 0)
@@ -1688,7 +1688,7 @@ extern void fn_8001EFC4();
     if (*(int *)(awardsState + 0x2B0) == 0)
         addPendingCounterValue(2, 1);
 
-    entry = ((unsigned char *(*)(int))fn_801EA9A0)(playerIndex);
+    entry = ((unsigned char *(*)(int))getCarRecord)(playerIndex);
     statData = entry + 0x88;
     ((void (*)(int, void *, int))fn_8001EFC4)(0, statData, 1);
     if (newEntry == 0)
@@ -1756,7 +1756,7 @@ extern "C" void pushAwardsRaceTime(int playerIndex, int pushEnabled, f32 raceTim
     awards = (StatHandler *)sStatHandler;
     if (awards->paused != 0)
         goto done;
-    carRecord = ((u8 *(*)(s32))fn_801EA9A0)(playerIndex);
+    carRecord = ((u8 *(*)(s32))getCarRecord)(playerIndex);
     if (carRecord[0] != 0)
         playerSlot = carRecord[0xB4] & 3;
     else
@@ -1767,7 +1767,7 @@ extern "C" void pushAwardsRaceTime(int playerIndex, int pushEnabled, f32 raceTim
         playerStatus = 1;
     if (playerStatus != 0)
         goto done;
-    carRecord = ((u8 *(*)(s32))fn_801EA9A0)(playerIndex);
+    carRecord = ((u8 *(*)(s32))getCarRecord)(playerIndex);
     if (carRecord[0] == 0 || pushEnabled == 0)
         goto done;
     if (awards->value < lbl_805629FC) {
@@ -2122,7 +2122,7 @@ void fn_801CE6CC(void) {
 
 }
 
-extern unsigned char *fn_801EA9A0();
+extern unsigned char *getCarRecord();
 extern s32 *sStatHandler;
 extern void fn_801CBD48(void *, void *);
 extern void fn_802AE220(void *);
@@ -2201,7 +2201,7 @@ extern "C" void fn_801CE7A0(void) {
 #pragma cplusplus reset
 /* Read a byte from the current entry; index is forwarded to the entry accessor as its argument. */
 int fn_801CE874(int index) {
-    return *fn_801EA9A0();
+    return *getCarRecord();
 }
 
 unsigned int fn_801CE898(void) {

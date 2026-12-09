@@ -289,7 +289,7 @@ void fn_80202718(int arg0) {
     extern void *DrawList_getCurrentMatrix(void);
     extern int fn_801E85B4(void);
     extern void getPlayerConfigLong(int);
-    extern void *fn_801EA9A0(void);
+    extern void *getCarRecord(void);
     extern void fn_801DCEF0(void);
     extern int modPoolGetLoadedModelId(int);
     extern void fn_802C7458(int, int);
@@ -302,7 +302,7 @@ void fn_80202718(int arg0) {
     if (lbl_8055ECD8) {
         int v;
         getPlayerConfigLong(-1);
-        v = *(short *)(*(int *)((char *)fn_801EA9A0() + 8) + 0x30);
+        v = *(short *)(*(int *)((char *)getCarRecord() + 8) + 0x30);
         if (v >= 0) fn_801DCEF0();
         return;
     }

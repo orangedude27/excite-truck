@@ -351,7 +351,7 @@ void fn_8000B09C(int arg0) {
 extern void fn_8017685C(int);
 extern void fn_801AF6FC(void);
 extern void fn_801AF92C(void *);
-extern void *fn_801EA9A0();
+extern void *getCarRecord();
 extern int Abend_Log();
 extern unsigned char lbl_8055D3D5;
 extern int lbl_8055D3E8;
@@ -375,7 +375,7 @@ void fn_8000B150(void *arg0) {
     i = 0;
     entry = (char *)arg0;
     while (i < *(int *)arg0) {
-        value = *(int *)((char *)((void *(*)(int))fn_801EA9A0)(i) + 0xAC);
+        value = *(int *)((char *)((void *(*)(int))getCarRecord)(i) + 0xAC);
         i++;
         *(int *)(entry + 0x10) = value;
         entry += 0x14;
@@ -680,10 +680,10 @@ extern int setPlayerSlotState(int, int);
 extern int GetRacerCount(void);
 extern int pollSlotConfigChange(int, int *, int *);
 extern int getPlayerConfigLong(int);
-extern void *fn_801EA9A0(void);
+extern void *getCarRecord(void);
 /* Polls per-slot controller/input events and dispatches them: acknowledges type 0/3
  * changes (updating slot state or cycling a config entry in sPlayerRecords when the
- * global at fn_801EA9A0()+0x30 is not 3), and forwards other event types to
+ * global at getCarRecord()+0x30 is not 3), and forwards other event types to
  * dispatchPlayerOverlayHandler. */
 /* Poll per-slot controller/config change events for all players and dispatch them: update slot state, cycle a setting value, or forward to the player's overlay handler. */ void pollPlayerInputEvents(void) {
     int eventType;
@@ -700,7 +700,7 @@ loop:
         switch (eventType) {
         case 3:
             getPlayerConfigLong(slot);
-            if (*(int *)((char *)fn_801EA9A0() + 0x30) != 3) {
+            if (*(int *)((char *)getCarRecord() + 0x30) != 3) {
                 if (getPlayerSlotState(slot) != 0)
                     setPlayerSlotState(slot, 0);
                 else
@@ -709,7 +709,7 @@ loop:
             break;
         case 0:
             getPlayerConfigLong(slot);
-            if (*(int *)((char *)fn_801EA9A0() + 0x30) != 3)
+            if (*(int *)((char *)getCarRecord() + 0x30) != 3)
                 handleSettingCommand(slot, 0, (int)slotData);
             break;
         default:

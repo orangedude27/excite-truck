@@ -675,7 +675,7 @@ void fn_802880F4(void) {
     extern int fn_801EA994(void);
     extern int operatorNewArray(int, const char *, int);
     extern int constructNewArray(int, void *, void *, int, int);
-    extern int fn_801EA9A0(int);
+    extern int getCarRecord(int);
     extern int fn_801EE0C8(int);
     extern int lbl_80488648[];
     extern int lbl_8055F6C4;
@@ -692,7 +692,7 @@ void fn_802880F4(void) {
         goto test;
     loop:
         {
-            int carEntry = fn_801EA9A0(index);
+            int carEntry = getCarRecord(index);
             int tableId;
             int effectId;
             if ((unsigned)index < 8)

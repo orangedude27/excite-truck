@@ -781,7 +781,7 @@ void* fn_801E85B4(void) {
 
 extern long fn_8026A298(long);
 extern long GetPlayerCarIndex(long);
-extern unsigned char *fn_801EA9A0(long);
+extern unsigned char *getCarRecord(long);
 extern long cameraSetWantedSubject(long, long);
 extern long fn_8026A2C8(void);
 extern unsigned long lbl_80487CE0[];
@@ -816,7 +816,7 @@ loop:
     idx = idx + 1;
     count = fn_8026A2C8();
     idx = idx % count;
-    if (*fn_801EA9A0(idx) == 0 && idx != startIdx) goto loop;
+    if (*getCarRecord(idx) == 0 && idx != startIdx) goto loop;
     cameraSetWantedSubject(idx, playerId);
 }
 

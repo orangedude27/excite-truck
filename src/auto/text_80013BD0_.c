@@ -1071,7 +1071,7 @@ extern f32 fn_80011E60(void);
 extern f32 getPathProgress(void);
 extern void *getGameStateSub(void);
 extern s32 fn_801EA994();
-extern void *fn_801EA9A0(s32);
+extern void *getCarRecord(s32);
 extern f32 lbl_805603C0, lbl_805603C4, lbl_805603C8;
 extern f64 lbl_80560390;
 #pragma dont_inline on
@@ -1101,16 +1101,16 @@ extern f64 lbl_80560390;
     index = 0;
     total = delta * (f32)frameCount;
     while (index < fn_801EA994()) {
-        record = fn_801EA9A0(index);
+        record = getCarRecord(index);
         entry = *(void **)((u8 *)record + 8);
         progress = lbl_80560360;
-        record = fn_801EA9A0(index);
+        record = getCarRecord(index);
         value = *(s32 *)((u8 *)record + 0x1C);
         if (value > 0) {
             progress = (*(f32 *)((u8 *)entry + 0x2C8) +
                       (f32)(value - 1) * delta) / total;
         }
-        record = fn_801EA9A0(index);
+        record = getCarRecord(index);
         if (*(u8 *)record != 0) {
             resultIndex = activeCount;
             activeCount++;

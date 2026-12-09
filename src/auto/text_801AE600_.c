@@ -7,7 +7,7 @@ extern float fn_801AF9EC(int, float *);
 extern void *fn_801AF8D0(int);
 extern void fn_801AFABC();
 extern int *lbl_8055E624;
-extern unsigned char *fn_801EA9A0(int);
+extern unsigned char *getCarRecord(int);
 extern int fn_801B8728(void);
 extern int fn_801B2C70(void *);
 extern int operatorNew(int, const char *);
@@ -743,7 +743,7 @@ void fn_801AF65C(void) {
 
     while (index < tableBase[0x3C0 / 4]) {
         char *entry = (char *)lbl_8055E624[0] + entryOffset;
-        if (isRaceResultActive(entry) && *fn_801EA9A0(index)) {
+        if (isRaceResultActive(entry) && *getCarRecord(index)) {
             *(unsigned short *)(entry + 0xE) |= 2;
         }
         entryOffset += 0x1C;
@@ -977,6 +977,6 @@ extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
 extern float lbl_80435740[];
 extern int *lbl_8055E624;
-extern unsigned char *fn_801EA9A0(int);
+extern unsigned char *getCarRecord(int);
 extern int fn_801B8728(void);
 extern int fn_801B2C70(void *);

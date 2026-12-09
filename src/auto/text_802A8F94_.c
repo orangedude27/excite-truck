@@ -250,7 +250,7 @@ extern f32 lbl_80564984;
 extern f32 lbl_80564988;
 extern s32 fn_801E85B4(void);
 extern s32 GetPlayerCarIndex(s32);
-extern void *fn_801EA9A0(void);
+extern void *getCarRecord(void);
 extern f32 readFrameTime(void);
 extern void *getGameStateSub(void *);
 extern void MRModel_SetInstanceTransform(s32, void *);
@@ -272,7 +272,7 @@ void fn_802A9428(void) {
     selected = -1;
     index = fn_801E85B4();
     kind = GetPlayerCarIndex(-1);
-    value = *(s32 *)((u8 *)fn_801EA9A0() + 0x1C);
+    value = *(s32 *)((u8 *)getCarRecord() + 0x1C);
     if (kind != ((Unk804BD790 *)((u32)base + 0x98))[index].a ||
         value < base->unk98[index].c) {
         base->unk98[index].d = lbl_80564978;
