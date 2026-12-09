@@ -207,7 +207,7 @@ u16 VFiPFPATH_GetNextCharOfPattern(struct PF_STR* p_pattern, u32 is_long_name) {
     return twc;
 }
 
-u32 VFiPFPATH_DoMatchFileNameWithPattern(u16 c_name, struct PF_FILE_NAME_ITER* p_name, u16 c_pat, struct PF_STR* p_pattern, u32 is_long_name) {
+/* Match a file name against a wildcard pattern ('?' matches one character, '*' matches any run of characters, anything else matches exactly); returns 1 when the whole name matches, 0 otherwise. */ u32 VFiPFPATH_DoMatchFileNameWithPattern(u16 c_name, struct PF_FILE_NAME_ITER* p_name, u16 c_pat, struct PF_STR* p_pattern, u32 is_long_name) {
     struct PF_FILE_NAME_ITER name;
     struct PF_STR pattern;
 
