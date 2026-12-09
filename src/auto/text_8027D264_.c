@@ -513,10 +513,13 @@ void fn_8027D9A4(int slotIndex, int event) {
 
 __declspec(section ".data") extern char gCareerResults[];
 void updateCareerResults(void) {
-    /* Update the current player's 8-byte score entry in gCareerResults. */
-    int outA, unusedA, outB, outWeight;
+    /* Update the current player's 8-byte career-result entry: word 0 accumulates the
+     * full resource sizes of the 3 player groups; word 1 gets the loaded/declared
+     * resource-size ratio as a 0..100 score (negative results clamped to 0). */
+    int groupSizeSum, groupSizeTotal;
+    int loadedSizeSum, loadedWeight;
     int *playerEntry;
-    int score;
+    int percent;
     int i;
     int total;
     int weight;
@@ -528,22 +531,22 @@ void updateCareerResults(void) {
     playerEntry[0] = 0;
     i = 0;
     do {
-        sumPlayerGroupFullResourceSizes(i, &outA, &unusedA);
-        playerEntry[0] += outA;
+        sumPlayerGroupFullResourceSizes(i, &groupSizeSum, &groupSizeTotal);
+        playerEntry[0] += groupSizeSum;
         i++;
     } while (i < 3);
     total = 0;
     weight = 0;
     j = 0;
     do {
-        sumPlayerGroupLoadedResourceSizes(j, &outB, &outWeight);
+        sumPlayerGroupLoadedResourceSizes(j, &loadedSizeSum, &loadedWeight);
         j++;
-        total += outB;
-        weight += outWeight;
+        total += loadedSizeSum;
+        weight += loadedWeight;
     } while (j < 3);
-    score = total * 100 / weight;
-    score &= (-score & ~score) >> 31;
-    clampedScore = score >= 100 ? 100 : score;
+    percent = total * 100 / weight;
+    percent &= (-percent & ~percent) >> 31; /* clamp negative scores to 0 */
+    clampedScore = percent >= 100 ? 100 : percent;
     playerEntry[1] = clampedScore;
 }
 
