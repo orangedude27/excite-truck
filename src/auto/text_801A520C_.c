@@ -258,7 +258,7 @@ extern "C" void fn_801A61B0(void *, void *, float);
 extern unsigned char lbl_8055A518;
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801A54EC(void *arg0) {
+extern "C" void truckUpdate(void *arg0) {
     /* Updates an object: runs per-frame helpers, conditionally refreshes state from a subobject, and initializes 8 child entries. */
     struct Dummy11 {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
@@ -590,12 +590,12 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
     float values[3];
     int count;
-    int i;
+    unsigned short i;
     int val;
-    void *record = arg0;
     void *slot = (char *)arg0 + 0x2724;
     void *candidate = 0;
     void *other = 0;
+    void *record = arg0;
     int temp;
     int temp2;
 
