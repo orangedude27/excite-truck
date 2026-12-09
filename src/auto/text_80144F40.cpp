@@ -1739,19 +1739,19 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern "C" void hudSetEntryTextRaw(void *arg0, const char *arg1, ...) {
+/* Formats varargs text into a 512-byte stack buffer and applies it to the HUD text object via drawTextEntryRaw; panics if the result reaches the buffer size. */ extern "C" void hudSetEntryTextRaw(void *entry, const char *format, ...) {
     /* Format varargs text into a stack buffer and append it to the text object.
        If the formatted result would be >= 0x200 bytes (including terminator), log
        an oversized-text error via Abend_Panic with the length and format string,
        but still pass the buffer to drawTextEntryRaw. No-op if arg0 is NULL. */
     char buffer[0x200];
-    if (arg0 != 0) {
+    if (entry != 0) {
         va_list args;
-        va_start(args, arg1);
-        vsprintf(buffer, arg1, args);
+        va_start(args, format);
+        vsprintf(buffer, format, args);
         if (strlen(buffer) >= 0x200)
-            Abend_Panic(lbl_8032D1A4, strlen(buffer), arg1);
-        drawTextEntryRaw(arg0, (u32)buffer);
+            Abend_Panic(lbl_8032D1A4, strlen(buffer), format);
+        drawTextEntryRaw(entry, (u32)buffer);
     }
 }
 #pragma dont_inline reset
