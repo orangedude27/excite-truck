@@ -177,7 +177,7 @@ int dispatchNandRequest(int requestIndex) {
 }
 #pragma scheduling on
 /* Request a kernel reset into the Wii home menu (reset mode 1); used on fatal NAND errors. */
-void fn_802E8918(void) {
+void resetToHomeMenu(void) {
     KERNEL_Reset(1);
 }
 
@@ -190,7 +190,7 @@ void recoverNandSpace(int requestedFreeBytes) {
 #define nandLogPrintf        Abend_Log
 #define nandDispatchRequest  dispatchNandRequest
 #define rmemcardSpaceReady   pollNandSpaceReady
-#define rmemcardResetHome    fn_802E8918
+#define rmemcardResetHome    resetToHomeMenu
 #define APP_BLOCKS_OVER 1 /* NAND_CHECK_TOO_MANY_APP_BLOCKS */
 #define APP_FILES_OVER  2 /* NAND_CHECK_TOO_MANY_APP_FILES */
 #define ANY_LIMIT_OVER  0xF
@@ -327,7 +327,7 @@ extern int pollNandSpaceReady(void);
 void rmemcardCorruptReset(void) {
     for (;;) {
         if (((int (*)(int))dispatchNandRequest)(4) != 0) {
-            ((void (*)(void))fn_802E8918)();
+            ((void (*)(void))resetToHomeMenu)();
             return;
         }
         if (pollNandSpaceReady() != 0)
