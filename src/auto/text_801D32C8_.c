@@ -490,7 +490,7 @@ extern void fn_8017B164(void *);
 extern void fn_8017B81C(void);
 extern void fn_801D4598(void *, float);
 extern float sCurrentGameTime;
-extern float lbl_80562AC0;
+extern float sPhobScaleDamping;
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -498,7 +498,7 @@ extern float lbl_80562AC0;
  * Updates this object's damping/scale state based on its current mode.
  * Mode 2 applies the cached global value through fn_801D4598; otherwise, if the
  * cached value is below the threshold at +0x224/+0x234, the six scale values at
- * +0x118 are damped by lbl_80562AC0. If neither case applies, resetPhobMotionState
+ * +0x118 are damped by sPhobScaleDamping. If neither case applies, resetPhobMotionState
  * resets the object and clears the field at +0x1E4.
  */
 extern "C" void updatePhobMotionState(void *arg0) {
@@ -516,7 +516,7 @@ extern "C" void updatePhobMotionState(void *arg0) {
         fn_8017B81C();
         scaleValues = (float *)((char *)arg0 + 0x118);
         firstScale = scaleValues[0];
-        dampingFactor = lbl_80562AC0;
+        dampingFactor = sPhobScaleDamping;
         scaleValues[0] = firstScale * dampingFactor;
         scaleValues[1] *= dampingFactor;
         scaleValues[2] *= dampingFactor;
