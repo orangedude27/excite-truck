@@ -262,7 +262,7 @@ extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
-extern char lbl_802FBC08[];
+extern char sWeatherValFile[];
 extern char lbl_802FBC18[];
 extern int sWeatherKey;
 extern int sWeatherNone;
@@ -272,7 +272,7 @@ extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" int stricmp(const char *, const char *);
-extern "C" char lbl_802FBC08[];
+extern "C" char sWeatherValFile[];
 extern "C" char lbl_802FBC18[];
 extern "C" int sWeatherKey;
 extern "C" int sWeatherNone;
@@ -303,7 +303,7 @@ extern "C" void checkWeatherMatch(void) {
     manager = *(void **)((u8 *)(void *)lbl_8055D3B8 + 0x20);
     contestWeather = ((ManagerView *)manager)->getName((const char *)&sWeatherKey);
     resourceWeather = (const char *)&sWeatherNone;
-    resource = getQuietValueFile(lbl_802FBC08);
+    resource = getQuietValueFile(sWeatherValFile);
     if (resource != 0) {
         item = ((ResourceView *)resource)->getItem((const char *)&sWeatherKey);
         resourceWeather = ((ResourceView *)item)->getName((const char *)&sResKey);
@@ -467,7 +467,7 @@ void loadTrackResources(void* track)
     extern u8 lbl_80558A3C;
 
     char* base = lbl_8034F4C8;
-    char* db = lbl_802FBC08;
+    char* db = sWeatherValFile;
     void* resource;
     void* manager;
     void* item;
