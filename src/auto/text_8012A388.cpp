@@ -1228,7 +1228,7 @@ extern "C" s32 strstr(const char *, const char *);
 static inline s32 res_entry_use_count(s32 a, s32 b, struct ResEntry *entry) { return entry->useCount; }
 static inline u32 res_entry_flags(s32 a, s32 b, struct ResEntry *entry) { return entry->flags; }
 
-extern "C" void fn_8012BA1C(void *resource) {
+extern "C" void logResourceUsageWarnings(void *resource) {
     /* Log usage warnings for a resource archive: entries with a positive use
      * count, and, for ".trk" archives other than the named exception, entries
      * whose flags report them as non-resident. */
@@ -1276,7 +1276,7 @@ extern "C" void freeResourceSetNode(s32 listHead, void *node) {
     u32 flags;
 
     if (((u32 (*)(void *))fn_8012BB18)(node) == 0) return;
-    fn_8012BA1C(node);
+    logResourceUsageWarnings(node);
     fn_8012BC24((void **)listHead, node);
     if (node == 0) return;
     if (*(u8 *)((u8 *)node + 0xAC) != 0) {
@@ -1700,7 +1700,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
     {
         s32 index;
 
-        fn_8012BA1C(self + 4);
+        logResourceUsageWarnings(self + 4);
         fn_8012BC24((void **)&gResourceSetList, self + 4);
         count = 0;
         index = 0;
@@ -2026,7 +2026,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
         *(u8 *)(self + 0xB0) = 0;
         break;
     case 3:
-        fn_8012BA1C(self + 4);
+        logResourceUsageWarnings(self + 4);
         fn_8012BC24((void **)&gResourceSetList, self + 4);
         for (i = 0, off = 0; i < *(s32 *)(self + 0x8C); i++, off += 0x44) {
             u32 *r = (u32 *)(*(s32 *)(self + 0x64) + off);
@@ -2177,7 +2177,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         *(u8 *)(self + 0xB0) = 0;
         break;
     case 3:
-        fn_8012BA1C(self + 4);
+        logResourceUsageWarnings(self + 4);
         fn_8012BC24((void **)&gResourceSetList, self + 4);
         count = 0;
         index = 0;
