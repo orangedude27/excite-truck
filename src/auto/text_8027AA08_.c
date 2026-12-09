@@ -18,7 +18,7 @@ char fn_8027AA48(void) {
 
 extern int fn_8027ABF8(int);
 extern int findRegistryEntryById(int, int);
-extern void fn_8013CA3C(int, int);
+extern void onClosestScoringPair(int, int);
 extern int lbl_8055F638;
 extern char lbl_804A3EE0[];
 #pragma scheduling invalid_target
@@ -58,7 +58,7 @@ void notifyClosestScoringEntries(int unused) {
                 j++;
             }
             if (closestValue != -1 && findRegistryEntryById(currentScore, closestValue) > lbl_8055F638)
-                fn_8013CA3C(closestIndex, i);
+                onClosestScoringPair(closestIndex, i);
             currentEntry += 0x78;
             i++;
         }

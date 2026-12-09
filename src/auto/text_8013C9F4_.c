@@ -28,7 +28,7 @@ void fn_8013C9F4(s32 arg0) {
 /* Empty hook: the close-score scan notifyClosestScoringEntries calls it with the index of an entry
  * and of the rival closest to it in score, once that best score gap still exceeds
  * the threshold at lbl_8055F638; the shipped game does nothing here. */
-void fn_8013CA3C(s32 closestIndex, s32 entryIndex) {
+void onClosestScoringPair(s32 closestIndex, s32 entryIndex) {
 
 }
 
