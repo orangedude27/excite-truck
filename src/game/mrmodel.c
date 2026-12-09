@@ -1203,9 +1203,6 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 int MRModel_LoadModel(int modelPath) {
 #define modlTag         0x4D4F444C
 #define expectedVersion 0xC
-#define fixupResource   mrModelFixupResource
-#define forEachGroup    VisitGroupIds
-#define groupHook       mrModelEmptyGroupHook
     void *modelData;
     int dataSize;
     u32 version;
@@ -1219,10 +1216,10 @@ int MRModel_LoadModel(int modelPath) {
                 Abend_Panic(lbl_8034B2E8, version, expectedVersion, modelPath);
             }
             DCStoreRangeNoSync(modelData, dataSize);
-            fixupResource(modelData, modelPath);
+            mrModelFixupResource(modelData, modelPath);
         }
         if (isNew != 0) {
-            forEachGroup(modelData, groupHook);
+            VisitGroupIds(modelData, mrModelEmptyGroupHook);
         }
         return (int)modelData;
     }
@@ -1230,9 +1227,6 @@ int MRModel_LoadModel(int modelPath) {
     return 0;
 #undef modlTag
 #undef expectedVersion
-#undef fixupResource
-#undef forEachGroup
-#undef groupHook
 }
 
 #pragma dont_inline on
