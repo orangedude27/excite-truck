@@ -721,7 +721,7 @@ extern float lbl_8055A958;
 extern void fn_80176A00(s32);
 extern s32 fn_801E8838(void);
 extern s32 fn_80202B00(void);
-extern s32 fn_80176780(s32, s32);
+extern s32 requestPhysicsMode(s32, s32);
 extern float lbl_8055A958, lbl_805629B0, lbl_805629AC;
 extern s32 fn_80179318(void);
 extern void fn_80176858(void);
@@ -787,7 +787,7 @@ int __repair_literal;
         if ((u8)lbl_8055E7E3 != 0) return;
         lbl_8055E7E3 = 1;
         Abend_Log(str + 0x2a0, t);
-        fn_80176780(0x8102, 0);
+        requestPhysicsMode(0x8102, 0);
         return;
     }
     lbl_8055E7E3 = 0;
@@ -4024,7 +4024,7 @@ extern char lbl_8055E7E1;
 extern char lbl_8055E80C;
 extern char lbl_8033701C[]; /* "intrlude.txt" */
 s32 consoleTextKey();
-s32 fn_80176780(s32, s32);
+s32 requestPhysicsMode(s32, s32);
 void fn_801C9514(void);
 
 /* State of the debug interlude overlay that the key handler below drives; the
@@ -4040,7 +4040,7 @@ void fn_801C9514(void);
 #define KEY_CURSOR_LEFT   0x126        /* debug keyboard cursor messages */
 #define KEY_CURSOR_RIGHT  0x128
 #define console_text_key  consoleTextKey  /* edits the console line consoleLine */
-#define physics_switch    fn_80176780  /* new mode + PHYS_FLAG_* bits, extra byte */
+#define physics_switch    requestPhysicsMode  /* new mode + PHYS_FLAG_* bits, extra byte */
 #define save_interlude    saveInterludeTableFile  /* writes the timeline table to a file */
 #define fast_forward_time fn_801C9514  /* ticks the game on by 0.1 s */
 #define menu_move         menuMove  /* steps the menu item selection, wrapping */

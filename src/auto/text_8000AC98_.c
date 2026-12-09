@@ -736,7 +736,7 @@ extern int fn_801769A8(void);
 extern int isInputPending(void);
 extern int readLatestKey(void);
 extern int fn_8020DE1C(void);
-extern void fn_80176780(int, int);
+extern void requestPhysicsMode(int, int);
 extern void dispatchGameLoopKey(int, int);
 extern unsigned char lbl_8055D3ED;
 #pragma push
@@ -805,7 +805,7 @@ void GameLoop_handleHomeAndKeys(void) {
             fn_8020DE1C() != 0 ||
             fn_801E8838() != 0)
             goto call_key;
-        fn_80176780(2, 0);
+        requestPhysicsMode(2, 0);
         return;
     }
 call_key:
@@ -995,7 +995,7 @@ extern "C" void runGameLoop(void *arg0, int arg1) {
      * transitions, and may restart; finally tears down via arg0. */
     isActive = fn_80204024();
     fn_8000AF1C(arg0);
-    fn_80176780(0x1200, 0);
+    requestPhysicsMode(0x1200, 0);
     if (arg1 != 0) {
         ((Interface *)arg1)->begin();
     }
@@ -1006,7 +1006,7 @@ restart:
     if (isActive == 0) {
         fn_80019B3C();
     }
-    fn_80176780(0x10002, 0);
+    requestPhysicsMode(0x10002, 0);
 
     sampleValue = fn_80019B78();
     frameLimit = ((-sampleValue | sampleValue) >> 31) & 0x1F4;
@@ -1053,7 +1053,7 @@ state_check:
         } while (fn_80009CB8() != 0);
         fn_80128678();
     }
-    fn_80176780(0x1200, 0);
+    requestPhysicsMode(0x1200, 0);
     if (fn_80009C8C() != 0) {
         goto restart;
     }

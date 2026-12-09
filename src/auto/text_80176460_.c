@@ -150,10 +150,10 @@ extern f32 lbl_80561B44;
 extern void setSoundGroupVolume(s32, f32);
 extern s32 HomeMenu_isActive(void);
 
-/* Physics module command: lbl_804303D4 is the request fn_80176780 files,
+/* Physics module command: lbl_804303D4 is the request requestPhysicsMode files,
  * lbl_804303C8 the one in effect that fn_80176C4C copies it over on the next
  * tick.  The mode to switch to travels in the low byte of the first argument
- * of fn_80176780, the flags in its bits 0x1FF00. */
+ * of requestPhysicsMode, the flags in its bits 0x1FF00. */
 typedef struct PhysicsCommand {
     s32 mode;  /* 0x00: mode to switch to, PHYS_MODE_NONE when there is none */
     s32 flags; /* 0x04: PHYS_FLAG_* bits of the request */
@@ -166,7 +166,7 @@ typedef struct PhysicsCommand {
 #define PHYS_FLAG_APPLY_NOW 0x1000  /* take the command through at once */
 #define PHYS_FLAG_FADE      0x8000  /* fade, unless one is already running */
 #define PHYS_FLAG_REFADE    0x10000 /* mark the fade done, then fade again */
-#define PHYS_FLAG_MASK      0x1FF00 /* the flag bits of a fn_80176780 request */
+#define PHYS_FLAG_MASK      0x1FF00 /* the flag bits of a requestPhysicsMode request */
 #define sPendingCommand     lbl_804303D4 /* the PhysicsCommand waiting its turn */
 #define STR_PHYS_FADER_ACTIVE lbl_803316B4 /* "physics: hey, phys-fader was active! (new race mode)" */
 
@@ -311,20 +311,20 @@ void fn_80176734(void) {
     fn_80177048();
 }
 #pragma scheduling on
-/* Empty stub; called as a no-op hook from fn_80176780. */
+/* Empty stub; called as a no-op hook from requestPhysicsMode. */
 void fn_8017677C(void) {
 }
 
 #pragma push
 #pragma scheduling invalid_target
-/* fn_80176780 - files a physics mode change and starts it.  The low byte of
+/* requestPhysicsMode - files a physics mode change and starts it.  The low byte of
  * `mode` is the mode to switch to and its PHYS_FLAG_MASK bits the flags for
  * the request (PHYS_FLAG_100 is dropped while lbl_8055E3E4 is set).  The
  * request goes into sPendingCommand, which fn_80176C4C takes over on the next
  * tick, and the switch is started: straight through with
  * PHYS_FLAG_APPLY_NOW, otherwise behind a fade - warning first if a fade of
  * the previous mode is still running. */
-void fn_80176780(int mode, u8 *extraByte) {
+void requestPhysicsMode(int mode, u8 *extraByte) {
     s32 flags;
     s32 masked;
     masked = mode & PHYS_FLAG_MASK;

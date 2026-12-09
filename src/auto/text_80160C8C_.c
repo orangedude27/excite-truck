@@ -3246,7 +3246,7 @@ extern void fn_8018ADBC(void *, f32);
 extern void fn_8018ADB4(void *, f32);
 extern void fn_8018ADA4(void *, f32);
 extern void fn_8017CFFC(void *, u32 *, f32 *, f32 *);
-extern void fn_80176780(int, int);
+extern void requestPhysicsMode(int, int);
 extern void startDspIfIdle(void);
 extern f32 lbl_80561878;
 extern f32 lbl_80561874;
@@ -3344,7 +3344,7 @@ struct LevelSelectMenu {
         selected_subtask_index = choice;
         listCount = *(s32 *)((u8 *)subtask_list + 4);
         if (choice < listCount)
-            fn_80176780(0x8002, 0);
+            requestPhysicsMode(0x8002, 0);
         else
             startDspIfIdle();
     }

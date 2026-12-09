@@ -444,7 +444,7 @@ void fn_80005C20(void) {
 #pragma cplusplus off
 extern void *operatorNew(s32, const char *);
 extern void *initLapInfoHud(void *, s32);
-extern void fn_80176780(s32, s32);
+extern void requestPhysicsMode(s32, s32);
 extern s32 fn_801B8914(void);
 extern s32 fn_801B8900(void);
 extern void *createSaveObject(void *);
@@ -509,7 +509,7 @@ extern "C" void fn_80005C88(void) {
             *(void **)object_3 = lbl_802FB318;
             ((u8 *)object_3)[4] = 0;
             ((u8 *)object_3)[5] = 0;
-            fn_80176780(0x1000, 0);
+            requestPhysicsMode(0x1000, 0);
         }
         *(void **)((u8 *)lbl_8034EEB8 + 4) = object_3;
     } else {
