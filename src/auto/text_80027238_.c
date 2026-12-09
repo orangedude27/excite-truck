@@ -8,16 +8,10 @@ int __FileWrite(void *file, void *buffer, unsigned int size)
   unsigned int result = ((unsigned int (*)(void *, unsigned int, unsigned int, void *)) __fwrite)(buffer, 1, size, file);
   if (size == result)
   {
-  }
-  else
     if (size)
-  {
-    file = 0;
-  }
-  else
-    if (result)
-  {
-    file = 0;
+    {
+      result = 0;
+    }
   }
   else
   {
