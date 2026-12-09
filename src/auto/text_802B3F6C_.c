@@ -572,43 +572,43 @@ __declspec(section ".sdata") extern int gSkagList[];
  * list at gSkagList and the list itself. */
 void freeSkagbagTables(void) {
     SkagBlock_802B4BDC *block;
-    int zero;
-    int offset;
+    int zeroWord;
+    int byteOffset;
     SkagTable_802B4BDC **table;
-    int i;
-    int count;
+    int tableIndex;
+    int blockIndex;
 
-    i = 0;
+    tableIndex = 0;
     table = (SkagTable_802B4BDC **)gSkagbagTables;
     do {
         freeSkagTableBlock(table);
-        i += 1;
+        tableIndex += 1;
         table += 1;
-    } while ((unsigned int)i < 0x80);
+    } while ((unsigned int)tableIndex < 0x80);
 
-    count = 0;
-    offset = 0;
-    zero = 0;
+    blockIndex = 0;
+    byteOffset = 0;
+    zeroWord = 0;
     goto check_count;
 loop:
-    block = *(SkagBlock_802B4BDC **)((char *)SKAG_LIST->blocks + offset);
+    block = *(SkagBlock_802B4BDC **)((char *)SKAG_LIST->blocks + byteOffset);
     if (block != 0) {
         if (block != 0) {
             int end = block->end;
             if (end != 0)
                 freeNewArrayBlock(end - 0x10);
             if (block != 0) {
-                block->records = zero;
-                block->used = zero;
-                block->capacity = zero;
+                block->records = zeroWord;
+                block->used = zeroWord;
+                block->capacity = zeroWord;
             }
         }
         fn_80128668(block);
     }
-    offset += 4;
-    count += 1;
+    byteOffset += 4;
+    blockIndex += 1;
 check_count:
-    if (count < SKAG_LIST->count)
+    if (blockIndex < SKAG_LIST->count)
         goto loop;
     destroySkagList(gSkagList);
 }
