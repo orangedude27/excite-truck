@@ -3768,7 +3768,7 @@ extern int fn_80238A20(void);
  * the sTimelineTypeNames blob) at x=400, y=180, then its time ("t: %.2f") one
  * line advance below, and finally hands the entry to draw_entry_details to
  * print the fields that go with its type under both lines. */
-void drawTimelineSelectionDetails(void) {
+/* Debug overlay detail panel for the selected timeline entry: its type name, its time, then drawEntryDetails' type-specific fields. */ void drawTimelineSelectionDetails(void) {
     if (sTimelineCount != 0) {
         typedef struct TimelineEntry {
             f32 time; /* +0x0: sort key of the entry */
