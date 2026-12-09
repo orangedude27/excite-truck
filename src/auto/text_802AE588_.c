@@ -46,7 +46,7 @@ extern void *lbl_8055CD78;
 extern void fn_80128668(void*);
 extern char lbl_8055F981;
 extern int lbl_8055F97C;
-extern const float lbl_80564AF0;
+extern const float gridCellSize;
 extern float lbl_80564B6C;
 extern float lbl_80564B84;
 extern float lbl_80564BB0;
@@ -279,7 +279,7 @@ void fn_802AE7C0(void) {
  * eight tile footings below, i.e. where each level starts in the tile list.
  * The lbl_80564B40..lbl_80564B6C globals are the .sdata2 copies of the
  * literals 10, 2, 4, 8, 16, 32, 3, 64, 128, 256, sqrt(2) and 0.5;
- * lbl_80564AF0 is 2.0f, the world units per grid cell. */
+ * gridCellSize is 2.0f, the world units per grid cell. */
 /* Default start-up of the world-grid/water subsystems when the FRAG resource is missing: record whether swlmap.tex is present, build/allocate the grid pyramid, start each subsystem, read the water_layer and crystal_mode config values, lay out the seven level start offsets, then finish initialization. */ extern "C" void initWorldGridWaterFallback(void) {
     float footing[8];
     float start;
@@ -308,22 +308,22 @@ void fn_802AE7C0(void) {
         ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();
         lbl_8055F981 = config->status(lbl_8034A038, 0); /* "crystal_mode" */
     }
-    footing[0] = lbl_80564B40 * (lbl_80564B44 * lbl_80564AF0);
+    footing[0] = lbl_80564B40 * (lbl_80564B44 * gridCellSize);
     start = footing[0];
-    footing[1] = lbl_80564B48 * (lbl_80564B48 * lbl_80564AF0);
-    footing[2] = lbl_80564B48 * (lbl_80564B4C * lbl_80564AF0);
-    footing[3] = lbl_80564B40 * (lbl_80564B50 * lbl_80564AF0);
-    footing[4] = lbl_80564B48 * (lbl_80564B54 * lbl_80564AF0);
-    footing[5] = lbl_80564B58 * (lbl_80564B5C * lbl_80564AF0);
-    footing[6] = lbl_80564B44 * (lbl_80564B60 * lbl_80564AF0);
-    footing[7] = lbl_80564B64 * lbl_80564AF0;
+    footing[1] = lbl_80564B48 * (lbl_80564B48 * gridCellSize);
+    footing[2] = lbl_80564B48 * (lbl_80564B4C * gridCellSize);
+    footing[3] = lbl_80564B40 * (lbl_80564B50 * gridCellSize);
+    footing[4] = lbl_80564B48 * (lbl_80564B54 * gridCellSize);
+    footing[5] = lbl_80564B58 * (lbl_80564B5C * gridCellSize);
+    footing[6] = lbl_80564B44 * (lbl_80564B60 * gridCellSize);
+    footing[7] = lbl_80564B64 * gridCellSize;
     {
         int tile = 2;
         float *slot = &lbl_804BE090[1];
         float *next = &footing[1];
         for (i = 0; i < 7; i++) {
             float size = *next;
-            float diagonal = (lbl_80564B68 * (lbl_80564B6C * lbl_80564AF0)) * (float)((tile << 1) + tile);
+            float diagonal = (lbl_80564B68 * (lbl_80564B6C * gridCellSize)) * (float)((tile << 1) + tile);
             *slot = start;
             start += (diagonal > size) ? diagonal : size;
             tile *= 2;
@@ -735,7 +735,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     temp_f22 = lbl_80564B80;
     temp_r3_4 = *(s32 *)((u8 *)(workspace) + (0)) * 0x1C;
     temp_f27 = lbl_80564B38;
-    temp_f31 = lbl_80564AF0;
+    temp_f31 = gridCellSize;
     *(s32 *)((u8 *)(workspace) + (0)) = (s32) (*(s32 *)((u8 *)(workspace) + (0)) + 1);
     temp_r6_3 = workspace + temp_r3_4;
     *(s16 *)((u8 *)(temp_r6_3) + (4)) = 0;
@@ -1259,13 +1259,13 @@ void fn_802AFF80(void *list, short value) {
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation on
-/* Sample the terrain height at grid cell (gridX, gridZ), scaled by lbl_80564AF0
+/* Sample the terrain height at grid cell (gridX, gridZ), scaled by gridCellSize
  * into world space, append the (x, height, z) point to the point buffer
  * lbl_8055F974, and return the point's u16 index. */
 /* Sample the terrain height at grid cell (arg0, arg1) scaled into world space, append the (x, height, z) point to the point buffer lbl_8055F974, and return its u16 index. */ int fn_802AFFA8(int gridX, int gridZ) {
     float point[3];
-    float x = (float)gridX * lbl_80564AF0;
-    float z = (float)gridZ * lbl_80564AF0;
+    float x = (float)gridX * gridCellSize;
+    float z = (float)gridZ * gridCellSize;
     point[0] = x;
     point[2] = z;
     point[1] = fn_801DCF48(0, x, z);
@@ -1469,7 +1469,7 @@ s32 isTileClearAtPosition(void *position) {
     if (fn_802AE7AC() != 0) {
         inRange = 0;
         bound = lbl_80564B84;
-        scratch = lbl_80564AF0;
+        scratch = gridCellSize;
         bound *= scratch;
         negBound = lbl_80564B6C;
         bound *= negBound;
@@ -1482,7 +1482,7 @@ s32 isTileClearAtPosition(void *position) {
         }
         if (inRange != 0) {
             x = *(f32 *)position;
-            scratch = lbl_80564AF0;
+            scratch = gridCellSize;
             zCoord = *(f32 *)((u8 *)position + 8);
             cellX = (s32)(x / scratch);
             cellZ = (s32)(zCoord / scratch);
@@ -1520,7 +1520,7 @@ extern s32 fn_802B1C50(s32, s32, s32);
     if ((fn_802AE7AC() != 0) && (gActiveMaterialSet != 0)) {
         inRange = 0;
         playAreaBound = lbl_80564B84;
-        coord = lbl_80564AF0;
+        coord = gridCellSize;
         playAreaBound *= coord;
         negPlayAreaBound = lbl_80564B6C;
         playAreaBound *= negPlayAreaBound;
@@ -1534,8 +1534,8 @@ extern s32 fn_802B1C50(s32, s32, s32);
         if (inRange != 0) {
             x = *(f32 *)position;
             zCoord = *(f32 *)((u8 *)position + 8);
-            cellX = (s32)(x / lbl_80564AF0);
-            cellZ = (s32)(zCoord / lbl_80564AF0);
+            cellX = (s32)(x / gridCellSize);
+            cellZ = (s32)(zCoord / gridCellSize);
             blockX = (s16)((s16)(cellX & ~7) + 4);
             blockZ = (s16)((s16)(cellZ & ~7) + 4);
             tileFlags = *(u32 *)((u8 *)findGridCell(blockX, blockZ, 4) + 8);
@@ -1565,7 +1565,7 @@ s32 fn_802B04D4(void *arg0) {
     if ((s32)modePtr >= 0) {
         var_r0 = 0;
         temp_f2 = lbl_80564B84;
-        temp_f0 = lbl_80564AF0;
+        temp_f0 = gridCellSize;
         temp_f2 *= temp_f0;
         temp_f1 = lbl_80564B6C;
         temp_f2 *= temp_f1;
@@ -1578,8 +1578,8 @@ s32 fn_802B04D4(void *arg0) {
             }
         }
         if (var_r0 != 0) {
-            intX = (s16)(*(f32 *)arg0 / lbl_80564AF0);
-            intZ = (s16)(*(f32 *)((char *)arg0 + 8) / lbl_80564AF0);
+            intX = (s16)(*(f32 *)arg0 / gridCellSize);
+            intZ = (s16)(*(f32 *)((char *)arg0 + 8) / gridCellSize);
             return (u8)lbl_8055F97C < fn_802BBD38(intX, intZ);
         }
         return 1;
