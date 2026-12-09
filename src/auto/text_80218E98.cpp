@@ -6874,25 +6874,62 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
 extern "C" u32 fn_80223AAC(void) { return 1; }
 
 #pragma fp_contract on
-extern "C" void *ImageWidget_construct(void *arg0, void *arg1, s32 arg2) {
-    fn_80218F80();
-    *(void **)arg0 = lbl_8033E3D4;
-    screenToCentered((f32 *)((u8 *)arg0 + 0x244),
-                (f32 *)((u8 *)arg0 + 0x248),
-                *(s32 *)((u8 *)arg1 + 8),
-                *(s32 *)((u8 *)arg1 + 0xC));
-    *(s32 *)((u8 *)arg0 + 0x24C) = *(s32 *)((u8 *)arg1 + 0x9C);
-    if ((u8 *)arg1 + 0x40 != 0) {
-        *(s32 *)((u8 *)arg0 + 0x250) = ((s32 (*)(void *))gxGetImageArt)((u8 *)arg1 + 0x40);
+/* Constructs an image widget (class vtable lbl_8033E3D4): runs the base widget ctor,
+ * installs the vtable, centres the widget box on the descriptor's x/y, loads the
+ * picture named by the descriptor's path (+0x40) and gives it the descriptor's width
+ * (+0x14) as a square draw size, starts the fade scalar at 1.0, allocates the widget's
+ * own identity UI context, and records watchedId, the id the fade follows. */
+extern "C" void *ImageWidget_construct(void *widget, void *descriptor, s32 watchedId) {
+#define imageWidgetVtable   lbl_8033E3D4
+#define DESC_X              0x8   /* descriptor: widget box left  */
+#define DESC_Y              0xC   /* descriptor: widget box top   */
+#define DESC_SIZE           0x14  /* descriptor: square draw size */
+#define DESC_IMAGE_PATH     0x40  /* descriptor: picture name     */
+#define DESC_WATCH_ID       0x9C  /* descriptor: watched id       */
+#define WIDGET_X            0x244 /* widget: centred x            */
+#define WIDGET_Y            0x248 /* widget: centred y            */
+#define WIDGET_ID           0x24C /* widget: cached watched id    */
+#define WIDGET_IMAGE        0x250 /* widget: picture handle       */
+#define WIDGET_WIDTH        0x254 /* widget: draw width           */
+#define WIDGET_HEIGHT       0x258 /* widget: draw height          */
+#define WIDGET_FADE         0x25C /* widget: fade scalar          */
+#define WIDGET_CONTEXT      0x260 /* widget: UI context           */
+#define WIDGET_WATCH_ID     0x264 /* widget: watched id           */
+
+    fn_80218F80();  /* base ctor; widget and descriptor are still in r3/r4 */
+    *(void **)widget = imageWidgetVtable;
+    screenToCentered((f32 *)((u8 *)widget + WIDGET_X),
+                     (f32 *)((u8 *)widget + WIDGET_Y),
+                     *(s32 *)((u8 *)descriptor + DESC_X),
+                     *(s32 *)((u8 *)descriptor + DESC_Y));
+    *(s32 *)((u8 *)widget + WIDGET_ID) = *(s32 *)((u8 *)descriptor + DESC_WATCH_ID);
+    if ((u8 *)descriptor + DESC_IMAGE_PATH != 0) {
+        *(s32 *)((u8 *)widget + WIDGET_IMAGE) =
+            ((s32 (*)(void *))gxGetImageArt)((u8 *)descriptor + DESC_IMAGE_PATH);
     } else {
-        *(s32 *)((u8 *)arg0 + 0x250) = 0;
+        *(s32 *)((u8 *)widget + WIDGET_IMAGE) = 0;
     }
-    *(f32 *)((u8 *)arg0 + 0x254) = *(s32 *)((u8 *)arg1 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x258) = *(s32 *)((u8 *)arg1 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x25C) = 1.0f;
-    *(s32 *)((u8 *)arg0 + 0x260) = (s32)pushIdentityUIContext();
-    *(s32 *)((u8 *)arg0 + 0x264) = arg2;
-    return arg0;
+    *(f32 *)((u8 *)widget + WIDGET_WIDTH) = *(s32 *)((u8 *)descriptor + DESC_SIZE);
+    *(f32 *)((u8 *)widget + WIDGET_HEIGHT) = *(s32 *)((u8 *)descriptor + DESC_SIZE);
+    *(f32 *)((u8 *)widget + WIDGET_FADE) = 1.0f;
+    *(void **)((u8 *)widget + WIDGET_CONTEXT) = pushIdentityUIContext();
+    *(s32 *)((u8 *)widget + WIDGET_WATCH_ID) = watchedId;
+    return widget;
+#undef imageWidgetVtable
+#undef DESC_X
+#undef DESC_Y
+#undef DESC_SIZE
+#undef DESC_IMAGE_PATH
+#undef DESC_WATCH_ID
+#undef WIDGET_X
+#undef WIDGET_Y
+#undef WIDGET_ID
+#undef WIDGET_IMAGE
+#undef WIDGET_WIDTH
+#undef WIDGET_HEIGHT
+#undef WIDGET_FADE
+#undef WIDGET_CONTEXT
+#undef WIDGET_WATCH_ID
 }
 #pragma fp_contract off
 extern "C" void *lbl_8033E3D4[];
