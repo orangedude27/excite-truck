@@ -1982,7 +1982,7 @@ extern int fn_8026A698(void *, int);
 extern void fn_80278360(void *);
 extern void Camera_updateReplaySpin(void *);
 extern void fn_802704E4(void *);
-extern void fn_80274660(int, void *);
+extern void placeCameraMode10And16(int, void *);
 extern void applyFlippedTransform(void *);
 extern void fn_8027847C(void *);
 extern void fn_8026DAA8(void *);
@@ -2070,7 +2070,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg) {
             if (*(unsigned char *)&lbl_8055F488 != 0) Camera_updateReplaySpin(p);
             break;
         case 9: fn_802704E4(p); break;
-        case 10: case 16: fn_80274660(mode, p); break;
+        case 10: case 16: placeCameraMode10And16(mode, p); break;
         case 17: fn_8026DAA8(p); *flag = 1; break;
         case 18: fn_802682B0(p); *flag = 1; break;
         case 21:

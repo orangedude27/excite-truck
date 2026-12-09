@@ -443,7 +443,7 @@ void applyFlippedTransform(void *obj) {
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Reset this object's 3x4 transform at +0x58 to identity, compose a +90-degree X rotation, set its translation from the position at +0xE4/E8/EC, add a mode-dependent height offset (10.1 for mode 10, else 50) to Y, and clear +0x124. */
-void fn_80274660(void *unused, void *object) {
+void placeCameraMode10And16(void *unused, void *object) {
     extern void fn_80015A20(void *, float *, float, float);
     extern float lbl_80563FF4, lbl_80563FF8;
     float matrix[9];
