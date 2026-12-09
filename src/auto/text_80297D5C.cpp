@@ -1587,11 +1587,11 @@ extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot
 }
 extern "C" void transformShadowAnchor(float*, float*, float*, float*, float, float, float);
 #pragma dont_inline on
-extern "C" void updateShadowFromCar(void *xform, void *__restrict source) {
-    /* Copy the 3x4 transform at source into xform, compute three transformed vectors with
-       transformShadowAnchor, then submit them through fn_80298458. */
+extern "C" void updateShadowFromCar(void *shadow, void *__restrict car) {
+    /* Copy the 3x4 transform at car into shadow, compute three transformed anchor
+       vectors with transformShadowAnchor, then register the shadow through fn_80298458. */
     volatile float vectors[9];
-    volatile unsigned int *words = (volatile unsigned int *)source;
+    volatile unsigned int *words = (volatile unsigned int *)car;
     unsigned int m11, m10, m9, m8, m7, m6, m5, m4, m3, m2, m1, m0;
     float zero = lbl_8056459C;
 
@@ -1617,21 +1617,21 @@ extern "C" void updateShadowFromCar(void *xform, void *__restrict source) {
     m10 = words[10];
     m11 = words[11];
 
-    *(unsigned int *)((char *)xform + 0x00) = m0;
-    *(unsigned int *)((char *)xform + 0x04) = m1;
-    *(unsigned int *)((char *)xform + 0x08) = m2;
-    *(unsigned int *)((char *)xform + 0x0C) = m3;
-    *(unsigned int *)((char *)xform + 0x10) = m4;
-    *(unsigned int *)((char *)xform + 0x14) = m5;
-    *(unsigned int *)((char *)xform + 0x18) = m6;
-    *(unsigned int *)((char *)xform + 0x1C) = m7;
-    *(unsigned int *)((char *)xform + 0x20) = m8;
-    *(unsigned int *)((char *)xform + 0x24) = m9;
-    *(unsigned int *)((char *)xform + 0x28) = m10;
-    *(unsigned int *)((char *)xform + 0x2C) = m11;
+    *(unsigned int *)((char *)shadow + 0x00) = m0;
+    *(unsigned int *)((char *)shadow + 0x04) = m1;
+    *(unsigned int *)((char *)shadow + 0x08) = m2;
+    *(unsigned int *)((char *)shadow + 0x0C) = m3;
+    *(unsigned int *)((char *)shadow + 0x10) = m4;
+    *(unsigned int *)((char *)shadow + 0x14) = m5;
+    *(unsigned int *)((char *)shadow + 0x18) = m6;
+    *(unsigned int *)((char *)shadow + 0x1C) = m7;
+    *(unsigned int *)((char *)shadow + 0x20) = m8;
+    *(unsigned int *)((char *)shadow + 0x24) = m9;
+    *(unsigned int *)((char *)shadow + 0x28) = m10;
+    *(unsigned int *)((char *)shadow + 0x2C) = m11;
 
-    ((void (*)(void*, float*, float*, float*))transformShadowAnchor)(xform, (float *)&vectors[6], (float *)&vectors[3], (float *)&vectors[0]);
-    fn_80298458((int)gTexPatternSlots, *(int *)((char *)xform + 0x40), (void *)&vectors[6], (void *)&vectors[3], (void *)&vectors[0], *(short *)((char *)source + 0x30));
+    ((void (*)(void*, float*, float*, float*))transformShadowAnchor)(shadow, (float *)&vectors[6], (float *)&vectors[3], (float *)&vectors[0]);
+    fn_80298458((int)gTexPatternSlots, *(int *)((char *)shadow + 0x40), (void *)&vectors[6], (void *)&vectors[3], (void *)&vectors[0], *(short *)((char *)car + 0x30));
 }
 
 extern "C" void* memset(void*, int, unsigned long);
