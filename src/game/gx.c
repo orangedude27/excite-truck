@@ -23,7 +23,7 @@ extern unsigned char lbl_8055FD50;
 #pragma dont_inline gxLoadTexMtx1
 extern int gXfbBlock[];
 #pragma small_data off
-extern __declspec(section ".data") unsigned int lbl_804C9940;
+extern __declspec(section ".data") unsigned int gGxScreenTexBuffer;
 #pragma small_data on
 extern void OSReport(const char *, ...);
 extern int DCFlushRange(void *, unsigned long);
@@ -759,8 +759,8 @@ void fn_802CF600(void) {
     fn_801282EC(0x20);
     buffer = operatorNewArray((void *)size, base + 0x30C);
 #pragma small_data off
-    lbl_804C9940 = (unsigned long)buffer;
-    GXInitTexObj(&lbl_804C9940 + 1, buffer, 0x280, 0x1C0, 1, 0, 0, 0);
+    gGxScreenTexBuffer = (unsigned long)buffer;
+    GXInitTexObj(&gGxScreenTexBuffer + 1, buffer, 0x280, 0x1C0, 1, 0, 0, 0);
 #pragma small_data on
     GXGetLightDir(gxAdvanceDrawSyncToken);
     GXLoadLightObjIndx(fn_802CEC44);
@@ -984,7 +984,7 @@ void fn_802CF850(void) {
  *                         the frame is flushed out of, see HomeMenu_drawUIAndFlush
  *   GX_DYNAMIC_HIGH_WATER high-water mark of GX_DYNAMIC_DATA, reported here */
 #define GX_XFB_BLOCK gXfbBlock
-#define GX_SCREEN_TEX_BUFFER lbl_804C9940
+#define GX_SCREEN_TEX_BUFFER gGxScreenTexBuffer
 #define GX_WORK_MEMORY gGxWorkMemory
 #define GX_RECORD_TABLE gGxRecordTable
 #define GX_DYNAMIC_DATA gGxDynamicData
@@ -3337,14 +3337,14 @@ void fn_802D362C(s32 arg0) {
 
     GXSetTexCopySrc((u16)*(int *)(gGxParams + 0x1C), (u16)*(int *)(gGxParams + 0x20), (u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28));
     GXSetTexCopyDst((u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28), 0x27, 0);
-    GXCopyTex((void *)lbl_804C9940, 0);
+    GXCopyTex((void *)gGxScreenTexBuffer, 0);
     __GXSetGenMode();
     GXSetColorUpdate(1);
     GXSetAlphaUpdate(0);
     GXSetDstAlpha(0, 0);
     GXSetNumTevStages(1);
     GXSetNumTexGens(1);
-    GXLoadTexObj((char *)&lbl_804C9940 + 4, 0);
+    GXLoadTexObj((char *)&gGxScreenTexBuffer + 4, 0);
     GXSetTevOrder(0, 0, 0, 4);
     GXSetTevColorOp(0, 0, 0, 0, 1, 0);
     GXSetTevColorIn(0, 0xF, 0xF, 0xF, 2);
