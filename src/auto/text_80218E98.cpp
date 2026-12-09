@@ -4841,34 +4841,48 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma pop
 
 #pragma paired_single off
-/* Construct a slider widget: set up base bounds and vtable, then store its type,
- * value range and per-step size, load the slider2.img handle, assign a packed cell
- * id, and cache the current time minus a fixed 0.3s offset. */
+/* Construct a value-slider widget over rect (left, top, width, height): init base
+ * bounds, install the value-slider vtable, store its type, value range and per-step
+ * size, load the slider2.img fill handle, assign a packed grid-cell id, and cache
+ * the current time minus a fixed 0.3s highlight-fade offset in both timer slots. */
 extern "C" void *constructValueSlider(void *self, void *bounds, s32 type, s32 steps, f32 minValue, f32 maxValue) {
-    f32 timeOffset;
+    /* Value-slider fields following the shared UI widget base (offset 0x244). */
+    struct ValueSlider {
+        s32 sliderType;   /* 0x244 slider type */
+        f32 minValue;     /* 0x248 lower value bound */
+        f32 maxValue;     /* 0x24C upper value bound */
+        f32 stepSize;     /* 0x250 value span per step: (maxValue - minValue) / steps */
+        s32 fillImg;      /* 0x254 slider2.img texture handle */
+        s32 selected;     /* 0x258 selected cell id (0 = none) */
+        s32 cellId;       /* 0x25C packed grid-cell id of the widget position */
+        f32 timeA;        /* 0x260 highlight fade timer A */
+        f32 timeB;        /* 0x264 highlight fade timer B */
+    };
     f32 range;
+    f32 timeOffset;
     s32 left;
     s32 top;
+    ValueSlider *slider = (ValueSlider *)((u8 *)self + 0x244);
     top = *(s32 *)((u8 *)bounds + 0xC);
     left = *(s32 *)((u8 *)bounds + 8);
     constructUiWidgetBase(self, left, top,
-                left + *(s32 *)((u8 *)bounds + 0x14),
-                top + *(s32 *)((u8 *)bounds + 0x18), 0);
+                          left + *(s32 *)((u8 *)bounds + 0x14),
+                          top + *(s32 *)((u8 *)bounds + 0x18), 0);
     range = maxValue - minValue;
     *(void **)self = lbl_8033E7F4;
-    *(s32 *)((u8 *)self + 0x244) = type;
-    *(f32 *)((u8 *)self + 0x248) = minValue;
-    *(f32 *)((u8 *)self + 0x24C) = maxValue;
-    *(f32 *)((u8 *)self + 0x250) = range / (f32)steps;
-    *(s32 *)((u8 *)self + 0x254) =
+    slider->sliderType = type;
+    slider->minValue = minValue;
+    slider->maxValue = maxValue;
+    slider->stepSize = range / (f32)steps;
+    slider->fillImg =
         ((s32 (*)(void *, void *))gxGetImageArt)(sliderFillImageName, lbl_8033E7F4);
-    *(s32 *)((u8 *)self + 0x258) = 0;
-    *(s32 *)((u8 *)self + 0x25C) =
+    slider->selected = 0;
+    slider->cellId =
         packCellId(*(s32 *)((u8 *)bounds + 8),
-                    *(s32 *)((u8 *)bounds + 0xC));
+                   *(s32 *)((u8 *)bounds + 0xC));
     timeOffset = getActiveTimeSeconds() - highlightFadeSeconds;
-    *(f32 *)((u8 *)self + 0x264) = timeOffset;
-    *(f32 *)((u8 *)self + 0x260) = timeOffset;
+    slider->timeB = timeOffset;
+    slider->timeA = timeOffset;
     return self;
 }
 extern "C" u8 lbl_8033E7F4[];
@@ -5139,26 +5153,26 @@ extern "C" void fn_802208EC(void *widget) {
     }
 }
 
-extern "C" s32 handleMenuNavigation(void *menu, s32 msg) {
+extern "C" s32 handleMenuNavigation(void *menu, s32 message) {
     // Validate cached selection state pointer before handling menu navigation.
-    s32 *selection = *(s32 **)((u8 *)menu + 0x25C);
-    if (selection == 0)
+    s32 *selectionState = *(s32 **)((u8 *)menu + 0x25C);
+    if (selectionState == 0)
         return 0;
-    if (*(s32 *)((u8 *)menu + 0x260) != *selection)
+    if (*(s32 *)((u8 *)menu + 0x260) != *selectionState)
         return 0;
-    switch (msg) {
+    switch (message) {
     case 0x127: {
-        s32 *index = *(s32 **)((u8 *)menu + 0x244);
-        if (*index < *(s32 *)((u8 *)menu + 0x254) - 1)
-            *index = *index + 1;
+        s32 *selectedIndex = *(s32 **)((u8 *)menu + 0x244);
+        if (*selectedIndex < *(s32 *)((u8 *)menu + 0x254) - 1)
+            *selectedIndex = *selectedIndex + 1;
         else
             suppressUiKeySound();
         return 1;
     }
     case 0x125: {
-        s32 *index = *(s32 **)((u8 *)menu + 0x244);
-        if (*index > *(s32 *)((u8 *)menu + 0x250))
-            *index = *index - 1;
+        s32 *selectedIndex = *(s32 **)((u8 *)menu + 0x244);
+        if (*selectedIndex > *(s32 *)((u8 *)menu + 0x250))
+            *selectedIndex = *selectedIndex - 1;
         else
             suppressUiKeySound();
         return 1;
