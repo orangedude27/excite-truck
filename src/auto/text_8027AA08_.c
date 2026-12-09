@@ -23,43 +23,43 @@ extern int lbl_8055F638;
 extern char lbl_804A3EE0[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void notifyClosestScoringEntries(int unused) {
+/* For each registry entry, find the other entry whose id is closest to its own and notify the closest-scoring pair when the score gap still exceeds the threshold. */ void notifyClosestScoringEntries(int unused) {
     /* Scans entries for close scores and notifies for pairs whose score distance exceeds a threshold. */
-    char *currentEntry;
-    char *candidateEntry;
+    char *entry;
+    char *candidate;
     int i;
-    int currentScore;
-    int closestValue;
+    int currentId;
+    int closestId;
     int closestIndex;
     int j;
-    int candidateValue;
+    int candidateId;
     int previousDistance;
 
     if ((unsigned char)lbl_8055F634 != 0) {
-        currentEntry = lbl_804A3EE0;
+        entry = lbl_804A3EE0;
         i = 0;
         while (i < *(int *)(lbl_804A3EE0 + 0x3EC)) {
-            currentScore = lookupRegistryEntry(*(int *)(currentEntry + 0x94));
-            candidateEntry = lbl_804A3EE0;
-            closestValue = -1;
+            currentId = lookupRegistryEntry(*(int *)(entry + 0x94));
+            candidate = lbl_804A3EE0;
+            closestId = -1;
             closestIndex = -1;
             j = 0;
             while (j < *(int *)(lbl_804A3EE0 + 0x3EC)) {
                 if (j != i) {
-                    candidateValue = *(int *)(candidateEntry + 0x94);
-                    if (closestValue == -1 ||
-                        ((previousDistance = findRegistryEntryById(currentScore, closestValue)),
-                         findRegistryEntryById(currentScore, candidateValue) < previousDistance)) {
-                        closestValue = candidateValue;
+                    candidateId = *(int *)(candidate + 0x94);
+                    if (closestId == -1 ||
+                        ((previousDistance = findRegistryEntryById(currentId, closestId)),
+                         findRegistryEntryById(currentId, candidateId) < previousDistance)) {
+                        closestId = candidateId;
                         closestIndex = j;
                     }
                 }
-                candidateEntry += 0x78;
+                candidate += 0x78;
                 j++;
             }
-            if (closestValue != -1 && findRegistryEntryById(currentScore, closestValue) > lbl_8055F638)
+            if (closestId != -1 && findRegistryEntryById(currentId, closestId) > lbl_8055F638)
                 onClosestScoringPair(closestIndex, i);
-            currentEntry += 0x78;
+            entry += 0x78;
             i++;
         }
     }
