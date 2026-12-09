@@ -282,7 +282,7 @@ extern "C" const char lbl_8031B878[];
 extern "C" s32 IOS_Open(const char *, s32);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 extern u32 lbl_8055DDE0;
-extern "C" s32 fn_800A58E0(void *, s32, s32, s32, s32);
+extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" void fn_800D120C(void *, void *, s32);
 extern "C" u8 lbl_802F3408[];
 extern "C" void fn_800B78F4(void *, void *);
@@ -2327,7 +2327,7 @@ extern "C" s32 VFiPFCACHE_SearchForFreePage(void *cacheHead, void **outPage) {
     return 0;
 }
 
-/* Flushes/validates a dirty block (arg1, flag bit 1) on arg0 via fn_800A58E0 and clears its dirty range/flag on success. */
+/* Flushes/validates a dirty block (arg1, flag bit 1) on arg0 via volWriteSectors and clears its dirty range/flag on success. */
 extern "C" s32 flushDirtyBlock(void *volume, void *block) {
     u32 out;
     u8 shift;
@@ -2345,12 +2345,12 @@ extern "C" s32 flushDirtyBlock(void *volume, void *block) {
                 blockLength = *(s32 *)((u8 *)block + 0x0C);
                 if (blockLength == 0) {
                     expected = *(u32 *)((u8 *)block + 0x14);
-                    result = fn_800A58E0(volume, *(s32 *)((u8 *)block + 4), (s32)base, (s32)expected, (s32)&out);
+                    result = volWriteSectors(volume, *(s32 *)((u8 *)block + 4), (s32)base, (s32)expected, (s32)&out);
                 } else {
                     shift = *(u8 *)((u8 *)volume + 0x20);
                     pageCount = (*(u32 *)((u8 *)block + 0x10) >> shift) - ((u32)blockLength >> shift) + 1;
                     blockEnd = base + (((u32)blockLength - *(u32 *)((u8 *)block + 4)) >> shift);
-                    result = fn_800A58E0(volume, blockLength, (s32)blockEnd, (s32)pageCount, (s32)&out);
+                    result = volWriteSectors(volume, blockLength, (s32)blockEnd, (s32)pageCount, (s32)&out);
                     expected = pageCount;
                 }
                 if (result != 0) {
@@ -2888,7 +2888,7 @@ extern "C" s32 touchCachePage(void *volume, void *listHeadPtr, s32 nodePtr, s32 
         if (result != 0)
             return result;
     } else {
-        result = fn_800A58E0(volume, buffer, (s32)sector, 1, (s32)&writeCount);
+        result = volWriteSectors(volume, buffer, (s32)sector, 1, (s32)&writeCount);
         if (result != 0)
             return result;
         if (writeCount != 1)
@@ -2897,7 +2897,7 @@ extern "C" s32 touchCachePage(void *volume, void *listHeadPtr, s32 nodePtr, s32 
     return 0;
 }
 
-extern "C" s32 fn_800A58E0(void *, s32, s32, s32, s32);
+extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4, s32 *arg5)
 {
   void *var_r30;
@@ -3060,7 +3060,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   }
   if (var_r29 != 0)
   {
-    temp_r3 = fn_800A58E0(arg0, (s32) arg2, arg3, request_length, (s32) arg5);
+    temp_r3 = volWriteSectors(arg0, (s32) arg2, arg3, request_length, (s32) arg5);
     if (temp_r3 != 0)
     {
       return temp_r3;
@@ -27370,7 +27370,7 @@ extern "C" s32 fn_800A7484(void *, s32, u32, s32, s32, s32);
 /* Write sectors through the secondary device op (fn_800A7484); on result 21,
  * cache the device's status value into the global state and the context, and
  * report 0x1000, otherwise map 0/other results to 0/-1. */
-extern "C" s32 fn_800A58E0(void *ctx, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" s32 volWriteSectors(void *ctx, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 result;
     s32 value;
     result = ((s32 (*)(void *, s32, s32, s32, u16, s32))fn_800A7484)(*(void **)((u8 *)ctx + 0x1FBC), arg1, arg2, arg3, *(u16 *)ctx, arg4);
