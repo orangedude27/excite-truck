@@ -542,7 +542,7 @@ extern int __cntlzw(unsigned int);
  * it in place and check that its data lies within avail and that its own CRC
  * passes.  A bad table checksum is reported and the function returns 0; a fully
  * valid table returns 1. */
-extern "C" s32 fn_8012AA60(void *resource, s32 avail, s32 unusedOffset) {
+extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
     void *entry;
     s32 entryCount;
     void *tableBase;
@@ -829,7 +829,7 @@ done2:
             parseResult = fn_8012ACA0(node, (void *)data, size);
         } else {
             *(s32 *)(node + 0x60) = *(s32 *)(node + 0xA0);
-            parseResult = ((s32 (*)(void *, s32))fn_8012AA60)(node, size);
+            parseResult = ((s32 (*)(void *, s32))validateResToc)(node, size);
         }
         if (parseResult == 0) {
             fn_8012A7FC();
@@ -1661,7 +1661,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
                 *(s32 *)(self + 0xC0) - *(s32 *)(self + 0x84), *(s32 *)(self + 0x84));
         } else {
             *(s32 *)(self + 0x64) = (s32)((u8 *)*(void **)(self + 0xC8) + *(s32 *)(self + 0x84));
-            result = fn_8012AA60(self + 4, *(s32 *)(self + 0xC0) - *(s32 *)(self + 0x84),
+            result = validateResToc(self + 4, *(s32 *)(self + 0xC0) - *(s32 *)(self + 0x84),
                                  *(s32 *)(self + 0x84));
         }
         if (result != 0) {
@@ -2149,7 +2149,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
             u8 *base = *(u8 **)(self + 0xC8);
             s32 avail = object[0xC0 / 4] - off;
             object[0x64 / 4] = (s32)(base + off);
-            result = fn_8012AA60(self + 4, avail, off);
+            result = validateResToc(self + 4, avail, off);
         }
         if (result != 0) {
             ((void (*)(void *))fn_8012B328)(self + 4);
