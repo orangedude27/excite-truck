@@ -256,12 +256,13 @@ int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 #pragma use_lmw_stmw on
 
 extern void drPrepareTexRequest(void *, int);
-static inline void swap16_802CA57C(unsigned char *p) {
+/* Byte-swap helpers for converting a big-endian "TEX " resource header in place. */
+static inline void swap16(unsigned char *p) {
     unsigned char t = p[0];
     p[0] = p[1];
     p[1] = t;
 }
-static inline void swap32_802CA57C(unsigned char *p) {
+static inline void swap32(unsigned char *p) {
     unsigned char t = p[0];
     p[0] = p[3];
     p[3] = t;
@@ -271,15 +272,17 @@ static inline void swap32_802CA57C(unsigned char *p) {
 }
 #pragma push
 #pragma auto_inline off
-/* Byte-swaps and relocates a resource header in place once, then builds a context and processes it. */
-/* Byte-swaps and relocates a loaded "TEX " resource header in place once (guarded by the 0x80 flag at +5), then builds a texture request from it and dispatches it to drPrepareTexRequest. */ void prepareTextureResource(void *texData, int texturePath, int value, int flags) {
+/* Byte-swap and relocate a loaded "TEX " resource header in place once (the 0x80
+ * flag at +5 marks it converted), then build a texture request from it and
+ * dispatch texture creation via drPrepareTexRequest. */
+void prepareTextureResource(void *texData, int texturePath, int value, int flags) {
     unsigned char *header = (unsigned char *)texData;
     char request[0x34];
     if ((header[5] & 0x80) == 0) {
-        swap32_802CA57C(header + 0x14);
-        swap16_802CA57C(header + 0);
-        swap16_802CA57C(header + 2);
-        swap16_802CA57C(header + 0xC);
+        swap32(header + 0x14);
+        swap16(header + 0);
+        swap16(header + 2);
+        swap16(header + 0xC);
         *(int *)(header + 0x14) = (int)((unsigned char *)texData + *(int *)(header + 0x14));
         buildTexRequest(request, (int)texData, 0, value, flags);
         drPrepareTexRequest(request, texturePath);
