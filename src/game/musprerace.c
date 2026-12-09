@@ -10,7 +10,7 @@ __declspec(section ".data") extern s32 sPreRaceSongName;
 extern s32 *sPreRaceSngName;
 extern s32 *sPostRaceSngName;
 extern s8 gSelectedSongReady;
-extern s8 lbl_8055EE42;
+extern s8 gPreRaceSngReady;
 extern s8 lbl_8055EE43;
 extern f32 lbl_805632DC;
 extern void WaitForNamedResource(s32 *);
@@ -139,7 +139,7 @@ void fn_8020C2AC(void) {
             break;
         case 1:
             sel = sPreRaceSngName;
-            flag = (u8 *)&lbl_8055EE42;
+            flag = (u8 *)&gPreRaceSngReady;
             break;
         case 2:
             sel = sPostRaceSngName;
@@ -206,7 +206,7 @@ extern s32 *sPostRaceSngName;
 __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
 extern s8 gSelectedSongReady;
-extern s8 lbl_8055EE42;
+extern s8 gPreRaceSngReady;
 extern s8 lbl_8055EE43;
 extern f32 lbl_805632DC;
 extern void WaitForNamedResource(s32 *);
@@ -216,7 +216,7 @@ extern void fn_80128684(void);
 extern void fn_80128678(void);
 extern void fn_802064D0(s32 *);
 extern s8 gSelectedSongReady;
-extern s8 lbl_8055EE42;
+extern s8 gPreRaceSngReady;
 extern s8 lbl_8055EE43;
 #pragma push
 #pragma cplusplus on
@@ -257,7 +257,7 @@ extern s8 lbl_8055EE43;
     releaseResourceSet(sPostRaceSngName);
     releaseResourceSet(sPreRaceSngName);
     lbl_8055EE43 = 0;
-    lbl_8055EE42 = 0;
+    gPreRaceSngReady = 0;
     gSelectedSongReady = 0;
 }
 #pragma pop
@@ -325,7 +325,7 @@ void musicPreRaceUpdate(void) {
     s32 elapsed, now, track;
            void *musicObj;
            /* The three track tables start at gSelectedSongReady and must be set up. */
-           if ((u8)gSelectedSongReady == 0 || (u8)lbl_8055EE43 == 0 || (u8)lbl_8055EE42 == 0) fn_8020C2AC();
+           if ((u8)gSelectedSongReady == 0 || (u8)lbl_8055EE43 == 0 || (u8)gPreRaceSngReady == 0) fn_8020C2AC();
            lbl_8055EE58 = hasSelectedTrackMusicSong();
            lbl_8055EE40 = Sound_isActive();
            active = 0;
