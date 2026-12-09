@@ -388,25 +388,25 @@ extern const float lbl_80562730;
 extern float lbl_80562734;
 #pragma push
 #pragma processor 750
-void setupStartPlacement(void *arg0, int deltaY, int arg2) {
-    void *rootObj;
-    void *container;
-    void *subObject;
-    float yStep;
-    float baseOffset;
+/* Place a car at its start slot: distance along the track is slot*20, plus a base height when the scene has a height source object. Modes 0/3/4 of the start-placement dispatcher. */ void setupStartPlacement(void *placement, int startSlot, int startType) {
+    void *owner;
+    void *sceneData;
+    void *heightSource;
+    float slotDistance;
+    float baseHeight;
 
     /* Position arg0 relative to the current root: offset from a subobject if present, else use a scaled delta. */
-    (void)arg2;
-    yStep = lbl_80562730;
+    (void)startType;
+    slotDistance = lbl_80562730;
     if (*(void **)((char *)*(void **)((char *)fn_80178C9C() + 0x2C) + 0x20) != 0) {
-        container = *(void **)((char *)fn_80178C9C() + 0x2C);
-        subObject = *(void **)((char *)container + 0x20);
-        baseOffset = lbl_80562734 + *(float *)((char *)subObject + 0x1C);
-        rootObj = fn_80178C9C();
-        fn_801B8054((int)arg0, (int)rootObj, lbl_80562708, (lbl_80562720 + baseOffset) + (float)deltaY * yStep);
+        sceneData = *(void **)((char *)fn_80178C9C() + 0x2C);
+        heightSource = *(void **)((char *)sceneData + 0x20);
+        baseHeight = lbl_80562734 + *(float *)((char *)heightSource + 0x1C);
+        owner = fn_80178C9C();
+        fn_801B8054((int)placement, (int)owner, lbl_80562708, (lbl_80562720 + baseHeight) + (float)startSlot * slotDistance);
     } else {
-        rootObj = fn_80178C9C();
-        fn_801B78EC((int)arg0, (int)rootObj, 0, lbl_80562708, (float)deltaY * yStep, lbl_80562708);
+        owner = fn_80178C9C();
+        fn_801B78EC((int)placement, (int)owner, 0, lbl_80562708, (float)startSlot * slotDistance, lbl_80562708);
     }
 }
 #pragma pop
