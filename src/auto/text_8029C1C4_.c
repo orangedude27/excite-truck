@@ -969,19 +969,19 @@ extern void fn_8029DF64(void *, int, int, float);
 extern void fn_8029DDB8(void *);
 #pragma push
 #pragma processor 750
-void WaterPool_Step(int arg0) {
+/* Step one water pool: advance its disturbance timer, spawn a random ripple when it crosses 1.0, then run the wave simulation. */ void WaterPool_Step(int waterPool) {
     extern float randFloatBetween(float, float);
     extern void fn_8029DF64(void *, int, int, float);
-    float disturbance;
-    int y;
-    char *pool = (char *)arg0;
+    float rippleStrength;
+    int rippleRow;
+    char *pool = (char *)waterPool;
     /* Advance the water pool's disturbance timer and, when it crosses 1.0,
      * spawn a random ripple within the grid and step the simulation. */
     if (*(float *)(pool + 0x34) >= 1.0f - s_floatEpsilon) {
         float range = *(float *)(pool + 0x28);
-        disturbance = randFloatBetween(-range, range);
-        y = fn_80287B94(1, *(int *)(pool + 0x10) - 2);
-        fn_8029DF64(pool, fn_80287B94(1, *(int *)(pool + 0xC) - 2), y, disturbance);
+        rippleStrength = randFloatBetween(-range, range);
+        rippleRow = fn_80287B94(1, *(int *)(pool + 0x10) - 2);
+        fn_8029DF64(pool, fn_80287B94(1, *(int *)(pool + 0xC) - 2), rippleRow, rippleStrength);
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24) - 1.0f;
     } else {
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24);
