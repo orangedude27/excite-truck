@@ -44,12 +44,12 @@ void fn_8020A5F8(f32 volume) {
 s32 KERNEL_GetTimeMs(void);            /* milliseconds since boot */
 extern const char gSetSongIdxFmt[]; /* "music: setting song idx to %d" */
 extern s32 gRequestedSongIdx;          /* song index last requested (-1 = no music) */
-extern s32 gSongChangeTimeMs;          /* ms stamp of that request; fn_8020A100 ramps the crossfade from it */
+extern s32 gSongChangeTimeMs;          /* ms stamp of that request; updateMusicPlayback ramps the crossfade from it */
 
 #pragma scheduling invalid_target
 /* Requests a song change. When the index differs from the one already pending,
  * log it, make it the pending index (-1 stops the music) and stamp the moment of
- * the switch; fn_8020A100 crossfades the two music slots over the time elapsed
+ * the switch; updateMusicPlayback crossfades the two music slots over the time elapsed
  * since that stamp. */
 /* Request a song change: if the new index differs from the pending one, log it, set the pending song index (-1 stops music), and stamp the change time for the crossfade. */ void musicRequestSong(s32 songIdx) {
     if (songIdx != gRequestedSongIdx) {
@@ -63,7 +63,7 @@ s32 removeBgCallback(void*);
 s32 releaseResourceSet(void*);
 void fn_80207924();
 int sprintf(char*, const char*, ...);
-void fn_8020A100(void);
+void updateMusicPlayback(void);
 extern void WaitForNamedResource(void*);
 extern void *fn_802078CC(char*, s32, s32, s32);
 extern s32 fn_8012E938(char*);
@@ -91,7 +91,7 @@ extern char lbl_8055B568;
     s8 *flag;
     s32 i;
 
-    removeBgCallback(fn_8020A100);
+    removeBgCallback(updateMusicPlayback);
     zero = 0;
     lbl_8055EDD0 = zero;
     slot = lbl_804892C0;
@@ -155,7 +155,7 @@ extern void LoadFloatOption(int, void *, f32 *);
 #pragma processor 750
 #pragma opt_propagation off
 #pragma scheduling on
-void fn_8020A100(void) {
+void updateMusicPlayback(void) {
     char buf[0x40];
     s32 *slot;
     u8 *flag;
@@ -330,7 +330,7 @@ extern const char lbl_8055B588;
         trackIdPtr++;
         loadedFlagPtr++;
     } while (trackIdx < 2);
-    addBgCallback(fn_8020A100, &lbl_8055B588);
+    addBgCallback(updateMusicPlayback, &lbl_8055B588);
     sprintf(local.songNameBuf, &lbl_8055B568, lbl_8055B560);
     WaitForNamedResource(local.songNameBuf);
 }
