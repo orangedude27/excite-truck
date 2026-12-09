@@ -805,7 +805,7 @@ extern void fn_801CB360(s32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
+extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
     struct Progress {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -1584,7 +1584,7 @@ extern char sDeityGreenFlagMsg[];
     }
 }
 #pragma pop
-extern void fn_801B15A8(s32, f32);
+extern void updateDeitySlotProgress(s32, f32);
 // Processes pending timed object updates and dispatches completion callbacks for queued entries.
 void applyPendingDeityUpdates(void) {
     struct Table {
@@ -1630,7 +1630,7 @@ second_loop:
         s32 queuedIndex = pendingTable->entries[0];
         f32 amount = *(f32 *)((u8 *)pendingTable + 4);
         object = (u8 *)sDeitySlotTable + (queuedIndex << 7);
-        fn_801B15A8((s32)object, amount);
+        updateDeitySlotProgress((s32)object, amount);
     }
     pendingTable = (struct Table *)((u8 *)pendingTable + 8);
     j++;
