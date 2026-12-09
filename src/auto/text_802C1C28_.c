@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_8055CFA0, gTreeCount, gTreeList;
-extern float lbl_804C1050[16];
+extern float gRecentTreeHits[16];
 extern float lbl_8055FB38;
 extern float lbl_80564E50, lbl_80564E54, lbl_80564E60, lbl_80564E70, lbl_80564E78, lbl_80564E7C, lbl_80564E80, lbl_80564E84, lbl_80564E88;
 extern void *fn_802C110C(int);
@@ -75,7 +75,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
         return;
     }
     if (((float *)data)[10] < lbl_80564E70) return;
-    Recent *recent = (Recent *)lbl_804C1050;
+    Recent *recent = (Recent *)gRecentTreeHits;
     if (index != recent[slot].index || lbl_8055FB38 - recent[slot].time > lbl_80564E78) {
         if (*((unsigned char *)info + 0x28)) {
             Vec3 tmp;

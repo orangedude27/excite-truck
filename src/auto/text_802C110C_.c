@@ -504,7 +504,7 @@ extern "C" void updateTreeHitSwings(float time)
   while (hitIndex < 8);
 }
 #pragma pop
-extern f32 lbl_804C1050[16];
+extern f32 gRecentTreeHits[16];
 extern f32 lbl_80564E58;
 extern f32 lbl_80564E70;
 extern f32 lbl_80564E74;
@@ -515,7 +515,7 @@ extern void fn_802BDFF4(void *, int);
  * into the object table, then adjust and flag every registered object whose
  * score is below the threshold. */
 void updateTreeHits(void) {
-    f32 *scores = (f32 *)((char *)&lbl_804C1050 + 4);
+    f32 *scores = (f32 *)((char *)&gRecentTreeHits + 4);
     scores[0] = -1000.0f;
     scores[2] = -1000.0f;
     scores[4] = -1000.0f;
