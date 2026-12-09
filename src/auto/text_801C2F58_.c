@@ -31,7 +31,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define draw_entry_details drawEntryDetails  /* entry, x, y, line advance */
 
 #define FLOAT_TEN lbl_80562978 /* 10.0f: squared it is the 1/100 quantum
-                                * fn_801C3450 truncates to, and a 10-unit
+                                * truncateToTwoDecimals truncates to, and a 10-unit
                                 * threshold in fn_801C6B70 */
 
 /* Text field the debug menu's "set ..." items read; the strings it copies into
@@ -255,7 +255,7 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
  * fn_801C2F58(n, x) is x to the n), cut it to a whole number toward zero and
  * scale it back, so the debug overlay's "%.2f" fields never show a digit that
  * only came from float noise. */
-f32 fn_801C3450(f32 value) {
+f32 truncateToTwoDecimals(f32 value) {
     f32 scale = fn_801C2F58(2, FLOAT_TEN);
     f32 rounded = (f32)(s32)(value * fn_801C2F58(2, FLOAT_TEN));
     return rounded / scale;
@@ -476,7 +476,7 @@ void *appendTimelineEntry(void) {
         *(f32 *)newEntry = sFixedEventTime;
     } else {
         fn_801C3B6C();
-        *(f32 *)newEntry = ((f32 (*)(void))fn_801C3450)();
+        *(f32 *)newEntry = ((f32 (*)(void))truncateToTwoDecimals)();
     }
     maxRank = 0;
     index = 0;
@@ -1927,7 +1927,7 @@ void fn_801C7524(void) {
 /* confirmTimelineTimeEdit: finish editing the selected timeline entry's time.
  * Parses sInputLine as the new time, finds the highest rank among the entries
  * that share it (floatsNearlyEqual compares times approximately), writes the truncated
- * time (fn_801C3450) and highestRank + 1 into the selected entry, shifts that
+ * time (truncateToTwoDecimals) and highestRank + 1 into the selected entry, shifts that
  * entry's +0x58 field by the same delta when its +0x8 flag is 1, re-sorts
  * sTimelineEntries, and closes the text input. */
 void confirmTimelineTimeEdit(void) {
@@ -1963,7 +1963,7 @@ check:
         }
     }
     *(f32*)((u8*)sTimelineEntries + sTimelineSelection * 0x30C) =
-        fn_801C3450((f32)parsedValue);
+        truncateToTwoDecimals((f32)parsedValue);
     *(s32*)((u8*)sTimelineEntries + sTimelineSelection * 0x30C + 4) = highestRank + 1;
     qsort((void*)sTimelineEntries, sTimelineCount, 0x30C,
           (int (*)(const void*, const void*))compareTimelineEntries);
@@ -1980,7 +1980,7 @@ void fn_801C7698(void) {
     /* Apply the time offset entered in the input line to the debug timeline:
      * starting at the selected entry, reject the change if it would make that
      * entry's time negative, otherwise adjust each following entry's time via
-     * fn_801C3450, re-sort the timeline, and close the text field. */
+     * truncateToTwoDecimals, re-sort the timeline, and close the text field. */
     if (sTimelineEntryCount > 0) {
         deltaTime = (f32)atof(consoleLine);
         entryIndex = lbl_8055E828;
@@ -1991,7 +1991,7 @@ void fn_801C7698(void) {
         } else {
             while (entryIndex < sTimelineEntryCount) {
                 entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset);
-                adjustedTime = fn_801C3450(deltaTime + entryTime);
+                adjustedTime = truncateToTwoDecimals(deltaTime + entryTime);
                 *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset) = adjustedTime;
                 entryIndex++;
                 entryOffset += 0x30C;
@@ -2564,7 +2564,7 @@ extern char lbl_8033707C[];
 extern void fn_801C7374(void);
 /* Parse the text-field input as a time value, quantize it, store it as the new event time, show the confirmation text, and close the text field. */
 void fn_801C8500(void) {
-    f32 eventTime = fn_801C3450((f32)atof(sInputLine));
+    f32 eventTime = truncateToTwoDecimals((f32)atof(sInputLine));
     sFixedEventTime = eventTime;
     sEventTimeFixed = 1;
     sprintf(lbl_80437FC0, lbl_8033707C, (f32)(f64)eventTime);
