@@ -612,42 +612,44 @@ extern void fn_80135EA8(void *, s32, s32);
 extern void fn_80135F4C(void *);
 extern s32 sLineSamplerVTable[];
 #pragma cplusplus on
-extern "C" void *initLineSampler(void *arg0, s32 arg1, s32 arg2) {
-    /* Construct/init this object: run base init, set vtable/fields to defaults,
-       resolve a default resource via fn_80156A40/f0 when arg2 is 0, then if the
-       virtual setup (f1) succeeds either initialize the field50 buffer from data
-       at arg0+0x2C (count = *(s32*)(p+0x18) >> 16, +2 extra) when arg1 != 0 or
-       clear those fields, and finally run fn_80135F4C. */
-    struct Dummy {
-        virtual s32 f0(s32);
-        virtual s32 f1(s32);
+extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
+    /* Construct the line sampler embedded in `self`: run the path-follower base
+       init, install the line-sampler vtable and clear its sample fields, then
+       resolve the line resource (query the PSSystem singleton's slot when the
+       caller passed 0).  If the resource's set-res succeeds, either build the
+       per-node sample buffer from the resource's node count (data at self+0x2C,
+       count = *(s32*)(data+0x18) >> 16, plus 2 slack) when `hasData` is set, or
+       clear the buffer fields; then run the follower's start-of-range update. */
+    struct LineSampler {
+        virtual s32 getRes(s32);
+        virtual s32 setRes(s32);
         char pad[0x4C];
-        s32 field50;
-        s32 field54;
-        volatile s32 field58;
+        s32 sampleBuf;      /* +0x50 */
+        s32 sampleCount;    /* +0x54 */
+        volatile s32 sampleState; /* +0x58 */
     };
-    Dummy *self = (Dummy *)arg0;
-    ((void (*)(void *))fn_801352B8)(arg0);
-    self->field58 = 0;
-    *(s32 **)self = sLineSamplerVTable;
-    self->field54 = 0;
-    self->field50 = 0;
-    if (arg2 == 0) {
-        Dummy *obj = (Dummy *)fn_80156A40();
-        arg2 = obj->f0(0);
+    LineSampler *s = (LineSampler *)self;
+    ((void (*)(void *))fn_801352B8)(self);
+    s->sampleState = 0;
+    *(s32 **)s = sLineSamplerVTable;
+    s->sampleCount = 0;
+    s->sampleBuf = 0;
+    if (resource == 0) {
+        LineSampler *sys = (LineSampler *)fn_80156A40();
+        resource = sys->getRes(0);
     }
-    if (self->f1(arg2) != 0) {
-        if (arg1 != 0) {
-            void *p = *(void **)((char *)self + 0x2C);
-            fn_80135EA8(&self->field50, *(s32 *)((char *)p + 0x18) >> 16, 2);
+    if (s->setRes(resource) != 0) {
+        if (hasData != 0) {
+            void *data = *(void **)((char *)s + 0x2C);
+            fn_80135EA8(&s->sampleBuf, *(s32 *)((char *)data + 0x18) >> 16, 2);
         } else {
-            self->field58 = 0;
-            self->field54 = 0;
-            self->field50 = 0;
+            s->sampleState = 0;
+            s->sampleCount = 0;
+            s->sampleBuf = 0;
         }
-        ((void (*)(void *))fn_80135F4C)(arg0);
+        ((void (*)(void *))fn_80135F4C)(self);
     }
-    return arg0;
+    return self;
 }
 #pragma cplusplus reset
 extern s32 operatorNewArray(s32, void *);
