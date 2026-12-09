@@ -8972,7 +8972,7 @@ enum {
  * the volume is counted.  A failure is left in the VF instance's last error
  * and in the volume's, and is the return value.
  */
-extern "C" s32 fn_800B1AFC(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused */) {
+extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused */) {
     u8 *volume;
     s32 result;
 
@@ -12295,7 +12295,7 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
     }
     result = fn_800A4E80(pathRange, path, 1);
     if (result == 0) {
-        result = ((s32 (*)(void *, s32, s32 *))fn_800B1AFC)(pathRange, mode, &handle);
+        result = ((s32 (*)(void *, s32, s32 *))VFiPFOpen)(pathRange, mode, &handle);
     } else {
         VF_LAST_ERROR = result;
     }
