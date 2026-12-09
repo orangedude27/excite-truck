@@ -47,7 +47,7 @@ extern char *strstr(const char *, const char *);
 extern int lbl_802FAA50[];
 struct AcTable { int w[24]; };
 #pragma use_lmw_stmw off
-int fn_802AC1BC(const char *justify, int unused) {
+int parseTextJustify(const char *justify, int unused) {
     /* Parse a text "justify" attribute into an alignment bitmask.
        lbl_802FAA50 is a table of 12-byte { substring, flagBit, horizontal } records:
        left=1, right=2, center=4 (horizontal); top=8, middle=0x10, bottom=0x20,
@@ -219,7 +219,7 @@ int fn_802AC4A8(const char *name, int table)
     extern int strcmp(const char *, const char *);
     extern int sscanf(const char *, const char *, ...);
     extern int fn_802AC174(const char *);
-    extern int fn_802AC1BC(const char *, int);
+    extern int parseTextJustify(const char *, int);
     extern int fn_802AC2B4(void **, int, float *);
     extern void *fn_802AC0E8(void *, const char *, int);
     extern void *fn_802C6FC0(int, int, int);
@@ -352,7 +352,7 @@ copied:
                 rec->w[2].f = scale * ((FltDefFn)(*(void ***)e)[10])(e, lbl_8055CCE8, lbl_80564AB4);
             }
             rec->w[1].i = fn_802AC174(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD14, (const char *)&sEmptyName));
-            rec->w[0].i = fn_802AC1BC(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD20, str + 0x78), 0);
+            rec->w[0].i = parseTextJustify(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD20, str + 0x78), 0);
             rec->w[3].s = ((StrFn)(*(void ***)e)[5])(e, lbl_8055CD04);
             if (*rec->w[3].s == '#') {
                 ent = fn_802AC0E8((void *)table, rec->w[3].s + 1, 3);
