@@ -64,7 +64,7 @@ extern const f32 lbl_8056300C;
 extern "C" char *gameStrrchr(char *, s32);
 extern const f32 lbl_80563004, lbl_80563008;
 __declspec(section ".sdata") extern const char lbl_8055B314[], lbl_8055B31C[], lbl_8055B320[], lbl_8055B324[];
-extern "C" int fn_801D04D0(const char *);
+extern "C" int surfaceTypeFromName(const char *);
 class F8988Mgr {
 public:
     virtual void v8();
@@ -1092,7 +1092,7 @@ typeChecked:
     *(f32 *)(dest + 0x14) = mgr->getFD(lbl_8055B324, lbl_80563008);
     s32 initial;
     if (mgr->has(base + 0x178)) {
-        initial = fn_801D04D0(mgr->get(base + 0x178));
+        initial = surfaceTypeFromName(mgr->get(base + 0x178));
     } else {
         initial = 0x64;
     }

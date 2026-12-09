@@ -71,7 +71,7 @@ extern unsigned int lbl_8055AC5C; /* "hit" */
 extern float lbl_80562AA0;
 extern float lbl_80562AA4;
 extern float lbl_80562AA8;
-extern int fn_801D04D0(const char *);
+extern int surfaceTypeFromName(const char *);
 extern int fn_801D37C4(const char *);
 
 #pragma cplusplus on
@@ -142,7 +142,7 @@ extern "C" void readPhobConfig(void *outConfig, void *configSource) {
     config->spring = source->getFloatDef((const char *)&lbl_8055AC44, 1.5f * (weight / 0.03f));
     config->friction = source->getFloatDef("friction", 1.0f);
     if (source->hasKey("surf_type") != 0) {
-        config->surf_type = fn_801D04D0(source->getString("surf_type"));
+        config->surf_type = surfaceTypeFromName(source->getString("surf_type"));
     } else {
         config->surf_type = 100;
     }

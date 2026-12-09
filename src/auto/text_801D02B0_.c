@@ -104,7 +104,7 @@ SurfRec *fn_801D04A8(int index) {
    spring/sand?->1002). Copies the table to the stack, returns the matching
    value on a case-insensitive match, or logs lbl_8033819C
    "surftype: invalid surface type '%s'" via Abend_Panic and returns 100. */
-int fn_801D04D0(const char *surfaceName) {
+int surfaceTypeFromName(const char *surfaceName) {
     Entry surfaceTable[13];
     unsigned int index;
     int *dst = (int *)surfaceTable - 1;

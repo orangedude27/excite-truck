@@ -3708,7 +3708,7 @@ extern "C" int fn_801D8634(void *out, void *obj) {
     extern char lbl_8055ACB0;
     extern char lbl_803385D0[];
     extern char lbl_80339050[];
-    extern int fn_801D04D0(void);
+    extern int surfaceTypeFromName(void);
     extern void fn_801D0590(void *);
     struct Dummy {
         virtual void v0();
@@ -3727,7 +3727,7 @@ extern "C" int fn_801D8634(void *out, void *obj) {
     *(float *)((char *)out + 0x14) = thing->v7(&lbl_8055ACB0);
     *(int *)((char *)out + 8) = thing->v5(lbl_803385D0);
     thing->v3(lbl_80339050);
-    *(int *)((char *)out + 0x1C) = fn_801D04D0();
+    *(int *)((char *)out + 0x1C) = surfaceTypeFromName();
     result = (int)out;
     if (out != 0) {
         fn_801D0590((char *)out + 4);
@@ -3771,7 +3771,7 @@ struct SurfaceChangeAse {
     float startTime;   /* 0x10 game time (sCurrentGameTime) when it was started */
     float holdTime;    /* 0x14 seconds the change stays on */
     int state;         /* 0x18 1 = idle, 2 = running */
-    int surfaceType;   /* 0x1C fn_801D04D0() of the element's "surftype" */
+    int surfaceType;   /* 0x1C surfaceTypeFromName() of the element's "surftype" */
     int applied;       /* 0x20 0 before the change is applied, 1 after */
     void *targets;     /* 0x24 12-byte {target, its surface type, its override} records (addSurfaceChangeAseTarget appends) */
     int targetCount;   /* 0x28 */
