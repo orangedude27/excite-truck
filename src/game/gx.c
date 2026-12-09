@@ -42,7 +42,7 @@ extern int mat33Mul(void *, void *, void *);
 extern int transformToGXPosMtx(void *, void *);
   extern char gXformDirty;
   extern float lbl_80564F8C, lbl_80564F94, lbl_80564FCC, lbl_80564FDC;
-  extern void *lbl_8055FDB0;
+  extern void *gGxRecordTable;
 extern int gBoundTexObj;
 extern unsigned char gGxParams[];
 extern double lbl_80564FB0;
@@ -729,7 +729,7 @@ void fn_802CF600(void) {
     lbl_8055FDA0 = (unsigned long)operatorNewArray((void *)0x177000, base + 0x2A4);
     lbl_8055FD94 = 0;
     buffer = operatorNewArray((void *)0x26010, base + 0x2B0);
-    lbl_8055FDB0 = fn_8002F37C(buffer, fn_802CF830, 0, 0x4C, 0x800);
+    gGxRecordTable = fn_8002F37C(buffer, fn_802CF830, 0, 0x4C, 0x800);
     lbl_8055FDAC = 0;
     fn_802D8D1C();
     fn_80127468();
@@ -776,7 +776,7 @@ void fn_802CF600(void) {
 }
 #pragma dont_inline on
 /* No-op callback passed to the GX buffer manager during startup when it
- * creates lbl_8055FDB0 over the display-list buffer; only a placeholder
+ * creates gGxRecordTable over the display-list buffer; only a placeholder
  * callback is needed here, so this does nothing. */
 void fn_802CF830(void) {
 }
@@ -986,7 +986,7 @@ void fn_802CF850(void) {
 #define GX_XFB_BLOCK gXfbBlock
 #define GX_SCREEN_TEX_BUFFER lbl_804C9940
 #define GX_WORK_MEMORY gGxWorkMemory
-#define GX_RECORD_TABLE lbl_8055FDB0
+#define GX_RECORD_TABLE gGxRecordTable
 #define GX_DYNAMIC_DATA lbl_8055FDA0
 #define GX_DYNAMIC_OFFSET lbl_8055FD94 /* current bump offset into GX_DYNAMIC_DATA */
 #define GX_DYNAMIC_HIGH_WATER gGxDynamicHighWater
@@ -1481,7 +1481,7 @@ void fn_802D050C(void* stateBlock) {
 #pragma opt_lifetimes on
 int fn_802D0514(void *source) {
     extern unsigned long lbl_8055FDAC;
-    extern void *lbl_8055FDB0;
+    extern void *gGxRecordTable;
     register unsigned int *src;
     register unsigned char *dst;
     register unsigned char *aux;
@@ -1493,7 +1493,7 @@ int fn_802D0514(void *source) {
     index = (int)lbl_8055FDAC;
     if (index >= 0x800) return 0;
     src = (unsigned int *)source;
-    dst = (unsigned char *)lbl_8055FDB0 + index * 0x4C;
+    dst = (unsigned char *)gGxRecordTable + index * 0x4C;
     a = src[0];
     b = src[1];
     next = index + 1;
@@ -1550,7 +1550,7 @@ void fn_802D0610(int arg0)
   if (arg0 != 0)
   {
     int *d;
-    rec32 = (int *) (((char *) lbl_8055FDB0) + ((arg0 - 1) * 0x4C));
+    rec32 = (int *) (((char *) gGxRecordTable) + ((arg0 - 1) * 0x4C));
     rec8 = (unsigned char *) rec32;
     d = (int *) lbl_804C5690;
     {
