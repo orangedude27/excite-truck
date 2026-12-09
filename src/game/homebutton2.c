@@ -12,7 +12,7 @@ extern char HomeMenu_active;
 extern u8 gHomeMenuMode;
 extern s8 HomeMenu_requestPending;
 extern u8 gHandoverRequested;
-extern u8 lbl_805600ED;
+extern u8 gHandoverRunning;
 /* The renderer of src/game/gx.c and src/game/drgc_surf.c, used by the handover
  * loop below to keep the screen covered while the Home Menu starts up. */
 s32 soundRunPendingRequest(void);                      /* runs a pending sound request; 1 when it did work */
@@ -435,11 +435,11 @@ void HomeMenu_drawBlackFrame(void) {
 void HomeMenu_drainHandover(void) {
     u8 wasRequested;
 
-    if (lbl_805600ED != 0) {
+    if (gHandoverRunning != 0) {
         return;
     }
     wasRequested = gHandoverRequested;
-    lbl_805600ED = 1;
+    gHandoverRunning = 1;
     if (wasRequested != 0) {
         while ((u8)HomeMenu_active != 0) {
             HomeMenu_drawBlackFrame();
@@ -448,7 +448,7 @@ void HomeMenu_drainHandover(void) {
         HomeMenu_drawBlackFrame();
         gHandoverRequested = 0;
     }
-    lbl_805600ED = 0;
+    gHandoverRunning = 0;
 }
 
 #pragma dont_inline off
