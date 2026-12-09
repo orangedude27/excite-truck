@@ -574,7 +574,7 @@ s32 fn_80132098(void* table, s32 index, void* outName, void* outValue) {
 
 extern char lbl_8032B764[];
 #pragma cplusplus on
-extern "C" s32 fn_801320D8(void *table, const char *name) {
+extern "C" s32 getValueFromValueTable(void *table, const char *name) {
     /* Looks up a named entry in a value table and its parent chain, aborts with an error if missing, and returns the entry's value. */
     class Dummy {
     public:
@@ -743,20 +743,22 @@ extern "C" Vec2 fn_801324E0(void *node, s32 index) {
 #pragma cplusplus on
 extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
 {
-  typedef struct 
+  typedef struct
   {
     float x;
     float y;
     float z;
   } Vec3;
-  Vec3 v1;
-  Vec3 v2;
-  Vec3 v3;
-  Vec3 v4;
+  class A {
+  public:
+    virtual char *f0(); virtual void f1(); virtual void f2(); virtual const char *f3(const char *);
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual Vec3 f11(const char *);
+  };
   const char *value;
   float *out;
 
-  value = ((const char *(**)(void *, const char *)) (*((void **) arg1)))[5](arg1, arg2);
+  value = ((A *)arg1)->f3(arg2);
   if (fn_8012F9E8(arg0, 0x30, value) != 0)
   {
     u8 *p = (u8 *) arg0;
@@ -777,33 +779,33 @@ extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
       t = p[0x14]; p[0x14] = p[0x17]; p[0x17] = t;
       t = p[0x15]; p[0x15] = p[0x16]; p[0x16] = t;
     }
-
-    if (arg1)
-    {
-      return;
-    }
-    else
-    {
-      return;
-    }
+    if (arg1) return; else return;
   }
   out = (float *) arg0;
-  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v1, arg1, lbl_80559B48);
+  {
+  const Vec3 &v1 = ((A *)arg1)->f11(lbl_80559B48);
   out[0] = v1.x;
   out[1] = v1.y;
   out[2] = v1.z;
-  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v2, arg1, lbl_80559B40);
+  }
+  {
+  const Vec3 &v2 = ((A *)arg1)->f11(lbl_80559B40);
   out[3] = v2.x;
   out[4] = v2.y;
   out[5] = v2.z;
-  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v3, arg1, lbl_80559B38);
+  }
+  {
+  const Vec3 &v3 = ((A *)arg1)->f11(lbl_80559B38);
   out[6] = v3.x;
   out[7] = v3.y;
   out[8] = v3.z;
-  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v4, arg1, lbl_80559B2C);
+  }
+  {
+  const Vec3 &v4 = ((A *)arg1)->f11(lbl_80559B2C);
   out[9] = v4.x;
   out[10] = v4.y;
   out[11] = v4.z;
+  }
 }
 #pragma cplusplus on
 extern "C" float fn_8013278C(void *arg0, s32 arg1) {
