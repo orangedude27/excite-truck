@@ -303,38 +303,41 @@ void fn_802976DC(s32 *self) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" s32 updateFXSequence(void *arg0, void *arg1, float arg2) {
-    /* Iterates time-bounded entries, applies offset, invokes v3 on active ones, returns arg2 < arg0+8. */
-    struct Dummy {
+extern "C" s32 updateFXSequence(void *sequence, void *position, float elapsed) {
+    /* Plays an FXSequence at `elapsed`: for each entry whose [start, end] window
+       contains the time, add the entry's offset to `position` and hand that to the
+       entry's callback with the time since the entry started; returns whether the
+       sequence is still running (elapsed < its duration at +8). */
+    struct FXEntryCallback {
         virtual void v0(int);
         virtual int v1();
         virtual void v2();
         virtual void v3(float *, float);
     };
-    register s32 offset = 0;
-    register s32 i = 0;
+    register s32 entryOffset = 0;
+    register s32 entryIndex = 0;
     u8 *entry;
-    float result[3];
-    float x, y, z;
-    void *object;
-    s32 answer;
-    while (i < *(s32 *)((u8 *)arg0 + 4)) {
-        entry = *(u8 **)arg0 + offset;
-        if (arg2 >= *(float *)entry && arg2 <= *(float *)(entry + 0x14)) {
-            x = *(float *)arg1;
-            y = *(float *)((u8 *)arg1 + 4);
-            z = *(float *)((u8 *)arg1 + 8);
-            result[0] = x + *(float *)(entry + 4);
-            result[1] = y + *(float *)(entry + 8);
-            result[2] = z + *(float *)(entry + 0xc);
-            object = *(void **)(entry + 0x10);
-            ((Dummy *)object)->v3(result, arg2 - *(float *)entry);
+    float entryPos[3];
+    float posX, posY, posZ;
+    void *callback;
+    s32 running;
+    while (entryIndex < *(s32 *)((u8 *)sequence + 4)) {
+        entry = *(u8 **)sequence + entryOffset;
+        if (elapsed >= *(float *)entry && elapsed <= *(float *)(entry + 0x14)) {
+            posX = *(float *)position;
+            posY = *(float *)((u8 *)position + 4);
+            posZ = *(float *)((u8 *)position + 8);
+            entryPos[0] = posX + *(float *)(entry + 4);
+            entryPos[1] = posY + *(float *)(entry + 8);
+            entryPos[2] = posZ + *(float *)(entry + 0xc);
+            callback = *(void **)(entry + 0x10);
+            ((FXEntryCallback *)callback)->v3(entryPos, elapsed - *(float *)entry);
         }
-        offset += 0x18;
-        i++;
+        entryOffset += 0x18;
+        entryIndex++;
     }
-    answer = arg2 < *(float *)((u8 *)arg0 + 8);
-    return answer;
+    running = elapsed < *(float *)((u8 *)sequence + 8);
+    return running;
 }
 #pragma pop
 /* Deleting destructor of a FlipBookElem -- slot 0x8 of its vtable, which
