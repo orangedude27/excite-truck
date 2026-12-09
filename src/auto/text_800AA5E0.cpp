@@ -17655,13 +17655,13 @@ extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     decodeInterleavedSampleBlocks(combined, filtered, arg1);
 }
 
-extern "C" void fn_800C1C1C(void *, s32 *);
+extern "C" void applyNineTapFIRFilter(void *, s32 *);
 /* Decode two 9-sample blocks and emit their 18 interleaved differential output values. */ extern "C" void decodeInterleavedSampleBlocks(void *firstBlock, void *secondBlock, s32 *out) {
     /* Decode two 9-sample blocks and emit 18 interleaved differential output values. */
     s32 samples[19];
     s32 delta;
-    fn_800C1C1C(firstBlock, &samples[9]);
-    fn_800C1C1C(secondBlock, &samples[0]);
+    applyNineTapFIRFilter(firstBlock, &samples[9]);
+    applyNineTapFIRFilter(secondBlock, &samples[0]);
     *out = samples[9];
     delta = samples[0] - *out;
     out[1] = delta;
@@ -17705,7 +17705,7 @@ extern "C" void fn_800C1C1C(void *, s32 *);
     out[17] = samples[8] - out[16];
 }
 
-extern "C" void fn_800C1C1C(void *arg0, s32 *out) {
+extern "C" void applyNineTapFIRFilter(void *arg0, s32 *out) {
     s32 *in = (s32 *)arg0;
     s32 kA = -0x1BB67A;
     s32 kB = 0x1E11FB;
