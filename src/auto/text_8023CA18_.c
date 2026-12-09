@@ -361,6 +361,24 @@ extern s32 GetMixerDeviceCount(void);
 extern void *GetMixerDevice(s32);
 extern char *strcpy(char *, const char *);
 extern u8 lbl_8055BB98;
+/* Sound-options panel (vtable lbl_803415E8: deleting destructor fn_8023D134,
+ * refresh refreshSoundOptionPanel, apply-field applySoundOptionField).  Its fields 0..6 are the value
+ * pointers refreshSoundOptionPanel registers with registerPanelField; applySoundOptionField pushes the field
+ * the player changed into the sound code. */
+typedef struct SoundOptions {
+    u8 pad00[0x14];
+    void *fieldList;     /* 0x14 field list registerPanelField passes on */
+    f32 *effectsVolume;  /* 0x18 field 0: "effects_volume" */
+    f32 *musicVolume;    /* 0x1C field 3: music volume */
+    s32 *speakerMode;    /* 0x20 field 1: 0..2 */
+    s32 *deviceIndex;    /* 0x24 field 2: chosen sound device */
+    char *deviceName;    /* 0x28 its name, STR_N_A when there is none */
+    f32 *level;          /* 0x2C field 4: level handed to `widget` */
+    s32 f30;             /* 0x30 field 5 */
+    s32 f34;             /* 0x34 field 6 */
+    void *widget;        /* 0x38 level (+0x8) and dirty flags (+0x49..+0x4D) */
+} SoundOptions;
+
 /* Refreshes this object's cached field pointers and copies the selected item's name (or "N/A") into its name buffer. */
 void refreshSoundOptionPanel(void *obj) {
     s32 itemIndex;
@@ -389,24 +407,6 @@ void refreshSoundOptionPanel(void *obj) {
 
 extern void SetSelectedMixerDevice(int);
 extern void fn_8020A5F8(float *, float);
-
-/* Sound-options panel (vtable lbl_803415E8: deleting destructor fn_8023D134,
- * refresh refreshSoundOptionPanel, apply-field applySoundOptionField).  Its fields 0..6 are the value
- * pointers refreshSoundOptionPanel registers with registerPanelField; applySoundOptionField pushes the field
- * the player changed into the sound code. */
-typedef struct SoundOptions {
-    u8 pad00[0x14];
-    void *fieldList;     /* 0x14 field list registerPanelField passes on */
-    f32 *effectsVolume;  /* 0x18 field 0: "effects_volume" */
-    f32 *musicVolume;    /* 0x1C field 3: music volume */
-    s32 *speakerMode;    /* 0x20 field 1: 0..2 */
-    s32 *deviceIndex;    /* 0x24 field 2: chosen sound device */
-    char *deviceName;    /* 0x28 its name, STR_N_A when there is none */
-    f32 *level;          /* 0x2C field 4: level handed to `widget` */
-    s32 f30;             /* 0x30 field 5 */
-    s32 f34;             /* 0x34 field 6 */
-    void *widget;        /* 0x38 level (+0x8) and dirty flags (+0x49..+0x4D) */
-} SoundOptions;
 
 #define sound_device_count  GetMixerDeviceCount /* size of the sound device list */
 #define sound_device_get    GetMixerDevice /* index -> device (getName at vtable +0xC) */
