@@ -8,7 +8,7 @@ typedef struct { GXDescCopy desc; GXMatrix4Copy fmt; GXMatrix4Copy proj; GXMatri
 
 void *fn_80128668(void *);
 void fn_80128670(int);
-extern void *lbl_8055FED8;
+extern void *cachedBlurTexture;
 extern float splitRegionTable[];
 /* Scalar deleting-style helper: zero the first three fields when non-null,
  * then free storage via fn_80128668 (operator delete, mode 3) if deletingFlag > 0. */
@@ -67,7 +67,7 @@ void fn_802DD4FC(void) {
             GXInitTexObjFilter(texObj, 1, 1);
             *(unsigned char *)((char *)texObj + 0x4D) = 0;
         }
-        lbl_8055FED8 = texObj;
+        cachedBlurTexture = texObj;
     }
 }
 
@@ -76,7 +76,7 @@ void fn_802DD4FC(void) {
  * and frees the object, then clears the global pointer.
  */
 void fn_802DD5F4(void) {
-#define sCachedTexObj lbl_8055FED8
+#define sCachedTexObj cachedBlurTexture
     void *temp_r31 = sCachedTexObj;
 
     if (temp_r31 != 0) {
@@ -121,7 +121,7 @@ void initSplitScreenRegions(int numRegions) {
         }
         entry[8] = zero;
     }
-    *(unsigned char *)((char *)lbl_8055FED8 + 0x4D) = 0;
+    *(unsigned char *)((char *)cachedBlurTexture + 0x4D) = 0;
 }
 
 void fn_802DD738(int index, float value) {
@@ -174,13 +174,13 @@ void fn_802DD754(void)
     base = splitRegionTable;
     for (i = 0; i < 5; i++)
     {
-      texObj = lbl_8055FED8;
+      texObj = cachedBlurTexture;
       GXSetTexCopySrc(0, 0, (unsigned short) lbl_8055FED0, (unsigned short) lbl_8055FED4);
       GXSetTexCopyDst((unsigned short) (*((int *) (((char *) texObj) + 0x44))), (unsigned short) (*((int *) (((char *) texObj) + 0x48))), 4, *((unsigned char *) (((char *) texObj) + 0x4C)));
       new_var = i;
       GXCopyTex(*((void **) (((char *) texObj) + 0x40)), 0);
       *((unsigned char *) (((char *) texObj) + 0x4D)) = one;
-      GXLoadTexObj(lbl_8055FED8, 0);
+      GXLoadTexObj(cachedBlurTexture, 0);
       entry = splitRegionTable;
       for (j = 0; j < (*((int *) (((char *) base) + 0x90))); j++)
       {
