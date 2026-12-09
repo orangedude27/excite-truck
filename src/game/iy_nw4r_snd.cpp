@@ -22,7 +22,7 @@ extern "C" void fn_801E4A2C(void* this_, u32 a);
 extern "C" void fn_801E7888(void* this_, u32 a);
 extern "C" void releaseArtSet(void* this_, u32 a);
 extern "C" void fn_8028E398(void* this_, u32 a);
-extern "C" void PLACEHOLDER_RLSMODEL(void* this_, u32 a);
+extern "C" void MRModel_ReleaseModel(void* this_, u32 a);
 extern "C" void fn_802C9D88(void* this_);
 
 
