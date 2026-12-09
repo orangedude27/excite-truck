@@ -279,21 +279,21 @@ extern "C" int sWeatherNone;
 extern "C" int sResKey;
 #pragma push
 #pragma scheduling invalid_target
+/* Compare the contest's active weather name (from the track root's weather manager) with the "weather" entry of weather.val, defaulting to "none", and panic on mismatch. */
 extern "C" void checkWeatherMatch(void) {
-    /* Warns if the active weather differs from the weather specified in weather.val. */
-    class ManagerView {
+    class WeatherManagerView {
     public:
         virtual void unused0() = 0;
         virtual void unused1() = 0;
         virtual void unused2() = 0;
-        virtual const char *getName(const char *) = 0;
+        virtual const char *getWeatherName(const char *) = 0;
     };
-    class ResourceView {
+    class ValueFileItemView {
     public:
         virtual void *getItem(const char *) = 0;
         virtual void unused1() = 0;
         virtual void unused2() = 0;
-        virtual const char *getName(const char *) = 0;
+        virtual const char *getItemName(const char *) = 0;
     };
     const char *contestWeather;
     const char *resourceWeather;
@@ -301,12 +301,12 @@ extern "C" void checkWeatherMatch(void) {
     void *manager;
     void *item;
     manager = *(void **)((u8 *)(void *)sTrackRoot + 0x20);
-    contestWeather = ((ManagerView *)manager)->getName((const char *)&sWeatherKey);
+    contestWeather = ((WeatherManagerView *)manager)->getWeatherName((const char *)&sWeatherKey);
     resourceWeather = (const char *)&sWeatherNone;
     resource = getQuietValueFile(sWeatherValFile);
     if (resource != 0) {
-        item = ((ResourceView *)resource)->getItem((const char *)&sWeatherKey);
-        resourceWeather = ((ResourceView *)item)->getName((const char *)&sResKey);
+        item = ((ValueFileItemView *)resource)->getItem((const char *)&sWeatherKey);
+        resourceWeather = ((ValueFileItemView *)item)->getItemName((const char *)&sResKey);
         releaseValueFile(resource);
     }
     if (stricmp(resourceWeather, contestWeather) != 0) {
