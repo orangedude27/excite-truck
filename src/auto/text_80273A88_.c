@@ -820,26 +820,26 @@ extern float PSVECDotProduct(float *, float *);
 extern void buildLookAtMatrix(float *, float *, void *, float *);
 #pragma processor 7400
 /* Aim the object at its look-at target (+0xE4) using a +Y up vector, then slide its position (+0x7C) along the direction at +0x70 to correct the distance. */
-void updateLookAtDistance(void *object, float gain, float desired) {
+/* Look-at distance correction: aim the object at its look-at target (+0xE4) with a +Y up vector, then slide its position (+0x7C) along the facing direction (+0x70) so the projected distance changes toward `desired` by `gain`. */ void updateLookAtDistance(void *object, float gain, float desired) {
     float toTarget[3];
     float up[3];
     float dot;
     float delta;
     float step;
-    char *p = (char *)object;
+    char *obj = (char *)object;
     up[0] = 0.0f;
     up[1] = 1.0f;
     up[2] = 0.0f;
-    buildLookAtMatrix((float *)(p + 0x7C), (float *)(p + 0xE4), object, up);
-    toTarget[0] = *(float *)(p + 0xE4) - *(float *)(p + 0x7C);
-    toTarget[1] = *(float *)(p + 0xE8) - *(float *)(p + 0x80);
-    toTarget[2] = *(float *)(p + 0xEC) - *(float *)(p + 0x84);
-    dot = PSVECDotProduct((float *)(p + 0x70), toTarget);
+    buildLookAtMatrix((float *)(obj + 0x7C), (float *)(obj + 0xE4), object, up);
+    toTarget[0] = *(float *)(obj + 0xE4) - *(float *)(obj + 0x7C);
+    toTarget[1] = *(float *)(obj + 0xE8) - *(float *)(obj + 0x80);
+    toTarget[2] = *(float *)(obj + 0xEC) - *(float *)(obj + 0x84);
+    dot = PSVECDotProduct((float *)(obj + 0x70), toTarget);
     delta = dot - desired;
     step = delta * gain;
-    *(float *)(p + 0x7C) += *(float *)(p + 0x70) * step;
-    *(float *)(p + 0x80) += *(float *)(p + 0x74) * step;
-    *(float *)(p + 0x84) += *(float *)(p + 0x78) * step;
+    *(float *)(obj + 0x7C) += *(float *)(obj + 0x70) * step;
+    *(float *)(obj + 0x80) += *(float *)(obj + 0x74) * step;
+    *(float *)(obj + 0x84) += *(float *)(obj + 0x78) * step;
 }
 #pragma processor 750
 void fn_802751AC(void *arg0)
