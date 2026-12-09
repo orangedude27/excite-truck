@@ -2283,7 +2283,6 @@ extern "C" f32 getTimerFraction(f32 *);
 extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void notifyScoreOverlayUpdate(s32, s32);
 extern "C" f64 lbl_805614D8;
-/* Compute a clamped/adjusted value and forward it to notifyScoreOverlayUpdate for the given handle/state. */
 /* Report the player's score-HUD value to the score/grade overlays: the latest zone score addition counts up into the running total while its display window is fresh, otherwise total minus time bonus. */ extern "C" void updateScoreHudCountup(void *unused, s32 playerIndex, u8 *record) {
     s32 shownScore = *(s32 *)(record + 0x10C) - *(s32 *)(record + 0x114);
     f32 sinceLastAdd = getGameElapsedSeconds((void *)(record + 0x98)) - *(f32 *)(record + 0x9C);
