@@ -117,7 +117,7 @@ extern char *strncpy(char *, const char *, unsigned int);
 /* Enumerate entries in a model/resource list and submit a 0x2C-byte name record
  * (primary name, associated id, secondary name) for each entry accepted by the
  * provider's vtable checks. */
-extern "C" void fn_801F004C(int unused, int recordId, void *provider) {
+extern "C" void registerEntryNameOverrides(int unused, int recordId, void *provider) {
     class ProviderVTable {
     public:
         virtual void v0();
@@ -397,10 +397,10 @@ extern "C" double __fabs(double);
             /* remap the name in place; LOD 1 must not remap what LOD 0 already remapped */
             if (lodIndex != 1 || !borrowed) {
                 if (((WheelModResource *)arg1)->lookup(wheelmod_key_slow_remap)) {
-                    fn_801F004C((int)name, ((WheelMod *)arg0)->slowRemapGroup, ((WheelModResource *)arg1)->lookup(wheelmod_key_slow_remap));
+                    registerEntryNameOverrides((int)name, ((WheelMod *)arg0)->slowRemapGroup, ((WheelModResource *)arg1)->lookup(wheelmod_key_slow_remap));
                 }
                 if (((WheelModResource *)arg1)->lookup(wheelmod_key_fast_remap)) {
-                    fn_801F004C((int)name, ((WheelMod *)arg0)->fastRemapGroup, ((WheelModResource *)arg1)->lookup(wheelmod_key_fast_remap));
+                    registerEntryNameOverrides((int)name, ((WheelMod *)arg0)->fastRemapGroup, ((WheelModResource *)arg1)->lookup(wheelmod_key_fast_remap));
                 }
             }
 
@@ -1019,15 +1019,18 @@ void fn_801F13F4(int *arg0, float arg1, float arg2) {
     char *entry;
     int count;
     if (arg1 > *(float *)(base + 0x48)) return;
-    if (*(unsigned int *)(arg0 + 1) == 3) return;
-    count = *(int *)(base + 0x40) - 1;
-    entry = base + count * 8;
-    while (count >= 0 && arg1 < *(float *)(entry + 4)) {
-        entry -= 8;
-        count--;
+    if (*(unsigned int *)(arg0 + 1) == 3) {
+        return;
+    } else {
+        count = *(int *)(base + 0x40) - 1;
+        entry = base + count * 8;
+        while (count >= 0 && arg1 < *(float *)(entry + 4)) {
+            entry -= 8;
+            count--;
+        }
+        if (count < 0) return;
+        fn_802C7AE0(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
     }
-    if (count < 0) return;
-    fn_802C7AE0(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
 }
 void fn_801F1474(int *objectHandle, void *param) {
     /* If the object has active entries (count at +0x12C > 0), apply its model transform:
