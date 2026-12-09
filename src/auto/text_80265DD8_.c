@@ -2314,20 +2314,20 @@ extern float lbl_80563CBC, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
 /* After a truck respawns, snap the state of the camera following it: arm the
  * one-shot reset flags, clamp the speed-based shake to the truck's current
  * speed, clear the crash-sound level and snapshot the transform and FOV. */
-void resetCameraFollowState(void *subject) {
-    int camIndex = 0;
-    while (camIndex < CAMERA_COUNT) {
-        Camera *cam = (Camera *)fn_80267EE4(camIndex);
+/* After a truck respawns, snap the state of the camera following it: arm the one-shot reset flags, clamp the speed-based shake to the truck's current speed, clear the crash-sound level and snapshot the transform and FOV. */ void resetCameraFollowState(void *subject) {
+    int cameraIndex = 0;
+    while (cameraIndex < CAMERA_COUNT) {
+        Camera *cam = (Camera *)fn_80267EE4(cameraIndex);
         if (cam->subjectObject == subject) {
-            char *followed;
+            char *followedObject;
             volatile unsigned int *src;
             volatile unsigned int *dst;
             unsigned int one;
-            float speedFactor;
-            float speed;
+            float shakeLimit;
+            float subjectSpeed;
             register float shake;
-            float zero;
-            float copy;
+            float silentLevel;
+            float savedValue;
             unsigned int word1;
             unsigned int word0;
             unsigned int word3;
@@ -2341,18 +2341,18 @@ void resetCameraFollowState(void *subject) {
             unsigned int word9;
             unsigned int word11;
             one = 1;
-            speedFactor = 0.03f;
+            shakeLimit = 0.03f;
             *(volatile unsigned char *)&cam->b139 = one;
             shake = 1.0f;
             *(volatile unsigned char *)&cam->reset = one;
-            followed = *(char * volatile *)&cam->subjectObject;
-            speed = *(float *)(followed + 0x25d4);
-            speedFactor = speedFactor * speed;
-            shake = shake < speedFactor ? shake : speedFactor;
+            followedObject = *(char * volatile *)&cam->subjectObject;
+            subjectSpeed = *(float *)(followedObject + 0x25d4);
+            shakeLimit = shakeLimit * subjectSpeed;
+            shake = shake < shakeLimit ? shake : shakeLimit;
             cam->f13C = shake;
-            zero = lbl_80563C20;
-            cam->volume = zero;
-            cam->startTime = zero;
+            silentLevel = lbl_80563C20;
+            cam->volume = silentLevel;
+            cam->startTime = silentLevel;
             src = (volatile unsigned int *)((char *)cam + 0x58);
             dst = (volatile unsigned int *)((char *)cam + 0x1f8);
             word0 = src[0];
@@ -2391,13 +2391,13 @@ void resetCameraFollowState(void *subject) {
             dst = (volatile unsigned int *)((char *)cam + 0x224);
             word11 = src[0];
             dst[0] = word11;
-            copy = cam->fov;
-            cam->f1F0[1] = copy;
-            copy = sCurrentGameTime;
-            cam->f1F0[0] = copy;
+            savedValue = cam->fov;
+            cam->f1F0[1] = savedValue;
+            savedValue = sCurrentGameTime;
+            cam->f1F0[0] = savedValue;
             return;
         }
-        camIndex++;
+        cameraIndex++;
     }
 }
 #pragma pop
