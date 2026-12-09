@@ -1002,7 +1002,7 @@ void fn_802A042C(void *arg0, EffectEventParams *arg1) {
     void *obj;
     int i;
     float radius2;
-    Unk802A0794Params *pos;
+    EffectEventParams *pos;
 
     lower = lbl_805646BC;
     obj = arg0;
