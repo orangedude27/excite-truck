@@ -14,10 +14,10 @@ extern float floatOne;
 extern float floatZero;
 extern float gBoneMatrixTable[];
 extern float gBoneTailMatrix[];
-extern char lbl_80346798[];
+extern char sStackAllocInsufficientMem[];
 extern void Abend_Panic(char *, ...);
 extern int memcpy(void *, const void *, unsigned int);
-extern char lbl_80346798[];
+extern char sStackAllocInsufficientMem[];
 extern void Abend_Panic(char *, ...);
 extern int memcpy(void *, const void *, unsigned int);
 extern float lbl_80565038;
@@ -630,7 +630,7 @@ void *fn_802DA550(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, int 
     used = ctx->used;
     if (aligned1 + used + 8 > ctx->capacity) {
         limit = ctx->capacity;
-        Abend_Panic(lbl_80346798, ctx->name, size1, limit / 1024);
+        Abend_Panic(sStackAllocInsufficientMem, ctx->name, size1, limit / 1024);
         record1 = 0;
     } else {
         base = (unsigned char *)used;
@@ -658,7 +658,7 @@ void *fn_802DA550(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, int 
     used = ctx->used;
     if (aligned2 + used + 8 > ctx->capacity) {
         limit = ctx->capacity;
-        Abend_Panic(lbl_80346798, ctx->name, size2, limit / 1024);
+        Abend_Panic(sStackAllocInsufficientMem, ctx->name, size2, limit / 1024);
         record2 = 0;
     } else {
         base = (unsigned char *)used;
@@ -712,7 +712,7 @@ void *StackAlloc_queueVec3(int index, void *data, int count) {
     alignedSize = roundedSize & ~3;
     if (alignedSize + usedBytes + 8 > alloc->capacity) {
         int capacity = alloc->capacity;
-        Abend_Panic(lbl_80346798, alloc->name, recordSize, capacity / 1024);
+        Abend_Panic(sStackAllocInsufficientMem, alloc->name, recordSize, capacity / 1024);
         record = 0;
     } else {
         arenaOffset = (unsigned int)alloc->buffer;
@@ -770,7 +770,7 @@ void *StackAlloc_queueVec3(int index, void *data, int count) {
     alignedSize = roundedSize & ~3;
     if (alignedSize + usedBytes + 8 > alloc->capacity) {
         int capacity = alloc->capacity;
-        Abend_Panic(lbl_80346798, alloc->name, recordSize, capacity / 1024);
+        Abend_Panic(sStackAllocInsufficientMem, alloc->name, recordSize, capacity / 1024);
         record = 0;
     } else {
         arenaOffset = (unsigned int)alloc->buffer;
@@ -802,7 +802,7 @@ void *StackAlloc_queueVec3(int index, void *data, int count) {
 extern float floatOne;
 extern void Abend_Panic(char *, ...);
 extern int memcpy(void *, const void *, unsigned int);
-extern char lbl_80346798[];
+extern char sStackAllocInsufficientMem[];
 #pragma scheduling on
 /* Queue a fixed three-float record (kind 7) in the BoneHandleAlloc arena: the
  * payload is {x, y, 1/(z*z)} and the block always occupies 0x2c bytes. */
@@ -824,7 +824,7 @@ void *queueBoneVec3(float x, float y, float z) {
     alloc->initialized = 0;
     if (alloc->used + 0x2c > alloc->capacity) {
         int capacity = alloc->capacity;
-        Abend_Panic(lbl_80346798, alloc->name, 0x24, capacity / 1024);
+        Abend_Panic(sStackAllocInsufficientMem, alloc->name, 0x24, capacity / 1024);
         record = 0;
     } else {
         blockOffset = (int)alloc->buffer;
@@ -849,7 +849,7 @@ extern void *memset(void *, int, unsigned int);
 #pragma scheduling on
 void fn_802DAA18(void *arg0) {
     extern void *lbl_8055FE60;
-    extern char lbl_80346798[];
+    extern char sStackAllocInsufficientMem[];
     extern void Abend_Panic(char *, ...);
     extern int memcpy(void *, const void *, unsigned int);
     unsigned char sp8[0x3C0];
@@ -870,7 +870,7 @@ void fn_802DAA18(void *arg0) {
             ctx->initialized = 0;
             var_r31 = (void *)1;
             if (*(volatile int *)&ctx->used + 0x3E0 > *(volatile int *)&ctx->capacity) {
-                format = lbl_80346798;
+                format = sStackAllocInsufficientMem;
                 name = ctx->name;
                 Abend_Panic(format, name, 0x3D8, (size = *(volatile int *)&ctx->capacity) / 0x400);
                 var_r29 = 0;
