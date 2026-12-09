@@ -594,9 +594,9 @@ void *fn_802646D0(void *arg0)
 #pragma pop
 
 #pragma dont_inline off
-/* Destructor-like cleanup for the object at 0x802646D0: clears the current object pointer,
- * releases two owned sub-objects/buffers, and optionally frees the object itself. */
-void *Credits_DestroyPage(void *obj, int freeFlag) {
+/* Destructor-like cleanup for the credits page object built by fn_802646D0: clears the current-page
+ * global, releases the two owned art sets/buffer arrays, and optionally frees the object itself. */
+void *Credits_DestroyPage(void *page, int freeIt) {
     struct ObjectView {
         char pad_00[0x54];
         void *resource54;
@@ -611,10 +611,10 @@ void *Credits_DestroyPage(void *obj, int freeFlag) {
         void *bufferCapacityC0;
         void *bufferStorageC4;
     };
-    struct ObjectView *self = (struct ObjectView *)obj;
-    if (obj != 0) {
+    struct ObjectView *self = (struct ObjectView *)page;
+    if (page != 0) {
         gCurrentCreditsPage = 0;
-        if ((char *)obj + 0x78 != 0) {
+        if ((char *)page + 0x78 != 0) {
             if (self->resourceB4 != 0) {
                 releaseArtSet(self->resourceB4);
                 self->resourceB4 = 0;
@@ -628,7 +628,7 @@ void *Credits_DestroyPage(void *obj, int freeFlag) {
                 }
             }
         }
-        if ((char *)obj + 0x18 != 0) {
+        if ((char *)page + 0x18 != 0) {
             if (self->resource54 != 0) {
                 releaseArtSet(self->resource54);
                 self->resource54 = 0;
@@ -642,9 +642,9 @@ void *Credits_DestroyPage(void *obj, int freeFlag) {
                 }
             }
         }
-        if (freeFlag > 0) fn_80128668(obj);
+        if (freeIt > 0) fn_80128668(page);
     }
-    return obj;
+    return page;
 }
 
 extern void *gCurrentCreditsPage;
