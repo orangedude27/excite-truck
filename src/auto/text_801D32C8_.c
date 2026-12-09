@@ -494,14 +494,11 @@ extern float sPhobScaleDamping;
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-/*
- * Updates this object's damping/scale state based on its current mode.
- * Mode 2 applies the cached global value through fn_801D4598; otherwise, if the
- * cached value is below the threshold at +0x224/+0x234, the six scale values at
- * +0x118 are damped by sPhobScaleDamping. If neither case applies, resetPhobMotionState
- * resets the object and clears the field at +0x1E4.
- */
-/* Per-frame phob handler: in mode 2 (car-follow) update motion then fn_801D4598; otherwise damp the scale vector at +0x118 while game time is below spawn time (+0x224) + lifetime (+0x234); once expired, reset the motion state. */ extern "C" void updatePhobMotionState(void *phob) {
+/* Per-frame phob motion-state handler: in mode 2 (car-follow, +0x230 == 2) update the
+ * motion (fn_8017B81C) then the follow/spin state via fn_801D4598; otherwise damp the
+ * scale vector at +0x118 by sPhobScaleDamping while game time is below spawn time
+ * (+0x224) + lifetime (+0x234); once expired, reset the motion state. */
+extern "C" void updatePhobMotionState(void *phob) {
     float currentValue;
     float dampingFactor;
     float firstScale;
