@@ -1336,7 +1336,7 @@ int fn_80128668(void);
 #pragma push
 #pragma small_data off
 /* Registers the "fade_out" trail with the trail manager (marks it as reached). */
-void fn_80265A28(void) {
+void registerFadeOutTrail(void) {
     fn_80236954(sFadeOutTrailName);
 }
 #pragma pop
@@ -1351,7 +1351,7 @@ void fn_80265A34(void) {
 }
 
 extern int lbl_802FA750[5];
-extern void fn_80265A28(void);
+extern void registerFadeOutTrail(void);
 extern void fn_80265A34(void);
 #pragma push
 #pragma use_lmw_stmw off
@@ -1379,7 +1379,7 @@ void fn_80265A74(void)
 
   menu.entries[0].label = (void *)lbl_8055BAC0;
   menu.entries[0].type = 8;
-  menu.entries[0].value = (void *)fn_80265A28;
+  menu.entries[0].value = (void *)registerFadeOutTrail;
   menu.entries[0].flags = 0;
   menu.entries[0].id = 0;
 
