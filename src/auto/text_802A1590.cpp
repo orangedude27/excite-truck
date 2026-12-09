@@ -179,6 +179,7 @@ extern "C" void clearEffectArgs(void*);
 extern "C" void Event_RegisterHandler(void *, s32);
 #pragma scheduling invalid_target
 extern "C" void initTerrainTrailHandlers(void) {
+    /* Terrain object: virtual slot 21 (byte 0x54) returns the sub-object registered under a key. */
     class Item {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -186,29 +187,30 @@ extern "C" void initTerrainTrailHandlers(void) {
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-        virtual void v20(); virtual s32 v21(void *);
+        virtual void v20(); virtual s32 getSubItem(void *);
     };
-    register void **slot;
-    register s32 slotIndex;
+    register void **handlerSlot;
+    register s32 terrainIndex;
     char terrainName[0x20];
     /* Initialize the 8 terrain handler slots: for each "terrain_%d", look up the
-       object, fetch its "trail" sub-object (v21), create/cache a handler via
-       createTerrainTrailHandler, then register the terrain update and event callbacks. */
+       object, fetch its "trail" sub-object, create/cache a handler via
+       createTerrainTrailHandler, then register the per-frame wheel-trail callback,
+       the skid particle effect and the terrain-trail event handler (type 5). */
     memset(s_terrainTrailHandlers, 0, 0x20);
-    slot = s_terrainTrailHandlers;
-    slotIndex = 0;
+    handlerSlot = s_terrainTrailHandlers;
+    terrainIndex = 0;
 loop:
-    ((void (*)(void *, s32, const char *, ...))boundedSprintf)(terrainName, 0x20, s_terrainNameFormat, slotIndex);
+    ((void (*)(void *, s32, const char *, ...))boundedSprintf)(terrainName, 0x20, s_terrainNameFormat, terrainIndex);
     {
         void *obj = findParamObject(terrainName);
         if (obj != 0)
-            obj = (void *)((Item *)obj)->v21(&s_trailKey);
+            obj = (void *)((Item *)obj)->getSubItem(&s_trailKey);
         if (obj != 0)
-            *slot = createTerrainTrailHandler(obj);
+            *handlerSlot = createTerrainTrailHandler(obj);
     }
-    slotIndex++;
-    slot++;
-    if (slotIndex < 8)
+    terrainIndex++;
+    handlerSlot++;
+    if (terrainIndex < 8)
         goto loop;
     registerCarCallback((void *)emitWheelTrailEffectsPerFrame);
     fn_802A1CC4();
