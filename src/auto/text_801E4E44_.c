@@ -19,14 +19,14 @@ extern Unk801E4E44Vertex batchVertices[];
 extern u16 lbl_80487B18[];
 extern Unk801E4E44State lbl_80487C88;
 extern s32 batchVertexCount, batchIndexCount, batchDrawMode;
-void fn_801E4E44(void);
+void flushMeshBatch(void);
 
 extern void drawFifoTriangles(s32, s32, s32, s32);
 #pragma push
 #pragma scheduling 603
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" void fn_801E4E44(void)
+extern "C" void flushMeshBatch(void)
 {
   struct Vec3 {
     f32 x, y, z;
@@ -77,13 +77,13 @@ s32 addMeshVertex(s32 color, s32 emitTriangle, f32 x, f32 y, f32 z, f32 u, f32 v
         lbl_80487B18[batchIndexCount++] = vertexCount - 2;
         lbl_80487B18[batchIndexCount++] = vertexCount - 1;
     }
-    if (vertexCount == 60 || batchIndexCount == 174) fn_801E4E44();
+    if (vertexCount == 60 || batchIndexCount == 174) flushMeshBatch();
     return 0;
 }
 /* End the current mesh pass: flush/compact the vertex and index buffers
- * (fn_801E4E44) and reset the mesh mode (batchDrawMode) to 0 (idle). */
+ * (flushMeshBatch) and reset the mesh mode (batchDrawMode) to 0 (idle). */
 void endMeshPass(void) {
-    fn_801E4E44();
+    flushMeshBatch();
     batchDrawMode = 0;
 }
 
@@ -125,7 +125,7 @@ void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
   s32 base;
   if (((batchVertexCount + 4) > 60) || ((batchIndexCount + 6) > 174))
   {
-    fn_801E4E44();
+    flushMeshBatch();
   }
   count = (base = batchVertexCount) + 3;
   {
@@ -168,9 +168,9 @@ void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
 }
 #pragma pop
 /* End the current mesh pass: flush/compact the vertex and index buffers
- * (fn_801E4E44) and reset the mesh mode (batchDrawMode) to 0 (idle). */
+ * (flushMeshBatch) and reset the mesh mode (batchDrawMode) to 0 (idle). */
 void fn_801E5348(void) {
-    fn_801E4E44();
+    flushMeshBatch();
     batchDrawMode = 0;
 }
 
@@ -232,7 +232,7 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
 
         step = lbl_80562D48 / (f32)n;
         if (batchVertexCount + n * 2 + 2 > 60 || batchIndexCount + n * 6 > 174) {
-            fn_801E4E44();
+            flushMeshBatch();
         }
 
         a = (s32)(lbl_80562D4C * state->unk_0x24);
@@ -346,9 +346,9 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
 }
 #pragma pop
 /* End the current mesh pass: flush/compact the vertex and index buffers
- * (fn_801E4E44) and reset the mesh mode (batchDrawMode) to 0 (idle). */
+ * (flushMeshBatch) and reset the mesh mode (batchDrawMode) to 0 (idle). */
 void fn_801E58FC(void) {
-    fn_801E4E44();
+    flushMeshBatch();
     batchDrawMode = 0;
 }
 
