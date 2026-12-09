@@ -17,7 +17,7 @@ extern f32 __fabsf(f32);
 extern double __fabs(double);
 #pragma push
 #pragma processor 750
-s32 fn_801E9C84(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
+s32 probeContact(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
     #pragma scheduling invalid_target
     s32 original[3];
     f32 normal[3];
@@ -119,7 +119,7 @@ void fn_801E9EC4(void *context, void *point, s32 outPos, s32 outInfo, f32 x, f32
     ((s32 (*)(void *, void *, s32, s32, s32, f32))fn_801DCE14)(context, queryPos, (s32)point, outPos, outInfo, x);
 }
 
-s32 fn_801E9C84(f32 *, void *, void *, s32, s32, s32, f32);
+s32 probeContact(f32 *, void *, void *, s32, s32, s32, f32);
 extern f32 lbl_80562E30;
 #pragma push
 #pragma processor 750
@@ -138,11 +138,11 @@ s32 probeContactTwice(void *context, void *position, void *contactPoint, s32 nor
     candidate[0] = candX;
     candidate[2] = candZ;
     candidate[1] = candY - (lbl_80562E30 + threshold);
-    if (fn_801E9C84(candidate, position, contactPoint, normalOut, (s32)context, 0, threshold) != 0) {
+    if (probeContact(candidate, position, contactPoint, normalOut, (s32)context, 0, threshold) != 0) {
         candidate[0] = *(f32 *)contactPoint;
         candidate[1] = *((f32 *)contactPoint + 1);
         candidate[2] = *((f32 *)contactPoint + 2);
-        if (fn_801E9C84(candidate, position, contactPoint, normalOut, (s32)context, handle, threshold) != 0) {
+        if (probeContact(candidate, position, contactPoint, normalOut, (s32)context, handle, threshold) != 0) {
             return 1;
         }
     }
