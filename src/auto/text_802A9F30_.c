@@ -127,16 +127,16 @@ s32 fn_802A9FB0(void *args) {
 }
 #pragma opt_propagation reset
 /* Clears the per-entry state block (0x00..0xD8) to the default float zero value. */
-void clearEffectEntryState(void *entry) {
-    float zero = sFloatZero;
-    int offset;
-    for (offset = 0; offset <= 0xC0; offset += 4) *(float *)((char *)entry + offset) = zero;
-    *(unsigned char *)((char *)entry + 0xC4) = 0;
-    *(float *)((char *)entry + 0xCC) = zero;
-    *(float *)((char *)entry + 0xC8) = zero;
-    *(float *)((char *)entry + 0xD0) = zero;
-    *(float *)((char *)entry + 0xD4) = zero;
-    *(float *)((char *)entry + 0xD8) = zero;
+/* Clears one per-object effect state record: zeroes the floats at 0x00..0xD8 and the active byte at 0xC4 of the 0x108-byte entry. */ void clearEffectEntryState(void *stateEntry) {
+    float zeroValue = sFloatZero;
+    int byteOffset;
+    for (byteOffset = 0; byteOffset <= 0xC0; byteOffset += 4) *(float *)((char *)stateEntry + byteOffset) = zeroValue;
+    *(unsigned char *)((char *)stateEntry + 0xC4) = 0;
+    *(float *)((char *)stateEntry + 0xCC) = zeroValue;
+    *(float *)((char *)stateEntry + 0xC8) = zeroValue;
+    *(float *)((char *)stateEntry + 0xD0) = zeroValue;
+    *(float *)((char *)stateEntry + 0xD4) = zeroValue;
+    *(float *)((char *)stateEntry + 0xD8) = zeroValue;
 }
 
 #pragma scheduling invalid_target
