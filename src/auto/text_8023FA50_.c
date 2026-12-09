@@ -139,7 +139,7 @@ int fn_8023FAD4(char *arg0, int arg1) {
 }
 
 extern char *getIdentName(int);
-extern void fn_8000DC28(char *, int);
+extern void setIdentName(char *, int);
 extern int fn_8023FAD4(char *, int);
 extern char *strcpy(char *, const char *);
 extern char *strstr(const char *, const char *);
@@ -152,7 +152,7 @@ __declspec(section ".sdata") extern char sDriverNamePrefix[];
  * (getIdentName), replace it with an empty string (sBlankName) if it contains
  * "Player-", "Guest", or "Driver-" (sPlayerNamePrefix/50/58), then if validation
  * (fn_8023FAD4, 0x13) passes and the name changed to a non-empty value, apply it
- * back with fn_8000DC28. */
+ * back with setIdentName. */
 void fn_8023FCFC(int slot) {
     char path[0x20];
 
@@ -165,7 +165,7 @@ void fn_8023FCFC(int slot) {
     if (fn_8023FAD4(path, 0x13) != 0 &&
         strcmp(getIdentName(slot), path) != 0 &&
         strcmp(path, sBlankName) != 0) {
-        fn_8000DC28(path, slot);
+        setIdentName(path, slot);
     }
 }
 

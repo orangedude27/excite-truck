@@ -226,7 +226,7 @@ void fn_8000DBC8(int callback) {
 /* CopyPlayerNameSlot: copies a player name string into the given slot's name
  * buffer (0x12 bytes at playerNameBase + slotIndex * 0x12 + 0x64), stopping at
  * a NUL terminator and forcing NUL-termination if the source is truncated. */
-void fn_8000DC28(const char *source, int slotIndex) {
+void setIdentName(const char *source, int slotIndex) {
 #define playerNameBase identSlots
     int remaining = 0x12;
     char *slotPtr;
