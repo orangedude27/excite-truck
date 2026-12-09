@@ -12573,22 +12573,22 @@ extern "C" s32 fn_800B7CBC(void) {
 
 extern "C" s32 fn_800B76A8(s32, s32);
 extern "C" s32 lbl_8055DD18;
-extern "C" s32 lbl_8055DD1C;
+extern "C" s32 gVfInitBusy;
 extern "C" s32 lbl_8055DD20;
 extern "C" s32 initVfSystem(s32 arg0) {
     /* Try to initialize required subsystems once, returning 0 on success or -1 on failure/busy. */
     s32 temp_r3;
     s32 temp_r3_2;
 
-    if (lbl_8055DD1C == 1) {
+    if (gVfInitBusy == 1) {
         return -1;
     }
-    lbl_8055DD1C = 1;
+    gVfInitBusy = 1;
     if (lbl_8055DD20 == 0) {
         temp_r3 = ((s32 (*)(s32, s32))fn_800A5954)(0, 0);
         lbl_8055DD20 = temp_r3 == 0;
         if (temp_r3 != 0) {
-            lbl_8055DD1C = 0;
+            gVfInitBusy = 0;
             return -1;
         }
     }
@@ -12596,11 +12596,11 @@ extern "C" s32 initVfSystem(s32 arg0) {
         temp_r3_2 = fn_800B76A8(arg0, 0);
         lbl_8055DD18 = temp_r3_2 == 0;
         if (temp_r3_2 == -1) {
-            lbl_8055DD1C = 0;
+            gVfInitBusy = 0;
             return -1;
         }
     }
-    lbl_8055DD1C = 0;
+    gVfInitBusy = 0;
     return 0;
 }
 
