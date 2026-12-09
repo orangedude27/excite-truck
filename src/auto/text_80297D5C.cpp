@@ -109,7 +109,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* gRingFireEffects;
   extern void* lbl_8055F7E0;
   extern void* lbl_8055F7C8;
-  extern void* lbl_8055F7DC;
+  extern void* gTorchFireMan;
   extern void* lbl_8055F7C4;
   extern void* gTexPatternSlots;
   extern void* gVehicleShadowState;
@@ -255,7 +255,7 @@ extern "C" void fn_80297ED8(void) {
     if (allocatedObject != 0) {
         allocatedObject = fn_8029BD14(allocatedObject);
     }
-    lbl_8055F7DC = (void *)allocatedObject;
+    gTorchFireMan = (void *)allocatedObject;
 
     allocatedObject = operatorNew(0x164, resourceNames + 0x80);
     if (allocatedObject != 0) {
@@ -280,7 +280,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gRingFireEffects) { fn_802998F4(gRingFireEffects, 1); gRingFireEffects = 0; }
     if (lbl_8055F7C4) { fn_802992C4(lbl_8055F7C4, 1); lbl_8055F7C4 = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
-    fn_8029BD54(lbl_8055F7DC, 1); lbl_8055F7DC = 0;
+    fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
     fn_8029B9A4(lbl_8055F7D8, 1); lbl_8055F7D8 = 0;
     fn_80298A4C(lbl_8055F7C8, 1); lbl_8055F7C8 = 0;
 }
@@ -289,7 +289,7 @@ extern "C" void destroyRaceEffects(void) {
 extern "C" void fn_802980A0(void) {
     fn_80298AD8(lbl_8055F7C8);
     fn_8029BA0C(lbl_8055F7D8);
-    fn_8029BDB8(lbl_8055F7DC);
+    fn_8029BDB8(gTorchFireMan);
     if (lbl_8055F7C4 != 0) {
         fn_80299504(lbl_8055F7C4);
     }
@@ -326,7 +326,7 @@ extern "C" void fn_80298160(void) {
     float timeDelta = readFrameTime();
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
         fn_80298B48(lbl_8055F7C8);
-        fn_8029BDC4(lbl_8055F7DC);
+        fn_8029BDC4(gTorchFireMan);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
         if (gRingFireEffects != 0) fn_8029998C(gRingFireEffects);
@@ -2830,8 +2830,8 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
 #pragma pop
 int fn_8029C190(void* entry) {
     // Add or update a 0x14-byte record (keyed by entry+0xC) in the UI state table
-    // lbl_8055F7DC via fn_8029BE54, then report that record size to the caller.
-    fn_8029BE54(lbl_8055F7DC, entry);
+    // gTorchFireMan via fn_8029BE54, then report that record size to the caller.
+    fn_8029BE54(gTorchFireMan, entry);
     return 0x14;
 }
 #include "types.h"
