@@ -2683,7 +2683,7 @@ void fn_80176040(char *self, int a, int b)
         sp14[1] = sp14[1] * f;
         sp14[2] = sp14[2] * f;
         sp14[1] = (lbl_80561B0C * (*((float *) (q + 0xD4)))) / lbl_80561B10;
-        sp20 = *((Fn8017431CV3 *) (q + 0x60));
+        sp20 = *((Vec3f *) (q + 0x60));
         sp20.a[1] = sp20.a[1] + lbl_80561A54;
         applyForceAtPoint(q, sp14, sp20.a);
         buildSceneLights(q);
