@@ -1265,7 +1265,7 @@ extern "C" void releaseResource(void *);
 extern "C" s32 fn_80128668(void *);
 /* Always-true gate used by freeResourceSetNode: it is called through a u32(void*) pointer
  * with a resource-set pointer, ignores that argument, and never vetoes cleanup. */
-extern "C" u32 fn_8012BB18(void) { return 1; }
+extern "C" u32 canFreeResourceSet(void) { return 1; }
 
 #pragma scheduling invalid_target
 /* Frees a resource-set node: reports issues, unlinks it, releases any still-allocated entry data, and frees the node. */
@@ -1275,7 +1275,7 @@ extern "C" void freeResourceSetNode(s32 listHead, void *node) {
     s32 entryOffset;
     u32 flags;
 
-    if (((u32 (*)(void *))fn_8012BB18)(node) == 0) return;
+    if (((u32 (*)(void *))canFreeResourceSet)(node) == 0) return;
     logResourceUsageWarnings(node);
     unlinkListNode((void **)listHead, node);
     if (node == 0) return;
