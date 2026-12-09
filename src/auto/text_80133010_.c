@@ -84,7 +84,7 @@ typedef struct OptionTable {
 //   lbl_8042F558 - up to 8 OptionEntry values held back from the save file and
 //                  copied back over the table after the card's data is loaded
 //   stagedEntryCount - how many of those entries there are (optionsInit zeroes it)
-//   lbl_8042F718 - 8 {name, call-back} slots (fn_8013365C adds one,
+//   reloadCallbackSlots - 8 {name, call-back} slots (fn_8013365C adds one,
 //                  releaseCallbackSlot clears one, fn_80133144 complains about the ones
 //                  still set at shutdown); each call-back is run after the
 //                  options have been reloaded so its module reads them again
@@ -110,7 +110,7 @@ extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
 extern const char lbl_8032B8B0[];
-extern int lbl_8042F718[];
+extern int reloadCallbackSlots[];
 extern const char lbl_8032B8D0[];
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
@@ -141,14 +141,14 @@ void optionsInit(void) {
     optionsTable = (int)newTable;
     *(int *)((char *)newTable + 4) = 0;
     stagedEntryCount = 0;
-    lbl_8042F718[1] = 0;
-    lbl_8042F718[3] = 0;
-    lbl_8042F718[5] = 0;
-    lbl_8042F718[7] = 0;
-    lbl_8042F718[9] = 0;
-    lbl_8042F718[11] = 0;
-    lbl_8042F718[13] = 0;
-    lbl_8042F718[15] = 0;
+    reloadCallbackSlots[1] = 0;
+    reloadCallbackSlots[3] = 0;
+    reloadCallbackSlots[5] = 0;
+    reloadCallbackSlots[7] = 0;
+    reloadCallbackSlots[9] = 0;
+    reloadCallbackSlots[11] = 0;
+    reloadCallbackSlots[13] = 0;
+    reloadCallbackSlots[15] = 0;
     if (readOptionsFile(lbl_80559B58, 0, 0x12) == 0)
         Abend_Panic(lbl_8032B88C, lbl_80559B58);
     MemcardRegisterChunk(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
@@ -166,10 +166,10 @@ void fn_801330E8(int section) {
 
 void fn_80133144(void) {
     /* Shut down the options table: warn about any of the 8 reload-callback
-     * slots in lbl_8042F718 ({name, callback}) that were never removed
+     * slots in reloadCallbackSlots ({name, callback}) that were never removed
      * ("opt: callback %s (%x) was never removed", lbl_8032B8D0), then free and
      * clear the OptionTable at optionsTable. */
-    int *callbackSlot = &lbl_8042F718[0];
+    int *callbackSlot = &reloadCallbackSlots[0];
     int slotIndex;
     for (slotIndex = 0; slotIndex < 8; slotIndex++) {
         if (callbackSlot[1] != 0)
@@ -324,13 +324,13 @@ int setStringOption(int section, int key, char *valueStr) {
 /* Register a named callback in the first free slot of the 8-entry callback table, or log an error and return -1 if full. */
 int fn_8013365C(int name, int callback) {
     typedef struct { int a; int b; } Pair;
-    int *slot = lbl_8042F718;
+    int *slot = reloadCallbackSlots;
     int index = 0;
     int remaining;
     for (remaining = 8; remaining != 0; remaining--) {
         if (slot[1] == 0) {
-            ((Pair *)lbl_8042F718)[index].b = callback;
-            ((Pair *)lbl_8042F718)[index].a = name;
+            ((Pair *)reloadCallbackSlots)[index].b = callback;
+            ((Pair *)reloadCallbackSlots)[index].a = name;
             return index;
         }
         slot += 2;
@@ -344,14 +344,14 @@ int fn_8013365C(int name, int callback) {
 void releaseCallbackSlot(int arg0, int arg1)
 {
   int offset = arg0 * 8;
-  int *entry = (0, &lbl_8042F718[arg0 * 2]);
+  int *entry = (0, &reloadCallbackSlots[arg0 * 2]);
   if (entry[1] == 0)
   {
     Abend_Panic(lbl_8032B940, arg0);
   }
   if (((unsigned) entry[1]) != ((unsigned) arg1))
   {
-    Abend_Panic(lbl_8032B968, *((int *) (((char *) lbl_8042F718) + offset)), entry[1], arg1);
+    Abend_Panic(lbl_8032B968, *((int *) (((char *) reloadCallbackSlots) + offset)), entry[1], arg1);
   }
   entry[1] = 0;
 }
@@ -764,12 +764,12 @@ void optionsRecordCallback(long stage, long unused) {
      * load the card's block has just replaced the whole option table, so the
      * entries held back in lbl_8042F558 are copied over the table entries of the
      * same section and key and every module that registered a call-back in
-     * lbl_8042F718 is told to read its options again; a load that failed only
+     * reloadCallbackSlots is told to read its options again; a load that failed only
      * gets a message; before a save the table is sorted so the record is written
      * out in a fixed order. */
     typedef struct { long a, b; } Pair;
     char *slot;    /* a table slot; the OptionEntry it holds starts 8 later */
-    char *staged;  /* an entry of lbl_8042F558, then a slot of lbl_8042F718 */
+    char *staged;  /* an entry of lbl_8042F558, then a slot of reloadCallbackSlots */
     long slotOffset;
     long i, j;
     unsigned char key0, key1, key2, key3, key4, key5, key6, key7;
@@ -812,7 +812,7 @@ void optionsRecordCallback(long stage, long unused) {
                 }
             }
         }
-        staged = (char *)lbl_8042F718;  // the {name, call-back} slots
+        staged = (char *)reloadCallbackSlots;  // the {name, call-back} slots
         for (i = 0; i < 8; i++, staged += 8) {
             callback = *(void (**)(void))(staged + 4);
             if (callback) callback();
@@ -850,7 +850,7 @@ extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
 extern const char lbl_8032B8B0[];
-extern int lbl_8042F718[];
+extern int reloadCallbackSlots[];
 extern const char lbl_8032B8D0[];
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
