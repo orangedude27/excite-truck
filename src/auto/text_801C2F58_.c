@@ -101,7 +101,7 @@ extern s32 lbl_8055E81C;
 extern s32 lbl_8055E820;
 extern s32 lbl_8055E824;
 extern char lbl_8055E838;
-extern u8 lbl_8055E83F;
+extern u8 sDebugTimelineFlag;
 extern u8 lbl_8055E840;
 extern u8 *lbl_8055E86C;
 extern s32 lbl_8055E870;
@@ -2042,8 +2042,8 @@ void fn_801C7770(void) {
 }
 
 void fn_801C7784(void) {
-    /* Toggle the debug-timeline boolean flag lbl_8055E83F via its menu callback. */
-    *(s8*)&lbl_8055E83F = !lbl_8055E83F;
+    /* Toggle the debug-timeline boolean flag sDebugTimelineFlag via its menu callback. */
+    *(s8*)&sDebugTimelineFlag = !sDebugTimelineFlag;
 }
 
 /* Toggle the debug sound-sample "Music" flag lbl_8055E840 via its menu callback. */
@@ -2065,7 +2065,7 @@ void fn_801C77C0(void) {
     fn_801C957C(0);
 }
 
-extern u8 lbl_8055E83F;
+extern u8 sDebugTimelineFlag;
 extern u8 lbl_8055E840;
 extern char lbl_8055AA5C;
 extern char lbl_8055AA64;
@@ -2077,7 +2077,7 @@ void addSoundSampleToTimeline(void) {
     s32 flag;
 
     *(s32 *)((char *)entry + 8) = 3;
-    *(u8 *)((char *)entry + 0x15) = lbl_8055E83F;
+    *(u8 *)((char *)entry + 0x15) = sDebugTimelineFlag;
     *(u8 *)((char *)entry + 0x14) = sSampleOverlapFlag;
     flag = lbl_8055E840;
     *(s32 *)((char *)entry + 0x10) = flag != 0;
@@ -2811,7 +2811,7 @@ void fn_801C855C(void)
   items[3].name = (void *) (base + 0x784);
   items[3].callback = (void *) fn_801C7784;
   items[3].id = 0x4;
-  items[3].flags = (s32) (&lbl_8055E83F);
+  items[3].flags = (s32) (&sDebugTimelineFlag);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
   items[4].name = (void *) (base + 0x790);
   items[4].callback = cb4;
