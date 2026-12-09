@@ -3588,7 +3588,7 @@ extern "C" s32 getResourceSizeAligned(void *handle) {
 }
 
 extern "C" s32 StreamRead(s32, s32, void *);
-extern "C" const char lbl_8032AC34[];
+extern "C" const char sAlreadyResidentMsg[];
 extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fileOffset) {
     /* Start or satisfy a stream read request: queue a disc read unless the file is resident, then copy resident data. */
     void *context;
@@ -3608,7 +3608,7 @@ extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fil
         *(s32 *)((u8 *)request + 0x10) = buffer + (offset & 0x7FF);
         *(s32 *)((u8 *)request + 0x14) = size;
     } else {
-        Abend_Log(lbl_8032AC34, file);
+        Abend_Log(sAlreadyResidentMsg, file);
         file = *(void * volatile *)((u8 *)request + 4);
         memcpy((void *)buffer, (void *)(*(u32 *)((u8 *)file + 0x3C) + 8), *(u32 *)((u8 *)file + 0x28));
         *(s32 *)((u8 *)request + 0x10) = buffer;
