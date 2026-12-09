@@ -14,7 +14,7 @@ extern unsigned char lbl_8055FFC5;
 extern void *memset(void *, int, unsigned long);
 extern void *writeMemCardSaveImage(void);
 extern int Abend_Log(const char *, ...);
-extern char lbl_8034D678[];
+extern char memcardChunkLogFormat[];
 extern int lbl_8055D200;
 extern void *fn_801284E8(void *, int);
 extern void fn_80128658(void *);
@@ -73,7 +73,7 @@ void MemcardRegisterChunk(unsigned int cookieId, unsigned int recordType, unsign
     int index;
     int count;
 
-    Abend_Log(lbl_8034D678, MemcardFormatChunkId(cookieId), recordType, recordSize);
+    Abend_Log(memcardChunkLogFormat, MemcardFormatChunkId(cookieId), recordType, recordSize);
     chunk = gChunkTable;
     index = 0;
     goto loop_check;
@@ -109,7 +109,7 @@ void fn_802E6CA4(void) {}
 int fn_802E6CA8(void)
 {
   unsigned char *allocation;
-  char *messages = lbl_8034D678;
+  char *messages = memcardChunkLogFormat;
   int size;
   int payloadSize;
   unsigned char flags[10];
