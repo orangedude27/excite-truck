@@ -418,7 +418,7 @@ extern const char lbl_80357DC0[];
 #pragma cplusplus on
 /* Read "force_chassis" from a DAV map interface and fill each entry slot
  * (+0x28) with the matching resource ID for that name. */
-extern "C" void fn_80018030(void *arg0, s32 arg1) {
+extern "C" void applyForceChassisOverride(void *arg0, s32 arg1) {
     struct V {
         virtual void m0();
         virtual void m1();
@@ -547,7 +547,7 @@ void fn_80018318(void* outList, s32 contextId) {
     extern void fn_80013C804(void);
     extern s32 fn_80017F6C(s32);
     extern void BuildEntryPairs(s32*, s32, s32*);
-    extern void fn_80018030(void*, s32);
+    extern void applyForceChassisOverride(void*, s32);
     extern void applyCarNameOverrides(void*, s32);
     extern void fn_8013C8B8(void);
     fn_8013C804();
@@ -557,7 +557,7 @@ void fn_80018318(void* outList, s32 contextId) {
     memset(outList, 0, 0x48);
     fn_800182A0(outList, &selectedList);
     fn_800182A0(outList, &baseList);
-    fn_80018030(outList, contextId);
+    applyForceChassisOverride(outList, contextId);
     applyCarNameOverrides(outList, contextId);
     fn_8013C8B8();
 }
