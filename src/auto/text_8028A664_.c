@@ -704,7 +704,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
  * cyan. */
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
-    extern char sSplashTextureName[], lbl_80348C1C[];
+    extern char sSplashTextureName[], sPaintSplatName[];
     extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, kScalarNegOnePointFive, kScalarOnePointFive, kScalarZero;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
@@ -735,7 +735,7 @@ void createPaintSplatEffect(void) {
         cfg.green = kScalarOne;
         cfg.blue = kScalarOne;
         cfg.red = kScalarZero;
-        lbl_8055F704 = createParticleEffect(&cfg, lbl_80348C1C, texture);
+        lbl_8055F704 = createParticleEffect(&cfg, sPaintSplatName, texture);
     } else {
         lbl_8055F704 = 0;
     }
