@@ -2882,7 +2882,7 @@ extern "C" f32 fn_8015B404(void* arg0) {
     return result;
 }
 #pragma pop
-extern "C" void fn_8015B618(void *arg0, void *context) {
+extern "C" void endCrashBonusTracker(void *arg0, void *context) {
     class LocalVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -4768,7 +4768,7 @@ extern "C" void fn_80159488(Unk801577F0* object) {
 // is looked up by in the table at lbl_802FDF30.  The bonus trackers bank their
 // record's count here when their bonus ends: air, tree_run, drift, rings and
 // crash are the categories fn_80158E88, fn_8015A538, fn_80159554, fn_8015D270
-// and fn_8015B618 belong to.
+// and endCrashBonusTracker belong to.
 #define ACH_COUNTER_SCORE    0  // "score"
 #define ACH_COUNTER_WIN      1  // "win"
 #define ACH_COUNTER_AAA      2  // "AAA"
