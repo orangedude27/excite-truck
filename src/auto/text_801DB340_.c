@@ -285,7 +285,7 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
 extern int fn_801DB348(int, int, float *, int *, void *);
 #pragma opt_common_subs on
 #pragma use_lmw_stmw off
-int fn_801DB74C(int arg0, int arg1, float *arg2, int *arg3, void *arg4, void *arg5, float farg0, float farg1) {
+int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg4, void *arg5, float farg0, float farg1) {
     float grid[4][4];
     float sp8;
     int j, i;
@@ -313,7 +313,7 @@ int fn_801DB74C(int arg0, int arg1, float *arg2, int *arg3, void *arg4, void *ar
     return 1;
 }
 /* Ground height at a world position: turns (world_x, world_z) into the ground
- * descriptor's grid cells, and has fn_801DB74C bicubically interpolate the 4x4
+ * descriptor's grid cells, and has interpolateGroundCells bicubically interpolate the 4x4
  * cells around the floor of that point with the fraction inside the cell.
  * Also reports the terrain type and, when out_normal is set, the surface
  * normal.  Returns 0 when no tile covers the position. */
@@ -324,7 +324,7 @@ int sampleGroundHeight(float *out_height, int *out_type, void *unused, float *ou
     cellZ = (world_z + desc->offsetZ) * desc->scaleZ;
     floorX = floor(cellX);
     floorZ = floor(cellZ);
-    return fn_801DB74C((int)floorX, (int)floorZ, out_height, out_type, unused, out_normal, cellX - floorX, cellZ - floorZ);
+    return interpolateGroundCells((int)floorX, (int)floorZ, out_height, out_type, unused, out_normal, cellX - floorX, cellZ - floorZ);
 }
 #pragma pop
 

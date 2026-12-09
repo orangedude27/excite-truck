@@ -2441,7 +2441,7 @@ typedef struct TruckXf {
  * truck's position) and writes the ground point back as floats: x, the terrain
  * height there, z.  Its second argument comes back as the terrain's surface
  * normal, so it is seeded with the world up for the case where the query finds
- * nothing (fn_801EA18C -> resolveGroundSurface -> fn_801DB74C -> fn_801DB514). */
+ * nothing (fn_801EA18C -> resolveGroundSurface -> interpolateGroundCells -> fn_801DB514). */
 typedef union GroundPoint {
     int word[3];
     float f[3];
