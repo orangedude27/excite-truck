@@ -898,7 +898,7 @@ extern "C" s32 fn_800D1E5C(void *arg0, s32 arg1);
 extern "C" void fn_800D1668(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
 extern u32 lbl_8055DDF8;
-extern "C" void fn_800D1C48(s32, s32);
+extern "C" void RemoteSpk_handleAction(s32, s32);
 
 #include <revolution/MEM/mem_allocator.h>
 #include <revolution/MEM/mem_expHeap.h>
@@ -21679,7 +21679,7 @@ extern "C" void fn_800D1AEC(void) {
  *
  * With the speaker on (WPAD_ERR_OK) the slot's run of bytes is marked as
  * streaming and the play command that starts it is queued behind, answered by
- * fn_800D1C48.  WPAD_ERR_BUSY means the command could not go out at all: the
+ * RemoteSpk_handleAction.  WPAD_ERR_BUSY means the command could not go out at all: the
  * slot's own alarm is armed - for the same command again, through
  * fn_800D1AEC - on a delay taken from how long the system has been running.
  * Any other status, a controller that is not there or an error there is no
@@ -21703,7 +21703,7 @@ play:
     {
         u8 *entry = spk + slot * RMTSPK_SLOT_SIZE;
         RMTSPK_SLOT_STREAMING(entry) = 1;
-        fn_80060CC0((void *)slot, WPAD_SPEAKER_PLAY, (u32)&fn_800D1C48);
+        fn_80060CC0((void *)slot, WPAD_SPEAKER_PLAY, (u32)&RemoteSpk_handleAction);
     }
     goto done;
 rearm:
@@ -21722,12 +21722,12 @@ done:
 
 extern "C" void fn_800D1C18(void) {
     /* Retry-alarm handler: re-issue the speaker play command (WPAD_SPEAKER_PLAY)
-     * for the slot stored as the alarm's user data, answered by fn_800D1C48. */
+     * for the slot stored as the alarm's user data, answered by RemoteSpk_handleAction. */
     void *speakerSlot = OSGetAlarmUserData();
-    fn_80060CC0(speakerSlot, WPAD_SPEAKER_PLAY, (u32)&fn_800D1C48);
+    fn_80060CC0(speakerSlot, WPAD_SPEAKER_PLAY, (u32)&RemoteSpk_handleAction);
 }
 
-extern "C" void fn_800D1C48(s32 speakerIndex, s32 action) {
+extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
     /* Home button RemoteSpk callback: action 0 enables entry flag 0x62, -1 clears it,
        -2 rearms the per-entry OSAlarm to re-dispatch via fn_800D1C18. */
     u8 *remoteSpkTable = (u8 *)lbl_8055DDB0;
@@ -21949,7 +21949,7 @@ extern "C" void fn_800D2098(const char *, s32, const char *, va_list);
 extern "C" void __VprintfThunk(const char*, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void*, void*, const char*, void*);
 extern "C" s32 ARCGetFileLength(void*);
-extern "C" void fn_800D1C48(s32, s32);
+extern "C" void RemoteSpk_handleAction(s32, s32);
 extern "C" s32 ARCCloseFile(void*);
 extern "C" u32 fn_80060CC0(void*, u32, u32);
 extern "C" void fn_800D1B1C(s32, s32);
@@ -27752,7 +27752,7 @@ extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *arg0, long arg1, int a
 
 #pragma opt_tail_call on
 #pragma opt_tail_call on
-extern "C" void fn_800D1C48(s32, s32);
+extern "C" void RemoteSpk_handleAction(s32, s32);
 extern u8 lbl_8055DDC0;
 extern OSAlarm lbl_80407790;
 extern const char lbl_8031E9D0[];
