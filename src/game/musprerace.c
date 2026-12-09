@@ -183,17 +183,15 @@ void fn_8020C2AC(void) {
 #define InitTrackMusic fn_8021037C
 #define CreateSound createSoundObject
 #define kGoallineSfx lbl_8033C5FC
-#define gGoallineSound lbl_8055EE38
 #define gTrackSelection lbl_8055EE45
 #define gTrackSelectionLocked lbl_8055EE46
     /* Initializes pre-race music: sets up the track sounds and creates the goalline SFX, then resets track-selection state. */
     InitTrackMusic();
-    gGoallineSound = CreateSound(kGoallineSfx, 1);
+    lbl_8055EE38 = CreateSound(kGoallineSfx, 1);
     gTrackSelection = 0;
     gTrackSelectionLocked = 0;
 #undef gTrackSelectionLocked
 #undef gTrackSelection
-#undef gGoallineSound
 #undef kGoallineSfx
 #undef CreateSound
 #undef InitTrackMusic
