@@ -81,7 +81,7 @@ void __AXDSPInitCallback_800B7860(void) {
  * All 0xC-B 3-instruction stubs; far references for .data/.bss,
  * sda21 for .sbss flags. */
 extern u8 lbl_8032A068[0xA];     /* .data */
-extern u8 lbl_804223C0[0x38];    /* .bss */
+extern u8 gPadFieldOffsets_[];    /* .bss */
 extern u32 lbl_8055DFC0;         /* .sbss */
 extern u8 lbl_8041E180[];        /* .data */
 extern u32 lbl_8055E3C0;         /* .sbss */
