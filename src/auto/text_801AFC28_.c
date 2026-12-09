@@ -521,32 +521,25 @@ extern f32 lbl_805625B0;
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void fn_801B05E4(void *arg0, u8 *arg1, u8 *arg2, s32 *arg3, s32 *arg4, f32 arg5) {
-    class Callback0 {
+#pragma processor 750
+#pragma scheduling on
+extern "C" void fn_801B05E4(void *arg0, bool * __restrict arg1, bool * __restrict arg2, s32 *arg3, s32 * __restrict arg4, f32 arg5) {
+    class Callback {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
         virtual void f8();
-        virtual s32 get();
-    };
-    class Callback1 {
-    public:
-        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-        virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
-        virtual void f8();
-        virtual s32 get(u8 *);
+        virtual s32 get(bool *);
     };
     s32 spC;
     s32 sp8;
-    s32 result;
-    u8 firstFlag;
     f32 zeroValue;
     f32 resetValue;
-    *arg3 = ((Callback1 *)arg0)->get(arg1);
-    *arg4 = ((Callback1 *)arg0)->get(arg2);
-    if (*(bool *)arg1 && *(bool *)arg2) {
+    *arg3 = ((Callback *)arg0)->get(arg1);
+    *arg4 = ((Callback *)arg0)->get(arg2);
+    if (*arg1 && *arg2) {
         *(u8 *)((u8 *)arg0 + 0x1F8) = 1;
-        fn_8017D160(arg0, arg1 + 1, arg2 + 1, &spC, &sp8, arg5);
+        fn_8017D160(arg0, (u8 *)(arg1 + 1), (u8 *)(arg2 + 1), &spC, &sp8, arg5);
     } else {
         zeroValue = lbl_80562578;
         resetValue = lbl_805625B0;
