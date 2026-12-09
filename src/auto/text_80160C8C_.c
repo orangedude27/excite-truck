@@ -1747,7 +1747,7 @@ struct Dummy_80162800 {
 };
 #pragma cplusplus off
 extern int sTextureTutTimer;
-extern int lbl_8055A0EC;
+extern int strTimer;
 extern int lbl_8055A0DC;
 extern int fn_801476D8(int, int, int);
 extern void fn_80130980(void *, int, int, float);
@@ -1781,7 +1781,7 @@ extern "C" s32 fn_80162800(void *arg0) {
             ((TimerDisplay *)sUiManager)->showTitle(strTimerTitle);
             fn_801476C4();
             fn_80130980(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
-            setUiTextRaw(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, &timeBuf);
+            setUiTextRaw(sUiManager, &strTimer, &lbl_8055A0DC, &timeBuf);
         }
     }
     return 0;
@@ -2148,7 +2148,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
             fn_801476D8((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art" + its anim resource
             ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
             fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
-            setUiTextRaw(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
+            setUiTextRaw(sUiManager, &strTimer, &lbl_8055A0DC, timeStr); // "timer": "%s"
         }
     }
     return 0;
@@ -2533,7 +2533,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
                 fn_801476D8((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art"
                 ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
                 fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
-                setUiTextRaw(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
+                setUiTextRaw(sUiManager, &strTimer, &lbl_8055A0DC, timeStr); // "timer": "%s"
             }
         }
         return 0;
