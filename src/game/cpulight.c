@@ -106,7 +106,7 @@ void fn_802DB394(void) {
 /* Sets up the four TEV stages of CPU-light draw mode 1: stage 0 replaces the
  * colour, stage 1 passes it through taking alpha from the texture, stage 2
  * modulates, and stage 3 passes colour through with alpha from APREV and TEXA. */
-void cpulightSetupTevForMode1(void) {
+/* Sets up the four TEV stages of CPU-light draw mode 1: stage 0 replaces the colour, stage 1 passes it through taking alpha from the texture, stage 2 modulates, and stage 3 passes colour through with alpha from APREV and TEXA. */ void cpulightSetupTevForMode1(void) {
     GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
     GXSetTevOp(GX_TEVSTAGE1, GX_PASSCLR);
     GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_ENABLE, GX_TEVPREV);
