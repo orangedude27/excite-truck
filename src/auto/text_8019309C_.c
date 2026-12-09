@@ -994,7 +994,7 @@ extern char lbl_803332CC[];
    the start timestamp (+0x1EC) from current time (+0x26C), runs the mode-dependent
    action (lbl_8055E540: reset vehicle at +0x294, trigger disabled state, or set
    flag +0x2A5), and notifies the controller at +0x28C; when inactive, resets +0x1EC to -1.0f. */
-extern "C" void fn_801944C0(void *driver) {
+extern "C" void updateDriverActiveState(void *driver) {
     class Controller {
       public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
@@ -1944,7 +1944,7 @@ void fn_80195B28(void *arg0, float arg1) {
     }
 }
 extern void fn_80194324();
-extern void fn_801944C0(void *);
+extern void updateDriverActiveState(void *);
 extern float lbl_805621BC, lbl_80562210, lbl_80562214, lbl_80562218;
 /* Periodically refreshes an object's state, updates a timed fade/state transition
  * based on threshold checks, and advances its tick counter. */
@@ -1952,7 +1952,7 @@ extern float lbl_805621BC, lbl_80562210, lbl_80562214, lbl_80562218;
     int currentMode;
     if (!(*(int *)((char *)driver + 4) & 0x7F)) {
         fn_80194324();
-        fn_801944C0(driver);
+        updateDriverActiveState(driver);
     }
     if (*(float *)((char *)driver + 0x270) < lbl_805621BC &&
         *(float *)((char *)driver + 0x2A0) > lbl_80562210) {
