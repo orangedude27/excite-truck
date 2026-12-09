@@ -287,14 +287,14 @@ extern "C" f32 fn_801452B4(f32 inputY) {
 #pragma dont_inline reset
 
 extern "C" f32 legacyTextScreenX(f32 x) {
-    /* Converts a layout X coordinate to screen space for legacy-version text entries by adding the 320-unit screen width (lbl_805615E0); paired with fn_801452D4 for Y. */
+    /* Converts a layout X coordinate to screen space for legacy-version text entries by adding the 320-unit screen width (lbl_805615E0); paired with legacyTextScreenY for Y. */
     extern f32 lbl_805615E0;
 #define SCREEN_WIDTH lbl_805615E0
     return SCREEN_WIDTH + x;
 #undef SCREEN_WIDTH
 }
 
-extern "C" f32 fn_801452D4(f32 y) {
+extern "C" f32 legacyTextScreenY(f32 y) {
     /* Mirrors a layout Y coordinate about the 240-unit screen height, paired with legacyTextScreenX (X + 320), for legacy-version text entries. */
 #define SCREEN_HEIGHT lbl_805615F0
     return SCREEN_HEIGHT - y;
@@ -337,14 +337,14 @@ extern "C" void initBasicTextEntry(void *outEntry, void *propertySource) {
     extern char lbl_8032CF18[];
     extern u8 lbl_8055E208;
     extern f32 legacyTextScreenX(f32);
-    extern f32 fn_801452D4(f32);
+    extern f32 legacyTextScreenY(f32);
     Obj *obj = (Obj *)propertySource;
     *(s32 *)outEntry = obj->f3(lbl_80559DD0);
     *(f32 *)((u8 *)outEntry + 4) = obj->f7(lbl_80559DD8);
     *(f32 *)((u8 *)outEntry + 8) = obj->f7(lbl_80559DDC);
     if (lbl_8055E208) {
         *(f32 *)((u8 *)outEntry + 4) = legacyTextScreenX(*(f32 *)((u8 *)outEntry + 4));
-        *(f32 *)((u8 *)outEntry + 8) = fn_801452D4(*(f32 *)((u8 *)outEntry + 8));
+        *(f32 *)((u8 *)outEntry + 8) = legacyTextScreenY(*(f32 *)((u8 *)outEntry + 8));
     }
     *(s32 *)((u8 *)outEntry + 0xC) = obj->f6(lbl_8032CF18, 0);
 }
