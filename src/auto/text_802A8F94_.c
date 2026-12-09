@@ -178,7 +178,7 @@ void fn_802A9090(f32 *pos, f32 *dir)
 }
 extern u8 gZoneLiteCrossPos;
 extern volatile f32 lbl_8055F900[2];
-extern volatile f32 lbl_8055F908[2];
+extern volatile f32 gZoneLitePlaneNormal[2];
 extern char lbl_80349D88[];
 extern s32 fn_8012C33C(s32);
 extern void findDecalTrackCrossing(void *, void *);
@@ -198,9 +198,9 @@ void initZoneLiteDisplay(void) {
     result = (u8)fn_802A9048();
     gZoneLiteActive = result;
     if (result != 0) {
-        fn_802A1120(&gZoneLiteCrossPos, &lbl_8055F908);
-        value0 = *(f32 *)&lbl_8055F908;
-        value1 = *((f32 *)&lbl_8055F908 + 1);
+        fn_802A1120(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
+        value0 = *(f32 *)&gZoneLitePlaneNormal;
+        value1 = *((f32 *)&gZoneLitePlaneNormal + 1);
         *(f32 *)&lbl_8055F900 = value0;
         entry = (s32 *)lbl_804BD740;
         *((f32 *)&lbl_8055F900 + 1) = value1;
@@ -213,7 +213,7 @@ void initZoneLiteDisplay(void) {
             i++;
             entry += 2;
         } while (i < 4U);
-        fn_802A9090(&gZoneLiteCrossPos, &lbl_8055F908);
+        fn_802A9090(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
         gZoneLiteForceSlot = 0;
         lbl_8055CC58 = fn_802CAC28(lbl_80349D88, 0);
         fn_802A9574();
