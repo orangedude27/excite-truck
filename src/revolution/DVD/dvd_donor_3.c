@@ -974,6 +974,7 @@ static void cbForStateReset(u32 intType) {
 static void stateDownRotation(DVDCommandBlock* block) {
 #pragma unused(block)
 
+    // Slow the drive down before re-reading the disk ID (disk-change detection).
     DVDLowClearCoverInterrupt(NULL);
     StampCommand(COMMAND_SET_MAX_ROTATION, 0, 0);
     DVDLowSetMaximumRotation(DVD_LOW_SPEED(2), cbForStateDownRotation);
