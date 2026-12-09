@@ -1045,7 +1045,7 @@ extern void fn_80010E94(void *, s32, f32, f32, f32, f32);
 #pragma processor 750
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-void fn_8001529C(void *arg0, u32 arg1, f32 a, f32 b, f32 c, f32 d, f32 e) {
+void placeCarProgressMarker(void *arg0, u32 arg1, f32 a, f32 b, f32 c, f32 d, f32 e) {
     /* Position a UI element (arg0+0x38) horizontally by interpolating a between
      * b and b+d with half-width centering, and place it above or below c based on
      * arg1's sign bit, then apply the transform via fn_80010E94. */
@@ -1077,7 +1077,7 @@ extern f64 lbl_80560390;
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Draws per-participant progress bars in the results/progress UI. */
-/* Draw per-car progress bars in the race HUD: for each car record compute its normalized progress (delta per frame scaled by frame count) and place a bar via fn_8001529C. */ void drawCarProgressBars(void *arg0) {
+/* Draw per-car progress bars in the race HUD: for each car record compute its normalized progress (delta per frame scaled by frame count) and place a bar via placeCarProgressMarker. */ void drawCarProgressBars(void *arg0) {
     f32 selected;
     f32 delta;
     f32 total;
@@ -1117,7 +1117,7 @@ extern f64 lbl_80560390;
         } else {
             resultIndex = -1;
         }
-        fn_8001529C(arg0, (u32)resultIndex, progress, lbl_805603C4,
+        placeCarProgressMarker(arg0, (u32)resultIndex, progress, lbl_805603C4,
                     selected, lbl_805603C8, lbl_805603B4);
         index++;
     }
