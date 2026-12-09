@@ -256,7 +256,7 @@ extern "C" void fn_801D0F38(void);
 extern "C" void fn_801B535C(void**, int);
 extern "C" void updateReplayAudio(void**, int);
 #pragma scheduling invalid_target
-extern "C" void fn_80177E14(void) {
+extern "C" void updateSoundAndEffects(void) {
     /* Per-frame update of the active sound/effect list: in normal mode run setup helpers and each element's
        pre-audio hook, then process audio (fn_801B535C/Fn_801B50B4), then run each element's post-audio hook. */
     class SoundElement {
@@ -329,7 +329,7 @@ void fn_80177EE4(void);
 void fn_8017FF4C(float);
 void fn_801778C0(void);
 void fn_801E22D0(void *, int);
-void fn_80177E14(void);
+void updateSoundAndEffects(void);
 void fn_801E1E64(void);
 void applyPendingDeityUpdates(void);
 void fn_801279D0(void);
@@ -441,7 +441,7 @@ void fn_80177F40(void)
     {
       fn_801E22D0(base + 0x3B30, lbl_8055E468);
     }
-    fn_80177E14();
+    updateSoundAndEffects();
     __repair_phase_i = 0;
     off = 0;
     zero = 0;

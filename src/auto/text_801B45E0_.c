@@ -637,7 +637,7 @@ void fn_801B5354(void) {
     #undef gReplayQueue
 }
 
-/* Empty audio-update callback: fn_80177E14 calls this for normal playback instead of the replay audio processor (updateReplayAudio). */
+/* Empty audio-update callback: updateSoundAndEffects calls this for normal playback instead of the replay audio processor (updateReplayAudio). */
 void fn_801B535C(void) {
 
 }
