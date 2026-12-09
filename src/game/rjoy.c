@@ -17,6 +17,8 @@ extern unsigned char lbl_80505978[];
 #define gLastPollTime          lbl_80560010 /* timestamp of the previous poll, ms */
 #define gPollCount             lbl_80560014 /* number of polls completed */
 #define gStatusStrings         lbl_8034D898 /* rodata string base for rjoy status logs */
+#define gMsgWaitShutdown       lbl_8034D908 /* "rjoy: waiting for WPAD to shut down" */
+#define gMsgShutdownDone       lbl_8034D8E8 /* "rjoy: WPAD has shut itself down" */
 #define WPAD_ERR_NONE          0
 #define WPAD_ERR_NO_CONTROLLER (-1)
 // split_file divides it into the game's real files (file_status shows its range).
