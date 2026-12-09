@@ -638,7 +638,7 @@ void fn_801B5354(void) {
 }
 
 /* Empty audio-update callback: updateSoundAndEffects calls this for normal playback instead of the replay audio processor (updateReplayAudio). */
-void fn_801B535C(void) {
+void noopAudioUpdate(void) {
 
 }
 

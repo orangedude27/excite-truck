@@ -253,13 +253,13 @@ extern "C" int isReplayMode(void);
 extern "C" void emitFenceRopeMeshEventsThunk(void);
 extern "C" void fn_80186DE8(void);
 extern "C" void notifyCallbackObjects(void);
-extern "C" void fn_801B535C(void**, int);
+extern "C" void noopAudioUpdate(void**, int);
 extern "C" void updateReplayAudio(void**, int);
 #pragma scheduling invalid_target
 extern "C" void updateSoundAndEffects(void) {
     /* Per-frame sound/effect update: in normal mode run the EFX/vehicle/callback helpers
        (emitFenceRopeMeshEventsThunk/fn_80186DE8/notifyCallbackObjects), call each active object's pre-audio hook
-       (vtable+0x1c), run the audio update (empty fn_801B535C normally, updateReplayAudio
+       (vtable+0x1c), run the audio update (empty noopAudioUpdate normally, updateReplayAudio
        during replay), then call each active object's post-audio hook (vtable+0x20). */
     class SoundElement {
     public:
@@ -276,7 +276,7 @@ extern "C" void updateSoundAndEffects(void) {
         for (elementIndex = 0; elementIndex < activeObjectCount; element++, elementIndex++) {
             (*element)->preAudio();
         }
-        fn_801B535C(registeredElements, registeredElementCount);
+        noopAudioUpdate(registeredElements, registeredElementCount);
     } else {
         updateReplayAudio(registeredElements, registeredElementCount);
     }
