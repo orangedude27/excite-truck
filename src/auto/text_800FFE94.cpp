@@ -44,17 +44,17 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ..
 #pragma push
 #pragma optimization_level 3
 #pragma opt_peephole off
-extern "C" void *__ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv_800FFECC(void *arg0, const void *arg1) {
+/* Construct a BankFileReader over a WSD sound file: assert non-NULL pointer, "WSD" signature and version 0x100..0x102, then resolve the data block (file+0x10 offset) and wave block (file+0x18 offset) members. */ extern "C" void *__ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv_800FFECC(void *reader, const void *wsdData) {
     static char sFile[] = "snd_WsdFile.cpp";
     static char sSig[] = "NW4HBM:Failed assertion fileHeader->signature == WsdFile::SIGNATURE_FILE";
     static char sVer[] = "wsd file is not supported version.\n  please reconvert file using new version tools.\n";
     static char sPtr[] = "NW4HBM:Pointer must not be NULL (wsdData)";
     static char sData[] = "NW4HBM:Failed assertion mDataBlock->blockHeader.kind == WsdFile::SIGNATURE_DATA_BLOCK";
     static char sWave[] = "NW4HBM:Failed assertion mWaveBlock->blockHeader.kind == WsdFile::SIGNATURE_WAVE_BLOCK";
-    register void *self = arg0;
-    register const unsigned char *file = (const unsigned char *)arg1;
-    register unsigned short temp_r0;
-    register unsigned int var_r0;
+    register void *self = reader;
+    register const unsigned char *file = (const unsigned char *)wsdData;
+    register unsigned short fileVersion;
+    register unsigned int versionOk;
     *(unsigned int *)self = 0;
     *(unsigned int *)((char *)self + 4) = 0;
     *(unsigned int *)((char *)self + 8) = 0;
@@ -63,28 +63,28 @@ extern "C" void *__ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv_800FFECC(void *a
     if (*(const unsigned int *)file != 0x52575344)
         Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x37, sSig);
     if (*(const unsigned int *)file != 0x52575344) {
-        var_r0 = 0;
+        versionOk = 0;
     } else {
         if (*(const unsigned short *)(file + 6) < 0x100)
             Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x3F, sVer);
-        temp_r0 = *(const unsigned short *)(file + 6);
-        if (temp_r0 < 0x100) {
-            var_r0 = 0;
+        fileVersion = *(const unsigned short *)(file + 6);
+        if (fileVersion < 0x100) {
+            versionOk = 0;
         } else {
-            if (temp_r0 > 0x102)
+            if (fileVersion > 0x102)
                 Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x45, sVer);
-            var_r0 = (*(const unsigned short *)(file + 6) <= 0x102);
+            versionOk = (*(const unsigned short *)(file + 6) <= 0x102);
         }
     }
-    if ((int)var_r0 == 0)
+    if ((int)versionOk == 0)
         return self;
     *(const void **)self = (const void *)file;
     *(void **)((char *)self + 4) = (void *)(*(const unsigned int *)(file + 0x10) + (unsigned int)file);
     if (**(const unsigned int **)((char *)self + 4) != 0x44415441)
         Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x62, sData);
     {
-        register const unsigned char *stored = (const unsigned char *)*(volatile void **)self;
-        *(void **)((char *)self + 8) = (void *)(*(const unsigned int *)(stored + 0x18) + (unsigned int)stored);
+        register const unsigned char *header = (const unsigned char *)*(volatile void **)self;
+        *(void **)((char *)self + 8) = (void *)(*(const unsigned int *)(header + 0x18) + (unsigned int)header);
     }
     if (**(const unsigned int **)((char *)self + 8) != 0x57415645)
         Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x66, sWave);
@@ -613,9 +613,11 @@ extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *);
 extern "C" void fn_80101130(void)
 {
   char *node;
-          void *callback;
+  void *callback;
   char *end;
   char *strings;
+  int completed;
+  int interruptState;
   strings = lbl_80327930;
   node = *((char **) (lbl_8041D4C4 + 4));
   end = lbl_8041D4C4 + 4;
@@ -637,12 +639,15 @@ extern "C" void fn_80101130(void)
     {
       Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327930, 0x217, strings + 0x16C);
     }
-    if ((track[0x1D] != 0) && (track[0x1F] != 0))
+    if ((track[0x1D] == 0) || (track[0x1F] == 0))
     {
-      if (((track[0x20] != 0) || (track[0x21] != 0)) || ((track[0x1C] == 0) && (((unsigned char *) Instance__15EmissionManagerFv())[0x6C32] != 0)))
-      {
-        goto update;
-      }
+      goto next;
+    }
+    if (((track[0x20] != 0) || (track[0x21] != 0)) || ((track[0x1C] == 0) && (((unsigned char *) Instance__15EmissionManagerFv())[0x6C32] != 0)))
+    {
+      goto update;
+    }
+    {
       int completed = 0;
       if (ParseNextTick__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(track + 0x9C, *((int *) (track + 0x94)), *((int *) (track + 0x98)), 1) >= 0)
       {
@@ -671,7 +676,7 @@ extern "C" void fn_80101130(void)
           {
             callback = track + 8;
           }
-          do { do { UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(), callback); } while (0); } while (0);
+          UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(), callback);
         }
         OSRestoreInterrupts(interruptState);
         Close__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
@@ -679,16 +684,11 @@ extern "C" void fn_80101130(void)
         goto next;
       }
     }
-    update:
+  update:
     UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(track + 0x9C);
-
-    next:
-    ;
-
-    ;
+  next:
     ;
   }
-
 }
 extern "C" char lbl_80327C58[];
 extern "C" char lbl_80327C7C[];
