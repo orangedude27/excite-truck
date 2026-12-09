@@ -236,7 +236,7 @@ extern char lbl_8032E2AC[];
  * Tries the normal path, then a ghostcar fallback, then a centerline fallback.
  * On success, updates the resource handle from the provider; on failure returns 0.
  */
-s32 fn_801563BC(s32 nameArg, void *provider) {
+s32 loadRacingLineRes(s32 nameArg, void *provider) {
     struct Obj {
         virtual void v0();
         virtual s32 get(s32);
@@ -358,7 +358,7 @@ extern "C" void fn_801564B0(void) {
                 if (resource->count + 1 > resource->capacity)
                     break;
                 entry = &resource->entries[resource->count++];
-                entry->id = fn_801563BC((s32)result, helper);
+                entry->id = loadRacingLineRes((s32)result, helper);
 
                 char *src = input;
                 s32 remaining = 0x20;
@@ -446,7 +446,7 @@ extern "C" void fn_801564B0(void) {
             TextManager *textManager = (TextManager *)fn_8015621C();
             char *value = textManager->get((const char *)base, (const char *)&sEmptyStr);
             value = textManager->get((const char *)base + 0x1A0, value);
-            ((Helper *)resource)->id = fn_801563BC((s32)value, helper);
+            ((Helper *)resource)->id = loadRacingLineRes((s32)value, helper);
         }
     }
 
