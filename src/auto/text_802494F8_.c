@@ -1844,7 +1844,7 @@ extern "C" void refreshSelectedContest(void *self) {
  * record's parameter block (record+0x20) "friendly_name" string (sFriendlyNameKey) into the
  * 100-byte name buffer at +0x38, truncating it to fit. With no selector (+0x30 == 0) the id
  * becomes -1 and the name is cleared. */
-extern "C" void fn_8024BCC0(void *self) {
+extern "C" void refreshSelectedContestAlt(void *self) {
     class Base {
     public:
         char pad[0xC];

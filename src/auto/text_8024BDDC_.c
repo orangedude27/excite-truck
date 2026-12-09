@@ -59,12 +59,12 @@ void fn_8024BDEC(void* subobject) {
     refreshSelectedContest((char*)subobject - 0x18);
 }
 
-extern void fn_8024BCC0(void*);
+extern void refreshSelectedContestAlt(void*);
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x18
    inside the derived object, so adjust back to the object start and tail-call
-   the real method fn_8024BCC0. */
+   the real method refreshSelectedContestAlt. */
 void fn_8024BDF4(void* subobject) {
-    fn_8024BCC0((char*)subobject - 0x18);
+    refreshSelectedContestAlt((char*)subobject - 0x18);
 }
 
 extern void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(void*);
