@@ -290,7 +290,7 @@ extern float const255;
 }
 #pragma cplusplus off
 
-extern char lbl_8033AD28[];
+extern char gPropCareerWin[];
 extern char lbl_8033AD34[];
 extern char gPropFlag[];
 extern char lbl_8055B170[];
@@ -303,7 +303,7 @@ extern "C" int getPropertyFlags(void *arg0) {
     FabricPropertyObj *object = (FabricPropertyObj *)arg0;
 
     if (object->getValue(gPropFlag, 0)) result |= 1;
-    if (object->getValue(lbl_8033AD28, 0)) result |= 2;
+    if (object->getValue(gPropCareerWin, 0)) result |= 2;
     if (object->getValue(lbl_8055B170, 0)) result |= 4;
     if ((result & 1) && (result & 4)) Abend_Panic(lbl_8033AD34);
     return result;
