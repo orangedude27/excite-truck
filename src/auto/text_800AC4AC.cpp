@@ -8972,7 +8972,7 @@ enum {
  * the volume is counted.  A failure is left in the VF instance's last error
  * and in the volume's, and is the return value.
  */
-extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused */) {
+extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 unusedParam /* unused */) {
     u8 *volume;
     s32 result;
 
