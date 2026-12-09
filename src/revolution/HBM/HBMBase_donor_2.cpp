@@ -1313,7 +1313,10 @@ namespace homebutton {
         mFader.draw();
     }
 
-    static void SpeakerCallback(OSAlarm* pAlarm, OSContext* /* pContext */) {
+/* Speaker alarm callback: user data packs the Wiimote channel in the high 16 bits
+   and the sound id in the low 16. If the speaker is disabled or the controller is
+   not ready, re-arm the speaker alarm for 50 more ticks; otherwise play the sound. */
+static void SpeakerCallback(OSAlarm* pAlarm, OSContext* /* pContext */) {
         u32 data = reinterpret_cast<u32>(OSGetAlarmUserData(pAlarm));
         int chan = (data >> 16) & 0xFFFF;
         int id = data & 0xFFFF;
