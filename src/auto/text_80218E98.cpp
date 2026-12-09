@@ -8348,20 +8348,20 @@ extern "C" void fn_80226768(void *self) {
     }
 }
 
-extern "C" s32 handleGridMessage(void *arg0, s32 arg1) {
+/* Handles grid/cell widget messages: confirm (0xD) runs the optional callback at +0x258 with the value at +0x25C and, unless it vetoes, notifies via requestFade; 0x126/0x128 step the menu group's selection at +0x2C and refresh the UI animation clock; only while the tracking object at +0x264 still carries the cell id at +0x260. Returns 1 when handled. */ extern "C" s32 handleGridMessage(void *widget, s32 message) {
     /* Handle action codes for this object when its tracked/validated id matches: confirm callback, close, or play forward/back. */
-    s32 *trackedIdPtr = *(s32 **)((u8 *)arg0 + 0x264);
+    s32 *trackedIdPtr = *(s32 **)((u8 *)widget + 0x264);
     s32 (*confirmCallback)(s32);
     if (!trackedIdPtr) return 0;
-    if (*(s32 *)((u8 *)arg0 + 0x260) != *trackedIdPtr) return 0;
-    switch (arg1) {
+    if (*(s32 *)((u8 *)widget + 0x260) != *trackedIdPtr) return 0;
+    switch (message) {
     case 0xD:
-        confirmCallback = *(s32 (**)(s32))((u8 *)arg0 + 0x258);
-        if (confirmCallback == 0 || confirmCallback(*(s32 *)((u8 *)arg0 + 0x25C)) != 0)
-            requestFade((void *)*(s32 *)((u8 *)arg0 + 0x25C));
+        confirmCallback = *(s32 (**)(s32))((u8 *)widget + 0x258);
+        if (confirmCallback == 0 || confirmCallback(*(s32 *)((u8 *)widget + 0x25C)) != 0)
+            requestFade((void *)*(s32 *)((u8 *)widget + 0x25C));
         return 1;
-    case 0x126: selectPreviousMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); updateUiAnimationClock(0); return 1;
-    case 0x128: selectNextMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); updateUiAnimationClock(0); return 1;
+    case 0x126: selectPreviousMenuEntry(*(s32 *)((u8 *)widget + 0x2C)); updateUiAnimationClock(0); return 1;
+    case 0x128: selectNextMenuEntry(*(s32 *)((u8 *)widget + 0x2C)); updateUiAnimationClock(0); return 1;
     default: return 0;
     }
 }
