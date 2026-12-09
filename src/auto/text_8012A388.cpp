@@ -3732,10 +3732,10 @@ extern "C" s32 fn_8012CAA0(s32 requestedSize, void *source) {
 
 extern "C" const char sExtractedResNotFreedMsg[];
 #pragma scheduling invalid_target
-extern "C" void *destroyResourceSet(void *resourceSet, s32 shouldFree) {
+/* Tear down a resource-set node: panic on entries still marked RES_ENTRY_ALLOCATED, clear each entry's low flag nibble, release the TOC (+0x64), free the data block (+0xA0), clear the loaded flag (+0xAC), and optionally free the node. */ extern "C" void *destroyResourceSet(void *resourceSet, s32 shouldFree) {
     s32 entryIndex, entryOffset;
     u32 flags;
-    void *base, *entry;
+    void *ptr, *entry;
     /* Tear down a resource-set object: warn about entries still marked
      * allocated (flag 4), clear each entry's low flag nibble, release the
      * loaded header/data buffers at +0x64 and +0xA0, mark it unloaded, and
@@ -3743,19 +3743,19 @@ extern "C" void *destroyResourceSet(void *resourceSet, s32 shouldFree) {
     if (resourceSet != 0) {
         if (*(u8 *)((char *)resourceSet + 0xAC) != 0) {
             for (entryIndex = 0, entryOffset = 0; entryIndex < *(s32 *)((char *)resourceSet + 0x88); entryIndex++, entryOffset += 0x44) {
-                base = *(void **)((char *)resourceSet + 0x60);
-                entry = (char *)base + entryOffset;
+                ptr = *(void **)((char *)resourceSet + 0x60);
+                entry = (char *)ptr + entryOffset;
                 flags = *(u32 *)((char *)entry + 0x34);
                 if ((flags & RES_ENTRY_ALLOCATED) != 0) Abend_Panic(sExtractedResNotFreedMsg, entry);
-                base = *(void **)((char *)resourceSet + 0x60);
-                entry = (char *)base + entryOffset;
+                ptr = *(void **)((char *)resourceSet + 0x60);
+                entry = (char *)ptr + entryOffset;
                 flags = *(u32 *)((char *)entry + 0x34);
                 *(u32 *)((char *)entry + 0x34) = flags & 0xFFFFFFF0;
             }
-            base = *(void **)((char *)resourceSet + 0x64);
-            if (base != 0) releaseResource(base);
-            base = *(void **)((char *)resourceSet + 0xA0);
-            if (base != 0) freePhysBlock((s32)base);
+            ptr = *(void **)((char *)resourceSet + 0x64);
+            if (ptr != 0) releaseResource(ptr);
+            ptr = *(void **)((char *)resourceSet + 0xA0);
+            if (ptr != 0) freePhysBlock((s32)ptr);
             *(u8 *)((char *)resourceSet + 0xAC) = 0;
         }
         if (shouldFree > 0) fn_80128668(resourceSet);
