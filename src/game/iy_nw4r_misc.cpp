@@ -21,7 +21,7 @@ extern "C" void fn_80128668(void*);
 #pragma small_data off
 extern u8 lbl_80320C14[];
 extern u8 lbl_80320CC8[];
-extern u8 lbl_80321F80[];
+extern u8 zzPlaceholderAxMgrCppFile[];
 extern u8 lbl_80321FAC[];
 extern u8 lbl_80320E38[];      // nw4r math SinCosTbl (4 f32/entry)
 extern u8 lbl_80320E38_alias[];
