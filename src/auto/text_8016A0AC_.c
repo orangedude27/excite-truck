@@ -155,7 +155,7 @@ void fn_8016A0D4(void) {
 #pragma use_lmw_stmw off
 /* Enable the named object class: mark its table entry active and enable/reset
    every record it owns. Returns 1 if the name was found, 0 otherwise. */
-s32 activateModelEntry(const char *name) {
+/* Activates the named model entry in sModelEntryTable (0x2C-byte entries, name at +1, case-insensitive): sets its active flag at +0x28 and enables/resets each 0x48-byte record it owns in sModelRecordTable (+0x3C=1, +0x3D=0, +0x40=-1.0f, +0x44=sCurrentGameTime); returns 1 if the name matched, 0 otherwise. */ s32 activateModelEntry(const char *name) {
     register s32 found;
     register f32 resetTime = sFloatMinusOne;
     s32 recordIdx;
