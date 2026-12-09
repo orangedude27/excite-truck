@@ -1431,27 +1431,30 @@ extern void endPointBatch(void);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
-void drawRainParticles(void *arg0) {
-    float savedScale;
-    /* Update particles for arg0 and draw them if setup succeeds. */
-    if (*(int *)((char *)arg0 + 4) >= 1) {
-        savedScale = fn_802C9A4C(lbl_8055F884);
-        DrawList_beginMode2Draw(*(int *)((char *)arg0 + 0xC), DrawList_getCurrentMatrix());
-        if (beginPointBatch(*(int *)((char *)arg0 + 4), (char *)arg0 + 0x2C, lbl_805648B4, 0xFF) != 0) {
-            int offset;
-            int i;
+/* Draw the rain weather effect: with at least one drop, apply the system's mode-2
+ * draw record, emit one point-sprite quad per drop into a point batch centered on
+ * the system's vec, then flush the batch and restore the normal draw mode. */
+void drawRainParticles(void *system) {
+    RainSystem *rain = (RainSystem *)system;
+    f32 savedLodBias;
+    if (rain->count >= 1) {
+        savedLodBias = fn_802C9A4C(lbl_8055F884);
+        DrawList_beginMode2Draw(rain->texHandle, DrawList_getCurrentMatrix());
+        if (beginPointBatch(rain->count, rain->vec, lbl_805648B4, 0xFF) != 0) {
+            s32 offset;
+            s32 i;
             i = 0;
             offset = 0;
-            while (i < *(int *)((char *)arg0 + 4)) {
-                float *position = (float *)((char *)*(float **)arg0 + offset);
-                fn_801E5174(position, *(float *)((char *)*(float **)arg0 + offset), position[1], position[2]);
+            while (i < rain->count) {
+                f32 *position = (f32 *)((char *)rain->pts + offset);
+                fn_801E5174(position, position[0], position[1], position[2]);
                 offset += 0xC;
                 i++;
             }
             endPointBatch();
         }
         DrawList_RestoreNormalMode();
-        fn_802C9A4C(savedScale);
+        fn_802C9A4C(savedLodBias);
     }
 }
 
