@@ -38,7 +38,7 @@ static inline void mulMat33_802A2434(f32 *dst, const f32 *left, const f32 *right
         dst[8] = dotProduct3(left[2], right[6], left[5], right[7], left[8], right[8]);
     }
 }
-extern "C" void fn_802A41D8(void *arg0, s32 arg1);
+extern "C" void createMudTrailEffect(void *arg0, s32 arg1);
 static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *dst) {
     f32 x = src[0], y = src[1], z = src[2];
     if (src == dst) {
@@ -1699,7 +1699,7 @@ extern "C" void fn_802A3C50(void *owner, s32 param) {
 extern "C" void *fn_802A3D3C(void *self, DummyReceiver_802A3314 *receiver) {
     *(void **)self = lbl_80349AB0;
     s32 textureResource = receiver->v3(&lbl_8055CBB0);
-    fn_802A41D8(self, textureResource);
+    createMudTrailEffect(self, textureResource);
     return self;
 }
 
@@ -1830,7 +1830,7 @@ extern "C" u8 lbl_80349A8C[];
  * trail's parameters, hand it to the effect manager (createParticleEffect) under the
  * name "trail mud" with the object's texture resource, and keep the new
  * effect handle at owner+4 (released by the destructor). */
-extern "C" void fn_802A41D8(void *owner, s32 textureResource) {
+extern "C" void createMudTrailEffect(void *owner, s32 textureResource) {
     u8 config[0xB0]; /* the 0x8C-byte creation descriptor sits at +0x18 */
     clearEffectArgs(config + 0x18); /* memset the descriptor to 0 */
     s32 mode = 2;
