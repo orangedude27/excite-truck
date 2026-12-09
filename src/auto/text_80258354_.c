@@ -168,7 +168,7 @@ L_check3:
 extern int ArtSetGet(void *);
 
 /* One entry of UIObjects_impl's object table (array at +0x04, count at +0x08,
- * 0x20 entries of 0x48 bytes; fn_80258550 adds them and fn_8025878C,
+ * 0x20 entries of 0x48 bytes; fn_80258550 adds them and drawUIObjectPicture,
  * drawUIObjectPictureScaled, fn_80258A00, fn_80258AB0, fn_80258B60 and fn_80258C08 look them
  * up by name).  The pair at +0x40 says which item of an art set the object
  * shows: getPictureWidth and getPictureHeight read that item's two floats, which the
@@ -282,7 +282,7 @@ done:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-void fn_8025878C(void *arg0, const char *arg1, int flags, int arg3, float x, float y)
+void drawUIObjectPicture(void *arg0, const char *arg1, int flags, int arg3, float x, float y)
 {
   int index = 0;
   int offset = 0;
