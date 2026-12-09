@@ -405,7 +405,7 @@ int fn_802BBF94(unsigned char packedNibble) {
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Normalizes 6 nibble-duplicated bytes and adjusts them so their sum becomes 0xFF. */
-void fn_802BBFA4(unsigned char *arg0, int arg1, int arg2) {
+void normalizeLayerWeights(unsigned char *arg0, int arg1, int arg2) {
     register unsigned char *base = arg0;
     register int index = arg1;
     register int skip = arg2;
@@ -514,7 +514,7 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
                     if (old > base) sp8[arg2] = sp8[arg2] - (old - base);
                     else sp8[arg2] = sp8[arg2] - (base - old);
                 }
-                fn_802BBFA4(sp8, arg2, cur);
+                normalizeLayerWeights(sp8, arg2, cur);
                 fn_802BBF44(sp8, arg2);
                 fn_802BB958(arg0, arg1, sp8, sp10);
                 result = 1;
