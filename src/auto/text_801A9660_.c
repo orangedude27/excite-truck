@@ -1059,14 +1059,17 @@ void fn_801A9AB0(void *self, void *cfg) {
     }
 }
 #pragma scheduling on
-void clampObstacleAxisVelocity(void *arg0) {
-    /* Clamp/correct a vector at +0x124 against a reference vector at +0x54 using a limit at +0x238. */
+void clampObstacleAxisVelocity(void *obstacle) {
+    /* Clamp the obstacle's velocity at +0x124 along its +0x54 axis to +/-limit
+     * (+0x238): when |dot| exceeds the limit the component is pulled back to
+     * exactly +/-limit, while a |dot| above 0.01 but within the limit gets only
+     * a half-strength correction; otherwise the velocity is left alone. */
     extern float lbl_80562478, lbl_8056247C, lbl_805624A4, lbl_805624AC, lbl_805624D8;
     float dot, magnitude, sign, limit;
     double absolute;
     float x, y, z;
-    float unused, scale;
-    char *p = arg0;
+    float scale;
+    char *p = obstacle;
     dot = PSVECDotProduct((Vec *)(p + 0x124), (Vec *)(p + 0x54));
     limit = *(float *)(p + 0x238);
     scale = lbl_8056247C;
