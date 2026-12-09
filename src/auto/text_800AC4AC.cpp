@@ -122,7 +122,7 @@ extern "C" s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
 extern "C" void VFiPFPATH_getLongNameformShortName(void *, void *, s32);
 extern "C" s32 VFiPFCACHE_AcquirePage(void *, void **, u32, void **, s32 *);
 extern "C" s32 fn_800A586C(void *, s32, s32, s32, s32);
-extern "C" s32 fn_800A7B34(void *, void *);
+extern "C" s32 flushDirtyBlock(void *, void *);
 extern "C" s32 fn_800A9DC0(void *object, void *iterator, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  register u32 attr;
  register u8 *it=(u8 *)iterator;
@@ -2325,7 +2325,7 @@ extern "C" s32 VFiPFCACHE_SearchForFreePage(void *cacheHead, void **outPage) {
 }
 
 /* Flushes/validates a dirty block (arg1, flag bit 1) on arg0 via fn_800A58E0 and clears its dirty range/flag on success. */
-extern "C" s32 fn_800A7B34(void *volume, void *block) {
+extern "C" s32 flushDirtyBlock(void *volume, void *block) {
     u32 out;
     u8 shift;
     u32 base;
@@ -2425,7 +2425,7 @@ extern "C" s32 fn_800A7B34(void *volume, void *block) {
  *
  * A page that already covers it is only moved to the front of the list.
  * Otherwise a page is taken from the list; when none is free the search still
- * names the one to evict, which is written back first (fn_800A7B34) and has
+ * names the one to evict, which is written back first (flushDirtyBlock) and has
  * its changed range cleared - a list with no page at all gives
  * VF_ERR_NO_FREE_PAGE.  The page then takes the run of VF_PAGE_SECTORS of its
  * size that `sector` falls in, aligned to the start of that run, and points
@@ -2451,7 +2451,7 @@ extern "C" s32 fn_800A7B34(void *volume, void *block) {
                 *outPage = 0;
                 return VF_ERR_NO_FREE_PAGE;
             }
-            r = fn_800A7B34(volume, *outPage);
+            r = flushDirtyBlock(volume, *outPage);
             if (r != 0) {
                 *outPage = 0;
                 return r;
@@ -2627,7 +2627,7 @@ extern "C" s32 VFiPFCACHE_DoReadPage(void *volume, s32 listAddr, s32 sector, s32
  * A page the list already had is handed out as it is, except when `claim` asks
  * for a owner and the page still belongs to another file: a changed page of a
  * live cache whose owner is not the volume's current one is written back first
- * (fn_800A7B34), and one that will not go to disk is not handed out at all
+ * (flushDirtyBlock), and one that will not go to disk is not handed out at all
  * (*outPage = 0).
  *
  * VFiPFCACHE_DoReadPage (fn_800A7E44) is the same read without the write-back:
@@ -2715,7 +2715,7 @@ extern "C" s32 VFiPFCACHE_DoReadPage(void *volume, s32 listAddr, s32 sector, s32
         if (claim != 0) {
             void *pg = *outPage;
             if ((VF_PAGE_FLAGS(pg) & VF_PAGE_CHANGED) && (VF_VOL_CACHE_FLAGS(volume) & VF_CACHE_ACTIVE) && VF_PAGE_OWNER(pg) != (u32)VF_VOL_PAGE_OWNER(volume)) {
-                result = fn_800A7B34(volume, pg);
+                result = flushDirtyBlock(volume, pg);
                 if (result != 0) {
                     *outPage = 0;
                     return result;
@@ -2792,10 +2792,10 @@ next:
 }
 
 #pragma pop
-extern "C" s32 fn_800A7B34(void *, void *);
+extern "C" s32 flushDirtyBlock(void *, void *);
 extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
     /* Move node to the front of the cache-block list, mark it dirty, update its
-     * tracked range/timestamp, and flush it through fn_800A7B34 when required. */
+     * tracked range/timestamp, and flush it through flushDirtyBlock when required. */
     s32 scratch0;
     s32 flushResult;
     s32 cachedStart;
@@ -2846,7 +2846,7 @@ extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32
 
     managerFlags = M2C_FIELD(manager, s32 *, 0x1624);
     if ((managerFlags & 1) || ((managerFlags & 4) && (*nodeFlags & 4))) {
-        flushResult = ((s32 (*)(void *, void *))fn_800A7B34)(manager, (void *)nodePtr);
+        flushResult = ((s32 (*)(void *, void *))flushDirtyBlock)(manager, (void *)nodePtr);
         if (flushResult != 0) {
             return flushResult;
         }
@@ -2881,7 +2881,7 @@ extern "C" s32 VFiPFCACHE_WriteSector(void *volume, void *cache, s32 buffer, u32
                 VF_PAGE_CHANGED_TO(page) = nodeStart;
             }
         }
-        result = fn_800A7B34(volume, page);
+        result = flushDirtyBlock(volume, page);
         if (result != 0)
             return result;
     } else {
@@ -3082,7 +3082,7 @@ extern "C" s32 fn_800A8AD4(void *arg0, void *arg1) {
         s32 t;
         if ((*(u16 *)node & 1) == 0)
             break;
-        t = fn_800A7B34(arg0, node);
+        t = flushDirtyBlock(arg0, node);
         if (t != 0 && result == 0)
             result = t;
         node = *(void **)((u8 *)node + 0x20);
@@ -3347,13 +3347,13 @@ extern "C" s32 fn_800A9138(void *arg0, u32 arg1) {
     if (*(u32 *)((u8 *)self + 0x1624) & 7) {
         head = *(void **)((u8 *)self + 0x1634);
         if (*(u32 *)((u8 *)head + 0x1C) != 0 && *(u32 *)((u8 *)head + 0x1C) == arg1) {
-            result = ((s32 (*)(void *, void *))fn_800A7B34)(arg0, head);
+            result = ((s32 (*)(void *, void *))flushDirtyBlock)(arg0, head);
             if (result != 0) return result;
         }
         node = *(void **)((u8 *)head + 0x20);
         while (node != head) {
             if (*(u32 *)((u8 *)node + 0x1C) != 0 && *(u32 *)((u8 *)node + 0x1C) == arg1) {
-                result = ((s32 (*)(void *, void *))fn_800A7B34)(arg0, node);
+                result = ((s32 (*)(void *, void *))flushDirtyBlock)(arg0, node);
                 if (result != 0) return result;
             }
             node = *(void **)((u8 *)node + 0x20);
