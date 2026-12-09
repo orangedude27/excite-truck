@@ -28,7 +28,7 @@ extern float lbl_80564C40;
 extern float lbl_80564C44;
 extern unsigned short lbl_80564C38, lbl_80564C3A, lbl_80564C3C, lbl_80564C3E;
 extern int fn_80129D90(int, int, int);
-extern void *fn_8002F37C(void (*)(void), int, int, int);
+extern void *constructNewArray(void (*)(void), int, int, int);
 extern void fn_802B4BD8(void);
 extern float lbl_802FAAD0[];
 extern int lbl_8055F9D0[];
@@ -40,7 +40,7 @@ extern void *fn_802B4014(void *);
 typedef int (*VFn)(void *, void *);
 #define VT(o, i) ((VFn)(*(void ***)(o))[i])
 
-/* One block of skag records: fn_8002F37C's record array plus its header, as
+/* One block of skag records: constructNewArray's record array plus its header, as
  * fn_802B40F8 and fn_802B47A0 build them.  All four fields are kept as words
  * because the shutdown code clears them with one zero register. */
 typedef struct SkagBlock_802B4BDC {
@@ -257,7 +257,7 @@ void fn_802B40F8(void)
         __repair_phase___repair_literal = 2;
         cnt = fn_80129D90(0, ((w * 2) - w) / 10, (((h * __repair_phase___repair_literal) - h) / 10) + 1);
         operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
-        blk[0] = (int) fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
+        blk[0] = (int) constructNewArray(fn_802B4BD8, 0, 0x24, cnt);
         blk[2] = cnt;
         blk[1] = 0;
         blk[3] = blk[0];
@@ -417,7 +417,7 @@ extern void fn_802B4BD8(void);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int fn_80129D90(int, int, int);
 extern void *operatorNewArray(int, void *);
-extern void *fn_8002F37C(void (*)(void), int, int, int);
+extern void *constructNewArray(void (*)(void), int, int, int);
 extern char lbl_8034A4A0[];
 extern char lbl_8034A4AC[];
 extern char lbl_8055CE08[];
@@ -462,7 +462,7 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   lane = temp;
   cnt = fn_80129D90(0, __repair_literal, lane);
   operatorNewArray(((cnt * 0x24) & 0xFFu) + 0x10, lbl_8055CE08);
-  ((int *) arg0)[0] = (int) fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
+  ((int *) arg0)[0] = (int) constructNewArray(fn_802B4BD8, 0, 0x24, cnt);
   ((int *) arg0)[3] = ((int *) arg0)[0];
   ((int *) arg0)[1] = 0;
   f28 = ((float) (arg3 / 2)) * lbl_80564C30;
@@ -558,7 +558,7 @@ int fn_802B4BC0(int base, int x, int y) {
 }
 
 /* No-op element constructor for the grid record arrays allocated with
- * fn_8002F37C (0x24-byte records); the records need no initialization. */
+ * constructNewArray (0x24-byte records); the records need no initialization. */
 void fn_802B4BD8(void) {}
 
 extern int lbl_8055F9D0[];

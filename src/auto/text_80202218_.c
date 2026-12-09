@@ -5,7 +5,7 @@
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, const char *);
-extern void *fn_8002F37C(void *, void (*)(void), void *, s32, s32);
+extern void *constructNewArray(void *, void (*)(void), void *, s32, s32);
 extern void *fn_802CE3A4(s32, s32, s32);
 extern s32 fn_802CE630(void *, const char *, s32);
 extern void Abend_Log(const char *, ...);
@@ -181,7 +181,7 @@ void fn_802023D4(void) {
     if (count > 0) {
         size = count << 4;
         buffer = operatorNewArray(size + 0x10, config + 0x1C);
-        lbl_8055ECC4 = (s32)fn_8002F37C(buffer, fn_802025D4, NULL, 0x10, lbl_8055ECC0);
+        lbl_8055ECC4 = (s32)constructNewArray(buffer, fn_802025D4, NULL, 0x10, lbl_8055ECC0);
         lbl_8055ECC8 = (s32)fn_802CE3A4(lbl_8055ECC0, 0x20, 0x20000);
         i = 0;
         offset = 0;
@@ -224,7 +224,7 @@ void fn_802023D4(void) {
 #pragma cplusplus reset
 #pragma pop
 
-/* Element constructor that the array allocator fn_8002F37C runs over each
+/* Element constructor that the array allocator constructNewArray runs over each
  * 0x10-byte modpool entry (position + slot record) fn_802023D4 allocates: the
  * entries are plain data filled in afterwards, so it does nothing. */
 void fn_802025D4(void) {

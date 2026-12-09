@@ -98,7 +98,7 @@ void *fn_80128668(void *);
 void fn_802C6CF8(int);
 extern s32 freeArrayWithCallback(void *);
 extern void *fn_80128668(void *);
-extern s32 fn_8002F37C(void *, void *, s32, s32);
+extern s32 constructNewArray(void *, void *, s32, s32);
 extern void fn_8016B4FC(void *);
 extern s32 fn_802BAA68(s32, void *);
 extern void fn_8016CDE0(void *);
@@ -110,7 +110,7 @@ extern int getCurrentIdentSlot();
 typedef struct { s32 w[12]; } Blk8016C768;
 // A fixed array of same-sized entries, built by fn_8016CD68/fn_8016C768: the
 // entries come from operatorNewArray(count * entrySize + 0x10) and the runtime's
-// array constructor fn_8002F37C, which returns the first entry (0x10 past the
+// array constructor constructNewArray, which returns the first entry (0x10 past the
 // array header it keeps there).  data/data2 both hold that pointer, count is
 // how many entries there are and index is the next entry to hand out;
 // fn_8016CD4C/fn_8016C55C return entry index and advance it, fn_8016C760 reads
@@ -896,7 +896,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             s32 size = count * 0x44;
             char *where = str + 0x12C;
             s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(size + 0x10, where);
-            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD28, (void *)destroyObjectWithHandle, 0x44, count);
+            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)fn_8016CD28, (void *)destroyObjectWithHandle, 0x44, count);
             list->data = r;
             list->count = count;
             list->index = 0;
@@ -918,7 +918,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
         }
         {
             s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count * 0x38 + 0x10, str + 0x14C);
-            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD10, (void *)destroyObjectSimple, 0x38, count);
+            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)fn_8016CD10, (void *)destroyObjectSimple, 0x38, count);
             list->data = r;
             list->count = count;
             list->index = 0;
@@ -1011,7 +1011,7 @@ s32 fn_8016CD4C(void *arg0) {
 
 /* Builds an "rc_object_files" set: allocates count entries of 0x14 bytes behind
  * the runtime's 0x10-byte array header and has the array constructor
- * fn_8002F37C build each one with fn_8016CDE0 (destroyObjectWithChildren is what takes an
+ * constructNewArray build each one with fn_8016CDE0 (destroyObjectWithChildren is what takes an
  * entry apart again), then points the 0x10-byte container operatorNew just
  * allocated at them: data/data2 the entries, count how many there are and
  * index the next one fn_8016CD4C hands out. */
@@ -1020,7 +1020,7 @@ void *fn_8016CD68(void *container, s32 count, s32 allocName) {
     s32 temp;
     s32 size = count * 0x14;
     void *buffer = (void *)operatorNewArray(size + 0x10, allocName);
-    temp = ((s32 (*)(void *, void *, void *, s32, s32))fn_8002F37C)(
+    temp = ((s32 (*)(void *, void *, void *, s32, s32))constructNewArray)(
         buffer, fn_8016CDE0, destroyObjectWithChildren, 0x14, count);
     list->data = temp;
     list->data2 = temp;

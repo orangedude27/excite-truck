@@ -354,7 +354,7 @@ extern int fn_8028FA1C(int);
 extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
 extern void *operatorNewArray(int, void *);
-extern void *fn_8002F37C(void *, void *, int, int, int);
+extern void *constructNewArray(void *, void *, int, int, int);
 extern int RegisterTextureByName(int, int);
 extern void initEffectFromArgs(void *, void *, int);
 extern void fn_8028F854(void);
@@ -1131,14 +1131,14 @@ int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
     ((void (*)(void *, void *))initEffectFromArgs)(arg0, arg1);
     count = e1->emitterCount;
     buffer = operatorNewArray(count * 0x28 + 0x10, lbl_80348FC4);
-    result = fn_8002F37C(buffer, (void *)fn_8028F854, 0, 0x28, e1->emitterCount);
+    result = constructNewArray(buffer, (void *)fn_8028F854, 0, 0x28, e1->emitterCount);
     e0->particles = result;
     e0->poolCount = count;
     e0->texHandle = (int)RegisterTextureByName(arg2, 0);
     return (int)arg0;
 }
 #pragma pop
-/* No-op element-constructor callback for fn_8002F37C: passed when fn_8028F7AC
+/* No-op element-constructor callback for constructNewArray: passed when fn_8028F7AC
  * builds its 0x28-byte-per-element array; elements need no initialization. */
 void fn_8028F854(void) {}
 

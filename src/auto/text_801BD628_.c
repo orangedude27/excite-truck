@@ -50,7 +50,7 @@ void initializeVehiclePools(int count) {
     extern char lbl_80336A50[], lbl_8055A924[], lbl_8055A92C[], lbl_8055A934[], lbl_8055A93C[];
     extern void fn_801BD78C(void), fn_801BD788(void), fn_801BD784(void);
     extern void *operatorNewArray(int, const char *);
-    extern void *fn_8002F37C(void *, void (*)(void), int, int, int);
+    extern void *constructNewArray(void *, void (*)(void), int, int, int);
     int poolCount;
     void *memory;
 
@@ -59,13 +59,13 @@ void initializeVehiclePools(int count) {
     *(volatile int *)&lbl_8055E78C = 0;
     /* Allocate and build mass/cs/cc lists (element sizes 0xB0, 0x1F0, 0x190) */
     memory = operatorNewArray(count * 0xB0 + 0x10, lbl_80336A50);
-    lbl_8055E794 = (int)fn_8002F37C(memory, fn_801BD78C, 0, 0xB0, count);
+    lbl_8055E794 = (int)constructNewArray(memory, fn_801BD78C, 0, 0xB0, count);
     poolCount = lbl_8055E790;
     memory = operatorNewArray(poolCount * 0x1F0 + 0x10, lbl_8055A924);
-    lbl_8055E798 = (int)fn_8002F37C(memory, fn_801BD788, 0, 0x1F0, poolCount);
+    lbl_8055E798 = (int)constructNewArray(memory, fn_801BD788, 0, 0x1F0, poolCount);
     poolCount = lbl_8055E790;
     memory = operatorNewArray(poolCount * 0x190 + 0x10, lbl_8055A92C);
-    lbl_8055E79C = (int)fn_8002F37C(memory, fn_801BD784, 0, 0x190, poolCount);
+    lbl_8055E79C = (int)constructNewArray(memory, fn_801BD784, 0, 0x190, poolCount);
     /* Allocate cx/alist buffers and set initialized flag (lbl_8055E7A8) */
     lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, lbl_8055A934);
     lbl_8055E7A0 = (int)operatorNewArray(lbl_8055E790, lbl_8055A93C);

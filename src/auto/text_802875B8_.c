@@ -674,7 +674,7 @@ void fn_802880F4(void) {
     /* Initializes the per-car effect table from the active car entries. */
     extern int fn_801EA994(void);
     extern int operatorNewArray(int, const char *, int);
-    extern int fn_8002F37C(int, void *, void *, int, int);
+    extern int constructNewArray(int, void *, void *, int, int);
     extern int fn_801EA9A0(int);
     extern int fn_801EE0C8(int);
     extern int lbl_80488648[];
@@ -682,7 +682,7 @@ void fn_802880F4(void) {
     extern char lbl_80348A74[];
     int entryCount = fn_801EA994();
     int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
-    lbl_8055F6C4 = fn_8002F37C(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
+    lbl_8055F6C4 = constructNewArray(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
     {
         int *idCursor = lbl_80488648;
         int entryOffset;
@@ -734,14 +734,14 @@ void fn_80288218(int arg0) {
     int count = fn_801EA994();
     int size = count * 0x160;
     int memory = operatorNewArray(size + 0x10, lbl_80348A80, size);
-    *(void **)sCarSnapshotPool = (void *)fn_8002F37C(memory, fn_8028829C, 0, 0x160, count);
+    *(void **)sCarSnapshotPool = (void *)constructNewArray(memory, fn_8028829C, 0, 0x160, count);
     count = fn_801EA994();
     *(int *)(sCarSnapshotPool + 4) = count;
     sCarSnapshotPool[8] = 0;
     memset(*(void **)sCarSnapshotPool, 0, count * 0x160);
 }
 
-/* No-op element-constructor callback for fn_8002F37C: fn_80288218 passes it
+/* No-op element-constructor callback for constructNewArray: fn_80288218 passes it
  * when allocating the 0x160-byte car snapshot records at sCarSnapshotPool, which
  * are zeroed by memset afterwards and need no per-element initialization. */
 void fn_8028829C(void) {}

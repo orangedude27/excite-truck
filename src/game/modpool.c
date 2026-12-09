@@ -11,7 +11,7 @@ void fn_802C703C(int);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
 extern void *fn_8013420C(int, int);
-extern void *fn_8002F37C(void *, int, int, int);
+extern void *constructNewArray(void *, int, int, int);
 extern char lbl_8034BCE4[]; /* "loadpool" - allocation name for the load pool */
 extern char lbl_8034BCD8[]; /* "modelpool" - allocation name for model storage */
 extern void modPoolInitSlot(void *);
@@ -32,7 +32,7 @@ __declspec(section ".sdata") extern char lbl_8055D0A8[]; /* "modpool" - allocati
         *(void **)((char *)manager + 4) = loadPool;
         count = *(int *)((char *)manager + 8);
         slotStorage = operatorNewArray((count << 6) + 0x10, lbl_8034BCD8);
-        *(void **)manager = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(slotStorage, modPoolInitSlot, 0, 0x40, count);
+        *(void **)manager = ((void *(*)(void *, void *, int, int, int))constructNewArray)(slotStorage, modPoolInitSlot, 0, 0x40, count);
         *(int *)((char *)manager + 0x10) = 0;
     }
     return manager;

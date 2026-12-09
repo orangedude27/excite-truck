@@ -75,7 +75,7 @@ extern const char lbl_8032BE98[];   /* allocation tag: "proxer delta." */
 extern const char lbl_8032BEA8[];   /* allocation tag: "proxer tab" */
 extern void *operatorNewArray(s32 size, const char *tag);
 extern void *fn_801284E8(const char *tag, s32 size);
-extern s32 fn_8002F37C();
+extern s32 constructNewArray();
 extern void *memset(void *, s32, s32);
 extern float fn_8013672C(void);
 extern void constructProxPair(void *);
@@ -99,7 +99,7 @@ extern void constructProxPair(void *);
     pairCount = (signBit + product) >> 1; /* product / 2, rounded down */
     proxer->carCount = carCount;
     allocCount = (pairCount > 1) ? pairCount : 1;
-    proxer->pairs = (ProxPair *)fn_8002F37C(operatorNewArray(allocCount * sizeof(ProxPair) + 0x10, lbl_8032BE98), (s32)&constructProxPair, 0, sizeof(ProxPair), allocCount);
+    proxer->pairs = (ProxPair *)constructNewArray(operatorNewArray(allocCount * sizeof(ProxPair) + 0x10, lbl_8032BE98), (s32)&constructProxPair, 0, sizeof(ProxPair), allocCount);
     rowStride = carCount * 4 - carCount; /* the row's three pointer planes */
     rowSize = rowStride * 4 + 0x18;
     proxer->rowStride = rowSize;

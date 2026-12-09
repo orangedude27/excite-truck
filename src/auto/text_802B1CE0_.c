@@ -48,7 +48,7 @@ extern int lbl_8055CDC0;
 extern void fn_802B8AE0(void *, void *);
 extern void *operatorNew(int, const char *);
 extern void *operatorNewArray(int, const char *);
-extern void *fn_8002F37C(void *, void (*)(void *), void *(*)(void *, int), int, int);
+extern void *constructNewArray(void *, void (*)(void *), void *(*)(void *, int), int, int);
 extern void fn_802B1FC0(void *);
 extern void fn_802B1F64(void);
 extern void *fn_802B1F68(void *, int);
@@ -160,7 +160,7 @@ extern "C" char fn_802B1E28(void)
     storage = operatorNewArray(0x610, (const char *) (&lbl_8055CDC0));
     do
     {
-      nodes = ((AllocArray) fn_8002F37C)(storage, fn_802B1FC0, fn_802B1F68, 0x10, 0x60);
+      nodes = ((AllocArray) constructNewArray)(storage, fn_802B1FC0, fn_802B1F68, 0x10, 0x60);
       pool->nodes = nodes;
       pool->capacity = 0x60;
       pool->used = 0;
@@ -169,7 +169,7 @@ extern "C" char fn_802B1E28(void)
     }
     while (0);
     storage = operatorNewArray(((size * ((long long) 0x14)) & 0xFF) + 0x10, lbl_8034A3F8);
-    data = ((AllocArray) fn_8002F37C)(storage, (void (*)(void *)) fn_802B1F64, (void *(*)(void *, int)) 0, 0x14, size);
+    data = ((AllocArray) constructNewArray)(storage, (void (*)(void *)) fn_802B1F64, (void *(*)(void *, int)) 0, 0x14, size);
     pool->data = data;
     i = 0;
     offset = 0;
@@ -193,7 +193,7 @@ extern "C" char fn_802B1E28(void)
 
 #pragma cplusplus reset
 #pragma pop
-/* No-op destructor callback passed to fn_8002F37C for the memory pool's data
+/* No-op destructor callback passed to constructNewArray for the memory pool's data
    array in fn_802B1E28: each 0x500-byte data block needs no teardown. */
 void fn_802B1F64(void) {
 }
@@ -214,7 +214,7 @@ void *fn_802B1F68(void *object, int shouldDelete) {
 }
 
 /* Zero the three 32-bit fields of a pool node; used as the element initializer
- * callback passed to fn_8002F37C (paired with the fn_802B1F68 destructor). */
+ * callback passed to constructNewArray (paired with the fn_802B1F68 destructor). */
 void fn_802B1FC0(void *node) {
     ((int *)node)[0] = 0;
     ((int *)node)[2] = 0;

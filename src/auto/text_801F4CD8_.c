@@ -198,7 +198,7 @@ static inline Vertex_801F4F9C lerp_vertex(const Vertex_801F4F9C *a, const Vertex
     return v;
 }
 
-extern void *fn_8002F37C();
+extern void *constructNewArray();
 extern void fn_8001BA68();
 extern char lbl_8033ADD4[];
 extern char lbl_8033ADE8[];
@@ -548,7 +548,7 @@ loop_11:
     *(int *)((char *)arg0 + 0x18) = temp_r30;
 }
 #pragma pop
-extern void *fn_8002F37C();
+extern void *constructNewArray();
 extern void *operatorNewArray();
 extern char lbl_8033ADA4[];
 extern char lbl_8033ADC4[];
@@ -613,7 +613,7 @@ void fn_801F5664(void *arg0, int arg1) {
         var_r31 = 0;
         break;
     }
-    temp_r3 = fn_8002F37C(operatorNewArray((var_r31 * 0x10) + 0x10, lbl_8033ADC4), fn_801F596C, 0, 0x10, var_r31);
+    temp_r3 = constructNewArray(operatorNewArray((var_r31 * 0x10) + 0x10, lbl_8033ADC4), fn_801F596C, 0, 0x10, var_r31);
     var_r6 = 0;
     var_r4 = 0;
     var_r5 = 0;
@@ -731,7 +731,7 @@ void fn_801F5970(void *arg0, void *arg1) {
 
     temp = total * 12 + 0x10;
     mem = operatorNewArray(temp, lbl_8033ADD4);
-    mem = fn_8002F37C(mem, fn_8001BA68, 0, 12, total);
+    mem = constructNewArray(mem, fn_8001BA68, 0, 12, total);
     *(char **)(self + 0) = mem;
     *(char **)(self + 4) = mem;
     *(char **)(self + 8) = mem + count * 12;

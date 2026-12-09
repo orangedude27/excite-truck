@@ -52,7 +52,7 @@ extern s32 lbl_8055E6F0;
 extern void *lbl_8055E6F4;
 extern char lbl_80335E88[], lbl_80335EB4[];
 extern void *operatorNewArray(s32, void *);
-extern void *fn_8002F37C(void *, void *, void *, s32, s32);
+extern void *constructNewArray(void *, void *, void *, s32, s32);
 extern void Abend_Panic(const char *, ...);
 extern void *fn_801B5984(void *);
 extern void *fn_801B591C(void *, s32);
@@ -200,7 +200,7 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     #define LeafPool       lbl_8055E6F4 /* the records hung on squares come from here */
     #define LeafUsed       lbl_8055E6F0 /* how many of them have been handed out */
     #define LeafTotal      lbl_8055E6EC /* how many objects the tree holds */
-    #define NewArray       fn_8002F37C  /* an array of items with init/destroy callbacks */
+    #define NewArray       constructNewArray  /* an array of items with init/destroy callbacks */
     #define AllocBlock     operatorNewArray  /* the block an array is carved from */
     #define Square_Init    fn_801B5984  /* a fresh square: no objects, no children */
     #define Square_Destroy fn_801B591C  /* a square, its children and its objects */
@@ -307,7 +307,7 @@ extern s32 lbl_8055E6EC;
 extern u8 gBpxBuildWorkspace[];
 extern void fn_801A49FC(void *);
 extern void fn_80128658(void *);
-/* Init callback for fn_8002F37C: zero a quad-tree node's three words (nodes,
+/* Init callback for constructNewArray: zero a quad-tree node's three words (nodes,
    count, children), bump the live-node counter lbl_8055E6E8, and return the node. */
 void *fn_801B5984(void *node) {
     register s32 *fields = (s32 *)node;

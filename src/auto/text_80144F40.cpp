@@ -103,7 +103,7 @@ void fn_802E3AD0(s32, const char *, ...);
 
 /* Table of the collection items whose name matched, as built by
    collectNamedItems()/collectNamedTextEntries()/collectNamedTextSizeEntries()/buildGartSetTable(): the items live in a
-   block that fn_8002F37C() lays out 0x10 bytes behind data (its header), so
+   block that constructNewArray() lays out 0x10 bytes behind data (its header), so
    releasing a table frees data - 0x10 and then the table itself. */
 struct NamedItemTable80145FEC {
     void *data;
@@ -862,7 +862,7 @@ extern "C" void createSaveObject(s32 arg0) {
 #pragma dont_inline reset
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *operatorNewArray(u32, void *);
-extern "C" void *fn_8002F37C(void *, s32, s32, s32);
+extern "C" void *constructNewArray(void *, s32, s32, s32);
 extern "C" s32 countNamedItems(void *, const char *);
 extern "C" void fn_80145438(void *, void *);
 extern "C" void fn_801460F4(void);
@@ -885,7 +885,7 @@ extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32
     if (result != 0) {
         s32 blockSize = matchCount * 0x28 + 0x10;
         s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(entryBuffer, (void *)fn_801460F4, 0, 0x28, matchCount);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)fn_801460F4, 0, 0x28, matchCount);
         result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
@@ -908,7 +908,7 @@ extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32
 }
 #pragma dont_inline reset
 #pragma pop
-/* Empty per-element destructor callback passed to the array allocator fn_8002F37C
+/* Empty per-element destructor callback passed to the array allocator constructNewArray
  * by collectNamedItems for its 0x28-byte result entries; they need no cleanup, so this
  * does nothing (a bare 'blr'). */
 extern "C" void fn_801460F4(void) {
@@ -931,7 +931,7 @@ extern "C" void *collectNamedTextEntries(void *collection, const char *wantedNam
     if (result != 0) {
         s32 blockSize = (matchCount << 5) + 0x10;
         s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(entryBuffer, (void *)fn_80146200, 0, 0x20, matchCount);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)fn_80146200, 0, 0x20, matchCount);
         result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
@@ -955,7 +955,7 @@ extern "C" void *collectNamedTextEntries(void *collection, const char *wantedNam
 #pragma dont_inline reset
 #pragma pop
 
-/* Empty destructor callback passed to the array allocator fn_8002F37C by collectNamedTextEntries for its 0x20-byte result-table entries; the elements need no cleanup, so this does nothing (compiles to a bare 'blr'). */
+/* Empty destructor callback passed to the array allocator constructNewArray by collectNamedTextEntries for its 0x20-byte result-table entries; the elements need no cleanup, so this does nothing (compiles to a bare 'blr'). */
 extern "C" void fn_80146200(void) {
 
 }
@@ -977,7 +977,7 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
     if (result != 0) {
         s32 blockSize = matchCount * 0x1C + 0x10;
         s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(entryBuffer, (void *)fn_8014630C, 0, 0x1C, matchCount);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)fn_8014630C, 0, 0x1C, matchCount);
         result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
@@ -1003,7 +1003,7 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
 
 /* Per-element constructor for the 0x1C-byte on-screen text entries
  * (TextSizeEntry80145538) whose array collectNamedTextSizeEntries() builds: it is handed to the
- * runtime's array constructor fn_8002F37C(), which calls it as ctor(entry, 1)
+ * runtime's array constructor constructNewArray(), which calls it as ctor(entry, 1)
  * for every element.  Empty because the entry is plain data -- fn_80145538()
  * fills each one in from the level's properties afterwards. */
 extern "C" void fn_8014630C(void) {
@@ -1039,7 +1039,7 @@ extern "C" void *buildGartSetTable(void *collection, const char *wantedName, s32
     table = (Result *)operatorNew(0x10, overlayDsaHeapName);
     if (table != 0) {
         void *entryBlock = operatorNewArray(matchCount * 0xC + 0x10, dsaBufHeapName);
-        table->data = ((void *(*)(void *, void *, void *, s32, s32))fn_8002F37C)(
+        table->data = ((void *(*)(void *, void *, void *, s32, s32))constructNewArray)(
             entryBlock, (void *)clearGartSetEntry,
             (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C, 0xC, matchCount);
         table->size = matchCount;

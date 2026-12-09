@@ -42,7 +42,7 @@ s32 fn_802A0944(void *arg0) {
 }
 
 extern void operatorNewArray(void *, void *);
-extern void *fn_8002F37C(void *, int, int, int);
+extern void *constructNewArray(void *, int, int, int);
 extern int RegisterTextureByName(void *, int);
 extern void Event_RegisterHandler(int, unsigned int);
 extern void fn_802A0AF8(void);
@@ -52,7 +52,7 @@ extern char lbl_803498EC[];
 #pragma scheduling off
 void fn_802A09B0(void) {
     s32 i;
-    lbl_8055F834 = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))fn_8002F37C)(
+    lbl_8055F834 = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
         (void *)((s32 (*)(void *, void *))operatorNewArray)((void *)0x1510, lbl_803498E0),
         fn_802A0AF8, 0, 0x54, 0x40);
     for (i = 0; i < 8; i++) {
@@ -71,7 +71,7 @@ void fn_802A09B0(void) {
 }
 #pragma pop
 void fn_802A0AF8(void) {
-    /* Empty per-element initializer callback passed to fn_8002F37C when
+    /* Empty per-element initializer callback passed to constructNewArray when
        fn_802A09B0 allocates the 64-element array of 0x54-byte chain-link
        records (lbl_8055F834).  Invoked once per element, it does nothing;
        compiles to a bare 'blr'. */

@@ -229,7 +229,7 @@ int fn_802AC4A8(const char *name, int table)
     extern void Abend_Panic(const char *, ...);
     extern float animGetStartTime(void *, void *, float *);
     extern float Anim_GetRelativeStartTime(void *, void *, float *);
-    extern void *fn_8002F37C(void *, void *, void *, int, int);
+    extern void *constructNewArray(void *, void *, void *, int, int);
     extern double mslSqrt(double);
     extern float PSVECDotProduct(const LVec3 *, const LVec3 *);
     extern double sin(double);
@@ -406,7 +406,7 @@ copied:
             }
         }
         grp->count = numSegs;
-        grp->segs = fn_8002F37C(operatorNewArray(numSegs * 0x38 + 0x10, str + 0xD0), (void *)fn_802AD308, 0, 0x38, numSegs);
+        grp->segs = constructNewArray(operatorNewArray(numSegs * 0x38 + 0x10, str + 0xD0), (void *)fn_802AD308, 0, 0x38, numSegs);
         {
             float ox = origin.x;
             float oy = origin.y;
@@ -575,7 +575,7 @@ extern void fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
 extern void releaseFontBlock(void *);
 extern void fn_802C6CF8(void *);
-/* No-op element constructor: the array builder fn_8002F37C calls it once per
+/* No-op element constructor: the array builder constructNewArray calls it once per
  * 0x38-byte LSeg record while building an animation group's segment array. */
 void fn_802AD308(void) {}
 

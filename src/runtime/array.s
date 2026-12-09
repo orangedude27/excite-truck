@@ -275,7 +275,7 @@
 # extabindex:0x0 | 0x80004964 | size: 0xC
 .obj "@eti_80004964", local
 .hidden "@eti_80004964"
-	.4byte fn_8002F37C
+	.4byte constructNewArray
 	.4byte 0x00000104
 	.4byte "@etb_800046B8"
 .endobj "@eti_80004964"
@@ -285,7 +285,7 @@
 .balign 4
 
 # .text:0x0 | 0x8002F37C | size: 0x104
-.fn fn_8002F37C, global
+.fn constructNewArray, global
 /* 8002F37C 0002AFDC  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 8002F380 0002AFE0  7C 08 02 A6 */	mflr r0
 /* 8002F384 0002AFE4  2C 03 00 00 */	cmpwi r3, 0x0
@@ -356,7 +356,7 @@
 /* 8002F474 0002B0D4  7C 08 03 A6 */	mtlr r0
 /* 8002F478 0002B0D8  38 21 00 40 */	addi r1, r1, 0x40
 /* 8002F47C 0002B0DC  4E 80 00 20 */	blr
-.endfn fn_8002F37C
+.endfn constructNewArray
 
 
 

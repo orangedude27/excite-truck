@@ -4,7 +4,7 @@ extern int lbl_8055F7AC;
 extern const char lbl_803493F8[];
 extern void fn_80297A80(void);
 extern void *operatorNewArray(int, const char *);
-extern void *fn_8002F37C(void (*)(void), int, int, int);
+extern void *constructNewArray(void (*)(void), int, int, int);
 extern int lbl_804B4F10[];
 void fn_80297998(void);
 extern unsigned char lbl_8055F7B4;
@@ -160,7 +160,7 @@ void fn_80297A08(int listener) {
 #pragma scheduling invalid_target
 /* Allocate the static-shadow record array (0x80 entries of 0x40 bytes) and clear the count. */
 void fn_80297A30(void) {
-    gStaticShadowRecords = ((void *(*)(void *, void (*)(void), int, int, int))fn_8002F37C)(operatorNewArray(0x2010, lbl_803493F8), fn_80297A80, 0, 0x40, 0x80);
+    gStaticShadowRecords = ((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(operatorNewArray(0x2010, lbl_803493F8), fn_80297A80, 0, 0x40, 0x80);
     gStaticShadowCount = 0;
 }
 #pragma scheduling on
@@ -170,9 +170,9 @@ extern const char lbl_803493F8[];
 extern void freeNewArrayBlock(void *);
 extern void fn_802C6CF8(void *);
 extern void *operatorNewArray(int, const char *);
-extern void *fn_8002F37C(void (*)(void), int, int, int);
+extern void *constructNewArray(void (*)(void), int, int, int);
 /* No-op element-initializer callback for the static-shadow record array: passed
- * to fn_8002F37C when that table is created; records need no per-element setup. */
+ * to constructNewArray when that table is created; records need no per-element setup. */
 void fn_80297A80(void) {}
 
 /* Release every static shadow's model instance, hand the "static shadows" block

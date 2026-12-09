@@ -3,7 +3,7 @@
 
 extern int lbl_8055E640;
 extern int freeNewArrayBlock(int);
-extern int fn_8002F37C(int, int, int, int);
+extern int constructNewArray(int, int, int, int);
 extern int operatorNewArray(int, void *);
 extern char lbl_803359E0[];
 
@@ -17,7 +17,7 @@ extern char lbl_803359E0[];
 volatile unsigned int fn_801AFAC8(void)
 {
   int temp;
-  lbl_8055E640 = ((int (*)(int, int, int, int, int)) fn_8002F37C)(fn_8012850C(0xC90, lbl_803359E0), 0, 0, 0x64, 0x20);
+  lbl_8055E640 = ((int (*)(int, int, int, int, int)) constructNewArray)(fn_8012850C(0xC90, lbl_803359E0), 0, 0, 0x64, 0x20);
   {
     int off = 0;
     int i;

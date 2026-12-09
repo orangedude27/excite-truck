@@ -233,10 +233,12 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
     float t2, t1;
     float *temp;
     float temp2;
+    float *temp3;
 
     if (arg2 == 2) {
         matrix = (float *)GetCarSnapshot(arg1);
-        temp = (float *)((char *)arg0 + (arg1 * 0xC));
+        temp3 = (float *)((char *)arg0 + (arg1 * 0xC));
+        temp = temp3;
         vector = temp;
         if (&frame[6] == vector) {
             float y = vector[1];
@@ -1319,17 +1321,17 @@ extern int getNoteTrack(int);
 extern int fn_80287E20(void *slot, const char *name);
 extern void *fn_80287E80(int slot, const char *name);
 extern void *operatorNewArray(int, void *, int);
-extern void *fn_8002F37C(int, void (*)(void), int, int, int);
+extern void *constructNewArray(int, void (*)(void), int, int, int);
 extern void fn_8028A32C(void);
 extern char lbl_80348B7C[] /* "smoke car tab" */, lbl_80348B8C[] /* "radiator" */;
 extern int lbl_8055C88C /* "arm" */, lbl_8055C890 /* "count" */, lbl_8055C898 /* "dir" */;
 /* The table's rows are allocated as one block with a header (element size at +0
  * and count at +4 of it) and an empty element constructor, that is as C++
  * `new("smoke car tab") RadiatorSmokeTrack[count]`: operatorNewArray takes the raw
- * bytes (0x10 header + count rows) and fn_8002F37C (runtime/array) runs the
+ * bytes (0x10 header + count rows) and constructNewArray (runtime/array) runs the
  * constructor over the rows and returns the first one. */
 static inline void *fn_8028A1A4_newArray(int count) {
-    return fn_8002F37C((int)operatorNewArray(count * 0x68 + 0x10, lbl_80348B7C, count * 0x68),
+    return constructNewArray((int)operatorNewArray(count * 0x68 + 0x10, lbl_80348B7C, count * 0x68),
                        fn_8028A32C, 0, 0x68, count);
 }
 #pragma cplusplus on
@@ -1431,7 +1433,7 @@ int buildRadiatorSmokeTracks(int smokeMan) {
 #undef kAttrDir
 
 /* Empty element constructor for the array of 0x68-byte "smoke car tab" rows
- * built by fn_8028A1A4_newArray (fn_8002F37C); the rows need no setup. */
+ * built by fn_8028A1A4_newArray (constructNewArray); the rows need no setup. */
 void fn_8028A32C(void) {}
 
 extern float lbl_805642B4;

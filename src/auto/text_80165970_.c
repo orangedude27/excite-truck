@@ -73,7 +73,7 @@ extern void Abend_Log(char *, ...);
 extern void recordTutorialProgress(int);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
-extern void *fn_8002F37C(void *, void (*)(void *), void *, int, int);
+extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
 extern float lbl_8055E324;
 extern unsigned char lbl_8055E334;
 extern char lbl_8055A190;
@@ -569,7 +569,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   holder = (0, operatorNew(16, 0x2A0 + strings));
   if (holder)
   {
-    array = fn_8002F37C(operatorNewArray((count * 0x88) + 16, &lbl_8055A190), (void (*)(void *)) fn_80166754, 0, 0x88, count);
+    array = constructNewArray(operatorNewArray((count * 0x88) + 16, &lbl_8055A190), (void (*)(void *)) fn_80166754, 0, 0x88, count);
     *((void **) holder) = array;
     *((int *) (((char *) holder) + 8)) = count;
     *((int *) (((char *) holder) + 4)) = 0;

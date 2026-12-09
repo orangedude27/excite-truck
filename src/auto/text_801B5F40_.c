@@ -44,7 +44,7 @@ void __AXPushCallbackStack(void *arg0) {
 }
 
 extern void *operatorNewArray(s32, void *);
-extern s32 fn_8002F37C(void *, void *, s32, s32, s32);
+extern s32 constructNewArray(void *, void *, s32, s32, s32);
 extern void *operatorNew(s32, void *);
 extern void NWC24Data_Init_801B6098(s32 *);
 extern void fn_801B608C(s32 *);
@@ -60,9 +60,9 @@ void fn_801B5FA0(void) {
 
     count = lbl_8055A8D0;
     memory = operatorNewArray((count << 3) + 0x10, lbl_80335EE0 + 0x18);
-    lbl_8055E708 = fn_8002F37C(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
+    lbl_8055E708 = constructNewArray(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
     memory = operatorNewArray(0x9C50, lbl_80335EE0 + 0x28);
-    lbl_8055E70C = fn_8002F37C(memory, (void *)fn_801B608C, 0, 4, 0x2710);
+    lbl_8055E70C = constructNewArray(memory, (void *)fn_801B608C, 0, 4, 0x2710);
     count = 0;
     lbl_8055E710 = 0;
     node = operatorNew(4, lbl_80335EE0 + 0x34);
@@ -81,7 +81,7 @@ void fn_801B5FA0(void) {
     }
 }
 #pragma scheduling on
-/* Pool-element initializer (passed to fn_8002F37C): zero the 4-byte element. */
+/* Pool-element initializer (passed to constructNewArray): zero the 4-byte element. */
 void fn_801B608C(s32 *element) {
     *element = 0;
 }

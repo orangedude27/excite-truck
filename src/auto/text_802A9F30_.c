@@ -57,7 +57,7 @@ extern float lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A0
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
-extern void *fn_8002F37C(void *, void (*)(void), void *, int, int);
+extern void *constructNewArray(void *, void (*)(void), void *, int, int);
 extern int RegisterTextureByName(const char *, int);
 extern void fn_802AB500(void);
 extern void fn_802AB5B8(void);
@@ -791,7 +791,7 @@ void fn_802AB21C(void) {
     float t31;
     base = (const StuntStrings *)lbl_80349DC8;
     buffer = operatorNewArray(0x850, base->name1 - 0);
-    lbl_8055F928 = (int)fn_8002F37C(buffer, fn_802AB500, 0, 0x108, 8);
+    lbl_8055F928 = (int)constructNewArray(buffer, fn_802AB500, 0, 0x108, 8);
     r29 = (int *)operatorNew(8, base->name2);
     if (r29 != NULL) {
         clearEffectArgs(&frame.s1);
@@ -886,7 +886,7 @@ void fn_802AB21C(void) {
 
 #pragma scheduling on
 #pragma pop
-/* No-op element constructor passed to fn_8002F37C when building the array of 8
+/* No-op element constructor passed to constructNewArray when building the array of 8
  * per-object effect-state entries at lbl_8055F928 (0x108 bytes each). */
 void fn_802AB500(void) {}
 

@@ -106,7 +106,7 @@ extern "C" void fn_802B06D4(void) {
 #pragma cplusplus off
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
-extern void *fn_8002F37C(void *, void (*)(void *), void *(*)(void *, int), int, int);
+extern void *constructNewArray(void *, void (*)(void *), void *(*)(void *, int), int, int);
 extern void fn_802B0860(void *);
 extern char lbl_8034A0A8[];
 extern char lbl_8034A27C[];
@@ -124,7 +124,7 @@ void fn_802B0710(void)
   obj = operatorNew(0x14, lbl_8034A0A8);
   if (obj != 0)
   {
-    fields = (int *) fn_8002F37C(operatorNewArray(0x550, &lbl_8055CD88), fn_802B0860, fn_802B0808, 0x10, n);
+    fields = (int *) constructNewArray(operatorNewArray(0x550, &lbl_8055CD88), fn_802B0860, fn_802B0808, 0x10, n);
     ((int **) obj)[1] = fields;
     ((int *) obj)[3] = n;
     ((int *) obj)[2] = 0;
@@ -163,7 +163,7 @@ void *fn_802B0808(void *object, int shouldDelete) {
 }
 
 /* Zero the three 32-bit fields of a record; used as the element initializer
- * callback passed to fn_8002F37C (paired with the fn_802B0808 destructor). */
+ * callback passed to constructNewArray (paired with the fn_802B0808 destructor). */
 void fn_802B0860(void *record) {
     ((int *)record)[0] = 0;
     ((int *)record)[2] = 0;

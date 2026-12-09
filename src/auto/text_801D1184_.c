@@ -102,10 +102,10 @@ extern int activeCarCount;
 extern char lbl_8055ABD0;
 void fn_801D1250(float*, int);
 void *operatorNewArray(int, void*);
-void* fn_8002F37C(void (*)(void*), int, int, int);
+void* constructNewArray(void (*)(void*), int, int, int);
 void fn_801D14BC(void*);
 extern void *operatorNewArray();
-extern void *fn_8002F37C();
+extern void *constructNewArray();
 #pragma inline_depth(0)
 /* Call fn_801D1250 for each 0x34-byte entry in the lbl_8055E908 array
  * (count activeCarCount). */
@@ -144,7 +144,7 @@ void fn_801D1458(void *arg0, int entryIndex) {
 void fn_801D1468(void) {
     int count = activeCarCount;
     int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &lbl_8055ABD0);
-    lbl_8055E908 = ((int (*)(int, void *, int, int, int))fn_8002F37C)(buffer, fn_801D14BC, 0, 0x34, count);
+    lbl_8055E908 = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, fn_801D14BC, 0, 0x34, count);
 }
 
 // Zeroes the eight float fields of one 0x34-byte entry (element-init callback).

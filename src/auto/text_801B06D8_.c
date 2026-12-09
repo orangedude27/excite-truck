@@ -1360,7 +1360,7 @@ extern s32 fn_80139D4C(const char *);
 extern void fn_80204A1C(const char *, u8 *);
 extern s32 *fn_801769D8(u8);
 extern s32 operatorNewArray(s32, void *);
-extern void *fn_8002F37C(void *, void *, s32, s32);
+extern void *constructNewArray(void *, void *, s32, s32);
 extern void *fn_800081F0(void);
 extern void *fn_801B83A0(void);
 extern void *fn_8013C9F4(s32);
@@ -1406,7 +1406,7 @@ extern void *fn_8013C9F4(s32);
     sPcarSlotCount = 0;
     pool = operatorNewArray((slotCount << 7) + 0x10, resourceBase + 0x130);
     sDeitySlotTable =
-        ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))fn_8002F37C)(
+        ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))constructNewArray)(
             pool, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, slotCount);
     __AXFXGetLfoSinTable_801769CC();
     sDeitySlotCutoff = fn_800081F0();

@@ -9,7 +9,7 @@ extern void fn_802D07E4(char *, int);
 extern void freeNewArrayBlock(int);
 extern const char lbl_80347580[];
 extern int operatorNewArray(int, const char *);
-extern void *fn_8002F37C(void *, void *, int, int, int);
+extern void *constructNewArray(void *, void *, int, int, int);
 extern void fn_80278284(void);
 extern char lbl_8055F5BA;
 extern char lbl_8055F5BB;
@@ -69,7 +69,7 @@ void fn_80278214(void) {
     sPlayEndTick = minus;
     sLastPlayTick = minus;
     sRecording = zero;
-    gKeyframeList = (int)fn_8002F37C(
+    gKeyframeList = (int)constructNewArray(
         (void *)(((int (*)(int, const char *))operatorNewArray)(0x80, cscriptNodeTag)),
         fn_80278284, zero, 0x38, 2);
 #undef sPlayFlag
@@ -84,7 +84,7 @@ void fn_80278214(void) {
 #pragma scheduling on
 #pragma pop
 /* No-op element constructor: the cscript-movie keyframe array builder
- * fn_8002F37C calls it once per 0x38-byte record when fn_80278214 allocates
+ * constructNewArray calls it once per 0x38-byte record when fn_80278214 allocates
  * the captured keyframe list. */
 void fn_80278284(void) {}
 
@@ -461,7 +461,7 @@ extern char lbl_804A15D0[];
 extern int lbl_8055F5B0;
 extern int lbl_8055F5C4;
 extern const char lbl_80347580[];
-extern void *fn_8002F37C(void *, void *, int, int, int);
+extern void *constructNewArray(void *, void *, int, int, int);
 extern int lbl_8055F5B0;
 extern int lbl_8055F5C4;
 extern void freeNewArrayBlock(int);

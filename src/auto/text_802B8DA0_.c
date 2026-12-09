@@ -81,7 +81,7 @@ extern double cos(double);
 extern double sin(double);
 extern void *operatorNew(int, void *);
 extern void operatorNewArray(int, void *);
-extern void *fn_8002F37C(void *, void *, int, int, int);
+extern void *constructNewArray(void *, void *, int, int, int);
 extern void fn_802BAE30(void *);
 extern char lbl_8034A9F4[];
 extern int lbl_8055CEF0;
@@ -405,10 +405,10 @@ void * mgr ;
 frame . sz = arg0 ;
 gridCount = ( 0x400 / ( denom = arg0 * 2 ) ) * ( 0x400 / denom ) ;
 frame . gridCount = gridCount ;
-frame . grid = ( ( void * ( * ) ( void * , void * , int , int , int ) ) fn_8002F37C ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( gridCount * 8 + 0x10 , lbl_8055CF00 ) , fn_802B9B40 , 0 , 8 , gridCount ) ;
+frame . grid = ( ( void * ( * ) ( void * , void * , int , int , int ) ) constructNewArray ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( gridCount * 8 + 0x10 , lbl_8055CF00 ) , fn_802B9B40 , 0 , 8 , gridCount ) ;
 mgr = operatorNew ( 0x14 , lbl_8034AA84 ) ;
 if ( mgr ) {
-recs = ( ( void * ( * ) ( void * , void * , int , int , int ) ) fn_8002F37C ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( ( gy = ( gridCount * 6 ) / 4 ) * 0x10 + 0x10 , & lbl_8055CEF0 ) , fn_802B9B2C , ( int ) fn_802B9AD4 , 0x10 , gy ) ;
+recs = ( ( void * ( * ) ( void * , void * , int , int , int ) ) constructNewArray ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( ( gy = ( gridCount * 6 ) / 4 ) * 0x10 + 0x10 , & lbl_8055CEF0 ) , fn_802B9B2C , ( int ) fn_802B9AD4 , 0x10 , gy ) ;
 ( ( void * * ) mgr ) [ 1 ] = recs ;
 ( ( s32 * ) mgr ) [ 3 ] = gy ;
 ( ( s32 * ) mgr ) [ 2 ] = 0 ;
@@ -822,7 +822,7 @@ void fn_802B9B68(void) {
     if (manager != 0) {
         memory = ((void *(*)(int, void *))operatorNewArray)(0x5010, &lbl_8055CEF0);
         manager->records = ((void *(*)(void *, void (*)(void *),
-                          void *(*)(void *, s32), int, int))fn_8002F37C)(
+                          void *(*)(void *, s32), int, int))constructNewArray)(
             memory, fn_802B9CF4, fn_802B9C9C, 0x10, 0x500);
         manager->count = 0x500;
         manager->index = 0;
@@ -1281,7 +1281,7 @@ extern "C" void fn_802BA348(void) {
     entry = operatorNew(0x10, lbl_8034A9E4);
     if (entry != 0) {
         buffer = ((void *(*)(int, void *))operatorNewArray)(total * 0x54 + 0x10, lbl_8034A9E4);
-        items = fn_8002F37C(buffer, (void *)fn_802BA560, 0, 0x54, total);
+        items = constructNewArray(buffer, (void *)fn_802BA560, 0, 0x54, total);
         *(void **)entry = items;
         *(int *)((char *)entry + 8) = total;
         *(int *)((char *)entry + 4) = 0;
@@ -1630,7 +1630,7 @@ extern "C" void fn_802BAD9C(s32 arg0) {
     void *pool = operatorNew(0x10, lbl_8034A9F4);
     if (pool != 0) {
         void *buffer = ((void *(*)(int, void *))operatorNewArray)(arg0 * 0x44 + 0x10, lbl_8034A9F4);
-        void *items = fn_8002F37C(buffer, fn_802BAE30, 0, 0x44, arg0);
+        void *items = constructNewArray(buffer, fn_802BAE30, 0, 0x44, arg0);
         *(void **)pool = items;
         *(s32 *)((char *)pool + 8) = arg0;
         *(s32 *)((char *)pool + 4) = 0;

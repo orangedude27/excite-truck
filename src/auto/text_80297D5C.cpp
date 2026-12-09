@@ -80,7 +80,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" int fn_80287E20(void *, const char *);
     extern "C" void* fn_80287ED0(float*, s32, const char*, const char*);
     extern "C" void fn_80287F90(float*, s32, const char*, const char*, float*, float, float, void*);
-    extern "C" void* fn_8002F37C(void*, void(*)(), s32, s32, s32);
+    extern "C" void* constructNewArray(void*, void(*)(), s32, s32, s32);
     extern "C" void* operatorNewArray(u32, void*);
   extern "C" int fn_8029C054(int*);
   extern "C" int fn_801EF024(void*);
@@ -569,7 +569,7 @@ extern "C" void drawNoteSprites(void *);
 extern "C" void fn_8029B824(void *);
 extern "C" float fn_802C9A4C(float);
 extern float lbl_80564618;
-/* No-op element callback passed to fn_8002F37C when fn_802988A4 builds its
+/* No-op element callback passed to constructNewArray when fn_802988A4 builds its
    table of 0x20-byte entries; releasing an element needs no extra work. */
 extern "C" void fn_80298A48(void) {
 }
@@ -2875,7 +2875,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     void* info;
     count = getTrackCount();
     tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
-    *(void**)arg0 = fn_8002F37C(tmp, (void(*)())&fn_80298A48, 0, 0x20, count);
+    *(void**)arg0 = constructNewArray(tmp, (void(*)())&fn_80298A48, 0, 0x20, count);
     f30v = lbl_8056459C;
     f31v = lbl_805645B8;
     srcPtr = (int*)(void*)&frame.sp14;

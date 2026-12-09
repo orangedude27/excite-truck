@@ -639,7 +639,7 @@ void *fn_802C5EFC(int textureSlotId) {
 }
 
 extern void *operatorNewArray(int, void *);
-extern void *fn_8002F37C(void *, void *, void *, int, int);
+extern void *constructNewArray(void *, void *, void *, int, int);
 extern char jumptable_8034B1B8[];
 extern void ModelDisplayNode_PoolInit(void *);
 extern void MRModel_InitDisplayEntryRefCount(s32 *);
@@ -665,7 +665,7 @@ void fn_802C5F48(void) {
     e64 = (struct SubList *)(base + 0x64);
     e64->capacity = 0x280;
     memory = operatorNewArray(0x2810, jumpTable + 0x44);
-    e64->buf = fn_8002F37C(memory, (void (*)(void *))MRModel_InitDisplayEntryRefCount, 0, 0x10, 0x280);
+    e64->buf = constructNewArray(memory, (void (*)(void *))MRModel_InitDisplayEntryRefCount, 0, 0x10, 0x280);
     zero = 0;
     *(int *)(base + 0x64) = zero;
 
@@ -677,7 +677,7 @@ void fn_802C5F48(void) {
     e70 = (struct SubList *)(base + 0x70);
     e70->capacity = 0x400;
     memory = operatorNewArray(0x4010, jumpTable + 0x70);
-    e70->buf = fn_8002F37C(memory, (void (*)(void *))ModelDisplayNode_PoolInit, 0, 0x10, 0x400);
+    e70->buf = constructNewArray(memory, (void (*)(void *))ModelDisplayNode_PoolInit, 0, 0x10, 0x400);
     *(int *)(base + 0x70) = zero;
 
     e58 = (struct SubList *)(base + 0x58);

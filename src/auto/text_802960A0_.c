@@ -284,7 +284,7 @@ extern void *operatorNewArray(int, void *, int);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_8012C33C(void *);
-extern void *fn_8002F37C(void *, void *, void *, int, int);
+extern void *constructNewArray(void *, void *, void *, int, int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern char lbl_80349348[], lbl_80349354[];
 extern void fn_80296D24(void);
@@ -463,7 +463,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
             if (frameCount != 0) {
                 valid = 1;
                 book = operatorNew(0x30, lbl_80349348);
-                *(void **)((char *)book + 0x24) = fn_8002F37C(operatorNewArray(frameCount * 0x30 + 0x10, lbl_80349354, frameCount * 0x30), (void *)fn_80296D24, 0, 0x30, frameCount);
+                *(void **)((char *)book + 0x24) = constructNewArray(operatorNewArray(frameCount * 0x30 + 0x10, lbl_80349354, frameCount * 0x30), (void *)fn_80296D24, 0, 0x30, frameCount);
                 *(int *)((char *)book + 0x2C) = frameCount;
                 *(int *)((char *)book + 0x28) = 0;
                 if (config != 0) {
@@ -502,7 +502,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
 }
 #pragma pop
 /* No-op element constructor for the 0x30-byte open-entry records that
- * fn_8002F37C allocates at result+0x24 in FlipBook_create; the records are filled
+ * constructNewArray allocates at result+0x24 in FlipBook_create; the records are filled
  * in afterwards by fn_802964EC, so each element needs no setup here. */
 void fn_80296D24(void) {}
 

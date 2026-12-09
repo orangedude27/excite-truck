@@ -4,7 +4,7 @@
 extern void fn_80182010(void);
 extern void *fn_801A644C(void *);
 extern void *operatorNewArray(int, void *);
-extern void *fn_8002F37C(void *, int, int, int);
+extern void *constructNewArray(void *, int, int, int);
 extern void fn_801A6520(void);
 extern char lbl_80333CA8[];
 extern char lbl_80333CB8[];
@@ -123,13 +123,13 @@ void *fn_801A6484(void *arg0) {
     fn_801A644C(end);
     handle = operatorNewArray(0xF7, &lbl_80333CA8);
     *(void **)((char *)arg0 + 0x2700) =
-        ((void *(*)(void *, void (*)(void), int, int, int))fn_8002F37C)(
+        ((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
             handle, fn_801A6520, 0, 0x4D, 3);
     return arg0;
 }
 
 /* No-op element callback: fn_801A6484 passes this as the initializer to
- * fn_8002F37C when creating the object's task array at +0x2700.  It leaves
+ * constructNewArray when creating the object's task array at +0x2700.  It leaves
  * each element untouched. */
 void fn_801A6520(void) {
 }
@@ -141,7 +141,7 @@ extern void *KERNEL_GetTimeMs(void);
 extern void fn_80182010(void);
 extern void *fn_801A644C(void *);
 extern void *operatorNewArray(int, void *);
-extern void *fn_8002F37C(void *, int, int, int);
+extern void *constructNewArray(void *, int, int, int);
 extern float lbl_8056242C;
 extern float lbl_80562430;
 extern void fn_801A6520(void);

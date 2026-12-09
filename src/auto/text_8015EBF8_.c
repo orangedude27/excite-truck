@@ -591,7 +591,7 @@ extern void fn_8015F320(void **, int, void *);
 extern void fn_8015EF84(void **);
 extern void registerCollectionParams(void **, void *);
 extern void fn_8015F3FC(void *);
-extern void *fn_8002F37C(void *, void (*)(void *), void (*)(void *), int, int);
+extern void *constructNewArray(void *, void (*)(void *), void (*)(void *), int, int);
 extern void fn_8015F79C(void);
 extern char lbl_8032F4AC[], lbl_8032F4B8[];
 __declspec(section ".sdata") extern char lbl_8055A0A0[];
@@ -635,7 +635,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
             register int arrayAllocSize = (entryCount << 4) + 0x10;
             register int arrayTag = (int)&lbl_8055A098;
             entryArray = operatorNewArray(arrayAllocSize, arrayTag);
-            entryArray = fn_8002F37C(entryArray, (void (*)(void *))fn_8015F79C, 0, 0x10, entryCount);
+            entryArray = constructNewArray(entryArray, (void (*)(void *))fn_8015F79C, 0, 0x10, entryCount);
             *(void **)entryRecord = entryArray;
             *(s32 *)((char *)entryRecord + 8) = entryCount;
             *(s32 *)((char *)entryRecord + 4) = 0;

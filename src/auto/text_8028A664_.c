@@ -78,7 +78,7 @@ static inline void ConcatMtx(f32 *dst, f32 *m1, f32 *m2) {
 }
 
 extern s32 operatorNewArray(s32, void *, s32);
-extern s32 fn_8002F37C(void *, s32, s32, s32);
+extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 fn_8002F208(f64);
 extern char lbl_80348C34[], lbl_80348C40[];
@@ -978,7 +978,7 @@ void *createSparkSystem(void *emitter, s32 count, f32 life) {
     extern f64 lbl_805643B0;    /* 40/3 */
     #define sparkPoolTag    lbl_8055C8BC /* "sparks", the heap tag of the pool */
     #define MemAllocPool    operatorNewArray  /* "new[]" heap allocation */
-    #define ArrayConstruct  fn_8002F37C  /* runtime: construct `count` elements */
+    #define ArrayConstruct  constructNewArray  /* runtime: construct `count` elements */
     #define SparkCtor       fn_8028BC18  /* per-spark constructor, does nothing */
     #define TextureRegister RegisterTextureByName
     #define Log2            fn_8002F208
@@ -1403,7 +1403,7 @@ void *createShardSystem(void *arg0, s32 arg1) {
     s32 count = arg1;
     s32 size = arg1 * 0x28;
     s32 memory = operatorNewArray(size + 0x10, lbl_80348C34, size);
-    void *array = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(memory, (void *)&fn_8028C8BC, 0, 0x28, count);
+    void *array = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(memory, (void *)&fn_8028C8BC, 0, 0x28, count);
     ((void **)arg0)[0] = array;
     ((s32 *)arg0)[1] = 0;
     ((s32 *)arg0)[2] = count;
@@ -1411,14 +1411,14 @@ void *createShardSystem(void *arg0, s32 arg1) {
     ((f32 *)arg0)[4] = (f32)fn_8002F208(lbl_805643C8);
     return arg0;
 }
-/* No-op constructor callback passed to the array builder fn_8002F37C when it allocates
+/* No-op constructor callback passed to the array builder constructNewArray when it allocates
  * the glass-shard array (0x28-byte entries): shards need no per-element initialization. */
 void fn_8028C8BC(void) {}
 
 extern void releaseTextureRef(s32);
 extern void freeNewArrayBlock(s32);
 extern s32 operatorNewArray(s32, void *, s32);
-extern s32 fn_8002F37C(void *, s32, s32, s32);
+extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 fn_8002F208(f64);
 extern char lbl_80348C34[];

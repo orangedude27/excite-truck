@@ -213,7 +213,7 @@ void fn_8028D25C(void) {
 
 extern void *operatorNewArray(int, void *);
 extern int getTrackCount(void);
-extern void *fn_8002F37C(void *, void (*)(void), int, int, int);
+extern void *constructNewArray(void *, void (*)(void), int, int, int);
 extern void fn_8028D49C(void);
 #pragma push
 #pragma scheduling invalid_target
@@ -248,7 +248,7 @@ extern void fn_8028D49C(void);
     lbl_8055F724 = slotCount;
     recordCount = lbl_8055F728 * slotCount;
     elementBuffer = operatorNewArray(totalElements * 0x28 + 0x10, allocTags + 0x5C);
-    lbl_8055F718 = (int)fn_8002F37C(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
+    lbl_8055F718 = (int)constructNewArray(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
     lbl_8055F71C = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
     lbl_8055F720 = (int)operatorNewArray(*(volatile int *)&lbl_8055F724 * 8, allocTags + 0x80);
 

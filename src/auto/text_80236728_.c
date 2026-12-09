@@ -322,7 +322,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern int fn_8002B1D8(const char *, const char *, int);
     extern void *operatorNew(int, char *);
     extern void *operatorNewArray(int, char *);
-    extern void *fn_8002F37C(void *, void (*)(void *), void *, int, int);
+    extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
     extern void fn_80237A84(void *);
     extern void fn_80237A04(void);
     extern void fn_802379EC(void *);
@@ -411,7 +411,7 @@ mode_done:
             }
         count = manager->count;
         if (count > 0) {
-            manager->entries = (AnimEntry *)fn_8002F37C(
+            manager->entries = (AnimEntry *)constructNewArray(
                 operatorNewArray(count * 0xC + 0x10, lbl_8055BA78),
                 fn_80237A84, fn_80237A08, 0xC, count);
             manager->count = 0;
@@ -433,7 +433,7 @@ mode_done:
                             }
                             keyCount = entry->keyCount;
                             if (keyCount > 0) {
-                                entry->keys = fn_8002F37C(
+                                entry->keys = constructNewArray(
                                     operatorNewArray(keyCount * 0x14 + 0x10, lbl_80340AA4),
                                     (void (*)(void *))fn_80237A04, 0, 0x14, keyCount);
                                 entry->keyCount = 0;
@@ -506,7 +506,7 @@ mode_done:
         }
         count = manager->count;
         if (count > 0) {
-            manager->entries = (AnimEntry *)fn_8002F37C(
+            manager->entries = (AnimEntry *)constructNewArray(
                 operatorNewArray(count * 0xC + 0x10, lbl_8055BA78),
                 fn_80237A84, fn_80237A08, 0xC, count);
             manager->count = 0;
@@ -528,7 +528,7 @@ mode_done:
                             }
                             keyCount = entry->keyCount;
                             if (keyCount > 0) {
-                                entry->keys = fn_8002F37C(
+                                entry->keys = constructNewArray(
                                     operatorNewArray(keyCount * 0x14 + 0x10, lbl_80340AA4),
                                     (void (*)(void *))fn_80237A04, 0, 0x14, keyCount);
                                 entry->keyCount = 0;
@@ -606,7 +606,7 @@ mode_done:
         }
         trailCount = trailMgr->count;
         if (trailCount > 0) {
-            trailMgr->entries = (TrailEntry *)fn_8002F37C(
+            trailMgr->entries = (TrailEntry *)constructNewArray(
                 operatorNewArray(trailCount * 0x34 + 0x10, lbl_8055BA58),
                 fn_802379EC, (void (*)(void))fn_80237968, 0x34, trailCount);
             trailMgr->count = 0;
@@ -651,7 +651,7 @@ mode_done:
                                 }
                                 trailEntry->keyCount = trailKeyCount;
                                 if (trailKeyCount > 0) {
-                                    trailEntry->keys = fn_8002F37C(
+                                    trailEntry->keys = constructNewArray(
                                         operatorNewArray(trailKeyCount * 0x14 + 0x10, lbl_80340AA4),
                                         (void (*)(void *))fn_80237A04, 0, 0x14, trailKeyCount);
                                     trailEntry->keyCount = 0;
@@ -739,7 +739,7 @@ void fn_802379EC(void *arg0) {
     entry->keys = 0;
 }
 
-/* No-op element-initializer callback passed to fn_8002F37C when it allocates
+/* No-op element-initializer callback passed to constructNewArray when it allocates
    arrays of 0x14-byte key records; the caller fills the elements itself. */
 void fn_80237A04(void) {
 }

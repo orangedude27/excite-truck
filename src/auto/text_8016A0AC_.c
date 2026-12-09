@@ -44,7 +44,7 @@ typedef struct {
     s32 cap;
 } Ctr804302F0;
 extern void* fn_8000AC38(void);
-extern s32 fn_8002F37C(void*, void*, void*, s32, s32);
+extern s32 constructNewArray(void*, void*, void*, s32, s32);
 extern s32 operatorNewArray(s32, void*);
 extern s32 fn_8012C33C(void*);
 extern void boundedSprintf(void*, s32, void*, ...);
@@ -487,7 +487,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
         lbl_804302F0.limit = 0;
     }
     lbl_804302F0.cap = 5;
-    lbl_804302F0.ptr10 = (Entry28*)fn_8002F37C((void*)operatorNewArray(lbl_804302F0.cap * 0x28 + 0x10, &lbl_80330528), fn_8016AC18, fn_8016AC24, 0x28, lbl_804302F0.cap);
+    lbl_804302F0.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(lbl_804302F0.cap * 0x28 + 0x10, &lbl_80330528), fn_8016AC18, fn_8016AC24, 0x28, lbl_804302F0.cap);
     lbl_804302F0.data = lbl_804302F0.ptr10;
     lbl_804302F0.limit = lbl_804302F0.cap;
     lbl_804302F0.count = 0;
@@ -584,7 +584,7 @@ s32 fn_8016AC90(s32 unused) {
         aMgr->limit = 0;
     }
     aMgr->cap = 0xb4;
-    aMgr->ptr10 = (void*)fn_8002F37C((void*)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510), fn_8016B544, fn_8016B550, 0x48, aMgr->cap);
+    aMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510), fn_8016B544, fn_8016B550, 0x48, aMgr->cap);
     aMgr->data = aMgr->ptr10;
     aMgr->limit = aMgr->cap;
     aMgr->count = 0;
@@ -597,7 +597,7 @@ s32 fn_8016AC90(s32 unused) {
         bMgr->limit = 0;
     }
     bMgr->cap = 0x24;
-    bMgr->ptr10 = (void*)fn_8002F37C((void*)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8), fn_8016B4F0, (void*)fn_8016B4FC, 0x2c, bMgr->cap);
+    bMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8), fn_8016B4F0, (void*)fn_8016B4FC, 0x2c, bMgr->cap);
     bMgr->data = bMgr->ptr10;
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;

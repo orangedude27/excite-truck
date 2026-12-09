@@ -1075,7 +1075,7 @@ extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_80564
 extern "C" char lbl_80349A98[];
 extern "C" f32 lbl_80564838;
 extern "C" void *operatorNewArray(u32, void *);
-extern "C" void *fn_8002F37C(void *, void (*)(void), s32, s32, s32);
+extern "C" void *constructNewArray(void *, void (*)(void), s32, s32, s32);
 extern "C" void *RegisterTextureByName(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" f64 fn_8002F208(f32, f32, f32);
 /* Build the "large dust" effect slot of a terrain-object instance: pack the
@@ -1876,7 +1876,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
   register char *object = (char *) arg0;
   register s32 extra = arg2;
   void *entries = operatorNewArray((count << 5) + 0x10, lbl_80349A98);
-  entries = fn_8002F37C(entries, fn_802A44B4, 0, 0x20, count);
+  entries = constructNewArray(entries, fn_802A44B4, 0, 0x20, count);
   register f32 p4 = *((f32 *) (params + 0x4));
   register f32 limit = *((volatile f32 *) (&lbl_80564730));
   register f32 ratio = limit / p4;
@@ -1965,7 +1965,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
   return (char *) arg0;
 }
 extern "C" void fn_802A44B4(void) {
-    /* Empty per-element initializer callback passed to fn_8002F37C when it
+    /* Empty per-element initializer callback passed to constructNewArray when it
        builds the dynamic array of 0x20-byte entries in fn_802A42C8.  Invoked
        once per entry, it does nothing; compiles to a bare 'blr'. */
 }

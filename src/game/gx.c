@@ -697,7 +697,7 @@ void fn_802CF600(void) {
     extern void fn_802D8D1C(void), fn_802D6810(void), fn_802CF850(void), fn_802D0BD8(void);
     extern void fn_802CFF10(void), fn_802DACD4(void), fn_802D9C18(void), fn_802DA2F4(void);
     extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), createBlurTexture(void), drawLoadingScreen(void);
-    extern void *fn_8002F37C(void *, void (*)(void), void *, int, int);
+    extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
     extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
     extern void fn_800591AC(int), addBgCallback(void (*)(void), void *);
@@ -729,7 +729,7 @@ void fn_802CF600(void) {
     lbl_8055FDA0 = (unsigned long)operatorNewArray((void *)0x177000, base + 0x2A4);
     lbl_8055FD94 = 0;
     buffer = operatorNewArray((void *)0x26010, base + 0x2B0);
-    gGxRecordTable = fn_8002F37C(buffer, fn_802CF830, 0, 0x4C, 0x800);
+    gGxRecordTable = constructNewArray(buffer, fn_802CF830, 0, 0x4C, 0x800);
     lbl_8055FDAC = 0;
     fn_802D8D1C();
     fn_80127468();

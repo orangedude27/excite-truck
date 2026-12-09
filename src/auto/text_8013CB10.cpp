@@ -387,7 +387,7 @@ public:
     virtual TVec2 vector(const char *);
 };
 extern "C" void *operatorNewArray(s32, const char *);
-extern "C" void *fn_8002F37C(void *, void (*)(), void (*)(), s32, s32);
+extern "C" void *constructNewArray(void *, void (*)(), void (*)(), s32, s32);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char lbl_80559D28, lbl_80559D30, lbl_80559D38, lbl_80559D44, lbl_80559D4C, lbl_80559D50;
 extern "C" f32 lbl_805614C4;
@@ -879,7 +879,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     s32 n = *(s32 *)(src + 0x3E0);
     lbl_8055E1C0 = (s32)self;
     *(s32 *)(self + 0xBC) = n;
-    *(void **)(self + 0xB8) = fn_8002F37C(operatorNewArray(n * 0x12C + 0x10, base + 0x78), (void (*)())fn_8013E6E4, 0, 0x12C, n);
+    *(void **)(self + 0xB8) = constructNewArray(operatorNewArray(n * 0x12C + 0x10, base + 0x78), (void (*)())fn_8013E6E4, 0, 0x12C, n);
     *(s32 *)(self + 0x130) = 0;
     for (s32 off = 0, i = 0; i < *(s32 *)(self + 0xBC); src += 0x78, off += 0x12C, i++) {
         *(bool *)((u8 *)(*(void **)(self + 0xB8)) + off + 0x118) = (*(s32 *)(src + 0x20) == 0x50);
@@ -1004,7 +1004,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     const char *base=(const char *)zoneHudLayout;
     int n=fn_8013DDD4((TObjC *)document,base+0x1a8);
     data->count=n;
-    data->groups=(PathGroup *)fn_8002F37C(operatorNewArray(n*0x14+0x10,base+0x1b4),0,(void (*)())fn_8013E33C,0x14,n);
+    data->groups=(PathGroup *)constructNewArray(operatorNewArray(n*0x14+0x10,base+0x1b4),0,(void (*)())fn_8013E33C,0x14,n);
     f32 factor=lbl_805614C4;
     int index=0, groupIndex=0;
     while (document->child(index)) {
@@ -1015,7 +1015,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
             if(previous) {
                 int count=previous->count;
                 group->count=count;
-                group->nodes=(PathNode *)fn_8002F37C(operatorNewArray(count*0x24+0x10,&lbl_80559D30),fn_8013E338,0,0x24,count);
+                group->nodes=(PathNode *)constructNewArray(operatorNewArray(count*0x24+0x10,&lbl_80559D30),fn_8013E338,0,0x24,count);
                 TPathValue *attr=(TPathValue *)element->attribute(&lbl_80559D38);
                 TVec2 tangent=attr->vector(lbl_80559D40);
                 float scale=getDifficultySettingFloat(base+0x1c0);
@@ -1027,7 +1027,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
             } else {
                 int count=fn_8013DE7C((TObj60 *)element,&lbl_80559D38);
                 group->count=count;
-                group->nodes=(PathNode *)fn_8002F37C(operatorNewArray(count*0x24+0x10,&lbl_80559D44),fn_8013E338,0,0x24,count);
+                group->nodes=(PathNode *)constructNewArray(operatorNewArray(count*0x24+0x10,&lbl_80559D44),fn_8013E338,0,0x24,count);
                 TPathValue *attr=(TPathValue *)element->attribute(&lbl_80559D28);
                 float scale=attr->number(base+0x1d0,lbl_805614AC);
                 scale=getDifficultySettingFloat(base+0x1c0)*scale;
@@ -1316,7 +1316,7 @@ extern "C" f32 fn_8013E300(void * __restrict vec) {
     return (f32)mslSqrt(x * x + y * y);
 }
 /* Element-constructor callback for the 0x24-byte PathNode arrays of a path group:
- * fn_8013D8D0 hands it to the runtime array constructor fn_8002F37C, which calls
+ * fn_8013D8D0 hands it to the runtime array constructor constructNewArray, which calls
  * it as ctor(node, 1) for every node it lays out.  A PathNode is plain data that
  * fn_8013E054/fn_8013E2AC fill in afterwards, so there is nothing to initialize. */
 extern "C" void fn_8013E338(void) {
