@@ -1982,22 +1982,22 @@ void applyTimelineTimeOffset(void) {
      * starting at the selected entry, reject the change if it would make that
      * entry's time negative, otherwise adjust each following entry's time via
      * truncateToTwoDecimals, re-sort the timeline, and close the text field. */
-    if (sTimelineEntryCount > 0) {
+        if (sTimelineCount > 0) {
         deltaTime = (f32)atof(consoleLine);
         entryIndex = sTimelineSelection;
         entryOffset = entryIndex * 0x30C;
-        entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset);
+        entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntries) + entryOffset);
         if (deltaTime + entryTime < FLOAT_ZERO) {
             sprintf(sDebugConsoleLine, STR_INVALID_TIME);
         } else {
-            while (entryIndex < sTimelineEntryCount) {
-                entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset);
+            while (entryIndex < sTimelineCount) {
+                entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntries) + entryOffset);
                 adjustedTime = truncateToTwoDecimals(deltaTime + entryTime);
-                *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset) = adjustedTime;
+                *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntries) + entryOffset) = adjustedTime;
                 entryIndex++;
                 entryOffset += 0x30C;
             }
-                      qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C,
+            qsort((void *)sTimelineEntries, sTimelineCount, 0x30C,
                 (int (*)(const void *, const void *))compareTimelineEntries);
         }
     }
