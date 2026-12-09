@@ -725,39 +725,23 @@ void fn_802C6CF8(int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
+/* Release every model held by the detached-wheel records and free the record table. */
 int freeWheelMods(int unused) {
-    struct SubEntry {
-        int a[2];
-        int b[2];
-        int c[2];
-    };
-    struct Entry2 {
-        int id;
-        int unk;
-    };
-    struct WheelMod {
-        char name[0x28];
-        struct SubEntry sub[8];
-        int subCount;
-        struct Entry2 list[8];
-        int listCount;
-        int unk[2];
-    };
     int i, j, k, l;
     for (i = 0; i < wheelModCount; i++) {
-        struct SubEntry *sub = ((struct WheelMod *)wheelModTable)[i].sub;
-        for (j = 0; j < ((struct WheelMod *)wheelModTable)[i].subCount; j++) {
-            for (k = 0; k < 2; k++) {
-                if (sub[j].a[k] != -1) {
-                    fn_802C6CF8(sub[j].a[k]);
+        WheelModLod *lod = ((WheelModRecord *)wheelModTable)[i].mod.lods;
+        for (j = 0; j < ((WheelModRecord *)wheelModTable)[i].mod.lodCount; j++) {
+            for (k = 0; k < WHEELMOD_SIDES; k++) {
+                if (lod[j].slowRemap[k] != -1) {
+                    fn_802C6CF8(lod[j].slowRemap[k]);
                 }
-                if (sub[j].b[k] != -1) {
-                    fn_802C6CF8(sub[j].b[k]);
+                if (lod[j].fastRemap[k] != -1) {
+                    fn_802C6CF8(lod[j].fastRemap[k]);
                 }
             }
         }
-        for (l = 0; l < ((struct WheelMod *)wheelModTable)[i].listCount; l++) {
-            fn_802C6CF8(((struct WheelMod *)wheelModTable)[i].list[l].id);
+        for (l = 0; l < ((WheelModRecord *)wheelModTable)[i].shadowLods.count; l++) {
+            fn_802C6CF8(((WheelModRecord *)wheelModTable)[i].shadowLods.lods[l].model);
         }
     }
     fn_80128670(wheelModTable);
