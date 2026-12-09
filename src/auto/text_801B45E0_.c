@@ -251,7 +251,7 @@ int fn_801B47F0(int pool) {
 int fn_801B4818(void) { return 0x100000; }
 
 #pragma scheduling 603
-void fn_801B4820(int unused, int *arg0, unsigned int *arg1, unsigned int arg2) {
+void logReplayAllocation(int unused, int *arg0, unsigned int *arg1, unsigned int arg2) {
     unsigned int value;
     int limit;
     int secs;
@@ -277,7 +277,7 @@ int fn_801B4904(int self) {
     int size;
     ((void (*)(void *))fn_801B45E0)((void *)(self + 4));
     size = ((int (*)(int))fn_801B4818)(self);
-    ((void (*)(int, int *, int *, int))fn_801B4820)(self, &base, &offset, size);
+    ((void (*)(int, int *, int *, int))logReplayAllocation)(self, &base, &offset, size);
     ((void (*)(void *, int, int))fn_801B46BC)((void *)(self + 4), offset, base);
     *(char *)self = 0;
     return self;
