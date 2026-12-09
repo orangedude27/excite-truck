@@ -176,47 +176,50 @@ void AXSetVoiceVolumeDelta(void *object, void *value) {
 #define AX_SAMPLE_FORMAT_ADPCM 10
 #define AX_SAMPLE_FORMAT_PCM_S16 25
 
-void AXSetVoiceSampleAddress(void *dest, void *src) {
-    int savedInterrupts;
-    unsigned short mode;
-    /* Copy a 16-byte command block into dest+0x1B0 and, based on src mode, initialize the
-       block at dest+0x1C0; update dest status flags, with interrupts disabled. */
-    savedInterrupts = OSDisableInterrupts();
-    *(unsigned int *)((unsigned char *)dest + 0x1B0) = *(unsigned int *)((unsigned char *)src + 0x0);
-    *(unsigned int *)((unsigned char *)dest + 0x1B4) = *(unsigned int *)((unsigned char *)src + 0x4);
-    *(unsigned int *)((unsigned char *)dest + 0x1B8) = *(unsigned int *)((unsigned char *)src + 0x8);
-    *(unsigned int *)((unsigned char *)dest + 0x1BC) = *(unsigned int *)((unsigned char *)src + 0xC);
-    mode = *(unsigned short *)((unsigned char *)src + 2);
-    switch (mode) {
+/* Point an AX voice at a new sample: latch the 16-byte address block of `addr`
+ * into the voice's address buffer, reset its ADPCM coefficient history and, when
+ * the sample is ADPCM or 16-bit PCM, clear the coefficient block (seeding the
+ * matching predictor/history word), then flag the voice for a format update.
+ * Runs with interrupts disabled because the DSP reads these blocks. */
+void AXSetVoiceSampleAddress(void *voice, void *addr) {
+    int level;
+    unsigned short format;
+    level = OSDisableInterrupts();
+    *(unsigned int *)((unsigned char *)voice + 0x1B0) = *(unsigned int *)((unsigned char *)addr + 0x0);
+    *(unsigned int *)((unsigned char *)voice + 0x1B4) = *(unsigned int *)((unsigned char *)addr + 0x4);
+    *(unsigned int *)((unsigned char *)voice + 0x1B8) = *(unsigned int *)((unsigned char *)addr + 0x8);
+    *(unsigned int *)((unsigned char *)voice + 0x1BC) = *(unsigned int *)((unsigned char *)addr + 0xC);
+    format = *(unsigned short *)((unsigned char *)addr + 2);
+    switch (format) {
     case 0:
         break;
-    case 10:
-        *(unsigned int *)((unsigned char *)dest + 0x1C0) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1C4) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1C8) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1CC) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1D0) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1D4) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1D8) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1DC) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1E0) = 0x08000000;
-        *(unsigned int *)((unsigned char *)dest + 0x1E4) = 0;
+    case AX_SAMPLE_FORMAT_ADPCM:
+        *(unsigned int *)((unsigned char *)voice + 0x1C0) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1C4) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1C8) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1CC) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1D0) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1D4) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1D8) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1DC) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1E0) = 0x08000000;
+        *(unsigned int *)((unsigned char *)voice + 0x1E4) = 0;
         break;
-    case 25:
-        *(unsigned int *)((unsigned char *)dest + 0x1C0) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1C4) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1C8) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1CC) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1D0) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1D4) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1D8) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1DC) = 0;
-        *(unsigned int *)((unsigned char *)dest + 0x1E0) = 0x01000000;
-        *(unsigned int *)((unsigned char *)dest + 0x1E4) = 0;
+    case AX_SAMPLE_FORMAT_PCM_S16:
+        *(unsigned int *)((unsigned char *)voice + 0x1C0) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1C4) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1C8) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1CC) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1D0) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1D4) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1D8) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1DC) = 0;
+        *(unsigned int *)((unsigned char *)voice + 0x1E0) = 0x01000000;
+        *(unsigned int *)((unsigned char *)voice + 0x1E4) = 0;
         break;
     }
-    *(unsigned int *)((unsigned char *)dest + 0x1C) = (*(unsigned int *)((unsigned char *)dest + 0x1C) & 0xFFFF0FFF) | 0x10000 | 0x800;
-    OSRestoreInterrupts(savedInterrupts);
+    *(unsigned int *)((unsigned char *)voice + 0x1C) = (*(unsigned int *)((unsigned char *)voice + 0x1C) & 0xFFFF0FFF) | 0x10000 | 0x800;
+    OSRestoreInterrupts(level);
 }
 
 void fn_80033918(void *arg0, void *arg1) {
