@@ -1448,22 +1448,20 @@ extern void releaseValueFile(void);
  * getQuietValueFile, and prepend an 8-byte node holding that owner to the global
  * owner list gResourceOwnerList; free the node and owner if parsing produced nothing. */
 extern "C" void registerResourceOwner(const char *format, ...) {
-#define sOwnerList gResourceOwnerList
-#define kClassFilePool gClassFilePool
     char buffer[0x100];
     void *node;
     void *parsed;
     va_list args;
     va_start(args, format);
     vsprintf(buffer, format, args);
-    node = operatorNew(8, kClassFilePool);
+    node = operatorNew(8, gClassFilePool);
     if (node != 0) {
         *(void * volatile *)node = getQuietValueFile((void *)buffer);
     }
     parsed = *(void * volatile *)node;
     if (parsed != 0) {
-        *(void **)((u8 *)node + 4) = sOwnerList;
-        sOwnerList = node;
+        *(void **)((u8 *)node + 4) = gResourceOwnerList;
+        gResourceOwnerList = node;
     } else if (node != 0) {
         if (parsed != 0) {
             releaseValueFile(parsed);
@@ -1471,8 +1469,6 @@ extern "C" void registerResourceOwner(const char *format, ...) {
         *(void * volatile *)node = 0;
         ((void (*)(void *))fn_80128668)(node);
     }
-#undef kClassFilePool
-#undef sOwnerList
 }
 
 __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
