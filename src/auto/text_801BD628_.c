@@ -9,7 +9,7 @@ static inline void Vec801BD_Copy(Vec801BD *dst, const Vec801BD *src) {
 typedef struct { float x, y, z, w; } V4_801BDA74;
 extern float lbl_80562844;
 __declspec(section ".sdata") extern char csListTag[];
-__declspec(section ".sdata") extern char lbl_8055A92C[];
+__declspec(section ".sdata") extern char ccListTag[];
 __declspec(section ".sdata") extern char lbl_8055A934[];
 __declspec(section ".sdata") extern char lbl_8055A93C[];
 extern float lbl_80562848;
@@ -47,7 +47,7 @@ int fn_801BD628(float *arg0) {
 void initializeVehiclePools(int count) {
     extern int lbl_8055E78C, lbl_8055E790, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A0, lbl_8055E7A4;
     extern signed char lbl_8055E7A8;
-    extern char massListTag[], csListTag[], lbl_8055A92C[], lbl_8055A934[], lbl_8055A93C[];
+    extern char massListTag[], csListTag[], ccListTag[], lbl_8055A934[], lbl_8055A93C[];
     extern void massListElementCtor(void), csListElementCtor(void), ccListElementCtor(void);
     extern void *operatorNewArray(int, const char *);
     extern void *constructNewArray(void *, void (*)(void), int, int, int);
@@ -64,7 +64,7 @@ void initializeVehiclePools(int count) {
     memory = operatorNewArray(poolCount * 0x1F0 + 0x10, csListTag);
     lbl_8055E798 = (int)constructNewArray(memory, csListElementCtor, 0, 0x1F0, poolCount);
     poolCount = lbl_8055E790;
-    memory = operatorNewArray(poolCount * 0x190 + 0x10, lbl_8055A92C);
+    memory = operatorNewArray(poolCount * 0x190 + 0x10, ccListTag);
     lbl_8055E79C = (int)constructNewArray(memory, ccListElementCtor, 0, 0x190, poolCount);
     /* Allocate cx/alist buffers and set initialized flag (lbl_8055E7A8) */
     lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, lbl_8055A934);
@@ -896,6 +896,6 @@ extern int lbl_8055E7A4;
 extern signed char lbl_8055E7A8;
 extern char massListTag[];
 extern char csListTag[];
-extern char lbl_8055A92C[];
+extern char ccListTag[];
 extern char lbl_8055A934[];
 extern char lbl_8055A93C[];
