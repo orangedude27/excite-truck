@@ -21720,7 +21720,7 @@ done:
     return;
 }
 
-extern "C" void fn_800D1C18(void) {
+extern "C" void remoteSpkRetrySpeakerPlay(void) {
     /* Retry-alarm handler: re-issue the speaker play command (WPAD_SPEAKER_PLAY)
      * for the slot stored as the alarm's user data, answered by RemoteSpk_handleAction. */
     void *speakerSlot = OSGetAlarmUserData();
@@ -21729,7 +21729,7 @@ extern "C" void fn_800D1C18(void) {
 
 extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
     /* Home button RemoteSpk callback: action 0 enables entry flag 0x62, -1 clears it,
-       -2 rearms the per-entry OSAlarm to re-dispatch via fn_800D1C18. */
+       -2 rearms the per-entry OSAlarm to re-dispatch via remoteSpkRetrySpeakerPlay. */
     u8 *remoteSpkTable = (u8 *)lbl_8055DDB0;
 
     if (remoteSpkTable == 0) {
@@ -21754,7 +21754,7 @@ extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
         u32 ticks = *(volatile u32 *)0x800000F8;
         u32 delay = ((ticks >> 2) / 1000U) * 0x32U;
         ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(
-            (OSAlarm *)alarm, 0x10624DD3, 0, delay, (OSAlarmHandler)fn_800D1C18);
+            (OSAlarm *)alarm, 0x10624DD3, 0, delay, (OSAlarmHandler)remoteSpkRetrySpeakerPlay);
         break;
     }
     default:
