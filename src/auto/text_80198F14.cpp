@@ -157,7 +157,7 @@ extern "C" s32 fn_801CFEAC(void*);
 extern s32 lbl_803336EC[];
 extern "C" void updateShapeTransform(void*);
 extern "C" void runVehicleSoeventInstance(void);
-extern "C" void fn_801D0738(void*, void*, void*, void*);
+extern "C" void notifySoeventListeners(void*, void*, void*, void*);
 #pragma push
 #pragma small_data off
 extern char lbl_803336F8[];
@@ -6210,12 +6210,12 @@ void fn_801A49FC(s32 solid) {
 /* Sound-event trigger hit by a vehicle: when the trigger instance is active
  * (+0x40), runs its sound event (runVehicleSoeventInstance = SoeventTrigger_Update, which
  * takes instance/position/object straight from r3-r5) and, if it has
- * listeners (+0x48), tells them too (fn_801D0738). */
+ * listeners (+0x48), tells them too (notifySoeventListeners). */
 extern "C" void fn_801A4A10(s32 instance, s32 position, s32 object, s32 extra) {
     if (*(u8*)((u8*)instance + 0x40) != 0) {
         runVehicleSoeventInstance();
         if (*(s32*)((u8*)instance + 0x48) != 0) {
-            fn_801D0738((void*)instance, (void*)position, (void*)object, (void*)extra);
+            notifySoeventListeners((void*)instance, (void*)position, (void*)object, (void*)extra);
         }
     }
 }

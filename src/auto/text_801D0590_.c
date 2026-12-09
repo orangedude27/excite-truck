@@ -125,7 +125,7 @@ extern "C" void fn_801D06C4(void *listener) {
  * tags that carry soevents get through; fn_801A4A10 calls this right after
  * runVehicleSoeventInstance has run the event's class record, and only when the instance
  * has a second handler (+0x48).  The truck's position is not passed on. */
-extern "C" void fn_801D0738(void *instance, Vec *position, VehicleObject *object,
+extern "C" void notifySoeventListeners(void *instance, Vec *position, VehicleObject *object,
                             void *extra) {
     struct Listener {
         virtual void f0();

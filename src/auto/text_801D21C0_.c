@@ -478,7 +478,7 @@ typedef struct SoeventInstance {
     /* 0x3C */ void *owner;
     /* 0x40 */ u8 active;       /* fn_801A4868 clears it and posts the change */
     /* 0x41 */ u8 pad41[7];
-    /* 0x48 */ s32 extra;       /* second handler, run by fn_801D0738 */
+    /* 0x48 */ s32 extra;       /* second handler, run by notifySoeventListeners */
 } SoeventInstance;
 
 /* One spawn slot of a class' first group (fn_801D2C70 takes a free one). */
