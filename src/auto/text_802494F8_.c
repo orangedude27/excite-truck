@@ -1852,26 +1852,26 @@ extern "C" void refreshSelectedContestAlt(void *self) {
     /* contest selector: vtable+0x38 = getSelection(&eventId, &contestIndex) */
     class Selector : public Base {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual void v7();
-        virtual void v8();
-        virtual void v9();
-        virtual void v10();
-        virtual void v11();
+        virtual void pad0();
+        virtual void pad1();
+        virtual void pad2();
+        virtual void pad3();
+        virtual void pad4();
+        virtual void pad5();
+        virtual void pad6();
+        virtual void pad7();
+        virtual void pad8();
+        virtual void pad9();
+        virtual void pad10();
+        virtual void pad11();
         virtual void getSelection(s32 *eventId, s32 *contestIndex);
     };
     /* contest record's parameter block: vtable+0x14 = get(name) -> string value */
     class Params {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
+        virtual void pad0();
+        virtual void pad1();
+        virtual void pad2();
         virtual char *get(const char *name);
     };
     s32 contestIndex, eventId;
