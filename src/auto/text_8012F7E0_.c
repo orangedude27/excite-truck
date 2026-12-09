@@ -3,17 +3,17 @@
 
 /* The game's base64 alphabet is "abcdefghijklmnopqrstuvwxyz"
  * "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,." (lbl_8032AFE0, 64 characters).
- * fn_8012F7E0 builds the reverse table once and hands out the 6-bit value of
+ * base64CharValue builds the reverse table once and hands out the 6-bit value of
  * a character, 0xFF for one the alphabet does not hold. */
 extern unsigned char lbl_805599E8;          /* set until the table is built */
 extern unsigned char lbl_80422F40[];        /* character -> 6-bit value */
 extern signed char lbl_8032AFE0[];          /* the alphabet itself */
 extern int memset(void *, int, unsigned int);
-/* fn_8012F7E0: the 6-bit value of a base64 character, building the reverse of
+/* base64CharValue: the 6-bit value of a base64 character, building the reverse of
  * the alphabet above on the first call. */
 #pragma scheduling invalid_target
 #pragma dont_inline on
-unsigned char fn_8012F7E0(signed char arg0) {
+unsigned char base64CharValue(signed char arg0) {
     int i;
     if (read_flag(&lbl_805599E8) != 0) {
         lbl_805599E8 = 0;
@@ -27,7 +27,7 @@ unsigned char fn_8012F7E0(signed char arg0) {
 
 /* Decodes one block of four base64 characters into the 24 bits they hold, six
  * bits to a character; returns 0xFF000000 if the block holds a character the
- * alphabet does not (fn_8012F7E0 answers 0xFF for those). */
+ * alphabet does not (base64CharValue answers 0xFF for those). */
 int decodeBase64Block(unsigned char *block) {
     unsigned char *p = block;
     int bits = 0;
@@ -35,7 +35,7 @@ int decodeBase64Block(unsigned char *block) {
     do {
         unsigned char value;
         bits <<= 6;
-        value = fn_8012F7E0((signed char)*p);
+        value = base64CharValue((signed char)*p);
         if (!(value & 0xC0)) {
             bits |= value;
         } else {
