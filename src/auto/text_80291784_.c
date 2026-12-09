@@ -441,33 +441,37 @@ extern int kFlareValFile;
 __declspec(section ".data") extern int kFlareValFile;
 #pragma cplusplus on
 #pragma scheduling invalid_target
+/* Enable the lens-flare system only when the weather state is clear (precip
+ * type 0 and the flag at +4 == 0), caching the result in gLensFlareActive.
+ * When active: load the "flare.val" config; if its "sun" query exposes a
+ * manager (f2 != 0) use it to populate gFlareTable, otherwise reset the
+ * table's entry count at +0x120 to 0; then set up the sun flare. */
 extern "C" void initLensFlareSystem(void) {
-    void *state;
-    void *object;
+    void *weather;
+    void *config;
     int enabled;
     unsigned char active;
 
-    /* Query the "sun" property from flare.val config and cache it when the global state allows. */
-    state = getWeatherState();
+    weather = getWeatherState();
     active = 0;
     enabled = 0;
-    if (*((unsigned char *)state + 4) == 0 && *((int *)state) == 0)
+    if (*((unsigned char *)weather + 4) == 0 && *((int *)weather) == 0)
         enabled = 1;
     if (enabled != 0)
         active = 1;
     gLensFlareActive = active;
 
     if (active != 0) {
-        object = getQuietValueFile(&kFlareValFile);
-        if (object != 0) {
-            if (((QueryObject_80292114 *)object)->f2(&gSunQueryKey) != 0) {
-                int value = ((QueryObject_80292114 *)object)->f0(&gSunQueryKey);
-                ((int (*)(void *, void *))populateFlareTable)(&gFlareTable, (void *)value);
+        config = getQuietValueFile(&kFlareValFile);
+        if (config != 0) {
+            if (((QueryObject_80292114 *)config)->f2(&gSunQueryKey) != 0) {
+                int manager = ((QueryObject_80292114 *)config)->f0(&gSunQueryKey);
+                ((int (*)(void *, void *))populateFlareTable)(&gFlareTable, (void *)manager);
             }
-            releaseValueFile(object);
+            releaseValueFile(config);
         } else {
-            int *p = (int *)((char *)&gFlareTable + 0x120);
-            *p = 0;
+            int *entryCount = (int *)((char *)&gFlareTable + 0x120);
+            *entryCount = 0;
         }
         setupSunFlare();
     }
