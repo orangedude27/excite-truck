@@ -328,7 +328,7 @@ extern void fn_802390B4(void *, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80340B2C[];
-void fn_80239784(void *anim, s32 animName) {
+void loadSw2Animation(void *anim, s32 animName) {
     s32 byteOffset;
     s32 entryIndex;
     u8 *swfData;

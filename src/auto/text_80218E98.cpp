@@ -555,7 +555,7 @@ extern "C" void fn_8023967C(s32, s32);
 extern "C" s32 fn_80128668(void *);
 extern "C" s32 operatorNew(s32, const char *);
 extern "C" s32 fn_8023964C(void);
-extern "C" void fn_80239784(s32, void *);
+extern "C" void loadSw2Animation(s32, void *);
 extern char lbl_8033DDA4[];
 extern char lbl_8033DE28[];
 extern char lbl_8033DCDC[];
@@ -9092,7 +9092,7 @@ extern "C" void *fn_80228418(void *p, void *q, s32 a) {
         *(s32 *)((u8 *)p + 0x244) = r;
         *(u8 *)((u8 *)p + 0x248) = 1;
     }
-    fn_80239784(*(s32 *)((u8 *)p + 0x244), (u8 *)q + 0x40);
+    loadSw2Animation(*(s32 *)((u8 *)p + 0x244), (u8 *)q + 0x40);
     return p;
 }
 
