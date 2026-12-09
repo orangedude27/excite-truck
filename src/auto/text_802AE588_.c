@@ -35,7 +35,7 @@ extern void fn_802DBECC(void);
 extern void fn_802B2D94(int);
 extern void fn_802B4E30(void);
 extern char lbl_8055F980;
-extern char lbl_8055F984[4];
+extern char gWaveTableWorkspace[4];
 extern int lbl_8055F988;
 extern float lbl_80564B38;
 extern int lbl_804BDFF0[8];
@@ -137,7 +137,7 @@ void fn_802AE5E0(int arg0) {
         offsetPtr++;
         bucket *= 2;
     }
-    *(int *)lbl_8055F984 = operatorNewArray(totalSize * 2, &lbl_8055CD7C);
+    *(int *)gWaveTableWorkspace = operatorNewArray(totalSize * 2, &lbl_8055CD7C);
 }
 #pragma scheduling on
 extern void fn_802AE64C(void *);
@@ -167,10 +167,10 @@ extern int gActiveMaterialSet;
 extern char lbl_8034A048[];
 extern char lbl_8034A064[];
 /* Release the wave-table workspace buffer: pass fn_802AE64C the address of the
- * global slot lbl_8055F984 that holds the buffer base (allocated by
+ * global slot gWaveTableWorkspace that holds the buffer base (allocated by
  * fn_802AE5E0), so it frees the buffer and zeroes the slot.  Called from the
  * subsystem shutdown sequence in fn_802AE9D0. */
-void fn_802AE644(void) { fn_802AE64C(lbl_8055F984); }
+void fn_802AE644(void) { fn_802AE64C(gWaveTableWorkspace); }
 
 /* If the object holds a buffer pointer at offset 0, free it and clear the field. */
 void fn_802AE64C(void *arg0) {
@@ -253,9 +253,9 @@ void fn_802AE774(void) {
 }
 #pragma scheduling on
 /* Nonzero when the wave-table workspace buffer has been allocated
-   (lbl_8055F984 holds its base pointer). */
+   (gWaveTableWorkspace holds its base pointer). */
 int isWaveTableWorkspaceReady(void) {
-    return *(int *)lbl_8055F984 != 0;
+    return *(int *)gWaveTableWorkspace != 0;
 }
   #pragma dont_inline reset
   
@@ -730,7 +730,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     DrawList_getViewParams(&sp1C, workspace + 0x7C8 + 0x40, workspace + 0x7C8 + 0x44, &sp1C, temp_r7_2, temp_f1_2);
     sp18 = playAreaHalfExtent;
     temp_r6_2 = (*(u32 *)&(sp18) >> 0x17U) & 0x7F;
-    temp_r14_2 = *(s32 *)lbl_8055F984 + (*(s32 *)(workspace + 0x708 + ((temp_r6_2 + 1) * 4)) * 2);
+    temp_r14_2 = *(s32 *)gWaveTableWorkspace + (*(s32 *)(workspace + 0x708 + ((temp_r6_2 + 1) * 4)) * 2);
     memset((u8 *)temp_r14_2, -1, 0x2008);
     temp_f22 = lbl_80564B80;
     temp_r3_4 = *(s32 *)((u8 *)(workspace) + (0)) * 0x1C;
@@ -1212,7 +1212,7 @@ void fn_802AFEA4(int *list, short size) {
 }
 
 /* Compute a bucketed slot from the count: uses the float exponent for counts >= 2
- * to index lbl_804BDFF0, offsets from the base in lbl_8055F984, fills (count+1)*8
+ * to index lbl_804BDFF0, offsets from the base in gWaveTableWorkspace, fills (count+1)*8
  * bytes with 0xFF, and returns the slot pointer. */
 int fn_802AFEC0(int count) {
     float countAsFloat;
@@ -1224,7 +1224,7 @@ int fn_802AFEC0(int count) {
     } else {
         bucketIndex = 0;
     }
-    slotPtr = *(int *)lbl_8055F984 + lbl_804BDFF0[bucketIndex] * 2;
+    slotPtr = *(int *)gWaveTableWorkspace + lbl_804BDFF0[bucketIndex] * 2;
     memset((void *)slotPtr, -1, (count + 1) * 8);
     return slotPtr;
 }
