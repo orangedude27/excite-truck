@@ -47,7 +47,7 @@ struct TreeClass {
     u8 pad29[3];       /* 0x29 */
     f32 dropHeight;    /* 0x2C how far above the tree its drops spawn */
     void *modelObject; /* 0x30 the level's tree object */
-    void **drops;      /* 0x34 the drop models, added by fn_802C1F8C */
+    void **drops;      /* 0x34 the drop models, added by addDropModelToTreeClass */
     int dropCount;     /* 0x38 how many the model asks for */
     int dropsAdded;    /* 0x3C how many have been added */
     int eventId[8];    /* 0x40 "efx_event_id%d" per slot, -1 when it has none */
@@ -587,7 +587,7 @@ struct TreeClass {
     u8 pad29[3];       /* 0x29 */
     f32 dropHeight;    /* 0x2C how far above the tree its drops spawn */
     void *modelObject; /* 0x30 the level's tree object */
-    void **drops;      /* 0x34 the drop models, added by fn_802C1F8C */
+    void **drops;      /* 0x34 the drop models, added by addDropModelToTreeClass */
     int dropCount;     /* 0x38 how many the model asks for */
     int dropsAdded;    /* 0x3C how many have been added */
     int eventId[8];    /* 0x40 "efx_event_id%d" per slot, -1 when it has none */
