@@ -1176,6 +1176,8 @@ SoundArchivePlayer::StrmDataLoadTask::StrmDataLoadTask(void* addr, u32 size, s32
     mBlockHeaderOffset(blockHeaderOffset),
     mNeedUpdateAdpcmLoop(needUpdateAdpcmLoop),
     mMutex(mutex) {
+    /* Construct a stream-data load task and check that the buffer address/size are 32-byte
+       aligned and the offset is 4-byte aligned. */
     NW4HBMAssertAligned_Line(1890, addr, 32);
     NW4HBMAssertAligned_Line(1891, size, 32);
     NW4HBMAssertAligned_Line(1892, offset, 4);
