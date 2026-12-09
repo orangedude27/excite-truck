@@ -1984,11 +1984,11 @@ void applyTimelineTimeOffset(void) {
      * truncateToTwoDecimals, re-sort the timeline, and close the text field. */
     if (sTimelineEntryCount > 0) {
         deltaTime = (f32)atof(consoleLine);
-        entryIndex = lbl_8055E828;
+        entryIndex = sTimelineSelection;
         entryOffset = entryIndex * 0x30C;
         entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset);
-        if (deltaTime + entryTime < lbl_80562970) {
-            sprintf(sDebugConsoleLine, lbl_80336F0C);
+        if (deltaTime + entryTime < FLOAT_ZERO) {
+            sprintf(sDebugConsoleLine, STR_INVALID_TIME);
         } else {
             while (entryIndex < sTimelineEntryCount) {
                 entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset);
