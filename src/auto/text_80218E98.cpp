@@ -2451,28 +2451,34 @@ extern "C" void fn_8021BEBC(void *widget) {
 }
 
 extern "C" char lbl_8033EEDC[];
-extern "C" void *initSelectorWidget(void *object, s32 x, s32 y, void *callback, s32 param4, s32 param5, s32 param6, s32 param7) {
-    /* Initialize a UI/widget object, attach callback-provided data, and cache its computed id. */
-    struct Callback {
+extern "C" void *initSelectorWidget(void *widget, s32 x, s32 y, void *selector, s32 style,
+                                    s32 bound0, s32 bound1, s32 boundY) {
+    /* Constructor of the two-mark selector widget (drawn by updateSelectorWidget,
+       keys handled by SelectorWidget_handleKey): build the base menu-text widget,
+       install the selector object (+0x2A4) and this class' vtable, cache the two
+       mark positions (+0x2B0/+0x2B4) and their shared vertical (+0x2B8), pull the
+       selector's initial text through GetData and register it for watching, refresh
+       the layout, and cache the widget's grid cell (packCellId(x, y)) at +0x2AC. */
+    struct SelectorData {
         virtual void v0();
         virtual void GetData(s32 *outData, s32 *outSize);
     };
     s32 data;
     s32 size;
 
-    fn_80219568(object, x, y, 0, param4, 0, 0, param7);
-    *(void **)((u8 *)object + 0x2A4) = callback;
-    *(void **)object = lbl_8033EEDC;
-    *(s32 *)((u8 *)object + 0x2B0) = param5;
-    *(s32 *)((u8 *)object + 0x2B4) = param6;
-    *(s32 *)((u8 *)object + 0x2B8) = param7;
-    ((Callback *)callback)->GetData(&data, &size);
+    fn_80219568(widget, x, y, 0, style, 0, 0, boundY);
+    *(void **)((u8 *)widget + 0x2A4) = selector;
+    *(void **)widget = lbl_8033EEDC;
+    *(s32 *)((u8 *)widget + 0x2B0) = bound0;
+    *(s32 *)((u8 *)widget + 0x2B4) = bound1;
+    *(s32 *)((u8 *)widget + 0x2B8) = boundY;
+    ((SelectorData *)selector)->GetData(&data, &size);
     if (size > 0)
-        fn_80219440(object, 0, (void *)data, size);
-    refreshSelectorWidget(object);
-    *(s32 *)((u8 *)object + 0x2A8) = 0;
-    *(s32 *)((u8 *)object + 0x2AC) = packCellId(x, y);
-    return object;
+        fn_80219440(widget, 0, (void *)data, size);
+    refreshSelectorWidget(widget);
+    *(s32 *)((u8 *)widget + 0x2A8) = 0;
+    *(s32 *)((u8 *)widget + 0x2AC) = packCellId(x, y);
+    return widget;
 }
 
 extern "C" s32 fn_80129BC4(void);
