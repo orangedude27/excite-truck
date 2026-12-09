@@ -739,18 +739,16 @@ test:
 }
 
 void initContestEntryList(void) {
-    /* Initialize runtime state: read a base value via getCurrentIdentSlot and register
-       it (value+0xC) with LoadIntOptionValue using lbl_8055A0B0/lbl_8055A0B8, clear
-       flags, run buildContestEntries, cache the first item/id from the list at
-       sItemRegistry (or clear if count <= 1), then iterate all list items and
-       invoke virtual slot1() on each. */
-    s32 offset;
-    s32 i;
-    s32 value;
-    void *item;
-    value = getCurrentIdentSlot();
+    /* Build the contest entry list for the current ident: load an option
+       value, append entries via buildContestEntries, cache the first entry
+       and selection state, then run slot1() on every registered entry. */
+    s32 byteOffset;
+    s32 index;
+    s32 identSlot;
+    void *entry;
+    identSlot = getCurrentIdentSlot();
     lbl_8055A0B8 = 1;
-    LoadIntOptionValue(value + 0xC, lbl_8055A0B0, &lbl_8055A0B8);
+    LoadIntOptionValue(identSlot + 0xC, lbl_8055A0B0, &lbl_8055A0B8);
     lbl_8055E2DC = 0;
     lbl_8055A0B4 = lbl_8055A0B8;
     lbl_8055E2DD = 0;
@@ -762,10 +760,10 @@ void initContestEntryList(void) {
         lbl_8055E300 = 0;
         lbl_8055E304 = -1;
     }
-    i = 0;
-    offset = 0;
-    while (i < *(s32 *)(sItemRegistry + 4)) {
-        item = *(void **)(*(s32 *)sItemRegistry + offset);
+    index = 0;
+    byteOffset = 0;
+    while (index < *(s32 *)(sItemRegistry + 4)) {
+        entry = *(void **)(*(s32 *)sItemRegistry + byteOffset);
 #pragma cplusplus on
         struct Interface {
             virtual void slot0();
@@ -773,10 +771,10 @@ void initContestEntryList(void) {
             virtual void slot2();
             virtual void slot3();
         };
-        ((struct Interface *)item)->slot1();
+        ((struct Interface *)entry)->slot1();
 #pragma cplusplus reset
-        offset += 4;
-        i++;
+        byteOffset += 4;
+        index++;
     }
 }
 
