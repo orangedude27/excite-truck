@@ -81,7 +81,7 @@ void fn_80204018(void *typeDef, void *params) {
 }
 
 /* Terrain/solid module's stage-init hook: empty in this build.  The
- * SolBuilder/StaticGOB subsystem init (fn_801F9E04) calls it last, once its
+ * SolBuilder/StaticGOB subsystem init (initStaticGobSubsystem) calls it last, once its
  * "race.res/obstacle.val" / "%s.trk/obstacle.val" / "tree.class.val" resource
  * names are logged, its 4-byte "SolBuilder" handle is allocated and its
  * GOB-flag event handler (fn_801F9CF8, event 0xC) is registered, handing it the

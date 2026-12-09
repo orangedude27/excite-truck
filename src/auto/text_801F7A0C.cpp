@@ -1841,7 +1841,7 @@ extern "C" void buildStaticGobTable(void) {
 #pragma pop
 
 /* EventSetStaticGobActive - event-handler registry (src/game/world/event.c) callback for
- * event type 0xC, registered by fn_801F9E04.  The script hands over a payload record;
+ * event type 0xC, registered by initStaticGobSubsystem.  The script hands over a payload record;
  * binary-search the GOB id table buildStaticGobTable built for the GOB id it names and, on a hit,
  * write the record's byte into that GOB's +0x40 active flag (fn_801FA6B8 only draws a GOB
  * with the flag set, and fn_801FA1D4 starts every GOB with it set).  Always reports the
@@ -1894,7 +1894,7 @@ extern "C" s32 fn_801F9D70(void *arg0) {
 extern "C" void Event_RegisterHandler(void *, s32);
 extern "C" void fn_8020401C(void);
 __declspec(section ".sdata") extern const char lbl_8055B390[];
-extern "C" void fn_801F9E04(void *context) {
+extern "C" void initStaticGobSubsystem(void *context) {
     /* Initializes global subsystem state, logs setup strings, allocates a small handle slot, and registers callbacks. */
     extern s32 lbl_8055EC64;
     extern void *lbl_8055EC68;
