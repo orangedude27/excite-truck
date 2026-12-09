@@ -604,7 +604,7 @@ char *findObjectProvider(long id) {
 }
 
 #pragma cplusplus on
-extern "C" void *lbl_8055E454;
+extern "C" void *currentModeObject;
 extern "C" void setObjectBlockSize(void *, int);
 extern "C" long Abend_Panic(const char *, long, ...);
 #pragma cplusplus on
@@ -622,7 +622,7 @@ extern "C" long Abend_Panic(const char *, long, ...);
     void **object;
     object = 0;
     errorMessages = jumptable_803318F8;
-    lbl_8055E454 = dataBlock;
+    currentModeObject = dataBlock;
     provider = (struct Provider *)findObjectProvider(*dataBlock);
     if (provider != 0) {
         if (provider->create != 0) {
@@ -639,7 +639,7 @@ extern "C" long Abend_Panic(const char *, long, ...);
     } else {
         Abend_Panic(errorMessages + 0x134, (long)fourCCToString(*dataBlock));
     }
-    lbl_8055E454 = 0;
+    currentModeObject = 0;
     return object;
 }
 #pragma cplusplus off
@@ -1380,12 +1380,12 @@ void fn_801792F4(void) {
     fn_801E21B4();
 }
 
-extern void *lbl_8055E454;
+extern void *currentModeObject;
 void* fn_801792F8(void) {
-    /* lbl_8055E454 points at the current mode/request data object while it is
+    /* currentModeObject points at the current mode/request data object while it is
      * being set up (stored by createStreamObject, then cleared); callers read its mode
      * id and flags at +0x50/+0xD8. */
-    #define sCurrentModeObject lbl_8055E454
+    #define sCurrentModeObject currentModeObject
     return sCurrentModeObject;
     #undef sCurrentModeObject
 }
