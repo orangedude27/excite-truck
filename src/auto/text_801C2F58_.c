@@ -71,7 +71,7 @@ extern f32 lbl_8055E860;
 extern f32 lbl_805629B4;
 extern char lbl_8055AA4C[6];
 extern char lbl_80336B00[];
-extern f32 lbl_805629D4;
+extern f32 sTimelineTimeScale;
 extern s32 lbl_80562954, lbl_80562958, lbl_8056295C, lbl_80562960;
 __declspec(section ".sdata") extern char lbl_8055AB00[], lbl_8055AB08[];
 extern void fn_801C8420(void);
@@ -2241,7 +2241,7 @@ void fn_801C7BA0(void) {
 
 #pragma opt_propagation off
 void fn_801C7C04(void) {
-    extern f32 lbl_805629D4, lbl_8055E84C;
+    extern f32 sTimelineTimeScale, lbl_8055E84C;
     extern char lbl_80336F4C[], lbl_80336F88[];
     extern double fn_8002EFB0(f32, f32);
     char *base = (char *)&lbl_80437D88;
@@ -2250,7 +2250,7 @@ void fn_801C7C04(void) {
     f32 a[2], b[2], c[2], d[2], e[2], f[2], g[2], h[2], i[2];
     f32 *q, *p;
     f32 len, scale;
-    lbl_8055E84C = lbl_805629D4 * (f32)atof(base + 0x368);
+    lbl_8055E84C = sTimelineTimeScale * (f32)atof(base + 0x368);
     fn_801C957C(0);
     obj = fn_801C3C80();
     *(s32 *)(obj + 8) = 4;
@@ -2478,7 +2478,7 @@ void fn_801C8298(void) {
 
 void fn_801C82E0(void) {
     extern char lbl_80336FC4[];
-    extern f32 lbl_805629D4;
+    extern f32 sTimelineTimeScale;
     extern f32 lbl_8055E85C;
     extern f32 lbl_8055E860;
     extern f32 lbl_8055E858;
@@ -2486,7 +2486,7 @@ void fn_801C82E0(void) {
     Unk_80437D88 *base = &lbl_80437D88;
     void *obj;
     f32 value = (f32)atof((char *)base + 0x368);
-    lbl_8055E858 = lbl_805629D4 * value;
+    lbl_8055E858 = sTimelineTimeScale * value;
     /* Create an AI-think interlude command entry, fill its fields, sort entries, and reset interlude state. */
     obj = fn_801C3C80();
     *(s32 *)((char *)obj + 8) = 5;
@@ -3705,7 +3705,7 @@ extern "C" void drawEntryDetails(void *entry, s32 x, s32 y, s32 lineHeight) {
         sprintf(buf, base + 0xDA8, record + 0x110);
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         y += lineHeight;
-        sprintf(buf, base + 0xDB4, *(f32 *)(record + 0x214) / lbl_805629D4);
+        sprintf(buf, base + 0xDB4, *(f32 *)(record + 0x214) / sTimelineTimeScale);
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         break;
     case 5:
@@ -3718,7 +3718,7 @@ extern "C" void drawEntryDetails(void *entry, s32 x, s32 y, s32 lineHeight) {
         sprintf(buf, base + 0xDA8, record + 0x110);
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         y += lineHeight;
-        sprintf(buf, base + 0xDB4, *(f32 *)(record + 0x218) / lbl_805629D4);
+        sprintf(buf, base + 0xDB4, *(f32 *)(record + 0x218) / sTimelineTimeScale);
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         break;
     case 6:
