@@ -11,7 +11,7 @@ public:
     virtual void unused1();
     virtual int isAvailable(int);
 };
-#define Fn801D3610Interface PhobConfigStore /* temporary alias while the use site is updated */
+
 
 /* Config object that supplies the named values of a mut_phob physics object. */
 class PhobConfigSource {
