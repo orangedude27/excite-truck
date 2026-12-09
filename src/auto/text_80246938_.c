@@ -1292,8 +1292,7 @@ void startLogoMover(void)
   register s32 zero = 0;
   register s32 one;
   register struct Object *objectPtr;
-  s32 vtableAddr;
-  s32 lblAddr;
+  register s32 itemVt;
   textPtr[5] = zero;
   textPtr[0] = (s32) textElementVtable;
   textPtr[8] = 0x1388;
@@ -1303,7 +1302,7 @@ void startLogoMover(void)
   one = 1;
   textPtr[6] = one;
   frame.object.unk14 = zero;
-  frame.object.vtable = lbl_803437E0;
+  frame.object.vtable = (void *) &lbl_803437E0;
   frame.object.unk38 = lbl_80563898 / lbl_8055BEF4;
   frame.object.unk40 = 2;
   frame.object.unk3C = lbl_80563898;
@@ -1318,7 +1317,8 @@ void startLogoMover(void)
   frame.item[2] = (s32) fn_80248398;
   frame.item[3] = zero;
   frame.item[4] = zero;
-  frame.item[5] = (s32) lbl_80343590;
+  itemVt = (s32) lbl_80343590;
+  frame.item[5] = itemVt;
   frame.item[6] = 5;
   objectPtr = &frame.object;
   frame.item[7] = (s32) objectPtr;
@@ -1550,7 +1550,7 @@ float getPictureHeight(s32, s32);
 void drawPicture(s32, s32, float, float, float);
 #pragma push
 #pragma processor 750
-void fn_80248AF0(void *element) {
+void drawScrolledPicture(void *element) {
     /* Position a UI element relative to layout coords, wrapping its local X
      * offset within the element width and placing it with computed Y. */
     float layoutX, layoutY;
