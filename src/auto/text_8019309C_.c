@@ -606,7 +606,7 @@ public:
 }
 #pragma scheduling reset
 #pragma cplusplus reset
-void fn_80193CD4(void *driver) {
+void setDriverPendingAction(void *driver) {
     /* Raise the driver's pending-action flag at +0x2A5 (cleared by fn_80193CE0). */
     *(signed char *)((char *)driver + 0x2A5) = 1;
 }
@@ -984,7 +984,7 @@ extern "C" void fn_80194324(void *arg0) {
 }
 #pragma cplusplus reset
 extern void fn_8018AF04(void *);
-extern void fn_80193CD4(void *);
+extern void setDriverPendingAction(void *);
 extern unsigned int driverActionMode;
 extern float lbl_805621A4;
 extern char sDisabled[];
@@ -1016,7 +1016,7 @@ extern "C" void updateDriverActiveState(void *driver) {
                 ((void (*)(void *, const char *))fn_801945F8)(driver, sDisabled);
             break;
         case 0:
-            fn_80193CD4(driver);
+            setDriverPendingAction(driver);
             break;
         }
         sub = *(void **)((char *)driver + 0x28C);
@@ -1867,7 +1867,7 @@ void fn_801958D8(void *arg0) {
         break;
     case 2:
         if (*(float *)(driver + 0x270) < lbl_80562208)
-            fn_80193CD4(arg0);
+            setDriverPendingAction(arg0);
         break;
     }
 
