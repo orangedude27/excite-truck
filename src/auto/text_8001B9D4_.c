@@ -19,7 +19,7 @@ extern void fn_8001D728(s32, s32);
 extern void *lbl_8055D5D4;
 
 extern u32 packEntryRef(u32, u32, u32);
-extern void fn_8001D298(s32);
+extern void finalizeInContext(s32);
 
 extern void fn_8001C714(void);
 
@@ -379,7 +379,7 @@ void finalizeStatEntry(void *arg0) {
             source = getDriverVehicle(0);
             info = fn_80016BC8(source, 0);
             *(s32 *)((u8 *)*(void **)(self + 0x18) + *(s32 *)(self + 0xC) * 0xC + 0xC) = packEntryRef(*(u32 *)source, *(u32 *)((u8 *)info + 4), *(u8 *)((u8 *)info + 8));
-            fn_8001D298(*(s32 *)arg0);
+            finalizeInContext(*(s32 *)arg0);
         }
     }
     self[0x20] = 0;
@@ -1271,7 +1271,7 @@ extern "C" s32 fn_8001D25C(s32 contestIdx) {
 #pragma cplusplus off
 
 #pragma scheduling on
-void fn_8001D298(s32 contextIndex) {
+void finalizeInContext(s32 contextIndex) {
     /* Save the current context index, switch to contextIndex, run its finalize step,
        then restore the previous context. */
     s32 savedContextIndex;
