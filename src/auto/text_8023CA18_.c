@@ -379,29 +379,30 @@ typedef struct SoundOptions {
     void *widget;        /* 0x38 level (+0x8) and dirty flags (+0x49..+0x4D) */
 } SoundOptions;
 
-/* Refreshes this object's cached field pointers and copies the selected item's name (or "N/A") into its name buffer. */
-void refreshSoundOptionPanel(void *obj) {
-    s32 itemIndex;
-    void *item;
-    registerPanelField(obj, 2, *(s32 *)((u8 *)obj + 0x24), 4);
-    registerPanelField(obj, 0, *(s32 *)((u8 *)obj + 0x18), 4);
-    registerPanelField(obj, 1, *(s32 *)((u8 *)obj + 0x20), 4);
-    registerPanelField(obj, 3, *(s32 *)((u8 *)obj + 0x1c), 4);
-    registerPanelField(obj, 4, *(s32 *)((u8 *)obj + 0x2c), 4);
-    registerPanelField(obj, 5, *(s32 *)((u8 *)obj + 0x30), 4);
-    registerPanelField(obj, 6, *(s32 *)((u8 *)obj + 0x34), 4);
-    itemIndex = **(s32 **)((u8 *)obj + 0x24);
-    if (itemIndex >= 0 && itemIndex < GetMixerDeviceCount()) {
-        item = GetMixerDevice(itemIndex);
+/* Refreshes the panel's registered field pointers and copies the selected sound device's
+   name (or "N/A") into the panel's name buffer. */
+void refreshSoundOptionPanel(SoundOptions *panel) {
+    s32 deviceIndex;
+    void *device;
+    registerPanelField(panel, 2, (s32)panel->deviceIndex, 4);
+    registerPanelField(panel, 0, (s32)panel->effectsVolume, 4);
+    registerPanelField(panel, 1, (s32)panel->speakerMode, 4);
+    registerPanelField(panel, 3, (s32)panel->musicVolume, 4);
+    registerPanelField(panel, 4, (s32)panel->level, 4);
+    registerPanelField(panel, 5, panel->f30, 4);
+    registerPanelField(panel, 6, panel->f34, 4);
+    deviceIndex = *panel->deviceIndex;
+    if (deviceIndex >= 0 && deviceIndex < GetMixerDeviceCount()) {
+        device = GetMixerDevice(deviceIndex);
 #pragma cplusplus on
-        struct ItemView {
+        struct DeviceView {
             virtual void unused();
             virtual const char* getName();
         };
-        strcpy(*(char **)((u8 *)obj + 0x28), ((ItemView*)item)->getName());
+        strcpy(panel->deviceName, ((DeviceView*)device)->getName());
 #pragma cplusplus reset
     } else {
-        strcpy(*(char **)((u8 *)obj + 0x28), (const char*)&lbl_8055BB98);
+        strcpy(panel->deviceName, (const char*)&lbl_8055BB98);
     }
 }
 
