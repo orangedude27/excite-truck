@@ -899,6 +899,8 @@ void AxVoice::VoiceCallback(void* callbackData) {
 }
 
 u32 AxVoice::GetDspAddressBySample(const void* base, u32 samples, Format fmt) {
+    /* Turn a wave-buffer address plus a sample count into the DSP address of that
+     * sample, per voice format: ADPCM nibble math, PCM8 byte-direct, PCM16 half-word. */
     if (base != NULL) {
         base = (const void*)OSCachedToPhysical(base);
     }
