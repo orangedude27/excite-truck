@@ -507,7 +507,7 @@ extern "C" void updateTreeHitSwings(float time)
 extern f32 gRecentTreeHits[16];
 extern f32 lbl_80564E58;
 extern f32 treeCutGroundY;
-extern f32 lbl_80564E74;
+extern f32 treeCutDropY;
 extern void setOwnerFlag(void *, int);
 #pragma push
 #pragma processor 750
@@ -515,7 +515,7 @@ extern void setOwnerFlag(void *, int);
  * gRecentTreeHits (+4, one per 8-byte {index, time} slot) to -1000 so every
  * tree is hit-eligible again, hand all eight queued TreeHitRecords' poses
  * back to their trees (returnTreeHitPose), then walk gTreeList: a tree whose
- * Y (+0x28) is below the cut threshold treeCutGroundY (-2000) has lbl_80564E74
+ * Y (+0x28) is below the cut threshold treeCutGroundY (-2000) has treeCutDropY
  * (-9000) subtracted from its Y and its object header flagged with 1
  * (setOwnerFlag). */
 void updateTreeHits(void) {
@@ -536,7 +536,7 @@ void updateTreeHits(void) {
         record += 0x48;
     } while (slot < 8);
     {
-        register f32 drop = lbl_80564E74;
+        register f32 drop = treeCutDropY;
         register int index = 0;
         register f32 cutY = treeCutGroundY;
         register int byteOffset = 0;
@@ -576,7 +576,7 @@ void fn_802C1A08(void) {}
  *               updateTreeHitSwings swings the tree about the hit axis (time lbl_8055FB38)
  * lbl_80564E50 / lbl_80564E54  0.0f / 1.0f
  * treeCutGroundY  -2000.0f: a tree whose Y is under it has been cut
- * lbl_80564E74  -9000.0f: how far below a cut tree is dropped
+ * treeCutDropY  -9000.0f: how far below a cut tree is dropped
  */
 #ifndef TREEHIT_STRUCTS
 #define TREEHIT_STRUCTS
@@ -700,7 +700,7 @@ extern void fn_801796EC(int, void *, int);
             }
         }
         tree = (struct TreeObject *)*(void **)(base + treeIndex * 4);
-        tree->pos[1] += lbl_80564E74; /* drop it out of the world */
+        tree->pos[1] += treeCutDropY; /* drop it out of the world */
         ((Dispatch *)hit)->setTree(0); /* the hit no longer holds the tree */
         setOwnerFlag((struct TreeObject *)*(void **)(base + treeIndex * 4), 0);
     }
