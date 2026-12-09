@@ -34,7 +34,7 @@ extern void fn_80179F94(void *, void *);
 extern void *sEffectObjects[];
 
 /* Registry of active sound/effect objects: sEffectObjects holds the pointers,
- * sEffectCount how many are registered, sEffectCursor the current round-robin
+ * EffectCount how many are registered, EffectCursor the current round-robin
  * slot that fn_801AFC44 advances through. */
 
 void fn_801AFC28(void) {
