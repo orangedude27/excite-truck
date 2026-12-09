@@ -7,7 +7,7 @@ typedef struct PhobNode {
     struct PhobNode *next;
 } PhobNode;
 
-extern s32 lbl_8055E708;
+extern s32 phobNodePool;
 extern s32 lbl_8055E70C;
 extern s32 lbl_8055E714;
 extern void fn_80128668(s32);
@@ -60,7 +60,7 @@ void initPhobPools(void) {
 
     count = phobNodeCount;
     memory = operatorNewArray((count << 3) + 0x10, lbl_80335EE0 + 0x18);
-    lbl_8055E708 = constructNewArray(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
+    phobNodePool = constructNewArray(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
     memory = operatorNewArray(0x9C50, lbl_80335EE0 + 0x28);
     lbl_8055E70C = constructNewArray(memory, (void *)fn_801B608C, 0, 4, 0x2710);
     count = 0;
@@ -74,7 +74,7 @@ void initPhobPools(void) {
     offset = 0;
     while (i < phobNodeCount) {
         i++;
-        node = (u8 *)lbl_8055E708 + offset;
+        node = (u8 *)phobNodePool + offset;
         *(void **)((u8 *)node + 4) = lbl_8055E710;
         offset += 8;
         lbl_8055E710 = node;
@@ -95,7 +95,7 @@ void NWC24Data_Init_801B6098(s32 *data) {
 /* Free the phob (physics object) pools: the big-phob list and the node/cell-grid buffers. */
 void fn_801B60A8(void) {
     fn_80128668(lbl_8055E714);
-    if (lbl_8055E708 != 0) freeNewArrayBlock(lbl_8055E708 - 0x10);
+    if (phobNodePool != 0) freeNewArrayBlock(phobNodePool - 0x10);
     if (lbl_8055E70C != 0) freeNewArrayBlock(lbl_8055E70C - 0x10);
 }
 
