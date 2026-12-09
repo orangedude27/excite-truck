@@ -1690,7 +1690,7 @@ s32 fn_800074EC(s32 eventCode) {
     s32 result;
     /* Dispatch an input/event code: report it handled (1) when the global key
      * handler (fn_800213DC) or the UI popup handler (handlePopupEvent) consumes it;
-     * otherwise find its index in the table at lbl_8042F798 (fn_80137C98) and
+     * otherwise find its index in the table at sContextLeagueMap (fn_80137C98) and
      * send message 0x3E8 with that index to the current player's HUD overlay
      * handler (dispatchPlayerOverlayHandler). */
     if (fn_800213DC() != 0) {

@@ -3,7 +3,7 @@
 
 extern void *sSelectedLeague;         /* index of the selected AI league, or -1 for none */
 extern void *sLeagueTable[4];      /* per-league data blocks (Dirt, Modified, Truck, Cup) */
-extern int lbl_8042F798[4];        /* context -> league map, 4 means "not assigned" */
+extern int sContextLeagueMap[4];        /* context -> league map, 4 means "not assigned" */
 extern unsigned char lbl_8055E0E0; /* set once the league tables have been built */
 extern int lbl_80559C04;           /* "Cup" */
 extern int lbl_80559C08;           /* "Truck" */
@@ -130,10 +130,10 @@ void fn_80137B20(void) {
         strcpy((char *)*slot + 8, fn_80137950(league));
         fn_80137B0C((void *)league);  // make it the current league
         getCurrentLeagueData();                // warns "league not set" if none
-        lbl_8042F798[0] = 4;          // 4 = no league for that context yet
-        lbl_8042F798[1] = 4;
-        lbl_8042F798[2] = 4;
-        lbl_8042F798[3] = 4;
+        sContextLeagueMap[0] = 4;          // 4 = no league for that context yet
+        sContextLeagueMap[1] = 4;
+        sContextLeagueMap[2] = 4;
+        sContextLeagueMap[3] = 4;
         loadLeagueCarInfo();  // read "<name>.val" into the current league
         fn_80137B14();  // and select no league again
         league++;
@@ -196,23 +196,23 @@ void fn_80137C80(int index) {
 
 void fn_80137C84(int unused, int context) {
     /* Initialize one entry of the per-context league map to the identity: context 'context' maps to league 'context'. */
-    lbl_8042F798[context] = context;
+    sContextLeagueMap[context] = context;
 }
 
-/* Searches the first fn_800167F4() entries of lbl_8042F798 for value and returns its index, or -1 if not found. */
+/* Searches the first fn_800167F4() entries of sContextLeagueMap for value and returns its index, or -1 if not found. */
 int fn_80137C98(int value) {
     int count = fn_800167F4();
     int i;
     for (i = 0; i < count; i++) {
-        if (value == lbl_8042F798[i])
+        if (value == sContextLeagueMap[i])
             return i;
     }
     return -1;
 }
 
 int __AXGetStackHead_80137CFC(int slot) {
-    /* Return the per-context league mapping stored at lbl_8042F798[slot]. */
-    return lbl_8042F798[slot];
+    /* Return the per-context league mapping stored at sContextLeagueMap[slot]. */
+    return sContextLeagueMap[slot];
 }
 
 void initControlSlotMap(void) {
