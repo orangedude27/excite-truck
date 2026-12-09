@@ -54,7 +54,7 @@ extern "C" f32 sScreenOriginX;
 extern "C" f32 sScreenOriginY;
 extern "C" f32 lbl_805615E0;
 extern "C" f32 sTextJustifyRightLimit;
-extern "C" f32 lbl_805615E8;
+extern "C" f32 sTextJustifyLeftLimit;
 extern "C" f32 lbl_805615EC;
 extern "C" s32 isWidescreenMode(void);
 extern "C" s32 isLetterboxMode(void);
@@ -240,7 +240,7 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
     /* Convert a game-space X to screen space and slide it for letterbox/widescreen modes. */
     if ((isWidescreenMode() != 0) || (isLetterboxMode() != 0)) {
         if (mode == 0) {
-            if (adjustedX < lbl_805615E8) {
+            if (adjustedX < sTextJustifyLeftLimit) {
                 mode = 2;
             } else if (adjustedX > sTextJustifyRightLimit) {
                 mode = 1;
