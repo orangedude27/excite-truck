@@ -142,7 +142,7 @@ extern char lbl_80333198[];
 extern char lbl_80333158[];
 extern float lbl_8055A488, lbl_8055A48C;
 extern unsigned char lbl_8055E580;
-extern unsigned int lbl_8055E540;
+extern unsigned int driverActionMode;
 extern float lbl_8055E554, lbl_8055E56C, lbl_8055E568, lbl_8055E564;
 extern float lbl_8055E544, sShakeOffsetMin, sShakeOffsetMax, lbl_8055E55C;
 extern float lbl_8055E560, lbl_8055E570;
@@ -585,7 +585,7 @@ public:
         lbl_8055A488 = *(float *)fn_80137C54(-1);
         lbl_8055A48C = *(float *)((char *)fn_80137C54(-1) + 4);
         lbl_8055E580 = 1;
-        lbl_8055E540 = ((int *)__AXFXGetLfoSinTable_801769CC())[1] != 0x180304;
+        driverActionMode = ((int *)__AXFXGetLfoSinTable_801769CC())[1] != 0x180304;
         lbl_8055E554 = *(float *)((char *)*(void **)((char *)*(void **)((char *)driver + 0x164) + 0x2C) + 8);
         lbl_8055E56C = fn_80134B58(table + 0x70, lbl_80562140);
         lbl_8055E568 = fn_80134B58(table + 0x80, lbl_80562140);
@@ -985,14 +985,14 @@ extern "C" void fn_80194324(void *arg0) {
 #pragma cplusplus reset
 extern void fn_8018AF04(void *);
 extern void fn_80193CD4(void *);
-extern unsigned int lbl_8055E540;
+extern unsigned int driverActionMode;
 extern float lbl_805621A4;
 extern char lbl_803332CC[];
 #pragma dont_inline on
 #pragma cplusplus on
 /* Updates active state (+0x2A6) from the sub-object at +0x288: when active, latches
    the start timestamp (+0x1EC) from current time (+0x26C), runs the mode-dependent
-   action (lbl_8055E540: reset vehicle at +0x294, trigger disabled state, or set
+   action (driverActionMode: reset vehicle at +0x294, trigger disabled state, or set
    flag +0x2A5), and notifies the controller at +0x28C; when inactive, resets +0x1EC to -1.0f. */
 extern "C" void updateDriverActiveState(void *driver) {
     class Controller {
@@ -1007,7 +1007,7 @@ extern "C" void updateDriverActiveState(void *driver) {
     if (*(u8 *)((char *)driver + 0x2A6)) {
         if (*(float *)((char *)driver + 0x1EC) < lbl_80562144)
             *(float *)((char *)driver + 0x1EC) = *(float *)((char *)driver + 0x26C);
-        switch (lbl_8055E540) {
+        switch (driverActionMode) {
         case 2:
             fn_8018AF04(*(void **)((char *)driver + 0x294));
             break;
