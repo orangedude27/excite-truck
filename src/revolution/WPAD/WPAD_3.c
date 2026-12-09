@@ -6026,7 +6026,7 @@ void parseExtConfig(s32 chan, s32 result) {
  * stored as the extension mode, byte 1 selects the extension type (0 -> 1,
  * 1 -> 2, other -> 0xFB), and a type of 2 is rejected unless the mode is 1..3.
  * On read failure the type is marked invalid and the mode cleared. */
-void fn_80064740(s32 chan, s32 result) {
+void WPADiDecodeExtensionType(s32 chan, s32 result) {
     WPADCB* cb = gWPADCBs[chan];
     u8* data = (u8*)cb->samplingBufSize;
     if (result == 0) {
@@ -6283,7 +6283,7 @@ void fn_80064F64(s32 chan, void *data)
       }
       if ((*((s32 *) (((u8 *) pCB) + 0x8B8))) == 0x04A400FE)
       {
-        fn_80064740(chan, sd);
+        WPADiDecodeExtensionType(chan, sd);
       }
       if ((*((u32 *) (((u8 *) pCB) + 0x8B8))) == 0x2A)
       {
