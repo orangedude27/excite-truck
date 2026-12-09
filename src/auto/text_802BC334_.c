@@ -532,14 +532,17 @@ extern "C" void fn_802BCBDC(void) {
     }
 }
 
-#pragma scheduling 603
+#pragma push
+#pragma scheduling off
 extern "C" void fn_802BCF04(void) {
     char *entry;
     int offset;
     int i;
+    void *file;
+    int *count = (int *)((char *)&lbl_804C00D4 + 4);
     i = 0;
     offset = 0;
-    for (; i < *(int *)((char *)&lbl_804C00D4 + 4); i++) {
+    for (; i < *count; i++) {
         entry = *(char **)&lbl_804C00D4 + offset;
         fn_802BCFB0((int *)(entry + 0x58));
         fn_802CAC54(*(int *)(entry + 0x20));
@@ -550,12 +553,14 @@ extern "C" void fn_802BCF04(void) {
         *(int *)(entry + 8) = 0;
         offset += 0x60;
     }
-    *(int *)((char *)&lbl_804C00D4 + 4) = 0;
-    if (lbl_8055FAB4 != 0) {
-        releaseValueFile(lbl_8055FAB4);
+    file = lbl_8055FAB4;
+    *count = 0;
+    if (file != 0) {
+        releaseValueFile(file);
         lbl_8055FAB4 = 0;
     }
 }
+#pragma pop
 /* Release and clear the object pointer stored at *slot: if non-null, destroy
  * the subobjects held at +8 and +4, run fn_802BD070 on the object, free it
  * with fn_80128668, and set *slot to null. */
