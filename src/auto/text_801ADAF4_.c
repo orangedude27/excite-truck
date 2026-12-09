@@ -71,10 +71,10 @@ void fn_801ADAF4(void *subObject) {
     fn_801AD888((void **)((u8 *)subObject - 0x23C));
 }
 
-extern void fn_801AD8C8(void **);
-/* Calls fn_801AD8C8 on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C. */
+extern void setObstacleTransformAndActivate(void **);
+/* Calls setObstacleTransformAndActivate on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C. */
 void fn_801ADAFC(void *subObject) {
-    fn_801AD8C8((void **)((u8 *)subObject - 0x23C));
+    setObstacleTransformAndActivate((void **)((u8 *)subObject - 0x23C));
 }
 
 extern void fn_801AD99C(void **);

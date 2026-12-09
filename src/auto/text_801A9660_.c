@@ -2302,7 +2302,7 @@ extern "C" void fn_801AD888(void *object) {
 }
 #pragma cplusplus off
 
-void fn_801AD8C8(void *arg0, unsigned int *arg1, float *arg2, float *arg3) {
+void setObstacleTransformAndActivate(void *arg0, unsigned int *arg1, float *arg2, float *arg3) {
     /* Copy a 12-word matrix and two 3-float vectors into the object, then update its state. */
     volatile unsigned int *src = (volatile unsigned int *)arg1;
     float *vecA = arg2;
