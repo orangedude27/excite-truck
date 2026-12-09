@@ -664,7 +664,7 @@ extern char lbl_8032B790[];
 #pragma push
 #pragma scheduling invalid_target
 /* Returns the index of a value string in a NUL-terminated enum string list, or logs an error and returns -1 if not found. */
-extern "C" s32 findEnumValueIndex(void* valueNode, const char* fieldName, const char* enumStrings) {
+/* Find the index of a value's string in a NUL-terminated enum string list; on no match, panic "Can't find enum value" and return -1. */ extern "C" s32 findEnumValueIndex(void* valueNode, const char* fieldName, const char* enumStrings) {
     class ValueNode {
     public:
         virtual char *GetContextName();
