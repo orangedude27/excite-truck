@@ -129,7 +129,7 @@ extern char lbl_8033D808[];
 extern int fn_8012C33C(char *);
 extern int gxGetImageArt(char *);
 extern void *pushIdentityUIContext();
-extern void fn_8022EE98();
+extern void uiContextRelease();
 extern void gxCanvasCreateDefault(void *, int, int);
 extern int stricmp(char *, char *);
 extern char *strstr(char *, char *);
@@ -201,7 +201,7 @@ extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int
     for (index = 0; index < 31; index++) {
         layout->states[index] = *identityMatrix;
     }
-    fn_8022EE98();
+    uiContextRelease();
     return arg0;
 }
 #pragma pop

@@ -270,7 +270,7 @@ void *uiContextNewFromTransform(f32 *proto, f32 brightness) {
 #pragma pop
 
 /* Tail-call wrapper: release the given UIContext back to the shared pool via fn_8022EB30. */
-void fn_8022EE98(void *context) {
+void uiContextRelease(void *context) {
     fn_8022EB30(context);
 }
 

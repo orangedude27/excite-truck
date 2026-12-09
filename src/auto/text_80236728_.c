@@ -1023,7 +1023,7 @@ float fn_80238084(void *arg0) {
 extern float lbl_805636E8;
 extern void *uiContextNewFromTransform(float *, float);
 extern void *pushIdentityUIContext(void);
-extern void fn_8022EE98(void *);
+extern void uiContextRelease(void *);
 extern void fn_80214C54(void *, void *);
 #pragma push
 #pragma processor 750
@@ -1093,7 +1093,7 @@ void applyUiAnimeTracks(void *arg0, float value) {
             }
         } else result=pushIdentityUIContext();
         fn_80214C54(track->object,result);
-        fn_8022EE98(result);
+        uiContextRelease(result);
         offset += 12;
     }
 }
@@ -1207,7 +1207,7 @@ void fn_802383FC(TrailMgr *mgr) {
                 result = pushIdentityUIContext();
             }
             fn_80214C54((void *)e->field20, result);
-            fn_8022EE98(result);
+            uiContextRelease(result);
             {
                 TrailEntry *e2 = (TrailEntry *)((char *)mgr->entries + offset);
                 if (e2->flag2C != 0) {

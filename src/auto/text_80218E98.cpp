@@ -134,7 +134,7 @@ extern "C" f64 lbl_805634D0;
 extern "C" f32 lbl_805634DC;
 
 extern "C" u8 lbl_8033E140[];
-extern "C" void fn_8022EE98(void *);
+extern "C" void uiContextRelease(void *);
 extern "C" void fn_8022A8E4(s32);
 extern "C" void *lbl_8033E1C4[];
 #pragma push
@@ -2174,7 +2174,7 @@ extern "C" void *fn_8021B8AC(void *arg0, s32 arg1) {
         void *ownedPtr = *(void **)((u8 *)arg0 + 0x370);
         *(void **)arg0 = lbl_8033F180;
         if (ownedPtr != 0) {
-            fn_8022EE98(ownedPtr);
+            uiContextRelease(ownedPtr);
             *(void **)((u8 *)arg0 + 0x370) = 0;
         }
         fn_8022A8E4(*(s32 *)((u8 *)arg0 + 0x368));
@@ -2748,7 +2748,7 @@ extern "C" void fn_8021C478(void *self) {
 }
 
 extern "C" void fn_8021C6D0(void *);
-extern "C" void fn_8022EE98(void *);
+extern "C" void uiContextRelease(void *);
 extern "C" void *lbl_8033E248[];
 extern "C" u8 lbl_8033E0BC[];
 extern "C" void fn_8021C6CC(void) {
@@ -6435,7 +6435,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   var_r30++;
   outer_test:
   if (var_r30 < temp_r31) goto outer_body;
-  fn_8022EE98(temp_r28);
+  uiContextRelease(temp_r28);
 }
 
 #pragma push
@@ -6954,7 +6954,7 @@ extern "C" void *fn_80223B94(void *self, s32 deleting) {
         if (ownedPtr != 0)
             releaseImageArt(ownedPtr);
         *(void **)((u8 *)self + 0x250) = 0;
-        fn_8022EE98(*(void **)((u8 *)self + 0x260));
+        uiContextRelease(*(void **)((u8 *)self + 0x260));
         fn_8021915C(self, 0);
         if (deleting > 0)
             fn_80128668(self);
@@ -7317,8 +7317,8 @@ extern "C" void *fn_802244C8(void *self, s32 shouldDelete) {
         if (ownedPtr != 0)
             releaseImageArt(ownedPtr);
         *(void **)((u8 *)self + 0x280) = 0;
-        fn_8022EE98(*(void **)((u8 *)self + 0x288));
-        fn_8022EE98(*(void **)((u8 *)self + 0x284));
+        uiContextRelease(*(void **)((u8 *)self + 0x288));
+        uiContextRelease(*(void **)((u8 *)self + 0x284));
         fn_8021915C(self, 0);
         if (shouldDelete > 0)
             fn_80128668(self);
@@ -7585,7 +7585,7 @@ extern "C" void *fn_80224D40(void *obj, s32 deleteFlags) {
 
         *(void **)obj = lbl_8033E1C4;
         if (ownsSubobject != 0) {
-            fn_8022EE98(*(void **)((u8 *)obj + 0x29C));
+            uiContextRelease(*(void **)((u8 *)obj + 0x29C));
         }
 
         releaseFontBlock(*(void **)((u8 *)obj + 0x248));
@@ -8462,7 +8462,7 @@ extern "C" void *fn_80226AD0(void *arg0, s32 arg1) {
         void *resource248 = *(void **)((u8 *)arg0 + 0x248);
         *(void **)arg0 = lbl_8033E0BC;
         if (resource248 != 0)
-            fn_8022EE98(resource248);
+            uiContextRelease(resource248);
         *(void **)((u8 *)arg0 + 0x248) = 0;
 
         void *resource244 = *(void **)((u8 *)arg0 + 0x244);
@@ -8601,11 +8601,11 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
 extern "C" void releaseArtSet(void *);
 extern "C" void *fn_80226F00(void *self, s32 shouldDelete) {
-    /* Deleting destructor: restore vtable lbl_8033E038, release optional resource at +0x25C when flag +0x260 is set (fn_8022EE98), release object at +0x244 (releaseArtSet) and clear it, run base destructor fn_8021915C, then free if shouldDelete > 0. */
+    /* Deleting destructor: restore vtable lbl_8033E038, release optional resource at +0x25C when flag +0x260 is set (uiContextRelease), release object at +0x244 (releaseArtSet) and clear it, run base destructor fn_8021915C, then free if shouldDelete > 0. */
     if (self != 0) {
         *(void **)self = &lbl_8033E038;
         if (*(u8 *)((u8 *)self + 0x260) != 0)
-            fn_8022EE98(*(void **)((u8 *)self + 0x25C));
+            uiContextRelease(*(void **)((u8 *)self + 0x25C));
         void *old = *(void **)((u8 *)self + 0x244);
         if (old != 0)
             releaseArtSet(old);
@@ -8751,7 +8751,7 @@ extern "C" void *fn_80227244(void *object, s32 shouldFree) {
        and the handle at +0x254, run the base destructor, then free on request. */
     if (object != 0) {
         *(void **)object = &lbl_8033DFB4;
-        fn_8022EE98(*(void **)((u8 *)object + 0x260));
+        uiContextRelease(*(void **)((u8 *)object + 0x260));
         s32 handle = *(s32 *)((u8 *)object + 0x254);
         if (handle != -2 && handle != -1)
             ((void (*)(int))releaseTextureRef)(handle);
