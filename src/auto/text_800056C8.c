@@ -136,6 +136,9 @@ typedef struct SessionState { /* lbl_8034EE84, what lbl_8055D350 points at */
 #define Hud_checkArenaCar fn_801B8570
 
 enum {
+    SESSION_GAME_STATE_WORD   = 0x0C / 4,  /* getGameStateSub() result, updated each frame */
+    SESSION_GAME_TIME_WORD    = 0x10 / 4,  /* getGameTimeSeconds() result (f32), updated each frame */
+    SESSION_RACER_COUNT_WORD  = 0x18 / 4,  /* GetRacerCount() result, updated each frame */
     SESSION_CUR_PLAYER_WORD   = 0x1C / 4,
     SESSION_PLAYER_FLAGS_WORD = 0x20 / 4,
     SESSION_CAR_SLOT_WORD     = 0x24 / 4,
