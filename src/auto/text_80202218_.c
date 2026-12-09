@@ -361,27 +361,27 @@ extern int modPoolEvictOldestModel(int);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void refreshModPoolAroundRequestedPos(void) {
-    /* Refresh visible modpool slots around a requested position when enabled, then service the pool. */
-    int nearestIndex, baseIndex, iterIndex, slotIndex;
-    int *slotRecord;
+    /* When a requested position is pending, find the nearest modpool entry, preload the model slots within the search radius around it, clear the flag, then service the pool. */
+    int nearestIndex, searchRadius, step, slotIndex;
+    int *entry;
     Vec requestedPos;
 
-    if (lbl_8055ECC0 <= 0)
+    if (gModpoolCount <= 0)
         return;
     gModpoolNearestIndex = -1;
     if (sRequestedPosPending != 0) {
         requestedPos = *(Vec *)fn_802023C8();
         nearestIndex = fn_802022E4(&requestedPos);
         gModpoolNearestIndex = nearestIndex;
-        baseIndex = fn_80202218();
-        iterIndex = 0;
+        searchRadius = fn_80202218();
+        step = 0;
         goto test;
 loop:
-        slotRecord = (int *)(lbl_8055ECC4 + (slotIndex << 4));
-        fn_802CE744(slotRecord[3], 0);
-        iterIndex++;
+        entry = (int *)(gModpoolEntries + (slotIndex << 4));
+        fn_802CE744(entry[3], 0);
+        step++;
 test:
-        slotIndex = fn_80202378(nearestIndex, baseIndex, 1, iterIndex);
+        slotIndex = fn_80202378(nearestIndex, searchRadius, 1, step);
         if (slotIndex >= 0)
             goto loop;
     }
