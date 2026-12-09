@@ -297,6 +297,10 @@ void fn_80134A88(void) {
  * the enabled/disabled state transition, clears its flag, notifies by value, then
  * finalizes the owner context and runs end-of-frame updates. */
 void updateAIProximity(void) {
+    /* Per-frame AI proximity update: for every AI car slot, re-initialize its
+     * Proxer entry when it was re-armed (needsReset) or smooth-update it otherwise,
+     * clear the flag and notify the hook; then recompute the pairwise predictions
+     * on alternating frames, run the periodic tick and the effect-automation update. */
     extern void *aiCarInfoSlots[];
     extern void *currentProxer;
     extern void *aiCarCount;
@@ -307,19 +311,19 @@ void updateAIProximity(void) {
     extern void proxEntryNotifyHook(s32);
     extern void updatePeriodicTick(void);
     extern void fn_80166A24(void);
-    struct Entry { s32 value; u8 flag; };
-    struct Entry *entry;
+    struct AICarInfo { s32 carIndex; u8 needsReset; };
+    struct AICarInfo *carInfo;
     s32 index;
-    struct Entry **entries = (struct Entry **)aiCarInfoSlots;
+    struct AICarInfo **slots = (struct AICarInfo **)aiCarInfoSlots;
     for (index = 0; index < *(s32 *)&aiCarCount; index++) {
-        entry = entries[index];
-        if (entry != 0) {
-            if (entry->flag != 0)
-                resetProxerCarEntry(currentProxer, entry->value);
+        carInfo = slots[index];
+        if (carInfo != 0) {
+            if (carInfo->needsReset != 0)
+                resetProxerCarEntry(currentProxer, carInfo->carIndex);
             else
-                fn_80136D20(currentProxer, entry->value);
-            entry->flag = 0;
-            proxEntryNotifyHook(entry->value);
+                fn_80136D20(currentProxer, carInfo->carIndex);
+            carInfo->needsReset = 0;
+            proxEntryNotifyHook(carInfo->carIndex);
         }
     }
     if (fn_80134A44(-1) != 0)
