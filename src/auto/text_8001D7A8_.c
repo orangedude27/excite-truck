@@ -5,11 +5,11 @@
 extern s32 fn_8000D838(void *);
 extern s32 lbl_8055D5C0;
 #pragma small_data off
-__declspec(section ".data") extern s32 lbl_80358628;
+__declspec(section ".data") extern s32 gEmptyStatTableSentinel;
 void fn_8001D7A8(void) {
 #define RegisterStaticDtor fn_8000D838
 #define sDtorRecord        lbl_8055D5C0
-#define gPendingCount      lbl_80358628
+#define gPendingCount      gEmptyStatTableSentinel
     /* Register this module's static-destructor record, then clear the pending count. */
     RegisterStaticDtor(&sDtorRecord);
     gPendingCount = 0;

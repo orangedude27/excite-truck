@@ -50,7 +50,7 @@ extern s32 fn_8001D25C(s32);
 extern void fn_8001CD4C(s32, s32, s32);
 extern s32 getConfigValue(s32, const char *, void *);
 extern void *fn_8001BC38();
-extern char lbl_80358628[];
+extern char gEmptyStatTableSentinel[];
 extern s32 fn_8001CDB8(s32, s32, s32, s32, s32);
 extern s32 fn_8001CE34(s32, s32, s32, s32);
 extern s32 fn_8001CE74(s32, s32, s32, s32);
@@ -296,7 +296,7 @@ void *fn_8001BC38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             ((void *(*)(s32, s32, s32))fn_8001CD4C)(*(s32 *)(base + 0), *(s32 *)(base + 4), count);
         *(u8 *)(base + 0x10) = getConfigValue(*(s32 *)(base + 4), (const char *)count, base + 0x14);
     } else {
-        *(void **)(base + 0x18) = &lbl_80358628;
+        *(void **)(base + 0x18) = &gEmptyStatTableSentinel;
         *(u8 *)(base + 0x10) = 0;
     }
     *(s32 *)(base + 0x1C) =
@@ -371,7 +371,7 @@ void finalizeStatEntry(void *arg0) {
     void *source;
     void *info;
     if (self[0x20] != 0) {
-        if (*(void **)(self + 0x18) != &lbl_80358628) {
+        if (*(void **)(self + 0x18) != &gEmptyStatTableSentinel) {
             entryIndex = *(s32 *)(self + 0xC);
             *(s32 *)((u8 *)*(void **)(self + 0x18) + entryIndex * 0xC + 8) = *(s32 *)(self + 0x1C);
             entryIndex = *(s32 *)(self + 0xC);
