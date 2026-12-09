@@ -12,7 +12,7 @@ extern char lbl_8034B618[];
 extern int defaultTextureName;
 extern int DrawList_isOutsideScene(void);
 extern int drCreateTexture(void *, unsigned int);
-extern int lbl_8055D038;
+extern int nullTextureName;
 extern int lbl_8055D040;
 extern int operatorNewArray(int, int *);
 extern void fn_802CB424(void);
@@ -79,10 +79,10 @@ typedef struct SimpleHeap {
         recordOffset += 0x4C;
     } while (slotIndex < 0x200);
     gActiveTextureSlot = -2;
-    textureId = ((int (*)(int, int))RegisterTextureByName)(lbl_8055D038, 0);
+    textureId = ((int (*)(int, int))RegisterTextureByName)(nullTextureName, 0);
     gDefaultTextureSlot = textureId;
     if (textureId == -1)
-        Abend_Panic(messages + 0x40, lbl_8055D038);
+        Abend_Panic(messages + 0x40, nullTextureName);
     textureId = ((int (*)(int, int))RegisterTextureByName)((int)(messages + 0x60), 0);
     lbl_8055D03C = textureId;
     if (textureId != -1) {
