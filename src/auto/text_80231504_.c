@@ -1371,15 +1371,16 @@ void drawText(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 
 }
 #pragma pop
 
-void drawTextFormatted(s32 arg0, s32 arg1, s32 arg2, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
-    /* Format a string with printf-style arguments, then draw it via drawText. */
+/* Format a printf-style string into a local buffer, then draw it at (x, y, z)
+ * with the given font, color and line spacing via drawText. */
+void drawTextFormatted(s32 font, s32 color, s32 lineSpacing, const char *fmt, f32 x, f32 y, f32 z, ...) {
     #pragma scheduling invalid_target
     char buffer[0x78];
     va_list args;
 
-    va_start(args, farg2);
+    va_start(args, z);
     vsprintf(buffer, fmt, args);
-    drawText((u8 *)buffer, arg0, arg1, arg2, farg0, farg1, farg2);
+    drawText((u8 *)buffer, font, color, lineSpacing, x, y, z);
 }
 
 /* Format a string into a 0x80-byte scratch buffer with vsprintf and draw the
