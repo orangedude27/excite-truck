@@ -1452,7 +1452,7 @@ extern int __cntlzw(unsigned int);
 /* Check a world position against the loaded map: within the play field, snap
  * x/z to the 8-cell grid, read that tile's flags and return whether its
  * 0x01000000 bit is clear (out-of-range positions also count as clear). */
-s32 fn_802B02C8(void *position) {
+s32 isTileClearAtPosition(void *position) {
     f32 scratch;
     f32 z;
     f32 negBound;

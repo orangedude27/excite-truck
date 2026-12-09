@@ -66,7 +66,7 @@ extern int fn_80190D38(float, float, float);
 extern int fn_80190E00(void *);
 extern void *fn_801B83A0(void);
 extern s32 fn_80190368(s32);
-extern s32 fn_802B02C8(void *);
+extern s32 isTileClearAtPosition(void *);
 extern s32 fn_801796C4(void);
 extern void fn_801B86A4(s32);
 extern u8 lbl_8055E522;
@@ -870,7 +870,7 @@ extern "C" void fn_80190388(void *arg0)
         if (bit29 != 0 && c2 != 0) {
             self[0x34] = 0;
         } else if (f29 > lbl_8056209C || f29 < lbl_805620A0 || c2 == 0 ||
-                   fn_802B02C8((char *)*(void **)(self + 0x20) + 0x60) == 0) {
+                   isTileClearAtPosition((char *)*(void **)(self + 0x20) + 0x60) == 0) {
             *(f32 *)(self + 0x30) = newF30;
             *(f32 *)(self + 0x2C) = (*(f32 *)(self + 0x2C) > limit) ? limit : *(f32 *)(self + 0x2C);
             self[0x34] = 1;
