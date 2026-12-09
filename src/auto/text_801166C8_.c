@@ -766,7 +766,7 @@ void fn_801175C4(s32 node, s32 tickCount) {
  * a video/source object into the output descriptor. Stores base mode 1 if the
  * source has a non-zero flag at +0x380, otherwise fills the extended layout and
  * sets mode 2. */
-void fn_80117618(void *arg0, void *arg1) {
+void binkGetVideoLayout(void *arg0, void *arg1) {
     volatile s32 *layout = (volatile s32 *)arg1;
     s32 temp_r5;
     u32 halfDim;
@@ -1079,7 +1079,7 @@ err_oom:
             s32 metadataIndex;
             u32 alignedRows;
             s32 needsCopy;
-            fn_80117618(allocated, local.metadata);
+            binkGetVideoLayout(allocated, local.metadata);
             record = local.metadata;
             outA = local.metadata + 0x1C;
             outB = local.metadata + 0x28;
