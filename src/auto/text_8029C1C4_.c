@@ -60,7 +60,7 @@ extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
-extern void fn_8029C664(void);
+extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
@@ -76,7 +76,7 @@ void fn_8029C1C4(void) {
     /* Reset per-frame water state, run water subsystem updates, and register the
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
-    loadWaterConfig(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); fn_8029C664();
+    loadWaterConfig(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); checkWaterPoolSeparation();
     if (isSplashSystemActive() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
     fn_80287B38(waterSplashCallback);
 }
@@ -303,7 +303,7 @@ void fn_8029C650(void) {
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma inline_depth(0)
-void fn_8029C664(void) {
+void checkWaterPoolSeparation(void) {
     extern void fn_8029D550(void *, float *, float *);
     extern float PSQUATMultiply(float *, float *);
     extern char lbl_803495E8[];
@@ -1305,7 +1305,7 @@ extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
-extern void fn_8029C664(void);
+extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
@@ -1998,7 +1998,7 @@ extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
-extern void fn_8029C664(void);
+extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
