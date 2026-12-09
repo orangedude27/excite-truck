@@ -937,7 +937,7 @@ extern long loadModeResourcesThunk(long);
 extern long unloadModeResources(void);
 extern long getGameMode(void);
 extern long setupPlayerDriver(long, long);
-extern long fn_80016A44(long);
+extern long resetPlayerDriver(long);
 extern long recordContestResult(long, long, void *, long, long, float);
 extern long getContestSlotCount(void);
 extern float f32SeedContestScore;
@@ -962,7 +962,7 @@ void recordSeedContestResults(void) {
         }
         row++;
     }
-    fn_80016A44(0);
+    resetPlayerDriver(0);
     currentMode = getGameMode();
     if (savedMode != currentMode) {
         if (currentMode != 0x134)

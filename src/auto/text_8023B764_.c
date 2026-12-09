@@ -210,7 +210,7 @@ void fn_8023BB0C(void) {
         driverId = *(s32 *)((u8 *)fn_80016464(driverIndex) + 4);
         fn_802411D0(driverIndex, &outA, &outB, &outC);
         fn_80137C84(outC, driverIndex);
-        fn_80016A44(driverIndex);
+        resetPlayerDriver(driverIndex);
         fn_80016970(driverIndex, driverId, outA, outB);
     }
 }

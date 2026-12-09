@@ -152,7 +152,7 @@ extern "C" s32 fn_802E4A10(void);
 extern "C" void fn_80137C84(s32, s32);
 extern "C" void *fn_80012870(s32, s32);
 extern "C" void fn_8023BF4C(void *);
-extern "C" void fn_80016A44(s32);
+extern "C" void resetPlayerDriver(s32);
 extern "C" void fn_8001EFC8(void);
 extern "C" void *fn_8027B878(s32);
 extern "C" void *operatorNew(s32, void *);
@@ -253,7 +253,7 @@ closeWidgets:
         *(void **)&st[3] = buf;
         fn_8023BF4C(st);
     }
-    fn_80016A44(0);
+    resetPlayerDriver(0);
     fn_8001EFC8();
     lbl_8055F3E4 = fn_8027B878(parameter);
     sel = (char *)lbl_8055F420;
