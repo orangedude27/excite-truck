@@ -9,6 +9,12 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "revolution/GX/GXVert.h"
 #define M2C_FIELD(expr, T, offset) (*(T)((char *)(expr) + (offset)))
+
+/* Meaningful names for the LinkList.h panic strings used by this file's
+ * inlined ut::detail::LinkListImpl checks (the pair at line 0x23d; another
+ * copy lives at lbl_80322AD8 / lbl_80322AB4). */
+#define sLinkListFile lbl_8031F1FC
+#define sNullPtrMsg lbl_8031F1D8
 struct GetVtxPosResult { f32 x; f32 y; };
 struct SelfVtable8020 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -441,30 +447,37 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 #pragma unroll reset
 #pragma optimize_for_size reset
 #pragma push
-extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void* self, const void* src, u8 count) {
-    u8* p = (u8*)self;
-    if (count > p[0])
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
-    u8 top = p[1];
-    p[1] = (top < count) ? count : top;
-    s32 offset = 0;
-    s32 n = count;
-    while (--n >= 0) {
-        void* coord0 = *(void**)(p + 4);
-        *(f32*)((u8*)coord0 + offset) = ((const f32*)src)[0];
-        ((f32*)((u8*)coord0 + offset))[1] = ((const f32*)src)[1];
-        void* coord1 = *(void**)(p + 4);
-        ((f32*)((u8*)coord1 + offset))[2] = ((const f32*)src)[2];
-        ((f32*)((u8*)coord1 + offset))[3] = ((const f32*)src)[3];
-        src = (const u8*)src + 0x20;
-        void* coord2 = *(void**)(p + 4);
-        ((f32*)((u8*)coord2 + offset))[4] = ((const f32*)src)[-4];
-        ((f32*)((u8*)coord2 + offset))[5] = ((const f32*)src)[-3];
-        void* coord3 = *(void**)(p + 4);
-        ((f32*)((u8*)coord3 + offset))[6] = ((const f32*)src)[-2];
-        ((f32*)((u8*)coord3 + offset))[7] = ((const f32*)src)[-1];
-        offset += 0x20;
-    }
+extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *self, const void *src, u8 count)
+{
+  u8 *p = (u8 *) self;
+  if (count > p[0])
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
+  }
+  u8 top = p[1];
+  p[1] = (top < count) ? (count) : (top);
+  s32 offset = 0;
+  short n = count;
+  loop_goto_1:
+  if ((--n) >= 0)
+  {
+    void *coord0 = *((void **) (p + 4));
+    *((f32 *) (((u8 *) coord0) + offset)) = ((const f32 *) src)[0];
+    ((f32 *) (((u8 *) coord0) + offset))[1] = ((const f32 *) src)[1];
+    void *coord1 = *((void **) (p + 4));
+    ((f32 *) (((u8 *) coord1) + offset))[2] = ((const f32 *) src)[2];
+    ((f32 *) (((u8 *) coord1) + offset))[3] = ((const f32 *) src)[3];
+    src = ((const u8 *) src) + 0x20;
+    void *coord2 = *((void **) (p + 4));
+    ((f32 *) (((u8 *) coord2) + offset))[4] = ((const f32 *) src)[-4];
+    ((f32 *) (((u8 *) coord2) + offset))[5] = ((const f32 *) src)[-3];
+    void *coord3 = *((void **) (p + 4));
+    ((f32 *) (((u8 *) coord3) + offset))[6] = ((const f32 *) src)[-2];
+    ((f32 *) (((u8 *) coord3) + offset))[7] = ((const f32 *) src)[-1];
+    offset += 0x20;
+    goto loop_goto_1;
+  }
+
 }
 #pragma pop
 
