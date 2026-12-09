@@ -1028,7 +1028,7 @@ extern "C" void updateDriverActiveState(void *driver) {
 #pragma cplusplus reset
 #pragma dont_inline off
 /* Initializes the lateral direction scale once, using the driver type and a base offset. */
-void fn_80194590(void *driver) {
+void initLateralDirectionScale(void *driver) {
     int direction;
     if (*(int *)((char *)driver + 0x260) == 0) {
         direction = 1;
@@ -1043,7 +1043,7 @@ void fn_80194590(void *driver) {
 extern float lbl_8055A488;
 extern float lbl_8056215C;
 #pragma dont_inline on
-/* Initialize the driver's lateral direction scale via fn_80194590, except in a
+/* Initialize the driver's lateral direction scale via initLateralDirectionScale, except in a
  * specific race state: when the object at +0x294 has kind 0x50, skip unless the
  * object at +0x288 holds 3 at +0x24. */
 void initLateralDirectionScaleChecked(void *driver) {
@@ -1051,10 +1051,10 @@ void initLateralDirectionScaleChecked(void *driver) {
         if (*(int *)((unsigned char *)*(void **)((unsigned char *)driver + 0x288) + 0x24) != 3) {
             return;
         }
-        fn_80194590(driver);
+        initLateralDirectionScale(driver);
         return;
     }
-    fn_80194590(driver);
+    initLateralDirectionScale(driver);
 }
 
 extern float *fn_8013A604(void *aiExceptionConfig, float lon); /* AI params covering lon, or the defaults */
