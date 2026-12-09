@@ -560,7 +560,7 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *);
 extern "C" s32 vfClearRootDirectory(void *);
 extern "C" s32 VFiPFCACHE_WriteData(s32, void *, s32, u16, u32, u32 *, u32);
 extern "C" void vfSetVolumeName(void *, const void *);
-extern "C" s32 fn_800A98B8(void *arg0, s32 arg1, s32 arg2, void *arg3);
+extern "C" s32 getEntryInfoFromPath(void *arg0, s32 arg1, s32 arg2, void *arg3);
 extern "C" s32 fn_800A95B4(void *arg0);
 extern "C" s32 fn_800AF574(void *arg0);
 extern "C" s32 VFiPFENT_findFreeEntries(void *arg0, u32 arg1, void *arg2, void *arg3, s32 arg4, s32 *arg5);
@@ -3719,7 +3719,7 @@ process:
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
-extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
+extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
     /* Initializes and populates a file/info record from volume/path data, returning a status code. */
     u32 scratch[0xB4];
 
@@ -3789,7 +3789,7 @@ extern "C" s32 fn_800A9A4C(void *arg0, s32 arg1, s32 arg2) {
         *(s32 *)((u8 *)vol + 0x1F80) = result;
         return result;
     }
-    result = fn_800A98B8(vol, (s32)arg0, arg1, (void *)arg2);
+    result = getEntryInfoFromPath(vol, (s32)arg0, arg1, (void *)arg2);
     if (result != 0) {
         *(s32 *)((u8 *)arg2 + 8) = 0;
         vfManagerBlock[16] = result;
