@@ -87,7 +87,7 @@ int fn_801AE618(int arg0);
 #pragma dont_inline on
 /* True for competitor id 0x50, the one racer the end-of-race tables keep lap
    times for: fn_801AEF28 gives that competitor a CarLapTable slot and
-   fn_801AE79C looks its placing up.  (Not renameable yet: keep fn_801AE600.) */
+   reportLapCompetitorPlacing looks its placing up.  (Not renameable yet: keep fn_801AE600.) */
 int fn_801AE600(int competitorId) {
     return competitorId == 0x50;
 }
@@ -173,7 +173,7 @@ int fn_801AE790(void *entry) {
    of the last competitor that sets lap times (id 0x50) and is still unplaced,
    and hand it to the RecordMgr callback (fn_801AFABC, stubbed out here).  The
    competitor table holds 8 records, so the count > 10 test never lets it run. */
-void fn_801AE79C(s32 mode) {
+void reportLapCompetitorPlacing(s32 mode) {
     register s32 enabled;
     register CompetitorTable *table;
     register Ent78 *competitor;
@@ -826,7 +826,7 @@ void fn_801AF6FC(void)
   {
     ((void (*)(int, int, int)) fn_801AFAB8)(lbl_8055E628, lbl_8055E624[0], lbl_8055E624[1]);
   }
-  fn_801AE79C(mode);
+  reportLapCompetitorPlacing(mode);
   if (mode == 1)
   {
     finalSorted = (int *) tbl->order;
@@ -954,7 +954,7 @@ void fn_801AFAB4(void) {
 
 }
 
-/* Stubbed RecordMgr callback.  Once the race results are ranked, fn_801AE79C reports
+/* Stubbed RecordMgr callback.  Once the race results are ranked, reportLapCompetitorPlacing reports
  * the finishing placing of the competitor the race keeps lap times for (id 0x50) as
  * (gRecordMgr, rank); this build ignores both arguments. */
 void fn_801AFABC(int recordMgr, int rank) {
