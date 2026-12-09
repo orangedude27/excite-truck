@@ -5744,7 +5744,7 @@ extern f64 lbl_80561228;
 extern void fn_80121C68(s32, void *, void *);
 extern void fftSplitRecursive(s32, void *, s32, void *);
 extern void fftSplitRecursiveMirror(s32, void *, s32, void *);
-extern void fn_80122FA4(s32, void *, s32, void *);
+extern void fftSplitFlatLoops(s32, void *, s32, void *);
 extern void fftSplitCore(s32, void *, s32, void *);
 extern void fftBitReverse(s32, s32, void *);
 extern void fn_80123E98(void *, void *);
@@ -5768,7 +5768,7 @@ extern void fn_80125098(void *);
             fftSplitRecursive(quarter, (u8 *)samples + quarter * 8, nw, w);
             fftSplitRecursive(quarter, (u8 *)samples + ((quarter * 3) << 2), nw, w);
         } else if (quarter > 0x20) {
-            fn_80122FA4(length, samples, nw, w);
+            fftSplitFlatLoops(length, samples, nw, w);
         } else {
             fftSplitCore(length, samples, nw, w);
         }
@@ -5809,7 +5809,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * n > 32: one twiddled butterfly stage over the whole array (fn_80122518,
      * taking its twiddles from w + nw - n/4), then the four quarters of n/4
      * floats transformed -- recursively through fftSplitRecursive/fftSplitRecursiveMirror while
-     * n > 512, by the flat loops fn_80122FA4 once n/4 > 32 and fftSplitCore below
+     * n > 512, by the flat loops fftSplitFlatLoops once n/4 > 32 and fftSplitCore below
      * that -- and last the bit-reversal permutation with conjugation
      * (fn_80121400, bitrv2conj), which puts the decimation-in-frequency result
      * back in natural order.
@@ -5827,7 +5827,7 @@ extern void fn_80122518(s32, u8 *, void *);
             fftSplitRecursive(m, (u8 *)data + m * 8, twiddleLen, twiddles);
             fftSplitRecursive(m, (u8 *)data + ((m * 3) << 2), twiddleLen, twiddles);
         } else if (m > 0x20) {
-            fn_80122FA4(count, data, twiddleLen, twiddles);
+            fftSplitFlatLoops(count, data, twiddleLen, twiddles);
         } else {
             fftSplitCore(count, data, twiddleLen, twiddles);
         }
@@ -7069,7 +7069,7 @@ void fftSplitRecursive(s32 length, void *data, s32 twiddleOffset, void *twiddleB
         fftSplitRecursive(quarterLength, (u8 *)data + ((quarterLength * 3) << 2), twiddleOffset, twiddleBase);
         return;
     }
-    fn_80122FA4(length, data, twiddleOffset, twiddleBase);
+    fftSplitFlatLoops(length, data, twiddleOffset, twiddleBase);
 }
 
 #pragma scheduling invalid_target
@@ -7092,7 +7092,7 @@ void fftSplitRecursiveMirror(s32 length, void *data, s32 twiddleOffset, void *tw
     fn_801231B8(length, data, twiddleOffset, twiddleBase);
 }
 #pragma scheduling reset
-void fn_80122FA4(s32 arg0, void *arg1, s32 arg2, void *arg3)
+void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
 {
   s32 n = arg0 >> 2;
   f32 *a = (f32 *) arg1;
