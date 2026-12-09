@@ -2548,29 +2548,30 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-extern "C" void initBonusTrackerSlots(void *arg0, void *arg1, s32 arg2, f32 arg3) {
-    /* Initialize 8 UI slots (two 4-slot blocks) when mode==3: mark object enabled,
-     * store arg3, then for each slot set {state,id} to disabled {-1,0,0} if the
-     * slot index equals arg1+0x1EC count, else {index,1,1}. */
-    if (arg2 != 3) return;
-    volatile f32 savedValue = arg3;
+extern "C" void initBonusTrackerSlots(void *tracker, void *countSource, s32 mode, f32 slotValue) {
+    /* When mode==3, mark the bonus tracker active (+0x2F0), store slotValue's bits at
+       +0x26C, and fill its eight 0x10-byte slots (two 4-slot blocks, 0x270..0x2E8) with
+       {state=1, prev=1, id=index}; the slot whose index equals the limit read from
+       countSource+0x1EC instead gets {0, 0, -1}. */
+    if (mode != 3) return;
+    volatile f32 savedValue = slotValue;
     register s32 one = 1;
-    s32 slotCount;
-    u8 *obj = (u8 *)arg0;
+    s32 emptySlotIndex;
+    u8 *trackerBytes = (u8 *)tracker;
     s32 slotIndex = 0;
-    *(u8 *)(obj + 0x2F0) = one;
-    *(u32 *)(obj + 0x26C) = *(volatile u32 *)&savedValue;
+    *(u8 *)(trackerBytes + 0x2F0) = one;
+    *(u32 *)(trackerBytes + 0x26C) = *(volatile u32 *)&savedValue;
     for (s32 block = 0; block < 2; block++) {
 #define SET_SLOT(off) \
-        slotCount = *(s32 *)((u8 *)arg1 + 0x1EC); \
-        if (slotIndex == slotCount) { \
-            *(s32 *)(obj + (off) + 8) = -1; \
-            *(s32 *)(obj + (off)) = 0; \
-            *(s32 *)(obj + (off) + 4) = 0; \
+        emptySlotIndex = *(s32 *)((u8 *)countSource + 0x1EC); \
+        if (slotIndex == emptySlotIndex) { \
+            *(s32 *)(trackerBytes + (off) + 8) = -1; \
+            *(s32 *)(trackerBytes + (off)) = 0; \
+            *(s32 *)(trackerBytes + (off) + 4) = 0; \
         } else { \
-            *(s32 *)(obj + (off) + 8) = slotIndex; \
-            *(s32 *)(obj + (off)) = one; \
-            *(s32 *)(obj + (off) + 4) = one; \
+            *(s32 *)(trackerBytes + (off) + 8) = slotIndex; \
+            *(s32 *)(trackerBytes + (off)) = one; \
+            *(s32 *)(trackerBytes + (off) + 4) = one; \
         }
         SET_SLOT(0x270)
         slotIndex++;
@@ -2579,7 +2580,7 @@ extern "C" void initBonusTrackerSlots(void *arg0, void *arg1, s32 arg2, f32 arg3
         SET_SLOT(0x290)
         slotIndex++;
         SET_SLOT(0x2A0)
-        obj += 0x40;
+        trackerBytes += 0x40;
         slotIndex++;
     }
 #undef SET_SLOT
