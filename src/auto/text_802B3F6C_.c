@@ -5,7 +5,7 @@
 extern void *lbl_8055F9C8;
 extern void fn_80128668(void *);
 extern void freeNewArrayBlock(int);
-extern void fn_802B4D40(void *);
+extern void destroySkagBlock(void *);
 extern int fn_802B40B0(int, int);
 extern unsigned short lbl_8055F9CC;
 extern int fn_802B3FC4(void *);
@@ -630,7 +630,7 @@ void freeSkagTableBlock(void *owner) {
                 entryPtr = (char *)block;
                 do {
                     int keep;
-                    fn_802B4D40(entryPtr);
+                    destroySkagBlock(entryPtr);
                     i += 1;
                     keep = i < 0x400;
                     entryPtr += 8;
@@ -646,7 +646,7 @@ void freeSkagTableBlock(void *owner) {
 #pragma pop
 /* Destroy the object pointed to by *owner (freeing its buffer at offset 0xC,
    clearing its first three fields, and freeing the object), then clear *owner. */
-void fn_802B4D40(void *owner) {
+void destroySkagBlock(void *owner) {
     void *p = *(void **)owner;
     if (p != NULL) {
         if (p != NULL) {
