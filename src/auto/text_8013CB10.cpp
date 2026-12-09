@@ -332,7 +332,7 @@ extern "C" f32 s_floatEpsilon[];
 extern "C" u8 lbl_8055E1BC; /* sudden-death mode is active */
 extern "C" char lbl_8032CA64[]; /* "sudden_death" object name */
 extern "C" f32 getGameElapsedSeconds(void *);
-extern "C" f32 fn_8013CB3C(void);
+extern "C" f32 getCurrentGameTime(void);
 extern "C" s32 getGameFlowState(void);
 extern "C" int strcmp(const char *, const char *);
 
@@ -543,7 +543,7 @@ extern "C" s32 isActiveGameplay(void) {
 
 #define GAME_TIME sCurrentGameTime  /* .sbss: current game time in seconds, advanced every frame */
 #pragma dont_inline on
-extern "C" f32 fn_8013CB3C(void) {
+extern "C" f32 getCurrentGameTime(void) {
     /* Return the current game time (seconds played). */
     return GAME_TIME;
 }
@@ -1575,7 +1575,7 @@ extern "C" void fn_8013EB0C(void *owner, s32 index) {
 extern "C" void fn_8013EB30(void *arg0) {
     union Vec3 { u32 w[3]; f32 f[3]; };
     u8 *self = (u8 *)arg0;
-    f32 elapsed = fn_8013CB3C() - *(f32 *)(self + 0x290);
+    f32 elapsed = getCurrentGameTime() - *(f32 *)(self + 0x290);
     u8 *obj = *(u8 **)(self + 0xB8) + GetPlayerCarIndex(0) * 0x12C;
     Vec3 b;
     u8 *item = *(u8 **)(obj + 0x104);
@@ -1605,7 +1605,7 @@ extern "C" void fn_8013EB30(void *arg0) {
                 f32 y;
                 if (*(u8 **)(self + 0x28C) != item) {
                     *(u8 **)(self + 0x28C) = item;
-                    *(f32 *)(self + 0x290) = fn_8013CB3C();
+                    *(f32 *)(self + 0x290) = getCurrentGameTime();
                 }
                 a = *(Vec3 *)item;
                 b = *(Vec3 *)(item + 0xC);
@@ -1878,7 +1878,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
             factor = factor > lbl_805614A4 ? lbl_805614A4 : factor;
             scale = lbl_805614A4 + factor * lbl_805614AC;
         } else scale = lbl_805614AC;
-        delta = fn_8013CB3C() - *(f32 *)(dataObj + 0x84);
+        delta = getCurrentGameTime() - *(f32 *)(dataObj + 0x84);
         temp = *(f32 *)(lbl_8042FB3C + 0x24);
         delta = (delta - temp - lbl_805614A4) / (*(f32 *)(lbl_8042FB3C + 0x20) - lbl_805614A4);
         normalized = lbl_805614AC;
@@ -2224,7 +2224,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
             }
         }
         {
-            f32 f30 = fn_8013CB3C();
+            f32 f30 = getCurrentGameTime();
             register const s32 *tbl = (const s32 *)lbl_802F93C4;
             register f32 f31 = lbl_805614AC;
             f32 f26 = lbl_805614A4;
@@ -2346,7 +2346,7 @@ extern "C" char lbl_8032CA58[];
 extern void fn_80147BD0(s32, s32, s32, s32, s32, f32);
 extern f32 lbl_805614C4;
 extern f32 getTimerFraction(f32 *);
-extern f32 fn_8013CB3C(void);
+extern f32 getCurrentGameTime(void);
 #pragma processor 750
 #pragma processor 750
 #pragma push
@@ -2415,7 +2415,7 @@ extern f32 fn_8013CB3C(void);
             fn_8013CB90(sp30);
             fn_8013CB90(sp58);
             if (*(s32 *)((u8 *)item + 0x60) > 0) {
-                f32 delta = fn_8013CB3C() - *(f32 *)((u8 *)item + 0xDC);
+                f32 delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 f32 x = *(f32 *)((u8 *)item + 0xD8);
                 f32 scaled = x * lbl_80561498;
                 f32 ratio = ((delta - lbl_805614A4)) / (scaled - lbl_805614A4);
@@ -2423,7 +2423,7 @@ extern f32 fn_8013CB3C(void);
                 v = (v < ratio) ? v : ratio;
                 v = (v > lbl_805614A4) ? v : lbl_805614A4;
                 fn_80147BD0((s32)sp58, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
-                delta = fn_8013CB3C() - *(f32 *)((u8 *)item + 0xDC);
+                delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 x = *(f32 *)((u8 *)item + 0xD8);
                 scaled = x * lbl_80561498;
                 ratio = (delta - scaled) / (x - scaled);
@@ -2902,7 +2902,7 @@ extern "C" void *fn_80142BD8(void *);
 extern "C" void *fn_80142C28(void *, void *);
 extern "C" void fn_80142C5C(void *, u8 *);
 extern "C" u8 *fn_80142C9C(u8 *, s32);
-extern "C" f32 fn_8013CB3C(void);
+extern "C" f32 getCurrentGameTime(void);
 extern "C" f32 lbl_805614A4, lbl_80561498, lbl_805614FC, lbl_80561588;
 extern "C" u8 lbl_8055E1BC;
 extern "C" u8 lbl_8042FB3C[];
@@ -2932,7 +2932,7 @@ extern "C" void fn_80141574(char *arg0) {
         tab = lbl_802F93B0;
         for (i = 0; i < *(s32 *)(self + 0xBC); i++) {
             e = fn_80142D3C(self, i);
-            f30 = fn_8013CB3C();
+            f30 = getCurrentGameTime();
             if (*(u8 *)(e + 0x118) != 0 && *(s32 *)(e + 0x11C) != 1) {
                 if (fn_801B306C() <= f31) {
                     if (((s32 (*)(void *, f32))fn_80142D34)(self, f30) == 0 && *(void **)(e + 0x104) == 0 && fn_8013D1F0(i) > 0) {
@@ -3305,7 +3305,7 @@ extern "C" f32 lbl_805614A4;
 extern "C" f32 lbl_805614AC;
 extern "C" u8 lbl_8055E1BC;
 extern "C" f32 getGameElapsedSeconds(void *);
-extern "C" f32 fn_8013CB3C(void);
+extern "C" f32 getCurrentGameTime(void);
 extern "C" void fn_8001DAE8_2(void *, f32);
 #pragma scheduling on
 extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
@@ -3336,7 +3336,7 @@ extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
             s32 pendingCount = *(volatile s32 *)(base + 0xE4);
             if (pendingCount > 0) {
                 *(s32 *)(base + 0xF4) = pendingCount;
-                *(f32 *)(base + 0xF0) = fn_8013CB3C();
+                *(f32 *)(base + 0xF0) = getCurrentGameTime();
                 *(volatile s32 *)(base + 0xE4) = 0;
             }
             pendingCount = *(volatile s32 *)(base + 0x100);
@@ -3390,7 +3390,7 @@ extern "C" u8 *fn_801421C0(u8 *state) {
     return *(u8 **)(group + 4) + index * 0x14;
 }
 
-extern "C" f32 fn_8013CB3C(void);
+extern "C" f32 getCurrentGameTime(void);
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
 extern "C" void fn_801421D8(void *arg0, void *arg1) {
@@ -3400,7 +3400,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     u8 *row;
     register s32 n;
     *(f32 *)(b + 0xB4) = getGameElapsedSeconds(b + 0xB0);
-    f32 time = fn_8013CB3C() - *(f32 *)(b + 0x84);
+    f32 time = getCurrentGameTime() - *(f32 *)(b + 0x84);
     time -= *(f32 *)(lbl_8042FB3C + 0x24);
     f32 one = lbl_805614A4;
     f32 span = *(f32 *)(lbl_8042FB3C + 0x20);
@@ -3448,7 +3448,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     else *(s32 *)(b + 0x58) = 0;
     *(s32 *)(b + 0x50) = 1;
     *(s32 *)(b + 0x54) = *(s32 *)b;
-    time = fn_8013CB3C() - *(f32 *)(b + 0x84);
+    time = getCurrentGameTime() - *(f32 *)(b + 0x84);
     time -= *(f32 *)(lbl_8042FB3C + 0x24);
     one = lbl_805614A4;
     span = *(f32 *)(lbl_8042FB3C + 0x20);
@@ -3473,7 +3473,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     }
     *(s32 *)(b + 0x60) = n2;
     *(s32 *)(b + 0x80) = *(s32 *)(b + 0x48) * *(s32 *)(b + 0x4C) * (*(s32 *)(b + 0x5C) * *(s32 *)(b + 0x50)) + (n2 + *(s32 *)(b + 0x58));
-    *(f32 *)(b + 0x84) = fn_8013CB3C();
+    *(f32 *)(b + 0x84) = getCurrentGameTime();
     *(f32 *)(b + 0xDC) = getGameElapsedSeconds(b + 0xD8);
     *(f32 *)(b + 0xCC) = getGameElapsedSeconds(b + 0xC8);
     *(s32 *)(b + 0x10C) += *(s32 *)(b + 0x80);
@@ -3494,7 +3494,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
                 if (!(*(f32*)&s_floatEpsilon >= (f32)__fabs((f64)x))) {
                     if (*(s32 *)(b + 0xE4) > 0) {
                         *(s32 *)(b + 0xF4) = *(s32 *)(b + 0xE4);
-                        *(f32 *)(b + 0xF0) = fn_8013CB3C();
+                        *(f32 *)(b + 0xF0) = getCurrentGameTime();
                         *(s32 *)(b + 0xE4) = 0;
                     }
                     if (*(s32 *)(b + 0x100) > 0) {
@@ -3549,7 +3549,7 @@ extern "C" void fn_80142650(void *arg0)
             if ((*((s32 *) (base + 0xE4))) > 0)
             {
               *((s32 *) (base + 0xF4)) = *((s32 *) (base + 0xE4));
-              *((f32 *) (base + 0xF0)) = fn_8013CB3C();
+              *((f32 *) (base + 0xF0)) = getCurrentGameTime();
               do
               {
                 *((s32 *) (base + 0xE4)) = 0;
@@ -3612,7 +3612,7 @@ extern "C" s32 getTimeBonusScore(void *zone, void *entry) {
      * stamp at +0x84, then fades linearly to 0 over bonusFadeout seconds.  While any
      * of it is left the entry still scores the whole (rounded) multiplier; once the
      * fade has run out it scores nothing.  arg0 is the ZoneMaster and is unused. */
-    f32 elapsed = fn_8013CB3C() - *(f32 *)((u8 *)entry + 0x84);
+    f32 elapsed = getCurrentGameTime() - *(f32 *)((u8 *)entry + 0x84);
     elapsed -= gTimeBonus.bonusFreeze;
     f32 zero = lbl_805614A4;         /* 0.0f */
     f32 fadeout = gTimeBonus.bonusFadeout;
@@ -3672,7 +3672,7 @@ extern "C" void fn_801429F0(void *arg0) {
     s32 temp_r0 = *(s32 *)(p + 0xE4);
     if (temp_r0 > 0) {
         *(s32 *)(p + 0xF4) = temp_r0;
-        *(f32 *)(p + 0xF0) = fn_8013CB3C();
+        *(f32 *)(p + 0xF0) = getCurrentGameTime();
         *(s32 *)(p + 0xE4) = 0;
     }
     if (*(s32 *)(p + 0x100) > 0)
@@ -3700,7 +3700,7 @@ extern "C" void fn_801429F0(void *arg0) {
     temp_r0 = *(s32 *)(p + 0xE4);
     if (temp_r0 > 0) {
         *(s32 *)(p + 0xF4) = temp_r0;
-        *(f32 *)(p + 0xF0) = fn_8013CB3C();
+        *(f32 *)(p + 0xF0) = getCurrentGameTime();
         *(s32 *)(p + 0xE4) = 0;
     }
     temp_r0 = *(s32 *)(p + 0x100);
@@ -4175,7 +4175,7 @@ extern "C" void fn_801432D4(TObj20b *owner, s32 index) {
         *(s32 *)(entry + 0x104) = zero;
         if (*(s32 *)(entry + 0xE4) > 0) {
             *(s32 *)(entry + 0xF4) = *(s32 *)(entry + 0xE4);
-            *(f32 *)(entry + 0xF0) = fn_8013CB3C();
+            *(f32 *)(entry + 0xF0) = getCurrentGameTime();
             *(s32 *)(entry + 0xE4) = zero;
         }
         if (*(s32 *)(entry + 0x100) > 0) {
