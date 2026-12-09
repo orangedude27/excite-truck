@@ -9,7 +9,7 @@ __declspec(section ".data") extern Unk804BD790 lbl_804BD790[2];
 extern f32 lbl_80564978;
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern u8 lbl_8055F8F1;
+extern u8 gZoneLiteForceSlot;
 extern char lbl_804BD6F8[];
 extern f32 lbl_80564970, lbl_80564974, lbl_8056497C, lbl_80564980;
 extern void MRModel_GetBoundingBoxArray(void *, f32 *);
@@ -214,7 +214,7 @@ void initZoneLiteDisplay(void) {
             entry += 2;
         } while (i < 4U);
         fn_802A9090(&lbl_8055F8F8, &lbl_8055F908);
-        lbl_8055F8F1 = 0;
+        gZoneLiteForceSlot = 0;
         lbl_8055CC58 = fn_802CAC28(lbl_80349D88, 0);
         fn_802A9574();
     }
@@ -293,7 +293,7 @@ void fn_802A9428(void) {
     current = (s32 *)getGameStateSub(&base->unk98[index].a);
     {
         s32 limit = current[2];
-        if (lbl_8055F8F1 != 0 || kind >= limit)
+        if (gZoneLiteForceSlot != 0 || kind >= limit)
             selected = 3;
         else if ((u32)(kind + 1) < 4U)
             selected = kind;
@@ -326,7 +326,7 @@ void fn_802A95A8(f32 *pos, f32 *dir) {
 
 /* Set the global flag read by fn_802A9428 when choosing a model slot. */
 void fn_802A95AC(u8 value) {
-    lbl_8055F8F1 = value;
+    gZoneLiteForceSlot = value;
 }
 extern u8 gZoneLiteActive;
 extern s32 lbl_8055CC58;
