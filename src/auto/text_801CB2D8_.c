@@ -1611,36 +1611,39 @@ s32 fn_801CD49C(void) {
 extern void addPendingCounterValue(int, int);
 extern char lbl_80337D34[];
 void queueAwardPlace(int playerIndex, int place) {
-    u8 *awardsBase;
-    u8 *entry;
-    s32 slotIndex;
-    u8 slotState;
+    StatHandler *awards;
+    u8 *carRecord;
+    s32 playerSlot;
+    u8 playerStatus;
 
-    /* Queue a pending award place for a player, or abort if one is already pending. */
+    /* Queue a player's award place: bail out when the stat manager is
+       unavailable or paused or the player's slot is not free, else store the
+       place in pendingPlace (panicking "Awards: place was pushed to me twice!"
+       if one is already queued) and bank a "win" counter for 1st place. */
     if (statManagerIsUnavailable() != 0) return;
-    awardsBase = (u8 *)sStatHandler;
-    if (awardsBase[0x10] != 0) return;
+    awards = (StatHandler *)sStatHandler;
+    if (awards->paused != 0) return;
 
-    entry = ((u8 *(*)(s32))getCarRecord)(playerIndex);
-    if (entry[0] != 0) {
-        slotIndex = entry[0xB4] & 3;
+    carRecord = ((u8 *(*)(s32))getCarRecord)(playerIndex);
+    if (carRecord[0] != 0) {
+        playerSlot = carRecord[0xB4] & 3;
     } else {
-        slotIndex = -1;
+        playerSlot = -1;
     }
 
-    if (slotIndex >= 0) {
-        slotState = awardsBase[slotIndex + 0x11];
+    if (playerSlot >= 0) {
+        playerStatus = (u8)awards->player[playerSlot];
     } else {
-        slotState = 1;
+        playerStatus = 1;
     }
-    if (slotState != 0) return;
+    if (playerStatus != 0) return;
 
-    entry = ((u8 *(*)(s32))getCarRecord)(playerIndex);
-    if (entry[0] == 0) return;
+    carRecord = ((u8 *(*)(s32))getCarRecord)(playerIndex);
+    if (carRecord[0] == 0) return;
 
-    if (*(s32 *)(awardsBase + 0x2A8) == 0) {
-        *(s32 *)(awardsBase + 0x2A8) = place;
-        if (place == 1) addPendingCounterValue(1, 1);
+    if (awards->pendingPlace == 0) {
+        awards->pendingPlace = place;
+        if (place == 1) addPendingCounterValue(1, 1); /* ACH_COUNTER_WIN */
     } else {
         ((void (*)(char *, ...))Abend_Panic)(lbl_80337D34);
     }
