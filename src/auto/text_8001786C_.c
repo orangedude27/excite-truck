@@ -379,13 +379,13 @@ void BuildEntryPairs(s32 *pairList, s32 numPairs, s32 *exclusions) {
 }
 #pragma scheduling reset
 /* Whether the fixed roster holds exactly one driver/vehicle entry. */
-s32 fn_80017F40(void) {
+s32 hasSingleBaseEntry(void) {
     return GetBaseEntryCount() == 1;
 }
 
 extern void* getEveRecord(s32);
 extern void* getEventContestEntry(s32, s32);
-extern s32 fn_80017F40(void);
+extern s32 hasSingleBaseEntry(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 s32 getEventTargetEntryCount(s32 eventId) {
@@ -402,7 +402,7 @@ s32 getEventTargetEntryCount(s32 eventId) {
         if (value > best) best = value;
         return best;
     }
-    if (fn_80017F40() == 0) return GetBaseEntryCount();
+    if (hasSingleBaseEntry() == 0) return GetBaseEntryCount();
     best = 0;
     eventRecord = getEveRecord(eventId);
     index = 0;
@@ -586,7 +586,7 @@ s32 fn_800183C0(void *entry) {
         if (value > best) best = value;
         return best;
     }
-    if (fn_80017F40() != 0) {
+    if (hasSingleBaseEntry() != 0) {
         value = fn_800167F4();
         best = *(s32 *)((char *)entry + 0x10);
         if (value > best) best = value;
