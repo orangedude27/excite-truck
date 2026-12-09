@@ -2368,7 +2368,7 @@ int fn_80175A68(void *unused, float *arg0, float *arg1, int arg2, void *unused2,
   float first;
   float s;
   float af4;
-  Fn8017431CV3 v;
+      Vec3f v;
   p = (float *) getRegisteredObject(arg2);
   first = p[0x54 / 4];
   s = lbl_80561AF0;
