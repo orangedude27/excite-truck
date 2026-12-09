@@ -182,7 +182,7 @@ void fn_802E8918(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_802E8920(int requestedFreeBytes) {
+void recoverNandSpace(int requestedFreeBytes) {
     /* Recover free NAND space: see how far over its block/file limits the title is, print a
      * warning for each exceeded limit, then keep running recovery requests until the check
      * comes back clean; a fatal NANDCheck error is logged and reported instead. */
@@ -438,7 +438,7 @@ extern int fn_802E8A18(void);
 extern int rmemcardFileExists(const char *);
 extern int rmemcardRecover(void);
 extern void rmemcardCorruptReset(void);
-extern void fn_802E8920(int);
+extern void recoverNandSpace(int);
 /* NAND device availability check: hardwired to 1 (device present) in this build, gating save/menu paths that call it. */
 u32 fn_802E8D84(void) { return 1; }
 
@@ -480,7 +480,7 @@ u32 fn_802E8D84(void) { return 1; }
 #define rmemcard_wait_async     rmemcardWaitAsync
 #define rmemcard_test_banner_ok fn_802E8A18
 #define rmemcard_file_exists    rmemcardFileExists
-#define rmemcard_recover_space  fn_802E8920
+#define rmemcard_recover_space  recoverNandSpace
 #define rmemcard_async_state    lbl_80507288
 #define rmemcard_timeout_msg    lbl_8034E024
 #define RMEMCARD_ASYNC_BUFFER_SIZE 0x55730
