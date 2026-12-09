@@ -172,7 +172,7 @@ int fn_80214A9C(int);
 extern int setActiveWindowMenuIndex();
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void fn_8024C628(void) {
+void updateEventPathMenuStates(void) {
     int menuOffset;
     int playerIndex;
     int allComplete;
@@ -251,7 +251,7 @@ unsigned int fn_8024C768(void)
   args[9] = 0;
   args[6] = 8;
   args[11] = 3;
-  args[7] = (int) ((char *) (&fn_8024C628));
+  args[7] = (int) ((char *) (&updateEventPathMenuStates));
   args[5] = (int) lbl_8055BAC0;
   args[10] = (int) lbl_8055C01C;
   args[13] = 0;
