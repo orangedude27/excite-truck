@@ -2206,7 +2206,7 @@ extern "C" void *__dt__Q34nw4r3lyt8MaterialFv(void *this_, s32 deleteFlag) {
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv((u8 *)this_ + 0x18, 0);
         }
         if (deleteFlag > 0) {
-            ((void (*)(void *))fn_80128668)(this_);
+            ((void (*)(void *))deleteCppObject)(this_);
         }
     }
     return this_;
