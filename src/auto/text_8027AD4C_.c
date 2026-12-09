@@ -1354,7 +1354,7 @@ void fn_8027C610(void) {
 }
 
 #pragma cplusplus on
-extern "C" long fn_8027C650(void *contest) {
+extern "C" long checkContestGradeRequirement(void *contest) {
     class GradeTableList {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -1404,13 +1404,13 @@ long fn_8027C71C(void *event) {
     return flag;
 }
 
-long fn_8027C650(void *);
+long checkContestGradeRequirement(void *);
 extern char lbl_80347A50[];
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" long fn_8027C788(void *recordPtr) {
     /* Career-mode goal check for one event_path: walks the path's child nodes and,
-       for every event_goal, asks fn_8027C650 whether the contest named by its
+       for every event_goal, asks checkContestGradeRequirement whether the contest named by its
        contest_name attribute has a passing saved grade. Returns 0 at the first
        still-open goal, 1 once the whole path is cleared. */
     struct GoalObject {
@@ -1435,7 +1435,7 @@ extern "C" long fn_8027C788(void *recordPtr) {
     long index = 0;
     while ((goal = ((PathObject *)record->pathObject)->getChild(index)) != 0) {
         if (stricmp(goal->getTypeName(), OBJ_TYPE_EVENT_GOAL) == 0) {
-            if (fn_8027C650(fn_8027C120(lbl_8055F654,
+            if (checkContestGradeRequirement(fn_8027C120(lbl_8055F654,
                                         (long)goal->getString(ATTR_CONTEST_NAME))) == 0) {
                 return 0;
             }
@@ -1758,7 +1758,7 @@ long fn_8027CE4C(long contestName) {
 /* EventPath query for a contest name: finds the contest in the manager's contest-event
  * array (lbl_8055F654, see fn_8027C120) and asks the handler for that record's
  * event-path type (0 = career, 1 = challenge) whether the contest's save record has
- * reached its passing grade -- the career handler (fn_8027C650) compares it with the
+ * reached its passing grade -- the career handler (checkContestGradeRequirement) compares it with the
  * grade the grade table demands, the challenge handler (fn_8027CA1C) with the grade
  * named by the contest object's "passing_grade" attribute.  fn_8027AD4C stores the
  * answer at +0x10 of the "event_goal" object it is reading; an unknown type is
@@ -1769,7 +1769,7 @@ long fn_8027CEC4(long contestName) {
     long pathType = event->eventId;
     switch (pathType) {
     case 0:
-        return ((long (*)(void))fn_8027C650)();
+        return ((long (*)(void))checkContestGradeRequirement)();
     case 1:
         return ((long (*)(void))fn_8027CA1C)();
     default:
@@ -1850,7 +1850,7 @@ extern "C" long fn_8027D068(long bracketName) {
 /* EventPath query for a bracket: finds the bracket's record in the manager's goal
  * table (lbl_8055F654 + 0xAF0C) and asks the handler for that record's event-path
  * type (0 = career, 1 = challenge) whether every "event_goal" contest of the
- * bracket passes that mode's unlock check (fn_8027C650 / fn_8027CA1C compare the
+ * bracket passes that mode's unlock check (checkContestGradeRequirement / fn_8027CA1C compare the
  * contest's save record with what it takes to clear it).  Returns 0 as soon as one
  * goal fails, 1 when the bracket is through; an unknown type is reported and
  * counted as passed.  The record pointer is still in r3 when the handler is
