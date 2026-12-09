@@ -151,7 +151,7 @@ public:
 
 extern "C" u8 fn_802A4A20(void);
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" char lbl_80349928[];
+extern "C" char s_terrainNameFormat[];
 extern "C" char lbl_80349BA0[];
 extern "C" char lbl_8055CBA4;
 class Receiver802A194C { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(void*); };
@@ -198,7 +198,7 @@ extern "C" void initTerrainTrailHandlers(void) {
     slot = s_terrainTrailHandlers;
     slotIndex = 0;
 loop:
-    ((void (*)(void *, s32, const char *, ...))boundedSprintf)(terrainName, 0x20, lbl_80349928, slotIndex);
+    ((void (*)(void *, s32, const char *, ...))boundedSprintf)(terrainName, 0x20, s_terrainNameFormat, slotIndex);
     {
         void *obj = fn_802AE414(terrainName);
         if (obj != 0)
@@ -373,7 +373,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
         void *item;
     };
     Receiver *receiver = (Receiver *)terrainObj;
-    char *nameStrings = lbl_80349928;
+    char *nameStrings = s_terrainNameFormat;
     void **handlerSlots;
     s32 trailType;
     s32 i;
