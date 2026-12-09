@@ -11,7 +11,7 @@ extern signed char gBase64Alphabet[];          /* the alphabet itself */
 extern int memset(void *, int, unsigned int);
 /* base64CharValue: the 6-bit value of a base64 character, building the reverse of
  * the alphabet above on the first call. */
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma dont_inline on
 unsigned char base64CharValue(signed char arg0) {
     int i;
