@@ -95,7 +95,7 @@ void *fn_80179D08(void *object) {
     return object;
 }
 #pragma scheduling on
-/* Head of a stream-loaded object (vtable lbl_80331C70).  fn_801783A8 creates one
+/* Head of a stream-loaded object (vtable lbl_80331C70).  createStreamObject creates one
  * through its provider, records the size of the data block it came from and calls
  * the first virtual method, fn_80179D94, which reads the block and stores its
  * pointer at +0x0C. */
@@ -107,7 +107,7 @@ struct StreamObjectHeader {
 };
 
 /* Remember on a freshly created stream object (+0x08) how large the data block
- * it was made from is; fn_801783A8 calls this between creating the object and
+ * it was made from is; createStreamObject calls this between creating the object and
  * handing it to its read-from-block virtual method. */
 void fn_80179D8C(void *object, s32 blockSize) {
     ((struct StreamObjectHeader *)object)->blockSize = blockSize;

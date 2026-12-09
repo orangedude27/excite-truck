@@ -608,7 +608,7 @@ extern "C" void *lbl_8055E454;
 extern "C" void fn_80179D8C(void *, int);
 extern "C" long Abend_Panic(const char *, long, ...);
 #pragma cplusplus on
-/* Create a stream-loaded game object from a serialized data block. Look up the provider registered for the four-character id at the head of the block, call its factory, record the block size on the new object and invoke its block-reading virtual method; panic with a formatted error if no provider or factory exists, or creation fails. */ extern "C" void **fn_801783A8(int *dataBlock, int blockSize) {
+/* Create a stream-loaded game object from a serialized data block. Look up the provider registered for the four-character id at the head of the block, call its factory, record the block size on the new object and invoke its block-reading virtual method; panic with a formatted error if no provider or factory exists, or creation fails. */ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
     struct Provider {
         int id;
         int reserved;
@@ -748,7 +748,7 @@ int fn_80178678(void *stream, void **outObject, int expectedType) {
     fn_8012F550(stream, &buffer, ((int *)buffer)[1]);
 
     if (expectedType == fn_80178604(buffer)) {
-        loadedObj = fn_801783A8(buffer, dataSize);
+        loadedObj = createStreamObject(buffer, dataSize);
     } else {
         loadedObj = 0;
     }
@@ -1383,7 +1383,7 @@ void fn_801792F4(void) {
 extern void *lbl_8055E454;
 void* fn_801792F8(void) {
     /* lbl_8055E454 points at the current mode/request data object while it is
-     * being set up (stored by fn_801783A8, then cleared); callers read its mode
+     * being set up (stored by createStreamObject, then cleared); callers read its mode
      * id and flags at +0x50/+0xD8. */
     #define sCurrentModeObject lbl_8055E454
     return sCurrentModeObject;
