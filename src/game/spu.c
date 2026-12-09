@@ -976,7 +976,7 @@ void *spuChannelAllocate(void *sample) {
         *(int *)((char *)sample + SPU_SAMPLE_ACTIVE_CHANNELS_OFFSET) -= 1;
     }
     ((unsigned char *)channel)[0x20] = 0;
-    lbl_8055FF98 -= 1;
+    gSpuActiveVoices -= 1;
 }
 
 /* SND_Start: start this SPU voice from the beginning by clearing its ADPCM flag
