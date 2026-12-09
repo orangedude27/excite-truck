@@ -33,6 +33,8 @@ void ExternalSoundPlayer::RemoveSoundList(BasicSound* sound) {
     sound->SetExternalSoundPlayer(NULL);
 }
 
+/* Return the playing sound with the lowest current player priority in the
+   sound list, or NULL when no sound is playing. */
 BasicSound* ExternalSoundPlayer::GetLowestPrioritySound() {
     int lowestPrio = BasicSound::PRIORITY_MAX + 1;
     BasicSound* pLowest = NULL;
