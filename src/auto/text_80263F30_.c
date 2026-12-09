@@ -1261,7 +1261,7 @@ void startFadeInTrail(void) {
     fn_80236954(lbl_8055C4A8);
 }
 
-void fn_80265904(void) {
+void updateFadeInTrail(void) {
     /* Fade-in callback: after updating the trail manager, if the "fade_in" trail exists
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
@@ -1277,7 +1277,7 @@ extern int lbl_802FA73C[5];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055BAB8[];
 extern void startFadeInTrail(void);
-extern void fn_80265904(void);
+extern void updateFadeInTrail(void);
 #pragma push
 #pragma use_lmw_stmw off
 void startFadeIn(void)
@@ -1310,7 +1310,7 @@ void startFadeIn(void)
 
   menu.entries[1].type = 8;
   menu.entries[1].label = (void *)lbl_8055BAB8;
-  menu.entries[1].value = (void *)fn_80265904;
+  menu.entries[1].value = (void *)updateFadeInTrail;
   menu.entries[1].flags = 2;
   menu.entries[1].id = 0;
 
