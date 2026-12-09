@@ -998,7 +998,7 @@ void spuChannelStartLoop(void *channel) {
 }
 
 /* SND_Stop: clear the channel's want-play flag so it stops after the current frame. */
-void fn_802E61D8(void *channel) {
+void spuChannelStop(void *channel) {
     ((struct SpuChannel *)channel)->wantPlay = 0;
 }
 

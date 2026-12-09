@@ -239,7 +239,7 @@ extern "C" void fn_8020A978(void *arg0) {
 extern void fn_802E59BC(void *);
 extern void Spu_CacheVoiceByPath(int, int);
 extern void fn_802E6138(void);
-extern void fn_802E61D8(void *);
+extern void spuChannelStop(void *);
 void fn_8020AA0C(void *self) {
     /* VoiceSnd::releaseVoices — stop and release both AX voice handles, clear
        them, set state to stopped (3) and clear the mute flag. */
@@ -255,10 +255,10 @@ void fn_8020AA0C(void *self) {
     int handle = snd->voice;
 
     if (handle != 0) {
-        fn_802E61D8((void *)handle);
+        spuChannelStop((void *)handle);
         handle = snd->voice2;
         if (handle != 0) {
-            fn_802E61D8((void *)handle);
+            spuChannelStop((void *)handle);
         }
         handle = snd->voice2;
         if (handle != 0) {
@@ -556,10 +556,10 @@ extern char lbl_8033C3F4[];
         voice = *(void **)((char *)voiceSnd + 8);
         *(void **)voiceSnd = (void *)lbl_8033C3F4;
         if (voice != 0)
-            fn_802E61D8(voice);
+            spuChannelStop(voice);
         resource = *(int *)((char *)voiceSnd + 0xC);
         if (resource != 0)
-            fn_802E61D8((void *)resource);
+            spuChannelStop((void *)resource);
         resource = *(int *)((char *)voiceSnd + 0xC);
         if (resource != 0) {
             ((void (*)(void *))fn_802E6138)((void *)resource);
@@ -921,9 +921,9 @@ void fn_8020B908(void *self) {
         snd->mute = 1;
         lbl_8055EDFC++;
         if (snd->voice != 0) {
-            fn_802E61D8(snd->voice);
+            spuChannelStop(snd->voice);
             if (snd->voice2 != 0)
-                fn_802E61D8(snd->voice2);
+                spuChannelStop(snd->voice2);
             if (snd->voice2 != 0) {
                 SND_ReleaseVoice(snd->voice2);
                 snd->voice2 = 0;
