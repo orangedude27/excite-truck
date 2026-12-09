@@ -2881,7 +2881,7 @@ extern "C" void fn_8013EB0C(void *, s32);
 extern "C" u32 updateResultsOverlayRow(void *, void *);
 extern "C" void fn_80141C84(void *, s32);
 extern "C" f32 fn_80141C9C(f32);
-extern "C" void fn_80141CC0(char *);
+extern "C" void setChallengeCompleteTexts(char *);
 extern "C" void fn_80141DAC(char *);
 extern "C" s32 fn_80141E90(f32 *, f32);
 extern "C" void *fn_80141EB0(RingBuf8013D2C4 *);
@@ -3053,7 +3053,7 @@ extern "C" void fn_80141574(char *arg0) {
                         if (isNearlyZero(*(f32 *)(e + 0x94)) != 0)
                             fn_80141DAC((char *)(self + 0x134));
                         else
-                            fn_80141CC0((char *)(self + 0x134));
+                            setChallengeCompleteTexts((char *)(self + 0x134));
                         *(s32 *)(e + 0x11C) = 1;
                         *(f32 *)(e + 0x120) = f30;
                         s32 v = (s32)fn_80141C9C(*(f32 *)(e + 0x108));
@@ -3101,7 +3101,7 @@ extern "C" f32 fn_80141C9C(f32 value) {
 #pragma scheduling invalid_target
 /* Copy three bounded (20-byte) name strings into fixed fields of the record:
    offsets 0xC6 and 0xDA from looked-up names, and 0xEE from a default string. */
-extern "C" void fn_80141CC0(char *arg0) {
+extern "C" void setChallengeCompleteTexts(char *arg0) {
     {
         char *src = (char *)getLocalizedText(challengeComplete1Key);
         char c;
