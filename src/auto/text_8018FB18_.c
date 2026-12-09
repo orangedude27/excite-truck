@@ -285,7 +285,7 @@ extern int fn_80128668();
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void *fn_8018FE8C(void *self, s32 deleteFlag) {
+extern "C" void *destroyHybrid(void *self, s32 deleteFlag) {
     /* RealName: Hybrid_scalarDeletingDestructor. Tears down a Hybrid (the 0x3C-byte
        object built by createHybrid): reset its vtable, ping the optional stub hook,
        destroy the three owned subobjects and clear their slots, then decrement the
