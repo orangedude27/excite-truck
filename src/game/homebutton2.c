@@ -82,15 +82,13 @@ extern void fn_802E3804(s32, s32, s32);
 extern void closeFileHandle(s32 *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* Returns the per-language homeBtn_*.arc filename from the homebutton2 string table for the language index at lbl_80558860+0x1C, resetting out-of-range values to 0 (Japanese). */
-/* Return the localized homeBtn_*.arc filename for the console language, resetting out-of-range values to Japanese. */ void *getHomeBtnArchiveName(void) {
-#define gHomeBtn2Resources lbl_80558860
-#define gHomeBtn2Strings lbl_8034E9E0
-    s32 language = *(s32 *)(gHomeBtn2Resources + 0x1c);
-    char *strBase = gHomeBtn2Strings;
+/* Return the localized homeBtn_*.arc filename for the console language, resetting out-of-range values to Japanese. */
+void *getHomeBtnArchiveName(void) {
+    s32 language = *(s32 *)(lbl_80558860 + 0x1c);
+    char *strBase = lbl_8034E9E0;
     switch (language) {
     default:
-        *(s32 *)(gHomeBtn2Resources + 0x1c) = 0;
+        *(s32 *)(lbl_80558860 + 0x1c) = 0;
     case 0: return strBase + 0x34; /* "homeBtn.arc" */
     case 1: return strBase + 0x40; /* "homeBtn_ENG.arc" */
     case 2: return strBase + 0x50; /* "homeBtn_GER.arc" */
@@ -99,8 +97,6 @@ extern void closeFileHandle(s32 *);
     case 5: return strBase + 0x80; /* "homeBtn_ITA.arc" */
     case 6: return strBase + 0x90; /* "homeBtn_NED.arc" */
     }
-#undef gHomeBtn2Strings
-#undef gHomeBtn2Resources
 }
 #pragma dont_inline off
 
