@@ -721,6 +721,11 @@ extern "C" void *fn_800E2D74(void *self, int deleteFlag) {
 
 #pragma push
 #pragma use_lmw_stmw off
+static inline nw4hbm::ut::detail::LinkListNode *AxVoiceListNode(void *p)
+{
+  (void) ((p != 0) || (Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130), 0));
+  return (nw4hbm::ut::detail::LinkListNode *) ((char *) p + 0x1A8);
+}
 extern "C" void fn_800E2E24(void *self)
 {
   if ((*((unsigned char *) (((char *) self) + 0x6C30))) == 0)
@@ -1362,8 +1367,9 @@ extern "C" void fn_800E3DDC(void *arg0, void *arg1)
   Mgr *m = (Mgr *) arg0;
   register void *it1;
   register void *it2;
-  unsigned int outerLevel = OSDisableInterrupts();
-  unsigned int level = (0, OSDisableInterrupts());
+  register unsigned int level;
+  register unsigned int outerLevel = OSDisableInterrupts();
+  level = (0, OSDisableInterrupts());
   if (arg1 == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
