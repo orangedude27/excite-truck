@@ -2179,7 +2179,7 @@ extern "C" void Init__Q34nw4r3lyt8MaterialFv(void *arg0) {
 }
 extern "C" void __array_delete(void *, void *, s32, s32);
 extern "C" void fn_800D2DD4(void);
-extern "C" s32 fn_80128668(void);
+extern "C" s32 deleteCppObject(void);
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, s32);
 extern "C" void *__dt__Q34nw4r3lyt8MaterialFv(void *this_, s32 deleteFlag) {
     extern char lbl_8031FF08[];
