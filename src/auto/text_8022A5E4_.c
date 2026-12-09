@@ -575,42 +575,42 @@ check:
 }
 extern int fontStringWidth(int *, const char *);
 extern int fontLineHeight(int *);
-/* Advances a cursor position over up to maxChars of text in the current UI font context, measuring glyph advance/newline height via the vector or bitmap font. */
-void measureTextEndPosition(const char *unusedLabel, const char *text, int maxChars, int *outX, int *outY) {
+/* Advances a cursor over up to maxChars of text in a UI style's font, measuring glyph advances and newline heights, and writes the end position through outX/outY. */
+void measureTextEndPosition(const char *style, const char *text, int maxChars, int *outX, int *outY) {
     union LocalChar {
         short half;
         char byte;
     } sp8;
-    void *ctx;
-    int x;
-    int y;
-    int i;
-    ctx = UIStyle_get();
+    void *styleRec;
+    int cursorX;
+    int cursorY;
+    int charCount;
+    styleRec = UIStyle_get();
     sp8.half = 0;
-    i = 0;
-    x = *(int *)((char *)ctx + 0x44);
-    y = *(int *)((char *)ctx + 0x48);
-    while (*text != 0 && i < maxChars) {
+    charCount = 0;
+    cursorX = *(int *)((char *)styleRec + 0x44);
+    cursorY = *(int *)((char *)styleRec + 0x48);
+    while (*text != 0 && charCount < maxChars) {
         if (*text != 10) {
             sp8.byte = *text;
-            if (*(int *)((char *)ctx + 8) != 0) {
-                x += (int)((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)ctx + 8), &sp8.byte, lbl_80563588);
-            } else if (*(int *)((char *)ctx + 4) != 0) {
-                x += fontStringWidth(*(int **)((char *)ctx + 4), &sp8.byte);
+            if (*(int *)((char *)styleRec + 8) != 0) {
+                cursorX += (int)((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)styleRec + 8), &sp8.byte, lbl_80563588);
+            } else if (*(int *)((char *)styleRec + 4) != 0) {
+                cursorX += fontStringWidth(*(int **)((char *)styleRec + 4), &sp8.byte);
             }
         } else {
-            if (*(int *)((char *)ctx + 8) != 0) {
-                y += fontGlyphHeight(*(int *)((char *)ctx + 8));
-            } else if (*(int *)((char *)ctx + 4) != 0) {
-                y += fontLineHeight(*(int **)((char *)ctx + 4));
+            if (*(int *)((char *)styleRec + 8) != 0) {
+                cursorY += fontGlyphHeight(*(int *)((char *)styleRec + 8));
+            } else if (*(int *)((char *)styleRec + 4) != 0) {
+                cursorY += fontLineHeight(*(int **)((char *)styleRec + 4));
             }
-            x = *(int *)((char *)ctx + 0x44);
+            cursorX = *(int *)((char *)styleRec + 0x44);
         }
-        i++;
+        charCount++;
         text++;
     }
-    *outX = x;
-    *outY = y;
+    *outX = cursorX;
+    *outY = cursorY;
 }
 
 #pragma push
