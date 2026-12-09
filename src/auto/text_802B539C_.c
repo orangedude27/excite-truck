@@ -21,7 +21,7 @@ extern const char lbl_8034A510[];
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 extern void releaseValueFile(int);
-extern void MRModel_ReleaseModel(void);
+extern void MRModel_ReleaseModel(int);
 /* UMat ("unified material") resource lists: an array of `count` entries.
  * s_umatArchives holds the archives loadUMatArchives opened (umat.val and the
  * "include" archives it pulls in); lbl_804BE4AC holds the
