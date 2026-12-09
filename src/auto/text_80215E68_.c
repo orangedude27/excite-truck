@@ -273,7 +273,6 @@ void fn_802161CC(s32 includePrimary) {
         }
     }
 }
-#undef sWindowGroupTable
 #undef sPrimaryGroup
 #undef updateGroup
 
