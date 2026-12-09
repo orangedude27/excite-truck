@@ -17572,13 +17572,13 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
     }
 }
 #pragma pop
-extern "C" void fn_800C1984(s32 *, s32 *);
+extern "C" void combineMirrorSamplePairs(s32 *, s32 *);
 extern "C" void transformAndMirrorSamples(void *input, void *output) {
     /* Unpack 18 transformed samples: copy temp[9..17] to out[0..8] and
      * negated temp[8..0] in reverse order to out[18..26]. */
     s32 temp[0x12];
     s32 *out = (s32 *)output;
-    ((void (*)(void *, s32 *))fn_800C1984)(input, temp);
+    ((void (*)(void *, s32 *))combineMirrorSamplePairs)(input, temp);
     out[0] = temp[9];
     out[1] = temp[10];
     out[2] = temp[11];
@@ -17602,7 +17602,7 @@ extern "C" void transformAndMirrorSamples(void *input, void *output) {
 extern "C" s32 lbl_802F4018[];
 extern "C" s32 lbl_802F4060[];
 extern "C" void decodeInterleavedSampleBlocks(void *, void *, s32 *);
-extern "C" void fn_800C1984(s32 *arg0, s32 *arg1) {
+extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     s32 combined[9];
     s32 filtered[9];
     s32 *input = arg0;
