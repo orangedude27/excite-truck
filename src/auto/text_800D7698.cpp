@@ -825,7 +825,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt5GroupFv(void* self, s32 deleteMode) {
         if (&group->children != 0)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&group->children, 0);
         if (0 < deleteMode)
-            ((void (*)(void*))fn_80128668)(self);
+            ((void (*)(void*))freeCppObject)(self);
     }
     return self;
 }
