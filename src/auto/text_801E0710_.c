@@ -224,11 +224,12 @@ typedef struct BoostSlot_801E0710 {
 /* The draw code reaches a player's colours from a base of BoostMan + slot *
  * 0x18 instead of the slot itself (which starts at +0xC), so the two RGBA
  * fields land at +0x1C and +0x20 of that base. */
-typedef struct BoostColors_801E12A4 {
+typedef struct BoostDrawColors {
     u8 pad00[0x1C];
     s32 arrowColor;  /* +0x1C: slots[slot].arrowColor */
     s32 lineColor;   /* +0x20: slots[slot].lineColor */
-} BoostColors_801E12A4;
+} BoostDrawColors;
+typedef struct BoostDrawColors BoostColors_801E12A4;
 
 /* BoostMan (boostMan, allocated 0xB78 bytes under the name "BoostMan"):
  * subdivides every boost area into a grid of cells and redraws the grids into
