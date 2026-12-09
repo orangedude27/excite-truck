@@ -842,7 +842,7 @@ void fn_80128F68(void *allocator) {
 extern s32 fn_801281F4(s32, s32);
 extern s32 Abend_Panic(void *, void *);
 extern char lbl_8032A470[];
-void *fn_80128F94(void *heapBlock, s32 requestSize, void *allocName, s32 allocTag) {
+void *stackArenaAlloc(void *heapBlock, s32 requestSize, void *allocName, s32 allocTag) {
     /* Allocate from a light/stack heap with debug canaries, logging if it would overflow. */
     register u32 *heap = (u32 *)heapBlock;
     register void *name = allocName;
