@@ -900,7 +900,7 @@ extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
 #pragma cplusplus off
-void emitEffectParticles(void *arg0, Unk802A0794Params *params) {
+void emitEffectParticles(void *arg0, EffectEventParams *params) {
     struct Result {
         int count;
         float data[10];
