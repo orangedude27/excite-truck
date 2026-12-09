@@ -107,7 +107,7 @@ extern void releaseValueFile(void *);
 extern int fn_802ECF00(int);
 extern int fn_802ECF04(void);
 extern void Abend_Panic(const char *, ...);
-extern void fn_80265940(void);
+extern void startFadeIn(void);
 extern void *fn_802646D0(void *);
 extern void fn_8026451C(void *);
 extern int stricmp(const char *, const char *);
@@ -125,7 +125,7 @@ extern void *Credits_DestroyPage(void *, int);
  * the credits_page_items list and posts the request that shows them, then pops the movie
  * again.  The music song is switched to 1 for the walk and restored at the end; fadeOut and
  * fadeIn ask for the screen fade before and after it (requestCreditsFadeOut = "fade_out",
- * fn_80265940 = "fade_in"), and skip is the flag fn_80265B5C reports the credits as
+ * startFadeIn = "fade_in"), and skip is the flag fn_80265B5C reports the credits as
  * finished on.  Returns nothing; does nothing at all if credits.val is missing.
  */
 extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
@@ -151,7 +151,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
         if (fn_802ECF00(lbl_8055C450) == 0) {
             Abend_Panic(base + CREDITS_PUSH_FAIL_MSG, lbl_8055C450);
         }
-        fn_80265940();
+        startFadeIn();
         fn_802646D0(pageObj);
         fn_8026451C(timerObj);
         keepGoing = 1;
@@ -172,7 +172,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
         Credits_DestroyPage(pageObj, -1);
     }
     if (doFadeIn != 0) {
-        fn_80265940();
+        startFadeIn();
     }
     musicRequestSong(prevSong);
 }
@@ -1280,7 +1280,7 @@ extern void fn_802658FC(void);
 extern void fn_80265904(void);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80265940(void)
+void startFadeIn(void)
 {
   struct Header
   {
