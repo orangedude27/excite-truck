@@ -1408,7 +1408,7 @@ long checkContestGradeRequirement(void *);
 extern char lbl_80347A50[];
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" long isCareerPathCleared(void *recordPtr) {
+extern "C" long isCareerPathCleared(void *pathRecord) {
     /* Career-mode goal check for one event_path: walks the path's child nodes and,
        for every event_goal, asks checkContestGradeRequirement whether the contest named by its
        contest_name attribute has a passing saved grade. Returns 0 at the first
@@ -1430,7 +1430,7 @@ extern "C" long isCareerPathCleared(void *recordPtr) {
         virtual void m21();
         virtual GoalObject *getChild(long index);
     };
-    struct EventPathRecord *record = (struct EventPathRecord *)recordPtr;
+    struct EventPathRecord *record = (struct EventPathRecord *)pathRecord;
     GoalObject *goal;
     long index = 0;
     while ((goal = ((PathObject *)record->pathObject)->getChild(index)) != 0) {
