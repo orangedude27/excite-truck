@@ -5153,7 +5153,7 @@ extern "C" void fn_802208EC(void *widget) {
     }
 }
 
-extern "C" s32 handleMenuNavigation(void *menu, s32 message) {
+/* Handles the slider-style menu widget's navigation keys: steps the selected index on RIGHT/LEFT (muting the key sound at the ends) or pages the menu group on UP/DOWN. */ extern "C" s32 handleMenuNavigation(void *menu, s32 message) {
     /* Key handler of the slider-style menu widget: while its cached selection
      * state (+0x25C) is still current (its id matches the widget id at +0x260),
      * RIGHT/LEFT step the selected index (+0x244) within [min (+0x250), max
