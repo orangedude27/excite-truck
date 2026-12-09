@@ -539,11 +539,11 @@ extern int __cntlzw(unsigned int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-/* Validate a sound resource's table of contents: CRC the entry array and
- * compare it with the stored checksum, then for each 0x44-byte entry byte-swap
- * it in place and check that its data lies within avail and that its own CRC
- * passes.  A bad table checksum is reported and the function returns 0; a fully
- * valid table returns 1. */
+/* Validate a resource set's table of contents: CRC the entry array and compare it
+ * with the stored checksum, then for each ResEntry byte-swap it in place and check
+ * that its data lies within avail and that its own CRC passes (verifyResEntryCrc).
+ * A bad table checksum is logged (sBadTocCrcMsg) and 0 returned; a fully valid table
+ * returns 1.  unusedOffset (the TOC block's offset) is not used here. */
 extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
     void *entry;
     s32 entryCount;
@@ -560,7 +560,7 @@ extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
     if (valid != 0) {
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             byteSwapResEntry(entry);
-            if (*(s32 *)((char *)entry + 0x2C) + *(s32 *)((char *)entry + 0x28) <= avail) {
+            if (((struct ResEntry *)entry)->offset + ((struct ResEntry *)entry)->size <= avail) {
                 if (verifyResEntryCrc(resource, entryIndex, entry, tableBase) == 0) {
                     valid = 0;
                     break;
