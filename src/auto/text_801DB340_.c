@@ -317,7 +317,7 @@ int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg
  * cells around the floor of that point with the fraction inside the cell.
  * Also reports the terrain type and, when out_normal is set, the surface
  * normal.  Returns 0 when no tile covers the position. */
-int sampleGroundHeight(float *out_height, int *out_type, void *unused, float *out_normal, float world_x, float world_z) {
+/* Ground height at a world position: bicubically interpolates the 4x4 ground-tile patch around the cell containing (world_x, world_z). */ int sampleGroundHeight(float *out_height, int *out_type, void *unused, float *out_normal, float world_x, float world_z) {
     GroundDesc *desc = (GroundDesc *)lbl_8055E990;
     float cellX, floorX, cellZ, floorZ;
     cellX = (world_x + desc->offsetX) * desc->scaleX;
