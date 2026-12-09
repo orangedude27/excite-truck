@@ -32,7 +32,7 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]);
 BOOL fn_800572DC(BOOL final, u32 event);
 void SamplingHandler(s16 intr, OSContext* ctx);
 BOOL __PADDisableRecalibration(BOOL disable);
-BOOL fn_80057460(void);
+BOOL siTransferBusy(void);
 
 extern void SIRefreshSamplingRate(void);
 extern void SIWriteOutBuffer(s32 chan, u32 command);
@@ -566,7 +566,7 @@ BOOL fn_800572DC(BOOL final, u32 event) {
     }
     if (!final) {
         ready = FALSE;
-        if (PADSync() && !fn_80057460()) {
+        if (PADSync() && !siTransferBusy()) {
             ready = TRUE;
         }
         if (!sReprobeStarted && ready) {
@@ -610,7 +610,7 @@ extern SIMain Si_80311630;
 /* TRUE while the SI driver has a transfer in flight: the SI context (SIBios.c's
  * Si) holds the active channel in .chan, or SI_CHAN_NONE when idle. The PAD
  * shutdown handler waits for this to be FALSE before re-polling. */
-BOOL fn_80057460(void) {
+BOOL siTransferBusy(void) {
     return Si_80311630.chan != SI_CHAN_NONE;
 }
 #pragma dont_inline off
