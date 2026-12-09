@@ -8123,7 +8123,7 @@ extern "C" s32 VFiPFFILE_Cursor_AdvanceToRead(void *cursor, s32 byteCount, s32 s
 
 /* Read the unaligned head of a three-part file read: bytes from the cursor offset to the end of its current sector. */ extern "C" s32 VFiPFFILE_ReadSectorHead(VFiPFCursor *cur, s32 dest, u32 length, u32 *readOut) {
     /* Read the part of a file read that lies in the rest of the sector the cursor
-     * is in - the unaligned head of fn_800B0DEC's three-part read (this part, then
+     * is in - the unaligned head of VFiPFFILE_Read's three-part read (this part, then
      * VFiPFFILE_ReadWholeSectors's whole sectors, then VFiPFFILE_ReadSectorTail's tail).  A cursor already on
      * a sector boundary has nothing here to read.  The run is cut to the bytes
      * left in the sector, and left to the tail reader when the file ends before
@@ -8235,7 +8235,7 @@ extern "C" s32 VFiPFFILE_ReadWholeSectors(void *cursor, s32 dest, u32 length, u3
 
 extern "C" s32 VFiPFFILE_ReadSectorTail(VFiPFCursor *cursor, s32 destAddr, u32 length, u32 *bytesReadOut) {
     /* Read the tail of a file read - the run that is left over once whole
-     * sectors no longer fit (fn_800B0DEC calls VFiPFFILE_ReadSectorHead for the partial
+     * sectors no longer fit (VFiPFFILE_Read calls VFiPFFILE_ReadSectorHead for the partial
      * sector the cursor starts inside, then VFiPFFILE_ReadWholeSectors for the whole sectors
      * in between, and this for what remains).  An empty run, or one with no
      * byte of the file left to read, answers 0 without touching the disk.
@@ -8287,7 +8287,7 @@ extern "C" s32 VFiPFFILE_ReadSectorTail(VFiPFCursor *cursor, s32 destAddr, u32 l
 }
 
 extern "C" s32 VFiPFFILE_ReadWholeSectors(void *, s32, u32, u32 *);
-extern "C" s32 fn_800B0DEC(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg4) {
+extern "C" s32 VFiPFFILE_Read(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg4) {
     /* Fix note: keep the remaining byte count in the original size parameter across reads. */
     u32 sp8;
     u16 *var_r27;
@@ -8752,7 +8752,7 @@ slot_found:
 
 #pragma pop
 
-extern "C" s32 fn_800B0DEC(void *, s32, u32, s32 *, s32);
+extern "C" s32 VFiPFFILE_Read(void *, s32, u32, s32 *, s32);
 extern "C" s32 VFiPFFILE_p_fread(void *, void *buffer, u32 count, u32 size, void *stream, u32 *itemsRead) {
     /* Read count*size bytes from a VFI stream into buffer, returning items read. */
     u32 bytesRead = 0;
@@ -8762,7 +8762,7 @@ extern "C" s32 VFiPFFILE_p_fread(void *, void *buffer, u32 count, u32 size, void
     if ((*(u16 *)((u8 *)*(void **)((u8 *)stream + 8) + 0x27c) & 3) &&
         *(u16 *)((u8 *)stream + 0x2c) == 0) return 0x19;
     if (*(u32 *)((u8 *)stream + 0x1c) >= *(u32 *)((u8 *)*(void **)((u8 *)stream + 8) + 0x264)) return 0x1c;
-    s32 result = ((s32 (*)(void *, s32, u32, s32 *, s32))fn_800B0DEC)(
+    s32 result = ((s32 (*)(void *, s32, u32, s32 *, s32))VFiPFFILE_Read)(
         stream, (s32)buffer, count * size, (s32 *)&bytesRead, (s32)stream);
     s32 ret = result & ((-result | result) >> 31);
     *itemsRead = bytesRead / count;
@@ -8859,7 +8859,7 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume) {
 /* Where the handle reads next, kept in step with VF_HANDLE_POS: the sector of
  * the volume's data that holds the position and the byte inside that sector.
  * A seek drops the cluster the position is in (-1); it is looked up in the FAT
- * again the next time the file is read (fn_800B0DEC). */
+ * again the next time the file is read (VFiPFFILE_Read). */
 #define VF_HANDLE_POS(f)        (*(u32 *)((u8 *)(f) + 0x1C)) /* 0x1C byte position in the file */
 #define VF_HANDLE_CLUSTER(f)    (*(s32 *)((u8 *)(f) + 0x20)) /* 0x20 cluster of it, -1 when not known */
 #define VF_HANDLE_SECTOR(f)     (*(u32 *)((u8 *)(f) + 0x24)) /* 0x24 sector of it */
