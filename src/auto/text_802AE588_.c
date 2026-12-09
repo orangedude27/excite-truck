@@ -48,7 +48,7 @@ extern char lbl_8055F981;
 extern int lbl_8055F97C;
 extern const float gridCellSize;
 extern float lbl_80564B6C;
-extern float lbl_80564B84;
+extern float playAreaHalfExtent;
 extern float lbl_80564BB0;
 extern float fn_801EA0E8(float, float);
 extern unsigned int fn_802BBD38(short, short);
@@ -728,7 +728,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     temp_r7_2 = workspace + 0x7C8;
     *(f32 *)((u8 *)(temp_r7_2) + (0x3C)) = (f32) (lbl_80564B80 / temp_f1_2);
     DrawList_getViewParams(&sp1C, workspace + 0x7C8 + 0x40, workspace + 0x7C8 + 0x44, &sp1C, temp_r7_2, temp_f1_2);
-    sp18 = lbl_80564B84;
+    sp18 = playAreaHalfExtent;
     temp_r6_2 = (*(u32 *)&(sp18) >> 0x17U) & 0x7F;
     temp_r14_2 = *(s32 *)lbl_8055F984 + (*(s32 *)(workspace + 0x708 + ((temp_r6_2 + 1) * 4)) * 2);
     memset((u8 *)temp_r14_2, -1, 0x2008);
@@ -1445,7 +1445,7 @@ void fn_802B0288(void *matSet) {
 extern int fn_802AE7AC(void);
 extern void *findGridCell();
 extern float lbl_80564B6C;
-extern float lbl_80564B84;
+extern float playAreaHalfExtent;
 #pragma dont_inline on
 extern int __cntlzw(unsigned int);
 #pragma scheduling invalid_target
@@ -1468,7 +1468,7 @@ s32 isTileClearAtPosition(void *position) {
 
     if (fn_802AE7AC() != 0) {
         inRange = 0;
-        bound = lbl_80564B84;
+        bound = playAreaHalfExtent;
         scratch = gridCellSize;
         bound *= scratch;
         negBound = lbl_80564B6C;
@@ -1519,7 +1519,7 @@ extern s32 fn_802B1C50(s32, s32, s32);
     result = 0;
     if ((fn_802AE7AC() != 0) && (gActiveMaterialSet != 0)) {
         inRange = 0;
-        playAreaBound = lbl_80564B84;
+        playAreaBound = playAreaHalfExtent;
         coord = gridCellSize;
         playAreaBound *= coord;
         negPlayAreaBound = lbl_80564B6C;
@@ -1564,7 +1564,7 @@ s32 fn_802B04D4(void *arg0) {
     modePtr = lbl_8055CD78;
     if ((s32)modePtr >= 0) {
         var_r0 = 0;
-        temp_f2 = lbl_80564B84;
+        temp_f2 = playAreaHalfExtent;
         temp_f0 = gridCellSize;
         temp_f2 *= temp_f0;
         temp_f1 = lbl_80564B6C;
