@@ -66,7 +66,7 @@ extern "C" void fn_802E3A14(s32, s32);
 extern "C" s32 fn_802E3804(s32, void *, s32);
 extern "C" void closeFileHandle(s32 *);
 extern "C" s8 lbl_8055DFF8;
-extern "C" u8 lbl_805599B8;
+extern "C" u8 sTocLibName;
 extern "C" const char lbl_8032AE9C[];
 extern "C" void queueAndWaitForResourceSet(s32);
 extern "C" void initResTocManager(void);
@@ -1408,7 +1408,7 @@ extern "C" s32 fn_8012BE90(void) {
     /* Initialize the TOC library/resources subsystem and its async effect queue; returns success. */
     fn_8012A648();
     lbl_8055DFF8 = 1;
-    void *allocatedObject = operatorNew(1, &lbl_805599B8);
+    void *allocatedObject = operatorNew(1, &sTocLibName);
     if (allocatedObject)
         queueAndWaitForResourceSet((s32)lbl_8032AE9C);
     gTocLibObject = (s32)allocatedObject;
