@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Manager list: the game's boot-time subsystem singletons register themselves
- * with fn_801D0DDC (their constructors store the base vtable lbl_803381C0
+ * with fn_801D0DDC (their constructors store the base vtable sNw4rEffectVTable
  * first) and drop out again in their destructors through fn_801D0DFC;
  * lbl_8055E8E8 is the count and lbl_80438818 holds up to 16 of them.
  * fn_801D0E0C..notifyCallbackObjects call one virtual of every manager -- init (+0xC),
@@ -43,10 +43,10 @@ extern "C" void fn_801D0CFC(void) {
 void *__dt__Q34nw4r2ef6EffectFv_801D0D7C(void *arg0, int arg1) {
     /* Destructor for the base manager object: restore base vtable, unregister from the manager list, and optionally free. */
     extern void fn_801D0DFC(void);
-    extern void *lbl_803381C0[];
+    extern void *sNw4rEffectVTable[];
     extern void *fn_80128668(void *);
     if (arg0) {
-        *(void **)arg0 = lbl_803381C0;
+        *(void **)arg0 = sNw4rEffectVTable;
         fn_801D0DFC();
         if (arg1 > 0) fn_80128668(arg0);
     }

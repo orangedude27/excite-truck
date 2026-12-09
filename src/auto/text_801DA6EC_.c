@@ -26,7 +26,7 @@ extern int lbl_80339288[];
 extern float fn_801DA6B8(int);
 extern void *operatorNew(int, void *);
 extern void fn_801D0DDC(void *);
-extern int lbl_803381C0[];
+extern int sNw4rEffectVTable[];
 extern int sPathManVTable[];
 extern void *lbl_8055AD98;
 extern void *gPathManInstance;
@@ -40,7 +40,7 @@ void fn_801DA6EC(void) {
     void **vtable;
     pathMan = operatorNew(0x580C, &lbl_8055AD98);
     if (pathMan != 0) {
-        *(void **)pathMan = lbl_803381C0;
+        *(void **)pathMan = sNw4rEffectVTable;
         fn_801D0DDC(pathMan);
         vtable = (void **)sPathManVTable;
         *(void **)pathMan = vtable;
@@ -332,7 +332,7 @@ void *pathmanDestroy(void *object, int freeFlag) {
             entry += 0x2C;
         }
         if (object != 0) {
-            *(void **)object = lbl_803381C0;
+            *(void **)object = sNw4rEffectVTable;
             fn_801D0DFC(object);
         }
         if (freeFlag > 0)

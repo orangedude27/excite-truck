@@ -63,7 +63,7 @@ extern void fn_801D0DDC(void *);
 extern int createSoundObject(void *, int);
 extern int RegisterTextureByName(void *, int);
 extern int stricmp(const char *, const char *);
-extern char lbl_803381C0[], lbl_803395D8[], lbl_80339744[];
+extern char sNw4rEffectVTable[], lbl_803395D8[], lbl_80339744[];
 __declspec(section ".sdata") extern const char lbl_8055AE44[], lbl_8055AE4C[];
 extern void *gEffectManager;
 #pragma use_lmw_stmw off
@@ -83,7 +83,7 @@ void fn_801DF6FC(void) {
     float f, keep;
     obj = operatorNew(0x1B4, (void *)&base[0]);
     if (obj) {
-        *(void **)obj = lbl_803381C0;
+        *(void **)obj = sNw4rEffectVTable;
         fn_801D0DDC(obj);
         *(void **)obj = lbl_80339744;
         gEffectManager = obj;
@@ -545,7 +545,7 @@ extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
             owned->release(1);
 
         if (manager != 0) {
-            *(void **)manager = lbl_803381C0;            /* base-class vtable */
+            *(void **)manager = sNw4rEffectVTable;            /* base-class vtable */
             fn_801D0DFC(manager);                        /* base-class destructor */
         }
         if (shouldFree > 0)

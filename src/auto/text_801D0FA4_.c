@@ -7,14 +7,14 @@ extern void fn_801D0DDC(void *);
 extern void fn_801D0DFC(void *);
 extern void fn_80128668(void *);
 extern s32 lbl_8055E8FC;
-extern u8 lbl_803381C0[16];
+extern u8 sNw4rEffectVTable[16];
 extern u8 lbl_803381E0[16];
 extern void *lbl_80438858[256];
 
 #pragma scheduling invalid_target
 /* Construct an object: set initial/base vtables, register in base and secondary lists, and return it. */
 void *fn_801D0FA4(void *object) {
-    *(void **)object = lbl_803381C0;
+    *(void **)object = sNw4rEffectVTable;
     fn_801D0DDC(object);
     *(void **)object = lbl_803381E0;
     lbl_80438858[lbl_8055E8FC++] = object;
@@ -29,7 +29,7 @@ void *fn_801D1008(void *object, s32 shouldDelete) {
         lbl_8055E8FC = count;
         lbl_80438858[count] = 0;
         if (object != 0) {
-            *(void **)object = lbl_803381C0;
+            *(void **)object = sNw4rEffectVTable;
             fn_801D0DFC(object);
         }
         if (shouldDelete > 0) fn_80128668(object);
