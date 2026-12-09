@@ -25,7 +25,7 @@ extern void freeNewArrayBlock(void *);
 extern int lbl_80339288[];
 extern float fn_801DA6B8(int);
 extern void *operatorNew(int, void *);
-extern void fn_801D0DDC(void *);
+extern void registerManager(void *);
 extern int sNw4rEffectVTable[];
 extern int sPathManVTable[];
 extern void *lbl_8055AD98;
@@ -41,7 +41,7 @@ void fn_801DA6EC(void) {
     pathMan = operatorNew(0x580C, &lbl_8055AD98);
     if (pathMan != 0) {
         *(void **)pathMan = sNw4rEffectVTable;
-        fn_801D0DDC(pathMan);
+        registerManager(pathMan);
         vtable = (void **)sPathManVTable;
         *(void **)pathMan = vtable;
         vtable = (void **)((char *)vtable + 0x1C);

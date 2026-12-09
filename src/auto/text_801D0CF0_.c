@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Manager list: the game's boot-time subsystem singletons register themselves
- * with fn_801D0DDC (their constructors store the base vtable sNw4rEffectVTable
+ * with registerManager (their constructors store the base vtable sNw4rEffectVTable
  * first) and drop out again in their destructors through unregisterManager;
  * lbl_8055E8E8 is the count and lbl_80438818 holds up to 16 of them.
  * fn_801D0E0C..notifyCallbackObjects call one virtual of every manager -- init (+0xC),
@@ -21,7 +21,7 @@ void __AXDSPInitCallback_801D0CF0(void) {
 }
 
 #pragma cplusplus on
-/* Free every manager registered in the boot manager list (fn_801D0DDC appends,
+/* Free every manager registered in the boot manager list (registerManager appends,
  * up to 16 fit in lbl_80438818): walk the list back to front and delete each
  * object through its virtual destructor, then reset the count.  Run at the end
  * of the game's global shutdown (globalShutdown). */
@@ -54,7 +54,7 @@ void *__dt__Q34nw4r2ef6EffectFv_801D0D7C(void *arg0, int arg1) {
 }
 
 /* Register a boot-time manager: append it to the global manager list. */
-void fn_801D0DDC(void *manager) {
+void registerManager(void *manager) {
     gManagerList[gManagerCount++] = manager;
 }
 

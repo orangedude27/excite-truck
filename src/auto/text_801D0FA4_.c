@@ -3,7 +3,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
-extern void fn_801D0DDC(void *);
+extern void registerManager(void *);
 extern void unregisterManager(void *);
 extern void fn_80128668(void *);
 extern s32 lbl_8055E8FC;
@@ -15,7 +15,7 @@ extern void *lbl_80438858[256];
 /* Construct an object: set initial/base vtables, register in base and secondary lists, and return it. */
 void *fn_801D0FA4(void *object) {
     *(void **)object = sNw4rEffectVTable;
-    fn_801D0DDC(object);
+    registerManager(object);
     *(void **)object = lbl_803381E0;
     lbl_80438858[lbl_8055E8FC++] = object;
     return object;

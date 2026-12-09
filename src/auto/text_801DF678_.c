@@ -59,7 +59,7 @@ extern void *operatorNew(int, void *);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int createSaveObject(void *);
-extern void fn_801D0DDC(void *);
+extern void registerManager(void *);
 extern int createSoundObject(void *, int);
 extern int RegisterTextureByName(void *, int);
 extern int stricmp(const char *, const char *);
@@ -84,7 +84,7 @@ void fn_801DF6FC(void) {
     obj = operatorNew(0x1B4, (void *)&base[0]);
     if (obj) {
         *(void **)obj = sNw4rEffectVTable;
-        fn_801D0DDC(obj);
+        registerManager(obj);
         *(void **)obj = lbl_80339744;
         gEffectManager = obj;
         *(int *)((char *)obj + 0xE4) = createSaveObject(base + 0xC);
