@@ -5,7 +5,7 @@
 extern long loadModeResourcesThunk(long);
 extern long unloadModeResources(void);
 extern long getGameMode(void);
-extern void fn_8027CCB4(long, long, long, long);
+extern void loadCareerEventEntry(long, long, long, long);
 extern void fn_8027CD80(long, long, long, long);
 __declspec(section ".rodata") extern long lbl_80347B4C;
 __declspec(section ".rodata") extern long lbl_80347B5C;
@@ -545,7 +545,7 @@ void initPlayerGroupEventEntries(void) {
         careerSlot = playerBase;
         careerIndex = 0;
         do {
-            ((void (*)(long, long, long))fn_8027CCB4)((long)careerSlot, playerIndex, careerIndex);
+            ((void (*)(long, long, long))loadCareerEventEntry)((long)careerSlot, playerIndex, careerIndex);
             careerSlot += 0xBD0;
             careerIndex++;
         } while (careerIndex < 3);
@@ -1667,7 +1667,7 @@ extern long lbl_80347B4C;
 #pragma use_lmw_stmw off
 __declspec(section ".rodata") extern long lbl_80347B4C;
 #pragma use_lmw_stmw off
-void fn_8027CCB4(long arg0, long arg1, long arg2, long arg3) {
+void loadCareerEventEntry(long arg0, long arg1, long arg2, long arg3) {
     long savedMode;
     long savedContext;
     long currentMode;
