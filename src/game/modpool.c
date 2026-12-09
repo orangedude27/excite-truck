@@ -10,7 +10,7 @@ void mrModelUnregisterTextures(int);
 void fn_802C703C(int);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
-extern void *fn_8013420C(int, int);
+extern void *loadPoolCreate(int, int);
 extern void *constructNewArray(void *, int, int, int);
 extern char lbl_8034BCE4[]; /* "loadpool" - allocation name for the load pool */
 extern char lbl_8034BCD8[]; /* "modelpool" - allocation name for model storage */
@@ -28,7 +28,7 @@ __declspec(section ".sdata") extern char lbl_8055D0A8[]; /* "modpool" - allocati
         *(int *)((char *)manager + 8) = slotCount;
         *(int *)((char *)manager + 0xC) = arg1;
         loadPool = operatorNew(0x10, lbl_8034BCE4);
-        if (loadPool != 0) loadPool = ((void *(*)(void *, int, int))fn_8013420C)(loadPool, *(int *)((char *)manager + 0xC), arg2);
+        if (loadPool != 0) loadPool = ((void *(*)(void *, int, int))loadPoolCreate)(loadPool, *(int *)((char *)manager + 0xC), arg2);
         *(void **)((char *)manager + 4) = loadPool;
         count = *(int *)((char *)manager + 8);
         slotStorage = operatorNewArray((count << 6) + 0x10, lbl_8034BCD8);

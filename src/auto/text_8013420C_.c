@@ -43,7 +43,7 @@ void Abend_Log(const char *, ...); /* formatted log/warning */
 #pragma unroll off
 #pragma scheduling invalid_target
 /* Initializes a buffer and an entry table, storing per-entry pointers into the buffer. */
-void *fn_8013420C(void *self, s32 count, s32 stride) {
+void *loadPoolCreate(void *self, s32 count, s32 stride) {
     s32 *base = (s32 *)self;
     s32 byteOffset;
     s32 index;
