@@ -19,7 +19,7 @@ extern char lbl_802FCEA8[];
 extern void *lbl_8055D538;
 extern int getValueFile(void *);
 extern int operatorNewArray(int, void *);
-extern void fn_80016C1C(void);
+extern void buildDriverVehicleTables(void);
 extern void fn_8000D884(int, int, void *, int, void *);
 extern void fn_800177B8(void);
 extern void *fn_80016BC8(void *, int);
@@ -35,7 +35,7 @@ void fn_80016354(void) {
     lbl_8055D538 = (void *)getValueFile(&lbl_802FCEA8[0xC]);
     lbl_8055D540 = (void *)operatorNewArray(0x11F8, &lbl_802FCEA8[0x18]);
     lbl_8055D544 = (void *)operatorNewArray(0x20D0, &lbl_802FCEA8[0x28]);
-    fn_80016C1C();
+    buildDriverVehicleTables();
     lbl_8055D554 = 0;
 
     slotIndex = 0;
@@ -465,7 +465,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma push
 #pragma processor 750
 /* Rebuilds vehicle-related lookup data: resets counts, loads driver/vehicle tables if present, resolves each entry's vehicle index, then finalizes initialization. */
-void fn_80016C1C(void) {
+void buildDriverVehicleTables(void) {
     int entryOffset;
     unsigned char *vehiclePtr;
     int entryIndex;
