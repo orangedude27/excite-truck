@@ -46,7 +46,7 @@ extern char lbl_803498AC[];
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern void registerNamedObject(void *);
-extern char lbl_8034989C[];
+extern char kPartEmitValName[];
 __declspec(section ".sdata") extern char lbl_8055CB60[];
 extern unsigned char gTrackEffectTable[];
 extern int gTrackEffectCount;
@@ -694,7 +694,7 @@ done:
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma cplusplus on
-// Loads the "partemit.val" resource group (lbl_8034989C) and registers every child named
+// Loads the "partemit.val" resource group (kPartEmitValName) and registers every child named
 // "emitter" (lbl_8055CB60) into the emitter table via registerNamedObject. The emitter-record bump
 // allocator (lbl_804B9B7C: base pointer at [0], count at [1]) is reset first; the group
 // handle is released again at the end.
@@ -710,7 +710,7 @@ extern "C" void registerPartEmitters(void) {
     int childIndex;
     PartemitGroup *child;
     lbl_804B9B7C[1] = 0;
-    group = (PartemitGroup *)getQuietValueFile(lbl_8034989C);
+    group = (PartemitGroup *)getQuietValueFile(kPartEmitValName);
     if (group != 0) {
         childIndex = 0;
         child = group->child(childIndex++);
