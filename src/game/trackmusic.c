@@ -491,7 +491,7 @@ static inline long clampTrackDigit(long value, long limit) {
 /* Resolve the track-music menu selection into the song id now playing: cancel
  * the pending song request and abort the old MP3, then choose no song (OFF), the
  * next track of the shuffled order (RANDOM), or the selected row on its page. */
-void fn_8020FE90(void) {
+void resolveTrackMusicSelection(void) {
 #define SELECTION     lbl_8055EEE0   /* -2 OFF, -1 RANDOM, >= 0 row on the page */
 #define PAGE          lbl_8055EEE4
 #define SONG          gTrackMusicCurrentSong
@@ -531,13 +531,13 @@ void stepTrackMusicPage(long arg0) {
     if (state == -2 && lbl_8055EEBC > 0) {
         if (arg0 == 1) {
             lbl_8055EEE0 = -1;
-            fn_8020FE90();
+            resolveTrackMusicSelection();
         }
         return;
     } else if (state == -1) {
         if (arg0 == -1) {
             lbl_8055EEE0 = -2;
-            fn_8020FE90();
+            resolveTrackMusicSelection();
         }
         return;
     } else {
@@ -554,7 +554,7 @@ void stepTrackMusicPage(long arg0) {
             lbl_8055EEE0 = (count - 1) % 10;
         }
         if (lbl_8055EEE0 >= 0) {
-            fn_8020FE90();
+            resolveTrackMusicSelection();
         }
     }
 }
@@ -565,7 +565,7 @@ extern long lbl_8055EEBC;
 extern long lbl_8055EEE0;
 extern long lbl_8055EEE4;
 extern long gTrackMusicPageCount;
-extern void fn_8020FE90(void);
+extern void resolveTrackMusicSelection(void);
 /* Adjust the track-music selection by delta (-2 = OFF, -1 = RANDOM, >= 0 = a row on the current page), clamping it to the last valid row, and re-resolve the current track when the selection changed. */
 void fn_8020FFE4(long delta) {
     long oldSelection = lbl_8055EEE0;
@@ -583,7 +583,7 @@ void fn_8020FFE4(long delta) {
             if (lbl_8055EEE0 > maxRow) lbl_8055EEE0 = maxRow;
         }
     }
-    if (oldSelection != lbl_8055EEE0) fn_8020FE90();
+    if (oldSelection != lbl_8055EEE0) resolveTrackMusicSelection();
 }
 
 extern long lbl_8055B67C;
