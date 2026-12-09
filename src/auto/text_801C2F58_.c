@@ -2068,7 +2068,7 @@ void fn_801C77C0(void) {
 extern u8 sDebugTimelineFlag;
 extern u8 sSampleMusicFlag;
 extern char sRandomSampleText;
-extern char lbl_8055AA64;
+extern char sSampleNumberFormat;
 extern char lbl_80336F24[];
 /* Append a sound sample entry to the debug timeline (random or numbered), format a status message, and sort the timeline. */
 void addSoundSampleToTimeline(void) {
@@ -2089,7 +2089,7 @@ void addSoundSampleToTimeline(void) {
     if (flag != 0) {
         strcpy(sampleName, (const char *)&sRandomSampleText);
     } else {
-        sprintf(sampleName, (const char *)&lbl_8055AA64, sTypedSampleNumber);
+        sprintf(sampleName, (const char *)&sSampleNumberFormat, sTypedSampleNumber);
     }
     sprintf(lbl_80437FC0, lbl_80336F24, sampleName, *(f32 *)entry);
     qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C,
