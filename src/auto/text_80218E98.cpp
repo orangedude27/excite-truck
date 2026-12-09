@@ -1795,7 +1795,7 @@ extern "C" void fn_8021ACC0(void *widget, s32 value) {
 #pragma pop
 extern "C" f32 twoScalar;
 
-// View of the animated widget class fn_8021AE18 belongs to: +0x248 counts down
+// View of the animated widget class updateAnimWidgetClock belongs to: +0x248 counts down
 // to the next update and +0x24C is how long one update step lasts (the
 // constructor fn_8021AC24 starts them at 0.0 and 0.3).
 struct AnimClock_8021AE18 {
@@ -1816,7 +1816,7 @@ struct AnimClock_8021AE18 {
 // just restarts at 0.0 / 0.3.
 #pragma push
 #pragma processor 750
-extern "C" void fn_8021AE18(AnimClock_8021AE18 *clock) {
+extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
     struct Dispatch {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
