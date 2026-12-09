@@ -55,7 +55,7 @@ extern "C" f32 sScreenOriginY;
 extern "C" f32 lbl_805615E0;
 extern "C" f32 sTextJustifyRightLimit;
 extern "C" f32 sTextJustifyLeftLimit;
-extern "C" f32 lbl_805615EC;
+extern "C" f32 sTextJustifySlide;
 extern "C" s32 isWidescreenMode(void);
 extern "C" s32 isLetterboxMode(void);
 extern "C" int stricmp(const char *, const char *);
@@ -250,10 +250,10 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
         }
         switch (mode & 0xFFFFFFDF) {
         case 2:
-            adjustedX -= lbl_805615EC;
+            adjustedX -= sTextJustifySlide;
             break;
         case 1:
-            adjustedX += lbl_805615EC;
+            adjustedX += sTextJustifySlide;
             break;
         case 3:
             break;
