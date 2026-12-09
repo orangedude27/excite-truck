@@ -88,10 +88,10 @@ extern int getLocalizedText(int, int, int, int, int, int, int, int);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" int processNandRequestEntry(void *request) {
-    struct Dummy {
-        virtual void f0();
-        virtual void f1();
-        virtual int f2(int *);
+    struct NandSaveInterface {
+        virtual void startup();
+        virtual void shutdown();
+        virtual int dispatch(int *);
     };
     volatile int *p = (volatile int *)request;
     int v13, v12, v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0;
@@ -99,7 +99,9 @@ extern "C" int processNandRequestEntry(void *request) {
     int *dest;
     int wordIndex;
 
-    /* Copy a NAND-save request entry, normalize selected fields via getLocalizedText, then dispatch it. */
+    /* Copy one 0x38-byte NAND-save request entry out of the volatile request block,
+       localize its message fields through getLocalizedText, then dispatch it to the
+       NAND-save interface. */
     v0 = p[0]; v1 = p[1]; v2 = p[2]; v3 = p[3];
     v4 = p[4]; v5 = p[5]; v6 = p[6]; v7 = p[7];
     v8 = p[8]; v9 = p[9]; v10 = p[10]; v11 = p[11];
@@ -117,7 +119,7 @@ extern "C" int processNandRequestEntry(void *request) {
         p += 2;
         dest += 2;
     }
-    return ((Dummy *)lbl_80560024)->f2(normalizedRequest);
+    return ((NandSaveInterface *)lbl_80560024)->dispatch(normalizedRequest);
 }
 #pragma cplusplus off
 /* rmemcard yield callback (rmemcard_yield): the NAND async wait calls this to
