@@ -380,7 +380,7 @@ extern char lbl_8055ADB4;
 extern char lbl_80339318[];
 extern void fn_801DA0EC(int, float);
 extern int fn_801DA294(int, void *, float *, float *);
-extern void fn_8017CFFC(int, void *, float *, float *);
+extern void setNodeTransformAndVectors(int, void *, float *, float *);
 extern float fn_801EA0E8(float, float);
 extern int fn_801DA648(int);
 extern int fn_801DA688(int);
@@ -418,7 +418,7 @@ extern int fn_801DA688(int);
             second.z *= extent;
             if (slot[0x10] != 0)
                 transform[2][2] = *(float *)(slot + 0x14) + fn_801EA0E8(transform[2][1], transform[2][3]);
-            fn_8017CFFC(*(int *)(slot + 0x20), transform, &first.x, &second.x);
+            setNodeTransformAndVectors(*(int *)(slot + 0x20), transform, &first.x, &second.x);
         } else if (lbl_8055E980 == 0) {
             lbl_8055E980 = 1;
             ((void (*)(char *, ...))Abend_Log)(&lbl_8055ADB4, lbl_80339318);

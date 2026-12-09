@@ -1003,7 +1003,7 @@ extern void updateNodeTransform(u32, u32, u32, u32, u32, u32);
 /* Copy a 3x4 transform matrix (12 words) into the object at +0x3C, rebuild its
  * derived state via updateNodeTransform, then copy two 3-float vectors into +0x118 and
  * +0x124. The final argument is unused. */
-void fn_8017CFFC(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u32 unused) {
+void setNodeTransformAndVectors(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u32 unused) {
     volatile u32 *src = (volatile u32 *)matrix;
     f32 *v1 = vecA;
     f32 *v2 = vecB;

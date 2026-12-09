@@ -3245,7 +3245,7 @@ void fn_80164D60(void) {
 extern void fn_8018ADBC(void *, f32);
 extern void fn_8018ADB4(void *, f32);
 extern void fn_8018ADA4(void *, f32);
-extern void fn_8017CFFC(void *, u32 *, f32 *, f32 *);
+extern void setNodeTransformAndVectors(void *, u32 *, f32 *, f32 *);
 extern void requestPhysicsMode(int, int);
 extern void startDspIfIdle(void);
 extern f32 lbl_80561878;
@@ -3290,7 +3290,7 @@ struct LevelSelectMenu {
  * recording the request.  It then parks every vehicle of the car table: the
  * three physics floats at +0x25DC/+0x25E0/+0x25E4 go to 0, 0 and 1, and the
  * vehicle's transform block (+0x3C..+0x68, a 3x3 matrix and the anchor vector
- * added to it) is handed back through fn_8017CFFC with the anchor set to
+ * added to it) is handed back through setNodeTransformAndVectors with the anchor set to
  * (0, 999 + 20 * index, 0) and the two vectors kept at +0x118 and +0x124
  * cleared, so the trucks sit out of the way, 20 apart, while the menu is up.
  * With a choice confirmed (byte +4) the menu clears that flag, marks itself
@@ -3332,7 +3332,7 @@ struct LevelSelectMenu {
         ((f32 *)work.mtxTail)[3] = 0.0f;
         work.vec124[2] = work.vec124[1] = work.vec124[0] = 0.0f;
         work.vec118[2] = work.vec118[1] = work.vec118[0] = 0.0f;
-        fn_8017CFFC(car, work.mtxHead.word, work.vec118, work.vec124);
+        setNodeTransformAndVectors(car, work.mtxHead.word, work.vec118, work.vec124);
     }
     if (((struct LevelSelectMenu *)menu)->confirmed) {
         register s32 choice;
