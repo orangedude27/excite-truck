@@ -1725,24 +1725,28 @@ void fn_802D0910(int tex, int x, int y, int width, int height, int tileSize) {
 }
 
 #pragma use_lmw_stmw on
-void writeCaptureHeader(int arg0, short arg1, short arg2) {
+/* Write the 18-byte header for the tile-capture file opened by fn_802D09E8:
+   format byte 2, then big-endian 16-bit width and height (the per-word byte
+   swaps turn the little-endian stores into big-endian), and a 0x18 tag at
+   offset 16. */
+void writeCaptureHeader(int fileHandle, short width, short height) {
     extern int File_writeExact(int, unsigned char *, int);
-    unsigned char buffer[0x12];
-    memset(buffer, 0, sizeof(buffer));
-    *(unsigned short *)(buffer + 8) = 0;
-    *(unsigned short *)(buffer + 10) = 0;
-    *(unsigned short *)(buffer + 12) = arg1;
-    *(unsigned short *)(buffer + 14) = arg2;
-    buffer[0] = 0;
-    buffer[1] = 0;
-    buffer[2] = 2;
-    buffer[16] = 0x18;
-    buffer[17] = 0;
-    { unsigned char t = buffer[8]; buffer[8] = buffer[9]; buffer[9] = t; }
-    { unsigned char t = buffer[10]; buffer[10] = buffer[11]; buffer[11] = t; }
-    { unsigned char t = buffer[12]; buffer[12] = buffer[13]; buffer[13] = t; }
-    { unsigned char t = buffer[14]; buffer[14] = buffer[15]; buffer[15] = t; }
-    File_writeExact(arg0, buffer, sizeof(buffer));
+    unsigned char header[0x12];
+    memset(header, 0, sizeof(header));
+    *(unsigned short *)(header + 8) = 0;
+    *(unsigned short *)(header + 10) = 0;
+    *(unsigned short *)(header + 12) = width;
+    *(unsigned short *)(header + 14) = height;
+    header[0] = 0;
+    header[1] = 0;
+    header[2] = 2;
+    header[16] = 0x18;
+    header[17] = 0;
+    { unsigned char t = header[8]; header[8] = header[9]; header[9] = t; }
+    { unsigned char t = header[10]; header[10] = header[11]; header[11] = t; }
+    { unsigned char t = header[12]; header[12] = header[13]; header[13] = t; }
+    { unsigned char t = header[14]; header[14] = header[15]; header[15] = t; }
+    File_writeExact(fileHandle, header, sizeof(header));
 }
 /* No-op hook in the tiled movie renderer (fn_802D09E8): called when its tile
    counter has been reset to -1 (movie playback stopped); nothing to clean up. */
