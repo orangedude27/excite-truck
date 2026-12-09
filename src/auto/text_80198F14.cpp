@@ -4230,7 +4230,7 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
 
 }
 /* Draw a solid yellow debug beam along a capsule collision shape's axis, from center - axis*extent to center + axis*extent; the beam width scales with the capsule radius. */
-extern "C" void fn_801A17B8(void* capsule) {
+extern "C" void debugDrawCapsule(void* capsule) {
     extern f32 lbl_8056234C;
     extern void fn_801E41D8(void*, void*, s32, f32);
     f32 axisAndCenter[6];
