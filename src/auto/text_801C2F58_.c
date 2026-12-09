@@ -52,6 +52,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define menu_action_idle fn_801C6CB0 /* the menu's do-nothing action, back to it once an item ran */
 #define menu_action_active fn_801C6CBC /* the action installed while the text field is being edited */
 #define FLOAT_ZERO lbl_80562970 /* 0.0f */
+#define STR_INVALID_TIME lbl_80336F0C /* "Invalid time change!!!" - rejected offset message */
 #define FLOAT_FIVE lbl_805629B4 /* 5.0f: default z of an interlude position */
 
 /* AI-think interlude command the debug menu builds up; appendAiThinkEntry appends it as an
