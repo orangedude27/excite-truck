@@ -443,13 +443,18 @@ void applyFlippedTransform(void *obj) {
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Reset this object's 3x4 transform at +0x58 to identity, compose a +90-degree X rotation, set its translation from the position at +0xE4/E8/EC, add a mode-dependent height offset (10.1 for mode 10, else 50) to Y, and clear +0x124. */
-void placeCameraMode10And16(void *unused, void *object) {
+void placeCameraMode10And16(void *mode, void *cam) {
+    /* Camera placement for modes 10 and 16: reset the camera's 3x4 basis at +0x58
+       to identity, compose a +90-degree X rotation (looking straight down), set its
+       translation to the position at +0xE4/E8/EC, raise Y by 10.1 in mode 10 or 50
+       otherwise, and clear +0x124.  The caller's `mode` argument is ignored; the
+       mode is re-read from cam+0x10. */
     extern void fn_80015A20(void *, float *, float, float);
     extern float camHeightMode10, camHeightMode16;
     float matrix[9];
-    float vec[3];
-    float offset;
-    char *p = (char *)object;
+    float angles[3];
+    float height;
+    char *p = (char *)cam;
     *(float *)(p + 0x5C) = 0.0f;
     *(float *)(p + 0x58) = 1.0f;
     *(float *)(p + 0x60) = 0.0f;
@@ -462,21 +467,21 @@ void placeCameraMode10And16(void *unused, void *object) {
     *(float *)(p + 0x7C) = 0.0f;
     *(float *)(p + 0x80) = 0.0f;
     *(float *)(p + 0x84) = 0.0f;
-    vec[0] = 1.5707964f;
-    vec[1] = 0.0f;
-    vec[2] = 0.0f;
-    fn_80015A20(matrix, vec, 0.0f, 1.0f);
+    angles[0] = 1.5707964f;
+    angles[1] = 0.0f;
+    angles[2] = 0.0f;
+    fn_80015A20(matrix, angles, 0.0f, 1.0f);
     mat33Mul(p + 0x58, matrix, p + 0x58);
     *(float *)(p + 0x7C) = *(float *)(p + 0xE4);
     *(float *)(p + 0x80) = *(float *)(p + 0xE8);
     *(float *)(p + 0x84) = *(float *)(p + 0xEC);
     if (*(int *)(p + 0x10) == 10) {
-        offset = camHeightMode10;
+        height = camHeightMode10;
     } else {
-        offset = camHeightMode16;
+        height = camHeightMode16;
     }
     {
-        float y = *(float *)(p + 0x80) + offset;
+        float y = *(float *)(p + 0x80) + height;
         *(float *)(p + 0x124) = 0.0f;
         *(float *)(p + 0x80) = y;
     }
