@@ -1229,21 +1229,21 @@ static inline s32 res_entry_use_count(s32 a, s32 b, struct ResEntry *entry) { re
 static inline u32 res_entry_flags(s32 a, s32 b, struct ResEntry *entry) { return entry->flags; }
 
 extern "C" void logResourceUsageWarnings(void *resource) {
-    /* Log usage warnings for a resource archive: entries with a positive use
-     * count, and, for ".trk" archives other than the named exception, entries
-     * whose flags report them as non-resident. */
+    /* Log usage warnings for a resource set: every entry that still has
+     * references held, and, for ".trk" archives other than the named
+     * exception, every entry that is loaded but not in use. */
     const char *messages = lbl_8032A630;
     s32 entryOffset, entryIndex;
     s32 secondIndex, secondOffset;
-    u8 *entry;
+    struct ResEntry *entry;
     s32 useCount;
 
     entryIndex = 0;
     entryOffset = 0;
-    while (entryIndex < *(s32 *)((char *)resource + 0x88)) {
-        entry = *(u8 **)((char *)resource + 0x60) + entryOffset;
-        useCount = *(s32 *)(entry + 0x38);
-        if (useCount > 0) Abend_Log(messages + 0x470, resource, (const char *)entry, useCount);
+    while (entryIndex < ((struct ResManager *)resource)->entryCount) {
+        entry = (struct ResEntry *)(((struct ResManager *)resource)->entries + entryOffset);
+        useCount = entry->useCount;
+        if (useCount > 0) Abend_Log(messages + 0x470, resource, entry->name, useCount);
         entryOffset += 0x44;
         entryIndex++;
     }
@@ -1251,9 +1251,9 @@ extern "C" void logResourceUsageWarnings(void *resource) {
         stricmp((const char *)resource, messages + 0x4A0) != 0) {
         secondIndex = 0;
         secondOffset = 0;
-        while (secondIndex < *(s32 *)((char *)resource + 0x88)) {
-            entry = *(u8 **)((char *)resource + 0x60) + secondOffset;
-            if ((*(u32 *)(entry + 0x34) & 0xA) == 8) Abend_Log(messages + 0x4AC, resource, (const char *)entry);
+        while (secondIndex < ((struct ResManager *)resource)->entryCount) {
+            entry = (struct ResEntry *)(((struct ResManager *)resource)->entries + secondOffset);
+            if ((entry->flags & (RES_ENTRY_LOADED | RES_ENTRY_IN_USE)) == RES_ENTRY_LOADED) Abend_Log(messages + 0x4AC, resource, entry->name);
             secondOffset += 0x44;
             secondIndex++;
         }
