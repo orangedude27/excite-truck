@@ -1310,7 +1310,7 @@ extern s32 updateGridCellLod(s16, s16, s16);
 /* Subdivide the world grid at increasing block sizes (4..64) and submit any
  * block overlapping the current bounds in gTerrainDirtyBounds for rebuild when the
  * terrain mode is 2. */
-void fn_802B7434(void) {
+void rebuildDirtyTerrainBlocks(void) {
     s32 endX, endY, xMinusSize, start, step;
     s16 size, x, y;
 
@@ -1353,7 +1353,7 @@ void fn_802B7434(void) {
  * byte.  What becomes of the sample depends on the view mode:
  *   2 Material-Map - paint the selected water layer at full strength, blended by
  *     sample/255.  A cell that accepts the paint widens the dirty rectangle the
- *     block rebuild of fn_802B7434() scans; a cell that refuses it gets a red
+ *     block rebuild of rebuildDirtyTerrainBlocks() scans; a cell that refuses it gets a red
  *     marker whose alpha is the sample instead.
  *   3 Road-Opacity - plot the sample as one pixel of the road-opacity image.
  *   5 (unnamed mode, grid step 1) - report the sample together with the cell's
@@ -1474,7 +1474,7 @@ void fn_802B773C(void) {
         fn_802B6F34(sp8,
                     (u8 *)(lbl_804BE7D8 + lbl_8055FA2C * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
-        fn_802B7434();
+        rebuildDirtyTerrainBlocks();
     } else if ((state->f3 & 2) == 0) {
         fn_802B6F34(sp8,
                     (u8 *)(lbl_804BE7D8 + ((lbl_8055FA2C * 37) << 3)),
