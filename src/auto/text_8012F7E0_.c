@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* The game's base64 alphabet is "abcdefghijklmnopqrstuvwxyz"
- * "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,." (lbl_8032AFE0, 64 characters).
+ * "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,." (gBase64Alphabet, 64 characters).
  * base64CharValue builds the reverse table once and hands out the 6-bit value of
  * a character, 0xFF for one the alphabet does not hold. */
 extern unsigned char gBase64TableReady;          /* set until the table is built */
 extern unsigned char gBase64DecodeTable[];        /* character -> 6-bit value */
-extern signed char lbl_8032AFE0[];          /* the alphabet itself */
+extern signed char gBase64Alphabet[];          /* the alphabet itself */
 extern int memset(void *, int, unsigned int);
 /* base64CharValue: the 6-bit value of a base64 character, building the reverse of
  * the alphabet above on the first call. */
@@ -19,7 +19,7 @@ unsigned char base64CharValue(signed char arg0) {
         gBase64TableReady = 0;
         memset(gBase64DecodeTable, 0xFF, 0x100);
         for (i = 0; i < 64; i++) {
-            gBase64DecodeTable[lbl_8032AFE0[i]] = i;
+            gBase64DecodeTable[gBase64Alphabet[i]] = i;
         }
     }
     return gBase64DecodeTable[arg0];
