@@ -205,7 +205,7 @@ extern char *gameStrrchr(const char *, int);
 extern void fn_80028E00(char *, const char *);
 extern const char lbl_80339A64[];
 extern const char lbl_80339A78[];
-extern char lbl_8055AF00;
+extern char sAn0Ext;
 void *loadAnimResource(char *arg0) {
     /* Load an animation resource by path, validate its version, and derive its base name with ".an0". */
     struct {
@@ -232,7 +232,7 @@ void *loadAnimResource(char *arg0) {
         if (dot != 0)
             *dot = 0;
     }
-    fn_80028E00(animData + 0x10, &lbl_8055AF00);
+    fn_80028E00(animData + 0x10, &sAn0Ext);
     return animData;
 }
 
