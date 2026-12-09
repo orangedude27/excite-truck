@@ -65,26 +65,30 @@ extern float lbl_805644D0, lbl_805644D4, lbl_805644D8, lbl_805644DC, lbl_805644E
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void randomizeRotationAxes(void) {
+    /* One rotationAxisTable row's unit axis (stride 0x34 per row). */
     struct Vec {
         float x, y, z;
+        /* Unit length left after removing a*a and b*b. */
         static float rem(float a, float b) {
             return (float)mslSqrt((1.0f - a * a) - b * b);
         }
     };
-    unsigned char *p = rotationAxisTable;
+    unsigned char *row = rotationAxisTable;
     int i;
-    for (i = 0; i < 6; i++, p += 0x34) {
-        Vec v;
+    /* Randomize the 6 rotation axes: each gets a random unit axis (z's sign
+       random) and a random spin speed in [3, 10) from RNG slot 0. */
+    for (i = 0; i < 6; i++, row += 0x34) {
+        Vec axis;
         float x = randFloatInRange(0, -1.0f, 1.0f);
         float y = randFloatInRange(0, -Vec::rem(x, 0.0f), Vec::rem(x, 0.0f));
         float y2 = y * y;
         float z = (float)mslSqrt((1.0f - x * x) - y2);
         float sign = (randFloatInRange(0, -1.0f, 1.0f) > 0.0f) ? 1.0f : -1.0f;
-        v.x = x;
-        v.y = y;
-        v.z = z * sign;
-        *(Vec *)p = v;
-        *(float *)(p + 0xC) = randFloatInRange(0, 3.0f, 10.0f);
+        axis.x = x;
+        axis.y = y;
+        axis.z = z * sign;
+        *(Vec *)row = axis;
+        *(float *)(row + 0xC) = randFloatInRange(0, 3.0f, 10.0f);
     }
 }
 #pragma pop
