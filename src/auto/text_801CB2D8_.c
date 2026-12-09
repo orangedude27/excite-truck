@@ -371,7 +371,7 @@ void fn_801CB8C0(void) {
 
 void fn_801CB8FC(void) {
     /* Check whether a stat context/index is currently available (wrapper around stat access check). */
-    fn_801CE8CC();
+    canAccessStats();
 }
 
 #pragma dont_inline on
@@ -2223,7 +2223,7 @@ extern void *fn_8001BB58(s32, s32, s32);
 extern int fn_80160AB4(void);
 extern void fn_801CD730(s32 *, s32 *);
 #pragma dont_inline on
-int fn_801CE8CC(void) {
+int canAccessStats(void) {
     s32 spC;
     s32 sp8;
     s32 *lfoTable2;
