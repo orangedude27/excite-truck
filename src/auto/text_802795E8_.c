@@ -346,7 +346,7 @@ void fn_80279B28(unsigned char *entry, unsigned char *buffer) {
     buffer[0x2B1] = entry[0x2B5];
 }
 #pragma opt_unroll_loops off
-/* CarStateCopyIn(): copy a packed car-state buffer into a carstate entry's state
+/* Copy a packed car-state buffer into a carstate entry's state
  * block (the inverse of fn_80279B28). The state starts four bytes into the entry
  * (past its vehicleId), so every byte/float/word is written 4 bytes further into
  * the entry than it is read from the buffer. */
