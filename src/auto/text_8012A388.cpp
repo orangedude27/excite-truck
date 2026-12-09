@@ -96,7 +96,7 @@ extern "C" s32 lbl_8055E00C;
 extern "C" void **lbl_8055E010;
 extern "C" u8 lbl_8032AC88[];
 extern "C" u8 sAsyncSetQName[];
-extern "C" u8 lbl_8032ACD0[];
+extern "C" u8 sAsyncSetQueueName[];
 extern "C" u8 sEffectVTable[];
 namespace nw4r { namespace ef { class Effect; } }
 extern "C" nw4r::ef::Effect *gResTocManager;
@@ -2490,7 +2490,7 @@ extern "C" void initResTocManager(void) {
             *(u32 *)((char *)queue + 0x14) = (u32)entryBase;
             *(s32 *)((char *)queue + 0xA18) = 0;
             *(u32 *)((char *)queue + 0xA1C) = endAddress;
-            addBgObject((s32)queue, (s32)lbl_8032ACD0);
+            addBgObject((s32)queue, (s32)sAsyncSetQueueName);
             *(u8 *)((char *)queue + 0xA20) = 0;
         }
         gResTocManager = (nw4r::ef::Effect *)queue;
