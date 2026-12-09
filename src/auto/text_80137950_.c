@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_80559C00;         /* index of the selected AI league, or -1 for none */
+extern void *sSelectedLeague;         /* index of the selected AI league, or -1 for none */
 extern void *lbl_8042F788[4];      /* per-league data blocks (Dirt, Modified, Truck, Cup) */
 extern int lbl_8042F798[4];        /* context -> league map, 4 means "not assigned" */
 extern unsigned char lbl_8055E0E0; /* set once the league tables have been built */
@@ -51,10 +51,10 @@ char *fn_80137950(int league) {
 #pragma scheduling invalid_target
 /* Returns the data for the currently selected AI driver league, warning if none is set. */
 int getCurrentLeagueData(void) {
-    if ((int)lbl_80559C00 == -1) {
+    if ((int)sSelectedLeague == -1) {
         Abend_Panic(lbl_8032BEE4);
     }
-    return (int)lbl_8042F788[(int)lbl_80559C00];
+    return (int)lbl_8042F788[(int)sSelectedLeague];
 }
 #pragma pop
 #pragma inline_depth(0)
@@ -95,11 +95,11 @@ extern "C" void loadLeagueCarInfo(void) {
 /* Set the currently selected AI driver league index (0 Dirt, 1 Modified,
    2 Truck, 3 Cup; -1 for none). */
 void fn_80137B0C(void* league) {
-    lbl_80559C00 = league;
+    sSelectedLeague = league;
 }
 
 /* Clear the selected AI league: set the current-league index to -1 (none). */
-#define s_currentLeague lbl_80559C00
+#define s_currentLeague sSelectedLeague
 void fn_80137B14(void) {
     /* -1 marks that no AI league is currently selected. */
     s_currentLeague = (void*)-1;
@@ -122,7 +122,7 @@ void fn_80137B20(void) {
     League **slot = (League **)lbl_8042F788;
     int league = 0;
     lbl_8055E0E0 = 1;
-    lbl_80559C00 = (void *)-1;  // no league selected
+    sSelectedLeague = (void *)-1;  // no league selected
     do {
         *slot = operatorNew(sizeof(League), lbl_80559C38);  // "league"
         memset(*slot, 0, sizeof(League));
@@ -156,17 +156,17 @@ void fn_80137BE4(void) {
     lbl_8055E0E0 = 0;
 }
 
-/* Return the index of the currently selected AI driver league held in lbl_80559C00
+/* Return the index of the currently selected AI driver league held in sSelectedLeague
  * (-1 means none is selected). */
 void* fn_80137C4C(void) {
-    return lbl_80559C00;
+    return sSelectedLeague;
 }
 
 void* fn_80137C54(int league) {
     // Return the AI league data for 'league' (0 Dirt, 1 Modified, 2 Truck, 3 Cup)
-    // from the table at lbl_8042F788; -1 substitutes the current one (lbl_80559C00).
+    // from the table at lbl_8042F788; -1 substitutes the current one (sSelectedLeague).
     if (league == -1) {
-        league = (int)lbl_80559C00;
+        league = (int)sSelectedLeague;
     }
     return lbl_8042F788[league];
 }
