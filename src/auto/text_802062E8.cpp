@@ -287,42 +287,105 @@ extern "C" void *fn_80206570(int soundClass) {
 }
 
 extern "C" char *strncpy(char *, const char *, unsigned int);
-/* Initialize base sound object fields and copy up to 12 bytes of the name. */
-extern "C" void *initSoundBase(void *arg0, int arg1, int arg2) {
-    char *self = (char *)arg0;
-    *(void **)self = &lbl_8033BDC0;
-    strncpy(self + 0x37, (const char *)arg1, 0xC);
-    int zeroInt = 0;
-    int oneInt = 1;
-    int neg = -0x64;
-    self[0x43] = zeroInt;
-    *(int *)(self + 0xC) = zeroInt;
-    *(int *)(self + 0x44) = arg2;
-    *(float *)(self + 4) = 1.0f;
-    *(float *)(self + 8) = 1.0f;
-    self[0x49] = zeroInt;
-    self[0x48] = zeroInt;
-    self[0x4A] = oneInt;
-    self[0x4C] = zeroInt;
-    self[0x4B] = zeroInt;
-    self[0x4E] = oneInt;
-    self[0x4D] = oneInt;
-    self[0x4F] = oneInt;
-    *(int *)(self + 0x10) = neg;
-    *(int *)(self + 0x14) = zeroInt;
-    self[0x18] = zeroInt;
-    self[0x19] = zeroInt;
-    *(float *)(self + 0x20) = 0.0f;
-    *(float *)(self + 0x1C) = 1.0f;
-    *(float *)(self + 0x24) = 0.0f;
-    *(int *)(self + 0x50) = zeroInt;
-    *(float *)(self + 0x28) = 0.0f;
-    self[0x34] = oneInt;
-    *(float *)(self + 0x2C) = 0.0f;
-    self[0x35] = oneInt;
-    *(float *)(self + 0x30) = 0.0f;
-    self[0x36] = oneInt;
-    return arg0;
+/* Base constructor shared by the "Sound3D" (fn_80207218) and "Sound"
+ * (fn_802072E4) objects, which call it before installing their own vtable:
+ * set the base vtable, copy up to 12 characters of the sound's name (`name`,
+ * a char * passed as an int per this unit's style) into +0x37 and NUL-terminate,
+ * remember the handle the sound was made with at +0x44, and give every field
+ * its default -- unit rate/volume, no sound yet, -100 in the placement slot,
+ * no aux flags, nothing audible or playing, zero mix values, and the
+ * release/rate/volume/aux dirty flags raised so the first update hands them
+ * to the sound. */
+extern "C" void *initSoundBase(void *object, int name, int handle) {
+    /* The Sound3D fields written here (the class is laid out below). */
+    #define vtable         (*(void **)object)
+    #define rate           (*(float *)((char *)object + 0x04))
+    #define volume         (*(float *)((char *)object + 0x08))
+    #define sound          (*(int *)((char *)object + 0x0C))
+    #define slot10         (*(int *)((char *)object + 0x10))
+    #define auxFlags       (*(int *)((char *)object + 0x14))
+    #define audible        (*(unsigned char *)((char *)object + 0x18))
+    #define playing        (*(unsigned char *)((char *)object + 0x19))
+    #define field1C        (*(float *)((char *)object + 0x1C))
+    #define field20        (*(float *)((char *)object + 0x20))
+    #define cachedValue    (*(float *)((char *)object + 0x24))
+    #define unused2c       (*(float *)((char *)object + 0x28))
+    #define unused30       (*(float *)((char *)object + 0x2C))
+    #define unused34       (*(float *)((char *)object + 0x30))
+    #define unused2cDirty  (*(unsigned char *)((char *)object + 0x34))
+    #define unused30Dirty  (*(unsigned char *)((char *)object + 0x35))
+    #define unused34Dirty  (*(unsigned char *)((char *)object + 0x36))
+    #define nameBuf        ((char *)object + 0x37)
+    #define handle44       (*(int *)((char *)object + 0x44))
+    #define muted          (*(unsigned char *)((char *)object + 0x48))
+    #define playPending    (*(unsigned char *)((char *)object + 0x49))
+    #define releasePending (*(unsigned char *)((char *)object + 0x4A))
+    #define loop           (*(unsigned char *)((char *)object + 0x4B))
+    #define releaseOnce    (*(unsigned char *)((char *)object + 0x4C))
+    #define volumeDirty    (*(unsigned char *)((char *)object + 0x4D))
+    #define rateDirty      (*(unsigned char *)((char *)object + 0x4E))
+    #define auxFlagsDirty  (*(unsigned char *)((char *)object + 0x4F))
+    #define queuedParam    (*(int *)((char *)object + 0x50))
+
+    vtable = &lbl_8033BDC0;
+    strncpy(nameBuf, (const char *)name, 0xC);
+    nameBuf[12] = 0;
+    sound = 0;
+    handle44 = handle;
+    rate = 1.0f;
+    volume = 1.0f;
+    playPending = 0;
+    muted = 0;
+    releasePending = 1;
+    releaseOnce = 0;
+    loop = 0;
+    rateDirty = 1;
+    volumeDirty = 1;
+    auxFlagsDirty = 1;
+    slot10 = -100;
+    auxFlags = 0;
+    audible = 0;
+    playing = 0;
+    field20 = 0.0f;
+    field1C = 1.0f;
+    cachedValue = 0.0f;
+    queuedParam = 0;
+    unused2c = 0.0f;
+    unused2cDirty = 1;
+    unused30 = 0.0f;
+    unused30Dirty = 1;
+    unused34 = 0.0f;
+    unused34Dirty = 1;
+
+    #undef vtable
+    #undef rate
+    #undef volume
+    #undef sound
+    #undef slot10
+    #undef auxFlags
+    #undef audible
+    #undef playing
+    #undef field1C
+    #undef field20
+    #undef cachedValue
+    #undef unused2c
+    #undef unused30
+    #undef unused34
+    #undef unused2cDirty
+    #undef unused30Dirty
+    #undef unused34Dirty
+    #undef nameBuf
+    #undef handle44
+    #undef muted
+    #undef playPending
+    #undef releasePending
+    #undef loop
+    #undef releaseOnce
+    #undef volumeDirty
+    #undef rateDirty
+    #undef auxFlagsDirty
+    #undef queuedParam
+    return object;
 }
 
 #pragma dont_inline on
