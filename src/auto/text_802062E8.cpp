@@ -8,7 +8,7 @@ extern "C" void initSoundMixer(int);
 extern int lbl_8055ED80;
 extern unsigned char lbl_8055ED84;
 extern "C" void *fn_80207990(void *, void *);
-extern "C" void fn_8020A368(void);
+extern "C" void initMusicSystem(void);
 extern "C" void Abend_Log(const char *, ...);
 extern char lbl_8033BC50[];
 extern char lbl_8033BC68[];
@@ -116,7 +116,7 @@ extern "C" int initSoundSystem(void) {
     lbl_8055ED80 = (int)soundManager;
     if (soundManager != 0) {
         if (((unsigned char *)soundManager)[4] != 0) {
-            fn_8020A368();
+            initMusicSystem();
             return 1;
         }
         if (soundManager != 0)

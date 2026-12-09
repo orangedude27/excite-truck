@@ -228,7 +228,7 @@ void fn_8020A100(void) {
     }
 }
 #pragma pop
-void fn_8020A368(void) {
+void initMusicSystem(void) {
     /* Initialize the music system: allocate the two "mus_buf" stream buffers,
        clear the play flag and set the default 0.7 music volume, register the
        "music_volume" setting and the "Music" volume callback, then hook the
@@ -271,7 +271,7 @@ void fn_8020A368(void) {
 
 /* Shut the music system down: clear the "music: play!" flag, unregister the
  * "Music" volume callback and free both "mus_buf" stream buffers, leaving the
- * slots empty for fn_8020A368 to fill again. */
+ * slots empty for initMusicSystem to fill again. */
 void fn_8020A400(void) {
 #define MUSIC_CB_HANDLE  lbl_8055B550
 #define MUSIC_SLOTS      lbl_804892C0
