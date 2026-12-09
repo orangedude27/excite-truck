@@ -23,7 +23,7 @@ void HomeMenu_drawUIAndFlush(void);                     /* draws the home-button
 void HomeMenu_endFrame(void);                     /* closes the frame: clears the FIFO state */
 void PumpSystemTasks(void);
   extern s32 ConfigGetAspectRatio(void);
-  extern char lbl_80558860[];
+  extern char gHomeBtn2Resources[];
   extern char lbl_8034E9E0[];
   extern void *jumptable_8034EA80[];
   void boundedSprintf(void *, s32, void *, s32);
@@ -69,7 +69,7 @@ extern void fn_801282F4(void);
 extern void fn_800C64F4(void *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling on
-  extern char lbl_80558860[];
+  extern char gHomeBtn2Resources[];
   extern char lbl_8034E9E0[];
   extern void *jumptable_8034EA80[];
 extern void boundedSprintf(void *, s32, void *, s32);
@@ -84,11 +84,11 @@ extern void closeFileHandle(s32 *);
 #pragma dont_inline on
 /* Return the localized homeBtn_*.arc filename for the console language, resetting out-of-range values to Japanese. */
 void *getHomeBtnArchiveName(void) {
-    s32 language = *(s32 *)(lbl_80558860 + 0x1c);
+    s32 language = *(s32 *)(gHomeBtn2Resources + 0x1c);
     char *strBase = lbl_8034E9E0;
     switch (language) {
     default:
-        *(s32 *)(lbl_80558860 + 0x1c) = 0;
+        *(s32 *)(gHomeBtn2Resources + 0x1c) = 0;
     case 0: return strBase + 0x34; /* "homeBtn.arc" */
     case 1: return strBase + 0x40; /* "homeBtn_ENG.arc" */
     case 2: return strBase + 0x50; /* "homeBtn_GER.arc" */
@@ -133,7 +133,7 @@ void initHomeButtonChannel2(void) {
     wpadConfig[15] = zero;
     fn_801282EC(0x20);
 
-    resources = lbl_80558860;
+    resources = gHomeBtn2Resources;
     buffer = (void *)operatorNewArray(0x80000, (void *)&lbl_8055D2F0);
     *(void **)(resources + 0x10) = buffer;
     memset(buffer, 0, 0x80000);
@@ -174,7 +174,7 @@ extern void fn_801282F4(void);
 extern void fn_800C64F4(void *);
 extern void *memset(void *, int, unsigned int);
 
-/* Home-button channel 2's resource block at lbl_80558860: initHomeButtonChannel2() fills it
+/* Home-button channel 2's resource block at gHomeBtn2Resources: initHomeButtonChannel2() fills it
  * in at start-up and shutdownHomeButtonChannel2() releases it at shutdown.  The handles are
  * what fn_802EC4E8() returns for the names after this file's string block. */
 struct HomeBtn2Resources {
@@ -217,13 +217,13 @@ void shutdownHomeButtonChannel2(void) {
         ++callback;
     } while (i < HOMEBTN2_CALLBACK_COUNT);
 
-    res = (struct HomeBtn2Resources *)&lbl_80558860;
+    res = (struct HomeBtn2Resources *)&gHomeBtn2Resources;
     freeNewArrayBlock((s32)res->archive);
-    freeNewArrayBlock(*(s32 *)lbl_80558860);
-    if (*(s32 *)(lbl_80558860 + 4) != 0)
-        freeNewArrayBlock(*(s32 *)(lbl_80558860 + 4));
-    freeNewArrayBlock(*(s32 *)(lbl_80558860 + 8));
-    freeNewArrayBlock(*(s32 *)(lbl_80558860 + 12));
+    freeNewArrayBlock(*(s32 *)gHomeBtn2Resources);
+    if (*(s32 *)(gHomeBtn2Resources + 4) != 0)
+        freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 4));
+    freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 8));
+    freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 12));
     if (lbl_805600E0 != 0)
         freeNewArrayBlock(lbl_805600E0);
     if (lbl_805600E4 != 0)
