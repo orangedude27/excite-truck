@@ -465,51 +465,53 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
 
 #pragma push
 #pragma processor 750
-void updateEffectEntryFade(void *arg0, void *arg1, float farg0) {
-    /* Update object m_value (+0xF0): after getPlayerConfigLong(0), ramp toward 1.0 (lbl_805649FC)
-       when m_flag (+0xEC) is set (and clear it), toward 0.0 (sFloatZero) when
-       state m_condition (+0x118) is clear, else set to 0.0; force 0.0 if state m_flags & 8. */
-    struct Object {
+void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
+    /* Fade ramp for one per-object effect entry: while the entry's trigger flag
+       (+0xEC) is set, ramp its fade amount (+0xF0) up toward 1.0 (lbl_805649FC)
+       at 2.0/sec (lbl_80564A04) and clear the flag; otherwise ramp it down toward
+       0.0 (sFloatZero) while the truck's state byte (+0x118) is clear, or snap it
+       to 0.0 when that byte is set or the truck's flags (+0x68) have bit 3. */
+    struct EffectEntry {
         unsigned char pad0[0xEC];
-        unsigned char m_flag;
+        unsigned char m_triggerFlag;   /* +0xEC: ramp up when set; cleared here */
         unsigned char pad1[3];
-        float m_value;
+        float m_fadeAmount;            /* +0xF0: clamped to [0.0, 1.0] */
     };
-    struct State {
+    struct TruckState {
         unsigned char pad0[0x68];
-        unsigned int m_flags;
+        unsigned int m_flags;          /* +0x68: bit 3 forces the fade to 0 */
         unsigned char pad1[0xAC];
-        unsigned char m_condition;
+        unsigned char m_state;         /* +0x118: set forces the fade to 0 */
     };
     extern void getPlayerConfigLong(int);
-    extern float sFloatZero, lbl_805649FC, lbl_80564A04;
-    struct Object *object = (struct Object *)arg0;
-    struct State *state = (struct State *)arg1;
-    volatile unsigned char *triggerFlag = &object->m_flag;
-    volatile float *currentValue = &object->m_value;
-    getPlayerConfigLong(0);
+    extern float sFloatZero, lbl_805649FC, lbl_80564A04;  /* 0.0, 1.0, 2.0 */
+    struct EffectEntry *entry = (struct EffectEntry *)effectEntry;
+    struct TruckState *truckState = (struct TruckState *)truck;
+    volatile unsigned char *triggerFlag = &entry->m_triggerFlag;
+    volatile float *fadeAmount = &entry->m_fadeAmount;
+    getPlayerConfigLong(0);            /* result unused (present in the original) */
     if (*triggerFlag) {
         float limit, current, delta, step;
         step = *(volatile float *)&lbl_80564A04;
-        current = *currentValue;
-        delta = step * farg0;
+        current = *fadeAmount;
+        delta = step * frameTime;
         limit = *(volatile float *)&lbl_805649FC;
         *triggerFlag = 0;
         current += delta;
-        object->m_value = current < limit ? current : limit;
-    } else if (state->m_condition) {
-        object->m_value = sFloatZero;
+        entry->m_fadeAmount = current < limit ? current : limit;
+    } else if (truckState->m_state) {
+        entry->m_fadeAmount = sFloatZero;
     } else {
         float limit, current, delta, step;
         step = *(volatile float *)&lbl_80564A04;
-        current = *currentValue;
-        delta = step * farg0;
+        current = *fadeAmount;
+        delta = step * frameTime;
         limit = *(volatile float *)&sFloatZero;
         current -= delta;
-        object->m_value = current > limit ? current : limit;
+        entry->m_fadeAmount = current > limit ? current : limit;
     }
-    if (state->m_flags & 8)
-        object->m_value = sFloatZero;
+    if (truckState->m_flags & 8)
+        entry->m_fadeAmount = sFloatZero;
 }
 #pragma push
 #pragma fp_relaxed on
