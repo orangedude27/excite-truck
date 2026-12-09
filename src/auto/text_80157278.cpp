@@ -3614,7 +3614,7 @@ extern "C" void fn_8015CD0C(void) {
 
 extern "C" f32 lbl_805617C8;
 #pragma scheduling reset
-extern "C" f32 fn_8015CD10(Unk801577F0* tracker) {
+extern "C" f32 applyPendingRecordGain(Unk801577F0* tracker) {
     class LocalVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
