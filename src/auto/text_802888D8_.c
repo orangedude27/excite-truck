@@ -832,41 +832,46 @@ extern float f_0_0, f_0_2, f_0_9, f_3_0, f_neg_0_15, f_0_8, f_neg_0_4, f_0_4, f_
 extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
 #pragma scheduling invalid_target
-int createDarkExhaustSmoke(int arg0) {
-    /* Create the "dark exhaust" smoke effect (lbl_80348B34) and store its handle at +0xA4. */
-    char stack[0xA8];
-    clearEffectArgs((int *)&stack[0x18]);
-    *(int *)(stack+0x1c)=0x60;
-    *(float *)(stack+0x20)=lbl_805642FC;
-    *(float *)(stack+0x24)=f_1_0;
-    *(int *)(stack+0x18)=0;
-    *(float *)(stack+0x60)=f_0_5;
-    *(int *)(stack+0x5c)=6;
-    *(float *)(stack+0x0c)=lbl_805642B0;
-    *(float *)(stack+0x10)=lbl_805642B0;
-    *(float *)(stack+0x14)=lbl_805642B0;
-    *(float *)(stack+0x28)=lbl_805642B0;
-    *(float *)(stack+0x2c)=lbl_805642B0;
-    *(float *)(stack+0x30)=lbl_805642B0;
-    *(float *)(stack+0x00)=f_1_0;
-    *(float *)(stack+0x04)=f_1_0;
-    *(float *)(stack+0x08)=f_1_0;
-    *(float *)(stack+0x34)=f_1_0;
-    *(float *)(stack+0x38)=f_1_0;
-    *(float *)(stack+0x3c)=f_1_0;
-    *(float *)(stack+0x48)=f_neg_0_1;
-    *(float *)(stack+0x4c)=f_1_5;
-    *(float *)(stack+0x84)=lbl_80564300;
-    *(float *)(stack+0x8c)=lbl_80564300;
-    *(float *)(stack+0x7c)=lbl_80564300;
-    *(float *)(stack+0x88)=lbl_80564300;
-    *(float *)(stack+0x80)=lbl_80564300;
-    *(float *)(stack+0x78)=lbl_80564300;
-    *(float *)(stack+0x70)=lbl_805642F8;
-    *(float *)(stack+0x74)=lbl_805642B0;
-    *(float *)(stack+0x68)=f_1_5;
-    *(float *)(stack+0x6c)=lbl_80564300;
-    return *(int *)((char *)arg0+0xa4)=((int (*)(void *, void *, int))createParticleEffect)(&stack[0x18],(void *)&lbl_80348B34,smokeTexName);
+int createDarkExhaustSmoke(int smokeManager) {
+    /* Creates the truck's "dark exhaust" smoke effect: fills a particle parameter
+     * frame (0x60 particles) with the dark smoke defaults, creates the effect from
+     * the resource at lbl_80348B34, and stores its handle in the manager's second
+     * smoke slot (+0xA4). */
+    SmokeEffectArgs frame;
+    clearEffectArgs((int *)&frame.sp20);
+    frame.sp24 = 0x60;
+    frame.sp28 = lbl_805642FC;
+    frame.sp2C = f_1_0;
+    frame.sp20 = 0;
+    frame.sp68 = f_0_5;
+    frame.sp64 = 6;
+    frame.sp14 = lbl_805642B0;
+    frame.sp18 = lbl_805642B0;
+    frame.sp1C = lbl_805642B0;
+    frame.sp30 = lbl_805642B0;
+    frame.sp34 = lbl_805642B0;
+    frame.sp38 = lbl_805642B0;
+    frame.sp8 = f_1_0;
+    frame.spC = f_1_0;
+    frame.sp10 = f_1_0;
+    frame.sp3C = f_1_0;
+    frame.sp40 = f_1_0;
+    frame.sp44 = f_1_0;
+    frame.sp50 = f_neg_0_1;
+    frame.sp54 = f_1_5;
+    frame.sp8C = lbl_80564300;
+    frame.sp94 = lbl_80564300;
+    frame.sp84 = lbl_80564300;
+    frame.sp90 = lbl_80564300;
+    frame.sp88 = lbl_80564300;
+    frame.sp80 = lbl_80564300;
+    frame.sp78 = lbl_805642F8;
+    frame.sp7C = lbl_805642B0;
+    frame.sp70 = f_1_5;
+    frame.sp74 = lbl_80564300;
+    return *(int *)((char *)smokeManager + 0xa4) =
+        ((int (*)(void *, void *, int))createParticleEffect)(
+            &frame.sp20, (void *)&lbl_80348B34, smokeTexName);
 }
 #pragma push
 #pragma scheduling reset
