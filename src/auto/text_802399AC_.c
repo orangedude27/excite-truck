@@ -1289,19 +1289,19 @@ extern "C" void updateRaceMusicOption(void *widget) {
         virtual void setA(s32);
         virtual void setB(s32);
     };
-    s32 musicState;
-    void *optionObject;
-    s32 selectedTrack;
-    musicState = hasTrackMusicSongs();
-    if ((unsigned int)musicState == 1) {
+    s32 hasSongs;
+    void *optionControl;
+    s32 currentTrack;
+    hasSongs = hasTrackMusicSongs();
+    if ((unsigned int)hasSongs == 1) {
         enableActiveWindowGroup(3);
     } else {
-        optionObject = *(void **)((char *)widget + 0x1C);
-        ((Obj *)optionObject)->setB(0);
+        optionControl = *(void **)((char *)widget + 0x1C);
+        ((Obj *)optionControl)->setB(0);
         if (getActiveWindowMenuIndex() == 2) setActiveWindowMenuIndex((void *)1);
         disableActiveWindowGroup(3);
     }
-    if (musicState == 0) {
+    if (hasSongs == 0) {
         *(s32 *)((char *)widget + 0x18) = 4;
     } else {
         switch (getActiveWindowMenuIndex()) {
@@ -1313,12 +1313,12 @@ extern "C" void updateRaceMusicOption(void *widget) {
             break;
         }
     }
-    if (*(unsigned char *)((char *)widget + 0x20) != (unsigned int)musicState && musicState != 0) {
-        selectedTrack = fn_80210570();
-        optionObject = *(void **)((char *)widget + 0x1C);
-        ((Obj *)optionObject)->setB(selectedTrack);
+    if (*(unsigned char *)((char *)widget + 0x20) != (unsigned int)hasSongs && hasSongs != 0) {
+        currentTrack = fn_80210570();
+        optionControl = *(void **)((char *)widget + 0x1C);
+        ((Obj *)optionControl)->setB(currentTrack);
     }
-    *(unsigned char *)((char *)widget + 0x20) = musicState;
+    *(unsigned char *)((char *)widget + 0x20) = hasSongs;
 }
 #pragma cplusplus reset
 extern s32 lbl_80341228[];
