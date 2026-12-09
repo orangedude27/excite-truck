@@ -125,7 +125,7 @@ extern char lbl_80335AD8[], lbl_80335B04[];
 extern f32 s_floatEpsilon;
 #pragma push
 #pragma processor 750
-s32 marchRayUntilHit(void *origin, void *direction, s32 unused) {
+/* Step a ray from origin along direction, returning 1 at the first collision or enabled-area hit and 0 if the whole distance is clear. */ s32 marchRayUntilHit(void *origin, void *direction, s32 unused) {
     /* Step a ray from origin along direction, returning 1 at the first collision
        or enabled-area hit and 0 if the whole distance is clear. */
     volatile f32 sp18, sp14, sp10, spC, sp8;
