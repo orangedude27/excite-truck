@@ -302,13 +302,13 @@ void gxInitRenderMode(void) {
 #undef sWorkingRenderMode
 }
 
-extern void fn_802D9C4C(void);
+extern void unregisterAIDmaCallback(void);
 /* GX draw-sync callback (RealName: GX_BlankOnShutdown): when reason is 1,
    unregister the audio DMA and draw-sync callbacks, blank the screen and wait
    for the retrace, then return 0. */
 /* GX_BlankOnShutdown draw-sync callback: on reason 1, unregister the audio DMA and draw-sync callbacks, blank the screen and wait for retrace. */ int gxBlankOnShutdown(int reason) {
     if (reason == 1) {
-        fn_802D9C4C();
+        unregisterAIDmaCallback();
         GXSetDrawSyncCallback();
         VISetBlack(1);
         VIFlush();
@@ -1015,7 +1015,7 @@ void gxShutdown(void) {
     extern void drTexCacheShutdown(void);
     extern char lbl_8034C038[];
     removeBgCallback(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
-    fn_802D9C4C();                     /* AIRegisterDMACallback(0) */
+    unregisterAIDmaCallback();                     /* AIRegisterDMACallback(0) */
     fn_800591AC(0);                    /* VISetPreRetraceCallback(0) */
     Abend_Log(lbl_8034C038, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
     freeCachedBlurTexture();                     /* free the cached texture object */
