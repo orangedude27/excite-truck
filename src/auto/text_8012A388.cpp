@@ -39,7 +39,9 @@ struct ResManager {
     /* 0x80 */ s32 dataOffset; /* where the set's data starts in the archive */
     char pad84[4];
     /* 0x88 */ s32 entryCount;
-    char pad8C[0x10];
+    char pad8C[8];
+    /* 0x94 */ s32 tocCrc;   /* expected CRC of the entry array, checked by validateResToc */
+    char pad98[4];
     /* 0x9C */ s32 useCount; /* live references held on this set */
     /* 0xA0 */ void *data;     /* the set's data block, freed with freePhysBlock */
     /* 0xA4 */ s32 streamBase; /* stream start sector for this set's file (fn_8012AC98) */
