@@ -269,7 +269,7 @@ void fn_8020F730(void)
 }
 
 #pragma scheduling invalid_target
-/* Return the index of the first free slot (slot state byte == 0) in the current context's 8 groups of 8 track-music entries, scanning groups in order; returns 0 when every slot is taken. */ long findFreeTrackMusicSlot(void) {
+/* Return the index of the first free slot (slot state byte == 0) in the current context's track-music entry table; 0 when all 64 slots are taken. */ /* Return the index of the first free slot (slot state byte == 0) in the current context's 8 groups of 8 track-music entries, scanning groups in order; returns 0 when every slot is taken. */ long findFreeTrackMusicSlot(void) {
     char *groupSlots;
     long slotIndex;
     long groupIndex;
