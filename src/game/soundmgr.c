@@ -35,7 +35,7 @@ extern void SoundMgr_playSound(void *, signed long, signed long);
 extern signed long fn_80128668(void);
 extern void* fn_802090B4(void);
 extern signed long Abend_Panic(const char*, ...);
-extern signed long fn_8026A344(signed long);
+extern signed long getCameraSubject(signed long);
 extern signed long fn_80206570(signed long);
 extern signed long fn_8020835C(void *);
 extern signed long fn_8020815C(void *);
@@ -606,7 +606,7 @@ extern "C" signed long fn_8020815C(void *arg0) {
     signed long sndClass = lhsObj->field_44;
 
     if (sndClass == rhsObj->field_44 && (unsigned long)(sndClass - 3) <= 1) {
-        signed long subjectIdx = fn_8026A344(0);
+        signed long subjectIdx = getCameraSubject(0);
         signed long rhsOwnedBySubject = subjectIdx == rhsObj->field_10;
         return subjectIdx == lhsObj->field_10 || (!rhsOwnedBySubject && lhsHigherScore);
     }

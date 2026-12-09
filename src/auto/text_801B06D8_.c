@@ -695,7 +695,7 @@ void sortDeitySlotsByRank(void) {
 #pragma dont_inline reset
 
 extern s32 isReplayMode(void);
-extern s32 fn_8026A344(void);
+extern s32 getCameraSubject(void);
 extern void cameraSetWantedSubject(s32, s32);
 extern s32 fn_8026A27C(s32);
 #pragma cplusplus on
@@ -707,7 +707,7 @@ void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
         virtual void d1();
         virtual void *d2();
     };
-    s32 currentIndex = fn_8026A344();
+    s32 currentIndex = getCameraSubject();
     if (isReplayMode() != 0) {
         s32 newIndex = ((s32)sDeitySlotCount + offset + currentIndex) % (s32)sDeitySlotCount;
         cameraSetWantedSubject(newIndex, trackIndex);

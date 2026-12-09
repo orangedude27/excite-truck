@@ -197,10 +197,10 @@ extern "C" void *fn_8020999C(void *collection, s32 shouldFree) {
 #pragma pop
 
 extern "C" s32 fn_80178CA4(void);
-extern "C" s32 fn_8026A344(s32);
+extern "C" s32 getCameraSubject(s32);
 extern f32 lbl_8056325C, lbl_80563260, lbl_80563264, lbl_80563268, lbl_8056326C, lbl_80563270;
 extern "C" s32 fn_80178CA4(void);
-extern "C" s32 fn_8026A344(s32);
+extern "C" s32 getCameraSubject(s32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -221,7 +221,7 @@ extern "C" void fn_80209A64(void *obj, s32 muted) {
     for (i = 0; i < count; i++) {
         s32 match;
         id = M2C_FIELD(M2C_FIELD(obj, void **, 0x140), s32 *, 0x1ec);
-        match = fn_8026A344(i);
+        match = getCameraSubject(i);
         if (match == id) { found = 1; break; }
     }
     factor = found ? M2C_FIELD(obj, f32 *, 0x144) : M2C_FIELD(obj, f32 *, 0x148);
