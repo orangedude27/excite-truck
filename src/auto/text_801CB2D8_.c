@@ -25,7 +25,7 @@ extern f32 lbl_805629FC;
 extern f32 lbl_80562A08;
 
 #define STAT_HANDLER_LAYOUT_MOVED_UP
-/* The award stat handler kept in lbl_8055E884 (its heap name strings at
+/* The award stat handler kept in sStatHandler (its heap name strings at
  * lbl_80337AC8 read "StatHandler::Create: ..." and "award_int"/"award_real").
  * fn_801CC470 allocates the 0x618 bytes, resetStatHandler initialises them and
  * resetAwardHandler resets them between races.  Only the fields the functions in this
@@ -78,7 +78,7 @@ extern int evaluateFloatStat(int);
 extern void fn_8001BF0C(int, f32);
 extern int isChallengeTaskActive(void);
 extern void pushAwardsRaceTime(int, int, f32);
-extern s32 *lbl_8055E884;
+extern s32 *sStatHandler;
 extern unsigned char *fn_801EA9A0();
 extern int fn_801EA994(void);
 extern void fn_801CCBA4(void);
@@ -378,7 +378,7 @@ void fn_801CB8FC(void) {
 /* Award_statMatches: 1 when the stat object a slot of the StatHandler's stat
    array points to carries the stat type being looked for (its type word at
    +0x04, e.g. 0x22205 or 0x20507). The Awards code scans the array
-   (lbl_8055E884 + 0x18, count at +0x1C) with this and reports
+   (sStatHandler + 0x18, count at +0x1C) with this and reports
    "Awards: can't find stat info for type %d!" when no slot matches. */
 int fn_801CB900(int *statSlot, int statType) {
 #define Award_statGetType getStatTypeWord
@@ -595,7 +595,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     unsigned long valid;
     long idx;
 
-    if (*(s32 *)(obj + 8) == 0 || lbl_8055E884 == 0) {
+    if (*(s32 *)(obj + 8) == 0 || sStatHandler == 0) {
         return;
     }
     fn_8001BE94(sp8, getCurrentIdentSlot(), 0x20507, key[0], key[1]);
@@ -607,11 +607,11 @@ void fn_801CBD48(void *arg0, void *arg1) {
     } else {
         STRNCPY_801CBD48(obj + 0x276, getLocalizedText(strings + 0x154), 0x40);
     }
-    if (*((u8 *)lbl_8055E884 + 0x2BC) != 0 &&
-        ((s32 (*)(void *, f32))evaluateFloatStat)(sp8, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8)) != 0) {
+    if (*((u8 *)sStatHandler + 0x2BC) != 0 &&
+        ((s32 (*)(void *, f32))evaluateFloatStat)(sp8, *(f32 *)((u8 *)sStatHandler + 0x2B8)) != 0) {
         STRNCPY_801CBD48(obj + 0x19C, lbl_8055AB30, 100);
         STRNCPY_801CBD48(obj + 0x200, s1, 100);
-        formatTenthsTime(obj + 0x188, 0x14, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8));
+        formatTenthsTime(obj + 0x188, 0x14, *(f32 *)((u8 *)sStatHandler + 0x2B8));
     } else {
         STRNCPY_801CBD48(obj + 0x200, lbl_8055AB30, 100);
         STRNCPY_801CBD48(obj + 0x19C, s2, 100);
@@ -621,13 +621,13 @@ void fn_801CBD48(void *arg0, void *arg1) {
             formatTenthsTime(obj + 0x188, 0x14, -lbl_80558DC0[0]);
         }
     }
-    formatGroupedInt(obj + 0x14C, 0x14, *(s32 *)((u8 *)lbl_8055E884 + 0x2AC));
+    formatGroupedInt(obj + 0x14C, 0x14, *(s32 *)((u8 *)sStatHandler + 0x2AC));
     {
-        s32 v = *(s32 *)((u8 *)lbl_8055E884 + 0x2B0);
+        s32 v = *(s32 *)((u8 *)sStatHandler + 0x2B0);
         STRNCPY_801CBD48(obj + 0x160, v != -1 ? __AXGetStackHead(v) : lbl_8055AB30, 0x14);
     }
-    if (*((u8 *)lbl_8055E884 + 0x2BC) != 0) {
-        formatTenthsTime(obj + 0x174, 0x14, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8));
+    if (*((u8 *)sStatHandler + 0x2BC) != 0) {
+        formatTenthsTime(obj + 0x174, 0x14, *(f32 *)((u8 *)sStatHandler + 0x2B8));
     } else {
         formatTenthsTime(obj + 0x174, 0x14, -lbl_80558DC0[0]);
     }
@@ -647,7 +647,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     }
     STRNCPY_801CBD48(obj + 0x264, fn_8000DB34(getCurrentIdentSlot()), 0x12);
     valid = 0;
-    idx = *(s32 *)((u8 *)lbl_8055E884 + 0x2B4);
+    idx = *(s32 *)((u8 *)sStatHandler + 0x2B4);
     if ((int)idx >= 0 && (u32)idx < 5) {
         valid = 1;
     }
@@ -668,7 +668,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
             o[0x4B] = 1;
             o[0x49] = 1;
         }
-        k = *(s32 *)((u8 *)lbl_8055E884 + 0x2B4);
+        k = *(s32 *)((u8 *)sStatHandler + 0x2B4);
         if (k >= 0 && *(s32 *)(obj + 0x18) - 1 > k) {
             break;
         }
@@ -795,7 +795,7 @@ void fn_801CC470(void) {
         *(void **)((char *)object + 0xC) = ArtSetGet(lbl_80337AC8 + 0x1C8);
         resetStatHandler(object);
     }
-    lbl_8055E884 = (s32 *)object;
+    sStatHandler = (s32 *)object;
 }
 #pragma pop
 /* Prepares a freshly created award stat handler for its first race: hands every
@@ -804,7 +804,7 @@ void fn_801CC470(void) {
  * its queued award and the ten float groups at the end of it to their starting
  * values.  The record pool the award objects share is cleared and those three
  * objects are told to start over.  fn_801CC470 (StatHandler::Create) calls it on
- * the new handler before lbl_8055E884 points at it; resetAwardHandler is the same
+ * the new handler before sStatHandler points at it; resetAwardHandler is the same
  * reset once the handler is installed.  Nothing happens while it is paused.
  * The reset values are written through volatile pointers, so the compiler keeps
  * every one of them, in this order, in the handler. */
@@ -979,13 +979,13 @@ void fn_801CC8FC(void *object) {
 /* The StatHandler layout is at the top of this file, above resetStatHandler. */
 
 #pragma scheduling invalid_target
-/* Resets the award stat handler in lbl_8055E884 between races: hands every entry
+/* Resets the award stat handler in sStatHandler between races: hands every entry
  * of the current stat set back to its record, empties the node pool and its free
  * list, and returns the handler's counters, its queued award and the ten float
  * groups at the end of it to their starting values.  The three objects it draws
  * the awards with are told to start over, and the record pool they share is
  * cleared.  Nothing happens while the handler is paused. */
-/* Reset the award stat handler (lbl_8055E884) between races: release entries, clear the node pool and free list, restore counters/values/floats, and restart the three actors. */ void resetAwardHandler(void) {
+/* Reset the award stat handler (sStatHandler) between races: release entries, clear the node pool and free list, restore counters/values/floats, and restart the three actors. */ void resetAwardHandler(void) {
     void *entry;
     f32 one;
     f32 zero;
@@ -996,7 +996,7 @@ void fn_801CC8FC(void *object) {
     void *actor;
     void *pool;
 
-    handler = (StatHandler *)lbl_8055E884;
+    handler = (StatHandler *)sStatHandler;
     if (handler->paused != 0) return;
     index = 0;
     byteOffset = 0;
@@ -1066,7 +1066,7 @@ void fn_801CCAEC(int arg0) {
     unsigned char *raceMgr;
     char *uiStateBase;
     (void)arg0;
-    uiStateBase = (char *)lbl_8055E884;
+    uiStateBase = (char *)sStatHandler;
     raceMgr = fn_801EA9A0();
     if (*raceMgr != 0) {
         racerIndex = raceMgr[0xB4] & 3;
@@ -1086,7 +1086,7 @@ void fn_801CCB48(int playerIndex) {
     int slotIndex;
     u8 *entry;
     StatHandler *handler;
-    handler = (StatHandler *)lbl_8055E884;
+    handler = (StatHandler *)sStatHandler;
     entry = ((u8 *(*)(int))fn_801EA9A0)(playerIndex);
     if (entry[0] != 0) {
         slotIndex = entry[0xB4] & 3;
@@ -1099,13 +1099,13 @@ void fn_801CCB48(int playerIndex) {
 }
 
 void fn_801CCBA4(void) {
-    /* Set the paused flag of the award stat handler in lbl_8055E884. */
-    ((StatHandler *)lbl_8055E884)->paused = 1;
+    /* Set the paused flag of the award stat handler in sStatHandler. */
+    ((StatHandler *)sStatHandler)->paused = 1;
 }
 
 void fn_801CCBB4(void) {
-    /* Clear the paused flag of the award stat handler in lbl_8055E884. */
-    ((StatHandler *)lbl_8055E884)->paused = 0;
+    /* Clear the paused flag of the award stat handler in sStatHandler. */
+    ((StatHandler *)sStatHandler)->paused = 0;
 }
 
 extern void fn_8001BDA8(void *);
@@ -1119,7 +1119,7 @@ void fn_801CCBC4(void) {
     s32 offset;
 
     /* Finalize pending awards: clean up entries, then trigger award playback for the matching object (type 0x50). */
-    awardsState = lbl_8055E884;
+    awardsState = sStatHandler;
     if (*(u8 *)((u8 *)awardsState + 0x10) != 0)
         return;
 
@@ -1163,7 +1163,7 @@ extern void deleteThreads__6SystemFv(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void destroyStatHandler(void) {
-    /* Tear down the global manager state (lbl_8055E884): release active/ref-counted
+    /* Tear down the global manager state (sStatHandler): release active/ref-counted
        handle, destroy owned first/element objects via vtable slot 2, delete embedded
        thread groups at +0x40/+0x2A4, clear the items list, free the state, and null
        the global. */
@@ -1187,7 +1187,7 @@ extern "C" void destroyStatHandler(void) {
     ManagerState *manager;
     int *managerWords;
 
-    manager = (ManagerState *)lbl_8055E884;
+    manager = (ManagerState *)sStatHandler;
     if (manager != 0) {
         activeHandle = manager->activeHandle;
         if (activeHandle != 0) ((void (*)(int))releaseArtSet)(activeHandle);
@@ -1218,7 +1218,7 @@ extern "C" void destroyStatHandler(void) {
         }
         fn_80128668(manager);
     }
-    lbl_8055E884 = 0;
+    sStatHandler = 0;
 }
 #pragma scheduling on
 #pragma cplusplus reset
@@ -1251,7 +1251,7 @@ register unsigned char *var_r4;
 register unsigned char *var_r5;
 
 if ((fn_801CE898() == 0) &&
-(temp_r31 = lbl_8055E884, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
+(temp_r31 = sStatHandler, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
 temp_r3 = ((void *(*)(s32))fn_801EA9A0)(arg1);
 if (*(unsigned char *)temp_r3 != 0)
 var_r0 = *(unsigned char *)((unsigned char *)temp_r3 + 0xB4) & 3;
@@ -1437,7 +1437,7 @@ unsigned char *temp_r7_2, *temp_r7_3, *temp_r7_4, *temp_r7_5;
 register unsigned char *var_r7;
 
 if ((fn_801CE898() == 0) &&
-(temp_r31 = lbl_8055E884, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
+(temp_r31 = sStatHandler, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
 temp_r3 = ((void *(*)(s32))fn_801EA9A0)(arg1);
 if (*(unsigned char *)temp_r3 != 0)
 var_r0 = *(unsigned char *)((unsigned char *)temp_r3 + 0xB4) & 3;
@@ -1618,7 +1618,7 @@ void fn_801CD4CC(int playerIndex, int place) {
 
     /* Queue a pending award place for a player, or abort if one is already pending. */
     if (fn_801CE898() != 0) return;
-    awardsBase = (u8 *)lbl_8055E884;
+    awardsBase = (u8 *)sStatHandler;
     if (awardsBase[0x10] != 0) return;
 
     entry = ((u8 *(*)(s32))fn_801EA9A0)(playerIndex);
@@ -1660,7 +1660,7 @@ extern void fn_8001EFC4();
 
     if (fn_801CE898() != 0)
         return;
-    awardsState = (unsigned char *)lbl_8055E884;
+    awardsState = (unsigned char *)sStatHandler;
     if (awardsState[0x10] != 0)
         return;
 
@@ -1712,15 +1712,15 @@ done:
     return;
 }
 
-/* Outputs two cached state values from lbl_8055E884 (+0x2AC, +0x2B0) into the
+/* Outputs two cached state values from sStatHandler (+0x2AC, +0x2B0) into the
  * provided pointers, or 0/-1 when the current context is unavailable. */
 void fn_801CD730(s32 *outValue0, s32 *outValue1) {
     if (fn_801CE898() != 0) {
         if (outValue0 != 0) *outValue0 = 0;
         if (outValue1 != 0) *outValue1 = -1;
     } else {
-        if (outValue0 != 0) *outValue0 = *(s32 *)((u8 *)lbl_8055E884 + 0x2AC);
-        if (outValue1 != 0) *outValue1 = *(s32 *)((u8 *)lbl_8055E884 + 0x2B0);
+        if (outValue0 != 0) *outValue0 = *(s32 *)((u8 *)sStatHandler + 0x2AC);
+        if (outValue1 != 0) *outValue1 = *(s32 *)((u8 *)sStatHandler + 0x2B0);
     }
 }
 
@@ -1753,7 +1753,7 @@ extern "C" void pushAwardsRaceTime(int playerIndex, int pushEnabled, f32 raceTim
      * already or the stat slot cannot be found. */
     if (fn_801CE898() != 0)
         goto done;
-    awards = (StatHandler *)lbl_8055E884;
+    awards = (StatHandler *)sStatHandler;
     if (awards->paused != 0)
         goto done;
     carRecord = ((u8 *(*)(s32))fn_801EA9A0)(playerIndex);
@@ -1839,7 +1839,7 @@ void fn_801CD970(int arg0) {
     s32 index, zero, active;
     strings = lbl_80337AC8;
     if (fn_801CE898() != 0) return;
-    manager = (StatHandler *)lbl_8055E884;
+    manager = (StatHandler *)sStatHandler;
     if (*(s32 *)((char *)manager + 0x40) == 0) return;
     if (manager->freeList == 0) return;
     delta = readFrameTime(); threshold = lbl_805629FC; active = 1; zero = 0;
@@ -1936,10 +1936,10 @@ render_item:
     }
 }
 /* StatManager_InitBlock: build the stats/awards manager's stat block at
- * lbl_8055E884+0x2C0, but only once the required tables are loaded. */
+ * sStatHandler+0x2C0, but only once the required tables are loaded. */
 void fn_801CDDCC(void) {
     if (fn_801CE898() == 0) {
-        fn_801CDE00((s32)lbl_8055E884 + 0x2C0);
+        fn_801CDE00((s32)sStatHandler + 0x2C0);
     }
 }
 
@@ -2123,7 +2123,7 @@ void fn_801CE6CC(void) {
 }
 
 extern unsigned char *fn_801EA9A0();
-extern s32 *lbl_8055E884;
+extern s32 *sStatHandler;
 extern void fn_801CBD48(void *, void *);
 extern void fn_802AE220(void *);
 extern void fn_8001DFCC(void);
@@ -2140,7 +2140,7 @@ void fn_801CE6F8(void) {
     /* Update the active race/menu state each frame, skipping when unavailable. */
     s32 *state;
     if (fn_801CE898() != 0) return;
-    state = lbl_8055E884;
+    state = sStatHandler;
     fn_801CBD48((void *)(state + 0x2C0 / 4), (void *)state);
     if (state[0x2C8 / 4] != 0)
         ((void (*)(void *, void *))fn_802AE220)((void *)state[0x2C8 / 4], (void *)(state + 0x608 / 4));
@@ -2151,7 +2151,7 @@ void fn_801CE6F8(void) {
 /* RealName: StatManager_IsComplete (stat manager unavailable, or its block state has reached 3). */
 int fn_801CE75C(void) {
 #define StatManager_IsUnavailable fn_801CE898
-#define sStatManager lbl_8055E884
+#define sStatManager sStatHandler
     if (StatManager_IsUnavailable() != 0) {
         return 1;
     }
@@ -2166,7 +2166,7 @@ extern void destroyEntrySetHolder(void *, int);
    resetStatHandler / resetAwardHandler and freed by destroyStatHandler.  Its stat block starts at
    +0x2C0; the four pointers below the block's state word are the stat objects
    the manager owns. */
-#define sStatManager lbl_8055E884
+#define sStatManager sStatHandler
 struct StatBlock {
     char pad0[0x2C0];
     s32 state;            /* 0x2C0: block state, 3 once it is done (fn_801CE75C) */
