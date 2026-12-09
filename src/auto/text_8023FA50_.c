@@ -146,7 +146,7 @@ extern char *strstr(const char *, const char *);
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char sBlankName[];
 __declspec(section ".sdata") extern char sPlayerNamePrefix[];
-__declspec(section ".sdata") extern char lbl_8055BD50[];
+__declspec(section ".sdata") extern char sGuestName[];
 __declspec(section ".sdata") extern char lbl_8055BD58[];
 /* Sanitize a player/driver name for the given slot: copy the current name
  * (fn_8000DC70), replace it with an empty string (sBlankName) if it contains
@@ -158,7 +158,7 @@ void fn_8023FCFC(int slot) {
 
     strcpy(path, fn_8000DC70(slot));
     if (strstr(path, sPlayerNamePrefix) != 0 ||
-        strstr(path, lbl_8055BD50) != 0 ||
+        strstr(path, sGuestName) != 0 ||
         strstr(path, lbl_8055BD58) != 0) {
         strcpy(path, sBlankName);
     }
