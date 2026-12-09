@@ -5154,14 +5154,19 @@ extern "C" void fn_802208EC(void *widget) {
 }
 
 extern "C" s32 handleMenuNavigation(void *menu, s32 message) {
-    // Validate cached selection state pointer before handling menu navigation.
+    /* Key handler of the slider-style menu widget: while its cached selection
+     * state (+0x25C) is still current (its id matches the widget id at +0x260),
+     * RIGHT/LEFT step the selected index (+0x244) within [min (+0x250), max
+     * (+0x254)), muting the UI key sound at the ends; UP/DOWN page the menu
+     * group (+0x2C) to its previous/next entry when it holds more than one.
+     * Returns 1 when the message was handled. */
     s32 *selectionState = *(s32 **)((u8 *)menu + 0x25C);
     if (selectionState == 0)
         return 0;
     if (*(s32 *)((u8 *)menu + 0x260) != *selectionState)
         return 0;
     switch (message) {
-    case 0x127: {
+    case MENU_KEY_RIGHT: {
         s32 *selectedIndex = *(s32 **)((u8 *)menu + 0x244);
         if (*selectedIndex < *(s32 *)((u8 *)menu + 0x254) - 1)
             *selectedIndex = *selectedIndex + 1;
@@ -5169,7 +5174,7 @@ extern "C" s32 handleMenuNavigation(void *menu, s32 message) {
             suppressUiKeySound();
         return 1;
     }
-    case 0x125: {
+    case MENU_KEY_LEFT: {
         s32 *selectedIndex = *(s32 **)((u8 *)menu + 0x244);
         if (*selectedIndex > *(s32 *)((u8 *)menu + 0x250))
             *selectedIndex = *selectedIndex - 1;
@@ -5177,13 +5182,13 @@ extern "C" s32 handleMenuNavigation(void *menu, s32 message) {
             suppressUiKeySound();
         return 1;
     }
-    case 0x126:
+    case MENU_KEY_UP:
         if (*(s32 *)((u8 *)*(void **)((u8 *)menu + 0x2C) + 0x494) > 1) {
             selectPreviousMenuEntry(*(s32 *)((u8 *)menu + 0x2C));
             return 1;
         }
         goto done;
-    case 0x128:
+    case MENU_KEY_DOWN:
         if (*(s32 *)((u8 *)*(void **)((u8 *)menu + 0x2C) + 0x494) > 1) {
             selectNextMenuEntry(*(s32 *)((u8 *)menu + 0x2C));
             return 1;
