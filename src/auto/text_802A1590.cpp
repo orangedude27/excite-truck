@@ -1082,7 +1082,7 @@ extern "C" f64 fn_8002F208(f32, f32, f32);
  * effect's curve tuning constants into a parameter block, allocate a 0x68
  * object under the "large dust" tag, let fn_802A42C8 turn the block into a
  * ramp, and store the result in the instance at +0x10. */
-extern "C" void createLargeDustEffect(void *arg0, s32 arg1) {
+extern "C" void createLargeDustEffect(void *self, s32 value) {
     struct DustCurve {
         s32 pointCount;
         f32 base, weight;
@@ -1140,9 +1140,9 @@ extern "C" void createLargeDustEffect(void *arg0, s32 arg1) {
     params.tail = third;
     void *obj = operatorNew(0x68, (void *)lbl_80349A34);
     if (obj != 0) {
-        obj = ((void *(*)(void *, DustCurve *, s32))fn_802A42C8)(obj, &params, arg1);
+        obj = ((void *(*)(void *, DustCurve *, s32))fn_802A42C8)(obj, &params, value);
     }
-    *(void **)((u8 *)arg0 + 0x10) = obj;
+    *(void **)((u8 *)self + 0x10) = obj;
 }
 
 #pragma push
