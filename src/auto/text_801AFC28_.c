@@ -31,9 +31,9 @@ extern char lbl_803359F0[], sSphrShapeVtable[];
 extern void *operatorNew(s32, char *);
 extern void fn_8019EECC(void *, void *);
 extern void fn_80179F94(void *, void *);
-extern void *lbl_80435BA8[];
+extern void *sEffectObjects[];
 
-/* Registry of active sound/effect objects: lbl_80435BA8 holds the pointers,
+/* Registry of active sound/effect objects: sEffectObjects holds the pointers,
  * sEffectCount how many are registered, sEffectCursor the current round-robin
  * slot that fn_801AFC44 advances through. */
 #define sEffectCount  lbl_8055E650
@@ -188,7 +188,7 @@ void fn_801AFDCC(void *arg0, void *arg1)
       temp_f0 = *((volatile f32 *) (&lbl_80562578));
       *((u8 *) (((u8 *) arg0) + 0x1E8)) = 1;
       *((f32 *) (((u8 *) arg0) + 0x1EC)) = temp_f0;
-      ((void **) lbl_80435BA8)[(*((s32 *) ((void *) (&lbl_8055E650))))++] = arg0;
+      ((void **) sEffectObjects)[(*((s32 *) ((void *) (&lbl_8055E650))))++] = arg0;
     }
   }
 }
@@ -568,12 +568,12 @@ void __AXDSPInitCallback_801AFC38(void) {
     sEffectCount = 0;
 }
 
-extern void *lbl_80435BA8[];
+extern void *sEffectObjects[];
 extern void *getRegisteredObject(void *);
 extern void fn_801B04B0(void *, s32, s32, s32, void *);
 #pragma scheduling invalid_target
 void fn_801AFC44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    /* Update the current lbl_80435BA8 effect object for arg0/arg1 with params from base+0x6C,
+    /* Update the current sEffectObjects effect object for arg0/arg1 with params from base+0x6C,
        copy a per-arg1 float from base into its selected subobject, and advance/wrap lbl_8055E654. */
     void *effectObject;
     void *baseData;
@@ -582,7 +582,7 @@ void fn_801AFC44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 value;
 
     if ((s32)lbl_8055E650 < 1) return;
-    effectObject = lbl_80435BA8[(s32)lbl_8055E654];
+    effectObject = sEffectObjects[(s32)lbl_8055E654];
     baseData = getRegisteredObject((void *)arg0);
     fn_801B04B0(effectObject, arg2, arg3, arg4, (u8 *)baseData + 0x6C);
     value = sCurrentGameTime;
