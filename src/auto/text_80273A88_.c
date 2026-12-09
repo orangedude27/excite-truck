@@ -445,7 +445,7 @@ void applyFlippedTransform(void *obj) {
 /* Reset this object's 3x4 transform at +0x58 to identity, compose a +90-degree X rotation, set its translation from the position at +0xE4/E8/EC, add a mode-dependent height offset (10.1 for mode 10, else 50) to Y, and clear +0x124. */
 void placeCameraMode10And16(void *unused, void *object) {
     extern void fn_80015A20(void *, float *, float, float);
-    extern float lbl_80563FF4, lbl_80563FF8;
+    extern float camHeightMode10, lbl_80563FF8;
     float matrix[9];
     float vec[3];
     float offset;
@@ -471,7 +471,7 @@ void placeCameraMode10And16(void *unused, void *object) {
     *(float *)(p + 0x80) = *(float *)(p + 0xE8);
     *(float *)(p + 0x84) = *(float *)(p + 0xEC);
     if (*(int *)(p + 0x10) == 10) {
-        offset = lbl_80563FF4;
+        offset = camHeightMode10;
     } else {
         offset = lbl_80563FF8;
     }
