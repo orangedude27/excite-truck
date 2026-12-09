@@ -155,7 +155,7 @@ void fn_8016A0D4(void) {
 #pragma use_lmw_stmw off
 /* Enable the named object class: mark its table entry active and enable/reset
    every record it owns. Returns 1 if the name was found, 0 otherwise. */
-s32 fn_8016A15C(const char *name) {
+s32 activateModelEntry(const char *name) {
     register s32 found;
     register f32 resetTime = lbl_80561958;
     s32 recordIdx;

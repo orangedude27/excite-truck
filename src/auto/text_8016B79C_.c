@@ -92,7 +92,7 @@ extern void fn_8001B450(s32);
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
 extern FloatPair8016A6B0 fn_8016A6B0(const char *, s32);
 extern s32 fn_8001B308(void *, s32, s32);
-extern void fn_8016A15C(char *);
+extern void activateModelEntry(char *);
 extern void fn_802BAF98(void *, s8);
 void *fn_80128668(void *);
 void fn_802C6CF8(int);
@@ -1218,7 +1218,7 @@ void initInlineItemList(void *list) {
 /*
  * Select ring set `setIndex` for the Ring Challenge master (gRingChallengeMaster).
  * Marks the set active, zeroes its timer and releases every gem object it still
- * holds, resets the gems of its "set_<index>_<5|10|15>" set (fn_8016A15C), then
+ * holds, resets the gems of its "set_<index>_<5|10|15>" set (activateModelEntry), then
  * drops the pending map marker and queues a new one for the set: fn_8001B308
  * reserves a slot in the shared 16-entry marker queue and that slot is kept at
  * +0x54 so it can be released again.  Kind 0 is the only request the master
@@ -1271,7 +1271,7 @@ void initInlineItemList(void *list) {
             Abend_Panic(SET_BAD_DIFFICULTY);
             break;
         }
-        fn_8016A15C(setName);                  /* reset that set's gems */
+        activateModelEntry(setName);                  /* reset that set's gems */
         if (RCM_MAP_MARKER(master) != -1) {
             if (RCM_MAP_MARKER(master) != -1) {
                 fn_8001B450(RCM_MAP_MARKER(master)); /* release the old marker */
@@ -1683,7 +1683,7 @@ void fn_8016DFB8(void *object) {
     /* Formats a mode-specific label for this object's value (+0x2C) based on its
        display mode (+0x44): modes 0/1/2 use format strings at gRingChallengeStrings+0x264/
        0x270/0x27C, any other logs the error string at +0x288, then passes the
-       resulting text buffer to fn_8016A15C. */
+       resulting text buffer to activateModelEntry. */
     char textBuffer[30];
     char *formatBase = gRingChallengeStrings;
     switch (*(s32 *)((u8 *)object + 0x44)) {
@@ -1700,7 +1700,7 @@ void fn_8016DFB8(void *object) {
         Abend_Panic(formatBase + 0x288);
         break;
     }
-    fn_8016A15C(textBuffer);
+    activateModelEntry(textBuffer);
 }
 
 #pragma scheduling invalid_target
