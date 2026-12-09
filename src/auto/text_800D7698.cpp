@@ -3276,8 +3276,8 @@ extern "C" void fn_800DAFC4(void* arg0, u32 arg1) {
     }
 }
 #pragma pop
-extern "C" const char zzLblF1FC[];
-extern "C" const char zzLblF1D8[];
+extern "C" const char lbl_8031F1FC[];
+extern "C" const char lbl_8031F1D8[];
 
 extern "C" void fn_800DB084(void *layoutObject) {
     // Forward a zero argument to virtual slot 3 (0x14) of the layout interface object.
