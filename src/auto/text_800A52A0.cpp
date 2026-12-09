@@ -2332,36 +2332,43 @@ extern "C" s32 VFiPFCACHE_SearchForFreePage(void *cacheHead, void **outPage) {
     return 0;
 }
 
-/* Flushes/validates a dirty block (arg1, flag bit 1) on arg0 via volWriteSectors and clears its dirty range/flag on success. */
+/* Write back a dirty cache block: when `block` carries the CHANGED flag (bit 1)
+ * and a valid first sector (0x18 != -1), write the dirty range - or the page's
+ * whole run when nothing is marked changed - to disk through volWriteSectors,
+ * require every sector to be transferred (else 0x11, a short transfer), then
+ * clear the changed range (0x0C/0x10) and the CHANGED flag.  Returns the write
+ * error, 0x11, or 0. */
 extern "C" s32 flushDirtyBlock(void *volume, void *block) {
-    u32 out;
-    u8 shift;
-    u32 base;
-    u32 expected;
+    u32 sectorsWritten;
+    u8 sectorShift;
+    u32 firstSector;
+    u32 sectorsExpected;
     s32 result;
     u32 pageCount;
-    u32 blockEnd;
-    s32 blockLength;
+    u32 lastSector;
+    s32 changedFrom;
 
     if (block != 0) {
         if ((*(u16 *)block & 2) != 0) {
-            base = *(u32 *)((u8 *)block + 0x18);
-            if (base != 0xFFFFFFFFU) {
-                blockLength = *(s32 *)((u8 *)block + 0x0C);
-                if (blockLength == 0) {
-                    expected = *(u32 *)((u8 *)block + 0x14);
-                    result = volWriteSectors(volume, *(s32 *)((u8 *)block + 4), (s32)base, (s32)expected, (s32)&out);
+            firstSector = *(u32 *)((u8 *)block + 0x18);
+            if (firstSector != 0xFFFFFFFFU) {
+                changedFrom = *(s32 *)((u8 *)block + 0x0C);
+                if (changedFrom == 0) {
+                    /* nothing marked: write the page's whole run of sectors */
+                    sectorsExpected = *(u32 *)((u8 *)block + 0x14);
+                    result = volWriteSectors(volume, *(s32 *)((u8 *)block + 4), (s32)firstSector, (s32)sectorsExpected, (s32)&sectorsWritten);
                 } else {
-                    shift = *(u8 *)((u8 *)volume + 0x20);
-                    pageCount = (*(u32 *)((u8 *)block + 0x10) >> shift) - ((u32)blockLength >> shift) + 1;
-                    blockEnd = base + (((u32)blockLength - *(u32 *)((u8 *)block + 4)) >> shift);
-                    result = volWriteSectors(volume, blockLength, (s32)blockEnd, (s32)pageCount, (s32)&out);
-                    expected = pageCount;
+                    /* write just the changed range, in sectors of volume+0x20 bytes */
+                    sectorShift = *(u8 *)((u8 *)volume + 0x20);
+                    pageCount = (*(u32 *)((u8 *)block + 0x10) >> sectorShift) - ((u32)changedFrom >> sectorShift) + 1;
+                    lastSector = firstSector + (((u32)changedFrom - *(u32 *)((u8 *)block + 4)) >> sectorShift);
+                    result = volWriteSectors(volume, changedFrom, (s32)lastSector, (s32)pageCount, (s32)&sectorsWritten);
+                    sectorsExpected = pageCount;
                 }
                 if (result != 0) {
                     return result;
                 }
-                if (out != expected) {
+                if (sectorsWritten != sectorsExpected) {
                     return 0x11;
                 }
                 u32 flags = *(u16 *)block;
