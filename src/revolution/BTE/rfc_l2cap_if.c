@@ -99,7 +99,7 @@ static void RFCOMM_ConnectCnf(UINT16 lcid, UINT16 result)
 	rfc_mx_sm_execute(p_mcb, RFC_MX_EVENT_CONN_CNF, &result);
 }
 
-static void RFCOMM_ConfigInd(UINT16 lcid, tL2CAP_CFG_INFO *p_cfg)
+/* Handles an L2CAP configuration indication: finds the MCB for the LCID and runs its state machine, or traces an error when unknown. */ static void RFCOMM_ConfigInd(UINT16 lcid, tL2CAP_CFG_INFO *p_cfg)
 {
 	tRFC_MCB *p_mcb = rfc_find_lcid_mcb(lcid);
 
