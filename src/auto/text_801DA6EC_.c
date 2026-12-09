@@ -284,29 +284,29 @@ extern char sPathmanAlreadyActiveMsg[];
 #pragma push
 #pragma processor 750
 /* Activate all path entries for a client at the given time, warning if already active. */
-void pathmanActivateClient(void *arg0, float arg1) {
-    float value;
-    int offset;
-    int count;
+void pathmanActivateClient(void *client, float pathTime) {
+    float seekTime;
+    int entryOffset;
+    int index;
     void *entry;
-    struct Ctx801DACA0 *ctx;
+    struct PathManClientData *data;
 
-    value = f32Zero2;
-    value = (arg1 >= value) ? value : ((struct Obj801DACA0 *)arg0)->get();
-    ctx = (struct Ctx801DACA0 *)arg0;
+    seekTime = f32Zero2;
+    seekTime = (pathTime >= seekTime) ? seekTime : ((struct PathManClient *)client)->get();
+    data = (struct PathManClientData *)client;
 
-    count = 0;
-    offset = 0;
-    while (count < ctx->count) {
-        entry = *(void **)((char *)ctx->items + offset);
+    index = 0;
+    entryOffset = 0;
+    while (index < data->count) {
+        entry = *(void **)((char *)data->items + entryOffset);
         if (*((unsigned char *)entry + 0x18) != 0)
-            ((void (*)(char *, ...))Abend_Log)((char *)sPathmanAlreadyActiveMsg, count, ctx->info);
+            ((void (*)(char *, ...))Abend_Log)((char *)sPathmanAlreadyActiveMsg, index, data->name);
         *((unsigned char *)entry + 0x18) = 1;
-        *((float *)((char *)entry + 0x1C)) = arg1;
-        findNamedTableEntry(*(int *)((char *)entry + 0x28), ctx->info);
-        seekPathCursor(*(int *)((char *)entry + 0x28), value);
-        offset += 4;
-        count += 1;
+        *((float *)((char *)entry + 0x1C)) = pathTime;
+        findNamedTableEntry(*(int *)((char *)entry + 0x28), data->name);
+        seekPathCursor(*(int *)((char *)entry + 0x28), seekTime);
+        entryOffset += 4;
+        index += 1;
     }
 }
 #pragma scheduling on
