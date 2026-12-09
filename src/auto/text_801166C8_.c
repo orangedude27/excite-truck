@@ -1950,7 +1950,7 @@ void fn_80119218(void *object, s16 arg1, s16 arg2, s16 arg3) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_80119288(void *arg0, f32 arg1) {
+void applyVoiceMix(void *arg0, f32 arg1) {
     /* Apply configured output parameters to the primary and secondary sub-objects, if present. */
     void *object = arg0;
     void *subObject = *(void **)((u8 *)object + 0x7C);
@@ -2290,7 +2290,7 @@ extern f64 lbl_80561198;
 extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
-extern void fn_80119288(void *, f32);
+extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
 
@@ -2359,7 +2359,7 @@ void fn_80119AB0(void *arg0, s32 arg1) {
     if (value > 0x7fff) value = 0x7fff;
     scaled = (f32) fn_8002EFBC((f32)value, lbl_80561198);
     *(s32 *)((u8 *)arg0 + 0xa4) = (s32)(lbl_805611A0 * scaled);
-    fn_80119288(arg0, scaled);
+    applyVoiceMix(arg0, scaled);
 }
 
 extern f32 lbl_805611B0;
@@ -2383,14 +2383,14 @@ void setStreamPan(void *obj, s32 input) {
     temp_f1 = (f32)fn_8002EFBC(temp_f31, (double)0.3f);
     *(s32*)((u8*)obj + 0xac) = (s32)(lbl_805611C0 * temp_f1);
 
-    fn_80119288(obj, temp_f1);
+    applyVoiceMix(obj, temp_f1);
 }
 
 extern f64 lbl_80561198;
 extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
-extern void fn_80119288(void *, f32);
+extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
 
@@ -2553,7 +2553,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(u32 *)(ctx + 0xA4) = 0x7FFF;
     *(u32 *)(ctx + 0xA8) = 0x67F8;
     *(u32 *)(ctx + 0xAC) = 0x67F8;
-    ((void (*)(void *))fn_80119288)(arg0);
+    ((void (*)(void *))applyVoiceMix)(arg0);
     applyVoiceSampleRange(ctx + 0x7C, 1);
     buffer = (u32 *)(ctx + 0x7C);
     for (i = 0; i < *(u32 *)(ctx + 0x78); i++) {
@@ -9872,7 +9872,7 @@ extern f64 lbl_80561198;
 extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
-extern void fn_80119288(void *, f32);
+extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
 extern void fn_8011C4A0(s32, s32, s32, s32);
