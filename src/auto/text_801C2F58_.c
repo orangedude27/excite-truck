@@ -8,7 +8,7 @@ extern char lbl_8055E7E1;
 extern char lbl_8055E7E2;
 extern char lbl_8055E7E3;
 extern void __AXDSPInitCallback_801769E0(void);
-extern f32 fn_801C3B6C(void);
+extern f32 getEventElapsed(void);
 extern void Abend_Panic(void *, ...);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8055AA48[];
@@ -424,7 +424,7 @@ extern f32 lbl_80562990;
 extern f32 lbl_8055E7E4;
 /* Return the current event/contest elapsed time: the stored time base (lbl_8055E7E4)
  * plus the current game time (sCurrentGameTime). */
-f32 fn_801C3B6C(void) {
+f32 getEventElapsed(void) {
     register f32 gameTime = sCurrentGameTime;
     return lbl_8055E7E4 + gameTime;
 }
@@ -475,7 +475,7 @@ void *appendTimelineEntry(void) {
     if ((u8)sEventTimeFixed != 0) {
         *(f32 *)newEntry = sFixedEventTime;
     } else {
-        fn_801C3B6C();
+        getEventElapsed();
         *(f32 *)newEntry = ((f32 (*)(void))truncateToTwoDecimals)();
     }
     maxRank = 0;
@@ -782,7 +782,7 @@ int __repair_literal;
         lbl_8055E7E3 = 0;
         return;
     }
-    t = fn_801C3B6C();
+    t = getEventElapsed();
     if (t > lbl_8055A958) {
         if ((u8)lbl_8055E7E3 != 0) return;
         lbl_8055E7E3 = 1;
@@ -1398,10 +1398,10 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
     }
     temp_r31 = (char *)getRegisteredObject(var_r29);
     (*(s32 *)((char *)(arg0) + 0x68)) = (s32) ((*(s32 *)((char *)(arg0) + 0x68)) | 5);
-    if (fn_801C3B6C() > (*(f32 *)((char *)(state) + 4))) {
+    if (getEventElapsed() > (*(f32 *)((char *)(state) + 4))) {
         var_f29 = (*(f32 *)((char *)(state) + 4)) - (*(f32 *)((char *)(state) + 0));
     } else {
-        var_f29 = fn_801C3B6C() - (*(f32 *)((char *)(state) + 0));
+        var_f29 = getEventElapsed() - (*(f32 *)((char *)(state) + 0));
     }
     temp_f2 = (*(f32 *)((char *)(state) + 4)) - (*(f32 *)((char *)(state) + 0));
     if (temp_f2 > lbl_805629AC) {
@@ -3870,7 +3870,7 @@ void fn_801CA67C(void)
         fn_80238A74(0xa, 0xa, lbl_80336B00 + 0xe50, -1);
         endOverlayTextPass();
     } else {
-        timeNow = fn_801C3B6C();
+        timeNow = getEventElapsed();
         drawScreenRect(5, 5, 0x109, 0x6e, lbl_8055E7DC);
         fn_80238A74(0xa, 0xa, lbl_80336B00 + 0xe60, -0x100);
         fn_80238A74(0x6e, 0xa, lbl_80336B00 + (fn_801C5B60() != 0 ? 0xe6c : 0xe78), -1);
@@ -4081,7 +4081,7 @@ void fn_801C9514(void);
 
 extern void drawValueBanner(const char*);
 extern void drawInterludeBanner(const char*);
-extern f32 fn_801C3B6C(void);
+extern f32 getEventElapsed(void);
 
 extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
@@ -4115,7 +4115,7 @@ void fn_801C6B70(void) {
     }
 }
 #pragma pop
-/* When the debug overlay is active, clamps/raises the value toward 255 based on remaining time from fn_801C3B6C(). */
+/* When the debug overlay is active, clamps/raises the value toward 255 based on remaining time from getEventElapsed(). */
 void fadeValueTowardMax(s32 *value) {
     f32 currentTime;
     f32 scaledTime;
@@ -4125,7 +4125,7 @@ void fadeValueTowardMax(s32 *value) {
     s32 result;
 
     if ((u8)lbl_8055E7E2 != 0) {
-        currentTime = fn_801C3B6C();
+        currentTime = getEventElapsed();
         if (currentTime < lbl_8056296C) {
             clampedValue = *value;
             scaledTime = lbl_805629C8 * (lbl_8056296C - currentTime);
