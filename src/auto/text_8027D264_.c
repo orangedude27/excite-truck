@@ -482,7 +482,6 @@ unsigned char fn_8027D964(void *object) { return ((unsigned char *)object)[0xBCC
 
 void fn_8027D96C(int event) {
     /* Career-result save-block callback: on events 0 or 2, clear the whole 4-player score block. */
-    #define gCareerResults lbl_804B2FD8
     if (event == 1) {
         return;
     }
@@ -493,8 +492,7 @@ void fn_8027D96C(int event) {
     } else if (event >= 3) {
         return;
     }
-    memset(gCareerResults, 0, 0x20);
-    #undef gCareerResults
+    memset(lbl_804B2FD8, 0, 0x20);
 }
 
   extern char lbl_804B2FD8[];
