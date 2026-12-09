@@ -474,7 +474,7 @@ extern "C" void initLensFlareSystem(void) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
-void fn_802921F4(void) {
+void releaseLensFlareSystem(void) {
     /* If the lens-flare system is active, release its global effects and every effect held in the flare table. */
     #define ReleaseGlobal  fn_80291AC8
     #define ReleaseTable   fn_802919AC
