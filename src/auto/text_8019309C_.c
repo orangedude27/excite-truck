@@ -1001,9 +1001,9 @@ extern "C" void updateDriverActiveState(void *driver) {
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
         virtual void d8(); virtual void d9(); virtual void notifyState(int);
     };
-    void *sub;
-    sub = *(void **)((char *)driver + 0x288);
-    *(u8 *)((char *)driver + 0x2A6) = *(u8 *)((char *)sub + 0x28);
+    void *subObject;
+    subObject = *(void **)((char *)driver + 0x288);
+    *(u8 *)((char *)driver + 0x2A6) = *(u8 *)((char *)subObject + 0x28);
     if (*(u8 *)((char *)driver + 0x2A6)) {
         if (*(float *)((char *)driver + 0x1EC) < lbl_80562144)
             *(float *)((char *)driver + 0x1EC) = *(float *)((char *)driver + 0x26C);
@@ -1019,8 +1019,8 @@ extern "C" void updateDriverActiveState(void *driver) {
             setDriverPendingAction(driver);
             break;
         }
-        sub = *(void **)((char *)driver + 0x28C);
-        ((Controller *)sub)->notifyState(-1);
+        subObject = *(void **)((char *)driver + 0x28C);
+        ((Controller *)subObject)->notifyState(-1);
     } else {
         *(float *)((char *)driver + 0x1EC) = lbl_805621A4;
     }
