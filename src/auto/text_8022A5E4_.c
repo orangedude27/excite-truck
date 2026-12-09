@@ -578,7 +578,7 @@ extern int fontLineHeight(int *);
  * measuring each glyph's advance and each newline's line height with the style's
  * vector or bitmap font, and write the final cursor position to *outX / *outY.
  * The cursor starts at the style's text-box padding (padLeft, padTop). */
-void measureTextEndPosition(int styleIndex, const char *text, int maxChars, int *outX, int *outY) {
+/* Advance a text-measuring cursor over up to maxChars characters of a UI style's text and return the final cursor position. */ void measureTextEndPosition(int styleIndex, const char *text, int maxChars, int *outX, int *outY) {
     union LocalChar {
         short half;
         char byte;
