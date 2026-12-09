@@ -3837,7 +3837,7 @@ void tickWorkManager(s32 manager) {
 #pragma pop
 /* OS alarm handler: recovers the owner object (alarm at +8), and if it has an
  * active work flag at +0x30, runs tickWorkManager on it with interrupts disabled. */
-void fn_8011BDF0(s32 alarmPtr) {
+void workManagerAlarmHandler(s32 alarmPtr) {
     s32 owner;
     s32 savedInterrupts;
     owner = alarmPtr - 8;
@@ -3953,7 +3953,7 @@ void fn_8011C120(void *alarm) {
                 u32 alarmPeriod = (0x3E8U / *(u32 *)((u8 *)alarm + 0x3C)) *
                                   (*(volatile u32 *)0x800000F8 / 4U / 1000U);
                 ((void (*)(void *, u64, u64, void (*)(s32)))OSSetPeriodicAlarm)(
-                    (u8 *)alarm + 8, startTime, (u64)alarmPeriod, fn_8011BDF0);
+                    (u8 *)alarm + 8, startTime, (u64)alarmPeriod, workManagerAlarmHandler);
             }
             *(s32 *)alarm = 1;
         }
