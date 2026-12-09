@@ -306,7 +306,7 @@ void fn_8029C650(void) {
 void checkWaterPoolSeparation(void) {
     extern void fn_8029D550(void *, float *, float *);
     extern float PSQUATMultiply(float *, float *);
-    extern char lbl_803495E8[];
+    extern char kWaterPoolsTooCloseMsg[];
     extern void Abend_Panic(const char *, ...);
     float positionA[3], positionB[3], radiusA, radiusB;
     float minDistance;
@@ -324,7 +324,7 @@ void checkWaterPoolSeparation(void) {
         for (; j < numWaterPools; ++poolB, ++j) {
             fn_8029D550((void *)*poolB, positionB, &radiusB);
             if (PSQUATMultiply(positionA, positionB) < radiusB + (minDistance + radiusA))
-                Abend_Panic(lbl_803495E8);
+                Abend_Panic(kWaterPoolsTooCloseMsg);
         }
     }
 }
