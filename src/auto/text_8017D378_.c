@@ -13,7 +13,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma small_data off
-extern char lbl_80331D18[];
+extern char sBallBodyVtable[];
 #pragma small_data on
 extern void *operatorNew(int, void *);
 extern void fn_8017B0F8(void);
@@ -48,7 +48,7 @@ struct VT8017DCB4 { virtual void f0(); virtual void f1(); virtual void* f2(); vi
 #define FOURCC_ACAR 0x41434152 /* 'ACAR' */
 
 /* A rigid-body ball that follows the scene object in targetId.  Its class vtable is
-   lbl_80331D18; fn_8017B81C steps the simulation and fn_8017DEE0 moves the body to a
+   sBallBodyVtable; fn_8017B81C steps the simulation and fn_8017DEE0 moves the body to a
    transform.  Only the fields used by this file are named. */
 typedef struct BallBody {
     /* 0x00 */ void *vt;
@@ -179,7 +179,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
 #pragma pop
 
 #pragma scheduling on
-/* Allocate and initialize a 0x230-byte Ball body (vtable lbl_80331D18),
+/* Allocate and initialize a 0x230-byte Ball body (vtable sBallBodyVtable),
  * returning it with the primary and secondary (+0x1EC) vtable pointers set. */
 void *fn_8017D688(void) {
     extern void *operatorNew(int, void *);
@@ -188,8 +188,8 @@ void *fn_8017D688(void) {
     void *obj = operatorNew(0x230, &lbl_8055A310);
     if (obj != 0) {
         fn_8017B0B0();
-        *(void **)obj = lbl_80331D18;
-        *(void **)((char *)obj + 0x1EC) = lbl_80331D18 + 0x54;
+        *(void **)obj = sBallBodyVtable;
+        *(void **)((char *)obj + 0x1EC) = sBallBodyVtable + 0x54;
     }
     return obj;
 }
@@ -286,7 +286,7 @@ extern "C" void *destroyBallBody(void *obj, int deleteFlag) {
     /* Scalar deleting destructor: resets vtables, tears down the secondary base
        and three owned subobjects (deleting them via vtable slot 2 with flag 1),
        runs the base destructor, and optionally frees this object. */
-    extern char lbl_80331D18[];
+    extern char sBallBodyVtable[];
     extern void fn_801D0C84(void *);
     extern void fn_80179EE8(void *, int);
     extern void fn_80128668(void *);
@@ -303,8 +303,8 @@ extern "C" void *destroyBallBody(void *obj, int deleteFlag) {
     };
     void *child;
     if (obj != 0) {
-        *(void **)obj = lbl_80331D18;
-        *(void **)((char *)obj + 0x1EC) = lbl_80331D18 + 0x54;
+        *(void **)obj = sBallBodyVtable;
+        *(void **)((char *)obj + 0x1EC) = sBallBodyVtable + 0x54;
         fn_801D0C84((Base1 *)(Derived *)obj);
         child = *(void **)((char *)obj + 0x220);
         if (child != 0) {
@@ -346,7 +346,7 @@ extern double lbl_80561BE8;
 extern void *operatorNew(int, void *);
 extern void fn_8017B0B0(void);
 extern int lbl_8055A310;
-extern char lbl_80331D18[];
+extern char sBallBodyVtable[];
 extern void fn_8017B164(void);
 extern void updateNodeTransform(void *);
 extern void fn_8017D380(float *, int);
@@ -453,7 +453,7 @@ done:
 #pragma push
 #pragma processor 750
 #pragma ppc_psq_save off
-/* One step of the ball body (vtable slot 0x1C of lbl_80331D18).  While the game flags keep
+/* One step of the ball body (vtable slot 0x1C of sBallBodyVtable).  While the game flags keep
    the simulation off the body is kept glued to the object it follows; when it has not been
    placed yet it is dropped on a random spot beside a live target, upright and lifted off
    that target's height.  Afterwards the ground under it is looked up: with none below the
