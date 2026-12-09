@@ -3312,7 +3312,7 @@ extern "C" void fn_8012ED20(void *object) {
 extern "C" s32 openResourceStream(s32, s32, s32);
 extern "C" s32 getResourceSizeAligned(void *);
 extern "C" void runResourceStreamPrefetch(void *);
-extern "C" s32 fn_8012EDA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" s32 startResourceStream(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 *slot;
     s32 *slots = (s32 *)((char *)arg0 + 4);
     s32 slotIndex;

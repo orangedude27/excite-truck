@@ -241,7 +241,7 @@ void fn_801E6CC8(void* animData, s8 value) {
 }
 
 typedef unsigned int u32;
-extern int fn_8012EDA8();
+extern int startResourceStream();
 extern void Abend_Panic(const char *, ...);
 typedef unsigned long long u64;
 typedef struct AnimTrack {
@@ -368,7 +368,7 @@ void fn_801E6CD0(void *arg0, void *arg1, float farg0)
       *((void **) (((u8 *) arg0) + 0x10)) = 0;
       return;
     }
-    if (fn_8012EDA8(((u8 *) arg1) + 0x10, 0x416E6D30, &sp8) == 0)
+    if (startResourceStream(((u8 *) arg1) + 0x10, 0x416E6D30, &sp8) == 0)
     {
       Abend_Panic(messages + 0x100, ((u8 *) arg1) + ((0x10 & 0xFFFFu) & 0xFFFFu));
     }
