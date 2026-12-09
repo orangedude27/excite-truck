@@ -610,7 +610,7 @@ void fn_801E1250(s32 arg0, s8 arg1) {
 extern s32 getCurrentPlayerIndex(void);
 extern s32 GetPlayerCarIndex(void);
 extern void fn_801E1384(s32, s32);
-extern s32 fn_801E1510(s32 *, s32);
+extern s32 boostAreaRecordAt(s32 *, s32);
 extern s32 boostAreaListCount(void *);
 extern void fn_802C8BD0(void *);
 extern void DrawList_RestoreNormalMode(void);
@@ -629,12 +629,12 @@ void redrawBoostAreas(void) {
         fn_802C8BD0(man->lineList);
         colors = (BoostColors_801E12A4 *)((u8 *)man + slot * 0x18);
         for (i = 0; i < boostAreaListCount(&man->areas); i++) {
-            fn_801E1384(fn_801E1510((s32 *)&man->areas, i), colors->lineColor);
+            fn_801E1384(boostAreaRecordAt((s32 *)&man->areas, i), colors->lineColor);
         }
         DrawList_RestoreNormalMode();
         fn_802C8BD0(man->arrowList);
         for (i = 0; i < boostAreaListCount(&man->areas); i++) {
-            fn_801E1384(fn_801E1510((s32 *)&man->areas, i), colors->arrowColor);
+            fn_801E1384(boostAreaRecordAt((s32 *)&man->areas, i), colors->arrowColor);
         }
         DrawList_RestoreNormalMode();
     }
@@ -719,7 +719,7 @@ void fn_801E1384(s32 arg0, s32 arg1)
   }
 }
 /* Return the address of boost-area record `index` from a list whose data pointer is at *listData (records are 0x1C bytes). */
-s32 fn_801E1510(s32 *listData, s32 index) { return *listData + index * 0x1C; }
+s32 boostAreaRecordAt(s32 *listData, s32 index) { return *listData + index * 0x1C; }
 
 void fn_801E1520(void);
 #pragma cplusplus on
