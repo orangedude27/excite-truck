@@ -1489,8 +1489,8 @@ extern "C" void initVehicleWheels(void *car, void *vehicle) {
             wheelClass = (ParamNode *)wheelClass->getKey(kWheelClassKey);
         } else {
             paramSet = (ParamNode *)CAR_PARAM_SET(car);
-            wheelClass = (ParamNode *)paramSet->getGroup(CAR_GROUP_REAR);
-            wheelClass = (ParamNode *)wheelClass->getKey(CAR_WHEEL_CLASS_KEY);
+            wheelClass = (ParamNode *)paramSet->getGroup(kParamGroupRear);
+            wheelClass = (ParamNode *)wheelClass->getKey(kWheelClassKey);
         }
         *(long *)(carIter + 0x4D4) = createWheelObject(wheelClass, *(long *)((char *)car + 0x40), wheelIndex);
         *(float *)(radiusIter + 0x10C) = GetWheelTireRadius(*(long *)(carIter + 0x4D4));
