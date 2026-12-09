@@ -361,7 +361,7 @@ void fn_802C57B0(void) { }
 }
 #pragma push
 #pragma use_lmw_stmw off
-/* Resolve a resource name through the model name-override table gModelNameOverrideTable, bounded-copying the matching replacement (or the original lookupName) into outName. */ void fn_802C595C(char *outName, int maxLen, const char *lookupName, int id) {
+/* Resolve a resource name through the model name-override table gModelNameOverrideTable, bounded-copying the matching replacement (or the original lookupName) into outName. */ void resolveModelResourceName(char *outName, int maxLen, const char *lookupName, int id) {
     /* Resolve a resource name through the (name,id) override table, bounded-copying
        the replacement into outName, or the original name when there is no override. */
     int entryOffset;
@@ -548,7 +548,7 @@ void registerItemTexture(void *item, int slot, int subKeyKind, int suffix) {
     int textureIndex;
     u16 subKey;
 
-    fn_802C595C(resName, 0x100, (char *)item + 4, slot);
+    resolveModelResourceName(resName, 0x100, (char *)item + 4, slot);
     if (suffix != 0) {
         boundedSprintf(suffixedName, 0x100, lbl_8055D010, suffix, resName);
         if (fn_8012C33C(suffixedName) != 0) {
