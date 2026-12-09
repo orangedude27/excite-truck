@@ -409,17 +409,18 @@ extern "C" s32 File_writeExact(s32 fileHandle, s32 buffer, s32 size) {
 }
 extern "C" int vsprintf(char *, const char *, va_list);
 #pragma scheduling invalid_target
-extern "C" void File_writef(s32 arg0, const char *fmt, ...) {
-#define FILESYSTEM_SINK (-0x29A)  /* route output to the default filesystem's v6 print instead of a file handle */
-    /* Format `fmt` into a 0x400-byte buffer; write it to file handle `arg0`, or,
-       for FILESYSTEM_SINK, to the default filesystem's v6(buf). */
+/* Format `fmt` and its varargs into a 0x400-byte buffer and append the text to
+   open file `fileHandle`; the special handle -0x29A instead prints the text
+   through the default file system's print method. */
+extern "C" void File_writef(s32 fileHandle, const char *fmt, ...) {
+#define FILESYSTEM_SINK (-0x29A)
     char buf[0x400];
     va_list args;
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    if (arg0 != FILESYSTEM_SINK) {
-        File_writeExact(arg0, (s32)buf, strlen(buf));
+    if (fileHandle != FILESYSTEM_SINK) {
+        File_writeExact(fileHandle, (s32)buf, strlen(buf));
         return;
     }
     s32 *fileSystem = ((s32 *(*)(s32))GetDefaultFileSystem)(0);
@@ -432,7 +433,7 @@ extern "C" void File_writef(s32 arg0, const char *fmt, ...) {
             virtual void v3();
             virtual void v4();
             virtual void v5();
-            virtual void v6(char *);
+            virtual void v6(char *); /* print a text line */
         };
         fileSystem = ((s32 *(*)(s32))GetDefaultFileSystem)(0);
         ((Obj *)fileSystem)->v6(buf);
