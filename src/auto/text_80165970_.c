@@ -743,7 +743,7 @@ extern void fn_80166E54(void *);
 extern void fn_80166E68(float *, float);
 extern void fn_80166F3C(float *);
 extern int fn_80166F78(float *);
-extern float fn_80166F90(float *);
+extern float samplePingPongLfo(float *);
 extern void updateEffectEntry(void *, void **);
 extern float sCurrentGameTime, lbl_80561898, lbl_805618D0, lbl_805618E0, lbl_805618EC;
 #pragma push
@@ -811,7 +811,7 @@ extern "C" void fn_80166A24(void)
     {
       time = fn_8016618C(object);
       *((float *) (temp_r31 + 0x28)) = time;
-      stateValue = fn_80166F90(*((float **) (temp_r31 + 0x58)));
+      stateValue = samplePingPongLfo(*((float **) (temp_r31 + 0x58)));
       if (temp_r31[0x2C] != 0)
       {
         stateValue = *((float *) (temp_r31 + 0x30));
@@ -966,7 +966,7 @@ extern float lbl_805618A0, lbl_805618F4, lbl_805618F8, lbl_805618FC;
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling on
-float fn_80166F90(float * __restrict params) {
+float samplePingPongLfo(float * __restrict params) {
     /* Compute a smooth ping-pong interpolation between params[0] and params[1]
      * over time, using params[2] as the half-period and params[3] as the phase offset. */
     float period = 2.0f * params[2];
