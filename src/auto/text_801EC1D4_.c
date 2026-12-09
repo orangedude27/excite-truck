@@ -512,7 +512,7 @@ float GetPlayerSpeed(long);
 /* Pick an index for a vehicle render object: scale the value derived from its +0x28
  * quaternion, find the first +0x170 threshold above it, and store the clamped index
  * at +0x3F8 (respecting the minimum at +0x3FC and the table count at +0x174). */
-void fn_801ECB80(void *vehicleRender) {
+void updateVehicleLodIndex(void *vehicleRender) {
     float amount;
     long *levelCount;
     long byteOffset;
@@ -576,7 +576,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
     unsigned vehicleGroup;
     if (*(int *)(renderObj + 0x40) != 0) return;
     for (i = 0; lbl_80488648[i] != 0 && i < 8; i++) {
-        if ((unsigned)pass != fn_801ECC8C(lbl_80488648[i])) fn_801ECB80((void *)lbl_80488648[i]);
+        if ((unsigned)pass != fn_801ECC8C(lbl_80488648[i])) updateVehicleLodIndex((void *)lbl_80488648[i]);
     }
     playerVehicleIndex = GetPlayerCarIndex(-1);
     playerVehicle = playerVehicleIndex < 8 ? (void *)lbl_80488648[playerVehicleIndex] : 0;
