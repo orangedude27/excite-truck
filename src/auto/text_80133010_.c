@@ -83,7 +83,7 @@ typedef struct OptionTable {
 // What the save/load call-back optionsRecordCallback keeps beside the table:
 //   lbl_8042F558 - up to 8 OptionEntry values held back from the save file and
 //                  copied back over the table after the card's data is loaded
-//   lbl_8055E080 - how many of those entries there are (optionsInit zeroes it)
+//   stagedEntryCount - how many of those entries there are (optionsInit zeroes it)
 //   lbl_8042F718 - 8 {name, call-back} slots (fn_8013365C adds one,
 //                  releaseCallbackSlot clears one, fn_80133144 complains about the ones
 //                  still set at shutdown); each call-back is run after the
@@ -124,7 +124,7 @@ int fn_80133010(void) {
 }
 extern const char lbl_8032B9FC[];
 
-extern int optionsInited, lbl_8055E080;
+extern int optionsInited, stagedEntryCount;
 extern const char lbl_8032B880[], lbl_8032B88C[];
 extern void* operatorNew(int, const char*);
 extern void optionsRecordCallback(long, long);
@@ -140,7 +140,7 @@ void optionsInit(void) {
     newTable = operatorNew(0x6D68, lbl_8032B880);
     optionsTable = (int)newTable;
     *(int *)((char *)newTable + 4) = 0;
-    lbl_8055E080 = 0;
+    stagedEntryCount = 0;
     lbl_8042F718[1] = 0;
     lbl_8042F718[3] = 0;
     lbl_8042F718[5] = 0;
@@ -777,7 +777,7 @@ void optionsRecordCallback(long stage, long unused) {
     void (*callback)(void);
     if (stage == SAVE_RECORD_AFTER_LOAD) {
         staged = lbl_8042F558;
-        for (i = 0; i < lbl_8055E080; staged += sizeof(OptionEntry), i++) {
+        for (i = 0; i < stagedEntryCount; staged += sizeof(OptionEntry), i++) {
             for (j = 0, slotOffset = 0; j < *(long *)((char *)optionsTable + 4); /* the table's entry count */
                  slotOffset += sizeof(OptionEntry), j++) {
                 slot = (char *)optionsTable + slotOffset;
