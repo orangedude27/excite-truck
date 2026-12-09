@@ -3358,28 +3358,31 @@ extern "C" void fn_8019FFD8(void* arg0, s32 arg1, s32 arg2) {
 }
 #pragma small_data on
 /* Destructor: set vtable, destroy owned items/child, and optionally free self. */
-extern "C" void* destroyCollisionGroup(void* arg0, s32 arg1) {
-    struct ItemDummy {
-        virtual void m0(s32) = 0;
+extern "C" void* destroyCollisionGroup(void* group, s32 deleteSelf) {
+    /* Destructor for the 'GRUP' collision shape group: reset the vtable, destroy
+       each owned shape item (slot 0 of their vtable, flag 1) and the primary
+       child at +0x17C, then free the group itself when deleteSelf is positive. */
+    struct ShapeItem {
+        virtual void destroy(s32) = 0;
     };
-    if (arg0 != 0) {
-        *(void**)arg0 = &lbl_803339B8;
-        void* entries = arg0;
+    if (group != 0) {
+        *(void**)group = &lbl_803339B8;
+        void* entries = group;
         s32 i = 0;
-        while (i < *(s32*)((u8*)arg0 + 0x174)) {
+        while (i < *(s32*)((u8*)group + 0x174)) {
             void* item = *(void**)((u8*)entries + 0x24);
             if (item != 0)
-                ((ItemDummy*)item)->m0(1);
+                ((ShapeItem*)item)->destroy(1);
             entries = (u8*)entries + 4;
             i++;
         }
-        void* p = *(void**)((u8*)arg0 + 0x17c);
-        if (p != 0)
-            ((ItemDummy*)p)->m0(1);
-        if (arg1 > 0)
-            ((void (*)(void*))fn_80128668)(arg0);
+        void* child = *(void**)((u8*)group + 0x17c);
+        if (child != 0)
+            ((ShapeItem*)child)->destroy(1);
+        if (deleteSelf > 0)
+            ((void (*)(void*))fn_80128668)(group);
     }
-    return arg0;
+    return group;
 }
 
 extern "C" s32 fn_801A010C(s32 item, s32 count) {
