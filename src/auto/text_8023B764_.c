@@ -272,31 +272,31 @@ int fn_8023BCAC(int object, int deleteFlag) {
 
 extern u8 lbl_8055F291;
 #pragma opt_propagation off
-void runSingleEventSelection(void) {
+/* Runs the single-player contest/event selection screen for player 0 (re-reading the bound driver each pass) and executes the chosen event with MSingle_DoEvent, then resets the player's driver slot. */ void runSingleEventSelection(void) {
     /* Run the single-player menu/event selection loop for player 0 and execute the chosen event. */
-    s32 eventParamBuf[0x2C];
+    s32 resultBuffer[0x2C];
     s32 driverId;
     s32 vehicleParam;
     s32 trackParam;
-    s32 selA;
-    s32 selB;
-    s32 selC;
-    u8 savedFlag;
+    s32 cupIndex;
+    s32 eventIndex;
+    s32 mirrorMode;
+    u8 resetFlag;
     fn_80137C78(1);
     fn_80137C84(fn_802E4A10(), 0);
     driverId = *(s32 *)((u8 *)fn_80016464(0) + 4);
     vehicleParam = *(s32 *)((u8 *)fn_80016510(*(s32 *)((u8 *)fn_80016464(0) + 0x4C)) + 4);
     trackParam = *(s32 *)((u8 *)fn_80016464(0) + 0x50);
-    selA = 0;
-    selB = 0;
-    selC = 0;
-    while (fn_8024A4C4((s32)&selA, (s32)&selB, (s32)&selC) != 0) {
+    cupIndex = 0;
+    eventIndex = 0;
+    mirrorMode = 0;
+    while (fn_8024A4C4((s32)&cupIndex, (s32)&eventIndex, (s32)&mirrorMode) != 0) {
         if (((int (*)(s32 *, s32 *, s32 *, s32))fn_8023BC24)(&driverId, &vehicleParam, &trackParam, 0) != 0) {
-            savedFlag = lbl_8055F291;
+            resetFlag = lbl_8055F291;
             getCurrentIdentSlot();
             fn_800169F8(fn_8000DB34(), 0);
             fn_80016970(0, driverId, vehicleParam, trackParam);
-            MSingle_DoEvent(selA, selB, (s32)eventParamBuf, selC, savedFlag);
+            MSingle_DoEvent(cupIndex, eventIndex, (s32)resultBuffer, mirrorMode, resetFlag);
             fn_80137C80(0);
         }
     }
