@@ -26,7 +26,7 @@ void *fn_802077A4(s32, s32, void *, void *);
 extern "C" void EventUnInstallHandler(void *);
 extern "C" {
 extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
-extern u8 sBaseShapeVtable[], lbl_803337C8[], lbl_80333918[];
+extern u8 sBaseShapeVtable[], lbl_803337C8[], sTubeShapeVtable[];
 extern const f32 lbl_80563010;
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
@@ -3085,7 +3085,7 @@ extern "C" void fn_801FBEA8(void *arg0) {
         *(s32 *)((char *)obj + 0x1C) = 0;
         *(f32 *)((char *)obj + 0x24) = x;
         *(f32 *)((char *)obj + 0x28) = y;
-        *(void **)obj = lbl_80333918;
+        *(void **)obj = sTubeShapeVtable;
     }
 }
 extern "C" void fn_801FBF48(void *arg0) {
@@ -3510,7 +3510,7 @@ extern "C" void fn_802C7AE0(s32, void *, s32);
 #pragma pop
 extern "C" {
 extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
-extern u8 sBaseShapeVtable[], lbl_803337C8[], lbl_80333918[];
+extern u8 sBaseShapeVtable[], lbl_803337C8[], sTubeShapeVtable[];
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
 }

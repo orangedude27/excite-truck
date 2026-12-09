@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
-extern int lbl_80333918[64];
+extern int sTubeShapeVtable[64];
 extern "C" s32 fn_8019D618(void*, void*, s32, void*);
 extern "C" char lbl_80333640[];
 extern "C" void* operatorNew(s32, const char*);
@@ -2519,7 +2519,7 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
                     *(s32*)(dbg+0x1c)=0;
                     *(f32*)(dbg+0x28)=rows[row][3];
                     *(f32*)(dbg+0x24)=0.75f;
-                    *(void**)(dbg+0x0)=lbl_80333918;
+                    *(void**)(dbg+0x0)=sTubeShapeVtable;
                 }
                 result=(result | fn_8019D618(dbg,arg0,1,arg1)) != 0;
             }
@@ -4267,12 +4267,12 @@ extern "C" void debugDrawCapsule(void* capsule) {
     fn_801E41D8(start, end, 0x40FFFF00, fltTwo * *(f32*)((u8*)capsule + 0x24));
 }
 #pragma scheduling on
-extern int lbl_80333918[64];
+extern int sTubeShapeVtable[64];
 extern "C" void* fn_801A1520(void*, void*, s32);
 #pragma scheduling off
 extern "C" void** fn_801A1898(void** object) {
 #define BaseCtor fn_801A1520
-#define DerivedVtable lbl_80333918
+#define DerivedVtable sTubeShapeVtable
     /* Construct a derived object: run the base initializer, then install the derived vtable. */
     ((void* (*)(void*))BaseCtor)(object);
     *object = &DerivedVtable;

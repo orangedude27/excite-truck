@@ -309,7 +309,7 @@ extern "C" void *createTreeVolumeTube(const void *arg0, int arg1, float scale) {
         virtual void m14(int) = 0;
     };
     extern void *operatorNew(int, int);
-    extern int treeVolumeRingLabel[], lbl_80333918[];
+    extern int treeVolumeRingLabel[], sTubeShapeVtable[];
     float value = 50000.0f;
     float aInput, bInput;
     bInput = *(const float *)((const char *)arg0 + 0x1C);
@@ -328,7 +328,7 @@ extern "C" void *createTreeVolumeTube(const void *arg0, int arg1, float scale) {
         *(int *)(obj + 0x1C) = 0;
         *(float *)(obj + 0x24) = b;
         *(float *)(obj + 0x28) = a;
-        *(void **)obj = &lbl_80333918;
+        *(void **)obj = &sTubeShapeVtable;
     }
     ((Dummy *)obj)->m14(arg1);
     return obj;

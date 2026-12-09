@@ -803,7 +803,7 @@ extern void fn_8019F564(void *, void *, float *, void *, float, float, float, fl
 extern void Abend_Panic(const char *, ...);
 extern float lbl_80562AAC, lbl_80562AB8, lbl_80562ABC, lbl_80562AC4;
 extern char lbl_8033837C[];
-extern int lbl_80333918[];
+extern int sTubeShapeVtable[];
 #pragma cplusplus on
 extern "C" double mslSqrt(float);
 extern "C" void fn_8019EECC(void *, void *);
@@ -811,7 +811,7 @@ extern "C" void fn_8019F564(void *, void *, float *, void *, float, float, float
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" float lbl_80562AAC, lbl_80562AB8, lbl_80562AC4;
 extern "C" char lbl_8033837C[];
-extern "C" int lbl_80333918[];
+extern "C" int sTubeShapeVtable[];
 #pragma push
 #pragma processor 750
 extern "C" void fn_801D4294(void *arg0, void *arg1) {
@@ -897,7 +897,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
             *(unsigned int *)(p + 0x1C) = 0;
             *(float *)(p + 0x28) = f - h;
             *(float *)(p + 0x24) = h;
-            *(void **)p = lbl_80333918;
+            *(void **)p = sTubeShapeVtable;
         }
         break;
     }
@@ -915,7 +915,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
             float posx, posy, h, f;
             subObj = self + 0x3C;
             *(void **)(p + 0x0C) = subObj;
-            vtable = lbl_80333918;
+            vtable = sTubeShapeVtable;
             posx = *(float *)(src + 0x14);
             *(unsigned int *)(p + 0x08) = 0;
             posy = *(float *)(src + 0x18);
