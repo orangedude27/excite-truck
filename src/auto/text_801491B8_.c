@@ -2345,7 +2345,7 @@ void *fn_8014E4BC(void *arg0)
 extern s32 tryShowPopup(s32, s32);
 #pragma cplusplus on
 #pragma processor 750
-extern "C" void dispatchBetaraceEvent(s32 playerIndex, s32 eventType, f32 eventValue) {
+/* Forward a per-player race event to its betamaster entry: events 1/6/8 stamp the 1.5s timer field (entry+0x44/0x48/0x4C), event 1 also pops the popup for a player in state 0x50, then the entry's handler Dispatch receives the event. */ extern "C" void dispatchBetaraceEvent(s32 playerIndex, s32 eventType, f32 eventValue) {
     extern void *betamasterInstance;
     extern s32 tryShowPopup(s32, s32);
     struct RaceEntry {
