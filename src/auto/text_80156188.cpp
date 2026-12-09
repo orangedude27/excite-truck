@@ -226,7 +226,7 @@ extern s32 formatGhostcarResPath(void*, s32, s32, s32);
 extern s32 fn_80156248(void*, s32);
 extern s32 loadIdealLineResource(void*);
 extern void Abend_Log(const char*, ...);
-extern s32 fn_80138BA0(s32, s32);
+extern s32 recomputeLineLayoutIfChanged(s32, s32);
 extern char sGhostcarFallbackMsg[];
 extern char sCenterlineFallbackMsg[];
 #pragma push
@@ -256,7 +256,7 @@ s32 loadRacingLineRes(s32 nameArg, void *provider) {
         resource = loadIdealLineResource((void *)fn_80156248(path, 0x40));
     } else {
         s32 value = ((Obj *)provider)->get(0);
-        fn_80138BA0(resource, value);
+        recomputeLineLayoutIfChanged(resource, value);
     }
     return resource;
 }

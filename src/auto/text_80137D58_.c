@@ -888,7 +888,7 @@ void *fn_80138B4C(void *res, void *prev) {
     return result;
 }
 
-void fn_80138BA0(void *resource, void *token) {
+void recomputeLineLayoutIfChanged(void *resource, void *token) {
     /* Recompute the line node layout (recomputeLineNodeLayout) only when the two values differ;
        both are forwarded unchanged in registers to that tail call. */
     if (resource != token) {
