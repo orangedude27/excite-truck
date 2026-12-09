@@ -57,7 +57,7 @@ s32 fn_801EAFD4(void *node) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801EB000(s32 *firstNode, void *context) {
+extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
     /* Walk a node list depth-first: recurse into grouped/child nodes and dispatch
        drawable nodes through the context callback. */
     s32 *itemNode;
@@ -68,14 +68,14 @@ extern "C" void fn_801EB000(s32 *firstNode, void *context) {
     while (node != 0) {
         if (node[0] & 0x100) {
             fn_801EAFD4(node);
-            fn_801EB000((s32 *)node[2], context);
+            visitSceneNodes((s32 *)node[2], context);
         } else {
             switch (node[0]) {
             case 0:
                 itemNode = node;
                 index = 0;
                 while (index < node[5]) {
-                    fn_801EB000((s32 *)itemNode[7], context);
+                    visitSceneNodes((s32 *)itemNode[7], context);
                     itemNode += 2;
                     index += 1;
                 }
@@ -495,7 +495,7 @@ void fn_801EB820(void) {
 void fn_801EB824(s32 node) {
     s32 dispatchVtable;
     dispatchVtable = (s32)lbl_8033A048;
-    ((s32 (*)(s32, s32 *))fn_801EB000)(node, &dispatchVtable);
+    ((s32 (*)(s32, s32 *))visitSceneNodes)(node, &dispatchVtable);
 }
 
 extern s32 fn_801EB96C(s32 *, s32);
