@@ -60,7 +60,7 @@ int fn_801379CC(void) {
 #pragma inline_depth(0)
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_80137A18(void) {
+extern "C" void loadLeagueCarInfo(void) {
     /* Load "car_wid"/"car_len" for the current league's "Info" entry from "<name>.val". */
     struct ValList { virtual void v0(); virtual void *get(int); };
     struct ValItem {
@@ -109,7 +109,7 @@ void fn_80137B14(void) {
 #pragma use_lmw_stmw off
 /* Build the AI driver's four league entries: allocate one block per league
  * (Dirt, Modified, Truck, Cup) under the heap name "league", store the name
- * that fn_80137A18 opens as "<name>.val", and read that file's Info entry
+ * that loadLeagueCarInfo opens as "<name>.val", and read that file's Info entry
  * (car_wid/car_len) into it.  Marks the table built (lbl_8055E0E0), leaves no
  * league selected and no context assigned to one; fn_80137BE4 frees it again. */
 void fn_80137B20(void) {
@@ -134,7 +134,7 @@ void fn_80137B20(void) {
         lbl_8042F798[1] = 4;
         lbl_8042F798[2] = 4;
         lbl_8042F798[3] = 4;
-        fn_80137A18();  // read "<name>.val" into the current league
+        loadLeagueCarInfo();  // read "<name>.val" into the current league
         fn_80137B14();  // and select no league again
         league++;
         slot++;
