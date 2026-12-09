@@ -305,7 +305,7 @@ void updateAIProximity(void) {
     extern s32 fn_80134A44(s32);
     extern void fn_801371E0(void *);
     extern void proxEntryNotifyHook(s32);
-    extern void fn_8013BC54(void);
+    extern void updatePeriodicTick(void);
     extern void fn_80166A24(void);
     struct Entry { s32 value; u8 flag; };
     struct Entry *entry;
@@ -324,7 +324,7 @@ void updateAIProximity(void) {
     }
     if (fn_80134A44(-1) != 0)
         fn_801371E0(currentProxer);
-    fn_8013BC54();
+    updatePeriodicTick();
     fn_80166A24();
 }
 #pragma scheduling on

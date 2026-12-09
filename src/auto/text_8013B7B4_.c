@@ -200,7 +200,7 @@ void fn_8013BC34(void) {
 
 /* Increments the periodic-update tick counter and refreshes the shared status
    record every 8 ticks. */
-void fn_8013BC54(void) {
+void updatePeriodicTick(void) {
     sPeriodicUpdateCounter++;
     if ((sPeriodicUpdateCounter & 7) == 0) {
         fn_8013B950();
