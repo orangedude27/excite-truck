@@ -296,7 +296,7 @@ extern void prepareTextureResource(void *, int, int, int);
 /* Loads a "TEX " texture resource by path (texturePath), verifies 128-byte alignment
    and version 15 (0xF), and endian-swaps/initializes the loaded header when newly
    loaded (swapEndian != 0). */
-/* Load a "TEX " texture resource by path, verify 128-byte alignment and version 15, and byte-swap/initialize the loaded header when newly loaded. */ int fn_802CA658(int texturePath, int flags) {
+/* Load a "TEX " texture resource by path, verify 128-byte alignment and version 15, and byte-swap/initialize the loaded header when newly loaded. */ int loadTextureResource(int texturePath, int flags) {
     unsigned int version;
     int dataSize;
     signed char newlyLoaded = 0;
@@ -442,10 +442,10 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
         Abend_Panic((const char *)(strings + 0x33C), (char *)path_value);
 
     if (flag == 0) {
-        arg2 = fn_802CA658((int)(char *)path_value, arg3);
+        arg2 = loadTextureResource((int)(char *)path_value, arg3);
         if (arg2 == 0) {
             Abend_Log((const char *)(strings + 0x354), (char *)path_value);
-            arg2 = fn_802CA658((int)(strings + 0x370), 0xE);
+            arg2 = loadTextureResource((int)(strings + 0x370), 0xE);
         }
     } else {
         ((int (*)(int, int, int, int))prepareTextureResource)(arg2, (int)(char *)path_value, 0, arg3);
