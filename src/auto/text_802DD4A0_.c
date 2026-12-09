@@ -94,7 +94,7 @@ void initSplitScreenRegions(int numRegions) {
     float one;
     float zero;
     float negOne;
-    int i;
+    int region;
     float *entry;
     int regionCount;
 
@@ -104,17 +104,17 @@ void initSplitScreenRegions(int numRegions) {
     negOne = lbl_80565088;
     *(int *)((char *)splitRegionTable + 0x90) = numRegions;
     entry = splitRegionTable;
-    for (i = 0; i < (regionCount = *(int *)((char *)splitRegionTable + 0x90)); entry += 9, i++) {
+    for (region = 0; region < (regionCount = *(int *)((char *)splitRegionTable + 0x90)); entry += 9, region++) {
         if (regionCount < 3) {
             entry[0] = negOne; entry[1] = one; entry[4] = zero; entry[5] = one;
-        } else if (i % 2 == 0) {
+        } else if (region % 2 == 0) {
             entry[0] = negOne; entry[1] = zero; entry[4] = zero; entry[5] = two;
         } else {
             entry[0] = zero; entry[1] = one; entry[4] = two; entry[5] = one;
         }
         if (regionCount == 1) {
             entry[2] = one; entry[3] = negOne; entry[6] = zero; entry[7] = one;
-        } else if (i < (regionCount + 1) / 2) {
+        } else if (region < (regionCount + 1) / 2) {
             entry[2] = one; entry[3] = zero; entry[6] = zero; entry[7] = two;
         } else {
             entry[2] = zero; entry[3] = negOne; entry[6] = two; entry[7] = one;
