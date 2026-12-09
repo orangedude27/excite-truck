@@ -28,7 +28,7 @@ extern char *strcpy(char *, const char *);
 #pragma scheduling invalid_target
 /* Returns the league-name string for a driver's league id (0 Dirt, 1 Modified,
  * 2 Truck, 3 Cup); an unknown id raises a fatal "bad league" panic. */
-char *fn_80137950(int league) {
+char *leagueNameForId(int league) {
     int badLeague;
     switch (league) {
         case 3:
@@ -126,8 +126,8 @@ void buildLeagueTables(void) {
     do {
         *slot = operatorNew(sizeof(League), lbl_80559C38);  // "league"
         memset(*slot, 0, sizeof(League));
-        // fn_80137950: 0 Dirt, 1 Modified, 2 Truck, 3 Cup
-        strcpy((char *)*slot + 8, fn_80137950(league));
+        // leagueNameForId: 0 Dirt, 1 Modified, 2 Truck, 3 Cup
+        strcpy((char *)*slot + 8, leagueNameForId(league));
         fn_80137B0C((void *)league);  // make it the current league
         getCurrentLeagueData();                // warns "league not set" if none
         sContextLeagueMap[0] = 4;          // 4 = no league for that context yet
