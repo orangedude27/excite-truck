@@ -460,7 +460,7 @@ void fn_801B8054(int obj, int source, float offset, float interp) {
 extern char lbl_80336718[];
 extern int Abend_Panic(char *, ...);
 #pragma dont_inline on
-void dispatchStartPlacement(void *placement, int slot, int startType) {
+/* Clear the placement, let the UI fill it, else derive the start mode and dispatch to the matching placement routine. */ void dispatchStartPlacement(void *placement, int slot, int startType) {
     #define sUnknownStartModeFmt lbl_80336718
     #define sPanic Abend_Panic
     /* Clears a car-placement result, lets the UI try to fill it first, otherwise
