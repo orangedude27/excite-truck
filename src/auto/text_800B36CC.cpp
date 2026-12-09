@@ -15495,7 +15495,7 @@ extern "C" void fn_800BC538(u8 *, u8 *, u8 *, s32, u8 *, s16 *, s16 *, u8 *, s16
 extern "C" void fn_800BF048(void *, u8 *, u8 *, u8 *, u8 *, u8 *, s32 *, u8 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *); /* extern */
 struct TransformState800C;
 extern "C" u32 fn_800C0E7C(TransformState800C *, s32 (*)[36], s32 (*)[18], s32 *, s32 *, s32 *); /* extern */
-extern "C" void fn_800C18A0(void *input, void *output);
+extern "C" void transformAndMirrorSamples(void *input, void *output);
 extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *a2, s32 *a3);
 extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *a2, s32 *a3);
 extern "C" void fn_800C3DA0(void *, const u8 *, s32, s16 *, s16 *, s16 *, s16, s16, s16 *, s8, u8, s16 *, s16 *, s16 *, s16 *, s16 *);
@@ -17481,7 +17481,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
             if (*flags & 1) {
                 p90 = a90; p4b = a4b; p4 = a4; p48 = a48;
                 for (i = 0; i < self->rows; p90++, p4b++, p4++, p48++, i++) {
-                    fn_800C18A0(&base[i * 16 + i * 2] + 0x6C0, *p90);
+                    transformAndMirrorSamples(&base[i * 16 + i * 2] + 0x6C0, *p90);
                     if (!(i & 1))
                         fn_800C2590(*p90, *p48, p4, p4b);
                     else
@@ -17491,7 +17491,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
             } else {
                 p90 = a90; p4b = a4b; p4 = a4; p48 = a48;
                 for (i = 0; i < self->rows; i++, p90++, p4b++, p4++, p48++) {
-                    fn_800C18A0(&base[i * 16 + i * 2] + 0x6C0, *p90);
+                    transformAndMirrorSamples(&base[i * 16 + i * 2] + 0x6C0, *p90);
                     if (*flags & 2) {
                         if (!(i & 1))
                             fn_800C2590(*p90, *p48, p4, p4b);
@@ -17510,7 +17510,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
             }
         } else if (*flags & 8) {
             for (j = 0; j < 2; j++) {
-                fn_800C18A0(&base[j * 16 + j * 2] + 0x6C0, a90[j]);
+                transformAndMirrorSamples(&base[j * 16 + j * 2] + 0x6C0, a90[j]);
                 fn_800C21D8(a90[j], &a90[j][17]);
             }
             z = a90[self->rows - 1];
@@ -17561,7 +17561,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
 }
 #pragma pop
 extern "C" void fn_800C1984(s32 *, s32 *);
-extern "C" void fn_800C18A0(void *input, void *output) {
+extern "C" void transformAndMirrorSamples(void *input, void *output) {
     /* Unpack 18 transformed samples: copy temp[9..17] to out[0..8] and
      * negated temp[8..0] in reverse order to out[18..26]. */
     s32 temp[0x12];
