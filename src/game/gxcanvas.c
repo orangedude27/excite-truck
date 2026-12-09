@@ -44,7 +44,7 @@ typedef struct GxCanvas {
     s32 height;   /* 0x0C rows */
     s32 rowBytes; /* 0x10 bytes from one row to the next */
     s32 minX;     /* 0x14 clip rectangle the plotters test every point */
-    s32 minY;     /* 0x18 against: fn_802C3130 (a point), fn_802C307C */
+    s32 minY;     /* 0x18 against: fn_802C3130 (a point), gxCanvasClipRect */
     s32 maxX;     /* 0x1C (a rectangle) */
     s32 maxY;     /* 0x20 */
 } GxCanvas;       /* 0x24: fn_802C2D94 memsets the whole block on free */
@@ -60,7 +60,7 @@ extern s32 lbl_8055FC00; /* the canvas the gxCanvas* routines below draw on:
                           * {s8 format; u8 flags; void *pixels; s32 width, height,
                            *  rowBytes; s32 minX, minY, maxX, maxY;} — format 5 keeps 4-byte pixels
  *  (rowBytes = width * 4), every other format 2-byte ones; +0x14..+0x20 is
- *  the clip rectangle fn_802C3130/fn_802C307C test against */
+ *  the clip rectangle fn_802C3130/gxCanvasClipRect test against */
 extern void gxCanvasBlitRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void fn_802DB2C8(void);
 extern void gxCanvasFillRect16(s32, s32, s32, s32, u32);
@@ -233,7 +233,7 @@ s32 gxCanvasGetPixelAddr32(void *canvasPtr, s32 x, s32 y) {
     return canvas->rowBytes * y + ((s32)canvas->pixels + x * 4);
 }
 
-s32 fn_802C307C(void *arg0, s32 *left, s32 *top, s32 *right, s32 *bottom) {
+s32 gxCanvasClipRect(void *arg0, s32 *left, s32 *top, s32 *right, s32 *bottom) {
     /* Clip the rectangle (*left,*top)-(*right,*bottom) to the canvas's clip
        rectangle, updating the corners in place; returns nonzero if non-empty. */
     s32 leftValue = *left;
@@ -392,7 +392,7 @@ void gxCanvasFillRect16(s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
   {
     return;
   }
-  if (!fn_802C307C((void *) lbl_8055FC00, &x0, &y0, &x1, &y1))
+  if (!gxCanvasClipRect((void *) lbl_8055FC00, &x0, &y0, &x1, &y1))
   {
     return;
   }
@@ -432,7 +432,7 @@ void gxCanvasFillRectRGBA(s32 x0, s32 y0, s32 x1, s32 y1, u32 packedColor) {
     s32 width, height, rowSkip, colCount;
     u32 *pixels;
     if (x1 == x0 || y1 == y0) return;
-    if (!fn_802C307C((void *)lbl_8055FC00, &x0, &y0, &x1, &y1)) return;
+    if (!gxCanvasClipRect((void *)lbl_8055FC00, &x0, &y0, &x1, &y1)) return;
     rgba = ((packedColor >> 8) & 0xF80000) | 0xFF000000;
     rgba = (rgba & ~0xFC00) | ((packedColor >> 11) & 0xFC00);
     width = x1 - x0;
@@ -464,7 +464,7 @@ void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
     u32 skip;
     u16 *p;
     if (x1 == x0 || y1 == y0) return;
-    if (!fn_802C307C((void *)lbl_8055FC00, &x0, &y0, &x1, &y1)) return;
+    if (!gxCanvasClipRect((void *)lbl_8055FC00, &x0, &y0, &x1, &y1)) return;
     low = (s32)((color * 8) & 0xF8) >> 4;
     width = x1 - x0;
     packed = __rlwinm(color, 29, 20, 23);
