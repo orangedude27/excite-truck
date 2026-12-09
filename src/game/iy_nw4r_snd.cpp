@@ -2778,7 +2778,7 @@ extern "C" void* __dt__Q36PSGame10SoundTable11CategoryMgrFv(void* this_, s32 fla
 
 extern "C" void* __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(void* this_, s32 flag) {
     if (this_) {
-        fn_80128670(*(void**)this_, 0);
+        tmpPlaceholderFreeBlock(*(void**)this_, 0);
 
         if (flag > 0) {
             fn_80128668(this_);
