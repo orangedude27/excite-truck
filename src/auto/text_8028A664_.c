@@ -12,7 +12,7 @@ extern f32 randFloatBetween(f32, f32);
 extern void PSVECNormalize(f32 *, f32 *);
 extern f64 fabs(f64);
 extern f32 s_floatEpsilon[];
-extern f32 lbl_80564328, kScalarOne, lbl_80564334, lbl_80564338, lbl_8056433C;
+extern f32 kScalarHalf, kScalarOne, lbl_80564334, lbl_80564338, lbl_8056433C;
 extern f32 lbl_80564340, lbl_80564344, lbl_80564348, lbl_80564350, lbl_80564354;
 extern f32 lbl_80564358, lbl_8056435C, lbl_80564360;
 extern f32 lbl_80564364, lbl_805643BC, lbl_805643C0, lbl_805643C4;
@@ -239,7 +239,7 @@ extern s32 fn_80128668(void);
     extern char lbl_8055C8A0;
     extern s32 lbl_804B32B8[];
     extern s32 shortSparkSystem, longSparkSystem, glassShardSystem, explosionSequence;
-    extern f32 lbl_80564328, kScalarOne;
+    extern f32 kScalarHalf, kScalarOne;
     extern void *operatorNew(s32, void *);
     extern void *createSparkSystem(void *, s32, f32);
     extern void *createShardSystem(void *, s32);
@@ -255,7 +255,7 @@ extern s32 fn_80128668(void);
     extern s32 fn_8028BB14(s32);
     void *handle;
     handle = operatorNew(0xDC, "short sparks\0\0\0");
-    if (handle != 0) handle = createSparkSystem(handle, 0x80, lbl_80564328);
+    if (handle != 0) handle = createSparkSystem(handle, 0x80, kScalarHalf);
     shortSparkSystem = (s32)handle;
     handle = operatorNew(0xDC, "long sparks");
     if (handle != 0) handle = createSparkSystem(handle, 0x60, kScalarOne);
@@ -667,7 +667,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     b2[0] = FLD(m, 0x18) * k30;
                     b2[1] = FLD(m, 0x1C) * k30;
                     b2[2] = FLD(m, 0x20) * k30;
-                    r = randFloatBetween(lbl_80564328, kScalarOne);
+                    r = randFloatBetween(kScalarHalf, kScalarOne);
                     b2[0] += FLD(m, 0xC) * r;
                     b2[1] += FLD(m, 0x10) * r;
                     b2[2] += FLD(m, 0x14) * r;
@@ -705,7 +705,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
-    extern f32 kScalarOne, lbl_80564328, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
+    extern f32 kScalarOne, kScalarHalf, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
@@ -714,7 +714,7 @@ void createPaintSplatEffect(void) {
     if (enabled) {
         clearEffectArgs(&cfg);
         cfg.maxEntries = 0x80;
-        cfg.life = lbl_80564328;
+        cfg.life = kScalarHalf;
         cfg.phaseStep = kScalarOne;
         cfg.type = 0;
         cfg.spawnRadiusX = lbl_80564364;
@@ -723,7 +723,7 @@ void createPaintSplatEffect(void) {
         cfg.spreadX = lbl_80564368;
         cfg.spreadY = lbl_80564368;
         cfg.spreadZ = lbl_80564368;
-        cfg.gravity = lbl_80564328;
+        cfg.gravity = kScalarHalf;
         cfg.priority = 5;
         cfg.sizeSpeed = lbl_80564330;
         cfg.size = kScalarOne;
@@ -864,7 +864,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
 
 extern f32 PSVECMag(f32 *);
 extern f32 randFloatBetween(f32, f32);
-extern f32 lbl_80564328, lbl_805643A4, lbl_805643A8;
+extern f32 kScalarHalf, lbl_805643A4, lbl_805643A8;
 static inline f32 fn_8028B93C_half(f32 v) { return v * 0.5f; }
 extern void fn_8028BED4(void *, s32, void *, void *, f32);
 extern s32 shortSparkSystem, longSparkSystem;
@@ -1208,7 +1208,7 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0)
 #pragma pop
 
 extern f32 readFrameTime(void);
-extern f32 lbl_80564328, kScalarOne, lbl_80564338, gravityAccel;
+extern f32 kScalarHalf, kScalarOne, lbl_80564338, gravityAccel;
 #pragma scheduling on
 void fn_8028BFEC(s32 arg0) {
     struct Entry { f32 x, y, z, vx, vy, vz, age; };
@@ -1229,7 +1229,7 @@ void fn_8028BFEC(s32 arg0) {
     elapsed = getGameTimeSeconds() - list->time;
     time = readFrameTime();
     f7 = lbl_80564338 * (gravityAccel * time);
-    f8 = kScalarOne - (lbl_80564328 * time);
+    f8 = kScalarOne - (kScalarHalf * time);
     out = list->data;
     for (count = 0, offset = 0; count < list->count; offset += 0x1C, count++) {
         in = (struct Entry *)((u32)list->data + (u32)offset);
