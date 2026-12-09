@@ -182,6 +182,12 @@ void fn_802DB4E4(void) {
 }
 #pragma dont_inline on
 #pragma use_lmw_stmw off
+/* Layout of a CPU-light texture record (the same object fn_802DB2D4 reads at 0xE4):
+ * the primary GX TexObj is embedded at 0x24, an optional second map at 0x78, and the
+ * byte at 0xCC flags that the second map exists. */
+#define CPULIGHT_TEX_PRIMARY_OFF   0x24
+#define CPULIGHT_TEX_SECONDARY_OFF 0x78
+#define CPULIGHT_TEX_HAS_SECOND    0xCC
 /* Load each active texture object into GX and assign TEV stages: one stage per texture, plus an extra stage for textures carrying a second map. Returns the number of TEV stages configured. */
 int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
     extern int gCpuLightNumTex;
