@@ -133,7 +133,7 @@ s32* __AXFXGetLfoSinTable_801769CC(void) {
 }
 
 void __AXDSPInitCallback_801AFC38(void) {
-    lbl_8055E650 = 0;
+    sEffectCountPlaceholder = 0;
 }
 
 void __AXDSPInitCallback_801B8BE8(void) {
