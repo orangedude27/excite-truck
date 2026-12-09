@@ -1151,7 +1151,7 @@ extern "C" void fn_80190E70(void *owner) {
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 #pragma opt_propagation off
-extern "C" void resetHybridDriver(void *arg0) {
+/* Resets a Hybrid driver object's runtime flags and sub-objects, rebinds its active driver to the player input driver, then seeds its timer/limit fields with defaults. */ extern "C" void resetHybridDriver(void *hybrid) {
     /* Reset a controller's runtime flags and sub-objects, rebind its active
        driver, then seed its timer/limit fields with their default values. */
     class VTable {
@@ -1174,28 +1174,28 @@ extern "C" void resetHybridDriver(void *arg0) {
     s8 clearFlag;
     f32 f0;
     f32 f1;
-    *(s8 *)((s8 *)arg0 + 0x25) = (s8)zero;
-    *(s8 *)((s8 *)arg0 + 0x26) = (zero == 0);
-    *(s8 *)((s8 *)arg0 + 0x24) = (s8)one;
+    *(s8 *)((s8 *)hybrid + 0x25) = (s8)zero;
+    *(s8 *)((s8 *)hybrid + 0x26) = (zero == 0);
+    *(s8 *)((s8 *)hybrid + 0x24) = (s8)one;
     lbl_8055E520 = (u8)zero;
-    subObject = *(void **)((s8 *)arg0 + 4);
+    subObject = *(void **)((s8 *)hybrid + 4);
     if (fn_801CF050() != 0) {
         *(s32 *)((s8 *)subObject + 0xC) = zero;
         lbl_8055E524 = zero;
     }
     *(s32 *)((s8 *)subObject + 8) = *(s32 *)((s8 *)subObject + 0x18);
-    (*(VTable **)((s8 *)arg0 + 8))->f10();
-    (*(VTable **)((s8 *)arg0 + 0xC))->f10();
-    fn_80191084((int)arg0, zero);
-    fn_80191084((int)arg0, fn_80191100(arg0));
+    (*(VTable **)((s8 *)hybrid + 8))->f10();
+    (*(VTable **)((s8 *)hybrid + 0xC))->f10();
+    fn_80191084((int)hybrid, zero);
+    fn_80191084((int)hybrid, fn_80191100(hybrid));
     fn_801B6658();
     clearFlag = 0;
     f1 = 0.0f;
     f0 = 10.0f;
-    *(volatile s8 *)((s8 *)arg0 + 0x34) = clearFlag;
-    *(f32 *)((s8 *)arg0 + 0x30) = f1;
-    *(s8 *)((s8 *)arg0 + 0x34) = 1;
-    *(f32 *)((s8 *)arg0 + 0x2C) = f0;
+    *(volatile s8 *)((s8 *)hybrid + 0x34) = clearFlag;
+    *(f32 *)((s8 *)hybrid + 0x30) = f1;
+    *(s8 *)((s8 *)hybrid + 0x34) = 1;
+    *(f32 *)((s8 *)hybrid + 0x2C) = f0;
 }
 #pragma opt_propagation reset
 #pragma dont_inline reset
