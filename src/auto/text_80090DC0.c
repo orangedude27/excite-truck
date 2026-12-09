@@ -5212,7 +5212,7 @@ void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8
     }
 }
 
-/* Periodic-alarm callback (armed by fn_800709FC): switch execution to the
+/* Periodic-alarm callback (armed by bteInitStackUnbuiltDup2): switch execution to the
  * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
 void fn_800709E4(void) {
 #define btuMsgHandlerStack lbl_803BFA20
