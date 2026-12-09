@@ -300,39 +300,55 @@ extern void addBgCallback(void*, const char*);
 extern const char lbl_8033C2DC[];
 extern const char lbl_8033C2F0[];
 extern const char lbl_8055B588;
-/* Begin UI music playback: reset the active-track and song-request state, preload both .sng tracks, register the crossfade callback under the "music" name, then start the first track. */ void startUIMusic(void) {
-    /* Initialize UI music playback: reset state, preload two song tracks, register the music callback, and start the first track. */
+/* Begin UI music playback: reset the active-track and song-request state, preload both .sng tracks, register the crossfade callback under the "music" name, then start the first track. */
+void startUIMusic(void) {
+#define SONG_PATH_FMT   lbl_8055B568  /* "%s.sng" */
+#define SONG_IDS        lbl_8055B560  /* the two song ids, walked as an array */
+#define LOADED_FLAGS    lbl_8055EDD4  /* per-track "toc loaded" byte, walked as an array */
+#define PLAYBACK_ON     lbl_8055EDD0  /* u8: UI music playback enabled */
+#define ACTIVE_SONG_ID  lbl_8055EDE0  /* id of the track now playing (0 = none) */
+#define SONG_CB_NAME    lbl_8055B588  /* "music": name of the update callback */
+#define MSG_BEGIN_UI    lbl_8033C2DC  /* "music: begin UI!" */
+#define MSG_LOADING     lbl_8033C2F0  /* "music: loading %s..." */
     struct {
         char songNameBuf[8];
         char pad[0x38];
         char songPathBuf[0x38];
     } local;
-    s32 *trackIdPtr;
+    s32 *songIdPtr;
     s8 *loadedFlagPtr;
     s32 trackIdx;
     s32 zero;
 
-    Abend_Log(lbl_8033C2DC);
+    Abend_Log(MSG_BEGIN_UI);
     zero = 0;
-    lbl_8055EDE0 = (void *)zero;
+    ACTIVE_SONG_ID = (void *)zero;
     trackIdx = zero;
-    lbl_8055EDD0 = 1;
-    trackIdPtr = &lbl_8055B560;
-    loadedFlagPtr = &lbl_8055EDD4;
+    PLAYBACK_ON = 1;
+    songIdPtr = &SONG_IDS;
+    loadedFlagPtr = &LOADED_FLAGS;
     gRequestedSongIdx = zero;
     gSongChangeTimeMs = zero;
     do {
-        sprintf(local.songPathBuf, &lbl_8055B568, *trackIdPtr);
+        sprintf(local.songPathBuf, &SONG_PATH_FMT, *songIdPtr);
         *loadedFlagPtr = zero;
-        Abend_Log(lbl_8033C2F0, local.songPathBuf);
+        Abend_Log(MSG_LOADING, local.songPathBuf);
         queueResourceSetTocLoad(local.songPathBuf);
         trackIdx += 1;
-        trackIdPtr++;
+        songIdPtr++;
         loadedFlagPtr++;
     } while (trackIdx < 2);
-    addBgCallback(updateMusicPlayback, &lbl_8055B588);
-    sprintf(local.songNameBuf, &lbl_8055B568, lbl_8055B560);
+    addBgCallback(updateMusicPlayback, &SONG_CB_NAME);
+    sprintf(local.songNameBuf, &SONG_PATH_FMT, SONG_IDS);
     WaitForNamedResource(local.songNameBuf);
+#undef SONG_CB_NAME
+#undef MSG_LOADING
+#undef MSG_BEGIN_UI
+#undef ACTIVE_SONG_ID
+#undef PLAYBACK_ON
+#undef LOADED_FLAGS
+#undef SONG_IDS
+#undef SONG_PATH_FMT
 }
 
 
