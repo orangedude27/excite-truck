@@ -20,7 +20,7 @@ extern void fn_801E89FC(void);
 extern void fn_801E9564(long);
 extern void KERNEL_GetTimeUs(void);
 extern void fn_802A4CA8(void);
-extern void fn_802C276C(void);
+extern void renderSwlMapFallback(void);
 extern long GetPlayerCarIndex(long);
 extern void setupCarPreviewScreen(void *, long, long);
 extern void fn_8001A1F0(void);
@@ -549,7 +549,7 @@ extern "C" void fn_801E8148(void) {
     KERNEL_GetTimeUs();
     lbl_8055EB1C = lbl_8055EB1C + 1;
     fn_802A4CA8();
-    fn_802C276C();
+    renderSwlMapFallback();
     carSlot = (unsigned long)GetPlayerCarIndex(0);
     if (carSlot < 8)
         carEntry = lbl_80488648[carSlot];

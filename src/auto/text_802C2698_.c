@@ -13,7 +13,7 @@ extern s32 lbl_8055FB70;
 
 // The level's "swlmap" light map, held as two src/game/texture.c slots: the
 // swlmap.tex file when the disc has it, otherwise a 512x512 "rtarg" render
-// target the game draws the map into itself (fn_802C276C).
+// target the game draws the map into itself (renderSwlMapFallback).
 #define ResFindFile fn_8012C33C        /* is this resource name in the archive? */
 #define TextureLoad RegisterTextureByName        /* load a .tex file into a slot; the slot number */
 #define RenderTargetCreate fn_802CB128 /* make a "rtarg" render-target slot, width, height */
@@ -82,7 +82,7 @@ extern f32 lbl_80564ED0; /* pi/2 */
 /* When the level's swlmap.tex is absent, render the light map into its 512x512
  * render target: bind the target, build the transform from the runtime scale,
  * draw the map in a saved graphics state, then release the target. */
-void fn_802C276C(void) {
+void renderSwlMapFallback(void) {
     #define SWL_INTENSITY  lbl_8055FB74   /* runtime light-map scale */
     #define SWL_INV_SIZE   lbl_80564EB4   /* 1/512 */
     #define SWL_ZERO       lbl_80564EB8   /* 0.0f */
