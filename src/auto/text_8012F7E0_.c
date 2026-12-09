@@ -28,7 +28,7 @@ unsigned char fn_8012F7E0(signed char arg0) {
 /* Decodes one block of four base64 characters into the 24 bits they hold, six
  * bits to a character; returns 0xFF000000 if the block holds a character the
  * alphabet does not (fn_8012F7E0 answers 0xFF for those). */
-int fn_8012F968(unsigned char *block) {
+int decodeBase64Block(unsigned char *block) {
     unsigned char *p = block;
     int bits = 0;
     int i = 0;
@@ -49,7 +49,7 @@ int fn_8012F968(unsigned char *block) {
 }
 
 extern int strlen(const char *);
-extern int fn_8012F968(unsigned char *);
+extern int decodeBase64Block(unsigned char *);
 #pragma use_lmw_stmw off
 int decodeBase64(unsigned char *decodedBytes, int maxDecodedBytes, unsigned char *encodedText) {
     /* Decodes a base64-like string (length multiple of 4) into bytes, returning 1 on success or 0 on bad length/invalid chars. */
@@ -60,7 +60,7 @@ int decodeBase64(unsigned char *decodedBytes, int maxDecodedBytes, unsigned char
         int inputPos = 0;
         int outputPos = 0;
         while (inputPos < encodedLen && outputPos < maxDecodedBytes) {
-            int decodedBlock = fn_8012F968(encodedText + inputPos);
+            int decodedBlock = decodeBase64Block(encodedText + inputPos);
             if (!(decodedBlock & 0xFF000000)) {
                 int shift = 16;
                 while (outputPos < maxDecodedBytes && shift >= 0) {
