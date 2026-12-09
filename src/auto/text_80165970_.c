@@ -1200,15 +1200,6 @@ typedef struct LfoEntry {
     float lfoPhase;       /* +0x54 clock the LFO was started at */
 } LfoEntry;
 
-/* Floats the LFO takes from the small-data pool. */
-#define CYCLE_FACTOR lbl_805618A0     /* 2.0f: up+down cycle = 2 * lfoPeriod */
-#define FLOAT_ONE lbl_805618D0        /* 1.0f */
-#define FLOAT_ZERO lbl_8056189C       /* 0.0f */
-#define FLOAT_NEG_ONE lbl_805618F4    /* -1.0f */
-#define SMOOTHSTEP_C1 lbl_805618F8    /* -2.0f / 3.0f: smoothstep(t) = -2t^3 + 3t^2 */
-#define SMOOTHSTEP_C2 lbl_805618FC
-#define CLOCK_EPSILON s_floatEpsilon    /* 2^-15: a time span at or below this is empty */
-
 #pragma push
 #pragma scheduling invalid_target
 #pragma processor 750
