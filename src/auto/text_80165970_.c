@@ -745,7 +745,7 @@ extern void *fn_80156A40(void);
 extern void fn_801662FC(void);
 extern float fn_80166DD4(void *);
 extern void fn_80166E54(void *);
-extern void fn_80166E68(float *, float);
+extern void retargetFloatRamp(float *, float);
 extern void fn_80166F3C(float *);
 extern int fn_80166F78(float *);
 extern float samplePingPongLfo(float *);
@@ -833,7 +833,7 @@ extern "C" void fn_80166A24(void)
         {
           amount = ((float (*)(float, float, float)) fn_8014C8F8)(amount, *((float *) (params + 0x20)), *((float *) (params + 0x24)));
         }
-        fn_80166E68((float *) (temp_r31 + 8), (*((float *) (params + 0x54))) + (amount * lbl_8055E31C));
+        retargetFloatRamp((float *) (temp_r31 + 8), (*((float *) (params + 0x54))) + (amount * lbl_8055E31C));
       }
       active = 0;
       if ((params[0x4C] != 0) && ((delta < (*((float *) (&lbl_8042FE38)))) || (delta > (*((float *) (params + 4))))))
@@ -859,11 +859,11 @@ extern "C" void fn_80166A24(void)
       }
       if (active)
       {
-        fn_80166E68((float *) (temp_r31 + 0x34), lbl_805618D0);
+        retargetFloatRamp((float *) (temp_r31 + 0x34), lbl_805618D0);
       }
       else
       {
-        fn_80166E68((float *) (temp_r31 + 0x34), lbl_8056189C);
+        retargetFloatRamp((float *) (temp_r31 + 0x34), lbl_8056189C);
       }
       *((float *) (temp_r31 + 0x24)) = fn_80166DD4(temp_r31 + 8);
       temp_r31[0x5D] = delta > (*((float *) (params + 0x34)));
@@ -914,7 +914,7 @@ void fn_80166E54(void *state) {
 /* Retarget a time-based float ramp. The ramp stores {value, target, startTime, endTime, rate}
    in arg0[0..4]. If the target changes, advance toward it from the current interpolated
    value and recompute the end time from the remaining distance and rate. */
-void fn_80166E68(float *ramp, float newTarget)
+void retargetFloatRamp(float *ramp, float newTarget)
 {
   float value;
   float startTime;
