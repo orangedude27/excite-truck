@@ -252,7 +252,7 @@ extern s32 fn_80128668(void);
     extern s32 fn_8028B500(void *);
     extern s32 fn_8028BA44(void *);
     extern s32 fn_8028BA9C(void *);
-    extern s32 fn_8028BB14(s32);
+    extern s32 evtHdlSplat(s32);
     void *handle;
     handle = operatorNew(0xDC, "short sparks\0\0\0");
     if (handle != 0) handle = createSparkSystem(handle, 0x80, kScalarHalf);
@@ -273,7 +273,7 @@ extern s32 fn_80128668(void);
     Event_RegisterHandler((s32)fn_8028B500, 1);
     Event_RegisterHandler((s32)fn_8028BA44, 2);
     Event_RegisterHandler((s32)fn_8028BA9C, 7);
-    Event_RegisterHandler((s32)fn_8028BB14, 8);
+    Event_RegisterHandler((s32)evtHdlSplat, 8);
 }
 #pragma pop
 #pragma cplusplus on
@@ -285,7 +285,7 @@ extern "C" void shutdownEffectResources(void) {
         virtual void v0(int);
     };
     extern void EventUnInstallHandler(void *);
-    extern s32 fn_8028BB14(s32);
+    extern s32 evtHdlSplat(s32);
     extern s32 fn_8028BA9C(void *);
     extern s32 fn_8028BA44(void *);
     extern s32 fn_8028B500(void *);
@@ -296,7 +296,7 @@ extern "C" void shutdownEffectResources(void) {
     extern s32 fn_8028BC1C(s32, s32);
     void *object;
 
-    EventUnInstallHandler((void *)fn_8028BB14);
+    EventUnInstallHandler((void *)evtHdlSplat);
     EventUnInstallHandler((void *)fn_8028BA9C);
     EventUnInstallHandler((void *)fn_8028BA44);
     EventUnInstallHandler((void *)fn_8028B500);
@@ -942,7 +942,7 @@ s32 fn_8028BA9C(void *arg0) {
     fn_8028CD80(glassShardSystem, temp, arg0, values, lbl_80564394);
     return 0x1C;
 }
-s32 fn_8028BB14(s32 payload) {
+s32 evtHdlSplat(s32 payload) {
     /* Event-handler for event type 8 (registered by initEffectResources, run by the
      * event-script dispatcher in world/event.c).  Its 0x18-byte payload holds
      * the world position a splat lands at and the direction it is thrown in;
