@@ -1356,34 +1356,37 @@ void onBootDataReadComplete(u32 result) {
 extern void __DVDPrintFatalMessage(void);
 extern s32 lbl_8055D858;
 void __DVDHandleFatalCommandResult(u32 dvdStatus) {
-    u32 *currentBlock;
-    void (*completionCb)(s32, void *);
+    DVDCommandBlock *block;
+    DVDCommandCallback callback;
 
-    /* Fatal DVD command result: mark current block failed, save log for
-     * 0x10/0x20 resets, otherwise report fatal and complete callbacks,
-     * then continue the waiting queue. */
-    *(s32 *)((u8 *)executing_8055D8C8 + 0xC) = -1;
+    /* Fatal DVD command result: mark the block being executed failed
+     * (DVD_STATE_FATAL).  For the drive-reset codes 0x10/0x20, store the
+     * error log to NAND (reasons 0x1234568/0x1234569) and let the store's
+     * callback carry on; otherwise print the fatal message, raise the global
+     * fatal flag, complete the block with DVD_RESULT_FATAL_ERROR, run any
+     * pending cancel callback, and restart the waiting queue. */
+    ((DVDCommandBlock *)ExecutingBlock)->state = DVD_STATE_FATAL;
     if (dvdStatus == 0x10) {
-        fn_8003A1A0(0x1234568, fn_80035C78);
+        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
         return;
     }
     if (dvdStatus == 0x20) {
-        fn_8003A1A0(0x1234569, fn_80035C78);
+        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
         return;
     }
 
     __DVDPrintFatalMessage();
-    currentBlock = (u32 *)executing_8055D8C8;
+    block = (DVDCommandBlock *)ExecutingBlock;
     FatalErrorFlag_8055D854 = 1;
-    executing_8055D8C8 = (s32)DummyCommandBlock_80376AA0;
-    completionCb = *(void (**)(s32, void *))((u8 *)currentBlock + 0x28);
-    if (completionCb != 0)
-        completionCb(-1, currentBlock);
-    if (lbl_8055D858 != 0) {
-        completionCb = lbl_8055D8B8;
-        lbl_8055D858 = 0;
-        if (completionCb != 0)
-            completionCb(0, currentBlock);
+    ExecutingBlock = (s32)DummyBlock;
+    callback = block->callback;
+    if (callback != 0)
+        callback(DVD_RESULT_FATAL_ERROR, block);
+    if (Canceling != 0) { /* a cancel is waiting for the drive */
+        callback = (DVDCommandCallback)CancelCallback;
+        Canceling = 0;
+        if (callback != 0)
+            callback(0, block);
     }
     __DVDStateReady();
 }
