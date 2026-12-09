@@ -27,7 +27,7 @@ long fn_8027BAB8(void *);
 void fn_8027AF94(void *);
 void fn_8027B288(void *);
 long releaseValueFile(long);
-long fn_8027D1F4(void);
+long getContestContextValue(void);
 extern int fn_80204BB4(const char *);
 extern long fn_8027D0E0(long);
 extern long fn_8027D068(long);
@@ -122,7 +122,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
     *(unsigned char *)(a0 + 4) = 1;
     if (stricmp(((First *)arg1)->m0(), &(base)[0]) == 0) {
         name = ((First *)arg1)->m3(base + 0xC);
-        *(long *)(a0 + 0x30) = fn_8027D1F4();
+        *(long *)(a0 + 0x30) = getContestContextValue();
         found = 0;
         for (i = 0; i < getContestSlotCount(); i++) {
             char *p = (char *)getContestSlotEntry(i);
@@ -222,14 +222,14 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
         if (((Source *)arg1)->has(base + 0xCC) != 0) {
             rate = 0;
             rate = fn_80204BB4((const char *)((Source *)arg1)->get(base + 0xCC));
-            if (fn_8027D1F4() < rate) {
+            if (getContestContextValue() < rate) {
                 *(unsigned char *)(a0 + 4) = 0;
             }
         }
         if (*(unsigned char *)(a0 + 4) != 0) {
             *(long *)(a0 + 0x10) = ((Source *)arg1)->get(base + 0xE0);
             *(long *)(a0 + 0xC) = ((Source *)arg1)->get(base + 0xF0);
-            *(long *)(a0 + 0x14) = fn_8027D1F4();
+            *(long *)(a0 + 0x14) = getContestContextValue();
             i = 0;
             while ((obj = ((Source *)arg1)->at(i)) != 0) {
                 long n = *(volatile long *)(a0 + 0x1C);
@@ -1365,7 +1365,7 @@ void releaseEventPathOracle(void) {
         virtual void v20();
         virtual long lookup(long);
     };
-    long contextValue = fn_8027D1F4();
+    long contextValue = getContestContextValue();
     void *gradeRecord;
     long gradeId;
     void *courseManager;
@@ -1395,7 +1395,7 @@ long fn_8027C71C(void *event) {
     void *result;
     long flag;
 
-    contextValue = fn_8027D1F4();
+    contextValue = getContestContextValue();
     result = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)event + 4), contextValue, 0);
     flag = 0;
     if (result != 0 && *(long *)((char *)result + 8) == 0) {
@@ -1532,7 +1532,7 @@ done:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" long fn_8027D1F4(void);
+extern "C" long getContestContextValue(void);
 extern "C" long getCurrentIdentSlot(void);
 extern "C" void *fn_8001BB58(long, long, long, long);
 extern "C" long fn_8001D7EC(void);
@@ -1552,7 +1552,7 @@ extern "C" long isContestGradePassing(void *contestEvent) {
     long contextValue;
     void *contestRecord;
 
-    contextValue = fn_8027D1F4();
+    contextValue = getContestContextValue();
     contestRecord = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contestEvent + 4),
                                 contextValue, 0);
     gradeMet = 0;
@@ -1570,7 +1570,7 @@ long fn_8027CAB4(void *event) {
     void *result;
     long flag;
 
-    value = fn_8027D1F4();
+    value = getContestContextValue();
     result = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)event + 4), value, 0);
     flag = 0;
     if (result != 0 && *(long *)((char *)result + 8) == 0) {
@@ -1888,7 +1888,7 @@ extern "C" void fn_8027D158(long contestName, char *outText, long maxLen) {
         break;
     }
 }
-long fn_8027D1F4(void) {
+long getContestContextValue(void) {
 #define oracle lbl_8055F654
     /* Returns the current contest/event context value stored at +0xB01C of the shared EventPathOracle. */
     return *(long *)((char *)oracle + 0xB01C);
