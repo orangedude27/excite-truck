@@ -45,17 +45,15 @@ void fn_8028CED8(void) {
 
 /* RealName: SkidSystem_Shutdown (guess). When active, release the skid system's buffers and entries, then mark it inactive. */
 void fn_8028CF18(void) {
-#define sSkidSystemActive      lbl_8055F714
 #define SkidSystem_ReleaseBuffers fn_8028D4A0
 #define SkidSystem_ReleaseEntries fn_8028D25C
-    if (sSkidSystemActive != 0) {
+    if (lbl_8055F714 != 0) {
         SkidSystem_ReleaseBuffers();
         SkidSystem_ReleaseEntries();
-        sSkidSystemActive = 0;
+        lbl_8055F714 = 0;
     }
 #undef SkidSystem_ReleaseEntries
 #undef SkidSystem_ReleaseBuffers
-#undef sSkidSystemActive
 }
 
 /* Reset the skid system's per-entry items and global records, but only while it is active. */
