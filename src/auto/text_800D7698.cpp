@@ -3291,7 +3291,7 @@ extern "C" void fn_800DB084(void *layoutObject) {
 }
 
 static inline void AssertNode(void* node) {
-    if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23D, zzLblF1D8);
+    if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
 }
 
 #pragma push
