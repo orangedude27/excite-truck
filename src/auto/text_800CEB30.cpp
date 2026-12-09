@@ -231,7 +231,7 @@ struct VFiPFCursor { u8 pad0[8]; VFiPFFile *file; u8 pad1[0x10]; u32 pos; u32 cl
  * the fields as its readers use them (the VF_ITER_* macros in front of
  * VFiPFENT_findFreeEntries name the same offsets).  The directory being walked is copied
  * into `dir`; it keeps the volume its entries are read through at 0x34, which
- * lands at +0x3C and is what fn_800AC1B4 reads.  fn_800AC1B4 puts an iterator
+ * lands at +0x3C and is what VFiPFENT_ITER_Initialize reads.  VFiPFENT_ITER_Initialize puts an iterator
  * on an entry and VFiPFENT_ITER_Advance moves it on; both read the entry
  * through readVolumeData(volume, entry, sector, sectorOff, 0x20, ...). */
 struct VFiPFEntIter {
@@ -4088,7 +4088,7 @@ extern "C" void VFiPFENT_storeLFNEntryFieldsToBuf(void *dirEntry, u8 *nameChunks
     byteSwapPairs(dst + 0x1C, 4);
 }
 
-extern "C" s32 fn_800AC1B4(void *, s32);
+extern "C" s32 VFiPFENT_ITER_Initialize(void *, s32);
 extern "C" s32 VFiPFENT_ITER_IsAtLogicalEnd(void *);
 extern "C" s32 VFiPFENT_ITER_Advance(void *, s32);
 extern "C" s32 fn_800A9DC0(void *, void *, s32, s32, s32, s32 *);
@@ -4100,7 +4100,7 @@ extern "C" s32 findVFiPDirectoryEntry(void *dir, void *entryInfo, s32 entryName,
     /* Search a VFiP directory for an entry: copy the directory to the stack, seek the named
      * entry (parsing a path number first when enabled), read its fields into entryInfo, and
      * return its value/index; failures report 3 with 0xF423F sentinels in both outputs. */
-    #define SEEK_ENTRY     fn_800AC1B4
+    #define SEEK_ENTRY     VFiPFENT_ITER_Initialize
     #define LOAD_ENTRY     fn_800A9DC0
     #define PARSE_PATH_NUM VFiPFFSTR_ParsePathNumber
     #define FLAGS_WORD     vfManagerBlock[0x60 / 4]
@@ -4195,7 +4195,7 @@ extern "C" s32 fn_800B4D00(s32);
  * stack: the directory it walks is copied into it at 0x08 (the directory keeps
  * the volume it is read through at 0x34, so that lands at 0x3C and is what the
  * entries are read from), the entry last read is at 0x4C and 0x40..0x4B say
- * where it came from.  fn_800AC1B4 puts the iterator on an entry,
+ * where it came from.  VFiPFENT_ITER_Initialize puts the iterator on an entry,
  * VFiPFENT_ITER_Advance moves it on and fn_800A9DC0 turns the entry it points
  * at into a file entry object (0x240 bytes, VFiPFEntryCopy240 copies one).
  * ------------------------------------------------------------------- */
@@ -4284,7 +4284,7 @@ extern "C" s32 fn_800B4D00(s32);
     VF_ITER_POSITION(iter) = 0;
     *(struct DirCopy *)(iter + 8) = *(struct DirCopy *)dir;
 
-    result = fn_800AC1B4(iter, 0);
+    result = VFiPFENT_ITER_Initialize(iter, 0);
 loop:
     if (result != 0) return result;
     result = VF_ITER_SECTOR(iter);
@@ -4577,7 +4577,7 @@ extern "C" u8 fn_800AB2F4(void *dateOut, void *timeOut, s32 unused) {
 /* Put an entry iterator's sector fields on the entry its position points at.
  *
  * `position` counts 32-byte directory entries; `shift` and
- * `entriesPerSectorMask`, which fn_800AC1B4 takes off the volume's sector
+ * `entriesPerSectorMask`, which VFiPFENT_ITER_Initialize takes off the volume's sector
  * size, turn it into the number of the directory sector the entry falls in and
  * the byte that entry starts on inside that sector.  Only when that sector is
  * not the one the iterator was left on (+0x40, -1 on a fresh one) is the
@@ -5115,7 +5115,7 @@ extern s32 readVolumeData(void *, void *, u32, u32, u32 *, u32);
 extern "C" s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
 #pragma push
 #pragma processor 750
-extern "C" s32 fn_800AC1B4(void *arg0, s32 arg1) {
+extern "C" s32 VFiPFENT_ITER_Initialize(void *arg0, s32 arg1) {
     u32 one = 1;
     u32 sp8;
     s32 var_r31;
@@ -27621,7 +27621,7 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
     a = ((u32 *)arg0)[8]; b = ((u32 *)arg0)[9]; dst[8] = a; dst[9] = b;
     a = ((volatile u32 *)arg0)[10]; b = ((volatile u32 *)arg0)[11]; dst[10] = a; dst[11] = b;
     a = ((volatile u32 *)arg0)[12]; b = ((volatile u32 *)arg0)[13]; dst[12] = a; dst[13] = b;
-    state = fn_800AC1B4(&iter, 0);
+    state = VFiPFENT_ITER_Initialize(&iter, 0);
     mask = 1;
     while (VFiPFENT_ITER_IsAtLogicalEnd(&iter) == 0) {
         if (state != 0) return state;

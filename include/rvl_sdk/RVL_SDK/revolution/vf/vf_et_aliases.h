@@ -15,7 +15,7 @@
 #define VFiPFSTR_GetStrPos fn_800A4D74
 #define VFiPFSTR_StrLen fn_800A4F08
 #define VFiPFENT_LoadShortNameFromBuf fn_800AA4EC
-#define VFiPFENT_ITER_IteratorInitialize fn_800AC1B4
+#define VFiPFENT_ITER_IteratorInitialize VFiPFENT_ITER_Initialize
 #define VFiPFFAT_InitFFD fn_800AF530
 #define VFiPFPATH_GetNextCharOfPattern VFiPFPATH_readNextChar
 #define VFiPFPATH_cmpNameUni fn_800B317C
