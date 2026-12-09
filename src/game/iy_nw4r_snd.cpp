@@ -2819,7 +2819,7 @@ extern "C" void* __dt__Q28PSSystem7SeqHeapFv_8023A774(void* this_, s32 flag) {
         void* field_0x10;
         *(u32*)((u8*)this_ + 0xc) = (u32)vtable;
         field_0x10 = *(void**)((u8*)this_ + 0x10);
-        fn_80128670(field_0x10, 0);
+        tmpPlaceholderFreeBlock(field_0x10, 0);
 
         if (flag > 0) {
             fn_80128668(this_);
