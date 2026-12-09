@@ -70,7 +70,7 @@ void fn_802DACD4(void) {
 #pragma scheduling on
 
 /* Free debug font/text resources initialized by fn_802DACD4, if present. */
-void fn_802DAE18(void) {
+void freeDebugFontResources(void) {
     if (lbl_8055FE78 != 0) {
         fn_802D8FB4(lbl_8055FE80);
         lbl_8055FE80 = 0;

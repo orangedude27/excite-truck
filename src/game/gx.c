@@ -1011,7 +1011,7 @@ void gxShutdown(void) {
     extern void fn_80128670();
     extern void StackAlloc_destroyGlobal(void);
     extern void fn_802D0C98(void);
-    extern void fn_802DAE18(void);
+    extern void freeDebugFontResources(void);
     extern void drTexCacheShutdown(void);
     extern char lbl_8034C038[];
     removeBgCallback(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
@@ -1032,7 +1032,7 @@ void gxShutdown(void) {
     GXSetDrawSyncCallback();           /* GXDrawSync(): wait for GX; r3 is the retrace count */
     VIFlush();
     VIWaitForRetrace();
-    fn_802DAE18();                     /* free the debug font resources */
+    freeDebugFontResources();                     /* free the debug font resources */
     fn_80128670(GX_WORK_MEMORY);       /* the 3 MiB GXInit work memory */
     GX_WORK_MEMORY = 0;
     fn_80128670(GX_XFB_BLOCK[0]);      /* the frame buffers */
