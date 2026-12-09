@@ -35,13 +35,13 @@ extern float lbl_80563910;
 extern float lbl_80563914;
 extern float lbl_80563918;
 extern float lbl_8056391C;
-extern void fn_8024BB98(void*);
+extern void refreshContestValueTable(void*);
 extern void refreshSelectedContest(void*);
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x34
    inside the derived object, so adjust back to the object start and tail-call
    the real method. */
 void fn_8024BDDC(void* subobject) {
-    fn_8024BB98((char*)subobject - 0x34);
+    refreshContestValueTable((char*)subobject - 0x34);
 }
 
 extern void __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void*);

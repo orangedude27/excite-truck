@@ -1737,7 +1737,7 @@ s32 fn_8024BB7C(void *obj) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_8024BB98(void *arg0) {
+extern "C" void refreshContestValueTable(void *arg0) {
     class Base {
     public:
         char pad[0xC];
