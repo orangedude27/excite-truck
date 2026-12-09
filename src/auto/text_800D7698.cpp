@@ -4027,8 +4027,8 @@ extern "C" void fn_800DC204(void* pane, void* flag) {
 #pragma push
 #pragma opt_propagation off
 extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(void* pane, u32 anim) {
-    extern const char lbl_8031F1FC[];
-    extern const char lbl_8031F1D8[];
+    extern const char zzLblF1FC[];
+    extern const char zzLblF1D8[];
     extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void*, void**);
     struct AnimList { u32 count; void* first; void* last; };
     struct PaneView {
