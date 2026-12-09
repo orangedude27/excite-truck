@@ -461,7 +461,7 @@ extern char lbl_80313464[];
 extern char lbl_8031347C[];
 extern u32 lbl_8055DC30;
 extern u8 lbl_8055DC34;
-extern int fn_800709FC(void);
+extern int bteInitStack(void);
 extern void fn_8006EBAC(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
@@ -2331,7 +2331,7 @@ s32 fn_8006A460(s32 arg0) {
     OSRestoreInterrupts(old_state);
 
     DBPrintf_8006CFA8(lbl_80313464);
-    fn_800709FC();
+    bteInitStack();
     fn_80071508(lbl_8055DC34);
     fn_80089E20(lbl_8055DC34);
     fn_80096670(lbl_8055DC34);
@@ -5212,7 +5212,7 @@ void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8
     }
 }
 
-/* Periodic-alarm callback (armed by fn_800709FC): switch execution to the
+/* Periodic-alarm callback (armed by bteInitStack): switch execution to the
  * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
 void fn_800709E4(void) {
 #define btuMsgHandlerStack lbl_803BFA20
@@ -5228,7 +5228,7 @@ extern u8 lbl_80559048;
 extern void fn_80070B54();
 extern void fn_80082548();
 extern u8 fn_80073B30(void);
-int fn_800709FC(void) {
+int bteInitStack(void) {
     /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
      * interface, start the HCI SU task, wait for the reset flag to clear, run
      * BTA sys init, arm a periodic alarm that switches to the btu message
@@ -26212,43 +26212,42 @@ BOOLEAN SDP_DeleteAttribute(UINT32 handle, UINT16 attr_id) {
     return FALSE;
 }
 
-UINT8 *sdpu_build_uuid_seq(UINT8 *p_out, UINT16 num_uuids, void *p_uuids) {
-    tSDP_UUID *p_uuid_list = (tSDP_UUID *)p_uuids;
-    UINT16 xx;
-    UINT8 *p_len;
+u8 *sdpu_build_uuid_seq(u8 *out, u16 count, u8 *uuid) {
+    u16 xx;
+    u8 *p_len;
 
-    UINT8 *p = p_out++;
-    p_len = p_out;
-    p_out += 1;
-    *p = (DATA_ELE_SEQ_DESC_TYPE << 3) | SIZE_IN_NEXT_BYTE;
+    u8 *p = out;
+    p_len = ++out;
+    *p = 0x35;
+    out += 1;
 
-    for (xx = 0; xx < num_uuids; xx++, p_uuid_list++) {
-        if (p_uuid_list->len == 2) {
-            *p_out++ = (UUID_DESC_TYPE << 3) | SIZE_TWO_BYTES;
-            *p_out++ = (UINT8)(p_uuid_list->uu.uuid16 >> 8);
-            *p_out++ = (UINT8)p_uuid_list->uu.uuid16;
-        } else if (p_uuid_list->len == 4) {
-            *p_out++ = (UUID_DESC_TYPE << 3) | SIZE_FOUR_BYTES;
-            *p_out++ = (UINT8)(p_uuid_list->uu.uuid32 >> 24);
-            *p_out++ = (UINT8)(p_uuid_list->uu.uuid32 >> 16);
-            *p_out++ = (UINT8)(p_uuid_list->uu.uuid32 >> 8);
-            *p_out++ = (UINT8)p_uuid_list->uu.uuid32;
+    for (xx = 0; xx < count; xx++, uuid += 0x14) {
+        if (*(u16 *)uuid == 2) {
+            *out++ = 0x19;
+            *out++ = (u8)(*(u16 *)(uuid + 4) >> 8);
+            *out++ = (u8)*(u16 *)(uuid + 4);
+        } else if (*(u16 *)uuid == 4) {
+            *out++ = 0x1A;
+            *out++ = (u8)(*(u32 *)(uuid + 4) >> 24);
+            *out++ = (u8)(*(u32 *)(uuid + 4) >> 16);
+            *out++ = (u8)(*(u32 *)(uuid + 4) >> 8);
+            *out++ = (u8)*(u32 *)(uuid + 4);
         } else {
-            *p_out++ = (UUID_DESC_TYPE << 3) | SIZE_SIXTEEN_BYTES;
+            *out++ = 0x1C;
             {
                 int ijk;
-                for (ijk = 0; ijk < p_uuid_list->len; ijk++) {
-                    *p_out++ = (UINT8)p_uuid_list->uu.uuid128[ijk];
+                for (ijk = 0; ijk < *(u16 *)uuid; ijk++) {
+                    *out++ = uuid[4 + ijk];
                 }
             }
         }
     }
 
-    xx = (UINT16)(p_out - p_len - 1);
-    *p_len = (UINT8)xx;
-
-    return p_out;
+    xx = (u16)(out - p_len - 1);
+    *p_len = (u8)xx;
+    return out;
 }
+#pragma pop
 void sdp_snd_service_search_req(tCONN_CB *p_ccb, u8 num_uuid, u8 *p_uuid_list) {
     u8 *p_param_len;
     u8 *p_start;

@@ -461,7 +461,7 @@ extern char lbl_80313464[];
 extern char lbl_8031347C[];
 extern u32 lbl_8055DC30;
 extern u8 lbl_8055DC34;
-extern int fn_800709FC(void);
+extern int bteInitStack(void);
 extern void fn_8006EBAC(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
@@ -2331,7 +2331,7 @@ s32 fn_8006A460(s32 arg0) {
     OSRestoreInterrupts(old_state);
 
     DBPrintf_8006CFA8(lbl_80313464);
-    fn_800709FC();
+    bteInitStack();
     fn_80071508(lbl_8055DC34);
     fn_80089E20(lbl_8055DC34);
     fn_80096670(lbl_8055DC34);
@@ -5212,7 +5212,7 @@ void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8
     }
 }
 
-/* Periodic-alarm callback (armed by fn_800709FC): switch execution to the
+/* Periodic-alarm callback (armed by bteInitStack): switch execution to the
  * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
 void fn_800709E4(void) {
 #define btuMsgHandlerStack lbl_803BFA20
@@ -5228,7 +5228,7 @@ extern u8 lbl_80559048;
 extern void fn_80070B54();
 extern void fn_80082548();
 extern u8 fn_80073B30(void);
-int fn_800709FC(void) {
+int bteInitStack(void) {
     /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
      * interface, start the HCI SU task, wait for the host-controller reset to clear, run
      * BTA sys init, arm a periodic alarm that switches to the btu message

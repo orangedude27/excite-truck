@@ -461,7 +461,7 @@ extern char lbl_80313464[];
 extern char lbl_8031347C[];
 extern u32 lbl_8055DC30;
 extern u8 lbl_8055DC34;
-extern int fn_800709FC(void);
+extern int bteInitStack(void);
 extern void fn_8006EBAC(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
@@ -2137,6 +2137,7 @@ u8 fn_8006A1DC(void) {
     u8 two = 2;
     u32 value = 0x10000;
     u8 three = 3;
+    u16 v;
 
     memset(lbl_80393058, 0, 0x461);
     SCGetBtDeviceInfoArray(lbl_80393058);
@@ -2154,7 +2155,7 @@ u8 fn_8006A1DC(void) {
             dev[0x57] = two;
             *(u16 *)(dev + 0x5E) = value - 0x7F8C;
             dev[0x58] = three;
-            DBPrintf_8006CFA8(strings + 0x1CC, (u8)*(dev + 0x40), *(dev + 0x41), *(dev + 0x42), *(dev + 0x43), *(dev + 0x44), *(dev + 0x45));
+            DBPrintf_8006CFA8(strings + 0x1CC, dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45]);
             DBPrintf_8006CFA8(strings + 0x390, dev);
         }
         entry += 0x46;
@@ -2353,7 +2354,7 @@ s32 fn_8006A460(s32 arg0) {
     OSRestoreInterrupts(old_state);
 
     DBPrintf_8006CFA8(lbl_80313464);
-    fn_800709FC();
+    bteInitStack();
     fn_80071508(lbl_8055DC34);
     fn_80089E20(lbl_8055DC34);
     fn_80096670(lbl_8055DC34);
@@ -5234,7 +5235,7 @@ void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8
     }
 }
 
-/* Periodic-alarm callback (armed by fn_800709FC): switch execution to the
+/* Periodic-alarm callback (armed by bteInitStack): switch execution to the
  * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
 void fn_800709E4(void) {
 #define btuMsgHandlerStack lbl_803BFA20
@@ -5250,7 +5251,7 @@ extern u8 lbl_80559048;
 extern void fn_80070B54();
 extern void fn_80082548();
 extern u8 fn_80073B30(void);
-int fn_800709FC(void) {
+int bteInitStack(void) {
     /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
      * interface, start the HCI SU task, wait for the reset flag to clear, run
      * BTA sys init, arm a periodic alarm that switches to the btu message
@@ -29889,7 +29890,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     u32 busyEnabled;
     s32 busy;
     s32 result;
-    s32 __repair_phase_result;
+s32 __repair_phase_result;
     s32 started;
     s32 libStatus;
     WUDSyncCallback syncCallback;

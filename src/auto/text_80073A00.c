@@ -461,7 +461,7 @@ extern char lbl_80313464[];
 extern char lbl_8031347C[];
 extern u32 lbl_8055DC30;
 extern u8 lbl_8055DC34;
-extern int fn_800709FC(void);
+extern int bteInitStack(void);
 extern void fn_8006EBAC(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
@@ -1728,7 +1728,7 @@ extern u8 lbl_80559048;
 extern void fn_80070B54();
 extern void fn_80082548();
 extern u8 fn_80073B30(void);
-extern int fn_800709FC(void);
+extern int bteInitStack(void);
 
 
 typedef int (*ShutdownCallbackFn)(int);
