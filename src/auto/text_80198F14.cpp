@@ -5782,10 +5782,12 @@ extern "C" void *__dt__Q28PSSystem7SeqHeapFv_801A3FB8(void *thisPtr, s32 deleteF
     return thisPtr;
 }
 #pragma pop
-extern "C" void dispatchTaggedShape(void *arg0, void *arg1) {
-    /* Dispatch by tag at +0x18: 0x47525550 -> virtual Call via Fn801A401CDispatch;
-       0x53504852 -> generate up to 0x40 0xC-byte points with fn_801CF080 into a local buffer
-       (scaled by fltTwo * source->scale) and call fn_8019AA18 for each point. */
+extern "C" void dispatchTaggedShape(void *context, void *shape) {
+    /* Dispatch by the tag at shape+0x18: "GRP " (0x47525550) calls the group's virtual
+       Call(context); "SPHR" (0x53504852) queries up to 0x40 mesh contact points of
+       0xC bytes each around shape->data with fn_801CF080 (radius fltTwo * shape->scale,
+       mesh from context+0x24, matrix from context+0x0C) and forwards every point to
+       fn_8019AA18 as contact type 0x6E. */
     extern f32 fltTwo;
     struct SPHRArg {
         u8 pad0[0x18];
@@ -5795,25 +5797,25 @@ extern "C" void dispatchTaggedShape(void *arg0, void *arg1) {
         u8 pad2[0xC];
         u8 data[1];
     };
-    s32 tag = *(s32 *)((u8 *)arg1 + 0x18);
+    s32 tag = *(s32 *)((u8 *)shape + 0x18);
     if ((u32)(tag + 0xB8AE0000) == 0x5550U) {
-        ((Fn801A401CDispatch *)arg1)->Call(arg0);
+        ((Fn801A401CDispatch *)shape)->Call(context);
         return;
     }
     if ((u32)(tag + 0xACB00000) == 0x4852U) {
         u8 pointBuffer[0x300];
         register u8 *currentPoint;
-        register SPHRArg *source = (SPHRArg *)arg1;
+        register SPHRArg *source = (SPHRArg *)shape;
         volatile s32 pointCount = 0x40;
         register f32 scaleFactor = fltTwo;
         register f32 sourceScale = source->scale;
-        fn_801CF080(*(s32 *)((u8 *)arg0 + 0x24), source->data, pointBuffer,
-                    (s32 *)&pointCount, *(s32 *)((u8 *)arg0 + 0x0C),
+        fn_801CF080(*(s32 *)((u8 *)context + 0x24), source->data, pointBuffer,
+                    (s32 *)&pointCount, *(s32 *)((u8 *)context + 0x0C),
                     scaleFactor * sourceScale);
         currentPoint = pointBuffer;
         register s32 pointIndex = 0;
         while (pointIndex < pointCount) {
-            fn_8019AA18(source, (s32)currentPoint, 0x6E, (s32)arg0);
+            fn_8019AA18(source, (s32)currentPoint, 0x6E, (s32)context);
             currentPoint += 0xC;
             pointIndex++;
         }
