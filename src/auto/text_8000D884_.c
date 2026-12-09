@@ -7,7 +7,7 @@ extern int lbl_80558A88;
 extern unsigned char lbl_8055D470;
 extern char lbl_802FC240[];
 extern int fn_801284E8(const char *, int);
-extern void fn_802E6BD8(int, int, int, int, void *);
+extern void MemcardRegisterChunk(int, int, int, int, void *);
 extern void resetIdentInfoTable(void);
 extern void selectIdentSlot(int);
 extern void fn_8000DA80(void);
@@ -65,7 +65,7 @@ void fn_8000D8C8(void) {
     int stack = *(volatile int *)&lbl_80558A88;
 
     *(volatile unsigned char *)&lbl_8055D470 = 1;
-    fn_802E6BD8(0x49646E74, 2,
+    MemcardRegisterChunk(0x49646E74, 2,
         (*(volatile int *)&lbl_8055D468 = fn_801284E8(lbl_802FC240, stack)),
         lbl_80558A88, handleIdentInfoEvent);
     identSlots = (int *)lbl_8055D468;

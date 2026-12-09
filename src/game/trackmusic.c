@@ -728,7 +728,7 @@ void fn_8021031C(void) {
     resourceTag = TMUS_TAG;
     trackMusicBuffer = gTrackMusicBuffers;
     memset(&gTrackMusicBuffers, 0, BUFFER_SIZE);
-    fn_802E6BD8(resourceTag, 0, trackMusicBuffer, BUFFER_SIZE, 0);
+    MemcardRegisterChunk(resourceTag, 0, trackMusicBuffer, BUFFER_SIZE, 0);
     fn_8000DBC8(&TrackMusic_onIdentityEvent);
 #undef BUFFER_SIZE
 #undef TMUS_TAG

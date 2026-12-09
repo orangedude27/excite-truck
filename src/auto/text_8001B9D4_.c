@@ -9,7 +9,7 @@ extern const char lbl_80558CD0;
 extern u8 lbl_8055D5D8;
 extern void Abend_Log(const char *, ...);
 extern void *operatorNew(s32, const char *);
-extern void fn_802E6BD8(u32, s32, void *, u32, void (*)(s32));
+extern void MemcardRegisterChunk(u32, s32, void *, u32, void (*)(s32));
 extern void fn_8000DBC8(void *);
 extern s32 getValueFile(const char *);
 extern void memset(void *, s32, u32);
@@ -915,7 +915,7 @@ void initStatSaveSystem(void) {
         *(s32 *)((u8 *)descriptor + 4) = 0x1000;
     }
     lbl_8055D5D0 = descriptor;
-    fn_802E6BD8(0x53746174, 7, STAT_BUFFER, STAT_BUFFER_SIZE, statSectionCallback);
+    MemcardRegisterChunk(0x53746174, 7, STAT_BUFFER, STAT_BUFFER_SIZE, statSectionCallback);
     fn_8000DBC8(fn_8001D728);
     lbl_8055D5D4 = (void *)getValueFile(strings + 0x390);
     STAT_FIRST_LOAD = 1;

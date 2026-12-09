@@ -129,7 +129,7 @@ extern const char lbl_8032B880[], lbl_8032B88C[];
 extern void* operatorNew(int, const char*);
 extern void optionsRecordCallback(long, long);
 extern void fn_801341B4(int, int);
-extern void fn_802E6BD8(int, int, int, int, void (*)(void));
+extern void MemcardRegisterChunk(int, int, int, int, void (*)(void));
 extern void fn_8000DBC8(void (*)(int, int));
 extern void *memmove(void *, const void *, unsigned int);
 #pragma scheduling invalid_target
@@ -151,7 +151,7 @@ void fn_80133024(void) {
     lbl_8042F718[15] = 0;
     if (readOptionsFile(lbl_80559B58, 0, 0x12) == 0)
         Abend_Panic(lbl_8032B88C, lbl_80559B58);
-    fn_802E6BD8(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
+    MemcardRegisterChunk(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
     fn_8000DBC8(fn_801341B4);
 }
 #pragma scheduling on

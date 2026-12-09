@@ -76,7 +76,7 @@ s32 fn_8001F9A4();
 s32 fn_8001FA20();
 s32 fn_8001FA8C();
 
-extern void fn_802E6BD8(int, int, void *, int, void (*)(long));
+extern void MemcardRegisterChunk(int, int, void *, int, void (*)(long));
 extern void fn_8000DBC8(void (*)(long, long));
 void fn_8001F528(void);
 void fn_8001EFF0(void);
@@ -401,7 +401,7 @@ void fn_8001F4C4(s32 profileIndex, s32 event) {
  * then initializes the achievements session/state. */
 void fn_8001F528(void) {
 #define ACHV_BLOCK_ID 0x41434856
-    fn_802E6BD8(ACHV_BLOCK_ID, 3, lbl_80358698, 0x2080, fn_8001F490);
+    MemcardRegisterChunk(ACHV_BLOCK_ID, 3, lbl_80358698, 0x2080, fn_8001F490);
     fn_8000DBC8(fn_8001F4C4);
     fn_8001F578();
 #undef ACHV_BLOCK_ID

@@ -555,13 +555,13 @@ extern int lbl_8055C77C;
 extern int lbl_8055C774;
 extern int getEveRecord(int);
 extern void getEventDisplayName(int);
-extern void fn_802E6BD8(int, int, void *, int, void *);
+extern void MemcardRegisterChunk(int, int, void *, int, void *);
 extern void fn_8000DBC8(void *);
 extern void fn_8027D96C(int);
 extern void fn_8027D9A4(int, int);
 /* Register the career-result save block (ID 'PCBR') and its load/slot-clear callback. */
 void fn_8027DAF4(void) {
-    fn_802E6BD8(0x50435252, 1, &gCareerResults, 0x20, fn_8027D96C);
+    MemcardRegisterChunk(0x50435252, 1, &gCareerResults, 0x20, fn_8027D96C);
     fn_8000DBC8(fn_8027D9A4);
 }
 

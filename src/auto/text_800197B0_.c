@@ -4,7 +4,7 @@
 #include "types.h"
 
 extern s32 lbl_803582B0[];
-void fn_802E6BD8(s32, s32, void*, s32, void*);
+void MemcardRegisterChunk(s32, s32, void*, s32, void*);
 void *fn_80128668(void *);
 /* Resets three 32-bit fields of an object to zero and, when shouldFree is positive, frees it via fn_80128668. */
 void *fn_800197B0(void *object, s32 shouldFree) {
@@ -44,7 +44,7 @@ typedef s32 (*InitFn)(s32, s32, void *, s32, s32);
 void fn_80019864(void) {
     /* Register a 12-byte memcard record (cookie "Rep0" = 0x52657030, type 0)
      * backed by the zero-initialized buffer lbl_803582B0, with no callback. */
-    fn_802E6BD8(0x52657030, 0, (void *)lbl_803582B0, 0xC, 0);
+    MemcardRegisterChunk(0x52657030, 0, (void *)lbl_803582B0, 0xC, 0);
 }
 #pragma scheduling reset
 void fn_80019884(void) {
