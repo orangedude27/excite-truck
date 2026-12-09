@@ -1125,61 +1125,61 @@ void updateTrailContexts(TrailMgr *mgr) {
     struct Pos { float x, y; };
     union Pair { double d; struct Pos p; };
     struct Key { float time, scale, z; struct Pos pos; };
-    register float *ap, *bp, *cp;
-    register int offset;
-    register TrailEntry *e;
+    register float *scratchA, *scratchB, *scratchC;
+    register int entryOffset;
+    register TrailEntry *trail;
     register int i;
-    register void *result;
+    register void *context;
     float a[12], b[12], c[12];
-    union Pair ipos;
+    union Pair iPos;
     struct Pos pos2, pos1;
     union Pair interpolated;
-    register float now, t;
-    register int falseVal;
+    register float currentTime, t;
+    register int zero;
 
-    now = getActiveTimeSeconds();
-    ap = a;
-    bp = b;
-    cp = c;
+    currentTime = getActiveTimeSeconds();
+    scratchA = a;
+    scratchB = b;
+    scratchC = c;
     i = 0;
-    offset = 0;
-    falseVal = 0;
-    for (; i < mgr->count; offset += 0x34, i++) {
-        e = (TrailEntry *)((char *)mgr->entries + offset);
-        if (e->active != 0) {
-            int index, j, keyoffset, n;
-            t = now - e->field30;
-            n = e->keyCount;
+    entryOffset = 0;
+    zero = 0;
+    for (; i < mgr->count; entryOffset += 0x34, i++) {
+        trail = (TrailEntry *)((char *)mgr->entries + entryOffset);
+        if (trail->active != 0) {
+            int index, j, keyOffset, n;
+            t = currentTime - trail->field30;
+            n = trail->keyCount;
             if (n > 0) {
                 index = -1;
                 j = 0;
-                keyoffset = 0;
-                for (; j < n; keyoffset += 20, j++) {
-                    if (t >= ((struct Key *)((char *)e->keys + keyoffset))->time) {
+                keyOffset = 0;
+                for (; j < n; keyOffset += 20, j++) {
+                    if (t >= ((struct Key *)((char *)trail->keys + keyOffset))->time) {
                         index = j;
                     }
                 }
                 if (index == -1) {
-                    struct Key *key = (struct Key *)e->keys;
+                    struct Key *key = (struct Key *)trail->keys;
                     float scale = key->scale, z = key->z;
                     pos1 = key->pos;
-                    ap[10] = pos1.y; ap[9] = pos1.x; ap[11] = 0.0f;
-                    ap[0] = 1.0f; ap[1] = 0.0f; ap[2] = 0.0f; ap[3] = 0.0f;
-                    ap[4] = 1.0f; ap[5] = 0.0f; ap[6] = 0.0f; ap[7] = 0.0f; ap[8] = 1.0f;
-                    result = uiContextNewFromTransform(ap, scale);
-                    ((float *)result)[14] = z;
+                    scratchA[10] = pos1.y; scratchA[9] = pos1.x; scratchA[11] = 0.0f;
+                    scratchA[0] = 1.0f; scratchA[1] = 0.0f; scratchA[2] = 0.0f; scratchA[3] = 0.0f;
+                    scratchA[4] = 1.0f; scratchA[5] = 0.0f; scratchA[6] = 0.0f; scratchA[7] = 0.0f; scratchA[8] = 1.0f;
+                    context = uiContextNewFromTransform(scratchA, scale);
+                    ((float *)context)[14] = z;
                 } else if (index == n - 1) {
-                    struct Key *key = &((struct Key *)e->keys)[n];
+                    struct Key *key = &((struct Key *)trail->keys)[n];
                     float scale = key[-1].scale, z = key[-1].z;
                     pos2 = key[-1].pos;
-                    bp[10] = pos2.y; bp[9] = pos2.x; bp[11] = 0.0f;
-                    bp[0] = 1.0f; bp[1] = 0.0f; bp[2] = 0.0f; bp[3] = 0.0f;
-                    bp[4] = 1.0f; bp[5] = 0.0f; bp[6] = 0.0f; bp[7] = 0.0f; bp[8] = 1.0f;
-                    result = uiContextNewFromTransform(bp, scale);
-                    ((float *)result)[14] = z;
+                    scratchB[10] = pos2.y; scratchB[9] = pos2.x; scratchB[11] = 0.0f;
+                    scratchB[0] = 1.0f; scratchB[1] = 0.0f; scratchB[2] = 0.0f; scratchB[3] = 0.0f;
+                    scratchB[4] = 1.0f; scratchB[5] = 0.0f; scratchB[6] = 0.0f; scratchB[7] = 0.0f; scratchB[8] = 1.0f;
+                    context = uiContextNewFromTransform(scratchB, scale);
+                    ((float *)context)[14] = z;
                 } else {
-                    struct Key *first = &((struct Key *)e->keys)[index];
-                    struct Key *next = &((struct Key *)e->keys)[index + 1];
+                    struct Key *first = &((struct Key *)trail->keys)[index];
+                    struct Key *next = &((struct Key *)trail->keys)[index + 1];
                     float delta = next->time - first->time;
                     float tt, z0, z1, s1, ds, s0, x0, x1, y0, y1, y, z, scale;
 
@@ -1195,29 +1195,29 @@ void updateTrailContexts(TrailMgr *mgr) {
                     scale = s0 + tt * ds;
                     interpolated.p.x = x0 + tt * (x1 - x0);
                     z = z0 + tt * (z1 - z0);
-                    ipos.d = interpolated.d;
-                    cp[10] = ipos.p.y; cp[9] = ipos.p.x; cp[11] = 0.0f;
-                    cp[0] = 1.0f; cp[1] = 0.0f; cp[2] = 0.0f; cp[3] = 0.0f;
-                    cp[4] = 1.0f; cp[5] = 0.0f; cp[6] = 0.0f; cp[7] = 0.0f; cp[8] = 1.0f;
-                    result = uiContextNewFromTransform(cp, scale);
-                    ((float *)result)[14] = z;
+                    iPos.d = interpolated.d;
+                    scratchC[10] = iPos.p.y; scratchC[9] = iPos.p.x; scratchC[11] = 0.0f;
+                    scratchC[0] = 1.0f; scratchC[1] = 0.0f; scratchC[2] = 0.0f; scratchC[3] = 0.0f;
+                    scratchC[4] = 1.0f; scratchC[5] = 0.0f; scratchC[6] = 0.0f; scratchC[7] = 0.0f; scratchC[8] = 1.0f;
+                    context = uiContextNewFromTransform(scratchC, scale);
+                    ((float *)context)[14] = z;
                 }
             } else {
-                result = pushIdentityUIContext();
+                context = pushIdentityUIContext();
             }
-            uiNodeSetContext((void *)e->field20, result);
-            uiContextRelease(result);
+            uiNodeSetContext((void *)trail->field20, context);
+            uiContextRelease(context);
             {
-                TrailEntry *e2 = (TrailEntry *)((char *)mgr->entries + offset);
-                if (e2->flag2C != 0) {
-                    float lim;
-                    if (e2->keyCount > 0) {
-                        lim = e2->keys[e2->keyCount - 1].time;
+                TrailEntry *trail2 = (TrailEntry *)((char *)mgr->entries + entryOffset);
+                if (trail2->flag2C != 0) {
+                    float limit;
+                    if (trail2->keyCount > 0) {
+                        limit = trail2->keys[trail2->keyCount - 1].time;
                     } else {
-                        lim = s_zeroTime;
+                        limit = s_zeroTime;
                     }
-                    if (t > lim) {
-                        e2->active = falseVal;
+                    if (t > limit) {
+                        trail2->active = zero;
                     }
                 }
             }
