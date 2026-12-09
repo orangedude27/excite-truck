@@ -190,31 +190,34 @@ struct TeamEntry {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-// Comparator: orders objects by squared distance to the manager position (+Y offset), returning -1/1 for qsort.
-s32 CarMarkers_CompareByDistance(s32 *arg0, s32 *arg1) {
-    unsigned int a[3];
-    unsigned int x;
-    float dist;
-    s32 manager;
-    void *obj;
-    float f;
+/* qsort comparator for CarMarkers_Draw: orders two car indices by squared
+   distance from the camera to the marker position (car world position at
+   +0x24 of the live car object, lifted by MARKER_LIFT), farthest first --
+   returns -1 when the first car is farther. */
+s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
+    unsigned int pos[3];
+    unsigned int xBits;
+    f32 dist;
+    s32 cameraTransform;
+    struct CarObject *carObject;
+    f32 lift;
     fn_801E85B4();
-    manager = (s32)fn_802678C0();
-    obj = *(void **)((char *)((void *(*)(int))getCarRecord)(*arg0) + 8);
-    x = *(unsigned int *)((char *)obj + 0x24);
-    a[1] = *(unsigned int *)((char *)obj + 0x28);
-    f = *(float *)&a[1];
-    f = f + lbl_80564910;
-    a[0] = x;
-    a[2] = *(unsigned int *)((char *)obj + 0x2C);
-    *(float *)&a[1] = f;
-    dist = PSVECSquareDistance((Vec *)a, (Vec *)(manager + 0x24));
-    obj = *(void **)((char *)((void *(*)(int))getCarRecord)(*arg1) + 8);
-    ((float *)a)[0] = *(float *)((char *)obj + 0x24);
-    ((float *)a)[1] = *(float *)((char *)obj + 0x28);
-    ((float *)a)[2] = *(float *)((char *)obj + 0x2C);
-    ((float *)a)[1] = ((float *)a)[1] + lbl_80564910;
-    if (dist > PSVECSquareDistance((Vec *)a, (Vec *)(manager + 0x24))) {
+    cameraTransform = (s32)fn_802678C0();
+    carObject = ((struct CarRecord *)((void *(*)(int))getCarRecord)(*indexA))->object;
+    xBits = carObject->xBits;
+    pos[1] = carObject->yBits;
+    lift = *(float *)&pos[1];
+    lift = lift + MARKER_LIFT;
+    pos[0] = xBits;
+    pos[2] = carObject->zBits;
+    *(float *)&pos[1] = lift;
+    dist = PSVECSquareDistance((Vec *)pos, (Vec *)(cameraTransform + 0x24));
+    carObject = ((struct CarRecord *)((void *(*)(int))getCarRecord)(*indexB))->object;
+    ((float *)pos)[0] = *(float *)&carObject->xBits;
+    ((float *)pos)[1] = *(float *)&carObject->yBits;
+    ((float *)pos)[2] = *(float *)&carObject->zBits;
+    ((float *)pos)[1] = ((float *)pos)[1] + MARKER_LIFT;
+    if (dist > PSVECSquareDistance((Vec *)pos, (Vec *)(cameraTransform + 0x24))) {
         return -1;
     }
     return 1;
