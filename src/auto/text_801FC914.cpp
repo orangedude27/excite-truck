@@ -1267,44 +1267,44 @@ static inline void SwapEndianRecords(unsigned char *b, int count) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void swapArchiveEndian(void *arg0, unsigned char *p)
+/* Byte-swap a big-endian archive in place: reverse the 16 header bytes at +0x2C, swap every 32-bit word of the 72 0x18-byte records at +0x3C, then swap the trailing word at +0x6FC. */ extern "C" void swapArchiveEndian(void *unused, unsigned char *archive)
 {
-  unsigned char a;
-  unsigned char a_b2;
+  unsigned char tmp;
+  unsigned char tmp2;
     unsigned char __repair_a_2;
       unsigned char __repair_a3_1;
           unsigned char __repair_a8_1;
-  a = p[0x2c] & 0xFFFFFFFFu;
-  p[0x2c] = p[0x3b];
-  p[0x3b] = a;
-  __repair_a3_1 = p[0x2d];
-  p[0x2d] = p[0x3a];
-  p[0x3a] = __repair_a3_1;
-  __repair_a_2 = p[0x2e];
-  p[0x2e] = p[0x39];
-  p[0x39] = __repair_a_2;
-  a_b2 = p[0x2f];
-  p[0x2f] = p[0x38];
-  p[0x38] = a_b2;
-  a = p[0x30];
-  p[0x30] = p[0x37];
-  p[0x37] = a;
-  a = p[0x31];
-  p[0x31] = p[0x36];
-  p[0x36] = a;
-  a = p[0x32];
-  p[0x32] = p[0x35];
-  p[0x35] = a;
-  a = p[0x33];
-  p[0x33] = p[0x34];
-  p[0x34] = a;
-  SwapEndianRecords(p + 0x3c, 0x48);
-  a = p[0x6fc];
-  p[0x6fc] = p[0x6ff];
-  p[0x6ff] = a;
-  __repair_a8_1 = p[0x6fd];
-  p[0x6fd] = p[0x6fe];
-  p[0x6fe] = __repair_a8_1;
+  tmp = archive[0x2c] & 0xFFFFFFFFu;
+  archive[0x2c] = archive[0x3b];
+  archive[0x3b] = tmp;
+  __repair_a3_1 = archive[0x2d];
+  archive[0x2d] = archive[0x3a];
+  archive[0x3a] = __repair_a3_1;
+  __repair_a_2 = archive[0x2e];
+  archive[0x2e] = archive[0x39];
+  archive[0x39] = __repair_a_2;
+  tmp2 = archive[0x2f];
+  archive[0x2f] = archive[0x38];
+  archive[0x38] = tmp2;
+  tmp = archive[0x30];
+  archive[0x30] = archive[0x37];
+  archive[0x37] = tmp;
+  tmp = archive[0x31];
+  archive[0x31] = archive[0x36];
+  archive[0x36] = tmp;
+  tmp = archive[0x32];
+  archive[0x32] = archive[0x35];
+  archive[0x35] = tmp;
+  tmp = archive[0x33];
+  archive[0x33] = archive[0x34];
+  archive[0x34] = tmp;
+  SwapEndianRecords(archive + 0x3c, 0x48);
+  tmp = archive[0x6fc];
+  archive[0x6fc] = archive[0x6ff];
+  archive[0x6ff] = tmp;
+  __repair_a8_1 = archive[0x6fd];
+  archive[0x6fd] = archive[0x6fe];
+  archive[0x6fe] = __repair_a8_1;
 }
 #pragma pop
 extern "C" void fn_801FE708(void *container, void *entry) {
