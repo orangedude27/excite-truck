@@ -256,15 +256,7 @@ extern s32 lbl_80558898[];
  * controllers' KPAD status, report the result, and hand the console back to the
  * kernel reset path once the menu is done. */
 void HomeMenu_processRequest(void) {
-#define gHomeBtn2Ready      lbl_805600EC
-#define gHomeMenuMode       lbl_805600E9
-#define gHandoverRequested  lbl_805600EB
-#define gHomeBtn2Strings    lbl_8034E9E0
-#define gStatusNormal       lbl_8055D2F8
-#define gWpadInfo           lbl_80558898
-#define gHomeBtn2UiRes      lbl_805600E4
-#define gHomeBtn2UiBuffer   lbl_805600E0
-    register char *menuStrings = gHomeBtn2Strings;
+    register char *menuStrings = lbl_8034E9E0;
     const char *statusText;
     char *logFormat;
     register s32 *wpadInfoOut;
@@ -272,20 +264,20 @@ void HomeMenu_processRequest(void) {
     s32 channel;
     s32 i;
 
-    if ((u8)gHomeBtn2Ready == 0) return;
+    if ((u8)lbl_805600EC == 0) return;
     if ((u8)HomeMenu_requestPending != 0) {
         HomeMenu_requestPending = 0;
         if (fn_802D9BF0() == 0) {
             logFormat = menuStrings + 0x16C;
-            statusText = &gStatusNormal;
-            isNormalBoot = (u32)__cntlzw((u32)gHomeMenuMode);
+            statusText = &lbl_8055D2F8;
+            isNormalBoot = (u32)__cntlzw((u32)lbl_805600E9);
             isNormalBoot >>= 5;
-            gHandoverRequested = isNormalBoot;
+            lbl_805600EB = isNormalBoot;
             if (isNormalBoot != 0) statusText = menuStrings + 0x198;
             Abend_Log(logFormat, statusText);
             HomeMenu_active = 1;
             for (channel = 0; channel < 4; channel++) WPADControlMotor(channel, 0);
-            fn_800C6774(gHomeBtn2UiRes, gHomeBtn2UiBuffer, 0x19000);
+            fn_800C6774(lbl_805600E4, lbl_805600E0, 0x19000);
             fn_800C65C4();
             HomeMenu_isWidescreen();
             fn_800C675C();
@@ -293,12 +285,12 @@ void HomeMenu_processRequest(void) {
     }
     KERNEL_GetTimeMs();
     if ((u8)HomeMenu_active == 0) return;
-    wpadInfoOut = gWpadInfo;
+    wpadInfoOut = lbl_80558898;
     for (i = 0; i < 4; i++) {
         *wpadInfoOut = RjoyGetKpadStatus(i);
         wpadInfoOut += 4;
     }
-    if (fn_800C65CC(gWpadInfo) >= 0) {
+    if (fn_800C65CC(lbl_80558898) >= 0) {
         ConfigCacheWpadSettings();
         RjoyUpdateMotorEnabled();
         fn_802E5438();
