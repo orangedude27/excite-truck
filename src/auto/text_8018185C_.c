@@ -110,7 +110,7 @@ extern char lbl_803325E8[];
 
 void fn_8018C510(void);
 void __AXDSPInitCallback_801AFC38(void);
-void fn_801BD790(void);
+void destroyVehiclePools(void);
 extern float lbl_80434930[];
 extern float lbl_80434908[];
 extern float lbl_80434950[];
@@ -540,7 +540,7 @@ void fn_80181F30(void) {
 void fn_80181FC4(void) {
     fn_8018C510();
     __AXDSPInitCallback_801AFC38();
-    fn_801BD790();
+    destroyVehiclePools();
 }
 
 void fn_80181FEC(void* alarm) {

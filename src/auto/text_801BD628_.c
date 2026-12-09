@@ -92,7 +92,7 @@ void massListElementCtor(void) {
  * and cc lists were carved out of allocator blocks whose header sits 0x10 below
  * the data, while the cx and a lists are plain buffers.  Clears the mass list
  * pointer, the slot index and the pool capacity. */
-void fn_801BD790(void) {
+void destroyVehiclePools(void) {
     if (massList != 0) {
         Mem_Free(massList - 0x10);
     }

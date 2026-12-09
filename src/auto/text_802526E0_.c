@@ -29,7 +29,7 @@ void Abend_Log(const char *, const char *);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern s32 batchVertexCount, batchIndexCount, lbl_8055F2F8;
-void fn_801BD790(void);
+void destroyVehiclePools(void);
 #pragma push
 #pragma processor 750
 void fn_802526E0(void *arg0) {
@@ -152,7 +152,7 @@ void fn_80252B88(s32 slotIndex) {
 /* Reset the camera system: release the camera state pools and rewind the next
  * camera slot index to zero. */
 void fn_80252BC8(void) {
-#define FreeCameraPools fn_801BD790
+#define FreeCameraPools destroyVehiclePools
 #define nextCameraSlot lbl_8055F2F8
     FreeCameraPools();
     nextCameraSlot = 0;
