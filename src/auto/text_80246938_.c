@@ -89,7 +89,7 @@ extern float s_floatEpsilon[];
 
 extern char lbl_8055F260;
 extern unsigned char lbl_803432EC[];
-extern void fn_80246CB8(void *);
+extern void showLogoLayout(void *);
 extern char lbl_80343780[];
 extern float lbl_8055F264;
 extern unsigned char lbl_8055F268;
@@ -212,7 +212,7 @@ extern void runDescriptorUiFlow(void *, s32, s32, s32);
 /* Build a logo-layout menu descriptor from a layout filename (e.g. "LogoNint.lyt") and open it.
    The descriptor has a text block, an item list that points to it and copies five shared globals,
    and a menu argument block; fn_80216CA8 prepares it before runDescriptorUiFlow displays it. */
-void fn_80246CB8(void *layoutName) {
+void showLogoLayout(void *layoutName) {
     s32 text[12];
     s32 item[10];
     s32 menu[6];
@@ -254,19 +254,19 @@ int fn_80246DA8(int object, int deleteFlag) {
 
 void fn_80246DE8(void) {
     /* Show the Nintendo logo splash layout ("LogoNint.lyt"). */
-    fn_80246CB8(lbl_803432EC);
+    showLogoLayout(lbl_803432EC);
 }
 
 extern unsigned char lbl_803432FC[];
 /* Create the Monster-logo menu from the "LogoMnst.lyt" layout file. */
 void fn_80246DF4(void) {
-    fn_80246CB8(lbl_803432FC);
+    showLogoLayout(lbl_803432FC);
 }
 
 extern unsigned char lbl_8034330C[];
 /* Create the Dolby-logo menu from the "LogoDlby.lyt" layout file. */
 void fn_80246E00(void) {
-    fn_80246CB8(lbl_8034330C);
+    showLogoLayout(lbl_8034330C);
 }
 
 int fn_80246E0C(int object, int deleteFlag) {
