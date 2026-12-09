@@ -4053,7 +4053,7 @@ extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTran
         current = cursor.node;
         node = *(void**)node;
         if (anim != 0) {
-            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23d, zzLblF1D8);
+            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23d, lbl_8031F1D8);
             if (*(u32*)((char*)current + 8) != anim) continue;
         }
         {
