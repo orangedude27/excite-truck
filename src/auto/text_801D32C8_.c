@@ -72,7 +72,7 @@ extern float lbl_80562AA0;
 extern float lbl_80562AA4;
 extern float lbl_80562AA8;
 extern int surfaceTypeFromName(const char *);
-extern int fn_801D37C4(const char *);
+extern int phobTypeFromName(const char *);
 
 #pragma cplusplus on
 extern "C" void Abend_Panic(const char *, ...);
@@ -148,7 +148,7 @@ extern "C" void readPhobConfig(void *outConfig, void *configSource) {
     }
     config->ground_test = source->getByte("ground_test", 1);
     config->effect_id = source->getInt("effect_id", -1);
-    shapeType = fn_801D37C4(source->getString((const char *)&lbl_8055AC4C));
+    shapeType = phobTypeFromName(source->getString((const char *)&lbl_8055AC4C));
     config->mode = shapeType;
     switch (shapeType) {
     case 0:
@@ -280,7 +280,7 @@ extern int stricmp(const char *, const char *);
 /* Look up a physics object ("phob") type id by name in lbl_802F99A8 (pairs of
  * name string and type id: sphere=1, tube=2, hinged=3, cube=4). Returns 0 and
  * logs lbl_803383E4 ("mut_phob: invalid type '%s'") if the name is unknown. */
-int fn_801D37C4(const char *typeName) {
+int phobTypeFromName(const char *typeName) {
     int table[8];
     int *src = lbl_802F99A8;
     int *dst = table;
