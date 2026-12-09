@@ -293,9 +293,6 @@ void fn_80134A88(void) {
 }
 
 #pragma scheduling invalid_target
-/* Flushes per-entry pending changes: for each active entry in the table, applies
- * the enabled/disabled state transition, clears its flag, notifies by value, then
- * finalizes the owner context and runs end-of-frame updates. */
 void updateAIProximity(void) {
     /* Per-frame AI proximity update: for every AI car slot, re-initialize its
      * Proxer entry when it was re-armed (needsReset) or smooth-update it otherwise,
