@@ -7705,25 +7705,25 @@ void fn_801237C4(s32 n, void *arg1, void *arg2) {
 
 #pragma opt_lifetimes off
 #pragma scheduling reset
-void fftSplitCore(s32 count, void *dst, s32 srcIndex, void *src) {
+void fftSplitCore(s32 count, void *out, s32 twiddleBaseIndex, void *twiddleBase) {
     /* Forward FFT core: run the four quarter-size butterfly kernels over dst (count 0x40 or 0x80), taking twiddle factors from src at indices derived from srcIndex. */
-    void *twiddleTable = src;
+    void *twiddleTable = twiddleBase;
     void *twiddlesA;
     void *twiddlesB;
     if (count == 0x80) {
-        twiddlesA = (u8 *)twiddleTable + ((srcIndex - 8) * 4);
-        fn_80123E98(dst, twiddlesA);
-        twiddlesB = (u8 *)twiddleTable + ((srcIndex - 0x20) * 4);
-        fn_8012440C((u8 *)dst + 0x80, twiddlesB);
-        fn_80123E98((u8 *)dst + 0x100, twiddlesA);
-        fn_80123E98((u8 *)dst + 0x180, twiddlesA);
+        twiddlesA = (u8 *)twiddleTable + ((twiddleBaseIndex - 8) * 4);
+        fn_80123E98(out, twiddlesA);
+        twiddlesB = (u8 *)twiddleTable + ((twiddleBaseIndex - 0x20) * 4);
+        fn_8012440C((u8 *)out + 0x80, twiddlesB);
+        fn_80123E98((u8 *)out + 0x100, twiddlesA);
+        fn_80123E98((u8 *)out + 0x180, twiddlesA);
         return;
     } else {
-        void *twiddles = (u8 *)twiddleTable + ((srcIndex - 0x10) * 4);
-        fn_80124AD8(dst, twiddles);
-        fn_80124CE8((u8 *)dst + 0x40, twiddles);
-        fn_80124AD8((u8 *)dst + 0x80, twiddles);
-        fn_80124AD8((u8 *)dst + 0xC0, twiddles);
+        void *twiddles = (u8 *)twiddleTable + ((twiddleBaseIndex - 0x10) * 4);
+        fn_80124AD8(out, twiddles);
+        fn_80124CE8((u8 *)out + 0x40, twiddles);
+        fn_80124AD8((u8 *)out + 0x80, twiddles);
+        fn_80124AD8((u8 *)out + 0xC0, twiddles);
     }
 }
 extern void fn_8012440C(void *, void *);
