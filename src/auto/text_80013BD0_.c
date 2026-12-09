@@ -79,7 +79,7 @@ void fn_80148134(f32 *, f32 *, s32, f32, f32);
 #pragma scheduling invalid_target
 #pragma pool_strings off
 /* Update the lap counter display elements on a race overlay. */
-extern "C" void updateLapInfoHud(void *raceOverlay, s32 currentLap, s32 totalLaps, s32 showDenominator) {
+/* Update the lap counter display elements (title, slash, numerator, optional denominator) on a race overlay. */ extern "C" void updateLapInfoHud(void *raceOverlay, s32 currentLap, s32 totalLaps, s32 showDenominator) {
     class Obj {
     public:
         virtual void v0();
