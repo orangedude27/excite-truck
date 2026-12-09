@@ -3,7 +3,7 @@ extern void fn_802E317C(const char *, ...);
 extern void *memset(void *, int, unsigned long);
 extern void fn_8001BE70(void *);
 extern void resetAnimPlayer(void);
-extern unsigned int fn_801CE898(void);
+extern unsigned int statManagerIsUnavailable(void);
 #include "revolution/BTE/stack/btm/btm_int.h"
 #include "revolution/BTE/stack/include/hcimsgs.h"
 #include "revolution/BTE/gki/platform/gki_int.h"
@@ -1136,7 +1136,7 @@ check_first:
     if (i < *(s32 *)((u8 *)awardsState + 0x1C))
         goto first_loop;
 
-    if (fn_801CE898() != 0)
+    if (statManagerIsUnavailable() != 0)
         return;
     if (*(s32 *)((u8 *)awardsState + 0x2AC) == 0)
         return;
@@ -1250,7 +1250,7 @@ register unsigned char *var_r7;
 register unsigned char *var_r4;
 register unsigned char *var_r5;
 
-if ((fn_801CE898() == 0) &&
+if ((statManagerIsUnavailable() == 0) &&
 (temp_r31 = sStatHandler, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
 temp_r3 = ((void *(*)(s32))getCarRecord)(arg1);
 if (*(unsigned char *)temp_r3 != 0)
@@ -1436,7 +1436,7 @@ s32 temp_r3_2, temp_r3_3, temp_r3_4, temp_r3_5, temp_r3_6;
 unsigned char *temp_r7_2, *temp_r7_3, *temp_r7_4, *temp_r7_5;
 register unsigned char *var_r7;
 
-if ((fn_801CE898() == 0) &&
+if ((statManagerIsUnavailable() == 0) &&
 (temp_r31 = sStatHandler, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
 temp_r3 = ((void *(*)(s32))getCarRecord)(arg1);
 if (*(unsigned char *)temp_r3 != 0)
@@ -1617,7 +1617,7 @@ void queueAwardPlace(int playerIndex, int place) {
     u8 slotState;
 
     /* Queue a pending award place for a player, or abort if one is already pending. */
-    if (fn_801CE898() != 0) return;
+    if (statManagerIsUnavailable() != 0) return;
     awardsBase = (u8 *)sStatHandler;
     if (awardsBase[0x10] != 0) return;
 
@@ -1658,7 +1658,7 @@ extern void fn_8001EFC4();
     void *statData;
     int currentSlot;
 
-    if (fn_801CE898() != 0)
+    if (statManagerIsUnavailable() != 0)
         return;
     awardsState = (unsigned char *)sStatHandler;
     if (awardsState[0x10] != 0)
@@ -1715,7 +1715,7 @@ done:
 /* Outputs two cached state values from sStatHandler (+0x2AC, +0x2B0) into the
  * provided pointers, or 0/-1 when the current context is unavailable. */
 void fn_801CD730(s32 *outValue0, s32 *outValue1) {
-    if (fn_801CE898() != 0) {
+    if (statManagerIsUnavailable() != 0) {
         if (outValue0 != 0) *outValue0 = 0;
         if (outValue1 != 0) *outValue1 = -1;
     } else {
@@ -1751,7 +1751,7 @@ extern "C" void pushAwardsRaceTime(int playerIndex, int pushEnabled, f32 raceTim
     /* Awards: push a player's race time into the stat handler's race-time stat
      * (type 0x20507), cache it and start award playback; warn if a time is cached
      * already or the stat slot cannot be found. */
-    if (fn_801CE898() != 0)
+    if (statManagerIsUnavailable() != 0)
         goto done;
     awards = (StatHandler *)sStatHandler;
     if (awards->paused != 0)
@@ -1838,7 +1838,7 @@ void fn_801CD970(int arg0) {
     char out2[0x10]; s32 choices[3]; char out1[0x40]; char vec[0x14];
     s32 index, zero, active;
     strings = lbl_80337AC8;
-    if (fn_801CE898() != 0) return;
+    if (statManagerIsUnavailable() != 0) return;
     manager = (StatHandler *)sStatHandler;
     if (*(s32 *)((char *)manager + 0x40) == 0) return;
     if (manager->freeList == 0) return;
@@ -1938,7 +1938,7 @@ render_item:
 /* StatManager_InitBlock: build the stats/awards manager's stat block at
  * sStatHandler+0x2C0, but only once the required tables are loaded. */
 void fn_801CDDCC(void) {
-    if (fn_801CE898() == 0) {
+    if (statManagerIsUnavailable() == 0) {
         fn_801CDE00((s32)sStatHandler + 0x2C0);
     }
 }
@@ -2139,7 +2139,7 @@ void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
 void fn_801CE6F8(void) {
     /* Update the active race/menu state each frame, skipping when unavailable. */
     s32 *state;
-    if (fn_801CE898() != 0) return;
+    if (statManagerIsUnavailable() != 0) return;
     state = sStatHandler;
     fn_801CBD48((void *)(state + 0x2C0 / 4), (void *)state);
     if (state[0x2C8 / 4] != 0)
@@ -2150,7 +2150,7 @@ void fn_801CE6F8(void) {
 
 /* RealName: StatManager_IsComplete (stat manager unavailable, or its block state has reached 3). */
 int fn_801CE75C(void) {
-#define StatManager_IsUnavailable fn_801CE898
+#define StatManager_IsUnavailable statManagerIsUnavailable
 #define sStatManager sStatHandler
     if (StatManager_IsUnavailable() != 0) {
         return 1;
@@ -2160,7 +2160,7 @@ int fn_801CE75C(void) {
 #undef sStatManager
 }
 
-extern unsigned int fn_801CE898(void);
+extern unsigned int statManagerIsUnavailable(void);
 extern void destroyEntrySetHolder(void *, int);
 /* The one stat/awards manager (0x618 bytes): made by fn_801CC470, reset by
    resetStatHandler / resetAwardHandler and freed by destroyStatHandler.  Its stat block starts at
@@ -2179,7 +2179,7 @@ extern "C" void fn_801CE7A0(void) {
     /* Give back the four stat objects the manager owns and clear their slots:
        the entry set at +0x2C8 is freed by destroyEntrySetHolder(obj, 1), the three stat
        objects after it through their virtual destroy(1).  Nothing to do while
-       the stat info tables are not loaded (fn_801CE898). */
+       the stat info tables are not loaded (statManagerIsUnavailable). */
     class StatObject {
     public:
         virtual void destroy(s32);
@@ -2187,7 +2187,7 @@ extern "C" void fn_801CE7A0(void) {
     StatBlock *block;
     StatObject *stat;
 
-    if (fn_801CE898() != 0) return;
+    if (statManagerIsUnavailable() != 0) return;
     block = (StatBlock *)sStatManager;
     stat = (StatObject *)block->entrySet;
     if (stat != 0) { destroyEntrySetHolder(stat, 1); block->entrySet = 0; }
@@ -2204,7 +2204,7 @@ int fn_801CE874(int index) {
     return *getCarRecord();
 }
 
-unsigned int fn_801CE898(void) {
+unsigned int statManagerIsUnavailable(void) {
     /* Stat-manager flag (StatManager_IsUnavailable): 1 when the record count from fn_800167F4 is >= 2, else 0. */
     int recordCount = fn_800167F4();
     int flipped = recordCount ^ 1;
@@ -2229,7 +2229,7 @@ int fn_801CE8CC(void) {
     void *candidate;
 
     /* Check whether a valid object/index is available (early reject, direct lookup, or fallback query). */
-    if (fn_801CE898() != 0) return 1;
+    if (statManagerIsUnavailable() != 0) return 1;
 
     limit = fn_80160AB4();
     lfoTable2 = __AXFXGetLfoSinTable_801769CC();
