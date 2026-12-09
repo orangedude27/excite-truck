@@ -5,7 +5,7 @@ extern s32 gFrameCount;
 typedef s32 M2C_UNK;
 extern void *fn_801B83A0(void);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern void *operatorNew(s32, const char *);
 extern void *initLineSampler(void *, s32, void *);
 extern void *constructPathFollower(void);
@@ -904,7 +904,7 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
     /* Initialize one 0x80-byte deity (AI truck) slot of sDeitySlotTable: record
      * the slot index (+0x60/+0x6C) and the entity's metadata (+0x5C), store the
      * slot number (index+1) at +8, then build the slot's two request objects with
-     * the resource manager singleton (fn_80156A40): a 0x68-byte center-line
+     * the resource manager singleton (getSceneCallbackSingleton): a 0x68-byte center-line
      * object ("Deity:center_line") initialized by initLineSampler with the manager's
      * helper id for this index, and a 0x34-byte racing-line object
      * ("Deity:racing_line") built by constructPathFollower and linked to the center-line
@@ -930,7 +930,7 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
     *(s32*)((u8*)slot + 0x5C) = metadata;
     *(s32*)((u8*)slot + 0x6C) = index;
     *(s32*)((u8*)slot + 8) = slotNumber;
-    manager = fn_80156A40();
+    manager = getSceneCallbackSingleton();
     centerLine = operatorNew(0x68, sDeityCenterLineName);
     if (centerLine != 0) {
         lineId = ((Manager *)manager)->getHelperId(index);
@@ -1029,7 +1029,7 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
     f32 z;
     f32 points[5];
     void *result;
-    manager = (Manager *)fn_80156A40();
+    manager = (Manager *)getSceneCallbackSingleton();
     manager->d4(*(s32 *)((u8 *)entity + 0x1EC), (u8 *)entity + 0x60);
     data = *(f32 **)((u8 *)self + 0x5C);
     scale = *(f32 *)((u8 *)data + 0x5BC);
@@ -1050,7 +1050,7 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
     points[3] = y;
     points[0] = x;
     points[1] = z;
-    manager = (Manager *)fn_80156A40();
+    manager = (Manager *)getSceneCallbackSingleton();
     result = manager->d3(*(s32 *)((u8 *)self + 0x60));
     object = *(Object **)((u8 *)self + 0x3C);
     object->d2(result, points, 0);
@@ -1063,7 +1063,7 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern void *operatorNew(s32, const char *);
 extern void *initLineSampler(void *, s32, void *);
 extern void *constructPathFollower(void);
@@ -1073,7 +1073,7 @@ extern void fn_80135F4C(void *);
 #pragma cplusplus on
 extern "C" void fn_801B1A5C(void *arg0) {
     /* One pass over a 0x80-byte slot of the AI-truck slot table (sDeitySlotTable).
-     * The resource manager singleton (fn_80156A40) answers for the slot's index
+     * The resource manager singleton (getSceneCallbackSingleton) answers for the slot's index
      * (slot+0x60): its +0x10 method returns the id held by the manager's helper
      * object and its +0x14 method picks one of the configured objects for that
      * index.  Each answer is handed to one of the slot's request objects
@@ -1109,7 +1109,7 @@ extern "C" void fn_801B1A5C(void *arg0) {
         s32 index;                          /* +0x60: passed to the manager */
     };
     Slot *slot = (Slot *)arg0;
-    ResourceManager *manager = (ResourceManager *)fn_80156A40();
+    ResourceManager *manager = (ResourceManager *)getSceneCallbackSingleton();
     s32 helperId = manager->getHelperId(slot->index);
     RequestObject *helperEntry = slot->helperEntry;
     helperEntry->setRequest(helperId);
@@ -1233,7 +1233,7 @@ extern "C" void fn_801B1B30(void *arg0) {
     stack.points[3] = temp_f2;
     stack.points[4] = temp_f0;
     stack.points[1] = temp_f0;
-    temp_r3 = (void **)((void *(*)(void *, f32, f32, f32, f32, f32, f32))fn_80156A40)(arg0, temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6);
+    temp_r3 = (void **)((void *(*)(void *, f32, f32, f32, f32, f32, f32))getSceneCallbackSingleton)(arg0, temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6);
     temp_r3_2 = ((E *)temp_r3)->f4((*(s32 *)((char *)(arg0) + 0x60)));
     ((F *)(*(void **)((char *)(arg0) + 0x58)))->f4(temp_r3_2, stack.points, 0);
     temp_r3_2 = ((E *)temp_r3)->f5((*(s32 *)((char *)(arg0) + 0x60)));
@@ -1741,7 +1741,7 @@ extern "C" void fn_801B265C(void) {
     lbl_8055E69C = 0;
     sDeadlineArmed = 0;
     memset(lbl_80435C30, -1, 0x20);
-    ((Mgr *)fn_80156A40())->v6();
+    ((Mgr *)getSceneCallbackSingleton())->v6();
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         fn_801B1A5C((u8 *)sDeitySlotTable + j);
     }
@@ -1833,7 +1833,7 @@ extern "C" void fn_801B2910(void) {
             b = ((Obj *)o)->v6();
         }
     }
-    ((Obj *)fn_80156A40())->v7();
+    ((Obj *)getSceneCallbackSingleton())->v7();
 }
 #pragma cplusplus off
 #pragma use_lmw_stmw reset

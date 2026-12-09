@@ -3053,7 +3053,7 @@ extern void *constructPathFollower(void *);
 extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char lbl_8032FB9C[];
 extern char lbl_8032FBA8[];
@@ -3065,7 +3065,7 @@ extern void *constructPathFollower(void *);
 extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char lbl_8032FB9C[];
 extern char lbl_8032FBA8[];
@@ -3165,7 +3165,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       if (((struct Obj2_648 *) obj2)->o10(lbl_8032FBA8, 1) != 0)
       {
         constructPathFollower(obj);
-        fn_80135D60(obj, ((struct Mgr_648 *) fn_80156A40())->m1(0));
+        fn_80135D60(obj, ((struct Mgr_648 *) getSceneCallbackSingleton())->m1(0));
         state.node = 0;
         state.id = 0x2710;
         state.frac = lbl_80561848;

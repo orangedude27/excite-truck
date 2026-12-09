@@ -4130,7 +4130,7 @@ extern "C" void fn_80143214(void) {
 
 extern "C" void constructPathFollower(void *);
 extern "C" void fn_80135D60(void *, s32);
-extern "C" s32 fn_80156A40(void);
+extern "C" s32 getSceneCallbackSingleton(void);
 extern "C" void fn_801B8048(void *, void *, void *, f32, f32);
 extern "C" void fn_8013530C(void *, s32, f32, f32, f32);
 extern "C" f32 lbl_805614A4;
@@ -4146,7 +4146,7 @@ extern "C" s32 fn_80143218(s32 arg0, u8 *arg1) {
     f32 scaledX, scaledY, scaledZ;
 
     constructPathFollower(transformCtx);
-    fn_80135D60(transformCtx, ((TObjC *)fn_80156A40())->vC(0));
+    fn_80135D60(transformCtx, ((TObjC *)getSceneCallbackSingleton())->vC(0));
     u8 *linked = *(u8 **)(transformCtx + 0x2C);
     fn_801B8048(arg1, transformCtx, linked, lbl_805614A4,
                 (*(f32 *)(linked + 8) - lbl_805615A0) - lbl_805615A4);

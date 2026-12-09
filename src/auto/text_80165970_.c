@@ -741,7 +741,7 @@ extern float sCurrentGameTime;
 extern float fn_801429D0(float, float);
 extern float fn_8014C8B4(float, float, float, float, float);
 extern float fn_8014C8F8(float, float);
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern void fn_801662FC(void);
 extern float fn_80166DD4(void *);
 extern void fn_80166E54(void *);
@@ -849,11 +849,11 @@ extern "C" void fn_80166A24(void)
       {
         if (active)
         {
-          ((Dummy8016707C *) fn_80156A40())->v5(*((int *) temp_r31), 1);
+          ((Dummy8016707C *) getSceneCallbackSingleton())->v5(*((int *) temp_r31), 1);
         }
         else
         {
-          ((Dummy8016707C *) fn_80156A40())->v5(*((int *) temp_r31), 0);
+          ((Dummy8016707C *) getSceneCallbackSingleton())->v5(*((int *) temp_r31), 0);
         }
         ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x20), lbl_805618EC, lbl_805618E0);
       }

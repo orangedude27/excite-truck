@@ -18,7 +18,7 @@ extern float lbl_80560444, lbl_80560448, lbl_8056044C;
 extern float getPictureWidth(void *, int);
 extern void drawArtPictureRotated(void *, int, unsigned int, float, float, float, float, float, float);
 extern void drawPictureScaled(void *, int, int, float, float, float, float, float);
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern float lbl_80560418;
 extern float lbl_8056041C;
 extern void fn_80019BBC(void);
@@ -857,7 +857,7 @@ extern "C" int fn_8001B754(float arg0) {
     };
     int i = 0;
     int result;
-    while ((result = ((Callback *)fn_80156A40())->invoke(i)) != 0) {
+    while ((result = ((Callback *)getSceneCallbackSingleton())->invoke(i)) != 0) {
         fn_8001B478(result, arg0);
         i++;
     }
@@ -963,6 +963,6 @@ void bakeTrackMarkerTexture(void *obj) {
 #pragma small_data on
 extern float lbl_80560418;
 extern float lbl_8056041C;
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern double cos(double);
 extern double sin(double);

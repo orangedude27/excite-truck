@@ -1029,7 +1029,7 @@ void fn_802BA004(void) {
 extern "C" int KERNEL_GetTimeMs(void *);
 extern "C" void constructPathFollower(void *);
 extern "C" void fn_80135D60(void *, void *);
-extern "C" void *fn_80156A40(void);
+extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void *acquireRoadRecord(int);
 extern "C" void *fn_80138B4C(void *, void *);
 extern "C" void *acquireRenderEntry(int, void *);
@@ -1046,7 +1046,7 @@ extern "C" double lbl_80564CD0;
 extern "C" float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
 extern void constructPathFollower(void *);
 extern void fn_80135D60(void *, void *);
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern void *acquireRoadRecord(int);
 extern void *fn_80138B4C(void *, void *);
 extern void *acquireRenderEntry(int, void *);
@@ -1176,7 +1176,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
 
     ScopedTimer timer(lbl_8034A9C0);
     if (arg0 == 0) {
-        arg0 = ((Dummy *)fn_80156A40())->v1(0);
+        arg0 = ((Dummy *)getSceneCallbackSingleton())->v1(0);
     }
     Follower follower;
     fn_80135D60(&follower, arg0);
@@ -1256,7 +1256,7 @@ extern "C" void fn_802BA348(void) {
     s.data = s.buf;
     s.cap = 4;
     s.count = 0;
-    first = ((Dummy *)fn_80156A40())->v1(0);
+    first = ((Dummy *)getSceneCallbackSingleton())->v1(0);
     cur = first;
     for (i = 0; s.count + 1 <= s.cap && i < 3;) {
         if (cur != 0) {
@@ -1265,7 +1265,7 @@ extern "C" void fn_802BA348(void) {
             dp[(int)n] = cur;
         }
         i++;
-        cur = ((Dummy *)fn_80156A40())->v1(i);
+        cur = ((Dummy *)getSceneCallbackSingleton())->v1(i);
         if (cur == first || cur == 0) break;
     }
     total = 0;

@@ -93,7 +93,7 @@ void fn_80135390(Unk_80135278 *);
 void fn_801355C0(void *, s32, s32, void *, s32);
 s32 fn_801357A4();
 
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 
 typedef struct {
     float unk_0;
@@ -635,7 +635,7 @@ extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
     s->sampleCount = 0;
     s->sampleBuf = 0;
     if (resource == 0) {
-        LineSampler *sys = (LineSampler *)fn_80156A40();
+        LineSampler *sys = (LineSampler *)getSceneCallbackSingleton();
         resource = sys->getRes(0);
     }
     if (s->setRes(resource) != 0) {
@@ -1071,7 +1071,7 @@ void fn_80136714(void *obj) {
     *(float *)((char *)obj + 0x3C) = -x;
 }
 
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 
 typedef struct {
     void *unk_0;
@@ -1090,7 +1090,7 @@ extern "C" float getPathProgress(void) {
     public:
         virtual void *getEntry(s32 index);
     };
-    CourseTracker *tracker = (CourseTracker *)fn_80156A40();
+    CourseTracker *tracker = (CourseTracker *)getSceneCallbackSingleton();
     void *entry = tracker->getEntry(0);
     return *(float *)((char *)entry + 8);
 }

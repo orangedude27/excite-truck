@@ -377,7 +377,7 @@ extern float lbl_8055FA18;
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern s32 fn_80128678(void);
 extern s32 fn_80128684(void);
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern s32 fn_802A7BDC(s32, s32);
 extern void fn_802BBEE4(void);
 extern void fn_802C21C0(void);
@@ -398,7 +398,7 @@ extern "C" void fn_802B5F24(s32 arg0) {
     fn_80128684();
     count = 0;
     do {
-        source = (V *)fn_80156A40();
+        source = (V *)getSceneCallbackSingleton();
         item = source->b(0);
         if (item == 0)
             break;

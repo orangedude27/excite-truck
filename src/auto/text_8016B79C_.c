@@ -2704,7 +2704,7 @@ extern "C" void constructPathFollower(void *);
 extern "C" void fn_8013530C(void *, int, float, float, float);
 extern "C" void fn_801355C0(void *, void *, int, void *, int);
 extern "C" int fn_80135D60(void *, int);
-extern "C" void *fn_80156A40(void);
+extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void setupGroundCameraFrame(void *, float *, float *);
 extern "C" char lbl_80330E04[];
 extern "C" float lbl_80561A10;
@@ -2840,7 +2840,7 @@ s.f30 = nx;
 s.f34 = s.f34 * inv;
 if (((Obj *)obj)->test(lbl_80330E04, 1, nx, inv, sqf) != 0) {
 constructPathFollower(s.query);
-fn_80135D60(s.query, ((Helper *)fn_80156A40())->h1(0));
+fn_80135D60(s.query, ((Helper *)getSceneCallbackSingleton())->h1(0));
 {
 *(void **)s.stk50 = 0;
 *(int *)(s.stk50 + 8) = 0x2710;

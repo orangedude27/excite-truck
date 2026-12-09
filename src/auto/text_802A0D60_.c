@@ -207,7 +207,7 @@ void fn_802A1584(void) {
     fn_802A9428();
 }
 #pragma scheduling on
-extern void *fn_80156A40(void);
+extern void *getSceneCallbackSingleton(void);
 extern void constructPathFollower(void *);
 extern s32 fn_80135D60(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
@@ -218,16 +218,16 @@ extern float lbl_805646F4;
 extern float lbl_80564700;
 extern float fn_802A0F7C(void *, void *, void *);
 #pragma cplusplus on
-extern "C" void *fn_80156A40(void);
+extern "C" void *getSceneCallbackSingleton(void);
 struct Dummy802A1120 {
     virtual void *getFirst(s32);
     virtual s32 getSecond(s32);
 };
 extern "C" inline void *fn_802A1120_getFirst(void) {
-    return ((Dummy802A1120 *)fn_80156A40())->getFirst(0);
+    return ((Dummy802A1120 *)getSceneCallbackSingleton())->getFirst(0);
 }
 extern "C" inline void *fn_802A1120_getSecond(void) {
-    return (void *)((Dummy802A1120 *)fn_80156A40())->getSecond(0);
+    return (void *)((Dummy802A1120 *)getSceneCallbackSingleton())->getSecond(0);
 }
 #pragma cplusplus reset
 #pragma paired off
@@ -261,12 +261,12 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
     register float increment;
     register float baseline;
     register float step;
-    path = ((ResourceManager *)fn_80156A40())->getPath(0);
+    path = ((ResourceManager *)getSceneCallbackSingleton())->getPath(0);
     plane = *(void **)((char *)path + 0x1C);
     outNormal[0] = *(float *)((char *)plane + 8);
     outNormal[1] = *(float *)((char *)plane + 0xC);
     constructPathFollower(tracker);
-    node = ((ResourceManager *)fn_80156A40())->getStartNode(0);
+    node = ((ResourceManager *)getSceneCallbackSingleton())->getStartNode(0);
     fn_80135D60(tracker, (s32)node);
     projection.node = 0;
     projection.max = 0x2710;
