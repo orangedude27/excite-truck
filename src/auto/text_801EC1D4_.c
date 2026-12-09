@@ -1485,8 +1485,8 @@ extern "C" void initVehicleWheels(void *car, void *vehicle) {
     checked:
         if (isFrontAxle) {
             paramSet = (ParamNode *)CAR_PARAM_SET(car);
-            wheelClass = (ParamNode *)paramSet->getGroup(CAR_GROUP_FRONT);
-            wheelClass = (ParamNode *)wheelClass->getKey(CAR_WHEEL_CLASS_KEY);
+            wheelClass = (ParamNode *)paramSet->getGroup(kParamGroupFront);
+            wheelClass = (ParamNode *)wheelClass->getKey(kWheelClassKey);
         } else {
             paramSet = (ParamNode *)CAR_PARAM_SET(car);
             wheelClass = (ParamNode *)paramSet->getGroup(CAR_GROUP_REAR);
