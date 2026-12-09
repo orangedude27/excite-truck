@@ -97,7 +97,6 @@ s32 getMenuTableEntryCount(s32 group) {
     return count;
 }
 
-#pragma scheduling invalid_target
 /* MenuTable_OffsetOfEntry: return the cumulative horizontal offset (in grid
  * cells) of a menu entry -- the sum of the `width` fields of entries 0 through
  * entryIndex-1 in the given menu-table group (see MenuTableEntry/MENU_TABLE above).
