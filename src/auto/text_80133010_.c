@@ -125,7 +125,7 @@ int fn_80133010(void) {
 extern const char lbl_8032B9FC[];
 
 extern int optionsInited, stagedEntryCount;
-extern const char lbl_8032B880[], lbl_8032B88C[];
+extern const char strOptionsFile[], lbl_8032B88C[];
 extern void* operatorNew(int, const char*);
 extern void optionsRecordCallback(long, long);
 extern void identClearedCallback(int, int);
@@ -137,7 +137,7 @@ void optionsInit(void) {
     /* Initialize the options table, load default options, and register save/load callbacks. */
     void *newTable;
     optionsInited = 1;
-    newTable = operatorNew(0x6D68, lbl_8032B880);
+    newTable = operatorNew(0x6D68, strOptionsFile);
     optionsTable = (int)newTable;
     *(int *)((char *)newTable + 4) = 0;
     stagedEntryCount = 0;
