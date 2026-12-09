@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055E890;
+extern int gDamageCarInfo;
 int fn_80128670(int);
 int operatorNewArray(int, const void *);
 void resetDamageCarInfoTable(void);
@@ -9,19 +9,19 @@ extern const char lbl_80338050[];
 #pragma scheduling invalid_target
 void fn_801CEC80(void) {
     /* Allocate the "dmg_car_info" table (eight 0x30-byte records) and reset it to the inactive state. */
-    lbl_8055E890 = operatorNewArray(0x180, lbl_80338050);
+    gDamageCarInfo = operatorNewArray(0x180, lbl_80338050);
     resetDamageCarInfoTable();
 }
 #pragma scheduling on
 void fn_801CECB4(void) {
     /* Free the "dmg_car_info" table and clear the global pointer. */
-    fn_80128670(lbl_8055E890);
-    lbl_8055E890 = 0;
+    fn_80128670(gDamageCarInfo);
+    gDamageCarInfo = 0;
 }
 
-/* Reset 8 entries of 0x30 bytes (4 sub-slots of 0xC: id, f4, f8) in lbl_8055E890 to inactive/default values. */
+/* Reset 8 entries of 0x30 bytes (4 sub-slots of 0xC: id, f4, f8) in gDamageCarInfo to inactive/default values. */
 void resetDamageCarInfoTable(void) {
-    extern int lbl_8055E890;
+    extern int gDamageCarInfo;
     extern float lbl_80562A20;
     register float zeroValue = lbl_80562A20;
     register char *entryPtr;
@@ -29,7 +29,7 @@ void resetDamageCarInfoTable(void) {
     register int inactiveId = -1;
     register int entryIndex;
     for (entryIndex = 0; entryIndex < 8; entryIndex++) {
-        entryPtr = (char *)lbl_8055E890;
+        entryPtr = (char *)gDamageCarInfo;
         entryPtr += entryOffset;
         *(int *)entryPtr = inactiveId;
         entryOffset += 0x30;
@@ -51,7 +51,7 @@ void resetDamageCarInfoTable(void) {
 #pragma scheduling 603
 void fn_801CEDDC(void)
 {
-  extern int lbl_8055E890;
+  extern int gDamageCarInfo;
   extern float lbl_80562A20;
   extern float lbl_80562A24;
   extern float lbl_80562A28;
@@ -76,7 +76,7 @@ void fn_801CEDDC(void)
   threshold = lbl_80562A2C;
   for (i = 0; i < 8; i++)
   {
-    p = ((char *) lbl_8055E890) + (i * 0x30);
+    p = ((char *) gDamageCarInfo) + (i * 0x30);
     for (j = 0; j < 4; j++)
     {
       if ((*((int *) p)) >= 0)
@@ -114,7 +114,7 @@ extern void refreshDamageCarSlots();
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Populate the 4 damage-car slots (+0x74, stride 0x18) of each 0xE0-byte record in manager
- * from the dmg_car_info table (lbl_8055E890) and the referenced car object (getRegisteredObject),
+ * from the dmg_car_info table (gDamageCarInfo) and the referenced car object (getRegisteredObject),
  * then invoke refreshDamageCarSlots. */
 void fn_801CEEC8(void *manager) {
     register float zeroFloat;
@@ -132,7 +132,7 @@ void fn_801CEEC8(void *manager) {
 outer_body:
     dstSlot = record + 0x74;
     slotIndex = 0;
-    srcSlot = (char *)lbl_8055E890 + *(int *)(record + 0x60) * 0x30;
+    srcSlot = (char *)gDamageCarInfo + *(int *)(record + 0x60) * 0x30;
     do {
         register int carOrObj;
         carOrObj = *(int *)srcSlot;
