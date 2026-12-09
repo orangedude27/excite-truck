@@ -301,7 +301,7 @@ __declspec(section ".sdata") extern char lbl_8055B170[];
 extern "C" int getPropertyFlags(void *arg0) {
     /* Query object flags/properties (vtable slot 0x30) and return a bitmask; rigid+flag is invalid. */
     int result = 0;
-    Obj_801F4ECC *object = (Obj_801F4ECC *)arg0;
+    FabricPropertyObj *object = (FabricPropertyObj *)arg0;
 
     if (object->getValue(lbl_8055B168, 0)) result |= 1;
     if (object->getValue(lbl_8033AD28, 0)) result |= 2;
