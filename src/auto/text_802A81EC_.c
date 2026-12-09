@@ -36,7 +36,7 @@ extern f32 lbl_8056492C, lbl_80564930, lbl_80564934, lbl_80564938, lbl_8056493C,
 
 extern f32 sCurrentGameTime;
 
-extern s32 lbl_804BD6C4[];
+extern s32 gModelGroupRegistry[];
 extern f32 lbl_8055F8D4;
 extern f32 lbl_8055F8D8;
 extern f32 lbl_80564954;
@@ -83,7 +83,7 @@ extern "C" void fn_802A81F0(void) {
     union { double d; float f[2]; } rb;
     char name[0x40];
     char tmp[8];
-    lbl_804BD6C4[1] = 0;
+    gModelGroupRegistry[1] = 0;
     mgr = (Mgr *)getQuietValueFile(cfg->unk0);
     if (!mgr) return;
     index = 1;
@@ -92,8 +92,8 @@ extern "C" void fn_802A81F0(void) {
     found = 0;
     while (obj) {
         if (stricmp(obj->name(), lbl_8055CC38) == 0) {
-            tbl = (int *)lbl_804BD6C4[0];
-            off = lbl_804BD6C4[1]++ << 2;
+            tbl = (int *)gModelGroupRegistry[0];
+            off = gModelGroupRegistry[1]++ << 2;
             entry = (char *)operatorNew(0x578, lbl_8055CC38);
             if (entry) {
                 *(char **)(entry + 0x28) = entry + 0x34;
@@ -169,8 +169,8 @@ void releaseAllModelGroups(void) {
     s32 suboffset;
     s32 i;
     offset = i = 0;
-    while (i < lbl_804BD6C4[1]) {
-        group = *(ModelGroup **)((u32)lbl_804BD6C4[0] + offset);
+    while (i < gModelGroupRegistry[1]) {
+        group = *(ModelGroup **)((u32)gModelGroupRegistry[0] + offset);
         if (group != 0) {
             j = 0;
             suboffset = 0;
@@ -200,7 +200,7 @@ void releaseAllModelGroups(void) {
         offset += 4;
         i++;
     }
-    *(s32 *)((u8 *)lbl_804BD6C4 + 4) = 0;
+    *(s32 *)((u8 *)gModelGroupRegistry + 4) = 0;
 }
 #pragma pop
 
@@ -236,10 +236,10 @@ void fn_802A86A4(void)
   zero = lbl_80564928;
   half = lbl_80564950;
   i = 0; offset = 0;
-  while (i < lbl_804BD6C4[1])
+  while (i < gModelGroupRegistry[1])
   {
     __repair_entry_scale = scale;
-    entry = *((u8 **) (((u32) lbl_804BD6C4[0]) + offset));
+    entry = *((u8 **) (((u32) gModelGroupRegistry[0]) + offset));
     memset(&sp, 0, 0);
     x = *((f32 *) (entry + 0x60));
     y = *((f32 *) (entry + 0x64));
@@ -312,7 +312,7 @@ void fn_802A86A4(void)
 }
 #pragma pop
 
-/* Updates the global frame delta from the current time and runs per-object and child updates for all entries in lbl_804BD6C4. */
+/* Updates the global frame delta from the current time and runs per-object and child updates for all entries in gModelGroupRegistry. */
 void fn_802A8978(void) {
     u8 *object;
     s32 childIndex;
@@ -326,8 +326,8 @@ void fn_802A8978(void) {
         lbl_8055F8D4 = lbl_80564954;
     }
     lbl_8055F8D8 = currentTime;
-    for (objectIndex = 0, objectOffset = 0; objectIndex < ((s32 *)&lbl_804BD6C4)[1]; objectOffset += 4, objectIndex++) {
-        object = *(u8 **)((u32)lbl_804BD6C4[0] + objectOffset);
+    for (objectIndex = 0, objectOffset = 0; objectIndex < ((s32 *)&gModelGroupRegistry)[1]; objectOffset += 4, objectIndex++) {
+        object = *(u8 **)((u32)gModelGroupRegistry[0] + objectOffset);
         fn_802A8A4C((s32)object, (s32)(object + 0x60));
         for (childIndex = 0; childIndex < fn_802A8A34((void *)(object + 0x6c)); childIndex++) {
             fn_802A8A4C(fn_802A8A3C((s32 *)(object + 0x6c), childIndex), (s32)object);
@@ -462,13 +462,13 @@ void fn_802A8DE8(void) {
 
     fy = lbl_80564928;
     fx = lbl_8056494C;
-    table = (s32 *)&lbl_804BD6C4;
+    table = (s32 *)&gModelGroupRegistry;
     i = 0;
     offset = 0;
     while (i < table[1]) {
         j = 0;
         vec = (u8 *)0;
-        entry = *(void **)((u32)lbl_804BD6C4[0] + offset);
+        entry = *(void **)((u32)gModelGroupRegistry[0] + offset);
         while (j < *(s32 *)((u8 *)entry + 0x70)) {
             f32 *src = (f32 *)(*(u32 *)((u8 *)entry + 0x6C) + (u32)vec);
             vecData[3] = src[0];
