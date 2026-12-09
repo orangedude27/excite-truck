@@ -20,7 +20,7 @@ __declspec(section ".sdata") extern char lbl_8055D168[];
 extern int fn_801186B8(void *);
 extern void BinkMgr_AdvanceFrame(void *);
 extern void videoRingFlushSlot(void *);
-extern void fn_802E27B8(void *);
+extern void advanceVideoRing(void *);
 extern u8 HomeMenu_isActive(void);
 extern char bmovieMsgHasError[], lbl_8034CBF8[];
 extern void Abend_Log(const char *, ...);
@@ -1119,7 +1119,7 @@ void fn_802E12DC(void) {
     if (movie->binkHandle == 0)
         VideoObject_OpenMovie(movie);
     if (movie->binkHandle != 0) {
-        fn_802E27B8(movie->videoRing);
+        advanceVideoRing(movie->videoRing);
         fn_801186B8((void *)movie->binkHandle);
         nowMs = ((s32 (*)(void))KERNEL_GetTimeMs)();
         if (nowMs - movie->frameTimerMs > 0x96) {
