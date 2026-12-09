@@ -1793,7 +1793,7 @@ extern "C" void fn_8021ACC0(void *widget, s32 value) {
 }
 #pragma scheduling on
 #pragma pop
-extern "C" f32 lbl_805634EC;
+extern "C" f32 twoScalar;
 
 // View of the animated widget class fn_8021AE18 belongs to: +0x248 counts down
 // to the next update and +0x24C is how long one update step lasts (the
@@ -1839,7 +1839,7 @@ extern "C" void fn_8021AE18(AnimClock_8021AE18 *clock) {
         clock->time = time;
         if (time < zero) {
             one = oneScalar;
-            two = lbl_805634EC;
+            two = twoScalar;
             s32 catchUps = 10;
             goto loop_test;
         loop_body:
@@ -6549,7 +6549,7 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
   temp_f30 = *((f32 *) (((u8 *) arg0) + 0x408));
   temp_f29 = temp_f30;
   var_r28 = 0;
-  temp_f27 = lbl_805634EC;
+  temp_f27 = twoScalar;
   temp_f28 = floatHalf;
   temp_f31 = lbl_805634F4 - ((f32) (*((s32 *) (((u8 *) arg0) + 8))));
   scratch[0] = 0x43300000;
@@ -6598,14 +6598,14 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
   scratch[3] = fn_80232B70(*((s32 *) (((u8 *) arg0) + 0x3FC))) ^ 0x80000000;
   temp_f6 = (*((f32 *) (((u8 *) arg0) + 0x404))) * ((f32) ((*((f64 *) (&scratch[2]))) - lbl_805634B8));
   temp_f28_2 = (*((f32 *) (((u8 *) arg0) + 0x400))) + (*((f32 *) (temp_r30_2 + 0x2F4)));
-  temp_f27_2 = lbl_805634EC + temp_f6;
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96646464, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, lbl_805634EC + temp_f30_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, (temp_f30_2 + temp_f28_2) - lbl_805634EC, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  temp_f27_2 = twoScalar + temp_f6;
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96646464, temp_f30_2, temp_f31 - twoScalar, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - twoScalar, twoScalar + temp_f30_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - twoScalar, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - twoScalar, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, (temp_f30_2 + temp_f28_2) - twoScalar, temp_f31 - twoScalar, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
   drawTextLine((char *) (*((s32 *) (((u8 *) arg0) + ((var_r28 * 4) + 0x244)))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
-  drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, lbl_805634EC + temp_f29, temp_f31 - lbl_805634EC, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
+  drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, twoScalar + temp_f29, temp_f31 - twoScalar, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
 }
 #pragma pop
 extern "C" void fn_802235B4(void *arg0) {
@@ -7977,11 +7977,11 @@ extern "C" void fn_80225B6C(void *arg0)
 
     posTab[0] = centerY + lbl_80563534 * rowHeight;
     posTab[1] = centerY + lbl_80563514 * rowHeight;
-    posTab[2] = centerY + lbl_805634EC * rowHeight;
+    posTab[2] = centerY + twoScalar * rowHeight;
     posTab[3] = centerY + rowHeight;
     posTab[4] = centerY;
     posTab[5] = centerY - rowHeight;
-    posTab[6] = centerY - lbl_805634EC * rowHeight;
+    posTab[6] = centerY - twoScalar * rowHeight;
     posTab[7] = centerY - lbl_80563514 * rowHeight;
     posTab[8] = centerY - lbl_80563534 * rowHeight;
 
@@ -8004,7 +8004,7 @@ extern "C" void fn_80225B6C(void *arg0)
     }
     {
         f32 v = oneScalar;
-        f32 t = ((f32)list->drawRows - lbl_805634EC) / v;
+        f32 t = ((f32)list->drawRows - twoScalar) / v;
         v = (v < t) ? v : t;
         v = (v > zeroScalar) ? v : zeroScalar;
         alphaTab[1] = zeroScalar + v * lbl_80563504;
@@ -8039,7 +8039,7 @@ extern "C" void fn_80225B6C(void *arg0)
     }
     {
         f32 v = oneScalar;
-        f32 t = ((f32)list->drawRows - lbl_805634EC) / v;
+        f32 t = ((f32)list->drawRows - twoScalar) / v;
         v = (v < t) ? v : t;
         v = (v > zeroScalar) ? v : zeroScalar;
         alphaTab[7] = zeroScalar + v * lbl_80563504;
@@ -8837,11 +8837,11 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
                     frame = 6;
             }
         }
-        drawPicture(imageSet, 0, x - lbl_805634EC, lbl_805634EC + y, zeroScalar);
-        drawPicture(imageSet, 1, (lbl_805634EC + (x + width)) - getPictureWidth(imageSet, 1), lbl_805634EC + y, zeroScalar);
-        drawPicture(imageSet, 2, x - lbl_805634EC, ((y - height) - lbl_805634EC) + getPictureHeight(imageSet, 2), zeroScalar);
-        y = ((y - height) - lbl_805634EC) + getPictureHeight(imageSet, 3);
-        drawPicture(imageSet, 3, (lbl_805634EC + (x + width)) - getPictureWidth(imageSet, 3), y, zeroScalar);
+        drawPicture(imageSet, 0, x - twoScalar, twoScalar + y, zeroScalar);
+        drawPicture(imageSet, 1, (twoScalar + (x + width)) - getPictureWidth(imageSet, 1), twoScalar + y, zeroScalar);
+        drawPicture(imageSet, 2, x - twoScalar, ((y - height) - twoScalar) + getPictureHeight(imageSet, 2), zeroScalar);
+        y = ((y - height) - twoScalar) + getPictureHeight(imageSet, 3);
+        drawPicture(imageSet, 3, (twoScalar + (x + width)) - getPictureWidth(imageSet, 3), y, zeroScalar);
     }
 }
 
@@ -8962,7 +8962,7 @@ extern "C" s32 fn_8022DD80(s32);
 extern "C" s32 fn_8022DD88(s32);
 extern "C" s32 fn_8022DD90(s32, s32);
 extern "C" void fn_80227880(s32, f32, f32, f32, f32);
-extern f32 lbl_805634EC;
+extern f32 twoScalar;
 extern f32 lbl_80563564;
 extern f32 lbl_80563568;
 extern f32 lbl_8056356C;
