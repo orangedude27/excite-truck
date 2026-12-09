@@ -81,7 +81,7 @@ void fn_802A5C1C();
 void fn_802A59E0(void);
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
-void fn_802A7680(s32);
+void scatterWeatherParticles(s32);
 extern s32 lbl_8055F894, lbl_8055F898, lbl_8055F89C;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
 s32 fn_802C6CF8(void);
@@ -751,12 +751,12 @@ check:
 }
 
 void fn_802A59E0(void) {
-    /* Call fn_802A7680 for each registered object handle in lbl_804BCFA8 (count lbl_8055F890). */
+    /* Call scatterWeatherParticles for each registered object handle in lbl_804BCFA8 (count lbl_8055F890). */
     s32 *objectSlot = lbl_804BCFA8;
     s32 index = 0;
     goto check;
 loop:
-    fn_802A7680(*objectSlot);
+    scatterWeatherParticles(*objectSlot);
     objectSlot++;
     index++;
 check:
@@ -1784,7 +1784,7 @@ void *fn_802A7614(void *obj, s32 doDelete) {
 extern f32 lbl_80564858, lbl_805648C8;
 #pragma push
 #pragma scheduling 603
-void fn_802A7680(s32 arg0)
+void scatterWeatherParticles(s32 arg0)
 {
   u8 *object = (u8 *) arg0;
   f32 amplitude = 0.7f;
