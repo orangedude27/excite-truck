@@ -281,7 +281,7 @@ void fn_8023DA2C(long section, void *key, char value, long isSet) {
 
 extern char *fn_8023DCCC(char *);
 #pragma use_lmw_stmw off
-void applyControlDefaults(void *context, int skipLookup, int flag) {
+/* Restore the default control bindings on an options object: for each control in the info table, keep the player's current binding unless it is unset, then apply the fixed extra settings and store the force-feedback flag. */ void applyControlDefaults(void *options, int forceDefault, int enableForceFeedback) {
     /* Applies name/value entries from two tables into a target object, then finalizes a field. */
     typedef struct { int unk0; char *name; } Entry;
     struct StackLocals { int sp8; int spC; char pad[4]; char sp14; };
@@ -293,16 +293,16 @@ void applyControlDefaults(void *context, int skipLookup, int flag) {
     int secondIndex;
     void *foundEntry;
 
-    locals.spC = (int)context;
+    locals.spC = (int)options;
     locals.sp14 = (char)zero;
-    targetBase = (char *)context + 8;
+    targetBase = (char *)options + 8;
     entry = (Entry *)gControlInfoTable;
     index = 0;
     do {
         foundEntry = fn_8023DCCC(entry->name);
         if (foundEntry != 0) {
             locals.sp8 = zero;
-            if (skipLookup == 0)
+            if (forceDefault == 0)
                 fn_801A7974((const char *)&locals.sp8, (int)entry->name, (int)targetBase);
             if (locals.sp8 == 0)
                 setStringOption((int)targetBase, (int)entry->name, *(void **)((char *)foundEntry + 4));
@@ -321,7 +321,7 @@ void applyControlDefaults(void *context, int skipLookup, int flag) {
         entry++;
     } while (secondIndex < 8);
 
-    fn_8023DA2C((long)targetBase, lbl_80341B8C, 1, flag);
+    fn_8023DA2C((long)targetBase, lbl_80341B8C, 1, enableForceFeedback);
 }
 #pragma use_lmw_stmw on
 
