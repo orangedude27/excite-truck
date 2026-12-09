@@ -699,7 +699,7 @@ extern void boundedSprintf(char *, s32, const char *, ...);
 extern s32 RegisterTextureByName(const char *, s32);
 extern s32 fn_802CAE98(s32, const char *);
 extern s32 TextureSlot_setModes(s32, s32, s32);
-extern s32 fn_802CB128(s32, s32, s32, s32);
+extern s32 createRenderTargetTexture(s32, s32, s32, s32);
 extern const char lbl_8033BA88[];
 extern u8 lbl_8055ED08;
 #pragma push
@@ -737,7 +737,7 @@ void fn_80203C50(unsigned int arg0)
     }
   }
 
-  resource = fn_802CB128(0x100, 0x100, 0, 1);
+  resource = createRenderTargetTexture(0x100, 0x100, 0, 1);
   lbl_8055ECFC = resource;
   fn_802CAE98(resource, first);
   fn_802CAE98(lbl_8055ED00, base + 0x3C);

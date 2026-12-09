@@ -6,7 +6,7 @@ extern int lbl_8055FAFC;
 extern void *lbl_8055FB00;
 extern float lbl_80564DA8;
 extern void *operatorNew(int, const char *);
-extern int fn_802CB128(int, int, int, int);
+extern int createRenderTargetTexture(int, int, int, int);
 extern char lbl_8055CF84[4];
 extern int GetRacerCount(void);
 extern double atan(double), fn_8002EF30(float);
@@ -577,7 +577,7 @@ void *initWaterEnvMap(void *self) {
     void *envPath;
 
     ((struct WaterEnvMap *)self)->vtable = lbl_8034AE40;
-    ((struct WaterEnvMap *)self)->target = fn_802CB128(0x100, 0x100, 0, 0);
+    ((struct WaterEnvMap *)self)->target = createRenderTargetTexture(0x100, 0x100, 0, 0);
     worldPath = fileNames + 0xFC; /* "worldmodel.mod" */
     if (fn_8012C33C(worldPath) != 0) {
         ((struct WaterEnvMap *)self)->worldModel = fn_802C6FC0((int)worldPath, 0, 0);
@@ -606,7 +606,7 @@ void *initWaterEnvMap(void *self) {
             mtxPtr = table + 0x1C;
             i = 0;
             do { /* one render target and identity model matrix per cube face */
-                *targetPtr = fn_802CB128(0x100, 0x100, 0, 0x60);
+                *targetPtr = createRenderTargetTexture(0x100, 0x100, 0, 0x60);
                 i += 1;
                 (*(float *)((char *)(mtxPtr) + (0))) = oneConst;
                 targetPtr += 1;

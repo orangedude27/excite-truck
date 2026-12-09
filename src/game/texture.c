@@ -890,7 +890,7 @@ extern int fn_802CB2FC(int, int, int, unsigned char, unsigned short, unsigned ch
 #pragma push
 #pragma opt_propagation off
 /* Allocate and initialize a render-target texture slot ("rtarg") and return its slot index. */
-int fn_802CB128(int width, int height, int unused, int flagsMask) {
+int createRenderTargetTexture(int width, int height, int unused, int flagsMask) {
 #define rtargName       lbl_8055D05C
 #define rtTexName       lbl_8055D064
 #define nextTexId       lbl_8055FCAA

@@ -41,7 +41,7 @@ extern void findDecalTrackCrossing(void*, float*);
 extern int fn_8012C33C(void*);
 extern void* getValueFile(void*);
 extern void releaseValueFile(void*);
-extern int fn_802CB128(int, int, int, int);
+extern int createRenderTargetTexture(int, int, int, int);
 extern void* RegisterTextureByName(void*, int);
 extern void DrawList_beginFrame(void);
 extern void DrawList_shutdown(void);
@@ -163,7 +163,7 @@ extern "C" void* fn_80019C68(int arg0) {
  *(float*)(p+64)=((Res*)node)->def(base+88,lbl_80560424);
  }
  releaseValueFile(resource);
- *(int*)(p+4)=fn_802CB128((int)*(float*)(p+28),(int)*(float*)(p+28),0,0x21);
+ *(int*)(p+4)=createRenderTargetTexture((int)*(float*)(p+28),(int)*(float*)(p+28),0,0x21);
  *(int*)(p+12)=(int)RegisterTextureByName(base+100,0);
  *(int*)(p+8)=(int)RegisterTextureByName(base+112,0);
  DrawList_beginFrame(); bakeTrackMarkerTexture(p); DrawList_shutdown();
@@ -888,7 +888,7 @@ extern void findDecalTrackCrossing(void*, float*);
 extern int fn_8012C33C(void*);
 extern void* getValueFile(void*);
 extern void releaseValueFile(void*);
-extern int fn_802CB128(int, int, int, int);
+extern int createRenderTargetTexture(int, int, int, int);
 extern void* RegisterTextureByName(void*, int);
 extern void DrawList_beginFrame(void);
 extern void DrawList_shutdown(void);
