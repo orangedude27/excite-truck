@@ -723,7 +723,7 @@ void *fn_801C0180(void *self, int deleteFlag) {
 }
 
 /* Initializes an object (arg0) with setup params from arg1, sets default transform/volume fields, creates a "panelvol" subobject, attaches it, and clears a flag at 0x1E8. */
-void initPanelVolume(void *obj, int *param) {
+/* Constructor: base-constructs self from config, sets default transform/volume floats, allocates a "panelvol" node, initializes it as a RAGD-tagged volume via fn_801A25F8, appends it to self's child list and clears the flag at +0x1E8. */ void initPanelVolume(void *obj, int *param) {
     struct Setup {
         int value;
         int size;
