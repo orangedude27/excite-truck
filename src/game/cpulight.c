@@ -647,7 +647,6 @@ extern void GXSetTevColor();
 #define CpuLight_AlphaScale lbl_80565040 /* 255.0f */
 #define CpuLight_RoundHalf lbl_80565044  /* 0.5f */
 #define CpuLight_Zero lbl_80565048       /* 0.0f */
-#define CpuLight_CachedTevAlpha gCpuLightCachedTevAlpha
 /* Float 5 of the global cpu-light parameter block lbl_804DB068 (the same falloff
  * scale the surf shading uses): current light strength in 0..1. */
 #define CpuLight_FadeScale (((float *)lbl_804DB068)[5])
