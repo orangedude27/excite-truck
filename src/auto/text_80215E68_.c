@@ -21,7 +21,7 @@ extern u32 lbl_8055EF8C;
 extern void (*lbl_8055EF90)(void);
 extern u8 lbl_8055EF70;
 extern u8 lbl_8055F024;
-extern u32 lbl_804908C8[16];
+extern u32 sWindowGroupTable[16];
 extern s32 DrawList_beginFrame(void);
 extern s32 fn_80216244(void);
 extern s32 sScreenWidth, sScreenHeight;
@@ -266,7 +266,7 @@ void fn_802161CC(s32 includePrimary) {
      * primary group unless includePrimary is set and skipping empty slots. */
     s32 slot;
     for (slot = 0; slot < 16; slot++) {
-        void *group = ((void **)lbl_804908C8)[slot];
+        void *group = ((void **)sWindowGroupTable)[slot];
         if (group != 0 && (includePrimary != 0 || group != sPrimaryGroup)) {
             updateGroup(group);
         }
@@ -293,7 +293,7 @@ s32 fn_80216244(void)
   f64 d;
   u32 raw;
   void (*callback)(void);
-  p = lbl_804908C8;
+  p = sWindowGroupTable;
   for (i = 0; i < 16; i++, p++)
   {
     if ((*p) != 0)
@@ -313,7 +313,7 @@ s32 fn_80216244(void)
   setSavedFadeColor(0xFF0000FF);
   DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
   HomeMenu_applySavedFade(2);
-  p = lbl_804908C8;
+  p = sWindowGroupTable;
   for (i = 0; i < 16; i++, p++)
   {
     if ((*p) != 0)
@@ -424,7 +424,7 @@ void fn_80216710(void) {
     int index;
     sPrimaryUiGroup = 0;
     for (index = 0; index < 16; index++) {
-        lbl_804908C8[index] = 0;
+        sWindowGroupTable[index] = 0;
     }
     lbl_8055EF7C = 0;
     lbl_8055EF8C = 0;
@@ -442,7 +442,7 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Allocate and initialize a 0xDE8-byte widget/window object, register it in
- * the 16-entry window table (lbl_804908C8), or report if the table is full. */
+ * the 16-entry window table (sWindowGroupTable), or report if the table is full. */
 void *createWidgetWindow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     const char *name = (const char *)lbl_8033D7A4;
     void *result = operatorNew(0xDE8, name);
@@ -450,8 +450,8 @@ void *createWidgetWindow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     if (result != 0)
         result = UiGroup_Init(result, arg0, arg1, arg2, arg3, arg4, arg5);
     for (i = 0; i < 16; i++) {
-        if (lbl_804908C8[i] == 0) {
-            lbl_804908C8[i] = (u32)result;
+        if (sWindowGroupTable[i] == 0) {
+            sWindowGroupTable[i] = (u32)result;
             return result;
         }
     }
@@ -463,10 +463,10 @@ void *createWidgetWindow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 void fn_8021683C(u32 windowPtr) {
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < 16; slotIndex++) {
-        u32 value = lbl_804908C8[slotIndex];
+        u32 value = sWindowGroupTable[slotIndex];
         if (value == windowPtr) {
             ((void (*)(u32, s32))destroyUiGroup)(windowPtr, 1);
-            lbl_804908C8[slotIndex] = 0;
+            sWindowGroupTable[slotIndex] = 0;
             return;
         }
     }
