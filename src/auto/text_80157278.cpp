@@ -3662,38 +3662,41 @@ extern "C" s32 fn_8015CE48(void) {
 
 extern "C" s32 fn_80009C84(void);
 extern "C" void fn_80206750(void*, s32, s32);
-extern "C" void resetBonusTracker(Unk801577F0* arg0) {
-    /* Clear every 0x38-byte score record and the counters on this bonus tracker, refresh it via v31, flag its linked object, then reconfigure it with a mode from fn_80009C84(). */
-    f32 entryValue = 0.0f;
-    s32 entryIndex = 0;
-    s32 entryOffset = 0;
-    s32 zeroWord = 0;
-    for (; entryIndex < arg0->mCount; entryIndex++) {
-        *(s32*)(arg0->mData + entryOffset) = zeroWord;
-        *(s32*)(arg0->mData + entryOffset + 4) = zeroWord;
-        *(s32*)(arg0->mData + entryOffset + 8) = zeroWord;
-        *(f32*)(arg0->mData + entryOffset + 0xC) = entryValue;
-        entryOffset += 0x38;
+extern "C" void resetBonusTracker(Unk801577F0* tracker) {
+    /* Reset a bonus tracker: clear the counters and value of every 0x38-byte score
+     * record, zero the timer/multiplier counters (keeping one multiplier step),
+     * refresh the tracker through v31, flag its linked object, and re-select the
+     * linked sound's aux group from whether a scene is running. */
+    f32 value = 0.0f;
+    s32 index = 0;
+    s32 offset = 0;
+    s32 zeroInt = 0;
+    for (; index < tracker->mCount; index++) {
+        *(s32*)(tracker->mData + offset) = zeroInt;
+        *(s32*)(tracker->mData + offset + 4) = zeroInt;
+        *(s32*)(tracker->mData + offset + 8) = zeroInt;
+        *(f32*)(tracker->mData + offset + 0xC) = value;
+        offset += 0x38;
     }
-    f32 resetValue = 0.0f;
-    entryValue = 1.0f;
-    arg0->m264 = 0;
-    arg0->m260 = 0;
-    arg0->m254 = resetValue;
-    arg0->m25c = entryValue;
-    arg0->v31();
-    void* target = *(void**)((u8*)arg0 + 0x278);
-    arg0->m26c = 0;
-    *(s32*)((u8*)arg0 + 0x270) = 0;
-    if (target != 0) {
-        *(u8*)((u8*)target + 0x4A) = 1;
-        *(u8*)((u8*)target + 0x4C) = 0;
+    f32 zeroTime = 0.0f;
+    value = 1.0f;
+    tracker->m264 = 0;
+    tracker->m260 = 0;
+    tracker->m254 = zeroTime;
+    tracker->m25c = value;
+    tracker->v31();
+    void* linkedObject = *(void**)((u8*)tracker + 0x278);
+    tracker->m26c = 0;
+    *(s32*)((u8*)tracker + 0x270) = 0;
+    if (linkedObject != 0) {
+        *(u8*)((u8*)linkedObject + 0x4A) = 1;
+        *(u8*)((u8*)linkedObject + 0x4C) = 0;
     }
-    s32 result = fn_80009C84();
-    s32 mode = 2;
-    if (result != 0) mode = 0;
-    if (*(void**)((u8*)arg0 + 0x278) != 0)
-        fn_80206750(*(void**)((u8*)arg0 + 0x278), *(s32*)((u8*)arg0 + 0x274), mode);
+    s32 sceneActive = fn_80009C84();
+    s32 auxGroup = 2;
+    if (sceneActive != 0) auxGroup = 0;
+    if (*(void**)((u8*)tracker + 0x278) != 0)
+        fn_80206750(*(void**)((u8*)tracker + 0x278), *(s32*)((u8*)tracker + 0x274), auxGroup);
 }
 
 // The dash bonus tracker.  Like the other bonus trackers it owns a table of
