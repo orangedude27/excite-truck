@@ -21718,9 +21718,9 @@ extern "C" void remoteSpkRetrySpeakerOn(void) {
  * Any other status, a controller that is not there or an error there is no
  * point retrying, leaves the slot alone.
  */
-extern "C" void remoteSpkSpeakerCommandCallback(s32 slot, s32 status) {
-    u8 *spk = (u8 *)pRmtSpk;
-    if (spk == 0) {
+/* WPAD speaker command result callback for one slot: on success start streaming and queue the play command, on busy rearm the slot's retry alarm. */ extern "C" void remoteSpkSpeakerCommandCallback(s32 slot, s32 status) {
+    u8 *remoteSpk = (u8 *)pRmtSpk;
+    if (remoteSpk == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E960, 0xA3 /* HBMRemoteSpk.cpp */, lbl_8031E9A0);
     }
     if (status == WPAD_ERR_NO_CONTROLLER)
@@ -21734,20 +21734,20 @@ play:
     if (status >= 1) /* WPAD answers no status above OK */
         goto done;
     {
-        u8 *entry = spk + slot * RMTSPK_SLOT_SIZE;
-        RMTSPK_SLOT_STREAMING(entry) = 1;
+        u8 *slotEntry = remoteSpk + slot * RMTSPK_SLOT_SIZE;
+        RMTSPK_SLOT_STREAMING(slotEntry) = 1;
         fn_80060CC0((void *)slot, WPAD_SPEAKER_PLAY, (u32)&RemoteSpk_handleAction);
     }
     goto done;
 rearm:
     {
-        void *alarm = spk + slot * RMTSPK_SLOT_SIZE;
-        OSSetAlarmUserData((OSAlarm *)alarm, (void *)slot);
-        OSCancelAlarm((OSAlarm *)alarm);
-        u32 ticks = *(volatile u32 *)0x800000F8;
-        u32 delay = ((ticks >> 2) / 1000U) * 0x32U;
+        void *slotAlarm = remoteSpk + slot * RMTSPK_SLOT_SIZE;
+        OSSetAlarmUserData((OSAlarm *)slotAlarm, (void *)slot);
+        OSCancelAlarm((OSAlarm *)slotAlarm);
+        u32 busClock = *(volatile u32 *)0x800000F8;
+        u32 delay = ((busClock >> 2) / 1000U) * 0x32U;
         ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(
-            (OSAlarm *)alarm, 0x10624DD3, 0, delay, (OSAlarmHandler)remoteSpkRetrySpeakerOn);
+            (OSAlarm *)slotAlarm, 0x10624DD3, 0, delay, (OSAlarmHandler)remoteSpkRetrySpeakerOn);
     }
 done:
     return;
