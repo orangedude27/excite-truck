@@ -1028,7 +1028,9 @@ extern void uiNodeSetContext(void *, void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void applyUiAnimeTracks(void *arg0, float value) {
+/* Sample a UI anime track set at normalized progress (clamped to [0,1]) and write each
+ * track's interpolated position/scale/z into the UI window's per-node context slot. */
+void applyUiAnimeTracks(void *animSet, float progress) {
     struct Pos {float x,y;};
     union Pair { double d; struct Pos p; };
     struct Key { float time, scale, z; struct Pos pos; };
@@ -1038,16 +1040,16 @@ void applyUiAnimeTracks(void *arg0, float value) {
     register float *ap, *bp, *cp;
     register int offset;
     register int i;
-    register struct Anim *anim = arg0;
+    register struct Anim *anim = animSet;
     register void *result;
     float a[12], b[12], c[12];
     union Pair ipos;
     struct Pos pos2, pos1;
     union Pair interpolated;
     register float one, zero, time, epsilon;
-    value = s_one < value ? s_one : value;
-    value = value > s_zeroTime ? value : s_zeroTime;
-    time = anim->duration * value;
+    progress = s_one < progress ? s_one : progress;
+    progress = progress > s_zeroTime ? progress : s_zeroTime;
+    time = anim->duration * progress;
     ap=a; bp=b; cp=c;
     zero=s_zeroTime; one=s_one; epsilon=s_minKeyDelta;
     i=0; offset=0;
