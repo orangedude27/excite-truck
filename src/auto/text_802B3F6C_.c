@@ -22,7 +22,7 @@ extern float lbl_80564C48;
 extern void *operatorNewArray(int, void *);
 extern char lbl_8055CE08[];
 __declspec(section ".sdata") extern char lbl_8055CE08[];
-__declspec(section ".sdata") extern int lbl_8055F9D0[];
+__declspec(section ".sdata") extern int gSkagList[];
 extern float lbl_80564C30;
 extern float lbl_80564C40;
 extern float lbl_80564C44;
@@ -31,12 +31,12 @@ extern int fn_80129D90(int, int, int);
 extern void *constructNewArray(void (*)(void), int, int, int);
 extern void fn_802B4BD8(void);
 extern float lbl_802FAAD0[];
-extern int lbl_8055F9D0[];
+extern int gSkagList[];
 extern int fn_802B475C(void *);
 extern void *fn_802B47A0(void *, int *, void *, int, int **);
 extern int fn_802B4BC0(int, int, int);
 extern void *fn_802B4014(void *);
-#define GRID (*(int **)lbl_8055F9D0)
+#define GRID (*(int **)gSkagList)
 typedef int (*VFn)(void *, void *);
 #define VT(o, i) ((VFn)(*(void ***)(o))[i])
 
@@ -50,7 +50,7 @@ typedef struct SkagBlock_802B4BDC {
     int end;       /* +0x0C void *end: delete[]'d when the block goes away */
 } SkagBlock_802B4BDC;
 
-/* The list of those blocks that lbl_8055F9D0 points at. */
+/* The list of those blocks that gSkagList points at. */
 typedef struct SkagList_802B4BDC {
     int blocks;    /* +0x00 void **blocks: array of SkagBlock pointers */
     int count;     /* +0x04 blocks in the array */
@@ -59,7 +59,7 @@ typedef struct SkagList_802B4BDC {
 } SkagList_802B4BDC;
 
 /* Read through volatile: the game reloads the list pointer on every test. */
-#define SKAG_LIST (*(SkagList_802B4BDC * volatile *)lbl_8055F9D0)
+#define SKAG_LIST (*(SkagList_802B4BDC * volatile *)gSkagList)
 
 /* One cell of a skagbag lookup table: what is at a (x, y) point (fn_802B4BC0
  * indexes them) and how many records it holds (fn_802B4F10 checks it). */
@@ -561,15 +561,15 @@ int fn_802B4BC0(int base, int x, int y) {
  * constructNewArray (0x24-byte records); the records need no initialization. */
 void fn_802B4BD8(void) {}
 
-extern int lbl_8055F9D0[];
+extern int gSkagList[];
 extern void fn_802B4CB4(void *);
 extern void fn_802B4DC0(void *);
-__declspec(section ".sdata") extern int lbl_8055F9D0[];
+__declspec(section ".sdata") extern int gSkagList[];
 #pragma push
 #pragma scheduling invalid_target
 /* Frees everything the skagbag tables hold: first the cell objects of each of
  * the 128 lookup tables of gSkagbagTables, then every record block of the skag
- * list at lbl_8055F9D0 and the list itself. */
+ * list at gSkagList and the list itself. */
 void freeSkagbagTables(void) {
     SkagBlock_802B4BDC *block;
     int zero;
@@ -610,7 +610,7 @@ loop:
 check_count:
     if (count < SKAG_LIST->count)
         goto loop;
-    fn_802B4DC0(lbl_8055F9D0);
+    fn_802B4DC0(gSkagList);
 }
 #pragma pop
 
