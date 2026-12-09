@@ -778,9 +778,11 @@ int fn_8028967C(int arg0) {
 
 #pragma push
 #pragma scheduling invalid_target
-void createLightExhaustSmoke(void *smokeSlots) {
-    /* Create the "light exhaust" smoke effect (resource lbl_80348B24) from a
-     * stack parameter frame and store its handle at +0xA0 of the manager. */
+/* Creates the truck's "light exhaust" smoke effect: fills a particle parameter
+ * frame (0x80 particles, scale 0.2) with the bright smoke defaults and creates
+ * the effect from the resource at lbl_80348B24, storing its handle in the
+ * manager's first smoke slot (+0xA0). */
+void createLightExhaustSmoke(void *smokeManager) {
     SmokeEffectArgs frame;
     clearEffectArgs((int *)&frame.sp20);
     frame.sp24 = 0x80;
@@ -814,7 +816,7 @@ void createLightExhaustSmoke(void *smokeSlots) {
     frame.sp7C = lbl_805642B0;
     frame.sp70 = f_0_4;
     frame.sp74 = lbl_805642C8;
-    *(int *)((char *)smokeSlots + 0xa0) =
+    *(int *)((char *)smokeManager + 0xa0) =
         ((int (*)(void *, void *, int))createParticleEffect)(
             &frame.sp20, (void *)&lbl_80348B24, smokeTexName);
 }
