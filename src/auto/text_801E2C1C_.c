@@ -419,7 +419,7 @@ s32 fn_801E3534(s32 *p) {
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-void fn_801E353C(s32 transformObj, f32 angle) {
+void setTransformZRotation(s32 transformObj, f32 angle) {
     /* Give the transform object (3x3 matrix at +0x08, translation at +0x2C) a
      * pure rotation by angle about the Z axis, [c s 0; -s c 0; 0 0 1], with
      * zero translation; fn_801E35D4 installs the matrix and clears the

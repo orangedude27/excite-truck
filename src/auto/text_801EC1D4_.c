@@ -167,7 +167,7 @@ long __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448(long this_, long shouldDelete) 
     return this_;
 }
 #pragma pop
-void fn_801E353C(long, float);
+void setTransformZRotation(long, float);
 void fn_801E34E4(void *, long);
 #pragma push
 #pragma scheduling invalid_target
@@ -202,7 +202,7 @@ void applyRotationCurve(void *curve, long param) {
         x0 = *(float *)(point + 0xC);
         y0 = *(float *)(point + 0x10);
         y1 = *(float *)(nextPoint + 0x10);
-        fn_801E353C(target, -(y0 + (y1 - y0) * ((inputValue - x0) / (*(float *)(nextPoint + 0xC) - x0))));
+        setTransformZRotation(target, -(y0 + (y1 - y0) * ((inputValue - x0) / (*(float *)(nextPoint + 0xC) - x0))));
         fn_801E34E4(*(void **)curve, param);
     }
 }
@@ -1076,7 +1076,7 @@ void fn_801ED718(void *arg0)
   }
   if ((*((unsigned char *) (o + 0x3F4))) != 0)
   {
-    ((void (*)(int, void *, float)) fn_801E353C)(*((int *) (o + 0x17C)), *((void **) (o + 0x3C)), (-lbl_8055EBBC) * (*((float *) ((*((char **) (o + 0x3C))) + 0x3C))));
+    ((void (*)(int, void *, float)) setTransformZRotation)(*((int *) (o + 0x17C)), *((void **) (o + 0x3C)), (-lbl_8055EBBC) * (*((float *) ((*((char **) (o + 0x3C))) + 0x3C))));
     fn_801E34E4(*((void **) (o + 0x17C)), (long) (o + 4));
   }
 }
