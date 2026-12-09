@@ -1176,7 +1176,7 @@ s32 drIsKnownSurfFormat(void *surface) {
  * the cache is keyed by the descriptor's format byte and flag word.  A hit
  * returns the stored list offset and size; a miss records a new GX display
  * list into the shared buffer and appends it to the cache. */
-void fn_802D62FC(void *__restrict surface, s32 *outOffset, s32 *outSize) {
+void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 *outSize) {
 #define vertexFormatCache   lbl_804CA438
 #define vertexFormatCount   gVertexFormatCount
 #define vertexFormatDlStart gVertexFormatDlStart
@@ -1229,11 +1229,11 @@ void fn_802D62FC(void *__restrict surface, s32 *outOffset, s32 *outSize) {
 #pragma use_lmw_stmw off
 void fn_802D63FC(void *arg0, s32 arg1)
 {
-  extern void fn_802D62FC(void *, s32 *, s32 *);
-  extern void fn_802D657C(s32 *, s32);
+  extern void drGetVertexFormatDisplayList(void *, s32 *, s32 *);
+  extern void drRelocateSurfacePtr(s32 *, s32);
   u8 *p = (u8 *) arg0;
   register u8 *p20;
-  s32 sp1C;
+  char sp1C;
   s32 sp18;
   s32 sp14;
   s32 sp10;
@@ -1333,10 +1333,10 @@ void fn_802D63FC(void *arg0, s32 arg1)
   p[0x13] = b10;
   p[0x11] = (u8) sp18;
   p[0x12] = b11;
-  fn_802D657C((s32 *) (p + 0x20), arg1);
-  fn_802D657C((s32 *) ((p + 0x20) + 4), arg1);
-  fn_802D657C((s32 *) (p20 + 8), arg1);
-  fn_802D62FC(arg0, (s32 *) (p + 0x10), (s32 *) (&sp8));
+  drRelocateSurfacePtr((s32 *) (p + 0x20), arg1);
+  drRelocateSurfacePtr((s32 *) ((p + 0x20) + 4), arg1);
+  drRelocateSurfacePtr((s32 *) (p20 + 8), arg1);
+  drGetVertexFormatDisplayList(arg0, (s32 *) (p + 0x10), (s32 *) (&sp8));
   sp8 = sp8 >> 5U;
   p[0x0B] = (u8) sp8;
 }
