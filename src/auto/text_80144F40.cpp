@@ -33,7 +33,7 @@ extern "C" void fn_80145D8C(void *);
 extern "C" f32 lbl_805615D0;
 extern "C" s32 fn_801450A0(u32, u32, f32);
 extern "C" void fn_80147DC0(void *, s32, s32, f32);
-extern "C" void fn_801476D8(void *, s32, s32);
+extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" s32 fn_80147C50(u32, u32, f32);
 
 extern "C" void lbl_8032D214(void);
@@ -1785,7 +1785,7 @@ extern "C" void fn_801476C4(void *entry) {
 }
 
 #pragma scheduling on
-void fn_801476D8(void *arg0, s32 arg1, s32 arg2) {
+void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     extern s32 beginDrawListPass(s32);
     extern void fn_802C8BD0(s32);
     extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
@@ -1931,7 +1931,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* --- a 2D icon style of the on-screen drawing code ------------------------ */
 /* 0x28 bytes.  fn_80147DC0 interpolates one of these toward another (every
-   field but the word at 0x00), and fn_801476D8 draws one: it maps the
+   field but the word at 0x00), and drawArtPanel draws one: it maps the
    position through the screen-edge placement modes fn_801451DC knows about
    and hands the four corners of the box to the draw list. */
 struct DrawStyle80147BD0 {
@@ -1954,9 +1954,9 @@ struct DrawStyle80147BD0 {
  * draw list given by drawList. */
 extern "C" void fn_80147BD0(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
                             u32 color, u32 targetColor, s32 drawList, f32 t) {
-    s32 record[12]; /* the style fn_80147DC0 fills in and fn_801476D8 draws */
+    s32 record[12]; /* the style fn_80147DC0 fills in and drawArtPanel draws */
     ((void (*)(void *, s32, s32))fn_80147DC0)((u32 *)record, (s32)style, (s32)target);
-    fn_801476D8((u32 *)record, fn_80147C50(color, targetColor, t), drawList);
+    drawArtPanel((u32 *)record, fn_80147C50(color, targetColor, t), drawList);
 }
 
 #pragma push

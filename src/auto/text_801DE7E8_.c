@@ -107,7 +107,7 @@ void fn_801DE88C(void) {
 #pragma cplusplus off
 extern void setUiText(void *, const char *, ...);
 extern int KERNEL_GetTimeMs(void);
-extern void fn_801476D8(int, int, int);
+extern void drawArtPanel(int, int, int);
 extern void fn_80147F30(int, int, int, float, float, float, float, float, float, float, float, float, float);
 extern void fn_8014E7D8(int, int, int);
 extern int sScreenWidth;
@@ -140,7 +140,7 @@ extern "C" void drawPopupExtras(int arg0) {
                 float be0;
                 float t5;
                 float t6;
-                fn_801476D8((int)result, -1, *(int *)(entry + 0x14));
+                drawArtPanel((int)result, -1, *(int *)(entry + 0x14));
                 r10 = *(float *)((char *)result + 0x10);
                 be4 = lbl_80562BE4;
                 r14 = *(float *)((char *)result + 0x14);

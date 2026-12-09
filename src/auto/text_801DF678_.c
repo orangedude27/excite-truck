@@ -12,7 +12,7 @@ public:
 #pragma cplusplus off
 extern int lbl_804348E8[4];
 extern double fn_8002EFB4(void);
-extern void fn_801476D8(int, int);
+extern void drawArtPanel(int, int);
 extern void fn_80128668(void*);
 extern void* gEffectManager;
 extern float lbl_8055AE30;
@@ -252,11 +252,11 @@ extern "C" int fn_801DF93C(int arg0)
       fn_8014C978(&m, obj1);
       m.w *= r1;
       m.h *= r1;
-      ((void (*)(void *, int, int, float)) fn_801476D8)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
+      ((void (*)(void *, int, int, float)) drawArtPanel)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
       fn_8014C7B4(&m, obj2);
       m.w *= r2;
       m.h *= r2;
-      ((void (*)(void *, int, int, float)) fn_801476D8)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
+      ((void (*)(void *, int, int, float)) drawArtPanel)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
     }
     fn_80144C68((unsigned char) ((int) (lbl_80562C28 * opacity)), 0xFF, 0xFF, 0xFF);
     if ((*((unsigned char *) (entry + 0xC))) == 0)
@@ -314,8 +314,8 @@ extern "C" int fn_801DF93C(int arg0)
   return 1;
 }
 #pragma cplusplus off
-void fn_801476D8(int, int);
-void fn_801DFE44(int object, int value) { ((void (*)(int, int, int))fn_801476D8)(object, -1, value); }
+void drawArtPanel(int, int);
+void fn_801DFE44(int object, int value) { ((void (*)(int, int, int))drawArtPanel)(object, -1, value); }
 
 #pragma cplusplus on
 struct Dummy_801DFE50 {
@@ -326,14 +326,14 @@ struct Dummy_801DFE50 {
     virtual void d4() {}
 };
 extern "C" void fn_801DFE50(void *object, int unused, int value) {
-    /* Forward helper: fetches a target from the object's vtable slot 2 and passes it to fn_801476D8 with -1 and the given value. */
+    /* Forward helper: fetches a target from the object's vtable slot 2 and passes it to drawArtPanel with -1 and the given value. */
     struct Dummy_801DFE50_Local {
         virtual void d0();
         virtual void d1();
         virtual void* d2();
     };
     void *target = ((Dummy_801DFE50_Local *)object)->d2();
-    ((void (*)(void *, int, int))fn_801476D8)(target, -1, value);
+    ((void (*)(void *, int, int))drawArtPanel)(target, -1, value);
 }
 #pragma cplusplus reset
 
@@ -345,14 +345,14 @@ float fn_801DFE94(double x, double y) {
 typedef void (*Fn)(void *);
 #pragma cplusplus on
 extern "C" void fn_801DFEB8(void *arg0, int arg1, int arg2, int arg3) {
-    /* Forward helper: fetch an object from arg0's vtable (slot 2) and pass it with (arg2, arg3) to fn_801476D8. arg1 is unused. */
+    /* Forward helper: fetch an object from arg0's vtable (slot 2) and pass it with (arg2, arg3) to drawArtPanel. arg1 is unused. */
     struct VTableSlot2 {
         virtual void d0();
         virtual void d1();
         virtual void *getTarget();
     };
     void *target = ((VTableSlot2 *)arg0)->getTarget();
-    ((void (*)(void *, int, int))fn_801476D8)(target, arg2, arg3);
+    ((void (*)(void *, int, int))drawArtPanel)(target, arg2, arg3);
 }
 #pragma cplusplus reset
 /* Return the vehicle stored in the car table (lbl_804348E8) at the given slot index. */

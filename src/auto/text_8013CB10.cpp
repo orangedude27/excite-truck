@@ -1824,7 +1824,7 @@ extern "C" f32 lbl_80561564;
 extern "C" f32 lbl_80561568;
 extern "C" void fn_80147F30(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void *fn_80147C50(u32, s32, f32);
-extern "C" void fn_801476D8(void *, void *, s32);
+extern "C" void drawArtPanel(void *, void *, s32);
 extern "C" void fn_80147EE0(void *, f32);
 extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
 extern "C" void hudPrintFormatted(void *, void *, const char *, f64, ...);
@@ -1832,7 +1832,7 @@ extern "C" f32 lbl_8056154C;
 extern "C" void fn_801476C4(void *arg0);
 extern "C" void fn_8013CB90(void *arg0);
 /* The 0x28-byte sprite record the HUD art carries: a screen position and a
- * size, plus the four parameters fn_801476D8 draws the corners with.
+ * size, plus the four parameters drawArtPanel draws the corners with.
  * fn_8013CB90 rewinds its position by half its size and fn_80147EE0 scales the
  * size (and the position with it). */
 struct RenderData {
@@ -1907,7 +1907,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         factor = lbl_805614AC;
         factor = factor < delta ? delta : factor;
         factor = factor > lbl_805614A4 ? lbl_805614A4 : factor;
-        fn_801476D8(&data, fn_80147C50(0xFFFFFF, -1, lbl_805614AC + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
+        drawArtPanel(&data, fn_80147C50(0xFFFFFF, -1, lbl_805614AC + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
     }
 }
 #pragma scheduling on
@@ -2475,7 +2475,7 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
             scene = *(void **)((char *)hud + 0x54);
             effect = ((VObj *)scene)->check(lbl_8032CA64);
             if (effect != 0)
-                fn_801476D8((void *)effect, (void *)-1, *(int *)((char *)hud + 0xA0));
+                drawArtPanel((void *)effect, (void *)-1, *(int *)((char *)hud + 0xA0));
         }
     }
 }
@@ -2556,18 +2556,19 @@ struct StageVec {
 #pragma scheduling on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
-  s32 i;
   s32 count;
+  s32 i;
   u8 *item;
   f32 *dst;
 
   fn_8013EB30(arg0);
   count = (*((s32 *) (((u8 *) arg1) + 4))) - 1;
+  s32 off;
   StageVec st;
-  for (; count >= 0; count--)
+  for (off = count * 8; count >= 0; count--, off -= 8)
   {
     u8 *arr = (u8 *)(*((void **) arg1));
-    item = *((u8 **) (arr + (count * 8)));
+    item = *((u8 **) (arr + off));
     if (item[0x1E])
     {
       if (st.idx > 0)
@@ -2575,7 +2576,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
         fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
         st.idx = 0;
       }
-      fn_80140B98(arg0, *((u8 **) (arr + (count * 8))), 2);
+      fn_80140B98(arg0, *((u8 **) (arr + off)), 2);
     }
     else
     {
@@ -2583,7 +2584,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
       dst[0] = *((f32 *) item);
       dst[1] = *((f32 *) (item + 4));
       dst[2] = *((f32 *) (item + 8));
-      item = *((u8 **) (arr + (count * 8)));
+      item = *((u8 **) (arr + off));
       dst = &st.buf[st.idx++ * 3];
       dst[0] = *((f32 *) (item + 0xC));
       dst[1] = *((f32 *) (item + 0x10));
@@ -2596,11 +2597,10 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
     st.idx = 0;
   }
-  s32 j = 0;
   RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
-  for (; rb->peek(j) != 0; j++)
+  for (i = 0; rb->peek(i) != 0; i++)
   {
-    fn_80140B98(arg0, *(void **)(rb->peek(j) + 8), 4);
+    fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
   }
 }
 #pragma pop
@@ -3426,7 +3426,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
         f32 scale = *(f32 *)(lbl_8042FB3C + 0x1C);
         f32 first = (f32)*(s32 *)(row + 0x10);
         f32 second = (f32)*(s32 *)(row + 0xC);
-        f32 scaled = scale * first * second;
+        f32 scaled = first * scale * second;
         f32 adj;
         if (scaled < lbl_805614A4) {
             adj = scaled - lbl_80561498;
@@ -3476,9 +3476,8 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     *(f32 *)(b + 0xCC) = fn_8001DAE8(b + 0xC8);
     *(s32 *)(b + 0x10C) += *(s32 *)(b + 0x80);
     *(f32 *)(b + 0x9C) = fn_8001DAE8(b + 0x98);
-    s32 progressFlag = lbl_8055E1BC;
     row = fn_801421C0(a);
-    if (progressFlag) {
+    if (lbl_8055E1BC) {
         f32 x = *(f32 *)(b + 0x94);
         f32 f = x + *(f32 *)(row + 8) / lbl_8056149C;
         f = f < lbl_805614AC ? f : lbl_805614AC;
@@ -4784,7 +4783,7 @@ extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
         sprite = *(Sprite *)result;
         fn_8013CB90(&sprite);
         fn_80147EE0(&sprite, scale);
-        fn_801476D8(&sprite, (void *)-1, *(s32 *)((u8 *)hud + 0xAC));
+        drawArtPanel(&sprite, (void *)-1, *(s32 *)((u8 *)hud + 0xAC));
     }
     {
         void *scene = *(void **)((u8 *)hud + 0x54);

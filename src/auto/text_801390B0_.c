@@ -79,7 +79,7 @@ extern float lbl_805613FC;
 extern float lbl_80561400;
 extern float lbl_80561404;
 extern float lbl_80561408;
-extern void fn_801476D8(void *, int, int);
+extern void drawArtPanel(void *, int, int);
 extern int getRegisteredObject(int);
 extern int fn_801392F8(void *);
 extern void *fn_801E8718(long);
@@ -105,7 +105,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     int n;
 
     o1 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFB8);
-    fn_801476D8(o1, -1, arg1);
+    drawArtPanel(o1, -1, arg1);
     o2 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFC8);
     *(int *)&v[10] = *(int *)(o2 + 4);
     *(int *)&v[11] = *(int *)(o2 + 8);

@@ -141,33 +141,34 @@ extern "C" f32 fn_8001DAF0(void *arg0) {
 
 #pragma scheduling invalid_target
 extern "C" void fn_8001DB54(void) {
+    char* base;
     register void* object;
-    const char* base = lbl_802FDB68;
+    base = lbl_802FDB68;
 
-    betalytLayout = (void**)createSaveObject((void*)(base + 0));
-    betalyt2Layout = (void**)createSaveObject((void*)(base + 0xC));
-    betaresLayout = (void**)createSaveObject((void*)(base + 0x1C));
-    betares2Layout = (void**)createSaveObject((void*)(base + 0x28));
-    laptitleLayout = (void**)createSaveObject((void*)(base + 0x38));
+    betalytLayout = (void**)createSaveObject(base + 0);
+    betalyt2Layout = (void**)createSaveObject(base + 0xC);
+    betaresLayout = (void**)createSaveObject(base + 0x1C);
+    betares2Layout = (void**)createSaveObject(base + 0x28);
+    laptitleLayout = (void**)createSaveObject(base + 0x38);
 
-    object = operatorNew(0xC, (void*)(base + 0x48));
+    object = operatorNew(0xC, base + 0x48);
     if (object != 0) {
         *(void**)object = lbl_802FDC98;
-        *(void**)((u8*)object + 4) = RegisterTextureByName((void*)(base + 0x58), 0);
+        *(void**)((u8*)object + 4) = RegisterTextureByName(base + 0x58, 0);
     }
     hudOverlays[0] = object;
 
-    object = operatorNew(0x64, (void*)(base + 0x68));
+    object = operatorNew(0x64, base + 0x68);
     if (object != 0) *(void**)object = lbl_802FDC84;
     hudOverlays[1] = object;
 
-    object = operatorNew(0x38, (void*)(base + 0x78));
+    object = operatorNew(0x38, base + 0x78);
     if (object != 0) {
         f32 initial_value = lbl_80560478;
         *(void**)object = lbl_802FDC70;
         fn_8001DAE0((f32*)((u8*)object + 0x28), initial_value);
         fn_8001DAE0((f32*)((u8*)object + 0x30), lbl_80560464);
-        *(void**)((u8*)object + 0x24) = createSoundObject((void*)(base + 0x88), 1);
+        *(void**)((u8*)object + 0x24) = createSoundObject(base + 0x88, 1);
         *(s32*)((u8*)object + 4) = -1;
         *(s32*)((u8*)object + 8) = -1;
         *(s32*)((u8*)object + 0xC) = -1;
@@ -179,15 +180,15 @@ extern "C" void fn_8001DB54(void) {
     }
     hudOverlays[2] = object;
 
-    object = operatorNew(0x44, (void*)(base + 0x98));
+    object = operatorNew(0x44, base + 0x98);
     if (object != 0) *(void**)object = lbl_802FDC5C;
     hudOverlays[3] = object;
 
-    object = operatorNew(4, (void*)(base + 0xA8));
+    object = operatorNew(4, base + 0xA8);
     if (object != 0) *(void**)object = lbl_802FDC48;
     hudOverlays[4] = object;
 
-    object = operatorNew(4, (void*)(base + 0xB8));
+    object = operatorNew(4, base + 0xB8);
     if (object != 0) *(void**)object = lbl_802FDC34;
     hudOverlays[5] = object;
 }
@@ -300,7 +301,7 @@ extern "C" void* __dt__14CollisionSpaceFv(void* collisionSpace, s32 shouldDelete
 extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void fn_801308F8(char *, s32, s32);
 extern "C" void setUiText(void *, const char *, ...);
-extern "C" void fn_801476D8(void *, s32, s32);
+extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" s32 fn_801609C4(s32);
 extern "C" s32 fn_80160A90(void);
@@ -362,7 +363,7 @@ extern "C" u32 lbl_80558D00;
         texHandle = *(s32 *)((u8 *)overlay + 4);
         pane = (PaneData *)layout->getPane(strings + 0x1BC /* "star_color_1" */);
         colorRow = *(volatile s32 *)((u8 *)pane + 0x18);
-        fn_801476D8(layout->select(strings + 0x1CC /* "score_star_art" */),
+        drawArtPanel(layout->select(strings + 0x1CC /* "score_star_art" */),
                     colorRow, texHandle);
         fn_801609C4(score);
         pane = (PaneData *)layout->getPane((const char *)&lbl_80558D00 /* "score" */);

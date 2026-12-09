@@ -1749,7 +1749,7 @@ struct Dummy_80162800 {
 extern int sTextureTutTimer;
 extern int strTimer;
 extern int strFormatS;
-extern int fn_801476D8(int, int, int);
+extern int drawArtPanel(int, int, int);
 extern void fn_80130980(void *, int, int, float);
 extern void setUiTextRaw(void *, ...);
 #pragma cplusplus on
@@ -1777,7 +1777,7 @@ extern "C" s32 fn_80162800(void *arg0) {
     f32 threshold = sCurrentGameTime;
     if (threshold > obj->getValue()) {
         if (obj->isShown() == 0) {
-            fn_801476D8((s32)((TimerDisplay *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer);
+            drawArtPanel((s32)((TimerDisplay *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer);
             ((TimerDisplay *)sUiManager)->showTitle(strTimerTitle);
             fn_801476C4();
             fn_80130980(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
@@ -2145,7 +2145,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
     f32 playTime = sCurrentGameTime; // seconds played so far
     if (playTime > obj->getDelay()) {
         if (obj->isOver() == 0) {
-            fn_801476D8((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art" + its anim resource
+            drawArtPanel((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art" + its anim resource
             ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
             fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
             setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
@@ -2178,17 +2178,17 @@ extern "C" s32 fn_801631E0(void *arg0) {
     void *artworkBar;
     s32 bodyStr;
 
-    fn_801476D8((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8)), -1, sTextureBarTop); // "bar_top"
-    fn_801476D8((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100)), -1, sTextureBarBot); // "bar_bot"
+    drawArtPanel((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8)), -1, sTextureBarTop); // "bar_top"
+    drawArtPanel((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100)), -1, sTextureBarBot); // "bar_bot"
     if (((HudObject *)hudBanner)->isOn() != 0) {
         artBar = ((UiManager *)sUiManager)->getBar(namePool + UI_RESULTS_ART);
-        fn_801476D8((s32)artBar, -1, sTextureTutPass); // passing artwork
+        drawArtPanel((s32)artBar, -1, sTextureTutPass); // passing artwork
         setUiText(sUiManager, namePool + UI_RESULTS_TITLE,
             getLocalizedText(namePool + MSG_PASSED_HEAD));
         bodyStr = getLocalizedText(namePool + MSG_PASSED_BODY);
     } else {
         artBar = ((UiManager *)sUiManager)->getBar(namePool + UI_RESULTS_ART);
-        fn_801476D8((s32)artBar, -1, sTextureTutFail); // failing artwork
+        drawArtPanel((s32)artBar, -1, sTextureTutFail); // failing artwork
         setUiText(sUiManager, namePool + UI_RESULTS_TITLE,
             getLocalizedText(namePool + MSG_FAILED_HEAD));
         if (*(s32 *)((u8 *)hudBanner + 8) == FAIL_REASON_STUNT)
@@ -2530,7 +2530,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         playTime = sCurrentGameTime; // seconds played so far
         if (playTime > obj->getDelay()) {
             if (obj->isOver() == 0) {
-                fn_801476D8((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art"
+                drawArtPanel((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art"
                 ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
                 fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
                 setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
@@ -2564,14 +2564,14 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
     u8 *textElem;
     u8 *barElem;
     s32 pastTarget;
-    fn_801476D8((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8), -1, sTextureBarTop);
-    fn_801476D8((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100), -1, sTextureBarBot);
+    drawArtPanel((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8), -1, sTextureBarTop);
+    drawArtPanel((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100), -1, sTextureBarBot);
     if (((HudObject *)hud)->isOn() != 0) {
-        fn_801476D8((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, sTextureTutPass);
+        drawArtPanel((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, sTextureTutPass);
         setUiText(sUiManager, uiNames + 0x4D4, getLocalizedText(uiNames + 0x4E0));
         msgId = getLocalizedText(uiNames + 0x4F8);
     } else {
-        fn_801476D8((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, sTextureTutFail);
+        drawArtPanel((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, sTextureTutFail);
         setUiText(sUiManager, uiNames + 0x4D4, getLocalizedText(uiNames + 0x510));
         pastTarget = *(f32 *)((u8 *)hud + 0x98) > *(f32 *)((u8 *)hud + 0x84);
         if (pastTarget) {
@@ -3508,8 +3508,8 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(headText,bodyText);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
-  fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A0F8),-1,sTextureBarTop);
-  fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A100),-1,sTextureBarBot);
+  drawArtPanel((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A0F8),-1,sTextureBarTop);
+  drawArtPanel((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A100),-1,sTextureBarBot);
   contest=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
   ((UiManager*)sUiManager)->getText(uiNames+0x694); fn_801476C4();
   setUiText(sUiManager,uiNames+0x6A0,(const char*)&strFormatS,contest->names->eventName(uiNames+0x6AC,getCurrentEventName(contest->index)));

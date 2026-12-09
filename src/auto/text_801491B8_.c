@@ -1314,7 +1314,7 @@ s64 fn_8014C770(const f32 *start, const f32 *end, f32 t) {
     return out.bits;
 }
 #pragma scheduling on
-/* Copy a 0x28-byte 2D draw descriptor - the block fn_801476D8 draws a rectangle
+/* Copy a 0x28-byte 2D draw descriptor - the block drawArtPanel draws a rectangle
  * from - field by field: its four leading words and the six floats that follow
  * them.  fn_8014C978 is the same copy.  Reading the source through a volatile
  * pointer is what keeps the compiler from folding the ten loads into an
@@ -1459,7 +1459,7 @@ int fn_8014C964(int *entryId, int id) {
     return *entryId == id;
 }
 
-/* Copy a 0x28-byte 2D draw descriptor (the block fn_801476D8 draws a rectangle
+/* Copy a 0x28-byte 2D draw descriptor (the block drawArtPanel draws a rectangle
  * from): its four leading words and the six floats that follow them, one by one.
  * Reading the source through volatile pointers is what keeps the compiler from
  * folding the ten loads into an lmw/stmw pair. */
@@ -1531,7 +1531,7 @@ extern s32 lbl_802F9458[];
 typedef struct { s32 a, b, c; } LabelNames_8014CA48;
 extern char lbl_80559F10[8];
 extern f32 fn_80144C80(f32, f32, f32);
-extern void fn_801476D8(void *, ...);
+extern void drawArtPanel(void *, ...);
 extern void fn_80147EE0(void *, f32);
 extern s32 fn_80144C68(u8, u8, u8, u8);
 extern void hudSetEntryText(void *, void *, ...);
@@ -1621,7 +1621,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             if (fn_8014C88C(f27, lbl_8056164C) != 0) {
                                 u32 c = ((Text *)mgr->text(strings + 0x1ec))->color;
                                 if (result != 0) c = (c & 0xFFFFFF) | 0x70000000;
-                                ((void (*)(void *, u32, s32))fn_801476D8)(&r148, c, bcVal);
+                                ((void (*)(void *, u32, s32))drawArtPanel)(&r148, c, bcVal);
                                 r120.x = r120.x + r120.w;
                             }
                         }
@@ -1739,7 +1739,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     f28 = lbl_8056169C;
                     f25 = lbl_8056163C;
                     for (i = 0; i < count; i++) {
-                        ((void (*)(void *, u32, s32))fn_801476D8)(&r1E8, c, bcVal);
+                        ((void (*)(void *, u32, s32))drawArtPanel)(&r1E8, c, bcVal);
                         if (count >= 5) {
                             f32 alpha;
                             s32 col2;
@@ -1750,7 +1750,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             col2 = fn_80144C68((u8)alpha,
                                 ((u8 (*)(u32))fn_8014C820)(c), ((u8 (*)(u32))fn_8014C818)(c), ((u8 (*)(u32))fn_8014C810)(c));
                             r210.x = r210.x + f25 * ((f32)(i - 2) * (r210.w - r1E8.w));
-                            ((void (*)(void *, u32, s32))fn_801476D8)(&r210, col2, bcVal);
+                            ((void (*)(void *, u32, s32))drawArtPanel)(&r210, col2, bcVal);
                         }
                         r1E8.x = r1E8.x + r1E8.w * f26;
                     }
