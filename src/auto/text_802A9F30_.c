@@ -208,7 +208,6 @@ extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(float *);
 extern void fn_8028E584(long, void *, void *, float, float, long, long, long, float, float, float, float, float, float, float, float);
-extern void reconstructVectorFromProjections(void *, void *, void *, void *);
 extern float lbl_805649F8;
 extern float lbl_80564A04;
 extern float lbl_80564A08;
