@@ -64,7 +64,7 @@ extern char sHeavyEngineSmokeName[];
 extern float f_1_5, f_neg_0_15, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
 extern float f_0_8, f_0_5, f_neg_0_5, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
 extern void *lbl_8055F6E0;
-extern int lbl_8055F6E4;
+extern int sRadiatorSmokeMgr;
 extern int fn_80289554(int);
 extern int fn_80289F54(int);
 extern int fn_80287B5C(void);
@@ -102,14 +102,14 @@ void fn_802888D8(void) {
     allocResult = (int)operatorNew(8, smokeData + 0x44);
     lastAlloc = allocResult;
     if (allocResult) lastAlloc = fn_80289EA0(allocResult);
-    lbl_8055F6E4 = lastAlloc;
+    sRadiatorSmokeMgr = lastAlloc;
     registerCarCallback(updateCarSmokeEffects);
 }
 
 void fn_80288988(void) {
     /* Destroy the global smoke/effect subsystem managers and clear their pointers. */
-    fn_80289EE0((void *)lbl_8055F6E4, 1);
-    lbl_8055F6E4 = 0;
+    fn_80289EE0((void *)sRadiatorSmokeMgr, 1);
+    sRadiatorSmokeMgr = 0;
     __dt__12PhysicsWorldFv_80289C20(lbl_8055F6E0, 1);
     lbl_8055F6E0 = 0;
     __dt__Q210JASDrumSet5TPercFv_802894F4((void *)sExhaustSmokeMgr, 1);
@@ -121,9 +121,9 @@ void fn_80288988(void) {
 void fn_802889F0(void) {
     // Reset the global smoke/effect subsystem managers: rebuild the percussion
     // table (fn_80289554/sExhaustSmokeMgr) and clear field 0x64 of each effect-table
-    // entry (fn_80289F54/lbl_8055F6E4).
+    // entry (fn_80289F54/sRadiatorSmokeMgr).
     fn_80289554(sExhaustSmokeMgr);
-    fn_80289F54(lbl_8055F6E4);
+    fn_80289F54(sRadiatorSmokeMgr);
 }
 
 /* No-op per-mode reset hook: fn_80287A6C calls this among the other subsystem
@@ -156,7 +156,7 @@ void fn_80288A58(int effectArg, int paramArg) {
 void fn_80288A70(void) {}
 
 extern float readFrameTime(void);
-extern int sEngineSmokeMgr, sExhaustSmokeMgr, lbl_8055F6E4;
+extern int sEngineSmokeMgr, sExhaustSmokeMgr, sRadiatorSmokeMgr;
 extern float s_floatEpsilon, lbl_80564270;
 extern int fn_80288BF0(int, int, int);
 extern int fn_80289558(int, int);
@@ -186,7 +186,7 @@ void updateCarSmokeEffects(void **entries, int count) {
                 objectField = object[23];
                 fn_80288BF0(sEngineSmokeMgr, *(int *)((char *)baseEntry + 4), objectField);
                 fn_80289558(sExhaustSmokeMgr, *(int *)((char *)baseEntry + 4));
-                fn_80289FC4((int **)lbl_8055F6E4, *(int *)((char *)baseEntry + 4), objectField);
+                fn_80289FC4((int **)sRadiatorSmokeMgr, *(int *)((char *)baseEntry + 4), objectField);
             }
             baseEntry = (void **)((char *)baseEntry + 0x10);
             entry = (void **)((char *)entry + 0x10);
