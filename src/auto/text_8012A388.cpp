@@ -2579,7 +2579,7 @@ extern "C" void fn_8012DFCC(Unk8012DFCCList *, Unk8012DFCCNode *);
 extern "C" void *loadTocFile(void *, const char *);
 extern "C" s32 getLoadState(s32);
 extern "C" void *popQueueFront(void *);
-extern "C" void fn_8012E40C(void *, s32);
+extern "C" void restartQueuedResourceLoad(void *, s32);
 extern "C" void waitForResLoadQueue(void *);
 extern "C" void *fn_8012E460(void *);
 extern "C" s32 readListSlot(s32 *);
@@ -2823,7 +2823,7 @@ check_status:
             state = getLoadState(*(s32 *)((u8 *)mount + 0x4C));
             switch (state) {
             case 0:
-                fn_8012E40C((void *)*(s32 *)((u8 *)mount + 0x4C), (s32)((u8 *)mount + 0xC));
+                restartQueuedResourceLoad((void *)*(s32 *)((u8 *)mount + 0x4C), (s32)((u8 *)mount + 0xC));
                 break;
             case 2:
                 resourceSet = findResourceSetByName(gResourceSetList, (const char *)((u8 *)mount + 0xC));
@@ -2873,7 +2873,7 @@ extern "C" void *popQueueFront(void *queue) {
  * (loadResourceFromNameList), which opens the first candidate that resolves.  The loader
  * calls this for a request whose status (getLoadState) is 0, i.e. one that never
  * got going. */
-extern "C" void fn_8012E40C(void *request, s32 nameList) {
+extern "C" void restartQueuedResourceLoad(void *request, s32 nameList) {
 #define REQ_NAME_INDEX 0xBC /* which candidate of the name list the request is on */
     void *self = request;
     fn_8012D40C((s32)self);
@@ -3021,7 +3021,7 @@ extern "C" s32 inUseListHead(void *list) {
                     if (entry != 0) {
                         switch (getLoadState(*(s32 *)((u8 *)entry + 0x4C))) {
                         case 0:
-                            fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
+                            restartQueuedResourceLoad((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
                             break;
                         case 2:
                             resEntry = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
@@ -3443,7 +3443,7 @@ extern "C" void pumpResLoadQueue(void *arg0) {
                 s32 state = getLoadState(*(s32 *)((u8 *)entry + 0x4C));
                 switch (state) {
                 case 0:
-                    fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
+                    restartQueuedResourceLoad((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
                     break;
                 case 2: {
                     void *resource = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
