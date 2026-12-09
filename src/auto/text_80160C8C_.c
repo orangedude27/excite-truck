@@ -1809,46 +1809,46 @@ extern "C" s32 fn_801628E8(void *state) {
 }
 #pragma cplusplus off
 #pragma scheduling on
-void *destroyStuntChallengeScreen(void *arg0, s32 arg1) {
-    char *subObject;
-    void *table2;
-    void *table;
-    if (arg0 != 0) {
-        table = lbl_8032F858;
-        table2 = (char *)table + 0x68;
-        *(void **)arg0 = table;
-        *((void **)arg0 + 0x56C / 4) = table2;
-        subObject = (char *)arg0;
-        if (arg0 != 0) subObject += 0x56C;
-        fn_8015857C(subObject);
-        if ((u32)arg0 + 0x570 != 0) {
-            if ((u32)arg0 + 0x570 != 0) {
-                *(s32 *)((char *)arg0 + 0x570) = 0;
-                *(s32 *)((char *)arg0 + 0x574) = 0;
-                *(s32 *)((char *)arg0 + 0x578) = 0;
+/* Destructor of the StuntChallenge tutorial screen: re-stamp both vtables, clear its three embedded entry lists (+0x34/+0xE0/+0x570), unregister its Base2 sub-object at +0x56C from the dispatch list, and free the screen when shouldFree > 0. */ void *destroyStuntChallengeScreen(void *screen, s32 shouldFree) {
+    char *base2;
+    void *base2Vtable;
+    void *vtable;
+    if (screen != 0) {
+        vtable = lbl_8032F858;
+        base2Vtable = (char *)vtable + 0x68;
+        *(void **)screen = vtable;
+        *((void **)screen + 0x56C / 4) = base2Vtable;
+        base2 = (char *)screen;
+        if (screen != 0) base2 += 0x56C;
+        fn_8015857C(base2);
+        if ((u32)screen + 0x570 != 0) {
+            if ((u32)screen + 0x570 != 0) {
+                *(s32 *)((char *)screen + 0x570) = 0;
+                *(s32 *)((char *)screen + 0x574) = 0;
+                *(s32 *)((char *)screen + 0x578) = 0;
             }
         }
-        if (arg0 != 0) {
-            if ((u32)arg0 + 0xE0 != 0) {
-                if ((u32)arg0 + 0xE0 != 0) {
-                    *(s32 *)((char *)arg0 + 0xE0) = 0;
-                    *(s32 *)((char *)arg0 + 0xE4) = 0;
-                    *(s32 *)((char *)arg0 + 0xE8) = 0;
+        if (screen != 0) {
+            if ((u32)screen + 0xE0 != 0) {
+                if ((u32)screen + 0xE0 != 0) {
+                    *(s32 *)((char *)screen + 0xE0) = 0;
+                    *(s32 *)((char *)screen + 0xE4) = 0;
+                    *(s32 *)((char *)screen + 0xE8) = 0;
                 }
             }
-            if (arg0 != 0) {
-                if ((u32)arg0 + 0x34 != 0) {
-                    if ((u32)arg0 + 0x34 != 0) {
-                        *(s32 *)((char *)arg0 + 0x34) = 0;
-                        *(s32 *)((char *)arg0 + 0x38) = 0;
-                        *(s32 *)((char *)arg0 + 0x3C) = 0;
+            if (screen != 0) {
+                if ((u32)screen + 0x34 != 0) {
+                    if ((u32)screen + 0x34 != 0) {
+                        *(s32 *)((char *)screen + 0x34) = 0;
+                        *(s32 *)((char *)screen + 0x38) = 0;
+                        *(s32 *)((char *)screen + 0x3C) = 0;
                     }
                 }
             }
         }
-        if (arg1 > 0) fn_80128668(arg0);
+        if (shouldFree > 0) fn_80128668(screen);
     }
-    return arg0;
+    return screen;
 }
 
 #pragma cplusplus on
