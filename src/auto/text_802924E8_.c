@@ -84,31 +84,34 @@ static inline void init_all_802924F4(float one, float offset) {
         *(float *)(p + 0xC) = randFloatInRange(0, lbl_805644DC, lbl_805644E0);
     }
 }
-void fn_802924F4(void) {
+#pragma push
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" void fn_802924F4(void) {
     struct Vec {
         float x, y, z;
-    } v;
-    float one = lbl_805644D4;
-    float offset = lbl_805644D8;
+        static float rem(float a, float b) {
+            return (float)mslSqrt((1.0f - a * a) - b * b);
+        }
+    };
     unsigned char *p = lbl_804B4030;
-    long i;
-
+    int i;
+    float *temp;
     for (i = 0; i < 6; i++, p += 0x34) {
-        register float x = randFloatInRange(0, lbl_805644D0, lbl_805644D4);
-        float y = (float)mslSqrt((one - x * x) - offset);
-        float z = (float)mslSqrt((one - x * x) - offset);
-        float w = randFloatInRange(0, -z, y);
-        float q = (float)mslSqrt((one - x * x) - w * w);
-        float factor = (randFloatInRange(0, lbl_805644D0, lbl_805644D4) > offset) ? lbl_805644D4 : lbl_805644D0;
+        Vec v;
+        float x = randFloatInRange(0, -1.0f, 1.0f);
+        float y = randFloatInRange(0, -Vec::rem(x, 0.0f), Vec::rem(x, 0.0f));
+        float z = Vec::rem(x, y);
+        float sign = (randFloatInRange(0, -1.0f, 1.0f) > 0.0f) ? 1.0f : -1.0f;
         v.x = x;
-        *(float *)(p + 0) = (float)(double)x;
-        v.y = w;
-        v.z = q * factor;
-        *(float *)(p + 4) = (float)(double)w;
-        *(float *)(p + 8) = v.z;
-        *(float *)(p + 0xC) = randFloatInRange(0, lbl_805644DC, lbl_805644E0);
+        v.y = y;
+        v.z = z * sign;
+        *(Vec *)p = v;
+        temp = (float *)(p + 0xC);
+        *temp = randFloatInRange(0, 3.0f, 10.0f);
     }
 }
+#pragma pop
 /* Teardown counterpart to fn_802924F4 in the subsystem shutdown sequence
  * (fn_802878A8). The 6-entry rotation data at lbl_804B4030 needs no cleanup,
  * so this intentionally does nothing. */
