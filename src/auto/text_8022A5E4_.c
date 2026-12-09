@@ -877,11 +877,11 @@ void drawTextIntArgs(int context, int x, int y, int w, int h, int param5, int te
 extern void screenToCentered(float *, float *, int, int);
 #pragma push
 #pragma processor 750
-void screenToCenteredFloat(float *arg0, float *arg1, float farg0, float farg1) {
+/* Center float screen coords like screenToCentered, re-adding the fractional part lost to integer truncation. */ void screenToCenteredFloat(float *outX, float *outY, float screenX, float screenY) {
     /* Converts integer screen coordinates to centered floats, then restores the fractional offsets. */
-    screenToCentered(arg0, arg1, (int)farg0, (int)farg1);
-    *arg0 += farg0 - (float)(int)farg0;
-    *arg1 -= farg1 - (float)(int)farg1;
+    screenToCentered(outX, outY, (int)screenX, (int)screenY);
+    *outX += screenX - (float)(int)screenX;
+    *outY -= screenY - (float)(int)screenY;
 }
 #pragma pop
 extern double lbl_805635A0;
