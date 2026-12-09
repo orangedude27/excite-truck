@@ -417,12 +417,14 @@ struct UIStyle {
 #define UI_HALF            lbl_80563598 /* 0.5f */
 #endif
 __declspec(section ".sdata2") extern double lbl_80563590;
-void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, int *outLeft, int *outTop, int *outRight, int *outBottom) {
-    /* Convert screen coordinates to viewport rect (left, top, right, bottom) via UIStyle_getTextBounds. */
+/* Convert screen coordinates (screenX, screenY) to the viewport rectangle
+ * (left, top, right, bottom) that UI style styleIndex's text occupies there,
+ * measured via UIStyle_getTextBounds at (x0, y0) = (screenX, screenY). */
+void screenToViewportRect(int styleIndex, char *text, int screenX, int screenY, int *outLeft, int *outTop, int *outRight, int *outBottom) {
     float left, top, right, bottom;
     float fx = (float)screenX;
     float fy = (float)screenY;
-    UIStyle_getTextBounds(unused0, unused1, &left, &top, &right, &bottom, fx, fy);
+    UIStyle_getTextBounds(styleIndex, text, &left, &top, &right, &bottom, fx, fy);
     *outLeft = (int)left;
     *outTop = (int)top;
     *outRight = (int)right;
