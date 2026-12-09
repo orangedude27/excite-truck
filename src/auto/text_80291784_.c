@@ -63,7 +63,7 @@ struct Manager_802917C0 {
 #pragma cplusplus reset
 
 extern char lbl_804B4010[];
-extern unsigned char lbl_8055F75C;
+extern unsigned char gLensFlareActive;
 extern float fn_801EC114(void);
 extern float fn_80291784(float, float, float, float);
 extern void fn_80291B9C(void *, float *, float);
@@ -455,7 +455,7 @@ extern "C" void initLensFlareSystem(void) {
         enabled = 1;
     if (enabled != 0)
         active = 1;
-    lbl_8055F75C = active;
+    gLensFlareActive = active;
 
     if (active != 0) {
         object = getQuietValueFile(&lbl_80349164);
@@ -476,7 +476,7 @@ extern "C" void initLensFlareSystem(void) {
 #pragma cplusplus reset
 void fn_802921F4(void) {
     /* If the lens-flare system is active, release its global effects and every effect held in the flare table. */
-    #define sFlareActive   lbl_8055F75C
+    #define sFlareActive   gLensFlareActive
     #define gFlareTable    lbl_804B3EC0
     #define ReleaseGlobal  fn_80291AC8
     #define ReleaseTable   fn_802919AC
@@ -496,7 +496,7 @@ void fn_8029222C(void) {
     char *p;
     int count;
     char zero;
-    if (lbl_8055F75C == 0) return;
+    if (gLensFlareActive == 0) return;
     p = (char *)&lbl_804B3EC0;
     base = (int *)p;
     count = 0;
@@ -513,7 +513,7 @@ check:
 /* Debug draw hook gated on two flags: temporarily disable view-range clipping, refresh the track camera and effect overlays when enabled, then restore the previous view-range setting. */ void fn_8029227C(void)
 {
   int prevViewRange;
-  if (lbl_8055F75C == 0)
+  if (gLensFlareActive == 0)
   {
     goto done;
   }
@@ -565,7 +565,7 @@ void fn_8029231C(float *arg0) {
     register float temp_f3;
     register float temp_f4;
     /* Advance the sun/flare position by arg0 scaled by frame time when enabled. */
-    if (lbl_8055F75C != 0) {
+    if (gLensFlareActive != 0) {
         dt = fn_801EC114();
         base = (float *)DrawList_getCurrentMatrix();
         temp_f4 = arg0[0] * dt;
@@ -588,7 +588,7 @@ void fn_802923C4(int color) {
     unsigned int rgb;
     /* When the lens-flare system is active, set the low 24 bits (RGB) of the
        packed color/intensity word at settings+0x18, keeping its high byte. */
-    if (lbl_8055F75C == 0) return;
+    if (gLensFlareActive == 0) return;
     settings = (unsigned int *)lbl_804B4010;
     packedColor = settings[6];
     rgb = (unsigned int)color & 0x00FFFFFF;
@@ -606,7 +606,7 @@ void fn_802923EC(float scale) {
     register int entryIndex;
     register unsigned int packedWord;
     register float clampedScale;
-    if (lbl_8055F75C != 0) {
+    if (gLensFlareActive != 0) {
         clampedScale = lbl_80564480 < scale ? lbl_80564480 : scale;
         clampedScale = clampedScale > lbl_80564484 ? clampedScale : lbl_80564484;
         settingsPtr = (int *)&lbl_804B4010;
