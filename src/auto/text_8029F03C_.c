@@ -1063,36 +1063,37 @@ test:
 
 #pragma push
 #pragma use_lmw_stmw off
-int handleEffectEvent(Unk802A0794Params *arg0) {
+int handleEffectEvent(Unk802A0794Params *request) {
     /* Emit an effect record's bursts: copy the request params, look up the 0x78-byte
-       effect record by id, then for count (record+0x50) iterations optionally emit a
-       particle burst (flag 0x60 -> emitEffectParticles) and/or a spawned object (flag 0x6C ->
-       spawnEffectObject), advancing the copied position by the record's step vector (0x54..5C). */
-    int tailInt;
+       effect record by id (request+0x1C), then for count (record+0x50) iterations optionally
+       emit a particle burst (flag 0x60 -> emitEffectParticles) and/or a spawned object
+       (flag 0x6C -> spawnEffectObject), advancing the copied position by the record's
+       step vector (0x54..5C). Returns 0x20. */
+    int effectId;
     unsigned char *effectRecord;
-    int step;
-    short tailShort;
+    int burst;
+    short spawnKind;
     Unk802A0794Params paramsCopy;
     int w5, w4, w3, w2, w1, w0;
-    effectRecord = (unsigned char *)findTrackEffectRecord(arg0->unk_0x1C);
-    w0 = ((volatile int *)arg0)[0];
-    w1 = ((volatile int *)arg0)[1];
-    w2 = ((volatile int *)arg0)[2];
-    w3 = ((volatile int *)arg0)[3];
-    w4 = ((volatile int *)arg0)[4];
-    w5 = ((volatile int *)arg0)[5];
-    tailShort = *(volatile short *)&arg0->unk_0x18;
-    tailInt = *(volatile int *)&arg0->unk_0x1C;
+    effectRecord = (unsigned char *)findTrackEffectRecord(request->unk_0x1C);
+    w0 = ((volatile int *)request)[0];
+    w1 = ((volatile int *)request)[1];
+    w2 = ((volatile int *)request)[2];
+    w3 = ((volatile int *)request)[3];
+    w4 = ((volatile int *)request)[4];
+    w5 = ((volatile int *)request)[5];
+    spawnKind = *(volatile short *)&request->unk_0x18;
+    effectId = *(volatile int *)&request->unk_0x1C;
     ((int *)&paramsCopy)[0] = w0;
     ((int *)&paramsCopy)[1] = w1;
     ((int *)&paramsCopy)[2] = w2;
     ((int *)&paramsCopy)[3] = w3;
     ((int *)&paramsCopy)[4] = w4;
     ((int *)&paramsCopy)[5] = w5;
-    paramsCopy.unk_0x18 = (unsigned)tailShort;
-    paramsCopy.unk_0x1C = tailInt;
+    paramsCopy.unk_0x18 = (unsigned)spawnKind;
+    paramsCopy.unk_0x1C = effectId;
     if (effectRecord) {
-        for (step = 0; step < *(int *)(effectRecord + 0x50); step++) {
+        for (burst = 0; burst < *(int *)(effectRecord + 0x50); burst++) {
             if (effectRecord[0x60] != 0) emitEffectParticles(effectRecord, &paramsCopy);
             if (effectRecord[0x6C] != 0) spawnEffectObject(effectRecord, &paramsCopy);
             paramsCopy.values[0] += *(float *)(effectRecord + 0x54);
