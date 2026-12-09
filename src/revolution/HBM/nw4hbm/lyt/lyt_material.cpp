@@ -600,6 +600,7 @@ TevStage* Material::GetTevStageAry() {
 void Material::SetName(const char* name) { strncpy(mName, name, ARRAY_COUNT(mName)); }
 
 void Material::SetTextureNum(u8 num) {
+    // Set the texture count, zero-clearing any GXTexObj slots added past the old count.
     NW4HBMAssert_Line(num <= mGXMemCap.texMap, 907);
 
     if (num) {
