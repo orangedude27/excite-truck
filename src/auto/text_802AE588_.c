@@ -86,7 +86,7 @@ extern void fn_802B0914(void);
 extern void fn_802C26F0(void);
 extern void fn_802B1E28(void);
 extern void fn_802B57B8(void);
-extern void fn_802BBBC8(void);
+extern void loadMatMapLayers(void);
 extern void fn_802C2138(void);
 extern void fn_802B9B68(void);
 extern void fn_802BDBA8(void);
@@ -292,7 +292,7 @@ void fn_802AE7C0(void) {
     fn_802C26F0();
     fn_802B1E28();
     fn_802B57B8();
-    fn_802BBBC8();
+    loadMatMapLayers();
     fn_802C2138();
     fn_802B9B68();
     fn_802BDBA8();

@@ -188,7 +188,7 @@ body2:
         fn_802B52B4(image);
     }
 }
-void fn_802BBBC8(void) {
+void loadMatMapLayers(void) {
     #define sLayerPathFmt lbl_8034AAB8
     #define sNoTextureFmt lbl_8034AAC4
     #define sMatMapPrefix lbl_80564CF8
