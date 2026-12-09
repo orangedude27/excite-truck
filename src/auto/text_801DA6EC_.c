@@ -328,7 +328,7 @@ extern void fn_801D9F44(void *, int);
 extern void fn_801D9F24(void *);
 extern void fn_801D0DFC(void *);
 #pragma scheduling off
-void *fn_801DAE28(void *object, int freeFlag) {
+void *pathmanDestroy(void *object, int freeFlag) {
     #pragma scheduling invalid_target
     unsigned char *entry;
     int i;
