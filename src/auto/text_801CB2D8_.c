@@ -1163,60 +1163,60 @@ extern void deleteThreads__6SystemFv(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void destroyStatHandler(void) {
-    /* Tear down the global manager state (sStatHandler): release active/ref-counted
-       handle, destroy owned first/element objects via vtable slot 2, delete embedded
-       thread groups at +0x40/+0x2A4, clear the items list, free the state, and null
-       the global. */
-    struct FirstObject { virtual void destroy(int); };
-    struct ElementBase { int pad; };
-    struct ElementObject : ElementBase { virtual void destroy(int); };
-    struct ManagerState {
+    /* Tear down the global award stat handler (sStatHandler): release the active
+       ArtSet handle, destroy the owned sound object and every stat entry through
+       their vtable destroy slot, delete the embedded thread groups at +0x40/+0x2A4,
+       clear the entries list, free the handler and null the global. */
+    struct SoundObject { virtual void destroy(int); };
+    struct EntryBase { int pad; };
+    struct StatEntry : EntryBase { virtual void destroy(int); };
+    struct HandlerState {
         char pad0[8];
-        void *firstObject;
-        int activeHandle;
+        void *soundObject;    /* +0x08: createSoundObject result from StatHandler::Create */
+        int artSetHandle;     /* +0x0C: ArtSetGet handle, released here */
         char pad10[8];
-        void **items;
-        int itemCount;
-        int field20;
+        void **entries;       /* +0x18: entryCount stat entry pointers */
+        int entryCount;       /* +0x1C */
+        int field20;          /* +0x20: cleared with the entries list */
     };
     int i;
     int offset;
-    int activeHandle;
-    ElementObject *element;
-    FirstObject *firstObject;
-    ManagerState *manager;
-    int *managerWords;
+    int artSetHandle;
+    StatEntry *entry;
+    SoundObject *soundObject;
+    HandlerState *handler;
+    int *handlerWords;
 
-    manager = (ManagerState *)sStatHandler;
-    if (manager != 0) {
-        activeHandle = manager->activeHandle;
-        if (activeHandle != 0) ((void (*)(int))releaseArtSet)(activeHandle);
-        manager->activeHandle = 0;
-        firstObject = (FirstObject *)manager->firstObject;
-        if (firstObject != 0) {
-            if (firstObject != 0) firstObject->destroy(1);
+    handler = (HandlerState *)sStatHandler;
+    if (handler != 0) {
+        artSetHandle = handler->artSetHandle;
+        if (artSetHandle != 0) ((void (*)(int))releaseArtSet)(artSetHandle);
+        handler->artSetHandle = 0;
+        soundObject = (SoundObject *)handler->soundObject;
+        if (soundObject != 0) {
+            if (soundObject != 0) soundObject->destroy(1);
         }
-        deleteThreads__6SystemFv((char *)manager + 0x40);
-        deleteThreads__6SystemFv((char *)manager + 0x2A4);
+        deleteThreads__6SystemFv((char *)handler + 0x40);
+        deleteThreads__6SystemFv((char *)handler + 0x2A4);
         i = 0;
         offset = 0;
-        while (i < manager->itemCount) {
-            element = (ElementObject *)((char *)manager->items + offset);
-            element = *(ElementObject **)element;
-            if (element != 0) element->destroy(1);
+        while (i < handler->entryCount) {
+            entry = (StatEntry *)((char *)handler->entries + offset);
+            entry = *(StatEntry **)entry;
+            if (entry != 0) entry->destroy(1);
             offset += 4;
             i++;
         }
-        manager->itemCount = 0;
-        managerWords = (int *)manager;
-        if (&managerWords[6] != 0) {
-            if (&managerWords[6] != 0) {
-                manager->items = 0;
-                manager->itemCount = 0;
-                manager->field20 = 0;
+        handler->entryCount = 0;
+        handlerWords = (int *)handler;
+        if (&handlerWords[6] != 0) {
+            if (&handlerWords[6] != 0) {
+                handler->entries = 0;
+                handler->entryCount = 0;
+                handler->field20 = 0;
             }
         }
-        fn_80128668(manager);
+        fn_80128668(handler);
     }
     sStatHandler = 0;
 }
