@@ -251,22 +251,22 @@ int fn_801B47F0(int pool) {
 int fn_801B4818(void) { return 0x100000; }
 
 #pragma scheduling 603
-void logReplayAllocation(int unused, int *arg0, unsigned int *arg1, unsigned int arg2) {
+/* Computes the replay frame count from an allocation size (clamped to 0x7E90), stores fixed base/offset stats, and logs the replay allocation via Abend_Log. */ void logReplayAllocation(int unused, int *base, unsigned int *offset, unsigned int size) {
     unsigned int value;
     int limit;
     int secs;
 
-    value = arg2 / ((fn_801B2F24() + 1) * 0x44 + 0xC);
+    value = size / ((getDeitySlotCount() + 1) * 0x44 + 0xC);
     if ((int)value >= 0x7E90) {
         limit = 0x7E90;
     } else {
         limit = value;
     }
-    *arg0 = 0x5000;
-    *arg1 = 0x32;
+    *base = 0x5000;
+    *offset = 0x32;
     secs = limit / 9;
     Abend_Log(&lbl_80335DCC, secs / 60, secs % 60,
-                (*arg1 * 0xC) >> 10, *arg0 / 1024, arg2 >> 10);
+                (*offset * 0xC) >> 10, *base / 1024, size >> 10);
 }
 
 #pragma push
