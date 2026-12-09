@@ -21,7 +21,7 @@ extern int lbl_8055ECC0; /* number of entries in the modpool position table */
 extern int lbl_8055ECC4; /* base pointer of the 16-byte modpool position table (Vec + slot id) */
 #define gModpoolCount lbl_8055ECC0
 #define gModpoolEntries lbl_8055ECC4
-extern int lbl_8055ECC8;
+extern int gModelPool;
 extern int lbl_8055ECCC; /* primary model handle (-1 when unset) */
 extern int lbl_8055ECD0; /* secondary model handle (-1 when unset) */
 #define sPrimaryModelHandle lbl_8055ECCC
@@ -182,7 +182,7 @@ void fn_802023D4(void) {
         size = count << 4;
         buffer = operatorNewArray(size + 0x10, config + 0x1C);
         lbl_8055ECC4 = (s32)constructNewArray(buffer, fn_802025D4, NULL, 0x10, lbl_8055ECC0);
-        lbl_8055ECC8 = (s32)fn_802CE3A4(lbl_8055ECC0, 0x20, 0x20000);
+        gModelPool = (s32)fn_802CE3A4(lbl_8055ECC0, 0x20, 0x20000);
         i = 0;
         offset = 0;
         while (i < lbl_8055ECC0) {
@@ -193,13 +193,13 @@ void fn_802023D4(void) {
             ((f32 *)entry)[1] = position.y;
             ((f32 *)entry)[2] = position.z;
             sprintf(name2, config + 0x28, i);
-            entry[3] = fn_802CE630((void *)lbl_8055ECC8, name2, 0);
+            entry[3] = fn_802CE630((void *)gModelPool, name2, 0);
             offset += 0x10;
             i++;
         }
     } else {
         lbl_8055ECC4 = 0;
-        lbl_8055ECC8 = 0;
+        gModelPool = 0;
     }
     releaseValueFile(manager);
     lbl_8055ECCC = fn_80202248((int)(config + 0x34));
@@ -234,7 +234,7 @@ void fn_802025D4(void) {
 void fn_802025D8(void) {
     extern int lbl_8055ECC0;
     extern int lbl_8055ECC4;
-    extern int lbl_8055ECC8;
+    extern int gModelPool;
     extern int lbl_8055ECCC;
     extern int lbl_8055ECD0;
     extern int lbl_804888E0[];
@@ -259,8 +259,8 @@ test:
     if (entryIndex < lbl_8055ECC0)
         goto loop;
     if (lbl_8055ECC0 > 0) {
-        modPoolDestroy(lbl_8055ECC8);
-        lbl_8055ECC8 = 0;
+        modPoolDestroy(gModelPool);
+        gModelPool = 0;
         if (lbl_8055ECC4 != 0)
             freeNewArrayBlock(lbl_8055ECC4 - 0x10);
         lbl_8055ECC4 = 0;
@@ -386,7 +386,7 @@ test:
             goto loop;
     }
     sRequestedPosPending = 0;
-    modPoolEvictOldestModel(lbl_8055ECC8);
+    modPoolEvictOldestModel(gModelPool);
 }
 void fn_802029FC(void) {
     /* Compute a color/intensity value from current time and apply it to each active entry in lbl_804888E0. */
@@ -433,7 +433,7 @@ test:
 #pragma scheduling on
 #pragma pop
 extern unsigned char sRequestedPosPending;
-extern int lbl_8055ECC8, lbl_8055ECCC, lbl_8055ECD0;
+extern int gModelPool, lbl_8055ECCC, lbl_8055ECD0;
 extern int lbl_804888E0[];
 extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
 extern double lbl_805630A8;
