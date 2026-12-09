@@ -27,7 +27,7 @@ typedef struct {
     TrailKey *keys;
     int keyCount;
     unsigned char flag2C;
-    unsigned char active;   // selected: set by fn_80237DA0, cleared by fn_80237DA0's siblings/fn_80237E7C
+    unsigned char active;   // selected: set by selectTrail, cleared by selectTrail's siblings/fn_80237E7C
     float field30;          // time the trail was selected (getActiveTimeSeconds)
 } TrailEntry;
 
@@ -239,15 +239,15 @@ void fn_80236918(void* alarm) {
 }
 
 extern void fn_80237A9C(void);
-extern void fn_80237DA0(char *, void *);
+extern void selectTrail(char *, void *);
 extern int getTrailStatus();
 /* Thunk for the no-op trail/anim hook: forwards to fn_80237A9C (the fourth of
  * the trail activate/deactivate/status hooks), empty in this build. */
 void fn_80236950(void) { fn_80237A9C(); }
 
 /* Thunk for the trail/anim "activate by name" hook: forwards the name to
- * fn_80237DA0, which selects the named entry and clears the others in its group. */
-void fn_80236954(char *name, void *unused) { fn_80237DA0(name, unused); }
+ * selectTrail, which selects the named entry and clears the others in its group. */
+void fn_80236954(char *name, void *unused) { selectTrail(name, unused); }
 
 extern void fn_80237E7C(char *, int);
 /* Thunk for the trail/anim "deactivate by name" hook: forwards the name to
@@ -778,7 +778,7 @@ extern char lbl_8055BA10[];
 extern char lbl_80498664[];
 extern char *gameStrrchr(char *, int);
 /* No-op trail/anim hook: fn_80236950 forwards here alongside the trail
- * activate/deactivate/status hooks (fn_80237DA0 / fn_80237E7C / getTrailStatus). */
+ * activate/deactivate/status hooks (selectTrail / fn_80237E7C / getTrailStatus). */
 void fn_80237A9C(void) {
 }
 
@@ -898,7 +898,7 @@ void fn_80237D00(void *arg0) {
 #pragma pop
 extern float getActiveTimeSeconds();
 #pragma use_lmw_stmw off
-void fn_80237DA0(char *name, void *unused) {
+void selectTrail(char *name, void *unused) {
     char *context = lbl_8055F0C0;
     register unsigned char zero = 0;
     register unsigned char one = 1;
