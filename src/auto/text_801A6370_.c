@@ -146,7 +146,7 @@ extern float lbl_8056242C;
 extern float lbl_80562430;
 extern void fn_801A6520(void);
 extern void fn_801BE168(void *, void *, void *, void *);
-extern void fn_801A7444(void *);
+extern void updateCameraImmediately(void *);
 #pragma cplusplus on
 struct Fn801A67C4Vt {
     virtual void d0(); virtual void d1(); virtual char *d2(); virtual void d3();
@@ -305,7 +305,7 @@ extern int defaultProxer;
  * that has just ended (mode 3, no longer running) also hands the record's own
  * settings - the floats at 0xD, 0x9 and 0x11 and the id at 0x15 unless it is
  * -1 - to the camera and its slot record, notes the slot with the array
- * manager (fn_80136EA4) and updates the camera at once (fn_801A7444), unless
+ * manager (fn_80136EA4) and updates the camera at once (updateCameraImmediately), unless
  * the camera has only just been started. */
 /* Per-frame update of a camera that follows a move record: restarts the state timer on state change, hands off the move when it still has time left, or finishes the move — copies the saved pose into the node, clears the up/side vectors, pushes the pose to the scene record — and, when the move just ended, hands the record's settings to the camera and its slot record and updates the camera. */ extern "C" void updateCameraMoveFollow(void *self) {
     char *camera = (char *)self;
@@ -361,7 +361,7 @@ extern int defaultProxer;
         fn_8018ADB4(self, *(float *)(*(char **)(camera + 0x2700) + 0x11));
         fn_80136EA4(defaultProxer, *(int *)(camera + 0x1EC));
         if ((gameState != 2 || *(int *)(camera + 0x2778) != 0) && gameState != 0)
-            fn_801A7444(self);
+            updateCameraImmediately(self);
         *(char *)(camera + 0x2741) = 0;
     }
     *(int *)(camera + 0x2778) = gameState;
@@ -889,7 +889,7 @@ extern float PSVECDotProduct(void *, void *);
 /* Updates object/camera state: computes blend via fn_801A7530/fn_801A69F4/
    fn_801A7178, scales vector at +0x124 by (1-blend), resets direction at +0x118
    if its dot product exceeds threshold, applies transform, and clears a flag. */
-void fn_801A7444(void *arg0) {
+void updateCameraImmediately(void *arg0) {
     float blend, one, up, side;
     char *obj = (char *)arg0;
     fn_801A7530(obj, &blend);
@@ -917,7 +917,7 @@ void fn_801A7444(void *arg0) {
 /* Blend parameters of the camera's move-following update.
  *
  * The camera (the object fn_801A6484 builds) is updated with four blend
- * parameters that fn_801A7444 reads back from here, the first of them the
+ * parameters that updateCameraImmediately reads back from here, the first of them the
  * factor between the camera's own pose and the pose the move record hands
  * back.  When the camera has no move to follow - the game state at 0x2610 is
  * 0, or the move has just ended (the flag at 0x2741) - it is blended all the
