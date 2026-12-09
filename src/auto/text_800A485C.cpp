@@ -888,7 +888,7 @@ inline void homebutton::gui::PaneManager::operator delete(void *p) {
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void*, s32);
 extern "C" void fn_800DCE10(void*, s32);
 extern "C" u32 fn_80060CC0(void*, u32, u32);
-extern "C" void fn_800D1B1C(s32, s32);
+extern "C" void remoteSpkSpeakerCommandCallback(s32, s32);
 extern "C" void fn_800D16C4();
 
 extern u32 lbl_8055DDB0;
@@ -21666,10 +21666,10 @@ extern "C" void fn_800D1AE4(OSAlarm *spk) {
 
 extern void* OSGetAlarmUserData(void);
 /* Retry-alarm handler: re-enable the remote speaker (WPAD_SPEAKER_ON) for the slot
- * stored as the alarm's user data, answering through fn_800D1B1C. */
+ * stored as the alarm's user data, answering through remoteSpkSpeakerCommandCallback. */
 extern "C" void remoteSpkRetrySpeakerOn(void) {
     void *speakerSlot = OSGetAlarmUserData();
-    fn_80060CC0(speakerSlot, WPAD_SPEAKER_ON, (u32)&fn_800D1B1C);
+    fn_80060CC0(speakerSlot, WPAD_SPEAKER_ON, (u32)&remoteSpkSpeakerCommandCallback);
 }
 
 /* WPAD's answer to "turn this slot's Wii Remote speaker on" - the callback
@@ -21685,7 +21685,7 @@ extern "C" void remoteSpkRetrySpeakerOn(void) {
  * Any other status, a controller that is not there or an error there is no
  * point retrying, leaves the slot alone.
  */
-extern "C" void fn_800D1B1C(s32 slot, s32 status) {
+extern "C" void remoteSpkSpeakerCommandCallback(s32 slot, s32 status) {
     u8 *spk = (u8 *)pRmtSpk;
     if (spk == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E960, 0xA3 /* HBMRemoteSpk.cpp */, lbl_8031E9A0);
@@ -21765,7 +21765,7 @@ extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
 extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *remoteSpk, s32 chan) {
     /* Connect the Wii Remote speaker on the given channel via WPAD and initialize its RemoteSpk slot. */
     if (((u8 *)remoteSpk)[0x1EC] != 0) {
-        fn_80060CC0((void *)chan, WPAD_SPEAKER_ON, (u32)&fn_800D1B1C);
+        fn_80060CC0((void *)chan, WPAD_SPEAKER_ON, (u32)&remoteSpkSpeakerCommandCallback);
         void *slot = (u8 *)remoteSpk + (chan * 0x68) + 0x30;
         memset(slot, 0, 0x20);
         ((u8 *)remoteSpk)[(chan * 0x68) + 0x5C] = 1;
@@ -21952,7 +21952,7 @@ extern "C" s32 ARCGetFileLength(void*);
 extern "C" void RemoteSpk_handleAction(s32, s32);
 extern "C" s32 ARCCloseFile(void*);
 extern "C" u32 fn_80060CC0(void*, u32, u32);
-extern "C" void fn_800D1B1C(s32, s32);
+extern "C" void remoteSpkSpeakerCommandCallback(s32, s32);
 
 struct PanicStruct {
     const char *msg;
