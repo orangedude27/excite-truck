@@ -372,19 +372,18 @@ void shutdownModelSubsystem(void* arg0) {
 
 extern f32 lbl_80561970;
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
-FloatPair8016A6B0 findMapMarkerPosition(const char *arg0, s32 arg1) {
+/* Find the map marker position for the ring-set marker named markerName: scan the model entry table (0x2C-byte entries, name at +1, case-insensitive) and compare the paired record's type field (+4) with ringSetType; on a match return the record's two marker floats (+0x30 first, +0x38 second), otherwise (0, 0). */
+FloatPair8016A6B0 findMapMarkerPosition(const char *markerName, s32 ringSetType) {
     register s32 nameOffset;
     register s32 recordOffset;
     register s32 index;
-    /* Find the course marker record matching name (arg0) and ring type (arg1),
-       returning its (first, second) position pair, or (0, 0) if not found. */
     index = 0;
     nameOffset = 0;
     recordOffset = 0;
     while (index < sModelEntryTable.unk_0x4) {
-        if (stricmp(sModelEntryTable.unk_0x0 + nameOffset + 1, arg0) == 0) {
+        if (stricmp(sModelEntryTable.unk_0x0 + nameOffset + 1, markerName) == 0) {
             char *records = *(char **)sModelRecordTable;
-            if (arg1 == *(s32 *)(records + recordOffset + 4)) {
+            if (ringSetType == *(s32 *)(records + recordOffset + 4)) {
                 FloatPair8016A6B0 result;
                 result.second = *(f32 *)(records + index * 0x48 + 0x38);
                 result.first = *(f32 *)(records + index * 0x48 + 0x30);
