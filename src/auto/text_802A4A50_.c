@@ -684,7 +684,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
 }
 #pragma pop
 extern void *fn_802AE4C8(s32);
-extern s32 fn_802A7370(s32, void *);
+extern s32 initMistItemFromObject(s32, void *);
 extern int strncmp(const char *, const char *, unsigned long);
 extern char lbl_8055CBF0;
 #pragma push
@@ -717,7 +717,7 @@ extern "C" s32 fn_802A5878(void) {
             if (strncmp(childItem->name(), &lbl_8055CBF0, 4) == 0) {
                 entry = operatorNew(0x40, &lbl_8055CBF0);
                 if (entry != 0) {
-                    entry = fn_802A7370(entry, childItem);
+                    entry = initMistItemFromObject(entry, childItem);
                 }
                 entryCount = lbl_8055F890;
                 handleTable[entryCount] = entry;
@@ -1689,7 +1689,7 @@ extern s32 fn_801EA140(void *);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" s32 fn_802A7370(s32 arg0, void *arg1) {
+extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
     struct Vec3 {
         float x, y, z;
     };
