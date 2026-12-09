@@ -366,7 +366,7 @@ s32 fn_8029788C(void *arg0) {
 }
 
 extern s32 fn_80296D2C(s32);
-extern s32 fn_802970C8(s32);
+extern s32 getFlipBookDuration(s32);
 extern float lbl_80564578;
 __declspec(section ".sdata") extern char lbl_8055CA40[];
 __declspec(section ".sdata") extern char *lbl_8055CA38[];
@@ -381,8 +381,8 @@ s32 fn_802978A0(FlipBookElem *elem) {
 }
 
 /* FlipBookElem::duration (vtable slot 0x10) -- returns the total playback
- * duration of this element's FlipBook collection, computed by fn_802970C8. */
+ * duration of this element's FlipBook collection, computed by getFlipBookDuration. */
 s32 fn_802978A8(FlipBookElem *elem) {
-    return fn_802970C8(elem->book);
+    return getFlipBookDuration(elem->book);
 }
 
