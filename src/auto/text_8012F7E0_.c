@@ -51,7 +51,7 @@ int decodeBase64Block(unsigned char *block) {
 extern int strlen(const char *);
 extern int decodeBase64Block(unsigned char *);
 #pragma use_lmw_stmw off
-int decodeBase64(unsigned char *decodedBytes, int maxDecodedBytes, unsigned char *encodedText) {
+/* Decode a base64-like string (length must be a multiple of 4) into bytes; return 1 on success, 0 on bad length or an invalid character. */ int decodeBase64(unsigned char *decodedBytes, int maxDecodedBytes, unsigned char *encodedText) {
     /* Decodes a base64-like string (length multiple of 4) into bytes, returning 1 on success or 0 on bad length/invalid chars. */
     int encodedLen = strlen((const char *)encodedText);
     int ok = 1;
