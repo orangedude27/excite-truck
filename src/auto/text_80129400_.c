@@ -155,6 +155,10 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
   s32 fieldIndex;
   u8 *actionIds;
   u8 *pad;
+  /* Per-frame pad update for one controller: rebuild its input state from its
+   * config table - refresh analog-stick directions, latch each button's press
+   * flag, queue an action (recordInputAction) for every fresh press, and then
+   * advance the auto-repeat timer. */
   pad = (u8 *) state;
   actionIds = (u8 *) config;
   isActive = 0;
