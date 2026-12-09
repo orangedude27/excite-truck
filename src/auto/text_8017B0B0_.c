@@ -223,7 +223,7 @@ void fn_8017B4AC(float * __restrict state, float * __restrict delta) {
 
 #pragma push
 #pragma processor 750
-void applyPhysicsImpulse(void *arg0, float *arg1, float *arg2, float arg3) {
+void applyPhysicsImpulse(void *arg0, float * __restrict arg1, float * __restrict arg2, float arg3) {
 #pragma scheduling 750
     float *state = (float *)arg0;
     float delta[3];
@@ -235,13 +235,13 @@ void applyPhysicsImpulse(void *arg0, float *arg1, float *arg2, float arg3) {
     float temp_f5;
     float temp_f6;
     float temp_f7;
-    temp_f6 = arg1[0] * arg3;
+    temp_f3 = arg1[2] * arg3;
     temp_f4 = arg1[1] * arg3;
-    temp_f2 = arg1[2] * arg3;
     temp_f7 = state[0x1A0 / 4] + arg3;
+    temp_f6 = arg1[0] * arg3;
     temp_f5 = state[0x188 / 4] + temp_f6;
-    temp_f3 = state[0x18C / 4] + temp_f4;
-    temp_f1 = state[0x190 / 4] + temp_f2;
+    temp_f4 = state[0x18C / 4] + temp_f4;
+    temp_f3 = state[0x190 / 4] + temp_f3;
     state[0x1A0 / 4] = temp_f7;
     state[0x188 / 4] = temp_f5;
     temp_f2 = arg2[1];
