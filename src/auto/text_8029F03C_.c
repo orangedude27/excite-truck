@@ -993,7 +993,7 @@ extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int GetRacerCount(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_802A042C(void *arg0, Unk802A0794Params *arg1) {
+void fn_802A042C(void *arg0, EffectEventParams *arg1) {
     struct Entry { unsigned int words[12]; };
     struct Entry copy;
     float bias, scale, upper, lower;
