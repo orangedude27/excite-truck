@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned char lbl_8055F714;
+extern unsigned char sSkidSystemActive;
 __declspec(section ".data") extern int sSkidHandlers;
 extern int sSkidHandlerCount;
 extern int lbl_8055F724;
@@ -35,7 +35,7 @@ void fn_8028CED8(void) {
     if (SkidSystem_PrepareData() != 0) {
         SkidSystem_InitBuffers();
         SkidSystem_RegisterUpdate(SkidSystem_UpdateCallback);
-        lbl_8055F714 = 1;
+        sSkidSystemActive = 1;
     }
 #undef SkidSystem_PrepareData
 #undef SkidSystem_InitBuffers
@@ -47,10 +47,10 @@ void fn_8028CED8(void) {
 void fn_8028CF18(void) {
 #define SkidSystem_ReleaseBuffers fn_8028D4A0
 #define SkidSystem_ReleaseEntries fn_8028D25C
-    if (lbl_8055F714 != 0) {
+    if (sSkidSystemActive != 0) {
         SkidSystem_ReleaseBuffers();
         SkidSystem_ReleaseEntries();
-        lbl_8055F714 = 0;
+        sSkidSystemActive = 0;
     }
 #undef SkidSystem_ReleaseEntries
 #undef SkidSystem_ReleaseBuffers
@@ -59,7 +59,7 @@ void fn_8028CF18(void) {
 /* Reset the skid system's per-entry items and global records, but only while it is active. */
 void fn_8028CF50(void) {
 #define SkidSystem_Reset  fn_8028D4FC
-    if (lbl_8055F714 != 0) {
+    if (sSkidSystemActive != 0) {
         SkidSystem_Reset();
     }
 #undef SkidSystem_Reset
@@ -67,7 +67,7 @@ void fn_8028CF50(void) {
 
 /* Tick this subsystem while active, but only when the frame delta is non-zero. */
 void fn_8028CF64(void) {
-    if (lbl_8055F714 != 0) {
+    if (sSkidSystemActive != 0) {
         float frameDelta = readFrameTime();
         float absFrameDelta = (float)__fabs((double)frameDelta);
         if (!(absFrameDelta <= s_floatEpsilon[0]))
@@ -84,7 +84,7 @@ void fn_8028CFB0(void) {
     int i;
     float scale;
     float savedTime;
-    if (lbl_8055F714 != 0) {
+    if (sSkidSystemActive != 0) {
         savedTime = fn_802C9A4C(lbl_8055F710);
         fn_802C9648(lbl_805643E8);
         entry = &sSkidHandlers;
