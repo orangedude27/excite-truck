@@ -784,7 +784,7 @@ void fn_80130FCC(char *dst, int size, int value) {
     boundedSprintf(dst, size, &lbl_80559AA0, 1, value);
 }
 #pragma scheduling on
-extern int lbl_802F8EE0[];
+extern int sOrdinalMessageKeys[];
 extern char lbl_8032B300[];
 #pragma scheduling invalid_target
 int getOrdinalText(int arg0) {
@@ -794,7 +794,7 @@ int getOrdinalText(int arg0) {
     int ones;
 
     /* Return the ordinal string for a value in the 0-10 range (TENTH when tens == 1). */
-    entry = &lbl_802F8EE0[0];
+    entry = &sOrdinalMessageKeys[0];
     ordinalTable[0] = *entry++;
     ordinalTable[1] = *entry++;
     ordinalTable[2] = *entry++;
