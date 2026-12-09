@@ -2141,7 +2141,7 @@ done:
 /* Refresh an achievement row's display label once the row is live and
  * unfinished: cache its rank and achievement id, copy the resource name into
  * the child label, format its "Level %d" tag and mark the child active. */
-void fn_8025BED0(void *arg0) {
+void refreshAchievementRowLabel(void *arg0) {
     typedef void (*Fmt)(char *, int, const char *, ...);
     AchievementRow *row = *(AchievementRow **)((char *)arg0 + 0x1C);
     if (row->flagC5 == 0)
