@@ -1997,11 +1997,11 @@ void applyTimelineTimeOffset(void) {
                 entryIndex++;
                 entryOffset += 0x30C;
             }
-            qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C,
-                  (int (*)(const void *, const void *))compareTimelineEntries);
+                      qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C,
+                (int (*)(const void *, const void *))compareTimelineEntries);
         }
     }
-    fn_801C957C(0);
+    set_text_entry(0);
 }
 #pragma pop
 
