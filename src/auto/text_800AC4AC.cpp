@@ -1595,7 +1595,7 @@ extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 arg1, s32 sector, s
     return 0;
 }
 
-extern "C" s32 fn_800A6624(void *device, s32 arg1, s32 sector, s32 offset, s32 count, s32 *ioCount) {
+extern "C" s32 vfipdmDiskTransfer(void *device, s32 arg1, s32 sector, s32 offset, s32 count, s32 *ioCount) {
     s32 block;
     s32 blockCount;
     s32 outSector;
@@ -2107,7 +2107,7 @@ extern "C" s32 fn_800A7484(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s
         arg3 -= end - size;
     }
 
-    result = fn_800A6624(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
+    result = vfipdmDiskTransfer(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
     if (result != 0) {
         return result;
     }
