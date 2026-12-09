@@ -98,42 +98,45 @@ bool MapFile_Exists(void) { return sMapFileList ? true : false; }
 
 static u8 GetCharOnMem_(u8 const* buf) { return *buf; }
 
-static u8 GetCharOnDvd_(u8 const* buf) {
+static u8 GetCharOnDvd_(u8 const* fileAddress) {
+    /* Reads one byte from the DVD-backed map file at a mapped address, refilling
+       the 0x200-byte cache block (32-byte aligned read with interrupts disabled)
+       when the address falls outside the cached range. */
     u32 endOffset;
     s32 blockOffset;
     const s32 bufferOffset = sMapBufOffset;
-    s32 address = (s32)(reinterpret_cast<u32>(buf) & ~0x80000000);
-    s32 offset = address - bufferOffset;
+    s32 addressValue = (s32)(reinterpret_cast<u32>(fileAddress) & ~0x80000000);
+    s32 offset = addressValue - bufferOffset;
 
-    if ((u32)address < sFileLength == false) {
+    if ((u32)addressValue < sFileLength == false) {
         return false;
     }
 
     if (bufferOffset < 0 || offset < 0 || ARRAY_COUNT(sMapBuf) <= offset) {
-        s32 len;
-        s32 size;
+        s32 readResult;
+        s32 readSize;
 
-        blockOffset = ROUNDDOWN(address, 32);
+        blockOffset = ROUNDDOWN(addressValue, 32);
         endOffset = (sMapBufOffset = blockOffset) + ARRAY_COUNT(sMapBuf);
-        offset = address - blockOffset;
+        offset = addressValue - blockOffset;
 
-        u32 length = sFileLength;
-        if (endOffset >= length) {
-            size = ROUND_UP(length - blockOffset, 32);
+        u32 fileLength = sFileLength;
+        if (endOffset >= fileLength) {
+            readSize = ROUND_UP(fileLength - blockOffset, 32);
         } else {
-            size = ARRAY_COUNT(sMapBuf);
+            readSize = ARRAY_COUNT(sMapBuf);
         }
 
-        int intrStatus = OSEnableInterrupts();
+        int interruptState = OSEnableInterrupts();
 
-        len = DVDReadAsyncPrio(&sFileInfo, sMapBuf, size, sMapBufOffset, NULL, 2);
+        readResult = DVDReadAsyncPrio(&sFileInfo, sMapBuf, readSize, sMapBufOffset, NULL, 2);
 
         while (DVDGetCommandBlockStatus(&sFileInfo.block)) {
         }
 
-        OSRestoreInterrupts(intrStatus);
+        OSRestoreInterrupts(interruptState);
 
-        if (len > 0 == false) {
+        if (readResult > 0 == false) {
             return false;
         }
     }
