@@ -890,7 +890,7 @@ extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Effec
 }
 #pragma opt_lifetimes reset
 extern "C" float randFloatBetween(float, float);
-extern void fn_802A0098(void *, void *, Unk802A0794Params *);
+extern void fn_802A0098(void *, void *, EffectEventParams *);
 extern int fn_8028E584(int, float *, float *);
 extern int emitEffectEntryJittered(int, float *, float *, float);
 extern float lbl_805646C4;
