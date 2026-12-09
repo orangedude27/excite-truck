@@ -16,6 +16,16 @@ extern char gLoadPoolAllocName[]; /* "loadpool" - allocation name for the load p
 extern char gModelPoolAllocName[]; /* "modelpool" - allocation name for model storage */
 extern void modPoolInitSlot(void *);
 __declspec(section ".sdata") extern char gModPoolAllocName[]; /* "modpool" - allocation name for the manager */
+
+/* Model-pool manager ("modpool"), 0x14 bytes. */
+struct ModelPoolManager {
+    void *slots;         /* 0x00: table of slotCount 0x40-byte model slots */
+    void *loadPool;      /* 0x04: load pool used for async model loads */
+    int slotCount;       /* 0x08: number of allocated slots */
+    int maxActive;       /* 0x0C: active-capacity limit used when evicting;
+                          *     also the entry count of the load pool */
+    int requestCounter;  /* 0x10: request stamp for oldest-first eviction */
+};
 /* Allocate and initialize a pooled manager: its inner load pool, backing slot storage, and a table of slotCount entries. */ void *modPoolCreate(int slotCount, int arg1, int arg2) {
     int count;
     void *manager;
