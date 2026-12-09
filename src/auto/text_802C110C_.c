@@ -14,7 +14,7 @@ extern int operatorNewArray(int, const char *);
 extern void fn_801D0590(void *);
 extern void fn_801D0800(void *);
 extern void *memset(void *, int, unsigned int);
-void fn_802C1928(void);
+void updateTreeHits(void);
 void fn_802C1A08(void);
 extern void freeNewArrayBlock(int);
 extern void fn_801D05B4(void *);
@@ -199,7 +199,7 @@ name_copied:
                                           sizeof(struct TreeHitRecord));
     } while (recordIndex < 8);
     hitIndex = 0;
-    fn_802C1928(); /* hand every queued hit back and clear the recent-hit table */
+    updateTreeHits(); /* hand every queued hit back and clear the recent-hit table */
     fn_802C1A08();
 
 #undef treeHandleBase
@@ -514,7 +514,7 @@ extern void fn_802BDFF4(void *, int);
 /* Manager tick: reset the eight score slots, flush the eight pending nodes
  * into the object table, then adjust and flag every registered object whose
  * score is below the threshold. */
-void fn_802C1928(void) {
+void updateTreeHits(void) {
     f32 *scores = (f32 *)((char *)&lbl_804C1050 + 4);
     scores[0] = -1000.0f;
     scores[2] = -1000.0f;

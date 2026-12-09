@@ -1454,7 +1454,7 @@ void fn_80179320(void) {
     fn_801B83A8();
     fn_801B34A4();
     fn_8026B6D0();
-    fn_802C1928();
+    updateTreeHits();
     fn_80134998();
     fn_801B265C();
     fn_801AED74();
