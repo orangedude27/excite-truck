@@ -53,7 +53,7 @@ extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float
 extern int fn_80265B5C(void);
 extern void suppressUiKeySound(void);
 extern void *lbl_8055F444;
-extern void *lbl_8055F448;
+extern void *gCurrentCreditsPage;
 extern void releaseArtSet(void *);
 extern void freeNewArrayBlock(void *);
 extern void *lbl_8055C458;
@@ -588,7 +588,7 @@ void *fn_802646D0(void *arg0)
   *((float *) (p + 0xd4)) = lbl_80563BF0;
   *((int *) (p + 0xbc)) = 0;
   *((float *) (p + 0xd0)) = lbl_80563C00 / f_12;
-  lbl_8055F448 = arg0;
+  gCurrentCreditsPage = arg0;
   return arg0;
 }
 #pragma pop
@@ -613,7 +613,7 @@ void *Credits_DestroyPage(void *obj, int freeFlag) {
     };
     struct ObjectView *self = (struct ObjectView *)obj;
     if (obj != 0) {
-        lbl_8055F448 = 0;
+        gCurrentCreditsPage = 0;
         if ((char *)obj + 0x78 != 0) {
             if (self->resourceB4 != 0) {
                 releaseArtSet(self->resourceB4);
@@ -647,9 +647,9 @@ void *Credits_DestroyPage(void *obj, int freeFlag) {
     return obj;
 }
 
-extern void *lbl_8055F448;
+extern void *gCurrentCreditsPage;
 void* fn_80264A54(void) {
-#define currentCreditsObject lbl_8055F448
+#define currentCreditsObject gCurrentCreditsPage
     /* Return the current credits page object created by fn_802646D0 (0 if none). */
     return currentCreditsObject;
 #undef currentCreditsObject
@@ -704,7 +704,7 @@ void fn_80264A5C(float farg0, float farg1) {
         spC = temp_f4;
         sp8 = temp_f3;
         sp18 = temp_f4;
-        temp_r31 = lbl_8055F448;
+        temp_r31 = gCurrentCreditsPage;
         temp_f0 = 1.0f;
         temp_f0 = *(float *)((char *)temp_r31 + 0x74) + *(float *)((char *)temp_r31 + 0x40);
         sp1C = temp_f3;
@@ -728,7 +728,7 @@ void fn_80264A5C(float farg0, float farg1) {
             *(float *)((char *)temp_r30 + 0x18) = *(float *)((char *)temp_r31 + 0x44);
             *(int *)((char *)temp_r30 + 0x1C) = randomInt(6, fn_80235FD8(*(int *)((char *)temp_r31 + 0x54)));
         }
-        temp_r31_2 = lbl_8055F448;
+        temp_r31_2 = gCurrentCreditsPage;
         temp_f4 = spC;
         temp_f0_2 = *(float *)((char *)temp_r31_2 + 0xD4) + *(float *)((char *)temp_r31_2 + 0xA0);
         temp_f2 = lbl_80563C0C + sp8;
