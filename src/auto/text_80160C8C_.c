@@ -365,7 +365,7 @@ extern s32 getLocalizedText(void *);
 extern int sTextureBarTop;
 extern int sTextureBarBot;
 extern int sTextureTutPass;
-extern int lbl_8055E2F4;
+extern int sTextureTutFail;
 extern int lbl_8055E2F8;
 extern int lbl_8055E2FC;
 extern unsigned char lbl_8032F588[];
@@ -839,7 +839,7 @@ extern "C" void setupUiResources(void) {
     sTextureBarTop = (int)RegisterTextureByName(lbl_8032F588 + 0x138, 0);
     sTextureBarBot = (int)RegisterTextureByName(lbl_8032F588 + 0x148, 0);
     sTextureTutPass = (int)RegisterTextureByName(lbl_8032F588 + 0x158, 0);
-    lbl_8055E2F4 = (int)RegisterTextureByName(lbl_8032F588 + 0x168, 0);
+    sTextureTutFail = (int)RegisterTextureByName(lbl_8032F588 + 0x168, 0);
     lbl_8055E2F8 = (int)RegisterTextureByName(lbl_8032F588 + 0x178, 0);
     lbl_8055E2FC = (int)ArtSetGet(lbl_8032F588 + 0x188);
 
@@ -880,7 +880,7 @@ extern "C" void teardownUiResources(void) {
     fn_802CAC54(sTextureBarTop);
     fn_802CAC54(sTextureBarBot);
     fn_802CAC54(sTextureTutPass);
-    fn_802CAC54(lbl_8055E2F4);
+    fn_802CAC54(sTextureTutFail);
     fn_802CAC54(lbl_8055E2F8);
     releaseArtSet(lbl_8055E2FC);
 
@@ -2187,7 +2187,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
         bodyStr = getLocalizedText(namePool + MSG_PASSED_BODY);
     } else {
         artBar = ((UiManager *)sUiManager)->getBar(namePool + UI_RESULTS_ART);
-        fn_801476D8((s32)artBar, -1, lbl_8055E2F4); // failing artwork
+        fn_801476D8((s32)artBar, -1, sTextureTutFail); // failing artwork
         setUiText(sUiManager, namePool + UI_RESULTS_TITLE,
             getLocalizedText(namePool + MSG_FAILED_HEAD));
         if (*(s32 *)((u8 *)hudBanner + 8) == FAIL_REASON_STUNT)
@@ -2570,7 +2570,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         setUiText(sUiManager, uiNames + 0x4D4, getLocalizedText(uiNames + 0x4E0));
         msgId = getLocalizedText(uiNames + 0x4F8);
     } else {
-        fn_801476D8((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F4);
+        fn_801476D8((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, sTextureTutFail);
         setUiText(sUiManager, uiNames + 0x4D4, getLocalizedText(uiNames + 0x510));
         pastTarget = *(f32 *)((u8 *)hud + 0x98) > *(f32 *)((u8 *)hud + 0x84);
         if (pastTarget) {
