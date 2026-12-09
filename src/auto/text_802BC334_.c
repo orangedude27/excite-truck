@@ -1413,6 +1413,8 @@ void fn_802BDFF4(void *node, int value) {
 }
 
 /* True when `p` lies inside the 16-byte-element block [start, start + count * 16). */
+#pragma push
+#pragma dont_inline off
 static inline int mapBlockContains(char *block, void *p) {
     int found = 0;
     if ((unsigned)p >= *(unsigned *)block && (unsigned)p < *(unsigned *)block + *(unsigned *)(block + 4) * 0x10) {
@@ -1440,6 +1442,7 @@ void *findMapObjectById(void *arg0) {
     }
     return 0;
 }
+#pragma pop
 #pragma scheduling on
 extern void *findMapObjectById(void *);
 extern void *findGridCell(short, short, short);
