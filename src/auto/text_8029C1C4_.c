@@ -31,7 +31,7 @@ extern void fn_8029E8E0(float *, int);
 extern void DrawModelInstance(int);
 extern void fn_8029D644(void *);
 extern float DrawList_distanceToCamera(void *);
-extern void fn_8029D550(void *, float *, float *);
+extern void getObjectBoundingSphere(void *, float *, float *);
 extern int fn_8029D4CC(void *);
 extern int fn_8029EAE8(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -134,7 +134,7 @@ void fn_8029C22C(void) {
         void *object;
         object = (void *)*slot;
         if (fn_8029D4CC(object)) {
-            fn_8029D550(object, position, &spread);
+            getObjectBoundingSphere(object, position, &spread);
             poolDistance = DrawList_distanceToCamera(position) - spread;
             if (bestObject == 0 || poolDistance < closestDistance) {
                 bestObject = object;
@@ -304,7 +304,7 @@ void fn_8029C650(void) {
 #pragma use_lmw_stmw off
 #pragma inline_depth(0)
 void checkWaterPoolSeparation(void) {
-    extern void fn_8029D550(void *, float *, float *);
+    extern void getObjectBoundingSphere(void *, float *, float *);
     extern float PSQUATMultiply(float *, float *);
     extern char kWaterPoolsTooCloseMsg[];
     extern void Abend_Panic(const char *, ...);
@@ -318,11 +318,11 @@ void checkWaterPoolSeparation(void) {
     poolA = waterPools;
     poolBase = poolA;
     for (i = 0; i < numWaterPools; ++poolA, ++i) {
-        fn_8029D550((void *)*poolA, positionA, &radiusA);
+        getObjectBoundingSphere((void *)*poolA, positionA, &radiusA);
         j = i + 1;
         poolB = poolBase + j;
         for (; j < numWaterPools; ++poolB, ++j) {
-            fn_8029D550((void *)*poolB, positionB, &radiusB);
+            getObjectBoundingSphere((void *)*poolB, positionB, &radiusB);
             if (PSQUATMultiply(positionA, positionB) < radiusB + (minDistance + radiusA))
                 Abend_Panic(kWaterPoolsTooCloseMsg);
         }
@@ -957,7 +957,7 @@ int fn_8029D4CC(void *arg0) {
 #pragma pop
 /* Read an object's bounding sphere: its center (x/y/z at +0x54/+0x58/+0x5C)
  * into center and its radius (+0x60) into radius. */
-void fn_8029D550(void *object, float *center, float *radius) {
+void getObjectBoundingSphere(void *object, float *center, float *radius) {
     center[0] = *(float *)((char *)object + 0x54);
     center[1] = *(float *)((char *)object + 0x58);
     center[2] = *(float *)((char *)object + 0x5C);
