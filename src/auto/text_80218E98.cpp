@@ -8979,30 +8979,30 @@ extern "C" void fn_80227DE8(void *self) {
                 (f32)((LocalObject *)self)->At78(),
                 (f32)(*(s32 *)((char *)self + 0x10) - *(s32 *)((char *)self + 8)));
 }
-extern "C" void *constructTopTabDisplay(void *self, s32 arg1, void *arg2, s32 arg3) {
+/* Construct a TopTabDisplay tab-slider widget: base widget setup from descriptor bounds, store the entry string table (+0x248) and label override (+0x24C), set the pre-centred flag (+0x244) when the descriptor's font selection is 1, then load the uifnt.gtx font (+0x250), top_tab.art (+0x254) and tab_box.art (+0x258) art sets, logging an abnormal-end message when a resource fails. */ extern "C" void *constructTopTabDisplay(void *widget, s32 stringTable, void *descriptor, s32 labelOverride) {
     /* Initialize this UI widget: run base setup, store vtable/config fields, load resources and log on failure. */
     char *base = lbl_8033D878;
     s32 resource;
 
-    ((void *(*)(void *, void *))fn_80218F80)(self, arg2);
-    *(s32 *)((u8 *)self + 0x248) = arg1;
-    *(void **)self = lbl_8033DF30;
-    *(s32 *)((u8 *)self + 0x24C) = arg3;
-    resource = *(s32 *)((u8 *)arg2 + 0xB0);
-    *(u8 *)((u8 *)self + 0x244) = (s8)((resource - 1) == 0);
+    ((void *(*)(void *, void *))fn_80218F80)(widget, descriptor);
+    *(s32 *)((u8 *)widget + 0x248) = stringTable;
+    *(void **)widget = lbl_8033DF30;
+    *(s32 *)((u8 *)widget + 0x24C) = labelOverride;
+    resource = *(s32 *)((u8 *)descriptor + 0xB0);
+    *(u8 *)((u8 *)widget + 0x244) = (s8)((resource - 1) == 0);
     resource = ((s32 (*)(const char *, s32))loadFontTexture)(base + 0x20C, resource);
-    *(s32 *)((u8 *)self + 0x250) = resource;
+    *(s32 *)((u8 *)widget + 0x250) = resource;
     if (resource == 0)
         Abend_Log(base + 0x408);
     resource = ((s32 (*)(const char *))ArtSetGet)(base + 0x42C);
-    *(s32 *)((u8 *)self + 0x254) = resource;
+    *(s32 *)((u8 *)widget + 0x254) = resource;
     if (resource == 0)
         Abend_Log(base + 0x438);
     resource = ((s32 (*)(const char *))ArtSetGet)(base + 0x3D4);
-    *(s32 *)((u8 *)self + 0x258) = resource;
+    *(s32 *)((u8 *)widget + 0x258) = resource;
     if (resource == 0)
         Abend_Log(base + 0x3E0);
-    return self;
+    return widget;
 }
 
 extern "C" void *fn_80227F5C(void *obj, s32 shouldFree) {
