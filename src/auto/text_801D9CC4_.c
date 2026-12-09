@@ -66,7 +66,7 @@ void *fn_801D9CC4(void *arg0)
 }
 #pragma opt_propagation reset
 /* Forward to releaseResource. */
-void fn_801D9F24(void) {
+void releaseResourceThunk(void) {
     releaseResource();
 }
 

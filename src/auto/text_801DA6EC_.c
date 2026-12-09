@@ -313,7 +313,7 @@ check:
 }
 #pragma scheduling reset
 extern void freeObjectIfDeleting(void *, int);
-extern void fn_801D9F24(void *);
+extern void releaseResourceThunk(void *);
 extern void unregisterManager(void *);
 #pragma scheduling off
 void *pathmanDestroy(void *object, int freeFlag) {
@@ -328,7 +328,7 @@ void *pathmanDestroy(void *object, int freeFlag) {
         entry = (unsigned char *)object + 8;
         for (i = 0; i < *(int *)((char *)object + 0x5808); i++) {
             freeObjectIfDeleting(*(void **)(entry + 0x28), 1);
-            fn_801D9F24(*(void **)(entry + 0x24));
+            releaseResourceThunk(*(void **)(entry + 0x24));
             entry += 0x2C;
         }
         if (object != 0) {
