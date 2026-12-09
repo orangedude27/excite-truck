@@ -5,7 +5,7 @@
 
 extern int vsprintf(char *str, const char *format, va_list ap);
 extern void Abend_Panic(void *arg0, ...);
-extern char lbl_8032BBC0[];
+extern char sBufferOverflowMsg[];
 #pragma push
 #pragma scheduling invalid_target
 void boundedSprintf(char *buffer, int bufferSize, const char *fmt, ...) {
@@ -17,7 +17,7 @@ void boundedSprintf(char *buffer, int bufferSize, const char *fmt, ...) {
     writtenChars = vsprintf(buffer, fmt, args);
     va_end(args);
     if (writtenChars >= bufferSize) {
-        Abend_Panic(lbl_8032BBC0, writtenChars + 1, bufferSize);
+        Abend_Panic(sBufferOverflowMsg, writtenChars + 1, bufferSize);
     }
     buffer[bufferSize - 1] = 0;
 }
