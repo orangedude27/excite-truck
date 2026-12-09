@@ -6790,21 +6790,21 @@ struct MenuSoundList {
 // once, any other mode fades them over 0.3 (see fn_80219358 / fn_802193C8).
 #pragma push
 #pragma processor 750
-extern "C" void updateSoundListLevels(MenuSoundList *list, s32 mode) {
-    register f32 level;
+extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {
+    register f32 rowLevel;
     s32 soundMgr;
     s32 row = 0;
     while (row < fn_802237E8(list)) {
         if (row == *list->selected) {
-            if (mode == 2) level = zeroScalar;
-            else level = highlightFadeSeconds;
+            if (fadeMode == 2) rowLevel = zeroScalar;
+            else rowLevel = highlightFadeSeconds;
             soundMgr = list->soundMgr;
-            fn_80218968(soundMgr, fn_802237F0((s32)list, row), level);
+            fn_80218968(soundMgr, fn_802237F0((s32)list, row), rowLevel);
         } else {
-            if (mode == 2) level = zeroScalar;
-            else level = highlightFadeSeconds;
+            if (fadeMode == 2) rowLevel = zeroScalar;
+            else rowLevel = highlightFadeSeconds;
             soundMgr = list->soundMgr;
-            fn_8021889C(soundMgr, fn_802237F0((s32)list, row), level);
+            fn_8021889C(soundMgr, fn_802237F0((s32)list, row), rowLevel);
         }
         row++;
     }
