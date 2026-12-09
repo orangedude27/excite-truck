@@ -1567,10 +1567,12 @@ extern "C" s32 fn_800A6480(void *device, s32 arg1) {
 }
 #pragma dont_inline reset
 
-/* Converts a sector range to device blocks, runs the device operation callback
- * at vtable offset 0x14 with cancel checks before and after, then converts the
- * result back to sectors and reports I/O errors. */
-extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 arg1, s32 sector, s32 offset, s32 count, s32 *ioCount) {
+/* Move `sectorCount` sectors of `sectorSize` bytes at `sector` between the
+ * device and `buffer`: translate the sector range to device blocks, run the
+ * device's transfer callback (vtable +0x14) under its semaphore, translate the
+ * transferred block count back to sectors, and report I/O errors through the
+ * device request. */
+extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 buffer, s32 sector, s32 sectorCount, s32 sectorSize, s32 *ioCount) {
     s32 block;
     s32 blockCount;
     s32 outSector;
@@ -1580,17 +1582,17 @@ extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 arg1, s32 sector, s
     s32 (*callback)(void *, s32, s32, s32, s32 *);
 
     convert = (s32 (*)(void *, s32, s32, s32, s32 *, s32 *))VFipdm_disk_convert_sector_into_block;
-    result = convert(device, sector, offset, count, &block, &blockCount);
+    result = convert(device, sector, sectorCount, sectorSize, &block, &blockCount);
     if (result != 0)
         return result;
     if (fn_800B8004(*(s32 *)((u8 *)device + 0x14)) != 0)
         return 0x14;
     callback = *(s32 (**)(void *, s32, s32, s32, s32 *))((u8 *)*(void **)((u8 *)device + 4) + 0x14);
-    result = callback(device, arg1, block, blockCount, ioCount);
+    result = callback(device, buffer, block, blockCount, ioCount);
     if (fn_800B8048(*(s32 *)((u8 *)device + 0x14)) != 0)
         return 0x14;
     convert_back = (s32 (*)(void *, s32, s32, s32, s32 *, s32 *))VFipdm_disk_convert_block_into_sector;
-    convert_back(device, block, *ioCount, count, &outSector, ioCount);
+    convert_back(device, block, *ioCount, sectorSize, &outSector, ioCount);
     if (result != 0) {
         fn_800A71D0((void *)*(s32 *)((u8 *)device + 0x2C), result);
         return 0x15;
