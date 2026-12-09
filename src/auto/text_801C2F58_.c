@@ -2071,7 +2071,7 @@ extern char lbl_8055AA5C;
 extern char lbl_8055AA64;
 extern char lbl_80336F24[];
 /* Append a sound sample entry to the debug timeline (random or numbered), format a status message, and sort the timeline. */
-void fn_801C77FC(void) {
+void addSoundSampleToTimeline(void) {
     char sampleName[0x10];
     void *entry = appendTimelineEntry();
     s32 flag;
@@ -2819,7 +2819,7 @@ void fn_801C855C(void)
   items[4].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
   items[5].name = (void *) (base + 0x7a0);
-  items[5].callback = (void *) fn_801C77FC;
+  items[5].callback = (void *) addSoundSampleToTimeline;
   items[5].id = 0x0;
   items[5].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
