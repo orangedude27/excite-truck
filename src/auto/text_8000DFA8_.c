@@ -2318,13 +2318,11 @@ s32 fn_800122B4(s32 number, s32 outBuffer) {
 void fn_8000F158(void) {
     /* Shut down UI text: release the big-text texture, free the active font and
        text queue, then clear the cached default UI font handle. */
-#define bigTextTextureHandle bigTextFontHandle
 #define defaultUiFontHandle  gDefaultUiFont
-    releaseFontBlock(bigTextTextureHandle);
+    releaseFontBlock(bigTextFontHandle);
     fn_80234470();
     defaultUiFontHandle = 0;
 #undef defaultUiFontHandle
-#undef bigTextTextureHandle
 }
 
 extern void fn_801310B4(void *, s32, s32);
