@@ -219,7 +219,7 @@ extern void fn_80017AC8(void*);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_80017B40(void *arg0, s32 arg1) {
+void buildVehicleList(void *arg0, s32 arg1) {
     /* Collect object IDs whose flags allow selection and whose endpoint IDs are absent from the exclusion set, then shuffle the collected list. */
     register s32 i;
     register s32 objectIdA;
@@ -261,13 +261,13 @@ extern void fn_80017D5C(void *);
 void fn_80017C18(void *arg0, s32 *arg1)
 {
   char *__repair_addr;
-  register s32 *entry;
+  register s32 k;
   register s32 *items;
   register void *cursor;
   register s32 i;
   register s32 n;
   register void *object;
-  register s32 k;
+  register s32 *entry;
   s32 j;
   s32 offset;
   unsigned long target;
@@ -359,7 +359,7 @@ void BuildEntryPairs(s32 *pairList, s32 numPairs, s32 *exclusions) {
         drivers.items = drivers.buf; drivers.count = 0; drivers.capacity = 50;
         fn_80017A2C(&drivers, (s32)exclusions);
         vehicles.capacity = 50; vehicles.items = vehicles.buf; vehicles.count = 0;
-        fn_80017B40(&vehicles, (s32)exclusions);
+        buildVehicleList(&vehicles, (s32)exclusions);
         altVehicles.capacity = 50; altVehicles.items = altVehicles.buf; altVehicles.count = 0;
         fn_80017C18(&altVehicles, exclusions);
         for (pairIndex = 0; pairIndex < numPairs; pairIndex++) {
