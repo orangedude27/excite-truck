@@ -2071,7 +2071,7 @@ void fn_80234AEC(void) {
 /* Text draw settings kept inside a HUD/screen object; fn_80234AFC and friends read
    these to draw a formatted string (see drawTextLine for the draw call itself). */
 typedef struct {
-    s32 font;        /* font context pointer, e.g. the "bigtext.gtx" one at lbl_8055D498 */
+    s32 font;        /* font context pointer, e.g. the "bigtext.gtx" one at bigTextFontHandle */
     s32 color;       /* RGBA pen colour, 0xFF000000 = shadowed text */
     s32 style;       /* layout flags passed to applyTextAlignmentOffset (wrap/spacing modes) */
     f32 scale;       /* text scale */

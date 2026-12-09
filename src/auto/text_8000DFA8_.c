@@ -46,7 +46,7 @@ extern f32 fn_80011E54(void);
 extern f32 fn_80011E90(void);
 extern f32 fn_80011E1C(s32);
 extern f32 fn_80011DC0(s32);
-extern s32 lbl_8055D498;
+extern s32 bigTextFontHandle;
 extern void fn_80234470(void);
 extern void releaseFontBlock();
 
@@ -119,7 +119,7 @@ extern s32 lbl_80558A94;
  * create its instance; returns the handle mrModelUnload (fn_802C6CF8) releases. */
 extern s32 fn_802C6FC0(s32, s32, s32);
   extern void fn_80234470(void);
-  extern s32 lbl_8055D498;
+  extern s32 bigTextFontHandle;
   extern s32 lbl_8055D49C;
   extern s32 fn_8023441C(void);
   extern f32 fn_80011EDC(void);
@@ -888,7 +888,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
 #pragma scheduling invalid_target
 /* printf-style draw with the large font: formats the message into a scratch buffer
    and queues a draw of it (drawTextLine) with the "bigtext.gtx" font context
-   (lbl_8055D498) in the given colour and line height, at (x, y) and at the given
+   (bigTextFontHandle) in the given colour and line height, at (x, y) and at the given
    text scale -- unlike drawUITextf, which draws the same way with the normal UI
    font, the scale is used as-is and not multiplied by the UI scale gUITextScale.
    The two trailing floats are the default 0.0f and 1.0f pen values. */
@@ -897,7 +897,7 @@ void drawBigTextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, 
     va_list args;
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
-    drawTextLine(textBuffer, lbl_8055D498, color, lineHeight, x, y, scale, gFloatZero, gFloatOne);
+    drawTextLine(textBuffer, bigTextFontHandle, color, lineHeight, x, y, scale, gFloatZero, gFloatOne);
 }
 #pragma scheduling on
 #pragma pop
@@ -2318,7 +2318,7 @@ s32 fn_800122B4(s32 number, s32 outBuffer) {
 void fn_8000F158(void) {
     /* Shut down UI text: release the big-text texture, free the active font and
        text queue, then clear the cached default UI font handle. */
-#define bigTextTextureHandle lbl_8055D498
+#define bigTextTextureHandle bigTextFontHandle
 #define defaultUiFontHandle  gDefaultUiFont
     releaseFontBlock(bigTextTextureHandle);
     fn_80234470();
@@ -2799,7 +2799,7 @@ void fn_8000F0E4(void) {
 #define defaultUiFontHandle   gDefaultUiFont
 #define uiTextScaleMetric     lbl_80558A90
 #define uiScaleFactor         lbl_8055D49C
-#define bigTextTextureHandle  lbl_8055D498
+#define bigTextTextureHandle  bigTextFontHandle
 #define uiTextScaleMultiplier gUITextScale
 #define bigTextTextureName    lbl_802FC414
     s32 fontHandle;
