@@ -300,7 +300,7 @@ extern double mslSqrt(double);
 extern void fn_801E9DC4(void *);
 extern s32 fn_802A0FBC(void);
 extern void findDecalTrackCrossing(float *, float *);
-extern void fn_802A92CC(void);
+extern void initZoneLiteDisplay(void);
 extern s32 DrawListWrapper_create(s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern char lbl_80349914[];
@@ -320,7 +320,7 @@ void fn_802A1290(void) {
     s32 n, i, j;
     float k, sz, a, scale, lo, d, b, hi;
     float t, offsetX, offsetY;
-    fn_802A92CC();
+    initZoneLiteDisplay();
     if (fn_802A0FBC() != 0) {
         lbl_8055F844 = RegisterTextureByName(lbl_80349914, 0);
         n = (s32)(lbl_80564704 / lbl_80564708) | 1;

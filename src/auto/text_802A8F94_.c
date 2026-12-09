@@ -188,7 +188,7 @@ extern s32 RegisterTextureByName(void *, s32);
 extern void fn_802A9574(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_802A92CC(void) {
+void initZoneLiteDisplay(void) {
     f32 value1;
     f32 value0;
     u8 result;
