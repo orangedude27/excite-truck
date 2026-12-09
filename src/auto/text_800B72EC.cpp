@@ -19188,23 +19188,26 @@ void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
     }
 }
 
-void fftButterflyStride4(s32 *a, s32 *b, s32 *coeff) {
-    s32 c0 = coeff[0];
-    s32 c1 = coeff[1];
-    s32 c2 = coeff[2];
-    s32 c3 = coeff[3];
+void fftButterflyStride4(s32 *sum, s32 *diff, s32 *scales) {
+    /* One butterfly stage of the fixed-point FFT: over 4 groups of 4 lanes, store
+     * each pair's sum in `sum` and the difference scaled by a per-lane
+     * fixed-point coefficient (>> 24) in `diff`. */
+    s32 scale0 = scales[0];
+    s32 scale1 = scales[1];
+    s32 scale2 = scales[2];
+    s32 scale3 = scales[3];
     for (s32 i = 0; i < 4; i++) {
         s32 bb, aa, dd;
-        bb = b[0]; aa = a[0]; dd = aa - bb;
-        a[0] = aa + bb; b[0] = (s32)(((s64)dd * c0) >> 24);
-        bb = b[1]; aa = a[1]; dd = aa - bb;
-        a[1] = aa + bb; b[1] = (s32)(((s64)dd * c1) >> 24);
-        bb = b[2]; aa = a[2]; dd = aa - bb;
-        aa += bb; a[2] = aa; b[2] = (s32)(((s64)dd * c2) >> 24);
-        bb = b[3]; aa = a[3]; dd = aa - bb;
-        a[3] = aa + bb; b[3] = (s32)(((s64)dd * c3) >> 24);
-        a += 8;
-        b += 8;
+        bb = diff[0]; aa = sum[0]; dd = aa - bb;
+        sum[0] = aa + bb; diff[0] = (s32)(((s64)dd * scale0) >> 24);
+        bb = diff[1]; aa = sum[1]; dd = aa - bb;
+        sum[1] = aa + bb; diff[1] = (s32)(((s64)dd * scale1) >> 24);
+        bb = diff[2]; aa = sum[2]; dd = aa - bb;
+        aa += bb; sum[2] = aa; diff[2] = (s32)(((s64)dd * scale2) >> 24);
+        bb = diff[3]; aa = sum[3]; dd = aa - bb;
+        sum[3] = aa + bb; diff[3] = (s32)(((s64)dd * scale3) >> 24);
+        sum += 8;
+        diff += 8;
     }
 }
 
