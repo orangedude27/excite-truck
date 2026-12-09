@@ -209,7 +209,7 @@ enum DrTexMap {
  * 1 are deliberately absent: they abort here, so only the 0x40.. pair reaches
  * this code.  An id the switch does not know prints
  * "drgc/tex: 0x%x is unrecognized tex format" and exits. */
-int fn_802D76DC(int texFormat) {
+int drTexFormatHasAlpha(int texFormat) {
     switch (texFormat) {
     case DRTEX_OLD_RGBA8:
     case DRTEX_C4:
@@ -274,7 +274,7 @@ void drApplyTexDescState(const void *arg0, const void *arg1)
   {
     *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x40;
   }
-  if (fn_802D76DC(*((u32 *) arg1) & 0xFF) != 0)
+  if (drTexFormatHasAlpha(*((u32 *) arg1) & 0xFF) != 0)
   {
     *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x100;
   }
