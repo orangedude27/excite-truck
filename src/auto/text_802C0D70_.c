@@ -48,7 +48,7 @@ void updateSunDirection(int resourceId) {
      * loading direction data from the resource when available or falling back
      * to defaults, then normalizing and applying it. */
     extern char gSunResourceId[4];
-    extern char lbl_8055CF90[4];
+    extern char sSunItemName[4];
     extern float gSunDirection[3];
     extern float lbl_80564E38;
     extern float lbl_80564E3C;
@@ -67,7 +67,7 @@ void updateSunDirection(int resourceId) {
         if (resourceId == -1) {
             goto default_values;
         }
-        if (((int (*)(int, char *, void **))findMRJTItemValue)(resourceId, lbl_8055CF90, &sp8) == 0) {
+        if (((int (*)(int, char *, void **))findMRJTItemValue)(resourceId, sSunItemName, &sp8) == 0) {
             goto default_values;
         }
         gSunDirection[0] = *(float *)((char *)sp8 + 0x24);
