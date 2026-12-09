@@ -1233,7 +1233,7 @@ extern "C" void fn_8021095C(void) {
 extern long applyTrackMusicRequest(void);
 extern long activateDashSoundSlot(void);
 #pragma scheduling invalid_target
-long handleTrackMusicDashCommand(long keyCode) {
+/* Handle one track-music dash command: 0x126/0x128 move the song selection, 0x125/0x127 step the page, 0x53 confirms/applies; handled keys refresh the active entry and return 1, all others return 0. */ long handleTrackMusicDashCommand(long keyCode) {
     /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (moveTrackMusicSelection), 0x125/0x127 step the page or toggle OFF/RANDOM (stepTrackMusicPage), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (activateDashSoundSlot) and return 1; all others return 0. */
     switch (keyCode) {
     case 0x126:
