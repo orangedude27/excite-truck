@@ -1398,7 +1398,7 @@ extern float lbl_80564D18;
 void setPooledObjectFlag(void *, int);
 /* If the owner back-pointer stored 8 bytes before `node` is non-null, set the
  * owner's +0xC byte field to `value` via setPooledObjectFlag. */
-void fn_802BDFF4(void *node, int value) {
+void setOwnerFlag(void *node, int value) {
     node = *(void **)((char *)node - 8);
     if (node != 0) {
         setPooledObjectFlag(node, value);

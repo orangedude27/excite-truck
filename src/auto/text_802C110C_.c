@@ -508,7 +508,7 @@ extern f32 gRecentTreeHits[16];
 extern f32 lbl_80564E58;
 extern f32 lbl_80564E70;
 extern f32 lbl_80564E74;
-extern void fn_802BDFF4(void *, int);
+extern void setOwnerFlag(void *, int);
 #pragma push
 #pragma processor 750
 /* Tree-hit subsystem tick: clear the eight recent-hit times in
@@ -517,7 +517,7 @@ extern void fn_802BDFF4(void *, int);
  * back to their trees (returnTreeHitPose), then walk gTreeList: a tree whose
  * Y (+0x28) is below the cut threshold lbl_80564E70 (-2000) has lbl_80564E74
  * (-9000) subtracted from its Y and its object header flagged with 1
- * (fn_802BDFF4). */
+ * (setOwnerFlag). */
 void updateTreeHits(void) {
     f32 *hitTimes = (f32 *)((char *)&gRecentTreeHits + 4);
     hitTimes[0] = -1000.0f;
@@ -546,7 +546,7 @@ void updateTreeHits(void) {
             int *tree = (int *)*(int *)((char *)(int *)gTreeList + byteOffset);
             if (*(f32 *)((char *)tree + 0x28) < cutY) {
                 *(f32 *)((char *)tree + 0x28) -= drop;
-                ((void (*)(int *, int))fn_802BDFF4)(
+                ((void (*)(int *, int))setOwnerFlag)(
                     (int *)*(int *)((char *)(int *)gTreeList + byteOffset), 1);
             }
         }
@@ -702,7 +702,7 @@ extern void fn_801796EC(int, void *, int);
         tree = (struct TreeObject *)*(void **)(base + treeIndex * 4);
         tree->pos[1] += lbl_80564E74; /* drop it out of the world */
         ((Dispatch *)hit)->setTree(0); /* the hit no longer holds the tree */
-        fn_802BDFF4((struct TreeObject *)*(void **)(base + treeIndex * 4), 0);
+        setOwnerFlag((struct TreeObject *)*(void **)(base + treeIndex * 4), 0);
     }
 done:
     ;
