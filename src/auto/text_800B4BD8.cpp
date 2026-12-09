@@ -10900,7 +10900,7 @@ extern "C" const u8 lbl_80560D9D;
 }
 
 extern "C" s32 fn_800A8EA0(void *, u32, void **);
-extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32 offset, s32 size) {
+/* Reads `length` bytes at byte `offset` of `sector`'s cached page in `volume` into `dest` (9 if inaccessible, 10 if out of range). */ extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dest, u32 sector, u32 offset, s32 length) {
     /* Reads `size` bytes from the cached page for `sector` of `volume` at byte `offset` into `dst` (returns 9 if inaccessible, 10 if out of range). */
     void *page;
     if (!(M2C_FIELD(volume, u16 *, 0x1F8C) & 1) || VFiPFVOL_IsMediaPresent(volume) == 0) {
@@ -10908,14 +10908,14 @@ extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32
     }
     if (sector >= M2C_FIELD(volume, u32 *, 8) ||
         offset >= M2C_FIELD(volume, u16 *, 0) ||
-        (s32)(offset + size) > (s32)M2C_FIELD(volume, u16 *, 0)) {
+        (s32)(offset + length) > (s32)M2C_FIELD(volume, u16 *, 0)) {
         return 10;
     }
     s32 result = fn_800A8EA0(volume, sector, &page);
     if (result != 0) {
         return result;
     }
-    VFipf_memcpy(dst, M2C_FIELD(page, u8 **, 8) + offset, size);
+    VFipf_memcpy(dest, M2C_FIELD(page, u8 **, 8) + offset, length);
     return 0;
 }
 
