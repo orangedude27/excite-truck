@@ -1412,6 +1412,15 @@ void fn_802BDFF4(void *node, int value) {
     }
 }
 
+/* True when `p` lies inside the 16-byte-element block [start, start + count * 16). */
+static inline int mapBlockContains(char *block, void *p) {
+    int found = 0;
+    if ((unsigned)p >= *(unsigned *)block && (unsigned)p < *(unsigned *)block + *(unsigned *)(block + 4) * 0x10) {
+        found = 1;
+    }
+    return found;
+}
+
 void *findMapObjectById(void *arg0) {
     int found;
     char *entry = *(char **)&lbl_804C00D4;
@@ -1419,10 +1428,9 @@ void *findMapObjectById(void *arg0) {
     char *item;
     for (i = 0; i < *(int *)((char *)&lbl_804C00D4 + 4); i++, entry += 0x60) {
         if (*(char **)(entry + 0x58) != 0) {
-            item = *(char **)(entry + 0x58);
-            item = *(char **)(item + 8);
+            item = *(char **)(*(char **)(entry + 0x58) + 8);
             found = 0;
-            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + (unsigned)*(int *)(item + 4) * 0x10) {
+            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + ((unsigned)*(int *)(item + 4) << 4)) {
                 found = 1;
             }
             if (found != 0) {
