@@ -1858,7 +1858,7 @@ extern "C" void fn_801D1008(void* this_, u32 a);
 extern "C" void destroyVehicleRenderObject(void* this_, u32 a);
 extern "C" void fn_8012A260(void* this_, u32 a);
 extern "C" void fn_801CBD04(void* this_);
-extern "C" void fn_801D0DFC(void* this_);
+extern "C" void fn_801D0DFC_PLACEHOLDER(void* this_);
 extern "C" void removeBgObject(void* this_);
 extern "C" void fn_8027AF94(void* this_);
 extern "C" void fn_802916E4(void* this_);
