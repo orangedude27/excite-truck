@@ -1560,25 +1560,28 @@ extern s32 getControlScheme(void);
 extern s32 fn_800053CC(void);
 extern s32 updateTipsOverlayFade(void);
 #pragma dont_inline fn_800057BC
-/* Updates per-frame game state values and runs the main scene update/dispatch sequence. */
+/* Scene update for frames with no active UI screen: caches the game state,
+ * elapsed time and racer count in the session block, reloads the draw matrix,
+ * picks the camera FOV by racer count (0.826 with 3 or more racers, else
+ * 1.4396), updates the HUD overlays and flushes the queued drawing. */
 void runSceneUpdate(void) {
-    char stack[0x28];
-    f32 f3;
-    f32 f0;
-    s32 mode;
+    char matrix[0x28];
+    f32 fov;
+    f32 fovManyRacers;
+    s32 racerCount;
 
-    ((s32 *)lbl_8034EE84)[3] = ((s32 (*)(void))getGameStateSub)();
-    ((f32 *)lbl_8034EE84)[4] = ((f32 (*)(void))getGameTimeSeconds)();
-    ((s32 *)lbl_8034EE84)[6] = ((s32 (*)(void))GetRacerCount)();
+    ((s32 *)gSessionState)[SESSION_GAME_STATE_WORD] = ((s32 (*)(void))getGameStateSub)();
+    ((f32 *)gSessionState)[SESSION_GAME_TIME_WORD] = ((f32 (*)(void))getGameTimeSeconds)();
+    ((s32 *)gSessionState)[SESSION_RACER_COUNT_WORD] = ((s32 (*)(void))GetRacerCount)();
 
-    fn_80230B5C(stack);
-    DrawList_loadMatrix(stack);
+    fn_80230B5C(matrix);
+    DrawList_loadMatrix(matrix);
 
-    mode = ((s32 *)lbl_8034EE84)[6];
-    f0 = lbl_80560194;
-    f3 = lbl_80560198;
-    f3 = (mode > 2) ? f3 : f0;
-    setCameraProjection(lbl_80560130, lbl_80560124, f3);
+    racerCount = ((s32 *)gSessionState)[SESSION_RACER_COUNT_WORD];
+    fov = lbl_80560194;
+    fovManyRacers = lbl_80560198;
+    fov = (racerCount > 2) ? fovManyRacers : fov;
+    setCameraProjection(lbl_80560130, lbl_80560124, fov);
 
     selectPlayerHudOverlays();
     fn_80161C18();
