@@ -278,13 +278,14 @@ extern int sPhobTypeTable[];
 extern char sMutPhobInvalidTypeMsg[];
 extern int stricmp(const char *, const char *);
 /* Look up a physics object ("phob") type id by name in sPhobTypeTable (pairs of
- * name string and type id: sphere=1, tube=2, hinged=3, cube=4). Returns 0 and
- * logs sMutPhobInvalidTypeMsg ("mut_phob: invalid type '%s'") if the name is unknown. */
+ * name string and type id: sphere=1, tube=2, hinged=3, cube=4).  The table is
+ * copied to the stack first so the scan can index it; returns 0 and panics with
+ * sMutPhobInvalidTypeMsg ("mut_phob: invalid type '%s'") if the name is unknown. */
 int phobTypeFromName(const char *typeName) {
-    int table[8];
+    int pairTable[8];
     int *src = sPhobTypeTable;
-    int *dst = table;
-    int *entry = table;
+    int *dst = pairTable;
+    int *entry = pairTable;
     unsigned int i = 0;
     *dst++ = *src++;
     *dst++ = *src++;
@@ -296,7 +297,7 @@ int phobTypeFromName(const char *typeName) {
     *dst = *src;
     do {
         if (stricmp(typeName, (const char *)entry[0]) == 0) {
-            return *(int *)((char *)table + 4 + (i << 3));
+            return *(int *)((char *)pairTable + 4 + (i << 3));
         }
         ++i;
         entry += 2;
