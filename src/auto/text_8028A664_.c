@@ -438,11 +438,11 @@ extern s32 updateFXSequence(void *sequence, void *pos, f32 elapsed);
 /* Advances every live explosion in the spawn queue: each instance's FXSequence is
    played at its spawn position for the time since it started, and instances whose
    sequence has finished are dropped, the last queued one moving into their slot. */
-void updateExplosionSpawns(void) {
+/* Advances every live explosion effect for the elapsed time since its spawn, retiring finished ones by swapping in the last queued entry. */ void updateExplosionSpawns(void) {
     f32 now = getGameTimeSeconds();
     struct FxSpawn *spawn = (struct FxSpawn *)fxSpawnQueue;
-    s32 i = 0;
-    while (i < FX_SPAWN_COUNT) {
+    s32 slot = 0;
+    while (slot < FX_SPAWN_COUNT) {
         if (!updateFXSequence(spawn->sequence, &spawn->pos, now - spawn->spawnTime)) {
             struct FxSpawn *last = (struct FxSpawn *)fxSpawnQueue + --FX_SPAWN_COUNT;
             spawn->spawnTime = last->spawnTime;
@@ -450,7 +450,7 @@ void updateExplosionSpawns(void) {
             spawn->sequence = last->sequence;
         } else {
             spawn++;
-            i++;
+            slot++;
         }
     }
 }
