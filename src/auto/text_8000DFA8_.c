@@ -787,15 +787,17 @@ extern f32 lbl_805602B0, lbl_805602E8;
 
 #pragma push
 #pragma processor 750
-void drawScaledText(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
+void drawScaledText(s32 fontSet, s32 adjustFlags, const char *fmt, f32 scale, f32 x, f32 y, ...) {
     #pragma scheduling invalid_target
     char buffer[0x200];
     va_list args;
 
-    /* Format a printf-style string and draw it with queueTextDraw, scaling text by gUITextScale (0.733333). */
-    va_start(args, farg2);
+    /* Format a printf-style string and queue it for drawing with queueTextDraw,
+       applying gUITextScale (0.733333) to the scale; adjustFlags selects the
+       alignment pass handled inside queueTextDraw. */
+    va_start(args, y);
     vsprintf(buffer, fmt, args);
-    queueTextDraw(buffer, arg0, arg1, 0, farg1, farg2, gUITextScale * farg0);
+    queueTextDraw(buffer, fontSet, adjustFlags, 0, x, y, gUITextScale * scale);
 }
 #pragma pop
 
