@@ -288,7 +288,7 @@ extern "C" u8 lbl_802F3408[];
 extern "C" void fn_800B78F4(void *, void *);
 extern "C" s32 WPADSetSamplingCallback(s32, void *);
 extern "C" s32 fn_800A4B9C(u16 *, u16 *, s32);
-extern "C" void fn_800A71D0(void *, s32);
+extern "C" void recordRequestResult(void *, s32);
 namespace homebutton { namespace gui { class PaneManager { public: ~PaneManager(); static void operator delete(void *); void setAllBoundingBoxComponentTriggerTarget(bool); }; } }
 namespace homebutton {
 class GroupAnmController {
@@ -1490,7 +1490,7 @@ extern "C" s32 fn_800A62A8(void *operation) {
 
         if (pfkReleaseSemaphore(*(s32 *)((u8 *)operation + 0x14)) != 0) return 0x14;
         if (status != 0) {
-            fn_800A71D0((void *)*(s32 *)((u8 *)operation + 0x2C), status);
+            recordRequestResult((void *)*(s32 *)((u8 *)operation + 0x2C), status);
             return 0x15;
         }
     }
@@ -1513,7 +1513,7 @@ extern "C" s32 fn_800A62A8(void *operation) {
         if (result != 0) {
             if (pfkReleaseSemaphore(*(s32 *)((u8 *)operation + 0x14)) != 0)
                 return 0x14;
-            fn_800A71D0(*(void **)((u8 *)operation + 0x2C), result);
+            recordRequestResult(*(void **)((u8 *)operation + 0x2C), result);
             return 0x15;
         }
 
@@ -1521,7 +1521,7 @@ extern "C" s32 fn_800A62A8(void *operation) {
         if (pfkReleaseSemaphore(*(s32 *)((u8 *)operation + 0x14)) != 0)
             return 0x14;
         if (result != 0) {
-            fn_800A71D0(*(void **)((u8 *)operation + 0x2C), result);
+            recordRequestResult(*(void **)((u8 *)operation + 0x2C), result);
             return 0x15;
         }
 
@@ -1535,7 +1535,7 @@ extern "C" s32 fn_800A62A8(void *operation) {
     return 0;
 }
 
-extern "C" void fn_800A71D0(void *, s32);
+extern "C" void recordRequestResult(void *, s32);
 
 /* --- the async device-operation layer -------------------------------------------
  * Each of these objects drives the one below it (the +0x04 target, whose first word
@@ -1567,7 +1567,7 @@ extern "C" s32 fn_800A6480(void *device, s32 arg1) {
     result = ((s32 (*)(void *, s32, void *))(*(u32 **)((u8 *)target + 0x10)))(device, arg1, target);
     if (VFSemaphoreSignal(VF_DEV_SEMAPHORE(device)) != 0) return VF_OP_NO_SEMAPHORE;
     if (result != 0) {
-        fn_800A71D0(VF_DEV_REQUEST(device), result);
+        recordRequestResult(VF_DEV_REQUEST(device), result);
         return VF_OP_ERROR;
     }
     return 0;
@@ -1601,7 +1601,7 @@ extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 buffer, s32 sector,
     convert_back = (s32 (*)(void *, s32, s32, s32, s32 *, s32 *))VFipdm_disk_convert_block_into_sector;
     convert_back(device, block, *ioCount, sectorSize, &outSector, ioCount);
     if (result != 0) {
-        fn_800A71D0((void *)*(s32 *)((u8 *)device + 0x2C), result);
+        recordRequestResult((void *)*(s32 *)((u8 *)device + 0x2C), result);
         return 0x15;
     }
     return 0;
@@ -1634,7 +1634,7 @@ extern "C" s32 vfipdmDiskTransfer(void *device, s32 buffer, s32 sector, s32 sect
     convert_back = (s32 (*)(void *, s32, s32, s32, s32 *, s32 *))VFipdm_disk_convert_block_into_sector;
     convert_back(device, block, *ioCount, sectorSize, &outSector, ioCount);
     if (result != 0) {
-        fn_800A71D0(VF_DEV_REQUEST(device), result);
+        recordRequestResult(VF_DEV_REQUEST(device), result);
         return VF_OP_ERROR;
     }
     return 0;
@@ -1644,7 +1644,7 @@ extern "C" s32 vfipdmDiskTransfer(void *device, s32 buffer, s32 sector, s32 sect
 extern "C" s32 stepDeviceRequest(void *request, s32 finalize) {
     /* Step a pending device request: while it is active (state 1), run its
        callback under the device semaphore at +0x14; a nonzero callback result
-       is recorded into the object at +0x2C (via fn_800A71D0) and returned as
+       is recorded into the object at +0x2C (via recordRequestResult) and returned as
        0x15, and a semaphore error returns 0x14. State 0 (idle) returns 0xE.
        Otherwise the state counter drops when the operation completed
        (result == 0) or when finalize (== 1) asks for it. */
@@ -1657,7 +1657,7 @@ extern "C" s32 stepDeviceRequest(void *request, s32 finalize) {
         result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)device + 0xC)))(request, device);
         if (pfkReleaseSemaphore(*(s32 *)((u8 *)request + 0x14)) != 0) return 0x14;
         if (result != 0) {
-            fn_800A71D0(*(void **)((u8 *)request + 0x2C), result);
+            recordRequestResult(*(void **)((u8 *)request + 0x2C), result);
             result = 0x15;
         }
     } else if (state == 0) return 0xE;
@@ -1676,7 +1676,7 @@ extern "C" s32 fn_800A6808(void *arg0) {
         result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)device + 4)))(arg0, device);
         if (pfkReleaseSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
         if (result != 0) {
-            fn_800A71D0((void *)*(s32 *)((u8 *)arg0 + 0x2C), result);
+            recordRequestResult((void *)*(s32 *)((u8 *)arg0 + 0x2C), result);
             return 0x15;
         }
     } else if (state == 0) return 0xD;
@@ -1978,14 +1978,14 @@ extern "C" s32 fn_800A71C4(u32 *record) {
     return ((u32) *record >> 2U) & 1;
 }
 
-extern "C" void fn_800A71D0(void *request, s32 result) {
+extern "C" void recordRequestResult(void *request, s32 result) {
     /* Store a device request's result/return value in its word at +0x14. */
     (*(s32 *)((u8 *)request + 0x14)) = result;
 }
 
 extern "C" s32 fn_800A6268(s32, void *);
 extern "C" s32 fn_800A71D8(void *device) {
-    /* Return the device's result/parsed-value word at +0x14 (the field fn_800A71D0 writes). */
+    /* Return the device's result/parsed-value word at +0x14 (the field recordRequestResult writes). */
     return (*(s32 *)((u8 *)device + 0x14));
 }
 
@@ -27861,7 +27861,7 @@ extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
-extern "C" void fn_800A71D0(void *, s32);
+extern "C" void recordRequestResult(void *, s32);
 
 /* Sends an SD command via IOS ioctlv 7 (sync or async): builds a 0x40-byte command block plus a 6-entry ioctlv vector in the shared buffer, and when callback is set allocates an async request for sdCommandAsyncComplete and leaves it running; otherwise issues a synchronous ioctlv, copies the first response word to responseOut if provided, and frees the command block on the sync/error path. */ extern "C" s32 sdCommandIoctlv(s32 fd, s32 command, s32 type, s32 responseKind, s32 argument, s32 dataBuffer, s32 count, s32 blockSize, s32 writeFlag, s32 responseOut, s32 callback, s32 callbackArg) {
     /* RealName: SD_CommandIoctlv (sends an SD command via IOS ioctlv 7, sync or async)
