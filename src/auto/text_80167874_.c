@@ -20,7 +20,7 @@ struct GroupEntry {
     s32 recordStart; /* +0x14: first record of the group in the manager's pool */
     s32 recordCount; /* +0x18: number of records in the group */
     u8 hasRadius;    /* +0x1C: radius above is set (fn_80168104) */
-    u8 flag_1D;      /* +0x1D: per-frame flag, cleared by fn_80168020 */
+    u8 flag_1D;      /* +0x1D: per-frame flag, cleared by updatePickups */
     u8 pad_1E[2];
 };
 
@@ -179,7 +179,7 @@ struct DummyManager {
 };
 
 /* One entry of the 16-entry spin-matrix table at gSpinMatrixTable (48 bytes each).
-   rebuildSpinMatrixTable fills rot[] with a Y-axis rotation; the consumer (fn_80168020)
+   rebuildSpinMatrixTable fills rot[] with a Y-axis rotation; the consumer (updatePickups)
    picks an entry by (record/12)&0xF and writes translate[] per object. */
 struct SpinMatrix {
     f32 rot[9];      /* 3x3 rotation about the Y axis */
@@ -253,7 +253,7 @@ extern double lbl_80561930;
 /* Rebuilds the 16-entry spin-matrix table at gSpinMatrixTable. Entry i holds a
    Y-axis rotation by 2*pi*(phase + i/16) -- 22.5 degrees apart -- where phase
    advances with the frame timer (gFrameCount + lbl_8055E460). The trailing
-   translate[] of each entry is left for fn_80168020 to fill per object. */
+   translate[] of each entry is left for updatePickups to fill per object. */
 /* Rebuilds the 16-entry Y-axis spin-matrix table at gSpinMatrixTable, one 22.5-degree step apart, with the phase advancing with the frame timer. */ void rebuildSpinMatrixTable(void) {
     extern unsigned char gSpinMatrixTable[];
     struct SpinMatrix *mtx;
@@ -301,7 +301,7 @@ extern s32 fn_802C6FC0(s32, s32, s32);
 extern void MRModel_GetBoundingBoxArray();
 extern void *getQuietValueFile(void);
 extern void releaseValueFile(void *);
-extern void fn_80168020(void);
+extern void updatePickups(void);
 extern void fn_80167EE0(s32 *);
 extern int *fn_80167E98(int *, int);
 #pragma push
@@ -468,7 +468,7 @@ extern "C" void fn_801679F0(void) {
             releaseValueFile(container);
         }
     }
-    fn_80168020();
+    updatePickups();
 }
 #pragma cplusplus reset
 #pragma pop
@@ -583,7 +583,7 @@ extern "C" void teardownPickupManager(void) {
     }
 }
 #pragma cplusplus reset
-void fn_80168020(void) {
+void updatePickups(void) {
     /* Per-frame pickup refresh: lift each placed pickup by its model height and
        record hit offset then clear its per-frame flag, clear each group's flag,
        and reset the spin-matrix translation sentinels to -1. */
