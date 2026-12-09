@@ -817,7 +817,7 @@ extern s32 lbl_80559940;
 extern u32 lbl_8055DEDC;
 extern s32 lbl_8055DED4;
 extern void *fn_8011B584(u32, s32, s32);
-extern void *fn_8011BE48(s32);
+extern void *createTickObject(s32);
 extern void fn_8011BEC8(void *, void *, s32, s32);
 s32 *fn_8011770C(void *arg0, s32 arg1) {
     struct BinkObj {
@@ -1321,7 +1321,7 @@ err_free_alloc:
             allocated->field_288 = 1;
             if (*(s32 *)(allocated->field_2F0 + 0x60) == 0) {
                 if (lbl_8055DED4 == 0) {
-                    lbl_8055DED4 = (s32)fn_8011BE48(-0xD);
+                    lbl_8055DED4 = (s32)createTickObject(-0xD);
                     if (lbl_8055DED4 != 0)
                         fn_8011C120();
                 }
@@ -3848,7 +3848,7 @@ void workManagerAlarmHandler(s32 alarmPtr) {
     }
 }
 
-void *fn_8011BE48(s32 arg0) {
+void *createTickObject(s32 arg0) {
     void *ptr;
 
     ptr = fn_8011FFC4(0x40);
