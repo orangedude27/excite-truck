@@ -541,7 +541,7 @@ extern void fn_802C4610(s32,s32,s32,s32,s32,s32,s32,s32);
  * dstCanvas at (dstLeft,dstTop), picking the routine that matches the two pixel
  * formats: 16-bit -> 16-bit, 4-byte -> 4-byte or 4-byte -> 16-bit.  A format-6
  * canvas takes none of them: "unsupported alpha blit". */
-void fn_802C3850(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
+void gxCanvasAlphaBlit(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
                  s32 dstCanvas, s32 dstLeft, s32 dstTop) {
     u8 srcFormat = *(u8 *)srcCanvas;
     s32 is16Bit = 0;
@@ -931,7 +931,7 @@ void fn_802C40B8(GxCanvas *canvas, s32 dstX, s32 dstY) {
 
 void gxCanvasAlphaBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
     /* Alpha-blit the whole source canvas (origin 0,0, full width/height) onto the current canvas at (dstX,dstY). */
-    fn_802C3850((s32)canvas, 0, 0, canvas->width, canvas->height,
+    gxCanvasAlphaBlit((s32)canvas, 0, 0, canvas->width, canvas->height,
         sCurrentCanvas, dstX, dstY);
 }
 
@@ -1534,7 +1534,7 @@ extern const char lbl_8034B060[];
 extern void fn_802C3320();
 extern void fn_802C33A8();
 extern void Abend_Panic(const char *, ...);
-extern void fn_802C3850();
+extern void gxCanvasAlphaBlit();
 extern const char lbl_8034B078[];
 extern void gxCanvasCopy16to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasBlitRect32(s32,s32,s32,s32,s32,s32,s32,s32);
