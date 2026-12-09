@@ -51,9 +51,9 @@ void fn_801EFF4C(void *alarm) {
 }
 
 /* Shutdown alarm: reports any leftover entries (fn_801F17DC), then frees
- * resources and clears the global pools (fn_801F0CC4). */
+ * resources and clears the global pools (freeWheelMods). */
 void fn_801EFF70(void* alarm) {
-    fn_801F0CC4(fn_801F17DC(alarm));
+    freeWheelMods(fn_801F17DC(alarm));
 }
 
 #pragma scheduling invalid_target
@@ -717,7 +717,7 @@ void fn_802C6CF8(int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-int fn_801F0CC4(int unused) {
+int freeWheelMods(int unused) {
     struct SubEntry {
         int a[2];
         int b[2];
