@@ -19,7 +19,7 @@ struct Obj_801ADA9C { struct FnTable_801ADA9C *vtable; };
 #pragma opt_tail_call on
 
 extern void fn_8017A57C(void) __attribute__((noreturn));
-extern void fn_801AC240(void *);
+extern void activateObstacle(void *);
 extern void fn_801AC254(void *);
 extern void fn_801ABFF8(void *, int **);
 extern char lbl_80335940[];
@@ -361,7 +361,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     *(unsigned char *)(p + 0x235) = 0;
     *(unsigned char *)(p + 0x234) = 0;
     *(float *)(p + 0x238) = 0.0f;
-    fn_801AC240(self);
+    activateObstacle(self);
     *(struct Mat3x3 *)(p + 0x3C) = *(struct Mat3x3 *)(c + 0x18);
     *(struct Vec3u *)(p + 0x60) = *(struct Vec3u *)(c + 0x3C);
     ((void (*)(void *))updateNodeTransform)(self);
@@ -1118,7 +1118,7 @@ extern "C" void updateObstacle(void *arg0) {
     if (PSVECDotProduct((Vec *)(p + 0x118), (Vec *)(p + 0x118)) > lbl_805624DC ||
         PSVECDotProduct((Vec *)(p + 0x124), (Vec *)(p + 0x124)) > lbl_805624DC) {
         if (*(float *)(p + 0x64) > lbl_805624E0)
-            fn_801AC240(arg0);
+            activateObstacle(arg0);
     }
     if (*(unsigned char *)(p + 0x220) != 0) {
         if (gFrameCount == 1 ||
@@ -1268,7 +1268,7 @@ void fn_801ABFF4(void) {
     fn_8017A57C();
 }
 
-/* Activates `self` (via fn_801AC240) and, when linked in a circular group ring
+/* Activates `self` (via activateObstacle) and, when linked in a circular group ring
    (+0x224) with propagation enabled (+0x223 != 0 and frame > 1), clears +0x223
    and dispatches `event` (f0) to every peer in the ring. */
 void fn_801ABFF8(void *self, int **event) {
@@ -1284,7 +1284,7 @@ void fn_801ABFF8(void *self, int **event) {
         }
         *(unsigned char *)((char *)self + 0x223) = 0;
     }
-    fn_801AC240(self);
+    activateObstacle(self);
 }
 
 #pragma push
@@ -1346,7 +1346,7 @@ extern void fn_8017B164(void *);
 void fn_801AC184(void *arg0) {
     int saved1EC, saved1F8, saved1F4, saved1F0, saved1EC_copy, saved1FC, saved200, saved204, saved208, saved20C, saved210, saved214;
     /* Reinitializes object state: calls setup helpers, copies 12 ints from +0x1EC..+0x218 to +0x3C..+0x68, forwards a subset to updateNodeTransform, finalizes, and propagates flags (+0x223, +0x234<-+0x235). */
-    fn_801AC240(arg0);
+    activateObstacle(arg0);
     saved1EC_copy = *(volatile int *)((char *)arg0 + 0x1EC);
     saved1F0 = *(volatile int *)((char *)arg0 + 0x1F0);
     saved1F4 = *(volatile int *)((char *)arg0 + 0x1F4);
@@ -1378,7 +1378,7 @@ void fn_801AC184(void *arg0) {
 }
 
 #pragma dont_inline on
-void fn_801AC240(void *obj) {
+void activateObstacle(void *obj) {
     /* Set the object's active flag and seed its +0x21C field from the global float. */
     *(unsigned char *)((char *)obj + 0x220) = 1;
     *(float *)((char *)obj + 0x21C) = sCurrentGameTime;
@@ -2346,7 +2346,7 @@ void fn_801AD8C8(void *arg0, unsigned int *arg1, float *arg2, float *arg3) {
     *(float *)((char *)arg0 + 0x124) = f2;
     *(float *)((char *)arg0 + 0x128) = f1;
     *(float *)((char *)arg0 + 0x12C) = f0;
-    fn_801AC240(arg0);
+    activateObstacle(arg0);
 }
 
 #pragma push
@@ -2431,7 +2431,7 @@ long fn_801ADAB8(void *owner) {
     return *(long *)((char *)owner + 0x240);
 }
 
-/* Activates the object whose handle is passed in arg1 via fn_801AC240; arg0 is the unused interface owner. */
+/* Activates the object whose handle is passed in arg1 via activateObstacle; arg0 is the unused interface owner. */
 void fn_801ADAC0(void *owner, long obj) {
-    fn_801AC240((void *)obj);
+    activateObstacle((void *)obj);
 }
