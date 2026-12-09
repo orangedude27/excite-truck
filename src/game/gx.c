@@ -3286,7 +3286,7 @@ extern void GXSetTevOp(int, int);
 extern float lbl_80564FE0, lbl_80564FE4;
 #pragma push
 #pragma scheduling 603
-void fn_802D3420(void) {
+void gxDrawFullscreenQuad(void) {
     register float zero = 0.0f;
     register float one = 1.0f;
     float ident[3][4], mtx[3][4], proj[4][4];
@@ -3347,7 +3347,7 @@ void gxCompositeAlphaOverlay(s32 arg0) {
     GXSetZMode(0, 3, 0);
     GXSetTexCoordGen2(0, 1, 0xC, 0x3C, 0, 0x7D);
     ((void (*)(int, Color4))GXSetTevColor)(1, ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0));
-    fn_802D3420();
+    gxDrawFullscreenQuad();
 }
 
 // Depth queries, pool at 0x804C9984 (gZQueryPool). fn_802D39A4 takes a free
