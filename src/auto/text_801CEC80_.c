@@ -116,15 +116,15 @@ extern void refreshDamageCarSlots();
 /* Populate the 4 damage-car slots (+0x74, stride 0x18) of each 0xE0-byte record in manager
  * from the dmg_car_info table (gDamageCarInfo) and the referenced car object (getRegisteredObject),
  * then invoke refreshDamageCarSlots. */
-void populateDamageCarSlots(void *manager) {
-    register float zeroFloat;
+/* Populates each manager record's four damage-car slots (+0x74, stride 0x18) from the dmg_car_info table entry named at record+0x60, resolving active car ids through getRegisteredObject, then refreshes the slots. */ void populateDamageCarSlots(void *manager) {
+    register float zeroValue;
     register char *record;
     register int zeroInt;
     register char *srcSlot;
     register char *dstSlot;
     register int recordIndex;
     register int slotIndex;
-    zeroFloat = lbl_80562A20;
+    zeroValue = lbl_80562A20;
     record = (char *)manager + 4;
     recordIndex = 0;
     zeroInt = 0;
@@ -145,7 +145,7 @@ outer_body:
             *(float *)(dstSlot + 0xc) = *(float *)((char *)carOrObj + 0x2694);
             *(int *)(dstSlot + 0x14) = *(int *)((char *)carOrObj + 0x268c);
         } else {
-            *(float *)(dstSlot + 8) = zeroFloat;
+            *(float *)(dstSlot + 8) = zeroValue;
             *(int *)(dstSlot + 0x14) = zeroInt;
         }
         slotIndex++;
