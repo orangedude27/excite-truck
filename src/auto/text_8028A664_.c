@@ -702,7 +702,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
  * parameter file (fn_8028E654), the splats get fixed defaults written here:
  * 128 splats of 0.5 s, spawning in a 5.0 box and fading out from an opaque
  * cyan. */
-void createPaintSplatEffect(void) {
+/* Create the built-in paint-splat emitter ("paint splat", drawn with splash.tex) and keep its handle in gPaintSplatHandle, or clear it when the particle subsystem is off (bits 0 and 3 of lbl_8055D430). Fixed defaults: 128 splats of 0.5 s, spawning in a 5.0 box, fading from opaque cyan. */ void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, gPaintSplatHandle;
     extern char sSplashTextureName[], sPaintSplatName[];
     extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, kScalarNegOnePointFive, kScalarOnePointFive, kScalarZero;
