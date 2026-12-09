@@ -623,7 +623,7 @@ void redrawBoostAreas(void) {
     BoostMan_801E0710 *man = (BoostMan_801E0710 *)boostMan;
     s32 slot;
     s32 i;
-    BoostColors_801E12A4 *colors;
+    BoostDrawColors *colors;
     if (man != 0) {
         slot = getCurrentPlayerIndex();
         man->slotArea[slot] = ((s32 (*)(s32))GetPlayerCarIndex)(slot);
