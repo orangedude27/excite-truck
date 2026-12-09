@@ -47,7 +47,7 @@ struct ModelTransform {
     Vec translate;
 };
 
-/* lbl_804888E0: the models picked out for this frame by fn_80202718 - up to
+/* gSelectedModelIds: the models picked out for this frame by fn_80202718 - up to
  * 0x20 model ids followed by their count (at +0x80). */
 struct ModelIdList {
     s32 id[0x20];
@@ -237,7 +237,7 @@ void fn_802025D8(void) {
     extern int gModelPool;
     extern int lbl_8055ECCC;
     extern int lbl_8055ECD0;
-    extern int lbl_804888E0[];
+    extern int gSelectedModelIds[];
     extern void fn_802022A0(int *);
     extern void modPoolReleaseLoadedSlot(int);
     extern int modPoolDestroy(int);
@@ -266,7 +266,7 @@ test:
         lbl_8055ECC4 = 0;
     }
     lbl_8055ECC0 = 0;
-    lbl_804888E0[0x20] = 0;
+    gSelectedModelIds[0x20] = 0;
 }
 
 void fn_8020268C(void) {
@@ -284,7 +284,7 @@ void fn_8020268C(void) {
 
 #pragma scheduling invalid_target
 void fn_80202718(int arg0) {
-    extern int lbl_804888E0[], lbl_804888D0[];
+    extern int gSelectedModelIds[], lbl_804888D0[];
     extern unsigned char lbl_8055ECD8;
     extern void *DrawList_getCurrentMatrix(void);
     extern int getCurrentPlayerIndex(void);
@@ -298,7 +298,7 @@ void fn_80202718(int arg0) {
     float x, y, z;
     float *o;
     Vec local;
-    lbl_804888E0[0x20] = 0;
+    gSelectedModelIds[0x20] = 0;
     if (lbl_8055ECD8) {
         int v;
         getPlayerConfigLong(-1);
@@ -338,10 +338,10 @@ void fn_80202718(int arg0) {
         result = modPoolGetLoadedModelId(data[3]);
         if (result != -1) {
             fn_802C7458(result, -13);
-            count = lbl_804888E0[0x20];
+            count = gSelectedModelIds[0x20];
             if ((unsigned int)count < 0x20) {
-                lbl_804888E0[count] = result;
-                lbl_804888E0[0x20] = count + 1;
+                gSelectedModelIds[count] = result;
+                gSelectedModelIds[0x20] = count + 1;
             }
         }
         i++;
@@ -389,10 +389,10 @@ test:
     modPoolEvictOldestModel(gModelPool);
 }
 void drawModPoolWaveModels(void) {
-    /* Compute a color/intensity value from current time and apply it to each active entry in lbl_804888E0. */
+    /* Compute a color/intensity value from current time and apply it to each active entry in gSelectedModelIds. */
     extern double lbl_805630A8;
     extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
-    extern int lbl_804888E0[];
+    extern int gSelectedModelIds[];
     extern float getGameTimeSeconds(void);
     extern double mslFmod();
     extern int fn_802C7A3C(float, float, float);
@@ -417,7 +417,7 @@ void drawModPoolWaveModels(void) {
     color[9] = lbl_805630A4;
     color[10] = lbl_805630A4;
     color[11] = lbl_805630A4;
-    entry = lbl_804888E0;
+    entry = gSelectedModelIds;
     base = entry;
     index = 0;
     goto test;
@@ -434,7 +434,7 @@ test:
 #pragma pop
 extern unsigned char sRequestedPosPending;
 extern int gModelPool, lbl_8055ECCC, lbl_8055ECD0;
-extern int lbl_804888E0[];
+extern int gSelectedModelIds[];
 extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
 extern double lbl_805630A8;
 extern double mslFmod(double);
