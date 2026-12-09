@@ -15,6 +15,8 @@ StrmSound::StrmSound(SoundInstanceManager<StrmSound>* manager) :
 
 bool StrmSound::Prepare(StrmBufferPool* bufferPool, StrmPlayer::StartOffsetType startOffsetType, s32 offset, int voices,
                         StrmPlayer::StrmCallback* callback, u32 callbackData) {
+    /* Prepare this stream sound: assert the sound player and buffer pool, then
+       initialize parameters and hand playback setup to the stream player. */
     NW4HBMAssertPointerNonnull_Line(GetSoundPlayer(), 66);
     NW4HBMAssertPointerNonnull_Line(bufferPool, 67);
     if (bufferPool == NULL) {
