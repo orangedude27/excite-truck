@@ -641,7 +641,7 @@ extern void fn_80130FCC(void *, int, int);
 extern void fn_80130980(void *, int, int, float);
 extern void *fn_8001BB58();
 extern char *__AXGetStackHead(void);
-extern int fn_8001BA6C(int);
+extern int getStatTypeName(int);
 extern signed char lbl_8055D671;
 extern int lbl_802ED850[3];
 extern int lbl_80558DA0;
@@ -798,27 +798,27 @@ void fn_800209A0(int arg0, float arg1)
       switch (svals[i])
       {
         case 0:
-          textId = fn_8001BA6C(0x22205);
+          textId = getStatTypeName(0x22205);
           fn_800208F0(0x22205, (unsigned char *) buf, 0x40);
           break;
 
         case 1:
-          textId = fn_8001BA6C(0x40901);
+          textId = getStatTypeName(0x40901);
           fn_800208F0(0x40901, (unsigned char *) buf, 0x40);
           break;
 
         case 2:
-          textId = fn_8001BA6C(0x40902);
+          textId = getStatTypeName(0x40902);
           fn_800208F0(0x40902, (unsigned char *) buf, 0x40);
           break;
 
         case 3:
-          textId = fn_8001BA6C(0x41206);
+          textId = getStatTypeName(0x41206);
           fn_800208F0(0x41206, (unsigned char *) buf, 0x40);
           break;
 
         case 4:
-          textId = fn_8001BA6C(0x20507);
+          textId = getStatTypeName(0x20507);
           fn_800208F0(0x20507, (unsigned char *) buf, 0x40);
           break;
 

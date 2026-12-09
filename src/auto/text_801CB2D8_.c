@@ -1817,7 +1817,7 @@ extern f32 readFrameTime(void);
 extern s32 fn_8026B0C0(s32);
 extern s32 fn_80204CF0(s32, s32, s32 *);
 extern void fn_80148070();
-extern s32 fn_8001BA6C(void);
+extern s32 getStatTypeName(void);
 extern s32 boundedSprintf(char *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, void *, ...);
 extern void fn_801476C4();
@@ -1920,7 +1920,7 @@ render_item:
                 data = (s32 *)item->data;
                 fn_8001BD38(*data, vec, 0x14);
                 getStatTypeWord(*data);
-                boundedSprintf(out1, 0x40, lbl_8055AB38, fn_8001BA6C());
+                boundedSprintf(out1, 0x40, lbl_8055AB38, getStatTypeName());
                 boundedSprintf(out2, 0x10, lbl_8055AB38, vec);
                 hudSetEntryText(&local1, lbl_8055AB38, out1);
                 local1.field0 = recordB->field0; *(Pair8 *)((char *)&local1 + 4) = *(Pair8 *)((char *)recordB + 4); local1.fieldC = recordB->fieldC;

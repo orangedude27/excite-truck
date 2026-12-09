@@ -578,7 +578,7 @@ extern int getContestSlotCount(void);
 extern void *getContestSlotEntry(int);
 extern int getEveRecord(void *);
 extern void *fn_80016510(int);
-extern int fn_8001BA6C(void *);
+extern int getStatTypeName(void *);
 extern void fn_8001BC38(void *, void *, void *, int, int);
 extern int statValueIsSet(void *);
 extern int fn_8001BD6C(void *, void *);
@@ -624,7 +624,7 @@ extern "C" void selectBestRecordDisplay(void *arg0, void *arg1) {
             }
         }
     }
-    *(int *)obj=fn_8001BA6C(arg1);
+    *(int *)obj=getStatTypeName(arg1);
     if(best_i<0) {
         const char *src=&lbl_8055C3E4;
         int n=0x14;
@@ -725,4 +725,4 @@ check:
         goto loop;
 }
 #pragma pop
-extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *fn_80016510(int); extern int fn_8001BA6C(void *); extern void fn_8001BC38(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int fn_8001BD6C(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];
+extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *fn_80016510(int); extern int getStatTypeName(void *); extern void fn_8001BC38(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int fn_8001BD6C(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];

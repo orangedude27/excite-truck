@@ -163,7 +163,7 @@ void fn_8001BA68(void *element) {
     /* No-op default constructor for 12-byte (Vec3) elements of the global object table; leaves the element untouched. */
 }
 
-void fn_8001BA6C(void) {
+void getStatTypeName(void) {
     /* Tail-call the handler that returns the localized display name of the current
      * stat type: it reads the message key from the current stat-type info entry
      * (fn_8001C4E0) and resolves it through the locale message table (getLocalizedText). */
