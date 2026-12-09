@@ -206,7 +206,7 @@ extern void fn_80028E00(char *, const char *);
 extern const char lbl_80339A64[];
 extern const char lbl_80339A78[];
 extern char lbl_8055AF00;
-void *fn_801E6BEC(char *arg0) {
+void *loadAnimResource(char *arg0) {
     /* Load an animation resource by path, validate its version, and derive its base name with ".an0". */
     struct {
         unsigned char swapEndian;

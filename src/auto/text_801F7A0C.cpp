@@ -3219,7 +3219,7 @@ done:
 }
 
 extern "C" void *fn_801E6A3C(s32, s32, s32);
-extern "C" void *fn_801E6BEC(char *);
+extern "C" void *loadAnimResource(char *);
 extern "C" void fn_801E6CC8(void *, s32);
 extern "C" s32 fn_80129D90(s32, s32, s32);
 extern "C" void fn_801FC4D8(void **, void *);
@@ -3273,7 +3273,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
         void *destination = object;
         while (i < *(s32 *)((u8 *)object + 0x54)) {
             *(void **)((u8 *)destination + 0x34) =
-                fn_801E6BEC(*(char **)((u8 *)source + 0x140));
+                loadAnimResource(*(char **)((u8 *)source + 0x140));
             source = (u8 *)source + 4;
             destination = (u8 *)destination + 4;
             i++;
