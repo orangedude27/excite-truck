@@ -14,7 +14,7 @@ extern int Abend_Panic(const char *, ...);
 extern float fn_802C9A4C(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
-extern int fn_8028FA1C(int);
+extern int drawEmitterParticles(int);
 extern char lbl_80348FD0[];
 extern int arrayVirtualDispatchThunk(void *, int, int);
 // split_file divides it into the game's real files (file_status shows its range).
@@ -324,7 +324,7 @@ loop:
         DrawList_ResetAndBeginMode2(textureSlot);
         currentSlot = textureSlot;
     }
-    fn_8028FA1C(*entry);
+    drawEmitterParticles(*entry);
     entry++;
     index++;
 test:
@@ -350,7 +350,7 @@ int createParticleEffect(int initData, int postArg, int resourceId) {
 extern float fn_802C9A4C(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
-extern int fn_8028FA1C(int);
+extern int drawEmitterParticles(int);
 extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
 extern void *operatorNewArray(int, void *);
@@ -1223,7 +1223,7 @@ void advanceEmitterPlayback(int playbackState, float timeNow) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling invalid_target
-extern "C" int fn_8028FA1C(int arg0) {
+extern "C" int drawEmitterParticles(int arg0) {
     /* Flushes pending array entries by invoking a method from lbl_80348FD0 based on the object type, handling wrap-around ranges. */
     class ArrayObject {
     public:
