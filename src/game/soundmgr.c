@@ -208,7 +208,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma pop
 
-extern void fn_80207DE0(void*);
+extern void SoundMgr_clearLoopItems(void*);
 extern void Abend_Log(const char*, ...);
 extern void freeNewArrayBlock(void);
 extern void removeBgObject(void*);
@@ -235,7 +235,7 @@ extern char lbl_8033BEE8[];
     void* ptr;
     if (self != 0) {
         *(void**)self = lbl_8033BEE8;
-        fn_80207DE0(self);
+        SoundMgr_clearLoopItems(self);
         index = 0;
         byteOffset = 0;
         while (index < *(signed long*)((char*)self + 0x10)) {
@@ -395,7 +395,7 @@ extern void SoundMgr_refreshSounds(void*);
 extern void* lbl_802F9DC8[];
 extern char lbl_8033BE20[];
 #pragma cplusplus on
-/* SoundManager teardown helper: destroy each tracked loop item at +0x94 (count at +0x114) through its virtual f2(1), then clear every item slot and reset the count to zero. */ extern "C" void fn_80207DE0(void* soundMgr) {
+/* SoundManager teardown helper: destroy each tracked loop item at +0x94 (count at +0x114) through its virtual f2(1), then clear every item slot and reset the count to zero. */ extern "C" void SoundMgr_clearLoopItems(void* soundMgr) {
     /* Clear/destroy all tracked item pointers at +0x94 (count at +0x114) via virtual f2(1). */
     class Item {
     public:
