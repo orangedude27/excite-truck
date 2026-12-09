@@ -22637,7 +22637,7 @@ extern "C" s32 fn_800D40B4(s32 arg0, s32 arg1, s32 arg2, void *unused3, void *un
 extern "C" f32 lbl_80560E48;
 extern "C" f32 lbl_80560E4C;
 /* Binary-search an 8-byte {f32 key, u16 value} table for a key, preferring the next entry when very close. */
-extern "C" u16 fn_800D4138(const void *arg0, u32 arg1, f32 farg0) {
+extern "C" u16 findFrameValue(const void *arg0, u32 arg1, f32 farg0) {
     const u8 *base = (const u8 *)arg0;
     if (arg1 == 1 || farg0 <= *(f32 *)base) {
         return *(u16 *)(base + 4);
@@ -22920,7 +22920,7 @@ void nw4hbm::lyt::AnimTransformBasic::Animate(unsigned long arg1, nw4hbm::lyt::P
                 u8 *item = record + *(s32 *)itemOffsets;
                 if (item[1] >= 0xA) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0xD9, file + 0x6C);
                 if (item[2] != 1) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0xDA, file + 0xF4);
-                u16 found = fn_800D4138(item + *(s32 *)(item + 8), *(u16 *)(item + 4), frame);
+                u16 found = findFrameValue(item + *(s32 *)(item + 8), *(u16 *)(item + 4), frame);
                 itemOffsets += 4;
                 itemIndex++;
                 struct PaneFlags { u8 pad : 7; u8 visible : 1; };
