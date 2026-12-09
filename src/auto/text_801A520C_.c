@@ -852,13 +852,13 @@ extern float lbl_80562408;
 extern float lbl_8056240C;
 extern void applyForceAtPoint(void *, float *, float *);
 #pragma scheduling invalid_target
-/* Kick the vehicle straight up: adds a world-+Y force of controller->+4 to the
+/* Kick the truck straight up: adds a world-+Y force of hopState->force (+4) to the
  * rigid body's force/torque accumulators (applyForceAtPoint).  When the body's +0x124
- * angle is past 15 degrees the force is applied at the body's centre pushed
- * ahead along its +0x54 velocity by 2*(-0.1 - velocity.y), never backwards, so
+ * pitch angle is past 15 degrees the force is applied at the body's centre pushed
+ * ahead along its +0x54 velocity by max(0, 2*(-0.1 - velocity.y)), never backwards, so
  * a kick lands further ahead the faster the vehicle is falling and pitches it
  * instead of only lifting it. */
-extern "C" void applyHopForce(void *controller, void *body) {
+extern "C" void applyHopForce(void *hopState, void *body) {
     float point[3];
     float force[3];
     float upForce;
@@ -882,7 +882,7 @@ extern "C" void applyHopForce(void *controller, void *body) {
         point[1] = *(float *)(b + 0x64);
         point[2] = *(float *)(b + 0x68);
     }
-    upForce = *(float *)((char *)controller + 4);
+    upForce = *(float *)((char *)hopState + 4);
     force[0] = 0.0f;
     force[1] = upForce;
     force[2] = 0.0f;
