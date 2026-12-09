@@ -69,7 +69,7 @@ extern int fn_801EF024(void *);
 extern void fn_8029FDDC(void);
 extern void fn_8029FFBC(void);
 extern int fn_802A0720(int *, int);
-extern int fn_802A0620(Unk802A0794Params *);
+extern int handleEffectEvent(Unk802A0794Params *);
 extern void fn_802A002C(void);
 extern int GetRacerCount(void);
 extern void fn_8029FEF8(void);
@@ -107,7 +107,7 @@ void fn_8029F03C(void) {
 #define sortEffectRecords fn_8029FE00
 #define registerEmitters fn_8029FD04
 #define registerEventHandler Event_RegisterHandler
-#define emitEffectBurst fn_802A0620
+#define emitEffectBurst handleEffectEvent
 #define triggerEmitters fn_802A0720
 #define screenRectTab lbl_8055F820
 #define getViewCount getSceneEntryCount
@@ -149,7 +149,7 @@ void fn_8029F0D0(void) {
 #define freeHeapBlock fn_80128670
 #define unregisterEventHandler fn_801EF024
 #define triggerEmitters fn_802A0720    /* event type 11: fire emitters by id */
-#define emitEffectBurst fn_802A0620    /* event type 10: emit an effect record */
+#define emitEffectBurst handleEffectEvent    /* event type 10: emit an effect record */
 #define resetEmitterTable fn_8029FDDC
 #define destroyTrackEffectObjects fn_8029FFBC
 
@@ -1059,7 +1059,7 @@ test:
 
 #pragma push
 #pragma use_lmw_stmw off
-int fn_802A0620(Unk802A0794Params *arg0) {
+int handleEffectEvent(Unk802A0794Params *arg0) {
     /* Emit an effect record's bursts: copy the request params, look up the 0x78-byte
        effect record by id, then for count (record+0x50) iterations optionally emit a
        particle burst (flag 0x60 -> fn_802A01C8) and/or a spawned object (flag 0x6C ->
