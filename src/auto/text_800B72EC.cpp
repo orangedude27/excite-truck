@@ -14501,7 +14501,7 @@ extern "C" s32 fn_800BACC4(void *device, s32 reg, s32 *value, s32 arg3) {
     return result;
 }
 
-extern "C" s32 readSdCardStatus(void *device, u32 *outValue) {
+/* Read a 4-byte status word from the IOS SD module (ioctl 0xB) into the shared buffer and copy it to outValue; the shared sdCardMutex/sdCardBusy pair serializes access. Returns 0 on success or IPC_E_FAIL (0xC1000000) when the library is uninitialised, outValue is NULL, the card is busy or the ioctl fails. */ extern "C" s32 readSdCardStatus(void *iosDevice, u32 *outValue) {
     /* Issues IOS ioctl 0xB to read a 4-byte value into the shared buffer, serializing access with the shared mutex/busy flag. */
     const char *logStrings = sdCardMessages;
     s32 result = (s32)0xC1000000;
@@ -14513,7 +14513,7 @@ extern "C" s32 readSdCardStatus(void *device, u32 *outValue) {
         } else {
             sdCardBusy = 1;
             OSUnlockMutex(sdCardMutex);
-            result = IOS_Ioctl(*(s32 *)device, 0xB, 0, 0, sdIoctlBuffer, 4);
+            result = IOS_Ioctl(*(s32 *)iosDevice, 0xB, 0, 0, sdIoctlBuffer, 4);
             if (result != 0) {
                 OSReport(logStrings + 0x124);
                 sdCardBusy = 0;
@@ -17140,11 +17140,11 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
   s16 var_r30;
   s16 var_r29;
   u32 temp_r26;
-  u32 temp_r28;
+  u32 temp_r26_b2;
   s32 temp_r27;
+  u32 temp_r28;
   s32 temp_r26_2;
   s32 shift;
-  s32 sign;
   u32 temp_r0;
   s32 temp_r27_2;
   var_r7 = arg4;
@@ -17164,20 +17164,19 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
     temp_r0 = (temp_r26 >> (temp_r27 - 6)) & 0xFFFF;
     temp_r27_2 = lbl_8031C2E0[temp_r0];
     var_r0 = (s16) ((temp_r27_2 >> 3U) & 1);
-    temp_r26 = temp_r28 - (temp_r27_2 >> 4);
+    temp_r26_b2 = temp_r28 - (temp_r27_2 >> 4);
     var_r31 = (s16) ((temp_r27_2 >> 2U) & 1);
     var_r30 = (s16) ((temp_r27_2 >> 1U) & 1);
     var_r29 = (s16) (temp_r27_2 & 1);
-    *((u32 *) (((char *) arg0) + 0xC)) = temp_r26;
+    *((u32 *) (((char *) arg0) + 0xC)) = temp_r26_b2;
     if (var_r0 != 0)
     {
-      temp_r28 = temp_r26 + 1;
+      temp_r28 = temp_r26_b2 + 1;
       *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
-      shift = 8 - (temp_r26 & 7);
-      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
+      shift = 8 - (temp_r26_b2 & 7);
       shift -= 1;
-      if ((sign >> shift) & 1)
+      temp_r26_2 = (temp_r26_b2 >> 3U) & 0x1FFF;
+      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
       {
         var_r0 = -var_r0;
       }
@@ -17188,10 +17187,9 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
       temp_r28 = temp_r26 + 1;
       *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
       shift = 8 - (temp_r26 & 7);
-      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
       shift -= 1;
-      if ((sign >> shift) & 1)
+      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
       {
         var_r31 = -var_r31;
       }
@@ -17202,10 +17200,9 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
       temp_r28 = temp_r26 + 1;
       *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
       shift = 8 - (temp_r26 & 7);
-      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
       shift -= 1;
-      if ((sign >> shift) & 1)
+      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
       {
         var_r30 = -var_r30;
       }
@@ -17216,10 +17213,9 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
       temp_r28 = temp_r26 + 1;
       *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
       shift = 8 - (temp_r26 & 7);
-      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
       shift -= 1;
-      if ((sign >> shift) & 1)
+      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
       {
         var_r29 = -var_r29;
       }
