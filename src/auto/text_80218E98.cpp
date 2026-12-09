@@ -7478,7 +7478,7 @@ after_state_update:
 #define ACTION_PREV    0x126  // step to the previous entry of the list
 #define ACTION_NEXT    0x128  // step to the next entry of the list
 
-extern "C" s32 fn_80224A38(void *widget, s32 action) {
+extern "C" s32 handleUiWidgetAction(void *widget, s32 action) {
     // One action of the widget, only while the tracking object it was given
     // still carries the id it tracks: confirm answers the dialog with the
     // widget's value, unless the confirm callback refuses it, and the two step
