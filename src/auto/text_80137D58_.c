@@ -573,32 +573,38 @@ extern float __fabsf(float);
 extern double __fabs(double);
 /* Compute a wrapped smoothstep-like falloff weight from a center over a radius. */
 float computeIdealLineWeight(float position, float period, float center, float radius) {
+    /* Wrapped-distance falloff weight: takes the signed arc distance from
+     * `center`, wraps it to the nearer side of the periodic line (half a
+     * period), then smoothsteps it down over `radius` -- 1 at the center,
+     * 0 at the radius edge, clamped to [0, 1] (the -1/1 early-outs are dead
+     * after the clamp). */
     float delta = position - center;
     float weight;
-    if ((float)__fabs((double)delta) > period * lbl_80561398) {
-        float adjust = delta > lbl_805613A4 ? lbl_8056139C : lbl_805613A0;
+    float t;
+    if ((float)__fabs((double)delta) > period / 2.0f) {
+        float adjust = delta > 0.0f ? 1.0f : -1.0f;
         delta -= period * adjust;
     }
-    period = lbl_8056139C;
-    weight = period - (float)__fabs((double)delta) / radius;
-    period = (period < weight) ? period : weight;
-    period = (period > lbl_805613A4) ? period : lbl_805613A4;
-    if (period < lbl_805613A0) return lbl_805613A0;
-    if (period > lbl_8056139C) return lbl_8056139C;
-    if (period > lbl_805613A4) {
-        weight = lbl_805613A8 * period;
-        delta = lbl_805613AC * period;
-        weight *= period;
-        delta *= period;
-        weight = period * weight;
-        return weight + delta;
+    t = 1.0f;
+    weight = t - (float)__fabs((double)delta) / radius;
+    t = (t < weight) ? t : weight;  /* min(1, 1 - |delta|/radius) */
+    t = (t > 0.0f) ? t : 0.0f;     /* clamp to [0, 1] */
+    if (t < -1.0f) return -1.0f;
+    if (t > 1.0f) return 1.0f;
+    if (t > 0.0f) {
+        weight = -2.0f * t;
+        delta = 3.0f * t;
+        weight *= t;
+        delta *= t;
+        weight = t * weight;
+        return weight + delta;     /* 3t^2 - 2t^3: smoothstep up toward the center */
     }
-    weight = lbl_805613A8 * period;
-    delta = lbl_805613AC * period;
-    weight *= period;
-    delta *= period;
-    weight = period * weight;
-    return weight - delta;
+    weight = -2.0f * t;
+    delta = 3.0f * t;
+    weight *= t;
+    delta *= t;
+    weight = t * weight;
+    return weight - delta;         /* mirrored branch; t is 0 here so this returns 0 */
 }
 
 extern float lbl_805613B0, lbl_805613B4;
