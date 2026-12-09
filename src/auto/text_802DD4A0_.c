@@ -30,7 +30,7 @@ void *fn_802DD4A0(void *object, int deletingFlag) {
 extern int gEfbWidth;
 extern int gEfbHeight;
 extern char sBlurTexAllocTag[];
-extern char lbl_8034CB5C[];
+extern char sGcTextureAllocTag[];
 extern void *fn_802D2D14(void);
 void *operatorNew(int, void *);
 int operatorNewArray(int, void *);
@@ -73,7 +73,7 @@ void createBlurTexture(void) {
             {
                 int texWidth = tex->width;
                 int texHeight = tex->height;
-                tex->pixels = (void *)operatorNewArray(texHeight * (texWidth * 2), lbl_8034CB5C);
+                tex->pixels = (void *)operatorNewArray(texHeight * (texWidth * 2), sGcTextureAllocTag);
             }
             GXInitTexObj(tex, tex->pixels, tex->width, tex->height, 4, 0, 0, 0);
             GXInitTexObjFilter(tex, 1, 1);
