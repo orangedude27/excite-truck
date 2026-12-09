@@ -20,7 +20,7 @@ extern void releaseValueFile(void *);        /* close a .val file */
 extern int sprintf(char *, const char *, ...);
 extern int stricmp(const char *, const char *);
 extern char sValPathFormat, sInfoEntryName, sCarWidthKey, sCarLengthKey; /* val path / "Info" / "car_wid" / "car_len" */
-__declspec(section ".sdata") extern char lbl_80559C38[]; /* heap name "league" */
+__declspec(section ".sdata") extern char sLeagueHeapName[]; /* heap name "league" */
 extern void *operatorNew(int, const char *); /* allocate from a named heap */
 extern void *memset(void *, int, unsigned long);
 extern char *strcpy(char *, const char *);
@@ -124,7 +124,7 @@ void buildLeagueTables(void) {
     sLeagueTablesBuilt = 1;
     sSelectedLeague = (void *)-1;  // no league selected
     do {
-        *slot = operatorNew(sizeof(League), lbl_80559C38);  // "league"
+        *slot = operatorNew(sizeof(League), sLeagueHeapName);  // "league"
         memset(*slot, 0, sizeof(League));
         // leagueNameForId: 0 Dirt, 1 Modified, 2 Truck, 3 Cup
         strcpy((char *)*slot + 8, leagueNameForId(league));
