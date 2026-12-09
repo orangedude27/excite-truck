@@ -4,7 +4,7 @@
 extern int lbl_8055CFA0, gTreeCount, gTreeList;
 extern float gRecentTreeHits[16];
 extern float lbl_8055FB38;
-extern float lbl_80564E50, lbl_80564E54, lbl_80564E60, lbl_80564E70, lbl_80564E78, lbl_80564E7C, lbl_80564E80, lbl_80564E84, lbl_80564E88;
+extern float lbl_80564E50, lbl_80564E54, lbl_80564E60, treeCutGroundY, lbl_80564E78, lbl_80564E7C, lbl_80564E80, lbl_80564E84, lbl_80564E88;
 extern void *fn_802C110C(int);
 extern void *fn_802C120C(void);
 extern float randFloatInRange(int, float, float);
@@ -70,11 +70,11 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
     data = (list = (int **)gTreeList)[index];
     if (data == 0) return;
     if (o->v6() == 0x3eb) {
-        if (((float *)data)[10] < lbl_80564E70)
+        if (((float *)data)[10] < treeCutGroundY)
             o->v4(0);
         return;
     }
-    if (((float *)data)[10] < lbl_80564E70) return;
+    if (((float *)data)[10] < treeCutGroundY) return;
     Recent *recent = (Recent *)gRecentTreeHits;
     if (index != recent[slot].index || lbl_8055FB38 - recent[slot].time > lbl_80564E78) {
         if (*((unsigned char *)info + 0x28)) {

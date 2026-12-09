@@ -506,7 +506,7 @@ extern "C" void updateTreeHitSwings(float time)
 #pragma pop
 extern f32 gRecentTreeHits[16];
 extern f32 lbl_80564E58;
-extern f32 lbl_80564E70;
+extern f32 treeCutGroundY;
 extern f32 lbl_80564E74;
 extern void setOwnerFlag(void *, int);
 #pragma push
@@ -515,7 +515,7 @@ extern void setOwnerFlag(void *, int);
  * gRecentTreeHits (+4, one per 8-byte {index, time} slot) to -1000 so every
  * tree is hit-eligible again, hand all eight queued TreeHitRecords' poses
  * back to their trees (returnTreeHitPose), then walk gTreeList: a tree whose
- * Y (+0x28) is below the cut threshold lbl_80564E70 (-2000) has lbl_80564E74
+ * Y (+0x28) is below the cut threshold treeCutGroundY (-2000) has lbl_80564E74
  * (-9000) subtracted from its Y and its object header flagged with 1
  * (setOwnerFlag). */
 void updateTreeHits(void) {
@@ -538,7 +538,7 @@ void updateTreeHits(void) {
     {
         register f32 drop = lbl_80564E74;
         register int index = 0;
-        register f32 cutY = lbl_80564E70;
+        register f32 cutY = treeCutGroundY;
         register int byteOffset = 0;
         goto check;
     loop:
@@ -575,7 +575,7 @@ void fn_802C1A08(void) {}
  *               queues one, returnTreeHitPose hands its pose back to the tree and
  *               updateTreeHitSwings swings the tree about the hit axis (time lbl_8055FB38)
  * lbl_80564E50 / lbl_80564E54  0.0f / 1.0f
- * lbl_80564E70  -2000.0f: a tree whose Y is under it has been cut
+ * treeCutGroundY  -2000.0f: a tree whose Y is under it has been cut
  * lbl_80564E74  -9000.0f: how far below a cut tree is dropped
  */
 #ifndef TREEHIT_STRUCTS
@@ -671,7 +671,7 @@ extern void fn_801796EC(int, void *, int);
     classEntry = (int *)fn_802C110C(treeIndex); /* the tree's class */
     base = (char *)gTreeList;                /* the tree list */
     tree = (struct TreeObject *)*(void **)(base + treeIndex * 4);
-    if (tree->pos[1] > lbl_80564E70) { /* still above the ground, so: cut it */
+    if (tree->pos[1] > treeCutGroundY) { /* still above the ground, so: cut it */
         struct PlayerObject *hitter = (struct PlayerObject *)getRegisteredObject(player);
         event.velocity[0] = hitter->velocity[0];
         event.velocity[1] = hitter->velocity[1];
