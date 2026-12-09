@@ -190,7 +190,7 @@ extern u8 lbl_8055E2DC;
 
 extern s32 fn_80161E40(s32);
 
-extern void *lbl_8055E2E0;
+extern void *sUiManager;
 extern int fn_801476C4(void);
 extern float lbl_8056185C;
 extern float sCurrentGameTime;
@@ -371,7 +371,7 @@ extern int lbl_8055E2FC;
 extern unsigned char lbl_8032F588[];
 
 // Names inside the UI string pool at lbl_8032F588, as offsets into it.  The
-// HUD manager (lbl_8055E2E0) looks elements up by name; getLocalizedText() looks a
+// HUD manager (sUiManager) looks elements up by name; getLocalizedText() looks a
 // message up in the game's message table by its "Group:NAME" key.
 #define UI_RESULTS_ART   0x4C8 // "results_art":  banner graphic
 #define UI_RESULTS_TITLE 0x4D4 // "results1":     banner title text element
@@ -692,18 +692,18 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
     void *temp_r3_2;
     register void *temp_r3_3;
 
-    if (lbl_8055E2E0 != 0) {
-        temp_r3 = ((Service *)lbl_8055E2E0)->lookup((const char *)text + 0xC8);
+    if (sUiManager != 0) {
+        temp_r3 = ((Service *)sUiManager)->lookup((const char *)text + 0xC8);
         if (temp_r3 != 0) {
             fn_80148070(temp_r3, 0x96FFFFFF,
-                (s32)((Service *)lbl_8055E2E0)->create((const char *)text + 0xD4));
+                (s32)((Service *)sUiManager)->create((const char *)text + 0xD4));
         }
-        temp_r3_2 = ((Service *)lbl_8055E2E0)->lookup((const char *)text + 0xE4);
+        temp_r3_2 = ((Service *)sUiManager)->lookup((const char *)text + 0xE4);
         if (temp_r3_2 != 0) {
             fn_80148070(temp_r3_2, -1,
-                (s32)((Service *)lbl_8055E2E0)->create((const char *)text + 0xD4));
+                (s32)((Service *)sUiManager)->create((const char *)text + 0xD4));
         }
-        temp_r3_3 = ((Service *)lbl_8055E2E0)->find((const char *)text + 0xF0);
+        temp_r3_3 = ((Service *)sUiManager)->find((const char *)text + 0xF0);
         f32 value4 = *(f32 *)((u8 *)temp_r3_3 + 4);
         f32 value8 = *(f32 *)((u8 *)temp_r3_3 + 8);
         (void)0;
@@ -715,9 +715,9 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         drawWordWrappedText(*(s32 *)((u8 *)temp_r3_3 + 0x18),
             *(s32 *)((u8 *)temp_r3_3 + 0x14), (s32 *)&lbl_8055A0DC, arg1,
             settingValue, spC, sp8, delta);
-        setUiText(lbl_8055E2E0, (const char *)text + 0xFC,
+        setUiText(sUiManager, (const char *)text + 0xFC,
             &lbl_8055A0DC, arg0);
-        ((Service *)lbl_8055E2E0)->find((const char *)text + 0x110);
+        ((Service *)sUiManager)->find((const char *)text + 0x110);
         fn_801476C4();
     }
 }
@@ -834,7 +834,7 @@ extern "C" void setupUiResources(void) {
     s32 *itemCountPtr;
     void *itemPtr;
 
-    lbl_8055E2E0 = createSaveObject(lbl_8032F588 + 0x11C);
+    sUiManager = createSaveObject(lbl_8032F588 + 0x11C);
     lbl_8055E2E4 = (int)createSaveObject(lbl_8032F588 + 0x12C);
     lbl_8055E2E8 = (int)RegisterTextureByName(lbl_8032F588 + 0x138, 0);
     lbl_8055E2EC = (int)RegisterTextureByName(lbl_8032F588 + 0x148, 0);
@@ -884,8 +884,8 @@ extern "C" void teardownUiResources(void) {
     fn_802CAC54(lbl_8055E2F8);
     releaseArtSet(lbl_8055E2FC);
 
-    if (lbl_8055E2E0 != 0 && lbl_8055E2E0 != 0) {
-        ((UIScreen *)lbl_8055E2E0)->destroy(1);
+    if (sUiManager != 0 && sUiManager != 0) {
+        ((UIScreen *)sUiManager)->destroy(1);
     }
     if (lbl_8055E2E4 != 0 && lbl_8055E2E4 != 0) {
         ((UIScreen *)lbl_8055E2E4)->destroy(1);
@@ -1776,18 +1776,18 @@ extern "C" s32 fn_80162800(void *arg0) {
     f32 threshold = sCurrentGameTime;
     if (threshold > obj->getValue()) {
         if (obj->isShown() == 0) {
-            fn_801476D8((s32)((TimerDisplay *)lbl_8055E2E0)->getArt(lbl_8032FA38), -1, lbl_8055E2F8);
-            ((TimerDisplay *)lbl_8055E2E0)->showTitle(lbl_8032FA44);
+            fn_801476D8((s32)((TimerDisplay *)sUiManager)->getArt(lbl_8032FA38), -1, lbl_8055E2F8);
+            ((TimerDisplay *)sUiManager)->showTitle(lbl_8032FA44);
             fn_801476C4();
             fn_80130980(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
-            fn_801475D0(lbl_8055E2E0, &lbl_8055A0EC, &lbl_8055A0DC, &timeBuf);
+            fn_801475D0(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, &timeBuf);
         }
     }
     return 0;
 }
 #pragma cplusplus on
 extern char lbl_8032F698[];
-extern void *lbl_8055E2E0;
+extern void *sUiManager;
 extern int fn_801476C4(void);
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -1798,7 +1798,7 @@ extern "C" s32 fn_801628E8(void *state) {
         virtual void call(char *);
     };
     if (*(f32 *)((u8 *)state + 0x8C) > 0.5f) {
-        ((Dummy *)lbl_8055E2E0)->call(lbl_8032F698);
+        ((Dummy *)sUiManager)->call(lbl_8032F698);
         fn_801476C4();
     }
     return 1;
@@ -2144,10 +2144,10 @@ extern "C" s32 fn_801631E0(void *arg0) {
     f32 playTime = sCurrentGameTime; // seconds played so far
     if (playTime > obj->getDelay()) {
         if (obj->isOver() == 0) {
-            fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art" + its anim resource
-            ((void (*)(void *))fn_801476C4)(((UiManager *)lbl_8055E2E0)->getText(lbl_8032FA44)); // "timer_title"
+            fn_801476D8((s32)((UiManager *)sUiManager)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art" + its anim resource
+            ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(lbl_8032FA44)); // "timer_title"
             fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
-            fn_801475D0(lbl_8055E2E0, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
+            fn_801475D0(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
         }
     }
     return 0;
@@ -2177,18 +2177,18 @@ extern "C" s32 fn_801631E0(void *arg0) {
     void *artworkBar;
     s32 bodyStr;
 
-    fn_801476D8((s32)(artBar = ((UiManager *)lbl_8055E2E0)->getBar((const char *)&lbl_8055A0F8)), -1, lbl_8055E2E8); // "bar_top"
-    fn_801476D8((s32)(artBar = ((UiManager *)lbl_8055E2E0)->getBar((const char *)&lbl_8055A100)), -1, lbl_8055E2EC); // "bar_bot"
+    fn_801476D8((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8)), -1, lbl_8055E2E8); // "bar_top"
+    fn_801476D8((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100)), -1, lbl_8055E2EC); // "bar_bot"
     if (((HudObject *)hudBanner)->isOn() != 0) {
-        artBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
+        artBar = ((UiManager *)sUiManager)->getBar(namePool + UI_RESULTS_ART);
         fn_801476D8((s32)artBar, -1, lbl_8055E2F0); // passing artwork
-        setUiText(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
+        setUiText(sUiManager, namePool + UI_RESULTS_TITLE,
             getLocalizedText(namePool + MSG_PASSED_HEAD));
         bodyStr = getLocalizedText(namePool + MSG_PASSED_BODY);
     } else {
-        artBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
+        artBar = ((UiManager *)sUiManager)->getBar(namePool + UI_RESULTS_ART);
         fn_801476D8((s32)artBar, -1, lbl_8055E2F4); // failing artwork
-        setUiText(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
+        setUiText(sUiManager, namePool + UI_RESULTS_TITLE,
             getLocalizedText(namePool + MSG_FAILED_HEAD));
         if (*(s32 *)((u8 *)hudBanner + 8) == FAIL_REASON_STUNT)
             bodyStr = getLocalizedText(namePool + MSG_FAILED_STUNT);
@@ -2197,8 +2197,8 @@ extern "C" s32 fn_801631E0(void *arg0) {
         else
             bodyStr = getLocalizedText(namePool + MSG_FAILED_TIME);
     }
-    bodyTextElem = ((UiManager *)lbl_8055E2E0)->getText(namePool + UI_RESULTS_BODY);
-    artworkBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
+    bodyTextElem = ((UiManager *)sUiManager)->getText(namePool + UI_RESULTS_BODY);
+    artworkBar = ((UiManager *)sUiManager)->getBar(namePool + UI_RESULTS_ART);
     if (bodyTextElem != 0 && artworkBar != 0) {
         f32 x = *(f32 *)((u8 *)bodyTextElem + 4);
         f32 y = *(volatile f32 *)((u8 *)bodyTextElem + 8);
@@ -2212,7 +2212,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
             textScale, screenX, screenY, fill);
     }
     if (*(f32 *)((u8 *)hudBanner + 0x8C) > lbl_8056185C) { // faded in past 0.5
-        ((UiManager *)lbl_8055E2E0)->getText(namePool + UI_CONTINUE);
+        ((UiManager *)sUiManager)->getText(namePool + UI_CONTINUE);
         fn_801476C4(); // draws it; takes the element above in r3
     }
     return 1;
@@ -2529,10 +2529,10 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         playTime = sCurrentGameTime; // seconds played so far
         if (playTime > obj->getDelay()) {
             if (obj->isOver() == 0) {
-                fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art"
-                ((void (*)(void *))fn_801476C4)(((UiManager *)lbl_8055E2E0)->getText(lbl_8032FA44)); // "timer_title"
+                fn_801476D8((s32)((UiManager *)sUiManager)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art"
+                ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(lbl_8032FA44)); // "timer_title"
                 fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
-                fn_801475D0(lbl_8055E2E0, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
+                fn_801475D0(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
             }
         }
         return 0;
@@ -2563,15 +2563,15 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
     u8 *textElem;
     u8 *barElem;
     s32 pastTarget;
-    fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar((const char *)&lbl_8055A0F8), -1, lbl_8055E2E8);
-    fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar((const char *)&lbl_8055A100), -1, lbl_8055E2EC);
+    fn_801476D8((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8), -1, lbl_8055E2E8);
+    fn_801476D8((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100), -1, lbl_8055E2EC);
     if (((HudObject *)hud)->isOn() != 0) {
-        fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F0);
-        setUiText(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x4E0));
+        fn_801476D8((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F0);
+        setUiText(sUiManager, uiNames + 0x4D4, getLocalizedText(uiNames + 0x4E0));
         msgId = getLocalizedText(uiNames + 0x4F8);
     } else {
-        fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F4);
-        setUiText(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x510));
+        fn_801476D8((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F4);
+        setUiText(sUiManager, uiNames + 0x4D4, getLocalizedText(uiNames + 0x510));
         pastTarget = *(f32 *)((u8 *)hud + 0x98) > *(f32 *)((u8 *)hud + 0x84);
         if (pastTarget) {
             msgId = getLocalizedText(uiNames + 0x560);
@@ -2581,8 +2581,8 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
             msgId = getLocalizedText(uiNames + 0x528);
         }
     }
-    textElem = (u8 *)((UiManager *)lbl_8055E2E0)->getText(uiNames + 0x57C);
-    barElem = (u8 *)((UiManager *)lbl_8055E2E0)->getBar(uiNames + 0x4C8);
+    textElem = (u8 *)((UiManager *)sUiManager)->getText(uiNames + 0x57C);
+    barElem = (u8 *)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8);
     if (textElem != 0 && barElem != 0) {
         f32 x = *(f32 *)(textElem + 4);
         f32 y = *(f32 *)(textElem + 8);
@@ -2595,7 +2595,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         drawWordWrappedText(*(s32 *)(textElem + 0x18), *(s32 *)(textElem + 0x14), (s32 *)&lbl_8055A0DC, msgId, scale, screenX, screenY, fill);
     }
     if (*(f32 *)((u8 *)hud + 0x8C) > lbl_8056185C) {
-        ((UiManager *)lbl_8055E2E0)->getText(uiNames + 0x110);
+        ((UiManager *)sUiManager)->getText(uiNames + 0x110);
         fn_801476C4();
     }
     return 1;
@@ -3507,26 +3507,26 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(headText,bodyText);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
-  fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
-  fn_801476D8((s32)((UiManager*)lbl_8055E2E0)->getBarTop((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
+  fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
+  fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
   contest=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
-  ((UiManager*)lbl_8055E2E0)->getText(uiNames+0x694); fn_801476C4();
-  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,contest->names->eventName(uiNames+0x6AC,getCurrentEventName(contest->index)));
-  ((UiManager*)lbl_8055E2E0)->getText(uiNames+UI_CONTINUE); fn_801476C4();
-  baseIcon=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A130); altIcon=((UiManager*)lbl_8055E2E0)->getText(&lbl_8055A138);
-  selectionSprite=((UiManager*)lbl_8055E2E0)->getBarSel(&lbl_8055A140); markerSprite=((UiManager*)lbl_8055E2E0)->getBarSel(uiNames+0x6BC);
+  ((UiManager*)sUiManager)->getText(uiNames+0x694); fn_801476C4();
+  setUiText(sUiManager,uiNames+0x6A0,(const char*)&lbl_8055A0DC,contest->names->eventName(uiNames+0x6AC,getCurrentEventName(contest->index)));
+  ((UiManager*)sUiManager)->getText(uiNames+UI_CONTINUE); fn_801476C4();
+  baseIcon=((UiManager*)sUiManager)->getText(&lbl_8055A130); altIcon=((UiManager*)sUiManager)->getText(&lbl_8055A138);
+  selectionSprite=((UiManager*)sUiManager)->getBarSel(&lbl_8055A140); markerSprite=((UiManager*)sUiManager)->getBarSel(uiNames+0x6BC);
   if(baseIcon!=0&&altIcon!=0){
    s32 level=1; s32 dimmed; s32 itemOffset=4;
    for(;level<=*(s32*)(subtask_list+4);itemOffset+=4,level++){
     EntryIcon *srcIcon;
     ((void(*)(char*,s32,const char*,...))boundedSprintf)(levelName,10,&lbl_8055A148,level);
-    srcIcon=(EntryIcon*)((UiManager*)lbl_8055E2E0)->getText(levelName);
+    srcIcon=(EntryIcon*)((UiManager*)sUiManager)->getText(levelName);
     if(srcIcon!=0){
      f32 dy,dx; entry=*srcIcon;
      dx=FX(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.x; dy=FY(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.y;
      sel=*(SelIcon*)selectionSprite; dimmed=(level!=*(s32*)((u8*)menu+8));
      if(level>fn_80160CE4()&&level!=*(s32*)(subtask_list+4))sel.color=0x55FFFFFF;
-     FY(sel)+=dy; FX(sel)+=dx; fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,dimmed);
+     FY(sel)+=dy; FX(sel)+=dx; fn_80147940(sUiManager,&sel,uiNames+0x6C8,dimmed);
      if(level>fn_80160CE4()&&level<*(s32*)(subtask_list+4))entry.color=((EntryIcon*)altIcon)->color; else entry.color=((EntryIcon*)baseIcon)->color;
      pulseAlpha=0xFF; pulse=0.0f;
      if(level==*(s32*)((u8*)menu+8)){
@@ -3534,16 +3534,16 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
       FX(sel)-=0.5f*sel.scaleX*pulse; FY(sel)-=0.5f*sel.scaleY*pulse;
       sel.scaleX=sel.scaleX*(1.0f+pulse); sel.scaleY=sel.scaleY*(1.0f+pulse);
       sel.color=(sel.color&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.color&0xFFFF);
-      fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,dimmed);
+      fn_80147940(sUiManager,&sel,uiNames+0x6C8,dimmed);
      }
       if(level!=*(s32*)(subtask_list+4)){
        if(level<fn_80160CE4()){
         markerUnlocked=*(SelIcon*)markerSprite; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
-        fn_80147940(lbl_8055E2E0,&markerUnlocked,uiNames+0x6D8,2);
+        fn_80147940(sUiManager,&markerUnlocked,uiNames+0x6D8,2);
        }else{
         bool unlocked=(level<=fn_80160CE4()); markerLocked=*(SelIcon*)markerSprite; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
         if(!unlocked)markerLocked.color=0x55FFFFFF;
-        fn_80147940(lbl_8055E2E0,&markerLocked,uiNames+0x6D8,3);
+        fn_80147940(sUiManager,&markerLocked,uiNames+0x6D8,3);
        }
       }
       if(level<*(s32*)(subtask_list+4)){
