@@ -1739,7 +1739,7 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern "C" void fn_801474EC(void *arg0, const char *arg1, ...) {
+extern "C" void hudSetEntryTextRaw(void *arg0, const char *arg1, ...) {
     /* Format varargs text into a stack buffer and append it to the text object.
        If the formatted result would be >= 0x200 bytes (including terminator), log
        an oversized-text error via Abend_Panic with the length and format string,

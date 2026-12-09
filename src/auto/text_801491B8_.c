@@ -511,7 +511,7 @@ extern unsigned long lbl_80559E94;
 extern unsigned long lbl_80559E9C;
 extern s32 lbl_80559EA4;
 extern void formatTime(void *arg0, s32 arg1, s32 arg2);
-extern void fn_801474EC(s32 arg0, s32 *arg1, void *arg2);
+extern void hudSetEntryTextRaw(s32 arg0, s32 *arg1, void *arg2);
 extern s32 lbl_80559EC4;
 extern void *getRegisteredObject(s32 arg0);
 extern void updateSoundDebugReadout(void *arg0, void *arg1, s32 arg2);
@@ -547,7 +547,7 @@ s32 *fn_80149580(void) {
 void fn_80149588(s32 textObj) {
     u8 timeStr[0x20];
     formatTime(timeStr, 0x20, 3);
-    ((void (*)(s32, s32 *, void *, ...))fn_801474EC)(textObj, &lbl_80559EC4, timeStr);
+    ((void (*)(s32, s32 *, void *, ...))hudSetEntryTextRaw)(textObj, &lbl_80559EC4, timeStr);
 }
 #pragma pop
 extern s32 gFrameCount;
