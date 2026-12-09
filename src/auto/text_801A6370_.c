@@ -889,27 +889,27 @@ extern float PSVECDotProduct(void *, void *);
 /* Updates object/camera state: computes blend via fn_801A7530/fn_801A69F4/
    fn_801A7178, scales vector at +0x124 by (1-blend), resets direction at +0x118
    if its dot product exceeds threshold, applies transform, and clears a flag. */
-void updateCameraImmediately(void *arg0) {
+/* Updates the camera at once from the move's blend params: samples the move spline, fades the side vector at 0x124 by (1-blend), resets the up vector at 0x118 to (0,1,0) if it blew up, pushes the pose to the scene record and starts the pending next move. */ void updateCameraImmediately(void *self) {
     float blend, one, up, side;
-    char *obj = (char *)arg0;
-    fn_801A7530(obj, &blend);
-    fn_801A69F4(obj, &blend);
-    fn_801A7178(obj, &blend);
+    char *camera = (char *)self;
+    fn_801A7530(camera, &blend);
+    fn_801A69F4(camera, &blend);
+    fn_801A7178(camera, &blend);
     one = lbl_8056242C;
-    *(float *)(obj + 0x124) *= one - blend;
-    *(float *)(obj + 0x128) *= one - blend;
-    *(float *)(obj + 0x12C) *= one - blend;
-    if (PSVECDotProduct(obj + 0x118, obj + 0x118) > lbl_80562448) {
+    *(float *)(camera + 0x124) *= one - blend;
+    *(float *)(camera + 0x128) *= one - blend;
+    *(float *)(camera + 0x12C) *= one - blend;
+    if (PSVECDotProduct(camera + 0x118, camera + 0x118) > lbl_80562448) {
         side = lbl_80562430;
         up = lbl_8056242C;
-        *(float *)(obj + 0x118) = side;
-        *(float *)(obj + 0x11C) = up;
-        *(float *)(obj + 0x120) = side;
+        *(float *)(camera + 0x118) = side;
+        *(float *)(camera + 0x11C) = up;
+        *(float *)(camera + 0x120) = side;
     }
-    fn_801BE168(*(void **)(obj + 0x1EC), obj + 0x3C, obj + 0x118, obj + 0x124);
-    if (*(unsigned char *)(*(char **)(obj + 0x2700) + 0x48)) {
-        fn_801A6C14(obj);
-        *(unsigned char *)(*(char **)(obj + 0x2700) + 0x48) = 0;
+    fn_801BE168(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
+    if (*(unsigned char *)(*(char **)(camera + 0x2700) + 0x48)) {
+        fn_801A6C14(camera);
+        *(unsigned char *)(*(char **)(camera + 0x2700) + 0x48) = 0;
     }
 }
 
