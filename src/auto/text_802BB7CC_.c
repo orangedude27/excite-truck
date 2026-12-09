@@ -66,7 +66,7 @@ short fn_802BB93C(int worldY) {
 }
 
 extern int fn_802CAC54(int);
-extern int lbl_804C00B0[];
+extern int sMatMapLayerTextures[];
 extern int fn_802D9628(short, short, unsigned int);
 #pragma push
 #pragma dont_inline on
@@ -82,7 +82,7 @@ void fn_802BB958(short worldX, int worldY, unsigned char *newValues, unsigned ch
     int layerIndex;
     texX = fn_802BB928(worldX);
     texY = fn_802BB93C(worldY);
-    layerTexture = lbl_804C00B0;
+    layerTexture = sMatMapLayerTextures;
     layerIndex = 0;
     do {
         int texture = *layerTexture;
@@ -132,7 +132,7 @@ int fn_802BBA08(void *arg0, int arg1) {
     name = (char *)arg0;
     image = (struct Image *)fn_802B51E4(0x200, 0x200);
     if (image != 0) {
-        layers = &lbl_804C00B0[arg1];
+        layers = &sMatMapLayerTextures[arg1];
         for (y = 0; y < 0x200; y++) {
             for (x = 0; x < 0x200; x++) {
                 pix = 0;
@@ -194,7 +194,7 @@ void loadMatMapLayers(void) {
     #define sMatMapPrefix sMatMapNamePrefix
     #define sMatMap2Prefix sMatMap2NamePrefix
     #define sLayerHandles sMatMapLayerHandles
-    #define sLayerTextures lbl_804C00B0
+    #define sLayerTextures sMatMapLayerTextures
     #define sChannelSuffixes lbl_8055CF30
     #define sSoftWaterMapPresent lbl_8055FA90
     #define sFormatPath boundedSprintf
@@ -270,11 +270,11 @@ void loadMatMapLayers(void) {
 #pragma scheduling invalid_target
 #pragma inline_depth(0)
 void fn_802BBCC4(void) {
-    /* Release up to 6 tracked resource handles in sMatMapLayerHandles and clear their corresponding flags in lbl_804C00B0. */
+    /* Release up to 6 tracked resource handles in sMatMapLayerHandles and clear their corresponding flags in sMatMapLayerTextures. */
     extern int sMatMapLayerHandles[];
-    extern int lbl_804C00B0[];
+    extern int sMatMapLayerTextures[];
     int *handle = sMatMapLayerHandles;
-    int *flag = lbl_804C00B0;
+    int *flag = sMatMapLayerTextures;
     int i = 0;
     do {
         fn_802BB8E4(handle);
@@ -301,7 +301,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
         return (unsigned char)(~((arg2 - 1) | (1 - arg2)) >> 31);
 
     result = 0;
-    slot = lbl_804C00B0 + arg2;
+    slot = sMatMapLayerTextures + arg2;
     value = *slot;
     if (value != 0) {
         unsigned char invalid;
@@ -333,7 +333,7 @@ extern char lbl_8034AAF0[];
 #pragma use_lmw_stmw off
 void fn_802BBE34(void) {
     #define sBadWeightFmt lbl_8034AAF0
-    #define sLayerTextures lbl_804C00B0
+    #define sLayerTextures sMatMapLayerTextures
     #define sampleTexture fn_802D972C
     #define logMessage Abend_Log
     int *texture;
@@ -554,5 +554,5 @@ extern int sMatMapLayerHandles[4];
 /* Return the stored file handle of material-map layer index from the sLayerHandles table (sMatMapLayerHandles). */
 int __AXGetStackHead_802BC30C(int index) { return sMatMapLayerHandles[index]; }
 extern int fn_802CAC54(int);
-extern int lbl_804C00B0[6];
+extern int sMatMapLayerTextures[6];
 extern int fn_802D9628(short, short, unsigned int);
