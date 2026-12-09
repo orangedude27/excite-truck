@@ -692,7 +692,7 @@ extern void GXSetTevColor();
         color.g = 0xFF;
         color.r = 0xFF;
         color.a = alphaByte;
-        CpuLight_CachedTevAlpha = alphaByte;
+        gCpuLightCachedTevAlpha = alphaByte;
         GXSetTevColor(GX_TEVREG0, color);
     }
     while (indexListSize > 0) {
