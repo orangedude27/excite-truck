@@ -51,6 +51,8 @@ void List_Append(List* list, void* object) {
     list->numObjects++;
 }
 
+/* Remove `object` from `list`, unlinking its node from the head/tail and
+   neighbor links, then clear the node and decrement the object count. */
 void List_Remove(List* list, void* object) {
     NW4HBMAssertPointerNonnull_Line(list, 203);
     NW4HBMAssertPointerNonnull_Line(object, 204);
