@@ -127,7 +127,7 @@ s32 fn_802A9FB0(void *args) {
 }
 #pragma opt_propagation reset
 /* Clears the per-entry state block (0x00..0xD8) to the default float zero value. */
-void fn_802A9FE0(void *entry) {
+void clearEffectEntryState(void *entry) {
     float zero = lbl_805649F0;
     int offset;
     for (offset = 0; offset <= 0xC0; offset += 4) *(float *)((char *)entry + offset) = zero;
@@ -937,7 +937,7 @@ void fn_802AB5B8(void) {
     do {
         char *entry = (char *)lbl_8055F928 + offset;
         *(int *)(entry + 0x104) = index;
-        fn_802A9FE0(entry);
+        clearEffectEntryState(entry);
         fn_802AA0C8(entry);
         fn_802AA0EC(entry);
         index++;
