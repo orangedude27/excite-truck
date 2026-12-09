@@ -3,12 +3,15 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
-class Fn801D3610Interface {
+/* A loaded value file ("trk_sobj.val" / "race.res/sobj.val"): named phob configs
+   it can report (isAvailable) and fetch (getValue) by config-name id. */
+class PhobConfigStore {
 public:
     virtual void *getValue(int);
     virtual void unused1();
     virtual int isAvailable(int);
 };
+#define Fn801D3610Interface PhobConfigStore /* temporary alias while the use site is updated */
 
 /* Config object that supplies the named values of a mut_phob physics object. */
 class PhobConfigSource {
