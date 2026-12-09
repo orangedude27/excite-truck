@@ -2548,7 +2548,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-extern "C" void fn_8015ACB0(void *arg0, void *arg1, s32 arg2, f32 arg3) {
+extern "C" void initBonusTrackerSlots(void *arg0, void *arg1, s32 arg2, f32 arg3) {
     /* Initialize 8 UI slots (two 4-slot blocks) when mode==3: mark object enabled,
      * store arg3, then for each slot set {state,id} to disabled {-1,0,0} if the
      * slot index equals arg1+0x1EC count, else {index,1,1}. */
