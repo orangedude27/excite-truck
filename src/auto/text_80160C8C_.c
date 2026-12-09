@@ -986,7 +986,7 @@ extern "C" s32 fn_80161A70(void) {
      * and a tutorial screen (vtable lbl_8032F858) share this layout.  MWCC puts
      * two empty words (offset-to-top and type info, both null with RTTI off) in
      * front of the method table, so the first method declared here is the one
-     * at vtable+0x08 -- the destructor fn_80162938. */
+     * at vtable+0x08 -- the destructor destroyStuntChallengeScreen. */
     struct ChallengeSubTask {
         virtual void m08();
         virtual void m0C();
@@ -1809,7 +1809,7 @@ extern "C" s32 fn_801628E8(void *state) {
 }
 #pragma cplusplus off
 #pragma scheduling on
-void *fn_80162938(void *arg0, s32 arg1) {
+void *destroyStuntChallengeScreen(void *arg0, s32 arg1) {
     char *subObject;
     void *table2;
     void *table;
