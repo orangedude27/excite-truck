@@ -52,7 +52,7 @@ typedef struct {
 extern int stricmp(const char *, const char *);
 extern char lbl_8034094C[];
 extern void *operatorNew(int, char *);
-extern float lbl_805636E0;
+extern float s_zeroTime;
 extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
 extern void *fn_80237968(void *, int);
@@ -317,7 +317,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern char lbl_8055BA68[], lbl_8055BA60[], lbl_8055BA50[], lbl_8055BA48[], lbl_8055BA40[], lbl_8055BA58[];
     extern char lbl_80340930[], lbl_80340940[], lbl_8034095C[], lbl_80340970[], lbl_803409DC[], lbl_803409E8[], lbl_80340A44[], lbl_80340A50[], lbl_80340A74[], lbl_80340AA4[], lbl_80340A18[], lbl_803409F4[], lbl_803409A8[], lbl_80340984[];
     extern char lbl_8055F0C6;
-    extern float lbl_805636E0, lbl_805636E4;
+    extern float s_zeroTime, lbl_805636E4;
     extern void *getQuietValueFile(char *);
     extern int fn_8002B1D8(const char *, const char *, int);
     extern void *operatorNew(int, char *);
@@ -401,7 +401,7 @@ mode_done:
         manager->vtable = lbl_80340970;
         manager->entries = 0;
         manager->count = 0;
-        manager->duration = lbl_805636E0;
+        manager->duration = s_zeroTime;
         if (parser != 0) {
             index = 0;
             while ((node = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, index)) != 0) {
@@ -476,7 +476,7 @@ mode_done:
                         if (count > 0)
                             value = *(float *)((char *)entry->keys + count * 0x14 - 0x14);
                         else
-                            value = lbl_805636E0;
+                            value = s_zeroTime;
                         manager->duration = (value > manager->duration) ? value : manager->duration;
                         manager->count++;
                     }
@@ -496,7 +496,7 @@ mode_done:
         manager->vtable = lbl_80340970;
         manager->entries = 0;
         manager->count = 0;
-        manager->duration = lbl_805636E0;
+        manager->duration = s_zeroTime;
         if (parser != 0) {
             index = 0;
         while ((node = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, index)) != 0) {
@@ -570,7 +570,7 @@ mode_done:
                         if (count > 0)
                             value = *(float *)((char *)entry->keys + count * 0x14 - 0x14);
                         else
-                            value = lbl_805636E0;
+                            value = s_zeroTime;
                         manager->duration = (value > manager->duration) ? value : manager->duration;
                         manager->count++;
                     }
@@ -812,19 +812,19 @@ void uiAnime_scriptGetSetValue(int channel, float *valuesOut, float valueIn)
     if (channel == 0) {
         manager = *(void **)(lbl_8055F0C0 + 0x28);
         if (manager) firstValue = call_get_37AA0(manager);
-        else firstValue = lbl_805636E0;
+        else firstValue = s_zeroTime;
         valuesOut[0] = firstValue;
         manager = *(void **)(lbl_8055F0C0 + 0x2C);
         if (manager) secondValue = call_get_37AA0(manager);
-        else secondValue = lbl_805636E0;
+        else secondValue = s_zeroTime;
         valuesOut[1] = secondValue;
         if ((unsigned char)lbl_8055F0C0[0x21] == 0) {
             double swapTemp = secondValue;
             valuesOut[1] = valuesOut[0];
             valuesOut[0] = swapTemp;
         }
-        if ((unsigned char)lbl_8055F0C0[0x1F] != 0) valuesOut[0] = lbl_805636E0;
-        if ((unsigned char)lbl_8055F0C0[0x20] != 0) valuesOut[1] = lbl_805636E0;
+        if ((unsigned char)lbl_8055F0C0[0x1F] != 0) valuesOut[0] = s_zeroTime;
+        if ((unsigned char)lbl_8055F0C0[0x20] != 0) valuesOut[1] = s_zeroTime;
     } else {
         if (channel == 3) {
             if ((unsigned char)lbl_8055F0C0[0x21] != 0) value = lbl_805636E4 - valueIn;
@@ -977,7 +977,7 @@ int getTrailStatus(char *trailName) {
                 if (entry->keyCount > 0)
                     lastKeyTime = entry->keys[entry->keyCount - 1].time;
                 else
-                    lastKeyTime = lbl_805636E0;
+                    lastKeyTime = s_zeroTime;
                 if (lastKeyTime > currentTime - entry->field30)
                     isActive = 1;
             }
@@ -1004,7 +1004,7 @@ void *fn_80237FF8(void *object, int destroyFlag) {
         *(void **)object = lbl_80340970;
         if (cachedResource != 0) freeArrayWithCallback((void *)cachedResource, (void (*)(void))fn_80237A08);
         {
-            float initial = lbl_805636E0;
+            float initial = s_zeroTime;
             *(int *)((char *)object + 4) = 0;
             *(int *)((char *)object + 8) = 0;
             *(float *)((char *)object + 0xC) = initial;
@@ -1045,10 +1045,10 @@ void fn_8023808C(void *arg0, float value) {
     union Pair interpolated;
     register float one, zero, time, epsilon;
     value = lbl_805636E4 < value ? lbl_805636E4 : value;
-    value = value > lbl_805636E0 ? value : lbl_805636E0;
+    value = value > s_zeroTime ? value : s_zeroTime;
     time = anim->duration * value;
     ap=a; bp=b; cp=c;
-    zero=lbl_805636E0; one=lbl_805636E4; epsilon=lbl_805636E8;
+    zero=s_zeroTime; one=lbl_805636E4; epsilon=lbl_805636E8;
     i=0; offset=0;
     for(;i<anim->count;i++) {
         int index, j, keyoffset, n;
@@ -1110,9 +1110,9 @@ void *fn_80238370(void *self, int deleteFlag) {
     return self;
 }
 
-/* Constant getter: returns 0.0f (lbl_805636E0), a zero value used by the
+/* Constant getter: returns 0.0f (s_zeroTime), a zero value used by the
  * TrailMgr code (e.g. fn_802383FC) as an initial/reset amount. */
-float fn_802383F4(void) { return lbl_805636E0; }
+float fn_802383F4(void) { return s_zeroTime; }
 
 #pragma push
 #pragma processor 750
@@ -1133,7 +1133,7 @@ void fn_802383FC(TrailMgr *mgr) {
     register int falseVal;
 
     now = getActiveTimeSeconds();
-    zero = lbl_805636E0;
+    zero = s_zeroTime;
     one = lbl_805636E4;
     ap = a;
     epsilon = lbl_805636E8;
@@ -1211,7 +1211,7 @@ void fn_802383FC(TrailMgr *mgr) {
                     if (e2->keyCount > 0) {
                         lim = e2->keys[e2->keyCount - 1].time;
                     } else {
-                        lim = lbl_805636E0;
+                        lim = s_zeroTime;
                     }
                     if (t > lim) {
                         e2->active = falseVal;
@@ -1223,7 +1223,7 @@ void fn_802383FC(TrailMgr *mgr) {
 }
 #pragma pop
 extern void fn_80236960();
-extern float lbl_805636E0;
+extern float s_zeroTime;
 extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
 extern void *fn_80237968(void *, int);
