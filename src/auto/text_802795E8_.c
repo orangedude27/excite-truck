@@ -262,10 +262,10 @@ void carStateFadeColors(void *entry, float amount) {
 }
 #pragma push
 #pragma optimize_for_size on
-/* CarStateCopyOut(): copy a carstate entry's state block into a packed car-state
- * buffer (the inverse of CarStateCopyIn / fn_80279C00). The state starts four
- * bytes into the entry (past its vehicleId), so bytes/floats/words are read 4
- * bytes further into the entry than they are written to the buffer. */
+/* Copy a carstate entry's state block into a packed car-state buffer (the
+ * inverse of fn_80279C00). The state starts four bytes into the entry (past
+ * its vehicleId), so bytes/floats/words are read 4 bytes further into the
+ * entry than they are written to the buffer. */
 void fn_80279B28(unsigned char *entry, unsigned char *buffer) {
     unsigned char secondByte = entry[5];
     unsigned char firstByte;
