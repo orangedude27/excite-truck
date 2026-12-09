@@ -312,7 +312,7 @@ check:
     if (index < list[2]) goto loop;
 }
 #pragma scheduling reset
-extern void fn_801D9F44(void *, int);
+extern void freeObjectIfDeleting(void *, int);
 extern void fn_801D9F24(void *);
 extern void unregisterManager(void *);
 #pragma scheduling off
@@ -327,7 +327,7 @@ void *pathmanDestroy(void *object, int freeFlag) {
         gPathManInstance = (void *)0;
         entry = (unsigned char *)object + 8;
         for (i = 0; i < *(int *)((char *)object + 0x5808); i++) {
-            fn_801D9F44(*(void **)(entry + 0x28), 1);
+            freeObjectIfDeleting(*(void **)(entry + 0x28), 1);
             fn_801D9F24(*(void **)(entry + 0x24));
             entry += 0x2C;
         }
