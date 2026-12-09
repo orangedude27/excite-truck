@@ -2262,6 +2262,8 @@ void playNextDashSound(void) {
 extern void LoadFloatOption(s32, void *, f32 *);
 extern char lbl_802FC580[];
 __declspec(section ".data") extern char lbl_802FC580[];
+#define STR_EFFECTS_VOLUME    lbl_802FC580 /* "effects_volume" */
+#define OPTIONS_SECTION_SOUND 4            /* the [SOUND] options section */
 #pragma unroll off
 #pragma optimize_for_size on
 #pragma scheduling invalid_target
