@@ -151,7 +151,7 @@ extern char lbl_8034A4EC[]; /* "save_simple_tga: Can't create \"%s\"" error form
 #define sSaveTgaErr lbl_8034A4EC
 #pragma push
 #pragma scheduling on
-int fn_802B52C0(int filePath, const void *image) {
+int saveSimpleTga(int filePath, const void *image) {
     int result = 0;
     int width;
     int height;

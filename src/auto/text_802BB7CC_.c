@@ -104,7 +104,7 @@ void fn_802BB958(short worldX, int worldY, unsigned char *newValues, unsigned ch
 
 extern void *fn_802B51E4(int, int);
 extern void fn_802B52B4(void *);
-extern int fn_802B52C0(int, void *);
+extern int saveSimpleTga(int, void *);
 extern char *strchr(const char *, int);
 extern char lbl_8055CF18;
 #pragma scheduling off
@@ -184,7 +184,7 @@ body2:
                 if (dst2[-1] == 0) break;
             }
         }
-        fn_802B52C0((int)filename, image);
+        saveSimpleTga((int)filename, image);
         fn_802B52B4(image);
     }
 }

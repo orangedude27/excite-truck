@@ -15,7 +15,7 @@ extern char lbl_8034AFD8[];
 extern int lbl_8055FB54;
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
-void fn_802B52C0(void *);
+void saveSimpleTga(void *);
 int getTextureSlotTexObj(void *, int, int, int, void *);
 int fn_802D9628(short, short, unsigned int);
 /* No-op constructor for each 0x48-byte TreeHitRecord in the hit ring
@@ -282,7 +282,7 @@ void fn_802C21C0(void) {
 #define roadOpacityTexture lbl_8055FB54
 #define roadOpacityTga lbl_8034AFD8
     if (roadOpacityTexture != 0)
-        ((int (*)(int, void *))fn_802B52C0)((int)roadOpacityTga, (void *)roadOpacityTexture);
+        ((int (*)(int, void *))saveSimpleTga)((int)roadOpacityTga, (void *)roadOpacityTexture);
 #undef roadOpacityTexture
 #undef roadOpacityTga
 }
