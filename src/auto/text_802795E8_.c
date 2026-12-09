@@ -186,19 +186,25 @@ extern f32 lbl_805640F4;
 extern f32 lbl_805640F0;
 #pragma opt_propagation off
 unsigned char lerpByteClamped(u32 from, u32 to, f32 weight) {
+    extern f32 lbl_805640F0;
+    extern f32 lbl_805640F4;
+#define sZero lbl_805640F0              /* 0.0f */
+#define sHalf lbl_805640F4              /* 0.5f */
     /* Interpolate two byte values by weight, bias by +/-0.5 to round to the
        nearest integer, then clamp that integer to [0,255] and return it as a byte. */
-    s32 masked;
+    s32 nonNegative;
     s32 rounded;
     f32 adjusted;
-    if (((f32)from + (weight * ((f32)to - (f32)from))) < lbl_805640F0) {
-        adjusted = ((f32)from + (weight * ((f32)to - (f32)from))) - lbl_805640F4;
+    if (((f32)from + (weight * ((f32)to - (f32)from))) < sZero) {
+        adjusted = ((f32)from + (weight * ((f32)to - (f32)from))) - sHalf;
     } else {
-        adjusted = lbl_805640F4 + ((f32)from + (weight * ((f32)to - (f32)from)));
+        adjusted = sHalf + ((f32)from + (weight * ((f32)to - (f32)from)));
     }
     rounded = (s32)adjusted;
-    masked = rounded & ((-rounded & ~rounded) >> 31);
-    return (unsigned char)((masked < 0xFF) ? masked : 0xFF);
+    nonNegative = rounded & ((-rounded & ~rounded) >> 31);
+    return (unsigned char)((nonNegative < 0xFF) ? nonNegative : 0xFF);
+#undef sZero
+#undef sHalf
 }
 #pragma opt_propagation reset
 extern unsigned char lerpByteClamped(unsigned int, unsigned int, float);
