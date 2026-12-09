@@ -128,8 +128,8 @@ extern "C" void fn_801561E0(s32 subobjectThis) {
 }
 
 extern "C" u8 *gameStrrchr(void *, s32);
-#pragma dont_inline fn_801561E8
-extern "C" void fn_801561E8(u8 *path) {
+#pragma dont_inline stripFileExtension
+extern "C" void stripFileExtension(u8 *path) {
     /* Strip a file extension by replacing the last '.' in the string with a null terminator. */
     u8 *dot = gameStrrchr(path, '.');
     if (dot != 0) {
@@ -173,7 +173,7 @@ s32 fn_80156248(void *outBuffer, s32 bufferSize) {
 #pragma pop
 
 extern "C" u8 *fn_801E879C(void);
-extern "C" void fn_801561E8(u8 *);
+extern "C" void stripFileExtension(u8 *);
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" char sGhostcarResPathFmt[];
 extern "C" char sEmptyStr;
@@ -202,7 +202,7 @@ copy:
     if ((s8)(*dst++ = *src++) != 0)
         goto check;
 done:
-    fn_801561E8(buffer);
+    stripFileExtension(buffer);
     if (useIl0Path != 0) {
         const char *infix;
         if ((s8)*name != 0)
