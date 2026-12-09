@@ -40,7 +40,7 @@ extern void refreshSelectedContest(void*);
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x34
    inside the derived object, so adjust back to the object start and tail-call
    the real method. */
-void fn_8024BDDC(void* subobject) {
+void refreshContestValueTableThunk(void* subobject) {
     refreshContestValueTable((char*)subobject - 0x34);
 }
 
