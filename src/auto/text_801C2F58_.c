@@ -2006,9 +2006,9 @@ void fn_801C7698(void) {
 
 extern u8 sSampleOverlapFlag;
 extern u8 sUseRandomSample;
-extern s32 lbl_8055E844;
+extern s32 sTypedSampleNumber;
 #define sSampleRandom sUseRandomSample /* nonzero: append a random sample (-1) instead of a numbered one */
-#define sSampleNumber lbl_8055E844 /* numeric sound-sample index typed into sInputLine */
+#define sSampleNumber sTypedSampleNumber /* numeric sound-sample index typed into sInputLine */
 extern char lbl_8055E83A;
 extern char lbl_8055E83C;
 extern void (*lbl_8055E868)(void);
@@ -2085,11 +2085,11 @@ void addSoundSampleToTimeline(void) {
     if (flag != 0)
         *(s32 *)((char *)entry + 0xC) = -1;
     else
-        *(s32 *)((char *)entry + 0xC) = lbl_8055E844;
+        *(s32 *)((char *)entry + 0xC) = sTypedSampleNumber;
     if (flag != 0) {
         strcpy(sampleName, (const char *)&lbl_8055AA5C);
     } else {
-        sprintf(sampleName, (const char *)&lbl_8055AA64, lbl_8055E844);
+        sprintf(sampleName, (const char *)&lbl_8055AA64, sTypedSampleNumber);
     }
     sprintf(lbl_80437FC0, lbl_80336F24, sampleName, *(f32 *)entry);
     qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C,
