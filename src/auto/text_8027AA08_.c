@@ -11,7 +11,7 @@ int fn_8027AA08(int object, int deleteFlag) {
     return object;
 }
 
-/* Return the flag that gates the close-score notification scan in fn_8027AA50. */
+/* Return the flag that gates the close-score notification scan in notifyClosestScoringEntries. */
 char fn_8027AA48(void) {
     return lbl_8055F634;
 }
@@ -23,7 +23,7 @@ extern int lbl_8055F638;
 extern char lbl_804A3EE0[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void fn_8027AA50(int unused) {
+void notifyClosestScoringEntries(int unused) {
     /* Scans entries for close scores and notifies for pairs whose score distance exceeds a threshold. */
     char *currentEntry;
     char *candidateEntry;
