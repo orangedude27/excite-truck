@@ -231,34 +231,33 @@ extern char sGhostcarFallbackMsg[];
 extern char sCenterlineFallbackMsg[];
 #pragma push
 #pragma scheduling invalid_target
-/*
- * Loads a racing line resource by path for the given provider.
- * Tries the normal path, then a ghostcar fallback, then a centerline fallback.
- * On success, updates the resource handle from the provider; on failure returns 0.
- */
-s32 loadRacingLineRes(s32 nameArg, void *provider) {
-    struct Obj {
+/* Load the racing line (ideal line) resource for a track name: try the .ili
+ * path, then the .il0 ghostcar path, then the centerline (.ild) path. On
+ * success, refresh the line layout if the helper's line id changed; return
+ * the resource id (0 if all loads failed). */
+s32 loadRacingLineRes(s32 trackName, void *lineHelper) {
+    struct LineHelper {
         virtual void v0();
-        virtual s32 get(s32);
+        virtual s32 getLineId(s32);
     };
     char path[0x40];
-    s32 resource;
+    s32 resId;
 
-    formatGhostcarResPath(path, 0x40, nameArg, 0);
-    resource = loadIdealLineResource(path);
-    if (resource == 0) {
+    formatGhostcarResPath(path, 0x40, trackName, 0);
+    resId = loadIdealLineResource(path);
+    if (resId == 0) {
         Abend_Log(sGhostcarFallbackMsg, path);
-        formatGhostcarResPath(path, 0x40, nameArg, 1);
-        resource = loadIdealLineResource(path);
+        formatGhostcarResPath(path, 0x40, trackName, 1);
+        resId = loadIdealLineResource(path);
     }
-    if (resource == 0) {
+    if (resId == 0) {
         Abend_Log(sCenterlineFallbackMsg, path);
-        resource = loadIdealLineResource((void *)formatTrackDataPath(path, 0x40));
+        resId = loadIdealLineResource((void *)formatTrackDataPath(path, 0x40));
     } else {
-        s32 value = ((Obj *)provider)->get(0);
-        recomputeLineLayoutIfChanged(resource, value);
+        s32 helperId = ((LineHelper *)lineHelper)->getLineId(0);
+        recomputeLineLayoutIfChanged(resId, helperId);
     }
-    return resource;
+    return resId;
 }
 #pragma pop
 extern "C" void *operatorNew(s32, const char *);
