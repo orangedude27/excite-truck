@@ -609,7 +609,7 @@ s32 fn_80135D60(Unk_80135278 *follower, s32 resourceId) {
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
 extern void fn_80135EA8(void *, s32, s32);
-extern void fn_80135F4C(void *);
+extern void updatePathFollowerRange(void *);
 extern s32 sLineSamplerVTable[];
 #pragma cplusplus on
 extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
@@ -647,7 +647,7 @@ extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
             s->sampleCount = 0;
             s->sampleBuf = 0;
         }
-        ((void (*)(void *))fn_80135F4C)(self);
+        ((void (*)(void *))updatePathFollowerRange)(self);
     }
     return self;
 }
@@ -678,7 +678,7 @@ s32 fn_80135EF0(void *arg0, s32 resourceId) {
     return res;
 }
 #pragma scheduling reset
-void fn_80135F4C(void *follower) {
+void updatePathFollowerRange(void *follower) {
     /* Read the path offset from the follower's resource and run the update over the 8-unit range starting there. */
     int start = *(int *)(*(char **)((char *)follower + 0x2C) + 0x1C);
     fn_80135F64((int)follower, start, start + 8, 1, 0);

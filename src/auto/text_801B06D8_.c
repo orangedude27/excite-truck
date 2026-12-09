@@ -1068,7 +1068,7 @@ extern void *operatorNew(s32, const char *);
 extern void *initLineSampler(void *, s32, void *);
 extern void *constructPathFollower(void);
 extern char sDeityCenterLineName[], sDeityRacingLineName[];
-extern void fn_80135F4C(void *);
+extern void updatePathFollowerRange(void *);
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_801B1A5C(void *arg0) {
@@ -1079,7 +1079,7 @@ extern "C" void fn_801B1A5C(void *arg0) {
      * index.  Each answer is handed to one of the slot's request objects
      * (slot+0x58 for the helper id, slot+0x3C for the picked object); their +0xC
      * method stores the id at +0x2C and resets the object when it changes.
-     * fn_80135F4C then re-evaluates the helper-side object, and the
+     * updatePathFollowerRange then re-evaluates the helper-side object, and the
      * (value, weight, limit) triple each object settled on at +0x4/+0x8/+0xC is
      * copied back into the slot at +0x40..+0x48 and +0x4C..+0x54. */
     struct ResourceManager {
@@ -1117,7 +1117,7 @@ extern "C" void fn_801B1A5C(void *arg0) {
     RequestObject *configEntry = slot->configEntry;
     configEntry->setRequest(objectId);
 
-    fn_80135F4C(slot->helperEntry);
+    updatePathFollowerRange(slot->helperEntry);
     slot->helperValue = slot->helperEntry->value;
     slot->helperWeight = slot->helperEntry->weight;
     slot->helperLimit = slot->helperEntry->limit;
