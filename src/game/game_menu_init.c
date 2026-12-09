@@ -171,7 +171,7 @@ extern void fn_8000D838(u32*);
 extern u8* getEveRecord(int);
 extern u8* fn_80012870(int, int);
 extern int fn_8002B130(const char*, const char*);
-extern int fn_80004F00(int* eventIndex, int* subIndex, const char* name);
+extern int findContestEntryByName(int* eventIndex, int* subIndex, const char* name);
 DECL_SECTION(".sdata") extern const char lbl_80558918[];
 DECL_SECTION(".sdata") extern u32 lbl_80558920[];
 
@@ -373,7 +373,7 @@ int resolveMenuEntry(const char *menuName)
     eventIndex = fn_80012818();
     selectionPrefix = selectionString[0];
     if (selectionPrefix == '$' || selectionPrefix == '@') {
-        resolved = fn_80004F00(&eventIndex, &entryIndex, selectionString + 1);
+        resolved = findContestEntryByName(&eventIndex, &entryIndex, selectionString + 1);
         if (!resolved) MenuLog(logBase + 0x150, selectionString + 1);
     } else if (selectionPrefix != '\0') {
         resolved = fn_80005044(&eventIndex, &entryIndex, selectionString);
@@ -530,7 +530,7 @@ int fn_80005044(int* eventIndex, int* subIndex, const char* trackName) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" int fn_80004F00(int* eventIndex, int* subIndex, const char* name) {
+extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char* name) {
     class VirtualObj {
     public:
         virtual void v0();
