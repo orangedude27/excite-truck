@@ -192,9 +192,9 @@ extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
     PhobConfigStore *store;
     void *configValue;
 
-    storeIds[0] = lbl_80562AB0;
+    storeIds[0] = sTrkSobjValId;
     storeIdPtr = &storeIds[0];
-    storeIds[1] = lbl_80562AB4;
+    storeIds[1] = sRaceSobjValId;
     storeIndex = 0;
     do {
         store = (PhobConfigStore *)getQuietValueFile(*storeIdPtr);
