@@ -235,7 +235,7 @@ extern "C" void fn_80297ED4(void) {
 
 #pragma dont_inline on
 /* Initialize race visual/effect subsystems and register the per-frame callback. */
-extern "C" void fn_80297ED8(void) {
+extern "C" void createRaceEffects(void) {
     char *resourceNames = lbl_80349408;
     int allocatedObject;
 
@@ -276,7 +276,7 @@ extern "C" void destroyRaceEffects(void) {
 #define gEffectDraw   lbl_8055F7C4  /* effect draw-list object drawn by fn_80299628 */
 #define gBackfireMan  lbl_8055F7D8  /* "BackfireMan" exhaust-torch manager */
 #define gEffectSystem lbl_8055F7C8  /* race visual/effect subsystem */
-    /* Destroy every race visual/effect subsystem object created by fn_80297ED8
+    /* Destroy every race visual/effect subsystem object created by createRaceEffects
        and clear the global pointers. */
     if (gTorchFireEffect) { fn_8028E398(gTorchFireEffect); gTorchFireEffect = 0; }
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
