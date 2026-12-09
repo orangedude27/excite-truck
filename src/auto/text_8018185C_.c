@@ -1080,7 +1080,7 @@ void fn_8018381C(void *arg0) {
 #pragma push
 #pragma processor 750
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
-extern void fn_8018BE54(void *, float), fn_80189C64(void *), fn_8018B0D0(void *, int);
+extern void updateVehicleScale(void *, float), fn_80189C64(void *), fn_8018B0D0(void *, int);
 extern int fn_801BF1B8(int, int), fn_801CF064(void);
 extern void resetSceneLights(void *), fn_801B8100(void *, int, int), fn_8013605C(void *);
 extern void *fn_801B2ED0(int);
@@ -1097,7 +1097,7 @@ void fn_801838C8(void *arg0)
   char *q;
   void *path;
   *((float *) (p + 0x5e4)) = 0.0f;
-  fn_8018BE54(p, 1.0f);
+  updateVehicleScale(p, 1.0f);
   one = 1.0;
   zero = 0.0f;
   *((float *) (p + 0x5ec)) = zero;
@@ -3673,7 +3673,7 @@ extern float __fabsf(float);
 __declspec(section ".data") extern float s_floatEpsilon;
 extern void fn_801A1474(void *, float);
 /* Update the object's scale factor and recompute cached values derived from it when the new scale differs significantly. */
-void fn_8018BE54(void *arg0, float newScale) {
+void updateVehicleScale(void *arg0, float newScale) {
     char *p = (char *)arg0;
     double d = __fabsf(*(float *)(p + 0x5E4) - newScale);
     float diff = (float)d;
