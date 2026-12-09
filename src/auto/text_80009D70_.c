@@ -62,7 +62,7 @@ extern void WaitForNamedResource(void*);
 extern void fn_80129324(s32);
 extern void fn_80206518(void);
 extern u32 lbl_8055D3B0;
-extern u32 lbl_8055D3B8;
+extern u32 sTrackRoot;
 extern u8 lbl_802FBC7C[];
 extern void loadTrackResources();
 extern void musicPreRaceSetup(void*);
@@ -300,7 +300,7 @@ extern "C" void checkWeatherMatch(void) {
     void *resource;
     void *manager;
     void *item;
-    manager = *(void **)((u8 *)(void *)lbl_8055D3B8 + 0x20);
+    manager = *(void **)((u8 *)(void *)sTrackRoot + 0x20);
     contestWeather = ((ManagerView *)manager)->getName((const char *)&sWeatherKey);
     resourceWeather = (const char *)&sWeatherNone;
     resource = getQuietValueFile(sWeatherValFile);
@@ -387,7 +387,7 @@ void *__AXGetStudio_8000AC2C(void) {
 
 /* Return the global root object pointer; callers read the manager pointer at +0x20 of it. */
 u32 fn_8000AC38(void) {
-#define sGlobalRoot lbl_8055D3B8
+#define sGlobalRoot sTrackRoot
     return sGlobalRoot;
 #undef sGlobalRoot
 }
@@ -478,7 +478,7 @@ void loadTrackResources(void* track)
     fn_802E3D00();
     ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x18, 0x40, &lbl_80558A34, track);
     resource = getContestSlotEntry(*(void**)((u8*)track + 0x3E4));
-    lbl_8055D3B8 = (u32)resource;
+    sTrackRoot = (u32)resource;
     manager = *(void**)((u8*)resource + 0x20);
 #pragma cplusplus on
     struct ResourceView {
@@ -497,7 +497,7 @@ void loadTrackResources(void* track)
         lbl_8055D3B4 = 0;
         ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, &lbl_80558A34, track);
     }
-    manager = *(void**)((u8*)lbl_8055D3B8 + 0x20);
+    manager = *(void**)((u8*)sTrackRoot + 0x20);
 #pragma cplusplus on
     struct ManagerView {
         virtual void unused0();
@@ -529,7 +529,7 @@ void fn_8000AA38(void* arg0) {
     lbl_8055D3B0 = 0;
     fn_80206518();
     fn_8020CA38();
-    lbl_8055D3B8 = 0;
+    sTrackRoot = 0;
     lbl_8055D3B4 = 0;
     lbl_8055D3B5 = 0;
     base[0x18] = 0;
