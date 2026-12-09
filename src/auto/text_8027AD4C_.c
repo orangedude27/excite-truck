@@ -938,7 +938,7 @@ extern long unloadModeResources(void);
 extern long getGameMode(void);
 extern long setupPlayerDriver(long, long);
 extern long resetPlayerDriver(long);
-extern long recordContestResult(long, long, void *, long, long, float);
+extern long recordContestResult(long, long, long, const char *, long, long, float);
 extern long getContestSlotCount(void);
 extern float f32SeedContestScore;
 extern char STR_SNEAKER;
