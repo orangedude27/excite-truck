@@ -81,9 +81,11 @@ long *fn_802E9A3C(long buffer, long length) {
 }
 #pragma scheduling on
 #pragma pop
-extern char lbl_8055D258;
+extern char lbl_8055D258; /* "r": the read-only mode VFFileOpen gets */
 extern long fn_800B7C34(long, void *);
 extern long fn_800B7C08(long, long *);
+#define VFFileOpen      fn_800B7C34 /* open a VF file (VFipf2_fopen thunk): handle or 0 */
+#define VFFileInfo      fn_800B7C08 /* fill a file-info buffer (VFiPFFILE_GetFileInfo): 0/1 mask */
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
