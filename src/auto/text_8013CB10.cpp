@@ -3099,25 +3099,27 @@ extern "C" f32 fn_80141C9C(f32 value) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Copy three bounded (20-byte) name strings into fixed fields of the record:
-   offsets 0xC6 and 0xDA from looked-up names, and 0xEE from a default string. */
+/* Fill the three 20-byte text lines of a results-overlay row (+0xC6, +0xDA,
+ * +0xEE): the "challenge complete" messages of both players, and an empty third
+ * line, which clears the "timed out" message setChallengeTimedOutText writes
+ * there. Each copy is the bounded strncpy-style loop the original compiled from. */
 extern "C" void setChallengeCompleteTexts(char *arg0) {
     {
-        char *src = (char *)getLocalizedText(challengeComplete1Key);
-        char c;
+        char *complete1Src = (char *)getLocalizedText(challengeComplete1Key);
+        char ch;
         long len = 20;
-        char *dst = arg0 + 0xC6;
+        char *line1 = arg0 + 0xC6;
 
         goto copy_a;
     check_a:
         if (--len > 0)
             goto copy_a;
-        dst[-1] = 0;
+        line1[-1] = 0;
         goto done_a;
     copy_a:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c == 0)
+        ch = *complete1Src++;
+        *line1++ = ch;
+        if ((signed char)ch == 0)
             goto done_a;
         goto check_a;
     done_a:
@@ -3125,21 +3127,21 @@ extern "C" void setChallengeCompleteTexts(char *arg0) {
     }
 
     {
-        char *src = (char *)getLocalizedText(challengeComplete2Key);
-        char c;
+        char *complete2Src = (char *)getLocalizedText(challengeComplete2Key);
+        char ch;
         long len = 20;
-        char *dst = arg0 + 0xDA;
+        char *line2 = arg0 + 0xDA;
 
         goto copy_b;
     check_b:
         if (--len > 0)
             goto copy_b;
-        dst[-1] = 0;
+        line2[-1] = 0;
         goto done_b;
     copy_b:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c == 0)
+        ch = *complete2Src++;
+        *line2++ = ch;
+        if ((signed char)ch == 0)
             goto done_b;
         goto check_b;
     done_b:
@@ -3147,21 +3149,21 @@ extern "C" void setChallengeCompleteTexts(char *arg0) {
     }
 
     {
-        char c;
-        char *src = lbl_80559D80;
+        char ch;
+        char *emptySrc = lbl_80559D80;
         long len = 20;
-        char *dst = arg0 + 0xEE;
+        char *line3 = arg0 + 0xEE;
 
         goto copy_c;
     check_c:
         if (--len > 0)
             goto copy_c;
-        dst[-1] = 0;
+        line3[-1] = 0;
         goto done_c;
     copy_c:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c == 0)
+        ch = *emptySrc++;
+        *line3++ = ch;
+        if ((signed char)ch == 0)
             goto done_c;
         goto check_c;
     done_c:
