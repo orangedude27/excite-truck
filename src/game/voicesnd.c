@@ -914,9 +914,8 @@ extern const char lbl_8033C4F0[];
 extern void spuSetVoiceVolume(float);
 extern int gVoiceMuteCount;
 extern float lbl_805632B0;
-/* Mute a voice sound (vtable +0x28 of lbl_8033C3F4): if not already muted and
- * still playing, set the mute flag, stop and release its voices, and zero their
- * volume; counterpart of VoiceSnd_unmute. */
+/* Mute a voice sound (vtable +0x28): set the mute flag, stop and release its
+ * voices, and zero their volume; counterpart of VoiceSnd_unmute. */
 void VoiceSnd_mute(void *self) {
     VoiceSnd *snd = (VoiceSnd *)self;
     if (snd->mute == 0 && snd->state != 3) {
