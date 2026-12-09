@@ -19,7 +19,7 @@ struct Dummy10688 {
     virtual void f4(void *, void *);
 };
 #pragma cplusplus off
-extern long lbl_8055EEE0;
+extern long gTrackMusicSelection;
 extern long lbl_8055EEE4;
 extern long lbl_8055EEBC;
 extern long gTrackMusicPageCount;
@@ -492,7 +492,7 @@ static inline long clampTrackDigit(long value, long limit) {
  * the pending song request and abort the old MP3, then choose no song (OFF), the
  * next track of the shuffled order (RANDOM), or the selected row on its page. */
 void resolveTrackMusicSelection(void) {
-#define SELECTION     lbl_8055EEE0   /* -2 OFF, -1 RANDOM, >= 0 row on the page */
+#define SELECTION     gTrackMusicSelection   /* -2 OFF, -1 RANDOM, >= 0 row on the page */
 #define PAGE          lbl_8055EEE4
 #define SONG          gTrackMusicCurrentSong
 #define OFF           (-2)
@@ -523,20 +523,20 @@ void resolveTrackMusicSelection(void) {
 #pragma push
 #pragma dont_inline off
 void stepTrackMusicPage(long arg0) {
-    long state = lbl_8055EEE0;
+    long state = gTrackMusicSelection;
     long count;
     long pos;
     long max;
 
     if (state == -2 && lbl_8055EEBC > 0) {
         if (arg0 == 1) {
-            lbl_8055EEE0 = -1;
+            gTrackMusicSelection = -1;
             resolveTrackMusicSelection();
         }
         return;
     } else if (state == -1) {
         if (arg0 == -1) {
-            lbl_8055EEE0 = -2;
+            gTrackMusicSelection = -2;
             resolveTrackMusicSelection();
         }
         return;
@@ -549,11 +549,11 @@ void stepTrackMusicPage(long arg0) {
             return;
         }
         if (count == 0) {
-            lbl_8055EEE0 = -2;
+            gTrackMusicSelection = -2;
         } else if (state >= 0 && state + max * 10 >= count) {
-            lbl_8055EEE0 = (count - 1) % 10;
+            gTrackMusicSelection = (count - 1) % 10;
         }
-        if (lbl_8055EEE0 >= 0) {
+        if (gTrackMusicSelection >= 0) {
             resolveTrackMusicSelection();
         }
     }
@@ -562,34 +562,34 @@ void stepTrackMusicPage(long arg0) {
 
 #pragma scheduling on
 extern long lbl_8055EEBC;
-extern long lbl_8055EEE0;
+extern long gTrackMusicSelection;
 extern long lbl_8055EEE4;
 extern long gTrackMusicPageCount;
 extern void resolveTrackMusicSelection(void);
 /* Adjust the track-music selection by delta (-2 = OFF, -1 = RANDOM, >= 0 = a row on the current page), clamping it to the last valid row, and re-resolve the current track when the selection changed. */
 void moveTrackMusicSelection(long delta) {
-    long oldSelection = lbl_8055EEE0;
+    long oldSelection = gTrackMusicSelection;
     long songCount = lbl_8055EEBC;
     long maxRow;
-    if (songCount == 0) lbl_8055EEE0 = -2;
+    if (songCount == 0) gTrackMusicSelection = -2;
     else {
         maxRow = 9;
         if ((lbl_8055EEE4 + 1) * 10 >= songCount) maxRow = (songCount - 1) % 10;
-        if (oldSelection == -2) { if (delta == 1) lbl_8055EEE0 = 0; }
-        else if (oldSelection == -1) { if (delta == 1) lbl_8055EEE0 = 0; }
+        if (oldSelection == -2) { if (delta == 1) gTrackMusicSelection = 0; }
+        else if (oldSelection == -1) { if (delta == 1) gTrackMusicSelection = 0; }
         else {
-            lbl_8055EEE0 = (*(volatile long *)&lbl_8055EEE0) + delta;
-            if (lbl_8055EEE0 < 0) lbl_8055EEE0 = -2;
-            if (lbl_8055EEE0 > maxRow) lbl_8055EEE0 = maxRow;
+            gTrackMusicSelection = (*(volatile long *)&gTrackMusicSelection) + delta;
+            if (gTrackMusicSelection < 0) gTrackMusicSelection = -2;
+            if (gTrackMusicSelection > maxRow) gTrackMusicSelection = maxRow;
         }
     }
-    if (oldSelection != lbl_8055EEE0) resolveTrackMusicSelection();
+    if (oldSelection != gTrackMusicSelection) resolveTrackMusicSelection();
 }
 
 extern long lbl_8055B67C;
 extern signed char lbl_8055EEEC, lbl_8055EEED;
 /* Apply the pending track-music request: clear it, set up the requested song slot (-2/-1 are special IDs, otherwise index the song-path list), optionally reset the context's music buffer, and record the chosen song index. */ long applyTrackMusicRequest(void) {
-    #define SELECTION       lbl_8055EEE0  /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
+    #define SELECTION       gTrackMusicSelection  /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
     #define PAGE            lbl_8055EEE4  /* song-list page the menu is on */
     #define RESET_ON_OFF    lbl_8055EEEC  /* reset the context music buffer when stopped */
     #define RESET_ON_RANDOM lbl_8055EEED  /* reset the context music buffer when randomized */
@@ -1135,7 +1135,7 @@ extern "C" void fn_8021095C(void) {
             COPY_ENTRY(g, b);
             g.f4 = e.f4 + bx;
             g.f8 = e.f8 + by;
-            if (i - first == lbl_8055EEE0) {
+            if (i - first == gTrackMusicSelection) {
                 d = layout->picture(base + 0xAC);
                 if (d != 0) {
                     COPY_ROW(row, d);
@@ -1158,7 +1158,7 @@ extern "C" void fn_8021095C(void) {
         }
         w = layout->entry(base + 0xB8);
         if (w != 0) {
-            sel = (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 0) ? 1 : 0;
+            sel = (gTrackMusicSelection == -2 && (unsigned char)lbl_8055EEEC == 0) ? 1 : 0;
             pic = (sel) ? 3 : 6;
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xC8));
             COPY_ENTRY(h0, w);
@@ -1167,7 +1167,7 @@ extern "C" void fn_8021095C(void) {
         }
         w = layout->entry(base + 0xD4);
         if (w != 0) {
-            sel = (lbl_8055EEE0 == -2 && (unsigned char)lbl_8055EEEC == 1) ? 1 : 0;
+            sel = (gTrackMusicSelection == -2 && (unsigned char)lbl_8055EEEC == 1) ? 1 : 0;
             pic = (sel) ? 3 : 6;
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xE8));
             COPY_ENTRY(h1, w);
@@ -1177,7 +1177,7 @@ extern "C" void fn_8021095C(void) {
         if (fn_8020F6F8() > 0) {
             w = layout->entry(base + 0xF8);
             if (w != 0) {
-                sel = (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 0) ? 1 : 0;
+                sel = (gTrackMusicSelection == -1 && (unsigned char)lbl_8055EEED == 0) ? 1 : 0;
                 pic = (sel) ? 3 : 6;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x104));
                 COPY_ENTRY(h2, w);
@@ -1186,7 +1186,7 @@ extern "C" void fn_8021095C(void) {
             }
             w = layout->entry(base + 0x110);
             if (w != 0) {
-                sel = (lbl_8055EEE0 == -1 && (unsigned char)lbl_8055EEED == 1) ? 1 : 0;
+                sel = (gTrackMusicSelection == -1 && (unsigned char)lbl_8055EEED == 1) ? 1 : 0;
                 pic = (sel) ? 3 : 6;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x120));
                 COPY_ENTRY(h3, w);
@@ -1197,10 +1197,10 @@ extern "C" void fn_8021095C(void) {
         fn_801476C4(layout->entry(base + 0x130));
         setUiText(layout, base + 0x144, lbl_8055B6A0, lbl_8055EEE4 + 1, gTrackMusicPageCount);
         fn_801476C4(layout->entry(base + 0x150));
-        if (lbl_8055EEE4 < gTrackMusicPageCount - 1 && lbl_8055EEE0 >= 0) {
+        if (lbl_8055EEE4 < gTrackMusicPageCount - 1 && gTrackMusicSelection >= 0) {
             hudDrawWidgetPair(layout, base + 0x15C, base + 0x168, 1);
         }
-        if (lbl_8055EEE4 > 0 && lbl_8055EEE0 >= 0) {
+        if (lbl_8055EEE4 > 0 && gTrackMusicSelection >= 0) {
             hudDrawWidgetPair(layout, base + 0x178, base + 0x184, 1);
         }
         fn_801476C4(layout->entry(base + 0x194));
@@ -1256,7 +1256,7 @@ long fn_802111E4(long keyCode) {
  * count (10 songs per page, always at least one) and reset an out-of-range page. */
 /* After the dash's song list changed, re-sync the track-music menu selection (OFF / RANDOM / song row + page) to the song in use, then rebuild the page count (10 songs per page, always at least one) and reset an out-of-range page. */ void resyncTrackMusicMenuSelection(void) {
 #define trackMusicSongListChanged gTrackMusicListChanged /* the song list was just rebuilt */
-#define trackMusicSelection       lbl_8055EEE0 /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
+#define trackMusicSelection       gTrackMusicSelection /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage            lbl_8055EEE4 /* song-list page the menu is on */
 #define trackMusicSongCount       lbl_8055EEBC /* songs the dash found */
 #define trackMusicCurrentSong     gTrackMusicCurrentSong /* song id in use (-1 = none) */
@@ -1332,7 +1332,7 @@ extern float lbl_80563400;
 void fn_802113D8(void) {
 #define sTrackMusicHandle     lbl_8055EEF0
 #define defaultVolume         lbl_80563400
-#define trackMusicSelection   lbl_8055EEE0 /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
+#define trackMusicSelection   gTrackMusicSelection /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage        lbl_8055EEE4 /* song-list page the menu is on */
 #define trackMusicPrevSong    lbl_8055B65C /* song id from the previous selection, kept for restart */
 #define trackMusicCurrentSong gTrackMusicCurrentSong /* song id in use (-1 = none) */
