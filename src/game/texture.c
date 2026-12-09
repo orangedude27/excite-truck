@@ -1701,7 +1701,7 @@ extern char lbl_8055D090;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-void processTextureRequests(void *texMgr) {
+/* Service the texture manager's pending load requests: for each request whose async read finished, fill its slot-table record, create the mip texture, release the read handle, move the request to the in-progress list and mark the slot done; restart from the list head while any request completed. */ void processTextureRequests(void *texMgr) {
     struct { int *v; } w_request;
     register int zero = 0;
     register int doneFlag = 2;
