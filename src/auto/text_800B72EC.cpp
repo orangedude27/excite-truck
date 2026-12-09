@@ -24505,7 +24505,7 @@ extern "C" void fn_800CA148(OSAlarm *alarm, OSContext *ctx) {
 
 extern "C" void fn_8005EE6C(void);
 extern "C" void fn_8005EE70(void);
-extern "C" void fn_800CA16C(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
     /* OSAlarm callback: check sync state and reschedule itself after ~100ms if inactive. */
     u8 *base = (u8 *)lbl_8055DD98;
     void *userData;
@@ -24530,7 +24530,7 @@ extern "C" void fn_800CA16C(OSAlarm *alarm, OSContext *ctx) {
         ticks = *(volatile u32 *)0x800000F8;
         period = ((ticks >> 2) / 1000U) * 100;
         ((void (*)(OSAlarm *, u32, u32, s32, OSAlarmHandler))OSSetAlarm)(
-            (OSAlarm *)(base + 0x590), 0x10624DD3, 0, period, fn_800CA16C);
+            (OSAlarm *)(base + 0x590), 0x10624DD3, 0, period, homeButtonSyncAlarmCallback);
     }
 }
 
