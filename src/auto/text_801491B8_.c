@@ -5717,7 +5717,7 @@ void fn_80155E64(void *object, signed char value) {
  * push it onto the owner's free list (making it the first node when that list
  * was empty), reset its state fields to their defaults and return it.  Returns
  * 0 when the owner has no active node. */
-void *fn_80155E6C(void *owner)
+void *recycleHeadNode(void *owner)
 {
     typedef struct Node Node;
     struct Node
