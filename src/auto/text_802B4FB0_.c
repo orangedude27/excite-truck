@@ -147,8 +147,8 @@ extern void *memset(void *, int, unsigned int);
 extern int FileOpenSecondary(int, int, int);
 extern int File_writeExact(int, void *, int);
 extern void Abend_Log(char *, int);
-extern char lbl_8034A4EC[]; /* "save_simple_tga: Can't create \"%s\"" error format */
-#define sSaveTgaErr lbl_8034A4EC
+extern char sSaveSimpleTgaError[]; /* "save_simple_tga: Can't create \"%s\"" error format */
+#define sSaveTgaErr sSaveSimpleTgaError
 #pragma push
 #pragma scheduling on
 int saveSimpleTga(int filePath, const void *image) {
@@ -176,7 +176,7 @@ int saveSimpleTga(int filePath, const void *image) {
         closeFileHandle(&fileHandle);
         result = 1;
     } else {
-        ((void (*)(char *, ...))Abend_Log)(lbl_8034A4EC, filePath);
+        ((void (*)(char *, ...))Abend_Log)(sSaveSimpleTgaError, filePath);
     }
     return result;
 }
