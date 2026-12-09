@@ -616,7 +616,7 @@ void fn_8023108C(u8 enabled) {
 }
 
 extern s32 isWidescreenMode(void);
-extern s32 fn_802C9A60(void);
+extern s32 isLetterboxMode(void);
 extern s32 fn_802C9A68(void);
 extern f32 lbl_8055D020, lbl_80563610, lbl_80563614, lbl_8056365C;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
@@ -648,7 +648,7 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     *arg3 = 0xF;
     *arg0 = 0x18;
     *arg1 = 4;
-    if (!fn_802C9A60() && isWidescreenMode()) {
+    if (!isLetterboxMode() && isWidescreenMode()) {
         f4 = 1.0f;
         f0 = lbl_8055D020;
         f2 = 640.0f;
