@@ -979,7 +979,7 @@ int Abend_Panic(const char *, ...);
  * the terminator.  The copy is dead code in this build: the function first
  * panics with "LocaleUnXlator - really shouldn't use this in non-DEBUG mode"
  * (Abend_Panic prints and exits), so reverse translation only exists in DEBUG. */
-char *fn_8013126C(char *dst, const char *src) {
+char *localeUnXlator(char *dst, const char *src) {
     const unsigned char *s = (const unsigned char *)src;
     int count;
     char *out;

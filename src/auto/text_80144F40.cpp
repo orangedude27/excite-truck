@@ -477,7 +477,7 @@ extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
     entry->resource = (void *)ArtSetGet();
 }
 
-extern "C" s32 fn_8013126C(void *, s32);
+extern "C" s32 localeUnXlator(void *, s32);
 extern "C" s32 formatFlagNames(void *, s32, s32, const char *);
 #pragma scheduling invalid_target
 extern "C" void dumpExtendedTextEntries(void *arg0, s32 arg1) {
@@ -512,7 +512,7 @@ extern "C" void dumpExtendedTextEntries(void *arg0, s32 arg1) {
     offset = 0;
     while (i < list->count) {
         entry = (Entry *)((u8 *)list->entries + offset);
-        nameValue = fn_8013126C(nameBuffer, entry->unk1C);
+        nameValue = localeUnXlator(nameBuffer, entry->unk1C);
         s32 flags = formatFlagNames(flagBuffer, 0x40, entry->unk14, base + 0x10);
         fn_802E3AD0(arg1, base + 0xD4, entry->unk4, entry->unk8, entry->unkC, entry->unk18, flags, entry->unk10, entry->unk0, nameValue);
         offset += 0x20;
