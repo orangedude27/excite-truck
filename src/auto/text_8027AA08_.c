@@ -17,7 +17,7 @@ char fn_8027AA48(void) {
 }
 
 extern int fn_8027ABF8(int);
-extern int fn_8027AC08(int, int);
+extern int findRegistryEntryById(int, int);
 extern void fn_8013CA3C(int, int);
 extern int lbl_8055F638;
 extern char lbl_804A3EE0[];
@@ -48,8 +48,8 @@ void notifyClosestScoringEntries(int unused) {
                 if (j != i) {
                     candidateValue = *(int *)(candidateEntry + 0x94);
                     if (closestValue == -1 ||
-                        ((previousDistance = fn_8027AC08(currentScore, closestValue)),
-                         fn_8027AC08(currentScore, candidateValue) < previousDistance)) {
+                        ((previousDistance = findRegistryEntryById(currentScore, closestValue)),
+                         findRegistryEntryById(currentScore, candidateValue) < previousDistance)) {
                         closestValue = candidateValue;
                         closestIndex = j;
                     }
@@ -57,7 +57,7 @@ void notifyClosestScoringEntries(int unused) {
                 candidateEntry += 0x78;
                 j++;
             }
-            if (closestValue != -1 && fn_8027AC08(currentScore, closestValue) > lbl_8055F638)
+            if (closestValue != -1 && findRegistryEntryById(currentScore, closestValue) > lbl_8055F638)
                 fn_8013CA3C(closestIndex, i);
             currentEntry += 0x78;
             i++;

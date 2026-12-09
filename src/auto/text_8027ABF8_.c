@@ -20,7 +20,7 @@ void fn_8027ABF8(void *item) {
  * object fn_8027ABF8 hands back) carries: the pairs start at +0x30, eight bytes
  * apart, and their count sits at +0x88.  Returns the value stored with the id,
  * or 0 when the table holds no such id. */
-int fn_8027AC08(void *table, int id) {
+int findRegistryEntryById(void *table, int id) {
     int i;
     char *entry = (char *)table;
     for (i = 0; i < *(int *)((char *)table + 0x88); entry += 8, i++) {
