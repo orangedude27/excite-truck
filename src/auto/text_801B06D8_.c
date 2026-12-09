@@ -321,7 +321,7 @@ extern char lbl_80335A58[];
 extern void Abend_Log(const char *, ...);
 #pragma push
 #pragma processor 750
-void fn_801B0BB0(void *result, void *payload) {
+void resolvePcarRequestNode(void *result, void *payload) {
     /* Fill result from a PCAR payload (node, weight, limit). If the payload's current
        node lies within 100 units past the tracked course progress (too close to the
        start/finish line), log a warning and rewind the result node to the last course
@@ -359,7 +359,7 @@ void fn_801B0BB0(void *result, void *payload) {
 extern void fn_801B30D0(s32);
 extern void Deity_startPathFollow(s32);
 extern s32 fn_801B8928(s32, void *, s32);
-extern void fn_801B0BB0(void *, void *);
+extern void resolvePcarRequestNode(void *, void *);
 extern void fn_801B07B4(void *, void *);
 extern void fn_801B08FC(void *, void *);
 #pragma cplusplus on
@@ -397,7 +397,7 @@ extern void fn_801B08FC(void *, void *);
     scratch.limit = 0x2710;
     scratch.weight = lbl_805625BC;
     if (isPcarResource) {
-        fn_801B0BB0(scratch.raw, slot->getPayload());
+        resolvePcarRequestNode(scratch.raw, slot->getPayload());
         scratch.value = scratch.raw[0];
         scratch.weight = *(f32 *)&scratch.raw[1];
         scratch.limit = scratch.raw[2];
@@ -536,7 +536,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
     if (isResource != 0) {
         fn_801B30D0(itemIndex);
         Deity_startPathFollow(itemIndex);
-        fn_801B0BB0(scratch, item->getState());
+        resolvePcarRequestNode(scratch, item->getState());
         state.head = (void *)scratch[0];
         state.weight = *(f32 *)&scratch[1];
         state.limit = scratch[2];
