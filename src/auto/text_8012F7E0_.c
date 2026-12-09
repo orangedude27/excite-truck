@@ -15,7 +15,7 @@ extern int memset(void *, int, unsigned int);
 #pragma dont_inline on
 unsigned char base64CharValue(signed char arg0) {
     int i;
-    if (read_flag(&gBase64TableReady) != 0) {
+    if (gBase64TableReady != 0) {
         gBase64TableReady = 0;
         memset(gBase64DecodeTable, 0xFF, 0x100);
         for (i = 0; i < 64; i++) {
