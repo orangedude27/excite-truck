@@ -165,12 +165,12 @@ __declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void updateCarSmokeEffects(void **entries, int count) {
-    void **entry;
+/* Per-car effects callback: for each car with the effect flag set and value below 10000, update engine smoke, exhaust smoke and radiator-smoke tracks (skipped when frame time is ~0). */ void updateCarSmokeEffects(void **cars, int count) {
+    void **car;
     int index;
-    void **baseEntry;
-    int objectField;
-    int *object;
+    void **carBase;
+    int carState;
+    int *carObject;
     float threshold;
     float magnitude;
 
@@ -178,18 +178,18 @@ void updateCarSmokeEffects(void **entries, int count) {
     magnitude = __fabs(readFrameTime());
     if (!(magnitude <= s_floatEpsilon)) {
         threshold = f_10000_0;
-        baseEntry = entries;
-        entry = entries;
+        carBase = cars;
+        car = cars;
         for (index = 0; index < count; index++) {
-            if (*((unsigned char *)entry + 0xC) && *((float *)entry + 2) < threshold) {
-                object = (int *)*entry;
-                objectField = object[23];
-                fn_80288BF0(sEngineSmokeMgr, *(int *)((char *)baseEntry + 4), objectField);
-                fn_80289558(sExhaustSmokeMgr, *(int *)((char *)baseEntry + 4));
-                fn_80289FC4((int **)sRadiatorSmokeMgr, *(int *)((char *)baseEntry + 4), objectField);
+            if (*((unsigned char *)car + 0xC) && *((float *)car + 2) < threshold) {
+                carObject = (int *)*car;
+                carState = carObject[23];
+                fn_80288BF0(sEngineSmokeMgr, *(int *)((char *)carBase + 4), carState);
+                fn_80289558(sExhaustSmokeMgr, *(int *)((char *)carBase + 4));
+                fn_80289FC4((int **)sRadiatorSmokeMgr, *(int *)((char *)carBase + 4), carState);
             }
-            baseEntry = (void **)((char *)baseEntry + 0x10);
-            entry = (void **)((char *)entry + 0x10);
+            carBase = (void **)((char *)carBase + 0x10);
+            car = (void **)((char *)car + 0x10);
         }
     }
 }
