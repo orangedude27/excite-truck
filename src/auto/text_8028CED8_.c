@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned char lbl_8055F714;
-__declspec(section ".data") extern int lbl_804B3400;
+__declspec(section ".data") extern int sSkidHandlers;
 extern int sSkidHandlerCount;
 extern int lbl_8055F724;
 extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
@@ -93,7 +93,7 @@ void fn_8028CFB0(void) {
     if (lbl_8055F714 != 0) {
         savedTime = fn_802C9A4C(lbl_8055F710);
         fn_802C9648(lbl_805643E8);
-        entry = &lbl_804B3400;
+        entry = &sSkidHandlers;
         scale = lbl_805643EC;
         for (i = 0; i < *(volatile int *)&sSkidHandlerCount; i++) {
             if (entry[6] > 1) {
@@ -183,7 +183,7 @@ int prepareSkidSystemData(void) {
             obj = ((Obj *)obj)->get(&lbl_8055C8D0);
         }
         if (obj != 0) {
-            fn_8028D084((char *)&lbl_804B3400 + sSkidHandlerCount * 0x1C, obj);
+            fn_8028D084((char *)&sSkidHandlers + sSkidHandlerCount * 0x1C, obj);
             *slot = sSkidHandlerCount;
             sSkidHandlerCount++;
         } else {
@@ -200,9 +200,9 @@ int prepareSkidSystemData(void) {
 extern int sSkidHandlerCount;
 extern void releaseTextureRef(int);
 /* Releases the texture handle in each registered 0x1C-byte entry
- * at lbl_804B3400 (count sSkidHandlerCount). */
+ * at sSkidHandlers (count sSkidHandlerCount). */
 void fn_8028D25C(void) {
-    int *entry = (int *)(void *)&lbl_804B3400;
+    int *entry = (int *)(void *)&sSkidHandlers;
     int index = 0;
     while (index < sSkidHandlerCount) {
         releaseTextureRef(*entry);
@@ -241,7 +241,7 @@ extern void fn_8028D49C(void);
 
     /* Allocate and initialize per-definition skid particle/element buffers. */
     for (; i < sSkidHandlerCount; i++)
-        totalElements += ((SkidDef *)&lbl_804B3400)[i].elemCount;
+        totalElements += ((SkidDef *)&sSkidHandlers)[i].elemCount;
 
     slotCount = getTrackCount() * 4;
     totalElements *= slotCount;
@@ -252,7 +252,7 @@ extern void fn_8028D49C(void);
     lbl_8055F71C = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
     lbl_8055F720 = (int)operatorNewArray(*(volatile int *)&lbl_8055F724 * 8, allocTags + 0x80);
 
-    definition = &lbl_804B3400;
+    definition = &sSkidHandlers;
     elementPtr = (int *)lbl_8055F718;
     recordPtr = (int *)lbl_8055F71C;
     for (defIndex = 0; defIndex < sSkidHandlerCount; defIndex++) {
@@ -297,7 +297,7 @@ void fn_8028D4FC(void) {
      * item) and reset every global record (flag -1, value 0.0f). */
     typedef struct { unsigned char pad[0x14]; int *items; int total; } SkidEntry;
     typedef struct { int flag; float value; } SkidRecord;
-    SkidEntry *entry = (SkidEntry *)&lbl_804B3400;
+    SkidEntry *entry = (SkidEntry *)&sSkidHandlers;
     int itemOffset;
     int groupIndex, itemIndex;
     int *item;
@@ -389,7 +389,7 @@ void fn_8028D58C(void *arg0)
 void fn_8028D728(void) {
     /* Recompute totals for each group entry by compacting/updating its items. */
     typedef struct { unsigned char pad[0x14]; int *items; int total; } Entry;
-    Entry *entry = (Entry *)&lbl_804B3400;
+    Entry *entry = (Entry *)&sSkidHandlers;
     int i, j;
     for (i = 0; i < sSkidHandlerCount; i++) {
         entry[i].total = 0;
@@ -423,7 +423,7 @@ void fn_8028D7C0(int arg0) {
 
     bias = lbl_805643F8;
     scale = lbl_805643F4;
-    table = (int *)((char *)&lbl_804B3400 + arg0 * 0x1C);
+    table = (int *)((char *)&sSkidHandlers + arg0 * 0x1C);
     outer = 0;
     outerOffset = 0;
     while (outer < lbl_8055F724) {
@@ -503,7 +503,7 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
   {
     goto clear1;
   }
-  group = ((unsigned char *) (&lbl_804B3400)) + (key * 0x1c);
+  group = ((unsigned char *) (&sSkidHandlers)) + (key * 0x1c);
   flag = 0;
   if ((*((unsigned char *) (entry + 0xa0))) != 0)
   {
