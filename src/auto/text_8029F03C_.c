@@ -35,7 +35,7 @@ typedef struct Unk802A0794Params {
 } Unk802A0794Params;
 extern void fn_802A0794(void *);
 extern void fn_802A042C(void *, Unk802A0794Params *);
-extern void fn_802A01C8(void *, Unk802A0794Params *);
+extern void emitEffectParticles(void *, Unk802A0794Params *);
 extern void fn_802A02F4(void *, Unk802A0794Params *);
 extern void Abend_Log(const char *, ...);
 extern char lbl_803498AC[];
@@ -895,7 +895,7 @@ extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
 #pragma cplusplus off
-void fn_802A01C8(void *arg0, Unk802A0794Params *params) {
+void emitEffectParticles(void *arg0, Unk802A0794Params *params) {
     struct Result {
         int count;
         float data[10];
@@ -1062,7 +1062,7 @@ test:
 int handleEffectEvent(Unk802A0794Params *arg0) {
     /* Emit an effect record's bursts: copy the request params, look up the 0x78-byte
        effect record by id, then for count (record+0x50) iterations optionally emit a
-       particle burst (flag 0x60 -> fn_802A01C8) and/or a spawned object (flag 0x6C ->
+       particle burst (flag 0x60 -> emitEffectParticles) and/or a spawned object (flag 0x6C ->
        fn_802A02F4), advancing the copied position by the record's step vector (0x54..5C). */
     int tailInt;
     unsigned char *effectRecord;
@@ -1089,7 +1089,7 @@ int handleEffectEvent(Unk802A0794Params *arg0) {
     paramsCopy.unk_0x1C = tailInt;
     if (effectRecord) {
         for (step = 0; step < *(int *)(effectRecord + 0x50); step++) {
-            if (effectRecord[0x60] != 0) fn_802A01C8(effectRecord, &paramsCopy);
+            if (effectRecord[0x60] != 0) emitEffectParticles(effectRecord, &paramsCopy);
             if (effectRecord[0x6C] != 0) fn_802A02F4(effectRecord, &paramsCopy);
             paramsCopy.values[0] += *(float *)(effectRecord + 0x54);
             paramsCopy.values[1] += *(float *)(effectRecord + 0x58);
@@ -1143,7 +1143,7 @@ void fn_802A0794(void *request) {
     if (pEffect != 0) {
         fn_802A042C(pEffect, &params);
         if (pEffect[0x60] != 0)
-            fn_802A01C8(pEffect, &params);
+            emitEffectParticles(pEffect, &params);
         if (pEffect[0x6C] != 0)
             fn_802A02F4(pEffect, &params);
     } else {
