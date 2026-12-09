@@ -1812,8 +1812,8 @@ int fn_8029EAE8(void *object) {
  * tested against the water area. When it lies inside the water, a jittered line of
  * splash particles is emitted from the point toward a target offset sideways and
  * forward by pose[20]-scaled distances, the side sign coming from the point's own X.
- * pointHead/pitchCopy/entryBase repeat the point address and a matrix element only
- * to keep MWCC's register allocation identical to the original. */
+ * contactPointAlias/matrixElement/pointBase repeat the point address and a matrix
+ * element only to keep MWCC's register allocation identical to the original. */
 void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 {
   struct Locals
@@ -1824,25 +1824,25 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     float worldX;
     float worldY;
     float worldZ;
-  } s;
+  } splash;
   float *pose = (float *) object;
-  float *point = (float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70);
-  float savedZ;
-  float savedY;
-  float sideOffset;
-  float forwardLimit;
+  float *contactPoint = (float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70);
+  float worldZCopy;
+  float worldYCopy;
+  float sideDistance;
+  float maxForwardDistance;
   float sideSign;
   float emitSideSign;
-  float *pointHead;
-  float forwardOffset;
-  float pitchCopy;
-  char *entryBase;
-  pointHead = &((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[0];
-  if (((unsigned char *) (&s.worldX)) == ((unsigned char *) ((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))))
+  float *contactPointAlias;
+  float forwardDistance;
+  float matrixElement;
+  char *pointBase;
+  contactPointAlias = &((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[0];
+  if (((unsigned char *) (&splash.worldX)) == ((unsigned char *) ((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))))
   {
-    float x;
-    float y;
-    float z;
+    float pointX;
+    float pointY;
+    float pointZ;
     float m00;
     float m10;
     float m20;
@@ -1861,12 +1861,12 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     m20 = pose[6];
     m21 = pose[7];
     m22 = pose[8];
-    x = point[0];
-    y = point[1];
-    z = point[2];
-    s.worldX = (z * m20) + ((x * m00) + (y * m10));
-    s.worldY = (z * m21) + ((x * m01) + (y * m11));
-    s.worldZ = (z * m22) + ((x * m02) + (y * m12));
+    pointX = contactPoint[0];
+    pointY = contactPoint[1];
+    pointZ = contactPoint[2];
+    splash.worldX = (pointZ * m20) + ((pointX * m00) + (pointY * m10));
+    splash.worldY = (pointZ * m21) + ((pointX * m01) + (pointY * m11));
+    splash.worldZ = (pointZ * m22) + ((pointX * m02) + (pointY * m12));
   }
   else
   {
@@ -1882,26 +1882,26 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     m10 = pose[3];
     m00 = pose[0];
     m20 = pose[6];
-    s.worldX = (point[2] * m20) + (((*pointHead) * m00) + (((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[1] * (pitchCopy = m10)));
+    splash.worldX = (contactPoint[2] * m20) + (((*contactPointAlias) * m00) + (((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[1] * (matrixElement = m10)));
     m11 = pose[4];
     m01 = pose[1];
     m21 = pose[7];
-    s.worldY = (point[2] * m21) + (((*pointHead) * m01) + (((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[1] * (pitchCopy = m11)));
+    splash.worldY = (contactPoint[2] * m21) + (((*contactPointAlias) * m01) + (((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70))[1] * (matrixElement = m11)));
     m12 = pose[5];
     m02 = pose[2];
     m22 = pose[8];
-    entryBase = ((char *) object) + (pointIndex * 0x3C);
-    s.worldZ = (point[2] * m22) + (((*pointHead) * m02) + (point[1] * m12));
+    pointBase = ((char *) object) + (pointIndex * 0x3C);
+    splash.worldZ = (contactPoint[2] * m22) + (((*contactPointAlias) * m02) + (contactPoint[1] * m12));
   }
-  savedY = s.worldY;
-  savedZ = s.worldZ;
-  s.worldX += pose[9];
-  s.worldY = savedY + pose[10];
-  s.worldZ = savedZ + pose[11];
-  if (isPointInWaterArea(area, &s.worldX))
+  worldYCopy = splash.worldY;
+  worldZCopy = splash.worldZ;
+  splash.worldX += pose[9];
+  splash.worldY = worldYCopy + pose[10];
+  splash.worldZ = worldZCopy + pose[11];
+  if (isPointInWaterArea(area, &splash.worldX))
   {
-    s.worldY += lbl_8056465C;
-    if ((*((float *) point)) > lbl_80564628)
+    splash.worldY += lbl_8056465C;
+    if ((*((float *) contactPoint)) > lbl_80564628)
     {
       sideSign = lbl_80564658;
     }
@@ -1909,16 +1909,16 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     {
       sideSign = lbl_80564660;
     }
-    forwardOffset = lbl_80564668;
-    sideOffset = lbl_80564664 + (lbl_80564634 * (pose[20] * sideSign));
-    s.startX = pose[13] + (pose[0] * sideOffset);
-    s.startY = pose[14] + (pose[1] * sideOffset);
-    s.startZ = pose[15] + (pose[2] * sideOffset);
-    forwardLimit = lbl_80564664 + (lbl_80564634 * pose[20]);
-    forwardOffset = (forwardOffset < forwardLimit) ? (forwardOffset) : (forwardLimit);
-    s.startX += pose[3] * forwardOffset;
-    s.startY += pose[4] * forwardOffset;
-    s.startZ += pose[5] * forwardOffset;
+    forwardDistance = lbl_80564668;
+    sideDistance = lbl_80564664 + (lbl_80564634 * (pose[20] * sideSign));
+    splash.startX = pose[13] + (pose[0] * sideDistance);
+    splash.startY = pose[14] + (pose[1] * sideDistance);
+    splash.startZ = pose[15] + (pose[2] * sideDistance);
+    maxForwardDistance = lbl_80564664 + (lbl_80564634 * pose[20]);
+    forwardDistance = (forwardDistance < maxForwardDistance) ? (forwardDistance) : (maxForwardDistance);
+    splash.startX += pose[3] * forwardDistance;
+    splash.startY += pose[4] * forwardDistance;
+    splash.startZ += pose[5] * forwardDistance;
     if ((*((float *) ((float *) ((((char *) object) + (pointIndex * 0x3C)) + 0x70)))) > lbl_80564628)
     {
       emitSideSign = lbl_80564658;
@@ -1927,7 +1927,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     {
       emitSideSign = lbl_80564660;
     }
-    emitEffectEntryJittered(waterSplashEmitter, &s.worldX, &s.startX, (-emitSideSign) * randFloatBetween(lbl_80564628, lbl_80564674));
+    emitEffectEntryJittered(waterSplashEmitter, &splash.worldX, &splash.startX, (-emitSideSign) * randFloatBetween(lbl_80564628, lbl_80564674));
   }
 }
 
