@@ -3789,7 +3789,7 @@ void insertNodeSortedByPriority(void **head, void *node) {
  * that order with the new tick count.  A mid-pass state change aborts the run. */
 #pragma push
 #pragma opt_propagation off
-void tickWorkManager(s32 manager) {
+/* Advances the manager's tick counter and, while the manager is running (state 1), calls run() on each enabled TickListener, collecting nonzero results into a pending list ordered by priority, then calls finish() on each of those listeners. */ void tickWorkManager(s32 manager) {
     struct TickListener {
         struct TickListener *next;
         struct TickListener *orderedNext;
