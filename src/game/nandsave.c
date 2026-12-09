@@ -5,7 +5,7 @@
 extern int KERNEL_GetTimeMs(void);
 __declspec(section ".data") extern int lbl_80507288;
 extern int NANDCheck(unsigned int, unsigned int, unsigned int *);
-extern char lbl_8034D9C0[];
+extern char rmemcardLogStrings[];
 // split_file divides it into the game's real files (file_status shows its range).
 extern int rmemcardWaitAsync(void *, void (*)(void), int);
 extern void rmemcardPumpAsync(void);
@@ -186,7 +186,7 @@ void recoverNandSpace(int requestedFreeBytes) {
     /* Recover free NAND space: see how far over its block/file limits the title is, print a
      * warning for each exceeded limit, then keep running recovery requests until the check
      * comes back clean; a fatal NANDCheck error is logged and reported instead. */
-#define rmemcard_log_strings lbl_8034D9C0
+#define rmemcard_log_strings rmemcardLogStrings
 #define nandLogPrintf        Abend_Log
 #define nandDispatchRequest  dispatchNandRequest
 #define rmemcardSpaceReady   pollNandSpaceReady
@@ -245,22 +245,22 @@ void recoverNandSpace(int requestedFreeBytes) {
     unsigned int fileLength;
     int openResult;
     int bannerValid = 0;
-    openResult = NANDOpen(lbl_8034D9C0 + 0x3B8, fileInfo, 1);
+    openResult = NANDOpen(rmemcardLogStrings + 0x3B8, fileInfo, 1);
     if (openResult == 0) {
         fileLength = 0;
         if (NANDGetLength(fileInfo, &fileLength) == 0) {
             if (fileLength == 0xF0A0) {
-                Abend_Log(lbl_8034D9C0 + 0x3C4);
+                Abend_Log(rmemcardLogStrings + 0x3C4);
                 bannerValid = 1;
             } else {
-                Abend_Log(lbl_8034D9C0 + 0x3EC, fileLength, 0xF0A0);
+                Abend_Log(rmemcardLogStrings + 0x3EC, fileLength, 0xF0A0);
             }
         } else {
-            Abend_Log(lbl_8034D9C0 + 0x428);
+            Abend_Log(rmemcardLogStrings + 0x428);
         }
         NANDClose(fileInfo);
     } else {
-        Abend_Log(lbl_8034D9C0 + 0x460, openResult);
+        Abend_Log(rmemcardLogStrings + 0x460, openResult);
     }
     return bannerValid;
 }
@@ -475,7 +475,7 @@ u32 fn_802E8D84(void) { return 1; }
 #define rmemcard_current_path   lbl_80560030
 #define rmemcard_out_of_space   lbl_8055D255
 #define rmemcard_async_buffer   lbl_80560020
-#define rmemcard_log_strings    lbl_8034D9C0
+#define rmemcard_log_strings    rmemcardLogStrings
 #define rmemcard_yield          rmemcardYield
 #define rmemcard_wait_async     rmemcardWaitAsync
 #define rmemcard_test_banner_ok fn_802E8A18
@@ -907,7 +907,7 @@ check:
 #pragma scheduling on
 extern int getResourceData(const char *, int, void *, void *, int, int);
 extern void WaitForNamedResource(const char *);
-extern char lbl_8034D9C0[];
+extern char rmemcardLogStrings[];
 extern char lbl_8034E0E8[];
 extern char lbl_8034E0F8[];
 extern void *memcpy(void *, const void *, unsigned int);
@@ -919,7 +919,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 /* Begin an async NAND save: wait for the write machine to idle, stage src into the shared buffer, arm RMEMCARD_WRITE_CREATE with the banner resource and a 0x100-truncated copy of path; returns 1 when armed, 0 on timeout or invalid save flag. */ /* Stage a NAND create/write: copy src into the async buffer, build the RMEMCARD_WRITE_CREATE request with the banner resource and truncated destination path, and return 0 if the async machine is busy or NAND is invalid. */ int nandBeginWrite(char *path, void *src, int size) {
 #define rmemcard_wait_async   rmemcardWaitAsync
 #define rmemcard_yield        rmemcardYield
-#define rmemcard_log_strings  lbl_8034D9C0
+#define rmemcard_log_strings  rmemcardLogStrings
 #define nandLogPrintf         Abend_Log
 #define gNandSaveInvalid      lbl_80560034
 #define rmemcard_async_buffer lbl_80560020
