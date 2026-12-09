@@ -1,4 +1,4 @@
-extern void fn_8021889C(void);
+extern void UIWindow_HideGroupImpl(void);
 
 #include <types.h>
 static inline void fn_80216244_rotate(const f32 *m, f32 *out, const f32 *v) {
@@ -485,9 +485,9 @@ void requestFade(s32 result) {
     #undef s_fadeResult
 }
 
-/* Thunk for UIWindow_HideGroup: tail-forwards (window, groupId, fadeTime) unchanged to the hide-group implementation fn_8021889C. */
+/* Thunk for UIWindow_HideGroup: tail-forwards (window, groupId, fadeTime) unchanged to the hide-group implementation UIWindow_HideGroupImpl. */
 void fn_802168CC(void) {
-    fn_8021889C();
+    UIWindow_HideGroupImpl();
 }
 
 void fn_802168D0(void) {
