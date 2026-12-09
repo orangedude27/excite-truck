@@ -2291,7 +2291,7 @@ extern "C" void* __dt__14CollisionSpaceFv_801DAB70(void* this_, s32 flag) {
         vtable = (void*)lbl_80339288;
         *(u32*)this_ = (u32)vtable;
         field_0x4 = *(void**)((u8*)this_ + 4);
-        fn_80128670(field_0x4, (u32)vtable);
+        tmpPlaceholderFreeBlock(field_0x4, (u32)vtable);
 
         if (flag > 0) {
             fn_80128668(this_);
