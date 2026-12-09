@@ -119,7 +119,7 @@ struct Dummy_801B3084 {
 extern s32 pointInContainer(f32, f32);
 extern s32 fn_802B04D4(f32 *, f32, f32, f32);
 extern const f32 lbl_805625BC;
-extern f32 s_rayStepDist, lbl_805625C4;
+extern f32 s_rayStepDist, s_rayMaxDist;
 extern f32 lbl_80562600;
 extern char lbl_80335AD8[], lbl_80335B04[];
 extern f32 s_floatEpsilon;
@@ -136,7 +136,7 @@ s32 marchRayUntilHit(void *origin, void *direction, s32 unused) {
     dist = lbl_805625BC;
     stepInc = s_rayStepDist;
     firstStep = dist;
-    maxDist = lbl_805625C4;
+    maxDist = s_rayMaxDist;
     while (dist < maxDist) {
         f32 dx = *(f32 *)direction * dist;
         f32 dy = *(f32 *)((u8 *)direction + 4) * dist;
