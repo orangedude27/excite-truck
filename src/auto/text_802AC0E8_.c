@@ -1011,39 +1011,39 @@ extern void fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
 extern void releaseAnimViewerResource(void *);
 #pragma scheduling invalid_target
-void *destroyEntrySetHolder(void **holder, int freeHolder) {
+/* Destroy an entry-set holder: release each entry's resource, free the set buffer and clear the header, then optionally free the holder itself. */ void *destroyEntrySetHolder(void **entrySetHolder, int freeHolder) {
     int entryCount;
-    int entryOffset;
-    void *set;
+    int byteOffset;
+    void *setHeader;
     int zero;
     /* Destroy an entry-set holder: release each entry's resource, free the set
        buffer and clear the header, then optionally free the holder itself. */
-    if (holder != 0) {
-        entryCount = *(int *)((char *)*holder + 4);
-        entryOffset = entryCount * 0x74;
+    if (entrySetHolder != 0) {
+        entryCount = *(int *)((char *)*entrySetHolder + 4);
+        byteOffset = entryCount * 0x74;
         goto loop_test;
         do {
-            releaseAnimViewerResource(*(void **)(*(char **)*holder + entryOffset + 0x64));
+            releaseAnimViewerResource(*(void **)(*(char **)*entrySetHolder + byteOffset + 0x64));
 loop_test:
-            entryOffset -= 0x74;
+            byteOffset -= 0x74;
         } while (entryCount-- > 0);
-        *(int *)((char *)*holder + 4) = 0;
-        set = *holder;
-        if (set != 0) {
-            if (set != 0) {
-                freeNewArrayBlock(*(void **)((char *)set + 0xC));
-                if (set != 0) {
+        *(int *)((char *)*entrySetHolder + 4) = 0;
+        setHeader = *entrySetHolder;
+        if (setHeader != 0) {
+            if (setHeader != 0) {
+                freeNewArrayBlock(*(void **)((char *)setHeader + 0xC));
+                if (setHeader != 0) {
                     zero = 0;
-                    *(int *)((char *)set + 0) = zero;
-                    *(int *)((char *)set + 4) = zero;
-                    *(int *)((char *)set + 8) = zero;
+                    *(int *)((char *)setHeader + 0) = zero;
+                    *(int *)((char *)setHeader + 4) = zero;
+                    *(int *)((char *)setHeader + 8) = zero;
                 }
             }
-            fn_80128668(set);
+            fn_80128668(setHeader);
         }
-        if (freeHolder > 0) fn_80128668(holder);
+        if (freeHolder > 0) fn_80128668(entrySetHolder);
     }
-    return holder;
+    return entrySetHolder;
 }
 /* Loads an animation and appends it to the list, copying its name into the new entry and returning its index. */
 int fn_802ADF34(void **listPtr, char *name, int table) {
