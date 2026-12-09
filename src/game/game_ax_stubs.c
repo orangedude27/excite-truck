@@ -63,7 +63,7 @@ void __AXDSPInitCallback_800B7860(void) {
  * auto_03_801293B4_text, auto_03_80129400_text):
  *
  *   __AXGetStudio_80129164     -> &lbl_8032A068
- *   __AXFXGetLfoSinTable_801297F4 -> &lbl_804223C0
+ *   __AXFXGetLfoSinTable_801297F4 -> &gPadFieldOffsets_
  *   __AXDSPInitCallback_801293D0 -> s_flag = 0 (lbl_8055DFC0)
  *   __AXGetStudio_80165834     -> &lbl_8041E180
  *   __AXDSPInitCallback_801769E0 -> s_flag = 1 (lbl_8055E3C0)
