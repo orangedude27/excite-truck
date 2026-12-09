@@ -28,6 +28,10 @@ __declspec(section ".sdata") extern char lbl_8055CB58[];
 __declspec(section ".sdata") extern char lbl_8055CB5C[];
 extern int strcmp(const char *, const char *);
 extern int fn_8029FE6C(const char *);
+/* Params an effect event carries: emitter position (values[0..2]) and
+ * direction (values[3..5]), the kind of object to spawn at +0x18 and the id
+ * of the track effect record to emit at +0x1C (handleEffectEvent looks that
+ * id up in gTrackEffectTable). */
 typedef struct Unk802A0794Params {
     float values[6];
     short unk_0x18;
