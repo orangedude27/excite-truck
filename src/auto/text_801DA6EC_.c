@@ -4,7 +4,7 @@
 #include <revolution/MTX/mtxtypes.h>
 
 extern float lbl_80562B54;
-void fn_801DA198(int, float);
+void seekPathCursor(int, float);
 #pragma cplusplus on
 struct Obj801DACA0 {
     virtual float f0();
@@ -262,7 +262,7 @@ float fn_801DAC5C(void *arg0)
 }
 #pragma scheduling on
 extern void findNamedTableEntry(int, void *);
-extern void fn_801DA198(int, float);
+extern void seekPathCursor(int, float);
 extern void Abend_Log(char *, int, void *);
 extern char lbl_803392F0[];
 #pragma scheduling invalid_target
@@ -289,7 +289,7 @@ void pathmanActivateClient(void *arg0, float arg1) {
         *((unsigned char *)entry + 0x18) = 1;
         *((float *)((char *)entry + 0x1C)) = arg1;
         findNamedTableEntry(*(int *)((char *)entry + 0x28), ctx->info);
-        fn_801DA198(*(int *)((char *)entry + 0x28), value);
+        seekPathCursor(*(int *)((char *)entry + 0x28), value);
         offset += 4;
         count += 1;
     }
@@ -315,7 +315,7 @@ void fn_801DADBC(void *collection) {
     register int index = 0;
     goto check;
 loop:
-    fn_801DA198(*(int *)(*(int *)((unsigned char *)list[1] + entryOffset) + 0x28), lbl_80562B54);
+    seekPathCursor(*(int *)(*(int *)((unsigned char *)list[1] + entryOffset) + 0x28), lbl_80562B54);
     entryOffset += 4;
     index++;
 check:
@@ -367,7 +367,7 @@ void fn_801DAEFC(void *container) {
         unsigned char flag = *(volatile unsigned char *)(entry + 0x19);
         float value = *(volatile float *)&lbl_80562B54;
         *(volatile unsigned char *)(entry + 0x18) = flag;
-        fn_801DA198(*(int *)(entry + 0x28), value);
+        seekPathCursor(*(int *)(entry + 0x28), value);
         entry += 0x2C;
     }
 }
@@ -424,7 +424,7 @@ extern int fn_801DA688(int);
         if (*(float *)(slot + 0x1C) >= limit) {
             if (fn_801DA648(*(int *)(slot + 0x28)) != 0) {
                 if (slot[0x19] != 0)
-                    fn_801DA198(*(int *)(slot + 0x28), lbl_80562B54);
+                    seekPathCursor(*(int *)(slot + 0x28), lbl_80562B54);
                 else
                     slot[0x18] = 0;
             }
@@ -461,7 +461,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, key) == 0) &&
                 ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
-                fn_801DA198(*(int *)(entry + 0x28), lbl_80562B54);
+                seekPathCursor(*(int *)(entry + 0x28), lbl_80562B54);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
                 *(float *)(entry + 0x1C) = value;
@@ -490,7 +490,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, empty) == 0) &&
                 ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
-                fn_801DA198(*(int *)(entry + 0x28), lbl_80562B54);
+                seekPathCursor(*(int *)(entry + 0x28), lbl_80562B54);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
                 *(float *)(entry + 0x1C) = value;

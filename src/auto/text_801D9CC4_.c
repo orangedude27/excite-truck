@@ -210,7 +210,7 @@ backward_check:
 #pragma scheduling on
 #pragma pop
 
-void fn_801DA198(void *pathCursor, float value) {
+void seekPathCursor(void *pathCursor, float value) {
     /* Seek a path-follower cursor to `value`: store it as the current value (+0xC), reset the
        segment index (+8) to 0, then advance that index while the next keyframe's time (the
        second float, +8, of each 0x20-byte keyframe in the curve's array at curve+0x14) is
