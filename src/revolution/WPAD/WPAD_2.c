@@ -4195,31 +4195,31 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
 /* Assign a WPAD channel to a newly connected controller. Reuse the channel whose saved
    Bluetooth address matches this device if it is still free; otherwise claim the first
    free channel, record the address there and flag the BT info for saving. */
-s32 WPADiAssignChannel(u8 devHandle) {
+s32 WPADiAssignChannel(u8 deviceHandle) {
 #define chanInUse    wpadChannelInUse
 #define btInfoArray  lbl_80393058
 #define btInfoDirty  lbl_8055DC11
-    BD_ADDR_PTR devAddr;
-    int chan;
-    devAddr = _WUDGetDevAddr(devHandle);
-    for (chan = 0; chan < WPAD_MAX_CONTROLLERS; chan++) {
-        if (memcmp(btInfoArray + (chan + 10) * 0x46 + 1, devAddr, 6) != 0) {
+    BD_ADDR_PTR deviceAddress;
+    int channel;
+    deviceAddress = _WUDGetDevAddr(deviceHandle);
+    for (channel = 0; channel < WPAD_MAX_CONTROLLERS; channel++) {
+        if (memcmp(btInfoArray + (channel + 10) * 0x46 + 1, deviceAddress, 6) != 0) {
             continue;
         }
-        if (chanInUse[chan]) {
+        if (chanInUse[channel]) {
             continue;
         }
-        chanInUse[chan] = TRUE;
-        return chan;
+        chanInUse[channel] = TRUE;
+        return channel;
     }
-    for (chan = 0; chan < WPAD_MAX_CONTROLLERS; chan++) {
-        if (chanInUse[chan]) {
+    for (channel = 0; channel < WPAD_MAX_CONTROLLERS; channel++) {
+        if (chanInUse[channel]) {
             continue;
         }
-        chanInUse[chan] = TRUE;
-        memcpy(btInfoArray + (chan + 10) * 0x46 + 1, devAddr, 6);
+        chanInUse[channel] = TRUE;
+        memcpy(btInfoArray + (channel + 10) * 0x46 + 1, deviceAddress, 6);
         btInfoDirty = TRUE;
-        return chan;
+        return channel;
     }
     return WPAD_CHAN_INVALID;
 #undef chanInUse
