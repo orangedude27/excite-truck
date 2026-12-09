@@ -45,7 +45,7 @@ extern void registerNamedObject(void *);
 extern char lbl_8034989C[];
 __declspec(section ".sdata") extern char lbl_8055CB60[];
 extern unsigned char gTrackEffectTable[];
-extern int lbl_8055F81C;
+extern int gTrackEffectCount;
 extern unsigned char lbl_804B6E70[];
 extern int fn_800241DC(int *, void *, int, int, void *);
 extern int stricmp(const char *, const char *);
@@ -99,7 +99,7 @@ void fn_8029F03C(void) {
      * effect records, build track effects from scene objects and emitters from the resource
      * group, register the two effect event handlers (types 10 and 11), and allocate the
      * per-view screen-rect table ("fsrecttab"). Counterpart of the shutdown fn_8029F0D0. */
-#define trackEffectCount lbl_8055F81C
+#define trackEffectCount gTrackEffectCount
 #define emitterNameCount lbl_8055F818
 #define emitterNameTable lbl_804B7770
 #define effectNameTable  lbl_804B6E70
@@ -500,7 +500,7 @@ extern "C" void fn_8029F658(void *arg0) {
     int lo;
 
     table = lbl_80349810;
-    record = gTrackEffectTable + lbl_8055F81C * 0x78;
+    record = gTrackEffectTable + gTrackEffectCount * 0x78;
     obj = (Obj *)arg0;
     defaultVec.x = 0.0f;
     defaultVec.y = 0.0f;
@@ -512,7 +512,7 @@ extern "C" void fn_8029F658(void *arg0) {
     src = (char *)str + strlen(&table[0x44]);
     if (*src == '_')
         src++;
-    dst = lbl_804B6E70 + lbl_8055F81C * 0x24;
+    dst = lbl_804B6E70 + gTrackEffectCount * 0x24;
     *(int *)(dst + 0x20) = *(int *)record;
     n = 0x20;
     goto copy_start;
@@ -583,7 +583,7 @@ done:
     *(float *)(record + 0x5C) = v3.z;
     fn_8029F534(record + 0x60, (unsigned char *)obj->getSub(&table[0x74]));
     fn_8029F5C8(record + 0x6C, (unsigned char *)obj->getSub(lbl_8055CB48));
-    lbl_8055F81C++;
+    gTrackEffectCount++;
 }
 #pragma dont_inline reset
 #pragma cplusplus off
@@ -737,17 +737,17 @@ void fn_8029FE00(void) {
     /* Sort the effect-record table (0x78-byte entries) in place by id, using fn_8029FDF0 as the comparator. */
     int count;
     int (*compare)(const void *, const void *);
-    count = lbl_8055F81C;
+    count = gTrackEffectCount;
     compare = (int (*)(const void *, const void *))fn_8029FDF0;
     qsort(gTrackEffectTable, count, 0x78, compare);
 }
 
 #pragma push
 #pragma dont_inline on
-/* Look up a record in the gTrackEffectTable table (element size 0x78, count lbl_8055F81C) using fn_8029FDF0 as comparator. Returns 0 for non-positive keys. */
+/* Look up a record in the gTrackEffectTable table (element size 0x78, count gTrackEffectCount) using fn_8029FDF0 as comparator. Returns 0 for non-positive keys. */
 int findTrackEffectRecord(int arg0) {
 #define table gTrackEffectTable
-#define count lbl_8055F81C
+#define count gTrackEffectCount
 #define compare fn_8029FDF0
     int key = arg0;
     if (arg0 <= 0)
@@ -760,7 +760,7 @@ int findTrackEffectRecord(int arg0) {
 
 #pragma pop
 int fn_8029FE6C(const char *name) {
-    /* Look up a 0x24-byte named entry in lbl_804B6E70 (count lbl_8055F81C) by case-insensitive name; return its field at +0x20, or -1 if not found. */
+    /* Look up a 0x24-byte named entry in lbl_804B6E70 (count gTrackEffectCount) by case-insensitive name; return its field at +0x20, or -1 if not found. */
     unsigned char *entry = lbl_804B6E70;
     int index = 0;
     goto check;
@@ -770,7 +770,7 @@ loop:
     entry += 0x24;
     index++;
 check:
-    if (index < lbl_8055F81C) goto loop;
+    if (index < gTrackEffectCount) goto loop;
     return -1;
 }
 
@@ -823,7 +823,7 @@ loop:
     current += 0x78;
     i++;
 check:
-    if (i < lbl_8055F81C) goto loop;
+    if (i < gTrackEffectCount) goto loop;
 }
 
 #pragma cplusplus on
@@ -831,7 +831,7 @@ extern "C" void fn_802A002C(void) {
     /* Update each active track-effect entry by invoking virtual method 1 on the
      * object stored at offset 0x70 in the 0x78-byte entry table. */
 #define trackEffectTable gTrackEffectTable
-#define trackEffectCount lbl_8055F81C
+#define trackEffectCount gTrackEffectCount
     struct TrackEffectObject {
         virtual void m0();
         virtual void Update();
