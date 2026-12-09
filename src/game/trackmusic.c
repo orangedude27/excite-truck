@@ -1340,7 +1340,7 @@ extern long lbl_8055B674;
 extern signed char lbl_8055EEEC;
 extern signed char lbl_8055EEED;
 extern float lbl_80563400;
-void fn_802113D8(void) {
+void TrackMusic_initSelection(void) {
 #define sTrackMusicHandle     lbl_8055EEF0
 #define defaultVolume         lbl_80563400
 #define trackMusicSelection   gTrackMusicSelection /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
