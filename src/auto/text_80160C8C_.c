@@ -856,7 +856,7 @@ extern "C" void setupUiResources(void) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801618B4(void) {
+extern "C" void teardownUiResources(void) {
     /* Teardown counterpart to setupUiResources: release global resource handles,
      * destroy the two UI screen objects, then call teardown() on each item in
      * the global item list (lbl_8042FDEC: items pointer at +0, count at +4). */

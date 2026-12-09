@@ -313,7 +313,7 @@ extern void fn_8020D1C8(void);
 extern void fn_8000CEF0(void);
 extern void shutdownGameManagers(void);
 extern void fn_80206228(void);
-extern void fn_801618B4(void);
+extern void teardownUiResources(void);
 extern void fn_801CB8C0(void);
 extern void fn_80238920(void);
 extern void fn_801E8820(void (*)(void));
@@ -341,7 +341,7 @@ void fn_8000B09C(int arg0) {
     fn_8000CEF0();
     shutdownGameManagers();
     fn_80206228();
-    fn_801618B4();
+    teardownUiResources();
     fn_801CB8C0();
     fn_80238920();
     fn_801E8820(fn_8000AEC4);
