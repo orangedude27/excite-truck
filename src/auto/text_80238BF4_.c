@@ -157,7 +157,7 @@ void initAnimState(void *state) {
 }
 #pragma scheduling on
 #pragma peephole on
-void fn_802390B4(void *arg0, s32 arg1)
+void loadSwfData(void *arg0, s32 arg1)
 {
   s32 unused;
   u32 version;
@@ -324,7 +324,7 @@ void fn_8023976C(u32 state) {
     }
 }
 
-extern void fn_802390B4(void *, s32);
+extern void loadSwfData(void *, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80340B2C[];
@@ -333,11 +333,11 @@ void loadSw2Animation(void *anim, s32 animName) {
     s32 entryIndex;
     u8 *swfData;
     /* Loads an SW2 animation into anim: initializes it, reads the SWF data with
-       fn_802390B4 (logging an error with animName when the load fails), then walks
+       loadSwfData (logging an error with animName when the load fails), then walks
        the texture entries, registering each named texture via RegisterTextureByName or
        marking it invalid (-1) when it has no name. */
     ((void (*)())initAnimState)();
-    fn_802390B4(anim, animName);
+    loadSwfData(anim, animName);
     swfData = *(u8 **)((u8 *)anim + 0x14);
     if (swfData == 0) {
         Abend_Log(lbl_80340B2C, animName);
