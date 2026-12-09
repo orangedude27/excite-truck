@@ -76,7 +76,7 @@ extern void *fn_80288B88(void *, int);
 extern void *fn_80289EE0(void *, int);
 extern void *__dt__12PhysicsWorldFv_80289C20(void *, int);
 extern void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *, int);
-extern void fn_80289084();
+extern void buildEngineSmokeTracks();
 extern int createLightEngineSmoke(int);
 extern int createHeavyEngineSmoke(int);
 extern int createEngineFireSmoke(int);
@@ -197,7 +197,7 @@ void fn_80288A74(void **entries, int count) {
 /* fn_80288B40: initializes this object's sub-components by invoking their
  * setup routines in order, then returns the object pointer. */
 int fn_80288B40(int obj) {
-    fn_80289084();
+    buildEngineSmokeTracks();
     createLightEngineSmoke(obj);
     createHeavyEngineSmoke(obj);
     createEngineFireSmoke(obj);
@@ -233,12 +233,10 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
     float t2, t1;
     float *temp;
     float temp2;
-    float *temp3;
 
     if (arg2 == 2) {
         matrix = (float *)GetCarSnapshot(arg1);
-        temp3 = (float *)((char *)arg0 + (arg1 * 0xC));
-        temp = temp3;
+        temp = (float *)((char *)arg0 + (arg1 * 0xC));
         vector = temp;
         if (&frame[6] == vector) {
             float y = vector[1];
@@ -418,7 +416,7 @@ extern int lbl_8055C884, lbl_8055C88C;
 extern float f_0_0, lbl_80564278;
 #pragma push
 #pragma scheduling invalid_target
-void fn_80289084(void *arg0) {
+void buildEngineSmokeTracks(void *arg0) {
     /* Fills per-entry position triples from the "engine"/"arm" data, using (0,2,0) when unavailable. */
     float result[3];
     volatile float fallback[3];
