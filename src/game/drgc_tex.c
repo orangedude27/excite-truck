@@ -966,13 +966,13 @@ extern void *lbl_8055FE20;
 extern void gxDrawSyncAlarm(void);
 
 /* Return 1 if any texture slot in the drgc pool has no owner (inUse == 0), else 0. */
-int drTexPoolHasFreeSlot(void) {
-    DrTexRecord *slot = (DrTexRecord *)sDrTexRecordPool;
-    int slotIndex = 0;
-    while (slotIndex < DRTEX_SLOT_COUNT) {
-        if (slot->inUse == 0) return 1;
-        slot = (DrTexRecord *)((char *)slot + DRTEX_SLOT_STRIDE);
-        slotIndex++;
+/* Scan the drgc texture pool: return 1 if any slot is unused (inUse == 0), else 0. */ int drTexPoolHasFreeSlot(void) {
+    DrTexRecord *record = (DrTexRecord *)sDrTexRecordPool;
+    int i = 0;
+    while (i < DRTEX_SLOT_COUNT) {
+        if (record->inUse == 0) return 1;
+        record = (DrTexRecord *)((char *)record + DRTEX_SLOT_STRIDE);
+        i++;
     }
     return 0;
 }
