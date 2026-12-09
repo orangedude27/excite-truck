@@ -50,33 +50,33 @@ extern void NWC24Data_Init_801B6098(s32 *);
 extern void fn_801B608C(s32 *);
 extern s32 phobNodeCount;
 #pragma scheduling invalid_target
-void initPhobPools(void) {
+/* Initialize the phob collision lists: allocate the pool of phobNodeCount 8-byte nodes and put them all on the free list, allocate the 100x100 grid of cell list heads and the single big-phob list head. */ void initPhobPools(void) {
     /* Initialize the Phob (physics object) node pools and free list. */
-    s32 count;
-    s32 offset;
-    s32 i;
+    s32 nodeCount;
+    s32 nodeOffset;
+    s32 index;
     void *node;
-    void *memory;
+    void *block;
 
-    count = phobNodeCount;
-    memory = operatorNewArray((count << 3) + 0x10, phobListStrings + 0x18);
-    phobNodePool = constructNewArray(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
-    memory = operatorNewArray(0x9C50, phobListStrings + 0x28);
-    phobGridLists = constructNewArray(memory, (void *)fn_801B608C, 0, 4, 0x2710);
-    count = 0;
+    nodeCount = phobNodeCount;
+    block = operatorNewArray((nodeCount << 3) + 0x10, phobListStrings + 0x18);
+    phobNodePool = constructNewArray(block, (void *)NWC24Data_Init_801B6098, 0, 8, nodeCount);
+    block = operatorNewArray(0x9C50, phobListStrings + 0x28);
+    phobGridLists = constructNewArray(block, (void *)fn_801B608C, 0, 4, 0x2710);
+    nodeCount = 0;
     freePhobListHead = 0;
     node = operatorNew(4, phobListStrings + 0x34);
     if (node != 0) {
-        *(s32 *)node = count;
+        *(s32 *)node = nodeCount;
     }
     bigPhobList = (s32)node;
-    i = 0;
-    offset = 0;
-    while (i < phobNodeCount) {
-        i++;
-        node = (u8 *)phobNodePool + offset;
+    index = 0;
+    nodeOffset = 0;
+    while (index < phobNodeCount) {
+        index++;
+        node = (u8 *)phobNodePool + nodeOffset;
         *(void **)((u8 *)node + 4) = freePhobListHead;
-        offset += 8;
+        nodeOffset += 8;
         freePhobListHead = node;
     }
 }
