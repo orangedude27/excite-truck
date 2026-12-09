@@ -611,7 +611,7 @@ extern s32 getCurrentPlayerIndex(void);
 extern s32 GetPlayerCarIndex(void);
 extern void fn_801E1384(s32, s32);
 extern s32 fn_801E1510(s32 *, s32);
-extern s32 fn_801E137C(void *);
+extern s32 boostAreaListCount(void *);
 extern void fn_802C8BD0(void *);
 extern void DrawList_RestoreNormalMode(void);
 #pragma scheduling invalid_target
@@ -628,12 +628,12 @@ void redrawBoostAreas(void) {
         man->slotArea[slot] = ((s32 (*)(s32))GetPlayerCarIndex)(slot);
         fn_802C8BD0(man->lineList);
         colors = (BoostColors_801E12A4 *)((u8 *)man + slot * 0x18);
-        for (i = 0; i < fn_801E137C(&man->areas); i++) {
+        for (i = 0; i < boostAreaListCount(&man->areas); i++) {
             fn_801E1384(fn_801E1510((s32 *)&man->areas, i), colors->lineColor);
         }
         DrawList_RestoreNormalMode();
         fn_802C8BD0(man->arrowList);
-        for (i = 0; i < fn_801E137C(&man->areas); i++) {
+        for (i = 0; i < boostAreaListCount(&man->areas); i++) {
             fn_801E1384(fn_801E1510((s32 *)&man->areas, i), colors->arrowColor);
         }
         DrawList_RestoreNormalMode();
@@ -641,7 +641,7 @@ void redrawBoostAreas(void) {
 }
 #pragma scheduling on
 /* Return the current element count of a boost-area list (List_801E0890.count, +0x04). */
-s32 fn_801E137C(void *list) { return ((List_801E0890 *)list)->count; }
+s32 boostAreaListCount(void *list) { return ((List_801E0890 *)list)->count; }
 
 #pragma scheduling invalid_target
 void fn_801E1384(s32 arg0, s32 arg1)
