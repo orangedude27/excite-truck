@@ -1313,31 +1313,35 @@ extern char lbl_8033D8B8[];
     #undef UNKNOWN_KIND
 }
 
-extern "C" void *destroyArtWidget(void *obj, s32 shouldDelete) {
-    if (obj != 0) {
-        /* Destroys a text/UI object: restore base vtable, release owned resource by kind, run base destructor, optionally delete storage. */
-        *(void **)obj = lbl_8033F434;
-        switch (*(s32 *)((u8 *)obj + 0x244)) {
+extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
+    /* Destructor of the dynamic text-label widget (built by fn_80219A28): restore the
+       class vtable, release the resource loaded at +0x248 according to the draw kind at
+       +0x244 (kinds 2/4/5 are text -> gText font block, kinds 3/6/8/9 are pictures ->
+       ArtSet), clear the resource slot, run the base widget destructor, and free the
+       storage when shouldDelete > 0. */
+    if (widget != 0) {
+        *(void **)widget = TextLabelVTable;
+        switch (*(s32 *)((u8 *)widget + 0x244)) {
         case 3:
         case 6:
         case 8:
         case 9:
-            if (*(void **)((u8 *)obj + 0x248) != 0)
-                releaseArtSet(*(void **)((u8 *)obj + 0x248));
+            if (*(void **)((u8 *)widget + 0x248) != 0)
+                releaseArtSet(*(void **)((u8 *)widget + 0x248));
             break;
         case 2:
         case 4:
         case 5:
-            if (*(void **)((u8 *)obj + 0x248) != 0)
-                releaseFontBlock(*(void **)((u8 *)obj + 0x248));
+            if (*(void **)((u8 *)widget + 0x248) != 0)
+                releaseFontBlock(*(void **)((u8 *)widget + 0x248));
             break;
         }
-        *(void **)((u8 *)obj + 0x248) = 0;
-        fn_8021915C(obj, 0);
+        *(void **)((u8 *)widget + 0x248) = 0;
+        fn_8021915C(widget, 0);
         if (shouldDelete > 0)
-            fn_80128668(obj);
+            fn_80128668(widget);
     }
-    return obj;
+    return widget;
 }
 
 extern "C" void fn_8002B1D8(void);
