@@ -86,7 +86,7 @@ void fn_80249588(void) {}
 /* Sound-entry filter callback: only for the "excite" contest (key[2]), look
  * the id in key[0] up in the sound table and return that entry's +0x14 flag
  * byte; 0 is returned when the key is for another contest or has no entry. */
-int fn_8024958C(int *key) {
+int filterExciteContestSoundEntry(int *key) {
     #define EXCITE_EVENT_ID 0x180302
     #pragma scheduling invalid_target
     int result = key[2] == EXCITE_EVENT_ID;
@@ -96,7 +96,7 @@ int fn_8024958C(int *key) {
     return result;
 }
 /* "Accept all" filter callback used as the sound-entry filter when no filtering is
- * requested: pairs with fn_8024958C (the conditional filter) and returns 1 so every
+ * requested: pairs with filterExciteContestSoundEntry (the conditional filter) and returns 1 so every
  * entry is included.  Extra call arguments are ignored. */
 int fn_80249660(void) { return 1; }
 
@@ -174,7 +174,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void fn_80236008(void *, s32, s32);
     extern void fn_80236134(void *, s32, s32);
     extern void fn_80236914(void);
-    extern int fn_8024958C(int *);
+    extern int filterExciteContestSoundEntry(int *);
     extern int fn_80249660(void);
     extern void fn_80249720(void);
     extern void fn_80249744(void);
@@ -317,7 +317,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     for (i = 0; i < getContestSlotCount(); i++) {
         void *entry = getContestSlotEntry(i);
         s32 eve = getEveRecord(*(s32 *)((char *)entry + 4)) + 8;
-        s32 (*filter)(void *, s32) = arg3 ? (s32 (*)(void *, s32))fn_8024958C : (s32 (*)(void *, s32))fn_80249660;
+        s32 (*filter)(void *, s32) = arg3 ? (s32 (*)(void *, s32))filterExciteContestSoundEntry : (s32 (*)(void *, s32))fn_80249660;
         if (filter(entry, eve) != 0) {
             SlotList *s = slotList;
             s32 idx = s->count;
