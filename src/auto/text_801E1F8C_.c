@@ -50,7 +50,7 @@ extern "C" void collideSolidGroups(void *group, void *other) {
      * collide with itself.  A group is a solid list at +0x14 with its count
      * at +0x24; the loops below walk the list with a one-word cursor, so
      * entry[5] is the cursor's solid. */
-    class Solid {
+    class CollisionSolid {
       public:
         virtual void v0();
         virtual void v1();
@@ -61,39 +61,39 @@ extern "C" void collideSolidGroups(void *group, void *other) {
     s32 count = *(s32 *)((char *)group + 0x24);
     s32 otherCount;
     void *otherSolid;
-    s32 j;
+    s32 groupIndex;
     void **otherSlot;
     void **slot;
-    s32 i;
-    Solid *solid;
+    s32 otherIndex;
+    CollisionSolid *solid;
     if (count != 0) {
-        solid = count > 0 ? (Solid *)((void **)group)[5] : (Solid *)0;
+        solid = count > 0 ? (CollisionSolid *)((void **)group)[5] : (CollisionSolid *)0;
         if (solid->type == 0x72 /* 'r' */) {
             otherCount = *(s32 *)((char *)other + 0x24);
             if (otherCount != 0) {
                 otherSolid = otherCount > 0 ? ((void **)other)[5] : 0;
-                if (((Solid *)otherSolid)->type == 0x72 /* 'r' */)
+                if (((CollisionSolid *)otherSolid)->type == 0x72 /* 'r' */)
                     return;
             }
         }
     }
     otherSlot = (void **)other;
-    i = 0;
-    while (i < *(s32 *)((char *)other + 0x24)) {
-        if (i >= 0 && i < *(s32 *)((char *)other + 0x24))
+    otherIndex = 0;
+    while (otherIndex < *(s32 *)((char *)other + 0x24)) {
+        if (otherIndex >= 0 && otherIndex < *(s32 *)((char *)other + 0x24))
             otherSolid = otherSlot[5];
         else
             otherSolid = 0;
         slot = (void **)group;
-        j = 0;
-        while (j < *(s32 *)((char *)group + 0x24)) {
-            solid = (Solid *)slot[5];
+        groupIndex = 0;
+        while (groupIndex < *(s32 *)((char *)group + 0x24)) {
+            solid = (CollisionSolid *)slot[5];
             solid->collide(otherSolid);
             slot++;
-            j++;
+            groupIndex++;
         }
         otherSlot++;
-        i++;
+        otherIndex++;
     }
 }
 #pragma pop
