@@ -27,7 +27,7 @@ extern void fn_8025A50C(void), fn_8025CE78(void), fn_8025E034(void);
 
 extern void* lbl_8055C390;
 extern void setActiveWindowMenuIndex(void*);
-extern void* fn_80214D04(void);
+extern void* getActiveWindowMenuIndex(void);
 extern int lbl_8055F2E8;
 extern int lbl_8055F2E4;
 extern void *operatorNew(int, void *);
@@ -35,11 +35,11 @@ extern char lbl_803453B8[];
 extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 
-/* Menu action: capture the active window's current menu index (fn_80214D04)
+/* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
    into the saved selection lbl_8055C390, so the companion action fn_8025C04C
    can later restore it via setActiveWindowMenuIndex. */
 void fn_8025C028(void) {
-    lbl_8055C390 = fn_80214D04();
+    lbl_8055C390 = getActiveWindowMenuIndex();
 }
 
 /* Menu action: restore the previously saved menu selection from lbl_8055C390

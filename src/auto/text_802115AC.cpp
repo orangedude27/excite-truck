@@ -2023,7 +2023,7 @@ extern "C" s32 fn_80218120(void);
 extern "C" s32 Abend_Panic(const char *);
 extern "C" char lbl_8033D3D4[];
 #pragma dont_inline on
-extern "C" s32 fn_80214D04(void) {
+extern "C" s32 getActiveWindowMenuIndex(void) {
     /* Return the active UI window's menu index, or 0 and log if no window is active. */
     if (fn_802168E4() != 0) {
         return fn_80218120();

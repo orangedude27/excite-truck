@@ -54,7 +54,7 @@ extern char lbl_8055BFF8;
 void fn_80236074(void*, unsigned int);
 void fn_80128668(void*);
 extern void* lbl_8055BF34;
-s32 fn_80214D04(void);
+s32 getActiveWindowMenuIndex(void);
 s32 fn_802494F8(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
@@ -118,7 +118,7 @@ int fn_80249668(int *outResult) {
     strings[0] = *stringPtr++;
     strings[1] = *stringPtr++;
     strings[2] = *stringPtr;
-    index2 = fn_80214D04();
+    index2 = getActiveWindowMenuIndex();
     src2 = strings[index2];
     dst2 = lbl_8055F294;
     count2 = 0x100;
@@ -143,7 +143,7 @@ done2:
 }
 void fn_80249720(void) {
 #define sSavedMenuIndex lbl_8055BF34
-#define GetMenuIndex    fn_80214D04
+#define GetMenuIndex    getActiveWindowMenuIndex
     /* Save the active UI window's current menu index so it can be restored later (fn_80249744). */
     sSavedMenuIndex = (void*)GetMenuIndex();
 #undef sSavedMenuIndex
@@ -1245,7 +1245,7 @@ void *arg0;
     unsigned int entry;
     unsigned int record;
     u8 **strings;
-    selected = fn_80214D04();
+    selected = getActiveWindowMenuIndex();
     *(s32 *)((u8 *)arg0 + 0x280) = selected;
     strings = *(u8 ***)((u8 *)arg0 + 0x18);
     search = (char *)strings[selected * 2];
@@ -1449,7 +1449,7 @@ void fn_8024B6A8(void) {
     fn_8024B260();
 }
 
-/* Cache the selected entry (from fn_80214D04): store its index, copy up to 0x32 chars of its name into the local buffer at +0x64, and cache its value pointer at +0x98. */
+/* Cache the selected entry (from getActiveWindowMenuIndex): store its index, copy up to 0x32 chars of its name into the local buffer at +0x64, and cache its value pointer at +0x98. */
 void fn_8024B6AC(void *arg0) {
     s32 selectedIndex;
     void **entryArray;
@@ -1458,7 +1458,7 @@ void fn_8024B6AC(void *arg0) {
     s32 remaining;
     char *dstText;
 
-    selectedIndex = fn_80214D04();
+    selectedIndex = getActiveWindowMenuIndex();
     *(s32 *)((char *)arg0 + 0x9C) = selectedIndex;
     entryArray = *(void ***)((char *)arg0 + 0x18);
     dstText = (char *)arg0 + 0x64;

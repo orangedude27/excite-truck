@@ -57,11 +57,11 @@ void fn_80258040(void) {
     }
 }
 #pragma pop
-extern int fn_80214D04(void);
+extern int getActiveWindowMenuIndex(void);
 extern int lbl_8055F370;
-/* Cache the active UI window's menu index (fn_80214D04) into the global at lbl_8055F370. */
+/* Cache the active UI window's menu index (getActiveWindowMenuIndex) into the global at lbl_8055F370. */
 int fn_80258104(void) {
-    lbl_8055F370 = fn_80214D04();
+    lbl_8055F370 = getActiveWindowMenuIndex();
     return 0;
 }
 

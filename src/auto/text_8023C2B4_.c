@@ -29,7 +29,7 @@ s32 fn_8023C2E4(void *context) {
     return 1;
 }
 
-s32 fn_80214D04(void);
+s32 getActiveWindowMenuIndex(void);
 s32 fn_80214BE4(s32, s32);
 void Abend_Log(void *);
 void setDisplayMode(s32);
@@ -45,7 +45,7 @@ s32 fn_8023C308(s32 allowAdjust) {
        and sound-mode (lbl_8055F144/lbl_8055F14C) settings to their handlers. */
     s32 newValue, currentValue, delta, decrease;
     if (allowAdjust) {
-        decrease = (u32)(fn_80214D04() - 2) == 0;
+        decrease = (u32)(getActiveWindowMenuIndex() - 2) == 0;
         currentValue = lbl_8055F154;
         if (decrease) {
             newValue = currentValue - 5;

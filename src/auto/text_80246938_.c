@@ -802,11 +802,11 @@ s32 fn_802476FC(void) {
 
 extern s32 lbl_8055BEA8;
 extern s32 lbl_8055BEBC;
-s32 fn_80214D04(void);
+s32 getActiveWindowMenuIndex(void);
 /* Store the active UI window's menu index as the global selected menu item. */
 void fn_80247768(void) {
 #define gSelectedMenuItem lbl_8055BEAC
-    gSelectedMenuItem = (void*)fn_80214D04();
+    gSelectedMenuItem = (void*)getActiveWindowMenuIndex();
 #undef gSelectedMenuItem
 }
 
@@ -858,7 +858,7 @@ extern s32 lbl_8055BEB4;
 #define gSelectedMenuIndex lbl_8055BEB0 /* active UI window's menu index; mirrors fn_80247768 */
 /* Store the active UI window's menu index as the global menu selection (mirrors fn_80247768's gSelectedMenuItem). */
 void fn_80247880(void) {
-    gSelectedMenuIndex = (void*)fn_80214D04();
+    gSelectedMenuIndex = (void*)getActiveWindowMenuIndex();
 }
 
 #pragma optimization_level 4
@@ -986,7 +986,7 @@ void fn_80247A0C(void) {
 #pragma pop
 // Caches the active UI window's current-menu index into the global menu-index state.
 void fn_80247AAC(void) {
-    lbl_8055BEB4 = (s32) (void*)fn_80214D04();
+    lbl_8055BEB4 = (s32) (void*)getActiveWindowMenuIndex();
 }
 
 extern s32 lbl_802FA404[5];

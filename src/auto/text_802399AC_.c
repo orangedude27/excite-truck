@@ -66,17 +66,17 @@ extern float lbl_80563730;
 extern s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
 
 extern void* lbl_8055BAC8;
-s32 fn_80214D04(void);
+s32 getActiveWindowMenuIndex(void);
 /* Return nonzero when the current player's secondary list (index 1) is valid. */
 s32 fn_802399AC(void) {
     return fn_8027B9EC(1) != 0;
 }
 
-/* Menu action: capture the active window's current menu index (fn_80214D04)
+/* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
    into the saved selection lbl_8055BAC8, so the companion action fn_80239AB8
    can later restore it via setActiveWindowMenuIndex. */
 void fn_80239A94(void) {
-    lbl_8055BAC8 = (void*)fn_80214D04();
+    lbl_8055BAC8 = (void*)getActiveWindowMenuIndex();
 }
 
 extern s32 setActiveWindowMenuIndex(void *);
@@ -937,11 +937,11 @@ void fn_8023AEEC(void *selector) {
 }
 
 s32 updateUiAnimationClock(s32);
-/* If the current mode (fn_80214D04) being 4 differs from the stored flag, updates the flag and sets state at offset 0x1C accordingly. */
+/* If the current mode (getActiveWindowMenuIndex) being 4 differs from the stored flag, updates the flag and sets state at offset 0x1C accordingly. */
 void fn_8023AEF8(void *obj) {
     unsigned int temp_r31;
 
-    temp_r31 = fn_80214D04() == 4;
+    temp_r31 = getActiveWindowMenuIndex() == 4;
     if (*((unsigned char *)obj + 0x20) != temp_r31) {
         updateUiAnimationClock(0);
         if (temp_r31 != 0) {
@@ -1006,7 +1006,7 @@ void fn_8023B050(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_80214D04(void);
+extern "C" s32 getActiveWindowMenuIndex(void);
 /* Updates this object's mode flag from the current device state unless the global handler reports busy. */
 extern "C" void fn_8023B054(void *obj) {
     struct Dummy {
@@ -1035,7 +1035,7 @@ extern "C" void fn_8023B054(void *obj) {
         virtual s32 f22();
     };
     if (((Dummy *)lbl_8055F10C)->f22() == 0) {
-        switch (fn_80214D04()) {
+        switch (getActiveWindowMenuIndex()) {
         case 1:
             *(s32 *)((char *)obj + 0x18) = 1;
             break;
@@ -1073,7 +1073,7 @@ void fn_8023B0BC(void *widget) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_80214D04(void);
+extern "C" s32 getActiveWindowMenuIndex(void);
 extern "C" void UIOptions_SetEnabledForMenuState0(void *widget) {
     /* Set this option row's enabled flag from menu state 0, unless the erase-data widget is active. */
     struct EraseDataWidget {
@@ -1102,7 +1102,7 @@ extern "C" void UIOptions_SetEnabledForMenuState0(void *widget) {
         virtual s32 isActive();
     };
     if (((EraseDataWidget *)lbl_8055F10C)->isActive() == 0) {
-        switch (fn_80214D04()) {
+        switch (getActiveWindowMenuIndex()) {
         case 0:
             *(s32 *)((char *)widget + 0x18) = 1;
             break;
@@ -1186,7 +1186,7 @@ extern "C" void fn_8023B284(void *widget) {
         virtual s32 f22();
     };
     if (((Dummy *)lbl_8055F10C)->f22() == 0) {
-        switch (fn_80214D04()) {
+        switch (getActiveWindowMenuIndex()) {
         case 3:
             *(s32 *)((char *)widget + 0x18) = 1;
             break;
@@ -1298,13 +1298,13 @@ extern "C" void fn_8023B40C(void *widget) {
     } else {
         optionObject = *(void **)((char *)widget + 0x1C);
         ((Obj *)optionObject)->setB(0);
-        if (fn_80214D04() == 2) setActiveWindowMenuIndex((void *)1);
+        if (getActiveWindowMenuIndex() == 2) setActiveWindowMenuIndex((void *)1);
         disableActiveWindowGroup(3);
     }
     if (musicState == 0) {
         *(s32 *)((char *)widget + 0x18) = 4;
     } else {
-        switch (fn_80214D04()) {
+        switch (getActiveWindowMenuIndex()) {
         case 2:
             *(s32 *)((char *)widget + 0x18) = 1;
             break;
