@@ -506,46 +506,40 @@ void *findHighestIndexNode(void *);
 void *findLowestIndexNode(void *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void recomputeLineNodeLayout(void *arg0, int arg1) {
-    /* Recompute index (+0x10) and metric (+0x2C) for every node in the line's
-       circular node list (+0x1C), zero the lowest node's index, propagate a
-       running maximum over the list, then release the scratch work buffer. */
-    struct LineNode {
-        char pad0[0x10];
-        int index;                 /* +0x10 */
-        struct LineNode *next;     /* +0x14 */
-        char pad18[0x14];
-        float metric;              /* +0x2C */
-    };
+void recomputeLineNodeLayout(void *lineObject, int resource) {
+    /* Recompute each line node's metric (+0x2C) and path index (+0x10) by
+       sampling the ideal line, then renumber the ring: the node with the lowest
+       index becomes 0 and a running maximum is propagated around from it.
+       Finally frees the sampler's scratch buffer and destroys the sampler. */
     char work[0x70];
     int value;
     int runningMax;
-    void *node;
-    void *head;
+    struct LineNode *node;
+    struct LineNode *head;
 
-    fn_80135DC4(work, 1, arg1);
-    head = *(void **)((char *)arg0 + 0x1C);
+    fn_80135DC4(work, 1, resource);
+    head = *(struct LineNode **)((char *)lineObject + 0x1C);
     fn_80135F64(work, head, (char *)head + 8, 0, 0);
-    node = *(void **)((char *)arg0 + 0x1C);
+    node = *(struct LineNode **)((char *)lineObject + 0x1C);
     do {
         fn_80136068(work, node, 0);
-        ((struct LineNode *)node)->metric = *(float *)(work + 0x40);
-        ((struct LineNode *)node)->index = *(int *)((char *)*(void **)(work + 4) + 0x10);
-        node = ((struct LineNode *)node)->next;
-    } while (node != *(void **)((char *)arg0 + 0x1C));
+        node->metric = *(float *)(work + 0x40);
+        node->index = *(int *)((char *)*(void **)(work + 4) + 0x10);
+        node = node->next;
+    } while (node != *(struct LineNode **)((char *)lineObject + 0x1C));
     node = findHighestIndexNode(node);
-    head = findLowestIndexNode(node);
-    ((struct LineNode *)head)->index = 0;
+    head = findLowestIndexNode(node); /* the lowest-index node becomes the new start */
+    head->index = 0;
     node = head;
     runningMax = 0;
     do {
-        value = ((struct LineNode *)node)->index;
+        value = node->index;
         if (runningMax > value) {
             value = runningMax;
         }
-        ((struct LineNode *)node)->index = value;
+        node->index = value;
         runningMax = value;
-        node = ((struct LineNode *)node)->next;
+        node = node->next;
     } while (node != head);
     if (*(void **)(work + 0x50) != 0) fn_80128670(*(void **)(work + 0x50));
     *(void **)(work + 0x50) = 0;
