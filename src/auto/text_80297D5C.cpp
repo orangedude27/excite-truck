@@ -9,7 +9,7 @@ extern "C" int operatorNew(int, const char*);
 extern "C" int fn_8029BD14(int);
 extern "C" void* setupBoostFireEffects(void*);
 extern "C" void* getSceneState(void);
-extern "C" void fn_80287B38(void*);
+extern "C" void registerCarCallback(void*);
 extern "C" char lbl_80349408[];
 extern "C" char lbl_803494A4[];
 extern "C" char lbl_803494B8[];
@@ -269,7 +269,7 @@ extern "C" void fn_80297ED8(void) {
         gTorchFireEffect = 0;
     }
 
-    fn_80287B38((void *)updateRaceEffectEntries);
+    registerCarCallback((void *)updateRaceEffectEntries);
 }
 #pragma dont_inline reset
 extern "C" void destroyRaceEffects(void) {
@@ -2926,6 +2926,6 @@ extern "C" void* fn_802988A4(void* arg0) {
     return arg0;
 }
 #pragma pop
-extern "C" void fn_80287B38(void*);
+extern "C" void registerCarCallback(void*);
 extern "C" char lbl_80349408[];
 

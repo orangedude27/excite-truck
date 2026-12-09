@@ -81,7 +81,7 @@ extern int createLightEngineSmoke(int);
 extern int createHeavyEngineSmoke(int);
 extern int createEngineFireSmoke(int);
 extern void *operatorNew(int, void *);
-extern int fn_80287B38(void *);
+extern int registerCarCallback(void *);
 extern int lbl_8055F6D8;
 extern char lbl_80348A90[];
 extern void fn_80288A74(void **, int);
@@ -103,7 +103,7 @@ void fn_802888D8(void) {
     lastAlloc = allocResult;
     if (allocResult) lastAlloc = fn_80289EA0(allocResult);
     lbl_8055F6E4 = lastAlloc;
-    fn_80287B38(fn_80288A74);
+    registerCarCallback(fn_80288A74);
 }
 
 void fn_80288988(void) {

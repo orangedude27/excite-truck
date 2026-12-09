@@ -167,7 +167,7 @@ extern "C" void *fn_802A3314(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3610(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3D3C(void *, DummyReceiver_802A3314 *);
-extern "C" void fn_80287B38(void *);
+extern "C" void registerCarCallback(void *);
 extern "C" f32 readFrameTime(void);
 extern "C" int isSplashSystemActive(void);
 extern "C" f32 getWaterSurfaceY(void);
@@ -210,7 +210,7 @@ loop:
     slot++;
     if (slotIndex < 8)
         goto loop;
-    fn_80287B38((void *)emitWheelTrailEffectsPerFrame);
+    registerCarCallback((void *)emitWheelTrailEffectsPerFrame);
     fn_802A1CC4();
     {
         register void *callback = (void *)terrainTrailEventHandler;

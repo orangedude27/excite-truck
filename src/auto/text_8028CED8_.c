@@ -25,12 +25,12 @@ extern void fn_8028D25C(void);
 extern int prepareSkidSystemData(void);
 extern void initSkidSystemBuffers(void);
 extern void fn_8028DDF0(void *, int);
-extern void fn_80287B38(void *);
+extern void registerCarCallback(void *);
 void fn_8028CED8(void) {
     /* RealName: SkidSystem_Init (guess). If skid data is ready, allocate/init buffers, register the update callback, and mark active. */
 #define SkidSystem_PrepareData prepareSkidSystemData
 #define SkidSystem_InitBuffers initSkidSystemBuffers
-#define SkidSystem_RegisterUpdate fn_80287B38
+#define SkidSystem_RegisterUpdate registerCarCallback
 #define SkidSystem_UpdateCallback fn_8028DDF0
     if (SkidSystem_PrepareData() != 0) {
         SkidSystem_InitBuffers();

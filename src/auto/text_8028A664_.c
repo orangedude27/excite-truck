@@ -493,7 +493,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     extern void boundedSprintf(void *, s32, void *, ...);
     extern void *fn_802AE414(void *);
     extern void *createChunk(s32, void *, s32, s32);
-    extern void fn_80287B38(void (*)(void));
+    extern void registerCarCallback(void (*)(void));
     extern void fn_8028ADF4(void *, s32);
     u8 nameBuffer[0x20];
     char *terrainData = terrainEffectConfig;
@@ -528,7 +528,7 @@ extern "C" void initTerrainChunks(void *arg0) {
         i++;
         chunkEntry += 4;
     } while (i < 8);
-    fn_80287B38((void (*)(void))fn_8028ADF4);
+    registerCarCallback((void (*)(void))fn_8028ADF4);
 }
 #pragma cplusplus off
 #pragma pop

@@ -95,7 +95,7 @@ void *fn_802A69D8(void *, s32);
 s32 fn_800167F4(void);
 s32 fn_802A5384(s32);
 void fn_802A53B0(void *, s32);
-s32 fn_80287B38(void *);
+s32 registerCarCallback(void *);
 s32 collectMistChildItems(void);
 s32 RegisterTextureByName(void *, s32);
 void *fn_802AE414(void *);
@@ -205,7 +205,7 @@ extern "C" void fn_802A4ADC(void) {
     u8 *stringBase = lbl_80349BF0;
     s32 playerData = (s32)getWeatherState();
     if (fn_800167F4() == 1) fn_802A5384(playerData);
-    fn_80287B38((void *)fn_802A53B0);
+    registerCarCallback((void *)fn_802A53B0);
     collectMistChildItems();
     lbl_8055F89C = RegisterTextureByName((char *)stringBase + 0x28, 0);
     {
@@ -1178,6 +1178,7 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
 void fn_802A6758(void *arg0, f32 *arg1) {
     s32 i = *(s32 *)((u8 *)arg0 + 4);
     f32 *base = *(f32 **)arg0;
+    f32 *q;
     f32 z;
     f32 y;
     f32 x;
@@ -1186,8 +1187,9 @@ void fn_802A6758(void *arg0, f32 *arg1) {
     z = arg1[2];
     base[i * 3] = x;
     base += i * 3;
-    base[1] = y;
-    base[2] = z;
+    q = base;
+    q[1] = y;
+    q[2] = z;
     *(s32 *)((u8 *)arg0 + 4) += 1;
 }
 #pragma push

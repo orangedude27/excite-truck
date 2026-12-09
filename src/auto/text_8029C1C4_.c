@@ -64,7 +64,7 @@ extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
-extern void fn_80287B38(void *);
+extern void registerCarCallback(void *);
 extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
 extern double lbl_80564680;
@@ -78,7 +78,7 @@ void fn_8029C1C4(void) {
     lbl_8055F7FC = 0;
     loadWaterConfig(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); checkWaterPoolSeparation();
     if (isSplashSystemActive() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
-    fn_80287B38(waterSplashCallback);
+    registerCarCallback(waterSplashCallback);
 }
 
 /* Subsystem teardown step during game shutdown: release the cached water effect
@@ -181,7 +181,7 @@ void *__dt__Q34nw4r2ef6EffectFv_8029C3F0(void *effect, int deleteFlags) {
    (object, its index in the object list, its scaled squared distance to the
    nearest player and whether it is still flagged), sorts them by distance and
    fn_802887EC hands the array and its count to every callback registered with
-   fn_80287B38. */
+   registerCarCallback. */
 typedef struct NearObject {
     void *object;          /* the object itself (4 0x3C-byte wheel entries at +0x70...) */
     int objectIndex;       /* its index in the object list */
@@ -193,7 +193,7 @@ typedef struct NearObject {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-/* Per-frame water callback: fn_8029C1C4 registers it with fn_80287B38 and
+/* Per-frame water callback: fn_8029C1C4 registers it with registerCarCallback and
    fn_802887EC runs it over the sorted list of objects near the players
        (records = the NearObject array, recordCount = its count).  Every object that is
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
@@ -1309,7 +1309,7 @@ extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
-extern void fn_80287B38(void *);
+extern void registerCarCallback(void *);
 extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
 #pragma push
@@ -2002,6 +2002,6 @@ extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
-extern void fn_80287B38(void *);
+extern void registerCarCallback(void *);
 extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
