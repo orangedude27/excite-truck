@@ -42,7 +42,7 @@ typedef struct CacheResource {
                                 //        frees the list with the resource
     float params[5];            // at 0x60: min_t, max_t, min_dist, curv_t and
                                 //        curv_dist; fn_8013BF3C sets the
-                                //        defaults, fn_8013BD5C the configured
+                                //        defaults, fillLineParams the configured
                                 //        values (see the "lineinfo" selector)
     int buffer;                 // at 0x74: buffer released with the resource
 } CacheResource;
@@ -112,7 +112,7 @@ __declspec(section ".sdata") extern const char lbl_80559CE8[];
 __declspec(section ".sdata") extern const char lbl_80559CF0[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_8013BD5C(void *arg0, void *arg1) {
+extern "C" void fillLineParams(void *arg0, void *arg1) {
     class Selector {
     public:
         virtual void v0();
@@ -167,7 +167,7 @@ extern "C" void fn_8013BD5C(void *arg0, void *arg1) {
 #pragma scheduling on
 #pragma cplusplus reset
 extern void buildAiExceptionList(void *, int);
-extern void fn_8013BD5C(void *, void *);
+extern void fillLineParams(void *, void *);
 extern const char lbl_8032C420[];
 #pragma cplusplus on
 /* Allocates and populates a LineInfo record from an opened VALT resource (reader)
@@ -206,7 +206,7 @@ copy:
         goto count_check;
 copied:
     buildAiExceptionList(line->blocks, ((ResourceReader *)reader)->getSection(lbl_8032C420));
-    ((void (*)(void *, void *))fn_8013BD5C)(line->params, reader);
+    ((void (*)(void *, void *))fillLineParams)(line->params, reader);
     *(volatile int *)&line->buffer = 0;
     return line;
 }
