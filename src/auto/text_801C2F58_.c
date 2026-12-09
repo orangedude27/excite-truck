@@ -3768,7 +3768,7 @@ extern int fn_80238A20(void);
  * the sTimelineTypeNames blob) at x=400, y=180, then its time ("t: %.2f") one
  * line advance below, and finally hands the entry to draw_entry_details to
  * print the fields that go with its type under both lines. */
-void fn_801CA5A8(void) {
+void drawTimelineSelectionDetails(void) {
     if (sTimelineCount != 0) {
         typedef struct TimelineEntry {
             f32 time; /* +0x0: sort key of the entry */
@@ -3979,7 +3979,7 @@ void fn_801CA67C(void)
                 ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y + lineHeight - 0xa, lbl_8055AB2C, -1);
             }
         }
-        fn_801CA5A8();
+        drawTimelineSelectionDetails();
         endOverlayTextPass();
     }
     if ((u8) lbl_8055E83A != 0) fn_801C9830();
