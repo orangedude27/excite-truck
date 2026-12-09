@@ -1282,46 +1282,51 @@ extern void updateFadeInTrail(void);
 #pragma use_lmw_stmw off
 void startFadeIn(void)
 {
-  struct Header
-  {
-    int v[5];
-  };
-  struct MenuEntry
-  {
-    void *label;
-    int type;
-    void *value;
-    int flags;
-    int id;
-  };
-  struct Menu
-  {
-    struct MenuEntry entries[2];
-    struct Header footer;
-  };
-  struct Menu menu;
-  struct Header header;
+    /* Runs the "fade_in" UI flow: builds a two-entry menu on the stack — entry 0 fires
+     * startFadeInTrail (activates the "fade_in" trail), entry 1 fires updateFadeInTrail
+     * (ticks the trail and sets the fade-completion flags when it is done) — copies the
+     * rodata descriptor template at lbl_802FA73C, stamps the menu pointer into slot 1,
+     * and hands it to runDescriptorUiFlow. */
+    struct Header
+    {
+      int v[5];
+    };
+    struct MenuEntry
+    {
+      void *label;
+      int type;
+      void *value;
+      int flags;
+      int id;
+    };
+    struct Menu
+    {
+      struct MenuEntry entries[2];
+      struct Header footer;
+    };
+    struct Menu fadeInMenu;
+    struct Header descriptor;
 
-  menu.entries[0].label = (void *)lbl_8055BAC0;
-  menu.entries[0].type = 8;
-  menu.entries[0].value = (void *)startFadeInTrail;
-  menu.entries[0].flags = 0;
-  menu.entries[0].id = 0;
+    fadeInMenu.entries[0].label = (void *)lbl_8055BAC0;
+    fadeInMenu.entries[0].type = 8;
+    fadeInMenu.entries[0].value = (void *)startFadeInTrail;
+    fadeInMenu.entries[0].flags = 0;
+    fadeInMenu.entries[0].id = 0;
 
-  menu.entries[1].type = 8;
-  menu.entries[1].label = (void *)lbl_8055BAB8;
-  menu.entries[1].value = (void *)updateFadeInTrail;
-  menu.entries[1].flags = 2;
-  menu.entries[1].id = 0;
+    fadeInMenu.entries[1].type = 8;
+    fadeInMenu.entries[1].label = (void *)lbl_8055BAB8;
+    fadeInMenu.entries[1].value = (void *)updateFadeInTrail;
+    fadeInMenu.entries[1].flags = 2;
+    fadeInMenu.entries[1].id = 0;
 
-  menu.footer.v[0] = lbl_80498F58[0];
-  menu.footer.v[1] = lbl_80498F58[1];
-  menu.footer.v[2] = lbl_80498F58[2];
-  menu.footer.v[3] = lbl_80498F58[3];
-  menu.footer.v[4] = lbl_80498F58[4];
-  header = *(struct Header *)lbl_802FA73C;
-  header.v[1] = (int)&menu;
-  runDescriptorUiFlow(header.v, -999, -999, 1);
+    fadeInMenu.footer.v[0] = lbl_80498F58[0];
+    fadeInMenu.footer.v[1] = lbl_80498F58[1];
+    fadeInMenu.footer.v[2] = lbl_80498F58[2];
+    fadeInMenu.footer.v[3] = lbl_80498F58[3];
+    fadeInMenu.footer.v[4] = lbl_80498F58[4];
+    descriptor = *(struct Header *)lbl_802FA73C;
+    descriptor.v[1] = (int)&fadeInMenu;
+    runDescriptorUiFlow(descriptor.v, -999, -999, 1);
 }
 #pragma pop
 extern void fn_80236954(void *);
