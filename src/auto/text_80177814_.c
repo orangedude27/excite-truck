@@ -590,7 +590,7 @@ extern char lbl_80331950[];
 /* Look up a provider by its four-character id in the table at lbl_80331950,
    an array of 0xC-byte records (id, reserved, create callback) terminated by a
    zero id.  Returns the matching record, or NULL when none matches. */
-char *fn_80178374(long id) {
+char *findObjectProvider(long id) {
     char *entry = lbl_80331950;
     int entryId;
 
@@ -623,7 +623,7 @@ extern "C" long Abend_Panic(const char *, long, ...);
     object = 0;
     errorMessages = jumptable_803318F8;
     lbl_8055E454 = dataBlock;
-    provider = (struct Provider *)fn_80178374(*dataBlock);
+    provider = (struct Provider *)findObjectProvider(*dataBlock);
     if (provider != 0) {
         if (provider->create != 0) {
             object = provider->create();
@@ -1587,7 +1587,7 @@ int fn_80179630(int playerSlot) {
 }
 
 extern void *lbl_8055E430;
-extern char *fn_80178374(long);
+extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
 extern const char lbl_80331B40[];
 extern unsigned char *fn_801781F4(long);
@@ -1600,7 +1600,7 @@ void* fn_80179650(void) {
 s32 fn_80179658(long arg0) {
     char *entry;
 
-    entry = fn_80178374(arg0);
+    entry = findObjectProvider(arg0);
     if (entry != 0) {
         return *(s32 *)(entry + 4);
     }
@@ -1914,7 +1914,7 @@ extern long lbl_80430850[];
 extern long fn_80178C1C(long *);
 extern float lbl_80561B60;
 extern double lbl_80561B70;
-extern char *fn_80178374(long);
+extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
 extern const char lbl_80331B40[];
 #include <revolution/MTX/vec.h>
