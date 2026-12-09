@@ -1073,16 +1073,18 @@ void fn_8023808C(void *arg0, float value) {
             } else {
                 struct Key *first=&track->keys[index], *next=&track->keys[index+1];
                 float delta=next->time-first->time;
-                float z0,z1,s1,s0,x0,x1,y1,y0,z,scale,t;
+                float t,z0,z1,s1,ds,s0,x0,x1,y0,y1,y,z,scale;
 
                 delta=delta>epsilon?delta:epsilon;
                 t=(time-first->time)/delta;
                 y1=next->pos.y; y0=first->pos.y;
                 x1=next->pos.x; x0=first->pos.x;
-                s1=next->scale; s0=first->scale;
                 z1=next->z; z0=first->z;
-                interpolated.p.y=y0+t*(y1-y0);
-                scale=s0+t*(s1-s0);
+                y=y0+t*(y1-y0);
+                interpolated.p.y=y;
+                s1=next->scale; s0=first->scale;
+                ds=s1-s0;
+                scale=s0+t*ds;
                 interpolated.p.x=x0+t*(x1-x0);
                 z=z0+t*(z1-z0);
                 ipos.d=interpolated.d;
