@@ -401,7 +401,7 @@ extern "C" void tickEmitterSlotPool(void *slotPool) {
     } while (i < 4);
 }
 
-extern "C" void *fn_80298868(void *);
+extern "C" void *findFreeShadowSlot(void *);
 extern "C" int fn_802984D0(void *, void *, void *, void *, void *, void *);
 extern "C" void fn_80299338(void *, unsigned int, void *, void *, void *, short);
 extern void *lbl_8055F7C4;
@@ -410,7 +410,7 @@ extern void *lbl_8055F7C4;
 extern "C" int allocateShadowSlot(void *slotPool, void *param1, void *param2, void *param3, short angle, float value) {
     register int slotIndex;
     short localAngle = angle;
-    void *slot = fn_80298868(slotPool);
+    void *slot = findFreeShadowSlot(slotPool);
     if (slot == 0 || fn_802984D0(slotPool, slot, param1, param2, param3, &localAngle) == 0) {
         return -1;
     }
@@ -550,7 +550,7 @@ extern "C" int fn_802984D0(void* unused, void* arg1, void* arg2, void* arg3, voi
 }
 #pragma pop
 
-extern "C" void* fn_80298868(void* slotPool) {
+extern "C" void* findFreeShadowSlot(void* slotPool) {
     /* Find the first free entry in the four-slot, 0x2C-byte pool: a slot is free
        when its byte at +0x28 is clear. Returns NULL if every slot is in use. */
     char* slot = (char*)slotPool;
