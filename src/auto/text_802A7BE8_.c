@@ -191,7 +191,7 @@ struct TeamEntry {
 #pragma processor 750
 #pragma scheduling invalid_target
 // Comparator: orders objects by squared distance to the manager position (+Y offset), returning -1/1 for qsort.
-s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
+s32 CarMarkers_CompareByDistance(s32 *arg0, s32 *arg1) {
     unsigned int a[3];
     unsigned int x;
     float dist;
@@ -226,7 +226,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* Markers over the other cars.  fn_802A7C68 calls this every frame: it sorts
-   the car records farthest-first (fn_802A7E08), and for every car but the
+   the car records farthest-first (CarMarkers_CompareByDistance), and for every car but the
    local player's own, one whose live object is not flagged and whose record is
    free, projects its position MARKER_LIFT above the ground and draws its place
    in the race ("2nd", fn_800122B4) there in white whose alpha falls from full
@@ -268,7 +268,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
         *cursor = value;
     }
 
-    qsort(order, fn_801EA994(), 4, fn_802A7E08);
+    qsort(order, fn_801EA994(), 4, CarMarkers_CompareByDistance);
 
     one = MARKER_ONE;
     cursor = order;
