@@ -55,7 +55,7 @@ void fn_8024BDE4(void* subobject) {
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x18
    inside the derived object, so adjust back to the object start and tail-call
    the real method refreshSelectedContest. */
-void fn_8024BDEC(void* subobject) {
+void refreshSelectedContestThunk(void* subobject) {
     refreshSelectedContest((char*)subobject - 0x18);
 }
 
