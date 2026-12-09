@@ -324,7 +324,7 @@ void fn_8027A714(void *target, const char *carName) {
 
 extern int strcmp(const char *, const char *);
 extern const char sCarSetupOutOfTweaksMsg[];
-extern void fn_8027A888(float *);
+extern void setMatrix3ToIdentity(float *);
 #pragma scheduling invalid_target
 char *getCarSetupTweakMatrix(char *arg0) {
     char *entry;
@@ -367,7 +367,7 @@ char *getCarSetupTweakMatrix(char *arg0) {
                 goto dec;
             }
         done:
-            fn_8027A888((float *)(entry + 0x20));
+            setMatrix3ToIdentity((float *)(entry + 0x20));
             return entry + 0x20;
         }
         entry += 0x44;
@@ -378,7 +378,7 @@ char *getCarSetupTweakMatrix(char *arg0) {
 #pragma scheduling on
 
 /* Initialize a 3x3 matrix (nine floats) to all 1.0. */
-void fn_8027A888(float *matrix) {
+void setMatrix3ToIdentity(float *matrix) {
     float one = lbl_80564120;
     matrix[0] = one;
     matrix[1] = one;
