@@ -1608,7 +1608,7 @@ s32 fn_801CD49C(void) {
 #undef PanicAbort
 }
 
-extern void fn_8001EF5C(int, int);
+extern void addPendingCounterValue(int, int);
 extern char lbl_80337D34[];
 void queueAwardPlace(int playerIndex, int place) {
     u8 *awardsBase;
@@ -1640,7 +1640,7 @@ void queueAwardPlace(int playerIndex, int place) {
 
     if (*(s32 *)(awardsBase + 0x2A8) == 0) {
         *(s32 *)(awardsBase + 0x2A8) = place;
-        if (place == 1) fn_8001EF5C(1, 1);
+        if (place == 1) addPendingCounterValue(1, 1);
     } else {
         ((void (*)(char *, ...))Abend_Panic)(lbl_80337D34);
     }
@@ -1684,9 +1684,9 @@ extern void fn_8001EFC4();
 
     *(int *)(awardsState + 0x2AC) = newCount;
     *(int *)(awardsState + 0x2B0) = newEntry;
-    fn_8001EF5C(0, newCount);
+    addPendingCounterValue(0, newCount);
     if (*(int *)(awardsState + 0x2B0) == 0)
-        fn_8001EF5C(2, 1);
+        addPendingCounterValue(2, 1);
 
     entry = ((unsigned char *(*)(int))fn_801EA9A0)(playerIndex);
     statData = entry + 0x88;

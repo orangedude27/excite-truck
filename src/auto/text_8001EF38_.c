@@ -112,7 +112,7 @@ void fn_8001EF38(void) {
     fn_8001EFF0();
 }
 
-void fn_8001EF5C(void) {
+void addPendingCounterValue(void) {
 #define AddPendingCounterValue fn_8001F7E4
     /* Tail-call thunk: add `amount` to lifetime counter `counterId` in this session's pending achievements block. */
     AddPendingCounterValue();

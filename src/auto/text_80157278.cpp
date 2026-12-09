@@ -493,7 +493,7 @@ extern "C" s32 stricmp(const char *, const char *);
 extern "C" void fn_801CB750(s32, s32);
 extern "C" s32 fn_80179650();
 extern "C" s32 fn_801CF064();
-extern "C" void fn_8001EF5C(s32, s32);
+extern "C" void addPendingCounterValue(s32, s32);
 extern "C" void getLocalizedText(void*);
 extern "C" void fn_801CB6E4(void*, s32);
 extern void* lbl_8032E668[];
@@ -1798,7 +1798,7 @@ extern "C" void fn_80158E88(void* self, void* context) {
         (*(s32*)((u8*)self + 0xC) - 1) * 0x38) + 4);
     if (selectedValue > 0 && fn_80179650() == 1 &&
         *(s32*)((u8*)context + 0x1F0) == 0x50 && fn_801CF064() == 0) {
-        fn_8001EF5C(3, selectedValue);
+        addPendingCounterValue(3, selectedValue);
     }
 }
 
@@ -2337,7 +2337,7 @@ extern "C" void fn_8015A538(void* tracker, void* player) {
     void* lastRecord = (void*)((s32)records + (*(s32*)((char*)tracker + 0xC) - 1) * 0x38);
     s32 scoredCount = *(s32*)((char*)lastRecord + 4);
     if (scoredCount > 0 && fn_80179650() == 1 && *(s32*)((char*)player + 0x1F0) == 0x50 && fn_801CF064() == 0) {
-        fn_8001EF5C(4, scoredCount);
+        addPendingCounterValue(4, scoredCount);
     }
 }
 
@@ -2902,7 +2902,7 @@ extern "C" void endCrashBonusTracker(void *tracker, void *player) {
     if (scoredCount > 0 && fn_80179650() == 1 &&
         *(s32*)((u8*)player + 0x1F0) == 0x50 &&
         fn_801CF064() == 0) {
-        fn_8001EF5C(7, scoredCount);
+        addPendingCounterValue(7, scoredCount);
     }
 }
 
@@ -3798,7 +3798,7 @@ extern "C" void fn_8015D270(void* self, void* param) {
     void* lastEntry = (void*)((s32)entries + (*(s32*)((u8*)self + 0xC) - 1) * 0x38);
     s32 entryId = *(s32*)((u8*)lastEntry + 4);
     if (entryId > 0 && fn_80179650() == 1 && *(s32*)((u8*)param + 0x1F0) == 0x50 && fn_801CF064() == 0) {
-        fn_8001EF5C(6, entryId);
+        addPendingCounterValue(6, entryId);
     }
 }
 
@@ -4755,7 +4755,7 @@ extern "C" void fn_80159488(Unk801577F0* object) {
         *(u8*)((u8*)child + 0x4C) = 0;
     }
 }
-// The lifetime counters fn_8001EF5C(id, amount) adds to, by the key each one
+// The lifetime counters addPendingCounterValue(id, amount) adds to, by the key each one
 // is looked up by in the table at lbl_802FDF30.  The bonus trackers bank their
 // record's count here when their bonus ends: air, tree_run, drift, rings and
 // crash are the categories fn_80158E88, fn_8015A538, fn_80159554, fn_8015D270
@@ -4786,7 +4786,7 @@ extern "C" void fn_80159554(void *tracker, void *player) {
     }
     scoredCount = ((BonusRecord *)*(u32 *)((u8 *)tracker + 8))[(s32)(*(s32 *)((u8 *)tracker + 0xC) - 1)].scoredCount;
     if (scoredCount > 0 && fn_80179650() == 1 && *(s32 *)((u8 *)player + 0x1F0) == 0x50 && fn_801CF064() == 0) {
-        fn_8001EF5C(ACH_COUNTER_DRIFT, scoredCount);
+        addPendingCounterValue(ACH_COUNTER_DRIFT, scoredCount);
     }
     u8 *sound = *(u8 **)((u8 *)tracker + 0x278);
     if (sound != 0) {
