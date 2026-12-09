@@ -703,7 +703,7 @@ void fn_80168104(void) {
     }
 }
 #pragma pop
-void fn_80168328(void)
+void updatePickupGroups(void)
 {
   extern s32 gPickupManager;
   extern void rebuildSpinMatrixTable();
