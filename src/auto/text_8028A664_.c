@@ -290,7 +290,7 @@ extern "C" void shutdownEffectResources(void) {
     extern s32 fn_8028BA44(void *);
     extern s32 fn_8028B500(void *);
     extern s32 fn_8028B93C(const f32 *);
-    extern void destroyPaintSplatEmitter(void), fn_8028AD78(void);
+    extern void destroyPaintSplatEmitter(void), destroyEffectGroups(void);
     extern void destroyFlipBookHolder(s32);
     extern void *destroyEffectObject(void *, s32);
     extern s32 destroyTextureObject(s32, s32);
@@ -302,7 +302,7 @@ extern "C" void shutdownEffectResources(void) {
     EventUnInstallHandler((void *)fn_8028B500);
     EventUnInstallHandler((void *)fn_8028B93C);
     destroyPaintSplatEmitter();
-    fn_8028AD78();
+    destroyEffectGroups();
     if (explosionSequence) destroyFlipBookHolder(explosionSequence);
     explosionSequence = 0;
     object = effectEmitter;
@@ -539,7 +539,7 @@ extern "C" void initTerrainChunks(void *arg0) {
  * per group type: the object pointer at +0x00, then its parameters), deletes each live
  * object through its virtual destructor and clears the slot, so the update and spawn
  * passes (fn_8028A89C, fn_8028ADF4, ...) stop seeing them. */
-extern "C" void fn_8028AD78(void) {
+extern "C" void destroyEffectGroups(void) {
     struct Slot {
         void *object;   /* +0x00 the group's object, 0 when the slot is free */
         u8 params[0xC]; /* +0x04 its parameters (spawn scale, chance, flag) */
