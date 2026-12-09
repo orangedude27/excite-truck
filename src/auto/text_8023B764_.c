@@ -40,7 +40,7 @@ extern void fn_80018318(void *, s32);
 extern void fn_800126B4(void *, void *, s32, s32);
 extern void buildReversedEntryPairs(s32 *, s32, void *);
 extern void fn_8000AB48(void *, s32 *);
-extern s32 fn_802C9A58(void);
+extern s32 isWidescreenMode(void);
 extern void fn_802CED50(s32, s32, s32, s32);
 extern const char lbl_80341308[];
 /* Queries the "mirror_mode" setting for the given key/index through the
@@ -52,13 +52,13 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 void fn_8023B77C(void) {
-    /* Compute a horizontal scissor/rect region and submit it; values depend on fn_802C9A58(). */
+    /* Compute a horizontal scissor/rect region and submit it; values depend on isWidescreenMode(). */
     s32 left;
     s32 right;
 
     left = 0x129;
     right = 0x18D;
-    if (fn_802C9A58() == 0) {
+    if (isWidescreenMode() == 0) {
         left = 0x136;
         right = 0x1BC;
     }

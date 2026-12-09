@@ -623,7 +623,7 @@ loop_body:
     }
 }
 
-extern int fn_802C9A58(void);
+extern int isWidescreenMode(void);
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
 extern int sScreenHeight, s_difficultyType;
 extern unsigned char s_eventIsTutorial;
@@ -678,7 +678,7 @@ void fn_800209A0(int arg0, float arg1)
   void *res;
   char ch;
   char *base = s_tipsConfig;
-  f5 = (fn_802C9A58() != 0) ? (lbl_80560500) : (lbl_805604B4);
+  f5 = (isWidescreenMode() != 0) ? (lbl_80560500) : (lbl_805604B4);
   t1 = (f32) sScreenHeight;
   f27 = lbl_805604FC * t1;
   t0 = (f32) sScreenWidth;

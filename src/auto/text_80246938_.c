@@ -1771,13 +1771,13 @@ extern void fn_8020A634(void);
     return 1;
 }
 #pragma scheduling on
-/* Initializes the object: clears the flag byte at +0x1C, records the current time at +0x18, and triggers action 1 or 2 depending on fn_802C9A58(). */
+/* Initializes the object: clears the flag byte at +0x1C, records the current time at +0x18, and triggers action 1 or 2 depending on isWidescreenMode(). */
 void fn_802490AC(void *obj) {
     unsigned char *objBytes = (unsigned char *)obj;
 
     *(objBytes + 0x1C) = 0;
     *(s32 *)((char *)obj + 0x18) = KERNEL_GetTimeMs();
-    if (fn_802C9A58() != 0) {
+    if (isWidescreenMode() != 0) {
         fn_80214A9C(1);
     } else {
         fn_80214A9C(2);

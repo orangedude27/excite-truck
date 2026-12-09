@@ -26,7 +26,7 @@ extern f64 cos(void);
 extern f64 sin(f32);
 extern void *lbl_803577E0[];
 extern u8 lbl_802FCBEC[], lbl_802FCBF8[], lbl_802FCBC8[];
-extern s32 fn_802C9A58(void);
+extern s32 isWidescreenMode(void);
 /* The race HUD ("RaceOverlay"): one object per screen, registered by
  * initLapInfoHud and cleared by destroyRaceOverlay. Its +0x50 is the "raceovr.val"
  * layout (createSaveObject) whose elements the lap readout looks up by name. */
@@ -179,7 +179,7 @@ extern "C" void *fn_80013E1C(s32 screen) {
         virtual void method0x8();              /* 0x8 */
         virtual void *findElement(void *name); /* 0xC fn_80148284: stricmp over the element list */
     };
-    if (fn_802C9A58() != 0) {
+    if (isWidescreenMode() != 0) {
         return ((RaceOvrLayout *)*(void **)((u8 *)sRaceOverlays[screen] + 0x50))->findElement(MSG_LAP_BODY_1_WS);
     } else {
         return ((RaceOvrLayout *)*(void **)((u8 *)sRaceOverlays[screen] + 0x50))->findElement(MSG_LAP_DENOMINATOR);

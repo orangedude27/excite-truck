@@ -6992,7 +6992,7 @@ extern "C" void fn_80223CC4(void *widget) {
     updateWidgetBindings(widget);
 }
 
-extern "C" s32 fn_802C9A58(s32, void *);
+extern "C" s32 isWidescreenMode(s32, void *);
 extern "C" f32 lbl_80563538;
 #pragma push
 #pragma scheduling invalid_target
@@ -7004,7 +7004,7 @@ extern "C" f32 lbl_80563538;
    (the caller's own when given, otherwise the descriptor's name at +0x40) and
    whether it loops, and clearing the movie handle and completion callback. */
 extern "C" void *MovieWidget_construct(void *widget, void *descriptor, s32 movieName, s32 unusedArg) {
-#define IsWidescreen    fn_802C9A58
+#define IsWidescreen    isWidescreenMode
 #define Screen_toCentre screenToCentered
 #define Screen_width    sScreenWidth
 #define Screen_height   sScreenHeight

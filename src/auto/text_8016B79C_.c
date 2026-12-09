@@ -17,7 +17,7 @@ extern "C" void fn_8014C72C(void *, const void *);
 extern "C" f32 fn_8014C8B4(f32, f32, f32, f32, f32);
 extern "C" void fn_8014C920(void *, void *);
 
-extern "C" s32 fn_802C9A58(void);
+extern "C" s32 isWidescreenMode(void);
 extern "C" char lbl_8055A264;
 extern "C" f32 lbl_805619B0,lbl_805619B4,lbl_805619C8,lbl_805619CC,lbl_805619D0,lbl_805619D4,lbl_805619D8,lbl_805619DC,lbl_805619E0,lbl_805619E4,lbl_805619E8,lbl_805619EC,lbl_805619F0,lbl_805619F4,lbl_805619F8,lbl_805619FC,lbl_80561A00,lbl_80561A04,lbl_80561A08;
 
@@ -2427,7 +2427,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         }
         fn_80147940(temp_r28, &sC0, base + 0x6CC, 0);
     }
-    if (fn_802C9A58() != 0) {
+    if (isWidescreenMode() != 0) {
         var_r21 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x6D8);
     } else {
         var_r21 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x6E8);

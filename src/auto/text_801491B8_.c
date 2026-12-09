@@ -2066,7 +2066,7 @@ extern void fn_801D0590(void *);
 extern void fn_801D0800(void *);
 extern void fn_80167834(void);
 extern void registerSceneObjects(void);
-extern s32 fn_802C9A58(void);
+extern s32 isWidescreenMode(void);
 extern s32 loadFontTexture(void *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -2138,7 +2138,7 @@ extern "C" void *createBetamaster(void) {
         betamasterInstance = obj;
         lbl_8055E238 = createSaveObject(strings + 0x424);
         lbl_8055E23C = createSaveObject(strings + 0x430);
-        lbl_8055E240 = createSaveObject(fn_802C9A58() == 0 ? strings + 0x458 : strings + 0x440);
+        lbl_8055E240 = createSaveObject(isWidescreenMode() == 0 ? strings + 0x458 : strings + 0x440);
         lbl_8055E244 = createSaveObject(strings + 0x46C);
         lbl_8055E248 = createSaveObject(strings + 0x478);
         obj[0x9E0] = 0;
@@ -6080,7 +6080,7 @@ void fn_8014F194(void *arg0) {
     temp_r0 = temp_r3 ^ 1;
     temp_r4 = temp_r0 >> 1;
     temp_r30 = (u32)(temp_r4 - (temp_r0 & temp_r3)) >> 0x1FU;
-    temp_r3_2 = fn_802C9A58();
+    temp_r3_2 = isWidescreenMode();
     var_ctr = 0x3C;
     var_r4 = &sp1DC;
     do {
