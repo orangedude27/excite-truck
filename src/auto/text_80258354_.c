@@ -334,7 +334,7 @@ void fn_8025878C(void *arg0, const char *arg1, int flags, int arg3, float x, flo
   ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), arg3);
 }
 #pragma opt_common_subs off
-void drawUIObjectPictureScaled(void *arg0, const char *arg1, int flags, int arg3, float x, float y, float scale)
+/* Find the named entry in the UI object manager's table (0x48-byte UIObjectEntry records, case-insensitive) and draw its art-set picture scaled by `scale`; flags 2/4 anchor x right/centre and 0x40/0x10 anchor y below/centre; colorIndex tints the quad. */ void drawUIObjectPictureScaled(void *mgr, const char *name, int flags, int colorIndex, float x, float y, float scale)
 {
   int index = 0;
   int offset = 0;
@@ -343,7 +343,7 @@ void drawUIObjectPictureScaled(void *arg0, const char *arg1, int flags, int arg3
   float s;
   goto check;
   loop:
-  result = stricmp((const char *) ((*((unsigned int *) (((char *) arg0) + 4))) + offset), arg1);
+  result = stricmp((const char *) ((*((unsigned int *) (((char *) mgr) + 4))) + offset), name);
   switch (((unsigned int) __cntlzw(result)) >> 5)
   {
     case 0:
@@ -354,7 +354,7 @@ void drawUIObjectPictureScaled(void *arg0, const char *arg1, int flags, int arg3
       goto found;
   }
   check:
-  if (index < (*((int *) (((char *) arg0) + 8))))
+  if (index < (*((int *) (((char *) mgr) + 8))))
   {
     goto loop;
   }
@@ -364,7 +364,7 @@ void drawUIObjectPictureScaled(void *arg0, const char *arg1, int flags, int arg3
   {
     return;
   }
-  index = (*((int *) (((char *) arg0) + 4))) + (index * 0x48);
+  index = (*((int *) (((char *) mgr) + 4))) + (index * 0x48);
   c = scale * getPictureWidth(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
   s = scale * getPictureHeight(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
   if (flags & 2)
@@ -383,7 +383,7 @@ void drawUIObjectPictureScaled(void *arg0, const char *arg1, int flags, int arg3
   {
     y += lbl_80563ACC * s;
   }
-  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), arg3);
+  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), colorIndex);
 }
 /* Look up a named entry in a 0x48-byte stride table and return its value via getPictureWidth, or 0.0f if not found. */
 float fn_80258A00(void *table, int name) {
