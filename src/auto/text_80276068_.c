@@ -382,7 +382,7 @@ check:
 
 #pragma pop
 __declspec(section ".data") extern unsigned char lbl_8049FEE0;
-extern char lbl_8055C638, lbl_8055C63C, lbl_8055C644;
+extern char lbl_8055C638, lbl_8055C63C, houseCameraName;
 extern void initCameraEntryFromConfig(void *, void *, int);
 extern int stricmp(const char *, const char *);
 extern char *strncpy(char *, const char *, unsigned int);
@@ -439,7 +439,7 @@ extern "C" void fn_80276ACC(void *camera, int defaultName) {
     lbl_8055F5A0 = i + 1;
     initCameraEntryFromConfig(entry, camera, i + 1);
     strncpy(entry->name, name, 0x10);
-    if (stricmp(name, &lbl_8055C644 /* "house" */) == 0) {
+    if (stricmp(name, &houseCameraName /* "house" */) == 0) {
         lbl_8055F59C = (int)entry;
         return;
     }
@@ -867,8 +867,8 @@ extern "C" int registerSpecialCameraNode(void *camera) {
         goto done;
     }
     name = ((NameGetter *)camera)->getName();
-    if (stricmp(name, &lbl_8055C644) == 0) {
-        fn_80276ACC(camera, (int)&lbl_8055C644);
+    if (stricmp(name, &houseCameraName) == 0) {
+        fn_80276ACC(camera, (int)&houseCameraName);
         goto done;
     }
     name = ((NameGetter *)camera)->getName();
@@ -943,7 +943,7 @@ void fn_80277828(void)
     lbl_8055F5A0 = i + 1;
     *(volatile unsigned char *)&entry->inUse = 1;
     entry->fov = *(volatile float *)&lbl_80564074;
-    strcpy(((struct CameraEntry *) lbl_8055F59C)->name, &lbl_8055C644);
+    strcpy(((struct CameraEntry *) lbl_8055F59C)->name, &houseCameraName);
   }
 }
 #pragma pop
