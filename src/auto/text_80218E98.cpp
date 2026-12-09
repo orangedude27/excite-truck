@@ -7478,17 +7478,17 @@ after_state_update:
 #define ACTION_PREV    0x126  // step to the previous entry of the list
 #define ACTION_NEXT    0x128  // step to the next entry of the list
 
-extern "C" s32 handleUiWidgetAction(void *widget, s32 action) {
+/* Handle one UI-widget action (confirm / prev / next), but only while the widget's tracked id is still valid. */ extern "C" s32 handleUiWidgetAction(void *widget, s32 action) {
     // One action of the widget, only while the tracking object it was given
     // still carries the id it tracks: confirm answers the dialog with the
     // widget's value, unless the confirm callback refuses it, and the two step
     // actions move the tracked entry of the list back or forward one.
-    s32 *tracking = *(s32 **)((u8 *)widget + 0x258);
+    s32 *trackedId = *(s32 **)((u8 *)widget + 0x258);
     s32 (*confirm)(s32);
-    if (tracking == 0) {
+    if (trackedId == 0) {
         return 0;
     }
-    if (*(s32 *)((u8 *)widget + 0x254) != *tracking) {
+    if (*(s32 *)((u8 *)widget + 0x254) != *trackedId) {
         return 0;
     }
     switch (action) {
