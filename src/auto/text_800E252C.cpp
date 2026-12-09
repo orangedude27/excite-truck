@@ -721,6 +721,7 @@ extern "C" void *fn_800E2D74(void *self, int deleteFlag) {
 
 #pragma push
 #pragma use_lmw_stmw off
+#pragma dont_inline off
 #pragma always_inline on
 static inline nw4hbm::ut::detail::LinkListNode *AxVoiceListNode(void *p)
 {
