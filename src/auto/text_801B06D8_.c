@@ -700,8 +700,10 @@ extern void cameraSetWantedSubject(s32, s32);
 extern s32 fn_8026A27C(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-/* Sets camera cameraIndex's wanted subject to the deity slot `offset` positions away in rank order; in replay mode the current subject index is cycled directly, otherwise it is mapped through the slot's rank node first. */ extern "C" /* Cycle the selected track index by an offset, using a remapped order table unless in a special mode. */
-void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
+/* Sets camera cameraIndex's wanted subject to the deity slot `offset` positions away
+ * in rank order; in replay mode the current subject index is cycled directly,
+ * otherwise it is mapped through the slot's rank node first. */
+extern "C" void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
     struct Dummy {
         virtual void d0();
         virtual void d1();
