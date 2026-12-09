@@ -10,7 +10,7 @@ typedef struct VTable_801E2084 { void *unk0; void *unk4; void *unk8; void *unkC;
 typedef struct Obj_801E2084 { VTable_801E2084 *vtable; } Obj_801E2084;
 /* A collision group: solidCount solid pointers in an array that starts at +0x14
    (the walkers below step a one-word cursor over it, so slot[5] is the first
-   solid); fn_801E1F8C pairs two groups up, fn_801E2084 hands one object to
+   solid); collideSolidGroups pairs two groups up, fn_801E2084 hands one object to
    every solid of a group. */
 struct SolidGroup {
     u8 pad_0[0x24];
@@ -43,7 +43,7 @@ void buildObstacleParamRegistry(int *, int);
 #pragma use_lmw_stmw off
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801E1F8C(void *group, void *other) {
+extern "C" void collideSolidGroups(void *group, void *other) {
     /* Broadphase pair test: hand every solid of `other` to every solid of
      * `group` (their collide method, vtable +0x10).  Two groups whose first
      * solid is of collision type 'r' are left alone -- that type does not
@@ -102,7 +102,7 @@ extern "C" void fn_801E1F8C(void *group, void *other) {
 #pragma cplusplus on
 /* Hand `object` to every solid of the collision group `group`: its solids are an
  * array at +0x14 with their count at +0x24, and each one's collide method
- * (vtable +0x10) is called with `object`.  The one-sided form of fn_801E1F8C,
+ * (vtable +0x10) is called with `object`.  The one-sided form of collideSolidGroups,
  * which hands every solid of one group to every solid of another. */
 extern "C" void fn_801E2084(void *object, void *group) {
     class Solid {
@@ -319,7 +319,7 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
                 while (node != 0) {
                     item = *node;
                     if ((p < item) || (((V15 *)item)->v15() == 0))
-                        fn_801E1F8C(p, item);
+                        collideSolidGroups(p, item);
                     node = *(void ***)((char *)node + 4);
                 }
             }
