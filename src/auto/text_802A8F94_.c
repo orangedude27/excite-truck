@@ -2,7 +2,7 @@
 #include "revolution/BTE/stack/btm/btm_int.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern u8 gZoneLiteActive;
-extern s32 lbl_8055CC58;
+extern s32 gZoneLiteTextureId;
 extern char lbl_804BD740[];
 typedef struct { s32 a, b, c; f32 d; } Unk804BD790;
 __declspec(section ".data") extern Unk804BD790 lbl_804BD790[2];
@@ -215,7 +215,7 @@ void initZoneLiteDisplay(void) {
         } while (i < 4U);
         fn_802A9090(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
         gZoneLiteForceSlot = 0;
-        lbl_8055CC58 = fn_802CAC28(lbl_80349D88, 0);
+        gZoneLiteTextureId = fn_802CAC28(lbl_80349D88, 0);
         fn_802A9574();
     }
 }
@@ -240,8 +240,8 @@ void fn_802A93A4(void) {
             i++;
             slot += 2;
         } while (i < 4);
-        releaseTextureRef(lbl_8055CC58);
-        lbl_8055CC58 = -2;
+        releaseTextureRef(gZoneLiteTextureId);
+        gZoneLiteTextureId = -2;
     }
 }
 #pragma scheduling on
@@ -329,5 +329,5 @@ void fn_802A95AC(u8 value) {
     gZoneLiteForceSlot = value;
 }
 extern u8 gZoneLiteActive;
-extern s32 lbl_8055CC58;
+extern s32 gZoneLiteTextureId;
 extern f32 lbl_80564978;
