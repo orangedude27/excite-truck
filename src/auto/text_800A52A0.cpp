@@ -353,7 +353,7 @@ extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
 extern "C" s32 readFatClusterSector(void *, void *, u32);
 extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
-extern "C" s32 fn_800B5618(void *, void *, u32, u16, s32);
+extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
 extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
 class Fn800C6610Dispatch { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(void *); };
@@ -5631,7 +5631,7 @@ keepGoing:
  * ------------------------------------------------------------------- */
 #define VFiPFCACHE_ClaimPage       vfClaimCachePage   /* a page of the volume's cache; -1: claimed for nobody */
 #define VFiPFCACHE_ReadPage        fn_800B5260   /* bytes of a volume's cached sector into memory */
-#define VFiPFCACHE_WritePage       fn_800B5618   /* memory into bytes of a volume's cached sector */
+#define VFiPFCACHE_WritePage       VFiPFFAT_WriteSectorToCache   /* memory into bytes of a volume's cached sector */
 
 #define VFiPFFAT_GetEntry12        fn_800AFBA8   /* FAT12: the 12-bit entry of a cluster */
 #define VFiPFFAT_GetEntry16        fn_800B00E8   /* FAT16: the 16-bit entry of a cluster */
@@ -6371,7 +6371,7 @@ extern s32 vfClaimCachePage(void *, s32, void **, s32 *);
 extern "C" s32 findFreeFatRun(void *, s32, s32, s32, u32 *, u32 *);
 extern "C" s32 VFiPFFAT_WriteClusterPage(void *, u32, u32, u32, s32, void *);
 extern "C" s32 VFiPFUpdateFSInfo(void *);
-extern s32 fn_800B5618(void *, s32, s32, s32, u16);
+extern s32 VFiPFFAT_WriteSectorToCache(void *, s32, s32, s32, u16);
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800ACDF8(void *, s32);
@@ -6382,7 +6382,7 @@ extern "C" s32 fn_800ACDF8(void *, s32);
 extern "C" s32 findFreeFatRun(void *, s32, s32, s32, u32 *, u32 *);
 extern "C" s32 VFiPFFAT_WriteClusterPage(void *, u32, u32, u32, s32, void *);
 extern "C" s32 VFiPFUpdateFSInfo(void *);
-extern s32 fn_800B5618(void *, s32, s32, s32, u16);
+extern s32 VFiPFFAT_WriteSectorToCache(void *, s32, s32, s32, u16);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma pop
@@ -6518,7 +6518,7 @@ extern "C" s32 fn_800ADA24(void *arg0, s32 arg1, u32 arg2, u32 *arg3, u32 *arg4,
     arg0 = *(void **)((u8 *)arg2 + 0x18);
     savedResult = 0;
     for (cluster = 0; (u16)cluster < *(u8 *)((u8 *)context + 0x22); cluster++) {
-        result = fn_800B5618(context, *(void **)((u8 *)arg2 + 8),
+        result = VFiPFFAT_WriteSectorToCache(context, *(void **)((u8 *)arg2 + 8),
                              (u32)arg0, 0, *(u16 *)context);
         if (result != 0 && savedResult == 0) savedResult = result;
         arg0 = (u8 *)arg0 + *(s32 *)((u8 *)context + 0xC);
@@ -7546,9 +7546,9 @@ retryCheck:
  * sector back to every FAT copy of the volume while preserving the neighbouring
  * nibble or byte. Returns the first write error, or 0 on success. */
 extern "C" s32 VFiPF_setFatEntry12(void *volume, s32 clusterIndex, s32 entryValue) {
-    extern s32 fn_800B5618(void *, void *, u32, u16, s32);
+    extern s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 #define readFatSector  fn_800B5260
-#define writeFatSector fn_800B5618
+#define writeFatSector VFiPFFAT_WriteSectorToCache
     u32 byteOffsetInPage;
     u8 *fat = (u8 *)volume;
     u8 sectorBytes[2];
@@ -7601,7 +7601,7 @@ extern "C" s32 VFiPF_setFatEntry12(void *volume, s32 clusterIndex, s32 entryValu
 /* Write a 12-bit FAT entry for a cluster into the cached FAT page, reloading/flushing sectors as needed. */
 extern "C" s32 VFiPFFAT_SetEntry12Page(void *fatCtx, s32 clusterNum, u32 newValue, void *fatPage) {
     extern s32 fn_800B5260(void *, void *, u32, u32, s32);
-    extern s32 fn_800B5618(void *, void *, u32, u32, s32);
+    extern s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u32, s32);
     s32 entryByteOffset = (clusterNum + (clusterNum >> 1)) & 0xFFFF;
     u32 fatSector = (*(u32 *)((char *)fatCtx + 0x28) + (entryByteOffset >> *(u8 *)((char *)fatCtx + 0x20))) & 0xFFFF;
     u16 byteOffsetInPage = entryByteOffset & (*(u16 *)fatCtx - 1);
@@ -7612,7 +7612,7 @@ extern "C" s32 VFiPFFAT_SetEntry12Page(void *fatCtx, s32 clusterNum, u32 newValu
 
     if (*(u32 *)((char *)fatPage + 0x18) != fatSector) {
         for (fatCopyIndex = 0; (s32)fatCopyIndex < *(u8 *)((char *)fatCtx + 0x22); fatCopyIndex++) {
-            s32 writeStatus = fn_800B5618(fatCtx, *(void **)((char *)fatPage + 8),
+            s32 writeStatus = VFiPFFAT_WriteSectorToCache(fatCtx, *(void **)((char *)fatPage + 8),
                 *(u32 *)((char *)fatPage + 0x18) + (s32)fatCopyIndex * *(s32 *)((char *)fatCtx + 0xC),
                 0, *(u16 *)fatCtx);
             if (writeStatus != 0 && firstError == 0) firstError = writeStatus;
@@ -7626,7 +7626,7 @@ extern "C" s32 VFiPFFAT_SetEntry12Page(void *fatCtx, s32 clusterNum, u32 newValu
             (*(u8 *)((u8 *)*(s32 *)((char *)fatPage + 8) + byteOffsetInPage) & 0xF) | ((newValue & 0xF) << 4);
         if ((u32)byteOffsetInPage == (u32)*(u16 *)fatCtx - 1) {
             for (fatCopyIndex = 0; (s32)fatCopyIndex < *(u8 *)((char *)fatCtx + 0x22); fatCopyIndex++) {
-                s32 writeStatus = fn_800B5618(fatCtx, *(void **)((char *)fatPage + 8),
+                s32 writeStatus = VFiPFFAT_WriteSectorToCache(fatCtx, *(void **)((char *)fatPage + 8),
                     *(u32 *)((char *)fatPage + 0x18) + fatCopyIndex * *(s32 *)((char *)fatCtx + 0xC),
                     0, *(u16 *)fatCtx);
                 if (writeStatus != 0 && firstError == 0) firstError = writeStatus;
@@ -7644,7 +7644,7 @@ extern "C" s32 VFiPFFAT_SetEntry12Page(void *fatCtx, s32 clusterNum, u32 newValu
         *(u8 *)((u8 *)*(s32 *)((char *)fatPage + 8) + byteOffsetInPage) = (u8)newValue;
         if ((u32)byteOffsetInPage == (u32)*(u16 *)fatCtx - 1) {
             for (fatCopyIndex = 0; (s32)fatCopyIndex < *(u8 *)((char *)fatCtx + 0x22); fatCopyIndex++) {
-                s32 writeStatus = fn_800B5618(fatCtx, *(void **)((char *)fatPage + 8),
+                s32 writeStatus = VFiPFFAT_WriteSectorToCache(fatCtx, *(void **)((char *)fatPage + 8),
                     *(u32 *)((char *)fatPage + 0x18) + (s32)fatCopyIndex * *(s32 *)((char *)fatCtx + 0xC),
                     0, *(u16 *)fatCtx);
                 if (writeStatus != 0 && firstError == 0) firstError = writeStatus;
@@ -7688,7 +7688,7 @@ retry:
         if(*(u32*)(pg+0x18)!=sector) {
             if(*(u16*)(pg+2)==1) {
                 for(status=0;(u16)status<*(u8*)(ctx+0x22);status++)
-                    fn_800B5618(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+(u16)status**(u32*)(ctx+0xc),0,*(u16*)ctx);
+                    VFiPFFAT_WriteSectorToCache(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+(u16)status**(u32*)(ctx+0xc),0,*(u16*)ctx);
             }
             status=fn_800B5260(arg0,*(void**)(pg+8),sector,0,*(u16*)ctx);
             if(status) goto retry;
@@ -7701,7 +7701,7 @@ retry:
             if(*(u16*)(pg+2)==1) {
                 u16 i;
                 for(i=0;i<*(u8*)(ctx+0x22);i++)
-                    fn_800B5618(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+i**(u32*)(ctx+0xc),0,*(u16*)ctx);
+                    VFiPFFAT_WriteSectorToCache(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+i**(u32*)(ctx+0xc),0,*(u16*)ctx);
             }
             status=fn_800B5260(arg0,*(void**)(pg+8),sector+1,0,*(u16*)ctx);
             if(status) goto retry;
@@ -7767,7 +7767,7 @@ retryCheck:
 #pragma push
 #pragma scheduling invalid_target
 extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
-    extern s32 fn_800B5618(void *, void *, u16, u16, s32);
+    extern s32 VFiPFFAT_WriteSectorToCache(void *, void *, u16, u16, s32);
     u16 sp8;
     u16 bits = *(u16 *)arg0;
     u32 offset = arg1 << 1;
@@ -7782,7 +7782,7 @@ extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
     result = 0;
     i = 0;
     while (i < *((u8 *)arg0 + 0x22)) {
-        s32 status = fn_800B5618(arg0, &sp8, index, sector, 2);
+        s32 status = VFiPFFAT_WriteSectorToCache(arg0, &sp8, index, sector, 2);
         if (status != 0 && result == 0)
             result = status;
         i++;
@@ -7793,7 +7793,7 @@ extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
 #pragma scheduling on
 #pragma pop
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
-extern "C" s32 fn_800B5618(void *, void *, u32, u16, s32);
+extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 setFatEntry16(void *cache, s32 sampleIndex, u16 value, void *state, s32 arg4) {
     u8 *obj = (u8 *)cache;
     u8 *ctx = (u8 *)state;
@@ -7809,7 +7809,7 @@ extern "C" s32 setFatEntry16(void *cache, s32 sampleIndex, u16 value, void *stat
        loading the target block when needed; preserves the first nonzero error. */
     if (*(u32 *)(ctx + 0x18) != block) {
         for (i = 0; i < obj[0x22]; i++) {
-            s32 r = fn_800B5618(cache, (void *)*bufferHandle,
+            s32 r = VFiPFFAT_WriteSectorToCache(cache, (void *)*bufferHandle,
                 *(u32 *)(ctx + 0x18) + i * *(u32 *)(obj + 0xC),
                 0, *(u16 *)obj);
             if (r != 0 && savedError == 0)
@@ -7846,7 +7846,7 @@ extern "C" s32 fn_800B00E8(void *arg0, s32 arg1, u32 *arg2, void *arg3) {
         if (*(u16 *)((u8 *)descriptor + 2) == 1) {
             u16 i;
             for (i = 0; i < *(u8 *)((u8 *)object + 0x22); i++) {
-                fn_800B5618(object, *(void **)((u8 *)descriptor + 8),
+                VFiPFFAT_WriteSectorToCache(object, *(void **)((u8 *)descriptor + 8),
                             *(u32 *)((u8 *)descriptor + 0x18) +
                                 i * *(u32 *)((u8 *)object + 0xC),
                             0, *(u16 *)object);
@@ -7988,7 +7988,7 @@ extern "C" s32 VFiPFFAT_SetEntry32Page(void *arg0, u32 arg1, u32 arg2, void *arg
     u16 i;
     for (i = 0; i < obj[0x22]; i++)
     {
-      s32 r = fn_800B5618(arg0, *((void **) (ctx + 8)), (*((u32 *) (ctx + 0x18))) + (i * (*((u32 *) (obj + 0xC)))), 0, *((u16 *) obj));
+      s32 r = VFiPFFAT_WriteSectorToCache(arg0, *((void **) (ctx + 8)), (*((u32 *) (ctx + 0x18))) + (i * (*((u32 *) (obj + 0xC)))), 0, *((u16 *) obj));
       if (r && (!saved))
       {
         saved = r;
@@ -9753,7 +9753,7 @@ extern "C" s32 mountDriveByLetter(s8);
 s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
 extern "C" s32 fn_800B3754(s32, s32 *, s32);
 extern "C" s32 fn_800AF574(void *);
-extern "C" s32 fn_800B5618(void *, void *, u32, u16, s32);
+extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 fn_800B317C(s32 name, s32 pattern) {
 extern s32 fn_800B3754(s32, s32 *, s32);
 // Match a directory entry's short filename against a search pattern via
@@ -11096,7 +11096,7 @@ extern "C" s32 readVolumeData(void *vol, u8 *dest, u32 sector, u32 offset, u32 l
     return 0;
 }
 
-/* Write `length` bytes from `src` into the cached page for `sector` of `volume` at byte offset `offset`; returns 0 on success or an error code. */ extern "C" s32 fn_800B5618(void *volume, void *src, u32 sector, u16 offset, s32 length) {
+/* Write `length` bytes from `src` into the cached page for `sector` of `volume` at byte offset `offset`; returns 0 on success or an error code. */ extern "C" s32 VFiPFFAT_WriteSectorToCache(void *volume, void *src, u32 sector, u16 offset, s32 length) {
     /* Write `arg4` bytes from `arg1` into the cached page for sector `arg2` of volume `arg0` at byte offset `arg3`. */
     VFiPFCACHEPage *page;
     u16 sectorSize;
