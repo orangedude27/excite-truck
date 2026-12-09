@@ -16,7 +16,7 @@ extern char lbl_804888B8[];
 extern char lbl_8055B418;
 extern char lbl_8055B420;
 extern float lbl_805630A4;
-extern int lbl_8055B414, lbl_8055ECDC;
+extern int lbl_8055B414, gModpoolNearestIndex;
 extern int lbl_8055ECC0; /* number of entries in the modpool position table */
 extern int lbl_8055ECC4; /* base pointer of the 16-byte modpool position table (Vec + slot id) */
 #define gModpoolCount lbl_8055ECC0
@@ -214,7 +214,7 @@ void fn_802023D4(void) {
     position_defaults[1] = lbl_805630A4;
     position_defaults[2] = lbl_805630A4;
     sRequestedPosPending = 0;
-    lbl_8055ECDC = -1;
+    gModpoolNearestIndex = -1;
     flags[0] = -1;
     flags[1] = -1;
     flags[2] = -1;
@@ -349,7 +349,7 @@ void fn_80202718(int arg0) {
     fn_8020268C();
 }
 #pragma scheduling on
-extern int lbl_8055ECDC;
+extern int gModpoolNearestIndex;
 extern int fn_802023E4(void);
 extern int fn_80202218(void);
 extern void *fn_802023C8(void);
@@ -368,11 +368,11 @@ void refreshModPoolAroundRequestedPos(void) {
 
     if (lbl_8055ECC0 <= 0)
         return;
-    lbl_8055ECDC = -1;
+    gModpoolNearestIndex = -1;
     if (sRequestedPosPending != 0) {
         requestedPos = *(Vec *)fn_802023C8();
         nearestIndex = fn_802022E4(&requestedPos);
-        lbl_8055ECDC = nearestIndex;
+        gModpoolNearestIndex = nearestIndex;
         baseIndex = fn_80202218();
         iterIndex = 0;
         goto test;
