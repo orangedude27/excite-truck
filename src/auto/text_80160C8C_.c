@@ -857,14 +857,15 @@ extern "C" void releaseArtSet(int);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void teardownUiResources(void) {
-    /* Teardown counterpart to setupUiResources: release global resource handles,
-     * destroy the two UI screen objects, then call teardown() on each item in
-     * the global item list (sItemRegistry: items pointer at +0, count at +4). */
-    class UIScreen {
+    /* Teardown counterpart to setupUiResources: release the registered UI
+     * textures and art set, destroy the two UI screen objects, then call
+     * teardown() on every item of the global item list (sItemRegistry holds the
+     * item pointer array at +0 and its count at +4). */
+    class UiScreen {
     public:
         virtual void destroy(s32 shouldFree);
     };
-    class ManagedItem {
+    class UiItem {
     public:
         virtual void v0();
         virtual void v1();
@@ -872,10 +873,10 @@ extern "C" void teardownUiResources(void) {
         virtual void setup();
         virtual void teardown();
     };
-    s32 itemOffset;
-    s32 itemIndex;
-    s32 *itemCountPtr;
-    void *itemPtr;
+    s32 offset;
+    s32 index;
+    s32 *count;
+    void *item;
 
     releaseTextureRef(sTextureBarTop);
     releaseTextureRef(sTextureBarBot);
@@ -885,20 +886,20 @@ extern "C" void teardownUiResources(void) {
     releaseArtSet(sUiArtSet);
 
     if (sUiManager != 0 && sUiManager != 0) {
-        ((UIScreen *)sUiManager)->destroy(1);
+        ((UiScreen *)sUiManager)->destroy(1);
     }
     if (sValueScreen != 0 && sValueScreen != 0) {
-        ((UIScreen *)sValueScreen)->destroy(1);
+        ((UiScreen *)sValueScreen)->destroy(1);
     }
 
-    itemCountPtr = (s32 *)(sItemRegistry + 4);
-    itemIndex = 0;
-    itemOffset = 0;
-    while (itemIndex < *itemCountPtr) {
-        itemPtr = *(void **)(*(s32 *)sItemRegistry + itemOffset);
-        ((ManagedItem *)itemPtr)->teardown();
-        itemOffset += 4;
-        itemIndex++;
+    count = (s32 *)(sItemRegistry + 4);
+    index = 0;
+    offset = 0;
+    while (index < *count) {
+        item = *(void **)(*(s32 *)sItemRegistry + offset);
+        ((UiItem *)item)->teardown();
+        offset += 4;
+        index++;
     }
 }
 
