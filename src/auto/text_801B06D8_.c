@@ -159,7 +159,7 @@ extern f32 s_floatEpsilon;
 extern s32 raycastGroundDown(f32 *, f32 *, s32, s32, s32, f32);
 extern void fn_801B8040(void *, void *, f32);
 extern f32 lbl_805625C8, lbl_805625CC, lbl_805625D0, lbl_805625D4, lbl_805625D8;
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void fn_801B07B4(void *arg0, void *arg1) {
     volatile s32 sp20;
     f32 sp1C;
