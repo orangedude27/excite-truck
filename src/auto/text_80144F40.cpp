@@ -321,7 +321,7 @@ extern "C" float fn_801452E0(void *propertySource, const char *propertyName) {
 #pragma pop
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_80145368(void *outEntry, void *propertySource) {
+extern "C" void initBasicTextEntry(void *outEntry, void *propertySource) {
     /* Initializes a basic on-screen text entry (id, x, y, justification) from property keys. */
     class Obj {
     public:
@@ -362,11 +362,11 @@ extern "C" __declspec(section ".sdata") char lbl_80559DFC[];
 extern "C" __declspec(section ".sdata") char lbl_80559E04[];
 extern "C" __declspec(section ".sdata") char lbl_80559E0C[];
 extern "C" char lbl_8032CEC8[];
-/* Initializes a textured/text entry from property keys: base fields via fn_80145368, width/height via virtual getter (slot 0x24), and UV bounds via fn_801452E0. */
+/* Initializes a textured/text entry from property keys: base fields via initBasicTextEntry, width/height via virtual getter (slot 0x24), and UV bounds via fn_801452E0. */
 extern "C" void fn_80145438(void *outEntry, void *propertySource) {
     class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual f32 f7(const char *); };
     V *obj = (V *)propertySource;
-    fn_80145368(outEntry, propertySource);
+    initBasicTextEntry(outEntry, propertySource);
     *(f32 *)((u8 *)outEntry + 0x10) = obj->f7((const char *)&lbl_80559DE0); /* "wid" */
     *(f32 *)((u8 *)outEntry + 0x14) = obj->f7((const char *)&lbl_80559DE4); /* "hit" */
     *(f32 *)((u8 *)outEntry + 0x18) = fn_801452E0(propertySource, (const char *)&lbl_80559DE8); /* "u0" */
@@ -405,7 +405,7 @@ struct TextSizeEntry80145538 {
 };
 
 /* Fills one on-screen text entry from a level's property set: the common
-   id/x/y/justification fields by fn_80145368, then the "wid"/"hit" pixel size
+   id/x/y/justification fields by initBasicTextEntry, then the "wid"/"hit" pixel size
    and the "#rrggbb" "color" that fn_801454E8 parses as an integer. */
 extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) {
     class PropertySet {
@@ -420,7 +420,7 @@ extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) 
         virtual f32 getFloat(const char *); /* vtable slot 0x24: float property */
     };
     PropertySet *props = (PropertySet *)propertySource;
-    fn_80145368(entry, propertySource);
+    initBasicTextEntry(entry, propertySource);
     entry->width = props->getFloat((const char *)&lbl_80559DE0);  /* "wid" */
     entry->height = props->getFloat((const char *)&lbl_80559DE4); /* "hit" */
     entry->color = fn_801454E8(propertySource, lbl_80559DFC);     /* "color" */
@@ -443,7 +443,7 @@ extern "C" void fn_801455B8(void *entry, void *propertySource) {
     };
     char *const baseline = lbl_8032CEC8;
     PropertySet *props = (PropertySet *)propertySource;
-    fn_80145368(entry, propertySource);
+    initBasicTextEntry(entry, propertySource);
     *(s32 *)((u8 *)entry + 0x14) = fn_80144F40(props->getString(lbl_80559E04), baseline + 0x10);
     *(f32 *)((u8 *)entry + 0x10) = props->getFloat(lbl_80559E0C);
     *(s32 *)((u8 *)entry + 0x18) = fn_801454E8(propertySource, lbl_80559DFC);
@@ -635,7 +635,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
 #pragma processor reset
 
 // One line of the game's on-screen text, as read from the level's text data
-// (see fn_80145368 / fn_801455B8, which fill it from the "name", "x", "y",
+// (see initBasicTextEntry / fn_801455B8, which fill it from the "name", "x", "y",
 // "elem_just", ... keys) and drawn by the fn_80145B50..fn_80145CF4 printers.
 struct TextEntry80145C08 {
     s32 id;            /* +0x00 "name" */
