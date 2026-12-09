@@ -2562,7 +2562,7 @@ void fn_8018A174(void *truck) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8018A180(void *arg0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11) {
+extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11) {
     class Driver {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -3696,7 +3696,7 @@ void updateVehicleScale(void *arg0, float newScale) {
         *(float *)(p + 0x3D0) = scale * *(float *)(p + 0x508);
         *(float *)(p + 0x3F4) = scale * *(float *)(p + 0x52C);
         *(float *)(p + 0x418) = scale * *(float *)(p + 0x550);
-        ((void (*)(void *))fn_8018A180)(arg0);
+        ((void (*)(void *))applyVehicleTuning)(arg0);
     }
 }
 #pragma pop

@@ -92,7 +92,7 @@ void fn_801DDF0C(void)
     sp8 = lbl_803394A4;
     lbl_8055E9C8 = (void *) (value & 0xFFu);
     lbl_8055E9C4 = 0;
-    fn_8018A2C0(&sp8);
+    CarPhysics_registerTunables(value, &sp8);
     thr = lbl_80562BC4;
     off = lbl_80562BC0;
     entry = (u8 *) lbl_80486F30;
@@ -370,7 +370,7 @@ __repair_literal = 0;
 #pragma cplusplus reset
 #pragma pop
 #pragma scheduling invalid_target
-extern void fn_8018A180(s32);
+extern void applyVehicleTuning(s32);
 /* The garage overlay's key handler.  The four arrow keys drive the list of
  * tunable parameters fn_801DDF0C gathered for the vehicle being edited: up and
  * down move the selected row (row -1 is the header above the list), left and
@@ -427,7 +427,7 @@ extern void fn_8018A180(s32);
                 *value = (limit > x) ? limit : x;
             }
             fn_801DDFE8((void *)fn_801DDEAC());
-            fn_8018A180(vehicle);
+            applyVehicleTuning(vehicle);
         }
         break;
     case KEY_RESET:
@@ -439,7 +439,7 @@ extern void fn_8018A180(s32);
                 *entry->value = entry->defaultVal;
                 entry++;
             }
-            fn_8018A180(vehicle);
+            applyVehicleTuning(vehicle);
             editRow = (void *)0;
         }
         break;
