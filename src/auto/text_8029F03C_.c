@@ -39,7 +39,7 @@ typedef struct EffectEventParams {
 } EffectEventParams;
 #define Unk802A0794Params EffectEventParams
 extern void fn_802A0794(void *);
-extern void fn_802A042C(void *, Unk802A0794Params *);
+extern void fn_802A042C(void *, EffectEventParams *);
 extern void emitEffectParticles(void *, Unk802A0794Params *);
 extern void spawnEffectObject(void *, Unk802A0794Params *);
 extern void Abend_Log(const char *, ...);
