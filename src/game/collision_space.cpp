@@ -23,7 +23,7 @@ extern "C" void* __dt__14CollisionSpaceFv(CollisionSpace* this_,
                                           s32 deleteFlag) {
     if (this_) {
         this_->vtable = (void*)&lbl_802FDC98;
-        fn_802CAC54(this_->field_4);
+        fn_802CAC54_orphan(this_->field_4);
 
         if (deleteFlag > 0) {
             fn_80128668(this_);
