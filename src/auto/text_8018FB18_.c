@@ -243,7 +243,7 @@ extern void fn_8018FC38(void);
 extern void fn_801B664C(void);
 extern s32 fn_801B6668();
 extern u8 lbl_80333018[];
-extern void* lbl_804349A0[];
+extern void* hybridInstances[];
 extern f32 lbl_8055A468, lbl_8055A46C;
 extern s32 hybridCount;
 extern u8 lbl_8055E520, lbl_8055E523;
@@ -260,7 +260,7 @@ void* createHybrid(void* arg0, s32 arg1, s32 arg2) {
 
     *(void**)arg0 = lbl_80333018;
     if (hybridCount == 0) ((void (*)(void))fn_8018FC38)();
-    lbl_804349A0[hybridCount++] = arg0;
+    hybridInstances[hybridCount++] = arg0;
     ((u8*)arg0)[0x38] = 1;
     lbl_8055E520 = (u8)zeroInit;
     lbl_8055E523 = (u8)zeroInit;
@@ -1086,7 +1086,7 @@ int fn_80190E00(void *obj) { return ((int *)obj)[2]; }
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void fn_80190E08(void) {
-    /* Call virtual method 16 (vtable offset 0x48) on each registered object in lbl_804349A0. */
+    /* Call virtual method 16 (vtable offset 0x48) on each registered object in hybridInstances. */
     class Dummy_80190E08 {
     public:
         virtual void m0();
@@ -1109,7 +1109,7 @@ extern "C" void fn_80190E08(void) {
     };
     int index;
     for (index = 0; index < hybridCount; index++) {
-        Dummy_80190E08 *object = (Dummy_80190E08 *)lbl_804349A0[index];
+        Dummy_80190E08 *object = (Dummy_80190E08 *)hybridInstances[index];
         object->m16();
     }
 }
@@ -1117,7 +1117,7 @@ extern "C" void fn_80190E08(void) {
 #pragma dont_inline reset
 
 /* Thunk: forwards to fn_80190E08, which calls virtual method m16 on every
- * object registered in the listener list at lbl_804349A0. */
+ * object registered in the listener list at hybridInstances. */
 void fn_80190E6C(void) {
     fn_80190E08();
 }
