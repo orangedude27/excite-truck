@@ -19,7 +19,7 @@ void fn_802C1A08(void);
 extern void freeNewArrayBlock(int);
 extern void fn_801D05B4(void *);
 extern void fn_801D0824(void *);
-extern void fn_802C1180(void *);
+extern void returnTreeHitPose(void *);
 extern int Abend_Panic(const char *);
 extern char lbl_8034AED0[];
 #pragma cplusplus on
@@ -60,7 +60,7 @@ struct TreeObject {
 
 struct TreeHitRecord {
     int treeIndex;     /* 0x00 the tree this hit is waiting for */
-    struct TreeObject *tree; /* 0x04 0 once fn_802C1180 gave the pose back */
+    struct TreeObject *tree; /* 0x04 0 once returnTreeHitPose gave the pose back */
     f32 matrix[9];     /* 0x08 the pose to give it */
     f32 pos[3];        /* 0x2C */
     f32 axis[3];       /* 0x38 the axis it is being swung about */
@@ -91,7 +91,7 @@ void *fn_802C110C(int treeIndex) {
 #undef sTreeClassNotFoundFmt
 }
 #pragma scheduling on
-void fn_802C1180(void *node) {
+void returnTreeHitPose(void *node) {
     /* Copy this node's cached data to its target node, update the target table entry, and clear the link. */
     struct Pair { int a; int b; };
     int *src = (int *)node;
@@ -119,7 +119,7 @@ void *fn_802C120C(void) {
     slotIndex = lbl_8055FB34;
     record = (char *)&gTreeHitRecords + slotIndex * 0x48;
     lbl_8055FB34 = (slotIndex + 1) % 8;
-    fn_802C1180(record);
+    returnTreeHitPose(record);
     return record;
 }
 /* Start the tree-hit subsystem for a new level: arena handle block, treehittree list, dispatch registration, 16 class slots and 8 hit records cleared. */ void initTreeHit(void) {
@@ -451,7 +451,7 @@ extern "C" void updateTreeHitSwings(float time)
   /* Tree-hit swing: store `time` as the hit time, then walk the 8 queued
    * TreeHitRecords. While a hit is young (lower <= age < upper) it swings the
    * tree about its hit axis by a damped, sine-shaped angle; once it ages out
-   * the cached pose is handed back to the tree (fn_802C1180). */
+   * the cached pose is handed back to the tree (returnTreeHitPose). */
   register f32 scale;
   register f32 baseAmplitude;
   register f32 decaySlope;
@@ -495,7 +495,7 @@ extern "C" void updateTreeHitSwings(float time)
       }
       else
       {
-        fn_802C1180(hit);
+        returnTreeHitPose(hit);
       }
     }
     hitIndex = hitIndex + 1;
@@ -527,7 +527,7 @@ void updateTreeHits(void) {
     char *pendingNode = (char *)&gTreeHitRecords;
     int slot = 0;
     do {
-        fn_802C1180(pendingNode);
+        returnTreeHitPose(pendingNode);
         slot++;
         pendingNode += 0x48;
     } while (slot < 8);
@@ -568,7 +568,7 @@ void fn_802C1A08(void) {}
  *               the index in the tree list, which is what the level objects
  *               report when something hits them
  * gTreeHitRecords  the eight queued hits (ring, next slot lbl_8055FB34); fn_802C1C34
- *               queues one, fn_802C1180 hands its pose back to the tree and
+ *               queues one, returnTreeHitPose hands its pose back to the tree and
  *               updateTreeHitSwings swings the tree about the hit axis (time lbl_8055FB38)
  * lbl_80564E50 / lbl_80564E54  0.0f / 1.0f
  * lbl_80564E70  -2000.0f: a tree whose Y is under it has been cut
@@ -597,7 +597,7 @@ struct TreeObject {
 
 struct TreeHitRecord {
     int treeIndex;     /* 0x00 the tree this hit is waiting for */
-    struct TreeObject *tree; /* 0x04 0 once fn_802C1180 gave the pose back */
+    struct TreeObject *tree; /* 0x04 0 once returnTreeHitPose gave the pose back */
     f32 matrix[9];     /* 0x08 the pose to give it */
     f32 pos[3];        /* 0x2C */
     f32 axis[3];       /* 0x38 the axis it is being swung about */
@@ -657,7 +657,7 @@ extern void fn_801796EC(int, void *, int);
         hitIndex = ((Dispatch *)hit)->getTreeHandle() - lbl_8055CFA0;
         if (((struct TreeHitRecord *)base)->tree != 0 &&
             ((struct TreeHitRecord *)base)->treeIndex == hitIndex)
-            fn_802C1180(base);
+            returnTreeHitPose(base);
     }
     treeIndex = ((Dispatch *)hit)->getTreeHandle() - lbl_8055CFA0;
     if (treeIndex < 0)
