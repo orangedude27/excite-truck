@@ -37,7 +37,6 @@ typedef struct EffectEventParams {
     short unk_0x18;
     int unk_0x1C;
 } EffectEventParams;
-#define Unk802A0794Params EffectEventParams
 extern void fn_802A0794(void *);
 extern void fn_802A042C(void *, EffectEventParams *);
 extern void emitEffectParticles(void *, EffectEventParams *);
