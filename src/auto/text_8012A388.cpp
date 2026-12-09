@@ -69,7 +69,7 @@ extern "C" s8 lbl_8055DFF8;
 extern "C" u8 lbl_805599B8;
 extern "C" const char lbl_8032AE9C[];
 extern "C" void queueAndWaitForResourceSet(s32);
-extern "C" void fn_8012DBD0(void);
+extern "C" void initResTocManager(void);
 extern "C" s32 lbl_8055DFFC;
 extern "C" const char lbl_8032AE60[];
 extern "C" const char lbl_8032A8E8[];
@@ -1412,7 +1412,7 @@ extern "C" s32 fn_8012BE90(void) {
     if (allocatedObject)
         queueAndWaitForResourceSet((s32)lbl_8032AE9C);
     lbl_8055DFFC = (s32)allocatedObject;
-    fn_8012DBD0();
+    initResTocManager();
     return 1;
 }
 #pragma scheduling on
@@ -2302,7 +2302,7 @@ extern "C" void fn_8012D8A8(s32 arg0) {
 
 // --- res: mounted resource sets and their on-disc "ETOC" tables -------------
 //
-// gResTocManager is the external-TOC manager built by fn_8012DBD0 (0xA24 bytes):
+// gResTocManager is the external-TOC manager built by initResTocManager (0xA24 bytes):
 // a pool of 0x20 mount nodes at +0x8 and the list of mounted sets at +0xA18.
 // Every mounted set has a "<set>.toc" resource whose data is an ETOC block: a
 // ResTocHeader followed by entryCount ResTocEntry records (fn_8012A388 knows an
@@ -2455,7 +2455,7 @@ mount_test:
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8012DBD0(void) {
+extern "C" void initResTocManager(void) {
     /* Allocate and initialize the async set queue/effect object when enabled, then register it. */
     void *queue;
     s32 index;
@@ -2518,7 +2518,7 @@ namespace nw4r { namespace ef {
 // Effect: the game's effect object.  Its vtable is lbl_8032ACB0 (+0x8 the
 // deleting destructor __dt__Q34nw4r2ef6EffectFv, +0xC fn_8012F06C,
 // +0x18 fn_8012DCC0); the one instance, gResTocManager, is the 0xA24-byte
-// "AsyncSetQ" queue fn_8012DBD0 allocates and fn_8012DD00 deletes.
+// "AsyncSetQ" queue initResTocManager allocates and fn_8012DD00 deletes.
 class Effect {
 public:
     virtual ~Effect();
@@ -2550,7 +2550,7 @@ extern "C" void fn_8012DD00(void) {
 
 extern "C" void *__dt__Q34nw4r2ef6EffectFv(nw4r::ef::Effect *effect, s32 deleteFlag) {
     /* nw4r::ef::Effect::~Effect(): the deleting destructor CodeWarrior emits for
-     * the class declared above (the "AsyncSetQ" effect object fn_8012DBD0 builds).
+     * the class declared above (the "AsyncSetQ" effect object initResTocManager builds).
      * Restores the vtable pointer, drops the object's record from the effect
      * registry and frees it when the hidden delete flag is set. */
     if (effect) {
