@@ -1350,16 +1350,16 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
 extern void fn_8022C8B98(void);
 extern s32 gCurrentDrawColor;
 extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
-extern void fn_80233600(u8 *, s32, s32, s32, f32, f32, f32);
+extern void drawText(u8 *, s32, s32, s32, f32, f32, f32);
 /* Draw text at (x, y) using the given font, with no picture, default color, and no extra offset. */
 void fn_802335F0(u8 *text, s32 font, f32 x, f32 y) {
-    fn_80233600(text, font, -1, 9, x, y, lbl_8056368C);
+    drawText(text, font, -1, 9, x, y, lbl_8056368C);
 }
 
 #pragma push
 #pragma dont_inline on
 /* Draw text at (x, y) with default vertical scale, alpha, and no extra offset when the string is non-empty. */
-void fn_80233600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2) {
+void drawText(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2) {
     #pragma scheduling invalid_target
     s32 sp8;
 
@@ -1372,14 +1372,14 @@ void fn_80233600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f
 #pragma pop
 
 void fn_802336AC(s32 arg0, s32 arg1, s32 arg2, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
-    /* Format a string with printf-style arguments, then draw it via fn_80233600. */
+    /* Format a string with printf-style arguments, then draw it via drawText. */
     #pragma scheduling invalid_target
     char buffer[0x78];
     va_list args;
 
     va_start(args, farg2);
     vsprintf(buffer, fmt, args);
-    fn_80233600((u8 *)buffer, arg0, arg1, arg2, farg0, farg1, farg2);
+    drawText((u8 *)buffer, arg0, arg1, arg2, farg0, farg1, farg2);
 }
 
 /* Format a string into a 0x80-byte scratch buffer with vsprintf and draw the
