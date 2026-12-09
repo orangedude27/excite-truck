@@ -1799,7 +1799,7 @@ typedef struct RegionGroup {
 /* One region record of the table at 0x80346BA0 (0x28 bytes): the kind of region it is --
  * fn_80273604 switches on it (0, 2, 4, 5, 7 and 0x22) --, where and how big it is, and
  * two per-record flags whose meaning the readers only show through the bit masks they
- * build (fn_802734F0 reports 0x1 when flag24 is clear and 0x4 when flag25 is). */
+ * build (getEventRegionFlags reports 0x1 when flag24 is clear and 0x4 when flag25 is). */
 typedef struct RegionRecord {
     /* 0x00 */ s32 kind;
     /* 0x04 */ s32 unk04;
@@ -1822,7 +1822,7 @@ typedef struct RegionRecord {
  * else 0x5 -- the same bits a record with both flags clear and another kind would give.
  * The repeated `eventType == 1` test is the original's; the target keeps the dead branch
  * it leaves, so the if-chain below stands in for its switch on the event type. */
-int fn_802734F0(int eventType) {
+int getEventRegionFlags(int eventType) {
     extern unsigned char lbl_8055F480;
     extern unsigned char lbl_80346BA0[];
     int group = fn_80273494(eventType);

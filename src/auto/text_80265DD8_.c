@@ -1349,7 +1349,7 @@ void fn_80267E40(unsigned int targetId, float value) {
     }
 }
 #pragma pop
-extern void fn_802734F0(void);
+extern void getEventRegionFlags(void);
 extern char lbl_80499080[];
 extern float lbl_80499050[];
 extern float lbl_8055F47C;
@@ -1359,10 +1359,10 @@ extern int lbl_8055F4A0;
 extern int lbl_8055F4A4;
 extern int lbl_8055F4A8;
 extern void fn_801E9DC4(int *);
-/* Tail-call wrapper for fn_802734F0: forwards the incoming event type (passed
+/* Tail-call wrapper for getEventRegionFlags: forwards the incoming event type (passed
  * in the first argument by callers) to compute its region/track flags. */
 void fn_80267EE0(void) {
-    fn_802734F0();
+    getEventRegionFlags();
 }
 
 /* Return the camera record at cameraIndex in the 4-entry gCamera array. */
