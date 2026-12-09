@@ -36,7 +36,7 @@ typedef struct Unk802A0794Params {
 extern void fn_802A0794(void *);
 extern void fn_802A042C(void *, Unk802A0794Params *);
 extern void emitEffectParticles(void *, Unk802A0794Params *);
-extern void fn_802A02F4(void *, Unk802A0794Params *);
+extern void spawnEffectObject(void *, Unk802A0794Params *);
 extern void Abend_Log(const char *, ...);
 extern char lbl_803498AC[];
 extern void *getQuietValueFile(void *);
@@ -936,7 +936,7 @@ void emitEffectParticles(void *arg0, Unk802A0794Params *params) {
 #pragma cplusplus on
 #pragma processor 750
 #pragma scheduling 603
-extern "C" void fn_802A02F4(void *arg0, Unk802A0794Params *params) {
+extern "C" void spawnEffectObject(void *arg0, Unk802A0794Params *params) {
     class TargetObj {
     public:
         virtual void v0() = 0;
@@ -1063,7 +1063,7 @@ int handleEffectEvent(Unk802A0794Params *arg0) {
     /* Emit an effect record's bursts: copy the request params, look up the 0x78-byte
        effect record by id, then for count (record+0x50) iterations optionally emit a
        particle burst (flag 0x60 -> emitEffectParticles) and/or a spawned object (flag 0x6C ->
-       fn_802A02F4), advancing the copied position by the record's step vector (0x54..5C). */
+       spawnEffectObject), advancing the copied position by the record's step vector (0x54..5C). */
     int tailInt;
     unsigned char *effectRecord;
     int step;
@@ -1090,7 +1090,7 @@ int handleEffectEvent(Unk802A0794Params *arg0) {
     if (effectRecord) {
         for (step = 0; step < *(int *)(effectRecord + 0x50); step++) {
             if (effectRecord[0x60] != 0) emitEffectParticles(effectRecord, &paramsCopy);
-            if (effectRecord[0x6C] != 0) fn_802A02F4(effectRecord, &paramsCopy);
+            if (effectRecord[0x6C] != 0) spawnEffectObject(effectRecord, &paramsCopy);
             paramsCopy.values[0] += *(float *)(effectRecord + 0x54);
             paramsCopy.values[1] += *(float *)(effectRecord + 0x58);
             paramsCopy.values[2] += *(float *)(effectRecord + 0x5C);
@@ -1145,7 +1145,7 @@ void fn_802A0794(void *request) {
         if (pEffect[0x60] != 0)
             emitEffectParticles(pEffect, &params);
         if (pEffect[0x6C] != 0)
-            fn_802A02F4(pEffect, &params);
+            spawnEffectObject(pEffect, &params);
     } else {
         Abend_Log(lbl_803498AC, params.unk_0x1C);
     }
