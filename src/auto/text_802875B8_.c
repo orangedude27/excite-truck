@@ -671,7 +671,11 @@ void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
 }
 
 void initCarEffectTable(void) {
-    /* Initializes the per-car effect table from the active car entries. */
+    /* Build the global per-car effect table ("efx car tab"): one 0x28-byte slot per
+       active car (CarMgrTail.realCount).  Each slot loads that car's effect file
+       (fn_80287CE8 parses it) using the effect-group pointer at +0x48 of the car's
+       slot object in gCarEffectIdTable (0 beyond the first 8 cars) and the flags at
+       +0xB8 of the car record. */
     extern int fn_801EA994(void);
     extern int operatorNewArray(int, const char *, int);
     extern int constructNewArray(int, void *, void *, int, int);
@@ -679,12 +683,12 @@ void initCarEffectTable(void) {
     extern int fn_801EE0C8(int);
     extern int gCarEffectIdTable[];
     extern int gCarEffectTable;
-    extern char lbl_80348A74[];
+    extern char lbl_80348A74[]; /* "efx car tab": the array's name for the allocator */
     int entryCount = fn_801EA994();
     int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
     gCarEffectTable = constructNewArray(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
     {
-        int *idCursor = gCarEffectIdTable;
+        int *slotCursor = gCarEffectIdTable;
         int entryOffset;
         int index;
         index = 0;
@@ -693,18 +697,18 @@ void initCarEffectTable(void) {
     loop:
         {
             int carEntry = getCarRecord(index);
-            int tableId;
+            int slotId;
             int effectId;
             if ((unsigned)index < 8)
-                tableId = *idCursor;
+                slotId = *slotCursor;
             else
-                tableId = 0;
-            effectId = fn_801EE0C8(tableId);
+                slotId = 0;
+            effectId = fn_801EE0C8(slotId);
             fn_80287CE8(gCarEffectTable + entryOffset,
                         (void *)(carEntry + 0x88), effectId,
                         *(int *)(carEntry + 0xB8));
         }
-        idCursor++;
+        slotCursor++;
         entryOffset += 0x28;
         index++;
     test:
