@@ -1867,7 +1867,7 @@ extern "C" void fn_802223C4(void* this_, u32 a);
 extern "C" void freeNewArrayBlock(void* this_, u32 a);
 extern "C" void releaseTextureRef(void* this_, u32 a);
 extern "C" void fn_80128658(void* this_, u32 a);
-extern "C" void __tmpReleaseStampPlaceholder(void* this_, u32 a);
+extern "C" void releaseStamp(void* this_, u32 a);
 extern "C" void fn_8022A8E4(void* this_);
 extern "C" void releaseFontBlock(void* this_, u32 a);
 extern "C" void releaseImageArt(void* this_, u32 a);
