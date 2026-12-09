@@ -33,7 +33,7 @@ extern float lbl_80561B48;
 void fn_802E8518(int arg0);
 extern int lbl_8055E3C0;
 extern unsigned char lbl_8055E3BD;
-int fn_801CF064(void);
+int isReplayPlayback(void);
 int fn_8018FD38(void);
 extern void *lbl_804340C0[];
 extern void **registeredElements;
@@ -147,7 +147,7 @@ void fn_80177A18(void) {
 
 /* Update sound/request state: clear pending state when conditions are met, run one-shot init on enter, and reset to idle. */
 void fn_80177A54(void) {
-    if (lbl_8055E3C0 == 2 && fn_801CF064() != 0 && fn_8018FD38() != 0) {
+    if (lbl_8055E3C0 == 2 && isReplayPlayback() != 0 && fn_8018FD38() != 0) {
         lbl_8055E3C0 = 0;
     }
     switch (lbl_8055E3C0) {
@@ -1471,7 +1471,7 @@ void fn_80179320(void) {
 
     fn_801B2910();
     Camera_ResetSlots();
-    if (fn_801CF064() == 0) {
+    if (isReplayPlayback() == 0) {
         i = (int)base;
         offset = 0;
         while (offset < (int)lbl_8055E430) {

@@ -60,7 +60,7 @@ int fn_801CF050(void) {
 }
 
 /* Return nonzero while cutscene replay playback is in progress. */
-int fn_801CF064(void) {
+int isReplayPlayback(void) {
     return *(unsigned char *)&sReplayPlayback != 0;
 }
 

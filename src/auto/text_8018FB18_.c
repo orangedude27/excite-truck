@@ -58,7 +58,7 @@ extern s32 fn_8026B7B4(s32);
 extern s32 fn_80019B54(void);
 extern s32 fn_80176A34(s32);
 extern void __AXDSPInitCallback_801769E0(void);
-extern s32 fn_801CF064(void);
+extern s32 isReplayPlayback(void);
 extern int fn_80190D9C(float, float, float);
 extern void DBPrintf_801797A8(const char *, ...);
 extern int fn_80190CD0(float, float, float);
@@ -804,7 +804,7 @@ extern "C" void fn_80190388(void *arg0)
             ((unsigned char (*)(float, float, float))fn_80190D38)(
                 driver->sub4->d48(), lbl_80562094, lbl_80562090);
     }
-    if (fn_801CF064() != 0 && idx >= driver->count - 1) {
+    if (isReplayPlayback() != 0 && idx >= driver->count - 1) {
         __AXDSPInitCallback_801769E0();
         fn_80176A34(gFrameCount);
     }

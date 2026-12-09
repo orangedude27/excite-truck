@@ -43,7 +43,7 @@ extern float lbl_80563D24;
 extern float lbl_80563D28;
 extern float lbl_80563D2C;
 extern float lbl_80563D1C;
-extern int fn_801CF064(void);
+extern int isReplayPlayback(void);
 extern void fn_80176A00(int);
 extern int fn_80178CA4(void);
 extern int fn_801B8570(int);
@@ -105,7 +105,7 @@ int fn_8026A698(void *arg0, int arg1) {
         if (f(q) & 0x20) flag = 0;
     }
     mode = *(int *)(p + 0x10);
-    if (fn_801CF064() != 0 || mode == 0x11 || mode == 0x15 ||
+    if (isReplayPlayback() != 0 || mode == 0x11 || mode == 0x15 ||
         (*(int *)((char *)__AXFXGetLfoSinTable_801769CC() + 4) & 0x4000) || flag != 0) {
         if (*(unsigned char *)e) fn_80176A00(1);
         *(float *)(e + 0x60) = lbl_80563D18;

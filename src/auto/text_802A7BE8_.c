@@ -126,7 +126,7 @@ extern f32 lbl_80564918;
 extern f32 lbl_8056491C;
 extern f32 lbl_80564920;
 extern char lbl_8055CC30[4];
-extern s32 fn_801CF064(void);
+extern s32 isReplayPlayback(void);
 extern s32 fn_801EA994(void);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8027AA48(void);
@@ -263,7 +263,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
     register f32 one;             /* f24: MARKER_ONE */
     f32 teamFade;
 
-    if (fn_801CF064() != 0) {
+    if (isReplayPlayback() != 0) {
         return;
     }
 

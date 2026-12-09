@@ -1081,7 +1081,7 @@ void fn_8018381C(void *arg0) {
 #pragma processor 750
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
 extern void updateVehicleScale(void *, float), fn_80189C64(void *), fn_8018B0D0(void *, int);
-extern int fn_801BF1B8(int, int), fn_801CF064(void);
+extern int fn_801BF1B8(int, int), isReplayPlayback(void);
 extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), fn_8013605C(void *);
 extern void *fn_801B2ED0(int);
 extern void *memset(void *, int, unsigned long);
@@ -1342,7 +1342,7 @@ void fn_801838C8(void *arg0)
   dispatchStartPlacement(p + 0x274, *((int *) (p + 0x1ec)), *((int *) (p + 0x1f0)));
   (*((void (**)(void *, void *)) ((*((char **) p)) + 0x54)))(p, p + 0x274);
   fn_8013605C(v);
-  if (fn_801CF064() == 0)
+  if (isReplayPlayback() == 0)
   {
     path = p + 0x1e44;
   }
@@ -3150,7 +3150,7 @@ void fn_8018AF00(void) {
 
 }
 
-extern int fn_801CF064(void);
+extern int isReplayPlayback(void);
 extern void fn_801BEB30();
 extern int *getWeatherState(void);
 extern void resetSceneLights(void *);
@@ -3187,7 +3187,7 @@ int fn_8018AF04(void *arg0) {
     float z;
     float w;
     int cond;
-    if (fn_801CF064() == 0)
+    if (isReplayPlayback() == 0)
         path = p + 0x1E44;
     else
         path = p + 0x20F8;
