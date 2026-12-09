@@ -2933,27 +2933,32 @@ extern "C" f32 bonusHoldWindow;
 #pragma push
 #pragma processor 750
 /* Updates a per-slot timer/value pair for arg1, tracking the max value while the source object remains valid. */
-extern "C" void updateBonusSlotValue(void* arg0, s32 arg1, f32 farg0) {
-    void* obj = getRegisteredObject(arg1);
-    BOOL invalid;
+extern "C" void updateBonusSlotValue(void* tracker, s32 slot, f32 value) {
+    /* Record value in bonus-tracker slot[slot]'s hold window: if the slot's timer
+     * (+0x24C, re-armed to bonusHoldWindow seconds here and ticked down per frame
+     * by fn_8015B404) has run out, the window's best (+0x250) becomes value;
+     * otherwise it keeps the larger of the two.  Nothing is recorded while the
+     * slot's truck is spinning (truck+0x2690). */
+    void* truck = getRegisteredObject(slot);
+    BOOL spinning;
 
-    if (obj != 0) {
-        invalid = !((f32)__fabs(*(f32*)((u8*)obj + 0x2690)) <= s_floatEpsilon[0]);
+    if (truck != 0) {
+        spinning = !((f32)__fabs(*(f32*)((u8*)truck + 0x2690)) <= s_floatEpsilon[0]);
     } else {
-        invalid = FALSE;
+        spinning = FALSE;
     }
-    if (invalid) {
+    if (spinning) {
         return;
     }
 
-    u8* p = (u8*)arg0 + arg1 * 8;
-    if ((f32)__fabs(*(f32*)(p + 0x24C)) <= s_floatEpsilon[0]) {
-        *(f32*)(p + 0x250) = farg0;
+    u8* record = (u8*)tracker + slot * 8;
+    if ((f32)__fabs(*(f32*)(record + 0x24C)) <= s_floatEpsilon[0]) {
+        *(f32*)(record + 0x250) = value;
     } else {
-        f32 cur = *(f32*)(p + 0x250);
-        *(f32*)(p + 0x250) = (farg0 > cur) ? farg0 : cur;
+        f32 cur = *(f32*)(record + 0x250);
+        *(f32*)(record + 0x250) = (value > cur) ? value : cur;
     }
-    *(f32*)(p + 0x24C) = bonusHoldWindow;
+    *(f32*)(record + 0x24C) = bonusHoldWindow;
 }
 #pragma pop
 /* Redraws the tracker's bonus popup (tracker+0x248): prints the count, sets the progress bar from the bonus type, refreshes and commits, and marks the popup complete once the scored index reaches the record count. */ extern "C" void updateBonusTrackerPopup(void *tracker) {
