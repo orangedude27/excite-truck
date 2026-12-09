@@ -70,7 +70,7 @@ extern char lbl_8034A4E0[];
  * as `pixelCount` pixels?  Its image type must be true-color, its bits-per-
  * pixel one of the supported depths, and its width * height must be exactly
  * `pixelCount`. */
-int fn_802B5070(const void *header, int pixelCount) {
+int checkTgaHeader(const void *header, int pixelCount) {
     int result = 0;
     if (*(const unsigned char *)((const char *)header + TGA_IMAGE_TYPE) != TGA_TYPE_TRUECOLOR) goto out;
     if (fn_802B4FB0(*(const unsigned char *)((const char *)header + TGA_DEPTH)) == 0) goto out;
@@ -90,7 +90,7 @@ int readTgaPixelData(int unused, int output, int count) {
     fileHandle = FileLookupSecondary();
     if (fileHandle != -1) {
         if (fn_802E39D0(fileHandle, header, 0x12) != 0 &&
-            fn_802B5070(header, count) != 0) {
+            checkTgaHeader(header, count) != 0) {
             if ((unsigned char)header[0x10] == 0x20) {
                 result = fn_802E39D0(fileHandle, (void *)output, count * 4);
             } else {
