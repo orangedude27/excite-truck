@@ -580,23 +580,23 @@ void measureTextEndPosition(const char *style, const char *text, int maxChars, i
     union LocalChar {
         short half;
         char byte;
-    } sp8;
+    } ch;
     void *styleRec;
     int cursorX;
     int cursorY;
     int charCount;
     styleRec = UIStyle_get();
-    sp8.half = 0;
+    ch.half = 0;
     charCount = 0;
     cursorX = *(int *)((char *)styleRec + 0x44);
     cursorY = *(int *)((char *)styleRec + 0x48);
     while (*text != 0 && charCount < maxChars) {
         if (*text != 10) {
-            sp8.byte = *text;
+            ch.byte = *text;
             if (*(int *)((char *)styleRec + 8) != 0) {
-                cursorX += (int)((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)styleRec + 8), &sp8.byte, lbl_80563588);
+                cursorX += (int)((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)styleRec + 8), &ch.byte, lbl_80563588);
             } else if (*(int *)((char *)styleRec + 4) != 0) {
-                cursorX += fontStringWidth(*(int **)((char *)styleRec + 4), &sp8.byte);
+                cursorX += fontStringWidth(*(int **)((char *)styleRec + 4), &ch.byte);
             }
         } else {
             if (*(int *)((char *)styleRec + 8) != 0) {
