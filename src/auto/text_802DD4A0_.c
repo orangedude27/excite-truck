@@ -47,38 +47,39 @@ typedef struct BlurTexture {
     unsigned char mipmap;
     unsigned char valid;
 } BlurTexture;
-/* Allocates and initializes the cached blur texture object from the current render
- * target dimensions, storing half-size width/height and an RGB565 texture buffer. */
+/* Create the cached blur render target: size a half-resolution RGB565 copy of the EFB,
+ * allocate its pixel buffer and initialize/filter the GX texture object the glow pass
+ * copies into. Called once during GX init. */
 void createBlurTexture(void) {
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
-    void *renderInfo = fn_802D2D14();
-    gEfbWidth = *(unsigned short *)((char *)renderInfo + 4);
-    gEfbHeight = *(unsigned short *)((char *)renderInfo + 6);
+    void *renderMode = fn_802D2D14();
+    gEfbWidth = *(unsigned short *)((char *)renderMode + 4);
+    gEfbHeight = *(unsigned short *)((char *)renderMode + 6);
     {
-        void *texObj = operatorNew(0x50, lbl_8034CB50);
-        if (texObj != 0) {
+        BlurTexture *tex = (BlurTexture *)operatorNew(0x50, lbl_8034CB50);
+        if (tex != 0) {
             int height, width;
             height = gEfbHeight;
             width = gEfbWidth;
-            *(unsigned char *)((char *)texObj + 0x4C) = 1;
-            if (*(unsigned char *)((char *)texObj + 0x4C)) {
-                *(volatile int *)((char *)texObj + 0x44) = width / 2;
-                *(volatile int *)((char *)texObj + 0x48) = height / 2;
+            tex->mipmap = 1;
+            if (tex->mipmap) {
+                tex->width = width / 2;
+                tex->height = height / 2;
             } else {
-                *(volatile int *)((char *)texObj + 0x44) = width;
-                *(volatile int *)((char *)texObj + 0x48) = height;
+                tex->width = width;
+                tex->height = height;
             }
             {
-                int texWidth = *(volatile int *)((char *)texObj + 0x44);
-                int texHeight = *(volatile int *)((char *)texObj + 0x48);
-                *(int *)((char *)texObj + 0x40) = operatorNewArray(texHeight * (texWidth * 2), lbl_8034CB5C);
+                int texWidth = tex->width;
+                int texHeight = tex->height;
+                tex->pixels = (void *)operatorNewArray(texHeight * (texWidth * 2), lbl_8034CB5C);
             }
-            GXInitTexObj(texObj, *(void **)((char *)texObj + 0x40), *(int *)((char *)texObj + 0x44), *(int *)((char *)texObj + 0x48), 4, 0, 0, 0);
-            GXInitTexObjFilter(texObj, 1, 1);
-            *(unsigned char *)((char *)texObj + 0x4D) = 0;
+            GXInitTexObj(tex, tex->pixels, tex->width, tex->height, 4, 0, 0, 0);
+            GXInitTexObjFilter(tex, 1, 1);
+            tex->valid = 0;
         }
-        cachedBlurTexture = texObj;
+        cachedBlurTexture = tex;
     }
 }
 
