@@ -595,7 +595,7 @@ void fn_801E02B0(void *manager) {
  * of lbl_804348E8. */
 
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern void fn_8014E61C(int, int, float);
+extern void dispatchBetaraceEvent(int, int, float);
 extern int fn_80009C84(void);
 extern float PSVECDotProduct(void *, void *);
 extern void *fn_801B83A0(void);
@@ -605,7 +605,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
 __declspec(section ".data") extern float s_floatEpsilon;
 
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern void fn_8014E61C(int, int, float);
+extern void dispatchBetaraceEvent(int, int, float);
 extern int fn_80009C84(void);
 extern float PSVECDotProduct(void *, void *);
 extern void *fn_801B83A0(void);
@@ -670,7 +670,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
                     if (entry->slip > *(float *)(zone + 0x110)) entry->zone = j;
                 }
                 if (entry->zone >= 0)
-                    fn_8014E61C(i, 4, *(float *)((char *)manager + entry->zone * 0x28 + 0x134));
+                    dispatchBetaraceEvent(i, 4, *(float *)((char *)manager + entry->zone * 0x28 + 0x134));
                 entry->started = 1;
             }
         }

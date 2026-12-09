@@ -2345,7 +2345,7 @@ void *fn_8014E4BC(void *arg0)
 extern s32 fn_801DF074(s32, s32);
 #pragma cplusplus on
 #pragma processor 750
-extern "C" void fn_8014E61C(s32 playerIndex, s32 eventType, f32 eventValue) {
+extern "C" void dispatchBetaraceEvent(s32 playerIndex, s32 eventType, f32 eventValue) {
     extern void *betamasterInstance;
     extern s32 fn_801DF074(s32, s32);
     struct RaceEntry {
@@ -3554,7 +3554,7 @@ void fn_80150BDC(void *arg0) {
                     }
                     if (fn_800167F4() == 1) { getRegisteredObject(r29); fn_80167840(); }
                     tmp = activateNearbyRecords(r29);
-                    if (tmp > 0) fn_8014E61C(r29, 5, (f32)tmp);
+                    if (tmp > 0) dispatchBetaraceEvent(r29, 5, (f32)tmp);
                 }
             } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
                 char *r24 = b + 0x454, *r23p = b;
