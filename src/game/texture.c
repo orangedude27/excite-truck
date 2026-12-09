@@ -1398,7 +1398,7 @@ void texUnlinkNode(register void **link, void *node, void *scan) {
 extern int drTexPoolHasFreeSlot(void);
 extern void startTextureRequestRead(void *, void *);
 extern void TexClearRequestRefs(void *, unsigned int);
-extern void fn_802CC03C(int **, int *, int);
+extern void prepareTextureRequest(int **, int *, int);
 extern int fn_802CC10C(void *, int, int, int);
 extern int getTextureHeap(void *);
 extern void *fn_802CC2C8(void *, int);
@@ -1460,7 +1460,7 @@ scan_done:
                 goto alloc_loop;
             }
             if (*(void **)(request + 8) != 0) {
-                fn_802CC03C((int **)base, (int *)request, texId);
+                prepareTextureRequest((int **)base, (int *)request, texId);
                 if (*(int *)(request + 0x10) == zero)
                     startTextureRequestRead(base, request);
                 allocated = 1;
@@ -1510,7 +1510,7 @@ void startTextureRequestRead(void *mgr, void *request) {
 extern char lbl_8034BA34[];
 extern char lbl_8034BA70[];
 int fn_802D9154(void);
-void fn_802CC03C(int **listHead, int *record, int texId) {
+void prepareTextureRequest(int **listHead, int *record, int texId) {
     int entryOffset = texId * 0x4C;
     char nameBuf[0x20];
     int version;
