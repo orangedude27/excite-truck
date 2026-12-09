@@ -1500,7 +1500,7 @@ void fn_80179320(void) {
     bytes[0x630] = 0;
     bytes[0x738] = 0;
     fn_80265D60(bytes);
-    fn_801CECE0();
+    resetDamageCarInfoTable();
     if (fn_80265D64() == 0) {
         field = (int *)(base + 0x2C0);
         field[4] = 0;

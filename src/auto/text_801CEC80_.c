@@ -4,7 +4,7 @@
 extern int lbl_8055E890;
 int fn_80128670(int);
 int operatorNewArray(int, const void *);
-void fn_801CECE0(void);
+void resetDamageCarInfoTable(void);
 extern const char lbl_80338050[];
 #pragma scheduling invalid_target
 void fn_801CEC80(void) {
@@ -12,7 +12,7 @@ void fn_801CEC80(void) {
 #define kDamageCarInfoTag lbl_80338050
     /* Allocate the "dmg_car_info" table (eight 0x30-byte records) and reset it to the inactive state. */
     gDamageCarInfo = operatorNewArray(0x180, kDamageCarInfoTag);
-    fn_801CECE0();
+    resetDamageCarInfoTable();
 #undef kDamageCarInfoTag
 #undef gDamageCarInfo
 }
@@ -26,7 +26,7 @@ void fn_801CECB4(void) {
 }
 
 /* Reset 8 entries of 0x30 bytes (4 sub-slots of 0xC: id, f4, f8) in lbl_8055E890 to inactive/default values. */
-void fn_801CECE0(void) {
+void resetDamageCarInfoTable(void) {
     extern int lbl_8055E890;
     extern float lbl_80562A20;
     register float zeroValue = lbl_80562A20;
