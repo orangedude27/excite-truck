@@ -793,61 +793,84 @@ extern "C" char lbl_803494C4[];
 extern float lbl_805645D4;
 extern float lbl_805645CC;
 extern float lbl_805645D0;
-extern "C" void createEngineFireEffect(void *out) {
-    /* Build an effect descriptor on the stack and create/store the "engine fire"
-       effect instance (lbl_803494C4) in the target object. */
-    struct Frame {
-        float x00, x04, x08, x0C, x10, x14;
-        int x18, x1C;
-        float x20, x24, x28, x2C, x30, x34, x38, x3C, x40;
+extern "C" void createEngineFireEffect(void *effectGroup) {
+    /* Build the "engine fire" particle-emitter settings and store the created effect
+       handle in effectGroup.  clearEffectArgs zeroes the 0x8C bytes starting at `type`;
+       the six words before it are scratch the builder leaves behind. */
+    struct EffectDesc {
+        float f00, f04, f08;   /* 0x00 */
+        float f0C, f10, f14;   /* 0x0C */
+        s32 type;             /* 0x18: effect kind */
+        s32 maxEntries;       /* 0x1C */
+        float life;           /* 0x20 */
+        float phaseStep;      /* 0x24 */
+        float spawnRadiusX;   /* 0x28 */
+        float spawnHeight;    /* 0x2C */
+        float spawnRadiusZ;   /* 0x30 */
+        float spreadX;        /* 0x34 */
+        float spreadY;        /* 0x38 */
+        float spreadZ;        /* 0x3C */
+        float spawnScale;     /* 0x40 */
         char pad44[4];
-        float x48, x4C;
+        float gravity;        /* 0x48 */
+        float drag;           /* 0x4C */
         char pad50[12];
-        int x5C;
+        s32 priority;         /* 0x5C */
         char pad60[8];
-        float x68, x6C, x70, x74, x78, x7C, x80, x84, x88, x8C;
+        float sizeSpeed;      /* 0x68 */
+        float size;           /* 0x6C */
+        float alphaFade;      /* 0x70 */
+        float alpha;          /* 0x74 */
+        float blueFade;       /* 0x78 */
+        float blue;           /* 0x7C */
+        float greenFade;      /* 0x80 */
+        float green;          /* 0x84 */
+        float redFade;        /* 0x88 */
+        float red;            /* 0x8C */
         char pad90[8];
-        float x98;
-        int x9C;
-        char xa0[8];
+        float f80;            /* 0x98 */
+        s32 frameCount;       /* 0x9C */
+        unsigned char randomFrame; /* 0xA0 */
+        unsigned char flagA1;      /* 0xA1 */
+        char padA2[6];
     } effectDesc;
 
-    clearEffectArgs(&effectDesc.x18);
-    effectDesc.x1C = 0x80;
-    effectDesc.x20 = lbl_805645C8;
-    effectDesc.x24 = lbl_80564598;
-    effectDesc.x18 = 1;
-    effectDesc.x5C = 2;
-    effectDesc.x0C = lbl_805645C8;
-    effectDesc.x10 = lbl_805645C8;
-    effectDesc.x14 = lbl_805645C8;
-    effectDesc.x28 = lbl_805645C8;
-    effectDesc.x2C = lbl_805645C8;
-    effectDesc.x30 = lbl_805645C8;
-    effectDesc.x00 = lbl_80564590;
-    effectDesc.x04 = lbl_80564590;
-    effectDesc.x08 = lbl_80564590;
-    effectDesc.x34 = lbl_80564590;
-    effectDesc.x38 = lbl_80564590;
-    effectDesc.x3C = lbl_80564590;
-    effectDesc.x40 = lbl_805645CC;
-    effectDesc.x48 = lbl_805645D0;
-    effectDesc.x4C = lbl_8056459C;
-    effectDesc.x68 = lbl_80564594;
-    effectDesc.x6C = lbl_80564598;
-    effectDesc.x70 = lbl_805645B8;
-    effectDesc.x74 = lbl_80564590;
-    effectDesc.x88 = lbl_805645B0;
-    effectDesc.x80 = lbl_805645B0;
-    effectDesc.x78 = lbl_805645B0;
-    effectDesc.x8C = lbl_805645D4;
-    effectDesc.x84 = lbl_805645D4;
-    effectDesc.x7C = lbl_805645D4;
-    effectDesc.x98 = lbl_80564598;
-    effectDesc.x9C = 0x40;
-    effectDesc.xa0[0] = 1;
-    effectDesc.xa0[1] = 1;
-    *(void **)((char *)out + 4) = createParticleEffect(&effectDesc.x18, lbl_803494C4, lbl_8055CA80);
+    clearEffectArgs(&effectDesc.type);
+    effectDesc.maxEntries = 0x80;
+    effectDesc.life = lbl_805645C8;
+    effectDesc.phaseStep = lbl_80564598;
+    effectDesc.type = 1;
+    effectDesc.priority = 2;
+    effectDesc.f0C = lbl_805645C8;
+    effectDesc.f10 = lbl_805645C8;
+    effectDesc.f14 = lbl_805645C8;
+    effectDesc.spawnRadiusX = lbl_805645C8;
+    effectDesc.spawnHeight = lbl_805645C8;
+    effectDesc.spawnRadiusZ = lbl_805645C8;
+    effectDesc.f00 = lbl_80564590;
+    effectDesc.f04 = lbl_80564590;
+    effectDesc.f08 = lbl_80564590;
+    effectDesc.spreadX = lbl_80564590;
+    effectDesc.spreadY = lbl_80564590;
+    effectDesc.spreadZ = lbl_80564590;
+    effectDesc.spawnScale = lbl_805645CC;
+    effectDesc.gravity = lbl_805645D0;
+    effectDesc.drag = lbl_8056459C;
+    effectDesc.sizeSpeed = lbl_80564594;
+    effectDesc.size = lbl_80564598;
+    effectDesc.alphaFade = lbl_805645B8;
+    effectDesc.alpha = lbl_80564590;
+    effectDesc.redFade = lbl_805645B0;
+    effectDesc.greenFade = lbl_805645B0;
+    effectDesc.blueFade = lbl_805645B0;
+    effectDesc.red = lbl_805645D4;
+    effectDesc.green = lbl_805645D4;
+    effectDesc.blue = lbl_805645D4;
+    effectDesc.f80 = lbl_80564598;
+    effectDesc.frameCount = 0x40;
+    effectDesc.randomFrame = 1;
+    effectDesc.flagA1 = 1;
+    *(void **)((char *)effectGroup + 4) = createParticleEffect(&effectDesc.type, lbl_803494C4, lbl_8055CA80);
 }
 
 extern "C" void* fn_802992C4(void* obj, int freeFlag) {
