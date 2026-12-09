@@ -2699,11 +2699,11 @@ void fn_8029BE54(void *arg0, void *arg1)
   *((int *) (((char *) arg0) + 0xA4)) = (*((int *) (((char *) arg0) + 0xA4))) + 1;
 }
 /* Build and create the "torch fire" effect (lbl_80349450), storing the result in out. */
-extern "C" void createTorchFireEffect(void *out) {
-    unsigned char raw[0xA8];
+extern "C" void createTorchFireEffect(void *effectOut) {
+    unsigned char argsBuffer[0xA8];
     float b4, b0, g, f, e, d, y, x, c;
     int one, size, size2, count;
-    clearEffectArgs(raw + 0x18);
+    clearEffectArgs(argsBuffer + 0x18);
     x = lbl_80564590;
     one = 1;
     y = lbl_805645E4;
@@ -2717,40 +2717,40 @@ extern "C" void createTorchFireEffect(void *out) {
     e = lbl_805645A0;
     f = lbl_805645A8;
     g = lbl_805645AC;
-    *(int*)(raw + 0x18 + 0x04) = size;
-    *(float*)(raw + 0x18 + 0x08) = c;
-    *(float*)(raw + 0x18 + 0x0C) = x;
-    *(int*)(raw + 0x18 + 0x00) = one;
-    *(float*)(raw + 0x0C) = y;
-    *(float*)(raw + 0x10) = y;
-    *(float*)(raw + 0x14) = y;
-    *(float*)(raw + 0x18 + 0x10) = y;
-    *(float*)(raw + 0x18 + 0x14) = y;
-    *(float*)(raw + 0x18 + 0x18) = y;
-    *(float*)(raw + 0x00) = x;
-    *(float*)(raw + 0x04) = x;
-    *(float*)(raw + 0x08) = x;
-    *(float*)(raw + 0x18 + 0x1C) = x;
-    *(float*)(raw + 0x18 + 0x20) = x;
-    *(float*)(raw + 0x18 + 0x24) = x;
-    *(float*)(raw + 0x18 + 0x28) = d;
-    *(float*)(raw + 0x18 + 0x30) = e;
-    *(float*)(raw + 0x18 + 0x50) = c;
-    *(float*)(raw + 0x18 + 0x54) = y;
-    *(float*)(raw + 0x18 + 0x58) = f;
-    *(float*)(raw + 0x18 + 0x5C) = g;
-    *(float*)(raw + 0x18 + 0x70) = b0;
-    *(float*)(raw + 0x18 + 0x68) = b0;
-    *(float*)(raw + 0x18 + 0x60) = b0;
-    *(float*)(raw + 0x18 + 0x74) = b4;
-    *(float*)(raw + 0x18 + 0x6C) = b4;
-    *(float*)(raw + 0x18 + 0x64) = b4;
-    *(float*)(raw + 0x18 + 0x80) = x;
-    *(int*)(raw + 0x18 + 0x84) = size2;
-    raw[0x18 + 0x88] = one;
-    *(int*)(raw + 0x18 + 0x44) = count;
-    raw[0x18 + 0x89] = one;
-    *(void**)out = ((void* (*)(void*, void*, void*))createParticleEffect)(raw + 0x18, lbl_80349450, lbl_8055CA80);
+    *(int*)(argsBuffer + 0x18 + 0x04) = size;
+    *(float*)(argsBuffer + 0x18 + 0x08) = c;
+    *(float*)(argsBuffer + 0x18 + 0x0C) = x;
+    *(int*)(argsBuffer + 0x18 + 0x00) = one;
+    *(float*)(argsBuffer + 0x0C) = y;
+    *(float*)(argsBuffer + 0x10) = y;
+    *(float*)(argsBuffer + 0x14) = y;
+    *(float*)(argsBuffer + 0x18 + 0x10) = y;
+    *(float*)(argsBuffer + 0x18 + 0x14) = y;
+    *(float*)(argsBuffer + 0x18 + 0x18) = y;
+    *(float*)(argsBuffer + 0x00) = x;
+    *(float*)(argsBuffer + 0x04) = x;
+    *(float*)(argsBuffer + 0x08) = x;
+    *(float*)(argsBuffer + 0x18 + 0x1C) = x;
+    *(float*)(argsBuffer + 0x18 + 0x20) = x;
+    *(float*)(argsBuffer + 0x18 + 0x24) = x;
+    *(float*)(argsBuffer + 0x18 + 0x28) = d;
+    *(float*)(argsBuffer + 0x18 + 0x30) = e;
+    *(float*)(argsBuffer + 0x18 + 0x50) = c;
+    *(float*)(argsBuffer + 0x18 + 0x54) = y;
+    *(float*)(argsBuffer + 0x18 + 0x58) = f;
+    *(float*)(argsBuffer + 0x18 + 0x5C) = g;
+    *(float*)(argsBuffer + 0x18 + 0x70) = b0;
+    *(float*)(argsBuffer + 0x18 + 0x68) = b0;
+    *(float*)(argsBuffer + 0x18 + 0x60) = b0;
+    *(float*)(argsBuffer + 0x18 + 0x74) = b4;
+    *(float*)(argsBuffer + 0x18 + 0x6C) = b4;
+    *(float*)(argsBuffer + 0x18 + 0x64) = b4;
+    *(float*)(argsBuffer + 0x18 + 0x80) = x;
+    *(int*)(argsBuffer + 0x18 + 0x84) = size2;
+    argsBuffer[0x18 + 0x88] = one;
+    *(int*)(argsBuffer + 0x18 + 0x44) = count;
+    argsBuffer[0x18 + 0x89] = one;
+    *(void**)effectOut = ((void* (*)(void*, void*, void*))createParticleEffect)(argsBuffer + 0x18, lbl_80349450, lbl_8055CA80);
 }
 #pragma scheduling on
 int fn_8029BFF8(void* payload) {
