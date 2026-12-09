@@ -21,7 +21,7 @@ extern __declspec(section ".sdata") const char lbl_80559C40[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" int fn_8013990C(void *arg0) {
+extern "C" int countBoundEntries(void *arg0) {
     class Object {
     public:
         virtual char *getName(void);
@@ -81,7 +81,7 @@ extern "C" void *readNumberedIntPairs(void *namedObject) {
     int pairCount;
     char *valueText;
     Object *obj = (Object *)namedObject;
-    pairCount = fn_8013990C(namedObject);
+    pairCount = countBoundEntries(namedObject);
     result = fn_801284E8(&lbl_8032C108, pairCount * 8 + 8);
     *(int *)((char *)result + 4) = pairCount;
     *(int *)result = pairCount;
