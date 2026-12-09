@@ -56,7 +56,7 @@ s32 fn_801EAFD4(void *node) {
 #pragma dont_inline off
 
 #pragma cplusplus on
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
     /* Depth-first walk of the EB scene node linked list: a node with bit 0x100
        recurses into its child list at +8 (after probing its type-specific field),
