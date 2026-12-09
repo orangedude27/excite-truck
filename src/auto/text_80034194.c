@@ -284,6 +284,7 @@ enum { MOTOR_STATE_WORKING, MOTOR_STATE_PENDING_STOP, MOTOR_STATE_STOPPED };
 #define CoverAlarmHandler    fn_8003801C // the alarm that polls the cover register
 #define __DVDStoreErrorCode  fn_8003A1A0 // write a drive error code, then carry on
  #define cbForStoreErrorCode1 fn_80035C64 // carried on from the code just written
+ #define cbForStoreErrorCode2 fn_80035C78 // re-arm the drive after a fatal-error log store
 
  // Cover-register read helpers used by the poll alarm and its callback.
  #define DVDLowPrepareCoverRegister fn_8003BB58 // queue a cover-register read with the given callback
