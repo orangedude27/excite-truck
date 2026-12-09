@@ -293,7 +293,7 @@ extern "C" void shutdownEffectResources(void) {
     extern void destroyPaintSplatEmitter(void), fn_8028AD78(void);
     extern void destroyFlipBookHolder(s32);
     extern void *destroyEffectObject(void *, s32);
-    extern s32 fn_8028BC1C(s32, s32);
+    extern s32 destroyTextureObject(s32, s32);
     void *object;
 
     EventUnInstallHandler((void *)evtHdlSplat);
@@ -310,9 +310,9 @@ extern "C" void shutdownEffectResources(void) {
     effectEmitter = 0;
     destroyEffectObject((void *)glassShardSystem, 1);
     glassShardSystem = 0;
-    fn_8028BC1C(shortSparkSystem, 1);
+    destroyTextureObject(shortSparkSystem, 1);
     shortSparkSystem = 0;
-    fn_8028BC1C(longSparkSystem, 1);
+    destroyTextureObject(longSparkSystem, 1);
     longSparkSystem = 0;
 }
 #pragma cplusplus off
@@ -1010,7 +1010,7 @@ void fn_8028BC18(void) {
 
 /* Destructor for the 0x1C-byte texture/pool object: releases its texture handle,
  * frees the backing pool block, and optionally frees the object itself. */
-s32 fn_8028BC1C(s32 arg0, s32 arg1) {
+s32 destroyTextureObject(s32 arg0, s32 arg1) {
 #define TextureRelease releaseTextureRef
 #define MemFreeArray  freeNewArrayBlock
 #define MemFreeObject fn_80128668
