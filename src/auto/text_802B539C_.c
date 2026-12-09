@@ -1,5 +1,5 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
-// (fn_802B539C), TEMPPLACEHOLDER_TEXSLOT (releaseTextureSlot), isIncludeItem (itemIsInclude),
+// (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat, collectMaterialSets
