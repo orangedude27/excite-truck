@@ -523,7 +523,9 @@ extern f32 lbl_805625B0;
 #pragma use_lmw_stmw off
 #pragma processor 750
 #pragma scheduling on
-extern "C" void updateEffectFromParamBlocks(void *arg0, bool * __restrict arg1, bool * __restrict arg2, s32 *arg3, s32 * __restrict arg4, f32 arg5) {
+extern "C" void updateEffectFromParamBlocks(void *effect, bool * __restrict paramA, bool * __restrict paramB, s32 *sizeA, s32 * __restrict sizeB, f32 blend) {
+    /* Query each parameter block's size via get(), then apply the blocks with fn_8017D160 when both
+       validity flags are set (payload flag at +0x1F8 = 1); otherwise clear the flag and reset fields. */
     class Callback {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
@@ -531,23 +533,23 @@ extern "C" void updateEffectFromParamBlocks(void *arg0, bool * __restrict arg1, 
         virtual void f8();
         virtual s32 get(bool *);
     };
-    s32 spC;
-    s32 sp8;
-    f32 zeroValue;
-    f32 resetValue;
-    *arg3 = ((Callback *)arg0)->get(arg1);
-    *arg4 = ((Callback *)arg0)->get(arg2);
-    if (*arg1 && *arg2) {
-        *(u8 *)((u8 *)arg0 + 0x1F8) = 1;
-        fn_8017D160(arg0, (u8 *)(arg1 + 1), (u8 *)(arg2 + 1), &spC, &sp8, arg5);
+    s32 outSizeC;
+    s32 outSize8;
+    f32 zero;
+    f32 reset;
+    *sizeA = ((Callback *)effect)->get(paramA);
+    *sizeB = ((Callback *)effect)->get(paramB);
+    if (*paramA && *paramB) {
+        *(u8 *)((u8 *)effect + 0x1F8) = 1;
+        fn_8017D160(effect, (u8 *)(paramA + 1), (u8 *)(paramB + 1), &outSizeC, &outSize8, blend);
     } else {
-        zeroValue = lbl_80562578;
-        resetValue = lbl_805625B0;
-        *(u8 *)((u8 *)arg0 + 0x1F8) = 0;
-        *(f32 *)((u8 *)arg0 + 0x64) = resetValue;
-        *(f32 *)((u8 *)arg0 + 0x118) = zeroValue;
-        *(f32 *)((u8 *)arg0 + 0x11C) = zeroValue;
-        *(f32 *)((u8 *)arg0 + 0x120) = zeroValue;
+        zero = lbl_80562578;
+        reset = lbl_805625B0;
+        *(u8 *)((u8 *)effect + 0x1F8) = 0;
+        *(f32 *)((u8 *)effect + 0x64) = reset;
+        *(f32 *)((u8 *)effect + 0x118) = zero;
+        *(f32 *)((u8 *)effect + 0x11C) = zero;
+        *(f32 *)((u8 *)effect + 0x120) = zero;
     }
 }
 #pragma pop
