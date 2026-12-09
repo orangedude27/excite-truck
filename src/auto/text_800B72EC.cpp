@@ -14491,14 +14491,14 @@ extern "C" s32 getSdHostControllerRegister(void *device, s32 reg, s32 *value, s3
  * 0xC1000000 (IPC_E_FAIL) when the SD library was never initialised, value is
  * NULL, or IOS failed; every failure ends in the "%s: exit rc is 0x%X" report.
  * SDCard_SetBusWidth read-modify-writes register 0x28 with it to switch the bus width. */
-extern "C" s32 setSdHostControllerRegister(void *device, s32 reg, s32 *value, s32 arg3) {
+extern "C" s32 setSdHostControllerRegister(void *device, s32 reg, s32 *value, s32 accessKind) {
     const char *logStrings = sdCardMessages;
     s32 result;
     if (sdLibHeap < 0) { /* the SD library's heap: not initialised */
         result = (s32)0xC1000000;
     } else {
         ((SDHostRegIoctl *)sdHostRegIoctlBuf)->reg = reg;
-        ((SDHostRegIoctl *)sdHostRegIoctlBuf)->field0C = arg3;
+        ((SDHostRegIoctl *)sdHostRegIoctlBuf)->field0C = accessKind;
         if (value != 0) {
             ((SDHostRegIoctl *)sdHostRegIoctlBuf)->value = *value;
             result = IOS_Ioctl(*(s32 *)device, SD_IOCTL_SET_HC_REG, sdHostRegIoctlBuf, 0x18, 0, 0);
