@@ -37,7 +37,7 @@ extern float PSQUATMultiply(void *, void *);
 #define FOURCC_PCAR 0x50434152 /* 'PCAR' player truck, stored at +0x10 of a car resource */
 extern void *getRegisteredObject();
 extern void resetAnimPlayer();
-extern float lbl_80561A50;
+extern float fltNegOne;
 /* A Sound object (created by createSoundObject). Its update (Sound3D_update) acts on
    the request flags below and keeps +0x19 set while the sound is running, so
    callers ask for a sound by testing +0x19 and then setting +0x49. */
@@ -326,7 +326,7 @@ RgbaColor fn_801720E0(RgbaColor color) {
 void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     extern float PSVECMag(float *);
     extern float lbl_8055E3A8;
-    extern float fltOne, lbl_80561A44, lbl_80561A4C, lbl_80561A50, lbl_80561A54, lbl_80561A58;
+    extern float fltOne, lbl_80561A44, lbl_80561A4C, fltNegOne, lbl_80561A54, lbl_80561A58;
     extern double lbl_80561A60;
     extern unsigned short lbl_802F9520[];
     extern void fn_802C8BD0(int);
@@ -350,7 +350,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
 
     scale = lbl_80561A4C * arg2;
     L.v1[0] = lbl_80561A44;
-    L.v1[1] = lbl_80561A50;
+    L.v1[1] = fltNegOne;
     L.v1[2] = lbl_80561A44;
     L.v2[0] = fltOne;
     L.v2[1] = lbl_80561A44;
@@ -382,15 +382,15 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     L.e[0].pos[0] = lbl_80561A44;
     L.e[0].pos[1] = lbl_80561A44;
     L.e[0].pos[2] = lbl_80561A44;
-    L.e[1].pos[0] = L.v1[0] + L.v2[0] * lbl_80561A50;
-    L.e[1].pos[1] = L.v1[1] + L.v2[1] * lbl_80561A50;
-    L.e[1].pos[2] = L.v1[2] + L.v2[2] * lbl_80561A50;
+    L.e[1].pos[0] = L.v1[0] + L.v2[0] * fltNegOne;
+    L.e[1].pos[1] = L.v1[1] + L.v2[1] * fltNegOne;
+    L.e[1].pos[2] = L.v1[2] + L.v2[2] * fltNegOne;
     L.e[2].pos[0] = L.v1[0] + L.v2[0] * fltOne;
     L.e[2].pos[1] = L.v1[1] + L.v2[1] * fltOne;
     L.e[2].pos[2] = L.v1[2] + L.v2[2] * fltOne;
-    L.e[3].pos[0] = L.v1[0] + L.v3[0] * lbl_80561A50;
-    L.e[3].pos[1] = L.v1[1] + L.v3[1] * lbl_80561A50;
-    L.e[3].pos[2] = L.v1[2] + L.v3[2] * lbl_80561A50;
+    L.e[3].pos[0] = L.v1[0] + L.v3[0] * fltNegOne;
+    L.e[3].pos[1] = L.v1[1] + L.v3[1] * fltNegOne;
+    L.e[3].pos[2] = L.v1[2] + L.v3[2] * fltNegOne;
     L.e[4].pos[0] = L.v1[0] + L.v3[0] * fltOne;
     L.e[4].pos[1] = L.v1[1] + L.v3[1] * fltOne;
     L.e[4].pos[2] = L.v1[2] + L.v3[2] * fltOne;
@@ -1384,7 +1384,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     }
 }
 #pragma pop
-extern float lbl_80561A50, lbl_80561AC0;
+extern float fltNegOne, lbl_80561AC0;
 extern void *memset(void *, int, unsigned long);
 extern void resetAnimPlayer(void);
 #pragma push
@@ -1723,14 +1723,14 @@ typedef struct {
 int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
     extern double mslSqrt(float);
     extern void setupGroundCameraFrame(void *, void *, float *);
-    /* lbl_80561A50 = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), fltOne = 1.0f */
-    extern float fltOne, lbl_80561A50, lbl_80561AD0;
+    /* fltNegOne = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), fltOne = 1.0f */
+    extern float fltOne, fltNegOne, lbl_80561AD0;
     float dirXZ[2], length, minimum, scale;
     CameraKey *key;
     if (index < keyList->keyCount) {
         key = &keyList->keys[index];
-        dirXZ[0] = key->x * lbl_80561A50;
-        dirXZ[1] = key->z * lbl_80561A50;
+        dirXZ[0] = key->x * fltNegOne;
+        dirXZ[1] = key->z * fltNegOne;
         length = (float)mslSqrt(dirXZ[0] * dirXZ[0] + dirXZ[1] * dirXZ[1]);
         minimum = lbl_80561AD0;
         minimum = (minimum > length) ? minimum : length;
@@ -1781,7 +1781,7 @@ void fn_80174918(void *arg0, int arg1)
   extern float lbl_80561A54;
   extern float lbl_80561A44;
   extern float fltOne;
-  extern float lbl_80561A50;
+  extern float fltNegOne;
   extern float lbl_80561A3C;
   extern float lbl_80561ADC;
   char * const base = lbl_80330F48;
@@ -1949,7 +1949,7 @@ void fn_80174918(void *arg0, int arg1)
       if (ok != 0)
       {
         y = getTimerFraction(((unsigned char *) arg0) + 0x184);
-        if (y >= lbl_80561A50)
+        if (y >= fltNegOne)
         {
             if (y > fltOne)
         {
@@ -1980,7 +1980,7 @@ void fn_80174918(void *arg0, int arg1)
       if (ok != 0)
       {
         y = getTimerFraction(((unsigned char *) arg0) + 0x17C);
-        if (y < lbl_80561A50)
+        if (y < fltNegOne)
         {
           val = y;
         }
@@ -2011,7 +2011,7 @@ void fn_80174918(void *arg0, int arg1)
       if (ok != 0)
       {
         y = getTimerFraction(((unsigned char *) arg0) + 0x18C);
-        if (y < lbl_80561A50)
+        if (y < fltNegOne)
         {
           val = y;
         }
@@ -2042,7 +2042,7 @@ void fn_80174918(void *arg0, int arg1)
       if (ok != 0)
       {
         y = getTimerFraction(((unsigned char *) arg0) + 0x174);
-        if (y < lbl_80561A50)
+        if (y < fltNegOne)
         {
           val = y;
         }
@@ -2135,7 +2135,7 @@ extern "C" void fn_80175228(void *obj) {
 }
 
 #pragma cplusplus reset
-extern float lbl_80561A44, lbl_80561A50, lbl_80561A54, lbl_80561AB8, lbl_80561ADC, lbl_80561AE0, lbl_80561AE4, lbl_80561AE8;
+extern float lbl_80561A44, fltNegOne, lbl_80561A54, lbl_80561AB8, lbl_80561ADC, lbl_80561AE0, lbl_80561AE4, lbl_80561AE8;
 extern char lbl_80330F48[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
 extern void *getGameStateSub(void);
@@ -2149,7 +2149,7 @@ extern void hudDrawWidgetPair(void *, const char *, const char *, int);
 extern void hudPrintFormatted(void *, void *, void *, ...);
 extern float fltOne;
 static inline float HudEase(float t) {
-    if (t < lbl_80561A50) return lbl_80561A50;
+    if (t < fltNegOne) return fltNegOne;
     if (t > fltOne) return fltOne;
     if (t > lbl_80561A44) return t * (-2.0f * t * t) + 3.0f * t * t;
     return t * (-2.0f * t * t) - 3.0f * t * t;
