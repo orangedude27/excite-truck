@@ -2639,18 +2639,18 @@ void fn_8011A1A0(u32 *data, u32 size) {
     }
 }
 #pragma scheduling on
-u32 dvdReadSync(void *dvdFile, u32 startOffset, s32 dstAddr, u32 byteCount) {
-    /* Synchronously read byteCount bytes from the DVD file at startOffset into
-       dstAddr through an aligned stack buffer; returns bytes read, 0 on drive error. */
+u32 dvdReadSync(void *file, u32 offset, s32 dst, u32 count) {
+    /* Synchronously read count bytes from the DVD file at offset into dst
+       through an aligned stack buffer; returns bytes read, 0 on drive error. */
     u8 buffer[0x41F];
-    register void *block = dvdFile;
+    register void *block = file;
     register u32 bufferAddr;
     register u32 bufCapacity;
     register s32 totalRead = 0;
     register u32 chunkSize;
-    register s32 bytesLeft = (s32)byteCount;
-    register s32 dstPtr = dstAddr;
-    register s32 readOffset = (s32)startOffset;
+    register s32 bytesLeft = (s32)count;
+    register s32 dstPtr = dst;
+    register s32 readOffset = (s32)offset;
 
     bufferAddr = (u32)(buffer + 0x1F) & 0xFFFFFFE0;
     bufCapacity = ((u32)(buffer + 0x41F) - bufferAddr) & 0xFFFFFFE0;
