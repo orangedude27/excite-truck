@@ -50,25 +50,26 @@ struct AcTable { int w[24]; };
 int parseTextJustify(const char *justify, int unused) {
     /* Parse a text "justify" attribute into an alignment bitmask.
        justifyAlignTable is a table of 12-byte { substring, flagBit, horizontal } records:
-       left=1, right=2, center=4 (horizontal); top=8, middle=0x10, bottom=0x20,
-       baseline=0x40 (vertical). Missing an axis defaults to center (4) / middle (0x10). */
+       left=1, right=2, center=4 (horizontal); top=8, middle=0x10, baseline=0x20,
+       bottom=0x40 (vertical). Missing an axis defaults to center (4) / middle (0x10). */
     struct AcTable entries;
     int alignFlags = 0;
     int sawHorizontal = 0;
     int sawVertical = 0;
     entries = *(struct AcTable *)justifyAlignTable;
     {
-        int *entry = (int *)&entries;
-        while (entry[0] != 0) {
-            if (strstr(justify, (const char *)entry[0]) != 0) {
+        struct JustifyEntry { const char *name; int flag; unsigned char horizontal; unsigned char pad[3]; };
+        struct JustifyEntry *entry = (struct JustifyEntry *)&entries;
+        while (entry->name != 0) {
+            if (strstr(justify, entry->name) != 0) {
                 int masked = alignFlags & 7;
-                unsigned char horizontal = ((unsigned char *)entry)[8];
+                unsigned char horizontal = entry->horizontal;
                 if (horizontal != 0) masked = alignFlags & ~7;
-                alignFlags = masked | entry[1];
+                alignFlags = masked | entry->flag;
                 sawHorizontal = (sawHorizontal != 0 || horizontal != 0);
                 sawVertical = (sawVertical != 0 || horizontal == 0);
             }
-            entry = (int *)((char *)entry + 12);
+            entry++;
         }
     }
     if (sawHorizontal == 0) alignFlags |= 4;
