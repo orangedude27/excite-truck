@@ -3286,7 +3286,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
     #define STR_OUTSIDE &lbl_8055AD40
     extern int fn_80179630(int);
     extern int getRegisteredObject(int);
-    extern int fn_80179650(void);
+    extern int getRecordPlayerCount(void);
     extern int fn_80139B5C(int, int);
     extern void *getDeitySlot(int);
     extern void *fn_801B83A0(void);
@@ -3356,7 +3356,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
         ase->state = TIMED_EFFECT_RUNNING;
         if (ase->killBound != 0) {
             playerSlot = 0;
-            while (playerSlot < fn_80179650()) {
+            while (playerSlot < getRecordPlayerCount()) {
                 objectIndex = fn_80179630(playerSlot);
                 insideKillBound = fn_80139B5C(getRegisteredObject(objectIndex), (int)ase->killBound);
                 if (insideKillBound != 0) {

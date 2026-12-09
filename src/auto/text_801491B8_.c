@@ -46,7 +46,7 @@ extern s32 fn_801609C4(s32);
 extern s32 boundedSprintf(void *, s32, ...);
 extern void Abend_Log(void *, ...);
 extern void resetAnimPlayer(void *);
-extern s32 fn_80179650(void);
+extern s32 getRecordPlayerCount(void);
 extern u8 lbl_8032D358[];
 extern u8 lbl_8032E1E4[];
 extern u8 lbl_8032E1D8[];
@@ -166,7 +166,7 @@ typedef struct { VTable8014E9C4 *vtable; } Object8014E9C4;
 
 extern s32 lbl_8055E238;
 extern s32 lbl_8055E23C;
-extern s32 fn_80179650(void);
+extern s32 getRecordPlayerCount(void);
 extern s32 GetRacerCount(void);
 extern s32 getPlayerConfigLong(s32);
 extern s32 GetPlayerCarIndex(s32);
@@ -593,7 +593,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     id = *(s32 *)(params + 4);
     boundedSprintf(self + 0x2C, 0x14, lbl_80559F04, id);
     StrCopyN80149658(self + 0x40, getOrdinalText(id), 5);
-    if (fn_80179650() == 1) {
+    if (getRecordPlayerCount() == 1) {
         boundedSprintf(buf, 0x32, msgTable + 0x30, *(s32 *)(params + 4));
         StrCopyN80149658(self + 0x1FD, getLocalizedText(buf), 0x28);
     } else {
@@ -750,7 +750,7 @@ extern s32 fn_801609C4(s32);
         index = (int)(frame < lbl_80561648 ? frame - lbl_8056163C : lbl_8056163C + frame);
     }
     words[0] = index;
-    if (fn_80179650() > 1) {
+    if (getRecordPlayerCount() > 1) {
         rate = fn_80149F00(state, sound);
         value = *(int *)((char *)state + 0x10) == 0
             ? *(int *)((char *)state + 0x14) + (int)((f32)*(int *)((char *)state + 0x18) * rate)
@@ -3491,7 +3491,7 @@ void fn_80150BDC(void *arg0) {
     f29 = fn_801B306C();
     if (*(u8 *)(b + 0x450) == 0 && f29 < lbl_805616E4) {
         *(u8 *)(b + 0x450) = 1;
-        if (*(void **)(b + 0x44C) != 0 && isChallengeTaskActive() == 0 && fn_80179650() == 1 && fn_80009C84() == 0) {
+        if (*(void **)(b + 0x44C) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && fn_80009C84() == 0) {
             void *p = *(void **)(b + 0x44C);
             *(s8 *)((char *)p + 0x49) = 1;
             *(s8 *)((char *)p + 0x4B) = 0;
@@ -3530,10 +3530,10 @@ void fn_80150BDC(void *arg0) {
                 }
             } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
                 char *r24 = b + 0x454, *r23p = b;
-                for (r22 = 0; r22 < fn_80179650(); r22++, r24 += 0x240, r23p += 0x240) {
+                for (r22 = 0; r22 < getRecordPlayerCount(); r22++, r24 += 0x240, r23p += 0x240) {
                     if (r29 == fn_80179630(r22)) {
                         if (*(u8 *)(r28 + 0xA0) == 0) fn_8014D700(r28, (s32)r24);
-                        if (*(s32 *)(r23p + 0x454) == 2 && fn_80179650() > 1) {
+                        if (*(s32 *)(r23p + 0x454) == 2 && getRecordPlayerCount() > 1) {
                             s32 flag;
                             s32 lt = *(f32 *)(b + 0x8DC) - *(f32 *)(b + 0x8D4) < *(f32 *)(b + 0x8D8);
                             if (lt) {
@@ -3656,7 +3656,7 @@ s32 fn_80151604(void) { return 0; }
    otherwise 0x160B or 0x564B depending on the stored value, with bit 6 masked off. */
 s32 fn_8015160C(void) {
 #define raceStateActive isChallengeTaskActive
-#define raceStateValue  fn_80179650
+#define raceStateValue  getRecordPlayerCount
     if (raceStateActive() != 0) {
         return 0x5608;
     }
@@ -4501,7 +4501,7 @@ void fn_801539C0(s32 owner, s32 playerIndex) {
     }
 }
 
-extern s32 fn_80179650(void);
+extern s32 getRecordPlayerCount(void);
 extern s32 GetRacerCount(void);
 extern s32 getPlayerConfigLong(s32);
 extern s32 GetPlayerCarIndex(s32);
@@ -4518,7 +4518,7 @@ s32 fn_80153A38(void *base) {
        or the per-slot state at (index*0x240 + 0x454) is 2. */
     s32 i;
 
-    fn_80179650();
+    getRecordPlayerCount();
     for (i = 0; i < GetRacerCount(); i++) {
         if (*(u8 *)((u8 *)base + getPlayerConfigLong(i) * 0xC0 + 0xA84) == 0 &&
             *(s32 *)((u8 *)base + i * 0x240 + 0x454) != 2) {
@@ -4569,7 +4569,7 @@ u32 fn_80153AC8(void) {
     extern void fn_8001DFCC(void);
     u8 *base = (u8 *)arg0;
     Dummy *obj = (Dummy *)arg0;
-    s32 count = fn_80179650();
+    s32 count = getRecordPlayerCount();
     u8 *entry = base + getPlayerConfigLong(arg1) * 0xC0;
     u8 *target = entry + 0x9E4;
     if (entry[0xA84] == 0) {
@@ -5296,7 +5296,7 @@ void fn_80154D30(char *p) {
     value=getDifficultyValue((s32)*__AXFXGetLfoSinTable_801769CC(),*(s32 *)((char *)table+8));
     if(*(s32 *)((char *)__AXFXGetLfoSinTable_801769CC()+0x10)&1) value=lbl_80561724;
     *(f32 *)(p+0x8dc)=value; *(f32 *)(p+0x8e0)=value;
-    if(fn_80179650()>1) *(f32 *)(p+0x8d8)=lbl_80561728;
+    if(getRecordPlayerCount()>1) *(f32 *)(p+0x8d8)=lbl_80561728;
 }
 #pragma pop
 
@@ -6076,7 +6076,7 @@ void fn_8014F194(void *arg0) {
     u8 *var_r6_5, *var_r6_6, *var_r6_7, *var_r6_8, *var_r6_9, *var_r6_10, *var_r6_11;
     u8 *var_r7_4, *var_r7_5, *var_r8, *var_r9, *var_r5_9, *var_r5_10, *var_r3_2, *var_r3_3;
 
-    temp_r3 = fn_80179650();
+    temp_r3 = getRecordPlayerCount();
     temp_r0 = temp_r3 ^ 1;
     temp_r4 = temp_r0 >> 1;
     temp_r30 = (u32)(temp_r4 - (temp_r0 & temp_r3)) >> 0x1FU;

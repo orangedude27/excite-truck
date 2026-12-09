@@ -1968,7 +1968,7 @@ extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);
 extern void resetRingChallengeRound(void *);
-extern s32 fn_80179650(void);
+extern s32 getRecordPlayerCount(void);
 #pragma scheduling invalid_target
 void fn_8016E880(void *arg0, void *arg1) {
     /* Initializes an output record from an input descriptor: copies count, stores current context, sets flags, and expands each input item into a 0x14-byte entry. */
@@ -1978,7 +1978,7 @@ void fn_8016E880(void *arg0, void *arg1) {
     s32 offset;
     s32 index;
     *(s32 *)output = *(s32 *)(input + 8);
-    *(s32 *)(output + 4) = fn_80179650();
+    *(s32 *)(output + 4) = getRecordPlayerCount();
     *(u8 *)(output + 0xD) = 1;
     *(u8 *)(output + 0xE) = 0;
     index = 0;
@@ -2895,7 +2895,7 @@ extern "C" void refreshRingSetMapMarker(void *);
 extern "C" void resetChallengeSetEntry(void *, s32);
 extern "C" f32 fn_8016FD58(void);
 extern "C" void fn_80170E98(void *, void *, s32);
-extern "C" s32 fn_80179650(void);
+extern "C" s32 getRecordPlayerCount(void);
 extern "C" f32 fn_801B306C(void);
 extern "C" void fn_801CB5DC(s32, s32, s32);
 extern "C" void fn_801CB648(s32, s32, f32);
@@ -3004,7 +3004,7 @@ extern "C" void fn_80170414(void *arg0) {
     temp_f1 = fn_801B306C();
     if (((s32) (*(u8 *)((char *)(arg0) + 0xA8)) == 0) && (temp_f1 < lbl_805619A8)) {
         (*(u8 *)((char *)(arg0) + 0xA8)) = 1U;
-        if (((void *) (*(void **)((char *)(arg0) + 0xA4)) != 0) && (isChallengeTaskActive() == 0) && (fn_80179650() == 1) && (fn_80009C84() == 0)) {
+        if (((void *) (*(void **)((char *)(arg0) + 0xA4)) != 0) && (isChallengeTaskActive() == 0) && (getRecordPlayerCount() == 1) && (fn_80009C84() == 0)) {
             temp_r3 = (*(void **)((char *)(arg0) + 0xA4));
             (*(s8 *)((char *)(temp_r3) + 0x49)) = 1;
             (*(s8 *)((char *)(temp_r3) + 0x4B)) = 0;
@@ -3734,7 +3734,7 @@ extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);
 extern void resetRingChallengeRound(void *);
-extern s32 fn_80179650(void);
+extern s32 getRecordPlayerCount(void);
 
 /* Append one pointer, returning the slot that received it. */
 #pragma push

@@ -930,7 +930,7 @@ extern void fn_80160230(void *, void *);
 extern int fn_8019321C(void *, void *, void *);
 extern int fn_8014C75C(int, void *);
 extern void fn_8001BA68(void *);
-extern int fn_80179650(void);
+extern int getRecordPlayerCount(void);
 extern void fn_80179630(int);
 extern void getRegisteredObject(void);
 #pragma scheduling invalid_target
@@ -976,7 +976,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             }
             n++;
         } while (n < 0x32);
-        for (n = 0; n < fn_80179650(); n++) {
+        for (n = 0; n < getRecordPlayerCount(); n++) {
             fn_80179630(n);
             getRegisteredObject();
             t27 = ((int (*)(void))fn_801602B4)() + 0x24;

@@ -491,7 +491,7 @@ public:
 extern "C" s32 fn_80128668(void*);
 extern "C" s32 stricmp(const char *, const char *);
 extern "C" void fn_801CB750(s32, s32);
-extern "C" s32 fn_80179650();
+extern "C" s32 getRecordPlayerCount();
 extern "C" s32 isReplayPlayback();
 extern "C" void addPendingCounterValue(s32, s32);
 extern "C" void getLocalizedText(void*);
@@ -1796,7 +1796,7 @@ extern "C" void fn_80158E88(void* self, void* context) {
     }
     selectedValue = *(s32*)((u8*)(*(u32*)((u8*)self + 8) +
         (*(s32*)((u8*)self + 0xC) - 1) * 0x38) + 4);
-    if (selectedValue > 0 && fn_80179650() == 1 &&
+    if (selectedValue > 0 && getRecordPlayerCount() == 1 &&
         *(s32*)((u8*)context + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
         addPendingCounterValue(3, selectedValue);
     }
@@ -2325,7 +2325,7 @@ check:
 // whose bonus ended. It runs the pre-hook, and if the tracker has an active
 // banked count (tracker + 0x264 > 0) hands the hooked context to fn_80158F34b;
 // then banks the last record's scored count in the "tree_run" lifetime counter
-// -- only for a single player run (fn_80179650() == 1) in the ordinary truck
+// -- only for a single player run (getRecordPlayerCount() == 1) in the ordinary truck
 // (player + 0x1F0 == 0x50) that is not a replay playback (isReplayPlayback()).
 extern "C" void fn_8015A538(void* tracker, void* player) {
     void* hookedPlayer = player;
@@ -2336,7 +2336,7 @@ extern "C" void fn_8015A538(void* tracker, void* player) {
     void* records = *(void**)((char*)tracker + 8);
     void* lastRecord = (void*)((s32)records + (*(s32*)((char*)tracker + 0xC) - 1) * 0x38);
     s32 scoredCount = *(s32*)((char*)lastRecord + 4);
-    if (scoredCount > 0 && fn_80179650() == 1 && *(s32*)((char*)player + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
+    if (scoredCount > 0 && getRecordPlayerCount() == 1 && *(s32*)((char*)player + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
         addPendingCounterValue(4, scoredCount);
     }
 }
@@ -2899,7 +2899,7 @@ extern "C" void endCrashBonusTracker(void *tracker, void *player) {
     }
     scoredCount = *(s32*)(*(u8**)((u8*)tracker + 8) +
                           (*(s32*)((u8*)tracker + 0xC) - 1) * 0x38 + 4);
-    if (scoredCount > 0 && fn_80179650() == 1 &&
+    if (scoredCount > 0 && getRecordPlayerCount() == 1 &&
         *(s32*)((u8*)player + 0x1F0) == 0x50 &&
         isReplayPlayback() == 0) {
         addPendingCounterValue(7, scoredCount);
@@ -3802,7 +3802,7 @@ extern "C" void fn_8015D270(void* self, void* param) {
     void* entries = *(void**)((u8*)self + 8);
     void* lastEntry = (void*)((s32)entries + (*(s32*)((u8*)self + 0xC) - 1) * 0x38);
     s32 entryId = *(s32*)((u8*)lastEntry + 4);
-    if (entryId > 0 && fn_80179650() == 1 && *(s32*)((u8*)param + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
+    if (entryId > 0 && getRecordPlayerCount() == 1 && *(s32*)((u8*)param + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
         addPendingCounterValue(6, entryId);
     }
 }
@@ -4778,7 +4778,7 @@ extern "C" void fn_80159488(Unk801577F0* object) {
 // player whose bonus ended.  It hands the value built up so far to emitBonusTrackerValue,
 // which scores it into the record being filled and resets the progress
 // counters; banks the last record's count of scored values in the "drift"
-// lifetime counter -- only for a single player run (fn_80179650() == 1) in the
+// lifetime counter -- only for a single player run (getRecordPlayerCount() == 1) in the
 // ordinary truck (player + 0x1F0 == 0x50) that is not a replay playback
 // (isReplayPlayback()); and asks the tracker's drift sound to stop, the way
 // updateDriftSound does once the truck stops sliding.
@@ -4790,7 +4790,7 @@ extern "C" void endDriftBonus(void *tracker, void *player) {
         emitBonusTrackerValue(tracker, playerArg);
     }
     scoredCount = ((BonusRecord *)*(u32 *)((u8 *)tracker + 8))[(s32)(*(s32 *)((u8 *)tracker + 0xC) - 1)].scoredCount;
-    if (scoredCount > 0 && fn_80179650() == 1 && *(s32 *)((u8 *)player + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
+    if (scoredCount > 0 && getRecordPlayerCount() == 1 && *(s32 *)((u8 *)player + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
         addPendingCounterValue(ACH_COUNTER_DRIFT, scoredCount);
     }
     u8 *sound = *(u8 **)((u8 *)tracker + 0x278);

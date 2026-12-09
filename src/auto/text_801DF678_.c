@@ -418,7 +418,7 @@ extern double lbl_80562C50;
 extern int sScreenWidth;
 extern char lbl_80339738[];
 extern int GetPlayerCarIndex(int);
-extern int fn_80179650(void);
+extern int getRecordPlayerCount(void);
 extern int fn_801B8570(int);
 extern int isPhysicsReady(void);
 extern int fn_80161BB8(void);
@@ -458,7 +458,7 @@ extern "C" void drawWhiteoutFlash(void) {
 
     manager = gEffectManager;
     subjectIndex = GetPlayerCarIndex(0);
-    if (fn_80179650() == 1 && fn_801B8570(subjectIndex) && !isPhysicsReady() && !fn_80161BB8()) {
+    if (getRecordPlayerCount() == 1 && fn_801B8570(subjectIndex) && !isPhysicsReady() && !fn_80161BB8()) {
         halfWindow = WO_DURATION / WO_DURATION_DIV;
         temp = getGameTimeSeconds() - *(float *)((char *)manager + subjectIndex * 0x1C + 8);
         temp = halfWindow - temp;
@@ -684,7 +684,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
         }
         changed = 0;
         if (entry->timer < zero && entry->active == 0) {
-            if (*(unsigned char *)(vehicle + 0x260E) != 0 && sinceSlip < slipLimit && fn_80179650() == 1) {
+            if (*(unsigned char *)(vehicle + 0x260E) != 0 && sinceSlip < slipLimit && getRecordPlayerCount() == 1) {
                 entry->charge += chargeStep;
                 if (*(int *)((char *)manager + *(int *)((char *)manager + 0x108) * 4 + 0xFC) != 0 && *(int *)(vehicle + 0x1F0) == 0x50 && fn_80009C84() == 0) {
                     char *effect = (char *)*(int *)((char *)manager + *(int *)((char *)manager + 0x108) * 4 + 0xFC);
