@@ -100,7 +100,7 @@ extern "C" void fn_8026B1D0(void *obj_) {
 #pragma cplusplus reset
 extern int *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(int);
-extern void *fn_80028E00(char *, const char *);
+extern void *gameStrcat(char *, const char *);
 extern int fn_8012C33C(char *);
 extern void *getValueFile(char *);
 extern void releaseValueFile(void *);
@@ -152,7 +152,7 @@ extern "C" void fn_8026B260(void) {
         strncpy(name, dot, 11);
         dot = strchr(name, '.');
         if (dot) *dot = iteratorOrZero;
-        fn_80028E00(name, (const char *)&lbl_8055C504);
+        gameStrcat(name, (const char *)&lbl_8055C504);
         if (!fn_8012C33C(name)) {
             Abend_Log(base + 0xC, name);
             return;

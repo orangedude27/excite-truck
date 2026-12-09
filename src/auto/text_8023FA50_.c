@@ -11,7 +11,7 @@ __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055BAB8[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 __declspec(section ".sdata") extern char lbl_8055BD3C[];
-extern void fn_80028E00(void *);
+extern void gameStrcat(void *);
 extern void *operatorNew(int, void *);
 extern void *fn_802439E8(void *, char *, int);
 extern void fn_8022D228(void *, int, int);
@@ -79,7 +79,7 @@ int fn_8023FAD4(char *arg0, int arg1) {
     int i;
     char *s = lbl_80342278;
 
-    ((void (*)(char *, char *))fn_80028E00)(arg0, lbl_8055BD38);
+    ((void (*)(char *, char *))gameStrcat)(arg0, lbl_8055BD38);
     obj = operatorNew(0x38, s + 0x10);
     if (obj != 0) {
         obj = fn_802439E8(obj, arg0, arg1);

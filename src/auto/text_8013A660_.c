@@ -15,7 +15,7 @@ extern float lbl_80559C98;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
 extern float fn_8013B5DC(int, int);
-extern int fn_80028E00(char *, int);
+extern int gameStrcat(char *, int);
 extern int getDifficultyPrefix(int);
 extern int Abend_Panic(char *, ...);
 extern char lbl_8032C1A0[];
@@ -77,7 +77,7 @@ int getDifficultyPrefix(int difficultyIndex) {
 char *buildDifficultyElementName(char *dest, int prefixIndex, int suffix) {
     /* Builds a name by copying the difficulty prefix for prefixIndex and appending the suffix. */
     strcpy(dest, (char *)getDifficultyPrefix(prefixIndex));
-    fn_80028E00(dest, suffix);
+    gameStrcat(dest, suffix);
     return dest;
 }
 #pragma pop

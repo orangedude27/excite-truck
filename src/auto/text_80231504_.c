@@ -800,7 +800,7 @@ void fn_802324D8(void) {
 
 #pragma pop
 extern void *getResourceData(const char *, s32, u32 *, s32 *, u8 *, u8 *);
-extern void fn_80028E00(char *, const char *);
+extern void gameStrcat(char *, const char *);
 extern s32 RegisterTextureWithResource(char *, s32);
 extern u32 lbl_8055B9D4;
 
@@ -905,7 +905,7 @@ extern u32 lbl_8055B9D4;
     /* The texture resource is named after the first 11 characters of the file name. */
     strncpy(nameBuffer.name, name, 0xB);
     nameBuffer.name[0xB] = 0;
-    fn_80028E00(nameBuffer.name, (const char *)&gTexExtension);
+    gameStrcat(nameBuffer.name, (const char *)&gTexExtension);
     if (strlen(nameBuffer.name) > 0x10) {
         ((void (*)(const char *, ...))Abend_Panic)(stringBase + GTEX_MSG_NAME_TOO_LONG, nameBuffer.name, 0x10, strlen(nameBuffer.name));
     }

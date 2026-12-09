@@ -202,7 +202,7 @@ void fn_801E6B98(void* object) {
 extern void *getResourceData(const char *, unsigned int, int *, int *, unsigned char *, unsigned char *);
 extern char *strcpy(char *, const char *);
 extern char *gameStrrchr(const char *, int);
-extern void fn_80028E00(char *, const char *);
+extern void gameStrcat(char *, const char *);
 extern const char STR_ANIM_CANT_GET[];
 extern const char STR_ANIM_WRONG_VERSION[];
 extern char sAn0Ext;
@@ -232,7 +232,7 @@ void *loadAnimResource(char *arg0) {
         if (dot != 0)
             *dot = 0;
     }
-    fn_80028E00(animData + 0x10, &sAn0Ext);
+    gameStrcat(animData + 0x10, &sAn0Ext);
     return animData;
 }
 

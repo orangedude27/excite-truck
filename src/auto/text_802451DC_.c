@@ -117,7 +117,7 @@ extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void fn_802C92D8(void);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern float getTextWidth(int, char *, float);
-extern void fn_80028E00(char *, char *);
+extern void gameStrcat(char *, char *);
 extern void fn_802335F0(char *, int, float, float);
 extern void DrawList_drawLetterboxBars(int);
 extern void DrawList_shutdown(void);
@@ -482,7 +482,7 @@ void fn_8024590C(int *a, int *b)
     strcpy(tail, &lbl_8055BE60);
     for (i = 0; i < ((int) (lbl_80563888 * f)); i++)
     {
-      fn_80028E00(tail, &lbl_8055BE64);
+      gameStrcat(tail, &lbl_8055BE64);
     }
 
     fn_802335F0(tail, a[4], lbl_8056388C, lbl_80563890);
