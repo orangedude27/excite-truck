@@ -3307,8 +3307,8 @@ extern "C" void fn_800DB098(void* material, void* option) {
         virtual void v4();
         virtual void Animate(u16, void*);
     };
-    extern const char lbl_8031F1FC[];
-    extern const char lbl_8031F1D8[];
+    extern const char zzLblF1FC[];
+    extern const char zzLblF1D8[];
     u8* base = (u8*)material;
     struct { void *node; } cursor;
     cursor.node = *(void**)(base + 0x1C);
