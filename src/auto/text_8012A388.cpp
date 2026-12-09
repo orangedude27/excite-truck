@@ -3589,31 +3589,31 @@ extern "C" s32 getResourceSizeAligned(void *handle) {
 
 extern "C" s32 StreamRead(s32, s32, void *);
 extern "C" const char sAlreadyResidentMsg[];
-extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fileOffset) {
+/* Start an async stream read of the entry's chunk (sector = manager stream base + absolute offset / 2048), or, if the entry is already loaded, log it, memcpy the resident data into dst and finish the request with handle -1. */ extern "C" void startStreamTransfer(void *request, s32 dst, s32 maxBytes, s32 fileOffset) {
     /* Start or satisfy a stream read request: queue a disc read unless the file is resident, then copy resident data. */
-    void *context;
-    void *file = *(void * volatile *)((u8 *)request + 4);
-    void *residentFile;
-    s32 offset;
-    s32 adjustedOffset;
-    if ((*(volatile u32 *)((u8 *)file + 0x34) & 8) == 0) {
-        residentFile = *(void * volatile *)((u8 *)request + 4);
-        context = *(void * volatile *)((u8 *)request + 8);
-        adjustedOffset = fileOffset + *(volatile s32 *)((u8 *)residentFile + 0x2C);
-        context = (void *)*(volatile s32 *)((u8 *)context + 0x80);
-        offset = (s32)context + adjustedOffset;
-        context = *(void * volatile *)((u8 *)request + 8);
+    void *manager;
+    void *entry = *(void * volatile *)((u8 *)request + 4);
+    void *entryReload;
+    s32 absoluteOffset;
+    s32 archiveOffset;
+    if ((*(volatile u32 *)((u8 *)entry + 0x34) & 8) == 0) {
+        entryReload = *(void * volatile *)((u8 *)request + 4);
+        manager = *(void * volatile *)((u8 *)request + 8);
+        archiveOffset = fileOffset + *(volatile s32 *)((u8 *)entryReload + 0x2C);
+        manager = (void *)*(volatile s32 *)((u8 *)manager + 0x80);
+        absoluteOffset = (s32)manager + archiveOffset;
+        manager = *(void * volatile *)((u8 *)request + 8);
         *(s32 *)((u8 *)request + 0xC) = ((s32 (*)(s32, s32, s32, s32))StreamRead)(
-            *(volatile s32 *)((u8 *)context + 0xA4) + offset / 2048, buffer, size, fileOffset);
-        *(s32 *)((u8 *)request + 0x10) = buffer + (offset & 0x7FF);
-        *(s32 *)((u8 *)request + 0x14) = size;
+            *(volatile s32 *)((u8 *)manager + 0xA4) + absoluteOffset / 2048, dst, maxBytes, fileOffset);
+        *(s32 *)((u8 *)request + 0x10) = dst + (absoluteOffset & 0x7FF);
+        *(s32 *)((u8 *)request + 0x14) = maxBytes;
     } else {
-        Abend_Log(sAlreadyResidentMsg, file);
-        file = *(void * volatile *)((u8 *)request + 4);
-        memcpy((void *)buffer, (void *)(*(u32 *)((u8 *)file + 0x3C) + 8), *(u32 *)((u8 *)file + 0x28));
-        *(s32 *)((u8 *)request + 0x10) = buffer;
+        Abend_Log(sAlreadyResidentMsg, entry);
+        entry = *(void * volatile *)((u8 *)request + 4);
+        memcpy((void *)dst, (void *)(*(u32 *)((u8 *)entry + 0x3C) + 8), *(u32 *)((u8 *)entry + 0x28));
+        *(s32 *)((u8 *)request + 0x10) = dst;
         *(s32 *)((u8 *)request + 0xC) = -1;
-        *(s32 *)((u8 *)request + 0x14) = size;
+        *(s32 *)((u8 *)request + 0x14) = maxBytes;
     }
 }
 
