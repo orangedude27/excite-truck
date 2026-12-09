@@ -1350,7 +1350,7 @@ void checkFadeOutTrailDone(void) {
     }
 }
 
-extern int lbl_802FA750[5];
+extern int sCreditsFadeOutDescriptor[5];
 extern void registerFadeOutTrail(void);
 extern void checkFadeOutTrailDone(void);
 #pragma push
@@ -1394,7 +1394,7 @@ void requestCreditsFadeOut(void)
   menu.footer.v[2] = lbl_80498F58[2];
   menu.footer.v[3] = lbl_80498F58[3];
   menu.footer.v[4] = lbl_80498F58[4];
-  header = *(struct Header *)lbl_802FA750;
+  header = *(struct Header *)sCreditsFadeOutDescriptor;
   header.v[1] = (int)&menu;
   runDescriptorUiFlow(header.v, -999, -999, 1);
 }
