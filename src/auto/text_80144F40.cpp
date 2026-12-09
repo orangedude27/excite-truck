@@ -321,7 +321,7 @@ extern "C" float fn_801452E0(void *propertySource, const char *propertyName) {
 #pragma pop
 #pragma push
 #pragma dont_inline on
-extern "C" void initBasicTextEntry(void *outEntry, void *propertySource) {
+/* Initialize a basic on-screen text entry from property keys: id from "name", x/y from "x"/"y" (converted by legacyTextScreenX/Y when legacyTextCoords is set), justification from "elem_just". */ extern "C" void initBasicTextEntry(void *outEntry, void *propertySource) {
     /* Initializes a basic on-screen text entry (id, x, y, justification) from property keys. */
     class Obj {
     public:
