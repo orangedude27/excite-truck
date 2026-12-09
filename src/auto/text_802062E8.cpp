@@ -590,23 +590,27 @@ extern "C" void Sound3D_unusedHook(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
-    /* Dispatch queued float/int commands then forward (arg1,arg2) via vtable slot 4. */
-    unsigned char *p = (unsigned char *)arg0;
-    if (p[0x4D]) {
-        p[0x4D] = 0;
-        ((Dispatch80206B14 *)*(void **)(p + 0xC))->f13(*(float *)((char *)arg0 + 8));
+    /* Base-class Sound3D::update (vtable lbl_8033BDC0 slot +0x0C): flush this
+     * pass's queued mix values -- volume, rate and the effect-send flags -- to
+     * the VoiceSnd being played and clear their dirty flags, then chain on to
+     * the mix-value flush every sound class shares (slot +0x10, fn_80206A5C). */
+    struct MixFlush { virtual void f0(); virtual void f1(); virtual void flushMixValues(int, int); };
+    Sound3D *self = (Sound3D *)arg0;
+    if (self->volumeDirty) { /* 0x4D: hand `volume` to the sound */
+        self->volumeDirty = 0;
+        self->sound->setVolume(self->volume);
     }
-    if (p[0x4E]) {
-        void *obj = *(void **)(p + 0xC);
-        p[0x4E] = 0;
-        ((Dispatch80206B14 *)obj)->f12(*(float *)(p + 4));
+    if (self->rateDirty) {   /* 0x4E: hand `rate` to the sound */
+        VoiceSnd *sound = self->sound;
+        self->rateDirty = 0;
+        sound->setRate(self->rate);
     }
-    if (p[0x4F]) {
-        void *obj = *(void **)(p + 0xC);
-        p[0x4F] = 0;
-        ((Dispatch80206B14 *)obj)->f19(*(int *)(p + 0x14));
+    if (self->auxFlagsDirty) { /* 0x4F: hand the effect-send flags to the sound */
+        VoiceSnd *sound = self->sound;
+        self->auxFlagsDirty = 0;
+        sound->setAuxFlags(self->auxFlags);
     }
-    ((Dispatch4_80206B14 *)arg0)->f4(arg1, arg2);
+    ((MixFlush *)arg0)->flushMixValues(arg1, arg2);
 }
 #pragma scheduling on
 #pragma dont_inline reset
