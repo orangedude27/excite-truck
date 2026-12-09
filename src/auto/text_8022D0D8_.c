@@ -10,7 +10,7 @@ void fn_8022D0D8(void* list) {
 extern unsigned int strlen(const char *);
 #pragma push
 #pragma scheduling invalid_target
-void appendSuffixToStringList(unsigned char *buffer, int capacity, unsigned char *suffix) {
+/* Append suffix past the first entry of a double-NUL-terminated string list, clamped to capacity. */ void appendSuffixToStringList(unsigned char *buffer, int capacity, unsigned char *suffix) {
     unsigned char *cursor = buffer;
     int remaining = capacity;
     int copyRemaining;
