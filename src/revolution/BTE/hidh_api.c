@@ -319,7 +319,7 @@ tHID_STATUS HID_HostDeregister(void)
 	return HID_SUCCESS;
 }
 
-tHID_STATUS HID_HostRemoveDev(UINT8 dev_handle)
+/* Remove a device from the HID host table: close it if open, clear its in_use flag and connection state, then report success. */ tHID_STATUS HID_HostRemoveDev(UINT8 dev_handle)
 {
 	if (!hh_cb.reg_flag)
 		return HID_ERR_NOT_REGISTERED;
