@@ -39,7 +39,7 @@ __declspec(section ".sdata") extern char lbl_8055CA30[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Allocates an 8-byte object for a "FlipBookElem", initializes its vtable and a computed field from the "resource" and "config" virtual queries, and deletes it (returns NULL) if its validity check fails. */
-extern "C" void *createFlipBookElem(void *arg0) {
+/* Create a FlipBookElem for a "FlipBookElem" scene node: its "resource" and "config" queries build the FlipBook collection, and the element is deleted (NULL returned) when it turns out not to be valid. */ extern "C" void *createFlipBookElem(void *node) {
     struct Dummy {
         virtual void v0(int);
         virtual int v1();
@@ -64,20 +64,20 @@ extern "C" void *createFlipBookElem(void *arg0) {
         virtual void v20();
         virtual int v21(char *);
     };
-    s32 value;
-    void *obj;
-    obj = operatorNew(8, lbl_80349368);
-    if (obj != 0) {
-        *(void **)obj = &lbl_803493C0;
-        value = ((Dummy *)arg0)->v3(lbl_80349378);
-        *(s32 *)((char *)obj + 4) = FlipBook_create(value, ((Dummy *)arg0)->v21(lbl_8055CA30));
+    s32 resource;
+    void *element;
+    element = operatorNew(8, lbl_80349368);
+    if (element != 0) {
+        *(void **)element = &lbl_803493C0;
+        resource = ((Dummy *)node)->v3(lbl_80349378);
+        *(s32 *)((char *)element + 4) = FlipBook_create(resource, ((Dummy *)node)->v21(lbl_8055CA30));
     }
-    if (obj != 0 && ((Dummy *)obj)->v1() == 0) {
-        if (obj != 0)
-            ((Dummy *)obj)->v0(1);
-        obj = 0;
+    if (element != 0 && ((Dummy *)element)->v1() == 0) {
+        if (element != 0)
+            ((Dummy *)element)->v0(1);
+        element = 0;
     }
-    return obj;
+    return element;
 }
 
 #pragma dont_inline on
