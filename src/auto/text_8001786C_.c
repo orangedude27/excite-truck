@@ -142,7 +142,7 @@ void fn_80017944(EntryPairList *list) {
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-s32 fn_800179E4(void *key, s32 values, s32 count) {
+s32 containsValue(void *key, s32 values, s32 count) {
     s32 i;
     /* Linear membership test: true when key matches one of the count words. */
     for (i = 0; i < count; i++) {
@@ -153,16 +153,16 @@ s32 fn_800179E4(void *key, s32 values, s32 count) {
 
 s32 isObjectIdExcluded(s32 objectId, s32 exclusions) {
     /* True when objectId appears in the exclusion list (count at +0x24, values from +0x28). */
-    return fn_800179E4((void *)objectId, exclusions + 0x28, *(s32 *)(exclusions + 0x24));
+    return containsValue((void *)objectId, exclusions + 0x28, *(s32 *)(exclusions + 0x24));
 }
 
 #pragma dont_inline off
 
-extern s32 fn_800179E4(void *, s32, s32);
+extern s32 containsValue(void *, s32, s32);
 /* Membership test: true when `key` is one of the words in the counted array
  * pointed to by `countAndValues` (count at [0], values starting at [1]). */
 s32 fn_80017A20(void *key, s32 *countAndValues) {
-    return fn_800179E4(key, (s32)(countAndValues + 1), countAndValues[0]);
+    return containsValue(key, (s32)(countAndValues + 1), countAndValues[0]);
 }
 
 extern void *fn_80016464(s32);
