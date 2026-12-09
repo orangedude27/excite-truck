@@ -21,7 +21,7 @@ extern long fn_80178C1C(long *);
 extern float lbl_80561B60;
 void fn_80179EE8(void*, unsigned int);
 void fn_80128668(void*);
-extern unsigned char lbl_8055E46C;
+extern unsigned char fourCCScratch;
 extern long operatorNew(long, void *);
 extern long fn_801A6484(void);
 extern unsigned char lbl_8055A304;
@@ -502,7 +502,7 @@ int fn_801781C0(int modeId) {
 unsigned char *fourCCToString(long code) {
     /* Store a 32-bit four-character code in the static scratch buffer and
      * reverse its four bytes in place so it reads in order as a string. */
-    volatile unsigned char *buf = &lbl_8055E46C;
+    volatile unsigned char *buf = &fourCCScratch;
     int b2, b0, b1, b3;
     *(volatile long *)buf = code;
     b0 = buf[0];
@@ -1904,7 +1904,7 @@ int fn_80179CB0(void) {
 #undef gRaceBuffer
 }
 
-extern unsigned char lbl_8055E46C;
+extern unsigned char fourCCScratch;
 extern unsigned char lbl_8055A304;
 extern long operatorNew(long, void *);
 extern long fn_801A6484(void);
