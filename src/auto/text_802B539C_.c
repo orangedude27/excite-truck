@@ -250,32 +250,32 @@ extern "C" void fn_802B57B8(void) {
  * marked -2 so nothing frees them twice) and its model freed; then every
  * archive loadUMatArchives opened is deleted and the two lists and the
  * "global_parameters" item are cleared ready for the next load. */
-extern "C" void shutdownUMat(void) {
-    register int set;
-    register int offset;
-    register int texSlot;
+/* Free every UMat texture load and model, close the loaded archives, and clear the material-set lists. */ extern "C" void shutdownUMat(void) {
+    register int matSet;
+    register int byteOffset;
+    register int texLoadSlot;
     register int setIndex;
     register int texIndex;
     register int archiveIndex;
     register int modelId;
 
     setIndex = 0;
-    offset = 0;
+    byteOffset = 0;
     goto set_loop;
 set_loop_body:
     texIndex = 0;
-    set = (int)UMatSetList.entries + offset;
-    texSlot = set + 0x10; /* &((struct UMatSet *)set)->tex[0].load */
+    matSet = (int)UMatSetList.entries + byteOffset;
+    texLoadSlot = matSet + 0x10; /* &((struct UMatSet *)set)->tex[0].load */
     do {
-        releaseTextureSlot((int *)texSlot);
+        releaseTextureSlot((int *)texLoadSlot);
         texIndex += 1;
-        texSlot += 8;
+        texLoadSlot += 8;
     } while (texIndex < 4);
-    modelId = ((struct UMatSet *)set)->modelId;
+    modelId = ((struct UMatSet *)matSet)->modelId;
     if (modelId != -1) {
         ((void (*)(int))MRModel_ReleaseModel)(modelId);
     }
-    offset += 0x30;
+    byteOffset += 0x30;
     setIndex += 1;
 set_loop:
     if (setIndex < (int)UMatSetList.count) {
@@ -283,11 +283,11 @@ set_loop:
     }
 
     archiveIndex = 0;
-    offset = 0;
+    byteOffset = 0;
     goto archive_loop;
 archive_loop_body:
-    releaseValueFile(*(int *)((char *)UMatArchives.entries + offset));
-    offset += 4;
+    releaseValueFile(*(int *)((char *)UMatArchives.entries + byteOffset));
+    byteOffset += 4;
     archiveIndex += 1;
 archive_loop:
     if (archiveIndex < (int)UMatArchives.count) {
