@@ -4195,7 +4195,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
 /* Assign a WPAD channel to a newly connected controller. Reuse the channel whose saved
    Bluetooth address matches this device if it is still free; otherwise claim the first
    free channel, record the address there and flag the BT info for saving. */
-s32 fn_8005FBCC(u8 devHandle) {
+s32 WPADiAssignChannel(u8 devHandle) {
 #define chanInUse    lbl_8055DC08
 #define btInfoArray  lbl_80393058
 #define btInfoDirty  lbl_8055DC11
@@ -4251,7 +4251,7 @@ s32 fn_8005FBCC(u8 devHandle) {
 
     if (open) {
         WPADDbgPrint(msgBase + 0xCC);
-        chan = fn_8005FBCC(devHandle);
+        chan = WPADiAssignChannel(devHandle);
         cb = gWPADCBs[chan];
         lbl_80390500[devHandle] = chan;
         WPADiResetChannel_8005E8E0(chan);
