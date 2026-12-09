@@ -100,7 +100,7 @@ void setSelectedLeague(void* league) {
 
 /* Clear the selected AI league: set the current-league index to -1 (none). */
 #define s_currentLeague sSelectedLeague
-void fn_80137B14(void) {
+void clearSelectedLeague(void) {
     /* -1 marks that no AI league is currently selected. */
     s_currentLeague = (void*)-1;
 }
@@ -135,7 +135,7 @@ void buildLeagueTables(void) {
         sContextLeagueMap[2] = 4;
         sContextLeagueMap[3] = 4;
         loadLeagueCarInfo();  // read "<name>.val" into the current league
-        fn_80137B14();  // and select no league again
+        clearSelectedLeague();  // and select no league again
         league++;
         slot++;
     } while (league < 4);
