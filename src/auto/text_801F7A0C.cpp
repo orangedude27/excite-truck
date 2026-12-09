@@ -3465,42 +3465,42 @@ extern "C" f64 mslSqrt(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
 #pragma push
 #pragma processor 750
-extern "C" void GOB_UpdateExtrude(void *arg0)
+/* Extrude-scale update: if the node's camera distance times player speed exceeds the node's threshold (+0x4C), fade its +0x48 scale toward 0 over 5 s past the threshold (clamped [0,1]); else keep it. Submit the node's model instance (matrix at +0x04) with that extrude when it is not ~0. */ extern "C" void GOB_UpdateExtrude(void *node)
 {
-  u8 *new_var2;
+  u8 *fadePtr;
   f32 speed = GetPlayerSpeed(-1);
-  f32 speed2 = speed * speed;
-  u8 *new_var;
-  f32 new_var3;
-  f32 value;
-  f32 current;
-  f32 time;
-  f32 start;
-  f32 diff;
-  f32 t;
-  f32 blend;
-  new_var2 = ((u8 *) arg0) + 0x48;
-  new_var3 = DrawList_squaredDistanceToCamera(((u8 *) arg0) + 0x28);
-  if ((new_var3 * speed2) > ((*((f32 *) (((u8 *) arg0) + 0x4C))) * (*((f32 *) (((u8 *) arg0) + 0x4C)))))
+  f32 speedSq = speed * speed;
+  u8 *idPtr;
+  f32 distSq;
+  f32 extrude;
+  f32 threshold;
+  f32 distance;
+  f32 startVal;
+  f32 pastThresh;
+  f32 fadeT;
+  f32 fade;
+  fadePtr = ((u8 *) node) + 0x48;
+  distSq = DrawList_squaredDistanceToCamera(((u8 *) node) + 0x28);
+  if ((distSq * speedSq) > ((*((f32 *) (((u8 *) node) + 0x4C))) * (*((f32 *) (((u8 *) node) + 0x4C)))))
   {
-    time = (f32) mslSqrt();
-    current = *((f32 *) (((u8 *) arg0) + 0x4C));
-    diff = time - current;
-    start = *((f32 *) new_var2);
-    t = (diff - lbl_80562FF0) / lbl_80563020;
-    blend = lbl_80562FFC;
-    blend = (blend < t) ? (blend) : (t);
-    blend = (blend > lbl_80562FF0) ? (blend) : (lbl_80562FF0);
-    value = start + (blend * (lbl_80562FF0 - start));
+    distance = (f32) mslSqrt();
+    threshold = *((f32 *) (((u8 *) node) + 0x4C));
+    pastThresh = distance - threshold;
+    startVal = *((f32 *) fadePtr);
+    fadeT = (pastThresh - lbl_80562FF0) / lbl_80563020;
+    fade = lbl_80562FFC;
+    fade = (fade < fadeT) ? (fade) : (fadeT);
+    fade = (fade > lbl_80562FF0) ? (fade) : (lbl_80562FF0);
+    extrude = startVal + (fade * (lbl_80562FF0 - startVal));
   }
   else
   {
-    value = *((f32 *) new_var2);
+    extrude = *((f32 *) fadePtr);
   }
-  if (!(((f32) __fabs((f64) value)) <= s_floatEpsilon))
+  if (!(((f32) __fabs((f64) extrude)) <= s_floatEpsilon))
   {
-    new_var = ((u8 *) arg0) + 0x44;
-    ((void (*)(s32, void *, s32, f32)) fn_802C7AE0)(*((s32 *) new_var), ((u8 *) arg0) + 4, -1, value);
+    idPtr = ((u8 *) node) + 0x44;
+    ((void (*)(s32, void *, s32, f32)) fn_802C7AE0)(*((s32 *) idPtr), ((u8 *) node) + 4, -1, extrude);
   }
 }
 #pragma pop
