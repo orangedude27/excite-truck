@@ -3614,7 +3614,7 @@ extern "C" void fn_8015CD0C(void) {
 
 extern "C" f32 gNoGainValue;
 #pragma scheduling reset
-extern "C" f32 applyPendingRecordGain(Unk801577F0* tracker) {
+/* If a bonus gain is pending on the record player (+0x250 > 0), score the current record and apply the gain, then clear the pending gain to the -999 sentinel; return the score (0 if none pending). */ extern "C" f32 applyPendingRecordGain(Unk801577F0* tracker) {
     class LocalVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
