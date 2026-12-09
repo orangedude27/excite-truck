@@ -2479,7 +2479,7 @@ char *strchr(const char *, int);
 s32 FileOpenSecondary(const char *);
 void closeFileHandle(s32 *);
 __declspec(section ".sdata") extern char sTxtExt[5];
-extern char lbl_8032D28C[];
+extern char sTableInfoFmt[];
 }
 #pragma dont_inline on
 #pragma scheduling invalid_target
@@ -2492,7 +2492,7 @@ extern "C" void dumpObjectTables(void *arg0) {
         name = strchr(name, '/') + 1;
     s32 value = FileOpenSecondary(name);
     if (value != -1) {
-        File_writef(value, lbl_8032D28C, 1);
+        File_writef(value, sTableInfoFmt, 1);
         fn_801457D0(*(void **)((u8 *)arg0 + 0x2C), value);
         dumpExtendedTextEntries(*(void **)((u8 *)arg0 + 0x30), value);
         fn_8014589C(*(void **)((u8 *)arg0 + 0x34), value);
