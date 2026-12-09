@@ -106,7 +106,7 @@ void fn_802DB394(void) {
 /* Sets up the four TEV stages of CPU-light draw mode 1: stage 0 replaces the
  * colour, stage 1 passes it through taking alpha from the texture, stage 2
  * modulates, and stage 3 passes colour through with alpha from APREV and TEXA. */
-void fn_802DB3FC(void) {
+void cpulightSetupTevForMode1(void) {
     GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
     GXSetTevOp(GX_TEVSTAGE1, GX_PASSCLR);
     GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_ENABLE, GX_TEVPREV);
@@ -238,7 +238,7 @@ int fn_802DB69C(void **texObjs, int mode) {
             fn_802DB394();
             break;
         case 1:
-            fn_802DB3FC();
+            cpulightSetupTevForMode1();
             break;
         case 2:
             // stage 0: the texture modulated by the vertex colour, alpha from the vertex
@@ -945,13 +945,13 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
         dstWords += count * 0xD;
         dstWords[1] = srcWords[1];
         *(int *)(g + 4) = count + 1;
-        dstWords[0] = first;
-        dstWords[2] = srcWords[2];
-        dstWords[3] = srcWords[3];
         dstWords[4] = srcWords[4];
-        dstWords[5] = srcWords[5];
-        dstWords[6] = srcWords[6];
+        dstWords[0] = first;
+        dstWords[3] = srcWords[3];
+        dstWords[2] = srcWords[2];
         dstWords[7] = srcWords[7];
+        dstWords[6] = srcWords[6];
+        dstWords[5] = srcWords[5];
         dstWords[8] = srcWords[8];
         dstWords[9] = srcWords[9];
         dstWords[10] = srcWords[10];
@@ -962,7 +962,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
             coords = (float *)gxAllocDisplayListBuffer(0x50);
             if (colors != 0 && coords != 0) {
                 if (*(unsigned char *)(lbl_804DB480 + 0x218) != 0)
-                    fn_802D6B54(*(void **)(lbl_804DB480 + 0x214));
+                    drUpdateDisplayList(*(void **)(lbl_804DB480 + 0x214));
                 data = ((void *(*)(void *))fn_802DC628)(*(void **)(lbl_804DB480 + 0x214));
                 n = *(int *)(lbl_804DB480 + 4);
                 temp_f29 = lbl_80565040;
@@ -1027,7 +1027,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                 int masked = raw & ((-raw & ~raw) >> 31);
                 if (masked < 0xFF) a = masked;
             }
-            pixel = fn_802DC6AC(((int)*(float *)((unsigned char *)input + 0x24) / 4) + 0x100,
+            pixel = sampleCpuLightTexelPair(((int)*(float *)((unsigned char *)input + 0x24) / 4) + 0x100,
                                 ((int)*(float *)((unsigned char *)input + 0x2C) / 4) + 0x100);
             col.r = (unsigned char)(pixel >> 16);
             col.g = (unsigned char)(pixel >> 8);
@@ -1047,7 +1047,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
             matrix[1][2] = lbl_80565048;
             matrix[0][3] = lbl_80565044 + x / scale;
             matrix[1][3] = lbl_80565044 + y / scale;
-            fn_802D3D94(0, (int)matrix);
+            gxLoadTexMtx(0, (int)matrix);
             {
                 fn_802DCAE4_GXColor col;
                 float t = lbl_80565040 * alpha;
