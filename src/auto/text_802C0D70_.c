@@ -20,24 +20,24 @@ extern void fn_802C0FD4(int *queue);
 #pragma dont_inline on
 #pragma push
 #pragma processor 750
-/* Clamp a direction vector's elevation to the minimum sun angle, logging and adjusting it when the angle is too low. */
+/* Clamp a direction vector's elevation to the minimum sun angle: when the angle is too low, log it in degrees and rescale the vector to that angle. */
 void clampSunDirectionElevation(float *direction) {
 #pragma scheduling invalid_target
     struct Vec3 { float x, y, z; };
-    struct Vec3 *vec = (struct Vec3 *)direction;
-    float horizontalLength;
-    float negY;
+    struct Vec3 *dir = (struct Vec3 *)direction;
+    float xzLength;
+    float negativeY;
     float zSquared, xSquared;
-    zSquared = vec->z * vec->z;
-    xSquared = vec->x * vec->x;
-    horizontalLength = (float)mslSqrt((double)(xSquared + zSquared));
-    negY = -vec->y;
-    if ((float)atan(negY / horizontalLength) < minSunElevationRadians) {
-        Abend_Log(lbl_8034AE98, halfTurnDegrees * (float)atan(negY / horizontalLength) / piRadians,
+    zSquared = dir->z * dir->z;
+    xSquared = dir->x * dir->x;
+    xzLength = (float)mslSqrt((double)(xSquared + zSquared));
+    negativeY = -dir->y;
+    if ((float)atan(negativeY / xzLength) < minSunElevationRadians) {
+        Abend_Log(lbl_8034AE98, halfTurnDegrees * (float)atan(negativeY / xzLength) / piRadians,
                     halfTurnDegrees * minSunElevationRadians / piRadians, halfTurnDegrees);
-        vec->x *= (float)cos(minSunElevationRadians) / horizontalLength;
-        vec->y = -(float)sin(minSunElevationRadians);
-        vec->z *= (float)cos(minSunElevationRadians) / horizontalLength;
+        dir->x *= (float)cos(minSunElevationRadians) / xzLength;
+        dir->y = -(float)sin(minSunElevationRadians);
+        dir->z *= (float)cos(minSunElevationRadians) / xzLength;
     }
 }
 #pragma pop
