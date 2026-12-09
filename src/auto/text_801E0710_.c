@@ -607,7 +607,7 @@ void fn_801E1250(s32 arg0, s8 arg1) {
 
 
 
-extern s32 fn_801E85B4(void);
+extern s32 getCurrentPlayerIndex(void);
 extern s32 GetPlayerCarIndex(void);
 extern void fn_801E1384(s32, s32);
 extern s32 fn_801E1510(s32 *, s32);
@@ -624,7 +624,7 @@ void redrawBoostAreas(void) {
     s32 i;
     BoostColors_801E12A4 *colors;
     if (man != 0) {
-        slot = fn_801E85B4();
+        slot = getCurrentPlayerIndex();
         man->slotArea[slot] = ((s32 (*)(s32))GetPlayerCarIndex)(slot);
         fn_802C8BD0(man->lineList);
         colors = (BoostColors_801E12A4 *)((u8 *)man + slot * 0x18);

@@ -3848,11 +3848,11 @@ extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus off
 void fn_80151A40(void *arg0) {
-    extern s32 fn_801E85B4(void);
+    extern s32 getCurrentPlayerIndex(void);
     extern s32 fn_801E41D8(s32 *, s32 *, s32, s32, f32);
     extern s32 lbl_8055E230;
     extern f32 lbl_805616FC;
-    register s32 self = fn_801E85B4();
+    register s32 self = getCurrentPlayerIndex();
     register unsigned index = GetPlayerCarIndex(self);
     unsigned int entry_base = (s32)arg0 + index * 0xC0 + 0x9E4;
     s32 *check = (s32 *)entry_base;
@@ -3906,7 +3906,7 @@ extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor
 extern void *fn_801538E4(void *); /* address an entry's 0x14-byte colour record */
 extern void fn_80167844(void);
 extern void fn_8016A438(void);
-extern s32 fn_801E85B4(void);
+extern s32 getCurrentPlayerIndex(void);
 #pragma push
 #pragma use_lmw_stmw off
 extern f32 fn_801495D4(s32);
@@ -3946,7 +3946,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
  s32 entryIndex;
  f32 blend;
 
- fn_801E85B4();  /* leaves CurrentPlayerIndex in r3 for GetPlayerCarIndex */
+ getCurrentPlayerIndex();  /* leaves CurrentPlayerIndex in r3 for GetPlayerCarIndex */
  carIndex = ((s32 (*)(void))GetPlayerCarIndex)();
  if (((struct ManagerVTable *)manager)->isSlotActive(carIndex) == 0) goto done;
  stateEntry = (s32)manager + carIndex * 0xC0 + 0x9E4;

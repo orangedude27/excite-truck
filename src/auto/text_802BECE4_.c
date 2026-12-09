@@ -54,7 +54,7 @@ extern float lbl_80564D80;
 extern float PSVECMag(void *);
 extern char lbl_8034ACC0[];
 extern unsigned char lbl_8055CF71;
-extern int fn_801E85B4(void);
+extern int getCurrentPlayerIndex(void);
 extern void fn_802BF160(void);
 extern int setViewRangeEnabled(int);
 extern void fn_802C6CF8();
@@ -387,7 +387,7 @@ extern "C" void fn_802BF508(void) {
         virtual void dtor1();
         virtual void onUpdate();
     };
-    int slotIndex = fn_801E85B4();
+    int slotIndex = getCurrentPlayerIndex();
     if (s_splashEffectTable[slotIndex] != 0 && lbl_8055CF70 != 0) {
         int previousState = setViewRangeEnabled(0);
         SlotObject *slotObject = (SlotObject *)s_splashEffectTable[slotIndex];
@@ -409,7 +409,7 @@ extern "C" void fn_802BF598(int param, float value) {
         virtual void f0();
         virtual void f1(int, float);
     };
-    int slotIndex = fn_801E85B4();
+    int slotIndex = getCurrentPlayerIndex();
     Dummy *slotObject = (Dummy *)s_splashEffectTable[slotIndex];
     if (slotObject != 0) {
         slotObject->f1(param, value);

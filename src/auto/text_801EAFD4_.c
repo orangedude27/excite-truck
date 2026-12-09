@@ -861,7 +861,7 @@ extern f32 *DrawList_getCurrentMatrix(void);
 extern void DrawList_setAlpha(f32);
 extern void DrawList_resetAlpha(void);
 extern void fn_802B05D8(void);
-extern s32 fn_801E85B4(void);
+extern s32 getCurrentPlayerIndex(void);
 extern char *fn_801E7E34(void);
 #pragma ppc_psq_save off
 extern double __fabs(double);
@@ -903,7 +903,7 @@ extern double __fabs(double);
             MRModel_SetInstanceTransform(lbl_8055AFB8, l.modelMtx);
         }
         ((EBF00Widget *)lbl_804885E8[6])->setVisible(0);
-        entry = fn_801E7E34() + fn_801E85B4() * 0xE0;
+        entry = fn_801E7E34() + getCurrentPlayerIndex() * 0xE0;
         fade = *(f32 *)(entry + 0xD8);
         magnitude = (f32)__fabs((double)fade);
         if (!(magnitude <= s_floatEpsilon[0])) {

@@ -287,7 +287,7 @@ void fn_80202718(int arg0) {
     extern int lbl_804888E0[], lbl_804888D0[];
     extern unsigned char lbl_8055ECD8;
     extern void *DrawList_getCurrentMatrix(void);
-    extern int fn_801E85B4(void);
+    extern int getCurrentPlayerIndex(void);
     extern void getPlayerConfigLong(int);
     extern void *getCarRecord(void);
     extern void fn_801DCEF0(void);
@@ -312,7 +312,7 @@ void fn_80202718(int arg0) {
     }
     o = (float *)DrawList_getCurrentMatrix();
     center = fn_802022E4((Vec *)(o + 9));
-    lbl_804888D0[fn_801E85B4()] = center;
+    lbl_804888D0[getCurrentPlayerIndex()] = center;
     data = (int *)(lbl_8055ECC4 + (((center + 1) % lbl_8055ECC0) * 16));
     x = ((float *)data)[0];
     y = ((float *)data)[1];

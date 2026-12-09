@@ -20,7 +20,7 @@ extern void endParticleDraw(void);
 extern void drawBillboardParticle(void *, s32, f32, double, double, double);
 extern f32 lbl_805648D8;
 extern f32 lbl_80564860;
-extern s32 fn_801E85B4(void);
+extern s32 getCurrentPlayerIndex(void);
 extern int DrawList_getCurrentMatrix(void);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern void DrawList_setAlpha(f32);
@@ -303,7 +303,7 @@ void drawWeatherEffects(void) {
 }
 
 /* One 0xE0-byte weather entry in the array owned by the weather object
- * (fn_801E7E34() = the object, fn_801E85B4() = the entry being drawn).
+ * (fn_801E7E34() = the object, getCurrentPlayerIndex() = the entry being drawn).
  * Only the snow fields this file reads are named. */
 typedef struct SnowLayer {
     u8 pad_00[0xD8];
@@ -347,7 +347,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
     f32 sine;
     f32 brightness;
     f32 fadeBrightness;
-    layerOff = fn_801E85B4() * SNOW_LAYER_SIZE;
+    layerOff = getCurrentPlayerIndex() * SNOW_LAYER_SIZE;
     layer = (SnowLayer *)((u8 *)fn_801E7E34() + layerOff);
     quadAlpha = layer->quadAlpha;
     magnitude = (f32)__fabs((double)quadAlpha);
