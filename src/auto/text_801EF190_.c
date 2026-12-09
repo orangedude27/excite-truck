@@ -95,7 +95,7 @@ extern void mat33Mul(void *, void *, void *);
 extern void MRModel_SetInstanceTransform(void *, void *);
 extern void fn_801E3440(Vec801EF *, void *, Matrix801EF *);
 extern void setTransformZRotation(void *, float);
-extern void fn_801E34E4(void *, Matrix801EF *);
+extern void setInstanceWorldTransform(void *, Matrix801EF *);
 extern void PSVECNormalize(Vec801EF *, Vec801EF *);
 extern float PSVECDotProduct(Vec801EF *, Vec801EF *);
 extern double fn_8002EFB0(float, float);
@@ -200,11 +200,11 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
     out[2].z = dotProduct3(R[0].z, S[2].x, R[1].z, S[2].y, R[2].z, S[2].z);
   }
   fn_801E35D4(((void **) p0)[3], out);
-  fn_801E34E4(((void **) p0)[1], arg1);
-  fn_801E34E4(((void **) p0)[2], arg1);
-  fn_801E34E4(((void **) p0)[5], arg1);
-  fn_801E34E4(((void **) p0)[3], arg1);
-  fn_801E34E4(((void **) p0)[4], arg1);
+  setInstanceWorldTransform(((void **) p0)[1], arg1);
+  setInstanceWorldTransform(((void **) p0)[2], arg1);
+  setInstanceWorldTransform(((void **) p0)[5], arg1);
+  setInstanceWorldTransform(((void **) p0)[3], arg1);
+  setInstanceWorldTransform(((void **) p0)[4], arg1);
 }
 #pragma pop
 

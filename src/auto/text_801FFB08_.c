@@ -496,7 +496,7 @@ void fn_802009CC(M802009CC *out, const float *verts, int *tri, int count, const 
 extern float lbl_80563050, lbl_80563058, lbl_8056305C, lbl_8056306C;
 extern float lbl_8056307C;
 extern void setTransformZRotation(int, float);
-extern void fn_801E34E4(int, void *);
+extern void setInstanceWorldTransform(int, void *);
 extern float lbl_80563070, lbl_80563074, lbl_80563078, lbl_80563080;
 extern float lbl_80563074;
 extern float PSVECMag(float *);
@@ -641,7 +641,7 @@ void fn_80201018(void *object, const float *input, int enabled)
       obj[0xC8 / 4] = lbl_80563078 * x;
     }
     setTransformZRotation(*((int *) (((unsigned char *) object) + 0x1C)), (-lbl_8056307C) * input[0x3C / 4]);
-    fn_801E34E4(*((int *) (((unsigned char *) object) + 0x1C)), (void *) ((unsigned int *) (scratch + 0x240)));
+    setInstanceWorldTransform(*((int *) (((unsigned char *) object) + 0x1C)), (void *) ((unsigned int *) (scratch + 0x240)));
   }
   {
     unsigned int *dst = (unsigned int *) (((unsigned char *) object) + 0x34);

@@ -400,7 +400,7 @@ void fn_801E3488(void *outTranslation, void *node) {
 
 #pragma push
 #pragma processor 750
-void fn_801E34E4(const s32 *modelTransform, s32 baseTransform) {
+void setInstanceWorldTransform(const s32 *modelTransform, s32 baseTransform) {
     /* If the model-transform object holds a valid instance id, compute its world
        transform from the parent chain and base transform, then apply it to that instance. */
     s32 worldTransform[12];
