@@ -13,7 +13,7 @@ extern int lbl_8055C774;
 extern int getEveRecord(int);
 extern void getEventDisplayName(int);
 extern void fn_8000DBC8(void *);
-extern char lbl_804B2FD8[];
+extern char gCareerResults[];
 extern void fn_8027D96C(int);
 extern void fn_8027D9A4(int, int);
 extern int fn_80128668(void);
@@ -492,10 +492,10 @@ void fn_8027D96C(int event) {
     } else if (event >= 3) {
         return;
     }
-    memset(lbl_804B2FD8, 0, 0x20);
+    memset(gCareerResults, 0, 0x20);
 }
 
-  extern char lbl_804B2FD8[];
+  extern char gCareerResults[];
   extern int memset(void *, int, unsigned int);
   extern char lbl_80347DF8[];
   extern void Abend_Log(char *, ...);
@@ -504,16 +504,16 @@ void fn_8027D9A4(int slotIndex, int event) {
     switch (event) {
     case 0:
         Abend_Log(lbl_80347DF8, slotIndex);
-        memset(lbl_804B2FD8 + slotIndex * 8, 0, 8);
+        memset(gCareerResults + slotIndex * 8, 0, 8);
         break;
     default:
         break;
     }
 }
 
-__declspec(section ".data") extern char lbl_804B2FD8[];
+__declspec(section ".data") extern char gCareerResults[];
 void updateCareerResults(void) {
-    /* Update the current player's 8-byte score entry in lbl_804B2FD8. */
+    /* Update the current player's 8-byte score entry in gCareerResults. */
     int outA, unusedA, outB, outWeight;
     int *playerEntry;
     int score;
@@ -524,7 +524,7 @@ void updateCareerResults(void) {
     int playerIndex;
     int clampedScore;
     playerIndex = getCurrentIdentSlot() << 3;
-    playerEntry = (int *)((char *)&lbl_804B2FD8 + playerIndex);
+    playerEntry = (int *)((char *)&gCareerResults + playerIndex);
     playerEntry[0] = 0;
     i = 0;
     do {
@@ -558,7 +558,7 @@ extern void fn_8027D96C(int);
 extern void fn_8027D9A4(int, int);
 /* Register the career-result save block (ID 'PCBR') and its load/slot-clear callback. */
 void fn_8027DAF4(void) {
-    fn_802E6BD8(0x50435252, 1, &lbl_804B2FD8, 0x20, fn_8027D96C);
+    fn_802E6BD8(0x50435252, 1, &gCareerResults, 0x20, fn_8027D96C);
     fn_8000DBC8(fn_8027D9A4);
 }
 
@@ -697,13 +697,13 @@ void fn_8027DE6C(void) {
 
 #pragma dont_inline on
 int fn_8027DE98(int playerIndex) {
-    return *(int *)((char *)&lbl_804B2FD8 + playerIndex * 8);
+    return *(int *)((char *)&gCareerResults + playerIndex * 8);
 }
 #pragma dont_inline reset
 
 /* OS alarm callback: refresh the value tied to the currently selected ident.
    Reads the active index with getCurrentIdentSlot and reads that entry's first word
-   from the 8-byte-record table at lbl_804B2FD8 via fn_8027DE98. The alarm
+   from the 8-byte-record table at gCareerResults via fn_8027DE98. The alarm
    itself is unused. */
 void fn_8027DEAC(void *alarm) {
     fn_8027DE98(getCurrentIdentSlot(alarm));
