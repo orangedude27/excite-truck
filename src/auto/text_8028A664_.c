@@ -291,7 +291,7 @@ extern "C" void shutdownEffectResources(void) {
     extern s32 fn_8028B500(void *);
     extern s32 fn_8028B93C(const f32 *);
     extern void destroyPaintSplatEmitter(void), fn_8028AD78(void);
-    extern void fn_802976DC(s32);
+    extern void destroyFlipBookHolder(s32);
     extern void *destroyEffectObject(void *, s32);
     extern s32 fn_8028BC1C(s32, s32);
     void *object;
@@ -303,7 +303,7 @@ extern "C" void shutdownEffectResources(void) {
     EventUnInstallHandler((void *)fn_8028B93C);
     destroyPaintSplatEmitter();
     fn_8028AD78();
-    if (explosionSequence) fn_802976DC(explosionSequence);
+    if (explosionSequence) destroyFlipBookHolder(explosionSequence);
     explosionSequence = 0;
     object = effectEmitter;
     if (object) ((Obj *)object)->v0(1);

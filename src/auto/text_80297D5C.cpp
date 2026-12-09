@@ -93,7 +93,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_80128668(void*);
   extern "C" float readFrameTime(void);
     extern "C" void fn_80298B48(void*);
-    extern "C" void fn_802976DC(void);
+    extern "C" void destroyFlipBookHolder(void);
     extern "C" void freeNewArrayBlock(int);
   extern "C" void transformEffectEntryPosition(void*, void* = 0);
   extern "C" void releaseTextureRef(int);
@@ -580,7 +580,7 @@ extern "C" void* fn_80298A4C(void* self, int shouldDelete) {
     if (self != 0) {
         void **fields = (void **)self;
         if (fields[2] != 0) {
-            ((void (*)(void *))fn_802976DC)(fields[2]);
+            ((void (*)(void *))destroyFlipBookHolder)(fields[2]);
             fields[2] = 0;
         }
         fn_8028E398(fields[1]);
