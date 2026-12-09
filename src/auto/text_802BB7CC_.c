@@ -196,7 +196,7 @@ void loadMatMapLayers(void) {
     #define sLayerHandles sMatMapLayerHandles
     #define sLayerTextures sMatMapLayerTextures
     #define sChannelSuffixes sMatMapChannelSuffixes
-    #define sSoftWaterMapPresent lbl_8055FA90
+    #define sSoftWaterMapPresent sSoftWaterPresentFlag
     #define sFormatPath boundedSprintf
     #define sPanic Abend_Panic
     #define sGetTextureIndex getTextureSlotTexObj
@@ -287,7 +287,7 @@ void fn_802BBCC4(void) {
 
 #pragma use_lmw_stmw off
 unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
-    extern signed char lbl_8055FA90;
+    extern signed char sSoftWaterPresentFlag;
     extern int fn_802D972C(void *, int, int);
     int *slot;
     int value;
@@ -297,7 +297,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
     int y2;
     register int result;
 
-    if ((unsigned char)lbl_8055FA90 != 0)
+    if ((unsigned char)sSoftWaterPresentFlag != 0)
         return (unsigned char)(~((arg2 - 1) | (1 - arg2)) >> 31);
 
     result = 0;
