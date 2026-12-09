@@ -125,7 +125,7 @@ extern void fn_801B30C0(int, int, int);
 extern void fn_801BE400(int, float *, float);
 extern void fn_801D1810(int, int);
 extern void fn_801E9DD0(void *, float, float);
-extern void fn_8026A394(void *, int, int);
+extern void resetCameraFollowState(void *, int, int);
 extern void applyWaveAnimationOffsets();
 extern double fn_8002EFB4(float, double); /* fmod: frame-time phase wrapped by a wave period */
 extern double sWavePeriodZ, sWavePeriodY, sWavePeriodX; /* fmod divisors ~0.2, 0.14, 0.16 (z,y,x wave periods) */
@@ -2495,7 +2495,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((float *)((char *)arg0 + 0x262C)) = 0.0f;
     *((signed char *)((char *)arg0 + 0x2640)) = 0;
     *((int *)((char *)arg0 + 0x26D4)) = index + 1;
-    fn_8026A394(arg0, index, 0);
+    resetCameraFollowState(arg0, index, 0);
 }
 #pragma dont_inline reset
 #pragma opt_propagation reset
