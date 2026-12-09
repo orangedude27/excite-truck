@@ -78,10 +78,10 @@ extern void *fn_801284E8(const char *tag, s32 size);
 extern s32 fn_8002F37C();
 extern void *memset(void *, s32, s32);
 extern float fn_8013672C(void);
-extern void fn_801369EC(void *);
+extern void constructProxPair(void *);
 #pragma scheduling invalid_target
 /* Builds the proximity table ("proxer") for carCount cars: one ProxPair record
- * per unordered pair of cars, cleared and constructed by fn_801369EC, plus a
+ * per unordered pair of cars, cleared and constructed by constructProxPair, plus a
  * carCount-row table whose rows hold three planes of pair pointers, which
  * fn_80136AA8 links up (a car's own entries stay 0). Returns the table, or the
  * half-built one if either allocation failed. */
@@ -99,7 +99,7 @@ Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     pairCount = (sign + product) >> 1; /* product / 2, rounded down */
     proxer->carCount = carCount;
     allocCount = (pairCount > 1) ? pairCount : 1;
-    proxer->pairs = (ProxPair *)fn_8002F37C(operatorNewArray(allocCount * sizeof(ProxPair) + 0x10, lbl_8032BE98), (s32)&fn_801369EC, 0, sizeof(ProxPair), allocCount);
+    proxer->pairs = (ProxPair *)fn_8002F37C(operatorNewArray(allocCount * sizeof(ProxPair) + 0x10, lbl_8032BE98), (s32)&constructProxPair, 0, sizeof(ProxPair), allocCount);
     rowStride = carCount * 4 - carCount; /* the row's three pointer planes */
     rowSize = rowStride * 4 + 0x18;
     proxer->rowStride = rowSize;
@@ -113,7 +113,7 @@ Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     proxer->time = fn_8013672C();
     return proxer;
 }
-void fn_801369EC(void *arg0) {
+void constructProxPair(void *arg0) {
     /* Element constructor for the ProxPair pool: clear the two car indices, the
      * displacement/speed/velocity fields and the near flag of a fresh record. */
     f32 value = f_zero;
