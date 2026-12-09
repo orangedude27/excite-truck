@@ -1521,7 +1521,7 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
     ;
   }
 }
-extern "C" void createSandTrailEffect(void* self, s32 effectSeed) {
+/* Fills the sand-trail particle-effect descriptor (looping emitter group, 0xC0 emitters) and stores the created effect at self+4. */ extern "C" void createSandTrailEffect(void* self, s32 effectSeed) {
     /* Fill the "trail sand" effect descriptor and store the created effect at self+4. */
     EffectDesc desc;
 
