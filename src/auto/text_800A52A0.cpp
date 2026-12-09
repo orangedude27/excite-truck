@@ -1641,24 +1641,27 @@ extern "C" s32 vfipdmDiskTransfer(void *device, s32 buffer, s32 sector, s32 sect
 }
 
 // Matched by preserving the unsigned arg1 comparison while using the existing s32 signature.
-extern "C" s32 stepDeviceRequest(void *arg0, s32 arg1) {
-    /* Step a pending device operation: on active state invoke its callback,
-     * record nonzero callback results, then decrement state when complete or
-     * when arg1 requests finalization; return 0 on idle/not-ready. */
-    s16 state = *(s16 *)((u8 *)arg0 + 0xE);
+extern "C" s32 stepDeviceRequest(void *request, s32 finalize) {
+    /* Step a pending device request: while it is active (state 1), run its
+       callback under the device semaphore at +0x14; a nonzero callback result
+       is recorded into the object at +0x2C (via fn_800A71D0) and returned as
+       0x15, and a semaphore error returns 0x14. State 0 (idle) returns 0xE.
+       Otherwise the state counter drops when the operation completed
+       (result == 0) or when finalize (== 1) asks for it. */
+    s16 state = *(s16 *)((u8 *)request + 0xE);
     s32 result = 0;
-    void *obj;
+    void *device;
     if (state == 1) {
-        if (pfkGetSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
-        obj = *(void **)((u8 *)arg0 + 4);
-        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)obj + 0xC)))(arg0, obj);
-        if (pfkReleaseSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
+        if (pfkGetSemaphore(*(s32 *)((u8 *)request + 0x14)) != 0) return 0x14;
+        device = *(void **)((u8 *)request + 4);
+        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)device + 0xC)))(request, device);
+        if (pfkReleaseSemaphore(*(s32 *)((u8 *)request + 0x14)) != 0) return 0x14;
         if (result != 0) {
-            fn_800A71D0(*(void **)((u8 *)arg0 + 0x2C), result);
+            fn_800A71D0(*(void **)((u8 *)request + 0x2C), result);
             result = 0x15;
         }
     } else if (state == 0) return 0xE;
-    if (result == 0 || (u32)arg1 == 1) *(s16 *)((u8 *)arg0 + 0xE) -= 1;
+    if (result == 0 || (u32)finalize == 1) *(s16 *)((u8 *)request + 0xE) -= 1;
     return result;
 }
 
