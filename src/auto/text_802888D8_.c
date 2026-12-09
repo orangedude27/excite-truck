@@ -694,11 +694,11 @@ int createEngineFireSmoke(int smokeOwner) {
 void createLightExhaustSmoke(void *);
 int fn_802894B4(int manager) {
     /* Construct the "exhaust smoke man" manager (name at lbl_80348A90+0x30).
-     * createLightExhaustSmoke and fn_802897E0 create its "light exhaust" and "dark exhaust"
+     * createLightExhaustSmoke and createDarkExhaustSmoke create its "light exhaust" and "dark exhaust"
      * effects, storing their handles at +0xA0/+0xA4; fn_80289554 (-> fn_8028967C)
      * clears and fills the 0xA0-byte emitter table. Returns the manager. */
     createLightExhaustSmoke((void *)manager);
-    fn_802897E0(manager);
+    createDarkExhaustSmoke(manager);
     fn_80289554(manager);
     return manager;
 }
@@ -832,7 +832,7 @@ extern float f_0_0, f_0_2, f_0_9, f_3_0, f_neg_0_15, f_0_8, f_neg_0_4, f_0_4, f_
 extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
 #pragma scheduling invalid_target
-int fn_802897E0(int arg0) {
+int createDarkExhaustSmoke(int arg0) {
     /* Create the "dark exhaust" smoke effect (lbl_80348B34) and store its handle at +0xA4. */
     char stack[0xA8];
     clearEffectArgs((int *)&stack[0x18]);
