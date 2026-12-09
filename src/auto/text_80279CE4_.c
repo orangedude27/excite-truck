@@ -326,51 +326,51 @@ extern int strcmp(const char *, const char *);
 extern const char sCarSetupOutOfTweaksMsg[];
 extern void setMatrix3ToIdentity(float *);
 #pragma scheduling invalid_target
-char *getCarSetupTweakMatrix(char *arg0) {
-    char *entry;
-    char *input;
+char *getCarSetupTweakMatrix(char *tweakName) {
+    char *slot;
+    char *src;
     int i;
     char c;
-    int left;
+    int remaining;
     char *dst;
 
-    input = arg0;
-    entry = (char *)sCarSetupTweakTable;
+    src = tweakName;
+    slot = (char *)sCarSetupTweakTable;
     i = 0;
     /* Search the fixed 32-entry name table for an existing match; if found,
        return the pointer to its associated data (entry + 0x20). */
     while (i < 0x20) {
-        if (strcmp(entry, input) == 0) {
-            return entry + 0x20;
+        if (strcmp(slot, src) == 0) {
+            return slot + 0x20;
         }
         i++;
-        entry += 0x44;
+        slot += 0x44;
     }
 
     /* Otherwise claim the first empty slot, copy the name (up to 0x20 bytes),
        initialize its data, and return it; log and fail if the table is full. */
-    entry = (char *)sCarSetupTweakTable;
+    slot = (char *)sCarSetupTweakTable;
     for (i = 0; i < 0x20; i++) {
-        if (*entry == 0) {
-            dst = entry;
-            left = 0x20;
+        if (*slot == 0) {
+            dst = slot;
+            remaining = 0x20;
             goto copy_start;
         dec:
-            if (--left <= 0) {
+            if (--remaining <= 0) {
                 dst[-1] = 0;
                 goto done;
             }
         copy_start:
-            c = *input++;
+            c = *src++;
             *dst++ = c;
             if (c != 0) {
                 goto dec;
             }
         done:
-            setMatrix3ToIdentity((float *)(entry + 0x20));
-            return entry + 0x20;
+            setMatrix3ToIdentity((float *)(slot + 0x20));
+            return slot + 0x20;
         }
-        entry += 0x44;
+        slot += 0x44;
     }
     ((void (*)(const char *, ...))Abend_Panic)(sCarSetupOutOfTweaksMsg);
     return 0;
