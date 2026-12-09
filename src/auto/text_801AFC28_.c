@@ -565,7 +565,7 @@ extern "C" void fn_801B05E4(void *arg0, u8 *arg1, u8 *arg2, s32 *arg3, s32 *arg4
 #pragma pop
 void __AXDSPInitCallback_801AFC38(void) {
     /* AX DSP init callback: reset the count of registered sound/effect objects. */
-    sEffectCount = 0;
+    lbl_8055E650 = 0;
 }
 
 extern void *sEffectObjects[];
