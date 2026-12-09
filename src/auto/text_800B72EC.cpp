@@ -13275,7 +13275,7 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
     #undef SLOT_OPENING
 }
 #pragma dont_inline reset
-extern "C" s32 fn_800B8F20(s32 buffer, s32 path, s32 length, s32 offset, s32 *outBytes, s32 unused) {
+extern "C" s32 prfile2ReadBlocksLocked(s32 buffer, s32 path, s32 length, s32 offset, s32 *outBytes, s32 unused) {
     /* Read NAND data with locking: validates args, performs operation, returns status. */
     s32 result;
     pfkGetSemaphore(sNandSlotLock);
