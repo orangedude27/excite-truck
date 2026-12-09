@@ -21,7 +21,7 @@ struct Dummy10688 {
 #pragma cplusplus off
 extern long gTrackMusicSelection;
 extern long gTrackMusicPage;
-extern long lbl_8055EEBC;
+extern long gTrackMusicSongCount;
 extern long gTrackMusicPageCount;
 extern long gTrackMusicCurrentSong;
 
@@ -528,7 +528,7 @@ void stepTrackMusicPage(long arg0) {
     long pos;
     long max;
 
-    if (state == -2 && lbl_8055EEBC > 0) {
+    if (state == -2 && gTrackMusicSongCount > 0) {
         if (arg0 == 1) {
             gTrackMusicSelection = -1;
             resolveTrackMusicSelection();
@@ -544,7 +544,7 @@ void stepTrackMusicPage(long arg0) {
         pos = gTrackMusicPage;
         max = clampTrackDigit(pos + arg0, gTrackMusicPageCount - 1);
         gTrackMusicPage = max;
-        count = lbl_8055EEBC;
+        count = gTrackMusicSongCount;
         if (pos == max) {
             return;
         }
@@ -561,7 +561,7 @@ void stepTrackMusicPage(long arg0) {
 #pragma pop
 
 #pragma scheduling on
-extern long lbl_8055EEBC;
+extern long gTrackMusicSongCount;
 extern long gTrackMusicSelection;
 extern long gTrackMusicPage;
 extern long gTrackMusicPageCount;
@@ -569,7 +569,7 @@ extern void resolveTrackMusicSelection(void);
 /* Adjust the track-music selection by delta (-2 = OFF, -1 = RANDOM, >= 0 = a row on the current page), clamping it to the last valid row, and re-resolve the current track when the selection changed. */
 void moveTrackMusicSelection(long delta) {
     long oldSelection = gTrackMusicSelection;
-    long songCount = lbl_8055EEBC;
+    long songCount = gTrackMusicSongCount;
     long maxRow;
     if (songCount == 0) gTrackMusicSelection = -2;
     else {
@@ -895,7 +895,7 @@ void trackMusicUpdate(unsigned char mute) {
         TrackMusic_loadSongs();
     }
     songCount = getTrackMusicSongCount();
-    if (songCount != lbl_8055EEBC) {
+    if (songCount != gTrackMusicSongCount) {
         fn_802EC12C();
         fn_8020F950();
         trackMusicSelectSongForEvent();
@@ -903,7 +903,7 @@ void trackMusicUpdate(unsigned char mute) {
     } else {
         gTrackMusicListChanged = 0;
     }
-    lbl_8055EEBC = songCount;
+    gTrackMusicSongCount = songCount;
     overlayUp = 0;
     if (isTipsOverlayShown() != 0 && fn_80009C84() == 0) {
         overlayUp = 1;
@@ -938,7 +938,7 @@ void trackMusicUpdate(unsigned char mute) {
             fn_802EC138();
             resource = *(struct Dummy_802113D8 **)((char *)getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC()) + 0x20);
             resource->f6(&lbl_8055B674, lbl_8033C970);
-            if (*(long *)findTrackMusicEntry() == 1 && lbl_8055EEBC > 0) {
+            if (*(long *)findTrackMusicEntry() == 1 && gTrackMusicSongCount > 0) {
                 gTrackMusicCurrentSong = getNextTrackMusicIndex();
             }
         }
@@ -1258,7 +1258,7 @@ long fn_802111E4(long keyCode) {
 #define trackMusicSongListChanged gTrackMusicListChanged /* the song list was just rebuilt */
 #define trackMusicSelection       gTrackMusicSelection /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage            gTrackMusicPage /* song-list page the menu is on */
-#define trackMusicSongCount       lbl_8055EEBC /* songs the dash found */
+#define trackMusicSongCount       gTrackMusicSongCount /* songs the dash found */
 #define trackMusicCurrentSong     gTrackMusicCurrentSong /* song id in use (-1 = none) */
 #define EVENT_NAME_OUT            lbl_8055B674 /* scene/event name output buffer */
 #define NO_EVENT                  lbl_8033C970 /* "invalid_contest" */
