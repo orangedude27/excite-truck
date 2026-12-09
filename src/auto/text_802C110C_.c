@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055FB28, lbl_8055FB2C, gTreeList, lbl_8055FB34, lbl_8055CFA0;
+extern int lbl_8055FB28, gTreeCount, gTreeList, lbl_8055FB34, lbl_8055CFA0;
 extern int lbl_8055FB40;
 extern char lbl_804C0810[];
 extern char lbl_804C0E10[];
@@ -131,7 +131,7 @@ void *fn_802C120C(void) {
      * rewind the hit ring.  Counterpart of fn_802C13A4. */
 #define treeHandleBase lbl_8055CFA0 /* arena block; handle - base = tree index */
 #define treeList       gTreeList /* the "treehittree" heap block */
-#define treeCount      lbl_8055FB2C /* trees in treeList */
+#define treeCount      gTreeCount /* trees in treeList */
 #define treeClassTable lbl_804C0810 /* the TreeClass table */
 #define treeClassCount lbl_8055FB28 /* classes in it */
 #define hitRecords     lbl_804C0E10 /* the TreeHitRecord ring */
@@ -253,7 +253,7 @@ check:
 
     freeNewArrayBlock(gTreeList);
     gTreeList = 0;
-    lbl_8055FB2C = 0;
+    gTreeCount = 0;
     lbl_8055FB28 = 0;
 }
 extern int boundedSprintf(char *, int, const char *, ...);
@@ -299,7 +299,7 @@ int fn_802C1500(int tree, int classIndex) {
 #pragma scheduling invalid_target
 #define treeClassTable lbl_804C0810 /* the TreeClass table */
 #define treeList       gTreeList /* the "treehittree" heap block */
-#define treeCount      lbl_8055FB2C /* trees in treeList */
+#define treeCount      gTreeCount /* trees in treeList */
 #define treeHandleBase lbl_8055CFA0 /* arena block; handle - base = tree index */
     /* Append a tree to the treehit list, add its index to the given class's
        [firstTree, lastTree] range, and return its tree handle. */
@@ -549,7 +549,7 @@ void updateTreeHits(void) {
         byteOffset += 4;
         index++;
     check:
-        if (index < lbl_8055FB2C)
+        if (index < gTreeCount)
             goto loop;
     }
 }
@@ -563,7 +563,7 @@ void fn_802C1A08(void) {}
  *               fn_802C1550 fills them in from the object's parameters,
  *               count lbl_8055FB28, looked up by tree index in fn_802C110C)
  * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),
- *               count lbl_8055FB2C; fn_802C1500 appends a tree to it
+ *               count gTreeCount; fn_802C1500 appends a tree to it
  * lbl_8055CFA0  base of the tree handles fn_801500 hands out: handle - base is
  *               the index in the tree list, which is what the level objects
  *               report when something hits them
@@ -662,7 +662,7 @@ extern void fn_801796EC(int, void *, int);
     treeIndex = ((Dispatch *)hit)->getTreeHandle() - lbl_8055CFA0;
     if (treeIndex < 0)
         goto done;
-    if (treeIndex >= lbl_8055FB2C)
+    if (treeIndex >= gTreeCount)
         goto done;
     classEntry = (int *)fn_802C110C(treeIndex); /* the tree's class */
     base = (char *)gTreeList;                /* the tree list */
