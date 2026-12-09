@@ -19,7 +19,7 @@ extern void DBPrintf_80179758(const char *, ...);
  * entry+0x4 is the rank among entries sharing a time, entry+0x8 the event type
  * (0..7, which selects the fields drawEntryDetails prints). */
 #define sTimelineEntries   lbl_8055E7F8 /* entry table, 0xC300 bytes = 100 entries */
-#define sTimelineCount     lbl_8055E7F0 /* entries in sTimelineEntries */
+#define sTimelineCount     sTimelineEntryCount /* entries in sTimelineEntries */
 #define sTimelineSelection lbl_8055E828 /* entry the overlay shows details for */
 #define sTimelinePage      lbl_8055E82C /* entry-list page = selection / 10 */
 #define sTimelineTypeNames lbl_80562950 /* '\\0'-separated name per event type */
@@ -141,7 +141,7 @@ extern char lbl_80437FC0[304];
 extern char lbl_80336EC8[];
 extern char lbl_80336EE8[];
 extern char lbl_80336F0C[];
-extern s32 lbl_8055E7F0;
+extern s32 sTimelineEntryCount;
 extern s32 lbl_8055E7F8;
 extern s32 lbl_80499050[12];
 extern s32 lbl_804381F0[12];
@@ -457,8 +457,8 @@ void fn_801C3C14(s32 arg0) {
     s32 offset = arg0 * 0x30C;
     memset((void *)(lbl_8055E7F8 + offset), 0, 0x30C);
     *(f32 *)(lbl_8055E7F8 + offset) = lbl_80562994;
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
-    lbl_8055E7F0--;
+    qsort((void *)lbl_8055E7F8, sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
+    sTimelineEntryCount--;
 }
 #pragma pop
 extern char lbl_8055E80D;
@@ -471,7 +471,7 @@ void *appendTimelineEntry(void) {
     register char *newEntry;
     register s32 maxRank;
     register s32 index;
-    newEntry = (char *)lbl_8055E7F8 + lbl_8055E7F0++ * 0x30C;
+    newEntry = (char *)lbl_8055E7F8 + sTimelineEntryCount++ * 0x30C;
     if ((u8)lbl_8055E80D != 0) {
         *(f32 *)newEntry = lbl_8055E810;
     } else {
@@ -490,7 +490,7 @@ loop:
     byteOffset += 0x30C;
     index += 1;
 test:
-    if (index < lbl_8055E7F0 - 1)
+    if (index < sTimelineEntryCount - 1)
         goto loop;
     *(s32 *)(newEntry + 4) = maxRank + 1;
     return newEntry;
@@ -535,7 +535,7 @@ void fn_801C3D88(void *arg0) {
         *(f32 *)(p + 0x1554) = (unsigned)lbl_80562994;
     }
     lbl_8055E808 = 0;
-    lbl_8055E7F0 = 0;
+    sTimelineEntryCount = 0;
     if (fn_8012C33C(arg0) != 0) {
         register void *obj = getValueFile(arg0);
         unsigned val = lbl_8055E814;
@@ -601,7 +601,7 @@ extern struct Unk_80437D88 {
     Vec f_6F8;
 } lbl_80437D88;
 typedef struct Unk_80437D88 Unk_80437D88;
-extern s32 lbl_8055E800, lbl_8055E7F4, lbl_8055E7F0;
+extern s32 lbl_8055E800, lbl_8055E7F4, sTimelineEntryCount;
 extern char lbl_8055E7FC, lbl_8055E7E8, lbl_8055E7E9, lbl_8055E7E3;
 extern f32 lbl_805629A8;
 extern u32 fn_801769A8(void);
@@ -809,7 +809,7 @@ __repair_literal = 4;
     liftBase = lbl_805629B0;
     one = lbl_8056296C;
     minDot = lbl_805629AC;
-    while (wait == 0 && lbl_8055E7F4 < lbl_8055E7F0) {
+    while (wait == 0 && lbl_8055E7F4 < sTimelineEntryCount) {
         rec = (u8 *)lbl_8055E7F8 + lbl_8055E7F4 * 0x30c;
         if (!(t >= *(f32 *)rec)) return;
         lbl_8055E7F4++;
@@ -1795,7 +1795,7 @@ void fn_801C7290(void) {
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 2;
     sprintf(lbl_80437FC0, lbl_80336EC8, ((f32 *)entry)[0]);
-    qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
+    qsort((void *)(s32)lbl_8055E7F8, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 
 extern char lbl_80336EE8[];
@@ -1805,7 +1805,7 @@ void fn_801C72F0(void) {
     ((s32 *)entry)[2] = 7;
     strncpy((char *)entry + 0x10C, consoleLine, 0x1FF);
     sprintf(lbl_80437FC0, lbl_80336EE8, (double)((f32 *)entry)[0]);
-    qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
+    qsort((void *)(s32)lbl_8055E7F8, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     fn_801C957C(0);
 }
 
@@ -1981,7 +1981,7 @@ void fn_801C7698(void) {
      * starting at the selected entry, reject the change if it would make that
      * entry's time negative, otherwise adjust each following entry's time via
      * fn_801C3450, re-sort the timeline, and close the text field. */
-    if (lbl_8055E7F0 > 0) {
+    if (sTimelineEntryCount > 0) {
         deltaTime = (f32)atof(consoleLine);
         entryIndex = lbl_8055E828;
         entryOffset = entryIndex * 0x30C;
@@ -1989,14 +1989,14 @@ void fn_801C7698(void) {
         if (deltaTime + entryTime < lbl_80562970) {
             sprintf(lbl_80437FC0, lbl_80336F0C);
         } else {
-            while (entryIndex < lbl_8055E7F0) {
+            while (entryIndex < sTimelineEntryCount) {
                 entryTime = *(f32 *)((char *)(*(volatile s32 *)&lbl_8055E7F8) + entryOffset);
                 adjustedTime = fn_801C3450(deltaTime + entryTime);
                 *(f32 *)((char *)(*(volatile s32 *)&lbl_8055E7F8) + entryOffset) = adjustedTime;
                 entryIndex++;
                 entryOffset += 0x30C;
             }
-            qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C,
+            qsort((void *)lbl_8055E7F8, sTimelineEntryCount, 0x30C,
                   (int (*)(const void *, const void *))compareTimelineEntries);
         }
     }
@@ -2092,7 +2092,7 @@ void fn_801C77FC(void) {
         sprintf(sampleName, (const char *)&lbl_8055AA64, lbl_8055E844);
     }
     sprintf(lbl_80437FC0, lbl_80336F24, sampleName, *(f32 *)entry);
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C,
+    qsort((void *)lbl_8055E7F8, sTimelineEntryCount, 0x30C,
           (int (*)(const void *, const void *))compareTimelineEntries);
 }
 
@@ -2297,7 +2297,7 @@ void fn_801C7C04(void) {
     }
     sprintf(base + 0x238, lbl_80336F88, *(f32 *)(base+0x6F8), sp[2], *(f32 *)obj);
     fn_801C7BA0();
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
+    qsort((void *)lbl_8055E7F8, sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 extern s32 lbl_8055E850;
 extern void fn_801C78D8(void);
@@ -2360,7 +2360,7 @@ void fn_801C7FE4(void) {
     ((f32 *)((char *)obj + 0x218))[0] = ((f32 *)((char *)base + 0x4E0))[1];
     ((f32 *)((char *)obj + 0x218))[1] = ((f32 *)((char *)base + 0x4E0))[2];
     sprintf((char *)base + 0x238, lbl_80336FB0, *(f32 *)obj);
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
+    qsort((void *)lbl_8055E7F8, sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 #pragma opt_propagation reset
 extern f32 lbl_805629B4;
@@ -3680,7 +3680,7 @@ extern "C" void drawEntryDetails(void *entry, s32 x, s32 y, s32 lineHeight) {
     char buf[256];
     char *base = lbl_80336B00;
     u8 *record = (u8 *)entry;
-    if (lbl_8055E7F0 == 0 || lbl_8055E828 >= lbl_8055E7F0)
+    if (sTimelineEntryCount == 0 || lbl_8055E828 >= sTimelineEntryCount)
         return;
     switch (*(u32 *)(record + 8)) {
     case 0:
@@ -3876,7 +3876,7 @@ void fn_801CA67C(void)
         fn_80238A74(0x6e, 0xa, lbl_80336B00 + (fn_801C5B60() != 0 ? 0xe6c : 0xe78), -1);
         sprintf(buffer, lbl_80336B00 + 0xe84, timeNow, lbl_8055E7E4);
         fn_80238A74(0xa, 0x19, buffer, -1);
-        sprintf(buffer, lbl_80336B00 + 0xe98, lbl_8055E7F4, lbl_8055E7F0);
+        sprintf(buffer, lbl_80336B00 + 0xe98, lbl_8055E7F4, sTimelineEntryCount);
         fn_80238A74(0x6e, 0x19, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xea4,
                 *(f32 *) ((char *) lbl_80499050 + 0x24),
@@ -3887,11 +3887,11 @@ void fn_801CA67C(void)
         fn_80238A74(0xa, 0x41, buffer, -0x100);
         sprintf(buffer, lbl_80336B00 + 0xed4, lbl_8055F47C / lbl_8056299C);
         fn_80238A74(0xc8, 0x41, buffer, -0x100);
-        if (lbl_8055E7F0 != 0) {
+        if (sTimelineEntryCount != 0) {
             drawScreenRect(0xa, 0x5a, 0x104, 0x69, 0x40000000);
             spanEnd = lbl_8055A958 > lbl_805629D0 ? lbl_8055A958 : lbl_805629D0;
             scale = lbl_805629D8 / spanEnd;
-            for (i = 0; i < lbl_8055E7F0; i++) {
+            for (i = 0; i < sTimelineEntryCount; i++) {
                 colorCode = fn_801C34CC(*(f32 *) ((char *)(s32) lbl_8055E7F8 + i * 0x30c),
                                         *(f32 *) ((char *)(s32) lbl_8055E7F8 + lbl_8055E828 * 0x30c)) == 0 ? 0xff000000 : -1;
                 x = LIMIT_X((s32) (lbl_80562974 + *(f32 *) ((char *)(s32) lbl_8055E7F8 + i * 0x30c) * scale) + 0xa);
@@ -3962,7 +3962,7 @@ void fn_801CA67C(void)
             y = lineHeight * 2 + 0x7d;
             for (i = 0; i < 0xa; i++) {
                 i = lbl_8055E82C * 0xa + i;
-                if (i >= lbl_8055E7F0) break;
+                if (i >= sTimelineEntryCount) break;
                 sprintf(buffer, lbl_80336B00 + 0xf88,
                         *(f32 *) ((char *)(s32) lbl_8055E7F8 + i * 0x30c),
                         *(s32 *) ((char *)(s32) lbl_8055E7F8 + i * 0x30c + 4),
@@ -3970,7 +3970,7 @@ void fn_801CA67C(void)
                 ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y, buffer, i == lbl_8055E828 ? -0x100 : -1);
                 y += lineHeight;
             }
-            if (lbl_8055E82C * 0xa < lbl_8055E7F0 - 0xa) {
+            if (lbl_8055E82C * 0xa < sTimelineEntryCount - 0xa) {
                 ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y, lbl_8055AB2C, -1);
                 ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y + lineHeight - 0xa, lbl_8055AB2C, -1);
             }
@@ -3979,7 +3979,7 @@ void fn_801CA67C(void)
         endOverlayTextPass();
     }
     if ((u8) lbl_8055E83A != 0) fn_801C9830();
-    if (lbl_8055E7F0 > 0 && lbl_8055E828 < lbl_8055E7F0) {
+    if (sTimelineEntryCount > 0 && lbl_8055E828 < sTimelineEntryCount) {
         DrawList_loadMatrix(fn_801E8718(0));
         fn_801EA478(0);
         copy = *(DebugTimelineEntry *) ((char *)(s32) lbl_8055E7F8 + lbl_8055E828 * 0x30c);
@@ -4088,7 +4088,7 @@ extern void qsort(void *base, size_t count, size_t size, int (*compare)(const vo
 extern s32 compareTimelineEntries(const void *, const void *);
 extern char lbl_80437FC0[304];
 extern char lbl_80336EC8[];
-extern s32 lbl_8055E7F0;
+extern s32 sTimelineEntryCount;
 extern s32 lbl_8055E7F8;
 #pragma push
 #pragma scheduling reset
@@ -4281,7 +4281,7 @@ void fn_801C6E40(void) {
         obj->linVel.z = 0.0f;
     }
     sprintf(base + 0x238, lbl_80336EA8, obj->f00);
-    qsort((void *)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
+    qsort((void *)lbl_8055E7F8, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     fn_801C957C(0);
 }
 #pragma pop
