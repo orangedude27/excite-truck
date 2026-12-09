@@ -1012,7 +1012,7 @@ void Camera_ResetSlots(void) {
     extern int lbl_8055F494;
     extern float lbl_8055F48C;
     extern void fn_802733C8(void);
-    extern int fn_80276BE4(int, int);
+    extern int getCurrentCameraTransform(int, int);
     extern void fn_801E9DC4(int *);
     extern void setSoundGroupVolume(int, float);
     extern void fn_80268B94(int);
@@ -1064,7 +1064,7 @@ void Camera_ResetSlots(void) {
             matrix[9] = zero;
             matrix[10] = zero;
             matrix[11] = zero;
-            fn_80276BE4((int)cam->helperMatA, (int)cam->helperMatB);
+            getCurrentCameraTransform((int)cam->helperMatA, (int)cam->helperMatB);
         }
         fn_801E9DC4(&cam->unk1EC);
         cam->viewMatrix[0] = one;

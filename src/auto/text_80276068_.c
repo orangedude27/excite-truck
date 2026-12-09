@@ -531,7 +531,7 @@ extern float lbl_80564064, lbl_80564068, lbl_8056406C;
 /* Refresh the current camera from running blend record 0 if a blend is active,
  * then copy its 3x4 transform (rotation matrix + position, 0x30 bytes) into
  * outTransform and its field of view into outFov. */
-void fn_80276BE4(u32 *outTransform, f32 *outFov) {
+void getCurrentCameraTransform(u32 *outTransform, f32 *outFov) {
     struct Pair2 { u32 x, y; };
     unsigned char *out = (unsigned char *)outTransform;
     if (*(unsigned char *)&lbl_8049FD58 != 0) {

@@ -1324,11 +1324,11 @@ void fn_80275FC0(void *camera) {
 void fn_80276044(CamState *camera) {
     /* Camera mode 25: copy the shared default-camera record's view matrix, translation
      * vector and trailing FOV float into this camera at +0x58 and +0xBC. */
-    fn_80276BE4((int)&camera->viewMatrix, (int)camera + 0xBC);
+    getCurrentCameraTransform((int)&camera->viewMatrix, (int)camera + 0xBC);
 }
 
 int fn_802704D4(int, int);
-int fn_80276BE4(int, int);
+int getCurrentCameraTransform(int, int);
 int fn_80274730(void *, float, float, float, float);
 void fn_80276054(int camera) {
     /* Camera mode 22: set up the camera through preset/mode 4 (fn_802704D4), the same transform path used by modes 4-8/23. */
