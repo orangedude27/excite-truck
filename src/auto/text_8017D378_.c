@@ -108,7 +108,7 @@ extern float PSVECDotProduct(float *, float *);
 extern void PSVECNormalize(float *, float *);
 extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
-extern void fn_8017B5D4(void *, int, int, float *, float *, int, int, void *, float);
+extern void applyExternalImpulse(void *, int, int, float *, float *, int, int, void *, float);
 extern float lbl_80561BF0, floatOnePointZero, lbl_80561BF8, lbl_80561BFC, lbl_80561C00;
 #pragma push
 #pragma processor 750
@@ -167,7 +167,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                     impulse[0] = diff[0]*(-factor * strength);
                     impulse[1] = diff[1]*(-factor * strength);
                     impulse[2] = diff[2]*(-factor * strength);
-                    fn_8017B5D4(obj, 0, 0, impulse, contact, 1001, 0, result, floatOnePointZero);
+                    applyExternalImpulse(obj, 0, 0, impulse, contact, 1001, 0, result, floatOnePointZero);
                 }
             }
             node = (void **)node[1];

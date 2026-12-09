@@ -259,7 +259,7 @@ void applyPhysicsImpulse(void *arg0, float *arg1, float *arg2, float arg3) {
 #pragma pop
 extern void applyPhysicsImpulse(void *, float *, float *, float);
 #pragma scheduling on
-void fn_8017B5D4(void *arg0, int arg1, int arg2, const Vec *arg3, const Vec *arg4, int arg5, const Vec *arg6, int arg7, float arg8) {
+void applyExternalImpulse(void *arg0, int arg1, int arg2, const Vec *arg3, const Vec *arg4, int arg5, const Vec *arg6, int arg7, float arg8) {
     int count;
     struct {
         int f0;

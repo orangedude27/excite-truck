@@ -18,7 +18,7 @@ extern f32 PSVECMag(const f32 *);
 extern void PSVECNormalize(const f32 *, f32 *);
 extern void fn_8017B6D4(void *, f32 *, f32 *);
 extern f32 fn_8019DF88(void *, f32 *, void *, f32 *, f32 *, f32, f32);
-extern void fn_8017B5D4(void *, s32, s32, f32 *, f32 *, s32, s32, s32, f32);
+extern void applyExternalImpulse(void *, s32, s32, f32 *, f32 *, s32, s32, s32, f32);
 extern void Abend_Log(void *, s32, ...);
 extern char lbl_80335950[];
 extern s32 gFrameCount;
@@ -221,7 +221,7 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
             s.r[2] = s.n[2] * k;
             found = b->unk_0x24 > 0 ? b->unk_0x14 : 0;
             k = lbl_80562548 > dist ? lbl_80562548 : dist;
-            fn_8017B5D4(b, found, 0, s.r, s.pos, s.flag, 0, 0, k);
+            applyExternalImpulse(b, found, 0, s.r, s.pos, s.flag, 0, 0, k);
             if (b->id == 0x50434152) {
                 Abend_Log(lbl_80335950, gFrameCount, s.pos[0], s.pos[1], s.pos[2]);
             }

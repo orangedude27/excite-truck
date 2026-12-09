@@ -254,7 +254,7 @@ public:
     virtual void** Get(f32, f32);
 };
 
-extern "C" void fn_8017B5D4(s32, s32, s32, s32, s32, s32, s32);
+extern "C" void applyExternalImpulse(s32, s32, s32, s32, s32, s32, s32);
 extern "C" void fn_801A4A10(s32, s32, s32, s32 = 0);
   extern "C" void fn_801A44D4(void*);
 extern void* lbl_8055A508;
@@ -2642,7 +2642,7 @@ extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     s32 v6 = e;
     s32 v7 = f;
     if (obj != 0) {
-        fn_8017B5D4(obj, v1, v2, v3, v4, v5, v6);
+        applyExternalImpulse(obj, v1, v2, v3, v4, v5, v6);
         obj = 0;
     } else {
         obj = *(s32 *)((u8 *)self + 8);
@@ -2665,7 +2665,7 @@ extern "C" void fn_8019ECA4(VTab13* this_, s32 value) {
     this_->slot0x34(value + 4);
 }
 
-extern "C" void fn_8017B5D4(s32, s32, s32, s32, s32, s32, s32);
+extern "C" void applyExternalImpulse(s32, s32, s32, s32, s32, s32, s32);
 extern "C" void fn_8019ECBC(void* obj, s32 value) {
     /* Store `value` into the 32-bit field at offset +0xC of `obj`. */
     *(s32*)((u8*)obj + 0xC) = value;
