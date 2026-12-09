@@ -2384,33 +2384,33 @@ extern void fn_8017B4AC(void *, float *, float, float);
 extern float lbl_80562240;
 #pragma cplusplus on
 /* Conditionally applies a random directional impulse to the object's secondary controller. */
-extern "C" void applyRandomSpinToVehicle(void *arg0) {
-    float vector[3];
-    float scale;
-    float temp_f1;
-    float temp_f2;
-    float var_f3;
+/* If a player car ranks at or after this driver's controller rank, set the driver's spin flag (+0x2A7) and, half the time, reset the vehicle timer and add a random-sign angular spin (basis X at +0x3C scaled by 59.94*1000*massScaleD4) to the vehicle's angular velocity at +0x13C. */ extern "C" void applyRandomSpinToVehicle(void *driver) {
+    float spinImpulse[3];
+    float massScale;
+    float spinRate;
+    float scaledMass;
+    float sign;
     Vt_80194C4C *controller;
 
-    controller = (Vt_80194C4C *)*(void **)((char *)arg0 + 0x28C);
+    controller = (Vt_80194C4C *)*(void **)((char *)driver + 0x28C);
     if (anyPlayerCarFromRank(*(int *)((char *)controller->v2() + 4)) != 0) {
-        *((unsigned char *)arg0 + 0x2A7) = 1;
+        *((unsigned char *)driver + 0x2A7) = 1;
         if (randomInt(3, 10) < 5) {
-            fn_8018A174(*(void **)((char *)arg0 + 0x294));
+            fn_8018A174(*(void **)((char *)driver + 0x294));
             if (randomInt(3, 2) != 0)
-                var_f3 = lbl_805621A4;
+                sign = lbl_805621A4;
             else
-                var_f3 = lbl_80562140;
+                sign = lbl_80562140;
 
-            controller = (Vt_80194C4C *)*(void **)((char *)arg0 + 0x294);
-            scale = *(float *)((char *)controller + 0xD4);
-            temp_f2 = lbl_805621AC * scale;
-            temp_f1 = lbl_80562240 * temp_f2;
-            temp_f1 *= var_f3;
-            vector[0] = *(float *)((char *)controller + 0x3C) * temp_f1;
-            vector[1] = *(float *)((char *)controller + 0x40) * temp_f1;
-            vector[2] = *(float *)((char *)controller + 0x44) * temp_f1;
-            fn_8017B4AC(*(void **)((char *)arg0 + 0x294), vector, temp_f1, temp_f2);
+            controller = (Vt_80194C4C *)*(void **)((char *)driver + 0x294);
+            massScale = *(float *)((char *)controller + 0xD4);
+            scaledMass = lbl_805621AC * massScale;
+            spinRate = lbl_80562240 * scaledMass;
+            spinRate *= sign;
+            spinImpulse[0] = *(float *)((char *)controller + 0x3C) * spinRate;
+            spinImpulse[1] = *(float *)((char *)controller + 0x40) * spinRate;
+            spinImpulse[2] = *(float *)((char *)controller + 0x44) * spinRate;
+            fn_8017B4AC(*(void **)((char *)driver + 0x294), spinImpulse, spinRate, scaledMass);
         }
     }
 }
