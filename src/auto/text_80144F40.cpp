@@ -1713,7 +1713,7 @@ extern unsigned int strlen(const char *);
 extern char lbl_8032D1A4[];
 
 void drawTextEntry(void *, const char *);
-extern "C" void setUiText(void *arg0, s32 arg1, const char *format, ...) {
+extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
     /* Format text and apply it to the UI element returned by arg0's vtable slot 1.
      * Warns if the formatted string reaches the 0x200-byte buffer limit. */
     class UIElementAccessor {
@@ -1721,18 +1721,18 @@ extern "C" void setUiText(void *arg0, s32 arg1, const char *format, ...) {
         virtual void f0();
         virtual void *getElement();
     };
-    char textBuffer[0x200];
+    char text[0x200];
     va_list args;
-    void *element = ((UIElementAccessor *)arg0)->getElement();
+    void *element = ((UIElementAccessor *)target)->getElement();
     if (element != 0) {
         va_start(args, format);
-        vsprintf(textBuffer, format, args);
+        vsprintf(text, format, args);
         va_end(args);
-        if (strlen(textBuffer) >= 0x200) {
-            s32 textLength = strlen(textBuffer);
+        if (strlen(text) >= 0x200) {
+            s32 textLength = strlen(text);
             Abend_Panic(lbl_8032D1A4, textLength, format);
         }
-        drawTextEntry(element, (u32)textBuffer);
+        drawTextEntry(element, (u32)text);
     }
 }
 
