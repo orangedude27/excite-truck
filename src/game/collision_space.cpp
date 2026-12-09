@@ -5,7 +5,7 @@
  * configured/review only.
  */
 
-extern void fn_802CAC54_orphan(void* obj);
+extern void releaseTextureRef(void* obj);
 extern void fn_80128668(void* obj);
 
 #pragma push
