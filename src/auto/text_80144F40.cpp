@@ -1678,15 +1678,15 @@ extern "C" void Abend_Panic(const char *, ...);
   extern "C" char lbl_8032D1A4[];
 #pragma scheduling invalid_target
 // Formats a string into a fixed buffer and applies it to the target if non-null, warning if the result is too large.
-extern "C" void hudSetEntryText(void *arg0, const char *arg1, ...) {
+/* Formats a string into a fixed 512-byte buffer and applies it to the HUD entry if non-null, panicking if the result overflows. */ extern "C" void hudSetEntryText(void *entry, const char *format, ...) {
     char buffer[0x200];
-    if (arg0 != 0) {
+    if (entry != 0) {
         va_list args;
-        va_start(args, arg1);
-        vsprintf(buffer, arg1, args);
+        va_start(args, format);
+        vsprintf(buffer, format, args);
         if (strlen(buffer) >= 0x200)
-            Abend_Panic(lbl_8032D1A4, strlen(buffer), arg1);
-        drawTextEntry(arg0, (u32)buffer);
+            Abend_Panic(lbl_8032D1A4, strlen(buffer), format);
+        drawTextEntry(entry, (u32)buffer);
     }
 }
 #pragma scheduling on
