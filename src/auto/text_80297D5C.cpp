@@ -272,7 +272,7 @@ extern "C" void fn_80297ED8(void) {
     fn_80287B38((void *)updateRaceEffectEntries);
 }
 #pragma dont_inline reset
-extern "C" void fn_80297FA4(void) {
+extern "C" void destroyRaceEffects(void) {
     /* Release/destroy all active UI animation/state objects and clear their global pointers. */
     if (lbl_8055F7E0) { fn_8028E398(lbl_8055F7E0); lbl_8055F7E0 = 0; }
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
