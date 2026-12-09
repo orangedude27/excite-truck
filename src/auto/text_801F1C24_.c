@@ -1625,7 +1625,7 @@ extern int DrawList_setAlpha(float);
 extern int DrawList_resetAlpha(void);
 #pragma push
 #pragma processor 750
-void fn_801F3F8C(void *table, void *node) {
+void drawInstancesWithDistanceFade(void *table, void *node) {
     /* For each listed model instance, compute a metric; when it passes the entry's
        threshold, draw the instance with a clamped alpha, then reset the draw state. */
     float minAlpha = 0.0f;
