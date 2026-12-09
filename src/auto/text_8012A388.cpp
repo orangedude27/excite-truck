@@ -95,7 +95,7 @@ extern "C" u8 lbl_8032A6F8[];
 extern "C" s32 lbl_8055E00C;
 extern "C" void **lbl_8055E010;
 extern "C" u8 lbl_8032AC88[];
-extern "C" u8 lbl_8032ACA0[];
+extern "C" u8 sAsyncSetQName[];
 extern "C" u8 lbl_8032ACD0[];
 extern "C" u8 lbl_8032ACB0[];
 namespace nw4r { namespace ef { class Effect; } }
@@ -2465,7 +2465,7 @@ extern "C" void initResTocManager(void) {
     u32 endAddress;
 
     if (gTocLibObject != 0) {
-        queue = operatorNew(0xA24, lbl_8032ACA0);
+        queue = operatorNew(0xA24, sAsyncSetQName);
         if (queue != 0) {
             *(void **)queue = lbl_8032ACB0;
             *(s32 *)((char *)queue + 0xC) = 0x20;
