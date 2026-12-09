@@ -223,7 +223,7 @@ int fn_80171E3C(void *__restrict arg0) {
 
 /* Return whether the car in the given slot is the player's truck: its resource
  * (getRegisteredObject, with the slot index forwarded in r3) has the 'PCAR' magic at +0x10. */
-int fn_80171EC0(int carIndex) {
+int isPlayerTruck(int carIndex) {
     return *(int *)((char *)getRegisteredObject() + 0x10) == FOURCC_PCAR;
 }
 
@@ -1648,7 +1648,7 @@ void fn_8017431C(int arg0, int arg1)
 #pragma use_lmw_stmw off
 #pragma scheduling on
 /* Copies this object's entry count and mode flag to the output, writes a per-entry
- * status/index/offset record for each entry using fn_80171EC0 and lbl_8043038C[5]. */
+ * status/index/offset record for each entry using isPlayerTruck and lbl_8043038C[5]. */
 extern "C" void fn_801746D0(int *arg0, int *arg1, int arg2) {
     extern float lbl_8043038C[];
     register int *src;
@@ -1667,7 +1667,7 @@ extern "C" void fn_801746D0(int *arg0, int *arg1, int arg2) {
     table = (int *)lbl_8043038C;
     i = 0;
     while (i < dst[0]) {
-        is_zero = !((int (*)(int))fn_80171EC0)(i);
+        is_zero = !((int (*)(int))isPlayerTruck)(i);
         *(unsigned char *)((unsigned char *)row + 0x10) = (unsigned char)is_zero;
         row[1] = i;
         i += 1;
@@ -2591,12 +2591,12 @@ void fn_80176040(char *self, int a, int b)
   }
   {
     int c = -1;
-    if (fn_80171EC0(a) != 0)
+    if (isPlayerTruck(a) != 0)
     {
       c = b;
     }
     else
-      if (fn_80171EC0(b) != 0)
+      if (isPlayerTruck(b) != 0)
     {
       c = a;
     }
@@ -2775,7 +2775,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     initialTime = -1.0f;
     entry = crush + 0x90;
     for (carIndex = 0; carIndex < *(int *)(crush + 0x170); record += 0x1C, entry += 0x1C, ++carIndex) {
-        record[0x91] = fn_80171EC0(carIndex);
+        record[0x91] = isPlayerTruck(carIndex);
         record[0x90] = 1;
         *(float *)(record + 0xA8) = initialTime;
         *(int *)(record + 0x9C) = 0;
