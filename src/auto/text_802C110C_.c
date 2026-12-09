@@ -323,11 +323,11 @@ int fn_802C1500(int tree, int classIndex) {
 #pragma cplusplus on
 extern char lbl_8034AED0[];
 extern f32 lbl_80564E54, lbl_80564E50, lbl_80564E58;
-extern char lbl_8055CFA4[], lbl_8055CFAC[], lbl_8055CFB8[], lbl_8055CFC0[];
+extern char lbl_8055CFA4[], lbl_8055CFAC[], lbl_8055CFB8[], sNameParam[];
 __declspec(section ".sdata") extern char lbl_8055CFA4[];
 __declspec(section ".sdata") extern char lbl_8055CFAC[];
 __declspec(section ".sdata") extern char lbl_8055CFB8[];
-__declspec(section ".sdata") extern char lbl_8055CFC0[];
+__declspec(section ".sdata") extern char sNameParam[];
 extern void fn_801FA7F4(int, f32 *, void *);
 #pragma push
 #pragma processor 750
@@ -387,7 +387,7 @@ extern "C" void fn_802C1550(void) {
                 *(void **)(entry + (unsigned)0x34) = buffer;
                 memset(buffer, zero, *(int *)(entry + 0x38) * 4);
             }
-            name = ((Dispatch *)*(void **)(entry + 0x30))->getResource(lbl_8055CFC0);
+            name = ((Dispatch *)*(void **)(entry + 0x30))->getResource(sNameParam);
             {
                 char *source = name;
                 char c;
