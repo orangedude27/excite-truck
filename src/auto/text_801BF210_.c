@@ -1060,23 +1060,23 @@ void fn_801C0D3C(void *out)
 
 #pragma pop
 /* Reverse-ordered scalar loads keep the vector copies and final register restore matching. */
-void orthonormalizeBasisInPlace(void *arg0) {
+/* Orthonormalize a 3x3 basis in place: normalize row 0, cross with row 2 and normalize the cross, then rebuild row 2 as row0 x normal. */ void orthonormalizeBasisInPlace(void *basis) {
     /* Orthonormalize a 3x3 basis (3 row vectors in a float[9]) using cross products and normalization. */
     extern void PSVECNormalize(void *, void *);
     float vec2[3];
     float cross[3];
     float vec0[3];
-    float *matrix = (float *)arg0;
+    float *rows = (float *)basis;
     float x, y, z, a, b, c;
-    z = matrix[2];
-    y = matrix[1];
-    x = matrix[0];
+    z = rows[2];
+    y = rows[1];
+    x = rows[0];
     vec0[0] = x;
     vec0[1] = y;
     vec0[2] = z;
-    c = matrix[8];
-    b = matrix[7];
-    a = matrix[6];
+    c = rows[8];
+    b = rows[7];
+    a = rows[6];
     vec2[0] = a;
     vec2[1] = b;
     vec2[2] = c;
@@ -1084,15 +1084,15 @@ void orthonormalizeBasisInPlace(void *arg0) {
     PSVECNormalize(vec0, vec0);
     PSVECNormalize(cross, cross);
     PSVECCrossProduct(vec0, cross, vec2);
-    matrix[0] = vec0[0];
-    matrix[1] = vec0[1];
-    matrix[2] = vec0[2];
-    matrix[3] = cross[0];
-    matrix[4] = cross[1];
-    matrix[5] = cross[2];
-    matrix[6] = vec2[0];
-    matrix[7] = vec2[1];
-    matrix[8] = vec2[2];
+    rows[0] = vec0[0];
+    rows[1] = vec0[1];
+    rows[2] = vec0[2];
+    rows[3] = cross[0];
+    rows[4] = cross[1];
+    rows[5] = cross[2];
+    rows[6] = vec2[0];
+    rows[7] = vec2[1];
+    rows[8] = vec2[2];
 }
 #pragma scheduling on
 extern float PSVECDotProduct(void *, void *);
