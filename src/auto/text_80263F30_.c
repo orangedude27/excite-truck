@@ -113,7 +113,7 @@ extern void fn_8026451C(void *);
 extern int stricmp(const char *, const char *);
 extern int showCreditsPage(void *);
 extern int fn_80264538(int, int);
-extern void *fn_80264968(void *, int);
+extern void *Credits_DestroyPage(void *, int);
 
 #pragma use_lmw_stmw off
 #pragma dont_inline off
@@ -169,7 +169,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
         }
         releaseValueFile(valList);
         fn_80264538((int)timerObj, -1);
-        fn_80264968(pageObj, -1);
+        Credits_DestroyPage(pageObj, -1);
     }
     if (doFadeIn != 0) {
         fn_80265940();
@@ -596,7 +596,7 @@ void *fn_802646D0(void *arg0)
 #pragma dont_inline off
 /* Destructor-like cleanup for the object at 0x802646D0: clears the current object pointer,
  * releases two owned sub-objects/buffers, and optionally frees the object itself. */
-void *fn_80264968(void *obj, int freeFlag) {
+void *Credits_DestroyPage(void *obj, int freeFlag) {
     struct ObjectView {
         char pad_00[0x54];
         void *resource54;
