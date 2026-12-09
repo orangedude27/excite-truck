@@ -1901,7 +1901,7 @@ extern "C" void fn_80219354(void);
  * window.  fn_802168E4 is the active-window getter and fn_802168CC the
  * window's hide-group method (it sets the group's bit in the window's
  * hidden-group mask at +0x464 and starts a fade-out on every slot the group
- * is set in, fn_802193C8).  The fade time is 0.0f, so the group vanishes at
+ * is set in, UIWindow_FadeOutSlot).  The fade time is 0.0f, so the group vanishes at
  * once; with no active window the game prints the message below instead.
  * UIShowGroup (fn_80214AF0) is the way back. */
 extern "C" void fn_80214A9C(s32 groupId) {

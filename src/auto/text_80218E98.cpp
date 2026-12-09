@@ -938,7 +938,7 @@ extern "C" void fn_80219358(void *obj, f32 value) {
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void fn_802193C8(void *obj, f32 value) {
+extern "C" void UIWindow_FadeOutSlot(void *obj, f32 value) {
     const f32 threshold = 0.1f;
     if (value < threshold) {
         u8 enabled = *(u8 *)((u8 *)obj + 0x1A);
@@ -6805,7 +6805,7 @@ struct MenuSoundList {
 
 // Unmutes the sound of the row the cursor is on and mutes every other row's.
 // zeroScalar is 0.0 and highlightFadeSeconds is 0.3: mode 2 switches the sounds at
-// once, any other mode fades them over 0.3 (see fn_80219358 / fn_802193C8).
+// once, any other mode fades them over 0.3 (see fn_80219358 / UIWindow_FadeOutSlot).
 #pragma push
 #pragma processor 750
 extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {

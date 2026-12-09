@@ -1304,9 +1304,9 @@ int fn_8021885C(void *soundManager, int soundId) {
 }
 
 extern int UIGroupIdToMask(int);
-extern void fn_802193C8(float);
+extern void UIWindow_FadeOutSlot(float);
 /* Set the given sound-id bit on this sound manager and notify matching slots
- * (object at cursor+0x30 has mask at +0x238) via fn_802193C8; mark 0x46C if
+ * (object at cursor+0x30 has mask at +0x238) via UIWindow_FadeOutSlot; mark 0x46C if
  * more than 8 slots were notified. */
 void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
     int mask = UIGroupIdToMask(arg1);
@@ -1329,7 +1329,7 @@ void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
     loop:
         if (*(int *)((char *)arg0 + 0x464) &
             *(int *)((char *)*(void **)(cursor + 0x30) + 0x238)) {
-            fn_802193C8(arg2);
+            UIWindow_FadeOutSlot(arg2);
             called++;
         }
         cursor += 4;
