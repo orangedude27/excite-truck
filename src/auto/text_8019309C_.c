@@ -221,7 +221,9 @@ u8 fn_80193184(void *unused, int slotIndex) {
 #pragma dont_inline reset
 
 typedef float f32;
-struct S93524 { char pad[0x54]; float dir[3]; float pos[3]; };
+/* Truck object fields used by truckDirectionOverlap: forward direction at +0x54, position at +0x60. */
+struct TruckPose { char pad[0x54]; float dir[3]; float pos[3]; };
+#define S93524 TruckPose
 f32 fn_801931AC(f32 numerator, f32 from, f32 to, f32 denominator) {
 #define kOne lbl_80562140
 #define kZero lbl_80562144
