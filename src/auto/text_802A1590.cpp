@@ -106,7 +106,7 @@ extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" s32 drawParticleSystem(void*);
 extern "C" void createSmallTrailDustEffect(void*, s32);
 extern "C" void createMediumTrailDustEffect(void*, s32);
-extern "C" void fn_802A2D04(void*, s32);
+extern "C" void spawnEventDustEffect(void*, s32);
 extern "C" void fn_802A2E08(void*, s32);
 extern "C" void *fn_802A44B8(void*, s32);
 extern "C" int lbl_80349B78[];
@@ -610,7 +610,7 @@ extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
     s32 value = arg1->v3(&lbl_8055CBB0);
     createSmallTrailDustEffect(self, value);
     createMediumTrailDustEffect(self, value);
-    fn_802A2D04(self, value);
+    spawnEventDustEffect(self, value);
     fn_802A2E08(self, value);
     return self;
 }
@@ -1030,7 +1030,7 @@ struct EffectDesc {
 }
 
 /* Fill the "event dust" effect descriptor and store the created effect at self+0xC. */
-void fn_802A2D04(void *self, s32 effectSeed) {
+void spawnEventDustEffect(void *self, s32 effectSeed) {
     EffectDesc desc;
 
     clearEffectArgs(&desc.mode);
