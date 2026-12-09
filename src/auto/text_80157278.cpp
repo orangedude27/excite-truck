@@ -942,6 +942,8 @@ extern "C" void* fn_80157A98(void* object, s32 shouldFree) {
 extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
     extern char lbl_8032EDD4[];
     u8* ptr = (u8*)arg0 + 0x14;
+    u8 *temp;
+    u8 *temp2;
     *(void**)((u8*)arg0 + 8) = ptr;
     *(void**)arg0 = &lbl_8032F2BC;
     *(s32*)((u8*)arg0 + 0x10) = 10;
@@ -950,10 +952,11 @@ extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
         memset(ptr, 0, 4);
         ptr += 0x38;
     } while (ptr < (u8*)arg0 + 0x244);
-    *(s32*)((u8*)arg0 + 4) = arg2;
-    *(s32*)((u8*)arg0 + 0xC) = 0;
-    *(s32*)((u8*)arg0 + 0x244) = arg1;
-    *(s32*)((u8*)arg0 + 0x248) = 0;
+    temp = (u8*)arg0;
+    *(s32*)(temp + 4) = arg2;
+    *(s32*)(temp + 0xC) = 0;
+    *(s32*)(temp + 0x244) = arg1;
+    *(s32*)(temp + 0x248) = 0;
     *(void**)arg0 = &lbl_8032EDD4[0];
     struct Elem { f32 x; f32 y; };
     Elem* q = (Elem*)((u8*)arg0 + 0x24C);
@@ -961,10 +964,11 @@ extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
         q->x = 0.0f;
         q++;
     } while (q < (Elem*)((u8*)arg0 + 0x28C));
-    *(s32*)((u8*)arg0 + 0x298) = arg2;
-    *(f32*)((u8*)arg0 + 0x290) = 0.0f;
-    *(f32*)((u8*)arg0 + 0x28C) = 0.0f;
-    *(u8*)((u8*)arg0 + 0x294) = 0;
+    temp2 = (u8*)arg0;
+    *(s32*)(temp2 + 0x298) = arg2;
+    *(f32*)(temp2 + 0x290) = 0.0f;
+    *(f32*)(temp2 + 0x28C) = 0.0f;
+    *(u8*)(temp2 + 0x294) = 0;
     for (int i = 0; i < 8; i++) {
         ((Elem*)((u8*)arg0 + 0x24C))[i].x = 0.0f;
     }
@@ -4127,7 +4131,7 @@ extern "C" void scoreBonusValueBase(Unk801577F0* trackerObj, f32* scoreVal) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-extern "C" void fn_8015DC98(Unk801577F0* arg0) {
+extern "C" void logBonusTrackerRecords(Unk801577F0* arg0) {
     /* Debug-print a header (v23 name) and a table of items with per-item fields/times, then totals. */
     struct Dispatch { virtual const char *v0(); virtual const char *v1(); virtual const char *v2(); virtual const char *v3(); virtual const char *v4(); virtual const char *v5(); virtual const char *v6(); virtual const char *v7(); virtual const char *v8(); virtual const char *v9(); virtual const char *v10(); virtual const char *v11(); virtual const char *v12(); virtual const char *v13(); virtual const char *v14(); virtual const char *v15(); virtual const char *v16(); virtual const char *v17(); virtual const char *v18(); virtual const char *v19(); virtual const char *v20(); virtual const char *v21(); virtual const char *v22(); virtual const char *v23(); };
     struct Item { s32 a; s32 b; s32 c; f32 value; u8 pad[0x28]; };
