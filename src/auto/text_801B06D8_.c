@@ -125,7 +125,7 @@ extern char lbl_80335AD8[], lbl_80335B04[];
 extern f32 s_floatEpsilon;
 #pragma push
 #pragma processor 750
-s32 fn_801B06D8(void *origin, void *direction, s32 unused) {
+s32 marchRayUntilHit(void *origin, void *direction, s32 unused) {
     /* Step a ray from origin along direction, returning 1 at the first collision
        or enabled-area hit and 0 if the whole distance is clear. */
     volatile f32 sp18, sp14, sp10, spC, sp8;
@@ -173,7 +173,7 @@ void fn_801B07B4(void *arg0, void *arg1) {
     sp18 = *(void **)arg1;
     sp1C = *(f32 *)((u8 *)arg1 + 4);
     sp20 = *(s32 *)((u8 *)arg1 + 8);
-    while ((first = sp18, ((s32 (*)(void *, void *))fn_801B06D8)(first, (u8 *)first + 8)))
+    while ((first = sp18, ((s32 (*)(void *, void *))marchRayUntilHit)(first, (u8 *)first + 8)))
         sp18 = *(void **)((u8 *)sp18 + 0x14);
     fn_801B8040(arg0, (void *)&sp18, lbl_805625BC);
     x = *(f32 *)((u8 *)arg0 + 0x18);
@@ -552,7 +552,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
             void *thresholdObject = (void *)((s32 (*)(s32))fn_801B0F18)(0);
             s32 threshold = *(s32 *)((u8 *)thresholdObject + 0x10);
             void *node = state.head;
-            for (; ((s32 (*)(void *, void *))fn_801B06D8)(node, (u8 *)node + 8) != 0; node = *(void **)((u8 *)node + 0x14)) {
+            for (; ((s32 (*)(void *, void *))marchRayUntilHit)(node, (u8 *)node + 8) != 0; node = *(void **)((u8 *)node + 0x14)) {
                 if (fn_801B0F48(*(u32 *)((u8 *)node + 0x10), (u32)threshold) != 0) {
                     found = 1;
                     break;
