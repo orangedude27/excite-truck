@@ -9,7 +9,7 @@ s32 fn_80019144(s32);
 s32 fn_8027DE68(s32);
 void getLocalizedText(void *);
 void releaseValueFile(s32);
-s32 fn_80018E44(const char *, s32);
+s32 isUnlockableAllowed(const char *, s32);
 s32 Abend_Panic(void *, void *);
 void collectScheduleUnlockables(void);
 void fn_80018CCC(void);
@@ -53,7 +53,7 @@ typedef struct UnlockableTable {
 void fn_80018B70(void) {
 #define GetCurrentPlayerMode fn_8027DEAC
     /* GetCurrentPlayerUnlockMode: tail-call thunk forwarding to the per-player
-       mode getter whose result gates non-car unlockables in fn_80018E44. */
+       mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
     GetCurrentPlayerMode();
 #undef GetCurrentPlayerMode
 }
@@ -198,7 +198,7 @@ s32 fn_80018E3C(void) {
 s32 fn_80018E40(void) {
 #define GetCurrentPlayerUnlockMode fn_80018B70
     /* GetCurrentUnlockModeForOtherCategories: tail-call the shared per-player
-       mode getter whose result gates non-car unlockables in fn_80018E44. */
+       mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
     GetCurrentPlayerUnlockMode();
 #undef GetCurrentPlayerUnlockMode
 }
@@ -207,7 +207,7 @@ s32 fn_80018E40(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-s32 fn_80018E44(const char *categoryName, s32 itemName) {
+s32 isUnlockableAllowed(const char *categoryName, s32 itemName) {
     /* Returns whether the named record is allowed: skips lookup when disabled and rejects a matching entry whose rank is above the current mode and not flagged. */
     register s32 mode;
     register s32 offset;
@@ -247,8 +247,8 @@ check:
 }
 #pragma pop
 void fn_80018FA8(s32 itemName) {
-    /* Checks whether the named car unlockable is allowed; the result is returned through fn_80018E44. */
-    fn_80018E44(sCarCategoryName, itemName);
+    /* Checks whether the named car unlockable is allowed; the result is returned through isUnlockableAllowed. */
+    isUnlockableAllowed(sCarCategoryName, itemName);
 }
 
 #pragma dont_inline on
