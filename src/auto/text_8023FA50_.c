@@ -5,7 +5,7 @@ extern char lbl_80342278[];
 typedef struct { unsigned int w[5]; } W5;
 extern unsigned int lbl_802FA2E8[];
 extern unsigned int lbl_804987F8[];
-__declspec(section ".sdata") extern char lbl_8055BD38[];
+__declspec(section ".sdata") extern char sUnderscore[];
 __declspec(section ".sdata") extern char lbl_8055BD40[];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055BAB8[];
@@ -79,7 +79,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
     int i;
     char *s = lbl_80342278;
 
-    ((void (*)(char *, char *))gameStrcat)(arg0, lbl_8055BD38);
+    ((void (*)(char *, char *))gameStrcat)(arg0, sUnderscore);
     obj = operatorNew(0x38, s + 0x10);
     if (obj != 0) {
         obj = fn_802439E8(obj, arg0, arg1);
