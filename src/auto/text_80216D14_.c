@@ -1305,12 +1305,12 @@ int fn_8021885C(void *soundManager, int soundId) {
 
 extern int UIGroupIdToMask(int);
 extern void UIWindow_FadeOutSlot(float);
-/* Set the given sound-id bit on this sound manager and notify matching slots
- * (object at cursor+0x30 has mask at +0x238) via UIWindow_FadeOutSlot; mark 0x46C if
- * more than 8 slots were notified. */
-void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
-    int mask = UIGroupIdToMask(arg1);
-    if (*(int *)((char *)arg0 + 0x464) & mask)
+/* Hide one UI group: set its bit in the window's hidden-group mask (+0x464) and
+ * fade out every slot whose group mask (+0x238) intersects it; set the
+ * overflow flag at +0x46C when more than 8 slots are notified. */
+void UIWindow_HideGroupImpl(void *window, int groupId, float fadeTime) {
+    int mask = UIGroupIdToMask(groupId);
+    if (*(int *)((char *)window + 0x464) & mask)
         return;
     {
         char *cursor;
@@ -1319,26 +1319,26 @@ void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
         int flags;
         int i;
 
-        currentMask = UIGroupIdToMask(arg1);
-        flags = *(int *)((char *)arg0 + 0x464);
-        cursor = (char *)arg0;
+        currentMask = UIGroupIdToMask(groupId);
+        flags = *(int *)((char *)window + 0x464);
+        cursor = (char *)window;
         called = 0;
-        *(int *)((char *)arg0 + 0x464) = flags | currentMask;
+        *(int *)((char *)window + 0x464) = flags | currentMask;
         i = 0;
         goto check;
     loop:
-        if (*(int *)((char *)arg0 + 0x464) &
+        if (*(int *)((char *)window + 0x464) &
             *(int *)((char *)*(void **)(cursor + 0x30) + 0x238)) {
-            UIWindow_FadeOutSlot(arg2);
+            UIWindow_FadeOutSlot(fadeTime);
             called++;
         }
         cursor += 4;
         i++;
     check:
-        if (i < *(int *)((char *)arg0 + 0x430))
+        if (i < *(int *)((char *)window + 0x430))
             goto loop;
         if (called > 8)
-            *(char *)((char *)arg0 + 0x46C) = 1;
+            *(char *)((char *)window + 0x46C) = 1;
     }
 }
 
