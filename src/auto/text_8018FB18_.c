@@ -219,7 +219,7 @@ void fn_8018FC38(void) {
     Abend_Log(lbl_80332EA0, ((u32)(playerCount * 0x8CA0) >> 7) & 0x3FFFFF);
 }
 #pragma use_lmw_stmw reset
-void fn_8018FCC4(void) {
+void releaseHybridResources(void) {
     /* Release each tracked object slot (count from fn_80137C74) and clear the slot table. */
     s32 count = fn_80137C74();
     register s32 *slot = (s32 *)lbl_804349B0;
@@ -317,7 +317,7 @@ extern "C" void *destroyHybrid(void *self, s32 deleteFlag) {
         *(void **)((char *)self + 0xC) = 0;
         remaining = hybridCount - 1;
         hybridCount = remaining;
-        if (remaining == 0) fn_8018FCC4();
+        if (remaining == 0) releaseHybridResources();
         if (deleteFlag > 0) fn_80128668(self);
     }
     return self;
