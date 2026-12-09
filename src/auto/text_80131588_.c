@@ -572,7 +572,7 @@ s32 fn_80132098(void* table, s32 index, void* outName, void* outValue) {
     return 0;
 }
 
-extern char lbl_8032B764[];
+extern char strValueTableCantFindEntry[];
 #pragma cplusplus on
 extern "C" s32 getValueFromValueTable(void *table, const char *name) {
     /* Looks up a named entry in a value table and its parent chain, aborts with an error if missing, and returns the entry's value. */
@@ -604,7 +604,7 @@ extern "C" s32 getValueFromValueTable(void *table, const char *name) {
     if (found == NULL && *(void **)((char *)table + 0x14) != NULL)
         found = ((char *(*)(void *, const char *))findValueTableEntry)(*(void **)((char *)table + 0x14), name);
     if (found == NULL)
-        Abend_Panic(lbl_8032B764, name, ((Dummy *)table)->v0());
+        Abend_Panic(strValueTableCantFindEntry, name, ((Dummy *)table)->v0());
     return *(s32 *)(found + 4);
 }
 #pragma cplusplus reset
