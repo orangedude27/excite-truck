@@ -176,7 +176,7 @@ void fn_802A9090(f32 *pos, f32 *dir)
     m[2] *= lbl_80564980;
   }
 }
-extern u8 lbl_8055F8F8;
+extern u8 gZoneLiteCrossPos;
 extern volatile f32 lbl_8055F900[2];
 extern volatile f32 lbl_8055F908[2];
 extern char lbl_80349D88[];
@@ -198,7 +198,7 @@ void initZoneLiteDisplay(void) {
     result = (u8)fn_802A9048();
     gZoneLiteActive = result;
     if (result != 0) {
-        fn_802A1120(&lbl_8055F8F8, &lbl_8055F908);
+        fn_802A1120(&gZoneLiteCrossPos, &lbl_8055F908);
         value0 = *(f32 *)&lbl_8055F908;
         value1 = *((f32 *)&lbl_8055F908 + 1);
         *(f32 *)&lbl_8055F900 = value0;
@@ -213,7 +213,7 @@ void initZoneLiteDisplay(void) {
             i++;
             entry += 2;
         } while (i < 4U);
-        fn_802A9090(&lbl_8055F8F8, &lbl_8055F908);
+        fn_802A9090(&gZoneLiteCrossPos, &lbl_8055F908);
         gZoneLiteForceSlot = 0;
         lbl_8055CC58 = fn_802CAC28(lbl_80349D88, 0);
         fn_802A9574();
