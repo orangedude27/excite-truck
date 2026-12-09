@@ -441,7 +441,7 @@ extern int lbl_80349164;
 __declspec(section ".data") extern int lbl_80349164;
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_80292114(void) {
+extern "C" void initLensFlareSystem(void) {
     void *state;
     void *object;
     int enabled;
