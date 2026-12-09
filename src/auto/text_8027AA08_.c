@@ -16,7 +16,7 @@ char fn_8027AA48(void) {
     return lbl_8055F634;
 }
 
-extern int fn_8027ABF8(int);
+extern int lookupRegistryEntry(int);
 extern int findRegistryEntryById(int, int);
 extern void onClosestScoringPair(int, int);
 extern int lbl_8055F638;
@@ -39,7 +39,7 @@ void notifyClosestScoringEntries(int unused) {
         currentEntry = lbl_804A3EE0;
         i = 0;
         while (i < *(int *)(lbl_804A3EE0 + 0x3EC)) {
-            currentScore = fn_8027ABF8(*(int *)(currentEntry + 0x94));
+            currentScore = lookupRegistryEntry(*(int *)(currentEntry + 0x94));
             candidateEntry = lbl_804A3EE0;
             closestValue = -1;
             closestIndex = -1;

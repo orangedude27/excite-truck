@@ -12,12 +12,12 @@ extern void *findRegistryEntryByKey(void *, void *);
 #pragma push
 #pragma small_data off
 /* Look up item in the global registry table via findRegistryEntryByKey. */
-void fn_8027ABF8(void *item) {
+void lookupRegistryEntry(void *item) {
     findRegistryEntryByKey(gTeamRegistry, item);
 }
 #pragma scheduling invalid_target
 /* Look an id up in the table of (id, value) pairs a global-registry entry (the
- * object fn_8027ABF8 hands back) carries: the pairs start at +0x30, eight bytes
+ * object lookupRegistryEntry hands back) carries: the pairs start at +0x30, eight bytes
  * apart, and their count sits at +0x88.  Returns the value stored with the id,
  * or 0 when the table holds no such id. */
 int findRegistryEntryById(void *table, int id) {
@@ -48,7 +48,7 @@ int fn_8027AC64(void *team) {
 #pragma small_data off
 int fn_8027AC80(const void *team) {
     /* Nonzero when this team entry's linked team id (TeamEntry +0xE8) is itself
-       present as a key in the global registry list that fn_8027ABF8 searches. */
+       present as a key in the global registry list that lookupRegistryEntry searches. */
     return findRegistryEntryByKey((void *)gTeamRegistry, *(void **)((const char *)team + 0xE8)) != 0;
 }
 #pragma pop

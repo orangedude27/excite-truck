@@ -130,7 +130,7 @@ extern s32 fn_801CF064(void);
 extern s32 fn_801EA994(void);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8027AA48(void);
-extern void *fn_8027ABF8(s32);
+extern void *lookupRegistryEntry(s32);
 extern s32 fn_8027AC50(void);
 extern s32 fn_8027AC64(void);
 extern s32 fn_8027AC80(void);
@@ -165,7 +165,7 @@ struct CarObject {
     u16 flags;                  /* 0x6E */
 };
 
-/* One entry of the global list fn_8027ABF8 searches by key (lbl_804A433C):
+/* One entry of the global list lookupRegistryEntry searches by key (lbl_804A433C):
    fn_8027AC50 asks about its 0xF0, fn_8027AC64 answers its 0xF8 when that is
    set, and fn_8027AC80 looks its 0xE8 up in the same list. */
 struct TeamEntry {
@@ -330,16 +330,16 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
             teamFade = one + alpha * slope;
             myTeam = ((struct CarRecord *)((void *(*)(int))fn_801EA9A0)(GetPlayerCarIndex(-1)))->team;
 
-            fn_8027ABF8(myTeam);
+            lookupRegistryEntry(myTeam);
             if (fn_8027AC50() != 0) {
-                fn_8027ABF8(myTeam);
+                lookupRegistryEntry(myTeam);
                 if (team == fn_8027AC64()) {
                     DrawCarTeamMarker((void *)carIndex, teamFade, 3);
                 }
             } else {
-                fn_8027ABF8(myTeam);
+                lookupRegistryEntry(myTeam);
                 if (fn_8027AC80() != 0) {
-                    if (team == ((struct TeamEntry *)fn_8027ABF8(myTeam))->team) {
+                    if (team == ((struct TeamEntry *)lookupRegistryEntry(myTeam))->team) {
                         DrawCarTeamMarker((void *)carIndex, teamFade, 2);
                     }
                 }
