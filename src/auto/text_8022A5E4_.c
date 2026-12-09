@@ -549,7 +549,7 @@ extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
 extern int fn_800241CC(int);
-extern void measureTextEndPosition(const char *, const char *, int, int *, int *);
+extern void measureTextEndPosition(int, const char *, int, int *, int *);
 #pragma push
 #pragma use_lmw_stmw off
 /* Returns the character index in `text` whose measured cursor position is closest to (`targetX`, `targetY`) in Manhattan distance. */
@@ -559,7 +559,7 @@ int fn_8022B2D4(int textContext, const char *text, int targetX, int targetY) {
 body: {
         int cursorX, cursorY;
         int distance;
-        measureTextEndPosition((const char *)textContext, text, charIndex, &cursorX, &cursorY);
+        measureTextEndPosition(textContext, text, charIndex, &cursorX, &cursorY);
         distance = fn_800241CC(cursorX - targetX) + fn_800241CC(cursorY - targetY);
         if (bestDistance < 0 || distance < bestDistance) {
             bestIndex = charIndex;
@@ -574,36 +574,38 @@ check:
 }
 extern int fontStringWidth(int *, const char *);
 extern int fontLineHeight(int *);
-/* Advances a cursor over up to maxChars of text in a UI style's font, measuring glyph advances and newline heights, and writes the end position through outX/outY. */
-void measureTextEndPosition(const char *style, const char *text, int maxChars, int *outX, int *outY) {
+/* Advance a cursor over up to maxChars characters of the text in UI style styleIndex,
+ * measuring each glyph's advance and each newline's line height with the style's
+ * vector or bitmap font, and write the final cursor position to *outX / *outY.
+ * The cursor starts at the style's text-box padding (padLeft, padTop). */
+void measureTextEndPosition(int styleIndex, const char *text, int maxChars, int *outX, int *outY) {
     union LocalChar {
         short half;
         char byte;
     } ch;
-    void *styleRec;
+    struct UIStyle *style = UIStyle_get(styleIndex);
     int cursorX;
     int cursorY;
     int charCount;
-    styleRec = UIStyle_get();
     ch.half = 0;
     charCount = 0;
-    cursorX = *(int *)((char *)styleRec + 0x44);
-    cursorY = *(int *)((char *)styleRec + 0x48);
+    cursorX = style->padLeft;
+    cursorY = style->padTop;
     while (*text != 0 && charCount < maxChars) {
-        if (*text != 10) {
+        if (*text != '\n') {
             ch.byte = *text;
-            if (*(int *)((char *)styleRec + 8) != 0) {
-                cursorX += (int)((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)styleRec + 8), &ch.byte, lbl_80563588);
-            } else if (*(int *)((char *)styleRec + 4) != 0) {
-                cursorX += fontStringWidth(*(int **)((char *)styleRec + 4), &ch.byte);
+            if (style->vectorFont != 0) {
+                cursorX += (int)((float (*)(void *, char *, float))getTextWidth)((void *)style->vectorFont, &ch.byte, UI_FONT_SIZE_MIN);
+            } else if (style->bitmapFont != 0) {
+                cursorX += fontStringWidth(style->bitmapFont, &ch.byte);
             }
         } else {
-            if (*(int *)((char *)styleRec + 8) != 0) {
-                cursorY += fontGlyphHeight(*(int *)((char *)styleRec + 8));
-            } else if (*(int *)((char *)styleRec + 4) != 0) {
-                cursorY += fontLineHeight(*(int **)((char *)styleRec + 4));
+            if (style->vectorFont != 0) {
+                cursorY += fontGlyphHeight(style->vectorFont);
+            } else if (style->bitmapFont != 0) {
+                cursorY += fontLineHeight(style->bitmapFont);
             }
-            cursorX = *(int *)((char *)styleRec + 0x44);
+            cursorX = style->padLeft;
         }
         charCount++;
         text++;
