@@ -10,12 +10,12 @@
 
 /* Movie play records (src/game/video.c is the movie player they drive).
  * A record is 0x44 bytes: char name[0x40] holding the movie's file name without
- * extension, then the movie handle fn_802E11A4 opened for that name at +0x40.
+ * extension, then the movie handle openBinkMovie opened for that name at +0x40.
  * fn_802ECE48 builds 0x48-byte "single_movie_info" nodes: the same record plus a
  * next pointer at +0x44, chained into lbl_805600F8. */
 typedef struct MoviePlayInfo {
     char name[0x40]; /* 0x00 movie file name, without its extension */
-    void *handle;    /* 0x40 the movie object fn_802E11A4 opened for that name */
+    void *handle;    /* 0x40 the movie object openBinkMovie opened for that name */
 } MoviePlayInfo;     /* 0x44: the record the heap tag "MoviePlayInfo" names */
 
 /* One entry of the "single_movie_info" list: the movie record plus the link into
@@ -75,9 +75,9 @@ s32 fn_802ECD68(void *record, void *name, s32 mode) {
     s32 handle;
     memset(record, 0, 0x44);
     fn_802ECCE4((char *)record, name, 0x40);
-    handle = fn_802E11A4(record, mode);
+    handle = openBinkMovie(record, mode);
     if (handle == 0) {
-        handle = fn_802E11A4((char *)&lbl_8055D308, mode);
+        handle = openBinkMovie((char *)&lbl_8055D308, mode);
     }
     ((s32 *)record)[16] = handle;
     return handle != 0;
@@ -207,7 +207,7 @@ void movieDestroy(void *movie) {
 
 extern void fn_802E13D8(void *);
 /* Tail-calls the movie video setup/draw routine fn_802E13D8 with the movie object
- * fn_802E11A4 opened for `record` (the handle stored at record+0x40). */
+ * openBinkMovie opened for `record` (the handle stored at record+0x40). */
 void fn_802ED038(MoviePlayInfo *record) {
     fn_802E13D8(record->handle);
 }

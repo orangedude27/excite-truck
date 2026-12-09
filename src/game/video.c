@@ -1050,7 +1050,7 @@ struct BinkMovieInfo {
 /* Open a Bink movie: build "video/<name>.bik" in the movie object, reset its
  * handle, set its mode byte, and pass it to VideoObject_OpenMovie to actually open it.
  * Returns the movie system state saved on entry. */
-s32 fn_802E11A4(const char *name, u8 mode) {
+s32 openBinkMovie(const char *name, u8 mode) {
 #define VIDEO_PATH_FMT lbl_8034CBC4  /* "video/%s" */
 #define BIK_EXT        lbl_8055D168  /* ".bik" */
 #define NAME_CAPACITY  0x40          /* size of BinkMovieInfo.name */
@@ -1332,7 +1332,7 @@ extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
 extern void *gSimpleHeap, *gSimpleHeapMem;
 /* Movie-layer query stub: always answers 0.  The movie player's wrapper
  * movieHasFinished hands it the handle stored in its MoviePlayInfo record (the one
- * fn_802E11A4 opened) and drops the answer, so whatever movie state this would
+ * openBinkMovie opened) and drops the answer, so whatever movie state this would
  * report never reads as set in this build. */
 s32 fn_802E1718(void) { return 0; }
 
