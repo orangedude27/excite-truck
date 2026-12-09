@@ -261,7 +261,7 @@ float fn_801DAC5C(void *arg0)
     return maxValue;
 }
 #pragma scheduling on
-extern void fn_801DA064(int, void *);
+extern void findNamedTableEntry(int, void *);
 extern void fn_801DA198(int, float);
 extern void Abend_Log(char *, int, void *);
 extern char lbl_803392F0[];
@@ -288,7 +288,7 @@ void pathmanActivateClient(void *arg0, float arg1) {
             ((void (*)(char *, ...))Abend_Log)((char *)lbl_803392F0, count, ctx->info);
         *((unsigned char *)entry + 0x18) = 1;
         *((float *)((char *)entry + 0x1C)) = arg1;
-        fn_801DA064(*(int *)((char *)entry + 0x28), ctx->info);
+        findNamedTableEntry(*(int *)((char *)entry + 0x28), ctx->info);
         fn_801DA198(*(int *)((char *)entry + 0x28), value);
         offset += 4;
         count += 1;
@@ -460,7 +460,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         one = 1;
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, key) == 0) &&
-                ((int (*)(int, void *))fn_801DA064)(*(int *)(entry + 0x28), text) != 0) {
+                ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
                 fn_801DA198(*(int *)(entry + 0x28), lbl_80562B54);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
@@ -489,7 +489,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         one = 1;
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, empty) == 0) &&
-                ((int (*)(int, void *))fn_801DA064)(*(int *)(entry + 0x28), text) != 0) {
+                ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
                 fn_801DA198(*(int *)(entry + 0x28), lbl_80562B54);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
