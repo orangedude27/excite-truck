@@ -7728,25 +7728,25 @@ void fftSplitCore(s32 count, void *dst, s32 srcIndex, void *src) {
 }
 extern void fn_8012440C(void *, void *);
 extern void fn_80124CE8(void *, void *);
-void fftSplitCoreMirror(s32 count, void *dst, s32 srcIndex, void *src) {
+/* Mirror-branch twin of fftSplitCore: run the four quarter-size butterfly kernels over dst (count 0x40 or 0x80) with the mirrored twiddle branch on quarters 1 and 3. */ void fftSplitCoreMirror(s32 count, void *dst, s32 srcIndex, void *src) {
     /* Apply one of two DCT/transform kernels to dst based on count, using src at the given index offsets. */
-    void *srcBase = src;
-    void *coeffPtr1;
-    void *coeffPtr2;
+    void *twiddleTable = src;
+    void *twiddlesA;
+    void *twiddlesB;
     if (count == 0x80) {
-        coeffPtr1 = (u8 *)srcBase + ((srcIndex - 8) * 4);
-        fn_80123E98(dst, coeffPtr1);
-        coeffPtr2 = (u8 *)srcBase + ((srcIndex - 0x20) * 4);
-        fn_8012440C((u8 *)dst + 0x80, coeffPtr2);
-        fn_80123E98((u8 *)dst + 0x100, coeffPtr1);
-        fn_8012440C((u8 *)dst + 0x180, coeffPtr2);
+        twiddlesA = (u8 *)twiddleTable + ((srcIndex - 8) * 4);
+        fn_80123E98(dst, twiddlesA);
+        twiddlesB = (u8 *)twiddleTable + ((srcIndex - 0x20) * 4);
+        fn_8012440C((u8 *)dst + 0x80, twiddlesB);
+        fn_80123E98((u8 *)dst + 0x100, twiddlesA);
+        fn_8012440C((u8 *)dst + 0x180, twiddlesB);
         return;
     } else {
-        void *coeffPtr = (u8 *)srcBase + ((srcIndex - 0x10) * 4);
-        fn_80124AD8(dst, coeffPtr);
-        fn_80124CE8((u8 *)dst + 0x40, coeffPtr);
-        fn_80124AD8((u8 *)dst + 0x80, coeffPtr);
-        fn_80124CE8((u8 *)dst + 0xC0, coeffPtr);
+        void *twiddles = (u8 *)twiddleTable + ((srcIndex - 0x10) * 4);
+        fn_80124AD8(dst, twiddles);
+        fn_80124CE8((u8 *)dst + 0x40, twiddles);
+        fn_80124AD8((u8 *)dst + 0x80, twiddles);
+        fn_80124CE8((u8 *)dst + 0xC0, twiddles);
     }
 }
 
