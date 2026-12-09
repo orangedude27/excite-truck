@@ -1305,9 +1305,11 @@ extern char lbl_8034BA28[];
 extern char lbl_8055D088;
 extern void texMoveNode(void **, void **, void *);
 #pragma use_lmw_stmw off
-/* Discard texture nodes with priority <= arg1 from the active list, moving them to
- * the free list and releasing/dereferencing any associated child resources. */
-/* Evict texture nodes whose priority is at or below priorityLimit from the manager's loaded list to its free list, releasing their textures and any child resource's last reference. */ void evictTextureNodes(void *managerPtr, int arg1) {
+/* Evict the loaded texture nodes whose priority is at or below priorityLimit:
+ * move them from the manager's loaded list (+0xC) to its free list (+0x10),
+ * release their texture handles, and drop the last reference of any child
+ * request, kicking off its stream transfer and releasing its texture slot. */
+void evictTextureNodes(void *managerPtr, int arg1) {
     register void **manager = (void **)managerPtr;
     register int priorityLimit = arg1;
     register char *childResource;
