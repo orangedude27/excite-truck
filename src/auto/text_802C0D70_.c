@@ -4,7 +4,7 @@
 typedef signed long s32;
 extern const float lbl_8055FB10;   /* minimum sun elevation angle, radians */
 extern float halfTurnDegrees;         /* degrees-per-radian factor (180) */
-extern float lbl_80564E34;
+extern float piRadians;
 extern char lbl_8034AE98[];
 extern double mslSqrt(double);
 extern double atan(double);
@@ -33,8 +33,8 @@ void clampSunDirectionElevation(float *direction) {
     horizontalLength = (float)mslSqrt((double)(xSquared + zSquared));
     negY = -vec->y;
     if ((float)atan(negY / horizontalLength) < lbl_8055FB10) {
-        Abend_Log(lbl_8034AE98, halfTurnDegrees * (float)atan(negY / horizontalLength) / lbl_80564E34,
-                    halfTurnDegrees * lbl_8055FB10 / lbl_80564E34, halfTurnDegrees);
+        Abend_Log(lbl_8034AE98, halfTurnDegrees * (float)atan(negY / horizontalLength) / piRadians,
+                    halfTurnDegrees * lbl_8055FB10 / piRadians, halfTurnDegrees);
         vec->x *= (float)cos(lbl_8055FB10) / horizontalLength;
         vec->y = -(float)sin(lbl_8055FB10);
         vec->z *= (float)cos(lbl_8055FB10) / horizontalLength;
