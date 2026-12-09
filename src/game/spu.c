@@ -935,12 +935,12 @@ extern int OSEnableInterrupts(int);
 __declspec(section ".sdata") extern unsigned char *lbl_8055FF94;
 #pragma scheduling invalid_target
 /* Allocate a free SPU voice channel for the given sample and initialize it for playback. */
-void *spuChannelAllocate(void *sample) {
+/* Allocate a free SPU voice channel for the given sample and initialize it for playback. */ void *spuChannelAllocate(void *sample) {
     struct SpuChannel *channel;
-    int i;
+    int slot;
 
-    for (i = 0; i < SPU_CHANNEL_COUNT; i++) {
-        channel = (struct SpuChannel *)(gSpuChannels + (i % SPU_CHANNEL_COUNT) * SPU_CHANNEL_SIZE);
+    for (slot = 0; slot < SPU_CHANNEL_COUNT; slot++) {
+        channel = (struct SpuChannel *)(gSpuChannels + (slot % SPU_CHANNEL_COUNT) * SPU_CHANNEL_SIZE);
         if (channel->active == 0) {
             OSDisableInterrupts();
             channel->active = 1;
