@@ -45,7 +45,7 @@ extern char lbl_8034DD78[];
 extern char lbl_8034DE94[];
 extern void Abend_Log(const char *, ...);
 extern void rmemcardDeleteFile(const char *);
-extern int fn_802E888C(int);
+extern int dispatchNandRequest(int);
 extern char lbl_8034DB28[];
 extern void fn_802E86D4(void);
 extern void fn_802E870C(void);
@@ -154,7 +154,7 @@ void nandSaveLeave(void) {
 #undef nandSaveRefCount
 
 /* Enter the NAND-save subsystem, dispatch the 0x38-byte request-table entry at requestIndex, then leave the subsystem and return the result. */
-int fn_802E888C(int requestIndex) {
+int dispatchNandRequest(int requestIndex) {
     int result;
     ((void (*)(void))nandSaveEnter)();
     result = fn_802E8744(lbl_8034DB28 + requestIndex * 0x38);
@@ -164,7 +164,7 @@ int fn_802E888C(int requestIndex) {
 
 #pragma scheduling invalid_target
 /* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ /* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ int fn_802E88D8(void) {
-#define nandDispatchRequest fn_802E888C
+#define nandDispatchRequest dispatchNandRequest
 #define gNandSaveInvalid lbl_80560034
     /* Poll NAND request 0; if it completes, flag the save invalid and report failure. */
     if (nandDispatchRequest(0) != 0) {
@@ -188,7 +188,7 @@ void recoverNandSpace(int requestedFreeBytes) {
      * comes back clean; a fatal NANDCheck error is logged and reported instead. */
 #define rmemcard_log_strings lbl_8034D9C0
 #define nandLogPrintf        Abend_Log
-#define nandDispatchRequest  fn_802E888C
+#define nandDispatchRequest  dispatchNandRequest
 #define rmemcardSpaceReady   fn_802E88D8
 #define rmemcardResetHome    fn_802E8918
 #define APP_BLOCKS_OVER 1 /* NAND_CHECK_TOO_MANY_APP_BLOCKS */
@@ -309,7 +309,7 @@ void rmemcardDeleteSelectedFile(void) {
  * condition first. */
 int rmemcardRecover(void) {
     for (;;) {
-        if (((int (*)(int))fn_802E888C)(1) != 0) {
+        if (((int (*)(int))dispatchNandRequest)(1) != 0) {
             rmemcardDeleteSelectedFile();
             return 1;
         }
@@ -326,7 +326,7 @@ extern int fn_802E88D8(void);
  * console to the home menu; bail out if request 0 completes first. */
 void rmemcardCorruptReset(void) {
     for (;;) {
-        if (((int (*)(int))fn_802E888C)(4) != 0) {
+        if (((int (*)(int))dispatchNandRequest)(4) != 0) {
             ((void (*)(void))fn_802E8918)();
             return;
         }
@@ -673,7 +673,7 @@ extern int lbl_80507288;
 extern unsigned char lbl_80560035;
 extern char lbl_8034E0BC[];
 extern int HomeMenu_isActive(void);
-extern int fn_802E888C(int);
+extern int dispatchNandRequest(int);
 extern char lbl_8034E130[];
 extern char lbl_8034E108[];
 
@@ -801,7 +801,7 @@ enum {
             } else {
                 if (opStatus == -11) {           /* title not found: needs a create */
                     lbl_80560034 = 1;
-                    fn_802E888C(5);
+                    dispatchNandRequest(5);
                 }
                 opStatus = *(int *)(ctxBytes + 0x254);
                 Abend_Log(lbl_8034E114, lbl_8034E1E8, opStatus); /* "NANDCreateAsync" */
@@ -990,10 +990,10 @@ void fn_802E97B4(void) {
             case 0:
                 break;
             case -9:
-                fn_802E888C(6);
+                dispatchNandRequest(6);
                 break;
             case -11:
-                fn_802E888C(5);
+                dispatchNandRequest(5);
                 break;
             default:
                 Abend_Log(lbl_8034E0BC);
