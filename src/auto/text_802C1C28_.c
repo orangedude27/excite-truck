@@ -136,11 +136,11 @@ void fn_802C1F88(int header) {}
 
 extern int gTreeClassCount;
 extern char sNameParam[];
-extern char lbl_8055CFC8[];
+extern char sNameDefault[];
 extern char gTreeClasses[];
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char sNameParam[];
-__declspec(section ".sdata") extern char lbl_8055CFC8[];
+__declspec(section ".sdata") extern char sNameDefault[];
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -176,7 +176,7 @@ extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
     input = (FirstInterface *)arg1;
     object = (SecondInterface *)input->resolve();
     if (object != 0) {
-        objectName = object->getName(sNameParam, lbl_8055CFC8);
+        objectName = object->getName(sNameParam, sNameDefault);
         entry = (struct Fn802CEntry *)gTreeClasses;
         i = 0;
         while (i < gTreeClassCount) {
