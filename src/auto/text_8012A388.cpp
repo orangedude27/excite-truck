@@ -1322,41 +1322,46 @@ extern "C" void unlinkListNode(void **headPtr, void *node) {
 
 extern "C" const char sForgetTooManyMsg[];
 #pragma scheduling reset
-/* Decrement a control block's refcount and invoke a release callback/cleanup when it reaches zero. */
+/* Drop one reference to a loaded resource: decrement the entry's use count (logging
+ * an over-release if it was already zero), and on the last reference run the caller's
+ * release callback and, for an extracted entry, free its physical block and reset the
+ * entry's load state. Returns 1 when the entry is now fully released. */
 extern "C" s32 releaseResourceRef(void *ownerPtr, void *onRelease, s32 releaseArg) {
-    struct Struct8012BC50 {
+    /* The owning struct ResEntry, with the flag word at +0x34 named bit by bit
+     * (MWCC allocates bitfields from the most-significant bit down). */
+    struct ReleasedEntry {
         u8 pad[0x34];
-        u32 f0 : 28;
-        u32 f1 : 2;
-        u32 f2 : 1;
-        u32 f3 : 1;
-        s32 field_38;
-        s32 field_3c;
-        s32 field_40;
+        u32 otherFlags : 28;     /* bits 4-31, left alone */
+        u32 allocatedLoaded : 2; /* bits 2-3: RES_ENTRY_ALLOCATED | RES_ENTRY_LOADED */
+        u32 inUse : 1;           /* bit 1: RES_ENTRY_IN_USE */
+        u32 requested : 1;       /* bit 0: RES_ENTRY_REQUESTED */
+        s32 useCount;            /* 0x38 */
+        u8 *header;              /* 0x3C: 0x80-byte block header */
+        void *object;            /* 0x40: allocation freePhysBlock frees */
     };
-    u8 *controlBlock = *(u8 **)((u8 *)ownerPtr - 8);
-    if (controlBlock == NULL) {
+    struct ReleasedEntry *entry = *(struct ReleasedEntry **)((u8 *)ownerPtr - 8);
+    if (entry == NULL) {
         return 0;
     }
-    if (*(s32 *)(controlBlock + 0x38) != 0) {
-        *(s32 *)(controlBlock + 0x38) -= 1;
+    if (entry->useCount != 0) {
+        entry->useCount -= 1;
     } else {
-        Abend_Log(sForgetTooManyMsg, controlBlock);
+        Abend_Log(sForgetTooManyMsg, entry);
     }
-    if (*(s32 *)(controlBlock + 0x38) == 0) {
+    if (entry->useCount == 0) {
         if (onRelease != NULL) {
             ((void (*)(void *, s32))onRelease)(ownerPtr, releaseArg);
         }
-        if (*(u32 *)(controlBlock + 0x34) & 4) {
-            register Struct8012BC50 *releaseState = (Struct8012BC50 *)controlBlock;
-            freePhysBlock(releaseState->field_40);
-            releaseState->f1 = 0;
-            releaseState->field_40 = 0;
-            releaseState->field_3c = 0;
-            releaseState->f3 = 0;
+        if (*(u32 *)((u8 *)entry + 0x34) & RES_ENTRY_ALLOCATED) {
+            register struct ReleasedEntry *releaseState = entry;
+            freePhysBlock((s32)releaseState->object);
+            releaseState->allocatedLoaded = 0;
+            releaseState->object = 0;
+            releaseState->header = 0;
+            releaseState->requested = 0;
         }
     }
-    return *(s32 *)(controlBlock + 0x38) == 0;
+    return entry->useCount == 0;
 }
 /* Finds and returns the first entry in a linked list (next at offset 0xA8) whose name matches (case-insensitive), or NULL if not found. */
 extern "C" void *findResourceSetByName(void *listHead, const char *name) {
