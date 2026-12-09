@@ -6874,7 +6874,7 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
 extern "C" u32 fn_80223AAC(void) { return 1; }
 
 #pragma fp_contract on
-extern "C" void *fn_80223AB4(void *arg0, void *arg1, s32 arg2) {
+extern "C" void *ImageWidget_construct(void *arg0, void *arg1, s32 arg2) {
     fn_80218F80();
     *(void **)arg0 = lbl_8033E3D4;
     screenToCentered((f32 *)((u8 *)arg0 + 0x244),
