@@ -267,7 +267,7 @@ void fn_802161CC(s32 includePrimary) {
      * primary group unless includePrimary is set and skipping empty slots. */
     s32 slot;
     for (slot = 0; slot < 16; slot++) {
-        void *group = ((void **)sWindowGroupTable)[slot];
+        void *group = ((void **)lbl_804908C8)[slot];
         if (group != 0 && (includePrimary != 0 || group != sPrimaryGroup)) {
             updateGroup(group);
         }
