@@ -13454,7 +13454,7 @@ extern "C" s32 resetNandFileHandle(s32 fileId)
 #pragma opt_common_subs reset
 extern "C" s32 NANDClose(void *);
 /* Close a NAND file slot by handle ID, clearing its slot state on success. */
-extern "C" s32 fn_800B92A8(s32 fileId) {
+extern "C" s32 nandCloseFile(s32 fileId) {
     u8 *slot;
     s32 nandCloseResult = 0;
     u16 slotIndex;
