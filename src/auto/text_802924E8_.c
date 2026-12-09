@@ -25,7 +25,7 @@ extern unsigned char gChunkCache[];
 extern void fn_80292EA8(void *);
 extern void fn_80292EB4(void *);
 extern int fn_80292FB4(unsigned char *, void *);
-extern unsigned char lbl_804B4030[];
+extern unsigned char rotationAxisTable[];
 extern float lbl_805644D8;
 extern int fn_80287B5C(int, void *, float, float, float);
 extern int randomInt(int, int);
@@ -71,7 +71,7 @@ extern "C" void randomizeRotationAxes(void) {
             return (float)mslSqrt((1.0f - a * a) - b * b);
         }
     };
-    unsigned char *p = lbl_804B4030;
+    unsigned char *p = rotationAxisTable;
     int i;
     for (i = 0; i < 6; i++, p += 0x34) {
         Vec v;
@@ -89,7 +89,7 @@ extern "C" void randomizeRotationAxes(void) {
 }
 #pragma pop
 /* Teardown counterpart to randomizeRotationAxes in the subsystem shutdown sequence
- * (fn_802878A8). The 6-entry rotation data at lbl_804B4030 needs no cleanup,
+ * (fn_802878A8). The 6-entry rotation data at rotationAxisTable needs no cleanup,
  * so this intentionally does nothing. */
 void fn_80292618(void) {
 }
@@ -137,7 +137,7 @@ extern "C" void fn_80292698(void) {
     float angle;
 
     angle = getGameTimeSeconds();
-    p = lbl_804B4030;
+    p = rotationAxisTable;
     i = 0;
     for (; i < 6; ++i, p += 0x34) {
         float axis[3];
@@ -709,7 +709,7 @@ void fn_80293230(void *arg0, float *arg1, float *arg2, short arg3, signed char a
     *(float *)(record + 0x58) = z;
     arg1 = (float *)index;
     b = arg2[1];
-    tpl = lbl_804B4030 + offset;
+    tpl = rotationAxisTable + offset;
     *(unsigned int *)(record + 0x2C) = *(unsigned int *)(tpl + 0x10);
     *(unsigned int *)(record + 0x30) = *(unsigned int *)(tpl + 0x14);
     c = arg2[2];
@@ -864,7 +864,7 @@ void fn_802936C4(void *arg0)
   extern float lbl_80564504;
   extern float lbl_80564508;
   extern void *lbl_8055C958;
-  extern unsigned char lbl_804B4030[];
+  extern unsigned char rotationAxisTable[];
   extern void *lbl_8055C964;
   register float smallF;
   float two;
@@ -993,7 +993,7 @@ void fn_802936C4(void *arg0)
     }
     if (r0)
     {
-      src = (struct Tpl *) ((((unsigned char *) lbl_804B4030) + (type * 0x34)) + 0x10);
+      src = (struct Tpl *) ((((unsigned char *) rotationAxisTable) + (type * 0x34)) + 0x10);
     }
     else
     {
@@ -1140,7 +1140,7 @@ typedef struct { unsigned int first, second; } WordPair;
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 /* Spawn a terrain-debris chunk in the "ter" ChunkSys effect: pick one of the six
- * rotation-axis rows at lbl_804B4030 at random, copy its 3x3 rotation matrix into
+ * rotation-axis rows at rotationAxisTable at random, copy its 3x3 rotation matrix into
  * the next free chunk record (stride 0x4C), then fill in the position, velocity,
  * age, mode and metadata from the arguments and advance the record count at
  * +0x4C2C.  Returns without spawning when all 0x100 records are in use. */
@@ -1165,7 +1165,7 @@ void spawnTerrainChunk(void *effect, const float *position, const float *velocit
     pz = position[2];
     *(float *)(chunk + 0x50) = px;
     *(float *)(chunk + 0x54) = py;
-    tpl = (u8 *)lbl_804B4030 + templateOffset;
+    tpl = (u8 *)rotationAxisTable + templateOffset;
     vz = velocity[2];
     vy = velocity[1];
     vx = velocity[0];
@@ -1288,7 +1288,7 @@ void updateTerrainChunks(void *effect)
         unsigned char pad0[2];
         int mode;                  /* +0x44 1=landed, 2=flying with collision, 3=flying straight */
         unsigned char modelSlot;   /* +0x48 which of the effect's chunk models to draw */
-        unsigned char type;        /* +0x49 template index into lbl_804B4030 */
+        unsigned char type;        /* +0x49 template index into rotationAxisTable */
         unsigned char b4a;
         unsigned char pad1;
     };
@@ -1297,7 +1297,7 @@ void updateTerrainChunks(void *effect)
     extern int fn_80292BA8(float *, float *, float *, float *); /* pushes pos/vel off the plane (arg2 point, arg3 normal) */
     extern void *lbl_8055C958;
     extern void *lbl_8055C964;
-    extern unsigned char lbl_804B4030[]; /* template table: 6 entries, stride 0x34, rotation matrix at +0x10 */
+    extern unsigned char rotationAxisTable[]; /* template table: 6 entries, stride 0x34, rotation matrix at +0x10 */
 
     float dt;
     float scale;
@@ -1411,7 +1411,7 @@ void updateTerrainChunks(void *effect)
         }
         if (r0)
         {
-            src = (struct RotMat *) ((((unsigned char *) lbl_804B4030) + (type * 0x34)) + 0x10);
+            src = (struct RotMat *) ((((unsigned char *) rotationAxisTable) + (type * 0x34)) + 0x10);
         }
         else
         {
@@ -1551,7 +1551,7 @@ void fn_80294408(void *arg0, const float *arg1, const float *arg2)
     *((float *) (record + 0x50)) = x;
     z = first[2];
     *((float *) (record + 0x54)) = y;
-    template = lbl_804B4030 + offset;
+    template = rotationAxisTable + offset;
     a = second[0];
     *((float *) (record + 0x58)) = z;
     first = (float *) index;
@@ -1637,7 +1637,7 @@ void fn_80294710(void *object) {
 }
 #pragma pop
 extern float lbl_80564510, lbl_805644D4, lbl_80564500, lbl_805644FC, lbl_805644D8;
-extern unsigned char lbl_804B4030[];
+extern unsigned char rotationAxisTable[];
 #pragma scheduling on
 /* Steps active particles in an emitter: integrate velocity with drag and gravity, copy template data, age, and compact the live list. */
 /* Steps live particles in an emitter: applies drag and gravity, refreshes template data, ages each particle, and compacts the live list. */ void stepEmitterParticles(void *emitter)
@@ -1698,7 +1698,7 @@ extern unsigned char lbl_804B4030[];
     write->x = particle->x + (velocity.x * dt);
     write->y = particle->y + (velocity.y * dt);
     write->z = particle->z + (velocity.z * dt);
-    templateData = (struct ParticleTemplate *) (lbl_804B4030 + (particle->type * 0x34));
+    templateData = (struct ParticleTemplate *) (rotationAxisTable + (particle->type * 0x34));
     write->copy[0] = templateData->copy[0];
     write->copy[1] = templateData->copy[1];
     write->copy[2] = templateData->copy[2];

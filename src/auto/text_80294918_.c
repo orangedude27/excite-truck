@@ -3,7 +3,7 @@
 #include <types.h>
 #include <revolution/MTX/mtxtypes.h> /* Vec */
 
-/* One row of the rotation table lbl_804B4030 (text_802924E8_.c): the axis
+/* One row of the rotation table rotationAxisTable (text_802924E8_.c): the axis
  * fn_80292698 turns about, the speed its angle grows by per frame, and the 3x3
  * rotation matrix it rebuilds from the two every frame. */
 typedef struct RotationAxis {
@@ -22,7 +22,7 @@ extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, int, int, int);
 extern void fn_8029496C(void);   /* the trivial RotationAxis constructor */
 extern unsigned char lbl_8055F760; /* this module's static record */
-extern RotationAxis lbl_804B4030[ROTATION_AXIS_COUNT]; /* the rotation table */
+extern RotationAxis rotationAxisTable[ROTATION_AXIS_COUNT]; /* the rotation table */
 extern unsigned char gChunkCache[]; /* the chunk cache; entries in use at +0x180 */
 
 #pragma scheduling invalid_target
@@ -32,7 +32,7 @@ extern unsigned char gChunkCache[]; /* the chunk cache; entries in use at +0x180
  * cache's entry count. */
 void fn_80294918(void) {
     fn_8000D838(&lbl_8055F760);
-    fn_8002F53C(lbl_804B4030, fn_8029496C, 0, sizeof(RotationAxis), ROTATION_AXIS_COUNT);
+    fn_8002F53C(rotationAxisTable, fn_8029496C, 0, sizeof(RotationAxis), ROTATION_AXIS_COUNT);
     *(s32 *)(gChunkCache + 0x180) = 0;
 }
 
