@@ -366,7 +366,7 @@ extern int sTextureBarTop;
 extern int sTextureBarBot;
 extern int sTextureTutPass;
 extern int sTextureTutFail;
-extern int lbl_8055E2F8;
+extern int sTextureTutTimer;
 extern int lbl_8055E2FC;
 extern unsigned char lbl_8032F588[];
 
@@ -840,7 +840,7 @@ extern "C" void setupUiResources(void) {
     sTextureBarBot = (int)RegisterTextureByName(lbl_8032F588 + 0x148, 0);
     sTextureTutPass = (int)RegisterTextureByName(lbl_8032F588 + 0x158, 0);
     sTextureTutFail = (int)RegisterTextureByName(lbl_8032F588 + 0x168, 0);
-    lbl_8055E2F8 = (int)RegisterTextureByName(lbl_8032F588 + 0x178, 0);
+    sTextureTutTimer = (int)RegisterTextureByName(lbl_8032F588 + 0x178, 0);
     lbl_8055E2FC = (int)ArtSetGet(lbl_8032F588 + 0x188);
 
     itemCountPtr = (s32 *)(lbl_8042FDEC + 4);
@@ -881,7 +881,7 @@ extern "C" void teardownUiResources(void) {
     fn_802CAC54(sTextureBarBot);
     fn_802CAC54(sTextureTutPass);
     fn_802CAC54(sTextureTutFail);
-    fn_802CAC54(lbl_8055E2F8);
+    fn_802CAC54(sTextureTutTimer);
     releaseArtSet(lbl_8055E2FC);
 
     if (sUiManager != 0 && sUiManager != 0) {
@@ -1745,7 +1745,7 @@ struct Dummy_80162800 {
     virtual f32 f11();
 };
 #pragma cplusplus off
-extern int lbl_8055E2F8;
+extern int sTextureTutTimer;
 extern int lbl_8055A0EC;
 extern int lbl_8055A0DC;
 extern int fn_801476D8(int, int, int);
@@ -1776,7 +1776,7 @@ extern "C" s32 fn_80162800(void *arg0) {
     f32 threshold = sCurrentGameTime;
     if (threshold > obj->getValue()) {
         if (obj->isShown() == 0) {
-            fn_801476D8((s32)((TimerDisplay *)sUiManager)->getArt(lbl_8032FA38), -1, lbl_8055E2F8);
+            fn_801476D8((s32)((TimerDisplay *)sUiManager)->getArt(lbl_8032FA38), -1, sTextureTutTimer);
             ((TimerDisplay *)sUiManager)->showTitle(lbl_8032FA44);
             fn_801476C4();
             fn_80130980(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
@@ -2144,7 +2144,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
     f32 playTime = sCurrentGameTime; // seconds played so far
     if (playTime > obj->getDelay()) {
         if (obj->isOver() == 0) {
-            fn_801476D8((s32)((UiManager *)sUiManager)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art" + its anim resource
+            fn_801476D8((s32)((UiManager *)sUiManager)->getArt(lbl_8032FA38), -1, sTextureTutTimer); // "timer_art" + its anim resource
             ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(lbl_8032FA44)); // "timer_title"
             fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
             fn_801475D0(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
@@ -2529,7 +2529,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         playTime = sCurrentGameTime; // seconds played so far
         if (playTime > obj->getDelay()) {
             if (obj->isOver() == 0) {
-                fn_801476D8((s32)((UiManager *)sUiManager)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art"
+                fn_801476D8((s32)((UiManager *)sUiManager)->getArt(lbl_8032FA38), -1, sTextureTutTimer); // "timer_art"
                 ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(lbl_8032FA44)); // "timer_title"
                 fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
                 fn_801475D0(sUiManager, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
