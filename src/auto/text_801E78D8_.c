@@ -1389,46 +1389,57 @@ void drawCourseModel(void) {
     extern double fn_8002EFB4(double, double);
     extern float fn_80203FE0(void);
     extern void fn_802C7D54(long, float *, long, float, float, float);
-    extern void *lbl_80488648[];
     extern double lbl_80562E10;
     extern float lbl_80562E18;
-    /* When the active handle is valid, build an identity transform matrix, patch
-     * one element from the current player's entry, derive X/Y offsets from the
-     * animation time and a scale, select a draw mode from the camera flags, and
-     * submit everything to fn_802C7D54. */
+#define sCarEntries lbl_80488648        /* 8 car-manager slots */
+#define sCurrentPlayer lbl_8055AF0C     /* player this pass draws */
+#define sOne lbl_80562DD4               /* 1.0f */
+#define sZero lbl_80562DBC              /* 0.0f */
+#define sScrollPeriod lbl_80562E10      /* 1.0: fmod period of the X scroll offset */
+#define sDrawMargin lbl_80562E18        /* 50.0f: draw-distance margin for the model submit */
+    /* Draw the course model created at track setup (sCourseModelHandle): an
+     * identity 3x4 matrix whose Y translation is the current player's car height,
+     * an X offset scrolled by the game time and a Y offset of -height/16,
+     * submitted with a draw type chosen from the scene flags. */
     float transformMtx[12];
     double offsetX, offsetY, baseY;
-    float time;
-    long flags;
-    unsigned long entryIndex;
-    char *entry;
-    long drawMode;
+    float gameTime;
+    long sceneFlags;
+    unsigned long carIndex;
+    char *carEntry;
+    long drawType;
     if (sCourseModelHandle != -1) {
-        transformMtx[1] = lbl_80562DBC;
-        transformMtx[0] = lbl_80562DD4;
-        transformMtx[2] = lbl_80562DBC;
-        transformMtx[3] = lbl_80562DBC;
-        transformMtx[4] = lbl_80562DD4;
-        transformMtx[5] = lbl_80562DBC;
-        transformMtx[6] = lbl_80562DBC;
-        transformMtx[7] = lbl_80562DBC;
-        transformMtx[8] = lbl_80562DD4;
-        transformMtx[9] = lbl_80562DBC;
-        transformMtx[10] = lbl_80562DBC;
-        transformMtx[11] = lbl_80562DBC;
-        time = ((float (*)(float))getGameTimeSeconds)(lbl_80562DD4);
-        offsetX = lbl_80562DD4 - (float)fn_8002EFB4(time, lbl_80562E10);
-        baseY = lbl_80562DBC;
-        entryIndex = GetPlayerCarIndex((long)lbl_8055AF0C);
-        if (entryIndex < 8) entry = lbl_80488648[entryIndex];
-        else entry = 0;
-        transformMtx[10] = *(float *)(entry + 0x2c);
+        transformMtx[1] = sZero;
+        transformMtx[0] = sOne;
+        transformMtx[2] = sZero;
+        transformMtx[3] = sZero;
+        transformMtx[4] = sOne;
+        transformMtx[5] = sZero;
+        transformMtx[6] = sZero;
+        transformMtx[7] = sZero;
+        transformMtx[8] = sOne;
+        transformMtx[9] = sZero;
+        transformMtx[10] = sZero;
+        transformMtx[11] = sZero;
+        gameTime = ((float (*)(float))getGameTimeSeconds)(sOne);
+        offsetX = sOne - (float)fn_8002EFB4(gameTime, sScrollPeriod);
+        baseY = sZero;
+        carIndex = GetPlayerCarIndex((long)sCurrentPlayer);
+        if (carIndex < 8) carEntry = sCarEntries[carIndex];
+        else carEntry = 0;
+        transformMtx[10] = *(float *)(carEntry + 0x2c);
         offsetY = (float)baseY - transformMtx[10] / fn_80203FE0();
-        flags = *(long *)((char *)getSceneState() + 0x10);
-        drawMode = 2;
-        if (flags & 2) drawMode = 1;
-        fn_802C7D54(sCourseModelHandle, transformMtx, drawMode, offsetX, offsetY, lbl_80562E18);
+        sceneFlags = *(long *)((char *)getSceneState() + 0x10);
+        drawType = 2;
+        if (sceneFlags & 2) drawType = 1;
+        fn_802C7D54(sCourseModelHandle, transformMtx, drawType, offsetX, offsetY, sDrawMargin);
     }
+#undef sCarEntries
+#undef sCurrentPlayer
+#undef sOne
+#undef sZero
+#undef sScrollPeriod
+#undef sDrawMargin
 }
 #pragma pop
 extern void *getValueFile(void);
