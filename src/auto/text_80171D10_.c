@@ -2567,7 +2567,7 @@ void fn_80176040(char *self, int a, int b)
   extern float fltMinDist;
   extern float fltOne;
   extern float lbl_80561B10;
-  Fn8017431CV3 sp20;
+      Vec3f sp20;
   float sp14[3];
   float sp8[3];
   int n;
