@@ -3420,7 +3420,7 @@ extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f
     out[0] = (f32)wrapS;
 }
 #pragma opt_propagation reset
-extern "C" s32 fn_80128668();
+extern "C" s32 freeCppObject();
 extern "C" void fn_800D4F98(void*);
 extern "C" s32 fn_800DB398(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree
