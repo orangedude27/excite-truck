@@ -2224,31 +2224,35 @@ extern int fn_80160AB4(void);
 extern void fn_801CD730(s32 *, s32 *);
 #pragma dont_inline on
 int canAccessStats(void) {
-    s32 spC;
-    s32 sp8;
+    /* Stat-access check: 1 when stats may be touched, 0 only when neither the
+     * ident-slot record nor the cached stat state holds a usable index.
+     * The manager-unavailable case also answers 1. The limit is the rank bound
+     * from fn_80160AB4; a record's index is the word at +0x8, the cached one is
+     * the value at sStatHandler+0x2B0 (fn_801CD730). */
+    s32 cachedIndex;
+    s32 cachedValue;
     s32 *lfoTable2;
     s32 *lfoTable1;
-    s32 value;
+    s32 recordValue;
     s32 limit;
-    void *candidate;
+    void *record;
 
-    /* Check whether a valid object/index is available (early reject, direct lookup, or fallback query). */
     if (statManagerIsUnavailable() != 0) return 1;
 
     limit = fn_80160AB4();
     lfoTable2 = __AXFXGetLfoSinTable_801769CC();
     lfoTable1 = __AXFXGetLfoSinTable_801769CC();
-    candidate = (void *)getCurrentIdentSlot();
-    candidate = ((void *(*)(int, s32, s32, s32))fn_8001BB58)((int)candidate, *lfoTable1, lfoTable2[2], 0);
-    if (candidate != NULL) {
-        value = ((s32 *)candidate)[2];
-        if ((value >= 0) && (value <= limit)) return 1;
+    record = (void *)getCurrentIdentSlot();
+    record = ((void *(*)(int, s32, s32, s32))fn_8001BB58)((int)record, *lfoTable1, lfoTable2[2], 0);
+    if (record != NULL) {
+        recordValue = ((s32 *)record)[2];
+        if ((recordValue >= 0) && (recordValue <= limit)) return 1;
     }
 
-    spC = -1;
-    sp8 = 0;
-    fn_801CD730(&sp8, &spC);
-    if ((spC >= 0) && (spC <= limit)) return 1;
+    cachedIndex = -1;
+    cachedValue = 0;
+    fn_801CD730(&cachedValue, &cachedIndex);
+    if ((cachedIndex >= 0) && (cachedIndex <= limit)) return 1;
     return 0;
 }
 #pragma dont_inline reset
