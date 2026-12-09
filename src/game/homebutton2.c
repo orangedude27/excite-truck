@@ -61,7 +61,7 @@ s32 fn_802EC4E8(s32 arg0) {
 #pragma dont_inline reset
 extern s32 lbl_80558898[];
 extern s32 gHomeBtn2UiBuffer, gHomeBtn2UiRes;
-extern u8 lbl_805600EC;
+extern u8 gHomeBtn2Ready;
 extern u8 lbl_8055D2F0;
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
@@ -157,7 +157,7 @@ void initHomeButtonChannel2(void) {
     memset(buffer, zero, 0x19000);
     gHomeBtn2UiRes = fn_802EC4E8((s32)uiResPath);
     fn_800C64F4(resources);
-    lbl_805600EC = 1;
+    gHomeBtn2Ready = 1;
 }
 #pragma scheduling on
 extern void fn_800C657C(void);
@@ -166,7 +166,7 @@ extern char lbl_8034EB28[];
 extern char gHomeBtn2Callbacks[];
 extern s32 gHomeBtn2UiBuffer;
 extern s32 gHomeBtn2UiRes;
-extern u8 lbl_805600EC;
+extern u8 gHomeBtn2Ready;
 extern s32 lbl_80558898[];
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
@@ -205,7 +205,7 @@ void shutdownHomeButtonChannel2(void) {
     s32 i;
     struct HomeBtn2Resources *res;
 
-    lbl_805600EC = 0;
+    gHomeBtn2Ready = 0;
     fn_800C657C();
 
     callback = (s32 *)gHomeBtn2Callbacks;
@@ -264,7 +264,7 @@ void HomeMenu_processRequest(void) {
     s32 channel;
     s32 i;
 
-    if ((u8)lbl_805600EC == 0) return;
+    if ((u8)gHomeBtn2Ready == 0) return;
     if ((u8)HomeMenu_requestPending != 0) {
         HomeMenu_requestPending = 0;
         if (fn_802D9BF0() == 0) {
