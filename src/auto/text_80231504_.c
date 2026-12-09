@@ -1069,14 +1069,14 @@ void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32
 #pragma processor 750
 #pragma dont_inline on
 /* Measures string width/spacing and draws it (via fn_80232040) when non-empty, after adjusting arg2 via fn_80231714. */
-void drawJustifiedTextLine(char *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
-    s32 sp8 = arg2;
-    f32 spacing = farg3 - farg2 * getTextWidth(arg1, arg0, farg5);
+/* Draw one line of text justified to a fixed width: spread (lineWidth - measured width) over the string's characters as extra letter spacing, then draw it (via fn_80232040) when it is not empty. */ void drawJustifiedTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 lineWidth, f32 spacing, f32 alpha) {
+    s32 adjustedColor = color;
+    f32 justifySpacing = lineWidth - scaleY * getTextWidth(font, text, alpha);
 
-    spacing /= (f32)strlen(arg0);
-    fn_80231714(&sp8);
-    if ((s8)*arg0 != 0) {
-        fn_80232040((u8 *)arg0, arg1, sp8, arg3, 0, farg0, farg1, farg2, farg4, farg5, spacing);
+    justifySpacing /= (f32)strlen(text);
+    fn_80231714(&adjustedColor);
+    if ((s8)*text != 0) {
+        fn_80232040((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, justifySpacing);
     }
 }
 #pragma pop
