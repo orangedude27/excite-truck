@@ -32,7 +32,7 @@ extern char lbl_8033A300[];
 extern char lbl_8033A0B0[];
 __declspec(section ".sdata") extern char lbl_8055AFEC[];
 __declspec(section ".sdata") extern char lbl_8055AFF4[];
-void fn_801EE974(void *, void *);
+void initVehicleWheels(void *, void *);
 void loadResourceConfig(void *, void *, int, int);
 void *getSceneState(void);
 void refreshVehicleEffectState(void *, long);
@@ -416,7 +416,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   }
   boundedSprintf(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
   fn_801EE0E0(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
-  fn_801EE974(a0, a1);
+  initVehicleWheels(a0, a1);
   loadResourceConfig(a0, a1, (int) (a2 + 0x44), (int) sp8);
   lbl_80488648[*((int *) (a0 + 0x40))] = (long) a0;
   *((int *) (a1 + 0xE4)) = *((int *) (a0 + 0x48));
@@ -1453,7 +1453,7 @@ long fn_801EFF94(void *, long, long);
  * two wheels read their "wheel_class" out of the car's "Front" parameter group and
  * the rear axle's two out of "Rear", allocate a wheel of that class for this car,
  * and the wheel's tire radius goes to the vehicle's radius array at +0x10C. */
-extern "C" void fn_801EE974(void *car, void *vehicle) {
+extern "C" void initVehicleWheels(void *car, void *vehicle) {
     /* A car's parameter record: virtual 0 picks a named group ("Front"/"Rear"),
      * virtual 3 reads a key ("wheel_class") out of that group. */
     class ParamNode {
