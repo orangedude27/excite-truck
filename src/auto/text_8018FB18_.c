@@ -21,7 +21,7 @@ extern void *memcpy(void *, const void *, u32);
 extern char lbl_80332E70[];
 extern s32 lbl_8055D430;
 typedef struct VObj318 { void **vtbl; } VObj318;
-/* "Hybrid" object (0x3C bytes, name lbl_8055A470, built by fn_8018FD88): owns two
+/* "Hybrid" object (0x3C bytes, name lbl_8055A470, built by createHybrid): owns two
  * driver objects and keeps one of them active at +0x10 (see fn_80191084). */
 typedef struct Hybrid {
     /* 0x00 */ void *vtable;
@@ -100,7 +100,7 @@ extern "C" void *fn_801B83A0(void);
 extern "C" unsigned char lbl_8055E522;
 extern "C" void *operatorNew(s32, const void *);
 extern "C" void fn_801912B4(void *);
-extern "C" void *fn_8018FD88(void *, s32, s32);
+extern "C" void *createHybrid(void *, s32, s32);
 extern "C" void *fn_80134E90(void);
 extern "C" void *fn_80134EC8(int);
 extern "C" void *fn_80135078(void);
@@ -115,7 +115,7 @@ extern "C" char lbl_8055A470[7];
  * ("AIDriver", fn_80134E90) for modes flagged 0x100 or for the 0x180201 mode,
  * otherwise a park driver ("ParkDriver", fn_80135078).
  * Then, in order: the player's input driver ("PlayerDriver", fn_801912B4), the
- * "Hybrid" that ties the driver to that input driver (fn_8018FD88) and finally the
+ * "Hybrid" that ties the driver to that input driver (createHybrid) and finally the
  * car itself ("LocalCar (player)", fn_801A520C) built on top of the hybrid.
  * Also latches bit 8 of the mode word into lbl_8055E522, which the 0x180304 mode
  * always clears. */
@@ -198,7 +198,7 @@ extern "C" void createLocalPlayerCar(void) {
     session = operatorNew(0x44, lbl_80332E70);
     if (session != 0) session = ((void *(*)(void *))fn_801912B4)(session);
     hybrid = operatorNew(0x3C, lbl_8055A470);
-    if (hybrid != 0) hybrid = fn_8018FD88(hybrid, (s32)driver, (s32)session);
+    if (hybrid != 0) hybrid = createHybrid(hybrid, (s32)driver, (s32)session);
     {
         void *car = operatorNew(0x2844, lbl_80332E80);
         if (car != 0) fn_801A520C(car, hybrid);
@@ -252,7 +252,7 @@ extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
 #pragma dont_inline fn_8018FC38
 #pragma scheduling invalid_target
 /* Initialize an object instance (vtable/registry/state), ensure related subsystems are ready, and seed timing/limit globals from a random value. */
-void* fn_8018FD88(void* arg0, s32 arg1, s32 arg2) {
+void* createHybrid(void* arg0, s32 arg1, s32 arg2) {
     f32 randScaled;
     f32 adjusted;
     f32 minLimit;
@@ -287,7 +287,7 @@ extern int fn_80128668();
 #pragma dont_inline on
 extern "C" void *fn_8018FE8C(void *self, s32 deleteFlag) {
     /* RealName: Hybrid_scalarDeletingDestructor. Tears down a Hybrid (the 0x3C-byte
-       object built by fn_8018FD88): reset its vtable, ping the optional stub hook,
+       object built by createHybrid): reset its vtable, ping the optional stub hook,
        destroy the three owned subobjects and clear their slots, then decrement the
        live-object count (releasing all replay buffers when it reaches zero), freeing
        this object now when deleteFlag > 0. */
@@ -1339,7 +1339,7 @@ extern "C" void fn_80191084(int hybridDriver, int newDriver) {
 
 #pragma cplusplus off
 /* Hybrid getter: returns the Hybrid's player input driver, the driver object its
- * constructor (fn_8018FD88) stores at +0xC; the AI/game driver sits at +8.
+ * constructor (createHybrid) stores at +0xC; the AI/game driver sits at +8.
  * fn_801902B4 and fn_80190EAC use it to hand the active driver (+0x10) back to
  * the input driver. */
 int fn_80191100(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
