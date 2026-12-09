@@ -15,6 +15,8 @@ WaveSound::WaveSound(SoundInstanceManager<WaveSound>* manager) :
 
 bool WaveSound::Prepare(const void* waveSoundBase, s32 waveSoundOffset, int voices,
                         const WsdTrack::WsdCallback* callback, u32 callbackData) {
+    /* Prepare this sound from a WSD track: verify the input pointers, initialize
+       parameters, then hand the wave data to the WSD player. */
     NW4HBMAssertPointerNonnull_Line(waveSoundBase, 67);
     NW4HBMAssertPointerNonnull_Line(callback, 68);
     NW4HBMAssertPointerNonnull_Line(GetSoundPlayer(), 69);
