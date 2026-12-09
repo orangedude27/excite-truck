@@ -141,7 +141,7 @@ static s32 VFiPFENT_getEntry(struct PF_DIR_ENT* p_ent, struct PF_ENT_ITER* p_ite
     return 0;
 }
 
-static s32 VFiPFENT_searchEmptyTailSFN(struct PF_FFD* p_ffd, u32 tail_index, const s8* pattern, u32* p_tail_bit) {
+/* Scan the directory entries and mark, in p_tail_bit, every numeric short-name tail that is already in use, matches pattern, and falls in the tracker window starting at tail_index; returns an iterator error or 0. */ static s32 VFiPFENT_searchEmptyTailSFN(struct PF_FFD* p_ffd, u32 tail_index, const s8* pattern, u32* p_tail_bit) {
     struct PF_ENT_ITER iter;
     u8 attr;
     s32 err;
