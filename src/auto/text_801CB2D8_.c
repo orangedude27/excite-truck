@@ -43,7 +43,7 @@ typedef struct {
     /* 0x29C */ void *freeList;   // first free node, null when none
     /* 0x2A0 */ void **freeListTail; // last node's next link, &freeList when empty
     /* 0x2A4 */ s32 unknown2A4;
-    /* 0x2A8 */ s32 pendingPlace; // place of the award queued, see fn_801CD4CC
+    /* 0x2A8 */ s32 pendingPlace; // place of the award queued, see queueAwardPlace
     /* 0x2AC */ s32 newCount;
     /* 0x2B0 */ s32 newEntry;     // -1 while none
     /* 0x2B4 */ s32 unknown2B4;   // -1 while none
@@ -88,7 +88,7 @@ extern void destroyStatHandler(void);
 extern int fn_801CE874(int);
 extern void fn_801CCDAC(int, int, int);
 extern void fn_801CD130(int, int, f32);
-extern void fn_801CD4CC(int, int);
+extern void queueAwardPlace(int, int);
 extern signed char lbl_8055E880;
 extern void fn_801CEA28(void *);
 extern void fn_801CEB94(void *);
@@ -209,7 +209,7 @@ void fn_801CB55C(int playerIndex, int param) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     if (fn_801CE874(playerIndex)) {
         fn_801CCDAC(0x22205, playerIndex, param);
-        fn_801CD4CC(playerIndex, param);
+        queueAwardPlace(playerIndex, param);
     }
 }
 
@@ -1610,7 +1610,7 @@ s32 fn_801CD49C(void) {
 
 extern void fn_8001EF5C(int, int);
 extern char lbl_80337D34[];
-void fn_801CD4CC(int playerIndex, int place) {
+void queueAwardPlace(int playerIndex, int place) {
     u8 *awardsBase;
     u8 *entry;
     s32 slotIndex;
