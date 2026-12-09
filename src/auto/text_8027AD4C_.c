@@ -1691,24 +1691,24 @@ extern long lbl_80347B4C;
 #pragma use_lmw_stmw off
 __declspec(section ".rodata") extern long lbl_80347B4C;
 #pragma use_lmw_stmw off
-void loadCareerEventEntry(long arg0, long arg1, long arg2, long arg3) {
+/* Load one career event entry: switch to mode 0x130, select the player group's ident slot, load the entry from "ep_career.val" into slot, then restore slot and game mode. */ void loadCareerEventEntry(long slot, long playerGroup, long entryIndex, long unused) {
     long savedMode;
-    long savedContext;
-    long currentMode;
+    long savedIdentSlot;
+    long restoredMode;
     savedMode = getGameMode();
     if (savedMode != 0x130) {
         if (savedMode != 0x134) unloadModeResources();
         loadModeResourcesThunk(0x130);
     }
-    savedContext = getCurrentIdentSlot();
-    if (savedContext != arg1) selectIdentSlot(arg1);
-    fn_8027C59C(arg2);
-    fn_8027B2F8(arg0, &lbl_80347B4C, 1);
-    if (savedContext != arg1) selectIdentSlot(savedContext);
+    savedIdentSlot = getCurrentIdentSlot();
+    if (savedIdentSlot != playerGroup) selectIdentSlot(playerGroup);
+    fn_8027C59C(entryIndex);
+    fn_8027B2F8(slot, &lbl_80347B4C, 1);
+    if (savedIdentSlot != playerGroup) selectIdentSlot(savedIdentSlot);
     fn_8027C610();
-    currentMode = getGameMode();
-    if (savedMode != currentMode) {
-        if (currentMode != 0x134) unloadModeResources();
+    restoredMode = getGameMode();
+    if (savedMode != restoredMode) {
+        if (restoredMode != 0x134) unloadModeResources();
         if (savedMode != 0x134) loadModeResourcesThunk(savedMode);
     }
 }
