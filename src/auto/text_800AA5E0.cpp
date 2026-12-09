@@ -5119,46 +5119,46 @@ extern s32 readVolumeData(void *, void *, u32, u32, u32 *, u32);
 extern "C" s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
 #pragma push
 #pragma processor 750
-extern "C" s32 VFiPFENT_ITER_Initialize(void *arg0, s32 arg1) {
-    u32 sp8;
+/* Put an entry iterator on directory entry `index_start_from` and read that entry in: take the volume and entries-per-sector shift from the directory, seek to the entry's sector, then load the 32-byte entry. A failed seek restores the old position; 0x10/0x11 report an entry that could not be placed or read. */ extern "C" s32 VFiPFENT_ITER_Initialize(void *iter, s32 index_start_from) {
+    u32 successSize;
     u32 one = 1;
-    s32 var_r31;
-    register s32 temp_r30;
-    s32 temp_r3;
-    s32 temp_r4;
-    u8 temp_r7;
-    void *temp_r5;
-    temp_r5 = *(void **)((u8 *)arg0 + 0x3C);
-    temp_r30 = *(s32 *)arg0;
-    *(void **)((u8 *)arg0 + 4) = temp_r5;
-    temp_r7 = *(u8 *)((u8 *)temp_r5 + 0x20) - 5;
-    *(s32 *)arg0 = arg1;
-    *(u8 *)((u8 *)arg0 + 0x6C) = temp_r7;
-    *(u16 *)((u8 *)arg0 + 0x4A) = (one << *(u8 *)((u8 *)arg0 + 0x6C)) - 1;
-    *(s32 *)((u8 *)arg0 + 0x40) = -1;
-    temp_r3 = ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, 0);
-    var_r31 = temp_r3;
-    if (temp_r3 != 0) {
-        *(s32 *)arg0 = temp_r30;
-        ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, 0);
+    s32 err;
+    register s32 prevPosition;
+    s32 result;
+    s32 loadStatus;
+    u8 shift;
+    void *volume;
+    volume = *(void **)((u8 *)iter + 0x3C);
+    prevPosition = *(s32 *)iter;
+    *(void **)((u8 *)iter + 4) = volume;
+    shift = *(u8 *)((u8 *)volume + 0x20) - 5;
+    *(s32 *)iter = index_start_from;
+    *(u8 *)((u8 *)iter + 0x6C) = shift;
+    *(u16 *)((u8 *)iter + 0x4A) = (one << *(u8 *)((u8 *)iter + 0x6C)) - 1;
+    *(s32 *)((u8 *)iter + 0x40) = -1;
+    result = ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(iter, 0);
+    err = result;
+    if (result != 0) {
+        *(s32 *)iter = prevPosition;
+        ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(iter, 0);
     } else {
-        if (*(u32 *)((u8 *)arg0 + 0x44) == 0xFFFFFFFFU) {
-            temp_r4 = 0x10;
+        if (*(u32 *)((u8 *)iter + 0x44) == 0xFFFFFFFFU) {
+            loadStatus = 0x10;
         } else {
-            temp_r3 = readVolumeData(*(void **)((u8 *)arg0 + 4),
-                                   (u8 *)arg0 + 0x4C,
-                                   *(u32 *)((u8 *)arg0 + 0x44),
-                                   *(u16 *)((u8 *)arg0 + 0x48),
+            result = readVolumeData(*(void **)((u8 *)iter + 4),
+                                   (u8 *)iter + 0x4C,
+                                   *(u32 *)((u8 *)iter + 0x44),
+                                   *(u16 *)((u8 *)iter + 0x48),
                                    0x20,
-                                   &sp8,
+                                   &successSize,
                                    0);
-            temp_r4 = 0x11;
-            if (sp8 == 0x20)
-                temp_r4 = temp_r3;
+            loadStatus = 0x11;
+            if (successSize == 0x20)
+                loadStatus = result;
         }
-        var_r31 = temp_r4 & (-(temp_r4 != 0));
+        err = loadStatus & (-(loadStatus != 0));
     }
-    return var_r31;
+    return err;
 }
 #pragma pop
 extern "C" s32 VFiPFENT_ITER_IsAtLogicalEnd(void *arg0) {
