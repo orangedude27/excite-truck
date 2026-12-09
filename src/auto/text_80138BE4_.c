@@ -33,7 +33,7 @@ extern int motionStateCode;
 extern float s_floatEpsilon[];
 extern float lbl_805613BC;
 extern const float lbl_805613B8;
-void fn_80138F38();
+void classifyMotionCrossingClamped();
 #pragma dont_inline on
 /* Return nonzero when a*b is negative, i.e. the two values have opposite signs (opposite_signs in the motion-crossing solver). */
 int fn_80138BE4(float a, float b) {
@@ -180,7 +180,7 @@ float classifyMotionCrossing(const void *arg0) {
     return var_f31;
 }
 #pragma pop
-void fn_80138F38(const void *arg0)
+void classifyMotionCrossingClamped(const void *arg0)
 {
   extern int motionStateCode;
   float sp8;
@@ -240,9 +240,9 @@ void fn_80138F38(const void *arg0)
   classifyMotionCrossing((void *) arg0);
 }
 void fn_80139030(MotionPair *motion) {
-    /* Seeds the motion status code to -6 so fn_80138F38's success path (+6) yields 0; failures set a negative code. */
+    /* Seeds the motion status code to -6 so classifyMotionCrossingClamped's success path (+6) yields 0; failures set a negative code. */
 #define s_motionState motionStateCode
     s_motionState = -6;
 #undef s_motionState
-    fn_80138F38(motion);
+    classifyMotionCrossingClamped(motion);
 }
