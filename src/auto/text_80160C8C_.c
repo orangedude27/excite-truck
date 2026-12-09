@@ -821,7 +821,7 @@ extern "C" void fn_802CAC54(int);
 extern "C" void releaseArtSet(int);
 #pragma scheduling invalid_target
 /* Loads global resource handles from named configuration entries, then calls setup() on each item in the global item list. */
-extern "C" void fn_801617BC(void) {
+extern "C" void setupUiResources(void) {
     class Item {
     public:
         virtual void v0();
@@ -857,7 +857,7 @@ extern "C" void fn_801617BC(void) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void fn_801618B4(void) {
-    /* Teardown counterpart to fn_801617BC: release global resource handles,
+    /* Teardown counterpart to setupUiResources: release global resource handles,
      * destroy the two UI screen objects, then call teardown() on each item in
      * the global item list (lbl_8042FDEC: items pointer at +0, count at +4). */
     class UIScreen {
