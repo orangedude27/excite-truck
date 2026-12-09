@@ -79,7 +79,8 @@ void fn_8028CF64(void) {
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Draws pending skid marks for each terrain handler (batch scaled by player speed) while the skid system is active. */ void drawSkidMarks(void) {
-    /* Update active entries in the table, processing those with pending work and restoring the previous timer state. */
+    /* Saves the texture LOD bias, widens the clip planes by sSkidClipScale, then draws
+       each handler's pending skids in a mode-3 batch scaled by the player's speed. */
     int *skidDef;
     int defIndex;
     float widthScale;
