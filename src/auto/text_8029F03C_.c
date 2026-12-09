@@ -78,7 +78,7 @@ extern void fn_802A002C(void);
 extern int GetRacerCount(void);
 extern void fn_8029FEF8(void);
 extern void fn_8029FE00(void);
-extern void fn_8029FD04(void);
+extern void registerPartEmitters(void);
 extern int getSceneEntryCount(void);
 extern int operatorNewArray(int, void *);
 extern int Event_RegisterHandler(void *, int);
@@ -109,7 +109,7 @@ void fn_8029F03C(void) {
 #define effectNameTable  lbl_804B6E70
 #define initTrackEffects fn_8029FEF8
 #define sortEffectRecords fn_8029FE00
-#define registerEmitters fn_8029FD04
+#define registerEmitters registerPartEmitters
 #define registerEventHandler Event_RegisterHandler
 #define emitEffectBurst handleEffectEvent
 #define triggerEmitters fn_802A0720
@@ -698,7 +698,7 @@ done:
 // "emitter" (lbl_8055CB60) into the emitter table via registerNamedObject. The emitter-record bump
 // allocator (lbl_804B9B7C: base pointer at [0], count at [1]) is reset first; the group
 // handle is released again at the end.
-extern "C" void fn_8029FD04(void) {
+extern "C" void registerPartEmitters(void) {
     /* Dummy interface for a "partemit.val" resource group: name() returns a child's
        resource name, child(i) returns the i-th child (NULL past the end). */
     class PartemitGroup {
