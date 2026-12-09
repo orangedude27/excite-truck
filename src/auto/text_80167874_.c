@@ -32,7 +32,7 @@ struct PickupTypeInfo {
     s32 type;          /* +0x00: pickup type id; 6 ends the table */
     const char *model; /* +0x04: model file name, e.g. "growcoin.mod" */
     u8 settings[8];    /* +0x08: per-type byte settings (+0x0C is 0x5f) */
-    s32 modelHandle;   /* +0x10: model instance from fn_802C6FC0, -1 when none */
+    s32 modelHandle;   /* +0x10: model instance from mrModelCreateFromPath, -1 when none */
     f32 modelRadius;   /* +0x14: widest model extent, scaled */
     f32 modelHeight;   /* +0x18: model bottom negated; the lift given to a pickup */
     s32 placedCount;   /* +0x1C: pickups of this type placed in the track */
@@ -297,7 +297,7 @@ extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(s32);
 extern void *operatorNew(s32, void *, void *, void *);
 extern void fn_8002F53C(void *, void *, void *, s32, s32);
-extern s32 fn_802C6FC0(s32, s32, s32);
+extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void MRModel_GetBoundingBoxArray();
 extern void *getQuietValueFile(void);
 extern void releaseValueFile(void *);
@@ -405,7 +405,7 @@ extern "C" void fn_801679F0(void) {
         entry = base + 0x20;
         i = zero;
         do {
-            value = fn_802C6FC0(*(s32 *)(entry + 4), zero, zero);
+            value = mrModelCreateFromPath(*(s32 *)(entry + 4), zero, zero);
             *(s32 *)(entry + 0x10) = value;
             *(s32 *)(entry + 0x1C) = zero;
             if (value != -1) {

@@ -10,7 +10,7 @@ extern u8 lbl_80339E18[];
 extern void *memset(void *, int, unsigned int);
 
 extern void fn_802C6CF8(s32);
-extern s32 fn_802C6FC0(s32, s32, s32);
+extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void fn_801EAB2C(void*);
 #pragma cplusplus on
 class Dummy_801EAB90 {
@@ -119,7 +119,7 @@ void* fn_801EAC44(void* object, s32 sequenceId, s32 heapSize) {
 #define SeqHeapVTable lbl_80339E3C
     fn_801EAB2C(object);
     *(u32*)object = (u32)SeqHeapVTable;
-    *(s32*)((u8*)object + 0x3C) = fn_802C6FC0(heapSize, 0, 0);
+    *(s32*)((u8*)object + 0x3C) = mrModelCreateFromPath(heapSize, 0, 0);
     fn_801EAB80(object, sequenceId);
     return object;
 #undef SeqHeapVTable
@@ -258,7 +258,7 @@ extern void fn_802DAC54(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void fn_802C70AC(int, void *, int, int);
 extern void fn_802C6CF8(s32);
-extern s32 fn_802C6FC0(s32, s32, s32);
+extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void fn_801EAB2C(void*);
 extern void fn_801EAB80(void*, s32);
 extern u8 lbl_80339E3C[];

@@ -24,7 +24,7 @@ extern void fn_802BEDFC(void);
 extern int getSceneEntryCount(void);
 extern int fn_802C00A4(void);
 extern int fn_8012C33C();
-extern int fn_802C6FC0(int, int, int);
+extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
 extern int lbl_8055CF68;
@@ -331,7 +331,7 @@ void fn_802BF350(void) {
         }
     }
     if (fn_8012C33C(lbl_8055CF68) != 0) {
-        lbl_8055CF6C = fn_802C6FC0(lbl_8055CF68, 0, 0);
+        lbl_8055CF6C = mrModelCreateFromPath(lbl_8055CF68, 0, 0);
     } else {
         lbl_8055CF6C = -1;
     }
@@ -580,13 +580,13 @@ void *initWaterEnvMap(void *self) {
     ((struct WaterEnvMap *)self)->target = createRenderTargetTexture(0x100, 0x100, 0, 0);
     worldPath = fileNames + 0xFC; /* "worldmodel.mod" */
     if (fn_8012C33C(worldPath) != 0) {
-        ((struct WaterEnvMap *)self)->worldModel = fn_802C6FC0((int)worldPath, 0, 0);
+        ((struct WaterEnvMap *)self)->worldModel = mrModelCreateFromPath((int)worldPath, 0, 0);
     } else {
         ((struct WaterEnvMap *)self)->worldModel = -1;
     }
     envPath = fileNames + 0x10C; /* "wenv_mod.mod" */
     if (fn_8012C33C(envPath) != 0) {
-        ((struct WaterEnvMap *)self)->envModel = fn_802C6FC0((int)envPath, 0, 0);
+        ((struct WaterEnvMap *)self)->envModel = mrModelCreateFromPath((int)envPath, 0, 0);
     } else {
         ((struct WaterEnvMap *)self)->envModel = -1;
     }
@@ -1442,7 +1442,7 @@ unsigned char fn_802C0D3C(void *object) {
 extern int getSceneEntryCount(void);
 extern int fn_802C00A4(void);
 extern int fn_8012C33C();
-extern int fn_802C6FC0(int, int, int);
+extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
 extern int lbl_8055CF68;

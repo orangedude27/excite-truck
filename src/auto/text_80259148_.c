@@ -1119,7 +1119,7 @@ void fn_8025A87C(void *arg0) {
 extern char lbl_80345208[];
 __declspec(section ".sdata") extern char lbl_8055C384[];
 extern int fn_8012C33C(char *);
-extern int fn_802C6FC0(char *, int, int);
+extern int mrModelCreateFromPath(char *, int, int);
 extern char *gameStrrchr(char *, int);
 extern int strlen(char *);
 
@@ -1198,7 +1198,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
             }
         }
         if (fn_8012C33C(resourcePath))
-            *(int *)((char *)obj + 0x50) = fn_802C6FC0(resourcePath, 0, 0);
+            *(int *)((char *)obj + 0x50) = mrModelCreateFromPath(resourcePath, 0, 0);
     }
     one = kFloatZero;
     zero = kFloatOne;

@@ -99,7 +99,7 @@ s32 fn_80287B38(void *);
 s32 collectMistChildItems(void);
 s32 RegisterTextureByName(void *, s32);
 void *fn_802AE414(void *);
-s32 fn_802C6FC0(void *, s32, s32);
+s32 mrModelCreateFromPath(void *, s32, s32);
 s32 fn_800216F4(void);
 f32 readFrameTime(void);
 s32 KERNEL_GetTimeMs(void);
@@ -212,7 +212,7 @@ extern "C" void fn_802A4ADC(void) {
         s32 modelPath = (s32)((char *)stringBase + 0x38);
         struct Dummy *weatherManager = (struct Dummy *)fn_802AE414(&lbl_8055CBC8);
         if (weatherManager != 0) modelPath = weatherManager->f4((void *)((char *)stringBase + 0x48), (void *)modelPath);
-        lbl_8055F898 = fn_802C6FC0((void *)modelPath, 0, 0);
+        lbl_8055F898 = mrModelCreateFromPath((void *)modelPath, 0, 0);
     }
 }
 #pragma cplusplus reset

@@ -5,7 +5,7 @@ extern void fn_801E323C(void*);
 extern void fn_802C6CF8(void*);
 extern void fn_80128668(void*);
 extern void *operatorNew(int, const char *);
-extern void *fn_802C6FC0(void *, int, int);
+extern void *mrModelCreateFromPath(void *, int, int);
 extern void *createModelHandle(void *, const char *, int);
 extern void *fn_801E31D8(void *, const char *, int);
 extern int fn_801E3534(void *);
@@ -40,10 +40,10 @@ float fn_801EF190(int boundsId) {
 void **createXrayContext(void **arg0, void *arg1) {
     Lbl801EF *L = (Lbl801EF *)lbl_8033A380;
     *arg0 = operatorNew(0x4C, &L->s0[0]);
-    *(void **)*arg0 = fn_802C6FC0(arg1, 0, 0);
+    *(void **)*arg0 = mrModelCreateFromPath(arg1, 0, 0);
     *((float *)*arg0 + 9) = -1.0f;
-    *((void **)*arg0 + 1) = fn_802C6FC0(L->s10, 0, 0);
-    *((void **)*arg0 + 10) = fn_802C6FC0(L->s1C, 0, 0);
+    *((void **)*arg0 + 1) = mrModelCreateFromPath(L->s10, 0, 0);
+    *((void **)*arg0 + 10) = mrModelCreateFromPath(L->s1C, 0, 0);
     *((void **)*arg0 + 2) = createModelHandle(**(void ***)arg0, L->s28, -1);
     *((void **)*arg0 + 3) = createModelHandle(**(void ***)arg0, L->s34, -1);
     *((void **)*arg0 + 6) = fn_801E31D8(*((void **)*arg0 + 3), lbl_8055B098, -1);

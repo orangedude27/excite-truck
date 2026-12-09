@@ -11,7 +11,7 @@ extern void loadCarChunkModels(void *, void *);
 extern void *fn_802935A0(void *);
 extern int fn_8012C33C(void *);
 extern void boundedSprintf(void *, int, const char *, int, int);
-extern int fn_802C6FC0(void *, int, int);
+extern int mrModelCreateFromPath(void *, int, int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -774,7 +774,7 @@ loop:
     ((void (*)(void *, int, const char *, ...))boundedSprintf)(name, 0x20, lbl_80349250, (int)modelBase, chunkSys->modelCount + 1);
     if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
-    chunkSys->models[chunkSys->modelCount] = fn_802C6FC0(name, 0, 0);
+    chunkSys->models[chunkSys->modelCount] = mrModelCreateFromPath(name, 0, 0);
     count = chunkSys->modelCount;
     count++;
     chunkSys->modelCount = count;
@@ -1219,7 +1219,7 @@ void spawnTerrainChunk(void *effect, const float *position, const float *velocit
 extern int fn_8012C33C(void *);
 extern void boundedSprintf(void *, int, const char *, int, int);
 extern void registerModelNameOverrides(void *, int, u8 *);
-extern int fn_802C6FC0(void *, int, int);
+extern int mrModelCreateFromPath(void *, int, int);
 extern char lbl_80349250[];
 /* Loads the terrain chunk effect's chunk models.  The profile gives a base name
  * and its models are the MODL resources "<base>1.mod" .. "<base>8.mod"
@@ -1242,7 +1242,7 @@ loop:
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)
         registerModelNameOverrides(name, instance, (u8 *)remapTexture);
-    chunkSys->models[chunkSys->modelCount] = fn_802C6FC0(name, instance, 0);
+    chunkSys->models[chunkSys->modelCount] = mrModelCreateFromPath(name, instance, 0);
     count = chunkSys->modelCount;
     count++;
     chunkSys->modelCount = count;
@@ -1623,7 +1623,7 @@ loop:
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)
         registerModelNameOverrides(name, instance, (u8 *)remapTexture);
-    sys->models[sys->modelCount] = fn_802C6FC0(name, instance, 0);
+    sys->models[sys->modelCount] = mrModelCreateFromPath(name, instance, 0);
     count = sys->modelCount;
     count++;
     sys->modelCount = count;

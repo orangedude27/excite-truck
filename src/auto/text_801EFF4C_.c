@@ -2,7 +2,7 @@
 #pragma push
 #pragma cplusplus on
 extern "C" void boundedSprintf(void *, int, const char *, ...);
-extern "C" int fn_802C6FC0(char *, int, int);
+extern "C" int mrModelCreateFromPath(char *, int, int);
 #pragma pop
 extern int lbl_8055B0C8;
 extern int lbl_8055B0B8;
@@ -347,7 +347,7 @@ extern char lbl_8033A3F0[];
 #define WHEELMOD_LOD_FAST_SLOT 0x30       /* ... .fastRemap[0]; the LOD table starts at 0x28 */
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int fn_8012C33C(char *);
-extern "C" int fn_802C6FC0(char *, int, int);
+extern "C" int mrModelCreateFromPath(char *, int, int);
 extern "C" void MRModel_GetBoundingBoxArray(int, float *);
 extern double fabs(double);
 extern "C" double __fabs(double);
@@ -429,8 +429,8 @@ extern "C" double __fabs(double);
 
             /* slot walks this LOD's handles: the LOD table starts at 0x28 in the record,
              * its fast_remap models 8 bytes behind the slow_remap ones. */
-            *(int *)(slot + WHEELMOD_LOD_SLOW_SLOT) = fn_802C6FC0(name, ((WheelMod *)arg0)->slowRemapGroup, 0);
-            *(int *)(slot + WHEELMOD_LOD_FAST_SLOT) = fn_802C6FC0(name, ((WheelMod *)arg0)->fastRemapGroup, 0);
+            *(int *)(slot + WHEELMOD_LOD_SLOW_SLOT) = mrModelCreateFromPath(name, ((WheelMod *)arg0)->slowRemapGroup, 0);
+            *(int *)(slot + WHEELMOD_LOD_FAST_SLOT) = mrModelCreateFromPath(name, ((WheelMod *)arg0)->fastRemapGroup, 0);
         }
     }
 
@@ -480,7 +480,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
             boundedSprintf(model, 0x40, strings + 0x60, valueName, table->count + 1);
             boundedSprintf(lodValue, 0x20, (char *)&lbl_8055B0C8, table->count);
             if (!fn_8012C33C(model)) break;
-            table->lods[table->count].model = fn_802C6FC0(model, 0, 0);
+            table->lods[table->count].model = mrModelCreateFromPath(model, 0, 0);
             value = ((WheelLodResource *)arg1)->getValue(lodValue);
             table->lods[table->count].distSq = value * value;
         }
@@ -491,7 +491,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
         int model;
         float distSq;
         int count;
-        model = fn_802C6FC0(((WheelLodResource *)arg1)->find((char *)&wheelmod_key_model), 0, 0);
+        model = mrModelCreateFromPath(((WheelLodResource *)arg1)->find((char *)&wheelmod_key_model), 0, 0);
         distSq = 0.0f;
         count = 1;
         table->lods[0].model = model;

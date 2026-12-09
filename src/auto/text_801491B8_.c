@@ -3011,7 +3011,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern u8 *ResourceEntry_GetName(void *);
     extern void mrModelRegisterNameOverrides(void *, s32);
     extern void MRModel_ReleaseResource(void *);
-    extern s32 fn_802C6FC0(void *, s32, s32);
+    extern s32 mrModelCreateFromPath(void *, s32, s32);
     extern void fn_801EA140(void *);
     extern void fn_801EA1E0(void *, s32, f32, f32);
     extern void fn_801E9DC4(void *);
@@ -3192,11 +3192,11 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
             }
             MRModel_ReleaseResource(res);
         }
-        lbl_8055E254 = fn_802C6FC0(m2, 1, 0);
-        lbl_80559ED0 = fn_802C6FC0(m1, 0, 0);
-        lbl_80559ECC = fn_802C6FC0(m3, 0, 0);
-        lbl_80559ED4 = fn_802C6FC0(strings + 0xC00, 0, 0);
-        lbl_80559ED8 = fn_802C6FC0(strings + 0xC18, 0, 0);
+        lbl_8055E254 = mrModelCreateFromPath(m2, 1, 0);
+        lbl_80559ED0 = mrModelCreateFromPath(m1, 0, 0);
+        lbl_80559ECC = mrModelCreateFromPath(m3, 0, 0);
+        lbl_80559ED4 = mrModelCreateFromPath(strings + 0xC00, 0, 0);
+        lbl_80559ED8 = mrModelCreateFromPath(strings + 0xC18, 0, 0);
         lbl_80559EDC = RegisterTextureByName(strings + 0xC28, 0);
     }
     {

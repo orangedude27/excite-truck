@@ -48,7 +48,7 @@ extern s32 constructNewArray(void*, void*, void*, s32, s32);
 extern s32 operatorNewArray(s32, void*);
 extern s32 fn_8012C33C(void*);
 extern void boundedSprintf(void*, s32, void*, ...);
-extern s32 fn_802C6FC0(void*, s32, s32);
+extern s32 mrModelCreateFromPath(void*, s32, s32);
 extern void Abend_Log(void*, ...);
 extern s32 fn_8016A8F8(void*);
 extern void fn_8016AC18(u8*);
@@ -504,7 +504,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
             boundedSprintf(entry->name, 0x1e, &lbl_803306A0, var24);
         }
         if (fn_8012C33C(entry->name) != 0) {
-            entry->handle = fn_802C6FC0(entry->name, 0, 0);
+            entry->handle = mrModelCreateFromPath(entry->name, 0, 0);
             entry->id = var24;
             entry->flag = 1;
             Abend_Log(&lbl_80330688, var24, entry->name);

@@ -183,7 +183,7 @@ extern char lbl_80349D88[];
 extern s32 fn_8012C33C(s32);
 extern void findDecalTrackCrossing(void *, void *);
 extern void fn_802A9090();
-extern s32 fn_802C6FC0(s32, s32, s32);
+extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern void fn_802A9574(void);
 #pragma scheduling invalid_target
@@ -209,7 +209,7 @@ void fn_802A92CC(void) {
         *((f32 *)&lbl_8055F900 + 1) = -value0;
         do {
             if (fn_8012C33C(entry[0]) != 0)
-                entry[1] = fn_802C6FC0(entry[0], 0, 0);
+                entry[1] = mrModelCreateFromPath(entry[0], 0, 0);
             i++;
             entry += 2;
         } while (i < 4U);

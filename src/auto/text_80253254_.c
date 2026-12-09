@@ -233,7 +233,7 @@ void *fn_8025343C(void *obj) {
 
 #pragma cplusplus on
 extern "C" void boundedSprintf(void *, int, const char *, ...);
-extern "C" int fn_802C6FC0(void *, int, int);
+extern "C" int mrModelCreateFromPath(void *, int, int);
 extern "C" void *getValueFile(void *);
 extern "C" int fn_801F0010(int, int);
 extern "C" float GetWheelTireRadius(int);
@@ -318,9 +318,9 @@ copy_body:
     if ((signed char)temp_r3 != 0) goto copy_limit;
 copy_done:
     boundedSprintf(stack.sp18, 0x20, labels + 0x18, stack.sp38);
-    *(int *)((unsigned char *)arg0 + 0x10) = fn_802C6FC0(stack.sp18, 0, (int)stack.sp38);
+    *(int *)((unsigned char *)arg0 + 0x10) = mrModelCreateFromPath(stack.sp18, 0, (int)stack.sp38);
     boundedSprintf(stack.sp18, 0x20, labels + 0x24, stack.sp38);
-    *(int *)((unsigned char *)arg0 + 0x14) = fn_802C6FC0(stack.sp18, 0, (int)stack.sp38);
+    *(int *)((unsigned char *)arg0 + 0x14) = mrModelCreateFromPath(stack.sp18, 0, (int)stack.sp38);
     boundedSprintf(stack.sp18, 0x20, labels + 0x34, stack.sp38);
     manager = getValueFile(stack.sp18);
     resource = ((Dummy *)manager)->lookup(lbl_8055C130);
@@ -472,7 +472,7 @@ void fn_80253890(void *arg0, void *arg1) {
         res = manager->get(lbl_8055C150);
         sprintf(path, lbl_8055C158, arg1, res->getString(labels + 0x60));
         boundedSprintf(buf, 0x100, lbl_8055C158, arg1, res->getString(labels + 0x6C));
-        *(int *)((char *)arg0 + 0x28) = fn_802C6FC0(buf, 0, (int)arg1);
+        *(int *)((char *)arg0 + 0x28) = mrModelCreateFromPath(buf, 0, (int)arg1);
         *(int *)((char *)arg0 + 0x2C) = res->getInt(labels + 0x78);
         *(int *)((char *)arg0 + 0x30) = res->getInt(labels + 0x84);
         *(int *)((char *)arg0 + 0x34) = res->getInt(labels + 0x90);
@@ -1606,7 +1606,7 @@ __declspec(section ".data") extern void *gActiveModelTable[];
 extern void fn_80255604(s32);
 extern void fn_80252BF0(void);
 extern void fn_80252F50(float);
-extern s32 fn_802C6FC0(void *, s32, s32);
+extern s32 mrModelCreateFromPath(void *, s32, s32);
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Register a UI car model for drawing: on the first one, load the wheel
@@ -1623,11 +1623,11 @@ void registerUICarModel(void *model) {
     if (sCurrentUiView != 0) {
         fn_80252BF0();
         fn_80252F50(kUiSmoothFactor);
-        *(s32 *)((char *)model + 0xE4) = fn_802C6FC0(kSkyModName, 0, 0);
+        *(s32 *)((char *)model + 0xE4) = mrModelCreateFromPath(kSkyModName, 0, 0);
     } else {
         *(s32 *)((char *)model + 0xE4) = -1;
         if (*(s32 *)((char *)model + 0x120) == 0) {
-            *(s32 *)((char *)model + 0xE4) = fn_802C6FC0(kCcBackModName, 0, 0);
+            *(s32 *)((char *)model + 0xE4) = mrModelCreateFromPath(kCcBackModName, 0, 0);
         }
     }
     *(s32 *)((char *)model + 4) = gModelCount;

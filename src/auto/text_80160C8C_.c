@@ -2626,7 +2626,7 @@ extern int sscanf(const char *, const char *, ...);
 extern const char lbl_8055A108[4];
 extern const char lbl_8055A10C[4];
 extern f32 lbl_80561864;
-extern s32 fn_802C6FC0(const char *, s32, s32);
+extern s32 mrModelCreateFromPath(const char *, s32, s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void fn_80163F7C(void *arg0)
@@ -2634,7 +2634,7 @@ extern "C" void fn_80163F7C(void *arg0)
   u8 *self = (u8 *) arg0;
   register const char *name = (const char *) (sUiNamePool + 0x588);
   register u8 *base = sUiNamePool;
-  s32 result = fn_802C6FC0(name, 0, 0);
+  s32 result = mrModelCreateFromPath(name, 0, 0);
   s32 keyResult;
   u8 *obj;
   u8 *out;

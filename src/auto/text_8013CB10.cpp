@@ -242,7 +242,7 @@ extern "C" void initTimeBonusParams(void *, void *);
 extern "C" void fn_8013CC20(void *, s32);
 extern "C" void LoadFloatOption(void *, void *, const char *);
 extern "C" void Abend_Panic(const char *, ...);
-extern "C" void *fn_802C6FC0(const char *, s32, s32);
+extern "C" void *mrModelCreateFromPath(const char *, s32, s32);
 extern "C" f32 lbl_805614C4;
 class TPathDocument;
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document);
@@ -950,7 +950,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     }
     *(s32 *)(self + 0x288) = -1;
     self[0x26C] = 0;
-    *(void **)(self + 0xB4) = fn_802C6FC0(base + 0x184, 0, 0);
+    *(void **)(self + 0xB4) = mrModelCreateFromPath(base + 0x184, 0, 0);
     *(s32 *)(self + 0x254) = createSoundObject((void *)(base + 0x194), 1);
     self[0x258] = 0;
     return self;

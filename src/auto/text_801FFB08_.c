@@ -18,7 +18,7 @@ extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
 extern int fn_801E31D8(int, void *, int);
-extern int fn_802C6FC0(void *, int, int);
+extern int mrModelCreateFromPath(void *, int, int);
 extern int fn_801E592C(void);
 extern void fn_801E3488(float *, int);
 extern char lbl_8055B3E0, lbl_8055B3E8, lbl_8055B3F0, lbl_8055B3F8, lbl_8055B400;
@@ -125,7 +125,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
     ((int *) o)[8] = fn_801E31D8(((int *) o)[7], &lbl_8055B3F0, -1);
     ((int *) o)[9] = fn_801E31D8(((int *) o)[7], &lbl_8055B3F8, -1);
     ((int *) o)[10] = createModelHandle(arg1, &lbl_8055B400, -1);
-    ((int *) o)[2] = fn_802C6FC0(base + 0x4C, 0, 0);
+    ((int *) o)[2] = mrModelCreateFromPath(base + 0x4C, 0, 0);
     ((int *) o)[3] = fn_801E592C();
     fn_801E3488(v94, ((int *) o)[8]);
     vE[0] = v94[0]; vE[1] = v94[1]; vE[2] = v94[2];
@@ -229,7 +229,7 @@ extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
 extern int fn_801E31D8(int, void *, int);
-extern int fn_802C6FC0(void *, int, int);
+extern int mrModelCreateFromPath(void *, int, int);
 extern int fn_801E592C(void);
 extern void fn_801E3488(float *, int);
 extern void *fn_801FFB74(int, int, int);
@@ -274,7 +274,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     ((int *)o)[8] = fn_801E31D8(((int *)o)[7], &lbl_8055B3F0, -1);
     ((int *)o)[9] = fn_801E31D8(((int *)o)[7], &lbl_8055B3F8, -1);
     ((int *)o)[10] = createModelHandle(arg1, &lbl_8055B400, -1);
-    ((int *)o)[2] = fn_802C6FC0(base + 0x4C, 0, 0);
+    ((int *)o)[2] = mrModelCreateFromPath(base + 0x4C, 0, 0);
     ((int *)o)[3] = fn_801E592C();
 
     v60 = *(struct Vec3 *)fn_801FFB08(arg1, (int)(base + 0x84));

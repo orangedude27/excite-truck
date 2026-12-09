@@ -102,7 +102,7 @@ void fn_801E69EC(void) {
 }
 extern s32 *fn_801E592C(void);
 extern s32 fn_801E5990(void *);
-extern s32 fn_802C6FC0(s32, s32, s32);
+extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void *operatorNew(s32, const char *);
 extern void *memset(void *, int, unsigned long);
 extern const char lbl_80339A48[];
@@ -123,7 +123,7 @@ void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
     float initial;
 
     result = (void *)arg0;
-    handle = fn_802C6FC0(arg0, arg2, 0);
+    handle = mrModelCreateFromPath(arg0, arg2, 0);
     entry = fn_801E592C();
     if (entry == 0) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80339A48, result, (void *)handle);

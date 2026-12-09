@@ -256,7 +256,7 @@ void fn_80297AFC(void) {
     }
 }
 #pragma pop
-extern void *fn_802C6FC0(void *, int, int);
+extern void *mrModelCreateFromPath(void *, int, int);
 /* Append a static-shadow record (model instance, group mask, 4x3 transform, fade
  * and cull range) to the global list, copying the transform words from
  * sourceMatrix; does nothing once the 0x80-entry list is full. */
@@ -273,7 +273,7 @@ void addStaticShadow(void *modelSource, void *sourceMatrix, int groupMask, float
 
     record = (unsigned int *)gStaticShadowRecords + count * 0x10;
     source = (unsigned int *)sourceMatrix;
-    record[0] = (unsigned int)fn_802C6FC0(modelSource, 0, 0);
+    record[0] = (unsigned int)mrModelCreateFromPath(modelSource, 0, 0);
     word = source[0];
     record[1] = (unsigned int)groupMask;
     nextWord = source[1];

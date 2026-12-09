@@ -58,7 +58,7 @@ extern int lbl_8055B410;
 extern int lbl_8055ECD4;
 extern int GetRacerCount(void);
 extern int fn_8012C33C(void);
-extern int fn_802C6FC0(int, int, int);
+extern int mrModelCreateFromPath(int, int, int);
 #pragma push
 #pragma dont_inline on
 /* Selects the modpool index-search radius passed as the base to fn_80202378:
@@ -76,7 +76,7 @@ int fn_80202218(void) {
 int fn_80202248(int modelPath) {
     int modelHandle = -1;
     if (fn_8012C33C() != 0) {
-        modelHandle = fn_802C6FC0(modelPath, 0, 0);
+        modelHandle = mrModelCreateFromPath(modelPath, 0, 0);
     }
     return modelHandle;
 }

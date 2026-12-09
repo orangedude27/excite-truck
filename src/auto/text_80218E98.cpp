@@ -74,7 +74,7 @@ extern "C" void *lbl_8033DD20[];
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" char lbl_8033DCE8[];
 extern "C" s32 fn_8012C33C(void *);
-extern "C" s32 fn_802C6FC0(void *, s32, s32);
+extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
 
 extern "C" void fn_8021C6D0(void *);
 extern "C" s32 fn_8021165C(s32, s32);
@@ -9247,7 +9247,7 @@ extern "C" void drawSwfElement(void *element) {
         *(f32 *)((u8 *)modelView + 0x38) = initialSpin;
         *(f32 *)((u8 *)modelView + 0x3C) = initialSpin;
         if (fn_8012C33C((u8 *)config + 0x40) != 0)
-            *(s32 *)((u8 *)modelView + 4) = fn_802C6FC0((void *)((s32)config + 0x40), 0, 0);
+            *(s32 *)((u8 *)modelView + 4) = mrModelCreateFromPath((void *)((s32)config + 0x40), 0, 0);
 
         itemCount = *(u32 *)((u8 *)config + 0x9C);
         if (itemCount != 0) {
@@ -10534,10 +10534,10 @@ extern "C" void *fn_8022A124(void *self, s32 deletingFlag) {
 }
 
 extern "C" s32 fn_8012C33C(void *);
-extern "C" s32 fn_802C6FC0(void *, s32, s32);
+extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
 extern "C" void fn_8022A19C(void *arg0, void *arg1) {
 #define MrModel_ReleaseHandle fn_802C6CF8
-#define MrModel_LoadHandle fn_802C6FC0
+#define MrModel_LoadHandle mrModelCreateFromPath
 #define Resource_Exists fn_8012C33C
     /* Reload the model-view's mrModel handle from a resource path when the resource exists. */
     s32 modelHandle = *(s32 *)((u8 *)arg0 + 4);

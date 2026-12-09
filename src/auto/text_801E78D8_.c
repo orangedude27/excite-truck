@@ -1448,7 +1448,7 @@ extern int fn_8002B1D8(const char *, const char *, int);
 extern double fn_801DCF48(long, float, float);
 extern double mslSqrt(float);
 extern void fn_801FA8E0(void *, void *, long);
-extern long fn_802C6FC0(void *, long, long);
+extern long mrModelCreateFromPath(void *, long, long);
 extern int strcmp(const char *, const char *);
 extern char *strstr(const char *, const char *);
 extern float PSVECMag(float *);
@@ -1613,7 +1613,7 @@ if (!done) goto __repair_rows;
     tailres = ((long (*)(void *, void *, long))(*(void ***)slotObj)[6])(slotObj, sbase + 0x204, 0);
     if (tailres != 0)
     {
-        sCourseModelHandle = fn_802C6FC0((void *)tailres, 0, 0);
+        sCourseModelHandle = mrModelCreateFromPath((void *)tailres, 0, 0);
     }
 }
 

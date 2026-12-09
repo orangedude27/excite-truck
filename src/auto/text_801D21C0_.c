@@ -32,7 +32,7 @@ __declspec(section ".sdata") extern u8 lbl_8055AC10[];
 __declspec(section ".sdata") extern u8 lbl_8055ABF0[];
 extern void readPhobConfig(void *, void *);
 extern void loadPhobConfigByName(void *, void *);
-extern s32 fn_802C6FC0(void *, s32, s32);
+extern s32 mrModelCreateFromPath(void *, s32, s32);
 extern s32 parseHexString(void *);
 
 typedef struct UnkObj UnkObj;
@@ -686,7 +686,7 @@ extern "C" void readSpawnObject(void *spawnCfgArg, void *sceneObjArg) {
         else
             readPhobConfig(self + 8, sceneObjArg);
         *(int *)(self + sEffectId) = obj->getConfigInt((const char *)(nameBase + 0x7C), -1);
-        *(int *)(self + sEffectHandle) = fn_802C6FC0(obj->getConfig((const char *)lbl_8055ABE8) /* "model" */, 0, 0);
+        *(int *)(self + sEffectHandle) = mrModelCreateFromPath(obj->getConfig((const char *)lbl_8055ABE8) /* "model" */, 0, 0);
         *(int *)(self + sChunkCount) = 0;
         zero = 0.0f;
         offsetDefaultPtr = &offsetDefault;

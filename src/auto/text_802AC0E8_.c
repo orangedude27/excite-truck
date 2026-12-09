@@ -223,7 +223,7 @@ int fn_802AC4A8(const char *name, int table)
     extern int parseTextJustify(const char *, int);
     extern int fn_802AC2B4(void **, int, float *);
     extern void *fn_802AC0E8(void *, const char *, int);
-    extern void *fn_802C6FC0(int, int, int);
+    extern void *mrModelCreateFromPath(int, int, int);
     extern void *loadFontTexture(const char *);
     extern void Abend_Log(const char *, ...);
     extern void Abend_Panic(const char *, ...);
@@ -313,7 +313,7 @@ copied:
             ent = fn_802AC0E8((void *)table, (char *)model, 4);
             if (ent != 0)
                 model = ((int *)ent)[2];
-            rec->ptr = fn_802C6FC0(model, 0, 0);
+            rec->ptr = mrModelCreateFromPath(model, 0, 0);
             rec->w[0].f = ((FltDefFn)(*(void ***)e)[10])(e, lbl_8055CCE8, lbl_80564AB4);
             def3.x = zero;
             def3.y = zero;

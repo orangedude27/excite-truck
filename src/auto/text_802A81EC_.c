@@ -23,7 +23,7 @@ extern f32 lbl_80564944, lbl_80564948, lbl_80564950;
 extern void *getQuietValueFile(void *);
 extern void *operatorNew(int, void *);
 extern int boundedSprintf(char *, int, const char *, ...);
-extern int fn_802C6FC0(int, int, int);
+extern int mrModelCreateFromPath(int, int, int);
 extern void fn_801E9DC4(void *);
 extern void fn_801E9E30(void *, void *);
 extern int Abend_Log(const char *, ...);
@@ -105,7 +105,7 @@ extern "C" void fn_802A81F0(void) {
                 for (i = 0; i < *(int *)(entry + 0x30); i++) {
                     boundedSprintf(name, 0x40, lbl_8055CC40, i);
                     if (obj->has(name)) {
-                        j = fn_802C6FC0((int)obj->get(name), 0, 0);
+                        j = mrModelCreateFromPath((int)obj->get(name), 0, 0);
                         k = *(int *)(entry + 0x2c);
                         *(int *)(entry + 0x2c) = k + 1;
                         (*(int **)(entry + 0x28))[k] = j;

@@ -92,7 +92,7 @@ __declspec(section ".sdata") extern char lbl_8055B398[];
 __declspec(section ".sdata") extern char lbl_8055B3A0[];
 extern u8 lbl_8033B588[];
 extern const float lbl_80562FF0;
-extern "C" void *fn_802C6FC0(void *, int, int);
+extern "C" void *mrModelCreateFromPath(void *, int, int);
 extern "C" void *DrawList_getGlobalDrawDirection(void);
 extern "C" void fn_8029798C(void *, void *, u32, f32, f32);
 extern "C" void fn_80297988(void *);
@@ -2859,7 +2859,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
     fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)fn_801FBD0C : (void *)fn_801FBD04);
-    *(void **)obj = (void *)fn_802C6FC0(self + 0x61, 0, 0);
+    *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
     for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
     obj[0x41] = (u8)((flags >> 9) & 1);
     *(void **)(obj + 0x34) = r29;
@@ -2907,7 +2907,7 @@ needZero:
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
     fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)fn_801FBD0C : (void *)fn_801FBD04);
-    *(void **)obj = (void *)fn_802C6FC0(self + 0x61, 0, 0);
+    *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
     for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
     obj[0x41] = (u8)((flags >> 9) & 1);
     *(s32 *)(obj + 0x34) = 0;
@@ -2965,7 +2965,7 @@ branchB:
             fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)fn_801FBD0C : (void *)fn_801FBD04);
             *(void **)(obj + 0x40) = fp;
             if (*(s32 *)(self + 0x78) != 0) {
-                *(void **)(obj + 0x44) = (void *)fn_802C6FC0((void *)0, 0, 0);
+                *(void **)(obj + 0x44) = (void *)mrModelCreateFromPath((void *)0, 0, 0);
                 *(f32 *)(obj + 0x48) = *(f32 *)(self + 0x7c);
                 *(f32 *)(obj + 0x4c) = *(f32 *)(self + 0x80);
             }

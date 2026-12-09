@@ -1433,7 +1433,7 @@ extern void mrModelNoopGroupHook(void);
 #define mrModelCreateInstance fn_802C6DC4
 
 /* Loads a MODL model resource by path and creates a model instance, warning when called during an active scene render pass. */
-void fn_802C6FC0(void *modelPath, int variantIdx, int createFlags) {
+void mrModelCreateFromPath(void *modelPath, int variantIdx, int createFlags) {
     if (DrawList_isOutsideScene() == 0) {
         Abend_warn(sModelLoadInSceneFmt, modelPath);
     }

@@ -33,7 +33,7 @@ extern void fn_802CDDC8(void *, s32);
 extern void Abend_Panic(const char *, ...);
 extern void initWorldGridWaterFallback(void);
 extern void fn_802AEAA8(void);
-extern s32 fn_802C6FC0(void *, s32, s32);
+extern s32 mrModelCreateFromPath(void *, s32, s32);
 extern s32 lbl_802F9A08[];
 extern s32 lbl_804885E8[];
 extern f32 lbl_80562E68;
@@ -625,7 +625,7 @@ common:
     gEBDefaultValue = lbl_80562E6C;
     archivePath = strings + 0x194;
     if (fn_8012C33C(archivePath) != 0) {
-        handle = fn_802C6FC0(archivePath, 0, 0);
+        handle = mrModelCreateFromPath(archivePath, 0, 0);
         gParamHandle = handle;
         valueOut = 0;
         if (((s32 (*)(s32, void *, f32 **))findMRJTItemValue)(handle, strings + 0x1A0, &valueOut) != 0)
@@ -633,7 +633,7 @@ common:
     } else {
         gParamHandle = -1;
     }
-    gSoundHandle = fn_802C6FC0(strings + 0x1B0, 0, 0);
+    gSoundHandle = mrModelCreateFromPath(strings + 0x1B0, 0, 0);
     return gEBContext != 0;
 
 #undef gSoundHandle

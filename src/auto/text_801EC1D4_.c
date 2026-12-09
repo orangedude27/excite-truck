@@ -1253,7 +1253,7 @@ extern int fn_802002D4(int, int, int);
 extern int createXrayContext(int);
 extern float PSVECMag(void *);
 extern char *strchr(const char *, int);
-extern int fn_802C6FC0(void *, int, int);
+extern int mrModelCreateFromPath(void *, int, int);
 extern int parseHexString(void);
 extern int operatorNew(int, void *);
 #pragma cplusplus on
@@ -1348,7 +1348,7 @@ loop16:
         boundedSprintf(buf10, 0x10, lbl_8055B030, j2);
         boundedSprintf(bufA0, 0x40, base + 0xD8, arg1, have, j2 + 1);
         if (p3_6->mC(buf10) != 0 && fn_8012C33C(bufA0) != 0) {
-            *(void **)((char *)node + 0x400) = (void *)fn_802C6FC0(bufA0, 0, (int)arg4);
+            *(void **)((char *)node + 0x400) = (void *)mrModelCreateFromPath(bufA0, 0, (int)arg4);
             *(float *)((char *)node + 0x404) = p3_6->m24(buf10);
             j2++;
             node = (char *)node + 8;
@@ -1379,7 +1379,7 @@ loop16:
         k3 = 0;
         while (j3 < *(int *)((char *)arg0 + 0x148)) {
             boundedSprintf(buf60, 0x40, base + 0xE8, (int)buf120, j3);
-            *(void **)((char *)node3 + 0x44) = (void *)fn_802C6FC0(buf60, idx, (int)arg4);
+            *(void **)((char *)node3 + 0x44) = (void *)mrModelCreateFromPath(buf60, idx, (int)arg4);
             v3 = 0;
             *(void **)((char *)node3 + 0x84) = *(void **)((char *)node3 + 0x44);
             if (fn_801E320C(*(int *)((char *)node3 + 0x44), (int)lbl_8055B058) != 0 || fn_801E320C(*(int *)((char *)node3 + 0x44), (int)lbl_8055B060) != 0) v3 = 1;
@@ -1391,7 +1391,7 @@ loop16:
             k3 += 8;
         }
         h = *(int *)((char *)arg0 + 0x48);
-        *(void **)((char *)arg0 + 0x178) = (void *)fn_802C6FC0(buf20, idx, (int)arg4);
+        *(void **)((char *)arg0 + 0x178) = (void *)mrModelCreateFromPath(buf20, idx, (int)arg4);
     }
     *(int *)((char *)arg0 + 0x17C) = createModelHandle(*(int *)((char *)arg0 + 0x178), lbl_8055B068, -1);
     *(int *)((char *)arg0 + 0x180) = createModelHandle(*(int *)((char *)arg0 + 0x178), base + 0xF4, -1);
@@ -1495,7 +1495,7 @@ extern "C" void initVehicleWheels(void *car, void *vehicle) {
 extern void boundedSprintf(void *, int, const char *, ...);
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
-extern int fn_802C6FC0(void *, int, int);
+extern int mrModelCreateFromPath(void *, int, int);
 extern int parseHexString(void);
 extern char lbl_8033A060[];
 extern char lbl_8055B080;
@@ -1510,7 +1510,7 @@ extern char lbl_8055B080;
   obj=resource->m8(&lbl_8055B080);
   objId=obj->m14(base+0x194);
   boundedSprintf(nameBuf,0x100,base+0x188,arg2,objId);
-  *(int *)((char *)arg0+0x488)=fn_802C6FC0(nameBuf,0,arg3);
+  *(int *)((char *)arg0+0x488)=mrModelCreateFromPath(nameBuf,0,arg3);
   *(int *)((char *)arg0+0x48C)=obj->m1C(base+0x1A0);
   *(int *)((char *)arg0+0x490)=obj->m1C(base+0x1AC);
   *(int *)((char *)arg0+0x494)=obj->m1C(base+0x1B8);

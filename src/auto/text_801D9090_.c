@@ -263,7 +263,7 @@ extern "C" void initTerrainMorphData(void) {
     extern void releaseValueFile(void *);   // release a DTB value table again
     extern void buildMorphGroupList(void **head, void *table, const char *name, void *regionTable);
     extern void fn_801D9654(void *head, void *table, void *name, int);
-    extern int fn_802C6FC0(void *name, int, int); // mrmodel: load a model
+    extern int mrModelCreateFromPath(void *name, int, int); // mrmodel: load a model
     register char *base = wlDataNames;
     void *morphRegionTable; // "mregion.val": the morph region table
     void *morphGroupTable;  // "mmorph.val": the morph group table
@@ -288,7 +288,7 @@ extern "C" void initTerrainMorphData(void) {
         }
         releaseValueFile(morphRegionTable);
     }
-    wlMapModel = fn_802C6FC0(base + nameWlMapMod, 0, 0);
+    wlMapModel = mrModelCreateFromPath(base + nameWlMapMod, 0, 0);
     morphUpdateFrozen = 0;
 }
 #pragma cplusplus reset
@@ -416,7 +416,7 @@ struct Node1D94DC {
 
 #pragma cplusplus on
 extern "C" void boundedSprintf(char *, int, const char *, ...);
-extern "C" int fn_802C6FC0(int, int, int);
+extern "C" int mrModelCreateFromPath(int, int, int);
 extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char *name) {
     struct DtbItem {
         virtual const char *getName();
@@ -485,7 +485,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
                 while (i < limit) {
                     boundedSprintf(valueName, 0x20, &lbl_8055AD88, i);
                     result = (int)item->getString(valueName);
-                    value = (void *)fn_802C6FC0(result, 0, 0);
+                    value = (void *)mrModelCreateFromPath(result, 0, 0);
                     slot = node->valueCount;
                     ++i;
                     array = node->values;

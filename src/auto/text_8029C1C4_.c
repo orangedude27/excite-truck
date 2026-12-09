@@ -262,7 +262,7 @@ extern "C" void loadWaterConfig(void) {
     extern char lbl_80349560[];   /* water string pool: +0x18 "amplitude", +0x70 "flat_water", +0x7C "flatwtr.mod" */
     extern int lbl_8055CAAC;      /* "period" */
     extern int fn_8012C33C(void *);
-    extern int fn_802C6FC0(void *, int, int);
+    extern int mrModelCreateFromPath(void *, int, int);
     extern void **fn_802AE414(void *);
     extern void fn_802C8230(float), fn_802C8234(float);
     struct WaterInterface {
@@ -280,7 +280,7 @@ extern "C" void loadWaterConfig(void) {
     char *resourcePath = base + 0x7C;   /* "flatwtr.mod" */
     int result;
     void *obj;
-    if (fn_8012C33C(resourcePath)) result = fn_802C6FC0(resourcePath, 0, 0); else result = -1;
+    if (fn_8012C33C(resourcePath)) result = mrModelCreateFromPath(resourcePath, 0, 0); else result = -1;
     waterModelHandle = result;
     obj = fn_802AE414(ifaceName);
     if (obj) {

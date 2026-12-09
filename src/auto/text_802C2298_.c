@@ -13,7 +13,7 @@ extern float lbl_80564E94;
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern void boundedSprintf(void *, int, void *, ...);
-extern int fn_802C6FC0(int, int, int);
+extern int mrModelCreateFromPath(int, int, int);
 extern float randFloatInRange(int, float, float);
 #pragma scheduling 603
 #pragma cplusplus on
@@ -60,7 +60,7 @@ extern "C" void fn_802C2298(void) {
             temp_r5 = *(int *)((char *)lbl_804C109C + 4);
             *(int *)((char *)lbl_804C109C + 4) = temp_r5 + 1;
             record = (struct BoatModel *)((char *)*(void **)lbl_804C109C + temp_r5 * 0x14);
-            record->modelId = fn_802C6FC0(
+            record->modelId = mrModelCreateFromPath(
                 (int)((Entry *)entry)->create((void *)&lbl_8055CFE0, temp_r5, *(void **)lbl_804C109C),
                 0, 0);
             const Vec3 &values = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);

@@ -200,7 +200,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801E2FAC(long self, long shouldDe
 
 extern void *fn_8012A2D8(void *);
 extern s32 fn_8012C33C(char *);
-extern s32 fn_802C6FC0(char *, s32, s32);
+extern s32 mrModelCreateFromPath(char *, s32, s32);
 extern void Abend_Log(const char *, ...);
 extern char lbl_803398E4[];
 #pragma scheduling invalid_target
@@ -270,11 +270,11 @@ extern char lbl_803398E4[];
       {
         if (variant >= 0)
         {
-          handle[0] = fn_802C6FC0(path, variant, 0);
+          handle[0] = mrModelCreateFromPath(path, variant, 0);
         }
         else
         {
-          handle[0] = fn_802C6FC0(path, 0, 0);
+          handle[0] = mrModelCreateFromPath(path, 0, 0);
         }
       }
       else
