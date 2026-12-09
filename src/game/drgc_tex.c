@@ -199,7 +199,7 @@ enum DrTexMap {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* Does this drgc texture format carry an alpha channel?  1 = yes: fn_802D7780
+/* Does this drgc texture format carry an alpha channel?  1 = yes: drApplyTexDescState
  * then sets the 0x100 bit of the texture's draw-state word (+0xE0), which is
  * what makes the texture stage take TEV alpha from the texture (GX_CA_TEXA in
  * the TEV pipeline builder fn_802D2684).  Paletted formats count as alpha
@@ -236,7 +236,7 @@ int fn_802D76DC(int texFormat) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_802D7780(const void *arg0, const void *arg1)
+void drApplyTexDescState(const void *arg0, const void *arg1)
 {
   u32 wrap = *((u32 *) (((u8 *) arg1) + 0x10));
   u32 t = (wrap >> 1) & 1;
@@ -432,7 +432,7 @@ void *drCreatePaletteTexture(void *arg0, void *arg1)
   }
   GXInitTexObjCI(((char *) texture) + 0x78, *((void **) (texData + 4)), (unsigned short) __repair_width_1, (unsigned short) height, fmt, 1 & 0xFFFFFFFF, 1, 0, 1);
   GXInvalidateTexAll();
-  fn_802D7780(texture, obj);
+  drApplyTexDescState(texture, obj);
   return texture;
 }
 #pragma pop
@@ -545,7 +545,7 @@ void *drCreateColorTexture(void *arg0, void *arg1)
     GXInitTexObjLOD((char *) (((unsigned int) texture) + 0x24), 5, 1, lbl_80565018, (float) ((*((int *) (((char *) obj) + 0x20))) - 1), lbl_8056501C, 1, 1, 0);
   }
   GXInvalidateTexAll();
-  fn_802D7780(texture, obj);
+  drApplyTexDescState(texture, obj);
   return texture;
 }
 
@@ -675,7 +675,7 @@ void *drCreateLinearTexture(void *arg0, void *arg1)
     GXInitTexObjLOD((char *) (((u32) texture) + 0x24), 5, 1, lbl_80565018, (float) (height - 1), lbl_8056501C, 1, 1, 0);
   }
   GXInvalidateTexAll();
-  fn_802D7780(texture, obj);
+  drApplyTexDescState(texture, obj);
   return texture;
 }
 #pragma pop
@@ -835,7 +835,7 @@ copied_name:
                         (float)(*(int *)((char *)arg0 + 0x20) - 1), lbl_8056501C, 1, 1, 0);
     }
     GXInvalidateTexAll();
-    fn_802D7780(texture, arg0);
+    drApplyTexDescState(texture, arg0);
     return texture;
 }
 /* Free the drgc texture-cache pool (an array of 0x1C2 DrTexRecord slots of
@@ -1325,7 +1325,7 @@ void *drCreateCmprI4Texture(void *arg0, void *arg1)
       GXInitTexObjLOD((char *) (((u32) obj) + 0x78), 5, 1, lbl_80565018, conv, lbl_8056501C, 0, 1, 0);
     }
   }
-  fn_802D7780(obj, arg0);
+  drApplyTexDescState(obj, arg0);
   return obj;
 }
 #pragma pop
