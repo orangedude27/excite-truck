@@ -131,7 +131,7 @@ int fn_8024C550(void) {
     fn_8024C464();
     return 0;
 }
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Selects a memory-card slot for use. If the slot is empty, shows the name-entry flow and creates/saves a new slot entry; otherwise selects the existing slot. */
 int fn_8024C578(int slot) {
     int result;
