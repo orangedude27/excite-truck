@@ -2716,36 +2716,39 @@ extern "C" volatile long long fn_8015B0A4(Unk801577F0 *arg0)
 }
 #pragma scheduling on
 /* Resets per-entry state for this object and clears its aggregate/tail fields. */
-extern "C" void RingTracker_reset(Unk801577F0* arg0) {
+extern "C" void RingTracker_reset(Unk801577F0* tracker) {
+    /* Reset the ring tracker: zero each record's three counters and value field,
+       clear the aggregate/tail progress fields, run the per-object reset hook
+       (v31), then set the stop flag and clear the trailing counters. */
     f32 zero = 0.0f;
-    s32 i = 0;
-    s32 offset = 0;
-    s32 value = 0;
-    for (; i < arg0->mCount; ++i) {
-        u8* base = (u8*)arg0->mData;
-        *(s32*)(base + offset) = value;
-        s32* p = (s32*)arg0->mData;
-        *(s32*)((u8*)p + offset + 4) = value;
-        p = (s32*)arg0->mData;
-        *(s32*)((u8*)p + offset + 8) = value;
-        p = (s32*)arg0->mData;
-        *(f32*)((u8*)p + offset + 0xC) = zero;
-        offset += 0x38;
+    s32 recordIndex = 0;
+    s32 recordOffset = 0;
+    s32 zeroCount = 0;
+    for (; recordIndex < tracker->mCount; ++recordIndex) {
+        u8* base = (u8*)tracker->mData;
+        *(s32*)(base + recordOffset) = zeroCount;
+        s32* p = (s32*)tracker->mData;
+        *(s32*)((u8*)p + recordOffset + 4) = zeroCount;
+        p = (s32*)tracker->mData;
+        *(s32*)((u8*)p + recordOffset + 8) = zeroCount;
+        p = (s32*)tracker->mData;
+        *(f32*)((u8*)p + recordOffset + 0xC) = zero;
+        recordOffset += 0x38;
     }
-    f32 b;
-    f32 a;
-    a = 0.0f;
-    b = 1.0f;
-    *(s32*)((u8*)arg0 + 0x264) = 0;
-    *(s32*)((u8*)arg0 + 0x260) = 0;
-    *(f32*)((u8*)arg0 + 0x254) = a;
-    *(f32*)((u8*)arg0 + 0x25C) = b;
-    arg0->v31();
-    f32 tail = 0.0f;
-    *(u8*)((u8*)arg0 + 0x26C) = 1;
-    *(f32*)((u8*)arg0 + 0x270) = tail;
-    *(s32*)((u8*)arg0 + 0x274) = 0;
-    *(s32*)((u8*)arg0 + 0x278) = 0;
+    f32 oneValue;
+    f32 zeroValue;
+    zeroValue = 0.0f;
+    oneValue = 1.0f;
+    *(s32*)((u8*)tracker + 0x264) = 0;
+    *(s32*)((u8*)tracker + 0x260) = 0;
+    *(f32*)((u8*)tracker + 0x254) = zeroValue;
+    *(f32*)((u8*)tracker + 0x25C) = oneValue;
+    tracker->v31();
+    f32 zeroFlag = 0.0f;
+    *(u8*)((u8*)tracker + 0x26C) = 1;
+    *(f32*)((u8*)tracker + 0x270) = zeroFlag;
+    *(s32*)((u8*)tracker + 0x274) = 0;
+    *(s32*)((u8*)tracker + 0x278) = 0;
 }
 extern "C" void fn_8015B228(void *self, s32 arg1, s32 event) {
     /* On event 6, set the flag byte at +0x26C. */
