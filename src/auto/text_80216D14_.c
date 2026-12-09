@@ -212,7 +212,7 @@ extern void releaseImageArt(void *);
 extern void fn_80128668(void *);
 
 #pragma cplusplus on
-extern "C" void *destroyUiGroup(void *container, int shouldFree) {
+/* Destroy a UI group/window: virtual-delete its child object slots, free its canvas, stamp and resources, then optionally free the block itself. */ extern "C" void *destroyUiGroup(void *container, int shouldFree) {
     class Obj {
     public:
         virtual void v0(int);
