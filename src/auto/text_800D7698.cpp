@@ -3261,7 +3261,7 @@ extern "C" void fn_800DAFC4(void* arg0, u32 arg1) {
         node = *(void**)node;
         if (arg1 != 0) {
             if (current == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23D, zzLblF1D8);
             if (*(u32*)((char*)current + 8) != arg1)
                 continue;
         }
