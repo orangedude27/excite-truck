@@ -1242,13 +1242,14 @@ extern "C" s32 fn_800A5AE4(void *arg0, void *arg1)
 #define VF_VOL_CLUSTER_COUNT(v) (*(u32 *)((u8 *)(v) + 0x34)) /* clusters the volume holds */
 #define VF_FAT_FIRST_CLUSTER    2                            /* first cluster a file may hold */
 
-/* VFiPFFSInfo_ReadFreeClusters: take a FAT32 volume's free-cluster counts out of
- * the FSInfo sector the mount (VFiPFMountVolume) has just read into `fsInfo`.
+/* VFiPFFSInfo_ReadFreeClusters: take a FAT32 volume's free-cluster counts (sector
+ * offsets 0x1E8 freeClusters and 0x1EC nextFree) out of the FSInfo sector the
+ * mount (VFiPFMountVolume) has just read into `fsInfo`.
  *
  * All three signatures of the sector have to be there.  Even then the two
  * counts stay -1 - the "unknown" the mount starts from - unless they are
  * cluster numbers the volume's heap can hold, 2 .. clusters + 1; a sector that
- * is not an FSInfo one simply leaves them unknown.  Always answers 0.
+ * is not an FSInfo one simply leaves them unknown.  Always returns 0.
  */
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *volume, void *fsInfo, u32 *outFreeClusters, u32 *outNextFree) {
     u32 sig1, sig2, trailer;      /* the sector's three signatures, host order */
