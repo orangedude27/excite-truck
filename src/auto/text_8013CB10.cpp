@@ -2893,7 +2893,7 @@ extern "C" ZoneState28 fn_80142118(ZoneState28);
 extern "C" s32 fn_80142154(void *);
 extern "C" void fn_80142650(void *);
 extern "C" s32 fn_801427DC(void *, s32);
-extern "C" s32 fn_80142870(void *, void *);
+extern "C" s32 getTimeBonusScore(void *, void *);
 extern "C" void fn_80142B60(void *);
 extern "C" void fn_80142B78(void *, f32);
 extern "C" s32 fn_80142B94(s32, s32, s32);
@@ -2981,7 +2981,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 break;
                             }
                             case 2: {
-                                if (*(s32 *)(e + 0xE8) == *(s32 *)(e + 0x100) && fn_80142870(self, e) == fn_801427DC(self, *(s32 *)(self + 0x68))) {
+                                if (*(s32 *)(e + 0xE8) == *(s32 *)(e + 0x100) && getTimeBonusScore(self, e) == fn_801427DC(self, *(s32 *)(self + 0x68))) {
                                     *(s32 *)(e + 0x100) = *(s32 *)(e + 0x100) + 1;
                                 } else {
                                     if (*(s32 *)(e + 0x100) > 0)
@@ -3606,7 +3606,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
   return (s32) out;
 }
 #pragma pop
-extern "C" s32 fn_80142870(void *zone, void *entry) {
+extern "C" s32 getTimeBonusScore(void *zone, void *entry) {
     /* Item entry (the ZoneMaster+0xB8 record) time-bonus check: the "Time-Bonus X"
      * multiplier keeps its value for bonusFreeze seconds after the entry's game-time
      * stamp at +0x84, then fades linearly to 0 over bonusFadeout seconds.  While any
