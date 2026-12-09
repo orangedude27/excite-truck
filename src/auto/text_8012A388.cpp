@@ -23,7 +23,7 @@ struct ResEntry {
     /* 0x34 */ u32 flags;   /* RES_ENTRY_* bits */
     /* 0x38 */ s32 useCount; /* references taken by ResourceGet, dropped by fn_8012BC50 */
     /* 0x3C */ u8 *header;  /* 0x80-byte block header ('MGI!' at +4); payload is +8 */
-    /* 0x40 */ void *object; /* the allocation fn_80128660 frees */
+    /* 0x40 */ void *object; /* the allocation freePhysBlock frees */
 };
 
 /* One resource manager ("resource set") in the global list gResourceSetList: the
@@ -80,7 +80,7 @@ struct Fn8012AFE0Ent { u8 pad[0x34]; u32 flags; u8 pad2[0xC]; };
 struct ResBlockHeader { s32 words[13]; };
 extern "C" const char lbl_8032ADF4[];
 extern "C" const char sExtractedResNotFreedMsg[];
-extern "C" void fn_80128660(s32);
+extern "C" void freePhysBlock(s32);
 extern "C" s32 StreamRead(s32, s32, void *);
 extern "C" s32 KERNEL_GetTimeMs(void);
 extern "C" void fn_8002B0D8(char *);
@@ -844,7 +844,7 @@ done2:
                         *(u32 *)(e + 0x34) = fl & ~0xF;
                     }
                     if (*(s32 *)(node + 0x64) != 0) releaseResource(*(void **)(node + 0x64));
-                    if (*(s32 *)(node + 0xA0) != 0) fn_80128660(*(s32 *)(node + 0xA0));
+                    if (*(s32 *)(node + 0xA0) != 0) freePhysBlock(*(s32 *)(node + 0xA0));
                     node[0xAC] = 0;
                 }
                 fn_80128668(node);
@@ -1113,7 +1113,7 @@ static inline s32 LoadEntryDataBody(struct ResManager *manager, s32 entryIndex) 
             }
             flags = entry->flags;
             if (!(flags & RES_ENTRY_LOADED)) {
-                fn_80128660((s32)object); /* nothing loaded: give the allocation back */
+                freePhysBlock((s32)object); /* nothing loaded: give the allocation back */
             }
         }
     }
@@ -1298,7 +1298,7 @@ extern "C" void freeResourceSetNode(s32 listHead, void *node) {
             releaseResource(*(void **)((u8 *)node + 0x64));
         }
         if (*(s32 *)((u8 *)node + 0xA0) != 0) {
-            fn_80128660(*(s32 *)((u8 *)node + 0xA0));
+            freePhysBlock(*(s32 *)((u8 *)node + 0xA0));
         }
         *(u8 *)((u8 *)node + 0xAC) = 0;
     }
@@ -1346,7 +1346,7 @@ extern "C" s32 fn_8012BC50(void *ownerPtr, void *onRelease, s32 releaseArg) {
         }
         if (*(u32 *)(controlBlock + 0x34) & 4) {
             register Struct8012BC50 *releaseState = (Struct8012BC50 *)controlBlock;
-            fn_80128660(releaseState->field_40);
+            freePhysBlock(releaseState->field_40);
             releaseState->f1 = 0;
             releaseState->field_40 = 0;
             releaseState->field_3c = 0;
@@ -1692,7 +1692,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
         if (*(s32 *)(self + 0x68) != 0)
             releaseResource((void *)*(s32 *)(self + 0x68));
         if (*(s32 *)(self + 0xA4) != 0)
-            fn_80128660(*(s32 *)(self + 0xA4));
+            freePhysBlock(*(s32 *)(self + 0xA4));
         *(u8 *)(self + 0xB0) = 0;
         break;
     }
@@ -1719,7 +1719,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
         if (*(s32 *)(self + 0x68) != 0)
             releaseResource((void *)*(s32 *)(self + 0x68));
         if (*(s32 *)(self + 0xA4) != 0)
-            fn_80128660(*(s32 *)(self + 0xA4));
+            freePhysBlock(*(s32 *)(self + 0xA4));
         *(u8 *)(self + 0xB0) = 0;
         break;
     }
@@ -2021,7 +2021,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
             releaseResource((void *)*(s32 *)(self + 0x68));
         }
         if (*(s32 *)(self + 0xA4) != 0) {
-            fn_80128660(*(s32 *)(self + 0xA4));
+            freePhysBlock(*(s32 *)(self + 0xA4));
         }
         *(u8 *)(self + 0xB0) = 0;
         break;
@@ -2040,7 +2040,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
             releaseResource((void *)*(s32 *)(self + 0x68));
         }
         if (*(s32 *)(self + 0xA4) != 0) {
-            fn_80128660(*(s32 *)(self + 0xA4));
+            freePhysBlock(*(s32 *)(self + 0xA4));
         }
         *(u8 *)(self + 0xB0) = 0;
         *(s32 *)(self + 0xB8) = 1;
@@ -2173,7 +2173,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         if (object[0x68 / 4] != 0)
             releaseResource((void *)object[0x68 / 4]);
         if (object[0xA4 / 4] != 0)
-            fn_80128660(object[0xA4 / 4]);
+            freePhysBlock(object[0xA4 / 4]);
         *(u8 *)(self + 0xB0) = 0;
         break;
     case 3:
@@ -2197,7 +2197,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         if (object[0x68 / 4] != 0)
             releaseResource((void *)object[0x68 / 4]);
         if (object[0xA4 / 4] != 0)
-            fn_80128660(object[0xA4 / 4]);
+            freePhysBlock(object[0xA4 / 4]);
         *(u8 *)(self + 0xB0) = 0;
         break;
     }
@@ -2290,7 +2290,7 @@ extern "C" void fn_8012D8A8(s32 arg0) {
     if (arg0 != 0) {
         fn_8012D40C(arg0);
         fn_8012D1A8(arg0);
-        fn_80128660(*(s32 *)((char *)arg0 + 0xC8));
+        freePhysBlock(*(s32 *)((char *)arg0 + 0xC8));
         *(s32 *)((char *)arg0 + 0xB8) = 0;
         fn_8012CB44((void *)(arg0 + 4), -1);
         fn_8012CA40((void *)arg0);
@@ -2505,7 +2505,7 @@ extern "C" s32 fn_8012DCC0(s32 object, s32 deleteFlag) {
 }
 
 extern "C" void removeBgObject(void *);
-extern "C" void fn_80128660(s32);
+extern "C" void freePhysBlock(s32);
 extern "C" void fn_80128670(s32);
 extern "C" void fn_8012C90C(void *);
 extern "C" void fn_8012C958(void *);
@@ -3741,7 +3741,7 @@ extern "C" void *fn_8012CB44(void *resourceSet, s32 shouldFree) {
             base = *(void **)((char *)resourceSet + 0x64);
             if (base != 0) releaseResource(base);
             base = *(void **)((char *)resourceSet + 0xA0);
-            if (base != 0) fn_80128660((s32)base);
+            if (base != 0) freePhysBlock((s32)base);
             *(u8 *)((char *)resourceSet + 0xAC) = 0;
         }
         if (shouldFree > 0) fn_80128668(resourceSet);
