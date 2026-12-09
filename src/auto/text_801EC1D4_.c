@@ -1454,6 +1454,10 @@ long createWheelObject(void *, long, long);
  * the rear axle's two out of "Rear", allocate a wheel of that class for this car,
  * and the wheel's tire radius goes to the vehicle's radius array at +0x10C. */
 extern "C" void initVehicleWheels(void *car, void *vehicle) {
+    /* Attaches a wheel to each of a car's four wheel slots (+0x4D4): the front axle's
+     * two wheels read their "wheel_class" out of the car's "Front" parameter group and
+     * the rear axle's two out of "Rear", allocate a wheel of that class for this car,
+     * and the wheel's tire radius goes to the vehicle's radius array at +0x10C. */
     /* A car's parameter record: virtual 0 picks a named group ("Front"/"Rear"),
      * virtual 3 reads a key ("wheel_class") out of that group. */
     class ParamNode {
@@ -1463,37 +1467,37 @@ extern "C" void initVehicleWheels(void *car, void *vehicle) {
         virtual void *m2(void *);
         virtual void *getKey(void *);
     };
-    char *wheelSlot;
-    char *radiusOut;
-    long i;
-    long frontAxle;
-    ParamNode *params;
+    char *carIter;
+    char *radiusIter;
+    long wheelIndex;
+    long isFrontAxle;
+    ParamNode *paramSet;
     ParamNode *wheelClass;
-    radiusOut = (char *)vehicle;
-    wheelSlot = (char *)car;
-    i = 0;
+    radiusIter = (char *)vehicle;
+    carIter = (char *)car;
+    wheelIndex = 0;
     do {
-        frontAxle = 0;
-        if (i == 0) goto front;
-        if (i != 1) goto checked;
+        isFrontAxle = 0;
+        if (wheelIndex == 0) goto front;
+        if (wheelIndex != 1) goto checked;
     front:
-        frontAxle = 1;
+        isFrontAxle = 1;
     checked:
-        if (frontAxle) {
-            params = (ParamNode *)CAR_PARAM_SET(car);
-            wheelClass = (ParamNode *)params->getGroup(CAR_GROUP_FRONT);
+        if (isFrontAxle) {
+            paramSet = (ParamNode *)CAR_PARAM_SET(car);
+            wheelClass = (ParamNode *)paramSet->getGroup(CAR_GROUP_FRONT);
             wheelClass = (ParamNode *)wheelClass->getKey(CAR_WHEEL_CLASS_KEY);
         } else {
-            params = (ParamNode *)CAR_PARAM_SET(car);
-            wheelClass = (ParamNode *)params->getGroup(CAR_GROUP_REAR);
+            paramSet = (ParamNode *)CAR_PARAM_SET(car);
+            wheelClass = (ParamNode *)paramSet->getGroup(CAR_GROUP_REAR);
             wheelClass = (ParamNode *)wheelClass->getKey(CAR_WHEEL_CLASS_KEY);
         }
-        *(long *)(wheelSlot + 0x4D4) = createWheelObject(wheelClass, *(long *)((char *)car + 0x40), i);
-        *(float *)(radiusOut + 0x10C) = GetWheelTireRadius(*(long *)(wheelSlot + 0x4D4));
-        i++;
-        wheelSlot += 4;
-        radiusOut += 4;
-    } while (i < 4);
+        *(long *)(carIter + 0x4D4) = createWheelObject(wheelClass, *(long *)((char *)car + 0x40), wheelIndex);
+        *(float *)(radiusIter + 0x10C) = GetWheelTireRadius(*(long *)(carIter + 0x4D4));
+        wheelIndex++;
+        carIter += 4;
+        radiusIter += 4;
+    } while (wheelIndex < 4);
 }
 #pragma cplusplus reset
 extern void boundedSprintf(void *, int, const char *, ...);
