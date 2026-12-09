@@ -28,7 +28,7 @@ extern void *lbl_803577E0[];
 extern u8 lbl_802FCBEC[], lbl_802FCBF8[], lbl_802FCBC8[];
 extern s32 fn_802C9A58(void);
 /* The race HUD ("RaceOverlay"): one object per screen, registered by
- * initLapInfoHud and cleared by fn_80014664. Its +0x50 is the "raceovr.val"
+ * initLapInfoHud and cleared by destroyRaceOverlay. Its +0x50 is the "raceovr.val"
  * layout (createSaveObject) whose elements the lap readout looks up by name. */
 #define sRaceOverlays lbl_803577E0       /* RaceOverlay *, indexed by screen */
 #define MSG_LAP_BODY_0 lbl_802FCBEC      /* "lap_body_0" */
@@ -407,7 +407,7 @@ extern void fn_80128668(void *);
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void *fn_80014664(void *object, s32 deleting) {
+extern "C" void *destroyRaceOverlay(void *object, s32 deleting) {
     /* Destructor/cleanup for the object with vtable lbl_802FCE18. */
     class Obj {
     public:
