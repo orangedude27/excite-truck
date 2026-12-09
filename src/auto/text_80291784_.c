@@ -437,8 +437,8 @@ extern void *getQuietValueFile(int *);
 extern void releaseValueFile(void *);
 extern int fn_802917C0(void *, void *, void *);
 extern void fn_80291A1C(void);
-extern int lbl_80349164;
-__declspec(section ".data") extern int lbl_80349164;
+extern int kFlareValFile;
+__declspec(section ".data") extern int kFlareValFile;
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void initLensFlareSystem(void) {
@@ -458,7 +458,7 @@ extern "C" void initLensFlareSystem(void) {
     gLensFlareActive = active;
 
     if (active != 0) {
-        object = getQuietValueFile(&lbl_80349164);
+        object = getQuietValueFile(&kFlareValFile);
         if (object != 0) {
             if (((QueryObject_80292114 *)object)->f2(&gSunQueryKey) != 0) {
                 int value = ((QueryObject_80292114 *)object)->f0(&gSunQueryKey);
