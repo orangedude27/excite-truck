@@ -113,10 +113,10 @@ extern void refreshDamageCarSlots();
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Populate the 4 damage-car slots (+0x74, stride 0x18) of each 0xE0-byte record in manager
- * from the dmg_car_info table (gDamageCarInfo) and the referenced car object (getRegisteredObject),
- * then invoke refreshDamageCarSlots. */
-/* Populates each manager record's four damage-car slots (+0x74, stride 0x18) from the dmg_car_info table entry named at record+0x60, resolving active car ids through getRegisteredObject, then refreshes the slots. */ void populateDamageCarSlots(void *manager) {
+/* Populates each manager record's four damage-car slots (+0x74, stride 0x18) from the
+ * dmg_car_info table entry named at record+0x60, resolving active car ids through
+ * getRegisteredObject, then refreshes the slots. */
+void populateDamageCarSlots(void *manager) {
     register float zeroValue;
     register char *record;
     register int zeroInt;
