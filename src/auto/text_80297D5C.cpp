@@ -2054,29 +2054,30 @@ extern "C" int fn_80287B5C(int);
 extern float lbl_80564620;
 extern float lbl_805645EC;
 extern float lbl_8056461C;
-extern "C" void updateRaceEffectSlot(void* arg0, int arg1, void* arg2) {
-    /* Set or clear the slot at arg1 in the 0x38-byte entry table: when arg2 is
-     * non-null, copy its data into the slot, compute and store a scaled value and
-     * a random byte, and mark the slot active (updating the active count); when
-     * arg2 is null, clear the slot's active flag and decrement the count. */
-    int value;
-    char* item;
-    item = (char*)arg0 + arg1 * 0x38;
-    if (arg2 != 0) {
-        value = GetCarSnapshot(arg1);
-        transformPoint(item + 0x24, (char*)arg2 + 0x24, value);
-        mat33Mul(item, arg2, value);
-        float f = lbl_80564590 + randFloatBetween(lbl_80564620, lbl_805645EC);
-        float scaled = lbl_8056461C * *(float*)((char*)arg0 + arg1 * 4 + 0x1C0);
-        *(float*)(item + 0x30) = scaled * f;
-        *(unsigned char*)(item + 0x34) = (unsigned char)fn_80287B5C(0x10);
-        if (*(unsigned char*)(item + 0x35) == 0) {
-            *(unsigned char*)(item + 0x35) = 1;
-            *(int*)((char*)arg0 + 0x1E0) += 1;
+extern "C" void updateRaceEffectSlot(void* manager, int index, void* pose) {
+    /* Set or clear one 0x38-byte race-effect slot of the exhaust-torch
+     * manager: with a non-null pose, copy its transform into the slot, derive
+     * the slot's flicker-scaled size and a random texture frame, and mark the
+     * slot active (bumping the active count); with a null pose, clear the
+     * slot's active flag and decrement the count. */
+    int snapshot;
+    char* slot;
+    slot = (char*)manager + index * 0x38;
+    if (pose != 0) {
+        snapshot = GetCarSnapshot(index);
+        transformPoint(slot + 0x24, (char*)pose + 0x24, snapshot);
+        mat33Mul(slot, pose, snapshot);
+        float flicker = lbl_80564590 + randFloatBetween(lbl_80564620, lbl_805645EC);
+        float sizeScale = lbl_8056461C * *(float*)((char*)manager + index * 4 + 0x1C0);
+        *(float*)(slot + 0x30) = sizeScale * flicker;
+        *(unsigned char*)(slot + 0x34) = (unsigned char)fn_80287B5C(0x10);
+        if (*(unsigned char*)(slot + 0x35) == 0) {
+            *(unsigned char*)(slot + 0x35) = 1;
+            *(int*)((char*)manager + 0x1E0) += 1;
         }
-    } else if (*(unsigned char*)(item + 0x35) != 0) {
-        *(unsigned char*)(item + 0x35) = 0;
-        *(int*)((char*)arg0 + 0x1E0) -= 1;
+    } else if (*(unsigned char*)(slot + 0x35) != 0) {
+        *(unsigned char*)(slot + 0x35) = 0;
+        *(int*)((char*)manager + 0x1E0) -= 1;
     }
 }
 
