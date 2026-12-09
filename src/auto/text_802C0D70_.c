@@ -49,7 +49,7 @@ void updateSunDirection(int resourceId) {
      * to defaults, then normalizing and applying it. */
     extern char gSunResourceId[4];
     extern char lbl_8055CF90[4];
-    extern float lbl_804C0800[3];
+    extern float gSunDirection[3];
     extern float lbl_80564E38;
     extern float lbl_80564E3C;
     extern float lbl_80564E40;
@@ -70,20 +70,20 @@ void updateSunDirection(int resourceId) {
         if (((int (*)(int, char *, void **))findMRJTItemValue)(resourceId, lbl_8055CF90, &sp8) == 0) {
             goto default_values;
         }
-        lbl_804C0800[0] = *(float *)((char *)sp8 + 0x24);
-        lbl_804C0800[1] = *(float *)((char *)sp8 + 0x28);
-        lbl_804C0800[2] = *(float *)((char *)sp8 + 0x2C);
+        gSunDirection[0] = *(float *)((char *)sp8 + 0x24);
+        gSunDirection[1] = *(float *)((char *)sp8 + 0x28);
+        gSunDirection[2] = *(float *)((char *)sp8 + 0x2C);
         goto values_ready;
 
     default_values:
-        lbl_804C0800[0] = lbl_80564E38;
-        lbl_804C0800[1] = lbl_80564E3C;
-        lbl_804C0800[2] = lbl_80564E40;
+        gSunDirection[0] = lbl_80564E38;
+        gSunDirection[1] = lbl_80564E3C;
+        gSunDirection[2] = lbl_80564E40;
 
     values_ready:
-        vector[0] = lbl_804C0800[0] * lbl_80564E44;
-        vector[1] = lbl_804C0800[1] * lbl_80564E44;
-        vector[2] = lbl_804C0800[2] * lbl_80564E44;
+        vector[0] = gSunDirection[0] * lbl_80564E44;
+        vector[1] = gSunDirection[1] * lbl_80564E44;
+        vector[2] = gSunDirection[2] * lbl_80564E44;
         PSVECNormalize(vector, vector);
         clampSunDirectionElevation(vector);
         DrawList_setGlobalDirection(vector);
@@ -141,7 +141,7 @@ extern int fn_802B2C34(void *, char (*)[4]);
 extern int fn_802C6DC4(char (*)[4], int, int);
 extern char gSunResourceId[4];
 extern char lbl_8055CF98[4];
-extern float lbl_804C0800[3];
+extern float gSunDirection[3];
 extern float lbl_80564E38;
 extern void updateSunDirection(int);
 extern float lbl_80564E3C;
@@ -180,7 +180,7 @@ void fn_802C1020(void) {
         MRModel_SetInstanceTransform(*(int *)gSunResourceId, matrixPtr);
     }
     drawSnowWeather();
-    fn_8029231C((char *)lbl_804C0800);
+    fn_8029231C((char *)gSunDirection);
 }
 #pragma pop
 /* Invalidate the cached sun/light resource id, then reload the sky resource and reapply its sun direction. */
