@@ -266,7 +266,7 @@ extern char lbl_802FBC08[];
 extern char lbl_802FBC18[];
 extern int sWeatherKey;
 extern int sWeatherNone;
-extern int lbl_80558A30;
+extern int sResKey;
 #pragma cplusplus on
 extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
@@ -276,7 +276,7 @@ extern "C" char lbl_802FBC08[];
 extern "C" char lbl_802FBC18[];
 extern "C" int sWeatherKey;
 extern "C" int sWeatherNone;
-extern "C" int lbl_80558A30;
+extern "C" int sResKey;
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void checkWeatherMatch(void) {
@@ -306,7 +306,7 @@ extern "C" void checkWeatherMatch(void) {
     resource = getQuietValueFile(lbl_802FBC08);
     if (resource != 0) {
         item = ((ResourceView *)resource)->getItem((const char *)&sWeatherKey);
-        resourceWeather = ((ResourceView *)item)->getName((const char *)&lbl_80558A30);
+        resourceWeather = ((ResourceView *)item)->getName((const char *)&sResKey);
         releaseValueFile(resource);
     }
     if (stricmp(resourceWeather, contestWeather) != 0) {
