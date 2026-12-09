@@ -511,37 +511,41 @@ extern f32 lbl_80564E74;
 extern void fn_802BDFF4(void *, int);
 #pragma push
 #pragma processor 750
-/* Manager tick: reset the eight score slots, flush the eight pending nodes
- * into the object table, then adjust and flag every registered object whose
- * score is below the threshold. */
+/* Tree-hit subsystem tick: clear the eight recent-hit times in
+ * gRecentTreeHits (+4, one per 8-byte {index, time} slot) to -1000 so every
+ * tree is hit-eligible again, hand all eight queued TreeHitRecords' poses
+ * back to their trees (returnTreeHitPose), then walk gTreeList: a tree whose
+ * Y (+0x28) is below the cut threshold lbl_80564E70 (-2000) has lbl_80564E74
+ * (-9000) subtracted from its Y and its object header flagged with 1
+ * (fn_802BDFF4). */
 void updateTreeHits(void) {
-    f32 *scores = (f32 *)((char *)&gRecentTreeHits + 4);
-    scores[0] = -1000.0f;
-    scores[2] = -1000.0f;
-    scores[4] = -1000.0f;
-    scores[6] = -1000.0f;
-    scores[8] = -1000.0f;
-    scores[10] = -1000.0f;
-    scores[12] = -1000.0f;
-    scores[14] = -1000.0f;
-    char *pendingNode = (char *)&gTreeHitRecords;
+    f32 *hitTimes = (f32 *)((char *)&gRecentTreeHits + 4);
+    hitTimes[0] = -1000.0f;
+    hitTimes[2] = -1000.0f;
+    hitTimes[4] = -1000.0f;
+    hitTimes[6] = -1000.0f;
+    hitTimes[8] = -1000.0f;
+    hitTimes[10] = -1000.0f;
+    hitTimes[12] = -1000.0f;
+    hitTimes[14] = -1000.0f;
+    char *record = (char *)&gTreeHitRecords;
     int slot = 0;
     do {
-        returnTreeHitPose(pendingNode);
+        returnTreeHitPose(record);
         slot++;
-        pendingNode += 0x48;
+        record += 0x48;
     } while (slot < 8);
     {
-        register f32 delta = lbl_80564E74;
+        register f32 drop = lbl_80564E74;
         register int index = 0;
-        register f32 threshold = lbl_80564E70;
+        register f32 cutY = lbl_80564E70;
         register int byteOffset = 0;
         goto check;
     loop:
         {
-            int *object = (int *)*(int *)((char *)(int *)gTreeList + byteOffset);
-            if (*(f32 *)((char *)object + 0x28) < threshold) {
-                *(f32 *)((char *)object + 0x28) -= delta;
+            int *tree = (int *)*(int *)((char *)(int *)gTreeList + byteOffset);
+            if (*(f32 *)((char *)tree + 0x28) < cutY) {
+                *(f32 *)((char *)tree + 0x28) -= drop;
                 ((void (*)(int *, int))fn_802BDFF4)(
                     (int *)*(int *)((char *)(int *)gTreeList + byteOffset), 1);
             }
