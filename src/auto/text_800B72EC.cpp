@@ -17578,7 +17578,7 @@ extern "C" void transformAndMirrorSamples(void *input, void *output) {
      * negated temp[8..0] in reverse order to out[18..26]. */
     s32 temp[0x12];
     s32 *out = (s32 *)output;
-    ((void (*)(void *, s32 *))combineMirrorSamplePairs)(input, temp);
+    combineMirrorSamplePairs((s32 *)input, temp);
     out[0] = temp[9];
     out[1] = temp[10];
     out[2] = temp[11];
