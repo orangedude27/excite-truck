@@ -610,7 +610,7 @@ s32 fn_80135D60(Unk_80135278 *follower, s32 resourceId) {
 #pragma opt_propagation reset
 extern void fn_80135EA8(void *, s32, s32);
 extern void fn_80135F4C(void *);
-extern s32 lbl_8032BE6C[];
+extern s32 sLineSamplerVTable[];
 #pragma cplusplus on
 extern "C" void *initLineSampler(void *arg0, s32 arg1, s32 arg2) {
     /* Construct/init this object: run base init, set vtable/fields to defaults,
@@ -629,7 +629,7 @@ extern "C" void *initLineSampler(void *arg0, s32 arg1, s32 arg2) {
     Dummy *self = (Dummy *)arg0;
     ((void (*)(void *))fn_801352B8)(arg0);
     self->field58 = 0;
-    *(s32 **)self = lbl_8032BE6C;
+    *(s32 **)self = sLineSamplerVTable;
     self->field54 = 0;
     self->field50 = 0;
     if (arg2 == 0) {
