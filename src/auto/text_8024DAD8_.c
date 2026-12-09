@@ -410,31 +410,34 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     return screen;
 }
 
-void *destroyMenuScreenObject(void *self, s32 shouldDelete) {
-    extern unsigned char lbl_8034453C[];
+void *destroyMenuScreenObject(void *screen, s32 deleteFlag) {
+    extern unsigned char sMenuScreenVtbl[];
+    extern unsigned char sMenuEntityVtbl[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
     extern s32 fn_802CAC54(s32);
     extern s32 fn_80128668(void *);
-    /* Destructor-like teardown: set the first vtable, release the resource at +0xCC, drop the
-       shared refcount and clean up its table on zero, then run the base vtable stage releasing
-       +0x18/+0x24/+0x20; conditionally delete the object and return it. */
-    if (self != 0) {
-        *(void **)self = lbl_803444D8;
-        fn_80128670(*(s32 *)((u8 *)self + 0xCC));
-        if (--lbl_8055F2E8 == 0) {
-            CleanupEntries(lbl_8055F2E4);
-            lbl_8055F2E4 = 0;
+    /* Destroy a menu screen object: tear it down through its two base vtables
+     * (release the +0xCC resource, drop the shared record table's refcount and
+     * clean it up on zero, then release the art set at +0x24 and the object at
+     * +0x20), and free the object itself when deleteFlag is positive. Unlike
+     * destroyMenuScreen this does not clear the global current-screen pointer. */
+    if (screen != 0) {
+        *(void **)screen = sMenuScreenVtbl;
+        fn_80128670(*(s32 *)((u8 *)screen + 0xCC));
+        if (--sMenuRecordRefs == 0) {
+            CleanupEntries(sMenuRecords);
+            sMenuRecords = 0;
         }
-        if (self != 0) {
-            *(void **)self = lbl_8034453C;
-            fn_80128670(*(s32 *)((u8 *)self + 0x18));
-            releaseArtSet(*(s32 *)((u8 *)self + 0x24));
-            fn_802CAC54(*(s32 *)((u8 *)self + 0x20));
+        if (screen != 0) {
+            *(void **)screen = sMenuEntityVtbl;
+            fn_80128670(*(s32 *)((u8 *)screen + 0x18));
+            releaseArtSet(*(s32 *)((u8 *)screen + 0x24));
+            fn_802CAC54(*(s32 *)((u8 *)screen + 0x20));
         }
-        if (shouldDelete > 0) fn_80128668(self);
+        if (deleteFlag > 0) fn_80128668(screen);
     }
-    return self;
+    return screen;
 }
 
 #pragma push
