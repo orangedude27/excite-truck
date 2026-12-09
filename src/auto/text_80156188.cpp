@@ -185,7 +185,7 @@ extern "C" char sIliPathFmt;
 /* Format a ghostcar resource path string: copy up to 0x20 bytes from the current
  * name source into a local buffer, normalize it, then append either .il0 (with an
  * optional '_' infix when a name is provided) or .ili depending on the flag. */
-s32 fn_801562BC(void *out, s32 arg1, s32 nameArg, s32 useIl0Path) {
+s32 formatGhostcarResPath(void *out, s32 arg1, s32 nameArg, s32 useIl0Path) {
     u8 buffer[0x20];
     u8 *src = fn_801E879C();
     s32 count = 0x20;
@@ -222,7 +222,7 @@ done:
 }
 #pragma dont_inline off
 #pragma pop
-extern s32 fn_801562BC(void*, s32, s32, s32);
+extern s32 formatGhostcarResPath(void*, s32, s32, s32);
 extern s32 fn_80156248(void*, s32);
 extern s32 loadIdealLineResource(void*);
 extern void Abend_Log(const char*, ...);
@@ -244,11 +244,11 @@ s32 fn_801563BC(s32 nameArg, void *provider) {
     char path[0x40];
     s32 resource;
 
-    fn_801562BC(path, 0x40, nameArg, 0);
+    formatGhostcarResPath(path, 0x40, nameArg, 0);
     resource = loadIdealLineResource(path);
     if (resource == 0) {
         Abend_Log(lbl_8032E270, path);
-        fn_801562BC(path, 0x40, nameArg, 1);
+        formatGhostcarResPath(path, 0x40, nameArg, 1);
         resource = loadIdealLineResource(path);
     }
     if (resource == 0) {
