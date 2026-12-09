@@ -142,7 +142,7 @@ done:
 }
 
 #pragma cplusplus on
-extern int lbl_802FA9D0[];
+extern int blendChannelTable[];
 __declspec(section ".sdata") extern char blendAttributeName[];
 extern "C" char *strstr(const char *, const char *);
 #pragma cplusplus on
@@ -160,7 +160,7 @@ extern "C" char *strstr(const char *, const char *);
     char *blendText;
     unsigned int i;
     if (((Node *)node)->has((const char *)blendAttributeName) != 0) {
-        entry = (int *)lbl_802FA9D0;
+        entry = (int *)blendChannelTable;
         entries[0] = *entry++;
         entries[1] = *entry++;
         entries[2] = *entry++;
