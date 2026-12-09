@@ -8,13 +8,9 @@ void resetDamageCarInfoTable(void);
 extern const char lbl_80338050[];
 #pragma scheduling invalid_target
 void fn_801CEC80(void) {
-#define gDamageCarInfo lbl_8055E890
-#define kDamageCarInfoTag lbl_80338050
     /* Allocate the "dmg_car_info" table (eight 0x30-byte records) and reset it to the inactive state. */
-    gDamageCarInfo = operatorNewArray(0x180, kDamageCarInfoTag);
+    lbl_8055E890 = operatorNewArray(0x180, lbl_80338050);
     resetDamageCarInfoTable();
-#undef kDamageCarInfoTag
-#undef gDamageCarInfo
 }
 #pragma scheduling on
 void fn_801CECB4(void) {
