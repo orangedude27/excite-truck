@@ -1838,7 +1838,7 @@ extern "C" void refreshSelectedContest(void *self) {
     *(char *)((char *)self + 0x38) = 0;
 }
 #pragma cplusplus on
-/* Virtual method (reached through the thunk at fn_8024BDF4, which shifts `this` by -0x18).
+/* Virtual method (reached through the thunk at refreshSelectedContestAltThunk, which shifts `this` by -0x18).
  * Asks the contest selector held at +0x30 for the current (event, contest) selection, looks
  * that contest record up with getEventContestEntry, keeps the record's id at +0x34 and copies the
  * record's parameter block (record+0x20) "friendly_name" string (sFriendlyNameKey) into the
