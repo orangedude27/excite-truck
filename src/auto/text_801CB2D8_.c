@@ -1108,7 +1108,7 @@ void fn_801CCBB4(void) {
     ((StatHandler *)sStatHandler)->paused = 0;
 }
 
-extern void fn_8001BDA8(void *);
+extern void finalizeStatEntry(void *);
 extern int fn_8001BBB4(s32, s32, void *, s32, s32, f32);
 #pragma scheduling invalid_target
 void finalizePendingAwards(void) {
@@ -1129,7 +1129,7 @@ void finalizePendingAwards(void) {
 first_loop:
     entry = *(void **)(*(u8 **)((u8 *)awardsState + 0x18) + offset);
     if (entry != 0)
-        fn_8001BDA8(*(void **)entry);
+        finalizeStatEntry(*(void **)entry);
     offset += 4;
     i += 1;
 check_first:

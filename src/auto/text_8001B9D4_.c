@@ -364,7 +364,7 @@ extern void *fn_80016BC8(void *, s32);
 #pragma push
 #pragma small_data off
 #pragma pop
-void fn_8001BDA8(void *arg0) {
+void finalizeStatEntry(void *arg0) {
     /* Finalizes a pending entry update for this object, storing computed data in its owner table and clearing the dirty flag. */
     u8 *self = (u8 *)arg0;
     s32 entryIndex;
