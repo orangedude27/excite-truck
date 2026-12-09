@@ -3530,7 +3530,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *self, s32 del) {
         }
         if (&pane->secondList != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&pane->secondList, 0);
         if (&pane->childList != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&pane->childList, 0);
-        if (del > 0) ((void (*)(void*))fn_80128668)(self);
+        if (del > 0) ((void (*)(void*))deleteCppObject)(self);
     }
     return self;
 }
