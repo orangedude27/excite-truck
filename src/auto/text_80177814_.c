@@ -35,7 +35,7 @@ extern int lbl_8055E3C0;
 extern unsigned char lbl_8055E3BD;
 int isReplayPlayback(void);
 int fn_8018FD38(void);
-extern void *lbl_804340C0[];
+extern void *activeObjectList[];
 extern void **registeredElements;
 extern int registeredElementCount;
 extern int lbl_8055E468;
@@ -62,7 +62,7 @@ void fn_80177814(int *arg0)
 extern "C" void fn_801778C0(void) {
     /* Rebuild the compact array of active objects: scan the global object list,
        keeping an entry only when both of its virtual enable checks pass, and
-       store survivors in lbl_804340C0 with their count in lbl_8055E468. */
+       store survivors in activeObjectList with their count in lbl_8055E468. */
     lbl_8055E468 = 0;
     struct Obj {
         virtual int v0();
@@ -84,7 +84,7 @@ extern "C" void fn_801778C0(void) {
         virtual int v16();
         virtual int v17();
     };
-    void **activeList = &lbl_804340C0[0];
+    void **activeList = &activeObjectList[0];
     int slotOffset = 0;
     int listIndex = 0;
     Obj *obj;
@@ -270,7 +270,7 @@ extern "C" void updateSoundAndEffects(void) {
         fn_801AD5F0();
         fn_80186DE8();
         fn_801D0F38();
-        element = (SoundElement **)lbl_804340C0;
+        element = (SoundElement **)activeObjectList;
         for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
             (*element)->preAudio();
         }
@@ -278,7 +278,7 @@ extern "C" void updateSoundAndEffects(void) {
     } else {
         updateReplayAudio(registeredElements, registeredElementCount);
     }
-    element = (SoundElement **)lbl_804340C0;
+    element = (SoundElement **)activeObjectList;
     for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
         (*element)->postAudio();
     }
@@ -655,8 +655,8 @@ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
 extern int fn_801E2640(void *, void *, void *, int, void *, void *, void *, int, int);
 int fn_801784AC(void *start, void *end, void *outHit, int flags, void *outValue, void *outObject, int filter) {
     /* Collision raycast from start toward end against the global object list at
-       lbl_804340C0 (count in lbl_8055E468); writes hit position/value/object to the out params. */
-    return fn_801E2640(start, end, outHit, flags, outValue, outObject, &lbl_804340C0[0], lbl_8055E468, filter);
+       activeObjectList (count in lbl_8055E468); writes hit position/value/object to the out params. */
+    return fn_801E2640(start, end, outHit, flags, outValue, outObject, &activeObjectList[0], lbl_8055E468, filter);
 }
 
 extern float lbl_80561B64;
