@@ -218,9 +218,8 @@ extern char lbl_8033BEE8[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Destructor for a sound-manager object: tear down active sounds/resources, log leaks, then optionally delete. */
-/* SoundManager destructor: reset the vtable, destroy tracked items and log every leftover sound id, free the sound-id array at +0xC, call the callback's f7, deregister the object task, clear the active flag, and free the manager itself when shouldFree > 0. */ extern "C" void* SoundMgr_destroy(void* self, signed long shouldFree) {
-    struct Obj {
+/* SoundManager destructor: reset the vtable, destroy tracked items and log every leftover sound id, free the sound-id array at +0xC, call the callback's f7, deregister the object task, clear the active flag, and free the manager itself when shouldFree > 0. */ extern "C" void* SoundMgr_destroy(void* soundMgr, signed long shouldFree) {
+    struct Callback {
         virtual void f0();
         virtual void f1();
         virtual void f2();
@@ -228,34 +227,35 @@ extern char lbl_8033BEE8[];
         virtual void f4();
         virtual void f5();
         virtual void f6();
-        virtual void f7();
+        virtual void f7(); /* teardown callback stored at soundMgr + 0x90 */
     };
-    signed long byteOffset;
+    signed long soundIdOffset;
     signed long index;
-    void* ptr;
-    if (self != 0) {
-        *(void**)self = lbl_8033BEE8;
-        SoundMgr_clearLoopItems(self);
+    void* soundIds;
+    void* callback;
+    if (soundMgr != 0) {
+        *(void**)soundMgr = lbl_8033BEE8;
+        SoundMgr_clearLoopItems(soundMgr);
         index = 0;
-        byteOffset = 0;
-        while (index < *(signed long*)((char*)self + 0x10)) {
-            Abend_Log(lbl_8033BE08, *(signed long*)((char*)*(void***)((char*)self + 0xC) + byteOffset) + 0x37);
-            byteOffset += 4;
+        soundIdOffset = 0;
+        while (index < *(signed long*)((char*)soundMgr + 0x10)) {
+            Abend_Log(lbl_8033BE08, *(signed long*)((char*)*(void***)((char*)soundMgr + 0xC) + soundIdOffset) + 0x37);
+            soundIdOffset += 4;
             index++;
         }
-        ptr = *(void**)((char*)self + 0xC);
-        if (ptr != 0) {
-            ((void (*)(void*))freeNewArrayBlock)(ptr);
-            *(void**)((char*)self + 0xC) = 0;
+        soundIds = *(void**)((char*)soundMgr + 0xC);
+        if (soundIds != 0) {
+            ((void (*)(void*))freeNewArrayBlock)(soundIds);
+            *(void**)((char*)soundMgr + 0xC) = 0;
         }
-        ptr = *(void**)((char*)self + 0x90);
-        *(signed long*)((char*)self + 0x10) = 0;
-        if (ptr != 0) ((Obj*)ptr)->f7();
-        removeBgObject(self);
-        *(char*)((char*)self + 4) = 0;
-        if (shouldFree > 0) ((void (*)(void*))fn_80128668)(self);
+        callback = *(void**)((char*)soundMgr + 0x90);
+        *(signed long*)((char*)soundMgr + 0x10) = 0;
+        if (callback != 0) ((Callback*)callback)->f7();
+        removeBgObject(soundMgr);
+        *(char*)((char*)soundMgr + 4) = 0;
+        if (shouldFree > 0) ((void (*)(void*))fn_80128668)(soundMgr);
     }
-    return self;
+    return soundMgr;
 }
 #pragma cplusplus reset
 #pragma pop
