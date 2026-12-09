@@ -388,7 +388,7 @@ extern void* getEventContestEntry(s32, s32);
 extern s32 fn_80017F40(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-s32 fn_80017F6C(s32 arg0) {
+s32 getEventTargetEntryCount(s32 arg0) {
     /* Return the max value: forced cap, global max, or max entry field across arg0's list. */
     s32 value, best, index;
     void *list;
@@ -550,14 +550,14 @@ void fn_80018318(void* outList, s32 contextId) {
     EntryPairList selectedList;
     s32 extraCount;
     extern void fn_80013C804(void);
-    extern s32 fn_80017F6C(s32);
+    extern s32 getEventTargetEntryCount(s32);
     extern void BuildEntryPairs(s32*, s32, s32*);
     extern void applyForceChassisOverride(void*, s32);
     extern void applyCarNameOverrides(void*, s32);
     extern void fn_8013C8B8(void);
     fn_8013C804();
     fn_80017944(&baseList);
-    extraCount = fn_80017F6C(contextId) - baseList.driverCount;
+    extraCount = getEventTargetEntryCount(contextId) - baseList.driverCount;
     BuildEntryPairs((s32 *)&selectedList, extraCount & ~(extraCount >> 31), (s32 *)&baseList);
     memset(outList, 0, 0x48);
     fn_800182A0(outList, &selectedList);
