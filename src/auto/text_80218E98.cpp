@@ -901,7 +901,7 @@ extern "C" void updateWidgetBindings(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 extern "C" void UIWindow_HideGroupImpl(s32, s32, f32);
-extern "C" void fn_80218968(s32, s32, f32);
+extern "C" void UIWindow_ShowGroupImpl(s32, s32, f32);
 
 /* Tail-call thunk: tick the global timers by jumping to updateWidgetFadeTimers, the
  * two-timer decay routine, with no explicit argument. */
@@ -1640,7 +1640,7 @@ extern "C" void fn_8021A910(void *arg0, s32 arg1) {
     /* Apply a fade-in or fade-out to the sound slots for the object's current sound ID, then perform a final virtual callback. */
     s32 soundId = *(s32 *)((u8 *)arg0 + 0x258);
     if (*(s32 *)*(s32 **)((u8 *)arg0 + 0x254) == soundId) {
-        fn_80218968(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
+        UIWindow_ShowGroupImpl(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
                     arg1 == 2 ? zeroScalar : highlightFadeSeconds);
     } else {
         UIWindow_HideGroupImpl(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
@@ -6790,7 +6790,7 @@ struct MenuSoundList {
     u8 pad_0x04[0x1A - 0x04];
     u8 active;                   // 0x1A set while the list is running
     u8 pad_0x1B[0x2C - 0x1B];
-    s32 soundMgr;                // 0x2C sound manager: UIWindow_HideGroupImpl mutes / fn_80218968 unmutes one sound id
+    s32 soundMgr;                // 0x2C sound manager: UIWindow_HideGroupImpl mutes / UIWindow_ShowGroupImpl unmutes one sound id
     u8 pad_0x30[0x234 - 0x30];
     u8 dirty;                    // 0x234 set to ask the list for an update
     u8 pad_0x235[0x2C8 - 0x235];
@@ -6817,7 +6817,7 @@ extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {
             if (fadeMode == 2) rowLevel = zeroScalar;
             else rowLevel = highlightFadeSeconds;
             soundMgr = list->soundMgr;
-            fn_80218968(soundMgr, fn_802237F0((s32)list, row), rowLevel);
+            UIWindow_ShowGroupImpl(soundMgr, fn_802237F0((s32)list, row), rowLevel);
         } else {
             if (fadeMode == 2) rowLevel = zeroScalar;
             else rowLevel = highlightFadeSeconds;
