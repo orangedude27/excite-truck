@@ -1929,7 +1929,7 @@ extern "C" char lbl_8033D2C0[];
  * window.  fn_802168E4 is the active-window getter and fn_802168D0 the
  * window's show-group method (it clears the group's bit in the window's
  * hidden-group mask at +0x464 and starts a fade-in on every slot the group
- * is set in, fn_80219358).  The fade time is 0.0f, so the group appears at
+ * is set in, UIWindow_FadeInSlot).  The fade time is 0.0f, so the group appears at
  * once; with no active window the game panics with the message below.
  * UIHideGroup (fn_80214A9C) is the way back. */
 extern "C" void fn_80214AF0(s32 groupId) {

@@ -1342,7 +1342,7 @@ void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
     }
 }
 
-extern void fn_80219358(float);
+extern void UIWindow_FadeInSlot(float);
 /* Unmute one sound id and notify each active sound slot when no other group still enables it. */
 void UIWindow_ShowGroupImpl(void *soundManager, int soundId, float fadeTime) {
     int bitMask = UIGroupIdToMask(soundId);
@@ -1363,7 +1363,7 @@ void UIWindow_ShowGroupImpl(void *soundManager, int soundId, float fadeTime) {
     loop:
         if ((*(int *)((char *)soundManager + 0x464) &
              *(int *)((char *)*(void **)(slotCursor + 0x30) + 0x238)) == 0) {
-            fn_80219358(fadeTime);
+            UIWindow_FadeInSlot(fadeTime);
             notifiedCount++;
         }
         slotCursor += 4;
