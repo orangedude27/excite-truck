@@ -1309,7 +1309,7 @@ extern s32 updateGridCellLod(s16, s16, s16);
 #pragma use_lmw_stmw off
 /* Subdivide the world grid at increasing block sizes (4..64) and submit any
  * block overlapping the current bounds in gTerrainDirtyBounds for rebuild when the
- * terrain mode is 2. */
+ * debug view mode is 2. */
 void rebuildDirtyTerrainBlocks(void) {
     s32 endX, endY, xMinusSize, start, step;
     s16 size, x, y;
