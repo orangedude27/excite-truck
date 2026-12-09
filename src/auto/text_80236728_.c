@@ -106,7 +106,7 @@ void fn_80236774(void) {
 
 extern char *fn_80237C40(void);
 #pragma scheduling priority
-void fn_80236780(void) {
+void appendUiAnimeNode(void) {
 #define sUiAnimeHead        lbl_8055F0BC
 #define sUiAnimeTail        lbl_8055F0C0
 #define sUiAnimeManager0    lbl_8055F0B0

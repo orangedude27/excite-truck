@@ -539,7 +539,7 @@ extern void fn_8023660C(void);
 extern void gxResetFrameCopyState(s32);
 extern void fn_80127A84(void *, void *, void *);
 extern void fn_801282E8(void);
-extern void fn_80236780(void);
+extern void appendUiAnimeNode(void);
 extern void fn_8021734C(void *);
 extern void fn_8021747C(void *, s32, f32 *, f32);
 extern void fn_80236674(void);
@@ -577,7 +577,7 @@ s32 fn_802168F0(void *arg0) {
     sp[0] = lbl_80563458;
     sPrimaryUiGroup = arg0;
     sp[1] = lbl_80563458;
-    fn_80236780();
+    appendUiAnimeNode();
     fn_8021734C(arg0);
     fn_8021747C(arg0, 0, sp, lbl_80563458);
     fn_801282E8();
