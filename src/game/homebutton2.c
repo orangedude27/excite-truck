@@ -311,14 +311,6 @@ void HomeMenu_processRequest(void) {
         *(volatile u8 *)&HomeMenu_active = 0;
     }
     if (*(volatile u8 *)&HomeMenu_active != 0) fn_800C68B0();
-#undef gHomeBtn2UiBuffer
-#undef gHomeBtn2UiRes
-#undef gWpadInfo
-#undef gStatusNormal
-#undef gHomeBtn2Strings
-#undef gHandoverRequested
-#undef gHomeMenuMode
-#undef gHomeBtn2Ready
 }
 
 extern void *getCurrentRenderMode(void);
