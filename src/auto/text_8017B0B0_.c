@@ -179,8 +179,11 @@ void fn_8017B2D0(void *arg0, float a, float b, float c, float d) {
 }
 
 #pragma opt_propagation off
+/* Accumulate a force applied at a world point on a rigid body: ignore near-zero
+ * forces, turn the world point into a lever arm from the body's center, add the
+ * force to the linear accumulator and its cross-product torque to the angular
+ * accumulator. */
 void applyForceAtPoint(void *body, const float *force, const float *point) {
-    /* Apply a force at a world point to the body's linear/angular accumulators if the force is non-zero. */
     float delta[3];
     float torque[3];
 
