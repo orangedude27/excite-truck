@@ -300,11 +300,11 @@ extern "C" int getPropertyFlags(void *fabric) {
      * vtable slot 0x30 getter and return them as a bitmask (1/2/4);
      * flag+rigid together is invalid. */
     int result = 0;
-    FabricPropertyObj *object = (FabricPropertyObj *)fabric;
+    FabricPropertyObj *fabricObj = (FabricPropertyObj *)fabric;
 
-    if (object->getValue(gPropFlag, 0)) result |= 1;
-    if (object->getValue(gPropCareerWin, 0)) result |= 2;
-    if (object->getValue(gPropRigid, 0)) result |= 4;
+    if (fabricObj->getValue(gPropFlag, 0)) result |= 1;
+    if (fabricObj->getValue(gPropCareerWin, 0)) result |= 2;
+    if (fabricObj->getValue(gPropRigid, 0)) result |= 4;
     if ((result & 1) && (result & 4)) Abend_Panic(gMsgMeshFlagsCantBeRigid);
     return result;
 }
