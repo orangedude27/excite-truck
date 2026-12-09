@@ -257,9 +257,9 @@ void fn_80297AFC(void) {
 }
 #pragma pop
 extern void *fn_802C6FC0(void *, int, int);
-/* Appends a static shadow record (model instance, group mask, transform, fade, and cull
- * range) to the global list by copying the transform from sourceMatrix; does nothing if
- * the list is full. */
+/* Append a static-shadow record (model instance, group mask, 4x3 transform, fade
+ * and cull range) to the global list, copying the transform words from
+ * sourceMatrix; does nothing once the 0x80-entry list is full. */
 void addStaticShadow(void *modelSource, void *sourceMatrix, int groupMask, float fade, float cullRange) {
     unsigned int nextWord = 0;
     int count;
