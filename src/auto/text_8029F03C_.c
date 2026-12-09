@@ -941,7 +941,7 @@ void emitEffectParticles(void *arg0, EffectEventParams *params) {
 #pragma cplusplus on
 #pragma processor 750
 #pragma scheduling 603
-extern "C" void spawnEffectObject(void *arg0, Unk802A0794Params *params) {
+extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
     class TargetObj {
     public:
         virtual void v0() = 0;
