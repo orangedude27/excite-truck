@@ -8,7 +8,7 @@ extern long getGameMode(void);
 extern void loadCareerEventEntry(long, long, long, long);
 extern void loadChallengeEventEntry(long, long, long, long);
 __declspec(section ".rodata") extern long lbl_80347B4C;
-__declspec(section ".rodata") extern long lbl_80347B5C;
+__declspec(section ".rodata") extern long sEpChalVal;
 long selectIdentSlot(long);
 /* 8-byte member pair copied as a unit in fn_8027AFA0's entry assignment. */
 typedef struct EntryWordPair {
@@ -1275,7 +1275,7 @@ void *fn_8027C41C(void *registry, long context) {
     *(long *)(end - 0x4FF0) = 2;
     *(long *)(end - 0x4FF4) = 0;
     fn_8027C2B8(registry, 0, &lbl_80347B4C, outerArray, innerArray);
-    fn_8027C2B8(registry, 1, &lbl_80347B5C);
+    fn_8027C2B8(registry, 1, &sEpChalVal);
     return registry;
 }
 
@@ -1713,9 +1713,9 @@ __declspec(section ".rodata") extern long lbl_80347B4C;
     }
 }
 
-extern long lbl_80347B5C;
+extern long sEpChalVal;
 #pragma use_lmw_stmw off
-__declspec(section ".rodata") extern long lbl_80347B5C;
+__declspec(section ".rodata") extern long sEpChalVal;
 #pragma use_lmw_stmw off
 /* Temporarily switch mode/context, apply settings, run action on "ep_chal.val", then restore state. */
 void loadChallengeEventEntry(long arg0, long arg1, long arg2, long arg3) {
@@ -1730,7 +1730,7 @@ void loadChallengeEventEntry(long arg0, long arg1, long arg2, long arg3) {
     temp_r3_2 = getCurrentIdentSlot();
     if (temp_r3_2 != arg1) selectIdentSlot(arg1);
     fn_8027C59C(arg2);
-    fn_8027B2F8(arg0, &lbl_80347B5C, 1);
+    fn_8027B2F8(arg0, &sEpChalVal, 1);
     if (temp_r3_2 != arg1) selectIdentSlot(temp_r3_2);
     fn_8027C610();
     temp_r3_3 = getGameMode();
