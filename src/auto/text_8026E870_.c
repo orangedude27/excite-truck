@@ -45,7 +45,7 @@ extern double lbl_80563EB0;
 extern s32 lbl_8049A208[];
 extern s32 fn_8026F408(s32);
 extern f32 QueryGroundHeightAtXZ(void *, f32, f32);
-extern s32 fn_801784DC(Vec *, f32 *, s32, s32, s32, f32, f32);
+extern s32 raycastGroundDown(Vec *, f32 *, s32, s32, s32, f32, f32);
 extern f32 fn_8026A520(s32);
 extern f32 lbl_8049A218[];
 extern f32 lbl_8055F52C;
@@ -440,28 +440,28 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
         sp3C.x = lbl_80563E84 + sp48.x;
         sp3C.y = f31;
         sp3C.z = lbl_80563E84 + f30;
-        if (fn_801784DC(&sp3C, &sp14, 0, 0, (s32)fn_8026F408, lbl_80563E84 + sp48.x, lbl_80563E84) != 0) {
+        if (raycastGroundDown(&sp3C, &sp14, 0, 0, (s32)fn_8026F408, lbl_80563E84 + sp48.x, lbl_80563E84) != 0) {
             f29 = f29 > sp14 ? f29 : sp14;
         }
         f28 = QueryGroundHeightAtXZ(rec, sp48.x - lbl_80563E84, lbl_80563E84 + f30);
         sp30.x = sp48.x - lbl_80563E84;
         sp30.y = f31;
         sp30.z = lbl_80563E84 + f30;
-        if (fn_801784DC(&sp30, &sp10, 0, 0, (s32)fn_8026F408, sp48.x - lbl_80563E84, lbl_80563E84) != 0) {
+        if (raycastGroundDown(&sp30, &sp10, 0, 0, (s32)fn_8026F408, sp48.x - lbl_80563E84, lbl_80563E84) != 0) {
             f28 = f28 > sp10 ? f28 : sp10;
         }
         f27 = QueryGroundHeightAtXZ(rec, sp48.x - lbl_80563E84, f30 - lbl_80563E84);
         sp24.x = sp48.x - lbl_80563E84;
         sp24.y = f31;
         sp24.z = f30 - lbl_80563E84;
-        if (fn_801784DC(&sp24, &spC, 0, 0, (s32)fn_8026F408, sp48.x - lbl_80563E84, lbl_80563E84) != 0) {
+        if (raycastGroundDown(&sp24, &spC, 0, 0, (s32)fn_8026F408, sp48.x - lbl_80563E84, lbl_80563E84) != 0) {
             f27 = f27 > spC ? f27 : spC;
         }
         f26 = QueryGroundHeightAtXZ(rec, lbl_80563E84 + sp48.x, f30 - lbl_80563E84);
         sp18.x = lbl_80563E84 + sp48.x;
         sp18.y = f31;
         sp18.z = f30 - lbl_80563E84;
-        if (fn_801784DC(&sp18, &sp8, 0, 0, (s32)fn_8026F408, lbl_80563E84 + sp48.x, lbl_80563E84) != 0) {
+        if (raycastGroundDown(&sp18, &sp8, 0, 0, (s32)fn_8026F408, lbl_80563E84 + sp48.x, lbl_80563E84) != 0) {
             f26 = f26 > sp8 ? f26 : sp8;
         }
         f2 = lbl_80563E68 * ((f27 + f26) + f28 + f29);

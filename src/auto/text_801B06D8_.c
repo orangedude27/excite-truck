@@ -156,7 +156,7 @@ extern f32 s_floatEpsilon;
     return 0;
 }
 
-extern s32 fn_801784DC(f32 *, f32 *, s32, s32, s32, f32);
+extern s32 raycastGroundDown(f32 *, f32 *, s32, s32, s32, f32);
 extern void fn_801B8040(void *, void *, f32);
 extern f32 lbl_805625C8, lbl_805625CC, lbl_805625D0, lbl_805625D4, lbl_805625D8;
 #pragma scheduling invalid_target
@@ -189,7 +189,7 @@ void fn_801B07B4(void *arg0, void *arg1) {
     if (flag && pointInContainer(*(f32 *)(void *)&spC, *(f32 *)(void *)&sp14)) {
         angle = *(f32 *)(void *)&sp10;
         *(f32 *)(void *)&sp10 = angle + lbl_805625CC;
-        if (fn_801784DC((f32 *)(void *)&spC, (f32 *)(void *)&sp8, 0, 0, 0,
+        if (raycastGroundDown((f32 *)(void *)&spC, (f32 *)(void *)&sp8, 0, 0, 0,
                         angle))
             *(f32 *)((u8 *)arg0 + 0x28) = lbl_805625D0 + *(f32 *)(void *)&sp8;
     }
