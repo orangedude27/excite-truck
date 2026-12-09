@@ -7,7 +7,7 @@
 
 __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
-extern s32 *lbl_8055B5D0;
+extern s32 *sPreRaceSngName;
 extern s32 *lbl_8055B5D4;
 extern s8 lbl_8055EE41;
 extern s8 lbl_8055EE42;
@@ -138,7 +138,7 @@ void fn_8020C2AC(void) {
             flag = (u8 *)&lbl_8055EE41;
             break;
         case 1:
-            sel = lbl_8055B5D0;
+            sel = sPreRaceSngName;
             flag = (u8 *)&lbl_8055EE42;
             break;
         case 2:
@@ -201,7 +201,7 @@ extern s32 releaseResourceSet(s32 *);
 extern s32 trackMusicShutdown(void);
 __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
-extern s32 *lbl_8055B5D0;
+extern s32 *sPreRaceSngName;
 extern s32 *lbl_8055B5D4;
 __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
@@ -255,7 +255,7 @@ extern s8 lbl_8055EE43;
     }
     releaseResourceSet(&sPreRaceSongName);
     releaseResourceSet(lbl_8055B5D4);
-    releaseResourceSet(lbl_8055B5D0);
+    releaseResourceSet(sPreRaceSngName);
     lbl_8055EE43 = 0;
     lbl_8055EE42 = 0;
     lbl_8055EE41 = 0;
@@ -523,7 +523,7 @@ extern s32 lbl_8055B5DC;
     songIdCopy = songId;
     boundedSprintf((char *)&sPreRaceSongName, 0x20, base + 0x34, songId);
     queueResourceSetTocLoad(&sPreRaceSongName);
-    queueResourceSetTocLoad(lbl_8055B5D0);
+    queueResourceSetTocLoad(sPreRaceSngName);
     queueResourceSetTocLoad(lbl_8055B5D4);
     dst = (char *)&sPreRaceTrackTable;
     i = 0;
