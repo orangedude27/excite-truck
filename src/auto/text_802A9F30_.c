@@ -169,7 +169,7 @@ extern float PSVECDotProduct(const void *, const void *);
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-/* Reconstruct a vector from its projections onto two basis vectors: out = basis0*(vec·basis0) + basis1*(vec·basis1). */ void fn_802AA100(void *out, void *vec, void *basis0, void *basis1) {
+/* Reconstruct a vector from its projections onto two basis vectors: out = basis0*(vec·basis0) + basis1*(vec·basis1). */ void reconstructVectorFromProjections(void *out, void *vec, void *basis0, void *basis1) {
     float term0[3];
     float term1[3];
     float dot0;
@@ -208,7 +208,7 @@ extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(float *);
 extern void fn_8028E584(long, void *, void *, float, float, long, long, long, float, float, float, float, float, float, float, float);
-extern void fn_802AA100(void *, void *, void *, void *);
+extern void reconstructVectorFromProjections(void *, void *, void *, void *);
 extern float lbl_805649F8;
 extern float lbl_80564A04;
 extern float lbl_80564A08;
@@ -335,7 +335,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                 dst[2] = tz;
             }
         }
-        ((void (*)(void *, void *, void *, void *))fn_802AA100)(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
+        ((void (*)(void *, void *, void *, void *))reconstructVectorFromProjections)(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
         if (PSVECDotProduct(&v5C, &v5C) > lbl_80564A28) {
             float dot;
             PSVECNormalize(&v5C, &v5C);
