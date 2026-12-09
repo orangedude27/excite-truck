@@ -931,7 +931,7 @@ extern float lbl_80561BF4;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 // Updates this object's sound/trigger state based on the current state and input flag.
-void fn_8017E9FC(void *obj, long param, unsigned char *triggerFlag) {
+void updateTriggerState(void *obj, long param, unsigned char *triggerFlag) {
     long shortData;
     short soundId;
     long flags;
@@ -965,7 +965,7 @@ long fn_8017EAF4(long base) { return base + 0x6C; }
 
 /* Return the address of the embedded data at offset 0x118 of an object.
  * Companion accessors return the fields at +0x6C (fn_8017EAF4) and +0x70
- * (fn_8017EB04); fn_8017E9FC passes all three to fn_8017DEE0. */
+ * (fn_8017EB04); updateTriggerState passes all three to fn_8017DEE0. */
 long fn_8017EAFC(long base) { return base + 0x118; }
 
 /* Return the address of the embedded field at offset 0x70 of base. */
