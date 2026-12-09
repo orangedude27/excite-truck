@@ -96,7 +96,7 @@ extern void fn_80127434(void);
 
 extern void fn_801303A8(void);
 extern void fn_80130518(void);
-extern void fn_80133024(void);
+extern void optionsInit(void);
 extern void fn_80133144(void);
 extern void fn_80137B20(void);
 extern void fn_80137BE4(void);
@@ -304,7 +304,7 @@ int fn_80004D64(char* args) {
     KERNEL_GetTimeMs();
     LoadInitTableResources();
     WaitForNamedResource((char*)menuDataBlock + 0x90);
-    fn_80133024();
+    optionsInit();
     InitMenuVideoMode(lbl_80558900);
     PumpSystemTasks();
     PumpSystemTasks();

@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 // Options files: readOptionsFile parses a text file ("default.opt", written back
-// out as "options.dat") into the table optionsTable, which fn_80133024
+// out as "options.dat") into the table optionsTable, which optionsInit
 // allocates here.  findOrAddOption looks an option up by section + key and adds it
 // when it is missing; LoadIntOptionValue/setIntOption/setFloatOption/fn_80133460/
 // setStringOption read and write the typed values it keeps.
@@ -83,7 +83,7 @@ typedef struct OptionTable {
 // What the save/load call-back optionsRecordCallback keeps beside the table:
 //   lbl_8042F558 - up to 8 OptionEntry values held back from the save file and
 //                  copied back over the table after the card's data is loaded
-//   lbl_8055E080 - how many of those entries there are (fn_80133024 zeroes it)
+//   lbl_8055E080 - how many of those entries there are (optionsInit zeroes it)
 //   lbl_8042F718 - 8 {name, call-back} slots (fn_8013365C adds one,
 //                  releaseCallbackSlot clears one, fn_80133144 complains about the ones
 //                  still set at shutdown); each call-back is run after the
@@ -133,7 +133,7 @@ extern void MemcardRegisterChunk(int, int, int, int, void (*)(void));
 extern void registerIdentCallback(void (*)(int, int));
 extern void *memmove(void *, const void *, unsigned int);
 #pragma scheduling invalid_target
-void fn_80133024(void) {
+void optionsInit(void) {
     /* Initialize the options table, load default options, and register save/load callbacks. */
     void *newTable;
     lbl_8055E078 = 1;
@@ -759,7 +759,7 @@ extern char lbl_8042F558[], lbl_8032BAC8[];
 #pragma dont_inline on
 void optionsRecordCallback(long stage, long unused) {
     /* Memory-card call-back for the options record ('OPTS' = 0x4F505473), which
-     * fn_80133024 registers with the save system.  src/game/memcard.c calls it
+     * optionsInit registers with the save system.  src/game/memcard.c calls it
      * with a SaveRecordStage around the memcpy of the record's bytes: after a
      * load the card's block has just replaced the whole option table, so the
      * entries held back in lbl_8042F558 are copied over the table entries of the
