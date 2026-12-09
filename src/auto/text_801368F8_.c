@@ -55,7 +55,7 @@ typedef struct Proxer {
 extern s32 currentProxer;
 extern s32 defaultProxer;
 extern s32 lbl_80559BF8;
-extern void fn_80136AA8(void*);
+extern void linkProxerRows(void*);
 extern s32 fn_80136A18(s32, s32);
 extern s32 operatorNew(s32, s32*);
 /* buildProxerTable (the proxer constructor) is defined below with its real types. */
@@ -83,7 +83,7 @@ extern void constructProxPair(void *);
 /* Builds the proximity table ("proxer") for carCount cars: one ProxPair record
  * per unordered pair of cars, cleared and constructed by constructProxPair, plus a
  * carCount-row table whose rows hold three planes of pair pointers, which
- * fn_80136AA8 links up (a car's own entries stay 0). Returns the table, or the
+ * linkProxerRows links up (a car's own entries stay 0). Returns the table, or the
  * half-built one if either allocation failed. */
 Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     s32 pairCount;
@@ -108,7 +108,7 @@ Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     proxer->rows = rows;
     if (rows != 0 && proxer->pairs != 0) {
         memset(rows, 0, tableSize);
-        fn_80136AA8(proxer);
+        linkProxerRows(proxer);
     }
     proxer->time = fn_8013672C();
     return proxer;
@@ -147,7 +147,7 @@ s32 fn_80136A18(s32 self, s32 deleteFlag) {
 }
 
 #pragma opt_lifetimes off
-void fn_80136AA8(void *g)
+void linkProxerRows(void *g)
 {
   unsigned short k;
   unsigned long __repair_literal;
@@ -736,6 +736,6 @@ void fn_801378D0(void) {
 /* Rebuild the pairwise proximity links in the current Proxer object. */
 void fn_80137904(void) {
 #define gProxerCurrent currentProxer
-    fn_80136AA8((void *)gProxerCurrent);
+    linkProxerRows((void *)gProxerCurrent);
 #undef gProxerCurrent
 }
