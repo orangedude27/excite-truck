@@ -2366,24 +2366,24 @@ extern f32 lbl_805611B0;
 extern f32 lbl_805611B4;
 extern f64 lbl_805611B8;
 extern f32 lbl_805611C0;
-void setStreamPan(void *obj, s32 input) {
+/* StreamPlayer setPan callback: clamp pan to [0,0x10000], normalize by 65536, take complementary 0.3-gamma channel weights scaled by 32768 into the player's pan fields, then apply the volume/pan mix to the voices. */ void setStreamPan(void *player, s32 pan) {
     /* Clamp input to [0, 0x10000], compute complementary 0.3-power weights, store results, and apply. */
-    s32 value = input;
-    f32 temp_f31;
-    f32 temp_f3;
-    f32 temp_f1;
+    s32 value = pan;
+    f32 panT;
+    f32 leftGain;
+    f32 rightGain;
 
     if (value < 0) value = 0;
     if (value > 0x10000) value = 0x10000;
 
-    temp_f31 = (f32)value / lbl_805611B0;
-    temp_f3 = (f32)fn_8002EFBC(lbl_805611B4 - temp_f31, (double)0.3f);
-    *(s32*)((u8*)obj + 0xa8) = (s32)(lbl_805611C0 * temp_f3);
+    panT = (f32)value / lbl_805611B0;
+    leftGain = (f32)fn_8002EFBC(lbl_805611B4 - panT, (double)0.3f);
+    *(s32*)((u8*)player + 0xa8) = (s32)(lbl_805611C0 * leftGain);
 
-    temp_f1 = (f32)fn_8002EFBC(temp_f31, (double)0.3f);
-    *(s32*)((u8*)obj + 0xac) = (s32)(lbl_805611C0 * temp_f1);
+    rightGain = (f32)fn_8002EFBC(panT, (double)0.3f);
+    *(s32*)((u8*)player + 0xac) = (s32)(lbl_805611C0 * rightGain);
 
-    applyVoiceMix(obj, temp_f1);
+    applyVoiceMix(player, rightGain);
 }
 
 extern f64 lbl_80561198;
