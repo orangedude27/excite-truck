@@ -42,7 +42,7 @@ extern u8 lbl_8055DC29;
 extern u8 lbl_8055DC2A;
 extern u8 lbl_8055DC2B;
 extern void* lbl_8055DC14;
-extern u8 lbl_8055DC08[WPAD_MAX_CONTROLLERS];
+extern u8 wpadChannelInUse[WPAD_MAX_CONTROLLERS];
 extern u8 lbl_8055DC11;
 extern u8 lbl_8055DC1A;
 extern u8 lbl_80392900[];
@@ -4196,7 +4196,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
    Bluetooth address matches this device if it is still free; otherwise claim the first
    free channel, record the address there and flag the BT info for saving. */
 s32 WPADiAssignChannel(u8 devHandle) {
-#define chanInUse    lbl_8055DC08
+#define chanInUse    wpadChannelInUse
 #define btInfoArray  lbl_80393058
 #define btInfoDirty  lbl_8055DC11
     BD_ADDR_PTR devAddr;
@@ -4363,7 +4363,7 @@ s32 WPADiAssignChannel(u8 devHandle) {
                 WPADSetAutoSamplingBuf(chan, cb->autoSamplingBuf, cb->autoSamplingSize);
             }
             WPADiResetChannel_8005E8E0(chan);
-            lbl_8055DC08[chan] = FALSE;
+            wpadChannelInUse[chan] = FALSE;
             if (*(WPADCallback*)((u8*)cb + 0x7E4) != NULL) {
                 (*(WPADCallback*)((u8*)cb + 0x7E4))(chan, WPAD_ERR_NO_CONTROLLER);
             }
