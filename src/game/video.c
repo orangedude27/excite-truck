@@ -1106,8 +1106,8 @@ s32 fn_802E11A4(const char *name, u8 mode) {
 }
 
 #pragma opt_common_subs off
-/* Per-frame Bink movie update: close a movie that reports an error, open one if
- * none is loaded, then pump its frame and resync the frame timer when it drifts. */
+/* Per-frame Bink movie update: recover from a movie error, open the movie when
+   none is loaded, then advance its frame and resync the frame timer when it drifts. */
 void BinkMovie_Update(void) {
     struct BinkMovieInfo *movie = (struct BinkMovieInfo *)fn_802E0BA4();
     s32 nowMs;
@@ -1123,7 +1123,7 @@ void BinkMovie_Update(void) {
         fn_801186B8((void *)movie->binkHandle);
         nowMs = ((s32 (*)(void))KERNEL_GetTimeMs)();
         if (nowMs - movie->frameTimerMs > 0x96) {
-            Abend_Log(lbl_8034CBF8);
+            Abend_Log(lbl_8034CBF8); /* "bmovie: resyncing timer" */
             movie->frameTimerMs = nowMs - 0x20;
         }
         if (nowMs - movie->frameTimerMs > 0x1E) {
