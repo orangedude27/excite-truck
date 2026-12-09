@@ -184,31 +184,31 @@ extern "C" void *buildLineInfo(void *reader, const char *name) {
         virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
         virtual void v20(); virtual int getSection(const char *);
     };
-    CacheResource *line;
-    int count;
+    CacheResource *info;
+    int remaining;
     char *dst;
-    unsigned char c;
-    line = (CacheResource *)operatorNew(sizeof(CacheResource), LINE_INFO_TAG);
-    if (line != 0)
-        initLineBlocks(line->blocks);
-    dst = (char *)line;
-    count = sizeof(line->name);
+    unsigned char ch;
+    info = (CacheResource *)operatorNew(sizeof(CacheResource), LINE_INFO_TAG);
+    if (info != 0)
+        initLineBlocks(info->blocks);
+    dst = (char *)info;
+    remaining = sizeof(info->name);
     goto copy;
 count_check:
-    if (--count > 0)
+    if (--remaining > 0)
         goto copy;
     dst[-1] = 0;
     goto copied;
 copy:
-    c = *name++;
-    *dst++ = c;
-    if ((signed char)c != 0)
+    ch = *name++;
+    *dst++ = ch;
+    if ((signed char)ch != 0)
         goto count_check;
 copied:
-    buildAiExceptionList(line->blocks, ((ResourceReader *)reader)->getSection(sExceptionsSection));
-    ((void (*)(void *, void *))fillLineParams)(line->params, reader);
-    *(volatile int *)&line->buffer = 0;
-    return line;
+    buildAiExceptionList(info->blocks, ((ResourceReader *)reader)->getSection(sExceptionsSection));
+    ((void (*)(void *, void *))fillLineParams)(info->params, reader);
+    *(volatile int *)&info->buffer = 0;
+    return info;
 }
 #pragma cplusplus reset
 
