@@ -55,7 +55,7 @@ typedef struct SkagList_802B4BDC {
     int blocks;    /* +0x00 void **blocks: array of SkagBlock pointers */
     int count;     /* +0x04 blocks in the array */
     int capacity;  /* +0x08 */
-    int base;      /* +0x0C void *base: the blocks array, as fn_802B4DC0 frees it */
+    int base;      /* +0x0C void *base: the blocks array, as destroySkagList frees it */
 } SkagList_802B4BDC;
 
 /* Read through volatile: the game reloads the list pointer on every test. */
@@ -563,7 +563,7 @@ void fn_802B4BD8(void) {}
 
 extern int gSkagList[];
 extern void freeSkagTableBlock(void *);
-extern void fn_802B4DC0(void *);
+extern void destroySkagList(void *);
 __declspec(section ".sdata") extern int gSkagList[];
 #pragma push
 #pragma scheduling invalid_target
@@ -610,7 +610,7 @@ loop:
 check_count:
     if (count < SKAG_LIST->count)
         goto loop;
-    fn_802B4DC0(gSkagList);
+    destroySkagList(gSkagList);
 }
 #pragma pop
 
@@ -667,7 +667,7 @@ void fn_802B4D40(void *owner) {
     }
 }
 
-void fn_802B4DC0(void *arg0) {
+void destroySkagList(void *arg0) {
     /* Destroys the object stored at *arg0: frees its owned buffer, clears its
        first three fields, frees the object, and clears the slot. */
     void *object = *(void **)arg0;
