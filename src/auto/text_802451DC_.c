@@ -857,25 +857,25 @@ extern int updateUiAnimationClock(int);
 extern int suppressUiKeySound(void);
 /* Handle directional input events (0x125-0x128) for a widget, using flag at +0x19
  * to choose between selection/value changes and the alternate action path. */
-int handleDirectionInputEvent(void *arg0, int eventId) {
+int handleDirectionInputEvent(void *widget, int eventId) {
     switch (eventId) {
     case 0x125:
-        if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
+        if (*(unsigned char *)((char *)widget + 0x19) == 0) {
             setActiveWindowMenuIndex(0); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
     case 0x127:
-        if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
+        if (*(unsigned char *)((char *)widget + 0x19) == 0) {
             setActiveWindowMenuIndex(1); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
     case 0x126:
-        if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
+        if (*(unsigned char *)((char *)widget + 0x19) != 0) {
             setActiveWindowMenuIndex(0); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
     case 0x128:
-        if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
+        if (*(unsigned char *)((char *)widget + 0x19) != 0) {
             setActiveWindowMenuIndex(1); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
