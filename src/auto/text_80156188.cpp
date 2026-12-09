@@ -185,7 +185,7 @@ extern "C" char sIliPathFmt;
 /* Format a ghostcar resource path string: copy up to 0x20 bytes from the current
  * name source into a local buffer, normalize it, then append either .il0 (with an
  * optional '_' infix when a name is provided) or .ili depending on the flag. */
-s32 formatGhostcarResPath(void *out, s32 arg1, s32 nameArg, s32 useIl0Path) {
+/* Format a ghostcar/racing-line resource path: copy the ghost name from state into a buffer, strip its extension, then append .il0 (with optional '_' infix) or .ili. */ s32 formatGhostcarResPath(void *out, s32 outSize, s32 nameArg, s32 useIl0Path) {
     u8 buffer[0x20];
     u8 *src = getGhostState();
     s32 count = 0x20;
@@ -209,14 +209,14 @@ done:
             infix = (const char *)&sUnderscoreStr;
         else
             infix = (const char *)&sEmptyStr;
-        boundedSprintf((s32)out, arg1, sGhostcarResPathFmt, name, infix, buffer);
+        boundedSprintf((s32)out, outSize, sGhostcarResPathFmt, name, infix, buffer);
     } else {
         const char *text;
         if ((s8)*name != 0)
             text = (const char *)name;
         else
             text = (const char *)buffer;
-        boundedSprintf((s32)out, arg1, (const char *)&sIliPathFmt, text);
+        boundedSprintf((s32)out, outSize, (const char *)&sIliPathFmt, text);
     }
     return (s32)out;
 }
