@@ -786,7 +786,7 @@ void *fn_802BD478(int arg0, volatile int *arg1)
   return (void *) result;
 }
 #pragma pop
-void swapTreeListBlock(void *data, int dataBase) {
+/* Byte-swap the loaded treelist.trl TLST block in place and add loadBase to every stored offset to turn them into pointers. */ void swapTreeListBlock(void *block, int loadBase) {
     extern void fn_802BD69C(void *, int);
     extern void fn_802BD5B0(void *, int);
 #define SwapTreeFrameList fn_802BD69C
@@ -797,8 +797,8 @@ void swapTreeListBlock(void *data, int dataBase) {
        tree entry's frame list (+0x20) and near lists (+0x28/+0x30) from
        big-endian, then add `dataBase` to every stored offset to turn it into
        a real pointer. */
-    unsigned char *bytes = data;
-    struct TreeList *list = data;
+    unsigned char *bytes = block;
+    struct TreeList *list = block;
     char *entry;
     int offset;
     unsigned int index;
@@ -808,14 +808,14 @@ void swapTreeListBlock(void *data, int dataBase) {
     bytes[4] = b7; b0 = bytes[0]; b3 = bytes[3]; bytes[7] = b4;
     b1 = bytes[1]; b2 = bytes[2]; bytes[5] = bytes[6]; bytes[6] = b5;
     bytes[0] = b3; bytes[3] = b0; bytes[1] = b2; bytes[2] = b1;
-    *(int *)(bytes + 4) = RelocateOffset(*(int *)(bytes + 4), dataBase);
+    *(int *)(bytes + 4) = RelocateOffset(*(int *)(bytes + 4), loadBase);
     index = 0;
     offset = 0;
     while (index < list->entryCount) {
         entry = list->entries + offset;
-        SwapTreeFrameList(entry + 0x20, dataBase);
-        SwapTreeNearList(entry + 0x28, dataBase);
-        SwapTreeNearList(entry + 0x30, dataBase);
+        SwapTreeFrameList(entry + 0x20, loadBase);
+        SwapTreeNearList(entry + 0x28, loadBase);
+        SwapTreeNearList(entry + 0x30, loadBase);
         offset += TREE_ENTRY_SIZE;
         index++;
     }
