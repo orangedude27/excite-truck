@@ -1030,7 +1030,7 @@ struct EffectDesc {
 }
 
 /* Fill the "event dust" effect descriptor and store the created effect at self+0xC. */
-void spawnEventDustEffect(void *self, s32 effectSeed) {
+/* Fill the event-dust effect descriptor with the dust emitter settings and store the created effect at self+0xC. */ void spawnEventDustEffect(void *self, s32 effectSeed) {
     EffectDesc desc;
 
     clearEffectArgs(&desc.mode);
