@@ -911,8 +911,17 @@ void fn_80166E54(void *state) {
     *(float *)((char *)state + 0xC) += FRAME_TIME_STEP;
 }
 
+/* Floats the LFO and the ramp helpers take from the small-data pool. */
+#define CYCLE_FACTOR lbl_805618A0     /* 2.0f: up+down cycle = 2 * lfoPeriod */
+#define FLOAT_ONE lbl_805618D0        /* 1.0f */
+#define FLOAT_ZERO lbl_8056189C       /* 0.0f */
+#define FLOAT_NEG_ONE lbl_805618F4    /* -1.0f */
+#define SMOOTHSTEP_C1 lbl_805618F8    /* -2.0f / 3.0f: smoothstep(t) = -2t^3 + 3t^2 */
+#define SMOOTHSTEP_C2 lbl_805618FC
+#define CLOCK_EPSILON s_floatEpsilon    /* 2^-15: a time span at or below this is empty */
+
 /* Retarget a time-based float ramp. The ramp stores {value, target, startTime, endTime, rate}
-   in arg0[0..4]. If the target changes, advance toward it from the current interpolated
+   in ramp[0..4]. If the target changes, advance toward it from the current interpolated
    value and recompute the end time from the remaining distance and rate. */
 void retargetFloatRamp(float *ramp, float newTarget)
 {
