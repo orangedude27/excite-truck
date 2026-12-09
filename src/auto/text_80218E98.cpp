@@ -6128,19 +6128,22 @@ extern "C" void fn_80222800(void *resource, s32 x, s32 y, s32 *outX, s32 *outY, 
     }
 }
 #pragma pop
-/* Initializes an object with vtable lbl_8033F998 and an image/resource handle; uses given size or queries it. */
-extern "C" void *constructCollisionSpace(void *obj, s32 name, s32 width, s32 height) {
+/* CollisionSpace constructor (image flavor): install the vtable, load the image art
+ * by name via gxGetImageArt, and store width/height as floats — the given size when
+ * both are positive, otherwise the art's own dimensions. Paired with
+ * __dt__14CollisionSpaceFv_80222998, which restores the same vtable. */
+extern "C" void *constructCollisionSpace(void *space, s32 name, s32 width, s32 height) {
     typedef s32 (*CreateFn)(s32);
-    *(void **)obj = lbl_8033F998;
-    *(s32 *)((u8 *)obj + 4) = ((CreateFn)gxGetImageArt)(name);
+    *(void **)space = lbl_8033F998;
+    *(s32 *)((u8 *)space + 4) = ((CreateFn)gxGetImageArt)(name);
     if (width > 0 && height > 0) {
-        *(f32 *)((u8 *)obj + 8) = (f32)width;
-        *(f32 *)((u8 *)obj + 0xC) = (f32)height;
+        *(f32 *)((u8 *)space + 8) = (f32)width;
+        *(f32 *)((u8 *)space + 0xC) = (f32)height;
     } else {
-        *(f32 *)((u8 *)obj + 8) = (f32)gxGetImageWidth(*(s32 *)((u8 *)obj + 4));
-        *(f32 *)((u8 *)obj + 0xC) = (f32)gxGetImageHeight(*(s32 *)((u8 *)obj + 4));
+        *(f32 *)((u8 *)space + 8) = (f32)gxGetImageWidth(*(s32 *)((u8 *)space + 4));
+        *(f32 *)((u8 *)space + 0xC) = (f32)gxGetImageHeight(*(s32 *)((u8 *)space + 4));
     }
-    return obj;
+    return space;
 }
 
 extern "C" int lbl_8033F998[];
