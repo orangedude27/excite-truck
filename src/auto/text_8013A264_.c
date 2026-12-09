@@ -118,7 +118,7 @@ extern f32 lbl_80561424, lbl_80561428, lbl_8056142C; /* track max, track min and
 f32 fn_80134B58(f32 *, f32);                     /* value set for this key, or the default */
 
 #pragma scheduling on
-void *fn_8013A264(void *arg0) {
+void *initLineBlocks(void *arg0) {
     u8 *base = (u8 *)lbl_8032C118;
     *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58((f32 *)(base + 0u), 1.0f);
     *(f32 *)((u8 *)arg0 + 8) = fn_80134B58((f32 *)(base + 0x10), 1.0f);

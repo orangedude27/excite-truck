@@ -25,7 +25,7 @@ extern unsigned char lineInfoCache[];
 extern char *strchr(const char *, int);
 extern char *gameStrrchr(char *, int);
 extern void *operatorNew(int, const char *);
-extern void fn_8013A264(void *);
+extern void initLineBlocks(void *);
 extern void fn_8013BF3C(void);
 extern const char lbl_8032C414[];
 
@@ -38,7 +38,7 @@ extern const char lbl_8032C414[];
 typedef struct CacheResource {
     unsigned char name[0x40];   // at 0x00: the name the entry is filed under
     unsigned char blocks[0x20]; // at 0x40: block list head and line parameters;
-                                //        fn_8013A264 defaults them, fn_8013A598
+                                //        initLineBlocks defaults them, fn_8013A598
                                 //        frees the list with the resource
     float params[5];            // at 0x60: min_t, max_t, min_dist, curv_t and
                                 //        curv_dist; fn_8013BF3C sets the
@@ -190,7 +190,7 @@ extern "C" void *buildLineInfo(void *reader, const char *name) {
     unsigned char c;
     line = (CacheResource *)operatorNew(sizeof(CacheResource), LINE_INFO_TAG);
     if (line != 0)
-        fn_8013A264(line->blocks);
+        initLineBlocks(line->blocks);
     dst = (char *)line;
     count = sizeof(line->name);
     goto copy;
@@ -228,7 +228,7 @@ void *buildDefaultLineInfo(char *name) {
     char *dst;
     unsigned char c;
     if (line != 0)
-        fn_8013A264(line->blocks);
+        initLineBlocks(line->blocks);
     dst = (char *)line;
     count = sizeof(line->name);
     goto copy;
