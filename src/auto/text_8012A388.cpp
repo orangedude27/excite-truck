@@ -70,7 +70,7 @@ extern "C" u8 lbl_805599B8;
 extern "C" const char lbl_8032AE9C[];
 extern "C" void queueAndWaitForResourceSet(s32);
 extern "C" void initResTocManager(void);
-extern "C" s32 lbl_8055DFFC;
+extern "C" s32 gTocLibObject;
 extern "C" const char lbl_8032AE60[];
 extern "C" const char lbl_8032A8E8[];
 extern "C" void releaseResource(void *);
@@ -654,7 +654,7 @@ extern "C" s32 fn_8012ACA0(void *arg0, void *arg1, s32 arg2) {
     u8 *temp_r3_3;
     u8 *var_r25_2;
     char *dot;
-    if (lbl_8055DFFC == 0) Abend_Panic((const char *)(messages + 0x1D0), arg0);
+    if (gTocLibObject == 0) Abend_Panic((const char *)(messages + 0x1D0), arg0);
     var_r4 = (char *)arg0; var_r6 = sp10; var_r5 = 0x80;
     goto loop_5_copy;
 loop_5_limit:
@@ -1411,7 +1411,7 @@ extern "C" s32 fn_8012BE90(void) {
     void *allocatedObject = operatorNew(1, &lbl_805599B8);
     if (allocatedObject)
         queueAndWaitForResourceSet((s32)lbl_8032AE9C);
-    lbl_8055DFFC = (s32)allocatedObject;
+    gTocLibObject = (s32)allocatedObject;
     initResTocManager();
     return 1;
 }
@@ -1468,7 +1468,7 @@ extern "C" void fn_8012BF28(void) {
     u8 ch1, ch2;
     u8 ok;
     u8 *data;
-    if (lbl_8055DFFC == 0) return;
+    if (gTocLibObject == 0) return;
     table = lbl_802F8E50;
     paths[0] = *table++; paths[1] = *table++; paths[2] = *table;
     pathPtr = paths; i = 0;
@@ -2464,7 +2464,7 @@ extern "C" void initResTocManager(void) {
     u32 *entryBase;
     u32 endAddress;
 
-    if (lbl_8055DFFC != 0) {
+    if (gTocLibObject != 0) {
         queue = operatorNew(0xA24, lbl_8032ACA0);
         if (queue != 0) {
             *(void **)queue = lbl_8032ACB0;
@@ -3459,7 +3459,7 @@ extern "C" const char lbl_8032AEA8[];
 extern "C" const char lbl_8032AB9C[];
 extern "C" const char lbl_8032ABC8[];
 extern "C" const char lbl_8032ABEC[];
-extern "C" s32 lbl_8055DFFC;
+extern "C" s32 gTocLibObject;
 extern "C" s8 lbl_8055DFF8;
 extern "C" void *gResourceSetList;
 
@@ -3479,13 +3479,13 @@ extern "C" void fn_8012C4E8(void) {
 
     fn_8012DD00();
     fn_8012A67C();
-    tocObject = lbl_8055DFFC;
+    tocObject = gTocLibObject;
     if (tocObject != 0) {
         fn_8012BF24((void *)lbl_8032AEA8);
         fn_80128668((void *)tocObject);
     }
     set = (ResManager *)gResourceSetList;
-    lbl_8055DFFC = 0;
+    gTocLibObject = 0;
     lbl_8055DFF8 = 0;
     if (set != NULL) {
         while (set != NULL) {
