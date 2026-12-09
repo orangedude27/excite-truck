@@ -1692,7 +1692,7 @@ void *fn_80179824(void) {
     extern int fn_8026A368();
     extern void fn_802678E8();
     extern void fn_801B2D28();
-    extern void fn_801CEEC8();
+    extern void populateDamageCarSlots();
     extern void fn_801B848C();
     extern void fn_801E1EA4();
     extern void fn_80176C0C();
@@ -1745,7 +1745,7 @@ void *fn_80179824(void) {
         ((void (*)(void *, void *))(((void **)*o)[10]))(o, arg);
     }
     fn_801B2D28(p);
-    fn_801CEEC8(p);
+    populateDamageCarSlots(p);
     fn_801B848C(p);
     {
         int *t = tbl + 12;

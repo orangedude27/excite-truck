@@ -116,7 +116,7 @@ extern void refreshDamageCarSlots();
 /* Populate the 4 damage-car slots (+0x74, stride 0x18) of each 0xE0-byte record in manager
  * from the dmg_car_info table (gDamageCarInfo) and the referenced car object (getRegisteredObject),
  * then invoke refreshDamageCarSlots. */
-void fn_801CEEC8(void *manager) {
+void populateDamageCarSlots(void *manager) {
     register float zeroFloat;
     register char *record;
     register int zeroInt;
