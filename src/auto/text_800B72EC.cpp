@@ -14436,32 +14436,37 @@ struct SDHostRegIoctl {
     s32 pad14;
 };
 
-extern "C" s32 getSdHostControllerRegister(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+extern "C" s32 getSdHostControllerRegister(void *device, s32 reg, s32 *value, s32 arg3) {
     const char *logStrings = sdCardMessages;
     s32 result;
 
-    /* Issue IOS ioctl 2 for the given device/args; on success return the 4-byte output value via arg2. */
-    if (sdLibHeap < 0) {
+    /* Read one SD host-controller register through the IOS SD module's ioctl 2:
+     * the shared parameter block gets the register at +0x00, arg3 at +0x0C and a
+     * zero value at +0x10; on success the 4-byte answer is returned via value.
+     * Returns 0, or 0xC1000000 (IPC_E_FAIL) when the SD library was never
+     * initialised, value is NULL, or IOS failed; every failure ends in the
+     * "%s: exit rc is 0x%X" report. */
+    if (sdLibHeap < 0) { /* the SD library's heap: not initialised */
         result = (s32)0xC1000000;
     } else {
-        *(s32 *)lbl_8055DD7C = arg1;
-        *(s32 *)((u8 *)lbl_8055DD7C + 0xC) = arg3;
-        *(s32 *)((u8 *)lbl_8055DD7C + 0x10) = 0;
-        if (arg2 != 0) {
-            result = IOS_Ioctl(*(s32 *)arg0, 2, lbl_8055DD7C, 0x18, sdIoctlBuffer, 4);
+        ((SDHostRegIoctl *)lbl_8055DD7C)->reg = reg;
+        ((SDHostRegIoctl *)lbl_8055DD7C)->field0C = arg3;
+        ((SDHostRegIoctl *)lbl_8055DD7C)->value = 0;
+        if (value != 0) {
+            result = IOS_Ioctl(*(s32 *)device, SD_IOCTL_GET_HC_REG, lbl_8055DD7C, 0x18, sdIoctlBuffer, 4);
             if (result != 0) {
-                OSReport(logStrings + 0x74);
+                OSReport(logStrings + 0x74); /* "Read HC Register Failed" */
                 result = (s32)0xC1000000;
             } else {
-                *arg2 = *sdIoctlBuffer;
+                *value = *sdIoctlBuffer;
             }
         } else {
-            OSReport(logStrings + 0x90);
+            OSReport(logStrings + 0x90); /* "Read HC Register NULL ptr" */
             result = (s32)0xC1000000;
         }
     }
     if (result != 0) {
-        OSReport(logStrings + 0xAC, logStrings + 0x60, result);
+        OSReport(logStrings + 0xAC, logStrings + 0x60, result); /* "%s: exit rc is 0x%X" / "ISD_GetHCRegister" */
     }
     return result;
 }
