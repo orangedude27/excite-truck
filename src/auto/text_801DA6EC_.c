@@ -316,29 +316,30 @@ extern void freeObjectIfDeleting(void *, int);
 extern void releaseResourceThunk(void *);
 extern void unregisterManager(void *);
 #pragma scheduling off
-void *pathmanDestroy(void *object, int freeFlag) {
+/* PathMan destructor: releases every path slot's follower and resource, unregisters from the boot manager list, and optionally frees the instance. */
+void *pathmanDestroy(void *instance, int freeFlag) {
     #pragma scheduling invalid_target
-    unsigned char *entry;
-    int i;
-    if (object != 0) {
+    unsigned char *slot;
+    int index;
+    if (instance != 0) {
         void *vtableBase = sPathManVTable;
-        *(void **)object = vtableBase;
-        *(void **)((char *)object + 4) = (char *)vtableBase + 0x1C;
+        *(void **)instance = vtableBase;
+        *(void **)((char *)instance + 4) = (char *)vtableBase + 0x1C;
         gPathManInstance = (void *)0;
-        entry = (unsigned char *)object + 8;
-        for (i = 0; i < *(int *)((char *)object + 0x5808); i++) {
-            freeObjectIfDeleting(*(void **)(entry + 0x28), 1);
-            releaseResourceThunk(*(void **)(entry + 0x24));
-            entry += 0x2C;
+        slot = (unsigned char *)instance + 8;
+        for (index = 0; index < *(int *)((char *)instance + 0x5808); index++) {
+            freeObjectIfDeleting(*(void **)(slot + 0x28), 1);
+            releaseResourceThunk(*(void **)(slot + 0x24));
+            slot += 0x2C;
         }
-        if (object != 0) {
-            *(void **)object = sNw4rEffectVTable;
-            unregisterManager(object);
+        if (instance != 0) {
+            *(void **)instance = sNw4rEffectVTable;
+            unregisterManager(instance);
         }
         if (freeFlag > 0)
-            fn_80128668(object);
+            fn_80128668(instance);
     }
-    return object;
+    return instance;
 }
 #pragma scheduling on
 void fn_801DAEF4(void) {
