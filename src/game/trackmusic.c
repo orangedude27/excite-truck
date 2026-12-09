@@ -30,7 +30,7 @@ extern long gTrackMusicCurrentSong;
   
 extern void *findTrackMusicEntry();
 extern long getCurrentIdentSlot(void);
-extern long fn_8020F9F4(void);
+extern long findFreeTrackMusicSlot(void);
 extern int stricmp(const char *, const char *);
 // Track-music file list: m_entries is an array of m_count char* song paths
 // (fn_8020F950 fills it from the dash's scanned music table), m_capacity is how
@@ -269,7 +269,7 @@ void fn_8020F730(void)
 }
 
 #pragma scheduling invalid_target
-/* Return the index of the first free slot (slot state byte == 0) in the current context's 8 groups of 8 track-music entries, scanning groups in order; returns 0 when every slot is taken. */ long fn_8020F9F4(void) {
+/* Return the index of the first free slot (slot state byte == 0) in the current context's 8 groups of 8 track-music entries, scanning groups in order; returns 0 when every slot is taken. */ long findFreeTrackMusicSlot(void) {
     char *groupSlots;
     long slotIndex;
     long groupIndex;
@@ -339,7 +339,7 @@ char *key;
         entry += 0x64;
         if (index >= 0x40) break;
     }
-    return entries + fn_8020F9F4() * 0x64;
+    return entries + findFreeTrackMusicSlot() * 0x64;
 }
 #pragma dont_inline reset
 #pragma pop
@@ -1413,6 +1413,6 @@ extern signed char gTrackMusicSongLoaded2;
  // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8020F730(void);
-extern long fn_8020F9F4(void);
+extern long findFreeTrackMusicSlot(void);
 extern int stricmp(const char *, const char *);
 extern int fn_8002B1D8(const char *, const char *, int);
