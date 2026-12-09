@@ -53,7 +53,7 @@ extern int sprintf(char *, const char *, ...);
 extern void fn_802D07E4(char *, s32);
 extern u16 previousCombo;
 extern u32 screenshotCount;
-extern const char lbl_8034D1C0[];
+extern const char shotNameFormat[];
 #pragma scheduling invalid_target
 s32 readLatestKey(void) {
     /* Screenshot hotkey check: shift the recent-input history, and when the
@@ -83,7 +83,7 @@ s32 readLatestKey(void) {
     if (combo != 0x17B) goto done;
 check:
     if (previousCombo != 0x112) goto done;
-    sprintf(fileName, lbl_8034D1C0, screenshotCount);
+    sprintf(fileName, shotNameFormat, screenshotCount);
     fn_802D07E4(fileName, combo == 0x17B);
     combo = 0;
     screenshotCount++;
