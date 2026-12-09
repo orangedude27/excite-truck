@@ -3326,9 +3326,7 @@ void fn_802D3420(void) {
     gXformDirty = 1;
 }
 void fn_802D362C(s32 arg0) {
-    volatile unsigned char color[4];
-    unsigned int packed;
-    unsigned int temp;
+    typedef struct { unsigned char r, g, b, a; } Color4;
 
     GXSetTexCopySrc((u16)*(int *)(gGxParams + 0x1C), (u16)*(int *)(gGxParams + 0x20), (u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28));
     GXSetTexCopyDst((u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28), 0x27, 0);
@@ -3348,13 +3346,7 @@ void fn_802D362C(s32 arg0) {
     GXSetBlendMode(1, 4, 5, 3);
     GXSetZMode(0, 3, 0);
     GXSetTexCoordGen2(0, 1, 0xC, 0x3C, 0, 0x7D);
-    packed = ((unsigned int (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0);
-    color[3] = packed;
-    temp = packed >> 24;
-    color[0] = temp;
-    color[2] = packed >> 8;
-    color[1] = packed >> 16;
-    ((void (*)(int, void *))GXSetTevColor)(1, (void *)color);
+    ((void (*)(int, Color4))GXSetTevColor)(1, ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0));
     fn_802D3420();
 }
 
