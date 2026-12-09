@@ -57,8 +57,8 @@ public:
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8033BDC0;
-__declspec(section ".rodata") extern char lbl_8033BDC0;
+extern char soundBaseVtable;
+__declspec(section ".rodata") extern char soundBaseVtable;
 extern int lbl_8055ED80;
 extern "C" void fn_80208620(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
@@ -327,7 +327,7 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
     #define auxFlagsDirty  (*(unsigned char *)((char *)object + 0x4F))
     #define queuedParam    (*(int *)((char *)object + 0x50))
 
-    vtable = &lbl_8033BDC0;
+    vtable = &soundBaseVtable;
     strncpy(nameBuf, (const char *)name, 0xC);
     nameBuf[12] = 0;
     sound = 0;
@@ -390,10 +390,10 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 
 #pragma dont_inline on
 extern "C" void *fn_802066C8(void *object, u32 shouldFree) {
-    /* Destructor-like cleanup: reset vtable to lbl_8033BDC0, detach/clear the handle at +0xC via lbl_8055ED80 manager helpers, and optionally free the object. */
+    /* Destructor-like cleanup: reset vtable to soundBaseVtable, detach/clear the handle at +0xC via lbl_8055ED80 manager helpers, and optionally free the object. */
     if (object != 0) {
         int handle = *(int *)((char *)object + 0xC);
-        *(void **)object = (void *)&lbl_8033BDC0;
+        *(void **)object = (void *)&soundBaseVtable;
         if (handle != 0) {
             fn_80208620(lbl_8055ED80, object);
             Sound_releaseVoice(lbl_8055ED80, *(int *)((char *)object + 0xC));
@@ -455,7 +455,7 @@ extern "C" void fn_802067C8(void *object, void *context, int arg) {
     }
 }
 #pragma scheduling on
-/* Base-class no-op for Sound3D's per-frame update virtual (vtable lbl_8033BDC0
+/* Base-class no-op for Sound3D's per-frame update virtual (vtable soundBaseVtable
  * at +0x14), called every frame by Sound3D::update; derived sounds override it.
  * The base implementation does nothing, so it compiles to a bare 'blr'. */
 extern "C" void fn_80206820(void) {
@@ -502,7 +502,7 @@ enum VoiceSndState {
 
 /* One of the game's 3D sounds -- "Sound3D" is the name its pool allocation
  * uses (lbl_8033BD3C), with "SoundDash" (lbl_8033BD4C) beside it.  The base
- * vtable is lbl_8033BDC0: +0x08 destructor, +0x0C update, +0x10 the mix-value
+ * vtable is soundBaseVtable: +0x08 destructor, +0x0C update, +0x10 the mix-value
  * flush below (shared by every derived class), +0x14 the per-frame work.
  * Mix values are queued here with a dirty flag each (the setters set both);
  * the update virtuals push the flagged ones to the VoiceSnd and clear them.
@@ -637,7 +637,7 @@ extern "C" void fn_80206B08(void) {
  * fn_80206B08 and Sound3D_unusedHook) sitting between the Sound3D mix-value flush
  * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
  * calls them and none of this module's sound vtables (lbl_8033BD78,
- * lbl_8033BD90, lbl_8033BDA8, lbl_8033BDC0 -- four slots each) points at them,
+ * lbl_8033BD90, lbl_8033BDA8, soundBaseVtable -- four slots each) points at them,
  * so they are hooks the original source left without a body. */
 extern "C" void fn_80206B0C(void) {
 	return;
@@ -648,7 +648,7 @@ extern "C" void fn_80206B0C(void) {
  * (fn_80206B08, fn_80206B0C, this one) between the Sound3D mix-value flush
  * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
  * none of this module's sound vtables (lbl_8033BD78, lbl_8033BD90,
- * lbl_8033BDA8, lbl_8033BDC0) has a slot for them. */
+ * lbl_8033BDA8, soundBaseVtable) has a slot for them. */
 extern "C" void Sound3D_unusedHook(void) {
 	return;
 }
@@ -656,7 +656,7 @@ extern "C" void Sound3D_unusedHook(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
-    /* Base-class Sound3D::update (vtable lbl_8033BDC0 slot +0x0C): flush this
+    /* Base-class Sound3D::update (vtable soundBaseVtable slot +0x0C): flush this
      * pass's queued mix values -- volume, rate and the effect-send flags -- to
      * the VoiceSnd being played and clear their dirty flags, then chain on to
      * the mix-value flush every sound class shares (slot +0x10, fn_80206A5C). */
@@ -717,8 +717,8 @@ extern float lbl_80563214;
 extern float lbl_80563218;
 extern float lbl_8056321C;
 extern float lbl_80563200;
-extern char lbl_8033BDC0;
-__declspec(section ".rodata") extern char lbl_8033BDC0;
+extern char soundBaseVtable;
+__declspec(section ".rodata") extern char soundBaseVtable;
 extern "C" void fn_80208620(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
