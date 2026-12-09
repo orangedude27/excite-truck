@@ -2342,12 +2342,12 @@ void *fn_8014E4BC(void *arg0)
   base[0x228] = 0;
   return arg0;
 }
-extern s32 fn_801DF074(s32, s32);
+extern s32 tryShowPopup(s32, s32);
 #pragma cplusplus on
 #pragma processor 750
 extern "C" void dispatchBetaraceEvent(s32 playerIndex, s32 eventType, f32 eventValue) {
     extern void *betamasterInstance;
-    extern s32 fn_801DF074(s32, s32);
+    extern s32 tryShowPopup(s32, s32);
     struct RaceEntry {
         u8 pad[0xC0];
     };
@@ -2380,7 +2380,7 @@ extern "C" void dispatchBetaraceEvent(s32 playerIndex, s32 eventType, f32 eventV
             case 1:
                 *(f32 *)(entry + 0x44) = lbl_80561688;
                 if (*(s32 *)((u8 *)getRegisteredObject(playerIndex) + 0x1F0) == 0x50)
-                    fn_801DF074(1, 1);
+                    tryShowPopup(1, 1);
                 break;
             case 6:
                 *(f32 *)(entry + 0x48) = lbl_80561688;

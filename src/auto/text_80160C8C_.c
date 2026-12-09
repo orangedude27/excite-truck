@@ -122,7 +122,7 @@ extern s32 lbl_8055A0E0;
 extern s32 lbl_8055A0E8;
 
 extern int fn_801C5B60(void);
-extern void fn_801DF074(int, int);
+extern void tryShowPopup(int, int);
 extern int getDeitySlotCount(void);
 extern void fn_80276DC8(int);
 extern void fn_80176734(void);
@@ -1487,7 +1487,7 @@ extern "C" void fn_80162178(void *controller, s32 arg1) {
 /* Shows popup 8 when the DSP capability flag read by fn_801C5B60 is clear. */
 void fn_80162214(void) {
     if (fn_801C5B60() == 0) {
-        fn_801DF074(8, 0);
+        tryShowPopup(8, 0);
     }
 }
 
@@ -1541,7 +1541,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
     f32 minAlignment,one,minSpeedSq;
     f32 dirX,dirY;
     s32 resetCarIndex;
-    if (fn_801C5B60()==0) fn_801DF074(8,0);
+    if (fn_801C5B60()==0) tryShowPopup(8,0);
     if (((Dummy_801638A0 *)mgr)->f7()==0) {
         one=lbl_80561840; minAlignment=lbl_80561854; minSpeedSq=lbl_80561850;
         for (carIndex=0,carTable=lbl_804348E8;carIndex<getDeitySlotCount();carTable++,carIndex++) {
@@ -1964,7 +1964,7 @@ done:
     } else {
         mgr[0x9C] = 0;
     }
-    if (fn_801C5B60() == 0) fn_801DF074(8, 0);
+    if (fn_801C5B60() == 0) tryShowPopup(8, 0);
     if (((State_80162BA8 *)mgr)->f9() == 0) {
         one = lbl_80561840; minAlignment = lbl_80561854; minSpeedSq = lbl_80561850;
         for (carIndex = 0, carTable = lbl_804348E8; carIndex < getDeitySlotCount(); carTable++, carIndex++) {
@@ -2427,7 +2427,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
     f32 dirX,dirY;
     /* The time limit was reached: stop the challenge before anything else. */
     if (((*(f32 *)(mgr+0x98)>*(f32 *)(mgr+0x84))&1)!=0) mgr[0x56D]=1;
-    if (fn_801C5B60()==0) fn_801DF074(8,0);
+    if (fn_801C5B60()==0) tryShowPopup(8,0);
     if (((Dummy_801638A0 *)mgr)->f7()==0) {
         one=lbl_80561840; minAlignment=lbl_80561854; minSpeedSq=lbl_80561850;
         for (carIndex=0,carTable=lbl_804348E8;carIndex<getDeitySlotCount();carTable++,carIndex++) {
@@ -3307,7 +3307,7 @@ struct LevelSelectMenu {
     if (challenge_step_min <= fn_80161D50()) {
         if (challenge_step_max > fn_80161D50()) {
             if (((struct LevelSelectMenu *)menu)->popupShown == 0) {
-                fn_801DF074(8, 1);
+                tryShowPopup(8, 1);
                 ((struct LevelSelectMenu *)menu)->popupShown = 1;
             }
         }
