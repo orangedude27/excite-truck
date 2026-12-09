@@ -5,7 +5,7 @@
 extern int lbl_8055FB28, gTreeCount, gTreeList, lbl_8055FB34, lbl_8055CFA0;
 extern int lbl_8055FB40;
 extern char lbl_804C0810[];
-extern char lbl_804C0E10[];
+extern char gTreeHitRecords[];
 extern f32 lbl_8055FB38;
 extern f32 lbl_80564E50;
 extern char lbl_8034AEF8[], lbl_8034AF04[];
@@ -117,7 +117,7 @@ void *fn_802C120C(void) {
     int slotIndex;
     void *record;
     slotIndex = lbl_8055FB34;
-    record = (char *)&lbl_804C0E10 + slotIndex * 0x48;
+    record = (char *)&gTreeHitRecords + slotIndex * 0x48;
     lbl_8055FB34 = (slotIndex + 1) % 8;
     fn_802C1180(record);
     return record;
@@ -134,7 +134,7 @@ void *fn_802C120C(void) {
 #define treeCount      gTreeCount /* trees in treeList */
 #define treeClassTable lbl_804C0810 /* the TreeClass table */
 #define treeClassCount lbl_8055FB28 /* classes in it */
-#define hitRecords     lbl_804C0E10 /* the TreeHitRecord ring */
+#define hitRecords     gTreeHitRecords /* the TreeHitRecord ring */
 #define hitIndex       lbl_8055FB34 /* next slot of that ring */
 #define hitTime        lbl_8055FB38 /* time of the hit being applied */
 #define listener       lbl_8055FB40 /* this subsystem's dispatch object */
@@ -469,7 +469,7 @@ extern "C" void updateTreeHitSwings(float time)
   scale = lbl_80564E6C;
   ageUpper = lbl_80564E60;
   ageLower = lbl_80564E5C;
-  hit = (struct TreeHitRecord *)lbl_804C0E10;
+  hit = (struct TreeHitRecord *)gTreeHitRecords;
   hitIndex = 0;
   do
   {
@@ -524,7 +524,7 @@ void updateTreeHits(void) {
     scores[10] = -1000.0f;
     scores[12] = -1000.0f;
     scores[14] = -1000.0f;
-    char *pendingNode = (char *)&lbl_804C0E10;
+    char *pendingNode = (char *)&gTreeHitRecords;
     int slot = 0;
     do {
         fn_802C1180(pendingNode);
@@ -567,7 +567,7 @@ void fn_802C1A08(void) {}
  * lbl_8055CFA0  base of the tree handles fn_801500 hands out: handle - base is
  *               the index in the tree list, which is what the level objects
  *               report when something hits them
- * lbl_804C0E10  the eight queued hits (ring, next slot lbl_8055FB34); fn_802C1C34
+ * gTreeHitRecords  the eight queued hits (ring, next slot lbl_8055FB34); fn_802C1C34
  *               queues one, fn_802C1180 hands its pose back to the tree and
  *               updateTreeHitSwings swings the tree about the hit axis (time lbl_8055FB38)
  * lbl_80564E50 / lbl_80564E54  0.0f / 1.0f
@@ -652,7 +652,7 @@ extern void fn_801796EC(int, void *, int);
     f32 coord;
     f32 z;
     /* Hand back the pose of every queued hit waiting for this tree. */
-    base = lbl_804C0E10;
+    base = gTreeHitRecords;
     for (treeIndex = 0; treeIndex < 8; treeIndex++, base += sizeof(struct TreeHitRecord)) {
         hitIndex = ((Dispatch *)hit)->getTreeHandle() - lbl_8055CFA0;
         if (((struct TreeHitRecord *)base)->tree != 0 &&
