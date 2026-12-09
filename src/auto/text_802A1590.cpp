@@ -335,20 +335,20 @@ extern "C" int stricmp(const char*, const char*);
 extern "C" void Abend_Panic(const char*, const char*);
 #pragma use_lmw_stmw off
 /* Look up a trail system type ID by name from a static name/ID table. */
-extern "C" s32 getTrailSystemType(const char *name) {
-    register s32 table[12];
-    register s32 *src = (s32 *)sTrailSystemTable;
-    register s32 *dst = table;
-    register s32 *entry = table;
+/* Maps a terrain surface name ("dust", "asphalt", "grass", "sand", "water", "mud") to its trail system type id 1-6 via the sTrailSystemTable copy; panics on an unknown name. */ extern "C" s32 getTrailSystemType(const char *name) {
+    register s32 typeTable[12];
+    register s32 *srcTable = (s32 *)sTrailSystemTable;
+    register s32 *copy = typeTable;
+    register s32 *pair = typeTable;
     register unsigned int i = 0;
-    *dst++ = *src++; *dst++ = *src++; *dst++ = *src++; *dst++ = *src++;
-    *dst++ = *src++; *dst++ = *src++; *dst++ = *src++; *dst++ = *src++;
-    *dst++ = *src++; *dst++ = *src++; *dst++ = *src++; *dst = *src;
+    *copy++ = *srcTable++; *copy++ = *srcTable++; *copy++ = *srcTable++; *copy++ = *srcTable++;
+    *copy++ = *srcTable++; *copy++ = *srcTable++; *copy++ = *srcTable++; *copy++ = *srcTable++;
+    *copy++ = *srcTable++; *copy++ = *srcTable++; *copy++ = *srcTable++; *copy = *srcTable;
     do {
-        if (stricmp(name, (const char *)entry[0]) == 0)
-            return ((s32 *)((char *)table + 4))[i * 2];
+        if (stricmp(name, (const char *)pair[0]) == 0)
+            return ((s32 *)((char *)typeTable + 4))[i * 2];
         ++i;
-        entry += 2;
+        pair += 2;
     } while (i < 6);
     ((void (*)(const char *, ...))Abend_Panic)(sTrailInvalidTypeMsg, name);
     return 0;
