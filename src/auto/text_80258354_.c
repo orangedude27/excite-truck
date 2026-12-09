@@ -282,16 +282,17 @@ done:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-void drawUIObjectPicture(void *arg0, const char *arg1, int flags, int arg3, float x, float y)
+/* Find the named entry in the UI object manager's table (0x48-byte UIObjectEntry records, case-insensitive) and draw its art-set picture at natural size; flags 2/4 anchor x right/centre and 0x40/0x10 anchor y below/centre; colorIndex tints the quad. */
+void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex, float x, float y)
 {
   int index = 0;
   int offset = 0;
   int result;
-  float c;
-  float s;
+  float width;
+  float height;
   goto check;
   loop:
-  result = stricmp((const char *) ((*((unsigned int *) (((char *) arg0) + 4))) + offset), arg1);
+  result = stricmp((const char *) ((*((unsigned int *) (((char *) mgr) + 4))) + offset), name);
   switch (((unsigned int) __cntlzw(result)) >> 5)
   {
     case 0:
@@ -302,7 +303,7 @@ void drawUIObjectPicture(void *arg0, const char *arg1, int flags, int arg3, floa
       goto found;
   }
   check:
-  if (index < (*((int *) (((char *) arg0) + 8))))
+  if (index < (*((int *) (((char *) mgr) + 8))))
   {
     goto loop;
   }
@@ -312,26 +313,26 @@ void drawUIObjectPicture(void *arg0, const char *arg1, int flags, int arg3, floa
   {
     return;
   }
-  index = (*((int *) (((char *) arg0) + 4))) + (index * 0x48);
-  c = getPictureWidth(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
-  s = getPictureHeight(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
+  index = (*((int *) (((char *) mgr) + 4))) + (index * 0x48);
+  width = getPictureWidth(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
+  height = getPictureHeight(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
   if (flags & 2)
   {
-    x -= c;
+    x -= width;
   }
   else if (flags & 4)
   {
-    x -= lbl_80563ACC * c;
+    x -= lbl_80563ACC * width;
   }
   if (flags & 0x40)
   {
-    y += s;
+    y += height;
   }
   else if (flags & 0x10)
   {
-    y += lbl_80563ACC * s;
+    y += lbl_80563ACC * height;
   }
-  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), arg3);
+  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, width, height, *((int *) (index + 0x44)), colorIndex);
 }
 #pragma opt_common_subs off
 /* Find the named entry in the UI object manager's table (0x48-byte UIObjectEntry records, case-insensitive) and draw its art-set picture scaled by `scale`; flags 2/4 anchor x right/centre and 0x40/0x10 anchor y below/centre; colorIndex tints the quad. */ void drawUIObjectPictureScaled(void *mgr, const char *name, int flags, int colorIndex, float x, float y, float scale)
