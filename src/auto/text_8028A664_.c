@@ -696,14 +696,14 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 #pragma push
 #pragma processor gekko
 /* Create the built-in paint-splat emitter ("paint splat", drawn with
- * splash.tex) and keep its handle in lbl_8055F704, or clear that handle when
+ * splash.tex) and keep its handle in gPaintSplatHandle, or clear that handle when
  * the particle subsystem is switched off (bit 0 and bit 3 of the subsystem
  * flags lbl_8055D430).  Unlike the other emitters, whose settings come from a
  * parameter file (fn_8028E654), the splats get fixed defaults written here:
  * 128 splats of 0.5 s, spawning in a 5.0 box and fading out from an opaque
  * cyan. */
 void createPaintSplatEffect(void) {
-    extern s32 lbl_8055D430, lbl_8055F704;
+    extern s32 lbl_8055D430, gPaintSplatHandle;
     extern char sSplashTextureName[], sPaintSplatName[];
     extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, kScalarNegOnePointFive, kScalarOnePointFive, kScalarZero;
     extern void clearEffectArgs(void *);
@@ -735,17 +735,17 @@ void createPaintSplatEffect(void) {
         cfg.green = kScalarOne;
         cfg.blue = kScalarOne;
         cfg.red = kScalarZero;
-        lbl_8055F704 = createParticleEffect(&cfg, sPaintSplatName, texture);
+        gPaintSplatHandle = createParticleEffect(&cfg, sPaintSplatName, texture);
     } else {
-        lbl_8055F704 = 0;
+        gPaintSplatHandle = 0;
     }
 }
 #pragma pop
-extern s32 lbl_8055F704;
+extern s32 gPaintSplatHandle;
 extern void fn_8028E398();
 void fn_8028B4CC(void) {
     /* Destroy the built-in paint-splat emitter if present, then clear its handle. */
-#define gPaintSplatEmitter lbl_8055F704
+#define gPaintSplatEmitter gPaintSplatHandle
 #define destroyEmitter fn_8028E398
     if (gPaintSplatEmitter != 0) {
         destroyEmitter(gPaintSplatEmitter);
@@ -947,7 +947,7 @@ s32 fn_8028BB14(s32 payload) {
      * event-script dispatcher in world/event.c).  Its 0x18-byte payload holds
      * the world position a splat lands at and the direction it is thrown in;
      * 20 paint splats are dropped into the built-in splat emitter
-     * lbl_8055F704 (created by createPaintSplatEffect) at that spot, each one getting its
+     * gPaintSplatHandle (created by createPaintSplatEffect) at that spot, each one getting its
      * own random jitter from the emitter's spawn box.  Returns the number of
      * payload bytes the dispatcher steps over.  Proposed name: EvtHdlSplat. */
     struct SplatEvent {
@@ -958,7 +958,7 @@ s32 fn_8028BB14(s32 payload) {
     struct SplatEvent *event = (struct SplatEvent *)payload;
     s32 i = 0;
     do {
-        fn_8028E584((void *)lbl_8055F704, (s32)event, event->velocity);
+        fn_8028E584((void *)gPaintSplatHandle, (s32)event, event->velocity);
         i++;
     } while (i < 0x14);
     return 0x18;
