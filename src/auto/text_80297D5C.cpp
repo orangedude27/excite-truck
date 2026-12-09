@@ -402,7 +402,7 @@ extern "C" void tickEmitterSlotPool(void *slotPool) {
 }
 
 extern "C" void *findFreeShadowSlot(void *);
-extern "C" int fn_802984D0(void *, void *, void *, void *, void *, void *);
+extern "C" int buildShadowQuad(void *, void *, void *, void *, void *, void *);
 extern "C" void fn_80299338(void *, unsigned int, void *, void *, void *, short);
 extern void *lbl_8055F7C4;
 #pragma push
@@ -411,7 +411,7 @@ extern "C" int allocateShadowSlot(void *slotPool, void *param1, void *param2, vo
     register int slotIndex;
     short localAngle = angle;
     void *slot = findFreeShadowSlot(slotPool);
-    if (slot == 0 || fn_802984D0(slotPool, slot, param1, param2, param3, &localAngle) == 0) {
+    if (slot == 0 || buildShadowQuad(slotPool, slot, param1, param2, param3, &localAngle) == 0) {
         return -1;
     }
     /* Initializes an allocated 0x2C-byte slot and registers it, returning its index or -1 on failure. */
@@ -429,14 +429,14 @@ extern "C" void fn_8029840C(void *owner, int index) {
 }
 
 #pragma pop
-extern "C" int fn_802984D0(void*, void*, void*, void*, void*, void*);
+extern "C" int buildShadowQuad(void*, void*, void*, void*, void*, void*);
 extern "C" void fn_802994C0(void*, unsigned int);
 extern "C" void fn_80299338(void*, unsigned int, void*, void*, void*, short);
 /* Build an item from the base entry at index and, if validation succeeds, register it. */
 extern "C" void fn_80298458(int arg0, int arg1, void* arg2, void* arg3, void* arg4, short arg5) {
     short value = arg5;
     int item = arg0 + arg1 * 0x2c;
-    if (fn_802984D0((void*)arg0, (void*)item, arg2, arg3, arg4, &value) != 0) {
+    if (buildShadowQuad((void*)arg0, (void*)item, arg2, arg3, arg4, &value) != 0) {
         fn_802994C0(lbl_8055F7C4, arg1);
         fn_80299338(lbl_8055F7C4, arg1, (void*)item, (void*)(item + 0xc), (void*)(item + 0x18), value);
     }
@@ -453,7 +453,7 @@ extern int lbl_8055CA7C;
 #pragma push
 #pragma processor 750
 #pragma scheduling reset
-extern "C" int fn_802984D0(void* unused, void* arg1, void* arg2, void* arg3, void* arg4, void* ctx) {
+extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3, void* arg4, void* ctx) {
     float* out = (float*)arg1;
     float* base = (float*)arg2;
     float* d1 = (float*)arg3;
