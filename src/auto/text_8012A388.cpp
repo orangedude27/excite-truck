@@ -155,7 +155,7 @@ extern "C" s32 loadResourceFromNameList(void *, s32, s32);
 /* Byte-swap the five little-endian u32 fields of a resource-table entry in place
  * (dataTag, id, size, offset, crc at +0x20..+0x33), clear its flags and useCount,
  * and mask id down to 16 bits. Returns the entry pointer. */
-extern "C" s32 byteSwapResEntry(void *entry) {
+/* Byte-swap the five little-endian u32 fields (dataTag, id, size, offset, crc) of one struct ResEntry in place, clear flags/useCount, and mask id to 16 bits; returns the entry. */ extern "C" s32 byteSwapResEntry(void *entry) {
     u8 idByte0, tagByte0, sizeByte0, offsetByte0, crcByte0;
     u8 idByte1, tagByte1, sizeByte1, offsetByte1, crcByte1;
     idByte0 = *(u8 *)((u8 *)entry + 0x24);
