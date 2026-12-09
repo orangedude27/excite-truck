@@ -697,44 +697,35 @@ error:
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void UiGroup_FocusPreviousWidget(void *menuGroup) {
-    /* Move menu selection to the previous eligible widget, scanning backward from the current one. */
-    class Dummy {
-    public:
-        virtual int f0(); virtual int f1(); virtual int f2(); virtual int f3();
-        virtual int f4(); virtual int f5(); virtual int f6(); virtual int f7();
-        virtual int f8(); virtual int f9(); virtual int f10(); virtual int f11();
-        virtual int f12(); virtual int f13(); virtual int f14(); virtual int f15();
-        virtual int f16(); virtual int f17(); virtual int f18(); virtual int f19();
-        virtual int f20(); virtual int f21(); virtual int f22(); virtual int f23();
-        virtual int f24();
-    };
-    char *base = (char *)menuGroup;
+    /* Move the menu onto the previous eligible widget, scanning backward from the current
+       one and wrapping round the group's widget array.  A widget is passed over unless it is
+       showing (its `shown` flag set, or its off-timer not run down yet -- see
+       updateWidgetFadeTimers), answers yes to IsSelectable() and is enabled. */
+    UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     int scan;
-    float threshold;
-    int currentWidget;
+    float zeroTime;
     int i;
-    currentWidget = *(int *)(base + 0x450);
-    if (currentWidget != 0) scan = findWidgetIndex(menuGroup, (void *)currentWidget);
+    if (group->current != 0) scan = findWidgetIndex(menuGroup, group->current);
     else scan = 0;
-    threshold = uiMenuZero;
-    for (i = 0; i < *(int *)(base + 0x430) - 1; i++) {
-        char *entry;
-        void *widget;
-        int eligible;
+    zeroTime = uiMenuZero; /* 0.0f */
+    for (i = 0; i < group->widgetCount - 1; i++) {
+        char *widgetSlot;
+        UiWidget *widget;
+        int visible;
         scan--;
-        entry = base + (((scan + *(int *)(base + 0x430)) %
-                        *(int *)(base + 0x430)) * 4);
-        widget = *(void **)(entry + 0x30);
-        eligible = 0;
-        if (*(unsigned char *)((char *)widget + 0x1A) != 0) goto eligible_yes;
-        if (*(float *)((char *)widget + 0x20) >= threshold) goto eligible_yes;
+        widgetSlot = (char *)group + (((scan + group->widgetCount) %
+                        group->widgetCount) * 4);
+        widget = (UiWidget *)*(void **)(widgetSlot + 0x30); /* group->widgets[] */
+        visible = 0;
+        if (widget->shown != 0) goto eligible_yes;
+        if (widget->offTimer >= zeroTime) goto eligible_yes;
         goto eligible_check;
     eligible_yes:
-        eligible = 1;
+        visible = 1;
     eligible_check:
-        if (eligible != 0) {
-            if (((Dummy *)widget)->f24() != 0 &&
-                *(unsigned char *)((char *)widget + 0x1B) != 0) {
+        if (visible != 0) {
+            if (widget->IsSelectable() != 0 &&
+                widget->enabled != 0) {
                 UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
                 return;
             }
