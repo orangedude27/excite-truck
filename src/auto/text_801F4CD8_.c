@@ -292,8 +292,6 @@ extern float const255;
 
 extern char gPropCareerWin[];
 extern char gMsgMeshFlagsCantBeRigid[];
-extern char gPropFlag[];
-extern char gPropRigid[];
 __declspec(section ".sdata") extern char gPropFlag[];
 __declspec(section ".sdata") extern char gPropRigid[];
 #pragma cplusplus on
