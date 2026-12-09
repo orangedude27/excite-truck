@@ -12,11 +12,11 @@ struct E7FC { char pad[0x28]; int v28; unsigned int v30; };
 
 /* One entry of a resource manager's table (stride 0x44); the name is at +0x00
  * (findResourceEntry compares it with stricmp). The five words at +0x20 are stored
- * byte-reversed and swapped by fn_8012A388 when the table is read in. */
+ * byte-reversed and swapped by byteSwapResEntry when the table is read in. */
 struct ResEntry {
     /* 0x00 */ char name[0x20];
     /* 0x20 */ u32 dataTag; /* fourcc the caller must ask for, e.g. 'SFX0', 'ETOC' */
-    /* 0x24 */ u32 id;      /* 16-bit id (fn_8012A388 keeps only its low half) */
+    /* 0x24 */ u32 id;      /* 16-bit id (byteSwapResEntry keeps only its low half) */
     /* 0x28 */ s32 size;    /* data size; the object is allocated with 0x80 bytes more */
     /* 0x2C */ s32 offset;  /* offset in the manager's archive (+ manager+0x80) */
     /* 0x30 */ u32 crc;     /* CRC the extracted data has to match */
@@ -155,7 +155,7 @@ extern "C" s32 loadResourceFromNameList(void *, s32, s32);
 /* Byte-swap the five little-endian u32 fields of a resource-table entry in place
  * (dataTag, id, size, offset, crc at +0x20..+0x33), clear its flags and useCount,
  * and mask id down to 16 bits. Returns the entry pointer. */
-extern "C" s32 fn_8012A388(void *entry) {
+extern "C" s32 byteSwapResEntry(void *entry) {
     u8 idByte0, tagByte0, sizeByte0, offsetByte0, crcByte0;
     u8 idByte1, tagByte1, sizeByte1, offsetByte1, crcByte1;
     idByte0 = *(u8 *)((u8 *)entry + 0x24);
@@ -523,7 +523,7 @@ enum { RST0_HEADER_SIZE = 0x34 };
 #define File_readExact      fn_802E39D0
 #define Rst0Header_byteSwap fn_8012A80C
 #define Rst0Header_validate validateRst0Header
-extern "C" s32 fn_8012A388(void *);
+extern "C" s32 byteSwapResEntry(void *);
 extern "C" s32 streamCloseThunk(s32);
 extern "C" void closeStreamHandle(s32);
 extern "C" const char lbl_8032AC68[];
@@ -554,7 +554,7 @@ extern "C" s32 fn_8012AA60(void *resource, s32 avail, s32 unusedOffset) {
     valid = (u32)__cntlzw((u32)(computeCRC32(entry, entryCount * 0x44) - expectedCrc)) >> 5;
     if (valid != 0) {
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            fn_8012A388(entry);
+            byteSwapResEntry(entry);
             if (*(s32 *)((char *)entry + 0x2C) + *(s32 *)((char *)entry + 0x28) <= avail) {
                 if (fn_8012A470(resource, entryIndex, entry, tableBase) == 0) {
                     valid = 0;
@@ -711,7 +711,7 @@ loop_10_done:
         var_r25_2 = temp_r3_3 + 0x14; var_r26 = 0;
         goto loop_23_test;
 loop_23:
-        fn_8012A388(var_r25_2);
+        byteSwapResEntry(var_r25_2);
         var_r25_2 += 0x44; var_r26 += 1;
 loop_23_test:
         if (var_r26 < *(u32 *)(temp_r3_3 + 0xC)) goto loop_23;
@@ -1530,7 +1530,7 @@ suffix_done_2:
                             t=data[0x10]; data[0x10]=data[0x13]; data[0x13]=t; t=data[0x11]; data[0x11]=data[0x12]; data[0x12]=t;
                             u32 magic = *(u32 *)data; if (magic != 0 || *(u32 *)(data+4) != 0x14)
                                 Abend_Panic(lbl_8032AE60, magic, 0, *(u32 *)(data+4), 0x14);
-                            entry = data+0x14; n=0; while (n < *(u32 *)(data+0xC)) { fn_8012A388(entry); entry += 0x44; ++n; }
+                            entry = data+0x14; n=0; while (n < *(u32 *)(data+0xC)) { byteSwapResEntry(entry); entry += 0x44; ++n; }
                         }
                         if (data != 0) {
                             if ((u32)header[2] != *(u32 *)(data+8)) {
@@ -2310,7 +2310,7 @@ extern "C" void fn_8012D8A8(s32 arg0) {
 // gResTocManager is the external-TOC manager built by initResTocManager (0xA24 bytes):
 // a pool of 0x20 mount nodes at +0x8 and the list of mounted sets at +0xA18.
 // Every mounted set has a "<set>.toc" resource whose data is an ETOC block: a
-// ResTocHeader followed by entryCount ResTocEntry records (fn_8012A388 knows an
+// ResTocHeader followed by entryCount ResTocEntry records (byteSwapResEntry knows an
 // entry's fields).  The block is written little-endian, so its words are
 // byte-reversed in place the first time it is read in.
 
@@ -2435,7 +2435,7 @@ path_ready:
         entry = toc + RES_TOC_HEADER_SIZE; entryIndex = 0;
         goto entry_test;
 entry_loop:
-        fn_8012A388(entry);  // byte-reverse one entry
+        byteSwapResEntry(entry);  // byte-reverse one entry
         entry += RES_TOC_ENTRY_SIZE; entryIndex += 1;
 entry_test:
         if (entryIndex < *(u32 *)(toc + 0xC)) goto entry_loop;  // entryCount
@@ -2780,7 +2780,7 @@ path_all_done:
         tocEntry = bytes + 0x14; entryIndex = 0;
         goto entries_test;
 entries_loop:
-        fn_8012A388(tocEntry); tocEntry += 0x44; entryIndex += 1;
+        byteSwapResEntry(tocEntry); tocEntry += 0x44; entryIndex += 1;
 entries_test:
         if (entryIndex < *(u32 *)(bytes + 0xC)) goto entries_loop;
     }
@@ -3208,7 +3208,7 @@ path_ready:
         entry = toc + RES_TOC_HEADER_SIZE; entryIndex = 0;
         goto entry_test;
 entry_loop:
-        fn_8012A388(entry);  // byte-reverse one entry
+        byteSwapResEntry(entry);  // byte-reverse one entry
         entry += RES_TOC_ENTRY_SIZE; entryIndex += 1;
 entry_test:
         if (entryIndex < *(u32 *)(toc + 0xC)) goto entry_loop;  // entryCount
