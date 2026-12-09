@@ -1624,7 +1624,7 @@ char fn_801796B4(void) {
  * (fn_80177F40) copies it to lbl_8055E45F, whose previous-frame value
  * fn_801796C4 returns; vehicle/camera code reads it to snap positions instead
  * of following normally.  The challenge level-select menu sets it while it is
- * up (fn_80164F50) and clears it once the player confirms a choice. */
+ * up (initChallengeLevelSelectMenu) and clears it once the player confirms a choice. */
 void fn_801796BC(unsigned char menuActive) {
     lbl_8055E45E = menuActive;
 }

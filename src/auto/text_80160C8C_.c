@@ -3268,7 +3268,7 @@ extern s32 lbl_8055E4D0;
 #define selected_subtask_index lbl_8055E304
 
 /* The challenge level-select menu sub-task (vtable lbl_8032F790): the fields
- * fn_80164D38 resets, fn_80164F50 seeds and handleMenuNavigationInput edits from menu input. */
+ * fn_80164D38 resets, initChallengeLevelSelectMenu seeds and handleMenuNavigationInput edits from menu input. */
 struct LevelSelectMenu {
     /* 0x00 */ void *vtable;
     /* 0x04 */ u8 confirmed;   /* the player confirmed the selection */
@@ -3354,7 +3354,7 @@ struct LevelSelectMenu {
  * challenge sub-task list count), clear the menu state bytes, set the camera and
  * the popup range values, and push the level-select popup with the two message
  * keys held in the UI string pool. */
-void fn_80164F50(void *arg0) {
+void initChallengeLevelSelectMenu(void *arg0) {
     extern void fn_801796BC(unsigned char);
     extern s32 getLocalizedText(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
