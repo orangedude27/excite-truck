@@ -153,7 +153,7 @@ void GXResetTevSwapModes0To4(void) {
 /* Set up the single-texture TEV pipeline: texcoord 0 comes from TEX0 through the
  * identity matrix, stage 0 outputs TEXC with the raster alpha, and standard
  * SRCALPHA/INVSRCALPHA blending is enabled. */
-void GXSetupSingleTextureTevPipeline(void) {
+/* Sets up the single-texture TEV pipeline: texcoord 0 from TEX0 via identity matrix, one texgen, stage 0 shows TEXC with raster alpha (RASA), add/no-scale combiner ops, and SRCALPHA/INVSRCALPHA blending. */ void GXSetupSingleTextureTevPipeline(void) {
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY,
                       GX_FALSE, GX_PTIDENTITY);
     GXSetNumTexGens(1);
