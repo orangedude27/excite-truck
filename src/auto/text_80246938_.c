@@ -1739,7 +1739,7 @@ extern void fn_8020A634(void);
     }
 }
 #pragma pop
-s32 fn_80248FB0(void *stunt, s32 button) {
+s32 checkStuntInputWindow(void *stunt, s32 button) {
     s32 nowMs, startMs, durationMs;
     /* Timed input window for a stunt tracker (+0x18 state, +0x1C start ms,
      * +0x20 duration ms, +0x24 enabled-button mask): while ready (state 1)
