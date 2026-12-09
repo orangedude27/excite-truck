@@ -295,7 +295,7 @@ void fn_802E7C64(void) {
 }
 #pragma pop
 extern int WPADSetSamplingCallback(int, int);
-extern int fn_8006022C(int);
+extern int WPADiCloseChannel(int);
 extern int WPADTeardown(void);
 extern int fn_8005EE7C(void);
 extern char lbl_8034D908[];
@@ -321,7 +321,7 @@ extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
 
     shutdownIndex = 0;
     do {
-        fn_8006022C(shutdownIndex);
+        WPADiCloseChannel(shutdownIndex);
         shutdownIndex++;
     } while (shutdownIndex < 4);
 

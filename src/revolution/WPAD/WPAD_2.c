@@ -4374,7 +4374,7 @@ s32 WPADiAssignChannel(u8 deviceHandle) {
 }
 
 // Disconnect a WPAD channel and clear its saved Bluetooth device information.
-void fn_8006022C(s32 chan)
+void WPADiCloseChannel(s32 chan)
 {
     s32 status;
     WPADCB* cb;
