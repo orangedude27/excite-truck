@@ -6,19 +6,6 @@
 extern float f32Zero2;
 void seekPathCursor(int, float);
 #pragma cplusplus on
-struct Obj801DACA0 {
-    virtual float f0();
-    virtual float get();
-};
-struct Ctx801DACA0 {
-    void *vtable;
-    void **items;
-    int count;
-    char padC[4];
-    char info[16];
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 /* Virtual interface of a pathman client object. */
 struct PathManClient {
     virtual float f0();
