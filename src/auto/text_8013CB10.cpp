@@ -307,7 +307,7 @@ extern "C" void resetAnimPlayer(int);
 extern "C" f32 lbl_80561594;
 extern "C" f32 lbl_80561598;
 extern "C" f32 lbl_8056159C;
-extern "C" f32 fn_8001DAF0(f32 *);
+extern "C" f32 getTimerFraction(f32 *);
 extern "C" u8 lbl_8042FB3C[];
 extern "C" char lbl_8032C96C[];
 extern "C" void destroyEntrySetHolder(int, int);
@@ -1872,7 +1872,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
             if (delta < *(f32 *)(dataObj + 0xC8)) active = 1;
         }
         if (active != 0) {
-            delta = (fn_8001DAF0((f32 *)(dataObj + 0xC8)) - lbl_80561498) / lbl_80561498;
+            delta = (getTimerFraction((f32 *)(dataObj + 0xC8)) - lbl_80561498) / lbl_80561498;
             factor = lbl_805614AC;
             factor = factor < delta ? factor : delta;
             factor = factor > lbl_805614A4 ? lbl_805614A4 : factor;
@@ -1990,7 +1990,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
         active = 0;
         if (diff >= lbl_805614A4 && diff < *(f32 *)(self + 0x74)) active = 1;
         if (active) {
-            ratio = (fn_8001DAF0((f32 *)(self + 0x74)) - lbl_80561538) / lbl_8056154C;
+            ratio = (getTimerFraction((f32 *)(self + 0x74)) - lbl_80561538) / lbl_8056154C;
             ratio = lbl_805614AC < ratio ? lbl_805614AC : ratio;
             ratio = ratio > lbl_805614A4 ? ratio : lbl_805614A4;
             opacity = lbl_805614A4 + ratio * lbl_805614AC;
@@ -2019,7 +2019,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
             active = 0;
             if (diff >= lbl_805614A4 && diff < *(f32 *)(self + 0x6C)) active = 1;
             if (active) {
-                ratio = (fn_8001DAF0((f32 *)(self + 0x6C)) - lbl_80561538) / lbl_8056154C;
+                ratio = (getTimerFraction((f32 *)(self + 0x6C)) - lbl_80561538) / lbl_8056154C;
                 ratio = lbl_805614AC < ratio ? lbl_805614AC : ratio;
                 ratio = ratio > lbl_805614A4 ? ratio : lbl_805614A4;
                 opacity = lbl_805614A4 + ratio * lbl_805614AC;
@@ -2055,7 +2055,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   }
   if (flag != 0)
   {
-    f32 v = fn_8001DAF0((f32 *) (b + 0xA8));
+    f32 v = getTimerFraction((f32 *) (b + 0xA8));
     s32 c = fn_8013F438(v);
     s32 col = (c << 24) | 0xFF7F00;
     fn_8013F498(outA, outB, v);
@@ -2192,7 +2192,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
             s32 flag = 0;
             if ((d1 >= lbl_805614A4) && (d1 < *(f32 *)(a + 0x7C))) flag = 1;
             if (flag) {
-                d2 = fn_8001DAF0((f32 *)(a + 0x7C));
+                d2 = getTimerFraction((f32 *)(a + 0x7C));
                 if (d2 < lbl_805614BC) v26 = lbl_805614BC;
                 else if (d2 > lbl_805614AC) v26 = lbl_805614AC;
                 else if (d2 > lbl_805614A4) v26 = d2 * (-2.0f * d2 * d2) + 3.0f * d2 * d2;
@@ -2210,7 +2210,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
             s32 flag = 0;
             if ((d1 >= lbl_805614A4) && (d1 < *(f32 *)(a + 0x84))) flag = 1;
             if (flag) {
-                d2 = fn_8001DAF0((f32 *)(a + 0x84));
+                d2 = getTimerFraction((f32 *)(a + 0x84));
                 if (d2 < lbl_805614BC) v26 = lbl_805614BC;
                 else if (d2 > lbl_805614AC) v26 = lbl_805614AC;
                 else if (d2 > lbl_805614A4) v26 = d2 * (-2.0f * d2 * d2) + 3.0f * d2 * d2;
@@ -2279,7 +2279,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
     }
 }
 
-extern "C" f32 fn_8001DAF0(f32 *);
+extern "C" f32 getTimerFraction(f32 *);
 extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void notifyScoreOverlayUpdate(s32, s32);
 extern "C" f64 lbl_805614D8;
@@ -2291,7 +2291,7 @@ extern "C" f64 lbl_805614D8;
     if (sinceLastAdd >= lbl_805614A4 && sinceLastAdd < *(f32 *)(record + 0x98))
         freshAdd = 1;
     if (freshAdd != 0 && *(s32 *)(record + 0x80) > 0x32) {
-        f32 remainingFrac = lbl_805614AC - fn_8001DAF0((f32 *)(record + 0x98));
+        f32 remainingFrac = lbl_805614AC - getTimerFraction((f32 *)(record + 0x98));
         f32 lastAddScore = (f32)*(s32 *)(record + 0x80);
         shownScore = *(s32 *)(record + 0x10C) - (s32)(lastAddScore * remainingFrac);
     }
@@ -2334,7 +2334,7 @@ extern "C" char lbl_8032CA58[];
         if (missed != 0) {
             void *missedStartItem = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA48);
             void *missedEndItem = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA58);
-            f32 windowRatio = fn_8001DAF0((f32 *)&bounds->low0);
+            f32 windowRatio = getTimerFraction((f32 *)&bounds->low0);
             hudDrawFormatted(missedStartItem, missedEndItem, (const char *)*(s32 *)((char *)missedStartItem + 0x1C), (f64)(windowRatio * windowRatio));
         }
     }
@@ -2346,7 +2346,7 @@ extern "C" char lbl_8032CA58[];
 #pragma scheduling invalid_target
 extern void fn_80147BD0(s32, s32, s32, s32, s32, f32);
 extern f32 lbl_805614C4;
-extern f32 fn_8001DAF0(f32 *);
+extern f32 getTimerFraction(f32 *);
 extern f32 fn_8013CB3C(void);
 #pragma processor 750
 #pragma processor 750
@@ -2368,7 +2368,7 @@ extern f32 fn_8013CB3C(void);
         var_r0 = 1;
     }
     if (var_r0) {
-        fn_8001DAF0((f32 *)((u8 *)item + 0xD8));
+        getTimerFraction((f32 *)((u8 *)item + 0xD8));
         temp_r28 = ((VString *)*(void **)((u8 *)obj + 0x54))->get((const char *)(base + 0x3B0));
         temp_r29 = ((VString *)*(void **)((u8 *)obj + 0x54))->get((const char *)(base + 0x448));
         temp_r3 = ((VString *)*(void **)((u8 *)obj + 0x54))->get((const char *)(base + 0x3A0));
@@ -2433,7 +2433,7 @@ extern f32 fn_8013CB3C(void);
                 v = (v > lbl_805614A4) ? v : lbl_805614A4;
                 fn_80147BD0((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
             } else {
-                f32 ratio = lbl_805614C4 * fn_8001DAF0((f32 *)((u8 *)item + 0xD8));
+                f32 ratio = lbl_805614C4 * getTimerFraction((f32 *)((u8 *)item + 0xD8));
                 f32 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
                 v = (v > lbl_805614A4) ? v : lbl_805614A4;
@@ -4769,7 +4769,7 @@ extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
     }
     if (inWindow != 0) {
         /* Progress past the window's half way point, kept in 0..1. */
-        elapsed = (fn_8001DAF0((f32 *)(gate + 0xC8)) - lbl_80561498) / lbl_80561498; /* 0.5 */
+        elapsed = (getTimerFraction((f32 *)(gate + 0xC8)) - lbl_80561498) / lbl_80561498; /* 0.5 */
         growth = lbl_805614AC; /* 1.0 */
         growth = growth < elapsed ? growth : elapsed;
         growth = growth > lbl_805614A4 ? growth : lbl_805614A4;

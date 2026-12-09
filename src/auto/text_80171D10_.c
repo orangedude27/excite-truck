@@ -1768,7 +1768,7 @@ void fn_80174918(void *arg0, int arg1)
   extern void boundedSprintf(void *, int, void *, float);
   extern void hudSetEntryText(void *, const char *, ...);
   extern float getGameElapsedSeconds(void *);
-  extern float fn_8001DAF0(void *);
+  extern float getTimerFraction(void *);
   extern void notifyScoreOverlayUpdate(int, int);
   extern float getGameTimeSeconds();
   extern char lbl_80330F48[];
@@ -1948,7 +1948,7 @@ void fn_80174918(void *arg0, int arg1)
       }
       if (ok != 0)
       {
-        y = fn_8001DAF0(((unsigned char *) arg0) + 0x184);
+        y = getTimerFraction(((unsigned char *) arg0) + 0x184);
         if (y >= lbl_80561A50)
         {
             if (y > lbl_80561A40)
@@ -1979,7 +1979,7 @@ void fn_80174918(void *arg0, int arg1)
       }
       if (ok != 0)
       {
-        y = fn_8001DAF0(((unsigned char *) arg0) + 0x17C);
+        y = getTimerFraction(((unsigned char *) arg0) + 0x17C);
         if (y < lbl_80561A50)
         {
           val = y;
@@ -2010,7 +2010,7 @@ void fn_80174918(void *arg0, int arg1)
       }
       if (ok != 0)
       {
-        y = fn_8001DAF0(((unsigned char *) arg0) + 0x18C);
+        y = getTimerFraction(((unsigned char *) arg0) + 0x18C);
         if (y < lbl_80561A50)
         {
           val = y;
@@ -2041,7 +2041,7 @@ void fn_80174918(void *arg0, int arg1)
       }
       if (ok != 0)
       {
-        y = fn_8001DAF0(((unsigned char *) arg0) + 0x174);
+        y = getTimerFraction(((unsigned char *) arg0) + 0x174);
         if (y < lbl_80561A50)
         {
           val = y;

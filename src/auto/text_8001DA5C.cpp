@@ -131,7 +131,7 @@ extern "C" f32 getGameElapsedSeconds(void) {
 }
 
 #pragma dont_inline on
-extern "C" f32 fn_8001DAF0(void *arg0) {
+extern "C" f32 getTimerFraction(void *arg0) {
     f32 value = (getGameElapsedSeconds() - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
     f32 result = lbl_80560470;
     result = result < value ? result : value;
@@ -569,7 +569,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
      * `playerIndex` the player index (each slot is 4 floats: [0]=start time,
      * [1]=last level, [2]=progress, [3]=last warn level) and `slotId` the
      * slot's id.  Picks the betalyt layout variant, scales a "bar" pane by the
-     * player's shared progress (fn_8001DAF0), then renders the slot's text
+     * player's shared progress (getTimerFraction), then renders the slot's text
      * line - fading it in over the first second after the player's level
      * rose - and stores the resolved id back into the slot. */
     struct Slot { u8 pad[0x28]; f32 startTime; f32 lastLevel; f32 progress; f32 lastWarn; };
@@ -608,7 +608,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 slot->lastLevel = ((f32 (*)(void *))getGameElapsedSeconds)(&slot->startTime);
             }
         }
-        scaled = lbl_80560494 - fn_8001DAF0(&slot->progress);
+        scaled = lbl_80560494 - getTimerFraction(&slot->progress);
         src = (PaneData *)layout->getPane(stringTable + 0x26C);
         if (src != 0) {
             barPane.w0 = src->w0;
@@ -625,7 +625,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
             barPane.w18 = color;
             barPane.w1c = src->w1c;
             barPane.f10 = scaled2;
-            barPane.w18 = fn_80147C50(color & 0xFFFFFF, color, fn_8001DAF0(&slot->progress));
+            barPane.w18 = fn_80147C50(color & 0xFFFFFF, color, getTimerFraction(&slot->progress));
             ((void (*)(void *))drawEntryText)(&barPane);
         }
         if (value >= 0) {
@@ -649,13 +649,13 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 }
                 if (fadingIn != 0) {
                     stringTable = (char *)((s32 (*)(s32))__AXGetStackHead)(value);
-                    if (fn_8001DAF0(&slot->startTime) > lbl_80560464) {
-                        t = (fn_8001DAF0(&slot->startTime) - lbl_80560470) / lbl_80560498;
+                    if (getTimerFraction(&slot->startTime) > lbl_80560464) {
+                        t = (getTimerFraction(&slot->startTime) - lbl_80560470) / lbl_80560498;
                         t = (lbl_80560470 < t) ? lbl_80560470 : t;
                         t = (t > lbl_80560474) ? t : lbl_80560474;
                         textPane.f10 *= lbl_80560470 + t * lbl_8056049C;
                     } else {
-                        t = (fn_8001DAF0(&slot->startTime) - lbl_80560464) / lbl_80560498;
+                        t = (getTimerFraction(&slot->startTime) - lbl_80560464) / lbl_80560498;
                         t = (lbl_80560470 < t) ? lbl_80560470 : t;
                         t = (t > lbl_80560474) ? t : lbl_80560474;
                         textPane.f10 *= lbl_805604A0 + t * lbl_805604A4;
@@ -664,7 +664,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                     textPane.f10 *= scaled;
                     {
                         register u32 color2 = textPane.w18;
-                        textPane.w18 = fn_80147C50(color2 & 0xFFFFFF, color2, fn_8001DAF0(&slot->progress));
+                        textPane.w18 = fn_80147C50(color2 & 0xFFFFFF, color2, getTimerFraction(&slot->progress));
                     }
                 }
                 hudSetEntryText(&textPane, stringTable);
