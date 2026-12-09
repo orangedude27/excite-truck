@@ -5745,7 +5745,7 @@ extern void fn_80121C68(s32, void *, void *);
 extern void fn_80122E08(s32, void *, s32, void *);
 extern void fn_80122ED8(s32, void *, s32, void *);
 extern void fn_80122FA4(s32, void *, s32, void *);
-extern void fn_80123CEC(s32, void *, s32, void *);
+extern void fftSplitCore(s32, void *, s32, void *);
 extern void fftBitReverse(s32, s32, void *);
 extern void fn_80123E98(void *, void *);
 extern void bitReverseFFTBuffer(void *);
@@ -5770,7 +5770,7 @@ extern void fn_80125098(void *);
         } else if (quarter > 0x20) {
             fn_80122FA4(length, samples, nw, w);
         } else {
-            fn_80123CEC(length, samples, nw, w);
+            fftSplitCore(length, samples, nw, w);
         }
         fftBitReverse(length, ip, samples);
     } else if (length > 8) {
@@ -5809,7 +5809,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * n > 32: one twiddled butterfly stage over the whole array (fn_80122518,
      * taking its twiddles from w + nw - n/4), then the four quarters of n/4
      * floats transformed -- recursively through fn_80122E08/fn_80122ED8 while
-     * n > 512, by the flat loops fn_80122FA4 once n/4 > 32 and fn_80123CEC below
+     * n > 512, by the flat loops fn_80122FA4 once n/4 > 32 and fftSplitCore below
      * that -- and last the bit-reversal permutation with conjugation
      * (fn_80121400, bitrv2conj), which puts the decimation-in-frequency result
      * back in natural order.
@@ -5829,7 +5829,7 @@ extern void fn_80122518(s32, u8 *, void *);
         } else if (m > 0x20) {
             fn_80122FA4(count, data, twiddleLen, twiddles);
         } else {
-            fn_80123CEC(count, data, twiddleLen, twiddles);
+            fftSplitCore(count, data, twiddleLen, twiddles);
         }
         fn_80121400(count, (s32 *)bitReverseTable, (f32 *)data);
     } else if (count > 8) {
@@ -7135,13 +7135,13 @@ void fn_80122FA4(s32 arg0, void *arg1, s32 arg2, void *arg3)
       {
         f32 *q;
         fn_801233F8(n, (volatile f32 *) (a + k), pa);
-        fn_80123CEC(n, a + k, arg2, w);
+        fftSplitCore(n, a + k, arg2, w);
         q = a + (m + k);
         fn_801237C4(n, q, pb);
         fftSplitCoreMirror(n, q, arg2, w);
         q = a + (k + (m * 2));
         fn_801233F8(n, (volatile f32 *) q, pa);
-        fn_80123CEC(n, q, arg2, w);
+        fftSplitCore(n, q, arg2, w);
       }
 
     }
@@ -7149,7 +7149,7 @@ void fn_80122FA4(s32 arg0, void *arg1, s32 arg2, void *arg3)
     {
       f32 *q = a + (arg0 - n);
       fn_801233F8(n, (volatile f32 *) q, pa);
-      fn_80123CEC(n, q, arg2, w);
+      fftSplitCore(n, q, arg2, w);
     }
   }
 }
@@ -7180,9 +7180,9 @@ void fn_801231B8(s32 n, void *data, s32 index, void *table) {
         step8 = step * 8;
         for (i = step - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di, p = (f32 *)((u8 *)p + step8)) {
             fn_801233F8(size, p, (f32 *)((u8 *)table + (index - (size >> 1)) * 4));
-            fn_80123CEC(size, p, index, table);
+            fftSplitCore(size, p, index, table);
             fn_801233F8(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - (size >> 1)) * 4));
-            fn_80123CEC(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
+            fftSplitCore(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
         }
         for (i = di - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di * 2, p = (f32 *)((u8 *)p + step * 16)) {
             fn_801237C4(size, p, (f32 *)((u8 *)table + (index - size) * 4));
@@ -7705,7 +7705,7 @@ void fn_801237C4(s32 n, void *arg1, void *arg2) {
 
 #pragma opt_lifetimes off
 #pragma scheduling reset
-void fn_80123CEC(s32 count, void *dst, s32 srcIndex, void *src) {
+void fftSplitCore(s32 count, void *dst, s32 srcIndex, void *src) {
     /* Forward FFT core: run the four quarter-size butterfly kernels over dst (count 0x40 or 0x80), taking twiddle factors from src at indices derived from srcIndex. */
     void *twiddleTable = src;
     void *twiddlesA;
