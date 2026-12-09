@@ -34,7 +34,7 @@ extern s32 fn_802C9A58(void);
 #define MSG_LAP_BODY_0 lbl_802FCBEC      /* "lap_body_0" */
 #define MSG_LAP_BODY_1_WS lbl_802FCBF8   /* "lap_body_1_ws", the widescreen lap number */
 #define MSG_LAP_DENOMINATOR lbl_802FCBC8 /* "lap_denominator", the 4:3 lap number */
-extern void fn_80013BD0(void *, s32, s32, s32);
+extern void updateLapInfoHud(void *, s32, s32, s32);
 typedef struct { void *vtable; s32 field4; } VtblObj;
 extern f32 lbl_80560360, lbl_80560368, lbl_8056036C, lbl_80560370, lbl_80560374, lbl_80560398;
 extern f32 readFrameTime(void);
@@ -79,7 +79,7 @@ void fn_80148134(f32 *, f32 *, s32, f32, f32);
 #pragma scheduling invalid_target
 #pragma pool_strings off
 /* Update the lap counter display elements on a race overlay. */
-extern "C" void fn_80013BD0(void *raceOverlay, s32 currentLap, s32 totalLaps, s32 showDenominator) {
+extern "C" void updateLapInfoHud(void *raceOverlay, s32 currentLap, s32 totalLaps, s32 showDenominator) {
     class Obj {
     public:
         virtual void v0();
@@ -193,7 +193,7 @@ void fn_80013EAC(s32 screen, s32 count, s32 arg2) {
     if (count >= 1) {
         value = count;
     }
-    fn_80013BD0(obj, value, arg2, 0);
+    updateLapInfoHud(obj, value, arg2, 0);
 }
 
 #pragma cplusplus on
@@ -916,7 +916,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 totalLaps = *(s32 *)((u8 *)gSession->rules + 0x8);
                 curLap = *(s32 *)((u8 *)gSession->standing + 0x10);
                 if (curLap > 1) lap = curLap;
-                fn_80013BD0(overlay->layout, lap < totalLaps ? lap : totalLaps, totalLaps, 1);
+                updateLapInfoHud(overlay->layout, lap < totalLaps ? lap : totalLaps, totalLaps, 1);
             }
             if (gSession->hudMask & HUD_DAMAGE) {
                 /* The truck's position is a 0..1 pair; 1.0 - it, times 100, is the
