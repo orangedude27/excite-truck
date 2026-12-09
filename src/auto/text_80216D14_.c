@@ -377,23 +377,22 @@ int findWidgetAt(void *, int, int);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void UiGroup_PointerPress(void *menuGroup, int screenX, int screenY) {
-    /* Second pointer-press handler: while no widget is being held, hit-test the
-       group's widgets, hold the one under the pointer, move the menu onto it when it
-       is selectable and not the current widget yet, and give it the press at the
-       group-local position. */
-    char *base = (char *)menuGroup;
+    /* While no widget is being held down, hit-test the group's widgets, hold the
+       one under the pointer, move the menu onto it when it is selectable and not
+       the current widget yet, and give it the press at the group-local position. */
+    struct UiMenuGroup *group = (struct UiMenuGroup *)menuGroup;
     int localX;
     int localY;
     int hitIndex;
-    UiWidget *widget;
-    if (*(void **)(base + 0x44C) == 0) {
-        localX = screenX - *(int *)(base + 0x454);
-        localY = screenY - *(int *)(base + 0x458);
+    struct UiWidget *widget;
+    if (group->pressed == 0) {
+        localX = screenX - group->originX;
+        localY = screenY - group->originY;
         hitIndex = findWidgetAt(menuGroup, localX, localY);
         widget = 0;
-        if (hitIndex >= 0) widget = (UiWidget *)*(void **)(base + hitIndex * 4 + 0x30);
-        *(void **)(base + 0x44C) = widget;
-        if (widget != 0 && *(void **)(base + 0x450) != widget) {
+        if (hitIndex >= 0) widget = (struct UiWidget *)group->widgets[hitIndex];
+        group->pressed = widget;
+        if (widget != 0 && group->current != widget) {
             if (widget->IsSelectable() != 0) {
                 UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
             }
