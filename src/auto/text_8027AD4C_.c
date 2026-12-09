@@ -523,7 +523,7 @@ void fn_8027B60C(void *container) {
 /* Initialize event path/goal data for all player groups: load career entries
  * (3 per player) and challenge entries (2 per player) into the global table
  * and mark it initialized. */
-void initPlayerGroupEventEntries(void) {
+/* Load the career (ep_career.val, 3 slots) and challenge (ep_chal.val, 2 slots) event-path entries for all 4 player groups and mark the table initialized, saving/restoring the game mode around it. */ void initPlayerGroupEventEntries(void) {
     long savedMode;
     char *playerBase;
     char *careerSlot;
