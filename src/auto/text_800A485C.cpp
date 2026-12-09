@@ -1629,7 +1629,7 @@ extern "C" s32 vfipdmDiskTransfer(void *device, s32 arg1, s32 sector, s32 offset
 }
 
 // Matched by preserving the unsigned arg1 comparison while using the existing s32 signature.
-extern "C" s32 fn_800A6728(void *arg0, s32 arg1) {
+extern "C" s32 stepDeviceRequest(void *arg0, s32 arg1) {
     /* Step a pending device operation: on active state invoke its callback,
      * record nonzero callback results, then decrement state when complete or
      * when arg1 requests finalization; return 0 on idle/not-ready. */
@@ -2014,7 +2014,7 @@ mark_ready:
 }
 
 extern "C" s32 advanceDeviceOperation(void *);
-extern "C" s32 fn_800A6728(void *, s32);
+extern "C" s32 stepDeviceRequest(void *, s32);
 extern "C" s32 fn_800A6B74(void *);
 extern "C" s32 fn_800A728C(void *device) {
     s32 result;
@@ -2030,7 +2030,7 @@ extern "C" s32 fn_800A728C(void *device) {
     result = fn_800A6B74(device);
     if (result == 0)
         goto setflag;
-    fn_800A6728(*(void **)((u8 *)device + 4), 0);
+    stepDeviceRequest(*(void **)((u8 *)device + 4), 0);
     return result;
 retC:
     return 0xC;
@@ -2123,7 +2123,7 @@ extern "C" s32 writeSectorsToDevice(void *arg0, s32 arg1, u32 arg2, s32 arg3, s3
 #pragma dont_inline on
 extern "C" s32 fn_800A7568(void *arg0, s32 arg1) {
     /* Process an SD/request object: if open (flag8) bind driver and step via
-     * fn_800A6728, propagating its error; otherwise return 0xE. After processing,
+     * stepDeviceRequest, propagating its error; otherwise return 0xE. After processing,
      * clear flags 2 and 8 if the operation completed (result==0) or if arg1==1. */
     s32 ret = 0;
     s32 drvRet;
@@ -2132,7 +2132,7 @@ extern "C" s32 fn_800A7568(void *arg0, s32 arg1) {
         if (drvRet != 0) {
             return drvRet;
         }
-        drvRet = fn_800A6728(*(void **)((u8 *)arg0 + 4), arg1);
+        drvRet = stepDeviceRequest(*(void **)((u8 *)arg0 + 4), arg1);
         if (drvRet != 0) {
             ret = drvRet;
         }
