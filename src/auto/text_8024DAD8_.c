@@ -379,12 +379,12 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
 #pragma scheduling on
 #pragma pop
 /* Destroy the menu screen: clear the global screen pointer, tear it down through
-   its two base vtables (release the +0xCC resource, drop the shared record heap's
+   its two base vtables (release the +0xCC resource, drop the shared record table's
    refcount, release the art set at +0x24 and the object at +0x20), and free the
    object itself when deleteFlag is positive. */
 void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     extern unsigned int gMenuScreen;
-    extern unsigned char lbl_8034453C[];
+    extern unsigned char sMenuEntityVtbl[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
     extern s32 fn_802CAC54(s32);
@@ -392,14 +392,14 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     if (screen != 0) {
         gMenuScreen = 0;
         if (screen != 0) {
-            *(void **)screen = lbl_803444D8;
+            *(void **)screen = sMenuScreenVtbl;
             fn_80128670(*(s32 *)((u8 *)screen + 0xCC));
-            if (--lbl_8055F2E8 == 0) {
-                CleanupEntries(lbl_8055F2E4);
-                lbl_8055F2E4 = 0;
+            if (--sMenuRecordRefs == 0) {
+                CleanupEntries(sMenuRecords);
+                sMenuRecords = 0;
             }
             if (screen != 0) {
-                *(void **)screen = lbl_8034453C;
+                *(void **)screen = sMenuEntityVtbl;
                 fn_80128670(*(s32 *)((u8 *)screen + 0x18));
                 releaseArtSet(*(s32 *)((u8 *)screen + 0x24));
                 fn_802CAC54(*(s32 *)((u8 *)screen + 0x20));
