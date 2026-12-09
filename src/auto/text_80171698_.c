@@ -83,7 +83,7 @@ void *fn_80171698(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void *destroyInterludeManager(void *self, int shouldDelete) {
+/* Deleting destructor for the interlude manager: unregister its listener, free each owned item's heap block, destroy the embedded JASDrumSet::TPerc, reset the item array, and free the object when shouldDelete > 0. */ void *destroyInterludeManager(void *self, int shouldDelete) {
     // Deleting destructor: install the class vtable, unregister the audio
     // listener, free owned items, destroy the embedded JASDrumSet::TPerc,
     // reset the item array, then optionally free the object itself.
@@ -96,7 +96,7 @@ void *destroyInterludeManager(void *self, int shouldDelete) {
         char pad[0xA00];      // up to the embedded JASDrumSet::TPerc at 0xA14
     };
     struct Local *obj = (struct Local *)self;
-    void *p;
+    void *listenerHandle;
     unsigned char *item;
     int offset;
     int i;
@@ -105,10 +105,10 @@ void *destroyInterludeManager(void *self, int shouldDelete) {
     if (self != 0) {
         obj->vtable = lbl_80330ED8;
         obj->listener = lbl_80330ED8 + 0x10;
-        p = self;
+        listenerHandle = self;
         if (self != 0)
-            p = &obj->listener;
-        unregisterPhysicsListener(p);
+            listenerHandle = &obj->listener;
+        unregisterPhysicsListener(listenerHandle);
         i = 0;
         offset = 0;
         zero = 0;
