@@ -3486,7 +3486,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *self, s32 del) {
      * its +0xCC "owned" flag is clear), runs the base +0x50 virtual destructor,
      * frees the attached object at +0x28 when its +0x54 flag is clear, destroys
      * the two LinkListImpl lists at +0x1C and +0x10, and when del > 0 frees this
-     * Pane itself through fn_80128668. */
+     * Pane itself through freeCppObject. */
     struct PaneDispatch { virtual void Destroy(s32); };
     struct PaneObject : PaneDispatch, GroupListNode {};
     struct PaneList { u32 count; GroupListNode* first; GroupListNode* last; };
