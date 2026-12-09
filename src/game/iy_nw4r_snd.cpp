@@ -2660,7 +2660,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229D64(v
 
 extern "C" void* __dt__12PhysicsWorldFv_801E7730(void* this_, s32 flag) {
     if (this_) {
-        fn_80128670(*(void**)((u8*)this_ + 0xc), 0);
+        tmpPlaceholderFreeBlock(*(void**)((u8*)this_ + 0xc), 0);
         fn_80128670(*(void**)this_, 0);
 
         if (flag > 0) {
