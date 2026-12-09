@@ -2889,7 +2889,7 @@ extern "C" s32 fn_8015A404(s32);
 extern "C" s32 fn_801609C4(s32);
 extern "C" s32 isChallengeTaskActive(void);
 extern "C" s32 activateNearbyRecords(void);
-extern "C" s32 fn_8016A780(void *, s32);
+extern "C" s32 countGroupEntriesPassed(void *, s32);
 extern "C" s32 fn_8016A878(void *);
 extern "C" void refreshRingSetMapMarker(void *);
 extern "C" void resetChallengeSetEntry(void *, s32);
@@ -3032,7 +3032,7 @@ extern "C" void fn_80170414(void *arg0) {
                     *(f32 *)(fn_8016DE10(__repair_hoisted, (*(s32 *)((char *)(arg0) + 0x5C))) + 3) = temp_f30;
                     fn_80170E78((void *)temp_r22);
                     temp_r23_2 = activateNearbyRecords();
-                    temp_r3_3 = fn_8016A780(&sp8, fn_80170E78((void *)temp_r22));
+                    temp_r3_3 = countGroupEntriesPassed(&sp8, fn_80170E78((void *)temp_r22));
                     if ((temp_r3_3 == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) == 0)) {
                         (*(u8 *)((char *)(arg0) + 0x7A)) = 1U;
                         fn_8016DFB8((u8 *)arg0 + 0x30);
