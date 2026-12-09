@@ -282,7 +282,7 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *destroyBallBody(void *obj, int deleteFlag) {
+/* BallBody scalar deleting destructor: restores the primary and secondary vtables, tears down the embedded base object and the three owned subobjects (each via vtable slot 2 with flag 1), runs the base destructor, and frees the body when deleteFlags > 0. */ extern "C" void *destroyBallBody(void *body, int deleteFlags) {
     /* Scalar deleting destructor: resets vtables, tears down the secondary base
        and three owned subobjects (deleting them via vtable slot 2 with flag 1),
        runs the base destructor, and optionally frees this object. */
@@ -301,27 +301,27 @@ extern "C" void *destroyBallBody(void *obj, int deleteFlag) {
     };
     class Derived : public Base0, public Base1 {
     };
-    void *child;
-    if (obj != 0) {
-        *(void **)obj = sBallBodyVtable;
-        *(void **)((char *)obj + 0x1EC) = sBallBodyVtable + 0x54;
-        fn_801D0C84((Base1 *)(Derived *)obj);
-        child = *(void **)((char *)obj + 0x220);
-        if (child != 0) {
-            if (child != 0) ((VObj_8017D93C *)child)->d0(1);
+    void *subobject;
+    if (body != 0) {
+        *(void **)body = sBallBodyVtable;
+        *(void **)((char *)body + 0x1EC) = sBallBodyVtable + 0x54;
+        fn_801D0C84((Base1 *)(Derived *)body);
+        subobject = *(void **)((char *)body + 0x220);
+        if (subobject != 0) {
+            if (subobject != 0) ((VObj_8017D93C *)subobject)->d0(1);
         }
-        child = *(void **)((char *)obj + 0x21C);
-        if (child != 0) {
-            if (child != 0) ((VObj_8017D93C *)child)->d0(1);
+        subobject = *(void **)((char *)body + 0x21C);
+        if (subobject != 0) {
+            if (subobject != 0) ((VObj_8017D93C *)subobject)->d0(1);
         }
-        child = *(void **)((char *)obj + 0x218);
-        if (child != 0) {
-            if (child != 0) ((VObj_8017D93C *)child)->d0(1);
+        subobject = *(void **)((char *)body + 0x218);
+        if (subobject != 0) {
+            if (subobject != 0) ((VObj_8017D93C *)subobject)->d0(1);
         }
-        if (obj != 0) fn_80179EE8(obj, 0);
-        if (deleteFlag > 0) fn_80128668(obj);
+        if (body != 0) fn_80179EE8(body, 0);
+        if (deleteFlags > 0) fn_80128668(body);
     }
-    return obj;
+    return body;
 }
 #pragma scheduling on
 #pragma cplusplus reset
