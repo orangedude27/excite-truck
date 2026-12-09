@@ -2122,7 +2122,7 @@ void fn_801AD5EC(void) {
 
 /* Per-frame forwarding thunk: the effect-list update calls this, which (via emitFenceRopeMeshEvents)
    transforms a mesh from the root object and emits each object's vertex slice as an EFX event. */
-void fn_801AD5F0(void) {
+void emitFenceRopeMeshEventsThunk(void) {
     emitFenceRopeMeshEvents();
 }
 

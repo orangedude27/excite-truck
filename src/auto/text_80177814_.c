@@ -250,7 +250,7 @@ extern "C" void refreshNextObjectBasis(void) {
 
 #pragma cplusplus on
 extern "C" int isReplayMode(void);
-extern "C" void fn_801AD5F0(void);
+extern "C" void emitFenceRopeMeshEventsThunk(void);
 extern "C" void fn_80186DE8(void);
 extern "C" void fn_801D0F38(void);
 extern "C" void fn_801B535C(void**, int);
@@ -258,7 +258,7 @@ extern "C" void updateReplayAudio(void**, int);
 #pragma scheduling invalid_target
 extern "C" void updateSoundAndEffects(void) {
     /* Per-frame sound/effect update: in normal mode run the EFX/vehicle/callback helpers
-       (fn_801AD5F0/fn_80186DE8/fn_801D0F38), call each active object's pre-audio hook
+       (emitFenceRopeMeshEventsThunk/fn_80186DE8/fn_801D0F38), call each active object's pre-audio hook
        (vtable+0x1c), run the audio update (empty fn_801B535C normally, updateReplayAudio
        during replay), then call each active object's post-audio hook (vtable+0x20). */
     class SoundElement {
@@ -269,7 +269,7 @@ extern "C" void updateSoundAndEffects(void) {
     int elementIndex;
     SoundElement **element;
     if (isReplayMode() == 0) {
-        fn_801AD5F0();
+        emitFenceRopeMeshEventsThunk();
         fn_80186DE8();
         fn_801D0F38();
         element = (SoundElement **)activeObjectList;
