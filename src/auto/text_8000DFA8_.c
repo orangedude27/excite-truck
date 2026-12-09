@@ -4,7 +4,7 @@
 #include <types.h>
 #include <stdarg.h>
 extern void Text_drawWordWrapped();
-extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260, lbl_80560264;
+extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260, gFloatOne;
 extern s32 lbl_80558AA4;
 extern s32 lbl_802FC2A8[];
 static inline void setRange(s32 *p, s32 a, s32 b) {
@@ -108,7 +108,7 @@ extern s32 dashFont;
 extern char lbl_802FC518[];
 extern s32 lbl_80558AA4;
 extern f32 lbl_80560280;
-extern f32 lbl_80560264;
+extern f32 gFloatOne;
 extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 extern UnkF22C *lbl_8055D4B0;
 extern void fn_802C6CF8(s32);
@@ -429,10 +429,10 @@ extern "C" void fn_8000F4F0(void)
         obj[0x4B] = 0;
         obj[0x4A] = 0;
       }
-      x = ((-time) - lbl_8056025C) / lbl_80560264;
-      x = (lbl_80560264 < x) ? (lbl_80560264) : (x);
+      x = ((-time) - lbl_8056025C) / gFloatOne;
+      x = (gFloatOne < x) ? (gFloatOne) : (x);
       x = (x > lbl_80560280) ? (x) : (lbl_80560280);
-      temp = lbl_80560280 + (x * lbl_80560264);
+      temp = lbl_80560280 + (x * gFloatOne);
       scale = temp;
       y = lbl_805602B8 - (-time);
       if (y < lbl_805602D4)
@@ -645,7 +645,7 @@ void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
     f32 temp_f3;
     f32 temp;
 
-    arg1 += lbl_80560264;
+    arg1 += gFloatOne;
     temp_f3 = getPictureHeight(lbl_8055D4CC, 4);
     temp_f3 = temp_f3 * arg2;
     temp = arg1 + (temp_f3 * lbl_8056025C);
@@ -694,10 +694,10 @@ void drawValueBanner(s32 value, s32 arg1) {
         ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 1, iconX + iconWidth, iconY, lbl_80560280, lbl_80560280);
     }
     drawFormattedTextLine(lbl_805602B0 + baseX, lbl_8055D4C4, baseY - lbl_805602B0,
-                0xFF000000, lbl_80560280, textScale, 0xC, lbl_80560264,
+                0xFF000000, lbl_80560280, textScale, 0xC, gFloatOne,
                 (const char *)&lbl_80558AA4, value);
     drawFormattedTextLine(baseX, lbl_8055D4C4, baseY, -1,
-                lbl_80560280, textScale, 0xC, lbl_80560264,
+                lbl_80560280, textScale, 0xC, gFloatOne,
                 (const char *)&lbl_80558AA4, value);
 }
 
@@ -721,7 +721,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 #define INTERLUDE_EXTRA_WIDTH lbl_80560310 /* 14.0f, i.e. 2 * INTERLUDE_SIDE_PAD */
 #define INTERLUDE_PANEL_HEIGHT lbl_80560314 /* 26.0f, i.e. 2 * INTERLUDE_BOTTOM_GAP */
 #define TEXT_SHADOW_OFFSET lbl_805602B0 /* 2.0f: how far above the base line the text sits */
-#define ONE_PIXEL lbl_80560264 /* 1.0f: the shadow's pixel offset, and the text draw's default spacing */
+#define ONE_PIXEL gFloatOne /* 1.0f: the shadow's pixel offset, and the text draw's default spacing */
 #define HALF_PIXEL lbl_8056025C /* 0.5f */
 #define DEFAULT_SCALE lbl_80560280 /* 0.0f: "unscaled" for the sprite draw fn_80010E94 */
 #define COLOR_PANEL 0x66000000 /* black at 40% alpha */
@@ -834,7 +834,7 @@ void drawUITextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     vsprintf(textBuffer, fmt, args);
     drawTextLine(textBuffer, gDefaultUiFont, color, lineHeight,
                 x, y, gUITextScale * scale,
-                lbl_80560280, lbl_80560264);
+                lbl_80560280, gFloatOne);
 }
 
 #pragma push
@@ -854,7 +854,7 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
         if (strlen(buffer) >= 0x200)
             Abend_Panic((void *)lbl_802FC518, strlen(buffer), fmt);
         drawFormattedTextLine(x, dashFont, scale, color,
-                    lbl_80560280, y, fontId, lbl_80560264,
+                    lbl_80560280, y, fontId, gFloatOne,
                     (const char *)&lbl_80558AA4, buffer);
     }
 }
@@ -879,7 +879,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
     Text_drawWordWrapped(message, gDefaultUiFont,
                 x, y, width,
                 gUITextScale * scale,
-                lbl_80560280, lbl_80560264,
+                lbl_80560280, gFloatOne,
                 color, flags, 1);
 }
 
@@ -897,7 +897,7 @@ void fn_800104B0(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     va_list args;
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
-    drawTextLine(textBuffer, lbl_8055D498, color, lineHeight, x, y, scale, lbl_80560280, lbl_80560264);
+    drawTextLine(textBuffer, lbl_8055D498, color, lineHeight, x, y, scale, lbl_80560280, gFloatOne);
 }
 #pragma scheduling on
 #pragma pop
@@ -919,7 +919,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern void fn_80010D88(f64, f64, f64);
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 lbl_8056025C;
-    extern f32 lbl_80560264;
+    extern f32 gFloatOne;
     extern f32 lbl_805602EC;
     extern f32 lbl_805602F8;
     extern f32 lbl_80560314;
@@ -943,7 +943,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     temp = mask - temp;
     isHighlighted = ((u32)temp) >> 31;
     if (isHighlighted != 0)
-        textScale = lbl_80560264;
+        textScale = gFloatOne;
     else
         textScale = lbl_80560318;
     boxWidth = lbl_805602F8 + scaledTextWidth(textScale, message);
@@ -956,9 +956,9 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     textOffset = (isHighlighted != 0) ? 0 : -0x28;
     textY = (f32)textOffset + fn_80011E1C(regionId);
     queueColoredQuad(0x90000000, boxX, textY, boxWidth, boxHeight);
-    fn_80010C74(boxX, lbl_80560264 + textY, lbl_80560264 + boxWidth);
+    fn_80010C74(boxX, gFloatOne + textY, gFloatOne + boxWidth);
     fn_80010D88(boxX + boxWidth, textY, boxHeight);
-    fn_80010C74(boxX, textY - boxHeight, lbl_80560264 + boxWidth);
+    fn_80010C74(boxX, textY - boxHeight, gFloatOne + boxWidth);
     fn_80010D88(boxX, textY, boxHeight);
     drawScaledText(-1, 0xC, (const char *)message, textScale, baseX, textY);
 }
@@ -970,7 +970,7 @@ extern f32 lbl_80560280;
 extern f32 getTextWidth(s32, f32);
 extern f32 getPictureHeight(s32, s32);
 extern f32 lbl_8056025C;
-extern f32 lbl_80560264;
+extern f32 gFloatOne;
 extern f32 lbl_80560290;
 extern f32 lbl_805602F8;
 extern f32 lbl_805602FC;
@@ -1046,7 +1046,7 @@ s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
 #pragma pop
 /* Measures text width with the default UI font, scaled by the given factor and the UI text scale. */
 f32 scaledTextWidth(f32 scale, s32 text) {
-    return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, lbl_80560264)) * gUITextScale;
+    return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, gFloatOne)) * gUITextScale;
 }
 #pragma pop
 extern s32 lbl_80558A90;
@@ -1218,7 +1218,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
     if (index < 0xFF) {
         u32 *temp2;
         offset = index * 0x18;
-        temp_f0 = *(volatile f32 *)&lbl_80560264;
+        temp_f0 = *(volatile f32 *)&gFloatOne;
         temp_f8 = (f32)(double)farg0;
         temp = *(volatile s32 *)&lbl_8055D484;
         value488 = *(volatile s32 *)&lbl_8055D488;
@@ -1326,7 +1326,7 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
         current->unk_0x0C = temp_f6;
         current->unk_0x10 = value484;
         current->unk_0x14 = value484;
-        temp_f4_1 = *(volatile f32 *)&lbl_80560264;
+        temp_f4_1 = *(volatile f32 *)&gFloatOne;
         temp = temp_f4_1 + (f32)farg0;
         temp_f5 = temp;
         temp_f4_2 = (f32)farg1 - temp_f4_1;
@@ -1396,7 +1396,7 @@ typedef struct Unk80350F88 {
     s32 unk_0x288;
 } Unk80350F88;
 extern char *strncpy(char *, const char *, unsigned long);
-extern f32 lbl_80560264;
+extern f32 gFloatOne;
 extern f32 lbl_80560280;
 extern void drawPicture(f32, f32, f32, f32, f32, f32);
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
@@ -1495,7 +1495,7 @@ void fn_80010FDC(char *name, s32 id) {
     temp_f29 = fn_8000EDC0(id);
     if (scaledTextWidth(temp_f29, (s32)name) > temp_f30) {
         root = (Unk80350F88 *)&lbl_803514A0;
-        temp_f31 = lbl_80560264;
+        temp_f31 = gFloatOne;
         bufp = buf;
         zero = 0;
         namep = name;
@@ -1540,7 +1540,7 @@ void fn_80010FDC(char *name, s32 id) {
         entry->unk_0x30 = 0;
         entry->unk_0x34 = 0;
         entry->unk_0x38 = id;
-        entry->unk_0x3C = lbl_80560264;
+        entry->unk_0x3C = gFloatOne;
     }
 }
 #pragma ppc_psq_save off
@@ -1669,7 +1669,7 @@ extern void fn_802C8B98(s32, s32);
 extern s32 beginMeshPass(s32);
 extern s32 addMeshVertex(s32, s32, f32, f32, f32, f32, f32);
 extern void endMeshPass(void);
-extern f32 lbl_8056025C, lbl_80560264, lbl_80560280, lbl_805602E0, lbl_805602E4;
+extern f32 lbl_8056025C, gFloatOne, lbl_80560280, lbl_805602E0, lbl_805602E4;
 extern f32 lbl_805602E0;
 extern f32 lbl_805602E4;
  #pragma scheduling on
@@ -1722,7 +1722,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     temp_f25 = (f32) sin(w);
     temp_f1 = cos(w);
     w = farg3 / farg2;
-    var_f5 = lbl_80560264;
+    var_f5 = gFloatOne;
     sp14 = temp_f25;
     temp_f4_1 = (f32) temp_f1;
     sp10 = temp_f4_1;
@@ -1733,25 +1733,25 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     var_f5 = (var_f5 > lbl_80560280) ? (var_f5) : (lbl_80560280);
     temp_f29 = farg6 + (var_f5 * (arg_sp8 - farg6));
     temp_f0_2 = sp14;
-    var_f3 = lbl_80560264;
+    var_f3 = gFloatOne;
     temp_f0_2 = (temp_f0_2 - var_f3) / lbl_805602E4;
     var_f3 = (var_f3 < temp_f0_2) ? (var_f3) : (temp_f0_2);
     var_f3 = (var_f3 > lbl_80560280) ? (var_f3) : (lbl_80560280);
     temp_f0_2 = var_f3 * (arg_spC - farg7);
     addMeshVertex(arg0, 0, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f29, farg7 + temp_f0_2);
-    var_f4 = lbl_80560264;
+    var_f4 = gFloatOne;
     temp_f0_3 = ((w * sp10) - lbl_805602E0) * lbl_8056025C;
     var_f4 = (var_f4 < temp_f0_3) ? (var_f4) : (temp_f0_3);
     var_f4 = (var_f4 > lbl_80560280) ? (var_f4) : (lbl_80560280);
     temp_f29 = farg6 + (var_f4 * (arg_sp8 - farg6));
-    var_f5_2 = lbl_80560264;
+    var_f5_2 = gFloatOne;
     temp_f0_4 = ((w * sp14) - var_f5_2) / lbl_805602E4;
     var_f5_2 = (var_f5_2 < temp_f0_4) ? (var_f5_2) : (temp_f0_4);
     var_f5_2 = (var_f5_2 > lbl_80560280) ? (var_f5_2) : (lbl_80560280);
     temp_f0_2 = var_f5_2 * (arg_spC - farg7);
     addMeshVertex(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f29, (0, farg7 + temp_f0_2));
     temp_f29 = arg_sp8 - farg6;
-    temp_f25_2 = lbl_80560264;
+    temp_f25_2 = gFloatOne;
     temp_f31 = arg_spC - farg7;
     temp_f28 = lbl_80560280;
     temp_f26 = lbl_805602E0;
@@ -2087,7 +2087,7 @@ f32 fn_80011EDC(void) {
     do {
         sprintf(digitText, lbl_80558ACC, (char)(digit + 0x30));
         glyphWidth = widthScale * ((f32 (*)(s32, char *, f32))getTextWidth)(
-            gDefaultUiFont, digitText, lbl_80560264);
+            gDefaultUiFont, digitText, gFloatOne);
         if (glyphWidth > maxWidth) {
             maxWidth = glyphWidth;
         }
@@ -2122,7 +2122,7 @@ f32 fn_80011EDC(void) {
     #define STR_SFX_ACCEPT        lbl_802FC560 /* "rd_accept.sfx" */
     #define STR_SFX_PRESS         lbl_802FC570 /* "rd_press.sfx" */
     #define STR_EFFECTS_VOLUME    lbl_802FC580 /* "effects_volume" */
-    #define FULL_VOLUME           lbl_80560264 /* 1.0f */
+    #define FULL_VOLUME           gFloatOne /* 1.0f */
     #define OPTIONS_SECTION_SOUND 4            /* the [SOUND] options section */
     #define DASH_SLOTS            3            /* sounds in each group */
     #define SOUND_VOLUME          0x08         /* f32: a Sound's volume */
@@ -2383,10 +2383,10 @@ void fn_8000DFD8(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
         lbl_80560254);
     ((void (*)(s32, s32, const char *, void *, f32, ...))drawShadowedText)(
         -1, 0x14, (const char *)&lbl_80558AA4, arg0,
-        lbl_80560264, arg2 + lbl_80560250 * lbl_8056025C, arg3);
+        gFloatOne, arg2 + lbl_80560250 * lbl_8056025C, arg3);
 }
 #pragma pop
-extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260, lbl_80560264, lbl_80560270;
+extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260, gFloatOne, lbl_80560270;
 #pragma push
 #pragma scheduling on
 void fn_8000E15C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
@@ -2409,7 +2409,7 @@ void fn_8000E15C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
         lbl_80560254);
     ((void (*)(s32, s32, const char *, void *, f32, ...))drawShadowedText)(
         -1, 0x11, (const char *)&lbl_80558AA4, arg0,
-        lbl_80560264, lbl_80560270 + arg2, arg3);
+        gFloatOne, lbl_80560270 + arg2, arg3);
 }
 #pragma pop
 /* Returns an ARGB color value for the given color index. */
@@ -2449,7 +2449,7 @@ int __repair_literal;
     extern f32 lbl_80560254;
     extern f32 lbl_8056025C;
     extern f32 lbl_80560260;
-    extern f32 lbl_80560264;
+    extern f32 gFloatOne;
     extern f32 lbl_80560270;
     extern f32 lbl_80560280;
     extern f32 lbl_80560284;
@@ -2511,18 +2511,18 @@ __repair_literal = 1;
         getPictureWidth(lbl_80350F88, b);
         x0 = x + lbl_80560290;
         x2 = x + aWidth;
-        y1 = lbl_80560264 + (y - h * lbl_8056025C);
+        y1 = gFloatOne + (y - h * lbl_8056025C);
         x2 = x2 - lbl_80560290;
         x1 = lbl_80560290 + x0;
         switch (*(s32 *)(entry + 0x38)) {
         case 1:
-            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
+            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
             break;
         case 2:
-            drawShadowedText(-1, 0x12, (const char *)&lbl_80558AAC, lbl_80560264,
-                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AA8, lbl_80560264) + x1, y1, *(s32 *)(entry + 0x2c));
-            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264,
-                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AB0, lbl_80560264) + x1, y1, entry);
+            drawShadowedText(-1, 0x12, (const char *)&lbl_80558AAC, gFloatOne,
+                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AA8, gFloatOne) + x1, y1, *(s32 *)(entry + 0x2c));
+            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, gFloatOne,
+                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AB0, gFloatOne) + x1, y1, entry);
             break;
         case 3:
             sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry + 0x2c));
@@ -2530,17 +2530,17 @@ __repair_literal = 1;
             case 5: fn_800122B4(*(s32 *)(entry + 0x2c), (s32)buf); break;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c)); break;
             }
-            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
-            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, lbl_80560264, x2 - lbl_80560270, y1, buf);
+            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
+            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, gFloatOne, x2 - lbl_80560270, y1, buf);
             break;
         case 4:
-            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
-            drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, lbl_80560264, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
+            drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 5:
-            drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
+            drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
             if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > lbl_805602A0)
-                drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, lbl_80560264, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+                drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
@@ -2561,7 +2561,7 @@ __repair_literal = 1;
             break;
         }
         limit = limit > *(f32 *)(entry + 0x3c) ? limit : *(f32 *)(entry + 0x3c);
-        y -= h - lbl_80560264;
+        y -= h - gFloatOne;
     }
 }
 
@@ -2674,7 +2674,7 @@ void fn_8000E874(s32 arg0) {
  * With more than two racers every center item draws at 1.0; kinds 12 and 14 use
  * 1.5, kind 13 uses 1.8 and kind 11 uses 1.0.  Any other kind is a fatal error. */
 f32 fn_8000EDC0(s32 itemKind) {
-    #define CENTER_SCALE_ONE   lbl_80560264 /* 1.0f */
+    #define CENTER_SCALE_ONE   gFloatOne /* 1.0f */
     #define CENTER_SCALE_LARGE lbl_805602B8 /* 1.5f */
     #define CENTER_SCALE_TALL  lbl_805602BC /* 1.8f */
     #define sScaleAssertMsg    lbl_802FC3A4 /* "get_center_item_scale(%d) - not a center (DCIT_)" */
