@@ -132,7 +132,7 @@ struct Quad {
 /* Draw one textured, scroll-wrapped quad of the 2D overlay into the current display list. */ void drawScrollingOverlayQuad(s32 colorId, u32 flags, f32 x, f32 y, f32 z, f32 w, f32 h, f32 speed, f32 time, f32 margin) {
     extern void fn_802C8B98(s32, s32);                            // start a draw: colour, display list
     extern s32 applyGlobalBrightness(u32);                                  // colour id -> packed RGBA
-    extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);         // wrap a span into the screen box
+    extern void wrapSpanIntoRange(f32 *, f32 *, f32, f32, f32);         // wrap a span into the screen box
     extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);// fill one vertex
     extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);             // draw indexed quads
     extern void DrawList_RestoreNormalMode(void);                                // flush the draw
@@ -152,8 +152,8 @@ struct Quad {
     colorId=applyGlobalBrightness(colorId);
     if (flags & 8) { screenLeft-=margin; screenRight+=margin; screenTop-=margin; screenBottom+=margin; }
     if ((flags & 8) || (flags & 0x10)) {
-        fn_80230C9C(&quad.left,&quad.right,screenLeft,screenRight,-screenLeft+screenRight);
-        fn_80230C9C(&quad.top,&quad.bottom,screenTop,screenBottom,-screenTop+screenBottom);
+        wrapSpanIntoRange(&quad.left,&quad.right,screenLeft,screenRight,-screenLeft+screenRight);
+        wrapSpanIntoRange(&quad.top,&quad.bottom,screenTop,screenBottom,-screenTop+screenBottom);
         copyBottom=copyTop=copyRight=copyLeft=QUAD_UNSET_EDGE;
         if (quad.left<screenLeft) { copyTop=quad.top; copyRight=screenRight; copyBottom=quad.bottom; copyLeft=quad.left+(-screenLeft+screenRight); }
         if (quad.right>screenRight) { copyTop=quad.top; copyLeft=screenLeft; copyBottom=quad.bottom; copyRight=quad.right-(-screenLeft+screenRight); }
@@ -190,7 +190,7 @@ void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  f32 farg0, f32 farg1, f32 farg2, f32 farg3,
                  f32 farg4, f32 farg5, f32 farg6, s32 arg_sp0) {
     extern f32 getTextWidth(s32, s32, f32);
-    extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);
+    extern void wrapSpanIntoRange(f32 *, f32 *, f32, f32, f32);
     extern void drawTextLine(s32, s32, s32, s32, f32, f32, f32, f32, f32);
     extern f32 lbl_80563610, lbl_80563618, lbl_8056361C;
     f32 clampedX, wrappedBaseX;
@@ -210,7 +210,7 @@ void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     wrappedOffset = temp + widthOffset;
     clampedX = temp;
     wrappedBaseX = wrappedOffset;
-    fn_80230C9C(&clampedX, &wrappedBaseX, minX, maxX, -minX + maxX);
+    wrapSpanIntoRange(&clampedX, &wrappedBaseX, minX, maxX, -minX + maxX);
     needsWrap = 0;
     wrappedX = lbl_80563618;
     if (clampedX < minX) {
@@ -231,7 +231,7 @@ void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 extern f32 lbl_8056362C;
 extern f32 lbl_80563630;
 extern f32 getTextWidth(s32, s32, f32);
-extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);
+extern void wrapSpanIntoRange(f32 *, f32 *, f32, f32, f32);
 extern void fn_80233354(s32, s32, s32, s32, f32, f32, f32, f32);
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -239,7 +239,7 @@ extern void fn_80233354(s32, s32, s32, s32, f32, f32, f32, f32);
 #pragma paired off
 #pragma paired_single off
 // Computes a wrapped/clamped Y range for drawing: derives base/extents with getTextWidth,
-// adjusts via fn_80230C9C, issues an extra fn_80233354 draw when wrapped, then the final draw.
+// adjusts via wrapSpanIntoRange, issues an extra fn_80233354 draw when wrapped, then the final draw.
 void fn_80230650(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  f32 farg0, f32 farg1, f32 farg2, f32 farg3,
                  f32 farg4, f32 farg5, f32 farg6, s32 arg_sp0) {
@@ -260,7 +260,7 @@ void fn_80230650(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     temp_f4 = temp_f1 - temp_f28;
     spC = temp_f1;
     sp8 = temp_f4;
-    fn_80230C9C(&sp8, &spC, temp_f27, temp_f26, -temp_f27 + temp_f26);
+    wrapSpanIntoRange(&sp8, &spC, temp_f27, temp_f26, -temp_f27 + temp_f26);
     var_r0 = 0;
     var_f2 = lbl_8056362C;
     if (sp8 < temp_f27) {
@@ -306,7 +306,7 @@ void drawTextWithYWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     wrappedOffset = temp_f1 - heightOffset;
     clampedY = temp_f1;
     wrappedBaseY = wrappedOffset;
-    fn_80230C9C(&wrappedBaseY, &clampedY, minY, maxY, -minY + maxY);
+    wrapSpanIntoRange(&wrappedBaseY, &clampedY, minY, maxY, -minY + maxY);
     needsWrap = 0;
     wrappedY = lbl_80563620;
     if (wrappedBaseY < minY) {
@@ -461,7 +461,7 @@ void screenToCentered(float *outX, float *outY, s32 screenX, s32 screenY) {
 
 /* Shift both values by whole multiples of step so they lie within [min, max] when
    both are below min or both above max; preserves truncating step count/temps. */
-void fn_80230C9C(float *valueA, float *valueB, float min, float max, float step) {
+void wrapSpanIntoRange(float *valueA, float *valueB, float min, float max, float step) {
     float var_f0, var_f0_2, var_f4, var_f5;
     int temp_r0, temp_r0_2;
     var_f4 = *valueA;
