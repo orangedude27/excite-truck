@@ -65,7 +65,7 @@ struct DrawListWrapper {
  * 3 DrawList_BeginProjection's with the world matrix saved, 4 the alpha-only overlay pass
  * fn_802C9C8C begins, 6 the pass beginDrawListPass begins. */
 #define sRenderMode  lbl_8055FC70
-#define sOverlayTint lbl_8055FC84 /* colour fn_802C9CE0 blends the screen back with */
+#define sOverlayTint lbl_8055FC84 /* colour DrawList_EndAlphaOverlay blends the screen back with */
 extern void fn_802C8C04(int);
 
 #define RENDER_MODE_ALPHA_OVERLAY 4 /* GX writes alpha only, see fn_802C9C8C */
@@ -1326,13 +1326,13 @@ void* fn_802C9C50(void) {
     return previousCullMode;
 }
 
-/* Begin the alpha-only overlay pass that fn_802C9CE0 finishes.  The texture
+/* Begin the alpha-only overlay pass that DrawList_EndAlphaOverlay finishes.  The texture
  * module's "texture last bound" cache is dropped first (Texture_InvalidateLastBoundSlot, the pass
  * replaces the TEV and blend state behind its back) and gxSetupAlphaOverlayState then puts
  * GX into the state that writes alpha only: colour updates off, one TEV stage
  * producing a constant alpha, that alpha blended into the frame buffer.  (It
  * takes no real argument; the 1 is what the original left in r3.)  Whatever the
- * caller draws up to fn_802C9CE0 therefore only paints an alpha mask, which
+ * caller draws up to DrawList_EndAlphaOverlay therefore only paints an alpha mask, which
  * that function copies off the frame buffer and blends back over the screen
  * tinted with `tintColor` -- a packed RGBA word, read as a colour by
  * gxArgbToRgba; drawShadowVolumes passes 0x50000000 for its shadow volumes, black at
@@ -1353,7 +1353,7 @@ void* fn_802C9C50(void) {
 
 /* Finish an alpha-only overlay pass: blend the saved-tint alpha mask back over
    the screen, reset GX to its default state and resume normal rendering. */
-void fn_802C9CE0(void) {
+void DrawList_EndAlphaOverlay(void) {
     gxCompositeAlphaOverlay(sOverlayTint);
     gxResetDefaultState();
     sRenderMode = RENDER_MODE_NORMAL;

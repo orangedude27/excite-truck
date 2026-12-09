@@ -15,7 +15,7 @@ extern void fn_802C7ADC(int);
 extern void *getSceneState(void);
 extern void fn_802979A4(void);
 extern void fn_80297AFC(void);
-extern void fn_802C9CE0(void);
+extern void DrawList_EndAlphaOverlay(void);
 extern void Abend_Log(void *, ...);
 
 #define gStaticShadowRecords lbl_8055F7A8 /* the "static shadows" heap block */
@@ -79,7 +79,7 @@ void drawShadowVolumes(void) {
         fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         fn_80297AFC();
         fn_802979A4();
-        fn_802C9CE0();
+        DrawList_EndAlphaOverlay();
     } else if (shadowVolumeFailLogged == 0) {
         shadowVolumeFailLogged = 1;
         Abend_Log(&printfFormatString, shadowVolumeFailMessage);
