@@ -583,7 +583,7 @@ extern "C" void teardownPickupManager(void) {
     }
 }
 #pragma cplusplus reset
-void updatePickups(void) {
+/* Per-frame pickup refresh: lift each placed pickup by its model height, record its hit offset, clear the pickup and group per-frame flags, and reset the spin-matrix translation sentinels to -1. */ void updatePickups(void) {
     /* Per-frame pickup refresh: lift each placed pickup by its model height and
        record hit offset then clear its per-frame flag, clear each group's flag,
        and reset the spin-matrix translation sentinels to -1. */
