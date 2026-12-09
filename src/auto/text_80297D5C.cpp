@@ -106,7 +106,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" char lbl_803494D0[];
     extern "C" void fn_8029998C(void*);
     extern "C" void fn_8029A17C(void* = 0);
-  extern void* lbl_8055F7CC;
+  extern void* gRingFireEffects;
   extern void* lbl_8055F7E0;
   extern void* lbl_8055F7C8;
   extern void* lbl_8055F7DC;
@@ -277,7 +277,7 @@ extern "C" void destroyRaceEffects(void) {
     if (lbl_8055F7E0) { fn_8028E398(lbl_8055F7E0); lbl_8055F7E0 = 0; }
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
-    if (lbl_8055F7CC) { fn_802998F4(lbl_8055F7CC, 1); lbl_8055F7CC = 0; }
+    if (gRingFireEffects) { fn_802998F4(gRingFireEffects, 1); gRingFireEffects = 0; }
     if (lbl_8055F7C4) { fn_802992C4(lbl_8055F7C4, 1); lbl_8055F7C4 = 0; }
     if (lbl_8055F7C0) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(lbl_8055F7C0, 1); lbl_8055F7C0 = 0; }
     fn_8029BD54(lbl_8055F7DC, 1); lbl_8055F7DC = 0;
@@ -296,8 +296,8 @@ extern "C" void fn_802980A0(void) {
     if (lbl_8055F7C0 != 0) {
         fn_802982A8(lbl_8055F7C0);
     }
-    if (lbl_8055F7CC != 0) {
-        ((void (*)(void *))fn_80299988)(lbl_8055F7CC);
+    if (gRingFireEffects != 0) {
+        ((void (*)(void *))fn_80299988)(gRingFireEffects);
     }
     if (gVehicleShadowState != 0) {
         fn_8029A114(gVehicleShadowState);
@@ -329,7 +329,7 @@ extern "C" void fn_80298160(void) {
         fn_8029BDC4(lbl_8055F7DC);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
         if (lbl_8055F7C0 != 0) tickEmitterSlotPool(lbl_8055F7C0);
-        if (lbl_8055F7CC != 0) fn_8029998C(lbl_8055F7CC);
+        if (gRingFireEffects != 0) fn_8029998C(gRingFireEffects);
         if (gVehicleShadowState != 0) fn_8029A17C(gVehicleShadowState);
     }
 }
@@ -337,7 +337,7 @@ extern "C" void fn_80298160(void) {
 /* Add a ring-fire effect to the global set: transform is a pointer to the source
  * orientation matrix, scale controls how many rings the effect emits. */
 extern "C" void* fn_802981EC(unsigned int transform, float scale) {
-    return (void*)fn_80299A04(lbl_8055F7CC, transform, scale);
+    return (void*)fn_80299A04(gRingFireEffects, transform, scale);
 }
 
 #define gTorchFireEffect lbl_8055F7E0
@@ -1194,12 +1194,12 @@ extern "C" void *fn_802998F4(void *container, int freeStorage) {
     return container;
 }
 #pragma scheduling on
-/* No-op per-frame handler for the global subsystem at lbl_8055F7CC, called
+/* No-op per-frame handler for the global subsystem at gRingFireEffects, called
    by fn_802980A0 alongside the other subsystem updates. */
 extern "C" void fn_80299988(void) {
 }
 
-/* UpdateRingFires: advance every ring fire of a set (the one at lbl_8055F7CC,
+/* UpdateRingFires: advance every ring fire of a set (the one at gRingFireEffects,
    built by fn_80299A04) with the current global time; animateRingFire animates one
    ring, growing its vertex ring until it times out. */
 extern "C" void fn_8029998C(void *ringFireSet) {
