@@ -289,7 +289,7 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void *fn_802BC9B0(const void *arg0, int arg1, float scale) {
+extern "C" void *createTreeVolumeTube(const void *arg0, int arg1, float scale) {
     class Dummy {
     public:
         virtual void m0() = 0;
@@ -367,7 +367,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
   {
     scale = *((volatile float *) (((char *) arg1) + 0x10));
-    result = fn_801FA8E0(fn_802BC9B0(&arg2->curve, arg2->type2c, scale), sp28, value);
+    result = fn_801FA8E0(createTreeVolumeTube(&arg2->curve, arg2->type2c, scale), sp28, value);
     *((void **) (((char *) arg0) + 0x3C)) = result;
     flag = *((volatile unsigned char *) (&arg2->flag30));
     *((float *) (((char *) arg0) + 0x40)) = (*((float *) (((char *) arg0) + 0x34))) - (*((float *) (((char *) result) + 0x28)));
@@ -400,7 +400,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
       curveData.f7 = f2;
       f0 = f3 + lbl_80564D28;
       curveData.f6 = f0;
-      fn_801FA8E0(fn_802BC9B0(&curveData, 0x3EB, scale), sp28, value);
+      fn_801FA8E0(createTreeVolumeTube(&curveData, 0x3EB, scale), sp28, value);
     }
   }
   else
