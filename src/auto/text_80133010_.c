@@ -509,7 +509,7 @@ float optionStringToFloat(const char *arg0)
 }
 #pragma opt_propagation off
 /* Read one line from the text at *srcPtr into dst for readOptionsFile's BOPT parser: skip leading whitespace (ctype table bit 0x100), copy up to dstCapacity-1 bytes until CR/LF, NUL-terminate, advance the source cursor, and return whether any bytes were copied. */
-int readOptionLine(char **srcPtr, int srcRemaining, char *dst, int dstCapacity) {
+/* Skip leading whitespace in the text at *srcPtr, copy up to dstCapacity-1 bytes until CR/LF into dst (NUL-terminated), advance the source cursor, and return whether any bytes were copied. */ int readOptionLine(char **srcPtr, int srcRemaining, char *dst, int dstCapacity) {
     char *src;
     int ch, outOfRange, isSpace;
     int ctypeTable;
