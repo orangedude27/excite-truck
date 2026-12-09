@@ -523,7 +523,7 @@ void fn_8027B60C(void *container) {
 /* Initialize event path/goal data for all player groups: load career entries
  * (3 per player) and challenge entries (2 per player) into the global table
  * and mark it initialized. */
-void fn_8027B690(void) {
+void initPlayerGroupEventEntries(void) {
     long savedMode;
     char *playerBase;
     char *careerSlot;
@@ -568,7 +568,7 @@ void fn_8027B690(void) {
             fn_80012790(savedMode);
     }
 }
-/* RealName: FreePlayerGroupEventEntries.  The reverse of fn_8027B690: destroy the
+/* RealName: FreePlayerGroupEventEntries.  The reverse of initPlayerGroupEventEntries: destroy the
  * event-entry container of every slot of every player group in the global table
  * lbl_804A4380 -- the three career slots at the head of a group and the two
  * challenge slots 0x2370 into it -- and clear the "table is loaded" flag the

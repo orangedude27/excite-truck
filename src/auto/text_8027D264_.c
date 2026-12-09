@@ -694,7 +694,7 @@ void fn_8027DE6C(void) {
        the effects for mode 0x130, and refresh the current player's score entry. */
     fn_8027B77C();
     fn_8027BF38();
-    fn_8027B690();
+    initPlayerGroupEventEntries();
     updateCareerResults();
 }
 

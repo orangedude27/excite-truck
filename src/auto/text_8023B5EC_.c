@@ -35,7 +35,7 @@ extern void fn_80012778(void);
 extern void fn_80129AEC(int);
 extern void ClearKeyHistory(void);
 extern void fn_80127A24(void);
-extern void fn_8027B690(void);
+extern void initPlayerGroupEventEntries(void);
 extern int getGamePadState(void);
 extern void fn_80127434(void);
 extern int isBootOption400Set(void);
@@ -73,7 +73,7 @@ void fn_8023B6B0(void) {
     ClearKeyHistory();
     fn_80127A24();
     fn_8023B618();
-    fn_8027B690();
+    initPlayerGroupEventEntries();
     if (getGamePadState() != 0) {
         fn_80127434();
     }

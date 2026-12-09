@@ -93,7 +93,7 @@ void MSingle_EndEventFrame(s32 context) {
     fn_8023B77C();
     fn_80211F44();
     if (fn_80019B3C() == 0) {
-        fn_8027B690();
+        initPlayerGroupEventEntries();
     }
     fn_8020A600();
 }

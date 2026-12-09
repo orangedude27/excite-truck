@@ -369,7 +369,7 @@ void fn_80239F74(void) {
     extern void setIntOption(s32, void *, s32);
     extern s32 fn_8027B8C0(s32), hasTrackMusicSongs(void), trackMusicSetSlotStates(s32);
     extern s32 fn_802E8D84(void), writeMemCardSaveImage(void);
-    extern s32 fn_8027B77C(void), fn_8000DA80(void), fn_8027B690(void);
+    extern s32 fn_8027B77C(void), fn_8000DA80(void), initPlayerGroupEventEntries(void);
     extern s32 fn_8026311C(void), startCredits(s32, s32, s32);
     extern s32 freeNewArrayBlock(s32), releaseFontBlock(s32);
     extern s32 lbl_803410D8, sVideoListCustomVTable;
@@ -558,7 +558,7 @@ void fn_80239F74(void) {
         case 8:
             fn_8027B77C();
             fn_8000DA80();
-            fn_8027B690();
+            initPlayerGroupEventEntries();
             flag = 0;
             continue;
         case 6:
