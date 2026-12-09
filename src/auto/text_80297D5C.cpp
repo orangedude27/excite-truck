@@ -407,18 +407,22 @@ extern "C" void addEffectEntry(void *, unsigned int, void *, void *, void *, sho
 extern void *lbl_8055F7C4;
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" int allocateShadowSlot(void *slotPool, void *param1, void *param2, void *param3, short angle, float value) {
+extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, void *zEdge, short angle, float value) {
+    /* Reserve a shadow slot for a vehicle's world-space quad (centre plus two edge
+       vectors): find a free 0x2C-byte slot in the pool, build the quad in it
+       (buildShadowQuad), store `value` at +0x24, mark the slot in use (+0x28), add
+       the matching entry to the effect draw list (gEffectDraw) and return the slot
+       index, or -1 if no slot is free or the quad fails to build. */
     register int slotIndex;
     short localAngle = angle;
     void *slot = findFreeShadowSlot(slotPool);
-    if (slot == 0 || buildShadowQuad(slotPool, slot, param1, param2, param3, &localAngle) == 0) {
+    if (slot == 0 || buildShadowQuad(slotPool, slot, centre, xEdge, zEdge, &localAngle) == 0) {
         return -1;
     }
-    /* Initializes an allocated 0x2C-byte slot and registers it, returning its index or -1 on failure. */
     *(float *)((char *)slot + 0x24) = value;
     *(char *)((char *)slot + 0x28) = 1;
     slotIndex = ((char *)slot - (char *)slotPool) / 44;
-    addEffectEntry(lbl_8055F7C4, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
+    addEffectEntry(gEffectDraw, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
     return slotIndex;
 }
 
