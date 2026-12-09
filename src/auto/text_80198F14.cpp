@@ -4423,16 +4423,19 @@ extern "C" void fn_801A1CA0(void* arg0) {
 #pragma scheduling on
 extern char sBoxShapeVtable[];
 #pragma use_lmw_stmw off
-extern "C" void* initBoxShape(void *shape, s32 owner, s32 swap) {
+extern "C" void* initBoxShape(void *shape, s32 owner, s32 byteSwap) {
+    /* Box shape constructor: initializes the shared base shape, installs the
+     * box vtable and, when the data was loaded from a file (byteSwap), reverses
+     * the bytes of the packed parameter words at 0x24..0x37. */
     // The ten bytes kept aside while reversing: b24 is the byte at 0x24, and so
     // on. The five first bytes of the words are declared before the five second
     // ones because that declaration order is what gives each of them its own
     // register, so all twenty bytes are read before any is written back.
     u8 b24, b28, b2c, b30, b34;
     u8 b25, b29, b2d, b31, b35;
-    ((void(*)(void*,s32,s32))initBaseShape)(shape, owner, swap);
+    ((void(*)(void*,s32,s32))initBaseShape)(shape, owner, byteSwap);
     *(void**)shape = &sBoxShapeVtable;
-    if (swap != 0) {
+    if (byteSwap != 0) {
         b24 = *(u8*)((u8*)shape + 0x24);
         b25 = *(u8*)((u8*)shape + 0x25);
         b28 = *(u8*)((u8*)shape + 0x28);
