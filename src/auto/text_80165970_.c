@@ -420,8 +420,8 @@ int fn_8016616C(void) {
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
-extern "C" float fn_8016618C(void *arg0);
-extern "C" float fn_8016618C(void *arg0) {
+extern "C" float GetRacerProgressTime(void *arg0);
+extern "C" float GetRacerProgressTime(void *arg0) {
     class Obj {
     public:
         virtual void v0();
@@ -791,7 +791,7 @@ extern "C" void fn_80166A24(void)
     for (var_r28 = 0, var_r27 = 0; var_r28 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r27 += 0x88, var_r28++)
     {
       object = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&lbl_8055E32C))))) + ((int) var_r27);
-      time = fn_8016618C((void *) ((int (*)(int)) getDeitySlot)(*((int *) object)));
+      time = GetRacerProgressTime((void *) ((int (*)(int)) getDeitySlot)(*((int *) object)));
       object[0x2C] = 1;
       *((float *) (object + 0x30)) = time;
     }
@@ -809,7 +809,7 @@ extern "C" void fn_80166A24(void)
     updateEffectEntry(temp_r31, (void **) object);
     if ((*((void **) (temp_r31 + 0x58))) != 0)
     {
-      time = fn_8016618C(object);
+      time = GetRacerProgressTime(object);
       *((float *) (temp_r31 + 0x28)) = time;
       stateValue = samplePingPongLfo(*((float **) (temp_r31 + 0x58)));
       if (temp_r31[0x2C] != 0)
