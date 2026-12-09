@@ -135,7 +135,7 @@ extern "C" s32 fn_80144F40(const char *text, void *table) {
     return matchedFlags;
 }
 
-extern "C" u8 lbl_80559DCC;
+extern "C" u8 flagNameSeparator;
 #pragma scheduling invalid_target
 extern "C" s32 formatFlagNames(void *outStr, s32 maxLen, s32 flags, const char *flagDefs) {
     /* Append to outStr, up to maxLen bytes, an underscore-separated list of the
@@ -144,7 +144,7 @@ extern "C" s32 formatFlagNames(void *outStr, s32 maxLen, s32 flags, const char *
     FlagDef *flagDef = (FlagDef *)flagDefs;
     char *dst = (char *)outStr;
     s32 nul = 0;
-    const char *sep = (const char *)&lbl_80559DCC;
+    const char *sep = (const char *)&flagNameSeparator;
     *dst = nul;
     while (flagDef->name != 0) {
         if ((flagDef->mask & (u32)flags) == flagDef->mask) {
