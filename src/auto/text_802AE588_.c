@@ -254,7 +254,7 @@ void fn_802AE774(void) {
 #pragma scheduling on
 /* Nonzero when the wave-table workspace buffer has been allocated
    (lbl_8055F984 holds its base pointer). */
-int fn_802AE7AC(void) {
+int isWaveTableWorkspaceReady(void) {
     return *(int *)lbl_8055F984 != 0;
 }
   #pragma dont_inline reset
@@ -1395,7 +1395,7 @@ void fn_802B01A8(void) {
  * state, walk the item container drawing each entry, clear the active light,
  * then restore GX state. */
 void fn_802B0218(void) {
-#define isDebugDrawReady fn_802AE7AC
+#define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw fn_802DBE4C
 #define drawDebugItems fn_802B2D94
 #define clearActiveLight fn_802B4E30
@@ -1416,7 +1416,7 @@ void fn_802B0218(void) {
 }
 #pragma dont_inline reset
 void fn_802B0254(void) {
-#define isDebugDrawReady fn_802AE7AC
+#define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw fn_802DBE4C
 #define drawEffectDebug fn_802BDD58
 #define endDebugDraw fn_802DBECC
@@ -1442,7 +1442,7 @@ void fn_802B0288(void *matSet) {
 #undef activeMatSet
 }
 
-extern int fn_802AE7AC(void);
+extern int isWaveTableWorkspaceReady(void);
 extern void *findGridCell();
 extern float lbl_80564B6C;
 extern float playAreaHalfExtent;
@@ -1466,7 +1466,7 @@ s32 isTileClearAtPosition(void *position) {
     s16 blockZ;
     u32 tileFlags;
 
-    if (fn_802AE7AC() != 0) {
+    if (isWaveTableWorkspaceReady() != 0) {
         inRange = 0;
         bound = playAreaHalfExtent;
         scratch = gridCellSize;
@@ -1517,7 +1517,7 @@ extern s32 fn_802B1C50(s32, s32, s32);
     s32 result;
 
     result = 0;
-    if ((fn_802AE7AC() != 0) && (gActiveMaterialSet != 0)) {
+    if ((isWaveTableWorkspaceReady() != 0) && (gActiveMaterialSet != 0)) {
         inRange = 0;
         playAreaBound = playAreaHalfExtent;
         coord = gridCellSize;
