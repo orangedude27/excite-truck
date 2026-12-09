@@ -4729,38 +4729,41 @@ extern "C" void fn_801593F0(Unk801577F0* self) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void stopBonusTracker(Unk801577F0* object) {
-    f32 zero = 0.0f;
-    s32 index = 0;
-    s32 byteOffset = 0;
-    s32 zeroInt = 0;
-    /* Reset per-entry data/state fields, invoke v31, and activate the child if present. */
-    for (; index < object->mCount; ++index) {
-        u8* base = (u8*)object->mData;
-        *(s32*)(base + byteOffset) = zeroInt;
-        s32* p = (s32*)object->mData;
-        *(s32*)((u8*)p + byteOffset + 4) = zeroInt;
-        p = (s32*)object->mData;
-        *(s32*)((u8*)p + byteOffset + 8) = zeroInt;
-        p = (s32*)object->mData;
-        *(f32*)((u8*)p + byteOffset + 0xC) = zero;
-        byteOffset += 0x38;
+extern "C" void stopBonusTracker(Unk801577F0* tracker) {
+    f32 zeroValue = 0.0f;
+    s32 recordIndex = 0;
+    s32 recordOffset = 0;
+    s32 zeroWord = 0;
+    /* Stop the bonus tracker: clear every 0x38-byte score record's counters and value, zero the
+       progress/timer counters at 0x258..0x264, run the subclass refresh hook (v31), clear the
+       0x270 flag word, set the 0x274 stop flag, and ask the linked sound (0x278) to stop
+       (its 0x4A = 1, 0x4C = 0) when one is attached. */
+    for (; recordIndex < tracker->mCount; ++recordIndex) {
+        u8* base = (u8*)tracker->mData;
+        *(s32*)(base + recordOffset) = zeroWord;
+        s32* record = (s32*)tracker->mData;
+        *(s32*)((u8*)record + recordOffset + 4) = zeroWord;
+        record = (s32*)tracker->mData;
+        *(s32*)((u8*)record + recordOffset + 8) = zeroWord;
+        record = (s32*)tracker->mData;
+        *(f32*)((u8*)record + recordOffset + 0xC) = zeroValue;
+        recordOffset += 0x38;
     }
-    zero = 0.0f;
-    *(f32*)((u8*)object + 0x25C) = zero;
-    *(f32*)((u8*)object + 0x260) = zero;
-    *(f32*)((u8*)object + 0x258) = zero;
-    *(f32*)((u8*)object + 0x264) = zero;
-    object->v31();
-    void* child = *(void**)((u8*)object + 0x278);
+    zeroValue = 0.0f;
+    *(f32*)((u8*)tracker + 0x25C) = zeroValue;
+    *(f32*)((u8*)tracker + 0x260) = zeroValue;
+    *(f32*)((u8*)tracker + 0x258) = zeroValue;
+    *(f32*)((u8*)tracker + 0x264) = zeroValue;
+    tracker->v31();
+    void* linkedSound = *(void**)((u8*)tracker + 0x278);
     s32 one = 1;
-    f32 finalZero = 0.0f;
-    bool hasChild = child != 0;
-    *(volatile u8*)((u8*)object + 0x274) = one;
-    *(volatile f32*)((u8*)object + 0x270) = finalZero;
-    if (hasChild) {
-        *(u8*)((u8*)child + 0x4A) = 1;
-        *(u8*)((u8*)child + 0x4C) = 0;
+    f32 clearFlags = 0.0f;
+    bool hasSound = linkedSound != 0;
+    *(volatile u8*)((u8*)tracker + 0x274) = one;
+    *(volatile f32*)((u8*)tracker + 0x270) = clearFlags;
+    if (hasSound) {
+        *(u8*)((u8*)linkedSound + 0x4A) = 1;
+        *(u8*)((u8*)linkedSound + 0x4C) = 0;
     }
 }
 // The lifetime counters addPendingCounterValue(id, amount) adds to, by the key each one
