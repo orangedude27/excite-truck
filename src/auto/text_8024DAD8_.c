@@ -410,7 +410,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     return screen;
 }
 
-void *fn_8024E920(void *self, s32 shouldDelete) {
+void *destroyMenuScreenObject(void *self, s32 shouldDelete) {
     extern unsigned char lbl_8034453C[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
