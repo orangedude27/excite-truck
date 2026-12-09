@@ -1865,22 +1865,27 @@ extern u8 lbl_802FB6B4[];
 #pragma cplusplus on
 #pragma processor 750
 extern "C" void drawContinuePrompt(void *object) {
-    struct Dummy {
+    /* The arena-event master's UI-query vtable; only the slots at byte
+     * offsets 0x64/0x68 are read here, the rest are layout filler. */
+    struct ArenaEventMasterUi {
         virtual s32 f0(); virtual s32 f1(); virtual s32 f2(); virtual s32 f3();
         virtual s32 f4(); virtual s32 f5(); virtual s32 f6(); virtual s32 f7();
         virtual s32 f8(); virtual s32 f9(); virtual s32 f10(); virtual s32 f11();
         virtual s32 f12(); virtual s32 f13(); virtual s32 f14(); virtual s32 f15();
         virtual s32 f16(); virtual s32 f17(); virtual s32 f18(); virtual s32 f19();
-        virtual s32 f20(); virtual s32 f21(); virtual s32 f22(); virtual s32 f23();
-        virtual s32 f24();
+        virtual s32 f20(); virtual s32 f21(); virtual s32 f22(); virtual s32 slot64();
+        virtual s32 slot68();
     };
     f32 xPos;
     f32 yPos;
-    /* If the global UI state allows it and object flag f12() is clear,
-     * draw the "Continue" prompt at the standard screen position. */
-    if (((Dummy *)fn_801B83A0())->f23() == 0) return;
-    if (((Dummy *)fn_801B83A0())->f24() == 0) return;
-    if (((Dummy *)object)->f12() != 0) return;
+    /* When the master's two UI queries (slots 0x64/0x68) allow it and the
+     * prompt owner's own flag (slot 0x38) is clear, draw the "Continue"
+     * prompt near the bottom-right of the screen: 132 left of the layout
+     * box's right edge, 95 below its bottom edge -- a small backing first
+     * (fn_8000FBE8), then the text at 0.6 scale. */
+    if (((ArenaEventMasterUi *)fn_801B83A0())->slot64() == 0) return;
+    if (((ArenaEventMasterUi *)fn_801B83A0())->slot68() == 0) return;
+    if (((ArenaEventMasterUi *)object)->f12() != 0) return;
     xPos = fn_80011E44() - lbl_805601A0;
     yPos = lbl_805601A4 + fn_80011E60();
     fn_8000FBE8(xPos - lbl_805601A8, yPos, lbl_80560130);
