@@ -13,7 +13,7 @@ extern void *operatorNewArray(int, void *);
 extern void *loadPoolCreate(int, int);
 extern void *constructNewArray(void *, int, int, int);
 extern char gLoadPoolAllocName[]; /* "loadpool" - allocation name for the load pool */
-extern char lbl_8034BCD8[]; /* "modelpool" - allocation name for model storage */
+extern char gModelPoolAllocName[]; /* "modelpool" - allocation name for model storage */
 extern void modPoolInitSlot(void *);
 __declspec(section ".sdata") extern char gModPoolAllocName[]; /* "modpool" - allocation name for the manager */
 /* Allocate and initialize a pooled manager: its inner load pool, backing slot storage, and a table of slotCount entries. */ void *modPoolCreate(int slotCount, int arg1, int arg2) {
@@ -31,7 +31,7 @@ __declspec(section ".sdata") extern char gModPoolAllocName[]; /* "modpool" - all
         if (loadPool != 0) loadPool = ((void *(*)(void *, int, int))loadPoolCreate)(loadPool, *(int *)((char *)manager + 0xC), arg2);
         *(void **)((char *)manager + 4) = loadPool;
         count = *(int *)((char *)manager + 8);
-        slotStorage = operatorNewArray((count << 6) + 0x10, lbl_8034BCD8);
+        slotStorage = operatorNewArray((count << 6) + 0x10, gModelPoolAllocName);
         *(void **)manager = ((void *(*)(void *, void *, int, int, int))constructNewArray)(slotStorage, modPoolInitSlot, 0, 0x40, count);
         *(int *)((char *)manager + 0x10) = 0;
     }
