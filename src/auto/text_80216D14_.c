@@ -310,7 +310,7 @@ void fn_8021747C(void *menuGroup, void *callbackArg0, void *callbackArg1) {
 }
 
 extern void UiGroup_SetCurrentWidget(void *, void **);
-extern int fn_80218214(void *, int, int);
+extern int findWidgetAt(void *, int, int);
 #pragma cplusplus on
 extern "C" void UiGroup_PointerDown(void *menuGroup, int screenX, int screenY) {
     class Dummy {
@@ -351,7 +351,7 @@ extern "C" void UiGroup_PointerDown(void *menuGroup, int screenX, int screenY) {
     if (*(void **)(groupBase + 0x44C) == 0) {
         localX = screenX - *(int *)(groupBase + 0x454);
         localY = screenY - *(int *)(groupBase + 0x458);
-        hitIndex = fn_80218214(menuGroup, localX, localY);
+        hitIndex = findWidgetAt(menuGroup, localX, localY);
         widget = 0;
         if (hitIndex >= 0) widget = (Dummy *)*(void **)(groupBase + hitIndex * 4 + 0x30);
         *(void **)(groupBase + 0x44C) = widget;
@@ -398,7 +398,7 @@ extern "C" void UiGroup_PointerUp(void *menuGroup, int screenX, int screenY) {
 }
 #pragma cplusplus off
 void UiGroup_SetCurrentWidget(void *, void **);
-int fn_80218214(void *, int, int);
+int findWidgetAt(void *, int, int);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void UiGroup_PointerPress(void *menuGroup, int screenX, int screenY) {
@@ -414,7 +414,7 @@ extern "C" void UiGroup_PointerPress(void *menuGroup, int screenX, int screenY) 
     if (*(void **)(base + 0x44C) == 0) {
         localX = screenX - *(int *)(base + 0x454);
         localY = screenY - *(int *)(base + 0x458);
-        hitIndex = fn_80218214(menuGroup, localX, localY);
+        hitIndex = findWidgetAt(menuGroup, localX, localY);
         widget = 0;
         if (hitIndex >= 0) widget = (UiWidget *)*(void **)(base + hitIndex * 4 + 0x30);
         *(void **)(base + 0x44C) = widget;
@@ -512,7 +512,7 @@ extern "C" void UiGroup_PointerMove(void *menuGroup, int screenX, int screenY) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     int localX = screenX - *(int *)((char *)group + 0x454);
     int localY = screenY - *(int *)((char *)group + 0x458);
-    int hitIndex = fn_80218214(menuGroup, localX, localY);
+    int hitIndex = findWidgetAt(menuGroup, localX, localY);
     UiHoverWidget *hitWidget = 0;
     UiHoverWidget *hoveredWidget;
     if (hitIndex >= 0) hitWidget = *(UiHoverWidget **)((char *)group + hitIndex * 4 + 0x30);
@@ -1073,7 +1073,7 @@ extern "C" void UiGroup_SetCurrentWidget(void *menuGroup, void **widget) {
 #pragma processor 750
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" int fn_80218214(void *menuGroup, int x, int y) {
+extern "C" int findWidgetAt(void *menuGroup, int x, int y) {
     struct Dummy {
         virtual int f0(); virtual int f1(); virtual int f2(); virtual int f3();
         virtual int f4(); virtual int f5(); virtual int f6(); virtual int f7();
