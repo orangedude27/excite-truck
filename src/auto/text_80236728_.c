@@ -106,7 +106,7 @@ void fn_80236774(void) {
 
 extern char *fn_80237C40(void);
 #pragma scheduling priority
-void appendUiAnimeNode(void) {
+/* Append a fresh AnimeSetStack node to the uiAnime queue: link it at the tail, snapshot the pending animation managers and force-active/mode flags into it, then reset those pending globals for the next node. */ void appendUiAnimeNode(void) {
 #define sUiAnimeHead        lbl_8055F0BC
 #define sUiAnimeTail        lbl_8055F0C0
 #define sUiAnimeManager0    lbl_8055F0B0
@@ -116,7 +116,7 @@ void appendUiAnimeNode(void) {
 #define sUiAnimeMode        lbl_8055F0C6
 #define sUiAnimeClearVal0   lbl_8055F0C7
     char *newNode;
-    signed char directionFlag;
+    signed char isActive;
 
     /* Append a fresh AnimeSetStack node to the uiAnime queue: link it at the
      * tail, snapshot the pending animation managers and flags into it, then
@@ -130,12 +130,12 @@ void appendUiAnimeNode(void) {
         *(char **)(sUiAnimeTail + 0x24) = newNode;
         sUiAnimeTail = *(char **)(sUiAnimeTail + 0x24);
     }
-    directionFlag = 0;
+    isActive = 0;
     sUiAnimeTail[0x1F] = sUiAnimeClearVal0;
     sUiAnimeTail[0x20] = 0;
     if ((unsigned char)sUiAnimeForceActive != 0 || (unsigned char)sUiAnimeMode == 0)
-        directionFlag = 1;
-    sUiAnimeTail[0x21] = directionFlag;
+        isActive = 1;
+    sUiAnimeTail[0x21] = isActive;
     *(int *)(sUiAnimeTail + 0x28) = sUiAnimeManager0;
     *(int *)(sUiAnimeTail + 0x2C) = sUiAnimeManager1;
     *(int *)(sUiAnimeTail + 0x30) = sUiAnimeManager2;
