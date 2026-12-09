@@ -170,7 +170,7 @@ int fn_8027B8E4(int, int);
 int fn_8027B984(int, int);
 int fn_80214A9C(int);
 extern int setActiveWindowMenuIndex();
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 /* For each of 4 players, check whether all event-path primary groups and secondary lists are complete, hide the matching UI group, and focus the current player's menu entry. */ void updateEventPathMenuStates(void) {
     int menuOffset;
