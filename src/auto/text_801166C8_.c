@@ -7074,7 +7074,7 @@ void fftSplitRecursive(s32 length, void *data, s32 twiddleOffset, void *twiddleB
 
 #pragma scheduling invalid_target
 extern void fftApplyConjTwiddles(s32, void *, void *);
-extern void fn_801231B8(s32, void *, s32, void *);
+extern void fftSplitLeafMirror(s32, void *, s32, void *);
 extern void fftSplitCoreMirror(s32, void *, s32, void *);
 #pragma scheduling 604
 void fftSplitRecursiveMirror(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
@@ -7089,7 +7089,7 @@ void fftSplitRecursiveMirror(s32 length, void *data, s32 twiddleOffset, void *tw
         fftSplitRecursiveMirror(quarterLength, (u8 *)data + ((quarterLength * 3) << 2), twiddleOffset, twiddleBase);
         return;
     }
-    fn_801231B8(length, data, twiddleOffset, twiddleBase);
+    fftSplitLeafMirror(length, data, twiddleOffset, twiddleBase);
 }
 #pragma scheduling reset
 void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
@@ -7154,7 +7154,7 @@ void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
   }
 }
 
-void fn_801231B8(s32 n, void *data, s32 index, void *table) {
+void fftSplitLeafMirror(s32 n, void *data, s32 index, void *table) {
     s32 size, half;
     s32 step, i, di, step8;
     f32 *p;
