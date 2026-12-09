@@ -1570,7 +1570,7 @@ extern "C" s32 fn_800A6480(void *device, s32 arg1) {
 /* Converts a sector range to device blocks, runs the device operation callback
  * at vtable offset 0x14 with cancel checks before and after, then converts the
  * result back to sectors and reports I/O errors. */
-extern "C" s32 fn_800A6520(void *device, s32 arg1, s32 sector, s32 offset, s32 count, s32 *ioCount) {
+extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 arg1, s32 sector, s32 offset, s32 count, s32 *ioCount) {
     s32 block;
     s32 blockCount;
     s32 outSector;
@@ -1765,7 +1765,7 @@ extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
     return isValid;
 }
 
-extern "C" s32 fn_800A6520(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
+extern "C" s32 VFipdm_disk_transferSectors(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
 extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2);
 extern "C" s32 fn_800A6B74(void *arg0) {
 char *__repair_addr;
@@ -1788,7 +1788,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     *(u32 *)(__repair_addr) = 0;
     mode = *(u32 *)((u8 *)arg0 + 8);
     *(u32 *)((u8 *)arg0 + 0x10) = *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x18);
-    result = fn_800A6520(*(void **)((u8 *)arg0 + 4), (s32)buf, 0, 1, 0x200, &outLen);
+    result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), (s32)buf, 0, 1, 0x200, &outLen);
     if (result != 0) {
         return result;
     }
@@ -1812,7 +1812,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
                     return 7;
                 }
             }
-            result = fn_800A6520(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
+            result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
             if (result != 0) {
                 return result;
             }
@@ -1831,7 +1831,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
                     if (j == 0) {
                         a = A[i] + (p[0x1C8] << 16) + p[0x1C6] + ((p[0x1C9] << 24) + (p[0x1C7] << 8));
                         b = (p[0x1CC] << 16) + p[0x1CA] + ((p[0x1CD] << 24) + (p[0x1CB] << 8));
-                        result = fn_800A6520(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
+                        result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
                         if (result != 0) {
                             return result;
                         }
@@ -1850,7 +1850,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
                         if (a == 0 || b == 0) {
                             break;
                         }
-                        result = fn_800A6520(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
+                        result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
                         if (result != 0) {
                             return result;
                         }
@@ -2056,7 +2056,7 @@ extern "C" s32 fn_800A7338(void *object, s32 param) {
 extern "C" s32 fn_800A73A0(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Read from an opened device/file object: require open & not-error flags, bind
        the object, reject offsets past end, clamp the length to the object size,
-       then read via fn_800A6520 at the sector computed by fn_800A6FC4. */
+       then read via VFipdm_disk_transferSectors at the sector computed by fn_800A6FC4. */
     s32 result;
     u32 flags;
     u32 size;
@@ -2077,7 +2077,7 @@ extern "C" s32 fn_800A73A0(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s
     if (size < end) {
         arg3 -= end - size;
     }
-    result = fn_800A6520(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
+    result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
     if (result != 0) {
         return result;
     }
