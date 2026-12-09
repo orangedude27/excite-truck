@@ -1913,21 +1913,22 @@ void fn_801FF770(void* container) {
 extern "C" int stricmp(const char *, const char *);
 #pragma use_lmw_stmw off
 /* Files a drone path segment under its pool name in a DroneManager's pool table:
- * looks for the pool of that name (count at +0x4C0), opening a new one when the
- * name is new, and appends the segment to that pool's object list.  Past 8 pools,
- * or 16 objects in one pool, the game logs the overflow and stores it anyway. */
-void addDroneToPool(void *poolTable, void *segment) {
-    const char *name = *(const char **)segment;
-    int i = 0;
-    DronePool *scan = (DronePool *)poolTable;
+ * looks for the DronePool of that name (count at +0x4C0), opening a new one when
+ * the name is new, and appends the segment to that pool's unused list.  Past 8
+ * pools, or 16 objects in one pool, the game logs the overflow and stores it
+ * anyway. */
+void addDroneToPool(void *poolTable, void *object) {
+    const char *name = *(const char **)object;
+    int poolIndex = 0;
+    DronePool *poolScan = (DronePool *)poolTable;
     DronePool *pool;
-    while (i < DMGR_POOL_TABLE_COUNT(poolTable)) {
-        if (stricmp(name, (char *)scan) == 0) {
-            pool = (DronePool *)poolTable + i;
+    while (poolIndex < DMGR_POOL_TABLE_COUNT(poolTable)) {
+        if (stricmp(name, (char *)poolScan) == 0) {
+            pool = (DronePool *)poolTable + poolIndex;
             goto found;
         }
-        scan++;
-        i++;
+        poolScan++;
+        poolIndex++;
     }
     pool = 0;
 found:
@@ -1936,15 +1937,15 @@ found:
             Abend_Panic(STR_PATH_POOL_LIMIT, DMGR_POOL_MAX);
         }
         pool = (DronePool *)poolTable + DMGR_POOL_TABLE_COUNT(poolTable);
-        initDronePool(poolTable, pool, *(int *)segment);
+        initDronePool(poolTable, pool, *(int *)object);
         DMGR_POOL_TABLE_COUNT(poolTable) += 1;
     }
     if (pool->unusedCount + 1 > DMGR_POOL_OBJECT_MAX) {
         Abend_Panic(STR_PATH_POOL_OBJECT_LIMIT, DMGR_POOL_OBJECT_MAX);
     }
-    int count = pool->unusedCount;
-    pool->unused[count] = segment;
-    pool->unusedCount = count + 1;
+    int slotIndex = pool->unusedCount;
+    pool->unused[slotIndex] = object;
+    pool->unusedCount = slotIndex + 1;
 }
 extern "C" void initDronePool(void *arg0, void *dest, int src) {
     /* Initialize a named container slot: copy up to 16 chars of the name, terminate it,
