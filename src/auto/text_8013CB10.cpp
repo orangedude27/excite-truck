@@ -3173,24 +3173,27 @@ extern "C" void setChallengeCompleteTexts(char *arg0) {
 
 #pragma push
 #pragma scheduling invalid_target
-// Initializes several fixed-size string fields on a record (copies a results overlay timeout label and two empty strings).
-extern "C" void setChallengeTimedOutText(char *arg0) {
+/* Fill a results-overlay row's three 20-byte text lines with the localized
+ * "challenge timed out" message at +0xEE and two empty strings at +0xC6 and +0xDA,
+ * clearing the rest of the row. Each copy is the bounded strncpy-style loop the
+ * original compiled from. */
+extern "C" void setChallengeTimedOutText(char *row) {
     {
-        char *src = (char *)getLocalizedText(challengeTimedOutKey);
-        char c;
+        char *timeoutSrc = (char *)getLocalizedText(challengeTimedOutKey);
+        char ch;
         long len = 20;
-        char *dst = arg0 + 0xEE;
+        char *timeoutLine = row + 0xEE;
 
         goto copy_a;
     check_a:
         if (--len > 0)
             goto copy_a;
-        dst[-1] = 0;
+        timeoutLine[-1] = 0;
         goto done_a;
     copy_a:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c == 0)
+        ch = *timeoutSrc++;
+        *timeoutLine++ = ch;
+        if ((signed char)ch == 0)
             goto done_a;
         goto check_a;
     done_a:
@@ -3198,21 +3201,21 @@ extern "C" void setChallengeTimedOutText(char *arg0) {
     }
 
     {
-        char c;
-        char *src = lbl_80559D80;
+        char ch;
+        char *emptySrc = lbl_80559D80;
         long len = 20;
-        char *dst = arg0 + 0xC6;
+        char *line1 = row + 0xC6;
 
         goto copy_b;
     check_b:
         if (--len > 0)
             goto copy_b;
-        dst[-1] = 0;
+        line1[-1] = 0;
         goto done_b;
     copy_b:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c == 0)
+        ch = *emptySrc++;
+        *line1++ = ch;
+        if ((signed char)ch == 0)
             goto done_b;
         goto check_b;
     done_b:
@@ -3220,21 +3223,21 @@ extern "C" void setChallengeTimedOutText(char *arg0) {
     }
 
     {
-        char c;
-        char *src = lbl_80559D80;
+        char ch;
+        char *emptySrc = lbl_80559D80;
         long len = 20;
-        char *dst = arg0 + 0xDA;
+        char *line2 = row + 0xDA;
 
         goto copy_c;
     check_c:
         if (--len > 0)
             goto copy_c;
-        dst[-1] = 0;
+        line2[-1] = 0;
         goto done_c;
     copy_c:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c == 0)
+        ch = *emptySrc++;
+        *line2++ = ch;
+        if ((signed char)ch == 0)
             goto done_c;
         goto check_c;
     done_c:
