@@ -1763,7 +1763,7 @@ void fn_80174918(void *arg0, int arg1)
   extern void fn_80139318(void *, int, int, float);
   extern void fn_80147940(void *, void *, void *, int);
   extern void formatTenthsTime(void *, int, float);
-  extern void fn_801475D0(void *, void *, void *, void *, ...);
+  extern void setUiTextRaw(void *, void *, void *, void *, ...);
   extern void hudDrawWidgetPair(void *, const char *, const char *, int);
   extern void boundedSprintf(void *, int, void *, float);
   extern void hudSetEntryText(void *, const char *, ...);
@@ -1936,7 +1936,7 @@ void fn_80174918(void *arg0, int arg1)
     }
     if (i > 0)
     {
-      fn_801475D0(*((void **) (((unsigned char *) arg0) + 0x1A8)), lbl_8055A2E4, (void *) lbl_8055A2EC, tmpBuf);
+      setUiTextRaw(*((void **) (((unsigned char *) arg0) + 0x1A8)), lbl_8055A2E4, (void *) lbl_8055A2EC, tmpBuf);
       hudDrawWidgetPair(*((void **) (((unsigned char *) arg0) + 0x1A8)), base + 0x500, base + 0x510, 0);
     }
     {

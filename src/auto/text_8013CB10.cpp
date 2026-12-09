@@ -2138,7 +2138,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
 #define DRAW(tex, mode, x, y, c1, c2) fn_802C8E00(tex, mode, x, y, lbl_805614A4, c1, c2)
     extern f32 lbl_80559D68, lbl_80559D70, lbl_80559D78;
     extern void *lbl_802F93C4[];
-    extern void fn_801475D0(void *, const char *, void *, ...);
+    extern void setUiTextRaw(void *, const char *, void *, ...);
     extern void interpolateHudEntry(void *, s32, s32, f32);
     extern void fn_801474EC(void *, void *, ...);
     struct VStr { virtual void d0(); virtual void d1(); virtual void *get(const char *); };
@@ -2185,7 +2185,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         f32 d1, d2;
         f32 v26;
         fn_80130980(sp20, 0x14, 3, *(f32 *)((u8 *)arg2 + 0x108));
-        fn_801475D0(*(void **)(a + 0x54), base + 0x470, &lbl_80559D68, sp20);
+        setUiTextRaw(*(void **)(a + 0x54), base + 0x470, &lbl_80559D68, sp20);
         hudDrawWidgetPair(*(void **)(a + 0x54), base + 0x47C, base + 0x48C, 0);
         {
             d1 = fn_8001DAE8(a + 0x7C) - *(f32 *)(a + 0x80);

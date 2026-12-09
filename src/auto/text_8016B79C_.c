@@ -73,7 +73,7 @@ extern char lbl_8055A248;
 extern char lbl_8055A268;
 extern void formatTenthsTime(void *, s32, f32);
 extern void hudDrawWidgetPair(void *, const char *, const char *, s32);
-extern void fn_801475D0(void *, const char *, const char *, ...);
+extern void setUiTextRaw(void *, const char *, const char *, ...);
 extern void fn_8016A438(void);
 extern char lbl_8033072C[];
 extern char lbl_803308A0[];
@@ -2545,7 +2545,7 @@ void fn_8016FD9C(const f32 *timeSeconds, void *uiElement) {
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
     formatTenthsTime(formattedTime, 0x20, clampedTime);
     hudDrawWidgetPair(uiElement, lbl_80330B7C, lbl_80330B8C, 0);
-    fn_801475D0(uiElement, (const char *)&lbl_8055A248, (const char *)&lbl_8055A268, formattedTime);
+    setUiTextRaw(uiElement, (const char *)&lbl_8055A248, (const char *)&lbl_8055A268, formattedTime);
 }
 #pragma cplusplus on
 extern "C" void fn_8016FE1C(void *obj) {
