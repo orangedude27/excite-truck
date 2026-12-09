@@ -101,16 +101,9 @@ void *getHomeBtnArchiveName(void) {
 #pragma dont_inline off
 
 #pragma scheduling invalid_target
-/* Initializes home-button channel 2: clears the menu flags, sets up fast casts and WPAD info, loads the language archive and UI resources, then marks the module ready. */ void initHomeButtonChannel2(void) {
-#define gHomeBtn2Strings   lbl_8034E9E0
-#define gHomeBtn2Resources lbl_80558860
-#define gWpadInfo          lbl_80558898
-#define gHomeBtn2UiBuffer  lbl_805600E0
-#define gHomeBtn2UiRes     lbl_805600E4
-#define gHomeBtn2Ready     lbl_805600EC
-#define gHomeMenuMode      lbl_805600E9
-#define gHomeMenuRequest   HomeMenu_requestPending
-    char *const strBase = gHomeBtn2Strings;
+/* Initializes home-button channel 2: clears the menu flags, sets up fast casts and WPAD info, loads the language archive and UI resources, then marks the module ready. */
+void initHomeButtonChannel2(void) {
+    char *const strBase = lbl_8034E9E0;
     s32 zero = 0;
     s32 *wpadConfig;
     char *resources;
@@ -121,11 +114,11 @@ void *getHomeBtnArchiveName(void) {
     char *uiBufferName = strBase + 0x128;
     char *uiResPath = strBase + 0x134;
 
-    gHomeMenuMode = zero;
-    gHomeMenuRequest = zero;
+    lbl_805600E9 = zero;
+    HomeMenu_requestPending = zero;
     OSInitFastCast();
 
-    wpadConfig = gWpadInfo;
+    wpadConfig = lbl_80558898;
     wpadConfig[3] = zero;
     ((f32 *)wpadConfig)[1] = lbl_805651E0;
     ((f32 *)wpadConfig)[2] = lbl_805651E0;
@@ -140,7 +133,7 @@ void *getHomeBtnArchiveName(void) {
     wpadConfig[15] = zero;
     fn_801282EC(0x20);
 
-    resources = gHomeBtn2Resources;
+    resources = lbl_80558860;
     buffer = (void *)operatorNewArray(0x80000, (void *)&lbl_8055D2F0);
     *(void **)(resources + 0x10) = buffer;
     memset(buffer, 0, 0x80000);
@@ -160,19 +153,11 @@ void *getHomeBtnArchiveName(void) {
     fn_801282F4();
 
     buffer = (void *)operatorNewArray(0x19000, uiBufferName);
-    gHomeBtn2UiBuffer = (s32)buffer;
+    lbl_805600E0 = (s32)buffer;
     memset(buffer, zero, 0x19000);
-    gHomeBtn2UiRes = fn_802EC4E8((s32)uiResPath);
+    lbl_805600E4 = fn_802EC4E8((s32)uiResPath);
     fn_800C64F4(resources);
-    gHomeBtn2Ready = 1;
-#undef gHomeBtn2Strings
-#undef gHomeBtn2Resources
-#undef gWpadInfo
-#undef gHomeBtn2UiBuffer
-#undef gHomeBtn2UiRes
-#undef gHomeBtn2Ready
-#undef gHomeMenuMode
-#undef gHomeMenuRequest
+    lbl_805600EC = 1;
 }
 #pragma scheduling on
 extern void fn_800C657C(void);
