@@ -570,7 +570,7 @@ extern void *sEffectObjects[];
 extern void *getRegisteredObject(void *);
 extern void initEffectObject(void *, s32, s32, s32, void *);
 #pragma scheduling invalid_target
-void updateCurrentEffectSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Update the current round-robin effect object slot for objectId/soundId, then advance the cursor with wraparound. */ void updateCurrentEffectSlot(s32 objectId, s32 soundId, s32 matrix, s32 vecA, s32 vecB) {
     /* Update the current sEffectObjects effect object for arg0/arg1 with params from base+0x6C,
        copy a per-arg1 float from base into its selected subobject, and advance/wrap sEffectCursor. */
     void *effectObject;
@@ -581,17 +581,17 @@ void updateCurrentEffectSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     if ((s32)sEffectCount < 1) return;
     effectObject = sEffectObjects[(s32)sEffectCursor];
-    baseData = getRegisteredObject((void *)arg0);
-    initEffectObject(effectObject, arg2, arg3, arg4, (u8 *)baseData + 0x6C);
+    baseData = getRegisteredObject((void *)objectId);
+    initEffectObject(effectObject, matrix, vecA, vecB, (u8 *)baseData + 0x6C);
     value = sCurrentGameTime;
-    *(s32 *)((u8 *)effectObject + 0x1F0) = arg0;
-    *(s32 *)((u8 *)effectObject + 0x1F4) = arg1;
+    *(s32 *)((u8 *)effectObject + 0x1F0) = objectId;
+    *(s32 *)((u8 *)effectObject + 0x1F4) = soundId;
     *(f32 *)((u8 *)effectObject + 0x1EC) = value;
     count = *(s32 *)((u8 *)effectObject + 0x28);
     *(s32 *)((u8 *)effectObject + 0x24) = count;
     if (count > 0) subObject = *(void **)((u8 *)effectObject + 0x14);
     else subObject = 0;
-    value = *(f32 *)((u8 *)baseData + arg1 * 0x74 + 0x23E8);
+    value = *(f32 *)((u8 *)baseData + soundId * 0x74 + 0x23E8);
     *(f32 *)((u8 *)subObject + 0x24) = value;
     count = (s32)sEffectCursor + 1;
     sEffectCursor = (void *)count;
