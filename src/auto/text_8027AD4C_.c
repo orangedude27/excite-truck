@@ -55,7 +55,7 @@ extern long lbl_8055F654;
 long fn_8027C1C8(void *, const char *);
 void *fn_8027C258(void *, long);
 long *fn_8027C26C(void *, const char *);
-long fn_8027C788(void *);
+long isCareerPathCleared(void *);
 long *findContestEvent(long, long);
 long fn_8027C8B0(void);
 void Abend_Panic(char *, long);
@@ -1408,7 +1408,7 @@ long checkContestGradeRequirement(void *);
 extern char lbl_80347A50[];
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" long fn_8027C788(void *recordPtr) {
+extern "C" long isCareerPathCleared(void *recordPtr) {
     /* Career-mode goal check for one event_path: walks the path's child nodes and,
        for every event_goal, asks checkContestGradeRequirement whether the contest named by its
        contest_name attribute has a passing saved grade. Returns 0 at the first
@@ -1457,7 +1457,7 @@ long fn_8027C850(void *arg0) {
     index = fn_8027C1C8((void *)*(volatile long *)&lbl_8055F654, name);
     if (index == 0)
         return 1;
-    return fn_8027C788(fn_8027C26C((void *)lbl_8055F654,
+    return isCareerPathCleared(fn_8027C26C((void *)lbl_8055F654,
         *(char **)((char *)fn_8027C258((void *)lbl_8055F654, index - 1) + 4)));
 }
 #pragma pop
@@ -1480,7 +1480,7 @@ extern "C" void formatEventGoalStatus(void *record, unsigned char *outText, int 
     register void *object = record;
     char *source;
 
-    if (fn_8027C788(object) != 0) {
+    if (isCareerPathCleared(object) != 0) {
         source = getLocalizedText(eventGoalBase + 0x128);
         dest = (char *)outText;
         goto copy_first;
@@ -1824,7 +1824,7 @@ extern "C" long fn_8027CFB4(long arg0) {
  * record's event-path type (0 = career, 1 = challenge) whether the bracket has been
  * *reached*, that is whether the bracket ahead of it in the path is through.  The
  * career handler (fn_8027C850) looks this bracket up in the goal table, takes the
- * record before it and runs that path's goal check (fn_8027C788) on it -- a first
+ * record before it and runs that path's goal check (isCareerPathCleared) on it -- a first
  * bracket of a path has nothing to clear -- while the challenge handler
  * (fn_8027CBF0) is always reached, its brackets being open from the start.
  * fn_8027AD4C stores the answer at +0x1F1 of the "event_path" object it is reading,
@@ -1861,7 +1861,7 @@ extern "C" long fn_8027D0E0(long bracketName) {
     long pathType = record->goalType;
     switch (pathType) {
     case 0:
-        return ((long (*)(void))fn_8027C788)();
+        return ((long (*)(void))isCareerPathCleared)();
     case 1:
         return ((long (*)(void))isEventPathCleared)();
     default:
