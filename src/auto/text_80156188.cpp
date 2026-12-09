@@ -139,7 +139,7 @@ extern "C" void fn_801561E8(u8 *path) {
 
 extern "C" u8 lbl_8032E238[];
 extern "C" char lbl_8032E248[];
-extern "C" char lbl_80559FC0;
+extern "C" char sEmptyStr;
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" s32* getSceneState();
 extern "C" void* getContestSlotEntry(s32);
@@ -165,7 +165,7 @@ s32 fn_80156248(void *outBuffer, s32 bufferSize) {
         virtual char *m4(const char *, const char *);
     };
     Obj *textManager = (Obj *)fn_8015621C();
-    char *lineBaseName = textManager->m4((const char *)lbl_8032E238, (const char *)&lbl_80559FC0);
+    char *lineBaseName = textManager->m4((const char *)lbl_8032E238, (const char *)&sEmptyStr);
     boundedSprintf((s32)outBuffer, bufferSize, lbl_8032E248, lineBaseName);
     return (s32)outBuffer;
 }
@@ -176,7 +176,7 @@ extern "C" u8 *fn_801E879C(void);
 extern "C" void fn_801561E8(u8 *);
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" char lbl_8032E254[];
-extern "C" char lbl_80559FC0;
+extern "C" char sEmptyStr;
 extern "C" char lbl_80559FC4;
 extern "C" char lbl_80559FC8;
 #pragma push
@@ -208,7 +208,7 @@ done:
         if ((s8)*name != 0)
             infix = (const char *)&lbl_80559FC4;
         else
-            infix = (const char *)&lbl_80559FC0;
+            infix = (const char *)&sEmptyStr;
         boundedSprintf((s32)out, arg1, lbl_8032E254, name, infix, buffer);
     } else {
         const char *text;
@@ -399,7 +399,7 @@ extern "C" void fn_801564B0(void) {
                     }
                 }
 
-                s8 kindChar = (s8)*reader->read(text, (const char *)&lbl_80559FC0);
+                s8 kindChar = (s8)*reader->read(text, (const char *)&sEmptyStr);
                 s32 category;
                 switch (kindChar) {
                 case 0x72: category = 1; break;
@@ -431,9 +431,9 @@ extern "C" void fn_801564B0(void) {
             }
             {
                 s32 oc = resource->objectCount;
-                const char *ocs = oc == 1 ? (const char *)&lbl_80559FC0 : (const char *)&lbl_80559FF0;
+                const char *ocs = oc == 1 ? (const char *)&sEmptyStr : (const char *)&lbl_80559FF0;
                 s32 cnt = resource->count;
-                const char *cs = cnt == 1 ? (const char *)&lbl_80559FC0 : (const char *)&lbl_80559FF0;
+                const char *cs = cnt == 1 ? (const char *)&sEmptyStr : (const char *)&lbl_80559FF0;
                 Abend_Log((const char *)base + 0x168, cnt, cs, oc, ocs,
                             resource->value0, resource->value1);
             }
@@ -444,7 +444,7 @@ extern "C" void fn_801564B0(void) {
         if (resource != 0) {
             resource->vtable = lbl_8032E448;
             TextManager *textManager = (TextManager *)fn_8015621C();
-            char *value = textManager->get((const char *)base, (const char *)&lbl_80559FC0);
+            char *value = textManager->get((const char *)base, (const char *)&sEmptyStr);
             value = textManager->get((const char *)base + 0x1A0, value);
             ((Helper *)resource)->id = fn_801563BC((s32)value, helper);
         }
