@@ -329,7 +329,7 @@ extern "C" void fn_802A17FC(void) {
 /* Intentionally empty placeholder callback: does nothing and returns immediately. */
 extern "C" void fn_802A1860(void) {}
 
-extern "C" char* lbl_802FAA10[];
+extern "C" char* sTrailSystemTable[];
 extern "C" char lbl_80349934[];
 extern "C" int stricmp(const char*, const char*);
 extern "C" void Abend_Panic(const char*, const char*);
@@ -337,7 +337,7 @@ extern "C" void Abend_Panic(const char*, const char*);
 /* Look up a trail system type ID by name from a static name/ID table. */
 extern "C" s32 getTrailSystemType(const char *name) {
     register s32 table[12];
-    register s32 *src = (s32 *)lbl_802FAA10;
+    register s32 *src = (s32 *)sTrailSystemTable;
     register s32 *dst = table;
     register s32 *entry = table;
     register unsigned int i = 0;
