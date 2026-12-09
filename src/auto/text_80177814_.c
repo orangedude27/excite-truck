@@ -605,7 +605,7 @@ char *findObjectProvider(long id) {
 
 #pragma cplusplus on
 extern "C" void *lbl_8055E454;
-extern "C" void fn_80179D8C(void *, int);
+extern "C" void setObjectBlockSize(void *, int);
 extern "C" long Abend_Panic(const char *, long, ...);
 #pragma cplusplus on
 /* Create a stream-loaded game object from a serialized data block. Look up the provider registered for the four-character id at the head of the block, call its factory, record the block size on the new object and invoke its block-reading virtual method; panic with a formatted error if no provider or factory exists, or creation fails. */ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
@@ -628,7 +628,7 @@ extern "C" long Abend_Panic(const char *, long, ...);
         if (provider->create != 0) {
             object = provider->create();
             if (object != 0) {
-                fn_80179D8C(object, blockSize);
+                setObjectBlockSize(object, blockSize);
                 ((struct Handler *)object)->run(dataBlock);
             } else {
                 Abend_Panic(errorMessages + 0xF4, (long)fourCCToString(*dataBlock));

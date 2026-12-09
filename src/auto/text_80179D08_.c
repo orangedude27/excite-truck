@@ -109,7 +109,7 @@ struct StreamObjectHeader {
 /* Remember on a freshly created stream object (+0x08) how large the data block
  * it was made from is; createStreamObject calls this between creating the object and
  * handing it to its read-from-block virtual method. */
-void fn_80179D8C(void *object, s32 blockSize) {
+void setObjectBlockSize(void *object, s32 blockSize) {
     ((struct StreamObjectHeader *)object)->blockSize = blockSize;
 }
 
