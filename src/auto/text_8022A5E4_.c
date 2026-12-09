@@ -104,7 +104,6 @@ extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
 extern int fn_800241CC(int);
-extern void measureTextEndPosition(const char *, const char *, int, int *, int *);
 void fn_8022A5E4(void) {
 #pragma scheduling invalid_target
     extern unsigned char lbl_80497D68[];
