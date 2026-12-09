@@ -228,50 +228,50 @@ void *quad;
  * Copies a configuration/state record from the global gCurrentQuad buffer into dst.
  * Mirrors setCurrentOverlayQuad's field layout but reads from the global buffer (omits string copy and 0x30 write).
  */
-void copyCurrentOverlayQuad(void *dstArg) {
+/* Reads the current overlay quad (gCurrentQuad) back out into dst - transform, color and layout fields, but not the texture index or name. */ void copyCurrentOverlayQuad(void *dst) {
     struct Pair { unsigned int a; unsigned int b; };
     unsigned int *srcWords = (unsigned int *)gCurrentQuad;
-    struct Pair *dstPairs = (struct Pair *)dstArg;
+    struct Pair *dstPairs = (struct Pair *)dst;
     struct Pair *srcPairs = (struct Pair *)srcWords;
-    float value;
-    unsigned char byteValue;
+    float field;
+    unsigned char flagByte;
 
     dstPairs[0] = srcPairs[0];
     dstPairs[1] = srcPairs[1];
     dstPairs[2] = srcPairs[2];
     dstPairs[3] = srcPairs[3];
-    *(unsigned int *)((char *)dstArg + 0x20) = srcWords[8];
-    *(struct Pair *)((char *)dstArg + 0x24) = *(struct Pair *)((char *)srcWords + 0x24);
-    *(unsigned int *)((char *)dstArg + 0x2C) = srcWords[11];
-    *(unsigned int *)((char *)dstArg + 0x34) = srcWords[13];
-    *(unsigned int *)((char *)dstArg + 0x38) = srcWords[14];
-    value = *(float *)((char *)srcWords + 0x7C);
-    *(float *)((char *)dstArg + 0x7C) = value;
-    *(unsigned int *)((char *)dstArg + 0x80) = *(unsigned int *)((char *)srcWords + 0x80);
-    *(unsigned int *)((char *)dstArg + 0x84) = *(unsigned int *)((char *)srcWords + 0x84);
-    *(unsigned int *)((char *)dstArg + 0x88) = *(unsigned int *)((char *)srcWords + 0x88);
-    value = *(float *)((char *)srcWords + 0x8C);
-    *(float *)((char *)dstArg + 0x8C) = value;
-    value = *(float *)((char *)srcWords + 0x90);
-    *(float *)((char *)dstArg + 0x90) = value;
-    value = *(float *)((char *)srcWords + 0x94);
-    *(float *)((char *)dstArg + 0x94) = value;
-    value = *(float *)((char *)srcWords + 0x98);
-    *(float *)((char *)dstArg + 0x98) = value;
-    byteValue = *((unsigned char *)srcWords + 0x9C);
-    *((unsigned char *)dstArg + 0x9C) = byteValue;
-    byteValue = *((unsigned char *)srcWords + 0x9D);
-    *((unsigned char *)dstArg + 0x9D) = byteValue;
-    value = *(float *)((char *)srcWords + 0xA0);
-    *(float *)((char *)dstArg + 0xA0) = value;
-    value = *(float *)((char *)srcWords + 0xA4);
-    *(float *)((char *)dstArg + 0xA4) = value;
-    value = *(float *)((char *)srcWords + 0xA8);
-    *(float *)((char *)dstArg + 0xA8) = value;
-    value = *(float *)((char *)srcWords + 0xAC);
-    *(float *)((char *)dstArg + 0xAC) = value;
-    value = *(float *)((char *)srcWords + 0xB0);
-    *(float *)((char *)dstArg + 0xB0) = value;
+    *(unsigned int *)((char *)dst + 0x20) = srcWords[8];
+    *(struct Pair *)((char *)dst + 0x24) = *(struct Pair *)((char *)srcWords + 0x24);
+    *(unsigned int *)((char *)dst + 0x2C) = srcWords[11];
+    *(unsigned int *)((char *)dst + 0x34) = srcWords[13];
+    *(unsigned int *)((char *)dst + 0x38) = srcWords[14];
+    field = *(float *)((char *)srcWords + 0x7C);
+    *(float *)((char *)dst + 0x7C) = field;
+    *(unsigned int *)((char *)dst + 0x80) = *(unsigned int *)((char *)srcWords + 0x80);
+    *(unsigned int *)((char *)dst + 0x84) = *(unsigned int *)((char *)srcWords + 0x84);
+    *(unsigned int *)((char *)dst + 0x88) = *(unsigned int *)((char *)srcWords + 0x88);
+    field = *(float *)((char *)srcWords + 0x8C);
+    *(float *)((char *)dst + 0x8C) = field;
+    field = *(float *)((char *)srcWords + 0x90);
+    *(float *)((char *)dst + 0x90) = field;
+    field = *(float *)((char *)srcWords + 0x94);
+    *(float *)((char *)dst + 0x94) = field;
+    field = *(float *)((char *)srcWords + 0x98);
+    *(float *)((char *)dst + 0x98) = field;
+    flagByte = *((unsigned char *)srcWords + 0x9C);
+    *((unsigned char *)dst + 0x9C) = flagByte;
+    flagByte = *((unsigned char *)srcWords + 0x9D);
+    *((unsigned char *)dst + 0x9D) = flagByte;
+    field = *(float *)((char *)srcWords + 0xA0);
+    *(float *)((char *)dst + 0xA0) = field;
+    field = *(float *)((char *)srcWords + 0xA4);
+    *(float *)((char *)dst + 0xA4) = field;
+    field = *(float *)((char *)srcWords + 0xA8);
+    *(float *)((char *)dst + 0xA8) = field;
+    field = *(float *)((char *)srcWords + 0xAC);
+    *(float *)((char *)dst + 0xAC) = field;
+    field = *(float *)((char *)srcWords + 0xB0);
+    *(float *)((char *)dst + 0xB0) = field;
 }
 
 extern char lbl_803403DC[]; /* "gBack: Texture %s not found for background." */
