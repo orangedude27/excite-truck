@@ -362,7 +362,7 @@ extern int lbl_8055A0F8;
 extern int lbl_8055A100;
 extern f32 lbl_80561860;
 extern s32 getLocalizedText(void *);
-extern int lbl_8055E2E8;
+extern int sTextureBarTop;
 extern int lbl_8055E2EC;
 extern int lbl_8055E2F0;
 extern int lbl_8055E2F4;
@@ -836,7 +836,7 @@ extern "C" void setupUiResources(void) {
 
     sUiManager = createSaveObject(lbl_8032F588 + 0x11C);
     sValueScreen = (int)createSaveObject(lbl_8032F588 + 0x12C);
-    lbl_8055E2E8 = (int)RegisterTextureByName(lbl_8032F588 + 0x138, 0);
+    sTextureBarTop = (int)RegisterTextureByName(lbl_8032F588 + 0x138, 0);
     lbl_8055E2EC = (int)RegisterTextureByName(lbl_8032F588 + 0x148, 0);
     lbl_8055E2F0 = (int)RegisterTextureByName(lbl_8032F588 + 0x158, 0);
     lbl_8055E2F4 = (int)RegisterTextureByName(lbl_8032F588 + 0x168, 0);
@@ -877,7 +877,7 @@ extern "C" void teardownUiResources(void) {
     s32 *itemCountPtr;
     void *itemPtr;
 
-    fn_802CAC54(lbl_8055E2E8);
+    fn_802CAC54(sTextureBarTop);
     fn_802CAC54(lbl_8055E2EC);
     fn_802CAC54(lbl_8055E2F0);
     fn_802CAC54(lbl_8055E2F4);
@@ -2177,7 +2177,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
     void *artworkBar;
     s32 bodyStr;
 
-    fn_801476D8((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8)), -1, lbl_8055E2E8); // "bar_top"
+    fn_801476D8((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8)), -1, sTextureBarTop); // "bar_top"
     fn_801476D8((s32)(artBar = ((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100)), -1, lbl_8055E2EC); // "bar_bot"
     if (((HudObject *)hudBanner)->isOn() != 0) {
         artBar = ((UiManager *)sUiManager)->getBar(namePool + UI_RESULTS_ART);
@@ -2563,7 +2563,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
     u8 *textElem;
     u8 *barElem;
     s32 pastTarget;
-    fn_801476D8((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8), -1, lbl_8055E2E8);
+    fn_801476D8((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A0F8), -1, sTextureBarTop);
     fn_801476D8((s32)((UiManager *)sUiManager)->getBar((const char *)&lbl_8055A100), -1, lbl_8055E2EC);
     if (((HudObject *)hud)->isOn() != 0) {
         fn_801476D8((s32)((UiManager *)sUiManager)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F0);
@@ -3507,7 +3507,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(headText,bodyText);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
-  fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
+  fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A0F8),-1,sTextureBarTop);
   fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
   contest=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
   ((UiManager*)sUiManager)->getText(uiNames+0x694); fn_801476C4();
