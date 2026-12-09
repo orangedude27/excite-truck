@@ -66,7 +66,7 @@ extern "C" f32 lbl_805647D4, lbl_805647F4, lbl_80564798, lbl_8056479C, lbl_80564
 extern "C" char lbl_80349A54[];
 extern "C" s32 createParticleEffect(void *, void *, s32, s32);
 
-extern "C" void fn_802A3C50(void* arg0, s32 arg1);
+extern "C" void createWaterTrailEffect(void* arg0, s32 arg1);
 
 extern "C" int lbl_80349B00[];
 
@@ -1562,10 +1562,10 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
 }
 
 extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
-    /* Initialize self with vtable lbl_80349AD8, query receiver for the value at lbl_8055CBB0, and set up via fn_802A3C50. */
+    /* Initialize self with vtable lbl_80349AD8, query receiver for the value at lbl_8055CBB0, and set up via createWaterTrailEffect. */
     *(void**)self = lbl_80349AD8;
     s32 value = receiver->v3(&lbl_8055CBB0);
-    fn_802A3C50(self, value);
+    createWaterTrailEffect(self, value);
     return self;
 }
 
@@ -1658,7 +1658,7 @@ extern "C" void clearEffectArgs(void*);
 extern "C" int lbl_80349A80[];
 extern "C" f32 lbl_8056472C, lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056475C, lbl_80564764, lbl_80564830;
 #pragma scheduling invalid_target
-extern "C" void fn_802A3C50(void *owner, s32 param) {
+extern "C" void createWaterTrailEffect(void *owner, s32 param) {
     /* Initialize and create the "trail water" effect on owner+4. */
     struct Settings { f32 values[42]; } config;
     s32 *configWords = (s32 *)config.values;
