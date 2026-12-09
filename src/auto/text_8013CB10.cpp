@@ -2284,7 +2284,7 @@ extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void notifyScoreOverlayUpdate(s32, s32);
 extern "C" f64 lbl_805614D8;
 /* Compute a clamped/adjusted value and forward it to notifyScoreOverlayUpdate for the given handle/state. */
-extern "C" void fn_8014052C(void *unused, s32 arg0, u8 *arg1) {
+extern "C" void updateScoreHudCountup(void *unused, s32 arg0, u8 *arg1) {
     s32 v = *(s32 *)(arg1 + 0x10C) - *(s32 *)(arg1 + 0x114);
     f32 f = fn_8001DAE8((void *)(arg1 + 0x98)) - *(f32 *)(arg1 + 0x9C);
     s32 flag = 0;
@@ -2468,7 +2468,7 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
         drawGateStarArt(hud, playerIndex, playerRecord);
         ((void (*)(void *, void *, void *))fn_8013FDB0)(hud, (void *)playerIndex, playerRecord);
         fn_8013F918(hud, (void *)playerIndex, playerRecord);
-        fn_8014052C(hud, playerIndex, (unsigned char *)playerRecord);
+        updateScoreHudCountup(hud, playerIndex, (unsigned char *)playerRecord);
         updateQueuedStringItem(hud, (void *)playerIndex, playerRecord);
         checkMissedZoneWindow(hud, (void *)playerIndex, playerRecord);
         if (lbl_8055E1BC != 0) {
