@@ -6765,7 +6765,7 @@ extern "C" void fn_80223880(void *obj) {
     fn_8021818C(*(s32 *)((u8 *)obj + 0x2C));
 }
 
-// View of the sound-list class fn_802238D0 belongs to: a menu whose rows each
+// View of the sound-list class updateSoundListLevels belongs to: a menu whose rows each
 // carry a sound id (fn_80223280 draws the same rows as text).
 struct MenuSoundList {
     void *vtable;                // 0x00
@@ -6790,7 +6790,7 @@ struct MenuSoundList {
 // once, any other mode fades them over 0.3 (see fn_80219358 / fn_802193C8).
 #pragma push
 #pragma processor 750
-extern "C" void fn_802238D0(MenuSoundList *list, s32 mode) {
+extern "C" void updateSoundListLevels(MenuSoundList *list, s32 mode) {
     register f32 level;
     s32 soundMgr;
     s32 row = 0;
