@@ -3524,7 +3524,7 @@ int fn_801D83DC(int object, int shouldFree) {
 }
 
 /* One "EmbeddedTrackEffect_ASE" action-sequence cue (its name comes back from
- * fn_801D8504): fn_801D8424 reads its parameters out of the action-sequence
+ * fn_801D8504): readEmbeddedTrackEffectAse reads its parameters out of the action-sequence
  * value table, fn_801D8518 starts it and fn_801D8544 fires the effect id once
  * its delay has run out, until its length does. */
 struct EmbeddedTrackEffectAse {
@@ -3542,7 +3542,7 @@ struct EmbeddedTrackEffectAse {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" int fn_801D8424(void *arg0, void *arg1) {
+extern "C" int readEmbeddedTrackEffectAse(void *arg0, void *arg1) {
     /* RealName: EmbeddedTrackEffectAse::Read.  The "EmbeddedTrackEffect_ASE"
        cue's read method (vtable +0xC): take its "length" and "delay" in seconds
        out of the action-sequence value table and keep them as tick counts at
