@@ -2280,7 +2280,7 @@ void applyEffectsVolume(void) {
     void *sound1;
     void *sound2;
     soundGroup = (s32 *)gDashSoundPlayerBlock;
-    LoadFloatOption(4, (void *)lbl_802FC580, &volume);
+    LoadFloatOption(OPTIONS_SECTION_SOUND, (void *)STR_EFFECTS_VOLUME, &volume);
     for (groupIndex = 0; groupIndex < 2; groupIndex++) {
         sound0 = (void *)soundGroup[1];
         if (sound0 != 0) {
