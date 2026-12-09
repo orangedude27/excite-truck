@@ -80,35 +80,35 @@ out:
     return result;
 }
 /* Reads a count of values from an open file into output, using 32-bit or 24-bit entries based on the header. */
-int readTgaPixelData(int unused, int output, int count) {
-    int result = 0;
-    int fileHandle;
+/* Read a TGA file's pixel data into a buffer, using one 32-bit read for 32-bit images or 24-bit entries expanded to 32 bits otherwise. */ int readTgaPixelData(int unused, int pixels, int pixelCount) {
+    int ok = 0;
+    int file;
     char header[0x12];
-    int entryValue;
-    int index;
+    int pixel;
+    int i;
 
-    fileHandle = FileLookupSecondary();
-    if (fileHandle != -1) {
-        if (fn_802E39D0(fileHandle, header, 0x12) != 0 &&
-            checkTgaHeader(header, count) != 0) {
+    file = FileLookupSecondary();
+    if (file != -1) {
+        if (fn_802E39D0(file, header, 0x12) != 0 &&
+            checkTgaHeader(header, pixelCount) != 0) {
             if ((unsigned char)header[0x10] == 0x20) {
-                result = fn_802E39D0(fileHandle, (void *)output, count * 4);
+                ok = fn_802E39D0(file, (void *)pixels, pixelCount * 4);
             } else {
-                result = 1;
-                index = 0;
-                while (result != 0 && index < count) {
-                    if (fn_802E39D0(fileHandle, &entryValue, 3) != 0) {
-                        *(int *)(output + index * 4) = entryValue;
+                ok = 1;
+                i = 0;
+                while (ok != 0 && i < pixelCount) {
+                    if (fn_802E39D0(file, &pixel, 3) != 0) {
+                        *(int *)(pixels + i * 4) = pixel;
                     } else {
-                        result = 0;
+                        ok = 0;
                     }
-                    index++;
+                    i++;
                 }
             }
         }
-        closeFileHandle(&fileHandle);
+        closeFileHandle(&file);
     }
-    return result;
+    return ok;
 }
 
 #pragma dont_inline on
