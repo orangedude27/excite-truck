@@ -198,7 +198,7 @@ void fn_8020C2AC(void) {
 }
 #pragma scheduling on
 extern s32 releaseResourceSet(s32 *);
-extern s32 fn_802103BC(void);
+extern s32 trackMusicShutdown(void);
 __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
 extern s32 *lbl_8055B5D0;
@@ -234,7 +234,7 @@ extern s8 lbl_8055EE43;
         sound->release(1);
     }
     gGoallineSound = 0;
-    fn_802103BC();
+    trackMusicShutdown();
     {
         s32 *track = &sPreRaceTrackTable;
         s32 trackIndex = 0;
