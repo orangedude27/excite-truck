@@ -17600,7 +17600,7 @@ extern "C" void transformAndMirrorSamples(void *input, void *output) {
 }
 
 extern "C" s32 mirrorSampleWeights[];
-extern "C" s32 lbl_802F4060[];
+extern "C" s32 mirrorDeltaScales[];
 extern "C" void decodeInterleavedSampleBlocks(void *, void *, s32 *);
 extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     s32 combined[9];
@@ -17608,7 +17608,7 @@ extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     s32 *input = arg0;
     s32 *coeff = mirrorSampleWeights;
     s32 *combinedOut = combined;
-    s32 *scale = lbl_802F4060;
+    s32 *scale = mirrorDeltaScales;
     s32 *filteredOut = filtered;
     s32 i;
     for (i = 0; i < 9; i++) {
