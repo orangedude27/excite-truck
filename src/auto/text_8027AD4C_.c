@@ -1591,7 +1591,7 @@ extern "C" long isContestGradePassing(void *arg0);
  * and asks isContestGradePassing whether the saved grade for that contest reaches the goal's
  * "passing_grade". Returns 0 as soon as one goal is still open, 1 once the whole path is
  * cleared. */
-extern "C" long isEventPathCleared(void *recordPtr) {
+/* Check every "event_goal" child of an event_path object: return 0 as soon as one contest's saved grade misses its passing_grade, 1 once the whole path is cleared. */ extern "C" long isEventPathCleared(void *recordPtr) {
     /* A goal node: slot 0x8 gives its type name, slot 0x14 reads a string attribute. */
     struct GoalObject {
         virtual char *getTypeName();
