@@ -608,14 +608,20 @@ extern "C" void *currentModeObject;
 extern "C" void setObjectBlockSize(void *, int);
 extern "C" long Abend_Panic(const char *, long, ...);
 #pragma cplusplus on
-/* Create a stream-loaded game object from a serialized data block. Look up the provider registered for the four-character id at the head of the block, call its factory, record the block size on the new object and invoke its block-reading virtual method; panic with a formatted error if no provider or factory exists, or creation fails. */ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
+#pragma cplusplus on
+/* Create a stream-loaded game object from a serialized data block: look up the
+ * provider registered for the four-character id at the head of the block, call
+ * its factory, record the block size on the new object and invoke its
+ * block-reading virtual method; panic with a formatted error if no provider or
+ * factory exists, or creation fails. */
+extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
     struct Provider {
-        int id;
+        int id;                    /* four-character code this provider handles */
         int reserved;
-        void **(*create)(void);
+        void **(*create)(void);   /* factory for the new object, or 0 */
     };
     struct Handler {
-        virtual void run(int *);
+        virtual void run(int *);  /* reads the object's data block */
     };
     struct Provider *provider;
     char *errorMessages;
