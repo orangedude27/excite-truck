@@ -450,7 +450,7 @@ void fn_801B02E0(void *arg0)
 #pragma scheduling invalid_target
 /* Initializes an object from a 12-word matrix block, applies updateNodeTransform, then copies
    two 3-float vectors and a 16-bit id into the object's fields. */
-void fn_801B04B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+void initEffectObject(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     volatile s32 *matrixWords = (volatile s32 *)arg1;
     f32 *vecA = (f32 *)arg2;
     f32 *vecB = (f32 *)arg3;
@@ -568,7 +568,7 @@ void __AXDSPInitCallback_801AFC38(void) {
 
 extern void *sEffectObjects[];
 extern void *getRegisteredObject(void *);
-extern void fn_801B04B0(void *, s32, s32, s32, void *);
+extern void initEffectObject(void *, s32, s32, s32, void *);
 #pragma scheduling invalid_target
 void updateCurrentEffectSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Update the current sEffectObjects effect object for arg0/arg1 with params from base+0x6C,
@@ -582,7 +582,7 @@ void updateCurrentEffectSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((s32)sEffectCount < 1) return;
     effectObject = sEffectObjects[(s32)sEffectCursor];
     baseData = getRegisteredObject((void *)arg0);
-    fn_801B04B0(effectObject, arg2, arg3, arg4, (u8 *)baseData + 0x6C);
+    initEffectObject(effectObject, arg2, arg3, arg4, (u8 *)baseData + 0x6C);
     value = sCurrentGameTime;
     *(s32 *)((u8 *)effectObject + 0x1F0) = arg0;
     *(s32 *)((u8 *)effectObject + 0x1F4) = arg1;
