@@ -6132,9 +6132,9 @@ extern "C" void fn_801A48C8(void* owner) {
 }
 
 extern "C" void fn_801EA1E0(void*, s32, f32, f32);
-void updateShapeTransform(void* arg0) {
+void updateShapeTransform(void* instance) {
     struct Matrix { virtual void v0(); virtual void update(); };
-    u8* obj = (u8*)arg0;
+    u8* obj = (u8*)instance;
     s32 shapeType;
     void* shape;
     f32 scale;
@@ -6145,7 +6145,8 @@ void updateShapeTransform(void* arg0) {
     f32 posZ;
     volatile f32 out[3];
 
-    /* Mark object dirty, update its attached shape, and recompute world position/orientation for sphere (0x53504852) or tube (0x54554245) shapes. */
+    /* Mark the instance dirty, update its attached shape's matrix, then recompute
+     * the world position for sphere ('SPHR') or tube ('TUBE') shapes. */
     *(u8*)(obj + 0x40) = 1;
     ((Matrix*)*(void**)(obj + 0x3C))->update();
     shapeType = *(s32*)((u8*)*(void**)(obj + 0x3C) + 0x18);
