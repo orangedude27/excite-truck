@@ -1610,14 +1610,12 @@ extern s32 mrModelCreateFromPath(void *, s32, s32);
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Register a UI car model for drawing: on the first one, load the wheel
- * resources and build the shared view/environment state; load the rear model
- * resource when a UI view is up (or the model is screen-facing without one);
- * then file the model under the next index of the active-model table and seed
- * its three starting position floats. */
+ * resources and build the shared view/environment state; load the sky model
+ * when a UI view is up, or the rear model when the model is screen-facing
+ * without one; then file the model under the next index of the active-model
+ * table and seed its three starting position floats. */
 void registerUICarModel(void *model) {
-    #define gModelCount gActiveModelCount
-    #define gActiveModels gActiveModelTable
-    if (gModelCount == 0) {
+    if (gActiveModelCount == 0) {
         fn_80255604(*(s32 *)((char *)model + 0x120));
     }
     if (sCurrentUiView != 0) {
@@ -1630,11 +1628,11 @@ void registerUICarModel(void *model) {
             *(s32 *)((char *)model + 0xE4) = mrModelCreateFromPath(kCcBackModName, 0, 0);
         }
     }
-    *(s32 *)((char *)model + 4) = gModelCount;
+    *(s32 *)((char *)model + 4) = gActiveModelCount;
     {
         float posZ, posY, posX;
-        gModelCount++;
-        gActiveModels[*(s32 *)((char *)model + 4)] = model;
+        gActiveModelCount++;
+        gActiveModelTable[*(s32 *)((char *)model + 4)] = model;
         posX = 0.197f;
         posY = 2.452f;
         posZ = 0.059f;
@@ -1642,10 +1640,7 @@ void registerUICarModel(void *model) {
         *(float *)((char *)model + 0xA0) = posY;
         *(float *)((char *)model + 0xA4) = posZ;
     }
-    #undef gModelCount
-    #undef gActiveModels
 }
-#pragma scheduling invalid_target
 void fn_80255B5C(void *arg0) {
     typedef struct {
         char name[0x20];
