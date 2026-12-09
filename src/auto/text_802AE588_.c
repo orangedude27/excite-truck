@@ -1449,10 +1449,8 @@ extern float playAreaHalfExtent;
 #pragma dont_inline on
 extern int __cntlzw(unsigned int);
 #pragma scheduling invalid_target
-/* Check a world position against the loaded map: within the play field, snap
- * x/z to the 8-cell grid, read that tile's flags and return whether its
- * 0x01000000 bit is clear (out-of-range positions also count as clear). */
-/* Return whether the map tile at a world position has its 0x01000000 flag clear (out-of-range positions count as clear). */ s32 isTileClearAtPosition(void *position) {
+/* Return whether the map tile at a world position has its 0x01000000 flag clear
+   (x/z must lie inside the play area, snapped to the 8-cell grid; out-of-range positions count as clear). */ s32 isTileClearAtPosition(void *position) {
     f32 coord;
     f32 z;
     f32 negPlayAreaBound;
