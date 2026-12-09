@@ -274,15 +274,15 @@ unsigned int fn_801D37AC(void *phob) {
     return (unsigned int)((-1 - fieldValue) | (fieldValue + 1)) >> 31;
 }
 
-extern int lbl_802F99A8[];
+extern int sPhobTypeTable[];
 extern char lbl_803383E4[];
 extern int stricmp(const char *, const char *);
-/* Look up a physics object ("phob") type id by name in lbl_802F99A8 (pairs of
+/* Look up a physics object ("phob") type id by name in sPhobTypeTable (pairs of
  * name string and type id: sphere=1, tube=2, hinged=3, cube=4). Returns 0 and
  * logs lbl_803383E4 ("mut_phob: invalid type '%s'") if the name is unknown. */
 int phobTypeFromName(const char *typeName) {
     int table[8];
-    int *src = lbl_802F99A8;
+    int *src = sPhobTypeTable;
     int *dst = table;
     int *entry = table;
     unsigned int i = 0;
