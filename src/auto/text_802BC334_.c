@@ -286,6 +286,7 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
     arg0[8] *= scale;
   }
 }
+#define TUBE_TAG 0x54554245          /* fourcc stored at +0x18 of TUBE collision shapes (see text_8015EBF8_.c) */
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
