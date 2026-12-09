@@ -2455,45 +2455,49 @@ mount_test:
 
 #pragma push
 #pragma scheduling invalid_target
+/* Allocate and initialize the external TOC manager ("AsyncSetQ", 0xA24 bytes)
+ * when the toclib object exists: give it the Effect vtable, build the free
+ * chain through its 0x20 mount nodes at +0x8, reset the mount list at +0xA18,
+ * register it as the "AsyncSetQueue" bg object and store it in gResTocManager. */
 extern "C" void initResTocManager(void) {
-    /* Allocate and initialize the async set queue/effect object when enabled, then register it. */
-    void *queue;
+    void *manager;
     s32 index;
-    u32 slotOffset;
+    u32 nodeOffset;
     s32 lastIndex;
-    u32 *entryBase;
-    u32 endAddress;
+    u32 *nodes;
+    u32 mountListAddr;
 
     if (gTocLibObject != 0) {
-        queue = operatorNew(0xA24, sAsyncSetQName);
-        if (queue != 0) {
-            *(void **)queue = sEffectVTable;
-            *(s32 *)((char *)queue + 0xC) = 0x20;
-            *(void ***)((char *)queue + 8) = (void **)((char *)queue + 0x18);
-            *(void **)((char *)queue + 0x14) = 0;
-            *(s32 *)((char *)queue + 0x10) = 0;
+        manager = operatorNew(0xA24, sAsyncSetQName);
+        if (manager != 0) {
+            *(void **)manager = sEffectVTable;   // nw4r::ef::Effect vtable
+            *(s32 *)((char *)manager + 0xC) = 0x20;   // pool.capacity: 0x20 mount nodes
+            *(void ***)((char *)manager + 8) = (void **)((char *)manager + 0x18);  // pool.nodes
+            *(void **)((char *)manager + 0x14) = 0;  // pool.freeList
+            *(s32 *)((char *)manager + 0x10) = 0;    // pool.inUse
             index = 0;
-            slotOffset = 0;
+            nodeOffset = 0;
             goto loop_test;
         loop_body:
-            entryBase = *(u32 * volatile *)((char *)queue + 8);
-            *(u32 *)((char *)entryBase + slotOffset) = (u32)((char *)entryBase + (u32)(index + 1) * 0x50);
-            slotOffset += 0x50;
+            /* chain node[i].poolNext to node[i+1] through the pool's node array */
+            nodes = *(u32 * volatile *)((char *)manager + 8);
+            *(u32 *)((char *)nodes + nodeOffset) = (u32)((char *)nodes + (u32)(index + 1) * 0x50);
+            nodeOffset += 0x50;
             index += 1;
         loop_test:
-            lastIndex = *(s32 *)((char *)queue + 0xC) - 1;
+            lastIndex = *(s32 *)((char *)manager + 0xC) - 1;
             if (index < lastIndex) goto loop_body;
-            entryBase = *(u32 * volatile *)((char *)queue + 8);
-            *(u32 *)((char *)entryBase + (u32)lastIndex * 0x50) = 0;
-            endAddress = (u32)queue + 0xA18;
-            entryBase = *(u32 * volatile *)((char *)queue + 8);
-            *(u32 *)((char *)queue + 0x14) = (u32)entryBase;
-            *(s32 *)((char *)queue + 0xA18) = 0;
-            *(u32 *)((char *)queue + 0xA1C) = endAddress;
-            addBgObject((s32)queue, (s32)sAsyncSetQueueName);
-            *(u8 *)((char *)queue + 0xA20) = 0;
+            nodes = *(u32 * volatile *)((char *)manager + 8);
+            *(u32 *)((char *)nodes + (u32)lastIndex * 0x50) = 0;   // end of the free chain
+            mountListAddr = (u32)manager + 0xA18;
+            nodes = *(u32 * volatile *)((char *)manager + 8);
+            *(u32 *)((char *)manager + 0x14) = (u32)nodes;         // pool.freeList = first node
+            *(s32 *)((char *)manager + 0xA18) = 0;                 // mounts.head: nothing mounted
+            *(u32 *)((char *)manager + 0xA1C) = mountListAddr;     // mounts.tail = &mounts.head
+            addBgObject((s32)manager, (s32)sAsyncSetQueueName);
+            *(u8 *)((char *)manager + 0xA20) = 0;                  // pumping: idle
         }
-        gResTocManager = (nw4r::ef::Effect *)queue;
+        gResTocManager = (nw4r::ef::Effect *)manager;
     }
 }
 #pragma pop
