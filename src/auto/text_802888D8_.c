@@ -84,7 +84,7 @@ extern void *operatorNew(int, void *);
 extern int registerCarCallback(void *);
 extern int lbl_8055F6D8;
 extern char lbl_80348A90[];
-extern void fn_80288A74(void **, int);
+extern void updateCarSmokeEffects(void **, int);
 /* Initializes global smoke/effect subsystems (alloc+construct four managers) and registers the update callback. */
 void fn_802888D8(void) {
     int allocResult;
@@ -103,7 +103,7 @@ void fn_802888D8(void) {
     lastAlloc = allocResult;
     if (allocResult) lastAlloc = fn_80289EA0(allocResult);
     lbl_8055F6E4 = lastAlloc;
-    registerCarCallback(fn_80288A74);
+    registerCarCallback(updateCarSmokeEffects);
 }
 
 void fn_80288988(void) {
@@ -165,7 +165,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80288A74(void **entries, int count) {
+void updateCarSmokeEffects(void **entries, int count) {
     void **entry;
     int index;
     void **baseEntry;
