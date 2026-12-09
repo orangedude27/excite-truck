@@ -937,7 +937,7 @@ void *fn_8024AC54(void *object, int shouldDelete) {
     return object;
 }
 
-extern void *fn_8024B73C(void *, const char *, void *);
+extern void *initSoundSearchResult(void *, const char *, void *);
 extern void fn_8024B830(void *, s32);
 extern s32 fn_8024B874(s32);
 extern s32 fn_8024B87C(void *, s32);
@@ -975,7 +975,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     s32 result;
 
     if (fn_802411D4() == 0) return 0;
-    fn_8024B73C((char *)config.words + 0x18, label, work);
+    initSoundSearchResult((char *)config.words + 0x18, label, work);
     fn_8024B830((char *)config.words + 0x18, *output);
     config.words[49] = zero;
     work = (char *)config.words + 0x18;
@@ -1487,7 +1487,7 @@ done:
 #pragma opt_loop_invariants off
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void *fn_8024B73C(void *soundList, const char *searchName, void *entryTable) {
+void *initSoundSearchResult(void *soundList, const char *searchName, void *entryTable) {
     extern char lbl_80343B70[];
     void fn_80236008(void *, s32, s32);
     void fn_80236134(void *, s32, s32);
