@@ -1254,7 +1254,7 @@ extern double fn_8002EFB4(float, float);
 extern float lbl_80562140, lbl_80562144, lbl_8056215C, lbl_805621A4, lbl_805621D0, lbl_805621D4;
 #pragma processor 750
 /* Smooth ping-pong interpolation from start to end over a period at the given phase. */
-float fn_80194B60(float start, float end, float period, float phase) {
+float smoothPingPongInterp(float start, float end, float period, float phase) {
     float ratio;
     float eased;
     phase = (float)fn_8002EFB4(phase, period);
@@ -1387,7 +1387,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
 
     {
         int index = *(int *)(driver + 0x290);
-        float frame = out[2] + fn_80194B60(
+        float frame = out[2] + smoothPingPongInterp(
             lbl_805621E0, lbl_805621E4, lbl_80562184,
             *(float *)(driver + 0x26C) +
                 lbl_805621E8 * (float)index);
