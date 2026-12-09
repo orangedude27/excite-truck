@@ -49,7 +49,7 @@ extern int dispatchNandRequest(int);
 extern char lbl_8034DB28[];
 extern void fn_802E86D4(void);
 extern void fn_802E870C(void);
-extern int fn_802E8744(void *);
+extern int processNandRequestEntry(void *);
 extern void PumpSystemTasks(void);
 extern int NANDDelete(const char *);
 extern char sRmemcardDeletingMsg[];
@@ -87,7 +87,7 @@ extern int getLocalizedText(int, int, int, int, int, int, int, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" int fn_802E8744(void *request) {
+extern "C" int processNandRequestEntry(void *request) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -157,7 +157,7 @@ void nandSaveLeave(void) {
 int dispatchNandRequest(int requestIndex) {
     int result;
     ((void (*)(void))nandSaveEnter)();
-    result = fn_802E8744(lbl_8034DB28 + requestIndex * 0x38);
+    result = processNandRequestEntry(lbl_8034DB28 + requestIndex * 0x38);
     ((void (*)(void))nandSaveLeave)();
     return result;
 }
