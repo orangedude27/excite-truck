@@ -98,7 +98,7 @@ extern void fn_801303A8(void);
 extern void fn_80130518(void);
 extern void optionsInit(void);
 extern void fn_80133144(void);
-extern void fn_80137B20(void);
+extern void buildLeagueTables(void);
 extern void fn_80137BE4(void);
 extern void fn_80141454(void);
 extern void fn_80141458(void);
@@ -318,7 +318,7 @@ int fn_80004D64(char* args) {
     PumpSystemTasks();
     WaitForNamedResource((char*)menuDataBlock + 0x9c);
     fn_80232230();
-    fn_80137B20();
+    buildLeagueTables();
     fn_80016354();
     fn_800125C4();
     PumpSystemTasks();

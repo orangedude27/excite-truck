@@ -112,7 +112,7 @@ void fn_80137B14(void) {
  * that loadLeagueCarInfo opens as "<name>.val", and read that file's Info entry
  * (car_wid/car_len) into it.  Marks the table built (sLeagueTablesBuilt), leaves no
  * league selected and no context assigned to one; fn_80137BE4 frees it again. */
-void fn_80137B20(void) {
+void buildLeagueTables(void) {
     // One entry of the league table, as allocated here.
     typedef struct League {
         float carWidth;   // at 0x00  "car_wid" of the league's Info entry
