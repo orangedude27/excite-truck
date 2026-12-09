@@ -1447,7 +1447,7 @@ extern void releaseValueFile(void);
 /* Format a variadic resource name, turn it into a "class_file" owner with
  * getQuietValueFile, and prepend an 8-byte node holding that owner to the global
  * owner list lbl_8055EC44; free the node and owner if parsing produced nothing. */
-extern "C" void fn_801F94CC(const char *format, ...) {
+extern "C" void registerResourceOwner(const char *format, ...) {
 #define sOwnerList lbl_8055EC44
 #define kClassFilePool lbl_8033B200
     char buffer[0x100];
@@ -1905,10 +1905,10 @@ extern "C" void initStaticGobSubsystem(void *context) {
     void *allocated;
 
     lbl_8055EC38 = (void *)zero;
-    fn_801F94CC((const char *)(stringsBase + 0x3BC));
-    fn_801F94CC((const char *)(stringsBase + 0x3D4), context);
-    fn_801F94CC((const char *)(stringsBase + 0x39C));
-    fn_801F94CC((const char *)(stringsBase + 0x3E8));
+    registerResourceOwner((const char *)(stringsBase + 0x3BC));
+    registerResourceOwner((const char *)(stringsBase + 0x3D4), context);
+    registerResourceOwner((const char *)(stringsBase + 0x39C));
+    registerResourceOwner((const char *)(stringsBase + 0x3E8));
 
     staticGobList = (void *)zero;
     lbl_8055EC3C = 1;
