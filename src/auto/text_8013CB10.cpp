@@ -2284,18 +2284,18 @@ extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void notifyScoreOverlayUpdate(s32, s32);
 extern "C" f64 lbl_805614D8;
 /* Compute a clamped/adjusted value and forward it to notifyScoreOverlayUpdate for the given handle/state. */
-extern "C" void updateScoreHudCountup(void *unused, s32 arg0, u8 *arg1) {
-    s32 v = *(s32 *)(arg1 + 0x10C) - *(s32 *)(arg1 + 0x114);
-    f32 f = fn_8001DAE8((void *)(arg1 + 0x98)) - *(f32 *)(arg1 + 0x9C);
-    s32 flag = 0;
-    if (f >= lbl_805614A4 && f < *(f32 *)(arg1 + 0x98))
-        flag = 1;
-    if (flag != 0 && *(s32 *)(arg1 + 0x80) > 0x32) {
-        f32 delta = lbl_805614AC - fn_8001DAF0((f32 *)(arg1 + 0x98));
-        f32 count = (f32)*(s32 *)(arg1 + 0x80);
-        v = *(s32 *)(arg1 + 0x10C) - (s32)(count * delta);
+/* Report the player's score-HUD value to the score/grade overlays: the latest zone score addition counts up into the running total while its display window is fresh, otherwise total minus time bonus. */ extern "C" void updateScoreHudCountup(void *unused, s32 playerIndex, u8 *record) {
+    s32 shownScore = *(s32 *)(record + 0x10C) - *(s32 *)(record + 0x114);
+    f32 sinceLastAdd = fn_8001DAE8((void *)(record + 0x98)) - *(f32 *)(record + 0x9C);
+    s32 freshAdd = 0;
+    if (sinceLastAdd >= lbl_805614A4 && sinceLastAdd < *(f32 *)(record + 0x98))
+        freshAdd = 1;
+    if (freshAdd != 0 && *(s32 *)(record + 0x80) > 0x32) {
+        f32 remainingFrac = lbl_805614AC - fn_8001DAF0((f32 *)(record + 0x98));
+        f32 lastAddScore = (f32)*(s32 *)(record + 0x80);
+        shownScore = *(s32 *)(record + 0x10C) - (s32)(lastAddScore * remainingFrac);
     }
-    notifyScoreOverlayUpdate(GetPlayerCarIndex(arg0), v);
+    notifyScoreOverlayUpdate(GetPlayerCarIndex(playerIndex), shownScore);
 }
 
 extern "C" s32 hudDrawFormatted(void *, void *, const char *, f64, ...);
