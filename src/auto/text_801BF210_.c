@@ -881,7 +881,7 @@ int fn_801C0454(void *arg0) {
     extern float fn_80144CC8(float);
     extern void concatTransform34(void *, void *, void *, int);
     extern void fn_801C0D3C(void *);
-    extern void fn_801C0D6C(void *);
+    extern void orthonormalizeBasisInPlace(void *);
     extern float fn_801C0E44(FV3 *v);
     extern void fn_801C0E4C(void *, void *, void *);
     extern void fn_801C0E60(float *, float *, float *);
@@ -943,7 +943,7 @@ int fn_801C0454(void *arg0) {
                 fn_801C0E4C(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
                 f31 = fn_80144CC8(lbl_805628FC);
                 if (((float (*)(void *))fn_801C0E44)(&frame.sp100[6]) > f31) {
-                    fn_801C0D6C(&frame.sp100[0]);
+                    orthonormalizeBasisInPlace(&frame.sp100[0]);
                 } else {
                     fn_801C0D3C(&frame.sp100[0]);
                 }
@@ -1060,7 +1060,7 @@ void fn_801C0D3C(void *out)
 
 #pragma pop
 /* Reverse-ordered scalar loads keep the vector copies and final register restore matching. */
-void fn_801C0D6C(void *arg0) {
+void orthonormalizeBasisInPlace(void *arg0) {
     /* Orthonormalize a 3x3 basis (3 row vectors in a float[9]) using cross products and normalization. */
     extern void PSVECNormalize(void *, void *);
     float vec2[3];
