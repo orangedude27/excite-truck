@@ -24511,7 +24511,7 @@ extern "C" void fn_800CA148(OSAlarm *alarm, OSContext *ctx) {
     fn_800D15B4(OSGetAlarmUserData(alarm));
 }
 
-extern "C" void fn_8005EE6C(void);
+extern "C" void wpadStartFastSync(void);
 extern "C" void fn_8005EE70(void);
 /* Home-button sync alarm (~100ms): start WPAD fast-simple-sync when the alarm user data is clear, stop it otherwise; re-arm while no sync is active. */ extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
     /* OSAlarm callback: check sync state and reschedule itself after ~100ms if inactive. */
@@ -24524,7 +24524,7 @@ extern "C" void fn_8005EE70(void);
     userData = OSGetAlarmUserData(alarm);
     syncActive = 0;
     if (userData == 0) {
-        if (((s32 (*)(void))fn_8005EE6C)() != 0) {
+        if (((s32 (*)(void))wpadStartFastSync)() != 0) {
             homeButton[0x89] = 1;
             syncActive = 1;
         }

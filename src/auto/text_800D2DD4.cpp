@@ -24459,7 +24459,7 @@ extern "C" void fn_800CA148(OSAlarm *alarm, OSContext *ctx) {
     fn_800D15B4(OSGetAlarmUserData(alarm));
 }
 
-extern "C" void fn_8005EE6C(void);
+extern "C" void wpadStartFastSync(void);
 extern "C" void fn_8005EE70(void);
 extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
     /* OSAlarm callback: check sync state and reschedule itself after ~100ms if inactive. */
@@ -24472,7 +24472,7 @@ extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
     userData = OSGetAlarmUserData(alarm);
     active = 0;
     if (userData == 0) {
-        if (((s32 (*)(void))fn_8005EE6C)() != 0) {
+        if (((s32 (*)(void))wpadStartFastSync)() != 0) {
             base[0x89] = 1;
             active = 1;
         }
