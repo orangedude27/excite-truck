@@ -14532,7 +14532,7 @@ extern "C" s32 getSdHostControllerRegister(void *arg0, s32 arg1, s32 *arg2, s32 
  * 0xC1000000 (IPC_E_FAIL) when the SD library was never initialised, value is
  * NULL, or IOS failed; every failure ends in the "%s: exit rc is 0x%X" report.
  * SDCard_SetBusWidth read-modify-writes register 0x28 with it to switch the bus width. */
-extern "C" s32 fn_800BACC4(void *device, s32 reg, s32 *value, s32 arg3) {
+extern "C" s32 isdSetHCRegister(void *device, s32 reg, s32 *value, s32 arg3) {
     const char *logStrings = sdCardMessages;
     s32 result;
     if (sdLibHeap < 0) { /* the SD library's heap: not initialised */
@@ -15050,7 +15050,7 @@ end:
 #pragma pop
 typedef s32 (*FnBB0A8)(s32,s32,s32,s32,s32,s32,s32,s32);
 extern "C" s32 getSdHostControllerRegister(void *, s32, s32 *, s32);
-extern "C" s32 fn_800BACC4(void *, s32, s32 *, s32);
+extern "C" s32 isdSetHCRegister(void *, s32, s32 *, s32);
 /* SD host helper: configure card mode (select flag from arg1==4), read/modify/write
  * a register field via SD ioctls, reporting errors through OSReport.
  */
@@ -15079,7 +15079,7 @@ extern "C" s32 fn_800BACC4(void *, s32, s32 *, s32);
     }
     if (modeFlag) regValue |= 2;
     else regValue &= ~2;
-    result = fn_800BACC4(sdCtx, 0x28, &regValue, 1);
+    result = isdSetHCRegister(sdCtx, 0x28, &regValue, 1);
     if (result) {
         OSReport(sdMsgBase + 0x668, sdMsgBase + 0x608, 0x28);
         return result;
