@@ -684,8 +684,7 @@ void fn_80135F4C(void *follower) {
     fn_80135F64((int)follower, start, start + 8, 1, 0);
 }
 
-#pragma push
-#pragma scheduling 603
+#pragma scheduling on
 void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   s32 offset;
