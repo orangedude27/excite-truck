@@ -409,7 +409,7 @@ extern "C" s32 File_writeExact(s32 fileHandle, s32 buffer, s32 size) {
 }
 extern "C" int vsprintf(char *, const char *, va_list);
 #pragma scheduling invalid_target
-extern "C" void fn_802E3AD0(s32 arg0, const char *fmt, ...) {
+extern "C" void File_writef(s32 arg0, const char *fmt, ...) {
 #define FILESYSTEM_SINK (-0x29A)  /* route output to the default filesystem's v6 print instead of a file handle */
     /* Format `fmt` into a 0x400-byte buffer; write it to file handle `arg0`, or,
        for FILESYSTEM_SINK, to the default filesystem's v6(buf). */

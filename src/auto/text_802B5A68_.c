@@ -59,7 +59,7 @@ extern double lbl_80564C68;
 extern float lbl_80564C58;
 extern float lbl_80564C60;
 extern s32 FileOpenSecondary(void *);
-extern void fn_802E3AD0(s32, const char *, ...);
+extern void File_writef(s32, const char *, ...);
 extern void closeFileHandle(void *);
 extern float fn_801DCF48(float *, float, float);
 extern char lbl_8034A8B0[];
@@ -423,9 +423,9 @@ void fn_802B5F98(void) {
 
     handle = FileOpenSecondary(base + 0x2c);
     if (handle == -1) return;
-    fn_802E3AD0(handle, lbl_8055CE58);
-    fn_802E3AD0(handle, base + 0x3c);
-    fn_802E3AD0(handle, base + 0x50);
+    File_writef(handle, lbl_8055CE58);
+    File_writef(handle, base + 0x3c);
+    File_writef(handle, base + 0x50);
 
     uvScale = lbl_80564C60;
     gridScale = lbl_80564C58;
@@ -437,18 +437,18 @@ void fn_802B5F98(void) {
             height = fn_801DCF48(points, x, z);
             u = (float)(i + 0x200) * uvScale;
             v = (float)(j + 0x200) * uvScale;
-            fn_802E3AD0(handle, base + 0x60, x, height, z);
-            fn_802E3AD0(handle, base + 0x78, u, v);
-            fn_802E3AD0(handle, base + 0x8c, points[0], points[1], points[2]);
+            File_writef(handle, base + 0x60, x, height, z);
+            File_writef(handle, base + 0x78, u, v);
+            File_writef(handle, base + 0x8c, points[0], points[1], points[2]);
             if (i > -0x200 && j > -0x200) {
-                fn_802E3AD0(handle, base + 0xa4, index, index - 1, index - 0x81);
-                fn_802E3AD0(handle, base + 0xa4, index - 0x81, index - 1, index - 0x82);
+                File_writef(handle, base + 0xa4, index, index - 1, index - 0x81);
+                File_writef(handle, base + 0xa4, index - 0x81, index - 1, index - 0x82);
             }
         }
     }
-    fn_802E3AD0(handle, lbl_8055CE60);
+    File_writef(handle, lbl_8055CE60);
     fn_802B5F24(handle);
-    fn_802E3AD0(handle, lbl_8055CE60);
+    File_writef(handle, lbl_8055CE60);
     closeFileHandle(&handle);
 }
 #pragma pop

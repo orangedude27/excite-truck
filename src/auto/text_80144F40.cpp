@@ -98,7 +98,7 @@ extern __declspec(section ".sdata") char lbl_80559DD0[];
 extern __declspec(section ".sdata") char lbl_80559DD8[];
 extern __declspec(section ".sdata") char lbl_80559DDC[];
 s32 ArtSetGet(void);
-void fn_802E3AD0(s32, const char *, ...);
+void File_writef(s32, const char *, ...);
 }
 
 /* Table of the collection items whose name matched, as built by
@@ -503,8 +503,8 @@ extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
     List *list = (List *)table;
     char flagBuffer[0x40];
     char nameBuffer[0x138];
-    fn_802E3AD0(output, base + 0x90);
-    fn_802E3AD0(output, base + 0xA0);
+    File_writef(output, base + 0x90);
+    File_writef(output, base + 0xA0);
     s32 nameValue;
     TextEntry *entry;
     s32 offset;
@@ -515,11 +515,11 @@ extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
         entry = (TextEntry *)((u8 *)list->entries + offset);
         nameValue = localeUnXlator(nameBuffer, entry->nameRef);
         s32 flags = formatFlagNames(flagBuffer, 0x40, entry->styleFlags, base + 0x10);
-        fn_802E3AD0(output, base + 0xD4, entry->x, entry->y, entry->justification, entry->color, flags, entry->scale, entry->id, nameValue);
+        File_writef(output, base + 0xD4, entry->x, entry->y, entry->justification, entry->color, flags, entry->scale, entry->id, nameValue);
         offset += 0x20;
         i++;
     }
-    fn_802E3AD0(output, lbl_80559E14); /* "end\r\n" */
+    File_writef(output, lbl_80559E14); /* "end\r\n" */
 }
 #pragma scheduling on
 /* Dump each 0x28-byte entry of a table to arg1 using format strings in lbl_8032CEC8. */
@@ -527,13 +527,13 @@ extern "C" void fn_801457D0(void *arg0, s32 arg1) {
     char *base = lbl_8032CEC8;
     s32 offset;
     s32 i;
-    fn_802E3AD0(arg1, base + 0x104);
-    fn_802E3AD0(arg1, base + 0x114);
+    File_writef(arg1, base + 0x104);
+    File_writef(arg1, base + 0x114);
     i = 0;
     offset = 0;
     while (i < *(s32 *)((u8 *)arg0 + 4)) {
         u8 *entry = *(u8 **)arg0 + offset;
-        fn_802E3AD0(arg1, base + 0x140,
+        File_writef(arg1, base + 0x140,
             *(f32 *)(entry + 4), *(f32 *)(entry + 8),
             *(f32 *)(entry + 0x10), *(f32 *)(entry + 0x14),
             *(f32 *)(entry + 0x18), *(f32 *)(entry + 0x1C),
@@ -542,7 +542,7 @@ extern "C" void fn_801457D0(void *arg0, s32 arg1) {
         offset += 0x28;
         i++;
     }
-    fn_802E3AD0(arg1, lbl_80559E14);
+    File_writef(arg1, lbl_80559E14);
 }
 #pragma scheduling on
 extern "C" void fn_8014589C(void *arg0, s32 outputHandle) {
@@ -551,39 +551,39 @@ extern "C" void fn_8014589C(void *arg0, s32 outputHandle) {
     s32 offset;
     s32 index;
 
-    fn_802E3AD0(outputHandle, formatBase + 0x170);
-    fn_802E3AD0(outputHandle, formatBase + 0x180);
+    File_writef(outputHandle, formatBase + 0x170);
+    File_writef(outputHandle, formatBase + 0x180);
     index = 0;
     offset = 0;
     while (index < *(s32 *)((u8 *)arg0 + 4)) {
         u8 *entry = *(u8 **)arg0 + offset;
-        fn_802E3AD0(outputHandle, formatBase + 0x1A8,
+        File_writef(outputHandle, formatBase + 0x1A8,
             *(f32 *)(entry + 4), *(f32 *)(entry + 8),
             *(f32 *)(entry + 0x10), *(f32 *)(entry + 0x14),
             *(s32 *)(entry + 0x18), *(s32 *)(entry + 0xC), *(s32 *)entry);
         offset += 0x1C;
         index++;
     }
-    fn_802E3AD0(outputHandle, lbl_80559E14);
+    File_writef(outputHandle, lbl_80559E14);
 }
 #pragma use_lmw_stmw off
-/* Prints table/list debug info via formatted output (fn_802E3AD0): header lines, each entry's (field+4, field+0) values, then "end". */
+/* Prints table/list debug info via formatted output (File_writef): header lines, each entry's (field+4, field+0) values, then "end". */
 extern "C" void fn_8014595C(void *list, const char *out) {
     char *base = lbl_8032CEC8;
-    fn_802E3AD0((s32)out, base + 0x1D0);
-    fn_802E3AD0((s32)out, base + 0x1E4);
+    File_writef((s32)out, base + 0x1D0);
+    File_writef((s32)out, base + 0x1E4);
     s32 offset;
     s32 i;
     i = 0;
     offset = 0;
     while (i < *(s32 *)((u8 *)list + 4)) {
         void *entry = (void *)(*(u8 **)list + offset);
-        fn_802E3AD0((s32)out, base + 0x1FC,
+        File_writef((s32)out, base + 0x1FC,
             *(s32 *)((u8 *)entry + 4), *(s32 *)entry);
         offset += 0xC;
         i++;
     }
-    fn_802E3AD0((s32)out, lbl_80559E14);
+    File_writef((s32)out, lbl_80559E14);
 }
 #pragma dont_inline on
 extern "C" f32 fn_80145A08(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
@@ -2492,12 +2492,12 @@ extern "C" void fn_80148534(void *arg0) {
         name = strchr(name, '/') + 1;
     s32 value = FileOpenSecondary(name);
     if (value != -1) {
-        fn_802E3AD0(value, lbl_8032D28C, 1);
+        File_writef(value, lbl_8032D28C, 1);
         fn_801457D0(*(void **)((u8 *)arg0 + 0x2C), value);
         dumpExtendedTextEntries(*(void **)((u8 *)arg0 + 0x30), value);
         fn_8014589C(*(void **)((u8 *)arg0 + 0x34), value);
         fn_8014595C(*(void **)((u8 *)arg0 + 0x3C), (const char *)value);
-        fn_802E3AD0(value, lbl_80559E14);
+        File_writef(value, lbl_80559E14);
         closeFileHandle(&value);
     }
 }

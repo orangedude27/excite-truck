@@ -62,7 +62,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define sInterludeZ    lbl_8055E860 /* entry+0x220: z */
 
 __declspec(section ".sdata") extern char lbl_8055AAF0[], lbl_8055AAF4[], lbl_8055AAF8[];
-extern void fn_802E3AD0(s32, const char *, ...);
+extern void File_writef(s32, const char *, ...);
 extern double fn_8002EFA8(double);
 extern f32 lbl_805629BC;
 extern f64 atof(const char *);
@@ -3469,18 +3469,18 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
     f32 scale;
     s32 i, j, k;
     s32 mode;
-    fn_802E3AD0(handle, base + 0x9b0);
-    fn_802E3AD0(handle, base + 0x9c0, *(f32 *)record);
+    File_writef(handle, base + 0x9b0);
+    File_writef(handle, base + 0x9c0, *(f32 *)record);
     mode = *(u32 *)(record + 8);
     switch (mode) {
     case 0:
-        fn_802E3AD0(handle, base + 0x9cc);
-        fn_802E3AD0(handle, base + 0x9dc, record + 0xC);
+        File_writef(handle, base + 0x9cc);
+        File_writef(handle, base + 0x9dc, record + 0xC);
         break;
     case 1:
-        fn_802E3AD0(handle, base + 0x9e8);
-        fn_802E3AD0(handle, base + 0x9f8, ((f32 (*)(f32))fn_801C34F4)(*(f32 *)(record + 0x54)));
-        fn_802E3AD0(handle, base + 0xa08, *(f32 *)(record + 0xC), *(f32 *)(record + 0x10), *(f32 *)(record + 0x14));
+        File_writef(handle, base + 0x9e8);
+        File_writef(handle, base + 0x9f8, ((f32 (*)(f32))fn_801C34F4)(*(f32 *)(record + 0x54)));
+        File_writef(handle, base + 0xa08, *(f32 *)(record + 0xC), *(f32 *)(record + 0x10), *(f32 *)(record + 0x14));
         rot = (f32 *)(record + 0x18);
         trace = *(f32 *)(record + 0x18) + *(f32 *)(record + 0x28);
         trace = *(f32 *)(record + 0x38) + trace;
@@ -3517,43 +3517,43 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
             vec[1] = lbl_80562970;
             vec[2] = lbl_80562970;
         }
-        fn_802E3AD0(handle, base + 0xa24, vec[0], vec[1], vec[2]);
-        fn_802E3AD0(handle, base + 0xa40, *(f32 *)(record + 0x3C), *(f32 *)(record + 0x40), *(f32 *)(record + 0x44));
-        fn_802E3AD0(handle, base + 0xa58, *(f32 *)(record + 0x48), *(f32 *)(record + 0x4C), *(f32 *)(record + 0x50));
-        fn_802E3AD0(handle, base + 0xa70, *(f32 *)(record + 0x58) - *(f32 *)record);
-        fn_802E3AD0(handle, base + 0xa84, *(u8 *)(record + 0x5C) ? lbl_8055AAF0 : lbl_8055AAF4);
+        File_writef(handle, base + 0xa24, vec[0], vec[1], vec[2]);
+        File_writef(handle, base + 0xa40, *(f32 *)(record + 0x3C), *(f32 *)(record + 0x40), *(f32 *)(record + 0x44));
+        File_writef(handle, base + 0xa58, *(f32 *)(record + 0x48), *(f32 *)(record + 0x4C), *(f32 *)(record + 0x50));
+        File_writef(handle, base + 0xa70, *(f32 *)(record + 0x58) - *(f32 *)record);
+        File_writef(handle, base + 0xa84, *(u8 *)(record + 0x5C) ? lbl_8055AAF0 : lbl_8055AAF4);
         break;
     case 2:
-        fn_802E3AD0(handle, base + 0xa98);
+        File_writef(handle, base + 0xa98);
         break;
     case 3:
-        fn_802E3AD0(handle, base + 0xaa8);
-        fn_802E3AD0(handle, base + 0xab8, fn_801C98F4((char *)lbl_80562960, *(s32 *)(record + 0x10)));
-        fn_802E3AD0(handle, base + 0xacc, *(u8 *)(record + 0x14) ? lbl_8055AAF0 : lbl_8055AAF4);
-        fn_802E3AD0(handle, base + 0xadc, *(u8 *)(record + 0x15) ? lbl_8055AAF0 : lbl_8055AAF4);
-        fn_802E3AD0(handle, base + 0xaf0, *(s32 *)(record + 0xC));
+        File_writef(handle, base + 0xaa8);
+        File_writef(handle, base + 0xab8, fn_801C98F4((char *)lbl_80562960, *(s32 *)(record + 0x10)));
+        File_writef(handle, base + 0xacc, *(u8 *)(record + 0x14) ? lbl_8055AAF0 : lbl_8055AAF4);
+        File_writef(handle, base + 0xadc, *(u8 *)(record + 0x15) ? lbl_8055AAF0 : lbl_8055AAF4);
+        File_writef(handle, base + 0xaf0, *(s32 *)(record + 0xC));
         break;
     case 4:
-        fn_802E3AD0(handle, base + 0xb00);
-        fn_802E3AD0(handle, base + 0xb14, *(f32 *)(record + 0x214));
-        fn_802E3AD0(handle, base + 0xb24, record + 0x10);
-        fn_802E3AD0(handle, base + 0xb30, record + 0x110);
-        fn_802E3AD0(handle, base + 0xb40, fn_801C98F4((char *)lbl_80562954, *(s32 *)(record + 0x210)));
+        File_writef(handle, base + 0xb00);
+        File_writef(handle, base + 0xb14, *(f32 *)(record + 0x214));
+        File_writef(handle, base + 0xb24, record + 0x10);
+        File_writef(handle, base + 0xb30, record + 0x110);
+        File_writef(handle, base + 0xb40, fn_801C98F4((char *)lbl_80562954, *(s32 *)(record + 0x210)));
         mode = *(s32 *)(record + 0x210);
         switch (mode) {
         case 1:
-            fn_802E3AD0(handle, base + 0xb50, *(f32 *)(record + 0x218));
-            fn_802E3AD0(handle, base + 0xb60, *(f32 *)(record + 0x21C));
-            fn_802E3AD0(handle, base + 0xb74, *(f32 *)(record + 0x220));
+            File_writef(handle, base + 0xb50, *(f32 *)(record + 0x218));
+            File_writef(handle, base + 0xb60, *(f32 *)(record + 0x21C));
+            File_writef(handle, base + 0xb74, *(f32 *)(record + 0x220));
             break;
         case 0:
-            fn_802E3AD0(handle, base + 0xb84, *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
-            fn_802E3AD0(handle, base + 0xb74, *(f32 *)(record + 0x220));
-            fn_802E3AD0(handle, base + 0xb98, *(f32 *)(record + 0x224), *(f32 *)(record + 0x228));
+            File_writef(handle, base + 0xb84, *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
+            File_writef(handle, base + 0xb74, *(f32 *)(record + 0x220));
+            File_writef(handle, base + 0xb98, *(f32 *)(record + 0x224), *(f32 *)(record + 0x228));
             break;
         case 2:
-            fn_802E3AD0(handle, base + 0xb74, *(f32 *)(record + 0x220));
-            fn_802E3AD0(handle, base + 0xb98, *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
+            File_writef(handle, base + 0xb74, *(f32 *)(record + 0x220));
+            File_writef(handle, base + 0xb98, *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
             break;
         default:
             fn_802E317C(base + 0xbb0);
@@ -3561,26 +3561,26 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         }
         break;
     case 5:
-        fn_802E3AD0(handle, base + 0xbe8);
-        fn_802E3AD0(handle, base + 0xb24, record + 0x10);
-        fn_802E3AD0(handle, base + 0xb30, record + 0x110);
-        fn_802E3AD0(handle, base + 0xbf8, fn_801C98F4((char *)lbl_80562958, *(s32 *)(record + 0x210)));
-        fn_802E3AD0(handle, base + 0xb14, *(f32 *)(record + 0x218));
-        fn_802E3AD0(handle, base + 0xc04, *(f32 *)(record + 0x21C));
-        fn_802E3AD0(handle, base + 0xc14, *(f32 *)(record + 0x220));
-        fn_802E3AD0(handle, base + 0xc24, *(s32 *)(record + 0x214));
+        File_writef(handle, base + 0xbe8);
+        File_writef(handle, base + 0xb24, record + 0x10);
+        File_writef(handle, base + 0xb30, record + 0x110);
+        File_writef(handle, base + 0xbf8, fn_801C98F4((char *)lbl_80562958, *(s32 *)(record + 0x210)));
+        File_writef(handle, base + 0xb14, *(f32 *)(record + 0x218));
+        File_writef(handle, base + 0xc04, *(f32 *)(record + 0x21C));
+        File_writef(handle, base + 0xc14, *(f32 *)(record + 0x220));
+        File_writef(handle, base + 0xc24, *(s32 *)(record + 0x214));
         if (*(s32 *)(record + 0x210) == 2)
-            fn_802E3AD0(handle, base + 0xb84, *(f32 *)(record + 0x21C), *(f32 *)(record + 0x220));
+            File_writef(handle, base + 0xb84, *(f32 *)(record + 0x21C), *(f32 *)(record + 0x220));
         break;
     case 6:
-        fn_802E3AD0(handle, base + 0xc34);
-        fn_802E3AD0(handle, base + 0xc44, fn_801C98F4((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
-        fn_802E3AD0(handle, base + 0xb24, record + 0x14);
-        fn_802E3AD0(handle, base + 0xb30, record + 0x114);
+        File_writef(handle, base + 0xc34);
+        File_writef(handle, base + 0xc44, fn_801C98F4((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
+        File_writef(handle, base + 0xb24, record + 0x14);
+        File_writef(handle, base + 0xb30, record + 0x114);
         mode = *(s32 *)(record + 0xC);
         switch (mode) {
         case 0:
-            fn_802E3AD0(handle, base + 0xc50, *(f32 *)(record + 0x214), *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
+            File_writef(handle, base + 0xc50, *(f32 *)(record + 0x214), *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
             break;
         default:
             fn_802E317C(base + 0xc68);
@@ -3588,13 +3588,13 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         }
         break;
     case 7:
-        fn_802E3AD0(handle, base + 0xc94);
-        fn_802E3AD0(handle, base + 0x9dc, record + 0x10C);
-        fn_802E3AD0(handle, base + 0xca4, record + 0xC);
+        File_writef(handle, base + 0xc94);
+        File_writef(handle, base + 0x9dc, record + 0x10C);
+        File_writef(handle, base + 0xca4, record + 0xC);
         break;
     default:
         fn_802E317C(base + 0xcb4);
-        fn_802E3AD0(handle, lbl_8055AAF8);
+        File_writef(handle, lbl_8055AAF8);
         break;
     }
 }
@@ -3614,7 +3614,7 @@ enum {
 #define sInterludeDuration   lbl_8055A958 /* interlude duration, set from the console */
 #define console_message      lbl_80437FC0 /* console line the result is reported on */
 #define file_create          File_Open  /* name -> write handle, -1 on failure */
-#define file_printf          fn_802E3AD0  /* handle, printf-style format, ... */
+#define file_printf          File_writef  /* handle, printf-style format, ... */
 #define file_close           closeFileHandle  /* &handle */
 #define timeline_write_entry fn_801C9920  /* entry, handle: one entry as text */
 extern char lbl_80336B00[];
@@ -3623,7 +3623,7 @@ extern s32 File_Open(const char *);
 extern s32 fn_801C9920(s32, s32);
 extern const char *getEventNameById(u32);
 extern void closeFileHandle(s32 *);
-extern void fn_802E3AD0(s32, const char *, ...);
+extern void File_writef(s32, const char *, ...);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Save the debug interlude timeline to fileName as a text "table" file: a

@@ -38,7 +38,7 @@ enum SoundDashCommand {
 #pragma scheduling invalid_target
 extern char lbl_8033C530[];
 extern int FileOpenSecondary(const char *);
-extern void fn_802E3AD0(int, const char *, ...);
+extern void File_writef(int, const char *, ...);
 extern void closeFileHandle(int *);
 #pragma push
 #pragma pool_strings off
@@ -51,14 +51,14 @@ extern void closeFileHandle(int *);
     VoiceSndEntry *sndEntry;
     outFile = FileOpenSecondary("sounds.txt\0");
     if (outFile != -1) {
-        fn_802E3AD0(outFile, "tabular samples\r\n\0\0");
-        fn_802E3AD0(outFile, "\tname\t\t\tvolume\r\n\0\0\0");
-        fn_802E3AD0(outFile, ";\t----\t\t\t------\r\n\0\0");
+        File_writef(outFile, "tabular samples\r\n\0\0");
+        File_writef(outFile, "\tname\t\t\tvolume\r\n\0\0\0");
+        File_writef(outFile, ";\t----\t\t\t------\r\n\0\0");
         for (entryIdx = 0; entryIdx < fn_8020A76C(); entryIdx++) {
             sndEntry = (VoiceSndEntry *)voiceSndGetEntry(entryIdx);
-            fn_802E3AD0(outFile, "\t%s\t\t%1.2f\r\n\0\0\0", sndEntry->name, sndEntry->volume);
+            File_writef(outFile, "\t%s\t\t%1.2f\r\n\0\0\0", sndEntry->name, sndEntry->volume);
         }
-        fn_802E3AD0(outFile, "end\r\n\r\nend\r\n\0\0\0");
+        File_writef(outFile, "end\r\n\r\nend\r\n\0\0\0");
         closeFileHandle(&outFile);
     } else {
         Abend_Log("can't write to sounds.txt\0\0");
