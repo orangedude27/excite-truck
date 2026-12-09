@@ -292,9 +292,9 @@ extern float const255;
 
 extern char lbl_8033AD28[];
 extern char lbl_8033AD34[];
-extern char lbl_8055B168[];
+extern char gPropFlag[];
 extern char lbl_8055B170[];
-__declspec(section ".sdata") extern char lbl_8055B168[];
+__declspec(section ".sdata") extern char gPropFlag[];
 __declspec(section ".sdata") extern char lbl_8055B170[];
 #pragma cplusplus on
 extern "C" int getPropertyFlags(void *arg0) {
@@ -302,7 +302,7 @@ extern "C" int getPropertyFlags(void *arg0) {
     int result = 0;
     FabricPropertyObj *object = (FabricPropertyObj *)arg0;
 
-    if (object->getValue(lbl_8055B168, 0)) result |= 1;
+    if (object->getValue(gPropFlag, 0)) result |= 1;
     if (object->getValue(lbl_8033AD28, 0)) result |= 2;
     if (object->getValue(lbl_8055B170, 0)) result |= 4;
     if ((result & 1) && (result & 4)) Abend_Panic(lbl_8033AD34);
