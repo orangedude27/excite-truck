@@ -578,7 +578,7 @@ extern void fn_802C6CF8(void *);
  * 0x38-byte LSeg record while building an animation group's segment array. */
 void fn_802AD308(void) {}
 
-void fn_802AD30C(void *arg0) {
+void releaseAnimViewerResource(void *arg0) {
     struct Record {
         int type;
         int pad4;
@@ -1008,7 +1008,7 @@ void *fn_802ADDD8(void *out, int count) {
 
 extern void fn_80128668(void *);
 extern void fn_80128670(void *);
-extern void fn_802AD30C(void *);
+extern void releaseAnimViewerResource(void *);
 #pragma scheduling invalid_target
 void *destroyEntrySetHolder(void **holder, int freeHolder) {
     int entryCount;
@@ -1022,7 +1022,7 @@ void *destroyEntrySetHolder(void **holder, int freeHolder) {
         entryOffset = entryCount * 0x74;
         goto loop_test;
         do {
-            fn_802AD30C(*(void **)(*(char **)*holder + entryOffset + 0x64));
+            releaseAnimViewerResource(*(void **)(*(char **)*holder + entryOffset + 0x64));
 loop_test:
             entryOffset -= 0x74;
         } while (entryCount-- > 0);
