@@ -941,7 +941,7 @@ extern "C" void *fn_801F861C(void) {
 #define OBS_OPT_FACING_X      0x20  /* "facing_x_test" */
 #define OBS_OPT_FABRIC        0x40  /* "fabric": cloth, with its effect name at +0x194 */
 #define OBS_OPT_DRAW_LAST     0x80  /* "draw_last": drawn after everything else */
-#define OBS_OPT_REFLECT_LOAD  0x100 /* "reflect_on_load": mirror the placement (fn_801FB284) */
+#define OBS_OPT_REFLECT_LOAD  0x100 /* "reflect_on_load": mirror the placement (reflectPlacementOnLoad) */
 #define OBS_OPT_ONESIDED      0x200 /* "onesided": nothing shows through it */
 
 /* createObstacle - the obstacle creator.  The object factory (createPlacedObject) falls through to it for
@@ -2756,7 +2756,7 @@ extern "C" s32 fn_801FB244(s32 object, s32 deleteFlag) {
 
 extern "C" f32 fn_801EA0E8(f32, f32, f32, f32, f32, f32);
 extern "C" void buildFloatFrame(void *, void *, void *);
-extern "C" void fn_801FB284(void *arg0, void *arg1) {
+extern "C" void reflectPlacementOnLoad(void *arg0, void *arg1) {
     ((void (*)(void))buildFloatFrame)();
     if (*(u32 *)((u8 *)arg0 + 0x190) & 0x100) {
         f32 d = -*(f32 *)((u8 *)arg0 + 0x28);
