@@ -858,7 +858,7 @@ extern void applyForceAtPoint(void *, float *, float *);
  * ahead along its +0x54 velocity by 2*(-0.1 - velocity.y), never backwards, so
  * a kick lands further ahead the faster the vehicle is falling and pitches it
  * instead of only lifting it. */
-extern "C" void fn_801A60E0(void *controller, void *body) {
+extern "C" void applyHopForce(void *controller, void *body) {
     float point[3];
     float force[3];
     float upForce;
@@ -889,7 +889,7 @@ extern "C" void fn_801A60E0(void *controller, void *body) {
     applyForceAtPoint(body, force, point);
 }
 #pragma scheduling on
-extern void fn_801A60E0(void *, void *);
+extern void applyHopForce(void *, void *);
 extern float sCurrentGameTime, lbl_805623C8, lbl_805623CC, lbl_805623D4, lbl_80562410, lbl_80562414;
 #pragma cplusplus on
 extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
@@ -931,7 +931,7 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
             *((float *) (((char *) arg0) + 4)) = tmp * scale;
             while ((--(*((int *) (((char *) arg0) + 0xC)))) != 0)
             {
-              fn_801A60E0(arg0, arg1);
+              applyHopForce(arg0, arg1);
             }
 
           }
@@ -949,7 +949,7 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
   }
   else
   {
-    fn_801A60E0(arg0, arg1);
+    applyHopForce(arg0, arg1);
     if (((*((int *) (((char *) arg1) + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (((char *) arg0) + 8)))) > lbl_805623CC))
     {
       zero = lbl_805623C8;
