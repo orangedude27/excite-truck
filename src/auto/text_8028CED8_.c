@@ -28,7 +28,6 @@ extern void fn_8028DDF0(void *, int);
 extern void fn_80287B38(void *);
 void fn_8028CED8(void) {
     /* RealName: SkidSystem_Init (guess). If skid data is ready, allocate/init buffers, register the update callback, and mark active. */
-#define sSkidSystemActive lbl_8055F714
 #define SkidSystem_PrepareData prepareSkidSystemData
 #define SkidSystem_InitBuffers initSkidSystemBuffers
 #define SkidSystem_RegisterUpdate fn_80287B38
@@ -36,9 +35,8 @@ void fn_8028CED8(void) {
     if (SkidSystem_PrepareData() != 0) {
         SkidSystem_InitBuffers();
         SkidSystem_RegisterUpdate(SkidSystem_UpdateCallback);
-        sSkidSystemActive = 1;
+        lbl_8055F714 = 1;
     }
-#undef sSkidSystemActive
 #undef SkidSystem_PrepareData
 #undef SkidSystem_InitBuffers
 #undef SkidSystem_RegisterUpdate
