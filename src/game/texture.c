@@ -62,7 +62,7 @@ typedef struct SimpleHeap {
     /* +0x08 */ SimpleHeapBlock *freeList;       /* free blocks */
     /* +0x0C */ SimpleHeapBlock *allocList;      /* blocks handed out */
 } SimpleHeap;
-/* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ void fn_802CA0E4(void) {
+/* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ void initTextureState(void) {
     char *messages = textureStrings;
     int recordOffset;
     int slotIndex;
@@ -837,7 +837,7 @@ extern int lbl_8055D070;
 
 extern char sTexOutOfTextureSlots[];
 // The texture slot table: 0x200 slots of texSlotSize bytes, allocated as one
-// block by fn_802CA0E4. Slot 0 is the reserved "no texture" slot, so
+// block by initTextureState. Slot 0 is the reserved "no texture" slot, so
 // allocation starts at 1. A slot is
 // { s32 inUse; char name[0x20]; ?; s32 texture; void *sizeRecord; ... }.
 #define textureSlots gTextureSlotTable

@@ -9,7 +9,7 @@ extern unsigned char lbl_8055FBA8;
 void *Vid_GetVideoModeInfo(int);
 void fn_802C2A48(int);
 void fn_802CF5F8(int);
-void fn_802CA0E4(void);
+void initTextureState(void);
 void fn_801E2F00(void);
 void fn_802C83CC(void);
 void setModelColor(int);
@@ -38,7 +38,7 @@ void InitMenuVideoMode(void) {
 #define MenuVideoSelectMode fn_802C2A48
 #define GetVideoModeInfo Vid_GetVideoModeInfo
 #define SetVideoParam fn_802CF5F8
-#define InitTextureState fn_802CA0E4
+#define InitTextureState initTextureState
 #define gMenuSceneFlag lbl_8055FBA8
 #define InitSomeStateA fn_801E2F00
 #define InitSomeStateB fn_802C83CC
