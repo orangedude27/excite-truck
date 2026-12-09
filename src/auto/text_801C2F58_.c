@@ -137,7 +137,7 @@ extern void qsort(void *base, size_t count, size_t size, int (*compare)(const vo
 extern s32 compareTimelineEntries(const void *, const void *);
 extern s32 parseInterludeWhoMask(char *);
 extern char *strcpy(char *, const char *);
-extern char lbl_80437FC0[304];
+extern char sDebugConsoleLine[304];
 extern char lbl_80336EC8[];
 extern char lbl_80336EE8[];
 extern char lbl_80336F0C[];
@@ -1794,7 +1794,7 @@ void fn_801C7288(void) {
 void fn_801C7290(void) {
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 2;
-    sprintf(lbl_80437FC0, lbl_80336EC8, ((f32 *)entry)[0]);
+    sprintf(sDebugConsoleLine, lbl_80336EC8, ((f32 *)entry)[0]);
     qsort((void *)(s32)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 
@@ -1804,7 +1804,7 @@ void fn_801C72F0(void) {
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 7;
     strncpy((char *)entry + 0x10C, consoleLine, 0x1FF);
-    sprintf(lbl_80437FC0, lbl_80336EE8, (double)((f32 *)entry)[0]);
+    sprintf(sDebugConsoleLine, lbl_80336EE8, (double)((f32 *)entry)[0]);
     qsort((void *)(s32)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     fn_801C957C(0);
 }
@@ -1987,7 +1987,7 @@ void fn_801C7698(void) {
         entryOffset = entryIndex * 0x30C;
         entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset);
         if (deltaTime + entryTime < lbl_80562970) {
-            sprintf(lbl_80437FC0, lbl_80336F0C);
+            sprintf(sDebugConsoleLine, lbl_80336F0C);
         } else {
             while (entryIndex < sTimelineEntryCount) {
                 entryTime = *(f32 *)((char *)(*(volatile s32 *)&sTimelineEntryTable) + entryOffset);
@@ -2091,7 +2091,7 @@ void addSoundSampleToTimeline(void) {
     } else {
         sprintf(sampleName, (const char *)&sSampleNumberFormat, sTypedSampleNumber);
     }
-    sprintf(lbl_80437FC0, sSoundSampleAddedFormat, sampleName, *(f32 *)entry);
+    sprintf(sDebugConsoleLine, sSoundSampleAddedFormat, sampleName, *(f32 *)entry);
     qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C,
           (int (*)(const void *, const void *))compareTimelineEntries);
 }
@@ -2509,7 +2509,7 @@ void appendAiThinkEntry(void) {
 void fn_801C83D0(void) {
     /* Set interlude duration from a text buffer and refresh the display string. */
 #define sInterludeDurationText  consoleLine
-#define sInterludeDurationLabel lbl_80437FC0
+#define sInterludeDurationLabel sDebugConsoleLine
 #define sInterludeDurationFmt   lbl_80336FDC
 #define sInterludeDuration      lbl_8055A958
 
@@ -2544,14 +2544,14 @@ void fn_801C8420(void) {
         fn_801C3D88(filePath);
         fn_8012BF24(fileName);
         fn_80128678();
-        sprintf(lbl_80437FC0, debugStrings + 0x52c);
+        sprintf(sDebugConsoleLine, debugStrings + 0x52c);
     } else {
-        sprintf(lbl_80437FC0, debugStrings + 0x544);
+        sprintf(sDebugConsoleLine, debugStrings + 0x544);
     }
 }
 
 #define sGlobalEventTimeFlag sEventTimeFixed /* when set, event entries use a fixed time */
-#define sConsoleLine lbl_80437FC0 /* 304-byte sprintf'd console/status line */
+#define sConsoleLine sDebugConsoleLine /* 304-byte sprintf'd console/status line */
 #define kMsgGlobalEventTimeDisabled lbl_80337060 /* "Global event time disabled" */
 extern char lbl_80337060[];
 void fn_801C84E0(void) {
@@ -2567,7 +2567,7 @@ void fn_801C8500(void) {
     f32 eventTime = truncateToTwoDecimals((f32)atof(sInputLine));
     sFixedEventTime = eventTime;
     sEventTimeFixed = 1;
-    sprintf(lbl_80437FC0, lbl_8033707C, (f32)(f64)eventTime);
+    sprintf(sDebugConsoleLine, lbl_8033707C, (f32)(f64)eventTime);
     fn_801C7374();
 }
 
@@ -3234,7 +3234,7 @@ void fn_801C94C0(s32 x, s32 y) {
      * The cast on debug_draw_text is load-bearing -- without it the call to the
      * fn_801C94B8 thunk above gets inlined and the code changes.
      * Proposed name: draw_console_line. */
-    #define console_line    lbl_80437FC0 /* 304-byte line sprintf'd by the menu actions */
+    #define console_line    sDebugConsoleLine /* 304-byte line sprintf'd by the menu actions */
     #define begin_text_pass beginOverlayTextPass  /* open the overlay text renderer */
     #define end_text_pass   endOverlayTextPass  /* close it, flushing what was drawn */
 
@@ -3297,7 +3297,7 @@ void menuActivate(f32 arg0)
   struct Entry *entry;
   s32 id;
   s32 prev;
-  strcpy(lbl_80437FC0, lbl_8055AA44);
+  strcpy(sDebugConsoleLine, lbl_8055AA44);
   entry = &(*((struct Entry **) (((char *) lbl_8055E86C) + (lbl_8055E81C * 0x10))))[lbl_8055E820];
   entry->callback(entry);
   id = *((s32 *) (((int) ((*((u32 *) (((u32) lbl_8055E86C) + (lbl_8055E81C << 4)))) + (lbl_8055E820 << 4))) + 0x8));
@@ -3612,7 +3612,7 @@ enum {
 };
 #define sInterludeTableName  lbl_8055E814 /* name to save under; 0 = ask the scene's variable table */
 #define sInterludeDuration   lbl_8055A958 /* interlude duration, set from the console */
-#define console_message      lbl_80437FC0 /* console line the result is reported on */
+#define console_message      sDebugConsoleLine /* console line the result is reported on */
 #define file_create          File_Open  /* name -> write handle, -1 on failure */
 #define file_printf          File_writef  /* handle, printf-style format, ... */
 #define file_close           closeFileHandle  /* &handle */
@@ -4086,7 +4086,7 @@ extern f32 getEventElapsed(void);
 extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
 extern s32 compareTimelineEntries(const void *, const void *);
-extern char lbl_80437FC0[304];
+extern char sDebugConsoleLine[304];
 extern char lbl_80336EC8[];
 extern s32 sTimelineEntryCount;
 extern s32 sTimelineEntryTable;
