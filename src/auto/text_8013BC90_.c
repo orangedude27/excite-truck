@@ -80,14 +80,14 @@ extern float lbl_80561484;
 extern float lbl_80561488;
 extern float lbl_8056148C;
 extern float lbl_80561490;
-/* Default line parameters written into CacheResource.params by fn_8013BD30. */
+/* Default line parameters written into CacheResource.params by setDefaultLineParams. */
 #define DEFAULT_MIN_T    lbl_80561480 /* 0.5  */
 #define DEFAULT_MAX_T    lbl_80561484 /* 1.5  */
 #define DEFAULT_MIN_DIST lbl_80561488 /* 13.0 */
 #define DEFAULT_CURV_T   lbl_80561490 /* 0.0  */
 #define DEFAULT_CURV_DIST lbl_8056148C /* 60.0 */
 #pragma dont_inline on
-void fn_8013BD30(void *arg0) {
+void setDefaultLineParams(void *arg0) {
     /* Fill a resource's line parameters with the defaults: min_t=0.5, max_t=1.5,
      * min_dist=13, curv_t=0, curv_dist=60. */
     float curvT, curvDist, minDist, maxT, minT;
@@ -105,7 +105,7 @@ void fn_8013BD30(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void fn_8013BD30(void *);
+extern void setDefaultLineParams(void *);
 extern char lbl_8032C3D8[];
 __declspec(section ".sdata") extern const char lbl_80559CE0[];
 __declspec(section ".sdata") extern const char lbl_80559CE8[];
@@ -154,7 +154,7 @@ extern "C" void fillLineParams(void *arg0, void *arg1) {
     char *names = lbl_8032C3D8;
     void *p;
 
-    fn_8013BD30(arg0);
+    setDefaultLineParams(arg0);
     p = ((Selector *)arg1)->select(names);
     if (p != 0) {
         v[0] = ((Getter *)p)->get(lbl_80559CE0, v[0]);
@@ -212,9 +212,9 @@ copied:
 }
 #pragma cplusplus reset
 
-/* Tail-call wrapper: fill the line parameters pointed to by the incoming r3 (line->params) with their defaults, via fn_8013BD30. */
+/* Tail-call wrapper: fill the line parameters pointed to by the incoming r3 (line->params) with their defaults, via setDefaultLineParams. */
 void fn_8013BF3C(void) {
-    ((void (*)(void))fn_8013BD30)();
+    ((void (*)(void))setDefaultLineParams)();
 }
 
 #pragma scheduling invalid_target
