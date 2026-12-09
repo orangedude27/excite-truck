@@ -750,7 +750,7 @@ extern "C" char lbl_8055B798[];
 extern "C" s32 lbl_8055EF48;
 extern "C" s32 lbl_8055EF4C;
 extern "C" s32 fn_8021B0CC(void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_80220778(void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 constructSliderBar(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8022D1B4(s32);
 extern "C" s32 constructHSlider(void *, s32, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 fn_8021AF0C(void *, s32, s32, s32, s32, s32, s32, f32, f32);
@@ -1055,7 +1055,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         s32 delta = *(s32 *)((char *)arg1 + 0x14) - 0x25;
         if (delta > 10) {
             void *node2 = operatorNew(0x264, strings + 0x434);
-            if (node2 != 0) node2 = (void *)fn_80220778(node2,
+            if (node2 != 0) node2 = (void *)constructSliderBar(node2,
                 *(s32 *)((char *)arg1 + 8) + 0x15,
                 *(s32 *)((char *)arg1 + 0xC), delta,
                 *(s32 *)((char *)arg1 + 0x18), text, value, flags);

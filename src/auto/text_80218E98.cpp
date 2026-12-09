@@ -5085,7 +5085,7 @@ extern "C" void fn_8022071C(void *widget) {
     }
 }
 
-extern "C" void *fn_80220778(void *self, s32 x, s32 y, s32 width, s32 height, s32 param244, s32 param250, s32 param254) {
+extern "C" void *constructSliderBar(void *self, s32 x, s32 y, s32 width, s32 height, s32 param244, s32 param250, s32 param254) {
     extern void *lbl_8033E668[];
     /* Initializes a slider-like UI object: sets bounds, vtable, image resources, and an initial value. */
     constructUiWidgetBase(self, x, y, x + width, y + height, 0);
@@ -5107,12 +5107,12 @@ extern "C" void *fn_80220778(void *self, s32 x, s32 y, s32 width, s32 height, s3
 }
 
 extern "C" void *lbl_8033E668[];
-/* Deleting destructor of the slider bar widget fn_80220778 builds (vtable
+/* Deleting destructor of the slider bar widget constructSliderBar builds (vtable
  * lbl_8033E668): restore its vtable, release the two slider images it loaded,
  * run the base Widget destructor and, when the deleting flag is set (scalar
  * deleting destructor), free the object itself. */
 extern "C" void *fn_80220874(void *self, s32 deletingFlag) {
-    /* The slider bar fn_80220778 builds into a 0x264-byte UI node: the groove
+    /* The slider bar constructSliderBar builds into a 0x264-byte UI node: the groove
        (slider1.img) drawn full size with a fill (slider2.img) scaled to
        *value between minValue and maxValue (drawSliderBar). */
     struct SliderBarWidget {
@@ -5282,7 +5282,7 @@ extern "C" void fn_80220B5C(void *widget, s32 canvas) {
 #pragma processor 750
 /* Draw a slider bar's groove and value-scaled fill, highlighted when the widget is focused. */ extern "C" void drawSliderBar(void *arg0)
 {
-  /* Draw the slider bar fn_80220778 builds: the groove (slider1.img, +0x248) at
+  /* Draw the slider bar constructSliderBar builds: the groove (slider1.img, +0x248) at
    * full widget width, then the fill (slider2.img, +0x24C) inset by 5px and
    * scaled to *valuePtr (+0x244) within [minValue (+0x250), maxValue-1
    * (+0x254)]. Both are highlighted when the focused id (*+0x25C) equals
