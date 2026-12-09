@@ -150,7 +150,7 @@ void fn_802C82C0(void) {
 
 #pragma cplusplus on
 extern "C" int fn_80133010(void);
-extern "C" void fn_802C82C4(int requestedMode) {
+extern "C" void setDisplayMode(int requestedMode) {
 #define DISPLAY_TYPE_KEY lbl_8034B498
 #define LOG_NORMAL_MODE  lbl_8034B4A8
 #define LOG_WIDESCREEN_MODE lbl_8034B4B8
@@ -241,7 +241,7 @@ void fn_802C83CC(void) {
     lbl_8055FC70 = 0;
     fn_802CFFAC(0xC9, 0xC9, 0xEB);
     ((void (*)(void))fn_802C7758)();
-    fn_802C82C4(0);
+    setDisplayMode(0);
     fn_802C9C58(0);
     if (fn_80133010() != 0) {
         LoadIntOptionValue(1, lbl_8034B498, (int *)&lbl_8055FC90);
@@ -1199,14 +1199,14 @@ float fn_802C9A50(void) { return lbl_8055D020; }
 
 #pragma dont_inline off
 char fn_802C9A58(void) {
-    /* Returns lbl_8055FC8C, the widescreen flag set by fn_802C82C4 from the
+    /* Returns lbl_8055FC8C, the widescreen flag set by setDisplayMode from the
      * aspect-ratio setting; callers use it to pick widescreen layouts and
      * scissor regions instead of the standard ones. */
     return lbl_8055FC8C;
 }
 
 extern char lbl_8055FC8D;
-/* Returns lbl_8055FC8D, the display/viewport mode flag set by fn_802C82C4
+/* Returns lbl_8055FC8D, the display/viewport mode flag set by setDisplayMode
  * when mode 2 is selected; callers use it to apply the letterbox viewport and
  * draw the top/bottom black bars. */
 char fn_802C9A60(void) {
