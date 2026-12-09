@@ -220,9 +220,11 @@ extern s8 gPreRaceSngReady;
 extern s8 gPostRaceSngReady;
 #pragma push
 #pragma cplusplus on
-/* Pre-race music shutdown: release the goalline SFX and each of the three track sounds, then clear their selectors and setup flags. */ extern "C" void musicPreRaceShutdown(void) {
-    /* Pre-race music shutdown: release the goalline SFX and the three track
-       sounds, then clear their selector state and setup flags. */
+/* Pre-race music shutdown: release the goalline SFX and each of the three
+   track sounds, release the loaded song resource sets, then clear the
+   per-track setup flags. */
+extern "C" void musicPreRaceShutdown(void) {
+    /* Sound object: only the refcounted release(slot) method is needed here. */
     class Releasable {
     public:
         virtual void release(s32);
@@ -236,11 +238,14 @@ extern s8 gPostRaceSngReady;
     gGoallineSound = 0;
     trackMusicShutdown();
     {
+        /* Three track entries of 0x24 bytes each in sPreRaceTrackTable;
+           the track's sound object lives at +0x20. */
         s32 *track = &sPreRaceTrackTable;
         s32 trackIndex = 0;
         do {
             sound = *(Releasable **)((char *)track + 0x20);
             if (sound != 0) {
+                /* Mark the track for fade-out (0x4A) and clear its loop flag (0x4C). */
                 *(char *)((char *)sound + 0x4A) = 1;
                 *(char *)((char *)sound + 0x4C) = 0;
                 trackSound = *(Releasable **)((char *)track + 0x20);
