@@ -442,18 +442,18 @@ static inline s32 fn_80019258_find_inl(const char *name) {
 #pragma use_lmw_stmw off
 #pragma small_data off
 #pragma scheduling invalid_target
-int getUnlockableLimits(const char *name, int *outValue0, int *outValue1, int unused) {
+/* Find an unlockable's named record in sUnlockableLimits and return its lower/upper bound fields; 0 if no record matches. */ int getUnlockableLimits(const char *recordName, int *lowerOut, int *upperOut, int unused) {
     /* Find the named record in the global registry and return its two int
      * payload fields; return 0 if no record matches. */
     s32 row;
     char *pRecord;
-    row = fn_80019258_find_inl(name);
+    row = fn_80019258_find_inl(recordName);
     pRecord = (char *)sUnlockableLimits + row * 0x10 + 4;
     if (row < 0)
         pRecord = 0;
     if (pRecord != 0) {
-        *outValue0 = *(s32 *)pRecord;
-        *outValue1 = *(s32 *)(pRecord + 4);
+        *lowerOut = *(s32 *)pRecord;
+        *upperOut = *(s32 *)(pRecord + 4);
         return 1;
     }
     return 0;
