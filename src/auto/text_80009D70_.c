@@ -263,7 +263,7 @@ extern void releaseValueFile(void *);
 extern void Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern char sWeatherValFile[];
-extern char lbl_802FBC18[];
+extern char sWeatherMismatchMsg[];
 extern int sWeatherKey;
 extern int sWeatherNone;
 extern int sResKey;
@@ -273,7 +273,7 @@ extern "C" void releaseValueFile(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 extern "C" char sWeatherValFile[];
-extern "C" char lbl_802FBC18[];
+extern "C" char sWeatherMismatchMsg[];
 extern "C" int sWeatherKey;
 extern "C" int sWeatherNone;
 extern "C" int sResKey;
@@ -310,7 +310,7 @@ extern "C" void checkWeatherMatch(void) {
         releaseValueFile(resource);
     }
     if (stricmp(resourceWeather, contestWeather) != 0) {
-        Abend_Panic(lbl_802FBC18, contestWeather, resourceWeather);
+        Abend_Panic(sWeatherMismatchMsg, contestWeather, resourceWeather);
     }
 }
 #pragma pop
