@@ -1070,12 +1070,12 @@ int handleEffectEvent(EffectEventParams *request) {
        (flag 0x6C -> spawnEffectObject), advancing the copied position by the record's
        step vector (0x54..5C). Returns 0x20. */
     int effectId;
-    unsigned char *effectRecord;
-    int burst;
+    unsigned char *effectDef;
+    int burstIndex;
     short spawnKind;
-    EffectEventParams paramsCopy;
+    EffectEventParams params;
     int w5, w4, w3, w2, w1, w0;
-    effectRecord = (unsigned char *)findTrackEffectRecord(request->unk_0x1C);
+    effectDef = (unsigned char *)findTrackEffectRecord(request->unk_0x1C);
     w0 = ((volatile int *)request)[0];
     w1 = ((volatile int *)request)[1];
     w2 = ((volatile int *)request)[2];
@@ -1084,21 +1084,21 @@ int handleEffectEvent(EffectEventParams *request) {
     w5 = ((volatile int *)request)[5];
     spawnKind = *(volatile short *)&request->unk_0x18;
     effectId = *(volatile int *)&request->unk_0x1C;
-    ((int *)&paramsCopy)[0] = w0;
-    ((int *)&paramsCopy)[1] = w1;
-    ((int *)&paramsCopy)[2] = w2;
-    ((int *)&paramsCopy)[3] = w3;
-    ((int *)&paramsCopy)[4] = w4;
-    ((int *)&paramsCopy)[5] = w5;
-    paramsCopy.unk_0x18 = (unsigned)spawnKind;
-    paramsCopy.unk_0x1C = effectId;
-    if (effectRecord) {
-        for (burst = 0; burst < *(int *)(effectRecord + 0x50); burst++) {
-            if (effectRecord[0x60] != 0) emitEffectParticles(effectRecord, &paramsCopy);
-            if (effectRecord[0x6C] != 0) spawnEffectObject(effectRecord, &paramsCopy);
-            paramsCopy.values[0] += *(float *)(effectRecord + 0x54);
-            paramsCopy.values[1] += *(float *)(effectRecord + 0x58);
-            paramsCopy.values[2] += *(float *)(effectRecord + 0x5C);
+    ((int *)&params)[0] = w0;
+    ((int *)&params)[1] = w1;
+    ((int *)&params)[2] = w2;
+    ((int *)&params)[3] = w3;
+    ((int *)&params)[4] = w4;
+    ((int *)&params)[5] = w5;
+    params.unk_0x18 = (unsigned)spawnKind;
+    params.unk_0x1C = effectId;
+    if (effectDef) {
+        for (burstIndex = 0; burstIndex < *(int *)(effectDef + 0x50); burstIndex++) {
+            if (effectDef[0x60] != 0) emitEffectParticles(effectDef, &params);
+            if (effectDef[0x6C] != 0) spawnEffectObject(effectDef, &params);
+            params.values[0] += *(float *)(effectDef + 0x54);
+            params.values[1] += *(float *)(effectDef + 0x58);
+            params.values[2] += *(float *)(effectDef + 0x5C);
         }
     }
     return 0x20;
