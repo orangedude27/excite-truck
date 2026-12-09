@@ -2309,7 +2309,7 @@ extern "C" void* __dt__14CollisionSpaceFv_801F2E24(void* this_, s32 flag) {
         vtable = (void*)lbl_803392B0;
         *(u32*)this_ = (u32)vtable;
         field_0x4 = *(void**)((u8*)this_ + 4);
-        fn_802CAC54_orphan(field_0x4, (u32)vtable);
+        releaseTextureRef(field_0x4, (u32)vtable);
 
         if (flag > 0) {
             fn_80128668(this_);
