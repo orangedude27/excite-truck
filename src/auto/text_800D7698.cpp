@@ -3249,8 +3249,8 @@ extern "C" s32 fn_800DA094(void *arg0, register s32 arg1, register u8 arg2) {
 #pragma push
 #pragma opt_lifetimes off
 extern "C" void fn_800DAFC4(void* arg0, u32 arg1) {
-    extern const char lbl_8031F1FC[];
-    extern const char lbl_8031F1D8[];
+    extern const char zzLblF1FC[];
+    extern const char zzLblF1D8[];
     register void* current;
     void* end;
     void* node;
