@@ -2085,7 +2085,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
     struct Pair { int b, c; };
     extern void *interpolateHudEntry(void *, void *, void *, double);
     extern void hudSetEntryText(void *, const char *, ...);
-    extern void fn_801476C4(void *);
+    extern void drawEntryText(void *);
     extern void Abend_Panic(const char *, ...);
     extern int vsprintf(char *, const char *, void *);
     extern unsigned int strlen(const char *);
@@ -2120,7 +2120,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
         }
         hudSetEntryText(result, lbl_8055A2EC, text);
     } else {
-        fn_801476C4(result);
+        drawEntryText(result);
     }
 }
 #pragma scheduling on

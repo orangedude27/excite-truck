@@ -1779,7 +1779,7 @@ extern "C" void fn_801474EC(void *arg0, const char *arg1, ...) {
 }
 
 /* Draw this text entry using the text/value pointer held in its +0x1C field. */
-extern "C" void fn_801476C4(void *entry) {
+extern "C" void drawEntryText(void *entry) {
     if (entry != 0)
         drawTextEntry(entry, *(u32 *)((u8 *)entry + 0x1c));
 }

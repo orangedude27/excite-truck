@@ -11,7 +11,7 @@ extern "C" void fn_80142B60(s32);
 extern "C" f32 fn_80144BD8(f32);
 extern "C" f32 fn_80144C80(f32, f32, f32);
 extern "C" void hudSetEntryText(void *, const void *, ...);
-extern "C" void fn_801476C4(void *);
+extern "C" void drawEntryText(void *);
 extern "C" void fn_80147940(void *, void *, const void *, s32);
 extern "C" void fn_8014C72C(void *, const void *);
 extern "C" f32 fn_8014C8B4(f32, f32, f32, f32, f32);
@@ -2391,7 +2391,7 @@ s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                     s80.color &= 0xFFFFFF;
                     s80.color |= (s32)(temp_f21 * (temp_f20 - temp_f1)) << 24;
                 }
-                fn_801476C4(&s80);
+                drawEntryText(&s80);
             }
             if ((temp_f23 > (f32) sp158) && (temp_r27 != NULL) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
                 fn_8014C920(&sA0, temp_r27);
@@ -2410,7 +2410,7 @@ sA0.color |= ((s32) (temp_f21 * temp_f1_6) << 0x18);
                     sA0.color &= 0xFFFFFF;
 sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
                 }
-                fn_801476C4(&sA0);
+                drawEntryText(&sA0);
             }
         }
         var_r20 += 0x28;

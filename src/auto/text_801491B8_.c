@@ -32,7 +32,7 @@ extern s32 fn_8014AD64(void *);
 extern f32 fn_8014AD6C(void *);
 extern void fn_8014AD74(void *);
 extern s32 isNearlyZero(f32);
-extern int fn_801476C4();
+extern int drawEntryText();
 extern u8 *__AXGetStackHead();
 extern void formatGroupedInt(void *, s32, s32);
 extern void fn_801308F8(void *, s32, s32);
@@ -117,7 +117,7 @@ static inline void MatrixMul80151E60(f32 *dst, const f32 *left, const f32 *right
 typedef struct { s32 a, b, c, d; f32 e, f; s32 g; } Copy8014C6F0;
 /* One line of the game's on-screen text, as the printers of text_80144F40.cpp
  * draw it: the TextEntry80145C08 block drawTextEntry reads (see the comment there
- * for the fields) plus the string pointer at +0x1C that fn_801476C4 hands to
+ * for the fields) plus the string pointer at +0x1C that drawEntryText hands to
  * it.  x, y and scale are floats, but a copy of an entry moves them as raw
  * words - it never converts them. */
 typedef struct {
@@ -1288,7 +1288,7 @@ extern "C" void fn_8014C72C(void *textEntry) {
     };
     /* Run the entry's virtual hook, then print the text line it returns. */
     ((TextEntryObj *)textEntry)->v1();
-    fn_801476C4();
+    drawEntryText();
 }
 #pragma cplusplus reset
 f32 fn_8014C75C(f32 *dst, const f32 *src) {
@@ -1610,7 +1610,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         if (t != 0) {
                             fn_8014C920(&t80, t);
                             t80.color = (result != 0) ? 0x70FFFF00 : 0xFFFFFF00;
-                            fn_801476C4(&t80);
+                            drawEntryText(&t80);
                         }
                         for (f28 = lbl_80561648; f28 <= fn_8014AED8((void *)fn_8014C9CC(it)); f28 += f24) {
                             f27 = fn_8014C8F8(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, lbl_8056164C);
@@ -1886,10 +1886,10 @@ extern "C" void fn_8014D840(void *__restrict arg0, void *arg1) {
     }
     if (*(s32 *)arg0 == best) {
         ((Dummy *)arg1)->m((const char *)&lbl_80559F30);
-        fn_801476C4();
+        drawEntryText();
     } else {
         ((Dummy *)arg1)->m((const char *)&lbl_80559F38);
-        fn_801476C4();
+        drawEntryText();
     }
 }
 #pragma pop

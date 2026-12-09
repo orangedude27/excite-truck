@@ -1423,8 +1423,8 @@ register s32 var_r0;
 register s32 var_r0_2;
 register s32 var_ctr;
 register unsigned char *var_r5;
+s32 var_r6;
 register unsigned char *var_r4;
-register unsigned char *var_r6;
 register unsigned char *var_r3;
 register unsigned char *temp_r30;
 void *temp_r3;
@@ -1479,12 +1479,12 @@ var_r4 = var_r7;
 goto block_24;
 }
 if (*(void **)(var_r3 + 0x4C) == temp_r30) {
-var_r5 = (unsigned char *)temp_r31 + (s32)var_r6 * 0x14 + 0x44;
+var_r5 = (unsigned char *)temp_r31 + var_r6 * 0x14 + 0x44;
 goto scan_done;
 } else {
 block_24:
 temp_r7 = var_r7 + 0x14;
-temp_r3_2 = (s32)var_r6 + 1;
+temp_r3_2 = var_r6 + 1;
 if (*(unsigned char *)(var_r3 + 0x58) == 0) {
 var_r4 = temp_r7;
 goto block_28;
@@ -1540,7 +1540,7 @@ goto scan_done;
 block_44:
 var_r3 += 0x78;
 var_r7 = temp_r7_5 + 0x14;
-var_r6 = (unsigned char *)(temp_r3_6 + 1);
+var_r6 = temp_r3_6 + 1;
 
 }
 }
@@ -1820,7 +1820,7 @@ extern void fn_80148070();
 extern s32 getStatTypeName(void);
 extern s32 boundedSprintf(char *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, void *, ...);
-extern void fn_801476C4();
+extern void drawEntryText();
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801CD970(int arg0) {
@@ -1930,7 +1930,7 @@ render_item:
                 local1.field0 = recordC->field0; *(Pair8 *)((char *)&local1 + 4) = *(Pair8 *)((char *)recordC + 4); local1.fieldC = recordC->fieldC;
                 local1.field10 = recordC->field10; *(s32 *)((char *)&local1 + 0x14) = *(s32 *)((char *)recordC + 0x14); local1.field18 = recordC->field18; local1.field1C = recordC->field1C;
                 local1.field4 += blend;
-                fn_801476C4(&local1);
+                drawEntryText(&local1);
             }
         }
     }

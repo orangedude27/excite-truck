@@ -1829,7 +1829,7 @@ extern "C" void fn_80147EE0(void *, f32);
 extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
 extern "C" void hudPrintFormatted(void *, void *, const char *, f64, ...);
 extern "C" f32 lbl_8056154C;
-extern "C" void fn_801476C4(void *arg0);
+extern "C" void drawEntryText(void *arg0);
 extern "C" void fn_8013CB90(void *arg0);
 /* The 0x28-byte sprite record the HUD art carries: a screen position and a
  * size, plus the four parameters drawArtPanel draws the corners with.
@@ -4745,7 +4745,7 @@ extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
 /* Draw the gate_star_art sprite for a gate record, growing it in during the record's timing window and submitting its four corners to the drawer. */ extern "C" void drawGateStarArt(void *hud, int arg1, void *arg2) {
     extern char lbl_8032C978[]; /* "gate_star_art" */
     extern char lbl_8032C988[]; /* "next_gate" */
-    extern void fn_801476C4();
+    extern void drawEntryText();
     /* The sprite record the art carries: the screen point at +4/+8 (floats to
      * fn_8013CB90, copied here as words), a mode word, the size at +0x10/+0x14
      * and the four parameters the corners are drawn with from +0x18. */
@@ -4789,7 +4789,7 @@ extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
         void *scene = *(void **)((u8 *)hud + 0x54);
         ((VC_8013FAC4 *)scene)->vC(lbl_8032C988);
     }
-    fn_801476C4();
+    drawEntryText();
 }
 #pragma optimize reset
 #pragma pop

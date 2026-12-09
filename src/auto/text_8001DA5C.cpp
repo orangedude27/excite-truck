@@ -60,7 +60,7 @@ struct PaneData {
 
 extern "C" const char* getLocalizedText(const char*);
 extern "C" void hudSetEntryText(void*, const char*, ...);
-extern "C" void fn_801476C4(...);
+extern "C" void drawEntryText(...);
 extern "C" s32 fn_80147C50(u32, u32, f32);
 extern "C" void interpolateHudEntry(void*, void*, void*, f32);
 extern "C" void* getRegisteredObject(s32);
@@ -387,7 +387,7 @@ extern "C" u32 lbl_80558D00;
             cleared = flipped;
             if (((u32)(shifted - cleared) >> 31) == 0) { /* status is 0 or 1 */
                 layout->getPane(strings + 0x1DC /* "score_slash" */);
-                ((void (*)(void))fn_801476C4)();
+                ((void (*)(void))drawEntryText)();
                 formatGroupedInt(denomText, 0x14, fn_80160A90());
                 setUiText(layout, strings + 0x1E8 /* "score_denominator" */,
                              lbl_80558D08 /* "%s" */, denomText);
@@ -491,7 +491,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
             warnData.w1c = src->w1c;
             f32 pulse = ((f32(*)(void))overlayPulse)();
             warnData.w18 = fn_80147C50(0xC0FFFFFFU, 0xFFFF2020U, pulse);
-            ((void(*)(void*))fn_801476C4)(&warnData);
+            ((void(*)(void*))drawEntryText)(&warnData);
         }
     }
 }
@@ -626,7 +626,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
             barPane.w1c = src->w1c;
             barPane.f10 = scaled2;
             barPane.w18 = fn_80147C50(color & 0xFFFFFF, color, fn_8001DAF0(&slot->progress));
-            ((void (*)(void *))fn_801476C4)(&barPane);
+            ((void (*)(void *))drawEntryText)(&barPane);
         }
         if (value >= 0) {
             src = (PaneData *)layout->getPane((const char *)&lbl_80558D0C);
@@ -908,7 +908,7 @@ extern "C" void fn_8001EDB8(void) {
         target = betaresLayout;
     }
     ((Obj *)target)->v1(data);
-    ((void (*)(void))fn_801476C4)();
+    ((void (*)(void))drawEntryText)();
 }
 
 extern "C" s32 fn_8001EE14(s32 object, s32 deleteFlag) {
@@ -934,7 +934,7 @@ extern "C" void fn_8001EE54(void) {
     else
         targetPane = betaresLayout;
     ((Pane*)targetPane)->set(paneText);
-    ((void (*)(void))fn_801476C4)();
+    ((void (*)(void))drawEntryText)();
 
     paneText = lbl_802FDE54;
     if (GetRacerCount() == 2)
@@ -942,6 +942,6 @@ extern "C" void fn_8001EE54(void) {
     else
         targetPane = betaresLayout;
     ((Pane*)targetPane)->set(paneText);
-    ((void (*)(void))fn_801476C4)();
+    ((void (*)(void))drawEntryText)();
 }
 

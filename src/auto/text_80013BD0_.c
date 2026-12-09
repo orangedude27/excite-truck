@@ -17,7 +17,7 @@ extern u8 lbl_802FCE04[], lbl_802FCE88[];
 extern u8 lbl_802FCD44[], lbl_802FCD78[];
 extern u8 lbl_80558BA0;
 extern void fn_80013EDC(void *, void *, s32, char *, char *, f32, f32, f32);
-extern void fn_801476C4(void);
+extern void drawEntryText(void);
 extern u8 lbl_80558BBC[6];
 extern u8 lbl_802FCDB4[];
 extern void fn_80015E30(void *, f32);
@@ -88,9 +88,9 @@ extern "C" void fn_80013BD0(void *raceOverlay, s32 currentLap, s32 totalLaps, s3
     char currentLapText[20];
     char totalLapText[20];
     ((Obj *)raceOverlay)->v1("lap_title");
-    fn_801476C4();
+    drawEntryText();
     ((Obj *)raceOverlay)->v1("lap_fwd_slash");
-    fn_801476C4();
+    drawEntryText();
     fn_80130FCC(currentLapText, 20, currentLap);
     setUiText(raceOverlay, "lap_numerator\0\0\0\0", currentLapText);
     if (showDenominator) {
@@ -267,7 +267,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
         CP8_80013EDC(R1, q);
         R1.pos.x = L.pos.x;
         R1.pos.y = L.pos.y + (L.f * ((f32) n));
-        ((void (*)(void *)) fn_801476C4)(&R1);
+        ((void (*)(void *)) drawEntryText)(&R1);
       }
       obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
       q = (Rec8_80013EDC *) obj->m0C(base + 0xD4);
@@ -290,7 +290,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
         CP8_80013EDC(R3, q);
         R3.pos.x = L.pos.x;
         R3.pos.y = L.pos.y + (L.f * ((f32) n));
-        ((void (*)(void *)) fn_801476C4)(&R3);
+        ((void (*)(void *)) drawEntryText)(&R3);
       }
     }
     n = 1;
@@ -305,7 +305,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
       CP8_80013EDC(R4, q);
       R4.pos.x = L.pos.x;
       R4.pos.y = L.pos.y + (L.f * ((f32) n));
-      ((void (*)(void *)) fn_801476C4)(&R4);
+      ((void (*)(void *)) drawEntryText)(&R4);
     }
     obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
     q = (Rec8_80013EDC *) obj->m0C(base + 0x104);
@@ -329,7 +329,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
       CP8_80013EDC(R6, q);
       R6.pos.x = L.pos.x;
       R6.pos.y = L.pos.y + (L.f * ((f32) n));
-      ((void (*)(void *)) fn_801476C4)(&R6);
+      ((void (*)(void *)) drawEntryText)(&R6);
     }
     obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
     q = (Rec8_80013EDC *) obj->m0C(base + 0x124);
@@ -1023,7 +1023,7 @@ extern "C" s32 fn_800151DC(void *arg0) {
         (*(u32 *)((u8 *)*(void **)((u8 *)manager + 0x2C) + 0x2C0) & 0x10)) {
         obj = *(void **)((u8 *)arg0 + 0x50);
         ((Obj *)obj)->v3(lbl_80558BBC);
-        fn_801476C4();
+        drawEntryText();
     }
 
     manager = lbl_8055D350;
@@ -1032,7 +1032,7 @@ extern "C" s32 fn_800151DC(void *arg0) {
     if (result) {
         obj = *(void **)((u8 *)arg0 + 0x50);
         ((Obj *)obj)->v3(lbl_802FCDB4);
-        fn_801476C4();
+        drawEntryText();
     }
 
     return result;
@@ -1329,7 +1329,7 @@ void fn_80015A20(void *outMatrix, const Vec3_80015A20 *angles) {
     fn_80015AA0(stepMatrix, roll);
     mat33Mul(outMatrix, stepMatrix, outMatrix);
 }
-extern void fn_801476C4(void);
+extern void drawEntryText(void);
 extern u8 lbl_80558BBC[];
 extern u8 lbl_802FCDB4[];
 extern void fn_80015E30(void *, f32);
@@ -1514,7 +1514,7 @@ extern "C" void fn_80015F30(void* arg0) {
  copy.a=src->a; copy.x=src->x; copy.y=src->y; copy.d=src->d;
  copy.w=src->w; copy.h=src->h; copy.g=src->g; copy.k=src->k;
  if(flag) copy.g=0x80FFFF00;
- ((void(*)(void*))fn_801476C4)(&copy);
+ ((void(*)(void*))drawEntryText)(&copy);
  }
 }
 #pragma cplusplus reset

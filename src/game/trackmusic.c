@@ -1036,7 +1036,7 @@ extern "C" void flushQueuedDrawing(void);
 extern "C" float fn_80230EF4(long);
 extern "C" float scaledTextWidth(char *, float);
 extern "C" void hudSetEntryText(void *, const char *, ...);
-extern "C" void fn_801476C4(void *);
+extern "C" void drawEntryText(void *);
 extern "C" void setUiText(void *, const char *, const char *, ...);
 extern "C" void hudDrawWidgetPair(void *, void *, void *, long);
 extern "C" void DrawList_resetAlpha(void);
@@ -1174,7 +1174,7 @@ extern "C" void fn_8021095C(void) {
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xC8));
             COPY_ENTRY(h0, w);
             if (sel) h0.f18 = color;
-            fn_801476C4(&h0);
+            drawEntryText(&h0);
         }
         w = layout->entry(base + 0xD4);
         if (w != 0) {
@@ -1183,7 +1183,7 @@ extern "C" void fn_8021095C(void) {
             layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xE8));
             COPY_ENTRY(h1, w);
             if (sel) h1.f18 = color;
-            fn_801476C4(&h1);
+            drawEntryText(&h1);
         }
         if (fn_8020F6F8() > 0) {
             w = layout->entry(base + 0xF8);
@@ -1193,7 +1193,7 @@ extern "C" void fn_8021095C(void) {
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x104));
                 COPY_ENTRY(h2, w);
                 if (sel) h2.f18 = color;
-                fn_801476C4(&h2);
+                drawEntryText(&h2);
             }
             w = layout->entry(base + 0x110);
             if (w != 0) {
@@ -1202,19 +1202,19 @@ extern "C" void fn_8021095C(void) {
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x120));
                 COPY_ENTRY(h3, w);
                 if (sel) h3.f18 = color;
-                fn_801476C4(&h3);
+                drawEntryText(&h3);
             }
         }
-        fn_801476C4(layout->entry(base + 0x130));
+        drawEntryText(layout->entry(base + 0x130));
         setUiText(layout, base + 0x144, lbl_8055B6A0, gTrackMusicPage + 1, gTrackMusicPageCount);
-        fn_801476C4(layout->entry(base + 0x150));
+        drawEntryText(layout->entry(base + 0x150));
         if (gTrackMusicPage < gTrackMusicPageCount - 1 && gTrackMusicSelection >= 0) {
             hudDrawWidgetPair(layout, base + 0x15C, base + 0x168, 1);
         }
         if (gTrackMusicPage > 0 && gTrackMusicSelection >= 0) {
             hudDrawWidgetPair(layout, base + 0x178, base + 0x184, 1);
         }
-        fn_801476C4(layout->entry(base + 0x194));
+        drawEntryText(layout->entry(base + 0x194));
     }
     flushQueuedDrawing();
     DrawList_resetAlpha();

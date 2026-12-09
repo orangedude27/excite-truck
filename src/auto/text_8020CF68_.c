@@ -44,7 +44,7 @@ extern char *fn_8000C69C(void);
 extern void computeHighlightPulse(unsigned char *, float *, unsigned int *, int);
 extern void fn_80147940(int, Item8020D2D4 *, const char *, int, ...);
 extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
-extern void fn_801476C4(void);
+extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
 extern int lbl_8055EE74, lbl_8055EE78, lbl_8055EEA0;
@@ -588,11 +588,11 @@ extern "C" void fn_8020D2D4(void)
     }
 
     ((Dummy_8020D2D4 *) lbl_8055EEA0)->m1(fmt + 0xF0);
-    fn_801476C4();
+    drawEntryText();
     if (lbl_8055EE78 == 2)
     {
       ((Dummy_8020D2D4 *) lbl_8055EEA0)->m1(fmt + 0x100);
-      fn_801476C4();
+      drawEntryText();
     }
   }
   flushQueuedDrawing();

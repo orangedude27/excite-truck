@@ -29,7 +29,7 @@ extern f32 lbl_8056022C, lbl_80560230, lbl_80560234, lbl_80560238;
 
 extern const char lbl_80558A70[];
 extern s32 getLocalizedText(s32);
-extern void fn_801476C4(void);
+extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 
 extern s32 lbl_8055D400;
@@ -337,9 +337,9 @@ extern "C" void fn_8000D1DC(void) {
             ++i;
         } while (i < 4);
         ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xB0);
-        fn_801476C4();
+        drawEntryText();
         ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xC0);
-        fn_801476C4();
+        drawEntryText();
     }
 done:
     flushQueuedDrawing();
@@ -585,9 +585,9 @@ hudSetEntryText(&item, lbl_80558A70, (const char *)getLocalizedText(*labelp));
 ++i; ++labelp;
 } while (i < 2);
 ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xB0);
-fn_801476C4();
+drawEntryText();
 ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xC0);
-fn_801476C4();
+drawEntryText();
 }
 flushQueuedDrawing();
 DrawList_resetAlpha();
@@ -615,7 +615,7 @@ compare:
 extern void fn_80148070(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
 extern s32 getLocalizedText(s32);
-extern void fn_801476C4(void);
+extern void drawEntryText(void);
 extern void drawWordWrappedText(s32, s32, f32, f32, f32, f32, const char *, ...);
 extern void flushQueuedDrawing(void);
 extern f32 lbl_80560248;
@@ -658,7 +658,7 @@ extern "C" void fn_8000CD24(void) {
         fn_80148070(object, 0x96FFFFFF, (s32)temp);
     }
     ((ConfigService *)*(volatile void ***)&lbl_8055D414)->lookup((const char *)base + 0x118);
-    fn_801476C4();
+    drawEntryText();
     temp = ((ConfigService *)*(volatile void ***)&lbl_8055D414)->lookup((const char *)base + 0x12C);
     if (temp == 0) return;
     names[0] = lbl_80560240;

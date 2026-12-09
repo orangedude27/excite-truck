@@ -959,7 +959,7 @@ extern u32 lbl_802ED6A8[];
 extern void updateUiAnimationClock(s32);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void fn_80147940(void *, void *, void *, s32, ...);
-extern void fn_801476C4(void *);
+extern void drawEntryText(void *);
 extern void fn_8001DFCC(void);
 #pragma push
 #pragma cplusplus on
@@ -1052,7 +1052,7 @@ extern "C" void fn_800066B4(void *arg0) {
                 }
             }
         }
-        fn_801476C4(item);
+        drawEntryText(item);
     }
     }
     fn_8001DFCC();

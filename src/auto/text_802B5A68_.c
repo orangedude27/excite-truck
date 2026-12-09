@@ -26,7 +26,7 @@ __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern void **gDebugHandler;
 __declspec(section ".sdata") extern const char lbl_8055CE68[], lbl_8055CEB8[], lbl_8055CEC0[];
 extern void setUiText(void *, const char *, const char *, ...);
-extern void fn_801476C4(void *);
+extern void drawEntryText(void *);
 typedef struct MenuRenderRecord {
     void *name;
     s32 value;
@@ -1121,100 +1121,133 @@ extern void fn_8020404C(void);
 #define endSampleOverlay   fn_8020404C /* flush it once the pass is done */
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8)) {
-    f32 sp[4];
-    f32 x, y, adjusted;
-    s32 rounded;
-    s16 xBase, yBase;
-    u32 scale, width, height;
-    f32 temp, raw;
-    register u32 row, column;
-
-    if (*(s32 *)((u8 *)arg1 + 0x20) != 0) {
-        x = *(f32 *)arg0 / lbl_80564C58;
-        if (x < lbl_80564C74)
-            adjusted = x - lbl_80564C78;
-        else
-            adjusted = lbl_80564C78 + x;
-        rounded = (s32)adjusted;
-        scale = fn_802B6E30() - 1;
-        xBase = (s16)rounded & ~scale;
-
-        y = *(f32 *)((u8 *)arg0 + 8) / lbl_80564C58;
-        if (y < lbl_80564C74)
-            adjusted = y - lbl_80564C78;
-        else
-            adjusted = lbl_80564C78 + y;
-        rounded = (s32)adjusted;
-        scale = fn_802B6E30() - 1;
-        yBase = (s16)rounded & ~scale;
-        width = lbl_8055CEA0 * *(u32 *)((u8 *)arg1 + 0x20);
-        height = lbl_8055CEA0 * *(u32 *)((u8 *)arg1 + 0x24);
-        if (gDebugViewMode == 5) {
-            temp = lbl_80564C58 * (f32)fn_802B6ED8(yBase, 0, height);
-            raw = (f32)fn_802B6E7C(xBase, 0, width);
-            sp[2] = lbl_80564C58 * raw;
-            sp[3] = temp;
-            temp = lbl_80564C58 * (f32)fn_802B6ED8(yBase, height - 1, height);
-            raw = (f32)fn_802B6E7C(xBase, width - 1, width);
-            sp[1] = temp;
-            sp[0] = lbl_80564C58 * raw;
-            beginSampleOverlay(&sp[2], &sp[0], raw);
-        }
-
-        for (row = 0; row < width; row++) {
-            for (column = 0; column < height; column++) {
-                s16 xCoord = fn_802B6E7C(xBase, row, width);
-                s16 yCoord = fn_802B6E7C(yBase, column, height);
-                if (fn_802B6E00(xCoord, yCoord) == 0) {
-                    u32 remX, remY, blockX, blockY;
-                    s32 pixel;
-                    u32 scale = lbl_8055CEA0;
-                    blockX = row / scale;
-                    blockY = column / scale;
-                    remY = column - blockY * scale;
-                    remX = row - blockX * scale;
-
-                    if ((remX != 0) || (remY != 0)) {
-                        u32 imageWidth = *(u32 *)((u8 *)arg1 + 0x20);
-                        u32 nextX = imageWidth - 1;
-                        u32 x1 = blockX + 1;
-                        u32 nextY;
-                        u32 y1;
-                        u32 nextRowOffset;
-                        u32 rowOffset;
-
-                        if (x1 < nextX)
-                            nextX = x1;
-                        nextY = *(u32 *)((u8 *)arg1 + 0x24) - 1;
-                        y1 = blockY + 1;
-                        if (y1 < nextY)
-                            nextY = y1;
-                        rowOffset = blockY * imageWidth;
-                        nextRowOffset = nextY * imageWidth;
-
-                        {
-                            f32 fx = (f32)remX / (f32)scale;
-                            u32 c00 = *((u8 *)arg1 + 0x28 + blockX + rowOffset);
-                            u32 c10 = *((u8 *)arg1 + 0x28 + nextX + rowOffset);
-                            int c01 = *((u8 *)arg1 + 0x28 + blockX + nextRowOffset);
-                            u32 c11 = *((u8 *)arg1 + 0x28 + nextX + nextRowOffset);
-                            f32 top = (f32)c00 + fx * ((f32)c10 - (f32)c00);
-                            f32 bottom = (f32)c01 + fx * ((f32)c11 - (f32)c01);
-                            pixel = (s32)(top + ((f32)remY / (f32)scale) * (bottom - top));
-                        }
-                    } else {
-                        u32 imageWidth = *(u32 *)((u8 *)arg1 + 0x20);
-                        pixel = *((u8 *)arg1 + 0x28 + blockX + blockY * imageWidth);
-                    }
-                    arg2(xCoord, yCoord, (u8)pixel);
-                }
-            }
-        }
-
-        if (gDebugViewMode == 5)
-            endSampleOverlay();
+void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
+{
+  f32 sp[4];
+  f32 x;
+  f32 y;
+  f32 adjusted;
+  s32 rounded;
+  s16 xBase;
+  s16 yBase;
+  u32 scale;
+  u32 width;
+  u32 height;
+  register u32 row;
+  register u32 column;
+  if ((*((s32 *) (((u8 *) arg1) + 0x20))) != 0)
+  {
+    x = (*((f32 *) arg0)) / lbl_80564C58;
+    if (x < lbl_80564C74)
+    {
+      adjusted = x - lbl_80564C78;
     }
+    else
+    {
+      adjusted = lbl_80564C78 + x;
+    }
+    rounded = (s32) adjusted;
+    scale = fn_802B6E30() - 1;
+    xBase = ((s16) rounded) & (~scale);
+    y = (*((f32 *) (((u8 *) arg0) + 8))) / lbl_80564C58;
+    if (y < lbl_80564C74)
+    {
+      adjusted = y - lbl_80564C78;
+    }
+    else
+    {
+      adjusted = lbl_80564C78 + y;
+    }
+    rounded = (s32) adjusted;
+    scale = fn_802B6E30() - 1;
+    height = lbl_8055CEA0 * (*((u32 *) (((u8 *) arg1) + 0x24)));
+    yBase = ((s16) rounded) & (~scale);
+    width = lbl_8055CEA0 * (*((u32 *) (((u8 *) arg1) + 0x20)));
+    if (gDebugViewMode == 5)
+    {
+      f32 temp = lbl_80564C58 * ((f32) fn_802B6ED8(yBase, 0, height));
+      f32 raw = (f32) fn_802B6E7C(xBase, 0, width);
+      sp[2] = lbl_80564C58 * raw;
+      sp[3] = temp;
+      temp = lbl_80564C58 * ((f32) fn_802B6ED8(yBase, height - 1, height));
+      raw = (f32) fn_802B6E7C(xBase, width - 1, width);
+      sp[1] = temp;
+      sp[0] = lbl_80564C58 * raw;
+      fn_80204048(&sp[2], &sp[0], raw);
+    }
+    for (row = 0; row < width; row++)
+    {
+      for (column = 0; column < height; column++)
+      {
+        s16 xCoord = fn_802B6E7C(xBase, row, width);
+        s16 yCoord = fn_802B6E7C(yBase, column, height);
+        if (fn_802B6E00(xCoord, yCoord) == 0)
+        {
+          u32 remX;
+          u32 remY;
+          u32 blockX;
+          u32 blockY;
+          s32 pixel;
+          u32 scale = lbl_8055CEA0;
+          blockX = row / scale;
+          blockY = column / scale;
+          remY = column - (blockY * scale);
+          remX = (row ^ 0) - (scale * blockX);
+          if ((remX != 0) || (remY != 0))
+          {
+            u32 imageWidth = *((u32 *) (((u8 *) arg1) + 0x20));
+            u32 nextX = imageWidth - 1;
+            u32 x1 = blockX + 1;
+            u32 nextY;
+            u32 y1;
+            u32 nextRowOffset;
+            u32 rowOffset;
+            if (x1 < nextX)
+            {
+              nextX = x1;
+            }
+            nextY = (*((u32 *) (((u8 *) arg1) + 0x24))) - 1;
+            y1 = blockY + 1;
+            if (y1 < nextY)
+            {
+              if (lbl_80564C58 || arg1)
+              {
+                nextY = y1;
+              }
+              else
+              {
+                nextY = y1;
+              }
+            }
+            rowOffset = imageWidth * blockY;
+            nextY = nextY * imageWidth;
+            {
+              f32 fx = ((f32) remX) / ((f32) scale);
+              u32 c00 = *(((((u8 *) arg1) + 0x28) + blockX) + rowOffset);
+              u32 c10 = (0, *(((((u8 *) arg1) + 0x28) + nextX) + rowOffset));
+              int c01 = *(((((u8 *) arg1) + 0x28) + blockX) + nextY);
+              u32 c11 = *(((((u8 *) arg1) + 0x28) + nextX) + nextY);
+              f32 top = ((f32) c00) + (fx * (((f32) c10) - ((f32) c00)));
+              f32 bottom = ((f32) c01) + (fx * (((f32) c11) - ((f32) c01)));
+              pixel = (s32) (top + ((((f32) remY) / ((f32) scale)) * (bottom - top)));
+            }
+          }
+          else
+          {
+            u32 imageWidth = *((u32 *) (((u8 *) arg1) + 0x20));
+            pixel = *(((((u8 *) arg1) + 0x28) + blockX) + (blockY * imageWidth));
+          }
+          arg2(xCoord, yCoord, (u8) pixel);
+        }
+      }
+
+    }
+
+    if (gDebugViewMode == 5)
+    {
+      fn_8020404C();
+    }
+  }
 }
 #undef beginSampleOverlay
 #undef endSampleOverlay
@@ -1833,7 +1866,7 @@ extern "C" void fn_802B7D4C(void) {
     if (fn_802B5B74(selected)) {
         fn_802B67C8((s32)(base + 0x36C));
 
-        fn_801476C4(((Dummy *)gDebugHandler)->call(base + 0x378));
+        drawEntryText(((Dummy *)gDebugHandler)->call(base + 0x378));
         setUiText(gDebugHandler, base + 0x384, lbl_8055CE70, selected[0]);
 
         formatDebugTextEntry(((Dummy *)gDebugHandler)->call(base + 0x390), lbl_8055CEC0, ((f32 *)selected[2])[0]);
