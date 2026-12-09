@@ -37,7 +37,7 @@ extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetBlendMode(int, int, int, int);
 extern unsigned char lbl_8055FEBA, lbl_8055FEB8;
 extern signed char gCpuLightTexDirty;
-extern int lbl_8055FEA0, lbl_8055FEA4;
+extern int lbl_8055FEA0, gCpuLightNumTex;
 #pragma push
 #pragma small_data off
 extern void *gCpuLightTextures[];
@@ -184,7 +184,7 @@ void fn_802DB4E4(void) {
 #pragma use_lmw_stmw off
 /* Load each active texture object into GX and assign TEV stages: one stage per texture, plus an extra stage for textures carrying a second map. Returns the number of TEV stages configured. */
 int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
-    extern int lbl_8055FEA4;
+    extern int gCpuLightNumTex;
     extern void GXLoadTexObj(void *, int);
     extern void GXSetTevOrder(int, int, int, int);
     extern void GXSetNumTexGens(unsigned char);
@@ -193,7 +193,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
     int nextTexMap = 0;
     unsigned char *texObj;
     int texIndex = 0;
-    while (texIndex < lbl_8055FEA4) {
+    while (texIndex < gCpuLightNumTex) {
         int baseTexMap;
         unsigned char *baseTexObj;
         texObj = *objIter;
@@ -213,7 +213,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
         objIter++;
         texIndex++;
     }
-    GXSetNumTexGens((unsigned char)lbl_8055FEA4);
+    GXSetNumTexGens((unsigned char)gCpuLightNumTex);
     return tevStage;
 }
 
@@ -398,7 +398,7 @@ void setupCpuLightPositionsMode0(int positionArray, int vertexCount) {
     gCpuLightTexDirty = 1;
     lbl_8055FEA0 = -1;
     boundTexture = fn_802D94DC();
-    lbl_8055FEA4 = 1;
+    gCpuLightNumTex = 1;
     textureSlots = (void **)&gCpuLightTextures;
     *textureSlots = boundTexture;
 }
@@ -428,10 +428,10 @@ void fn_802DBDE8(int arg0, void *arg1) {
     entry = gCpuLightTextures;
     gCpuLightTextures[arg0] = arg1;
     count = 0;
-    lbl_8055FEA4 = count;
+    gCpuLightNumTex = count;
     while (count < 3 && entry[0] != 0) {
         count++;
-        lbl_8055FEA4 = count;
+        gCpuLightNumTex = count;
         entry++;
     }
     gCpuLightTexDirty = 1;
@@ -480,7 +480,7 @@ extern void GXSetNumChans(int);
 extern void GXSetChanCtrl(int, int, int, int, int, int, int);
 extern u8 lbl_8055FEBA;
 extern u8 lbl_8055FEB8;
-extern int lbl_8055FD30, lbl_8055FEA4;
+extern int lbl_8055FD30, gCpuLightNumTex;
 extern signed char gCpuLightTexDirty;
 extern int lbl_8055FEA0;
 extern void *gCpuLightCachedPositionArray, *gCpuLightCachedVertexCount;
@@ -1139,9 +1139,9 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
         GXSetNumIndStages(1);
         GXSetTevIndirect(GX_TEVSTAGE0, GX_INDTEXSTAGE0, GX_ITF_8, GX_ITB_ST, GX_ITM_0, GX_ITW_OFF,
                          GX_ITW_OFF, FALSE, FALSE, GX_ITBA_OFF);
-        GXSetIndTexOrder(GX_INDTEXSTAGE0, lbl_8055FEA4, GX_TEXMAP2);
-        GXSetNumTexGens((unsigned char)(lbl_8055FEA4 + 1));
-        GXSetTexCoordGen2(lbl_8055FEA4, GX_TG_MTX2x4, GX_TG_POS, GX_TEXMTX2, FALSE, GX_PTIDENTITY);
+        GXSetIndTexOrder(GX_INDTEXSTAGE0, gCpuLightNumTex, GX_TEXMAP2);
+        GXSetNumTexGens((unsigned char)(gCpuLightNumTex + 1));
+        GXSetTexCoordGen2(gCpuLightNumTex, GX_TG_MTX2x4, GX_TG_POS, GX_TEXMTX2, FALSE, GX_PTIDENTITY);
     }
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
