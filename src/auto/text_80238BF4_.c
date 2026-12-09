@@ -9,7 +9,7 @@ typedef signed long s32;
 typedef unsigned long u32;
 typedef float f32;
 typedef int BOOL;
-extern void fn_8023905C();
+extern void initAnimState();
 extern s32 fn_80128668(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80238FCC(u32, u32);
@@ -146,7 +146,7 @@ void fn_80238FCC(u32 arg0, u32 arg1) {
 
 #pragma dont_inline on
 /* Initializes an SWF/animation state: clears data/frame fields, enables playback/loop flags, and records the current time. */
-void fn_8023905C(void *state) {
+void initAnimState(void *state) {
     *(int *)((char *)state + 0x14) = 0;
     *(int *)((char *)state + 8) = 0;
     *(char *)((char *)state + 4) = 1;
@@ -273,7 +273,7 @@ void fn_802390B4(void *arg0, s32 arg1)
 #pragma scheduling on
 s32 fn_8023964C(s32 state) {
     // Reset the timed frame-animator state at `state` and return the same handle.
-    fn_8023905C((void *)state);
+    initAnimState((void *)state);
     return state;
 }
 
@@ -336,7 +336,7 @@ void loadSw2Animation(void *anim, s32 animName) {
        fn_802390B4 (logging an error with animName when the load fails), then walks
        the texture entries, registering each named texture via RegisterTextureByName or
        marking it invalid (-1) when it has no name. */
-    ((void (*)())fn_8023905C)();
+    ((void (*)())initAnimState)();
     fn_802390B4(anim, animName);
     swfData = *(u8 **)((u8 *)anim + 0x14);
     if (swfData == 0) {
