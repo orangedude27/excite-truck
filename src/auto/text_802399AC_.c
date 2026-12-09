@@ -42,7 +42,7 @@ __declspec(section ".sdata") extern char lbl_8055BAE8[];
 __declspec(section ".sdata") extern char lbl_8055BAF0[];
 __declspec(section ".sdata") extern char lbl_8055BAF8[];
 __declspec(section ".sdata") extern char lbl_8055BAB8[];
-extern s32 fn_8023FCFC(void);
+extern s32 sanitizeIdentName(void);
 extern s32 fn_8023D1C0(void);
 extern s32 fn_8023C958(void);
 extern s32 fn_8000DA80(void);
@@ -148,7 +148,7 @@ void fn_80239AC0(void)
         switch (r + 2) {
         case 17:
             getCurrentIdentSlot();
-            fn_8023FCFC();
+            sanitizeIdentName();
             break;
         case 2:
             fn_8023D1C0();

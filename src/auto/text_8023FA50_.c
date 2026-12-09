@@ -153,7 +153,7 @@ __declspec(section ".sdata") extern char sDriverNamePrefix[];
  * "Player-", "Guest", or "Driver-" (sPlayerNamePrefix/50/58), then if validation
  * (fn_8023FAD4, 0x13) passes and the name changed to a non-empty value, apply it
  * back with setIdentName. */
-void fn_8023FCFC(int slot) {
+void sanitizeIdentName(int slot) {
     char path[0x20];
 
     strcpy(path, getIdentName(slot));
