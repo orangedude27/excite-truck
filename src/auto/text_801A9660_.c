@@ -1703,46 +1703,46 @@ void fn_801AC544(void *arg0)
 
 #pragma push
 #pragma scheduling invalid_target
-void updateFencePost(void *self) {
-    /* Run the base object update, then when the active flag at +0x220 is set:
-       scale the vector at +0x124 by lbl_805624CC and clear +0x118, add a cross
-       product of +0x48 and +0x1F8 (scaled by lbl_8056250C) into +0x124 when
-       +0x4C is below lbl_80562508, and copy the position at +0x210 to +0x60. */
+void updateFencePost(void *post) {
+    /* Fence post per-frame update (vtable slot +0x1C): run the base obstacle
+       update, then while the post is active (+0x220) damp its sway vector at
+       +0x124 by 0.9x, zero +0x118, twist the sway by 0.1 * cross(+0x48, +0x1F8)
+       while the factor at +0x4C is below 0.92, and copy +0x210 to +0x60. */
     extern void updateObstacle(void *);
-    extern float lbl_8056247C, lbl_805624CC, lbl_80562508, lbl_8056250C;
-    float scaledX, scaledY, scaledZ;
-    float scale, zero, velX;
+    extern float lbl_8056247C /* 0.0 */, lbl_805624CC /* 0.9 */, lbl_80562508 /* 0.92 */, lbl_8056250C /* 0.1 */;
+    float dampedX, dampedY, dampedZ;
+    float damping, zero, swayX;
     float posZ, posY, posX;
-    char *p = self;
-    updateObstacle(self);
-    if (*(unsigned char *)(p + 0x220)) {
+    char *postBytes = post;
+    updateObstacle(post);
+    if (*(unsigned char *)(postBytes + 0x220)) {
         Vec cross;
-        velX = *(float *)(p + 0x124);
-        scale = lbl_805624CC;
-        scaledX = velX * scale;
-        scaledY = *(float *)(p + 0x128) * scale;
-        scaledZ = *(float *)(p + 0x12C) * scale;
+        swayX = *(float *)(postBytes + 0x124);
+        damping = lbl_805624CC;
+        dampedX = swayX * damping;
+        dampedY = *(float *)(postBytes + 0x128) * damping;
+        dampedZ = *(float *)(postBytes + 0x12C) * damping;
         zero = lbl_8056247C;
-        *(float *)(p + 0x118) = zero;
-        *(float *)(p + 0x11C) = zero;
-        *(float *)(p + 0x120) = zero;
-        *(float *)(p + 0x124) = scaledX;
-        *(float *)(p + 0x128) = scaledY;
-        *(float *)(p + 0x12C) = scaledZ;
-        PSVECCrossProduct((Vec *)(p + 0x48), (Vec *)(p + 0x1F8), &cross);
-        if (*(float *)(p + 0x4C) < lbl_80562508) {
+        *(float *)(postBytes + 0x118) = zero;
+        *(float *)(postBytes + 0x11C) = zero;
+        *(float *)(postBytes + 0x120) = zero;
+        *(float *)(postBytes + 0x124) = dampedX;
+        *(float *)(postBytes + 0x128) = dampedY;
+        *(float *)(postBytes + 0x12C) = dampedZ;
+        PSVECCrossProduct((Vec *)(postBytes + 0x48), (Vec *)(postBytes + 0x1F8), &cross);
+        if (*(float *)(postBytes + 0x4C) < lbl_80562508) {
             float crossX = cross.x;
-            float nudge = lbl_8056250C;
-            *(float *)(p + 0x124) = *(float *)(p + 0x124) + crossX * nudge;
-            *(float *)(p + 0x128) = *(float *)(p + 0x128) + cross.y * nudge;
-            *(float *)(p + 0x12C) = *(float *)(p + 0x12C) + cross.z * nudge;
+            float twist = lbl_8056250C;
+            *(float *)(postBytes + 0x124) = *(float *)(postBytes + 0x124) + crossX * twist;
+            *(float *)(postBytes + 0x128) = *(float *)(postBytes + 0x128) + cross.y * twist;
+            *(float *)(postBytes + 0x12C) = *(float *)(postBytes + 0x12C) + cross.z * twist;
         }
-        posX = *(float *)(p + 0x210);
-        posY = *(float *)(p + 0x214);
-        posZ = *(float *)(p + 0x218);
-        *(float *)(p + 0x60) = posX;
-        *(float *)(p + 0x64) = posY;
-        *(float *)(p + 0x68) = posZ;
+        posX = *(float *)(postBytes + 0x210);
+        posY = *(float *)(postBytes + 0x214);
+        posZ = *(float *)(postBytes + 0x218);
+        *(float *)(postBytes + 0x60) = posX;
+        *(float *)(postBytes + 0x64) = posY;
+        *(float *)(postBytes + 0x68) = posZ;
     }
 }
 #pragma pop
