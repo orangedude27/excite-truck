@@ -19,7 +19,7 @@ extern void *getValueFile(void *);       /* load a .val file */
 extern void releaseValueFile(void *);        /* close a .val file */
 extern int sprintf(char *, const char *, ...);
 extern int stricmp(const char *, const char *);
-extern char sValPathFormat, sInfoEntryName, lbl_80559C28, lbl_80559C30; /* val path / "Info" / "car_wid" / "car_len" */
+extern char sValPathFormat, sInfoEntryName, sCarWidthKey, lbl_80559C30; /* val path / "Info" / "car_wid" / "car_len" */
 __declspec(section ".sdata") extern char lbl_80559C38[]; /* heap name "league" */
 extern void *operatorNew(int, const char *); /* allocate from a named heap */
 extern void *memset(void *, int, unsigned long);
@@ -84,7 +84,7 @@ extern "C" void loadLeagueCarInfo(void) {
             break;
         itemName = ((ValItem *)item)->getName();
         if (stricmp(itemName, (const char *)(void *)&sInfoEntryName) == 0) {
-            *(float *)leagueData = ((ValItem *)item)->getF((const char *)(void *)&lbl_80559C28);
+            *(float *)leagueData = ((ValItem *)item)->getF((const char *)(void *)&sCarWidthKey);
             *(float *)(leagueData + 4) = ((ValItem *)item)->getF((const char *)(void *)&lbl_80559C30);
         }
     }
