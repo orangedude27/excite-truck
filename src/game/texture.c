@@ -62,7 +62,10 @@ typedef struct SimpleHeap {
     /* +0x08 */ SimpleHeapBlock *freeList;       /* free blocks */
     /* +0x0C */ SimpleHeapBlock *allocList;      /* blocks handed out */
 } SimpleHeap;
-/* Initialize the texture subsystem: allocate and clear the 512-entry texture-slot table, register the built-in null and lightmap textures, then bind the lightmap's GX texture object. */ /* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ void initTextureState(void) {
+/* Initialize the texture subsystem: create the texture manager, allocate and clear
+   the 512-entry texture-slot table, register the built-in null and lightmap
+   textures, then bind the lightmap's GX texture object. */
+void initTextureState(void) {
     char *strings = textureStrings;
     int slotOffset;
     int slotIndex;
