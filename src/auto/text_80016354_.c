@@ -268,7 +268,7 @@ int fn_80016804(int id, int index) {
 extern unsigned char lbl_803577F0[];
 extern unsigned char lbl_80357960[];
 extern void *fn_80016474();
-void fn_8001683C(void *arg0, int arg1) {
+void setupPlayerDriver(void *arg0, int arg1) {
     /* Copy two fields (0x4C, 0x50) from the entry found for arg0 into slot arg1 of lbl_803577F0 and reset its paired lbl_80357960 state. */
     void *entry = fn_80016474((int)arg0);
     *(void **)(lbl_803577F0 + arg1 * 0x5C + 4) = arg0;

@@ -936,7 +936,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
 extern long loadModeResourcesThunk(long);
 extern long unloadModeResources(void);
 extern long getGameMode(void);
-extern long fn_8001683C(long, long);
+extern long setupPlayerDriver(long, long);
 extern long fn_80016A44(long);
 extern long recordContestResult(long, long, void *, long, long, float);
 extern long getContestSlotCount(void);
@@ -951,7 +951,7 @@ void recordSeedContestResults(void) {
             unloadModeResources();
         loadModeResourcesThunk(0x130);
     }
-    fn_8001683C(0, 0);
+    setupPlayerDriver(0, 0);
     row = 0;
     while (row < 3) {
         col = 0;

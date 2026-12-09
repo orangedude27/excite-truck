@@ -181,9 +181,9 @@ void fn_80137C78(void) {
     fn_800167FC();
 }
 
-/* RealName: setupPlayerDriverPLACEHOLDER. Forwards to fn_8001683C with the driver id and player-slot index (passed through in this tail call), which installs that driver's record into the given base-table slot. */
+/* RealName: setupPlayerDriverPLACEHOLDER. Forwards to setupPlayerDriver with the driver id and player-slot index (passed through in this tail call), which installs that driver's record into the given base-table slot. */
 void fn_80137C7C(void) {
-    fn_8001683C();
+    setupPlayerDriver();
 }
 
 /* RealName: resetPlayerDriver. Tail-calls fn_80016A44 (-> fn_8001766C), passing `index`
