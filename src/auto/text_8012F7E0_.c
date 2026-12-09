@@ -6,7 +6,7 @@
  * base64CharValue builds the reverse table once and hands out the 6-bit value of
  * a character, 0xFF for one the alphabet does not hold. */
 extern unsigned char gBase64TableReady;          /* set until the table is built */
-extern unsigned char lbl_80422F40[];        /* character -> 6-bit value */
+extern unsigned char gBase64DecodeTable[];        /* character -> 6-bit value */
 extern signed char lbl_8032AFE0[];          /* the alphabet itself */
 extern int memset(void *, int, unsigned int);
 /* base64CharValue: the 6-bit value of a base64 character, building the reverse of
@@ -17,12 +17,12 @@ unsigned char base64CharValue(signed char arg0) {
     int i;
     if (read_flag(&gBase64TableReady) != 0) {
         gBase64TableReady = 0;
-        memset(lbl_80422F40, 0xFF, 0x100);
+        memset(gBase64DecodeTable, 0xFF, 0x100);
         for (i = 0; i < 64; i++) {
-            lbl_80422F40[lbl_8032AFE0[i]] = i;
+            gBase64DecodeTable[lbl_8032AFE0[i]] = i;
         }
     }
-    return lbl_80422F40[arg0];
+    return gBase64DecodeTable[arg0];
 }
 
 /* Decodes one block of four base64 characters into the 24 bits they hold, six
