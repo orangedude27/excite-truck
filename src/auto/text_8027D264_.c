@@ -536,7 +536,7 @@ void updateCareerResults(void) {
     weight = 0;
     j = 0;
     do {
-        fn_8027BCC8(j, &outB, &outWeight);
+        sumPlayerGroupLoadedResourceSizes(j, &outB, &outWeight);
         j++;
         total += outB;
         weight += outWeight;

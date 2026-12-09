@@ -814,7 +814,7 @@ void sumPlayerGroupFullResourceSizes(long root, long outSum, long outTotal) {
     sumPlayerGroupResourceSizes(root, outSum, outTotal, 0);
 }
 
-void fn_8027BCC8(long root, long outSum, long outTotal) {
+void sumPlayerGroupLoadedResourceSizes(long root, long outSum, long outTotal) {
     /* As sumPlayerGroupFullResourceSizes, but counting each item only up to the size its loaded resource
      * actually has (sumPlayerGroupResourceSizes's clamp flag), so unloaded parts are not charged. */
     sumPlayerGroupResourceSizes(root, outSum, outTotal, 1);
