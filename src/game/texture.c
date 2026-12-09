@@ -1509,7 +1509,7 @@ void startTextureRequestRead(void *mgr, void *request) {
 
 extern char lbl_8034BA34[];
 extern char lbl_8034BA70[];
-int fn_802D9154(void);
+int drAllocHandleTexSlot(void);
 void prepareTextureRequest(int **listHead, int *record, int texId) {
     int entryOffset = texId * 0x4C;
     char nameBuf[0x20];
@@ -1520,7 +1520,7 @@ void prepareTextureRequest(int **listHead, int *record, int texId) {
        load/version errors, then link the record into the list. */
     record[0] = openResourceStream((char *)buildTextureArchiveName(nameBuf, 0x20, (int)((char *)gTextureSlotTable + entryOffset + 4)), 0x54455820, &version);
     record[1] = texId;
-    record[3] = fn_802D9154();
+    record[3] = drAllocHandleTexSlot();
     if (record[0] == 0)
         Abend_Panic(lbl_8034BA34, nameBuf);
     if ((unsigned int)version != 0xF)

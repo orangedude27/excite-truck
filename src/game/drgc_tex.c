@@ -996,7 +996,7 @@ extern void gxDrawSyncAlarm(void);
 }
 
 /* Reserve a drgc texture slot for the "handle" texture (name used in the out-of-textures message). */
-void fn_802D9154(void) {
+void drAllocHandleTexSlot(void) {
     drAllocTexSlot(lbl_8055D118);
 }
 
