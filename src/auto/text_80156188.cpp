@@ -156,7 +156,7 @@ s32 fn_8015621C(void) {
 #pragma dont_inline on
 /* Format the track data file path ("%strack.ild") for the current line base
  * name into the output buffer and return the buffer. */
-s32 fn_80156248(void *outBuffer, s32 bufferSize) {
+s32 formatTrackDataPath(void *outBuffer, s32 bufferSize) {
     struct Obj {
         virtual void v0();
         virtual void v1();
@@ -223,7 +223,7 @@ done:
 #pragma dont_inline off
 #pragma pop
 extern s32 formatGhostcarResPath(void*, s32, s32, s32);
-extern s32 fn_80156248(void*, s32);
+extern s32 formatTrackDataPath(void*, s32);
 extern s32 loadIdealLineResource(void*);
 extern void Abend_Log(const char*, ...);
 extern s32 recomputeLineLayoutIfChanged(s32, s32);
@@ -253,7 +253,7 @@ s32 loadRacingLineRes(s32 nameArg, void *provider) {
     }
     if (resource == 0) {
         Abend_Log(sCenterlineFallbackMsg, path);
-        resource = loadIdealLineResource((void *)fn_80156248(path, 0x40));
+        resource = loadIdealLineResource((void *)formatTrackDataPath(path, 0x40));
     } else {
         s32 value = ((Obj *)provider)->get(0);
         recomputeLineLayoutIfChanged(resource, value);
@@ -330,7 +330,7 @@ extern "C" void fn_801564B0(void) {
     helper = operatorNew(8, (const char *)&lbl_80559FD0);
     if (helper != 0) {
         *(void **)helper = lbl_8032E46C;
-        s32 helperId = loadIdealLineResource((void *)fn_80156248(path, 0x40));
+        s32 helperId = loadIdealLineResource((void *)formatTrackDataPath(path, 0x40));
         *(s32 *)((u8 *)helper + 4) = helperId;
         if (helperId == 0)
             Abend_Panic((const char *)base + 0xBC, path);
