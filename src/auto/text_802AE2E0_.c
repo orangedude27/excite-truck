@@ -66,7 +66,7 @@ extern "C" void fn_802AE328(void);
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
 #pragma dont_inline on
-extern "C" int fn_802AE414(void *arg) {
+extern "C" int findParamObject(void *arg) {
     /* Find the first registered handler that accepts arg and return its result, initializing the list if needed. */
     class Handler {
     public:

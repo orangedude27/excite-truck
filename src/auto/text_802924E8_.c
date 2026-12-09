@@ -317,7 +317,7 @@ void createChunk(int chunkType, int chunkData, int initArg0, int initArg1) {
 #pragma cplusplus on
 extern "C" int chunkCacheFind(void *, const char *, int *, int);
 extern "C" int chunkTypeFromName(const char *);
-extern "C" void *fn_802AE414(void *);
+extern "C" void *findParamObject(void *);
 extern "C" void chunkCacheInsert(void *, void *, const char *);
 extern char KEY_TYPE;
 #pragma push
@@ -347,7 +347,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
         return (int)entry->system;
     }
     /* Not cached: resolve the table by name (panics if missing), then build. */
-    ResourceTable *resource = (ResourceTable *)fn_802AE414((void *)name);
+    ResourceTable *resource = (ResourceTable *)findParamObject((void *)name);
     if (resource == 0) {
         Abend_Panic(keys + 0x50, name); /* "chunk: could not find table %s" */
     }

@@ -33,7 +33,7 @@ void fn_801E1874(void) {
     lbl_8055EA22 = 0;
 }
 #pragma scheduling on
-extern void *fn_802AE414(const char *);
+extern void *findParamObject(const char *);
 extern int stricmp(const char *, const char *);
 extern unsigned char lbl_8055AE60, lbl_8055AE68, lbl_8055AE6C, lbl_8055AE74, lbl_8055AE7C, lbl_8055AE84, lbl_8055AE8C, lbl_8055AE94, lbl_8055AE9C, lbl_8055AEA8;
 extern unsigned char lbl_80339860[], lbl_8033986C[];
@@ -135,8 +135,8 @@ typedef struct WeatherSound {
  };
  ParamObject *weather; ParamGroup *fog; char *precip; int r,g,b, clamped, scaled;
  fn_801E1874();
- if (fn_802AE414((const char *)&KEY_WEATHER) != 0) {
-  weather=(ParamObject *)fn_802AE414((const char *)&KEY_WEATHER);
+ if (findParamObject((const char *)&KEY_WEATHER) != 0) {
+  weather=(ParamObject *)findParamObject((const char *)&KEY_WEATHER);
   fog=weather->child((const char *)&KEY_FOG);
   precip=weather->text((const char *)&KEY_PRECIP,(const char *)&VAL_PRECIP_NONE);
   if(stricmp(precip,(const char *)&VAL_PRECIP_RAIN)==0) ((WeatherState *)gWeatherState)->precipType=PRECIP_RAIN;

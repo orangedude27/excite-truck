@@ -263,7 +263,7 @@ extern "C" void loadWaterConfig(void) {
     extern int lbl_8055CAAC;      /* "period" */
     extern int fn_8012C33C(void *);
     extern int mrModelCreateFromPath(void *, int, int);
-    extern void **fn_802AE414(void *);
+    extern void **findParamObject(void *);
     extern void fn_802C8230(float), fn_802C8234(float);
     struct WaterInterface {
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
@@ -282,7 +282,7 @@ extern "C" void loadWaterConfig(void) {
     void *obj;
     if (fn_8012C33C(resourcePath)) result = mrModelCreateFromPath(resourcePath, 0, 0); else result = -1;
     waterModelHandle = result;
-    obj = fn_802AE414(ifaceName);
+    obj = findParamObject(ifaceName);
     if (obj) {
         period = ((WaterInterface *)obj)->get(&lbl_8055CAAC);
         amplitude = ((WaterInterface *)obj)->get(base + 0x18);   /* "amplitude" */
@@ -511,7 +511,7 @@ extern unsigned char lbl_8034968C[], lbl_80349698[];
 #pragma cplusplus on
 #pragma small_data off
 extern "C" void fn_8029CBA0(void) {
-    extern void **fn_802AE414(void *);
+    extern void **findParamObject(void *);
     struct Dummy {
         virtual void pad0(); virtual void pad1(); virtual void pad2(); virtual void pad3();
         virtual int *get(void *, int *);
@@ -523,7 +523,7 @@ extern "C" void fn_8029CBA0(void) {
     register float var_f31 = 0.75f;
     int *var_r31 = (int *)&lbl_8034968C;
     Dummy *obj;
-    obj = (Dummy *)fn_802AE414(&lbl_8055CAC8);
+    obj = (Dummy *)findParamObject(&lbl_8055CAC8);
     if (obj != 0) {
         var_r31 = obj->get((void *)&lbl_80349698, var_r31);
         var_f31 = obj->get2(&lbl_8055CAD0, var_f31);

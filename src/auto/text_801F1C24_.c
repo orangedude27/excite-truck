@@ -1800,7 +1800,7 @@ void fn_801F4374(void) {
 
 }
 
-extern void *fn_802AE414(void *);
+extern void *findParamObject(void *);
 extern int lbl_8033AAA8, lbl_8033AA60, lbl_8055B150, lbl_8055B148;
 #pragma small_data off
 extern int lbl_8033AAA8, lbl_8033AA60;
@@ -1862,7 +1862,7 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4
     *(int *)((char *)arg2 + 8) = arg3;
     *(float *)((char *)arg2 + 0xC) = f;
     *(float *)((char *)arg2 + 0x10) = f;
-    item = fn_802AE414(path);
+    item = findParamObject(path);
     if (item) {
         *(float *)((char *)arg2 + 0xC) = ((Dummy *)item)->get((int)&lbl_8055B150);
         *(float *)((char *)arg2 + 0x10) = ((Dummy *)item)->get((int)&lbl_8055B148);

@@ -82,7 +82,7 @@ extern float lbl_80564490;
 extern char lbl_80349158[];
 extern int lbl_8055C938;
 extern int gSunQueryKey;
-extern void *fn_802AE414(int *);
+extern void *findParamObject(int *);
 extern int RegisterTextureByName(int *, int);
 extern int fn_802D39A4(float);
 extern float randFloatInRange(int, float, float);
@@ -184,7 +184,7 @@ void setupSunFlare(void) {
     struct QueryObject_80291A1C *sunQuery;
     int *flare;
     float radius = 300.0f;
-    sunQuery = (struct QueryObject_80291A1C *)fn_802AE414(&querySun);
+    sunQuery = (struct QueryObject_80291A1C *)findParamObject(&querySun);
     if (sunQuery != 0) {
         radius = sunQuery->getFloat(&keyRadius, lbl_805644A0);
     }

@@ -491,7 +491,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     extern char chunkParamName, textureParamName, lbl_8055C8B8;
     extern f32 kScalarTwoPointFive;
     extern void boundedSprintf(void *, s32, void *, ...);
-    extern void *fn_802AE414(void *);
+    extern void *findParamObject(void *);
     extern void *createChunk(s32, void *, s32, s32);
     extern void registerCarCallback(void (*)(void));
     extern void fn_8028ADF4(void *, s32);
@@ -503,7 +503,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     do {
         void *terrainObj;
         boundedSprintf(nameBuffer, 0x20, terrainData + 0x38, i);
-        terrainObj = fn_802AE414(nameBuffer);
+        terrainObj = findParamObject(nameBuffer);
         if (terrainObj != 0) {
             terrainObj = ((TerrainChunkQuery *)terrainObj)->v21(&chunkParamName);
         }

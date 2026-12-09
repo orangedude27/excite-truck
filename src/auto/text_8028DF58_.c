@@ -386,7 +386,7 @@ extern "C" int partmanAllocTag;
 extern "C" int textureResourceName;
 extern "C" int findCacheEntryByName(void *, int, int *);
 extern "C" int clearEffectArgs(void *);
-extern "C" void *fn_802AE414(const char *);
+extern "C" void *findParamObject(const char *);
 extern "C" void fn_8028E654(void *, void *);
 extern "C" int Abend_Panic(const char *, ...);
 extern "C" int operatorNew(int, void *);
@@ -397,7 +397,7 @@ extern "C" void noopPostCreateHook(int, int);
 extern "C" int loadParticleEmitter(const char *tableName) {
     /* Resolve a particle table name to its emitter.  A cache hit bumps the entry's
      * refcount and returns the cached emitter; a miss resolves the table resource
-     * (fn_802AE414), parses it into 0x8C bytes of effect args, builds a new 0xB0-byte
+     * (findParamObject), parses it into 0x8C bytes of effect args, builds a new 0xB0-byte
      * "partman" emitter from them, then caches it by name and files it in the main
      * emitter list. */
     class TableObject {
@@ -417,7 +417,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
     }
     int effectArgs[35];
     clearEffectArgs(effectArgs);
-    table = (TableObject *)fn_802AE414(tableName);
+    table = (TableObject *)findParamObject(tableName);
     if (table == 0) {
         Abend_Panic(particleTableNotFound, tableName);
     }
@@ -1082,7 +1082,13 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
   d = (bits.f = ((float) fn_8002EFB4(angle, 6.283185307179586)) - lbl_80564430);
   if (!(bits.u & 0x80000000))
   {
-    x = lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424));
+    if (1)
+    {
+      if (1)
+      {
+      }
+      x = lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424));
+    }
   }
   else
   {

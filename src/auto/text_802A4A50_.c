@@ -98,7 +98,7 @@ void fn_802A53B0(void *, s32);
 s32 registerCarCallback(void *);
 s32 collectMistChildItems(void);
 s32 RegisterTextureByName(void *, s32);
-void *fn_802AE414(void *);
+void *findParamObject(void *);
 s32 mrModelCreateFromPath(void *, s32, s32);
 s32 fn_800216F4(void);
 f32 readFrameTime(void);
@@ -210,7 +210,7 @@ extern "C" void fn_802A4ADC(void) {
     lbl_8055F89C = RegisterTextureByName((char *)stringBase + 0x28, 0);
     {
         s32 modelPath = (s32)((char *)stringBase + 0x38);
-        struct Dummy *weatherManager = (struct Dummy *)fn_802AE414(&lbl_8055CBC8);
+        struct Dummy *weatherManager = (struct Dummy *)findParamObject(&lbl_8055CBC8);
         if (weatherManager != 0) modelPath = weatherManager->f4((void *)((char *)stringBase + 0x48), (void *)modelPath);
         lbl_8055F898 = mrModelCreateFromPath((void *)modelPath, 0, 0);
     }

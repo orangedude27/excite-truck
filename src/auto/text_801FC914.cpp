@@ -1358,7 +1358,7 @@ extern "C" void fn_801FE7E8(void *spawners) {
 extern const char sPoolKey[5];
 extern const char sStartKey[6];
 extern const char sFinishKey[7];
-extern "C" void* fn_802AE414(int);
+extern "C" void* findParamObject(int);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 #pragma use_lmw_stmw off
 extern "C" int fillPathSpawnEntry(void *spawners, void *entry) {
@@ -1390,7 +1390,7 @@ extern "C" int fillPathSpawnEntry(void *spawners, void *entry) {
     const char *base = sLinearPathTMHName; /* property names follow this name string in .data */
     const char *initPropName = base + 0xA0;  /* "init" */
     const char *loopPropName = base + 0xB0;  /* "loop" */
-    Obj *obj = (Obj *)fn_802AE414(*(int *)entry);
+    Obj *obj = (Obj *)findParamObject(*(int *)entry);
     if (obj == 0) {
         Abend_Panic(base + 0xC8); /* "path: hermite paths must have an entry in some trkef file" */
     }

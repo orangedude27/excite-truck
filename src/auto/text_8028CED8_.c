@@ -142,7 +142,7 @@ extern char sSkidTerrainSlots[];
 extern char lbl_80348CA0[];
 extern int lbl_8055C8D0;
 extern "C" int boundedSprintf(void *, int, const void *, ...);
-extern "C" void *fn_802AE414(void *);
+extern "C" void *findParamObject(void *);
 extern void fn_8028D084(void *, void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -173,7 +173,7 @@ int prepareSkidSystemData(void) {
     noSkid = -1;
     for (; terrainIndex < 8; terrainIndex++) {
         boundedSprintf(terrainName, 0x20, lbl_80348CA0 /* "terrain_%d" */, terrainIndex);
-        obj = fn_802AE414(terrainName);
+        obj = findParamObject(terrainName);
         if (obj != 0) {
             obj = ((TerrainObject *)obj)->get(&lbl_8055C8D0 /* "skid" */);
         }

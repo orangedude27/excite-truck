@@ -60,7 +60,7 @@ extern int stricmp(const char *, const char *);
 extern void fn_8012F9E8(void *, void *, void *);
 extern void fn_801F7160(void *);
 extern void fn_801F7220(void *);
-extern void *fn_802AE414(void);
+extern void *findParamObject(void);
 extern void Abend_Panic(const char *, ...);
 extern void addManualFabric(void *, void *, void *);
 extern char lbl_8033AE54[], lbl_8033AE78[];
@@ -127,9 +127,9 @@ void drawClothEntries(void) {
 
 #pragma scheduling invalid_target
 void fn_801F4DD4(void *arg0, void *arg1) {
-    /* Register the current mesh table (fn_802AE414) into lbl_8055EC18 via addManualFabric; log if missing. */
+    /* Register the current mesh table (findParamObject) into lbl_8055EC18 via addManualFabric; log if missing. */
     void *temp_r3;
-    temp_r3 = fn_802AE414();
+    temp_r3 = findParamObject();
     if (temp_r3 == 0) {
         Abend_Panic(lbl_8033ACE8, arg0);
     }
@@ -1812,7 +1812,7 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
     void **allocated;
     register void * volatile copy4;
 
-    temp_r30 = ((void *(*)(void *))fn_802AE414)(arg1);
+    temp_r30 = ((void *(*)(void *))findParamObject)(arg1);
     if (temp_r30 == 0) {
         Abend_Panic(data + 0x80, arg1);
     }
