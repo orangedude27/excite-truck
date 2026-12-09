@@ -1252,8 +1252,14 @@ void fn_80194AF4(void *unused, float *out, float *a, float *b, float t) {
 #pragma scheduling on
 extern double fn_8002EFB4(float, float);
 extern float lbl_80562140, lbl_80562144, lbl_8056215C, lbl_805621A4, lbl_805621D0, lbl_805621D4;
+#pragma scheduling on
 #pragma processor 750
-/* Smooth ping-pong interpolation from start to end over a period at the given phase. */
+/* Smooth ping-pong interpolation from start to end: fmod wraps phase into one period,
+ * then folding it back at period * 0.5 (lbl_8056215C) makes the value oscillate
+ * start -> end -> start. The 0..1 ratio is eased with the cubic -2r^3 + 3r^2
+ * (lbl_805621D0 = -2, lbl_805621D4 = 3; the polynomial arm reuses `phase` as its
+ * second term to keep one float register pair) and clamped to lbl_805621A4 (-1) /
+ * lbl_80562140 (1) outside [0, 1], then blended as start + eased * (end - start). */
 float smoothPingPongInterp(float start, float end, float period, float phase) {
     float ratio;
     float eased;
@@ -1283,7 +1289,6 @@ float smoothPingPongInterp(float start, float end, float period, float phase) {
     }
     return start + eased * (end - start);
 }
-
 extern float fn_80134C1C(void);
 extern int fn_801769A8(void);
 extern float fn_801B3064(void);
