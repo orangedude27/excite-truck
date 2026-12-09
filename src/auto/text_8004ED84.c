@@ -11,7 +11,7 @@ extern void initializeVI(void);
 extern void __OSUnmaskInterrupts(int);
 extern void VISetBlack(int);
 extern void VIFlush(void);
-extern void fn_800591AC(int);
+extern void viSetPreRetraceCallback(int);
 extern void AIRegisterDMACallback_800591F0(void *);
 extern void OSEnableInterrupts(void);
 extern int fn_8005AC08(void);
@@ -261,7 +261,7 @@ void OSFatal(GXColor textColor, GXColor bgColor, const char *msg) {
     __OSUnmaskInterrupts(0x80);
     VISetBlack(1);
     VIFlush();
-    fn_800591AC(0);
+    viSetPreRetraceCallback(0);
     AIRegisterDMACallback_800591F0(0);
     OSEnableInterrupts();
     retraceCount = fn_8005AC08();

@@ -21882,7 +21882,7 @@ done:
     return;
 }
 #pragma pop
-extern "C" void fn_800591AC(s32);
+extern "C" void viSetPreRetraceCallback(s32);
 extern "C" void AIRegisterDMACallback_800591F0(void *);
 extern "C" s32 fn_800D3634(s32);
 extern "C" void Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(void *, const char *, ...);
@@ -21891,7 +21891,7 @@ extern "C" void PPCHalt(void);
 extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list vlist) {
     const char *strings = lbl_8031E9D0;
     OSDisableInterrupts();
-    fn_800591AC(0);
+    viSetPreRetraceCallback(0);
     AIRegisterDMACallback_800591F0(0);
     if (lbl_8055DDBC != 0) {
         fn_800D3634(0);

@@ -700,7 +700,7 @@ void fn_802CF600(void) {
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
     extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
-    extern void fn_800591AC(int), addBgCallback(void (*)(void), void *);
+    extern void viSetPreRetraceCallback(int), addBgCallback(void (*)(void), void *);
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
     extern void fn_802E30C8(const char *, ...);
@@ -748,7 +748,7 @@ void fn_802CF600(void) {
     fn_802CF5A8();
     fn_802DACD4();
     fn_802D9C18();
-    fn_800591AC((int)fn_802CF10C);
+    viSetPreRetraceCallback((int)fn_802CF10C);
     fn_80127468();
     fn_802DA2F4();
     fn_802CFF5C((void *)0x17);
@@ -1001,7 +1001,7 @@ void fn_802CF850(void) {
 void gxShutdown(void) {
     extern void monitorDvdDriveAndPower(void);
     extern void removeBgCallback(void (*)(void));
-    extern void fn_800591AC(int);
+    extern void viSetPreRetraceCallback(int);
     extern void Abend_Log(const char *, ...);
     extern void freeCachedBlurTexture(void);
     extern void ZQueryPool_AssertAllReleased(void);
@@ -1016,7 +1016,7 @@ void gxShutdown(void) {
     extern char sGxDynamicDataUsedMsg[];
     removeBgCallback(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
     unregisterAIDmaCallback();                     /* AIRegisterDMACallback(0) */
-    fn_800591AC(0);                    /* VISetPreRetraceCallback(0) */
+    viSetPreRetraceCallback(0);                    /* VISetPreRetraceCallback(0) */
     Abend_Log(sGxDynamicDataUsedMsg, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
     freeCachedBlurTexture();                     /* free the cached texture object */
     ZQueryPool_AssertAllReleased();                     /* report visibility tests still in use */
