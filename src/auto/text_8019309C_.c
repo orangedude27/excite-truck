@@ -343,7 +343,7 @@ int truckDirectionOverlap(void *first, void *second) {
     /* Returns nonzero if the objects' directions are not nearly parallel and their positions overlap along those directions. */
     extern float PSVECDotProduct(const void *, const void *);
     extern float lbl_8056215C;
-    struct S93524 *objA = first, *objB = second;
+    struct TruckPose *objA = first, *objB = second;
     int result = 0;
     float deltaPos[3];
     float dirDot;
