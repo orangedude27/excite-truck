@@ -68,6 +68,9 @@ s32 VFiPFCODE_CP932_OEM2Unicode(const s8* cp932_src, u16* uc_dst) {
     return VFiPFCODE_Combine_Width(2, 2);
 }
 
+/* Convert a Unicode code point (read little-endian from *uc_src) to CP932 OEM
+ * bytes in cp932_dst; returns the combined character widths, writing '_' when the
+ * code point has no CP932 mapping. */
 s32 VFiPFCODE_CP932_Unicode2OEM(const u16* uc_src, s8* cp932_dst) {
     s32 i;
     s32 j;
