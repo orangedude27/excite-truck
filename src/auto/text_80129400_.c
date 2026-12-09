@@ -145,52 +145,52 @@ void updateAutoRepeat(void *state) {
 
 extern void updateAnalogStickDirections(void *, s32, void *);
 #pragma use_lmw_stmw off
-void updatePadState(void *arg0, s32 arg1, void *arg2)
+void updatePadState(void *state, s32 controllerIndex, void *config)
 {
-  u16 type;
-  u8 value;
-  s32 active;
-  s32 offset;
-  s32 *entries;
-  s32 i;
-  u8 *params;
-  u8 *dst;
-  dst = (u8 *) arg0;
-  params = (u8 *) arg2;
-  active = 0;
-  if (((params[2] == 0) || (((s32) gActiveController) == (-1))) || (((s32) gActiveController) == arg1))
+  u16 actionId;
+  u8 pressed;
+  s32 isActive;
+  s32 fieldOffset;
+  s32 *fieldOffsets;
+  s32 fieldIndex;
+  u8 *actionIds;
+  u8 *pad;
+  pad = (u8 *) state;
+  actionIds = (u8 *) config;
+  isActive = 0;
+  if (((actionIds[2] == 0) || (((s32) gActiveController) == (-1))) || (((s32) gActiveController) == controllerIndex))
   {
-    active = 1;
+    isActive = 1;
   }
-  ((u8 *) arg0)[8] = 0;
-  if (active)
+  pad[8] = 0;
+  if (isActive)
   {
-    updateAnalogStickDirections(dst, arg1, params);
+    updateAnalogStickDirections(pad, controllerIndex, actionIds);
   }
-  entries = (s32 *) gPadFieldOffsets;
-  i = 0;
+  fieldOffsets = (s32 *) gPadFieldOffsets;
+  fieldIndex = 0;
   do
   {
-    offset = *entries;
-    if (((offset >= 0) && ((type = *((u16 *) (params + 4))) != 0)) && (active != 0))
+    fieldOffset = *fieldOffsets;
+    if (((fieldOffset >= 0) && ((actionId = *((u16 *) (actionIds + 4))) != 0)) && (isActive != 0))
     {
-      value = dst[offset + 0x3C];
-      if (value != 0)
+      pressed = pad[fieldOffset + 0x3C];
+      if (pressed != 0)
       {
-        dst[8] = 1;
-        if (dst[i + 9] == 0)
+        pad[8] = 1;
+        if (pad[fieldIndex + 9] == 0)
         {
-          ((void (*)(s32, s32)) recordInputAction)(type, arg1);
+          ((void (*)(s32, s32)) recordInputAction)(actionId, controllerIndex);
         }
       }
-      dst[i + 9] = value;
+      pad[fieldIndex + 9] = pressed;
     }
-    i++;
-    entries++;
-    params += 2;
+    fieldIndex++;
+    fieldOffsets++;
+    actionIds += 2;
   }
-  while (i < 0xE);
-  ((void (*)(void *)) updateAutoRepeat)((u8 *) arg0);
+  while (fieldIndex < 0xE);
+  ((void (*)(void *)) updateAutoRepeat)((u8 *) state);
 }
 /* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
  * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
