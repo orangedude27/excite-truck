@@ -785,7 +785,7 @@ void fn_80130FCC(char *dst, int size, int value) {
 }
 #pragma scheduling on
 extern int sOrdinalMessageKeys[];
-extern char lbl_8032B300[];
+extern char sOrdinalTenthKey[];
 #pragma scheduling invalid_target
 int getOrdinalText(int arg0) {
     int ordinalTable[10];
@@ -807,7 +807,7 @@ int getOrdinalText(int arg0) {
     ordinalTable[9] = *entry++;
     tens = arg0 / 10;
     if (tens == 1) {
-        getLocalizedText(lbl_8032B300);
+        getLocalizedText(sOrdinalTenthKey);
     } else {
         ones = arg0 % 10;
         getLocalizedText((void *)ordinalTable[ones]);
