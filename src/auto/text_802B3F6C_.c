@@ -570,7 +570,7 @@ __declspec(section ".sdata") extern int lbl_8055F9D0[];
 /* Frees everything the skagbag tables hold: first the cell objects of each of
  * the 128 lookup tables of lbl_804BE248, then every record block of the skag
  * list at lbl_8055F9D0 and the list itself. */
-void fn_802B4BDC(void) {
+void freeSkagbagTables(void) {
     SkagBlock_802B4BDC *block;
     int zero;
     int offset;

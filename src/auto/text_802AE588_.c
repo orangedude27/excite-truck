@@ -155,7 +155,7 @@ extern void fn_802C217C(void);
 extern void destroyMaterialRegistry(void);
 extern void fn_802C2874(void);
 extern void clearEntryList(void);
-extern void fn_802B4BDC(void);
+extern void freeSkagbagTables(void);
 extern void fn_802BBCC4(void);
 extern void fn_802BE840(void);
 extern void fn_802C10B8(void);
@@ -353,7 +353,7 @@ void fn_802AE9D0(void) {
     destroyMaterialRegistry();
     fn_802C2874();
     clearEntryList();
-    fn_802B4BDC();
+    freeSkagbagTables();
     fn_802BBCC4();
     fn_802BE840();
     ((void (*)(void))fn_802AE644)();
