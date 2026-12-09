@@ -2933,7 +2933,7 @@ extern "C" f32 lbl_805617C0;
 #pragma push
 #pragma processor 750
 /* Updates a per-slot timer/value pair for arg1, tracking the max value while the source object remains valid. */
-extern "C" void fn_8015B788(void* arg0, s32 arg1, f32 farg0) {
+extern "C" void updateBonusSlotValue(void* arg0, s32 arg1, f32 farg0) {
     void* obj = getRegisteredObject(arg1);
     BOOL invalid;
 
