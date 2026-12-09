@@ -587,7 +587,7 @@ extern "C" u32 lbl_802F4108[];
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_8055DD28; }
 extern "C" s32 lbl_8055DD30;
 extern "C" s32 pfkGetSemaphore(s32);
-extern "C" s32 fn_800B8048(s32);
+extern "C" s32 pfkReleaseSemaphore(s32);
 extern "C" s32 prfile2ReadBlocks(s32, s32, s32, s32, s32 *, s32);
 struct FatCopyA { s32 w[4]; };
 struct FatCopyB { s32 w[3]; };
@@ -1481,7 +1481,7 @@ extern "C" s32 fn_800A62A8(void *operation) {
         target = *(void **)((u8 *)operation + 4);
         status = ((s32 (*)(void *, void *))(*(u32 **)target))(operation, target);
 
-        if (fn_800B8048(*(s32 *)((u8 *)operation + 0x14)) != 0) return 0x14;
+        if (pfkReleaseSemaphore(*(s32 *)((u8 *)operation + 0x14)) != 0) return 0x14;
         if (status != 0) {
             fn_800A71D0((void *)*(s32 *)((u8 *)operation + 0x2C), status);
             return 0x15;
@@ -1504,14 +1504,14 @@ extern "C" s32 fn_800A62A8(void *operation) {
 
         result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)*(void **)((u8 *)operation + 4) + 8)))(operation, *(void **)((u8 *)operation + 4));
         if (result != 0) {
-            if (fn_800B8048(*(s32 *)((u8 *)operation + 0x14)) != 0)
+            if (pfkReleaseSemaphore(*(s32 *)((u8 *)operation + 0x14)) != 0)
                 return 0x14;
             fn_800A71D0(*(void **)((u8 *)operation + 0x2C), result);
             return 0x15;
         }
 
         result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)*(void **)((u8 *)operation + 4) + 0x1C)))(operation, (u8 *)operation + 0x18);
-        if (fn_800B8048(*(s32 *)((u8 *)operation + 0x14)) != 0)
+        if (pfkReleaseSemaphore(*(s32 *)((u8 *)operation + 0x14)) != 0)
             return 0x14;
         if (result != 0) {
             fn_800A71D0(*(void **)((u8 *)operation + 0x2C), result);
@@ -1542,10 +1542,10 @@ extern "C" void fn_800A71D0(void *, s32);
 #define VF_DEV_REQUEST(o)   (*(void **)((u8 *)(o) + 0x2C)) /* request being served */
 #define VF_OP_NO_SEMAPHORE  0x14 /* the object has no semaphore to lock */
 #define VF_OP_ERROR         0x15 /* the operation failed; the request holds the error */
-/* pfkGetSemaphore/fn_800B8048 are OSWaitSemaphore/OSSignalSemaphore with a check that the
+/* pfkGetSemaphore/pfkReleaseSemaphore are OSWaitSemaphore/OSSignalSemaphore with a check that the
  * handle was set up, and answer -2 when it was not. */
 #define VFSemaphoreWait(h)   pfkGetSemaphore(h)
-#define VFSemaphoreSignal(h) fn_800B8048(h)
+#define VFSemaphoreSignal(h) pfkReleaseSemaphore(h)
 
 #pragma dont_inline on
 /* Run operation slot 0x10 of the device this one drives: take its semaphore, call the
@@ -1589,7 +1589,7 @@ extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 buffer, s32 sector,
         return 0x14;
     callback = *(s32 (**)(void *, s32, s32, s32, s32 *))((u8 *)*(void **)((u8 *)device + 4) + 0x14);
     result = callback(device, buffer, block, blockCount, ioCount);
-    if (fn_800B8048(*(s32 *)((u8 *)device + 0x14)) != 0)
+    if (pfkReleaseSemaphore(*(s32 *)((u8 *)device + 0x14)) != 0)
         return 0x14;
     convert_back = (s32 (*)(void *, s32, s32, s32, s32 *, s32 *))VFipdm_disk_convert_block_into_sector;
     convert_back(device, block, *ioCount, sectorSize, &outSector, ioCount);
@@ -1645,7 +1645,7 @@ extern "C" s32 fn_800A6728(void *arg0, s32 arg1) {
         if (pfkGetSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
         obj = *(void **)((u8 *)arg0 + 4);
         result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)obj + 0xC)))(arg0, obj);
-        if (fn_800B8048(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
+        if (pfkReleaseSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
         if (result != 0) {
             fn_800A71D0(*(void **)((u8 *)arg0 + 0x2C), result);
             result = 0x15;
@@ -1664,7 +1664,7 @@ extern "C" s32 fn_800A6808(void *arg0) {
         if (pfkGetSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
         device = *(void **)((u8 *)arg0 + 4);
         result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)device + 4)))(arg0, device);
-        if (fn_800B8048(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
+        if (pfkReleaseSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
         if (result != 0) {
             fn_800A71D0((void *)*(s32 *)((u8 *)arg0 + 0x2C), result);
             return 0x15;
@@ -12458,7 +12458,7 @@ extern "C" s32 vfLockAcquire(void *lock) {
 /* Release a recursive volume lock: drop the recursion count and, on the last
  * release, clear the owner thread and signal the lock's semaphore. */
 extern "C" void vfLockRelease(void *lock) {
-    extern s32 fn_800B8048(s32);
+    extern s32 pfkReleaseSemaphore(s32);
     if (--*(s32 *)((u8 *)lock + PF_LOCK_COUNT_OFFSET) == 0) {
         *(s32 *)((u8 *)lock + PF_LOCK_OWNER_OFFSET) = 0;
         VFSemaphoreSignal(*(s32 *)((u8 *)lock + PF_LOCK_SEM_OFFSET));
@@ -12475,7 +12475,7 @@ extern "C" FN786C_RET fn_800B786C(void *file) {
     /* On write completion, release the stream's prfile2 semaphore; when the stream
        has no queued write bytes or pending work left, delete the semaphore, clear
        its handle and decrement the global semaphore count. */
-    fn_800B8048(*(int *)(VF_HANDLE_STREAM(file) + 0x288));
+    pfkReleaseSemaphore(*(int *)(VF_HANDLE_STREAM(file) + 0x288));
     if (VF_STREAM_WRITE_BYTES(VF_HANDLE_STREAM(file)) == 0 &&
         *(int *)(VF_HANDLE_STREAM(file) + 0x280) == 0 && (int)lbl_8055DD10 != 0) {
         fn_800B7FC4(*(int *)(VF_HANDLE_STREAM(file) + 0x288));
@@ -12770,7 +12770,7 @@ extern "C" const char lbl_8031B27C[];
 #pragma dont_inline
 /* RealName: unknown (rename_symbol unavailable). Signals a semaphore handle,
  * reporting an invalid-parameter error and returning -2 if the handle is null. */
-extern "C" s32 fn_800B8048(s32 arg0) {
+extern "C" s32 pfkReleaseSemaphore(s32 arg0) {
 #define s_invalidReleaseSemaphoreMsg lbl_8031B27C /* "prfile2:ERR pfk_release_semaphore() Invalid Param\n" */
     if (arg0 == 0) {
         OSReport(s_invalidReleaseSemaphoreMsg);
@@ -13290,7 +13290,7 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
     s32 lookupResult;
     pfkGetSemaphore(NandSemaphore);
     if (fileId == 0) {
-        fn_800B8048(NandSemaphore);
+        pfkReleaseSemaphore(NandSemaphore);
         return -0x14;
     }
     for (slotIndex = 0; slotIndex < SLOT_COUNT; slotIndex++) {
@@ -13299,13 +13299,13 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
     }
     lookupResult = slotIndex == SLOT_COUNT ? -0x16 : 0;
     if (lookupResult != 0) {
-        fn_800B8048(NandSemaphore);
+        pfkReleaseSemaphore(NandSemaphore);
         return -0x14;
     }
     *(s32 *)(entry + SLOT_FLAGS) |= SLOT_OPENING;
     result = fn_800B808C(fileId, entry, 1);
     *(s32 *)(entry + SLOT_FLAGS) &= 0xFFFFFFFB;
-    fn_800B8048(NandSemaphore);
+    pfkReleaseSemaphore(NandSemaphore);
     return result;
 
     #undef NandSlots
@@ -13322,19 +13322,19 @@ extern "C" s32 fn_800B8F20(s32 buffer, s32 path, s32 length, s32 offset, s32 *ou
     pfkGetSemaphore(lbl_8055DD30);
     *outBytes = 0;
     if (buffer == 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return -0x14;
     }
     if (path == 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return -0x14;
     }
     result = prfile2ReadBlocks(offset, path, length, 0x200, outBytes, buffer);
     if (result != 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return result;
     }
-    fn_800B8048(lbl_8055DD30);
+    pfkReleaseSemaphore(lbl_8055DD30);
     return 0;
 }
 #pragma dont_inline reset
@@ -13346,19 +13346,19 @@ extern "C" s32 fn_800B8FE4(s32 buffer, s32 path, s32 length, s32 offset, s32 *ou
     pfkGetSemaphore(lbl_8055DD30);
     *outBytes = 0;
     if (buffer == 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return -0x14;
     }
     if (path == 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return -0x14;
     }
     result = NandSlot_writeSectors(offset, path, length, 0x200, outBytes, buffer);
     if (result != 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return result;
     }
-    fn_800B8048(lbl_8055DD30);
+    pfkReleaseSemaphore(lbl_8055DD30);
     return 0;
 }
 
@@ -13479,7 +13479,7 @@ extern "C" s32 fn_800B92A8(s32 fileId) {
 
     pfkGetSemaphore(lbl_8055DD30);
     if (fileId == 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return -0x14;
     }
 
@@ -13492,7 +13492,7 @@ extern "C" s32 fn_800B92A8(s32 fileId) {
         }
     }
 
-    fn_800B8048(lbl_8055DD30);
+    pfkReleaseSemaphore(lbl_8055DD30);
     if (nandCloseResult != 0) {
         return -0x14;
     }
@@ -13510,7 +13510,7 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
 
     pfkGetSemaphore(lbl_8055DD30);
     if (arg0 == 0 || arg1 == 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return -0x14;
     }
     for (index = 0; index < 0x17; index++) {
@@ -13521,7 +13521,7 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
         }
     }
     if (index == 0x17 ? -0x16 : 0) {
-        fn_800B8048(lbl_8055DD30);
+        pfkReleaseSemaphore(lbl_8055DD30);
         return -0x14;
     }
     sectors = *(u32 *)(found + 0x54) >> 9;
@@ -13533,7 +13533,7 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
     *(u32 *)out = sectors;
     *(u16 *)(out + 8) = 0x200;
     *(u16 *)(out + 4) = (groups / 63) >> 9;
-    fn_800B8048(lbl_8055DD30);
+    pfkReleaseSemaphore(lbl_8055DD30);
     return 0;
 }
 
@@ -27834,7 +27834,7 @@ extern "C" f32 lbl_80560E3C;
   extern "C" s32 fn_80060C7C(void*);
   extern "C" s32 lbl_8055DD30;
   extern "C" s32 pfkGetSemaphore(s32);
-  extern "C" s32 fn_800B8048(s32);
+  extern "C" s32 pfkReleaseSemaphore(s32);
   extern "C" s32 prfile2ReadBlocks(s32, s32, s32, s32, s32 *, s32);
 extern "C" const char lbl_8031E764[];
 extern "C" const char lbl_8031E740[];
