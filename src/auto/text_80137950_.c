@@ -94,7 +94,7 @@ int getCurrentLeagueData(void) {
 #pragma scheduling on
 /* Set the currently selected AI driver league index (0 Dirt, 1 Modified,
    2 Truck, 3 Cup; -1 for none). */
-void fn_80137B0C(void* league) {
+void setSelectedLeague(void* league) {
     sSelectedLeague = league;
 }
 
@@ -128,7 +128,7 @@ void buildLeagueTables(void) {
         memset(*slot, 0, sizeof(League));
         // leagueNameForId: 0 Dirt, 1 Modified, 2 Truck, 3 Cup
         strcpy((char *)*slot + 8, leagueNameForId(league));
-        fn_80137B0C((void *)league);  // make it the current league
+        setSelectedLeague((void *)league);  // make it the current league
         getCurrentLeagueData();                // warns "league not set" if none
         sContextLeagueMap[0] = 4;          // 4 = no league for that context yet
         sContextLeagueMap[1] = 4;
@@ -139,7 +139,7 @@ void buildLeagueTables(void) {
         league++;
         slot++;
     } while (league < 4);
-    fn_80137B0C((void *)0);  // Dirt is the league to start on
+    setSelectedLeague((void *)0);  // Dirt is the league to start on
 }
 void fn_80137BE4(void) {
     // Free and clear a fixed table of four heap-allocated pointers, then mark it uninitialized.
