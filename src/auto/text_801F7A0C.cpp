@@ -3465,7 +3465,7 @@ extern "C" f64 mslSqrt(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
 #pragma push
 #pragma processor 750
-extern "C" void fn_801FC774(void *arg0)
+extern "C" void GOB_UpdateExtrude(void *arg0)
 {
   u8 *new_var2;
   f32 speed = GetPlayerSpeed(-1);
