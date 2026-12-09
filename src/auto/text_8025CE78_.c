@@ -17,7 +17,7 @@ extern void screenToCentered(float *, float *, int, int);
 extern void drawPictureScaled(int, unsigned char, int, float, float, float, float, float);
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
 extern int getGameMode(void);
-extern void fn_80012794(void);
+extern void unloadModeResources(void);
 extern void fn_80012790(int);
 extern char lbl_803454C8[];
 extern void *fn_8025D9D0(void *);
@@ -100,7 +100,7 @@ void fn_8025CE78(void)
   heapType = getGameMode();
   if (heapType != 304)
   {
-    fn_80012794();
+    unloadModeResources();
     fn_80012790(304);
   }
   fn_8025D9D0(buf0);
@@ -463,7 +463,7 @@ void fn_8025CE78(void)
   }
   if (304 != heapType)
   {
-    fn_80012794();
+    unloadModeResources();
     fn_80012790(heapType);
   }
   lbl_8055F3C4 = 0;

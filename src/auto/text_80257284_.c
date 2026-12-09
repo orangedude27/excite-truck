@@ -13,7 +13,7 @@ extern int lbl_80563AB8;
 int fn_8000DB34(void);
 int fn_80012778(void);
 int fn_80012780(void);
-int fn_80012794(void);
+int unloadModeResources(void);
 int runDescriptorUiFlow(int *, int, int, int);
 int fn_80247624(void);
 extern char lbl_802FA5E0[], lbl_80498E38[];
@@ -87,7 +87,7 @@ void fn_80257284(void)
   int *p99;
   if (fn_80247624())
   {
-    fn_80012794();
+    unloadModeResources();
     fn_80012780();
   }
   fn_80257470(frame.object);
@@ -161,7 +161,7 @@ void fn_80257284(void)
   {
     if (fn_80247624() & 0xFFFF)
     {
-      fn_80012794();
+      unloadModeResources();
       fn_80012778();
     }
   }

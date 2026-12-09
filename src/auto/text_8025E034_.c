@@ -64,7 +64,7 @@ extern void *operatorNew(int, const char *);
 extern void *lbl_8055F2E4;
 extern int lbl_8055F2E8;
 extern int getGameMode(void);
-extern void fn_80012794(void);
+extern void unloadModeResources(void);
 extern void fn_80012790(int);
 extern void *fn_8027B834(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
@@ -108,7 +108,7 @@ void fn_8025E034(void)
     char *str = lbl_80345828;
     int old = getGameMode();
     if (old != 0x130) {
-        fn_80012794();
+        unloadModeResources();
         fn_80012790(0x130);
     }
     lbl_8055F3D4 = &ctx;
@@ -172,7 +172,7 @@ void fn_8025E034(void)
     runDescriptorUiFlow(&menu, -999, -999, 1);
 
     if (old != 0x130) {
-        fn_80012794();
+        unloadModeResources();
         fn_80012790(old);
     }
     lbl_8055F3D4 = 0;

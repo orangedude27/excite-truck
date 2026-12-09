@@ -28,7 +28,7 @@ void fn_8023B618(void) {
 
 extern int Abend_Log(const char *, ...);
 extern void runAttractMenu(void);
-extern void fn_80012794(void);
+extern void unloadModeResources(void);
 extern void fn_80012788(void);
 extern void runKioskDemoSelection(void);
 extern void fn_80012778(void);
@@ -54,14 +54,14 @@ void fn_8023B640(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
 #pragma scheduling on
 /* E3 demo main mode: log entry, clear the model list, load setup 0x132,
    run the attract/demo selection flow, clear again, then load setup 0x12F.
-   (Abend_Log prints "mmain: e3 demo mode!"; fn_80012794 flushes models;
+   (Abend_Log prints "mmain: e3 demo mode!"; unloadModeResources flushes models;
    fn_80012788 / fn_80012778 load modes 0x132 / 0x12F.) */
 void fn_8023B670(void) {
     Abend_Log(lbl_803412EC);
-    fn_80012794();
+    unloadModeResources();
     fn_80012788();
     runKioskDemoSelection();
-    fn_80012794();
+    unloadModeResources();
     fn_80012778();
 }
 #pragma pop

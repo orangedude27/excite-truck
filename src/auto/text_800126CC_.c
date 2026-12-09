@@ -115,7 +115,7 @@ extern char lbl_8035183C[];
 extern char resourcesReady;
 extern int lbl_8055D514;
 #pragma scheduling invalid_target
-void fn_80012794(void) {
+void unloadModeResources(void) {
     /* Release every registered resource handle (releaseValueFile drops one reference
      * each), then empty the table, switch the game mode to 0x134 and clear the
      * resource-ready and selected-object flags. */

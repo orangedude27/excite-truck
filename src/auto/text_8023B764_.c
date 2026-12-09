@@ -318,7 +318,7 @@ check:
 #pragma dont_inline on
 void fn_8023BE38(int unused, int runMultiplayerLoop) {
     /* Run the truck-selection flow, then either the multiplayer event loop or a polling loop until selection completes. */
-    fn_80012794();
+    unloadModeResources();
     fn_80012790(0x130);
     fn_802411C8();
     if (runMultiplayerLoop != 0) {
@@ -330,7 +330,7 @@ void fn_8023BE38(int unused, int runMultiplayerLoop) {
         }
     }
     fn_8023BDEC();
-    fn_80012794();
+    unloadModeResources();
     fn_80012778();
 }
 #pragma dont_inline reset

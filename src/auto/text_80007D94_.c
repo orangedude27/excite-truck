@@ -39,7 +39,7 @@ void Abend_Panic(const char*, ...);
 int stricmp(const char*, const char*);
 extern void qsort(void *, u32, u32, int (*)(const void *, const void *));
 const char* fn_80008158(s32);
-void fn_80012794(void);
+void unloadModeResources(void);
 void fn_80279488(void);
 void Abend_Log(const char*, ...);
 extern const char lbl_802FB7A4[];
@@ -148,7 +148,7 @@ void fn_80007F04(void);
 void fn_80007F68(void) {
     /* Tear down the race-event subsystem: release the per-controller model
        list, resume the pending alarm thread, then free the parsed config. */
-    fn_80012794();
+    unloadModeResources();
     fn_80279488();
     fn_80007F04();
 }

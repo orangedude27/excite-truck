@@ -33,20 +33,20 @@ extern void *fn_8027B60C(void *);
 extern void __array_delete(void *, void *, int, int);
 extern void *fn_8027D280(void *, int);
 extern int getGameMode(void);
-extern void fn_80012794(void);
+extern void unloadModeResources(void);
 extern void fn_80012790(int);
 extern void fn_8027E0C8(void *, int);
 extern unsigned char lbl_8055F66C;
 extern void fn_8027B834(void);
 
 /* Game modes: ids of the entries in the mode-info table at lbl_802FC638
- * (looked up by lookupModeInfoEntry; loaded by fn_80012790, unloaded by fn_80012794). */
+ * (looked up by lookupModeInfoEntry; loaded by fn_80012790, unloaded by unloadModeResources). */
 #define MODE_ARCADE    0x12F
 #define MODE_CAREER    0x130
 #define MODE_MULTI     0x131
 #define MODE_DEMO      0x132
 #define MODE_CHALLENGE 0x133
-#define MODE_NONE      0x134 /* no mode loaded; set by fn_80012794 (unload) */
+#define MODE_NONE      0x134 /* no mode loaded; set by unloadModeResources (unload) */
 #define gModeSwitchBusy lbl_8055F66C /* set while a task runs under a switched mode */
 typedef struct Ent_8027DB40 { const char *name; int id; int val; } Ent_8027DB40;
 typedef struct VTbl_8027DB40 { void *s[3]; void (*add)(void *, int, int, int); } VTbl_8027DB40;
@@ -671,14 +671,14 @@ void fn_8027DDCC(int screenIndex) {
     gModeSwitchBusy = 1;
     prevMode = getGameMode();
     if (prevMode != MODE_CAREER) {
-        if (prevMode != MODE_NONE) fn_80012794();
+        if (prevMode != MODE_NONE) unloadModeResources();
         fn_80012790(MODE_CAREER);
     }
     fn_8027E0C8(fn_8027B834, screenIndex);
     gModeSwitchBusy = 0;
     currentMode = getGameMode();
     if (prevMode != currentMode) {
-        if (currentMode != MODE_NONE) fn_80012794();
+        if (currentMode != MODE_NONE) unloadModeResources();
         if (prevMode != MODE_NONE) fn_80012790(prevMode);
     }
 }
