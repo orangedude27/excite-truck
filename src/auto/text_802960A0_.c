@@ -143,7 +143,7 @@ done:
 
 #pragma cplusplus on
 extern int lbl_802FA9D0[];
-__declspec(section ".sdata") extern char lbl_8055C9E4[];
+__declspec(section ".sdata") extern char blendAttributeName[];
 extern "C" char *strstr(const char *, const char *);
 #pragma cplusplus on
 /* Return a node's "blend" attribute as a mask of channels (uv=1,color=2,tex=4,pos=8) found in its text, or defaultFlags when the attribute is absent. */ extern "C" int getBlendChannelFlags(void *node, int defaultFlags) {
@@ -159,7 +159,7 @@ extern "C" char *strstr(const char *, const char *);
     int entries[8];
     char *blendText;
     unsigned int i;
-    if (((Node *)node)->has((const char *)lbl_8055C9E4) != 0) {
+    if (((Node *)node)->has((const char *)blendAttributeName) != 0) {
         entry = (int *)lbl_802FA9D0;
         entries[0] = *entry++;
         entries[1] = *entry++;
@@ -169,7 +169,7 @@ extern "C" char *strstr(const char *, const char *);
         entries[5] = *entry++;
         entries[6] = *entry++;
         entries[7] = *entry++;
-        blendText = ((Node *)node)->getText((const char *)lbl_8055C9E4);
+        blendText = ((Node *)node)->getText((const char *)blendAttributeName);
         flags = 0;
         entry = entries;
         for (i = 0; i < 4; i++, entry += 2) {
