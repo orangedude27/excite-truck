@@ -8979,7 +8979,7 @@ extern "C" void fn_80227DE8(void *self) {
                 (f32)((LocalObject *)self)->At78(),
                 (f32)(*(s32 *)((char *)self + 0x10) - *(s32 *)((char *)self + 8)));
 }
-extern "C" void *fn_80227E84(void *self, s32 arg1, void *arg2, s32 arg3) {
+extern "C" void *constructTopTabDisplay(void *self, s32 arg1, void *arg2, s32 arg3) {
     /* Initialize this UI widget: run base setup, store vtable/config fields, load resources and log on failure. */
     char *base = lbl_8033D878;
     s32 resource;

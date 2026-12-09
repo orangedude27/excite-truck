@@ -789,7 +789,7 @@ extern void *constructScrollList(s32, void *);
 extern void *constructRotImage(void *, void *);
 extern void *fn_80226CBC(void *, void *);
 extern void *ColorBackgroundCtor(void *, void *);
-extern void *fn_80227E84(void *, s32, void *, s32);
+extern void *constructTopTabDisplay(void *, s32, void *, s32);
 extern void *fn_80227D00(void *, void *);
 extern void *fn_80228418(void *, void *, s32);
 extern void *fn_8022855C(void *, void *, s32, s32);
@@ -1445,7 +1445,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
         s32 value = first != 0 ? *(s32 *)((char *)first + 8) : lbl_8055EF34;
         void *node = operatorNew(0x25C, strings + 0x568);
-        if (node != 0) node = (void *)fn_80227E84(node, value, arg1,
+        if (node != 0) node = (void *)constructTopTabDisplay(node, value, arg1,
             second != 0 ? *(s32 *)((char *)second + 8) : 0);
         results[0] = node; count = 1; break;
     }
