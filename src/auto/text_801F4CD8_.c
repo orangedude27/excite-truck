@@ -877,7 +877,7 @@ void fn_801F639C(void *arg0) {
 }
 
 #pragma scheduling invalid_target
-void fn_801F63F0(void *arg0, float *arg1, float arg2)
+void stepClothWithWind(void *arg0, float *arg1, float arg2)
 {
   extern float constOne;
   extern float lbl_80562FD4;
@@ -1292,7 +1292,7 @@ loop:
         windVec[3] = dx;
         windVec[4] = dy - windOffset;
         windVec[5] = dz;
-        fn_801F63F0(cloth, windVec + 3, *(float *)((char *)cloth + 0x44));
+        stepClothWithWind(cloth, windVec + 3, *(float *)((char *)cloth + 0x44));
         relaxClothConstraints(cloth);
         fn_801F6728(cloth);
     }
@@ -1543,7 +1543,7 @@ void fn_801F7160(void *clothGroup) {
         sp[3] = a;
         sp[4] = b - offset;
         sp[5] = c;
-        fn_801F63F0(entry, &sp[3], *(float *)((char *)entry + 0x44));
+        stepClothWithWind(entry, &sp[3], *(float *)((char *)entry + 0x44));
         relaxClothConstraints(entry);
         fn_801F6728(entry);
         entry = (char *)entry + 0x48;
