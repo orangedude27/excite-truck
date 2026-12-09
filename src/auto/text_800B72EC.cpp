@@ -13275,20 +13275,20 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
     #undef SLOT_OPENING
 }
 #pragma dont_inline reset
-extern "C" s32 prfile2ReadBlocksLocked(s32 buffer, s32 path, s32 length, s32 offset, s32 *outBytes, s32 unused) {
+/* Read blockCount 0x200-byte blocks of the NAND file tagged fileId, starting at block blockIndex, into dst under sNandSlotLock; stores the block count in *blocksRead on success. Returns -20 when fileId or dst is null, otherwise the status from prfile2ReadBlocks. */ extern "C" s32 prfile2ReadBlocksLocked(s32 fileId, s32 dst, s32 blockIndex, s32 blockCount, s32 *blocksRead, s32 unused) {
     /* Read NAND data with locking: validates args, performs operation, returns status. */
     s32 result;
     pfkGetSemaphore(sNandSlotLock);
-    *outBytes = 0;
-    if (buffer == 0) {
+    *blocksRead = 0;
+    if (fileId == 0) {
         pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
-    if (path == 0) {
+    if (dst == 0) {
         pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
-    result = prfile2ReadBlocks(offset, path, length, 0x200, outBytes, buffer);
+    result = prfile2ReadBlocks(blockCount, dst, blockIndex, 0x200, blocksRead, fileId);
     if (result != 0) {
         pfkReleaseSemaphore(sNandSlotLock);
         return result;
