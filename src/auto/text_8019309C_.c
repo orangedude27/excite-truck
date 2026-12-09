@@ -2307,7 +2307,7 @@ void fn_80196328(void *controller) {
 }
       extern int getDeitySlotCount(void);
     extern void fn_801B2F40(int);
-          extern int fn_8019643C();
+          extern int isPlayerCar();
       void fn_80194844();
 /* Tail-call wrapper: forwards the current controller/driver object to fn_80194844. */
 void fn_8019639C(void) {
@@ -2355,7 +2355,7 @@ tail:
     fn_80195830(controller);
 }
 
-int fn_8019643C(int carIndex) {
+int isPlayerCar(int carIndex) {
 #define CAR_TAG_PLAYER_CAR 0x50434152 /* 'PCAR' */
     /* True when the car at carIndex in the car table carries the player-car FourCC at +0x10. */
     return *(int *)(lbl_804348E8[carIndex] + 0x10) == CAR_TAG_PLAYER_CAR;
@@ -2365,14 +2365,14 @@ int fn_8019643C(int carIndex) {
 #pragma dont_inline reset
       extern int getDeitySlotCount(void);
     extern void fn_801B2F40(int);
-    extern int fn_8019643C();
+    extern int isPlayerCar();
 /* Iterate entries from startIndex to end and return 1 if any checked entry matches the target type. */
 int anyPlayerCarFromRank(int startIndex) {
       int end = getDeitySlotCount();
       int i = startIndex;
       while (i <= end) {
           fn_801B2F40(i - 1);
-          if (fn_8019643C() != 0) return 1;
+          if (isPlayerCar() != 0) return 1;
           i++;
       }
       return 0;
