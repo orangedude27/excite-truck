@@ -33,7 +33,7 @@ void *fn_802BB824(void *object, int shouldDelete) {
 
 #pragma push
 #pragma dont_inline on
-int fn_802BB87C(int path) {
+int loadTextureByPath(int path) {
     int isReady = 0;
     if (path != 0 && fn_8012C33C() != 0) isReady = 1;
     if (isReady != 0) return RegisterTextureByName(path, 0);
@@ -200,7 +200,7 @@ void loadMatMapLayers(void) {
     #define sFormatPath boundedSprintf
     #define sPanic Abend_Panic
     #define sGetTextureIndex getTextureSlotTexObj
-    #define sLoadTexture fn_802BB87C
+    #define sLoadTexture loadTextureByPath
     #define sIsSoftWaterMapPresent fn_802B05E4
     /* Loads the six material-map layers (matmap/matmap2 times b/g/r), saving each
      * layer's file handle and the texture index it maps to, panicking when a layer
