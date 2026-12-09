@@ -1,30 +1,31 @@
-int binarySearchTable(int arg0, int arg1, unsigned int arg2, unsigned int arg3, int (*arg4)()) {
-    /* Binary-search an array at arg1 (arg2 elements, arg3-byte stride) using
-     * comparator arg4; returns the matching element pointer, arg1, or 0. */
-    int *elementPtr;
-    unsigned int lowIndex;
-    unsigned int highIndex;
-    unsigned int midIndex;
-    int compareResult;
-    if (arg0 == 0 || arg1 == 0 || arg2 == 0 || arg3 == 0 || arg4 == 0)
+int binarySearchTable(int key, int table, unsigned int count, unsigned int elementSize, int (*compare)()) {
+    /* Binary-searches the sorted table at table (count entries of elementSize
+     * bytes) for the entry matching key, using compare; returns the entry
+     * pointer, table itself on the first probe, or 0. */
+    int *entry;
+    unsigned int low;
+    unsigned int high;
+    unsigned int mid;
+    int result;
+    if (key == 0 || table == 0 || count == 0 || elementSize == 0 || compare == 0)
         return 0;
-    compareResult = arg4();
-    if (compareResult == 0)
-        return arg1;
-    if (compareResult < 0)
+    result = compare();
+    if (result == 0)
+        return table;
+    if (result < 0)
         return 0;
-    highIndex = arg2 - 1;
-    lowIndex = 1;
-    while (lowIndex <= highIndex) {
-        midIndex = (lowIndex + highIndex) >> 1;
-        elementPtr = (int *)(arg1 + arg3 * midIndex);
-        compareResult = arg4(arg0, elementPtr);
-        if (compareResult == 0)
-            return (int)elementPtr;
-        if (compareResult < 0)
-            highIndex = midIndex - 1;
+    high = count - 1;
+    low = 1;
+    while (low <= high) {
+        mid = (low + high) >> 1;
+        entry = (int *)(table + elementSize * mid);
+        result = compare(key, entry);
+        if (result == 0)
+            return (int)entry;
+        if (result < 0)
+            high = mid - 1;
         else
-            lowIndex = midIndex + 1;
+            low = mid + 1;
     }
     return 0;
 }
