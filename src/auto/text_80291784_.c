@@ -599,7 +599,12 @@ extern float lbl_8056449C;
 extern double lbl_805644C8;
 __declspec(section ".data") extern int gFlareTable;
 void setSunFlareIntensity(float scale) {
-    /* When enabled, clamp scale to [0,1] and update packed alpha bytes for settings and all entries. */
+#define kOne      lbl_80564480  /* 1.0f - upper clamp for the intensity scale */
+#define kZero     lbl_80564484  /* 0.0f - lower clamp for the intensity scale */
+#define kMaxAlpha lbl_8056449C  /* 255.0f - alpha byte when the scale is 1 */
+    /* When the lens-flare system is active, clamp the intensity scale to [0,1], set the
+       sun-flare settings' packed word at lbl_804B4010+0x18 to alpha 255*scale (keeping
+       its RGB), and rescale every gFlareTable entry's alpha byte by the same factor. */
     register int *settingsPtr;
     register int scaledAlpha;
     register int *entryPtr;
@@ -607,12 +612,12 @@ void setSunFlareIntensity(float scale) {
     register unsigned int packedWord;
     register float clampedScale;
     if (gLensFlareActive != 0) {
-        clampedScale = lbl_80564480 < scale ? lbl_80564480 : scale;
-        clampedScale = clampedScale > lbl_80564484 ? clampedScale : lbl_80564484;
+        clampedScale = kOne < scale ? kOne : scale;
+        clampedScale = clampedScale > kZero ? clampedScale : kZero;
         settingsPtr = (int *)&lbl_804B4010;
         packedWord = (unsigned int)settingsPtr[6];
         packedWord &= 0xFFFFFFu;
-        scaledAlpha = (int)(lbl_8056449C * clampedScale);
+        scaledAlpha = (int)(kMaxAlpha * clampedScale);
         settingsPtr[6] = (int)(((unsigned int)scaledAlpha << 24) | packedWord);
         entryPtr = (int *)&gFlareTable;
         for (entryIndex = 0; entryIndex < (&gFlareTable)[0x48]; entryIndex++) {
@@ -621,5 +626,8 @@ void setSunFlareIntensity(float scale) {
             entryPtr = (int *)((char *)entryPtr + 0x24);
         }
     }
+#undef kOne
+#undef kZero
+#undef kMaxAlpha
 }
 
