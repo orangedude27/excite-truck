@@ -147,7 +147,7 @@ extern "C" void *pushIdentityUIContext(void);
 
 extern "C" char lbl_8033F880[];
 extern "C" char STR_UIBIG_RES_FMT[];
-extern "C" char lbl_8033DABC[];
+extern "C" char STR_IMAGE_LOAD_FAILED[];
 
 extern "C" void fn_80130568(char *);
 
@@ -7181,7 +7181,7 @@ extern "C" void *constructImageWidget(void *object, void *descriptor) {
     s32 imageRes = ((s32 (*)(void *))gxGetImageArt)(pathBuffer);
     *(s32 *)((u8 *)object + 0x254) = imageRes;
     if (imageRes == 0) {
-        Abend_Log(lbl_8033DABC, pathBuffer);
+        Abend_Log(STR_IMAGE_LOAD_FAILED, pathBuffer);
     }
 
     return object;
@@ -7265,7 +7265,7 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
         s32 handle = ((s32 (*)(void *))gxGetImageArt)(name);
         *(s32 *)(self + 0x280) = handle;
         if (handle == 0)
-            Abend_Log(lbl_8033DABC, name);
+            Abend_Log(STR_IMAGE_LOAD_FAILED, name);
     }
     return self;
 }
