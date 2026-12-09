@@ -107,7 +107,7 @@ extern "C" s32 drawParticleSystem(void*);
 extern "C" void createSmallTrailDustEffect(void*, s32);
 extern "C" void createMediumTrailDustEffect(void*, s32);
 extern "C" void spawnEventDustEffect(void*, s32);
-extern "C" void fn_802A2E08(void*, s32);
+extern "C" void createLargeDustEffect(void*, s32);
 extern "C" void *fn_802A44B8(void*, s32);
 extern "C" int lbl_80349B78[];
 extern "C" int lbl_8055F870;
@@ -611,7 +611,7 @@ extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
     createSmallTrailDustEffect(self, value);
     createMediumTrailDustEffect(self, value);
     spawnEventDustEffect(self, value);
-    fn_802A2E08(self, value);
+    createLargeDustEffect(self, value);
     return self;
 }
 #pragma scheduling on
@@ -1082,7 +1082,7 @@ extern "C" f64 fn_8002F208(f32, f32, f32);
  * effect's curve tuning constants into a parameter block, allocate a 0x68
  * object under the "large dust" tag, let fn_802A42C8 turn the block into a
  * ramp, and store the result in the instance at +0x10. */
-extern "C" void fn_802A2E08(void *arg0, s32 arg1) {
+extern "C" void createLargeDustEffect(void *arg0, s32 arg1) {
     struct DustCurve {
         s32 pointCount;
         f32 base, weight;
