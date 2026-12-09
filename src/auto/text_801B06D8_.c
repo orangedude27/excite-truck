@@ -40,7 +40,7 @@ extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x
 extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
 extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (sortDeitySlotsByRank) */
-extern s32 lbl_80435BE8[];
+extern s32 sDeityUpdateQueue[];
 extern void *lbl_8055E694;
 extern f32 lbl_805625F0;
 extern void *lbl_8055E68C;
@@ -260,8 +260,8 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
     {
       if ((*((s32 *) (n + 0x10))) == 0)
       {
-        Ent *tbl = (Ent *) lbl_80435BE8;
-        u32 cnt = (u32) lbl_80435BE8[0x10];
+        Ent *tbl = (Ent *) sDeityUpdateQueue;
+        u32 cnt = (u32) sDeityUpdateQueue[0x10];
         f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) / 16.0f);
         if (cnt < 8)
         {
@@ -277,11 +277,11 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
           }
 
           {
-            Ent *p = (0, &((Ent *) lbl_80435BE8)[i]);
+            Ent *p = (0, &((Ent *) sDeityUpdateQueue)[i]);
             memmove(p + 1, p, (cnt - i) * 8);
             *p = tmp;
           }
-          lbl_80435BE8[0x10]++;
+          sDeityUpdateQueue[0x10]++;
         }
         break;
       }
@@ -1277,11 +1277,11 @@ extern "C" void fn_801B1B30(void *arg0) {
         var_r4 = 1;
     }
     if (var_r4 != 0) {
-        var_r4_2 = (u8 *)lbl_80435BE8;
+        var_r4_2 = (u8 *)sDeityUpdateQueue;
         temp_f1_2 = temp_f31 - stack.sp8;
-        if ((u32) lbl_80435BE8[16] < 8U) {
+        if ((u32) sDeityUpdateQueue[16] < 8U) {
             stack.sp10 = (*(s32 *)((char *)(arg0) + 0x60));
-            var_ctr = lbl_80435BE8[16];
+            var_ctr = sDeityUpdateQueue[16];
             var_r3 = 0;
             stack.sp14 = temp_f1_2;
             for (; var_r3 < var_ctr; var_r3++) {
@@ -1290,11 +1290,11 @@ extern "C" void fn_801B1B30(void *arg0) {
                 }
                 var_r4_2 += 8;
             }
-            temp_r27 = (u8 *)lbl_80435BE8 + (var_r3 * 8);
+            temp_r27 = (u8 *)sDeityUpdateQueue + (var_r3 * 8);
             memmove(temp_r27 + 8, temp_r27, (var_ctr - var_r3) * 8);
             (*(s32 *)((char *)(temp_r27) + 0)) = stack.sp10;
             (*(f32 *)((char *)(temp_r27) + 4)) = stack.sp14;
-            lbl_80435BE8[16] = lbl_80435BE8[16] + 1;
+            sDeityUpdateQueue[16] = sDeityUpdateQueue[16] + 1;
         }
         if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) == 0) {
             (*(s32 *)((char *)(arg0) + 0x74)) = (s32) lbl_8055E688;
@@ -1603,7 +1603,7 @@ void applyPendingDeityUpdates(void) {
 
     if (isPhysicsReady() != 0)
         return;
-    entryPtr = (s32 *)&lbl_80435BE8;
+    entryPtr = (s32 *)&sDeityUpdateQueue;
     pendingTable = (struct Table *)entryPtr;
     i = 0;
     goto check_first;
@@ -1622,7 +1622,7 @@ check_first:
 
     sortDeitySlotsByRank();
 
-    tableBase = (s32 *)&lbl_80435BE8;
+    tableBase = (s32 *)&sDeityUpdateQueue;
     j = 0;
     goto check_second;
 second_loop:
@@ -1790,7 +1790,7 @@ extern "C" void fn_801B2910(void) {
 
     sDeadlineArmed = 0;
     setRacePhase(0);
-    *(s32 *)((u8 *)&lbl_80435BE8 + 0x40) = 0;
+    *(s32 *)((u8 *)&sDeityUpdateQueue + 0x40) = 0;
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         ((Obj *)((u8 *)sDeitySlotTable + j))->v0();
     }
