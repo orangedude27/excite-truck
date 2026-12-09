@@ -1059,7 +1059,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     }
 }
 #pragma scheduling on
-void fn_801ABB54(void *arg0) {
+void clampObstacleAxisVelocity(void *arg0) {
     /* Clamp/correct a vector at +0x124 against a reference vector at +0x54 using a limit at +0x238. */
     extern float lbl_80562478, lbl_8056247C, lbl_805624A4, lbl_805624AC, lbl_805624D8;
     float dot, magnitude, sign, limit;
@@ -1157,7 +1157,7 @@ extern "C" void updateObstacle(void *arg0) {
                 *(float *)(p + 0x124) = r3;
                 *(float *)(p + 0x128) = r4;
                 if (needCall)
-                    fn_801ABB54(arg0);
+                    clampObstacleAxisVelocity(arg0);
             }
             flag = 0;
             if (*(unsigned char *)(p + 0x234) != 0 &&
