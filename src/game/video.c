@@ -748,7 +748,7 @@ void GXSetupFiveStageTevPipelineB(void) {
 }
 #pragma pop
 #pragma dont_inline on
-void *fn_802E0BA4(void) {
+void *BinkMovie_FreeNoop(void) {
     /* No-op free hook used during BinkMovie teardown; it returns nothing and
      * leaves the movie pointer untouched (the heap block is freed separately). */
 }
@@ -766,7 +766,7 @@ void *fn_802E0BA4(void) {
 #pragma scheduling on
 #pragma dont_inline on
 /* BinkMovie teardown helpers: a no-op free hook and the heap-block free. */
-#define videoFreeHook   fn_802E0BA4
+#define videoFreeHook   BinkMovie_FreeNoop
 #define freeVideoObject fn_80128668
 /**
  * Final teardown of a BinkMovie: run the (currently no-op) free hook, then
@@ -1062,7 +1062,7 @@ s32 openBinkMovie(const char *name, u8 mode) {
     int remaining;
     char *dest;
     saved = ((s32 (*)(void))fn_802E0BA8)();
-    object = (struct BinkMovieInfo *)fn_802E0BA4();
+    object = (struct BinkMovieInfo *)BinkMovie_FreeNoop();
     object->binkHandle = 0;
     object->flags = mode;
     boundedSprintf(object->name, NAME_CAPACITY, VIDEO_PATH_FMT, name);
@@ -1095,12 +1095,12 @@ s32 openBinkMovie(const char *name, u8 mode) {
 /* Log and unload a movie: destroy it, run movie teardown, and close its handle. */
 /* Log "drMovieUnload" and tear down a Bink movie: run the free hook, close the loaded Bink handle, then free the movie object. */ void BinkMovie_Unload(void *movie) {
     extern void Abend_Log(const char *, ...);
-    extern void *fn_802E0BA4(void);
+    extern void *BinkMovie_FreeNoop(void);
     extern void BinkMovie_FreeObject(void);
     extern void VideoObject_FreeBink();
     extern char lbl_8034CBD0[];
     Abend_Log(lbl_8034CBD0);
-    ((void (*)(void *))fn_802E0BA4)(movie);
+    ((void (*)(void *))BinkMovie_FreeNoop)(movie);
     VideoObject_FreeBink();
     ((void (*)(void *))BinkMovie_FreeObject)(movie);
 }
@@ -1109,7 +1109,7 @@ s32 openBinkMovie(const char *name, u8 mode) {
 /* Per-frame Bink movie update: recover from a movie error, open the movie when
    none is loaded, then advance its frame and resync the frame timer when it drifts. */
 void BinkMovie_Update(void) {
-    struct BinkMovieInfo *movie = (struct BinkMovieInfo *)fn_802E0BA4();
+    struct BinkMovieInfo *movie = (struct BinkMovieInfo *)BinkMovie_FreeNoop();
     s32 nowMs;
     if (movie->binkHandle != 0 &&
         *(s32 *)((char *)movie->binkHandle + 0x1C) != 0) {
@@ -1178,7 +1178,7 @@ void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
   void *temp_r31;
   u32 *temp_r5_3;
   u32 *temp_r3;
-  temp_r31 = fn_802E0BA4();
+  temp_r31 = BinkMovie_FreeNoop();
   gxInitRenderState();
   if ((*((u32 **) (((u8 *) temp_r31) + 4))) != 0)
   {
