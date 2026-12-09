@@ -204,7 +204,7 @@ extern char *strcpy(char *, const char *);
 extern char *gameStrrchr(const char *, int);
 extern void fn_80028E00(char *, const char *);
 extern const char STR_ANIM_CANT_GET[];
-extern const char lbl_80339A78[];
+extern const char STR_ANIM_WRONG_VERSION[];
 extern char sAn0Ext;
 void *loadAnimResource(char *arg0) {
     /* Load an animation resource by path, validate its version, and derive its base name with ".an0". */
@@ -225,7 +225,7 @@ void *loadAnimResource(char *arg0) {
     if (animData == 0)
         Abend_Panic(STR_ANIM_CANT_GET, path);
     if ((unsigned int)loadInfo.version != 2)
-        Abend_Panic(lbl_80339A78, path, loadInfo.version, 2);
+        Abend_Panic(STR_ANIM_WRONG_VERSION, path, loadInfo.version, 2);
     strcpy(animData + 0x10, path);
     {
         char *dot = gameStrrchr(animData + 0x10, 0x2e);
