@@ -2065,7 +2065,7 @@ extern "C" s32 fn_800A7338(void *object, s32 param) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern "C" s32 VFipdm_device_read(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+/* Read sectors from an opened FIPDM device object: require open & not-error flags, bind the request, reject offsets past end, clamp the length to the object size, then transfer via VFipdm_disk_transferSectors. */ extern "C" s32 VFipdm_device_read(void *device, s32 buffer, u32 offset, s32 length, s32 sectorSize, s32 blocksRead) {
     /* Read from an opened device/file object: require open & not-error flags, bind
        the object, reject offsets past end, clamp the length to the object size,
        then read via VFipdm_disk_transferSectors at the sector computed by fn_800A6FC4. */
@@ -2073,23 +2073,23 @@ extern "C" s32 VFipdm_device_read(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 
     u32 flags;
     u32 size;
     u32 end;
-    flags = *(u32 *)arg0;
+    flags = *(u32 *)device;
     if (((flags & 8) != 8) || ((flags & 2) == 2)) {
         return 0xF;
     }
-    result = bindRequestToDevice(*(void **)((u8 *)arg0 + 4), (s32)arg0);
+    result = bindRequestToDevice(*(void **)((u8 *)device + 4), (s32)device);
     if (result != 0) {
         return result;
     }
-    size = *(u32 *)((u8 *)arg0 + 0x10);
-    if (size <= arg2) {
+    size = *(u32 *)((u8 *)device + 0x10);
+    if (size <= offset) {
         return 0x12;
     }
-    end = arg2 + arg3;
+    end = offset + length;
     if (size < end) {
-        arg3 -= end - size;
+        length -= end - size;
     }
-    result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
+    result = VFipdm_disk_transferSectors(*(void **)((u8 *)device + 4), buffer, fn_800A6FC4(device, offset, sectorSize), length, sectorSize, (s32 *)blocksRead);
     if (result != 0) {
         return result;
     }
