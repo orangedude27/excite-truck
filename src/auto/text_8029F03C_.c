@@ -64,7 +64,7 @@ extern int getChunkSys(void);
 extern int fn_8029F3BC(unsigned char *);
 extern char lbl_8034983C[];
 extern char lbl_80349848[];
-extern int lbl_804B9B7C[];
+extern int gEmitterRecordAllocator[];
 extern float lbl_805646B4;
 extern int lbl_8055CAE8;
 extern int lbl_8055F820;
@@ -214,7 +214,7 @@ void fn_8029F124(void) {
 #define gWarnCounter lbl_8055F824
 #define gWarnParticleAddFalse lbl_8034981C
 #define gTimeStep lbl_805646B0
-#define gEffectAllocator lbl_804B9B7C
+#define gEffectAllocator gEmitterRecordAllocator
 
 #pragma use_lmw_stmw off
 /* Per-frame update of each 0x34-byte effect record: derive its velocity from the attached object's movement plus a base velocity and snap the record's position onto that object, then dispatch a spawn (fn_802A0794) for flagged records while physics is off. Warns at most once every five frames when particle adds are disabled. */ void updateEffectRecords(void) {
@@ -305,7 +305,7 @@ check:
 int fn_8029F3BC(unsigned char *name) {
     unsigned char *entry = lbl_804B7770;
     int index = 0;
-    while (index < lbl_804B9B7C[1]) {
+    while (index < gEmitterRecordAllocator[1]) {
         if (stricmp((const char *)entry, (const char *)name) == 0)
             return *(int *)(lbl_804B7770 + index * 0x24 + 0x20);
         entry += 0x24;
@@ -347,11 +347,11 @@ copy:
         goto decrement;
 lookup:
     id = fn_8029F3BC(nameBuf);
-    table = lbl_804B9B7C;
+    table = gEmitterRecordAllocator;
     i = 0;
     offset = 0;
     for (; i < ((volatile int *)table)[1]; i++) {
-        entry = (unsigned char *)*(volatile int *)&lbl_804B9B7C[0] + offset;
+        entry = (unsigned char *)*(volatile int *)&gEmitterRecordAllocator[0] + offset;
         if (*(int *)entry == id)
             *(int *)(entry + 0x30) = value;
         offset += 0x34;
@@ -624,7 +624,7 @@ done:
 
     foundId = lbl_8055F818;
     tableCursor = (char *)lbl_804B7770;
-    allocator = lbl_804B9B7C;
+    allocator = gEmitterRecordAllocator;
     entry = *(unsigned char **)allocator + allocator[1]++ * 0x34;
     idCursor = tableCursor;
     for (i = 0; i < lbl_8055F818; i++) {
@@ -696,7 +696,7 @@ done:
 #pragma cplusplus on
 // Loads the "partemit.val" resource group (kPartEmitValName) and registers every child named
 // "emitter" (kEmitterChildName) into the emitter table via registerNamedObject. The emitter-record bump
-// allocator (lbl_804B9B7C: base pointer at [0], count at [1]) is reset first; the group
+// allocator (gEmitterRecordAllocator: base pointer at [0], count at [1]) is reset first; the group
 // handle is released again at the end.
 extern "C" void registerPartEmitters(void) {
     /* Dummy interface for a "partemit.val" resource group: name() returns a child's
@@ -709,7 +709,7 @@ extern "C" void registerPartEmitters(void) {
     PartemitGroup *group;
     int childIndex;
     PartemitGroup *child;
-    lbl_804B9B7C[1] = 0;
+    gEmitterRecordAllocator[1] = 0;
     group = (PartemitGroup *)getQuietValueFile(kPartEmitValName);
     if (group != 0) {
         childIndex = 0;
@@ -1116,7 +1116,7 @@ int fn_802A0720(int *requestId, int unused) {
     goto check;
 loop:
     {
-        int *base = (int *)lbl_804B9B7C[0];
+        int *base = (int *)gEmitterRecordAllocator[0];
         unsigned char *entry = (unsigned char *)base + offset;
         if (*(int *)entry == *requestId)
             fn_802A0794(entry);
@@ -1124,7 +1124,7 @@ loop:
     offset += 0x34;
     index++;
 check:
-    if (index < lbl_804B9B7C[1])
+    if (index < gEmitterRecordAllocator[1])
         goto loop;
     return 4;
 }
