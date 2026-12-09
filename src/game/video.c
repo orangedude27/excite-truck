@@ -229,19 +229,17 @@ void GXSetupIndirectTevPipeline(void) {
     GXSetTevDirect(1);
 }
 #pragma scheduling on
-/* Configure the simple TEV pipeline: one texcoord generator and one color/alpha combine stage. */ void GXSetupTevPipelineMode1(void) {
-    /* Configure a simple 1-texgen, 1-stage GX TEV setup (texcoord gen, color/alpha combine passes, 1 TEV stage). */
-    GXSetTexCoordGen2(0, 1, 1, 0x2A, 0, 0x7D);
+/* Render-request mode 1 TEV pipeline: texcoord 0 from NRM through TEXMTX4, one stage showing TEXC over RASC, alpha zero inputs with half-bias scale-2 combine. */ void GXSetupTevPipelineMode1(void) {
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_NRM, GX_TEXMTX4, GX_FALSE, GX_PTIDENTITY);
     GXSetNumTexGens(1);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevSwapMode(0, 0, 0);
-    GXSetTevColorIn(0, 0xF, 0xA, 8, 0xF);
-    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
-    GXSetTevAlphaIn(0, 7, 7, 7, 7);
-    GXSetTevAlphaOp(0, 0, 1, 1, 1, 0);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ADDHALF, GX_CS_SCALE_2, GX_TRUE, GX_TEVPREV);
     GXSetNumTevStages(1);
 }
-
 /* Reset TEV stage 0's raster and texture colour swap selectors to identity (swap table 0);
  * the single-stage counterpart of GXResetTevSwapModes0To4. */
 void GXResetTevSwapMode0(void) {
