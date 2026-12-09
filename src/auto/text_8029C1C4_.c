@@ -52,7 +52,7 @@ extern void releaseTextureRef(int);
 extern void freeNewArrayBlock(int);
 extern void fn_80128668(void *);
 extern unsigned char lbl_80349780[];
-extern float lbl_80564648;
+extern float kWaterPoolMinSeparation;
 extern float readFrameTime(void);
 extern void fn_8029D574(int);
 extern float s_floatEpsilon;
@@ -314,7 +314,7 @@ void checkWaterPoolSeparation(void) {
     int i, j;
     /* Warn if any two 3D water pools are closer together than the minimum
      * separation (250 units) based on their positions and radii. */
-    minDistance = lbl_80564648;
+    minDistance = kWaterPoolMinSeparation;
     poolA = waterPools;
     poolBase = poolA;
     for (i = 0; i < numWaterPools; ++poolA, ++i) {
@@ -925,7 +925,7 @@ void *fn_8029D464(void *self, int deleteSelf) {
 extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern int fn_802C9640(void *);
-extern float lbl_80564648;
+extern float kWaterPoolMinSeparation;
 extern unsigned char lbl_80349780[];
 #pragma push
 #pragma processor 750
@@ -943,7 +943,7 @@ int fn_8029D4CC(void *arg0) {
     temp_f2 = DrawList_squaredDistanceToCamera((char *)object + 0x54);
     temp = temp_f2 * temp_f31;
     temp_f2 = temp;
-    temp_f0 = lbl_80564648;
+    temp_f0 = kWaterPoolMinSeparation;
     temp_f1 = *(float *)((char *)object + 0x60);
     result = 0;
     temp_f0 = temp_f0 + temp_f1;
