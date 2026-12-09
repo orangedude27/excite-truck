@@ -1708,9 +1708,9 @@ typedef struct { void *f0; CameraKey *keys; int keyCount; } CameraKeyList;
 /* A camera frame (basis, position and view vector, as fn_8017431C builds one) with the
    ground-query handle setupGroundCameraFrame samples the terrain through right behind it. */
 typedef struct {
-    Fn8017431CM9 m;      /* 0x00 camera basis: rows are right, up and view direction */
-    Fn8017431CV3 pos;    /* 0x24 camera position */
-    Fn8017431CV3 v;      /* 0x30 view vector */
+    Mat3f m;      /* 0x00 camera basis: rows are right, up and view direction */
+    Vec3f pos;    /* 0x24 camera position */
+    Vec3f v;      /* 0x30 view vector */
     int zero;            /* 0x3C cleared by setupGroundCameraFrame */
     short tileIndex;     /* 0x40 ground tile the camera is over; -1 = not looked up */
     short pad42;
