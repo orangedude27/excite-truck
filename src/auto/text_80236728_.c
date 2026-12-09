@@ -1132,14 +1132,11 @@ void fn_802383FC(TrailMgr *mgr) {
     union Pair ipos;
     struct Pos pos2, pos1;
     union Pair interpolated;
-    register float zero, one, now, t, epsilon;
+    register float now, t;
     register int falseVal;
 
     now = getActiveTimeSeconds();
-    zero = s_zeroTime;
-    one = s_one;
     ap = a;
-    epsilon = lbl_805636E8;
     bp = b;
     cp = c;
     i = 0;
@@ -1164,18 +1161,18 @@ void fn_802383FC(TrailMgr *mgr) {
                     struct Key *key = (struct Key *)e->keys;
                     float scale = key->scale, z = key->z;
                     pos1 = key->pos;
-                    ap[10] = pos1.y; ap[9] = pos1.x; ap[11] = zero;
-                    ap[0] = one; ap[1] = zero; ap[2] = zero; ap[3] = zero;
-                    ap[4] = one; ap[5] = zero; ap[6] = zero; ap[7] = zero; ap[8] = one;
+                    ap[10] = pos1.y; ap[9] = pos1.x; ap[11] = 0.0f;
+                    ap[0] = 1.0f; ap[1] = 0.0f; ap[2] = 0.0f; ap[3] = 0.0f;
+                    ap[4] = 1.0f; ap[5] = 0.0f; ap[6] = 0.0f; ap[7] = 0.0f; ap[8] = 1.0f;
                     result = uiContextNewFromTransform(ap, scale);
                     ((float *)result)[14] = z;
                 } else if (index == n - 1) {
                     struct Key *key = &((struct Key *)e->keys)[n];
                     float scale = key[-1].scale, z = key[-1].z;
                     pos2 = key[-1].pos;
-                    bp[10] = pos2.y; bp[9] = pos2.x; bp[11] = zero;
-                    bp[0] = one; bp[1] = zero; bp[2] = zero; bp[3] = zero;
-                    bp[4] = one; bp[5] = zero; bp[6] = zero; bp[7] = zero; bp[8] = one;
+                    bp[10] = pos2.y; bp[9] = pos2.x; bp[11] = 0.0f;
+                    bp[0] = 1.0f; bp[1] = 0.0f; bp[2] = 0.0f; bp[3] = 0.0f;
+                    bp[4] = 1.0f; bp[5] = 0.0f; bp[6] = 0.0f; bp[7] = 0.0f; bp[8] = 1.0f;
                     result = uiContextNewFromTransform(bp, scale);
                     ((float *)result)[14] = z;
                 } else {
@@ -1184,7 +1181,7 @@ void fn_802383FC(TrailMgr *mgr) {
                     float delta = next->time - first->time;
                     float tt, z0, z1, s1, ds, s0, x0, x1, y0, y1, y, z, scale;
 
-                    delta = delta > epsilon ? delta : epsilon;
+                    delta = delta > 0.0001f ? delta : 0.0001f;
                     tt = (t - first->time) / delta;
                     y1 = next->pos.y; y0 = first->pos.y;
                     x1 = next->pos.x; x0 = first->pos.x;
@@ -1197,9 +1194,9 @@ void fn_802383FC(TrailMgr *mgr) {
                     interpolated.p.x = x0 + tt * (x1 - x0);
                     z = z0 + tt * (z1 - z0);
                     ipos.d = interpolated.d;
-                    cp[10] = ipos.p.y; cp[9] = ipos.p.x; cp[11] = zero;
-                    cp[0] = one; cp[1] = zero; cp[2] = zero; cp[3] = zero;
-                    cp[4] = one; cp[5] = zero; cp[6] = zero; cp[7] = zero; cp[8] = one;
+                    cp[10] = ipos.p.y; cp[9] = ipos.p.x; cp[11] = 0.0f;
+                    cp[0] = 1.0f; cp[1] = 0.0f; cp[2] = 0.0f; cp[3] = 0.0f;
+                    cp[4] = 1.0f; cp[5] = 0.0f; cp[6] = 0.0f; cp[7] = 0.0f; cp[8] = 1.0f;
                     result = uiContextNewFromTransform(cp, scale);
                     ((float *)result)[14] = z;
                 }
