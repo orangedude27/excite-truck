@@ -1332,7 +1332,7 @@ acquire_setup:
 #pragma pop
 extern const char lbl_80321FE8[];
 #pragma use_lmw_stmw off
-extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(void *manager, void *voice) {
+/* Detaches voice from the manager's free-voice link list (manager+0x14) and inserts it before the active-list end sentinel (manager+0x20/+0x24), with interrupts disabled; DB_ASSERT null checks on voice (0x21D) and the list node (0x233). */ extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(void *manager, void *voice) {
     if (voice == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80321F80, 0x21D, lbl_80321FE8);
     }
@@ -1341,15 +1341,15 @@ extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7
     if (voice == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
     }
-    void *end;
-    void *link = (char *)voice + 0x1A8;
-    Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((char *)manager + 0x14, link);
-    end = (char *)manager + 0x24;
+    void *endNode;
+    void *node = (char *)voice + 0x1A8;
+    Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((char *)manager + 0x14, node);
+    endNode = (char *)manager + 0x24;
     if (voice == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
     }
-    void *iterator = end;
-    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((char *)manager + 0x20, &iterator, link);
+    void *iterator = endNode;
+    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((char *)manager + 0x20, &iterator, node);
     OSRestoreInterrupts(secondState);
     OSRestoreInterrupts(firstState);
 }
