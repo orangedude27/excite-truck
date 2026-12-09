@@ -1701,21 +1701,22 @@ extern char lbl_8055D090;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-/* Service the texture manager's pending load requests: for each request whose async read finished, fill its slot-table record, create the mip texture, release the read handle, move the request to the in-progress list and mark the slot done; restart from the list head while any request completed. */ void processTextureRequests(void *texMgr) {
-    struct { int *v; } w_request;
-    register int zero = 0;
-    register int doneFlag = 2;
-    struct { int v; } w_entrySlot;
-    register char *manager = (char *)texMgr;
-    #define request w_request.v
-    #define entry w_entrySlot.v
+void processTextureRequests(void *managerRoot) {
+    struct { int *v; } requestRef;
+    register int nullValue = 0;
+    register int slotDoneFlag = 2;
+    struct { int v; } entrySlot;
+    register char *manager = (char *)managerRoot;
+    #define request requestRef.v
+    #define entry entrySlot.v
     int loadedSize;
     int loadedBlock;
 
-    /* Process the manager's pending texture requests: for a request whose async
-     * resource is loaded, fill its 0x4C-byte record in gTextureSlotTable, tag it
-     * "LOADED", accumulate its size into +0x18, and mark its status slot at
-     * +0x40 done; then restart from the list head until none is ready. */
+    /* Walk the pending request list: for a request whose async resource has
+     * finished loading, fill its 0x4C-byte record in gTextureSlotTable, create
+     * the mip texture, tag the record "LOADED", accumulate its size into the
+     * manager's +0x18 counter and mark the request's status slot at +0x40 done,
+     * then restart from the list head until no request completes. */
 outer:
     request = *(int **)manager;
     entry = -2;
@@ -1728,10 +1729,10 @@ outer:
                 *(int *)(entry + 0x40) = loadMipTexture((void *)loadedBlock,
                     (void *)request[3],
                     (void *)*(int *)(gTextureSlotTable + 0x34 + request[1] * 0x4C));
-                request[3] = zero;
+                request[3] = nullValue;
                 fn_8012C958(request[0]);
-                request[0] = zero;
-                request[2] = zero;
+                request[0] = nullValue;
+                request[2] = nullValue;
                 TexRequestMoveToFront((int **)(manager + 4), (int)manager, request);
                 ((void (*)(void *, const char *))fn_802CB3F8)(
                     (void *)(entry + 4), &lbl_8055D090);
@@ -1743,7 +1744,7 @@ outer:
         request = *(int **)((char *)request + 0x14);
     }
     if (entry != -2) {
-        *(int *)(manager + entry * 0x14 + 0x40) = doneFlag;
+        *(int *)(manager + entry * 0x14 + 0x40) = slotDoneFlag;
         goto outer;
     }
 #undef request
