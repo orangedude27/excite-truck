@@ -288,30 +288,39 @@ extern char lbl_8032A0A0[];
 void freeRingHeapBlock(void *, u8 *, s32, s32);
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void MemFreeRing(s32 ptr, s32 arg1) {
+void MemFreeRing(s32 ptr, s32 allocSource) {
+    /* Free the ring-buffer allocation at `ptr` back to the debug heap: pick the
+     * ring whose address range owns the block (primary first) and free it there.
+     * With the heap subsystem switched off nothing is freed, and the call is only
+     * logged when the verbose flag is set. */
+    #define heapDisabled       lbl_8055DF80
+    #define heapVerbose        lbl_8055DF88
+    #define memFreeDisabledMsg lbl_8032A0A0 /* "MemFree: Subsystem is disabled." */
     s32 inPrimaryBuffer;
     u32 bufferStart;
     u32 bufferEnd;
 
-    /* Free a ring-buffer allocation from the primary or secondary heap, if enabled. */
-    if (((s32)lbl_8055DF80 == 0) || (ptr != 0)) {
+    if (((s32)heapDisabled == 0) || (ptr != 0)) {
         heapNoopHook();
-        if (((s32)lbl_8055DF80 == 0) && ((u8)lbl_8055DF88 != 0))
-            ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8032A0A0);
+        if (((s32)heapDisabled == 0) && ((u8)heapVerbose != 0))
+            ((s32 (*)(const char *, ...))Abend_Panic)(memFreeDisabledMsg);
 
         inPrimaryBuffer = 0;
-        bufferStart = *(u32 *)(lbl_8041E140 + 0xC);
+        bufferStart = *(u32 *)(heapRingPrimary + 0xC);
         if ((u32)ptr >= bufferStart) {
-            bufferEnd = bufferStart + *(u32 *)(lbl_8041E140 + 8);
+            bufferEnd = bufferStart + *(u32 *)(heapRingPrimary + 8);
             if ((u32)ptr < bufferEnd)
                 inPrimaryBuffer = 1;
         }
         if (inPrimaryBuffer != 0) {
-            ((void (*)(void *, u8 *, s32))freeRingHeapBlock)(lbl_8041E140, (u8 *)ptr, arg1);
+            ((void (*)(void *, u8 *, s32))freeRingHeapBlock)(heapRingPrimary, (u8 *)ptr, allocSource);
             return;
         }
-        ((void (*)(void *, u8 *, s32))freeRingHeapBlock)(lbl_8041E160, (u8 *)ptr, arg1);
+        ((void (*)(void *, u8 *, s32))freeRingHeapBlock)(heapRingSecondary, (u8 *)ptr, allocSource);
     }
+    #undef heapDisabled
+    #undef heapVerbose
+    #undef memFreeDisabledMsg
 }
 #pragma scheduling on
 #pragma dont_inline reset
