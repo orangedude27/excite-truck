@@ -21,7 +21,7 @@ int fn_802BD070(void *);
 void fn_80128668(void *);
 extern int ResourceEntry_GetName(int);
 extern void Abend_Panic(const char *, ...);
-extern int fn_802B110C(void *, int);
+extern int callWithCallback(void *, int);
 /* The tree list loaded from "treelist.trl" (its "TLST" block, held in
    lbl_8055FAB8): entryCount entries of TREE_ENTRY_SIZE bytes at `entries`,
    every entry beginning with the tree's name (fn_802BD194 looks one up).
@@ -117,7 +117,7 @@ int fn_802BC4E0(void *__restrict node) {
     int texture = ResourceEntry_GetName(*(int *)((char *)node + 4));
     if (fn_8012C33C() == 0)
         Abend_Panic((const char *)&lbl_8034AB38, texture);
-    return fn_802B110C(&fn_802BC334, texture);
+    return callWithCallback(&fn_802BC334, texture);
 }
 double mslSqrt(float, float);
 #pragma push

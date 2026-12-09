@@ -671,7 +671,7 @@ void **fn_802B2934(void *vec, void **__restrict pValue) {
 extern void fn_802B2C34(void (*)(void *), void *);
 extern char lbl_8055CDE0[8], lbl_8055CDE8[4], lbl_8055CDEC[4];
 extern void MRModel_LoadModel(void *);
-extern int fn_802B110C(void *, int);
+extern int callWithCallback(void *, int);
 extern int ResourceEntry_GetName(void *);
 extern void Abend_Panic(const char *, ...);
 #pragma push
@@ -705,7 +705,7 @@ extern "C" void *fn_802B2958(void *arg0, void *arg1) {
                 value = *(int *)((char *)child + 12);
                 valid = 0;
                 if (value != 0) {
-                    *(int *)(p + 8) = ((int (*)(void *, int))fn_802B110C)((void *)fn_802B1D38, key);
+                    *(int *)(p + 8) = ((int (*)(void *, int))callWithCallback)((void *)fn_802B1D38, key);
                     if (*(int *)(p + 8) == -2)
                         Abend_Panic(base + 0x80, key);
                     *(int *)(p + 4) = value;

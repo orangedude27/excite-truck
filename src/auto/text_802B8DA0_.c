@@ -103,7 +103,7 @@ extern int sRenderEntryCache[];
 extern char sXlteNameBuf;
 extern int sXlteTypeTag;
 extern char sXLFanEmitterTextureNotFoundMsg[];
-extern int fn_802B110C(void *, char *);
+extern int callWithCallback(void *, char *);
 extern int Abend_Panic(const char *, ...);
 extern void *lbl_8055FA78;
 extern void *lbl_8055FA80;
@@ -203,7 +203,7 @@ void *acquireRenderEntry(int slot, void *source) {
             entry->name = name;
             data = *(void * volatile *)((char *)source + 8);
             if (*(volatile signed char *)name != 0)
-                state = fn_802B110C((void *)loadTextureFromPath, name);
+                state = callWithCallback((void *)loadTextureFromPath, name);
             else
                 state = -2;
             entry->state = state;
@@ -1325,7 +1325,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
         virtual void v12(); virtual unsigned long long value(void *);
     };
     extern int Abend_Panic(const char *, ...);
-    extern int fn_802B110C(void *, char *);
+    extern int callWithCallback(void *, char *);
     extern int stricmp(const char *,const char *);
     extern void fn_801602B0(void *);
     extern void fn_8016029C(void *, void *);
@@ -1391,7 +1391,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     entry=(int *)operatorNew(0x10,&sXlteTypeTag);
     if(entry) {
         entry[0]=(int)name;
-        if ((signed char)*name) state=fn_802B110C((void *)loadTextureFromPath,name);
+        if ((signed char)*name) state=callWithCallback((void *)loadTextureFromPath,name);
         else state=-2;
         entry[1]=state;
         if(state==-2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg,name);
@@ -1517,7 +1517,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     };
     extern int Abend_Panic(const char *, ...);
     extern int stricmp(const char *,const char *);
-    extern int fn_802B110C(void *, char *);
+    extern int callWithCallback(void *, char *);
     extern void fn_801602B0(void *);
     extern void fn_80160B18(void *);
     extern void fn_8016029C(void *, void *);
@@ -1576,7 +1576,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
             entry[0] = (int)name;
-            if ((signed char)*name) state = fn_802B110C((void *)loadTextureFromPath, name);
+            if ((signed char)*name) state = callWithCallback((void *)loadTextureFromPath, name);
             else state = -2;
             entry[1] = state;
             if (state == -2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg, name);
@@ -1990,7 +1990,7 @@ clear_nodes:
 
 extern int sRenderEntryCache[];
 extern char lbl_8034AA50[];
-extern int fn_802B110C(void *, char *);
+extern int callWithCallback(void *, char *);
 extern int releaseTextureRef(void);
 extern int Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
@@ -2006,7 +2006,7 @@ void fn_802BB674(char *arg0, int arg1) {
         if (*(volatile int *)&entry->state != -2) releaseTextureRef();
         first = *arg0;
         result = -2;
-        if (first != 0) result = fn_802B110C(loadTextureFromPath, arg0);
+        if (first != 0) result = callWithCallback(loadTextureFromPath, arg0);
         entry->state = -2;
         entry->state = result;
         entry->name = arg0;

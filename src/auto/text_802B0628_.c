@@ -59,7 +59,7 @@ extern float lbl_80564BC4;
 extern float lbl_80564BC8;
 extern float lbl_80564BCC;
 void fn_802B111C(void *);
-void fn_802B110C(void (*)(void *), void *);
+void callWithCallback(void (*)(void *), void *);
 extern char isSoftWaterMapPresent(void);
 void fn_802B8AE0(void *, void *);
 void fn_802B0710(void);
@@ -380,7 +380,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
                                 *(float *)(item + 4) = *(pa - 1);
                                 *(float *)(item + 8) = fb;
                                 *(int *)(item + 0xC) = t - 1;
-                                v = ((int (*)(void *, void *))fn_802B110C)((void *)fn_802B0628, tex);
+                                v = ((int (*)(void *, void *))callWithCallback)((void *)fn_802B0628, tex);
                                 *(int *)item = v;
                                 if (*(int *)item == -2) {
                                     Abend_Panic(sbase + 0xB4, tex);
@@ -440,7 +440,7 @@ typedef struct { float x, y, z; } Vec3_802B;
 #pragma push
 #pragma scheduling invalid_target
 /* Generic indirect-call trampoline: invoke the callback with one opaque argument. */
-void fn_802B110C(void (*callback)(void *), void *arg) {
+void callWithCallback(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 #pragma scheduling invalid_target
