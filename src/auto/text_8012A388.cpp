@@ -1320,7 +1320,7 @@ extern "C" void unlinkListNode(void **headPtr, void *node) {
     }
 }
 
-extern "C" const char lbl_8032AAFC[];
+extern "C" const char sForgetTooManyMsg[];
 #pragma scheduling reset
 /* Decrement a control block's refcount and invoke a release callback/cleanup when it reaches zero. */
 extern "C" s32 releaseResourceRef(void *ownerPtr, void *onRelease, s32 releaseArg) {
@@ -1341,7 +1341,7 @@ extern "C" s32 releaseResourceRef(void *ownerPtr, void *onRelease, s32 releaseAr
     if (*(s32 *)(controlBlock + 0x38) != 0) {
         *(s32 *)(controlBlock + 0x38) -= 1;
     } else {
-        Abend_Log(lbl_8032AAFC, controlBlock);
+        Abend_Log(sForgetTooManyMsg, controlBlock);
     }
     if (*(s32 *)(controlBlock + 0x38) == 0) {
         if (onRelease != NULL) {
