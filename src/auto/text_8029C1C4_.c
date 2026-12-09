@@ -303,7 +303,7 @@ void fn_8029C650(void) {
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma inline_depth(0)
-void checkWaterPoolSeparation(void) {
+/* Validate water pool config: panic "water: pools are too close" if any two pool bounding spheres are closer than kWaterPoolMinSeparation (250) apart. */ void checkWaterPoolSeparation(void) {
     extern void getObjectBoundingSphere(void *, float *, float *);
     extern float PSQUATMultiply(float *, float *);
     extern char kWaterPoolsTooCloseMsg[];
