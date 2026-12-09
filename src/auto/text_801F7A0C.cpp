@@ -1525,7 +1525,7 @@ extern "C" void fn_801F96A8(void *name) {
 }
 
 /* Look up a named "object_properties" node: search the owner list via fn_801F95C4, using the object-properties predicate fn_801F948C, for a node whose name matches `name`. */
-extern "C" void fn_801F96B8(void *name) {
+extern "C" void findObjectPropertiesNode(void *name) {
     fn_801F95C4((void *)fn_801F948C, name);
 }
 
@@ -1924,8 +1924,8 @@ extern "C" void initStaticGobSubsystem(void *context) {
     lbl_8055EC74 = (void **)allocated;
     lbl_8055EC78 = 0x2710;
     lbl_8055EC64 = zero;
-    lbl_8055EC68 = ((void *(*)(void *))fn_801F96B8)((void *)lbl_8055B390);
-    lbl_8055EC70 = (s32)(u32)((void *(*)(void *))fn_801F96B8)((void *)lbl_8055B2C4);
+    lbl_8055EC68 = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
+    lbl_8055EC70 = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
     ((void (*)(void *))fn_8020401C)(context);
     Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
 }
