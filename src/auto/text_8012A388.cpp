@@ -2528,7 +2528,7 @@ extern "C" void *memcpy(void *, const void *, u32);
 extern "C" u8 sEffectVTable[];
 namespace nw4r { namespace ef {
 // Effect: the game's effect object.  Its vtable is sEffectVTable (+0x8 the
-// deleting destructor __dt__Q34nw4r2ef6EffectFv, +0xC fn_8012F06C,
+// deleting destructor __dt__Q34nw4r2ef6EffectFv, +0xC pumpResLoadQueue,
 // +0x18 fn_8012DCC0); the one instance, gResTocManager, is the 0xA24-byte
 // "AsyncSetQ" queue initResTocManager allocates and fn_8012DD00 deletes.
 class Effect {
@@ -3430,7 +3430,7 @@ extern "C" s32 fn_8012EFB0(void *stream, void *dst, s32 length) {
 extern "C" s32 getLoadState(s32);
 #pragma scheduling invalid_target
 /* Pumps queued resource requests on this loader: starts idle requests, attaches completed resources into the global list, and pops them, guarded by the busy flag at +0xA20. */
-extern "C" void fn_8012F06C(void *arg0) {
+extern "C" void pumpResLoadQueue(void *arg0) {
     u8 *loader = (u8 *)arg0;
     if (loader[0xA20] == 0) {
         s32 one = 1;
