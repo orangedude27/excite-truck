@@ -549,7 +549,7 @@ extern float lbl_80562F10;
 extern float lbl_80562F14;
 extern float lbl_80562F18;
 extern int lbl_8055B0C0;
-extern int lbl_8055EBEC;
+extern int wheelModTable;
 extern int lbl_8055EBF0;
 int stricmp(const char *, const char *);
 void initWheelMod(int, const char *);
@@ -559,15 +559,15 @@ int getOrCreateWheelMod(const char *name) {
     int i = 0;
     /* Look up a wheel mod by name in the detached wheel table; create and initialize if missing. */
     while (i < lbl_8055EBF0) {
-        if (stricmp((const char *)(lbl_8055EBEC + offset), name) == 0) {
-            return lbl_8055EBEC + i * 0x138;
+        if (stricmp((const char *)(wheelModTable + offset), name) == 0) {
+            return wheelModTable + i * 0x138;
         }
         offset += 0x138;
         i++;
     }
     {
         int index = lbl_8055EBF0;
-        int result = lbl_8055EBEC + index * 0x138;
+        int result = wheelModTable + index * 0x138;
         lbl_8055EBF0 = index + 1;
         initWheelMod(result, name);
         return result;
@@ -586,7 +586,7 @@ int fn_801F0AA0(void)
   int count;
   int i;
   float value;
-  lbl_8055EBEC = fn_8012850C(0x9C0, lbl_8033A4D4);
+  wheelModTable = fn_8012850C(0x9C0, lbl_8033A4D4);
   lbl_8055EBF0 = 0;
   value = lbl_80562F2C;
   off1 = 0;
@@ -595,7 +595,7 @@ int fn_801F0AA0(void)
     count = i * 2;
     if (1)
     {
-      p = (int *) (lbl_8055EBEC + off1);
+      p = (int *) (wheelModTable + off1);
       *((char *) p) = 0;
       off2 = off1; off2 += 0x138;
       p[5] = count + 1;
@@ -652,7 +652,7 @@ int fn_801F0AA0(void)
         *((char *) (((char *) p) + 0xE4)) = 0;
         p[58] = 0;
         p[75] = 0;
-        *((char *) (p = (int *) (lbl_8055EBEC + off2))) = 0;
+        *((char *) (p = (int *) (wheelModTable + off2))) = 0;
         off1 = off2 + 0x138;
         p[4] = count + 2;
         p[12] = -1;
@@ -737,8 +737,8 @@ int fn_801F0CC4(int unused) {
     };
     int i, j, k, l;
     for (i = 0; i < lbl_8055EBF0; i++) {
-        struct SubEntry *sub = ((struct WheelMod *)lbl_8055EBEC)[i].sub;
-        for (j = 0; j < ((struct WheelMod *)lbl_8055EBEC)[i].subCount; j++) {
+        struct SubEntry *sub = ((struct WheelMod *)wheelModTable)[i].sub;
+        for (j = 0; j < ((struct WheelMod *)wheelModTable)[i].subCount; j++) {
             for (k = 0; k < 2; k++) {
                 if (sub[j].a[k] != -1) {
                     fn_802C6CF8(sub[j].a[k]);
@@ -748,12 +748,12 @@ int fn_801F0CC4(int unused) {
                 }
             }
         }
-        for (l = 0; l < ((struct WheelMod *)lbl_8055EBEC)[i].listCount; l++) {
-            fn_802C6CF8(((struct WheelMod *)lbl_8055EBEC)[i].list[l].id);
+        for (l = 0; l < ((struct WheelMod *)wheelModTable)[i].listCount; l++) {
+            fn_802C6CF8(((struct WheelMod *)wheelModTable)[i].list[l].id);
         }
     }
-    fn_80128670(lbl_8055EBEC);
-    lbl_8055EBEC = 0;
+    fn_80128670(wheelModTable);
+    wheelModTable = 0;
     lbl_8055EBF0 = 0;
 }
 #pragma pop
