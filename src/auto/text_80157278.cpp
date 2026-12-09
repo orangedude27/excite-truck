@@ -4729,7 +4729,7 @@ extern "C" void fn_801593F0(Unk801577F0* self) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_80159488(Unk801577F0* object) {
+extern "C" void stopBonusTracker(Unk801577F0* object) {
     f32 zero = 0.0f;
     s32 index = 0;
     s32 byteOffset = 0;
