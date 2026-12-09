@@ -2478,14 +2478,14 @@ char *strcpy(char *, const char *);
 char *strchr(const char *, int);
 s32 FileOpenSecondary(const char *);
 void closeFileHandle(s32 *);
-__declspec(section ".sdata") extern char lbl_80559E70[5];
+__declspec(section ".sdata") extern char sTxtExt[5];
 extern char lbl_8032D28C[];
 }
 #pragma dont_inline on
 #pragma scheduling invalid_target
 extern "C" void dumpObjectTables(void *arg0) {
     /* Replace an object's name extension with ".txt", resolve it, apply loaded data to sub-objects at +0x2C/+0x30/+0x34/+0x3C, and release the handle. */
-    strcpy(gameStrrchr((char *)arg0 + 5, '.'), lbl_80559E70);
+    strcpy(gameStrrchr((char *)arg0 + 5, '.'), sTxtExt);
     char *name = (char *)arg0;
     name += 5;
     if (strchr(name, '/') != 0)
