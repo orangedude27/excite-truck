@@ -18,7 +18,7 @@ extern int operatorNewArray(int, int *);
 extern void fn_802CB424(void);
 extern void Abend_Log(const char *, ...);
 extern int fn_802D92B8(int);
-extern int lbl_8055D03C;
+extern int lightmapTextureSlot;
 extern char lbl_8034B5F0[];
 void fn_802CAC54(int);
 void destroyTextureManager(void);
@@ -84,11 +84,11 @@ typedef struct SimpleHeap {
     if (textureId == -1)
         Abend_Panic(messages + 0x40, nullTextureName);
     textureId = ((int (*)(int, int))RegisterTextureByName)((int)(messages + 0x60), 0);
-    lbl_8055D03C = textureId;
+    lightmapTextureSlot = textureId;
     if (textureId != -1) {
         Abend_Log(messages + 0x6C);
         lightmapEntry = gTextureSlotTable;
-        lightmapEntry += lbl_8055D03C * 0x4C;
+        lightmapEntry += lightmapTextureSlot * 0x4C;
         fn_802D92B8(*(int *)(lightmapEntry + 0x28));
         return;
     }
@@ -100,9 +100,9 @@ typedef struct SimpleHeap {
        512 0x4C-byte texture slots still in use, then free the texture pool. */
     int byteOffset;
     int slotIndex;
-    if (lbl_8055D03C != -1) {
-        fn_802CAC54(lbl_8055D03C);
-        lbl_8055D03C = -1;
+    if (lightmapTextureSlot != -1) {
+        fn_802CAC54(lightmapTextureSlot);
+        lightmapTextureSlot = -1;
     }
     fn_802CAC54(gDefaultTextureSlot);
     gDefaultTextureSlot = -1;
@@ -2052,7 +2052,7 @@ void fn_802CC770(void)
 extern void Abend_Panic(const char *, ...);
 extern char texMsgBadExtractionName[];
 
-extern int lbl_8055D03C;
+extern int lightmapTextureSlot;
 extern char lbl_8034B5F0[];
 void fn_802CAC54(int);
 void destroyTextureManager(void);
