@@ -210,7 +210,7 @@ extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
         storeIndex++;
         storeIdPtr++;
     } while (storeIndex < 2U);
-    Abend_Panic(lbl_803383BC, configName);
+    Abend_Panic(STR_PHOB_CONFIG_NOT_FOUND, configName);
 }
 #pragma scheduling on
 #pragma cplusplus reset
