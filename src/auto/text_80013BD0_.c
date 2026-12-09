@@ -407,35 +407,38 @@ extern void fn_80128668(void *);
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void *destroyRaceOverlay(void *object, s32 deleting) {
-    /* Destructor/cleanup for the object with vtable lbl_802FCE18. */
-    class Obj {
+extern "C" void *destroyRaceOverlay(void *hud, s32 deleting) {
+    /* Destructor for one screen's race HUD (RaceOverlay, see initLapInfoHud): restores the
+     * vtable, removes itself from sRaceOverlays, disposes of its "raceovr.val" save object,
+     * frees its TruckDraw record and its art-set/texture handles (texture id left at -2),
+     * and frees the object itself from the ring heap when deleting is set. */
+    class SaveObject {
     public:
-        virtual void v0(int);
+        virtual void dispose(int);
     };
-    void *child;
-    if (object != 0) {
-        *(void **)object = lbl_802FCE18;
-        lbl_803577E0[*(s32 *)((u8 *)object + 4)] = 0;
-        child = *(void **)((u8 *)object + 0x50);
-        if (child != 0) {
-            ((Obj *)child)->v0(1);
+    void *layout;
+    if (hud != 0) {
+        *(void **)hud = lbl_802FCE18;
+        sRaceOverlays[*(s32 *)((u8 *)hud + 4)] = 0;
+        layout = *(void **)((u8 *)hud + 0x50);
+        if (layout != 0) {
+            ((SaveObject *)layout)->dispose(1);
         }
-        TruckDraw_destroyRecord(*(void **)((u8 *)object + 0x48));
-        *(void **)((u8 *)object + 0x48) = 0;
-        releaseTextureRef(*(s32 *)((u8 *)object + 0x44));
-        *(s32 *)((u8 *)object + 0x44) = -2;
-        releaseArtSet(*(void **)((u8 *)object + 0x40));
-        *(void **)((u8 *)object + 0x40) = 0;
-        releaseArtSet(*(void **)((u8 *)object + 0x3C));
-        *(void **)((u8 *)object + 0x3C) = 0;
-        releaseArtSet(*(void **)((u8 *)object + 0x34));
-        *(void **)((u8 *)object + 0x34) = 0;
-        releaseArtSet(*(void **)((u8 *)object + 0x38));
-        *(void **)((u8 *)object + 0x38) = 0;
-        if (deleting > 0) fn_80128668(object);
+        TruckDraw_destroyRecord(*(void **)((u8 *)hud + 0x48));
+        *(void **)((u8 *)hud + 0x48) = 0;
+        releaseTextureRef(*(s32 *)((u8 *)hud + 0x44));
+        *(s32 *)((u8 *)hud + 0x44) = -2;
+        releaseArtSet(*(void **)((u8 *)hud + 0x40));
+        *(void **)((u8 *)hud + 0x40) = 0;
+        releaseArtSet(*(void **)((u8 *)hud + 0x3C));
+        *(void **)((u8 *)hud + 0x3C) = 0;
+        releaseArtSet(*(void **)((u8 *)hud + 0x34));
+        *(void **)((u8 *)hud + 0x34) = 0;
+        releaseArtSet(*(void **)((u8 *)hud + 0x38));
+        *(void **)((u8 *)hud + 0x38) = 0;
+        if (deleting > 0) fn_80128668(hud);
     }
-    return object;
+    return hud;
 }
 #pragma pop
 
