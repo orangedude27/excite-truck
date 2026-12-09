@@ -96,7 +96,7 @@ s32 fn_800167F4(void);
 s32 fn_802A5384(s32);
 void fn_802A53B0(void *, s32);
 s32 fn_80287B38(void *);
-s32 fn_802A5878(void);
+s32 collectMistChildItems(void);
 s32 RegisterTextureByName(void *, s32);
 void *fn_802AE414(void *);
 s32 fn_802C6FC0(void *, s32, s32);
@@ -206,7 +206,7 @@ extern "C" void fn_802A4ADC(void) {
     s32 playerData = (s32)fn_801E1F44();
     if (fn_800167F4() == 1) fn_802A5384(playerData);
     fn_80287B38((void *)fn_802A53B0);
-    fn_802A5878();
+    collectMistChildItems();
     lbl_8055F89C = RegisterTextureByName((char *)stringBase + 0x28, 0);
     {
         s32 modelPath = (s32)((char *)stringBase + 0x38);
@@ -690,7 +690,7 @@ extern char lbl_8055CBF0;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" s32 fn_802A5878(void) {
+extern "C" s32 collectMistChildItems(void) {
     /* Collect "spar" child items from each list: allocate/init an entry per match and append its handle to lbl_804BCFA8, tracking count in lbl_8055F890. */
     struct Item {
         virtual const char *name();
