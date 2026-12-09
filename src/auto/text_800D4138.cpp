@@ -22637,22 +22637,22 @@ extern "C" s32 fn_800D40B4(s32 arg0, s32 arg1, s32 arg2, void *unused3, void *un
 extern "C" f32 frameEpsilonLow;
 extern "C" f32 frameEpsilonHigh;
 /* Binary-search an 8-byte {f32 key, u16 value} table for a key, preferring the next entry when very close. */
-extern "C" u16 findFrameValue(const void *arg0, u32 arg1, f32 farg0) {
-    const u8 *base = (const u8 *)arg0;
-    if (arg1 == 1 || farg0 <= *(f32 *)base) {
+/* Binary-searches a sorted {f32 frame, u16 value} table for a frame and returns the previous keyframe's value, snapping to the next keyframe's value when the frame is within the ±0.001 epsilon window. */ extern "C" u16 findFrameValue(const void *table, u32 count, f32 frame) {
+    const u8 *base = (const u8 *)table;
+    if (count == 1 || frame <= *(f32 *)base) {
         return *(u16 *)(base + 4);
     }
-    const u8 *end = base + arg1 * 8;
-    if (farg0 >= *(f32 *)(end - 8)) return *(u16 *)(end - 4);
+    const u8 *end = base + count * 8;
+    if (frame >= *(f32 *)(end - 8)) return *(u16 *)(end - 4);
     s32 low = 0;
-    s32 high = arg1 - 1;
+    s32 high = count - 1;
     while (low != high - 1 && low != high) {
         s32 mid = (low + high) / 2;
-        if (farg0 < *(f32 *)(base + mid * 8)) high = mid;
+        if (frame < *(f32 *)(base + mid * 8)) high = mid;
         else low = mid;
     }
     s32 offset = high * 8;
-    f32 delta = farg0 - ((const f32 *)base)[high * 2];
+    f32 delta = frame - ((const f32 *)base)[high * 2];
     s32 found = 0;
     if (frameEpsilonLow < delta && delta < frameEpsilonHigh) found = 1;
     if (found) return *(u16 *)(base + offset + 4);
