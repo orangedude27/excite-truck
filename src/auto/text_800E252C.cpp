@@ -721,11 +721,13 @@ extern "C" void *fn_800E2D74(void *self, int deleteFlag) {
 
 #pragma push
 #pragma use_lmw_stmw off
+#pragma always_inline on
 static inline nw4hbm::ut::detail::LinkListNode *AxVoiceListNode(void *p)
 {
   (void) ((p != 0) || (Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130), 0));
   return (nw4hbm::ut::detail::LinkListNode *) ((char *) p + 0x1A8);
 }
+#pragma always_inline reset
 extern "C" void fn_800E2E24(void *self)
 {
   if ((*((unsigned char *) (((char *) self) + 0x6C30))) == 0)
