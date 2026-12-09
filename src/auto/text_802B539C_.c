@@ -2,7 +2,7 @@
 // (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
-// loadUMat (fn_802B57B8), TEMPPLACEHOLDER_SHUTDOWN (fn_802B5808), collectMaterialSets
+// loadUMat (fn_802B57B8), TEMPPLACEHOLDER_SHUTDOWN (shutdownUMat), collectMaterialSets
 // (fn_802B58E0), getMaterialSet (fn_802B59A4), getGlobalParameters (fn_802B59CC).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -245,12 +245,12 @@ extern "C" void fn_802B57B8(void) {
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-/* fn_802B5808 - UMat shutdown: hands back everything the module loaded.
+/* shutdownUMat - UMat shutdown: hands back everything the module loaded.
  * Every material set gets its four ground/road texture loads released (each
  * marked -2 so nothing frees them twice) and its model freed; then every
  * archive loadUMatArchives opened is deleted and the two lists and the
  * "global_parameters" item are cleared ready for the next load. */
-extern "C" void fn_802B5808(int arg0) {
+extern "C" void shutdownUMat(int arg0) {
     register int set;
     register int offset;
     register int texSlot;
