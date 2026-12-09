@@ -464,7 +464,7 @@ void fn_801C3C14(s32 arg0) {
 extern char sEventTimeFixed;
 extern f32 sFixedEventTime;
 #pragma scheduling invalid_target
-void *appendTimelineEntry(void) {
+/* Allocate the next timeline entry, initialize its time key, and assign a rank one higher than any existing entry with the same key. */ void *appendTimelineEntry(void) {
     /* Allocate the next 0x30C-byte entry in sTimelineEntryTable, initialize its key at +0,
        then assign a rank at +4 one higher than any existing entry with the same key. */
     register s32 byteOffset;
