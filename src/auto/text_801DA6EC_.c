@@ -29,7 +29,7 @@ extern void fn_801D0DDC(void *);
 extern int lbl_803381C0[];
 extern int lbl_80339258[];
 extern void *lbl_8055AD98;
-extern void *lbl_8055E984;
+extern void *gPathManInstance;
 
 #pragma push
 #pragma scheduling invalid_target
@@ -46,7 +46,7 @@ void fn_801DA6EC(void) {
         *(void **)pathMan = vtable;
         vtable = (void **)((char *)vtable + 0x1C);
         *(void **)((char *)pathMan + 4) = vtable;
-        lbl_8055E984 = pathMan;
+        gPathManInstance = pathMan;
         *(int *)((char *)pathMan + 0x5808) = 0;
     }
 }
@@ -79,7 +79,7 @@ void fn_801DA758(int arg0, unsigned char *arg1, int arg2) {
     unsigned char flag;
     float result;
 
-    space = (char *)lbl_8055E984;
+    space = (char *)gPathManInstance;
     i = *(int *)(space + 0x5808);
     entryAddress = (int)space + i * 0x2C;
     *(int *)(space + 0x5808) = i + 1;
@@ -154,7 +154,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
     int count;
     char *result;
 
-    space = lbl_8055E984;
+    space = gPathManInstance;
     name = arg0;
     text = arg1;
     count = 0;
@@ -324,7 +324,7 @@ void *pathmanDestroy(void *object, int freeFlag) {
         void *vtableBase = lbl_80339258;
         *(void **)object = vtableBase;
         *(void **)((char *)object + 4) = (char *)vtableBase + 0x1C;
-        lbl_8055E984 = (void *)0;
+        gPathManInstance = (void *)0;
         entry = (unsigned char *)object + 8;
         for (i = 0; i < *(int *)((char *)object + 0x5808); i++) {
             fn_801D9F44(*(void **)(entry + 0x28), 1);
