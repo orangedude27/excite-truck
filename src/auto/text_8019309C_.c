@@ -2383,8 +2383,10 @@ extern void fn_8018A174(void *);
 extern void fn_8017B4AC(void *, float *, float, float);
 extern float lbl_80562240;
 #pragma cplusplus on
-/* Conditionally applies a random directional impulse to the object's secondary controller. */
-/* If a player car ranks at or after this driver's controller rank, set the driver's spin flag (+0x2A7) and, half the time, reset the vehicle timer and add a random-sign angular spin (basis X at +0x3C scaled by 59.94*1000*massScaleD4) to the vehicle's angular velocity at +0x13C. */ extern "C" void applyRandomSpinToVehicle(void *driver) {
+/* If a player car ranks at or after this driver's controller rank, set the driver's spin flag (+0x2A7)
+ * and, half the time, reset the vehicle timer and add a random-sign angular spin (basis X at +0x3C
+ * scaled by 59.94*1000*massScaleD4) to the vehicle's angular velocity at +0x13C. */
+extern "C" void applyRandomSpinToVehicle(void *driver) {
     float spinImpulse[3];
     float massScale;
     float spinRate;
