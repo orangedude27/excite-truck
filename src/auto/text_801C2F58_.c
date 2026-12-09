@@ -2004,7 +2004,7 @@ void fn_801C7698(void) {
 }
 #pragma pop
 
-extern u8 lbl_8055E83E;
+extern u8 sSampleOverlapFlag;
 extern u8 lbl_8055E841;
 extern s32 lbl_8055E844;
 #define sSampleRandom lbl_8055E841 /* nonzero: append a random sample (-1) instead of a numbered one */
@@ -2035,10 +2035,10 @@ extern s32 floatsNearlyEqual(f32, f32);
 #pragma scheduling off
 extern s32 lbl_8055E82C;
 void fn_801C855C(void);
-extern unsigned char lbl_8055E83E;
+extern unsigned char sSampleOverlapFlag;
 void fn_801C7770(void) {
-    /* Toggle the debug sound-sample "Overlap" flag lbl_8055E83E via its menu callback. */
-    *(s8*)&lbl_8055E83E = !lbl_8055E83E;
+    /* Toggle the debug sound-sample "Overlap" flag sSampleOverlapFlag via its menu callback. */
+    *(s8*)&sSampleOverlapFlag = !sSampleOverlapFlag;
 }
 
 void fn_801C7784(void) {
@@ -2078,7 +2078,7 @@ void addSoundSampleToTimeline(void) {
 
     *(s32 *)((char *)entry + 8) = 3;
     *(u8 *)((char *)entry + 0x15) = lbl_8055E83F;
-    *(u8 *)((char *)entry + 0x14) = lbl_8055E83E;
+    *(u8 *)((char *)entry + 0x14) = sSampleOverlapFlag;
     flag = lbl_8055E840;
     *(s32 *)((char *)entry + 0x10) = flag != 0;
     flag = lbl_8055E841;
@@ -2806,7 +2806,7 @@ void fn_801C855C(void)
   items[2].name = (void *) (&lbl_8055AAA8);
   items[2].callback = (void *) fn_801C7770;
   items[2].id = 0x4;
-  items[2].flags = (s32) (&lbl_8055E83E);
+  items[2].flags = (s32) (&sSampleOverlapFlag);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
   items[3].name = (void *) (base + 0x784);
   items[3].callback = (void *) fn_801C7784;
