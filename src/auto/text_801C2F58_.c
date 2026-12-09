@@ -56,7 +56,7 @@ extern void DBPrintf_80179758(const char *, ...);
 
 /* AI-think interlude command the debug menu builds up; fn_801C82E0 appends it as an
  * entry of type 5, taking the behaviour from sInterludeMode, the index from
- * lbl_8055E864 (typed into the text field) and the position from sInterludeX/Z. */
+ * sInterludeIndex (typed into the text field) and the position from sInterludeX/Z. */
 #define sInterludeMode lbl_8055E854 /* entry+0x210: behaviour picked from the submenu (0 = Park, 3 = Follow) */
 #define sInterludeX    lbl_8055E85C /* entry+0x21C: x, from the debug cursor when set by the position submenu */
 #define sInterludeZ    lbl_8055E860 /* entry+0x220: z */
@@ -2168,7 +2168,7 @@ extern char lbl_80438280[];
 extern char lbl_80438380[];
 extern char lbl_8055A95C[7];
 extern char lbl_8055AA44[4];
-extern s32 lbl_8055E864;
+extern s32 sInterludeIndex;
 extern Vec lbl_80438498;
 extern char lbl_8055E83D;
 void fn_801C7A28(void) {
@@ -2407,8 +2407,8 @@ void fn_801C811C(void) {
 }
 
 void fn_801C8150(void) {
-    /* Console callback: parse the integer typed into the input line into lbl_8055E864, then clear the line. */
-    lbl_8055E864 = atoi(sInputLine);
+    /* Console callback: parse the integer typed into the input line into sInterludeIndex, then clear the line. */
+    sInterludeIndex = atoi(sInputLine);
     strcpy(sInputLine, STR_EMPTY);
 }
 
@@ -2423,7 +2423,7 @@ void fn_801C8190(void) {
 extern f32 lbl_8055E85C;
 extern f32 lbl_8055E860;
 extern f32 lbl_8055A958;
-extern s32 lbl_8055E864;
+extern s32 sInterludeIndex;
 extern char sInterludeWhoList[];
 extern char sInterludeWhoNotList[];
 extern char lbl_80336FDC[];
@@ -2471,7 +2471,7 @@ void fn_801C821C(void) {
 void fn_801C8298(void) {
     strcpy(sInterludeWhoList, STR_EMPTY);
     strcpy(sInterludeWhoNotList, STR_EMPTY);
-    lbl_8055E864 = 0;
+    sInterludeIndex = 0;
     fn_801C7BA0();
 }
 #pragma scheduling on
@@ -2482,7 +2482,7 @@ void fn_801C82E0(void) {
     extern f32 lbl_8055E85C;
     extern f32 lbl_8055E860;
     extern f32 sInterludeTime;
-    extern s32 lbl_8055E864;
+    extern s32 sInterludeIndex;
     Unk_80437D88 *base = &lbl_80437D88;
     void *obj;
     f32 value = (f32)atof((char *)base + 0x368);
@@ -2498,7 +2498,7 @@ void fn_801C82E0(void) {
     *(f32 *)((char *)obj + 0x21C) = lbl_8055E85C;
     *(f32 *)((char *)obj + 0x220) = lbl_8055E860;
     *(f32 *)((char *)obj + 0x218) = sInterludeTime;
-    *(s32 *)((char *)obj + 0x214) = lbl_8055E864;
+    *(s32 *)((char *)obj + 0x214) = sInterludeIndex;
     sprintf((char *)base + 0x238, lbl_80336FC4, *(f32 *)obj);
     qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
     fn_801C8298();
