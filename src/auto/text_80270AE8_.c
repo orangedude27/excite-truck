@@ -1748,7 +1748,7 @@ void fn_802733F4(void *arg0) {
         goto clear;
     if (*(unsigned char *)&lbl_8055F558 == 0)
         goto clear;
-    idx = fn_80273494(*(int *)((char *)arg0 + 0x10));
+    idx = eventTypeToRegionGroup(*(int *)((char *)arg0 + 0x10));
     if (idx == 6)
         goto clear;
     rec = lbl_8049A258 + idx * 0x14;
@@ -1773,7 +1773,7 @@ void fn_80273490(int mode, void *obj) {
 
 #pragma dont_inline on
 /* Map an event type to its region-group index (0-4 for types 11-15), or 6 if it has no region group. */
-int fn_80273494(int eventType) {
+int eventTypeToRegionGroup(int eventType) {
     switch (eventType) {
     case 11: return 0;
     case 12: return 1;
@@ -1785,7 +1785,7 @@ int fn_80273494(int eventType) {
 }
 #pragma dont_inline reset
 
-/* The five region groups of the event types fn_80273494 maps 11..15 onto (the table at
+/* The five region groups of the event types eventTypeToRegionGroup maps 11..15 onto (the table at
  * 0x8049A258).  A group is the run of region records from `start` to `start + count` in
  * the table at 0x80346BA0; `cursor` is which of them is current.  fn_80273354 fills the
  * groups in and fn_802733F4 advances a cursor, wrapping it back to 0 at `count`. */
@@ -1817,7 +1817,7 @@ typedef struct RegionRecord {
 /* A four-bit report on the region an event type is pointed at: 0x1 when that record's
  * flag24 is clear, 0x4 when its flag25 is clear, 0x2 when it is a kind-2 region and 0x8
  * when it is a kind-0 one -- or 0x8 for every type while lbl_8055F480 is set.  An event
- * type with no region group of its own (fn_80273494's 6, and 0, which type 11 shares)
+ * type with no region group of its own (eventTypeToRegionGroup's 6, and 0, which type 11 shares)
  * answers from its kind alone: kind 0 gives 0x8, kind 1 nothing, kind 2 0x6 and anything
  * else 0x5 -- the same bits a record with both flags clear and another kind would give.
  * The repeated `eventType == 1` test is the original's; the target keeps the dead branch
@@ -1825,7 +1825,7 @@ typedef struct RegionRecord {
 int getEventRegionFlags(int eventType) {
     extern unsigned char lbl_8055F480;
     extern unsigned char lbl_80346BA0[];
-    int group = fn_80273494(eventType);
+    int group = eventTypeToRegionGroup(eventType);
     int flags = 0;
     RegionGroup *entry;
     RegionRecord *state;
@@ -1881,7 +1881,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern void transformPoint(void *, float *, void *);
   extern void fn_802704D0();
   extern void fn_802704D4(s32, void *);
-  extern s32 fn_80273494(s32);
+  extern s32 eventTypeToRegionGroup(s32);
   extern void fn_80273BD0(void);
   extern void fn_80274268(void);
   extern void Abend_Log(const char *, ...);
@@ -2000,7 +2000,7 @@ void fn_80273604(void *arg0, s32 arg1)
 
     case 7:
     {
-      s32 other = fn_80273494(*((s32 *) (((u8 *) arg0) + 4)));
+      s32 other = eventTypeToRegionGroup(*((s32 *) (((u8 *) arg0) + 4)));
       if (((other != 6) && (other != 0)) && (other != arg1))
       {
         u8 *otherTable = ((u8 *) (&lbl_8049A258)) + (other * 0x14);
