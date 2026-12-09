@@ -163,28 +163,28 @@ extern "C" void fn_80128668(void *);
 extern "C" s32 lbl_8055EDBC;
 extern "C" u8 lbl_8033C1E0[];
 /* Destroy this sound-object collection, deleting owned items and freeing when requested. */
-extern "C" void *destroyEngineSoundCollection(void *collection, s32 shouldFree) {
+/* Destroy an engine-sound collection: reset its vtable, destroy each owned sound entry, decrement the global collection count (unregistering the update alarm when the last collection goes), and optionally free the object; returns collection. */ extern "C" void *destroyEngineSoundCollection(void *collection, s32 shouldFree) {
     struct ItemDummy {
         virtual void m0(s32) = 0;
     };
-    u8 *block;
-    void *entry;
-    s32 blockIndex;
+    u8 *soundBlock;
+    void *soundEntry;
+    s32 soundIndex;
 
     /* Destroy an engine-sound collection: reset its vtable, destroy each owned sound entry (m0(1)), decrement the global collection count (unregistering the update alarm when the last collection goes), and optionally free the object; returns collection. */
     if (collection != 0) {
         *(s32 *)collection = (s32)&lbl_8033C1E0[0];
-        block = (u8 *)collection;
-        blockIndex = 0;
+        soundBlock = (u8 *)collection;
+        soundIndex = 0;
         goto check;
     loop:
-        entry = *(void **)(block + 4);
-        if (entry != 0)
-            ((ItemDummy *)entry)->m0(1);
-        block += 0x34;
-        blockIndex += 1;
+        soundEntry = *(void **)(soundBlock + 4);
+        if (soundEntry != 0)
+            ((ItemDummy *)soundEntry)->m0(1);
+        soundBlock += 0x34;
+        soundIndex += 1;
     check:
-        if (blockIndex < *(s32 *)((u8 *)collection + 0x13C))
+        if (soundIndex < *(s32 *)((u8 *)collection + 0x13C))
             goto loop;
         if (--lbl_8055EDBC == 0)
             removeBgCallback((void *)fn_80209904);
