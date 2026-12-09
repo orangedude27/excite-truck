@@ -13,7 +13,7 @@ extern int defaultTextureName;
 extern int DrawList_isOutsideScene(void);
 extern int drCreateTexture(void *, unsigned int);
 extern int nullTextureName;
-extern int lbl_8055D040;
+extern int texListHeapName;
 extern int operatorNewArray(int, int *);
 extern void fn_802CB424(void);
 extern void Abend_Log(const char *, ...);
@@ -69,7 +69,7 @@ typedef struct SimpleHeap {
     int textureId;
     register int lightmapEntry;
 
-    gTextureSlotTable = operatorNewArray(0x9800, &lbl_8055D040);
+    gTextureSlotTable = operatorNewArray(0x9800, &texListHeapName);
     fn_802CB424();
     slotIndex = 0;
     recordOffset = 0;
