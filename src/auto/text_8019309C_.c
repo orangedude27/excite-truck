@@ -8,7 +8,7 @@ extern void fn_8018A174(void *);
 extern void fn_801961F8(void);
 extern void fn_80195B28(void *, float);
 extern void fn_8019416C(void);
-extern void fn_801945F8(void *);
+extern void initLateralDirectionScaleChecked(void *);
 extern void fn_80196DC4(void *);
 extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
@@ -423,13 +423,13 @@ void fn_8019386C(void *object) {
     fn_80193CE0(object);
 }
 
-/* Single-argument entry point (callback shape) for fn_801945F8, the routine that
+/* Single-argument entry point (callback shape) for initLateralDirectionScaleChecked, the routine that
  * sets up a driver's lateral direction scale once its vehicle (+0x294) and
  * sub-object (+0x288) states allow it: tail-calls it with the driver untouched
- * and the "console" name as the extra tag argument. fn_801945F8 is defined
+ * and the "console" name as the extra tag argument. initLateralDirectionScaleChecked is defined
  * taking only the driver, so the call goes through a two-argument cast. */
 void fn_80193870(void *driver) {
-    ((void (*)(void *, const char *))fn_801945F8)(driver, lbl_8055A4B8);
+    ((void (*)(void *, const char *))initLateralDirectionScaleChecked)(driver, lbl_8055A4B8);
 }
 
 void fn_80193878(void *driver) {
@@ -495,7 +495,7 @@ extern "C" void *constructAIDriver(void *driver) {
 #pragma scheduling on
 }
 #pragma cplusplus reset
-extern void fn_801945F8(void *);
+extern void initLateralDirectionScaleChecked(void *);
 extern float lbl_80562140, lbl_80562144, lbl_80562178, lbl_8056217C;
 extern void applyPhysicsImpulse(void *, float *, float *, float);
 extern void fn_80193D30(void *);
@@ -1013,7 +1013,7 @@ extern "C" void updateDriverActiveState(void *driver) {
             break;
         case 1:
             if ((*(int *)((char *)driver + 0x2D0) & 0x200) == 0)
-                ((void (*)(void *, const char *))fn_801945F8)(driver, sDisabled);
+                ((void (*)(void *, const char *))initLateralDirectionScaleChecked)(driver, sDisabled);
             break;
         case 0:
             setDriverPendingAction(driver);
@@ -1046,7 +1046,7 @@ extern float lbl_8056215C;
 /* Initialize the driver's lateral direction scale via fn_80194590, except in a
  * specific race state: when the object at +0x294 has kind 0x50, skip unless the
  * object at +0x288 holds 3 at +0x24. */
-void fn_801945F8(void *driver) {
+void initLateralDirectionScaleChecked(void *driver) {
     if (*(int *)((unsigned char *)*(void **)((unsigned char *)driver + 0x294) + 0x1F0) == 0x50) {
         if (*(int *)((unsigned char *)*(void **)((unsigned char *)driver + 0x288) + 0x24) != 3) {
             return;
