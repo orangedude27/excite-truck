@@ -506,7 +506,7 @@ void *fn_80138438(void *);
 void *fn_8013846C(void *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_801384A0(void *arg0, int arg1) {
+void recomputeLineNodeLayout(void *arg0, int arg1) {
     /* Recompute index (+0x10) and metric (+0x2C) for every node in the line's
        circular node list (+0x1C), zero the lowest node's index, propagate a
        running maximum over the list, then release the scratch work buffer. */
@@ -553,7 +553,7 @@ void fn_801384A0(void *arg0, int arg1) {
 }
 #pragma dont_inline reset
 #pragma scheduling on
-void fn_801384A0();
+void recomputeLineNodeLayout();
 int deformIdealLineAtPoint(void *, float, float, float);
 void fn_80138958(void *, float *);
 #pragma dont_inline fn_80138594
@@ -895,10 +895,10 @@ void *fn_80138B4C(void *res, void *prev) {
 }
 
 void fn_80138BA0(void *resource, void *token) {
-    /* Recompute the line node layout (fn_801384A0) only when the two values differ;
+    /* Recompute the line node layout (recomputeLineNodeLayout) only when the two values differ;
        both are forwarded unchanged in registers to that tail call. */
     if (resource != token) {
-        fn_801384A0();
+        recomputeLineNodeLayout();
     }
 }
 
