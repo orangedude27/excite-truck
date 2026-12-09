@@ -290,7 +290,7 @@ static inline void swap32(unsigned char *p) {
 #pragma pop
 extern int getResourceData(const char *, int *, int *, signed char *, unsigned char *);
 extern char sTextureMisalignedMsg[];
-extern char lbl_8034B658[];
+extern char sTextureBadVersionMsg[];
 extern void prepareTextureResource(void *, int, int, int);
 #pragma scheduling invalid_target
 /* Loads a "TEX " texture resource by path (texturePath), verifies 128-byte alignment
@@ -307,7 +307,7 @@ extern void prepareTextureResource(void *, int, int, int);
         if ((textureData & 0x7F) != 0)
             Abend_Panic(sTextureMisalignedMsg, texturePath, textureData);
         if (version != 0xF)
-            Abend_Panic(lbl_8034B658, texturePath, version);
+            Abend_Panic(sTextureBadVersionMsg, texturePath, version);
         if (swapEndian != 0)
             prepareTextureResource((void *)textureData, texturePath, 0, flags);
     }
