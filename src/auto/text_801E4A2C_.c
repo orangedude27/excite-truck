@@ -11,7 +11,7 @@
 #define VALIGN_BOTTOM  0x40
 
 extern s32 fn_80128668(s32 *);
-extern s32 fn_802C4C80(s32);
+extern s32 releaseStamp(s32);
 extern s32 gxCanvasStringWidth(const char *);
 extern s32 stampGetOffsets(s32, s32 *, s32 *);
 extern s32 fn_802C501C(void);
@@ -26,7 +26,7 @@ void fn_801E4A2C(s32 *fontObject) {
     /* Destroy a bitmap font: release the STMP stamp resource held at +0x0,
      * then free the font object itself (original name BitmapFont_Destroy). */
     if (fontObject != 0) {
-        fn_802C4C80(*fontObject);
+        releaseStamp(*fontObject);
         fn_80128668(fontObject);
     }
 }

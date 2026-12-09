@@ -206,7 +206,7 @@ extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int
 }
 #pragma pop
 extern void freeGxCanvas(void *);
-extern void fn_802C4C80(void *);
+extern void releaseStamp(void *);
 extern void fn_802C2FC4(void *);
 extern void releaseImageArt(void *);
 extern void fn_80128668(void *);
@@ -234,7 +234,7 @@ extern "C" void *destroyUiGroup(void *container, int shouldFree) {
             index--;
         }
         freeGxCanvas((char *)container + 0xC);
-        if (*(void **)container != 0) fn_802C4C80(*(void **)container);
+        if (*(void **)container != 0) releaseStamp(*(void **)container);
         if (*(void **)((char *)container + 4) != 0) fn_802C2FC4(*(void **)((char *)container + 4));
         if (*(void **)((char *)container + 8) != 0) releaseImageArt(*(void **)((char *)container + 8));
         if (shouldFree > 0) fn_80128668(container);

@@ -246,7 +246,7 @@ void fn_8022A8E4(int arg0) {
     extern unsigned char lbl_80497D68[];
     extern void fn_801E4A2C(void *);
     extern void releaseFontBlock(void *);
-    extern void fn_802C4C80(void *);
+    extern void releaseStamp(void *);
     extern void releaseImageArt(void *);
     extern void releaseArtSet(void *);
     unsigned long offset;
@@ -260,7 +260,7 @@ void fn_8022A8E4(int arg0) {
     entry = (unsigned char *)lbl_80490968 + offset;
     if (*(void **)(entry + 4) != 0) fn_801E4A2C(*(void **)(entry + 4));
     if (*(void **)(entry + 8) != 0) releaseFontBlock(*(void **)(entry + 8));
-    if (*(void **)(entry + 0x64) != 0) fn_802C4C80(*(void **)(entry + 0x64));
+    if (*(void **)(entry + 0x64) != 0) releaseStamp(*(void **)(entry + 0x64));
     if (*(void **)(entry + 0x68) != 0) releaseImageArt(*(void **)(entry + 0x68));
     if (*(void **)(entry + 0x6c) != 0) releaseArtSet(*(void **)(entry + 0x6c));
     if (*(void **)(entry + 0x70) != 0) releaseArtSet(*(void **)(entry + 0x70));

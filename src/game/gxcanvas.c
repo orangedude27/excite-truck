@@ -1281,7 +1281,7 @@ typedef void *(*LoadResource)(const char *name, u32 tag, u32 *version,
 extern const char lbl_8034B144[]; /* "Wrong stamp version in \"%s\": %x (expecting %x)" */
 
 /* --- STMP: a stamp, the game's run-length encoded sprite image ---------- */
-/* loadStamp loads one by name, fn_802C4C80 releases it and gxCanvasDrawStamp
+/* loadStamp loads one by name, releaseStamp releases it and gxCanvasDrawStamp
    draws one of its frames onto a canvas: it walks the frame's rows through
    the row table, decodes each row's 8-bit colour indices with one of the
    two palettes and writes them out.  The file is stored little-endian and
@@ -1378,7 +1378,7 @@ ret0:
     return 0;
 }
 #pragma pop
-/* Release a loaded STMP stamp back through the resource manager; NULL is a no-op. The stamp stays in r3 and flows into the tail-called release helper, which is why no argument is written at the call site. */ void fn_802C4C80(Stamp *stamp) {
+/* Release a loaded STMP stamp back through the resource manager; NULL is a no-op. The stamp stays in r3 and flows into the tail-called release helper, which is why no argument is written at the call site. */ void releaseStamp(Stamp *stamp) {
     // Release a loaded STMP stamp back through the resource manager; NULL is a no-op.
     if (stamp == NULL) {
         return;
