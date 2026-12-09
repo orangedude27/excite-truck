@@ -92,7 +92,7 @@ static s32 abs_val(s32 x) {
     return (x ^ sign) - sign;
 }
 
-extern "C" void fn_8021C12C(void *);
+extern "C" void refreshSelectorWidget(void *);
 extern "C" void fn_8021E7D4(void *);
 
 extern "C" s32 OptionList_handleKey(void *, s32);
@@ -2469,7 +2469,7 @@ extern "C" void *initSelectorWidget(void *object, s32 x, s32 y, void *callback, 
     ((Callback *)callback)->GetData(&data, &size);
     if (size > 0)
         fn_80219440(object, 0, (void *)data, size);
-    fn_8021C12C(object);
+    refreshSelectorWidget(object);
     *(s32 *)((u8 *)object + 0x2A8) = 0;
     *(s32 *)((u8 *)object + 0x2AC) = packCellId(x, y);
     return object;
@@ -2478,7 +2478,7 @@ extern "C" void *initSelectorWidget(void *object, s32 x, s32 y, void *callback, 
 extern "C" s32 fn_80129BC4(void);
 extern "C" void *fn_80217BD8(s32, s32, void *);
 extern "C" void fn_8021BE48(void *);
-extern "C" void fn_8021C12C(void *);
+extern "C" void refreshSelectorWidget(void *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void fn_80130568(char *);
 /* When active, registers this widget's key/value pair and caches the resulting handle. */
@@ -2543,13 +2543,13 @@ extern "C" void updateSelectorWidget(void *widget) {
 }
 #pragma pop
 extern "C" void fn_8021C128(void) {
-    /* Tail-call thunk: jump to fn_8021C12C without supplying its widget
+    /* Tail-call thunk: jump to refreshSelectorWidget without supplying its widget
        pointer, so that routine applies/refresh-layouts the selector object
        left in r3 by the caller and flags it active when appropriate. */
-    ((void (*)())fn_8021C12C)();
+    ((void (*)())refreshSelectorWidget)();
 }
 
-extern "C" void fn_8021C12C(void *arg0) {
+extern "C" void refreshSelectorWidget(void *arg0) {
     /* Invoke a virtual method on the object at +0x2A4 for the buffer at +0x254, refresh layout, and flag when active (+0x1A). */
     class Local {
     public:
