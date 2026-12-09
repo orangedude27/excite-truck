@@ -574,7 +574,7 @@ s32 fn_80132098(void* table, s32 index, void* outName, void* outValue) {
 
 extern char strValueTableCantFindEntry[];
 #pragma cplusplus on
-extern "C" s32 getValueFromValueTable(void *table, const char *name) {
+/* Finds the {name,value} entry whose name matches case-insensitively in this value table (count +0xC, entry array +0x10), else in the linked child table via findValueTableEntry; panics with "ValueTable: Can't find entry" if absent, and returns the found entry's value word (+4). */ extern "C" s32 getValueFromValueTable(void *table, const char *name) {
     /* Looks up a named entry in a value table and its parent chain, aborts with an error if missing, and returns the entry's value. */
     class Dummy {
     public:
