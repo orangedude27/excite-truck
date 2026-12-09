@@ -1265,7 +1265,7 @@ extern float readFrameTime(void);
 extern unsigned char MlistIsObjectFlagged(int, int);
 #pragma push
 #pragma processor 750
-void fn_801F6A98(void *group, int visibilityArg) {
+void simulateClothGroup(void *group, int visibilityArg) {
     /* One simulation pass over the uniform cloth group (count at +0x900, stride
      * 0x48): when the global wind is strong enough, build a scaled wind force per
      * ClothEntry and apply it, then relax constraints, re-pin vertices and set
@@ -1399,7 +1399,7 @@ void *fn_801F6D60(void *object, int shouldFree) {
 
 #pragma push
 #pragma scheduling invalid_target
-// fn_801F6DF0: 0x2A0-count/0x54-stride variant of fn_801F6A98 (0x900/0x48).
+// fn_801F6DF0: 0x2A0-count/0x54-stride variant of simulateClothGroup (0x900/0x48).
 // Global enable = !(fabs(readFrameTime()) <= s_floatEpsilon); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
 // always relaxClothConstraints/fn_801F6728 + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
@@ -1604,11 +1604,11 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
     *(int *)((char *)table + 0x120) = *(int *)((char *)table + 0x120) + 1;
 }
 #pragma cplusplus reset
-extern void fn_801F6A98();
-/* Run one wind/simulation pass (fn_801F6A98) over the global uniform cloth group
+extern void simulateClothGroup();
+/* Run one wind/simulation pass (simulateClothGroup) over the global uniform cloth group
  * held in lbl_8055EC10; fn_801F73E8 is its draw twin. */
 void fn_801F73E0(void) {
-    fn_801F6A98(lbl_8055EC10);
+    simulateClothGroup(lbl_8055EC10);
 }
 
 extern void fn_801F6B98(void *);
