@@ -20,7 +20,7 @@ extern void suppressUiKeySound(void);
 extern void fn_80214D50(int);
 extern unsigned char *getAchievementLevelName(int, int);
 extern int boundedSprintf(char *, int, const char *, int);
-extern const char lbl_80344F08[];
+extern const char sLevelFmt[];
 extern char lbl_8055C38C;
 static inline int IsLowAndFlagged_(void *obj) {
     int result = 0;
@@ -1529,7 +1529,7 @@ noSource:
     *((unsigned char *)child + 4) = 0;
 copyDone:
     if (textSize > 0)
-        ((FormatFn)boundedSprintf)((char *)child + 0x36, 0x14, lbl_80344F08, textSize);
+        ((FormatFn)boundedSprintf)((char *)child + 0x36, 0x14, sLevelFmt, textSize);
     else
         *((unsigned char *)child + 0x36) = 0;
     ((FormatFn)boundedSprintf)((char *)arg0 + 0x20, 0x50, &lbl_8055C38C, getAchievementLevelName(*(int *)((char *)arg0 + 0x70), *(int *)((char *)arg0 + 0x74)));
@@ -1644,7 +1644,7 @@ prev_else:
             dialog->rankName[0] = 0;
 prev_done:
             if (level > 0) {
-                ((Fmt)boundedSprintf)(dialog->levelText, 0x14, lbl_80344F08, level);
+                ((Fmt)boundedSprintf)(dialog->levelText, 0x14, sLevelFmt, level);
             } else {
                 dialog->levelText[0] = 0;  // below the first threshold: no level
             }
@@ -1687,7 +1687,7 @@ next_else:
             dialog2->rankName[0] = 0;
 next_done:
             if (level2 > 0) {
-                ((Fmt)boundedSprintf)(dialog2->levelText, 0x14, lbl_80344F08, level2);
+                ((Fmt)boundedSprintf)(dialog2->levelText, 0x14, sLevelFmt, level2);
             } else {
                 dialog2->levelText[0] = 0;
             }
@@ -2093,7 +2093,7 @@ int handleAchievementRowInput(void *self, int input) {
 
 extern unsigned char *getAchievementLevelName(int, int);
 extern int boundedSprintf(char *, int, const char *, int);
-extern const char lbl_80344F08[];
+extern const char sLevelFmt[];
 /* Copy a bounded achievement-level name into the object's label buffer and format its "Level %d" string. */ void setObjectLevelLabel(void *arg0) {
     /* Copy a bounded text label into the object and format its level string. */
     typedef void (*Fmt)(char *, int, const char *, ...);
@@ -2132,7 +2132,7 @@ else_copy:
     *((unsigned char *)obj + 4) = 0;
 done:
     if (level > 0)
-        ((Fmt)boundedSprintf)((char *)obj + 0x36, 0x14, lbl_80344F08, level);
+        ((Fmt)boundedSprintf)((char *)obj + 0x36, 0x14, sLevelFmt, level);
     else
         *((unsigned char *)obj + 0x36) = 0;
 }
@@ -2187,7 +2187,7 @@ void refreshAchievementRowLabel(void *arg0) {
         *((unsigned char *)child + 4) = 0;
     done:
         if (level > 0)
-            ((Fmt)boundedSprintf)((char *)child + 0x36, 0x14, lbl_80344F08, level);
+            ((Fmt)boundedSprintf)((char *)child + 0x36, 0x14, sLevelFmt, level);
         else
             *((unsigned char *)child + 0x36) = 0;
     }
