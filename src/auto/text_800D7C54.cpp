@@ -147,7 +147,7 @@ extern "C" f32 lbl_80560E88;
 extern "C" f32 lbl_80560E90;
 extern "C" f32 lbl_80560E94;
 extern "C" int lbl_80565230;
-extern "C" s32 fn_80128668(void);
+extern "C" s32 deleteCppObject(void);
 namespace nw4hbm { namespace lyt {
 struct DrawInfo;
 namespace res { struct Pane; }
