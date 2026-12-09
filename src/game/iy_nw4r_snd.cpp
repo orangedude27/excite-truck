@@ -1865,7 +1865,7 @@ extern "C" void fn_802916E4(void* this_);
 extern "C" void fn_8021915C(void* this_, u32 a);
 extern "C" void fn_802223C4(void* this_, u32 a);
 extern "C" void fn_80128670(void* this_, u32 a);
-extern "C" void fn_802CAC54_orphan(void* this_, u32 a);
+extern "C" void releaseTextureRef(void* this_, u32 a);
 extern "C" void fn_80128658(void* this_, u32 a);
 extern "C" void fn_802C4C80(void* this_, u32 a);
 extern "C" void fn_8022A8E4(void* this_);
