@@ -1817,7 +1817,12 @@ struct AnimClock_8021AE18 {
 #pragma push
 #pragma processor 750
 extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
-    struct Dispatch {
+    /* Advance the widget's animation clock by the frame delta and fire its
+     * virtual Update once per elapsed step (at most 11 catch-up steps); each
+     * step shortens itself to 1 / (2 + 1 / step), easing a widget that fell
+     * behind back onto the frame rate.  A stopped or hidden widget restarts its
+     * clock at 0.0 with a 0.3 s step. */
+    struct WidgetVtable {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -1845,7 +1850,7 @@ extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
         loop_body:
             register f32 updateAt = clock->time;
             clock->time = updateAt + clock->step;
-            ((Dispatch *)clock)->Update(updateAt);
+            ((WidgetVtable *)clock)->Update(updateAt);
             clock->step = one / (two + one / clock->step);
             catchUps--;
             if (catchUps < 0)
