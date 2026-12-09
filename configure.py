@@ -1443,7 +1443,7 @@ config.libs = [
             Object(NonMatching, "revolution/DVD/dvd_donor_3.c", cflags=cflags_rvl_donor),
             Object(NonMatching, "revolution/DVD/dvd_broadway_donor.c", cflags=cflags_rvl_donor),
             Object(NonMatching, "revolution/VI/vi3in1.c", cflags=cflags_rvl_donor),
-            Object(NonMatching, "revolution/VF/pf_clib_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
+            Object(Matching, "revolution/VF/pf_clib_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
             Object(NonMatching, "revolution/VF/pf_str_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
             Object(NonMatching, "revolution/VF/pf_entry_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
             Object(NonMatching, "revolution/VF/pf_entry_iterator.c", cflags=cflags_rvl_donor),
