@@ -171,7 +171,7 @@ void fn_802919AC(void *list) {
 }
 #pragma push
 #pragma processor 750
-void fn_80291A1C(void) {
+void setupSunFlare(void) {
 #define querySun  gSunQueryKey
 #define keyRadius lbl_8055C938
 #define kBurstTex lbl_80349158
@@ -436,7 +436,7 @@ extern void *getWeatherState(void);
 extern void *getQuietValueFile(int *);
 extern void releaseValueFile(void *);
 extern int fn_802917C0(void *, void *, void *);
-extern void fn_80291A1C(void);
+extern void setupSunFlare(void);
 extern int kFlareValFile;
 __declspec(section ".data") extern int kFlareValFile;
 #pragma cplusplus on
@@ -469,7 +469,7 @@ extern "C" void initLensFlareSystem(void) {
             int *p = (int *)((char *)&gFlareTable + 0x120);
             *p = 0;
         }
-        fn_80291A1C();
+        setupSunFlare();
     }
 }
 #pragma scheduling on
