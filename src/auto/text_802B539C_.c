@@ -1,5 +1,5 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
-// (fn_802B539C), TEMPPLACEHOLDER_TEXSLOT (fn_802B5404), isIncludeItem (itemIsInclude),
+// (fn_802B539C), TEMPPLACEHOLDER_TEXSLOT (releaseTextureSlot), isIncludeItem (itemIsInclude),
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat, collectMaterialSets
@@ -59,7 +59,7 @@ int fn_802B539C(int handle) {
 }
 
 /* Release the cached texture handle at *handleSlot if set, then mark the slot as no texture (-2). */
-void fn_802B5404(int *handleSlot) { int handle = *handleSlot; if (handle != -2) { releaseTextureRef(handle); *handleSlot = -2; } }
+void releaseTextureSlot(int *handleSlot) { int handle = *handleSlot; if (handle != -2) { releaseTextureRef(handle); *handleSlot = -2; } }
 
 __declspec(section ".sdata") extern const char lbl_8055CE10[];
 #pragma push
@@ -267,7 +267,7 @@ set_loop_body:
     set = (int)UMatSetList.entries + offset;
     texSlot = set + 0x10; /* &((struct UMatSet *)set)->tex[0].load */
     do {
-        fn_802B5404((int *)texSlot);
+        releaseTextureSlot((int *)texSlot);
         texIndex += 1;
         texSlot += 8;
     } while (texIndex < 4);
