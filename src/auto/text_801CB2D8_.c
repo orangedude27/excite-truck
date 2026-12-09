@@ -1112,49 +1112,50 @@ extern void finalizeStatEntry(void *);
 extern int recordContestResult(s32, s32, void *, s32, s32, f32);
 #pragma scheduling invalid_target
 void finalizePendingAwards(void) {
-    void *awardsState;
+    /* Finalizes the pending awards: finalizes every queued stat entry, then, when an
+     * award is queued (newCount != 0), records the result in the contest ranking for
+     * the car record whose playback type is 0x50 (award ceremony). */
+    StatHandler *handler;
     void *entry;
-    void *object;
-    s32 i;
-    s32 offset;
+    void *carRecord;
+    s32 index;
+    s32 byteOffset;
 
-    /* Finalize pending awards: clean up entries, then trigger award playback for the matching object (type 0x50). */
-    awardsState = sStatHandler;
-    if (*(u8 *)((u8 *)awardsState + 0x10) != 0)
+    handler = (StatHandler *)sStatHandler;
+    if (handler->paused != 0)
         return;
 
-    i = 0;
-    offset = 0;
+    index = 0;
+    byteOffset = 0;
     goto check_first;
 first_loop:
-    entry = *(void **)(*(u8 **)((u8 *)awardsState + 0x18) + offset);
+    entry = *(void **)((char *)handler->entries + byteOffset);
     if (entry != 0)
         finalizeStatEntry(*(void **)entry);
-    offset += 4;
-    i += 1;
+    byteOffset += 4;
+    index += 1;
 check_first:
-    if (i < *(s32 *)((u8 *)awardsState + 0x1C))
+    if (index < handler->entryCount)
         goto first_loop;
 
     if (statManagerIsUnavailable() != 0)
         return;
-    if (*(s32 *)((u8 *)awardsState + 0x2AC) == 0)
+    if (handler->newCount == 0)
         return;
 
-    i = 0;
+    index = 0;
     goto check_second;
 second_loop:
-    object = getCarRecord(i);
-    if (*(s32 *)((u8 *)object + 0x44) == 0x50) {
+    carRecord = getCarRecord(index);
+    if (*(s32 *)((u8 *)carRecord + 0x44) == 0x50) {
         ((int (*)(s32, s32, s32, void *, s32, s32, f32))recordContestResult)(
-            getCurrentIdentSlot(), *(s32 *)((u8 *)awardsState + 0), *(s32 *)((u8 *)awardsState + 4), (u8 *)object + 0x48,
-            *(s32 *)((u8 *)awardsState + 0x2AC), *(s32 *)((u8 *)awardsState + 0x2B0),
-            *(f32 *)((u8 *)awardsState + 0x2B8));
+            getCurrentIdentSlot(), *(s32 *)((u8 *)handler + 0), *(s32 *)((u8 *)handler + 4), (u8 *)carRecord + 0x48,
+            handler->newCount, handler->newEntry, handler->value);
         return;
     }
-    i += 1;
+    index += 1;
 check_second:
-    if (i < fn_801EA994())
+    if (index < fn_801EA994())
         goto second_loop;
 }
 #pragma scheduling on
