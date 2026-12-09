@@ -268,7 +268,7 @@ extern "C" void *staticGobListDrawLast;
 extern "C" void *lbl_8055EC5C;
 extern "C" void *lbl_8055EC60;
 extern "C" void *placedObjectList;
-extern "C" void *lbl_8055EC44;
+extern "C" void *gResourceOwnerList;
 extern "C" {
 
 extern u8 lbl_8033B1EC[];
@@ -282,7 +282,7 @@ extern s32 lbl_8055B36C;
 __declspec(section ".sdata") extern const char lbl_8055B37C[];
 extern u8 lbl_8055B374[];
 extern void *placedObjectList;
-extern void *lbl_8055EC44;
+extern void *gResourceOwnerList;
 int stricmp(const char *, const char *);
     void *createPlacedObject(void *a, s32 b, s32 c);
   void Abend_Panic(const char *, ...);
@@ -1446,9 +1446,9 @@ extern void *getQuietValueFile(char *);
 extern void releaseValueFile(void);
 /* Format a variadic resource name, turn it into a "class_file" owner with
  * getQuietValueFile, and prepend an 8-byte node holding that owner to the global
- * owner list lbl_8055EC44; free the node and owner if parsing produced nothing. */
+ * owner list gResourceOwnerList; free the node and owner if parsing produced nothing. */
 extern "C" void registerResourceOwner(const char *format, ...) {
-#define sOwnerList lbl_8055EC44
+#define sOwnerList gResourceOwnerList
 #define kClassFilePool lbl_8033B200
     char buffer[0x100];
     void *node;
@@ -1477,7 +1477,7 @@ extern "C" void registerResourceOwner(const char *format, ...) {
 
 __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
 extern "C" void *fn_801F95C4(void *arg0, void *arg1) {
-    /* Search the linked list of owners in lbl_8055EC44 for a node accepted by
+    /* Search the linked list of owners in gResourceOwnerList for a node accepted by
        the predicate arg0 whose name (looked up with key "name" / lbl_8055B2DC)
        matches arg1. Walks each owner's get(index) sequence; aborts with
        "Can't find \"%s\"" if not found. */
@@ -1494,7 +1494,7 @@ extern "C" void *fn_801F95C4(void *arg0, void *arg1) {
         virtual const char *name(const char *key);
     };
     void *node = 0;
-    void *list = *(void * volatile *)&lbl_8055EC44;
+    void *list = *(void * volatile *)&gResourceOwnerList;
     s32 index = 0;
     goto outer_check;
 next_list:
@@ -1953,7 +1953,7 @@ extern "C" void fn_801F9F08(void) {
     fn_801FA010((void **)&lbl_8055EC5C);
     fn_801FA010((void **)&lbl_8055EC60);
     fn_801F9A24((F92Node **)&placedObjectList);
-    fn_801FA0B0((void **)&lbl_8055EC44);
+    fn_801FA0B0((void **)&gResourceOwnerList);
     fn_801FA138((void **)&lbl_8055EC6C);
 }
 
