@@ -2881,7 +2881,7 @@ void fn_802D2B0C(void) {
     extern unsigned char lbl_804C9930[];
     extern unsigned short lbl_8055FD0C;
     extern int memcmp(const void *, const void *, unsigned long);
-    extern void fn_802DF21C(void);
+    extern void GXSetupTevPipelineMode1(void);
     extern void GXResetTevSwapMode0(void);
     extern void GXSetupTevPipelineMode5(void);
     extern void fn_802E0B68(void);
@@ -2912,7 +2912,7 @@ void fn_802D2B0C(void) {
             switch (*(int *)(gRenderRequest + 4)) {
             case 1:
                 gXformDirty = 1;
-                fn_802DF21C();
+                GXSetupTevPipelineMode1();
                 lbl_8055FD80 = GXResetTevSwapMode0;
                 break;
             case 5:
