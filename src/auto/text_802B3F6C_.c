@@ -696,7 +696,7 @@ void fn_802B4E3C(void* selector) {
     lbl_8055F9C8 = selector;
 }
 
-extern int fn_802B3DA4(int, unsigned short, int);
+extern int getSkagbagFieldData(int, unsigned short, int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
@@ -733,7 +733,7 @@ record_loop:
             fieldIndex = 0;
 field_loop:
             *(int *)((char *)fieldOut + 0xC) =
-                fn_802B3DA4(context, *(unsigned short *)((char *)record + 8), fieldIndex);
+                getSkagbagFieldData(context, *(unsigned short *)((char *)record + 8), fieldIndex);
             fieldIndex++;
             fieldOut++;
             if (fieldIndex < 6)

@@ -1345,7 +1345,7 @@ int fn_802B3340(int arg)
   return arg;
 }
 #pragma pop
-void *fn_802B3DA4(void *container, int slot, int index) {
+void *getSkagbagFieldData(void *container, int slot, int index) {
     /* Look up a field data pointer by index within a slot; returns 0 if out of range or uninitialized. */
     void *result = 0;
     if (index >= 0 && index < ((int *)container)[1]) {
