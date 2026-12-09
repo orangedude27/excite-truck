@@ -734,7 +734,7 @@ void fn_80274E94(void *object) {
 }
 
 /* Clamp the object's position to a max radius from a reference point, then update its camera/orientation state. */
-void fn_80274EA8(void *object) {
+void placeCameraMode3(void *object) {
     float offset[3];
     float distance;
     float correctionScale;

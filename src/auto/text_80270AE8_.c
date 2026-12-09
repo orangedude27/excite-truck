@@ -704,7 +704,7 @@ extern "C" void fn_80274730(void *, float, float, float, float);
 extern "C" void fn_802749FC(void *, float *);
 extern "C" void fn_802704D4(int, void *);
 extern "C" void fn_80274E94(void *);
-extern "C" void fn_80274EA8(void *);
+extern "C" void placeCameraMode3(void *);
 extern "C" void fn_80266A0C(void *, float *, void *, float);
 extern "C" void fn_80274F74(void *, float *, float);
 extern "C" void updateLookAtDistance(void *, float, float);
@@ -903,7 +903,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
                 fn_80274E94(o);
                 break;
             case 3:
-                fn_80274EA8(o);
+                placeCameraMode3(o);
                 break;
             case 12: {
                 float tmp[3];
