@@ -698,7 +698,7 @@ done:
 // "emitter" (kEmitterChildName) into the emitter table via registerNamedObject. The emitter-record bump
 // allocator (gEmitterRecordAllocator: base pointer at [0], count at [1]) is reset first; the group
 // handle is released again at the end.
-extern "C" void registerPartEmitters(void) {
+/* Load the "partemit.val" group and register each "emitter" child into the emitter record table (bump allocator reset first, group released after). */ extern "C" void registerPartEmitters(void) {
     /* Dummy interface for a "partemit.val" resource group: name() returns a child's
        resource name, child(i) returns the i-th child (NULL past the end). */
     class PartemitGroup {
