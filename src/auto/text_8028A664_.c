@@ -279,10 +279,12 @@ extern s32 fn_80128668(void);
 #pragma cplusplus on
 
 extern "C" void shutdownEffectResources(void) {
-    /* Shutdown: unregister callbacks, destroy subsystems/owned objects, and clear global handles. */
-    class Obj {
+    /* Shutdown (inverse of initEffectResources): unregister the event handlers,
+     * destroy the paint-splat emitter, effect groups, explosion sequence, chunk
+     * emitter, glass-shard and spark systems, and clear the global handles. */
+    class FxChunk {
     public:
-        virtual void v0(int);
+        virtual void deletingDtor(s32 deleteFlag); /* vtable+0x08: the deleting destructor */
     };
     extern void EventUnInstallHandler(void *);
     extern s32 evtHdlSplat(s32);
@@ -306,7 +308,7 @@ extern "C" void shutdownEffectResources(void) {
     if (explosionSequence) destroyFlipBookHolder(explosionSequence);
     explosionSequence = 0;
     object = effectEmitter;
-    if (object) ((Obj *)object)->v0(1);
+    if (object) ((FxChunk *)object)->deletingDtor(1);
     effectEmitter = 0;
     destroyEffectObject((void *)glassShardSystem, 1);
     glassShardSystem = 0;
