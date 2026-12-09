@@ -523,7 +523,7 @@ extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
 }
 #pragma scheduling on
 /* Dump each 0x28-byte entry of a table to arg1 using format strings in lbl_8032CEC8. */
-extern "C" void fn_801457D0(void *arg0, s32 arg1) {
+extern "C" void dumpArtTable(void *arg0, s32 arg1) {
     char *base = lbl_8032CEC8;
     s32 offset;
     s32 i;
@@ -2493,7 +2493,7 @@ extern char sTableInfoFmt[];
     s32 file = FileOpenSecondary(name);
     if (file != -1) {
         File_writef(file, sTableInfoFmt, 1);
-        fn_801457D0(*(void **)((u8 *)object + 0x2C), file);
+        dumpArtTable(*(void **)((u8 *)object + 0x2C), file);
         dumpExtendedTextEntries(*(void **)((u8 *)object + 0x30), file);
         fn_8014589C(*(void **)((u8 *)object + 0x34), file);
         fn_8014595C(*(void **)((u8 *)object + 0x3C), (const char *)file);
