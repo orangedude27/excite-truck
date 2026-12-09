@@ -2969,8 +2969,8 @@ extern "C" void* __dt__Q210JASDrumSet5TPercFv_802894F4(void* this_, s32 flag) {
 
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void* this_, s32 flag) {
     if (this_) {
-        fn_802CAC54_orphan(*(void**)((u8*)this_ + 0x1e4), 0);
-        fn_802CAC54_orphan(*(void**)((u8*)this_ + 0x1e8), 0);
+        releaseTextureRef(*(void**)((u8*)this_ + 0x1e4), 0);
+        releaseTextureRef(*(void**)((u8*)this_ + 0x1e8), 0);
 
         if (flag > 0) {
             fn_80128668(this_);
