@@ -673,7 +673,7 @@ extern void DCStoreRange(void *, int);
 extern void removeBgCallback(void *);
 extern void KERNEL_ReportStackUsage(void);
 extern void fn_802EC7AC(void);
-extern void fn_802CFBA8(void);
+extern void gxShutdown(void);
 extern void fn_802EC038(void);
 extern void destroyStrmBankManager(void);
 extern void Spu_Shutdown(void);
@@ -700,7 +700,7 @@ void KERNEL_Shutdown(void) {
     removeBgCallback((void *)fn_802E2A1C); /* unregister stack check callback */
     KERNEL_ReportStackUsage();
     fn_802EC7AC();
-    fn_802CFBA8();
+    gxShutdown();
     fn_802EC038();
     destroyStrmBankManager();
     Spu_Shutdown();
@@ -936,7 +936,7 @@ extern void DCStoreRange(void *, int);
 extern void removeBgCallback(void *);
 extern void KERNEL_ReportStackUsage(void);
 extern void fn_802EC7AC(void);
-extern void fn_802CFBA8(void);
+extern void gxShutdown(void);
 extern void fn_802EC038(void);
 extern void destroyStrmBankManager(void);
 extern void Spu_Shutdown(void);

@@ -998,7 +998,7 @@ void fn_802CF850(void) {
  * use, blanks the screen over two retraces while waiting for GX to catch up,
  * then frees every buffer fn_802CF600 allocated and empties the frame-buffer
  * block. */
-void fn_802CFBA8(void) {
+void gxShutdown(void) {
     extern void monitorDvdDriveAndPower(void);
     extern void removeBgCallback(void (*)(void));
     extern void fn_800591AC(int);
