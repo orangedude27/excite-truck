@@ -180,64 +180,68 @@ float classifyMotionCrossing(const void *arg0) {
     return var_f31;
 }
 #pragma pop
-void classifyMotionCrossingClamped(const void *arg0)
+/* Classify a MotionPair's relative motion. When the target is moving forward but
+ * braking, and it comes to rest before the motion crosses, classify the pair with
+ * the target clamped at its rest position, zero velocity and zero acceleration,
+ * offsetting the state code by +6; otherwise classify the pair unchanged. */
+void classifyMotionCrossingClamped(const void *motionArg)
 {
   extern int motionStateCode;
-  float sp8;
+  float crossingTime;
   union U
   {
     struct 
     {
-      int a;
-      int b;
-      int c;
-      float d;
-      float e;
-      float f;
+      int selfPosition;
+      int selfVelocity;
+      int selfAcceleration;
+      float targetPosition;
+      float targetVelocity;
+      float targetAcceleration;
     } s;
     double _a;
-  } sp10;
-  register float x;
-  register float y;
-  register float ratio;
-  register float square;
-  register float value;
-  register float product;
-  if ((*((const float *) (((const char *) arg0) + 0x10))) > 0.0f)
+  } clampedPair;
+  register float velocity;
+  register float acceleration;
+  register float stopTime;
+  register float stopTimeSq;
+  register float stopPosition;
+  register float travel;
+  if ((*((const float *) (((const char *) motionArg) + 0x10))) > 0.0f)
   {
-    float temp;
-    temp = *((const float *) (((const char *) arg0) + 0x14));
-    if (temp < 0.0f)
+    float accel;
+    accel = *((const float *) (((const char *) motionArg) + 0x14));
+    if (accel < 0.0f)
     {
-      if (solveMotionCrossingTime((MotionPair *) arg0, &sp8, 0))
+      if (solveMotionCrossingTime((MotionPair *) motionArg, &crossingTime, 0))
       {
-        x = *((const float *) (((const char *) arg0) + 0x10));
-        y = *((const float *) (((const char *) arg0) + 0x14));
-        ratio = (-x) / y;
-        if (ratio <= sp8)
+        velocity = *((const float *) (((const char *) motionArg) + 0x10));
+        acceleration = *((const float *) (((const char *) motionArg) + 0x14));
+        stopTime = (-velocity) / acceleration;
+        if (stopTime <= crossingTime)
         {
-          square = ratio * ratio;
-          product = ratio * x;
-          value = *((const float *) (((const char *) arg0) + 0xC));
-          value += product;
-          value += (0.5f * y) * square;
-          ((int *) (&sp10))[0] = ((const int *) arg0)[0];
-          ((int *) (&sp10))[1] = ((const int *) arg0)[1];
-          ((int *) (&sp10))[2] = ((const int *) arg0)[2];
-          ((int *) (&sp10))[3] = ((const int *) arg0)[3];
-          ((int *) (&sp10))[4] = ((const int *) arg0)[4];
-          ((int *) (&sp10))[5] = ((const int *) arg0)[5];
-          sp10.s.d = value;
-          sp10.s.f = 0.0f;
-          sp10.s.e = 0.0f;
-          classifyMotionCrossing(&sp10);
+          stopTimeSq = stopTime * stopTime;
+          travel = stopTime * velocity;
+          stopPosition = *((const float *) (((const char *) motionArg) + 0xC));
+          stopPosition += travel;
+          stopPosition += (0.5f * acceleration) * stopTimeSq;
+          ((int *) (&clampedPair))[0] = ((const int *) motionArg)[0];
+          ((int *) (&clampedPair))[1] = ((const int *) motionArg)[1];
+          ((int *) (&clampedPair))[2] = ((const int *) motionArg)[2];
+          ((int *) (&clampedPair))[3] = ((const int *) motionArg)[3];
+          ((int *) (&clampedPair))[4] = ((const int *) motionArg)[4];
+          ((int *) (&clampedPair))[5] = ((const int *) motionArg)[5];
+          clampedPair.s.targetPosition = stopPosition;
+          clampedPair.s.targetAcceleration = 0.0f;
+          clampedPair.s.targetVelocity = 0.0f;
+          classifyMotionCrossing(&clampedPair);
           motionStateCode += 6;
           return;
         }
       }
     }
   }
-  classifyMotionCrossing((void *) arg0);
+  classifyMotionCrossing((void *) motionArg);
 }
 void fn_80139030(MotionPair *motion) {
     /* Seeds the motion status code to -6 so classifyMotionCrossingClamped's success path (+6) yields 0; failures set a negative code. */
