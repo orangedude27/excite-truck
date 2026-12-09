@@ -2682,7 +2682,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 PatchSentCount;
     extern u8 PatchTotalCount;
     extern u8 PatchData[];
-    extern void fn_8006B26C(tBTM_VSC_CMPL *);
+    extern void WUDiInstallPatchCallback(tBTM_VSC_CMPL *);
     u8 patchPacket[0x100];
     u8 downloadPacket[0x100];
     struct { s32 length; s32 i; } chunk;
@@ -2701,7 +2701,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
             patchBytes = patchCount * 0xD;
             memcpy(patchPacket + 1, PatchData + 1, patchBytes);
             PatchSentCount += patchCount;
-            BTM_VendorSpecificCommand(0xFC4F, (u8)(patchBytes + 1), patchPacket, (tBTM_VSC_CMPL_CB *)fn_8006B26C);
+            BTM_VendorSpecificCommand(0xFC4F, (u8)(patchBytes + 1), patchPacket, (tBTM_VSC_CMPL_CB *)WUDiInstallPatchCallback);
             return;
         }
         chunk.length = DownloadTotal - DownloadOffset;
@@ -2725,7 +2725,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
  * 0x13 patch commands (0xD bytes each) from the patch data table, tracking
  * progress in the sent/total counters, and reinitializes the BT stack when the
  * last chunk is done or the controller reports an error. */
-void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
+void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     #define PatchSentCount   lbl_8055DC39
     #define PatchTotalCount  lbl_8055DC3A
     #define PatchData        lbl_80313600
@@ -2751,7 +2751,7 @@ void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
         patchBytes = patchCount * PatchCmdSize;
         memcpy(patchPacket + 1, PatchData + PatchSentCount * PatchCmdSize + 1, patchBytes);
         PatchSentCount += patchCount;
-        BTM_VendorSpecificCommand(0xFC4F, patchBytes + 1, patchPacket, fn_8006B26C);
+        BTM_VendorSpecificCommand(0xFC4F, patchBytes + 1, patchPacket, WUDiInstallPatchCallback);
         return;
     }
     wudInitSub();

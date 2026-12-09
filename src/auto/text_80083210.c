@@ -2648,7 +2648,7 @@ void fn_8006AED4(s32 arg0) {
 void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     /* Continuation callback for the 0xFC4C patch-download VSC: send the next chunk
      * of download data, and once it is all sent start the 0xFC4F install-patch VSC
-     * (whose chunks are sent by fn_8006B26C). A null completion aborts and calls
+     * (whose chunks are sent by WUDiInstallPatchCallback). A null completion aborts and calls
      * WUDiInstallPatchComplete. */
     #define PatchSentCount   lbl_8055DC39
     #define PatchTotalCount  lbl_8055DC3A
@@ -2660,7 +2660,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 PatchSentCount;
     extern u8 PatchTotalCount;
     extern u8 PatchData[];
-    extern void fn_8006B26C(tBTM_VSC_CMPL *);
+    extern void WUDiInstallPatchCallback(tBTM_VSC_CMPL *);
     u8 patchPacket[0x100];
     u8 downloadPacket[0x100];
     struct { s32 length; s32 i; } chunk;
@@ -2679,7 +2679,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
             patchBytes = patchCount * 0xD;
             memcpy(patchPacket + 1, PatchData + 1, patchBytes);
             PatchSentCount += patchCount;
-            BTM_VendorSpecificCommand(0xFC4F, (u8)(patchBytes + 1), patchPacket, (tBTM_VSC_CMPL_CB *)fn_8006B26C);
+            BTM_VendorSpecificCommand(0xFC4F, (u8)(patchBytes + 1), patchPacket, (tBTM_VSC_CMPL_CB *)WUDiInstallPatchCallback);
             return;
         }
         chunk.length = DownloadTotal - DownloadOffset;
@@ -2702,7 +2702,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
 /* Continuation callback for the Nintendo BT install-patch VSC (0xFC4F): sends the
  * next chunk (up to 0x13 entries * 0xD bytes each) from the patch data table,
  * tracking progress in the sent/total counters, and completes when done. */
-void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
+void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 lbl_8055DC39; /* sInstallPatchSentCount */
     extern u8 lbl_8055DC3A; /* sInstallPatchTotalCount */
     extern u8 lbl_80313600[]; /* sInstallPatchData */
@@ -2723,7 +2723,7 @@ void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
         size = count * 0xD;
         memcpy(packet + 1, lbl_80313600 + lbl_8055DC39 * 0xD + 1, size);
         lbl_8055DC39 += count;
-        BTM_VendorSpecificCommand(0xFC4F, size + 1, packet, fn_8006B26C);
+        BTM_VendorSpecificCommand(0xFC4F, size + 1, packet, WUDiInstallPatchCallback);
         return;
     }
     wudInitSub();
