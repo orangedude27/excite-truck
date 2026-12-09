@@ -1202,7 +1202,7 @@ void btm_process_inq_results(UINT8 *p, BOOLEAN with_rssi)
 	}
 }
 
-void btm_process_inq_complete(UINT8 status)
+/* Handle the HCI Inquiry Complete event: if an inquiry is running, bump the inquiry counter, record the completion status, and for a non-periodic inquiry clear the inquiry state and results filter and notify the completion callback. */ void btm_process_inq_complete(UINT8 status)
 {
 	tBTM_CMPL_CB *p_inq_cb = btm_cb.btm_inq_vars.p_inq_cmpl_cb;
 	tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
