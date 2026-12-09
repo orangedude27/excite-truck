@@ -13230,7 +13230,7 @@ got:
     #undef SLOT_BUSY
 }
 #pragma dont_inline on
-extern "C" s32 fn_800B8E28(s32 fileId) {
+extern "C" s32 retryInitNandSlot(s32 fileId) {
     /* NAND prfile2: retry-initialize the slot for fileId. Lock the slot table,
      * find the matching slot, temporarily set its opening flag while calling
      * fn_800B808C in retry mode, then clear the flag and unlock.
