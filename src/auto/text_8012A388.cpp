@@ -34,7 +34,8 @@ struct ResManager {
     /* 0x00 */ char dirName[0x20]; /* directory this set's entries answer to */
     /* 0x20 */ char fileName[0x40]; /* the archive FileLookup opens for the set */
     /* 0x60 */ u8 *entries; /* struct ResEntry[entryCount], stride 0x44 */
-    char pad64[0x1C];
+    /* 0x64 */ void *toc;   /* the set's directory table, released with releaseResource */
+    char pad68[0x18];
     /* 0x80 */ s32 dataOffset; /* where the set's data starts in the archive */
     char pad84[4];
     /* 0x88 */ s32 entryCount;
