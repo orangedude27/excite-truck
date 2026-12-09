@@ -345,7 +345,7 @@ extern "C" u8 lbl_8033F180[];
 extern f32 lbl_805634F0;
 extern f32 lbl_805634F4;
 extern f32 lbl_805634F8;
-extern "C" void *fn_8022EDE4(f32);
+extern "C" void *uiContextNewFromTransform(f32);
 extern "C" s32 strlen(const char *);
 extern "C" f32 lbl_805634D8;
 extern "C" f32 lbl_80563528;
@@ -2163,7 +2163,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         matrix[9] += transformed2[0];
         matrix[10] += transformed2[1];
         matrix[11] += transformed2[2];
-        *(s32 *)((u8 *)arg0 + 0x370) = ((s32 (*)(f32 *, f32))fn_8022EDE4)(matrix, oneScalar);
+        *(s32 *)((u8 *)arg0 + 0x370) = ((s32 (*)(f32 *, f32))uiContextNewFromTransform)(matrix, oneScalar);
     }
     return arg0;
 }
@@ -6352,7 +6352,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   temp_f29 = lbl_80563528 / temp_f1;
   ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)( &stack.sp10, &stack.spC, *(s32 *)((u8 *)temp_r25 + 4), *(s32 *)((u8 *)temp_r25 + 8), temp_f1, temp_f3);
   temp_r29 = (void *)getCurrentUIContext();
-  temp_r28 = fn_8022EDE4(*(f32 *)((u8 *)temp_r29 + 0x30));
+  temp_r28 = uiContextNewFromTransform(*(f32 *)((u8 *)temp_r29 + 0x30));
   var_r22 = &stack.sp14;
   var_r23 = &stack.sp2C;
   var_f28_2 = zeroScalar;

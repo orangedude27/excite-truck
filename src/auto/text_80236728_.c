@@ -1021,7 +1021,7 @@ float fn_80238084(void *arg0) {
 }
 
 extern float lbl_805636E8;
-extern void *fn_8022EDE4(float *, float);
+extern void *uiContextNewFromTransform(float *, float);
 extern void *pushIdentityUIContext(void);
 extern void fn_8022EE98(void *);
 extern void fn_80214C54(void *, void *);
@@ -1063,13 +1063,13 @@ void applyUiAnimeTracks(void *arg0, float value) {
                 float scale=key->scale, z=key->z;
                 pos1=key->pos;
                 ap[10]=pos1.y; ap[9]=pos1.x; ap[11]=zero; ap[0]=one; ap[1]=zero; ap[2]=zero; ap[3]=zero; ap[4]=one; ap[5]=zero; ap[6]=zero; ap[7]=zero; ap[8]=one;
-                result=fn_8022EDE4(ap,scale); ((float*)result)[14]=z;
+                result=uiContextNewFromTransform(ap,scale); ((float*)result)[14]=z;
             } else if(index==n-1) {
                 struct Key *key=&track->keys[n];
                 float scale=key[-1].scale, z=key[-1].z;
                 pos2=key[-1].pos;
                 bp[10]=pos2.y; bp[9]=pos2.x; bp[11]=zero; bp[0]=one; bp[1]=zero; bp[2]=zero; bp[3]=zero; bp[4]=one; bp[5]=zero; bp[6]=zero; bp[7]=zero; bp[8]=one;
-                result=fn_8022EDE4(bp,scale); ((float*)result)[14]=z;
+                result=uiContextNewFromTransform(bp,scale); ((float*)result)[14]=z;
             } else {
                 struct Key *first=&track->keys[index], *next=&track->keys[index+1];
                 float delta=next->time-first->time;
@@ -1089,7 +1089,7 @@ void applyUiAnimeTracks(void *arg0, float value) {
                 z=z0+t*(z1-z0);
                 ipos.d=interpolated.d;
                 cp[10]=ipos.p.y; cp[9]=ipos.p.x; cp[11]=zero; cp[0]=one; cp[1]=zero; cp[2]=zero; cp[3]=zero; cp[4]=one; cp[5]=zero; cp[6]=zero; cp[7]=zero; cp[8]=one;
-                result=fn_8022EDE4(cp,scale); ((float*)result)[14]=z;
+                result=uiContextNewFromTransform(cp,scale); ((float*)result)[14]=z;
             }
         } else result=pushIdentityUIContext();
         fn_80214C54(track->object,result);
@@ -1167,7 +1167,7 @@ void fn_802383FC(TrailMgr *mgr) {
                     ap[10] = pos1.y; ap[9] = pos1.x; ap[11] = zero;
                     ap[0] = one; ap[1] = zero; ap[2] = zero; ap[3] = zero;
                     ap[4] = one; ap[5] = zero; ap[6] = zero; ap[7] = zero; ap[8] = one;
-                    result = fn_8022EDE4(ap, scale);
+                    result = uiContextNewFromTransform(ap, scale);
                     ((float *)result)[14] = z;
                 } else if (index == n - 1) {
                     struct Key *key = &((struct Key *)e->keys)[n];
@@ -1176,7 +1176,7 @@ void fn_802383FC(TrailMgr *mgr) {
                     bp[10] = pos2.y; bp[9] = pos2.x; bp[11] = zero;
                     bp[0] = one; bp[1] = zero; bp[2] = zero; bp[3] = zero;
                     bp[4] = one; bp[5] = zero; bp[6] = zero; bp[7] = zero; bp[8] = one;
-                    result = fn_8022EDE4(bp, scale);
+                    result = uiContextNewFromTransform(bp, scale);
                     ((float *)result)[14] = z;
                 } else {
                     struct Key *first = &((struct Key *)e->keys)[index];
@@ -1200,7 +1200,7 @@ void fn_802383FC(TrailMgr *mgr) {
                     cp[10] = ipos.p.y; cp[9] = ipos.p.x; cp[11] = zero;
                     cp[0] = one; cp[1] = zero; cp[2] = zero; cp[3] = zero;
                     cp[4] = one; cp[5] = zero; cp[6] = zero; cp[7] = zero; cp[8] = one;
-                    result = fn_8022EDE4(cp, scale);
+                    result = uiContextNewFromTransform(cp, scale);
                     ((float *)result)[14] = z;
                 }
             } else {

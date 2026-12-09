@@ -226,7 +226,7 @@ s32 getCurrentUIContext(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-void *fn_8022EDE4(f32 *proto, f32 brightness) {
+void *uiContextNewFromTransform(f32 *proto, f32 brightness) {
     /* Take a fresh UIContext off the "UIContext::pool" pool and start it as a copy
      * of the draw transform `proto` -- its 3x3 matrix and the three offsets, the
      * first 0x30 bytes of a UIContext, word by word through two temporaries --
@@ -289,7 +289,7 @@ void pushIdentityUIContext(void) {
     identityMatrix[9] = 0.0f;
     identityMatrix[10] = 0.0f;
     identityMatrix[11] = 0.0f;
-    fn_8022EDE4(identityMatrix, 1.0f);
+    uiContextNewFromTransform(identityMatrix, 1.0f);
 }
 
 #pragma push

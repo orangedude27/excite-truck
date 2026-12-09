@@ -35,7 +35,7 @@ void fn_80230090(void) {
     extern f32 lbl_80563610, lbl_80563614;
     extern s32 fn_80129C64(s32);
     extern void fn_8022EB90(void);
-    extern s32 fn_8022EDE4(f32 *, f32);
+    extern s32 uiContextNewFromTransform(f32 *, f32);
     extern void pushUIContext(void);
     extern void fn_802321D8(void);
     extern void fn_8022F248(void);
@@ -49,7 +49,7 @@ void fn_80230090(void) {
     transform[3]=lbl_80563614; transform[4]=lbl_80563610; transform[5]=lbl_80563614;
     transform[6]=lbl_80563614; transform[7]=lbl_80563614; transform[8]=lbl_80563610;
     transform[9]=lbl_80563614; transform[10]=lbl_80563614; transform[11]=lbl_80563614;
-    lbl_8055F028=fn_8022EDE4(transform,lbl_80563610);
+    lbl_8055F028=uiContextNewFromTransform(transform,lbl_80563610);
     pushUIContext(); fn_802321D8(); fn_8022F248(); fn_8023509C();
     fn_802365D8(); fn_80236728();
 }
