@@ -364,7 +364,7 @@ extern long fn_8027AFA0(void *, void *, void *);
 extern int strcmp(const char *, const char *);
 extern int lbl_8055C760;
 #pragma cplusplus on
-extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
+extern "C" void loadValueFileIntoTable(long arg0, long *arg1, signed char arg2)
 {
   class Item {
   public:
@@ -1703,7 +1703,7 @@ __declspec(section ".rodata") extern long lbl_80347B4C;
     savedIdentSlot = getCurrentIdentSlot();
     if (savedIdentSlot != playerGroup) selectIdentSlot(playerGroup);
     acquireEventPathOracle(entryIndex);
-    fn_8027B2F8(slot, &lbl_80347B4C, 1);
+    loadValueFileIntoTable(slot, &lbl_80347B4C, 1);
     if (savedIdentSlot != playerGroup) selectIdentSlot(savedIdentSlot);
     releaseEventPathOracle();
     restoredMode = getGameMode();
@@ -1730,7 +1730,7 @@ void loadChallengeEventEntry(long arg0, long arg1, long arg2, long arg3) {
     temp_r3_2 = getCurrentIdentSlot();
     if (temp_r3_2 != arg1) selectIdentSlot(arg1);
     acquireEventPathOracle(arg2);
-    fn_8027B2F8(arg0, &sEpChalVal, 1);
+    loadValueFileIntoTable(arg0, &sEpChalVal, 1);
     if (temp_r3_2 != arg1) selectIdentSlot(temp_r3_2);
     releaseEventPathOracle();
     temp_r3_3 = getGameMode();
