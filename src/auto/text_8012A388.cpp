@@ -1268,39 +1268,42 @@ extern "C" s32 fn_80128668(void *);
 extern "C" u32 canFreeResourceSet(void) { return 1; }
 
 #pragma scheduling invalid_target
-/* Frees a resource-set node: reports issues, unlinks it, releases any still-allocated entry data, and frees the node. */
-extern "C" void freeResourceSetNode(s32 listHead, void *node) {
+/* Frees a resource-set node: logs usage warnings, unlinks it from the set list,
+ * releases its still-allocated entry data (panicking if extracted resource memory
+ * was never freed), drops the node's backing blocks, and frees the node itself. */
+extern "C" void freeResourceSetNode(s32 listHeadPtr, void *node) {
+    u8 *setNode = (u8 *)node;
     u8 *entry;
-    s32 i;
+    s32 entryIndex;
     s32 entryOffset;
-    u32 flags;
+    u32 entryFlags;
 
     if (((u32 (*)(void *))canFreeResourceSet)(node) == 0) return;
     logResourceUsageWarnings(node);
-    unlinkListNode((void **)listHead, node);
+    unlinkListNode((void **)listHeadPtr, node);
     if (node == 0) return;
-    if (*(u8 *)((u8 *)node + 0xAC) != 0) {
-        i = 0;
+    if (*(u8 *)(setNode + 0xAC) != 0) {
+        entryIndex = 0;
         entryOffset = 0;
-        while (i < *(s32 *)((u8 *)node + 0x88)) {
-            entry = *(u8 **)((u8 *)node + 0x60) + entryOffset;
-            flags = *(u32 *)(entry + 0x34);
-            if ((flags & 4) != 0) {
+        while (entryIndex < *(s32 *)(setNode + 0x88)) {
+            entry = *(u8 **)(setNode + 0x60) + entryOffset;
+            entryFlags = *(u32 *)(entry + 0x34);
+            if ((entryFlags & 4) != 0) {
                 Abend_Panic(sExtractedResNotFreedMsg, entry);
             }
-            i++;
-            entry = *(u8 **)((u8 *)node + 0x60) + entryOffset;
-            flags = *(u32 *)(entry + 0x34);
+            entryIndex++;
+            entry = *(u8 **)(setNode + 0x60) + entryOffset;
+            entryFlags = *(u32 *)(entry + 0x34);
             entryOffset += 0x44;
-            *(u32 *)(entry + 0x34) = flags & 0xFFFFFFF0;
+            *(u32 *)(entry + 0x34) = entryFlags & 0xFFFFFFF0;
         }
-        if (*(s32 *)((u8 *)node + 0x64) != 0) {
-            releaseResource(*(void **)((u8 *)node + 0x64));
+        if (*(s32 *)(setNode + 0x64) != 0) {
+            releaseResource(*(void **)(setNode + 0x64));
         }
-        if (*(s32 *)((u8 *)node + 0xA0) != 0) {
-            freePhysBlock(*(s32 *)((u8 *)node + 0xA0));
+        if (*(s32 *)(setNode + 0xA0) != 0) {
+            freePhysBlock(*(s32 *)(setNode + 0xA0));
         }
-        *(u8 *)((u8 *)node + 0xAC) = 0;
+        *(u8 *)(setNode + 0xAC) = 0;
     }
     fn_80128668(node);
 }
