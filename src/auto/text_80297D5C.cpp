@@ -353,7 +353,6 @@ extern "C" void fn_802981F8(void* emitter) {
     fn_8028E584(lbl_8055F7E0, emitter, (float *)basePos, 0.0f);
     fn_80288A40(emitter, (float *)basePos);
 }
-#undef gTorchFireEffect
 
 /* Destructor for J2DAnmTexPatternTIMGPointer: releases the owned resource at +0xB0
  * and, if shouldDelete is positive, frees this object. Returns this. */
