@@ -918,17 +918,17 @@ extern "C" struct Vec3i getValueTableVector(void *table, s32 key, struct Vec3i *
         virtual void v10();
         virtual struct Vec3i getVector(s32 key);
     };
-    struct Vec3i result;
-    struct Vec3i value;
-    struct Vec3i copy;
+    struct Vec3i foundVector;
+    struct Vec3i tableVector;
+    struct Vec3i returnVector;
     if (((ValueTable *)table)->hasEntry(key)) {
-        value = ((ValueTable *)table)->getVector(key);
-        result = value;
+        tableVector = ((ValueTable *)table)->getVector(key);
+        foundVector = tableVector;
     } else {
-        result = *defaultVector;
+        foundVector = *defaultVector;
     }
-    copy = result;
-    return *(struct Vec3i *)&copy;
+    returnVector = foundVector;
+    return *(struct Vec3i *)&returnVector;
 }
 #pragma cplusplus off
 
