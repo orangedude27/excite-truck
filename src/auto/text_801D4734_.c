@@ -3773,7 +3773,7 @@ struct SurfaceChangeAse {
     int state;         /* 0x18 1 = idle, 2 = running */
     int surfaceType;   /* 0x1C fn_801D04D0() of the element's "surftype" */
     int applied;       /* 0x20 0 before the change is applied, 1 after */
-    void *targets;     /* 0x24 12-byte {target, its surface type, its override} records (fn_801D89C0 appends) */
+    void *targets;     /* 0x24 12-byte {target, its surface type, its override} records (addSurfaceChangeAseTarget appends) */
     int targetCount;   /* 0x28 */
 };
 
@@ -3811,7 +3811,7 @@ extern "C" void updateSurfaceChangeAse(void *actionArg) {
         virtual void v4(); virtual void setSurfaceType(int type); virtual void v6();
         virtual void v7(); virtual void setOverride(int value);
     };
-    /* One 12-byte record of the +0x24 list (fn_801D89C0 appends it): a target
+    /* One 12-byte record of the +0x24 list (addSurfaceChangeAseTarget appends it): a target
      * and the surface type / override it had before the action took it over. */
     struct SurfaceTargetEntry {
         SurfaceTarget *target;
@@ -3951,7 +3951,7 @@ test:
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Appends a target request to a SurfaceChange_ASE when its object matches the action's group id. */
-extern "C" void fn_801D89C0(void *arg0, void *arg1) {
+extern "C" void addSurfaceChangeAseTarget(void *arg0, void *arg1) {
     extern char lbl_803385D0[]; /* "group_id" */
     struct NameObject {
         virtual void *v0();
