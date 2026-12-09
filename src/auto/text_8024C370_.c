@@ -79,7 +79,7 @@ void *fn_8024C3FC(void *object, int deleteFlag) {
 
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 __declspec(section ".sdata") extern char lbl_8055C018[];
 void fn_8024C464(void) {
     /* Refresh per-slot name/state arrays from slot info and the currently selected slot. */
