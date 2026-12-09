@@ -177,7 +177,7 @@ public:
 };
 // A frame-driven "player" over a list of records: mData (0x08) holds mCount
 // (0x0C) records of 0x38 bytes, starting 0x14 into the object (10 at most;
-// fn_8015783C builds one).  Each record starts with three s32 counters
+// RingTracker_create builds one).  Each record starts with three s32 counters
 // (+0x00, +0x04, +0x08), an f32 at +0x0C and the f32 value fn_801589A8 reads
 // at +0x10.  The tail holds the progress a record must pass to play (0x24C),
 // the gain applied to its value (0x250), seconds since the last reset (0x258),
@@ -533,7 +533,7 @@ struct VObj;
 extern "C" void loadBonusStuntTable(VObj*);
 extern "C" s32 fn_80157558(void*);
 extern "C" s32 fn_8015782C(s32*, s32);
-extern "C" void* fn_8015783C(void*, s32, s32);
+extern "C" void* RingTracker_create(void*, s32, s32);
 extern "C" void* fn_801579F4(void*, s32, s32);
 extern "C" void* fn_80157B00(void*, s32, s32);
 extern "C" void* fn_80157CF0(void*, s32, s32);
@@ -621,7 +621,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&crashTracker);
         tracker = operatorNew(0x27C, (void*)(allocLabels + 0x5E8));
         if (tracker != 0) {
-            tracker = fn_8015783C(tracker, configPtr, courseIndex);
+            tracker = RingTracker_create(tracker, configPtr, courseIndex);
         }
         ringTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&ringTracker);
@@ -795,7 +795,7 @@ extern "C" s32 hasAcarTag(s32);
 #pragma small_data off
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void* fn_8015783C(void* self, s32 config, s32 courseIndex) {
+extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
     /* Constructor for the 10-record ring tracker (0x27C bytes, built as ringTracker in
      * fn_801577F0's owner): install the base vtable, zero the 0x38-byte record array,
      * then store the config/course values and the final vtable.  A "ringhit.sfx"
