@@ -69,15 +69,14 @@ extern char sNoHandlerForEvtTypeMsg[];
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-/* Runs one event script: a u32 byte count followed by records laid out as
+/* Runs one event script: a u32 byte count, then records of
  *   signed char evtType | payload bytes ...
- * Each record's payload is copied into a private 0x400-byte buffer and handed
- * to every handler registered for its type in gEventHandlers (18 event types x
- * 4 handler slots, see Event_RegisterHandler / EventUnInstallHandler); the last handler run
- * returns how many payload bytes it consumed, and the walk advances past
- * those plus the type byte. A type with no handler is reported
- * ("No handler for evt type %d") and aborts the script. */
-/* Walks one event script: for each record, copies its payload to a scratch buffer, calls all registered handlers for its type, and advances by the bytes the last handler consumed; aborts with a panic if the type has no handler. */ void EventRunScript(unsigned char *script) {
+ * Each record's payload is copied into a private 0x400-byte buffer and handed to
+ * every handler registered for its type in gEventHandlers (see
+ * Event_RegisterHandler / EventUnInstallHandler); the last handler run returns
+ * how many payload bytes it consumed, and the walk advances past those plus the
+ * type byte. A type with no handler is reported ("No handler for evt type %d")
+ * and aborts the script. */ void EventRunScript(unsigned char *script) {
     char payloadCopy[0x400];
     unsigned int *handlerSlot;
     unsigned char *payload;
