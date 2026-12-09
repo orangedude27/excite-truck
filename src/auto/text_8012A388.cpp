@@ -2578,7 +2578,7 @@ extern "C" void processResLoadQueue(void *);
 extern "C" void fn_8012DFCC(Unk8012DFCCList *, Unk8012DFCCNode *);
 extern "C" void *loadTocFile(void *, const char *);
 extern "C" s32 getLoadState(s32);
-extern "C" void *fn_8012E3D4(void *);
+extern "C" void *popQueueFront(void *);
 extern "C" void fn_8012E40C(void *, s32);
 extern "C" void waitForResLoadQueue(void *);
 extern "C" void *fn_8012E460(void *);
@@ -2829,7 +2829,7 @@ check_status:
                 resourceSet = findResourceSetByName(gResourceSetList, (const char *)((u8 *)mount + 0xC));
                 *(s32 *)((u8 *)resourceSet + 0x9C) = *(s32 *)((u8 *)mount + 8);
                 *(u8 *)((u8 *)resourceSet + 0xAD) = 1;
-                fn_8012E3D4(manager + 0xA18);
+                popQueueFront(manager + 0xA18);
                 headMount = (void *)1;
                 break;
             default:
@@ -2846,7 +2846,7 @@ check_status:
 #define QUEUE_TAIL    4
 #define QUEUE_NODE_NEXT 4
 
-extern "C" void *fn_8012E3D4(void *queue) {
+extern "C" void *popQueueFront(void *queue) {
     void *next;
     void *node;
     void *result;
@@ -3027,7 +3027,7 @@ extern "C" s32 inUseListHead(void *list) {
                             resEntry = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
                             *(s32 *)((u8 *)resEntry + 0x9C) = *(s32 *)((u8 *)entry + 8);
                             *(u8 *)((u8 *)resEntry + 0xAD) = 1;
-                            fn_8012E3D4(self + 0xA18);
+                            popQueueFront(self + 0xA18);
                             done = 1;
                             break;
                         }
@@ -3449,7 +3449,7 @@ extern "C" void pumpResLoadQueue(void *arg0) {
                     void *resource = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
                     *(s32 *)((u8 *)resource + 0x9C) = *(s32 *)((u8 *)entry + 8);
                     *(u8 *)((u8 *)resource + 0xAD) = (u8)one;
-                    fn_8012E3D4(loader + 0xA18);
+                    popQueueFront(loader + 0xA18);
                     done = 1;
                     break;
                 }
