@@ -389,40 +389,43 @@ test:
     modPoolEvictOldestModel(gModelPool);
 }
 void drawModPoolWaveModels(void) {
-    /* Compute a color/intensity value from current time and apply it to each active entry in gSelectedModelIds. */
+    /* Per-frame wave draw: queue a 1 Hz sawtooth wave record (value = 1 - frac(gameTime)),
+     * then draw each model picked for this frame in gSelectedModelIds with an identity
+     * ModelTransform and that record (draw flag 8). */
+    float transform[12]; /* struct ModelTransform: identity basis, zero translation */
+    /* Wave parameters: period 1.0 s (double), peak 1.0f, floor 0.0f, z scale 50.0f. */
     extern double lbl_805630A8;
     extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
-    extern int gSelectedModelIds[];
+    extern int gSelectedModelIds[]; /* struct ModelIdList: ids, count at +0x80 */
     extern float getGameTimeSeconds(void);
     extern double mslFmod();
-    extern int fn_802C7A3C(float, float, float);
+    extern int fn_802C7A3C(float, float, float); /* tail call to queueBoneVec3 */
     extern void fn_802C70AC(int, float *, int, int);
-    float color[12];
     float timeValue;
     int *base, *entry;
-    int computedValue, index;
+    int waveRecord, index;
 
     timeValue = getGameTimeSeconds();
-    computedValue = fn_802C7A3C(lbl_805630B0 - (float)mslFmod(timeValue, lbl_805630A8),
-                                lbl_805630A4, lbl_805630B4);
-    color[0] = lbl_805630B0;
-    color[1] = lbl_805630A4;
-    color[2] = lbl_805630A4;
-    color[3] = lbl_805630A4;
-    color[4] = lbl_805630B0;
-    color[5] = lbl_805630A4;
-    color[6] = lbl_805630A4;
-    color[7] = lbl_805630A4;
-    color[8] = lbl_805630B0;
-    color[9] = lbl_805630A4;
-    color[10] = lbl_805630A4;
-    color[11] = lbl_805630A4;
+    waveRecord = fn_802C7A3C(lbl_805630B0 - (float)mslFmod(timeValue, lbl_805630A8),
+                             lbl_805630A4, lbl_805630B4);
+    transform[0] = lbl_805630B0;
+    transform[1] = lbl_805630A4;
+    transform[2] = lbl_805630A4;
+    transform[3] = lbl_805630A4;
+    transform[4] = lbl_805630B0;
+    transform[5] = lbl_805630A4;
+    transform[6] = lbl_805630A4;
+    transform[7] = lbl_805630A4;
+    transform[8] = lbl_805630B0;
+    transform[9] = lbl_805630A4;
+    transform[10] = lbl_805630A4;
+    transform[11] = lbl_805630A4;
     entry = gSelectedModelIds;
     base = entry;
     index = 0;
     goto test;
 loop:
-    fn_802C70AC(*entry, color, computedValue, 8);
+    fn_802C70AC(*entry, transform, waveRecord, 8);
     entry++;
     index++;
 test:
