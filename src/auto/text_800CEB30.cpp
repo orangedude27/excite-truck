@@ -21760,7 +21760,7 @@ extern "C" void fn_800D1C18(void) {
     fn_80060CC0(speakerSlot, WPAD_SPEAKER_PLAY, (u32)&RemoteSpk_handleAction);
 }
 
-extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
+/* RemoteSpk callback: action 0 enables the speaker entry flag, -1 clears it, -2 rearms the per-entry OSAlarm to re-dispatch the speaker play command. */ extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
     /* Home button RemoteSpk callback: action 0 enables entry flag 0x62, -1 clears it,
        -2 rearms the per-entry OSAlarm to re-dispatch via fn_800D1C18. */
     u8 *remoteSpkTable = (u8 *)lbl_8055DDB0;
