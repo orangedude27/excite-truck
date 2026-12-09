@@ -1101,6 +1101,8 @@ void Material::UnbindAnimation(AnimTransform* animTrans) {
 
 void Material::UnbindAllAnimation() { UnbindAnimation(NULL); }
 
+/* Animate every enabled animation link in this material's list, driving each
+   AnimTransform with its link's index. */
 void Material::Animate() {
     for (AnimationLinkList::Iterator it = mAnimList.GetBeginIter(); it != mAnimList.GetEndIter(); it++) {
         if (it->IsEnable()) {
