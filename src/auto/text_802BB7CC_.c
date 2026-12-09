@@ -404,56 +404,58 @@ int expandPackedNibble(unsigned char packedNibble) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-/* Normalizes 6 nibble-duplicated bytes and adjusts them so their sum becomes 0xFF. */
-void normalizeLayerWeights(unsigned char *arg0, int arg1, int arg2) {
-    register unsigned char *base = arg0;
-    register int index = arg1;
-    register int skip = arg2;
+/* Normalize the six material-layer weights in place: expand each packed
+   nibble, then trim the total down to 0xFF by taking the excess from the
+   changed layer if it can spare it, otherwise spreading it over the others. */
+void normalizeLayerWeights(unsigned char *weights, int changedIndex, int skipIndex) {
+    register unsigned char *base = weights;
+    register int index = changedIndex;
+    register int skip = skipIndex;
     register int i = 0;
-    register int value0;
-    register int value1;
-    register int value2;
-    register int value3;
-    register int value4;
-    register int value5;
+    register int weight0;
+    register int weight1;
+    register int weight2;
+    register int weight3;
+    register int weight4;
+    register int weight5;
     register int sum;
     register int j;
-    int delta;
-    int value;
+    int excess;
+    int take;
 
     do {
-        arg0[i] = (unsigned char)expandPackedNibble(arg0[i]);
+        weights[i] = (unsigned char)expandPackedNibble(weights[i]);
         i++;
     } while (i < 6);
 
-    value0 = base[0];
-    value1 = base[1];
-    value2 = base[2];
-    value3 = base[3];
-    value4 = base[4];
-    value5 = base[5];
-    sum = value0 + value1;
-    sum += value2;
-    sum += value3;
-    sum += value4;
-    sum += value5;
+    weight0 = base[0];
+    weight1 = base[1];
+    weight2 = base[2];
+    weight3 = base[3];
+    weight4 = base[4];
+    weight5 = base[5];
+    sum = weight0 + weight1;
+    sum += weight2;
+    sum += weight3;
+    sum += weight4;
+    sum += weight5;
     if (sum != 0xFF) {
-        value = base[index];
-        delta = sum - 0xFF;
-        if (value >= delta) {
-            base[index] = value - delta;
+        take = base[index];
+        excess = sum - 0xFF;
+        if (take >= excess) {
+            base[index] = take - excess;
             return;
         }
         j = 0;
         while (sum != 0xFF && j < 6) {
             if (j != skip) {
-                value = *base;
-                delta = sum - 0xFF;
-                if (delta < value) {
-                    value = delta;
+                take = *base;
+                excess = sum - 0xFF;
+                if (excess < take) {
+                    take = excess;
                 }
-                sum -= value;
-                *base -= value;
+                sum -= take;
+                *base -= take;
             }
             j++;
             base++;
