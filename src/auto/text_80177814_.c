@@ -663,7 +663,7 @@ int collisionRaycast(void *start, void *end, void *outHit, int flags, void *outV
 
 extern float lbl_80561B64;
 #pragma scheduling invalid_target
-s32 raycastGroundDown(const Vec *position, f32 *outHeight, Vec *outNormal, s32 *outValue, s32 filter) {
+/* Cast a ray straight down from a world position to the ground 1000 units below; on a hit return the ground height and optionally copy the surface normal and value. */ s32 raycastGroundDown(const Vec *position, f32 *outHeight, Vec *outNormal, s32 *outValue, s32 filter) {
     /* Cast a ray straight down from a world position to the ground 1000 units below;
        on a hit, return the ground height and optionally the surface normal and value. */
     Vec rayEnd;
