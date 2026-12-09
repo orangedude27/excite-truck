@@ -52,7 +52,7 @@ extern "C" u32 lbl_8055CA98;
 extern "C" u32 lbl_8055CA9C;
 extern "C" float lbl_8056459C;
 extern "C" float lbl_805645B8;
-extern "C" void fn_802991BC(void*);
+extern "C" void createEngineFireEffect(void*);
 extern "C" void* createFXSequence(char*);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029AEE8(void*);
@@ -793,7 +793,7 @@ extern "C" char lbl_803494C4[];
 extern float lbl_805645D4;
 extern float lbl_805645CC;
 extern float lbl_805645D0;
-extern "C" void fn_802991BC(void *out) {
+extern "C" void createEngineFireEffect(void *out) {
     /* Build an effect descriptor on the stack and create/store the "engine fire"
        effect instance (lbl_803494C4) in the target object. */
     struct Frame {
@@ -2892,7 +2892,7 @@ extern "C" void* fn_802988A4(void* arg0) {
         *(char*)((char*)*(void**)arg0 + off + 0x19) = 0;
         *(float*)((char*)*(void**)arg0 + off + 0x1C) = f31v;
     }
-    fn_802991BC(arg0);
+    createEngineFireEffect(arg0);
     *(void**)((char*)arg0 + 8) = createFXSequence((char*)&lbl_803494B8);
     return arg0;
 }
