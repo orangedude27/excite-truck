@@ -261,7 +261,7 @@ extern "C" void fn_80204020(void);
 extern "C" void fn_80128670(void *);
 extern "C" void fn_801FA0B0(void **);
 extern "C" void fn_801F9A24(F92Node **);
-extern "C" s32 fn_801F9CF8(void *);
+extern "C" s32 applyStaticGobActiveEvent(void *);
 extern "C" void fn_801FA138(void **);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 extern "C" void *staticGobListDrawLast;
@@ -1790,7 +1790,7 @@ extern "C" s32 compareStaticGobId(StaticGob **arg0, StaticGob **arg1) {
  * the two static-object lists (staticGobList first, then the draw_last list
  * staticGobListDrawLast), allocate the sorted table staticGobIdTable for them under the
  * "StaticGOB tab" tag, fill it in that same order and qsort it by GOB id, so the GOB-flag
- * event handler (fn_801F9CF8) can binary-search it. */
+ * event handler (applyStaticGobActiveEvent) can binary-search it. */
 #pragma push
 #pragma scheduling 603
 extern "C" void buildStaticGobTable(void) {
@@ -1846,7 +1846,7 @@ extern "C" void buildStaticGobTable(void) {
  * write the record's byte into that GOB's +0x40 active flag (fn_801FA6B8 only draws a GOB
  * with the flag set, and fn_801FA1D4 starts every GOB with it set).  Always reports the
  * 8 payload bytes as consumed. */
-extern "C" s32 fn_801F9CF8(void *payload) {
+extern "C" s32 applyStaticGobActiveEvent(void *payload) {
     /* The event record: a GOB id and the flag value to give it. */
     struct GobFlagEvent {
         s32 gobId;  /* +0x00 GOB id to look up */
@@ -1927,7 +1927,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
     lbl_8055EC68 = ((void *(*)(void *))fn_801F96B8)((void *)lbl_8055B390);
     lbl_8055EC70 = (s32)(u32)((void *(*)(void *))fn_801F96B8)((void *)lbl_8055B2C4);
     ((void (*)(void *))fn_8020401C)(context);
-    Event_RegisterHandler((void *)fn_801F9CF8, 0xC);
+    Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
 }
 
 extern void fn_801EF024(void *);
@@ -1937,7 +1937,7 @@ extern void fn_80128670(void *);
 /* Shutdown/teardown: unregister callback, reset global handle/state slots,
  * then clear/destroy the tracked subsystem collections and objects. */
 extern "C" void fn_801F9F08(void) {
-    fn_801EF024((void *)fn_801F9CF8);
+    fn_801EF024((void *)applyStaticGobActiveEvent);
     fn_80204020();
     lbl_8055EC70 = 0;
     if (lbl_8055EC74 != 0) {
