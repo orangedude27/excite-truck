@@ -143,7 +143,7 @@ extern "C" void fn_8028D084(void *arg0, void *arg1) {
     if (value < 8 || value > 0x24)
         Abend_Panic(base + 0x30, value);
 }
-extern char lbl_804B3470[];
+extern char sSkidTerrainSlots[];
 extern char lbl_80348CA0[];
 extern int lbl_8055C8D0;
 extern "C" int boundedSprintf(void *, int, const void *, ...);
@@ -172,7 +172,7 @@ int prepareSkidSystemData(void) {
     register int invalid;
     char terrainName[0x20];
     void *obj;
-    slot = (int *)lbl_804B3470;
+    slot = (int *)sSkidTerrainSlots;
     sSkidHandlerCount = 0;
     terrainIndex = 0;
     invalid = -1;
@@ -498,7 +498,7 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
   {
     goto clear1;
   }
-  key = ((int *) (&lbl_804B3470))[kind];
+  key = ((int *) (&sSkidTerrainSlots))[kind];
   if (key < 0)
   {
     goto clear1;
