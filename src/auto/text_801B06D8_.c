@@ -1585,62 +1585,65 @@ extern char sDeityGreenFlagMsg[];
 }
 #pragma pop
 extern void updateDeitySlotProgress(s32, f32);
-// Processes pending timed object updates and dispatches completion callbacks for queued entries.
+/* Apply the queued deity-slot updates: stagger each queued slot's scheduled
+   time (+0x74) from the scene clock base, re-sort the slots by rank, feed each
+   queued progress amount to its slot, then clear the queue and notify the
+   sub-task manager that the wave finished. */
 void applyPendingDeityUpdates(void) {
-    struct Table {
+    struct UpdateQueue {
         s32 entries[16];
         volatile s32 count;
     };
-    register struct Table *pendingTable;
-    register s32 baseTime;
-    register void *object;
-    register s32 *entryPtr;
-    register s32 i;
-    register s32 scheduledTime;
-    register s32 objectIndex;
-    register s32 *tableBase;
-    register s32 j;
+    register struct UpdateQueue *queue;
+    register s32 clockBase;
+    register void *slot;
+    register s32 *queueEntry;
+    register s32 entryIndex;
+    register s32 slotTime;
+    register s32 slotIndex;
+    register s32 *queueBase;
+    register s32 applyIndex;
 
     if (isPhysicsReady() != 0)
         return;
-    entryPtr = (s32 *)&sDeityUpdateQueue;
-    pendingTable = (struct Table *)entryPtr;
-    i = 0;
+    queueEntry = (s32 *)&sDeityUpdateQueue;
+    queue = (struct UpdateQueue *)queueEntry;
+    entryIndex = 0;
     goto check_first;
 first_loop:
-    objectIndex = entryPtr[0];
-    baseTime = *(volatile s32 *)&sDeityScheduleBaseTime;
-    object = (u8 *)sDeitySlotTable + (objectIndex << 7);
-    scheduledTime = baseTime - i + 9;
-    if (*(u8 *)((u8 *)object + 0x78) == 0)
-        *(s32 *)((u8 *)object + 0x74) = scheduledTime;
-    entryPtr = (s32 *)((u8 *)entryPtr + 8);
-    i++;
+    slotIndex = queueEntry[0];
+    clockBase = *(volatile s32 *)&sDeityScheduleBaseTime;
+    slot = (u8 *)sDeitySlotTable + (slotIndex << 7);
+    slotTime = clockBase - entryIndex + 9;
+    if (*(u8 *)((u8 *)slot + 0x78) == 0)
+        *(s32 *)((u8 *)slot + 0x74) = slotTime;
+    queueEntry = (s32 *)((u8 *)queueEntry + 8);
+    entryIndex++;
 check_first:
-    if (i < pendingTable->count)
+    if (entryIndex < queue->count)
         goto first_loop;
 
     sortDeitySlotsByRank();
 
-    tableBase = (s32 *)&sDeityUpdateQueue;
-    j = 0;
+    queueBase = (s32 *)&sDeityUpdateQueue;
+    applyIndex = 0;
     goto check_second;
 second_loop:
     {
-        s32 queuedIndex = pendingTable->entries[0];
-        f32 amount = *(f32 *)((u8 *)pendingTable + 4);
-        object = (u8 *)sDeitySlotTable + (queuedIndex << 7);
-        updateDeitySlotProgress((s32)object, amount);
+        s32 queuedIndex = queue->entries[0];
+        f32 amount = *(f32 *)((u8 *)queue + 4);
+        slot = (u8 *)sDeitySlotTable + (queuedIndex << 7);
+        updateDeitySlotProgress((s32)slot, amount);
     }
-    pendingTable = (struct Table *)((u8 *)pendingTable + 8);
-    j++;
+    queue = (struct UpdateQueue *)((u8 *)queue + 8);
+    applyIndex++;
 check_second:
-    if (j < *(volatile s32 *)((u8 *)tableBase + 0x40))
+    if (applyIndex < *(volatile s32 *)((u8 *)queueBase + 0x40))
         goto second_loop;
 
-    *(volatile s32 *)((u8 *)tableBase + 0x40) = 0;
-    object = sSubtaskManager;
-    if (object != 0) {
+    *(volatile s32 *)((u8 *)queueBase + 0x40) = 0;
+    slot = sSubtaskManager;
+    if (slot != 0) {
 #pragma cplusplus on
         struct Dummy {
             virtual void d0();
@@ -1651,7 +1654,7 @@ check_second:
             virtual void d5();
             virtual void call();
         };
-        ((Dummy *)object)->call();
+        ((Dummy *)slot)->call();
 #pragma cplusplus reset
     }
 }
