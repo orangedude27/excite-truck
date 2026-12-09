@@ -131,9 +131,9 @@ int getTextureSlotTexObj(int slotIndex) {
 
 extern char *gameStrrchr(char *, int); /* strchr */
 extern char tm0Suffix;              /* ".tm0": suffix of a texture archive member's name */
-/* Build a texture archive name into dst: bounded-copy srcName, truncate at its '.' extension, then append the ".tm0" suffix; returns dst. */ int buildTextureArchiveName(void *dst, int capacity, int srcName) {
-    /* Build a texture archive name: copy the source name into the caller's
-       buffer, cut it at its '.' extension, then append the ".tm0" suffix. */
+/* Build the texture-archive member name "<srcName, minus extension>.tm0" in dst,
+   truncating both copies to fit capacity bytes; returns dst. */
+int buildTextureArchiveName(void *dst, int capacity, int srcName) {
     int remaining = capacity;
     char *name = (char *)dst;
     const char *src = (const char *)srcName;
@@ -152,7 +152,7 @@ extern char tm0Suffix;              /* ".tm0": suffix of a texture archive membe
         }
     }
 
-    dot = gameStrrchr(name, '.'); /* strchr: cut the name at its extension */
+    dot = gameStrrchr(name, '.'); /* cut the name at its extension */
     *dot = 0;
     suffix = &tm0Suffix;
     cursor = name;
