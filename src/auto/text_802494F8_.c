@@ -1487,7 +1487,7 @@ done:
 #pragma opt_loop_invariants off
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void *initSoundSearchResult(void *soundList, const char *searchName, void *entryTable) {
+/* Build a sound-archive search result: set up its vtable, match array (capacity 10) and name pool, record every entry whose name equals searchName, then clear the current-selection fields. */ void *initSoundSearchResult(void *result, const char *searchName, void *entryTable) {
     extern char lbl_80343B70[];
     void fn_80236008(void *, s32, s32);
     void fn_80236134(void *, s32, s32);
@@ -1497,12 +1497,12 @@ void *initSoundSearchResult(void *soundList, const char *searchName, void *entry
     /* Build a sound-archive search result: set up its vtable, match array (capacity
      * 10) and name pool, record every entry whose name equals searchName, then
      * clear the current-selection fields. */
-    *(s32 *)((char *)soundList + 0x14) = 0;
-    *(void **)soundList = lbl_80343B70;
-    *(void **)((char *)soundList + 0x18) = (char *)soundList + 0x24;
-    *(s32 *)((char *)soundList + 0x20) = 10;
-    *(s32 *)((char *)soundList + 0x1C) = 0;
-    fn_80236008((char *)soundList + 0x4C, 10, 0);
+    *(s32 *)((char *)result + 0x14) = 0;
+    *(void **)result = lbl_80343B70;
+    *(void **)((char *)result + 0x18) = (char *)result + 0x24;
+    *(s32 *)((char *)result + 0x20) = 10;
+    *(s32 *)((char *)result + 0x1C) = 0;
+    fn_80236008((char *)result + 0x4C, 10, 0);
     index = 0;
     byteOffset = 0;
     while (index < *(s32 *)((char *)entryTable + 4)) {
@@ -1510,19 +1510,19 @@ void *initSoundSearchResult(void *soundList, const char *searchName, void *entry
         if (stricmp(searchName, *(char **)(entry + 0xC)) == 0) {
             register s32 matchCount;
             register void **matches;
-            matchCount = *(s32 *)((char *)soundList + 0x1C);
-            matches = *(void ***)((char *)soundList + 0x18);
-            *(s32 *)((char *)soundList + 0x1C) = matchCount + 1;
+            matchCount = *(s32 *)((char *)result + 0x1C);
+            matches = *(void ***)((char *)result + 0x18);
+            *(s32 *)((char *)result + 0x1C) = matchCount + 1;
             matches[matchCount] = entry;
-            fn_80236134((char *)soundList + 0x4C, *(s32 *)entry, fn_8024B178(*(s32 *)entry));
+            fn_80236134((char *)result + 0x4C, *(s32 *)entry, fn_8024B178(*(s32 *)entry));
         }
         byteOffset += 0x18;
         index++;
     }
-    *(char *)((char *)soundList + 0x64) = 0;
-    *(s32 *)((char *)soundList + 0x98) = -1;
-    *(s32 *)((char *)soundList + 0x9C) = -1;
-    return soundList;
+    *(char *)((char *)result + 0x64) = 0;
+    *(s32 *)((char *)result + 0x98) = -1;
+    *(s32 *)((char *)result + 0x9C) = -1;
+    return result;
 }
 #pragma pop
 void fn_8024B830(void *container, s32 targetId) {
