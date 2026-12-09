@@ -21,7 +21,7 @@ extern "C" f32 lbl_80561750, lbl_80561754, lbl_8056177C, lbl_80561788, lbl_80561
 #define BONUS_FULL  lbl_80561750 // .sdata2: 1.0f, the multiplier an event starts at
 #define BONUS_NONE  lbl_80561754 // .sdata2: 0.0f
  #define FRAME_TIME  lbl_8056177C // .sdata2: 0.0166834f, one 60 Hz frame
- // Constants of the drift test, shared with fn_80159624.
+ // Constants of the drift test, shared with updateDriftSound.
  #define DRIFT_EPSILON     s_floatEpsilon[0] // .sdata: 2^-23, the "is zero" tolerance
  #define DRIFT_MIN_SPEED   lbl_80561788    // .sdata2: 5.0f, least speed a drift counts at
  #define DRIFT_MAX_TIME    lbl_80561760    // .sdata2: 0.5f, most the ground timer may read
@@ -4776,7 +4776,7 @@ extern "C" void fn_80159488(Unk801577F0* object) {
 // lifetime counter -- only for a single player run (fn_80179650() == 1) in the
 // ordinary truck (player + 0x1F0 == 0x50) that is not a replay playback
 // (fn_801CF064()); and asks the tracker's drift sound to stop, the way
-// fn_80159624 does once the truck stops sliding.
+// updateDriftSound does once the truck stops sliding.
 extern "C" void fn_80159554(void *tracker, void *player) {
     void *playerArg = player;
     s32 scoredCount;
@@ -4828,7 +4828,7 @@ extern "C" f32 lbl_80561790;
 
 #pragma push
 #pragma processor 750
-extern "C" void fn_80159624(void *tracker, void *truck) {
+extern "C" void updateDriftSound(void *tracker, void *truck) {
     // One frame of the drift tracker's sound switch: while the truck is still
     // sliding sideways at speed its drift sound keeps playing, and as soon as
     // it is not, the tracker asks that sound to stop.  A drift counts when the
