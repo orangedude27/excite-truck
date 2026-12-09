@@ -284,65 +284,54 @@ done:
 #pragma scheduling on
 void fn_8025878C(void *arg0, const char *arg1, int flags, int arg3, float x, float y)
 {
-  int new_var2;
-  int index = 0x44 * 0;
+  int index = 0;
   int offset = 0;
-  float cosine;
-  float sine;
-  int new_var;
+  int result;
+  float c;
+  float s;
   goto check;
   loop:
-  switch (((unsigned int) __cntlzw(stricmp((const char *) ((*((unsigned int *) (((char *) arg0) + 4))) + offset), arg1))) >> 5)
+  result = stricmp((const char *) ((*((unsigned int *) (((char *) arg0) + 4))) + offset), arg1);
+  switch (((unsigned int) __cntlzw(result)) >> 5)
   {
     case 0:
       offset += 0x48;
       index++;
       goto check;
-
     default:
       goto found;
-
   }
-
-
   check:
   if (index < (*((int *) (((char *) arg0) + 8))))
   {
     goto loop;
   }
-
-  new_var = 0x40;
   index = -1;
   found:
   if (index < 0)
   {
     return;
   }
-
-  index = (int) ((*((unsigned int *) (((char *) arg0) + 4))) + (index * 0x48));
-  cosine = fn_80235EF0(*((int *) (index + new_var)), *((int *) (index + 0x44)));
-  sine = fn_80235F64(*((int *) (index + new_var)), *((int *) (index + 0x44)));
+  index = (*((int *) (((char *) arg0) + 4))) + (index * 0x48);
+  c = getPictureWidth(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
+  s = getPictureHeight(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
   if (flags & 2)
   {
-    x -= cosine;
+    x -= c;
   }
-  else
-    if (flags & 4)
+  else if (flags & 4)
   {
-    x -= lbl_80563ACC * cosine;
+    x -= lbl_80563ACC * c;
   }
-  new_var2 = *((int *) (index + new_var));
-  new_var2 = *((int *) (index + new_var));
-  if (flags & new_var)
+  if (flags & 0x40)
   {
-    y += sine;
+    y += s;
   }
-  else
-    if (flags & 0x10)
+  else if (flags & 0x10)
   {
-    y += lbl_80563ACC * sine;
+    y += lbl_80563ACC * s;
   }
-  fn_802354A0(new_var2, *((int *) (index + 0x44)), arg3, x, y, lbl_80563AD0, cosine, sine);
+  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), arg3);
 }
 #pragma opt_common_subs off
 void fn_802588C8(void *arg0, const char *arg1, int flags, int arg3, float x, float y, float scale)
