@@ -520,15 +520,23 @@ void fn_8027B60C(void *container) {
 }
 
 #pragma use_lmw_stmw off
-/* Initialize event path/goal data for all player groups: load career entries
- * (3 per player) and challenge entries (2 per player) into the global table
- * and mark it initialized. */
-/* Load the career (ep_career.val, 3 slots) and challenge (ep_chal.val, 2 slots) event-path entries for all 4 player groups and mark the table initialized, saving/restoring the game mode around it. */ void initPlayerGroupEventEntries(void) {
+/* Initialize the event-entry containers for every player group: for each of the 4
+ * groups in the global table (gEventPathGroups), load its 3 career entries (from
+ * "ep_career.val") and its 2 challenge entries (from "ep_chal.val") -- loadCareerEventEntry
+ * and loadChallengeEventEntry each temporarily switch the game to mode 0x130 -- then set the
+ * "table is loaded" flag gEventPathInitialized and restore the previous game mode. */
+void initPlayerGroupEventEntries(void) {
+#define PLAYER_GROUP_COUNT 4      /* the groups the table holds */
+#define PLAYER_GROUP_SIZE  0x3B10 /* one group: five 0xBD0 slots */
+#define GROUP_SLOT_SIZE    0xBD0  /* one event-entry slot container */
+#define CAREER_SLOT_COUNT  3      /* the slots at the head of a group */
+#define CHALLENGE_SLOTS    0x2370 /* where a group's challenge slots start */
+#define CHALLENGE_COUNT    2      /* the slots there */
     long savedMode;
-    char *playerBase;
-    char *careerSlot;
+    char *groupBase;
+    char *slot;
     char *challengeSlot;
-    long playerIndex;
+    long groupIndex;
     unsigned long careerIndex;
     unsigned long challengeIndex;
     long currentMode;
@@ -539,26 +547,26 @@ void fn_8027B60C(void *container) {
             unloadModeResources();
         loadModeResourcesThunk(0x130);
     }
-    playerBase = gEventPathGroups;
-    playerIndex = 0;
+    groupBase = gEventPathGroups;
+    groupIndex = 0;
     do {
-        careerSlot = playerBase;
+        slot = groupBase;
         careerIndex = 0;
         do {
-            ((void (*)(long, long, long))loadCareerEventEntry)((long)careerSlot, playerIndex, careerIndex);
-            careerSlot += 0xBD0;
+            ((void (*)(long, long, long))loadCareerEventEntry)((long)slot, groupIndex, careerIndex);
+            slot += GROUP_SLOT_SIZE;
             careerIndex++;
-        } while (careerIndex < 3);
-        challengeSlot = playerBase + 0x2370;
+        } while (careerIndex < CAREER_SLOT_COUNT);
+        challengeSlot = groupBase + CHALLENGE_SLOTS;
         challengeIndex = 0;
         do {
-            ((void (*)(long, long, long))loadChallengeEventEntry)((long)challengeSlot, playerIndex, challengeIndex);
-            challengeSlot += 0xBD0;
+            ((void (*)(long, long, long))loadChallengeEventEntry)((long)challengeSlot, groupIndex, challengeIndex);
+            challengeSlot += GROUP_SLOT_SIZE;
             challengeIndex++;
-        } while (challengeIndex < 2);
-        playerBase += 0x3B10;
-        playerIndex++;
-    } while (playerIndex < 4);
+        } while (challengeIndex < CHALLENGE_COUNT);
+        groupIndex++;
+        groupBase += PLAYER_GROUP_SIZE;
+    } while (groupIndex < PLAYER_GROUP_COUNT);
     gEventPathInitialized = 1;
     currentMode = getGameMode();
     if (savedMode != currentMode) {
@@ -567,6 +575,12 @@ void fn_8027B60C(void *container) {
         if (savedMode != 0x134)
             loadModeResourcesThunk(savedMode);
     }
+#undef PLAYER_GROUP_COUNT
+#undef PLAYER_GROUP_SIZE
+#undef GROUP_SLOT_SIZE
+#undef CAREER_SLOT_COUNT
+#undef CHALLENGE_SLOTS
+#undef CHALLENGE_COUNT
 }
 /* RealName: FreePlayerGroupEventEntries.  The reverse of initPlayerGroupEventEntries: destroy the
  * event-entry container of every slot of every player group in the global table
