@@ -68,7 +68,7 @@ extern float fn_801EC114(void);
 extern float fn_80291784(float, float, float, float);
 extern void fn_80291B9C(void *, float *, float);
 extern void *DrawList_getCurrentMatrix(void);
-__declspec(section ".data") extern int lbl_804B3EC0;
+__declspec(section ".data") extern int gFlareTable;
 extern unsigned char lbl_8055C920;
 extern int setViewRangeEnabled(int);
 extern void fn_802D3BB0(int);
@@ -462,11 +462,11 @@ extern "C" void initLensFlareSystem(void) {
         if (object != 0) {
             if (((QueryObject_80292114 *)object)->f2(&lbl_8055C948) != 0) {
                 int value = ((QueryObject_80292114 *)object)->f0(&lbl_8055C948);
-                ((int (*)(void *, void *))fn_802917C0)(&lbl_804B3EC0, (void *)value);
+                ((int (*)(void *, void *))fn_802917C0)(&gFlareTable, (void *)value);
             }
             releaseValueFile(object);
         } else {
-            int *p = (int *)((char *)&lbl_804B3EC0 + 0x120);
+            int *p = (int *)((char *)&gFlareTable + 0x120);
             *p = 0;
         }
         fn_80291A1C();
@@ -480,7 +480,7 @@ void fn_802921F4(void) {
     #define ReleaseTable   fn_802919AC
     if (gLensFlareActive != 0) {
         ReleaseGlobal();
-        ReleaseTable((int *)&lbl_804B3EC0);
+        ReleaseTable((int *)&gFlareTable);
     }
     #undef ReleaseTable
     #undef ReleaseGlobal
@@ -493,7 +493,7 @@ void fn_8029222C(void) {
     int count;
     char zero;
     if (gLensFlareActive == 0) return;
-    p = (char *)&lbl_804B3EC0;
+    p = (char *)&gFlareTable;
     base = (int *)p;
     count = 0;
     zero = 0;
@@ -539,9 +539,9 @@ check:
   {
     fn_802920D0();
   }
-  if (*(((unsigned char *) (&lbl_804B3EC0)) + 0x148))
+  if (*(((unsigned char *) (&gFlareTable)) + 0x148))
   {
-    fn_80291E64(&lbl_804B3EC0);
+    fn_80291E64(&gFlareTable);
   }
   setViewRangeEnabled(prevViewRange);
   done:
@@ -574,7 +574,7 @@ void fn_8029231C(float *arg0) {
         sp[2] = base[11] + temp_f1;
         dt = fn_80291784(temp_f1, temp_f2, temp_f3, temp_f4);
         fn_80291B14((float *)sp, dt);
-        fn_80291B9C(&lbl_804B3EC0, (float *)sp, dt);
+        fn_80291B9C(&gFlareTable, (float *)sp, dt);
     }
 }
 #pragma pop
@@ -593,7 +593,7 @@ void fn_802923C4(int color) {
 
 extern float lbl_8056449C;
 extern double lbl_805644C8;
-__declspec(section ".data") extern int lbl_804B3EC0;
+__declspec(section ".data") extern int gFlareTable;
 void fn_802923EC(float scale) {
     /* When enabled, clamp scale to [0,1] and update packed alpha bytes for settings and all entries. */
     register int *settingsPtr;
@@ -610,8 +610,8 @@ void fn_802923EC(float scale) {
         packedWord &= 0xFFFFFFu;
         scaledAlpha = (int)(lbl_8056449C * clampedScale);
         settingsPtr[6] = (int)(((unsigned int)scaledAlpha << 24) | packedWord);
-        entryPtr = (int *)&lbl_804B3EC0;
-        for (entryIndex = 0; entryIndex < (&lbl_804B3EC0)[0x48]; entryIndex++) {
+        entryPtr = (int *)&gFlareTable;
+        for (entryIndex = 0; entryIndex < (&gFlareTable)[0x48]; entryIndex++) {
             packedWord = (unsigned int)entryPtr[6];
             entryPtr[6] = (int)(((unsigned int)(int)(clampedScale * (float)(packedWord >> 24)) << 24) | (packedWord & 0xFFFFFFu));
             entryPtr = (int *)((char *)entryPtr + 0x24);
