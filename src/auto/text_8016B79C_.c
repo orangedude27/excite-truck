@@ -103,7 +103,7 @@ extern void fn_8016B4FC(void *);
 extern s32 fn_802BAA68(s32, void *);
 extern void fn_8016CDE0(void *);
 extern void *destroyObjectWithChildren(void *, s32);
-extern void *fn_8016C29C(void *, int);
+extern void *destroyObjectWithHandle(void *, int);
 extern int fn_8016C25C(int, int);
 extern f32 lbl_80561984;
 extern int getCurrentIdentSlot();
@@ -612,7 +612,7 @@ void *destroyObjectWithChildren(void *object, s32 freeSelf) {
             firstChild = *(void **)object;
             *((u8 *)object + 8) = 0;
             if (firstChild != 0) {
-                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)firstChild + 0xC), fn_8016C29C);
+                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)firstChild + 0xC), destroyObjectWithHandle);
                 if (firstChild != 0) {
                     *(s32 *)firstChild = 0;
                     *((s32 *)firstChild + 1) = 0;
@@ -646,7 +646,7 @@ int fn_8016C25C(int object, int deleteFlag) {
 }
 
 /* Destroys the object: if active, releases its handle and resets fields, then optionally frees it. */
-void *fn_8016C29C(void *obj, int shouldDelete) {
+void *destroyObjectWithHandle(void *obj, int shouldDelete) {
     if (obj != 0) {
         if (*((unsigned char *)obj + 16) != 0) {
             int handle = *(int *)obj;
@@ -896,7 +896,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             s32 size = count * 0x44;
             char *where = str + 0x12C;
             s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(size + 0x10, where);
-            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD28, (void *)fn_8016C29C, 0x44, count);
+            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD28, (void *)destroyObjectWithHandle, 0x44, count);
             list->data = r;
             list->count = count;
             list->index = 0;
