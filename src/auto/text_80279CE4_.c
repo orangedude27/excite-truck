@@ -326,6 +326,9 @@ extern int strcmp(const char *, const char *);
 extern const char sCarSetupOutOfTweaksMsg[];
 extern void setMatrix3ToIdentity(float *);
 #pragma scheduling invalid_target
+/* Find a car-setup tweak by name in the 32-entry sCarSetupTweakTable and return
+ * its 3x3 matrix; a new name claims the first empty slot with its matrix set to
+ * the identity.  Panics "carsetup: out of tweaks!" if the table is full. */
 char *getCarSetupTweakMatrix(char *tweakName) {
     char *slot;
     char *src;
