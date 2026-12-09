@@ -1586,7 +1586,7 @@ extern char sDeityGreenFlagMsg[];
 #pragma pop
 extern void fn_801B15A8(s32, f32);
 // Processes pending timed object updates and dispatches completion callbacks for queued entries.
-void fn_801B24B8(void) {
+void applyPendingDeityUpdates(void) {
     struct Table {
         s32 entries[16];
         volatile s32 count;

@@ -331,7 +331,7 @@ void fn_801778C0(void);
 void fn_801E22D0(void *, int);
 void fn_80177E14(void);
 void fn_801E1E64(void);
-void fn_801B24B8(void);
+void applyPendingDeityUpdates(void);
 void fn_801279D0(void);
 void setMorphAudioWeight(int, float);
 double sin(double);
@@ -465,7 +465,7 @@ void fn_80177F40(void)
   {
     fn_8017FF4C(lbl_80561B60);
   }
-  fn_801B24B8();
+  applyPendingDeityUpdates();
   fn_80265D88();
   if (flag == 0)
   {
