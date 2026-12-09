@@ -69,7 +69,7 @@ void __AXDSPInitCallback_800B7860(void) {
  *   __AXDSPInitCallback_801769E0 -> s_flag = 1 (lbl_8055E3C0)
  *   __AXGetStudio_80178C90     -> &lbl_80421F80
  *   __AXDSPInitCallback_80134770 -> s_flag = 0 (lbl_8055E0AC)
- *   __AXGetStackHead_80137CFC   -> lbl_8042F798[arg*4]
+ *   __AXGetStackHead_80137CFC   -> __tmpContextLeagueMap[arg*4]
  *   __AXFXGetLfoSinTable_801769CC -> &lbl_804303E0
  *   __AXDSPInitCallback_801AFC38 -> s_flag = 0 (lbl_8055E650)
  *   __AXDSPInitCallback_801B8BE8 -> s_flag = 0 (lbl_8055E764)
