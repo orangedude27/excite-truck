@@ -183,61 +183,44 @@ void resetToHomeMenu(void) {
 
 #pragma scheduling invalid_target
 void recoverNandSpace(int requestedFreeBytes) {
-    /* Recover free NAND space: see how far over its block/file limits the title is, print a
-     * warning for each exceeded limit, then keep running recovery requests until the check
-     * comes back clean; a fatal NANDCheck error is logged and reported instead. */
-#define rmemcard_log_strings rmemcardLogStrings
-#define nandLogPrintf        Abend_Log
-#define nandDispatchRequest  dispatchNandRequest
-#define rmemcardSpaceReady   pollNandSpaceReady
-#define rmemcardResetHome    resetToHomeMenu
-#define APP_BLOCKS_OVER 1 /* NAND_CHECK_TOO_MANY_APP_BLOCKS */
-#define APP_FILES_OVER  2 /* NAND_CHECK_TOO_MANY_APP_FILES */
-#define ANY_LIMIT_OVER  0xF
-#define BLOCKS_OVER     5 /* app or user blocks are over their limit */
+    /* Recover free NAND space: check how far the title is over its NAND block/file
+     * limits, log a warning for each exceeded limit, then keep dispatching recovery
+     * requests until the check comes back clean; a fatal NANDCheck error is logged
+     * instead. */
     unsigned int nandCheckFlags = 0;
-    char *logStrings = rmemcard_log_strings;
+    char *logStrings = rmemcardLogStrings;
     int nandCheckResult = NANDCheck((requestedFreeBytes + 0x3FFF) / 0x4000 + 4, 2, &nandCheckFlags);
     if (nandCheckResult == 0) {
         for (;;) {
         loop:
-            if (nandCheckFlags & APP_BLOCKS_OVER) {
-                nandLogPrintf(logStrings + 0x328);
+            if (nandCheckFlags & 1) { /* NAND_CHECK_TOO_MANY_APP_BLOCKS */
+                Abend_Log(logStrings + 0x328); /* "rmemcard: exceeded maximum file size in home dir" */
             }
-            if (nandCheckFlags & APP_FILES_OVER) {
-                nandLogPrintf(logStrings + 0x35C);
+            if (nandCheckFlags & 2) { /* NAND_CHECK_TOO_MANY_APP_FILES */
+                Abend_Log(logStrings + 0x35C); /* "rmemcard: exceeded maximum files/directories in home dir" */
             }
-            if (nandCheckFlags & ANY_LIMIT_OVER) {
+            if (nandCheckFlags & 0xF) { /* any block/file limit exceeded */
                 int requestIndex = 3;
-                if (nandCheckFlags & BLOCKS_OVER) {
+                if (nandCheckFlags & 5) { /* app or user blocks over their limit */
                     requestIndex = 2;
                 }
-                if (nandDispatchRequest(requestIndex) != 0) {
-                    rmemcardResetHome();
+                if (dispatchNandRequest(requestIndex) != 0) {
+                    resetToHomeMenu();
                     break;
                 }
-                if (rmemcardSpaceReady() == 0) goto loop;
+                if (pollNandSpaceReady() == 0) goto loop;
                 break;
             } else {
-                if (nandDispatchRequest(7) != 0) {
+                if (dispatchNandRequest(7) != 0) {
                     break;
                 }
-                if (rmemcardSpaceReady() == 0) goto loop;
+                if (pollNandSpaceReady() == 0) goto loop;
                 break;
             }
         }
     } else {
-        nandLogPrintf(logStrings + 0x398, nandCheckResult);
+        Abend_Log(logStrings + 0x398, nandCheckResult); /* "rmemcard: NANDCheck returns %d" */
     }
-#undef rmemcard_log_strings
-#undef nandLogPrintf
-#undef nandDispatchRequest
-#undef rmemcardSpaceReady
-#undef rmemcardResetHome
-#undef APP_BLOCKS_OVER
-#undef APP_FILES_OVER
-#undef ANY_LIMIT_OVER
-#undef BLOCKS_OVER
 }
 
 /* Check that the title's banner.bin exists and is exactly 0xF0A0 bytes. */ int fn_802E8A18(void) {
