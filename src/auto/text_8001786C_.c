@@ -388,22 +388,26 @@ extern void* getEventContestEntry(s32, s32);
 extern s32 fn_80017F40(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-s32 getEventTargetEntryCount(s32 arg0) {
-    /* Return the max value: forced cap, global max, or max entry field across arg0's list. */
+s32 getEventTargetEntryCount(s32 eventId) {
+    /* Total number of driver/vehicle entries to use for this event: a forced
+     * override (gForcedEntryCount) forms a floor against the base-table count;
+     * otherwise, when the fixed roster holds exactly one entry, the largest
+     * entry request (+0x10) among the event's contest entries, or just the
+     * base entry count when it holds more than one. */
     s32 value, best, index;
-    void *list;
+    void *eventRecord;
     if ((s32)gForcedEntryCount != 0) {
-        value = fn_800167F4();
+        value = GetBaseEntryCount();
         best = (s32)gForcedEntryCount;
         if (value > best) best = value;
         return best;
     }
-    if (fn_80017F40() == 0) return fn_800167F4();
+    if (fn_80017F40() == 0) return GetBaseEntryCount();
     best = 0;
-    list = getEveRecord(arg0);
+    eventRecord = getEveRecord(eventId);
     index = 0;
-    while (index < *(s32*)((char*)list + 0x70)) {
-        value = *(s32*)((char*)getEventContestEntry(arg0, index) + 0x10);
+    while (index < *(s32*)((char*)eventRecord + 0x70)) {
+        value = *(s32*)((char*)getEventContestEntry(eventId, index) + 0x10);
         if (value > best) best = value;
         index++;
     }
