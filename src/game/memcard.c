@@ -66,7 +66,7 @@ extern char memcardCookieDupPanicFormat[];
 /* Register a memcard chunk record: log its id/type/size, then panic (Abend_Panic
  * aborts) if a record with this cookie id is already in the table; otherwise append
  * a new 0x14-byte record {id, type, addr, size, callback} and bump the record count. */
-void MemcardRegisterChunk(unsigned int cookieId, unsigned int recordType, unsigned int recordAddr, unsigned int recordSize, unsigned int recordCallback) {
+/* Register a memcard chunk record {id,type,addr,size,callback} in the table; panic if the cookie id is duplicated. */ void MemcardRegisterChunk(unsigned int cookieId, unsigned int recordType, unsigned int recordAddr, unsigned int recordSize, unsigned int recordCallback) {
     #define gChunkTable gMemCardChunkTable
     #define gChunkCount gMemCardChunkCount
     unsigned char *chunk;
