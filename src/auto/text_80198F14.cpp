@@ -4710,17 +4710,21 @@ extern "C" void fn_801A22A4(void* obj) {
     ((Fn801E44F4)fn_801E44F4)(words, 0x50000000, value9, tailX, tailY, tailZ);
 }
 
-#pragma scheduling invalid_target
-extern "C" void *fn_801A2354(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4)
+#pragma push
+#pragma scheduling 603
+extern "C" void *fn_801A2354(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4)
 {
   extern char lbl_80333868[];
-  f32 diffY = farg2 - 0.2f;
-  f32 diffX = farg3 - 0.2f;
-  f32 diffZ = farg4 - 0.2f;
-  f32 dx2 = (farg3 - 0.2f) * (farg3 - 0.2f);
-  f32 dy2;
-  f32 dz2 = diffZ * diffZ;
-  f32 dist = (dx2 + (diffY * diffY)) + dz2;
+  f32 dy2, dx2, dz2, diffZ, diffY, diffX;
+  f32 dist;
+  f32 z, y, x, radius;
+  diffY = farg3 - 0.2f;
+  diffX = farg2 - 0.2f;
+  diffZ = farg4 - 0.2f;
+  dy2 = diffY * diffY;
+  dx2 = diffX * diffX;
+  dz2 = diffZ * diffZ;
+  dist = dz2 + (dx2 + dy2);
   *((f32 *) (((u8 *) arg0) + 0x10)) = farg0;
   *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
   *((s32 *) (((u8 *) arg0) + 4)) = arg3;
@@ -4730,23 +4734,24 @@ extern "C" void *fn_801A2354(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 far
   *((s32 *) (((u8 *) arg0) + 0x20)) = 100;
   *((s32 *) (((u8 *) arg0) + 0x1C)) = 0;
   *((void **) arg0) = sBoxShapeVtable;
-  *((f32 *) (((u8 *) arg0) + 0x24)) = diffY;
-  *((f32 *) (((u8 *) arg0) + 0x28)) = (farg3 - 0.2f);
+  *((f32 *) (((u8 *) arg0) + 0x24)) = diffX;
+  *((f32 *) (((u8 *) arg0) + 0x28)) = diffY;
   *((f32 *) (((u8 *) arg0) + 0x2C)) = diffZ;
   *((s32 *) (((u8 *) arg0) + 0x34)) = 0;
-  f32 radius = 0.2f + ((f32) mslSqrt(dist));
-  volatile f32 *input = (volatile f32 *) arg2;
-  f32 x = input[0];
-  f32 y = input[1];
+  f32 sq = (f32) mslSqrt(dist);
+  const f32 *input = (const f32 *) arg2;
+  x = input[0];
+  y = input[1];
+  radius = 0.2f + sq;
+  z = input[2];
   *((f32 *) (((u8 *) arg0) + 0x38)) = x;
   *((f32 *) (((u8 *) arg0) + 0x30)) = radius;
   *((void **) arg0) = lbl_80333868;
-  f32 z = input[2];
   *((f32 *) (((u8 *) arg0) + 0x3C)) = y;
   *((f32 *) (((u8 *) arg0) + 0x40)) = z;
   return arg0;
 }
-#pragma scheduling on
+#pragma pop
 extern "C" s32 fn_801A2434(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
