@@ -44,8 +44,8 @@ extern void closeFileHandle(int *);
 #pragma pool_strings off
 #pragma readonly_strings on
 /* Dump the voice-sound table to sounds.txt: a header, one "<name>  <volume>" line
- * per entry, then a footer; reports a panic if the file cannot be opened. */
-/* Dump the voice-sound table to sounds.txt: write a header, one "<name>  <volume>" line per entry, then a footer; log a panic message if the file cannot be opened. */ void dumpVoiceSndTable(void) {
+ * per entry, then a footer; log a panic message if the file cannot be opened. */
+void dumpVoiceSndTable(void) {
     int outFile;
     int entryIdx;
     VoiceSndEntry *sndEntry;
