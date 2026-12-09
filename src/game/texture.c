@@ -1307,7 +1307,7 @@ extern void texMoveNode(void **, void **, void *);
 #pragma use_lmw_stmw off
 /* Discard texture nodes with priority <= arg1 from the active list, moving them to
  * the free list and releasing/dereferencing any associated child resources. */
-/* Evict texture nodes whose priority is at or below priorityLimit from the manager's loaded list to its free list, releasing their textures and any child resource's last reference. */ void fn_802CBC3C(void *managerPtr, int arg1) {
+/* Evict texture nodes whose priority is at or below priorityLimit from the manager's loaded list to its free list, releasing their textures and any child resource's last reference. */ void evictTextureNodes(void *managerPtr, int arg1) {
     register void **manager = (void **)managerPtr;
     register int priorityLimit = arg1;
     register char *childResource;
@@ -1362,7 +1362,7 @@ void texUnlinkNode();
  * through the node's +0x10 link; tex_unlink_node reports
  * "tex:unlink_node: can't find node!" if the node was not on srcHead's list. */
 /* Move one texture node from the source manager list to the front of the destination list; panic if the node is not on the source list. */ void texMoveNode(void **destHead, void **srcHead, void *node) {
-    /* One node of those two lists (fn_802CBC3C and fn_802CC10C build and retire them). */
+    /* One node of those two lists (evictTextureNodes and fn_802CC10C build and retire them). */
     typedef struct TexNode {
         /* 0x00 */ char *name;        /* the texture table entry's name (+0x04) */
         /* 0x04 */ int texHandle;     /* the entry's +0x40; released by fn_802CB3F4 */
@@ -2046,7 +2046,7 @@ void fn_802CC770(void)
     char *root = *((char **) gTextureManager);
     processTextureRequests(root);
     texAllocPending(root);
-    fn_802CBC3C(root, *((int *) (root + 0x2848)));
+    evictTextureNodes(root, *((int *) (root + 0x2848)));
     *((int *) (root + 0x2848)) = (*((int *) (root + 0x2848))) + 1;
   }
   gActiveTextureSlot = -2;
