@@ -5,7 +5,7 @@
 #include <macros.h>
 extern char lbl_8034BA98[];
 extern void Abend_Panic(const char *, ...);
-extern char lbl_8034B538[];
+extern char textureStrings[];
 extern char texMsgBadExtractionName[];
 extern void *jumptable_8034B794[];
 extern char lbl_8034B618[];
@@ -63,7 +63,7 @@ typedef struct SimpleHeap {
     /* +0x0C */ SimpleHeapBlock *allocList;      /* blocks handed out */
 } SimpleHeap;
 /* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ void fn_802CA0E4(void) {
-    char *messages = lbl_8034B538;
+    char *messages = textureStrings;
     int recordOffset;
     int slotIndex;
     int textureId;
@@ -312,7 +312,7 @@ extern void fn_802CA57C(void *, int, int, int);
 #pragma scheduling on
     /* Return the MMT_* material-type name string for a material type id (15 names, plus "<unknown>" for out-of-range ids). */
     char *fn_802CA72C(unsigned int matType) {
-    char *nameTable = lbl_8034B538;
+    char *nameTable = textureStrings;
     switch (matType) {
     case 0: return nameTable + 0x140;
     case 1: return nameTable + 0x150;
@@ -398,7 +398,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
     int flag;
 
     path_value = arg0;
-    strings = (int)lbl_8034B538;
+    strings = (int)textureStrings;
     if (strlen((char *)path_value) >= 0x10 &&
         ((int (*)(const char *))texIsExtractionName)((char *)path_value) == 0 &&
         fn_802CA7F4((char *)path_value) == 0) {
@@ -640,7 +640,7 @@ extern void Abend_Log(const char *, ...);
 extern int fn_802CA3F4(void *, int, int, int, int);
 extern int drCreateTexture(void *, unsigned int);
 extern char lbl_8034B618[];
-extern char lbl_8034B538[];
+extern char textureStrings[];
 extern void *jumptable_8034B794[];
 extern int TextureSlot_isLoaded(int);
 extern int gTextureSlotTable;
@@ -1004,7 +1004,7 @@ void fn_802CB424(void)
   Big *n;
   Node *nd;
   int i;
-  char *strs = lbl_8034B538;
+  char *strs = textureStrings;
   int zero;
   int zero2;
   m = (Mgr *) operatorNew(0x284C, strs + 0x488);
@@ -2061,8 +2061,8 @@ int fn_802CA2A8(void *, int, int);
 int openResourceStream(void *, int, int *);
 int getResourceSizeAligned(void);
 int fn_8012C958(int);
-extern char lbl_8034B538[];
+extern char textureStrings[];
 extern char textureNullName[];
 extern char invalidTextureName[];
 extern int TextureSlot_isLoaded(int);
-extern char lbl_8034B538[];
+extern char textureStrings[];
