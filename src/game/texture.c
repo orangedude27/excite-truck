@@ -272,7 +272,7 @@ static inline void swap32_802CA57C(unsigned char *p) {
 #pragma push
 #pragma auto_inline off
 /* Byte-swaps and relocates a resource header in place once, then builds a context and processes it. */
-/* Byte-swaps and relocates a loaded "TEX " resource header in place once (guarded by the 0x80 flag at +5), then builds a texture request from it and dispatches it to fn_802D8DCC. */ void fn_802CA57C(void *texData, int texturePath, int value, int flags) {
+/* Byte-swaps and relocates a loaded "TEX " resource header in place once (guarded by the 0x80 flag at +5), then builds a texture request from it and dispatches it to fn_802D8DCC. */ void prepareTextureResource(void *texData, int texturePath, int value, int flags) {
     unsigned char *header = (unsigned char *)texData;
     char request[0x34];
     if ((header[5] & 0x80) == 0) {
@@ -290,7 +290,7 @@ static inline void swap32_802CA57C(unsigned char *p) {
 extern int getResourceData(const char *, int *, int *, signed char *, unsigned char *);
 extern char lbl_8034B634[];
 extern char lbl_8034B658[];
-extern void fn_802CA57C(void *, int, int, int);
+extern void prepareTextureResource(void *, int, int, int);
 #pragma scheduling invalid_target
 /* Loads a "TEX " texture resource by path (texturePath), verifies 128-byte alignment
    and version 15 (0xF), and endian-swaps/initializes the loaded header when newly
@@ -308,7 +308,7 @@ extern void fn_802CA57C(void *, int, int, int);
         if (version != 0xF)
             Abend_Panic(lbl_8034B658, texturePath, version);
         if (swapEndian != 0)
-            fn_802CA57C((void *)textureData, texturePath, 0, flags);
+            prepareTextureResource((void *)textureData, texturePath, 0, flags);
     }
     return textureData;
 }
@@ -364,7 +364,7 @@ int texGetExtractionName(int path) {
 }
 
 extern int texGetExtractionName(int);
-extern void fn_802CA57C(void *, int, int, int);
+extern void prepareTextureResource(void *, int, int, int);
 extern int fn_802CA4E0(int, int, int, int, int);
 extern int stricmp(const char *, const char *);
 extern unsigned int strlen(const char *);
@@ -447,7 +447,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
             arg2 = fn_802CA658((int)(strings + 0x370), 0xE);
         }
     } else {
-        ((int (*)(int, int, int, int))fn_802CA57C)(arg2, (int)(char *)path_value, 0, arg3);
+        ((int (*)(int, int, int, int))prepareTextureResource)(arg2, (int)(char *)path_value, 0, arg3);
     }
     if (arg2 == 0)
         return -1;
@@ -710,7 +710,7 @@ void TextureSlot_setModes(int textureSlot, signed char mode8, signed char mode9)
 
 #pragma dont_inline reset
 int fn_802DB2C0(int);
-void fn_802CA57C(void *, int, int, int);
+void prepareTextureResource(void *, int, int, int);
 int fn_802CA4E0(int, int, int, int, int);
 int fn_802CA898(int, int, int, int);
 #pragma push
@@ -728,7 +728,7 @@ int loadMipTexture(void *loadedBlock, void *createParam, void *relocateBase) {
     register int data = (int)loadedBlock;
     register int base = (int)relocateBase;
     register int param = (int)createParam;
-    ((int (*)(int, int, int, int))fn_802CA57C)(data, (int)&mip0Path, 0, base);
+    ((int (*)(int, int, int, int))prepareTextureResource)(data, (int)&mip0Path, 0, base);
     return fn_802CA4E0(data, defaultTextureName, 0, param, base);
 }
 #pragma scheduling on
