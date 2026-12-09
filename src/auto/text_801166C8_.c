@@ -677,7 +677,7 @@ u32 fn_80116BD4(s32, s32, s32);
  * spacing, (values[count] - values[0]) * offset / count, is returned instead.
  * *outFlag reports whether every one of the count values is odd, which is how
  * the caller tells a table of packed entries from one of plain positions. */
-u32 fn_801174B0(s32 count, u32 *values, s32 offset, s32 *outIndex, s32 *outFlag) {
+u32 computeBlockSize(s32 count, u32 *values, s32 offset, s32 *outIndex, s32 *outFlag) {
     u32 *from;          /* values[i] */
     u32 *to;            /* values[offset + i] */
     s32 remaining;
@@ -1067,7 +1067,7 @@ err_oom:
                 goto err_close;
             }
         }
-        allocated->field_D4 = fn_801174B0(
+        allocated->field_D4 = computeBlockSize(
             allocated->field_08,
             allocated->field_EC,
             allocated->field_2AC,
