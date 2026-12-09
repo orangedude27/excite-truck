@@ -781,7 +781,7 @@ void fn_802B1758(void *arg0) {
         setupA[2] = lbl_80564BD0;
         setupA[0] = lbl_80564BD0 / (lbl_80564BD4 * lbl_80564BB8);
         setupA[1] = lbl_80564BD8;
-        fn_802DA704(1, setupA, 1);
+        StackAlloc_queueVec3(1, setupA, 1);
         fn_802DAA18();
         fn_802C28C0();
         fn_802C8BD0();
@@ -799,7 +799,7 @@ void fn_802B1758(void *arg0) {
         while (v_i_a1 < *(int *)((char *)arg0 + 0x328)) {
             entry = (char *)*(void **)((char *)arg0 + 0x324) + offset;
             setupA[2] = *(float *)(entry + 4);
-            fn_802DA704(1, setupA, 1);
+            StackAlloc_queueVec3(1, setupA, 1);
             fn_802DAA18();
             CpuLight_DrawFadeFans(cache, cacheCount, *(void **)entry, *(unsigned short *)*(void **)entry + 1);
             offset += 8;
@@ -820,7 +820,7 @@ void fn_802B1758(void *arg0) {
                 setupB[0] = lbl_80564BDC / (lbl_80564BD4 * lbl_80564BB8);
             setupB[1] = lbl_80564BD8;
             setupB[2] = lbl_80564BD0;
-            fn_802DA704(1, setupB, 1);
+            StackAlloc_queueVec3(1, setupB, 1);
             fn_802DAA18();
             fn_802C28C0();
             fn_802C8BD0();
@@ -923,7 +923,7 @@ int fn_802B1B40(int *basePtr, int index) {
 
 
 extern float lbl_80564BF8;
-extern int fn_802DA704(int, void *, int);
+extern int StackAlloc_queueVec3(int, void *, int);
 extern void fn_802DAA18(void);
 /* Queues a pair of 3D points built from the source list at offset 0xC of this
  * object into the stack allocator, then flushes the pending record. Each entry
@@ -948,7 +948,7 @@ void fn_802B1B60(void *arg0) {
         entryOffset += 0x10;
         index++;
     }
-    fn_802DA704(1, points, 2);
+    StackAlloc_queueVec3(1, points, 2);
     fn_802DAA18();
 }
 

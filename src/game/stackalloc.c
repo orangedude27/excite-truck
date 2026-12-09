@@ -22,7 +22,7 @@ extern void Abend_Panic(char *, ...);
 extern int memcpy(void *, const void *, unsigned int);
 extern float lbl_80565038;
 extern float lbl_8056503C;
-extern void *fn_802DA704(int, void *, int);
+extern void *StackAlloc_queueVec3(int, void *, int);
 extern void fn_802DAA18(void *);
 
 // One StackAlloc instance, "BoneHandleAlloc" (boneHandleAlloc), over a 0x19000
@@ -689,7 +689,7 @@ void *fn_802DA550(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, int 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* Allocates a 12-byte-per-element record from the stack allocator arena (type 7). */
-void *fn_802DA704(int owner, void *data, int count) {
+void *StackAlloc_queueVec3(int owner, void *data, int count) {
     /* Allocate a record for count 12-byte elements from the "BoneHandleAlloc"
      * stack-allocator arena, tag it with owner/count, copy data in and return it. */
     volatile unsigned char *state;
@@ -944,7 +944,7 @@ void fn_802DABA4(const float *arg0)
   sp[3] = s2 * a0; sp[4] = p4; sp[5] = p5;
   sp[6] = p6; sp[7] = p7; sp[8] = p8;
   sp[11] = p11; sp[9] = a3 * (-10.0f); sp[10] = a4 * (-10.0f);
-  fn_802DAA18(fn_802DA704(0x4C, sp, 4 & 0xFFFFFFFFFFFFFFFF));
+  fn_802DAA18(StackAlloc_queueVec3(0x4C, sp, 4 & 0xFFFFFFFFFFFFFFFF));
 }
 
 /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized by setting its initialized flag to 1. */ void fn_802DAC54(void) {

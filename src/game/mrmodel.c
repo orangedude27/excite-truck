@@ -1940,10 +1940,10 @@ extern void mrModelClearNameOverrides(void);
     fn_8012C58C(MRModel_GetInstanceGroupList(instanceId));
 }
 
-/* Tail-call thunk: branches to fn_802DA704, the stack-allocator helper that
+/* Tail-call thunk: branches to StackAlloc_queueVec3, the stack-allocator helper that
  * queues a kind-7 record with 12 bytes (a vec3) per element in the
  * BoneHandleAlloc arena; the caller's arguments pass straight through. */
-void fn_802C7A34(void) { fn_802DA704(); }
+void fn_802C7A34(void) { StackAlloc_queueVec3(); }
 
 extern void StackAlloc_queueMtx(void);
 /* Tail-call thunk: forward to StackAlloc_queueMtx, the model stack-record allocator
