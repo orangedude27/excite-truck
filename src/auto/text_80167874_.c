@@ -3,7 +3,7 @@
 
 #pragma ppc_psq_save off
 
-/* One 0x20-byte group entry of the pickup manager behind lbl_8055E354
+/* One 0x20-byte group entry of the pickup manager behind gPickupManager
  * (0x1E15C bytes, allocated by fn_801679F0, freed by teardownPickupManager).  The manager keeps a pool of
  * 0x18-byte object records (pool pointer at +0x00, count at +0x04, capacity
  * 0x1388 records at +0x08) and an array of these group entries (array pointer
@@ -216,7 +216,7 @@ void fn_801EA1E0(f32 *, s32, f32, f32);
 
 extern s32 lbl_8055A198;
 extern s32 lbl_8055A1A0;
-extern s32 lbl_8055E354;
+extern s32 gPickupManager;
 extern s32 lbl_80430260[];
 extern s32 fn_80128668(void);
 extern char lbl_80330020[];
@@ -349,7 +349,7 @@ extern "C" void fn_801679F0(void) {
     extern char lbl_80330000[];
     extern char lbl_80330234[], lbl_80330248[], lbl_8033025C[], lbl_80330270[];
     extern f32 lbl_802F9514[3];
-    extern s32 lbl_8055E354;
+    extern s32 gPickupManager;
     extern f32 lbl_80561938;
     struct Local {
         DummyParamLocal *sp8;
@@ -431,7 +431,7 @@ extern "C" void fn_801679F0(void) {
         } while (5 > i);
         *((u8 *)manager + 0x1E158) = zero;
     }
-    lbl_8055E354 = (s32)manager;
+    gPickupManager = (s32)manager;
     if (object->v1((const char *)base + 0x1E8) != 0) {
         local.sp18[0] = ((s32 *)lbl_802F9514)[0];
         local.sp18[1] = ((s32 *)lbl_802F9514)[1];
@@ -456,7 +456,7 @@ extern "C" void fn_801679F0(void) {
                 register value = (s32)((DummyArg1 *)item)->getName();
                 if (((DummyParamLocal *)*slot)->check(value) != 0) {
                     ((DummyParamLocal *)*slot)->apply(
-                        item, (void *)lbl_8055E354, local.sp18);
+                        item, (void *)gPickupManager, local.sp18);
                     break;
                 }
             }
@@ -536,14 +536,14 @@ extern void MRModel_ReleaseModel(s32);
 void __array_delete(void *, void *, s32, s32);
 void MRModel_ReleaseModel(s32);
 extern "C" void teardownPickupManager(void) {
-    /* Tear down the pickup manager (lbl_8055E354, the block fn_801679F0 made):
+    /* Tear down the pickup manager (gPickupManager, the block fn_801679F0 made):
      * forget every placed pickup, reset the placed count of the five pickup
      * types (lbl_80330020), release their models, destroy the record array the
      * manager holds inline at +0xC and free the manager itself. */
     PickupTypeInfo *typeInfo;
     PickupTypeInfo *typeTable;
     s32 index;
-    DummyManager *manager = (DummyManager *)(u32)lbl_8055E354;
+    DummyManager *manager = (DummyManager *)(u32)gPickupManager;
     if (manager != 0) {
         typeTable = (PickupTypeInfo *)lbl_80330020;
         typeTable[0].placedCount = 0;
@@ -593,7 +593,7 @@ extern "C" void teardownPickupManager(void) {
     register s32 recordOffset;
     register s32 zero;
 
-    manager = (u8 *)(u32)lbl_8055E354;
+    manager = (u8 *)(u32)gPickupManager;
     recordIndex = 0;
     recordOffset = 0;
     zero = 0;
@@ -674,13 +674,13 @@ void fn_80168104(void) {
     pos.x = *(float *)(data + 0x24);
     pos.y = *(float *)(data + 0x2C);
     offset = 0;
-    for (i = 0; i < *(int *)((unsigned char *)lbl_8055E354 + 0x1D4D0); i++, offset += 0x20) {
-        unsigned char *entry = *(unsigned char **)((unsigned char *)lbl_8055E354 + 0x1D4CC) + offset;
+    for (i = 0; i < *(int *)((unsigned char *)gPickupManager + 0x1D4D0); i++, offset += 0x20) {
+        unsigned char *entry = *(unsigned char **)((unsigned char *)gPickupManager + 0x1D4CC) + offset;
         int j;
         if (entry[4] == 0) continue;
         if (entry[0x1C] == 0 || (d.y = pos.y - *(float *)(entry + 0xC), d.x = pos.x - *(float *)(entry + 8), (float)mslSqrt(d.x * d.x + d.y * d.y) - *(float *)(entry + 0x10) < limit)) {
-            for (j = 0; j < *(int *)(*(unsigned char **)((unsigned char *)lbl_8055E354 + 0x1D4CC) + offset + 0x18); j++) {
-                unsigned char *record = *(unsigned char **)lbl_8055E354 + (*(int *)(*(unsigned char **)((unsigned char *)lbl_8055E354 + 0x1D4CC) + offset + 0x14) + j) * 0x18;
+            for (j = 0; j < *(int *)(*(unsigned char **)((unsigned char *)gPickupManager + 0x1D4CC) + offset + 0x18); j++) {
+                unsigned char *record = *(unsigned char **)gPickupManager + (*(int *)(*(unsigned char **)((unsigned char *)gPickupManager + 0x1D4CC) + offset + 0x14) + j) * 0x18;
                 unsigned char *obj = *(unsigned char **)record;
                 if (obj != 0 && *(int *)(obj + 0x10) != 0 && record[0x14] == 0) {
                     unsigned int token = obj ? *(unsigned int *)(obj + 8) : (unsigned int)-1;
@@ -705,7 +705,7 @@ void fn_80168104(void) {
 #pragma pop
 void fn_80168328(void)
 {
-  extern s32 lbl_8055E354;
+  extern s32 gPickupManager;
   extern void rebuildSpinMatrixTable();
   s32 *root;
   s32 flag;
@@ -718,7 +718,7 @@ void fn_80168328(void)
   s32 offset;
   s32 count;
   s32 *slot;
-  root = (s32 *) lbl_8055E354;
+  root = (s32 *) gPickupManager;
   do { rebuildSpinMatrixTable(); } while (0);
   one = 1;
   table = (s32 **)((u8 *)root + 0x1D4CC);
@@ -757,7 +757,7 @@ void fn_80168328(void)
 #pragma use_lmw_stmw off
 void fn_801683F4(void *arg0, s32 arg1) {
     extern s32 lbl_80430260[];
-    extern s32 lbl_8055E354;
+    extern s32 gPickupManager;
     extern f32 lbl_80561924;
     extern f32 lbl_80561950;
     extern f64 mslSqrt(f32);
@@ -830,8 +830,8 @@ void fn_801683F4(void *arg0, s32 arg1) {
         }
         i = 0;
         offset = 0;
-        while (i < *(s32 *)((u8 *)lbl_8055E354 + 0x1D4D0)) {
-            entry = *(u8 **)((u8 *)lbl_8055E354 + 0x1D4CC) + offset;
+        while (i < *(s32 *)((u8 *)gPickupManager + 0x1D4D0)) {
+            entry = *(u8 **)((u8 *)gPickupManager + 0x1D4CC) + offset;
             if (entry[0x1D] != 0) {
                 num++;
             } else if (entry[4] != 0 &&
@@ -841,7 +841,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
                   (f32)mslSqrt(d.x * d.x + d.z * d.z) < radius + *(f32 *)(entry + 0x10)))) {
                 count = *(s32 *)(entry + 0x18);
                 for (j = 0; j < count; j++) {
-                    record = *(u8 **)lbl_8055E354 + (*(s32 *)(*(u8 **)((u8 *)lbl_8055E354 + 0x1D4CC) + offset + 0x14) + j) * 0x18;
+                    record = *(u8 **)gPickupManager + (*(s32 *)(*(u8 **)((u8 *)gPickupManager + 0x1D4CC) + offset + 0x14) + j) * 0x18;
                     recordObject = *(void **)record;
                     canCollect = (recordObject != 0 && record[0x14] == 0);
                     if (canCollect) {
@@ -880,14 +880,14 @@ void fn_801683F4(void *arg0, s32 arg1) {
 #pragma pop
 extern s32 fn_8002B1D8(s32, s32 *, s32);
 extern char lbl_803301B8[];
-extern s32 lbl_8055E354;
+extern s32 gPickupManager;
 extern s32 lbl_80430260[];
 void fn_801688B4(s32 groupId) {
-    /* Switch on every group of the scene object manager (lbl_8055E354) whose
+    /* Switch on every group of the scene object manager (gPickupManager) whose
      * id matches groupId: set the active byte (+4) of each matching 0x20-byte
      * GroupEntry, which lets fn_80168104 update its records again.
      * fn_801688FC(1) is the counterpart that switches them off. */
-    u8 *base = (u8 *)lbl_8055E354 + 0x20000; /* manager + 0x20000 */
+    u8 *base = (u8 *)gPickupManager + 0x20000; /* manager + 0x20000 */
     s32 i = 0;
     s32 offset = 0;
     while (i < *(s32 *)(base - 0x2B30)) { /* manager group count, +0x1D4D0 */
@@ -903,7 +903,7 @@ void fn_801688B4(s32 groupId) {
 
 void fn_801688FC(s32 arg0) {
     /* Clear the active flag (byte at +4) on all 0x20-byte records whose id matches arg0. */
-    u8 *base = (u8 *)lbl_8055E354 + 0x20000;
+    u8 *base = (u8 *)gPickupManager + 0x20000;
     s32 i = 0;
     s32 offset = 0;
     while (i < *(s32 *)(base - 0x2B30)) {
