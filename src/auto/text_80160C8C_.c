@@ -3054,7 +3054,7 @@ extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
 extern void *fn_80156A40(void);
-extern void fn_801B7C8C(void *, void *, void *);
+extern void setupGroundCameraFrame(void *, void *, void *);
 extern char lbl_8032FB9C[];
 extern char lbl_8032FBA8[];
 extern char lbl_8055A120;
@@ -3066,7 +3066,7 @@ extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
 extern void *fn_80156A40(void);
-extern void fn_801B7C8C(void *, void *, void *);
+extern void setupGroundCameraFrame(void *, void *, void *);
 extern char lbl_8032FB9C[];
 extern char lbl_8032FBA8[];
 extern char lbl_8055A120;
@@ -3182,7 +3182,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
         dir.y = dir.y * inv;
         fn_8013530C(obj, -1);
       }
-      fn_801B7C8C(arg1, &pos, &dir);
+      setupGroundCameraFrame(arg1, &pos, &dir);
       speed = ((struct Obj2_648 *) obj2)->o8((char *) (&lbl_8055A128), lbl_80561848);
       scale = lbl_8056186C * speed;
       *((float *) (((char *) arg1) + 0x30)) = (*((float *) (((char *) arg1) + 0x18))) * scale;

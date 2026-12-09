@@ -151,7 +151,7 @@ extern f32 sCurrentGameTime;
 extern const f32 lbl_80562970;
 extern f32 cos(f32);
 extern f32 sin(f32);
-extern void fn_801B7C8C(s32, s32, f32 *);
+extern void setupGroundCameraFrame(s32, s32, f32 *);
 extern void *fn_80178C9C(void);
 extern void fn_801B8054(s32, void *, f32, f32);
 extern void fn_80015A20(void *, f32 *);
@@ -372,7 +372,7 @@ s32 fn_801C3A00(u32 playerMask) {
 #pragma scheduling on
 extern f32 cos(f32);
 extern f32 sin(f32);
-extern void fn_801B7C8C(s32, s32, f32 *);
+extern void setupGroundCameraFrame(s32, s32, f32 *);
 extern void *fn_80178C9C(void);
 extern void fn_801B8054(s32, void *, f32, f32);
 extern void fn_80015A20(void *, f32 *);
@@ -399,7 +399,7 @@ void fn_801C3A3C(s32 target, f32 yOffset, f32 zRotation) {
 }
 #pragma push
 #pragma processor 750
-/* Builds a 2D direction vector (sin(angle), cos(angle)) and passes it to fn_801B7C8C. */
+/* Builds a 2D direction vector (sin(angle), cos(angle)) and passes it to setupGroundCameraFrame. */
 void fn_801C3AF8(s32 arg0, s32 arg1, f32 angle) {
     f32 direction[2];
     f32 cosine;
@@ -408,7 +408,7 @@ void fn_801C3AF8(s32 arg0, s32 arg1, f32 angle) {
     sine = (f32)((f64 (*)(f32))sin)(angle);
     direction[0] = sine;
     direction[1] = cosine;
-    fn_801B7C8C(arg0, arg1, &direction[0]);
+    setupGroundCameraFrame(arg0, arg1, &direction[0]);
 }
 #pragma pop
 s32 *__AXFXGetLfoSinTable_801769CC(void);

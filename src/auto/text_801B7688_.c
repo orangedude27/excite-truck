@@ -8,7 +8,7 @@ void fn_801B7760(int, int, float, float);
 #pragma dont_inline fn_801B78EC
 void fn_801B78EC(int, int, int, float, float, float);
 double mslSqrt(float);
-void fn_801B7C8C(int, float *, float *);
+void setupGroundCameraFrame(int, float *, float *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_801769A8(void);
 extern int fn_801769B8(void);
@@ -109,7 +109,7 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
       value[1] = (z * sine) + (w * offset);
     }
   }
-  fn_801B7C8C(arg0, &value[2], value);
+  setupGroundCameraFrame(arg0, &value[2], value);
   *((int *) (((char *) arg0) + 0x3C)) = 0;
 }
 #pragma pop
@@ -270,7 +270,7 @@ extern float lbl_80562710, lbl_80562724, lbl_80562728, lbl_8056272C;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma ppc_psq_save off
-void fn_801B7C8C(int arg0, float *arg1, float *arg2)
+void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
 {
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -455,7 +455,7 @@ void fn_801B8054(int obj, int source, float offset, float interp) {
     invDirLen = lbl_80562704 / invDirLen;
     direction[0] *= invDirLen;
     direction[1] *= invDirLen;
-    fn_801B7C8C(target, position, direction);
+    setupGroundCameraFrame(target, position, direction);
 }
 extern char lbl_80336718[];
 extern int Abend_Panic(char *, ...);

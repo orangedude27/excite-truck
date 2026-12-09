@@ -2705,7 +2705,7 @@ extern "C" void fn_8013530C(void *, int, float, float, float);
 extern "C" void fn_801355C0(void *, void *, int, void *, int);
 extern "C" int fn_80135D60(void *, int);
 extern "C" void *fn_80156A40(void);
-extern "C" void fn_801B7C8C(void *, float *, float *);
+extern "C" void setupGroundCameraFrame(void *, float *, float *);
 extern "C" char lbl_80330E04[];
 extern "C" float lbl_80561A10;
 #pragma cplusplus on
@@ -2868,7 +2868,7 @@ s.f30 = nx;
 s.f34 = s.f34 * inv;
 fn_8013530C(s.query, -1, nx, inv, sqf);
 }
-fn_801B7C8C(arg1, &s.f38, &s.f30);
+setupGroundCameraFrame(arg1, &s.f38, &s.f30);
 {
 float sc = lbl_80561A10 * ((Obj *)obj)->getf(lbl_8055A278, lbl_80561980);
 *(float *)((char *)arg1 + 0x30) = *(float *)((char *)arg1 + 0x18) * sc;

@@ -1516,7 +1516,7 @@ void fn_8017431C(int arg0, int arg1)
   extern float fn_801DCF48(void *, float, float);
   extern void fn_8018AF04();
   extern void fn_801E9DC4(short *);
-  extern void fn_801B7C8C(void *, void *, float *);
+  extern void setupGroundCameraFrame(void *, void *, float *);
   extern void PSVECNormalize(float *, float *);
   extern float lbl_80561A44;
   extern float lbl_80561A74;
@@ -1613,7 +1613,7 @@ void fn_8017431C(int arg0, int arg1)
         dist = lbl_80561A40 / dist;
         sp28[0] = sp28[0] * dist;
         sp28[1] = sp28[1] * dist;
-        fn_801B7C8C(&cam, sp30, sp28);
+        setupGroundCameraFrame(&cam, sp30, sp28);
         cam.pos.a[1] = cam.pos.a[1] + lbl_80561A3C;
         cam.v.a[0] = cam.m.a[6] * lbl_80561AD4;
         cam.v.a[1] = cam.m.a[7] * lbl_80561AD4;
@@ -1638,7 +1638,7 @@ void fn_8017431C(int arg0, int arg1)
       dist = lbl_80561A40 / dist;
       sp20[0] = sp20[0] * dist;
       sp20[1] = sp20[1] * dist;
-      fn_801B7C8C(&cam, sp38, sp20);
+      setupGroundCameraFrame(&cam, sp38, sp20);
     }
     (*((void (**)(void *, void *)) ((*((char **) obj)) + 0x54)))(obj, &cam);
   }
@@ -1704,12 +1704,12 @@ typedef struct { float x, z; } CameraKey;
 /* The list of camera keys a route/cutscene walks through. */
 typedef struct { void *f0; CameraKey *keys; int keyCount; } CameraKeyList;
 /* A camera frame (basis, position and view vector, as fn_8017431C builds one) with the
-   ground-query handle fn_801B7C8C samples the terrain through right behind it. */
+   ground-query handle setupGroundCameraFrame samples the terrain through right behind it. */
 typedef struct {
     Fn8017431CM9 m;      /* 0x00 camera basis: rows are right, up and view direction */
     Fn8017431CV3 pos;    /* 0x24 camera position */
     Fn8017431CV3 v;      /* 0x30 view vector */
-    int zero;            /* 0x3C cleared by fn_801B7C8C */
+    int zero;            /* 0x3C cleared by setupGroundCameraFrame */
     short tileIndex;     /* 0x40 ground tile the camera is over; -1 = not looked up */
     short pad42;
     int mode;            /* 0x44 camera mode; 2 = fixed key looking at the world origin */
@@ -1722,7 +1722,7 @@ typedef struct {
    frame up as a fixed key camera.  Returns 0 if the list holds no such key. */
 int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
     extern double mslSqrt(float);
-    extern void fn_801B7C8C(void *, void *, float *);
+    extern void setupGroundCameraFrame(void *, void *, float *);
     /* lbl_80561A50 = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), lbl_80561A40 = 1.0f */
     extern float lbl_80561A40, lbl_80561A50, lbl_80561AD0;
     float dirXZ[2], length, minimum, scale;
@@ -1737,7 +1737,7 @@ int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
         scale = lbl_80561A40 / minimum;
         dirXZ[0] = dirXZ[0] * scale;
         dirXZ[1] = dirXZ[1] * scale;
-        fn_801B7C8C(frame, key, dirXZ);
+        setupGroundCameraFrame(frame, key, dirXZ);
         frame->mode = 2;
         frame->groundResult1 = 0;
         frame->groundResult2 = 0;
