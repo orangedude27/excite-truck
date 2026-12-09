@@ -455,7 +455,7 @@ void fn_80138434(void) {
     fn_80137F2C();
 }
 #pragma dont_inline reset
-/* A node in the circular line-node ring.  fn_80138438/fn_8013846C scan the
+/* A node in the circular line-node ring.  findHighestIndexNode/fn_8013846C scan the
    ring (terminated when next wraps back to the starting node) for the
    greatest/least path index at +0x10. */
 struct IndexedLineNode {
@@ -464,7 +464,7 @@ struct IndexedLineNode {
     struct IndexedLineNode *next;   /* +0x14 next node in the ring */
 };
 
-void *fn_80138438(void *arg0) {
+void *findHighestIndexNode(void *arg0) {
     struct LineNode *node;
     struct LineNode *best;
 
@@ -502,7 +502,7 @@ void fn_8013530C(void *, int);
 void fn_80135DC4(void *, int, int);
 void fn_80135F64(void *, void *, void *, int, int);
 void fn_80136068(void *, void *, int);
-void *fn_80138438(void *);
+void *findHighestIndexNode(void *);
 void *fn_8013846C(void *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -533,7 +533,7 @@ void recomputeLineNodeLayout(void *arg0, int arg1) {
         ((struct LineNode *)node)->index = *(int *)((char *)*(void **)(work + 4) + 0x10);
         node = ((struct LineNode *)node)->next;
     } while (node != *(void **)((char *)arg0 + 0x1C));
-    node = fn_80138438(node);
+    node = findHighestIndexNode(node);
     head = fn_8013846C(node);
     ((struct LineNode *)head)->index = 0;
     node = head;
