@@ -327,7 +327,7 @@ u32 fn_80116BCC(void) {
     return 1;
 }
 
-u32 fn_80116BD4(s32 arg0, s32 arg1, s32 arg2) {
+u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
     s32 temp_r4;
     s32 temp_r4_2;
@@ -669,7 +669,7 @@ void BinkMgr_SeekToFrame(void *bink, s32 frame) {
     *(s32 *)((u8 *)bink + 0xC) = index + 1;
 }
 
-u32 fn_80116BD4(s32, s32, s32);
+u32 multiplyDivide(s32, s32, s32);
 /* Pick the block size out of a table of stream positions.  The table holds
  * count + 1 values; every value is compared with the one `offset` places after
  * it, and the largest difference - together with where it starts - is the
@@ -707,7 +707,7 @@ u32 computeBlockSize(s32 count, u32 *values, s32 offset, s32 *outIndex, s32 *out
     }
     if (maxDiff == 0) {
         /* Nothing stands out: the average distance between two values. */
-        maxDiff = fn_80116BD4(values[count] - values[0], offset, count);
+        maxDiff = multiplyDivide(values[count] - values[0], offset, count);
     }
     for (i = 0; i < count; i++) {
         if ((values[i] & 1) == 0) {
@@ -1205,7 +1205,7 @@ err_free_alloc:
         allocated->field_0C = -1;
         if (allocated->field_14 != 0) {
             allocated->field_270 =
-                fn_80116BD4(0x7D0, allocated->field_18, allocated->field_14);
+                multiplyDivide(0x7D0, allocated->field_18, allocated->field_14);
         } else {
             allocated->field_270 = 0x7D0;
         }
@@ -1274,7 +1274,7 @@ err_free_alloc:
                         inputFlags = allocated->field_24C[
                             *(u32 *)((u8 *)allocated->field_244 + tableOffset)];
                         *(u32 *)((allocated->field_2F0 + dstOffset) + 0x4C) =
-                            fn_80116BD4((id * (((inputFlags >> 29) & 1) + 1)) * 2,
+                            multiplyDivide((id * (((inputFlags >> 29) & 1) + 1)) * 2,
                                         room, 0x3E8) & ~3;
                         if (*(u32 *)((allocated->field_2F0 + dstOffset) + 0x4C) > *(u32 *)((allocated->field_2F0 + dstOffset) + 0x28))
                             *(u32 *)((allocated->field_2F0 + dstOffset) + 0x4C) = *(u32 *)((allocated->field_2F0 + dstOffset) + 0x28);
@@ -1343,7 +1343,7 @@ err_free_alloc:
 
 extern signed long BinkMgr_SetStreamsPlaying(void*, signed long);
 extern signed long binkGetTimeMs(void);
-extern unsigned long fn_80116BD4(signed long, signed long, signed long);
+extern unsigned long multiplyDivide(signed long, signed long, signed long);
 extern void fn_80117330(void*);
 extern void fn_8011B94C(void*, signed long*, signed long*, signed long, signed long*, signed long, unsigned long*, unsigned long, float, signed long);
 extern unsigned long decodeCompressedFrameBands(void*, signed long, signed long, signed long*, signed long, signed long, signed long, signed long);
@@ -1401,7 +1401,7 @@ signed long fn_801186B8(void* arg0) {
         *(signed long*)(*(signed long*)(m + 0x2C8) + *(signed long*)(m + 0x2B0) * 4) = *(signed long*)(m + 0x128);
         *(signed long*)(*(signed long*)(m + 0x2CC) + *(signed long*)(m + 0x2B0) * 4) = *(signed long*)(m + 0x12C);
         if (*(signed long*)(m + 0x25C) == 0) {
-            signed long d = fn_80116BD4(0x3E8, *(signed long*)(m + 0x2A8), *(signed long*)(m + 0x2A4));
+            signed long d = multiplyDivide(0x3E8, *(signed long*)(m + 0x2A8), *(signed long*)(m + 0x2A4));
             *(signed long*)(*(signed long*)(m + 0x2B4) + n * 4) = *(signed long*)(m + 0x260) - d;
             *(signed long*)(m + 0x12C) = 0;
             *(signed long*)(m + 0x25C) = *(signed long*)(m + 0x260);
@@ -2801,7 +2801,7 @@ void dvdStreamPaceRead(void *arg0, s32 arg1, s32 arg2) {
     s32 lastTime;
     volatile s32 *waitTicks = (volatile s32 *)((u8 *)arg0 + 0xC0);
 
-    scaledTicks = fn_80116BD4(arg1, 0x3E8, *(s32 *)((u8 *)arg0 + 0xBC));
+    scaledTicks = multiplyDivide(arg1, 0x3E8, *(s32 *)((u8 *)arg0 + 0xBC));
     now = binkGetTimeMs();
     lastTime = now;
     *waitTicks = *waitTicks + (scaledTicks - (now - arg2));
