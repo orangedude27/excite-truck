@@ -745,7 +745,7 @@ void fn_8029FE00(void) {
 #pragma push
 #pragma dont_inline on
 /* Look up a record in the lbl_804B5070 table (element size 0x78, count lbl_8055F81C) using fn_8029FDF0 as comparator. Returns 0 for non-positive keys. */
-int fn_8029FE1C(int arg0) {
+int findTrackEffectRecord(int arg0) {
 #define table lbl_804B5070
 #define count lbl_8055F81C
 #define compare fn_8029FDF0
@@ -1070,7 +1070,7 @@ int fn_802A0620(Unk802A0794Params *arg0) {
     short tailShort;
     Unk802A0794Params paramsCopy;
     int w5, w4, w3, w2, w1, w0;
-    effectRecord = (unsigned char *)fn_8029FE1C(arg0->unk_0x1C);
+    effectRecord = (unsigned char *)findTrackEffectRecord(arg0->unk_0x1C);
     w0 = ((volatile int *)arg0)[0];
     w1 = ((volatile int *)arg0)[1];
     w2 = ((volatile int *)arg0)[2];
@@ -1139,7 +1139,7 @@ void fn_802A0794(void *request) {
     params.values[4] = *(float *)((char *)request + 20);
     params.values[5] = *(float *)((char *)request + 24);
     params.unk_0x1C = *(int *)((char *)request + 0x28);
-    pEffect = (unsigned char *)fn_8029FE1C(params.unk_0x1C);
+    pEffect = (unsigned char *)findTrackEffectRecord(params.unk_0x1C);
     if (pEffect != 0) {
         fn_802A042C(pEffect, &params);
         if (pEffect[0x60] != 0)
