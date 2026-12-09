@@ -364,22 +364,22 @@ extern void *getVehicleSlotRecord(void *, s32);
 #pragma push
 #pragma small_data off
 #pragma pop
-void finalizeStatEntry(void *arg0) {
+/* Finalize a pending stat entry: store its computed value, set its ready flag and packed entry-ref in the owner table, then clear the dirty flag. */ void finalizeStatEntry(void *statEntry) {
     /* Finalizes a pending entry update for this object, storing computed data in its owner table and clearing the dirty flag. */
-    u8 *self = (u8 *)arg0;
+    u8 *self = (u8 *)statEntry;
     s32 entryIndex;
-    void *source;
-    void *info;
+    void *driverRecord;
+    void *valueRecord;
     if (self[0x20] != 0) {
         if (*(void **)(self + 0x18) != &gEmptyStatTableSentinel) {
             entryIndex = *(s32 *)(self + 0xC);
             *(s32 *)((u8 *)*(void **)(self + 0x18) + entryIndex * 0xC + 8) = *(s32 *)(self + 0x1C);
             entryIndex = *(s32 *)(self + 0xC);
             *(u8 *)((u8 *)*(void **)(self + 0x18) + entryIndex * 0xC + 0x10) = 1;
-            source = getDriverVehicle(0);
-            info = getVehicleSlotRecord(source, 0);
-            *(s32 *)((u8 *)*(void **)(self + 0x18) + *(s32 *)(self + 0xC) * 0xC + 0xC) = packEntryRef(*(u32 *)source, *(u32 *)((u8 *)info + 4), *(u8 *)((u8 *)info + 8));
-            finalizeInContext(*(s32 *)arg0);
+            driverRecord = getDriverVehicle(0);
+            valueRecord = getVehicleSlotRecord(driverRecord, 0);
+            *(s32 *)((u8 *)*(void **)(self + 0x18) + *(s32 *)(self + 0xC) * 0xC + 0xC) = packEntryRef(*(u32 *)driverRecord, *(u32 *)((u8 *)valueRecord + 4), *(u8 *)((u8 *)valueRecord + 8));
+            finalizeInContext(*(s32 *)statEntry);
         }
     }
     self[0x20] = 0;
