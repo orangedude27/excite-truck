@@ -64,7 +64,7 @@ extern s32 DrawList_loadMatrix(f32 *, f32, f32, f32, f32); /* set a transform ma
 extern s32 setSavedFadeColor(s32); /* set the clear color */
 extern s32 DrawList_setViewport(s32, s32, s32, s32); /* set a screen rectangle */
 extern s32 HomeMenu_applySavedFade(s32); /* set a render mode (-1 resets) */
-extern s32 fn_802C9294(s32, s32); /* select the active texture and draw flags */
+extern s32 selectViewTexture(s32, s32); /* select the active texture and draw flags */
 extern s32 setCameraProjection(f32, f32, f32); /* update projection / field-of-view parameters */
 extern s32 Texture_BindRenderTarget(s32); /* bind a render target */
 /* Swlmap transform constants: a runtime intensity scale, then the literal
@@ -100,7 +100,7 @@ void renderSwlMapFallback(void) {
 
     if (sSwlMapFileSlot == NO_TEXTURE_SLOT) {
         Texture_BindRenderTarget(sSwlMapTargetSlot);
-        fn_802C9294(sSwlMapTargetSlot, 0);
+        selectViewTexture(sSwlMapTargetSlot, 0);
         scale = SWL_INTENSITY * SWL_INV_SIZE;
         scale = SWL_SIZE * scale;
         halfScale = scale * SWL_HALF;
@@ -124,7 +124,7 @@ void renderSwlMapFallback(void) {
         savedState = setViewRangeEnabled(0);
         drawMorphMapScene();
         setViewRangeEnabled(savedState);
-        fn_802C9294(-1, 0);
+        selectViewTexture(-1, 0);
     }
 
     #undef SWL_INTENSITY

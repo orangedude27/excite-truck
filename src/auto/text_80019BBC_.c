@@ -894,7 +894,7 @@ extern void DrawList_beginFrame(void);
 extern void DrawList_shutdown(void);
 
 extern void Texture_BindRenderTarget(int);
-extern void fn_802C9294(int, int);
+extern void selectViewTexture(int, int);
 extern double fn_8002EF30(float);
 extern void DrawList_saveProjection(float *, float, float, float, float);
 extern void DrawList_saveViewport(int *, int, int, int, int);
@@ -929,7 +929,7 @@ void bakeTrackMarkerTexture(void *obj) {
     float tanHalf;
     int savedState;
     Texture_BindRenderTarget(*(int *)((char *)obj + 4));
-    fn_802C9294(*(int *)((char *)obj + 4), 0);
+    selectViewTexture(*(int *)((char *)obj + 4), 0);
     angleRad = MARKER_FOV;
     tanHalf = (float)fn_8002EF30((float)angleRad * MARKER_HALF);
     aspectRatio = (MARKER_HALF * *(float *)((char *)obj + 0x28)) / tanHalf;
@@ -949,7 +949,7 @@ void bakeTrackMarkerTexture(void *obj) {
     fn_802C8BD0(*(int *)((char *)obj + 8));
     fn_8001B754(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
     ((void (*)(int))fn_8001B7B8)(1);
-    setViewRangeEnabled(savedState); fn_802C9294(-2, 0);
+    setViewRangeEnabled(savedState); selectViewTexture(-2, 0);
     DrawList_restoreViewport(frame.viewport, -1); DrawList_restoreProjection(frame.projParams, -1);
 
     #undef MARKER_ZERO

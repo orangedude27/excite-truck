@@ -45,7 +45,7 @@ extern u8 lbl_8055ED08;
 extern int __cntlzw(unsigned int);
 extern f32 lbl_80563134, lbl_80563138, lbl_8056313C;
 extern void Texture_BindRenderTarget(s32);
-extern void fn_802C9294(s32, s32);
+extern void selectViewTexture(s32, s32);
 extern void DrawList_loadMatrix(f32 *, f32, f32, f32);
 extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void setCameraProjection(f32, f32, f32);
@@ -663,10 +663,10 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
 void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 stack[0x60];
-  fn_802CB274(lbl_8055ECFC);
+  do { Texture_BindRenderTarget(lbl_8055ECFC); } while (0);
   if (lbl_8055ED08 != 0)
   {
-    fn_802C9294(lbl_8055ECFC, 0);
+    selectViewTexture(lbl_8055ECFC, 0);
     ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
     ((f32 *) (stack + 0x30))[10] = lbl_80563134;
     ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
@@ -679,17 +679,17 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
     ((f32 *) (stack + 0x30))[6] = lbl_805630CC;
     ((f32 *) (stack + 0x30))[7] = lbl_805630F4;
     ((f32 *) (stack + 0x30))[8] = lbl_805630CC;
-    fn_802C8638((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
-    fn_802C87B4(0, 0, 0x100, 0x100);
-    fn_802C974C(lbl_805630D4, lbl_80563138, lbl_8056313C);
+    DrawList_loadMatrix((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
+    DrawList_setViewport(0, 0, 0x100, 0x100);
+    setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
     setSavedFadeColor(0xFF00FF00);
-    fn_802C88BC(-1);
+    HomeMenu_applySavedFade(-1);
     fn_80202F58((void *) arg1, (void *) arg0, (s32 *) stack);
     if ((fn_80202BE4() == 0) && (arg2 != 0))
     {
       fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
     }
-    fn_802C9294(-1, 0);
+    selectViewTexture(-1, 0);
     lbl_8055ED08 = (short) (lbl_8055ED08 == 0);
   }
 }
