@@ -2929,7 +2929,7 @@ extern "C" void fn_8015B708(Unk801577F0* self) {
 }
 
 extern "C" void* getRegisteredObject(s32);
-extern "C" f32 lbl_805617C0;
+extern "C" f32 bonusHoldWindow;
 #pragma push
 #pragma processor 750
 /* Updates a per-slot timer/value pair for arg1, tracking the max value while the source object remains valid. */
@@ -2953,7 +2953,7 @@ extern "C" void updateBonusSlotValue(void* arg0, s32 arg1, f32 farg0) {
         f32 cur = *(f32*)(p + 0x250);
         *(f32*)(p + 0x250) = (farg0 > cur) ? farg0 : cur;
     }
-    *(f32*)(p + 0x24C) = lbl_805617C0;
+    *(f32*)(p + 0x24C) = bonusHoldWindow;
 }
 #pragma pop
 /* Redraws the tracker's bonus popup (tracker+0x248): prints the count, sets the progress bar from the bonus type, refreshes and commits, and marks the popup complete once the scored index reaches the record count. */ extern "C" void updateBonusTrackerPopup(void *tracker) {
