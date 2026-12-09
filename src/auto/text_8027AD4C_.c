@@ -942,14 +942,22 @@ extern long recordContestResult(long, long, void *, long, long, float);
 extern long getContestSlotCount(void);
 extern float f32SeedContestScore;
 extern char STR_SNEAKER;
+
+/* Game-mode ids used with loadModeResourcesThunk / unloadModeResources. */
+#define MODE_CAREER 0x130 /* career mode */
+#define MODE_NONE   0x134 /* nothing loaded; set by unloadModeResources */
+
+/* Force career mode loaded, install driver 0 in player slot 0, seed the contest
+ * rankings (score f32SeedContestScore, name "SNEAKER", sort key 500) for every
+ * contest slot over 3 rows, reset player slot 0, then restore the original mode. */
 #pragma scheduling invalid_target
 void recordSeedContestResults(void) {
     long savedMode, row, col, currentMode;
     savedMode = getGameMode();
-    if (savedMode != 0x130) {
-        if (savedMode != 0x134)
+    if (savedMode != MODE_CAREER) {
+        if (savedMode != MODE_NONE)
             unloadModeResources();
-        loadModeResourcesThunk(0x130);
+        loadModeResourcesThunk(MODE_CAREER);
     }
     setupPlayerDriver(0, 0);
     row = 0;
@@ -965,9 +973,9 @@ void recordSeedContestResults(void) {
     resetPlayerDriver(0);
     currentMode = getGameMode();
     if (savedMode != currentMode) {
-        if (currentMode != 0x134)
+        if (currentMode != MODE_NONE)
             unloadModeResources();
-        if (savedMode != 0x134)
+        if (savedMode != MODE_NONE)
             loadModeResourcesThunk(savedMode);
     }
 }
