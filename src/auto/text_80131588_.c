@@ -739,9 +739,9 @@ extern "C" Vec2 fn_801324E0(void *node, s32 index) {
     }
     return result;
 }
-#pragma cplusplus off
 #pragma small_data off
-void fn_80132584(void *arg0, register void *arg1, const char *arg2)
+#pragma cplusplus on
+extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
 {
   typedef struct 
   {
@@ -755,6 +755,7 @@ void fn_80132584(void *arg0, register void *arg1, const char *arg2)
   Vec3 v4;
   const char *value;
   float *out;
+
   value = ((const char *(**)(void *, const char *)) (*((void **) arg1)))[5](arg1, arg2);
   if (fn_8012F9E8(arg0, 0x30, value) != 0)
   {
