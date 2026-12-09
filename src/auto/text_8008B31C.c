@@ -2679,7 +2679,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
             patchBytes = patchCount * 0xD;
             memcpy(patchPacket + 1, PatchData + 1, patchBytes);
             PatchSentCount += patchCount;
-            BTM_VendorSpecificCommand(0xFC4F, (u8)(patchBytes + 1), patchPacket, (tBTM_VSC_CMPL_CB *)fn_8006B26C);
+            BTM_VendorSpecificCommand(0xFC4F, (u8)(patchBytes + 1), patchPacket, (tBTM_VSC_CMPL_CB *)fn_8006B26C_orphan);
             return;
         }
         chunk.length = DownloadTotal - DownloadOffset;
