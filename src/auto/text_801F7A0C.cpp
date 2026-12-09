@@ -1437,7 +1437,7 @@ extern "C" s32 fn_801F948C(void *node) {
 #undef kObjectPropertiesName
 }
 
-extern u8 lbl_8033B200[];
+extern u8 gClassFilePool[];
 void *getQuietValueFile(char *);
 void releaseValueFile(void);
 extern "C" int vsprintf(char *, const char *, va_list);
@@ -1449,7 +1449,7 @@ extern void releaseValueFile(void);
  * owner list gResourceOwnerList; free the node and owner if parsing produced nothing. */
 extern "C" void registerResourceOwner(const char *format, ...) {
 #define sOwnerList gResourceOwnerList
-#define kClassFilePool lbl_8033B200
+#define kClassFilePool gClassFilePool
     char buffer[0x100];
     void *node;
     void *parsed;
