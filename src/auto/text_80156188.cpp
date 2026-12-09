@@ -175,7 +175,7 @@ s32 fn_80156248(void *outBuffer, s32 bufferSize) {
 extern "C" u8 *fn_801E879C(void);
 extern "C" void fn_801561E8(u8 *);
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
-extern "C" char lbl_8032E254[];
+extern "C" char sGhostcarResPathFmt[];
 extern "C" char sEmptyStr;
 extern "C" char sUnderscoreStr;
 extern "C" char sIliPathFmt;
@@ -209,7 +209,7 @@ done:
             infix = (const char *)&sUnderscoreStr;
         else
             infix = (const char *)&sEmptyStr;
-        boundedSprintf((s32)out, arg1, lbl_8032E254, name, infix, buffer);
+        boundedSprintf((s32)out, arg1, sGhostcarResPathFmt, name, infix, buffer);
     } else {
         const char *text;
         if ((s8)*name != 0)
