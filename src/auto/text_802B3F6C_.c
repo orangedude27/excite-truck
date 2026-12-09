@@ -69,7 +69,7 @@ typedef struct SkagCell_802B4BDC {
 } SkagCell_802B4BDC;
 
 /* A 32x32 lookup table, allocated 0x2004 bytes: the byte at +0x2000 says the
- * cells hold objects that fn_802B4CB4 has to delete first.  The 128 tables of
+ * cells hold objects that freeSkagTableBlock has to delete first.  The 128 tables of
  * gSkagbagTables are indexed by the size of the skagbag they cover. */
 typedef struct SkagTable_802B4BDC {
     SkagCell_802B4BDC cells[0x400];
@@ -562,7 +562,7 @@ int fn_802B4BC0(int base, int x, int y) {
 void fn_802B4BD8(void) {}
 
 extern int gSkagList[];
-extern void fn_802B4CB4(void *);
+extern void freeSkagTableBlock(void *);
 extern void fn_802B4DC0(void *);
 __declspec(section ".sdata") extern int gSkagList[];
 #pragma push
@@ -581,7 +581,7 @@ void freeSkagbagTables(void) {
     i = 0;
     table = (SkagTable_802B4BDC **)gSkagbagTables;
     do {
-        fn_802B4CB4(table);
+        freeSkagTableBlock(table);
         i += 1;
         table += 1;
     } while ((unsigned int)i < 0x80);
@@ -616,7 +616,7 @@ check_count:
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_802B4CB4(void *owner) {
+void freeSkagTableBlock(void *owner) {
     /* Free the 0x400-entry block owned by *owner, finalizing each entry if active. */
     unsigned int i;
     char *entryPtr;
