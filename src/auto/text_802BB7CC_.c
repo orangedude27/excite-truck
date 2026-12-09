@@ -192,7 +192,7 @@ void loadMatMapLayers(void) {
     #define sLayerPathFmt lbl_8034AAB8
     #define sNoTextureFmt lbl_8034AAC4
     #define sMatMapPrefix sMatMapNamePrefix
-    #define sMatMap2Prefix lbl_80564CFC
+    #define sMatMap2Prefix sMatMap2NamePrefix
     #define sLayerHandles lbl_804C0098
     #define sLayerTextures lbl_804C00B0
     #define sChannelSuffixes lbl_8055CF30
