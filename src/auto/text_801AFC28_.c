@@ -35,7 +35,7 @@ extern void *sEffectObjects[];
 
 /* Registry of active sound/effect objects: sEffectObjects holds the pointers,
  * EffectCount how many are registered, EffectCursor the current round-robin
- * slot that fn_801AFC44 advances through. */
+ * slot that updateCurrentEffectSlot advances through. */
 
 void fn_801AFC28(void) {
     // Clear the sound/effect object registry: reset both the entry count and the round-robin cursor.
@@ -570,7 +570,7 @@ extern void *sEffectObjects[];
 extern void *getRegisteredObject(void *);
 extern void fn_801B04B0(void *, s32, s32, s32, void *);
 #pragma scheduling invalid_target
-void fn_801AFC44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void updateCurrentEffectSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Update the current sEffectObjects effect object for arg0/arg1 with params from base+0x6C,
        copy a per-arg1 float from base into its selected subobject, and advance/wrap sEffectCursor. */
     void *effectObject;

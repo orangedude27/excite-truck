@@ -1974,7 +1974,7 @@ void resetSceneLights(void *sceneState) {
 
 void fn_8018F76C(void *arg0, int arg1) {
     extern void fn_801BEB30(int, int *);
-    extern void fn_801AFC44(int, int, int, int, int);
+    extern void updateCurrentEffectSlot(int, int, int, int, int);
     extern float lbl_80562054;
     extern float lbl_80561F98;
     extern float lbl_80561F74;
@@ -2014,7 +2014,7 @@ void fn_8018F76C(void *arg0, int arg1) {
         f.out[0] += *(float *)(base + 0x124);
         f.out[1] += *(float *)(base + 0x128);
         f.out[2] += *(float *)(base + 0x12C);
-        fn_801AFC44(*(int *)(base + 0x1EC), arg1, (int)f.mtx, (int)f.vel, (int)f.out);
+        updateCurrentEffectSlot(*(int *)(base + 0x1EC), arg1, (int)f.mtx, (int)f.vel, (int)f.out);
     }
     *(int *)(state + 0x241C) |= 8;
 }
