@@ -955,7 +955,7 @@ void fn_80237E7C(char *trailName, int unused) {
 #pragma processor 750
 #pragma opt_propagation off
 /* Returns trail state for the named trail: 0 = not found, 1 = active/recent, 2 = found but inactive/expired. */
-int getTrailStatus(char *trailName) {
+/* Return the status of the trail named trailName: 0 = not found, 1 = active/recent (last key time still within its fade window), 2 = found but inactive/expired. */ int getTrailStatus(char *trailName) {
     register TrailMgr *trailManager;
     register int index;
     register int isActive;
