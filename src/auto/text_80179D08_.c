@@ -148,7 +148,7 @@ void fn_80179D94(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void updateStreamObject(void *object) {
+/* Per-frame stream-object update: clear the +0x04 word, run each child's m8 virtual, recompute the node transform, snapshot the world matrix/position at +0xA0, and reset the +0x6C subobject. */ extern "C" void updateStreamObject(void *object) {
     /* Resets the object's per-frame state, updates children and transform, snapshots the current transform, and clears a flag word. */
     struct Dummy {
         virtual void m0() = 0; virtual void m1() = 0; virtual void m2() = 0;
