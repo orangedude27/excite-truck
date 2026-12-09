@@ -2052,7 +2052,7 @@ extern s32 operatorNew(s32, void *);
 extern s32 createSaveObject(void *);
 extern void *initPlaceBonusEntry(void *, s32);
 extern void *destroyGrowcoinArray(void *, s32);
-extern void *fn_8014E4BC(void *);
+extern void *initGrowcoinArrayEntry(void *);
 extern void *destroyRaceEntry(void *, s32);
 extern void **__AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(void *);
@@ -2091,7 +2091,7 @@ extern "C" void *createBetamaster(void) {
         u32 *vtables = (u32 *)betamasterVTable;
         *(u32 **)(obj + 0x0) = vtables;
         u32 *table1 = vtables + 0x40;
-        void *initFn = fn_8014E4BC;
+        void *initFn = initGrowcoinArrayEntry;
         *(u32 **)(obj + 0x4) = table1;
         u32 *table2 = vtables + 0x47;
         void *cleanupFn = destroyGrowcoinArray;
@@ -2295,7 +2295,7 @@ extern void *memset(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void *memset(void *, s32, s32);
 #pragma cplusplus off
-void *fn_8014E4BC(void *arg0) {
+void *initGrowcoinArrayEntry(void *arg0) {
     u8 *base = (u8*)arg0;
     u8 *p;
     u8 *end;
