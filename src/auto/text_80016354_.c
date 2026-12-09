@@ -460,7 +460,7 @@ extern char lbl_802FCEEC[];
 extern void fn_8013C804(void);
 extern void fn_8013C8B8(void);
 extern void checkDuplicateNumbers(void);
-extern void fn_80016D14(void **);
+extern void registerDriversAndVehicles(void **);
 extern void Abend_Panic(const char *, ...);
 #pragma push
 #pragma processor 750
@@ -476,8 +476,8 @@ extern void Abend_Panic(const char *, ...);
     fn_8013C804();
     lbl_8055D54C = 0;
     lbl_8055D550 = 0;
-    if (lbl_8055D538 != 0) fn_80016D14(lbl_8055D538);
-    if (lbl_8055D53C != 0) fn_80016D14(lbl_8055D53C);
+    if (lbl_8055D538 != 0) registerDriversAndVehicles(lbl_8055D538);
+    if (lbl_8055D53C != 0) registerDriversAndVehicles(lbl_8055D53C);
     if (lbl_8055D550 == 0) Abend_Panic(lbl_802FCEEC);
     for (driverIndex = 0, driverOffset = 0; driverIndex < (int)lbl_8055D54C; driverOffset += 0x5C, driverIndex++) {
         vehicleCount = (int)lbl_8055D550;
@@ -501,7 +501,7 @@ __declspec(section ".sdata") extern char lbl_80558BE0[];
 extern void registerDriverFromNode(void *);
 extern void fn_80017010(void *);
 #pragma cplusplus on
-extern "C" void fn_80016D14(void **arg0) {
+extern "C" void registerDriversAndVehicles(void **arg0) {
     /* Iterate child nodes and dispatch "driver"/"vehicle" entries to their handlers. */
     struct Node {
         virtual const char *name();
