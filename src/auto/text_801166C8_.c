@@ -2639,7 +2639,7 @@ void fn_8011A1A0(u32 *data, u32 size) {
     }
 }
 #pragma scheduling on
-u32 fn_8011A240(void *dvdFile, u32 startOffset, s32 dstAddr, u32 byteCount) {
+u32 dvdReadSync(void *dvdFile, u32 startOffset, s32 dstAddr, u32 byteCount) {
     /* Synchronously read byteCount bytes from the DVD file at startOffset into
        dstAddr through an aligned stack buffer; returns bytes read, 0 on drive error. */
     u8 buffer[0x41F];
@@ -2754,7 +2754,7 @@ void fn_8011A330(void *dvdStream) {
 #pragma dont_inline reset
 
 u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
-    extern u32 fn_8011A240(void *, u32, s32, u32);
+    extern u32 dvdReadSync(void *, u32, s32, u32);
     extern void fn_8011A330(void *);
     volatile u32 *offset = (volatile u32 *)((u8 *)arg0 + 0x90);
     volatile u32 *base = (volatile u32 *)((u8 *)arg0 + 0xB4);
@@ -2769,7 +2769,7 @@ u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
         if (*offset != (u32)arg1) {
         *offset = (u32)arg1;
         current = *offset;
-        result = fn_8011A240((u8 *)arg0 + 0x54, current + *base, arg2, arg3);
+        result = dvdReadSync((u8 *)arg0 + 0x54, current + *base, arg2, arg3);
         if (result != arg3) {
             *(s32 *)((u8 *)arg0 + 0x20) = 1;
             fn_8011A330(arg0);
@@ -2983,7 +2983,7 @@ s32 fn_8011A870(void *stream, s32 flags) {
     return result;
 }
 #pragma pop
-extern u32 fn_8011A240(void *, u32, s32, u32);
+extern u32 dvdReadSync(void *, u32, s32, u32);
 extern void dvdStreamPaceRead(void *, s32, s32);
 extern void fn_8011A1A0(u32 *, u32);
 u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
@@ -3035,7 +3035,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     }
     if (stream->bufferStart == 0) {
         work = binkGetTimeMs();
-        total = fn_8011A240(&stream->fileInfo, (u32)stream->readOffset, (s32)arg3, arg4);
+        total = dvdReadSync(&stream->fileInfo, (u32)stream->readOffset, (s32)arg3, arg4);
         if (total < arg4) {
             stream->error = 1;
             fn_8011A330(arg0);
