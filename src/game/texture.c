@@ -1507,7 +1507,7 @@ void startTextureRequestRead(void *mgr, void *request) {
     ((void (*)(void *, void *))fn_802CB3F8)((char *)gTextureSlotTable + *(int *)((char *)request + 4) * 0x4C + 4, &lbl_8055D088);
 }
 
-extern char lbl_8034BA34[];
+extern char texMsgLoadFail[];
 extern char lbl_8034BA70[];
 int drAllocHandleTexSlot(void);
 void prepareTextureRequest(int **listHead, int *record, int texId) {
@@ -1522,7 +1522,7 @@ void prepareTextureRequest(int **listHead, int *record, int texId) {
     record[1] = texId;
     record[3] = drAllocHandleTexSlot();
     if (record[0] == 0)
-        Abend_Panic(lbl_8034BA34, nameBuf);
+        Abend_Panic(texMsgLoadFail, nameBuf);
     if ((unsigned int)version != 0xF)
         Abend_Panic(lbl_8034BA70, nameBuf, version, 0xF);
     ((void (*)(int **, int, int *))TexRequestMoveToFront)(listHead, (int)listHead + 4, record);
