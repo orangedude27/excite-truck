@@ -9,7 +9,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2);
 s32 RjoyIsPadConnected(s32);
 
 void *copyPadStateRecord(void *arg0, int arg1);
-extern u8 lbl_804223C0[];
+extern u8 gPadFieldOffsets[];
 extern u8 lbl_8032A5B0[];
 extern u8 lbl_8055DFD0;
 extern f32 lbl_80561248;
@@ -167,7 +167,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
   {
     updateAnalogStickDirections(dst, arg1, params);
   }
-  entries = (s32 *) lbl_804223C0;
+  entries = (s32 *) gPadFieldOffsets;
   i = 0;
   do
   {
@@ -193,26 +193,26 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
   ((void (*)(void *)) updateAutoRepeat)((u8 *) arg0);
 }
 /* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
- * buffer at lbl_804223C0 to -1, and passes it to rjoyInitFieldOffsets. */
+ * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
 void fn_80129790(void) {
     fn_802E7C64();
     addBgCallback(fn_80129400, lbl_8032A5B0);
     fn_80129458();
     lbl_8055DFD0 = 1;
-    memset(lbl_804223C0, -1, 0x38);
-    rjoyInitFieldOffsets(lbl_804223C0);
+    memset(gPadFieldOffsets, -1, 0x38);
+    rjoyInitFieldOffsets(gPadFieldOffsets);
 }
 
 // Returns a pointer to the global 14-entry s32 offset table used by the audio/session
 // field lookups (reset to -1 by fn_80129790).
-void *__AXFXGetLfoSinTable_801297F4(void) { return lbl_804223C0; }
+void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
 
 /* Load a 0x70-byte record for the given id and return the byte at fieldOffset[fieldIndex] within its payload, or 0 when unavailable. */
 u8 fn_80129800(void *recordId, int fieldIndex) {
     u8 buffer[0x70];
     s32 offset;
     if (copyPadStateRecord(buffer, (int)recordId) != 0) {
-        offset = ((s32 *)lbl_804223C0)[fieldIndex];
+        offset = ((s32 *)gPadFieldOffsets)[fieldIndex];
         if (offset >= 0) return buffer[offset + 0x20];
     }
     return 0;
