@@ -43,24 +43,26 @@ inline u32 GetTexMtx(u32 texMtxIdx) { return texMtxIdx * 3 + GX_TEXMTX0; }
 
 inline u32 GetTexMtxIdx(u32 texMtx) { return (texMtx - GX_TEXMTX0) / 3; }
 
+/* Build the 2D texture SRT matrix: scale and rotate around the texture center
+ * (0.5, 0.5), then translate; row 2 is the identity row for a 2D transform. */
 void CalcTextureMtx(math::MTX34* pMtx, const TexSRT& texSRT) {
     math::VEC2 center(0.5f, 0.5f);
 
     f32 cosR = math::CosDeg(texSRT.rotate);
     f32 sinR = math::SinDeg(texSRT.rotate);
 
-    f32 a0 = cosR * texSRT.scale.x, a1 = -sinR * texSRT.scale.y;
-    pMtx->mtx[0][0] = a0;
-    pMtx->mtx[0][1] = a1;
+    f32 m00 = cosR * texSRT.scale.x, m01 = -sinR * texSRT.scale.y;
+    pMtx->mtx[0][0] = m00;
+    pMtx->mtx[0][1] = m01;
     pMtx->mtx[0][2] = 0.0f;
-    pMtx->mtx[0][3] = texSRT.translate.x + center.x + a0 * -center.x + a1 * -center.y;
+    pMtx->mtx[0][3] = texSRT.translate.x + center.x + m00 * -center.x + m01 * -center.y;
 
-    a0 = sinR * texSRT.scale.x;
-    a1 = cosR * texSRT.scale.y;
-    pMtx->mtx[1][0] = a0;
-    pMtx->mtx[1][1] = a1;
+    m00 = sinR * texSRT.scale.x;
+    m01 = cosR * texSRT.scale.y;
+    pMtx->mtx[1][0] = m00;
+    pMtx->mtx[1][1] = m01;
     pMtx->mtx[1][2] = 0.0f;
-    pMtx->mtx[1][3] = texSRT.translate.y + center.y + a0 * -center.x + a1 * -center.y;
+    pMtx->mtx[1][3] = texSRT.translate.y + center.y + m00 * -center.x + m01 * -center.y;
 
     pMtx->mtx[2][0] = 0.0f;
     pMtx->mtx[2][1] = 0.0f;
