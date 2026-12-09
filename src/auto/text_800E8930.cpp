@@ -1429,7 +1429,7 @@ extern "C" void fn_800E402C(void *manager) {
 extern "C" void TRKProcessInput(void *, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_800E4064(void *manager) {
+extern "C" void resumeEmission(void *manager) {
     struct Manager {
         unsigned char pad0[0x18];
         void *head;

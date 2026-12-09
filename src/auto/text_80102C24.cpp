@@ -256,7 +256,7 @@ extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" void *Instance__15EmissionManagerFv(void);
 extern "C" void fn_800E402C(void *);
-extern "C" void fn_800E4064(void *);
+extern "C" void resumeEmission(void *);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
@@ -288,7 +288,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void
         }
         channel = *(void **)((char *)channel + 0xE4);
     }
-    fn_800E4064(Instance__15EmissionManagerFv());
+    resumeEmission(Instance__15EmissionManagerFv());
     OSRestoreInterrupts(level);
 }
 /* Pause or unpause all active AxVoices on the WsdTrack's channel list. */

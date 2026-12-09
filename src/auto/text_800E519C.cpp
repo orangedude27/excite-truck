@@ -1431,7 +1431,7 @@ extern "C" void fn_800E402C(void *manager) {
 extern "C" void TRKProcessInput(void *, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_800E4064(void *manager) {
+extern "C" void resumeEmission(void *manager) {
     struct Manager {
         unsigned char pad0[0x18];
         void *head;
@@ -3268,7 +3268,7 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
 
 extern "C" void SetAxAdpcm__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail10AdpcmParam(
     AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
-    const char *file = lbl_803221A8;
+    const char *const file = lbl_803221A8;
     if (channelIndex >= 2) {
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x434, file + 0x258);
     }
@@ -3310,13 +3310,13 @@ extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6deta
     AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
     const char *file = lbl_803221A8;
     if (channelIndex >= 2) {
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x458, file + 0x258);
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x458, file + 0x258);
     }
 
     unsigned short loop[3];
     if (format == 0) {
         if (param == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(file, 0x45C, file + 0x2A0);
+            Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x45C, file + 0x2A0);
         }
         loop[0] = param[0];
         loop[1] = param[1];
