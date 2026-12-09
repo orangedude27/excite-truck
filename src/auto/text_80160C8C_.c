@@ -1758,30 +1758,35 @@ extern void setUiTextRaw(void *, ...);
  * the panel yet, show the "timer_title"/"timer_art" elements and report the elapsed
  * time (arg0+0x84 minus arg0+0x98) through the "timer"/"%s" debug message. */
 extern "C" s32 drawTutorialTimer(void *arg0) {
-    struct TimerDisplay {
-        virtual void v0();
-        virtual void showTitle(void *title);
-        virtual void *getArt(void *name);
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual void v7();
-        virtual s32 isShown();
-        virtual void v9();
-        virtual void v10();
-        virtual f32 getValue();
+    /* Draws the tutorial countdown-timer HUD.  Once the seconds played have passed the
+     * object's own show delay (vtable slot 0x34) and the run has not ended (slot 0x28):
+     * it draws the "timer_art" graphic with its animation resource, draws the
+     * "timer_title" caption, and writes the time left -- the target time at +0x84 minus
+     * the run time at +0x98, to tenths -- into the "timer" text element.  Returns 0 so
+     * the HUD object stays on the draw list. */
+    class HudObject {
+    public:
+        virtual void m08(); virtual void m0C(); virtual void m10(); virtual void m14();
+        virtual void m18(); virtual void m1C(); virtual void m20(); virtual void m24();
+        virtual s32 isOver();   // vtable slot 0x28: the run has already ended
+        virtual void m2C(); virtual void m30();
+        virtual f32 getDelay(); // vtable slot 0x34: seconds of play before the timer shows
     };
-    s32 timeBuf[3];
-    TimerDisplay *obj = (TimerDisplay *)arg0;
-    f32 threshold = sCurrentGameTime;
-    if (threshold > obj->getValue()) {
-        if (obj->isShown() == 0) {
-            drawArtPanel((s32)((TimerDisplay *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer);
-            ((TimerDisplay *)sUiManager)->showTitle(strTimerTitle);
-            drawEntryText();
-            formatTime(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
-            setUiTextRaw(sUiManager, &strTimer, &strFormatS, &timeBuf);
+    class UiManager {
+    public:
+        virtual void m08();
+        virtual void *getText(const char *); // vtable slot 0xC: named text element
+        virtual void *getArt(const char *);  // vtable slot 0x10: named graphic element
+    };
+    char timeStr[0x14];
+    HudObject *obj = (HudObject *)arg0;
+    f32 playTime = sCurrentGameTime; // seconds played so far
+    if (playTime > obj->getDelay()) {
+        if (obj->isOver() == 0) {
+            drawArtPanel((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art" + its anim resource
+            ((void (*)(void *))drawEntryText)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
+            formatTime(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
+            setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
         }
     }
     return 0;
