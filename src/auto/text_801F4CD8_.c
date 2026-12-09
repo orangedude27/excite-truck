@@ -293,9 +293,9 @@ extern float const255;
 extern char gPropCareerWin[];
 extern char lbl_8033AD34[];
 extern char gPropFlag[];
-extern char lbl_8055B170[];
+extern char gPropRigid[];
 __declspec(section ".sdata") extern char gPropFlag[];
-__declspec(section ".sdata") extern char lbl_8055B170[];
+__declspec(section ".sdata") extern char gPropRigid[];
 #pragma cplusplus on
 extern "C" int getPropertyFlags(void *arg0) {
     /* Query object flags/properties (vtable slot 0x30) and return a bitmask; rigid+flag is invalid. */
@@ -304,7 +304,7 @@ extern "C" int getPropertyFlags(void *arg0) {
 
     if (object->getValue(gPropFlag, 0)) result |= 1;
     if (object->getValue(gPropCareerWin, 0)) result |= 2;
-    if (object->getValue(lbl_8055B170, 0)) result |= 4;
+    if (object->getValue(gPropRigid, 0)) result |= 4;
     if ((result & 1) && (result & 4)) Abend_Panic(lbl_8033AD34);
     return result;
 }
