@@ -1937,8 +1937,8 @@ static void __BS2DVDLowCallback(u32 intType) {
     __BS2DVDLowIntType = intType;
 }
 
-u32 __DVDGetCoverStatus(void) {
-    u32 dicvr;
+/* Read the DVD drive cover status: wait for the async cover-register interrupt, report BUSY until the transfer completes and 100 ms have passed since reset, then OPENED or CLOSED. */ u32 __DVDGetCoverStatus(void) {
+    u32 coverRegister;
 
     __BS2DVDLowIntType = 0;
     DVDLowPrepareCoverRegister(__BS2DVDLowCallback);
@@ -1951,13 +1951,13 @@ u32 __DVDGetCoverStatus(void) {
         return DVD_COVER_BUSY;
     }
 
-    dicvr = DVDLowGetCoverRegister();
+    coverRegister = DVDLowGetCoverRegister();
 
     if (__OSGetSystemTime() - LastResetEnd < OS_MSEC_TO_TICKS(100)) {
         return DVD_COVER_BUSY;
     }
 
-    if (dicvr & DVD_DICVR_CVR) {
+    if (coverRegister & DVD_DICVR_CVR) {
         return DVD_COVER_OPENED;
     }
 
