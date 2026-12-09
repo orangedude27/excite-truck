@@ -1784,35 +1784,37 @@ void *fn_802A7614(void *obj, s32 doDelete) {
 extern f32 lbl_80564858, lbl_805648C8;
 #pragma push
 #pragma scheduling 603
-void scatterWeatherParticles(s32 arg0)
+/* Scatter all particles of one weather effect: randomize each point's position
+ * inside the system's box (x/z within 0.7 * radius of the center, y from the
+ * center up by unk1C) and reset the effect's timer at +0x3C. */
+void scatterWeatherParticles(s32 system)
 {
-  u8 *object = (u8 *) arg0;
+  Obj802A775C *obj = (Obj802A775C *) system;
   f32 amplitude = 0.7f;
   s32 offset = 0;
   s32 i = 0;
-  while (i < (*((s32 *) (object + 4))))
+  while (i < obj->count)
   {
     f32 angle;
     f32 y;
     f32 z;
-    f32 angle2;
     f32 x;
     u32 addr;
     f32 rx;
-    angle = *((f32 *) (object + 0x18));
-    z = (*((f32 *) (object + 0x14))) + randFloatBetween(amplitude * (-angle), amplitude * angle);
-    y = (*((f32 *) (object + 0x10))) + randFloatBetween(0.0f, *((f32 *) (object + 0x1C)));
-    rx = randFloatBetween(amplitude * (-*((f32 *) (object + 0x18))), amplitude * (*((f32 *) (object + 0x18))));
-    x = (*((f32 *) (object + 0xC))) + rx;
-    addr = (*((u32 *) object)) + offset;
+    angle = obj->radius;
+    z = obj->posZ + randFloatBetween(amplitude * (-angle), amplitude * angle);
+    y = obj->posY + randFloatBetween(0.0f, obj->unk1C);
+    rx = randFloatBetween(amplitude * (-obj->radius), amplitude * obj->radius);
+    x = obj->posX + rx;
+    addr = (u32) obj->points + offset;
     i++;
     offset += 0xC;
-    *((f32 *) (addr + 0)) = x;
-    *((f32 *) (addr + 4)) = y;
-    *((f32 *) (addr + 8)) = z;
+    *(f32 *) (addr + 0) = x;
+    *(f32 *) (addr + 4) = y;
+    *(f32 *) (addr + 8) = z;
   }
 
-  *((f32 *) (object + 0x3C)) = 0.0f;
+  obj->unk3C = 0.0f;
 }
 extern f32 PSVECSquareDistance(const void *, const void *);
 extern double mslSqrt(double);
