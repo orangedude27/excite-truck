@@ -619,9 +619,7 @@ extern void *getContestSlotEntry(s32);
 
 /* Set the forced entry-count override (lbl_8055D560) to atoi()'s result. */
 void fn_80018794(void) {
-#define gForcedEntryCount lbl_8055D560
-    gForcedEntryCount = (void*)atoi();
-#undef gForcedEntryCount
+    lbl_8055D560 = (void*)atoi();
 }
 
 void fn_800187B8(const char* source) {
