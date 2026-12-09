@@ -7473,7 +7473,7 @@ after_state_update:
 //
 // requestFade hands the value to the dialog loop waiting in fn_802168F0, and
 // selectPreviousMenuEntry / selectNextMenuEntry step the list at +0x2C back / forward one entry.
-// The same three actions, on another widget, are fn_802267C4.
+// The same three actions, on another widget, are handleGridMessage.
 #define ACTION_CONFIRM 0xD    // the confirm action
 #define ACTION_PREV    0x126  // step to the previous entry of the list
 #define ACTION_NEXT    0x128  // step to the next entry of the list
@@ -8348,7 +8348,7 @@ extern "C" void fn_80226768(void *self) {
     }
 }
 
-extern "C" s32 fn_802267C4(void *arg0, s32 arg1) {
+extern "C" s32 handleGridMessage(void *arg0, s32 arg1) {
     /* Handle action codes for this object when its tracked/validated id matches: confirm callback, close, or play forward/back. */
     s32 *trackedIdPtr = *(s32 **)((u8 *)arg0 + 0x264);
     s32 (*confirmCallback)(s32);
