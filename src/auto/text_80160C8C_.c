@@ -154,7 +154,7 @@ struct Dummy_80163550 {
 };
 
 /* One goal of a tutorial level, made from a child of its "tutorial_level"
-   node (fn_80160CF4): the kind of event that meets it (-1 until the level
+   node (buildContestEntries): the kind of event that meets it (-1 until the level
    script picks one), how much of that is needed, and whether it is met. */
 struct TutorialGoal {
     s32 type;
@@ -181,7 +181,7 @@ struct TutorialLevel {
 
 extern s32 getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(s32, s32, s32 *);
-extern void fn_80160CF4(void);
+extern void buildContestEntries(void);
 extern s32 lbl_8055A0B0;
 extern s32 lbl_8055A0B4;
 extern s32 lbl_8055A0B8;
@@ -441,7 +441,7 @@ extern "C" char lbl_8032F7F0[];
 extern "C" char *lbl_802F94A8[];
 extern void *memset(void *, s32, u32);
 extern void *memset(void *, int, unsigned int);
-extern "C" void fn_80160CF4(void) {
+extern "C" void buildContestEntries(void) {
     struct Node {
         virtual const char *name();
         virtual void f1(); virtual void f2();
@@ -741,7 +741,7 @@ test:
 void initContestEntryList(void) {
     /* Initialize runtime state: read a base value via getCurrentIdentSlot and register
        it (value+0xC) with LoadIntOptionValue using lbl_8055A0B0/lbl_8055A0B8, clear
-       flags, run fn_80160CF4, cache the first item/id from the list at
+       flags, run buildContestEntries, cache the first item/id from the list at
        sItemRegistry (or clear if count <= 1), then iterate all list items and
        invoke virtual slot1() on each. */
     s32 offset;
@@ -754,7 +754,7 @@ void initContestEntryList(void) {
     lbl_8055E2DC = 0;
     lbl_8055A0B4 = lbl_8055A0B8;
     lbl_8055E2DD = 0;
-    fn_80160CF4();
+    buildContestEntries();
     if (*(s32 *)(sItemRegistry + 4) > 1) {
         lbl_8055E304 = 0;
         lbl_8055E300 = **(s32 **)sItemRegistry;
