@@ -119,7 +119,7 @@ extern "C" char lbl_8033D1E0[];
 extern "C" u8 *lbl_8055B6BC;
 extern "C" void fn_8022BAD0(s32, s32, s32, s32, s32, s32, s32, long long, s32, f32);
 
-extern "C" s32 fn_80218C14(s32, s32);
+extern "C" s32 uiWindowSetNodeContext(s32, s32);
 extern "C" s32 Abend_Panic(const char *);
 extern "C" s32 fn_80214934(const void *, s32, void *, s32);
 extern "C" s32 gameStrrchr(const char *, s32);
@@ -1863,7 +1863,7 @@ extern "C" void fn_802149C4(s32 name) {
 }
 #pragma dont_inline reset
 #pragma pop
-extern "C" s32 fn_80218C14(s32, s32);
+extern "C" s32 uiWindowSetNodeContext(s32, s32);
 extern "C" s32 fn_80214934(const void*, s32, void*, s32);
 extern "C" s32 fn_8021481C(void*);
 extern "C" char lbl_8033D388[];
@@ -1999,7 +1999,7 @@ extern "C" void fn_80214BE4(s32 arg0, s32 arg1, s32 arg2) {
 extern "C" void uiNodeSetContext(s32 updateId, s32 context) {
     s32 window = fn_802168E4();
     if (window != 0) {
-        ((void (*)(s32, s32, s32))fn_80218C14)(window, updateId, context);
+        ((void (*)(s32, s32, s32))uiWindowSetNodeContext)(window, updateId, context);
     } else {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D388);
     }

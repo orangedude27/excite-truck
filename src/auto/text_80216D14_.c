@@ -1444,7 +1444,7 @@ extern "C" void fn_80218B88(void *container, int index, int arg2, int arg3, int 
     }
 }
 #pragma opt_lifetimes off
-void fn_80218C14(void *arg0, int arg1, void *arg2) {
+void uiWindowSetNodeContext(void *arg0, int arg1, void *arg2) {
     const unsigned int *src = (const unsigned int *)arg2;
     unsigned int a;
     unsigned int b;
