@@ -257,8 +257,10 @@ extern "C" void fn_801B535C(void**, int);
 extern "C" void updateReplayAudio(void**, int);
 #pragma scheduling invalid_target
 extern "C" void updateSoundAndEffects(void) {
-    /* Per-frame update of the active sound/effect list: in normal mode run setup helpers and each element's
-       pre-audio hook, then process audio (fn_801B535C/Fn_801B50B4), then run each element's post-audio hook. */
+    /* Per-frame sound/effect update: in normal mode run the EFX/vehicle/callback helpers
+       (fn_801AD5F0/fn_80186DE8/fn_801D0F38), call each active object's pre-audio hook
+       (vtable+0x1c), run the audio update (empty fn_801B535C normally, updateReplayAudio
+       during replay), then call each active object's post-audio hook (vtable+0x20). */
     class SoundElement {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
