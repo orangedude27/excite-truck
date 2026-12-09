@@ -609,7 +609,7 @@ extern "C" void fn_800C51BC(s32 *, s32 *, s32 *);
 extern "C" void fn_800C5298(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride2(void *, void *, void *);
-extern "C" void fn_800C55D8(void *, void *, s32 *);
+extern "C" void fftButterflyStride1(void *, void *, s32 *);
 extern "C" void permuteFftInput(void *, void *, s32);
 extern "C" u32 fn_80060CC0(void*, u32, u32);
 extern "C" void *lbl_80407780[];
@@ -19118,7 +19118,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     fn_800C5298(sp, sp + 8, (s32 *)((u8 *)lbl_8031D7C0 + 0x40));
     fftButterflyStride4(sp, sp + 4, (s32 *)((u8 *)lbl_8031D7C0 + 0x60));
     fftButterflyStride2(sp, sp + 2, (void *)((u8 *)lbl_8031D7C0 + 0x70));
-    fn_800C55D8(sp, sp + 1, (s32 *)((u8 *)lbl_8031D7C0 + 0x78));
+    fftButterflyStride1(sp, sp + 1, (s32 *)((u8 *)lbl_8031D7C0 + 0x78));
 
     out[0xC0 / 4] = -sp[0];
     temp_r0 = sp[31] + sp[30] + (sp[24] + sp[28]);
@@ -19263,7 +19263,7 @@ extern "C" void fftButterflyStride2(void *sumBlock, void *diffBlock, void *scale
     }
 }
 
-extern "C" void fn_800C55D8(void *sumBlock, void *diffBlock, s32 *scalePtr) {
+extern "C" void fftButterflyStride1(void *sumBlock, void *diffBlock, s32 *scalePtr) {
     s32 scale = *scalePtr;
     s32 *sum = (s32 *)sumBlock;
     s32 *diff = (s32 *)diffBlock;
