@@ -6,7 +6,7 @@ extern long loadModeResourcesThunk(long);
 extern long unloadModeResources(void);
 extern long getGameMode(void);
 extern void loadCareerEventEntry(long, long, long, long);
-extern void fn_8027CD80(long, long, long, long);
+extern void loadChallengeEventEntry(long, long, long, long);
 __declspec(section ".rodata") extern long lbl_80347B4C;
 __declspec(section ".rodata") extern long lbl_80347B5C;
 long selectIdentSlot(long);
@@ -552,7 +552,7 @@ void initPlayerGroupEventEntries(void) {
         challengeSlot = playerBase + 0x2370;
         challengeIndex = 0;
         do {
-            ((void (*)(long, long, long))fn_8027CD80)((long)challengeSlot, playerIndex, challengeIndex);
+            ((void (*)(long, long, long))loadChallengeEventEntry)((long)challengeSlot, playerIndex, challengeIndex);
             challengeSlot += 0xBD0;
             challengeIndex++;
         } while (challengeIndex < 2);
@@ -1694,7 +1694,7 @@ extern long lbl_80347B5C;
 __declspec(section ".rodata") extern long lbl_80347B5C;
 #pragma use_lmw_stmw off
 /* Temporarily switch mode/context, apply settings, run action on "ep_chal.val", then restore state. */
-void fn_8027CD80(long arg0, long arg1, long arg2, long arg3) {
+void loadChallengeEventEntry(long arg0, long arg1, long arg2, long arg3) {
     long temp_r3;
     long temp_r3_2;
     long temp_r3_3;
