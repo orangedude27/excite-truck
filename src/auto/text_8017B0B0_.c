@@ -259,45 +259,50 @@ void applyPhysicsImpulse(void *arg0, float *arg1, float *arg2, float arg3) {
 #pragma pop
 extern void applyPhysicsImpulse(void *, float *, float *, float);
 #pragma scheduling on
-void applyExternalImpulse(void *arg0, int arg1, int arg2, const Vec *arg3, const Vec *arg4, int arg5, const Vec *arg6, int arg7, float arg8) {
+void applyExternalImpulse(void *phob, int sourceId, int mergeKey, const Vec *direction, const Vec *contact, int tag, const Vec *contactOverride, int owner, float magnitude) {
+    /* Record an impulse in the body's external-impulse table (up to 16 entries,
+     * taken from the global ext_imp_tab pool) and apply it immediately. The
+     * stored entry keeps the direction scaled by magnitude plus the contact
+     * point (the override vector when given), which the per-frame flow
+     * simulation merges by mergeKey and consumes. */
     int count;
-    struct {
-        int f0;
-        int f4;
-        Vec f8;
-        Vec f14;
-        int f20;
-        int f24;
+    struct ExtImpEntry {
+        int sourceId;
+        int mergeKey;
+        Vec impulse;
+        Vec contact;
+        int tag;
+        int owner;
     } *entry;
-    if (*(int *)((char *)arg0 + 0x1E4) < 16) {
-        if (lbl_8055E488 < lbl_8055E48C) {
-            entry = (void *)((char *)lbl_8055E490 + (lbl_8055E488++ * 0x28));
+    if (*(int *)((char *)phob + 0x1E4) < 16) {
+        if (gExtImpTabCount < gExtImpTabCapacity) {
+            entry = (void *)((char *)gExtImpTabPool + (gExtImpTabCount++ * 0x28));
         } else {
             entry = 0;
         }
         if (entry != 0) {
-            entry->f0 = arg1;
-            entry->f4 = arg2;
-            entry->f8.x = arg3->x * arg8;
-            entry->f8.y = arg3->y * arg8;
-            entry->f8.z = arg3->z * arg8;
-            if (arg6 != 0) {
-                entry->f14.x = arg6->x;
-                entry->f14.y = arg6->y;
-                entry->f14.z = arg6->z;
+            entry->sourceId = sourceId;
+            entry->mergeKey = mergeKey;
+            entry->impulse.x = direction->x * magnitude;
+            entry->impulse.y = direction->y * magnitude;
+            entry->impulse.z = direction->z * magnitude;
+            if (contactOverride != 0) {
+                entry->contact.x = contactOverride->x;
+                entry->contact.y = contactOverride->y;
+                entry->contact.z = contactOverride->z;
             } else {
-                entry->f14.x = arg4->x;
-                entry->f14.y = arg4->y;
-                entry->f14.z = arg4->z;
+                entry->contact.x = contact->x;
+                entry->contact.y = contact->y;
+                entry->contact.z = contact->z;
             }
-            entry->f20 = arg5;
-            entry->f24 = arg7;
-            count = *(int *)((char *)arg0 + 0x1E4);
-            *(void **)((char *)arg0 + 0x1A4 + count * 4) = entry;
-            *(int *)((char *)arg0 + 0x1E4) = count + 1;
+            entry->tag = tag;
+            entry->owner = owner;
+            count = *(int *)((char *)phob + 0x1E4);
+            *(void **)((char *)phob + 0x1A4 + count * 4) = entry;
+            *(int *)((char *)phob + 0x1E4) = count + 1;
         }
     }
-    applyPhysicsImpulse(arg0, (float *)arg3, (float *)arg4, arg8);
+    applyPhysicsImpulse(phob, (float *)direction, (float *)contact, magnitude);
 }
 extern float lbl_80561BA8;
 #pragma scheduling off
