@@ -7,7 +7,7 @@ extern void fn_802CC550(int, void *, float, float);
 extern void *getResourceData(int, int, u32 *, int *, u8 *, u8 *);
 extern void Abend_Panic(const char *, ...);
 extern void DCStoreRangeNoSync(const void *, u32);
-extern void fn_802C61BC(void *, int);
+extern void mrModelFixupResource(void *, int);
 extern const char lbl_8034B2E8[];
 extern const char lbl_8034B314[];
 #pragma push
@@ -823,7 +823,7 @@ extern void fn_802C6AE4(s32 *, s32);
 extern void fn_802C6B14(s32 *, s32);
 extern void fn_802C6B2C(s32 *, s32);
 #pragma opt_lifetimes off
-void fn_802C61BC(void *arg0, int arg1)
+void mrModelFixupResource(void *arg0, int arg1)
 {
   unsigned char *p = (unsigned char *) arg0;
   unsigned char *base;
@@ -1133,8 +1133,8 @@ void fn_802C61BC(void *arg0, int arg1)
   }
 
 }
-/* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */
-/* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocatePointer(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocatePointer(s32 *value, s32 delta) {
     s32 ptr = *value;
     if (ptr != 0) {
         *value = ptr + delta;
@@ -1150,14 +1150,14 @@ void mrRelocateEntryPtr(s32 *value, s32 delta) {
 }
 
 void mrRelocateTablePtr(s32 *value, s32 delta) {
-    /* Relocate a model table pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */
+    /* Relocate a model table pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */
     s32 ptr = *value;
     if (ptr != 0) {
         *value = ptr + delta;
     }
 }
 
-/* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6ACC(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6ACC(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 ptr = *value;
     if (ptr != 0) {
@@ -1165,7 +1165,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
     }
 }
 
-/* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6AE4(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6AE4(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 ptr = *value;
     if (ptr != 0) {
@@ -1173,7 +1173,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
     }
 }
 
-/* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6AFC(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6AFC(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 ptr = *value;
     if (ptr != 0) {
@@ -1181,7 +1181,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
     }
 }
 
-/* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6B14(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6B14(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 ptr = *value;
     if (ptr != 0) {
@@ -1189,7 +1189,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
     }
 }
 
-/* Relocate an embedded pointer while fn_802C61BC converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6B2C(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6B2C(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 ptr = *value;
     if (ptr != 0) {
@@ -1203,7 +1203,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 int MRModel_LoadModel(int modelPath) {
 #define modlTag         0x4D4F444C
 #define expectedVersion 0xC
-#define fixupResource   fn_802C61BC
+#define fixupResource   mrModelFixupResource
 #define forEachGroup    VisitGroupIds
 #define groupHook       fn_802D6C48
     void *modelData;

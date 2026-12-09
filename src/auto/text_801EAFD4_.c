@@ -124,7 +124,7 @@ void fn_801EB128(void) {
 }
 #pragma dont_inline off
 
-extern void fn_802C61BC(void *, void *, u8, u8, u8, u8, u8, u8);
+extern void mrModelFixupResource(void *, void *, u8, u8, u8, u8, u8, u8);
 extern char lbl_80339F6C[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -141,7 +141,7 @@ void fn_801EB13C(void *arg0, s32 arg1) {
     offset = *(u32 *)(v + 8);
     address = (u32)v + offset;
     *(u32 *)(v + 8) = address;
-    ((void (*)(void *, char *))fn_802C61BC)((void *)address, lbl_80339F6C);
+    ((void (*)(void *, char *))mrModelFixupResource)((void *)address, lbl_80339F6C);
     if (*(s32 *)v == 1) {
         SWAP32(v + 0x10);
         SWAP32(v + 0x14);
