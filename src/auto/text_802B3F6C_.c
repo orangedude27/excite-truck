@@ -700,7 +700,7 @@ extern int getSkagbagFieldData(int, unsigned short, int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void refreshSkagbagFieldCache(int context, int unused) {
+/* Refresh the cached field pointers (record+0xC) for every record in all 128 skagbag tables, using getSkagbagFieldData lookups. */ void refreshSkagbagFieldCache(int context, int unused) {
     unsigned int slotIndex;
     int fieldIndex;
     int *record;
