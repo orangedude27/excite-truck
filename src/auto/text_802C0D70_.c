@@ -21,7 +21,7 @@ extern void fn_802C0FD4(int *queue);
 #pragma push
 #pragma processor 750
 /* Clamp a direction vector's elevation to the minimum sun angle, logging and adjusting it when the angle is too low. */
-void fn_802C0D70(float *direction) {
+void clampSunDirectionElevation(float *direction) {
 #pragma scheduling invalid_target
     struct Vec3 { float x, y, z; };
     struct Vec3 *vec = (struct Vec3 *)direction;
@@ -56,7 +56,7 @@ void fn_802C0E68(int resourceId) {
     extern float lbl_80564E44;
     extern int findMRJTItemValue(char *, void **);
     extern void PSVECNormalize(float *, float *);
-    extern void fn_802C0D70(float *);
+    extern void clampSunDirectionElevation(float *);
     extern void DrawList_setGlobalDirection(float *);
     void *sp8;
     float vector[3];
@@ -85,7 +85,7 @@ void fn_802C0E68(int resourceId) {
         vector[1] = lbl_804C0800[1] * lbl_80564E44;
         vector[2] = lbl_804C0800[2] * lbl_80564E44;
         PSVECNormalize(vector, vector);
-        fn_802C0D70(vector);
+        clampSunDirectionElevation(vector);
         DrawList_setGlobalDirection(vector);
     }
 }
@@ -149,7 +149,7 @@ extern float lbl_80564E40;
 extern float lbl_80564E44;
 extern int findMRJTItemValue(char *, void **);
 extern void PSVECNormalize(float *, float *);
-extern void fn_802C0D70(float *);
+extern void clampSunDirectionElevation(float *);
 extern void DrawList_setGlobalDirection(float *);
 extern void fn_802C0F4C(void);
 extern void MRModel_LoadModel(void);
