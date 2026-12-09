@@ -1403,7 +1403,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
     extern char lbl_80344B98[]; extern char lbl_803449D4[];
     extern void *gCarStreamRecords[]; extern s32 gCarStreamRecordCount;
     extern void fn_80255B5C(void *);
-    extern void fn_802CAC54(s32);
+    extern void releaseTextureRef(s32);
     extern s32 getLoadState(s32); extern void fn_8012D8A8(s32);
     extern int __cntlzw(unsigned int);
     extern void *memmove(void *, const void *, unsigned long);
@@ -1413,7 +1413,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
         *(void **)arg0 = lbl_80344B98;
         fn_80255B5C(arg0);
         ((void *(*)(void *, s32))__dt__Q210JASDrumSet5TPercFv_802534B0)(*(void **)((u8 *)arg0 + 8), 1);
-        fn_802CAC54(*(s32 *)((u8 *)arg0 + 0xE8));
+        releaseTextureRef(*(s32 *)((u8 *)arg0 + 0xE8));
 
         {
             s32 index;

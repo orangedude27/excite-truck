@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8029EFF0(int);
-extern int fn_802CAC54(int);
+extern int releaseTextureRef(int);
 extern int RegisterTextureByName(const char *, int);
 extern int Abend_Log(const char *, ...);
 extern int lbl_8055CAE0;
@@ -32,7 +32,7 @@ void fn_8029EF70(void) {
 
 void fn_8029EFBC(void) {
 #define sLineTextureHandle    lbl_8055CAE0
-#define releaseTexture        fn_802CAC54
+#define releaseTexture        releaseTextureRef
 #define isResourceHandleValid fn_8029EFF0
     /* Release the line-effect texture, if its handle is still valid. */
     if (isResourceHandleValid(sLineTextureHandle) != 0) {

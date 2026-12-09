@@ -28,7 +28,7 @@ typedef struct {
 
 extern int lbl_8055EA6C;
 extern int lbl_8055EA64;
-extern int fn_802CAC54(int);
+extern int releaseTextureRef(int);
 extern int fn_802C6CF8(int);
 extern int lbl_8055EA6C, lbl_8055EA64;
 extern float lbl_8055EA68, lbl_80562D08;
@@ -248,7 +248,7 @@ void fn_801E3C04(void) {
 void fn_801E3C88(void) {
 #define s_whiteTex    lbl_8055EA6C
 #define s_sphereModel lbl_8055EA64
-    fn_802CAC54(s_whiteTex);
+    releaseTextureRef(s_whiteTex);
     fn_802C6CF8(s_sphereModel);
 #undef s_sphereModel
 #undef s_whiteTex

@@ -21,7 +21,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_SubmitTriangles(float*, int, unsigned short*, int);
 extern void setCameraProjection(float, float, float);
 extern int RegisterTextureByName(void*, int);
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern void Abend_Log(void*, ...);
 extern unsigned short readLatestKey(void);
 extern int isInputPending(void);
@@ -138,7 +138,7 @@ void fn_8024BE04(void) {
         fn_80129AFC();
         if (isInputPending() != 0 && readLatestKey() == 0x1b) break;
     }
-    fn_802CAC54(h);
+    releaseTextureRef(h);
     Abend_Log(base + 0x24);
 }
 #pragma pop

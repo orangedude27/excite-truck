@@ -25,7 +25,7 @@ extern char gPopupQueue[];
 extern char sEffectsVolumeKey[];
 extern void *gPopupSound;
 extern char gPopupTable[];
-extern void fn_802CAC54(void);
+extern void releaseTextureRef(void);
 extern void fn_80209110(void *);
 extern void releaseValueFile(void);
 extern int lbl_8055ADF0, lbl_8055ADF4, gPopupId;
@@ -371,7 +371,7 @@ extern "C" void shutdownPopups(void) {
         {
             int popupState = ((struct PopupRow *)rowPtr)->state;
             if (popupState != -1) {
-                ((void (*)(int))fn_802CAC54)(popupState);
+                ((void (*)(int))releaseTextureRef)(popupState);
                 ((struct PopupRow *)rowPtr)->state = clearValue;
             }
         }

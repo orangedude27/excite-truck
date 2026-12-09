@@ -3,7 +3,7 @@
 
 #pragma ppc_psq_save off
 extern int lbl_8055ED6C;
-extern void fn_802CAC54(void);
+extern void releaseTextureRef(void);
 extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
 extern int GetRacerCount(void);
@@ -372,7 +372,7 @@ typedef void (*ReleaseTextureFn)(int);
 void fn_80206228(void) {
     /* Release the "mpov_car.tex" texture cached by fn_802061F8, if any (-2 means none loaded). */
     if (lbl_8055ED6C != -2) {
-        ((ReleaseTextureFn)fn_802CAC54)(lbl_8055ED6C);
+        ((ReleaseTextureFn)releaseTextureRef)(lbl_8055ED6C);
         lbl_8055ED6C = -2;
     }
 }
@@ -394,7 +394,7 @@ void fn_8020625C(void) {
 }
 
 extern int lbl_8055ED6C;
-extern void fn_802CAC54(void);
+extern void releaseTextureRef(void);
 extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
 extern int GetRacerCount(void);

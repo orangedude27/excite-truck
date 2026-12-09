@@ -163,7 +163,7 @@ void fn_802919AC(void *list) {
     int index = 0;
 
     while (index < *((int *)((char *)base + 0x120))) {
-        fn_802CAC54(*((int *)((char *)entry + 0xC)));
+        releaseTextureRef(*((int *)((char *)entry + 0xC)));
         *((int *)((char *)entry + 0xC)) = -1;
         entry = (char *)entry + 0x24;
         index++;
@@ -210,7 +210,7 @@ void fn_80291A1C(void) {
 /* Releases the texture and effect object held by the global sun/flare settings and clears their slots. */
 void fn_80291AC8(void) {
     int *settings = (int *)&lbl_804B4010;
-    fn_802CAC54(settings[3]);
+    releaseTextureRef(settings[3]);
     {
         int effect = settings[4];
         settings[3] = -1;

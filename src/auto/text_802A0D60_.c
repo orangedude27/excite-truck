@@ -23,7 +23,7 @@ extern s32 lbl_8055F844;
 extern void fn_802C8BD0(s32);
 extern void fn_802CA0A0(s32);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802CAC54(s32);
+extern void releaseTextureRef(s32);
 extern void fn_802CA094(s32);
 extern void fn_802A93A4(void);
 extern void *fn_8000AC38(void);
@@ -368,7 +368,7 @@ void fn_802A14F8(void) {
 #define sDecalDrawList lbl_8055F840
 
     if (sDecalTextureId != -2) {
-        fn_802CAC54(sDecalTextureId);
+        releaseTextureRef(sDecalTextureId);
         sDecalTextureId = -2;
     }
     if (sDecalDrawList != 0) {

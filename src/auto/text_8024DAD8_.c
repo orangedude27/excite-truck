@@ -21,7 +21,7 @@ extern char *strncpy(char *, const char *, unsigned int);
 #define M2C_STRUCT_COPY(d,s,n) memcpy((d),(s),(n))
 extern void *memcpy(void *, const void *, unsigned int);
 static inline void CleanupEntries(void *table) {
-    extern s32 fn_802CAC54(s32);
+    extern s32 releaseTextureRef(s32);
     extern s32 fn_80128670(s32);
     extern s32 fn_80128668(void *);
     s32 offset, i;
@@ -31,8 +31,8 @@ static inline void CleanupEntries(void *table) {
         offset = 0;
         for (; i < *(s32 *)((u8 *)table + 4); offset += 0x38, i++) {
             entry = *(u8 **)table + offset;
-            fn_802CAC54(*(s32 *)(entry + 0x20));
-            fn_802CAC54(*(s32 *)(entry + 0x24));
+            releaseTextureRef(*(s32 *)(entry + 0x20));
+            releaseTextureRef(*(s32 *)(entry + 0x24));
         }
         fn_80128670(*(s32 *)table);
         fn_80128668(table);
@@ -122,7 +122,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern void fn_80257C10(void *);
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
-    extern s32 fn_802CAC54(s32);
+    extern s32 releaseTextureRef(s32);
     extern s32 MRollStatLabel_init(void);
     extern s32 MRollStatLabel_deletingDestructor(void);
     struct {
@@ -299,7 +299,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                 *(void **)m.sub = lbl_8034453C;
                 fn_80128670(*(s32 *)(m.sub + 0x18));
                 releaseArtSet(*(s32 *)(m.sub + 0x24));
-                fn_802CAC54(*(s32 *)(m.sub + 0x20));
+                releaseTextureRef(*(s32 *)(m.sub + 0x20));
                 continue;
             }
             owned = *(void ***)(m.sub + 0xd4);
@@ -316,7 +316,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             *(void **)m.sub = lbl_8034453C;
             fn_80128670(*(s32 *)(m.sub + 0x18));
             releaseArtSet(*(s32 *)(m.sub + 0x24));
-            fn_802CAC54(*(s32 *)(m.sub + 0x20));
+            releaseTextureRef(*(s32 *)(m.sub + 0x20));
         }
         if (result != 3) {
             break;
@@ -334,7 +334,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     *(void **)m.screen = lbl_8034453C;
     fn_80128670(*(s32 *)(m.screen + 0x18));
     releaseArtSet(*(s32 *)(m.screen + 0x24));
-    fn_802CAC54(*(s32 *)(m.screen + 0x20));
+    releaseTextureRef(*(s32 *)(m.screen + 0x20));
     __array_delete(m.res, MRollStatLabel_deletingDestructor, 0x28, 5);
     fn_80255758(m.work, -1);
     fn_80018B24();
@@ -352,7 +352,7 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
     extern unsigned char lbl_8034453C[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
-    extern s32 fn_802CAC54(s32);
+    extern s32 releaseTextureRef(s32);
     extern s32 fn_80128668(void *);
     class V { public: virtual void f2(int); };
     V *entryList;
@@ -369,7 +369,7 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
                 *(void **)list = lbl_8034453C;
                 fn_80128670(*(s32 *)((u8 *)list + 0x18));
                 releaseArtSet(*(s32 *)((u8 *)list + 0x24));
-                fn_802CAC54(*(s32 *)((u8 *)list + 0x20));
+                releaseTextureRef(*(s32 *)((u8 *)list + 0x20));
             }
         }
         if (deleteFlag > 0) fn_80128668(list);
@@ -387,7 +387,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     extern unsigned char sMenuEntityVtbl[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
-    extern s32 fn_802CAC54(s32);
+    extern s32 releaseTextureRef(s32);
     extern s32 fn_80128668(void *);
     if (screen != 0) {
         gMenuScreen = 0;
@@ -402,7 +402,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
                 *(void **)screen = sMenuEntityVtbl;
                 fn_80128670(*(s32 *)((u8 *)screen + 0x18));
                 releaseArtSet(*(s32 *)((u8 *)screen + 0x24));
-                fn_802CAC54(*(s32 *)((u8 *)screen + 0x20));
+                releaseTextureRef(*(s32 *)((u8 *)screen + 0x20));
             }
         }
         if (deleteFlag > 0) fn_80128668(screen);
@@ -415,7 +415,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     extern unsigned char sMenuEntityVtbl[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
-    extern s32 fn_802CAC54(s32);
+    extern s32 releaseTextureRef(s32);
     extern s32 fn_80128668(void *);
     /* Destroy a menu screen object: tear it down through its two base vtables
      * (release the +0xCC resource, drop the shared record table's refcount and
@@ -433,7 +433,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
             *(void **)object = sMenuEntityVtbl;
             fn_80128670(*(s32 *)((u8 *)object + 0x18));
             releaseArtSet(*(s32 *)((u8 *)object + 0x24));
-            fn_802CAC54(*(s32 *)((u8 *)object + 0x20));
+            releaseTextureRef(*(s32 *)((u8 *)object + 0x20));
         }
         if (deleteFlags > 0) fn_80128668(object);
     }
@@ -1100,7 +1100,7 @@ typedef unsigned int u32;
 extern unsigned char lbl_8034453C[];
 extern s32 fn_80128670(s32);
 extern s32 releaseArtSet(s32);
-extern s32 fn_802CAC54(s32);
+extern s32 releaseTextureRef(s32);
 extern s32 fn_80128668(void *);
 void *fn_8024FB64(void *this_, s32 shouldFree) {
     /* Destructor-like cleanup: reset vtable, release owned resources, optionally free storage. */
@@ -1108,7 +1108,7 @@ void *fn_8024FB64(void *this_, s32 shouldFree) {
         *(void **)this_ = lbl_8034453C;
         fn_80128670(*(s32 *)((u8 *)this_ + 0x18));
         releaseArtSet(*(s32 *)((u8 *)this_ + 0x24));
-        fn_802CAC54(*(s32 *)((u8 *)this_ + 0x20));
+        releaseTextureRef(*(s32 *)((u8 *)this_ + 0x20));
         if (shouldFree > 0) fn_80128668(this_);
     }
     return this_;

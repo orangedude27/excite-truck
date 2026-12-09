@@ -111,7 +111,7 @@ void fn_802B9DD0(void *);
 void fn_802B9E4C(void *);
 void fn_802B9EC8(void *);
 void fn_802B9F38(void **);
-int fn_802CAC54(void);
+int releaseTextureRef(void);
 void* fn_802B8DA0(void* arg0, s32 arg1) {
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
     if (arg0 != 0) {
@@ -894,7 +894,7 @@ void fn_802B9D08(void) {
             *(int *)((char *)node + 0x0C) = zero;
             v = *(int *)((char *)node + 4);
             if (v != -2) {
-                ((int (*)(int))fn_802CAC54)(v);
+                ((int (*)(int))releaseTextureRef)(v);
             }
             fn_80128668(node);
         }
@@ -1991,7 +1991,7 @@ clear_nodes:
 extern int lbl_804C0088[];
 extern char lbl_8034AA50[];
 extern int fn_802B110C(void *, char *);
-extern int fn_802CAC54(void);
+extern int releaseTextureRef(void);
 extern int Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern int fn_802B8E50(int);
@@ -2003,7 +2003,7 @@ void fn_802BB674(char *arg0, int arg1) {
     int result;
     char first;
     if (entry != 0 && stricmp(entry->name, arg0) != 0) {
-        if (*(volatile int *)&entry->state != -2) fn_802CAC54();
+        if (*(volatile int *)&entry->state != -2) releaseTextureRef();
         first = *arg0;
         result = -2;
         if (first != 0) result = fn_802B110C(fn_802B8E50, arg0);

@@ -294,7 +294,7 @@ void freeArrayWithCallback(int, void (*)(void));
 void *fn_802B1F68(void *, int);
 void fn_80128668(void *);
 void destroyMaterialPool(void **arg0);
-void fn_802CAC54(int);
+void releaseTextureRef(int);
 void MRModel_ReleaseResource(void *);
 int fn_80129D90(int, int, int);
 
@@ -341,7 +341,7 @@ void releaseItemResource(void **arg0) {
         if (ptr != 0) {
             int handle = ((int *)ptr)[2];
             if (handle != -2) {
-                fn_802CAC54(handle);
+                releaseTextureRef(handle);
                 ((int *)ptr)[2] = -2;
             }
             {

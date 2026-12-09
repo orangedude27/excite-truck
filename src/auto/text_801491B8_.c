@@ -2559,7 +2559,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void releaseFontBlock(s32 handle);
-extern "C" void fn_802CAC54(s32 handle);
+extern "C" void releaseTextureRef(s32 handle);
 extern "C" void fn_802C6CF8(s32 handle);
 extern "C" void fn_80167838(void);
 extern "C" void shutdownModelSubsystem(void);
@@ -2621,9 +2621,9 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
             if (object) { if (object) object->destroy(1); }
             object = *(Cleanup8014E9C4 **)(entryCursor+0xa94);
             if (object) { if (object) object->destroy(1); }
-            fn_802CAC54(*(s32 *)(entryCursor+0xaa0));
-            fn_802CAC54(*(s32 *)(entryCursor+0xa9c));
-            fn_802CAC54(*(s32 *)(entryCursor+0xa98));
+            releaseTextureRef(*(s32 *)(entryCursor+0xaa0));
+            releaseTextureRef(*(s32 *)(entryCursor+0xa9c));
+            releaseTextureRef(*(s32 *)(entryCursor+0xa98));
             object = *(Cleanup8014E9C4 **)(entryCursor+0x9f0);
             if (object) object->destroy(1);
             object = *(Cleanup8014E9C4 **)(entryCursor+0x9ec);
@@ -2635,7 +2635,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
             struct ItemDeleter {
                 static inline void destroy(char *item) {
                     if (--lbl_8055E258 == 0) {
-                        fn_802CAC54(lbl_80559EDC);
+                        releaseTextureRef(lbl_80559EDC);
                         lbl_80559EDC = -1;
                         fn_802C6CF8(lbl_80559ED4);
                         fn_802C6CF8(lbl_80559ED8);
@@ -2646,7 +2646,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
                         lbl_80559ECC = -1;
                         lbl_8055E254 = -1;
                     }
-                    if (item+0x20) fn_802CAC54(*(s32 *)(item+0x20));
+                    if (item+0x20) releaseTextureRef(*(s32 *)(item+0x20));
                 }
                 static inline void del(char *item) {
                     if (item) {
@@ -2724,12 +2724,12 @@ extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, lbl_80559EDC,
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void releaseFontBlock(s32);
-extern "C" void fn_802CAC54(s32);
+extern "C" void releaseTextureRef(s32);
 extern "C" void fn_802C6CF8(s32);
 /* destructor body of an item in the 0x14 array; last one releases shared resources */
 static inline void DestroyItem8014E9C4(char *item) {
     if (--lbl_8055E258 == 0) {
-        fn_802CAC54(lbl_80559EDC);
+        releaseTextureRef(lbl_80559EDC);
         lbl_80559EDC = -1;
         fn_802C6CF8(lbl_80559ED4);
         fn_802C6CF8(lbl_80559ED8);
@@ -2740,7 +2740,7 @@ static inline void DestroyItem8014E9C4(char *item) {
         lbl_80559ECC = -1;
         lbl_8055E254 = -1;
     }
-    if (item+0x20) fn_802CAC54(*(s32 *)(item+0x20));
+    if (item+0x20) releaseTextureRef(*(s32 *)(item+0x20));
 }
 /* delete of an item: destructor body, then free */
 static inline void DeleteItem8014E9C4(char *item) {
@@ -2749,7 +2749,7 @@ static inline void DeleteItem8014E9C4(char *item) {
         fn_80128668(item);
     }
 }
-extern "C" void fn_802CAC54(s32);
+extern "C" void releaseTextureRef(s32);
 extern "C" void fn_802C6CF8(s32);
 extern "C" void fn_80167838(void), shutdownModelSubsystem(void), teardownPickupManager(void);
 extern "C" void unregisterPhysicsListener(void *), fn_801D05B4(void *), fn_801D0824(void *);
@@ -2815,9 +2815,9 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
             if (object) { if (object) object->destroy(1); }
             object = *(Cleanup8014E9C4 **)(entry+0xa94);
             if (object) { if (object) object->destroy(1); }
-            fn_802CAC54(*(s32 *)(entry+0xaa0));
-            fn_802CAC54(*(s32 *)(entry+0xa9c));
-            fn_802CAC54(*(s32 *)(entry+0xa98));
+            releaseTextureRef(*(s32 *)(entry+0xaa0));
+            releaseTextureRef(*(s32 *)(entry+0xa9c));
+            releaseTextureRef(*(s32 *)(entry+0xa98));
             object = *(Cleanup8014E9C4 **)(entry+0x9f0);
             if (object) object->destroy(1);
             object = *(Cleanup8014E9C4 **)(entry+0x9ec);

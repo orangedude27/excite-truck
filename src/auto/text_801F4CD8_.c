@@ -27,7 +27,7 @@ typedef struct ClothEntry {
     int edgeCount;        // 0x18
     ClothPin *pins;       // 0x1C grid vertices pinned in the world
     int pinCount;         // 0x20
-    int textureId;        // 0x24 texture table index (RegisterTextureByName / fn_802CAC54)
+    int textureId;        // 0x24 texture table index (RegisterTextureByName / releaseTextureRef)
     float scale;          // 0x28 log10 of the grid's world size
     int columns;          // 0x2C grid width in vertices
     int rows;             // 0x30 grid height in vertices
@@ -873,7 +873,7 @@ void fn_801F639C(void *arg0) {
     }
     fn_80128670((int)entry->edges);
     fn_801F6358(entry);
-    fn_802CAC54(entry->textureId);
+    releaseTextureRef(entry->textureId);
 }
 
 #pragma scheduling invalid_target

@@ -211,7 +211,7 @@ extern s32 stricmp(const char *, const char *);
 extern void *operatorNewArray(s32, const char *);
 extern char *strcpy(char *, const char *);
 extern char lbl_80340440[];
-extern void fn_802CAC54(void *);
+extern void releaseTextureRef(void *);
 extern void releaseResource(void *);
 extern void fn_80128670(void *);
 extern void *lbl_8055F060;
@@ -343,7 +343,7 @@ s32 fn_802315FC(s32 arg0) {
      * release the texture resource, block and name, then remove the slot by
      * moving the last one into its place and shortening the table. */
     if ((entry->useCount -= 1) < 1) {
-        fn_802CAC54(*(void **)entry->block);
+        releaseTextureRef(*(void **)entry->block);
         releaseResource((void *)entry->block);
         fn_80128670((void *)entry->name);
         base = gTexBlockTable;
@@ -766,7 +766,7 @@ void fn_8023243C(void) {
             ((void (*)(void *))releaseArtSet)(resource);
         }
         if (*(s32 *)(*(u8 **)lbl_80497F14 + offset + 8) != -1) {
-            fn_802CAC54(*(void **)(*(u8 **)lbl_80497F14 + offset + 8));
+            releaseTextureRef(*(void **)(*(u8 **)lbl_80497F14 + offset + 8));
         }
         offset += 0x1C;
         i++;

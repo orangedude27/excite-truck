@@ -85,7 +85,7 @@ void fn_802A7680(s32);
 extern s32 lbl_8055F894, lbl_8055F898, lbl_8055F89C;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
 s32 fn_802C6CF8(void);
-s32 fn_802CAC54(s32);
+s32 releaseTextureRef(s32);
 extern s32 fn_80128670(s32);
 extern s32 fn_80128668(void *);
 s32 fn_802A597C(void);
@@ -221,7 +221,7 @@ void fn_802A4B90(void) {
     s32 resource;
     resource = lbl_8055F898;
     if (resource != -1) { ((s32 (*)(s32))fn_802C6CF8)(resource); lbl_8055F898 = -1; }
-    fn_802CAC54(lbl_8055F89C);
+    releaseTextureRef(lbl_8055F89C);
     fn_802A597C();
     resource = lbl_8055F894;
     if (resource != 0) { ((s32 (*)(s32))fn_8028E398)(resource); lbl_8055F894 = 0; }
@@ -820,11 +820,11 @@ s32 fn_802A5B8C(s32 arg0, s32 arg1)
   s32 temp2;
   if (arg0 != 0)
   {
-    fn_802CAC54(p[4]);
+    releaseTextureRef(p[4]);
     temp2 = p[3];
     v3 = temp2;
     p[4] = -1;
-    fn_802CAC54(v3);
+    releaseTextureRef(v3);
     temp = p[0];
     p[3] = -1;
     if (temp != 0)
@@ -1287,7 +1287,7 @@ void *fn_802A69D8(void *object, s32 deleteFlag) {
      * buffer at +0 (allocated with a 0x10-byte header), and optionally delete the object. */
     s32 buffer;
     if (object != 0) {
-        fn_802CAC54(((s32 *)object)[3]);
+        releaseTextureRef(((s32 *)object)[3]);
         buffer = *(s32 *)object;
         if (buffer != 0) fn_80128670(buffer - 0x10);
         if (deleteFlag > 0) fn_80128668(object);
@@ -1766,14 +1766,14 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
 #pragma scheduling on
 extern float randFloatBetween(float, float);
 extern void fn_802A70E4(void *, float *);
-extern s32 fn_802CAC54(s32);
+extern s32 releaseTextureRef(s32);
 extern s32 fn_80128670(s32);
 extern s32 fn_80128668(void *);
 /* Destructor-like cleanup: release texture ref at +0x2C, free array block at *obj-0x10 if set, and free object if doDelete > 0. */
 void *fn_802A7614(void *obj, s32 doDelete) {
     s32 allocPtr;
     if (obj != 0) {
-        fn_802CAC54(*(s32 *)((u8 *)obj + 0x2C));
+        releaseTextureRef(*(s32 *)((u8 *)obj + 0x2C));
         allocPtr = *(s32 *)obj;
         if (allocPtr != 0) fn_80128670(allocPtr - 0x10);
         if (doDelete > 0) fn_80128668(obj);

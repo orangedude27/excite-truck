@@ -283,13 +283,13 @@ extern "C" void fn_8001DFF0(void) {
     ((CollisionEntry*)hudOverlays[OVERLAY_OUT_OF_TIME])->apply(0, 0);
 }
 
-extern "C" void fn_802CAC54(void*);
+extern "C" void releaseTextureRef(void*);
 extern "C" int lbl_802FDC98[];
 /* Destructor for CollisionSpace: restore vtable, release owned collision resource, and conditionally free storage. */
 extern "C" void* __dt__14CollisionSpaceFv(void* collisionSpace, s32 shouldDelete) {
     if (collisionSpace != 0) {
         *(void**)collisionSpace = lbl_802FDC98;
-        fn_802CAC54(((void**)collisionSpace)[1]);
+        releaseTextureRef(((void**)collisionSpace)[1]);
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(collisionSpace);
         }

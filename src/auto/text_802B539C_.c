@@ -59,7 +59,7 @@ int fn_802B539C(int handle) {
 }
 
 /* Release the cached texture handle at *handleSlot if set, then mark the slot as no texture (-2). */
-void fn_802B5404(int *handleSlot) { int handle = *handleSlot; if (handle != -2) { fn_802CAC54(handle); *handleSlot = -2; } }
+void fn_802B5404(int *handleSlot) { int handle = *handleSlot; if (handle != -2) { releaseTextureRef(handle); *handleSlot = -2; } }
 
 __declspec(section ".sdata") extern const char lbl_8055CE10[];
 #pragma push

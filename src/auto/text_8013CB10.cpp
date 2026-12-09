@@ -1466,7 +1466,7 @@ extern "C" void *fn_8013E6E4(void *self) {
 }
 #pragma pop
 extern "C" void fn_802C6CF8(s32);
-extern "C" void fn_802CAC54(s32);
+extern "C" void releaseTextureRef(s32);
 extern "C" void freeArrayWithCallback(s32, void *);
 extern "C" void *fn_8013E33C(void *, s32);
 extern "C" void *__dt__Q210JASDrumSet5TPercFv(void *, s32);
@@ -1498,11 +1498,11 @@ extern "C" s32 lbl_8055E1C0;
             if (obj != 0) obj->destroy(1);
             offset+=4; i++;
         }
-        fn_802CAC54(*(s32 *)(self+0xA0));  /* the five zone textures */
-        fn_802CAC54(*(s32 *)(self+0xA4));
-        fn_802CAC54(*(s32 *)(self+0xA8));
-        fn_802CAC54(*(s32 *)(self+0xAC));
-        fn_802CAC54(*(s32 *)(self+0xB0));
+        releaseTextureRef(*(s32 *)(self+0xA0));  /* the five zone textures */
+        releaseTextureRef(*(s32 *)(self+0xA4));
+        releaseTextureRef(*(s32 *)(self+0xA8));
+        releaseTextureRef(*(s32 *)(self+0xAC));
+        releaseTextureRef(*(s32 *)(self+0xB0));
         obj=*(VObj **)(self+0x64);  /* the path data ... */
         if (obj != 0) {
             freeArrayWithCallback(*(s32 *)((u8 *)obj+4),(void *)fn_8013E33C);  /* ... whose groups were allocated with fn_8013E33C as their destructor */
@@ -2845,13 +2845,13 @@ extern "C" void *fn_801414A4(void *arg0) {
 
 extern "C" void *__dt__Q210JASDrumSet5TPercFv(void *arg0, s32 arg1) {
     /* JASDrumSet::TPerc destructor (scalar deleting): release the two owned
-     * sound/velocity resources at +0x0 and +0x4 via fn_802CAC54, then free
+     * sound/velocity resources at +0x0 and +0x4 via releaseTextureRef, then free
      * this object with mode 3 (fn_80128668) when arg1 > 0. */
     void *self = arg0;
 
     if (self != 0) {
-        fn_802CAC54(*(s32 *)self);
-        fn_802CAC54(*(s32 *)((u8 *)self + 4));
+        releaseTextureRef(*(s32 *)self);
+        releaseTextureRef(*(s32 *)((u8 *)self + 4));
         if (arg1 > 0) ((void (*)(void *))fn_80128668)(self);
     }
     return arg0;

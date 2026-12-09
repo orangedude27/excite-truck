@@ -235,7 +235,7 @@ static int fn_802C2074_noinline2(void *arg0) {
 void fn_802C20DC(int *handleSlot) {
     int handle = *handleSlot;
     if (handle != -2) {
-        fn_802CAC54(handle);
+        releaseTextureRef(handle);
         *handleSlot = -2;
     }
 }

@@ -132,42 +132,51 @@ void fn_801DF6FC(void) {
 #pragma push
 #pragma processor 750
 __declspec(section ".sdata") extern char lbl_8055AE58[];
-#pragma push
-#pragma processor 750
-int fn_801DF93C(int arg0)
+#pragma cplusplus on
+extern "C" int GetPlayerCarIndex(int);
+extern "C" float lbl_8055AE40;
+extern "C" float lbl_80562C20;
+extern "C" float lbl_80562C24;
+extern "C" float lbl_80562C28;
+extern "C" float lbl_80562C2C;
+extern "C" float lbl_80562C30;
+extern "C" float lbl_80562C34;
+extern "C" float lbl_80562C38;
+extern "C" float fn_8014AEC8(void *);
+extern "C" int isNearlyZero(float);
+extern "C" void *GetRacerCount(void);
+extern "C" void fn_8014C72C(void *, void *);
+extern "C" float fn_8014C8F8(float, float, float);
+extern "C" float fn_80176A2C(void);
+extern "C" float getGameTimeSeconds(void);
+extern "C" float fn_801429D0(float, float);
+extern "C" int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
+extern "C" void fn_80147C50(int, int, float);
+extern "C" void fn_801DFEB8(void *, int, int, int);
+extern "C" void fn_801DFE50(void *, int, int);
+extern "C" void fn_801DFE44(int, int);
+extern "C" int fn_801DFF08(int);
+extern "C" float fn_8014C8B4(float, float, float, float, float);
+extern "C" void fn_8014C978(void *, void *);
+extern "C" void fn_8014C7B4(void *, void *);
+extern "C" float fn_80144BD8(float);
+extern "C" float fn_801DFE94(double, double);
+extern "C" long long fn_8014C770(const float *, const float *, float);
+extern "C" void fn_8014C75C(float *, const float *);
+extern "C" void hudPrintFormatted(void *, void *, void *, float, ...);
+extern "C" void *getLocalizedText(void *);
+extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
+extern "C" int fn_801DF93C(int arg0)
 {
-  extern float lbl_8055AE40;
-  extern float lbl_80562C20;
-  extern float lbl_80562C24;
-  extern float lbl_80562C28;
-  extern float lbl_80562C2C;
-  extern float lbl_80562C30;
-  extern float lbl_80562C34;
-  extern float lbl_80562C38;
-  extern float fn_8014AEC8(void *);
-  extern int isNearlyZero(float);
-  extern void *GetRacerCount(void);
-  extern void fn_8014C72C(void *, void *);
-  extern float fn_8014C8F8(float, float, float);
-  extern float fn_80176A2C(void);
-  extern float getGameTimeSeconds(void);
-  extern float fn_801429D0(float, float);
-  extern int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
-  extern void fn_80147C50(int, int, float);
-  extern void fn_801DFEB8(void *, void *, int, int);
-  extern void fn_801DFE50(void *, int, int);
-  extern void fn_801DFE44(int, int);
-  extern int fn_801DFF08(int);
-  extern float fn_8014C8B4(float, float, float, float, float);
-  extern void fn_8014C978(void *, void *);
-  extern void fn_8014C7B4(void *, void *);
-  extern float fn_80144BD8(float);
-  extern float fn_801DFE94();
-  extern long long fn_8014C770(const float *, const float *, float);
-  extern void fn_8014C75C(float *, const float *);
-  extern void hudPrintFormatted(void *, void *, void *, float, ...);
-  extern void *getLocalizedText(void *);
-  extern void *__AXFXGetLfoSinTable_801769CC(void);
+  struct Pane
+  {
+    virtual void v0();
+    virtual void *find(void *);
+    virtual void *get(void *);
+    virtual void v3();
+    virtual void v4();
+    virtual void update();
+  };
   struct DrawMat
   {
     char pad0[0x10];
@@ -175,19 +184,15 @@ int fn_801DF93C(int arg0)
     char pad1[0xc];
     float h;
     char pad2[4];
-  } m;
-  struct Pt
-  {
-    float x;
-    float y;
-  } pt;
+  };
   long long pair;
-  char m2[0x28];
-  register void *mgr;
-  register char *base;
-  register char *entry;
+  struct DrawMat m2;
+  struct DrawMat m;
+  int subject;
+  char *entry;
+  char *base;
+  char *mgr;
   float f31;
-  register int subject;
   float f27;
   float f30;
   float opacity;
@@ -210,8 +215,8 @@ int fn_801DF93C(int arg0)
   float v;
   float t;
   float interp;
-  mgr = gEffectManager;
-  base = lbl_803395D8;
+  mgr = (char *) gEffectManager;
+  base = (char *) lbl_803395D8;
   subject = GetPlayerCarIndex(arg0);
   if (isNearlyZero(fn_8014AEC8((void *) fn_801DFF08(subject))) != 0)
   {
@@ -219,14 +224,11 @@ int fn_801DF93C(int arg0)
   }
   if (((int) GetRacerCount()) > 1)
   {
-    fn_8014C72C(*((void **) (((char *) mgr) + 0xE4)), lbl_8055AE58);
+    fn_8014C72C(*((void **) (mgr + 0xE4)), lbl_8055AE58);
     return 1;
   }
-  entry = ((char *) mgr) + (subject * 0x1C);
-  {
-    void *u = *((void **) (((char *) mgr) + 0xE4));
-    ((void (*)(void *)) (*((void ***) u))[7])(u);
-  }
+  entry = mgr + (subject * 0x1C);
+  (*((Pane **) (mgr + 0xE4)))->update();
   opacity = fn_8014C8F8(*((float *) (entry + 4)), lbl_80562C1C, lbl_80562C20);
   f27 = lbl_8055AE40 / fn_80176A2C();
   f30 = f27 / lbl_80562C24;
@@ -237,17 +239,10 @@ int fn_801DF93C(int arg0)
     c1 = fn_80144C68(0xFF, 0x1E, 0x64, 0xF0);
     c2 = fn_80144C68(0xFF, 0xF0, 0x32, 0);
     fn_80147C50(c1, c2, opacity);
-    fn_801DFEB8(*((void **) (((char *) mgr) + 0xE4)), base + 0xAC, -1, *((int *) (((char *) mgr) + 0xF0)));
-    fn_801DFEB8(*((void **) (((char *) mgr) + 0xE4)), base + 0xB8, -1, *((int *) (((char *) mgr) + 0xF0)));
-    {
-      void *u = *((void **) (((char *) mgr) + 0xE4));
-      obj1 = ((void *(*)(void *, void *)) (*((void ***) u))[4])(u, base + 0xC4);
-      now = getGameTimeSeconds();
-    }
-    {
-      void *u = *((void **) (((char *) mgr) + 0xE4));
-      obj2 = ((void *(*)(void *, void *)) (*((void ***) u))[4])(u, base + 0xD4);
-    }
+    fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xAC), -1, *((int *) (mgr + 0xF0)));
+    fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xB8), -1, *((int *) (mgr + 0xF0)));
+    obj1 = (*((Pane **) (mgr + 0xE4)))->get(base + 0xC4);
+    obj2 = (*((Pane **) (mgr + 0xE4)))->get(base + 0xD4);
     if ((obj1 != 0) && (obj2 != 0))
     {
       w = *((float *) (((char *) obj1) + 0x10));
@@ -257,20 +252,20 @@ int fn_801DF93C(int arg0)
       fn_8014C978(&m, obj1);
       m.w *= r1;
       m.h *= r1;
-      ((void (*)(void *, int, int, float)) fn_801476D8)(&m, -1, *((int *) (((char *) mgr) + 0xF0)), m.w);
+      ((void (*)(void *, int, int, float)) fn_801476D8)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
       fn_8014C7B4(&m, obj2);
       m.w *= r2;
       m.h *= r2;
-      ((void (*)(void *, int, int, float)) fn_801476D8)(&m, -1, *((int *) (((char *) mgr) + 0xF0)), m.w);
+      ((void (*)(void *, int, int, float)) fn_801476D8)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
     }
     fn_80144C68((unsigned char) ((int) (lbl_80562C28 * opacity)), 0xFF, 0xFF, 0xFF);
     if ((*((unsigned char *) (entry + 0xC))) == 0)
     {
-      fn_8014C72C(*((void **) (((char *) mgr) + 0xE4)), base + 0xE4);
+      fn_8014C72C(*((void **) (mgr + 0xE4)), base + 0xE4);
     }
     if (isNearlyZero(f31) != 0)
     {
-      rem = ((float (*)(float, float)) fn_801DFE94)((lbl_80562C2C * getGameTimeSeconds()) * fn_80176A2C(), lbl_80562C20);
+      rem = fn_801DFE94((lbl_80562C2C * getGameTimeSeconds()) * fn_80176A2C(), lbl_80562C20);
       if (rem < lbl_80562C30)
       {
         v = fn_8014C8B4(lbl_80562C1C, lbl_80562C30, lbl_80562C1C, lbl_80562C20, rem);
@@ -280,33 +275,27 @@ int fn_801DF93C(int arg0)
         v = fn_8014C8B4(lbl_80562C30, lbl_80562C20, lbl_80562C20, lbl_80562C1C, rem);
       }
       c3 = fn_80144C68((unsigned char) ((int) (lbl_80562C28 * v)), 0xFF, 0xFF, 0xFF);
-      fn_801DFEB8(*((void **) (((char *) mgr) + 0xE4)), base + 0xF0, c3, *((int *) (((char *) mgr) + 0xEC)));
-      fn_801DFEB8(*((void **) (((char *) mgr) + 0xE4)), base + 0xFC, c3, *((int *) (((char *) mgr) + 0xEC)));
+      fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xF0), c3, *((int *) (mgr + 0xEC)));
+      fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xFC), c3, *((int *) (mgr + 0xEC)));
       if ((rem > lbl_80562C34) && (rem < lbl_80562C38))
       {
-        fn_801DFE50(*((void **) (((char *) mgr) + 0xE4)), (int) (base + 0x10C), *((int *) (((char *) mgr) + 0xEC)));
+        fn_801DFE50(*((void **) (mgr + 0xE4)), (int) (base + 0x10C), *((int *) (mgr + 0xEC)));
       }
       else
       {
-        fn_801DFE50(*((void **) (((char *) mgr) + 0xE4)), (int) (base + 0x118), *((int *) (((char *) mgr) + 0xEC)));
+        fn_801DFE50(*((void **) (mgr + 0xE4)), (int) (base + 0x118), *((int *) (mgr + 0xEC)));
       }
       ease = fn_80144BD8(v);
-      {
-        void *u = *((void **) (((char *) mgr) + 0xE4));
-        obj3 = ((void *(*)(void *, void *)) (*((void ***) u))[4])(u, base + 0x124);
-      }
-      {
-        void *u = *((void **) (((char *) mgr) + 0xE4));
-        obj4 = ((void *(*)(void *, void *)) (*((void ***) u))[4])(u, base + 0x130);
-      }
+      obj3 = (*((Pane **) (mgr + 0xE4)))->get(base + 0x124);
+      obj4 = (*((Pane **) (mgr + 0xE4)))->get(base + 0x130);
       if ((obj3 != 0) && (obj4 != 0))
       {
-        fn_8014C978(m2, obj3);
+        fn_8014C978(&m2, obj3);
         pair = fn_8014C770((const float *) (((char *) obj3) + 4), (const float *) (((char *) obj4) + 4), ease);
-        fn_8014C75C(&pt.x, (const float *) (&pair));
-        fn_801DFE44((int) m2, *((int *) (((char *) mgr) + 0xEC)));
+        fn_8014C75C((float *) (((char *) &m2) + 4), (const float *) (&pair));
+        fn_801DFE44((int) &m2, *((int *) (mgr + 0xEC)));
       }
-      fn_8014C72C(*((void **) (((char *) mgr) + 0xE4)), base + 0x13C);
+      fn_8014C72C(*((void **) (mgr + 0xE4)), base + 0x13C);
     }
   }
   if ((isNearlyZero(f31) == 0) && ((*((unsigned char *) (entry + 0xC))) != 0))
@@ -314,14 +303,8 @@ int fn_801DF93C(int arg0)
     t = lbl_8055AE40 / fn_80176A2C();
     interp = fn_8014C8B4(t - f30, t - (t * lbl_80562C30), lbl_80562C1C, lbl_80562C20, f31);
     ease = fn_80144BD8(interp);
-    {
-      void *u = *((void **) (((char *) mgr) + 0xE4));
-      obj5 = ((void *(*)(void *, void *)) (*((void ***) u))[3])(u, base + 0xE4);
-    }
-    {
-      void *u = *((void **) (((char *) mgr) + 0xE4));
-      obj6 = ((void *(*)(void *, void *)) (*((void ***) u))[3])(u, base + 0x148);
-    }
+    obj5 = (*((Pane **) (mgr + 0xE4)))->find(base + 0xE4);
+    obj6 = (*((Pane **) (mgr + 0xE4)))->find(base + 0x148);
     if ((obj5 != 0) && (obj6 != 0))
     {
       hudPrintFormatted(obj5, obj6, getLocalizedText(base + 0x154), ease);
@@ -330,7 +313,7 @@ int fn_801DF93C(int arg0)
   __AXFXGetLfoSinTable_801769CC();
   return 1;
 }
-#pragma pop
+#pragma cplusplus off
 void fn_801476D8(int, int);
 void fn_801DFE44(int object, int value) { ((void (*)(int, int, int))fn_801476D8)(object, -1, value); }
 
@@ -511,7 +494,7 @@ extern "C" void drawWhiteoutFlash(void) {
 #pragma pop
 #pragma cplusplus on
 extern "C" void fn_801D0DFC(void *);
-extern "C" void fn_802CAC54(int);
+extern "C" void releaseTextureRef(int);
 extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
     /* Scalar deleting destructor for the effect manager (the object fn_801DF6FC
      * builds and stores in gEffectManager): destroy the owned subobjects and
@@ -551,10 +534,10 @@ extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
                 owned->release(1);
         }
 
-        fn_802CAC54(*(int *)((char *)manager + 0xF4));   /* release texture slots */
-        fn_802CAC54(*(int *)((char *)manager + 0xEC));
-        fn_802CAC54(*(int *)((char *)manager + 0xE8));
-        fn_802CAC54(*(int *)((char *)manager + 0xF0));
+        releaseTextureRef(*(int *)((char *)manager + 0xF4));   /* release texture slots */
+        releaseTextureRef(*(int *)((char *)manager + 0xEC));
+        releaseTextureRef(*(int *)((char *)manager + 0xE8));
+        releaseTextureRef(*(int *)((char *)manager + 0xF0));
         gEffectManager = 0;
 
         owned = *(Owned **)((char *)manager + 0xE4);     /* whiteout menu pane */

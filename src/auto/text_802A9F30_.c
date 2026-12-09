@@ -579,11 +579,11 @@ extern __declspec(section ".sdata2") const double lbl_80564A40;
 void fn_802AAF04(int arg0, int arg1, int arg2)
 {
   extern void fn_802C8BD0(int);
-  extern void fn_802C8DBC(int);
+  extern void beginDrawListPass(int);
   extern void fn_802C8E00(unsigned int, int, float, float, float, float, float);
   double sp68;
-  extern void fn_802C8E48(void);
-  extern void fn_802C8D74(void);
+  extern void DrawList_endMeshPass(void);
+  extern void DrawList_RestoreNormalMode(void);
   extern int lbl_8055CC64;
   extern float lbl_805649F0;
   extern float lbl_805649F4;
@@ -687,7 +687,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
     temp_f15 = lbl_80564A40;
     do
     {
-      fn_802C8DBC(0xA);
+      beginDrawListPass(0xA);
       var_r27 = 0;
       loop_3:
       frame.conv.words[0] = 0x43300000;
@@ -760,11 +760,11 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
       {
         goto loop_3;
       }
-      fn_802C8E48();
+      DrawList_endMeshPass();
       ++var_r28;
     }
     while (var_r28 < 2);
-    fn_802C8D74();
+    DrawList_RestoreNormalMode();
   }
 }
 
@@ -894,7 +894,7 @@ void fn_802AB500(void) {}
 void fn_802AB504(void) {
     extern void fn_801EF024(void (*)(void));
     extern void fn_80128670(void *);
-    extern void fn_802CAC54(int);
+    extern void releaseTextureRef(int);
     extern s32 fn_802A9F30(void *), fn_802A9F90(s32 *);
     extern s32 fn_802A9FB0(void *);
     extern unsigned char lbl_8055F92C;
@@ -922,9 +922,9 @@ void fn_802AB504(void) {
     }
     lbl_8055F928 = 0;
 
-    fn_802CAC54(lbl_8055CC60);
+    releaseTextureRef(lbl_8055CC60);
     lbl_8055CC60 = -2;
-    fn_802CAC54(lbl_8055CC64);
+    releaseTextureRef(lbl_8055CC64);
     lbl_8055CC64 = -2;
 }
 

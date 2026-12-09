@@ -247,7 +247,7 @@ extern void *fn_80214AF0(int);
 extern void *fn_802168E4(void);
 extern void *ArtSetGet(void *);
 extern int RegisterTextureByName(void *, int);
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern int strcmp(const char *, const char *);
 extern int stricmp(const char *, const char *);
 
@@ -584,8 +584,8 @@ void fn_8025C204(int arg0, int arg1) {
             int co = 0;
             while (ci < *(int *)((char *)l + 4)) {
                 char *e = *(char **)l + co;
-                fn_802CAC54(*(int *)(e + 0x20));
-                fn_802CAC54(*(int *)(e + 0x24));
+                releaseTextureRef(*(int *)(e + 0x20));
+                releaseTextureRef(*(int *)(e + 0x24));
                 co += 0x38;
                 ci++;
             }

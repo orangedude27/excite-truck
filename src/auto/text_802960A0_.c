@@ -276,7 +276,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
 
 #pragma cplusplus reset
 #pragma pop
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern void fn_80128670(void *);
 extern void fn_80128668(void *);
 extern void *operatorNew(int, void *);
@@ -296,7 +296,7 @@ void fn_80296838(void *obj) {
     int state;
     void *entries;
 
-    /* Destroy: release each active entry's resource (state at +0x18, -1/-2 unused) via fn_802CAC54 and mark freed, then free the 0x30-sized entry array and the object. */
+    /* Destroy: release each active entry's resource (state at +0x18, -1/-2 unused) via releaseTextureRef and mark freed, then free the 0x30-sized entry array and the object. */
     if (obj == 0) {
         return;
     }
@@ -309,7 +309,7 @@ void fn_80296838(void *obj) {
             entryPtr = (int)entries + offset;
             state = *(int *)(entryPtr + 0x18);
             if (state != -1 && state != -2) {
-                fn_802CAC54(state);
+                releaseTextureRef(state);
                 *(int *)(entryPtr + 0x18) = -2;
             }
             offset += 0x30;

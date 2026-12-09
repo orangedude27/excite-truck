@@ -45,7 +45,7 @@ void fn_802BB8E4(int *handlePtr) {
     /* Releases the handle if set, then marks it as invalid (-2). */
     int handle = *handlePtr;
     if (handle != -2) {
-        fn_802CAC54(handle);
+        releaseTextureRef(handle);
         *handlePtr = -2;
     }
 }
@@ -65,7 +65,7 @@ short fn_802BB93C(int worldY) {
     return (short)(0x1FF - (rounded >> 1));
 }
 
-extern int fn_802CAC54(int);
+extern int releaseTextureRef(int);
 extern int sMatMapLayerTextures[];
 extern int fn_802D9628(short, short, unsigned int);
 #pragma push
@@ -529,6 +529,6 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
 extern int sMatMapLayerHandles[4];
 /* Return the stored file handle of material-map layer index from the sLayerHandles table (sMatMapLayerHandles). */
 int __AXGetStackHead_802BC30C(int index) { return sMatMapLayerHandles[index]; }
-extern int fn_802CAC54(int);
+extern int releaseTextureRef(int);
 extern int sMatMapLayerTextures[6];
 extern int fn_802D9628(short, short, unsigned int);

@@ -17,7 +17,7 @@ void fn_80203D84(s32* arg0);
 void fn_80203DC8(void);
 void setupCarPreviewScreen(void);
 void fn_80203EC4(void);
-extern void fn_802CAC54(s32);
+extern void releaseTextureRef(s32);
 extern void freeTextureSlot(void);
 extern void Texture_BindShadowMap(s32);
 extern void getTextureSlotTexObj(s32);
@@ -752,7 +752,7 @@ void fn_80203D84(s32* arg0) {
 
     temp_r0 = *arg0;
     if (temp_r0 != -2) {
-        fn_802CAC54(temp_r0);
+        releaseTextureRef(temp_r0);
         *arg0 = -2;
     }
 }

@@ -359,7 +359,7 @@ void fn_8022F824(void *quad) {
      * release its texture, unlink its tracker node from the list, and free the
      * quad. */
     setCurrentOverlayQuad();
-    fn_802CAC54(*(int *)((char *)quad + 0x30));
+    releaseTextureRef(*(int *)((char *)quad + 0x30));
     fn_8022F77C(quad);
     fn_80128668(quad);
 }

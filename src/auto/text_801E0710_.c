@@ -366,7 +366,7 @@ void fn_801E0890(void *arg0) {
     Vec2_801E0890 sp40, sp38, sp30, sp28;
     Vec2_801E0890 sp20, sp18, sp10, sp8;
     s32 best, j, i;
-    unsigned int ok;
+    int ok;
     void *item;
     Poly_801E0890 *poly;
     Rec_801E0890 *rec;
@@ -386,7 +386,7 @@ void fn_801E0890(void *arg0) {
         k2 = lbl_80562C84;
         for (idx = 0; (item = ((void *(*)(void *, s32))(*(void ***)it)[3])(it, idx)) != 0; idx++) {
             rec = &obj->recs[obj->count++];
-            poly = fn_801399FC(item);
+            poly = readNumberedIntPairs(item);
             ok = 0;
             if (poly->n == 3) {
                 best = -1;
@@ -429,7 +429,7 @@ void fn_801E0890(void *arg0) {
                         fn_80160288(&sp38, &t3);
                         cell = &rec->cells[i * rec->nu + j];
                         fn_80160230(cell, &sp38);
-                        cell->y = fn_801DD88C(cell->x, cell->z);
+                        cell->y = sampleBaseGroundHeight(cell->x, cell->z);
                         fn_801EA1E0(&cell->y, 0, cell->x, cell->z);
                         cell->id = -1;
                         cell->u = w;
@@ -448,7 +448,7 @@ void fn_801E0890(void *arg0) {
                 t4 = fn_80139C5C(rec->quad);
                 fn_80160288(&sp40, &t4);
                 fn_80160230(&rec->cx, &sp40);
-                rec->cy = fn_801DD88C(rec->cx, rec->cz);
+                rec->cy = sampleBaseGroundHeight(rec->cx, rec->cz);
                 ok = 1;
             } else {
                 Abend_Log((const char *)(ref + 0x58), ((s32 (*)(void *))(*(void ***)item)[2])(item));
@@ -464,7 +464,7 @@ void fn_801E0890(void *arg0) {
                 }
             }
         }
-        fn_80131818(it);
+        releaseValueFile(it);
     }
 }
 /* Return the larger of two ints; callers use it to clamp a value to a minimum. */
@@ -771,12 +771,12 @@ void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
         lineSlot = *(int *)((char *)self + 4);
         *(int *)((char *)self + 0x80) = 0;
         if (lineSlot != -2) {
-            fn_802CAC54(lineSlot);
+            releaseTextureRef(lineSlot);
             *(int *)((char *)self + 4) = -2;
         }
         arrowSlot = *(int *)((char *)self + 8);
         if (arrowSlot != -2) {
-            fn_802CAC54(arrowSlot);
+            releaseTextureRef(arrowSlot);
             *(int *)((char *)self + 8) = -2;
         }
         if ((char *)self + 0x7c != 0) {
@@ -853,11 +853,12 @@ void fn_801E1710(void *arg0) {
     register f32 threshold;
     register f32 initialB;
     register f32 initialA;
+
     register u32 c_ff7f;
     register u32 c_ffff;
-    register u32 c_neg100;
-    register u32 c_neg1;
+    register s32 c_neg100;
     register u32 c_0;
+    register s32 c_neg1;
     register u8 *base;
     register u8 *row;
     register s32 i;
@@ -870,16 +871,16 @@ void fn_801E1710(void *arg0) {
     decrement = lbl_80562CA4;
     i = 0;
     reset = lbl_80562C8C;
-    c_neg100 = 0xFFFFFF00u;
-    c_0 = 0u;
-    c_neg1 = 0xFFFFFFFFu;
-    c_ff7f = 0xFF7F0000u;
-    c_ffff = 0xFFFF0000u;
+    c_neg1 = -1;
+    c_0 = 0;
+    c_ff7f = 0xFF7F0000;
+    c_ffff = 0xFFFF0000;
+    c_neg100 = -0x100;
 
     for (; i < GetRacerCount(); base += 4, row += 0x18, i++) {
         s32 value = *(s32 *)(base + 0x6C);
         if (value != *(s32 *)(row + 0x0C)) {
-            *(u8 *)(row + 0x10) = (u8)c_0;
+            *(u8 *)(row + 0x10) = c_0;
             *(s32 *)(row + 0x1C) = c_0;
             *(s32 *)(row + 0x20) = c_0;
             *(f32 *)(row + 0x14) = initialA;

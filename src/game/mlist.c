@@ -279,7 +279,7 @@ loop_41_test:
     *(unsigned int *)((char *)arg0 + 8) |= 2;
 }
 #pragma pop
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_802CD254(void *list) {
@@ -293,7 +293,7 @@ extern "C" void fn_802CD254(void *list) {
     reset = -2;
     while (index < *(int *)((char *)list + 0x30)) {
         materialEntry = *(char **)((char *)list + 0x34) + byteOffset;
-        fn_802CAC54(*(int *)(materialEntry + 0x10));
+        releaseTextureRef(*(int *)(materialEntry + 0x10));
         *(int *)(materialEntry + 0x10) = reset;
         byteOffset += 0x1C;
         index++;

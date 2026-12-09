@@ -1011,7 +1011,7 @@ void fn_8028BC18(void) {
 /* Destructor for the 0x1C-byte texture/pool object: releases its texture handle,
  * frees the backing pool block, and optionally frees the object itself. */
 s32 fn_8028BC1C(s32 arg0, s32 arg1) {
-#define TextureRelease fn_802CAC54
+#define TextureRelease releaseTextureRef
 #define MemFreeArray  fn_80128670
 #define MemFreeObject fn_80128668
     extern void TextureRelease(s32);
@@ -1415,7 +1415,7 @@ void *createShardSystem(void *arg0, s32 arg1) {
  * the glass-shard array (0x28-byte entries): shards need no per-element initialization. */
 void fn_8028C8BC(void) {}
 
-extern void fn_802CAC54(s32);
+extern void releaseTextureRef(s32);
 extern void fn_80128670(s32);
 extern s32 operatorNewArray(s32, void *, s32);
 extern s32 fn_8002F37C(void *, s32, s32, s32);
@@ -1429,7 +1429,7 @@ extern void fn_8028C8BC(void);
 void *destroyEffectObject(void *object, s32 shouldDelete) {
     s32 ownedBuffer;
     if (object != 0) {
-        fn_802CAC54(((s32 *)object)[3]);
+        releaseTextureRef(((s32 *)object)[3]);
         ownedBuffer = *(s32 *)object;
         if (ownedBuffer != 0) fn_80128670(ownedBuffer - 0x10);
         if (shouldDelete > 0) ((s32 (*)(void *))fn_80128668)(object);

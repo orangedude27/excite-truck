@@ -59,7 +59,7 @@ typedef struct EfEffect {
     int poolCount;           /* 0x98 */
     unsigned char pad9c[4];
     float invPeriod;         /* 0xA0: 1.0f / period */
-    int texHandle;           /* 0xA4: texture slot, RegisterTextureByName / fn_802CAC54 */
+    int texHandle;           /* 0xA4: texture slot, RegisterTextureByName / releaseTextureRef */
     int sqrtCount;           /* 0xA8: sqrt of powerOf4, for effect type 1 */
     float invSqrtCount;      /* 0xAC: 1.0f / sqrtCount */
 } EfEffect;
@@ -76,7 +76,7 @@ typedef struct EfList {
 /* The two emitter fields the sorter below reads.  +0x44 is the emitter's
  * priority (1..9, read from its parameter block with default 5) and picks the
  * list it is filed in; +0xA4 is the texture it draws with, a handle into the
- * 512 0x4C-byte texture slots (RegisterTextureByName takes it, fn_802CAC54 releases it). */
+ * 512 0x4C-byte texture slots (RegisterTextureByName takes it, releaseTextureRef releases it). */
 typedef struct EfEmitter {
     char pad_0[0x44];
     int priority;   /* at 0x44 */
@@ -1146,7 +1146,7 @@ void fn_8028F854(void) {}
 int fn_8028F858(int object, int shouldDelete) {
     int buffer;
     if (object != 0) {
-        fn_802CAC54(*(int *)(object + 0xA4));
+        releaseTextureRef(*(int *)(object + 0xA4));
         buffer = *(int *)(object + 0x8C);
         if (buffer != 0) fn_80128670(buffer - 0x10);
         if (shouldDelete > 0) fn_80128668((void *)object);

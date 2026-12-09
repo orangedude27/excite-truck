@@ -240,7 +240,7 @@ void fn_802A93A4(void) {
             i++;
             slot += 2;
         } while (i < 4);
-        fn_802CAC54(lbl_8055CC58);
+        releaseTextureRef(lbl_8055CC58);
         lbl_8055CC58 = -2;
     }
 }

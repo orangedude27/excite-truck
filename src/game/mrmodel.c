@@ -480,20 +480,20 @@ void *fn_802C5A60(int arg0, int arg1, u16 arg2) {
  * is the detail level; the level-sorted display lists are rebuilt when refs
  * drops to zero. */
 struct ModelDisplayNode {
-    s32 key0;     /* +0x00 texture slot id, released through fn_802CAC54 */
+    s32 key0;     /* +0x00 texture slot id, released through releaseTextureRef */
     u16 refs;     /* +0x04 reference count */
     s16 key2;     /* +0x06 detail level */
     s32 reserved; /* +0x08 */
     s32 key1;     /* +0x0C */
 };
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern s8 gModelDisplayDirty;
 /* Release one reference to a model display node: drop its texture slot and
  * decrement its refcount, marking the level-sorted display lists dirty when
  * the count reaches zero. */
 void ModelDisplayNode_release(int *displayNode) {
     u16 refCount;
-    fn_802CAC54(((struct ModelDisplayNode *)displayNode)->key0);
+    releaseTextureRef(((struct ModelDisplayNode *)displayNode)->key0);
     refCount = ((struct ModelDisplayNode *)displayNode)->refs;
     refCount--;
     ((struct ModelDisplayNode *)displayNode)->refs = refCount;

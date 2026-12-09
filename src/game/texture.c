@@ -20,7 +20,7 @@ extern void Abend_Log(const char *, ...);
 extern int setLightmapTexture(int);
 extern int lightmapTextureSlot;
 extern char lbl_8034B5F0[];
-void fn_802CAC54(int);
+void releaseTextureRef(int);
 void destroyTextureManager(void);
 int fn_80128670(int);
 int fn_802CA2A8(void *, int, int);
@@ -104,10 +104,10 @@ void initTextureState(void) {
     int byteOffset;
     int slotIndex;
     if (lightmapTextureSlot != -1) {
-        fn_802CAC54(lightmapTextureSlot);
+        releaseTextureRef(lightmapTextureSlot);
         lightmapTextureSlot = -1;
     }
-    fn_802CAC54(gDefaultTextureSlot);
+    releaseTextureRef(gDefaultTextureSlot);
     gDefaultTextureSlot = -1;
     slotIndex = 0;
     byteOffset = 0;
@@ -534,7 +534,7 @@ extern void fn_802CB82C(int);
 extern void fn_802CAD28(int);
 extern char lbl_8034B8E0[];
 #pragma opt_strength_reduction off
-void fn_802CAC54(int arg0)
+void releaseTextureRef(int arg0)
 {
   int *entry;
   int offset;
@@ -569,7 +569,7 @@ void fn_802CAC54(int arg0)
     ((void (*)(int)) fn_802D8FB4)(entry[0x28 / 4]);
   }
 }
-/* Release one reference to a texture slot (the matching counterpart to fn_802CAC54's non-cached release path); on the final reference, clear the slot's resource handle at +0x2C and free its GPU texture object at +0x28 via fn_802D8FB4. */ void fn_802CAD28(int slotIndex) {
+/* Release one reference to a texture slot (the matching counterpart to releaseTextureRef's non-cached release path); on the final reference, clear the slot's resource handle at +0x2C and free its GPU texture object at +0x28 via fn_802D8FB4. */ void fn_802CAD28(int slotIndex) {
     int *textureSlot;
     int refCount;
 #define gTextureSlots gTextureSlotTable
@@ -2057,7 +2057,7 @@ extern char texMsgBadExtractionName[];
 
 extern int lightmapTextureSlot;
 extern char lbl_8034B5F0[];
-void fn_802CAC54(int);
+void releaseTextureRef(int);
 void destroyTextureManager(void);
 int fn_80128670(int);
 int fn_802CA2A8(void *, int, int);

@@ -32,7 +32,7 @@ extern void GetPlayerCarIndex(int);
 extern void *fn_801EA9A0(void);
 extern float lbl_80564D80, lbl_80564D84, lbl_80564D88, lbl_80564D8C;
 extern float lbl_80564D90, lbl_80564D94;
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern char lbl_8034AE20[];
 typedef unsigned int u32;
 extern int sscanf(const char *, const char *, ...);
@@ -720,7 +720,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
                 i++;
             } while (i < 6);
             if (value != -2) { /* the shared "env_sun.tex" slot */
-                fn_802CAC54(value);
+                releaseTextureRef(value);
             }
             fn_80128668(this);
         }
@@ -1047,9 +1047,9 @@ extern "C" void *fn_802C0310(void *self, int shouldFree) {
     if (self != 0) {
         resourceId = *(int *)((char *)self + 0x2c50);
         *(void **)self = lbl_8034AE08;
-        if (resourceId != -2) fn_802CAC54(resourceId);
+        if (resourceId != -2) releaseTextureRef(resourceId);
         resourceId = *(int *)((char *)self + 0x2c54);
-        if (resourceId != -2) fn_802CAC54(resourceId);
+        if (resourceId != -2) releaseTextureRef(resourceId);
         child = *(void **)((char *)self + 0x2c58);
         if (child != 0) {
             if (child != 0)
@@ -1393,7 +1393,7 @@ int fn_802C0CA8(void) {
 void *fn_802C0CB0(void *object, int shouldDelete) {
     int ownedHandle;
 #define VTable_8034AE20 lbl_8034AE20
-#define ReleaseHandle fn_802CAC54
+#define ReleaseHandle releaseTextureRef
 #define FreeObject fn_80128668
 
     if (object != 0) {

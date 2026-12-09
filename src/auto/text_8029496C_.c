@@ -26,7 +26,7 @@ extern int fn_80288070(int, int, int *);
 extern int fn_80287E20(int, int);
 extern void *fn_80287E80(int, int);
 int getTrackCount(void);
-int fn_802CAC54(int);
+int releaseTextureRef(int);
 extern int lbl_8055C990;
 extern int lbl_8055C994;
 #pragma scheduling off
@@ -137,8 +137,8 @@ void fn_80294970(void)
 /* Releases the two cached truck effect handles and resets them; iterates truck slots. */
 void fn_80294C68(void) {
     int truckIndex;
-    fn_802CAC54(lbl_8055C990);
-    fn_802CAC54(lbl_8055C994);
+    releaseTextureRef(lbl_8055C990);
+    releaseTextureRef(lbl_8055C994);
     lbl_8055C990 = -1;
     truckIndex = 0;
     lbl_8055C994 = -1;

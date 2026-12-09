@@ -48,7 +48,7 @@ extern int waterPools[];
 extern int waterModelHandle;
 extern void fn_8028E398(void);
 extern void fn_802C6CF8(void);
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern void fn_80128670(int);
 extern void fn_80128668(void *);
 extern unsigned char lbl_80349780[];
@@ -911,9 +911,9 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
 }
 #pragma pop
 void *fn_8029D464(void *self, int deleteSelf) {
-    /* Release owned allocations/buffers held by self (+0x74 via fn_802CAC54, +0x70 and +0x00 via fn_80128670); if deleteSelf > 0 also free self. */
+    /* Release owned allocations/buffers held by self (+0x74 via releaseTextureRef, +0x70 and +0x00 via fn_80128670); if deleteSelf > 0 also free self. */
     if (self) {
-        fn_802CAC54(*(int *)((char *)self + 0x74));
+        releaseTextureRef(*(int *)((char *)self + 0x74));
         fn_80128670(*(int *)((char *)self + 0x70));
         fn_80128670(*(int *)self);
         if (deleteSelf > 0) fn_80128668(self);
@@ -1605,7 +1605,7 @@ void *fn_8029E754(void *arg0, void *arg1, int arg2) {
 void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888(void *self, int shouldDelete) {
     /* Destroys a J2DAnmTexPatternTIMGPointer instance and optionally deletes it. */
     if (self != 0) {
-        fn_802CAC54(*(int *)((char *)self + 0x40));
+        releaseTextureRef(*(int *)((char *)self + 0x40));
         if (shouldDelete > 0)
             fn_80128668(self);
     }

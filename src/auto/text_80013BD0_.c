@@ -401,7 +401,7 @@ void fn_80014638(void *arg0) {
 #pragma scheduling reset
 extern u8 lbl_802FCE18[];
 extern void TruckDraw_destroyRecord(void *);
-extern void fn_802CAC54(s32);
+extern void releaseTextureRef(s32);
 extern void releaseArtSet(void *);
 extern void fn_80128668(void *);
 #pragma push
@@ -423,7 +423,7 @@ extern "C" void *fn_80014664(void *object, s32 deleting) {
         }
         TruckDraw_destroyRecord(*(void **)((u8 *)object + 0x48));
         *(void **)((u8 *)object + 0x48) = 0;
-        fn_802CAC54(*(s32 *)((u8 *)object + 0x44));
+        releaseTextureRef(*(s32 *)((u8 *)object + 0x44));
         *(s32 *)((u8 *)object + 0x44) = -2;
         releaseArtSet(*(void **)((u8 *)object + 0x40));
         *(void **)((u8 *)object + 0x40) = 0;
@@ -1364,7 +1364,6 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
 
     if ((arg0 == arg1) || (arg0 == arg2)) {
         f32 temp_f10, temp_f1, temp_f19, temp_f12, temp_f3, temp_f9, temp_f0, temp_f20;
-        /* baseline recompile probe */
         f32 temp_f11, temp_f18, temp_f7, temp_f6, temp_f1_2, temp_f0_2, temp_f2;
         f32 temp_f4, temp_f5, temp_f8;
 

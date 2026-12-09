@@ -78,7 +78,7 @@ extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
 extern int RegisterTextureByName(void*, int);
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern void releaseFontBlock(int);
 extern void releaseArtSet(int);
 extern void boundedSprintf(void*, ...);
@@ -203,13 +203,13 @@ void fn_8001FD7C(void) {
 /* Tear down UI resources: clear init state, release four texture handles (set to -2) and free font/resource handles. */
 void fn_8001FE20(void) {
     s_pendingDspRequest = 0;
-    fn_802CAC54(lbl_80558D84);
+    releaseTextureRef(lbl_80558D84);
     lbl_80558D84 = -2;
-    fn_802CAC54(lbl_80558D80);
+    releaseTextureRef(lbl_80558D80);
     lbl_80558D80 = -2;
-    fn_802CAC54(lbl_80558D78);
+    releaseTextureRef(lbl_80558D78);
     lbl_80558D78 = -2;
-    fn_802CAC54(lbl_80558D7C);
+    releaseTextureRef(lbl_80558D7C);
     lbl_80558D7C = -2;
     releaseFontBlock(lbl_8055D64C);
     lbl_8055D64C = 0;
@@ -264,7 +264,7 @@ extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
 extern int RegisterTextureByName(void*, int);
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern void releaseFontBlock(int);
 extern void releaseArtSet(int);
 

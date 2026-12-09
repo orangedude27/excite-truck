@@ -33,7 +33,7 @@ extern void *fn_80258354(void);
 extern int lbl_80344DE0[];
 extern void *lbl_8055F394;
 extern int fn_802C6CF8(int);
-extern int fn_802CAC54(int);
+extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
 extern int lbl_80345158;
 extern float lbl_80563AE0;
@@ -321,7 +321,7 @@ extern "C" int fn_80259224(void **arg0) {
         fn_802C6CF8(*(int *)(((char *)frame + 0x110 - 8)));
         *(int *)(((char *)frame + 0x110 - 8)) = -1;
     }
-    fn_802CAC54(*(int *)(((char *)frame + 0x168 - 8)));
+    releaseTextureRef(*(int *)(((char *)frame + 0x168 - 8)));
     return n;
 }
 #pragma scheduling on
@@ -337,7 +337,7 @@ void *fn_80259680(void *obj, int shouldFree) {
             fn_802C6CF8(resourceId);
             *(int *)((char *)obj + 0x50) = -1;
         }
-        fn_802CAC54(*(int *)((char *)obj + 0xA8));
+        releaseTextureRef(*(int *)((char *)obj + 0xA8));
         if (shouldFree > 0)
             fn_80128668(obj);
     }
@@ -832,14 +832,14 @@ int fn_8025978C(void **arg0)
     fn_802C6CF8(*((int *) ((((char *) frame) + 0x158) - 8)));
     *((int *) ((((char *) frame) + 0x158) - 8)) = -1;
   }
-  fn_802CAC54(*((int *) ((((char *) frame) + 0x1B0) - 8)));
+  releaseTextureRef(*((int *) ((((char *) frame) + 0x1B0) - 8)));
   *((void **) ((((char *) frame) + 0x1B4) - 8)) = (void *) (&lbl_80345158);
   if ((*((int *) ((((char *) frame) + 0x204) - 8))) != (-1))
   {
     fn_802C6CF8(*((int *) ((((char *) frame) + 0x204) - 8)));
     *((int *) ((((char *) frame) + 0x204) - 8)) = -1;
   }
-  fn_802CAC54(*((int *) ((((char *) frame) + 0x25C) - 8)));
+  releaseTextureRef(*((int *) ((((char *) frame) + 0x25C) - 8)));
   return result;
 }
 #pragma pop
@@ -2196,7 +2196,7 @@ done:
 #pragma scheduling on
 extern void *fn_80258354(void);
 extern int fn_802C6CF8(int);
-extern int fn_802CAC54(int);
+extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
 extern int lbl_80344DE0[];
 extern void *lbl_8055F394;

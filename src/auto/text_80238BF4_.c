@@ -374,7 +374,7 @@ void fn_8023986C(void *arg0) {
         byteOffset = 0;
         while (entryIndex < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 8)) {
             if (*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + byteOffset) != -2) {
-                fn_802CAC54(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + byteOffset));
+                releaseTextureRef(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + byteOffset));
                 *(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + byteOffset) = releasedId;
             }
             byteOffset += 0x14;

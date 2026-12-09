@@ -334,7 +334,7 @@ void releaseArtSet(void *artSet) {
             fn_80128668(picture);
             picture = nextPicture;
         }
-        fn_802CAC54(((ArtSet *)artSet)->drawHandle);
+        releaseTextureRef(((ArtSet *)artSet)->drawHandle);
         fn_80234DE4((unsigned int)artSet);
         fn_80128668(artSet);
     }
@@ -724,7 +724,7 @@ void *fn_80236074(void *object, int deleteFlag) {
         i = 0;
         offset = 0;
         while (i < *(int *)((char *)object + 0xC)) {
-            fn_802CAC54(*(void **)(*(char **)((char *)object + 4) + offset + 0x24));
+            releaseTextureRef(*(void **)(*(char **)((char *)object + 4) + offset + 0x24));
             offset += 0x2C;
             i++;
         }
@@ -733,7 +733,7 @@ void *fn_80236074(void *object, int deleteFlag) {
         *(int *)((char *)object + 8) = 0;
         *(int *)((char *)object + 0xC) = 0;
         if (mode != -2)
-            fn_802CAC54();
+            releaseTextureRef();
         if (deleteFlag > 0)
             fn_80128668(object);
     }

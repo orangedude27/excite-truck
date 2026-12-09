@@ -892,7 +892,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
     extern int lbl_8055E3A4;
     extern float lbl_8055E3A8;
     extern void fn_80139E18(void *noGoZones);
-    extern void fn_802CAC54(int texture);
+    extern void releaseTextureRef(int texture);
     extern void destroyEntrySetHolder(int entrySet, int freeHolder);
     extern void fn_80128668(void *object);
     Destroyable *preraceSound;
@@ -908,8 +908,8 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
             fn_80139E18((void *)lbl_8055E3A4);
             lbl_8055E3A4 = 0;
         }
-        fn_802CAC54(*(int *)&lbl_8055E3A8);
-        fn_802CAC54(self->radarTexture);
+        releaseTextureRef(*(int *)&lbl_8055E3A8);
+        releaseTextureRef(self->radarTexture);
         if (&self->round != 0) {
             animPlayer = self->round.animPlayer;
             if (animPlayer != 0) {

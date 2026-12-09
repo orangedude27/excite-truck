@@ -96,7 +96,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void fn_802976DC(void);
     extern "C" void fn_80128670(int);
   extern "C" void transformEffectEntryPosition(void*, void* = 0);
-  extern "C" void fn_802CAC54(int);
+  extern "C" void releaseTextureRef(int);
   extern "C" void fn_8029BDC4(void*);
   extern "C" void fn_80299544(void* = 0);
     extern "C" void tickEmitterSlotPool(void *);
@@ -885,7 +885,7 @@ extern "C" void* fn_802992C4(void* obj, int freeFlag) {
         *(int*)((char*)obj + 0x74) = 0;
         *(int*)((char*)obj + 0xB4) = 0;
         *(int*)((char*)obj + 0xF4) = 0;
-        fn_802CAC54(*(int*)((char*)obj + 0x100));
+        releaseTextureRef(*(int*)((char*)obj + 0x100));
         *(int*)((char*)obj + 0x100) = -1;
         if (freeFlag > 0) {
             fn_80128668(obj);
@@ -1992,8 +1992,8 @@ extern "C" int fn_8029ADCC(void *arg0) {
 /* Destroys this JASDrumSet::TPerc instance and optionally frees its storage. */
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void* this_, int deleteFlag) {
     if (this_ != 0) {
-        fn_802CAC54(*(int*)((char*)this_ + 0x1E4));
-        fn_802CAC54(*(int*)((char*)this_ + 0x1E8));
+        releaseTextureRef(*(int*)((char*)this_ + 0x1E4));
+        releaseTextureRef(*(int*)((char*)this_ + 0x1E8));
         if (deleteFlag > 0) {
             fn_80128668(this_);
         }
@@ -2636,7 +2636,7 @@ extern "C" void fn_8029BDC4(void* torchFireMan) {
     }
 }
 #pragma scheduling on
-extern "C" void fn_802CAC54(int);
+extern "C" void releaseTextureRef(int);
 extern float lbl_805645B8;
 extern "C" void fn_8029A890(void*, void*);
 extern "C" void fn_8029BA94(void*, void*);

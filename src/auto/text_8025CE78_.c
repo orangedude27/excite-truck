@@ -35,7 +35,7 @@ extern void *RegisterTextureByName(void *, int);
 extern void releaseValueFile(void *);
 extern int strcmp(const char *, const char *);
 extern void runDescriptorUiFlow();
-extern void fn_802CAC54(void *);
+extern void releaseTextureRef(void *);
 extern int fn_80128670(void *);
 extern char lbl_80498ED0[];
 extern char lbl_802FA678[];
@@ -450,8 +450,8 @@ void fn_8025CE78(void)
       while (ci < (*((int *) (((char *) l) + 4))))
       {
         char *e = (*((char **) l)) + co;
-        fn_802CAC54(*((void **) (e + 0x20)));
-        fn_802CAC54(*((void **) (e + 0x24)));
+        releaseTextureRef(*((void **) (e + 0x20)));
+        releaseTextureRef(*((void **) (e + 0x24)));
         co += 0x38;
         ci++;
       }

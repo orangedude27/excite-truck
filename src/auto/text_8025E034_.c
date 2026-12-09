@@ -68,7 +68,7 @@ extern void fn_80012794(void);
 extern void fn_80012790(int);
 extern void *fn_8027B834(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
-extern void fn_802CAC54(int);
+extern void releaseTextureRef(int);
 extern void fn_80128670(void *);
 extern void *fn_8025FA18(void);
 extern void populateTimesScreen(void *);
@@ -190,8 +190,8 @@ void fn_8025E034(void)
             int i, off;
             for (i = 0, off = 0; i < heap->count; off += 0x38, i++) {
                 char *rec = heap->recs + off;
-                fn_802CAC54(*(int *)(rec + 0x20));
-                fn_802CAC54(*(int *)(rec + 0x24));
+                releaseTextureRef(*(int *)(rec + 0x20));
+                releaseTextureRef(*(int *)(rec + 0x24));
             }
             fn_80128670(heap->recs);
             fn_80128668(heap);

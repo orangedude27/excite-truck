@@ -817,7 +817,7 @@ test_loop:
 }
 
 #pragma cplusplus on
-extern "C" void fn_802CAC54(int);
+extern "C" void releaseTextureRef(int);
 extern "C" void releaseArtSet(int);
 #pragma scheduling invalid_target
 /* Loads global resource handles from named configuration entries, then calls setup() on each item in the global item list. */
@@ -877,11 +877,11 @@ extern "C" void teardownUiResources(void) {
     s32 *itemCountPtr;
     void *itemPtr;
 
-    fn_802CAC54(sTextureBarTop);
-    fn_802CAC54(sTextureBarBot);
-    fn_802CAC54(sTextureTutPass);
-    fn_802CAC54(sTextureTutFail);
-    fn_802CAC54(sTextureTutTimer);
+    releaseTextureRef(sTextureBarTop);
+    releaseTextureRef(sTextureBarBot);
+    releaseTextureRef(sTextureTutPass);
+    releaseTextureRef(sTextureTutFail);
+    releaseTextureRef(sTextureTutTimer);
     releaseArtSet(sUiArtSet);
 
     if (sUiManager != 0 && sUiManager != 0) {
@@ -2784,7 +2784,7 @@ int fn_801643C8(void *self) {
      * (count at +0xE4), destroy the sub-object at +0xDC if present, and release
      * the texture (+0xD0) and model (+0xA0) handles. */
     extern void fn_80128658(int);
-    extern void fn_802CAC54(int);
+    extern void releaseTextureRef(int);
     extern void fn_802C6CF8(int);
 #pragma cplusplus on
     struct DeletableObject {
@@ -2810,7 +2810,7 @@ int fn_801643C8(void *self) {
     if (obj != 0) {
         ((struct DeletableObject *)obj)->destroy(1);
     }
-    fn_802CAC54(*((int *)((char *)self + 0xD0)));
+    releaseTextureRef(*((int *)((char *)self + 0xD0)));
     fn_802C6CF8(*((int *)((char *)self + 0xA0)));
 }
 /* True while the fade/elapsed value at +0x8C is below the halfway point (lbl_8056185C = 0.5). */
