@@ -541,7 +541,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void* self, i
         }
         channel = *(void**)((u8*)channel + 0xE4);
     }
-    fn_800E4064(Instance__15EmissionManagerFv());
+    startEmission(Instance__15EmissionManagerFv());
     OSRestoreInterrupts(level);
 }
 #pragma pop
