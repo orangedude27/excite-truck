@@ -101,7 +101,7 @@ void* __AXGetStudio_80129164(void) {
 }
 
 s32* __AXFXGetLfoSinTable_801297F4(void) {
-    return (s32*)lbl_804223C0;
+    return (s32*)gPadFieldOffsets_;
 }
 
 void __AXDSPInitCallback_801293D0(void) {
