@@ -467,18 +467,6 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
         virtual float getValue(const char *name);
         virtual float getValueWithDefault(const char *name, float def);
     };
-    /* One entry of the LOD model table at WheelMod+0xEC. */
-    struct WheelModLodEntry {
-        int model;      /* 0x00 the loaded "<value><lod>.mod" */
-        float distSq;   /* 0x04 squared distance at which this LOD takes over */
-    };
-    struct WheelLodTable {
-        WheelModLodEntry lods[WHEELMOD_MAX_LODS];
-        int count;      /* 0x40 how many lods were found */
-        float dist;     /* 0x44 the resource's "dist" value */
-        float rangeSq;  /* 0x48 the resource's "range" value (default 500) squared */
-    };
-
     WheelLodTable *table = (WheelLodTable *)arg0;
     char *strings = lbl_8033A3F0;
     char model[0x40];
