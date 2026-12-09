@@ -2507,7 +2507,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
 // and the "timer_title" caption and writes the time left -- the target time at
 // +0x84 minus the time run at +0x98 -- into the "timer" text element.
 // Returns 0 so the HUD object stays on the draw list.
-extern "C" s32 drawCountdownTimerHud(void *arg0) {
+/* Draw the countdown-timer HUD (art, title caption and time-left text) while the timed run is active; returns 0 to stay on the draw list. */ extern "C" s32 drawCountdownTimerHud(void *hudObj) {
     class HudObject {
     public:
         virtual void m08(); virtual void m0C(); virtual void m10(); virtual void m14();
@@ -2523,15 +2523,15 @@ extern "C" s32 drawCountdownTimerHud(void *arg0) {
         virtual void *getArt(const char *);  // vtable slot 0x10: named graphic element
     };
     char timeStr[0x14];
-    HudObject *obj = (HudObject *)arg0;
+    HudObject *obj = (HudObject *)hudObj;
     f32 playTime;
-    if (*((u8 *)arg0 + 0x56D) == 0) { // timer not stopped
+    if (*((u8 *)hudObj + 0x56D) == 0) { // timer not stopped
         playTime = sCurrentGameTime; // seconds played so far
         if (playTime > obj->getDelay()) {
             if (obj->isOver() == 0) {
                 fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art"
                 ((void (*)(void *))fn_801476C4)(((UiManager *)lbl_8055E2E0)->getText(lbl_8032FA44)); // "timer_title"
-                fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98));
+                fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
                 fn_801475D0(lbl_8055E2E0, &lbl_8055A0EC, &lbl_8055A0DC, timeStr); // "timer": "%s"
             }
         }
