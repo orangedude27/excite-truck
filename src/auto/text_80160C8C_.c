@@ -669,7 +669,7 @@ s32 fn_801613E0(s32 eventId) {
 }
 #pragma dont_inline reset
 
-extern int lbl_8055A0DC;
+extern int strFormatS;
 extern f32 lbl_80561844;
 extern void fn_80148070(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
@@ -713,10 +713,10 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         f32 settingValue = *(f32 *)((u8 *)temp_r3_3 + 0x10);
         f32 delta = firstValue - lbl_80561844;
         drawWordWrappedText(*(s32 *)((u8 *)temp_r3_3 + 0x18),
-            *(s32 *)((u8 *)temp_r3_3 + 0x14), (s32 *)&lbl_8055A0DC, arg1,
+            *(s32 *)((u8 *)temp_r3_3 + 0x14), (s32 *)&strFormatS, arg1,
             settingValue, spC, sp8, delta);
         setUiText(sUiManager, (const char *)text + 0xFC,
-            &lbl_8055A0DC, arg0);
+            &strFormatS, arg0);
         ((Service *)sUiManager)->find((const char *)text + 0x110);
         fn_801476C4();
     }
@@ -1748,7 +1748,7 @@ struct Dummy_80162800 {
 #pragma cplusplus off
 extern int sTextureTutTimer;
 extern int strTimer;
-extern int lbl_8055A0DC;
+extern int strFormatS;
 extern int fn_801476D8(int, int, int);
 extern void fn_80130980(void *, int, int, float);
 extern void setUiTextRaw(void *, ...);
@@ -1781,7 +1781,7 @@ extern "C" s32 fn_80162800(void *arg0) {
             ((TimerDisplay *)sUiManager)->showTitle(strTimerTitle);
             fn_801476C4();
             fn_80130980(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
-            setUiTextRaw(sUiManager, &strTimer, &lbl_8055A0DC, &timeBuf);
+            setUiTextRaw(sUiManager, &strTimer, &strFormatS, &timeBuf);
         }
     }
     return 0;
@@ -2148,7 +2148,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
             fn_801476D8((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art" + its anim resource
             ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
             fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
-            setUiTextRaw(sUiManager, &strTimer, &lbl_8055A0DC, timeStr); // "timer": "%s"
+            setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
         }
     }
     return 0;
@@ -2209,7 +2209,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
         f32 textScale = *(f32 *)((u8 *)bodyTextElem + 0x10);
         f32 fill = barFill - lbl_80561860; // 100.0f = a full bar
         drawWordWrappedText(*(s32 *)((u8 *)bodyTextElem + 0x18),
-            *(s32 *)((u8 *)bodyTextElem + 0x14), (s32 *)&lbl_8055A0DC /* "%s" */, bodyStr,
+            *(s32 *)((u8 *)bodyTextElem + 0x14), (s32 *)&strFormatS /* "%s" */, bodyStr,
             textScale, screenX, screenY, fill);
     }
     if (*(f32 *)((u8 *)hudBanner + 0x8C) > lbl_8056185C) { // faded in past 0.5
@@ -2533,7 +2533,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
                 fn_801476D8((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art"
                 ((void (*)(void *))fn_801476C4)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
                 fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
-                setUiTextRaw(sUiManager, &strTimer, &lbl_8055A0DC, timeStr); // "timer": "%s"
+                setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
             }
         }
         return 0;
@@ -2593,7 +2593,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         fn_80148134(&screenX, &screenY, mode, x, y);
         fill = *(f32 *)(barElem + 0x10) - lbl_80561860;
         scale = *(f32 *)(textElem + 0x10);
-        drawWordWrappedText(*(s32 *)(textElem + 0x18), *(s32 *)(textElem + 0x14), (s32 *)&lbl_8055A0DC, msgId, scale, screenX, screenY, fill);
+        drawWordWrappedText(*(s32 *)(textElem + 0x18), *(s32 *)(textElem + 0x14), (s32 *)&strFormatS, msgId, scale, screenX, screenY, fill);
     }
     if (*(f32 *)((u8 *)hud + 0x8C) > lbl_8056185C) {
         ((UiManager *)sUiManager)->getText(uiNames + 0x110);
@@ -3512,7 +3512,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
   fn_801476D8((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A100),-1,sTextureBarBot);
   contest=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
   ((UiManager*)sUiManager)->getText(uiNames+0x694); fn_801476C4();
-  setUiText(sUiManager,uiNames+0x6A0,(const char*)&lbl_8055A0DC,contest->names->eventName(uiNames+0x6AC,getCurrentEventName(contest->index)));
+  setUiText(sUiManager,uiNames+0x6A0,(const char*)&strFormatS,contest->names->eventName(uiNames+0x6AC,getCurrentEventName(contest->index)));
   ((UiManager*)sUiManager)->getText(uiNames+UI_CONTINUE); fn_801476C4();
   baseIcon=((UiManager*)sUiManager)->getText(&lbl_8055A130); altIcon=((UiManager*)sUiManager)->getText(&lbl_8055A138);
   selectionSprite=((UiManager*)sUiManager)->getBarSel(&lbl_8055A140); markerSprite=((UiManager*)sUiManager)->getBarSel(uiNames+0x6BC);
@@ -3549,9 +3549,9 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
       }
       if(level<*(s32*)(subtask_list+4)){
        SubTask *subtask=*(SubTask**)(*(s32*)subtask_list+itemOffset);
-       ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,subtask->label());
-      }else ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,getLocalizedText(uiNames+0x66C));
-    }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,uiNames+0x6E8);}
+       ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&strFormatS,subtask->label());
+      }else ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&strFormatS,getLocalizedText(uiNames+0x66C));
+    }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&strFormatS,uiNames+0x6E8);}
    }
   }
  }
