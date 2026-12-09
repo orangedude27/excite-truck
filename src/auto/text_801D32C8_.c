@@ -194,7 +194,7 @@ extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
     storeIds[1] = lbl_80562AB4;
     storeIndex = 0;
     do {
-        store = (Fn801D3610Interface *)getQuietValueFile(*storeIdPtr);
+        store = (PhobConfigStore *)getQuietValueFile(*storeIdPtr);
         if (store != 0) {
             if (store->isAvailable(configName) != 0) {
                 configValue = store->getValue(configName);
