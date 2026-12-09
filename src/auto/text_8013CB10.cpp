@@ -3606,13 +3606,13 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
   return (s32) out;
 }
 #pragma pop
-extern "C" s32 getTimeBonusScore(void *zone, void *entry) {
+/* Time-bonus multiplier score for one item entry: full (rounded) bonusX while freezing/fading, 0 once faded out. */ extern "C" s32 getTimeBonusScore(void *unusedZone, void *itemEntry) {
     /* Item entry (the ZoneMaster+0xB8 record) time-bonus check: the "Time-Bonus X"
      * multiplier keeps its value for bonusFreeze seconds after the entry's game-time
      * stamp at +0x84, then fades linearly to 0 over bonusFadeout seconds.  While any
      * of it is left the entry still scores the whole (rounded) multiplier; once the
      * fade has run out it scores nothing.  arg0 is the ZoneMaster and is unused. */
-    f32 elapsed = getCurrentGameTime() - *(f32 *)((u8 *)entry + 0x84);
+    f32 elapsed = getCurrentGameTime() - *(f32 *)((u8 *)itemEntry + 0x84);
     elapsed -= gTimeBonus.bonusFreeze;
     f32 zero = lbl_805614A4;         /* 0.0f */
     f32 fadeout = gTimeBonus.bonusFadeout;
