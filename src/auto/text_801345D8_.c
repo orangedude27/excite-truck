@@ -8,7 +8,7 @@ extern void Abend_Panic(void *arg0, ...);
 extern char sBufferOverflowMsg[];
 #pragma push
 #pragma scheduling invalid_target
-void boundedSprintf(char *buffer, int bufferSize, const char *fmt, ...) {
+/* vsprintf into `buffer`; if the formatted text does not fit (written >= bufferSize) panic with "strfunc: buffer overflow (%d > %d)", otherwise NUL-terminate the last byte. */ void boundedSprintf(char *buffer, int bufferSize, const char *fmt, ...) {
     va_list args;
     int writtenChars;
     /* Format into buffer and report fatal overflow if the result does not fit;
