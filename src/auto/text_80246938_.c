@@ -1331,12 +1331,7 @@ void startLogoMover(void)
   frame.item[18] = lbl_804988F0[3];
   frame.item[19] = lbl_804988F0[4];
   animationStartMs = KERNEL_GetTimeMs();
-  frame.args[1] = lbl_802FA478[1];
-  frame.args[2] = lbl_802FA478[2];
-  frame.item[8] = zero;
-  frame.args[3] = lbl_802FA478[3];
-  frame.args[0] = lbl_802FA478[0];
-  frame.args[4] = lbl_802FA478[4];
+  { struct W5 { s32 w[5]; }; *(struct W5 *)frame.args = *(struct W5 *)lbl_802FA478; }
   lbl_8055F278 = objectPtr;
   frame.args[1] = (s32) frame.item;
   fn_80232B80((s32) warpTextPosition);
