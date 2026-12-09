@@ -250,7 +250,7 @@ extern "C" void fn_802B57B8(void) {
  * marked -2 so nothing frees them twice) and its model freed; then every
  * archive loadUMatArchives opened is deleted and the two lists and the
  * "global_parameters" item are cleared ready for the next load. */
-extern "C" void shutdownUMat(int arg0) {
+extern "C" void shutdownUMat(void) {
     register int set;
     register int offset;
     register int texSlot;
