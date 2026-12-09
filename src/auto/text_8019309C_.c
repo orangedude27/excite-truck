@@ -1946,33 +1946,33 @@ extern void fn_801944C0(void *);
 extern float lbl_805621BC, lbl_80562210, lbl_80562214, lbl_80562218;
 /* Periodically refreshes an object's state, updates a timed fade/state transition
  * based on threshold checks, and advances its tick counter. */
-void updateDriverImpactTimer(void *arg0) {
-    int savedMode;
-    if (!(*(int *)((char *)arg0 + 4) & 0x7F)) {
+/* Update the driver's impact timer: decay it, and when it passes 100 while nearly stopped trigger the mode transition; every 0x80 ticks run the stuck-check and active-state helpers, then advance the tick counter. */ void updateDriverImpactTimer(void *driver) {
+    int currentMode;
+    if (!(*(int *)((char *)driver + 4) & 0x7F)) {
         fn_80194324();
-        fn_801944C0(arg0);
+        fn_801944C0(driver);
     }
-    if (*(float *)((char *)arg0 + 0x270) < lbl_805621BC &&
-        *(float *)((char *)arg0 + 0x2A0) > lbl_80562210) {
-        *(float *)((char *)arg0 + 0x2A0) = lbl_80562214;
-        if (*(int *)((char *)arg0 + 0x260) == 0) {
-            savedMode = *(int *)((char *)arg0 + 0x210);
-            if (savedMode != 1) {
-                if (*(int *)((char *)arg0 + 0x214) == 2) {
-                    *(int *)((char *)arg0 + 0x214) = savedMode;
-                    *(int *)((char *)arg0 + 0x210) = 1;
+    if (*(float *)((char *)driver + 0x270) < lbl_805621BC &&
+        *(float *)((char *)driver + 0x2A0) > lbl_80562210) {
+        *(float *)((char *)driver + 0x2A0) = lbl_80562214;
+        if (*(int *)((char *)driver + 0x260) == 0) {
+            currentMode = *(int *)((char *)driver + 0x210);
+            if (currentMode != 1) {
+                if (*(int *)((char *)driver + 0x214) == 2) {
+                    *(int *)((char *)driver + 0x214) = currentMode;
+                    *(int *)((char *)driver + 0x210) = 1;
                 } else {
-                    *(int *)((char *)arg0 + 0x210) = 1;
+                    *(int *)((char *)driver + 0x210) = 1;
                 }
-                *(float *)((char *)arg0 + 0x218) = *(float *)((char *)arg0 + 0x26C);
+                *(float *)((char *)driver + 0x218) = *(float *)((char *)driver + 0x26C);
             }
         } else {
-            *(int *)((char *)arg0 + 0x260) = 2;
+            *(int *)((char *)driver + 0x260) = 2;
         }
     } else {
-        *(float *)((char *)arg0 + 0x2A0) *= lbl_80562218;
+        *(float *)((char *)driver + 0x2A0) *= lbl_80562218;
     }
-    ++*(int *)((char *)arg0 + 4);
+    ++*(int *)((char *)driver + 4);
 }
 
 extern int fn_801388F4(void *);
