@@ -11,7 +11,7 @@ s32 VFipf_toupper(s32 c) {
     return c;
 }
 
-void* VFipf_memcpy(void* dst, void* src, u32 length) {
+/* Copy length bytes from src to dst, using word copies while both pointers stay 4-byte aligned and byte copies afterwards; returns dst. */ void* VFipf_memcpy(void* dst, void* src, u32 length) {
     s8* d;
     const s8* s;
     u32* ld;
