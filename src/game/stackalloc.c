@@ -689,63 +689,53 @@ void *fn_802DA550(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, int 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* Allocates a 12-byte-per-element record from the stack allocator arena (type 7). */
-void *StackAlloc_queueVec3(int owner, void *data, int count) {
-    /* Allocate a record for count 12-byte elements from the "BoneHandleAlloc"
-     * stack-allocator arena, tag it with owner/count, copy data in and return it. */
-    volatile unsigned char *state;
+void *StackAlloc_queueVec3(int index, void *data, int count) {
+    struct StackAllocRecord *record;
+    volatile struct StackAlloc *alloc;
     int savedInitialized;
     unsigned char *blockBase;
     int payloadBytes;
-    int used;
+    int usedBytes;
     int recordSize;
     int roundedSize;
     int alignedSize;
-    unsigned int blockOffset;
+    unsigned int arenaOffset;
     int newUsed;
-    void *record;
-    #define allocCapacity (*(volatile int *)(state + 0x0C))
-    #define allocUsed (*(volatile int *)(state + 0x10))
-    #define allocName (*(volatile int *)(state + 8))
-    #define allocBuffer (*(unsigned int *)(state + 4))
 
-    state = (volatile unsigned char *)boneHandleAlloc;
+    alloc = (volatile struct StackAlloc *)boneHandleAlloc;
     payloadBytes = count * 12;
-    savedInitialized = state[0x25];
-    state[0x25] = 0;
+    savedInitialized = alloc->initialized;
+    alloc->initialized = 0;
     recordSize = payloadBytes + 0x18;
     roundedSize = recordSize + 3;
-    used = allocUsed;
+    usedBytes = alloc->used;
     alignedSize = roundedSize & ~3;
-    if (alignedSize + used + 8 > allocCapacity) {
-        int capacity = allocCapacity;
-        Abend_Panic(lbl_80346798, allocName, recordSize, capacity / 1024);
+    if (alignedSize + usedBytes + 8 > alloc->capacity) {
+        int capacity = alloc->capacity;
+        Abend_Panic(lbl_80346798, alloc->name, recordSize, capacity / 1024);
         record = 0;
     } else {
-        blockOffset = allocBuffer;
-        blockBase = (unsigned char *)*(volatile int *)(state + 0x10);
-        blockBase += blockOffset;
+        arenaOffset = (unsigned int)alloc->buffer;
+        blockBase = (unsigned char *)alloc->used;
+        blockBase += arenaOffset;
         *(int *)blockBase = 1;
-        record = blockBase + 4;
-        blockOffset = allocBuffer;
-        used = allocUsed;
-        used = blockOffset + used;
-        blockOffset = used + alignedSize;
-        *(int *)(blockOffset + 4) = alignedSize;
-        newUsed = alignedSize + allocUsed;
-        allocUsed = newUsed + 8;
+        record = (struct StackAllocRecord *)(blockBase + 4);
+        arenaOffset = (unsigned int)alloc->buffer;
+        usedBytes = alloc->used;
+        usedBytes = arenaOffset + usedBytes;
+        arenaOffset = usedBytes + alignedSize;
+        *(int *)(arenaOffset + 4) = alignedSize;
+        newUsed = alignedSize + alloc->used;
+        alloc->used = newUsed + 8;
     }
-    *(int *)((char *)record + 0) = 7;
-    *(int *)((char *)record + 4) = owner;
-    *(int *)((char *)record + 8) = count;
-    *(int *)((char *)record + 0x0C) = 0;
-    *(int *)((char *)record + 0x14) = 0;
-    *(unsigned char *)((char *)record + 0x10) = (unsigned char)savedInitialized;
-    memcpy((char *)record + 0x18, data, payloadBytes);
+    record->kind = 7;
+    record->index = index;
+    record->count = count;
+    record->elemType = 0;
+    record->next = 0;
+    record->status = (unsigned char)savedInitialized;
+    memcpy(record->data, data, payloadBytes);
     return record;
-#undef allocCapacity
-#undef allocUsed
-#undef allocName
-#undef allocBuffer
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
