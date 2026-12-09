@@ -1223,32 +1223,34 @@ void advanceEmitterPlayback(int playbackState, float timeNow) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling invalid_target
-extern "C" int drawEmitterParticles(int arg0) {
-    /* Flushes pending array entries by invoking a method from gParticleDrawTable based on the object type, handling wrap-around ranges. */
-    class ArrayObject {
+extern "C" int drawEmitterParticles(int emitter) {
+    /* Draw an emitter's pending particle entries through its type's draw function
+     * in gParticleDrawTable, splitting the range when the playback index at +0x90
+     * has wrapped past the fill count at +0x94 (capacity at +0x98). */
+    class ParticleEmitter {
     public:
-        virtual void apply(int entries, int count) = 0;
+        virtual void draw(int entries, int count) = 0;
     };
-    typedef void (ArrayObject::*ApplyMethod)(int, int);
-    ArrayObject *object;
-    int count;
-    int index;
-    int count2;
-    int entries;
+    typedef void (ParticleEmitter::*DrawMethod)(int, int);
+    ParticleEmitter *emitterObj;
+    int fillCount;
+    int playbackIndex;
+    int capacity;
+    int entriesPtr;
 
-    object = (ArrayObject *)arg0;
-    index = *(int *)((char *)arg0 + 0x90);
-    if (index < 0) goto done;
-    count = *(int *)((char *)arg0 + 0x94);
-    if (index < count) {
-        entries = *(int *)((char *)arg0 + 0x8c) + index * 0x28;
-        (object->*(((ApplyMethod *)gParticleDrawTable)[*(int *)arg0]))(entries, count - index);
+    emitterObj = (ParticleEmitter *)emitter;
+    playbackIndex = *(int *)((char *)emitter + 0x90);
+    if (playbackIndex < 0) goto done;
+    fillCount = *(int *)((char *)emitter + 0x94);
+    if (playbackIndex < fillCount) {
+        entriesPtr = *(int *)((char *)emitter + 0x8c) + playbackIndex * 0x28;
+        (emitterObj->*(((DrawMethod *)gParticleDrawTable)[*(int *)emitter]))(entriesPtr, fillCount - playbackIndex);
         goto done;
     }
-    count2 = *(int *)((char *)arg0 + 0x98);
-    entries = *(int *)((char *)arg0 + 0x8c) + index * 0x28;
-    (object->*(((ApplyMethod *)gParticleDrawTable)[*(int *)arg0]))(entries, count2 - index);
-    (object->*(((ApplyMethod *)gParticleDrawTable)[*(int *)arg0]))(*(int *)((char *)arg0 + 0x8c), *(int *)((char *)arg0 + 0x94));
+    capacity = *(int *)((char *)emitter + 0x98);
+    entriesPtr = *(int *)((char *)emitter + 0x8c) + playbackIndex * 0x28;
+    (emitterObj->*(((DrawMethod *)gParticleDrawTable)[*(int *)emitter]))(entriesPtr, capacity - playbackIndex);
+    (emitterObj->*(((DrawMethod *)gParticleDrawTable)[*(int *)emitter]))(*(int *)((char *)emitter + 0x8c), *(int *)((char *)emitter + 0x94));
 done:
     ;
 }
