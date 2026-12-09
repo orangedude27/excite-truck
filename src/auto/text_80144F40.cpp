@@ -480,45 +480,46 @@ extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
 extern "C" s32 localeUnXlator(void *, s32);
 extern "C" s32 formatFlagNames(void *, s32, s32, const char *);
 #pragma scheduling invalid_target
-extern "C" void dumpExtendedTextEntries(void *arg0, s32 arg1) {
-    /* Print a formatted dump of a 0x20-byte-entry list to the given output:
-       write two header lines, then for each entry emit its floats, counts, id,
-       a flag string, a value, and a resolved name, and finish with "end\r\n". */
-    struct Entry {
-        s32 unk0;
-        f32 unk4;
-        f32 unk8;
-        s32 unkC;
-        f32 unk10;
-        s32 unk14;
-        s32 unk18;
-        s32 unk1C;
+/* Dumps the level's "text" table (the extended on-screen text entries collectNamedTextEntries
+ * builds) to an output handle: two header lines, one formatted line per entry with its
+ * position, justification, color, style-flag names, scale and id, then "end\r\n". */
+extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
+    /* One 0x20-byte entry, filled by fn_801455B8 from a level element's properties. */
+    struct TextEntry {
+        s32 id;            /* +0x00 element id */
+        f32 x;             /* +0x04 screen x */
+        f32 y;             /* +0x08 screen y */
+        s32 justification; /* +0x0C */
+        f32 scale;         /* +0x10 "scale" property */
+        s32 styleFlags;    /* +0x14 style flags from "just" */
+        s32 color;         /* +0x18 "#rrggbb" color */
+        s32 nameRef;       /* +0x1C name the dump resolves below */
     };
     struct List {
-        Entry *entries;
+        TextEntry *entries;
         s32 count;
     };
-    char *base = lbl_8032CEC8;
-    List *list = (List *)arg0;
+    char *base = lbl_8032CEC8; /* format strings; +0x10 holds the style-flag name table */
+    List *list = (List *)table;
     char flagBuffer[0x40];
     char nameBuffer[0x138];
-    fn_802E3AD0(arg1, base + 0x90);
-    fn_802E3AD0(arg1, base + 0xA0);
+    fn_802E3AD0(output, base + 0x90);
+    fn_802E3AD0(output, base + 0xA0);
     s32 nameValue;
-    Entry *entry;
+    TextEntry *entry;
     s32 offset;
     s32 i;
     i = 0;
     offset = 0;
     while (i < list->count) {
-        entry = (Entry *)((u8 *)list->entries + offset);
-        nameValue = localeUnXlator(nameBuffer, entry->unk1C);
-        s32 flags = formatFlagNames(flagBuffer, 0x40, entry->unk14, base + 0x10);
-        fn_802E3AD0(arg1, base + 0xD4, entry->unk4, entry->unk8, entry->unkC, entry->unk18, flags, entry->unk10, entry->unk0, nameValue);
+        entry = (TextEntry *)((u8 *)list->entries + offset);
+        nameValue = localeUnXlator(nameBuffer, entry->nameRef);
+        s32 flags = formatFlagNames(flagBuffer, 0x40, entry->styleFlags, base + 0x10);
+        fn_802E3AD0(output, base + 0xD4, entry->x, entry->y, entry->justification, entry->color, flags, entry->scale, entry->id, nameValue);
         offset += 0x20;
         i++;
     }
-    fn_802E3AD0(arg1, lbl_80559E14);
+    fn_802E3AD0(output, lbl_80559E14); /* "end\r\n" */
 }
 #pragma scheduling on
 /* Dump each 0x28-byte entry of a table to arg1 using format strings in lbl_8032CEC8. */
