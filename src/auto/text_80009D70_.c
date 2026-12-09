@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_8000A7A8(void);
-extern void fn_8000A6D8(void) DECOMP_DONT_INLINE;
+extern void checkWeatherMatch(void) DECOMP_DONT_INLINE;
 extern void fn_8000A808(void);
 extern void fn_80128668(void*);
 extern void fn_80009DC8(void*);
@@ -279,7 +279,7 @@ extern "C" int lbl_80558A28;
 extern "C" int lbl_80558A30;
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8000A6D8(void) {
+extern "C" void checkWeatherMatch(void) {
     /* Warns if the active weather differs from the weather specified in weather.val. */
     class ManagerView {
     public:
@@ -340,9 +340,9 @@ void fn_8000AAE4(void* arg0) {
 }
 #pragma pop
 void fn_8000AB44(void) {
-    /* Tail-call thunk: run the track's weather consistency check (fn_8000A6D8),
+    /* Tail-call thunk: run the track's weather consistency check (checkWeatherMatch),
      * which warns when the active weather differs from the one in weather.val. */
-    fn_8000A6D8();
+    checkWeatherMatch();
 }
 
 #pragma push
