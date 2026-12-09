@@ -701,8 +701,8 @@ extern "C" s32 collectMistChildItems(void) {
     s32 listIndex;
     s32 childIndex;
     Item *childItem;
-    s32 entry;
-    s32 entryCount;
+    s32 mistItem;
+    s32 itemCount;
 
     lbl_8055F890 = 0;
     if (fn_800167F4() > 1) {
@@ -715,13 +715,13 @@ extern "C" s32 collectMistChildItems(void) {
         while (listItem->child(childIndex) != 0) {
             childItem = (Item *)listItem->child(childIndex);
             if (strncmp(childItem->name(), &lbl_8055CBF0, 4) == 0) {
-                entry = operatorNew(0x40, &lbl_8055CBF0);
-                if (entry != 0) {
-                    entry = initMistItemFromObject(entry, childItem);
+                mistItem = operatorNew(0x40, &lbl_8055CBF0);
+                if (mistItem != 0) {
+                    mistItem = initMistItemFromObject(mistItem, childItem);
                 }
-                entryCount = lbl_8055F890;
-                handleTable[entryCount] = entry;
-                lbl_8055F890 = entryCount + 1;
+                itemCount = lbl_8055F890;
+                handleTable[itemCount] = mistItem;
+                lbl_8055F890 = itemCount + 1;
             }
             childIndex++;
         }
