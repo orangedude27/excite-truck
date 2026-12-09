@@ -523,7 +523,7 @@ extern "C" void fn_80016D14(void **arg0) {
 }
 #pragma cplusplus reset
 extern __Locale __current_locale;
-extern char lbl_802FCF04[];
+extern char rgbColorFormat[];
 __declspec(section ".sdata") extern char hexColorFormat[];
 extern int sscanf(const char *, const char *, ...);
 #pragma push
@@ -544,7 +544,7 @@ int parseColorString(const char *arg0) {
         }
     }
     if ((signed char)first >= '0' && (signed char)first <= '9' &&
-        sscanf(arg0, lbl_802FCF04, &red, &green, &blue) == 3) {
+        sscanf(arg0, rgbColorFormat, &red, &green, &blue) == 3) {
         result = (blue & 255) | ((green & 255) << 8) | ((red & 255) << 16) | 0xFF000000;
     }
 done:
