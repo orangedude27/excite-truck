@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sSelectedLeague;         /* index of the selected AI league, or -1 for none */
-extern void *lbl_8042F788[4];      /* per-league data blocks (Dirt, Modified, Truck, Cup) */
+extern void *sLeagueTable[4];      /* per-league data blocks (Dirt, Modified, Truck, Cup) */
 extern int lbl_8042F798[4];        /* context -> league map, 4 means "not assigned" */
 extern unsigned char lbl_8055E0E0; /* set once the league tables have been built */
 extern int lbl_80559C04;           /* "Cup" */
@@ -54,7 +54,7 @@ int getCurrentLeagueData(void) {
     if ((int)sSelectedLeague == -1) {
         Abend_Panic(lbl_8032BEE4);
     }
-    return (int)lbl_8042F788[(int)sSelectedLeague];
+    return (int)sLeagueTable[(int)sSelectedLeague];
 }
 #pragma pop
 #pragma inline_depth(0)
@@ -119,7 +119,7 @@ void fn_80137B20(void) {
         float carLength;  // at 0x04  "car_len" of the same entry
         char name[0x20];  // at 0x08  league name, also its "<name>.val" file
     } League;
-    League **slot = (League **)lbl_8042F788;
+    League **slot = (League **)sLeagueTable;
     int league = 0;
     lbl_8055E0E0 = 1;
     sSelectedLeague = (void *)-1;  // no league selected
@@ -143,7 +143,7 @@ void fn_80137B20(void) {
 }
 void fn_80137BE4(void) {
     // Free and clear a fixed table of four heap-allocated pointers, then mark it uninitialized.
-    void **slot = lbl_8042F788;
+    void **slot = sLeagueTable;
     int index = 0;
 
     do {
@@ -164,11 +164,11 @@ void* fn_80137C4C(void) {
 
 void* fn_80137C54(int league) {
     // Return the AI league data for 'league' (0 Dirt, 1 Modified, 2 Truck, 3 Cup)
-    // from the table at lbl_8042F788; -1 substitutes the current one (sSelectedLeague).
+    // from the table at sLeagueTable; -1 substitutes the current one (sSelectedLeague).
     if (league == -1) {
         league = (int)sSelectedLeague;
     }
-    return lbl_8042F788[league];
+    return sLeagueTable[league];
 }
 
 /* RealName: getBaseEntryCount. Forwards to fn_800167F4 (the base-table entry count, lbl_8055D554), whose return value passes through this tail call; callers use it as the player/record count. */
