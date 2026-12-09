@@ -47,7 +47,7 @@ extern int numWaterPools;
 extern int waterPools[];
 extern int waterModelHandle;
 extern void fn_8028E398(void);
-extern void fn_802C6CF8(void);
+extern void MRModel_ReleaseModel(void);
 extern void releaseTextureRef(int);
 extern void freeNewArrayBlock(int);
 extern void fn_80128668(void *);
@@ -295,7 +295,7 @@ void fn_8029C650(void) {
     /* Release the current model's handle; -1 means no model is loaded. */
     int modelHandle = waterModelHandle;
     if (modelHandle == -1) return;
-    ((void (*)(int))fn_802C6CF8)(modelHandle);
+    ((void (*)(int))MRModel_ReleaseModel)(modelHandle);
 }
 
 #pragma push

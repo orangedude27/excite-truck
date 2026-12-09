@@ -111,12 +111,12 @@ extern f32 gFloatZero;
 extern f32 gFloatOne;
 extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 extern UnkF22C *lbl_8055D4B0;
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 /* Handle of the UI arrow model ("hlparrow.mod") fn_8000F188 loads at startup and
  * fn_8000F1B4 unloads again. */
 extern s32 lbl_80558A94;
 /* mrModelLoad: load a MODL resource by path (variant/flags select within it) and
- * create its instance; returns the handle mrModelUnload (fn_802C6CF8) releases. */
+ * create its instance; returns the handle mrModelUnload (MRModel_ReleaseModel) releases. */
 extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern void fn_80234470(void);
   extern s32 bigTextFontHandle;
@@ -162,9 +162,9 @@ void fn_8000F188(const char *modelPath) {
 }
 
 void fn_8000F1B4(void) {
-    // Unload the model held in lbl_80558A94 (via mrModelUnload/fn_802C6CF8)
+    // Unload the model held in lbl_80558A94 (via mrModelUnload/MRModel_ReleaseModel)
     // and reset its handle to MODEL_INVALID (-1).
-    fn_802C6CF8(lbl_80558A94);
+    MRModel_ReleaseModel(lbl_80558A94);
     lbl_80558A94 = -1;
 }
 

@@ -497,7 +497,7 @@ extern s32 gDebugModelHandle;
 extern s32 createSaveObject(char *);
 extern s32 fn_8026E214(void *, void *);
 extern void deleteThreads__6SystemFv(void *);
-extern s32 fn_802C6CF8(void);
+extern s32 MRModel_ReleaseModel(void);
 extern char lbl_804BFA70[];
 #pragma push
 #pragma processor 750
@@ -2186,7 +2186,7 @@ void fn_802B87A0(void) {
     ((s32 (*)(void *))fn_8026E214)((void *)lbl_8055FA00);
     deleteThreads__6SystemFv((void *)&gDebugHandler);
     if (gDebugModelHandle != -1) {
-        ((void (*)(s32))fn_802C6CF8)(gDebugModelHandle);
+        ((void (*)(s32))MRModel_ReleaseModel)(gDebugModelHandle);
         gDebugModelHandle = -1;
     }
     *(s32 *)((u8 *)&lbl_804BFA70 + 4) = 0;

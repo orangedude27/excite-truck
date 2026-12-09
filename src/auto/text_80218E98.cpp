@@ -10424,7 +10424,7 @@ extern "C" void *fn_80229F78(void *self, s32 deletingFlag) {
 
 extern "C" void *lbl_8033E878[];
 extern "C" void *lbl_8033DCF8[];
-extern "C" void fn_802C6CF8(s32);
+extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void fn_80229FF0(void *widget) {
     /* Enable a UI widget (flag +0x244) and run its virtual vf17() update. */
     *(u8 *)((u8 *)widget + 0x244) = 1;
@@ -10512,7 +10512,7 @@ extern "C" void *fn_8022A124(void *self, s32 deletingFlag) {
         f32 spinSpeed;  /* +0x3C */
     };
     #define ModelView_vtable       lbl_8033DCF8
-    #define mrModelReleaseInstance fn_802C6CF8
+    #define mrModelReleaseInstance MRModel_ReleaseModel
 
     s32 modelId;
 
@@ -10536,7 +10536,7 @@ extern "C" void *fn_8022A124(void *self, s32 deletingFlag) {
 extern "C" s32 fn_8012C33C(void *);
 extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
 extern "C" void fn_8022A19C(void *arg0, void *arg1) {
-#define MrModel_ReleaseHandle fn_802C6CF8
+#define MrModel_ReleaseHandle MRModel_ReleaseModel
 #define MrModel_LoadHandle mrModelCreateFromPath
 #define Resource_Exists fn_8012C33C
     /* Reload the model-view's mrModel handle from a resource path when the resource exists. */

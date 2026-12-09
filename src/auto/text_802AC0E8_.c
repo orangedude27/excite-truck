@@ -574,7 +574,7 @@ extern int fn_802AC4A8(const char *, int);
 extern void fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
 extern void releaseFontBlock(void *);
-extern void fn_802C6CF8(void *);
+extern void MRModel_ReleaseModel(void *);
 /* No-op element constructor: the array builder constructNewArray calls it once per
  * 0x38-byte LSeg record while building an animation group's segment array. */
 void fn_802AD308(void) {}
@@ -605,7 +605,7 @@ void fn_802AD308(void) {}
             if ((*(struct Record **)((char *)arg0 + 0x20))[i].type == 1) {
                 releaseFontBlock((*(struct Record **)((char *)arg0 + 0x20))[i].ptr);
             } else if ((*(struct Record **)((char *)arg0 + 0x20))[i].type == 2) {
-                fn_802C6CF8((*(struct Record **)((char *)arg0 + 0x20))[i].ptr);
+                MRModel_ReleaseModel((*(struct Record **)((char *)arg0 + 0x20))[i].ptr);
             }
         }
 

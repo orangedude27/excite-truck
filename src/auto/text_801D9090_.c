@@ -238,7 +238,7 @@ extern void *lbl_8055E96C;
 extern void *lbl_8055E964;
 extern int lbl_8055E960;
 extern float lbl_80562B28;
-extern int fn_802C6CF8(int);
+extern int MRModel_ReleaseModel(int);
 extern int fn_801D985C(int *);
 extern int fn_801D9948(int *);
 extern void fn_801D9120(float *, float *, int, float);
@@ -508,7 +508,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
 /* Tears down the terrain morph ("wl model") system: releases the wlmap model,
  * then frees the morph-group list and the oml model-set list. */
 void fn_801D9828(void) {
-    fn_802C6CF8(wlMapModel);
+    MRModel_ReleaseModel(wlMapModel);
     fn_801D985C((int *)&morphGroupList);
     fn_801D9948((int *)&omlList);
 }
@@ -557,7 +557,7 @@ int fn_801D9948(int *listHead) {
     register int byteOffset;
     register struct OmlModelSet *modelSet = (struct OmlModelSet *)*head;
     register int zero = 0;
-    /* For each oml model set: release every variant's mrmodel handle (fn_802C6CF8),
+    /* For each oml model set: release every variant's mrmodel handle (MRModel_ReleaseModel),
        zero the set's group/model bookkeeping, free the node (fn_80128668), then empty the list. */
     while (modelSet != 0) {
         register struct OmlModelSet *nextSet = modelSet->next;
@@ -565,7 +565,7 @@ int fn_801D9948(int *listHead) {
             index = 0;
             byteOffset = 0;
             while (index < modelSet->modelCount) {
-                fn_802C6CF8(*(int *)((char *)modelSet->models + byteOffset));
+                MRModel_ReleaseModel(*(int *)((char *)modelSet->models + byteOffset));
                 byteOffset += 4;
                 index += 1;
             }

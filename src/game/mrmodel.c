@@ -1294,7 +1294,7 @@ void fn_802C6C38(int modelId) {
     }
 }
 /* Release a loaded model instance: if the handle is MODEL_INVALID (-1), log a warning; otherwise fetch its group list, drop the instance reference, then release the group-list resource. */
-void fn_802C6CF8(int modelHandle) {
+void MRModel_ReleaseModel(int modelHandle) {
     int groupList;
     if (modelHandle == -1) {
         ((int (*)(const char *, ...))Abend_Log)(lbl_8034B34C);

@@ -12,7 +12,7 @@ void fn_801E6CC4(void) {
 
 extern void fn_801E6924(s32);
 extern void fn_801E598C(s32);
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 extern void fn_80128668(s32);
 extern void fn_8012ED20(s32);
 extern s32 fn_8012EC90(s32);
@@ -195,7 +195,7 @@ void fn_801E6B98(void* object) {
         ((void (*)(s32))fn_801E6924)(stream);
     }
     fn_801E598C((s32)player->res);
-    fn_802C6CF8(player->handle);
+    MRModel_ReleaseModel(player->handle);
     fn_80128668((s32)object);
 }
 

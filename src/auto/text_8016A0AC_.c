@@ -21,7 +21,7 @@ public:
 #pragma cplusplus off
 
 extern void fn_80128668(void*);
-extern void fn_802C6CF8(void*);
+extern void MRModel_ReleaseModel(void*);
 typedef struct {
     char* unk_0x0;
     s32 unk_0x4;
@@ -495,7 +495,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
     while (lbl_804302F0.count + 1 <= lbl_804302F0.limit && var24 < 0x64) {
         entry = &lbl_804302F0.data[((volatile Ctr804302F0 *)&lbl_804302F0)->count++];
         if (entry->flag != 0) {
-            fn_802C6CF8((void*)entry->handle);
+            MRModel_ReleaseModel((void*)entry->handle);
             entry->flag = 0;
         }
         if (lbl_8055E364 != 0) {
@@ -542,7 +542,7 @@ void fn_8016AC18(u8* entry) { *entry = 0; }
 void* fn_8016AC24(void* self, s32 shouldDelete) {
     if (self != 0) {
         if (*(u8*)self != 0) {
-            fn_802C6CF8(*(void**)((u8*)self + 0x20));
+            MRModel_ReleaseModel(*(void**)((u8*)self + 0x20));
             *(u8*)self = 0;
         }
         if (shouldDelete > 0) fn_80128668(self);
@@ -797,7 +797,7 @@ void fn_8016B634(s32 arg0) {
     while (count < lbl_804302F0.count) {
         entry = (void*)((u8*)lbl_804302F0.data + offset);
         if (*(u8*)entry != 0) {
-            fn_802C6CF8(*(void**)((u8*)entry + 0x20));
+            MRModel_ReleaseModel(*(void**)((u8*)entry + 0x20));
             *(u8*)entry = 0;
         }
         offset += 0x28;

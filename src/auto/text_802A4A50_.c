@@ -84,7 +84,7 @@ extern s32 lbl_8055F890;
 void scatterWeatherParticles(s32);
 extern s32 lbl_8055F894, lbl_8055F898, lbl_8055F89C;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
-s32 fn_802C6CF8(void);
+s32 MRModel_ReleaseModel(void);
 s32 releaseTextureRef(s32);
 extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
@@ -220,7 +220,7 @@ void fn_802A4B90(void) {
     /* Release tracked resources/handles and reset their globals to inactive sentinels. */
     s32 resource;
     resource = lbl_8055F898;
-    if (resource != -1) { ((s32 (*)(s32))fn_802C6CF8)(resource); lbl_8055F898 = -1; }
+    if (resource != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(resource); lbl_8055F898 = -1; }
     releaseTextureRef(lbl_8055F89C);
     fn_802A597C();
     resource = lbl_8055F894;

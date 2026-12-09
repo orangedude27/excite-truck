@@ -57,7 +57,7 @@ extern unsigned char lbl_8055CF71;
 extern int getCurrentPlayerIndex(void);
 extern void fn_802BF160(void);
 extern int setViewRangeEnabled(int);
-extern void fn_802C6CF8();
+extern void MRModel_ReleaseModel();
 extern void *s_splashEffectTable[];
 extern unsigned char lbl_8055CF70;
 extern int lbl_8055FADC;
@@ -360,7 +360,7 @@ extern "C" void fn_802BF40C(void) {
     handle = lbl_8055CF6C;
     lbl_8055FADC = 0;
     if (handle != -1) {
-        fn_802C6CF8(handle);
+        MRModel_ReleaseModel(handle);
         lbl_8055CF6C = -1;
     }
 }
@@ -737,12 +737,12 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
         }
         handle = *(int *)((char *)object + 0xC); /* "worldmodel.mod" instance */
         if (handle != -1) {
-            fn_802C6CF8(handle);
+            MRModel_ReleaseModel(handle);
             *(int *)((char *)object + 0xC) = -1;
         }
         handle = *(int *)((char *)object + 0x10); /* "wenv_mod.mod" instance */
         if (handle != -1) {
-            fn_802C6CF8(handle);
+            MRModel_ReleaseModel(handle);
             *(int *)((char *)object + 0x10) = -1;
         }
         if (*(int *)((char *)object + 4) != 0) {

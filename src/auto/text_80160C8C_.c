@@ -2789,7 +2789,7 @@ int fn_801643C8(void *self) {
      * the texture (+0xD0) and model (+0xA0) handles. */
     extern void fn_80128658(int);
     extern void releaseTextureRef(int);
-    extern void fn_802C6CF8(int);
+    extern void MRModel_ReleaseModel(int);
 #pragma cplusplus on
     struct DeletableObject {
         virtual void destroy(int);
@@ -2815,7 +2815,7 @@ int fn_801643C8(void *self) {
         ((struct DeletableObject *)obj)->destroy(1);
     }
     releaseTextureRef(*((int *)((char *)self + 0xD0)));
-    fn_802C6CF8(*((int *)((char *)self + 0xA0)));
+    MRModel_ReleaseModel(*((int *)((char *)self + 0xA0)));
 }
 /* True while the fade/elapsed value at +0x8C is below the halfway point (lbl_8056185C = 0.5). */
 int fn_80164468(void *object) {

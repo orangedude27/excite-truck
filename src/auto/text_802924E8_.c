@@ -649,7 +649,7 @@ extern char lbl_80349250[];
 extern void* fn_802935A0(void*);
 extern float lbl_805644D4;
 extern char lbl_80349224[];
-extern int fn_802C6CF8(int);
+extern int MRModel_ReleaseModel(int);
 extern u8 lbl_80349294[];
 void *__dt__Q34nw4r2ef6EffectFv_802930BC(void *this, int shouldDelete) {
     /* Destructor for nw4r::ef::Effect: restore vtable, release owned resources, and optionally delete. */
@@ -797,7 +797,7 @@ void fn_80293530(void* arg0) {
     u8 *entry = (u8*)arg0;
     s32 index = 0;
     while (index < *(s32*)((u8*)arg0 + 0x28)) {
-        fn_802C6CF8(*(s32*)(entry + 8));
+        MRModel_ReleaseModel(*(s32*)(entry + 8));
         *(s32*)(entry + 8) = -1;
         entry += 4;
         index++;
@@ -1266,7 +1266,7 @@ void fn_80293EB0(void* arg0) {
     u8 *cursor = (u8*)arg0;
     s32 i = 0;
     while (i < *(s32*)((u8*)arg0 + 0x28)) {
-        fn_802C6CF8(*(s32*)(cursor + 8));
+        MRModel_ReleaseModel(*(s32*)(cursor + 8));
         *(s32*)(cursor + 8) = -1;
         cursor += 4;
         i++;
@@ -1644,7 +1644,7 @@ padding:
 /* Releases every loaded model handle in the object's model table, setting each
  * slot back to -1. */
 void fn_80294710(void *object) {
-#define ModelTable_releaseHandle fn_802C6CF8
+#define ModelTable_releaseHandle MRModel_ReleaseModel
     u8 *cursor = (u8 *)object;
     s32 index = 0;
 

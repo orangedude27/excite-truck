@@ -363,7 +363,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
 extern int fn_801E323C(int);
 extern int fn_801C1C7C(int);
 extern int fn_801E598C(int);
-extern int fn_802C6CF8(int);
+extern int MRModel_ReleaseModel(int);
 extern int fn_80128668(void *);
 /* Destroys/releases the resources owned by an object and then frees the object itself. */
 void fn_8020095C(int *object) {
@@ -374,7 +374,7 @@ void fn_8020095C(int *object) {
         fn_801E323C(object[10]);
         fn_801C1C7C(object[0]);
         fn_801E598C(object[3]);
-        fn_802C6CF8(object[2]);
+        MRModel_ReleaseModel(object[2]);
         fn_80128668(object);
     }
 }

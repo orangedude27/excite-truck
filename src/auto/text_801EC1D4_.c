@@ -38,7 +38,7 @@ void *getSceneState(void);
 void refreshVehicleEffectState(void *, long);
 long fn_80179CB0(void);
 void fn_801EECAC(long, long);
-void fn_802C6CF8(long);
+void MRModel_ReleaseModel(long);
 
 #pragma push
 #pragma scheduling invalid_target
@@ -456,17 +456,17 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
         cursor = renderObject;
         for (index = 0; index < *(int *)((char *)renderObject + 0x148); index++) {
             *(int *)(cursor + 0x84) = -1;
-            fn_802C6CF8(*(long *)(cursor + 0x44));
+            MRModel_ReleaseModel(*(long *)(cursor + 0x44));
             cursor += 4;
         }
 
         cursor = renderObject;
         for (index = 0; index < *(int *)((char *)renderObject + 0x480); index++) {
-            fn_802C6CF8(*(long *)(cursor + 0x400));
+            MRModel_ReleaseModel(*(long *)(cursor + 0x400));
             cursor += 8;
         }
 
-        fn_802C6CF8(*(long *)((char *)renderObject + 0x178));
+        MRModel_ReleaseModel(*(long *)((char *)renderObject + 0x178));
         ((void (*)(long))fn_801E323C)(*(long *)((char *)renderObject + 0x17C));
         ((void (*)(long))fn_801E323C)(*(long *)((char *)renderObject + 0x180));
         fn_8020095C(*(long *)((char *)renderObject + 0x184));
@@ -1530,13 +1530,13 @@ extern char lbl_8055B080;
 void refreshVehicleEffectState(void *, long);
 long fn_80179CB0(void);
 void fn_801EECAC(long, long);
-void fn_802C6CF8(long);
+void MRModel_ReleaseModel(long);
 /* Release the model handle stored at offset 0x488 of the given object. */
 void fn_801EEC68(void *object) {
     long modelHandle;
     modelHandle = *(long *)((char *)object + 0x488);
     if (modelHandle != -1) {
-        fn_802C6CF8(modelHandle);
+        MRModel_ReleaseModel(modelHandle);
         *(long *)((char *)object + 0x488) = -1;
     }
 }

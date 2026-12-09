@@ -1959,7 +1959,7 @@ extern "C" void fn_801F9F08(void) {
     fn_801FA138((void **)&lbl_8055EC6C);
 }
 
-extern "C" void fn_802C6CF8(s32);
+extern "C" void MRModel_ReleaseModel(s32);
 void EventUnInstallHandler(void *);
 void fn_80204020(void);
 void fn_80128668(void);
@@ -1986,7 +1986,7 @@ extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **head) {
     while (node != 0) {
         next = *(void **)((char *)node + 0x44);
         if (node != 0) {
-            fn_802C6CF8(*(s32 *)node);
+            MRModel_ReleaseModel(*(s32 *)node);
             ((void (*)(void *))fn_80128668)(node);
         }
         node = next;
@@ -3418,7 +3418,7 @@ extern "C" void fn_801FC670(void) {
 
 extern u8 lbl_8033B588[];
 extern s32 lbl_8055EC48;
-void fn_802C6CF8(s32);
+void MRModel_ReleaseModel(s32);
 void *__dt__Q28PSSystem7SeqHeapFv_801EACF8(void *, s32);
 void fn_80128668(void *);
 #pragma small_data off
@@ -3433,7 +3433,7 @@ extern "C" void *fn_801FC674(void *arg0, s32 shouldDelete) {
             if (next == arg0) { *link = *(void **)((u8 *)arg0 + 0x54); break; }
             link = (void **)((u8 *)next + 0x54);
         }
-        if ((u32)arg0 + 0x44 != 0 && ((s32 *)arg0)[17] != -1) fn_802C6CF8(((s32 *)arg0)[17]);
+        if ((u32)arg0 + 0x44 != 0 && ((s32 *)arg0)[17] != -1) MRModel_ReleaseModel(((s32 *)arg0)[17]);
         __dt__Q28PSSystem7SeqHeapFv_801EACF8(arg0, 0);
         if (shouldDelete > 0) fn_80128668(arg0);
     }

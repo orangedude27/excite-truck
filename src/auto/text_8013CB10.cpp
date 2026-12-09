@@ -1465,7 +1465,7 @@ extern "C" void *fn_8013E6E4(void *self) {
     return self;
 }
 #pragma pop
-extern "C" void fn_802C6CF8(s32);
+extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void releaseTextureRef(s32);
 extern "C" void freeArrayWithCallback(s32, void *);
 extern "C" void *fn_8013E33C(void *, s32);
@@ -1491,7 +1491,7 @@ extern "C" s32 lbl_8055E1C0;
         child=*(VObj **)(self+0x254);
         *(void **)self=lbl_8032CAF0;  /* destroy from this class down */
         if (child != 0) { if (child != 0) child->destroy(1); }
-        fn_802C6CF8(*(s32 *)(self+0xB4));  /* release the stream/handle at +0xB4 */
+        MRModel_ReleaseModel(*(s32 *)(self+0xB4));  /* release the stream/handle at +0xB4 */
         i=0; offset=0;
         while (i<*(s32 *)(self+0xC)) {  /* every object loaded into the +8 array */
             obj=*(VObj **)(*(u8 **)(self+8)+offset);

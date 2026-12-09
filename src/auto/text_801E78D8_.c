@@ -58,7 +58,7 @@ extern float lbl_80562DDC, lbl_80562DE0;
 extern float lbl_802F99F8[4];
 struct FourLongs { long w0, w1, w2, w3; };
 extern long sCourseModelHandle;
-extern void fn_802C6CF8(long);
+extern void MRModel_ReleaseModel(long);
 extern void PumpSystemTasks(void);
 extern void fn_801E8D48(void);
 extern void fn_801E8DD4(void);
@@ -1621,7 +1621,7 @@ if (!done) goto __repair_rows;
 void fn_801E9BE4(void) {
     /* Release the current model, if one is loaded, then clear its handle. */
     long modelHandle = sCourseModelHandle;
-    if (modelHandle != -1) fn_802C6CF8(modelHandle);
+    if (modelHandle != -1) MRModel_ReleaseModel(modelHandle);
     sCourseModelHandle = -1;
 }
 

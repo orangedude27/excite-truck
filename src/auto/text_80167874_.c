@@ -531,10 +531,10 @@ void fn_80167EE0(s32 *record) {
 }
 
 extern void __array_delete(void *, void *, s32, s32);
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 #pragma cplusplus on
 void __array_delete(void *, void *, s32, s32);
-void fn_802C6CF8(s32);
+void MRModel_ReleaseModel(s32);
 extern "C" void teardownPickupManager(void) {
     /* Tear down the pickup manager (lbl_8055E354, the block fn_801679F0 made):
      * forget every placed pickup, reset the placed count of the five pickup
@@ -562,7 +562,7 @@ extern "C" void teardownPickupManager(void) {
         index = 0;
         for (; index < 5; index++, typeInfo++) {
             if (typeInfo->modelHandle != -1) {
-                fn_802C6CF8(typeInfo->modelHandle);
+                MRModel_ReleaseModel(typeInfo->modelHandle);
                 typeInfo->modelHandle = -1;
             }
         }

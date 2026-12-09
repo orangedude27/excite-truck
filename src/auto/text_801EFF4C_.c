@@ -721,7 +721,7 @@ int fn_801F0AA0(void)
   return (int) p;
 }
 int freeNewArrayBlock(int);
-void fn_802C6CF8(int);
+void MRModel_ReleaseModel(int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -733,15 +733,15 @@ int freeWheelMods(int unused) {
         for (j = 0; j < ((WheelModRecord *)wheelModTable)[i].mod.lodCount; j++) {
             for (k = 0; k < WHEELMOD_SIDES; k++) {
                 if (lod[j].slowRemap[k] != -1) {
-                    fn_802C6CF8(lod[j].slowRemap[k]);
+                    MRModel_ReleaseModel(lod[j].slowRemap[k]);
                 }
                 if (lod[j].fastRemap[k] != -1) {
-                    fn_802C6CF8(lod[j].fastRemap[k]);
+                    MRModel_ReleaseModel(lod[j].fastRemap[k]);
                 }
             }
         }
         for (l = 0; l < ((WheelModRecord *)wheelModTable)[i].shadowLods.count; l++) {
-            fn_802C6CF8(((WheelModRecord *)wheelModTable)[i].shadowLods.lods[l].model);
+            MRModel_ReleaseModel(((WheelModRecord *)wheelModTable)[i].shadowLods.lods[l].model);
         }
     }
     freeNewArrayBlock(wheelModTable);

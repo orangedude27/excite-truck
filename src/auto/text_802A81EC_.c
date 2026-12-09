@@ -145,7 +145,7 @@ extern "C" void fn_802A81F0(void) {
 #pragma pop
 
 extern void fn_80128668(void *);
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -175,7 +175,7 @@ extern void fn_802C6CF8(s32);
             handleIndex = 0;
             handleByteOffset = 0;
             while (handleIndex < group->modelHandleCount) {
-                fn_802C6CF8(*(s32 *)((u32)group->modelHandles + handleByteOffset));
+                MRModel_ReleaseModel(*(s32 *)((u32)group->modelHandles + handleByteOffset));
                 handleByteOffset += 4;
                 handleIndex++;
             }

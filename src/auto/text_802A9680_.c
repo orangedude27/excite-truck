@@ -15,7 +15,7 @@ extern const float lbl_805649CC, lbl_805649D0, lbl_805649D4;
 extern const float lbl_805649D8, lbl_805649DC;
 extern const double lbl_805649E0;
 #pragma scheduling invalid_target
-extern void fn_802C6CF8(int);
+extern void MRModel_ReleaseModel(int);
 extern void fn_80128668(void*);
 #pragma scheduling invalid_target
 void* fn_802A9680(void* arg0, s32 arg1) {
@@ -24,7 +24,7 @@ void* fn_802A9680(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 handle = *(s32 *)((u8 *)arg0 + 4);
         if (handle != -1) {
-            fn_802C6CF8(handle);
+            MRModel_ReleaseModel(handle);
             *(s32 *)((u8 *)arg0 + 4) = -1;
         }
         if (arg1 > 0) {

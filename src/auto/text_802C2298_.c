@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_804C109C[];
-extern void fn_802C6CF8(void *);
+extern void MRModel_ReleaseModel(void *);
 extern char lbl_8034AFE8[];
 extern char lbl_8055CFD0;
 extern char lbl_8055CFD8;
@@ -96,7 +96,7 @@ void fn_802C2410(void) {
 
     int i = 0;
     while (i < boatModels->count) {
-        fn_802C6CF8((void *)boatModels->models[i].modelId);
+        MRModel_ReleaseModel((void *)boatModels->models[i].modelId);
         i++;
     }
     boatModels->count = 0;

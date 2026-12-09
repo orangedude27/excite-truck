@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_801E323C(void*);
-extern void fn_802C6CF8(void*);
+extern void MRModel_ReleaseModel(void*);
 extern void fn_80128668(void*);
 extern void *operatorNew(int, const char *);
 extern void *mrModelCreateFromPath(void *, int, int);
@@ -72,15 +72,15 @@ int *destroyXrayContext(int *contextPtr, int freeContext) {
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[4]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[5]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[7]);
-        fn_802C6CF8((void *)((int *)(*(volatile int *)contextPtr))[1]);
+        MRModel_ReleaseModel((void *)((int *)(*(volatile int *)contextPtr))[1]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[11]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[12]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[15]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[13]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[14]);
         fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[16]);
-        fn_802C6CF8((void *)((int *)(*(volatile int *)contextPtr))[10]);
-        fn_802C6CF8((void *)((int *)(*(volatile int *)contextPtr))[0]);
+        MRModel_ReleaseModel((void *)((int *)(*(volatile int *)contextPtr))[10]);
+        MRModel_ReleaseModel((void *)((int *)(*(volatile int *)contextPtr))[0]);
         fn_80128668((void *)*(volatile int *)contextPtr);
         *contextPtr = 0;
         if (freeContext > 0) fn_80128668(contextPtr);

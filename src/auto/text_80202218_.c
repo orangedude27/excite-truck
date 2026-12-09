@@ -38,7 +38,7 @@ extern int DrawModelInstance(int);
 extern void submitModelBatch(void);
 extern float lbl_805630A0;
 extern unsigned char sRequestedPosition[];
-extern void fn_802C6CF8(int);
+extern void MRModel_ReleaseModel(int);
 
 /* Model transform handed to fn_802C70AC: a 3x3 basis stored as three column
  * Vecs, followed by the translation. */
@@ -83,11 +83,11 @@ int fn_80202248(int modelPath) {
 
 #pragma push
 #pragma dont_inline on
-/* If the handle at *handle is valid (not -1), release it via fn_802C6CF8 and reset to -1. */
+/* If the handle at *handle is valid (not -1), release it via MRModel_ReleaseModel and reset to -1. */
 void fn_802022A0(int *handle) {
     int handleValue = *handle;
     if (handleValue != -1) {
-        fn_802C6CF8(handleValue);
+        MRModel_ReleaseModel(handleValue);
         *handle = -1;
     }
 }

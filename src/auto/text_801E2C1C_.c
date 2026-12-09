@@ -301,7 +301,7 @@ s32 fn_801E320C(s32 name, s32 outValue) {
 void fn_801E323C(s32 *handle) {
     s32 resource = *handle;
     if (resource != -1) {
-        fn_802C6CF8(resource);
+        MRModel_ReleaseModel(resource);
     }
     fn_8012A364((s32)lbl_8055EA50, handle);
 }

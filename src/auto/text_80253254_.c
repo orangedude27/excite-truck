@@ -401,7 +401,7 @@ copy_done:
     *(signed char *)arg0 = 1;
 }
 #pragma pop
-extern "C" void fn_802C6CF8(s32);
+extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void fn_801F0000(s32);
 extern "C" void fn_80253C48(void *);
 extern "C" void fn_802532BC(void *);
@@ -410,8 +410,8 @@ extern "C" void fn_802532BC(void *);
 extern "C" void fn_80253824(void *object) {
     if (*(u8 *)object != 0) {
         *(u8 *)object = 0;
-        fn_802C6CF8(*(s32 *)((u8 *)object + 0x10));
-        fn_802C6CF8(*(s32 *)((u8 *)object + 0x14));
+        MRModel_ReleaseModel(*(s32 *)((u8 *)object + 0x10));
+        MRModel_ReleaseModel(*(s32 *)((u8 *)object + 0x14));
         fn_801F0000(*(s32 *)((u8 *)object + 0x18));
         fn_801F0000(*(s32 *)((u8 *)object + 0x1C));
         fn_80253C48(object);
@@ -523,7 +523,7 @@ void fn_80253C48(void *arg0) {
     s32 resourceHandle = *(s32 *)((u8 *)arg0 + 0x28);
 
     if (resourceHandle != -1) {
-        fn_802C6CF8(resourceHandle);
+        MRModel_ReleaseModel(resourceHandle);
         *(s32 *)((u8 *)arg0 + 0x28) = -1;
     }
     if (*(s32 *)((u8 *)arg0 + 0x3FC) != 0) {
@@ -1741,7 +1741,7 @@ scan58_test:
     if (sCurrentUiView)
         fn_80252C78();
     if (*(s32 *)((char *)arg0 + 0xE4) != -1) {
-        fn_802C6CF8(*(s32 *)((char *)arg0 + 0xE4));
+        MRModel_ReleaseModel(*(s32 *)((char *)arg0 + 0xE4));
         *(s32 *)((char *)arg0 + 0xE4) = -1;
     }
     *(u8 *)((char *)arg0 + 0x78) = 0;

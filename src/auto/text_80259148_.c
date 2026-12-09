@@ -32,7 +32,7 @@ static inline int IsLowAndFlagged_(void *obj) {
 extern void *fn_80258354(void);
 extern int lbl_80344DE0[];
 extern void *lbl_8055F394;
-extern int fn_802C6CF8(int);
+extern int MRModel_ReleaseModel(int);
 extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
 extern int lbl_80345158;
@@ -318,7 +318,7 @@ extern "C" int fn_80259224(void **arg0) {
 
     *(char **)(dialog) = (char *)&lbl_80345158;
     if (*(int *)(((char *)frame + 0x110 - 8)) != -1) {
-        fn_802C6CF8(*(int *)(((char *)frame + 0x110 - 8)));
+        MRModel_ReleaseModel(*(int *)(((char *)frame + 0x110 - 8)));
         *(int *)(((char *)frame + 0x110 - 8)) = -1;
     }
     releaseTextureRef(*(int *)(((char *)frame + 0x168 - 8)));
@@ -334,7 +334,7 @@ void *fn_80259680(void *obj, int shouldFree) {
         resourceId = *(int *)((char *)obj + 0x50);
         *(void **)obj = &lbl_80345158;
         if (resourceId != -1) {
-            fn_802C6CF8(resourceId);
+            MRModel_ReleaseModel(resourceId);
             *(int *)((char *)obj + 0x50) = -1;
         }
         releaseTextureRef(*(int *)((char *)obj + 0xA8));
@@ -829,14 +829,14 @@ int fn_8025978C(void **arg0)
   *((void **) ((((char *) frame) + 0x108) - 8)) = (void *) (&lbl_80345158);
   if ((*((int *) ((((char *) frame) + 0x158) - 8))) != (-1))
   {
-    fn_802C6CF8(*((int *) ((((char *) frame) + 0x158) - 8)));
+    MRModel_ReleaseModel(*((int *) ((((char *) frame) + 0x158) - 8)));
     *((int *) ((((char *) frame) + 0x158) - 8)) = -1;
   }
   releaseTextureRef(*((int *) ((((char *) frame) + 0x1B0) - 8)));
   *((void **) ((((char *) frame) + 0x1B4) - 8)) = (void *) (&lbl_80345158);
   if ((*((int *) ((((char *) frame) + 0x204) - 8))) != (-1))
   {
-    fn_802C6CF8(*((int *) ((((char *) frame) + 0x204) - 8)));
+    MRModel_ReleaseModel(*((int *) ((((char *) frame) + 0x204) - 8)));
     *((int *) ((((char *) frame) + 0x204) - 8)) = -1;
   }
   releaseTextureRef(*((int *) ((((char *) frame) + 0x25C) - 8)));
@@ -1151,7 +1151,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
 #define kFloatZero lbl_80563AE4
     modelHandle = *(int *)((char *)obj + 0x50);
     if (modelHandle != -1) {
-        fn_802C6CF8(modelHandle);
+        MRModel_ReleaseModel(modelHandle);
         *(int *)((char *)obj + 0x50) = -1;
     }
     if (*(signed char *)actionName != 0 && strlen(actionName) != 0) {
@@ -2195,7 +2195,7 @@ done:
 }
 #pragma scheduling on
 extern void *fn_80258354(void);
-extern int fn_802C6CF8(int);
+extern int MRModel_ReleaseModel(int);
 extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
 extern int lbl_80344DE0[];

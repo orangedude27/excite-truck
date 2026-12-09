@@ -7,7 +7,7 @@
 extern u8 lbl_80438958[];
 extern s32 lbl_8055E930;
 extern s32 fn_801D2BF4(s32 *, s32 *);
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 extern s32 binarySearchTable(s32 *, u8 *, s32, s32, s32 (*)(s32 *, s32 *));
 extern void qsort(void *, s32, s32, void *);
 extern void *getQuietValueFile(void);
@@ -59,7 +59,7 @@ void fn_801D2B94(void) {
     while (index < lbl_8055E930) {
         resourceHandle = *(s32 *)(entry + 0x6C);
         if (resourceHandle != -1) {
-            fn_802C6CF8(resourceHandle);
+            MRModel_ReleaseModel(resourceHandle);
         }
         entry += 0x4C4;
         index += 1;

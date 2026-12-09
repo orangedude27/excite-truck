@@ -666,14 +666,14 @@ extern s32 *gEBSceneContext;
 extern s32 releaseResource(s32);
 extern void fn_802AE9D0(void);
 extern void fn_802AEA44(void);
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 extern void fn_802CCE24(s32);
 /* Shut down the EB context: stop its sound handles, tear down and free the active object if present, otherwise run fallback cleanup. */
 void fn_801EBBB4(void) {
-    fn_802C6CF8(lbl_8055AFBC);
+    MRModel_ReleaseModel(lbl_8055AFBC);
     lbl_8055AFBC = -1;
     if (lbl_8055AFB8 != -1) {
-        fn_802C6CF8(lbl_8055AFB8);
+        MRModel_ReleaseModel(lbl_8055AFB8);
         lbl_8055AFB8 = -1;
     }
     if (gEBSceneContext != 0) {

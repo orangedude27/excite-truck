@@ -21,7 +21,7 @@ extern const char lbl_8034A510[];
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 extern void releaseValueFile(int);
-extern void fn_802C6CF8(void);
+extern void MRModel_ReleaseModel(void);
 /* UMat ("unified material") resource lists: an array of `count` entries.
  * s_umatArchives holds the archives loadUMatArchives opened (umat.val and the
  * "include" archives it pulls in); lbl_804BE4AC holds the
@@ -273,7 +273,7 @@ set_loop_body:
     } while (texIndex < 4);
     modelId = ((struct UMatSet *)set)->modelId;
     if (modelId != -1) {
-        ((void (*)(int))fn_802C6CF8)(modelId);
+        ((void (*)(int))MRModel_ReleaseModel)(modelId);
     }
     offset += 0x30;
     setIndex += 1;

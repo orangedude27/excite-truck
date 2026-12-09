@@ -95,7 +95,7 @@ extern s32 fn_8001B308(void *, s32, s32);
 extern void activateModelEntry(char *);
 extern void setPooledObjectFlag(void *, s8);
 void *fn_80128668(void *);
-void fn_802C6CF8(int);
+void MRModel_ReleaseModel(int);
 extern s32 freeArrayWithCallback(void *);
 extern void *fn_80128668(void *);
 extern s32 constructNewArray(void *, void *, s32, s32);
@@ -652,7 +652,7 @@ void *destroyObjectWithHandle(void *obj, int shouldDelete) {
             int handle = *(int *)obj;
             *((unsigned char *)obj + 16) = 0;
             if (handle != -1) {
-                fn_802C6CF8(handle);
+                MRModel_ReleaseModel(handle);
                 *(int *)obj = -1;
             }
             ((int *)obj)[1] = 0;

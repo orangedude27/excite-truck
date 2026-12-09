@@ -2532,7 +2532,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
 #pragma use_lmw_stmw off
 extern "C" void releaseFontBlock(s32 handle);
 extern "C" void releaseTextureRef(s32 handle);
-extern "C" void fn_802C6CF8(s32 handle);
+extern "C" void MRModel_ReleaseModel(s32 handle);
 extern "C" void fn_80167838(void);
 extern "C" void shutdownModelSubsystem(void);
 extern "C" void teardownPickupManager(void);
@@ -2609,11 +2609,11 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
                     if (--lbl_8055E258 == 0) {
                         releaseTextureRef(lbl_80559EDC);
                         lbl_80559EDC = -1;
-                        fn_802C6CF8(lbl_80559ED4);
-                        fn_802C6CF8(lbl_80559ED8);
-                        fn_802C6CF8(lbl_80559ECC);
-                        fn_802C6CF8(lbl_80559ED0);
-                        fn_802C6CF8(lbl_8055E254);
+                        MRModel_ReleaseModel(lbl_80559ED4);
+                        MRModel_ReleaseModel(lbl_80559ED8);
+                        MRModel_ReleaseModel(lbl_80559ECC);
+                        MRModel_ReleaseModel(lbl_80559ED0);
+                        MRModel_ReleaseModel(lbl_8055E254);
                         lbl_80559ED0 = -1;
                         lbl_80559ECC = -1;
                         lbl_8055E254 = -1;
@@ -2697,17 +2697,17 @@ extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, lbl_80559EDC,
 #pragma use_lmw_stmw off
 extern "C" void releaseFontBlock(s32);
 extern "C" void releaseTextureRef(s32);
-extern "C" void fn_802C6CF8(s32);
+extern "C" void MRModel_ReleaseModel(s32);
 /* destructor body of an item in the 0x14 array; last one releases shared resources */
 static inline void DestroyItem8014E9C4(char *item) {
     if (--lbl_8055E258 == 0) {
         releaseTextureRef(lbl_80559EDC);
         lbl_80559EDC = -1;
-        fn_802C6CF8(lbl_80559ED4);
-        fn_802C6CF8(lbl_80559ED8);
-        fn_802C6CF8(lbl_80559ECC);
-        fn_802C6CF8(lbl_80559ED0);
-        fn_802C6CF8(lbl_8055E254);
+        MRModel_ReleaseModel(lbl_80559ED4);
+        MRModel_ReleaseModel(lbl_80559ED8);
+        MRModel_ReleaseModel(lbl_80559ECC);
+        MRModel_ReleaseModel(lbl_80559ED0);
+        MRModel_ReleaseModel(lbl_8055E254);
         lbl_80559ED0 = -1;
         lbl_80559ECC = -1;
         lbl_8055E254 = -1;
@@ -2722,7 +2722,7 @@ static inline void DeleteItem8014E9C4(char *item) {
     }
 }
 extern "C" void releaseTextureRef(s32);
-extern "C" void fn_802C6CF8(s32);
+extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void fn_80167838(void), shutdownModelSubsystem(void), teardownPickupManager(void);
 extern "C" void unregisterPhysicsListener(void *), fn_801D05B4(void *), fn_801D0824(void *);
 /* pointer array member (data, count, capacity) */

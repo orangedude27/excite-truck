@@ -234,7 +234,7 @@ void fn_802A93A4(void) {
         do {
             ref = slot[1];
             if (ref != -1) {
-                fn_802C6CF8(ref);
+                MRModel_ReleaseModel(ref);
                 slot[1] = -1;
             }
             i++;

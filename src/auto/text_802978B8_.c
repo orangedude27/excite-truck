@@ -20,7 +20,7 @@ extern void Abend_Log(void *, ...);
 
 #define gStaticShadowRecords lbl_8055F7A8 /* the "static shadows" heap block */
 #define gStaticShadowCount   lbl_8055F7AC /* entries in use, of the 0x80 allocated */
-#define Model_releaseInstance fn_802C6CF8 /* mrmodel: drop one model instance */
+#define Model_releaseInstance MRModel_ReleaseModel /* mrmodel: drop one model instance */
 #define Mem_freeArray        freeNewArrayBlock  /* free a block operatorNewArray allocated */
 
 /* One entry of the static-shadow list (addStaticShadow appends, fn_80297AFC draws,
@@ -28,7 +28,7 @@ extern void Abend_Log(void *, ...);
  * group mask and 4x3 matrix (3x3 rotation, then the world position at +0x2C)
  * it is drawn with, and the two floats of the per-frame cull. */
 typedef struct StaticShadow {
-    void *model;       /* +0x00 mrmodel instance; fn_802C6CF8 releases it */
+    void *model;       /* +0x00 mrmodel instance; MRModel_ReleaseModel releases it */
     int groupMask;     /* +0x04 which of the instance's groups to draw */
     float matrix[12];  /* +0x08 rotation at +0x00, position at +0x2C */
     float fade;        /* +0x38 value used when the camera is out of range */
@@ -168,7 +168,7 @@ extern void *lbl_8055F7A8;
 extern int lbl_8055F7AC;
 extern const char lbl_803493F8[];
 extern void freeNewArrayBlock(void *);
-extern void fn_802C6CF8(void *);
+extern void MRModel_ReleaseModel(void *);
 extern void *operatorNewArray(int, const char *);
 extern void *constructNewArray(void (*)(void), int, int, int);
 /* No-op element-initializer callback for the static-shadow record array: passed

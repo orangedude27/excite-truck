@@ -12,7 +12,7 @@ extern double cos(double);
 extern double sin(double);
 extern void Abend_Log(char *, ...);
 
-extern void fn_802C6CF8(int);
+extern void MRModel_ReleaseModel(int);
 
 extern char lbl_8055FB18[4];
 extern void fn_802C0FD4(int *queue);
@@ -124,7 +124,7 @@ void fn_802C0FD4(int *slot) {
     s32 handle;
     handle = *slot;
     if (handle != -1) {
-        fn_802C6CF8(handle);
+        MRModel_ReleaseModel(handle);
         *slot = -1;
     }
 }

@@ -9,7 +9,7 @@ extern void fn_802C70AC(int, void *, int, int);
 extern u8 lbl_80339E18[];
 extern void *memset(void *, int, unsigned int);
 
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void fn_801EAB2C(void*);
 #pragma cplusplus on
@@ -138,7 +138,7 @@ s32 fn_801EACB8(s32 object, s32 deleteFlag) {
 void* __dt__Q28PSSystem7SeqHeapFv_801EACF8(void* this_, s32 flag) {
     if (this_) {
         *(u32*)this_ = (u32)lbl_80339E3C;
-        fn_802C6CF8(*(s32*)((u8*)this_ + 0x3C));
+        MRModel_ReleaseModel(*(s32*)((u8*)this_ + 0x3C));
 
         if (flag > 0) {
             fn_80128668(this_);
@@ -257,7 +257,7 @@ extern void fn_801EABA8(void *, void *);
 extern void fn_802DAC54(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void fn_802C70AC(int, void *, int, int);
-extern void fn_802C6CF8(s32);
+extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void fn_801EAB2C(void*);
 extern void fn_801EAB80(void*, s32);
