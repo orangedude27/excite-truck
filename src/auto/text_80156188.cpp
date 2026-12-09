@@ -178,7 +178,7 @@ extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" char lbl_8032E254[];
 extern "C" char sEmptyStr;
 extern "C" char sUnderscoreStr;
-extern "C" char lbl_80559FC8;
+extern "C" char sIliPathFmt;
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -216,7 +216,7 @@ done:
             text = (const char *)name;
         else
             text = (const char *)buffer;
-        boundedSprintf((s32)out, arg1, (const char *)&lbl_80559FC8, text);
+        boundedSprintf((s32)out, arg1, (const char *)&sIliPathFmt, text);
     }
     return (s32)out;
 }
