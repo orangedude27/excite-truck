@@ -65,7 +65,7 @@ void fn_80294970(void)
   extern int getTrackCount(void);
   extern int getNoteTrack(int);
   extern int RegisterTextureByName(void *, int);
-  extern void *fn_801E1F44(void);
+  extern void *getWeatherState(void);
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
   struct TexNames *base = (struct TexNames *)lbl_803492D0;
@@ -80,7 +80,7 @@ void fn_80294970(void)
 
   lbl_8055C990 = RegisterTextureByName(base->lights, 0);
   lbl_8055C994 = RegisterTextureByName(base->glow, 0);
-  if ((*((unsigned char *)fn_801E1F44() + 4) != 0) || (*((int *)fn_801E1F44()) == 1))
+  if ((*((unsigned char *)getWeatherState() + 4) != 0) || (*((int *)getWeatherState()) == 1))
   {
     int i_a1;
     int truck_id;

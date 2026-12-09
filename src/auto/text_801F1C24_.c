@@ -1176,7 +1176,7 @@ void fn_801F34C4(void *dest, int sourceIndex) {
 void fn_801F3514(void *arg0) {
   extern float lbl_80562F74, lbl_80562F78, lbl_80562F7C, lbl_80562F80, lbl_80562F84, lbl_80562F88, lbl_80562F8C, lbl_80562F64, lbl_8055EC04, lbl_80562F48;
   extern char lbl_8033ABC4[], lbl_8033ABF0[], lbl_8033AC18[];
-  extern int *fn_801E1F44();
+  extern int *getWeatherState();
   extern int fn_802C9994();
   extern int fn_802923C4();
   extern int fn_802C9A1C();
@@ -1206,7 +1206,7 @@ void fn_801F3514(void *arg0) {
     s->z = c;
     fn_802E30C8(lbl_8033ABC4);
   }
-  if (*fn_801E1F44() == 1)
+  if (*getWeatherState() == 1)
   {
     float c, b, a;
     b = lbl_80562F7C;
@@ -1251,7 +1251,7 @@ int fn_801F3724(int object, int deleteFlag) {
 
 extern int *fn_801F1CE8(int);
 extern int fn_80128668(void);
-extern int *fn_801E1F44(void);
+extern int *getWeatherState(void);
 extern int setDrawListColor(int);
 void fn_801F3764(void *self, int source) {
     /* Load method for a 4-byte TMH render parameter: copy the raw value word
@@ -1270,7 +1270,7 @@ void fn_801F3764(void *self, int source) {
 
 /* Set the draw/text color: a dim gray when the current state is 1, otherwise a lighter gray. */
 void fn_801F37A4(void) {
-    if (*fn_801E1F44() == 1) {
+    if (*getWeatherState() == 1) {
         setDrawListColor(0xFF646464);
         return;
     }

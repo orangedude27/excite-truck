@@ -60,7 +60,7 @@ extern float lbl_80561CEC, lbl_80561CF0, lbl_80561CF4, lbl_80561CF8, lbl_80561CF
 extern float lbl_80561D04, lbl_80561D08, lbl_80561D0C, lbl_80561D10, lbl_80561D14;
 extern float lbl_80561D18, lbl_80561D1C, lbl_80561D20, lbl_80561D24, lbl_80561D28;
 extern float lbl_80561D2C, lbl_80561D30;
-extern int *fn_801E1F44(void);
+extern int *getWeatherState(void);
 extern int isBootOption400Set(void);
 extern void fn_802049DC(int, int, float, float, float);
 extern int isDifficultySettingOn(void *);
@@ -1353,7 +1353,7 @@ void fn_801838C8(void *arg0)
   fn_8018F2C0(p, path);
   obj = *((void **) (p + 0x268));
   (*((void (**)(void *)) ((*((char **) obj)) + 0x28)))(obj);
-  if ((*fn_801E1F44()) == 1)
+  if ((*getWeatherState()) == 1)
   {
     fn_8018F6F8(p);
   }
@@ -3152,7 +3152,7 @@ void fn_8018AF00(void) {
 
 extern int fn_801CF064(void);
 extern void fn_801BEB30();
-extern int *fn_801E1F44(void);
+extern int *getWeatherState(void);
 extern void resetSceneLights(void *);
 #pragma scheduling invalid_target
 extern void fn_801BEB30(int, int *);
@@ -3250,7 +3250,7 @@ int fn_8018AF04(void *arg0) {
     if (cond >= 0) {
         *(int *)(p + 0x26B0) = -1;
         *(int *)(p + 0x1E40) = 0;
-        if (*fn_801E1F44() == 1)
+        if (*getWeatherState() == 1)
             fn_8018F6F8(arg0);
         tailZero = lbl_80561CAC;
         *(float *)(p + 0x2650) = tailZero;

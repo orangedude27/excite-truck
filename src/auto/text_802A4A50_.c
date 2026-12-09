@@ -60,7 +60,7 @@ typedef struct {
     f32 unk3C;
 } Obj802A775C;
 void setViewRangeEnabled(s32);
-void *fn_801E1F44(void);
+void *getWeatherState(void);
 void setViewRangeEnabled(s32);
 s32 setModelColor(s32);
 s32 fn_802C2B78(f32, f32, f32);
@@ -203,7 +203,7 @@ extern "C" void fn_802A4ADC(void) {
         virtual s32 f4(void *, void *);
     };
     u8 *stringBase = lbl_80349BF0;
-    s32 playerData = (s32)fn_801E1F44();
+    s32 playerData = (s32)getWeatherState();
     if (fn_800167F4() == 1) fn_802A5384(playerData);
     fn_80287B38((void *)fn_802A53B0);
     collectMistChildItems();
@@ -249,7 +249,7 @@ void fn_802A4C60(void) {
 #pragma dont_inline reset
 void fn_802A4CA8(void) {
     /* Apply the level's fog parameters when the weather state has fog active. */
-    u8 *weather = (u8 *)fn_801E1F44();
+    u8 *weather = (u8 *)getWeatherState();
     if (weather[0x18] != 0) {
         setViewRangeEnabled(1);
         setModelColor(*(s32 *)(weather + 8));
@@ -265,7 +265,7 @@ void fn_802A4D00(void) { setViewRangeEnabled(0); }
  * state has fog disabled, draws whichever particle system is active (rain, else
  * snow) and then the fading full-screen weather overlay quad. */
 void drawWeatherEffects(void) {
-    u8 *weather = (u8 *)fn_801E1F44();
+    u8 *weather = (u8 *)getWeatherState();
     s32 activeSystem;
     f32 fade;
     s32 scaledAlpha;

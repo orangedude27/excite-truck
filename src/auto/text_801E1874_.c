@@ -21,7 +21,7 @@ extern float lbl_80562CD4;
 void stepWeatherSounds(void);
 extern const char lbl_80339878[];
 extern const char lbl_80339884[];
-int *fn_801E1F44(void);
+int *getWeatherState(void);
 void *createSoundObject(const char *, int);
 #pragma scheduling invalid_target
 void fn_801E1874(void) {
@@ -60,7 +60,7 @@ extern float lbl_80562CA8;
 #define PRECIP_SNOW 2
 
 /* Weather state block: cleared by fn_801E1874, filled by loadWeatherState and handed
- * out by fn_801E1F44. */
+ * out by getWeatherState. */
 typedef struct WeatherState {
     int precipType;               /* 0x00: PRECIP_* */
     unsigned char isNight;        /* 0x04: the "is_night" value */
@@ -112,7 +112,7 @@ typedef struct WeatherSound {
 /* Reads the level's "weather" object out of the parameter archive and fills the
  * weather state block with it: what precipitation falls, whether lightning
  * flashes with it, whether it is night, and the "fog" group's colour, start,
- * stop and density.  fn_801E1F44 calls it the first time the weather is asked
+ * stop and density.  getWeatherState calls it the first time the weather is asked
  * for, and fn_801E1D20/fn_801E1D2C clear gWeatherLoaded to make it run again. */
 /* Load the level's weather settings from the parameter archive into the weather state: precipitation type, lightning, night flag, and fog color/start/stop/density. */ extern "C" int loadWeatherState(void) {
  struct Vec3 { float x,y,z; };
@@ -239,9 +239,9 @@ void fn_801E1D2C(void) {
 }
 
 void fn_801E1D38(void) {
-    /* If the weather parameters (fn_801E1F44) indicate precip type 1 (rain),
+    /* If the weather parameters (getWeatherState) indicate precip type 1 (rain),
        load rain and thunder sound effects into lbl_804874B8 slots at +0x14/+0x18. */
-    if (*fn_801E1F44() == 1) {
+    if (*getWeatherState() == 1) {
         *(void **)(lbl_804874B8 + 0x14) = createSoundObject(lbl_80339878, 2);
         *(void **)(lbl_804874B8 + 0x18) = createSoundObject(lbl_80339884, 2);
     }
@@ -340,7 +340,7 @@ check:
         goto loop;
 }
 #pragma pop
-int *fn_801E1F44(void) {
+int *getWeatherState(void) {
     /* Return the weather state, loading the level's weather parameters on first use. */
     if ((unsigned char)gWeatherLoaded == 0)
         loadWeatherState();

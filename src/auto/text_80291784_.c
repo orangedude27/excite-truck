@@ -432,7 +432,7 @@ void fn_802920D0(void) {
     DrawList_RestoreNormalMode();
 }
 
-extern void *fn_801E1F44(void);
+extern void *getWeatherState(void);
 extern void *getQuietValueFile(int *);
 extern void releaseValueFile(void *);
 extern int fn_802917C0(void *, void *, void *);
@@ -448,7 +448,7 @@ extern "C" void initLensFlareSystem(void) {
     unsigned char active;
 
     /* Query the "sun" property from flare.val config and cache it when the global state allows. */
-    state = fn_801E1F44();
+    state = getWeatherState();
     active = 0;
     enabled = 0;
     if (*((unsigned char *)state + 4) == 0 && *((int *)state) == 0)
