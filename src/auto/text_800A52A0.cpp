@@ -1242,7 +1242,7 @@ extern "C" s32 fn_800A5AE4(void *arg0, void *arg1)
 #define VF_VOL_CLUSTER_COUNT(v) (*(u32 *)((u8 *)(v) + 0x34)) /* clusters the volume holds */
 #define VF_FAT_FIRST_CLUSTER    2                            /* first cluster a file may hold */
 
-/* FSInfo free-cluster reader: take a FAT32 volume's free-cluster counts out of
+/* VFiPFFSInfo_ReadFreeClusters: take a FAT32 volume's free-cluster counts out of
  * the FSInfo sector the mount (VFiPFMountVolume) has just read into `fsInfo`.
  *
  * All three signatures of the sector have to be there.  Even then the two
