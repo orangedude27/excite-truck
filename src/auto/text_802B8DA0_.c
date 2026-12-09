@@ -176,7 +176,7 @@ void *fn_802B8EB8(s32 centerX, s32 centerY, u32 span, s32 cornerFlags) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void *fn_802B8EF0(int slot, void *source) {
+void *acquireRenderEntry(int slot, void *source) {
     /* Return the cached emitter entry for slot, creating and registering it on first use. */
     struct Entry {
         char *name;
@@ -1031,7 +1031,7 @@ extern "C" void fn_80135D60(void *, void *);
 extern "C" void *fn_80156A40(void);
 extern "C" void *acquireRoadRecord(int);
 extern "C" void *fn_80138B4C(void *, void *);
-extern "C" void *fn_802B8EF0(int, void *);
+extern "C" void *acquireRenderEntry(int, void *);
 extern "C" void fn_80136414(void *, void *, int);
 extern "C" void fn_8013530C(void *, int);
 extern "C" double mslSqrt(void *, void *, short, float, float, float);
@@ -1048,7 +1048,7 @@ extern void fn_80135D60(void *, void *);
 extern void *fn_80156A40(void);
 extern void *acquireRoadRecord(int);
 extern void *fn_80138B4C(void *, void *);
-extern void *fn_802B8EF0(int, void *);
+extern void *acquireRenderEntry(int, void *);
 extern void fn_80136414(void *, void *, int);
 extern void fn_8013530C(void *, int);
 extern double mslSqrt(void *, void *, short, float, float, float);
@@ -1192,7 +1192,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
         float w = current->width;
         buffer->scaleU = 1.0f / w;
         do {
-            TexEntry *next = (TexEntry *)fn_802B8EF0(arg1, buffer);
+            TexEntry *next = (TexEntry *)acquireRenderEntry(arg1, buffer);
             if (next != 0) {
                 entry = current->entries;
                 for (index = 0; index < current->count; index++, entry++) {
