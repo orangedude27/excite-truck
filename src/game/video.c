@@ -22,7 +22,7 @@ extern void BinkMgr_AdvanceFrame(void *);
 extern void videoRingFlushSlot(void *);
 extern void fn_802E27B8(void *);
 extern u8 HomeMenu_isActive(void);
-extern char lbl_8034CBE0[], lbl_8034CBF8[];
+extern char bmovieMsgHasError[], lbl_8034CBF8[];
 extern void Abend_Log(const char *, ...);
 extern void KERNEL_GetTimeMs(void);
 extern void operatorNew(void *, void *);
@@ -1113,7 +1113,7 @@ void fn_802E12DC(void) {
     s32 nowMs;
     if (movie->binkHandle != 0 &&
         *(s32 *)((char *)movie->binkHandle + 0x1C) != 0) {
-        Abend_Log(lbl_8034CBE0);
+        Abend_Log(bmovieMsgHasError);
         VideoObject_FreeBink(movie);
     }
     if (movie->binkHandle == 0)
