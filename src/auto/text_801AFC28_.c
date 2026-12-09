@@ -520,7 +520,6 @@ extern void fn_8017D160(void *, u8 *, u8 *, s32 *, s32 *, f32);
 extern f32 lbl_805625B0;
 #pragma push
 #pragma cplusplus on
-#pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void fn_801B05E4(void *arg0, u8 *arg1, u8 *arg2, s32 *arg3, s32 *arg4, f32 arg5) {
     class Callback0 {
@@ -543,11 +542,9 @@ extern "C" void fn_801B05E4(void *arg0, u8 *arg1, u8 *arg2, s32 *arg3, s32 *arg4
     u8 firstFlag;
     f32 zeroValue;
     f32 resetValue;
-    *arg3 = ((Callback0 *)arg0)->get();
-    result = ((Callback1 *)arg0)->get(arg2);
-    firstFlag = *arg1;
-    *arg4 = result;
-    if (firstFlag != 0 && *arg2 != 0) {
+    *arg3 = ((Callback1 *)arg0)->get(arg1);
+    *arg4 = ((Callback1 *)arg0)->get(arg2);
+    if (*(bool *)arg1 && *(bool *)arg2) {
         *(u8 *)((u8 *)arg0 + 0x1F8) = 1;
         fn_8017D160(arg0, arg1 + 1, arg2 + 1, &spC, &sp8, arg5);
     } else {
