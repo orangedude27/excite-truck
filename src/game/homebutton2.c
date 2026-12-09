@@ -358,7 +358,7 @@ void HomeMenu_processRequest(void) {
 #undef gHomeBtn2Ready
 }
 
-extern void *fn_802D2D14(void);
+extern void *getCurrentRenderMode(void);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXSetVtxDesc(int, int);
@@ -405,7 +405,7 @@ void HomeMenu_setupGXForOverlay(void) {
         GXSetVtxAttrFmt(4, 0xB, 0, 1, 0);
         GXSetVtxDesc(9, 1);
         GXSetVtxDesc(0xB, 1);
-        renderDims = fn_802D2D14();
+        renderDims = getCurrentRenderMode();
         viewportOrigin = gViewportOrigin;
         GXSetViewport(viewportOrigin, viewportOrigin, (float)renderDims[2], (float)renderDims[3], viewportOrigin, gViewportFar);
         GXSetScissor(0, 0, renderDims[2], renderDims[3]);

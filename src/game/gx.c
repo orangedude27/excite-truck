@@ -2991,7 +2991,7 @@ __declspec(section ".rodata") extern char lbl_804C97D0[0x60];
 }
 #pragma small_data on
 extern void *gCurrentRenderMode;
-void* fn_802D2D14(void) {
+void* getCurrentRenderMode(void) {
 #define renderMode gCurrentRenderMode
     /* Get the current video render mode (the active VI/render config block). */
     return renderMode;

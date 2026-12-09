@@ -31,7 +31,7 @@ extern int gEfbWidth;
 extern int gEfbHeight;
 extern char sBlurTexAllocTag[];
 extern char sGcTextureAllocTag[];
-extern void *fn_802D2D14(void);
+extern void *getCurrentRenderMode(void);
 void *operatorNew(int, void *);
 int operatorNewArray(int, void *);
 void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
@@ -53,7 +53,7 @@ typedef struct BlurTexture {
 void createBlurTexture(void) {
 #pragma scheduling 603
 #pragma opt_common_subs off
-    void *renderMode = fn_802D2D14();
+    void *renderMode = getCurrentRenderMode();
     gEfbWidth = *(unsigned short *)((char *)renderMode + 4);
     gEfbHeight = *(unsigned short *)((char *)renderMode + 6);
     {
