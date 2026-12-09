@@ -2144,7 +2144,7 @@ extern void drawTexturedQuad(s32, s32, u32, f32, f32, f32, f32, f32, f32, f32, f
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_802514B4(void *arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
+void drawMenuEntryLayers(void *arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
     /* Draw a UI element in three layers (ids 0, 3, 6) at (x,y,w,h): the middle
      * layer uses a per-entry value from arg0's table at +0xCC, indexed by arg1. */
     s32 value = *(s32 *)(*(char **)((char *)arg0 + 0xCC) + arg1 * 0x14 + 0x10);
