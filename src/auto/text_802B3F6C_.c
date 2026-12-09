@@ -11,7 +11,7 @@ extern unsigned short lbl_8055F9CC;
 extern int fn_802B3FC4(void *);
 extern int lbl_8055CE00;
 __declspec(section ".sdata") extern int lbl_8055CE00;
-extern int lbl_804BE248[128];
+extern int gSkagbagTables[128];
 extern char lbl_8034A408[];
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
@@ -70,7 +70,7 @@ typedef struct SkagCell_802B4BDC {
 
 /* A 32x32 lookup table, allocated 0x2004 bytes: the byte at +0x2000 says the
  * cells hold objects that fn_802B4CB4 has to delete first.  The 128 tables of
- * lbl_804BE248 are indexed by the size of the skagbag they cover. */
+ * gSkagbagTables are indexed by the size of the skagbag they cover. */
 typedef struct SkagTable_802B4BDC {
     SkagCell_802B4BDC cells[0x400];
     unsigned char holdsObjects;  /* +0x2000 */
@@ -177,7 +177,7 @@ done:
 int fn_802B40B0(int index, int selector) {
     int entry;
     if (index >= 0 && (unsigned int)index < 0x80) {
-        entry = lbl_804BE248[index];
+        entry = gSkagbagTables[index];
         if (entry != 0) {
             if ((int)lbl_8055F9C8 == -1 || selector == (int)lbl_8055F9C8) {
                 return entry;
@@ -355,7 +355,7 @@ void fn_802B40F8(void)
 
       *(((char *) arr2) + 0x2000) = 0;
     }
-    lbl_804BE248[1] = (int) arr2;
+    gSkagbagTables[1] = (int) arr2;
     __repair_phase_k = 0;
     while ((m = (void *) VT(list, 24)(list, (void *) __repair_phase_k)) != NULL)
     {
@@ -367,7 +367,7 @@ void fn_802B40F8(void)
           int *t = (int *) operatorNew(0x2004, cb - (-0xBC));
           if (t != NULL)
           {
-            char base = lbl_804BE248[sz / 2];
+            char base = gSkagbagTables[sz / 2];
             int x;
             memset(t, 0, 0x2000);
             for (x = 0; x < 0x20; x += sz)
@@ -395,7 +395,7 @@ void fn_802B40F8(void)
 
             *(((char *) t) + 0x2000) = 1;
           }
-          lbl_804BE248[sz] = (int) t;
+          gSkagbagTables[sz] = (int) t;
         }
       }
       __repair_phase_k++;
@@ -568,7 +568,7 @@ __declspec(section ".sdata") extern int lbl_8055F9D0[];
 #pragma push
 #pragma scheduling invalid_target
 /* Frees everything the skagbag tables hold: first the cell objects of each of
- * the 128 lookup tables of lbl_804BE248, then every record block of the skag
+ * the 128 lookup tables of gSkagbagTables, then every record block of the skag
  * list at lbl_8055F9D0 and the list itself. */
 void freeSkagbagTables(void) {
     SkagBlock_802B4BDC *block;
@@ -579,7 +579,7 @@ void freeSkagbagTables(void) {
     int count;
 
     i = 0;
-    table = (SkagTable_802B4BDC **)lbl_804BE248;
+    table = (SkagTable_802B4BDC **)gSkagbagTables;
     do {
         fn_802B4CB4(table);
         i += 1;
@@ -715,7 +715,7 @@ void fn_802B4E44(int context, int unused) {
     int hasMoreTables;
 
     /* Refresh cached field pointers for every record in all skagbag tables. */
-    table = lbl_804BE248;
+    table = gSkagbagTables;
     tableIndex = 0;
 outer_loop:
     slot = (char *)*table;
