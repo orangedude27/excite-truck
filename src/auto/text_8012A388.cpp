@@ -128,7 +128,7 @@ extern "C" const char lbl_8032AD2C[];
 extern "C" const char lbl_8032ADA0[];
 extern "C" const char lbl_8032ADDC[];
 
-extern "C" void *fn_8012CB44(void *, s32);
+extern "C" void *destroyResourceSet(void *, s32);
 extern "C" void fn_8012CA40(void *);
 extern "C" void waitForResourceLoad(s32, s32);
 extern "C" void removeNodeToFreeList(void *, void *);
@@ -2300,7 +2300,7 @@ extern "C" void fn_8012D8A8(s32 arg0) {
         fn_8012D1A8(arg0);
         freePhysBlock(*(s32 *)((char *)arg0 + 0xC8));
         *(s32 *)((char *)arg0 + 0xB8) = 0;
-        fn_8012CB44((void *)(arg0 + 4), -1);
+        destroyResourceSet((void *)(arg0 + 4), -1);
         fn_8012CA40((void *)arg0);
     }
 }
@@ -3729,7 +3729,7 @@ extern "C" s32 fn_8012CAA0(s32 requestedSize, void *source) {
 
 extern "C" const char sExtractedResNotFreedMsg[];
 #pragma scheduling invalid_target
-extern "C" void *fn_8012CB44(void *resourceSet, s32 shouldFree) {
+extern "C" void *destroyResourceSet(void *resourceSet, s32 shouldFree) {
     s32 entryIndex, entryOffset;
     u32 flags;
     void *base, *entry;
