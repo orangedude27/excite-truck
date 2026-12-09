@@ -931,7 +931,7 @@ extern float floatOnePointZero;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 // Updates this object's sound/trigger state based on the current state and input flag.
-void updateTriggerState(void *obj, long param, unsigned char *triggerFlag) {
+/* Advance the object's trigger state machine at +0x1F0: state 1 disarms when triggerFlag clears; state 2 spawns the launch effect/sound when triggerFlag is set, then resets to state 0 with a 1.5 s timer at +0x1F4 when the option flags allow. */ void updateTriggerState(void *obj, long param, unsigned char *triggerFlag) {
     long shortData;
     short soundId;
     long flags;
