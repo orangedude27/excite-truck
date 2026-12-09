@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* The game's two listener lists.  An object hands one of its sub-objects to
-   fn_801D0590 (lbl_804386B4) or fn_801D0800 (lbl_8043870C) to be called later,
+   fn_801D0590 (sDispatchList) or fn_801D0800 (lbl_8043870C) to be called later,
    and takes it back out with fn_801D05B4 / fn_801D0824 when it goes away; the
    rest of this file is the loops that walk one list and call one of every
    entry's virtual functions.  The order of the entries means nothing: removing
@@ -30,18 +30,18 @@ typedef struct VehicleObject {
 #pragma push
 #pragma small_data off
 extern DispatchList lbl_8043870C[];
-__declspec(section ".data") extern DispatchList lbl_804386B4[];
+__declspec(section ".data") extern DispatchList sDispatchList[];
 #pragma scheduling invalid_target
 /* Append a listener (called back later by this file's dispatch walkers) to the first listener list, growing its count. */
 void fn_801D0590(void* listener) {
-    DispatchList* list = lbl_804386B4;
+    DispatchList* list = sDispatchList;
     void** items = list->items;
     int count = list->count++;
     items[count] = listener;
 }
 
 static inline int DispatchList_Find1(void *obj) {
-    DispatchList *l = lbl_804386B4;
+    DispatchList *l = sDispatchList;
     void **p = l->items;
     int i = 0;
     for (; i < l->count; i++) {
@@ -56,15 +56,15 @@ static inline void DispatchList_RemoveAt1(int index) {
     int c;
     DispatchList *l;
     if (index < 0) return;
-    l = lbl_804386B4;
+    l = sDispatchList;
     c = ((volatile DispatchList *)l)->count;
     if (index >= c) return;
     last = c - 1;
     if (index != last) {
-        void **items = lbl_804386B4[0].items;
+        void **items = sDispatchList[0].items;
         items[index] = items[last];
     }
-    lbl_804386B4[0].count = lbl_804386B4[0].count - 1;
+    sDispatchList[0].count = sDispatchList[0].count - 1;
 }
 
 /* Take an object out of the first listener list, the counterpart of fn_801D0590:
@@ -87,8 +87,8 @@ extern "C" void fn_801D0650(void *arg0) {
     int i;
     i = 0;
     offset = 0;
-    while (i < lbl_804386B4[0].count) {
-        void *obj = *(void **)((char *)lbl_804386B4[0].items + offset);
+    while (i < sDispatchList[0].count) {
+        void *obj = *(void **)((char *)sDispatchList[0].items + offset);
         ((Dummy *)obj)->f0(arg0);
         offset += 4;
         i++;
@@ -99,7 +99,7 @@ extern "C" void fn_801D0650(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void fn_801D06C4(void *listener) {
-    /* Call virtual slot 1 on every listener in the first dispatch list (lbl_804386B4). */
+    /* Call virtual slot 1 on every listener in the first dispatch list (sDispatchList). */
     struct Dummy {
         virtual void f0();
         virtual void f1(void *);
@@ -108,8 +108,8 @@ extern "C" void fn_801D06C4(void *listener) {
     int i;
     i = 0;
     offset = 0;
-    while (i < lbl_804386B4[0].count) {
-        void *obj = *(void **)((char *)lbl_804386B4[0].items + offset);
+    while (i < sDispatchList[0].count) {
+        void *obj = *(void **)((char *)sDispatchList[0].items + offset);
         ((Dummy *)obj)->f1(listener);
         offset += 4;
         i++;
@@ -118,7 +118,7 @@ extern "C" void fn_801D06C4(void *listener) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-/* Notify every listener in the first listener list (lbl_804386B4) that a
+/* Notify every listener in the first listener list (sDispatchList) that a
  * truck's soevent is running: for each entry's dispatch sub-object, call the
  * virtual at slot 2 with the soevent instance, the truck's slot in the
  * per-object table and the caller's extra argument.  Only the four vehicle
@@ -145,8 +145,8 @@ extern "C" void notifySoeventListeners(void *instance, Vec *position, VehicleObj
         recordIndex = object->recordIndex;
         i = 0;
         offset = 0;
-        while (i < lbl_804386B4[0].count) {
-            void *obj = *(void **)((char *)lbl_804386B4[0].items + offset);
+        while (i < sDispatchList[0].count) {
+            void *obj = *(void **)((char *)sDispatchList[0].items + offset);
             ((Listener *)obj)->onSoevent(instance, recordIndex, extra);
             offset += 4;
             i++;
