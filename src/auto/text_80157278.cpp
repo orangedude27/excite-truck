@@ -4763,7 +4763,7 @@ extern "C" void fn_80159488(Unk801577F0* object) {
 // The lifetime counters addPendingCounterValue(id, amount) adds to, by the key each one
 // is looked up by in the table at lbl_802FDF30.  The bonus trackers bank their
 // record's count here when their bonus ends: air, tree_run, drift, rings and
-// crash are the categories fn_80158E88, fn_8015A538, fn_80159554, fn_8015D270
+// crash are the categories fn_80158E88, fn_8015A538, endDriftBonus, fn_8015D270
 // and endCrashBonusTracker belong to.
 #define ACH_COUNTER_SCORE    0  // "score"
 #define ACH_COUNTER_WIN      1  // "win"
@@ -4782,7 +4782,7 @@ extern "C" void fn_80159488(Unk801577F0* object) {
 // ordinary truck (player + 0x1F0 == 0x50) that is not a replay playback
 // (fn_801CF064()); and asks the tracker's drift sound to stop, the way
 // updateDriftSound does once the truck stops sliding.
-extern "C" void fn_80159554(void *tracker, void *player) {
+extern "C" void endDriftBonus(void *tracker, void *player) {
     void *playerArg = player;
     s32 scoredCount;
     fn_80158F34(&playerArg);
