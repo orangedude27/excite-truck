@@ -382,7 +382,7 @@ check:
 
 #pragma pop
 __declspec(section ".data") extern unsigned char lbl_8049FEE0;
-extern char lbl_8055C638, lbl_8055C63C, houseCameraName;
+extern char rddefaultNamePtr, lbl_8055C63C, houseCameraName;
 extern void initCameraEntryFromConfig(void *, void *, int);
 extern int stricmp(const char *, const char *);
 extern char *strncpy(char *, const char *, unsigned int);
@@ -443,7 +443,7 @@ extern "C" void fn_80276ACC(void *camera, int defaultName) {
         lbl_8055F59C = (int)entry;
         return;
     }
-    if (stricmp(name, *(char **)&lbl_8055C638 /* "rddefault" */) == 0)
+    if (stricmp(name, *(char **)&rddefaultNamePtr /* "rddefault" */) == 0)
         lbl_8055F598 = (int)entry;
 }
 #pragma cplusplus reset
@@ -863,7 +863,7 @@ extern "C" int registerSpecialCameraNode(void *camera) {
     /* Match known camera names and register the camera entry. */
     name = ((NameGetter *)camera)->getName();
     if (stricmp(name, &racedayCameraName) == 0) {
-        fn_80276ACC(camera, *(int *)&lbl_8055C638);
+        fn_80276ACC(camera, *(int *)&rddefaultNamePtr);
         goto done;
     }
     name = ((NameGetter *)camera)->getName();
@@ -913,7 +913,7 @@ void fn_80277828(void)
   ((struct CameraEntry *) lbl_8049FE98)->inUse = one;
   if (lbl_8055F598 == 0)
   {
-    char *fmt = *((char **) (&lbl_8055C638));
+    char *fmt = *((char **) (&rddefaultNamePtr));
     i = lbl_8055F5A0;
     entry = ((struct CameraEntry *) (&lbl_8049FEE0)) + i;
     entry->rot[0][0] = 1.0f;
