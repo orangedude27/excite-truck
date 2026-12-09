@@ -352,7 +352,7 @@ extern void updateNodeTransform(void *);
 extern void fn_8017D380(float *, int);
 extern float fn_8017D378(void);
 extern int s_optionFlags;
-extern float lbl_80561C0C;
+extern float floatOnePointFive;
 long fn_8017EAF4(long);
 long fn_8017EAFC(long);
 long fn_8017EB04(long);
@@ -371,7 +371,7 @@ void fn_8017DA8C(void *body) {
     enabled = (s_optionFlags & 1) && (s_optionFlags & 8);
     if (enabled != 0) {
         *(int *)((char *)body + 0x1F0) = 0;
-        *(float *)((char *)body + 0x1F4) = lbl_80561C0C + fn_8017D378();
+        *(float *)((char *)body + 0x1F4) = floatOnePointFive + fn_8017D378();
     }
     *((char *)body + 0x1FC) = 0;
     *((char *)body + 0x1FE) = 0;
@@ -951,7 +951,7 @@ void updateTriggerState(void *obj, long param, unsigned char *triggerFlag) {
             if ((flags & 1) && (flags & 8)) isEnabled = 1;
             if (isEnabled != 0) {
                 *(long *)((char *)obj + 0x1F0) = 0;
-                *(float *)((char *)obj + 0x1F4) = lbl_80561C0C + fn_8017D378();
+                *(float *)((char *)obj + 0x1F4) = floatOnePointFive + fn_8017D378();
             }
         }
         break;
