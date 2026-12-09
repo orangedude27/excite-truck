@@ -278,7 +278,7 @@ extern s32 fn_80128668(void);
 #pragma pop
 #pragma cplusplus on
 
-extern "C" void fn_8028A784(void) {
+extern "C" void shutdownEffectResources(void) {
     /* Shutdown: unregister callbacks, destroy subsystems/owned objects, and clear global handles. */
     class Obj {
     public:
