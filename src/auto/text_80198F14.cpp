@@ -5782,7 +5782,7 @@ extern "C" void *__dt__Q28PSSystem7SeqHeapFv_801A3FB8(void *thisPtr, s32 deleteF
     return thisPtr;
 }
 #pragma pop
-extern "C" void fn_801A401C(void *arg0, void *arg1) {
+extern "C" void dispatchTaggedShape(void *arg0, void *arg1) {
     /* Dispatch by tag at +0x18: 0x47525550 -> virtual Call via Fn801A401CDispatch;
        0x53504852 -> generate up to 0x40 0xC-byte points with fn_801CF080 into a local buffer
        (scaled by fltTwo * source->scale) and call fn_8019AA18 for each point. */
