@@ -3662,7 +3662,7 @@ extern "C" s32 fn_8015CE48(void) {
 
 extern "C" s32 fn_80009C84(void);
 extern "C" void fn_80206750(void*, s32, s32);
-extern "C" void fn_8015CF00(Unk801577F0* arg0) {
+extern "C" void resetBonusTracker(Unk801577F0* arg0) {
     /* Clear every 0x38-byte score record and the counters on this bonus tracker, refresh it via v31, flag its linked object, then reconfigure it with a mode from fn_80009C84(). */
     f32 entryValue = 0.0f;
     s32 entryIndex = 0;
