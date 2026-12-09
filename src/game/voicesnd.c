@@ -678,7 +678,7 @@ void fn_8020B344(void) {
 //     +0x1C VoiceSnd_playLooping  play, looping
 //     +0x20 fn_8020AA0C  release the voices
 //     +0x24 VoiceSnd_getState  state
-//     +0x28 fn_8020B908  mute
+//     +0x28 VoiceSnd_mute  mute
 //     +0x2C VoiceSnd_unmute  unmute
 // fn_8020AC2C pushes the mix values below into the voices every frame.
 typedef struct SoundGroup {
@@ -917,7 +917,7 @@ extern float lbl_805632B0;
 /* Mute a voice sound (vtable +0x28 of lbl_8033C3F4): if not already muted and
  * still playing, set the mute flag, stop and release its voices, and zero their
  * volume; counterpart of VoiceSnd_unmute. */
-void fn_8020B908(void *self) {
+void VoiceSnd_mute(void *self) {
     VoiceSnd *snd = (VoiceSnd *)self;
     if (snd->mute == 0 && snd->state != 3) {
         snd->mute = 1;
@@ -950,7 +950,7 @@ extern void spuChannelStart(void *);
 #pragma push
 #pragma processor 750
 /* Unmute a voice sound (vtable slot +0x2C of lbl_8033C3F4): clear the mute flag
- * and, if fn_8020B908 took it down while it was playing (state 1, its voices
+ * and, if VoiceSnd_mute took it down while it was playing (state 1, its voices
  * released), grab its voices again, re-apply the mix values and restart it. */
 void VoiceSnd_unmute(void *self) {
     VoiceSnd *snd = (VoiceSnd *)self;
