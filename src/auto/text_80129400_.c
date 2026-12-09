@@ -23,7 +23,7 @@ void removeBgCallback(void *);
 void fn_802E7D0C(void);
 
 extern u8 lbl_80422380[0x20];
-extern void *lbl_8055DFD4;
+extern void *gActiveController;
 #pragma scheduling invalid_target
 void fn_80129400(void) {
     /* Refresh controller input and copy each controller's state into its 0x80-byte snapshot slot (state stored at +0x1C). */
@@ -158,7 +158,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
   dst = (u8 *) arg0;
   params = (u8 *) arg2;
   active = 0;
-  if (((params[2] == 0) || (((s32) lbl_8055DFD4) == (-1))) || (((s32) lbl_8055DFD4) == arg1))
+  if (((params[2] == 0) || (((s32) gActiveController) == (-1))) || (((s32) gActiveController) == arg1))
   {
     active = 1;
   }
@@ -300,15 +300,15 @@ void *fn_80129AE8(void *dst, int controllerIndex) {
 #undef copyControllerConfig
 }
 
-extern void *lbl_8055DFD4;
-/* Return the index of the active/focused controller held in lbl_8055DFD4
+extern void *gActiveController;
+/* Return the index of the active/focused controller held in gActiveController
  * (-1 means none), used to gate per-controller processing. */
 void* fn_80129AF4(void) {
-    return lbl_8055DFD4;
+    return gActiveController;
 }
-/* Set the active/focused controller index held in lbl_8055DFD4 (-1 means none). */
+/* Set the active/focused controller index held in gActiveController (-1 means none). */
 void fn_80129AEC(void *controllerIndex) {
-    lbl_8055DFD4 = controllerIndex;
+    gActiveController = controllerIndex;
 }
 
 void fn_80129AFC(void) {
