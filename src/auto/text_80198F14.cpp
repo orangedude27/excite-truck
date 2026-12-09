@@ -4501,7 +4501,7 @@ extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" s32 fn_8019E2D0(s32, s32, s32, void*, f32, f32, f32);
 #pragma paired off
 #pragma paired_single off
-extern "C" s32 fn_801A1E7C(void *object, s32 rayOrigin, s32 rayDirection, s32 hitDistance, void *outNormal) {
+extern "C" s32 intersectRayBox(void *object, s32 rayOrigin, s32 rayDirection, s32 hitDistance, void *outNormal) {
     /* Tests a ray against the object's oriented bounds using its transform; on hit sets outNormal to (0, 0.5, 0) and returns 1. */
     register f32 extentZ = *(f32 *)((u8 *)object + 0x2c);
     register f32 extentY = *(f32 *)((u8 *)object + 0x28);
