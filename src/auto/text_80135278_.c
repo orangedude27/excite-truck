@@ -709,7 +709,7 @@ void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   {
     Unk_80135278 *obj = (Unk_80135278 *) arg0;
     volatile float *v = (volatile float *) obj;
-    Unk_80135278 *p = (Unk_80135278 *) obj->unk_4;
+    Unk_80135278 *p;
     float a;
     float z;
     float c;
@@ -720,13 +720,14 @@ void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     float h;
     float b;
     a = -v[4]; z = lbl_80561320;
+    p = (Unk_80135278 *)obj->unk_4;
     obj->unk_44 = z;
     b = v[6];
     obj->unk_4c = z;
     c = v[7]; d = *((volatile float *) (((char *) p) + 0x18)); e = *((volatile float *) (((char *) p) + 0x1c));
     a *= c;
     f = v[2]; g = v[5];
-    d *= (double) f;
+    d *= f;
     obj->unk_5c = 0;
     h = g * b;
     obj->unk_60 = 0;
