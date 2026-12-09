@@ -2036,7 +2036,7 @@ copy_c128_continue: ;
 extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f32 w, f32 h, f32 anim) {
     extern f32 lbl_80563960;
     extern const f32 lbl_80563964, lbl_80563980, lbl_80563984, lbl_80563988;
-    extern f32 fn_80216CB4(void);
+    extern f32 getScreenFadeFactor(void);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
     extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
@@ -2073,7 +2073,7 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
     flag = -1;
     if (disabled) flag = 0xFF808080;
     ((void (*)(s32, f32, f32, f32, f32, f32, s32, s32))drawPictureScaled)(*(s32 *)(self + 0x24), x, y, lbl_80563960, w, h, selected && active, flag);
-    time = fn_80216CB4();
+    time = getScreenFadeFactor();
     if (active) {
         f32 zero = lbl_80563960, half = lbl_80563980, one = lbl_80563964;
         f32 factor = (anim - zero) / one;
@@ -2139,7 +2139,7 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
 
 extern f32 lbl_80563960;
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
-extern f32 fn_80216CB4(void);
+extern f32 getScreenFadeFactor(void);
 extern void drawTexturedQuad(s32, s32, u32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma processor 750
@@ -2149,7 +2149,7 @@ void drawMenuEntryLayers(void *arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
      * layer uses a per-entry value from arg0's table at +0xCC, indexed by arg1. */
     s32 value = *(s32 *)(*(char **)((char *)arg0 + 0xCC) + arg1 * 0x14 + 0x10);
     drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 0, -1, x, y, lbl_80563960, w, h);
-    fn_80216CB4();
+    getScreenFadeFactor();
     drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 3, value, x, y, lbl_80563960, w, h);
     drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 6, -1, x, y, lbl_80563960, w, h);
 }
@@ -2419,7 +2419,7 @@ extern "C" void fn_80251B04(void *arg0) {
     extern u32 sScreenHeight;
     extern const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
     extern double __fabs(double);
-    extern f32 fn_80216CB4(void);
+    extern f32 getScreenFadeFactor(void);
     extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
     f32 temp_f3, temp_f10, f27, f26, f23;
     s32 off, i;
@@ -2432,7 +2432,7 @@ extern "C" void fn_80251B04(void *arg0) {
     drawTexturedQuad(*(s32 *)((char *)arg0 + 0x20), -1, sScreenHeight,
                 lbl_80563998 * temp_f3, lbl_8056399C, temp_f3, lbl_805639A0,
                 0.0f, 0.0f, lbl_805639A4, lbl_80563964);
-    f26 = fn_80216CB4();
+    f26 = getScreenFadeFactor();
     i = 0;
     off = 0;
     for (; i < *(s32 *)((char *)arg0 + 0x1C); off += 0xC, i++) {
