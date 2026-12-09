@@ -2328,26 +2328,26 @@ extern "C" f32 fn_8019DF88(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *ar
 }
 #pragma pop
 
-extern "C" s32 clipIntervalToSlab(f32* minT, f32* maxT, f32 origin, f32 dir, f32 extent) {
+/* Clip a ray parameter interval against one axis-aligned slab; updates [*minT, *maxT] and returns nonzero if it remains valid. */ extern "C" s32 clipIntervalToSlab(f32* minT, f32* maxT, f32 origin, f32 dir, f32 halfExtent) {
     /* Clip a ray parameter interval against one axis-aligned slab; updates [*minT, *maxT] and returns nonzero if it remains valid. */
     if ((f32)__fabs(dir) <= s_floatEpsilon) {
-        if (origin < -extent) goto ret0;
-        if (!(origin > extent)) goto ret1;
+        if (origin < -halfExtent) goto ret0;
+        if (!(origin > halfExtent)) goto ret1;
 ret0:
         return 0;
 ret1:
         return 1;
     }
     f32 diff;
-    f32 negExtent = -extent;
-    diff = extent - origin;
+    f32 negExtent = -halfExtent;
+    diff = halfExtent - origin;
     origin = negExtent - origin;
-    extent = diff / dir;
+    halfExtent = diff / dir;
     dir = origin / dir;
-    f32 tNear = (dir < extent) ? dir : extent;
+    f32 tNear = (dir < halfExtent) ? dir : halfExtent;
     f32 curMin = *minT;
     *minT = (curMin > tNear) ? curMin : tNear;
-    f32 tFar = (dir > extent) ? dir : extent;
+    f32 tFar = (dir > halfExtent) ? dir : halfExtent;
     f32 curMax = *maxT;
     *maxT = (curMax < tFar) ? curMax : tFar;
     if (*minT > *maxT) return 0;
