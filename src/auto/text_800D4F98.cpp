@@ -585,7 +585,7 @@ extern "C" void fn_800C3574(void *, void *, s32, s32, s32);
 extern "C" u32 lbl_802F4088[];
 extern "C" u32 lbl_802F4108[];
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_8055DD28; }
-extern "C" s32 lbl_8055DD30;
+extern "C" s32 sNandSlotLock;
 extern "C" s32 pfkGetSemaphore(s32);
 extern "C" s32 pfkReleaseSemaphore(s32);
 extern "C" s32 prfile2ReadBlocks(s32, s32, s32, s32, s32 *, s32);
@@ -13204,7 +13204,7 @@ extern "C" unsigned char lbl_80405D58[];
      * Errors: -20 bad handle, -21 slot busy, -22 no free slot.
      * (lbl_/fn_ names kept: rename_symbol unavailable for game symbols.) */
     #define NandSlots     lbl_80405D58
-    #define NandSemaphore lbl_8055DD30
+    #define NandSemaphore sNandSlotLock
     #define SLOT_STRIDE   0xF0
     #define SLOT_COUNT    0x17
     #define SLOT_KIND     0x04
@@ -13264,7 +13264,7 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
      * Errors: -20 bad handle / slot not found, -22 no matching slot.
      * (lbl_/fn_ names kept: rename_symbol unavailable for game symbols.) */
     #define NandSlots     lbl_80405D58
-    #define NandSemaphore lbl_8055DD30
+    #define NandSemaphore sNandSlotLock
     #define SLOT_STRIDE   0xF0
     #define SLOT_COUNT    0x17
     #define SLOT_FLAGS    0xE4
@@ -13306,22 +13306,22 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
 extern "C" s32 fn_800B8F20(s32 buffer, s32 path, s32 length, s32 offset, s32 *outBytes, s32 unused) {
     /* Read NAND data with locking: validates args, performs operation, returns status. */
     s32 result;
-    pfkGetSemaphore(lbl_8055DD30);
+    pfkGetSemaphore(sNandSlotLock);
     *outBytes = 0;
     if (buffer == 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
     if (path == 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
     result = prfile2ReadBlocks(offset, path, length, 0x200, outBytes, buffer);
     if (result != 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return result;
     }
-    pfkReleaseSemaphore(lbl_8055DD30);
+    pfkReleaseSemaphore(sNandSlotLock);
     return 0;
 }
 #pragma dont_inline reset
@@ -13330,28 +13330,28 @@ extern "C" s32 NandSlot_writeSectors(s32, s32, s32, s32, s32 *, s32);
 /* Read/resolve NAND data with locking: validates args, performs operation, returns status. */
 extern "C" s32 fn_800B8FE4(s32 buffer, s32 path, s32 length, s32 offset, s32 *outBytes, s32 unused) {
     s32 result;
-    pfkGetSemaphore(lbl_8055DD30);
+    pfkGetSemaphore(sNandSlotLock);
     *outBytes = 0;
     if (buffer == 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
     if (path == 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
     result = NandSlot_writeSectors(offset, path, length, 0x200, outBytes, buffer);
     if (result != 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return result;
     }
-    pfkReleaseSemaphore(lbl_8055DD30);
+    pfkReleaseSemaphore(sNandSlotLock);
     return 0;
 }
 
 #pragma opt_common_subs off
 #define NandSlots     lbl_80405D58
-#define NandSemaphore lbl_8055DD30
+#define NandSemaphore sNandSlotLock
 #define SLOT_STRIDE   0xf0
 #define SLOT_COUNT    0x17
 #define SLOT_ERROR    0xec
@@ -13464,9 +13464,9 @@ extern "C" s32 nandCloseFile(s32 fileId) {
     s32 nandCloseResult = 0;
     u16 slotIndex;
 
-    pfkGetSemaphore(lbl_8055DD30);
+    pfkGetSemaphore(sNandSlotLock);
     if (fileId == 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
 
@@ -13479,7 +13479,7 @@ extern "C" s32 nandCloseFile(s32 fileId) {
         }
     }
 
-    pfkReleaseSemaphore(lbl_8055DD30);
+    pfkReleaseSemaphore(sNandSlotLock);
     if (nandCloseResult != 0) {
         return -0x14;
     }
@@ -13495,9 +13495,9 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
     u32 groups;
     u8 *out = (u8 *)arg1;
 
-    pfkGetSemaphore(lbl_8055DD30);
+    pfkGetSemaphore(sNandSlotLock);
     if (arg0 == 0 || arg1 == 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
     for (index = 0; index < 0x17; index++) {
@@ -13508,7 +13508,7 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
         }
     }
     if (index == 0x17 ? -0x16 : 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
+        pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
     sectors = *(u32 *)(found + 0x54) >> 9;
@@ -13520,7 +13520,7 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
     *(u32 *)out = sectors;
     *(u16 *)(out + 8) = 0x200;
     *(u16 *)(out + 4) = (groups / 63) >> 9;
-    pfkReleaseSemaphore(lbl_8055DD30);
+    pfkReleaseSemaphore(sNandSlotLock);
     return 0;
 }
 
@@ -13558,7 +13558,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
         control[2] = (u32)(base + 0x15DC);
         typedef s32 (*InitFn)(void *, s32, s32);
         unsigned long result = ((InitFn)initSemaphore)((void *)control, 1, initCount);
-        lbl_8055DD30 = result;
+        sNandSlotLock = result;
         if (result == 0)
             return -0x15;
     }
@@ -13585,7 +13585,7 @@ block_11:
  * lbl_80405D58 (the table inside the prfile2 control block at lbl_80405D18,
  * which fn_800B94EC clears and puts its semaphore on).  Each slot holds one
  * NAND file opened to carry a FAT image, tagged with the file handle that
- * owns it; the table is walked by handle under the lbl_8055DD30 semaphore. */
+ * owns it; the table is walked by handle under the sNandSlotLock semaphore. */
 struct PF2FileSlot {
     u32 fileId;      /* 0x00 handle of the file owning the slot, 0 when free */
     char path[0x50]; /* 0x04 NAND path of the image file */
@@ -27786,7 +27786,7 @@ extern s32 lbl_8055DDD4;
 extern "C" f32 lbl_80560E40;
 extern "C" f32 lbl_80560E3C;
   extern "C" s32 fn_80060C7C(void*);
-  extern "C" s32 lbl_8055DD30;
+  extern "C" s32 sNandSlotLock;
   extern "C" s32 pfkGetSemaphore(s32);
   extern "C" s32 pfkReleaseSemaphore(s32);
   extern "C" s32 prfile2ReadBlocks(s32, s32, s32, s32, s32 *, s32);
