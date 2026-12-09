@@ -1,7 +1,7 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern u8 lbl_8055F8F0;
+extern u8 gZoneLiteActive;
 extern s32 lbl_8055CC58;
 extern char lbl_804BD740[];
 typedef struct { s32 a, b, c; f32 d; } Unk804BD790;
@@ -196,7 +196,7 @@ void initZoneLiteDisplay(void) {
     u32 i;
 
     result = (u8)fn_802A9048();
-    lbl_8055F8F0 = result;
+    gZoneLiteActive = result;
     if (result != 0) {
         fn_802A1120(&lbl_8055F8F8, &lbl_8055F908);
         value0 = *(f32 *)&lbl_8055F908;
@@ -228,7 +228,7 @@ void fn_802A93A4(void) {
     s32 *slot;
     s32 ref;
     u32 i;
-    if (lbl_8055F8F0 != 0) {
+    if (gZoneLiteActive != 0) {
         slot = (s32 *)lbl_804BD740;
         i = 0;
         do {
@@ -267,7 +267,7 @@ void fn_802A9428(void) {
     s32 index, kind, value, selected;
     s32 *current;
     f32 elapsed;
-    if (lbl_8055F8F0 == 0)
+    if (gZoneLiteActive == 0)
         return;
     selected = -1;
     index = getCurrentPlayerIndex();
@@ -328,6 +328,6 @@ void fn_802A95A8(f32 *pos, f32 *dir) {
 void fn_802A95AC(u8 value) {
     lbl_8055F8F1 = value;
 }
-extern u8 lbl_8055F8F0;
+extern u8 gZoneLiteActive;
 extern s32 lbl_8055CC58;
 extern f32 lbl_80564978;
