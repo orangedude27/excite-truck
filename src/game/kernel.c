@@ -852,7 +852,7 @@ typedef int (*ResetCallback)(int request, int mode);
 extern int dvdCancelAll(void); /* DVDCancelAll: non-zero when the cancel failed */
 extern int fn_802D9BF0(void); /* the disc/drive error state is set */
 extern int fn_802D9C04(void); /* that state is 1: the reset button, not a bad disc */
-extern int fn_8005EE7C(void); /* WPAD shutdown status */
+extern int wudGetStatusStub(void); /* WPAD shutdown status */
 extern void fn_800527CC(int); /* OSReset: hot-reset the console */
 extern void WPADTeardown(void); /* WPADiClose: start the controllers powering down */
 extern void OSReturnToMenu(void);
@@ -908,7 +908,7 @@ extern void OSShutdownSystem(void);
         Abend_Log(KERNEL_LOG_POWER_DOWN);
         WPADTeardown();
         Abend_Log(KERNEL_LOG_WAIT_WPAD);
-        while (fn_8005EE7C() == KERNEL_WPAD_SHUTTING_DOWN) {}
+        while (wudGetStatusStub() == KERNEL_WPAD_SHUTTING_DOWN) {}
         Abend_Log(KERNEL_LOG_WPAD_DOWN);
         OSShutdownSystem();
         return;

@@ -855,7 +855,7 @@ init_samples:
 }
 #pragma pop
 extern void WPADiInit(void);
-extern s32 fn_8005EE7C(void);
+extern s32 wudGetStatusStub(void);
 extern void KPADSetSensorHeight(void *, s32);
 extern u8 fn_80062458(void);
 extern void OSRegisterVersion(const char *);
@@ -875,7 +875,7 @@ void KPADInit(void) {
     u8 *p;
     s32 i;
     WPADiInit();
-    if (fn_8005EE7C() != 3) return;
+    if (wudGetStatusStub() != 3) return;
     p = lbl_8037C808;
     f29 = lbl_80560BD8;
     f30 = lbl_80560BE4;

@@ -171,7 +171,7 @@ void wpadAlloc(int size) {
 }
 #pragma scheduling on
 extern float lbl_805651A0, lbl_805651A4;
-extern int WPADTeardown(void), fn_8005EE20(void), fn_8005EE7C(void);
+extern int WPADTeardown(void), fn_8005EE20(void), wudGetStatusStub(void);
 extern int fn_80128684(void);
 extern int Abend_Log(const char *, ...);
 __declspec(section ".rodata") extern int lbl_8034D8B4, lbl_8034D8E8;
@@ -206,7 +206,7 @@ int wpadFree(unsigned int handle) {
             WPADTeardown();
         }
         ((void (*)(const char *, ...))Abend_Log)((const char *)&lbl_8034D8B4);
-        while (fn_8005EE7C() == 4)
+        while (wudGetStatusStub() == 4)
             ;
         ((void (*)(const char *, ...))Abend_Log)((const char *)&lbl_8034D8E8);
     }
@@ -280,7 +280,7 @@ void fn_802E7C64(void) {
     fn_800569D0();
     KPADInit();
     do {
-    } while (fn_8005EE7C() != 3);
+    } while (wudGetStatusStub() != 3);
     callbackSlot = lbl_80507268;
     controllerIndex = 0;
     do {
@@ -297,7 +297,7 @@ void fn_802E7C64(void) {
 extern int WPADSetSamplingCallback(int, int);
 extern int WPADiCloseChannel(int);
 extern int WPADTeardown(void);
-extern int fn_8005EE7C(void);
+extern int wudGetStatusStub(void);
 extern char lbl_8034D908[];
 extern int lbl_8034D8E8;
 extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
@@ -327,7 +327,7 @@ extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
 
     WPADTeardown();
     Abend_Log((const char *)lbl_8034D908);
-    while (fn_8005EE7C() == 4) {
+    while (wudGetStatusStub() == 4) {
     }
     Abend_Log((const char *)&lbl_8034D8E8);
 
@@ -793,7 +793,7 @@ void *RjoyGetKpadStatus(int controllerIndex) {
 extern int lbl_802FAE80[4];
 extern float lbl_805651A0, lbl_805651A4;
 extern unsigned char lbl_80505978[];
-extern int WPADTeardown(void), fn_8005EE20(void), fn_8005EE7C(void);
+extern int WPADTeardown(void), fn_8005EE20(void), wudGetStatusStub(void);
 extern int fn_80128684(void);
 extern int lbl_8034D8B4, lbl_8034D8E8;
 extern int fn_80128658(int, int *);

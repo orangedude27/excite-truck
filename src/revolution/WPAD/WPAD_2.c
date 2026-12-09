@@ -3344,7 +3344,7 @@ void fn_8005EE78(void) { fn_8006A7D0(); }
 /* WPAD-internal WUD library-status getter: tail-calls wudGetStatus so its
    status byte reaches the caller in r3; input initialization polls this until
    the library reports ready (status 3). */
-void fn_8005EE7C(void) { wudGetStatus(); }
+void wudGetStatusStub(void) { wudGetStatus(); }
 
 /* Return the cached DPD (pointer) sensitivity (1-5), loaded from System Config.
    Callers add this to 1.0 to scale the maximum cursor error distance. */
