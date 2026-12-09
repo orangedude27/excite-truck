@@ -235,33 +235,33 @@ extern "C" void fn_80297ED4(void) {
 
 #pragma dont_inline on
 /* Initialize race visual/effect subsystems and register the per-frame callback. */
-extern "C" void createRaceEffects(void) {
-    char *resourceNames = lbl_80349408;
-    int allocatedObject;
+/* Create the race effect subsystems (track effect system, BackfireMan, torch-fire man, boost-fire effects), optionally the scene torch fire, and register the per-frame car callback. */ extern "C" void createRaceEffects(void) {
+    char *effectNames = lbl_80349408;
+    int obj;
 
-    allocatedObject = operatorNew(0xC, resourceNames + 0x54);
-    if (allocatedObject != 0) {
-        allocatedObject = (int)fn_802988A4((void *)allocatedObject);
+    obj = operatorNew(0xC, effectNames + 0x54);
+    if (obj != 0) {
+        obj = (int)fn_802988A4((void *)obj);
     }
-    lbl_8055F7C8 = (void *)allocatedObject;
+    lbl_8055F7C8 = (void *)obj;
 
-    allocatedObject = operatorNew(0xA4, resourceNames + 0x64);
-    if (allocatedObject != 0) {
-        allocatedObject = (int)fn_8029B938((void *)allocatedObject);
+    obj = operatorNew(0xA4, effectNames + 0x64);
+    if (obj != 0) {
+        obj = (int)fn_8029B938((void *)obj);
     }
-    lbl_8055F7D8 = (void *)allocatedObject;
+    lbl_8055F7D8 = (void *)obj;
 
-    allocatedObject = operatorNew(0xA8, resourceNames + 0x70);
-    if (allocatedObject != 0) {
-        allocatedObject = fn_8029BD14(allocatedObject);
+    obj = operatorNew(0xA8, effectNames + 0x70);
+    if (obj != 0) {
+        obj = fn_8029BD14(obj);
     }
-    gTorchFireMan = (void *)allocatedObject;
+    gTorchFireMan = (void *)obj;
 
-    allocatedObject = operatorNew(0x164, resourceNames + 0x80);
-    if (allocatedObject != 0) {
-        allocatedObject = (int)setupBoostFireEffects((void *)allocatedObject);
+    obj = operatorNew(0x164, effectNames + 0x80);
+    if (obj != 0) {
+        obj = (int)setupBoostFireEffects((void *)obj);
     }
-    gBoostFireEffects = (void *)allocatedObject;
+    gBoostFireEffects = (void *)obj;
 
     if ((unsigned int)(*(unsigned int *)((char *)getSceneState() + 4) - 0x00180000) == 0x201) {
         fn_80297E90();
