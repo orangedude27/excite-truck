@@ -329,13 +329,16 @@ extern s32 RegisterTextureByName(void *, s32);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80340B2C[];
 void loadSw2Animation(void *anim, s32 animName) {
-    s32 byteOffset;
-    s32 entryIndex;
+    s32 texOffset;
+    s32 texIndex;
     u8 *swfData;
-    /* Loads an SW2 animation into anim: initializes it, reads the SWF data with
-       loadSwfData (logging an error with animName when the load fails), then walks
-       the texture entries, registering each named texture via RegisterTextureByName or
-       marking it invalid (-1) when it has no name. */
+    /* Loads an SW2 animation into anim: initializes the animation state (initAnimState),
+       loads the SWF resource by name (loadSwfData — on failure logs "SWF: Error loading
+       SW2 animation %s!" from lbl_80340B2C and stops), then walks the SWF's texture-entry
+       table (array at swfData+0x18, 0x14 bytes per entry): each entry with a name is
+       registered through RegisterTextureByName and its slot stored back in the entry,
+       while a nameless entry is marked invalid (-1). anim+0x10 is seeded from the SWF
+       header's count field at +4 minus one. */
     ((void (*)())initAnimState)();
     loadSwfData(anim, animName);
     swfData = *(u8 **)((u8 *)anim + 0x14);
@@ -344,19 +347,19 @@ void loadSw2Animation(void *anim, s32 animName) {
         return;
     }
     *(s32 *)((u8 *)anim + 0xC) = 0;
-    entryIndex = 0;
-    byteOffset = 0;
+    texIndex = 0;
+    texOffset = 0;
     *(s32 *)((u8 *)anim + 0x10) = *(s32 *)(swfData + 4) - 1;
-    while ((u32)entryIndex < *(u32 *)(*(u8 **)((u8 *)anim + 0x14) + 8)) {
-        u8 *texEntry = *(u8 **)(*(u8 **)((u8 *)anim + 0x14) + 0x18) + byteOffset;
+    while ((u32)texIndex < *(u32 *)(*(u8 **)((u8 *)anim + 0x14) + 8)) {
+        u8 *texEntry = *(u8 **)(*(u8 **)((u8 *)anim + 0x14) + 0x18) + texOffset;
         if ((s8)texEntry[4] != 0) {
             void *texture = (void *)RegisterTextureByName(texEntry + 4, 0);
-            *(void **)(*(u8 **)(*(u8 **)((u8 *)anim + 0x14) + 0x18) + byteOffset) = texture;
+            *(void **)(*(u8 **)(*(u8 **)((u8 *)anim + 0x14) + 0x18) + texOffset) = texture;
         } else {
             *(s32 *)texEntry = -1;
         }
-        byteOffset += 0x14;
-        entryIndex++;
+        texOffset += 0x14;
+        texIndex++;
     }
 }
 
