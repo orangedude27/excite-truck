@@ -12,7 +12,7 @@ extern s32 fn_80128668(void *);
 extern s32 freeArrayWithCallback(s32, void *);
 void *fn_80297654(void *, s32);
 extern char lbl_803493C0[];
-/* FlipBookElem -- the 8-byte element fn_802971B0 builds for a "FlipBookElem"
+/* FlipBookElem -- the 8-byte element createFlipBookElem builds for a "FlipBookElem"
  * scene node (that string is its allocation tag).  Its vtable lbl_803493C0:
  *   0x08 fn_80297814 destructor   0x0C fn_8029788C isValid
  *   0x10 fn_802978A8 duration     0x14 fn_802978A0 play(position, time)
@@ -39,7 +39,7 @@ __declspec(section ".sdata") extern char lbl_8055CA30[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Allocates an 8-byte object for a "FlipBookElem", initializes its vtable and a computed field from the "resource" and "config" virtual queries, and deletes it (returns NULL) if its validity check fails. */
-extern "C" void *fn_802971B0(void *arg0) {
+extern "C" void *createFlipBookElem(void *arg0) {
     struct Dummy {
         virtual void v0(int);
         virtual int v1();
@@ -341,7 +341,7 @@ extern "C" s32 updateFXSequence(void *sequence, void *position, float elapsed) {
 }
 #pragma pop
 /* Deleting destructor of a FlipBookElem -- slot 0x8 of its vtable, which
- * fn_802971B0 calls as destroy(1) when the element fails its validity check.
+ * createFlipBookElem calls as destroy(1) when the element fails its validity check.
  * It installs the destructor's vtable, releases the "FlipBook" keyframe
  * collection the element plays, and frees the element itself when the delete
  * flag says the caller allocated it. */
