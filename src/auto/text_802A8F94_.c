@@ -177,7 +177,7 @@ void fn_802A9090(f32 *pos, f32 *dir)
   }
 }
 extern u8 gZoneLiteCrossPos;
-extern volatile f32 lbl_8055F900[2];
+extern volatile f32 gZoneLiteSideNormal[2];
 extern volatile f32 gZoneLitePlaneNormal[2];
 extern char lbl_80349D88[];
 extern s32 fn_8012C33C(s32);
@@ -201,12 +201,12 @@ void initZoneLiteDisplay(void) {
         fn_802A1120(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
         value0 = *(f32 *)&gZoneLitePlaneNormal;
         value1 = *((f32 *)&gZoneLitePlaneNormal + 1);
-        *(f32 *)&lbl_8055F900 = value0;
+        *(f32 *)&gZoneLiteSideNormal = value0;
         entry = (s32 *)lbl_804BD740;
-        *((f32 *)&lbl_8055F900 + 1) = value1;
+        *((f32 *)&gZoneLiteSideNormal + 1) = value1;
         i = 0;
-        *(f32 *)&lbl_8055F900 = value1;
-        *((f32 *)&lbl_8055F900 + 1) = -value0;
+        *(f32 *)&gZoneLiteSideNormal = value1;
+        *((f32 *)&gZoneLiteSideNormal + 1) = -value0;
         do {
             if (fn_8012C33C(entry[0]) != 0)
                 entry[1] = mrModelCreateFromPath(entry[0], 0, 0);
