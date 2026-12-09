@@ -1247,7 +1247,7 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
  * cluster numbers the volume's heap can hold, 2 .. clusters + 1; a sector that
  * is not an FSInfo one simply leaves them unknown.  Always answers 0.
  */
-extern "C" s32 fn_800A5E00(void *volume, void *fsInfo, u32 *outFreeClusters, u32 *outNextFree) {
+extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *volume, void *fsInfo, u32 *outFreeClusters, u32 *outNextFree) {
     u32 sig1, sig2, trailer;      /* the sector's three signatures, host order */
     u32 freeClusters, nextFree;   /* 0x1E8 and 0x1EC, likewise */
 
@@ -27161,7 +27161,7 @@ done:
 extern "C" s32 fn_800A728C(void *);
 extern "C" s32 fn_800A71E0(s32, void *);
 extern "C" s32 fn_800A5AE4(void *, void *);
-extern "C" s32 fn_800A5E00(void *, void *, u32 *, u32 *);
+extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
 /* What fn_800A71E0 reads off a device: five words copied straight out of it,
  * of which the mount uses the last two. */
 struct VFiPFDeviceInfo {
@@ -27250,7 +27250,7 @@ struct VFiPFDeviceInfo {
             else result = -1;
             fn_800A7568(VF_VOL_DEVICE(p), 0); return result;
         }
-        if (fn_800A5E00(object, page->buffer, VF_VOL_FREE_CLUSTERS_REF(p), VF_VOL_NEXT_CLUSTER_REF(p))) { fn_800A7568(VF_VOL_DEVICE(p), 0); return -1; }
+        if (VFiPFFSInfo_ReadFreeClusters(object, page->buffer, VF_VOL_FREE_CLUSTERS_REF(p), VF_VOL_NEXT_CLUSTER_REF(p))) { fn_800A7568(VF_VOL_DEVICE(p), 0); return -1; }
     }
     return 0;
 }
