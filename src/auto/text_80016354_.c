@@ -499,7 +499,7 @@ extern void Abend_Panic(const char *, ...);
 __declspec(section ".sdata") extern char lbl_80558BD4[];
 __declspec(section ".sdata") extern char lbl_80558BE0[];
 extern void registerDriverFromNode(void *);
-extern void fn_80017010(void *);
+extern void registerVehicleFromNode(void *);
 #pragma cplusplus on
 extern "C" void registerDriversAndVehicles(void **arg0) {
     /* Iterate child nodes and dispatch "driver"/"vehicle" entries to their handlers. */
@@ -517,7 +517,7 @@ extern "C" void registerDriversAndVehicles(void **arg0) {
         if (stricmp(((Node *)child)->name(), lbl_80558BD4) == 0) {
             registerDriverFromNode(child);
         } else if (stricmp(((Node *)child)->name(), lbl_80558BE0) == 0) {
-            fn_80017010(child);
+            registerVehicleFromNode(child);
         }
     }
 }
@@ -629,7 +629,7 @@ extern int parseColorString(const char *);
 extern int fn_8013C8E8(char *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
-extern "C" void fn_80017010(void *arg0) {
+extern "C" void registerVehicleFromNode(void *arg0) {
 #pragma dont_inline on
     struct Interface {
         virtual void m0();
@@ -794,7 +794,7 @@ extern "C" void fn_80017010(void *arg0) {
 #pragma cplusplus reset
 extern char lbl_802FD00C[];
 extern char lbl_802FD040[];
-/* The two lists registerDriverFromNode and fn_80017010 build up, both allocated under the
+/* The two lists registerDriverFromNode and registerVehicleFromNode build up, both allocated under the
  * names in lbl_802FCEA8 and holding at most 50 entries:
  *   DriverInfo  { int id; int number; char name[0x40]; ... }  0x5C bytes
  *   VehicleInfo { int id; int number; ... char name[]; ... }  0xA8 bytes
