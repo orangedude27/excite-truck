@@ -220,7 +220,7 @@ void *findGridCell(s32 x, s32 y, s32 cellSize) {
 extern s32 fn_802BBD38(s16, s16, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_802BE8B4(s16 arg0, s16 arg1, s32 arg2)
+void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
 {
   typedef union 
   {

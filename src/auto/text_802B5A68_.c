@@ -1305,7 +1305,7 @@ void fn_802B7420(s16 x, s16 y, s32 value) {
 }
 
 extern s16 gTerrainDirtyBounds[4];
-extern s32 fn_802BE8B4(s16, s16, s16);
+extern s32 updateGridCellLod(s16, s16, s16);
 #pragma use_lmw_stmw off
 /* Subdivide the world grid at increasing block sizes (4..64) and submit any
  * block overlapping the current bounds in gTerrainDirtyBounds for rebuild when the
@@ -1330,7 +1330,7 @@ void fn_802B7434(void) {
                     endX >= gTerrainDirtyBounds[0] &&
                     y - size <= gTerrainDirtyBounds[3] &&
                     endY >= gTerrainDirtyBounds[2]) {
-                    fn_802BE8B4(x, y, size);
+                    updateGridCellLod(x, y, size);
                 }
                 {
                     s32 nextY = y + step;
