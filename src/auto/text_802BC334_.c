@@ -1415,7 +1415,7 @@ void fn_802BDFF4(void *node, int value) {
 /* True when `p` lies inside the 16-byte-element block [start, start + count * 16). */
 #pragma push
 #pragma dont_inline off
-static inline int mapBlockContains(char *block, void *p) {
+static inline int mapBlockContains(void *p, char *block) {
     int found = 0;
     if ((unsigned)p >= *(unsigned *)block && (unsigned)p < *(unsigned *)block + *(unsigned *)(block + 4) * 0x10) {
         found = 1;
