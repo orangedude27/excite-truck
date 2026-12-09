@@ -255,47 +255,52 @@ int drTexFormatHasAlpha(int texFormat) {
 
 #pragma push
 #pragma scheduling invalid_target
-void drApplyTexDescState(const void *arg0, const void *arg1)
+/* Copy a source texture descriptor's sampler/render state into a fresh DrTexRecord:
+ * wrap and filter both GX texture objects, then the blend mode, alpha reference
+ * and the render-state flags word applied when the record is bound. */
+void drApplyTexDescState(void *arg0, const void *arg1)
 {
-  u32 wrap = *((u32 *) (((u8 *) arg1) + 0x10));
+  DrTexRecord *record = (DrTexRecord *) arg0;
+  const DrTexDesc *desc = (const DrTexDesc *) arg1;
+  u32 wrap = desc->wrapMode;
   u32 t = (wrap >> 1) & 1;
   int wrapS = wrap & 1;
   int wrapT = (-t | t) >> 31;
-  if ((*((u32 *) (((u8 *) arg1) + 0x18)) & 2) == 0)
+  if ((desc->stateFlags & 2) == 0)
   {
-    GXInitTexObjFilter(((u8 *) arg0) + 0x24, 0, 0);
-    if ((*((u8 *) (((u8 *) arg0) + 0xCC))) != 0)
+    GXInitTexObjFilter(record->texObj, 0, 0);
+    if (record->hasAlphaTex != 0)
     {
-      GXInitTexObjFilter(((u8 *) arg0) + 0x78, 0, 0);
+      GXInitTexObjFilter(record->alphaTexObj, 0, 0);
     }
   }
-  GXInitTexObjWrapMode(((u8 *) arg0) + 0x24, wrapS, wrapT);
-  if ((*((u8 *) (((u8 *) arg0) + 0xCC))) != 0)
+  GXInitTexObjWrapMode(record->texObj, wrapS, wrapT);
+  if (record->hasAlphaTex != 0)
   {
-    GXInitTexObjWrapMode(((u8 *) arg0) + 0x78, wrapS, wrapT);
+    GXInitTexObjWrapMode(record->alphaTexObj, wrapS, wrapT);
   }
-  *((u32 *) (((u8 *) arg0) + 0xDC)) = *((u32 *) (((u8 *) arg1) + 0x0C));
-  *((u8 *) (((u8 *) arg0) + 0xE4)) = *((u8 *) (((u8 *) arg1) + 0x1C));
-  *((u32 *) (((u8 *) arg0) + 0xE0)) = 0;
-  if ((*((u32 *) (((u8 *) arg1) + 0x14))) & 1)
+  record->blendMode = desc->blendMode;
+  record->alphaRef = desc->alphaRef;
+  record->stateFlags = 0;
+  if (desc->depthFlags & 1)
   {
-    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 4;
+    record->stateFlags |= 4;
   }
-  if ((*((u32 *) (((u8 *) arg1) + 0x14))) & 2)
+  if (desc->depthFlags & 2)
   {
-    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 2;
+    record->stateFlags |= 2;
   }
-  if ((*((u32 *) (((u8 *) arg1) + 0x14))) == 7)
+  if (desc->depthFlags == 7)
   {
-    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 8;
+    record->stateFlags |= 8;
   }
-  if ((*((u32 *) (((u8 *) arg1) + 0x18))) & 4)
+  if (desc->stateFlags & 4)
   {
-    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x40;
+    record->stateFlags |= 0x40;
   }
-  if (drTexFormatHasAlpha(*((u32 *) arg1) & 0xFF) != 0)
+  if (drTexFormatHasAlpha(desc->format & 0xFF) != 0)
   {
-    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x100;
+    record->stateFlags |= 0x100;
   }
 }
 #pragma pop
