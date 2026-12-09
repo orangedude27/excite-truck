@@ -3,7 +3,7 @@
 // Static-init thunk fn_802CE858 (+ .ctors slot 0x802ED5B8) remains in
 // auto/text_802CE858_.c pending a promotion pass.
 int fn_80128668(void *);
-int fn_80128670(int);
+int freeNewArrayBlock(int);
 int fn_801342B0(int, int);
 char *strcpy(char *, const char *);
 void mrModelUnregisterTextures(int);
@@ -57,7 +57,7 @@ __declspec(section ".sdata") extern char lbl_8055D0A8[]; /* "modpool" - allocati
     if (manager != 0) {
         slotStorage = *(int *)manager;
         if (slotStorage != 0) {
-            fn_80128670(slotStorage - 0x10);
+            freeNewArrayBlock(slotStorage - 0x10);
         }
         fn_801342B0(*(int *)((char *)manager + 4), 1);
         fn_80128668(manager);

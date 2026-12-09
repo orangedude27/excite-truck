@@ -535,7 +535,7 @@ void fn_8015F584(int *slot) {
     void *object = *(void **)slot;
     if (object != 0) {
         if (object != 0) {
-            fn_80128670(((s32 *)object)[3]);
+            freeNewArrayBlock(((s32 *)object)[3]);
             if (object != 0) {
                 ((s32 *)object)[0] = 0;
                 ((s32 *)object)[1] = 0;
@@ -552,7 +552,7 @@ void fn_8015F584(int *slot) {
    (whose block starts 0x10 before the pointer kept at +0x0C), then the record
    itself, and clears the slot. */
 void fn_8015F5F4(int *slot) {
-    #define Mem_freeArray  fn_80128670   /* free what operatorNewArray allocated */
+    #define Mem_freeArray  freeNewArrayBlock   /* free what operatorNewArray allocated */
     #define Mem_freeObject fn_80128668   /* free what operatorNew allocated */
     /* A record of 0x10-byte entries; +0x0C is the array's own pointer, the
        block behind it holding the allocator's cookie 0x10 bytes earlier. */

@@ -94,7 +94,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" float readFrameTime(void);
     extern "C" void fn_80298B48(void*);
     extern "C" void fn_802976DC(void);
-    extern "C" void fn_80128670(int);
+    extern "C" void freeNewArrayBlock(int);
   extern "C" void transformEffectEntryPosition(void*, void* = 0);
   extern "C" void releaseTextureRef(int);
   extern "C" void fn_8029BDC4(void*);
@@ -584,7 +584,7 @@ extern "C" void* fn_80298A4C(void* self, int shouldDelete) {
             fields[2] = 0;
         }
         fn_8028E398(fields[1]);
-        if (fields[0] != 0) fn_80128670((int)fields[0] - 0x10);
+        if (fields[0] != 0) freeNewArrayBlock((int)fields[0] - 0x10);
         fields[0] = 0;
         if (shouldDelete > 0) fn_80128668(self);
     }

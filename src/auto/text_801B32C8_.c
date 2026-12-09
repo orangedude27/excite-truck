@@ -20,7 +20,7 @@ extern f32 sCurrentGameTime;
 extern f32 lbl_80562630;
 extern f32 lbl_80562650;
 extern const s32 sSoundTable[39];
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 extern void fn_80128668(void*);
 extern void __array_delete(void*, void*, s32, s32);
 extern void* fn_801B3BD4(void*, s32);
@@ -567,7 +567,7 @@ void* fn_801B3D24(void* obj, s32 shouldFree) {
         s32 i;
 
         for (i = 0; i < 6; i++) {
-            fn_80128670(*slot);
+            freeNewArrayBlock(*slot);
             slot += 3;
         }
         __array_delete((u8*)obj + 0x2FC, (void*)fn_801B3BD4, 0x2C, 0x10);

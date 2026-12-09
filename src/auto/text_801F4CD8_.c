@@ -142,7 +142,7 @@ extern char *lbl_8033AC9C[5];
 extern char lbl_8033AD08[];
 extern int stricmp(const char *, const char *);
 extern void fn_8012F9E8(void *, void *, void *);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 /* Look up an anchor style name in lbl_8033AC9C (5 entries); return 1-based index on match, or 0 after logging "mesh: invalid anchor style %s". */
 int getAnchorStyleIndex(const char *styleName) {
     unsigned int index;
@@ -852,10 +852,10 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 /* Free the texture-coordinate buffer at +0xC and the paired position buffer block at +0x0 (cookie at -0x10). */
 void fn_801F6358(void *entry) {
     int positionBlock;
-    fn_80128670(*(int *)((char *)entry + 0xC));
+    freeNewArrayBlock(*(int *)((char *)entry + 0xC));
     positionBlock = *(int *)entry;
     if (positionBlock != 0) {
-        fn_80128670(positionBlock - 0x10);
+        freeNewArrayBlock(positionBlock - 0x10);
     }
 }
 
@@ -869,9 +869,9 @@ void fn_801F639C(void *arg0) {
     ClothPin *pins = entry->pins;
 
     if (pins != 0) {
-        fn_80128670((int)pins - 0x10);
+        freeNewArrayBlock((int)pins - 0x10);
     }
-    fn_80128670((int)entry->edges);
+    freeNewArrayBlock((int)entry->edges);
     fn_801F6358(entry);
     releaseTextureRef(entry->textureId);
 }

@@ -21,7 +21,7 @@ extern void Abend_Log(void *, ...);
 #define gStaticShadowRecords lbl_8055F7A8 /* the "static shadows" heap block */
 #define gStaticShadowCount   lbl_8055F7AC /* entries in use, of the 0x80 allocated */
 #define Model_releaseInstance fn_802C6CF8 /* mrmodel: drop one model instance */
-#define Mem_freeArray        fn_80128670  /* free a block operatorNewArray allocated */
+#define Mem_freeArray        freeNewArrayBlock  /* free a block operatorNewArray allocated */
 
 /* One entry of the static-shadow list (addStaticShadow appends, fn_80297AFC draws,
  * fn_80297A84 releases): the mrmodel instance made from the caller's model, the
@@ -167,7 +167,7 @@ void fn_80297A30(void) {
 extern void *lbl_8055F7A8;
 extern int lbl_8055F7AC;
 extern const char lbl_803493F8[];
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void fn_802C6CF8(void *);
 extern void *operatorNewArray(int, const char *);
 extern void *fn_8002F37C(void (*)(void), int, int, int);

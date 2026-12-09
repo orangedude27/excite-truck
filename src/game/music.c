@@ -118,7 +118,7 @@ f32 fn_8020A5F0(void) {
     return lbl_8055EDD8;
 }
 
-s32 fn_80128670(s32);               /* free an allocation made by operatorNewArray */
+s32 freeNewArrayBlock(s32);               /* free an allocation made by operatorNewArray */
 s32 releaseCallbackSlot(s32, void*);        /* unregister callback arg1 under handle arg0 */
 void fn_8020A634(void);             /* clear the "music: play!" flag */
 void fn_80209FFC(void);             /* "Music" volume callback */
@@ -284,7 +284,7 @@ void fn_8020A400(void) {
     musicSlot = (MusicSlot*)MUSIC_SLOTS;
     slotIndex = 0;
     do {
-        fn_80128670(musicSlot->buffer);
+        freeNewArrayBlock(musicSlot->buffer);
         slotIndex += 1;
         musicSlot->buffer = 0;
         musicSlot = (MusicSlot*)((s32)musicSlot + 8);

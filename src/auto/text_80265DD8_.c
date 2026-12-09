@@ -179,7 +179,7 @@ extern void samplePathAtDistance(int *, void *, float);
 extern float lbl_80563C28;
 extern float lbl_80563C9C;
 extern char lbl_80499950[];
-extern void fn_80128670(void);
+extern void freeNewArrayBlock(void);
 extern void fn_8013530C(void *, int);
 extern void fn_80268BD4(void *, int, float, float);
 
@@ -1626,7 +1626,7 @@ void fn_80268358(void *arg0) {
             matPtr[10] = frame.pos[1];
             matPtr[11] = frame.pos[2];
             if (frame.obj.resource != 0) {
-                fn_80128670();
+                freeNewArrayBlock();
             }
             frame.obj.resource = 0;
             fn_8013530C(&frame.obj, 0);
@@ -1823,7 +1823,7 @@ void fn_80268D94(void) {
     fn_80135DC4(&object, 0, 0);
     fn_80268BD4(lbl_80499920, *(int *)((char *)object.context + 0x1C), lbl_80563C20, lbl_80563C98);
     if (object.resource != 0) {
-        ((void (*)(int))fn_80128670)(object.resource);
+        ((void (*)(int))freeNewArrayBlock)(object.resource);
     }
     object.resource = 0;
     fn_8013530C(&object, 0);
@@ -1854,7 +1854,7 @@ void fn_80268E00(void) {
     }
     fn_80268BD4(lbl_80499950, result.value, result.fraction, lbl_80563C9C);
     if (object.resource != 0) {
-        ((void (*)(int))fn_80128670)(object.resource);
+        ((void (*)(int))freeNewArrayBlock)(object.resource);
     }
     object.resource = 0;
     fn_8013530C(&object, 0);
@@ -2235,7 +2235,7 @@ extern void fn_802735F4(int, int);
 extern void fn_80135DC4(void *, int, int);
 extern float fn_80134E34(float);
 extern void samplePathAtDistance(int *, void *, float);
-extern void fn_80128670(void);
+extern void freeNewArrayBlock(void);
 extern void fn_8013530C(void *, int);
 extern void fn_80268BD4(void *, int, float, float);
 extern float lbl_80563C28;

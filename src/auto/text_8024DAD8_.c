@@ -22,7 +22,7 @@ extern char *strncpy(char *, const char *, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 static inline void CleanupEntries(void *table) {
     extern s32 releaseTextureRef(s32);
-    extern s32 fn_80128670(s32);
+    extern s32 freeNewArrayBlock(s32);
     extern s32 fn_80128668(void *);
     s32 offset, i;
     u8 *entry;
@@ -34,7 +34,7 @@ static inline void CleanupEntries(void *table) {
             releaseTextureRef(*(s32 *)(entry + 0x20));
             releaseTextureRef(*(s32 *)(entry + 0x24));
         }
-        fn_80128670(*(s32 *)table);
+        freeNewArrayBlock(*(s32 *)table);
         fn_80128668(table);
     }
 }
@@ -120,7 +120,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern s32 fn_80128314(s32);
     extern s32 fn_80265D58(void);
     extern void fn_80257C10(void *);
-    extern s32 fn_80128670(s32);
+    extern s32 freeNewArrayBlock(s32);
     extern s32 releaseArtSet(s32);
     extern s32 releaseTextureRef(s32);
     extern s32 MRollStatLabel_init(void);
@@ -291,13 +291,13 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                     ((ObjV *)owned)->v2(1);
                 }
                 *(void **)m.sub = lbl_803444D8;
-                fn_80128670(*(s32 *)(m.sub + 0xcc));
+                freeNewArrayBlock(*(s32 *)(m.sub + 0xcc));
                 if (--lbl_8055F2E8 == 0) {
                     CleanupEntries(lbl_8055F2E4);
                     lbl_8055F2E4 = 0;
                 }
                 *(void **)m.sub = lbl_8034453C;
-                fn_80128670(*(s32 *)(m.sub + 0x18));
+                freeNewArrayBlock(*(s32 *)(m.sub + 0x18));
                 releaseArtSet(*(s32 *)(m.sub + 0x24));
                 releaseTextureRef(*(s32 *)(m.sub + 0x20));
                 continue;
@@ -308,13 +308,13 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                 ((ObjV *)owned)->v2(1);
             }
             *(void **)m.sub = lbl_803444D8;
-            fn_80128670(*(s32 *)(m.sub + 0xcc));
+            freeNewArrayBlock(*(s32 *)(m.sub + 0xcc));
             if (--lbl_8055F2E8 == 0) {
                 CleanupEntries(lbl_8055F2E4);
                 lbl_8055F2E4 = 0;
             }
             *(void **)m.sub = lbl_8034453C;
-            fn_80128670(*(s32 *)(m.sub + 0x18));
+            freeNewArrayBlock(*(s32 *)(m.sub + 0x18));
             releaseArtSet(*(s32 *)(m.sub + 0x24));
             releaseTextureRef(*(s32 *)(m.sub + 0x20));
         }
@@ -326,13 +326,13 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
 
     gMenuScreen = 0;
     *(void **)m.screen = lbl_803444D8;
-    fn_80128670(*(s32 *)(m.screen + 0xcc));
+    freeNewArrayBlock(*(s32 *)(m.screen + 0xcc));
     if (--lbl_8055F2E8 == 0) {
         CleanupEntries(lbl_8055F2E4);
         lbl_8055F2E4 = 0;
     }
     *(void **)m.screen = lbl_8034453C;
-    fn_80128670(*(s32 *)(m.screen + 0x18));
+    freeNewArrayBlock(*(s32 *)(m.screen + 0x18));
     releaseArtSet(*(s32 *)(m.screen + 0x24));
     releaseTextureRef(*(s32 *)(m.screen + 0x20));
     __array_delete(m.res, MRollStatLabel_deletingDestructor, 0x28, 5);
@@ -350,7 +350,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
 extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
     extern unsigned char lbl_80344410[];
     extern unsigned char lbl_8034453C[];
-    extern s32 fn_80128670(s32);
+    extern s32 freeNewArrayBlock(s32);
     extern s32 releaseArtSet(s32);
     extern s32 releaseTextureRef(s32);
     extern s32 fn_80128668(void *);
@@ -363,11 +363,11 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
         if (entryList != 0) entryList->f2(1);
         if (list != 0) {
             *(void **)list = lbl_803444D8;
-            fn_80128670(*(s32 *)((u8 *)list + 0xCC));
+            freeNewArrayBlock(*(s32 *)((u8 *)list + 0xCC));
             if (--lbl_8055F2E8 == 0) { CleanupEntries(lbl_8055F2E4); lbl_8055F2E4 = 0; }
             if (list != 0) {
                 *(void **)list = lbl_8034453C;
-                fn_80128670(*(s32 *)((u8 *)list + 0x18));
+                freeNewArrayBlock(*(s32 *)((u8 *)list + 0x18));
                 releaseArtSet(*(s32 *)((u8 *)list + 0x24));
                 releaseTextureRef(*(s32 *)((u8 *)list + 0x20));
             }
@@ -385,7 +385,7 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
 void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     extern unsigned int gMenuScreen;
     extern unsigned char sMenuEntityVtbl[];
-    extern s32 fn_80128670(s32);
+    extern s32 freeNewArrayBlock(s32);
     extern s32 releaseArtSet(s32);
     extern s32 releaseTextureRef(s32);
     extern s32 fn_80128668(void *);
@@ -393,14 +393,14 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
         gMenuScreen = 0;
         if (screen != 0) {
             *(void **)screen = sMenuScreenVtbl;
-            fn_80128670(*(s32 *)((u8 *)screen + 0xCC));
+            freeNewArrayBlock(*(s32 *)((u8 *)screen + 0xCC));
             if (--sMenuRecordRefs == 0) {
                 CleanupEntries(sMenuRecords);
                 sMenuRecords = 0;
             }
             if (screen != 0) {
                 *(void **)screen = sMenuEntityVtbl;
-                fn_80128670(*(s32 *)((u8 *)screen + 0x18));
+                freeNewArrayBlock(*(s32 *)((u8 *)screen + 0x18));
                 releaseArtSet(*(s32 *)((u8 *)screen + 0x24));
                 releaseTextureRef(*(s32 *)((u8 *)screen + 0x20));
             }
@@ -413,7 +413,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
 /* Destroys a menu screen object through its two base vtables, dropping the shared record-table refcount, and frees it when deleteFlag is positive; unlike destroyMenuScreen it leaves the global current-screen pointer alone. */ /* Destroy a menu screen object: restore its two base vtables, release the resource at +0xCC, drop the shared record table's refcount (cleaning it up at zero), release the art set at +0x24 and the object at +0x20, then free the object when deleteFlags > 0. Unlike destroyMenuScreen it leaves the global current-screen pointer alone. */ void *destroyMenuScreenObject(void *object, s32 deleteFlags) {
     extern unsigned char sMenuScreenVtbl[];
     extern unsigned char sMenuEntityVtbl[];
-    extern s32 fn_80128670(s32);
+    extern s32 freeNewArrayBlock(s32);
     extern s32 releaseArtSet(s32);
     extern s32 releaseTextureRef(s32);
     extern s32 fn_80128668(void *);
@@ -424,14 +424,14 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
      * destroyMenuScreen this does not clear the global current-screen pointer. */
     if (object != 0) {
         *(void **)object = sMenuScreenVtbl;
-        fn_80128670(*(s32 *)((u8 *)object + 0xCC));
+        freeNewArrayBlock(*(s32 *)((u8 *)object + 0xCC));
         if (--sMenuRecordRefs == 0) {
             CleanupEntries(sMenuRecords);
             sMenuRecords = 0;
         }
         if (object != 0) {
             *(void **)object = sMenuEntityVtbl;
-            fn_80128670(*(s32 *)((u8 *)object + 0x18));
+            freeNewArrayBlock(*(s32 *)((u8 *)object + 0x18));
             releaseArtSet(*(s32 *)((u8 *)object + 0x24));
             releaseTextureRef(*(s32 *)((u8 *)object + 0x20));
         }
@@ -1098,7 +1098,7 @@ loop_76:
 #pragma pop
 typedef unsigned int u32;
 extern unsigned char lbl_8034453C[];
-extern s32 fn_80128670(s32);
+extern s32 freeNewArrayBlock(s32);
 extern s32 releaseArtSet(s32);
 extern s32 releaseTextureRef(s32);
 extern s32 fn_80128668(void *);
@@ -1106,7 +1106,7 @@ void *fn_8024FB64(void *this_, s32 shouldFree) {
     /* Destructor-like cleanup: reset vtable, release owned resources, optionally free storage. */
     if (this_ != 0) {
         *(void **)this_ = lbl_8034453C;
-        fn_80128670(*(s32 *)((u8 *)this_ + 0x18));
+        freeNewArrayBlock(*(s32 *)((u8 *)this_ + 0x18));
         releaseArtSet(*(s32 *)((u8 *)this_ + 0x24));
         releaseTextureRef(*(s32 *)((u8 *)this_ + 0x20));
         if (shouldFree > 0) fn_80128668(this_);
@@ -2833,7 +2833,7 @@ void *fn_802522A8(void *arg0, s32 deleteFlags) {
 
     if (arg0 != 0) {
         if (&list->records != 0) {
-            fn_80128670((s32)list->allocation); // MemFree(block, "new[]")
+            freeNewArrayBlock((s32)list->allocation); // MemFree(block, "new[]")
             if (&list->records != 0) {
                 list->records = 0;
                 list->count = 0;

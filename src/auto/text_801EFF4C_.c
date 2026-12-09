@@ -720,7 +720,7 @@ int fn_801F0AA0(void)
 
   return (int) p;
 }
-int fn_80128670(int);
+int freeNewArrayBlock(int);
 void fn_802C6CF8(int);
 #pragma push
 #pragma use_lmw_stmw off
@@ -744,7 +744,7 @@ int freeWheelMods(int unused) {
             fn_802C6CF8(((WheelModRecord *)wheelModTable)[i].shadowLods.lods[l].model);
         }
     }
-    fn_80128670(wheelModTable);
+    freeNewArrayBlock(wheelModTable);
     wheelModTable = 0;
     wheelModCount = 0;
 }

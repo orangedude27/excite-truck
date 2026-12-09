@@ -19,7 +19,7 @@ struct Ctx801DACA0 {
 };
 #pragma cplusplus reset
 extern void *fn_80128668(void *);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern int lbl_80339288[];
 extern float fn_801DA6B8(int);
 extern void *operatorNew(int, void *);
@@ -222,7 +222,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
 void *__dt__14CollisionSpaceFv_801DAB70(void *this_, int flag) {
     if (this_ != 0) {
         *(void **)this_ = lbl_80339288;
-        fn_80128670(*(void **)((char *)this_ + 4));
+        freeNewArrayBlock(*(void **)((char *)this_ + 4));
         if (flag > 0)
             fn_80128668(this_);
     }

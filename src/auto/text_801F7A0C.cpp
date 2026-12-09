@@ -258,7 +258,7 @@ struct F92Node {
 
 extern "C" void fn_801FA010(void **);
 extern "C" void fn_80204020(void);
-extern "C" void fn_80128670(void *);
+extern "C" void freeNewArrayBlock(void *);
 extern "C" void fn_801FA0B0(void **);
 extern "C" void fn_801F9A24(F92Node **);
 extern "C" s32 applyStaticGobActiveEvent(void *);
@@ -1929,7 +1929,7 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
 extern void fn_801EF024(void *);
 extern void fn_80204020(void);
 extern void fn_80128668(void);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 /* Shutdown/teardown: unregister callback, reset global handle/state slots,
  * then clear/destroy the tracked subsystem collections and objects. */
 extern "C" void fn_801F9F08(void) {
@@ -1942,7 +1942,7 @@ extern "C" void fn_801F9F08(void) {
     }
     staticObjectListHead = 0;
     if (staticGobIdTable != 0) {
-        fn_80128670((void *)staticGobIdTable);
+        freeNewArrayBlock((void *)staticGobIdTable);
     }
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobList);
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobListDrawLast);
@@ -1957,7 +1957,7 @@ extern "C" void fn_802C6CF8(s32);
 void fn_801EF024(void *);
 void fn_80204020(void);
 void fn_80128668(void);
-void fn_80128670(void);
+void freeNewArrayBlock(void);
 extern "C" void fn_801FA010(void **);
 void fn_801F9A24(void *);
 extern "C" void fn_801FA0B0(void **);
@@ -1969,7 +1969,7 @@ extern "C" void fn_801E6CC4(void *);
 extern "C" void fn_801E6B98(void *);
 void fn_801EF024(void *);
 void fn_80204020(void);
-void fn_80128670(void);
+void freeNewArrayBlock(void);
 void fn_801F9A24(void *);
 void fn_801FA138(void *);
 /* Clears a linked list of texture name connections, releasing each node's texture and freeing the node. */

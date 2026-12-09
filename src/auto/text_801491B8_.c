@@ -2157,9 +2157,9 @@ extern "C" void *createBetamaster(void) {
     return obj;
 }
 
-extern void fn_80128670(long);
+extern void freeNewArrayBlock(long);
 #pragma cplusplus on
-extern "C" void fn_80128670(s32);
+extern "C" void freeNewArrayBlock(s32);
 extern "C" void fn_80128668(void *);
 extern "C" void *destroyRaceEntry(void *object, s32 shouldFree) {
     /* One of the 8 per-car race entries the betarace manager builds at
@@ -2177,7 +2177,7 @@ extern "C" void *destroyRaceEntry(void *object, s32 shouldFree) {
         /* Drop the bonus item list the entry owns (the two address tests are
          * the original's; only the pointer at 0x74 decides anything). */
         if (&entry->field_6C != 0 && &entry->items != 0 && entry->items != 0) {
-            fn_80128670((s32)entry->items);
+            freeNewArrayBlock((s32)entry->items);
             entry->items = 0;
             entry->itemCount = 0;
         }
@@ -2401,7 +2401,7 @@ void fn_8014E704(void) {
 
 }
 
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 extern void *betamasterInstance;
 extern s32 lbl_80559F40;
 #pragma cplusplus on

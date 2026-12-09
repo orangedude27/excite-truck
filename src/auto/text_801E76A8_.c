@@ -4,7 +4,7 @@
 extern void *operatorNew(int, void *);
 extern void *fn_801E76A8(void *, int);
 extern void drawFifoTriangles(int, int, int, int);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void fn_80128668(void *);
 #pragma small_data off
 extern char lbl_80339B90[];
@@ -39,8 +39,8 @@ void *fn_801E76A8(void *list, int vertexCapacity) {
  * and 0x0, then optionally freeing the object storage. */
 void *__dt__12PhysicsWorldFv_801E7730(void *object, int shouldDelete) {
     if (object != 0) {
-        fn_80128670(*(void **)((char *)object + 0xC));
-        fn_80128670(*(void **)((char *)object + 0));
+        freeNewArrayBlock(*(void **)((char *)object + 0xC));
+        freeNewArrayBlock(*(void **)((char *)object + 0));
         if (shouldDelete > 0) fn_80128668(object);
     }
     return object;

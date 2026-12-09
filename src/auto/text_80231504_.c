@@ -213,7 +213,7 @@ extern char *strcpy(char *, const char *);
 extern char lbl_80340440[];
 extern void releaseTextureRef(void *);
 extern void releaseResource(void *);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void *lbl_8055F060;
 extern s32 lbl_8055F058;
 extern s32 lbl_8055F06C;
@@ -345,7 +345,7 @@ s32 fn_802315FC(s32 arg0) {
     if ((entry->useCount -= 1) < 1) {
         releaseTextureRef(*(void **)entry->block);
         releaseResource((void *)entry->block);
-        fn_80128670((void *)entry->name);
+        freeNewArrayBlock((void *)entry->name);
         base = gTexBlockTable;
         last = *(s32 *)(base + 0x168) - 1;
         lastOffset = last * 0xC;
@@ -790,7 +790,7 @@ void fn_802324D8(void) {
         ((void (*)(const char *, ...))Abend_Log)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
         freeTextureSlot(((GTexCacheEntry *)entry)->block->resourceIndex);
         releaseResource(((GTexCacheEntry *)entry)->block);
-        fn_80128670(((GTexCacheEntry *)entry)->name);
+        freeNewArrayBlock(((GTexCacheEntry *)entry)->name);
         offset += 0xC;
         i++;
     }
@@ -1759,7 +1759,7 @@ void fn_80234470(void) {
     /* Release the active font and free the text-queue buffer, clearing both globals. */
     releaseFontBlock(gActiveFont);
     gActiveFont = 0;
-    fn_80128670((void *)gTextQueue);
+    freeNewArrayBlock((void *)gTextQueue);
     gTextQueue = 0;
 }
 

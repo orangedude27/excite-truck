@@ -704,7 +704,7 @@ void ModelDisplayNode_PoolInit(void *entry) {
     *entry = 0;
 }
 
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void MRModel_GetResourceName(void *);
 extern const char lbl_8034B258[];
 extern const char lbl_8034B294[];
@@ -727,7 +727,7 @@ struct MasterList {
 };
 
 #define fn_802C6080_free1(list) do { \
-    fn_80128670((list)->buf); \
+    freeNewArrayBlock((list)->buf); \
     (list)->buf = 0; \
     (list)->capacity = 0; \
     (list)->count = 0; \
@@ -736,7 +736,7 @@ struct MasterList {
 #define fn_802C6080_free2(list) do { \
     void *buf = (list)->buf; \
     if (buf != 0) { \
-        fn_80128670((char *)buf - 0x10); \
+        freeNewArrayBlock((char *)buf - 0x10); \
     } \
     (list)->count = 0; \
     (list)->buf = 0; \
@@ -768,13 +768,13 @@ void fn_802C6080(void) {
     }
 
     e7c = (struct SubList *)(base + 0x7C);
-    fn_80128670(e7c->buf);
+    freeNewArrayBlock(e7c->buf);
     ptr = *(void **)(base + 0x70 + 8);
     e7c->buf = 0;
     e7c->capacity = 0;
     *(int *)(base + 0x7C) = 0;
     if (ptr != 0) {
-        fn_80128670((char *)ptr - 0x10);
+        freeNewArrayBlock((char *)ptr - 0x10);
     }
 
     e58 = (struct SubList *)(base + 0x58);
@@ -783,21 +783,21 @@ void fn_802C6080(void) {
     *(int *)(base + 0x70) = zero;
     *(void **)(base + 0x70 + 8) = (void *)zero;
     *(int *)(base + 0x70 + 4) = zero;
-    fn_80128670(ptr);
+    freeNewArrayBlock(ptr);
 
     e = (struct SubList *)base;
     e58->buf = (void *)zero;
     ptr = e->buf;
     e58->capacity = zero;
     *(int *)(base + 0x58) = zero;
-    fn_80128670(ptr);
+    freeNewArrayBlock(ptr);
 
     e->buf = (void *)zero;
     ptr = *(void **)(base + 0x64 + 8);
     e->capacity = zero;
     *(int *)base = zero;
     if (ptr != 0) {
-        fn_80128670((char *)ptr - 0x10);
+        freeNewArrayBlock((char *)ptr - 0x10);
     }
 
     *(int *)(base + 0x64) = 0;

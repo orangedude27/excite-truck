@@ -32,7 +32,7 @@ extern int fn_801C109C(int, int, int, int);
 extern "C" int fn_80128668(int);
 extern int lbl_8055A950;
 extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int, int);
-extern "C" int fn_80128670(int);
+extern "C" int freeNewArrayBlock(int);
 #pragma dont_inline on
 extern "C" int operatorNewArray(int, const char *);
 extern "C" char lbl_80336AF0[];
@@ -96,13 +96,13 @@ extern "C" int fn_801C109C(int arg0, int arg1, int arg2, int arg3, int arg4) {
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer()
  * -- CodeWarrior's deleting destructor.  fn_801C1C1C allocates the 0x70-byte
  * object and fn_801C109C stores at +0 the one block operatorNewArray made for all
- * of its arrays; this frees that block (fn_80128670 is the free routine for
+ * of its arrays; this frees that block (freeNewArrayBlock is the free routine for
  * operatorNewArray blocks) and, when the destructor was called through delete
  * (flag > 0), the object itself (fn_80128668).  fn_801C1C7C is the release
  * helper that passes 0 here and frees the object itself afterwards. */
 extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int self, int shouldDelete) {
     if (self != 0) {
-        fn_80128670(*(int *)self);
+        freeNewArrayBlock(*(int *)self);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -223,8 +223,8 @@ void fn_801C1364(int arg0)
   float diffB[3];
   float d1[3];
   float d2[3];
-  float *out;
   float *m;
+  float *out;
   int offset;
   int i;
   char *e;
@@ -271,7 +271,7 @@ void fn_801C1364(int arg0)
         else
         {
           out[0] = (m[6] * (*((float *) (e + 0x10)))) + ((m[3] * (*((float *) (e + 0xC)))) + (m[0] * (*((float *) (e + 8)))));
-          out[1] = (m[7] * (*((float *) (e + 0x10)))) + ((m[4] * (*((float *) (e + 0xC)))) + (m[1] * (*((float *) (e + 8)))));
+          out[1] = (m[7] * (*((float *) (e + 0x10)))) + ((m[4] * (*((float *) (e + 0xC)))) + (((0, m[1])) * (*((float *) (e + 8)))));
           out[2] = (m[8] * (*((float *) (e + 0x10)))) + ((m[2] * (*((float *) (e + 8)))) + (m[5] * (*((float *) (e + 0xC)))));
         }
         out[0] += m[9];
@@ -337,7 +337,7 @@ void fn_801C1364(int arg0)
         {
           frame[0] = ((*((float *) (en + 0x14))) * mat[6]) + (((*((float *) (en + 0xC))) * mat[0]) + ((*((float *) (en + 0x10))) * mat[3]));
           frame[1] = ((*((float *) (en + 0x14))) * mat[7]) + (((*((float *) (en + 0xC))) * mat[1]) + ((*((float *) (en + 0x10))) * mat[4]));
-          frame[2] = ((*((float *) (en + 0x14))) * mat[8]) + (((*((float *) (en + 0xC))) * mat[2]) + ((*((float *) (en + ((0, 0x10))))) * mat[5]));
+          frame[2] = ((*((float *) (0x14 + en))) * mat[8]) + (((*((float *) (en + 0xC))) * mat[2]) + ((*((float *) (en + ((0, 0x10))))) * mat[5]));
         }
         diffA[0] = p2[0] - p1[0];
         diffA[1] = p2[1] - p1[1];
@@ -402,7 +402,13 @@ void fn_801C1364(int arg0)
         ratio = ((*((float *) (en + 0x10))) * (mag - (*((float *) (en + 8))))) / scale;
         if (((*((unsigned char *) (en + 0xC))) == 0) || (ratio > c904))
         {
- do { fa = w1 * ratio; p1[0] += diffB[0] * fa; p1[1] += diffB[1] * fa; } while (0);
+          do
+          {
+            fa = w1 * ratio;
+            p1[0] += diffB[0] * fa;
+            p1[1] += diffB[1] * fa;
+          }
+          while (0);
           fb = (-w2) * ratio;
           p1[2] += diffB[2] * fa;
           p2[0] += diffB[0] * fb;

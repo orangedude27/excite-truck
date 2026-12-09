@@ -225,7 +225,7 @@ void releaseHybridResources(void) {
     register s32 *slot = (s32 *)lbl_804349B0;
     register s32 index;
     for (index = 0; index < count; slot++, index++) {
-        fn_80128670(*slot);
+        freeNewArrayBlock(*slot);
         *slot = 0;
     }
 }

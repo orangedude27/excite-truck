@@ -210,7 +210,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
 
 extern void fn_80207DE0(void*);
 extern void Abend_Log(const char*, ...);
-extern void fn_80128670(void);
+extern void freeNewArrayBlock(void);
 extern void removeBgObject(void*);
 extern char lbl_8033BE08[];
 extern char lbl_8033BEE8[];
@@ -245,7 +245,7 @@ extern char lbl_8033BEE8[];
         }
         ptr = *(void**)((char*)self + 0xC);
         if (ptr != 0) {
-            ((void (*)(void*))fn_80128670)(ptr);
+            ((void (*)(void*))freeNewArrayBlock)(ptr);
             *(void**)((char*)self + 0xC) = 0;
         }
         ptr = *(void**)((char*)self + 0x90);

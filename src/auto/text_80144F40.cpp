@@ -1096,7 +1096,7 @@ extern "C" void clearGartSetEntry(void *entry) {
 }
 
 extern "C" void fn_80128668(void *);
-extern "C" void fn_80128670(s32);
+extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(void * = 0);
 extern "C" void fn_80145DD8(void *);
 extern "C" void fn_80146584(void *);
@@ -1163,7 +1163,7 @@ extern "C" void fn_801465C8(void *slot) {
     void *obj = *(void **)slot;
     if (obj != NULL) {
         if (obj != NULL) {
-            fn_80128670(((s32 *)obj)[3]);
+            freeNewArrayBlock(((s32 *)obj)[3]);
             if (obj != NULL) {
                 ((s32 *)obj)[0] = 0;
                 ((s32 *)obj)[1] = 0;
@@ -1185,7 +1185,7 @@ extern "C" void fn_80146638(void *slot) {
         if (table != NULL) {
             s32 items = (s32)table->end;
             if (items != 0) {
-                fn_80128670(items - 0x10);
+                freeNewArrayBlock(items - 0x10);
             }
             if (table != NULL) {
                 table->data = NULL;
@@ -1208,7 +1208,7 @@ extern "C" void fn_801466B4(void *slot) {
         if (table != NULL) {
             s32 items = (s32)table->end;
             if (items != 0) {
-                fn_80128670(items - 0x10);
+                freeNewArrayBlock(items - 0x10);
             }
             if (table != NULL) {
                 table->data = NULL;
@@ -1231,7 +1231,7 @@ extern "C" void fn_80146730(void *slot) {
         if (table != NULL) {
             s32 items = (s32)table->end;
             if (items != 0) {
-                fn_80128670(items - 0x10);
+                freeNewArrayBlock(items - 0x10);
             }
             if (table != NULL) {
                 table->data = NULL;
@@ -2766,13 +2766,13 @@ extern "C" void fn_80148DFC(void *slot) {
      * The record array is the table's "end" field: unlike the tables released by
      * fn_80146638(), it was allocated whole by operatorNewArray() instead of being
      * carved out of a block with a 0x10-byte header, so it is freed as it stands
-     * (fn_80128670 frees an array block).  The table's header is then cleared and
+     * (freeNewArrayBlock frees an array block).  The table's header is then cleared and
      * the table block itself (from operatorNew) is freed (fn_80128668 frees an
      * object block), leaving the slot empty. */
     NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)slot;
     if (table != NULL) {
         if (table != NULL) {
-            fn_80128670((s32)table->end);
+            freeNewArrayBlock((s32)table->end);
             if (table != NULL) {
                 table->data = NULL;
                 table->count = 0;
@@ -2791,7 +2791,7 @@ extern "C" void fn_80148E6C(void *arg0) {
     void *object = *(void **)arg0;
     if (object != NULL) {
         if (object != NULL) {
-            fn_80128670(((s32 *)object)[3]);
+            freeNewArrayBlock(((s32 *)object)[3]);
             if (object != NULL) {
                 ((s32 *)object)[0] = 0;
                 ((s32 *)object)[1] = 0;
@@ -2811,7 +2811,7 @@ extern "C" void fn_80148EDC(void *slot) {
     void *object = *(void **)slot;
     if (object != NULL) {
         if (object != NULL) {
-            fn_80128670(((s32 *)object)[3]);
+            freeNewArrayBlock(((s32 *)object)[3]);
             if (object != NULL) {
                 ((s32 *)object)[0] = 0;
                 ((s32 *)object)[1] = 0;

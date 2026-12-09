@@ -277,7 +277,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
 #pragma cplusplus reset
 #pragma pop
 extern void releaseTextureRef(int);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void fn_80128668(void *);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *, int);
@@ -317,7 +317,7 @@ void fn_80296838(void *obj) {
         }
         entries = *(void **)((char *)obj + 0x24);
         if (entries != 0) {
-            fn_80128670((char *)entries - 0x10);
+            freeNewArrayBlock((char *)entries - 0x10);
         }
         *(void **)((char *)obj + 0x24) = 0;
     }

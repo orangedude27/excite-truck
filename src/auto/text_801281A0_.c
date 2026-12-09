@@ -481,7 +481,7 @@ void fn_80128668(s32 object) {
    ("new[]" in the fn_801281A0 name table) is passed on to MemFreeRing, which
    frees it and reports any mismatch with the id recorded in the block header.
    The siblings pick the other sources: 1 MemAlloc, 2 MemAllocPhys, 3 new. */
-void fn_80128670(s32 block) {
+void freeNewArrayBlock(s32 block) {
     MemFreeRing(block, 0);
 }
 

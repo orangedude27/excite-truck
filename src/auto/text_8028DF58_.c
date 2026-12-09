@@ -1148,7 +1148,7 @@ int fn_8028F858(int object, int shouldDelete) {
     if (object != 0) {
         releaseTextureRef(*(int *)(object + 0xA4));
         buffer = *(int *)(object + 0x8C);
-        if (buffer != 0) fn_80128670(buffer - 0x10);
+        if (buffer != 0) freeNewArrayBlock(buffer - 0x10);
         if (shouldDelete > 0) fn_80128668((void *)object);
     }
     return object;

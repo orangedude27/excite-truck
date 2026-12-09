@@ -1008,7 +1008,7 @@ void gxShutdown(void) {
     extern void drVertexFormatCacheShutdown(void);
     extern void *lbl_8055FD68;
     extern unsigned int lbl_8055FD98;
-    extern void fn_80128670();
+    extern void freeNewArrayBlock();
     extern void StackAlloc_destroyGlobal(void);
     extern void fn_802D0C98(void);
     extern void freeDebugFontResources(void);
@@ -1021,7 +1021,7 @@ void gxShutdown(void) {
     freeCachedBlurTexture();                     /* free the cached texture object */
     ZQueryPool_AssertAllReleased();                     /* report visibility tests still in use */
     drVertexFormatCacheShutdown();                     /* free the vertex-format display list; log the ymorph total */
-    fn_80128670(GX_SCREEN_TEX_BUFFER); /* the full-screen texture */
+    freeNewArrayBlock(GX_SCREEN_TEX_BUFFER); /* the full-screen texture */
     GX_SCREEN_TEX_BUFFER = 0;
     StackAlloc_destroyGlobal();                     /* destroy the BoneHandleAlloc stack allocator */
     fn_802D0C98();                     /* copy the EFB to the frame buffer and present it */
@@ -1033,17 +1033,17 @@ void gxShutdown(void) {
     VIFlush();
     VIWaitForRetrace();
     freeDebugFontResources();                     /* free the debug font resources */
-    fn_80128670(GX_WORK_MEMORY);       /* the 3 MiB GXInit work memory */
+    freeNewArrayBlock(GX_WORK_MEMORY);       /* the 3 MiB GXInit work memory */
     GX_WORK_MEMORY = 0;
-    fn_80128670(GX_XFB_BLOCK[0]);      /* the frame buffers */
+    freeNewArrayBlock(GX_XFB_BLOCK[0]);      /* the frame buffers */
     GX_XFB_BLOCK[0] = 0;
     drTexCacheShutdown();                     /* free the drgc texture-cache pool */
     if (GX_RECORD_TABLE != 0) {
-        fn_80128670((char *)GX_RECORD_TABLE - 0x10);  /* free from the header */
+        freeNewArrayBlock((char *)GX_RECORD_TABLE - 0x10);  /* free from the header */
     }
     GX_RECORD_TABLE = 0;
     GX_XFB_BLOCK[1] = 0;
-    fn_80128670(GX_DYNAMIC_DATA, GX_XFB_BLOCK);       /* 2nd arg: r4 left over */
+    freeNewArrayBlock(GX_DYNAMIC_DATA, GX_XFB_BLOCK);       /* 2nd arg: r4 left over */
     GX_DYNAMIC_DATA = 0;
 }
 

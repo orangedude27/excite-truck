@@ -5,7 +5,7 @@
    object ("new"), allocate an array ("new[]"), delete an object, delete an
    array. */
 extern void fn_80128668(void);                    /* delete   */
-extern void fn_80128670(s32 block);               /* delete[] */
+extern void freeNewArrayBlock(s32 block);               /* delete[] */
 extern void *operatorNew(s32 size, void *tag);    /* new      */
 extern s32 operatorNewArray(s32 size, s32 *tag);       /* new[]    */
 
@@ -47,7 +47,7 @@ void *fn_8012F31C(s32 bufferSize) {
    stored size, then delete the MemStream object itself. */
 void fn_8012F384(MemStream *stream) {
     if (stream != 0) {
-        fn_80128670((s32)stream->buffer);
+        freeNewArrayBlock((s32)stream->buffer);
         stream->size = 0;
         ((void (*)(void *))fn_80128668)(stream);
     }

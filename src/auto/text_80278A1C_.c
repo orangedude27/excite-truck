@@ -28,7 +28,7 @@ typedef struct Node_80279254 {
 typedef Node_80279254 CarResourceNode;
 #define gCarResourceList     lbl_8055F5F0 /* head of loaded car resource list */
 #define ResourceFile_release releaseValueFile
-#define Mem_freeArray        fn_80128670
+#define Mem_freeArray        freeNewArrayBlock
 #define Mem_freeObject       fn_80128668
 
 extern void* operatorNew(s32, const char*);
@@ -388,7 +388,7 @@ void* fn_80279254(s32 name, s32 arg1) {
 }
 
 void releaseValueFile(void*);
-void fn_80128670(s32);
+void freeNewArrayBlock(s32);
 void fn_80128668(void*);
 #pragma dont_inline on
 /* RealName: GetCarResource. Look up the car layout named carName in

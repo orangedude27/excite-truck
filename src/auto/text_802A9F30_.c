@@ -893,7 +893,7 @@ void fn_802AB500(void) {}
 /* Shutdown: unregister callbacks, destroy owned objects/buffers, and reset handles. */
 void fn_802AB504(void) {
     extern void fn_801EF024(void (*)(void));
-    extern void fn_80128670(void *);
+    extern void freeNewArrayBlock(void *);
     extern void releaseTextureRef(int);
     extern s32 fn_802A9F30(void *), fn_802A9F90(s32 *);
     extern s32 fn_802A9FB0(void *);
@@ -918,7 +918,7 @@ void fn_802AB504(void) {
 
     buffer = (int *)lbl_8055F928;
     if (buffer) {
-        fn_80128670((char *)buffer - 0x10);
+        freeNewArrayBlock((char *)buffer - 0x10);
     }
     lbl_8055F928 = 0;
 

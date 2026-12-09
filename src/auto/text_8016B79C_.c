@@ -25,7 +25,7 @@ extern "C" f32 lbl_805619B0,lbl_805619B4,lbl_805619C8,lbl_805619CC,lbl_805619D0,
 #pragma ppc_psq_save off
 #pragma cplusplus on
 extern "C" char gRingChallengeControllerVtbl[];
-extern "C" void fn_80128670(s32);
+extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
 extern "C" void removeFromList(void *, s32);
@@ -579,7 +579,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         /* the gem list, whose array is freed without element destructors */
         list = self->gemList;
         if (list != 0) {
-            fn_80128670(*(s32 *)((u8 *)list + 0xC));
+            freeNewArrayBlock(*(s32 *)((u8 *)list + 0xC));
             if (list != 0) {
                 *(s32 *)list = 0;
                 *((s32 *)list + 1) = 0;
@@ -1407,7 +1407,7 @@ extern "C" char gRingChallengeMasterVtbl[];
 extern "C" char gRingChallengeControllerVtbl[];
 extern "C" s32 gRingChallengeMaster;
 extern "C" void shutdownModelSubsystem(void);
-extern "C" void fn_80128670(s32);
+extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
 extern "C" void removeFromList(void *, s32);
@@ -1460,7 +1460,7 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
    object = *(VObj **)((u8 *)master + 0x48);
    if (object != 0) { ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)object + 0xC), destroyObjectWithChildren); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    object = *(VObj **)((u8 *)master + 0x4C);
-   if (object != 0) { fn_80128670(*(s32 *)((u8 *)object + 0xC)); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
+   if (object != 0) { freeNewArrayBlock(*(s32 *)((u8 *)object + 0xC)); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    if ((u8 *)master + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)master + 0x44));
    removeFromList((u8 *)master + 0x30, 0);
   }

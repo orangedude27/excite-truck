@@ -4,7 +4,7 @@
 
 extern void *lbl_8055F9C8;
 extern void fn_80128668(void *);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern void fn_802B4D40(void *);
 extern int fn_802B40B0(int, int);
 extern unsigned short lbl_8055F9CC;
@@ -596,7 +596,7 @@ loop:
         if (block != 0) {
             int end = block->end;
             if (end != 0)
-                fn_80128670(end - 0x10);
+                freeNewArrayBlock(end - 0x10);
             if (block != 0) {
                 block->records = zero;
                 block->used = zero;
@@ -653,7 +653,7 @@ void fn_802B4D40(void *owner) {
             if (p != NULL) {
                 int x = ((int *)p)[3];
                 if (x != 0) {
-                    fn_80128670(x - 0x10);
+                    freeNewArrayBlock(x - 0x10);
                 }
                 if (p != NULL) {
                     ((int *)p)[0] = 0;
@@ -673,7 +673,7 @@ void fn_802B4DC0(void *arg0) {
     void *object = *(void **)arg0;
     if (object != NULL) {
         if (object != NULL) {
-            fn_80128670(((int *)object)[3]);
+            freeNewArrayBlock(((int *)object)[3]);
             if (object != NULL) {
                 ((int *)object)[0] = 0;
                 ((int *)object)[1] = 0;

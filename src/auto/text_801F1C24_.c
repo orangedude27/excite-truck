@@ -1944,9 +1944,9 @@ int fn_801F45D4(int object, int deleteFlag) {
 #pragma small_data off
 void *fn_801F4614(void *object, int shouldDelete) {
     /* Destructor-like cleanup: restore the base vtable, free the owned buffer if present, and optionally delete the object. */
-    extern int fn_80128670(int);
+    extern int freeNewArrayBlock(int);
 #define vtable lbl_8033AA90
-#define FreeArray fn_80128670
+#define FreeArray freeNewArrayBlock
 #define DeleteObject fn_80128668
     int ownedBuffer;
     if (object != 0) {

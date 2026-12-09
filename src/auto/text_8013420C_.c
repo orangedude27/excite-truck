@@ -37,7 +37,7 @@ s32 operatorNewArray(s32, void *); /* allocate a tagged block (heap op 0) */
 s32 completeStreamRead(void *, s32 *); /* poll a stream load for completion */
 void fn_8012C958(void *); /* finalize/reset stream/load object */
 void fn_8012C90C(void *); /* cancel/stop active stream/load object */
-void fn_80128670(void *); /* free block (heap op 0) */
+void freeNewArrayBlock(void *); /* free block (heap op 0) */
 void fn_80128668(void *); /* free block (heap op 3) */
 void Abend_Log(const char *, ...); /* formatted log/warning */
 #pragma unroll off
@@ -77,8 +77,8 @@ void *fn_801342B0(LoadPool *pool, s32 deletePool, s32 unused) {
                 }
             }
         }
-        fn_80128670(pool->entries);
-        fn_80128670(pool->data);
+        freeNewArrayBlock(pool->entries);
+        freeNewArrayBlock(pool->data);
         if (deletePool > 0) fn_80128668(pool);
     }
     return pool;

@@ -227,7 +227,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801E9BE4(void);
     extern void fn_801F9F08(void);
     extern void fn_801B832C(void);
-    extern void fn_80128670(void *);
+    extern void freeNewArrayBlock(void *);
     extern void fn_801DCE10(void);
     extern void fn_801AF598(void);
     extern void fn_801EA56C(void);
@@ -287,10 +287,10 @@ void fn_801E7C1C(long sceneData) {
         if (obj != 0)
             obj->finalizeObject(1);
     }
-    fn_80128670(objectTable);
+    freeNewArrayBlock(objectTable);
     objectTable = 0;
     fn_8001255C(strings + MSG_DEL_WOBJECT, PROGRESS_STEP);
-    fn_80128670(wobjectTable);
+    freeNewArrayBlock(wobjectTable);
     wobjectTable = 0;
     fn_801DCE10();
     wobjectCount = 0;

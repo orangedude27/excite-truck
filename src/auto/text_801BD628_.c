@@ -16,7 +16,7 @@ extern float lbl_80562848;
 extern int lbl_8055E798;
 extern int lbl_8055E79C;
 extern int lbl_8055E794, lbl_8055E78C, lbl_8055E790, lbl_8055E7A0, lbl_8055E7A4;
-extern int fn_80128670(int);
+extern int freeNewArrayBlock(int);
 
 /* The per-vehicle simulation pools built by fn_801BD694 (8 vehicles): one block
  * per list from the ring-buffer allocator, every list indexed by slot.  The
@@ -28,7 +28,7 @@ extern int fn_80128670(int);
 #define aList         lbl_8055E7A0 /* one "leave this slot alone" flag byte per slot */
 #define poolCapacity  lbl_8055E790 /* slots the pools were sized for */
 #define poolIndex     lbl_8055E78C /* next free slot */
-#define Mem_Free      fn_80128670  /* frees a block; the data sits 0x10 above its header */
+#define Mem_Free      freeNewArrayBlock  /* frees a block; the data sits 0x10 above its header */
 int fn_801BD628(float *arg0) {
     /* Return 1 if all three components are within the finite bounds
        [-100000, 100000], else 0. */

@@ -71,7 +71,7 @@ typedef struct RoadObject {
     f32 transform[8];               /* 0x34: basis vectors fn_802BA010 builds */
 } RoadObject;
 #define Mem_freeObject      fn_80128668
-#define Mem_freeArray       fn_80128670
+#define Mem_freeArray       freeNewArrayBlock
 extern int lbl_802FAB40[];
 extern void fn_802C21B8(void), fn_802C28C0(void), fn_802C8BD0(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
 extern void fn_802CADD0(int,int), gxLoadTexMtx(int,void*,...);
@@ -609,7 +609,7 @@ if ( ( char * ) mgr + 4 != 0 ) {
 fn_80128668 ( mgr ) ;
 }
 if ( frame . grid != 0 ) {
-fn_80128670 ( ( s32 ) frame . grid - 0x10 ) ;
+freeNewArrayBlock ( ( s32 ) frame . grid - 0x10 ) ;
 }
 }
 #pragma dont_inline off
@@ -618,7 +618,7 @@ fn_80128670 ( ( s32 ) frame . grid - 0x10 ) ;
 void fn_802B98D0(void *arg0) {
     void *buf = *(void **)arg0;
     if (buf != NULL) {
-        fn_80128670(buf);
+        freeNewArrayBlock(buf);
         *(void **)arg0 = NULL;
     }
 }
@@ -960,7 +960,7 @@ void fn_802B9EC8(void *arg0) {
     void *object = *(void **)arg0;
     if (object != 0) {
         if (object != 0) {
-            fn_80128670(((s32 *)object)[3]);
+            freeNewArrayBlock(((s32 *)object)[3]);
             if (object != 0) {
                 ((s32 *)object)[0] = 0;
                 ((s32 *)object)[1] = 0;
@@ -1010,7 +1010,7 @@ void fn_802B9F38(void **managerSlot) {
 void fn_802B9FC0(void *manager) {
     void *buffer = *(void **)manager;
     if (buffer != NULL) {
-        fn_80128670(buffer);
+        freeNewArrayBlock(buffer);
         *(void **)manager = NULL;
     }
 }
@@ -1611,7 +1611,7 @@ void fn_802BAD0C(void *vec, float angle) {
 }
 #pragma pop
 int fn_80128668(void *);
-int fn_80128670(int);
+int freeNewArrayBlock(int);
 double cos(double);
 double sin(double);
 extern float lbl_80564CF0;

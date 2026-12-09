@@ -30,7 +30,7 @@ extern unsigned char sRequestedPosPending;
 extern void modPoolReleaseLoadedSlot(int);
 extern int modPoolDestroy(int);
 extern int fn_802CE850(int);
-extern int fn_80128670(int);
+extern int freeNewArrayBlock(int);
 extern void *getSceneState(void);
 extern int fn_802C9C58(int);
 extern void beginModelBatch(void);
@@ -241,7 +241,7 @@ void fn_802025D8(void) {
     extern void fn_802022A0(int *);
     extern void modPoolReleaseLoadedSlot(int);
     extern int modPoolDestroy(int);
-    extern int fn_80128670(int);
+    extern int freeNewArrayBlock(int);
     int entryOffset;
     int entryIndex;
 
@@ -262,7 +262,7 @@ test:
         modPoolDestroy(lbl_8055ECC8);
         lbl_8055ECC8 = 0;
         if (lbl_8055ECC4 != 0)
-            fn_80128670(lbl_8055ECC4 - 0x10);
+            freeNewArrayBlock(lbl_8055ECC4 - 0x10);
         lbl_8055ECC4 = 0;
     }
     lbl_8055ECC0 = 0;
@@ -443,7 +443,7 @@ extern void fn_802C70AC(int, float *, int, int);
 int fn_802CE850(int);
 void modPoolReleaseLoadedSlot(int);
 int modPoolDestroy(int);
-int fn_80128670(int);
+int freeNewArrayBlock(int);
 void fn_802022A0(int *);
 void *getSceneState(void);
 int fn_802C9C58(int);

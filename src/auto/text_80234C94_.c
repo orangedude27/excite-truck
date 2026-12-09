@@ -728,7 +728,7 @@ void *fn_80236074(void *object, int deleteFlag) {
             offset += 0x2C;
             i++;
         }
-        fn_80128670(*(void **)((char *)object + 4));
+        freeNewArrayBlock(*(void **)((char *)object + 4));
         mode = *(int *)((char *)object + 0x10);
         *(int *)((char *)object + 8) = 0;
         *(int *)((char *)object + 0xC) = 0;

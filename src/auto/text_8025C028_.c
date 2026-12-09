@@ -235,7 +235,7 @@ extern int statValueIsSet(void *);
 extern void *fn_8001BE94(void *, int, int, int, int);
 extern float getStatCurrentValue(void *);
 extern void *operatorNewArray(int, void *);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void formatGroupedInt(char *, int, int);
 extern void fn_80130980(char *, int, int, float);
 extern char *getLocalizedText(void *);
@@ -589,7 +589,7 @@ void fn_8025C204(int arg0, int arg1) {
                 co += 0x38;
                 ci++;
             }
-            fn_80128670(*(void **)l);
+            freeNewArrayBlock(*(void **)l);
             fn_80128668(l);
         }
         lbl_8055F2E4 = 0;

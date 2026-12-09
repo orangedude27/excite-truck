@@ -347,7 +347,7 @@ void fn_802E9EB8(void) {
             SongEntry *entry;
             count = lbl_8056007C;
             *(int *)&gMusicDashSongCount = count;
-            for (i = 0; i < count; i++) {
+            for (i = 0; i < lbl_8056007C; i++) {
                 SongEntry *src = (SongEntry *)lbl_80508818 + i;
                 SongEntry *dst = (SongEntry *)lbl_8052E658 + i;
                 dst->dirPath = src->dirPath;
@@ -355,7 +355,7 @@ void fn_802E9EB8(void) {
                 dst->safeName = src->safeName;
             }
             ((long (*)(char *, ...))Abend_Log)(strings + 0x1CC);
-            for (i = 0, entry = (SongEntry *)lbl_8052E658; i < *(int *)&gMusicDashSongCount; i++, entry++)
+            for (i = 0, entry = (SongEntry *)lbl_8052E658; i < *(int *)&gMusicDashSongCount; entry++, i++)
                 ((long (*)(char *, ...))Abend_Log)(strings + 0x1DC, i, entry->safeName.bytes);
         }
         OSUnlockMutex(&lbl_805584A0);
@@ -391,10 +391,12 @@ void fn_802E9EB8(void) {
         if ((unsigned char)lbl_805600C9 != 0) {
             int delta = KERNEL_GetTimeMs() - lbl_805600CC;
             float t = (lbl_805651BC * (float)delta - lbl_805651C4) / lbl_805651C8;
+            float temp;
             f = lbl_805651C0;
             f = f >= t ? t : f;
             f = f > lbl_805651C4 ? f : lbl_805651C4;
-            f = lbl_805651C0 + f * lbl_805651CC;
+            temp = lbl_805651C0 + f * lbl_805651CC;
+            f = temp;
         } else {
             f = lbl_805651C0;
         }
@@ -1177,7 +1179,7 @@ extern void Spu_freeStreamBuffer(int);
 extern void fn_802E9EB8(void);
 extern void removeBgCallback(void (*)(void));
 extern void fn_802E9DDC(void);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 void fn_802EC038(void) {
     /* Shuts down two audio/SPU slots (releasing active handles and clearing slot pointers), then unregisters/tears down subsystems and frees global buffers. */
     int *slotHandle;
@@ -1201,11 +1203,11 @@ void fn_802EC038(void) {
     removeBgCallback(fn_802E9EB8);
     fn_802EBD40();
     fn_802E9DDC();
-    fn_80128670(lbl_8056009C);
+    freeNewArrayBlock(lbl_8056009C);
     lbl_8056009C = 0;
-    fn_80128670(lbl_805600A0);
+    freeNewArrayBlock(lbl_805600A0);
     lbl_805600A0 = 0;
-    fn_80128670(lbl_805600A8);
+    freeNewArrayBlock(lbl_805600A8);
     lbl_805600A8 = 0;
 }
 

@@ -25,7 +25,7 @@ extern void fn_800177B8(void);
 extern void *fn_80016BC8(void *, int);
 
 extern void *lbl_8055D54C;
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void releaseValueFile(void);
 #pragma scheduling invalid_target
 void fn_80016354(void) {
@@ -54,10 +54,10 @@ void fn_800163F0(void) {
     extern void *lbl_8055D538;
     extern void *lbl_8055D53C;
     lbl_8055D550 = 0;
-    fn_80128670(lbl_8055D544);
+    freeNewArrayBlock(lbl_8055D544);
     lbl_8055D544 = 0;
     lbl_8055D54C = 0;
-    fn_80128670(lbl_8055D540);
+    freeNewArrayBlock(lbl_8055D540);
     lbl_8055D540 = 0;
     if (lbl_8055D538) {
         ((void (*)(void *))releaseValueFile)(lbl_8055D538);

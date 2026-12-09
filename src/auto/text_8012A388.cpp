@@ -2509,7 +2509,7 @@ extern "C" s32 fn_8012DCC0(s32 object, s32 deleteFlag) {
 
 extern "C" void removeBgObject(void *);
 extern "C" void freePhysBlock(s32);
-extern "C" void fn_80128670(s32);
+extern "C" void freeNewArrayBlock(s32);
 extern "C" void fn_8012C90C(void *);
 extern "C" void fn_8012C958(void *);
 extern "C" void *memcpy(void *, const void *, u32);
@@ -3291,7 +3291,7 @@ extern "C" void fn_8012ED20(void *object) {
             *(s32 *)(slot + 4) = 0;
         }
     }
-    fn_80128670(((struct OwnedBuffer *)object)->buffer);
+    freeNewArrayBlock(((struct OwnedBuffer *)object)->buffer);
     fn_80128668(object);
 }
 

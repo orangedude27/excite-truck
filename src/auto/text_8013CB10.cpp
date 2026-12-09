@@ -318,7 +318,7 @@ extern "C" f32 s_floatEpsilon[];
 extern "C" f32 lbl_805614A4;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 lbl_805614BC;
-extern "C" s32 fn_80128670(s32);
+extern "C" s32 freeNewArrayBlock(s32);
 extern "C" void fn_80128668(void);
 extern "C" f32 fn_8001DAE8(void *);
 extern "C" void fn_8001DAE8_2(void *, f32);
@@ -1330,7 +1330,7 @@ extern "C" void *fn_8013E33C(void *object, s32 deleteFlag) {
     if (object != 0) {
         buffer = *(void **)((u8 *)object + 4);
         if (buffer != 0) {
-            fn_80128670((s32)buffer - 0x10);
+            freeNewArrayBlock((s32)buffer - 0x10);
         }
         *(void **)((u8 *)object + 4) = 0;
         if (deleteFlag > 0) {
@@ -1526,7 +1526,7 @@ extern "C" s32 lbl_8055E1C0;
         *(VObj **)(self+0x274)=0;
         if (obj != 0) { if (obj != 0) obj->destroy(1); *(VObj **)(self+0x60)=0; }
         obj=*(VObj **)(self+0xB8);
-        if (obj != 0) fn_80128670((s32)obj-0x10);  /* destroy the "ZoneMaster::tab" heap */
+        if (obj != 0) freeNewArrayBlock((s32)obj-0x10);  /* destroy the "ZoneMaster::tab" heap */
         *(VObj **)(self+0xB8)=0;
         lbl_8055E1C0=0;  /* the instance is gone */
         __dt__Q210JASDrumSet5TPercFv(self+0x280,-1);  /* the drum set member */

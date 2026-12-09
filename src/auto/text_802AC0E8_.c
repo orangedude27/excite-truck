@@ -572,7 +572,7 @@ extern void *operatorNew(int, void *, void *);
 extern void *operatorNewArray(int, void *);
 extern int fn_802AC4A8(const char *, int);
 extern void fn_80128668(void *);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void releaseFontBlock(void *);
 extern void fn_802C6CF8(void *);
 /* No-op element constructor: the array builder fn_8002F37C calls it once per
@@ -612,15 +612,15 @@ void fn_802AD308(void) {}
         for (i = 0; i < *(int *)((char *)arg0 + 0x24); i++) {
             void *ptr = (*(struct Group **)((char *)arg0 + 0x28))[i].ptr;
             if (ptr != 0) {
-                fn_80128670((char *)ptr - 0x10);
+                freeNewArrayBlock((char *)ptr - 0x10);
             }
         }
 
         if (*(void **)((char *)arg0 + 0x20) != 0) {
-            fn_80128670(*(void **)((char *)arg0 + 0x20));
+            freeNewArrayBlock(*(void **)((char *)arg0 + 0x20));
         }
         if (*(void **)((char *)arg0 + 0x28) != 0) {
-            fn_80128670(*(void **)((char *)arg0 + 0x28));
+            freeNewArrayBlock(*(void **)((char *)arg0 + 0x28));
         }
         fn_80128668(arg0);
     }
@@ -1008,7 +1008,7 @@ void *fn_802ADDD8(void *out, int count) {
 }
 
 extern void fn_80128668(void *);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void releaseAnimViewerResource(void *);
 #pragma scheduling invalid_target
 void *destroyEntrySetHolder(void **holder, int freeHolder) {
@@ -1031,7 +1031,7 @@ loop_test:
         set = *holder;
         if (set != 0) {
             if (set != 0) {
-                fn_80128670(*(void **)((char *)set + 0xC));
+                freeNewArrayBlock(*(void **)((char *)set + 0xC));
                 if (set != 0) {
                     zero = 0;
                     *(int *)((char *)set + 0) = zero;

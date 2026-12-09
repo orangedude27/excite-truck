@@ -68,7 +68,7 @@ extern int lbl_804B9B7C[];
 extern float lbl_805646B4;
 extern int lbl_8055CAE8;
 extern int lbl_8055F820;
-extern int fn_80128670(void);
+extern int freeNewArrayBlock(void);
 extern int fn_801EF024(void *);
 extern void fn_8029FDDC(void);
 extern void fn_8029FFBC(void);
@@ -150,7 +150,7 @@ void fn_8029F0D0(void) {
      * from the world/event registry, empties the emitter-record table and destroys the
      * objects every active track-effect record owns. */
 #define screenRectTab lbl_8055F820 /* heap block "fsrecttab": one u32 per view */
-#define freeHeapBlock fn_80128670
+#define freeHeapBlock freeNewArrayBlock
 #define unregisterEventHandler fn_801EF024
 #define triggerEmitters fn_802A0720    /* event type 11: fire emitters by id */
 #define emitEffectBurst handleEffectEvent    /* event type 10: emit an effect record */

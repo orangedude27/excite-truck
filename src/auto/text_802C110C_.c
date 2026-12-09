@@ -16,7 +16,7 @@ extern void fn_801D0800(void *);
 extern void *memset(void *, int, unsigned int);
 void fn_802C1928(void);
 void fn_802C1A08(void);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern void fn_801D05B4(void *);
 extern void fn_801D0824(void *);
 extern void fn_802C1180(void *);
@@ -244,14 +244,14 @@ void fn_802C13A4(void) {
 loop:
     dropsBuffer = *(int *)(classEntry + 0x34);
     if (dropsBuffer != 0)
-        fn_80128670(dropsBuffer);
+        freeNewArrayBlock(dropsBuffer);
     classEntry += sizeof(struct TreeClass);
     classIndex += 1;
 check:
     if (classIndex < lbl_8055FB28)
         goto loop;
 
-    fn_80128670(lbl_8055FB30);
+    freeNewArrayBlock(lbl_8055FB30);
     lbl_8055FB30 = 0;
     lbl_8055FB2C = 0;
     lbl_8055FB28 = 0;

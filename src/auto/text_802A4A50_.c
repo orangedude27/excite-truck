@@ -86,7 +86,7 @@ extern s32 lbl_8055F894, lbl_8055F898, lbl_8055F89C;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
 s32 fn_802C6CF8(void);
 s32 releaseTextureRef(s32);
-extern s32 fn_80128670(s32);
+extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
 s32 fn_802A597C(void);
 s32 fn_8028E398(void);
@@ -829,7 +829,7 @@ s32 fn_802A5B8C(s32 arg0, s32 arg1)
     p[3] = -1;
     if (temp != 0)
     {
-      fn_80128670(temp - 0x10);
+      freeNewArrayBlock(temp - 0x10);
     }
     p[0] = 0;
     if (arg1 > 0)
@@ -1289,7 +1289,7 @@ void *fn_802A69D8(void *object, s32 deleteFlag) {
     if (object != 0) {
         releaseTextureRef(((s32 *)object)[3]);
         buffer = *(s32 *)object;
-        if (buffer != 0) fn_80128670(buffer - 0x10);
+        if (buffer != 0) freeNewArrayBlock(buffer - 0x10);
         if (deleteFlag > 0) fn_80128668(object);
     }
     return object;
@@ -1767,7 +1767,7 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
 extern float randFloatBetween(float, float);
 extern void fn_802A70E4(void *, float *);
 extern s32 releaseTextureRef(s32);
-extern s32 fn_80128670(s32);
+extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
 /* Destructor-like cleanup: release texture ref at +0x2C, free array block at *obj-0x10 if set, and free object if doDelete > 0. */
 void *fn_802A7614(void *obj, s32 doDelete) {
@@ -1775,7 +1775,7 @@ void *fn_802A7614(void *obj, s32 doDelete) {
     if (obj != 0) {
         releaseTextureRef(*(s32 *)((u8 *)obj + 0x2C));
         allocPtr = *(s32 *)obj;
-        if (allocPtr != 0) fn_80128670(allocPtr - 0x10);
+        if (allocPtr != 0) freeNewArrayBlock(allocPtr - 0x10);
         if (doDelete > 0) fn_80128668(obj);
     }
     return obj;

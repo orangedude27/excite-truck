@@ -8,7 +8,7 @@ __declspec(section ".data") extern int lbl_80335DCC;
 extern char lbl_8055E6D0;
 extern int memset(void *, int, unsigned int);
 extern int lbl_8055E6D4;
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern void fn_80128668(void *);
 #pragma cplusplus on
 extern "C" {
@@ -133,7 +133,7 @@ extern "C" void *fn_801B4610(void *self, int shouldDelete) {
         *(int *)((char *)self + 0x0C) = zero;
         *(int *)((char *)self + 0x08) = zero;
         *(int *)((char *)self + 0x04) = zero;
-        fn_80128670(*(int *)((char *)self + 0x18));
+        freeNewArrayBlock(*(int *)((char *)self + 0x18));
         *(int *)((char *)self + 0x18) = zero;
         *(int *)((char *)self + 0x24) = zero;
         *(int *)((char *)self + 0x20) = zero;

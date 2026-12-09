@@ -47,7 +47,7 @@ extern void Abend_Panic(char *, ...);
 extern int lbl_8055FF98;
 extern char lbl_8034D584[];
 extern char lbl_8034D528[];
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern void releaseResource(void);
 extern void fn_8012BF24(void *);
 #define sSampleStillInUseFmt lbl_8034D528
@@ -478,7 +478,7 @@ void Spu_Init(void) {
     buf = (char *)operatorNewArray((void *)SPU_ARAM_SIZE, sZeroBufName);
     memset(buf, 0, SPU_ARAM_SIZE);
     ((void (*)(void *, void *, int, int))fn_802E4D84)((void *)gAramLastEnd, buf, SPU_ARAM_SIZE, 1);
-    fn_80128670((int)buf);
+    freeNewArrayBlock((int)buf);
     AIRegisterDMACallback((void *)SpuVoiceRefillCallback);
     fn_802E6B04();
     OSCreateAlarm(lbl_804FC690);
@@ -586,11 +586,11 @@ void Spu_Shutdown(void) {
         sampleCount++;
         idx += 0xB0;
     } while (sampleCount < 0x100);
-    fn_80128670((int)lbl_8055FF94);
+    freeNewArrayBlock((int)lbl_8055FF94);
     lbl_8055FF94 = 0;
-    fn_80128670((int)lbl_8055FF90);
+    freeNewArrayBlock((int)lbl_8055FF90);
     lbl_8055FF90 = 0;
-    fn_80128670((int)gSpuSoundSlotTable);
+    freeNewArrayBlock((int)gSpuSoundSlotTable);
     gSpuSoundSlotTable = 0;
     TRKReadBuffer_ui32();
     TRKConstructEvent();
@@ -916,7 +916,7 @@ void Spu_freeStreamBuffer(void *sample) {
     if (*(int *)((char *)sample + 0x98) > 0) {
         Abend_panic(sStreamStillInUseFmt, sample, *(int *)((char *)sample + 0x98));
     }
-    fn_80128670(*(int *)((char *)sample + 0x90));
+    freeNewArrayBlock(*(int *)((char *)sample + 0x90));
     *(int *)((char *)sample + 0x90) = 0;
     *(int *)((char *)sample + 0x94) = 0;
     #undef sStreamStillInUseFmt
@@ -1107,8 +1107,8 @@ void fn_802E6264(void) {
     unsigned short sp10[8];
     unsigned short spC[2];
     unsigned short sp8[2];
-    float f0, f1, f2, f4;
     char *msg = lbl_8034D210;
+    float f0, f1, f2, f4;
     int mixed;
     if ((unsigned char)lbl_8055FFA4 != 0) {
         lbl_8055FFA4 = 0;

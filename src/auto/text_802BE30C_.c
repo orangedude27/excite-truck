@@ -174,7 +174,7 @@ void fn_802BE780(void *arg0) {
     /* If a FanInfo grid buffer is owned at offset 0, free it and clear the pointer. */
     void *gridBuffer = *(void **)arg0;
     if (gridBuffer != NULL) {
-        fn_80128670(gridBuffer);
+        freeNewArrayBlock(gridBuffer);
         *(void **)arg0 = NULL;
     }
 }

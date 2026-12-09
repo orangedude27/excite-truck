@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void releaseResource(void);
-void fn_80128670(int);
+void freeNewArrayBlock(int);
 void fn_80128668(void *);
 void *getResourceData(int, unsigned int, unsigned int *, unsigned int *, int, unsigned char *);
 void *getLocalizedText(void *);
@@ -328,7 +328,7 @@ int __repair_phase_dy;
 #pragma pop
 
 void fn_8022E960(void *arg0) {
-#define freeMem fn_80128670
+#define freeMem freeNewArrayBlock
 #define deleteMem fn_80128668
     /* Destroy a loaded layout: free its entry array (+0x64), then the layout object itself. */
     freeMem(*(int *)((char *)arg0 + 0x64));

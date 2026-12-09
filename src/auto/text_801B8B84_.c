@@ -12,7 +12,7 @@ extern int gFrameCount; /* current DSP frame count */
 #define s_alarmEventCount lbl_8055E764
 #define s_frameCount gFrameCount
 
-void fn_80128670(int);
+void freeNewArrayBlock(int);
 int operatorNewArray(int, int *);
 #pragma scheduling invalid_target
 /* Initialize the alarm-event queue: allocate the 0x500-byte buffer tagged
@@ -24,7 +24,7 @@ void fn_801B8B84(void) {
 #pragma scheduling on
 /* Tear down the alarm-event queue: free the ring-buffer allocation and clear the pointer. */
 void fn_801B8BBC(void) {
-    fn_80128670((int)s_alarmEventQueue);
+    freeNewArrayBlock((int)s_alarmEventQueue);
     s_alarmEventQueue = 0;
 }
 

@@ -496,7 +496,7 @@ test:
     return newEntry;
 }
 #pragma scheduling on
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 extern s32 operatorNewArray(s32, void *);
 extern void fn_801C3D88(void *);
 extern char lbl_80336D84[];
@@ -622,7 +622,7 @@ void fn_801C4B74(void) {
      * then free the timeline entry table and clear its pointer. */
     fn_801C98F0();
     if (sTimelineEntries != 0) {
-        fn_80128670(sTimelineEntries);
+        freeNewArrayBlock(sTimelineEntries);
         sTimelineEntries = 0;
     }
 }
@@ -3206,13 +3206,13 @@ void fn_801C9444(void) {
     u8 *table;
     do {
         table = lbl_8055E86C;
-        fn_80128670(*(s32 *)(table + entryOffset));
+        freeNewArrayBlock(*(s32 *)(table + entryOffset));
         table = lbl_8055E86C;
         index++;
         *(s32 *)(table + entryOffset) = zeroValue;
         entryOffset += 0x10;
     } while (index < 0x21);
-    fn_80128670((s32)lbl_8055E86C);
+    freeNewArrayBlock((s32)lbl_8055E86C);
     lbl_8055E86C = 0;
 }
 

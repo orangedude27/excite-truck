@@ -7,7 +7,7 @@
 extern void *operatorNew(int, void *);  /* named-heap allocation */
 extern int operatorNewArray(int, void *);    /* named-heap allocation of a byte buffer */
 extern void fn_80128668(void *);       /* free */
-extern void fn_80128670(int);          /* free a named-heap buffer */
+extern void freeNewArrayBlock(int);          /* free a named-heap buffer */
 extern void Abend_Log(const char *, ...); /* debug/log print */
 extern int lbl_8055D1C8;               /* "vmem" heap tag */
 extern char VirtualMemory_vtable[];            /* VirtualMemory vtable */
@@ -98,7 +98,7 @@ void *VirtualMemory_Destroy(void *arg0, int arg1) {
        backing buffer at +4, clear buffer and size, and delete if arg1 > 0. */
     if (arg0 != 0) {
         *(char **)arg0 = VirtualMemory_vtable;
-        fn_80128670(*(int *)((char *)arg0 + 4));
+        freeNewArrayBlock(*(int *)((char *)arg0 + 4));
         *(int *)((char *)arg0 + 4) = 0;
         *(int *)((char *)arg0 + 8) = 0;
         if (arg1 > 0) {

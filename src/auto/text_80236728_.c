@@ -707,7 +707,7 @@ mode_done:
     lbl_80498664[0] = 0;
 }
  
- extern void fn_80128670(int);
+ extern void freeNewArrayBlock(int);
 /* Destroys an object with an owned buffer at +0x24 and optionally frees the object. */
 void *fn_80237968(void *arg0, int freeFlag) {
     struct Object { unsigned char pad[0x20]; int field20; int field24; int field28; };
@@ -717,7 +717,7 @@ void *fn_80237968(void *arg0, int freeFlag) {
             int ownedBuffer = object->field24;
             if (ownedBuffer == 0) goto reset;
             if (ownedBuffer == 0) goto reset;
-            fn_80128670(ownedBuffer - 0x10);
+            freeNewArrayBlock(ownedBuffer - 0x10);
         reset:
             object->field20 = -1;
             object->field28 = 0;
@@ -754,7 +754,7 @@ void *fn_80237A08(void *thisPtr, int freeFlag) {
         int keys = entry->keys;
         if (keys == 0) goto reset;
         if (keys == 0) goto reset;
-        fn_80128670(keys - 0x10);
+        freeNewArrayBlock(keys - 0x10);
     reset:
         entry->object = -1;
         entry->keyCount = 0;

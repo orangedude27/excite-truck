@@ -180,7 +180,7 @@ extern void closeFileHandle(s32 *);
 }
 #pragma scheduling on
 extern void fn_800C657C(void);
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 extern char lbl_8034EB28[];
 extern char lbl_805588D8[];
 extern s32 lbl_805600E0;
@@ -242,16 +242,16 @@ void fn_802EC7AC(void) {
     } while (i < HOMEBTN2_CALLBACK_COUNT);
 
     res = (struct HomeBtn2Resources *)&gHomeBtn2Resources;
-    fn_80128670((s32)res->archive);
-    fn_80128670(*(s32 *)gHomeBtn2Resources);
+    freeNewArrayBlock((s32)res->archive);
+    freeNewArrayBlock(*(s32 *)gHomeBtn2Resources);
     if (*(s32 *)(gHomeBtn2Resources + 4) != 0)
-        fn_80128670(*(s32 *)(gHomeBtn2Resources + 4));
-    fn_80128670(*(s32 *)(gHomeBtn2Resources + 8));
-    fn_80128670(*(s32 *)(gHomeBtn2Resources + 12));
+        freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 4));
+    freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 8));
+    freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 12));
     if (gHomeBtn2UiBuffer != 0)
-        fn_80128670(gHomeBtn2UiBuffer);
+        freeNewArrayBlock(gHomeBtn2UiBuffer);
     if (gHomeBtn2UiRes != 0)
-        fn_80128670(gHomeBtn2UiRes);
+        freeNewArrayBlock(gHomeBtn2UiRes);
 #undef gHomeBtn2Resources
 #undef gHomeBtn2Callbacks
 #undef gHomeBtn2UiBuffer

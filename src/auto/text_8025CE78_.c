@@ -36,7 +36,7 @@ extern void releaseValueFile(void *);
 extern int strcmp(const char *, const char *);
 extern void runDescriptorUiFlow();
 extern void releaseTextureRef(void *);
-extern int fn_80128670(void *);
+extern int freeNewArrayBlock(void *);
 extern char lbl_80498ED0[];
 extern char lbl_802FA678[];
 extern char lbl_8055B860[];
@@ -456,7 +456,7 @@ void fn_8025CE78(void)
         ci++;
       }
 
-      fn_80128670(*((void **) l));
+      freeNewArrayBlock(*((void **) l));
       fn_80128668(l);
     }
     lbl_8055F2E4 = 0;

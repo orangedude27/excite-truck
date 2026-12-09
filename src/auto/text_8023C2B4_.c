@@ -96,7 +96,7 @@ extern char lbl_8055BB60[4];
 extern s32 lbl_80341448;
 __declspec(section ".data") extern s32 lbl_80341448;
 extern s32 fn_802C83C4(void);
-extern s32 fn_80128670(s32);
+extern s32 freeNewArrayBlock(s32);
 extern s32 fn_802090CC(void);
 extern s32 getLocalizedText(char *);
 extern void *constructStringMultiSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
@@ -249,19 +249,19 @@ void fn_8023C55C(void *arg0) {
     }
     fn_8023C308(0);
     *(s32 **)(obj2 + 0xC) = &lbl_80341448;
-    fn_80128670(*(s32 *)(obj2 + 0x10));
+    freeNewArrayBlock(*(s32 *)(obj2 + 0x10));
     *(s32 **)(obj1 + 0xC) = &lbl_80341448;
-    fn_80128670(*(s32 *)(obj1 + 0x10));
+    freeNewArrayBlock(*(s32 *)(obj1 + 0x10));
 }
 extern s32 fn_80128668();
-extern s32 fn_80128670(s32);
+extern s32 freeNewArrayBlock(s32);
 extern s32 lbl_80341448;
 __declspec(section ".data") extern s32 lbl_80341448;
 void *__dt__Q28PSSystem7SeqHeapFv_8023C79C(void *object, s32 deleting) {
     /* PSSystem::SeqHeap destructor: install vtable, release the owned heap buffer, and optionally delete the object. */
     if (object != 0) {
         *(s32 **)((char *)object + 0xC) = &lbl_80341448;
-        fn_80128670(*(s32 *)((char *)object + 0x10));
+        freeNewArrayBlock(*(s32 *)((char *)object + 0x10));
         if (deleting > 0) {
             fn_80128668(object);
         }

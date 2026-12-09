@@ -1012,7 +1012,7 @@ void fn_8028BC18(void) {
  * frees the backing pool block, and optionally frees the object itself. */
 s32 fn_8028BC1C(s32 arg0, s32 arg1) {
 #define TextureRelease releaseTextureRef
-#define MemFreeArray  fn_80128670
+#define MemFreeArray  freeNewArrayBlock
 #define MemFreeObject fn_80128668
     extern void TextureRelease(s32);
     extern void MemFreeArray(s32);
@@ -1416,7 +1416,7 @@ void *createShardSystem(void *arg0, s32 arg1) {
 void fn_8028C8BC(void) {}
 
 extern void releaseTextureRef(s32);
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 extern s32 operatorNewArray(s32, void *, s32);
 extern s32 fn_8002F37C(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
@@ -1431,7 +1431,7 @@ void *destroyEffectObject(void *object, s32 shouldDelete) {
     if (object != 0) {
         releaseTextureRef(((s32 *)object)[3]);
         ownedBuffer = *(s32 *)object;
-        if (ownedBuffer != 0) fn_80128670(ownedBuffer - 0x10);
+        if (ownedBuffer != 0) freeNewArrayBlock(ownedBuffer - 0x10);
         if (shouldDelete > 0) ((s32 (*)(void *))fn_80128668)(object);
     }
     return object;

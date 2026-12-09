@@ -8,7 +8,7 @@ extern s32 fn_8020A5F8(float);
 extern s32 setDisplayMode(s32);
 extern s32 Abend_Log(s32, ...);
 extern s32 fn_80128668();
-extern s32 fn_80128670(s32);
+extern s32 freeNewArrayBlock(s32);
 #pragma push
 #pragma small_data off
 extern char lbl_80340B58[];
@@ -371,7 +371,7 @@ void fn_80239F74(void) {
     extern s32 fn_802E8D84(void), writeMemCardSaveImage(void);
     extern s32 fn_8027B77C(void), fn_8000DA80(void), fn_8027B690(void);
     extern s32 fn_8026311C(void), startCredits(s32, s32, s32);
-    extern s32 fn_80128670(s32), releaseFontBlock(s32);
+    extern s32 freeNewArrayBlock(s32), releaseFontBlock(s32);
     extern s32 lbl_803410D8, sVideoListCustomVTable;
     extern f32 lbl_80563734;
     Frame s;
@@ -588,13 +588,13 @@ void fn_80239F74(void) {
     if (flag == 0 && &s.s2C != 0) {
         lbl_8055F110 = 0;
         s.sA0[3] = (s32)&lbl_803410D8;
-        fn_80128670(s.sA0[4]);
+        freeNewArrayBlock(s.sA0[4]);
         s.sC0[3] = (s32)&lbl_8034109C;
-        fn_80128670(s.sC0[4]);
+        freeNewArrayBlock(s.sC0[4]);
         s.sE0[3] = (s32)&lbl_803410D8;
-        fn_80128670(s.sE0[4]);
+        freeNewArrayBlock(s.sE0[4]);
         s.buf0[0] = (s32)&sVideoListCustomVTable;
-        fn_80128670(s.buf0[6]);
+        freeNewArrayBlock(s.buf0[6]);
         releaseFontBlock(s.buf0[9]);
         s.buf0[9] = 0;
     }
@@ -663,7 +663,7 @@ s32 fn_8023A734(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern s32 fn_80128670(s32);
+extern s32 freeNewArrayBlock(s32);
 __declspec(section ".data") extern s32 sVideoListCustomVTable;
 extern s32 releaseFontBlock(s32);
 #pragma small_data off
@@ -672,7 +672,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023A774(void *object, s32 shouldDelete) {
     /* Destroy a SeqHeap object: reset vtable, release owned heap storage, then optionally delete the object. */
     if (object != 0) {
         *(s32 **)((char *)object + 0xC) = &lbl_8034109C;
-        fn_80128670(*(s32 *)((char *)object + 0x10));
+        freeNewArrayBlock(*(s32 *)((char *)object + 0x10));
         if (shouldDelete > 0) {
             fn_80128668(object);
         }
@@ -685,7 +685,7 @@ __declspec(section ".data") extern s32 lbl_803410D8;
 void *__dt__Q28PSSystem7SeqHeapFv_8023A7D8(void *this_, s32 shouldDelete) {
     if (this_ != 0) {
         *(s32 **)((char *)this_ + 0xC) = &lbl_803410D8;
-        fn_80128670(*(s32 *)((char *)this_ + 0x10));
+        freeNewArrayBlock(*(s32 *)((char *)this_ + 0x10));
         if (shouldDelete > 0) {
             fn_80128668(this_);
         }
@@ -699,7 +699,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023A7D8(void *this_, s32 shouldDelete) {
 void *fn_8023A83C(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(s32 **)arg0 = &sVideoListCustomVTable;
-        fn_80128670(*(s32 *)((char *)arg0 + 0x18));
+        freeNewArrayBlock(*(s32 *)((char *)arg0 + 0x18));
         releaseFontBlock(*(s32 *)((char *)arg0 + 0x24));
         *(s32 *)((char *)arg0 + 0x24) = 0;
         if (arg1 > 0) fn_80128668(arg0);

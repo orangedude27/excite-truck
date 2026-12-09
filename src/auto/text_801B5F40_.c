@@ -11,7 +11,7 @@ extern s32 lbl_8055E708;
 extern s32 lbl_8055E70C;
 extern s32 lbl_8055E714;
 extern void fn_80128668(s32);
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 extern void *lbl_8055E710;
 extern char lbl_80335EE0[];
 extern void Abend_Panic(const char *, ...);
@@ -95,8 +95,8 @@ void NWC24Data_Init_801B6098(s32 *data) {
 /* Free the phob (physics object) pools: the big-phob list and the node/cell-grid buffers. */
 void fn_801B60A8(void) {
     fn_80128668(lbl_8055E714);
-    if (lbl_8055E708 != 0) fn_80128670(lbl_8055E708 - 0x10);
-    if (lbl_8055E70C != 0) fn_80128670(lbl_8055E70C - 0x10);
+    if (lbl_8055E708 != 0) freeNewArrayBlock(lbl_8055E708 - 0x10);
+    if (lbl_8055E70C != 0) freeNewArrayBlock(lbl_8055E70C - 0x10);
 }
 
 static inline s32 GridCell(f32 v) {

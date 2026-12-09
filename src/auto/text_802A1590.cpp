@@ -1971,7 +1971,7 @@ extern "C" void fn_802A44B4(void) {
 }
 
 extern "C" void releaseTextureRef(s32);
-extern "C" void fn_80128670(s32);
+extern "C" void freeNewArrayBlock(s32);
 #pragma scheduling on
 /* Destroys the particle/emitter owner at arg0: releases the texture handle at +0x60, frees the owned buffer stored at +0 (allocated with 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
 extern "C" void *fn_802A44B8(void *arg0, s32 arg1) {
@@ -1980,7 +1980,7 @@ extern "C" void *fn_802A44B8(void *arg0, s32 arg1) {
         ((void (*)(s32))releaseTextureRef)(*(s32 *)((u8 *)arg0 + 0x60));
         ownedBuffer = *(s32 *)arg0;
         if (ownedBuffer != 0) {
-            ((void (*)(s32))fn_80128670)(ownedBuffer - 0x10);
+            ((void (*)(s32))freeNewArrayBlock)(ownedBuffer - 0x10);
         }
         if (arg1 > 0) {
             ((void (*)(void *))fn_80128668)(arg0);

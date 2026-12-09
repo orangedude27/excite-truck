@@ -22,7 +22,7 @@ extern int lightmapTextureSlot;
 extern char lbl_8034B5F0[];
 void releaseTextureRef(int);
 void destroyTextureManager(void);
-int fn_80128670(int);
+int freeNewArrayBlock(int);
 int fn_802CA2A8(void *, int, int);
 int openResourceStream(void *, int, int *);
 int getResourceSizeAligned(void);
@@ -118,7 +118,7 @@ void initTextureState(void) {
         byteOffset += 0x4C;
     } while (slotIndex < 0x200);
     destroyTextureManager();
-    fn_80128670(gTextureSlotTable);
+    freeNewArrayBlock(gTextureSlotTable);
     gTextureSlotTable = 0;
 }
 #pragma scheduling on
@@ -1102,8 +1102,8 @@ extern char sFreeListHeader;
 
     if (mgr != 0) {
         if (mgr != 0) {
-            fn_80128670(*(int *)((char *)mgr + 8));
-            fn_80128670(*(int *)((char *)mgr + 0x14));
+            freeNewArrayBlock(*(int *)((char *)mgr + 8));
+            freeNewArrayBlock(*(int *)((char *)mgr + 0x14));
             *(int *)((char *)mgr + 0x38) = 0;
             heap = *(void **)((char *)mgr + 0x24);
             if (heap != 0) {
@@ -1131,7 +1131,7 @@ extern char sFreeListHeader;
                 }
                 fn_80128668(heap);
             }
-            fn_80128670(*(int *)((char *)mgr + 0x20));
+            freeNewArrayBlock(*(int *)((char *)mgr + 0x20));
             *(int *)((char *)mgr + 0x20) = 0;
             *(void **)((char *)mgr + 0x24) = 0;
             *(int *)((char *)mgr + 0x28) = 0;
@@ -2061,7 +2061,7 @@ extern int lightmapTextureSlot;
 extern char lbl_8034B5F0[];
 void releaseTextureRef(int);
 void destroyTextureManager(void);
-int fn_80128670(int);
+int freeNewArrayBlock(int);
 int fn_802CA2A8(void *, int, int);
 int openResourceStream(void *, int, int *);
 int getResourceSizeAligned(void);

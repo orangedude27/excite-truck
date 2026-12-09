@@ -55,7 +55,7 @@ extern void suppressUiKeySound(void);
 extern void *lbl_8055F444;
 extern void *lbl_8055F448;
 extern void releaseArtSet(void *);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void *lbl_8055C458;
 extern void fn_80236914(void);
 extern void fn_80264098(void *, int);
@@ -620,7 +620,7 @@ void *fn_80264968(void *obj, int freeFlag) {
                 self->resourceB4 = 0;
             }
             if (&self->bufferB8 != 0) {
-                fn_80128670(self->bufferStorageC4);
+                freeNewArrayBlock(self->bufferStorageC4);
                 if (&self->bufferB8 != 0) {
                     self->bufferB8 = 0;
                     self->bufferCountBC = 0;
@@ -634,7 +634,7 @@ void *fn_80264968(void *obj, int freeFlag) {
                 self->resource54 = 0;
             }
             if (&self->buffer58 != 0) {
-                fn_80128670(self->bufferStorage64);
+                freeNewArrayBlock(self->bufferStorage64);
                 if (&self->buffer58 != 0) {
                     self->buffer58 = 0;
                     self->bufferCount5C = 0;
@@ -1239,7 +1239,7 @@ extern "C" int showCreditsPage(void *valueList) {
     fn_80236910(lbl_803464C8);
     dialogResult = ((int (*)(int *, int, int, int))runDescriptorUiFlow)(dialogParams, -999, -999, 1);
     if (pageItems != 0) {
-        fn_80128670((char *)pageItems - 0x10);
+        freeNewArrayBlock((char *)pageItems - 0x10);
     }
     cleanupIdx = 0;
     while (cleanupIdx < *(int *)(lbl_80498F78 + 4)) {

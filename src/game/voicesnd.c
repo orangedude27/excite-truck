@@ -194,7 +194,7 @@ int initVoiceMixer(void *mixer) {
         slotIndex++;
         slotOffset += 4;
     }
-    fn_80128670(*(void **)((char *)mixer + 4));
+    freeNewArrayBlock(*(void **)((char *)mixer + 4));
     *(int *)((char *)mixer + 4) = 0;
     gVoiceMixerInstance = 0;
 }
@@ -1092,7 +1092,7 @@ void fn_8020BCB4(void *snd, void *paramBlock) {
 
 extern void fn_802E6264(void);
 extern void fn_802E6B34(void);
-extern int fn_80128670(void *);
+extern int freeNewArrayBlock(void *);
 extern int fn_80019B60(void);
 extern void *operatorNewArray(unsigned int, void *);
 extern void *memset(void *, int, unsigned int);

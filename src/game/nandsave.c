@@ -27,7 +27,7 @@ extern char lbl_8034DF00[];
 extern int lbl_80560020;
 extern void MemCardShutdown(void);
 extern void removeBgCallback(void *);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 
 extern int lbl_8056002C;
 extern char lbl_8034E108[];
@@ -359,7 +359,7 @@ void NandSaveShutdown(void) {
 #define sMemCardEndOpName lbl_8034DF00
 #define sNandSaveAsyncBuffer lbl_80560020
 #define removeAsyncCallback removeBgCallback
-#define memFree fn_80128670
+#define memFree freeNewArrayBlock
     ((int (*)(void *, void (*)(void)))rmemcardWaitAsync)(sMemCardEndOpName, rmemcardYield);
     removeAsyncCallback((void *)rmemcardPumpAsync);
     MemCardShutdown();
@@ -399,7 +399,7 @@ extern void Abend_Panic(const char *, ...);
 extern void MemCardShutdown(void);
 extern void fn_802E6B50(void);
 extern void removeBgCallback(void *);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern void fn_801282F4(void);
 extern void fn_801282EC(int);
 extern int operatorNewArray(int, const char *);

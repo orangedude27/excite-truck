@@ -682,7 +682,7 @@ void fn_801AEF28(Src *arg0)
 }
 #pragma pop
 extern void fn_801AFA5C(int);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void fn_80128668();
 /* Heap-backed end-of-race tables allocated in fn_801AEF28 and released below. */
 #define gCarLapTable     lbl_8055E620
@@ -711,7 +711,7 @@ void fn_801AF598(void) {
             lapTable = *slot;
             if (lapTable != 0) {
                 if (lapTable != 0) {
-                    fn_80128670((void *)*lapTable);
+                    freeNewArrayBlock((void *)*lapTable);
                     *lapTable = zero;
                     fn_80128668(lapTable);
                 }
@@ -725,7 +725,7 @@ void fn_801AF598(void) {
         raceResultTable = (int **)lbl_8055E624;
         lbl_8055E620 = 0;
         if (raceResultTable != 0) {
-            fn_80128670((void *)*raceResultTable);
+            freeNewArrayBlock((void *)*raceResultTable);
             *raceResultTable = 0;
             fn_80128668(raceResultTable);
         }

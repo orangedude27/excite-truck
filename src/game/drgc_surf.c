@@ -1449,7 +1449,7 @@ extern s32 gTotalYmorphVerts;
 extern const char sVertexFormatDlLogMsg[];
 extern const char sTotalYmorphVertsLogMsg[];
 extern void Abend_Log(const char *, ...);
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 #pragma scheduling invalid_target
 /* Shut down the vertex-format display-list cache: log the recording-buffer usage and
    cached-format count, free the buffer, clear the cache state and report total ymorph verts. */
@@ -1457,7 +1457,7 @@ void drVertexFormatCacheShutdown(void) {
     s32 savedYmorphVertCount;
 
     Abend_Log(sVertexFormatDlLogMsg, gVertexFormatDlEnd - gVertexFormatDlStart, gVertexFormatCount);
-    fn_80128670(gVertexFormatDlStart);
+    freeNewArrayBlock(gVertexFormatDlStart);
     savedYmorphVertCount = gTotalYmorphVerts;
     gVertexFormatDlStart = 0;
     gVertexFormatDlEnd = 0;
@@ -1862,7 +1862,7 @@ extern const char sVertexFormatDlLogMsg[];
 extern const char sTotalYmorphVertsLogMsg[];
 extern void drDrawSurfByLayout(void *);
 extern void Abend_Log(const char *, ...);
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 
 /* Draw an indexed triangle list by pushing its vertices straight into the GX
    FIFO.  The vertex array holds FifoVtx records and the index array says which

@@ -497,7 +497,7 @@ void *findLowestIndexNode(void *arg0) {
     return best;
 }
 
-void fn_80128670(void *);
+void freeNewArrayBlock(void *);
 void fn_8013530C(void *, int);
 void fn_80135DC4(void *, int, int);
 void fn_80135F64(void *, void *, void *, int, int);
@@ -541,7 +541,7 @@ void recomputeLineNodeLayout(void *lineObject, int resource) {
         runningMax = value;
         node = node->next;
     } while (node != head);
-    if (*(void **)(work + 0x50) != 0) fn_80128670(*(void **)(work + 0x50));
+    if (*(void **)(work + 0x50) != 0) freeNewArrayBlock(*(void **)(work + 0x50));
     *(void **)(work + 0x50) = 0;
     fn_8013530C(work, 0);
 }

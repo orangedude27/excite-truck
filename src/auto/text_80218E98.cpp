@@ -539,7 +539,7 @@ extern "C" void releaseTextureRef(int);
 extern "C" char lbl_8033DFB4[];
 extern "C" s32 fn_80128668(void *);
 extern "C" void fn_80219440(void *, s32, void *, s32);
-extern "C" void fn_80128670(s32);
+extern "C" void freeNewArrayBlock(s32);
 extern "C" int lbl_8033F4B8[];
 extern "C" int lbl_8033FB38[];
 extern "C" void *fn_80222340(void *, s32, s32, s32, s32, s32, s32);
@@ -816,7 +816,7 @@ extern "C" void *fn_8021915C(void *self, u32 deletingFlag) {
         entry = (u8 *)self;
         i = 0;
         while (i < *(s32 *)((u8 *)self + 0x230)) {
-            fn_80128670(*(s32 *)(entry + 0x3C));
+            freeNewArrayBlock(*(s32 *)(entry + 0x3C));
             entry += 0x10;
             i++;
         }
@@ -3240,7 +3240,7 @@ extern "C" s32 OptionWidget_handleKey(void *widget, s32 key) {
 extern "C" void *fn_8021D300(void *self, s32 shouldDelete) {
     if (self != 0) {
         *(void **)self = lbl_8033EBA0; /* back to the base widget's vtable */
-        fn_80128670(*(s32 *)((u8 *)self + 0x2B8)); /* the option strings */
+        freeNewArrayBlock(*(s32 *)((u8 *)self + 0x2B8)); /* the option strings */
         if (self != 0)
             Widget_dtor(self, 0);
         if (shouldDelete > 0)
@@ -7816,7 +7816,7 @@ extern "C" void *fn_80225828(void *self, s32 deleting) {
         ScrollRow *rows = list->rows;
         *(void **)self = ScrollList_vtable;
         if (rows != 0) {
-            fn_80128670((s32)rows);
+            freeNewArrayBlock((s32)rows);
         }
         void *fontRes = list->fontRes;
         list->rows = 0;

@@ -49,7 +49,7 @@ extern int waterModelHandle;
 extern void fn_8028E398(void);
 extern void fn_802C6CF8(void);
 extern void releaseTextureRef(int);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern void fn_80128668(void *);
 extern unsigned char lbl_80349780[];
 extern float lbl_80564648;
@@ -911,11 +911,11 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
 }
 #pragma pop
 void *fn_8029D464(void *self, int deleteSelf) {
-    /* Release owned allocations/buffers held by self (+0x74 via releaseTextureRef, +0x70 and +0x00 via fn_80128670); if deleteSelf > 0 also free self. */
+    /* Release owned allocations/buffers held by self (+0x74 via releaseTextureRef, +0x70 and +0x00 via freeNewArrayBlock); if deleteSelf > 0 also free self. */
     if (self) {
         releaseTextureRef(*(int *)((char *)self + 0x74));
-        fn_80128670(*(int *)((char *)self + 0x70));
-        fn_80128670(*(int *)self);
+        freeNewArrayBlock(*(int *)((char *)self + 0x70));
+        freeNewArrayBlock(*(int *)self);
         if (deleteSelf > 0) fn_80128668(self);
     }
     return self;

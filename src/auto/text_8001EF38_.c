@@ -57,7 +57,7 @@ extern SrcCoef lbl_802FDF30[8];
 extern s32 lbl_8055D610;
 extern s32 getCurrentIdentSlot(void);
 void fn_80128668(void*);
-void fn_80128670(s32);
+void freeNewArrayBlock(s32);
 void releaseValueFile(s32);
 s32 fn_8001F89C();
 s32 fn_8001F2C8();
@@ -311,7 +311,7 @@ s32 fn_8001F2C8(void* alarm) {
             if (attachment != NULL) {
                 if (attachment != NULL) {
                     if (*(s32*)attachment != 0) {
-                        fn_80128670(*(s32*)attachment);
+                        freeNewArrayBlock(*(s32*)attachment);
                     }
                     *(s32*)attachment = (s32)zero;
                     ((s32*)attachment)[1] = (s32)zero;

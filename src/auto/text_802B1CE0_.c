@@ -288,7 +288,7 @@ void destroyMaterialRegistry(void) {
 }
 #pragma pop
 
-void fn_80128670(void *);
+void freeNewArrayBlock(void *);
 void fn_802B218C(void *);
 void freeArrayWithCallback(int, void (*)(void));
 void *fn_802B1F68(void *, int);
@@ -327,7 +327,7 @@ void fn_802B218C(void *object) {
     void *buffer = *(void **)object;
     if (buffer != 0) {
         if (buffer != 0) {
-            fn_80128670((char *)buffer - 0x10);
+            freeNewArrayBlock((char *)buffer - 0x10);
         }
         *(void **)object = 0;
     }

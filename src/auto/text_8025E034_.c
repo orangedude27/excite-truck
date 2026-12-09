@@ -69,7 +69,7 @@ extern void fn_80012790(int);
 extern void *fn_8027B834(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void releaseTextureRef(int);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void *fn_8025FA18(void);
 extern void populateTimesScreen(void *);
 extern void *fn_8025F9C0(void *);
@@ -193,7 +193,7 @@ void fn_8025E034(void)
                 releaseTextureRef(*(int *)(rec + 0x20));
                 releaseTextureRef(*(int *)(rec + 0x24));
             }
-            fn_80128670(heap->recs);
+            freeNewArrayBlock(heap->recs);
             fn_80128668(heap);
         }
         lbl_8055F2E4 = 0;

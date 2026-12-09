@@ -24,7 +24,7 @@ extern void Abend_Panic(const char *, ...);
 
 extern unsigned char gRenderRequest[12];
 extern void GXLoadTexObj(void *, int);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern void *sDrTexRecordPool;
 extern void *lbl_8055FE18;
 extern void drDebugDumpTexSlots(void);
@@ -742,7 +742,7 @@ void fn_802D81C4(void *arg0, int arg1) {
 
   }
 
-  fn_80128670(tmp);
+  freeNewArrayBlock(tmp);
 }
 #pragma unroll reset
 extern char lbl_8034C5AC[];
@@ -779,7 +779,7 @@ extern char lbl_8034C5AC[];
 
   }
 
-  fn_80128670(linearImage);
+  freeNewArrayBlock(linearImage);
 }
 
 #pragma push
@@ -847,7 +847,7 @@ copied_name:
 /* Free the drgc texture-cache pool (an array of 0x1C2 DrTexRecord slots of
  * 0xF4 bytes) back to the heap and clear the global pointer. */
 void drTexCacheShutdown(void) {
-    fn_80128670(sDrTexRecordPool);
+    freeNewArrayBlock(sDrTexRecordPool);
     sDrTexRecordPool = 0;
 }
 
@@ -943,10 +943,10 @@ void fn_802D8FB4(void *texObj) {
         gxDrawSyncAlarm();
     }
     if (tex->rgbClut != 0) {
-        fn_80128670(tex->rgbClut);
+        freeNewArrayBlock(tex->rgbClut);
     }
     if (tex->alphaClut != 0) {
-        fn_80128670(tex->alphaClut);
+        freeNewArrayBlock(tex->alphaClut);
     }
     drTexRecordFree(texObj);
     if (lbl_8055FE18 == texObj) {
@@ -1047,7 +1047,7 @@ void fn_802D9230(void *texRecord) {
 }
 
 extern void gxDrawSyncAlarm(void);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 extern unsigned int lbl_8055FD2C;
 /* Sets the active lightmap texture, validates it (no alpha channel or LUT), and loads it into GX texture slot 3. */
 void setLightmapTexture(void *lightmap) {

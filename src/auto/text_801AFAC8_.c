@@ -2,15 +2,15 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_8055E640;
-extern int fn_80128670(int);
+extern int freeNewArrayBlock(int);
 extern int fn_8002F37C(int, int, int, int);
 extern int operatorNewArray(int, void *);
 extern char lbl_803359E0[];
 
 /* The global "tire_list" table is heap-allocated; the allocator returns a pointer
- * 0x10 past the block base, and fn_80128670 is the matching free routine. */
+ * 0x10 past the block base, and freeNewArrayBlock is the matching free routine. */
 #define gTireListBuffer  lbl_8055E640
-#define memFree          fn_80128670
+#define memFree          freeNewArrayBlock
 #define ALLOC_HEADER_SIZE 0x10
 
 #pragma opt_strength_reduction off

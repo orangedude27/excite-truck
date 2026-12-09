@@ -12,8 +12,8 @@ extern int lbl_8055E48C;
 #define gExtImpTabPool    lbl_8055E490
 #define gExtImpTabCount   lbl_8055E488
 #define gExtImpTabCapacity lbl_8055E48C
-#define freeHeapBlock     fn_80128670
-extern void fn_80128670(void*);
+#define freeHeapBlock     freeNewArrayBlock
+extern void freeNewArrayBlock(void*);
 extern void operatorNewArray(void*, void*);
 extern int fn_8002F37C(void*, int, int, int);
 extern char lbl_80331CB8[16];

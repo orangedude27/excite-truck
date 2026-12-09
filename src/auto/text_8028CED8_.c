@@ -275,15 +275,15 @@ void fn_8028D49C(void) {
 }
 
 extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
-extern int fn_80128670(int);
+extern int freeNewArrayBlock(int);
 void fn_8028D4A0(void) {
     /* Release the three buffers allocated by initSkidSystemBuffers (lbl_8055F720, lbl_8055F71C, and lbl_8055F718) and clear their pointers. */
-    fn_80128670(lbl_8055F720);
+    freeNewArrayBlock(lbl_8055F720);
     lbl_8055F720 = 0;
-    fn_80128670(lbl_8055F71C);
+    freeNewArrayBlock(lbl_8055F71C);
     lbl_8055F71C = 0;
     if (lbl_8055F718 != 0) {
-        fn_80128670(lbl_8055F718 - 0x10);
+        freeNewArrayBlock(lbl_8055F718 - 0x10);
     }
     lbl_8055F718 = 0;
 }

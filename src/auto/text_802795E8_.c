@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef float f32;
 extern void *lbl_8055F618;
 extern s32 lbl_8055F61C;
-extern void fn_80128670(s32);
+extern void freeNewArrayBlock(s32);
 extern void *operatorNewArray(s32, const char *);
 extern void fn_8027974C(void);
 extern void fn_802795E8();
@@ -148,8 +148,8 @@ void fn_802797A8(s32 *vehicleIds, s32 vehicleCount) {
 #pragma pop
 void fn_80279848(void) {
     // Free the carstate block ("cs_block") held in lbl_8055F618 back to the
-    // ring-buffer heap via fn_80128670, then clear the global pointer.
-    fn_80128670((s32)lbl_8055F618);
+    // ring-buffer heap via freeNewArrayBlock, then clear the global pointer.
+    freeNewArrayBlock((s32)lbl_8055F618);
     lbl_8055F618 = 0;
 }
 

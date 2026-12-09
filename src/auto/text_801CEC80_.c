@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int gDamageCarInfo;
-int fn_80128670(int);
+int freeNewArrayBlock(int);
 int operatorNewArray(int, const void *);
 void resetDamageCarInfoTable(void);
 extern const char lbl_80338050[];
@@ -15,7 +15,7 @@ void fn_801CEC80(void) {
 #pragma scheduling on
 void fn_801CECB4(void) {
     /* Free the "dmg_car_info" table and clear the global pointer. */
-    fn_80128670(gDamageCarInfo);
+    freeNewArrayBlock(gDamageCarInfo);
     gDamageCarInfo = 0;
 }
 

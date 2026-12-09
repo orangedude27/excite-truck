@@ -58,7 +58,7 @@ struct StackAllocRecord {
 
 #pragma scheduling off
 extern void fn_80128668(void *);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern char StackAlloc_vtable[];
 #pragma scheduling on
 #pragma opt_propagation off
@@ -570,7 +570,7 @@ void BoneHandleAlloc_init(void) {
 void *StackAlloc_deletingDestructor(void *self, int deleteFlag) {
     if (self) {
         *(void **)self = StackAlloc_vtable;
-        fn_80128670(*(int *)((char *)self + 4));
+        freeNewArrayBlock(*(int *)((char *)self + 4));
         if (self)
             *(int *)((char *)self + 4) = 0;
         if (deleteFlag > 0)
@@ -584,7 +584,7 @@ void *StackAlloc_deletingDestructor(void *self, int deleteFlag) {
     if (alloc != 0) {
         if (alloc != 0) {
             alloc->vtable = StackAlloc_vtable;
-            fn_80128670((int)alloc->buffer);
+            freeNewArrayBlock((int)alloc->buffer);
             if (alloc != 0)
                 alloc->buffer = 0;
         }

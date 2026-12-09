@@ -322,7 +322,7 @@ extern void fn_80128658();
  * frees the record itself when deleteFlag > 0. */
 void *releaseBoostAreaRecord(void *self, s32 deleteFlag) {
 #define MemFree fn_80128658        /* free a "MemAlloc" block */
-#define MemFreeArray fn_80128670   /* free a "new[]" block */
+#define MemFreeArray freeNewArrayBlock   /* free a "new[]" block */
 #define MemFreeObject fn_80128668  /* free a "new" block */
     if (self != 0) {
         s32 quad = (s32)((Rec_801E0890 *)self)->quad;
@@ -764,7 +764,7 @@ void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
             if (*item != 0) {
                 fn_80128658(*item);
                 item[0] = (void *)zero;
-                fn_80128670(item[1]);
+                freeNewArrayBlock(item[1]);
                 item[1] = (void *)zero;
             }
         }

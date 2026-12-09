@@ -3,7 +3,7 @@
 
 typedef int s32;
 typedef unsigned char u8;
-s32 fn_80128670(s32);
+s32 freeNewArrayBlock(s32);
 s32 releaseValueFile(s32);
 s32 Abend_Panic(const char *, ...);
 extern void* operatorNewArray(s32, const char*);
@@ -152,7 +152,7 @@ void fn_80018B24(void) {
 #define carStatDir    lbl_8055D574 /* directory of "car_stats.val" */
 #define carStatTable  lbl_8055D578 /* CarStat records, carStatCount of them */
 #define carStatCount  lbl_8055D57C /* records in carStatTable */
-#define MemFree       fn_80128670  /* free off the heap the block came from */
+#define MemFree       freeNewArrayBlock  /* free off the heap the block came from */
 #define ParamRelease  releaseValueFile  /* drop a loaded parameter directory */
 
     carStatsInUse = 0;

@@ -750,7 +750,7 @@ void fn_802882A0(void) {
     /* Free the object pool at sCarSnapshotPool (storage at pool-0x10) and clear
        its pointer, count, and flag fields. */
     if (*(s32 *)sCarSnapshotPool)
-        fn_80128670(*(s32 *)sCarSnapshotPool - 0x10);
+        freeNewArrayBlock(*(s32 *)sCarSnapshotPool - 0x10);
     *(s32 *)sCarSnapshotPool = 0;
     *(s32 *)(sCarSnapshotPool + 4) = 0;
     sCarSnapshotPool[8] = 0;

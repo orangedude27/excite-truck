@@ -7,7 +7,7 @@ typedef struct { GXDescCopy desc; GXMatrix4Copy fmt; GXMatrix4Copy proj; GXMatri
 // split_file divides it into the game's real files (file_status shows its range).
 
 void *fn_80128668(void *);
-void fn_80128670(int);
+void freeNewArrayBlock(int);
 extern void *cachedBlurTexture;
 extern float splitRegionTable[];
 /* Scalar deleting-style helper: zero the first three fields when non-null,
@@ -92,7 +92,7 @@ void freeCachedBlurTexture(void) {
     void *temp_r31 = sCachedTexObj;
 
     if (temp_r31 != 0) {
-        fn_80128670(*(int*)((char*)temp_r31 + 0x40));
+        freeNewArrayBlock(*(int*)((char*)temp_r31 + 0x40));
         fn_80128668(temp_r31);
     }
     sCachedTexObj = 0;

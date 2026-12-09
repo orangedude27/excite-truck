@@ -385,8 +385,8 @@ s32 fn_801357A4(Unk_80135278 *self, const float *point)
     dx = point[0] - self->unk_20;
     dy = point[1] - self->unk_24;
     y = inv * self->unk_14;
-    self->unk_18 = dx; self->unk_14 = y;
-    self->unk_10 = x; self->unk_1c = dy;
+    self->unk_14 = y; self->unk_10 = x;
+    self->unk_18 = dx; self->unk_1c = dy;
     self->unk_28 = ((float) __fabs((dy * x) + ((-dx) * y))) > (4.575f + ((*((float *) (((char *) self->unk_4) + 0x28))) * 0.5f));
     d = ((x * dx) + (y * dy)) / (*((float *) (node + 0x18)));
     if (lbl_80561324 < (t + d))
@@ -1106,7 +1106,7 @@ void fn_80136768(void) {
 
 /* Destructor for a dlatlong CenterLine tracker: frees the per-segment times array at +0x50, runs the base CenterLine destructor, and frees the object when deleteFlag > 0. */
 void *fn_8013676C(void *self, s32 deleteFlag) {
-#define Mem_Free fn_80128670
+#define Mem_Free freeNewArrayBlock
 #define CenterLine_Destroy fn_8013530C
 #define OperatorDelete fn_80128668
     struct DLatLongTracker { char pad[0x50]; void *times; } *tracker = self;

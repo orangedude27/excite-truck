@@ -165,7 +165,7 @@ void fn_80249744(void) {
 s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void *operatorNew(int, void *);
     extern void *operatorNewArray(int, void *);
-    extern void fn_80128670(void *);
+    extern void freeNewArrayBlock(void *);
     extern void fn_801286A0(void *, int);
     extern void LoadIntOptionValue(s32, s32, s32 *);
     extern s32 setIntOption(s32, s32, s32);
@@ -503,7 +503,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         {
             SlotList *s = slotList;
             if (s != 0) {
-                fn_80128670(s->raw);
+                freeNewArrayBlock(s->raw);
                 if (s != 0) {
                     s->data = 0;
                     s->count = 0;
@@ -527,7 +527,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     {
         SlotList *s = slotList;
         if (s != 0) {
-            fn_80128670(s->raw);
+            freeNewArrayBlock(s->raw);
             if (s != 0) {
                 s->data = 0;
                 s->count = 0;

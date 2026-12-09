@@ -29,7 +29,7 @@ extern void operatorNew(void *, void *);
 extern char lbl_8034CB68[];
  extern void *gSimpleHeapMem; /* SimpleHeap backing memory (0x600000 bytes) */
  extern void fn_80128668(); /* free to the system heap */
- extern void fn_80128670(); /* free to the system heap */
+ extern void freeNewArrayBlock(); /* free to the system heap */
  /* SimpleHeap dump text, shared with the twin heap in texture.c:
     sSimpleHeapDestroyedMsg "SimpleHeap Destroyed with pending allocations" (panic)
     sSimpleHeapName "~SimpleHeap"          sAllocatedListHeader "Allocated:"
@@ -1030,7 +1030,7 @@ void destroySimpleHeap(void) {
         fn_80128668((void *)heap); /* free the heap header through the C++ "new" allocator (source id 3) */
     }
     gSimpleHeap = 0;
-    fn_80128670(gSimpleHeapMem); /* free the backing memory through the new[] allocator (source id 0) */
+    freeNewArrayBlock(gSimpleHeapMem); /* free the backing memory through the new[] allocator (source id 0) */
     gSimpleHeapMem = 0;
 }
 

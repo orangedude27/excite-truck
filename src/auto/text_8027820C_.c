@@ -6,7 +6,7 @@ extern void fn_8026E22C(float *, void *, void *, float);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern void gxSetTileGrid(int, int, int);
 extern void fn_802D07E4(char *, int);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern const char lbl_80347580[];
 extern int operatorNewArray(int, const char *);
 extern void *fn_8002F37C(void *, void *, int, int, int);
@@ -29,7 +29,7 @@ extern char lbl_804A15D0[];
 // Script-movie keyframe capture: the captured key list (0x38-byte records) and its length.
 #define gKeyframeList  lbl_8055F5B0
 #define gKeyframeCount lbl_8055F5B4
-#define Mem_Free       fn_80128670
+#define Mem_Free       freeNewArrayBlock
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -464,4 +464,4 @@ extern const char lbl_80347580[];
 extern void *fn_8002F37C(void *, void *, int, int, int);
 extern int lbl_8055F5B0;
 extern int lbl_8055F5C4;
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);

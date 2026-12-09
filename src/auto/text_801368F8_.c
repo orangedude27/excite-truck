@@ -136,7 +136,7 @@ s32 fn_80136A18(s32 self, s32 deleteFlag) {
         }
         if (*(s32 *)(self + 8) != 0) {
             if (*(s32 *)(self + 8) != 0)
-                fn_80128670(*(s32 *)(self + 8) - 0x10);
+                freeNewArrayBlock(*(s32 *)(self + 8) - 0x10);
             *(s32 *)(self + 8) = 0;
         }
         defaultProxer = 0;

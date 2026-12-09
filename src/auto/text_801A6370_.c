@@ -225,7 +225,7 @@ void fn_801A65FC(void *obj) {
 }
 #pragma scheduling on
 extern void fn_80128668(void *);
-extern void fn_80128670(int);
+extern void freeNewArrayBlock(int);
 extern void destroyCarObject(void *, int);
 extern void fn_80265D44(void);
 /* Destructor-like cleanup: installs vtable lbl_80333CB8, releases owned buffer at +0x2700, resets state, and optionally frees the object. */
@@ -234,7 +234,7 @@ void *fn_801A669C(void *object, int shouldFree) {
         *(void **)object = (char *)lbl_80333CB8;
         fn_80265D44();
         if (*(int *)((char *)object + 0x2700) != 0)
-            fn_80128670(*(int *)((char *)object + 0x2700) - 0x10);
+            freeNewArrayBlock(*(int *)((char *)object + 0x2700) - 0x10);
         *(int *)((char *)object + 0x2700) = 0;
         destroyCarObject(object, 0);
         if (shouldFree > 0)

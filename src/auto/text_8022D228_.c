@@ -73,11 +73,11 @@ void *fn_8022D2BC(void *object, int freeObject) {
         index = 0;
         offset = 0;
         while (index < *(int *)object) {
-            fn_80128670(*(void **)((char *)(*(void **)((char *)object + 0x10)) + offset));
+            freeNewArrayBlock(*(void **)((char *)(*(void **)((char *)object + 0x10)) + offset));
             offset += 4;
             index++;
         }
-        fn_80128670(*(void **)((char *)object + 0x10));
+        freeNewArrayBlock(*(void **)((char *)object + 0x10));
         if (freeObject > 0) ((void (*)(void *))fn_80128668)(object);
     }
     return object;
@@ -156,9 +156,9 @@ void fn_8022D76C(void *table) {
 /* Destroy table buffers and optionally free the table object. */
 void *fn_8022D7C4(void *table, int shouldFree) {
     if (table != 0) {
-        fn_80128670(*(int *)((char *)table + 0x18));
-        fn_80128670(*(int *)((char *)table + 0x1C));
-        fn_80128670(*(int *)table);
+        freeNewArrayBlock(*(int *)((char *)table + 0x18));
+        freeNewArrayBlock(*(int *)((char *)table + 0x1C));
+        freeNewArrayBlock(*(int *)table);
         if (shouldFree > 0) ((void (*)(void *))fn_80128668)(table);
     }
     return table;

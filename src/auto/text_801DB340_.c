@@ -15,7 +15,7 @@ extern char lbl_8055E9A4;
 extern int lbl_8055E998;
 extern char lbl_80339468[];
 extern unsigned char lbl_80446F18[];
-extern int fn_80128670(void);
+extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
 extern int lbl_8055E99C;
 extern int lbl_8055E9A0;
@@ -644,7 +644,7 @@ void fn_801DCDA4(void) {
     #define groundActive    lbl_8055E9A4
 
     if (heightmapData != 0) {
-        ((void (*)(void *))fn_80128670)((void *)heightmapData);
+        ((void (*)(void *))freeNewArrayBlock)((void *)heightmapData);
         heightmapData = 0;
     }
     cleanupCallback(groundDesc);
@@ -1391,7 +1391,7 @@ float getGroundHeight(float worldX, float worldZ)
 
 extern float lbl_80562B70;
 extern float lbl_80562BB8;
-extern int fn_80128670(void);
+extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
 extern int lbl_80446F08[];
 extern int lbl_8055E990;

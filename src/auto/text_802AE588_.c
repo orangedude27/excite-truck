@@ -176,7 +176,7 @@ void fn_802AE644(void) { fn_802AE64C(gWaveTableWorkspace); }
 void fn_802AE64C(void *arg0) {
     void *buffer = *(void **)arg0;
     if (buffer != NULL) {
-        fn_80128670(buffer);
+        freeNewArrayBlock(buffer);
         *(void **)arg0 = NULL;
     }
 }

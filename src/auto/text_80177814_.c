@@ -1308,7 +1308,7 @@ extern "C" void fn_801E1D9C(void);
 extern "C" void fn_8026785C(void);
 extern "C" void fn_8017D334(void);
 extern "C" void fn_80128658(int);
-extern "C" void fn_80128670(void *);
+extern "C" void freeNewArrayBlock(void *);
 extern "C" void fn_801AE50C(void);
 extern "C" void fn_801E222C(void);
 extern "C" void fn_801E1520(void);
@@ -1365,7 +1365,7 @@ extern "C" void fn_801D0CFC(void);
         byteOffset += 4;
         elementIndex++;
     }
-    fn_80128670(registeredElements);
+    freeNewArrayBlock(registeredElements);
     registeredElements = 0;
     fn_801AE50C(); fn_801E222C(); fn_801E1520(); shutdownPopups(); fn_801CB518();
     fn_801D483C(); fn_801D9828(); fn_801D32DC(); fn_801D2210(); fn_801C1BA0();

@@ -481,7 +481,7 @@ extern u8 lbl_80335ED4[];
 extern u8 lbl_8055A8C8[1];
 extern void *operatorNewArray(s32, void *);
 extern void *fn_801284E8(void *, s32);
-extern void fn_80128670(void *);
+extern void freeNewArrayBlock(void *);
 #pragma dont_inline on
 void *fn_801B5D30(s32 *arg0)
 {
@@ -507,8 +507,8 @@ void *fn_801B5D30(s32 *arg0)
   lbl_8055E6F0 = 0;
   lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
   fn_801B5B04(tmp1, buf, count);
-  fn_80128670(buf);
-  fn_80128670(lbl_8055E6F4);
+  freeNewArrayBlock(buf);
+  freeNewArrayBlock(lbl_8055E6F4);
   lbl_8055E6F4 = NULL;
   if (tmp1[2] != 0)
   {
@@ -539,7 +539,7 @@ void *fn_801B5D30(s32 *arg0)
   *((s32 *) (gBpxBuildWorkspace + 0x14)) = obj->e6ec;
   *((s32 *) (gBpxBuildWorkspace + 0x18)) = obj->q;
   serializeQuadSquares(tmp2, 0, 0);
-  fn_80128670(lbl_8055E6F4);
+  freeNewArrayBlock(lbl_8055E6F4);
   lbl_8055E6F4 = NULL;
   *arg0 = 0;
   if (tmp2[2] != 0)
