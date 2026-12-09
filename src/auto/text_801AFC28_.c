@@ -523,7 +523,7 @@ extern f32 lbl_805625B0;
 #pragma use_lmw_stmw off
 #pragma processor 750
 #pragma scheduling on
-extern "C" void fn_801B05E4(void *arg0, bool * __restrict arg1, bool * __restrict arg2, s32 *arg3, s32 * __restrict arg4, f32 arg5) {
+extern "C" void updateEffectFromParamBlocks(void *arg0, bool * __restrict arg1, bool * __restrict arg2, s32 *arg3, s32 * __restrict arg4, f32 arg5) {
     class Callback {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
