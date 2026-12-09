@@ -637,7 +637,7 @@ extern void fn_80011280(int, int, float, float, float);
 extern void getTextWidth(int, int, float);
 extern void Text_drawWordWrapped(int, int, int, int, int, float, float, float, float, float, float);
 extern int fn_800167F4(void);
-extern void fn_80130FCC(void *, int, int);
+extern void writeTextNumber(void *, int, int);
 extern void formatTime(void *, int, int, float);
 extern void *fn_8001BB58();
 extern char *__AXGetStackHead(void);
@@ -828,7 +828,7 @@ void fn_800209A0(int arg0, float arg1)
 
         case 6:
           textId = getLocalizedText(&base[0x1b4]);
-          fn_80130FCC(buf, 0x40, s_overlayStats.f8);
+          writeTextNumber(buf, 0x40, s_overlayStats.f8);
           break;
 
         case 7:
@@ -846,7 +846,7 @@ void fn_800209A0(int arg0, float arg1)
         else
         {
           textId = getLocalizedText(&base[((((((((0x1c4 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu]);
-          fn_80130FCC(buf, 0x40, s_overlayStats.f4);
+          writeTextNumber(buf, 0x40, s_overlayStats.f4);
         }
           break;
 
@@ -899,7 +899,7 @@ void fn_800209A0(int arg0, float arg1)
           res = fn_8001BB58(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
           if ((res != 0) && ((*((int *) (((char *) res) + 4))) >= 0))
         {
-          fn_80130FCC(buf, 0x40, *((int *) (((char *) res) + 4)));
+          writeTextNumber(buf, 0x40, *((int *) (((char *) res) + 4)));
         }
         else
         {

@@ -42,7 +42,7 @@ extern f32 readFrameTime(void);
 extern f32 lbl_80560360, lbl_80560364, lbl_80560398;
 extern u8 lbl_802FCB98[];
 extern u8 lbl_802FCE18[];
-extern void fn_80130FCC(void *, s32, s32);
+extern void writeTextNumber(void *, s32, s32);
 extern void setUiText(void *, void *, ...);
 extern char lbl_80558BA4, lbl_80558BA8, lbl_80558BAC, lbl_80558BB4;
 extern f32 lbl_805603B8;
@@ -91,10 +91,10 @@ extern "C" void updateLapInfoHud(void *raceOverlay, s32 currentLap, s32 totalLap
     drawEntryText();
     ((Obj *)raceOverlay)->v1("lap_fwd_slash");
     drawEntryText();
-    fn_80130FCC(currentLapText, 20, currentLap);
+    writeTextNumber(currentLapText, 20, currentLap);
     setUiText(raceOverlay, "lap_numerator\0\0\0\0", currentLapText);
     if (showDenominator) {
-        fn_80130FCC(totalLapText, 20, totalLaps);
+        writeTextNumber(totalLapText, 20, totalLaps);
         setUiText(raceOverlay, "lap_denominator", totalLapText);
     }
 }
@@ -276,7 +276,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
         CP8_80013EDC(R2, q);
         R2.pos.x = L.pos.x + L.e;
         R2.pos.y = L.pos.y + (L.f * ((f32) n));
-        fn_80130FCC(b1, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10)))) + 1);
+        writeTextNumber(b1, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10)))) + 1);
         hudSetEntryText(&R2, b1);
       }
     }

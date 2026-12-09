@@ -4654,7 +4654,7 @@ extern void interpolateHudEntry(void *, s32, s32, f32);
 extern void *fn_80013DF0(s32, f32);
 extern s32 fn_80013E1C(s32);
 extern void fn_80013EAC(s32, s32, s32);
-extern void fn_80130FCC(void *, s32, s32);
+extern void writeTextNumber(void *, s32, s32);
 extern void *fn_80204CF0(void);
 extern f32 lbl_805616E4, lbl_80561694, lbl_8056168C, lbl_80561710, lbl_8056164C, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
 #pragma cplusplus off
@@ -4779,7 +4779,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
             r27 = *(s32 *)((u8 *)getGameStateSub() + 8);
-            fn_80130FCC(buf28, 0x14, r27);
+            writeTextNumber(buf28, 0x14, r27);
             *(s32 *)(buf8 + 0) = *(s32 *)r30;
             *(s32 *)(buf8 + 4) = *(s32 *)(r30 + 4);
             *(s32 *)(buf8 + 8) = *(s32 *)(r30 + 8);

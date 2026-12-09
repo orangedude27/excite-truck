@@ -60,7 +60,7 @@ extern unsigned int gMenuScreen;
 extern void *fn_80018A8C(void *, void *);
 extern s32 fn_80019258(void *, s32 *, s32 *);
 extern void *fn_8001EFC0(s32, void *);
-extern void fn_80130FCC(void *, s32, void *);
+extern void writeTextNumber(void *, s32, void *);
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void fn_80255918(void *, s32);
 extern void fn_8024739C(void);
@@ -776,8 +776,8 @@ copy_loop_c_end: ;
         boundedSprintf(base + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, base + 0x60), record0);
         boundedSprintf(base + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, base + 0x60), record1);
     } else {
-        fn_80130FCC(base + 0x3C, 0x10, fn_8001EFC0(0, base + 0x60));
-        fn_80130FCC(base + 0x50, 0x10, fn_8001EFC0(1, base + 0x60));
+        writeTextNumber(base + 0x3C, 0x10, fn_8001EFC0(0, base + 0x60));
+        writeTextNumber(base + 0x50, 0x10, fn_8001EFC0(1, base + 0x60));
     }
     secondary = (u8 *)findRecordByName((s32)(base + 0x60), 0);
     lookup = findRecordByName((s32)(base + 0x60), 0);
@@ -833,7 +833,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern void *fn_8001EFC0(s32, void *);
     extern void *operatorNew(unsigned int, void *);
     extern void *operatorNewArray(s32, void *);
-    extern void fn_80130FCC(void *, s32, void *);
+    extern void writeTextNumber(void *, s32, void *);
     extern void *getValueFile(void *);
     extern void releaseValueFile(void *);
     extern void boundedSprintf(void *, s32, void *, ...);
@@ -1082,8 +1082,8 @@ loop_76:
         boundedSprintf((u8 *)this_obj + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, (u8 *)this_obj + 0x60), sp8);
         boundedSprintf((u8 *)this_obj + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, (u8 *)this_obj + 0x60), spC);
     } else {
-        fn_80130FCC((u8 *)this_obj + 0x3C, 0x10, fn_8001EFC0(0, (u8 *)this_obj + 0x60));
-        fn_80130FCC((u8 *)this_obj + 0x50, 0x10, fn_8001EFC0(1, (u8 *)this_obj + 0x60));
+        writeTextNumber((u8 *)this_obj + 0x3C, 0x10, fn_8001EFC0(0, (u8 *)this_obj + 0x60));
+        writeTextNumber((u8 *)this_obj + 0x50, 0x10, fn_8001EFC0(1, (u8 *)this_obj + 0x60));
     }
     temp_r14_2 = (void *)findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
     findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
@@ -1662,8 +1662,8 @@ copy_c125_continue: ;
                 boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp18);
                 boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp1C);
             } else {
-                fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
-                fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
             }
             temp_r21_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
@@ -1827,8 +1827,8 @@ copy_c127_continue: ;
                 boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp10);
                 boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp14);
             } else {
-                fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
-                fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
             }
             temp_r21_3 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
@@ -1999,8 +1999,8 @@ copy_c128_continue: ;
                     boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp8);
                     boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), spC);
                 } else {
-                    fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
-                    fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
+                    writeTextNumber(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
+                    writeTextNumber(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
                 }
                 temp_r22_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
                 findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);

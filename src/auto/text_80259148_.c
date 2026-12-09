@@ -852,7 +852,7 @@ extern float lbl_80563AF0;
 extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
 extern void fn_8001EFB0(void *);
-extern void fn_80130FCC(void *, int, int);
+extern void writeTextNumber(void *, int, int);
 extern int fn_8025978C(void **);
 int fn_8025A1C4(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
@@ -909,7 +909,7 @@ void fn_8025A204(void) {
         state.difference = (firstResult != getAchievementLevel(state.object, state.selected));
         state.number = (float)(int)state.selected;
         current = (int)(state.number + s_floatEpsilon);
-        fn_80130FCC(state.shortText, 0x14, current);
+        writeTextNumber(state.shortText, 0x14, current);
         firstResult = 1;
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
             firstResult = zero;
@@ -917,7 +917,7 @@ void fn_8025A204(void) {
         state.saved = current;
         result = getAchievementLevelValue(state.object, current + 1);
         if (result >= 0) {
-            fn_80130FCC(state.spareText, 0x14, result);
+            writeTextNumber(state.spareText, 0x14, result);
         } else {
             src = (char *)lbl_8055C380;
             count = 0x14;
@@ -970,7 +970,7 @@ int fn_8025A4CC(int object, int deleteFlag) {
 extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
 extern void fn_8001EFB0(void *);
-extern void fn_80130FCC(void *, int, int);
+extern void writeTextNumber(void *, int, int);
 extern int fn_80259224(void **);
 extern int fn_8025978C(void **);
 extern void Abend_Panic(const char *, int);
@@ -1020,7 +1020,7 @@ void fn_8025A50C(void) {
         state.difference = (firstResult != secondResult);
         state.number = (float)(int)state.selected;
         current = (int)(state.number + s_floatEpsilon);
-        fn_80130FCC(state.shortText, 0x14, current);
+        writeTextNumber(state.shortText, 0x14, current);
         changed = 1;
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
             changed = zero;
@@ -1028,7 +1028,7 @@ void fn_8025A50C(void) {
         state.saved = current;
         result = getAchievementLevelValue(state.object, current + 1);
         if (result >= 0) {
-            fn_80130FCC(state.spareText, 0x14, result);
+            writeTextNumber(state.spareText, 0x14, result);
         } else {
             src = (char *)lbl_8055C380;
             count = 0x14;
@@ -1780,7 +1780,7 @@ extern char lbl_80344E20[];
     start = (float)row->startValue;
     row->progress = start;
     value = (int)(start + s_floatEpsilon);  // 2^-23 bias, then truncate
-    fn_80130FCC(row->progressText, 0x14, value);
+    writeTextNumber(row->progressText, 0x14, value);
     // A results-screen row keeps its threshold name hidden until it is finished.
     showName = 1;
     if (row->flagC4 != 0) {
@@ -1792,7 +1792,7 @@ extern char lbl_80344E20[];
     row->rank = result;
     result = getAchievementLevelValue(row->achievement, result + 1);
     if (result >= 0) {
-        fn_80130FCC(row->goalText, 0x14, result);
+        writeTextNumber(row->goalText, 0x14, result);
     } else {
         goalDst = (unsigned char *)(row->goalText);  // last threshold: blank the text
         goalSrc = lbl_8055C380;
@@ -1957,7 +1957,7 @@ shown_done:;
         requestFade(row->soundId);
     }
     value = (int)(row->progress + s_floatEpsilon);
-    fn_80130FCC(row->progressText, 0x14, value);
+    writeTextNumber(row->progressText, 0x14, value);
     // A results-screen row only shows its threshold name once it is finished.
     showName = 1;
     if (row->flagC4 != 0) {
@@ -1969,7 +1969,7 @@ shown_done:;
     row->rank = result;
     result = getAchievementLevelValue(row->achievement, result + 1);
     if (result >= 0) {
-        fn_80130FCC(row->goalText, 0x14, result);
+        writeTextNumber(row->goalText, 0x14, result);
     } else {
         goalDst = (unsigned char *)(row->goalText);  // no threshold left: blank the text
         goalSrc = lbl_8055C380;
