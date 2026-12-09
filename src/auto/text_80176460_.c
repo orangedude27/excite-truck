@@ -324,7 +324,7 @@ void fn_8017677C(void) {
  * tick, and the switch is started: straight through with
  * PHYS_FLAG_APPLY_NOW, otherwise behind a fade - warning first if a fade of
  * the previous mode is still running. */
-void requestPhysicsMode(int mode, u8 *extraByte) {
+/* File a physics mode-change request and start the switch (apply now, fade, or refade). */ void requestPhysicsMode(int mode, u8 *extraByte) {
     s32 flags;
     s32 masked;
     masked = mode & PHYS_FLAG_MASK;
