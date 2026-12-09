@@ -3,7 +3,7 @@
 
 extern unsigned char lbl_8055F714;
 __declspec(section ".data") extern int lbl_804B3400;
-extern int lbl_8055F728;
+extern int sSkidHandlerCount;
 extern int lbl_8055F724;
 extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
 extern float lbl_8055F710, lbl_805643E8, lbl_805643EC;
@@ -95,7 +95,7 @@ void fn_8028CFB0(void) {
         fn_802C9648(lbl_805643E8);
         entry = &lbl_804B3400;
         scale = lbl_805643EC;
-        for (i = 0; i < *(volatile int *)&lbl_8055F728; i++) {
+        for (i = 0; i < *(volatile int *)&sSkidHandlerCount; i++) {
             if (entry[6] > 1) {
                 fn_802C8BD0(entry[0]);
                 if (fn_801E5370(entry[6], 4, scale * GetPlayerSpeed(-1)) != 0) {
@@ -173,7 +173,7 @@ int prepareSkidSystemData(void) {
     char terrainName[0x20];
     void *obj;
     slot = (int *)lbl_804B3470;
-    lbl_8055F728 = 0;
+    sSkidHandlerCount = 0;
     terrainIndex = 0;
     invalid = -1;
     for (; terrainIndex < 8; terrainIndex++) {
@@ -183,28 +183,28 @@ int prepareSkidSystemData(void) {
             obj = ((Obj *)obj)->get(&lbl_8055C8D0);
         }
         if (obj != 0) {
-            fn_8028D084((char *)&lbl_804B3400 + lbl_8055F728 * 0x1C, obj);
-            *slot = lbl_8055F728;
-            lbl_8055F728++;
+            fn_8028D084((char *)&lbl_804B3400 + sSkidHandlerCount * 0x1C, obj);
+            *slot = sSkidHandlerCount;
+            sSkidHandlerCount++;
         } else {
             *slot = invalid;
         }
         slot++;
     }
-    return lbl_8055F728 > 0;
+    return sSkidHandlerCount > 0;
 }
 #pragma cplusplus off
 #pragma dont_inline reset
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
-extern int lbl_8055F728;
+extern int sSkidHandlerCount;
 extern void releaseTextureRef(int);
 /* Releases the texture handle in each registered 0x1C-byte entry
- * at lbl_804B3400 (count lbl_8055F728). */
+ * at lbl_804B3400 (count sSkidHandlerCount). */
 void fn_8028D25C(void) {
     int *entry = (int *)(void *)&lbl_804B3400;
     int index = 0;
-    while (index < lbl_8055F728) {
+    while (index < sSkidHandlerCount) {
         releaseTextureRef(*entry);
         entry = (int *)((char *)entry + 0x1C);
         index++;
@@ -240,13 +240,13 @@ extern void fn_8028D49C(void);
     int slotIndex;
 
     /* Allocate and initialize per-definition skid particle/element buffers. */
-    for (; i < lbl_8055F728; i++)
+    for (; i < sSkidHandlerCount; i++)
         totalElements += ((SkidDef *)&lbl_804B3400)[i].elemCount;
 
     slotCount = getTrackCount() * 4;
     totalElements *= slotCount;
     lbl_8055F724 = slotCount;
-    recordCount = lbl_8055F728 * slotCount;
+    recordCount = sSkidHandlerCount * slotCount;
     elementBuffer = operatorNewArray(totalElements * 0x28 + 0x10, allocTags + 0x5C);
     lbl_8055F718 = (int)constructNewArray(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
     lbl_8055F71C = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
@@ -255,7 +255,7 @@ extern void fn_8028D49C(void);
     definition = &lbl_804B3400;
     elementPtr = (int *)lbl_8055F718;
     recordPtr = (int *)lbl_8055F71C;
-    for (defIndex = 0; defIndex < lbl_8055F728; defIndex++) {
+    for (defIndex = 0; defIndex < sSkidHandlerCount; defIndex++) {
         *(int **)((char *)definition + 0x14) = recordPtr;
         for (slotIndex = 0; slotIndex < *(volatile int *)&lbl_8055F724; slotIndex++) {
             *recordPtr = (int)elementPtr;
@@ -302,7 +302,7 @@ void fn_8028D4FC(void) {
     int groupIndex, itemIndex;
     int *item;
     groupIndex = 0;
-    while (groupIndex < *(volatile int *)&lbl_8055F728) {
+    while (groupIndex < *(volatile int *)&sSkidHandlerCount) {
         itemIndex = 0;
         itemOffset = 0;
         while (itemIndex < *(volatile int *)&lbl_8055F724) {
@@ -391,7 +391,7 @@ void fn_8028D728(void) {
     typedef struct { unsigned char pad[0x14]; int *items; int total; } Entry;
     Entry *entry = (Entry *)&lbl_804B3400;
     int i, j;
-    for (i = 0; i < lbl_8055F728; i++) {
+    for (i = 0; i < sSkidHandlerCount; i++) {
         entry[i].total = 0;
         for (j = 0; j < lbl_8055F724; j++) {
             int *item = (int *)((char *)entry[i].items + j * 0xC);
