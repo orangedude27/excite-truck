@@ -1072,7 +1072,7 @@ check:
 #pragma pop
 
 #pragma dont_inline on
-void fn_801F6728(void *cloth) {
+void applyClothPins(void *cloth) {
     /* Copy pinned vertex positions from pin records into the cloth's vertex buffer. */
     int recordOffset;
     int i;
@@ -1294,7 +1294,7 @@ loop:
         windVec[5] = dz;
         stepClothWithWind(cloth, windVec + 3, *(float *)((char *)cloth + 0x44));
         relaxClothConstraints(cloth);
-        fn_801F6728(cloth);
+        applyClothPins(cloth);
     }
     *(unsigned char *)((char *)cloth + 0x38) = MlistIsObjectFlagged(visibilityArg, *(int *)((char *)cloth + 0x34));
     cloth = (char *)cloth + 0x48;
@@ -1402,7 +1402,7 @@ void *fn_801F6D60(void *object, int shouldFree) {
 // fn_801F6DF0: 0x2A0-count/0x54-stride variant of simulateClothGroup (0x900/0x48).
 // Global enable = !(fabs(readFrameTime()) <= s_floatEpsilon); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
-// always relaxClothConstraints/fn_801F6728 + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
+// always relaxClothConstraints/applyClothPins + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
 // Thunk fn_801F73F0 needs empty extern () to keep tail-call match.
 void fn_801F6DF0(void *group, int visibilityArg) {
     /* One simulation pass over the manual cloth group (count at +0x2A0, stride
@@ -1423,7 +1423,7 @@ loop:
         ((void (*)(float *, int, float *, float, float))fn_801F6778)(&sp[0], *(int *)((char *)cloth + 0x10), (float *)((char *)cloth + 0x48), *(float *)((char *)cloth + 0x3C), *(float *)((char *)cloth + 0x40));
         fn_801F64E4(cloth, &sp[0], *(float *)((char *)cloth + 0x44));
         relaxClothConstraints(cloth);
-        fn_801F6728(cloth);
+        applyClothPins(cloth);
     }
     *(unsigned char *)((char *)cloth + 0x38) = MlistIsObjectFlagged(visibilityArg, *(int *)((char *)cloth + 0x34));
     cloth = (char *)cloth + 0x54;
@@ -1545,7 +1545,7 @@ void fn_801F7160(void *clothGroup) {
         sp[5] = c;
         stepClothWithWind(entry, &sp[3], *(float *)((char *)entry + 0x44));
         relaxClothConstraints(entry);
-        fn_801F6728(entry);
+        applyClothPins(entry);
         entry = (char *)entry + 0x48;
         i++;
     }
