@@ -200,7 +200,7 @@ struct HomeBtn2Resources {
  * "ready" flag, tears down the home-button driver's heap, panics on every
  * callback the game left registered, then frees the archive buffer, the four
  * opened files and the two home-button UI resources. */
-void shutdownHomeButtonChannel2(void) {
+/* Frees home-button channel 2's resources at shutdown, panicking on any callback the game left registered. */ void shutdownHomeButtonChannel2(void) {
     s32 *callback;
     s32 i;
     struct HomeBtn2Resources *res;
