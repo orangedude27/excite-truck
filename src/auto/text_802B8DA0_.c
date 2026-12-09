@@ -176,8 +176,9 @@ void *fn_802B8EB8(s32 centerX, s32 centerY, u32 span, s32 cornerFlags) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void *acquireRenderEntry(int slot, void *source) {
-    /* Return the cached emitter entry for slot, creating and registering it on first use. */
+void *acquireRenderEntry(int slot, void *record) {
+    /* Return the cached XLFanEmitter render entry for slot; on first use allocate a
+     * 0x10 "xlte" object, load its texture by name and register it in the entry list. */
     struct Entry {
         char *name;
         int state;
@@ -188,38 +189,38 @@ void *acquireRenderEntry(int slot, void *source) {
         void **items;
         int count;
     };
-    void **table = (void **)sRenderEntryCache;
-    struct Entry *entry = (struct Entry *)table[slot];
-    void *data;
+    void **cache = (void **)sRenderEntryCache;
+    struct Entry *entry = (struct Entry *)cache[slot];
+    void *textureHandle;
     char *name;
-    int state;
+    int textureState;
     int count;
-    struct List *list;
+    struct List *entryList;
     void **items;
     if (entry == 0) {
         name = (char *)&sXlteNameBuf;
         entry = (struct Entry *)operatorNew(0x10, (void *)&sXlteTypeTag);
         if (entry) {
             entry->name = name;
-            data = *(void * volatile *)((char *)source + 8);
+            textureHandle = *(void * volatile *)((char *)record + 8);
             if (*(volatile signed char *)name != 0)
-                state = callWithCallback((void *)loadTextureFromPath, name);
+                textureState = callWithCallback((void *)loadTextureFromPath, name);
             else
-                state = -2;
-            entry->state = state;
-            if (state == -2 && *(volatile signed char *)name != 0)
+                textureState = -2;
+            entry->state = textureState;
+            if (textureState == -2 && *(volatile signed char *)name != 0)
                 Abend_Panic(sXLFanEmitterTextureNotFoundMsg, name);
             entry->reserved = 0;
-            entry->data = data;
+            entry->data = textureHandle;
         }
-        table[slot] = entry;
-        list = (struct List *)sRenderEntryList;
+        cache[slot] = entry;
+        entryList = (struct List *)sRenderEntryList;
         items = ((struct List *)sRenderEntryList)->items;
-        count = list->count;
-        list->count = count + 1;
+        count = entryList->count;
+        entryList->count = count + 1;
         items[count] = (void *)entry;
     }
-    return table[slot];
+    return cache[slot];
 }
 #pragma pop
 #pragma push
