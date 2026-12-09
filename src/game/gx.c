@@ -989,7 +989,7 @@ void fn_802CF850(void) {
 #define GX_RECORD_TABLE lbl_8055FDB0
 #define GX_DYNAMIC_DATA lbl_8055FDA0
 #define GX_DYNAMIC_OFFSET lbl_8055FD94 /* current bump offset into GX_DYNAMIC_DATA */
-#define GX_DYNAMIC_HIGH_WATER lbl_8055FD98
+#define GX_DYNAMIC_HIGH_WATER gGxDynamicHighWater
 
 /* Shuts the graphics subsystem down.  Called from the engine's exit sequence
  * (KERNEL_Shutdown) after that sequence has dropped its own alarm: drops the
@@ -1007,7 +1007,7 @@ void gxShutdown(void) {
     extern void ZQueryPool_AssertAllReleased(void);
     extern void drVertexFormatCacheShutdown(void);
     extern void *gGxWorkMemory;
-    extern unsigned int lbl_8055FD98;
+    extern unsigned int gGxDynamicHighWater;
     extern void freeNewArrayBlock();
     extern void StackAlloc_destroyGlobal(void);
     extern void fn_802D0C98(void);
