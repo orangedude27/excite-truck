@@ -137,39 +137,39 @@ extern "C" s32 fn_80144F40(const char *text, void *table) {
 
 extern "C" u8 flagNameSeparator;
 #pragma scheduling invalid_target
-extern "C" s32 formatFlagNames(void *outStr, s32 maxLen, s32 flags, const char *flagDefs) {
-    /* Append to outStr, up to maxLen bytes, an underscore-separated list of the
-     * names whose masks are fully set in flags, following flagDefs' name/mask table. */
+extern "C" s32 formatFlagNames(void *buffer, s32 capacity, s32 flags, const char *defs) {
+    /* Append to buffer, up to capacity bytes, an underscore-separated list of the
+     * names whose masks are fully set in flags, following defs' name/mask table. */
     struct FlagDef { const char *name; u32 mask; };
-    FlagDef *flagDef = (FlagDef *)flagDefs;
-    char *dst = (char *)outStr;
-    s32 nul = 0;
-    const char *sep = (const char *)&flagNameSeparator;
-    *dst = nul;
-    while (flagDef->name != 0) {
-        if ((flagDef->mask & (u32)flags) == flagDef->mask) {
-            if ((s8)*dst != 0) {
+    FlagDef *def = (FlagDef *)defs;
+    char *out = (char *)buffer;
+    s32 zero = 0;
+    const char *separator = (const char *)&flagNameSeparator;
+    *out = zero;
+    while (def->name != 0) {
+        if ((def->mask & (u32)flags) == def->mask) {
+            if ((s8)*out != 0) {
                 const char *src;
-                s32 remaining = maxLen;
-                char *cursor = dst;
+                s32 remaining = capacity;
+                char *cursor = out;
                 while ((s8)*cursor != 0) {
                     --remaining;
                     ++cursor;
                 }
                 if (remaining > 0) {
-                    src = sep;
+                    src = separator;
                     while ((s8)(*cursor++ = *src++) != 0) {
                         if (--remaining <= 0) {
-                            cursor[-1] = nul;
+                            cursor[-1] = zero;
                             break;
                         }
                     }
                 }
             }
             {
-                const char *src = flagDef->name;
-                s32 remaining = maxLen;
-                char *cursor = dst;
+                const char *src = def->name;
+                s32 remaining = capacity;
+                char *cursor = out;
                 while ((s8)*cursor != 0) {
                     --remaining;
                     ++cursor;
@@ -177,16 +177,16 @@ extern "C" s32 formatFlagNames(void *outStr, s32 maxLen, s32 flags, const char *
                 if (remaining > 0) {
                     while ((s8)(*cursor++ = *src++) != 0) {
                         if (--remaining <= 0) {
-                            cursor[-1] = nul;
+                            cursor[-1] = zero;
                             break;
                         }
                     }
                 }
             }
         }
-        ++flagDef;
+        ++def;
     }
-    return (s32)dst;
+    return (s32)out;
 }
 #pragma scheduling on
 extern "C" s32 fn_801450A0(u32 from, u32 to, f32 weight) {
