@@ -9,7 +9,7 @@ __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
 extern s32 *sPreRaceSngName;
 extern s32 *sPostRaceSngName;
-extern s8 lbl_8055EE41;
+extern s8 gSelectedSongReady;
 extern s8 lbl_8055EE42;
 extern s8 lbl_8055EE43;
 extern f32 lbl_805632DC;
@@ -135,7 +135,7 @@ void fn_8020C2AC(void) {
         switch (idx) {
         case 0:
             sel = (s32 *)&sPreRaceSongName;
-            flag = (u8 *)&lbl_8055EE41;
+            flag = (u8 *)&gSelectedSongReady;
             break;
         case 1:
             sel = sPreRaceSngName;
@@ -205,7 +205,7 @@ extern s32 *sPreRaceSngName;
 extern s32 *sPostRaceSngName;
 __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
-extern s8 lbl_8055EE41;
+extern s8 gSelectedSongReady;
 extern s8 lbl_8055EE42;
 extern s8 lbl_8055EE43;
 extern f32 lbl_805632DC;
@@ -215,7 +215,7 @@ extern s32 fn_80128690(void);
 extern void fn_80128684(void);
 extern void fn_80128678(void);
 extern void fn_802064D0(s32 *);
-extern s8 lbl_8055EE41;
+extern s8 gSelectedSongReady;
 extern s8 lbl_8055EE42;
 extern s8 lbl_8055EE43;
 #pragma push
@@ -258,7 +258,7 @@ extern s8 lbl_8055EE43;
     releaseResourceSet(sPreRaceSngName);
     lbl_8055EE43 = 0;
     lbl_8055EE42 = 0;
-    lbl_8055EE41 = 0;
+    gSelectedSongReady = 0;
 }
 #pragma pop
 /* Reset pre-race music: stop track music, restore full fade and race-start
@@ -324,8 +324,8 @@ void musicPreRaceUpdate(void) {
            s32 featuredTrack, selection, active, cached, i, skip;
     s32 elapsed, now, track;
            void *musicObj;
-           /* The three track tables start at lbl_8055EE41 and must be set up. */
-           if ((u8)lbl_8055EE41 == 0 || (u8)lbl_8055EE43 == 0 || (u8)lbl_8055EE42 == 0) fn_8020C2AC();
+           /* The three track tables start at gSelectedSongReady and must be set up. */
+           if ((u8)gSelectedSongReady == 0 || (u8)lbl_8055EE43 == 0 || (u8)lbl_8055EE42 == 0) fn_8020C2AC();
            lbl_8055EE58 = hasSelectedTrackMusicSong();
            lbl_8055EE40 = Sound_isActive();
            active = 0;
