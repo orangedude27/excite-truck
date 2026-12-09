@@ -3270,7 +3270,7 @@ extern "C" void fn_800DAFC4(void* arg0, u32 arg1) {
             Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char*)arg0 + 0x18, &slot);
         }
         if (current == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
+            Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23D, zzLblF1D8);
         *(u32*)((char*)current + 8) = 0;
         *(u16*)((char*)current + 0xC) = 0;
     }
