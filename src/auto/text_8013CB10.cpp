@@ -3089,7 +3089,7 @@ extern "C" double floor(double);
 extern "C" f32 lbl_805614AC;
 extern "C" u8 *getLocalizedText(const char *);
 extern "C" char lbl_80559D80[1];
-extern "C" char lbl_8032CC1C[];
+extern "C" char challengeComplete1Key[];
 extern "C" char lbl_8032CC40[];
 extern "C" char lbl_8032CC64[];
 // Returns floor(value): the greatest integer less than or equal to value.
@@ -3103,7 +3103,7 @@ extern "C" f32 fn_80141C9C(f32 value) {
    offsets 0xC6 and 0xDA from looked-up names, and 0xEE from a default string. */
 extern "C" void fn_80141CC0(char *arg0) {
     {
-        char *src = (char *)getLocalizedText(lbl_8032CC1C);
+        char *src = (char *)getLocalizedText(challengeComplete1Key);
         char c;
         long len = 20;
         char *dst = arg0 + 0xC6;
