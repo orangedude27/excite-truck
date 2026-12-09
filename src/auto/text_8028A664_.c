@@ -290,7 +290,7 @@ extern "C" void shutdownEffectResources(void) {
     extern s32 fn_8028BA44(void *);
     extern s32 fn_8028B500(void *);
     extern s32 fn_8028B93C(const f32 *);
-    extern void fn_8028B4CC(void), fn_8028AD78(void);
+    extern void destroyPaintSplatEmitter(void), fn_8028AD78(void);
     extern void fn_802976DC(s32);
     extern void *destroyEffectObject(void *, s32);
     extern s32 fn_8028BC1C(s32, s32);
@@ -301,7 +301,7 @@ extern "C" void shutdownEffectResources(void) {
     EventUnInstallHandler((void *)fn_8028BA44);
     EventUnInstallHandler((void *)fn_8028B500);
     EventUnInstallHandler((void *)fn_8028B93C);
-    fn_8028B4CC();
+    destroyPaintSplatEmitter();
     fn_8028AD78();
     if (explosionSequence) fn_802976DC(explosionSequence);
     explosionSequence = 0;
@@ -743,7 +743,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 #pragma pop
 extern s32 gPaintSplatHandle;
 extern void fn_8028E398();
-void fn_8028B4CC(void) {
+void destroyPaintSplatEmitter(void) {
     /* Destroy the built-in paint-splat emitter if present, then clear its handle. */
 #define gPaintSplatEmitter gPaintSplatHandle
 #define destroyEmitter fn_8028E398
