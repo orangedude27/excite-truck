@@ -206,8 +206,8 @@ extern void gameStrcat(char *, const char *);
 extern const char STR_ANIM_CANT_GET[];
 extern const char STR_ANIM_WRONG_VERSION[];
 extern char sAn0Ext;
-void *loadAnimResource(char *arg0) {
-    /* Load an animation resource by path, validate its version, and derive its base name with ".an0". */
+void *loadAnimResource(char *path) {
+    /* Load an animation resource ('Anim' fourcc) by path, validate its version, and derive its base name with ".an0". */
     struct {
         unsigned char swapEndian;
         unsigned char isNew;
@@ -215,7 +215,6 @@ void *loadAnimResource(char *arg0) {
         int version;
         int dataSize;
     } loadInfo;
-    char *path = arg0;
     char *animData;
 
     loadInfo.dataSize = 0;
