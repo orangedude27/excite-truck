@@ -2756,21 +2756,25 @@ extern "C" s32 fn_801FB244(s32 object, s32 deleteFlag) {
 
 extern "C" f32 fn_801EA0E8(f32 x, f32 z);
 extern "C" void buildFloatFrame(void *, void *, void *);
-extern "C" void reflectPlacementOnLoad(void *arg0, void *arg1) {
-    ((void (*)(void))buildFloatFrame)();
-    if (*(u32 *)((u8 *)arg0 + 0x190) & 0x100) {
-        f32 d = -*(f32 *)((u8 *)arg0 + 0x28);
-        f32 x = *(f32 *)((u8 *)arg1 + 0x24) + *(f32 *)((u8 *)arg1 + 0x0C) * d;
-        f32 y = *(f32 *)((u8 *)arg1 + 0x28) + *(f32 *)((u8 *)arg1 + 0x10) * d;
-        f32 z = *(f32 *)((u8 *)arg1 + 0x2C) + *(f32 *)((u8 *)arg1 + 0x14) * d;
-        *(f32 *)((u8 *)arg1 + 0x24) = x;
-        *(f32 *)((u8 *)arg1 + 0x28) = y;
-        *(f32 *)((u8 *)arg1 + 0x2C) = z;
-        *(f32 *)((u8 *)arg1 + 0x28) = ((f32 (*)(f32, f32))fn_801EA0E8)(x, z);
-        d = *(f32 *)((u8 *)arg0 + 0x28);
-        *(f32 *)((u8 *)arg1 + 0x24) += *(f32 *)((u8 *)arg1 + 0x0C) * d;
-        *(f32 *)((u8 *)arg1 + 0x28) += *(f32 *)((u8 *)arg1 + 0x10) * d;
-        *(f32 *)((u8 *)arg1 + 0x2C) += *(f32 *)((u8 *)arg1 + 0x14) * d;
+extern "C" void reflectPlacementOnLoad(void *obj, void *placement, void *source) {
+    /* Build the object's float frame from the source node, then, when the obstacle's
+       "reflect_on_load" option (OBS_OPT_REFLECT_LOAD) is set, re-seat the placement:
+       slide it down along the placement's 0x0C axis by the drop height, snap Y to the
+       ground below the new X/Z, then slide back up along the same axis by the height. */
+    buildFloatFrame(obj, placement, source);
+    if (*(u32 *)((u8 *)obj + 0x190) & OBS_OPT_REFLECT_LOAD) {
+        f32 drop = -*(f32 *)((u8 *)obj + 0x28);
+        f32 x = *(f32 *)((u8 *)placement + 0x24) + *(f32 *)((u8 *)placement + 0x0C) * drop;
+        f32 y = *(f32 *)((u8 *)placement + 0x28) + *(f32 *)((u8 *)placement + 0x10) * drop;
+        f32 z = *(f32 *)((u8 *)placement + 0x2C) + *(f32 *)((u8 *)placement + 0x14) * drop;
+        *(f32 *)((u8 *)placement + 0x24) = x;
+        *(f32 *)((u8 *)placement + 0x28) = y;
+        *(f32 *)((u8 *)placement + 0x2C) = z;
+        *(f32 *)((u8 *)placement + 0x28) = fn_801EA0E8(x, z);
+        drop = *(f32 *)((u8 *)obj + 0x28);
+        *(f32 *)((u8 *)placement + 0x24) += *(f32 *)((u8 *)placement + 0x0C) * drop;
+        *(f32 *)((u8 *)placement + 0x28) += *(f32 *)((u8 *)placement + 0x10) * drop;
+        *(f32 *)((u8 *)placement + 0x2C) += *(f32 *)((u8 *)placement + 0x14) * drop;
     }
 }
 
