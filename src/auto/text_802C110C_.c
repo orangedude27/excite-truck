@@ -4,7 +4,7 @@
 
 extern int lbl_8055FB28, gTreeCount, gTreeList, lbl_8055FB34, lbl_8055CFA0;
 extern int lbl_8055FB40;
-extern char lbl_804C0810[];
+extern char gTreeClasses[];
 extern char gTreeHitRecords[];
 extern f32 lbl_8055FB38;
 extern f32 lbl_80564E50;
@@ -69,9 +69,9 @@ struct TreeHitRecord {
 
 #pragma scheduling invalid_target
 void *fn_802C110C(int treeIndex) {
-    /* Look up the tree class (0x60-byte TreeClass in lbl_804C0810) whose
+    /* Look up the tree class (0x60-byte TreeClass in gTreeClasses) whose
        [firstTree, lastTree] range contains treeIndex. Panics if none matches. */
-#define treeClassTable lbl_804C0810
+#define treeClassTable gTreeClasses
 #define treeClassCount lbl_8055FB28
 #define Panic Abend_Panic
 #define sTreeClassNotFoundFmt lbl_8034AED0
@@ -132,7 +132,7 @@ void *fn_802C120C(void) {
 #define treeHandleBase lbl_8055CFA0 /* arena block; handle - base = tree index */
 #define treeList       gTreeList /* the "treehittree" heap block */
 #define treeCount      gTreeCount /* trees in treeList */
-#define treeClassTable lbl_804C0810 /* the TreeClass table */
+#define treeClassTable gTreeClasses /* the TreeClass table */
 #define treeClassCount lbl_8055FB28 /* classes in it */
 #define hitRecords     gTreeHitRecords /* the TreeHitRecord ring */
 #define hitIndex       lbl_8055FB34 /* next slot of that ring */
@@ -224,7 +224,7 @@ void fn_802C13A4(void) {
     /* Shut down the treehit subsystem (counterpart to initTreeHit): unregister
      * the listener object lbl_8055FB40 (and its second base subobject at +4)
      * from both dispatch lists, free each TreeClass's drop-model array (+0x34)
-     * across lbl_804C0810, free the tree list gTreeList, and clear the counts. */
+     * across gTreeClasses, free the tree list gTreeList, and clear the counts. */
     char *classEntry;
     int listenerCheck;
     char *listenerSubobject;
@@ -238,7 +238,7 @@ void fn_802C13A4(void) {
         listenerSubobject += 4;
     fn_801D0824(listenerSubobject);
 
-    classEntry = lbl_804C0810;
+    classEntry = gTreeClasses;
     classIndex = 0;
     goto check;
 loop:
@@ -263,7 +263,7 @@ extern int lbl_8055FB28;
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-/* Add a tree class (struct TreeClass below, the lbl_804C0810 table) for one of
+/* Add a tree class (struct TreeClass below, the gTreeClasses table) for one of
    the level's tree objects and return its index; lbl_8055FB28 counts the
    classes.  The class has no trees yet (-1) and wobbles until fn_802C1550 reads
    the object's parameters, and its eight "efx_event_id%d" effect events are
@@ -275,7 +275,7 @@ extern "C" int fn_802C143C(void *modelObject) {
     u32 i;
     int next;
     index = lbl_8055FB28;
-    entry = (int *)((char *)&lbl_804C0810 + index * 0x60);
+    entry = (int *)((char *)&gTreeClasses + index * 0x60);
     entry[0] = -1;                      /* TreeClass::firstTree */
     next = index + 1;
     lbl_8055FB28 = next;
@@ -297,7 +297,7 @@ extern "C" int fn_802C143C(void *modelObject) {
 #pragma cplusplus off
 int fn_802C1500(int tree, int classIndex) {
 #pragma scheduling invalid_target
-#define treeClassTable lbl_804C0810 /* the TreeClass table */
+#define treeClassTable gTreeClasses /* the TreeClass table */
 #define treeList       gTreeList /* the "treehittree" heap block */
 #define treeCount      gTreeCount /* trees in treeList */
 #define treeHandleBase lbl_8055CFA0 /* arena block; handle - base = tree index */
@@ -366,7 +366,7 @@ extern "C" void fn_802C1550(void) {
     f32 blank;
     register f32 diagonal;
     f32 pos[12];
-    entry = lbl_804C0810;
+    entry = gTreeClasses;
     names = lbl_8034AED0;
     diagonal = lbl_80564E54;
     blank = lbl_80564E50;
@@ -562,7 +562,7 @@ void updateTreeHits(void) {
 void fn_802C1A08(void) {}
 
 /* ---- treehit: the trees the trucks drive into ------------------------------
- * lbl_804C0810  the tree classes (fn_802C143C adds one per level object,
+ * gTreeClasses  the tree classes (fn_802C143C adds one per level object,
  *               fn_802C1550 fills them in from the object's parameters,
  *               count lbl_8055FB28, looked up by tree index in fn_802C110C)
  * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),

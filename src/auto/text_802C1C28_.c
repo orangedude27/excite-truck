@@ -137,7 +137,7 @@ void fn_802C1F88(int header) {}
 extern int lbl_8055FB28;
 extern char lbl_8055CFC0[];
 extern char lbl_8055CFC8[];
-extern char lbl_804C0810[];
+extern char gTreeClasses[];
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char lbl_8055CFC0[];
 __declspec(section ".sdata") extern char lbl_8055CFC8[];
@@ -146,7 +146,7 @@ __declspec(section ".sdata") extern char lbl_8055CFC8[];
 #pragma scheduling invalid_target
 extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
     /* Resolve arg1 to a named object and append arg1 to the matching entry's
-     * item list in the global entry table (lbl_804C0810, count lbl_8055FB28). */
+     * item list in the global entry table (gTreeClasses, count lbl_8055FB28). */
     class FirstInterface {
     public:
         virtual void *resolve();
@@ -177,7 +177,7 @@ extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
     object = (SecondInterface *)input->resolve();
     if (object != 0) {
         objectName = object->getName(lbl_8055CFC0, lbl_8055CFC8);
-        entry = (struct Fn802CEntry *)lbl_804C0810;
+        entry = (struct Fn802CEntry *)gTreeClasses;
         i = 0;
         while (i < lbl_8055FB28) {
             if (strcmp(objectName, entry->name) == 0) {
