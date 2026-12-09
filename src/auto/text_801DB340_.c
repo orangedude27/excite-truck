@@ -317,7 +317,7 @@ int fn_801DB74C(int arg0, int arg1, float *arg2, int *arg3, void *arg4, void *ar
  * cells around the floor of that point with the fraction inside the cell.
  * Also reports the terrain type and, when out_normal is set, the surface
  * normal.  Returns 0 when no tile covers the position. */
-int fn_801DC258(float *out_height, int *out_type, void *unused, float *out_normal, float world_x, float world_z) {
+int sampleGroundHeight(float *out_height, int *out_type, void *unused, float *out_normal, float world_x, float world_z) {
     GroundDesc *desc = (GroundDesc *)lbl_8055E990;
     float cellX, floorX, cellZ, floorZ;
     cellX = (world_x + desc->offsetX) * desc->scaleX;
@@ -689,7 +689,7 @@ int resolveGroundSurface(short *groundIndex, const float *queryPos, float *outPo
     type = 0xFF;
     worldX = queryPos[0];
     worldZ = queryPos[2];
-    if (((int (*)(float *, int *, short *, int, float, float))fn_801DC258)((float *)&height, &type, groundIndex, outNormal, worldX, worldZ) != 0) {
+    if (((int (*)(float *, int *, short *, int, float, float))sampleGroundHeight)((float *)&height, &type, groundIndex, outNormal, worldX, worldZ) != 0) {
         if (outType != 0) {
             *outType = type;
         }
@@ -749,7 +749,7 @@ float fn_801DCF0C(void) {
     /* Ground-height lookup at the incoming world (x, z): returns -1000.0f when
        no ground is found. Surface type and normal outputs are not requested. */
     float height = -1000.0f;
-    ((int (*)(float *, int, int, int))fn_801DC258)(&height, 0, 0, 0);
+    ((int (*)(float *, int, int, int))sampleGroundHeight)(&height, 0, 0, 0);
     return height;
 }
 #pragma dont_inline reset
@@ -791,7 +791,7 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
   if ((*((int *) (state + 0x10))) == 0)
   {
     sp8 = lbl_80562B84;
-    if (((int (*)(float *, int, int, void *)) fn_801DC258)(&sp8, 0, 0, arg0) == 0)
+    if (((int (*)(float *, int, int, void *)) sampleGroundHeight)(&sp8, 0, 0, arg0) == 0)
     {
       sp8 = lbl_80562B84;
       if (arg0 != 0)
