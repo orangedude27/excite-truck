@@ -146,53 +146,56 @@ void fn_80137F74(void *data) {
     ((unsigned char *)data)[0xa] = byte9;
 }
 
-/* Byte-swaps a 6-byte header region at +0x8..+0x13 and then swaps 8-byte records at +0x14 (count from *(int*)(base+8)). */
+/* Endian-fix one IDEAL_EXT_ROAD_OBJECTS (type 2) record: swap the count word at
+ * +0x08 (which the loop then reads back), the words at +0x0C and +0x10, and then
+ * every one of the count 8-byte {s16 item; s16 radius; s32 path index} entries
+ * that follow at +0x14. */
 void byteSwapRoadObjectsExt(void *arg0) {
     unsigned char *base = (unsigned char *)arg0;
-    unsigned char a, c, e;
-    unsigned char *p;
-    unsigned char b, d, f;
-    unsigned char x, y;
-    int i;
-    p = base + 0x14;
-    i = 0;
-    a = base[8];
-    b = base[9];
-    c = base[0xc];
-    d = base[0xd];
-    e = base[0x10];
-    f = base[0x11];
+    unsigned char byte8, byteC, byte10;
+    unsigned char *entry;
+    unsigned char byte9, byteD, byte11;
+    unsigned char low, high;
+    int index;
+    entry = base + 0x14;
+    index = 0;
+    byte8 = base[8];
+    byte9 = base[9];
+    byteC = base[0xc];
+    byteD = base[0xd];
+    byte10 = base[0x10];
+    byte11 = base[0x11];
     base[8] = base[0xb];
-    base[0xb] = a;
+    base[0xb] = byte8;
     base[9] = base[0xa];
-    base[0xa] = b;
+    base[0xa] = byte9;
     base[0xc] = base[0xf];
-    base[0xf] = c;
+    base[0xf] = byteC;
     base[0xd] = base[0xe];
-    base[0xe] = d;
+    base[0xe] = byteD;
     base[0x10] = base[0x13];
-    base[0x13] = e;
+    base[0x13] = byte10;
     base[0x11] = base[0x12];
-    base[0x12] = f;
-    while (i < *(int *)(base + 8)) {
-        y = p[0];
-        i++;
-        x = p[1];
-        p[0] = x;
-        p[1] = y;
-        x = p[2];
-        y = p[3];
-        p[2] = y;
-        p[3] = x;
-        y = p[4];
-        x = p[7];
-        p[4] = x;
-        p[7] = y;
-        y = p[5];
-        x = p[6];
-        p[5] = x;
-        p[6] = y;
-        p += 8;
+    base[0x12] = byte11;
+    while (index < *(int *)(base + 8)) {
+        high = entry[0];
+        index++;
+        low = entry[1];
+        entry[0] = low;
+        entry[1] = high;
+        low = entry[2];
+        high = entry[3];
+        entry[2] = high;
+        entry[3] = low;
+        high = entry[4];
+        low = entry[7];
+        entry[4] = low;
+        entry[7] = high;
+        high = entry[5];
+        low = entry[6];
+        entry[5] = low;
+        entry[6] = high;
+        entry += 8;
     }
 }
 
