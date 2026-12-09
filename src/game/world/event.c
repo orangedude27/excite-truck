@@ -41,6 +41,7 @@ extern char lbl_8033A328[];
 /* Removes a handler from the event registry (18 event types x 4 slots);
    reports an error if not found. */
 /* Unregisters a handler from the 18-type x 4-slot event-handler registry; panics ("EventUnInstallHandler: Can't find handler!") if the handler was not registered. */ void fn_801EF024(unsigned int handler) {
+    /* name placeholder */
     unsigned int *row = (unsigned int *)gEventHandlers;
     unsigned int *slot;
     int found = 0;
