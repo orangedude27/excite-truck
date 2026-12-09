@@ -3590,7 +3590,6 @@ extern "C" s32 getResourceSizeAligned(void *handle) {
 extern "C" s32 StreamRead(s32, s32, void *);
 extern "C" const char sAlreadyResidentMsg[];
 /* Start an async stream read of the entry's chunk (sector = manager stream base + absolute offset / 2048), or, if the entry is already loaded, log it, memcpy the resident data into dst and finish the request with handle -1. */ extern "C" void startStreamTransfer(void *request, s32 dst, s32 maxBytes, s32 fileOffset) {
-    /* Start or satisfy a stream read request: queue a disc read unless the file is resident, then copy resident data. */
     void *manager;
     void *entry = *(void * volatile *)((u8 *)request + 4);
     void *entryReload;
