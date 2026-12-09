@@ -250,6 +250,9 @@ static u32 XStrToU32_(u8 const* str) {
 }
 
 static u32 CopySymbol_(const u8* buf, u8* str, u32 strLenMax, u8 splitter) {
+    /* Copies characters from buf into str until the splitter, a NUL or a newline,
+       NUL-terminating the result; returns how many characters were stored
+       (at most strLenMax - 1). */
     u32 cnt = 0;
 
     NW4HBMAssertPointerNonnull_Line(buf, 544);
