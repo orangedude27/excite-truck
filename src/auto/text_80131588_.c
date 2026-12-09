@@ -954,6 +954,8 @@ extern "C" unsigned long long fn_80132A48(void *arg0, s32 arg1, void *arg2) {
 }
 #pragma cplusplus on
 extern "C" void getValueTableTransform(void *out, void *table, s32 key, void *defaultValue) {
+    /* Copies a value table's matrix+vector transform for `key` into `out`, or the
+     * caller's default transform when the table has no such entry. */
     typedef struct { s32 a[9]; } Matrix;
     typedef struct { Matrix matrix; struct Unk80132968Vector vector; } Transform;
     class ValueTable {
@@ -964,8 +966,6 @@ extern "C" void getValueTableTransform(void *out, void *table, s32 key, void *de
         virtual void unknown10(); virtual void unknown11(); virtual void unknown12(); virtual void unknown13();
         virtual void unknown14(); virtual Transform getTransform(s32);
     };
-    /* Copies a value table's matrix+vector transform for `key` into `out`, or the
-     * caller's default transform when the table has no such entry. */
     const Transform *source = (Transform *)defaultValue;
     if (((ValueTable *)table)->hasEntry(key)) {
         const Transform &value = ((ValueTable *)table)->getTransform(key);
