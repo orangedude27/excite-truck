@@ -5,7 +5,7 @@
  * "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,." (lbl_8032AFE0, 64 characters).
  * base64CharValue builds the reverse table once and hands out the 6-bit value of
  * a character, 0xFF for one the alphabet does not hold. */
-extern unsigned char lbl_805599E8;          /* set until the table is built */
+extern unsigned char gBase64TableReady;          /* set until the table is built */
 extern unsigned char lbl_80422F40[];        /* character -> 6-bit value */
 extern signed char lbl_8032AFE0[];          /* the alphabet itself */
 extern int memset(void *, int, unsigned int);
@@ -15,8 +15,8 @@ extern int memset(void *, int, unsigned int);
 #pragma dont_inline on
 unsigned char base64CharValue(signed char arg0) {
     int i;
-    if (read_flag(&lbl_805599E8) != 0) {
-        lbl_805599E8 = 0;
+    if (read_flag(&gBase64TableReady) != 0) {
+        gBase64TableReady = 0;
         memset(lbl_80422F40, 0xFF, 0x100);
         for (i = 0; i < 64; i++) {
             lbl_80422F40[lbl_8032AFE0[i]] = i;
