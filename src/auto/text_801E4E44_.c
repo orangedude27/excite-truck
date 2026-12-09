@@ -26,7 +26,7 @@ extern void drawFifoTriangles(s32, s32, s32, s32);
 #pragma scheduling 603
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" void flushMeshBatch(void)
+/* Flush the mesh batch: draw the pending indexed triangle list, then compact the vertex buffer to its last two vertices and reset both counters. */ extern "C" void flushMeshBatch(void)
 {
   struct Vec3 {
     f32 x, y, z;
