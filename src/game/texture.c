@@ -1701,7 +1701,7 @@ extern char lbl_8055D090;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-void fn_802CC410(void *texMgr) {
+void processTextureRequests(void *texMgr) {
     struct { int *v; } w_request;
     register int zero = 0;
     register int doneFlag = 2;
@@ -2054,7 +2054,7 @@ void fn_802CC770(void)
   }
   {
     char *root = *((char **) gTextureManager);
-    fn_802CC410(root);
+    processTextureRequests(root);
     texAllocPending(root);
     fn_802CBC3C(root, *((int *) (root + 0x2848)));
     *((int *) (root + 0x2848)) = (*((int *) (root + 0x2848))) + 1;
