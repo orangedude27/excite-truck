@@ -17,8 +17,8 @@ extern int lbl_80344D98;
 __declspec(section ".data") extern int lbl_80344D98;
 extern char lbl_80344D88[];
 extern void *operatorNew(int, void *);
-extern char lbl_8055C258[];
-__declspec(section ".sdata") extern char lbl_8055C258[];
+extern char sTextClassName[];
+__declspec(section ".sdata") extern char sTextClassName[];
 extern float lbl_80563AC8;
 extern int loadFontTexture(void *); /* gText: font handle for a font name (used by fn_8025861C) */
 #pragma scheduling invalid_target
@@ -239,7 +239,7 @@ copy:
         goto check;
     }
 copied:
-    text = operatorNew(0x14, lbl_8055C258);
+    text = operatorNew(0x14, sTextClassName);
     if (text != 0) {
         ((int *)text)[0] = 0;
         ((int *)text)[1] = -1;
