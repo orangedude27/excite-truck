@@ -54,7 +54,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define FLOAT_ZERO lbl_80562970 /* 0.0f */
 #define FLOAT_FIVE lbl_805629B4 /* 5.0f: default z of an interlude position */
 
-/* AI-think interlude command the debug menu builds up; fn_801C82E0 appends it as an
+/* AI-think interlude command the debug menu builds up; appendAiThinkEntry appends it as an
  * entry of type 5, taking the behaviour from sInterludeMode, the index from
  * sInterludeIndex (typed into the text field) and the position from sInterludeX/Z. */
 #define sInterludeMode lbl_8055E854 /* entry+0x210: behaviour picked from the submenu (0 = Park, 3 = Follow) */
@@ -2476,7 +2476,7 @@ void fn_801C8298(void) {
 }
 #pragma scheduling on
 
-void fn_801C82E0(void) {
+void appendAiThinkEntry(void) {
     extern char lbl_80336FC4[];
     extern f32 sTimelineTimeScale;
     extern f32 lbl_8055E85C;
@@ -3054,7 +3054,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x1a0)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C82E0;
+  items[0].callback = (void *) appendAiThinkEntry;
   items[0].id = 0x0;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1a0)));
