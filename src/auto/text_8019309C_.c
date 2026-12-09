@@ -987,7 +987,7 @@ extern void fn_8018AF04(void *);
 extern void fn_80193CD4(void *);
 extern unsigned int driverActionMode;
 extern float lbl_805621A4;
-extern char lbl_803332CC[];
+extern char sDisabled[];
 #pragma dont_inline on
 #pragma cplusplus on
 /* Updates active state (+0x2A6) from the sub-object at +0x288: when active, latches
@@ -1013,7 +1013,7 @@ extern "C" void updateDriverActiveState(void *driver) {
             break;
         case 1:
             if ((*(int *)((char *)driver + 0x2D0) & 0x200) == 0)
-                ((void (*)(void *, const char *))fn_801945F8)(driver, lbl_803332CC);
+                ((void (*)(void *, const char *))fn_801945F8)(driver, sDisabled);
             break;
         case 0:
             fn_80193CD4(driver);
