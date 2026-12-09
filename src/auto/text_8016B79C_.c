@@ -90,7 +90,7 @@ extern void boundedSprintf(void *, s32, const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern void fn_8001B450(s32);
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
-extern FloatPair8016A6B0 fn_8016A6B0(const char *, s32);
+extern FloatPair8016A6B0 findMapMarkerPosition(const char *, s32);
 extern s32 fn_8001B308(void *, s32, s32);
 extern void activateModelEntry(char *);
 extern void setPooledObjectFlag(void *, s8);
@@ -1296,15 +1296,15 @@ void initInlineItemList(void *list) {
         difficulty = RCM_DIFFICULTY(master);
         switch (difficulty) {
         case 0:
-            pos5 = fn_8016A6B0(markerName, 0xC); /* marker position, 5-ring set */
+            pos5 = findMapMarkerPosition(markerName, 0xC); /* marker position, 5-ring set */
             RCM_MAP_MARKER(master) = fn_8001B308(&pos5, RCM_MAP_ART(master), 2);
             break;
         case 1:
-            pos10 = fn_8016A6B0(markerName, 9);  /* 10-ring set */
+            pos10 = findMapMarkerPosition(markerName, 9);  /* 10-ring set */
             RCM_MAP_MARKER(master) = fn_8001B308(&pos10, RCM_MAP_ART(master), 2);
             break;
         case 2:
-            pos15 = fn_8016A6B0(markerName, 6);  /* 15-ring set */
+            pos15 = findMapMarkerPosition(markerName, 6);  /* 15-ring set */
             RCM_MAP_MARKER(master) = fn_8001B308(&pos15, RCM_MAP_ART(master), 2);
             break;
         default:
@@ -1652,19 +1652,19 @@ void refreshRingSetMapMarker(void *controller)
     difficulty = *(s32 *)((u8 *)ctrl + 0x44);
     switch (difficulty) {
     case 0: {
-        FloatPair8016A6B0 labelMetrics = fn_8016A6B0(labelText, 0xC);
+        FloatPair8016A6B0 labelMetrics = findMapMarkerPosition(labelText, 0xC);
         *(s32 *)((u8 *)ctrl + 0x24) =
             fn_8001B308(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
         break;
     }
     case 1: {
-        FloatPair8016A6B0 labelMetrics = fn_8016A6B0(labelText, 9);
+        FloatPair8016A6B0 labelMetrics = findMapMarkerPosition(labelText, 9);
         *(s32 *)((u8 *)ctrl + 0x24) =
             fn_8001B308(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
         break;
     }
     case 2: {
-        FloatPair8016A6B0 labelMetrics = fn_8016A6B0(labelText, 6);
+        FloatPair8016A6B0 labelMetrics = findMapMarkerPosition(labelText, 6);
         *(s32 *)((u8 *)ctrl + 0x24) =
             fn_8001B308(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
         break;

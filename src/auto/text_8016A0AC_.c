@@ -372,7 +372,7 @@ void shutdownModelSubsystem(void* arg0) {
 
 extern f32 lbl_80561970;
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
-FloatPair8016A6B0 fn_8016A6B0(const char *arg0, s32 arg1) {
+FloatPair8016A6B0 findMapMarkerPosition(const char *arg0, s32 arg1) {
     register s32 nameOffset;
     register s32 recordOffset;
     register s32 index;
