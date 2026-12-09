@@ -41,8 +41,10 @@ struct ResManager {
     /* 0x88 */ s32 entryCount;
     char pad8C[0x10];
     /* 0x9C */ s32 useCount; /* live references held on this set */
-    char padA0[0x8];
+    /* 0xA0 */ void *data;     /* the set's data block, freed with freePhysBlock */
+    /* 0xA4 */ s32 streamBase; /* stream start sector for this set's file (fn_8012AC98) */
     /* 0xA8 */ struct ResManager *next;
+    /* 0xAC */ s32 loaded;     /* 1 while the set's data is live; destroyResourceSet clears it */
 };
 
 /* The 0x18-byte async read request popped from the "AsyncResource" pool
