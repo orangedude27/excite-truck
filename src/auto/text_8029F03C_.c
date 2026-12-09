@@ -870,7 +870,7 @@ typedef struct Result_802A0098 {
 extern "C" float PSVECMag(const void *);
 extern float lbl_805646BC;
 #pragma opt_lifetimes off
-extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Unk802A0794Params *arg1)
+extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const EffectEventParams *arg1)
 {
 #pragma opt_lifetimes on
   float span = arg0[1] * PSVECMag(&arg1->values[3]);
