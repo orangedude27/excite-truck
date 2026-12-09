@@ -225,7 +225,7 @@ void recoverNandSpace(int requestedFreeBytes) {
     }
 }
 
-/* Check that the title's banner.bin exists and is exactly 0xF0A0 bytes. */ int rmemcardTestBannerOk(void) {
+/* Returns 1 when the title's banner.bin exists on NAND with the expected 0xF0A0-byte size, logging the failure reason otherwise. */ /* Check that the title's banner.bin exists and is exactly 0xF0A0 bytes. */ int rmemcardTestBannerOk(void) {
     char fileInfo[0x8C];
     unsigned int fileLength;
     int openResult;
