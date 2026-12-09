@@ -461,7 +461,7 @@ void fn_801C3C14(s32 arg0) {
     sTimelineEntryCount--;
 }
 #pragma pop
-extern char lbl_8055E80D;
+extern char sEventTimeFixed;
 extern f32 lbl_8055E810;
 #pragma scheduling invalid_target
 void *appendTimelineEntry(void) {
@@ -472,7 +472,7 @@ void *appendTimelineEntry(void) {
     register s32 maxRank;
     register s32 index;
     newEntry = (char *)sTimelineEntryTable + sTimelineEntryCount++ * 0x30C;
-    if ((u8)lbl_8055E80D != 0) {
+    if ((u8)sEventTimeFixed != 0) {
         *(f32 *)newEntry = lbl_8055E810;
     } else {
         fn_801C3B6C();
@@ -2550,7 +2550,7 @@ void fn_801C8420(void) {
     }
 }
 
-#define sGlobalEventTimeFlag lbl_8055E80D /* when set, event entries use a fixed time */
+#define sGlobalEventTimeFlag sEventTimeFixed /* when set, event entries use a fixed time */
 #define sConsoleLine lbl_80437FC0 /* 304-byte sprintf'd console/status line */
 #define kMsgGlobalEventTimeDisabled lbl_80337060 /* "Global event time disabled" */
 extern char lbl_80337060[];
@@ -2566,7 +2566,7 @@ extern void fn_801C7374(void);
 void fn_801C8500(void) {
     f32 eventTime = fn_801C3450((f32)atof(sInputLine));
     lbl_8055E810 = eventTime;
-    lbl_8055E80D = 1;
+    sEventTimeFixed = 1;
     sprintf(lbl_80437FC0, lbl_8033707C, (f32)(f64)eventTime);
     fn_801C7374();
 }
