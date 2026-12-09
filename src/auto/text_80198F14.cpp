@@ -90,7 +90,7 @@ extern f32 lbl_8056231C, lbl_80562320, lbl_80562324, lbl_80562328, lbl_80562330,
 extern s32 trackMesh;
 extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
 extern "C" s32 fn_8019A820(void*, void*, s32, s32, s32, f32);
-extern "C" s32 fn_801E9F08(void*, void*, void*, s32, s32, f32);
+extern "C" s32 probeContactTwice(void*, void*, void*, s32, s32, f32);
 extern "C" void fn_8017B4AC(void*, Vec*);
 extern "C" f32 fn_8019DF88(void*, f32*, void*, f32*, f32*, f32, f32);
 // 3x3 matrix times vector; the original inlines it with a src == dst check, so both branches are emitted.
@@ -1265,7 +1265,7 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
     Vec work[64]; s32 count, sp8; Vec p70,p64,delta,p4c,p40,p34,p28,p1c,p10;
     f32 dot,mag,limit,scale,varf1,f31,dx,dy,dz,tx,ty,tz,ux,uy,uz,vx,vy,vz,px,py,pz; void* body=*(void**)((u8*)arg0+4);
     if (trackMesh!=0) { count=0x40; fn_801CF080((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) fn_8019A820(arg0,arg1,(s32)wp,0x6e,0,farg0); }
-    if (fn_801E9F08((u8*)body+0x6c,arg1,&p70,(s32)&p64,(s32)&sp8,farg0)!=0) {
+    if (probeContactTwice((u8*)body+0x6c,arg1,&p70,(s32)&p64,(s32)&sp8,farg0)!=0) {
         dx=((Vec*)arg1)->x-p70.x; dy=((Vec*)arg1)->y-p70.y; dz=((Vec*)arg1)->z-p70.z; delta.x=dx; delta.y=dy; delta.z=dz;
         dot=PSVECDotProduct(&p64,&delta); f31=farg0-dot; fn_8017B6D4((s32)body,&p4c,(s32)&p70);
         farg0=f31* *(f32*)((u8*)arg0+0x10); dot=-PSVECDotProduct(&p4c,&p64);
@@ -3178,7 +3178,7 @@ extern "C" void fn_8019F780(void *arg0) {
     q.x = *(f32 *)(self + 0x34);
     q.y = *(f32 *)(self + 0x38);
     q.z = *(f32 *)(self + 0x3c);
-    if (fn_801E9F08(body + 0x6c, &q, &hit, (s32)&nrm, (s32)&sp8, lbl_80562380 + *(f32 *)(self + 0x24)) != 0) {
+    if (probeContactTwice(body + 0x6c, &q, &hit, (s32)&nrm, (s32)&sp8, lbl_80562380 + *(f32 *)(self + 0x24)) != 0) {
         if (sp8 == 7) {
             if (self[0x4c] == 0) {
                 fn_8017B6D4((s32)body, &sp84, (s32)&hit);
