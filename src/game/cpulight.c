@@ -183,7 +183,7 @@ void fn_802DB4E4(void) {
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Load each active texture object into GX and assign TEV stages: one stage per texture, plus an extra stage for textures carrying a second map. Returns the number of TEV stages configured. */
-int fn_802DB69C(void **texObjs, int mode) {
+int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
     extern int lbl_8055FEA4;
     extern void GXLoadTexObj(void *, int);
     extern void GXSetTevOrder(int, int, int, int);
@@ -232,7 +232,7 @@ int fn_802DB69C(void **texObjs, int mode) {
         gCpuLightTexDirty = 0;
         fn_802DB2D4();
         copyCpuLightTextures(texObjs, mode);
-        numTevStages = fn_802DB69C(texObjs, mode);
+        numTevStages = cpulightLoadTexObjsAndSetTev(texObjs, mode);
         switch (mode) {
         case 0:
             fn_802DB394();
