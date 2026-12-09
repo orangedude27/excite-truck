@@ -35,7 +35,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 }
 #pragma scheduling reset
 void Abend_Panic(const char *, ...);
-extern char lbl_8033A328[];
+extern char sUninstallHandlerNotFoundMsg[];
 #pragma scheduling invalid_target
 /* Removes a handler from the event registry (18 event types x 4 slots);
    reports an error if not found. */
@@ -59,7 +59,7 @@ extern char lbl_8033A328[];
     }
 done:
     if (!found) {
-        Abend_Panic(lbl_8033A328);
+        Abend_Panic(sUninstallHandlerNotFoundMsg);
     }
 }
 
