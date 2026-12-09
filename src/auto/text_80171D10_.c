@@ -227,7 +227,7 @@ int fn_80171EC0(int carIndex) {
     return *(int *)((char *)getRegisteredObject() + 0x10) == FOURCC_PCAR;
 }
 
-extern float lbl_80561A3C, lbl_80561A40;
+extern float lbl_80561A3C, fltOne;
 #pragma processor 750
 #pragma use_lmw_stmw off
 int fn_80171EF8(const void *arg0, const void *arg1) {
@@ -251,7 +251,7 @@ int fn_80171EF8(const void *arg0, const void *arg1) {
     f.savedX = dx;
     distance = (float)mslSqrt(sum);
     step = lbl_80561A3C / distance;
-    limit = lbl_80561A40 - step;
+    limit = fltOne - step;
     t = step;
     goto check;
     do {
@@ -326,7 +326,7 @@ RgbaColor fn_801720E0(RgbaColor color) {
 void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     extern float PSVECMag(float *);
     extern float lbl_8055E3A8;
-    extern float lbl_80561A40, lbl_80561A44, lbl_80561A4C, lbl_80561A50, lbl_80561A54, lbl_80561A58;
+    extern float fltOne, lbl_80561A44, lbl_80561A4C, lbl_80561A50, lbl_80561A54, lbl_80561A58;
     extern double lbl_80561A60;
     extern unsigned short lbl_802F9520[];
     extern void fn_802C8BD0(int);
@@ -352,12 +352,12 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     L.v1[0] = lbl_80561A44;
     L.v1[1] = lbl_80561A50;
     L.v1[2] = lbl_80561A44;
-    L.v2[0] = lbl_80561A40;
+    L.v2[0] = fltOne;
     L.v2[1] = lbl_80561A44;
     L.v2[2] = lbl_80561A44;
     L.v3[0] = lbl_80561A44;
     L.v3[1] = lbl_80561A44;
-    L.v3[2] = lbl_80561A40;
+    L.v3[2] = fltOne;
     mag = PSVECMag(L.v1);
     if (!((float)__fabs(mag) <= s_floatEpsilon[0])) {
         k = -arg2 / mag;
@@ -385,15 +385,15 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     L.e[1].pos[0] = L.v1[0] + L.v2[0] * lbl_80561A50;
     L.e[1].pos[1] = L.v1[1] + L.v2[1] * lbl_80561A50;
     L.e[1].pos[2] = L.v1[2] + L.v2[2] * lbl_80561A50;
-    L.e[2].pos[0] = L.v1[0] + L.v2[0] * lbl_80561A40;
-    L.e[2].pos[1] = L.v1[1] + L.v2[1] * lbl_80561A40;
-    L.e[2].pos[2] = L.v1[2] + L.v2[2] * lbl_80561A40;
+    L.e[2].pos[0] = L.v1[0] + L.v2[0] * fltOne;
+    L.e[2].pos[1] = L.v1[1] + L.v2[1] * fltOne;
+    L.e[2].pos[2] = L.v1[2] + L.v2[2] * fltOne;
     L.e[3].pos[0] = L.v1[0] + L.v3[0] * lbl_80561A50;
     L.e[3].pos[1] = L.v1[1] + L.v3[1] * lbl_80561A50;
     L.e[3].pos[2] = L.v1[2] + L.v3[2] * lbl_80561A50;
-    L.e[4].pos[0] = L.v1[0] + L.v3[0] * lbl_80561A40;
-    L.e[4].pos[1] = L.v1[1] + L.v3[1] * lbl_80561A40;
-    L.e[4].pos[2] = L.v1[2] + L.v3[2] * lbl_80561A40;
+    L.e[4].pos[0] = L.v1[0] + L.v3[0] * fltOne;
+    L.e[4].pos[1] = L.v1[1] + L.v3[1] * fltOne;
+    L.e[4].pos[2] = L.v1[2] + L.v3[2] * fltOne;
     r = fn_801720E0(arg1);
     p = L.e;
     for (i = 0; i < 5; i++) {
@@ -453,7 +453,7 @@ extern float lbl_80561A70, lbl_80561A74;
   car = getRegisteredObject(carIndex);
   camPosition = ((char *) DrawList_getCurrentMatrix()) + 0x24;
   distance = (PSQUATMultiply(((char *) car) + 0x60, camPosition) - targetMarkerFadeNear) / lbl_80561A6C;
-  fade = lbl_80561A40;
+  fade = fltOne;
   fade = (fade < distance) ? fade : distance;
   fade = (fade > lbl_80561A44) ? fade : lbl_80561A44;
   scale = lbl_80561A70 + (fade * lbl_80561A70);
@@ -465,9 +465,9 @@ extern float lbl_80561A70, lbl_80561A74;
   {
     float phase = lbl_80561A7C * (lbl_80561A80 * ((float) carIndex));
     float time = sCurrentGameTime;
-    wave = ((float) fn_8002EFB4(phase + time, lbl_80561A88)) - lbl_80561A40;
+    wave = ((float) fn_8002EFB4(phase + time, lbl_80561A88)) - fltOne;
   }
-  bob = bobBase + (bobAmp * (lbl_80561A40 - ((wave * wave) / lbl_80561A40)));
+  bob = bobBase + (bobAmp * (fltOne - ((wave * wave) / fltOne)));
   pos[1] += bob;
   fn_801720FC(pos, -0x100, scale);
 }
@@ -475,14 +475,14 @@ float fn_801725C8(float arg0) {
     /* Remap arg0 from the range [lbl_8043038C[2], lbl_8043038C[3]] to
        [lbl_8043038C[0], lbl_8043038C[1]], clamping the normalized value to [0, 1]. */
     extern float lbl_8043038C[];
-    extern float lbl_80561A40;
+    extern float fltOne;
     extern float lbl_80561A44;
     float rangeStart = lbl_8043038C[2];
     float rangeEnd = lbl_8043038C[3];
     float outStart = lbl_8043038C[0];
     float outEnd = lbl_8043038C[1];
     float normalized = (arg0 - rangeStart) / (rangeEnd - rangeStart);
-    float t = lbl_80561A40;
+    float t = fltOne;
     t = (t < normalized) ? t : normalized;
     t = (t > lbl_80561A44) ? t : lbl_80561A44;
     return outStart + t * (outEnd - outStart);
@@ -577,7 +577,7 @@ extern void fn_801CB648(int, int, float);
     extern unsigned int cacheGeneration;      /* message table stamp */
     extern unsigned char lbl_8055E3AC;     /* the time-bonus caption has been cached */
     extern float sCurrentGameTime;             /* current game time */
-    extern float lbl_80561A40;             /* 1.0f: how long the count-up takes */
+    extern float fltOne;             /* 1.0f: how long the count-up takes */
     extern float lbl_80561A44;             /* 0.0f */
     extern float lbl_80561A54;             /* 0.5f: rounds the counted value up */
 
@@ -619,7 +619,7 @@ extern void fn_801CB648(int, int, float);
             startTime = round->time;
             if (round->time > lbl_80561A44) {
                 gameTime = sCurrentGameTime;
-                progress = lbl_80561A40;
+                progress = fltOne;
                 sinceStart = gameTime - startTime;
                 elapsed = sinceStart - lbl_80561A44;
                 elapsed = elapsed / progress;
@@ -1610,7 +1610,7 @@ void fn_8017431C(int arg0, int arg1)
         {
           dist = d;
         }
-        dist = lbl_80561A40 / dist;
+        dist = fltOne / dist;
         sp28[0] = sp28[0] * dist;
         sp28[1] = sp28[1] * dist;
         setupGroundCameraFrame(&cam, sp30, sp28);
@@ -1635,7 +1635,7 @@ void fn_8017431C(int arg0, int arg1)
       {
         dist = d;
       }
-      dist = lbl_80561A40 / dist;
+      dist = fltOne / dist;
       sp20[0] = sp20[0] * dist;
       sp20[1] = sp20[1] * dist;
       setupGroundCameraFrame(&cam, sp38, sp20);
@@ -1723,8 +1723,8 @@ typedef struct {
 int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
     extern double mslSqrt(float);
     extern void setupGroundCameraFrame(void *, void *, float *);
-    /* lbl_80561A50 = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), lbl_80561A40 = 1.0f */
-    extern float lbl_80561A40, lbl_80561A50, lbl_80561AD0;
+    /* lbl_80561A50 = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), fltOne = 1.0f */
+    extern float fltOne, lbl_80561A50, lbl_80561AD0;
     float dirXZ[2], length, minimum, scale;
     CameraKey *key;
     if (index < keyList->keyCount) {
@@ -1734,7 +1734,7 @@ int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
         length = (float)mslSqrt(dirXZ[0] * dirXZ[0] + dirXZ[1] * dirXZ[1]);
         minimum = lbl_80561AD0;
         minimum = (minimum > length) ? minimum : length;
-        scale = lbl_80561A40 / minimum;
+        scale = fltOne / minimum;
         dirXZ[0] = dirXZ[0] * scale;
         dirXZ[1] = dirXZ[1] * scale;
         setupGroundCameraFrame(frame, key, dirXZ);
@@ -1780,7 +1780,7 @@ void fn_80174918(void *arg0, int arg1)
   extern float lbl_80561A74;
   extern float lbl_80561A54;
   extern float lbl_80561A44;
-  extern float lbl_80561A40;
+  extern float fltOne;
   extern float lbl_80561A50;
   extern float lbl_80561A3C;
   extern float lbl_80561ADC;
@@ -1951,7 +1951,7 @@ void fn_80174918(void *arg0, int arg1)
         y = getTimerFraction(((unsigned char *) arg0) + 0x184);
         if (y >= lbl_80561A50)
         {
-            if (y > lbl_80561A40)
+            if (y > fltOne)
         {
           val = y;
         }
@@ -1985,7 +1985,7 @@ void fn_80174918(void *arg0, int arg1)
           val = y;
         }
         else
-          if (y > lbl_80561A40)
+          if (y > fltOne)
         {
           val = y;
         }
@@ -2016,7 +2016,7 @@ void fn_80174918(void *arg0, int arg1)
           val = y;
         }
         else
-          if (y > lbl_80561A40)
+          if (y > fltOne)
         {
           val = y;
         }
@@ -2047,7 +2047,7 @@ void fn_80174918(void *arg0, int arg1)
           val = y;
         }
         else
-          if (y > lbl_80561A40)
+          if (y > fltOne)
         {
           val = y;
         }
@@ -2147,10 +2147,10 @@ extern void formatTenthsTime(void *, int, float);
 extern float parseScaledTextNumber(void *, void *);
 extern void hudDrawWidgetPair(void *, const char *, const char *, int);
 extern void hudPrintFormatted(void *, void *, void *, ...);
-extern float lbl_80561A40;
+extern float fltOne;
 static inline float HudEase(float t) {
     if (t < lbl_80561A50) return lbl_80561A50;
-    if (t > lbl_80561A40) return lbl_80561A40;
+    if (t > fltOne) return fltOne;
     if (t > lbl_80561A44) return t * (-2.0f * t * t) + 3.0f * t * t;
     return t * (-2.0f * t * t) - 3.0f * t * t;
 }
@@ -2181,10 +2181,10 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
  if (!isChallengeTaskActive()) {
    if (time < window1) {
      void *panel, *detail;
-     fade=(time-startFade1)/(endFade1-startFade1); ease=lbl_80561A40;
+     fade=(time-startFade1)/(endFade1-startFade1); ease=fltOne;
      ease = ease < fade ? ease : fade;
      ease = ease > lbl_80561A44 ? ease : lbl_80561A44;
-     ease=lbl_80561A44+ease*lbl_80561A40;
+     ease=lbl_80561A44+ease*fltOne;
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
      panel=manager->get(labels+0x5f8);
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
@@ -2202,10 +2202,10 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
    if (time < window2) {
      void *panel, *detail;
      hudDrawWidgetPair(*(void **)((char *)overlay+0x1a8),labels+0x500,labels+0x510,0);
-     fade=(time-startFade2)/(endFade2-startFade2); ease=lbl_80561A40;
+     fade=(time-startFade2)/(endFade2-startFade2); ease=fltOne;
      ease = ease < fade ? ease : fade;
      ease = ease > lbl_80561A44 ? ease : lbl_80561A44;
-     ease=lbl_80561A44+ease*lbl_80561A40;
+     ease=lbl_80561A44+ease*fltOne;
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
      panel=manager->get(labels+0x62c);
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
@@ -2284,7 +2284,7 @@ int fn_801758B8(CrushMaster *master) {
 }
 
 extern void fn_802AE118(void);
-extern float sCurrentGameTime, lbl_80561A40, lbl_80561A44;
+extern float sCurrentGameTime, fltOne, lbl_80561A44;
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -2311,7 +2311,7 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
         if (*(volatile int *)((char *)master + 0x1AC) == 1 &&
             *((unsigned char *)master + 0x1BC) == 0) {
             if (*(float *)((char *)master + 0x1B0) > lbl_80561A44 &&
-                endTime - *(float *)((char *)master + 0x1B0) < lbl_80561A40) {
+                endTime - *(float *)((char *)master + 0x1B0) < fltOne) {
                 void *child;
                 int timerHandle = *(int *)((char *)master + 0x1B8);
                 *((unsigned char *)master + 0x1BC) = 1;
@@ -2330,7 +2330,7 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
                     int zero;
                     finalEnd = sCurrentGameTime;
                     zero = 0;
-                    finalFloor = lbl_80561A40;
+                    finalFloor = fltOne;
                     if ((*((volatile unsigned char *)master + 0x1B4) = zero) == 0)
                         *(float *)((char *)master + 0x1B0) = finalEnd - finalFloor;
                 }
@@ -2563,7 +2563,7 @@ void fn_80176040(char *self, int a, int b)
   extern float lbl_80561A54;
   extern float lbl_80561AF0;
   extern float lbl_80561AD0;
-  extern float lbl_80561A40;
+  extern float fltOne;
   extern float lbl_80561B10;
   Fn8017431CV3 sp20;
   float sp14[3];
@@ -2672,7 +2672,7 @@ void fn_80176040(char *self, int a, int b)
         sp14[2] = sp8[2] - (*((float *) (q + 0x68)));
         f = PSVECMag(sp14);
         f = (lbl_80561AD0 > f) ? lbl_80561AD0 : f;
-        f = lbl_80561A40 / f;
+        f = fltOne / f;
         sp14[0] = sp14[0] * f;
         sp14[1] = sp14[1] * f;
         sp14[2] = sp14[2] * f;
@@ -2797,7 +2797,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     ((unsigned char *)lbl_8043038C)[0x18] = config->boolean( labels + 0x288, 0);
     lbl_8043038C[7] = config->number( labels + 0x2A0, lbl_80561A38);
     lbl_8043038C[8] = config->number( labels + 0x2AC, lbl_80561AAC);
-    lbl_8043038C[9] = config->number( labels + 0x2B8, lbl_80561A40);
+    lbl_8043038C[9] = config->number( labels + 0x2B8, fltOne);
     lbl_8043038C[10] = config->number( labels + 0x2C8, lbl_80561AB0);
     *(int *)(crush + 8) = 0;
     root = *(Config73058 **)((unsigned char *)fn_8000AC38() + 0x20);
