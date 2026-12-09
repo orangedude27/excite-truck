@@ -4313,8 +4313,8 @@ copied:
         ((void (*)(const char *, ...))Abend_Log)(lbl_8033908C);
         return 0;
     }
-    float val = ((Measure *)arg1)->get(&lbl_8055ACB8, f32Zero);
-    float def = f32Zero;
+    float val = ((Measure *)arg1)->get(&lbl_8055ACB8, 0.0f);
+    float def = 0.0f;
     *(float *)((char *)arg0 + 0x1C) = val;
     *(float *)((char *)arg0 + 0x20) = def;
     *(int *)((char *)arg0 + 4) = 1;
