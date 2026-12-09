@@ -706,7 +706,7 @@ extern char lbl_8032B80C[], lbl_8032B7E4[];
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_80132410(void *out, void *node, const char *key) {
+extern "C" void parseVector3FromNode(void *out, void *node, const char *key) {
     /* Parse a Vec3 ("x, y, z" floats) from this node's string value (vtable slot f3);
      * on failure, report the bad value via Abend_Panic with the node name (f0). */
     class A {
