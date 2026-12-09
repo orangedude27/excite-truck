@@ -734,23 +734,23 @@ void fn_80274E94(void *object) {
 }
 
 /* Clamp the object's position to a max radius from a reference point, then update its camera/orientation state. */
-void placeCameraMode3(void *object) {
+/* Camera mode-3 placement: clamp the camera position to a max radius (183) from its look-at point, then run the shared camera update. */ void placeCameraMode3(void *cam) {
     float offset[3];
     float distance;
     float correctionScale;
-    char *objectBytes = (char *)object;
+    char *camBytes = (char *)cam;
 
-    offset[0] = *(float *)(objectBytes + 0x7C) - *(float *)(objectBytes + 0xE4);
-    offset[1] = *(float *)(objectBytes + 0x80) - *(float *)(objectBytes + 0xE8);
-    offset[2] = *(float *)(objectBytes + 0x84) - *(float *)(objectBytes + 0xEC);
+    offset[0] = *(float *)(camBytes + 0x7C) - *(float *)(camBytes + 0xE4);
+    offset[1] = *(float *)(camBytes + 0x80) - *(float *)(camBytes + 0xE8);
+    offset[2] = *(float *)(camBytes + 0x84) - *(float *)(camBytes + 0xEC);
     distance = PSVECMag(offset);
     if (distance > lbl_80564010) {
         correctionScale = -(distance - lbl_80564010) / distance;
-        *(float *)(objectBytes + 0x7C) += offset[0] * correctionScale;
-        *(float *)(objectBytes + 0x80) += offset[1] * correctionScale;
-        *(float *)(objectBytes + 0x84) += offset[2] * correctionScale;
+        *(float *)(camBytes + 0x7C) += offset[0] * correctionScale;
+        *(float *)(camBytes + 0x80) += offset[1] * correctionScale;
+        *(float *)(camBytes + 0x84) += offset[2] * correctionScale;
     }
-    fn_80274730(object, lbl_80563FA8, lbl_80564014, lbl_80564018, lbl_8056401C);
+    fn_80274730(cam, lbl_80563FA8, lbl_80564014, lbl_80564018, lbl_8056401C);
 }
 
 static inline void helper_80274F74(void *arg0, void *arg1) {
