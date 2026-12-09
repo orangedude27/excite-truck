@@ -286,10 +286,10 @@ void drawLoadingScreen(void) {
     int fbWidth = 0, fbHeight = 0;
     unsigned char *framebuffer = GX_GetXFB(&fbWidth, &fbHeight);
     unsigned char *cursor = framebuffer;
-    int row;
-    for (row = 0; row < fbHeight; row++) {
-        int col;
-        for (col = 0; col < fbWidth; col++) {
+    int y;
+    for (y = 0; y < fbHeight; y++) {
+        int x;
+        for (x = 0; x < fbWidth; x++) {
             cursor[0] = 0x10;
             cursor[1] = 0x80;
             cursor += 2;
