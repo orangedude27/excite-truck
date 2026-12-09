@@ -179,7 +179,7 @@ void fn_8017B2D0(void *arg0, float a, float b, float c, float d) {
 }
 
 #pragma opt_propagation off
-void fn_8017B3A8(void *body, const float *force, const float *point) {
+void applyForceAtPoint(void *body, const float *force, const float *point) {
     /* Apply a force at a world point to the body's linear/angular accumulators if the force is non-zero. */
     float delta[3];
     float torque[3];
@@ -1167,7 +1167,7 @@ int fn_8017D274(void *self, void *record) {
 #pragma dont_inline on
 /* Non-inlined wrapper that applies a force at a world point to a body. */
 void fn_8017D2C8(void *body, float *force, float *point) {
-    fn_8017B3A8(body, force, point);
+    applyForceAtPoint(body, force, point);
 }
 #pragma dont_inline reset
 

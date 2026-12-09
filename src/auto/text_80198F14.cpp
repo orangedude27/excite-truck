@@ -3162,7 +3162,7 @@ extern "C" void fn_8019F6F0(void *arg0) {
 
 extern "C" f64 fn_801E9DDC(void*, f32, f32);
 extern "C" void fn_801B3B24(void*, Vec*, Vec*);
-extern "C" void fn_8017B3A8(s32, Vec*, s32);
+extern "C" void applyForceAtPoint(s32, Vec*, s32);
 extern "C" f64 fn_8002EFB4(f32, f64);
 extern "C" f64 sin(f64);
 extern f32 lbl_80562380, lbl_80562384, lbl_80562388, sCurrentGameTime, lbl_8056238C, lbl_80562398, lbl_8056239C, lbl_805623A0, lbl_805623A4, lbl_805623A8, lbl_805623AC, lbl_805623B0, lbl_805623B4, lbl_8056234C;
@@ -3299,14 +3299,14 @@ extern "C" void fn_8019F780(void *arg0) {
             b.x = a.x * k3;
             b.y = a.y * k3;
             b.z = a.z * k3;
-            fn_8017B3A8((s32)body, &b, (s32)(self + 0x34));
+            applyForceAtPoint((s32)body, &b, (s32)(self + 0x34));
             f2 = lbl_8056234C * *(f32 *)(self + 0x24);
             k3 = lbl_805623B0 + lbl_8056232C * y;
             if (!(y < f2)) y = f2;
             b.x = lbl_805622D0;
             b.z = lbl_805622D0;
             b.y = lbl_805623B4 * (k3 * (k26 * y));
-            fn_8017B3A8((s32)body, &b, (s32)(self + 0x34));
+            applyForceAtPoint((s32)body, &b, (s32)(self + 0x34));
             return;
         }
         self[0x4c] = 0;

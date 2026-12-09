@@ -2555,7 +2555,7 @@ void fn_80176040(char *self, int a, int b)
 {
   extern float fn_8001DAE8();
   extern void *getDeitySlot();
-  extern void fn_8017B3A8(void *, float *, float *);
+  extern void applyForceAtPoint(void *, float *, float *);
   extern void buildSceneLights(void *);
   extern float PSVECMag(float *);
   extern float lbl_80561AC0;
@@ -2683,7 +2683,7 @@ void fn_80176040(char *self, int a, int b)
         sp14[1] = (lbl_80561B0C * (*((float *) (q + 0xD4)))) / lbl_80561B10;
         sp20 = *((Fn8017431CV3 *) (q + 0x60));
         sp20.a[1] = sp20.a[1] + lbl_80561A54;
-        fn_8017B3A8(q, sp14, sp20.a);
+        applyForceAtPoint(q, sp14, sp20.a);
         buildSceneLights(q);
       }
     }

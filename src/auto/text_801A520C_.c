@@ -336,7 +336,7 @@ extern double __fabs(double);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void fn_8017B3A8(void *, float *, float *);
+extern "C" void applyForceAtPoint(void *, float *, float *);
 extern "C" float fn_801A5A7C(void *, float *, float *);
 #pragma opt_dead_assignments off
 extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *pointVelocity) {
@@ -344,7 +344,7 @@ extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *p
        car's eight WallContact slots (filled by claimWallContact), carPtr is the car and
        pointVelocity its velocity at the contact point; the slot's wall normal
        drives a separation/restitution impulse added to pointVelocity and sent as
-       a force at a point to fn_8017B3A8.  The contact timer is advanced and the
+       a force at a point to applyForceAtPoint.  The contact timer is advanced and the
        slot freed once the eased-in speed passes its target. */
     typedef struct { float v[3]; } Vec3;
 #define kZero            0.0f
@@ -429,7 +429,7 @@ extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *p
                 forcePoint[1] = *(float *)(car + 0x64);
                 forcePoint[2] = *(float *)(car + 0x68);
             }
-            fn_8017B3A8(carPtr, force, forcePoint);
+            applyForceAtPoint(carPtr, force, forcePoint);
             *(float *)(car + 0x26b4) = kZero;
             *(float *)(car + 0x26b8) = kZero;
             *(float *)(car + 0x26bc) = kZero;
@@ -842,10 +842,10 @@ extern "C" void fn_801A6088(void *owner, int indexOffset) {
 extern float lbl_80562404;
 extern float lbl_80562408;
 extern float lbl_8056240C;
-extern void fn_8017B3A8(void *, float *, float *);
+extern void applyForceAtPoint(void *, float *, float *);
 #pragma scheduling invalid_target
 /* Kick the vehicle straight up: adds a world-+Y force of controller->+4 to the
- * rigid body's force/torque accumulators (fn_8017B3A8).  When the body's +0x124
+ * rigid body's force/torque accumulators (applyForceAtPoint).  When the body's +0x124
  * angle is past 15 degrees the force is applied at the body's centre pushed
  * ahead along its +0x54 velocity by 2*(-0.1 - velocity.y), never backwards, so
  * a kick lands further ahead the faster the vehicle is falling and pitches it
@@ -878,7 +878,7 @@ extern "C" void fn_801A60E0(void *controller, void *body) {
     force[0] = 0.0f;
     force[1] = upForce;
     force[2] = 0.0f;
-    fn_8017B3A8(body, force, point);
+    applyForceAtPoint(body, force, point);
 }
 #pragma scheduling on
 extern void fn_801A60E0(void *, void *);

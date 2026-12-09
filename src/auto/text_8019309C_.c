@@ -2625,7 +2625,7 @@ void fn_80196A9C(void) {
 
 extern float lbl_80562160, lbl_805621A4, lbl_80562258, lbl_8056225C;
 extern float lbl_80562250[2];
-extern void fn_8017B3A8(void *, float *, void *, float);
+extern void applyForceAtPoint(void *, float *, void *, float);
 extern void fn_8018ADD4(void *, int);
 extern void fn_8018ADC4(int, float);
 void fn_80196AA0(void *arg0)
@@ -2686,7 +2686,7 @@ void fn_80196AA0(void *arg0)
     vecA[2] = (*((float *) (((char *) object) + 0x90))) * factor;
     outputBase = (void *) (*((void * volatile *) (((char *) arg0) + 0x294)));
     inputBase = (void *) (*((void * volatile *) (((char *) arg0) + 0x294)));
-    fn_8017B3A8(inputBase, vecA, ((char *) outputBase) + 0x94, factor);
+    applyForceAtPoint(inputBase, vecA, ((char *) outputBase) + 0x94, factor);
   }
 
   case1:
@@ -2718,7 +2718,7 @@ void fn_80196AA0(void *arg0)
         vecB[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
         vecB[2] = (*((float *) (((char *) object) + 0x90))) * factor;
         out = *((void **) (((char *) arg0) + 0x294));
-        fn_8017B3A8(object, vecB, ((char *) out) + 0x94, factor);
+        applyForceAtPoint(object, vecB, ((char *) out) + 0x94, factor);
       }
     }
     goto done;
@@ -3950,7 +3950,7 @@ void fn_80198530(AIDriver *o)
       pushImpulse[0] = o->vehicle->dir[0] * f1;
       pushImpulse[1] = o->vehicle->dir[1] * f1;
       pushImpulse[2] = o->vehicle->dir[2] * f1;
-      fn_8017B3A8(o->vehicle, pushImpulse, o->vehicle->pos, f1);
+      applyForceAtPoint(o->vehicle, pushImpulse, o->vehicle->pos, f1);
     }
   }
   if ((o->flags & 0x140) == 0x140)
@@ -4072,7 +4072,7 @@ void fn_80198530(AIDriver *o)
           dirVec[0] = dirVec[0] * scale;
           dirVec[1] = dirVec[1] * scale;
           dirVec[2] = dirVec[2] * scale;
-          fn_8017B3A8(o->vehicle, dirVec, o->vehicle->pos, dirVec[1]);
+          applyForceAtPoint(o->vehicle, dirVec, o->vehicle->pos, dirVec[1]);
         }
       }
     }

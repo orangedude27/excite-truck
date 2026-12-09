@@ -2000,7 +2000,7 @@ extern int defaultProxer;
 extern f32 lbl_8056208C, lbl_80562090, lbl_80562094, lbl_805620D0;
 extern f32 lbl_805620D4, lbl_805620D8;
 extern u8 lbl_8055E52A;
-extern void fn_8017B3A8(void *, f32 *, f32 *);
+extern void applyForceAtPoint(void *, f32 *, f32 *);
 extern f64 cos(f32);
 extern f64 sin(f32, f32, f32);
 extern M2C_UNK fn_8002EFB4(f32, f64);
@@ -2281,7 +2281,7 @@ void fn_80191AB4(void *arg0) {
                     vectors.vecA[2] *= lbl_8056208C;
                 }
             }
-            fn_8017B3A8((*(void **)((char *)(arg0) + 0x34)), &vectors.vecA[0], &vectors.vecB[0]);
+            applyForceAtPoint((*(void **)((char *)(arg0) + 0x34)), &vectors.vecA[0], &vectors.vecB[0]);
         }
     }
     if ((s32) (*(s32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x2620)) >= 3) {
@@ -2311,7 +2311,7 @@ void fn_80191AB4(void *arg0) {
             vectors.vecD[1] = (*(f32 *)((char *)(temp_r30) + 0x64)) + ((*(f32 *)((char *)(temp_r30) + 0x58)) * lbl_805620F0);
             vectors.vecD[2] = (*(f32 *)((char *)(temp_r30) + 0x68)) + ((*(f32 *)((char *)(temp_r30) + 0x5C)) * lbl_805620F0);
             if (temp_f31 > lbl_805620F8) {
-                fn_8017B3A8((*(void **)((char *)(arg0) + 0x34)), &vectors.vecC[0], &vectors.vecD[0]);
+                applyForceAtPoint((*(void **)((char *)(arg0) + 0x34)), &vectors.vecC[0], &vectors.vecD[0]);
             }
         }
     }

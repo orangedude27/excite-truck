@@ -2019,7 +2019,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     extern float lbl_805624AC;                     /* 1.0f */
     extern float lbl_80562518;                     /* 0.001f */
     extern void fn_8017B6D4(void *, Vec *, Vec *); /* velocity of a body at a world point */
-    extern void fn_8017B3A8(void *, Vec *, Vec *); /* add a force at a world point */
+    extern void applyForceAtPoint(void *, Vec *, Vec *); /* add a force at a world point */
     Vec anchorPos;
     Vec targetPos;
     Vec delta;
@@ -2101,13 +2101,13 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
             force.z += direction.z * factor;
         }
 
-        fn_8017B3A8(spring->body, &force, &anchorPos);
+        applyForceAtPoint(spring->body, &force, &anchorPos);
         if (spring->other != 0) {
             /* the second body gets the same force the other way round */
             force.x *= lbl_805624A4;
             force.y *= lbl_805624A4;
             force.z *= lbl_805624A4;
-            fn_8017B3A8(spring->other, &force, &anchorPos);
+            applyForceAtPoint(spring->other, &force, &anchorPos);
         }
     }
 }
