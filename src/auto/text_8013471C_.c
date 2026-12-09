@@ -2,7 +2,7 @@
 
 extern void *operatorNew(u32, const void *);
 extern f32 lbl_8055E0A8;
-extern void *lbl_8042F758[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
+extern void *aiCarInfoSlots[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
 extern void *currentProxer;   // global "Proxer" object (fn_80137884/buildProxerTable): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
 extern f32 lbl_80561304;
 extern void *lbl_8055E0B0;
@@ -167,7 +167,7 @@ void fn_8013477C(void *arg0) {
     fn_801663C8(*(s32 *)&lbl_8055E0B0, obj, (unsigned char *)arg0 + 0x3E4);
 #pragma scheduling invalid_target
     entry = obj;
-    out = lbl_8042F758;
+    out = aiCarInfoSlots;
     i = 0;
     while (i < *(s32 *)(obj + 0x3C0)) {
         if (*(s32 *)entry != 0x53) {
@@ -203,13 +203,13 @@ void fn_8013490C(void) {
     register s32 zero;
     void *item;
 
-    /* Shut down AX/DSP-related subsystems, free/clear 8 tracked resource slots in lbl_8042F758, then reset DSP callback/state. */
+    /* Shut down AX/DSP-related subsystems, free/clear 8 tracked resource slots in aiCarInfoSlots, then reset DSP callback/state. */
     fn_80160AE4();
     fn_8015F558();
     fn_8013A1EC();
     fn_8013B56C();
     fn_80166814();
-    entries = lbl_8042F758;
+    entries = aiCarInfoSlots;
     index = 0;
     zero = 0;
     do {
@@ -246,7 +246,7 @@ void fn_80134998(void) {
 }
 
 /* Re-arms the AI cars' proximity records after a restart: for each of the eight
- * "AI::AICarInfo" slots in lbl_8042F758 (allocated by fn_8013477C, one per AI car,
+ * "AI::AICarInfo" slots in aiCarInfoSlots (allocated by fn_8013477C, one per AI car,
  * holding its car/actor index and a reset flag), resets its entry in the global
  * "Proxer" object currentProxer (fn_80136CB8 = fn_80136D20 update + zero its smoothed
  * values), runs the per-car hook fn_8013A200 (an empty stub) and sets the flag so the
@@ -255,7 +255,7 @@ void fn_801349C4(void) {
     extern void fn_80136CB8(void *, s32);
     extern void fn_8013A200(s32);
     struct AICarInfo { s32 carIndex; u8 needsReset; };
-    struct AICarInfo **slots = (struct AICarInfo **)lbl_8042F758;
+    struct AICarInfo **slots = (struct AICarInfo **)aiCarInfoSlots;
     struct AICarInfo *carInfo;
     s32 i = 0;
     do {
@@ -297,7 +297,7 @@ void fn_80134A88(void) {
  * the enabled/disabled state transition, clears its flag, notifies by value, then
  * finalizes the owner context and runs end-of-frame updates. */
 void updateAIProximity(void) {
-    extern void *lbl_8042F758[];
+    extern void *aiCarInfoSlots[];
     extern void *currentProxer;
     extern void *lbl_8055E0B0;
       extern void fn_80136CB8(void *, s32);
@@ -310,7 +310,7 @@ void updateAIProximity(void) {
     struct Entry { s32 value; u8 flag; };
     struct Entry *entry;
     s32 index;
-    struct Entry **entries = (struct Entry **)lbl_8042F758;
+    struct Entry **entries = (struct Entry **)aiCarInfoSlots;
     for (index = 0; index < *(s32 *)&lbl_8055E0B0; index++) {
         entry = entries[index];
         if (entry != 0) {
@@ -450,7 +450,7 @@ s32 fn_80134D54(void) {
     return 0;
 }
 
-/* Number of AI cars in the fn_8013477C table (lbl_8042F758); kept in sync by fn_8013477C. */
+/* Number of AI cars in the fn_8013477C table (aiCarInfoSlots); kept in sync by fn_8013477C. */
 #define AI_CAR_COUNT ((s32)lbl_8055E0B0)
 /* Layout steps of fn_80134D78 / fn_80134DF8; every one of them holds 4.0f in this build. */
 #define LAYOUT_BASE  lbl_80561304 /* the list's own share */
