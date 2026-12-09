@@ -3294,8 +3294,12 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
     extern char lbl_8055AD34;
     extern char lbl_8055AD40;
     extern void Abend_Log();
-    struct Name { virtual void *v0(); virtual void *v1(); virtual void *get(); };
-    struct Callback {
+    /* The 0x80-byte per-racer slot getDeitySlot returns: get() (vtable +0x8) hands
+     * out the racer's property record, whose +0x4 int is the racer property. */
+    struct DeitySlot { virtual void *v0(); virtual void *v1(); virtual void *get(); };
+    /* The arena-event master object fn_801B83A0 returns; run() (vtable +0xA8)
+     * tells it that a racer is inside the kill bound. */
+    struct ArenaEventMaster {
         virtual void v0();
         virtual void v1();
         virtual void v2();
@@ -3338,28 +3342,28 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
         virtual void v39();
         virtual void run(int, int);
     };
-    register PhysPathAse *effect = cue;
+    register PhysPathAse *ase = cue;
     register int racerProperty;
     register int objectIndex;
     register int playerSlot;
     register int insideKillBound;
-    Name *racerSlot;
-    Callback *callback;
+    DeitySlot *deitySlot;
+    ArenaEventMaster *arenaMaster;
 
-    if (effect->state == TIMED_EFFECT_READY) {
-        effect->startTime = gFrameTick;
-        effect->direction = direction;
-        effect->state = TIMED_EFFECT_RUNNING;
-        if (effect->killBound != 0) {
+    if (ase->state == TIMED_EFFECT_READY) {
+        ase->startTime = gFrameTick;
+        ase->direction = direction;
+        ase->state = TIMED_EFFECT_RUNNING;
+        if (ase->killBound != 0) {
             playerSlot = 0;
             while (playerSlot < fn_80179650()) {
                 objectIndex = fn_80179630(playerSlot);
-                insideKillBound = fn_80139B5C(getRegisteredObject(objectIndex), (int)effect->killBound);
+                insideKillBound = fn_80139B5C(getRegisteredObject(objectIndex), (int)ase->killBound);
                 if (insideKillBound != 0) {
-                    racerSlot = (Name *)getDeitySlot(objectIndex);
-                    racerProperty = *(int *)((char *)racerSlot->get() + 4);
-                    callback = (Callback *)fn_801B83A0();
-                    callback->run(objectIndex, racerProperty);
+                    deitySlot = (DeitySlot *)getDeitySlot(objectIndex);
+                    racerProperty = *(int *)((char *)deitySlot->get() + 4);
+                    arenaMaster = (ArenaEventMaster *)fn_801B83A0();
+                    arenaMaster->run(objectIndex, racerProperty);
                 }
                 ((void (*)(const char *, ...))Abend_Log)(
                     MSG_CAR_KILL_BOUND, objectIndex,
