@@ -975,54 +975,60 @@ extern "C" s32 fn_800A59CC(s32 handle) {
 #pragma dont_inline reset
 
 #pragma opt_common_subs off
-extern "C" s32 vfComputeFatGeometry(void *arg0) {
-    struct State {
-        u16 value0;
-        u16 value2;
-        u16 value4;
-        u8 value6;
-        u8 value7;
-        u32 value8;
-        u32 valueC;
+/* Derive the FAT geometry from the boot-sector fields the mount parser has
+ * already collected into the volume: log2 of the sector and cluster sizes,
+ * the root directory's sector count, the first data sector, the cluster count
+ * and the FAT type (0 = FAT12 below 4085 clusters, 1 = FAT16 below 65525,
+ * 2 = FAT32).  For FAT12/16 the root directory's first sector is stored too;
+ * FAT32 leaves it 0 for the parser to fill from the root cluster. */
+extern "C" s32 vfComputeFatGeometry(void *volume) {
+    struct BootState {
+        u16 bytesPerSector;       /* +0x00 BPB 0x0B */
+        u16 reservedSectors;      /* +0x02 BPB 0x0E */
+        u16 rootDirEntries;       /* +0x04 BPB 0x11 */
+        u8 sectorsPerCluster;     /* +0x06 BPB 0x0D */
+        u8 fatCount;              /* +0x07 BPB 0x10 */
+        u32 totalSectors;         /* +0x08 BPB 0x13, or the FAT32 0x20 field */
+        u32 sectorsPerFat;        /* +0x0C BPB 0x16, or the FAT32 0x24 field */
         u8 pad10[0xC];
-        s32 status;
-        volatile u8 shift0;
-        volatile u8 shift1;
+        s32 fatType;              /* +0x1C 0 = FAT12, 1 = FAT16, 2 = FAT32 */
+        volatile u8 sectorShift;  /* +0x20 log2 of bytesPerSector */
+        volatile u8 clusterShift; /* +0x21 log2 of sectorsPerCluster */
         u8 pad22[2];
-        s16 result24;
+        s16 rootDirSectors;       /* +0x24 ceil(rootDirEntries * 32 / bytesPerSector) */
         u8 pad26[6];
-        s32 result2C;
-        s32 result30;
-        u32 result34;
+        s32 rootDirFirstSector;   /* +0x2C VF_VOL_ROOT_DIR_FIRST_SECTOR; 0 for FAT32 */
+        s32 firstDataSector;      /* +0x30 reserved + root dir + every FAT copy */
+        u32 clusterCount;         /* +0x34 (totalSectors - firstDataSector) / sectorsPerCluster */
     };
-    State *state = (State *)arg0;
-    u32 value = state->value0;
-    state->shift0 = 0;
-    while (((value = (value >> 1) & 0x7FFF) != 0)) {
-        state->shift0++;
+    BootState *vol = (BootState *)volume;
+    u32 scan = vol->bytesPerSector;
+    vol->sectorShift = 0;
+    while (((scan = (scan >> 1) & 0x7FFF) != 0)) {
+        vol->sectorShift++;
     }
-    value = state->value6;
-    state->shift1 = 0;
-    while (((value = (value >> 1) & 0x7FFF) != 0)) {
-        state->shift1++;
+    scan = vol->sectorsPerCluster;
+    vol->clusterShift = 0;
+    while (((scan = (scan >> 1) & 0x7FFF) != 0)) {
+        vol->clusterShift++;
     }
-    s32 x = ((state->value0 + (state->value4 << 5)) - 1) >> state->shift0;
-    s32 base = (u16)x + state->value2;
-    state->result24 = (s16)x;
-    s32 scaled = state->value7 * state->valueC;
-    s32 total = (state->value7 * state->valueC) + ((u16)x + state->value2);
-    state->result30 = total;
-    u32 quotient = ((u32)state->value8 - ((state->value7 * state->valueC) + base)) >> state->shift1;
-    state->result34 = quotient;
-    if (quotient < 0xFF5) {
-        state->status = 0;
-        state->result2C = state->value2 + (state->value7 * state->valueC);
-    } else if (quotient < 0xFFF5) {
-        state->status = 1;
-        state->result2C = state->value2 + (state->value7 * state->valueC);
-    } else {
-        state->status = 2;
-        state->result2C = 0;
+    s32 rootDirSectors = ((vol->bytesPerSector + (vol->rootDirEntries << 5)) - 1) >> vol->sectorShift;
+    s32 base = (u16)rootDirSectors + vol->reservedSectors;
+    vol->rootDirSectors = (s16)rootDirSectors;
+    s32 scaled = vol->fatCount * vol->sectorsPerFat;
+    s32 total = (vol->fatCount * vol->sectorsPerFat) + ((u16)rootDirSectors + vol->reservedSectors);
+    vol->firstDataSector = total;
+    u32 clusterCount = ((u32)vol->totalSectors - ((vol->fatCount * vol->sectorsPerFat) + base)) >> vol->clusterShift;
+    vol->clusterCount = clusterCount;
+    if (clusterCount < 0xFF5) { /* FAT12: fewer than 4085 clusters */
+        vol->fatType = 0;
+        vol->rootDirFirstSector = vol->reservedSectors + (vol->fatCount * vol->sectorsPerFat);
+    } else if (clusterCount < 0xFFF5) { /* FAT16: fewer than 65525 clusters */
+        vol->fatType = 1;
+        vol->rootDirFirstSector = vol->reservedSectors + (vol->fatCount * vol->sectorsPerFat);
+    } else { /* FAT32: the parser fills the root sector in from the root cluster */
+        vol->fatType = 2;
+        vol->rootDirFirstSector = 0;
     }
 }
 #pragma opt_common_subs reset
