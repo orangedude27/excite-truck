@@ -1394,7 +1394,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
     }
 }
 /* The 0x44-byte shadow record shared by the functions below (fn_8029A114,
- * fn_8029A17C, updateVehicleShadow, attachVehicleShadow, fn_8029A60C):
+ * fn_8029A17C, updateVehicleShadow, attachVehicleShadow, updateShadowFromCar):
  *   +0x00 9 floats  the vehicle's 3x3 orientation, copied from its object record
  *   +0x24 3 floats  the object record's translation (transformShadowAnchor's a[9..11])
  *   +0x30 3 floats  anchor point: the model's bounding-box min corner (a[12..14])
@@ -1428,9 +1428,9 @@ extern "C" void fn_8029A114(void* state) {
 }
 
 extern "C" int fn_8029A290(void*, void*);
-extern "C" void fn_8029A60C(void*, void*);
+extern "C" void updateShadowFromCar(void*, void*);
 /* If this object has a valid slot index, validate the slot is active and, when
- * it matches the target object for arg0+0x3C, apply/update via fn_8029A60C;
+ * it matches the target object for arg0+0x3C, apply/update via updateShadowFromCar;
  * otherwise clear the slot index to -1. */
 extern "C" void fn_8029A17C(void* arg0) {
     int slotIndex = *(int*)((char*)arg0 + 0x40);
@@ -1438,7 +1438,7 @@ extern "C" void fn_8029A17C(void* arg0) {
         if (*((unsigned char*)gTexPatternSlots + slotIndex * 0x2C + 0x28) != 0) {
             void* target = (void*)GetCarSnapshot(*(int*)((char*)arg0 + 0x3C));
             if (fn_8029A290(arg0, target) != 0) {
-                fn_8029A60C(arg0, target);
+                updateShadowFromCar(arg0, target);
             }
         } else {
             *(int*)((char*)arg0 + 0x40) = -1;
@@ -1587,7 +1587,7 @@ extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot
 }
 extern "C" void transformShadowAnchor(float*, float*, float*, float*, float, float, float);
 #pragma dont_inline on
-extern "C" void fn_8029A60C(void *xform, void *__restrict source) {
+extern "C" void updateShadowFromCar(void *xform, void *__restrict source) {
     /* Copy the 3x4 transform at source into xform, compute three transformed vectors with
        transformShadowAnchor, then submit them through fn_80298458. */
     volatile float vectors[9];
