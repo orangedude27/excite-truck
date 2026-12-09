@@ -58,11 +58,6 @@ extern const char lbl_8034D1C0[];
 s32 readLatestKey(void) {
     /* Screenshot hotkey check: shift the recent-input history, and when the
        current combo (0x17A/0x17B) follows 0x112, save a numbered "shotNN.tga". */
-#define s_keyHistory    gKeyHistory
-#define lastInputWord   lbl_8055FF5A
-#define previousCombo   lbl_8055FF60
-#define screenshotCount lbl_8055FF64
-#define shotNameFormat  lbl_8034D1C0
     u16 input;
     u32 code;
     u32 combo;
@@ -70,11 +65,11 @@ s32 readLatestKey(void) {
     volatile u16 *history;
     u16 next1, next2, next3;
     pollInput();
-    input = s_keyHistory;
+    input = gKeyHistory;
     code = (u32)input & 0xFFFF0FFF;
-    lastInputWord = input;
+    lbl_8055FF5A = input;
     if (code != 0) {
-        history = &s_keyHistory;
+        history = &gKeyHistory;
         next1 = history[1];
         next2 = history[2];
         next3 = history[3];
@@ -87,19 +82,14 @@ s32 readLatestKey(void) {
     if (combo == 0x17A) goto check;
     if (combo != 0x17B) goto done;
 check:
-    if (previousCombo != 0x112) goto done;
-    sprintf(fileName, shotNameFormat, screenshotCount);
+    if (lbl_8055FF60 != 0x112) goto done;
+    sprintf(fileName, lbl_8034D1C0, lbl_8055FF64);
     fn_802D07E4(fileName, combo == 0x17B);
     combo = 0;
-    screenshotCount++;
+    lbl_8055FF64++;
 done:
-    if (combo != 0) previousCombo = combo;
+    if (combo != 0) lbl_8055FF60 = combo;
     return combo;
-#undef s_keyHistory
-#undef lastInputWord
-#undef previousCombo
-#undef screenshotCount
-#undef shotNameFormat
 }
 void* memset(void*, int, unsigned long);
 /* Poll the screenshot input state, then report whether the current input combo
