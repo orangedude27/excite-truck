@@ -2670,8 +2670,8 @@ void fn_8006AED4(s32 arg0) {
 void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     /* Continuation callback for the 0xFC4C patch-download VSC: send the next chunk
      * of download data, and once it is all sent start the 0xFC4F install-patch VSC
-     * (whose chunks are sent by fn_8006B26C). A null completion aborts and calls
-     * WUDiInstallPatchComplete. */
+      * (whose chunks are sent by WUDiInstallPatchCallback). A null completion aborts
+   * and reinitializes the Bluetooth stack (wudInitSub). */
     #define PatchSentCount   lbl_8055DC39
     #define PatchTotalCount  lbl_8055DC3A
     #define PatchData        lbl_80313600
@@ -2823,15 +2823,15 @@ void wudInitSub(void) {
 extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 void wudRegisterDevice(void) {
-    u8 *const base = lbl_803130C8;
+    u8 *base = lbl_803130C8;
     u8 *control = wudCB;
     u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
     u8 status;
     BOOL interrupt;
     u8 state;
-    volatile u32 sp14;
-    volatile u16 sp10;
     f64 argData;
+    volatile u16 sp10;
+    volatile u32 sp14;
     status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
     DBPrintf_8006CFA8((const char *)(base + 0x5D8), status);
     if (memcmp(info, base + 0x1A0, 0x10) == 0) {
