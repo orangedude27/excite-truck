@@ -743,7 +743,7 @@ s32 fn_80117598(s32 node, s32 tickCount) {
 }
 #pragma opt_propagation reset
 /* Tick-list "finish" callback for the audio stream manager, registered by
- * fn_8011BEC8 at the manager's node (mgr+0x340) alongside the check callback
+ * registerTickListener at the manager's node (mgr+0x340) alongside the check callback
  * fn_80117598. The periodic tick driver (tickWorkManager) calls it once per alarm
  * with the running tick count. Recovers the manager base from the node pointer
  * (mgr = node - 0x340), refills the active output streams via BinkMgr_RefillStreams when
@@ -818,7 +818,7 @@ extern u32 lbl_8055DEDC;
 extern s32 lbl_8055DED4;
 extern void *fn_8011B584(u32, s32, s32);
 extern void *createTickObject(s32);
-extern void fn_8011BEC8(void *, void *, s32, s32);
+extern void registerTickListener(void *, void *, s32, s32);
 s32 *fn_8011770C(void *arg0, s32 arg1) {
     struct BinkObj {
         u8 pad00[0x8];
@@ -1326,7 +1326,7 @@ err_free_alloc:
                         fn_8011C120();
                 }
                 if (lbl_8055DED4 != 0)
-                    fn_8011BEC8((void *)(u32)lbl_8055DED4, allocated->field_340,
+                    registerTickListener((void *)(u32)lbl_8055DED4, allocated->field_340,
                                 (s32)fn_80117598, (s32)fn_801175C4);
             }
         }
@@ -1617,7 +1617,7 @@ typedef struct BinkFile {
     /* +0x00 */ void *hooks[5];
 } BinkFile;
 
-/* A listener on the shared Bink tick: fn_8011BEC8 links it into the tick's
+/* A listener on the shared Bink tick: registerTickListener links it into the tick's
  * list at tick+0x30, fn_8011BF4C unlinks it. */
 typedef struct BinkTickNode {
     /* +0x00 */ struct BinkTickNode *next;
@@ -3867,7 +3867,7 @@ void *createTickObject(s32 arg0) {
 
 /* Register a tick-listener node on a Bink tick object, linking it at the head
  * and storing its check/callback handlers. Runs with interrupts disabled. */
-void fn_8011BEC8(void *tick, void *node, s32 checkFn, s32 tickFn) {
+void registerTickListener(void *tick, void *node, s32 checkFn, s32 tickFn) {
     s32 interruptState = OSDisableInterrupts();
     s32 one = 1;
     s32 old;
