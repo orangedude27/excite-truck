@@ -5228,7 +5228,7 @@ extern u8 lbl_80559048;
 extern void fn_80070B54();
 extern void fn_80082548();
 extern u8 fn_80073B30(void);
-int fn_800709FC(void) {
+int bteInitStackUnbuiltDup2(void) {
     /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
      * interface, start the HCI SU task, wait for the reset flag to clear, run
      * BTA sys init, arm a periodic alarm that switches to the btu message
