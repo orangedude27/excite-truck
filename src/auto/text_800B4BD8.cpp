@@ -12578,7 +12578,7 @@ extern "C" s32 fn_800B7CBC(void) {
 }
 
 extern "C" s32 fn_800B76A8(s32, s32);
-extern "C" s32 lbl_8055DD18;
+extern "C" s32 gVfInitialized;
 extern "C" s32 gVfInitBusy;
 extern "C" s32 gResMgrInitialized;
 extern "C" s32 initVfSystem(s32 arg0) {
@@ -12598,9 +12598,9 @@ extern "C" s32 initVfSystem(s32 arg0) {
             return -1;
         }
     }
-    if (lbl_8055DD18 == 0) {
+    if (gVfInitialized == 0) {
         temp_r3_2 = fn_800B76A8(arg0, 0);
-        lbl_8055DD18 = temp_r3_2 == 0;
+        gVfInitialized = temp_r3_2 == 0;
         if (temp_r3_2 == -1) {
             gVfInitBusy = 0;
             return -1;
