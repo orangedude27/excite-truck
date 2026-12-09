@@ -368,9 +368,9 @@ extern int sTextureTutPass;
 extern int sTextureTutFail;
 extern int sTextureTutTimer;
 extern int sUiArtSet;
-extern unsigned char lbl_8032F588[];
+extern unsigned char sUiNamePool[];
 
-// Names inside the UI string pool at lbl_8032F588, as offsets into it.  The
+// Names inside the UI string pool at sUiNamePool, as offsets into it.  The
 // HUD manager (sUiManager) looks elements up by name; getLocalizedText() looks a
 // message up in the game's message table by its "Group:NAME" key.
 #define UI_RESULTS_ART   0x4C8 // "results_art":  banner graphic
@@ -475,7 +475,7 @@ extern "C" void fn_80160CF4(void) {
     f32 f31;
     void *obj;
     s32 lst;
-    text = (char *)lbl_8032F588;
+    text = (char *)sUiNamePool;
     root = (Root *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     lbl_8055E300 = 0;
     obj = operatorNew(0xC, text + 0x48);
@@ -685,7 +685,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         virtual void *lookup(const char *);
         virtual s32 create(const char *);
     };
-    u8 *text = lbl_8032F588;
+    u8 *text = sUiNamePool;
     f32 spC;
     f32 sp8;
     void *temp_r3;
@@ -834,14 +834,14 @@ extern "C" void setupUiResources(void) {
     s32 *itemCountPtr;
     void *itemPtr;
 
-    sUiManager = createSaveObject(lbl_8032F588 + 0x11C);
-    sValueScreen = (int)createSaveObject(lbl_8032F588 + 0x12C);
-    sTextureBarTop = (int)RegisterTextureByName(lbl_8032F588 + 0x138, 0);
-    sTextureBarBot = (int)RegisterTextureByName(lbl_8032F588 + 0x148, 0);
-    sTextureTutPass = (int)RegisterTextureByName(lbl_8032F588 + 0x158, 0);
-    sTextureTutFail = (int)RegisterTextureByName(lbl_8032F588 + 0x168, 0);
-    sTextureTutTimer = (int)RegisterTextureByName(lbl_8032F588 + 0x178, 0);
-    sUiArtSet = (int)ArtSetGet(lbl_8032F588 + 0x188);
+    sUiManager = createSaveObject(sUiNamePool + 0x11C);
+    sValueScreen = (int)createSaveObject(sUiNamePool + 0x12C);
+    sTextureBarTop = (int)RegisterTextureByName(sUiNamePool + 0x138, 0);
+    sTextureBarBot = (int)RegisterTextureByName(sUiNamePool + 0x148, 0);
+    sTextureTutPass = (int)RegisterTextureByName(sUiNamePool + 0x158, 0);
+    sTextureTutFail = (int)RegisterTextureByName(sUiNamePool + 0x168, 0);
+    sTextureTutTimer = (int)RegisterTextureByName(sUiNamePool + 0x178, 0);
+    sUiArtSet = (int)ArtSetGet(sUiNamePool + 0x188);
 
     itemCountPtr = (s32 *)(sItemRegistry + 4);
     itemIndex = 0;
@@ -2170,7 +2170,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
         virtual void *getText(const char *); // vtable slot 0xC: named text element
         virtual void *getBar(const char *);  // vtable slot 0x10: named bar element
     };
-    char *namePool = (char *)lbl_8032F588; // pool of UI element / message names
+    char *namePool = (char *)sUiNamePool; // pool of UI element / message names
     f32 screenX, screenY;
     void *artBar;
     void *bodyTextElem;
@@ -2557,7 +2557,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         virtual void *getText(const char *); // vtable slot 0xC: named text element
         virtual void *getBar(const char *);  // vtable slot 0x10: named bar element
     };
-    char *uiNames = (char *)lbl_8032F588; // table of UI element names
+    char *uiNames = (char *)sUiNamePool; // table of UI element names
     s32 msgId;
     f32 screenX, screenY;
     u8 *textElem;
@@ -2628,8 +2628,8 @@ extern s32 fn_802C6FC0(const char *, s32, s32);
 extern "C" void fn_80163F7C(void *arg0)
 {
   u8 *self = (u8 *) arg0;
-  register const char *name = (const char *) (lbl_8032F588 + 0x588);
-  register u8 *base = lbl_8032F588;
+  register const char *name = (const char *) (sUiNamePool + 0x588);
+  register u8 *base = sUiNamePool;
   s32 result = fn_802C6FC0(name, 0, 0);
   s32 keyResult;
   u8 *obj;
@@ -3360,7 +3360,7 @@ void fn_80164F50(void *arg0) {
     extern void fn_80276CB0(void *, s32);
     extern void fn_801DF380(void *, s32, void (*)(void), s32);
     extern u8 lbl_8055E2DC;
-    extern u8 lbl_8032F588[];
+    extern u8 sUiNamePool[];
     extern u8 sItemRegistry[];
     extern f32 lbl_80561848;
     u8 *menu = (u8 *)arg0;
@@ -3369,7 +3369,7 @@ void fn_80164F50(void *arg0) {
     s32 unlocked;
     s32 popupMessage;
     s32 popupArg;
-    u8 *uiStrings = lbl_8032F588;
+    u8 *uiStrings = sUiNamePool;
     f32 upper;
     f32 lower;
     f32 floorValue;
@@ -3503,7 +3503,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  struct SelIcon {s32 unk0; Pos pos; s32 unk10; f32 scaleX; f32 scaleY; u32 color;};
 #define FX(r)(*(f32*)&(r).pos.x)
 #define FY(r)(*(f32*)&(r).pos.y)
- char *uiNames=(char*)lbl_8032F588; ContestRec *contest; void *baseIcon,*altIcon,*selectionSprite,*markerSprite; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char levelName[10]; f32 pulse; u8 pulseAlpha;
+ char *uiNames=(char*)sUiNamePool; ContestRec *contest; void *baseIcon,*altIcon,*selectionSprite,*markerSprite; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char levelName[10]; f32 pulse; u8 pulseAlpha;
  if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(headText,bodyText);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
