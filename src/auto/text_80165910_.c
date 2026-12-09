@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int lbl_8055E2D0;
 extern int lbl_8055E2D8;
-extern int lbl_8042FDEC[];
+extern int sItemRegistry[];
 extern int lbl_8042FDE0[];
 extern void fn_80165970(void);
 #pragma push
@@ -14,10 +14,10 @@ void fn_80165910(void) {
     /* Initialize a global object (setting its storage pointer, capacity, and count) and register its destructor. */
     fn_8000D838(&lbl_8055E2D0);
     lbl_8055E2D8 = 0x7F000000;
-    *(void **)&lbl_8042FDEC = (char *)&lbl_8042FDEC + 12;
-    *(int *)((char *)&lbl_8042FDEC + 8) = 0x10;
-    *(int *)((char *)&lbl_8042FDEC + 4) = 0;
-    __register_global_object(&lbl_8042FDEC, &fn_80165970, &lbl_8042FDE0);
+    *(void **)&sItemRegistry = (char *)&sItemRegistry + 12;
+    *(int *)((char *)&sItemRegistry + 8) = 0x10;
+    *(int *)((char *)&sItemRegistry + 4) = 0;
+    __register_global_object(&sItemRegistry, &fn_80165970, &lbl_8042FDE0);
 }
 #pragma pop
 

@@ -199,7 +199,7 @@ extern int fn_80161BB8(void);
 extern unsigned char lbl_8032FCB0[];
 extern int lbl_804348E8[];
 extern float lbl_80561848;
-extern unsigned char lbl_8042FDEC[0x10];
+extern unsigned char sItemRegistry[0x10];
 extern int lbl_8055E304;
 extern s32 lbl_8055A0E0;
 extern s32 lbl_8055A0E8;
@@ -482,9 +482,9 @@ extern "C" void fn_80160CF4(void) {
     if (obj != 0) *(s32 *)obj = (s32)lbl_8032F790;
     idx = 0;
     {
-        s32 *arr = *(s32 **)lbl_8042FDEC;
-        lst = *(s32 *)(lbl_8042FDEC + 4);
-        *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
+        s32 *arr = *(s32 **)sItemRegistry;
+        lst = *(s32 *)(sItemRegistry + 4);
+        *(s32 *)(sItemRegistry + 4) = lst + 1;
         arr[lst] = (s32)obj;
     }
     n = root->node->child(idx++);
@@ -551,9 +551,9 @@ extern "C" void fn_80160CF4(void) {
                 *(f32 *)(o + 0x5B8) = n->attrF(text + 0x88, lbl_80561840);
                 fn_80158558((Base2 *)(Derived *)o);
             }
-            lst = *(s32 *)(lbl_8042FDEC + 4);
-            *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
-            *(s32 *)(*(s32 *)lbl_8042FDEC + lst * 4) = (s32)o;
+            lst = *(s32 *)(sItemRegistry + 4);
+            *(s32 *)(sItemRegistry + 4) = lst + 1;
+            *(s32 *)(*(s32 *)sItemRegistry + lst * 4) = (s32)o;
         } else if (stricmp(kind, text + 0x98) == 0) {
             o2 = (char *)operatorNew(0x578, text + 0xA4);
             if (o2 != 0) {
@@ -595,9 +595,9 @@ extern "C" void fn_80160CF4(void) {
                     if (stricmp(c->name(), (const char *)&lbl_8055A0CC) == 0) *(s32 *)(o2 + 0x570) = c->attrInt(text + 0xB8);
                 }
             }
-            lst = *(s32 *)(lbl_8042FDEC + 4);
-            *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
-            *(s32 *)(*(s32 *)lbl_8042FDEC + lst * 4) = (s32)o2;
+            lst = *(s32 *)(sItemRegistry + 4);
+            *(s32 *)(sItemRegistry + 4) = lst + 1;
+            *(s32 *)(*(s32 *)sItemRegistry + lst * 4) = (s32)o2;
 #pragma dont_inline on
         }
     }
@@ -742,7 +742,7 @@ void fn_80161618(void) {
     /* Initialize runtime state: read a base value via getCurrentIdentSlot and register
        it (value+0xC) with LoadIntOptionValue using lbl_8055A0B0/lbl_8055A0B8, clear
        flags, run fn_80160CF4, cache the first item/id from the list at
-       lbl_8042FDEC (or clear if count <= 1), then iterate all list items and
+       sItemRegistry (or clear if count <= 1), then iterate all list items and
        invoke virtual slot1() on each. */
     s32 offset;
     s32 i;
@@ -755,17 +755,17 @@ void fn_80161618(void) {
     lbl_8055A0B4 = lbl_8055A0B8;
     lbl_8055E2DD = 0;
     fn_80160CF4();
-    if (*(s32 *)(lbl_8042FDEC + 4) > 1) {
+    if (*(s32 *)(sItemRegistry + 4) > 1) {
         lbl_8055E304 = 0;
-        lbl_8055E300 = **(s32 **)lbl_8042FDEC;
+        lbl_8055E300 = **(s32 **)sItemRegistry;
     } else {
         lbl_8055E300 = 0;
         lbl_8055E304 = -1;
     }
     i = 0;
     offset = 0;
-    while (i < *(s32 *)(lbl_8042FDEC + 4)) {
-        item = *(void **)(*(s32 *)lbl_8042FDEC + offset);
+    while (i < *(s32 *)(sItemRegistry + 4)) {
+        item = *(void **)(*(s32 *)sItemRegistry + offset);
 #pragma cplusplus on
         struct Interface {
             virtual void slot0();
@@ -791,16 +791,16 @@ void fn_801616FC(void) {
     void *item;
 
     setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, lbl_8055A0B8);
-    itemCount = (s32 *)((u8 *)lbl_8042FDEC + 4);
+    itemCount = (s32 *)((u8 *)sItemRegistry + 4);
     index = 0;
     itemOffset = 0;
     goto test_loop;
 loop:
-    item = *(void **)((u8 *)*(void **)lbl_8042FDEC + itemOffset);
+    item = *(void **)((u8 *)*(void **)sItemRegistry + itemOffset);
 #pragma cplusplus on
     ((Dummy_801616FC_A *)item)->invoke();
 #pragma cplusplus off
-    item = *(void **)((u8 *)*(void **)lbl_8042FDEC + itemOffset);
+    item = *(void **)((u8 *)*(void **)sItemRegistry + itemOffset);
     if (item != 0) {
 #pragma cplusplus on
         ((Dummy_801616FC_B *)item)->reset(1);
@@ -843,11 +843,11 @@ extern "C" void setupUiResources(void) {
     sTextureTutTimer = (int)RegisterTextureByName(lbl_8032F588 + 0x178, 0);
     sUiArtSet = (int)ArtSetGet(lbl_8032F588 + 0x188);
 
-    itemCountPtr = (s32 *)(lbl_8042FDEC + 4);
+    itemCountPtr = (s32 *)(sItemRegistry + 4);
     itemIndex = 0;
     itemOffset = 0;
     while (itemIndex < *itemCountPtr) {
-        itemPtr = *(void **)(*(s32 *)lbl_8042FDEC + itemOffset);
+        itemPtr = *(void **)(*(s32 *)sItemRegistry + itemOffset);
         ((Item *)itemPtr)->setup();
         itemOffset += 4;
         itemIndex++;
@@ -859,7 +859,7 @@ extern "C" void setupUiResources(void) {
 extern "C" void teardownUiResources(void) {
     /* Teardown counterpart to setupUiResources: release global resource handles,
      * destroy the two UI screen objects, then call teardown() on each item in
-     * the global item list (lbl_8042FDEC: items pointer at +0, count at +4). */
+     * the global item list (sItemRegistry: items pointer at +0, count at +4). */
     class UIScreen {
     public:
         virtual void destroy(s32 shouldFree);
@@ -891,11 +891,11 @@ extern "C" void teardownUiResources(void) {
         ((UIScreen *)sValueScreen)->destroy(1);
     }
 
-    itemCountPtr = (s32 *)(lbl_8042FDEC + 4);
+    itemCountPtr = (s32 *)(sItemRegistry + 4);
     itemIndex = 0;
     itemOffset = 0;
     while (itemIndex < *itemCountPtr) {
-        itemPtr = *(void **)(*(s32 *)lbl_8042FDEC + itemOffset);
+        itemPtr = *(void **)(*(s32 *)sItemRegistry + itemOffset);
         ((ManagedItem *)itemPtr)->teardown();
         itemOffset += 4;
         itemIndex++;
@@ -910,8 +910,8 @@ extern s32 lbl_8055A0B8;
 extern "C" void fn_801619A8(void) {
     // Select entry by index from the global list, call its virtual update (vfunc6), then clear active flag.
     #define SELECTED_INDEX lbl_8055E304
-    #define ENTRY_LIST_PTR *((char **)lbl_8042FDEC)
-    #define ENTRY_LIST_COUNT *(s32 *)(lbl_8042FDEC + 4)
+    #define ENTRY_LIST_PTR *((char **)sItemRegistry)
+    #define ENTRY_LIST_COUNT *(s32 *)(sItemRegistry + 4)
     #define CURRENT_ENTRY lbl_8055E300
     #define ACTIVE_FLAG lbl_8055E2DD
 
@@ -976,7 +976,7 @@ extern "C" void fn_80161A38(s32 action, s32 index, s32 value) {
 #pragma cplusplus on
 /* Draw the screen the challenge sub-task manager is showing.  Its current
  * sub-task (lbl_8055E300: the level-select menu at index 0 of the list at
- * lbl_8042FDEC, or one of the "StuntChallenge" tutorial screens made from that
+ * sItemRegistry, or one of the "StuntChallenge" tutorial screens made from that
  * configuration's "challenge" nodes) says with slot 0x24 whether its challenge
  * is over and its "finish_delay" has run out; the manager then draws the
  * results view (slot 0x48) instead of the running one (slot 0x44).  What the
@@ -1606,7 +1606,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
                 lbl_8055A0B8=old+1;
             } else lbl_8055E2DC=0;
             lbl_8055E304=0;
-            if (*(s32 *)(lbl_8042FDEC+4)>0) fn_80176734();
+            if (*(s32 *)(sItemRegistry+4)>0) fn_80176734();
         }
     }
 }
@@ -2030,7 +2030,7 @@ done:
                 lbl_8055A0B8 = stepCount + 1;
             } else lbl_8055E2DC = 0;
             lbl_8055E304 = 0;
-            if (*(s32 *)(lbl_8042FDEC + 4) > 0) fn_80176734();
+            if (*(s32 *)(sItemRegistry + 4) > 0) fn_80176734();
         }
     }
     if (allCheckpointsPassed == 0 && *(s32 *)(mgr + 0x94) >= *(s32 *)(mgr + 0x80)) {
@@ -2492,7 +2492,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
                 lbl_8055A0B8=prevStep+1;
             } else lbl_8055E2DC=0;
             lbl_8055E304=0;
-            if (*(s32 *)(lbl_8042FDEC+4)>0) fn_80176734();
+            if (*(s32 *)(sItemRegistry+4)>0) fn_80176734();
         }
     }
 }
@@ -3263,7 +3263,7 @@ extern s32 lbl_8055E4D0;
 /* The challenge sub-task list (data pointer, count, capacity and an inline
  * array of pointers -- see fn_80161618), and the entry the player picked, which
  * the manager makes its current sub-task (lbl_8055E300). */
-#define subtask_list lbl_8042FDEC
+#define subtask_list sItemRegistry
 #define selected_subtask_index lbl_8055E304
 
 /* The challenge level-select menu sub-task (vtable lbl_8032F790): the fields
@@ -3361,7 +3361,7 @@ void fn_80164F50(void *arg0) {
     extern void fn_801DF380(void *, s32, void (*)(void), s32);
     extern u8 lbl_8055E2DC;
     extern u8 lbl_8032F588[];
-    extern u8 lbl_8042FDEC[];
+    extern u8 sItemRegistry[];
     extern f32 lbl_80561848;
     u8 *menu = (u8 *)arg0;
     f32 out[2];
@@ -3434,9 +3434,9 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
                 previousIndex = *(s32 *)((u8 *)menu + 8) - 1;
                 *(s32 *)((u8 *)menu + 8) = previousIndex;
                 if (previousIndex < 1) {
-                    *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&lbl_8042FDEC + 4);
+                    *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&sItemRegistry + 4);
                 } else {
-                    register u8 *menuLimits = (u8 *)&lbl_8042FDEC;
+                    register u8 *menuLimits = (u8 *)&sItemRegistry;
                     if (previousIndex > *(s32 *)(menuLimits + 4))
                         *(s32 *)((u8 *)menu + 8) = 1;
                     else if ((previousIndex > fn_80160CE4()) && (previousIndex < *(s32 *)(menuLimits + 4)))
@@ -3447,9 +3447,9 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
             case 0x128:
                 nextIndex = *(s32 *)((u8 *)menu + 8) + 1;
                 *(s32 *)((u8 *)menu + 8) = nextIndex;
-                if (nextIndex < 1) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&lbl_8042FDEC + 4);
-                else if (nextIndex > *(s32 *)((u8 *)&lbl_8042FDEC + 4)) *(s32 *)((u8 *)menu + 8) = 1;
-                else if ((nextIndex > fn_80160CE4()) && (nextIndex < *(s32 *)((u8 *)&lbl_8042FDEC + 4))) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&lbl_8042FDEC + 4);
+                if (nextIndex < 1) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&sItemRegistry + 4);
+                else if (nextIndex > *(s32 *)((u8 *)&sItemRegistry + 4)) *(s32 *)((u8 *)menu + 8) = 1;
+                else if ((nextIndex > fn_80160CE4()) && (nextIndex < *(s32 *)((u8 *)&sItemRegistry + 4))) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&sItemRegistry + 4);
                 updateUiAnimationClock(1);
                 return 1;
             case 0x58: *(u8 *)((u8 *)menu + 4) = 1; return 1;
@@ -3457,7 +3457,7 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
             }
         } else {
             switch (button) {
-            case 0x58: *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&lbl_8042FDEC + 4); *(u8 *)((u8 *)menu + 4) = 1; return 1;
+            case 0x58: *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&sItemRegistry + 4); *(u8 *)((u8 *)menu + 4) = 1; return 1;
             case 0x53: *(u8 *)((u8 *)menu + 6) = 0; return 1;
             }
         }
@@ -3611,7 +3611,7 @@ extern "C" int fn_80165894(s32 unused0, s32 unused1, float *outValue, s32 index)
     /* If the slot at index is active, writes a default value and dispatches to
      * a cached object's virtual method (slot 12). Always returns 0. */
 #define cacheSlotActive lbl_804348E8
-#define cacheTableBase lbl_8042FDEC
+#define cacheTableBase sItemRegistry
 #define cacheObjectIndex lbl_8055E304
 #define cacheDefaultValue lbl_80561848
     struct CacheObject {
