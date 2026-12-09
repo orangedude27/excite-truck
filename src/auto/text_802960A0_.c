@@ -146,7 +146,7 @@ extern int lbl_802FA9D0[];
 __declspec(section ".sdata") extern char lbl_8055C9E4[];
 extern "C" char *strstr(const char *, const char *);
 #pragma cplusplus on
-/* Return a node's "blend" attribute as a mask of channels (uv=1,color=2,tex=4,pos=8) found in its text, or defaultFlags when the attribute is absent. */ extern "C" int fn_802963F0(void *node, int defaultFlags) {
+/* Return a node's "blend" attribute as a mask of channels (uv=1,color=2,tex=4,pos=8) found in its text, or defaultFlags when the attribute is absent. */ extern "C" int getBlendChannelFlags(void *node, int defaultFlags) {
     class Node {
     public:
         virtual void f0();
@@ -185,7 +185,7 @@ extern "C" char *strstr(const char *, const char *);
 #pragma scheduling on
 
 extern "C" int fn_80296344(void *, void *, int);
-extern "C" int fn_802963F0(void *, int);
+extern "C" int getBlendChannelFlags(void *, int);
 extern "C" int fn_802CAC28(void *, int);
 extern "C" int RegisterTextureByName(void *, int);
 __declspec(section ".sdata") extern char lbl_8055C9D4[];
@@ -267,7 +267,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     dst[8] = result.x;
     dst[9] = result.y;
     dst[10] = result.z;
-    *(int *)((char *)arg0 + 0x2C) = fn_802963F0(node, *(int *)((char *)arg2 + 0x2C));
+    *(int *)((char *)arg0 + 0x2C) = getBlendChannelFlags(node, *(int *)((char *)arg2 + 0x2C));
     return 1;
 }
 
