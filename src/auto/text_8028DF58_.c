@@ -799,129 +799,94 @@ int fn_8028F0C0(int *lists, int index, int excludeTexId) {
 }
 #pragma pop
 
+#pragma push
+#pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_8028F114(register int *arg0, register int arg1, register int arg2)
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" void fn_8028F114(int *arg0, int arg1, int arg2)
 {
-  register int n3 = 0;
-  register int n1 = 0;
-  register int n2 = 0;
-  void *tmp[64];
-  memset(tmp, 0, 0x100);
-  if (arg1 != (-2))
-  {
-    int *src = arg0;
-    void **dst = tmp;
-    int i = 0;
-    goto first_test;
-    first_loop:
-    {
-      void *item = *((void **) src);
-      if ((*((int *) (((char *) item) + 0xA4))) == arg1)
-      {
-        *(dst++) = item;
-        n1++;
-      }
-    }
+    int n1 = 0;
+    int n3 = 0;
+    int n2 = 0;
+    EfEmitter *tmp[64];
+    EfEmitter **dst;
+    EfEmitter *item;
+    int i;
 
-    src++;
-    i++;
-    first_test:
-    if (i < (*((int *) (((char *) arg0) + 0x100))))
-    {
-      goto first_loop;
-    }
+    memset(tmp, 0, sizeof(tmp));
 
-  }
-  if (arg2 != (-2))
-  {
-    int *src = arg0;
-    int i = 0;
-    goto second_test;
-    second_loop:
-    {
-      void *item = *((void **) src);
-      if ((*((int *) (((char *) item) + 0xA4))) == arg2)
-      {
-        tmp[((*((int *) (((char *) arg0) + 0x100))) - n2) - 1] = item;
-        n2++;
-      }
-      if (1)
-      {
-      }
-    }
-
-    src++;
-    i++;
-    second_test:
-    if (i < (*((int *) (((char *) arg0) + 0x100))))
-    {
-      goto second_loop;
-    }
-
-  }
-  {
-    int *src = arg0;
-    int i = 0;
-    goto outer_test;
-    outer_loop:
-    {
-      void *item = *((void **) src);
-      int id = (0, *((int *) (((char *) item) + 0xA4)));
-      if ((id != arg1) && (id != arg2))
-      {
-        int *search = (int *) (tmp + n1);
-        int equal = 0;
-        int j = 0;
-        while ((!equal) && (j < n3))
-        {
-          void *q = *((void **) search);
-          search++;
-          j++;
-          equal = id == (*((int *) (((char *) q) + 0xA4)));
-        }
-
-        if (!equal)
-        {
-          tmp[n1 + n3] = item;
-          n3++;
-          {
-            int k = i + 1;
-            void **dst = (tmp + n1) + n3;
-            int *siblings = arg0 + k;
-            goto sibling_test;
-            sibling_loop:
-            if ((*((int *) (((char *) (*((void **) siblings))) + 0xA4))) == id)
-            {
-              *(dst++) = *((void **) siblings);
-              n3++;
+    if (arg1 != EF_NO_TEXTURE) {
+        dst = tmp;
+        for (i = 0; i < ((EfList *)arg0)->count; i++) {
+            item = (EfEmitter *)((EfList *)arg0)->item[i];
+            if (item->texHandle == arg1) {
+                *dst++ = item;
+                n1++;
             }
-
-            siblings++;
-            k++;
-            sibling_test:
-            if (k < (*((int *) (((char *) arg0) + 0x100))))
-            {
-              goto sibling_loop;
-            }
-
-          }
         }
-      }
     }
 
-    src++;
-    i++;
-    outer_test:
-    if (i < (*((int *) (((char *) arg0) + 0x100))))
+    if (arg2 != EF_NO_TEXTURE) {
+        for (i = 0; i < ((EfList *)arg0)->count; i++) {
+            int id2 = ((EfEmitter *)((EfList *)arg0)->item[i])->texHandle;
+            if (id2 == arg2) {
+                tmp[((EfList *)arg0)->count - n2 - 1] = (EfEmitter *)((EfList *)arg0)->item[i];
+                n2++;
+            }
+        }
+    }
+
     {
-      goto outer_loop;
+        EfEmitter *q;
+        int j;
+        int id;
+        EfEmitter **src;
+        EfEmitter **base;
+        EfEmitter **search;
+        EfEmitter *item3;
+        int i3;
+
+        base = tmp + n1;
+        src = (EfEmitter **)arg0;
+        for (i3 = 0; i3 < ((EfList *)arg0)->count; src++, i3++) {
+            item3 = *src;
+            id = item3->texHandle;
+            if (id != arg1 && id != arg2) {
+                bool equal = false;
+                search = base;
+                j = 0;
+                while (!equal && j < n3) {
+                    q = *search++;
+                    j++;
+                    equal = (id == q->texHandle);
+                }
+                if (!equal) {
+                    EfEmitter **siblings;
+                    EfEmitter **dst3;
+                    EfEmitter *sib;
+                    int k;
+                    base[n3] = item3;
+                    n3++;
+                    k = i3 + 1;
+                    siblings = (EfEmitter **)arg0 + k;
+                    dst3 = base + n3;
+                    for (; k < ((EfList *)arg0)->count; siblings++, k++) {
+                        sib = *siblings;
+                        if (sib->texHandle == id) {
+                            *dst3++ = sib;
+                            n3++;
+                        }
+                    }
+                }
+            }
+        }
     }
 
-  }
-  memcpy(arg0, tmp, (*((int *) (((char *) arg0) + 0x100))) * 4);
+    memcpy(arg0, tmp, ((EfList *)arg0)->count * 4);
 }
-#pragma unroll off
+#pragma cplusplus reset
+#pragma pop
 void fn_8028F2EC(int *arg0)
 {
   int result;
