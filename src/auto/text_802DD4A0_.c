@@ -89,7 +89,7 @@ void fn_802DD5F4(void) {
 
 extern float lbl_80565088, lbl_8056508C, lbl_80565090, lbl_80565094;
 /* Initialize per-region split-screen UV/bounds entries for the given region count and clear the cached texture dirty flag. */
-void fn_802DD63C(int numRegions) {
+void initSplitScreenRegions(int numRegions) {
     float two;
     float one;
     float zero;
