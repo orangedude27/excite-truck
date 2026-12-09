@@ -2258,33 +2258,33 @@ extern "C" void *destroyRaceEntry(void *object, s32 shouldFree) {
 
 #pragma cplusplus on
 extern "C" void *destroyGrowcoinArray(void *object, s32 shouldFree) {
-    class VObj {
+    class GrowcoinSubobject {
     public:
-        virtual void d0(s32);
+        virtual void destroy(s32);
     };
     /* Destroys owned subobjects at offsets 0x8, 0x10, 0x14, 0x18, then frees the
        object itself when shouldFree > 0. */
-    VObj *child;
+    GrowcoinSubobject *subobject;
     if (object != NULL) {
-        child = *(VObj **)((char *)object + 8);
-        if (child != NULL) {
-            destroyEntrySetHolder((void **)child, 1);
-            *(VObj **)((char *)object + 8) = NULL;
+        subobject = *(GrowcoinSubobject **)((char *)object + 8);
+        if (subobject != NULL) {
+            destroyEntrySetHolder((void **)subobject, 1);
+            *(GrowcoinSubobject **)((char *)object + 8) = NULL;
         }
-        child = *(VObj **)((char *)object + 0x10);
-        if (child != NULL) {
-            if (child != NULL) child->d0(1);
-            *(VObj **)((char *)object + 0x10) = NULL;
+        subobject = *(GrowcoinSubobject **)((char *)object + 0x10);
+        if (subobject != NULL) {
+            if (subobject != NULL) subobject->destroy(1);
+            *(GrowcoinSubobject **)((char *)object + 0x10) = NULL;
         }
-        child = *(VObj **)((char *)object + 0x14);
-        if (child != NULL) {
-            if (child != NULL) child->d0(1);
-            *(VObj **)((char *)object + 0x14) = NULL;
+        subobject = *(GrowcoinSubobject **)((char *)object + 0x14);
+        if (subobject != NULL) {
+            if (subobject != NULL) subobject->destroy(1);
+            *(GrowcoinSubobject **)((char *)object + 0x14) = NULL;
         }
-        child = *(VObj **)((char *)object + 0x18);
-        if (child != NULL) {
-            if (child != NULL) child->d0(1);
-            *(VObj **)((char *)object + 0x18) = NULL;
+        subobject = *(GrowcoinSubobject **)((char *)object + 0x18);
+        if (subobject != NULL) {
+            if (subobject != NULL) subobject->destroy(1);
+            *(GrowcoinSubobject **)((char *)object + 0x18) = NULL;
         }
         if (shouldFree > 0) fn_80128668(object);
     }
