@@ -648,8 +648,8 @@ int fn_802BD210(void *arg0)
 {
   extern void *getResourceData(void *, unsigned int, unsigned int *, int, int, unsigned char *);
   extern void *operatorNew(int, int);
-  extern void fn_802BD414(int, volatile int *);
-  extern void fn_802BD478(int, volatile int *);
+  extern void *fn_802BD414(int, volatile int *);
+  extern void *fn_802BD478(int, volatile int *);
   extern void fn_802BD4DC(void *, int);
   extern void PumpSystemTasks(void);
   register char *strings = (char *) (&lbl_8034AB38);
@@ -754,31 +754,21 @@ int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
 #pragma push
 #pragma scheduling 603
-void fn_802BD414(int arg0, volatile int *arg1)
+void *fn_802BD414(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
   {
-    int second;
     int first = arg1[0];
-    if (arg1)
-    {
-      result[0] = arg1[1];
-      result[2] = first;
-      result[1] = 0;
-      result[1] = result[1] + arg1[0];
-    }
-    else
-    {
-      result[0] = arg1[1];
-      result[2] = first;
-      result[1] = 0;
-      result[1] = result[1] + arg1[0];
-    }
+    result[0] = arg1[1];
+    result[2] = first;
+    result[1] = 0;
+    result[1] = result[1] + arg1[0];
   }
+  return (void *) result;
 }
 #pragma pop
-void fn_802BD478(int arg0, volatile int *arg1)
+void *fn_802BD478(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
@@ -791,6 +781,7 @@ void fn_802BD478(int arg0, volatile int *arg1)
     result[1] = result[1] + arg1[0];
     (void)0;
   }
+  return (void *) result;
 }
 #pragma pop
 void fn_802BD4DC(void *data, int dataBase) {
