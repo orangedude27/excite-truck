@@ -23,7 +23,7 @@ extern s32 lbl_8055DF84;
 extern s32 lbl_8055DF98;
 extern char lbl_8041E140[];
 extern s32 lbl_8041E140_s32[];
-extern char lbl_8032A000[];
+extern char gMemDebugStrings[];
 extern char lbl_8032A068[];
 extern char lbl_8032A074[];
 extern char lbl_8041E160[];
@@ -513,7 +513,7 @@ void fn_801286A0(void *block, s32 size) {
 /* Initializes a memory-region descriptor; when a base address is provided logs its range, otherwise aborts if a nonzero size was requested. */
 void fn_80128714(void *arg0, s32 arg1, s32 arg2) {
     s32 *region = (s32 *)arg0;
-    char *strings = lbl_8032A000; /* MemAlloc string table */
+    char *strings = gMemDebugStrings; /* MemAlloc string table */
     s32 zero = 0;
     region[2] = arg2;
     region[1] = zero;
@@ -566,12 +566,12 @@ extern "C" void MemDumpRing(void *arg0) {
     struct S *heap = (struct S *)arg0;
 
     /* Print ring-buffer usage stats and abort if an allocation error was recorded. */
-    Abend_Log(lbl_8032A000 + 0x140, (void *)(heap->startOffset / 1024), (void *)heap->capacity, (void *)(heap->capacity >> 10));
-    Abend_Log(lbl_8032A000 + 0x178, (void *)heap->highWaterMark, (void *)(heap->highWaterMark >> 10), (void *)((heap->capacity - heap->highWaterMark) >> 10));
-    ((void (*)(void *, ...))Abend_Log)(lbl_8032A000 + 0x1AC, (void *)((heap->endOffset - heap->startOffset) / 1024));
+    Abend_Log(gMemDebugStrings + 0x140, (void *)(heap->startOffset / 1024), (void *)heap->capacity, (void *)(heap->capacity >> 10));
+    Abend_Log(gMemDebugStrings + 0x178, (void *)heap->highWaterMark, (void *)(heap->highWaterMark >> 10), (void *)((heap->capacity - heap->highWaterMark) >> 10));
+    ((void (*)(void *, ...))Abend_Log)(gMemDebugStrings + 0x1AC, (void *)((heap->endOffset - heap->startOffset) / 1024));
     if (heap->errorCode != 0) {
         ((Obj *)arg0)->m14(1);
-        ((s32 (*)(void *, ...))Abend_Panic)(lbl_8032A000 + 0x1C8, (void *)heap->errorCode);
+        ((s32 (*)(void *, ...))Abend_Panic)(gMemDebugStrings + 0x1C8, (void *)heap->errorCode);
     }
     heap->currentUsed = 0;
 }
@@ -678,7 +678,7 @@ void freeRingHeapBlock(void *heap, u8 *blockData, s32 allocSource, s32 unused) {
     u32 signature;
     u8 *freeEntry;
     header = blockData - 0x40;
-    panicMsgs = lbl_8032A000;
+    panicMsgs = gMemDebugStrings;
     signature = *(u32 *)header;
     if (signature != STKA_SIGNATURE)
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x228, header);
@@ -727,7 +727,7 @@ extern char lbl_80559970, lbl_80559974;
 #pragma push
 #pragma use_lmw_stmw off
 void fn_80128C5C(void *arg0, int arg1, int arg2) {
-    register char *text = lbl_8032A000;
+    register char *text = gMemDebugStrings;
     register int used;
     register int count;
     register int offset;
