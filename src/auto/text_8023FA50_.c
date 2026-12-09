@@ -10,7 +10,7 @@ __declspec(section ".sdata") extern char lbl_8055BD40[];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055BAB8[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
-__declspec(section ".sdata") extern char lbl_8055BD3C[];
+__declspec(section ".sdata") extern char sBlankName[];
 extern void gameStrcat(void *);
 extern void *operatorNew(int, void *);
 extern void *fn_802439E8(void *, char *, int);
@@ -97,7 +97,7 @@ int fn_8023FAD4(char *arg0, int arg1) {
     menu.entries[1].flags = 4;
     menu.entries[1].label = &lbl_8055BD40;
     menu.entries[1].type = 3;
-    menu.entries[1].value = &lbl_8055BD3C;
+    menu.entries[1].value = &sBlankName;
     menu.entries[0].flags = 0;
     menu.entries[0].id = 0;
     menu.entries[1].id = 0;
@@ -144,12 +144,12 @@ extern int fn_8023FAD4(char *, int);
 extern char *strcpy(char *, const char *);
 extern char *strstr(const char *, const char *);
 extern int strcmp(const char *, const char *);
-__declspec(section ".sdata") extern char lbl_8055BD3C[];
+__declspec(section ".sdata") extern char sBlankName[];
 __declspec(section ".sdata") extern char lbl_8055BD48[];
 __declspec(section ".sdata") extern char lbl_8055BD50[];
 __declspec(section ".sdata") extern char lbl_8055BD58[];
 /* Sanitize a player/driver name for the given slot: copy the current name
- * (fn_8000DC70), replace it with an empty string (lbl_8055BD3C) if it contains
+ * (fn_8000DC70), replace it with an empty string (sBlankName) if it contains
  * "Player-", "Guest", or "Driver-" (lbl_8055BD48/50/58), then if validation
  * (fn_8023FAD4, 0x13) passes and the name changed to a non-empty value, apply it
  * back with fn_8000DC28. */
@@ -160,11 +160,11 @@ void fn_8023FCFC(int slot) {
     if (strstr(path, lbl_8055BD48) != 0 ||
         strstr(path, lbl_8055BD50) != 0 ||
         strstr(path, lbl_8055BD58) != 0) {
-        strcpy(path, lbl_8055BD3C);
+        strcpy(path, sBlankName);
     }
     if (fn_8023FAD4(path, 0x13) != 0 &&
         strcmp(fn_8000DC70(slot), path) != 0 &&
-        strcmp(path, lbl_8055BD3C) != 0) {
+        strcmp(path, sBlankName) != 0) {
         fn_8000DC28(path, slot);
     }
 }
