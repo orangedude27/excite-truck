@@ -2355,7 +2355,7 @@ ret1:
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 fn_8019E2D0(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0, f32 f1, f32 f2)
+extern "C" s32 intersectRayOBB(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0, f32 f1, f32 f2)
 {
   Vec origin;
   Vec direction;
@@ -4498,7 +4498,7 @@ extern "C" void fn_801A1DD4(void* context, void* shape) {
 }
 
 extern "C" void applyBoxInfluence(void*, void*, s32, s32);
-extern "C" s32 fn_8019E2D0(s32, s32, s32, void*, f32, f32, f32);
+extern "C" s32 intersectRayOBB(s32, s32, s32, void*, f32, f32, f32);
 #pragma paired off
 #pragma paired_single off
 extern "C" s32 intersectRayBox(void *object, s32 rayOrigin, s32 rayDirection, s32 hitDistance, void *outNormal) {
@@ -4507,7 +4507,7 @@ extern "C" s32 intersectRayBox(void *object, s32 rayOrigin, s32 rayDirection, s3
     register f32 extentY = *(f32 *)((u8 *)object + 0x28);
     register f32 extentX = *(f32 *)((u8 *)object + 0x24);
     void *transform = ((VTab1A1E7C *)object)->Call();
-    if (fn_8019E2D0(rayOrigin, rayDirection, hitDistance, transform, extentX, extentY, extentZ)) {
+    if (intersectRayOBB(rayOrigin, rayDirection, hitDistance, transform, extentX, extentY, extentZ)) {
         f32 middle;
         f32 same;
         same = s_floatZero;
