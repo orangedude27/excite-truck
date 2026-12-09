@@ -2660,7 +2660,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 PatchSentCount;
     extern u8 PatchTotalCount;
     extern u8 PatchData[];
-    extern void fn_8006B26C(tBTM_VSC_CMPL *);
+    extern void fn_8006B26C_orphan(tBTM_VSC_CMPL *);
     u8 patchPacket[0x100];
     u8 downloadPacket[0x100];
     struct { s32 length; s32 i; } chunk;
