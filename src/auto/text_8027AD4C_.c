@@ -56,7 +56,7 @@ long fn_8027C1C8(void *, const char *);
 void *fn_8027C258(void *, long);
 long *fn_8027C26C(void *, const char *);
 long fn_8027C788(void *);
-long *fn_8027C120(long, long);
+long *findContestEvent(long, long);
 long fn_8027C8B0(void);
 void Abend_Panic(char *, long);
 extern unsigned char gEventPathInitialized;
@@ -991,7 +991,7 @@ extern char lbl_80347A50[];
 #define OBJ_TYPE_EVENT_GOAL ((const char *)&lbl_80347A50) /* "event_goal" */
 
 /* One contest event in the arrays fn_8027C2B8 builds (stride 0x14);
- * fn_8027C120 searches them by contestName. */
+ * findContestEvent searches them by contestName. */
 struct ContestEvent {
     /* 0x00 */ long eventId;    /* the "event-path type" the queries below switch on; fn_8027C2B8
                                  * stores the same value EventPathRecord::goalType holds:
@@ -1081,7 +1081,7 @@ extern "C" void fn_8027C0D0(void *record, long id, void *obj) {
 #undef sBracketName
 }
 #pragma cplusplus reset
-long *fn_8027C120(long table, long name) {
+long *findContestEvent(long table, long name) {
     long index = 0;
     long offset = 0;
     long len;
@@ -1435,7 +1435,7 @@ extern "C" long fn_8027C788(void *recordPtr) {
     long index = 0;
     while ((goal = ((PathObject *)record->pathObject)->getChild(index)) != 0) {
         if (stricmp(goal->getTypeName(), OBJ_TYPE_EVENT_GOAL) == 0) {
-            if (checkContestGradeRequirement(fn_8027C120(lbl_8055F654,
+            if (checkContestGradeRequirement(findContestEvent(lbl_8055F654,
                                         (long)goal->getString(ATTR_CONTEST_NAME))) == 0) {
                 return 0;
             }
@@ -1630,7 +1630,7 @@ extern "C" long isEventPathCleared(void *recordPtr) {
     long index = 0;
     while ((goal = ((PathObject *)record->pathObject)->getChild(index)) != 0) {
         if (stricmp(goal->getTypeName(), OBJ_TYPE_EVENT_GOAL) == 0) {
-            if (isContestGradePassing(fn_8027C120(lbl_8055F654,
+            if (isContestGradePassing(findContestEvent(lbl_8055F654,
                                         (long)goal->getString(ATTR_CONTEST_NAME))) == 0) {
                 return 0;
             }
@@ -1744,7 +1744,7 @@ __declspec(section ".rodata") extern long sEpChalVal;
 long fn_8027CE4C(long contestName) {
     /* Look up contestName in the event-path table and dispatch by its path type:
        0 -> career handler, 1 -> challenge handler; unknown types are reported and treated as handled. */
-    long pathType = *fn_8027C120(lbl_8055F654, contestName);
+    long pathType = *findContestEvent(lbl_8055F654, contestName);
     switch (pathType) {
     case 0:
         return ((long (*)(void))fn_8027C8B0)();
@@ -1756,7 +1756,7 @@ long fn_8027CE4C(long contestName) {
     }
 }
 /* EventPath query for a contest name: finds the contest in the manager's contest-event
- * array (lbl_8055F654, see fn_8027C120) and asks the handler for that record's
+ * array (lbl_8055F654, see findContestEvent) and asks the handler for that record's
  * event-path type (0 = career, 1 = challenge) whether the contest's save record has
  * reached its passing grade -- the career handler (checkContestGradeRequirement) compares it with the
  * grade the grade table demands, the challenge handler (isContestGradePassing) with the grade
@@ -1765,7 +1765,7 @@ long fn_8027CE4C(long contestName) {
  * reported and counted as passed.  The record pointer is still in r3 when the
  * handler is called, which is why the call is written as taking no argument. */
 long fn_8027CEC4(long contestName) {
-    struct ContestEvent *event = (struct ContestEvent *)fn_8027C120(lbl_8055F654, contestName);
+    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(lbl_8055F654, contestName);
     long pathType = event->eventId;
     switch (pathType) {
     case 0:
@@ -1784,7 +1784,7 @@ long fn_8027CEC4(long contestName) {
  * the contest has a save record whose grade is still zero.  fn_8027AD4C stores the answer
  * at +0x12 of the "event_goal" object it is reading. */
 long fn_8027CF3C(long name) {
-    struct ContestEvent *event = (struct ContestEvent *)fn_8027C120(lbl_8055F654, name);
+    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(lbl_8055F654, name);
     long pathType = event->eventId;
     switch (pathType) {
     case 0:
@@ -1801,7 +1801,7 @@ long fn_8027CF3C(long name) {
 extern "C" long fn_8027CFB4(long arg0) {
     /* Looks up the grade-table entry for the current context and returns the
        first non-negative value (index 0..4) from its result, or 0 if none. */
-    long *entry = fn_8027C120(lbl_8055F654, arg0);
+    long *entry = findContestEvent(lbl_8055F654, arg0);
     long gradeId = getDifficultyProperty(lbl_80347AB0,
                                *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
     void *courseManager = getContestSlotEntry(*(long *)((char *)entry + 4));
