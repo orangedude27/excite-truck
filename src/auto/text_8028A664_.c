@@ -705,7 +705,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
-    extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, lbl_80564368, lbl_8056436C, lbl_80564370, kScalarZero;
+    extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, lbl_8056436C, lbl_80564370, kScalarZero;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
@@ -720,9 +720,9 @@ void createPaintSplatEffect(void) {
         cfg.spawnRadiusX = kScalarFive;
         cfg.spawnHeight = kScalarFive;
         cfg.spawnRadiusZ = kScalarFive;
-        cfg.spreadX = lbl_80564368;
-        cfg.spreadY = lbl_80564368;
-        cfg.spreadZ = lbl_80564368;
+        cfg.spreadX = kScalarPoint35;
+        cfg.spreadY = kScalarPoint35;
+        cfg.spreadZ = kScalarPoint35;
         cfg.gravity = kScalarHalf;
         cfg.priority = 5;
         cfg.sizeSpeed = kScalarTwoPointFive;
