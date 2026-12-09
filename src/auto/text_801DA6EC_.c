@@ -3,7 +3,7 @@
 #pragma use_lmw_stmw off
 #include <revolution/MTX/mtxtypes.h>
 
-extern float lbl_80562B54;
+extern float f32Zero2;
 void seekPathCursor(int, float);
 #pragma cplusplus on
 struct Obj801DACA0 {
@@ -140,7 +140,7 @@ copied:
         *(float *)(record + 0x14) = (*(float *)&zero[1]) - result;
         goto finished;
     }
-    *(float *)(record + 0x14) = lbl_80562B54;
+    *(float *)(record + 0x14) = f32Zero2;
 finished:
     fn_8029F458(name, value);
 }
@@ -247,7 +247,7 @@ float fn_801DAC5C(void *arg0)
     /* Returns the maximum float value at offset +0xC of each item's +0x28 data, or 0.0 if there are no items. */
     int itemCount = *(int *)((char *)arg0 + 8);
     int itemIndex;
-    float maxValue = lbl_80562B54;
+    float maxValue = f32Zero2;
 
     for (itemIndex = 0; itemIndex < itemCount; itemIndex++) {
         void **items = *(void ***)((char *)arg0 + 4);
@@ -276,7 +276,7 @@ void pathmanActivateClient(void *arg0, float arg1) {
     void *entry;
     struct Ctx801DACA0 *ctx;
 
-    value = lbl_80562B54;
+    value = f32Zero2;
     value = (arg1 >= value) ? value : ((struct Obj801DACA0 *)arg0)->get();
     ctx = (struct Ctx801DACA0 *)arg0;
 
@@ -315,7 +315,7 @@ void fn_801DADBC(void *collection) {
     register int index = 0;
     goto check;
 loop:
-    seekPathCursor(*(int *)(*(int *)((unsigned char *)list[1] + entryOffset) + 0x28), lbl_80562B54);
+    seekPathCursor(*(int *)(*(int *)((unsigned char *)list[1] + entryOffset) + 0x28), f32Zero2);
     entryOffset += 4;
     index++;
 check:
@@ -365,7 +365,7 @@ void fn_801DAEFC(void *container) {
     int index;
     for (index = 0; index < *(int *)((char *)container + 0x5808); index++) {
         unsigned char flag = *(volatile unsigned char *)(entry + 0x19);
-        float value = *(volatile float *)&lbl_80562B54;
+        float value = *(volatile float *)&f32Zero2;
         *(volatile unsigned char *)(entry + 0x18) = flag;
         seekPathCursor(*(int *)(entry + 0x28), value);
         entry += 0x2C;
@@ -400,7 +400,7 @@ extern int fn_801DA688(int);
     base = space;
     step = lbl_80562B58;
     slot = (unsigned char *)base + 8;
-    limit = lbl_80562B54;
+    limit = f32Zero2;
     i = 0;
     for (; i < *(int *)((char *)base + 0x5808); slot += 0x2C, i++) {
         if (slot[0x18] == 0 && slot[0x10] == 0)
@@ -424,7 +424,7 @@ extern int fn_801DA688(int);
         if (*(float *)(slot + 0x1C) >= limit) {
             if (fn_801DA648(*(int *)(slot + 0x28)) != 0) {
                 if (slot[0x19] != 0)
-                    seekPathCursor(*(int *)(slot + 0x28), lbl_80562B54);
+                    seekPathCursor(*(int *)(slot + 0x28), f32Zero2);
                 else
                     slot[0x18] = 0;
             }
@@ -461,7 +461,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, key) == 0) &&
                 ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
-                seekPathCursor(*(int *)(entry + 0x28), lbl_80562B54);
+                seekPathCursor(*(int *)(entry + 0x28), f32Zero2);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
                 *(float *)(entry + 0x1C) = value;
@@ -490,7 +490,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, empty) == 0) &&
                 ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
-                seekPathCursor(*(int *)(entry + 0x28), lbl_80562B54);
+                seekPathCursor(*(int *)(entry + 0x28), f32Zero2);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
                 *(float *)(entry + 0x1C) = value;
