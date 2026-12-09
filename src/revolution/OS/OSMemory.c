@@ -6,6 +6,9 @@
  * ConfigMEM2_56MB maps 56 MB (0x90000000-0x93800000), ConfigMEM2_64MB maps 64 MB,
  * and ConfigMEM2_112MB / 128MB cover the larger boards. Each writes the IBAT/DBAT
  * upper/lower register pairs with the SDK's cache and protection attributes.
+ * ConfigMEM2_112MB maps 0x90000000-0x97000000: cached entries at 0x90000000
+ * (64 MB), 0x94000000 (32 MB) and 0x96000000 (16 MB), plus a guarded/uncached
+ * entry at the 0xD0000000 alias.
  * ConfigMEM2_128MB maps the full 128 MB window: pair 0 cached at 0x90000000,
  * pair 1 guarded at the 0xD0000000 alias, pairs 2-7 disabled. */
 
