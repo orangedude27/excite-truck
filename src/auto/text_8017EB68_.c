@@ -228,7 +228,7 @@ extern f32 fn_801429E0(f32, f32);
 extern f32 fn_80144C80(f32, f32, f32);
 extern f32 fn_8014C8F8(f32, f32, f32);
 extern s32 fn_80179300(void);
-extern void fn_8017F628(void *);
+extern void updateRumbleParameters(void *);
 float fn_8017F70C(float);
 extern void fn_8017F718(void *);
 extern void updatePointerState(s32);
@@ -409,7 +409,7 @@ void fn_8017ED00(f32 dt) {
 #define ControllerType    fn_802E85B0   /* rjoy stub: always reports 3 */
 #define ReadController    copyPadStateRecord   /* snapshot of one controller's status */
 #define SceneFrames       fn_80179300
-#define UpdateDriverSound fn_8017F628
+#define UpdateDriverSound updateRumbleParameters
 #define ResetDriverLevels fn_8017F718
 #define GetStackHead      __AXGetStackHead_80137CFC
 #define sDrivers          lbl_804348D8
@@ -753,7 +753,7 @@ extern float lbl_8055A334;
 extern float lbl_80561C60;
 #pragma push
 #pragma processor 750
-void fn_8017F628(void *arg0) {
+void updateRumbleParameters(void *arg0) {
     /* Updates rumble/audio parameters from the object's state when active; otherwise resets them. */
     float scaleFactor = lbl_8055A334;
     if (isPhysicsReady() == 0 && fn_801B526C() == 0 && fn_801C5B60() == 0 &&
@@ -1334,7 +1334,7 @@ void fn_8017FF4C(f32 dt) {
                     player->pad50[0] = -1;
                 }
             }
-            fn_8017F628(player);
+            updateRumbleParameters(player);
         }
     } else {
         struct Di718 **playerPtr;
@@ -1897,7 +1897,7 @@ void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
 }
 
 void fn_80181474(void *obj, float x, float y) {
-    /* Set the two rumble-parameter floats at +0x324/+0x328 (read by fn_8017F628). */
+    /* Set the two rumble-parameter floats at +0x324/+0x328 (read by updateRumbleParameters). */
     *(float *)((char *)obj + 0x324) = x;
     *(float *)((char *)obj + 0x328) = y;
 }
