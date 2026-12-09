@@ -531,7 +531,10 @@ int fn_80005044(int* eventIndex, int* subIndex, const char* trackName) {
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char* name) {
-    class VirtualObj {
+    /* The contestant object stored at +0x20 of a contest entry; two hidden vtable
+       slots precede the four unknown hooks, and slot 6 (byte 0x18) fetches a
+       member's string value by key. */
+    class ContestantObj {
     public:
         virtual void v0();
         virtual void v1();
@@ -547,7 +550,7 @@ extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char
         int entryIndex;
         for (entryIndex = 0; entryIndex < *(int*)(eventRecord + 0x70); entryIndex++) {
             u8* contestEntry = getEventContestEntry(eventId, entryIndex);
-            VirtualObj* contestant = *(VirtualObj**)(contestEntry + 0x20);
+            ContestantObj* contestant = *(ContestantObj**)(contestEntry + 0x20);
             const char* contestantName = contestant->getName(kNameMemberKey, lbl_80558920);
             if (stricmp(contestantName, name) == 0) {
                 *eventIndex = eventId;
