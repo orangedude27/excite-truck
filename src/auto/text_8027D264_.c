@@ -514,7 +514,7 @@ void fn_8027D9A4(int slotIndex, int event) {
 }
 
 __declspec(section ".data") extern char lbl_804B2FD8[];
-void fn_8027DA08(void) {
+void updateCareerResults(void) {
     /* Update the current player's 8-byte score entry in lbl_804B2FD8. */
     int outA, unusedA, outB, outWeight;
     int *playerEntry;
@@ -694,7 +694,7 @@ void fn_8027DE6C(void) {
     fn_8027B77C();
     fn_8027BF38();
     fn_8027B690();
-    fn_8027DA08();
+    updateCareerResults();
 }
 
 #pragma dont_inline on
@@ -1000,7 +1000,7 @@ int __repair_phase_bab1;
       fn_802840F4();
       if (((int *) buf)[2] > 0)
       {
-        fn_8027DA08();
+        updateCareerResults();
         t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
         t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
         chain28_2 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
