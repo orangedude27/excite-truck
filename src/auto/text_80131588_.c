@@ -953,7 +953,7 @@ extern "C" unsigned long long fn_80132A48(void *arg0, s32 arg1, void *arg2) {
     return *(unsigned long long*)&result;
 }
 #pragma cplusplus on
-extern "C" void fn_80132AE4(void *out, void *table, s32 key, void *defaultValue) {
+extern "C" void getValueTableTransform(void *out, void *table, s32 key, void *defaultValue) {
     typedef struct { s32 a[9]; } Matrix;
     typedef struct { Matrix matrix; struct Unk80132968Vector vector; } Transform;
     class ValueTable {
