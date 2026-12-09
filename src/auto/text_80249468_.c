@@ -5,7 +5,7 @@
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *, void *, int, int, void *);
 extern void fn_80249538(void);
-extern unsigned char lbl_804988F0[];
+extern unsigned char gMenuFooter[];
 extern unsigned char lbl_803438C0[];
 extern int lbl_8055F250;
 extern int lbl_8055F258;
@@ -13,14 +13,14 @@ extern int lbl_8055F258;
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *, void *, int, int, void *);
 extern void fn_80249538(void);
-extern unsigned char lbl_804988F0[];
+extern unsigned char gMenuFooter[];
 extern unsigned char lbl_803438C0[];
 extern int lbl_8055F250;
 extern int lbl_8055F258;
 #pragma push
 #pragma scheduling invalid_target
 void fn_80249468(void) {
-    unsigned char *base = lbl_804988F0;
+    unsigned char *base = gMenuFooter;
     unsigned char *obj;
 
     (void)*(volatile unsigned char *)base;

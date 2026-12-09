@@ -3,7 +3,7 @@ extern s32 fn_802E4A10(void);
 extern void runDescriptorUiFlow(void *, s32, s32, s32);
 extern s32 getLocalizedText(s32 *);
 extern s32 lbl_802FA378[5];
-extern s32 lbl_804988F0[5];
+extern s32 gMenuFooter[5];
 extern char lbl_80343720[];
 extern char lbl_80343280[];
 extern char lbl_80343294[];
@@ -157,11 +157,11 @@ s32 fn_80246938(void) {
             frame.values[10] = (s32)&lbl_8055BE88;
             frame.values[13] = z18;
             frame.values[14] = zero;
-            frame.values[16] = lbl_804988F0[1];
-            frame.values[15] = lbl_804988F0[0];
-            frame.values[19] = lbl_804988F0[4];
-            frame.values[18] = lbl_804988F0[3];
-            frame.values[17] = lbl_804988F0[2];
+            frame.values[16] = gMenuFooter[1];
+            frame.values[15] = gMenuFooter[0];
+            frame.values[19] = gMenuFooter[4];
+            frame.values[18] = gMenuFooter[3];
+            frame.values[17] = gMenuFooter[2];
             frame.args[0] = lbl_802FA378[0];
             frame.args[1] = lbl_802FA378[1];
             frame.args[3] = lbl_802FA378[3];
@@ -230,11 +230,11 @@ void fn_80246CB8(void *layoutName) {
     item[2] = textAddr;
     item[3] = 0;
     item[4] = 0;
-    item[5] = lbl_804988F0[0];
-    item[6] = lbl_804988F0[1];
-    item[7] = lbl_804988F0[2];
-    item[8] = lbl_804988F0[3];
-    item[9] = lbl_804988F0[4];
+    item[5] = gMenuFooter[0];
+    item[6] = gMenuFooter[1];
+    item[7] = gMenuFooter[2];
+    item[8] = gMenuFooter[3];
+    item[9] = gMenuFooter[4];
     menu[2] = 0;
     menu[3] = 0;
     menu[4] = 0;
@@ -354,11 +354,11 @@ s32 runCupTileSelectScreen(void) {
     listItem[8] = selectedIndex;
     listItem[9] = selectedIndex;
 
-    listItem[10] = lbl_804988F0[0];
-    listItem[11] = lbl_804988F0[1];
-    listItem[12] = lbl_804988F0[2];
-    listItem[13] = lbl_804988F0[3];
-    listItem[14] = lbl_804988F0[4];
+    listItem[10] = gMenuFooter[0];
+    listItem[11] = gMenuFooter[1];
+    listItem[12] = gMenuFooter[2];
+    listItem[13] = gMenuFooter[3];
+    listItem[14] = gMenuFooter[4];
 
     {
         struct MenuWords { s32 words[5]; };
@@ -630,11 +630,11 @@ s32 fn_80246AE8(void) {
     frame.menu.entries[2].value = (void *)fn_80246938;
     frame.menu.entries[2].flags = -2;
     frame.menu.entries[2].id = 0xD;
-    frame.menu.footer.v[0] = lbl_804988F0[0];
-    frame.menu.footer.v[1] = lbl_804988F0[1];
-    frame.menu.footer.v[2] = lbl_804988F0[2];
-    frame.menu.footer.v[3] = lbl_804988F0[3];
-    frame.menu.footer.v[4] = lbl_804988F0[4];
+    frame.menu.footer.v[0] = gMenuFooter[0];
+    frame.menu.footer.v[1] = gMenuFooter[1];
+    frame.menu.footer.v[2] = gMenuFooter[2];
+    frame.menu.footer.v[3] = gMenuFooter[3];
+    frame.menu.footer.v[4] = gMenuFooter[4];
     frame.args = *(struct Header *)lbl_802FA38C;
     frame.args.v[1] = (s32)&frame.menu;
     runDescriptorUiFlow(frame.args.v, -0x3E7, -0x3E7, 1);
@@ -867,9 +867,9 @@ void fn_802478A4(void)
   extern s32 lbl_8055BAC0;
   extern s32 lbl_8055BABC;
   s32 data[40];
-  volatile s32 *q = (volatile s32 *) lbl_804988F0;
+  volatile s32 *q = (volatile s32 *) gMenuFooter;
   volatile s32 *p = (volatile s32 *) lbl_802FA3F0;
-  s32 b0 = lbl_804988F0[0];
+  s32 b0 = gMenuFooter[0];
   s32 b2;
   s32 b3;
   s32 b4;
@@ -1013,11 +1013,11 @@ void fn_80247AD0(void) {
     };
     struct Menu menu;
     struct Header header;
-    register s32 f0 = lbl_804988F0[0];
-    register s32 f1 = lbl_804988F0[1];
-    register s32 f2 = lbl_804988F0[2];
-    register s32 f3 = lbl_804988F0[3];
-    register s32 f4 = lbl_804988F0[4];
+    register s32 f0 = gMenuFooter[0];
+    register s32 f1 = gMenuFooter[1];
+    register s32 f2 = gMenuFooter[2];
+    register s32 f3 = gMenuFooter[3];
+    register s32 f4 = gMenuFooter[4];
 
     menu.entries[0].type = 8;
     menu.entries[0].label = &lbl_8055BAC0;
@@ -1112,7 +1112,7 @@ int fn_80247C18() {
  frame.items[56] = 0; frame.items[55] = (s32)&lbl_8055BED8; frame.items[57] = 0; frame.items[58] = 10; frame.items[59] = 0;
  frame.items[61] = 0; frame.items[60] = (s32)&lbl_8055BEE0; frame.items[62] = 0; frame.items[63] = 11; frame.items[64] = 0;
  frame.items[66] = 0; frame.items[65] = (s32)&lbl_8055BEE8; frame.items[67] = 0; frame.items[68] = 16; frame.items[69] = 0;
- frame.items[70] = lbl_804988F0[0]; frame.items[71] = lbl_804988F0[1]; frame.items[72] = lbl_804988F0[2]; frame.items[73] = lbl_804988F0[3]; frame.items[74] = lbl_804988F0[4];
+ frame.items[70] = gMenuFooter[0]; frame.items[71] = gMenuFooter[1]; frame.items[72] = gMenuFooter[2]; frame.items[73] = gMenuFooter[3]; frame.items[74] = gMenuFooter[4];
  for (;;) {
    s32 result;
    if (lbl_8055F270) result = 3;
@@ -1257,7 +1257,8 @@ extern char lbl_80343590[];
 extern s32 lbl_802FA478[5];
 extern float lbl_8055BEF4;
 extern void fn_80232B80(s32);
-#pragma scheduling invalid_target
+#pragma push
+#pragma optimization_level 3
 void startLogoMover(void)
 {
   struct Object
@@ -1290,6 +1291,8 @@ void startLogoMover(void)
   register s32 zero = 0;
   register s32 one;
   register struct Object *objectPtr;
+  s32 vtableAddr;
+  s32 lblAddr;
   textPtr[5] = zero;
   textPtr[0] = (s32) textElementVtable;
   textPtr[8] = 0x1388;
@@ -1325,11 +1328,11 @@ void startLogoMover(void)
   frame.item[12] = (s32) textPtr;
   frame.item[13] = zero;
   frame.item[14] = zero;
-  frame.item[15] = lbl_804988F0[0];
-  frame.item[16] = lbl_804988F0[1];
-  frame.item[17] = lbl_804988F0[2];
-  frame.item[18] = lbl_804988F0[3];
-  frame.item[19] = lbl_804988F0[4];
+  frame.item[15] = gMenuFooter[0];
+  frame.item[16] = gMenuFooter[1];
+  frame.item[17] = gMenuFooter[2];
+  frame.item[18] = gMenuFooter[3];
+  frame.item[19] = gMenuFooter[4];
   animationStartMs = KERNEL_GetTimeMs();
   { struct W5 { s32 w[5]; }; *(struct W5 *)frame.args = *(struct W5 *)lbl_802FA478; }
   lbl_8055F278 = objectPtr;
@@ -1345,8 +1348,7 @@ void startLogoMover(void)
   frame.object.unk20 = 0;
   frame.object.unk44 = 0;
 }
-
-#pragma scheduling invalid_target
+#pragma pop
 /* Destructor-like helper: reset key fields and optionally free the object. */
 void* fn_8024859C(void *object, s32 shouldDelete) {
     if (object != 0) {
@@ -1413,11 +1415,11 @@ void fn_80248668(s32 arg0) {
     item[2] = taddr;
     item[3] = 0;
     item[4] = 0;
-    item[5] = lbl_804988F0[0];
-    item[6] = lbl_804988F0[1];
-    item[7] = lbl_804988F0[2];
-    item[8] = lbl_804988F0[3];
-    item[9] = lbl_804988F0[4];
+    item[5] = gMenuFooter[0];
+    item[6] = gMenuFooter[1];
+    item[7] = gMenuFooter[2];
+    item[8] = gMenuFooter[3];
+    item[9] = gMenuFooter[4];
     menu[1] = lbl_802FA498[1];
     menu[0] = lbl_802FA498[0];
     menu[2] = lbl_802FA498[2];
