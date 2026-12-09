@@ -64,35 +64,37 @@ extern const char shotNameFormat[];
 #define SHOT_ARM_COMBO   0x112
 #pragma scheduling invalid_target
 s32 readLatestKey(void) {
-    /* Screenshot hotkey check: shift the recent-input history, and when the
-       current combo (0x17A/0x17B) follows 0x112, save a numbered "shotNN.tga". */
-    u16 input;
-    u32 code;
+    /* Screenshot hotkey check: poll the input, shift the recent-key history, and
+       when the current 12-bit combo (SHOT_COMBO_A/SHOT_COMBO_B) directly follows
+       the arming combo SHOT_ARM_COMBO, queue a numbered "shotNN.tga" screenshot
+       and remember the combo; returns the combo (0 once consumed). */
+    u16 latestInput;
+    u32 comboSource;   /* input word with the top nibble (bits 12-15) cleared */
     u32 combo;
     char fileName[0x20];
     volatile u16 *history;
-    u16 next1, next2, next3;
+    u16 olderKey1, olderKey2, olderKey3;
     pollInput();
-    input = gKeyHistory;
-    code = (u32)input & 0xFFFF0FFF;
-    lastInputWord = input;
-    if (code != 0) {
+    latestInput = gKeyHistory;
+    comboSource = (u32)latestInput & 0xFFFF0FFF;
+    lastInputWord = latestInput;
+    if (comboSource != 0) {
         history = &gKeyHistory;
-        next1 = history[1];
-        next2 = history[2];
-        next3 = history[3];
-        history[0] = next1;
-        history[1] = next2;
-        history[2] = next3;
+        olderKey1 = history[1];
+        olderKey2 = history[2];
+        olderKey3 = history[3];
+        history[0] = olderKey1;
+        history[1] = olderKey2;
+        history[2] = olderKey3;
         history[3] = 0;
     }
-    combo = (u16)code;
-    if (combo == 0x17A) goto check;
-    if (combo != 0x17B) goto done;
+    combo = (u16)comboSource;
+    if (combo == SHOT_COMBO_A) goto check;
+    if (combo != SHOT_COMBO_B) goto done;
 check:
-    if (previousCombo != 0x112) goto done;
+    if (previousCombo != SHOT_ARM_COMBO) goto done;
     sprintf(fileName, shotNameFormat, screenshotCount);
-    fn_802D07E4(fileName, combo == 0x17B);
+    fn_802D07E4(fileName, combo == SHOT_COMBO_B);
     combo = 0;
     screenshotCount++;
 done:
