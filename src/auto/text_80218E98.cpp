@@ -6051,7 +6051,7 @@ extern "C" void* __dt__14CollisionSpaceFv_80222584(void* self, s32 shouldDelete)
     }
     return self;
 }
-extern "C" void fn_802336AC(s32, s32, s32, const char *, f32, f32, f32, ...);
+extern "C" void drawTextFormatted(s32, s32, s32, const char *, f32, f32, f32, ...);
 extern "C" char lbl_8055B8A4[4];
 extern "C" void fn_802225E8(void *obj, s32 gridX, s32 gridY) {
     /* Convert grid coordinates to world position and draw the object's text at offset +4 with format "%s". */
@@ -6060,7 +6060,7 @@ extern "C" void fn_802225E8(void *obj, s32 gridX, s32 gridY) {
 
     screenToCentered(&worldX, &worldY, gridX, gridY);
     f32 z = zeroScalar;
-    fn_802336AC(*(s32 *)((u8 *)obj + 4), -1, 9, lbl_8055B8A4, worldX, worldY, z,
+    drawTextFormatted(*(s32 *)((u8 *)obj + 4), -1, 9, lbl_8055B8A4, worldX, worldY, z,
                 *(s32 *)((u8 *)obj + 8));
 }
 

@@ -1371,7 +1371,7 @@ void drawText(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 
 }
 #pragma pop
 
-void fn_802336AC(s32 arg0, s32 arg1, s32 arg2, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
+void drawTextFormatted(s32 arg0, s32 arg1, s32 arg2, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
     /* Format a string with printf-style arguments, then draw it via drawText. */
     #pragma scheduling invalid_target
     char buffer[0x78];
