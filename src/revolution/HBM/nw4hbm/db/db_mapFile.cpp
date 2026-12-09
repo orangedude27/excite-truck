@@ -178,18 +178,21 @@ static u8* SearchNextSection_(u8* buf) {
     return buf;
 }
 
+/* Return the pointer to the argNum-th (0-based) argument of a symbol line read
+ * through GetCharPtr_: runs of non-splitter characters are the arguments; stop
+ * at end of line (NUL or '\n') and return 0 if the argument does not exist. */
 static u8* SearchParam_(u8* lineTop, u32 argNum, u8 splitter) {
     int inArg = 0;
-    u8* buf = lineTop;
+    u8* line = lineTop;
 
     NW4HBMAssertPointerNonnull_Line(GetCharPtr_, 432);
 
-    if (buf == NULL) {
+    if (line == NULL) {
         return NULL;
     }
 
     while (true) {
-        u8 c = (*GetCharPtr_)(buf);
+        u8 c = (*GetCharPtr_)(line);
 
         if (c == '\0' || c == '\n') {
             return 0;
@@ -201,13 +204,13 @@ static u8* SearchParam_(u8* lineTop, u32 argNum, u8 splitter) {
             }
         } else if (c != splitter) {
             if (!argNum--) {
-                return buf;
+                return line;
             }
 
             inArg = 1;
         }
 
-        buf++;
+        line++;
     }
 
     return 0;
