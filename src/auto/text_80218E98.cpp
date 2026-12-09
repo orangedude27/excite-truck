@@ -146,7 +146,7 @@ extern "C" char lbl_8055B88C;
 extern "C" void *pushIdentityUIContext(void);
 
 extern "C" char lbl_8033F880[];
-extern "C" char lbl_8033DAAC[];
+extern "C" char STR_UIBIG_RES_FMT[];
 extern "C" char lbl_8033DABC[];
 
 extern "C" void fn_80130568(char *);
@@ -7177,7 +7177,7 @@ extern "C" void *constructImageWidget(void *object, void *descriptor) {
     *(f32 *)((u8 *)object + 0x24C) = *(s32 *)((u8 *)descriptor + 0x14);
     *(f32 *)((u8 *)object + 0x250) = *(s32 *)((u8 *)descriptor + 0x18);
 
-    sprintf(pathBuffer, lbl_8033DAAC, (char *)descriptor + 0x40);
+    sprintf(pathBuffer, STR_UIBIG_RES_FMT, (char *)descriptor + 0x40);
     s32 imageRes = ((s32 (*)(void *))gxGetImageArt)(pathBuffer);
     *(s32 *)((u8 *)object + 0x254) = imageRes;
     if (imageRes == 0) {
