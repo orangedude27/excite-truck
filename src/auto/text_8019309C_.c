@@ -468,27 +468,27 @@ extern const char sAIDriverVTable[];
 #pragma cplusplus on
 extern "C" void *constructAIDriver(void *driver) {
     /* Construct an AI driver: install its vtable, set default state fields,
-     * initialize its two embedded subobjects, and reset their controllers. */
+     * initialize its two embedded path followers, and reset their controllers. */
 #pragma scheduling invalid_target
-    int minusOne = -1;
+    int notSet = -1;
     int zero = 0;
-    float initial = 0.0f;
-    char *obj = (char *)driver + 0x168;
+    float initialSpeed = 0.0f;
+    char *followerBase = (char *)driver + 0x168;
     *(int *)((char *)driver + 0x68) = zero;
     *(const char **)driver = sAIDriverVTable;
     *(int *)((char *)driver + 0x70) = 10000;
-    *(float *)((char *)driver + 0x6C) = initial;
+    *(float *)((char *)driver + 0x6C) = initialSpeed;
     *(int *)((char *)driver + 0x78) = zero;
-    *(int *)((char *)driver + 0x90) = minusOne;
+    *(int *)((char *)driver + 0x90) = notSet;
     *((char *)driver + 0x8C) = zero;
     *(int *)((char *)driver + 0xA0) = zero;
-    *(int *)((char *)driver + 0xB8) = minusOne;
+    *(int *)((char *)driver + 0xB8) = notSet;
     *((char *)driver + 0xB4) = zero;
-    constructPathFollower(obj);
-    constructPathFollower(obj + 0x34);
-    *(float *)(obj + 0x68) = lbl_80562180;
-    ((PathFollowerVirtuals *)(obj + 0x34))->d1(0);
-    ((PathFollowerVirtuals *)obj)->d1(0);
+    constructPathFollower(followerBase);
+    constructPathFollower(followerBase + 0x34);
+    *(float *)(followerBase + 0x68) = lbl_80562180;
+    ((PathFollowerVirtuals *)(followerBase + 0x34))->d1(0);
+    ((PathFollowerVirtuals *)followerBase)->d1(0);
     *(int *)((char *)driver + 0x294) = zero;
     *(int *)((char *)driver + 0x290) = -1000;
     return driver;
