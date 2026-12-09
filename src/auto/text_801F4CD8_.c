@@ -235,7 +235,8 @@ public:
   virtual void d8();
   virtual float d9(const char *);
 };
-class Obj_801F4ECC {
+class FabricPropertyObj {
+#define Obj_801F4ECC FabricPropertyObj
  public:
      virtual void d0();
      virtual void d1();
