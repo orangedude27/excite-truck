@@ -1702,7 +1702,7 @@ void fn_801AC544(void *arg0)
 #pragma dont_inline reset
 
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void updateFencePost(void *post) {
     /* Fence post per-frame update (vtable slot +0x1C): run the base obstacle
        update, then while the post is active (+0x220) damp its sway vector at
