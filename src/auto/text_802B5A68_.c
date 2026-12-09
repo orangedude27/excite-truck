@@ -1304,11 +1304,11 @@ void fn_802B7420(s16 x, s16 y, s32 value) {
     drawTerrainMarker(x, y, value, -1, lbl_80564C8C);
 }
 
-extern s16 lbl_8055FA50[4];
+extern s16 gTerrainDirtyBounds[4];
 extern s32 fn_802BE8B4(s16, s16, s16);
 #pragma use_lmw_stmw off
 /* Subdivide the world grid at increasing block sizes (4..64) and submit any
- * block overlapping the current bounds in lbl_8055FA50 for rebuild when the
+ * block overlapping the current bounds in gTerrainDirtyBounds for rebuild when the
  * terrain mode is 2. */
 void fn_802B7434(void) {
     s32 endX, endY, xMinusSize, start, step;
@@ -1326,10 +1326,10 @@ void fn_802B7434(void) {
             endY = y + size;
             xMinusSize = x - size;
             while (y < 0x200) {
-                if (xMinusSize <= lbl_8055FA50[1] &&
-                    endX >= lbl_8055FA50[0] &&
-                    y - size <= lbl_8055FA50[3] &&
-                    endY >= lbl_8055FA50[2]) {
+                if (xMinusSize <= gTerrainDirtyBounds[1] &&
+                    endX >= gTerrainDirtyBounds[0] &&
+                    y - size <= gTerrainDirtyBounds[3] &&
+                    endY >= gTerrainDirtyBounds[2]) {
                     fn_802BE8B4(x, y, size);
                 }
                 {
@@ -1361,7 +1361,7 @@ void fn_802B7434(void) {
  * Every other mode ignores the sample. */
 #define viewMode       gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define brushLayer     lbl_8055FA28 /* water layer the viewer paints, from its drop-down */
-#define dirtyBounds    lbl_8055FA50 /* s16[4]: minX, maxX, minY, maxY painted since the last rebuild */
+#define dirtyBounds    gTerrainDirtyBounds /* s16[4]: minX, maxX, minY, maxY painted since the last rebuild */
 #define paintLayer     paintWaterLayer  /* blend a value into one cell of a water layer */
 #define drawMarker     drawTerrainMarker  /* draw a terrain marker at a grid cell */
 #define plotPixel      plotRoadOpacityPixel  /* write one pixel of the road-opacity image */
@@ -1467,10 +1467,10 @@ void fn_802B773C(void) {
         lbl_8055FA58 = 1;
         if (((s32 (*)(void *))fn_802B7694)(sp8) == 0)
             return;
-        lbl_8055FA50[0] = 0x400;
-        lbl_8055FA50[2] = 0x400;
-        lbl_8055FA50[3] = -0x400;
-        lbl_8055FA50[1] = -0x400;
+        gTerrainDirtyBounds[0] = 0x400;
+        gTerrainDirtyBounds[2] = 0x400;
+        gTerrainDirtyBounds[3] = -0x400;
+        gTerrainDirtyBounds[1] = -0x400;
         fn_802B6F34(sp8,
                     (u8 *)(lbl_804BE7D8 + lbl_8055FA2C * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
