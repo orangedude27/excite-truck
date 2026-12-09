@@ -41,7 +41,7 @@ typedef struct EffectEventParams {
 extern void fn_802A0794(void *);
 extern void fn_802A042C(void *, EffectEventParams *);
 extern void emitEffectParticles(void *, EffectEventParams *);
-extern void spawnEffectObject(void *, Unk802A0794Params *);
+extern void spawnEffectObject(void *, EffectEventParams *);
 extern void Abend_Log(const char *, ...);
 extern char lbl_803498AC[];
 extern void *getQuietValueFile(void *);
