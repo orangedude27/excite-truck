@@ -787,30 +787,32 @@ void fn_80130FCC(char *dst, int size, int value) {
 extern int sOrdinalMessageKeys[];
 extern char sOrdinalTenthKey[];
 #pragma scheduling invalid_target
-int getOrdinalText(int arg0) {
-    int ordinalTable[10];
-    int *entry;
+int getOrdinalText(int value) {
+    /* Localized ordinal string for `value`: values 10-19 use the "Ordinal:TENTH"
+     * key, all others the "Ordinal:ZEROTH".."Ordinal:NINTH" key of the last digit.
+     * The result stays in r3 (no return needed for the tail call). */
+    int ordinalKeys[10];
+    int *keyPtr;
     int tens;
     int ones;
 
-    /* Return the ordinal string for a value in the 0-10 range (TENTH when tens == 1). */
-    entry = &sOrdinalMessageKeys[0];
-    ordinalTable[0] = *entry++;
-    ordinalTable[1] = *entry++;
-    ordinalTable[2] = *entry++;
-    ordinalTable[3] = *entry++;
-    ordinalTable[4] = *entry++;
-    ordinalTable[5] = *entry++;
-    ordinalTable[6] = *entry++;
-    ordinalTable[7] = *entry++;
-    ordinalTable[8] = *entry++;
-    ordinalTable[9] = *entry++;
-    tens = arg0 / 10;
+    keyPtr = &sOrdinalMessageKeys[0];
+    ordinalKeys[0] = *keyPtr++;
+    ordinalKeys[1] = *keyPtr++;
+    ordinalKeys[2] = *keyPtr++;
+    ordinalKeys[3] = *keyPtr++;
+    ordinalKeys[4] = *keyPtr++;
+    ordinalKeys[5] = *keyPtr++;
+    ordinalKeys[6] = *keyPtr++;
+    ordinalKeys[7] = *keyPtr++;
+    ordinalKeys[8] = *keyPtr++;
+    ordinalKeys[9] = *keyPtr++;
+    tens = value / 10;
     if (tens == 1) {
         getLocalizedText(sOrdinalTenthKey);
     } else {
-        ones = arg0 % 10;
-        getLocalizedText((void *)ordinalTable[ones]);
+        ones = value % 10;
+        getLocalizedText((void *)ordinalKeys[ones]);
     }
 }
 #pragma scheduling on
