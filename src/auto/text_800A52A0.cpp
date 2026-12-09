@@ -2096,33 +2096,33 @@ extern "C" s32 fn_800A7338(void *object, s32 param) {
     return 0;
 }
 // Reads from a file/device object into a buffer, clamping the request to the available size.
-extern "C" s32 writeSectorsToDevice(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+/* Writes sectorCount sectors of sectorSize bytes from buffer at sector on the opened device/file object, clamping the run to the object's size and rejecting invalid state (0xF) or out-of-range sector (0x12); the actual transfer goes through vfipdmDiskTransfer. */ extern "C" s32 writeSectorsToDevice(void *target, s32 buffer, u32 sector, s32 sectorCount, s32 sectorSize, s32 ioCount) {
     s32 result;
     u32 flags;
     u32 size;
     u32 end;
 
-    flags = *(u32 *)arg0;
+    flags = *(u32 *)target;
     if (((flags & 8) != 8) || ((flags & 2) == 2)) {
         return 0xF;
     }
 
-    result = bindRequestToDevice(*(void **)((u8 *)arg0 + 4), (s32)arg0);
+    result = bindRequestToDevice(*(void **)((u8 *)target + 4), (s32)target);
     if (result != 0) {
         return result;
     }
 
-    size = *(u32 *)((u8 *)arg0 + 0x10);
-    if (size <= arg2) {
+    size = *(u32 *)((u8 *)target + 0x10);
+    if (size <= sector) {
         return 0x12;
     }
 
-    end = arg2 + arg3;
+    end = sector + sectorCount;
     if (size < end) {
-        arg3 -= end - size;
+        sectorCount -= end - size;
     }
 
-    result = vfipdmDiskTransfer(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
+    result = vfipdmDiskTransfer(*(void **)((u8 *)target + 4), buffer, fn_800A6FC4(target, sector, sectorSize), sectorCount, sectorSize, (s32 *)ioCount);
     if (result != 0) {
         return result;
     }
