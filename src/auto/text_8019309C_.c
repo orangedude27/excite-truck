@@ -85,7 +85,7 @@ extern float lbl_8056223C, lbl_8055E57C;
 extern int lbl_804348E8[];
 extern void *lbl_804349E0[];
 extern char lbl_80333390[0x10000];
-  void fn_801964D0(void *);
+  void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
     void fn_80193138(void *, int);
     void fn_80193CE0(void *);
@@ -2384,7 +2384,7 @@ extern void fn_8017B4AC(void *, float *, float, float);
 extern float lbl_80562240;
 #pragma cplusplus on
 /* Conditionally applies a random directional impulse to the object's secondary controller. */
-extern "C" void fn_801964D0(void *arg0) {
+extern "C" void applyRandomSpinToVehicle(void *arg0) {
     float vector[3];
     float scale;
     float temp_f1;
@@ -4121,7 +4121,7 @@ void *fn_80198DD0(void *controller, int deleteFlag) {
 void fn_80198E7C(int slotIndex) {
     void *racer = lbl_804349C0[slotIndex];
     if (*((u8 *)racer + 0x2A4) != 0)
-        fn_801964D0(racer);
+        applyRandomSpinToVehicle(racer);
 }
 #pragma dont_inline reset
 
@@ -4135,10 +4135,10 @@ void fn_80198EA0(int slotIndex) {
     typedef unsigned char u8;
     extern void *lbl_804349C0[];
     extern void *lbl_804349E0[];
-      void fn_801964D0(void *);
+      void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
     void fn_80193138(void *, int);
-      void fn_801964D0(void *);
+      void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
     void fn_80193138(void *, int);
   extern float computeVehicleFactor(int);
