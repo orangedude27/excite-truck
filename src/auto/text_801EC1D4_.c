@@ -513,19 +513,19 @@ float GetPlayerSpeed(long);
  * quaternion, find the first +0x170 threshold above it, and store the clamped index
  * at +0x3F8 (respecting the minimum at +0x3FC and the table count at +0x174). */
 void updateVehicleLodIndex(void *vehicleRender) {
-    float amount;
-    long *levelCount;
-    long byteOffset;
-    long index;
-    amount = DrawList_distanceToCamera((char *)vehicleRender + 0x28);
-    amount *= GetPlayerSpeed(-1);
-    levelCount = *(long **)((char *)vehicleRender + 0x174);
-    index = 0;
-    byteOffset = 0;
-    *(long *)((char *)vehicleRender + 0x3F8) = *levelCount - 1;
-    for (; index < *levelCount; byteOffset += 8, index++) {
-        if (amount < *(float *)(*(char **)((char *)vehicleRender + 0x170) + byteOffset)) {
-            *(long *)((char *)vehicleRender + 0x3F8) = index;
+    float scaledDistance;
+    long *lodCountPtr;
+    long entryOffset;
+    long lodIndex;
+    scaledDistance = DrawList_distanceToCamera((char *)vehicleRender + 0x28);
+    scaledDistance *= GetPlayerSpeed(-1);
+    lodCountPtr = *(long **)((char *)vehicleRender + 0x174);
+    lodIndex = 0;
+    entryOffset = 0;
+    *(long *)((char *)vehicleRender + 0x3F8) = *lodCountPtr - 1;
+    for (; lodIndex < *lodCountPtr; entryOffset += 8, lodIndex++) {
+        if (scaledDistance < *(float *)(*(char **)((char *)vehicleRender + 0x170) + entryOffset)) {
+            *(long *)((char *)vehicleRender + 0x3F8) = lodIndex;
             break;
         }
     }
