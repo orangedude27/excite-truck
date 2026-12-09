@@ -1170,7 +1170,7 @@ loop_27:
  * car uses - each owns a 1500000-byte stream buffer and is listed in
  * gStreamRecords - allocates and constructs the 0x698-byte front/rear wheel
  * buffer object ("CarUISM") at +8, and finally registers the car itself with
- * fn_80255A84. */
+ * registerUICarModel. */
 /* Second-stage setup of a UI car object: clears state, installs defaults, then (optionally) reloads params, registers per-car stream records and the wheel-buffer object. */ void setupUICarObject(void *car, s32 reloadParams) {
     extern char gStringPool[]; /* this file's string pool, "fwheelbuf" ... */
     extern void *gCarStreamRecords[]; /* live stream records, by gStreamRecordCount */
@@ -1180,7 +1180,7 @@ loop_27:
     extern void *RegisterTextureByName(void *, s32); /* register a named texture */
     extern void *operatorNew(s32, void *); /* allocate, tagged with a name */
     extern void *fn_8012CAA0(s32, void *); /* stream buffer of a size and name */
-    extern void fn_80255A84(void *);
+    extern void registerUICarModel(void *);
     float six, one, oneHalf, zero;
     s32 zeroInt, minusOne;
     u8 *base = (u8 *)car;
@@ -1237,7 +1237,7 @@ loop_27:
     record = operatorNew(0x698, &lbl_8055C190);
     if (record) record = fn_8025343C(record); /* the front/rear wheel buffers */
     *(void **)(base + 8) = record;
-    fn_80255A84(car);
+    registerUICarModel(car);
 }
 
 #pragma cplusplus on
@@ -1614,7 +1614,7 @@ extern s32 fn_802C6FC0(void *, s32, s32);
  * resource when a UI view is up (or the model is screen-facing without one);
  * then file the model under the next index of the active-model table and seed
  * its three starting position floats. */
-void fn_80255A84(void *model) {
+void registerUICarModel(void *model) {
     #define gModelCount lbl_8055F340
     #define gActiveModels lbl_80498E28
     if (gModelCount == 0) {
