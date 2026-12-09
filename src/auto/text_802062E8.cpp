@@ -288,7 +288,7 @@ extern "C" void *fn_80206570(int soundClass) {
 
 extern "C" char *strncpy(char *, const char *, unsigned int);
 /* Initialize base sound object fields and copy up to 12 bytes of the name. */
-extern "C" void *fn_802065F8(void *arg0, int arg1, int arg2) {
+extern "C" void *initSoundBase(void *arg0, int arg1, int arg2) {
     char *self = (char *)arg0;
     *(void **)self = &lbl_8033BDC0;
     strncpy(self + 0x37, (const char *)arg1, 0xC);
@@ -845,8 +845,8 @@ extern "C" void Sound3D_zoneUpdate(void *self, void *list, int count) {
 #pragma use_lmw_stmw reset
 #pragma scheduling on
 #pragma dont_inline reset
-extern "C" void *fn_802065F8(void *, int, int);
-#define fn_802065F8() fn_802065F8(arg0, arg1, arg2)
+extern "C" void *initSoundBase(void *, int, int);
+#define initSoundBase() initSoundBase(arg0, arg1, arg2)
 extern "C" void *fn_80208998(int, int, int, float);
 extern "C" void fn_802085EC(int, void *);
 extern float lbl_80563220;
@@ -860,7 +860,7 @@ extern "C" void *fn_80207218(void *arg0, int arg1, int arg2, int arg3, int arg4)
     float defaultRadius;
     void *vtable;
 
-    fn_802065F8();
+    initSoundBase();
     value = *(volatile float *)&lbl_805631FC;
     vtable = &lbl_8033BDA8;
     defaultRadius = *(volatile float *)&lbl_80563220;
@@ -898,7 +898,7 @@ extern "C" void *fn_802072E4(void *arg0, int arg1, int arg2) {
     void *vtable;
     float cachedValue;
     void *voiceSnd;
-    fn_802065F8();
+    initSoundBase();
     vtable = &lbl_8033BD90;
     *(volatile void **)arg0 = vtable;
     *(float *)((char *)arg0 + 0x64) = 0.0f;
@@ -954,7 +954,7 @@ extern "C" void fn_802073A4(void *self, int arg1, int arg2) {
 }
 
 extern "C" void *fn_802072E4(void *, int, int);
-#undef fn_802065F8
+#undef initSoundBase
 extern void fn_802085E8(int, void *);
 extern void *fn_80208994(int, int, int, float);
 extern float lbl_805631F8;
