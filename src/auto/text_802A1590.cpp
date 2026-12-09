@@ -330,7 +330,7 @@ extern "C" void fn_802A17FC(void) {
 extern "C" void fn_802A1860(void) {}
 
 extern "C" char* sTrailSystemTable[];
-extern "C" char lbl_80349934[];
+extern "C" char sTrailInvalidTypeMsg[];
 extern "C" int stricmp(const char*, const char*);
 extern "C" void Abend_Panic(const char*, const char*);
 #pragma use_lmw_stmw off
@@ -350,7 +350,7 @@ extern "C" s32 getTrailSystemType(const char *name) {
         ++i;
         entry += 2;
     } while (i < 6);
-    ((void (*)(const char *, ...))Abend_Panic)(lbl_80349934, name);
+    ((void (*)(const char *, ...))Abend_Panic)(sTrailInvalidTypeMsg, name);
     return 0;
 }
 
