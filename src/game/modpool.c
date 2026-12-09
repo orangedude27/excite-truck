@@ -26,19 +26,22 @@ struct ModelPoolManager {
                           *     also the entry count of the load pool */
     int requestCounter;  /* 0x10: request stamp for oldest-first eviction */
 };
-/* Allocate and initialize a pooled manager: its inner load pool, backing slot storage, and a table of slotCount entries. */ void *modPoolCreate(int slotCount, int arg1, int arg2) {
+/* Allocates and initializes the model-pool manager: a 0x14-byte control block,
+ * a load pool of maxActive entries of loadStride bytes each, and slot storage
+ * for slotCount 0x40-byte slots initialized by modPoolInitSlot.
+ * Returns NULL if the manager allocation fails. */
+void *modPoolCreate(int slotCount, int maxActive, int loadStride) {
     int count;
     void *manager;
     void *loadPool;
     void *slotStorage;
 
-    /* Allocates and initializes a pooled manager: inner data block, backing storage, and a table of slotCount entries. */
     manager = operatorNew(0x14, gModPoolAllocName);
     if (manager != 0) {
         *(int *)((char *)manager + 8) = slotCount;
-        *(int *)((char *)manager + 0xC) = arg1;
+        *(int *)((char *)manager + 0xC) = maxActive;
         loadPool = operatorNew(0x10, gLoadPoolAllocName);
-        if (loadPool != 0) loadPool = ((void *(*)(void *, int, int))loadPoolCreate)(loadPool, *(int *)((char *)manager + 0xC), arg2);
+        if (loadPool != 0) loadPool = ((void *(*)(void *, int, int))loadPoolCreate)(loadPool, *(int *)((char *)manager + 0xC), loadStride);
         *(void **)((char *)manager + 4) = loadPool;
         count = *(int *)((char *)manager + 8);
         slotStorage = operatorNewArray((count << 6) + 0x10, gModelPoolAllocName);
