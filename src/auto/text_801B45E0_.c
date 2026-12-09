@@ -321,28 +321,27 @@ struct ReplayFrame {
 #pragma use_lmw_stmw off
 extern "C" int fn_801B4C1C(int, int);
 extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext, float *outFraction, int tick) {
-    int index;
-    int dataOfs;
-    volatile int *frame;
-    void *memory;
+    int frameIndex;
+    int dataOffset;
+    volatile ReplayFrame *frame;
+    void *memoryPool;
     /* Replay playback: for the frame covering tick, fetch its recorded data and
        the next frame's (reusing the current one on the last frame) from the
-       queue's VirtualMemory pool, and output the interpolation fraction.  A
-       frame's data offset lives at word 2 of the volatile frame record. */
+       queue's VirtualMemory pool, and output the interpolation fraction. */
     if (fn_801B4B44((char *)queue) == 0)
         return 0;
-    index = ((int (*)(void *, int))fn_801B4C9C)(queue, tick);
-    frame = ((volatile int *(*)(void *, int))fn_801B4C58)(queue, index);
-    dataOfs = frame[2];
-    memory = *(void **)((char *)queue + 4);
-    *outCurrent = (void *)((F801B49D4 *)memory)->f1(dataOfs, 0x2200);
+    frameIndex = ((int (*)(void *, int))fn_801B4C9C)(queue, tick);
+    frame = ((volatile ReplayFrame *(*)(void *, int))fn_801B4C58)(queue, frameIndex);
+    dataOffset = frame->dataOfs;
+    memoryPool = *(void **)((char *)queue + 4);
+    *outCurrent = (void *)((F801B49D4 *)memoryPool)->f1(dataOffset, 0x2200);
     if (fn_801B4C1C((int)queue, tick) != 0) {
         *outNext = *outCurrent;
     } else {
-        frame = ((volatile int *(*)(void *, int))fn_801B4C60)(queue, index);
-        dataOfs = frame[2];
-        memory = *(void **)((char *)queue + 4);
-        *outNext = (void *)((F801B49D4 *)memory)->f1(dataOfs, 0x2200);
+        frame = ((volatile ReplayFrame *(*)(void *, int))fn_801B4C60)(queue, frameIndex);
+        dataOffset = frame->dataOfs;
+        memoryPool = *(void **)((char *)queue + 4);
+        *outNext = (void *)((F801B49D4 *)memoryPool)->f1(dataOffset, 0x2200);
     }
     *outFraction = fn_801B4D10((int)queue, tick);
     return 1;
