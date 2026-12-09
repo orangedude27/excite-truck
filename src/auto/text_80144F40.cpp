@@ -234,10 +234,14 @@ done:
 
 #pragma push
 #pragma processor 750
+/* Convert a game-space X to screen space for text drawing: center it about the
+ * 320-unit screen width, and in widescreen/letterbox modes classify an
+ * auto-justified (mode 0) entry by position (beyond ±180 => right/left, else
+ * center) and slide right/left-justified entries by ±106; finally add the
+ * current screen origin X. */
 extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
     f32 adjustedX = x - 320.0f;
     s32 mode = justification;
-    /* Convert a game-space X to screen space and slide it for letterbox/widescreen modes. */
     if ((isWidescreenMode() != 0) || (isLetterboxMode() != 0)) {
         if (mode == 0) {
             if (adjustedX < sTextJustifyLeftLimit) {
