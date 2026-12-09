@@ -398,7 +398,7 @@ void fn_8001BC38(void *, int, int, int, int);
 int statValueIsSet(void *);
 void *fn_8001BD38(void *, void *, int);
 void fn_8022D76C(void);
-extern char lbl_80344CE4[];
+extern char notSetText[];
 
 /* A "UITB" text table: rows of strings packed into one character buffer, each
    row rowSize bytes and each column a fixed offset/size inside it.
@@ -452,7 +452,7 @@ void fn_80257A8C(struct UITable *table) {
         if (statValueIsSet(&recordValue) != 0) {
             UITable_WriteCell(table, row, 1, fn_8001BD38(&recordValue, text, 0x14), 0);
         } else {
-            UITable_WriteCell(table, row, 1, &lbl_80344CE4, 0);
+            UITable_WriteCell(table, row, 1, &notSetText, 0);
         }
         row += 1;
     } while (row < 7);
