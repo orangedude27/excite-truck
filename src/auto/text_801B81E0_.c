@@ -9,7 +9,7 @@ extern void *lbl_8055E744;
 extern void *operatorNew(int, const char *);
 extern void *getContestSlotEntry(int);
 extern int fn_801B81E0(void *);
-extern void fn_80161618(void);
+extern void initContestEntryList(void);
 extern char lbl_8033676C[];
 extern char lbl_8033677C[];
 extern char lbl_8033678C[];
@@ -214,7 +214,7 @@ extern "C" void fn_801B826C(const Arg_801B826C *arg0)
     void *object = *((void **)((char *)manager + 0x20));
     lbl_8055A910 = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
     lbl_8055E748 = 0;
-    fn_80161618();
+    initContestEntryList();
     lbl_8055E750 = lbl_80562744;
 }
 #pragma dont_inline reset

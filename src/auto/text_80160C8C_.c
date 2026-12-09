@@ -738,7 +738,7 @@ test:
     return total;
 }
 
-void fn_80161618(void) {
+void initContestEntryList(void) {
     /* Initialize runtime state: read a base value via getCurrentIdentSlot and register
        it (value+0xC) with LoadIntOptionValue using lbl_8055A0B0/lbl_8055A0B8, clear
        flags, run fn_80160CF4, cache the first item/id from the list at
@@ -2331,7 +2331,7 @@ extern "C" void fn_801636E0(void *arg0) {
     extern void fn_801EA140(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
-    extern s32 fn_8016D294(s32, s32, s32);
+    extern s32 RingChallengeMaster_SelectSet(s32, s32, s32);
     s32 i;
     u32 j;
     s32 firstOffset;
@@ -2344,8 +2344,8 @@ extern "C" void fn_801636E0(void *arg0) {
     self = (char *)arg0;
     i = 0;
     *(u8 *)((char *)arg0 + 0x10) = 0;
-    resetValue = lbl_8056184C;
     firstOffset = 0;
+    resetValue = lbl_8056184C;
     *(float *)((char *)arg0 + 0xC) = resetValue;
     while (i < *(s32 *)(self + 0x38)) {
         void *obj = *(void **)(self + 4);
@@ -2389,7 +2389,7 @@ extern "C" void fn_801636E0(void *arg0) {
     *(u8 *)(self + 0x56D) = 0;
     *(float *)(self + 0x574) = resetValue;
     if (lbl_8055E304 > 0)
-        fn_8016D294(0, 0, lbl_8055E304 - 1);
+        RingChallengeMaster_SelectSet(0, 0, lbl_8055E304 - 1);
 }
 #pragma cplusplus reset
 #pragma scheduling on
@@ -3267,7 +3267,7 @@ extern s32 lbl_8055E4D0;
 #define car_table lbl_804348E8
 #define car_count lbl_8055E4D0
 /* The challenge sub-task list (data pointer, count, capacity and an inline
- * array of pointers -- see fn_80161618), and the entry the player picked, which
+ * array of pointers -- see initContestEntryList), and the entry the player picked, which
  * the manager makes its current sub-task (lbl_8055E300). */
 #define subtask_list sItemRegistry
 #define selected_subtask_index lbl_8055E304
