@@ -26,7 +26,7 @@ typedef struct SingleMovieInfo {
     struct SingleMovieInfo *next; /* 0x44 the entry this one pushes off the head */
 } SingleMovieInfo;                /* 0x48: the node the heap tag "single_movie_info" names */
 
-extern void fn_802E12DC(void *); /* video.c: play/advance a movie */
+extern void BinkMovie_Update(void *); /* video.c: play/advance a movie */
 extern void BinkMovie_Unload(void *); /* video.c: drMovieUnload, close a movie */
 extern void fn_80128668(void *); /* free an allocated object block */
 extern s32 lbl_805600F8; /* head of the "single_movie_info" list; while it is set that
@@ -194,7 +194,7 @@ s32 movieMatchesName(char *record, void *movieName) {
 }
 /* Advance/play, for this frame, the movie whose handle the MoviePlayInfo record holds. */
 void moviePlay(MoviePlayInfo *record) {
-    fn_802E12DC(record->handle);
+    BinkMovie_Update(record->handle);
 }
 
 /* Destroy the given movie object when no current movie is set. */

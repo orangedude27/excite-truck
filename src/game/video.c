@@ -1108,7 +1108,7 @@ s32 fn_802E11A4(const char *name, u8 mode) {
 #pragma opt_common_subs off
 /* Per-frame Bink movie update: close a movie that reports an error, open one if
  * none is loaded, then pump its frame and resync the frame timer when it drifts. */
-void fn_802E12DC(void) {
+void BinkMovie_Update(void) {
     struct BinkMovieInfo *movie = (struct BinkMovieInfo *)fn_802E0BA4();
     s32 nowMs;
     if (movie->binkHandle != 0 &&
