@@ -22,7 +22,7 @@ extern char lbl_80344CF0[];
 extern int lbl_80563AA8, lbl_80563AB0;
 extern int lbl_8055B860, lbl_8055BAB8, lbl_8055C1D8, lbl_8055C1E0, lbl_8055C1E8, lbl_8055C1F0;
 extern void fn_80236914(void);
-int fn_80012818(void);
+int getEveRecordCount(void);
 void *getEveRecord(int);
 void *fn_80012870(int, int);
 char *getEventEnvironName(void *);
@@ -258,7 +258,7 @@ extern "C" void buildProfileSelectorTable(void *arg0, void *arg1) {
 
     selector->selectedIndex = 0;
     eventIndex = 0;
-    while (eventIndex < fn_80012818()) {
+    while (eventIndex < getEveRecordCount()) {
         eventRecord = (Entry *)getEveRecord(eventIndex);
         matched = 0;
         contestIndex = 0;

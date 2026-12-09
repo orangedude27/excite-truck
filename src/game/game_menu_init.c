@@ -140,7 +140,7 @@ DECL_SECTION(".sdata") extern int lbl_80558900;
 DECL_SECTION(".sdata2") extern const f32 lbl_80560100;
 extern void fn_800125C4(void);
 extern void fn_80012628(void);
-extern int fn_80012818(void);
+extern int getEveRecordCount(void);
 extern void fn_80016354(void);
 extern void fn_800163F0(void);
 extern void fn_80018F40(void);
@@ -370,7 +370,7 @@ int resolveMenuEntry(const char *menuName)
     PrepareMenuSelectionLookup();
     SaveMenuFlag(&savedMenuActiveFlag);
     entryIndex = 0;
-    eventIndex = fn_80012818();
+    eventIndex = getEveRecordCount();
     selectionPrefix = selectionString[0];
     if (selectionPrefix == '$' || selectionPrefix == '@') {
         resolved = findContestEntryByName(&eventIndex, &entryIndex, selectionString + 1);
@@ -513,7 +513,7 @@ int fn_80005044(int* eventIndex, int* subIndex, const char* trackName) {
     int found = 0;
     int i;
 
-    for (i = 0; i < fn_80012818(); i++) {
+    for (i = 0; i < getEveRecordCount(); i++) {
         struct EventRecord *event = (struct EventRecord *)getEveRecord(i);
         if (stricmp(trackName, event->track) == 0) {
             *eventIndex = i;
@@ -542,7 +542,7 @@ extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char
     int found = 0;
     int eventId;
     /* Look up a contest entry by its contestant's name (case-insensitive): scan every registered event's entries and, on a match, write the event and entry indices to the outputs and return 1; return 0 if none match. */
-    for (eventId = 0; eventId < fn_80012818(); eventId++) {
+    for (eventId = 0; eventId < getEveRecordCount(); eventId++) {
         u8* eventRecord = getEveRecord(eventId);
         int entryIndex;
         for (entryIndex = 0; entryIndex < *(int*)(eventRecord + 0x70); entryIndex++) {
@@ -572,7 +572,7 @@ int fn_800050D0(int* eventIndex, int* subIndex, const char* name) {
     int found = 0;
     int i;
 
-    for (i = 0; i < fn_80012818(); i++) {
+    for (i = 0; i < getEveRecordCount(); i++) {
         u8* eventRecord = getEveRecord(i);
         if (stricmp((const char*)(eventRecord + 0x28), name) == 0) {
             *eventIndex = i;

@@ -184,7 +184,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void fn_8027BCD0(void *);
     extern s32 getEventDisplayName(s32);
     extern const char *getEventEnvironName(s32);
-    extern int fn_80012818(void);
+    extern int getEveRecordCount(void);
     extern int getEveRecord();
     extern int getContestSlotCount(void);
     extern void *getContestSlotEntry(s32);
@@ -375,7 +375,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     }
     qsortWrapper(movieSel.items, movieSel.count, 8, (void *)fn_8024A4B8);
 
-    if (initialArg0 >= 0 && initialArg0 < fn_80012818()) {
+    if (initialArg0 >= 0 && initialArg0 < getEveRecordCount()) {
         const char *envName = getEventEnvironName(getEveRecord(initialArg0) + 8);
         for (j = 0; j < movieSel.count; j++) {
             if (stricmp(envName, (const char *)movieSel.items[j * 2 + 1]) == 0) {
@@ -744,7 +744,7 @@ void fn_8024A4C4(s32 out0, s32 out1, s32 out2) {
     fn_8024974C(out0, out1, out2, 0);
 }
 
-extern int fn_80012818(void);
+extern int getEveRecordCount(void);
 extern int getEveRecord();
 extern int fn_80012870();
 extern void LoadIntOptionValue(s32, s32, s32 *);
@@ -799,7 +799,7 @@ s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
     key = -1;
 
     scanIndex = *cupIndex;
-    if (scanIndex >= 0 && scanIndex < fn_80012818()) {
+    if (scanIndex >= 0 && scanIndex < getEveRecordCount()) {
         record = (void *)getEveRecord(scanIndex);
         entryCount = *eventIndex;
         if (entryCount >= 0 && entryCount < *(s32 *)((u8 *)record + 0x70)) {

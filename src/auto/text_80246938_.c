@@ -104,7 +104,7 @@ extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
 extern s32 runCupTileSelectScreen(void);
 extern s32 fn_80278A1C(const char *);
-extern s32 fn_80012818(void);
+extern s32 getEveRecordCount(void);
 extern void *getEveRecord(s32);
 extern void fn_8020C91C(s32);
 extern void gameDoEvent(s32, s32);
@@ -524,7 +524,7 @@ loop_items:
     rootIndex++;
 
 loop_check:
-    if (rootIndex < fn_80012818()) {
+    if (rootIndex < getEveRecordCount()) {
         goto loop_items;
     }
 

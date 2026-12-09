@@ -90,7 +90,7 @@ void* getGameMode(void) {
 }
 
 extern void *eveCount;
-void* fn_80012818(void) {
+void* getEveRecordCount(void) {
     /* Return the number of event/menu entries currently registered in the
      * eveRecordTable table (global counter eveCount, capped at 0x23). */
     return eveCount;
