@@ -150,7 +150,7 @@ extern char s_floatEpsilon[];
 extern f32 lbl_80564854;
 extern s32 sScreenWidth, sScreenHeight;
 void fn_802A5A90(void);
-void fn_802A6D68(void *);
+void drawRainParticles(void *);
 void gxDisableFog(void);
 void fn_802A5FE4(void *);
 void *fn_801E7E34(void);
@@ -279,7 +279,7 @@ void drawWeatherEffects(void) {
 
     activeSystem = gRainSystem;
     if (activeSystem != 0) {
-        fn_802A6D68((void *)activeSystem);
+        drawRainParticles((void *)activeSystem);
     } else {
         activeSystem = gSnowSystem;
         if (activeSystem != 0)
@@ -1431,7 +1431,7 @@ extern void fn_801E5348(void);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
-void fn_802A6D68(void *arg0) {
+void drawRainParticles(void *arg0) {
     float savedScale;
     /* Update particles for arg0 and draw them if setup succeeds. */
     if (*(int *)((char *)arg0 + 4) >= 1) {
