@@ -317,7 +317,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern char lbl_8055BA68[], lbl_8055BA60[], lbl_8055BA50[], lbl_8055BA48[], lbl_8055BA40[], lbl_8055BA58[];
     extern char lbl_80340930[], lbl_80340940[], lbl_8034095C[], lbl_80340970[], lbl_803409DC[], lbl_803409E8[], lbl_80340A44[], lbl_80340A50[], lbl_80340A74[], lbl_80340AA4[], lbl_80340A18[], lbl_803409F4[], lbl_803409A8[], lbl_80340984[];
     extern char lbl_8055F0C6;
-    extern float s_zeroTime, lbl_805636E4;
+    extern float s_zeroTime, s_one;
     extern void *getQuietValueFile(char *);
     extern int fn_8002B1D8(const char *, const char *, int);
     extern void *operatorNew(int, char *);
@@ -782,7 +782,7 @@ extern char *gameStrrchr(char *, int);
 void fn_80237A9C(void) {
 }
 
-extern float lbl_805636E4;
+extern float s_one;
 #pragma push
 #pragma cplusplus on
 class AnimeValueIface { public: virtual void _d0(); virtual float get(); virtual void set(float); };
@@ -827,9 +827,9 @@ void uiAnime_scriptGetSetValue(int channel, float *valuesOut, float valueIn)
         if ((unsigned char)lbl_8055F0C0[0x20] != 0) valuesOut[1] = s_zeroTime;
     } else {
         if (channel == 3) {
-            if ((unsigned char)lbl_8055F0C0[0x21] != 0) value = lbl_805636E4 - valueIn;
+            if ((unsigned char)lbl_8055F0C0[0x21] != 0) value = s_one - valueIn;
         } else {
-            if ((unsigned char)lbl_8055F0C0[0x21] == 0) value = lbl_805636E4 - valueIn;
+            if ((unsigned char)lbl_8055F0C0[0x21] == 0) value = s_one - valueIn;
         }
         if ((unsigned int)(channel == 3) == (unsigned char)lbl_8055F0C0[0x21]) {
             manager = *(void **)(lbl_8055F0C0 + 0x2C);
@@ -1045,11 +1045,11 @@ void applyUiAnimeTracks(void *arg0, float value) {
     struct Pos pos2, pos1;
     union Pair interpolated;
     register float one, zero, time, epsilon;
-    value = lbl_805636E4 < value ? lbl_805636E4 : value;
+    value = s_one < value ? s_one : value;
     value = value > s_zeroTime ? value : s_zeroTime;
     time = anim->duration * value;
     ap=a; bp=b; cp=c;
-    zero=s_zeroTime; one=lbl_805636E4; epsilon=lbl_805636E8;
+    zero=s_zeroTime; one=s_one; epsilon=lbl_805636E8;
     i=0; offset=0;
     for(;i<anim->count;i++) {
         int index, j, keyoffset, n;
@@ -1137,7 +1137,7 @@ void fn_802383FC(TrailMgr *mgr) {
 
     now = getActiveTimeSeconds();
     zero = s_zeroTime;
-    one = lbl_805636E4;
+    one = s_one;
     ap = a;
     epsilon = lbl_805636E8;
     bp = b;
