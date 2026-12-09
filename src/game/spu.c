@@ -389,6 +389,7 @@ extern void SpuSpeaker_SetVolume(int, float);
 #define gMixBuffer      lbl_8055FFB0   /* CPU side of that ARAM block */
 #define gSpuSamples     lbl_8055FF90   /* "SpuSample": 256 slots of 0xB0 */
 #define gSpuChannels    lbl_8055FF94   /* "SpuChannel": the 32 voice channels */
+#define gSpuActiveVoices lbl_8055FF98  /* how many channels are handed out */
 #define gSoundSlotTable gSpuSoundSlotTable   /* "Spucache" */
 #define gSoundSlotCount gSpuSoundSlotCount   /* entries of it in use */
 #define gSpuRunning     lbl_8055FFA5   /* the voice refill (SpuVoiceRefillCallback) may run */
