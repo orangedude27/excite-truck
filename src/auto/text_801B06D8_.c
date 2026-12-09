@@ -32,7 +32,7 @@ extern void *memset(void *, int, unsigned long);
 extern void *sDeitySlotCount; /* count (s32) of deity slot indices in the order table lbl_80435C30 */
 extern u8 sDeadlineArmed;
 extern f32 sDeadline;
-extern s32 lbl_8055E688;
+extern s32 sDeityScheduleBaseTime;
 extern s32 lbl_8055E66C;
 extern s32 lbl_8055E670;
 extern void *sDeitySlotCutoff;
@@ -1297,7 +1297,7 @@ extern "C" void fn_801B1B30(void *arg0) {
             sDeityUpdateQueue[16] = sDeityUpdateQueue[16] + 1;
         }
         if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) == 0) {
-            (*(s32 *)((char *)(arg0) + 0x74)) = (s32) lbl_8055E688;
+            (*(s32 *)((char *)(arg0) + 0x74)) = (s32) sDeityScheduleBaseTime;
         }
     }
     if (var_r31 == 1) {
@@ -1518,7 +1518,7 @@ void fn_801B2320(void) {
     /* Snapshot the current scene's clock into the global scheduling base time:
        the root object returned by fn_80178C9C holds a container at +0x2C whose
        +0x18 field is the tick used to schedule AI truck spawns. */
-    lbl_8055E688 = *(s32 *)((u8 *)*(void **)((u8 *)fn_80178C9C() + 0x2C) + 0x18);
+    sDeityScheduleBaseTime = *(s32 *)((u8 *)*(void **)((u8 *)fn_80178C9C() + 0x2C) + 0x18);
 }
 
 void fn_801B234C(f32 deadline) {
@@ -1609,7 +1609,7 @@ void applyPendingDeityUpdates(void) {
     goto check_first;
 first_loop:
     objectIndex = entryPtr[0];
-    baseTime = *(volatile s32 *)&lbl_8055E688;
+    baseTime = *(volatile s32 *)&sDeityScheduleBaseTime;
     object = (u8 *)sDeitySlotTable + (objectIndex << 7);
     scheduledTime = baseTime - i + 9;
     if (*(u8 *)((u8 *)object + 0x78) == 0)
