@@ -275,11 +275,11 @@ unsigned int fn_801D37AC(void *phob) {
 }
 
 extern int sPhobTypeTable[];
-extern char lbl_803383E4[];
+extern char sMutPhobInvalidTypeMsg[];
 extern int stricmp(const char *, const char *);
 /* Look up a physics object ("phob") type id by name in sPhobTypeTable (pairs of
  * name string and type id: sphere=1, tube=2, hinged=3, cube=4). Returns 0 and
- * logs lbl_803383E4 ("mut_phob: invalid type '%s'") if the name is unknown. */
+ * logs sMutPhobInvalidTypeMsg ("mut_phob: invalid type '%s'") if the name is unknown. */
 int phobTypeFromName(const char *typeName) {
     int table[8];
     int *src = sPhobTypeTable;
@@ -301,7 +301,7 @@ int phobTypeFromName(const char *typeName) {
         ++i;
         entry += 2;
     } while (i < 4);
-    Abend_Panic(lbl_803383E4, typeName);
+    Abend_Panic(sMutPhobInvalidTypeMsg, typeName);
     return 0;
 }
 
