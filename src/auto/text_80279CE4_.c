@@ -62,7 +62,7 @@ struct File_80279F58 {
 #pragma cplusplus reset
 
 
-extern unsigned char lbl_804A1968[];
+extern unsigned char sCarSetupTweakTable[];
 extern void *memset(void *, int, unsigned int);
 extern int getValueFile(const char *);
 extern void releaseValueFile(void *);
@@ -72,10 +72,10 @@ extern int sprintf(char *, const char *, ...);
 extern const char lbl_80347A08[];
 extern const char lbl_80347A1C[];
 extern const float lbl_80564120;
-/* Clear the 32-entry race-event name/data table (lbl_804A1968, 0x44 bytes per entry). */
+/* Clear the 32-entry race-event name/data table (sCarSetupTweakTable, 0x44 bytes per entry). */
 void fn_80279CE4(void) {
     #pragma scheduling invalid_target
-    unsigned char *entry = lbl_804A1968;
+    unsigned char *entry = sCarSetupTweakTable;
     int index = 0;
     do {
         memset(entry, 0, 0x44);
@@ -335,7 +335,7 @@ char *getCarSetupTweakMatrix(char *arg0) {
     char *dst;
 
     input = arg0;
-    entry = (char *)lbl_804A1968;
+    entry = (char *)sCarSetupTweakTable;
     i = 0;
     /* Search the fixed 32-entry name table for an existing match; if found,
        return the pointer to its associated data (entry + 0x20). */
@@ -349,7 +349,7 @@ char *getCarSetupTweakMatrix(char *arg0) {
 
     /* Otherwise claim the first empty slot, copy the name (up to 0x20 bytes),
        initialize its data, and return it; log and fail if the table is full. */
-    entry = (char *)lbl_804A1968;
+    entry = (char *)sCarSetupTweakTable;
     for (i = 0; i < 0x20; i++) {
         if (*entry == 0) {
             dst = entry;
