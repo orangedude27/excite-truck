@@ -78,30 +78,30 @@ void fn_8028CF64(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void drawSkidMarks(void) {
+/* Draws pending skid marks for each terrain handler (batch scaled by player speed) while the skid system is active. */ void drawSkidMarks(void) {
     /* Update active entries in the table, processing those with pending work and restoring the previous timer state. */
-    int *entry;
-    int i;
-    float scale;
-    float savedTime;
+    int *skidDef;
+    int defIndex;
+    float widthScale;
+    float savedLodBias;
     if (sSkidSystemActive != 0) {
-        savedTime = fn_802C9A4C(lbl_8055F710);
+        savedLodBias = fn_802C9A4C(lbl_8055F710);
         fn_802C9648(sSkidClipScale);
-        entry = &sSkidHandlers;
-        scale = sSkidWidthScale;
-        for (i = 0; i < *(volatile int *)&sSkidHandlerCount; i++) {
-            if (entry[6] > 1) {
-                DrawList_ResetAndBeginMode2(entry[0]);
-                if (fn_801E5370(entry[6], 4, scale * GetPlayerSpeed(-1)) != 0) {
-                    fn_8028D7C0(i);
+        skidDef = &sSkidHandlers;
+        widthScale = sSkidWidthScale;
+        for (defIndex = 0; defIndex < *(volatile int *)&sSkidHandlerCount; defIndex++) {
+            if (skidDef[6] > 1) {
+                DrawList_ResetAndBeginMode2(skidDef[0]);
+                if (fn_801E5370(skidDef[6], 4, widthScale * GetPlayerSpeed(-1)) != 0) {
+                    fn_8028D7C0(defIndex);
                     fn_801E58FC();
                 }
                 DrawList_RestoreNormalMode();
             }
-            entry = (int *)((char *)entry + 0x1C);
+            skidDef = (int *)((char *)skidDef + 0x1C);
         }
         DrawList_reapplyProjection();
-        fn_802C9A4C(savedTime);
+        fn_802C9A4C(savedLodBias);
     }
 }
 #pragma pop
