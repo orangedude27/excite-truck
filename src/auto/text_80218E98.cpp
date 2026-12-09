@@ -5247,7 +5247,7 @@ extern "C" void fn_80220B3C(void *widget) {
         ((VfObj *)widget)->vf13();
 }
 
-extern "C" void fn_80220B5C(void *widget, s32 canvas) {
+extern "C" void drawSliderBarOnCanvas(void *widget, s32 canvas) {
     /* Draw this slider's track and fill on the given canvas: the track image
        (+0x248) spans the widget's full width at (x,y), and the fill image
        (+0x24C) spans a proportion of that width (inset by 5 pixels) from the
