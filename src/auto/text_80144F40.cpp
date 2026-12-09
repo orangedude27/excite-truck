@@ -10,7 +10,7 @@ extern "C" void *collectNamedItems(void *, const char *, s32);
 extern "C" void *collectNamedTextEntries(void *, const char *, s32);
 extern "C" void *collectNamedTextSizeEntries(void *, const char *, s32);
 extern "C" void *buildGartSetTable(void *, const char *, s32);
-extern "C" u8 lbl_8055E208;
+extern "C" u8 legacyTextCoords;
 
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *getQuietValueFile(s32);
@@ -335,14 +335,14 @@ extern "C" void initBasicTextEntry(void *outEntry, void *propertySource) {
         virtual f32 f7(const char *);
     };
     extern char lbl_8032CF18[];
-    extern u8 lbl_8055E208;
+    extern u8 legacyTextCoords;
     extern f32 legacyTextScreenX(f32);
     extern f32 legacyTextScreenY(f32);
     Obj *obj = (Obj *)propertySource;
     *(s32 *)outEntry = obj->f3(lbl_80559DD0);
     *(f32 *)((u8 *)outEntry + 4) = obj->f7(lbl_80559DD8);
     *(f32 *)((u8 *)outEntry + 8) = obj->f7(lbl_80559DDC);
-    if (lbl_8055E208) {
+    if (legacyTextCoords) {
         *(f32 *)((u8 *)outEntry + 4) = legacyTextScreenX(*(f32 *)((u8 *)outEntry + 4));
         *(f32 *)((u8 *)outEntry + 8) = legacyTextScreenY(*(f32 *)((u8 *)outEntry + 8));
     }
@@ -840,13 +840,13 @@ extern "C" void createSaveObject(s32 arg0) {
     }
     *(void **)(object + 0x28) = getQuietValueFile(arg0);
     if (*(void **)(object + 0x28) != 0) {
-        lbl_8055E208 = 1;
+        legacyTextCoords = 1;
         if (((Config *)*(void **)(object + 0x28))->has(lbl_80559E20) != 0) {
             void *properties = ((Config *)*(void **)(object + 0x28))->getObject(lbl_80559E20);
             s32 value = ((Properties *)properties)->set(lbl_80559E28, 1) ^ 1;
             s32 half = value >> 1;
             value = (value & 1) - half;
-            lbl_8055E208 = (s8)((u32)value >> 31);
+            legacyTextCoords = (s8)((u32)value >> 31);
         }
         *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), lbl_80559E30);
         *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), lbl_80559E34);
