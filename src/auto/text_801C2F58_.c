@@ -35,7 +35,7 @@ extern void DBPrintf_80179758(const char *, ...);
                                 * threshold in fn_801C6B70 */
 
 /* Text field the debug menu's "set ..." items read; the strings it copies into
- * hold space-separated name lists, which fn_801C3954 turns into a player mask
+ * hold space-separated name lists, which parseWhoListMask turns into a player mask
  * (the entry mask is mask(sWhoList) & ~mask(sWhoNotList)). */
 #define sInputLine           consoleLine /* 256-byte line the on-screen text field edits */
 #define sWhoList             lbl_80438280 /* names the entry applies to */
@@ -289,7 +289,7 @@ s32 fn_801C3508(s32 mask, s32 player) {
 #pragma dont_inline on
 // Turns one "who" token of an interlude (cutscene script) command into a mask of
 // player bits: the words below, or a player number ("3", "-2" counts back from
-// the last player). fn_801C3954 ORs the tokens of a whole list together.
+// the last player). parseWhoListMask ORs the tokens of a whole list together.
 s32 parseInterludeWhoMask(char *who) {
     extern char lbl_8055A95C[7];  // "nobody"
     extern char lbl_8055A964[7];  // "all"
@@ -335,7 +335,7 @@ s32 parseInterludeWhoMask(char *who) {
 #pragma dont_inline reset
 
 #pragma auto_inline off
-s32 fn_801C3954(s32 arg0) {
+s32 parseWhoListMask(s32 arg0) {
     /* Parse a space-separated list of "who" tokens into a combined player mask. */
     char buf[0x100];
     char *token;
@@ -2257,8 +2257,8 @@ void fn_801C7C04(void) {
     *(s32 *)(obj + 0x210) = lbl_8055E848;
     strcpy(obj + 0x10, base + 0x4F8);
     strcpy(obj + 0x110, base + 0x5F8);
-    *(s32 *)(obj + 0xC) = fn_801C3954((s32)obj + 0x10);
-    *(s32 *)(obj + 0xC) &= ~fn_801C3954((s32)obj + 0x110);
+    *(s32 *)(obj + 0xC) = parseWhoListMask((s32)obj + 0x10);
+    *(s32 *)(obj + 0xC) &= ~parseWhoListMask((s32)obj + 0x110);
     *(f32 *)(obj + 0x214) = lbl_8055E84C;
     switch (*(s32 *)(obj + 0x210)) {
     case 2:
@@ -2354,8 +2354,8 @@ void fn_801C7FE4(void) {
     *(s32 *)((char *)obj + 0xC) = lbl_8055E850;
     strcpy((char *)obj + 0x14, (char *)base + 0x4F8);
     strcpy((char *)obj + 0x114, (char *)base + 0x5F8);
-    *(s32 *)((char *)obj + 0x10) = fn_801C3954((s32)obj + 0x14);
-    *(s32 *)((char *)obj + 0x10) &= ~fn_801C3954((s32)obj + 0x114);
+    *(s32 *)((char *)obj + 0x10) = parseWhoListMask((s32)obj + 0x14);
+    *(s32 *)((char *)obj + 0x10) &= ~parseWhoListMask((s32)obj + 0x114);
     *(f32 *)((char *)obj + 0x214) = *(f32 *)((char *)base + 0x4E0);
     ((f32 *)((char *)obj + 0x218))[0] = ((f32 *)((char *)base + 0x4E0))[1];
     ((f32 *)((char *)obj + 0x218))[1] = ((f32 *)((char *)base + 0x4E0))[2];
@@ -2493,8 +2493,8 @@ void fn_801C82E0(void) {
     *(s32 *)((char *)obj + 0x210) = lbl_8055E854;
     strcpy((char *)obj + 0x10, (char *)base + 0x720);
     strcpy((char *)obj + 0x110, (char *)base + 0x820);
-    *(s32 *)((char *)obj + 0xC) = fn_801C3954((s32)obj + 0x10);
-    *(s32 *)((char *)obj + 0xC) &= ~fn_801C3954((s32)obj + 0x110);
+    *(s32 *)((char *)obj + 0xC) = parseWhoListMask((s32)obj + 0x10);
+    *(s32 *)((char *)obj + 0xC) &= ~parseWhoListMask((s32)obj + 0x110);
     *(f32 *)((char *)obj + 0x21C) = lbl_8055E85C;
     *(f32 *)((char *)obj + 0x220) = lbl_8055E860;
     *(f32 *)((char *)obj + 0x218) = sInterludeTime;
