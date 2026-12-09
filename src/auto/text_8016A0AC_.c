@@ -63,7 +63,7 @@ extern char lbl_80330540[];
 extern char lbl_80330578[];
 extern char lbl_803305A0[];
 extern char lbl_803305D8[];
-extern char lbl_80430318[];
+extern char sModelRecordTable[];
 extern char lbl_8055A1D0[];
 extern char lbl_8055A1D8[];
 extern char lbl_8055A1E0[];
@@ -112,7 +112,7 @@ void registerSceneObjects(void* unused) {
 
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
 extern void* fn_8016B550(void*, s32);
-extern char lbl_80430318[];
+extern char sModelRecordTable[];
 extern Ctr804302F0 lbl_804302F0;
 extern f32 lbl_80561958;
 extern f32 lbl_8056195C;
@@ -138,14 +138,14 @@ void fn_8016A0D4(void) {
         goto check_record;
     next_record:
         recordIndex++;
-        record = (u8 *)(*(s32 *)lbl_80430318) + recordOffset;
+        record = (u8 *)(*(s32 *)sModelRecordTable) + recordOffset;
         record[0x3C] = 0;
         recordOffset += 0x48;
         record[0x3D] = 0;
         *(f32 *)(record + 0x40) = resetValue2;
         *(f32 *)(record + 0x44) = resetValue1;
     check_record:
-        if (recordIndex < *(s32 *)(lbl_80430318 + 4))
+        if (recordIndex < *(s32 *)(sModelRecordTable + 4))
             goto next_record;
     }
 }
@@ -172,7 +172,7 @@ s32 activateModelEntry(const char *name) {
             entry[0x28] = 1;
             recordIdx = 0;
             while (recordIdx < *(s32 *)(entry + 0x24)) {
-                record = (u8 *)*(s32 *)lbl_80430318 + ((*(s32 *)(entry + 0x20) + recordIdx) * 0x48);
+                record = (u8 *)*(s32 *)sModelRecordTable + ((*(s32 *)(entry + 0x20) + recordIdx) * 0x48);
                 record[0x3d] = 0;
                 *(f32 *)(record + 0x40) = resetTime;
                 record[0x3c] = 1;
@@ -205,7 +205,7 @@ void fn_8016A240(const char *name) {
             group[0x28] = 0;
             instanceIndex = 0;
             while (instanceIndex < *(s32 *)(group + 0x24)) {
-                instance = (u8 *)*(s32 *)lbl_80430318 + ((*(s32 *)(group + 0x20) + instanceIndex) * 0x48);
+                instance = (u8 *)*(s32 *)sModelRecordTable + ((*(s32 *)(group + 0x20) + instanceIndex) * 0x48);
                 if (instance[0x3c] != 0) {
                     instance[0x3c] = 0;
                     *(f32 *)(instance + 0x44) = sCurrentGameTime;
@@ -228,7 +228,7 @@ extern f32 lbl_80561960;
 #pragma processor 750
 /* Activate nearby unvisited records for the player object and return how many were activated. */ s32 activateNearbyRecords(void)
 {
-  /* Activate nearby entries in lbl_80430318 for the current player object:
+  /* Activate nearby entries in sModelRecordTable for the current player object:
      mark each unvisited active entry within radius as visited, record the time,
      and return how many were activated this call. */
   f32 radiusBonus;
@@ -250,11 +250,11 @@ extern f32 lbl_80561960;
     activatedCount = 0;
     index = 0;
     offset = 0;
-    while (index < *(s32 *)(lbl_80430318 + 4))
+    while (index < *(s32 *)(sModelRecordTable + 4))
     {
       activated = 0;
       candidate = 0;
-      entry = (u8 *)(*(s32 *)lbl_80430318 + offset);
+      entry = (u8 *)(*(s32 *)sModelRecordTable + offset);
       if (entry[0x3c] && !entry[0x3d])
       {
         candidate = 1;
@@ -311,7 +311,7 @@ void fn_8016A438(void)
     j = *((s32 *) (ent + 0x24));
     while ((j--) > 0)
     {
-      rec = (*((char **) lbl_80430318)) + (((*((s32 *) (ent + 0x20))) + j) * 0x48);
+      rec = (*((char **) sModelRecordTable)) + (((*((s32 *) (ent + 0x20))) + j) * 0x48);
       if ((*((u8 *) rec)) == 0)
       {
         continue;
@@ -383,7 +383,7 @@ FloatPair8016A6B0 fn_8016A6B0(const char *arg0, s32 arg1) {
     recordOffset = 0;
     while (index < sModelEntryTable.unk_0x4) {
         if (stricmp(sModelEntryTable.unk_0x0 + nameOffset + 1, arg0) == 0) {
-            char *records = *(char **)lbl_80430318;
+            char *records = *(char **)sModelRecordTable;
             if (arg1 == *(s32 *)(records + recordOffset + 4)) {
                 FloatPair8016A6B0 result;
                 result.second = *(f32 *)(records + index * 0x48 + 0x38);
@@ -427,7 +427,7 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
         recordOffset = 0;
         while (groupIndex < sModelEntryTable.unk_0x4) {
             if (stricmp(sModelEntryTable.unk_0x0 + groupNameOffset + 1, wantedName) == 0) {
-                char *record = *(char **)lbl_80430318 + recordOffset;
+                char *record = *(char **)sModelRecordTable + recordOffset;
                 f32 delta[3];
                 delta[0] = *(f32 *)(record + 0x30) - *(f32 *)((char *)object + 0x60);
                 delta[1] = *(f32 *)(record + 0x34) - *(f32 *)((char *)object + 0x64);
@@ -760,7 +760,7 @@ void *fn_8016B550(void *object, s32 shouldFree) {
  * the record manager had no array to destroy. */
 int fn_8016B598(void) {
     #define gModelEntryManager sModelEntryTable
-    #define gModelRecordManager lbl_80430318
+    #define gModelRecordManager sModelRecordTable
     if (*(void **)((char *)&gModelEntryManager + 0x10) != 0) {
         freeArrayWithCallback(*(void **)((char *)&gModelEntryManager + 0x10), (void *(*)(void *, s32))fn_8016B4FC);
         *(s32 *)((char *)&gModelEntryManager + 0x10) = 0;
