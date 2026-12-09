@@ -64,7 +64,7 @@ done:
     }
 }
 
-extern char lbl_8033A354[];
+extern char sNoHandlerForEvtTypeMsg[];
 #pragma scheduling invalid_target
 #pragma push
 #pragma optimize_for_size on
@@ -100,7 +100,7 @@ extern char lbl_8033A354[];
         if (bytesConsumed != -1) {
             offset = offset + bytesConsumed + 1;
         } else {
-            Abend_Panic(lbl_8033A354, *((volatile unsigned char *)script + offset + 4));
+            Abend_Panic(sNoHandlerForEvtTypeMsg, *((volatile unsigned char *)script + offset + 4));
             return;
         }
     }
