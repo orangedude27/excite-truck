@@ -1894,39 +1894,39 @@ extern "C" s32 checkStageItemsEnabled(void *arg0) {
 extern "C" void Event_RegisterHandler(void *, s32);
 extern "C" void fn_8020401C(void);
 __declspec(section ".sdata") extern const char lbl_8055B390[];
-extern "C" void initStaticGobSubsystem(void *context) {
+/* Initializes the StaticGOB/SolBuilder subsystem for a stage: loads its obstacle/track/tree value files, resets GOB state, allocates the static-object list head, resolves the anim and sound property managers, and registers the GOB-flag event handler. */ extern "C" void initStaticGobSubsystem(void *stageContext) {
     /* Initializes global subsystem state, logs setup strings, allocates a small handle slot, and registers callbacks. */
     extern s32 activeAnimCount;
     extern void *animPropertyManager;
     extern void *staticGobListDrawLast;
     extern u8 lbl_8055EC42;
     register u32 zero = 0;
-    s32 stringsBase = (s32)lbl_8033AF80;
-    void *allocated;
+    s32 stringPool = (s32)lbl_8033AF80;
+    void *listHeadSlot;
 
     placedObjectList = (void *)zero;
-    registerResourceOwner((const char *)(stringsBase + 0x3BC));
-    registerResourceOwner((const char *)(stringsBase + 0x3D4), context);
-    registerResourceOwner((const char *)(stringsBase + 0x39C));
-    registerResourceOwner((const char *)(stringsBase + 0x3E8));
+    registerResourceOwner((const char *)(stringPool + 0x3BC));
+    registerResourceOwner((const char *)(stringPool + 0x3D4), stageContext);
+    registerResourceOwner((const char *)(stringPool + 0x39C));
+    registerResourceOwner((const char *)(stringPool + 0x3E8));
 
     staticGobList = (void *)zero;
     lbl_8055EC3C = 1;
     staticGobListDrawLast = (void *)zero;
     staticGobIdTable = (void **)zero;
     staticGobCount = zero;
-    lbl_8055EC42 = (u8)checkStageItemsEnabled(context);
+    lbl_8055EC42 = (u8)checkStageItemsEnabled(stageContext);
     lbl_8055B1C8 = -0x4E20;
 
-    allocated = operatorNew(4, (void *)(stringsBase + 0x3F8));
-    if (allocated != 0)
-        *(s32 *)allocated = zero;
-    staticObjectListHead = (void **)allocated;
+    listHeadSlot = operatorNew(4, (void *)(stringPool + 0x3F8));
+    if (listHeadSlot != 0)
+        *(s32 *)listHeadSlot = zero;
+    staticObjectListHead = (void **)listHeadSlot;
     nextStaticObjectId = 0x2710;
     activeAnimCount = zero;
     animPropertyManager = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
     soundPropertyManager = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
-    ((void (*)(void *))fn_8020401C)(context);
+    ((void (*)(void *))fn_8020401C)(stageContext);
     Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
 }
 
