@@ -13,14 +13,14 @@ extern s32 bigPhobList;
 extern void fn_80128668(s32);
 extern void freeNewArrayBlock(s32);
 extern void *freePhobListHead;
-extern char lbl_80335EE0[];
+extern char phobListStrings[];
 extern void Abend_Panic(const char *, ...);
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Pop a node from the global free list (freePhobListHead), or log "PhobList: out of nodes" and return NULL. */
 void *fn_801B5F40(void) {
 #define sFreeNodeHead freePhobListHead
-#define sOutOfNodesMsg lbl_80335EE0
+#define sOutOfNodesMsg phobListStrings
     void *node = sFreeNodeHead;
     if (node) {
         sFreeNodeHead = ((void **)node)[1];
@@ -59,13 +59,13 @@ void initPhobPools(void) {
     void *memory;
 
     count = phobNodeCount;
-    memory = operatorNewArray((count << 3) + 0x10, lbl_80335EE0 + 0x18);
+    memory = operatorNewArray((count << 3) + 0x10, phobListStrings + 0x18);
     phobNodePool = constructNewArray(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
-    memory = operatorNewArray(0x9C50, lbl_80335EE0 + 0x28);
+    memory = operatorNewArray(0x9C50, phobListStrings + 0x28);
     phobGridLists = constructNewArray(memory, (void *)fn_801B608C, 0, 4, 0x2710);
     count = 0;
     freePhobListHead = 0;
-    node = operatorNew(4, lbl_80335EE0 + 0x34);
+    node = operatorNew(4, phobListStrings + 0x34);
     if (node != 0) {
         *(s32 *)node = count;
     }
