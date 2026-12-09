@@ -433,28 +433,22 @@ void HomeMenu_drawBlackFrame(void) {
  * and service the periodic callback each frame while the Home Menu is active,
  * then paint one final frame and clear the request. A guard prevents reentry. */
 void HomeMenu_drainHandover(void) {
-#define gHomeMenuActive HomeMenu_active
-#define gHandoverRequested lbl_805600EB
-#define gHandoverRunning lbl_805600ED
     u8 wasRequested;
 
-    if (gHandoverRunning != 0) {
+    if (lbl_805600ED != 0) {
         return;
     }
-    wasRequested = gHandoverRequested;
-    gHandoverRunning = 1;
+    wasRequested = lbl_805600EB;
+    lbl_805600ED = 1;
     if (wasRequested != 0) {
-        while ((u8)gHomeMenuActive != 0) {
+        while ((u8)HomeMenu_active != 0) {
             HomeMenu_drawBlackFrame();
             PumpSystemTasks();
         }
         HomeMenu_drawBlackFrame();
-        gHandoverRequested = 0;
+        lbl_805600EB = 0;
     }
-    gHandoverRunning = 0;
-#undef gHandoverRunning
-#undef gHandoverRequested
-#undef gHomeMenuActive
+    lbl_805600ED = 0;
 }
 
 #pragma dont_inline off
