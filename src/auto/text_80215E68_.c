@@ -258,7 +258,6 @@ void fn_80216194(void) {
     } while (pass++ < 3);
 }
 
-#define sWindowGroupTable lbl_804908C8
 #define sPrimaryGroup     sPrimaryUiGroup
 #define updateGroup       fn_80218464
 #pragma dont_inline on
