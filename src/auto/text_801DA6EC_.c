@@ -18,6 +18,21 @@ struct Ctx801DACA0 {
     char info[16];
 };
 #pragma cplusplus reset
+#pragma cplusplus on
+/* Virtual interface of a pathman client object. */
+struct PathManClient {
+    virtual float f0();
+    virtual float get();
+};
+/* Data layout of a pathman client: a list of path entries plus the client's name. */
+struct PathManClientData {
+    void *vtable;
+    void **items;
+    int count;
+    char padC[4];
+    char name[16];
+};
+#pragma cplusplus reset
 extern void *fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
 extern int lbl_80339288[];
