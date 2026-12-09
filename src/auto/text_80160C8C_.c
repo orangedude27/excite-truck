@@ -2848,7 +2848,7 @@ extern s32 setDrawListColor(s32);
 extern s32 setLightAmbientColor(s32);
 #pragma use_lmw_stmw off
 /* Draw each active entry's sprite when the object is initialized and drawing is enabled. */
-void drawEntryBeams(void *arg0, s32 arg1) {
+/* With the draw-list color/ambient forced, draw a 2-point beam effect (fn_802A96E8) for each active entry whose point table is set and whose drawing flag (+0xD8) is enabled, then restore both states. */ void drawEntryBeams(void *object, s32 arg1) {
     s32 entryOffset;
     s32 savedColorState;
     s32 savedDrawState;
@@ -2857,13 +2857,13 @@ void drawEntryBeams(void *arg0, s32 arg1) {
 
     savedColorState = setDrawListColor(-0x100);
     savedDrawState = setLightAmbientColor(0);
-    if (*(s32 *)((char *)arg0 + 0xA0) != -1) {
+    if (*(s32 *)((char *)object + 0xA0) != -1) {
         i = 0;
         entryOffset = 0;
-        while (i < *(s32 *)((char *)arg0 + 0xE4)) {
-            entry = (char *)*(void **)((char *)arg0 + 0xE0) + entryOffset;
-            if (*(u8 *)((char *)entry + 0x3C) != 0 && *(s32 *)((char *)entry + 0x34) != 0 && *(u8 *)((char *)arg0 + 0xD8) != 0) {
-                fn_802A96E8((char *)entry + 0xC, 2, *(s32 *)((char *)arg0 + 0xD4), *(s32 *)((char *)arg0 + 0xD0), 0);
+        while (i < *(s32 *)((char *)object + 0xE4)) {
+            entry = (char *)*(void **)((char *)object + 0xE0) + entryOffset;
+            if (*(u8 *)((char *)entry + 0x3C) != 0 && *(s32 *)((char *)entry + 0x34) != 0 && *(u8 *)((char *)object + 0xD8) != 0) {
+                fn_802A96E8((char *)entry + 0xC, 2, *(s32 *)((char *)object + 0xD4), *(s32 *)((char *)object + 0xD0), 0);
             }
             entryOffset += 0x48;
             i++;
