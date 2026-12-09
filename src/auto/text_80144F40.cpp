@@ -522,27 +522,46 @@ extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
     File_writef(output, lbl_80559E14); /* "end\r\n" */
 }
 #pragma scheduling on
-/* Dump each 0x28-byte entry of a table to arg1 using format strings in lbl_8032CEC8. */
-extern "C" void dumpArtTable(void *arg0, s32 arg1) {
-    char *base = lbl_8032CEC8;
+/* Dump the "tabular art" table: write the section header and column names, then each
+ * 0x28-byte entry's x, y, wid, hit, u0, v0, u1, v1, elem_just and name using the
+ * format strings in lbl_8032CEC8, and finish with "end". */
+extern "C" void dumpArtTable(void *table, s32 outputHandle) {
+    struct ArtEntry {
+        char *name;    /* +0x00 name string */
+        f32 x;         /* +0x04 screen x */
+        f32 y;         /* +0x08 screen y */
+        s32 elemJust;  /* +0x0C element justification */
+        f32 width;     /* +0x10 "wid" */
+        f32 hit;       /* +0x14 "hit" */
+        f32 u0;        /* +0x18 texture coord u0 */
+        f32 v0;        /* +0x1C texture coord v0 */
+        f32 u1;        /* +0x20 texture coord u1 */
+        f32 v1;        /* +0x24 texture coord v1 */
+    };
+    struct List {
+        ArtEntry *entries;
+        s32 count;
+    };
+    char *base = lbl_8032CEC8; /* format strings; "tabular art" block */
+    List *list = (List *)table;
     s32 offset;
     s32 i;
-    File_writef(arg1, base + 0x104);
-    File_writef(arg1, base + 0x114);
+    File_writef(outputHandle, base + 0x104);
+    File_writef(outputHandle, base + 0x114);
     i = 0;
     offset = 0;
-    while (i < *(s32 *)((u8 *)arg0 + 4)) {
-        u8 *entry = *(u8 **)arg0 + offset;
-        File_writef(arg1, base + 0x140,
-            *(f32 *)(entry + 4), *(f32 *)(entry + 8),
-            *(f32 *)(entry + 0x10), *(f32 *)(entry + 0x14),
-            *(f32 *)(entry + 0x18), *(f32 *)(entry + 0x1C),
-            *(f32 *)(entry + 0x20), *(f32 *)(entry + 0x24),
-            *(s32 *)(entry + 0xC), *(s32 *)entry);
+    while (i < list->count) {
+        ArtEntry *entry = (ArtEntry *)((u8 *)list->entries + offset);
+        File_writef(outputHandle, base + 0x140,
+            entry->x, entry->y,
+            entry->width, entry->hit,
+            entry->u0, entry->v0,
+            entry->u1, entry->v1,
+            entry->elemJust, entry->name);
         offset += 0x28;
         i++;
     }
-    File_writef(arg1, lbl_80559E14);
+    File_writef(outputHandle, lbl_80559E14); /* "end\r\n" */
 }
 #pragma scheduling on
 extern "C" void fn_8014589C(void *arg0, s32 outputHandle) {
