@@ -52,7 +52,7 @@ void fn_802E46E4(void) {
 extern int sprintf(char *, const char *, ...);
 extern void fn_802D07E4(char *, s32);
 extern u16 previousCombo;
-extern u32 lbl_8055FF64;
+extern u32 screenshotCount;
 extern const char lbl_8034D1C0[];
 #pragma scheduling invalid_target
 s32 readLatestKey(void) {
@@ -83,10 +83,10 @@ s32 readLatestKey(void) {
     if (combo != 0x17B) goto done;
 check:
     if (previousCombo != 0x112) goto done;
-    sprintf(fileName, lbl_8034D1C0, lbl_8055FF64);
+    sprintf(fileName, lbl_8034D1C0, screenshotCount);
     fn_802D07E4(fileName, combo == 0x17B);
     combo = 0;
-    lbl_8055FF64++;
+    screenshotCount++;
 done:
     if (combo != 0) previousCombo = combo;
     return combo;
