@@ -138,7 +138,7 @@ extern void fn_8020A5F8(float);
 extern void fn_8020C908(float);
 extern void SetEffectsVolume(float);
 extern void setFloatOption(int, char *, float);
-extern void fn_800121F0(void);
+extern void applyEffectsVolume(void);
 extern void fn_8000C730(void);
 extern void fn_8020D0CC(int);
 extern int lbl_8055EE78;
@@ -186,7 +186,7 @@ void fn_8020D06C(void) {
     SetEffectsVolume(lbl_8055EE90);
     setFloatOption(4, lbl_8033C690, lbl_8055EE8C);
     setFloatOption(4, lbl_8033C6A0, lbl_8055EE90);
-    fn_800121F0();
+    applyEffectsVolume();
 }
 
 /* Options-menu stepper: advance the menu selection index (wrapped mod 3). */
@@ -604,14 +604,14 @@ extern "C" void fn_8020D2D4(void)
 #pragma dont_inline on
 /* Update the volume options menu each frame: apply the current music and SFX volume settings, run the menu's per-frame logic, and if the "Reset/Default" option (index 2) is selected but unavailable, move the selection off it.
  * RealName: unknown (rename_symbol disabled). lbl_8055EE78 = menu selection index, lbl_8055EE8C = music volume, lbl_8055EE90 = SFX/effects volume.
- * Calls: fn_8020C908 set music mixer volume, SetEffectsVolume set SFX volume, fn_800121F0 menu tick/commit, fn_8020CF68 reset-option-available check, fn_8020D0CC change selection. */
+ * Calls: fn_8020C908 set music mixer volume, SetEffectsVolume set SFX volume, applyEffectsVolume menu tick/commit, fn_8020CF68 reset-option-available check, fn_8020D0CC change selection. */
 void fn_8020DABC(void) {
 #define menuSelection lbl_8055EE78
 #define musicVolume lbl_8055EE8C
 #define sfxVolume lbl_8055EE90
     fn_8020C908(musicVolume);
     SetEffectsVolume(sfxVolume);
-    fn_800121F0();
+    applyEffectsVolume();
     if (menuSelection == 2 && ((int (*)(void))fn_8020CF68)() == 0)
         fn_8020D0CC(-1);
 #undef menuSelection

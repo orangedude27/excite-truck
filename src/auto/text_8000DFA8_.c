@@ -2269,7 +2269,7 @@ __declspec(section ".data") extern char lbl_802FC580[];
  * the dashboard sound player block (gDashSoundPlayerBlock). Both groups of three sound
  * slots are updated; a sound whose volume differs is given the new value and has
  * its volume-dirty flag set so the change reaches its voice. */
-void fn_800121F0(void) {
+void applyEffectsVolume(void) {
     f32 volume = 1.0f;
     s32 *soundGroup;
     s32 groupIndex;
