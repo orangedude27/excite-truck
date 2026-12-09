@@ -32,11 +32,12 @@ extern int fn_8029FE6C(const char *);
  * direction (values[3..5]), the kind of object to spawn at +0x18 and the id
  * of the track effect record to emit at +0x1C (handleEffectEvent looks that
  * id up in gTrackEffectTable). */
-typedef struct Unk802A0794Params {
+typedef struct EffectEventParams {
     float values[6];
     short unk_0x18;
     int unk_0x1C;
-} Unk802A0794Params;
+} EffectEventParams;
+#define Unk802A0794Params EffectEventParams
 extern void fn_802A0794(void *);
 extern void fn_802A042C(void *, Unk802A0794Params *);
 extern void emitEffectParticles(void *, Unk802A0794Params *);
