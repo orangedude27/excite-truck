@@ -182,7 +182,7 @@ extern void closeFileHandle(s32 *);
 extern void fn_800C657C(void);
 extern void freeNewArrayBlock(s32);
 extern char lbl_8034EB28[];
-extern char lbl_805588D8[];
+extern char gHomeBtn2Callbacks[];
 extern s32 lbl_805600E0;
 extern s32 lbl_805600E4;
 extern u8 lbl_805600EC;
@@ -209,7 +209,7 @@ struct HomeBtn2Resources {
     s32 archiveSize;  /* 0x24: 0x80000 */
 };
 
-/* The home-button callbacks registered by the game (lbl_805588D8); a slot still
+/* The home-button callbacks registered by the game (gHomeBtn2Callbacks); a slot still
  * set when the kernel shuts the module down is fatal. */
 #define HOMEBTN2_CALLBACK_COUNT 8
 #define HOMEBTN2_UNREMOVED_MSG (lbl_8034EB28) /* "homebtn: callback %p never removed" */
@@ -227,7 +227,7 @@ void shutdownHomeButtonChannel2(void) {
     lbl_805600EC = 0;
     fn_800C657C();
 
-    callback = (s32 *)lbl_805588D8;
+    callback = (s32 *)gHomeBtn2Callbacks;
     i = 0;
     do {
         if (*callback != 0)
