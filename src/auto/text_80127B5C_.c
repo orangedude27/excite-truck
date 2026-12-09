@@ -190,7 +190,7 @@ void removeBgCallback(unsigned int arg0) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-/* Remove the object-task entry whose object pointer (+0xC) matches arg0 and whose
+/* Remove the bg-task entry whose object pointer (+0xC) equals `object` and whose
  * callback slot (+8) is 0. If the table is currently iterating (gBgTaskTable byte 0
  * set), mark the entry for deferred deletion (byte at +0x14). Otherwise swap-remove
  * it with the last entry and decrement the count at +4. Entries are 16 bytes. */
