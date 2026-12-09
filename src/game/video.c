@@ -585,7 +585,7 @@ void GXSetupThreeStageTevPipelineAlt(void) {
  * constant colour K1 for both combine terms:
  *   rgb   = 0 + texC - K1   + 0   (GX_CC_ZERO, TEXC, KONST, ZERO)
  *   alpha = 0 + texA - K1.a + 0   (GX_CA_ZERO, TEXA, KONST, ZERO) */
-void GXSetupOneStageKColorTevPipelineA(void) {
+/* CPU-light-pass TEV pipeline: one texgen (texcoord0 identity), one stage sampling texmap1, clamping to TEVPREV, with both color and alpha terms offset by constant K1. */ void GXSetupOneStageKColorTevPipelineA(void) {
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE,
                       GX_PTIDENTITY);
     GXSetNumTexGens(1);
