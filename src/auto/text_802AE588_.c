@@ -5,7 +5,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_802B4E44(int);
+extern void refreshSkagbagFieldCache(int);
 extern float fn_80203FF0(void);
 extern float fn_802C8FEC(void);
 extern float fn_802C973C(void);
@@ -1437,7 +1437,7 @@ void fn_802B0288(void *matSet) {
     /* Switch the active material set; when it changes, reload the skagbag field caches for its data container (+8). */
 #define activeMatSet gActiveMaterialSet
     if ((void *)activeMatSet != matSet)
-        fn_802B4E44(*(int *)((char *)matSet + 8));
+        refreshSkagbagFieldCache(*(int *)((char *)matSet + 8));
     activeMatSet = (int)matSet;
 #undef activeMatSet
 }

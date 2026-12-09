@@ -700,7 +700,7 @@ extern int fn_802B3DA4(int, unsigned short, int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void fn_802B4E44(int context, int unused) {
+void refreshSkagbagFieldCache(int context, int unused) {
     unsigned int slotIndex;
     int fieldIndex;
     int *record;
