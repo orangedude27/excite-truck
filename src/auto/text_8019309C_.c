@@ -452,7 +452,9 @@ void fn_80193878(void *driver) {
 }
 
 #pragma cplusplus on
-class Dummy_801938F4 {
+/* The four-slot virtual interface the two embedded path followers are reset
+ * through; slot 1 takes an int argument (passed 0 at construction). */
+class PathFollowerVirtuals {
 public:
     virtual void d0();
     virtual void d1(int);
@@ -485,8 +487,8 @@ extern "C" void *constructAIDriver(void *driver) {
     constructPathFollower(obj);
     constructPathFollower(obj + 0x34);
     *(float *)(obj + 0x68) = lbl_80562180;
-    ((Dummy_801938F4 *)(obj + 0x34))->d1(0);
-    ((Dummy_801938F4 *)obj)->d1(0);
+    ((PathFollowerVirtuals *)(obj + 0x34))->d1(0);
+    ((PathFollowerVirtuals *)obj)->d1(0);
     *(int *)((char *)driver + 0x294) = zero;
     *(int *)((char *)driver + 0x290) = -1000;
     return driver;
