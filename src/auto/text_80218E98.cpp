@@ -7538,7 +7538,7 @@ extern "C" void fn_80224DDC(void *arg0, f32 x, f32 y, f32 z) {
 }
 #pragma scheduling invalid_target
 extern "C" f32 lbl_80563544;
-extern "C" void fn_80232C50(char *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+extern "C" void drawJustifiedTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma processor 750
 extern "C" void fn_80224E74(void *this_) {
@@ -7634,7 +7634,7 @@ extern "C" void fn_80224E74(void *this_) {
         u32 flags = TB(0x250, u32);
         if (flags & 4) x += hh * half;
         if (flags & 2) {
-            fn_80232C50(buf2, TB(0x248, s32), TB(0x24C, s32), 9, x, y, TB(0x254, f32), hh, zeroScalar, oneScalar);
+            drawJustifiedTextLine(buf2, TB(0x248, s32), TB(0x24C, s32), 9, x, y, TB(0x254, f32), hh, zeroScalar, oneScalar);
         } else {
             drawTextLine(buf2, TB(0x248, s32), TB(0x24C, s32), 0, x, y, TB(0x254, f32), zeroScalar, oneScalar);
         }
