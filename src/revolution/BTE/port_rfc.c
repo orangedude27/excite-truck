@@ -685,7 +685,7 @@ void PORT_FlowInd(tRFC_MCB *p_mcb, UINT8 dlci, BOOLEAN enable_data)
 	}
 }
 
-UINT32 port_rfc_send_tx_data(tPORT *p_port)
+/* Drain the port's TX queue into RFCOMM while the peer has flow control and is ready, then fold in user flow-control events; returns events masked by ev_mask. */ UINT32 port_rfc_send_tx_data(tPORT *p_port)
 {
 	UINT32 events = 0;
 	BT_HDR *p_buf;
