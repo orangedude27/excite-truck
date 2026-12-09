@@ -1338,7 +1338,7 @@ void acquireEventPathOracle(long context) {
 
 // Releases one user of the shared EventPathOracle: decrement the refcount and,
 // on the last release, destroy the oracle and clear the shared pointer.
-void fn_8027C610(void) {
+void releaseEventPathOracle(void) {
 #define oracle   lbl_8055F654
 #define refCount lbl_8055F658
 
@@ -1705,7 +1705,7 @@ __declspec(section ".rodata") extern long lbl_80347B4C;
     acquireEventPathOracle(entryIndex);
     fn_8027B2F8(slot, &lbl_80347B4C, 1);
     if (savedIdentSlot != playerGroup) selectIdentSlot(savedIdentSlot);
-    fn_8027C610();
+    releaseEventPathOracle();
     restoredMode = getGameMode();
     if (savedMode != restoredMode) {
         if (restoredMode != 0x134) unloadModeResources();
@@ -1732,7 +1732,7 @@ void loadChallengeEventEntry(long arg0, long arg1, long arg2, long arg3) {
     acquireEventPathOracle(arg2);
     fn_8027B2F8(arg0, &sEpChalVal, 1);
     if (temp_r3_2 != arg1) selectIdentSlot(temp_r3_2);
-    fn_8027C610();
+    releaseEventPathOracle();
     temp_r3_3 = getGameMode();
     if (temp_r3 != temp_r3_3) {
         if (temp_r3_3 != 0x134) unloadModeResources();
