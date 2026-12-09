@@ -18,7 +18,7 @@ extern int fn_801796B4(void);
  * return 0, 3, or 4 depending on the active command mode, command flags, and
  * the cached per-frame mode flag. Requests 0x50/0x51 are forced to 0 while
  * that cached flag is set. */
-int fn_801B7688(int requestId) {
+int deriveStartMode(int requestId) {
     int result;
     int activeMode;
     int isIdleMode;
@@ -472,7 +472,7 @@ void fn_801B8100(void *placement, int slot, int startType) {
         if (fn_801B8630(placement, slot, startType) != 0)
             return;
     }
-    mode = fn_801B7688(startType);
+    mode = deriveStartMode(startType);
     *(int *)((char *)placement + 0x44) = mode;
     switch (mode) {
         case 3:
