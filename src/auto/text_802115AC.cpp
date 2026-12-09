@@ -9,7 +9,7 @@ extern "C" void fn_802E0F98(void);
 extern "C" void queueAndWaitForResourceSet(const char *);
 extern "C" void fn_800125C4(void);
 extern "C" void fn_800125D4(const char *, s32);
-extern "C" void fn_8020A47C(void);
+extern "C" void startUIMusic(void);
 extern "C" void fn_8023889C(void);
 extern "C" void fn_8022A5E4(void);
 extern "C" void fn_80216710(void);
@@ -320,7 +320,7 @@ extern "C" void fn_80211690(s32 arg0) {
         queueAndWaitForResourceSet(base + 0x128);
         if (notZero != 0) fn_800125C4();
     }
-    fn_8020A47C();
+    startUIMusic();
     if (isZero == 0) fn_8023889C();
     tbl = lbl_802F9E68;
     srow = tbl.v;
@@ -480,7 +480,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (lbl_8055EF2C != 0) { fn_8022D7C4(lbl_8055EF2C, 1); lbl_8055EF2C = 0; }
     if (lbl_8055EF30 != 0) { fn_8022DB94(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
     if (lbl_8055EF34 != 0) { fn_8022DD38(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
-    /* Back down the three subsystems fn_8020A47C, fn_8022A5E4 and fn_80216710 started. */
+    /* Back down the three subsystems startUIMusic, fn_8022A5E4 and fn_80216710 started. */
     fn_8021676C();
     fn_8022A7D0();
     fn_8020A550();

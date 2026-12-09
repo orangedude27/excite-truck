@@ -300,7 +300,7 @@ extern void addBgCallback(void*, const char*);
 extern const char lbl_8033C2DC[];
 extern const char lbl_8033C2F0[];
 extern const char lbl_8055B588;
-/* Begin UI music playback: reset the active-track and song-request state, preload both .sng tracks, register the crossfade callback under the "music" name, then start the first track. */ void fn_8020A47C(void) {
+/* Begin UI music playback: reset the active-track and song-request state, preload both .sng tracks, register the crossfade callback under the "music" name, then start the first track. */ void startUIMusic(void) {
     /* Initialize UI music playback: reset state, preload two song tracks, register the music callback, and start the first track. */
     struct {
         char songNameBuf[8];
