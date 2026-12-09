@@ -168,7 +168,7 @@ extern "C" void fillLineParams(void *arg0, void *arg1) {
 #pragma cplusplus reset
 extern void buildAiExceptionList(void *, int);
 extern void fillLineParams(void *, void *);
-extern const char lbl_8032C420[];
+extern const char sExceptionsSection[];
 #pragma cplusplus on
 /* Allocates and populates a LineInfo record from an opened VALT resource (reader)
    under the given name: initializes default line parameters at +0x40, copies the
@@ -205,7 +205,7 @@ copy:
     if ((signed char)c != 0)
         goto count_check;
 copied:
-    buildAiExceptionList(line->blocks, ((ResourceReader *)reader)->getSection(lbl_8032C420));
+    buildAiExceptionList(line->blocks, ((ResourceReader *)reader)->getSection(sExceptionsSection));
     ((void (*)(void *, void *))fillLineParams)(line->params, reader);
     *(volatile int *)&line->buffer = 0;
     return line;
