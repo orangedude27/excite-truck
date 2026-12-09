@@ -169,7 +169,7 @@ extern float PSVECDotProduct(const void *, const void *);
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-/* Reconstruct a vector from its projections onto two basis vectors: out = basis0*(vec·basis0) + basis1*(vec·basis1). */ void reconstructVectorFromProjections(void *out, void *vec, void *basis0, void *basis1) {
+/* Reconstruct a vector from its projections onto two basis vectors: out = basis0*(vec·basis0) + basis1*(vec·basis1). */ void reconstructVectorFromProjections(Vec *out, Vec *vec, Vec *basis0, Vec *basis1) {
     float term0[3];
     float term1[3];
     float dot0;
@@ -177,15 +177,15 @@ extern float PSVECDotProduct(const void *, const void *);
 
     dot0 = PSVECDotProduct(vec, basis0);
     dot1 = PSVECDotProduct(vec, basis1);
-    term0[0] = ((float *)basis0)[0] * dot0;
-    term0[1] = ((float *)basis0)[1] * dot0;
-    term0[2] = ((float *)basis0)[2] * dot0;
-    term1[0] = ((float *)basis1)[0] * dot1;
-    term1[1] = ((float *)basis1)[1] * dot1;
-    term1[2] = ((float *)basis1)[2] * dot1;
-    ((float *)out)[0] = term0[0] + term1[0];
-    ((float *)out)[1] = term0[1] + term1[1];
-    ((float *)out)[2] = term0[2] + term1[2];
+    term0[0] = basis0->x * dot0;
+    term0[1] = basis0->y * dot0;
+    term0[2] = basis0->z * dot0;
+    term1[0] = basis1->x * dot1;
+    term1[1] = basis1->y * dot1;
+    term1[2] = basis1->z * dot1;
+    out->x = term0[0] + term1[0];
+    out->y = term0[1] + term1[1];
+    out->z = term0[2] + term1[2];
 }
 #pragma opt_propagation reset
 #pragma pop
