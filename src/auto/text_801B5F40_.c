@@ -48,7 +48,7 @@ extern s32 constructNewArray(void *, void *, s32, s32, s32);
 extern void *operatorNew(s32, void *);
 extern void NWC24Data_Init_801B6098(s32 *);
 extern void fn_801B608C(s32 *);
-extern s32 lbl_8055A8D0;
+extern s32 phobNodeCount;
 #pragma scheduling invalid_target
 void initPhobPools(void) {
     /* Initialize the Phob (physics object) node pools and free list. */
@@ -58,7 +58,7 @@ void initPhobPools(void) {
     void *node;
     void *memory;
 
-    count = lbl_8055A8D0;
+    count = phobNodeCount;
     memory = operatorNewArray((count << 3) + 0x10, lbl_80335EE0 + 0x18);
     lbl_8055E708 = constructNewArray(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
     memory = operatorNewArray(0x9C50, lbl_80335EE0 + 0x28);
@@ -72,7 +72,7 @@ void initPhobPools(void) {
     lbl_8055E714 = (s32)node;
     i = 0;
     offset = 0;
-    while (i < lbl_8055A8D0) {
+    while (i < phobNodeCount) {
         i++;
         node = (u8 *)lbl_8055E708 + offset;
         *(void **)((u8 *)node + 4) = lbl_8055E710;
