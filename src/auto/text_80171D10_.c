@@ -1523,7 +1523,7 @@ void fn_8017431C(int arg0, int arg1)
   extern float lbl_80561AB0;
   extern float lbl_80561AC4;
   extern float lbl_80561ACC;
-  extern float lbl_80561AD0;
+  extern float fltMinDist;
   extern float lbl_80561AD4;
   Fn8017431CFrame2 cam;
   float tgt[3];
@@ -1602,9 +1602,9 @@ void fn_8017431C(int arg0, int arg1)
         sp30[1] = tgt[2]; sp30[0] = tgt[0];
         sp28[1] = dz; sp28[0] = dx;
         d = (float) mslSqrt((dx * dx) + (dz * dz));
-        if (lbl_80561AD0 > d)
+        if (fltMinDist > d)
         {
-          dist = lbl_80561AD0;
+          dist = fltMinDist;
         }
         else
         {
@@ -1627,9 +1627,9 @@ void fn_8017431C(int arg0, int arg1)
       sp20[0] = *((float *) (obj + 0x54));
       sp20[1] = *((float *) (obj + 0x5C));
       d = (float) mslSqrt((sp20[0] * sp20[0]) + (sp20[1] * sp20[1]));
-      if (lbl_80561AD0 > d)
+      if (fltMinDist > d)
       {
-        dist = lbl_80561AD0;
+        dist = fltMinDist;
       }
       else
       {
@@ -1723,8 +1723,8 @@ typedef struct {
 int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
     extern double mslSqrt(float);
     extern void setupGroundCameraFrame(void *, void *, float *);
-    /* fltNegOne = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), fltOne = 1.0f */
-    extern float fltOne, fltNegOne, lbl_80561AD0;
+    /* fltNegOne = -1.0f, fltMinDist = 0.01f (shortest vector), fltOne = 1.0f */
+    extern float fltOne, fltNegOne, fltMinDist;
     float dirXZ[2], length, minimum, scale;
     CameraKey *key;
     if (index < keyList->keyCount) {
@@ -1732,7 +1732,7 @@ int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
         dirXZ[0] = key->x * fltNegOne;
         dirXZ[1] = key->z * fltNegOne;
         length = (float)mslSqrt(dirXZ[0] * dirXZ[0] + dirXZ[1] * dirXZ[1]);
-        minimum = lbl_80561AD0;
+        minimum = fltMinDist;
         minimum = (minimum > length) ? minimum : length;
         scale = fltOne / minimum;
         dirXZ[0] = dirXZ[0] * scale;
@@ -2562,7 +2562,7 @@ void fn_80176040(char *self, int a, int b)
   extern float lbl_80561A44;
   extern float lbl_80561A54;
   extern float lbl_80561AF0;
-  extern float lbl_80561AD0;
+  extern float fltMinDist;
   extern float fltOne;
   extern float lbl_80561B10;
   Fn8017431CV3 sp20;
@@ -2671,7 +2671,7 @@ void fn_80176040(char *self, int a, int b)
         sp14[1] = sp8[1] - (*((float *) (q + 0x64)));
         sp14[2] = sp8[2] - (*((float *) (q + 0x68)));
         f = PSVECMag(sp14);
-        f = (lbl_80561AD0 > f) ? lbl_80561AD0 : f;
+        f = (fltMinDist > f) ? fltMinDist : f;
         f = fltOne / f;
         sp14[0] = sp14[0] * f;
         sp14[1] = sp14[1] * f;
