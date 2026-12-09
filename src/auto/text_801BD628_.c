@@ -46,7 +46,7 @@ int fn_801BD628(float *arg0) {
 /* Initializes object pool lists/buffers for count entries and marks system initialized. */
 void initializeVehiclePools(int count) {
     extern int lbl_8055E78C, lbl_8055E790, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A0, lbl_8055E7A4;
-    extern signed char lbl_8055E7A8;
+    extern signed char vehiclePoolsReady;
     extern char massListTag[], csListTag[], ccListTag[], cxListTag[], aListTag[];
     extern void massListElementCtor(void), csListElementCtor(void), ccListElementCtor(void);
     extern void *operatorNewArray(int, const char *);
@@ -66,10 +66,10 @@ void initializeVehiclePools(int count) {
     poolCount = lbl_8055E790;
     memory = operatorNewArray(poolCount * 0x190 + 0x10, ccListTag);
     lbl_8055E79C = (int)constructNewArray(memory, ccListElementCtor, 0, 0x190, poolCount);
-    /* Allocate cx/alist buffers and set initialized flag (lbl_8055E7A8) */
+    /* Allocate cx/alist buffers and set initialized flag (vehiclePoolsReady) */
     lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag);
     lbl_8055E7A0 = (int)operatorNewArray(lbl_8055E790, aListTag);
-    lbl_8055E7A8 = 1;
+    vehiclePoolsReady = 1;
 }
 #pragma pop
 /* Empty constructor callback for ccList (0x190-byte wheel record) pool elements. */
@@ -358,7 +358,7 @@ __repair_literal = 4;
 #pragma pop
 extern float lbl_80562838, lbl_8056283C, lbl_80562854;
 extern double mslSqrt(float);
-extern signed char lbl_8055E7A8;
+extern signed char vehiclePoolsReady;
 #pragma scheduling invalid_target
 void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
     extern int lbl_8055E794;
@@ -586,7 +586,7 @@ void fn_801BE400(int index, float *m, float scale)
   while (ctr != 0);
   memset(p4, 0, 0x14);
   fn_801E9DC4(p4);
-  lbl_8055E7A8 = 1;
+  vehiclePoolsReady = 1;
 }
 #pragma pop
 
@@ -893,7 +893,7 @@ extern int lbl_8055E798;
 extern int lbl_8055E79C;
 extern int lbl_8055E7A0;
 extern int lbl_8055E7A4;
-extern signed char lbl_8055E7A8;
+extern signed char vehiclePoolsReady;
 extern char massListTag[];
 extern char csListTag[];
 extern char ccListTag[];
