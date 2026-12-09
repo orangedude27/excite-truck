@@ -163,7 +163,7 @@ void assignRaceResultPoints(int context) {
     }
 }
 /* Return the placement state (low 2 bits of byte 0x70) of a race competitor; 0 means still unplaced. */
-int fn_801AE790(void *entry) {
+int getCompetitorPlacingState(void *entry) {
     return ((Ent78 *)entry)->f70 & 3;
 }
 #pragma dont_inline reset
@@ -189,7 +189,7 @@ void reportLapCompetitorPlacing(s32 mode) {
         rank = 0;
         index = 0;
         for (; index < table->count; competitor++, index++) {
-            if (competitor->id == 0x50 && fn_801AE790(competitor) == 0) {
+            if (competitor->id == 0x50 && getCompetitorPlacingState(competitor) == 0) {
                 RaceResult *result = (RaceResult *)fn_801AF8D0(index);
                 if (result != 0)
                     rank = result->rank;
