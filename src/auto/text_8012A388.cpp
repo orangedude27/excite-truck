@@ -532,7 +532,7 @@ extern "C" void closeStreamHandle(s32);
 extern "C" const char lbl_8032AC68[];
 extern "C" s32 verifyResEntryCrc(void *, s32, void *, void *);
 extern "C" s32 computeCRC32(void *, s32);
-extern "C" const char lbl_8032A7E8[];
+extern "C" const char sBadTocCrcMsg[];
 extern int __cntlzw(unsigned int);
 #pragma push
 #pragma scheduling invalid_target
@@ -567,7 +567,7 @@ extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
             entry = (char *)entry + 0x44;
         }
     } else {
-        Abend_Log(lbl_8032A7E8, resource);
+        Abend_Log(sBadTocCrcMsg, resource);
     }
     return valid;
 }
