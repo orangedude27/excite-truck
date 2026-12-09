@@ -975,7 +975,7 @@ extern "C" s32 fn_800A59CC(s32 handle) {
 #pragma dont_inline reset
 
 #pragma opt_common_subs off
-extern "C" s32 fn_800A59FC(void *arg0) {
+extern "C" s32 vfComputeFatGeometry(void *arg0) {
     struct State {
         u16 value0;
         u16 value2;
@@ -1026,7 +1026,7 @@ extern "C" s32 fn_800A59FC(void *arg0) {
     }
 }
 #pragma opt_common_subs reset
-extern "C" s32 fn_800A59FC(void *);
+extern "C" s32 vfComputeFatGeometry(void *);
 extern "C" s32 isValidBootSector(void *);
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
@@ -1131,7 +1131,7 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
       var_r0 = var_r3_6;
     }
     *((s32 *) (((u8 *) arg0) + 0xC)) = var_r0;
-    fn_800A59FC(arg0);
+    vfComputeFatGeometry(arg0);
     temp_r0_6 = *((s32 *) (((u8 *) arg0) + 0x1C));
     switch (temp_r0_6)
     {
@@ -4387,7 +4387,7 @@ extern "C" const char lbl_8031B168[];
 #endif
 /* First sector of the root-directory region (volume + 0x2C): past the last FAT
  * copy on FAT12/16; the boot-sector parse replaces it with the FAT32 root
- * cluster's first sector (fn_800A59FC / the mount-time boot parser). */
+ * cluster's first sector (vfComputeFatGeometry / the mount-time boot parser). */
 #define VF_VOL_ROOT_DIR_FIRST_SECTOR(v) (*(u32 *)((u8 *)(v) + 0x2C))
 
 /* Finish formatting a volume: FAT32 ends the root directory's chain and zeroes
