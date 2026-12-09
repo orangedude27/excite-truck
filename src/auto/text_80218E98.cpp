@@ -5085,20 +5085,20 @@ extern "C" void fn_8022071C(void *widget) {
     }
 }
 
-extern "C" void *constructSliderBar(void *self, s32 x, s32 y, s32 width, s32 height, s32 param244, s32 param250, s32 param254) {
+/* Build the slider bar widget (vtable lbl_8033E668) over the rect (x, y, width, height): load slider1.img groove and slider2.img fill, size the widget from them, store the value pointer and its min/max, and register the initial menu cursor id. */ extern "C" void *constructSliderBar(void *self, s32 x, s32 y, s32 width, s32 height, s32 valuePtr, s32 minValue, s32 maxValue) {
     extern void *lbl_8033E668[];
     /* Initializes a slider-like UI object: sets bounds, vtable, image resources, and an initial value. */
     constructUiWidgetBase(self, x, y, x + width, y + height, 0);
-    *(s32 *)((u8 *)self + 0x244) = param244;
+    *(s32 *)((u8 *)self + 0x244) = valuePtr;
     *(void **)self = lbl_8033E668;
-    *(s32 *)((u8 *)self + 0x250) = param250;
-    *(s32 *)((u8 *)self + 0x254) = param254;
-    fn_80219440(self, 0, (void *)param244, 4);
+    *(s32 *)((u8 *)self + 0x250) = minValue;
+    *(s32 *)((u8 *)self + 0x254) = maxValue;
+    fn_80219440(self, 0, (void *)valuePtr, 4);
     *(s32 *)((u8 *)self + 0x248) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9B0);
     *(s32 *)((u8 *)self + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(sliderFillImageName);
     if (*(s32 *)((u8 *)self + 0x248) != 0) {
-        s32 count = gxGetImageHeight(*(s32 *)((u8 *)self + 0x248));
-        setWidgetEdges(self, ((Vf78 *)self)->get(), count);
+        s32 trackHeight = gxGetImageHeight(*(s32 *)((u8 *)self + 0x248));
+        setWidgetEdges(self, ((Vf78 *)self)->get(), trackHeight);
     }
     *(u8 *)((u8 *)self + 0x258) = 0;
     *(s32 *)((u8 *)self + 0x25C) = 0;
