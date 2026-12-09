@@ -22,14 +22,14 @@ extern void fn_8028D728(void);
 extern void fn_8028D4FC(void);
 extern void fn_8028D4A0(void);
 extern void fn_8028D25C(void);
-extern int fn_8028D17C(void);
+extern int prepareSkidSystemData(void);
 extern void initSkidSystemBuffers(void);
 extern void fn_8028DDF0(void *, int);
 extern void fn_80287B38(void *);
 void fn_8028CED8(void) {
     /* RealName: SkidSystem_Init (guess). If skid data is ready, allocate/init buffers, register the update callback, and mark active. */
 #define sSkidSystemActive lbl_8055F714
-#define SkidSystem_PrepareData fn_8028D17C
+#define SkidSystem_PrepareData prepareSkidSystemData
 #define SkidSystem_InitBuffers initSkidSystemBuffers
 #define SkidSystem_RegisterUpdate fn_80287B38
 #define SkidSystem_UpdateCallback fn_8028DDF0
@@ -153,7 +153,7 @@ extern void fn_8028D084(void *, void *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma cplusplus on
-int fn_8028D17C(void) {
+int prepareSkidSystemData(void) {
     /* Initialize the 8 terrain skid-handler slots: for each "terrain_%d", look up
        its object, fetch the "skid" sub-object through virtual get(), build a
        0x1C-byte handler with fn_8028D084 and record its index, or store -1 when
