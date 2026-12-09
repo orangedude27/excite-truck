@@ -775,6 +775,9 @@ void StrmPlayer::NotifyStrmHeaderAsyncEndCallback(bool result, const StrmHeader*
     }
 }
 
+/* AxVoice callback for StrmPlayer: on FINISH/INVALIDATE_WAVE free the voice and
+ * the stream channels; on DROP_VOICE/DROP_DSP just drop the player's voice; panic
+ * on any unknown status. */
 void StrmPlayer::VoiceCallbackFunc(AxVoice* voice, AxVoice::CallbackStatus status, void* arg) {
     StrmPlayer* player = static_cast<StrmPlayer*>(arg);
 
