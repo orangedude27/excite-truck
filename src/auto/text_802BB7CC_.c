@@ -195,7 +195,7 @@ void loadMatMapLayers(void) {
     #define sMatMap2Prefix sMatMap2NamePrefix
     #define sLayerHandles sMatMapLayerHandles
     #define sLayerTextures sMatMapLayerTextures
-    #define sChannelSuffixes lbl_8055CF30
+    #define sChannelSuffixes sMatMapChannelSuffixes
     #define sSoftWaterMapPresent lbl_8055FA90
     #define sFormatPath boundedSprintf
     #define sPanic Abend_Panic
