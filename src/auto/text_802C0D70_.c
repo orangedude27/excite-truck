@@ -44,35 +44,38 @@ void clampSunDirectionElevation(float *direction) {
 
 #pragma scheduling invalid_target
 void updateSunDirection(int resourceId) {
-    /* Update the cached sun direction/light vector for the given resource id,
-     * loading direction data from the resource when available or falling back
-     * to defaults, then normalizing and applying it. */
+    /* Update the cached sun direction (gSunDirection) for the given resource id:
+       read the direction at +0x24 from the "sun" item's value in that resource, or
+       fall back to the defaults (0, 250, -150) when the resource is -1 or the
+       lookup fails; then scale by -1, normalize, clamp the elevation to the sun's
+       minimum angle and hand the vector to the draw list as the global light
+       direction. Skipped while the cached id already matches. */
     extern char gSunResourceId[4];
     extern char sSunItemName[4];
     extern float gSunDirection[3];
-    extern float lbl_80564E38;
-    extern float lbl_80564E3C;
-    extern float lbl_80564E40;
-    extern float lbl_80564E44;
+    extern float lbl_80564E38;   /* default sun direction x: 0.0f */
+    extern float lbl_80564E3C;   /* default sun direction y: 250.0f */
+    extern float lbl_80564E40;   /* default sun direction z: -150.0f */
+    extern float lbl_80564E44;   /* direction scale: -1.0f */
     extern int findMRJTItemValue(char *, void **);
     extern void PSVECNormalize(float *, float *);
     extern void clampSunDirectionElevation(float *);
     extern void DrawList_setGlobalDirection(float *);
-    void *sp8;
+    void *itemValue;
     float vector[3];
 
     if (*(int *)gSunResourceId != resourceId) {
         *(int *)gSunResourceId = resourceId;
-        sp8 = 0;
+        itemValue = 0;
         if (resourceId == -1) {
             goto default_values;
         }
-        if (((int (*)(int, char *, void **))findMRJTItemValue)(resourceId, sSunItemName, &sp8) == 0) {
+        if (((int (*)(int, char *, void **))findMRJTItemValue)(resourceId, sSunItemName, &itemValue) == 0) {
             goto default_values;
         }
-        gSunDirection[0] = *(float *)((char *)sp8 + 0x24);
-        gSunDirection[1] = *(float *)((char *)sp8 + 0x28);
-        gSunDirection[2] = *(float *)((char *)sp8 + 0x2C);
+        gSunDirection[0] = *(float *)((char *)itemValue + 0x24);
+        gSunDirection[1] = *(float *)((char *)itemValue + 0x28);
+        gSunDirection[2] = *(float *)((char *)itemValue + 0x2C);
         goto values_ready;
 
     default_values:
