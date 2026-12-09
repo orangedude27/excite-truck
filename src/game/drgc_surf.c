@@ -22,11 +22,11 @@ typedef struct CacheEntry {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern u8 lbl_804CA438[];
+extern u8 gVertexFormatCache[];
 extern s32 gxRenderStateFlags;
 extern u8 lbl_8055FDE4;
 extern f32 lbl_8055FDE0;
-/* Vertex-format display-list cache: a table of CacheEntry at lbl_804CA438,
+/* Vertex-format display-list cache: a table of CacheEntry at gVertexFormatCache,
  * a 0x4000-byte recording buffer and the number of lists cached so far. */
 extern s32 gVertexFormatCount;  // number of cached vertex-format lists
 extern s32 gVertexFormatDlStart;  // start of the display-list recording buffer
@@ -1177,7 +1177,7 @@ s32 drIsKnownSurfFormat(void *surface) {
  * returns the stored list offset and size; a miss records a new GX display
  * list into the shared buffer and appends it to the cache. */
 void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 *outSize) {
-#define vertexFormatCache   lbl_804CA438
+#define vertexFormatCache   gVertexFormatCache
 #define vertexFormatCount   gVertexFormatCount
 #define vertexFormatDlStart gVertexFormatDlStart
 #define vertexFormatDlEnd   gVertexFormatDlEnd
