@@ -1953,7 +1953,7 @@ extern "C" void fn_80214AF0(s32 groupId) {
 
 #pragma scheduling invalid_target
 /* RealName: UIDisableGroup — disable a UI group on the active window, or warn if none is active. */
-extern "C" void fn_80214B44(s32 groupId) {
+extern "C" void disableActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow       fn_802168E4
 #define UIWindow_DisableGroup   fn_802168DC
 #define UIPanic                 Abend_Panic

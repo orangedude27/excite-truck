@@ -28,7 +28,7 @@ int fn_80257FB8(void) {
 __declspec(section ".sdata") extern int lbl_8055F370;
 extern void setActiveWindowMenuIndex(int);
 extern void fn_80214A9C(int);
-extern void fn_80214B44(int);
+extern void disableActiveWindowGroup(int);
 extern void fn_80214AF0(int);
 #pragma push
 #pragma use_lmw_stmw off
@@ -46,7 +46,7 @@ void fn_80258040(void) {
         fn_80214A9C(i + 14);
         fn_80214A9C(i + 18);
         if (total <= accum) {
-            fn_80214B44(i + 1);
+            disableActiveWindowGroup(i + 1);
             fn_80214AF0(i + 18);
         } else if (total > accum + width) {
             fn_80214AF0(i + 10);

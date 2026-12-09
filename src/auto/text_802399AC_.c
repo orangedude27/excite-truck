@@ -89,7 +89,7 @@ extern s32 fn_8000DB34(void);
 extern s32 fn_8021521C(s32, s32, s32);
 extern s32 fn_8027B9EC(s32);
 extern s32 hasTrackMusicSongs(void);
-extern s32 fn_80214B44(s32);
+extern s32 disableActiveWindowGroup(s32);
 extern s32 fn_80214B94(s32);
 extern void *lbl_8055BAC8;
 #pragma push
@@ -1151,7 +1151,7 @@ void fn_8023B220(void *object) {
         fn_80214AF0(6);
         return;
     }
-    fn_80214B44(6);
+    disableActiveWindowGroup(6);
     fn_80214A9C(6);
 }
 #pragma scheduling on
@@ -1299,7 +1299,7 @@ extern "C" void fn_8023B40C(void *widget) {
         optionObject = *(void **)((char *)widget + 0x1C);
         ((Obj *)optionObject)->setB(0);
         if (fn_80214D04() == 2) setActiveWindowMenuIndex((void *)1);
-        fn_80214B44(3);
+        disableActiveWindowGroup(3);
     }
     if (musicState == 0) {
         *(s32 *)((char *)widget + 0x18) = 4;

@@ -455,16 +455,16 @@ unsigned int fn_8024C768(void)
 #pragma dont_inline reset
 #pragma scheduling on
 extern unsigned char lbl_8055F2D0;
-int fn_80214B44(int);
+int disableActiveWindowGroup(int);
 int setActiveWindowMenuIndex(void);
-// For each of the 4 per-slot flags in lbl_8055F2D0, if clear calls fn_80214B44(slot+1),
+// For each of the 4 per-slot flags in lbl_8055F2D0, if clear calls disableActiveWindowGroup(slot+1),
 // then calls getCurrentIdentSlot and setActiveWindowMenuIndex.
 void fn_8024CBF4(void) {
     unsigned char *p = &lbl_8055F2D0;
     int i = 0;
     do {
         if (*p == 0)
-            fn_80214B44(i + 1);
+            disableActiveWindowGroup(i + 1);
         i++;
         p++;
     } while (i < 4);

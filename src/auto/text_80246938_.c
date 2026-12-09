@@ -11,7 +11,7 @@ extern char lbl_8055BE80;
 extern char lbl_8055BE88;
 extern s32 lbl_8055F26C;
 s32 MRollBothControllersReady(void);
-s32 fn_80214B44(s32);
+s32 disableActiveWindowGroup(s32);
 s32 fn_80214B94(s32);
 typedef s32 (*UnkFunc)(s32);
 extern float lbl_80563898;
@@ -768,7 +768,7 @@ void fn_8024768C(void) {
 #define gMenuConfigTable lbl_802FA3B4
 #define gCurrentMenuIndex lbl_8055F26C
 #define UI_SetSelectedItem setActiveWindowMenuIndex
-#define UI_EnableItem fn_80214B44
+#define UI_EnableItem disableActiveWindowGroup
 #define UI_FocusItem fn_80214A9C
     s32 itemIndex;
 
@@ -795,7 +795,7 @@ s32 fn_802476FC(void) {
     register s32 hasMultiplayerMenu = 0;
     UnkFunc setItemState;
     if (MRollBothControllersReady() != 0 && lbl_8055F26C > 0) hasMultiplayerMenu = 1;
-    if (hasMultiplayerMenu) setItemState = fn_80214B44;
+    if (hasMultiplayerMenu) setItemState = disableActiveWindowGroup;
     else setItemState = fn_80214B94;
     return (setItemState(4), 0);
 }
@@ -834,12 +834,12 @@ void fn_8024778C(void) {
     setActiveWindowMenuIndex((s32)lbl_8055BEB0);
     switch (lbl_8055F26C) {
     case 1:
-        fn_80214B44(2);
+        disableActiveWindowGroup(2);
         fn_80214A9C(3);
         break;
     case 2:
         if (fn_8027B8C0(1) != 0) {
-            fn_80214B44(3);
+            disableActiveWindowGroup(3);
         } else {
             fn_80214A9C(3);
         }
@@ -970,7 +970,7 @@ void fn_80247A0C(void) {
     setActiveWindowMenuIndex(lbl_8055BEB4);
     switch (lbl_8055BEBC) {
     case 4:
-        fn_80214B44(2);
+        disableActiveWindowGroup(2);
         break;
     default:
         break;

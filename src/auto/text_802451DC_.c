@@ -6,7 +6,7 @@ extern int releaseArtSet(int);
 extern int fn_80128668(void *);
 extern int fn_80214A9C(int);
 extern int fn_80214AF0(int);
-extern int fn_80214B44(int);
+extern int disableActiveWindowGroup(int);
 extern void *lbl_803430E8[];
 extern void *lbl_8055F244;
 extern int loadFontTexture(void *);
@@ -724,7 +724,7 @@ void fn_80246210(void) {
         index++;
     }
     while (activeCount < 4) {
-        fn_80214B44(activeCount);
+        disableActiveWindowGroup(activeCount);
         fn_80214A9C(activeCount);
         activeCount++;
     }

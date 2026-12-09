@@ -1589,7 +1589,7 @@ void fn_8024B8DC(void *arg0) {
     while (index < *(int *)((char *)arg0 + 0x20)) {
         if (index < *(int *)((char *)arg0 + 0x1C)) {
             if (*(unsigned char *)((char *)*(int *)((char *)*(int **)((char *)arg0 + 0x18) + offset) + 0x14) == 0) {
-                fn_80214B44(index + 1);
+                disableActiveWindowGroup(index + 1);
             }
         } else {
             fn_80214A9C(index + 1);
