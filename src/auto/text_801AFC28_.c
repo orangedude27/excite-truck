@@ -450,11 +450,11 @@ void fn_801B02E0(void *arg0)
 #pragma scheduling invalid_target
 /* Initializes an object from a 12-word matrix block, applies updateNodeTransform, then copies
    two 3-float vectors and a 16-bit id into the object's fields. */
-void initEffectObject(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    volatile s32 *matrixWords = (volatile s32 *)arg1;
-    f32 *vecA = (f32 *)arg2;
-    f32 *vecB = (f32 *)arg3;
-    s16 *idSrc = (s16 *)arg4;
+/* Initialize an effect object from a 12-word matrix block, two 3-float vectors and a 16-bit id, then run updateNodeTransform. */ void initEffectObject(void *effect, s32 matrixSrc, s32 vecASrc, s32 vecBSrc, void *idSource) {
+    volatile s32 *matrixWords = (volatile s32 *)matrixSrc;
+    f32 *vecA = (f32 *)vecASrc;
+    f32 *vecB = (f32 *)vecBSrc;
+    s16 *idSrc = (s16 *)idSource;
     s32 w11, w10, w9, w8, w7, w6, w5, w4, w3, w2, w1, w0;
     f32 vB2, vB1, vB0, vA2, vA1, vA0;
     s16 idValue;
@@ -471,19 +471,19 @@ void initEffectObject(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     w10 = matrixWords[10];
     w11 = matrixWords[11];
 
-    *(s32 *)((u8 *)arg0 + 0x3C) = w0;
-    *(s32 *)((u8 *)arg0 + 0x40) = w1;
-    *(s32 *)((u8 *)arg0 + 0x44) = w2;
-    *(s32 *)((u8 *)arg0 + 0x48) = w3;
-    *(s32 *)((u8 *)arg0 + 0x4C) = w4;
-    *(s32 *)((u8 *)arg0 + 0x50) = w5;
-    *(s32 *)((u8 *)arg0 + 0x54) = w6;
-    *(s32 *)((u8 *)arg0 + 0x58) = w7;
-    *(s32 *)((u8 *)arg0 + 0x5C) = w8;
-    *(s32 *)((u8 *)arg0 + 0x60) = w9;
-    *(s32 *)((u8 *)arg0 + 0x64) = w10;
-    *(s32 *)((u8 *)arg0 + 0x68) = w11;
-    ((void (*)(void *))updateNodeTransform)(arg0);
+    *(s32 *)((u8 *)effect + 0x3C) = w0;
+    *(s32 *)((u8 *)effect + 0x40) = w1;
+    *(s32 *)((u8 *)effect + 0x44) = w2;
+    *(s32 *)((u8 *)effect + 0x48) = w3;
+    *(s32 *)((u8 *)effect + 0x4C) = w4;
+    *(s32 *)((u8 *)effect + 0x50) = w5;
+    *(s32 *)((u8 *)effect + 0x54) = w6;
+    *(s32 *)((u8 *)effect + 0x58) = w7;
+    *(s32 *)((u8 *)effect + 0x5C) = w8;
+    *(s32 *)((u8 *)effect + 0x60) = w9;
+    *(s32 *)((u8 *)effect + 0x64) = w10;
+    *(s32 *)((u8 *)effect + 0x68) = w11;
+    ((void (*)(void *))updateNodeTransform)(effect);
     vA0 = vecA[0];
     vA1 = vecA[1];
     vA2 = vecA[2];
@@ -491,13 +491,13 @@ void initEffectObject(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     vB1 = vecB[1];
     vB2 = vecB[2];
     idValue = *idSrc;
-    *(f32 *)((u8 *)arg0 + 0x118) = vA0;
-    *(f32 *)((u8 *)arg0 + 0x11C) = vA1;
-    *(f32 *)((u8 *)arg0 + 0x120) = vA2;
-    *(f32 *)((u8 *)arg0 + 0x124) = vB0;
-    *(f32 *)((u8 *)arg0 + 0x128) = vB1;
-    *(f32 *)((u8 *)arg0 + 0x12C) = vB2;
-    *(s16 *)((u8 *)arg0 + 0x6C) = idValue;
+    *(f32 *)((u8 *)effect + 0x118) = vA0;
+    *(f32 *)((u8 *)effect + 0x11C) = vA1;
+    *(f32 *)((u8 *)effect + 0x120) = vA2;
+    *(f32 *)((u8 *)effect + 0x124) = vB0;
+    *(f32 *)((u8 *)effect + 0x128) = vB1;
+    *(f32 *)((u8 *)effect + 0x12C) = vB2;
+    *(s16 *)((u8 *)effect + 0x6C) = idValue;
 }
 #pragma pop
 /* Returns the serialized byte count: 0x21 when the caller's flag says the
