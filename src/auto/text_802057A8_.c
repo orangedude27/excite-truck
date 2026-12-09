@@ -74,7 +74,7 @@ int fn_80205964(void) {
     }
     return 0;
 }
-extern float fn_8013672C(void);
+extern float getPathProgress(void);
 extern void *getGameStateSub(void);
 extern void *fn_801EA9A0(int);
 extern float lbl_80563194,lbl_805631A8,lbl_805631B8,lbl_805631C4,lbl_805631C8,lbl_805631CC,lbl_805631D0,lbl_805631D4,lbl_805631D8,lbl_805631DC,lbl_805631E0,lbl_805631E4,lbl_805631E8;
@@ -126,7 +126,7 @@ void fn_802059C0(void)
     } w;
     double d;
   } conv;
-  temp_f21 = fn_8013672C();
+  temp_f21 = getPathProgress();
   temp_f19 = temp_f21 * ((float) (*((int *) (((char *) getGameStateSub()) + 8))));
   n = GetRacerCount();
   sp18 = lbl_805631E8; k0 = lbl_805631A8; i = 0;

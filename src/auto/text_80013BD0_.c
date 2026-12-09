@@ -1068,7 +1068,7 @@ void fn_8001529C(void *arg0, u32 arg1, f32 a, f32 b, f32 c, f32 d, f32 e) {
 #pragma use_lmw_stmw off
 extern void queueColoredQuad(s32, f32, f32, f32, f32);
 extern f32 fn_80011E60(void);
-extern f32 fn_8013672C(void);
+extern f32 getPathProgress(void);
 extern void *getGameStateSub(void);
 extern s32 fn_801EA994();
 extern void *fn_801EA9A0(s32);
@@ -1096,7 +1096,7 @@ extern f64 lbl_80560390;
     }
     activeCount = 0;
     queueColoredQuad(0xC80000C8, lbl_805603C4, selected, lbl_805603C8, lbl_805603B4);
-    delta = fn_8013672C();
+    delta = getPathProgress();
     frameCount = *(s32 *)((u8 *)getGameStateSub() + 8);
     index = 0;
     total = delta * (f32)frameCount;

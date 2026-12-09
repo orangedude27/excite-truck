@@ -106,12 +106,12 @@ extern unsigned char roleEntryTable;
 extern float lbl_8056189C;
 extern double lbl_80561890;
 extern float lbl_8055E320;
-extern float fn_8013672C(int);
+extern float getPathProgress(int);
 extern int fn_80179630(int);
 extern int getDeitySlot();
 extern int fn_80179630(int);
 extern int getDeitySlot();
-extern float fn_8013672C(int);
+extern float getPathProgress(int);
 extern float lbl_8056189C;
 extern double lbl_80561890;
 extern unsigned char lbl_8042FE38;
@@ -145,7 +145,7 @@ void fn_801659C8(int subObject) {
 /* Returns the product of the object's float value and its associated count. */
 float fn_801659D0(int obj) {
     float value;
-    value = fn_8013672C(obj);
+    value = getPathProgress(obj);
     return value * (float)fn_800081F0(obj);
 }
 #pragma pop
@@ -281,7 +281,7 @@ extern "C" void fn_80165B78(void **arg0) {
     text = obj->getString(strings + 0x84);
     match = strchr(text, 0x4C);
     if (match != 0) {
-        scale = fn_8013672C((int)match);
+        scale = getPathProgress((int)match);
         { float parsed = (float)atof(text); value = parsed * scale; }
     } else {
         value = (float)atof(text);
@@ -401,7 +401,7 @@ float fn_801660C0(void) {
     /* Compute the reference racer's progress-derived value: (progress count - 1) scaled plus a base offset, clamped to a minimum of zero. */
     RacerObject *racer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
     int progressCount = *(int *)((char *)racer->getProgress() + 0x10) - 1;
-    float scale = ((float (*)(void))fn_8013672C)();
+    float scale = ((float (*)(void))getPathProgress)();
     float value = (float)progressCount * scale + *(float *)((char *)racer->getState() + 0x48);
     if (lbl_8056189C > value) {
         return lbl_8056189C;
@@ -433,7 +433,7 @@ extern "C" float GetRacerProgressTime(void *arg0) {
         virtual void *v6();
     };
     /* Compute arg0's progress time relative to the current reference object,
-       wrapping by fn_8013672C() when their indices differ, plus lbl_8042FE38+0x58. */
+       wrapping by getPathProgress() when their indices differ, plus lbl_8042FE38+0x58. */
     float result;
     float refProgress;
     float objProgress;
@@ -445,10 +445,10 @@ extern "C" float GetRacerProgressTime(void *arg0) {
     objProgress = *(float *)((char *)((Obj *)arg0)->v4() + 0x48);
     objIndex = *(int *)((char *)((Obj *)arg0)->v2() + 4);
     if (*(int *)((char *)((Obj *)refObj)->v2() + 4) < objIndex) {
-        if (refProgress < objProgress) refProgress += ((float (*)(void))fn_8013672C)();
+        if (refProgress < objProgress) refProgress += ((float (*)(void))getPathProgress)();
         result = objProgress - refProgress;
     } else {
-        if (objProgress < refProgress) objProgress += ((float (*)(void))fn_8013672C)();
+        if (objProgress < refProgress) objProgress += ((float (*)(void))getPathProgress)();
         result = objProgress - refProgress;
     }
     return result + *(float *)((char *)&lbl_8042FE38 + 0x58);

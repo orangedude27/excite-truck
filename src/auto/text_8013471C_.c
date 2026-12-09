@@ -103,7 +103,7 @@ extern f32 lbl_805612E8, lbl_805612EC, lbl_805612F0, lbl_805612F8, lbl_805612FC,
 extern f32 lbl_8055E0A0, lbl_8055E0A4;
 extern f32 fn_80134B58(s32, f32);
 extern void fn_8013B4E0(void*, void*);
-extern f32 fn_8013672C(void);
+extern f32 getPathProgress(void);
 extern void fn_80137884(s32);
 extern void fn_80139044(void);
 extern void fn_8013BAE4(s32);
@@ -152,12 +152,12 @@ void fn_8013477C(void *arg0) {
         temp = lbl_805612E8 * fn_80134B58((s32)(strings + 0), lbl_805612EC);
 #pragma opt_peephole reset
 #pragma peephole reset
-        lbl_8055E0A0 = fn_8013672C() - temp;
+        lbl_8055E0A0 = getPathProgress() - temp;
     }
     f1 = fn_80134B58((s32)(strings + 0x1C), lbl_805612FC);
     f2 = lbl_805612F8;
     Abend_Log(strings + 0x28, (lbl_8055E0A8 = f0 = f2 * f1, f0 / f2), f2);
-    f1 = fn_8013672C();
+    f1 = getPathProgress();
     f0 = f1 * lbl_80561300;
     lbl_8055E0A4 = fn_80134B58((s32)(strings + 0x44), f0);
     fn_80137884(*(s32 *)&lbl_8055E0B0);

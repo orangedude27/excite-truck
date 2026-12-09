@@ -77,7 +77,7 @@ extern void *operatorNewArray(s32 size, const char *tag);
 extern void *fn_801284E8(const char *tag, s32 size);
 extern s32 constructNewArray();
 extern void *memset(void *, s32, s32);
-extern float fn_8013672C(void);
+extern float getPathProgress(void);
 extern void constructProxPair(void *);
 #pragma scheduling invalid_target
 /* Builds the proximity table ("proxer") for carCount cars: one ProxPair record
@@ -110,7 +110,7 @@ extern void constructProxPair(void *);
         memset(rows, 0, tableSize);
         linkProxerRows(proxer);
     }
-    proxer->time = fn_8013672C();
+    proxer->time = getPathProgress();
     return proxer;
 }
 void constructProxPair(void *arg0) {
