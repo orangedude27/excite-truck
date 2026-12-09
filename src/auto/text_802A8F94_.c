@@ -179,7 +179,7 @@ void fn_802A9090(f32 *pos, f32 *dir)
 extern u8 gZoneLiteCrossPos;
 extern volatile f32 gZoneLiteSideNormal[2];
 extern volatile f32 gZoneLitePlaneNormal[2];
-extern char lbl_80349D88[];
+extern char sZoneLiteTextureName[];
 extern s32 fn_8012C33C(s32);
 extern void findDecalTrackCrossing(void *, void *);
 extern void fn_802A9090();
@@ -215,7 +215,7 @@ void initZoneLiteDisplay(void) {
         } while (i < 4U);
         fn_802A9090(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
         gZoneLiteForceSlot = 0;
-        gZoneLiteTextureId = fn_802CAC28(lbl_80349D88, 0);
+        gZoneLiteTextureId = fn_802CAC28(sZoneLiteTextureName, 0);
         fn_802A9574();
     }
 }
