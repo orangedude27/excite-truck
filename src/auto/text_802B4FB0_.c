@@ -31,7 +31,7 @@ extern void *fn_801284E8(void *, int);
 #define TGA_DEPTH_32 0x20
 /* Return 1 if a TGA header's bits-per-pixel field is a supported depth
  * (32-bit or 24-bit), otherwise 0. */
-int fn_802B4FB0(unsigned char bitsPerPixel) {
+int isSupportedTgaDepth(unsigned char bitsPerPixel) {
     int result = 0;
     if (bitsPerPixel == TGA_DEPTH_32 || bitsPerPixel == TGA_DEPTH_24) {
         result = 1;
@@ -49,7 +49,7 @@ int fn_802B4FD0(void *arg0, int *width, int *height) {
     if (handle != -1) {
         if (fn_802E39D0(handle, header, 0x12) != 0 &&
             (unsigned char)header[2] == 2 &&
-            fn_802B4FB0((unsigned char)header[0x10]) != 0) {
+            isSupportedTgaDepth((unsigned char)header[0x10]) != 0) {
             result = 1;
             *width = *(unsigned short *)(header + 0xC);
             *height = *(unsigned short *)(header + 0xE);
@@ -73,7 +73,7 @@ extern char lbl_8034A4E0[];
 int checkTgaHeader(const void *header, int pixelCount) {
     int result = 0;
     if (*(const unsigned char *)((const char *)header + TGA_IMAGE_TYPE) != TGA_TYPE_TRUECOLOR) goto out;
-    if (fn_802B4FB0(*(const unsigned char *)((const char *)header + TGA_DEPTH)) == 0) goto out;
+    if (isSupportedTgaDepth(*(const unsigned char *)((const char *)header + TGA_DEPTH)) == 0) goto out;
     if (pixelCount != *(const unsigned short *)((const char *)header + TGA_WIDTH) * *(const unsigned short *)((const char *)header + TGA_HEIGHT)) goto out;
     result = 1;
 out:
