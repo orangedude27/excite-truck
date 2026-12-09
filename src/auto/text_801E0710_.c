@@ -229,7 +229,6 @@ typedef struct BoostDrawColors {
     s32 arrowColor;  /* +0x1C: slots[slot].arrowColor */
     s32 lineColor;   /* +0x20: slots[slot].lineColor */
 } BoostDrawColors;
-typedef struct BoostDrawColors BoostColors_801E12A4;
 
 /* BoostMan (boostMan, allocated 0xB78 bytes under the name "BoostMan"):
  * subdivides every boost area into a grid of cells and redraws the grids into
