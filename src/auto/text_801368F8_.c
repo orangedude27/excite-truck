@@ -188,7 +188,7 @@ void linkProxerRows(void *g)
 
 }
 /* Update an entry and clear its smoothed vector fields to zero. */
-void fn_80136CB8(void *table, s32 index) {
+void resetProxerCarEntry(void *table, s32 index) {
     s32 entryBase;
     f32 zeroValue;
     fn_80136D20(table, index);
