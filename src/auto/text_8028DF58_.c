@@ -15,7 +15,7 @@ extern float fn_802C9A4C(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int drawEmitterParticles(int);
-extern char lbl_80348FD0[];
+extern char gParticleDrawTable[];
 extern int arrayVirtualDispatchThunk(void *, int, int);
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float v[7]; unsigned char c[3]; float f0; float f1; } EfEntry;
@@ -1224,7 +1224,7 @@ void advanceEmitterPlayback(int playbackState, float timeNow) {
 #pragma push
 #pragma scheduling invalid_target
 extern "C" int drawEmitterParticles(int arg0) {
-    /* Flushes pending array entries by invoking a method from lbl_80348FD0 based on the object type, handling wrap-around ranges. */
+    /* Flushes pending array entries by invoking a method from gParticleDrawTable based on the object type, handling wrap-around ranges. */
     class ArrayObject {
     public:
         virtual void apply(int entries, int count) = 0;
@@ -1242,13 +1242,13 @@ extern "C" int drawEmitterParticles(int arg0) {
     count = *(int *)((char *)arg0 + 0x94);
     if (index < count) {
         entries = *(int *)((char *)arg0 + 0x8c) + index * 0x28;
-        (object->*(((ApplyMethod *)lbl_80348FD0)[*(int *)arg0]))(entries, count - index);
+        (object->*(((ApplyMethod *)gParticleDrawTable)[*(int *)arg0]))(entries, count - index);
         goto done;
     }
     count2 = *(int *)((char *)arg0 + 0x98);
     entries = *(int *)((char *)arg0 + 0x8c) + index * 0x28;
-    (object->*(((ApplyMethod *)lbl_80348FD0)[*(int *)arg0]))(entries, count2 - index);
-    (object->*(((ApplyMethod *)lbl_80348FD0)[*(int *)arg0]))(*(int *)((char *)arg0 + 0x8c), *(int *)((char *)arg0 + 0x94));
+    (object->*(((ApplyMethod *)gParticleDrawTable)[*(int *)arg0]))(entries, count2 - index);
+    (object->*(((ApplyMethod *)gParticleDrawTable)[*(int *)arg0]))(*(int *)((char *)arg0 + 0x8c), *(int *)((char *)arg0 + 0x94));
 done:
     ;
 }
