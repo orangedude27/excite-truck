@@ -420,31 +420,35 @@ int fn_8016616C(void) {
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
-extern "C" float GetRacerProgressTime(void *arg0);
-extern "C" float GetRacerProgressTime(void *arg0) {
-    class Obj {
+extern "C" float GetRacerProgressTime(void *racer);
+extern "C" float GetRacerProgressTime(void *racer) {
+    /* Course-progress time of `racer` relative to the player's racer: reads both
+     * racers' progress floats (getState() + 0x48) and racer indices (getProgress()
+     * + 4). When the index order and the progress order disagree, the trailing
+     * racer's progress is wrapped by one course length (getPathProgress()), so the
+     * difference counts lapped cars correctly. Returns objProgress - refProgress
+     * plus the difficulty-setting time offset at lbl_8042FE38 + 0x58. */
+    class RacerObject {
     public:
         virtual void v0();
         virtual void v1();
-        virtual void *v2();
+        virtual void *getProgress(); /* slot 0x10: +4 = racer index, +0x10 = progress count */
         virtual void v3();
-        virtual void *v4();
+        virtual void *getState();    /* slot 0x18: +0x48 = progress float */
         virtual void v5();
-        virtual void *v6();
+        virtual void v6();
     };
-    /* Compute arg0's progress time relative to the current reference object,
-       wrapping by getPathProgress() when their indices differ, plus lbl_8042FE38+0x58. */
     float result;
     float refProgress;
     float objProgress;
     int objIndex;
-    void *refObj;
+    RacerObject *refRacer;
 
-    refObj = ((void *(*)(void))GetPlayerRacerObject)();
-    refProgress = *(float *)((char *)((Obj *)refObj)->v4() + 0x48);
-    objProgress = *(float *)((char *)((Obj *)arg0)->v4() + 0x48);
-    objIndex = *(int *)((char *)((Obj *)arg0)->v2() + 4);
-    if (*(int *)((char *)((Obj *)refObj)->v2() + 4) < objIndex) {
+    refRacer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
+    refProgress = *(float *)((char *)refRacer->getState() + 0x48);
+    objProgress = *(float *)((char *)((RacerObject *)racer)->getState() + 0x48);
+    objIndex = *(int *)((char *)((RacerObject *)racer)->getProgress() + 4);
+    if (*(int *)((char *)refRacer->getProgress() + 4) < objIndex) {
         if (refProgress < objProgress) refProgress += ((float (*)(void))getPathProgress)();
         result = objProgress - refProgress;
     } else {
