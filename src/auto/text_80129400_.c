@@ -71,9 +71,9 @@ void fn_801294FC(s32 action, s32 controllerIndex) {
     recordInputHistory(action | ((controllerIndex << 12) & 0xF000));
 }
 
-void updateAnalogStickDirections(void *arg0, s32 arg1, void *arg2) {
-    u8* inputState = (u8*)arg0;
-    u8* inputSource = (u8*)arg2;
+/* Derives directional press flags from the analog stick axes of params (when enabled), detects newly pressed directions, stores the flags in the input state, and queues a direction action (0x125-0x128) for a fresh press. */ void updateAnalogStickDirections(void *state, s32 controllerIndex, void *params) {
+    u8* inputState = (u8*)state;
+    u8* inputSource = (u8*)params;
     s32 action = 0;
     s32 directionFlags;
     s32 newDirectionPress;
@@ -117,7 +117,7 @@ void updateAnalogStickDirections(void *arg0, s32 arg1, void *arg2) {
         }
     }
     if (action != 0) {
-        ((void (*)(s32, s32))fn_801294FC)(action, arg1);
+        ((void (*)(s32, s32))fn_801294FC)(action, controllerIndex);
     }
 }
 
