@@ -22,7 +22,7 @@ extern int operatorNewArray(int, void *);
 extern void buildDriverVehicleTables(void);
 extern void fn_8000D884(int, int, void *, int, void *);
 extern void fn_800177B8(void);
-extern void *fn_80016BC8(void *, int);
+extern void *getVehicleSlotRecord(void *, int);
 
 extern void *lbl_8055D54C;
 extern void freeNewArrayBlock(void *);
@@ -416,7 +416,7 @@ void fn_800169F8(const char *source, int entryIndex) {
  * vehicle `entry` in slot group `slot` (0..3).  A vehicle that borrows another
  * one's data (+0xA0 flag bit 2) answers with the record of the vehicle whose
  * number is at +8. */
-void *fn_80016BC8(void *arg0, int slot) {
+void *getVehicleSlotRecord(void *arg0, int slot) {
     /* A vehicle as the driver tables keep it (0xA8 bytes, built by
      * registerDriverFromNode); only the fields this look-up reads are named. */
     struct VehicleInfo {
@@ -913,7 +913,7 @@ void fn_80017708(const void *arg0, int slotIndex, void *arg2) {
     slot->colorIndex2 = derivedColor;
 }
 #pragma dont_inline on
-/* Clear the 0x960-byte output buffer and, for each active vehicle entry (stride 0xA8, count lbl_8055D550) not flagged +0xA0 bit 2, fill 4 slots via fn_80017708/fn_80016BC8. */
+/* Clear the 0x960-byte output buffer and, for each active vehicle entry (stride 0xA8, count lbl_8055D550) not flagged +0xA0 bit 2, fill 4 slots via fn_80017708/getVehicleSlotRecord. */
 void fn_800177B8(void) {
     int entryOffset;
     int entryIndex;
@@ -929,7 +929,7 @@ loop_body:
     if ((*(int *)((char *)entry + 0xA0) & 2) == 0) {
         slotIndex = 0;
         do {
-            fn_80017708(entry, slotIndex, fn_80016BC8(entry, slotIndex));
+            fn_80017708(entry, slotIndex, getVehicleSlotRecord(entry, slotIndex));
             slotIndex++;
         } while (slotIndex < 4);
     }

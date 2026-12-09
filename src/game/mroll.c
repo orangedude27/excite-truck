@@ -13,7 +13,7 @@ extern void *createRecordCollection(s32);
 extern void *memset(void *, int, unsigned int);
 extern int boundedSprintf(void *, int, void *, int);
 extern void *findRecordByName(void *, s32);
-extern void *fn_80016BC8(void *, s32);
+extern void *getVehicleSlotRecord(void *, s32);
 extern void *fn_80018A8C(void *, s32, s32 *, s32);
 extern s32 fn_80255918(void *, void *);
 extern char lbl_8034287C[];
@@ -736,7 +736,7 @@ struct MRollInfoPanel {
 static inline void MRollCarIcon_applyRecord(MRollCarIconCtx *ctx, void *record) {
     if (ctx->record != 0) {
         s32 savedIdx = ctx->idx;
-        void *sub = fn_80016BC8(ctx->record, ctx->field3C);
+        void *sub = getVehicleSlotRecord(ctx->record, ctx->field3C);
         *(s32 *)((u8 *)sub + 4) = savedIdx;
     }
     ctx->record = record;
@@ -746,7 +746,7 @@ static inline void MRollCarIcon_applyRecord(MRollCarIconCtx *ctx, void *record) 
     }
     ctx->idx = curIdx;
 
-    s32 idx = *(s32 *)((u8 *)fn_80016BC8(ctx->record, ctx->field3C) + 4);
+    s32 idx = *(s32 *)((u8 *)getVehicleSlotRecord(ctx->record, ctx->field3C) + 4);
     ctx->idx = idx;
     ctx->name5C[0] = 0;
     if (idx >= 0 && idx < *(s32 *)((u8 *)ctx->record + 0x98)) {
@@ -1134,7 +1134,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
         if ((*((void **) (base + 0x28))) != 0)
       {
         index = *((volatile int *) (base + 0x2C));
-        child = fn_80016BC8(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
+        child = getVehicleSlotRecord(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
         *((int *) (((char *) child) + 4)) = index;
       }
         index = *((int *) (base + 0x2C));
@@ -1204,7 +1204,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
         if ((*((void **) (base + 0x28))) != 0)
       {
         index = *((volatile int *) (base + 0x2C));
-        child = fn_80016BC8(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
+        child = getVehicleSlotRecord(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
         *((int *) (((char *) child) + 4)) = index;
       }
         index = *((int *) (base + 0x2C));
@@ -1480,14 +1480,14 @@ struct InfoDstObj_80241EF0 {
     u8 tail2E8[4];
 };
 extern "C" void *findRecordByName(void *, s32);
-extern "C" void *fn_80016BC8(void *, s32);
+extern "C" void *getVehicleSlotRecord(void *, s32);
 extern "C" void *fn_80018A8C(void *, s32, s32 *, s32);
 extern "C" s32 fn_80255918(void *, void *);
 extern "C" char lbl_8034287C[];
 static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
     if (ctx->record != 0) {
         s32 savedIdx = ctx->idx;
-        void *sub = fn_80016BC8(ctx->record, ctx->field3C);
+        void *sub = getVehicleSlotRecord(ctx->record, ctx->field3C);
         *(s32 *)((u8 *)sub + 4) = savedIdx;
     }
     ctx->record = record;
@@ -1497,7 +1497,7 @@ static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
     }
     ctx->idx = curIdx;
 
-    s32 idx = *(s32 *)((u8 *)fn_80016BC8(ctx->record, ctx->field3C) + 4);
+    s32 idx = *(s32 *)((u8 *)getVehicleSlotRecord(ctx->record, ctx->field3C) + 4);
     ctx->idx = idx;
     ctx->name5C[0] = 0;
     if (idx >= 0 && idx < *(s32 *)((u8 *)ctx->record + 0x98)) {
@@ -1622,7 +1622,7 @@ extern "C" void advanceMRollCollection(void *selfObj, s32 unusedArg1) {
 #pragma cplusplus reset
 
 extern void *findRecordByName(void *, s32);
-extern void *fn_80016BC8(void *, s32);
+extern void *getVehicleSlotRecord(void *, s32);
 extern void *fn_80018A8C(void *, s32, s32 *, s32);
 extern s32 fn_80255918(void *, void *);
 extern char lbl_8034287C[];

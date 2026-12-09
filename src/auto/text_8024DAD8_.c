@@ -41,7 +41,7 @@ static inline void CleanupEntries(void *table) {
 extern double lbl_80563958;
 extern unsigned char lbl_80498C48[];
 s32 findRecordByName(s32, s32);
-s32 *fn_80016BC8(s32);
+s32 *getVehicleSlotRecord(s32);
 extern unsigned char lbl_803444D8[];
 extern unsigned char lbl_8055C0C0;
 extern void boundedSprintf(void *, s32, void *, ...);
@@ -455,10 +455,10 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     register u8 *dst;
 
     if (lbl_80498C48[4] != 0) {
-        ((s32 *(*)(s32, s32))fn_80016BC8)(vehicleRecord, 0)[0] =
+        ((s32 *(*)(s32, s32))getVehicleSlotRecord)(vehicleRecord, 0)[0] =
             *(s32 *)((u8 *)arg0 + 0x2C);
     } else {
-        ((s32 *(*)(s32, s32))fn_80016BC8)(vehicleRecord, 0)[1] =
+        ((s32 *(*)(s32, s32))getVehicleSlotRecord)(vehicleRecord, 0)[1] =
             *(s32 *)((u8 *)arg0 + 0x2C);
     }
 
@@ -469,9 +469,9 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     secondaryRecord = (s32 *)findRecordByName(arg0 + 0x60, 0);
     choiceRecord = findRecordByName(arg0 + 0x60, 0);
     if (lbl_80498C48[4] != 0) {
-        selectedIndex = ((s32 *(*)(s32, s32))fn_80016BC8)(choiceRecord, 0)[0];
+        selectedIndex = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(choiceRecord, 0)[0];
     } else {
-        selectedIndex = ((s32 *(*)(s32, s32))fn_80016BC8)(choiceRecord, 0)[1];
+        selectedIndex = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(choiceRecord, 0)[1];
     }
 
     {
@@ -528,9 +528,9 @@ s32 fn_8024EBE4(s32 self) {
     /* Look up a paired entry for this object and return one of its two values based on a global mode flag. */
     s32 value = findRecordByName(self + 0x60, 0);
     if (lbl_80498C48[4] != 0) {
-        return ((s32 *(*)(s32, s32))fn_80016BC8)(value, 0)[0];
+        return ((s32 *(*)(s32, s32))getVehicleSlotRecord)(value, 0)[0];
     }
-    return ((s32 *(*)(s32, s32))fn_80016BC8)(value, 0)[1];
+    return ((s32 *(*)(s32, s32))getVehicleSlotRecord)(value, 0)[1];
 }
 
 #pragma cplusplus on
@@ -651,7 +651,7 @@ extern "C" s32 randomInt(s32, s32);
     prevRecord = findRecordByName((s32)name, 0);
     origName = name;
     // an extreme version of the entry exists and the list wants it: show that one
-    if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(prevRecord, 0), u8, 8) != 0) {
+    if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(prevRecord, 0), u8, 8) != 0) {
         if ((*(EntryList **)(base + 0xD0))->isExtreme(index) != 0) {
             name = (*(EntryList **)(base + 0xD0))->getExtremeName(index);
         }
@@ -782,9 +782,9 @@ copy_loop_c_end: ;
     secondary = (u8 *)findRecordByName((s32)(base + 0x60), 0);
     lookup = findRecordByName((s32)(base + 0x60), 0);
     if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) {
-        selected = *((s32 *(*)(s32, s32))fn_80016BC8)(lookup, 0);
+        selected = *((s32 *(*)(s32, s32))getVehicleSlotRecord)(lookup, 0);
     } else {
-        selected = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(lookup, 0), s32, 4);
+        selected = M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(lookup, 0), s32, 4);
     }
     object = M2C_FIELD(base, void *, 0x4C);
     value = M2C_FIELD(((u8 *)M2C_FIELD(base, s32 *, 0xCC) + (M2C_FIELD(base, s32, 0x2C) * 0x14)), s32, 0x10);
@@ -986,7 +986,7 @@ loop_43:
             *(s32 *)var_r17 = var_r27;
             if (var_r27 < 0) { Abend_Panic((void *)(base_4170 + 0x1B8), var_r24); } var_r17 = (u8 *)var_r17 + 4;
         }
-        var_r17_2 = ((*(u8 *)((u8 *)((s32 *(*)(s32, s32))fn_80016BC8)((s32)M2C_FIELD(temp_r21, void *, 8), 0) + 8) != 0) && (M2C_FIELD(temp_r21, u8, 0xC) != 0)) ? 1 : 0;
+        var_r17_2 = ((*(u8 *)((u8 *)((s32 *(*)(s32, s32))getVehicleSlotRecord)((s32)M2C_FIELD(temp_r21, void *, 8), 0) + 8) != 0) && (M2C_FIELD(temp_r21, u8, 0xC) != 0)) ? 1 : 0;
         temp_r3_12 = (u8 *)M2C_FIELD(this_obj, void *, 0x18) + var_r16;
         if (var_r17_2 != M2C_FIELD(temp_r3_12, s32, 4)) {
             M2C_FIELD(temp_r3_12, s32, 4) = var_r17_2;
@@ -1005,7 +1005,7 @@ loop_43:
     var_r16_2 = ((void *(*)(void *, s32))temp_r3_13[6])(temp_r3_13, var_r23_2);
     findRecordByName((s32)var_r16_2, 0);
     temp_r14 = var_r16_2;
-    if (*(u8 *)((u8 *)((s32 *(*)(s32, s32))fn_80016BC8)((s32)var_r16_2, 0) + 8) != 0) {
+    if (*(u8 *)((u8 *)((s32 *(*)(s32, s32))getVehicleSlotRecord)((s32)var_r16_2, 0) + 8) != 0) {
         temp_r3_14 = M2C_FIELD(this_obj, void **, 0xD0);
         if (((s32 (*)(void *, s32))temp_r3_14[9])(temp_r3_14, var_r23_2) != 0) {
             temp_r3_15 = M2C_FIELD(this_obj, void **, 0xD0);
@@ -1087,8 +1087,8 @@ loop_76:
     }
     temp_r14_2 = (void *)findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
     findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
-    if (lbl_80498C48[4] != 0) { var_r5_7 = *(s32 *)((s32 *(*)(s32, s32))fn_80016BC8)(0, 0); }
-    else { var_r5_7 = ((s32 *)((s32 *(*)(s32, s32))fn_80016BC8)(0, 0))[1]; }
+    if (lbl_80498C48[4] != 0) { var_r5_7 = *(s32 *)((s32 *(*)(s32, s32))getVehicleSlotRecord)(0, 0); }
+    else { var_r5_7 = ((s32 *)((s32 *(*)(s32, s32))getVehicleSlotRecord)(0, 0))[1]; }
     var_r4_6 = *(s32 *)((u8 *)M2C_FIELD(this_obj, void *, 0xCC) + (M2C_FIELD(this_obj, s32, 0x2C) * 0x14) + 0x10);
     if (var_r4_6 == 0) { var_r4_6 = *(s32 *)((u8 *)temp_r14_2 + (var_r5_7 * 4) + 0x64); }
     fn_80255918(v_arg5, var_r4_6);
@@ -1525,7 +1525,7 @@ extern "C" s32 fn_80250204(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
 
     temp_r22 = M2C_FIELD(arg0, s32, 0x2C);
     temp_r23 = (u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (temp_r22 * 0x14);
-    temp_r21 = ((s32 *(*)(s32, s32))fn_80016BC8)(M2C_FIELD(temp_r23, s32, 8), 0);
+    temp_r21 = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(M2C_FIELD(temp_r23, s32, 8), 0);
     switch (arg1) {                                 /* irregular */
     case 0x125:
         if (temp_r22 > 0) {
@@ -1536,7 +1536,7 @@ extern "C" s32 fn_80250204(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
             var_r21 = (u8*)((Selector*)temp_r3)->get0(temp_r27);
             temp_r3_4 = (u8 *)findRecordByName((s32)var_r21, 0);
             temp_r30 = var_r21;
-            if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)((s32)temp_r3_4, 0), u8, 8) != 0) {
+            if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)((s32)temp_r3_4, 0), u8, 8) != 0) {
                 temp_r3_2 = M2C_FIELD(arg0, void **, 0xD0);
                 if (((Selector*)temp_r3_2)->get3(temp_r27) != 0) {
                     temp_r3_3 = M2C_FIELD(arg0, void **, 0xD0);
@@ -1668,9 +1668,9 @@ copy_c125_continue: ;
             temp_r21_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) {
-                var_r5_4 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 0);
+                var_r5_4 = M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(temp_r3_end, 0), s32, 0);
             } else {
-                var_r5_4 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 4);
+                var_r5_4 = M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(temp_r3_end, 0), s32, 4);
             }
             var_r4_4 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
             if (var_r4_4 != 0) {
@@ -1701,7 +1701,7 @@ copy_c125_continue: ;
             var_r21_2 = (u8*)((Selector*)temp_r3_13)->get0(temp_r27_2);
             temp_r3_16 = (u8 *)findRecordByName((s32)var_r21_2, 0);
             temp_r30_2 = var_r21_2;
-            if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)((s32)temp_r3_16, 0), u8, 8) != 0) {
+            if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)((s32)temp_r3_16, 0), u8, 8) != 0) {
                 temp_r3_14 = M2C_FIELD(arg0, void **, 0xD0);
                 if (((Selector*)temp_r3_14)->get3(temp_r27_2) != 0) {
                     temp_r3_15 = M2C_FIELD(arg0, void **, 0xD0);
@@ -1833,9 +1833,9 @@ copy_c127_continue: ;
             temp_r21_3 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) {
-                var_r5_8 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 0);
+                var_r5_8 = M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(temp_r3_end, 0), s32, 0);
             } else {
-                var_r5_8 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 4);
+                var_r5_8 = M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(temp_r3_end, 0), s32, 4);
             }
             var_r4_8 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
             if (var_r4_8 != 0) {
@@ -1869,7 +1869,7 @@ copy_c127_continue: ;
                 var_r21_3 = (u8*)((Selector*)temp_r3_26)->get0(temp_r27_3);
                 temp_r3_29 = (u8 *)findRecordByName((s32)var_r21_3, 0);
                 temp_r30_3 = var_r21_3;
-                if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)((s32)temp_r3_29, 0), u8, 8) != 0) {
+                if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)((s32)temp_r3_29, 0), u8, 8) != 0) {
                     temp_r3_27 = M2C_FIELD(arg0, void **, 0xD0);
                     if (((Selector*)temp_r3_27)->get3(temp_r27_3) != 0) {
                         temp_r3_28 = M2C_FIELD(arg0, void **, 0xD0);
@@ -2005,9 +2005,9 @@ copy_c128_continue: ;
                 temp_r22_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
                 findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
                 if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) {
-                    var_r5_12 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 0);
+                    var_r5_12 = M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(temp_r3_end, 0), s32, 0);
                 } else {
-                    var_r5_12 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 4);
+                    var_r5_12 = M2C_FIELD(((s32 *(*)(s32, s32))getVehicleSlotRecord)(temp_r3_end, 0), s32, 4);
                 }
                 var_r4_12 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
                 if (var_r4_12 != 0) {
@@ -2050,7 +2050,7 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
     };
     char *self = (char *)arg0;
     char *entry = *(char **)(self + 0xCC) + index * 0x14;
-    s32 *values = ((s32 *(*)(s32, s32))fn_80016BC8)(*(s32 *)(entry + 8), 0);
+    s32 *values = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(*(s32 *)(entry + 8), 0);
     s32 choice = lbl_80498C48[4] ? values[0] : values[1];
     s32 valid = 0;
     void *control;
@@ -2181,17 +2181,17 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
 
             context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
-                ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0] = newIndex;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[0] = newIndex;
             else
-                ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[1] = newIndex;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[1] = newIndex;
 
             newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0) {
                 value = *(s32 *)(arg0 + 0x2C);
-                ((s32 *(*)(s32, s32))fn_80016BC8)(newIndex, 0)[0] = value;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(newIndex, 0)[0] = value;
             } else {
                 value = *(s32 *)(arg0 + 0x2C);
-                ((s32 *(*)(s32, s32))fn_80016BC8)(newIndex, 0)[1] = value;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(newIndex, 0)[1] = value;
             }
 
             index = *(s32 *)(arg0 + 0x2C);
@@ -2201,9 +2201,9 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
             newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
             context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
-                context = ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0];
+                context = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[0];
             else
-                context = ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[1];
+                context = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[1];
 
             index = *(s32 *)((u8 *)*(s32 **)(arg0 + 0xCC) +
                              *(s32 *)(arg0 + 0x2C) * 0x14 + 0x10);
@@ -2253,17 +2253,17 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
 
             context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
-                ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0] = newIndex;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[0] = newIndex;
             else
-                ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[1] = newIndex;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[1] = newIndex;
 
             newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0) {
                 value = *(s32 *)(arg0 + 0x2C);
-                ((s32 *(*)(s32, s32))fn_80016BC8)(newIndex, 0)[0] = value;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(newIndex, 0)[0] = value;
             } else {
                 value = *(s32 *)(arg0 + 0x2C);
-                ((s32 *(*)(s32, s32))fn_80016BC8)(newIndex, 0)[1] = value;
+                ((s32 *(*)(s32, s32))getVehicleSlotRecord)(newIndex, 0)[1] = value;
             }
 
             index = *(s32 *)(arg0 + 0x2C);
@@ -2273,9 +2273,9 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
             newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
             context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
-                context = ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0];
+                context = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[0];
             else
-                context = ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[1];
+                context = ((s32 *(*)(s32, s32))getVehicleSlotRecord)(context, 0)[1];
 
             index = *(s32 *)((u8 *)*(s32 **)(arg0 + 0xCC) +
                              *(s32 *)(arg0 + 0x2C) * 0x14 + 0x10);
@@ -2354,7 +2354,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
     while (index < *(s32 *)((u8 *)menu + 0x1C)) {
         active = 0;
         stateEntry = *(u8 **)((u8 *)menu + 0xCC) + inputOffset;
-        itemInfo = ((u8 *(*)(s32, s32))fn_80016BC8)(*(s32 *)(stateEntry + 8), 0);
+        itemInfo = ((u8 *(*)(s32, s32))getVehicleSlotRecord)(*(s32 *)(stateEntry + 8), 0);
         if (itemInfo[8] != 0 && stateEntry[0xC] != 0)
             active = 1;
         stateEntry = *(u8 **)((u8 *)menu + 0x18) + outputOffset;

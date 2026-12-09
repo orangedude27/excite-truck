@@ -360,7 +360,7 @@ u32 fn_8001BD6C(const void *recordA, const void *recordB) {
 }
 #pragma scheduling on
 extern void *getDriverVehicle(s32);
-extern void *fn_80016BC8(void *, s32);
+extern void *getVehicleSlotRecord(void *, s32);
 #pragma push
 #pragma small_data off
 #pragma pop
@@ -377,7 +377,7 @@ void finalizeStatEntry(void *arg0) {
             entryIndex = *(s32 *)(self + 0xC);
             *(u8 *)((u8 *)*(void **)(self + 0x18) + entryIndex * 0xC + 0x10) = 1;
             source = getDriverVehicle(0);
-            info = fn_80016BC8(source, 0);
+            info = getVehicleSlotRecord(source, 0);
             *(s32 *)((u8 *)*(void **)(self + 0x18) + *(s32 *)(self + 0xC) * 0xC + 0xC) = packEntryRef(*(u32 *)source, *(u32 *)((u8 *)info + 4), *(u8 *)((u8 *)info + 8));
             finalizeInContext(*(s32 *)arg0);
         }
@@ -1205,7 +1205,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
             saved.value1 = arg5;
             saved.scale = arg6;
             entry = getDriverVehicle(0);
-            layout = fn_80016BC8(entry, 0);
+            layout = getVehicleSlotRecord(entry, 0);
             saved.encoded = packEntryRef(*(u32 *)entry,
                                         *(u32 *)((u8 *)layout + 4),
                                         *(u8 *)((u8 *)layout + 8));
