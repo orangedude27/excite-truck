@@ -51,7 +51,7 @@ typedef struct BlurTexture {
  * allocate its pixel buffer and initialize/filter the GX texture object the glow pass
  * copies into. Called once during GX init. */
 void createBlurTexture(void) {
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma opt_common_subs off
     void *renderMode = fn_802D2D14();
     gEfbWidth = *(unsigned short *)((char *)renderMode + 4);
