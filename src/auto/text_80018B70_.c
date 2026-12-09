@@ -208,15 +208,17 @@ s32 fn_80018E40(void) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 s32 isUnlockableAllowed(const char *categoryName, s32 itemName) {
-    /* Returns whether the named record is allowed: skips lookup when disabled and rejects a matching entry whose rank is above the current mode and not flagged. */
+    /* Gate an unlockable entry: a pending quit/reset disables the check, otherwise
+     * an entry matching the category/item name is rejected while its value (rank)
+     * is above the current player's unlock mode and it is not flagged. */
     register s32 mode;
     register s32 offset;
     register s32 index;
 
-    if ((u8)lbl_8055D588 != 0) {
+    if ((u8)sResetRequested != 0) {
         return 1;
     }
-    if (stricmp(categoryName, lbl_80558C50) == 0) {
+    if (stricmp(categoryName, sCarCategoryName) == 0) {
         mode = fn_80018E3C();
     } else {
         mode = fn_80018E40();
@@ -226,10 +228,10 @@ s32 isUnlockableAllowed(const char *categoryName, s32 itemName) {
     goto check;
 loop:
     if (stricmp((const char *)itemName,
-                *(const char **)((char *)*(void **)lbl_80357E0C + offset + 4)) == 0 &&
+                *(const char **)((char *)*(void **)sUnlockableTable + offset + 4)) == 0 &&
         stricmp(categoryName,
-                *(const char **)((char *)*(void **)lbl_80357E0C + offset)) == 0) {
-        char *entry = (char *)*(void **)lbl_80357E0C + index * 0x14;
+                *(const char **)((char *)*(void **)sUnlockableTable + offset)) == 0) {
+        char *entry = (char *)*(void **)sUnlockableTable + index * 0x14;
         s32 rank = *(s32 *)(entry + 8);
         s32 result = 1;
         if (rank > mode && *(u8 *)(entry + 0xC) == 0) {
@@ -240,7 +242,7 @@ loop:
     offset += 0x14;
     index++;
 check:
-    if (index < ((s32 *)lbl_80357E0C)[1]) {
+    if (index < ((s32 *)sUnlockableTable)[1]) {
         goto loop;
     }
     return 1;
