@@ -163,7 +163,7 @@ int dispatchNandRequest(int requestIndex) {
 }
 
 #pragma scheduling invalid_target
-/* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ /* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ int fn_802E88D8(void) {
+/* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ /* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ int pollNandSpaceReady(void) {
 #define nandDispatchRequest dispatchNandRequest
 #define gNandSaveInvalid lbl_80560034
     /* Poll NAND request 0; if it completes, flag the save invalid and report failure. */
@@ -189,7 +189,7 @@ void recoverNandSpace(int requestedFreeBytes) {
 #define rmemcard_log_strings lbl_8034D9C0
 #define nandLogPrintf        Abend_Log
 #define nandDispatchRequest  dispatchNandRequest
-#define rmemcardSpaceReady   fn_802E88D8
+#define rmemcardSpaceReady   pollNandSpaceReady
 #define rmemcardResetHome    fn_802E8918
 #define APP_BLOCKS_OVER 1 /* NAND_CHECK_TOO_MANY_APP_BLOCKS */
 #define APP_FILES_OVER  2 /* NAND_CHECK_TOO_MANY_APP_FILES */
@@ -313,7 +313,7 @@ int rmemcardRecover(void) {
             rmemcardDeleteSelectedFile();
             return 1;
         }
-        if (fn_802E88D8() != 0)
+        if (pollNandSpaceReady() != 0)
             return 0;
     }
 }
@@ -321,7 +321,7 @@ int rmemcardRecover(void) {
 #pragma dont_inline reset
 
 extern int releaseResource(int);
-extern int fn_802E88D8(void);
+extern int pollNandSpaceReady(void);
 /* After a corrupt NAND read, poll request 4 until it completes and reset the
  * console to the home menu; bail out if request 0 completes first. */
 void rmemcardCorruptReset(void) {
@@ -330,7 +330,7 @@ void rmemcardCorruptReset(void) {
             ((void (*)(void))fn_802E8918)();
             return;
         }
-        if (fn_802E88D8() != 0)
+        if (pollNandSpaceReady() != 0)
             return;
     }
 }
@@ -394,7 +394,7 @@ void fn_802E8D7C(void* saveInterface) {
 
 typedef unsigned int u32;
 extern int releaseResource(int);
-extern int fn_802E88D8(void);
+extern int pollNandSpaceReady(void);
 extern int NANDDelete(const char *);
 extern char sRmemcardDeletingMsg[];
 extern char sRmemcardDeleteFailedMsg[];
