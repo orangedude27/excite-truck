@@ -107,7 +107,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void fn_8029998C(void*);
     extern "C" void fn_8029A17C(void* = 0);
   extern void* gRingFireEffects;
-  extern void* lbl_8055F7E0;
+  extern void* gTorchFireEffect;
   extern void* lbl_8055F7C8;
   extern void* gTorchFireMan;
   extern void* lbl_8055F7C4;
@@ -226,7 +226,7 @@ extern "C" void fn_80297E90(void) {
     char effectInitData[0x98];
     clearEffectArgs(effectInitData);
     fn_80297DC8(effectInitData);
-    lbl_8055F7E0 = createParticleEffect(effectInitData, lbl_80349450, lbl_8055CA80);
+    gTorchFireEffect = createParticleEffect(effectInitData, lbl_80349450, lbl_8055CA80);
 }
 
 extern "C" void fn_80297ED4(void) {
@@ -266,7 +266,7 @@ extern "C" void fn_80297ED8(void) {
     if ((unsigned int)(*(unsigned int *)((char *)getSceneState() + 4) - 0x00180000) == 0x201) {
         fn_80297E90();
     } else {
-        lbl_8055F7E0 = 0;
+        gTorchFireEffect = 0;
     }
 
     fn_80287B38((void *)updateRaceEffectEntries);
@@ -274,7 +274,7 @@ extern "C" void fn_80297ED8(void) {
 #pragma dont_inline reset
 extern "C" void destroyRaceEffects(void) {
     /* Release/destroy all active UI animation/state objects and clear their global pointers. */
-    if (lbl_8055F7E0) { fn_8028E398(lbl_8055F7E0); lbl_8055F7E0 = 0; }
+    if (gTorchFireEffect) { fn_8028E398(gTorchFireEffect); gTorchFireEffect = 0; }
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (gRingFireEffects) { fn_802998F4(gRingFireEffects, 1); gRingFireEffects = 0; }
@@ -350,7 +350,7 @@ extern "C" void fn_802981F8(void* emitter) {
     basePos[0] = zero;
     basePos[1] = one;
     basePos[2] = zero;
-    fn_8028E584(lbl_8055F7E0, emitter, (float *)basePos, 0.0f);
+    fn_8028E584(gTorchFireEffect, emitter, (float *)basePos, 0.0f);
     fn_80288A40(emitter, (float *)basePos);
 }
 
