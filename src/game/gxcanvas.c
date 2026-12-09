@@ -541,7 +541,7 @@ extern void fn_802C4610(s32,s32,s32,s32,s32,s32,s32,s32);
  * dstCanvas at (dstLeft,dstTop), picking the routine that matches the two pixel
  * formats: 16-bit -> 16-bit, 4-byte -> 4-byte or 4-byte -> 16-bit.  A format-6
  * canvas takes none of them: "unsupported alpha blit". */
-void gxCanvasAlphaBlit(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
+/* Alpha-blit a source-canvas rectangle onto a destination canvas, picking the 16->16, 32->32 or 32->16 routine for the pixel-format pair; panic on unsupported combinations. */ void gxCanvasAlphaBlit(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
                  s32 dstCanvas, s32 dstLeft, s32 dstTop) {
     u8 srcFormat = *(u8 *)srcCanvas;
     s32 is16Bit = 0;
