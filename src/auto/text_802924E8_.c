@@ -100,7 +100,8 @@ extern "C" void fn_802924F4(void) {
         Vec v;
         float x = randFloatInRange(0, -1.0f, 1.0f);
         float y = randFloatInRange(0, -Vec::rem(x, 0.0f), Vec::rem(x, 0.0f));
-        float z = Vec::rem(x, y);
+        float y2 = y * y;
+        float z = (float)mslSqrt((1.0f - x * x) - y2);
         float sign = (randFloatInRange(0, -1.0f, 1.0f) > 0.0f) ? 1.0f : -1.0f;
         v.x = x;
         v.y = y;
