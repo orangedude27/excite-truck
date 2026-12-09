@@ -8,7 +8,7 @@ extern int lbl_8055FFC8;
  * chunk ID followed by a NUL.  The symbol itself is a project placeholder. */
 #define chunkIdString lbl_8055FFC8
 extern unsigned char gMemCardChunkTable[];
-extern int lbl_8055FFC0;
+extern int gMemCardChunkCount;
 extern unsigned char lbl_8055FFC4;
 extern unsigned char lbl_8055FFC5;
 extern void *memset(void *, int, unsigned long);
@@ -27,7 +27,7 @@ extern unsigned int lbl_8034D7B0[];
 void fn_802E6B50(void) {
     #pragma scheduling invalid_target
     #define gChunkTable   gMemCardChunkTable
-    #define gChunkCount   lbl_8055FFC0
+    #define gChunkCount   gMemCardChunkCount
     #define gMemcardReady lbl_8055FFC4
     #define gMemcardError lbl_8055FFC5
     /* Clear all registered save chunk records and reset the memory-card
@@ -68,7 +68,7 @@ extern char lbl_8034D690[];
  * a new 0x14-byte record {id, type, addr, size, callback} and bump the record count. */
 void fn_802E6BD8(unsigned int cookieId, unsigned int recordType, unsigned int recordAddr, unsigned int recordSize, unsigned int recordCallback) {
     #define gChunkTable gMemCardChunkTable
-    #define gChunkCount lbl_8055FFC0
+    #define gChunkCount gMemCardChunkCount
     unsigned char *chunk;
     int index;
     int count;
@@ -231,7 +231,7 @@ int fn_802E6CA8(void)
     int anyMissing = 0;
     int scanCount;
     flagIt = flags;
-    scanCount = lbl_8055FFC0;
+    scanCount = gMemCardChunkCount;
     while (scanCount > 0)
     {
       if ((*flagIt) == 0)
@@ -246,7 +246,7 @@ int fn_802E6CA8(void)
     {
       slot = gMemCardChunkTable;
       __repair_phase_i = 0;
-      while (__repair_phase_i < lbl_8055FFC0)
+      while (__repair_phase_i < gMemCardChunkCount)
       {
         callback = *((void (**)(int)) (slot + 0x10));
         if (callback != 0)
@@ -292,7 +292,7 @@ void *writeMemCardSaveImage(void) {
     *(unsigned int *)(saveImage + 0x2044) = 4;
     *(unsigned int *)(saveImage + 0x2048) = 0x20D0;
     *(unsigned int *)(saveImage + 0x204C) = imageSize - 0x20D0;
-    *(unsigned int *)(saveImage + 0x2054) = lbl_8055FFC0;
+    *(unsigned int *)(saveImage + 0x2054) = gMemCardChunkCount;
     memset(saveImage + 0x20D0, 0, imageSize - 0x20D0);
     dataDest = saveImage + 0x20D0;
     saveEntry = gMemCardChunkTable;
@@ -316,7 +316,7 @@ loop_body:
     saveEntry += 0x14;
     descriptor += 0xC;
 loop_check:
-    if (entryIndex < lbl_8055FFC0)
+    if (entryIndex < gMemCardChunkCount)
         goto loop_body;
     *(unsigned int *)(saveImage + 0x2050) =
         computeCRC32(saveImage + 0x20D0, *(unsigned int *)(saveImage + 0x204C));
@@ -341,7 +341,7 @@ void fn_802E712C(void) {}
  * size of every registered chunk, rounded up to a 0x2000-byte block boundary. */
 int fn_802E7130(void) {
 #define gChunkTable gMemCardChunkTable
-#define gChunkCount lbl_8055FFC0
+#define gChunkCount gMemCardChunkCount
 #define HEADER_SIZE 0x20D0
 #define BLOCK_ROUND 0x1FFF
 #define BLOCK_MASK  0xFFFFE000
@@ -361,7 +361,7 @@ int fn_802E7130(void) {
 /* Finds the index of a memcard record matching (arg0,arg1,arg2); logs and returns -1 on mismatch. */
 /* Find the index of the memory-card chunk entry matching (chunkId, chunkFormat, chunkSize); if the id matches but the format or size differs, log a "bad chunk format" message and return -1. */ int fn_802E721C(unsigned int chunkId, unsigned int chunkFormat, int chunkSize) {
     unsigned char *chunkEntry = gMemCardChunkTable;
-    int chunkCount = lbl_8055FFC0;
+    int chunkCount = gMemCardChunkCount;
     int chunkIndex = 0;
     while (chunkCount > 0) {
         if (*(unsigned int *)chunkEntry == chunkId) {
