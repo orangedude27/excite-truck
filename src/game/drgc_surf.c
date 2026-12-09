@@ -1177,11 +1177,6 @@ s32 drIsKnownSurfFormat(void *surface) {
  * returns the stored list offset and size; a miss records a new GX display
  * list into the shared buffer and appends it to the cache. */
 void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 *outSize) {
-#define vertexFormatCache   gVertexFormatCache
-#define vertexFormatCount   gVertexFormatCount
-#define vertexFormatDlStart gVertexFormatDlStart
-#define vertexFormatDlEnd   gVertexFormatDlEnd
-#define setVtxDescFromFlags drSetVtxDescFromFlags
     extern s32 gVertexFormatCount;
     extern s32 gVertexFormatDlStart;
     extern s32 gVertexFormatDlEnd;
@@ -1189,10 +1184,10 @@ void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 
     extern u32 GXEndDisplayList(void);
     extern void drSetVtxDescFromFlags(u32);
     register u8 *desc = (u8 *)surface;
-    register CacheEntry *scan = (CacheEntry *)vertexFormatCache;
+    register CacheEntry *scan = (CacheEntry *)gVertexFormatCache;
     register u8 key = desc[9];
     register u32 id = *(u32 *)(desc + 0xC);
-    s32 count = vertexFormatCount;
+    s32 count = gVertexFormatCount;
     s32 i;
     CacheEntry *write;
     s32 size;
@@ -1206,24 +1201,19 @@ void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 
         }
     }
 
-    count = vertexFormatCount;
-    write = (CacheEntry *)vertexFormatCache + count;
+    count = gVertexFormatCount;
+    write = (CacheEntry *)gVertexFormatCache + count;
     write->id = id;
-    vertexFormatCount = count + 1;
+    gVertexFormatCount = count + 1;
     write->key = key;
-    GXBeginDisplayList((void *)vertexFormatDlEnd, vertexFormatDlStart + 0x4000 - vertexFormatDlEnd);
-    setVtxDescFromFlags(id);
+    GXBeginDisplayList((void *)gVertexFormatDlEnd, gVertexFormatDlStart + 0x4000 - gVertexFormatDlEnd);
+    drSetVtxDescFromFlags(id);
     size = GXEndDisplayList();
-    write->start = vertexFormatDlEnd;
+    write->start = gVertexFormatDlEnd;
     write->size = size;
-    vertexFormatDlEnd += size;
+    gVertexFormatDlEnd += size;
     *outOffset = write->start;
     *outSize = write->size;
-#undef setVtxDescFromFlags
-#undef vertexFormatDlEnd
-#undef vertexFormatDlStart
-#undef vertexFormatCount
-#undef vertexFormatCache
 }
 #pragma push
 #pragma use_lmw_stmw off
