@@ -82,7 +82,7 @@ extern f32 lbl_80564ED0; /* pi/2 */
 /* When the level's swlmap.tex is absent, render the light map into its 512x512
  * render target: bind the target, build the transform from the runtime scale,
  * draw the map in a saved graphics state, then release the target. */
-void renderSwlMapFallback(void) {
+/* When swlmap.tex is absent, renders the light map into a 512x512 render target: binds the target, builds the transform from the runtime intensity scale, draws the map in a saved graphics state, then releases the target. */ void renderSwlMapFallback(void) {
     #define SWL_INTENSITY  lbl_8055FB74   /* runtime light-map scale */
     #define SWL_INV_SIZE   lbl_80564EB4   /* 1/512 */
     #define SWL_ZERO       lbl_80564EB8   /* 0.0f */
