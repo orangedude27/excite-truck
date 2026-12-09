@@ -938,7 +938,7 @@ extern long unloadModeResources(void);
 extern long getGameMode(void);
 extern long fn_8001683C(long, long);
 extern long fn_80016A44(long);
-extern long fn_8001BBB4(long, long, void *, long, long, float);
+extern long recordContestResult(long, long, void *, long, long, float);
 extern long getContestSlotCount(void);
 extern float lbl_805641F0;
 extern char lbl_8055C768;
@@ -956,7 +956,7 @@ void fn_8027BF38(void) {
     while (row < 3) {
         col = 0;
         while (col < getContestSlotCount()) {
-            ((long (*)(float, long, long, long, long, long, long))fn_8001BBB4)(
+            ((long (*)(float, long, long, long, long, long, long))recordContestResult)(
                 lbl_805641F0, getCurrentIdentSlot(), col, row, (long)&lbl_8055C768, 0x1F4, 0);
             col++;
         }

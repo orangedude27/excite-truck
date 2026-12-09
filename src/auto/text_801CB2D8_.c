@@ -1109,7 +1109,7 @@ void fn_801CCBB4(void) {
 }
 
 extern void finalizeStatEntry(void *);
-extern int fn_8001BBB4(s32, s32, void *, s32, s32, f32);
+extern int recordContestResult(s32, s32, void *, s32, s32, f32);
 #pragma scheduling invalid_target
 void finalizePendingAwards(void) {
     void *awardsState;
@@ -1146,7 +1146,7 @@ check_first:
 second_loop:
     object = getCarRecord(i);
     if (*(s32 *)((u8 *)object + 0x44) == 0x50) {
-        ((int (*)(s32, s32, s32, void *, s32, s32, f32))fn_8001BBB4)(
+        ((int (*)(s32, s32, s32, void *, s32, s32, f32))recordContestResult)(
             getCurrentIdentSlot(), *(s32 *)((u8 *)awardsState + 0), *(s32 *)((u8 *)awardsState + 4), (u8 *)object + 0x48,
             *(s32 *)((u8 *)awardsState + 0x2AC), *(s32 *)((u8 *)awardsState + 0x2B0),
             *(f32 *)((u8 *)awardsState + 0x2B8));
