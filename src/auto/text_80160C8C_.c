@@ -2125,7 +2125,7 @@ done:
  * the "timer_art" graphic with its animation resource, draws the "timer_title" caption,
  * and writes the time left -- the target time at +0x84 minus the time run at +0x98 --
  * into the "timer" text element.  Returns 0 so the HUD object stays on the draw list. */
-extern "C" s32 drawTimerHud(void *arg0) {
+/* Draw the countdown-timer HUD (timer_art graphic, timer_title caption, time-left text) once play time passes the object's delay and the run is not over; returns 0. */ extern "C" s32 drawTimerHud(void *hudObj) {
     class HudObject {
     public:
         virtual void m08(); virtual void m0C(); virtual void m10(); virtual void m14();
@@ -2141,13 +2141,13 @@ extern "C" s32 drawTimerHud(void *arg0) {
         virtual void *getArt(const char *);  // vtable slot 0x10: named graphic element
     };
     char timeStr[0x14];
-    HudObject *obj = (HudObject *)arg0;
+    HudObject *obj = (HudObject *)hudObj;
     f32 playTime = sCurrentGameTime; // seconds played so far
     if (playTime > obj->getDelay()) {
         if (obj->isOver() == 0) {
             drawArtPanel((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art" + its anim resource
             ((void (*)(void *))drawEntryText)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
-            formatTime(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
+            formatTime(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98)); // time left, to tenths
             setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
         }
     }
