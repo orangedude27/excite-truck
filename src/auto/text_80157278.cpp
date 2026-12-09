@@ -3245,7 +3245,7 @@ extern "C" void* fn_8015C07C(void* arg0, s32 arg1) {
 
 #pragma scheduling on
 /* Reset all entry records in this object's data buffer and clear its playback/aggregate state. */
-extern "C" void fn_8015C0E8(Unk801577F0* arg0) {
+extern "C" void resetTimedBonusTracker(Unk801577F0* arg0) {
     f32 entryValue = 0.0f;
     s32 entryIndex = 0;
     s32 entryOffset = 0;
