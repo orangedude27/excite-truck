@@ -20,7 +20,7 @@ extern void *fn_801284E8(void *, int);
 extern void fn_80128658(void *);
 extern unsigned int computeCRC32(void *, int);
 extern void *nandBeginWrite(int, void *, int);
-extern int fn_802E7130(void);
+extern int getMemCardSaveImageSize(void);
 extern int fn_802E721C(unsigned int, unsigned int, int);
 extern int rmemcardReadFile(void *, void *, int);
 extern unsigned int lbl_8034D7B0[];
@@ -124,7 +124,7 @@ int fn_802E6CA8(void)
   unsigned char *slot;
   unsigned char *flagIt;
   void (*callback)(int);
-  size = fn_802E7130();
+  size = getMemCardSaveImageSize();
   payloadSize = size - 0x20D0;
   allocation = (unsigned char *) fn_801284E8(messages + 0x40, size);
   memset(allocation, 0, 0x20D0);
@@ -280,7 +280,7 @@ void *writeMemCardSaveImage(void) {
     register unsigned char *saveEntry;
     register unsigned char *descriptor;
     register int entryIndex;
-    register int imageSize = fn_802E7130();
+    register int imageSize = getMemCardSaveImageSize();
     register unsigned char *saveImage;
     register unsigned char *dataDest;
     unsigned int entrySize;
@@ -339,7 +339,7 @@ void fn_802E712C(void) {}
 #pragma scheduling reset
 /* Return the memory-card save image size: the 0x20D0-byte header plus the data
  * size of every registered chunk, rounded up to a 0x2000-byte block boundary. */
-int fn_802E7130(void) {
+int getMemCardSaveImageSize(void) {
 #define gChunkTable gMemCardChunkTable
 #define gChunkCount gMemCardChunkCount
 #define HEADER_SIZE 0x20D0
