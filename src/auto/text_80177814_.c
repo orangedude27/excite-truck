@@ -479,7 +479,7 @@ void fn_80177F40(void)
   }
 }
 #pragma pop
-extern char jumptable_803318F8[];
+extern char sMessagePool[];
 #pragma dont_inline off
 /* Constant getter in the game/mode code: always returns 0. */
 long fn_801781B8(void) { return 0; }
@@ -621,7 +621,7 @@ extern "C" long Abend_Panic(const char *, long, ...);
     char *errorMessages;
     void **object;
     object = 0;
-    errorMessages = jumptable_803318F8;
+    errorMessages = sMessagePool;
     currentModeObject = dataBlock;
     provider = (struct Provider *)findObjectProvider(*dataBlock);
     if (provider != 0) {
@@ -792,7 +792,7 @@ int fn_801787B4(void *arg0)
     extern float lbl_80561B6C;
     extern float lbl_8055E460;
     extern double lbl_80561B70;
-    char *tbl = jumptable_803318F8;
+    char *tbl = sMessagePool;
     s32 result;
     s32 *p = (s32 *)arg0;
     s32 r28;
@@ -1032,7 +1032,7 @@ void fn_80178DD0(void) {
     fn_80177990();
 }
 
-extern char jumptable_803318F8[];
+extern char sMessagePool[];
 extern int lbl_8055E3CC;
 extern int lbl_8055E418;
 extern int lbl_8055E420;
@@ -1098,7 +1098,7 @@ extern void fn_8026B644(void);
  #pragma use_lmw_stmw off
 void fn_80178DD4(int arg0)
 {
-  register char *table = jumptable_803318F8;
+  register char *table = sMessagePool;
   register char *base = (0, (char *) lbl_80430590);
   register int var_r28;
   register int var_r27_1;
