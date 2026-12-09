@@ -21676,7 +21676,7 @@ extern "C" void fn_800D1AE4(OSAlarm *spk) {
 extern void* OSGetAlarmUserData(void);
 /* Retry-alarm handler: re-enable the remote speaker (WPAD_SPEAKER_ON) for the slot
  * stored as the alarm's user data, answering through fn_800D1B1C. */
-extern "C" void fn_800D1AEC(void) {
+extern "C" void remoteSpkRetrySpeakerOn(void) {
     void *speakerSlot = OSGetAlarmUserData();
     fn_80060CC0(speakerSlot, WPAD_SPEAKER_ON, (u32)&fn_800D1B1C);
 }
@@ -21690,7 +21690,7 @@ extern "C" void fn_800D1AEC(void) {
  * streaming and the play command that starts it is queued behind, answered by
  * RemoteSpk_handleAction.  WPAD_ERR_BUSY means the command could not go out at all: the
  * slot's own alarm is armed - for the same command again, through
- * fn_800D1AEC - on a delay taken from how long the system has been running.
+ * remoteSpkRetrySpeakerOn - on a delay taken from how long the system has been running.
  * Any other status, a controller that is not there or an error there is no
  * point retrying, leaves the slot alone.
  */
@@ -21723,7 +21723,7 @@ rearm:
         u32 ticks = *(volatile u32 *)0x800000F8;
         u32 delay = ((ticks >> 2) / 1000U) * 0x32U;
         ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(
-            (OSAlarm *)alarm, 0x10624DD3, 0, delay, (OSAlarmHandler)fn_800D1AEC);
+            (OSAlarm *)alarm, 0x10624DD3, 0, delay, (OSAlarmHandler)remoteSpkRetrySpeakerOn);
     }
 done:
     return;
