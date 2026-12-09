@@ -83,7 +83,7 @@ struct Vec3i_80287F90 {
 extern s32 getPlayerSlotState(s32);
 extern void fn_8028777C(void);
 extern void fn_80288218(s32);
-extern void fn_802880F4(void);
+extern void initCarEffectTable(void);
 extern void fn_802A81F0(void);
 extern void fn_802888D8(void);
 extern void fn_802A1590(void);
@@ -228,7 +228,7 @@ void fn_80287800(s32 initOptions) {
     s32 slotState;
     ((void (*)(void))fn_8028777C)();
     fn_80288218(initOptions);
-    fn_802880F4();
+    initCarEffectTable();
     fn_802A81F0();
     fn_802888D8();
     fn_802A1590();
@@ -302,7 +302,7 @@ void fn_80287914(void) {
 extern s32 getPlayerSlotState(s32);
 extern void fn_8028777C(void);
 extern void fn_80288218(s32);
-extern void fn_802880F4(void);
+extern void initCarEffectTable(void);
 extern void fn_802A81F0(void);
 extern void fn_802888D8(void);
 extern void fn_802A1590(void);
@@ -670,7 +670,7 @@ void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
     ((s32 (*)(s32, s32, s32))findMRJTItemValue)(effectId, arg1, arg2);
 }
 
-void fn_802880F4(void) {
+void initCarEffectTable(void) {
     /* Initializes the per-car effect table from the active car entries. */
     extern int fn_801EA994(void);
     extern int operatorNewArray(int, const char *, int);
