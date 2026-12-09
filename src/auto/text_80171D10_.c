@@ -1551,8 +1551,8 @@ void fn_8017431C(int arg0, int arg1)
     fn_801E9DC4(&cam.mark);
     cam.zero = 0;
     p = (float *) (obj + 0x60);
-    cam.m = *((Fn8017431CM9 *) (obj + 0x3C));
-    cam.pos = *((Fn8017431CV3 *) (obj + 0x60));
+    cam.m = *((Mat3f *) (obj + 0x3C));
+    cam.pos = *((Vec3f *) (obj + 0x60));
     cam.v.a[0] = lbl_80561A44;
     cam.v.a[1] = lbl_80561A44;
     cam.v.a[2] = lbl_80561A44;
