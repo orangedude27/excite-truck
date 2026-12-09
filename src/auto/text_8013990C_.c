@@ -21,8 +21,8 @@ extern __declspec(section ".sdata") const char boundNameFormat[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" int countBoundEntries(void *arg0) {
-    class Object {
+extern "C" int countBoundEntries(void *boundTable) {
+    class BoundTable {
     public:
         virtual char *getName(void);
         virtual int f1(void);
@@ -31,26 +31,26 @@ extern "C" int countBoundEntries(void *arg0) {
         virtual int check(char *, int);
     };
     char nameBuffer[0x0C];
-    int slotIndex = 0;
-    int exists;
-    Object *namedObject = (Object *)arg0;
+    int nextIndex = 0;
+    int entryFound;
+    BoundTable *table = (BoundTable *)boundTable;
 
-    /* Find the first unused numbered slot name on the object by formatting names
-       until check() reports no match; warn if very many slots or none found. */
+    /* Find the first unused numbered slot name on the bound table by formatting
+       names until check() reports no match; warn if very many slots or none found. */
     do {
-        sprintf(nameBuffer, boundNameFormat, slotIndex++);
-        exists = namedObject->check(nameBuffer, 0);
-    } while (exists != 0 && slotIndex < 0x2710);
+        sprintf(nameBuffer, boundNameFormat, nextIndex++);
+        entryFound = table->check(nameBuffer, 0);
+    } while (entryFound != 0 && nextIndex < 0x2710);
 
-    if (slotIndex > 0x400) {
-        char *name = namedObject->getName();
-        Abend_Log(warnArenaBoundMaxPoints, 0x400, name, slotIndex);
+    if (nextIndex > 0x400) {
+        char *name = table->getName();
+        Abend_Log(warnArenaBoundMaxPoints, 0x400, name, nextIndex);
     }
-    if (exists != 0) {
-        char *name = namedObject->getName();
+    if (entryFound != 0) {
+        char *name = table->getName();
         Abend_Log(warnTooManyBoundPoints, name);
     }
-    return slotIndex;
+    return nextIndex;
 }
 #pragma dont_inline reset
 
