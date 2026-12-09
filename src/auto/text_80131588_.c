@@ -897,10 +897,13 @@ extern "C" s32 fn_801328D4(void *arg0, s32 arg1) {
 }
 #pragma cplusplus off
 #pragma small_data off
-struct Unk80132968Vector { s32 x, y, z; };
+struct Vec3i { s32 x, y, z; };
 #pragma cplusplus on
-extern "C" struct Unk80132968Vector getValueTableVector(void *arg1, s32 arg2, struct Unk80132968Vector *arg3) {
-    class A {
+/* ValueTable integer-vector accessor: returns the table's Vec3i for `key`, or
+ * the caller's default vector when the table has no such entry. ValueTable's
+ * vtable is dispatched through here: hasEntry at +0x0C, getVector at +0x34. */
+extern "C" struct Vec3i getValueTableVector(void *table, s32 key, struct Vec3i *defaultVector) {
+    class ValueTable {
     public:
         virtual void v0();
         virtual s32 hasEntry(s32 key);
@@ -913,25 +916,25 @@ extern "C" struct Unk80132968Vector getValueTableVector(void *arg1, s32 arg2, st
         virtual void v8();
         virtual void v9();
         virtual void v10();
-        virtual struct Unk80132968Vector getVector(s32 key);
+        virtual struct Vec3i getVector(s32 key);
     };
-    struct Unk80132968Vector result;
-    struct Unk80132968Vector value;
-    struct Unk80132968Vector copy;
-    if (((A *)arg1)->hasEntry(arg2)) {
-        value = ((A *)arg1)->getVector(arg2);
+    struct Vec3i result;
+    struct Vec3i value;
+    struct Vec3i copy;
+    if (((ValueTable *)table)->hasEntry(key)) {
+        value = ((ValueTable *)table)->getVector(key);
         result = value;
     } else {
-        result = *arg3;
+        result = *defaultVector;
     }
     copy = result;
-    return *(struct Unk80132968Vector *)&copy;
+    return *(struct Vec3i *)&copy;
 }
 #pragma cplusplus off
 
 struct Unk80132AE4Value {
     struct { s32 a[9]; } matrix;
-    struct Unk80132968Vector vector;
+    struct Vec3i vector;
 };
 
 #pragma cplusplus on
@@ -956,11 +959,11 @@ extern "C" unsigned long long fn_80132A48(void *arg0, s32 arg1, void *arg2) {
     return *(unsigned long long*)&result;
 }
 #pragma cplusplus on
+/* Copies a value table's matrix+vector transform for `key` into `out`, or the
+ * caller's default transform when the table has no such entry. */
 extern "C" void getValueTableTransform(void *out, void *table, s32 key, void *defaultValue) {
-    /* Copies a value table's matrix+vector transform for `key` into `out`, or the
-     * caller's default transform when the table has no such entry. */
     typedef struct { s32 a[9]; } Matrix;
-    typedef struct { Matrix matrix; struct Unk80132968Vector vector; } Transform;
+    typedef struct { Matrix matrix; struct Vec3i vector; } Transform;
     class ValueTable {
     public:
         virtual void unknown0(); virtual s32 hasEntry(s32);
