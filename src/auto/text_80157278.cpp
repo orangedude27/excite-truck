@@ -509,7 +509,7 @@ extern char lbl_8032F0E8[];
 extern f32 lbl_80561750;
 extern f32 lbl_80561754;
 extern f32 lbl_8056177C;
-extern f32 lbl_805617C8;
+extern f32 gNoGainValue;
 extern f32 s_floatEpsilon[];
 extern f32 sCurrentGameTime;
 extern "C" void Abend_Log(const char *, ...);
@@ -3603,7 +3603,7 @@ extern "C" void fn_8015CC74(Unk801577F0* object) {
         byteOffset += 0x38;
     }
     object->v31();
-    *(f32*)((u8*)object + 0x250) = lbl_805617C8;
+    *(f32*)((u8*)object + 0x250) = gNoGainValue;
 }
 
 /* Empty hook in the record-player module, kept as a standalone entry point
@@ -3612,7 +3612,7 @@ extern "C" void fn_8015CD0C(void) {
 
 }
 
-extern "C" f32 lbl_805617C8;
+extern "C" f32 gNoGainValue;
 #pragma scheduling reset
 extern "C" f32 applyPendingRecordGain(Unk801577F0* tracker) {
     class LocalVtable {
@@ -3637,7 +3637,7 @@ extern "C" f32 applyPendingRecordGain(Unk801577F0* tracker) {
         ((LocalVtable*)tracker)->v33(&score);
         ((LocalVtable*)tracker)->v31();
     }
-    *(f32*)((u8*)tracker + 0x250) = lbl_805617C8;
+    *(f32*)((u8*)tracker + 0x250) = gNoGainValue;
     return score;
 }
 /* Empty stub; does nothing. */
