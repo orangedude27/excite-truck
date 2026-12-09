@@ -496,10 +496,10 @@ extern "C" void fn_802176D4(void *menuGroup, int screenX, int screenY) {
 #pragma push
 #pragma cplusplus on
 extern "C" void UiGroup_PointerMove(void *menuGroup, int screenX, int screenY) {
-    /* Convert screen-space pointer position to group-local coordinates, track which
-       widget the pointer is over (hovered, 0x448) with OnDeselected/OnSelected
-       callbacks (v21/v20), constrained to the pressed widget (0x44C) while held, and
-       deliver the move to that widget or the pressed one (v17). */
+    /* Move the pointer into group-local coordinates, keep the group's hovered widget in
+       sync with the widget under the pointer (running hover-leave/hover-enter when it
+       changes), ignore hits on other widgets while one is pressed, and forward the move
+       to the hovered widget or the pressed one. */
     class UiHoverWidget {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -510,20 +510,20 @@ extern "C" void UiGroup_PointerMove(void *menuGroup, int screenX, int screenY) {
         virtual void v19(); virtual void OnHoverEnter(); virtual void OnHoverLeave();
     };
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
-    int localX = screenX - *(int *)((char *)group + 0x454);
-    int localY = screenY - *(int *)((char *)group + 0x458);
+    int localX = screenX - group->originX;
+    int localY = screenY - group->originY;
     int hitIndex = findWidgetAt(menuGroup, localX, localY);
     UiHoverWidget *hitWidget = 0;
     UiHoverWidget *hoveredWidget;
-    if (hitIndex >= 0) hitWidget = *(UiHoverWidget **)((char *)group + hitIndex * 4 + 0x30);
-    if (*(UiHoverWidget **)((char *)group + 0x44C) != 0 && hitWidget != *(UiHoverWidget **)((char *)group + 0x44C)) hitWidget = 0;
-    hoveredWidget = *(UiHoverWidget **)((char *)group + 0x448);
+    if (hitIndex >= 0) hitWidget = (UiHoverWidget *)group->widgets[hitIndex];
+    if ((UiHoverWidget *)group->pressed != 0 && hitWidget != (UiHoverWidget *)group->pressed) hitWidget = 0;
+    hoveredWidget = (UiHoverWidget *)group->hovered;
     if (hitWidget != hoveredWidget) {
         if (hoveredWidget != 0) hoveredWidget->OnHoverLeave();
-        *(UiHoverWidget **)((char *)group + 0x448) = hitWidget;
+        group->hovered = hitWidget;
         if (hitWidget != 0) hitWidget->OnHoverEnter();
     }
-    if (hitWidget == 0) hitWidget = *(UiHoverWidget **)((char *)group + 0x44C);
+    if (hitWidget == 0) hitWidget = (UiHoverWidget *)group->pressed;
     if (hitWidget != 0) hitWidget->OnPointerMove(localX, localY);
 }
 #pragma pop
