@@ -224,6 +224,26 @@ typedef struct WheelMod {
     /* 0xE8 */ int lodCount;          /* how many lod%d entries were found */
 } WheelMod;
 
+/* The shadow LOD model table at 0xEC of a detached-wheel record: the models
+ * loadWheelLodTable loads, each with its squared switch distance. */
+typedef struct WheelModLodEntry {
+    /* 0x00 */ int model;   /* the loaded "<value><lod>.mod" */
+    /* 0x04 */ float distSq; /* squared distance at which this LOD takes over */
+} WheelModLodEntry;
+
+typedef struct WheelLodTable {
+    /* 0x00 */ WheelModLodEntry lods[WHEELMOD_MAX_LODS];
+    /* 0x40 */ int count;    /* how many lods were found */
+    /* 0x44 */ float dist;   /* the resource's "dist" value */
+    /* 0x48 */ float rangeSq; /* the resource's "range" value (default 500) squared */
+} WheelLodTable;
+
+/* A whole detached-wheel record (0x138 bytes); wheelModTable is an array of these. */
+typedef struct WheelModRecord {
+    /* 0x00 */ WheelMod mod;
+    /* 0xEC */ WheelLodTable shadowLods;
+} WheelModRecord;
+
 /* One wheel of a car, as the module above attaches it (0x4C bytes, fn_801EFF94
  * allocates them).  fn_801F0DC0 and fn_801F0E88 fill one in for a car's wheel
  * slot, fn_801F1878 registers it in the (car, wheel) table lbl_80488798, and
