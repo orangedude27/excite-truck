@@ -172,7 +172,7 @@ enum DrTexMap {
     DRTEXMAP_BASE = 0,        /* gxBindTexture: base texture */
     DRTEXMAP_BASE_ALPHA = 1,  /* gxBindTexture: its alpha plane */
     DRTEXMAP_ENV = 2,         /* fn_802D9230: environment map */
-    DRTEXMAP_LIGHTMAP = 3,    /* fn_802D92B8: lightmap */
+    DRTEXMAP_LIGHTMAP = 3,    /* setLightmapTexture: lightmap */
     DRTEXMAP_ENV_ALPHA = 4    /* fn_802D9230: the envmap's alpha plane */
 };
 
@@ -1050,7 +1050,7 @@ extern void gxDrawSyncAlarm(void);
 extern void fn_80128670(void *);
 extern unsigned int lbl_8055FD2C;
 /* Sets the active lightmap texture, validates it (no alpha channel or LUT), and loads it into GX texture slot 3. */
-void fn_802D92B8(void *lightmap) {
+void setLightmapTexture(void *lightmap) {
     char *lightmapBytes;
     lbl_8055FE20 = lightmap;
     if (((unsigned char *)lightmap)[0xCC]) Abend_Panic(lbl_8034C620, lightmap);

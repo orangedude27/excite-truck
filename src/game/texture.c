@@ -17,7 +17,7 @@ extern int texListHeapName;
 extern int operatorNewArray(int, int *);
 extern void createTextureManager(void);
 extern void Abend_Log(const char *, ...);
-extern int fn_802D92B8(int);
+extern int setLightmapTexture(int);
 extern int lightmapTextureSlot;
 extern char lbl_8034B5F0[];
 void fn_802CAC54(int);
@@ -89,7 +89,7 @@ typedef struct SimpleHeap {
         Abend_Log(strings + 0x6C);
         lightmapRecord = gTextureSlotTable;
         lightmapRecord += lightmapTextureSlot * 0x4C;
-        fn_802D92B8(*(int *)(lightmapRecord + 0x28));
+        setLightmapTexture(*(int *)(lightmapRecord + 0x28));
         return;
     }
     Abend_Log(strings + 0x88);

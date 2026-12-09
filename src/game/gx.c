@@ -801,7 +801,7 @@ extern void gxSetViewportRect(int, int, int, int);
 extern void fn_802D03F4(float *, float);
 extern void fn_802D0610(int);
 extern void fn_802D9230(void);
-extern void fn_802D92B8(void);
+extern void setLightmapTexture(void);
 extern unsigned int sScreenWidth;
 extern unsigned int sScreenHeight;
 extern unsigned short lbl_8055FD0A;
@@ -872,7 +872,7 @@ void fn_802CF850(void) {
     extern void fn_802CFF50(void);
     extern void fn_802CFFA4(unsigned short);
     extern void fn_802D9230(void);
-    extern void fn_802D92B8(void);
+    extern void setLightmapTexture(void);
     extern int VISetNextFrameBuffer(void *);
     extern int VIFlush(void);
     extern int VIWaitForRetrace(void);
@@ -965,7 +965,7 @@ void fn_802CF850(void) {
     fn_802CFF50();
     fn_802CFFA4(lbl_8055FD0A);
     if ((int)lbl_8055FE1C != 0) fn_802D9230();
-    if (lbl_8055FE20 != 0) fn_802D92B8();
+    if (lbl_8055FE20 != 0) setLightmapTexture();
     lbl_8055FDB4 = 0;
 }
 
