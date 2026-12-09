@@ -941,7 +941,7 @@ extern long fn_80016A44(long);
 extern long recordContestResult(long, long, void *, long, long, float);
 extern long getContestSlotCount(void);
 extern float lbl_805641F0;
-extern char lbl_8055C768;
+extern char STR_SNEAKER;
 #pragma scheduling invalid_target
 void fn_8027BF38(void) {
     long savedMode, row, col, currentMode;
@@ -957,7 +957,7 @@ void fn_8027BF38(void) {
         col = 0;
         while (col < getContestSlotCount()) {
             ((long (*)(float, long, long, long, long, long, long))recordContestResult)(
-                lbl_805641F0, getCurrentIdentSlot(), col, row, (long)&lbl_8055C768, 0x1F4, 0);
+                lbl_805641F0, getCurrentIdentSlot(), col, row, (long)&STR_SNEAKER, 0x1F4, 0);
             col++;
         }
         row++;
