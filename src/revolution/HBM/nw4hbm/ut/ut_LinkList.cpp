@@ -36,6 +36,8 @@ LinkListImpl::Iterator LinkListImpl::Erase(LinkListImpl::Iterator itFirst, LinkL
 /* Remove every node from the list by erasing the range [begin, end). */
 void LinkListImpl::Clear() { Erase(GetBeginIter(), GetEndIter()); }
 
+// Insert p before the node wrapped by it, relinking its neighbours and
+// incrementing the list size.
 LinkListImpl::Iterator LinkListImpl::Insert(Iterator it, LinkListNode* p) {
     NW4HBMAssertPointerNonnull_Line(p, 74);
 
