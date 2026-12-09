@@ -185,9 +185,7 @@ void fn_802C1020(void) {
 #pragma pop
 /* Invalidate the cached sun/light resource id, then reload the sky resource and reapply its sun direction. */
 void fn_802C10B8(void) {
-#define gSunResourceId lbl_8055FB14
-    *(s32 *)gSunResourceId = -1;
-#undef gSunResourceId
+    *(s32 *)lbl_8055FB14 = -1;
     fn_802C0F4C();
 }
 
