@@ -947,9 +947,9 @@ void retargetFloatRamp(float *ramp, float newTarget)
     oldTarget = ((volatile float *) ramp)[1];
     oldValue = ramp[0];
     t = (gameClock - ramp[2]) / (endTime - ramp[2]);
-    clampedT = lbl_805618D0;
+    clampedT = FLOAT_ONE;
     clampedT = (clampedT < t) ? (clampedT) : (t);
-    clampedT = (clampedT > lbl_8056189C) ? (clampedT) : (lbl_8056189C);
+    clampedT = (clampedT > FLOAT_ZERO) ? (clampedT) : (FLOAT_ZERO);
     value = oldValue + (clampedT * (oldTarget - oldValue));
   }
   ramp[1] = newTarget;
