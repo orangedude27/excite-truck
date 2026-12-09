@@ -177,7 +177,7 @@ extern "C" void fn_801561E8(u8 *);
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" char lbl_8032E254[];
 extern "C" char sEmptyStr;
-extern "C" char lbl_80559FC4;
+extern "C" char sUnderscoreStr;
 extern "C" char lbl_80559FC8;
 #pragma push
 #pragma scheduling invalid_target
@@ -206,7 +206,7 @@ done:
     if (useIl0Path != 0) {
         const char *infix;
         if ((s8)*name != 0)
-            infix = (const char *)&lbl_80559FC4;
+            infix = (const char *)&sUnderscoreStr;
         else
             infix = (const char *)&sEmptyStr;
         boundedSprintf((s32)out, arg1, lbl_8032E254, name, infix, buffer);
