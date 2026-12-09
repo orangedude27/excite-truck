@@ -10,7 +10,7 @@ void mrModelUnregisterTextures(int);
 void fn_802C703C(int);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
-extern void *loadPoolCreate(int, int);
+extern void *loadPoolCreate(void *, int, int);
 extern void *constructNewArray(void *, int, int, int);
 extern char gLoadPoolAllocName[]; /* "loadpool" - allocation name for the load pool */
 extern char gModelPoolAllocName[]; /* "modelpool" - allocation name for model storage */
