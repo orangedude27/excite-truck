@@ -7166,7 +7166,7 @@ extern "C" void fn_8022419C(void *self) {
 }
 
 /* Initializes a UI image object from a descriptor and loads its image resource. */
-extern "C" void *fn_802241C8(void *object, void *descriptor) {
+extern "C" void *constructImageWidget(void *object, void *descriptor) {
     char pathBuffer[256];
 
     fn_80218F80();
