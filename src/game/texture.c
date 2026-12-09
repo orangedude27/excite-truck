@@ -882,7 +882,7 @@ found:
 #pragma small_data on
 extern char rtargSlotName;
 extern char rtargTextureName;
-extern unsigned short lbl_8055FCAA;
+extern unsigned short renderTargetTextureId;
 #pragma small_data off
 #pragma pop
 extern int fn_802CB2FC(int, int, int, unsigned char, unsigned short, unsigned char);
@@ -893,7 +893,7 @@ extern int fn_802CB2FC(int, int, int, unsigned char, unsigned short, unsigned ch
 int createRenderTargetTexture(int width, int height, int unused, int flagsMask) {
 #define rtargName       rtargSlotName
 #define rtTexName       rtargTextureName
-#define nextTexId       lbl_8055FCAA
+#define nextTexId       renderTargetTextureId
 #define allocTexSlot    allocateTextureSlot
 #define makeTexDesc     fn_802CB2FC
 #define createTexture   fn_802CA4E0

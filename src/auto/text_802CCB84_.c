@@ -6,7 +6,7 @@
 extern void fn_8000D838(void *arg0);
 extern u8 lbl_8055FCA0;
 extern s16 lbl_8055FCA8;
-extern s16 lbl_8055FCAA;
+extern s16 renderTargetTextureId;
 extern s16 lbl_8055FCAC;
 
 #pragma push
@@ -14,6 +14,6 @@ extern s16 lbl_8055FCAC;
 s32 fn_802CCB84(void) {
     fn_8000D838(&lbl_8055FCA0);
     lbl_8055FCA8 = 0x100;
-    return lbl_8055FCAA = 0x405, lbl_8055FCAC = 0x401, 0x405;
+    return renderTargetTextureId = 0x405, lbl_8055FCAC = 0x401, 0x405;
 }
 #pragma pop
