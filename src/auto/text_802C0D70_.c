@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef signed long s32;
-extern const float lbl_8055FB10;   /* minimum sun elevation angle, radians */
+extern const float minSunElevationRadians;   /* minimum sun elevation angle, radians */
 extern float halfTurnDegrees;         /* degrees-per-radian factor (180) */
 extern float piRadians;
 extern char lbl_8034AE98[];
@@ -32,12 +32,12 @@ void clampSunDirectionElevation(float *direction) {
     xSquared = vec->x * vec->x;
     horizontalLength = (float)mslSqrt((double)(xSquared + zSquared));
     negY = -vec->y;
-    if ((float)atan(negY / horizontalLength) < lbl_8055FB10) {
+    if ((float)atan(negY / horizontalLength) < minSunElevationRadians) {
         Abend_Log(lbl_8034AE98, halfTurnDegrees * (float)atan(negY / horizontalLength) / piRadians,
-                    halfTurnDegrees * lbl_8055FB10 / piRadians, halfTurnDegrees);
-        vec->x *= (float)cos(lbl_8055FB10) / horizontalLength;
-        vec->y = -(float)sin(lbl_8055FB10);
-        vec->z *= (float)cos(lbl_8055FB10) / horizontalLength;
+                    halfTurnDegrees * minSunElevationRadians / piRadians, halfTurnDegrees);
+        vec->x *= (float)cos(minSunElevationRadians) / horizontalLength;
+        vec->y = -(float)sin(minSunElevationRadians);
+        vec->z *= (float)cos(minSunElevationRadians) / horizontalLength;
     }
 }
 #pragma pop
