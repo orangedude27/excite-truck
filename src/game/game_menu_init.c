@@ -172,7 +172,7 @@ extern u8* getEveRecord(int);
 extern u8* getEventContestEntry(int, int);
 extern int fn_8002B130(const char*, const char*);
 extern int findContestEntryByName(int* eventIndex, int* subIndex, const char* name);
-DECL_SECTION(".sdata") extern const char lbl_80558918[];
+DECL_SECTION(".sdata") extern const char kNameMemberKey[];
 DECL_SECTION(".sdata") extern u32 lbl_80558920[];
 
 typedef struct GameVirtualObject GameVirtualObject;
@@ -548,7 +548,7 @@ extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char
         for (entryIndex = 0; entryIndex < *(int*)(eventRecord + 0x70); entryIndex++) {
             u8* contestEntry = getEventContestEntry(eventId, entryIndex);
             VirtualObj* contestant = *(VirtualObj**)(contestEntry + 0x20);
-            const char* contestantName = contestant->getName(lbl_80558918, lbl_80558920);
+            const char* contestantName = contestant->getName(kNameMemberKey, lbl_80558920);
             if (stricmp(contestantName, name) == 0) {
                 *eventIndex = eventId;
                 *subIndex = entryIndex;
