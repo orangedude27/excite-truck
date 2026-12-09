@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80257A8C();
+void buildRecordValueTable();
 void *fn_80257470(void *);
 void *UITable_ReadCellText(void *, int, int, int);
 void UITable_WriteCell(void *, int, int, void *, int);
@@ -204,7 +204,7 @@ int fn_802574E0(int self, int deletingFlag) {
     enum {
         PROFILE_TABLE = 0x1C, /* the profiles by name (buildProfileSelectorTable) */
         RECORD_TABLE = 0x54,  /* the records of the selected profile */
-        VALUE_TABLE = 0x18C   /* the selected record's seven values (fn_80257A8C) */
+        VALUE_TABLE = 0x18C   /* the selected record's seven values (buildRecordValueTable) */
     };
     int valueTable;
     #define Table_dtor     fn_8022D7C4
@@ -437,7 +437,7 @@ struct RecordValue {
 /* Rebuild the seven-row record list for the set selected in table->recordSet:
    column 0 gets the record's name and column 1 its value formatted into text,
    or "Not set!" when the record has no value. */
-void fn_80257A8C(struct UITable *table) {
+void buildRecordValueTable(struct UITable *table) {
     struct RecordValue recordValue;
     char text[0x14];
     int row;
@@ -480,5 +480,5 @@ int fn_80257B7C(int table) {
  * its seven rows to list that record's values. */
 void fn_80257BB8(void *table, int recordSet) {
     ((struct UITable *)table)->recordSet = recordSet;
-    fn_80257A8C((struct UITable *)table);
+    buildRecordValueTable((struct UITable *)table);
 }
