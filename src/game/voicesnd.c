@@ -547,35 +547,37 @@ appended:                   ;
 
 extern char lbl_8033C3F4[];
 #pragma scheduling invalid_target
-/* Destroy a VoiceSnd: reset its vtable, stop and release the voices at +8/+0xC, free the sound resources at +0x10/+0x14 and clear the mixer work-buffer slot (index at +0x40), then free the object when shouldFree > 0. */ void *VoiceSnd_Destroy(void *voiceSnd, int shouldFree) {
-    /* Destroys a voice-sound object, releasing owned SPU resources and freeing it when requested. */
-    void *voice;
-    int resource;
+/* Destroys a VoiceSnd: reset its vtable, stop and release the SPU channels at +8/+0xC,
+ * release the sound samples at +0x10/+0x14, clear the mixer work-buffer slot (index at
+ * +0x40), then return the object to the pool when shouldFree > 0. */
+void *VoiceSnd_Destroy(void *voiceSnd, int shouldFree) {
+    void *voiceChannel;
+    int handle;
 
     if (voiceSnd != 0) {
-        voice = *(void **)((char *)voiceSnd + 8);
+        voiceChannel = *(void **)((char *)voiceSnd + 8);
         *(void **)voiceSnd = (void *)lbl_8033C3F4;
-        if (voice != 0)
-            spuChannelStop(voice);
-        resource = *(int *)((char *)voiceSnd + 0xC);
-        if (resource != 0)
-            spuChannelStop((void *)resource);
-        resource = *(int *)((char *)voiceSnd + 0xC);
-        if (resource != 0) {
-            ((void (*)(void *))spuChannelRelease)((void *)resource);
+        if (voiceChannel != 0)
+            spuChannelStop(voiceChannel);
+        handle = *(int *)((char *)voiceSnd + 0xC);
+        if (handle != 0)
+            spuChannelStop((void *)handle);
+        handle = *(int *)((char *)voiceSnd + 0xC);
+        if (handle != 0) {
+            ((void (*)(void *))spuChannelRelease)((void *)handle);
             *(int *)((char *)voiceSnd + 0xC) = 0;
         }
-        resource = *(int *)((char *)voiceSnd + 8);
-        if (resource != 0) {
-            ((void (*)(void *))spuChannelRelease)((void *)resource);
+        handle = *(int *)((char *)voiceSnd + 8);
+        if (handle != 0) {
+            ((void (*)(void *))spuChannelRelease)((void *)handle);
             *(int *)((char *)voiceSnd + 8) = 0;
         }
-        resource = *(int *)((char *)voiceSnd + 0x14);
-        if (resource != 0)
-            SpuSampleReleaseRef((void *)resource);
-        resource = *(int *)((char *)voiceSnd + 0x10);
-        if (resource != 0) {
-            SpuSampleReleaseRef((void *)resource);
+        handle = *(int *)((char *)voiceSnd + 0x14);
+        if (handle != 0)
+            SpuSampleReleaseRef((void *)handle);
+        handle = *(int *)((char *)voiceSnd + 0x10);
+        if (handle != 0) {
+            SpuSampleReleaseRef((void *)handle);
             ((void (*)(void *, int, int))VoiceMixer_clearSlot)(gVoiceMixer, (int)voiceSnd, *(int *)((char *)voiceSnd + 0x40));
         }
         if (shouldFree > 0)
