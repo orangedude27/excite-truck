@@ -2483,22 +2483,22 @@ extern char sTableInfoFmt[];
 }
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void dumpObjectTables(void *arg0) {
+/* Dump an object's four data tables (+0x2C/+0x30/+0x34/+0x3C) to a text file: swap the object's +5 name's extension to ".txt", open it with FileOpenSecondary, write the "table info" header, dump each table, write "end" and close. */ extern "C" void dumpObjectTables(void *object) {
     /* Replace an object's name extension with ".txt", resolve it, apply loaded data to sub-objects at +0x2C/+0x30/+0x34/+0x3C, and release the handle. */
-    strcpy(gameStrrchr((char *)arg0 + 5, '.'), sTxtExt);
-    char *name = (char *)arg0;
+    strcpy(gameStrrchr((char *)object + 5, '.'), sTxtExt);
+    char *name = (char *)object;
     name += 5;
     if (strchr(name, '/') != 0)
         name = strchr(name, '/') + 1;
-    s32 value = FileOpenSecondary(name);
-    if (value != -1) {
-        File_writef(value, sTableInfoFmt, 1);
-        fn_801457D0(*(void **)((u8 *)arg0 + 0x2C), value);
-        dumpExtendedTextEntries(*(void **)((u8 *)arg0 + 0x30), value);
-        fn_8014589C(*(void **)((u8 *)arg0 + 0x34), value);
-        fn_8014595C(*(void **)((u8 *)arg0 + 0x3C), (const char *)value);
-        File_writef(value, lbl_80559E14);
-        closeFileHandle(&value);
+    s32 file = FileOpenSecondary(name);
+    if (file != -1) {
+        File_writef(file, sTableInfoFmt, 1);
+        fn_801457D0(*(void **)((u8 *)object + 0x2C), file);
+        dumpExtendedTextEntries(*(void **)((u8 *)object + 0x30), file);
+        fn_8014589C(*(void **)((u8 *)object + 0x34), file);
+        fn_8014595C(*(void **)((u8 *)object + 0x3C), (const char *)file);
+        File_writef(file, lbl_80559E14);
+        closeFileHandle(&file);
     }
 }
 #pragma scheduling on
