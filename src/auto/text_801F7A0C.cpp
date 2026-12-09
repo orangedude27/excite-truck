@@ -83,7 +83,7 @@ public:
 
 
 extern "C" {
-extern void **lbl_8055EC74;
+extern void **staticObjectListHead;
 extern s32 lbl_8055EC78;
 extern u8 lbl_8055EC3C;
 extern void *staticGobList;
@@ -1921,7 +1921,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
     allocated = operatorNew(4, (void *)(stringsBase + 0x3F8));
     if (allocated != 0)
         *(s32 *)allocated = zero;
-    lbl_8055EC74 = (void **)allocated;
+    staticObjectListHead = (void **)allocated;
     lbl_8055EC78 = 0x2710;
     activeAnimCount = zero;
     animPropertyManager = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
@@ -1940,11 +1940,11 @@ extern "C" void fn_801F9F08(void) {
     fn_801EF024((void *)applyStaticGobActiveEvent);
     fn_80204020();
     soundPropertyManager = 0;
-    if (lbl_8055EC74 != 0) {
-        *lbl_8055EC74 = 0;
+    if (staticObjectListHead != 0) {
+        *staticObjectListHead = 0;
         fn_80128668();
     }
-    lbl_8055EC74 = 0;
+    staticObjectListHead = 0;
     if (staticGobIdTable != 0) {
         fn_80128670((void *)staticGobIdTable);
     }
@@ -2429,7 +2429,7 @@ extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
     void **list;
     void *context;
     context = fn_8013184C();
-    list = lbl_8055EC74;
+    list = staticObjectListHead;
     void *node = operatorNew(0x4C, lbl_8033B5B8);
     if (node != 0) node = fn_801A4A8C(node, id, arg2, arg0, arg1, context);
     *(void **)((u8 *)node + 0x44) = *list;
@@ -2437,7 +2437,7 @@ extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
     return (u8 *)node + 4;
 }
 #pragma pop
-extern void **lbl_8055EC74;
+extern void **staticObjectListHead;
 extern s32 lbl_8055EC78;
 extern u8 lbl_8055EC3C;
 extern void *staticGobList;
@@ -2456,7 +2456,7 @@ void fn_802C7AD4(void);
 extern "C" void fn_801FA978(void) {
 #define serializeStaticObjects fn_801B5D30
 #define finishStaticObjectSetup fn_801792F4
-#define staticObjectList lbl_8055EC74
+#define staticObjectList staticObjectListHead
 #define staticObjectsActiveFlag lbl_8055EC3C
     /* Startup finalizer for the StaticGOB/StaticObject subsystem: build the sorted GOB table, serialize the static-object list, run the setup hook, and clear the active flag. */
     buildStaticGobTable();
@@ -2852,7 +2852,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
         void **vt = *(void ***)r24;
         void (*fn)(void *, void *) = (void (*)(void *, void *))vt[0x10];
         fn(r24, *(void **)(self + 0x154));
-        r29 = fn_801FBE1C((void **)lbl_8055EC74, cnt, *(s32 *)(self + 0x198), (s32)r24, (s32)par, *(void **)(par + 0x34));
+        r29 = fn_801FBE1C((void **)staticObjectListHead, cnt, *(s32 *)(self + 0x198), (s32)r24, (s32)par, *(void **)(par + 0x34));
     }
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
