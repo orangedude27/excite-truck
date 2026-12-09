@@ -47,7 +47,7 @@ int fn_801BD628(float *arg0) {
 void initializeVehiclePools(int count) {
     extern int lbl_8055E78C, lbl_8055E790, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A0, lbl_8055E7A4;
     extern signed char lbl_8055E7A8;
-    extern char lbl_80336A50[], lbl_8055A924[], lbl_8055A92C[], lbl_8055A934[], lbl_8055A93C[];
+    extern char massListTag[], lbl_8055A924[], lbl_8055A92C[], lbl_8055A934[], lbl_8055A93C[];
     extern void massListElementCtor(void), csListElementCtor(void), ccListElementCtor(void);
     extern void *operatorNewArray(int, const char *);
     extern void *constructNewArray(void *, void (*)(void), int, int, int);
@@ -58,7 +58,7 @@ void initializeVehiclePools(int count) {
     *(volatile int *)&lbl_8055E790 = count;
     *(volatile int *)&lbl_8055E78C = 0;
     /* Allocate and build mass/cs/cc lists (element sizes 0xB0, 0x1F0, 0x190) */
-    memory = operatorNewArray(count * 0xB0 + 0x10, lbl_80336A50);
+    memory = operatorNewArray(count * 0xB0 + 0x10, massListTag);
     lbl_8055E794 = (int)constructNewArray(memory, massListElementCtor, 0, 0xB0, count);
     poolCount = lbl_8055E790;
     memory = operatorNewArray(poolCount * 0x1F0 + 0x10, lbl_8055A924);
@@ -894,7 +894,7 @@ extern int lbl_8055E79C;
 extern int lbl_8055E7A0;
 extern int lbl_8055E7A4;
 extern signed char lbl_8055E7A8;
-extern char lbl_80336A50[];
+extern char massListTag[];
 extern char lbl_8055A924[];
 extern char lbl_8055A92C[];
 extern char lbl_8055A934[];
