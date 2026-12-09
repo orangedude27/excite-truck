@@ -245,7 +245,7 @@ extern s32 fn_801B6668();
 extern u8 lbl_80333018[];
 extern void* lbl_804349A0[];
 extern f32 lbl_8055A468, lbl_8055A46C;
-extern s32 lbl_8055E518;
+extern s32 hybridCount;
 extern u8 lbl_8055E520, lbl_8055E523;
 extern f64 lbl_80562070;
 extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
@@ -259,8 +259,8 @@ void* createHybrid(void* arg0, s32 arg1, s32 arg2) {
     s32 zeroInit = 0;
 
     *(void**)arg0 = lbl_80333018;
-    if (lbl_8055E518 == 0) ((void (*)(void))fn_8018FC38)();
-    lbl_804349A0[lbl_8055E518++] = arg0;
+    if (hybridCount == 0) ((void (*)(void))fn_8018FC38)();
+    lbl_804349A0[hybridCount++] = arg0;
     ((u8*)arg0)[0x38] = 1;
     lbl_8055E520 = (u8)zeroInit;
     lbl_8055E523 = (u8)zeroInit;
@@ -315,8 +315,8 @@ extern "C" void *fn_8018FE8C(void *self, s32 deleteFlag) {
         *(void **)((char *)self + 8) = 0;
         if (child != 0) child->v0(1);
         *(void **)((char *)self + 0xC) = 0;
-        remaining = lbl_8055E518 - 1;
-        lbl_8055E518 = remaining;
+        remaining = hybridCount - 1;
+        hybridCount = remaining;
         if (remaining == 0) fn_8018FCC4();
         if (deleteFlag > 0) fn_80128668(self);
     }
@@ -1108,7 +1108,7 @@ extern "C" void fn_80190E08(void) {
         virtual void m16();
     };
     int index;
-    for (index = 0; index < lbl_8055E518; index++) {
+    for (index = 0; index < hybridCount; index++) {
         Dummy_80190E08 *object = (Dummy_80190E08 *)lbl_804349A0[index];
         object->m16();
     }
