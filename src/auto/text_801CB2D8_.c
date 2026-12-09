@@ -2188,19 +2188,19 @@ extern "C" void releaseStatManagerStats(void) {
     public:
         virtual void destroy(s32);
     };
-    StatBlock *block;
-    StatObject *stat;
+    StatBlock *statBlock;
+    StatObject *ownedStat;
 
     if (statManagerIsUnavailable() != 0) return;
-    block = (StatBlock *)sStatManager;
-    stat = (StatObject *)block->entrySet;
-    if (stat != 0) { destroyEntrySetHolder(stat, 1); block->entrySet = 0; }
-    stat = (StatObject *)block->statObjects[0];
-    if (stat != 0) { if (stat != 0) stat->destroy(1); block->statObjects[0] = 0; }
-    stat = (StatObject *)block->statObjects[1];
-    if (stat != 0) { if (stat != 0) stat->destroy(1); block->statObjects[1] = 0; }
-    stat = (StatObject *)block->statObjects[2];
-    if (stat != 0) { if (stat != 0) stat->destroy(1); block->statObjects[2] = 0; }
+    statBlock = (StatBlock *)sStatManager;
+    ownedStat = (StatObject *)statBlock->entrySet;
+    if (ownedStat != 0) { destroyEntrySetHolder(ownedStat, 1); statBlock->entrySet = 0; }
+    ownedStat = (StatObject *)statBlock->statObjects[0];
+    if (ownedStat != 0) { if (ownedStat != 0) ownedStat->destroy(1); statBlock->statObjects[0] = 0; }
+    ownedStat = (StatObject *)statBlock->statObjects[1];
+    if (ownedStat != 0) { if (ownedStat != 0) ownedStat->destroy(1); statBlock->statObjects[1] = 0; }
+    ownedStat = (StatObject *)statBlock->statObjects[2];
+    if (ownedStat != 0) { if (ownedStat != 0) ownedStat->destroy(1); statBlock->statObjects[2] = 0; }
 }
 #pragma cplusplus reset
 /* Read a byte from the current entry; index is forwarded to the entry accessor as its argument. */
