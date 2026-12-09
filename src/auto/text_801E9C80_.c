@@ -11,7 +11,7 @@ void fn_801E9C80(void) {
     /* Empty stub (returns immediately). */
 }
 
-extern s32 fn_801DCE14(void *, void *, s32, s32, s32, s32);
+extern s32 resolveGroundSurface(void *, void *, s32, s32, s32, s32);
 extern f32 PSVECDotProduct(const void *, const void *);
 extern f32 __fabsf(f32);
 extern double __fabs(double);
@@ -29,7 +29,7 @@ s32 probeContact(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     original[0] = ((s32 *)arg0)[0];
     original[1] = ((s32 *)arg0)[1];
     original[2] = ((s32 *)arg0)[2];
-    if (fn_801DCE14((void *)arg4, arg0, (s32)original, (s32)normal, arg5, arg5) == 0)
+    if (resolveGroundSurface((void *)arg4, arg0, (s32)original, (s32)normal, arg5, arg5) == 0)
         return 0;
     diffX = ((f32 *)arg1)[0] - ((f32 *)original)[0];
     diffY = ((f32 *)arg1)[1] - ((f32 *)original)[1];
@@ -54,7 +54,7 @@ s32 probeContact(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     return 0;
 }
 #pragma pop
-s32 fn_801DCE14(void *, void *, s32, s32, s32, s32);
+s32 resolveGroundSurface(void *, void *, s32, s32, s32, s32);
 extern f32 lbl_80562E2C;
 /* Reset a 16-bit index/value to -1 (the invalid-index sentinel). */
 void fn_801E9DC4(s16 *index) { *index = -1; }
@@ -77,7 +77,7 @@ void fn_801E9DD8(void) {
 
 #pragma scheduling invalid_target
 /* Ground height at world (x, z): builds the query point (x, 0, z), runs it through
-   the ground lookup fn_801DCE14 (which resolves the tile under the point and
+   the ground lookup resolveGroundSurface (which resolves the tile under the point and
    interpolates its height) and returns the resulting Y; 0.0f when the query fails.
    outGroundIndex is the caller's optional 16-bit ground-info field, which the
    lookup clears before sampling (fn_801E9DC4 resets the same field to -1);
@@ -88,17 +88,17 @@ f32 fn_801E9DDC(void *outGroundIndex, f32 x, f32 z) {
     queryPos[0] = x;
     queryPos[1] = 0.0f;
     queryPos[2] = z;
-    if (((s32 (*)(void *, f32 *, f32 *, s32, s32))fn_801DCE14)(outGroundIndex, queryPos, resultPos, 0, 0) != 0)
+    if (((s32 (*)(void *, f32 *, f32 *, s32, s32))resolveGroundSurface)(outGroundIndex, queryPos, resultPos, 0, 0) != 0)
         return resultPos[1];
     return 0.0f;
 }
-/* Copy a 3-word vector and query fn_801DCE14 against it, passing the original pointer as context. */
+/* Copy a 3-word vector and query resolveGroundSurface against it, passing the original pointer as context. */
 void fn_801E9E30(void *arg0, void *point) {
     struct Vec3 { s32 x, y, z; };
     struct Vec3 pointCopy = *(struct Vec3 *)point;
-    ((s32 (*)(void *, void *, s32, s32, s32))fn_801DCE14)(arg0, &pointCopy, (s32)point, 0, 0);
+    ((s32 (*)(void *, void *, s32, s32, s32))resolveGroundSurface)(arg0, &pointCopy, (s32)point, 0, 0);
 }
-/* RealName: QueryRaycastFromPoint (tentative). Copies the 3-s32/vec point from srcPoint into a temp, then forwards to fn_801DCE14 with casted srcPoint and copied first component as extra arg. */
+/* RealName: QueryRaycastFromPoint (tentative). Copies the 3-s32/vec point from srcPoint into a temp, then forwards to resolveGroundSurface with casted srcPoint and copied first component as extra arg. */
 void fn_801E9E78(void *context, void *srcPoint, s32 outPos, s32 outInfo) {
     struct { s32 a, b, c; } pointCopy;
     s32 x = *(s32 *)srcPoint;
@@ -106,17 +106,17 @@ void fn_801E9E78(void *context, void *srcPoint, s32 outPos, s32 outInfo) {
     pointCopy.a = x;
     pointCopy.b = y;
     pointCopy.c = *((s32 *)srcPoint + 2);
-    fn_801DCE14(context, &pointCopy, (s32)srcPoint, outPos, outInfo, x);
+    resolveGroundSurface(context, &pointCopy, (s32)srcPoint, outPos, outInfo, x);
 }
 #pragma scheduling on
 void fn_801E9EC4(void *context, void *point, s32 outPos, s32 outInfo, f32 x, f32 z) {
-    /* Query using point's Y with the given X/Z, forwarding to fn_801DCE14. */
+    /* Query using point's Y with the given X/Z, forwarding to resolveGroundSurface. */
     f32 y = *(f32 *)((char *)point + 4);
     f32 queryPos[3];
     queryPos[0] = x;
     queryPos[1] = y;
     queryPos[2] = z;
-    ((s32 (*)(void *, void *, s32, s32, s32, f32))fn_801DCE14)(context, queryPos, (s32)point, outPos, outInfo, x);
+    ((s32 (*)(void *, void *, s32, s32, s32, f32))resolveGroundSurface)(context, queryPos, (s32)point, outPos, outInfo, x);
 }
 
 s32 probeContact(f32 *, void *, void *, s32, s32, s32, f32);
@@ -157,7 +157,7 @@ f32 QueryGroundHeightAtXZ(const s16 *groundIndexPtr, f32 worldX, f32 worldZ) {
     queryPos[0] = worldX;
     queryPos[1] = 0.0f;
     queryPos[2] = worldZ;
-    if (((s32 (*)(void *, void *, void *, s32, s32))fn_801DCE14)(&groundIndex, queryPos, resultPos, 0, 0) != 0)
+    if (((s32 (*)(void *, void *, void *, s32, s32))resolveGroundSurface)(&groundIndex, queryPos, resultPos, 0, 0) != 0)
         return resultPos[1];
     return 0.0f;
 }
@@ -168,13 +168,13 @@ void fn_801EA03C(s16 *arg0, void *arg1) {
     register f32 v = 0.0f;
     struct V { s32 a, b, c; } data = *(struct V *)arg1;
     *(f32 *)((char *)arg1 + 4) = v;
-    ((s32 (*)(s16 *, struct V *, void *, s32, s32))fn_801DCE14)(&index, &data, arg1, 0, 0);
+    ((s32 (*)(s16 *, struct V *, void *, s32, s32))resolveGroundSurface)(&index, &data, arg1, 0, 0);
 }
 /* RealName: QueryGroundPosAtXZ
  * Builds an XZ query position using the caller's X/Z and the input position's Y,
- * copies the index from *indexPtr, and queries ground/height info via fn_801DCE14. */
+ * copies the index from *indexPtr, and queries ground/height info via resolveGroundSurface. */
 void fn_801EA098(s16 *indexPtr, void *position, s32 outPosition, s32 outIndex, f32 queryX, f32 queryZ) {
-#define QueryGroundHeight fn_801DCE14
+#define QueryGroundHeight resolveGroundSurface
     s16 index = *indexPtr;
     f32 posY = *(f32 *)((char *)position + 4);
     f32 queryPos[3];
@@ -186,19 +186,19 @@ void fn_801EA098(s16 *indexPtr, void *position, s32 outPosition, s32 outIndex, f
 }
 f32 fn_801EA0E8(f32 x, f32 z) {
     /* Query the ground height at world X/Z: build a 3D query point (x, 0, z), run it
-     * through the ground-height lookup fn_801DCE14 and return the resolved Y coordinate;
+     * through the ground-height lookup resolveGroundSurface and return the resolved Y coordinate;
      * returns 0.0f when the query fails. */
     f32 queryPos[3];
     f32 resultPos[3];
     queryPos[0] = x;
     queryPos[1] = 0.0f;
     queryPos[2] = z;
-    if (((s32 (*)(void *, f32 *, f32 *, s32, s32))fn_801DCE14)(0, queryPos, resultPos, 0, 0) != 0)
+    if (((s32 (*)(void *, f32 *, f32 *, s32, s32))resolveGroundSurface)(0, queryPos, resultPos, 0, 0) != 0)
         return resultPos[1];
     return 0.0f;
 }
 #pragma scheduling on
-/* Forwards a 3-word point through fn_801DCE14 with a null context, using a stack copy of the point. */
+/* Forwards a 3-word point through resolveGroundSurface with a null context, using a stack copy of the point. */
 void fn_801EA140(void *point) {
     struct Vec3i {
         s32 x;
@@ -207,11 +207,11 @@ void fn_801EA140(void *point) {
     };
     struct Vec3i pointCopy = *(struct Vec3i *)point;
 
-    ((s32 (*)(void *, void *, s32, s32, s32))fn_801DCE14)(0, &pointCopy, (s32)point, 0, 0);
+    ((s32 (*)(void *, void *, s32, s32, s32))resolveGroundSurface)(0, &pointCopy, (s32)point, 0, 0);
 }
 
 #pragma scheduling invalid_target
-/* Copies a 3-word point and passes it with the original pointer to fn_801DCE14 (query id 0). */
+/* Copies a 3-word point and passes it with the original pointer to resolveGroundSurface (query id 0). */
 void fn_801EA18C(void *point, s32 arg1, s32 arg2) {
     struct { s32 a, b, c; } pointCopy;
     s32 temp = *(s32 *)point;
@@ -219,7 +219,7 @@ void fn_801EA18C(void *point, s32 arg1, s32 arg2) {
     pointCopy.a = temp;
     pointCopy.b = temp1;
     pointCopy.c = *((s32 *)point + 2);
-    fn_801DCE14(0, &pointCopy, (s32)point, arg1, arg2, temp);
+    resolveGroundSurface(0, &pointCopy, (s32)point, arg1, arg2, temp);
 }
 #pragma scheduling on
 /* Thunk: reset the active-entry count via fn_801DCEF4, emptying the pending

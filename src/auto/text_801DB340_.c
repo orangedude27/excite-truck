@@ -671,7 +671,7 @@ void fn_801DCE10(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-int fn_801DCE14(short *groundIndex, const float *queryPos, float *outPos, int outNormal, int *outType) {
+int resolveGroundSurface(short *groundIndex, const float *queryPos, float *outPos, int outNormal, int *outType) {
     float height;
     int type;
     float worldX;
