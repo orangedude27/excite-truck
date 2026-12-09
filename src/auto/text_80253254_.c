@@ -1601,7 +1601,7 @@ __declspec(section ".sdata") extern s32 gActiveModelCount;
 __declspec(section ".sdata") extern u8 sCurrentUiView;
 __declspec(section ".sdata") extern float lbl_80563A64, lbl_80563A68, lbl_80563A6C, lbl_80563A70;
 __declspec(section ".sdata") extern char kSkyModName[];
-extern char lbl_80344A48[];
+extern char kCcBackModName[];
 __declspec(section ".data") extern void *gActiveModelTable[];
 extern void fn_80255604(s32);
 extern void fn_80252BF0(void);
@@ -1627,7 +1627,7 @@ void registerUICarModel(void *model) {
     } else {
         *(s32 *)((char *)model + 0xE4) = -1;
         if (*(s32 *)((char *)model + 0x120) == 0) {
-            *(s32 *)((char *)model + 0xE4) = fn_802C6FC0(lbl_80344A48, 0, 0);
+            *(s32 *)((char *)model + 0xE4) = fn_802C6FC0(kCcBackModName, 0, 0);
         }
     }
     *(s32 *)((char *)model + 4) = gModelCount;
@@ -1848,7 +1848,7 @@ struct UiViewSetup {
     }
     setupCarPreviewScreen((void *)model->modelMtx, frame.pos, 0); /* the callee takes no arguments */
     /* printf("%s", ...), once per message: the car preview is what clears the
-     * screen here, as the text below lbl_80344A48 explains. */
+     * screen here, as the text below kCcBackModName explains. */
     if (!sClearScreenMsgPrinted) { sClearScreenMsgPrinted = 1; Abend_Log(&sCarUIFormatString, stringPoolBase + 0x314 /* "GC: CarUIModel is clearing screen" */); }
     if (!sNoBackgroundMsgPrinted) { sNoBackgroundMsgPrinted = 1; Abend_Log(&sCarUIFormatString, stringPoolBase + 0x338 /* "GC: because this screen has no background right now." */); }
     if (!sEnvmapMsgPrinted) { sEnvmapMsgPrinted = 1; Abend_Log(&sCarUIFormatString, stringPoolBase + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
