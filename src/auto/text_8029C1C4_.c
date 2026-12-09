@@ -56,7 +56,7 @@ extern float lbl_80564648;
 extern float readFrameTime(void);
 extern void fn_8029D574(int);
 extern float s_floatEpsilon;
-extern void fn_8029C570(void);
+extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
@@ -76,7 +76,7 @@ void fn_8029C1C4(void) {
     /* Reset per-frame water state, run water subsystem updates, and register the
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
-    fn_8029C570(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); fn_8029C664();
+    loadWaterConfig(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); fn_8029C664();
     if (isSplashSystemActive() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
     fn_80287B38(waterSplashCallback);
 }
@@ -254,7 +254,7 @@ void waterSplashCallback(void *records, int recordCount) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_8029C570(void) {
+extern "C" void loadWaterConfig(void) {
     extern char lbl_80349560[];
     extern int lbl_8055CAAC;
     extern int fn_8012C33C(void *);
@@ -1300,7 +1300,7 @@ void fn_8029DDB8(void *arg0)
 extern float readFrameTime(void);
 extern void fn_8029D574(int);
 extern float s_floatEpsilon;
-extern void fn_8029C570(void);
+extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
@@ -1993,7 +1993,7 @@ int fn_8029EF60(void *effect) {
 extern float readFrameTime(void);
 extern void fn_8029D574(int);
 extern float s_floatEpsilon;
-extern void fn_8029C570(void);
+extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
