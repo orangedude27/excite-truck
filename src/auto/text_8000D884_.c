@@ -244,7 +244,7 @@ void fn_8000DC28(const char *source, int slotIndex) {
     }
 #undef playerNameBase
 }
-int fn_8000DC70(int identIndex) {
+int getIdentName(int identIndex) {
     // Address of the 0x12-byte name string for this identifier in the IdentInfo block.
     return (int)((char *)identSlots + identIndex * 0x12 + 0x64);
 }

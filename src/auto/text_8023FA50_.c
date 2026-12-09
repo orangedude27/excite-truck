@@ -138,7 +138,7 @@ int fn_8023FAD4(char *arg0, int arg1) {
     return r;
 }
 
-extern char *fn_8000DC70(int);
+extern char *getIdentName(int);
 extern void fn_8000DC28(char *, int);
 extern int fn_8023FAD4(char *, int);
 extern char *strcpy(char *, const char *);
@@ -149,21 +149,21 @@ __declspec(section ".sdata") extern char sPlayerNamePrefix[];
 __declspec(section ".sdata") extern char sGuestName[];
 __declspec(section ".sdata") extern char sDriverNamePrefix[];
 /* Sanitize a player/driver name for the given slot: copy the current name
- * (fn_8000DC70), replace it with an empty string (sBlankName) if it contains
+ * (getIdentName), replace it with an empty string (sBlankName) if it contains
  * "Player-", "Guest", or "Driver-" (sPlayerNamePrefix/50/58), then if validation
  * (fn_8023FAD4, 0x13) passes and the name changed to a non-empty value, apply it
  * back with fn_8000DC28. */
 void fn_8023FCFC(int slot) {
     char path[0x20];
 
-    strcpy(path, fn_8000DC70(slot));
+    strcpy(path, getIdentName(slot));
     if (strstr(path, sPlayerNamePrefix) != 0 ||
         strstr(path, sGuestName) != 0 ||
         strstr(path, sDriverNamePrefix) != 0) {
         strcpy(path, sBlankName);
     }
     if (fn_8023FAD4(path, 0x13) != 0 &&
-        strcmp(fn_8000DC70(slot), path) != 0 &&
+        strcmp(getIdentName(slot), path) != 0 &&
         strcmp(path, sBlankName) != 0) {
         fn_8000DC28(path, slot);
     }

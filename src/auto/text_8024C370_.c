@@ -7,7 +7,7 @@ extern signed char lbl_8055F2C8;
 int fn_8024CEF0(void);
 extern int selectIdentSlot(int);
 extern void fn_8000DA80(void);
-extern char *fn_8000DC70(int); /* per-slot display name, 0x12 bytes */
+extern char *getIdentName(int); /* per-slot display name, 0x12 bytes */
 extern void fn_8000DA1C(void *);
 extern int fn_802E8D84(void);
 extern void fn_802E7128(void);
@@ -646,7 +646,7 @@ void fn_8024CF60(void) {
     if (fn_8024CF38(&slot) != 0) {
         selectIdentSlot(slot);              /* make this identity the current one */
         fn_8000DA80();                  /* clear its registered save blocks */
-        fn_8000DA1C(fn_8000DC70(slot)); /* mark it in use, named after the slot */
+        fn_8000DA1C(getIdentName(slot)); /* mark it in use, named after the slot */
         if (fn_802E8D84() != 0)
             fn_802E7128();              /* build and write the memory-card image */
     }
