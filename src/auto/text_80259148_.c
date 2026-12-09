@@ -2141,17 +2141,17 @@ done:
 /* Refresh an achievement row's display label once the row is live and
  * unfinished: cache its rank and achievement id, copy the resource name into
  * the child label, format its "Level %d" tag and mark the child active. */
-void refreshAchievementRowLabel(void *arg0) {
+/* Refresh a live, unfinished achievement row's display label: cache rank/id, copy the level name into the child, format its "Level %d" tag, mark the child active. */ void refreshAchievementRowLabel(void *item) {
     typedef void (*Fmt)(char *, int, const char *, ...);
-    AchievementRow *row = *(AchievementRow **)((char *)arg0 + 0x1C);
+    AchievementRow *row = *(AchievementRow **)((char *)item + 0x1C);
     if (row->flagC5 == 0)
         return;
     if (row->done != 0)
         return;
-    *(int *)((char *)arg0 + 0x24) = row->rank;
-    *(int *)((char *)arg0 + 0x20) = row->achievement;
+    *(int *)((char *)item + 0x24) = row->rank;
+    *(int *)((char *)item + 0x20) = row->achievement;
     {
-        void *self = arg0;
+        void *self = item;
         void *request = self;
         void *child;
         int level;
@@ -2191,7 +2191,7 @@ void refreshAchievementRowLabel(void *arg0) {
         else
             *((unsigned char *)child + 0x36) = 0;
     }
-    *(unsigned char *)((char *)*(void **)((char *)arg0 + 0x18) + 0x4A) = 1;
+    *(unsigned char *)((char *)*(void **)((char *)item + 0x18) + 0x4A) = 1;
 }
 #pragma scheduling on
 extern void *fn_80258354(void);
