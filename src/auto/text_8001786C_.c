@@ -419,28 +419,30 @@ extern const char lbl_80357DC0[];
 #define gForceChassisLog  lbl_802FD0D8 /* "davmap: using force_chassis \"%s\"" */
 #define gChassisNameBuf   lbl_80357DC0 /* .bss buffer the mapped chassis name is written into */
 #pragma cplusplus on
-/* Read "force_chassis" from a DAV map interface and fill each entry slot
- * (+0x28) with the matching resource ID for that name. */
-extern "C" void applyForceChassisOverride(void *arg0, s32 arg1) {
-    struct V {
+/* Apply the "force_chassis" config override: read the forced chassis name from the
+ * context's DAV map interface; if one is set, log it and patch every vehicle entry
+ * slot of the entry list (count at +0x24, ids at +0x28 up) to the resource id of the
+ * record with that name. */
+extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
+    struct DavMapConfig {
         virtual void m0();
         virtual void m1();
         virtual void m2();
         virtual void m3();
-        virtual char *m4(const char *, const char *);
+        virtual char *getConfigValue(const char *key, const char *buffer);
     };
-    struct H {
+    struct DavMapHolder {
         char pad[0x80];
-        V *iface;
+        DavMapConfig *config;
     };
-    char *str;
+    char *chassisName;
     s32 i;
-    H *obj = (H *)getEveRecord(arg1);
-    str = obj->iface->m4(lbl_802FD0C8, lbl_80357DC0);
-    if (str != 0 && (signed char)*str != 0) {
-        Abend_Log(lbl_802FD0D8, str);
-        for (i = 0; i < *(s32 *)((char *)arg0 + 0x24); i++) {
-            *(s32 *)((char *)arg0 + i * 4 + 0x28) = *(s32 *)((char *)findRecordByName(str, 0) + 4);
+    DavMapHolder *holder = (DavMapHolder *)getEveRecord(contextId);
+    chassisName = holder->config->getConfigValue(gForceChassisKey, gChassisNameBuf);
+    if (chassisName != 0 && (signed char)*chassisName != 0) {
+        Abend_Log(gForceChassisLog, chassisName);
+        for (i = 0; i < *(s32 *)((char *)outList + 0x24); i++) {
+            *(s32 *)((char *)outList + i * 4 + 0x28) = *(s32 *)((char *)findRecordByName(chassisName, 0) + 4);
         }
     }
 }
