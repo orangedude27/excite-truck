@@ -83,7 +83,7 @@ void *fn_80171698(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void *fn_801717B4(void *self, int shouldDelete) {
+void *destroyInterludeManager(void *self, int shouldDelete) {
     // Deleting destructor: install the class vtable, unregister the audio
     // listener, free owned items, destroy the embedded JASDrumSet::TPerc,
     // reset the item array, then optionally free the object itself.
