@@ -340,23 +340,13 @@ void fn_802E712C(void) {}
 /* Return the memory-card save image size: the 0x20D0-byte header plus the data
  * size of every registered chunk, rounded up to a 0x2000-byte block boundary. */
 int getMemCardSaveImageSize(void) {
-#define gChunkTable gMemCardChunkTable
-#define gChunkCount gMemCardChunkCount
-#define HEADER_SIZE 0x20D0
-#define BLOCK_ROUND 0x1FFF
-#define BLOCK_MASK  0xFFFFE000
     struct Chunk { unsigned char pad[0xC]; int dataSize; unsigned char tail[4]; };
-    int total = HEADER_SIZE;
+    int total = 0x20D0;
     int i;
-    for (i = 0; i < gChunkCount; i++) {
-        total += ((struct Chunk *)gChunkTable)[i].dataSize;
+    for (i = 0; i < gMemCardChunkCount; i++) {
+        total += ((struct Chunk *)gMemCardChunkTable)[i].dataSize;
     }
-    return (total + BLOCK_ROUND) & BLOCK_MASK;
-#undef BLOCK_MASK
-#undef BLOCK_ROUND
-#undef HEADER_SIZE
-#undef gChunkCount
-#undef gChunkTable
+    return (total + 0x1FFF) & 0xFFFFE000;
 }
 /* Finds the index of a memcard record matching (arg0,arg1,arg2); logs and returns -1 on mismatch. */
 /* Find the index of the memory-card chunk entry matching (chunkId, chunkFormat, chunkSize); if the id matches but the format or size differs, log a "bad chunk format" message and return -1. */ int fn_802E721C(unsigned int chunkId, unsigned int chunkFormat, int chunkSize) {
