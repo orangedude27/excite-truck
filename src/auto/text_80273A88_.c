@@ -820,7 +820,7 @@ extern float PSVECDotProduct(float *, float *);
 extern void fn_8026E850(float *, float *, void *, float *);
 #pragma processor 7400
 /* Aim the object at its look-at target (+0xE4) using a +Y up vector, then slide its position (+0x7C) along the direction at +0x70 to correct the distance. */
-void fn_802750C4(void *object, float gain, float desired) {
+void updateLookAtDistance(void *object, float gain, float desired) {
     float toTarget[3];
     float up[3];
     float dot;

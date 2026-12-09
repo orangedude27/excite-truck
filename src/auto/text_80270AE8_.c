@@ -707,7 +707,7 @@ extern "C" void fn_80274E94(void *);
 extern "C" void fn_80274EA8(void *);
 extern "C" void fn_80266A0C(void *, float *, void *, float);
 extern "C" void fn_80274F74(void *, float *, float);
-extern "C" void fn_802750C4(void *, float, float);
+extern "C" void updateLookAtDistance(void *, float, float);
 extern "C" void fn_802751AC(void *);
 extern "C" void fn_80275410(void *);
 extern "C" void fn_802756A4(void *);
@@ -920,7 +920,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
                 break;
             }
             case 17:
-                fn_802750C4(o, e->curB[0], e->curB[1]);
+                updateLookAtDistance(o, e->curB[0], e->curB[1]);
                 break;
             case 16:
                 fn_802751AC(o);
