@@ -43,7 +43,7 @@ void clampSunDirectionElevation(float *direction) {
 #pragma pop
 
 #pragma scheduling invalid_target
-void fn_802C0E68(int resourceId) {
+void updateSunDirection(int resourceId) {
     /* Update the cached sun direction/light vector for the given resource id,
      * loading direction data from the resource when available or falling back
      * to defaults, then normalizing and applying it. */
@@ -97,7 +97,7 @@ void fn_802C0F4C(void) {
     extern int fn_8012C33C(char (*)[4]);
     extern int fn_802B2C34(void *, char (*)[4]);
     extern int fn_802C6DC4(char (*)[4], int, int);
-    extern void fn_802C0E68(int);
+    extern void updateSunDirection(int);
     extern void MRModel_LoadModel(void);
     void *resourceName;
     s32 resourceId = -1;
@@ -113,7 +113,7 @@ void fn_802C0F4C(void) {
         }
         *(s32 *)lbl_8055FB18 = resourceId;
     }
-    fn_802C0E68(*(s32 *)lbl_8055FB18);
+    updateSunDirection(*(s32 *)lbl_8055FB18);
 }
 #pragma scheduling on
 /* Release a handle slot if it holds a valid handle, then mark the slot empty. */
@@ -143,7 +143,7 @@ extern char lbl_8055FB14[4];
 extern char lbl_8055CF98[4];
 extern float lbl_804C0800[3];
 extern float lbl_80564E38;
-extern void fn_802C0E68(int);
+extern void updateSunDirection(int);
 extern float lbl_80564E3C;
 extern float lbl_80564E40;
 extern float lbl_80564E44;
@@ -204,9 +204,9 @@ void fn_802C10C8(void) {
 /* Selects the sun/light resource, resolving -1 to the default id held in lbl_8055FB18. */
 void fn_802C10CC(int resourceId) {
     if (resourceId == -1) {
-        fn_802C0E68(*(s32 *)lbl_8055FB18);
+        updateSunDirection(*(s32 *)lbl_8055FB18);
     } else {
-        fn_802C0E68(resourceId);
+        updateSunDirection(resourceId);
     }
 }
 
