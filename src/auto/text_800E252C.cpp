@@ -1446,7 +1446,7 @@ extern "C" void fn_800E3DDC(void *arg0, void *arg1)
   }
   OSRestoreInterrupts(outerLevel);
 }
-extern "C" void fn_800E402C(void *manager) {
+extern "C" void stopEmission(void *manager) {
     /* Stop the sound emission manager: clear its active flag inside a critical
      * section so no emissions are processed while channels are being released. */
     struct EmissionManager {
@@ -1469,7 +1469,7 @@ extern "C" void resumeEmission(void *manager) {
         unsigned char active;                  /* +0x6C31: 1 while emission is running */
     };
     /* Re-enable emission and flush what the voices queued while it was off (the
-     * stop path fn_800E402C): with interrupts off, walk the in-use voice list and
+     * stop path stopEmission): with interrupts off, walk the in-use voice list and
      * hand every non-null aux-bus input buffer of every voice that has a priority
      * (0xFF means it has none) to TRKProcessInput, then restore interrupts. */
     struct Manager *mgr = (Manager *)manager;

@@ -1414,7 +1414,7 @@ extern "C" void fn_800E3DDC(void *arg0, void *arg1)
   }
   OSRestoreInterrupts(outerLevel);
 }
-extern "C" void fn_800E402C(void *manager) {
+extern "C" void stopEmission(void *manager) {
     /* Stop the sound emission manager: clear its active flag inside a critical
      * section so no emissions are processed while channels are being released. */
     struct EmissionManager {

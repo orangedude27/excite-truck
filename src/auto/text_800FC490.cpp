@@ -351,7 +351,7 @@ extern "C" void fn_800EC890(void *, int, int, int, int, f32);
 #pragma opt_propagation reset
 
 extern "C" void UpdateChannelParam__Q46nw4hbm3snd6detail8SeqTrackFv(void*);
-extern "C" void fn_800E402C(void*);
+extern "C" void stopEmission(void*);
 extern "C" void resumeEmission(void*);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void*, int);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void*);
