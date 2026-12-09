@@ -1,5 +1,5 @@
 #include <revolution/MTX/mtxtypes.h>
-void fn_801836E0(void *, int);
+void destroyCarObject(void *, int);
 void fn_80128668(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern float lbl_80562750;
@@ -493,7 +493,7 @@ void *fn_801B9274(struct TrlrCar *car, s32 deleteFlag) {
         s32 index = car->index;
         trlrCars[index] = 0;
         trlrCarCount--;
-        fn_801836E0(car, 0); /* the car object underneath, not freed here */
+        destroyCarObject(car, 0); /* the car object underneath, not freed here */
         if (deleteFlag > 0) {
             fn_80128668(car); /* operator delete */
         }

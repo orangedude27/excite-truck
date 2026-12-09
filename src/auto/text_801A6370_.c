@@ -226,7 +226,7 @@ void fn_801A65FC(void *obj) {
 #pragma scheduling on
 extern void fn_80128668(void *);
 extern void fn_80128670(int);
-extern void fn_801836E0(void *, int);
+extern void destroyCarObject(void *, int);
 extern void fn_80265D44(void);
 /* Destructor-like cleanup: installs vtable lbl_80333CB8, releases owned buffer at +0x2700, resets state, and optionally frees the object. */
 void *fn_801A669C(void *object, int shouldFree) {
@@ -236,7 +236,7 @@ void *fn_801A669C(void *object, int shouldFree) {
         if (*(int *)((char *)object + 0x2700) != 0)
             fn_80128670(*(int *)((char *)object + 0x2700) - 0x10);
         *(int *)((char *)object + 0x2700) = 0;
-        fn_801836E0(object, 0);
+        destroyCarObject(object, 0);
         if (shouldFree > 0)
             fn_80128668(object);
     }
@@ -401,7 +401,9 @@ extern "C" void fn_801A69F4(void *arg0, float *arg1)
   double ynum;
   double znum;
   double yden;
-  a0 = fn_801A63C4(k, *((int *) ((*((char **) (p + 0x2700))) + 4)));
+  char *temp;
+  temp = p + 0x2700;
+  a0 = fn_801A63C4(k, *((int *) ((*((char **) temp)) + 4)));
   t[0] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x1e)), *((float *) (p + 0x2708)), *((float *) (p + 0x272c)), a0);
   t[1] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x22)), *((float *) (p + 0x270c)), *((float *) (p + 0x2730)), a0);
   t[2] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x26)), *((float *) (p + 0x2710)), *((float *) (p + 0x2734)), a0);

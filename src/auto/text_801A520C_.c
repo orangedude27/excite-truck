@@ -24,7 +24,7 @@ extern void Abend_Log(const char *, ...);
 int fn_801E9E30(void *, int *, int *);
 void *fn_801B83A0(void);
 void fn_80265D3C(void *);
-void fn_801836E0(void *, int);
+void destroyCarObject(void *, int);
 void fn_80128668(void *);
 void fn_80182010(void);
 void fn_80182074(void);
@@ -171,7 +171,7 @@ extern "C" void *fn_801A538C(void *self, int shouldDelete) {
         if (subObject != 0)
             ((Obj *)subObject)->f0(1);
         *(void **)((char *)self + 0x270C) = 0;
-        fn_801836E0(self, 0);
+        destroyCarObject(self, 0);
         if (shouldDelete > 0)
             fn_80128668(self);
     }
