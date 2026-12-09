@@ -18,36 +18,36 @@ extern int fn_801796B4(void);
  * return 0, 3, or 4 depending on the active command mode, command flags, and
  * the cached per-frame mode flag. Requests 0x50/0x51 are forced to 0 while
  * that cached flag is set. */
-int deriveStartMode(int requestId) {
-    int result;
+/* Derive the start-placement mode (0-4) from a start type (0x50-0x53) using the physics-command flags, active command mode and the cached per-frame mode flag. */ int deriveStartMode(int startType) {
+    int mode;
     int activeMode;
     int isIdleMode;
-    int commandFlags;
+    int physicsCommandFlags;
 
-    commandFlags = *((int *)__AXFXGetLfoSinTable_801769CC() + 1);
-    result = 1;
-    if (commandFlags & 0x100) {
+    physicsCommandFlags = *((int *)__AXFXGetLfoSinTable_801769CC() + 1);
+    mode = 1;
+    if (physicsCommandFlags & 0x100) {
         activeMode = fn_801769B8();
         isIdleMode = (activeMode == 0);
-        switch (requestId) {
+        switch (startType) {
         case 0x51:
-            if (isIdleMode != 0 || activeMode == 1) result = 0;
+            if (isIdleMode != 0 || activeMode == 1) mode = 0;
             break;
         case 0x50:
         case 0x52:
-            if (isIdleMode != 0) result = 0;
-            if (activeMode == 1) result = 3;
-            if (fn_801769A8() & 0x400) result = 4;
+            if (isIdleMode != 0) mode = 0;
+            if (activeMode == 1) mode = 3;
+            if (fn_801769A8() & 0x400) mode = 4;
             break;
         case 0x53:
             break;
         }
     } else {
-        result = 2;
+        mode = 2;
     }
 
-    if (fn_801796B4() != 0 && (unsigned)(requestId - 0x50) <= 1) result = 0;
-    return result;
+    if (fn_801796B4() != 0 && (unsigned)(startType - 0x50) <= 1) mode = 0;
+    return mode;
 }
 
 double cos(double);
