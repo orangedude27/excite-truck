@@ -1658,40 +1658,39 @@ extern "C" void clearEffectArgs(void*);
 extern "C" int lbl_80349A80[];
 extern "C" f32 lbl_8056472C, lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056475C, lbl_80564764, lbl_80564830;
 #pragma scheduling invalid_target
-extern "C" void createWaterTrailEffect(void *owner, s32 param) {
-    /* Initialize and create the "trail water" effect on owner+4. */
-    struct Settings { f32 values[42]; } config;
-    s32 *configWords = (s32 *)config.values;
-    clearEffectArgs(&config.values[6]);
-    configWords[6] = 2;
-    configWords[7] = 0x100;
-    config.values[8] = lbl_80564734;
-    config.values[9] = lbl_80564830;
-    config.values[3] = lbl_80564730;
-    config.values[4] = lbl_80564730;
-    config.values[5] = lbl_80564730;
-    config.values[10] = lbl_80564730;
-    config.values[11] = lbl_80564730;
-    config.values[12] = lbl_80564730;
-    config.values[0] = lbl_80564730;
-    config.values[1] = lbl_80564730;
-    config.values[2] = lbl_80564730;
-    config.values[13] = lbl_80564730;
-    config.values[14] = lbl_80564730;
-    config.values[15] = lbl_80564730;
-    config.values[18] = lbl_80564738;
-    config.values[19] = lbl_8056472C;
-    configWords[23] = 5;
-    config.values[24] = lbl_80564738;
-    config.values[27] = lbl_80564734;
-    config.values[26] = lbl_80564764;
-    config.values[29] = lbl_80564730;
-    config.values[28] = lbl_8056475C;
-    config.values[35] = lbl_80564730;
-    config.values[33] = lbl_80564730;
-    config.values[31] = lbl_80564730;
-    config.values[37] = lbl_80564730;
-    *(s32 *)((char *)owner + 4) = ((s32 (*)(void *, void *, s32))createParticleEffect)(&config.values[6], lbl_80349A80, param);
+extern "C" void createWaterTrailEffect(void *effectGroup, s32 textureResource) {
+    /* Configures and creates the "trail water" particle effect, storing its handle at effectGroup+4. */
+    EffectDesc desc;
+    clearEffectArgs(&desc.mode);
+    desc.mode = 2;
+    desc.emitterCount = 0x100;
+    desc.emitRate = lbl_80564734;
+    desc.phaseStep = lbl_80564830;
+    desc.f0c = lbl_80564730;
+    desc.f10 = lbl_80564730;
+    desc.f14 = lbl_80564730;
+    desc.f28 = lbl_80564730;
+    desc.f2c = lbl_80564730;
+    desc.f30 = lbl_80564730;
+    desc.f00 = lbl_80564730;
+    desc.f04 = lbl_80564730;
+    desc.f08 = lbl_80564730;
+    desc.f34 = lbl_80564730;
+    desc.f38 = lbl_80564730;
+    desc.f3c = lbl_80564730;
+    desc.f48 = lbl_80564738;
+    desc.f4c = lbl_8056472C;
+    desc.f5c = 5;
+    desc.f60 = lbl_80564738;
+    desc.f6c = lbl_80564734;
+    desc.f68 = lbl_80564764;
+    desc.f74 = lbl_80564730;
+    desc.f70 = lbl_8056475C;
+    desc.f8c = lbl_80564730;
+    desc.f84 = lbl_80564730;
+    desc.f7c = lbl_80564730;
+    desc.f94 = lbl_80564730;
+    *(s32 *)((char *)effectGroup + 4) = ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, lbl_80349A80, textureResource);
 }
 #pragma scheduling on
 /* Construct a terrain effect object: set its vtable, read its texture resource
