@@ -125,7 +125,7 @@ extern "C" void fn_801D06C4(void *listener) {
  * tags that carry soevents get through; fn_801A4A10 calls this right after
  * runVehicleSoeventInstance has run the event's class record, and only when the instance
  * has a second handler (+0x48).  The truck's position is not passed on. */
-extern "C" void notifySoeventListeners(void *instance, Vec *position, VehicleObject *object,
+/* Call the onSoevent virtual on every listener in the first dispatch list for CAR/PCAR/ACAR/NCAR objects, passing the soevent instance, the object's record index and the caller's extra argument. */ extern "C" void notifySoeventListeners(void *instance, Vec *position, VehicleObject *object,
                             void *extra) {
     struct Listener {
         virtual void f0();
@@ -133,23 +133,23 @@ extern "C" void notifySoeventListeners(void *instance, Vec *position, VehicleObj
         virtual void onSoevent(void *, int, void *);
     };
     u32 fourcc = object->fourcc;
-    int isCar = 0;
+    int isVehicle = 0;
     if (fourcc == FOURCC_CAR || fourcc == FOURCC_PCAR ||
         fourcc == FOURCC_ACAR || fourcc == FOURCC_NCAR) {
-        isCar = 1;
+        isVehicle = 1;
     }
-    if (isCar != 0) {
+    if (isVehicle != 0) {
         int offset;
         int recordIndex;
-        int i;
+        int listenerIndex;
         recordIndex = object->recordIndex;
-        i = 0;
+        listenerIndex = 0;
         offset = 0;
-        while (i < sDispatchList[0].count) {
-            void *obj = *(void **)((char *)sDispatchList[0].items + offset);
-            ((Listener *)obj)->onSoevent(instance, recordIndex, extra);
+        while (listenerIndex < sDispatchList[0].count) {
+            void *listener = *(void **)((char *)sDispatchList[0].items + offset);
+            ((Listener *)listener)->onSoevent(instance, recordIndex, extra);
             offset += 4;
-            i++;
+            listenerIndex++;
         }
     }
 }
