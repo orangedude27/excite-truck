@@ -83,17 +83,17 @@ void fn_80249584(void) {}
 void fn_80249588(void) {}
 
 #pragma scheduling on
-/* Sound-entry filter callback: only for the "excite" contest (key[2]), look
- * the id in key[0] up in the sound table and return that entry's +0x14 flag
+/* Sound-entry filter callback: only for the "excite" contest (entryKey[2]), look
+ * the id in entryKey[0] up in the sound table and return that entry's +0x14 flag
  * byte; 0 is returned when the key is for another contest or has no entry. */
-int filterExciteContestSoundEntry(int *key) {
+int filterExciteContestSoundEntry(int *entryKey) {
     #define EXCITE_EVENT_ID 0x180302
     #pragma scheduling invalid_target
-    int result = key[2] == EXCITE_EVENT_ID;
-    if (result) result = find_sound_entry_first(key) != -1;
-    if (result) result = *(unsigned char *)(*(char **)soundEntryTable + find_sound_entry_inline(key) * 0x18 + 0x14);
+    int flag = entryKey[2] == EXCITE_EVENT_ID;
+    if (flag) flag = find_sound_entry_first(entryKey) != -1;
+    if (flag) flag = *(unsigned char *)(*(char **)soundEntryTable + find_sound_entry_inline(entryKey) * 0x18 + 0x14);
     #undef EXCITE_EVENT_ID
-    return result;
+    return flag;
 }
 /* "Accept all" filter callback used as the sound-entry filter when no filtering is
  * requested: pairs with filterExciteContestSoundEntry (the conditional filter) and returns 1 so every
