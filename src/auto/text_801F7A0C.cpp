@@ -1897,7 +1897,7 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
 extern "C" void initStaticGobSubsystem(void *context) {
     /* Initializes global subsystem state, logs setup strings, allocates a small handle slot, and registers callbacks. */
     extern s32 activeAnimCount;
-    extern void *lbl_8055EC68;
+    extern void *animPropertyManager;
     extern void *staticGobListDrawLast;
     extern u8 lbl_8055EC42;
     register u32 zero = 0;
@@ -1924,7 +1924,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
     lbl_8055EC74 = (void **)allocated;
     lbl_8055EC78 = 0x2710;
     activeAnimCount = zero;
-    lbl_8055EC68 = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
+    animPropertyManager = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
     lbl_8055EC70 = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
     ((void (*)(void *))fn_8020401C)(context);
     Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
@@ -3225,7 +3225,7 @@ extern "C" __declspec(section ".sdata") const char lbl_8055B3A8[];
 extern "C" __declspec(section ".sdata") const char lbl_8055B3B0[];
 extern "C" const char lbl_8033B56C[];
 extern "C" const f32 lbl_8056301C;
-extern "C" void *lbl_8055EC68;
+extern "C" void *animPropertyManager;
 extern "C" void fn_801FC274(void *arg0, void *arg1) {
     struct ManagerAt24 {
         virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
@@ -3281,8 +3281,8 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
         if (*(u8 *)((u8 *)arg0 + 0x165) != 0) {
             *(s32 *)((u8 *)object + 0x60) = 1;
             *(u8 *)((u8 *)object + 0x59) = 1;
-            if (resource != 0 && lbl_8055EC68 != 0) {
-                ((ManagerAt24 *)lbl_8055EC68)->action(lbl_8033B56C);
+            if (resource != 0 && animPropertyManager != 0) {
+                ((ManagerAt24 *)animPropertyManager)->action(lbl_8033B56C);
                 o5c->val = ((ManagerAt28 *)resource)->value(lbl_8033B56C);
             } else {
                 o5c->val = lbl_8056301C;
