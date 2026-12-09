@@ -182,7 +182,7 @@ void fn_8001BA70(void) {
 #undef formatOptionValue
 }
 
-void fn_8001BA74(void) {
+void lookupStatTypeById(void) {
     /* Tail-call the stat-type lookup: fn_8001C960 scans the stat-type table for
      * the entry whose id low byte matches the incoming index and returns its code. */
 #define lookupStatType fn_8001C960
@@ -601,10 +601,9 @@ extern const char lbl_802FD750[];
 #pragma scheduling invalid_target
 #pragma scheduling on
 s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
-    extern s32 fn_802E317C(const char *);
+    s32 room;
     char *p;
     char *out;
-    s32 room;
     char c;
     s32 *descriptor;
     void *list;
@@ -613,12 +612,14 @@ s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset;
     char *entry;
     char *input = (char *)arg2;
+    void *temp;
     list = lbl_80358658[arg0];
     count = *(s32 *)((u8 *)list + 4);
     if (count + 1 > *(s32 *)((u8 *)list + 8)) {
-        ((s32 (*)(const char *, ...))fn_802E317C)(lbl_802FD750, arg0, 0x280);
+        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, arg0, 0x280);
     }
-    list = lbl_80358658[arg0];
+    temp = lbl_80358658[arg0];
+    list = temp;
     count = *(s32 *)((u8 *)list + 4);
     records = *(char **)list;
     offset = count * 0x2C;
@@ -630,7 +631,7 @@ s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
     p = *(char **)descriptor;
     while (*p != 0 && p - *(char **)descriptor < descriptor[1]) {
         if (stricmp(p, input) == 0) {
-            break;
+            goto done;
         }
         while (*p != 0) {
             p++;
@@ -639,14 +640,13 @@ s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
     }
     out = p;
     room = descriptor[1] - (p - *(char **)descriptor) - 1;
-    if (room <= 1) {
-        out[-1] = 0;
-    } else {
-        do {
-            c = *input++;
-            *out++ = c;
-        } while (c != 0);
+    while ((*out++ = *input++) != 0) {
+        if (--room <= 0) {
+            out[-1] = 0;
+            break;
+        }
     }
+done:
     *(char **)(entry + 4) = p;
     *(u8 *)(entry + 0x10) = 0;
     *(u8 *)(entry + 0x1C) = 0;

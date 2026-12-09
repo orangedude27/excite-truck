@@ -742,7 +742,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
 #pragma pop
 
 extern int createSaveObject(void *);
-extern int fn_8001BA74(int);
+extern int lookupStatTypeById(int);
 extern void fn_801CC8FC(void *);
 extern void fn_801CC8EC(void *);
 extern void *initSoundNameBlock(void *);
@@ -782,7 +782,7 @@ void fn_801CC470(void) {
         *((unsigned char *)object + 0x14) = 1;
         i = 1;
         do {
-            int mode = fn_8001BA74(i);
+            int mode = lookupStatTypeById(i);
             item = ((void *(*)(int, void *))fn_801CB954)(mode, object);
             slot = fn_801CC784((char *)object + 0x18);
             i++;

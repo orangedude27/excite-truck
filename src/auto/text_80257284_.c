@@ -392,7 +392,7 @@ return_one:
 void fn_80257A6C(int *index, int delta, int count) { *index = (*index + (count + delta)) % count; }
 
 int getCurrentIdentSlot(void);
-int fn_8001BA74(int);
+int lookupStatTypeById(int);
 void *fn_8001BA6C(void);
 void fn_8001BC38(void *, int, int, int, int);
 int statValueIsSet(void *);
@@ -446,7 +446,7 @@ void fn_80257A8C(struct UITable *table) {
     ((void (*)(void *))fn_8022D76C)(table);
     row = 0;
     do {
-        record = fn_8001BA74(row + 1);
+        record = lookupStatTypeById(row + 1);
         UITable_WriteCell(table, row, 0, fn_8001BA6C(), 0);
         fn_8001BC38(&recordValue, getCurrentIdentSlot(), record, table->recordSet, 0);
         if (statValueIsSet(&recordValue) != 0) {
