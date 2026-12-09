@@ -550,7 +550,7 @@ extern float lbl_80562F14;
 extern float lbl_80562F18;
 extern int lbl_8055B0C0;
 extern int wheelModTable;
-extern int lbl_8055EBF0;
+extern int wheelModCount;
 int stricmp(const char *, const char *);
 void initWheelMod(int, const char *);
 #pragma scheduling invalid_target
@@ -558,7 +558,7 @@ int getOrCreateWheelMod(const char *name) {
     int offset = 0;
     int i = 0;
     /* Look up a wheel mod by name in the detached wheel table; create and initialize if missing. */
-    while (i < lbl_8055EBF0) {
+    while (i < wheelModCount) {
         if (stricmp((const char *)(wheelModTable + offset), name) == 0) {
             return wheelModTable + i * 0x138;
         }
@@ -566,9 +566,9 @@ int getOrCreateWheelMod(const char *name) {
         i++;
     }
     {
-        int index = lbl_8055EBF0;
+        int index = wheelModCount;
         int result = wheelModTable + index * 0x138;
-        lbl_8055EBF0 = index + 1;
+        wheelModCount = index + 1;
         initWheelMod(result, name);
         return result;
     }
@@ -587,7 +587,7 @@ int fn_801F0AA0(void)
   int i;
   float value;
   wheelModTable = fn_8012850C(0x9C0, lbl_8033A4D4);
-  lbl_8055EBF0 = 0;
+  wheelModCount = 0;
   value = lbl_80562F2C;
   off1 = 0;
   for (i = 0; i < 4; i++)
@@ -736,7 +736,7 @@ int fn_801F0CC4(int unused) {
         int unk[2];
     };
     int i, j, k, l;
-    for (i = 0; i < lbl_8055EBF0; i++) {
+    for (i = 0; i < wheelModCount; i++) {
         struct SubEntry *sub = ((struct WheelMod *)wheelModTable)[i].sub;
         for (j = 0; j < ((struct WheelMod *)wheelModTable)[i].subCount; j++) {
             for (k = 0; k < 2; k++) {
@@ -754,7 +754,7 @@ int fn_801F0CC4(int unused) {
     }
     fn_80128670(wheelModTable);
     wheelModTable = 0;
-    lbl_8055EBF0 = 0;
+    wheelModCount = 0;
 }
 #pragma pop
 int getOrCreateWheelMod(const char *);
