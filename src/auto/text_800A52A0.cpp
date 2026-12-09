@@ -22671,7 +22671,7 @@ extern "C" s32 fn_800D40B4(s32 arg0, s32 arg1, s32 arg2, void *unused3, void *un
     return 0;
 }
 extern "C" f32 frameEpsilonLow;
-extern "C" f32 lbl_80560E4C;
+extern "C" f32 frameEpsilonHigh;
 /* Binary-search an 8-byte {f32 key, u16 value} table for a key, preferring the next entry when very close. */
 extern "C" u16 findFrameValue(const void *arg0, u32 arg1, f32 farg0) {
     const u8 *base = (const u8 *)arg0;
@@ -22690,12 +22690,12 @@ extern "C" u16 findFrameValue(const void *arg0, u32 arg1, f32 farg0) {
     s32 offset = high * 8;
     f32 delta = farg0 - ((const f32 *)base)[high * 2];
     s32 found = 0;
-    if (frameEpsilonLow < delta && delta < lbl_80560E4C) found = 1;
+    if (frameEpsilonLow < delta && delta < frameEpsilonHigh) found = 1;
     if (found) return *(u16 *)(base + offset + 4);
     return *(u16 *)(base + low * 8 + 4);
 }
 
-extern "C" f32 frameEpsilonLow, lbl_80560E4C, lbl_80560E50, lbl_80560E54, lbl_80560E58, lbl_80560E5C;
+extern "C" f32 frameEpsilonLow, frameEpsilonHigh, lbl_80560E50, lbl_80560E54, lbl_80560E58, lbl_80560E5C;
 /* Evaluates a cubic Hermite keyframe curve at the given time: binary-searches the 12-byte keys, clamps at the endpoints and interpolates with the stored tangents. */ extern "C" f32 evaluateHermiteCurve(const void *keys, u32 keyCount, f32 time) {
     /* Evaluate a cubic Hermite keyframe curve: each 12-byte key is (time, value, tangent),
      * keys are searched for the span containing farg0 and the value is interpolated (with
@@ -22715,7 +22715,7 @@ extern "C" f32 frameEpsilonLow, lbl_80560E4C, lbl_80560E50, lbl_80560E54, lbl_80
     const u8 *left = base + low * 12;
     f32 delta = time - *(f32 *)right;
     s32 found = 0;
-    if (frameEpsilonLow < delta && delta < lbl_80560E4C) found = 1;
+    if (frameEpsilonLow < delta && delta < frameEpsilonHigh) found = 1;
     if (found) {
         if ((u32)high < keyCount - 1) {
             s32 off = (high + 1) * 12;
