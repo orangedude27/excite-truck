@@ -2721,31 +2721,37 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     wudInitSub();
 }
 
-/* Continuation callback for the Nintendo BT install-patch VSC (0xFC4F): sends the
- * next chunk (up to 0x13 entries * 0xD bytes each) from the patch data table,
- * tracking progress in the sent/total counters, and completes when done. */
+/* install-patch continuation callback (VSC 0xFC4F): sends the next chunk of up to
+ * 0x13 patch commands (0xD bytes each) from the patch data table, tracking
+ * progress in the sent/total counters, and reinitializes the BT stack when the
+ * last chunk is done or the controller reports an error. */
 void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
-    extern u8 lbl_8055DC39; /* sInstallPatchSentCount */
-    extern u8 lbl_8055DC3A; /* sInstallPatchTotalCount */
-    extern u8 lbl_80313600[]; /* sInstallPatchData */
-    extern void wudInitSub(void); /* WUDiInstallPatchComplete */
-    s32 count;
-    s32 size;
-    u8 packet[0x100];
+    #define PatchSentCount   lbl_8055DC39
+    #define PatchTotalCount  lbl_8055DC3A
+    #define PatchData        lbl_80313600
+    #define MaxPatchCommands 0x13   /* WUD_MAX_PATCHES */
+    #define PatchCmdSize     0xD    /* sizeof(WUDPatchCmd) */
+    extern u8 PatchSentCount;
+    extern u8 PatchTotalCount;
+    extern u8 PatchData[];
+    extern void wudInitSub(void);
+    s32 patchCount;
+    s32 patchBytes;
+    u8 patchPacket[0x100];
 
     if (p_vsc_cmpl != 0) {
-        if (lbl_8055DC3A == lbl_8055DC39) {
+        if (PatchTotalCount == PatchSentCount) {
             wudInitSub();
             return;
         }
-        count = lbl_8055DC3A - lbl_8055DC39;
-        count = count < 0x13 ? count : 0x13;
-        packet[0] = count;
-        count = (u8)count;
-        size = count * 0xD;
-        memcpy(packet + 1, lbl_80313600 + lbl_8055DC39 * 0xD + 1, size);
-        lbl_8055DC39 += count;
-        BTM_VendorSpecificCommand(0xFC4F, size + 1, packet, fn_8006B26C);
+        patchCount = PatchTotalCount - PatchSentCount;
+        patchCount = patchCount < MaxPatchCommands ? patchCount : MaxPatchCommands;
+        patchPacket[0] = patchCount;
+        patchCount = (u8)patchCount;
+        patchBytes = patchCount * PatchCmdSize;
+        memcpy(patchPacket + 1, PatchData + PatchSentCount * PatchCmdSize + 1, patchBytes);
+        PatchSentCount += patchCount;
+        BTM_VendorSpecificCommand(0xFC4F, patchBytes + 1, patchPacket, fn_8006B26C);
         return;
     }
     wudInitSub();
