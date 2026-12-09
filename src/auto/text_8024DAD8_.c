@@ -410,7 +410,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     return screen;
 }
 
-/* Destroy a menu screen object: restore its two base vtables, release the resource at +0xCC, drop the shared record table's refcount (cleaning it up at zero), release the art set at +0x24 and the object at +0x20, then free the object when deleteFlags > 0. Unlike destroyMenuScreen it leaves the global current-screen pointer alone. */ void *destroyMenuScreenObject(void *object, s32 deleteFlags) {
+/* Destroys a menu screen object through its two base vtables, dropping the shared record-table refcount, and frees it when deleteFlag is positive; unlike destroyMenuScreen it leaves the global current-screen pointer alone. */ /* Destroy a menu screen object: restore its two base vtables, release the resource at +0xCC, drop the shared record table's refcount (cleaning it up at zero), release the art set at +0x24 and the object at +0x20, then free the object when deleteFlags > 0. Unlike destroyMenuScreen it leaves the global current-screen pointer alone. */ void *destroyMenuScreenObject(void *object, s32 deleteFlags) {
     extern unsigned char sMenuScreenVtbl[];
     extern unsigned char sMenuEntityVtbl[];
     extern s32 fn_80128670(s32);
