@@ -1401,12 +1401,12 @@ void *fn_801F6D60(void *object, int shouldFree) {
 
 #pragma push
 #pragma scheduling invalid_target
-// fn_801F6DF0: 0x2A0-count/0x54-stride variant of simulateClothGroup (0x900/0x48).
+// simulateManualClothGroup: 0x2A0-count/0x54-stride variant of simulateClothGroup (0x900/0x48).
 // Global enable = !(fabs(readFrameTime()) <= s_floatEpsilon); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
 // always relaxClothConstraints/applyClothPins + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
 // Thunk fn_801F73F0 needs empty extern () to keep tail-call match.
-void fn_801F6DF0(void *group, int visibilityArg) {
+void simulateManualClothGroup(void *group, int visibilityArg) {
     /* One simulation pass over the manual cloth group (count at +0x2A0, stride
      * 0x54): when the global wind is strong enough, build per-entry wind angles
      * and apply them, then relax constraints, re-pin vertices and set each
@@ -1618,10 +1618,10 @@ extern void fn_801F6B98(void *);
  * via fn_801F6B98; fn_801F73E0 is its simulation twin. */
 void fn_801F73E8(void) { fn_801F6B98(lbl_8055EC10); }
 
-extern void fn_801F6DF0();
-/* Run the manual cloth simulation pass (fn_801F6DF0) over the global
+extern void simulateManualClothGroup();
+/* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
  * 0x54-stride cloth group held in lbl_8055EC14; fn_801F73F8 is its draw twin. */
-void fn_801F73F0(void) { fn_801F6DF0(lbl_8055EC14); }
+void fn_801F73F0(void) { simulateManualClothGroup(lbl_8055EC14); }
 
 #pragma dont_inline on
 /* Draws every entry of a list of 0x54-byte grid meshes (count at +0x2A0)
