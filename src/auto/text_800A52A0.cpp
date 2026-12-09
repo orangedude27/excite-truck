@@ -15115,7 +15115,7 @@ extern "C" s32 setSdHostControllerRegister(void *, s32, s32 *, s32);
 
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 lbl_8055DD78;
-extern "C" const char lbl_8031BF54[];
+extern "C" const char sRegisterIntrHandlerName[];
 extern "C" const char lbl_8031BF74[];
 /* Issues SD command 0x40 via runSdCardCommand with the given callback/argument, validating
  * the SD heap, inputs, and argument pointer, and reports non-zero results. */
@@ -15140,7 +15140,7 @@ docall:
     }
 report:
     if (result != 0)
-        OSReport(lbl_8031BF74, lbl_8031BF54, result);
+        OSReport(lbl_8031BF74, sRegisterIntrHandlerName, result);
     return result;
 }
 
