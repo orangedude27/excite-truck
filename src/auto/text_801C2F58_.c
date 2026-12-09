@@ -2005,9 +2005,9 @@ void fn_801C7698(void) {
 #pragma pop
 
 extern u8 sSampleOverlapFlag;
-extern u8 lbl_8055E841;
+extern u8 sUseRandomSample;
 extern s32 lbl_8055E844;
-#define sSampleRandom lbl_8055E841 /* nonzero: append a random sample (-1) instead of a numbered one */
+#define sSampleRandom sUseRandomSample /* nonzero: append a random sample (-1) instead of a numbered one */
 #define sSampleNumber lbl_8055E844 /* numeric sound-sample index typed into sInputLine */
 extern char lbl_8055E83A;
 extern char lbl_8055E83C;
@@ -2081,7 +2081,7 @@ void addSoundSampleToTimeline(void) {
     *(u8 *)((char *)entry + 0x14) = sSampleOverlapFlag;
     flag = sSampleMusicFlag;
     *(s32 *)((char *)entry + 0x10) = flag != 0;
-    flag = lbl_8055E841;
+    flag = sUseRandomSample;
     if (flag != 0)
         *(s32 *)((char *)entry + 0xC) = -1;
     else
@@ -2801,7 +2801,7 @@ void fn_801C855C(void)
   items[1].name = (void *) (&lbl_8055AAA0);
   items[1].callback = (void *) fn_801C77AC;
   items[1].id = 0x4;
-  items[1].flags = (s32) (&lbl_8055E841);
+  items[1].flags = (s32) (&sUseRandomSample);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
   items[2].name = (void *) (&lbl_8055AAA8);
   items[2].callback = (void *) fn_801C7770;
