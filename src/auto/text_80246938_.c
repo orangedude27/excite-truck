@@ -1524,7 +1524,7 @@ void updateTextElementMotion(void *element) {
 }
 #pragma pop
 // Reset this element's local X scroll offset (+0x1C) to lbl_805638B0 (0.0f).
-/* Reset a UI element's local X scroll offset at +0x1C to zero (lbl_805638B0). */ void fn_80248A68(void *element) {
+/* Reset a UI element's local X scroll offset at +0x1C to zero (lbl_805638B0). */ void resetScrolledPictureOffset(void *element) {
     *(float*)((char*)element + 0x1C) = lbl_805638B0;
 }
 
