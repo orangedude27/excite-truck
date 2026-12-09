@@ -424,7 +424,7 @@ struct CameraBlend {
  * defaultName when it has none, fills the next record from the camera's
  * parameters and remembers it as the house camera ("house") or the default
  * camera ("rddefault") one. */
-extern "C" void fn_80276ACC(void *camera, int defaultName) {
+extern "C" void registerCameraEntry(void *camera, int defaultName) {
     struct CameraParams {
         virtual void v0();
         virtual void v1();
@@ -863,17 +863,17 @@ extern "C" int registerSpecialCameraNode(void *camera) {
     /* Match known camera names and register the camera entry. */
     name = ((NameGetter *)camera)->getName();
     if (stricmp(name, &racedayCameraName) == 0) {
-        fn_80276ACC(camera, *(int *)&rddefaultNamePtr);
+        registerCameraEntry(camera, *(int *)&rddefaultNamePtr);
         goto done;
     }
     name = ((NameGetter *)camera)->getName();
     if (stricmp(name, &houseCameraName) == 0) {
-        fn_80276ACC(camera, (int)&houseCameraName);
+        registerCameraEntry(camera, (int)&houseCameraName);
         goto done;
     }
     name = ((NameGetter *)camera)->getName();
     if (stricmp(name, namedcamCameraName) == 0) {
-        fn_80276ACC(camera, (int)defNameString);
+        registerCameraEntry(camera, (int)defNameString);
         goto done;
     }
     return 0;
