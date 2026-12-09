@@ -416,31 +416,31 @@ extern int lbl_8055C884, lbl_8055C88C;
 extern float f_0_0, lbl_80564278;
 #pragma push
 #pragma scheduling invalid_target
-void buildEngineSmokeTracks(void *arg0) {
+/* Build the per-track emitter position table for engine smoke: for each note track with an "engine" feature, store its "arm" vector, else the (0,2,0) default. */ void buildEngineSmokeTracks(void *positions) {
     /* Fills per-entry position triples from the "engine"/"arm" data, using (0,2,0) when unavailable. */
-    float result[3];
+    float armVec[3];
     volatile float fallback[3];
-    float f31 = 2.0f;
-    float f30 = 0.0f;
-    float *dst = (float *)arg0;
-    int i = 0;
-    while (i < getTrackCount()) {
-        void *obj = (void *)getNoteTrack(i);
-        if (fn_80287E20(obj, &lbl_8055C884)) {
-            fn_80287ED0(result, obj, (int)&lbl_8055C884, (int)&lbl_8055C88C);
-            dst[0] = result[0];
-            dst[1] = result[1];
-            dst[2] = result[2];
+    float two = 2.0f;
+    float zero = 0.0f;
+    float *out = (float *)positions;
+    int trackIndex = 0;
+    while (trackIndex < getTrackCount()) {
+        void *track = (void *)getNoteTrack(trackIndex);
+        if (fn_80287E20(track, &lbl_8055C884)) {
+            fn_80287ED0(armVec, track, (int)&lbl_8055C884, (int)&lbl_8055C88C);
+            out[0] = armVec[0];
+            out[1] = armVec[1];
+            out[2] = armVec[2];
         } else {
-            dst[0] = f30;
-            dst[1] = f31;
-            fallback[0] = f30;
-            fallback[1] = f31;
-            fallback[2] = f30;
-            dst[2] = f30;
+            out[0] = zero;
+            out[1] = two;
+            fallback[0] = zero;
+            fallback[1] = two;
+            fallback[2] = zero;
+            out[2] = zero;
         }
-        dst += 3;
-        i++;
+        out += 3;
+        trackIndex++;
     }
 }
 
