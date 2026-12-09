@@ -578,7 +578,7 @@ extern void fn_802C6CF8(void *);
  * 0x38-byte LSeg record while building an animation group's segment array. */
 void fn_802AD308(void) {}
 
-void releaseAnimViewerResource(void *arg0) {
+/* Release a resource object: decrement its refcount, and on last reference destroy child records/groups and free owned allocations. */ void releaseAnimViewerResource(void *arg0) {
     struct Record {
         int type;
         int pad4;
