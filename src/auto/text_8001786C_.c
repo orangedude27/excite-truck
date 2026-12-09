@@ -415,6 +415,9 @@ extern void* findRecordByName(void*, s32);
 extern const char lbl_802FD0C8[];
 extern const char lbl_802FD0D8[];
 extern const char lbl_80357DC0[];
+#define gForceChassisKey  lbl_802FD0C8 /* "force_chassis": davmap config key */
+#define gForceChassisLog  lbl_802FD0D8 /* "davmap: using force_chassis \"%s\"" */
+#define gChassisNameBuf   lbl_80357DC0 /* .bss buffer the mapped chassis name is written into */
 #pragma cplusplus on
 /* Read "force_chassis" from a DAV map interface and fill each entry slot
  * (+0x28) with the matching resource ID for that name. */
