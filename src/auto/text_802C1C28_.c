@@ -145,51 +145,56 @@ __declspec(section ".sdata") extern char sNameDefault[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
-    /* Resolve arg1 to a named object and append arg1 to the matching entry's
-     * item list in the global entry table (gTreeClasses, count gTreeClassCount). */
-    class FirstInterface {
+    /* Called when a level's drop model is created: resolve the model's
+     * parameter interface, read its "name" parameter, and append the model
+     * to the drops[] list of the TreeClass in gTreeClasses whose name
+     * matches (gTreeClassCount classes are scanned). */
+    class ModelRef {
     public:
-        virtual void *resolve();
+        virtual void *resolve(); /* vtable slot 2; the class has two hidden entries */
     };
-    class SecondInterface {
+    class ModelParams {
     public:
-        virtual void m0();
-        virtual void m1();
-        virtual void m2();
-        virtual void m3();
-        virtual char *getName(const char *, const char *);
+        virtual void p0();
+        virtual void p1();
+        virtual void p2();
+        virtual void p3();
+        virtual char *getName(const char *name, const char *defaultValue);
     };
-    struct Fn802CEntry {
-        char pad[8];
-        char name[0x2C];
-        void **items;
-        int unk38;
-        int count;
-        char tail[0x20];
+    /* The 0x60-byte TreeClass record in gTreeClasses (see text_802C110C_.c);
+     * only its name and drop list are touched here. */
+    struct TreeClass {
+        int firstTree;       /* 0x00 */
+        int lastTree;        /* 0x04 */
+        char name[0x2C];     /* 0x08 the drop model's name, padded up to drops */
+        void **drops;        /* 0x34 drop models added here */
+        int dropCount;       /* 0x38 how many the model asks for */
+        int dropsAdded;      /* 0x3C how many have been added */
+        char eventIds[0x20]; /* 0x40 */
     };
-    struct Fn802CEntry *entry;
-    char *objectName;
-    int i;
-    SecondInterface *object;
-    FirstInterface *input;
+    struct TreeClass *treeClass;
+    char *modelName;
+    int classIndex;
+    ModelParams *model;
+    ModelRef *dropModel;
 
-    input = (FirstInterface *)arg1;
-    object = (SecondInterface *)input->resolve();
-    if (object != 0) {
-        objectName = object->getName(sNameParam, sNameDefault);
-        entry = (struct Fn802CEntry *)gTreeClasses;
-        i = 0;
-        while (i < gTreeClassCount) {
-            if (strcmp(objectName, entry->name) == 0) {
-                volatile int *countPtr = (volatile int *)((char *)entry + 0x3C);
-                void ** volatile *itemsPtr = (void ** volatile *)((char *)entry + 0x34);
+    dropModel = (ModelRef *)arg1;
+    model = (ModelParams *)dropModel->resolve();
+    if (model != 0) {
+        modelName = model->getName(sNameParam, sNameDefault);
+        treeClass = (struct TreeClass *)gTreeClasses;
+        classIndex = 0;
+        while (classIndex < gTreeClassCount) {
+            if (strcmp(modelName, treeClass->name) == 0) {
+                volatile int *countPtr = (volatile int *)((char *)treeClass + 0x3C);
+                void ** volatile *itemsPtr = (void ** volatile *)((char *)treeClass + 0x34);
                 int count = *countPtr;
                 void **items = *itemsPtr;
-                items[count] = input;
+                items[count] = dropModel;
                 *countPtr = count + 1;
             }
-            entry++;
-            i++;
+            treeClass++;
+            classIndex++;
         }
     }
 }
