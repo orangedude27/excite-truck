@@ -967,7 +967,7 @@ void *fn_802E6058(void *sample) {
 #undef CHANNEL_COUNT
 }
 #pragma scheduling on
-/* Release an SPU voice channel: warn if still playing, drop the sample's active-channel count, clear the in-use flag, decrement the global active voice count. */ void fn_802E6138(void *channel) {
+/* Release an SPU voice channel: warn if still playing, drop the sample's active-channel count, clear the in-use flag, decrement the global active voice count. */ void spuChannelRelease(void *channel) {
     /* Release an SPU voice channel: if it was still marked playing, log the
        channel and sample; drop the sample's active-channel count, clear the
        channel's in-use flag, and decrement the global active voice count. */

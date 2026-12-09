@@ -1176,7 +1176,7 @@ void fn_802EBE2C(void)
 
 extern int lbl_80560088, lbl_8056009C, lbl_805600A8;
 extern void spuChannelStop(int);
-extern void fn_802E6138(int);
+extern void spuChannelRelease(int);
 extern void Spu_freeStreamBuffer(int);
 extern void fn_802E9EB8(void);
 extern void removeBgCallback(void (*)(void));
@@ -1193,7 +1193,7 @@ void fn_802EC038(void) {
     do {
         if (*slotHandle != 0) {
             spuChannelStop(*slotHandle);
-            fn_802E6138(*slotHandle);
+            spuChannelRelease(*slotHandle);
         }
         *slotHandle = 0;
         Spu_freeStreamBuffer(*slotState);

@@ -238,7 +238,7 @@ extern "C" void fn_8020A978(void *arg0) {
 
 extern void fn_802E59BC(void *);
 extern void Spu_CacheVoiceByPath(int, int);
-extern void fn_802E6138(void);
+extern void spuChannelRelease(void);
 extern void spuChannelStop(void *);
 void fn_8020AA0C(void *self) {
     /* VoiceSnd::releaseVoices — stop and release both AX voice handles, clear
@@ -262,12 +262,12 @@ void fn_8020AA0C(void *self) {
         }
         handle = snd->voice2;
         if (handle != 0) {
-            ((void (*)(void *))fn_802E6138)((void *)handle);
+            ((void (*)(void *))spuChannelRelease)((void *)handle);
             snd->voice2 = 0;
         }
         handle = snd->voice;
         if (handle != 0) {
-            ((void (*)(void *))fn_802E6138)((void *)handle);
+            ((void (*)(void *))spuChannelRelease)((void *)handle);
             snd->voice = 0;
         }
     }
@@ -562,12 +562,12 @@ extern char lbl_8033C3F4[];
             spuChannelStop((void *)resource);
         resource = *(int *)((char *)voiceSnd + 0xC);
         if (resource != 0) {
-            ((void (*)(void *))fn_802E6138)((void *)resource);
+            ((void (*)(void *))spuChannelRelease)((void *)resource);
             *(int *)((char *)voiceSnd + 0xC) = 0;
         }
         resource = *(int *)((char *)voiceSnd + 8);
         if (resource != 0) {
-            ((void (*)(void *))fn_802E6138)((void *)resource);
+            ((void (*)(void *))spuChannelRelease)((void *)resource);
             *(int *)((char *)voiceSnd + 8) = 0;
         }
         resource = *(int *)((char *)voiceSnd + 0x14);
@@ -714,7 +714,7 @@ typedef struct VoiceSnd {
 // the mix values the mixer fn_802E6264 hands to the AX voice every frame.
 // This unit's prototypes for the library still say int, hence the casts.
 #define SND_GrabVoice(res) fn_802E6058((int)(res))
-#define SND_ReleaseVoice(v) ((void (*)(void *))fn_802E6138)((v))
+#define SND_ReleaseVoice(v) ((void (*)(void *))spuChannelRelease)((v))
 #define SND_SetVolume(v, x) ((void (*)(void *, float))spuSetVoiceVolume)((v), (x))
 #define SND_SetPan(v, x) spuSetVoicePan((v), (x))
 #define SND_SetSurroundPan(v, x) spuSetVoiceSurroundPan((v), (x))
