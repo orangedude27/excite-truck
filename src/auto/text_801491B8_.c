@@ -2295,8 +2295,8 @@ extern void *memset(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void *memset(void *, s32, s32);
 #pragma cplusplus off
-void *initGrowcoinArrayEntry(void *arg0) {
-    u8 *base = (u8*)arg0;
+/* Initialize one 0x240-byte growcoin-array entry: clear its four owned-subobject pointers (+0x8/+0x10/+0x14/+0x18) and fill its text slots with the placeholder "zzz" string. */ void *initGrowcoinArrayEntry(void *entry) {
+    u8 *base = (u8*)entry;
     u8 *p;
     u8 *end;
     *(u32*)(base + 8) = 0; *(u32*)(base + 0x10) = 0;
@@ -2312,7 +2312,7 @@ void *initGrowcoinArrayEntry(void *arg0) {
     p = base + 0x149; do { memset(p, 0x7A, 3); p[3] = 0; p += 0x14; } while (p < base + 0x1FD);
     memset(base + 0x1FD, 0x7A, 3); base[0x200] = 0;
     memset(base + 0x225, 0x7A, 3); base[0x228] = 0;
-    return arg0;
+    return entry;
 }
 extern s32 tryShowPopup(s32, s32);
 #pragma cplusplus on
