@@ -1354,7 +1354,7 @@ void fn_8027C610(void) {
 }
 
 #pragma cplusplus on
-extern "C" long checkContestGradeRequirement(void *contest) {
+/* Check whether the player's saved grade for a contest meets the contest's grade-table requirement (1 = passed). */ extern "C" long checkContestGradeRequirement(void *contest) {
     class GradeTableList {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -1366,7 +1366,7 @@ extern "C" long checkContestGradeRequirement(void *contest) {
         virtual long lookup(long);
     };
     long contextValue = fn_8027D1F4();
-    void *resource;
+    void *gradeRecord;
     long gradeId;
     void *courseManager;
     GradeTableList *gradeTable;
@@ -1375,15 +1375,15 @@ extern "C" long checkContestGradeRequirement(void *contest) {
     char gradeInfo[0x18];
 
     /* Check whether the contest's current grade meets the grade-table requirement. */
-    resource = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contest + 4), contextValue, 0);
-    if (resource != 0) {
+    gradeRecord = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contest + 4), contextValue, 0);
+    if (gradeRecord != 0) {
         gradeId = getDifficultyProperty(lbl_80347AB0,
                               *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
         courseManager = getContestSlotEntry(*(long *)((char *)contest + 4));
         gradeTable = *(GradeTableList **)((char *)courseManager + 0x20);
         readGradeInfo(gradeInfo, gradeTable->lookup(gradeId));
         requiredGrade = *(volatile long *)(gradeInfo + 0x14);
-        currentGrade = *(volatile long *)((char *)resource + 8);
+        currentGrade = *(volatile long *)((char *)gradeRecord + 8);
         return requiredGrade >= currentGrade;
     }
     return 0;
