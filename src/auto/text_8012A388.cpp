@@ -21,7 +21,7 @@ struct ResEntry {
     /* 0x2C */ s32 offset;  /* offset in the manager's archive (+ manager+0x80) */
     /* 0x30 */ u32 crc;     /* CRC the extracted data has to match */
     /* 0x34 */ u32 flags;   /* RES_ENTRY_* bits */
-    /* 0x38 */ s32 useCount; /* references taken by ResourceGet, dropped by fn_8012BC50 */
+    /* 0x38 */ s32 useCount; /* references taken by ResourceGet, dropped by releaseResourceRef */
     /* 0x3C */ u8 *header;  /* 0x80-byte block header ('MGI!' at +4); payload is +8 */
     /* 0x40 */ void *object; /* the allocation freePhysBlock frees */
 };
@@ -120,7 +120,7 @@ extern "C" void Abend_Panic(const char *, ...);
 extern "C" const char lbl_8032AB78[];
 extern "C" u8 lbl_8055DFF9;
 extern "C" void *gResourceSetList;
-extern "C" s32 fn_8012BC50(void *, void *, s32);
+extern "C" s32 releaseResourceRef(void *, void *, s32);
 extern "C" s32 findResourceOwningMount(s32, s32);
 extern "C" const char lbl_8032AD88[];
 extern "C" const char lbl_8032AD6C[];
@@ -1323,7 +1323,7 @@ extern "C" void unlinkListNode(void **headPtr, void *node) {
 extern "C" const char lbl_8032AAFC[];
 #pragma scheduling reset
 /* Decrement a control block's refcount and invoke a release callback/cleanup when it reaches zero. */
-extern "C" s32 fn_8012BC50(void *ownerPtr, void *onRelease, s32 releaseArg) {
+extern "C" s32 releaseResourceRef(void *ownerPtr, void *onRelease, s32 releaseArg) {
     struct Struct8012BC50 {
         u8 pad[0x34];
         u32 f0 : 28;
@@ -1618,7 +1618,7 @@ extern "C" void fn_8012C41C(s32 (*callback)(void *, void *, void *, s32), s32 us
 #pragma pop
 // Drop one reference to a loaded resource object; no callback when it is freed.
 extern "C" void releaseResource(void *resource) {
-    fn_8012BC50(resource, 0, 0);
+    releaseResourceRef(resource, 0, 0);
 }
 
 /* Tail-call thunk: jump straight to the resource-set load request handler fn_8012CC24,
@@ -3456,7 +3456,7 @@ extern "C" void fn_8012F06C(void *arg0) {
 #pragma scheduling on
 extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
-extern "C" s32 fn_8012BC50(void *arg0, void *arg1, s32 arg2);
+extern "C" s32 releaseResourceRef(void *arg0, void *arg1, s32 arg2);
 extern "C" void fn_8012BF24(void *);
 extern "C" s32 fn_80128668(void *);
 extern "C" const char lbl_8032AEA8[];
@@ -3467,11 +3467,11 @@ extern "C" s32 gTocLibObject;
 extern "C" s8 lbl_8055DFF8;
 extern "C" void *gResourceSetList;
 
-extern "C" s32 fn_8012BC50(void *arg0, void *arg1, s32 arg2);
+extern "C" s32 releaseResourceRef(void *arg0, void *arg1, s32 arg2);
 
-/* Thin C-linkage alias forwarding to the refcounted resource release fn_8012BC50. */
+/* Thin C-linkage alias forwarding to the refcounted resource release releaseResourceRef. */
 extern "C" s32 fn_8012C4E4(void *ownerPtr, void *onRelease, s32 releaseArg) {
-    return fn_8012BC50(ownerPtr, onRelease, releaseArg);
+    return releaseResourceRef(ownerPtr, onRelease, releaseArg);
 }
 
 #pragma scheduling invalid_target
