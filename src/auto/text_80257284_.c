@@ -437,20 +437,20 @@ struct RecordValue {
 /* Rebuild the seven-row record list for the set selected in table->recordSet:
    column 0 gets the record's name and column 1 its value formatted into text,
    or "Not set!" when the record has no value. */
-void buildRecordValueTable(struct UITable *table) {
+/* Rebuild the seven value rows of a settings selector: row i names stat type i+1 in column 0 and shows its stored value formatted in column 1, or notSetText when the record has no value. */ void buildRecordValueTable(struct UITable *table) {
     struct RecordValue recordValue;
-    char text[0x14];
+    char valueText[0x14];
     int row;
-    int record;
+    int statType;
 
     ((void (*)(void *))fn_8022D76C)(table);
     row = 0;
     do {
-        record = lookupStatTypeById(row + 1);
+        statType = lookupStatTypeById(row + 1);
         UITable_WriteCell(table, row, 0, getStatTypeName(), 0);
-        fn_8001BC38(&recordValue, getCurrentIdentSlot(), record, table->recordSet, 0);
+        fn_8001BC38(&recordValue, getCurrentIdentSlot(), statType, table->recordSet, 0);
         if (statValueIsSet(&recordValue) != 0) {
-            UITable_WriteCell(table, row, 1, fn_8001BD38(&recordValue, text, 0x14), 0);
+            UITable_WriteCell(table, row, 1, fn_8001BD38(&recordValue, valueText, 0x14), 0);
         } else {
             UITable_WriteCell(table, row, 1, &notSetText, 0);
         }
