@@ -705,7 +705,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
-    extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, kScalarNegOnePointFive, lbl_80564370, kScalarZero;
+    extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, kScalarNegOnePointFive, kScalarOnePointFive, kScalarZero;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
@@ -728,7 +728,7 @@ void createPaintSplatEffect(void) {
         cfg.sizeSpeed = kScalarTwoPointFive;
         cfg.size = kScalarOne;
         cfg.alphaFade = kScalarNegOnePointFive;
-        cfg.alpha = lbl_80564370;
+        cfg.alpha = kScalarOnePointFive;
         cfg.redFade = kScalarZero;
         cfg.greenFade = kScalarZero;
         cfg.blueFade = kScalarZero;
@@ -756,7 +756,7 @@ void fn_8028B4CC(void) {
 }
 
 #pragma cplusplus on
-extern "C" f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, kScalarFive, kScalarNegOnePointFive, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern "C" f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, kScalarFive, kScalarNegOnePointFive, kScalarOnePointFive, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 extern "C" s32 shortSparkSystem, longSparkSystem;
 extern "C" void *effectEmitter;
 extern "C" f32 PSVECMag(f32 *);
@@ -765,7 +765,7 @@ extern "C" void *GetCarSnapshot(s32);
 extern "C" f32 randFloatBetween(f32, f32);
 extern "C" void fn_8028BED4(void *, s32, void *, void *, f32);
 extern void *GetCarSnapshot(s32);
-extern f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, kScalarFive, kScalarNegOnePointFive, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, kScalarFive, kScalarNegOnePointFive, kScalarOnePointFive, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -821,7 +821,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
             v[0] = x; v[1] = y; v[2] = z;
             ((Emitter *)effectEmitter)->emit(a + 3, v, param, *(s32 *)((u8 *)arg0 + 0x30));
         }
-        n = (s32)(lbl_80564370 * (f32)count);
+        n = (s32)(kScalarOnePointFive * (f32)count);
         amount = amount < lbl_8056438C ? amount : lbl_8056438C;
         x = a[0] * lbl_80564390;
         y = a[1] * lbl_80564390;
