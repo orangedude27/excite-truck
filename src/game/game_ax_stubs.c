@@ -125,7 +125,7 @@ void __AXDSPInitCallback_80134770(void) {
 }
 
 u32 __AXGetStackHead_80137CFC(u32 arg) {
-    return *(u32*)&lbl_8042F798[arg * 4];
+    return *(u32*)&__tmpContextLeagueMap[arg * 4];
 }
 
 s32* __AXFXGetLfoSinTable_801769CC(void) {
