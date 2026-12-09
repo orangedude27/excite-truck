@@ -3702,7 +3702,7 @@ void fn_8005EE20(void) {
 /* WPAD-internal fast-simple-sync stopper: tail-calls fn_8006AC4C, which stops
    the simple-sync loop when the WUD library is running and reports whether it
    was active (the home-button sync-check alarm callback reads that result). */
-void fn_8005EE70(void) { fn_8006AC4C(); }
+void wpadStopFastSync(void) { fn_8006AC4C(); }
 
 /* WPAD-internal wrapper: tail-calls WUDSetSyncSimpleCallback to install the simple-sync
  * callback (the previous callback, returned in r3, still reaches the caller). */

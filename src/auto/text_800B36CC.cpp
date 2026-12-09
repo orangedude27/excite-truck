@@ -24491,7 +24491,7 @@ extern "C" void fn_800CA148(OSAlarm *alarm, OSContext *ctx) {
 }
 
 extern "C" void wpadStartFastSync(void);
-extern "C" void fn_8005EE70(void);
+extern "C" void wpadStopFastSync(void);
 extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
     /* OSAlarm callback: check sync state and reschedule itself after ~100ms if inactive. */
     u8 *base = (u8 *)lbl_8055DD98;
@@ -24507,7 +24507,7 @@ extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
             base[0x89] = 1;
             active = 1;
         }
-    } else if (((s32 (*)(void))fn_8005EE70)() != 0) {
+    } else if (((s32 (*)(void))wpadStopFastSync)() != 0) {
         active = 1;
     }
 
