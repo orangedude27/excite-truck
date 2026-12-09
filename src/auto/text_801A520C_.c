@@ -258,37 +258,45 @@ extern "C" void fn_801A61B0(void *, void *, float);
 extern unsigned char lbl_8055A518;
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void truckUpdate(void *arg0) {
-    /* Updates an object: runs per-frame helpers, conditionally refreshes state from a subobject, and initializes 8 child entries. */
-    struct Dummy11 {
+extern "C" void truckUpdate(void *carPtr) {
+    /* Per-frame truck update: fn_80186DE4 is a tail-call wrapper for
+     * applyWaveAnimationOffsets and fn_801A5434 is the stuck check, then the
+     * subobject at +0x270C is notified (vtable slot 0x2C).  When the truck's
+     * +0x2710 flag and the global lbl_8055A518 are both set, the +0x270 record
+     * object is asked for its info (vtable slot 0x1C) and the hop state machine
+     * at +0x2714 (fn_801A61B0) runs against a reference speed taken from the
+     * returned record's +0x20 float.  Finally each of the truck's eight
+     * WallContact slots (+0x2724, 0x24 apart, see claimWallContact) gets an
+     * impulse frame with a zero point velocity (lbl_805623C8 is 0.0f). */
+    struct SubobjectVTable {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
         virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
     };
-    struct Dummy7 {
+    struct RecordSource {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-        virtual void *f5();
+        virtual void *getInfo();
     };
-    void *obj;
-    void *ret;
-    float vec[3];
+    void *slot;
+    void *info;
+    float zeroVelocity[3];
     unsigned int i;
-    char *base = (char *)arg0;
+    char *car = (char *)carPtr;
     fn_80186DE4();
-    fn_801A5434(arg0);
-    ((Dummy11 *)*(void **)(base + 0x270C))->f9();
-    if (*(unsigned char *)(base + 0x2710) != 0 && lbl_8055A518 != 0) {
-        ret = ((Dummy7 *)*(void **)(base + 0x270))->f5();
-        fn_801A61B0(base + 0x2714, arg0, *(float *)((char *)*(void **)((char *)ret + 4) + 0x20));
+    fn_801A5434(carPtr);
+    ((SubobjectVTable *)*(void **)(car + 0x270C))->f9();
+    if (*(unsigned char *)(car + 0x2710) != 0 && lbl_8055A518 != 0) {
+        info = ((RecordSource *)*(void **)(car + 0x270))->getInfo();
+        fn_801A61B0(car + 0x2714, carPtr, *(float *)((char *)*(void **)((char *)info + 4) + 0x20));
     }
-    vec[0] = lbl_805623C8;
-    vec[1] = lbl_805623C8;
-    vec[2] = lbl_805623C8;
+    zeroVelocity[0] = lbl_805623C8;
+    zeroVelocity[1] = lbl_805623C8;
+    zeroVelocity[2] = lbl_805623C8;
     i = 0;
-    obj = base + 0x2724;
+    slot = car + 0x2724;
     do {
-        applyWallContactImpulse(obj, arg0, vec);
+        applyWallContactImpulse(slot, carPtr, zeroVelocity);
         i++;
-        obj = (char *)obj + 0x24;
+        slot = (char *)slot + 0x24;
     } while (i < 8);
 }
 #pragma push
