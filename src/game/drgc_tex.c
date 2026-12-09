@@ -158,7 +158,12 @@ typedef struct DrTexRecord {
     void *texelData;          /* at 0xD0: primary texture image */
     unsigned int texelSize;   /* at 0xD4: its size */
         void *srcClut;            /* at 0xD8: source RGBA8888 palette the CLUTs come from */
-    char pad_DC[0xC];         /* at 0xDC..0xE7 */
+    unsigned int blendMode;   /* at 0xDC: 16-bit GX blend mode applied when the record is bound (fn_802CFFA4) */
+    unsigned int stateFlags;  /* at 0xE0: render-state flags word OR'd over gxRenderStateFlags on bind;
+                                 bit1 z source, bit2 z compare on, bit3 CPU-lit surface path (drgc_surf),
+                                 bit6 force-alpha path, bit8 TEV alpha from the texture (GX_CA_TEXA) */
+    unsigned char alphaRef;   /* at 0xE4: alpha-compare reference used when the record is bound (gAlphaCompareRef) */
+    char pad_E5[0x03];        /* at 0xE5..0xE7 */
     void *resourceHandle;     /* at 0xE8: owned texel buffer (a MemAlloc block), freed when the slot is released */
     unsigned int lastBoundFrame; /* at 0xEC: GX draw-sync count when last bound (lbl_8055FD30) */
     unsigned int bindCount;      /* at 0xF0: number of times this record has been GX-bound */
