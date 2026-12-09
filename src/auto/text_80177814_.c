@@ -585,13 +585,13 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8017831C(long this_, long deleteF
     return this_;
 }
 
-extern char lbl_80331950[];
+extern char objectProviderTable[];
 #pragma dont_inline on
-/* Look up a provider by its four-character id in the table at lbl_80331950,
+/* Look up a provider by its four-character id in the table at objectProviderTable,
    an array of 0xC-byte records (id, reserved, create callback) terminated by a
    zero id.  Returns the matching record, or NULL when none matches. */
 char *findObjectProvider(long id) {
-    char *entry = lbl_80331950;
+    char *entry = objectProviderTable;
     int entryId;
 
     while ((entryId = *(int *)entry) != 0) {
