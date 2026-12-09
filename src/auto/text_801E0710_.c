@@ -618,23 +618,23 @@ extern void DrawList_RestoreNormalMode(void);
 /* Redraw every boost area into the two boost draw lists, tinted with the
  * colours the current player's slot holds (fn_801E1710 works out their RGBA
  * from how much boost that player has built up). */
-void redrawBoostAreas(void) {
-    BoostMan_801E0710 *man = (BoostMan_801E0710 *)boostMan;
+/* Redraw every boost area into the outline and arrow draw lists, tinted with the current player's slot colors. */ void redrawBoostAreas(void) {
+    BoostMan_801E0710 *boost = (BoostMan_801E0710 *)boostMan;
     s32 slot;
-    s32 i;
-    BoostDrawColors *colors;
-    if (man != 0) {
+    s32 areaIndex;
+    BoostDrawColors *slotColors;
+    if (boost != 0) {
         slot = getCurrentPlayerIndex();
-        man->slotArea[slot] = GetPlayerCarIndex(slot);
-        DrawList_ResetAndBeginMode2(man->lineList);
-        colors = (BoostDrawColors *)((u8 *)man + slot * 0x18);
-        for (i = 0; i < boostAreaListCount(&man->areas); i++) {
-            drawBoostArea(boostAreaRecordAt((s32 *)&man->areas, i), colors->lineColor);
+        boost->slotArea[slot] = GetPlayerCarIndex(slot);
+        DrawList_ResetAndBeginMode2(boost->lineList);
+        slotColors = (BoostDrawColors *)((u8 *)boost + slot * 0x18);
+        for (areaIndex = 0; areaIndex < boostAreaListCount(&boost->areas); areaIndex++) {
+            drawBoostArea(boostAreaRecordAt((s32 *)&boost->areas, areaIndex), slotColors->lineColor);
         }
         DrawList_RestoreNormalMode();
-        DrawList_ResetAndBeginMode2(man->arrowList);
-        for (i = 0; i < boostAreaListCount(&man->areas); i++) {
-            drawBoostArea(boostAreaRecordAt((s32 *)&man->areas, i), colors->arrowColor);
+        DrawList_ResetAndBeginMode2(boost->arrowList);
+        for (areaIndex = 0; areaIndex < boostAreaListCount(&boost->areas); areaIndex++) {
+            drawBoostArea(boostAreaRecordAt((s32 *)&boost->areas, areaIndex), slotColors->arrowColor);
         }
         DrawList_RestoreNormalMode();
     }
