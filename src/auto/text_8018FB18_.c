@@ -252,23 +252,23 @@ extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
 #pragma dont_inline fn_8018FC38
 #pragma scheduling invalid_target
 /* Initialize an object instance (vtable/registry/state), ensure related subsystems are ready, and seed timing/limit globals from a random value. */
-void* createHybrid(void* arg0, s32 arg1, s32 arg2) {
+/* Initializes a Hybrid instance: installs its vtable, registers it in hybridInstances (allocating replay buffers on the first one), stores the driver and session records, and seeds the timing/limit globals from a scaled random value. */ void* createHybrid(void* hybrid, s32 driver, s32 session) {
     f32 randScaled;
     f32 adjusted;
     f32 minLimit;
     s32 zeroInit = 0;
 
-    *(void**)arg0 = lbl_80333018;
+    *(void**)hybrid = lbl_80333018;
     if (hybridCount == 0) ((void (*)(void))fn_8018FC38)();
-    hybridInstances[hybridCount++] = arg0;
-    ((u8*)arg0)[0x38] = 1;
+    hybridInstances[hybridCount++] = hybrid;
+    ((u8*)hybrid)[0x38] = 1;
     lbl_8055E520 = (u8)zeroInit;
     lbl_8055E523 = (u8)zeroInit;
-    *(s32*)((u8*)arg0 + 8) = arg1;
-    *(s32*)((u8*)arg0 + 0xC) = arg2;
-    *(s32*)((u8*)arg0 + 0x10) = zeroInit;
-    *(s32*)((u8*)arg0 + 4) = zeroInit;
-    *(s32*)((u8*)arg0 + 0x28) = 0x10000;
+    *(s32*)((u8*)hybrid + 8) = driver;
+    *(s32*)((u8*)hybrid + 0xC) = session;
+    *(s32*)((u8*)hybrid + 0x10) = zeroInit;
+    *(s32*)((u8*)hybrid + 4) = zeroInit;
+    *(s32*)((u8*)hybrid + 0x28) = 0x10000;
     if (fn_801B6668() == 0) fn_801B664C();
     randScaled = lbl_80562078 * (f32)fn_801293A4();
     adjusted = randScaled - lbl_8056207C;
@@ -276,7 +276,7 @@ void* createHybrid(void* arg0, s32 arg1, s32 arg2) {
     lbl_8055A46C = randScaled;
     minLimit = (minLimit > adjusted) ? minLimit : adjusted;
     lbl_8055A468 = minLimit;
-    return arg0;
+    return hybrid;
 }
 #pragma scheduling on
 extern void fn_801B6654();
