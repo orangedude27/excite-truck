@@ -1079,7 +1079,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt6LayoutFv(void *self, s32 deleteSelf) {
         if (&layout->link != 0)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&layout->link, 0);
         if (deleteSelf > 0)
-            ((void (*)(void *))fn_80128668)(self);
+            ((void (*)(void *))freeCppObject)(self);
     }
     return self;
 }
