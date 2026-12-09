@@ -1345,7 +1345,7 @@ extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
 }
 
 extern "C" void fn_8002B1D8(void);
-extern "C" void fn_80219F14(void *arg0) {
+extern "C" void updateArtWidget(void *arg0) {
     struct Object {
         u8 pad[0x244];
         s32 state;
