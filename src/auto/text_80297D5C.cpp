@@ -340,7 +340,6 @@ extern "C" void* fn_802981EC(unsigned int transform, float scale) {
     return (void*)fn_80299A04(gRingFireEffects, transform, scale);
 }
 
-#define gTorchFireEffect lbl_8055F7E0
 extern "C" void fn_802981F8(void* emitter) {
     /* Spawn a torch-fire effect at emitter using the up-vector {0,1,0} as its base
      * position, then pass the same vector to the secondary effect emitter. */
