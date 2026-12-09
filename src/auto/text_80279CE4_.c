@@ -323,7 +323,7 @@ void fn_8027A714(void *target, const char *carName) {
 }
 
 extern int strcmp(const char *, const char *);
-extern const char lbl_80347A34[];
+extern const char sCarSetupOutOfTweaksMsg[];
 extern void fn_8027A888(float *);
 #pragma scheduling invalid_target
 char *getCarSetupTweakMatrix(char *arg0) {
@@ -372,7 +372,7 @@ char *getCarSetupTweakMatrix(char *arg0) {
         }
         entry += 0x44;
     }
-    ((void (*)(const char *, ...))Abend_Panic)(lbl_80347A34);
+    ((void (*)(const char *, ...))Abend_Panic)(sCarSetupOutOfTweaksMsg);
     return 0;
 }
 #pragma scheduling on
