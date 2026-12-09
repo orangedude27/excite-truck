@@ -487,7 +487,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     };
     extern char terrainEffectConfig[];
     extern char chunkParamName, textureParamName, lbl_8055C8B8;
-    extern f32 lbl_80564330;
+    extern f32 kScalarTwoPointFive;
     extern void boundedSprintf(void *, s32, void *, ...);
     extern void *fn_802AE414(void *);
     extern void *createChunk(s32, void *, s32, s32);
@@ -508,7 +508,7 @@ extern "C" void initTerrainChunks(void *arg0) {
         if (terrainObj != 0) {
             chunkEntry[0] = (s32)createChunk(2, terrainData + 0x44, foundCount,
                                              ((TerrainChunkQuery *)terrainObj)->v4(&textureParamName, &lbl_8055C8B8));
-            *(f32 *)&chunkEntry[1] = ((TerrainChunkQuery *)terrainObj)->v8(terrainData + 0x50, lbl_80564330);
+            *(f32 *)&chunkEntry[1] = ((TerrainChunkQuery *)terrainObj)->v8(terrainData + 0x50, kScalarTwoPointFive);
             {
                 s32 value = ((TerrainChunkQuery *)terrainObj)->v6(terrainData + 0x5C, 0x14);
                 value = value & ((-value & ~value) >> 31);
@@ -705,7 +705,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
-    extern f32 kScalarOne, kScalarHalf, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
+    extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
@@ -725,7 +725,7 @@ void createPaintSplatEffect(void) {
         cfg.spreadZ = lbl_80564368;
         cfg.gravity = kScalarHalf;
         cfg.priority = 5;
-        cfg.sizeSpeed = lbl_80564330;
+        cfg.sizeSpeed = kScalarTwoPointFive;
         cfg.size = kScalarOne;
         cfg.alphaFade = lbl_8056436C;
         cfg.alpha = lbl_80564370;
@@ -756,7 +756,7 @@ void fn_8028B4CC(void) {
 }
 
 #pragma cplusplus on
-extern "C" f32 kScalarOne, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern "C" f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 extern "C" s32 shortSparkSystem, longSparkSystem;
 extern "C" void *effectEmitter;
 extern "C" f32 PSVECMag(f32 *);
@@ -765,7 +765,7 @@ extern "C" void *GetCarSnapshot(s32);
 extern "C" f32 randFloatBetween(f32, f32);
 extern "C" void fn_8028BED4(void *, s32, void *, void *, f32);
 extern void *GetCarSnapshot(s32);
-extern f32 kScalarOne, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -810,7 +810,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
             x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
             v[0] = x; v[1] = y; v[2] = z;
             v[0] += randFloatBetween(-spread, spread);
-            v[1] += up + randFloatBetween(lbl_80564388, lbl_80564330);
+            v[1] += up + randFloatBetween(lbl_80564388, kScalarTwoPointFive);
             v[2] += randFloatBetween(-spread, spread);
             dot = PSVECDotProduct(a + 9, v);
             factor = -dot + randFloatBetween(lbl_8056436C, lbl_80564348);
@@ -847,7 +847,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
                 x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
                 w[0] = x; w[1] = y; w[2] = z;
                 w[0] += randFloatBetween(-spread2, spread2);
-                w[1] += randFloatBetween(lbl_80564388, lbl_80564330);
+                w[1] += randFloatBetween(lbl_80564388, kScalarTwoPointFive);
                 w[2] += randFloatBetween(-spread2, spread2);
                 factor = -PSVECDotProduct(a + 9, w);
                 if (zero2 > factor) factor = zero2;
