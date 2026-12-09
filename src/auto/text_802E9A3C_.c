@@ -603,14 +603,19 @@ void fn_802EAA08(void) {
 }
 #pragma scheduling on
 #pragma pop
-int validateMp3StreamInfo(int *arg0, int arg1) {
-    if (arg1 != 0) {
-        switch (arg0[1]) {
+/* MP3 stream info block: info[1] = sample rate (Hz), info[2] = channel count,
+   info[4] = frame size. When isRetry is set the rate must be one of the standard
+   CD rates (11025/22050/44100); otherwise any rate in 8000..60000 is accepted.
+   Also requires 1 or 2 channels and a frame size of 1..0x1200. Returns non-zero
+   when the stream looks decodable. */
+int validateMp3StreamInfo(int *info, int isRetry) {
+    if (isRetry != 0) {
+        switch (info[1]) {
         case 11025: case 22050: case 44100: break;
         default: return 0;
         }
     }
-    return ((arg0[2] == 1 || arg0[2] == 2) && (arg0[1] >= 8000 && arg0[1] <= 60000)) && (arg0[4] != 0 && (unsigned int)arg0[4] <= 0x1200);
+    return ((info[2] == 1 || info[2] == 2) && (info[1] >= 8000 && info[1] <= 60000)) && (info[4] != 0 && (unsigned int)info[4] <= 0x1200);
 }
 
 #pragma push
