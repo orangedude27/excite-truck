@@ -173,7 +173,6 @@ extern char tm0Suffix;              /* ".tm0": suffix of a texture archive membe
 
 /* Get the size of the "TEX " resource for the named texture, or 0 if absent. */
 int getTextureResourceSize(int textureName) {
-#define BuildTextureArchiveName buildTextureArchiveName
 #define OpenResource openResourceStream
 #define GetResourceSize getResourceSizeAligned
 #define CloseResource fn_8012C958
