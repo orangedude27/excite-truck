@@ -1625,15 +1625,19 @@ extern int DrawList_setAlpha(float);
 extern int DrawList_resetAlpha(void);
 #pragma push
 #pragma processor 750
-void drawInstancesWithDistanceFade(void *table, void *node) {
-    /* For each listed model instance, compute a metric; when it passes the entry's
-       threshold, draw the instance with a clamped alpha, then reset the draw state. */
+void drawInstancesWithDistanceFade(void *instanceTable, void *node) {
+    /* Walk the linked list of instance nodes (+0xC next, +0x14 record index).  Each
+       record in the array at instanceTable+4 (0x18 bytes, at most 0x30) holds the
+       instance point (+0x0), model id (+0xC), alpha scale (+0x10) and distance
+       threshold (+0x14).  When the camera metric (DrawList_distanceToCamera) passes
+       the threshold, draw the model instance with alpha = scale * (metric - threshold)
+       clamped to [0, 1], then reset the draw-list alpha state. */
     float minAlpha = 0.0f;
     float maxAlpha = 1.0f;
     while (node != 0) {
         int entryIndex = *(int *)((char *)node + 0x14);
         if (entryIndex >= 0 && entryIndex < 0x30) {
-            char *entry = *(char **)((char *)table + 4) + entryIndex * 0x18;
+            char *entry = *(char **)((char *)instanceTable + 4) + entryIndex * 0x18;
             float metric = DrawList_distanceToCamera(entry);
             float threshold = *(float *)(entry + 0x14);
             if (metric > threshold) {
