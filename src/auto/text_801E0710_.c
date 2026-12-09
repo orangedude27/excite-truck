@@ -11,7 +11,7 @@ extern s32 beginDrawListPass(s32);
 extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
 extern void DrawList_endMeshPass(void);
 
-extern void *lbl_8055EA10;
+extern void *boostMan;
 extern void *getRegisteredObject();
 extern s32 fn_80139B70(s32, f32, f32);
 typedef struct Vec_801E1048 { f32 x, y, z; } Vec_801E1048;
@@ -230,7 +230,7 @@ typedef struct BoostColors_801E12A4 {
     s32 lineColor;   /* +0x20: slots[slot].lineColor */
 } BoostColors_801E12A4;
 
-/* BoostMan (lbl_8055EA10, allocated 0xB78 bytes under the name "BoostMan"):
+/* BoostMan (boostMan, allocated 0xB78 bytes under the name "BoostMan"):
  * subdivides every boost area into a grid of cells and redraws the grids into
  * two draw lists, the area outlines (bstrlines.tex) and the arrows on them
  * (bstrarrows.tex).  fn_801E0710 builds it, fn_801E1710 updates the colours. */
@@ -311,7 +311,7 @@ void fn_801E0710(void) {
             }
             fn_801777CC(obj);
         }
-        lbl_8055EA10 = obj;
+        boostMan = obj;
     }
 }
 extern void fn_80128658();
@@ -560,7 +560,7 @@ s32 fn_801E1048(void) {
     s32 found;
     s32 offset;
     u8 *p;
-    u8 *obj = (u8 *)lbl_8055EA10;
+    u8 *obj = (u8 *)boostMan;
     u32 valid = (u32)(-(s32)obj | (s32)obj) >> 31;
     if (valid != 0) {
         player = (u8 *)getRegisteredObject();
@@ -596,7 +596,7 @@ static inline void fn_801E1250_check(u8 *p, s32 arg0, s8 arg1) {
 }
 
 void fn_801E1250(s32 arg0, s8 arg1) {
-    u8 *p = (u8 *)lbl_8055EA10;
+    u8 *p = (u8 *)boostMan;
     if (!p) return;
     if (arg0 == *(s32 *)(p + 0xC)) *(p + 0x10) = arg1;
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
@@ -619,7 +619,7 @@ extern void DrawList_RestoreNormalMode(void);
  * colours the current player's slot holds (fn_801E1710 works out their RGBA
  * from how much boost that player has built up). */
 void redrawBoostAreas(void) {
-    BoostMan_801E0710 *man = (BoostMan_801E0710 *)lbl_8055EA10;
+    BoostMan_801E0710 *man = (BoostMan_801E0710 *)boostMan;
     s32 slot;
     s32 i;
     BoostColors_801E12A4 *colors;
@@ -725,7 +725,7 @@ void fn_801E1520(void);
 #pragma cplusplus on
 /* Release and clear the global BoostMan instance (virtual destructor call). */
 void fn_801E1520(void) {
-#define s_boostMan lbl_8055EA10
+#define s_boostMan boostMan
 
     Dummy801E1520 *boostManInstance = (Dummy801E1520 *)s_boostMan;
     if (boostManInstance != 0) {
