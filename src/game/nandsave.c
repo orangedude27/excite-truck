@@ -225,7 +225,7 @@ void recoverNandSpace(int requestedFreeBytes) {
     }
 }
 
-/* Check that the title's banner.bin exists and is exactly 0xF0A0 bytes. */ int fn_802E8A18(void) {
+/* Check that the title's banner.bin exists and is exactly 0xF0A0 bytes. */ int rmemcardTestBannerOk(void) {
     char fileInfo[0x8C];
     unsigned int fileLength;
     int openResult;
@@ -419,7 +419,7 @@ extern char lbl_8034DEC4[];
 extern unsigned char lbl_8055D255;
 extern int NANDRead(void *, void *, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern int fn_802E8A18(void);
+extern int rmemcardTestBannerOk(void);
 extern int rmemcardFileExists(const char *);
 extern int rmemcardRecover(void);
 extern void rmemcardCorruptReset(void);
@@ -463,7 +463,7 @@ u32 fn_802E8D84(void) { return 1; }
 #define rmemcard_log_strings    rmemcardLogStrings
 #define rmemcard_yield          rmemcardYield
 #define rmemcard_wait_async     rmemcardWaitAsync
-#define rmemcard_test_banner_ok fn_802E8A18
+#define rmemcard_test_banner_ok rmemcardTestBannerOk
 #define rmemcard_file_exists    rmemcardFileExists
 #define rmemcard_recover_space  recoverNandSpace
 #define rmemcard_async_state    lbl_80507288
