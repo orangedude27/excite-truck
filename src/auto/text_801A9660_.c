@@ -1093,7 +1093,7 @@ extern void fn_8017C7C8(void *, float *, float *);
 extern float lbl_805624AC, lbl_805624DC, lbl_805624E0, lbl_805624E4;
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" void fn_801ABC28(void *arg0) {
+extern "C" void updateObstacle(void *arg0) {
     extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
     extern void fn_801796CC(int, void *, int);
     struct Work {
@@ -1708,13 +1708,13 @@ void updateFencePost(void *self) {
        scale the vector at +0x124 by lbl_805624CC and clear +0x118, add a cross
        product of +0x48 and +0x1F8 (scaled by lbl_8056250C) into +0x124 when
        +0x4C is below lbl_80562508, and copy the position at +0x210 to +0x60. */
-    extern void fn_801ABC28(void *);
+    extern void updateObstacle(void *);
     extern float lbl_8056247C, lbl_805624CC, lbl_80562508, lbl_8056250C;
     float scaledX, scaledY, scaledZ;
     float scale, zero, velX;
     float posZ, posY, posX;
     char *p = self;
-    fn_801ABC28(self);
+    updateObstacle(self);
     if (*(unsigned char *)(p + 0x220)) {
         Vec cross;
         velX = *(float *)(p + 0x124);
