@@ -1345,20 +1345,22 @@ extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
 }
 
 extern "C" void fn_8002B1D8(void);
-extern "C" void updateArtWidget(void *arg0) {
-    struct Object {
+/* Per-frame update of a dynamic text-label widget: refresh the watched fields,
+ * then -- for picture kinds 3/6/8/9 only -- reload the ArtSet at +0x248 when the
+ * source string at +0x258 differs from the cached copy at +0x25C. */
+extern "C" void updateArtWidget(void *widget) {
+    struct ArtWidget {
         u8 pad[0x244];
-        s32 state;
-        s32 old;
-        u8 pad24C[12];
-        char *source;
-        char text[0x20];
+        s32 kind;         /* 0x244 draw kind: 3/6/8/9 show a picture */
+        s32 artSet;       /* 0x248 loaded ArtSet handle, or 0 */
+        u8 pad24C[12];    /* 0x24C watched value, 0x250 idle value, 0x254 style */
+        char *source;     /* 0x258 resource name of the picture */
+        char text[0x20];  /* 0x25C 32-byte cache of the source name */
     };
-    Object *object = (Object *)arg0;
+    ArtWidget *w = (ArtWidget *)widget;
 
-    /* Refresh watched fields, then update cached source text/handle for active states. */
-    updateWidgetBindings(arg0);
-    switch (object->state) {
+    updateWidgetBindings(widget);
+    switch (w->kind) {
     case 3:
     case 6:
     case 8:
@@ -1369,16 +1371,16 @@ extern "C" void updateArtWidget(void *arg0) {
     }
 
     if (((s32 (*)(char *, char *, s32))fn_8002B1D8)(
-            object->text, object->source, 0x1F) == 0)
+            w->text, w->source, 0x1F) == 0)
         return;
-    if (object->old != 0)
-        releaseArtSet((void *)object->old);
-    object->old = ArtSetGet((s32)object->source);
+    if (w->artSet != 0)
+        releaseArtSet((void *)w->artSet);
+    w->artSet = ArtSetGet((s32)w->source);
     {
         u8 c;
-        char *source = object->source;
+        char *source = w->source;
         s32 count = 0x20;
-        char *destination = object->text;
+        char *destination = w->text;
         goto copy_loop;
     count_loop:
         count--;
