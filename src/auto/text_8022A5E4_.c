@@ -877,7 +877,7 @@ void drawTextIntArgs(int context, int x, int y, int w, int h, int param5, int te
 extern void screenToCentered(float *, float *, int, int);
 #pragma push
 #pragma processor 750
-void fn_8022BB60(float *arg0, float *arg1, float farg0, float farg1) {
+void screenToCenteredFloat(float *arg0, float *arg1, float farg0, float farg1) {
     /* Converts integer screen coordinates to centered floats, then restores the fractional offsets. */
     screenToCentered(arg0, arg1, (int)farg0, (int)farg1);
     *arg0 += farg0 - (float)(int)farg0;
@@ -1038,10 +1038,10 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         }
     }
     if (base->pic68 != 0) {
-        ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp28, &sp24, f0v, f28v);
+        ((void (*)(float *, float *, float, float))screenToCenteredFloat)(&sp28, &sp24, f0v, f28v);
         gxDrawPictureAt(base->pic68, arg2u % (unsigned int)gxGetImageFrameCount(base->pic68), sp28, sp24, 0.0f);
     } else if (base->pic6C != 0) {
-        ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp20, &sp1C, f0v, f28v);
+        ((void (*)(float *, float *, float, float))screenToCenteredFloat)(&sp20, &sp1C, f0v, f28v);
         i30 = arg2u % (unsigned int)fn_80235FD8(base->pic6C);
         fl = base->flags;
         if (fl & 0x10) {
@@ -1082,7 +1082,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             drawPictureScaled(base->pic70, i18, -1, sp20 + base->unk5C, sp1C + base->unk60, 0.0f, getPictureWidth(base->pic70, base->unk58), f29v);
         }
     } else if (i26 != 0) {
-        ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp18, &sp14, f0v, f28v);
+        ((void (*)(float *, float *, float, float))screenToCenteredFloat)(&sp18, &sp14, f0v, f28v);
         fl = base->flags;
         if (fl & 0x10) {
             sp14 += farg4 / 2.0f;
@@ -1129,7 +1129,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                 v3 = base->offsetY0;
             }
             ty = f28v + (float)v3;
-            ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp10, &spC, tx, ty);
+            ((void (*)(float *, float *, float, float))screenToCenteredFloat)(&sp10, &spC, tx, ty);
             fl = base->flags;
             i22 = 0;
             color = base->color[arg2u];
