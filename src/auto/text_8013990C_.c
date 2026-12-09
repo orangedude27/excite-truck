@@ -212,7 +212,7 @@ unsigned long long fn_80139C5C(const void *arg0) {
     }
 }
 #pragma scheduling on
-void *getQuietValueFile(void); /* opens a table from a path in r3; the prototype stays arg-less because fn_80139D4C calls it with no argument, so openZoneResourceTable casts at the call */
+void *getQuietValueFile(void); /* opens a table from a path in r3; the prototype stays arg-less because buildBoundSetList calls it with no argument, so openZoneResourceTable casts at the call */
 void *operatorNew(int, const char *);
 void *readNumberedIntPairs();
 extern const char lbl_8032C0C8[];
@@ -221,7 +221,7 @@ extern const char lbl_8032C0C8[];
 #pragma cplusplus on
 // Build the list of bound sets by draining the opened resource table: each entry
 // becomes an item in a 0x90-byte collection that starts with room for 32 items.
-extern "C" void *fn_80139D4C(void) {
+extern "C" void *buildBoundSetList(void) {
     class Source {
     public:
         virtual void f0();

@@ -1358,7 +1358,7 @@ extern "C" void fn_801B1FEC(void *deitySlot, s32 nodeIndex, s32 value, s32 *resu
 }
 #pragma cplusplus off
 
-extern s32 fn_80139D4C(const char *);
+extern s32 buildBoundSetList(const char *);
 extern void fn_80204A1C(const char *, u8 *);
 extern s32 *fn_801769D8(u8);
 extern s32 operatorNewArray(s32, void *);
@@ -1396,8 +1396,8 @@ extern void *fn_8013C9F4(s32);
     s32 slotCount;
     s32 pool;
     void *manager;
-    s_resourceContainer = fn_80139D4C(resourceBase + 0xF8);
-    lbl_8055E670 = fn_80139D4C(resourceBase + 0x10C);
+    s_resourceContainer = buildBoundSetList(resourceBase + 0xF8);
+    lbl_8055E670 = buildBoundSetList(resourceBase + 0x10C);
     fn_80204A1C(resourceBase + 0x120, &lbl_8055E692);
     flags = *(u32 *)((u8 *)config + 4);
     mode = (flags >> 8) & 1;

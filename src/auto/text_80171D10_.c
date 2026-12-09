@@ -806,7 +806,7 @@ extern void fn_801CB648(int, int, float);
 void *createCrushMaster(void) {
     extern void *operatorNew(unsigned int, void *);
     extern void fn_8001DAE0(void *, float);
-    extern int fn_80139D4C(void *);
+    extern int buildBoundSetList(void *);
     extern int createSoundObject(void *, int);
     extern int RegisterTextureByName(void *, int);
     extern void Abend_Log(void *, ...);
@@ -860,7 +860,7 @@ void *createCrushMaster(void) {
         {
             void *zoneSetName = strings + 0x38;
             bytes[0x289] = (unsigned char)zero;
-            lbl_8055E3A4 = fn_80139D4C(zoneSetName);
+            lbl_8055E3A4 = buildBoundSetList(zoneSetName);
             *(int *)&lbl_8055E3A8 = RegisterTextureByName(strings + 0x48, 0);
             *(int *)(bytes + 0x198) = RegisterTextureByName(strings + 0x58, 0);
             if (lbl_8055E3A4 != 0)
