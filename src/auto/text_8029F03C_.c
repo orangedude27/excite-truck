@@ -44,7 +44,7 @@ extern void releaseValueFile(void *);
 extern void registerNamedObject(void *);
 extern char lbl_8034989C[];
 __declspec(section ".sdata") extern char lbl_8055CB60[];
-extern unsigned char lbl_804B5070[];
+extern unsigned char gTrackEffectTable[];
 extern int lbl_8055F81C;
 extern unsigned char lbl_804B6E70[];
 extern int fn_800241DC(int *, void *, int, int, void *);
@@ -500,7 +500,7 @@ extern "C" void fn_8029F658(void *arg0) {
     int lo;
 
     table = lbl_80349810;
-    record = lbl_804B5070 + lbl_8055F81C * 0x78;
+    record = gTrackEffectTable + lbl_8055F81C * 0x78;
     obj = (Obj *)arg0;
     defaultVec.x = 0.0f;
     defaultVec.y = 0.0f;
@@ -739,14 +739,14 @@ void fn_8029FE00(void) {
     int (*compare)(const void *, const void *);
     count = lbl_8055F81C;
     compare = (int (*)(const void *, const void *))fn_8029FDF0;
-    qsort(lbl_804B5070, count, 0x78, compare);
+    qsort(gTrackEffectTable, count, 0x78, compare);
 }
 
 #pragma push
 #pragma dont_inline on
-/* Look up a record in the lbl_804B5070 table (element size 0x78, count lbl_8055F81C) using fn_8029FDF0 as comparator. Returns 0 for non-positive keys. */
+/* Look up a record in the gTrackEffectTable table (element size 0x78, count lbl_8055F81C) using fn_8029FDF0 as comparator. Returns 0 for non-positive keys. */
 int findTrackEffectRecord(int arg0) {
-#define table lbl_804B5070
+#define table gTrackEffectTable
 #define count lbl_8055F81C
 #define compare fn_8029FDF0
     int key = arg0;
@@ -809,9 +809,9 @@ extern "C" void fn_8029FEF8(void) {
 #pragma cplusplus off
 #pragma pop
 void fn_8029FFBC(void) {
-    /* For each active entry in the lbl_804B5070 table, destroy the objects at
+    /* For each active entry in the gTrackEffectTable table, destroy the objects at
      * offsets 0x64 and 0x70 if present (0x78-byte entries). */
-    unsigned char *current = lbl_804B5070;
+    unsigned char *current = gTrackEffectTable;
     int i = 0;
     int temp;
     goto check;
@@ -830,7 +830,7 @@ check:
 extern "C" void fn_802A002C(void) {
     /* Update each active track-effect entry by invoking virtual method 1 on the
      * object stored at offset 0x70 in the 0x78-byte entry table. */
-#define trackEffectTable lbl_804B5070
+#define trackEffectTable gTrackEffectTable
 #define trackEffectCount lbl_8055F81C
     struct TrackEffectObject {
         virtual void m0();

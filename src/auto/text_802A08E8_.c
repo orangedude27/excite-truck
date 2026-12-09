@@ -25,7 +25,7 @@ void *fn_802A08E8(void *object, s32 shouldDelete) {
 }
 
 // No-op callback registered by fn_802A086C via fn_8002F53C for the global at
-// lbl_804B5070 (size 0x78, alignment 0x40); the object needs no cleanup, so it
+// gTrackEffectTable (size 0x78, alignment 0x40); the object needs no cleanup, so it
 // just returns.
 void fn_802A0940(void) {
 }
