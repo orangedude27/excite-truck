@@ -2328,7 +2328,7 @@ extern "C" f32 fn_8019DF88(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *ar
 }
 #pragma pop
 
-extern "C" s32 fn_8019E1F4(f32* minT, f32* maxT, f32 origin, f32 dir, f32 extent) {
+extern "C" s32 clipIntervalToSlab(f32* minT, f32* maxT, f32 origin, f32 dir, f32 extent) {
     /* Clip a ray parameter interval against one axis-aligned slab; updates [*minT, *maxT] and returns nonzero if it remains valid. */
     if ((f32)__fabs(dir) <= s_floatEpsilon) {
         if (origin < -extent) goto ret0;
@@ -2417,7 +2417,7 @@ extern "C" s32 fn_8019E2D0(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0, f32
   }
   maximum = (0, lbl_80562368);
   minimum = lbl_80562364;
-  if (((fn_8019E1F4(&minimum, &maximum, origin.x, direction.x, f0) && fn_8019E1F4(&minimum, &maximum, origin.y, direction.y, f1)) && fn_8019E1F4(&minimum, &maximum, origin.z, direction.z, f2)) && (minimum < (*((f32 *) arg2))))
+  if (((clipIntervalToSlab(&minimum, &maximum, origin.x, direction.x, f0) && clipIntervalToSlab(&minimum, &maximum, origin.y, direction.y, f1)) && clipIntervalToSlab(&minimum, &maximum, origin.z, direction.z, f2)) && (minimum < (*((f32 *) arg2))))
   {
     *((f32 *) arg2) = minimum;
     return 1;
