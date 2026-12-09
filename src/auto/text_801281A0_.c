@@ -156,7 +156,7 @@ s32 fn_80128314(s32 ringIndex) {
 }
 
 extern char lbl_8032A034[];
-s32 fn_80127964(void);
+s32 heapNoopHook(void);
 void *fn_801288AC(void *, s32, char *, s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -190,7 +190,7 @@ void *fn_801288AC(void *, s32, char *, s32);
     void *padBlock;
     s32 ringPos;
 
-    fn_80127964();
+    heapNoopHook();
     if (heapDisabled == 0 && (u8)heapVerbose != 0) {
         ((s32 (*)(const char *, ...))Abend_Panic)(memAllocDisabledMsg, label);
     }
@@ -295,7 +295,7 @@ void MemFreeRing(s32 ptr, s32 arg1) {
 
     /* Free a ring-buffer allocation from the primary or secondary heap, if enabled. */
     if (((s32)lbl_8055DF80 == 0) || (ptr != 0)) {
-        fn_80127964();
+        heapNoopHook();
         if (((s32)lbl_8055DF80 == 0) && ((u8)lbl_8055DF88 != 0))
             ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8032A0A0);
 

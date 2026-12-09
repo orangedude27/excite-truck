@@ -235,7 +235,7 @@ s32 fn_8012795C(void) {
 /* No-op entry hook run at the top of the debug-heap allocator (MemAllocRing) and
  * deallocator (MemFreeRing): a lock/profiling hook that does nothing in this
  * build. */
-void fn_80127964(void) {
+void heapNoopHook(void) {
 
 }
 
