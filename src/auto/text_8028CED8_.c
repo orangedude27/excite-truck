@@ -158,38 +158,38 @@ int prepareSkidSystemData(void) {
        its object, fetch the "skid" sub-object through virtual get(), build a
        0x1C-byte handler with fn_8028D084 and record its index, or store -1 when
        the terrain has no skid data.  Returns nonzero if any handler was built. */
-    struct Obj {
+    struct TerrainObject {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
         virtual void v20();
-        virtual void *get(void *);
+        virtual void *get(void *);   /* +0x54: named sub-object lookup */
     };
-    register int *slot;
+    register int *terrainSlot;
     int terrainIndex;
-    register int invalid;
+    register int noSkid;
     char terrainName[0x20];
     void *obj;
-    slot = (int *)sSkidTerrainSlots;
+    terrainSlot = (int *)sSkidTerrainSlots;
     sSkidHandlerCount = 0;
     terrainIndex = 0;
-    invalid = -1;
+    noSkid = -1;
     for (; terrainIndex < 8; terrainIndex++) {
-        boundedSprintf(terrainName, 0x20, lbl_80348CA0, terrainIndex);
+        boundedSprintf(terrainName, 0x20, lbl_80348CA0 /* "terrain_%d" */, terrainIndex);
         obj = fn_802AE414(terrainName);
         if (obj != 0) {
-            obj = ((Obj *)obj)->get(&lbl_8055C8D0);
+            obj = ((TerrainObject *)obj)->get(&lbl_8055C8D0 /* "skid" */);
         }
         if (obj != 0) {
             fn_8028D084((char *)&sSkidHandlers + sSkidHandlerCount * 0x1C, obj);
-            *slot = sSkidHandlerCount;
+            *terrainSlot = sSkidHandlerCount;
             sSkidHandlerCount++;
         } else {
-            *slot = invalid;
+            *terrainSlot = noSkid;
         }
-        slot++;
+        terrainSlot++;
     }
     return sSkidHandlerCount > 0;
 }
