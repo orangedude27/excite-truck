@@ -179,6 +179,9 @@ extern void readPhobConfig(void *, void *);
 extern int lbl_80562AB0;
 extern int lbl_80562AB4;
 extern char lbl_803383BC[];
+#define sTrkSobjValId  lbl_80562AB0 /* value-file id of "trk_sobj.val" (track objects) */
+#define sRaceSobjValId lbl_80562AB4 /* value-file id of "race.res/sobj.val" (race objects) */
+#define STR_PHOB_CONFIG_NOT_FOUND lbl_803383BC /* "mut_phob: could not find config '%s'" */
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
