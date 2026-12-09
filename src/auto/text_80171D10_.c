@@ -1720,7 +1720,7 @@ typedef struct {
 /* Aim the camera at key `index` of a camera-key list: place it on that key's ground point
    and point it back at the world origin (the key negated and normalized), then set the
    frame up as a fixed key camera.  Returns 0 if the list holds no such key. */
-int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
+/* Aim the camera at key `index` of a camera-key list; returns 0 if the index is out of range. */ int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
     extern double mslSqrt(float);
     extern void setupGroundCameraFrame(void *, void *, float *);
     /* fltNegOne = -1.0f, fltMinDist = 0.01f (shortest vector), fltOne = 1.0f */
