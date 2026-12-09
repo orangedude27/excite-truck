@@ -47,7 +47,7 @@ extern void fn_80128668(void*);
 extern char lbl_8055F981;
 extern int lbl_8055F97C;
 extern const float gridCellSize;
-extern float lbl_80564B6C;
+extern float f32Half;
 extern float playAreaHalfExtent;
 extern float lbl_80564BB0;
 extern float fn_801EA0E8(float, float);
@@ -68,7 +68,7 @@ extern float lbl_80564B58;
 extern float lbl_80564B5C;
 extern float lbl_80564B60;
 extern float lbl_80564B64;
-extern float lbl_80564B6C;
+extern float f32Half;
 extern double lbl_80564B70;
     extern unsigned char fn_8012C33C(void *);
     struct ETConfigPaths;
@@ -277,7 +277,7 @@ void fn_802AE7C0(void) {
  * config (lbl_8055CD78, -1 when there is none) and the "crystal_mode" flag
  * (lbl_8055F981).  Last it lays out lbl_804BE090[1..7]: the running sum of the
  * eight tile footings below, i.e. where each level starts in the tile list.
- * The lbl_80564B40..lbl_80564B6C globals are the .sdata2 copies of the
+ * The lbl_80564B40..f32Half globals are the .sdata2 copies of the
  * literals 10, 2, 4, 8, 16, 32, 3, 64, 128, 256, sqrt(2) and 0.5;
  * gridCellSize is 2.0f, the world units per grid cell. */
 /* Default start-up of the world-grid/water subsystems when the FRAG resource is missing: record whether swlmap.tex is present, build/allocate the grid pyramid, start each subsystem, read the water_layer and crystal_mode config values, lay out the seven level start offsets, then finish initialization. */ extern "C" void initWorldGridWaterFallback(void) {
@@ -323,7 +323,7 @@ void fn_802AE7C0(void) {
         float *next = &footing[1];
         for (i = 0; i < 7; i++) {
             float size = *next;
-            float diagonal = (lbl_80564B68 * (lbl_80564B6C * gridCellSize)) * (float)((tile << 1) + tile);
+            float diagonal = (lbl_80564B68 * (f32Half * gridCellSize)) * (float)((tile << 1) + tile);
             *slot = start;
             start += (diagonal > size) ? diagonal : size;
             tile *= 2;
@@ -713,18 +713,18 @@ void fn_802AEB3C(volatile u8 *arg0) {
     lbl_8055F98C = fn_80203FF0() + var_f17;
     temp_f18 = fn_802C8FEC();
     temp_f1 = fn_802C973C();
-    temp_f2 = (f32) atan((f32) fn_8002EF30(temp_f1 * lbl_80564B6C) / temp_f18);
+    temp_f2 = (f32) atan((f32) fn_8002EF30(temp_f1 * f32Half) / temp_f18);
     temp_f18_2 = lbl_80564B44 * temp_f2;
-    temp_f3 = (f32) fn_8002EF30(temp_f1 * lbl_80564B6C);
+    temp_f3 = (f32) fn_8002EF30(temp_f1 * f32Half);
     temp_r3 = workspace + 0x7C8;
     *(f32 *)((u8 *)(temp_r3) + (0x30)) = temp_f3;
     temp_r3_2 = workspace + 0x7C8;
-    temp_f2_2 = lbl_80564B80 / (f32) sin(lbl_80564B7C - (temp_f1 * lbl_80564B6C));
+    temp_f2_2 = lbl_80564B80 / (f32) sin(lbl_80564B7C - (temp_f1 * f32Half));
     *(f32 *)((u8 *)(temp_r3_2) + (0x34)) = temp_f2_2;
-    temp_f3_2 = (f32) fn_8002EF30(temp_f18_2 * lbl_80564B6C);
+    temp_f3_2 = (f32) fn_8002EF30(temp_f18_2 * f32Half);
     temp_r3_3 = workspace + 0x7C8;
     *(f32 *)((u8 *)(temp_r3_3) + (0x38)) = temp_f3_2;
-    temp_f1_2 = (f32) sin(lbl_80564B7C - (temp_f18_2 * lbl_80564B6C));
+    temp_f1_2 = (f32) sin(lbl_80564B7C - (temp_f18_2 * f32Half));
     temp_r7_2 = workspace + 0x7C8;
     *(f32 *)((u8 *)(temp_r7_2) + (0x3C)) = (f32) (lbl_80564B80 / temp_f1_2);
     DrawList_getViewParams(&sp1C, workspace + 0x7C8 + 0x40, workspace + 0x7C8 + 0x44, &sp1C, temp_r7_2, temp_f1_2);
@@ -747,7 +747,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     *(s16 *)((u8 *)(temp_r6_3) + (0xA)) = 0;
     temp_f20 = lbl_80564B98;
     *(f32 *)((u8 *)(temp_r6_3) + (0xC)) = temp_f22;
-    temp_f28 = lbl_80564B6C;
+    temp_f28 = f32Half;
     *(s32 *)((u8 *)(temp_r6_3) + (0x10)) = temp_r14_2;
     temp_f29 = lbl_80564B68;
     *(s32 *)((u8 *)(temp_r6_3) + (0x14)) = (s32) (temp_r14_2 + 0x802);
@@ -1444,7 +1444,7 @@ void fn_802B0288(void *matSet) {
 
 extern int isWaveTableWorkspaceReady(void);
 extern void *findGridCell();
-extern float lbl_80564B6C;
+extern float f32Half;
 extern float playAreaHalfExtent;
 #pragma dont_inline on
 extern int __cntlzw(unsigned int);
@@ -1469,7 +1469,7 @@ extern int __cntlzw(unsigned int);
         playAreaBound = playAreaHalfExtent;
         coord = gridCellSize;
         playAreaBound *= coord;
-        negPlayAreaBound = lbl_80564B6C;
+        negPlayAreaBound = f32Half;
         playAreaBound *= negPlayAreaBound;
         negPlayAreaBound = -playAreaBound;
         coord = *(f32 *)position;
@@ -1520,7 +1520,7 @@ extern s32 fn_802B1C50(s32, s32, s32);
         playAreaBound = playAreaHalfExtent;
         coord = gridCellSize;
         playAreaBound *= coord;
-        negPlayAreaBound = lbl_80564B6C;
+        negPlayAreaBound = f32Half;
         playAreaBound *= negPlayAreaBound;
         negPlayAreaBound = -playAreaBound;
         coord = *(f32 *)position;
@@ -1565,7 +1565,7 @@ s32 fn_802B04D4(void *arg0) {
         temp_f2 = playAreaHalfExtent;
         temp_f0 = gridCellSize;
         temp_f2 *= temp_f0;
-        temp_f1 = lbl_80564B6C;
+        temp_f1 = f32Half;
         temp_f2 *= temp_f1;
         temp_f1 = -temp_f2;
         temp_f0 = *(f32 *)arg0;
