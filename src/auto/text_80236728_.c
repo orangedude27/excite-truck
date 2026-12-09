@@ -1020,7 +1020,7 @@ float fn_80238084(void *arg0) {
     return ((AnimMgr *)arg0)->duration;
 }
 
-extern float lbl_805636E8;
+extern float s_minKeyDelta;
 extern void *uiContextNewFromTransform(float *, float);
 extern void *pushIdentityUIContext(void);
 extern void uiContextRelease(void *);
@@ -1049,7 +1049,7 @@ void applyUiAnimeTracks(void *arg0, float value) {
     value = value > s_zeroTime ? value : s_zeroTime;
     time = anim->duration * value;
     ap=a; bp=b; cp=c;
-    zero=s_zeroTime; one=s_one; epsilon=lbl_805636E8;
+    zero=s_zeroTime; one=s_one; epsilon=s_minKeyDelta;
     i=0; offset=0;
     for(;i<anim->count;i++) {
         int index, j, keyoffset, n;
