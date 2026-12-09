@@ -517,7 +517,10 @@ struct Sound3D {
     int auxFlags;                /* at 0x14 -> VoiceSnd slot +0x50, flag 0x4F */
     unsigned char audible;       /* at 0x18 fn_802067C8: playing, and audible this pass */
     unsigned char playing;       /* at 0x19 Sound3D_update keeps it up while the sound runs */
-    char pad1A[0x28 - 0x1A];
+    char pad1A[2];
+    float field1C;               /* at 0x1C 1.0f at construction (initSoundBase) */
+    float field20;               /* at 0x20 0.0f at construction */
+    float cachedValue;           /* at 0x24 the sound's initial parameter value, cached by the constructors */
     float unused2c;              /* at 0x28 -> VoiceSnd::setUnused2c */
     float unused30;              /* at 0x2C -> VoiceSnd::setUnused30 */
     float unused34;              /* at 0x30 -> VoiceSnd::setUnused34 */
