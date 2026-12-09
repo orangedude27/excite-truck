@@ -1703,7 +1703,7 @@ void fn_801AC544(void *arg0)
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_801ACA48(void *self) {
+void updateFencePost(void *self) {
     /* Run the base object update, then when the active flag at +0x220 is set:
        scale the vector at +0x124 by lbl_805624CC and clear +0x118, add a cross
        product of +0x48 and +0x1F8 (scaled by lbl_8056250C) into +0x124 when
