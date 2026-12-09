@@ -93,7 +93,7 @@ typedef struct EfTableCache {
     int count; /* at 0x600 */
 } EfTableCache;
 
-/* fn_8028F040's "the two lists share no texture", which fn_8028F114 also takes
+/* fn_8028F040's "the two lists share no texture", which groupEmittersByTexture also takes
  * as "no group to pin to the front / back of this run". */
 #define EF_NO_TEXTURE (-2)
 
@@ -116,7 +116,7 @@ extern void fn_8028EE28(void *);
 extern void fn_8028ED80(void *);
 extern void fn_8028F2EC();
 extern int fn_8028F0C0(int *, int, int);
-extern void fn_8028F114(int *, int, int);
+extern void groupEmittersByTexture(int *, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int lbl_8055F740;
 extern unsigned char lbl_8055F744;
@@ -804,7 +804,7 @@ int fn_8028F0C0(int *lists, int index, int excludeTexId) {
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_8028F114(int *arg0, int arg1, int arg2)
+extern "C" void groupEmittersByTexture(int *arg0, int arg1, int arg2)
 {
     int n1 = 0;
     int n3 = 0;
@@ -932,7 +932,7 @@ void fn_8028F2EC(int *arg0)
   do
   {
     result = fn_8028F0C0(records[0], i, last);
-    fn_8028F114(block, last, result);
+    groupEmittersByTexture(block, last, result);
     size = block[64];
     memcpy(((char *) arg0) + (index * 4), block, size * 4);
     i++;
