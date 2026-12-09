@@ -167,7 +167,7 @@ extern void __DVDHandleCoverRegister(void);
 extern void fn_8003BB58(void (*callback)(void));
 extern void fn_8003B380(s32);
 extern void fn_8003B38C(void *);
-  extern void fn_80035B88(u32);
+  extern void __DVDHandleFatalCommandResult(u32);
   extern void __DVDHandleDriveError(s32);
   extern void DVDLowRawReadAsync(s32, s32, void *);
   
@@ -1354,7 +1354,7 @@ void onBootDataReadComplete(u32 result) {
 #pragma dont_inline off
 extern void __DVDPrintFatalMessage(void);
 extern s32 lbl_8055D858;
-void fn_80035B88(u32 dvdStatus) {
+void __DVDHandleFatalCommandResult(u32 dvdStatus) {
     u32 *currentBlock;
     void (*completionCb)(s32, void *);
 
@@ -1388,9 +1388,9 @@ void fn_80035B88(u32 dvdStatus) {
 }
 
 /* After a DVD error code is stored, re-arm the drive with a low-level command,
- * using the fatal-command handler fn_80035B88 as its completion callback. */
+ * using the fatal-command handler __DVDHandleFatalCommandResult as its completion callback. */
 void fn_80035C64(void) {
-    DVDLowRawReadAsync(0, 0, fn_80035B88);
+    DVDLowRawReadAsync(0, 0, __DVDHandleFatalCommandResult);
 }
 
 extern s32 lbl_8055D890;
@@ -1403,7 +1403,7 @@ extern void __DVDHandleCoverRegister(void);
 extern void fn_8003BB58(void (*callback)(void));
 extern void fn_8003B380(s32);
 extern void fn_8003B38C(void *);
-extern void fn_80035B88(u32);
+extern void __DVDHandleFatalCommandResult(u32);
   extern s32 lbl_8055D8AC;
 extern s32 lbl_8055D85C;
 #define NoResetRetry lbl_8055D8AC /* set for commands retried without a drive reset */
@@ -1412,7 +1412,7 @@ extern s32 lbl_8055D85C;
  * handler, then clear the retry and target drive-state flags. */
 void fn_80035C78(void) {
     fn_8003B380(0);
-    fn_8003B38C(fn_80035B88);
+    fn_8003B38C(__DVDHandleFatalCommandResult);
     NoResetRetry = 0;
     StateToChange = 0;
 }
