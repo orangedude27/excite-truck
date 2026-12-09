@@ -130,7 +130,7 @@ extern void* operatorNew(int, const char*);
 extern void optionsRecordCallback(long, long);
 extern void identClearedCallback(int, int);
 extern void MemcardRegisterChunk(int, int, int, int, void (*)(void));
-extern void fn_8000DBC8(void (*)(int, int));
+extern void registerIdentCallback(void (*)(int, int));
 extern void *memmove(void *, const void *, unsigned int);
 #pragma scheduling invalid_target
 void fn_80133024(void) {
@@ -152,7 +152,7 @@ void fn_80133024(void) {
     if (readOptionsFile(lbl_80559B58, 0, 0x12) == 0)
         Abend_Panic(lbl_8032B88C, lbl_80559B58);
     MemcardRegisterChunk(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
-    fn_8000DBC8(identClearedCallback);
+    registerIdentCallback(identClearedCallback);
 }
 #pragma scheduling on
 /* Load default options for a section, or report failure with the section name. */

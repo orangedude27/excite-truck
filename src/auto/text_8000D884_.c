@@ -208,7 +208,7 @@ extern void Abend_Log();
 #pragma push
 #pragma scheduling invalid_target
 /* Registers an identity callback if not already present; warns on duplicates. */
-void fn_8000DBC8(int callback) {
+void registerIdentCallback(int callback) {
     int count;
     unsigned int *entry;
 

@@ -10,7 +10,7 @@ extern void *lbl_8055B4D8;
 extern int lbl_8055B4DC;
 extern char lbl_8055B4E8;
 extern void *operatorNew(int, void *);
-extern void fn_8000DBC8(void *);
+extern void registerIdentCallback(void *);
 extern int ConfigGetSCSoundMode(void); /* config.c: the cached SCSoundMode */
 extern void fn_8020A72C(void);
 extern int fn_8013365C(int, int);
@@ -209,7 +209,7 @@ void initSoundMixer(int initBackends) {
     setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, DEFAULT_EFFECTS_VOLUME);
     ReloadMixerSettings();
     gMixerReloadSlot = fn_8013365C((int)&MIXER_CALLBACK_NAME, (int)ReloadMixerSettings);
-    fn_8000DBC8((void *)fn_80208AC8);
+    registerIdentCallback((void *)fn_80208AC8);
 }
 #pragma pop
 /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ int fn_80208CFC(int object, int deleteFlag) {

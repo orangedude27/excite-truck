@@ -77,7 +77,7 @@ s32 fn_8001FA20();
 s32 fn_8001FA8C();
 
 extern void MemcardRegisterChunk(int, int, void *, int, void (*)(long));
-extern void fn_8000DBC8(void (*)(long, long));
+extern void registerIdentCallback(void (*)(long, long));
 void fn_8001F528(void);
 void fn_8001EFF0(void);
 extern char lbl_802FDE68[];
@@ -402,7 +402,7 @@ void fn_8001F4C4(s32 profileIndex, s32 event) {
 void fn_8001F528(void) {
 #define ACHV_BLOCK_ID 0x41434856
     MemcardRegisterChunk(ACHV_BLOCK_ID, 3, lbl_80358698, 0x2080, fn_8001F490);
-    fn_8000DBC8(fn_8001F4C4);
+    registerIdentCallback(fn_8001F4C4);
     fn_8001F578();
 #undef ACHV_BLOCK_ID
 }

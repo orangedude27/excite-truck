@@ -138,7 +138,7 @@ extern f32 lbl_80563290;
 s32 operatorNewArray(s32, void*);
 s32 setFloatOption(s32, void*, f32);
 s32 fn_8013365C(void*, void*);
-s32 fn_8000DBC8(void*);
+s32 registerIdentCallback(void*);
 extern void fn_8020A03C(s32, s32);
 extern void LoadFloatOption(int, void *, f32 *);
 #pragma dont_inline on
@@ -258,7 +258,7 @@ void initMusicSystem(void) {
     setFloatOption(4, (void *)VOLUME_KEY, defaultVolume);
     volumeCallback = (void *)fn_80209FFC;
     MUSIC_CB_HANDLE = fn_8013365C((void *)&MUSIC_CB_NAME, volumeCallback);
-    fn_8000DBC8((void *)fn_8020A03C);
+    registerIdentCallback((void *)fn_8020A03C);
 #undef MUSIC_CB_HANDLE
 #undef MUSIC_CB_NAME
 #undef VOLUME_KEY

@@ -10,7 +10,7 @@ extern u8 lbl_8055D5D8;
 extern void Abend_Log(const char *, ...);
 extern void *operatorNew(s32, const char *);
 extern void MemcardRegisterChunk(u32, s32, void *, u32, void (*)(s32));
-extern void fn_8000DBC8(void *);
+extern void registerIdentCallback(void *);
 extern s32 getValueFile(const char *);
 extern void memset(void *, s32, u32);
 extern void statSectionCallback(s32);
@@ -916,7 +916,7 @@ void initStatSaveSystem(void) {
     }
     lbl_8055D5D0 = descriptor;
     MemcardRegisterChunk(0x53746174, 7, STAT_BUFFER, STAT_BUFFER_SIZE, statSectionCallback);
-    fn_8000DBC8(fn_8001D728);
+    registerIdentCallback(fn_8001D728);
     lbl_8055D5D4 = (void *)getValueFile(strings + 0x390);
     STAT_FIRST_LOAD = 1;
 }
@@ -1460,7 +1460,7 @@ extern void Abend_Log(const char *, ...);
 extern const char lbl_802FDB04[];
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Stats_onIdentityEvent: identity callback (registered via fn_8000DBC8) that zeroes a player slot's statistics buffer and record count when event 0 (cleared) arrives. */
+/* Stats_onIdentityEvent: identity callback (registered via registerIdentCallback) that zeroes a player slot's statistics buffer and record count when event 0 (cleared) arrives. */
 void fn_8001D728(s32 slot, s32 event) {
 #define Debug_printf Abend_Log
 #define sStatsIdentityClearedFmt lbl_802FDB04
