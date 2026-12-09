@@ -84,7 +84,7 @@ public:
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern f32 lbl_805622DC;
 extern f32 lbl_805622E8;
-extern f32 lbl_805622E0;
+extern f32 s_floatOne;
 extern f32 s_floatZero;
 extern f32 lbl_8056231C, lbl_80562320, lbl_80562324, lbl_80562328, lbl_80562330, lbl_805622D4, lbl_8056232C, lbl_805622D8;
 extern s32 trackMesh;
@@ -432,7 +432,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
       return 0;
     }
     {
-      f32 invsum = lbl_805622E0 / var_f31;
+      f32 invsum = s_floatOne / var_f31;
       f32 *p = (f32 *) sp68;
       s32 i = var_r31;
       u32 r;
@@ -584,7 +584,7 @@ extern "C" void fn_80199870(void* car, u32 key = 0) {
 }
 #pragma dont_inline reset
 
-extern f32 s_floatZero, lbl_805622D4, lbl_805622DC, lbl_805622E0, lbl_805622E8, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
+extern f32 s_floatZero, lbl_805622D4, lbl_805622DC, s_floatOne, lbl_805622E8, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
 extern f32 fn_8018AE7C(void*);
 extern void **fn_801B83A0();
 extern void cutTreeOnHit(void**, s32);
@@ -886,7 +886,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
     sp[51] = sp[36] + sp[33];
     if (temp_r29 != NULL)
     {
-      var_f30 = lbl_805622E0 / (*((f32 *) (((u8 *) temp_r29) + 0xD4)));
+      var_f30 = s_floatOne / (*((f32 *) (((u8 *) temp_r29) + 0xD4)));
     }
     else
     {
@@ -894,7 +894,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
     }
     if (temp_r28 != NULL)
     {
-      var_f29 = lbl_805622E0 / (*((f32 *) (((u8 *) temp_r28) + 0xD4)));
+      var_f29 = s_floatOne / (*((f32 *) (((u8 *) temp_r28) + 0xD4)));
     }
     else
     {
@@ -911,7 +911,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
     temp_f8 = *((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 4));
     temp_f7 = *((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 8));
     temp_f5_2 = temp_f9 * temp_f0_5;
-    temp_f10 = (-(lbl_805622E0 + var_f28)) * PSVECDotProduct((const Vec *) ((f32 *) (&sp[61])), (const Vec *) ((f32 *) arg3_raw));
+    temp_f10 = (-(s_floatOne + var_f28)) * PSVECDotProduct((const Vec *) ((f32 *) (&sp[61])), (const Vec *) ((f32 *) arg3_raw));
     temp_f2_6 = sp[62] + (temp_f8 * temp_f0_5);
     temp_f31_2 = temp_f10 / ((var_f30 + var_f29) + temp_f27);
     temp_f9_2 = temp_f9 * temp_f31_2;
@@ -938,7 +938,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
       {
         var_f1_2 = lbl_80562308;
       }
-      temp_f3_4 = lbl_805622E0 / var_f1_2;
+      temp_f3_4 = s_floatOne / var_f1_2;
       temp_f2_7 = sp[25] * temp_f3_4;
       temp_f1_5 = sp[26] * temp_f3_4;
       sp[25] = temp_f2_7;
@@ -1014,7 +1014,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
       sp[28] += sp[25] * var_f5;
       sp[30] += sp[27] * var_f5;
     }
-    temp_f27_3 = lbl_805622E0;
+    temp_f27_3 = s_floatOne;
     if ((temp_r29 == NULL) == 0)
     {
       if ((temp_r29 == NULL) == 0)
@@ -1174,9 +1174,9 @@ extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4,
     obj = *(s32*)((u8*)arg0 + 4);
     if (mag > lbl_805622D4 && mag < farg0) {
         rem = farg0 - mag;
-        dir.x = d.x * (lbl_805622E0 / mag);
-        dir.y = d.y * (lbl_805622E0 / mag);
-        dir.z = d.z * (lbl_805622E0 / mag);
+        dir.x = d.x * (s_floatOne / mag);
+        dir.y = d.y * (s_floatOne / mag);
+        dir.z = d.z * (s_floatOne / mag);
         fn_8017B6D4(obj, &v20, arg2);
         k = rem * *(f32*)((u8*)arg0 + 0x10);
         PSVECDotProduct(&v20, &dir);
@@ -1226,7 +1226,7 @@ extern "C" s32 fn_8019AA34(void *obj, void *pos, void *other, void *otherPos, s3
         if (!((f32)__fabs((f64)length) <= s_floatEpsilon)) {
             f32 depth = otherRadius + (-length + radius);
             if (depth > s_floatZero) {
-                f32 scale = lbl_805622E0 / length;
+                f32 scale = s_floatOne / length;
                 f32 nz, ny, nx;
                 nx = delta.x * scale;
                 ny = delta.y * scale;
@@ -1755,7 +1755,7 @@ struct CollisionObject {
     f32 squareDistance = PSVECSquareDistance(objectPos, &sphere->position);
     f32 radius;
     if (squareDistance > lbl_8056232C /* 0.1f */) {
-        f32 invDistance = lbl_805622E0 /* 1.0f */ / (f32)mslSqrt(squareDistance);
+        f32 invDistance = s_floatOne /* 1.0f */ / (f32)mslSqrt(squareDistance);
         push[0] *= invDistance;
         push[1] *= invDistance;
         push[2] *= invDistance;
@@ -1794,7 +1794,7 @@ extern "C" void aimShapeRadiusAtObject(void *object, void *shapeNode) {
     f32 squareDistance = PSVECSquareDistance(&objectBody->point, &shape->point);
     f32 radius;
     if (squareDistance > lbl_8056232C /* 0.1f */) {
-        f32 invDistance = lbl_805622E0 /* 1.0f */ / (f32)mslSqrt(squareDistance);
+        f32 invDistance = s_floatOne /* 1.0f */ / (f32)mslSqrt(squareDistance);
         toObject[0] *= invDistance;
         toObject[1] *= invDistance;
         toObject[2] *= invDistance;
@@ -1832,7 +1832,7 @@ extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 result;
     if (distance > lbl_8056232C) {
         f32 root = (f32)mslSqrt(distance);
-        f32 scale = lbl_805622E0 / root;
+        f32 scale = s_floatOne / root;
         delta.x *= scale;
         delta.y *= scale;
         delta.z *= scale;
@@ -1881,7 +1881,7 @@ extern f32 lbl_8056232C;
     f32 radius;
     if (squareDistance > lbl_8056232C /* 0.1f */) {
         f32 distance = (f32)mslSqrt(squareDistance);
-        f32 invDistance = lbl_805622E0 /* 1.0f */ / distance;
+        f32 invDistance = s_floatOne /* 1.0f */ / distance;
         toFloor.x *= invDistance;
         toFloor.y *= invDistance;
         toFloor.z *= invDistance;
@@ -1912,7 +1912,7 @@ extern f32 lbl_8056232C;
     f32 radius;
     if (squareDistance > lbl_8056232C /* 0.1f */) {
         f32 distance = (f32)mslSqrt(squareDistance);
-        f32 invDistance = lbl_805622E0 /* 1.0f */ / distance;
+        f32 invDistance = s_floatOne /* 1.0f */ / distance;
         toObject.x *= invDistance;
         toObject.y *= invDistance;
         toObject.z *= invDistance;
@@ -1956,7 +1956,7 @@ extern "C" void applyRingInfluence(void *shapeNode, void *object) {
     f32 squareDistance = PSVECSquareDistance(objectPoint, &shape->position);
     f32 radius;
     if (squareDistance > lbl_8056232C) {
-        f32 invDistance = lbl_805622E0 / (f32)mslSqrt(squareDistance);
+        f32 invDistance = s_floatOne / (f32)mslSqrt(squareDistance);
         delta[0] *= invDistance;
         delta[1] *= invDistance;
         delta[2] *= invDistance;
@@ -2256,7 +2256,7 @@ extern "C" s32 intersectRaySphere(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *
             ((f32 *)arg3)[1] = delta[1] + ((f32 *)arg1)[1] * scale;
             ((f32 *)arg3)[2] = delta[2] + ((f32 *)arg1)[2] * scale;
             mag = PSVECMag((const Vec *)arg3);
-            norm = lbl_805622E0 / (lbl_80562358 > mag ? lbl_80562358 : mag);
+            norm = s_floatOne / (lbl_80562358 > mag ? lbl_80562358 : mag);
             register f32 o0 = ((f32 *)arg3)[0];
             register f32 o1 = ((f32 *)arg3)[1];
             register f32 o2 = ((f32 *)arg3)[2];
@@ -2315,11 +2315,11 @@ extern "C" f32 fn_8019DF88(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *ar
     PSVECCrossProduct(&delta, &normal, &cross);
     Fn8019DF88MultVec(m, (f32 *) (&cross), (f32 *) (&rotated));
     PSVECCrossProduct(&rotated, &delta, &result);
-    f32 denominator = (lbl_805622E0 / farg0) + PSVECDotProduct(&normal, &result);
+    f32 denominator = (s_floatOne / farg0) + PSVECDotProduct(&normal, &result);
     temp = (f64) denominator;
     if (((f32) __fabs(temp)) > lbl_8056235C)
     {
-      f32 impulse = ((-(lbl_805622E0 + farg1)) * PSVECDotProduct(&velocity, &normal)) / denominator;
+      f32 impulse = ((-(s_floatOne + farg1)) * PSVECDotProduct(&velocity, &normal)) / denominator;
       f32 ret = (lbl_80562360 < impulse) ? (lbl_80562360) : (impulse);
       return ret;
     }
@@ -2914,9 +2914,9 @@ extern "C" void fn_8019F1D4(void* arg0, void* arg1, void* arg2) {
     x0 = left + scaleA;
     x1 = mid + scaleA;
     x2 = right + scaleA;
-    y0 = left + width * lbl_805622E0;
-    y1 = mid + width * lbl_805622E0;
-    y2 = right + width * lbl_805622E0;
+    y0 = left + width * s_floatOne;
+    y1 = mid + width * s_floatOne;
+    y2 = right + width * s_floatOne;
     inputA[0] = width;
     inputA[1] = width;
     out1[0] = x0;
@@ -3235,7 +3235,7 @@ extern "C" void fn_8019F780(void *arg0) {
                         p64[1] *= s;
                         p64[2] *= s;
                     }
-                    push = dist * *(f32 *)(self + 0x10) * (d2 < k29 ? lbl_805622E0 : lbl_80562300);
+                    push = dist * *(f32 *)(self + 0x10) * (d2 < k29 ? s_floatOne : lbl_80562300);
                     v48.x = nrm.x * push;
                     v48.y = nrm.y * push;
                     v48.z = nrm.z * push;
@@ -3289,7 +3289,7 @@ extern "C" void fn_8019F780(void *arg0) {
         fn_8017B6D4((s32)body, &a, (s32)(self + 0x34));
         t = lbl_8056238C * sCurrentGameTime;
         s = (f32)sin((f64)(f32)fn_8002EFB4(*(f32 *)(self + 0x34) + t * lbl_805622E8, lbl_80562390));
-        y += lbl_80562398 * (lbl_805622E0 + s);
+        y += lbl_80562398 * (s_floatOne + s);
         if (y > s_floatZero) {
             f32 r = *(f32 *)(self + 0x24);
             f32 r2 = r * r;
@@ -3444,7 +3444,7 @@ extern "C" void fn_801A01E0(void* arg0, void* arg1, void* arg2) {
     f32 x = *(f32*)((u8*)base + 0x24);
     f32 scaleA = value * lbl_805622DC;
     f32 y = *(f32*)((u8*)base + 0x28);
-    f32 scaleB = value * lbl_805622E0;
+    f32 scaleB = value * s_floatOne;
     f32 z = *(f32*)((u8*)base + 0x2C);
     f32 x0 = x + scaleA;
     f32 y0 = y + scaleA;
@@ -3683,7 +3683,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                 if (ok != 0) {
                     e = *(s32 *)(obj + 0x1EC);
                     s32 k = 0;
-                    f32 one = lbl_805622E0;
+                    f32 one = s_floatOne;
                     f32 eps = lbl_805622D8;
                     do {
                         f32 *bm;
@@ -3814,7 +3814,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                 size.x = *(f32 *)(obj + 0x3C) * scale;
                 size.y = *(f32 *)(obj + 0x40) * scale;
                 size.z = *(f32 *)(obj + 0x44) * scale;
-                if (fn_80198F64(&polyPoint, (int)other, &hit, &depth, &nrm, (float *)&size, lbl_805622E0)) {
+                if (fn_80198F64(&polyPoint, (int)other, &hit, &depth, &nrm, (float *)&size, s_floatOne)) {
                     fn_801BEB44(e, k, &hit, (f32 *)&nrm);
                 }
                 k++;
@@ -3846,7 +3846,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
         if (ok != 0) {
             e = *(s32 *)(obj + 0x1EC);
             s32 k = 0;
-            f32 one = lbl_805622E0;
+            f32 one = s_floatOne;
             s32 maxCount = 0x40;
             f32 zero = lbl_805622D4;
             push = lbl_805623BC;
@@ -3921,7 +3921,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
         if (isCar != 0) {
             s32 body = *(s32*)(carObj + 0x1EC);             /* the car's physics body */
             s32 k = 0;                                   /* its four corners */
-            f32 one = lbl_805622E0;                      /* 1.0f */
+            f32 one = s_floatOne;                      /* 1.0f */
             f32 minDist = lbl_805622D4;                  /* 0.001f: what counts as a hit */
             do {
                 fn_801BEAEC(body, k, &corner);           /* where corner k is this frame */
@@ -4176,7 +4176,7 @@ extern "C" void* fn_801A1520(void* self, void* unused, s32 doSwap) {
     return self;
 }
 #pragma pop
-extern f32 s_floatZero, lbl_805622D4, lbl_805622E0;
+extern f32 s_floatZero, lbl_805622D4, s_floatOne;
 #pragma use_lmw_stmw off
 extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg4)
 {
@@ -4227,7 +4227,7 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
     arg4->z = p.z - q.z;
     f32 mag = PSVECMag(arg4);
     f32 denom = (lbl_805622D4 > mag) ? (lbl_805622D4) : (mag);
-    f32 scale = lbl_805622E0 / denom;
+    f32 scale = s_floatOne / denom;
     arg4->x *= scale;
     arg4->y *= scale;
     arg4->z *= scale;
@@ -4511,7 +4511,7 @@ extern "C" s32 intersectRayBox(void *object, s32 rayOrigin, s32 rayDirection, s3
         f32 middle;
         f32 same;
         same = s_floatZero;
-        middle = lbl_805622E0;
+        middle = s_floatOne;
         *(f32 *)outNormal = same;
         *((f32 *)outNormal + 1) = middle;
         *((f32 *)outNormal + 2) = same;
@@ -4822,7 +4822,7 @@ extern "C" void fn_801A2674(void* obj, s32 param28, s32 param2C, f32 extent) {
     *(s32*)((u8*)obj + 0x2C) = param2C;
 }
 
-extern f32 lbl_805622E0;
+extern f32 s_floatOne;
 extern "C" void fn_801A2684(void *arg0, f32 *arg1, f32 *arg2)
 {
   register f32 pos;
@@ -4830,7 +4830,7 @@ extern "C" void fn_801A2684(void *arg0, f32 *arg1, f32 *arg2)
   register f32 scale;
   f32 temp_f0 = *((f32 *) (((u8 *) arg0) + 0x24));
   void *temp_r3 = *((void **) (((u8 *) arg0) + 0xC));
-  scale = lbl_805622E0;
+  scale = s_floatOne;
   neg = scale * (-temp_f0);
   pos = scale * temp_f0;
   arg1[0] = (*((f32 *) (((u8 *) temp_r3) + 0x24))) + neg;
@@ -4958,7 +4958,7 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
             ImpactEffect_calcHitAndNormal(*(void**)((u8*)arg0 + 0x30), &mtx, pos68, vecA, vecB,
                         *(s32*)((u8*)arg0 + 0x28), *(s32*)((u8*)arg0 + 0x2C), outHit, outN);
             if (PSVECDotProduct((Vec*)outN, (Vec*)outN) > lbl_805623AC) {
-                up[0] = s_floatZero; up[1] = lbl_805622E0; up[2] = s_floatZero;
+                up[0] = s_floatZero; up[1] = s_floatOne; up[2] = s_floatZero;
                 fn_801B34DC(arg1, 0, (Vec*)outHit, (Vec*)outN, (Vec*)up, *(s32*)((u8*)arg0 + 0x20));
             }
         }
@@ -5690,7 +5690,7 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *object;
     Vec *vectors;
     volatile Vec maxSpill, minSpill;
-    register f32 init = lbl_805622E0;
+    register f32 init = s_floatOne;
     register s32 offset;
     register s32 i;
     f32 var_f1;
@@ -6170,7 +6170,7 @@ void updateShapeTransform(void* instance) {
         fn_801EA1E0(obj + 0x2C, 0, *(f32*)(obj + 0x28), *(f32*)(obj + 0x30));
     }
     if (shapeType == 0x54554245) {
-        scale = *(f32*)(obj + 0x20) > s_floatZero ? lbl_805622DC : lbl_805622E0;
+        scale = *(f32*)(obj + 0x20) > s_floatZero ? lbl_805622DC : s_floatOne;
         shapeScale = *(f32*)((u8*)*(void**)(obj + 0x3C) + 0x28);
         scaledOffset = scale * shapeScale;
         posX = *(f32*)(obj + 0x28) + *(f32*)(obj + 0x1C) * scaledOffset;
