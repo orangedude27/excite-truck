@@ -723,7 +723,7 @@ void *fn_801C0180(void *self, int deleteFlag) {
 }
 
 /* Initializes an object (arg0) with setup params from arg1, sets default transform/volume fields, creates a "panelvol" subobject, attaches it, and clears a flag at 0x1E8. */
-void fn_801C0204(void *obj, int *param) {
+void initPanelVolume(void *obj, int *param) {
     struct Setup {
         int value;
         int size;
