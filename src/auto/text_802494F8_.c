@@ -635,11 +635,11 @@ void fn_8024A2BC(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 extern char lbl_80343E7C[];
-extern int fn_80012870();
+extern int getEventContestEntry();
 static inline s32 find_archive_index(void *record, s32 count) {
     s32 i;
     for (i = 0; i < count; i++) {
-        if (record == (void *)fn_80012870(*(int *)((char *)record + 4), i))
+        if (record == (void *)getEventContestEntry(*(int *)((char *)record + 4), i))
             return i;
     }
     return -1;
@@ -746,7 +746,7 @@ void fn_8024A4C4(s32 out0, s32 out1, s32 out2) {
 
 extern int getEveRecordCount(void);
 extern int getEveRecord();
-extern int fn_80012870();
+extern int getEventContestEntry();
 extern void LoadIntOptionValue(s32, s32, s32 *);
 extern s32 setIntOption(s32, s32, s32);
 extern void fn_8027BCD0(void *);
@@ -803,7 +803,7 @@ s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
         record = (void *)getEveRecord(scanIndex);
         entryCount = *eventIndex;
         if (entryCount >= 0 && entryCount < *(s32 *)((u8 *)record + 0x70)) {
-            record = (void *)fn_80012870(*(volatile s32 *)cupIndex, entryCount);
+            record = (void *)getEventContestEntry(*(volatile s32 *)cupIndex, entryCount);
             entryCount = table.count;
             recordKey = *(s32 *)record;
             tableEntry = (s32 *)table.data;
@@ -820,7 +820,7 @@ s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
         scanIndex = entryCount;
         goto event_continue;
 event_loop:
-        if (*(s32 *)fn_80012870(*cupIndex, scanIndex) == key) {
+        if (*(s32 *)getEventContestEntry(*cupIndex, scanIndex) == key) {
             *eventIndex = scanIndex;
             goto event_done;
         }
@@ -1764,7 +1764,7 @@ extern "C" void fn_8024BB98(void *arg0) {
 
     /* Query the child object for two ids via vtable slot 12, then apply the looked-up value to this object. */
     ((Dummy *)child)->v12(&out0, &out1);
-    fn_80257BB8(arg0, *(s32 *)fn_80012870(out0, out1));
+    fn_80257BB8(arg0, *(s32 *)getEventContestEntry(out0, out1));
 }
 #pragma scheduling on
 #pragma cplusplus off
@@ -1812,7 +1812,7 @@ extern "C" void fn_8024BBF4(void *self) {
     void *selector = *(void **)((char *)self + 0x30);
     if (selector != 0) {
         ((Selector *)selector)->getSelection(&eventId, &contestIndex);
-        void *contest = (void *)fn_80012870(eventId, contestIndex);
+        void *contest = (void *)getEventContestEntry(eventId, contestIndex);
         *(s32 *)((char *)self + 0x34) = *(s32 *)contest;
         Params *params = *(Params **)((char *)contest + 0x20);
         src = (unsigned char *)params->get(lbl_80343E60); /* "friendly_name" */
@@ -1838,7 +1838,7 @@ extern "C" void fn_8024BBF4(void *self) {
 #pragma cplusplus on
 /* Virtual method (reached through the thunk at fn_8024BDF4, which shifts `this` by -0x18).
  * Asks the contest selector held at +0x30 for the current (event, contest) selection, looks
- * that contest record up with fn_80012870, keeps the record's id at +0x34 and copies the
+ * that contest record up with getEventContestEntry, keeps the record's id at +0x34 and copies the
  * record's parameter block (record+0x20) "friendly_name" string (lbl_80343E60) into the
  * 100-byte name buffer at +0x38, truncating it to fit. With no selector (+0x30 == 0) the id
  * becomes -1 and the name is cleared. */
@@ -1880,7 +1880,7 @@ extern "C" void fn_8024BCC0(void *self) {
     void *selector = *(void **)((char *)self + 0x30);
     if (selector != 0) {
         ((Selector *)selector)->getSelection(&eventId, &contestIndex);
-        void *contest = (void *)fn_80012870(eventId, contestIndex);
+        void *contest = (void *)getEventContestEntry(eventId, contestIndex);
         *(s32 *)((char *)self + 0x34) = *(s32 *)contest;
         Params *params = *(Params **)((char *)contest + 0x20);
         src = (unsigned char *)params->get(lbl_80343E60); /* "friendly_name" */

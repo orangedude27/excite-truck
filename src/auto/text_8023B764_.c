@@ -346,7 +346,7 @@ void fn_8023BEA8(void) {
 #pragma scheduling reset
 extern void *getContestSlotEntry(void);
 extern void *getEveRecord(s32);
-extern s32 *fn_80012870(s32, s32);
+extern s32 *getEventContestEntry(s32, s32);
 extern void fn_8023BE38(int, int);
 #pragma dont_inline on
 /* Run the context/frame sequence with the given context id, index and parameter,
@@ -358,7 +358,7 @@ void fn_8023BEB8(s32 contextId, s32 index, s32 param) {
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-/* Find the index whose entry (via fn_80012870) matches targetId by scanning downward from the count at offset 0x70, then pass context id, found index (-1 if none), and param to fn_8023BEB8. */
+/* Find the index whose entry (via getEventContestEntry) matches targetId by scanning downward from the count at offset 0x70, then pass context id, found index (-1 if none), and param to fn_8023BEB8. */
 void fn_8023BEC4(s32 targetId, s32 param) {
     s32 contextId;
     s32 foundIndex;
@@ -369,7 +369,7 @@ void fn_8023BEC4(s32 targetId, s32 param) {
     index = *(s32 *)((u8 *)getEveRecord(contextId) + 0x70);
     goto check;
 body:
-    if (targetId == *fn_80012870(contextId, index)) {
+    if (targetId == *getEventContestEntry(contextId, index)) {
         foundIndex = index;
     }
 check:
@@ -443,7 +443,7 @@ void setupContestTrack(void *setup, s32 eventId, s32 contestIdx) {
         virtual const char *getString(const char *elementName);
     };
     struct EventRecord *event = (struct EventRecord *)getEveRecord(eventId);
-    struct ContestEntry *contest = (struct ContestEntry *)fn_80012870(eventId, contestIdx);
+    struct ContestEntry *contest = (struct ContestEntry *)getEventContestEntry(eventId, contestIdx);
     const char *trackName;
     s32 count;
     char *dest;
@@ -525,7 +525,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
     const char *contestName;
 
     event = (struct EventRecord *)getEveRecord(eventId);
-    contest = (struct ContestEntry *)fn_80012870(eventId, contestIdx);
+    contest = (struct ContestEntry *)getEventContestEntry(eventId, contestIdx);
     typeName = (const char *)fn_80007FF0(contest->type);
     contestName = ((struct ParamTable *)contest->table)->getName((const char *)&contest_name_key, typeName);
     Abend_Log(lbl_8034137C, event->name, contestName, event->track);

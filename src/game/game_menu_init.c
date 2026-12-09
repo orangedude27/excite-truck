@@ -169,7 +169,7 @@ extern u8 lbl_8055D32C[4];
 extern void fn_8000D838(u32*);
 
 extern u8* getEveRecord(int);
-extern u8* fn_80012870(int, int);
+extern u8* getEventContestEntry(int, int);
 extern int fn_8002B130(const char*, const char*);
 extern int findContestEntryByName(int* eventIndex, int* subIndex, const char* name);
 DECL_SECTION(".sdata") extern const char lbl_80558918[];
@@ -546,7 +546,7 @@ extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char
         u8* eventRecord = getEveRecord(eventId);
         int entryIndex;
         for (entryIndex = 0; entryIndex < *(int*)(eventRecord + 0x70); entryIndex++) {
-            u8* contestEntry = fn_80012870(eventId, entryIndex);
+            u8* contestEntry = getEventContestEntry(eventId, entryIndex);
             VirtualObj* contestant = *(VirtualObj**)(contestEntry + 0x20);
             const char* contestantName = contestant->getName(lbl_80558918, lbl_80558920);
             if (stricmp(contestantName, name) == 0) {

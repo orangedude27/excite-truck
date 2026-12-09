@@ -384,7 +384,7 @@ s32 fn_80017F40(void) {
 }
 
 extern void* getEveRecord(s32);
-extern void* fn_80012870(s32, s32);
+extern void* getEventContestEntry(s32, s32);
 extern s32 fn_80017F40(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -403,7 +403,7 @@ s32 fn_80017F6C(s32 arg0) {
     list = getEveRecord(arg0);
     index = 0;
     while (index < *(s32*)((char*)list + 0x70)) {
-        value = *(s32*)((char*)fn_80012870(arg0, index) + 0x10);
+        value = *(s32*)((char*)getEventContestEntry(arg0, index) + 0x10);
         if (value > best) best = value;
         index++;
     }

@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_80012870();
+extern int getEventContestEntry();
 extern float fn_8020A5F0(void);
 extern void runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int lbl_802FA320[];
@@ -23,7 +23,7 @@ void fn_802445FC(int arg0, int arg1, int arg2) {
     register int s0, s1, s2;
     int s3, s4;
 
-    text[6] = fn_80012870();
+    text[6] = getEventContestEntry();
     text[0] = (int)lbl_80342DC8;
     ctx = text;
     text[5] = 0;

@@ -24,7 +24,7 @@ extern int lbl_8055B860, lbl_8055BAB8, lbl_8055C1D8, lbl_8055C1E0, lbl_8055C1E8,
 extern void fn_80236914(void);
 int getEveRecordCount(void);
 void *getEveRecord(int);
-void *fn_80012870(int, int);
+void *getEventContestEntry(int, int);
 char *getEventEnvironName(void *);
 char *getEventDisplayName(void *);
 extern int stricmp(const char *, const char *);
@@ -263,7 +263,7 @@ extern "C" void buildProfileSelectorTable(void *arg0, void *arg1) {
         matched = 0;
         contestIndex = 0;
         while (matched == 0 && contestIndex < *(int *)((char *)eventRecord + 0x70)) {
-            if (((MatchDispatch *)*(void **)((char *)fn_80012870(eventIndex, contestIndex) + 0x20))->matches(gNameKey) != 0) {
+            if (((MatchDispatch *)*(void **)((char *)getEventContestEntry(eventIndex, contestIndex) + 0x20))->matches(gNameKey) != 0) {
                 matched = 1;
             }
             contestIndex++;

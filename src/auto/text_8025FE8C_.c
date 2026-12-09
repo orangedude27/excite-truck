@@ -150,7 +150,7 @@ extern "C" void *fn_8000DB34(s32);
 extern "C" void fn_800169F8(const char *, s32);
 extern "C" s32 fn_802E4A10(void);
 extern "C" void fn_80137C84(s32, s32);
-extern "C" void *fn_80012870(s32, s32);
+extern "C" void *getEventContestEntry(s32, s32);
 extern "C" void fn_8023BF4C(void *);
 extern "C" void resetPlayerDriver(s32);
 extern "C" void fn_8001EFC8(void);
@@ -245,7 +245,7 @@ closeWidgets:
             void *q = getEveRecord(queryId);
             idx = *(s32 *)((char *)q + 0x70);
             while (idx-- > 0) {
-                void *r = fn_80012870(queryId, idx);
+                void *r = getEventContestEntry(queryId, idx);
                 if (found == *(s32 *)r) st[1] = idx;
             }
         }

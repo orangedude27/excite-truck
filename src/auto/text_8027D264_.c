@@ -807,7 +807,7 @@ extern char lbl_80347E40[];
     return result;
 }
 #pragma cplusplus off
-void *fn_80012870(int, int);
+void *getEventContestEntry(int, int);
 void fn_8023BF4C(void *);
 void fn_8027E024(int arg0, int arg1, int arg2) {
     /* Resolve arg1 through the global table/list context, scan for a matching key in
@@ -828,7 +828,7 @@ void fn_8027E024(int arg0, int arg1, int arg2) {
     index = *(int *)((char *)((void *(*)(int))getEveRecord)(args.list) + 0x70);
     goto test;
 loop:
-    if (key != *(int *)fn_80012870(args.list, index)) {
+    if (key != *(int *)getEventContestEntry(args.list, index)) {
         goto test;
     }
     args.found = index;
