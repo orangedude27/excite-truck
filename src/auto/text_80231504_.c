@@ -2085,13 +2085,13 @@ typedef struct {
    font, colour, style flags, scale and spacing of the text settings record `style`.
    The fixed 1.0f (f32OneAlt) is the pen value drawTextLine's callers normally pass
    there. */
-void drawTextStyled(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
-    char buffer[0x80];
+/* Format `fmt` into a scratch buffer and draw it at (x, y) with drawTextLine using the font/colour/style/scale/spacing of `style`. */ void drawTextStyled(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
+    char scratch[0x80];
     va_list args;
 
     va_start(args, y);
-    vsprintf(buffer, fmt, args);
-    drawTextLine(buffer, style->font, style->color, style->style, x, y,
+    vsprintf(scratch, fmt, args);
+    drawTextLine(scratch, style->font, style->color, style->style, x, y,
                 style->scale, f32OneAlt, style->spacing);
 }
 #pragma pop
