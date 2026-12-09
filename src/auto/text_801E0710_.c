@@ -608,7 +608,7 @@ void fn_801E1250(s32 arg0, s8 arg1) {
 
 
 extern s32 getCurrentPlayerIndex(void);
-extern s32 GetPlayerCarIndex(void);
+extern s32 GetPlayerCarIndex(s32);
 extern void drawBoostArea(s32, s32);
 extern s32 boostAreaRecordAt(s32 *, s32);
 extern s32 boostAreaListCount(void *);
