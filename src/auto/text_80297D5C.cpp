@@ -111,7 +111,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* lbl_8055F7C8;
   extern void* lbl_8055F7DC;
   extern void* lbl_8055F7C4;
-  extern void* lbl_8055F7C0;
+  extern void* gTexPatternSlots;
   extern void* gVehicleShadowState;
   extern void* lbl_8055F7D8;
   extern void* gBoostFireEffects;
@@ -279,7 +279,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (gRingFireEffects) { fn_802998F4(gRingFireEffects, 1); gRingFireEffects = 0; }
     if (lbl_8055F7C4) { fn_802992C4(lbl_8055F7C4, 1); lbl_8055F7C4 = 0; }
-    if (lbl_8055F7C0) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(lbl_8055F7C0, 1); lbl_8055F7C0 = 0; }
+    if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(lbl_8055F7DC, 1); lbl_8055F7DC = 0;
     fn_8029B9A4(lbl_8055F7D8, 1); lbl_8055F7D8 = 0;
     fn_80298A4C(lbl_8055F7C8, 1); lbl_8055F7C8 = 0;
@@ -293,8 +293,8 @@ extern "C" void fn_802980A0(void) {
     if (lbl_8055F7C4 != 0) {
         fn_80299504(lbl_8055F7C4);
     }
-    if (lbl_8055F7C0 != 0) {
-        fn_802982A8(lbl_8055F7C0);
+    if (gTexPatternSlots != 0) {
+        fn_802982A8(gTexPatternSlots);
     }
     if (gRingFireEffects != 0) {
         ((void (*)(void *))fn_80299988)(gRingFireEffects);
@@ -328,7 +328,7 @@ extern "C" void fn_80298160(void) {
         fn_80298B48(lbl_8055F7C8);
         fn_8029BDC4(lbl_8055F7DC);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
-        if (lbl_8055F7C0 != 0) tickEmitterSlotPool(lbl_8055F7C0);
+        if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
         if (gRingFireEffects != 0) fn_8029998C(gRingFireEffects);
         if (gVehicleShadowState != 0) fn_8029A17C(gVehicleShadowState);
     }
@@ -1394,7 +1394,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
  *   +0x24 3 floats  the object record's translation (transformShadowAnchor's a[9..11])
  *   +0x30 3 floats  anchor point: the model's bounding-box min corner (a[12..14])
  *   +0x3C int       vehicle index this shadow follows, -1 when free
- *   +0x40 int       the shadow-pool (lbl_8055F7C0) slot it holds, -1 when none
+ *   +0x40 int       the shadow-pool (gTexPatternSlots) slot it holds, -1 when none
  * Initialize a 0x44-byte transform/state block to identity-like floats and invalid indices (-1). */
 extern "C" void fn_8029A114(void* state) {
     float zero = lbl_8056459C;
@@ -1430,7 +1430,7 @@ extern "C" void fn_8029A60C(void*, void*);
 extern "C" void fn_8029A17C(void* arg0) {
     int slotIndex = *(int*)((char*)arg0 + 0x40);
     if (slotIndex != -1) {
-        if (*((unsigned char*)lbl_8055F7C0 + slotIndex * 0x2C + 0x28) != 0) {
+        if (*((unsigned char*)gTexPatternSlots + slotIndex * 0x2C + 0x28) != 0) {
             void* target = (void*)GetCarSnapshot(*(int*)((char*)arg0 + 0x3C));
             if (fn_8029A290(arg0, target) != 0) {
                 fn_8029A60C(arg0, target);
@@ -1446,7 +1446,7 @@ extern "C" void updateVehicleShadow(void *arg0, int arg1, int arg2) {
     int index;
     unsigned char *entry;
     /* If arg2 is set and slot +0x40 is free (-1), assign via attachVehicleShadow(arg0,arg1).
-       If arg2 is clear and arg1 matches +0x3C, release the active +0x40 slot in lbl_8055F7C0. */
+       If arg2 is clear and arg1 matches +0x3C, release the active +0x40 slot in gTexPatternSlots. */
     if (arg2 != 0 && *(int *)((char *)arg0 + 0x40) == -1) {
         attachVehicleShadow(arg0, arg1);
         return;
@@ -1454,9 +1454,9 @@ extern "C" void updateVehicleShadow(void *arg0, int arg1, int arg2) {
     if (arg2 == 0 && arg1 == *(int *)((char *)arg0 + 0x3C)) {
         register int activeSlot = *(int *)((char *)arg0 + 0x40);
         if (activeSlot != -1) {
-            entry = (unsigned char *)lbl_8055F7C0 + activeSlot * 0x2C;
+            entry = (unsigned char *)gTexPatternSlots + activeSlot * 0x2C;
             if (entry[0x28] != 0)
-                ((void (*)(void *, int))fn_8029840C)(lbl_8055F7C0, activeSlot);
+                ((void (*)(void *, int))fn_8029840C)(gTexPatternSlots, activeSlot);
             *(int *)((char *)arg0 + 0x40) = -1;
         }
     }
@@ -1542,7 +1542,7 @@ extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot
      * the model the shadow is hung from) and remembers the vehicle index. Finally
      * works out the world-space quad that lies under the vehicle - its centre plus
      * two edge vectors - and reserves a slot for it in the shadow pool
-     * (lbl_8055F7C0), keeping that slot number (or -1) at +0x40. */
+     * (gTexPatternSlots), keeping that slot number (or -1) at +0x40. */
     register void *dest = shadow;
     register int index = vehicleIdx;
     register void *vehicle;
@@ -1578,7 +1578,7 @@ extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot
         (dest, centre, xEdge, zEdge, anchor[0], anchor[1], anchor[2]);
     *(int *)((char *)dest + 0x40) =
         ((int (*)(void *, void *, void *, void *, short, float))allocateShadowSlot)
-        (lbl_8055F7C0, centre, xEdge, zEdge, *(short *)((char *)vehicle + 0x30), lbl_80564608);
+        (gTexPatternSlots, centre, xEdge, zEdge, *(short *)((char *)vehicle + 0x30), lbl_80564608);
 }
 extern "C" void transformShadowAnchor(float*, float*, float*, float*, float, float, float);
 #pragma dont_inline on
@@ -1626,7 +1626,7 @@ extern "C" void fn_8029A60C(void *xform, void *__restrict source) {
     *(unsigned int *)((char *)xform + 0x2C) = m11;
 
     ((void (*)(void*, float*, float*, float*))transformShadowAnchor)(xform, (float *)&vectors[6], (float *)&vectors[3], (float *)&vectors[0]);
-    fn_80298458((int)lbl_8055F7C0, *(int *)((char *)xform + 0x40), (void *)&vectors[6], (void *)&vectors[3], (void *)&vectors[0], *(short *)((char *)source + 0x30));
+    fn_80298458((int)gTexPatternSlots, *(int *)((char *)xform + 0x40), (void *)&vectors[6], (void *)&vectors[3], (void *)&vectors[0], *(short *)((char *)source + 0x30));
 }
 
 extern "C" void* memset(void*, int, unsigned long);
