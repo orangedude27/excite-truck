@@ -943,7 +943,7 @@ extern long getContestSlotCount(void);
 extern float f32SeedContestScore;
 extern char STR_SNEAKER;
 #pragma scheduling invalid_target
-void fn_8027BF38(void) {
+void recordSeedContestResults(void) {
     long savedMode, row, col, currentMode;
     savedMode = getGameMode();
     if (savedMode != 0x130) {
