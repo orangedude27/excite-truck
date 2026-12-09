@@ -113,7 +113,7 @@ struct Spark {
 
 /* Front of a spark emitter object ("short sparks" / "long sparks", both made
    by initEffectResources through createSparkSystem; 0xDC bytes in all).  What follows these
-   fields is the per-viewpoint transform snapshot fn_8028BC88 clears and
+   fields is the per-viewpoint transform snapshot resetSparkSystem clears and
    refreshSplatEmitterTransform refreshes every frame. */
 struct SparkSystem {
     struct Spark *spark; /* +0x00 pool of sparks, from the "sparks" heap tag */
@@ -193,7 +193,7 @@ struct EfSettings {
     u8 tail[4];           /* +0x8C  past the 0x8C bytes the emitter copies */
 };
 
-extern void fn_8028BC88(s32);
+extern void resetSparkSystem(s32);
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
 extern s32 fn_80287B94(s32, s32, f32, f32, f32);
@@ -332,8 +332,8 @@ extern void fn_8028C92C(void *);
 extern "C" void fn_8028A89C(void) {
     /* Update global effect objects and each active slot in the 8-entry table (v1). */
     class Dummy { public: virtual void v0(); virtual void v1(); };
-    fn_8028BC88(shortSparkSystem);
-    fn_8028BC88(longSparkSystem);
+    resetSparkSystem(shortSparkSystem);
+    resetSparkSystem(longSparkSystem);
     fn_8028C92C((void *)glassShardSystem);
     ((Dummy *)effectEmitter)->v1();
     void **slot = (void **)terrainChunkTable;
@@ -1036,7 +1036,7 @@ extern f32 kScalarOne;
 #pragma push
 #pragma scheduling on
 /* Initialize this object's transform/state block: clear the flag at +4 and set the 0x30-float sequence at +0x1C to identity-like rows (1,0,0,0 repeating). */
-void fn_8028BC88(s32 arg0) {
+void resetSparkSystem(s32 arg0) {
     f32 zero, one;
     *(s32 *)(arg0 + 4) = 0;
     one = 1.0f;
