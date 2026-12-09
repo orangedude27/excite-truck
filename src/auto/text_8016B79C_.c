@@ -2903,7 +2903,7 @@ extern "C" u8 fn_80170E90(void *);
 extern "C" s32 fn_80170E88(void *);
 extern "C" f32 fn_80170E80(f32 *);
 extern "C" s32 fn_80170E78(void *);
-extern "C" void fn_80170DA8(void *, void *);
+extern "C" void advanceRouteWaypoint(void *, void *);
 extern "C" void fn_8016DE20(void *);
 extern "C" void fn_802E317C(const char *);
 extern "C" void fn_8016B964(void *, s32, s32, s32);
@@ -3088,7 +3088,7 @@ extern "C" void fn_80170414(void *arg0) {
                             (*(u8 *)((char *)(arg0) + 0x79)) = 1U;
                         }
                     } else {
-                        fn_80170DA8((void *)fn_8016E1A4((s32 *)*(void **)((u8 *)arg0 + 0x48), *(s32 *)((u8 *)arg0 + 0x5C)), (void *)temp_r22);
+                        advanceRouteWaypoint((void *)fn_8016E1A4((s32 *)*(void **)((u8 *)arg0 + 0x48), *(s32 *)((u8 *)arg0 + 0x5C)), (void *)temp_r22);
                     }
                 } else if ((s32) (*(s32 *)((char *)(arg0) + 0x54)) != -1) {
                     fn_8016E118((u8 *)arg0 + 0x30);
@@ -3334,7 +3334,7 @@ extern f64 mslSqrt(f32, f32, f32, f32, f32);
  * radius: compare the waypoint XZ (+0x24/+0x2C) to the vehicle XZ (+0x60/+0x68),
  * and if within the waypoint's radius (+0x34) clear the old waypoint's active flag
  * (+0x30), bump the index and set the new waypoint's flag. */
-void fn_80170DA8(void *route, void *vehicle) {
+void advanceRouteWaypoint(void *route, void *vehicle) {
     u8 *base;
     u8 *item;
     s32 index;
