@@ -222,41 +222,45 @@ extern const char lbl_8032C0C8[];
 // Build the list of bound sets by draining the opened resource table: each entry
 // becomes an item in a 0x90-byte collection that starts with room for 32 items.
 extern "C" void *buildBoundSetList(void) {
-    class Source {
+    /* Build a bound-set list from the resource table named by the caller (passed
+       through in r3): each table entry becomes a numbered-pair collection appended
+       to a 0x90-byte list that starts with room for 32 items. */
+    class ResourceTable {
     public:
         virtual void f0();
         virtual int next(int);
     };
     int index;
-    void *list;
-    void *table;
+    void *boundSets;
+    void *resourceTable;
     int size;
     void **entries;
     void *boundSet;
     const char *tag;
 
-    list = 0;
-    table = getQuietValueFile();
-    if (table != 0) {
+    boundSets = 0;
+    resourceTable = getQuietValueFile();
+    if (resourceTable != 0) {
         tag = kBoundSetTag;
-        list = operatorNew(0x90, tag);
-        if (list != 0) {
-            *(void **)((char *)list + 4) = (char *)list + 0x10;
-            *(int *)((char *)list + 12) = 0x20;
-            *(int *)((char *)list + 8) = 0;
-            *(void **)list = table;
+        boundSets = operatorNew(0x90, tag);
+        if (boundSets != 0) {
+            *(void **)((char *)boundSets + 4) = (char *)boundSets + 0x10;
+            *(int *)((char *)boundSets + 12) = 0x20;
+            *(int *)((char *)boundSets + 8) = 0;
+            *(void **)boundSets = resourceTable;
             index = 0;
-            while (((Source *)table)->next(index) != 0) {
+            /* readNumberedIntPairs() picks the entry pointer up from the next() result in r3 */
+            while (((ResourceTable *)resourceTable)->next(index) != 0) {
                 boundSet = readNumberedIntPairs();
-                size = *(int *)((char *)list + 8);
+                size = *(int *)((char *)boundSets + 8);
                 index++;
-                entries = *(void ***)((char *)list + 4);
-                *(int *)((char *)list + 8) = size + 1;
+                entries = *(void ***)((char *)boundSets + 4);
+                *(int *)((char *)boundSets + 8) = size + 1;
                 entries[size] = boundSet;
             }
         }
     }
-    return list;
+    return boundSets;
 }
 #pragma cplusplus reset
 #pragma scheduling on
