@@ -534,17 +534,17 @@ extern float lbl_80564064, lbl_80564068, lbl_8056406C;
 void getCurrentCameraTransform(u32 *outTransform, f32 *outFov) {
     struct Pair2 { u32 x, y; };
     unsigned char *out = (unsigned char *)outTransform;
-    if (*(unsigned char *)&lbl_8049FD58 != 0) {
-        fn_8027656C(lbl_8049FE98 + 4, lbl_8049FE98 + 0x34, 0);
+    if (blendRecord0.active != 0) {
+        fn_8027656C((unsigned char *)&currentCamera + 4, (unsigned char *)&currentCamera + 0x34, 0);
     }
-    *(struct Pair2 *)(out + 0x00) = *(struct Pair2 *)(lbl_8049FE98 + 0x04);
-    *(struct Pair2 *)(out + 0x08) = *(struct Pair2 *)(lbl_8049FE98 + 0x0c);
-    *(struct Pair2 *)(out + 0x10) = *(struct Pair2 *)(lbl_8049FE98 + 0x14);
-    *(struct Pair2 *)(out + 0x18) = *(struct Pair2 *)(lbl_8049FE98 + 0x1c);
-    *(u32 *)(out + 0x20) = *(u32 *)(lbl_8049FE98 + 0x24);
-    *(struct Pair2 *)(out + 0x24) = *(struct Pair2 *)(lbl_8049FE98 + 0x28);
-    *(u32 *)(out + 0x2c) = *(u32 *)(lbl_8049FE98 + 0x30);
-    *outFov = *(f32 *)(lbl_8049FE98 + 0x34);
+    *(struct Pair2 *)(out + 0x00) = *(struct Pair2 *)((unsigned char *)&currentCamera + 0x04);
+    *(struct Pair2 *)(out + 0x08) = *(struct Pair2 *)((unsigned char *)&currentCamera + 0x0c);
+    *(struct Pair2 *)(out + 0x10) = *(struct Pair2 *)((unsigned char *)&currentCamera + 0x14);
+    *(struct Pair2 *)(out + 0x18) = *(struct Pair2 *)((unsigned char *)&currentCamera + 0x1c);
+    *(u32 *)(out + 0x20) = *(u32 *)((unsigned char *)&currentCamera + 0x24);
+    *(struct Pair2 *)(out + 0x24) = *(struct Pair2 *)((unsigned char *)&currentCamera + 0x28);
+    *(u32 *)(out + 0x2c) = *(u32 *)((unsigned char *)&currentCamera + 0x30);
+    *outFov = *(f32 *)((unsigned char *)&currentCamera + 0x34);
 }
 
 /* Points the current camera at the record named `name` - at the "rddefault"
