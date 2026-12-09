@@ -1718,25 +1718,25 @@ extern long sEpChalVal;
 __declspec(section ".rodata") extern long sEpChalVal;
 #pragma use_lmw_stmw off
 /* Temporarily switch mode/context, apply settings, run action on "ep_chal.val", then restore state. */
-void loadChallengeEventEntry(long arg0, long arg1, long arg2, long arg3) {
-    long temp_r3;
-    long temp_r3_2;
-    long temp_r3_3;
-    temp_r3 = getGameMode();
-    if (temp_r3 != 0x130) {
-        if (temp_r3 != 0x134) unloadModeResources();
+/* Temporarily switch to mode 0x130 and the given ident slot, load "ep_chal.val" into the table and run the challenge action, then restore the saved state. */ void loadChallengeEventEntry(long valueTable, long identSlot, long context, long arg3) {
+    long savedMode;
+    long savedIdentSlot;
+    long currentMode;
+    savedMode = getGameMode();
+    if (savedMode != 0x130) {
+        if (savedMode != 0x134) unloadModeResources();
         loadModeResourcesThunk(0x130);
     }
-    temp_r3_2 = getCurrentIdentSlot();
-    if (temp_r3_2 != arg1) selectIdentSlot(arg1);
-    acquireEventPathOracle(arg2);
-    loadValueFileIntoTable(arg0, &sEpChalVal, 1);
-    if (temp_r3_2 != arg1) selectIdentSlot(temp_r3_2);
+    savedIdentSlot = getCurrentIdentSlot();
+    if (savedIdentSlot != identSlot) selectIdentSlot(identSlot);
+    acquireEventPathOracle(context);
+    loadValueFileIntoTable(valueTable, &sEpChalVal, 1);
+    if (savedIdentSlot != identSlot) selectIdentSlot(savedIdentSlot);
     releaseEventPathOracle();
-    temp_r3_3 = getGameMode();
-    if (temp_r3 != temp_r3_3) {
-        if (temp_r3_3 != 0x134) unloadModeResources();
-        if (temp_r3 != 0x134) loadModeResourcesThunk(temp_r3);
+    currentMode = getGameMode();
+    if (savedMode != currentMode) {
+        if (currentMode != 0x134) unloadModeResources();
+        if (savedMode != 0x134) loadModeResourcesThunk(savedMode);
     }
 }
 
