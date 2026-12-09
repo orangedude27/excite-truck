@@ -101,7 +101,7 @@ extern unsigned char lbl_8055F450; /* set while the credits may be skipped (read
 
 extern int fn_8020A69C(void);
 extern void musicRequestSong(int);
-extern void fn_80265A74(void);
+extern void requestCreditsFadeOut(void);
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_802ECF00(int);
@@ -124,7 +124,7 @@ extern void *Credits_DestroyPage(void *, int);
  * "credits.val" table and hands the entry named "credits_page" to showCreditsPage, which builds
  * the credits_page_items list and posts the request that shows them, then pops the movie
  * again.  The music song is switched to 1 for the walk and restored at the end; fadeOut and
- * fadeIn ask for the screen fade before and after it (fn_80265A74 = "fade_out",
+ * fadeIn ask for the screen fade before and after it (requestCreditsFadeOut = "fade_out",
  * fn_80265940 = "fade_in"), and skip is the flag fn_80265B5C reports the credits as
  * finished on.  Returns nothing; does nothing at all if credits.val is missing.
  */
@@ -144,7 +144,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     prevSong = fn_8020A69C();
     musicRequestSong(1);
     if (fadeOutOrIndex != 0) {
-        fn_80265A74();
+        requestCreditsFadeOut();
     }
     valList = getQuietValueFile((void *)(base + CREDITS_VAL_NAME));
     if (valList != 0) {
@@ -163,7 +163,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
             fadeOutOrIndex++;
         }
         musicRequestSong(-1);
-        fn_80265A74();
+        requestCreditsFadeOut();
         if (fn_802ECF04() == 0) {
             Abend_Panic(base + CREDITS_POP_FAIL_MSG);
         }
@@ -1355,7 +1355,7 @@ extern void registerFadeOutTrail(void);
 extern void checkFadeOutTrailDone(void);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80265A74(void)
+void requestCreditsFadeOut(void)
 {
   struct Header
   {
