@@ -104,7 +104,7 @@ extern s32 fn_802BAA68(s32, void *);
 extern void fn_8016CDE0(void *);
 extern void *destroyObjectWithChildren(void *, s32);
 extern void *destroyObjectWithHandle(void *, int);
-extern int fn_8016C25C(int, int);
+extern int destroyObjectSimple(int, int);
 extern f32 lbl_80561984;
 extern int getCurrentIdentSlot();
 typedef struct { s32 w[12]; } Blk8016C768;
@@ -623,7 +623,7 @@ void *destroyObjectWithChildren(void *object, s32 freeSelf) {
             secondChild = *((void **)object + 1);
             *(void **)object = 0;
             if (secondChild != 0) {
-                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)secondChild + 0xC), fn_8016C25C);
+                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)secondChild + 0xC), destroyObjectSimple);
                 if (secondChild != 0) {
                     *(s32 *)secondChild = 0;
                     *((s32 *)secondChild + 1) = 0;
@@ -640,7 +640,7 @@ void *destroyObjectWithChildren(void *object, s32 freeSelf) {
 
 /* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
    when deleteFlag > 0, then return object. */
-int fn_8016C25C(int object, int deleteFlag) {
+int destroyObjectSimple(int object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) { fn_80128668((void *)object); }
     return object;
 }
@@ -918,7 +918,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
         }
         {
             s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count * 0x38 + 0x10, str + 0x14C);
-            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD10, (void *)fn_8016C25C, 0x38, count);
+            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD10, (void *)destroyObjectSimple, 0x38, count);
             list->data = r;
             list->count = count;
             list->index = 0;
