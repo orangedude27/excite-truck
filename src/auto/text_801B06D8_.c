@@ -1071,7 +1071,7 @@ extern char sDeityCenterLineName[], sDeityRacingLineName[];
 extern void updatePathFollowerRange(void *);
 #pragma push
 #pragma cplusplus on
-extern "C" void updateDeitySlot(void *slotArg) {
+extern "C" void updateDeitySlot(void *slotData) {
     /* One pass over a 0x80-byte slot of the AI-truck slot table (sDeitySlotTable).
      * The resource manager singleton (getSceneCallbackSingleton) answers for the slot's index
      * (slot+0x60): its +0x10 method returns the id held by the manager's helper
@@ -1108,7 +1108,7 @@ extern "C" void updateDeitySlot(void *slotArg) {
         u8 pad5c[4];                        /* +0x5C: entity this slot belongs to */
         s32 index;                          /* +0x60: passed to the manager */
     };
-    Slot *slot = (Slot *)slotArg;
+    Slot *slot = (Slot *)slotData;
     ResourceManager *manager = (ResourceManager *)getSceneCallbackSingleton();
     s32 helperId = manager->getHelperId(slot->index);
     RequestObject *helperEntry = slot->helperEntry;
