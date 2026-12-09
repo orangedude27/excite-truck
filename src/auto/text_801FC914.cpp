@@ -1267,7 +1267,7 @@ static inline void SwapEndianRecords(unsigned char *b, int count) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fn_801FE568(void *arg0, unsigned char *p)
+extern "C" void swapArchiveEndian(void *arg0, unsigned char *p)
 {
   unsigned char a;
   unsigned char a_b2;
