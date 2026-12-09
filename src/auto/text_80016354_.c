@@ -528,8 +528,8 @@ __declspec(section ".sdata") extern char lbl_80558BE8[];
 extern int sscanf(const char *, const char *, ...);
 #pragma push
 #pragma processor gekko
-#pragma dont_inline fn_80016DD8
-int fn_80016DD8(const char *arg0) {
+#pragma dont_inline parseColorString
+int parseColorString(const char *arg0) {
     unsigned int hex, red, green, blue;
     int c;
     int first = *(const unsigned char *)arg0;
@@ -624,7 +624,7 @@ __declspec(section ".sdata") extern char lbl_80558C10[];
 __declspec(section ".sdata") extern char lbl_80558BD0[];
 extern char *gameStrrchr(char *, int);
 extern "C" char *getLocalizedText(char *);
-extern int fn_80016DD8(const char *);
+extern int parseColorString(const char *);
 extern int fn_8013C8E8(char *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
@@ -755,7 +755,7 @@ extern "C" void fn_80017010(void *arg0) {
         boundedSprintf(sp28, 0x20, base + 0x124, *(int *)(entry + 0x98) + 1);
         s = ((Interface *)arg0)->m4(sp28, 0);
         if (s != (char *)0) {
-            *(int *)(entry + 0x64 + *(int *)(entry + 0x98) * 4) = fn_80016DD8(s);
+            *(int *)(entry + 0x64 + *(int *)(entry + 0x98) * 4) = parseColorString(s);
         } else {
             int idx = *(int *)(entry + 0x98);
             if (idx != 0) break;
