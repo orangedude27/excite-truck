@@ -87,7 +87,7 @@ extern u8 lbl_8041E180[];        /* .data */
 extern u32 lbl_8055E3C0;         /* .sbss */
 extern u8 lbl_80421F80[];        /* .data */
 extern u32 lbl_8055E0AC;         /* .sbss */
-extern u8 __tmpContextLeagueMap[0x10];    /* .bss */
+extern u8 sContextLeagueMap[0x10];    /* .bss */
 extern u8 lbl_804303E0[0x38];    /* .bss */
 extern u32 lbl_8055E650;         /* .sbss */
 extern u32 lbl_8055E764;         /* .sbss */
