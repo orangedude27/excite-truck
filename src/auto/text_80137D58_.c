@@ -502,7 +502,7 @@ void *findLowestIndexNode(void *arg0) {
 
 void freeNewArrayBlock(void *);
 void fn_8013530C(void *, int);
-void fn_80135DC4(void *, int, int);
+void initLineSampler(void *, int, int);
 void fn_80135F64(void *, void *, void *, int, int);
 void fn_80136068(void *, void *, int);
 void *findHighestIndexNode(void *);
@@ -520,7 +520,7 @@ void recomputeLineNodeLayout(void *lineObject, int resource) {
     struct LineNode *node;
     struct LineNode *head;
 
-    fn_80135DC4(work, 1, resource);
+    initLineSampler(work, 1, resource);
     head = *(struct LineNode **)((char *)lineObject + 0x1C);
     fn_80135F64(work, head, (char *)head + 8, 0, 0);
     node = *(struct LineNode **)((char *)lineObject + 0x1C);

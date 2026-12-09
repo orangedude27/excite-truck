@@ -173,7 +173,7 @@ extern int lbl_8055C4B4;
 extern int lbl_8055C4B8;
 extern float lbl_8055C4BC;
 extern float lbl_80563C30;
-extern void fn_80135DC4(void *, int, int);
+extern void initLineSampler(void *, int, int);
 extern float fn_80134E34(float);
 extern void samplePathAtDistance(int *, void *, float);
 extern float lbl_80563C28;
@@ -1602,7 +1602,7 @@ void fn_80268358(void *arg0) {
         }
         inner = 0;
         do {
-            fn_80135DC4(&frame.obj, 0, 0);
+            initLineSampler(&frame.obj, 0, 0);
             p = frame.obj.ptr;
             b = *(void **)((char *)p + 0x14);
             x = *(float *)p + frame.obj.frac * (*(float *)b - *(float *)p);
@@ -1820,7 +1820,7 @@ void fn_80268D94(void) {
         int field54;
         int field58;
     } object;
-    fn_80135DC4(&object, 0, 0);
+    initLineSampler(&object, 0, 0);
     fn_80268BD4(lbl_80499920, *(int *)((char *)object.context + 0x1C), lbl_80563C20, lbl_80563C98);
     if (object.resource != 0) {
         ((void (*)(int))freeNewArrayBlock)(object.resource);
@@ -1847,7 +1847,7 @@ void fn_80268E00(void) {
         int field58;
     } object;
 
-    fn_80135DC4(&object, 0, 0);
+    initLineSampler(&object, 0, 0);
     samplePathAtDistance((int *)&result, &object, fn_80134E34(lbl_80563C28));
     if (result.value == 0) {
         result.value = *(int *)((char *)object.context + 0x1C);
@@ -2232,7 +2232,7 @@ void cameraSetWantedSubject(int subjectIndex, int cameraIndex) {
     ((Camera *)fn_80267EE4(cameraIndex))->wantedSubject = subjectIndex;
 }
 extern void fn_802735F4(int, int);
-extern void fn_80135DC4(void *, int, int);
+extern void initLineSampler(void *, int, int);
 extern float fn_80134E34(float);
 extern void samplePathAtDistance(int *, void *, float);
 extern void freeNewArrayBlock(void);

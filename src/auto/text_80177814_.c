@@ -1056,7 +1056,7 @@ extern void fn_80129C80(int, int, int);
 extern int fn_8012F3CC(int);
 extern void fn_8012F43C(void *);
 extern void fn_8012F418(void *);
-extern int fn_80135DC4(int, int, int);
+extern int initLineSampler(int, int, int);
 extern int fn_80137C74(void);
 extern int fn_80178678(void *, void **, int);
 extern void fn_80179320(void);
@@ -1131,7 +1131,7 @@ void fn_80178DD4(int arg0)
   __repair_result_value = operatorNew(0x68, table + 0x220);
   if (__repair_result_value != 0)
   {
-    value = fn_80135DC4(value, 0, 0);
+    value = initLineSampler(value, 0, 0);
   }
   lbl_8055E414 = (void *) value;
   memset(base + 0x32F0, 0, 0x840);

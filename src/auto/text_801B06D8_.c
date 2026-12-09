@@ -7,7 +7,7 @@ extern void *fn_801B83A0(void);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern void *fn_80156A40(void);
 extern void *operatorNew(s32, const char *);
-extern void *fn_80135DC4(void *, s32, void *);
+extern void *initLineSampler(void *, s32, void *);
 extern void *fn_801352B8(void);
 extern char sDeityCenterLineName[], sDeityRacingLineName[];
 
@@ -903,7 +903,7 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
      * the slot index (+0x60/+0x6C) and the entity's metadata (+0x5C), store the
      * slot number (index+1) at +8, then build the slot's two request objects with
      * the resource manager singleton (fn_80156A40): a 0x68-byte center-line
-     * object ("Deity:center_line") initialized by fn_80135DC4 with the manager's
+     * object ("Deity:center_line") initialized by initLineSampler with the manager's
      * helper id for this index, and a 0x34-byte racing-line object
      * ("Deity:racing_line") built by fn_801352B8 and linked to the center-line
      * object at +0x30.  The manager's picked object for this index goes into the
@@ -932,7 +932,7 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
     centerLine = operatorNew(0x68, sDeityCenterLineName);
     if (centerLine != 0) {
         lineId = ((Manager *)manager)->getHelperId(index);
-        centerLine = fn_80135DC4(centerLine, 1, lineId);
+        centerLine = initLineSampler(centerLine, 1, lineId);
     }
     *(void**)((u8*)slot + 0x58) = centerLine;
     racingLine = operatorNew(0x34, sDeityRacingLineName);
@@ -1063,7 +1063,7 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
 
 extern void *fn_80156A40(void);
 extern void *operatorNew(s32, const char *);
-extern void *fn_80135DC4(void *, s32, void *);
+extern void *initLineSampler(void *, s32, void *);
 extern void *fn_801352B8(void);
 extern char sDeityCenterLineName[], sDeityRacingLineName[];
 extern void fn_80135F4C(void *);

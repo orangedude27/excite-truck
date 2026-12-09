@@ -612,7 +612,7 @@ extern void fn_80135EA8(void *, s32, s32);
 extern void fn_80135F4C(void *);
 extern s32 lbl_8032BE6C[];
 #pragma cplusplus on
-extern "C" void *fn_80135DC4(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void *initLineSampler(void *arg0, s32 arg1, s32 arg2) {
     /* Construct/init this object: run base init, set vtable/fields to defaults,
        resolve a default resource via fn_80156A40/f0 when arg2 is 0, then if the
        virtual setup (f1) succeeds either initialize the field50 buffer from data
