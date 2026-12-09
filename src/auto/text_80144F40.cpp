@@ -1756,24 +1756,24 @@ extern "C" void fn_801474EC(void *arg0, const char *arg1, ...) {
 #pragma dont_inline reset
 #pragma scheduling on
 /* Formats a printf-style message and sends it through the object's second virtual handler; logs when the text would exceed the 0x200-byte buffer. */
-extern "C" void setUiTextRaw(void *arg0, s32 arg1, const char *format, ...) {
+/* Format `format` and the varargs into a 0x200-byte buffer and pass it to the text drawer of the UI element that `target`'s vtable slot 1 returns; panic if the text fills the buffer. */ extern "C" void setUiTextRaw(void *target, s32 arg1, const char *format, ...) {
     class V {
     public:
         virtual void f0();
         virtual void *f1();
     };
-    char buffer[0x200];
+    char text[0x200];
     va_list args;
-    void *result = ((V *)arg0)->f1();
-    if (result != 0) {
+    void *uiElement = ((V *)target)->f1();
+    if (uiElement != 0) {
         va_start(args, format);
-        vsprintf(buffer, format, args);
+        vsprintf(text, format, args);
         va_end(args);
-        if (strlen(buffer) >= 0x200) {
-            s32 length = strlen(buffer);
+        if (strlen(text) >= 0x200) {
+            s32 length = strlen(text);
             Abend_Panic(lbl_8032D1A4, length, format);
         }
-        drawTextEntryRaw(result, (u32)buffer);
+        drawTextEntryRaw(uiElement, (u32)text);
     }
 }
 
