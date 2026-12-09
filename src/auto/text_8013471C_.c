@@ -250,7 +250,7 @@ void fn_80134998(void) {
  * holding its car/actor index and a reset flag), resets its entry in the global
  * "Proxer" object currentProxer (fn_80136CB8 = fn_80136D20 update + zero its smoothed
  * values), runs the per-car hook fn_8013A200 (an empty stub) and sets the flag so the
- * next flush (fn_80134A8C) re-initializes that car again. */
+ * next flush (updateAIProximity) re-initializes that car again. */
 void fn_801349C4(void) {
     extern void fn_80136CB8(void *, s32);
     extern void fn_8013A200(s32);
@@ -296,7 +296,7 @@ void fn_80134A88(void) {
 /* Flushes per-entry pending changes: for each active entry in the table, applies
  * the enabled/disabled state transition, clears its flag, notifies by value, then
  * finalizes the owner context and runs end-of-frame updates. */
-void fn_80134A8C(void) {
+void updateAIProximity(void) {
     extern void *lbl_8042F758[];
     extern void *currentProxer;
     extern void *lbl_8055E0B0;

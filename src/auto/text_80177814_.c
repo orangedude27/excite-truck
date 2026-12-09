@@ -324,7 +324,7 @@ int fn_801C5B60(void);
 void fn_801B841C(void);
 void fn_801C4CE8(void);
 void fn_801D47F8(void);
-void fn_80134A8C(void);
+void updateAIProximity(void);
 void fn_80134B50(void);
 void refreshNextObjectBasis(void);
 void fn_80177EE4(void);
@@ -427,7 +427,7 @@ void fn_80177F40(void)
     {
       if (fn_801C5B60() == 0)
       {
-        fn_80134A8C();
+        updateAIProximity();
       }
     }
     else
