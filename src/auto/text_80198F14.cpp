@@ -3505,7 +3505,7 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
 }
 
 /* Store an effect in the manager, dispatch its setup callback, and expand the bounding radius. */
-extern "C" void addCollisionGroupChild(void* arg0, void* arg1) {
+extern "C" void addCollisionGroupChild(void* group, void* shape) {
     extern f32 PSVECMag(const Vec*);
     extern f32 lbl_805622E8;
     struct EffectArg {
@@ -3521,22 +3521,28 @@ extern "C" void addCollisionGroupChild(void* arg0, void* arg1) {
         virtual void v12(); virtual void v13();
         virtual void Call(s32, void*);
     };
-    EffectArg* effect = (EffectArg*)arg1;
-    *(void**)((u8*)arg0 + (*(s32*)((u8*)arg0 + 0x174) << 2) + 0x24) = arg1;
-    u8* record = (u8*)arg0 + (*(s32*)((u8*)arg0 + 0x174) << 4);
+    /* Add a collision shape as a child of a physics group: append the shape pointer
+       to the child array at +0x24 (count at +0x174), cache its position and radius
+       in the group's inline record slot (+0x64, 0x10 bytes each), run the group's
+       setup dispatch (vtable slot 0x40) with the group type at +0x20, grow the
+       group's bounding radius at +0x178/+0x170 to mag(position) + radius + 0.5
+       when larger, and bump the child count. */
+    EffectArg* effect = (EffectArg*)shape;
+    *(void**)((u8*)group + (*(s32*)((u8*)group + 0x174) << 2) + 0x24) = shape;
+    u8* record = (u8*)group + (*(s32*)((u8*)group + 0x174) << 4);
     *(f32*)(record + 0x64) = effect->position.x;
     *(f32*)(record + 0x68) = effect->position.y;
     *(f32*)(record + 0x6C) = effect->position.z;
     *(f32*)(record + 0x70) = effect->radius;
-    ((Dispatch*)*(void**)((u8*)arg0 + (*(s32*)((u8*)arg0 + 0x174) << 2) + 0x24))->Call(*(s32*)((u8*)arg0 + 0x20), record);
+    ((Dispatch*)*(void**)((u8*)group + (*(s32*)((u8*)group + 0x174) << 2) + 0x24))->Call(*(s32*)((u8*)group + 0x20), record);
     f32 length = PSVECMag(&effect->position);
     f32 value = length + effect->radius;
     value = lbl_805622E8 + value;
-    if (value > *(f32*)((u8*)arg0 + 0x178)) {
-        *(f32*)((u8*)arg0 + 0x178) = value;
-        *(f32*)((u8*)arg0 + 0x170) = value;
+    if (value > *(f32*)((u8*)group + 0x178)) {
+        *(f32*)((u8*)group + 0x178) = value;
+        *(f32*)((u8*)group + 0x170) = value;
     }
-    *(s32*)((u8*)arg0 + 0x174) = *(s32*)((u8*)arg0 + 0x174) + 1;
+    *(s32*)((u8*)group + 0x174) = *(s32*)((u8*)group + 0x174) + 1;
 }
 
 // Sets a group's primary child and copies the child's center position into the group's cached position.
