@@ -100,7 +100,7 @@ int fn_80128668(void *);
 void freeArrayWithCallback(int, void (*)(void));
 extern char lbl_804BFFE8[];
 extern int sRenderEntryCache[];
-extern char lbl_8055CEC8;
+extern char sXlteNameBuf;
 extern int sXlteTypeTag;
 extern char sXLFanEmitterTextureNotFoundMsg[];
 extern int fn_802B110C(void *, char *);
@@ -197,7 +197,7 @@ void *acquireRenderEntry(int slot, void *source) {
     struct List *list;
     void **items;
     if (entry == 0) {
-        name = (char *)&lbl_8055CEC8;
+        name = (char *)&sXlteNameBuf;
         entry = (struct Entry *)operatorNew(0x10, (void *)&sXlteTypeTag);
         if (entry) {
             entry->name = name;
