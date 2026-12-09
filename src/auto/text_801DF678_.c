@@ -493,7 +493,7 @@ extern "C" void drawWhiteoutFlash(void) {
 }
 #pragma pop
 #pragma cplusplus on
-extern "C" void fn_801D0DFC(void *);
+extern "C" void unregisterManager(void *);
 extern "C" void releaseTextureRef(int);
 extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
     /* Scalar deleting destructor for the effect manager (the object fn_801DF6FC
@@ -546,7 +546,7 @@ extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
 
         if (manager != 0) {
             *(void **)manager = sNw4rEffectVTable;            /* base-class vtable */
-            fn_801D0DFC(manager);                        /* base-class destructor */
+            unregisterManager(manager);                        /* base-class destructor */
         }
         if (shouldFree > 0)
             fn_80128668(manager);

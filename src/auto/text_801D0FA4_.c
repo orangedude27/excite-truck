@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 extern void fn_801D0DDC(void *);
-extern void fn_801D0DFC(void *);
+extern void unregisterManager(void *);
 extern void fn_80128668(void *);
 extern s32 lbl_8055E8FC;
 extern u8 sNw4rEffectVTable[16];
@@ -30,7 +30,7 @@ void *fn_801D1008(void *object, s32 shouldDelete) {
         lbl_80438858[count] = 0;
         if (object != 0) {
             *(void **)object = sNw4rEffectVTable;
-            fn_801D0DFC(object);
+            unregisterManager(object);
         }
         if (shouldDelete > 0) fn_80128668(object);
     }

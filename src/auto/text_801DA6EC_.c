@@ -314,7 +314,7 @@ check:
 #pragma scheduling reset
 extern void fn_801D9F44(void *, int);
 extern void fn_801D9F24(void *);
-extern void fn_801D0DFC(void *);
+extern void unregisterManager(void *);
 #pragma scheduling off
 void *pathmanDestroy(void *object, int freeFlag) {
     #pragma scheduling invalid_target
@@ -333,7 +333,7 @@ void *pathmanDestroy(void *object, int freeFlag) {
         }
         if (object != 0) {
             *(void **)object = sNw4rEffectVTable;
-            fn_801D0DFC(object);
+            unregisterManager(object);
         }
         if (freeFlag > 0)
             fn_80128668(object);
