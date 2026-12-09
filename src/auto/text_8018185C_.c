@@ -3673,30 +3673,30 @@ extern float __fabsf(float);
 __declspec(section ".data") extern float s_floatEpsilon;
 extern void fn_801A1474(void *, float);
 /* Update the object's scale factor and recompute cached values derived from it when the new scale differs significantly. */
-void updateVehicleScale(void *arg0, float newScale) {
-    char *p = (char *)arg0;
-    double d = __fabsf(*(float *)(p + 0x5E4) - newScale);
-    float diff = (float)d;
-    if (!(diff <= s_floatEpsilon)) {
-        double scaleDouble = newScale;
+/* Sets the vehicle's scale factor at +0x5E4 when it changed by more than s_floatEpsilon, rescaling the +0x268 sub-object and the cached size fields (area fields by scale^2, lengths by scale), then re-applies tuning via applyVehicleTuning. */ void updateVehicleScale(void *vehicle, float newScale) {
+    char *base = (char *)vehicle;
+    double absDelta = __fabsf(*(float *)(base + 0x5E4) - newScale);
+    float delta = (float)absDelta;
+    if (!(delta <= s_floatEpsilon)) {
+        double scaleAsDouble = newScale;
         float scale;
         float scaleSquared;
-        *(float *)(p + 0x5E4) = newScale;
-        fn_801A1474((void *)*(int *)(p + 0x268), (float)scaleDouble);
-        scale = *(float *)(p + 0x5E4);
+        *(float *)(base + 0x5E4) = newScale;
+        fn_801A1474((void *)*(int *)(base + 0x268), (float)scaleAsDouble);
+        scale = *(float *)(base + 0x5E4);
         scaleSquared = scale * scale;
-        *(float *)(p + 0x330) = *(float *)(p + 0x468) * scaleSquared;
-        *(float *)(p + 0x334) = *(float *)(p + 0x46C) * scaleSquared;
-        *(float *)(p + 0x338) = *(float *)(p + 0x470) * scaleSquared;
-        *(float *)(p + 0x344) = *(float *)(p + 0x47C) * scale;
-        *(float *)(p + 0x33C) = *(float *)(p + 0x474) * scale;
-        *(float *)(p + 0x340) = *(float *)(p + 0x478) * scale;
-        *(float *)(p + 0x34C) = *(float *)(p + 0x484) * scale;
-        *(float *)(p + 0x3AC) = scale * *(float *)(p + 0x4E4);
-        *(float *)(p + 0x3D0) = scale * *(float *)(p + 0x508);
-        *(float *)(p + 0x3F4) = scale * *(float *)(p + 0x52C);
-        *(float *)(p + 0x418) = scale * *(float *)(p + 0x550);
-        ((void (*)(void *))applyVehicleTuning)(arg0);
+        *(float *)(base + 0x330) = *(float *)(base + 0x468) * scaleSquared;
+        *(float *)(base + 0x334) = *(float *)(base + 0x46C) * scaleSquared;
+        *(float *)(base + 0x338) = *(float *)(base + 0x470) * scaleSquared;
+        *(float *)(base + 0x344) = *(float *)(base + 0x47C) * scale;
+        *(float *)(base + 0x33C) = *(float *)(base + 0x474) * scale;
+        *(float *)(base + 0x340) = *(float *)(base + 0x478) * scale;
+        *(float *)(base + 0x34C) = *(float *)(base + 0x484) * scale;
+        *(float *)(base + 0x3AC) = scale * *(float *)(base + 0x4E4);
+        *(float *)(base + 0x3D0) = scale * *(float *)(base + 0x508);
+        *(float *)(base + 0x3F4) = scale * *(float *)(base + 0x52C);
+        *(float *)(base + 0x418) = scale * *(float *)(base + 0x550);
+        ((void (*)(void *))applyVehicleTuning)(vehicle);
     }
 }
 #pragma pop
