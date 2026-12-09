@@ -116,7 +116,7 @@ float fn_80135278(float *a, float *b, float *c) {
 }
 #pragma scheduling invalid_target
 #pragma scheduling on
-void *fn_801352B8(Unk_80135278 *follower) {
+void *constructPathFollower(Unk_80135278 *follower) {
     /* Construct a path follower: install the PathFollower vtable, initialise its
      * embedded sample (no node, zero fraction, "not found" tag), then reset state. */
     Unk_80135278 *self;
@@ -629,7 +629,7 @@ extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
         volatile s32 sampleState; /* +0x58 */
     };
     LineSampler *s = (LineSampler *)self;
-    ((void (*)(void *))fn_801352B8)(self);
+    ((void (*)(void *))constructPathFollower)(self);
     s->sampleState = 0;
     *(s32 **)s = sLineSamplerVTable;
     s->sampleCount = 0;
@@ -720,7 +720,6 @@ void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     float h;
     float b;
     a = -v[4]; z = lbl_80561320;
-    p = (Unk_80135278 *)obj->unk_4;
     obj->unk_44 = z;
     b = v[6];
     obj->unk_4c = z;

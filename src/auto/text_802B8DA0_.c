@@ -1027,7 +1027,7 @@ void fn_802BA004(void) {
 
 #pragma cplusplus on
 extern "C" int KERNEL_GetTimeMs(void *);
-extern "C" void fn_801352B8(void *);
+extern "C" void constructPathFollower(void *);
 extern "C" void fn_80135D60(void *, void *);
 extern "C" void *fn_80156A40(void);
 extern "C" void *acquireRoadRecord(int);
@@ -1044,7 +1044,7 @@ extern "C" char lbl_8034A9C0[];
 extern "C" char lbl_8034A064[];
 extern "C" double lbl_80564CD0;
 extern "C" float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
-extern void fn_801352B8(void *);
+extern void constructPathFollower(void *);
 extern void fn_80135D60(void *, void *);
 extern void *fn_80156A40(void);
 extern void *acquireRoadRecord(int);
@@ -1106,7 +1106,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     };
     struct Follower {
         int f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30;
-        Follower() { fn_801352B8(this); }
+        Follower() { constructPathFollower(this); }
         ~Follower() { fn_8013530C(this, -1); }
     };
     struct ScopedTimer {

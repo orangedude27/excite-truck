@@ -460,7 +460,7 @@ public:
     virtual void d3(int);
 };
 #pragma cplusplus reset
-extern void fn_801352B8(void *);
+extern void constructPathFollower(void *);
 extern float lbl_80562144, lbl_80562180;
 extern const char sAIDriverVTable[];
 #pragma cplusplus on
@@ -482,8 +482,8 @@ extern "C" void *constructAIDriver(void *driver) {
     *(int *)((char *)driver + 0xA0) = zero;
     *(int *)((char *)driver + 0xB8) = minusOne;
     *((char *)driver + 0xB4) = zero;
-    fn_801352B8(obj);
-    fn_801352B8(obj + 0x34);
+    constructPathFollower(obj);
+    constructPathFollower(obj + 0x34);
     *(float *)(obj + 0x68) = lbl_80562180;
     ((Dummy_801938F4 *)(obj + 0x34))->d1(0);
     ((Dummy_801938F4 *)obj)->d1(0);

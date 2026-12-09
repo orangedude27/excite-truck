@@ -765,7 +765,7 @@ void fn_8001B450(int index) {
     *(int *)&gMapMarkerRecords[index * 0x14 + 4] = -1;
 }
 
-extern void fn_801352B8(void *);
+extern void constructPathFollower(void *);
 extern int fn_80135D60(void *, int);
 extern void fn_8013530C(void *, int);
 extern void beginDrawListPass(int);
@@ -786,7 +786,7 @@ void fn_8001B478(int arg0, float farg0) {
     void *shape;
     void *node;
     void *head;
-    fn_801352B8(sp20);
+    constructPathFollower(sp20);
     if (fn_80135D60(sp20, arg0) == 0) {
         fn_8013530C(sp20, -1);
         return;

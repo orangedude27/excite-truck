@@ -3049,7 +3049,7 @@ struct Mgr_648 {
     virtual void m0(); virtual s32 m1(s32);
 };
 #pragma cplusplus off
-extern void *fn_801352B8(void *);
+extern void *constructPathFollower(void *);
 extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
@@ -3061,7 +3061,7 @@ extern char lbl_8055A120;
 extern char lbl_8055A128;
 extern float lbl_80561840;
 extern float lbl_8056186C;
-extern void *fn_801352B8(void *);
+extern void *constructPathFollower(void *);
 extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
@@ -3164,7 +3164,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       dir.y = dir.y * inv;
       if (((struct Obj2_648 *) obj2)->o10(lbl_8032FBA8, 1) != 0)
       {
-        fn_801352B8(obj);
+        constructPathFollower(obj);
         fn_80135D60(obj, ((struct Mgr_648 *) fn_80156A40())->m1(0));
         state.node = 0;
         state.id = 0x2710;

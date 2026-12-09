@@ -208,7 +208,7 @@ void fn_802A1584(void) {
 }
 #pragma scheduling on
 extern void *fn_80156A40(void);
-extern void fn_801352B8(void *);
+extern void constructPathFollower(void *);
 extern s32 fn_80135D60(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern void *fn_802A1040(void *, void *, void *);
@@ -265,7 +265,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
     plane = *(void **)((char *)path + 0x1C);
     outNormal[0] = *(float *)((char *)plane + 8);
     outNormal[1] = *(float *)((char *)plane + 0xC);
-    fn_801352B8(tracker);
+    constructPathFollower(tracker);
     node = ((ResourceManager *)fn_80156A40())->getStartNode(0);
     fn_80135D60(tracker, (s32)node);
     projection.node = 0;

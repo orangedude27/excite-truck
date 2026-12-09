@@ -2700,7 +2700,7 @@ struct Frame_8016FFEC {
 };
 #pragma cplusplus on
 extern "C" double mslSqrt(float, float, float, float, float);
-extern "C" void fn_801352B8(void *);
+extern "C" void constructPathFollower(void *);
 extern "C" void fn_8013530C(void *, int, float, float, float);
 extern "C" void fn_801355C0(void *, void *, int, void *, int);
 extern "C" int fn_80135D60(void *, int);
@@ -2839,7 +2839,7 @@ nx = s.f30 * inv;
 s.f30 = nx;
 s.f34 = s.f34 * inv;
 if (((Obj *)obj)->test(lbl_80330E04, 1, nx, inv, sqf) != 0) {
-fn_801352B8(s.query);
+constructPathFollower(s.query);
 fn_80135D60(s.query, ((Helper *)fn_80156A40())->h1(0));
 {
 *(void **)s.stk50 = 0;

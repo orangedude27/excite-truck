@@ -8,7 +8,7 @@ extern void *fn_801B83A0(void);
 extern void *fn_80156A40(void);
 extern void *operatorNew(s32, const char *);
 extern void *initLineSampler(void *, s32, void *);
-extern void *fn_801352B8(void);
+extern void *constructPathFollower(void);
 extern char sDeityCenterLineName[], sDeityRacingLineName[];
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -907,7 +907,7 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
      * the resource manager singleton (fn_80156A40): a 0x68-byte center-line
      * object ("Deity:center_line") initialized by initLineSampler with the manager's
      * helper id for this index, and a 0x34-byte racing-line object
-     * ("Deity:racing_line") built by fn_801352B8 and linked to the center-line
+     * ("Deity:racing_line") built by constructPathFollower and linked to the center-line
      * object at +0x30.  The manager's picked object for this index goes into the
      * racing-line object (+0x3C).  Metadata tagged "PCAR" at +0x10 increments
      * sPcarSlotCount. */
@@ -938,7 +938,7 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
     }
     *(void**)((u8*)slot + 0x58) = centerLine;
     racingLine = operatorNew(0x34, sDeityRacingLineName);
-    if (racingLine != 0) racingLine = fn_801352B8();
+    if (racingLine != 0) racingLine = constructPathFollower();
     *(void**)((u8*)slot + 0x3C) = racingLine;
     *(void**)((u8*)racingLine + 0x30) = *(void**)((u8*)slot + 0x58);
     lineId = ((Manager *)manager)->pickObject(index);
@@ -1066,7 +1066,7 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
 extern void *fn_80156A40(void);
 extern void *operatorNew(s32, const char *);
 extern void *initLineSampler(void *, s32, void *);
-extern void *fn_801352B8(void);
+extern void *constructPathFollower(void);
 extern char sDeityCenterLineName[], sDeityRacingLineName[];
 extern void fn_80135F4C(void *);
 #pragma push
