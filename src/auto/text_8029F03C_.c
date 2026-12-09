@@ -51,7 +51,7 @@ __declspec(section ".sdata") extern char lbl_8055CB60[];
 extern unsigned char gTrackEffectTable[];
 extern int gTrackEffectCount;
 extern unsigned char lbl_804B6E70[];
-extern int fn_800241DC(int *, void *, int, int, void *);
+extern int binarySearchTable(int *, void *, int, int, void *);
 extern int stricmp(const char *, const char *);
   extern int fn_8029FDF0(int *, int *);
   extern void fn_8028E528(void);
@@ -756,7 +756,7 @@ int findTrackEffectRecord(int arg0) {
     int key = arg0;
     if (arg0 <= 0)
         return 0;
-    return fn_800241DC(&key, table, count, 0x78, compare);
+    return binarySearchTable(&key, table, count, 0x78, compare);
 #undef table
 #undef count
 #undef compare
