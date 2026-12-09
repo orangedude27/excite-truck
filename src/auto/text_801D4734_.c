@@ -1753,26 +1753,26 @@ int fn_801D6508(int effect) {
 /* While active (state 2), after start delay iterate objects from getRegisteredObject
  * and apply fn_80267E40 to those passing optional filter fn_80139B5C; advance
  * to state 3 once start+duration has elapsed. */
-void updateTimedEffectCue(void *self) {
+/* Step a timed effect cue: while RUNNING and past the frame delay, report each registered object's value (through the optional polygon filter) to the value tracker, then finish once delay+length frames elapsed. */ void updateTimedEffectCue(void *self) {
     extern int fn_80139B5C(int, int);
     extern int getRegisteredObject(int);
     extern void fn_80267E40(int, float);
-    int object;
+    int obj;
     int index;
-    int filter;
+    int filterId;
     if (*(int *)((char *)self + 4) != 2) return;
     if (gFrameCount - *(int *)((char *)self + 0x1C) < *(int *)((char *)self + 8))
         goto finish;
     index = 0;
     goto fetch;
 process:
-    filter = *(int *)((char *)self + 0x14);
-    if (filter == 0 || fn_80139B5C(object, filter) != 0)
-        fn_80267E40(object, *(float *)((char *)self + 0x10));
+    filterId = *(int *)((char *)self + 0x14);
+    if (filterId == 0 || fn_80139B5C(obj, filterId) != 0)
+        fn_80267E40(obj, *(float *)((char *)self + 0x10));
     index++;
 fetch:
-    object = getRegisteredObject(index);
-    if (object != 0) goto process;
+    obj = getRegisteredObject(index);
+    if (obj != 0) goto process;
 finish:
     if (gFrameCount - *(int *)((char *)self + 0x1C) >= *(int *)((char *)self + 8) + *(int *)((char *)self + 0xC))
         *(int *)((char *)self + 4) = 3;
