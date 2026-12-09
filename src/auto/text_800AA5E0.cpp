@@ -938,7 +938,7 @@ extern "C" void fn_800A5954(void) {
 }
 
 extern "C" s32 fn_800A71D8(void *);
-extern "C" s32 fn_800A73A0(void *, s32, u32, s32, s32, s32);
+extern "C" s32 VFipdm_device_read(void *, s32, u32, s32, s32, s32);
 extern "C" s32 fn_800A7338(void *, s32 = 0);
 extern "C" s32 fn_800A7568(void *, s32);
 extern "C" s32 acquireResourceSlot(void *, s32 *);
@@ -2053,7 +2053,7 @@ extern "C" s32 fn_800A7338(void *object, s32 param) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern "C" s32 fn_800A73A0(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 VFipdm_device_read(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Read from an opened device/file object: require open & not-error flags, bind
        the object, reject offsets past end, clamp the length to the object size,
        then read via VFipdm_disk_transferSectors at the sector computed by fn_800A6FC4. */
@@ -27279,7 +27279,7 @@ struct VFiPFDeviceInfo {
     ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(object, -1, (void **)&page, &pageNo);
 
     /* The boot sector, read into the page's buffer. */
-    result = fn_800A73A0(VF_VOL_DEVICE(p), (s32)page->buffer, 0, 1, 0x200, (s32)&blocksRead);
+    result = VFipdm_device_read(VF_VOL_DEVICE(p), (s32)page->buffer, 0, 1, 0x200, (s32)&blocksRead);
     if (result) {
         if (result == VF_DEV_FAILED) { devErr = fn_800A71D8(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
         else result = -1;
@@ -27291,7 +27291,7 @@ struct VFiPFDeviceInfo {
     VF_VOL_NEXT_CLUSTER(p) = -1;
     if (VF_VOL_FAT_TYPE(p) == VF_FAT_TYPE_32) {
         /* FAT32 keeps its free-cluster counts in the FSInfo sector. */
-        result = fn_800A73A0(VF_VOL_DEVICE(p), (s32)page->buffer, VF_VOL_FSINFO_SECTOR(p), 1, 0x200, (s32)&blocksRead);
+        result = VFipdm_device_read(VF_VOL_DEVICE(p), (s32)page->buffer, VF_VOL_FSINFO_SECTOR(p), 1, 0x200, (s32)&blocksRead);
         if (result) {
             if (result == VF_DEV_FAILED) { devErr = fn_800A71D8(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
             else result = -1;
@@ -27355,7 +27355,7 @@ extern "C" s32 fn_800A76A0(void *);
 extern "C" s32 volReadSectors(void *arg0, s32 a, s32 b, s32 c, s32 d) {
     s32 result;
     s32 value;
-    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))fn_800A73A0)(*(void **)((u8 *)arg0 + 0x1FBC), a, b, c, *(u16 *)arg0, d);
+    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))VFipdm_device_read)(*(void **)((u8 *)arg0 + 0x1FBC), a, b, c, *(u16 *)arg0, d);
     if (result == 0) goto zero;
     if (result != 21) goto fail;
     value = ((s32 (* volatile)(void *))fn_800A71D8)(*(void **)((u8 *)arg0 + 0x1FBC));
