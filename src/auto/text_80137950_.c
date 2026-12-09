@@ -60,7 +60,7 @@ int getCurrentLeagueData(void) {
 #pragma inline_depth(0)
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void loadLeagueCarInfo(void) {
+/* Reads the current league's "Info" entry from "<name>.val" and stores its "car_wid"/"car_len" floats in the league data block. */ extern "C" void loadLeagueCarInfo(void) {
     /* Load "car_wid"/"car_len" for the current league's "Info" entry from "<name>.val". */
     struct ValList { virtual void v0(); virtual void *get(int); };
     struct ValItem {
@@ -71,15 +71,15 @@ extern "C" void loadLeagueCarInfo(void) {
     };
     char valPath[0x100];
     char *leagueData = (char *)getCurrentLeagueData();
-    void *valList;
+    void *valFile;
     int index;
     void *item;
     const char *itemName;
     sprintf(valPath, (const char *)(void *)&sValPathFormat, leagueData + 8);
-    valList = getValueFile(valPath);
+    valFile = getValueFile(valPath);
     index = 0;
     for (;;) {
-        item = ((ValList *)valList)->get(index++);
+        item = ((ValList *)valFile)->get(index++);
         if (item == 0)
             break;
         itemName = ((ValItem *)item)->getName();
@@ -88,7 +88,7 @@ extern "C" void loadLeagueCarInfo(void) {
             *(float *)(leagueData + 4) = ((ValItem *)item)->getF((const char *)(void *)&sCarLengthKey);
         }
     }
-    releaseValueFile(valList);
+    releaseValueFile(valFile);
 }
 #pragma cplusplus reset
 #pragma scheduling on
