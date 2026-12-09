@@ -4,7 +4,7 @@
    that starts at lbl_80435740. */
 extern int lbl_80435780[];
 extern float fn_801AF9EC(int, float *);
-extern void *fn_801AF8D0(int);
+extern void *getRaceResultByIndex(int);
 extern void fn_801AFABC();
 extern int *lbl_8055E624;
 extern unsigned char *getCarRecord(int);
@@ -190,7 +190,7 @@ void reportLapCompetitorPlacing(s32 mode) {
         index = 0;
         for (; index < table->count; competitor++, index++) {
             if (competitor->id == 0x50 && getCompetitorPlacingState(competitor) == 0) {
-                RaceResult *result = (RaceResult *)fn_801AF8D0(index);
+                RaceResult *result = (RaceResult *)getRaceResultByIndex(index);
                 if (result != 0)
                     rank = result->rank;
             }
@@ -302,8 +302,8 @@ int fn_801AEA64(float a, float b) {
 int fn_801AEAA4(const void *left, const void *right) {
     int leftIndex = *(const int *)left;
     int rightIndex = *(const int *)right;
-    RaceResult *leftResult = (RaceResult *)fn_801AF8D0(leftIndex);
-    RaceResult *rightResult = (RaceResult *)fn_801AF8D0(rightIndex);
+    RaceResult *leftResult = (RaceResult *)getRaceResultByIndex(leftIndex);
+    RaceResult *rightResult = (RaceResult *)getRaceResultByIndex(rightIndex);
     int cmp;
 
     if (leftResult != 0 && rightResult != 0) {
@@ -402,7 +402,7 @@ extern void fn_801B8778(void);
 extern void fn_801B878C(void);
 extern float fn_801AF9EC(int, float *);
 extern int fn_801AEA64(float, float);
-extern void *fn_801AF8D0(int);
+extern void *getRaceResultByIndex(int);
 /* Set the global arena-event flag (lbl_8055E634) to 1/true, then notify the
  * arena-event master via fn_801B8778 (its f46 virtual call). */
 void fn_801AED5C(void) {
@@ -844,7 +844,7 @@ void fn_801AF6FC(void)
 
 #pragma scheduling on
 /* Return the result-table entry at the given index, or NULL if out of range or invalid. */
-void *fn_801AF8D0(int index) {
+void *getRaceResultByIndex(int index) {
     void *entry = 0;
 
     if (index < lbl_8055E624[1]) {
@@ -885,7 +885,7 @@ void fn_801AF92C(void *output) {
     i = 0;
 
     for (; i < count; entry += 0x14, i++) {
-        void *item = fn_801AF8D0(i);
+        void *item = getRaceResultByIndex(i);
         if (item != 0) {
             *(int *)(entry + 4) = *(short *)((char *)item + 0xC);
             *(int *)(entry + 8) = zero;
