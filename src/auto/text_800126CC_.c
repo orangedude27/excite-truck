@@ -83,7 +83,7 @@ void fn_80012790(int modeId) {
 }
 
 extern int currentGameMode;
-void* fn_80012810(void) {
+void* getGameMode(void) {
     /* Return the current game mode id held in currentGameMode (used by callers as
      * prev/current mode and passed to lookupModeInfoEntry to look up mode info). */
     return (void*)currentGameMode;

@@ -63,7 +63,7 @@ extern void fn_80128668(void*);
 extern void *operatorNew(int, const char *);
 extern void *lbl_8055F2E4;
 extern int lbl_8055F2E8;
-extern int fn_80012810(void);
+extern int getGameMode(void);
 extern void fn_80012794(void);
 extern void fn_80012790(int);
 extern void *fn_8027B834(int);
@@ -106,7 +106,7 @@ void fn_8025E034(void)
     DbgMenuItem items[35];
     struct DbgMenu menu;
     char *str = lbl_80345828;
-    int old = fn_80012810();
+    int old = getGameMode();
     if (old != 0x130) {
         fn_80012794();
         fn_80012790(0x130);

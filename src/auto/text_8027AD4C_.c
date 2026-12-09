@@ -4,7 +4,7 @@
  extern char gEventPathGroups[];
 extern long fn_80012790(long);
 extern long fn_80012794(void);
-extern long fn_80012810(void);
+extern long getGameMode(void);
 extern void fn_8027CCB4(long, long, long, long);
 extern void fn_8027CD80(long, long, long, long);
 __declspec(section ".rodata") extern long lbl_80347B4C;
@@ -533,7 +533,7 @@ void initPlayerGroupEventEntries(void) {
     unsigned long challengeIndex;
     long currentMode;
 
-    savedMode = fn_80012810();
+    savedMode = getGameMode();
     if (savedMode != 0x130) {
         if (savedMode != 0x134)
             fn_80012794();
@@ -560,7 +560,7 @@ void initPlayerGroupEventEntries(void) {
         playerIndex++;
     } while (playerIndex < 4);
     gEventPathInitialized = 1;
-    currentMode = fn_80012810();
+    currentMode = getGameMode();
     if (savedMode != currentMode) {
         if (currentMode != 0x134)
             fn_80012794();
@@ -921,7 +921,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
 #pragma pop
 extern long fn_80012790(long);
 extern long fn_80012794(void);
-extern long fn_80012810(void);
+extern long getGameMode(void);
 extern long fn_8001683C(long, long);
 extern long fn_80016A44(long);
 extern long fn_8001BBB4(long, long, void *, long, long, float);
@@ -931,7 +931,7 @@ extern char lbl_8055C768;
 #pragma scheduling invalid_target
 void fn_8027BF38(void) {
     long savedMode, row, col, currentMode;
-    savedMode = fn_80012810();
+    savedMode = getGameMode();
     if (savedMode != 0x130) {
         if (savedMode != 0x134)
             fn_80012794();
@@ -949,7 +949,7 @@ void fn_8027BF38(void) {
         row++;
     }
     fn_80016A44(0);
-    currentMode = fn_80012810();
+    currentMode = getGameMode();
     if (savedMode != currentMode) {
         if (currentMode != 0x134)
             fn_80012794();
@@ -1671,7 +1671,7 @@ void fn_8027CCB4(long arg0, long arg1, long arg2, long arg3) {
     long savedMode;
     long savedContext;
     long currentMode;
-    savedMode = fn_80012810();
+    savedMode = getGameMode();
     if (savedMode != 0x130) {
         if (savedMode != 0x134) fn_80012794();
         fn_80012790(0x130);
@@ -1682,7 +1682,7 @@ void fn_8027CCB4(long arg0, long arg1, long arg2, long arg3) {
     fn_8027B2F8(arg0, &lbl_80347B4C, 1);
     if (savedContext != arg1) selectIdentSlot(savedContext);
     fn_8027C610();
-    currentMode = fn_80012810();
+    currentMode = getGameMode();
     if (savedMode != currentMode) {
         if (currentMode != 0x134) fn_80012794();
         if (savedMode != 0x134) fn_80012790(savedMode);
@@ -1698,7 +1698,7 @@ void fn_8027CD80(long arg0, long arg1, long arg2, long arg3) {
     long temp_r3;
     long temp_r3_2;
     long temp_r3_3;
-    temp_r3 = fn_80012810();
+    temp_r3 = getGameMode();
     if (temp_r3 != 0x130) {
         if (temp_r3 != 0x134) fn_80012794();
         fn_80012790(0x130);
@@ -1709,7 +1709,7 @@ void fn_8027CD80(long arg0, long arg1, long arg2, long arg3) {
     fn_8027B2F8(arg0, &lbl_80347B5C, 1);
     if (temp_r3_2 != arg1) selectIdentSlot(temp_r3_2);
     fn_8027C610();
-    temp_r3_3 = fn_80012810();
+    temp_r3_3 = getGameMode();
     if (temp_r3 != temp_r3_3) {
         if (temp_r3_3 != 0x134) fn_80012794();
         if (temp_r3 != 0x134) fn_80012790(temp_r3);

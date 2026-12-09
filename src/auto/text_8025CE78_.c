@@ -16,7 +16,7 @@ extern float lbl_80563B58, lbl_80563B5C, lbl_80563B60;
 extern void screenToCentered(float *, float *, int, int);
 extern void drawPictureScaled(int, unsigned char, int, float, float, float, float, float);
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
-extern int fn_80012810(void);
+extern int getGameMode(void);
 extern void fn_80012794(void);
 extern void fn_80012790(int);
 extern char lbl_803454C8[];
@@ -97,7 +97,7 @@ void fn_8025CE78(void)
   int __repair_phase_count;
   void *base;
   int heap2;
-  heapType = fn_80012810();
+  heapType = getGameMode();
   if (heapType != 304)
   {
     fn_80012794();

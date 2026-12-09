@@ -32,7 +32,7 @@ extern char gEventPathGroups[];
 extern void *fn_8027B60C(void *);
 extern void __array_delete(void *, void *, int, int);
 extern void *fn_8027D280(void *, int);
-extern int fn_80012810(void);
+extern int getGameMode(void);
 extern void fn_80012794(void);
 extern void fn_80012790(int);
 extern void fn_8027E0C8(void *, int);
@@ -669,14 +669,14 @@ void fn_8027DDCC(int screenIndex) {
     int currentMode;
 
     gModeSwitchBusy = 1;
-    prevMode = fn_80012810();
+    prevMode = getGameMode();
     if (prevMode != MODE_CAREER) {
         if (prevMode != MODE_NONE) fn_80012794();
         fn_80012790(MODE_CAREER);
     }
     fn_8027E0C8(fn_8027B834, screenIndex);
     gModeSwitchBusy = 0;
-    currentMode = fn_80012810();
+    currentMode = getGameMode();
     if (prevMode != currentMode) {
         if (currentMode != MODE_NONE) fn_80012794();
         if (prevMode != MODE_NONE) fn_80012790(prevMode);
