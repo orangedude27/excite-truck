@@ -297,10 +297,12 @@ extern char gPropRigid[];
 __declspec(section ".sdata") extern char gPropFlag[];
 __declspec(section ".sdata") extern char gPropRigid[];
 #pragma cplusplus on
-extern "C" int getPropertyFlags(void *arg0) {
-    /* Query object flags/properties (vtable slot 0x30) and return a bitmask; rigid+flag is invalid. */
+extern "C" int getPropertyFlags(void *fabric) {
+    /* Query the fabric's "flag", "career_win" and "rigid" properties through the
+     * vtable slot 0x30 getter and return them as a bitmask (1/2/4);
+     * flag+rigid together is invalid. */
     int result = 0;
-    FabricPropertyObj *object = (FabricPropertyObj *)arg0;
+    FabricPropertyObj *object = (FabricPropertyObj *)fabric;
 
     if (object->getValue(gPropFlag, 0)) result |= 1;
     if (object->getValue(gPropCareerWin, 0)) result |= 2;
