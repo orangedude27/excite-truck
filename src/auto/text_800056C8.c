@@ -1864,7 +1864,7 @@ extern f32 lbl_805601A0, lbl_805601A4, lbl_805601A8, lbl_805601AC;
 extern u8 lbl_802FB6B4[];
 #pragma cplusplus on
 #pragma processor 750
-extern "C" void fn_80007898(void *object) {
+extern "C" void drawContinuePrompt(void *object) {
     struct Dummy {
         virtual s32 f0(); virtual s32 f1(); virtual s32 f2(); virtual s32 f3();
         virtual s32 f4(); virtual s32 f5(); virtual s32 f6(); virtual s32 f7();
