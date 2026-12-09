@@ -137,7 +137,7 @@ extern "C" s32 fn_80144F40(const char *text, void *table) {
 
 extern "C" u8 lbl_80559DCC;
 #pragma scheduling invalid_target
-extern "C" s32 fn_80144FB0(void *outStr, s32 maxLen, s32 flags, const char *flagDefs) {
+extern "C" s32 formatFlagNames(void *outStr, s32 maxLen, s32 flags, const char *flagDefs) {
     /* Append to outStr, up to maxLen bytes, an underscore-separated list of the
      * names whose masks are fully set in flags, following flagDefs' name/mask table. */
     struct FlagDef { const char *name; u32 mask; };
@@ -478,7 +478,7 @@ extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
 }
 
 extern "C" s32 fn_8013126C(void *, s32);
-extern "C" s32 fn_80144FB0(void *, s32, s32, const char *);
+extern "C" s32 formatFlagNames(void *, s32, s32, const char *);
 #pragma scheduling invalid_target
 extern "C" void fn_801456E8(void *arg0, s32 arg1) {
     /* Print a formatted dump of a 0x20-byte-entry list to the given output:
@@ -513,7 +513,7 @@ extern "C" void fn_801456E8(void *arg0, s32 arg1) {
     while (i < list->count) {
         entry = (Entry *)((u8 *)list->entries + offset);
         nameValue = fn_8013126C(nameBuffer, entry->unk1C);
-        s32 flags = fn_80144FB0(flagBuffer, 0x40, entry->unk14, base + 0x10);
+        s32 flags = formatFlagNames(flagBuffer, 0x40, entry->unk14, base + 0x10);
         fn_802E3AD0(arg1, base + 0xD4, entry->unk4, entry->unk8, entry->unkC, entry->unk18, flags, entry->unk10, entry->unk0, nameValue);
         offset += 0x20;
         i++;
