@@ -1013,11 +1013,11 @@ void gxShutdown(void) {
     extern void fn_802D0C98(void);
     extern void freeDebugFontResources(void);
     extern void drTexCacheShutdown(void);
-    extern char lbl_8034C038[];
+    extern char sGxDynamicDataUsedMsg[];
     removeBgCallback(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
     unregisterAIDmaCallback();                     /* AIRegisterDMACallback(0) */
     fn_800591AC(0);                    /* VISetPreRetraceCallback(0) */
-    Abend_Log(lbl_8034C038, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
+    Abend_Log(sGxDynamicDataUsedMsg, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
     freeCachedBlurTexture();                     /* free the cached texture object */
     ZQueryPool_AssertAllReleased();                     /* report visibility tests still in use */
     drVertexFormatCacheShutdown();                     /* free the vertex-format display list; log the ymorph total */
