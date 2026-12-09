@@ -18,7 +18,7 @@ extern void operatorNewArray(void*, void*);
 extern int constructNewArray(void*, int, int, int);
 extern char lbl_80331CB8[16];
 extern void fn_8017D330(void);
-extern void fn_80179E00(void*);
+extern void updateStreamObject(void*);
 extern void resetPhobState(void*);
 extern void fn_80179D94(void);
 extern void fn_8017B2D0(void*, float, float, float, float);
@@ -52,7 +52,7 @@ void fn_8017B0F8(void *self, float *config) {
 #pragma scheduling on
 void fn_8017B164(void *object) {
     /* Fully reset the object: refresh per-frame state/child transforms, then restore its default motion and matrix state. */
-    fn_80179E00(object);
+    updateStreamObject(object);
     resetPhobState(object);
 }
 

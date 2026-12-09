@@ -101,7 +101,7 @@ void *fn_80179D08(void *object) {
  * pointer at +0x0C. */
 struct StreamObjectHeader {
     void *vtable;    /* 0x00: lbl_80331C70 */
-    s32 unk04;       /* 0x04: cleared by fn_80179D94 and fn_80179E00 */
+    s32 unk04;       /* 0x04: cleared by fn_80179D94 and updateStreamObject */
     s32 blockSize;   /* 0x08: size of the data block the object was loaded from */
     void *block;     /* 0x0C: the data block itself */
 };
@@ -148,7 +148,7 @@ void fn_80179D94(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80179E00(void *object) {
+extern "C" void updateStreamObject(void *object) {
     /* Resets the object's per-frame state, updates children and transform, snapshots the current transform, and clears a flag word. */
     struct Dummy {
         virtual void m0() = 0; virtual void m1() = 0; virtual void m2() = 0;
