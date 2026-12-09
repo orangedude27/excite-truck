@@ -4714,7 +4714,7 @@ extern "C" void fn_801A22A4(void* obj) {
 #pragma scheduling 603
 extern "C" void *initBoxShapeFromBounds(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4)
 {
-  extern char lbl_80333868[];
+  extern char sBoxShapeVtableAlt[];
   f32 dy2, dx2, dz2, diffZ, diffY, diffX;
   f32 dist;
   f32 z, y, x, radius;
@@ -4746,7 +4746,7 @@ extern "C" void *initBoxShapeFromBounds(void *arg0, s32 arg1, const void *arg2, 
   z = input[2];
   *((f32 *) (((u8 *) arg0) + 0x38)) = x;
   *((f32 *) (((u8 *) arg0) + 0x30)) = radius;
-  *((void **) arg0) = lbl_80333868;
+  *((void **) arg0) = sBoxShapeVtableAlt;
   *((f32 *) (((u8 *) arg0) + 0x3C)) = y;
   *((f32 *) (((u8 *) arg0) + 0x40)) = z;
   return arg0;
