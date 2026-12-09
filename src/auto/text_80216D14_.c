@@ -1343,10 +1343,12 @@ void UIWindow_HideGroupImpl(void *window, int groupId, float fadeTime) {
 }
 
 extern void UIWindow_FadeInSlot(float);
-/* Unmute one sound id and notify each active sound slot when no other group still enables it. */
-void UIWindow_ShowGroupImpl(void *soundManager, int soundId, float fadeTime) {
-    int bitMask = UIGroupIdToMask(soundId);
-    if (*(int *)((char *)soundManager + 0x464) & bitMask) {
+/* Show one UI group: clear its bit in the window's hidden-group mask (+0x464) and
+ * fade in every slot whose group mask (+0x238) no longer intersects the mask;
+ * set the overflow flag at +0x46C when 8 or more slots are notified. */
+void UIWindow_ShowGroupImpl(void *window, int groupId, float fadeTime) {
+    int bitMask = UIGroupIdToMask(groupId);
+    if (*(int *)((char *)window + 0x464) & bitMask) {
         char *slotCursor;
         int notifiedCount;
         int currentMask;
@@ -1354,14 +1356,14 @@ void UIWindow_ShowGroupImpl(void *soundManager, int soundId, float fadeTime) {
         int i;
 
         notifiedCount = 0;
-        currentMask = UIGroupIdToMask(soundId);
-        flags = *(int *)((char *)soundManager + 0x464);
-        slotCursor = (char *)soundManager;
+        currentMask = UIGroupIdToMask(groupId);
+        flags = *(int *)((char *)window + 0x464);
+        slotCursor = (char *)window;
         i = 0;
-        *(int *)((char *)soundManager + 0x464) = flags & ~currentMask;
+        *(int *)((char *)window + 0x464) = flags & ~currentMask;
         goto check;
     loop:
-        if ((*(int *)((char *)soundManager + 0x464) &
+        if ((*(int *)((char *)window + 0x464) &
              *(int *)((char *)*(void **)(slotCursor + 0x30) + 0x238)) == 0) {
             UIWindow_FadeInSlot(fadeTime);
             notifiedCount++;
@@ -1369,10 +1371,10 @@ void UIWindow_ShowGroupImpl(void *soundManager, int soundId, float fadeTime) {
         slotCursor += 4;
         i++;
     check:
-        if (i < *(int *)((char *)soundManager + 0x430))
+        if (i < *(int *)((char *)window + 0x430))
             goto loop;
         if (notifiedCount >= 8)
-            *(char *)((char *)soundManager + 0x46C) = 1;
+            *(char *)((char *)window + 0x46C) = 1;
     }
 }
 
