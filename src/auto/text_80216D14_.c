@@ -1128,28 +1128,30 @@ extern "C" void updateUiGroupWidgets(void *menuGroup) {
     register int widgetIndex = 0;
     int entryCount;
     char *entryScan;
-    void *entryObject;
+    UiWidget *entryObject;
     int foundActiveEntry;
 
-    /* Update each menu widget, then ensure the selected entry still has an active/selectable object. */
+    /* Update every widget of the menu group, then check that the selected entry
+       still points at an active widget (enabled, and shown or still fading in);
+       if none does, move the selection to the previous entry. */
     goto checkFirst;
 firstLoop:
     ((Entry *)*(void **)(widgetCursor + 0x30))->update();
     widgetCursor += 4;
     widgetIndex++;
 checkFirst:
-    if (widgetIndex < *(int *)(groupBase + 0x430))
+    if (widgetIndex < ((UiMenuGroup *)groupBase)->widgetCount)
         goto firstLoop;
 
-    entryCount = *(int *)(groupBase + 0x494);
+    entryCount = ((UiMenuGroup *)groupBase)->entryCount;
     entryScan = groupBase;
     foundActiveEntry = 0;
     for (widgetIndex = 0; widgetIndex < entryCount; widgetIndex++, entryScan += 8) {
-        if (*(int *)(groupBase + 0x498) == *(int *)(entryScan + 0x4A0)) {
-            entryObject = *(void **)(entryScan + 0x4A4);
-            if (*(unsigned char *)((char *)entryObject + 0x1B) != 0) {
-                int matched = (*(unsigned char *)((char *)entryObject + 0x1A) != 0) ||
-                              (*(float *)((char *)entryObject + 0x20) >= uiMenuZero);
+        if (((UiMenuGroup *)groupBase)->selectedKey == *(int *)(entryScan + 0x4A0)) {
+            entryObject = (UiWidget *)*(void **)(entryScan + 0x4A4);
+            if (entryObject->enabled != 0) {
+                int matched = (entryObject->shown != 0) ||
+                              (entryObject->offTimer >= uiMenuZero);
                 if (matched) {
                     foundActiveEntry = 1;
                     break;
