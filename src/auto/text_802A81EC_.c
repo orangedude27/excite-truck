@@ -152,7 +152,7 @@ extern void fn_802C6CF8(s32);
 #pragma scheduling invalid_target
 /* Release every model group tracked by the global registry: delete each group's
    model handles, clear its counters/lists and free the group object itself. */
-void releaseAllModelGroups(void) {
+/* Release every model group in gModelGroupRegistry: drop each group's model-instance handles, clear its lists and free the group object. */ void releaseAllModelGroups(void) {
     typedef struct {
         u8 unk_0x0[0x28];
         s32 *modelHandles;
@@ -164,20 +164,20 @@ void releaseAllModelGroups(void) {
         s32 extraCapacity;
     } ModelGroup;
     ModelGroup *group;
-    s32 j;
-    s32 offset;
-    s32 suboffset;
-    s32 i;
-    offset = i = 0;
-    while (i < gModelGroupRegistry[1]) {
-        group = *(ModelGroup **)((u32)gModelGroupRegistry[0] + offset);
+    s32 handleIndex;
+    s32 byteOffset;
+    s32 handleByteOffset;
+    s32 groupIndex;
+    byteOffset = groupIndex = 0;
+    while (groupIndex < gModelGroupRegistry[1]) {
+        group = *(ModelGroup **)((u32)gModelGroupRegistry[0] + byteOffset);
         if (group != 0) {
-            j = 0;
-            suboffset = 0;
-            while (j < group->modelHandleCount) {
-                fn_802C6CF8(*(s32 *)((u32)group->modelHandles + suboffset));
-                suboffset += 4;
-                j++;
+            handleIndex = 0;
+            handleByteOffset = 0;
+            while (handleIndex < group->modelHandleCount) {
+                fn_802C6CF8(*(s32 *)((u32)group->modelHandles + handleByteOffset));
+                handleByteOffset += 4;
+                handleIndex++;
             }
             group->modelHandleCount = 0;
             group->extraCount = 0;
@@ -197,8 +197,8 @@ void releaseAllModelGroups(void) {
             }
             fn_80128668(group);
         }
-        offset += 4;
-        i++;
+        byteOffset += 4;
+        groupIndex++;
     }
     *(s32 *)((u8 *)gModelGroupRegistry + 4) = 0;
 }
