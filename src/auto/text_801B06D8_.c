@@ -321,38 +321,38 @@ extern char lbl_80335A58[];
 extern void Abend_Log(const char *, ...);
 #pragma push
 #pragma processor 750
-void resolvePcarRequestNode(void *result, void *payload) {
+/* Copy a PCAR payload's node/weight/limit into a request, rewinding the node along the track chain when the deity would teleport too close to the start/finish line. */ void resolvePcarRequestNode(void *request, void *pcarPayload) {
     /* Fill result from a PCAR payload (node, weight, limit). If the payload's current
        node lies within 100 units past the tracked course progress (too close to the
        start/finish line), log a warning and rewind the result node to the last course
        node behind progress-100, searching at most 3000 nodes. */
     f32 rewindMargin = 100.0f;
     void *currentNode;
-    void *node;
+    void *courseNode;
     void *foundNode;
     s32 iterations;
     f32 trackPos;
     f32 cutoff;
-    currentNode = *(void **)((u8 *)payload + 4);
-    *(void **)result = currentNode;
-    *(f32 *)((u8 *)result + 4) = *(f32 *)((u8 *)payload + 8);
-    *(s32 *)((u8 *)result + 8) = *(s32 *)((u8 *)payload + 0xC);
-    trackPos = *(f32 *)((u8 *)*(void **)((u8 *)payload + 0x2C) + 8);
+    currentNode = *(void **)((u8 *)pcarPayload + 4);
+    *(void **)request = currentNode;
+    *(f32 *)((u8 *)request + 4) = *(f32 *)((u8 *)pcarPayload + 8);
+    *(s32 *)((u8 *)request + 8) = *(s32 *)((u8 *)pcarPayload + 0xC);
+    trackPos = *(f32 *)((u8 *)*(void **)((u8 *)pcarPayload + 0x2C) + 8);
     cutoff = trackPos - rewindMargin;
     if (*(f32 *)((u8 *)currentNode + 0x1C) > cutoff) {
         Abend_Log(lbl_80335A58);
-        node = *(void **)((u8 *)*(void **)((u8 *)payload + 0x2C) + 0x1C);
+        courseNode = *(void **)((u8 *)*(void **)((u8 *)pcarPayload + 0x2C) + 0x1C);
         foundNode = 0;
         iterations = 0;
-        while (*(f32 *)((u8 *)node + 0x1C) < cutoff) {
-            foundNode = node;
+        while (*(f32 *)((u8 *)courseNode + 0x1C) < cutoff) {
+            foundNode = courseNode;
             if (iterations++ > 0xBB8) {
                 foundNode = 0;
                 break;
             }
-            node = *(void **)((u8 *)node + 0x14);
+            courseNode = *(void **)((u8 *)courseNode + 0x14);
         }
-        if (foundNode != 0) *(void **)result = foundNode;
+        if (foundNode != 0) *(void **)request = foundNode;
     }
 }
 
