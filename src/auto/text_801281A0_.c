@@ -32,7 +32,7 @@ extern s32 lbl_8055DF90;
 extern s32 lbl_8055DF94;
 extern char lbl_8055DF81;
 extern char lbl_8032A448[];
-void fn_801287D0(void *);
+void MemDumpRing(void *);
 
 s32 alignUp(s32, s32);
 void Abend_Log(void *, void *, void *, ...);
@@ -114,8 +114,8 @@ void fn_801282A0(void) {
 #define heapRingSecondary lbl_8041E160
 #define heapBufferHandle  lbl_8055DF94
 #define heapStateFlag     lbl_8055DF90
-    fn_801287D0(&heapRingPrimary);
-    fn_801287D0(&heapRingSecondary);
+    MemDumpRing(&heapRingPrimary);
+    MemDumpRing(&heapRingSecondary);
     ((void (*)(s32))fn_80128710)(heapBufferHandle);
     heapBufferHandle = 0;
     heapStateFlag = 0;
@@ -537,7 +537,7 @@ void fn_80128714(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801287D0(void *arg0) {
+extern "C" void MemDumpRing(void *arg0) {
     struct Obj {
         virtual void v0();
         virtual void v1();
