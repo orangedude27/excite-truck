@@ -181,7 +181,7 @@ int getTextureResourceSize(int textureName) {
     int resourceSize;
     int resourceHandle;
     resourceSize = 0;
-    BuildTextureArchiveName(archiveName, 0x20, textureName);
+    buildTextureArchiveName(archiveName, 0x20, textureName);
     resourceHandle = OpenResource(archiveName, 0x54455820, &resourceHandleOut);
     if (resourceHandle != 0) {
         resourceSize = GetResourceSize();
