@@ -557,7 +557,7 @@ static BOOL PADSync(void) {
 }
 
 /* PAD shutdown/reset handler: finalize on shutdown or report sync/reset readiness. */
-BOOL padShutdown(BOOL final, u32 event) {
+/* PAD shutdown/reset handler (priority 127): drop the sampling polling callback; when not finalizing, re-probe controllers once PADSync and the SI driver are idle and report readiness. */ BOOL padShutdown(BOOL final, u32 event) {
     BOOL ready;
 
     if (sPadCallback) {
