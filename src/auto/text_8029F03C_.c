@@ -86,7 +86,7 @@ extern char lbl_80349810[];
 extern unsigned char lbl_804B7770[];
 extern int lbl_8055F818;
 extern void *memset(void *, int, unsigned int);
-extern void fn_802029FC(void);
+extern void drawModPoolWaveModels(void);
 extern void fn_802C92D0(void);
 extern void fn_802C92D8(void);
 extern void fn_801E88B4(int *, int *, int *, int *, int);
@@ -276,7 +276,7 @@ void fn_8029F124(void) {
 void fn_8029F300(void) {
     int byteOffset, entryIndex, clearValue;
     int left, top, right, bottom;
-    fn_802029FC();
+    drawModPoolWaveModels();
     entryIndex = 0;
     byteOffset = 0;
     clearValue = 0;

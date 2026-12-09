@@ -388,7 +388,7 @@ test:
     sRequestedPosPending = 0;
     modPoolEvictOldestModel(gModelPool);
 }
-void fn_802029FC(void) {
+void drawModPoolWaveModels(void) {
     /* Compute a color/intensity value from current time and apply it to each active entry in lbl_804888E0. */
     extern double lbl_805630A8;
     extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
