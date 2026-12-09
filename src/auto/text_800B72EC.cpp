@@ -19211,24 +19211,22 @@ void fftButterflyStride4(s32 *sum, s32 *diff, s32 *scales) {
     }
 }
 
+/* Stride-2 butterfly stage of the 32-point FFT: for each of four 8-lane blocks, combine the pairs at offsets 0, 1, 4, 5 (sum <- sum+diff, diff <- (sum-diff)*scale >> 24) using two fixed-point twiddle factors from scales. */
 extern "C" void fftButterflyStride2(void *sumBlock, void *diffBlock, void *scales) {
     s32 scale0 = ((s32 *)scales)[0];
     s32 scale1 = ((s32 *)scales)[1];
     s32 *sum = (s32 *)sumBlock;
     s32 *diff = (s32 *)diffBlock;
-    /* Apply a 4-iteration butterfly step over two 32-int blocks: for selected
-     * lane pairs compute sum/difference, store the sum, and write back the
-     * difference scaled by alternating fixed-point factors (>> 24). */
-    for (s32 i = 0; i < 4; i++) {
-        s32 b, a, d;
-        b = diff[0]; a = sum[0]; d = a - b;
-        sum[0] = a + b; diff[0] = (s32)(((s64)d * scale0) >> 24);
-        b = diff[1]; a = sum[1]; d = a - b;
-        sum[1] = a + b; diff[1] = (s32)(((s64)d * scale1) >> 24);
-        b = diff[4]; a = sum[4]; d = a - b;
-        a += b; sum[4] = a; diff[4] = (s32)(((s64)d * scale0) >> 24);
-        b = diff[5]; a = sum[5]; d = a - b;
-        sum[5] = a + b; diff[5] = (s32)(((s64)d * scale1) >> 24);
+    for (s32 laneBlock = 0; laneBlock < 4; laneBlock++) {
+        s32 diffVal, sumVal, delta;
+        diffVal = diff[0]; sumVal = sum[0]; delta = sumVal - diffVal;
+        sum[0] = sumVal + diffVal; diff[0] = (s32)(((s64)delta * scale0) >> 24);
+        diffVal = diff[1]; sumVal = sum[1]; delta = sumVal - diffVal;
+        sum[1] = sumVal + diffVal; diff[1] = (s32)(((s64)delta * scale1) >> 24);
+        diffVal = diff[4]; sumVal = sum[4]; delta = sumVal - diffVal;
+        sumVal += diffVal; sum[4] = sumVal; diff[4] = (s32)(((s64)delta * scale0) >> 24);
+        diffVal = diff[5]; sumVal = sum[5]; delta = sumVal - diffVal;
+        sum[5] = sumVal + diffVal; diff[5] = (s32)(((s64)delta * scale1) >> 24);
         sum += 8;
         diff += 8;
     }
