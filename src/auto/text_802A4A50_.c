@@ -73,7 +73,7 @@ s32 fn_802A711C(void *, f32, f32, f32);
 void fn_802A5CA4();
 void fn_802A5A38(void);
 void fn_802A6790(void *);
-extern s32 lbl_8055F888;
+extern s32 gSnowSystem;
 extern s32 gRainSystem;
 extern f32 lbl_8055F8A0;
 s32 fn_802A6A44(s32 *);
@@ -225,16 +225,16 @@ void fn_802A4B90(void) {
     fn_802A597C();
     resource = lbl_8055F894;
     if (resource != 0) { ((s32 (*)(s32))fn_8028E398)(resource); lbl_8055F894 = 0; }
-    resource = lbl_8055F888;
-    if (resource != 0) { ((void (*)(s32, s32))fn_802A5B8C)(resource, 1); lbl_8055F888 = 0; }
+    resource = gSnowSystem;
+    if (resource != 0) { ((void (*)(s32, s32))fn_802A5B8C)(resource, 1); gSnowSystem = 0; }
     resource = gRainSystem;
     if (resource != 0) { fn_802A69D8((void *)resource, 1); gRainSystem = 0; }
 }
 
 void fn_802A4C20(void) {
-    /* Reinitialize the two active effect handles (gRainSystem / lbl_8055F888) via their reset helpers, then refresh every registered object through fn_802A59E0. */
+    /* Reinitialize the two active effect handles (gRainSystem / gSnowSystem) via their reset helpers, then refresh every registered object through fn_802A59E0. */
     if (gRainSystem != 0) fn_802A6A44((s32 *)gRainSystem);
-    if (lbl_8055F888 != 0) ((void (*)(void *))fn_802A5C1C)((void *)lbl_8055F888);
+    if (gSnowSystem != 0) ((void (*)(void *))fn_802A5C1C)((void *)gSnowSystem);
     fn_802A59E0();
 }
 
@@ -243,7 +243,7 @@ void fn_802A4C20(void) {
 void fn_802A4C60(void) {
     lbl_8055F8A0 = fn_802A4A50();
     if (gRainSystem != 0) fn_802A6A7C(gRainSystem);
-    if (lbl_8055F888 != 0) fn_802A5CA4(lbl_8055F888);
+    if (gSnowSystem != 0) fn_802A5CA4(gSnowSystem);
     fn_802A5A38();
 }
 #pragma dont_inline reset
@@ -278,7 +278,7 @@ void drawWeatherEffects(void) {
     if (selectedFlag != 0) {
         fn_802A6D68((void *)selectedFlag);
     } else {
-        selectedFlag = lbl_8055F888;
+        selectedFlag = gSnowSystem;
         if (selectedFlag != 0)
             ((void (*)(s32))fn_802A5FE4)(selectedFlag);
     }
@@ -546,7 +546,7 @@ void *fn_802A5AE8(void *, s32, s32);
 #pragma scheduling on
 /* Spawn the snow system: clamp intensity to 0..1, turn it into a flake count
  * (0..512), allocate/init the "snow system" object via fn_802A5AE8 and publish
- * it to the global snow-system handle lbl_8055F888. */
+ * it to the global snow-system handle gSnowSystem. */
 void fn_802A52FC(f32 intensity) {
     f32 norm;
     s32 system;
@@ -557,7 +557,7 @@ void fn_802A52FC(f32 intensity) {
     flakeCount = (s32)(lbl_80564878 * norm);
     system = operatorNew(0xBC, lbl_80349C94);
     if (system != 0) system = (s32)fn_802A5AE8((void *)system, flakeCount, 0);
-    lbl_8055F888 = system;
+    gSnowSystem = system;
 }
 void fn_802A5270(f32);
 #define SpawnRainSystem fn_802A5270 /* creates the "rain system" effect (resource 0x44) */
