@@ -707,48 +707,52 @@ void updatePickupGroups(void)
 {
   extern s32 gPickupManager;
   extern void rebuildSpinMatrixTable();
-  s32 *root;
-  s32 flag;
-  s32 *base;
+  s32 *manager;
+  s32 hasCollectible;
+  s32 *pool;
   s32 one;
-  s32 **table;
-  s32 j;
-  s32 i;
-  u8 *entry;
-  s32 offset;
-  s32 count;
-  s32 *slot;
-  root = (s32 *) gPickupManager;
+  s32 **groupTable;
+  s32 recordIndex;
+  s32 groupIndex;
+  u8 *group;
+  s32 groupOffset;
+  s32 recordCount;
+  s32 *record;
+  /* Rebuild the Y-axis spin-matrix table, then recompute each pickup group's
+     +0x1D flag: mark it 1 ("nothing to collect") and clear it again as soon as
+     the group holds a live, uncollected 0x18-byte pool record (record[0] != 0
+     and record[0x14] == 0), the condition fn_801683F4 uses to skip groups. */
+  manager = (s32 *) gPickupManager;
   do { rebuildSpinMatrixTable(); } while (0);
   one = 1;
-  table = (s32 **)((u8 *)root + 0x1D4CC);
-  i = 0;
-  offset = 0;
-  while (i < *((s32 *)((u8 *)table + 4)))
+  groupTable = (s32 **)((u8 *)manager + 0x1D4CC);
+  groupIndex = 0;
+  groupOffset = 0;
+  while (groupIndex < *((s32 *)((u8 *)groupTable + 4)))
   {
-    entry = (u8 *)*table + offset;
-    if (entry[0x1D] == 0)
+    group = (u8 *)*groupTable + groupOffset;
+    if (group[0x1D] == 0)
     {
-      entry[0x1D] = one;
-      count = *((s32 *) (entry + 0x18));
-      for (j = 0; j < count; j++)
+      group[0x1D] = one;
+      recordCount = *((s32 *) (group + 0x18));
+      for (recordIndex = 0; recordIndex < recordCount; recordIndex++)
       {
-        base = *(s32 **)root;
-        slot = (s32 *) ((u8 *)base + (((*((s32 *) (entry + 0x14))) + j) * 0x18));
-        flag = 0;
-        if (((*slot) != 0) && ((*(((u8 *) slot) + 0x14)) == 0))
+        pool = *(s32 **)manager;
+        record = (s32 *) ((u8 *)pool + (((*((s32 *) (group + 0x14))) + recordIndex) * 0x18));
+        hasCollectible = 0;
+        if (((*record) != 0) && ((*(((u8 *) record) + 0x14)) == 0))
         {
-          flag = 1;
+          hasCollectible = 1;
         }
-        if (flag != 0)
+        if (hasCollectible != 0)
         {
-          entry[0x1D] = 0;
+          group[0x1D] = 0;
           break;
         }
       }
     }
-    offset += 0x20;
-    i++;
+    groupOffset += 0x20;
+    groupIndex++;
   }
 }
 
