@@ -220,38 +220,39 @@ extern void shuffleList(void*);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void buildVehicleList(void *arg0, s32 arg1) {
-    /* Collect object IDs whose flags allow selection and whose endpoint IDs are absent from the exclusion set, then shuffle the collected list. */
+void buildVehicleList(void *vehicleList, s32 exclusions) {
+    /* Collect vehicle numbers whose flags allow selection and whose linked vehicle
+     * is absent from the exclusion set, then shuffle the collected list. */
     register s32 i;
-    register s32 objectIdA;
-    register s32 objectIdB;
+    register s32 vehicleNumber;
+    register s32 linkedNumber;
     register s32 skip;
     register unsigned long flags;
     register s32 bit2;
     register s32 bit3;
     register s32 count;
     register void **items;
-    void *obj;
+    VehicleInfo *vehicle;
 
     i = 0;
-    while (i < fn_800165D4()) {
-        obj = fn_80016510(i);
-        flags = *(unsigned long *)((char *)obj + 0xA0);
+    while (i < GetDynamicVehicleCount()) {
+        vehicle = (VehicleInfo *)GetVehicleByIndex(i);
+        flags = vehicle->flags;
         skip = 0;
-        objectIdA = *(s32 *)((char *)obj + 4);
-        objectIdB = *(s32 *)((char *)obj + 8);
+        vehicleNumber = vehicle->number;
+        linkedNumber = vehicle->linkedNumber;
         bit2 = (flags >> 2) & 1;
         bit3 = (flags >> 3) & 1;
         if ((flags & 2) || bit2 || bit3) skip = 1;
-        if (!skip && isObjectIdExcluded(objectIdA, arg1) == 0 && isObjectIdExcluded(objectIdB, arg1) == 0) {
-            count = *(s32 *)((char *)arg0 + 4);
-            items = *(void ***)arg0;
-            *(s32 *)((char *)arg0 + 4) = count + 1;
-            items[count] = (void *)objectIdA;
+        if (!skip && isObjectIdExcluded(vehicleNumber, exclusions) == 0 && isObjectIdExcluded(linkedNumber, exclusions) == 0) {
+            count = *(s32 *)((char *)vehicleList + 4);
+            items = *(void ***)vehicleList;
+            *(s32 *)((char *)vehicleList + 4) = count + 1;
+            items[count] = (void *)vehicleNumber;
         }
         i++;
     }
-    shuffleList(arg0);
+    shuffleList(vehicleList);
 }
 extern void *fn_80016510(s32);
 extern void *fn_80016474(s32);
