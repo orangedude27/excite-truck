@@ -804,8 +804,14 @@ int fn_8028F0C0(int *lists, int index, int excludeTexId) {
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void groupEmittersByTexture(int *arg0, int arg1, int arg2)
+extern "C" void groupEmittersByTexture(int *list, int prevTex, int nextTex)
 {
+    /* Reorder one effect emitter list for texture-run efficiency: emitters drawn
+       with prevTex are pinned to the front (the run before this list still has
+       that texture bound), emitters with nextTex are pinned to the end (the next
+       list reuses that texture), and every other emitter is followed by the
+       later emitters sharing its texture. prevTex/nextTex of EF_NO_TEXTURE mean
+       that end has no pinned group. */
     int n1 = 0;
     int n3 = 0;
     int n2 = 0;
@@ -816,65 +822,65 @@ extern "C" void groupEmittersByTexture(int *arg0, int arg1, int arg2)
 
     memset(tmp, 0, sizeof(tmp));
 
-    if (arg1 != EF_NO_TEXTURE) {
+    if (prevTex != EF_NO_TEXTURE) {
         dst = tmp;
-        for (i = 0; i < ((EfList *)arg0)->count; i++) {
-            item = (EfEmitter *)((EfList *)arg0)->item[i];
-            if (item->texHandle == arg1) {
+        for (i = 0; i < ((EfList *)list)->count; i++) {
+            item = (EfEmitter *)((EfList *)list)->item[i];
+            if (item->texHandle == prevTex) {
                 *dst++ = item;
                 n1++;
             }
         }
     }
 
-    if (arg2 != EF_NO_TEXTURE) {
-        for (i = 0; i < ((EfList *)arg0)->count; i++) {
-            int id2 = ((EfEmitter *)((EfList *)arg0)->item[i])->texHandle;
-            if (id2 == arg2) {
-                tmp[((EfList *)arg0)->count - n2 - 1] = (EfEmitter *)((EfList *)arg0)->item[i];
+    if (nextTex != EF_NO_TEXTURE) {
+        for (i = 0; i < ((EfList *)list)->count; i++) {
+            int texId = ((EfEmitter *)((EfList *)list)->item[i])->texHandle;
+            if (texId == nextTex) {
+                tmp[((EfList *)list)->count - n2 - 1] = (EfEmitter *)((EfList *)list)->item[i];
                 n2++;
             }
         }
     }
 
     {
-        EfEmitter *q;
+        EfEmitter *grouped;
         int j;
-        int id;
-        EfEmitter **src;
-        EfEmitter **base;
-        EfEmitter **search;
-        EfEmitter *item3;
-        int i3;
+        int texId;
+        EfEmitter **cursor;
+        EfEmitter **others;
+        EfEmitter **scan;
+        EfEmitter *emitter;
+        int index;
 
-        base = tmp + n1;
-        src = (EfEmitter **)arg0;
-        for (i3 = 0; i3 < ((EfList *)arg0)->count; src++, i3++) {
-            item3 = *src;
-            id = item3->texHandle;
-            if (id != arg1 && id != arg2) {
+        others = tmp + n1;
+        cursor = (EfEmitter **)list;
+        for (index = 0; index < ((EfList *)list)->count; cursor++, index++) {
+            emitter = *cursor;
+            texId = emitter->texHandle;
+            if (texId != prevTex && texId != nextTex) {
                 bool equal = false;
-                search = base;
+                scan = others;
                 j = 0;
                 while (!equal && j < n3) {
-                    q = *search++;
+                    grouped = *scan++;
                     j++;
-                    equal = (id == q->texHandle);
+                    equal = (texId == grouped->texHandle);
                 }
                 if (!equal) {
-                    EfEmitter **siblings;
-                    EfEmitter **dst3;
-                    EfEmitter *sib;
+                    EfEmitter **rest;
+                    EfEmitter **slot;
+                    EfEmitter *sibling;
                     int k;
-                    base[n3] = item3;
+                    others[n3] = emitter;
                     n3++;
-                    k = i3 + 1;
-                    siblings = (EfEmitter **)arg0 + k;
-                    dst3 = base + n3;
-                    for (; k < ((EfList *)arg0)->count; siblings++, k++) {
-                        sib = *siblings;
-                        if (sib->texHandle == id) {
-                            *dst3++ = sib;
+                    k = index + 1;
+                    rest = (EfEmitter **)list + k;
+                    slot = others + n3;
+                    for (; k < ((EfList *)list)->count; rest++, k++) {
+                        sibling = *rest;
+                        if (sibling->texHandle == texId) {
+                            *slot++ = sibling;
                             n3++;
                         }
                     }
@@ -883,7 +889,7 @@ extern "C" void groupEmittersByTexture(int *arg0, int arg1, int arg2)
         }
     }
 
-    memcpy(arg0, tmp, ((EfList *)arg0)->count * 4);
+    memcpy(list, tmp, ((EfList *)list)->count * 4);
 }
 #pragma cplusplus reset
 #pragma pop
