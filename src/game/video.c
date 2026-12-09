@@ -1050,26 +1050,26 @@ struct BinkMovieInfo {
 /* Open a Bink movie: build "video/<name>.bik" in the movie object, reset its
  * handle, set its mode byte, and pass it to VideoObject_OpenMovie to actually open it.
  * Returns the movie system state saved on entry. */
-s32 openBinkMovie(const char *name, u8 mode) {
+/* Allocate a BinkMovie, set its mode, build "video/<name>.bik" (extension appended if space, dot-truncated) and hand it to VideoObject_OpenMovie; returns the video system state saved on entry. */ s32 openBinkMovie(const char *name, u8 mode) {
 #define VIDEO_PATH_FMT lbl_8034CBC4  /* "video/%s" */
 #define BIK_EXT        lbl_8055D168  /* ".bik" */
 #define NAME_CAPACITY  0x40          /* size of BinkMovieInfo.name */
 #define DOT_CHAR       0x2e          /* '.' */
-    s32 saved;
-    struct BinkMovieInfo *object;
+    s32 savedState;
+    struct BinkMovieInfo *movie;
     char *dot;
     const char *suffix;
     int remaining;
     char *dest;
-    saved = ((s32 (*)(void))BinkMovie_Alloc)();
-    object = (struct BinkMovieInfo *)BinkMovie_FreeNoop();
-    object->binkHandle = 0;
-    object->flags = mode;
-    boundedSprintf(object->name, NAME_CAPACITY, VIDEO_PATH_FMT, name);
-    dot = gameStrrchr(object->name, DOT_CHAR);
+    savedState = ((s32 (*)(void))BinkMovie_Alloc)();
+    movie = (struct BinkMovieInfo *)BinkMovie_FreeNoop();
+    movie->binkHandle = 0;
+    movie->flags = mode;
+    boundedSprintf(movie->name, NAME_CAPACITY, VIDEO_PATH_FMT, name);
+    dot = gameStrrchr(movie->name, DOT_CHAR);
     if (dot != 0)
         *dot = 0;
-    dest = object->name;
+    dest = movie->name;
     remaining = NAME_CAPACITY;
     suffix = BIK_EXT;
     while ((s8)*dest) {
@@ -1084,8 +1084,8 @@ s32 openBinkMovie(const char *name, u8 mode) {
             }
         }
     }
-    VideoObject_OpenMovie(object);
-    return saved;
+    VideoObject_OpenMovie(movie);
+    return savedState;
 #undef DOT_CHAR
 #undef NAME_CAPACITY
 #undef BIK_EXT
