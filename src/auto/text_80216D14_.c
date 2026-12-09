@@ -212,7 +212,7 @@ extern void releaseImageArt(void *);
 extern void fn_80128668(void *);
 
 #pragma cplusplus on
-extern "C" void *fn_80217270(void *container, int shouldFree) {
+extern "C" void *destroyUiGroup(void *container, int shouldFree) {
     class Obj {
     public:
         virtual void v0(int);

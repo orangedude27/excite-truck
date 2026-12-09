@@ -62,7 +62,7 @@ extern char lbl_80490710[];
 extern void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_8055EF94;
 extern s32 lbl_8055EF74;
-extern s32 fn_80217270(s32);
+extern s32 destroyUiGroup(s32);
 extern s32 Abend_Panic(const char *, ...);
 extern char lbl_8033D7EC[];
 extern void fn_80218464();
@@ -467,7 +467,7 @@ void fn_8021683C(u32 windowPtr) {
     for (slotIndex = 0; slotIndex < 16; slotIndex++) {
         u32 value = lbl_804908C8[slotIndex];
         if (value == windowPtr) {
-            ((void (*)(u32, s32))fn_80217270)(windowPtr, 1);
+            ((void (*)(u32, s32))destroyUiGroup)(windowPtr, 1);
             lbl_804908C8[slotIndex] = 0;
             return;
         }
