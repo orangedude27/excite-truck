@@ -1101,7 +1101,7 @@ void fn_802EBE2C(void)
   extern float lbl_805651CC;
   extern void *operatorNewArray(int, void *);
   extern int Spu_createStreamSample();
-  extern int fn_802E6058();
+  extern int spuChannelAllocate();
   extern void spuSetVoicePan(int, float);
   extern void spuChannelStartLoop(int);
   extern void OSInitMutex(void *);
@@ -1133,7 +1133,7 @@ void fn_802EBE2C(void)
   {
     *((volatile int *) (((char *) (&lbl_805600B0)) + off)) = 0;
     *((volatile int *) (((char *) (&lbl_80560088)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, fn_802EB7D4, i);
-    *((volatile int *) (((char *) (&lbl_80560090)) + off)) = fn_802E6058();
+    *((volatile int *) (((char *) (&lbl_80560090)) + off)) = spuChannelAllocate();
     if (i == 0)
     {
       f = lbl_805651CC;

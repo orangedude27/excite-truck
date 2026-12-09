@@ -934,7 +934,7 @@ extern int OSEnableInterrupts(int);
 __declspec(section ".sdata") extern unsigned char *lbl_8055FF94;
 #pragma scheduling invalid_target
 /* Allocate a free SPU voice channel for the given sample and initialize it for playback. */
-void *fn_802E6058(void *sample) {
+void *spuChannelAllocate(void *sample) {
 #define CHANNEL_COUNT 32
 #define CHANNEL_SIZE  0x2C
     struct SpuChannel *channel;

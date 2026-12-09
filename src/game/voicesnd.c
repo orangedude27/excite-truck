@@ -2,7 +2,7 @@
 // Recovered TU window 0x8020A6AC..0x8020BCB8+thunk (see docs/attribution_analysis.md).
 // Static-init thunk fn_8020BCB8 (+ .ctors slot 0x802ED390) remains in
 // auto/text_8020BCB8_.c pending a promotion pass.
-extern void *fn_802E6058(int);
+extern void *spuChannelAllocate(int);
 extern void fn_802E6ABC(int);
 extern void fn_80207938(void);
 extern void spuChannelStartLoop(void *);
@@ -712,10 +712,10 @@ typedef struct VoiceSnd {
     unsigned int elapsed;   // at 0x50  ms the sound has been playing
 } VoiceSnd;
 
-// The sound library's voices: 32 slots of which fn_802E6058 grabs one, and
+// The sound library's voices: 32 slots of which spuChannelAllocate grabs one, and
 // the mix values the mixer fn_802E6264 hands to the AX voice every frame.
 // This unit's prototypes for the library still say int, hence the casts.
-#define SND_GrabVoice(res) fn_802E6058((int)(res))
+#define SND_GrabVoice(res) spuChannelAllocate((int)(res))
 #define SND_ReleaseVoice(v) ((void (*)(void *))spuChannelRelease)((v))
 #define SND_SetVolume(v, x) ((void (*)(void *, float))spuSetVoiceVolume)((v), (x))
 #define SND_SetPan(v, x) spuSetVoicePan((v), (x))
@@ -942,7 +942,7 @@ void fn_8020B908(void *self) {
     }
 }
 
-extern void *fn_802E6058(int);
+extern void *spuChannelAllocate(int);
 extern void fn_802E6ABC(int);
 extern void fn_80207938(void);
 extern void spuChannelStartLoop(void *);
