@@ -2882,7 +2882,7 @@ extern "C" u32 updateResultsOverlayRow(void *, void *);
 extern "C" void fn_80141C84(void *, s32);
 extern "C" f32 fn_80141C9C(f32);
 extern "C" void setChallengeCompleteTexts(char *);
-extern "C" void fn_80141DAC(char *);
+extern "C" void setChallengeTimedOutText(char *);
 extern "C" s32 fn_80141E90(f32 *, f32);
 extern "C" void *fn_80141EB0(RingBuf8013D2C4 *);
 extern "C" s32 isNearlyZero(f32);
@@ -3051,7 +3051,7 @@ extern "C" void fn_80141574(char *arg0) {
                     if (flag != 0 || isNearlyZero(*(f32 *)(e + 0x94)) != 0 ||
                         *(s32 *)(cfg + 0x14) == *(s32 *)(self + 0x68) || *(s32 *)(e + 0x124) < 0) {
                         if (isNearlyZero(*(f32 *)(e + 0x94)) != 0)
-                            fn_80141DAC((char *)(self + 0x134));
+                            setChallengeTimedOutText((char *)(self + 0x134));
                         else
                             setChallengeCompleteTexts((char *)(self + 0x134));
                         *(s32 *)(e + 0x11C) = 1;
@@ -3173,7 +3173,7 @@ extern "C" void setChallengeCompleteTexts(char *arg0) {
 #pragma push
 #pragma scheduling invalid_target
 // Initializes several fixed-size string fields on a record (copies a results overlay timeout label and two empty strings).
-extern "C" void fn_80141DAC(char *arg0) {
+extern "C" void setChallengeTimedOutText(char *arg0) {
     {
         char *src = (char *)getLocalizedText(challengeTimedOutKey);
         char c;
