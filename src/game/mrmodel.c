@@ -1200,7 +1200,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 /* Load a MODL model resource by path; on a swapped-endian load verify version
  * 12, flush the cache and byte-fix the data, and on a first reference walk its
  * group list. */
-int MRModel_LoadModel(int modelPath) {
+/* Load a MODL model resource by path; on a swapped-endian load verify version 12, flush the cache, byte-fix the data, and on a first reference walk its group list. */ int MRModel_LoadModel(int modelPath) {
 #define modlTag         0x4D4F444C
 #define expectedVersion 0xC
     void *modelData;
