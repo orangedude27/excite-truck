@@ -2507,7 +2507,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
 // and the "timer_title" caption and writes the time left -- the target time at
 // +0x84 minus the time run at +0x98 -- into the "timer" text element.
 // Returns 0 so the HUD object stays on the draw list.
-extern "C" s32 fn_80163C38(void *arg0) {
+extern "C" s32 drawCountdownTimerHud(void *arg0) {
     class HudObject {
     public:
         virtual void m08(); virtual void m0C(); virtual void m10(); virtual void m14();
