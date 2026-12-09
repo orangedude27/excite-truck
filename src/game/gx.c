@@ -3219,7 +3219,7 @@ void fn_802D3144(void) {
     lbl_8055FD88 = lbl_8055FD86;
     gRenderRequest[0] = 1;
 }
-int gxSetupAlphaOverlayState(void)
+/* Set up GX for the alpha-only overlay pass: skip state sync, disable color writes and enable alpha writes (dst alpha 0), reset the alpha compare, clear the CPU-lighting flag, then use one TEV stage with constant inputs and a constant color (a=4); always returns 1. */ int gxSetupAlphaOverlayState(void)
 {
     typedef struct { unsigned char r, g, b, a; } Color4;
     sSkipRenderStateSync = 1;
