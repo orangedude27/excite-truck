@@ -867,16 +867,16 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* printf-style UI text draw: formats the message into a scratch buffer, then queues a
-   word-wrapped draw of it (Text_drawWordWrapped) with the default UI font (gDefaultUiFont) in the
-   given color/flags at (x, y), wrapped at `width` and drawn at `scale` times the UI
-   scale factor gUITextScale. The trailing 1 selects Text_drawWordWrapped's queued-draw mode. */
+/* printf-style text draw: format the message into a scratch buffer, then queue a
+   word-wrapped draw (Text_drawWordWrapped) with the default UI font, the given color
+   and flags at (x, y), wrapped at `width` and scaled by `scale` times gUITextScale.
+   The trailing 1 selects the queued-draw mode. */
 void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 width, const char *fmt, ...) {
-    char buffer[0x200];
+    char message[0x200];
     va_list args;
     va_start(args, fmt);
-    vsprintf(buffer, fmt, args);
-    Text_drawWordWrapped(buffer, gDefaultUiFont,
+    vsprintf(message, fmt, args);
+    Text_drawWordWrapped(message, gDefaultUiFont,
                 x, y, width,
                 gUITextScale * scale,
                 lbl_80560280, lbl_80560264,
