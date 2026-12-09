@@ -5085,12 +5085,12 @@ extern "C" void fn_8022071C(void *widget) {
     }
 }
 
-/* Build the slider bar widget (vtable lbl_8033E668) over the rect (x, y, width, height): load slider1.img groove and slider2.img fill, size the widget from them, store the value pointer and its min/max, and register the initial menu cursor id. */ extern "C" void *constructSliderBar(void *self, s32 x, s32 y, s32 width, s32 height, s32 valuePtr, s32 minValue, s32 maxValue) {
-    extern void *lbl_8033E668[];
+/* Build the slider bar widget (vtable sliderBarWidgetVtable) over the rect (x, y, width, height): load slider1.img groove and slider2.img fill, size the widget from them, store the value pointer and its min/max, and register the initial menu cursor id. */ extern "C" void *constructSliderBar(void *self, s32 x, s32 y, s32 width, s32 height, s32 valuePtr, s32 minValue, s32 maxValue) {
+    extern void *sliderBarWidgetVtable[];
     /* Initializes a slider-like UI object: sets bounds, vtable, image resources, and an initial value. */
     constructUiWidgetBase(self, x, y, x + width, y + height, 0);
     *(s32 *)((u8 *)self + 0x244) = valuePtr;
-    *(void **)self = lbl_8033E668;
+    *(void **)self = sliderBarWidgetVtable;
     *(s32 *)((u8 *)self + 0x250) = minValue;
     *(s32 *)((u8 *)self + 0x254) = maxValue;
     fn_80219440(self, 0, (void *)valuePtr, 4);
@@ -5106,9 +5106,9 @@ extern "C" void fn_8022071C(void *widget) {
     return self;
 }
 
-extern "C" void *lbl_8033E668[];
+extern "C" void *sliderBarWidgetVtable[];
 /* Deleting destructor of the slider bar widget constructSliderBar builds (vtable
- * lbl_8033E668): restore its vtable, release the two slider images it loaded,
+ * sliderBarWidgetVtable): restore its vtable, release the two slider images it loaded,
  * run the base Widget destructor and, when the deleting flag is set (scalar
  * deleting destructor), free the object itself. */
 extern "C" void *fn_80220874(void *self, s32 deletingFlag) {
@@ -5124,7 +5124,7 @@ extern "C" void *fn_80220874(void *self, s32 deletingFlag) {
         s32 minValue;     /* +0x250 lowest index */
         s32 maxValue;     /* +0x254 one past the highest */
     };
-    #define SliderBar_vtable lbl_8033E668
+    #define SliderBar_vtable sliderBarWidgetVtable
     #define Image_release    releaseImageArt
 
     if (self != NULL) {
