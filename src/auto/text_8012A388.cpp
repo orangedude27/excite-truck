@@ -208,7 +208,7 @@ extern "C" void fn_8012A46C(void *data, const char *label) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-extern "C" s32 fn_8012A470(void *arg0, s32 arg1, void *arg2, void *arg3) {
+extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
 #pragma scheduling invalid_target
     register const char *strings = lbl_8032A630;
     register char *buffer;
@@ -530,7 +530,7 @@ extern "C" s32 byteSwapResEntry(void *);
 extern "C" s32 streamCloseThunk(s32);
 extern "C" void closeStreamHandle(s32);
 extern "C" const char lbl_8032AC68[];
-extern "C" s32 fn_8012A470(void *, s32, void *, void *);
+extern "C" s32 verifyResEntryCrc(void *, s32, void *, void *);
 extern "C" s32 computeCRC32(void *, s32);
 extern "C" const char lbl_8032A7E8[];
 extern int __cntlzw(unsigned int);
@@ -559,7 +559,7 @@ extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             byteSwapResEntry(entry);
             if (*(s32 *)((char *)entry + 0x2C) + *(s32 *)((char *)entry + 0x28) <= avail) {
-                if (fn_8012A470(resource, entryIndex, entry, tableBase) == 0) {
+                if (verifyResEntryCrc(resource, entryIndex, entry, tableBase) == 0) {
                     valid = 0;
                     break;
                 }
@@ -730,7 +730,7 @@ loop_23_test:
     goto loop_37_test;
 loop_37:
     if (*(s32 *)(var_r31 + 0x2C) + *(s32 *)(var_r31 + 0x28) <= arg2) {
-        if (fn_8012A470(arg0, var_r24, var_r31, arg1) == 0) { var_r25 = 0; goto loop_37_done; }
+        if (verifyResEntryCrc(arg0, var_r24, var_r31, arg1) == 0) { var_r25 = 0; goto loop_37_done; }
     }
     var_r31 += 0x44; var_r24 += 1;
 loop_37_test:
