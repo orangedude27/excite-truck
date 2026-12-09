@@ -58,7 +58,7 @@ extern s32 lbl_80559BF8;
 extern void fn_80136AA8(void*);
 extern s32 fn_80136A18(s32, s32);
 extern s32 operatorNew(s32, s32*);
-/* fn_801368F8 (the proxer constructor) is defined below with its real types. */
+/* buildProxerTable (the proxer constructor) is defined below with its real types. */
 extern f32 f_zero;
 extern f32 lbl_8056136C;
 extern f32 lbl_80561370;
@@ -85,7 +85,7 @@ extern void fn_801369EC(void *);
  * carCount-row table whose rows hold three planes of pair pointers, which
  * fn_80136AA8 links up (a car's own entries stay 0). Returns the table, or the
  * half-built one if either allocation failed. */
-Proxer *fn_801368F8(Proxer *proxer, s32 carCount) {
+Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     s32 pairCount;
     s32 allocCount;
     s32 rowStride;
@@ -716,7 +716,7 @@ float predictTruckFutureX(void *candidate)
 /* Allocate and initialize the global Proxer object for the given car count, storing it as the current and default instance. */
 void fn_80137884(s32 carCount) {
  s32 instance = operatorNew(0x18, &lbl_80559BF8);
- if (instance != 0) instance = ((s32 (*)(s32, s32))fn_801368F8)(instance, carCount);
+ if (instance != 0) instance = ((s32 (*)(s32, s32))buildProxerTable)(instance, carCount);
  currentProxer = instance;
  defaultProxer = instance;
 }
