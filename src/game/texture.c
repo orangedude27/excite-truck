@@ -196,7 +196,7 @@ int getTextureResourceSize(int textureName) {
 }
 
 #pragma use_lmw_stmw off
-int fn_802CA3F4(void *arg0, int arg1, int arg2, int arg3, int arg4) {
+int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     register unsigned char *src = (unsigned char *)arg1;
     register int value = arg2;
     register int mode1 = arg3;
@@ -249,7 +249,7 @@ int fn_802CA3F4(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     char request[0x34];
     if (DrawList_isOutsideScene() == 0 && (unsigned int)textureName != (unsigned int)defaultTextureName)
         Abend_Log(lbl_8034B618, textureName);
-    fn_802CA3F4(request, textureDesc, isRenderTarget == 1 ? 3 : 1, createParam, param4);
+    buildTexRequest(request, textureDesc, isRenderTarget == 1 ? 3 : 1, createParam, param4);
     return drCreateTexture(request, textureName);
 }
 #pragma dont_inline reset
@@ -281,7 +281,7 @@ static inline void swap32_802CA57C(unsigned char *p) {
         swap16_802CA57C(header + 2);
         swap16_802CA57C(header + 0xC);
         *(int *)(header + 0x14) = (int)((unsigned char *)texData + *(int *)(header + 0x14));
-        fn_802CA3F4(request, (int)texData, 0, value, flags);
+        buildTexRequest(request, (int)texData, 0, value, flags);
         fn_802D8DCC(request, texturePath);
         header[5] |= 0x80;
     }
@@ -640,7 +640,7 @@ void texSelectSlot(register int slotIndex) {
 
 extern int DrawList_isOutsideScene(void);
 extern void Abend_Log(const char *, ...);
-extern int fn_802CA3F4(void *, int, int, int, int);
+extern int buildTexRequest(void *, int, int, int, int);
 extern int drCreateTexture(void *, unsigned int);
 extern char lbl_8034B618[];
 extern char textureStrings[];
