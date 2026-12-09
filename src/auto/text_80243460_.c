@@ -103,11 +103,11 @@ s32 getMenuTableEntryCount(s32 group) {
  * MenuList_MoveCursor uses it to keep the cursor at the same offset when it moves
  * to another group. */
 s32 getMenuTableEntryOffset(s32 entryIndex, s32 group) {
-    s32 *entries = (s32 *)lbl_803428B0 + group * 48;
+    MenuTableEntry *entries = (MenuTableEntry *)((s32 *)lbl_803428B0 + group * 48);
     s32 offset = 0;
     s32 i;
     for (i = 0; i < entryIndex; i++) {
-        offset += entries[i * 3 + 1];
+        offset += entries[i].width;
     }
     return offset;
 }
