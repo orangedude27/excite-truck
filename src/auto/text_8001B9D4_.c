@@ -18,12 +18,12 @@ extern void fn_8001D728(s32, s32);
 
 extern void *lbl_8055D5D4;
 
-extern u32 fn_8001D220(u32, u32, u32);
+extern u32 packEntryRef(u32, u32, u32);
 extern void fn_8001D298(s32);
 
 extern void fn_8001C714(void);
 
-/* A ranking table entry's packed word (fn_8001D220) taken apart by fn_8001BBBC:
+/* A ranking table entry's packed word (packEntryRef) taken apart by fn_8001BBBC:
  * which entry of the game's data table (fn_80016510, 0xA8 stride) the record
  * belongs to, which of that entry's values at +0x64 it is, and the flag byte
  * stored with it. */
@@ -91,7 +91,7 @@ struct StatEntry {
     s32 value1;  /* +0x08 */
     f32 score;   /* +0x0C: the ranked value, a time on "excite" contests and a
                   *         score on the others */
-    u32 encoded; /* +0x10: three packed bytes, see fn_8001D220 and fn_8001D234 */
+    u32 encoded; /* +0x10: three packed bytes, see packEntryRef and fn_8001D234 */
 };
 
 /* One contest's statistics record: 0xF0 of them per slot from +0x6E04 (stride
@@ -378,7 +378,7 @@ void finalizeStatEntry(void *arg0) {
             *(u8 *)((u8 *)*(void **)(self + 0x18) + entryIndex * 0xC + 0x10) = 1;
             source = fn_800167CC(0);
             info = fn_80016BC8(source, 0);
-            *(s32 *)((u8 *)*(void **)(self + 0x18) + *(s32 *)(self + 0xC) * 0xC + 0xC) = fn_8001D220(*(u32 *)source, *(u32 *)((u8 *)info + 4), *(u8 *)((u8 *)info + 8));
+            *(s32 *)((u8 *)*(void **)(self + 0x18) + *(s32 *)(self + 0xC) * 0xC + 0xC) = packEntryRef(*(u32 *)source, *(u32 *)((u8 *)info + 4), *(u8 *)((u8 *)info + 8));
             fn_8001D298(*(s32 *)arg0);
         }
     }
@@ -1206,7 +1206,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
             saved.scale = arg6;
             entry = fn_800167CC(0);
             layout = fn_80016BC8(entry, 0);
-            saved.encoded = fn_8001D220(*(u32 *)entry,
+            saved.encoded = packEntryRef(*(u32 *)entry,
                                         *(u32 *)((u8 *)layout + 4),
                                         *(u8 *)((u8 *)layout + 8));
             oldCount = *(s32 *)((u8 *)record + 0x6C);
@@ -1229,7 +1229,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
     }
     return 0;
 }
-u32 fn_8001D220(u32 entryIndex, u32 valueIndex, u32 flag) {
+u32 packEntryRef(u32 entryIndex, u32 valueIndex, u32 flag) {
     /* Pack an EntryRef (entry index, value index, flag) into the low three bytes
        of one word; fn_8001D234 decodes it. */
     u32 packed = entryIndex | (flag << 16);
