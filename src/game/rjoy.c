@@ -304,16 +304,17 @@ extern char lbl_8034D908[];
 extern int lbl_8034D8E8;
 extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
 #pragma scheduling invalid_target
-/* Reset WPAD controllers and sampling callbacks, wait for shutdown, then free any pending controller handles. */ void RjoyShutdown(void) {
+/* Shut WPAD down: restore the per-channel sampling callbacks saved at init, close
+   all four channels, tear the driver down, wait for the shutdown to finish, then
+   free every WPAD heap block still outstanding. */
+void RjoyShutdown(void) {
     int *samplingCallbacks;
     int controllerIndex;
-    int shutdownIndex;
-    int handleIdx;
+    int closeChannel;
+    int handleCount;
     int *controllerHandles;
 
-    /* Reset WPAD controllers and sampling callbacks, wait for shutdown, then
-       free any pending controller handles. */
-    samplingCallbacks = lbl_80507268;
+    samplingCallbacks = gPrevSamplingCallbacks;
     controllerIndex = 0;
     do {
         WPADSetSamplingCallback(controllerIndex, *samplingCallbacks);
@@ -321,24 +322,24 @@ extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
         samplingCallbacks++;
     } while (controllerIndex < 4);
 
-    shutdownIndex = 0;
+    closeChannel = 0;
     do {
-        WPADiCloseChannel(shutdownIndex);
-        shutdownIndex++;
-    } while (shutdownIndex < 4);
+        WPADiCloseChannel(closeChannel);
+        closeChannel++;
+    } while (closeChannel < 4);
 
     WPADTeardown();
-    Abend_Log((const char *)lbl_8034D908);
+    Abend_Log((const char *)gMsgWaitShutdown);
     while (wudGetStatusStub() == 4) {
     }
-    Abend_Log((const char *)&lbl_8034D8E8);
+    Abend_Log((const char *)&gMsgShutdownDone);
 
     controllerHandles = gWpadAllocHandles;
-    handleIdx = 0;
-    while (handleIdx < gWpadAllocCount) {
+    handleCount = 0;
+    while (handleCount < gWpadAllocCount) {
         ((int (*)(int))fn_80128658)(*controllerHandles);
         controllerHandles++;
-        handleIdx++;
+        handleCount++;
     }
     gWpadAllocCount = 0;
 }
