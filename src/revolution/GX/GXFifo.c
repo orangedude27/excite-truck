@@ -334,27 +334,25 @@ void GXSetGPFifo(GXFifoObjIn* fifo)
     OSRestoreInterrupts(enabled);
 }
 
-#define SOME_MACRO1(fifo)                      \
+#define GX_SAVE_CP_FIFO_RDPTR(fifo)            \
     {                                          \
         u32 temp = GX_GET_CP_REG(29) << 16;    \
         temp |= GX_GET_CP_REG(28);             \
         fifo.rdPtr = OSPhysicalToCached(temp); \
     }
 
-#define SOME_MACRO2(fifo)                   \
+#define GX_SAVE_CP_FIFO_COUNT(fifo)         \
     {                                       \
         u32 temp = GX_GET_CP_REG(25) << 16; \
         temp |= GX_GET_CP_REG(24);          \
         fifo.count = temp;                  \
     }
 
+/* Read the CP's view of the GP FIFO read pointer and its pending byte count into GPFifo. */
 static void __GXSaveFifoCPStat()
 {
-    u32 cpStatus;
-    u8 readIdle;
-
-    SOME_MACRO1(GPFifo);
-    SOME_MACRO2(GPFifo);
+    GX_SAVE_CP_FIFO_RDPTR(GPFifo);
+    GX_SAVE_CP_FIFO_COUNT(GPFifo);
 }
 
 static void __GXSaveFifoPIStat()
