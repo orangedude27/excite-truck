@@ -58,7 +58,7 @@ void *MemcardFormatChunkId(int chunkId) {
 
 #pragma dont_inline on
 extern void Abend_Panic(const char *, ...);
-extern char lbl_8034D690[];
+extern char memcardCookieDupPanicFormat[];
 #pragma dont_inline on
 #pragma scheduling invalid_target
 #pragma push
@@ -79,7 +79,7 @@ void MemcardRegisterChunk(unsigned int cookieId, unsigned int recordType, unsign
     goto loop_check;
 loop_body:
     if (cookieId == *(unsigned int *)chunk)
-        Abend_Panic(lbl_8034D690, cookieId);
+        Abend_Panic(memcardCookieDupPanicFormat, cookieId);
     chunk += 0x14;
     index++;
 loop_check:
