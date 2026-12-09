@@ -145,19 +145,19 @@ extern char *strcpy(char *, const char *);
 extern char *strstr(const char *, const char *);
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char sBlankName[];
-__declspec(section ".sdata") extern char lbl_8055BD48[];
+__declspec(section ".sdata") extern char sPlayerNamePrefix[];
 __declspec(section ".sdata") extern char lbl_8055BD50[];
 __declspec(section ".sdata") extern char lbl_8055BD58[];
 /* Sanitize a player/driver name for the given slot: copy the current name
  * (fn_8000DC70), replace it with an empty string (sBlankName) if it contains
- * "Player-", "Guest", or "Driver-" (lbl_8055BD48/50/58), then if validation
+ * "Player-", "Guest", or "Driver-" (sPlayerNamePrefix/50/58), then if validation
  * (fn_8023FAD4, 0x13) passes and the name changed to a non-empty value, apply it
  * back with fn_8000DC28. */
 void fn_8023FCFC(int slot) {
     char path[0x20];
 
     strcpy(path, fn_8000DC70(slot));
-    if (strstr(path, lbl_8055BD48) != 0 ||
+    if (strstr(path, sPlayerNamePrefix) != 0 ||
         strstr(path, lbl_8055BD50) != 0 ||
         strstr(path, lbl_8055BD58) != 0) {
         strcpy(path, sBlankName);
