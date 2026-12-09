@@ -550,7 +550,7 @@ unsigned int strlen(const char *); /* extern */
     } } while (0)
 #define COPY_STR20(dst, src) COPY_STRN(dst, src, 0x14)
 extern void *getLocalizedText(const char *);
-extern float fn_8001DAE8(void *);
+extern float getGameElapsedSeconds(void *);
 extern float fn_801B306C(void);
 extern int isChallengeTaskActive(void);
 extern int fn_80179630(int);
@@ -1251,7 +1251,7 @@ extern "C" void fn_80173ACC(void *arg0) {
             if (*(unsigned char *)(e + 0x91) == 0 && *(unsigned char *)(e + 0x90) != 0) n++;
         }
         if (n == 0) {
-            x = fn_8001DAE8(p + 0x174) - *(float *)(p + 0x178);
+            x = getGameElapsedSeconds(p + 0x174) - *(float *)(p + 0x178);
             int ok = 0;
             if (x >= lbl_80561A44 && x < *(float *)(p + 0x174)) ok = 1;
             if (ok == 0) {
@@ -1270,7 +1270,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                     }
                     *(float *)(p + 0x1A0) = one;
                 } else {
-                    *(float *)(p + 0x178) = fn_8001DAE8(p + 0x174);
+                    *(float *)(p + 0x178) = getGameElapsedSeconds(p + 0x174);
                 }
                 *(unsigned char *)(p + 0x194) = 1;
                 {
@@ -1372,7 +1372,7 @@ extern "C" void fn_80173ACC(void *arg0) {
             }
         }
     } else {
-        x = fn_8001DAE8(p + 0x17C) - *(float *)(p + 0x180);
+        x = getGameElapsedSeconds(p + 0x17C) - *(float *)(p + 0x180);
         int ok = 0;
         if (x >= lbl_80561A44 && x < *(float *)(p + 0x17C)) ok = 1;
         if (ok == 0) {
@@ -1767,7 +1767,7 @@ void fn_80174918(void *arg0, int arg1)
   extern void hudDrawWidgetPair(void *, const char *, const char *, int);
   extern void boundedSprintf(void *, int, void *, float);
   extern void hudSetEntryText(void *, const char *, ...);
-  extern float fn_8001DAE8(void *);
+  extern float getGameElapsedSeconds(void *);
   extern float fn_8001DAF0(void *);
   extern void notifyScoreOverlayUpdate(int, int);
   extern float getGameTimeSeconds();
@@ -1940,7 +1940,7 @@ void fn_80174918(void *arg0, int arg1)
       hudDrawWidgetPair(*((void **) (((unsigned char *) arg0) + 0x1A8)), base + 0x500, base + 0x510, 0);
     }
     {
-      x = fn_8001DAE8(((unsigned char *) arg0) + 0x184) - (*((float *) (((unsigned char *) arg0) + 0x188)));
+      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x184) - (*((float *) (((unsigned char *) arg0) + 0x188)));
       ok = 0;
       if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x184)))))
       {
@@ -1971,7 +1971,7 @@ void fn_80174918(void *arg0, int arg1)
       }
     }
     {
-      x = fn_8001DAE8(((unsigned char *) arg0) + 0x17C) - (*((float *) (((unsigned char *) arg0) + 0x180)));
+      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x17C) - (*((float *) (((unsigned char *) arg0) + 0x180)));
       ok = 0;
       if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x17C)))))
       {
@@ -2002,7 +2002,7 @@ void fn_80174918(void *arg0, int arg1)
       }
     }
     {
-      x = fn_8001DAE8(((unsigned char *) arg0) + 0x18C) - (*((float *) (((unsigned char *) arg0) + 0x190)));
+      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x18C) - (*((float *) (((unsigned char *) arg0) + 0x190)));
       ok = 0;
       if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x18C)))))
       {
@@ -2033,7 +2033,7 @@ void fn_80174918(void *arg0, int arg1)
       }
     }
     {
-      x = fn_8001DAE8(((unsigned char *) arg0) + 0x174) - (*((float *) (((unsigned char *) arg0) + 0x178)));
+      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x174) - (*((float *) (((unsigned char *) arg0) + 0x178)));
       ok = 0;
       if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x174)))))
       {
@@ -2251,14 +2251,14 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
     };
     struct State { char pad[0x17C]; volatile float upper; };
     extern int GetPlayerCarIndex(int);
-    extern float fn_8001DAE8(void *);
+    extern float getGameElapsedSeconds(void *);
     extern int fn_802AE220(int, int);
     extern void fn_8001DFCC(void);
     extern float lbl_80561A44;
     float timeDelta;
     int inWindow;
     GetPlayerCarIndex(index);
-    timeDelta = fn_8001DAE8((char *)self + 0x17C) - *(float *)((char *)self + 0x180);
+    timeDelta = getGameElapsedSeconds((char *)self + 0x17C) - *(float *)((char *)self + 0x180);
     inWindow = timeDelta >= lbl_80561A44 &&
               timeDelta < ((State *)self)->upper;
     if (inWindow != 0) {
@@ -2553,7 +2553,7 @@ int fn_80176038(void) {
 
 void fn_80176040(char *self, int a, int b)
 {
-  extern float fn_8001DAE8();
+  extern float getGameElapsedSeconds();
   extern void *getDeitySlot();
   extern void applyForceAtPoint(void *, float *, float *);
   extern void buildSceneLights(void *);
@@ -2623,7 +2623,7 @@ void fn_80176040(char *self, int a, int b)
       ent = o + (c * 0x1C);
       *((unsigned char *) (ent + 0x90)) = 0;
       *((float *) (ent + 0xA8)) = f31;
-      *((float *) (o + 0x180)) = fn_8001DAE8(o + 0x17C, ent);
+      *((float *) (o + 0x180)) = getGameElapsedSeconds(o + 0x17C, ent);
       ent2 = o + (a * 0x1C);
       k = *((int *) (ent2 + 0x98));
       *((unsigned char *) ((ent2 + k) + 0xA0)) = n == 2;
@@ -2661,7 +2661,7 @@ void fn_80176040(char *self, int a, int b)
       }
       if (n == 2)
       {
-        *((float *) (o + 0x190)) = fn_8001DAE8(o + 0x18C);
+        *((float *) (o + 0x190)) = getGameElapsedSeconds(o + 0x18C);
         p = (char *) getRegisteredObject(a);
         sp8[0] = (*((float *) (p + 0x60))) + ((*((float *) (p + 0x54))) * lbl_80561AF0);
         sp8[1] = (*((float *) (p + 0x64))) + ((*((float *) (p + 0x58))) * lbl_80561AF0);
@@ -2689,7 +2689,7 @@ void fn_80176040(char *self, int a, int b)
     }
     else
     {
-      f = fn_8001DAE8(o + 0x184) - (*((float *) (o + 0x188)));
+      f = getGameElapsedSeconds(o + 0x184) - (*((float *) (o + 0x188)));
       i = 0;
       if ((f >= lbl_80561A44) && (f < (*((float *) (o + 0x184)))))
       {
@@ -2697,7 +2697,7 @@ void fn_80176040(char *self, int a, int b)
       }
       if (i == 0)
       {
-        *((float *) (o + 0x188)) = fn_8001DAE8(o + 0x184);
+        *((float *) (o + 0x188)) = getGameElapsedSeconds(o + 0x184);
       }
     }
   }

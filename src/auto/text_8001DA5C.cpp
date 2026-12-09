@@ -100,7 +100,7 @@ extern f64 lbl_80560468;
 #define OVERLAY_FADE_TIME lbl_80560488  /* 0.4: seconds the text takes to fade in */
 #define OVERLAY_WARN_MIN  lbl_8056048C  /* 0.66: above this the warn pane shows */
 #define FLOAT_EPS         s_floatEpsilon  /* 2^-23: "has this float moved at all" */
-#define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, fn_8001DAE8() */
+#define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, getGameElapsedSeconds() */
 #define STR_PERCENT_S     lbl_80558D08  /* "%s" */
 #define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse fn_8001DA5C(0x40) */
 #pragma push
@@ -124,7 +124,7 @@ extern "C" void fn_8001DAE0(f32* dest, f32 value) {
 /* Getter for the game-wide elapsed time in seconds (the frame counter scaled
  * by one NTSC frame, written by fn_80176A34).  Callers subtract the value they
  * stored last frame to get the time step. */
-extern "C" f32 fn_8001DAE8(void) {
+extern "C" f32 getGameElapsedSeconds(void) {
     #define sFrameTime sCurrentGameTime /* global clock, in seconds */
     return sFrameTime;
     #undef sFrameTime
@@ -132,7 +132,7 @@ extern "C" f32 fn_8001DAE8(void) {
 
 #pragma dont_inline on
 extern "C" f32 fn_8001DAF0(void *arg0) {
-    f32 value = (fn_8001DAE8() - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
+    f32 value = (getGameElapsedSeconds() - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
     f32 result = lbl_80560470;
     result = result < value ? result : value;
     result = result > lbl_80560474 ? result : lbl_80560474;
@@ -603,9 +603,9 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
         pick = *(s32 *)((u8 *)slot + playerIndex * 4 + 4);
         if (value != pick) {
             if (value == 4) {
-                slot->lastWarn = ((f32 (*)(void *))fn_8001DAE8)(&slot->progress);
+                slot->lastWarn = ((f32 (*)(void *))getGameElapsedSeconds)(&slot->progress);
             } else {
-                slot->lastLevel = ((f32 (*)(void *))fn_8001DAE8)(&slot->startTime);
+                slot->lastLevel = ((f32 (*)(void *))getGameElapsedSeconds)(&slot->startTime);
             }
         }
         scaled = lbl_80560494 - fn_8001DAF0(&slot->progress);
@@ -642,7 +642,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 textPane.w18 = src->w18;
                 textPane.w1c = src->w1c;
                 stringTable = (char *)__AXGetStackHead(value, a4);
-                t = ((f32 (*)(void *))fn_8001DAE8)(&slot->startTime) - slot->lastLevel;
+                t = ((f32 (*)(void *))getGameElapsedSeconds)(&slot->startTime) - slot->lastLevel;
                 fadingIn = 0;
                 if ((t >= lbl_80560474) && (t < slot->startTime)) {
                     fadingIn = 1;
