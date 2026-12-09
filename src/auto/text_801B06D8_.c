@@ -700,26 +700,26 @@ extern void cameraSetWantedSubject(s32, s32);
 extern s32 fn_8026A27C(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" /* Cycle the selected track index by an offset, using a remapped order table unless in a special mode. */
+/* Sets camera cameraIndex's wanted subject to the deity slot `offset` positions away in rank order; in replay mode the current subject index is cycled directly, otherwise it is mapped through the slot's rank node first. */ extern "C" /* Cycle the selected track index by an offset, using a remapped order table unless in a special mode. */
 void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
     struct Dummy {
         virtual void d0();
         virtual void d1();
         virtual void *d2();
     };
-    s32 currentIndex = getCameraSubject();
+    s32 currentSubject = getCameraSubject();
     if (isReplayMode() != 0) {
-        s32 newIndex = ((s32)sDeitySlotCount + offset + currentIndex) % (s32)sDeitySlotCount;
-        cameraSetWantedSubject(newIndex, trackIndex);
+        s32 cycledSubject = ((s32)sDeitySlotCount + offset + currentSubject) % (s32)sDeitySlotCount;
+        cameraSetWantedSubject(cycledSubject, trackIndex);
     } else {
-        s32 mappedIndex = 0;
-        if (currentIndex >= 0 && currentIndex < (s32)sDeitySlotCount) {
-            Dummy *entry = (Dummy *)((u8 *)sDeitySlotTable + (currentIndex << 7));
+        s32 slotRank = 0;
+        if (currentSubject >= 0 && currentSubject < (s32)sDeitySlotCount) {
+            Dummy *entry = (Dummy *)((u8 *)sDeitySlotTable + (currentSubject << 7));
             void *result = entry->d2();
-            mappedIndex = *(s32 *)((u8 *)result + 4) - 1;
+            slotRank = *(s32 *)((u8 *)result + 4) - 1;
         }
-        mappedIndex = ((s32)sDeitySlotCount + offset + mappedIndex) % (s32)sDeitySlotCount;
-        cameraSetWantedSubject(lbl_80435C30[mappedIndex], trackIndex);
+        slotRank = ((s32)sDeitySlotCount + offset + slotRank) % (s32)sDeitySlotCount;
+        cameraSetWantedSubject(lbl_80435C30[slotRank], trackIndex);
     }
 }
 
