@@ -5247,35 +5247,35 @@ extern "C" void fn_80220B3C(void *widget) {
         ((VfObj *)widget)->vf13();
 }
 
-extern "C" void drawSliderBarOnCanvas(void *widget, s32 canvas) {
+/* Draw a slider widget on the given canvas: the track image (+0x248) at full width, then the fill image (+0x24C) inset by 5 pixels and scaled to the current value (+0x244) within [minValue (+0x250), maxValue (+0x254)); both are highlighted when the focused id (+0x25C) matches this widget's id (+0x260). */ extern "C" void drawSliderBarOnCanvas(void *slider, s32 canvas) {
     /* Draw this slider's track and fill on the given canvas: the track image
        (+0x248) spans the widget's full width at (x,y), and the fill image
        (+0x24C) spans a proportion of that width (inset by 5 pixels) from the
        current value *valuePtr (+0x244) within [minValue (+0x250), maxValue
        (+0x254)). Both are drawn highlighted when the focused id (*+0x25C)
        matches this widget's id (+0x260). */
-    s32 *valuePtr;
+    s32 *value;
     u32 minValue;
-    s32 *selectionPtr;
+    s32 *focusedId;
     s32 y;
     s32 x;
     s32 fillWidth;
     s32 width;
     gxCanvasSwitch(canvas);
-    s32 trackSpan = ((VfObj *)widget)->vf28() - 11;
-    valuePtr = *(s32 **)((u8 *)widget + 0x244);
-    selectionPtr = *(s32 **)((u8 *)widget + 0x25C);
-    s32 isSelected = 0;
-    minValue = *(u32 *)((u8 *)widget + 0x250);
-    fillWidth = ((*valuePtr - (s32)minValue) * trackSpan) / ((s32)*(s32 *)((u8 *)widget + 0x254) - (s32)minValue - 1);
-    if (selectionPtr != 0 && *selectionPtr == *(s32 *)((u8 *)widget + 0x260)) {
-        isSelected = 1;
+    s32 trackSpan = ((VfObj *)slider)->vf28() - 11;
+    value = *(s32 **)((u8 *)slider + 0x244);
+    focusedId = *(s32 **)((u8 *)slider + 0x25C);
+    s32 highlighted = 0;
+    minValue = *(u32 *)((u8 *)slider + 0x250);
+    fillWidth = ((*value - (s32)minValue) * trackSpan) / ((s32)*(s32 *)((u8 *)slider + 0x254) - (s32)minValue - 1);
+    if (focusedId != 0 && *focusedId == *(s32 *)((u8 *)slider + 0x260)) {
+        highlighted = 1;
     }
-    y = *(s32 *)((u8 *)widget + 8);
-    x = *(s32 *)((u8 *)widget + 4);
-    width = ((VfObj *)widget)->vf28();
-    fn_80228DC4(canvas, *(s32 *)((u8 *)widget + 0x248), x, y, width, isSelected);
-    fn_80228DC4(canvas, *(s32 *)((u8 *)widget + 0x24C), *(s32 *)((u8 *)widget + 4) + 5, *(s32 *)((u8 *)widget + 8) + 5, fillWidth, isSelected);
+    y = *(s32 *)((u8 *)slider + 8);
+    x = *(s32 *)((u8 *)slider + 4);
+    width = ((VfObj *)slider)->vf28();
+    fn_80228DC4(canvas, *(s32 *)((u8 *)slider + 0x248), x, y, width, highlighted);
+    fn_80228DC4(canvas, *(s32 *)((u8 *)slider + 0x24C), *(s32 *)((u8 *)slider + 4) + 5, *(s32 *)((u8 *)slider + 8) + 5, fillWidth, highlighted);
 }
 
 #pragma push
