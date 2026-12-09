@@ -3943,7 +3943,7 @@ extern "C" void AnimateSelf__Q36nw4hbm3lyt4PaneFUl(void* self, unsigned long opt
         if (!*(u8*)((u8*)link + 0xE)) {
             if (!link) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
             AnimCallback* animCallback = (AnimCallback*)*(void**)((u8*)link + 8);
-            if (!link) Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23D, zzLblF1D8);
+            if (!link) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
             animCallback->call(*(u16*)((u8*)link + 0xC), self);
         }
         link = *(void**)link;
