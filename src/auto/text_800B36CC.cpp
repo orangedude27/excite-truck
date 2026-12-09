@@ -17587,14 +17587,14 @@ extern "C" void transformAndMirrorSamples(void *input, void *output) {
     out[26] = -temp[0];
 }
 
-extern "C" s32 lbl_802F4018[];
+extern "C" s32 mirrorSampleWeights[];
 extern "C" s32 lbl_802F4060[];
 extern "C" void decodeInterleavedSampleBlocks(void *, void *, s32 *);
 extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     s32 combined[9];
     s32 filtered[9];
     s32 *input = arg0;
-    s32 *coeff = lbl_802F4018;
+    s32 *coeff = mirrorSampleWeights;
     s32 *combinedOut = combined;
     s32 *scale = lbl_802F4060;
     s32 *filteredOut = filtered;
@@ -17605,7 +17605,7 @@ extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
         s32 c = *scale++;
         s32 reverseIndex = 0x11 - i;
         s32 right = arg0[reverseIndex];
-        s32 reverseK = lbl_802F4018[reverseIndex];
+        s32 reverseK = mirrorSampleWeights[reverseIndex];
         s32 forward = fixedMul20(left, k);
         s32 reverse = fixedMul20(right, reverseK);
         *combinedOut++ = forward + reverse;
