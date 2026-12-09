@@ -3542,7 +3542,7 @@ struct EmbeddedTrackEffectAse {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" int readEmbeddedTrackEffectAse(void *arg0, void *arg1) {
+/* EmbeddedTrackEffectAse::Read: take "length"/"delay" seconds from the value table as tick counts (x59.94), store them, and resolve the "effect" name to an emitter id; ready only if the name is known. */ extern "C" int readEmbeddedTrackEffectAse(void *arg0, void *arg1) {
     /* RealName: EmbeddedTrackEffectAse::Read.  The "EmbeddedTrackEffect_ASE"
        cue's read method (vtable +0xC): take its "length" and "delay" in seconds
        out of the action-sequence value table and keep them as tick counts at
