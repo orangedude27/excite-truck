@@ -9,11 +9,9 @@ __declspec(section ".data") extern s32 gEmptyStatTableSentinel;
 void fn_8001D7A8(void) {
 #define RegisterStaticDtor fn_8000D838
 #define sDtorRecord        lbl_8055D5C0
-#define gPendingCount      gEmptyStatTableSentinel
-    /* Register this module's static-destructor record, then clear the pending count. */
+    /* Register this module's static-destructor record, then clear the sentinel word. */
     RegisterStaticDtor(&sDtorRecord);
-    gPendingCount = 0;
-#undef gPendingCount
+    gEmptyStatTableSentinel = 0;
 #undef sDtorRecord
 #undef RegisterStaticDtor
 }
