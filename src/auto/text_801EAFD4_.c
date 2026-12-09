@@ -58,12 +58,15 @@ s32 fn_801EAFD4(void *node) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
-    /* Walk a node list depth-first: recurse into grouped/child nodes and dispatch
-       drawable nodes through the context callback. */
-    s32 *itemNode;
+    /* Depth-first walk of the EB scene node linked list: a node with bit 0x100
+       recurses into its child list at +8 (after probing its type-specific field),
+       a type-0 node iterates its stride-2 item array (count at +0x14, items at
+       +0x1C) and dispatches each, and a type-4 node hands its child at +8 to the
+       context's virtual callback with that child's +8 and +4 fields. */
+    s32 *item;
     s32 *node;
-    s32 *childNode;
-    s32 index;
+    s32 *child;
+    s32 count;
     node = firstNode;
     while (node != 0) {
         if (node[0] & 0x100) {
@@ -72,18 +75,18 @@ extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
         } else {
             switch (node[0]) {
             case 0:
-                itemNode = node;
-                index = 0;
-                while (index < node[5]) {
-                    visitSceneNodes((s32 *)itemNode[7], context);
-                    itemNode += 2;
-                    index += 1;
+                item = node;
+                count = 0;
+                while (count < node[5]) {
+                    visitSceneNodes((s32 *)item[7], context);
+                    item += 2;
+                    count += 1;
                 }
                 break;
             case 4:
-                childNode = (s32 *)node[2];
-                if (childNode != 0) {
-                    ((EB000Context *)context)->dispatch(childNode, childNode[2], childNode[1]);
+                child = (s32 *)node[2];
+                if (child != 0) {
+                    ((EB000Context *)context)->dispatch(child, child[2], child[1]);
                 }
                 break;
             }
