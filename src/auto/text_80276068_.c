@@ -848,7 +848,7 @@ void fn_80277740(void) {
     lbl_8055F59C = 0;
 }
 
-extern char lbl_8055C650;
+extern char racedayCameraName;
 extern char lbl_803473B8[], lbl_803473C4[];
 #pragma push
 #pragma dont_inline on
@@ -862,7 +862,7 @@ extern "C" int registerSpecialCameraNode(void *camera) {
 
     /* Match known camera names and register the camera entry. */
     name = ((NameGetter *)camera)->getName();
-    if (stricmp(name, &lbl_8055C650) == 0) {
+    if (stricmp(name, &racedayCameraName) == 0) {
         fn_80276ACC(camera, *(int *)&lbl_8055C638);
         goto done;
     }
