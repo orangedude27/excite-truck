@@ -4132,36 +4132,44 @@ extern "C" void scoreBonusValueBase(Unk801577F0* trackerObj, f32* scoreVal) {
 #pragma use_lmw_stmw off
 #pragma processor 750
 extern "C" void logBonusTrackerRecords(Unk801577F0* arg0) {
-    /* Debug-print a header (v23 name) and a table of items with per-item fields/times, then totals. */
-    struct Dispatch { virtual const char *v0(); virtual const char *v1(); virtual const char *v2(); virtual const char *v3(); virtual const char *v4(); virtual const char *v5(); virtual const char *v6(); virtual const char *v7(); virtual const char *v8(); virtual const char *v9(); virtual const char *v10(); virtual const char *v11(); virtual const char *v12(); virtual const char *v13(); virtual const char *v14(); virtual const char *v15(); virtual const char *v16(); virtual const char *v17(); virtual const char *v18(); virtual const char *v19(); virtual const char *v20(); virtual const char *v21(); virtual const char *v22(); virtual const char *v23(); };
-    struct Item { s32 a; s32 b; s32 c; f32 value; u8 pad[0x28]; };
+    /* Dump the tracker's per-record table (rank, name, count, unscored, natural,
+       score) followed by the totals to the log. */
+    struct Record {
+        s32 count;         /* 0x00 */
+        s32 scoredCount;   /* 0x04 */
+        s32 naturalCount;  /* 0x08 */
+        f32 total;         /* 0x0C */
+        f32 points;        /* 0x10 */
+        s32 threshold;     /* 0x14 */
+        char name[0x20];   /* 0x18 */
+    };
     const char *base = lbl_8032E4E0;
 
-    Abend_Log((const char *)&lbl_8055A064, ((Dispatch *)arg0)->v23());
+    Abend_Log((const char *)&lbl_8055A064, (const char *)arg0->v23());
     Abend_Log(base + 0xEC8);
     Abend_Log(base + 0xEFC);
 
-    f32 totalTime = lbl_80561754;
-    s32 count;
-    s32 sumB;
-    s32 sumA;
-    Item *itemPtr;
+    f32 totalScore = lbl_80561754;
+    s32 rank;
+    s32 sumScored;
+    s32 sumCount;
+    Record *record;
     s32 offset;
-    sumA = 0;
-    sumB = 0;
-    count = 0;
+    sumCount = 0;
+    sumScored = 0;
+    rank = 0;
     offset = 0;
-    while (count < arg0->mCount) {
-        itemPtr = (Item *)((u8 *)arg0->mData + offset);
-        Abend_Log(base + 0xF30, count, ((s32 *)itemPtr) + 6, itemPtr->a,
-                    itemPtr->a - itemPtr->b, itemPtr->c, itemPtr->value);
+    while (rank < arg0->mCount) {
+        record = (Record *)((u8 *)arg0->mData + offset);
+        Abend_Log(base + 0xF30, rank, record->name, record->count,
+                    record->count - record->scoredCount, record->naturalCount, record->total);
         offset += 0x38;
-        count += 1;
-        totalTime += itemPtr->value;
-        sumA += itemPtr->a;
-        sumB += itemPtr->b;
+        rank += 1;
+        totalScore += record->total;
+        sumCount += record->count;
+        sumScored += record->scoredCount;
     }
-    Abend_Log(base + 0xF60, sumA, sumA - sumB, totalTime);
+    Abend_Log(base + 0xF60, sumCount, sumCount - sumScored, totalScore);
 }
 #pragma pop
 extern "C" s32 lbl_8055A06C[1];
