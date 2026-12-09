@@ -547,7 +547,7 @@ appended:                   ;
 
 extern char lbl_8033C3F4[];
 #pragma scheduling invalid_target
-/* Destroy a VoiceSnd: reset its vtable, stop and release the voices at +8/+0xC, free the sound resources at +0x10/+0x14 and clear the mixer work-buffer slot (index at +0x40), then free the object when shouldFree > 0. */ void *fn_8020B1C8(void *voiceSnd, int shouldFree) {
+/* Destroy a VoiceSnd: reset its vtable, stop and release the voices at +8/+0xC, free the sound resources at +0x10/+0x14 and clear the mixer work-buffer slot (index at +0x40), then free the object when shouldFree > 0. */ void *VoiceSnd_Destroy(void *voiceSnd, int shouldFree) {
     /* Destroys a voice-sound object, releasing owned SPU resources and freeing it when requested. */
     void *voice;
     int resource;
@@ -669,7 +669,7 @@ void fn_8020B344(void) {
 // ---------------------------------------------------------------------------
 // One sound of the sound player: 0x54 bytes allocated as "Voicesnd" by
 // fn_8020AF18, with the vtable lbl_8033C3F4.
-//     +0x08 fn_8020B1C8  destroy
+//     +0x08 VoiceSnd_Destroy  destroy
 //     +0x10 VoiceSnd_hasSound  has a sound loaded
 //     +0x14 fn_8020B874  load another sound by name
 //     +0x18 VoiceSnd_playOnce  play once
