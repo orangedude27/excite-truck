@@ -842,9 +842,9 @@ void fn_80128F68(void *allocator) {
 extern s32 alignUp(s32, s32);
 extern s32 Abend_Panic(void *, void *);
 extern char lbl_8032A470[];
-void *stackArenaAlloc(void *heapBlock, s32 requestSize, void *allocName, s32 allocTag) {
+/* Allocate `requestSize` bytes from the light stack arena: 16-byte align the size, reserve a 0x20-byte header/trailer, panic with the allocation name and its size in KiB when the arena would overflow, write the 0xAAAA5555 header tag and 0xFEEDFACE trailer canary, fill the user area with 0xE3 and update the peak-usage word. Returns the user pointer. */ void *stackArenaAlloc(void *allocator, s32 requestSize, void *allocName, s32 allocTag) {
     /* Allocate from a light/stack heap with debug canaries, logging if it would overflow. */
-    register u32 *heap = (u32 *)heapBlock;
+    register u32 *arena = (u32 *)allocator;
     register void *name = allocName;
     s32 totalSize;
     s32 alignedSize;
@@ -853,29 +853,29 @@ void *stackArenaAlloc(void *heapBlock, s32 requestSize, void *allocName, s32 all
     u8 *blockBase;
     u8 *userPtr;
     u8 *trailer;
-    volatile u32 *heapVol;
-    s32 highWater;
+    volatile u32 *arenaVolatile;
+    s32 peakUsed;
 
     alignedSize = ((s32 (*)(s32, s32))alignUp)(requestSize, 0x10);
     totalSize = alignedSize + 0x20;
-    if (totalSize + heap[2] > heap[3]) {
+    if (totalSize + arena[2] > arena[3]) {
         ((void (*)(void *, ...))Abend_Panic)(lbl_8032A470, name, alignedSize / 1024);
     }
-    usedOffset = heap[2];
-    bufferStart = (u8 *)heap[1];
+    usedOffset = arena[2];
+    bufferStart = (u8 *)arena[1];
     blockBase = bufferStart + usedOffset;
     userPtr = blockBase + 0x10;
     *(u32 *)blockBase = 0xAAAA5555;
     *(s32 *)(blockBase + 4) = allocTag;
-    heapVol = heap;
-    trailer = (u8 *)(heapVol[1] + heapVol[2]);
+    arenaVolatile = arena;
+    trailer = (u8 *)(arenaVolatile[1] + arenaVolatile[2]);
     trailer += alignedSize;
     *(u32 *)(trailer + 0x10) = 0xFEEDFACE;
     *(s32 *)(trailer + 0x14) = alignedSize;
-    heap[2] = heap[2] + totalSize;
+    arena[2] = arena[2] + totalSize;
     memset(userPtr, 0xE3, alignedSize);
-    highWater = (s32)heapVol[4];
-    heap[4] = ((s32)heap[2] > highWater) ? heap[2] : highWater;
+    peakUsed = (s32)arenaVolatile[4];
+    arena[4] = ((s32)arena[2] > peakUsed) ? arena[2] : peakUsed;
     return userPtr;
 }
 
