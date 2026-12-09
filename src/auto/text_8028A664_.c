@@ -15,7 +15,7 @@ extern f32 s_floatEpsilon[];
 extern f32 kScalarHalf, kScalarOne, lbl_80564334, lbl_80564338, lbl_8056433C;
 extern f32 lbl_80564340, lbl_80564344, lbl_80564348, lbl_80564350, lbl_80564354;
 extern f32 lbl_80564358, lbl_8056435C, lbl_80564360;
-extern f32 lbl_80564364, lbl_805643BC, lbl_805643C0, lbl_805643C4;
+extern f32 kScalarFive, lbl_805643BC, lbl_805643C0, lbl_805643C4;
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32);
 extern s32 beginDrawListPass(s32);
 extern void fn_802C8E00();
@@ -705,7 +705,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
-    extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, kScalarZero;
+    extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, lbl_80564368, lbl_8056436C, lbl_80564370, kScalarZero;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
@@ -717,9 +717,9 @@ void createPaintSplatEffect(void) {
         cfg.life = kScalarHalf;
         cfg.phaseStep = kScalarOne;
         cfg.type = 0;
-        cfg.spawnRadiusX = lbl_80564364;
-        cfg.spawnHeight = lbl_80564364;
-        cfg.spawnRadiusZ = lbl_80564364;
+        cfg.spawnRadiusX = kScalarFive;
+        cfg.spawnHeight = kScalarFive;
+        cfg.spawnRadiusZ = kScalarFive;
         cfg.spreadX = lbl_80564368;
         cfg.spreadY = lbl_80564368;
         cfg.spreadZ = lbl_80564368;
@@ -756,7 +756,7 @@ void fn_8028B4CC(void) {
 }
 
 #pragma cplusplus on
-extern "C" f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern "C" f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, kScalarFive, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 extern "C" s32 shortSparkSystem, longSparkSystem;
 extern "C" void *effectEmitter;
 extern "C" f32 PSVECMag(f32 *);
@@ -765,7 +765,7 @@ extern "C" void *GetCarSnapshot(s32);
 extern "C" f32 randFloatBetween(f32, f32);
 extern "C" void fn_8028BED4(void *, s32, void *, void *, f32);
 extern void *GetCarSnapshot(s32);
-extern f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
+extern f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, kScalarFive, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -799,7 +799,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
         up = lbl_8056437C;
         up = up < amount ? up : amount;
         up = up > lbl_80564348 ? up : lbl_80564348;
-        spread = lbl_80564364;
+        spread = kScalarFive;
         if (amount < spread) spread = amount;
         kind = *(s32 *)((u8 *)arg0 + 0x34);
         limit = kScalarZero;
@@ -1322,7 +1322,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
       s.m[5] = dotProduct3(s.m[2], a1[3], s.m[5], a1[4], s.m[8], a1[5]);
       s.m[8] = dotProduct3(s.m[2], a1[6], s.m[5], a1[7], s.m[8], a1[8]);
     }
-    scale_a1 = lbl_80564364 * (-now);
+    scale_a1 = kScalarFive * (-now);
   }
   else
   {
@@ -1336,7 +1336,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
     s.m[2] = dotProduct3(s.m[2], a1[0], s.m[5], a1[1], s.m[8], a1[2]);
     s.m[5] = dotProduct3(s.m[2], a1[3], s.m[5], a1[4], s.m[8], a1[5]);
     s.m[8] = dotProduct3(s.m[2], a1[6], s.m[5], a1[7], s.m[8], a1[8]);
-    scale_a2 = lbl_80564364 * (-now);
+    scale_a2 = kScalarFive * (-now);
   }
   if ((*((s32 *) (((u8 *) arg0) + 4))) > 0)
   {
@@ -1349,9 +1349,9 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
     for (i = 0, off = 0; i < (*((s32 *) (((u8 *) arg0) + 4))); i++, off += 0x1C)
     {
       ent = (f32 *) ((*((u8 **) arg0)) - (-off));
-      color = (ent[3] * (lbl_80564364 * (-now))); s.v0 = ent[0] + color;
-      color = (ent[4] * (lbl_80564364 * (-now))); s.v1 = (color) + (ent[1]);
-      s.v2 = ent[2] + (((double) ent[5]) * ((short) (lbl_80564364 * (-now))));
+      color = (ent[3] * (kScalarFive * (-now))); s.v0 = ent[0] + color;
+      color = (ent[4] * (kScalarFive * (-now))); s.v1 = (color) + (ent[1]);
+      s.v2 = ent[2] + (((double) ent[5]) * ((short) (kScalarFive * (-now))));
       s.d0 = s.v0 - a2[9];
       s.d1 = s.v1 - a2[10];
       s.d2 = s.v2 - a2[11];
