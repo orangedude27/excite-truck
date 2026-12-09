@@ -77,7 +77,7 @@ extern char sNoHandlerForEvtTypeMsg[];
  * returns how many payload bytes it consumed, and the walk advances past
  * those plus the type byte. A type with no handler is reported
  * ("No handler for evt type %d") and aborts the script. */
-/* Walks one event script: for each record, copies its payload to a scratch buffer, calls all registered handlers for its type, and advances by the bytes the last handler consumed; aborts with a panic if the type has no handler. */ void fn_801EF0AC(unsigned char *script) {
+/* Walks one event script: for each record, copies its payload to a scratch buffer, calls all registered handlers for its type, and advances by the bytes the last handler consumed; aborts with a panic if the type has no handler. */ void EventRunScript(unsigned char *script) {
     char payloadCopy[0x400];
     unsigned int *handlerSlot;
     unsigned char *payload;
