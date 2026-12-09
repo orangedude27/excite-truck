@@ -1151,7 +1151,7 @@ extern "C" void fn_80190E70(void *owner) {
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 #pragma opt_propagation off
-extern "C" void fn_80190EAC(void *arg0) {
+extern "C" void resetHybridDriver(void *arg0) {
     /* Reset a controller's runtime flags and sub-objects, rebind its active
        driver, then seed its timer/limit fields with their default values. */
     class VTable {
@@ -1339,7 +1339,7 @@ extern "C" void fn_80191084(int hybridDriver, int newDriver) {
 #pragma cplusplus off
 /* Hybrid getter: returns the Hybrid's player input driver, the driver object its
  * constructor (createHybrid) stores at +0xC; the AI/game driver sits at +8.
- * fn_801902B4 and fn_80190EAC use it to hand the active driver (+0x10) back to
+ * fn_801902B4 and resetHybridDriver use it to hand the active driver (+0x10) back to
  * the input driver. */
 int fn_80191100(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
 
