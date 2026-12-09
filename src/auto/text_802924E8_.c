@@ -64,7 +64,7 @@ extern float lbl_805644D0, lbl_805644D4, lbl_805644D8, lbl_805644DC, lbl_805644E
 #pragma push
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_802924F4(void) {
+extern "C" void randomizeRotationAxes(void) {
     struct Vec {
         float x, y, z;
         static float rem(float a, float b) {
@@ -88,7 +88,7 @@ extern "C" void fn_802924F4(void) {
     }
 }
 #pragma pop
-/* Teardown counterpart to fn_802924F4 in the subsystem shutdown sequence
+/* Teardown counterpart to randomizeRotationAxes in the subsystem shutdown sequence
  * (fn_802878A8). The 6-entry rotation data at lbl_804B4030 needs no cleanup,
  * so this intentionally does nothing. */
 void fn_80292618(void) {
