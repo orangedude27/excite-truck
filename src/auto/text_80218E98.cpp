@@ -2896,7 +2896,7 @@ extern "C" void fn_8021C9D8(void *item) {
 extern "C" int lbl_8033D924[];
 extern "C" int lbl_8033D934[];
 /* Initialize a slider/tab UI object with bounds, resource, images, and default state. */
-extern "C" void *fn_8021CA0C(void *obj, s32 x, s32 y, s32 w, s32 h, void *resource) {
+extern "C" void *constructSliderTabWidget(void *obj, s32 x, s32 y, s32 w, s32 h, void *resource) {
     s32 dim0;
     s32 dim1;
     struct Arg5Type {
@@ -2922,15 +2922,15 @@ extern "C" void *fn_8021CA0C(void *obj, s32 x, s32 y, s32 w, s32 h, void *resour
 
 extern "C" void releaseImageArt(void *);
 extern "C" s32 fn_80128668(void *);
-/* Deleting destructor of the slider/tab widget fn_8021CA0C builds: restore its vtable,
+/* Deleting destructor of the slider/tab widget constructSliderTabWidget builds: restore its vtable,
  * release the two images it loaded, run the base Widget destructor and, when the deleting
  * flag is set (scalar deleting destructor), free the object itself. */
 extern "C" void *fn_8021CAD4(void *self, s32 deletingFlag) {
-    /* The slider/tab widget fn_8021CA0C builds into a 0x25C-byte UI node. */
+    /* The slider/tab widget constructSliderTabWidget builds into a 0x25C-byte UI node. */
     struct SliderWidget {
         void *vtable;      /* +0x000 */
         u8 widget[0x240];  /* +0x004 base Widget state */
-        u8 flag;           /* +0x244 cleared by fn_8021CA0C */
+        u8 flag;           /* +0x244 cleared by constructSliderTabWidget */
         u8 pad_0x245[3];   /* +0x245 */
         void *resource;    /* +0x248 image resource the widget size comes from */
         void *sliderImage; /* +0x24C HGSlider.img */

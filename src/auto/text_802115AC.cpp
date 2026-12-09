@@ -769,7 +769,7 @@ extern "C" s32 lbl_8055B754;
 extern "C" char lbl_8055B7B8[];
 extern "C" s32 lbl_8055EF54;
 extern "C" s32 initSelectorWidget(void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_8021CA0C(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructSliderTabWidget(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021C97C(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7B0[];
 extern "C" s32 initTextEditWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -1146,7 +1146,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         s32 mode = *(s32 *)((char *)arg1 + 4);
         if (mode == 4) {
             void *node = operatorNew(0x25C, strings + 0x458);
-            if (node != 0) node = (void *)fn_8021CA0C(node,
+            if (node != 0) node = (void *)constructSliderTabWidget(node,
                 *(s32 *)((char *)arg1 + 8) + 0xF,
                 *(s32 *)((char *)arg1 + 0xC),
                 *(s32 *)((char *)arg1 + 0x14) - 0x1E,
