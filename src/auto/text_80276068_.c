@@ -853,7 +853,7 @@ extern char lbl_803473B8[], lbl_803473C4[];
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" int fn_80277754(void *camera) {
+extern "C" int registerSpecialCameraNode(void *camera) {
     class NameGetter {
     public:
         virtual char *getName();

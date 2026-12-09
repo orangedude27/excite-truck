@@ -549,7 +549,7 @@ extern const char lbl_8055C5A0[];
     extern int fn_80272028(void *, void *);
     extern int fn_80272DCC(void *, void *);
     extern void fn_80277740(void);
-    extern int fn_80277754(void *);
+    extern int registerSpecialCameraNode(void *);
     extern void fn_80277828(void);
     extern void Abend_Log(const char *, ...);
     extern int stricmp(const char *, const char *);
@@ -574,7 +574,7 @@ extern const char lbl_8055C5A0[];
             } else if (stricmp(node->getName(), stringBase + 0x2FC) == 0) {
                 if (fn_80272028(regionTable + cameraRegionCount * 0x60, node) != 0)
                     cameraRegionCount += 1;
-            } else if (fn_80277754(node) == 0) {
+            } else if (registerSpecialCameraNode(node) == 0) {
                 Abend_Log(stringBase + 0x30C, node->getName());
             }
             index += 1;
