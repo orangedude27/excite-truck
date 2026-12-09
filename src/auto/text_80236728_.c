@@ -240,7 +240,7 @@ void fn_80236918(void* alarm) {
 
 extern void fn_80237A9C(void);
 extern void fn_80237DA0(char *, void *);
-extern int fn_80237EFC();
+extern int getTrailStatus();
 /* Thunk for the no-op trail/anim hook: forwards to fn_80237A9C (the fourth of
  * the trail activate/deactivate/status hooks), empty in this build. */
 void fn_80236950(void) { fn_80237A9C(); }
@@ -255,8 +255,8 @@ extern void fn_80237E7C(char *, int);
 void fn_80236958(char *name, int unused) { fn_80237E7C(name, unused); }
 
 /* Thunk for the trail/anim "status by name" hook: forwards the name to
- * fn_80237EFC and passes through its 0/1/2 active status. */
-int fn_8023695C(char *name) { return fn_80237EFC(name); }
+ * getTrailStatus and passes through its 0/1/2 active status. */
+int fn_8023695C(char *name) { return getTrailStatus(name); }
 
 #pragma scheduling invalid_target
 /* RealName: ValFileAnimList_SetFileName (rename_symbol unavailable)
@@ -778,7 +778,7 @@ extern char lbl_8055BA10[];
 extern char lbl_80498664[];
 extern char *gameStrrchr(char *, int);
 /* No-op trail/anim hook: fn_80236950 forwards here alongside the trail
- * activate/deactivate/status hooks (fn_80237DA0 / fn_80237E7C / fn_80237EFC). */
+ * activate/deactivate/status hooks (fn_80237DA0 / fn_80237E7C / getTrailStatus). */
 void fn_80237A9C(void) {
 }
 
@@ -955,7 +955,7 @@ void fn_80237E7C(char *trailName, int unused) {
 #pragma processor 750
 #pragma opt_propagation off
 /* Returns trail state for the named trail: 0 = not found, 1 = active/recent, 2 = found but inactive/expired. */
-int fn_80237EFC(char *trailName) {
+int getTrailStatus(char *trailName) {
     register TrailMgr *trailManager;
     register int index;
     register int isActive;
