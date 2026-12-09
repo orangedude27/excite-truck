@@ -107,7 +107,7 @@ struct VObj2 {
 extern char gUiKeySoundSuppressed;
 /* Convert a sound-group id (bit index) into a single-bit mask: 1 << soundId,
  * or 0 for a negative id. Used as SoundIdToMask by the sound-manager helpers. */
-int fn_80216D14(int soundId) {
+int UIGroupIdToMask(int soundId) {
     return soundId < 0 ? 0 : 1 << soundId;
 }
 
@@ -1298,18 +1298,18 @@ extern void *getCurrentUIContext(void);
 int fn_8021885C(void *soundManager, int soundId) {
 /* Return nonzero when this sound id's bit is clear in the manager's mute mask
  * (+0x464), i.e. the sound group is currently unmuted. */
-#define SoundIdToMask fn_80216D14
+#define SoundIdToMask UIGroupIdToMask
     return (*(int *)((char *)soundManager + 0x464) & SoundIdToMask(soundId)) == 0;
 #undef SoundIdToMask
 }
 
-extern int fn_80216D14(int);
+extern int UIGroupIdToMask(int);
 extern void fn_802193C8(float);
 /* Set the given sound-id bit on this sound manager and notify matching slots
  * (object at cursor+0x30 has mask at +0x238) via fn_802193C8; mark 0x46C if
  * more than 8 slots were notified. */
 void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
-    int mask = fn_80216D14(arg1);
+    int mask = UIGroupIdToMask(arg1);
     if (*(int *)((char *)arg0 + 0x464) & mask)
         return;
     {
@@ -1319,7 +1319,7 @@ void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
         int flags;
         int i;
 
-        currentMask = fn_80216D14(arg1);
+        currentMask = UIGroupIdToMask(arg1);
         flags = *(int *)((char *)arg0 + 0x464);
         cursor = (char *)arg0;
         called = 0;
@@ -1345,7 +1345,7 @@ void UIWindow_HideGroupImpl(void *arg0, int arg1, float arg2) {
 extern void fn_80219358(float);
 /* Unmute one sound id and notify each active sound slot when no other group still enables it. */
 void UIWindow_ShowGroupImpl(void *soundManager, int soundId, float fadeTime) {
-    int bitMask = fn_80216D14(soundId);
+    int bitMask = UIGroupIdToMask(soundId);
     if (*(int *)((char *)soundManager + 0x464) & bitMask) {
         char *slotCursor;
         int notifiedCount;
@@ -1354,7 +1354,7 @@ void UIWindow_ShowGroupImpl(void *soundManager, int soundId, float fadeTime) {
         int i;
 
         notifiedCount = 0;
-        currentMask = fn_80216D14(soundId);
+        currentMask = UIGroupIdToMask(soundId);
         flags = *(int *)((char *)soundManager + 0x464);
         slotCursor = (char *)soundManager;
         i = 0;
@@ -1382,10 +1382,10 @@ void fn_80218A34(void *group, int bitIndex) {
     char *cursor;
     void *child;
     int i, one = 1;
-    int mask = fn_80216D14(bitIndex);
+    int mask = UIGroupIdToMask(bitIndex);
 
     if (*(int *)((char *)group + 0x468) & mask) {
-        mask = fn_80216D14(bitIndex);
+        mask = UIGroupIdToMask(bitIndex);
         *(int *)((char *)group + 0x468) &= ~mask;
         cursor = (char *)group;
         i = 0;
@@ -1404,9 +1404,9 @@ void fn_80218ADC(void *group, int bitIndex) {
     char *cursor;
     void *widget;
     int i, one = 1, zero = 0;
-    int mask = fn_80216D14(bitIndex);
+    int mask = UIGroupIdToMask(bitIndex);
     if ((*(int *)((char *)group + 0x468) & mask) == 0) {
-        mask = fn_80216D14(bitIndex);
+        mask = UIGroupIdToMask(bitIndex);
         *(int *)((char *)group + 0x468) |= mask;
         cursor = (char *)group;
         i = 0;
@@ -1431,7 +1431,7 @@ extern "C" void fn_80218B88(void *container, int index, int arg2, int arg3, int 
         virtual void v4(); virtual void v5();
         virtual void v8(int, int);
     };
-    int mask = fn_80216D14(index);
+    int mask = UIGroupIdToMask(index);
     void **cursor = (void **)container;
     int i = 0;
     for (; i < *(int *)((char *)container + 0x430); cursor++, i++) {
@@ -1525,7 +1525,7 @@ extern "C" void fn_80218C98(void *parent, void **child, int arg2) {
         *(unsigned char *)(base + 0xDE4) != 0) {
         UiGroup_SetCurrentWidget(parent, child);
     }
-    *(int *)((char *)obj + 0x238) = fn_80216D14(arg2);
+    *(int *)((char *)obj + 0x238) = UIGroupIdToMask(arg2);
     *(void **)((char *)obj + 0x2C) = parent;
     obj->v3();
 }
