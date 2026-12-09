@@ -292,7 +292,7 @@ void fn_80139E18(void *self) {
 }
 #pragma scheduling on
 /* Return 1 if (x,y) is inside any element of the container (count at +8, element pointers at +4), else 0. */
-int fn_80139EC4(void *container, float x, float y) {
+int pointInContainer(void *container, float x, float y) {
     int i = 0;
     int offset = 0;
     while (i < *(int *)((char *)container + 8)) {

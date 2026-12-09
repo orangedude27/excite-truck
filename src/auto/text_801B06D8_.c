@@ -116,7 +116,7 @@ struct Dummy_801B3084 {
 };
 #define gPrimaryObject sSubtaskManager
 #pragma cplusplus off
-extern s32 fn_80139EC4(f32, f32);
+extern s32 pointInContainer(f32, f32);
 extern s32 fn_802B04D4(f32 *, f32, f32, f32);
 extern const f32 lbl_805625BC;
 extern f32 lbl_805625C0, lbl_805625C4;
@@ -150,7 +150,7 @@ s32 marchRayUntilHit(void *origin, void *direction, s32 unused) {
         sp18 = y;
         if (fn_802B04D4((f32 *)&sp10, dy, x, dx)) return 1;
         checkFlag = lbl_8055E66C;
-        if (checkFlag && ((s32 (*)(s32, f32, f32))fn_80139EC4)(checkFlag, sp8, spC)) return 1;
+        if (checkFlag && ((s32 (*)(s32, f32, f32))pointInContainer)(checkFlag, sp8, spC)) return 1;
         dist += stepInc;
     }
     return 0;
@@ -186,7 +186,7 @@ void fn_801B07B4(void *arg0, void *arg1) {
     sp10 = *(s32 *)((u8 *)arg0 + 0x28);
     spC = *(s32 *)((u8 *)arg0 + 0x24);
     sp14 = *(s32 *)((u8 *)arg0 + 0x2C);
-    if (flag && fn_80139EC4(*(f32 *)(void *)&spC, *(f32 *)(void *)&sp14)) {
+    if (flag && pointInContainer(*(f32 *)(void *)&spC, *(f32 *)(void *)&sp14)) {
         angle = *(f32 *)(void *)&sp10;
         *(f32 *)(void *)&sp10 = angle + lbl_805625CC;
         if (fn_801784DC((f32 *)(void *)&spC, (f32 *)(void *)&sp8, 0, 0, 0,

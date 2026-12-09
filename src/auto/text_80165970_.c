@@ -1096,7 +1096,7 @@ unsigned char fn_801671AC(int index) {
 #pragma optimization_level 2
 /* Computes a per-vehicle adjustment factor from the entry's physics record: when the system is ready and both gates pass it derives a delta from the registered vehicle or the AI truck slot, adds it to the record's value and stores it at +0x74; otherwise it stores 0 and returns 1.0. */ extern "C" float computeVehicleFactor(int arg0) {
     /* Compute and return a per-entry value: adjust by a context-dependent delta when gates pass, else store 0 and return base. */
-    extern int fn_80139EC4(void *, float, float);
+    extern int pointInContainer(void *, float, float);
     extern float lbl_80561900;
     extern float lbl_80561904;
     extern float lbl_80561908;
@@ -1141,7 +1141,7 @@ unsigned char fn_801671AC(int index) {
             if (*(void **)&lbl_8055E334 != 0) {
                 other = ((void *(*)(int))getRegisteredObject)(arg0);
                 if (*(void **)&lbl_8055E334 != 0) {
-                    result = fn_80139EC4(*(void **)&lbl_8055E334,
+                    result = pointInContainer(*(void **)&lbl_8055E334,
                                          *(float *)((char *)other + 0x60),
                                          *(float *)((char *)other + 0x68));
                     if (result != 0)

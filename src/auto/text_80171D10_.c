@@ -193,13 +193,13 @@ void fn_80171D94(int unused) {
 
 #pragma dont_inline on
 int fn_80171DE4(void *point) {
-    extern int fn_80139EC4(int, float, float);
+    extern int pointInContainer(int, float, float);
     extern int lbl_8055E3A4;
 
     /* Returns 1 if a global spatial container exists and the given 2D point hits it. */
     int hit = 0;
 
-    if (lbl_8055E3A4 != 0 && fn_80139EC4(lbl_8055E3A4, *(float *)point, *(float *)((char *)point + 4)) != 0) {
+    if (lbl_8055E3A4 != 0 && pointInContainer(lbl_8055E3A4, *(float *)point, *(float *)((char *)point + 4)) != 0) {
         hit = 1;
     }
 
@@ -208,7 +208,7 @@ int fn_80171DE4(void *point) {
 
 int fn_80171E3C(void *__restrict arg0) {
     extern int fn_802B04D4(float *);
-    extern int fn_80139EC4(int, float, float);
+    extern int pointInContainer(int, float, float);
     extern int lbl_8055E3A4;
     float last = *(float *)((char *)arg0 + 4);
     float position[3];
@@ -217,7 +217,7 @@ int fn_80171E3C(void *__restrict arg0) {
     position[1] = 10.0f;
     position[2] = last;
     if (fn_802B04D4(position)) return 0;
-    if (lbl_8055E3A4 && fn_80139EC4(lbl_8055E3A4, *(float *)arg0, *(float *)((char *)arg0 + 4))) return 0;
+    if (lbl_8055E3A4 && pointInContainer(lbl_8055E3A4, *(float *)arg0, *(float *)((char *)arg0 + 4))) return 0;
     return 1;
 }
 
