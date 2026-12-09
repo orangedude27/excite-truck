@@ -50,7 +50,7 @@ extern char lbl_80347C14[];
 extern char lbl_80347C38[];
 extern char lbl_80347C70[];
 extern char *getLocalizedText(char *);
-long fn_8027CB28(void *);
+long isEventPathCleared(void *);
 extern long lbl_8055F654;
 long fn_8027C1C8(void *, const char *);
 void *fn_8027C258(void *, long);
@@ -1591,7 +1591,7 @@ extern "C" long fn_8027CA1C(void *arg0);
  * and asks fn_8027CA1C whether the saved grade for that contest reaches the goal's
  * "passing_grade". Returns 0 as soon as one goal is still open, 1 once the whole path is
  * cleared. */
-extern "C" long fn_8027CB28(void *recordPtr) {
+extern "C" long isEventPathCleared(void *recordPtr) {
     /* A goal node: slot 0x8 gives its type name, slot 0x14 reads a string attribute. */
     struct GoalObject {
         virtual char *getTypeName();
@@ -1651,8 +1651,8 @@ long fn_8027CBF0(void) { return 1; }
 void fn_8027CBF8(long unused, char *dst, long maxLen) {
     char *src;
     char ch;
-    /* Copies a bounded string into dst, choosing source by fn_8027CB28() (lbl_80347B78 or lbl_80347C14). */
-    if (((long (*)(void))fn_8027CB28)()) {
+    /* Copies a bounded string into dst, choosing source by isEventPathCleared() (lbl_80347B78 or lbl_80347C14). */
+    if (((long (*)(void))isEventPathCleared)()) {
         src = getLocalizedText(lbl_80347B78);
         goto copy_a;
     check_a:
@@ -1863,7 +1863,7 @@ extern "C" long fn_8027D0E0(long bracketName) {
     case 0:
         return ((long (*)(void))fn_8027C788)();
     case 1:
-        return ((long (*)(void))fn_8027CB28)();
+        return ((long (*)(void))isEventPathCleared)();
     default:
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80347C70, bracketName, pathType);
         return 1;
