@@ -101,7 +101,7 @@ void freeArrayWithCallback(int, void (*)(void));
 extern char lbl_804BFFE8[];
 extern int sRenderEntryCache[];
 extern char lbl_8055CEC8;
-extern int lbl_8055CECC;
+extern int sXlteTypeTag;
 extern char sXLFanEmitterTextureNotFoundMsg[];
 extern int fn_802B110C(void *, char *);
 extern int Abend_Panic(const char *, ...);
@@ -198,7 +198,7 @@ void *acquireRenderEntry(int slot, void *source) {
     void **items;
     if (entry == 0) {
         name = (char *)&lbl_8055CEC8;
-        entry = (struct Entry *)operatorNew(0x10, (void *)&lbl_8055CECC);
+        entry = (struct Entry *)operatorNew(0x10, (void *)&sXlteTypeTag);
         if (entry) {
             entry->name = name;
             data = *(void * volatile *)((char *)source + 8);
@@ -1342,7 +1342,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern void fn_802BA848(void *,void *,void *,void *);
     extern float lbl_80564CDC, lbl_80564CC4, lbl_80564CD8;
     extern float lbl_80564CE0, lbl_80564CE4, lbl_80564CE8, lbl_80564CCC;
-    extern int lbl_8055CF04, lbl_8055CEF8, lbl_8055CECC;
+    extern int lbl_8055CF04, lbl_8055CEF8, sXlteTypeTag;
     float j[3], h[3];
     union { unsigned long long bits; float v[2]; } value;
     float g[2], f[2], e[2], d[2], c[2], b[2], a[2];
@@ -1388,7 +1388,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     count=*(int *)((char *)&sRenderEntryList+4);
     items=*(int ***)&sRenderEntryList;
     *(int *)((char *)&sRenderEntryList+4)=count+1;
-    entry=(int *)operatorNew(0x10,&lbl_8055CECC);
+    entry=(int *)operatorNew(0x10,&sXlteTypeTag);
     if(entry) {
         entry[0]=(int)name;
         if ((signed char)*name) state=fn_802B110C((void *)fn_802B8E50,name);
@@ -1525,7 +1525,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     extern void fn_801E0F78(void *, void *, void *, float);
     extern void fn_80160288(void *, void *);
     extern float lbl_80564CDC, lbl_80564CD8, lbl_80564CEC;
-    extern int lbl_8055CF10, lbl_8055CF0C, lbl_8055CEF8, lbl_8055CECC;
+    extern int lbl_8055CF10, lbl_8055CF0C, lbl_8055CEF8, sXlteTypeTag;
     union { unsigned long long bits; float v[2]; } value;
     float e[2], c[2], b[2], a[2];
     int *entry;
@@ -1573,7 +1573,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     {
         int byteOff = list->count++ << 2;
         char *items = (char *)list->items;
-        entry = (int *)operatorNew(0x10, &lbl_8055CECC);
+        entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
             entry[0] = (int)name;
             if ((signed char)*name) state = fn_802B110C((void *)fn_802B8E50, name);
