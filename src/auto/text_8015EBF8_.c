@@ -425,16 +425,16 @@ int fn_8015ECC0(void *);
 void fillTubeParamEntry(void *, void *);
 #pragma scheduling invalid_target
 /* Collects valid tube-related entries from a list of node groups into the global entry buffer. */
-void collectTubeParamEntries(void **nodeGroups, int groupCount, void *context) {
+/* Walk the node-group list, keep candidates that pass the TUBE check, and append each one's 0x10-byte parameter entry to the global registry. */ void collectTubeParamEntries(void **nodeGroups, int groupCount, void *context) {
     void *candidate;
     void **groupPtr = nodeGroups;
     int childOffset;
     int groupIndex;
     int *group;
     int childIndex;
-    void *processContext = context;
-    int groupLimit = groupCount;
-    for (groupIndex = 0; groupIndex < groupLimit; groupPtr++, groupIndex++) {
+    void *stream = context;
+    int groupCountLimit = groupCount;
+    for (groupIndex = 0; groupIndex < groupCountLimit; groupPtr++, groupIndex++) {
         group = *(int **)groupPtr;
         if (group != 0) {
             for (childIndex = 0, childOffset = 0; childIndex < group[0]; childOffset += 4, childIndex++) {
@@ -448,7 +448,7 @@ void collectTubeParamEntries(void **nodeGroups, int groupCount, void *context) {
                     entryIndex = entryRecord[1]++;
                     node = (char *)entryArray + entryIndex * 0x10;
                     fillTubeParamEntry(node, candidate);
-                    fn_8015EC50((unsigned short *)node, processContext);
+                    fn_8015EC50((unsigned short *)node, stream);
                 }
             }
         }
