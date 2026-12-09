@@ -4233,20 +4233,20 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
 extern "C" void debugDrawCapsule(void* capsule) {
     extern f32 lbl_8056234C;
     extern void fn_801E41D8(void*, void*, s32, f32);
-    f32 axisAndCenter[6];
+    f32 axisAndCenter[6]; /* [0..2] the axis direction, [3..5] the segment center */
     f32 start[3];
     f32 end[3];
-    const u32* axisWords;
-    f32 extent;
+    const u32* shapeWords; /* the shape's axis+center block at +0x18, copied word for word */
+    f32 extent;            /* capsule half-height at +0x28 */
     f32 negExtent;
 
-    axisWords = (const u32*)((u8*)*(void**)((u8*)capsule + 0xC) + 0x18);
-    ((u32*)axisAndCenter)[0] = axisWords[0];
-    ((u32*)axisAndCenter)[1] = axisWords[1];
-    ((u32*)axisAndCenter)[2] = axisWords[2];
-    ((u32*)axisAndCenter)[3] = axisWords[3];
-    ((u32*)axisAndCenter)[4] = axisWords[4];
-    ((u32*)axisAndCenter)[5] = axisWords[5];
+    shapeWords = (const u32*)((u8*)*(void**)((u8*)capsule + 0xC) + 0x18);
+    ((u32*)axisAndCenter)[0] = shapeWords[0];
+    ((u32*)axisAndCenter)[1] = shapeWords[1];
+    ((u32*)axisAndCenter)[2] = shapeWords[2];
+    ((u32*)axisAndCenter)[3] = shapeWords[3];
+    ((u32*)axisAndCenter)[4] = shapeWords[4];
+    ((u32*)axisAndCenter)[5] = shapeWords[5];
     extent = *(f32*)((u8*)capsule + 0x28);
     start[0] = axisAndCenter[3] + axisAndCenter[0] * extent;
     start[1] = axisAndCenter[4] + axisAndCenter[1] * extent;
