@@ -7075,7 +7075,7 @@ void fn_80122E08(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
 #pragma scheduling invalid_target
 extern void fn_801237C4(s32, void *, void *);
 extern void fn_801231B8(s32, void *, s32, void *);
-extern void fn_80123DC0(s32, void *, s32, void *);
+extern void fftSplitCoreMirror(s32, void *, s32, void *);
 #pragma scheduling 604
 void fn_80122ED8(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
     s32 quarterLength = length >> 2;
@@ -7138,7 +7138,7 @@ void fn_80122FA4(s32 arg0, void *arg1, s32 arg2, void *arg3)
         fn_80123CEC(n, a + k, arg2, w);
         q = a + (m + k);
         fn_801237C4(n, q, pb);
-        fn_80123DC0(n, q, arg2, w);
+        fftSplitCoreMirror(n, q, arg2, w);
         q = a + (k + (m * 2));
         fn_801233F8(n, (volatile f32 *) q, pa);
         fn_80123CEC(n, q, arg2, w);
@@ -7186,9 +7186,9 @@ void fn_801231B8(s32 n, void *data, s32 index, void *table) {
         }
         for (i = di - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di * 2, p = (f32 *)((u8 *)p + step * 16)) {
             fn_801237C4(size, p, (f32 *)((u8 *)table + (index - size) * 4));
-            fn_80123DC0(size, p, index, table);
+            fftSplitCoreMirror(size, p, index, table);
             fn_801237C4(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - size) * 4));
-            fn_80123DC0(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
+            fftSplitCoreMirror(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
         }
     }
 }
@@ -7728,7 +7728,7 @@ void fn_80123CEC(s32 count, void *dst, s32 srcIndex, void *src) {
 }
 extern void fn_8012440C(void *, void *);
 extern void fn_80124CE8(void *, void *);
-void fn_80123DC0(s32 count, void *dst, s32 srcIndex, void *src) {
+void fftSplitCoreMirror(s32 count, void *dst, s32 srcIndex, void *src) {
     /* Apply one of two DCT/transform kernels to dst based on count, using src at the given index offsets. */
     void *srcBase = src;
     void *coeffPtr1;
