@@ -459,28 +459,29 @@ void screenToCentered(float *outX, float *outY, s32 screenX, s32 screenY) {
     *outY = (float)((s32)screenHeightPx / 2 - screenY);
 }
 
-/* Shift both values by whole multiples of step so they lie within [min, max] when
-   both are below min or both above max; preserves truncating step count/temps. */
+/* Shift both values by whole multiples of step so they lie within [min, max]:
+ * when both are below min (or both above max) move them together by the number
+ * of steps needed to bring the nearer extreme into range. */
 void wrapSpanIntoRange(float *valueA, float *valueB, float min, float max, float step) {
-    float var_f0, var_f0_2, var_f4, var_f5;
-    int temp_r0, temp_r0_2;
-    var_f4 = *valueA;
-    var_f5 = *valueB;
-    if ((var_f4 < min) && (var_f5 < min)) {
-        if (var_f4 > var_f5) var_f0 = var_f4;
-        else var_f0 = var_f5;
-        temp_r0 = (int)((min - var_f0) / step) + 1;
-        var_f4 += (float)temp_r0 * step;
-        var_f5 += (float)temp_r0 * step;
-    } else if ((var_f4 > max) && (var_f5 > max)) {
-        if (var_f4 < var_f5) var_f0_2 = var_f4;
-        else var_f0_2 = var_f5;
-        temp_r0_2 = (int)((var_f0_2 - max) / step) + 1;
-        var_f4 -= (float)temp_r0_2 * step;
-        var_f5 -= (float)temp_r0_2 * step;
+    float upperValue, lowerValue, value0, value1;
+    int stepsIn, stepsOut;
+    value0 = *valueA;
+    value1 = *valueB;
+    if ((value0 < min) && (value1 < min)) {
+        if (value0 > value1) upperValue = value0;
+        else upperValue = value1;
+        stepsIn = (int)((min - upperValue) / step) + 1;
+        value0 += (float)stepsIn * step;
+        value1 += (float)stepsIn * step;
+    } else if ((value0 > max) && (value1 > max)) {
+        if (value0 < value1) lowerValue = value0;
+        else lowerValue = value1;
+        stepsOut = (int)((lowerValue - max) / step) + 1;
+        value0 -= (float)stepsOut * step;
+        value1 -= (float)stepsOut * step;
     }
-    *valueA = var_f4;
-    *valueB = var_f5;
+    *valueA = value0;
+    *valueB = value1;
 }
 
 /* No-op UI hook: called once per UI-render frame (via fn_800057BC and fn_802166B8)
