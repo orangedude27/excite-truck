@@ -2702,7 +2702,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
 /* Continuation callback for the Nintendo BT install-patch VSC (0xFC4F): sends the
  * next chunk (up to 0x13 entries * 0xD bytes each) from the patch data table,
  * tracking progress in the sent/total counters, and completes when done. */
-void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
+void fn_8006B26C_orphan(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 lbl_8055DC39; /* sInstallPatchSentCount */
     extern u8 lbl_8055DC3A; /* sInstallPatchTotalCount */
     extern u8 lbl_80313600[]; /* sInstallPatchData */
