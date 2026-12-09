@@ -2939,7 +2939,7 @@ extern "C" void* clear__Q211J2DBloSaver19CTextureNameConnectFv(void* this_, s32 
 
 /* ------------------------------------------------------------------ */
 /* JASDrumSet::TPerc dtor clones (auto_03_8013CB10_text, etc.)         */
-/* No vtable write; just calls fn_802CAC54_orphan on this->field_0, this->field_4, */
+/* No vtable write; just calls releaseTextureRef on this->field_0, this->field_4, */
 /* then fn_80128668 (free) if flag > 0.                                */
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_802534B0(void* this_, s32 flag) {
     if (this_) {
