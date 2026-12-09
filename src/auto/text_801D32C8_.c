@@ -501,7 +501,7 @@ extern float lbl_80562AC0;
  * +0x118 are damped by lbl_80562AC0. If neither case applies, resetPhobMotionState
  * resets the object and clears the field at +0x1E4.
  */
-extern "C" void fn_801D3BF0(void *arg0) {
+extern "C" void updatePhobMotionState(void *arg0) {
     float currentValue;
     float dampingFactor;
     float firstScale;
