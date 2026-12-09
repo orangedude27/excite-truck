@@ -303,7 +303,7 @@ void fn_802976DC(s32 *self) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" s32 fn_8029771C(void *arg0, void *arg1, float arg2) {
+extern "C" s32 updateFXSequence(void *arg0, void *arg1, float arg2) {
     /* Iterates time-bounded entries, applies offset, invokes v3 on active ones, returns arg2 < arg0+8. */
     struct Dummy {
         virtual void v0(int);

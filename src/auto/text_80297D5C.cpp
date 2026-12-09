@@ -118,7 +118,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" int drawExhaustTorchMan(int);
     extern "C" float getGameTimeSeconds(void);
   extern "C" int GetCarSnapshot(int);
-  extern "C" int fn_8029771C(void*, float*, void*, float);
+  extern "C" int updateFXSequence(void*, float*, void*, float);
     extern "C" void fn_80298BBC(void*);
   extern "C" void fn_8029BA8C(void*);
       extern "C" void fn_80299628(void*);
@@ -688,7 +688,7 @@ extern "C" void fn_80298BBC(void *arg0) {
             v[1] += m[10];
             v[2] += m[11];
             p = (float *)(*(char **)arg0 + offset);
-            if (fn_8029771C(*(void **)((char *)arg0 + 8), v, p, now - p[7]) == 0) {
+            if (updateFXSequence(*(void **)((char *)arg0 + 8), v, p, now - p[7]) == 0) {
                 *(float *)(*(char **)arg0 + offset + 0x1C) = reset;
             }
         }

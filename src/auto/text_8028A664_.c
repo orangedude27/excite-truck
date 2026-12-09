@@ -426,10 +426,10 @@ void fn_8028AA6C(void *pos, s32 sequence, f32 unused) {
 
 #pragma push
 #pragma processor 750
-extern s32 fn_8029771C(void *, void *, f32);
+extern s32 updateFXSequence(void *, void *, f32);
 #pragma push
 #pragma processor 750
-extern s32 fn_8029771C(void *sequence, void *pos, f32 elapsed);
+extern s32 updateFXSequence(void *sequence, void *pos, f32 elapsed);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -441,7 +441,7 @@ void fn_8028AB14(void) {
     struct FxSpawn *spawn = (struct FxSpawn *)lbl_804B32B8;
     s32 i = 0;
     while (i < FX_SPAWN_COUNT) {
-        if (!fn_8029771C(spawn->sequence, &spawn->pos, now - spawn->spawnTime)) {
+        if (!updateFXSequence(spawn->sequence, &spawn->pos, now - spawn->spawnTime)) {
             struct FxSpawn *last = (struct FxSpawn *)lbl_804B32B8 + --FX_SPAWN_COUNT;
             spawn->spawnTime = last->spawnTime;
             spawn->pos = last->pos;
