@@ -2255,13 +2255,13 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
     extern int fn_802AE220(int, int);
     extern void fn_8001DFCC(void);
     extern float lbl_80561A44;
-    float value;
-    int inRange;
+    float timeDelta;
+    int inWindow;
     GetPlayerCarIndex(index);
-    value = fn_8001DAE8((char *)self + 0x17C) - *(float *)((char *)self + 0x180);
-    inRange = value >= lbl_80561A44 &&
-              value < ((State *)self)->upper;
-    if (inRange != 0) {
+    timeDelta = fn_8001DAE8((char *)self + 0x17C) - *(float *)((char *)self + 0x180);
+    inWindow = timeDelta >= lbl_80561A44 &&
+              timeDelta < ((State *)self)->upper;
+    if (inWindow != 0) {
         ((Query *)self)->callback(index);
     } else {
         if (*(unsigned char *)((char *)self + 0x1B4) != 0)
