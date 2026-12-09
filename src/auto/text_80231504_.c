@@ -2068,7 +2068,7 @@ void fn_80234AEC(void) {
     *(s32 *)((u8 *)&gActiveFont + 4) = 0;
 }
 
-/* Text draw settings kept inside a HUD/screen object; fn_80234AFC and friends read
+/* Text draw settings kept inside a HUD/screen object; drawTextStyled and friends read
    these to draw a formatted string (see drawTextLine for the draw call itself). */
 typedef struct {
     s32 font;        /* font context pointer, e.g. the "bigtext.gtx" one at bigTextFontHandle */
@@ -2085,7 +2085,7 @@ typedef struct {
    font, colour, style flags, scale and spacing of the text settings record `style`.
    The fixed 1.0f (lbl_80563684) is the pen value drawTextLine's callers normally pass
    there. */
-void fn_80234AFC(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
+void drawTextStyled(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
     char buffer[0x80];
     va_list args;
 

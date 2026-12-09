@@ -935,7 +935,7 @@ int fn_8024D394(void *arg0, int arg1) {
 handled:
     return 1;
 }
-extern void fn_80234AFC(void *, const char *, float, float, ...);
+extern void drawTextStyled(void *, const char *, float, float, ...);
 extern float lbl_80563940, lbl_80563944, lbl_80563948, lbl_80563950, lbl_80563954;
 extern double lbl_80563938;
 extern signed char lbl_80344120[], lbl_80344148[];
@@ -982,17 +982,17 @@ void fn_8024D810(void *arg0)
     {
       if ((row == 3) && (col == 9))
       {
-        fn_80234AFC(((char *) arg0) + 0x78, lbl_8055C098, x, y, 1);
+        drawTextStyled(((char *) arg0) + 0x78, lbl_8055C098, x, y, 1);
       }
       else
         if ((row == 3) && (col == 8))
       {
-        fn_80234AFC(((char *) arg0) + 0x78, lbl_8055C0A0, x, y, 1);
+        drawTextStyled(((char *) arg0) + 0x78, lbl_8055C0A0, x, y, 1);
       }
       else
       {
         signed char *letters = (*((unsigned char *) (((char *) arg0) + 0x6C))) ? (lbl_80344120) : (lbl_80344148);
-        fn_80234AFC(((char *) arg0) + 0x78, lbl_8055C0A8, x, y, 1, letters[base + col]);
+        drawTextStyled(((char *) arg0) + 0x78, lbl_8055C0A8, x, y, 1, letters[base + col]);
       }
     }
 
