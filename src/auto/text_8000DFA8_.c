@@ -892,7 +892,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
    text scale -- unlike drawUITextf, which draws the same way with the normal UI
    font, the scale is used as-is and not multiplied by the UI scale gUITextScale.
    The two trailing floats are the default 0.0f and 1.0f pen values. */
-void drawBigTextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
+/* printf-style draw with the large font: formats the message into a scratch buffer and queues drawTextLine with the bigtext.gtx font, scale as-is, trailing 0.0f/1.0f pen defaults. */ void drawBigTextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
     char textBuffer[0x200];
     va_list args;
     va_start(args, y);
