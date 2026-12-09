@@ -393,23 +393,23 @@ static void stateGettingError(void) {
     DVDLowRequestError(cbForStateGettingError);
 }
 
-static u32 CategorizeError(u32 diimmval) {
-    if (diimmval == REQUEST_ERROR_MOTOR_STOPPED) {
-        LastError = diimmval;
+/* Classifies a DVD drive error code, tracking the last error and internal retries. */ static u32 CategorizeError(u32 errorCode) {
+    if (errorCode == REQUEST_ERROR_MOTOR_STOPPED) {
+        LastError = errorCode;
         return ERROR_TYPE_ERROR;
     }
 
     // Mask out state bits
-    diimmval &= ~0xFF000000;
+    errorCode &= ~0xFF000000;
 
-    if (diimmval == REQUEST_ERROR_MEDIUM_CHANGED ||
-        diimmval == REQUEST_ERROR_COVER_OPENED ||
-        diimmval == REQUEST_ERROR_053000h ||
-        diimmval == REQUEST_ERROR_MEDIUM_REMOVAL) {
+    if (errorCode == REQUEST_ERROR_MEDIUM_CHANGED ||
+        errorCode == REQUEST_ERROR_COVER_OPENED ||
+        errorCode == REQUEST_ERROR_053000h ||
+        errorCode == REQUEST_ERROR_MEDIUM_REMOVAL) {
         return ERROR_TYPE_OK;
     }
 
-    if (diimmval == REQUEST_ERROR_BAD_OPCODE &&
+    if (errorCode == REQUEST_ERROR_BAD_OPCODE &&
         (executing->command == COMMAND_SET_MAX_ROTATION ||
          LastState == stateDownRotation)) {
         return ERROR_TYPE_OK;
@@ -418,18 +418,18 @@ static u32 CategorizeError(u32 diimmval) {
     NumInternalRetry++;
 
     if (NumInternalRetry == 2) {
-        if (diimmval == LastError) {
-            LastError = diimmval;
+        if (errorCode == LastError) {
+            LastError = errorCode;
             return ERROR_TYPE_ERROR;
         }
 
-        LastError = diimmval;
+        LastError = errorCode;
         return ERROR_TYPE_FATAL;
     }
 
-    LastError = diimmval;
+    LastError = errorCode;
 
-    if (diimmval == REQUEST_ERROR_READ_FAIL ||
+    if (errorCode == REQUEST_ERROR_READ_FAIL ||
         executing->command == COMMAND_READID) {
         return ERROR_TYPE_FATAL;
     }
