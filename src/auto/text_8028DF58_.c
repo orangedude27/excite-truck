@@ -1057,7 +1057,6 @@ extern float lbl_80564424, lbl_80564430, lbl_80564434, lbl_80564438;
 extern double lbl_80564428;
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
 void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
 {
   extern double fn_8002EFB4(double, double);
@@ -1083,13 +1082,7 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
   d = (bits.f = ((float) fn_8002EFB4(angle, 6.283185307179586)) - lbl_80564430);
   if (!(bits.u & 0x80000000))
   {
-    if (1)
-    {
-      if (1)
-      {
-      }
-      x = lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424));
-    }
+    x = lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424));
   }
   else
   {
