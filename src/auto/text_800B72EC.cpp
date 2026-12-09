@@ -13234,8 +13234,7 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
     /* NAND prfile2: retry-initialize the slot for fileId. Lock the slot table,
      * find the matching slot, temporarily set its opening flag while calling
      * fn_800B808C in retry mode, then clear the flag and unlock.
-     * Errors: -20 bad handle / slot not found, -22 no matching slot.
-     * (lbl_/fn_ names kept: rename_symbol unavailable for game symbols.) */
+     * Errors: -20 bad handle / slot not found, -22 no matching slot. */
     #define NandSlots     lbl_80405D58
     #define NandSemaphore lbl_8055DD30
     #define SLOT_STRIDE   0xF0
