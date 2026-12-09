@@ -953,12 +953,12 @@ void drawAnimViewerOverlay(void) {
 #pragma pop
 
 #pragma scheduling on
-int handleAnimViewerKey(int key) {
+/* Debug-menu key handler: D-pad up/down move the animation index, one key resets the timer, another toggles pause (freezing elapsed time). */ int handleAnimViewerKey(int key) {
     /* Debug menu key handler: D-pad/select/enter-like controls update animation index or timer state. */
     int newIndex;
     int maxIndexMinus1;
     int nextIndex;
-    int toggle;
+    int nowPaused;
 
     switch (key) {
     case 0x5B: /* move up */
@@ -978,9 +978,9 @@ int handleAnimViewerKey(int key) {
         sAnimViewerTimerFrozen = 0;
         return 1;
     case 0x27: /* toggle timer */
-        toggle = ((unsigned char)sAnimViewerPaused == 0);
-        sAnimViewerPaused = toggle;
-        if (toggle) {
+        nowPaused = ((unsigned char)sAnimViewerPaused == 0);
+        sAnimViewerPaused = nowPaused;
+        if (nowPaused) {
             sAnimViewerTimerFrozen = KERNEL_GetTimeMs() - sAnimViewerTimerStart;
         }
         return 1;
