@@ -87,7 +87,7 @@ void createBlurTexture(void) {
  * If the global cached texture object exists, releases its owned resource at +0x40
  * and frees the object, then clears the global pointer.
  */
-void fn_802DD5F4(void) {
+void freeCachedBlurTexture(void) {
 #define sCachedTexObj cachedBlurTexture
     void *temp_r31 = sCachedTexObj;
 

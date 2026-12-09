@@ -1003,7 +1003,7 @@ void gxShutdown(void) {
     extern void removeBgCallback(void (*)(void));
     extern void fn_800591AC(int);
     extern void Abend_Log(const char *, ...);
-    extern void fn_802DD5F4(void);
+    extern void freeCachedBlurTexture(void);
     extern void ZQueryPool_AssertAllReleased(void);
     extern void drVertexFormatCacheShutdown(void);
     extern void *lbl_8055FD68;
@@ -1018,7 +1018,7 @@ void gxShutdown(void) {
     fn_802D9C4C();                     /* AIRegisterDMACallback(0) */
     fn_800591AC(0);                    /* VISetPreRetraceCallback(0) */
     Abend_Log(lbl_8034C038, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
-    fn_802DD5F4();                     /* free the cached texture object */
+    freeCachedBlurTexture();                     /* free the cached texture object */
     ZQueryPool_AssertAllReleased();                     /* report visibility tests still in use */
     drVertexFormatCacheShutdown();                     /* free the vertex-format display list; log the ymorph total */
     fn_80128670(GX_SCREEN_TEX_BUFFER); /* the full-screen texture */
