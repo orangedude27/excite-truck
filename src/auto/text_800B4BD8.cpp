@@ -11100,8 +11100,14 @@ extern "C" s32 readVolumeData(void *vol, u8 *dest, u32 sector, u32 offset, u32 l
     return 0;
 }
 
-/* Write `length` bytes from `src` into the cached page for `sector` of `volume` at byte offset `offset`; returns 0 on success or an error code. */ extern "C" s32 VFiPFFAT_WriteSectorToCache(void *volume, void *src, u32 sector, u16 offset, s32 length) {
-    /* Write `arg4` bytes from `arg1` into the cached page for sector `arg2` of volume `arg0` at byte offset `arg3`. */
+/* VFiPFFAT_WriteSectorToCache: write `length` bytes from `src` into the FAT cache page for
+ * `sector` of `volume` at byte offset `offset` (the write-side counterpart of the FAT-cache
+ * read accessor fn_800B5260, used by the FAT12/FAT16 entry setters to flush a page buffer).
+ * Returns 9 when the volume is not writable (not in use, no media, or write-protected),
+ * 10 when sector/offset/length fall outside the volume, otherwise the page read/touch
+ * result clamped to a non-negative error code.
+ */
+extern "C" s32 VFiPFFAT_WriteSectorToCache(void *volume, void *src, u32 sector, u16 offset, s32 length) {
     VFiPFCACHEPage *page;
     u16 sectorSize;
     s32 result;
