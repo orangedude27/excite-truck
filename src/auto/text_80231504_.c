@@ -50,7 +50,7 @@ extern u8 *lbl_8055F068;
 extern s32 lbl_8049846C[];
 extern s32 getCurrentUIContext(void);
 extern s32 applyGlobalBrightness(s32);
-extern void fn_802C8B98(s32, s32);
+extern void DrawList_beginMode2Draw(s32, s32);
 extern u8 lbl_80497F14[];
 __declspec(section ".sdata") extern char lbl_8055B9B0[];
 __declspec(section ".sdata") extern char lbl_8055B9B8[];
@@ -459,9 +459,9 @@ loop_body:
         }
     } else {
         if (arg0 != 0)
-            fn_802C8B98(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), (s32)arg0);
+            DrawList_beginMode2Draw(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), (s32)arg0);
         else
-            fn_802C8B98(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), getCurrentUIContext());
+            DrawList_beginMode2Draw(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), getCurrentUIContext());
         beginDrawListPass(4);
         f25 = *(f32 *)(record + 4);
         f26 = *(f32 *)(record + 8);
@@ -1511,13 +1511,13 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
 void fn_80233DD8(s32 *object, s32 color) {
     s32 drawContext = getCurrentUIContext();
     gCurrentDrawColor = applyGlobalBrightness(color);
-    fn_802C8B98(*object, (s32)drawContext);
+    DrawList_beginMode2Draw(*object, (s32)drawContext);
 }
 #pragma scheduling reset
 /* Set the current text/UI draw color from an RGBA value and apply it to the target's draw state. */
 void fn_80233E34(s32 *arg0, s32 arg1, s32 arg2) {
     gCurrentDrawColor = applyGlobalBrightness(arg2);
-    fn_802C8B98(*arg0, arg1);
+    DrawList_beginMode2Draw(*arg0, arg1);
 }
 
 extern void fn_802C8C04(s32);

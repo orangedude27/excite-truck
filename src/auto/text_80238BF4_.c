@@ -15,7 +15,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80238FCC(u32, u32);
 extern void *getCurrentUIContext(void);
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
-extern void fn_802C8B98(s32, s32, u16, u16, u16, u16, u16, u16);
+extern void DrawList_beginMode2Draw(s32, s32, u16, u16, u16, u16, u16, u16);
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
 extern void DrawList_RestoreNormalMode(void);
 extern u16 lbl_802FA030[6];
@@ -121,7 +121,7 @@ void fn_80238BF4(const void *arg0, const u8 *arg1) {
     {
         u16 indices6[6] = { 0, 1, 3, 0, 3, 2 };
         u16 indices3[3] = { 0, 1, 2 };
-        ((void (*)(s32, s32))fn_802C8B98)(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + (*(u16 *)record * 0x14)), state);
+        ((void (*)(s32, s32))DrawList_beginMode2Draw)(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + (*(u16 *)record * 0x14)), state);
         if (record[2] == 4) {
             DrawList_SubmitTriangles(&outputs[0], 4, indices6, 6);
         } else {

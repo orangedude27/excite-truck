@@ -75,7 +75,7 @@ typedef struct { u8 pad[0x24]; f32 x; f32 y; f32 z; } unk_80203A88_dest;
 void fn_802039CC(s32 arg0, struct lbl_80488B88_t* arg1);
 extern s32 beginDrawListPass(s32, ...);
 extern void fn_80202D50();
-extern void fn_802C8B98(s32, s32);
+extern void DrawList_beginMode2Draw(s32, s32);
 extern f32 PSVECMag(const void *);
 extern float __fabsf(float);
 extern double __fabs(double);
@@ -261,7 +261,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[12].u = work[15].u;
         fn_80202D50((void *)&work[10].f);
         PSVECCrossProduct((f32 *)&work[19].f, (f32 *)&work[22].f, (f32 *)&work[16].f);
-        fn_802C8B98(lbl_8055ED00, (s32)&work[16].f);
+        DrawList_beginMode2Draw(lbl_8055ED00, (s32)&work[16].f);
         scale = lbl_805630F4;
         {
             typedef struct { u32 w[9]; } Mtx33W;

@@ -362,7 +362,7 @@ static inline int is_close(float a, float b) {
 }
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802C8B98(int, int);
+extern void DrawList_beginMode2Draw(int, int);
 #pragma push
 #pragma processor 750
 /* Draws a picture from an art set by index at (x, y, z), or logs if the index is not found. */
@@ -422,7 +422,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   s0 = *((float *) picture);
   drawHandle = *((int *) (((char *) artSet) + 0x84));
   drawObj = getCurrentUIContext();
-  fn_802C8B98(drawHandle, (int) drawObj);
+  DrawList_beginMode2Draw(drawHandle, (int) drawObj);
   color = applyGlobalBrightness(colorIndex);
   objScale = *((float *) (((char *) drawObj) + 0x38));
   unitScale = lbl_805636B0;
@@ -509,7 +509,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
 
     handle = *(int *)((char *)arg0 + 0x84);
     obj = getCurrentUIContext();
-    fn_802C8B98(handle, (int)obj);
+    DrawList_beginMode2Draw(handle, (int)obj);
     index = applyGlobalBrightness(arg2);
 
     skip = 0;
@@ -545,7 +545,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
 extern double cos(float);
 extern double sin(float);
 extern void fillVertex(void *, int, float, float, float, float, float);
-extern void fn_802C8B98(int, int);
+extern void DrawList_beginMode2Draw(int, int);
 extern float lbl_805636B0;
 extern float lbl_805636B4;
 extern unsigned short lbl_802FA014[];
@@ -607,7 +607,7 @@ extern unsigned short lbl_802FA014[];
     frame.indices[3] = *p++;
     frame.indices[4] = *p++;
     frame.indices[5] = *p++;
-    fn_802C8B98(render, (int)matrix);
+    DrawList_beginMode2Draw(render, (int)matrix);
     DrawList_SubmitTriangles(frame.vertices, 4, frame.indices, 6);
     DrawList_RestoreNormalMode();
 }
@@ -825,7 +825,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     sy = (float)b;
     sx = (float)a;
     transform = getCurrentUIContext();
-    fn_802C8B98(handle, (int)transform);
+    DrawList_beginMode2Draw(handle, (int)transform);
     renderIdx = applyGlobalBrightness(-1);
     is_close = 0;
     if ((float)__fabs(*(float *)((char *)transform + 0x38) - lbl_805636B0) <= s_floatEpsilon) {

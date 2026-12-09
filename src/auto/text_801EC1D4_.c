@@ -943,7 +943,7 @@ extern float fn_801E8738(int);
 extern void setCameraProjection(float, float, float);
 extern void HomeMenu_applySavedFade(int);
 extern int fn_801E7E2C(void);
-extern void fn_802C8B98(void *, void *, void *, void *, void *);
+extern void DrawList_beginMode2Draw(void *, void *, void *, void *, void *);
 extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void DrawList_RestoreNormalMode(void);
 extern unsigned short lbl_802F9AD0[];
@@ -1018,7 +1018,7 @@ void fn_801ED718(void *arg0)
       t[2] = ((dir[2] * m[8]) + (m[5] * dir[1])) + (dir[0] * m[2]);
     }
     m[9] += t[0]; m[10] += t[1]; m[11] += t[2];
-    fn_802C8B98(m, 0, 0, 0, 0);
+    DrawList_beginMode2Draw(m, 0, 0, 0, 0);
     DrawList_SubmitTriangles(dv, 4, idx, 6);
     DrawList_RestoreNormalMode();
   }

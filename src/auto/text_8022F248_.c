@@ -384,7 +384,7 @@ void fn_8022F868(void *dst, void *src) {
     extern void fn_80230A68(QuadVtx *, int, f32, f32, f32, f32, f32);
     extern int applyGlobalBrightness(int);
     extern void fn_8022F868(void *, void *);
-    extern void fn_802C8B98(int, QuadMtx *);
+    extern void DrawList_beginMode2Draw(int, QuadMtx *);
     extern void DrawList_SubmitTriangles(QuadVtx *, int, u16 *, int);
     extern void DrawList_RestoreNormalMode(void);
     extern unsigned short lbl_802F9FB0[6];
@@ -431,7 +431,7 @@ void fn_8022F868(void *dst, void *src) {
       idx[3] = *++p; idx[4] = *++p; idx[5] = *++p; }
     local = quad->mtx;
     fn_8022F868(dst, src); }
-    fn_802C8B98(quad->texIndex, &world);
+    DrawList_beginMode2Draw(quad->texIndex, &world);
     DrawList_SubmitTriangles(vtx, 4, idx, 6);
     DrawList_RestoreNormalMode();
 }

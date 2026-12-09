@@ -155,7 +155,7 @@ void gxDisableFog(void);
 void fn_802A5FE4(void *);
 void *fn_801E7E34(void);
 extern float fn_802C9A4C(float);
-extern void fn_802C8B98(int, int);
+extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
 extern void fn_801E5174(void *, float, float, float);
 extern void fn_801E5348(void);
@@ -992,7 +992,7 @@ void fn_802A5FE4(void *arg0) {
     s32 i, j;
     if (o->count >= 1) {
         saved = fn_802C9A4C(lbl_8055F880);
-        fn_802C8B98(o->unkC, DrawList_getCurrentMatrix());
+        DrawList_beginMode2Draw(o->unkC, DrawList_getCurrentMatrix());
         scaled = (s32)(lbl_80564854 * (lbl_8056485C / (lbl_80564890 * PSVECMag(o->vec))));
         t = scaled & ~(scaled >> 31);
         if (beginPointBatch(o->count, o->vec, lbl_80564844, (u8)(t < 0xff ? t : 0xff)) != 0) {
@@ -1424,7 +1424,7 @@ extern float lbl_8055F884;
 extern float lbl_805648B4;
 extern float fn_802C9A4C(float);
 extern int DrawList_getCurrentMatrix(void);
-extern void fn_802C8B98(int, int);
+extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
 extern void fn_801E5174(void *, float, float, float);
 extern void fn_801E5348(void);
@@ -1436,7 +1436,7 @@ void drawRainParticles(void *arg0) {
     /* Update particles for arg0 and draw them if setup succeeds. */
     if (*(int *)((char *)arg0 + 4) >= 1) {
         savedScale = fn_802C9A4C(lbl_8055F884);
-        fn_802C8B98(*(int *)((char *)arg0 + 0xC), DrawList_getCurrentMatrix());
+        DrawList_beginMode2Draw(*(int *)((char *)arg0 + 0xC), DrawList_getCurrentMatrix());
         if (beginPointBatch(*(int *)((char *)arg0 + 4), (char *)arg0 + 0x2C, lbl_805648B4, 0xFF) != 0) {
             int offset;
             int i;

@@ -130,7 +130,7 @@ struct Quad {
 // draw a copy one box-width/height away whenever the quad has left that box,
 // so the scroll tiles seamlessly.
 /* Draw one textured, scroll-wrapped quad of the 2D overlay into the current display list. */ void drawScrollingOverlayQuad(s32 colorId, u32 flags, f32 x, f32 y, f32 z, f32 w, f32 h, f32 speed, f32 time, f32 margin) {
-    extern void fn_802C8B98(s32, s32);                            // start a draw: colour, display list
+    extern void DrawList_beginMode2Draw(s32, s32);                            // start a draw: colour, display list
     extern s32 applyGlobalBrightness(u32);                                  // colour id -> packed RGBA
     extern void wrapSpanIntoRange(f32 *, f32 *, f32, f32, f32);         // wrap a span into the screen box
     extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);// fill one vertex
@@ -148,7 +148,7 @@ struct Quad {
     if (flags & 2) { quad.left=x+time*speed; quad.right=quad.left+w; }        // scroll right
     if (flags & 4) z=z+time*speed;                                            // sink away from the screen
     screenLeft=QUAD_SCREEN_L; screenRight=QUAD_SCREEN_R; screenTop=QUAD_SCREEN_T; screenBottom=QUAD_SCREEN_B;
-    fn_802C8B98(-1,(s32)getCurrentUIContext());
+    DrawList_beginMode2Draw(-1,(s32)getCurrentUIContext());
     colorId=applyGlobalBrightness(colorId);
     if (flags & 8) { screenLeft-=margin; screenRight+=margin; screenTop-=margin; screenBottom+=margin; }
     if ((flags & 8) || (flags & 0x10)) {
@@ -337,7 +337,7 @@ void drawTextWithYWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 #pragma ppc_psq_save off
 #pragma cplusplus on
 extern "C" void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 depth);
-extern "C" void fn_802C8B98(s32, s32);      // begin a draw into a display list
+extern "C" void DrawList_beginMode2Draw(s32, s32);      // begin a draw into a display list
 extern "C" void DrawList_RestoreNormalMode(void);          // end the draw
 extern "C" void DrawList_SubmitTriangles(void *, s32, u16 *, s32); // submit verts: verts, count, indices, index count
 extern "C" void fillVertex(void *, s32, f32, f32, f32, f32, f32); // fill one vertex: colour, x, y, z, s, t
@@ -354,7 +354,7 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
         u8 pad[4];
         f32 vertex[4][6]; // x, y, z, packed colour, s, t
     } __attribute__((aligned(16))) quad;
-    fn_802C8B98(-1, (s32)getCurrentUIContext()); /* begin a mode-2 draw in the overlay's display list */
+    DrawList_beginMode2Draw(-1, (s32)getCurrentUIContext()); /* begin a mode-2 draw in the overlay's display list */
     packedColor = applyGlobalBrightness(color);
     /* the corners in index order: top-left, top-right, bottom-left, bottom-right */
     fillVertex(quad.vertex[0], packedColor, left, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
@@ -680,7 +680,7 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 // Draws a textured axis-aligned quad: builds four UV-colored vertices, copies the
 // standard quad index list, submits them, then restores the normal draw mode.
 void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
-    extern void fn_802C8B98(s32, s32);
+    extern void DrawList_beginMode2Draw(s32, s32);
     extern void DrawList_RestoreNormalMode(void);
     extern void fn_802C8DB8(void *, s32, u16 *, s32);
     extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
@@ -701,7 +701,7 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
     s32 vertexColor;
     f32 z;
 
-    fn_802C8B98((s32)drawList, (s32)getCurrentUIContext());
+    DrawList_beginMode2Draw((s32)drawList, (s32)getCurrentUIContext());
     vertexColor = applyGlobalBrightness((u32)packedColor);
     z = lbl_80563614;
     fillVertex(frame.sp20, vertexColor, x, y, z, u0, v0);

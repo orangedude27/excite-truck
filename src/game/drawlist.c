@@ -550,7 +550,7 @@ void DrawList_setupMode2(void) {
 
 #pragma dont_inline on
 /* RealName: DrawList_QueueApplyAndBeginMode2 */
-/* Queue and apply the draw record at source as the current GX state, then run handle's mode-2 draw-list setup (select texture slot, set render mode 2). */ void fn_802C8B98(int handle, int source) {
+/* Queue and apply the draw record at source as the current GX state, then run handle's mode-2 draw-list setup (select texture slot, set render mode 2). */ void DrawList_beginMode2Draw(int handle, int source) {
     /* Queue the draw record at `source`, apply it as the current GX state, then run `handle`'s mode-2 draw-list setup. */
     MRModelSetTransform(source);
     ((void (*)(int))DrawList_setupMode2)(handle);
@@ -558,9 +558,9 @@ void DrawList_setupMode2(void) {
 #pragma dont_inline reset
 /* Reset the current GX material/vertex state to its default (fn_802C7758),
  * then run the mode-2 draw-list setup: select texture slot `texSlot` and set
- * the draw mode to 2. Like fn_802C8B98, but resets to the default instead of
+ * the draw mode to 2. Like DrawList_beginMode2Draw, but resets to the default instead of
  * applying a queued draw record first. */
-/* Resets GX material/vertex state to its default (fn_802C7758), then runs mode-2 draw-list setup on texSlot. Like fn_802C8B98, but resets to the default instead of applying a queued draw record first. */ void DrawList_ResetAndBeginMode2(int texSlot) {
+/* Resets GX material/vertex state to its default (fn_802C7758), then runs mode-2 draw-list setup on texSlot. Like DrawList_beginMode2Draw, but resets to the default instead of applying a queued draw record first. */ void DrawList_ResetAndBeginMode2(int texSlot) {
     fn_802C7758(texSlot);
     ((void (*)(int))DrawList_setupMode2)(texSlot);
 }

@@ -35,7 +35,7 @@ extern int gModelNameOverrideTable[];
 extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
 extern s8 gModelDisplayDirty;
-extern void fn_802C8B98(int, void *);
+extern void DrawList_beginMode2Draw(int, void *);
 extern int fn_802D0514(void *);
 char *getTextureSlotName(char *);
 int stricmp(const char *, const char *);
@@ -1736,7 +1736,7 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
             }
         } else {
             int i;
-            fn_802C8B98(a2, a1);
+            DrawList_beginMode2Draw(a2, a1);
             fn_802DB2BC(local.status);
             for (i = 0; i < *(int *)entry; i++) {
                 char *item = *(char **)((char *)entry + 4) + i * 0x10;
