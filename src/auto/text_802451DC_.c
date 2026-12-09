@@ -855,8 +855,11 @@ void fn_802464A8(void *widget) {
 
 extern int updateUiAnimationClock(int);
 extern int suppressUiKeySound(void);
-/* Handle directional input events (0x125-0x128) for a widget, using flag at +0x19
- * to choose between selection/value changes and the alternate action path. */
+/* Widget input handler for the directional events 0x125-0x128.  With the widget's
+ * direction-mode flag (+0x19) clear, 0x125/0x127 move the active window's menu
+ * index to 0/1 and reset the UI animation clock; with the flag set, 0x126/0x128
+ * do that instead.  Events that don't act just suppress the key sound.
+ * Returns 1 when the event was handled, 0 otherwise. */
 int handleDirectionInputEvent(void *widget, int eventId) {
     switch (eventId) {
     case 0x125:
