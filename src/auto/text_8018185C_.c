@@ -95,7 +95,7 @@ extern char lbl_80332478[];
 extern int lbl_8055A3AC;
 extern int fn_801B2F2C(int);
 extern float lbl_8055E4E0;
-extern void fn_80279B28(int, void *);
+extern void CarStateCopyOut(int, void *);
 extern void fn_8018F2C0(void *, void *);
 extern int fn_8018AF04(void *);
 extern void fn_8017A57C(void *);
@@ -559,7 +559,7 @@ extern void fn_801838C8(void *);
 extern int fn_801769C4(void);
 extern void fn_80181EAC(int);
 extern void fn_8018F538();
-extern void fn_80279B28(int, void *);
+extern void CarStateCopyOut(int, void *);
 extern void fn_80279C00(int, void *);
 extern void fn_8017B0B0(void);
 extern void fn_801BD808(void *);
@@ -1376,7 +1376,7 @@ void fn_80183DF8(void *arg0) {
         fn_80279C00(*(int *)(base + 0x328), base + 0x1E44);
         if (fn_801769C4() == 2 && *(unsigned int *)(base + 0x10) != 0x50434152 && (*(unsigned char *)(base + 0x260) & 4) == 0) {
             fn_80181EAC(*(int *)(base + 0x328));
-            fn_80279B28(*(int *)(base + 0x328), base + 0x1E44);
+            CarStateCopyOut(*(int *)(base + 0x328), base + 0x1E44);
         }
     }
 }
@@ -2578,7 +2578,7 @@ extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, flo
 #pragma unused(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
     value = *(int *)((char *)arg0 + 0x328);
     if (value != 0) {
-        fn_80279B28(value, (void *)((unsigned int)arg0 + 0x1E44));
+        CarStateCopyOut(value, (void *)((unsigned int)arg0 + 0x1E44));
         fn_8018F2C0(arg0, (char *)arg0 + 0x1E44);
         if (*(int *)((char *)arg0 + 0x20DC) < 9) {
             if (((Driver *)*(void **)((char *)arg0 + 0x270))->slot38() != 0) {
@@ -3726,7 +3726,7 @@ extern void fn_801838C8(void *);
 extern int fn_801769C4(void);
 extern void fn_80181EAC(int);
 extern void fn_8018F538();
-extern void fn_80279B28(int, void *);
+extern void CarStateCopyOut(int, void *);
 extern void fn_80279C00(int, void *);
 extern void fn_8017B0B0(void);
 extern void fn_801BD808(void *);

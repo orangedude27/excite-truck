@@ -369,7 +369,7 @@ int fn_8018C514(void *arg0, void *arg1) {
 
 extern void *memset(void *, int, unsigned long);
 extern int findMRJTItemValue(int, void *, void *);
-extern void fn_80279B28();
+extern void CarStateCopyOut();
 extern void fn_80279CD8(void *);
 extern void Abend_Panic(void *, ...);
 extern void *getContestSlotEntry(int);
@@ -441,7 +441,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
   *((float *) (((char *) arg0) + 0x5F4)) = (*((float *) (((char *) arg0) + 0x5F4))) * lbl_80561F8C;
   if ((*((int *) (((char *) arg0) + 0x328))) != 0)
   {
-    fn_80279B28(*((int *) (((char *) arg0) + 0x328)), arg0 + 0x1E44);
+    CarStateCopyOut(*((int *) (((char *) arg0) + 0x328)), arg0 + 0x1E44);
   }
   else
   {
