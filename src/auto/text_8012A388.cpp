@@ -144,9 +144,9 @@ extern "C" u8 lbl_805599D0;
 extern "C" u8 lbl_805599E0;
 
 extern "C" void releaseResourceSet(void *);
-extern void fn_8012CC24(void);
+extern void advanceResourceSetLoad(void);
 extern "C" u32 fn_8012D3D0(void);
-/* fn_8012CC24: two args (object*, char* path list), returns s32. */
+/* advanceResourceSetLoad: two args (object*, char* path list), returns s32. */
 extern "C" void fn_8012D33C(u32 *, u32 *);
 extern "C" void fn_8012D1A8(s32 arg0);
 extern "C" s32 loadResourceFromNameList(void *, s32, s32);
@@ -1626,14 +1626,14 @@ extern "C" void releaseResource(void *resource) {
     releaseResourceRef(resource, 0, 0);
 }
 
-/* Tail-call thunk: jump straight to the resource-set load request handler fn_8012CC24,
+/* Tail-call thunk: jump straight to the resource-set load request handler advanceResourceSetLoad,
    leaving its incoming r3/r4 arguments (a request and a name) in place. */
 extern "C" void fn_8012CC20(void) {
-    ((s32 (*)(void))(void *)&fn_8012CC24)();
+    ((s32 (*)(void))(void *)&advanceResourceSetLoad)();
 }
 
 #pragma dont_inline on
-extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
+extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     s32 sum, count, value, result, temp, handle, size, done;
     s32 *record;
@@ -2084,7 +2084,7 @@ extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
   arg0[11] = v11;
   arg0[12] = v12;
 }
-/* Readiness hook for a resource-set load request.  fn_8012CC24 tests it once the
+/* Readiness hook for a resource-set load request.  advanceResourceSetLoad tests it once the
    request is in state 2 (LOAD_REQ_STATUS) and its stream handle (LOAD_REQ_HANDLE)
    reports data, before closing the stream and consuming the 13-word block header
    and entry table.  It ignores the request and always reports ready, so the
@@ -2622,16 +2622,16 @@ not_found:
     }
 }
 
-extern "C" s32 fn_8012CC24(void *, void *);
+extern "C" s32 advanceResourceSetLoad(void *, void *);
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Work the manager's load queue (queueResourceSetTocLoad queues a set and calls this): while
- * the set at the head has no read in flight, start one with fn_8012CC24; once
+ * the set at the head has no read in flight, start one with advanceResourceSetLoad; once
  * its request has the set in memory, give the loaded resource the use count the
  * queue collected, mark it ready and retire the queue node.  Stops as soon as
  * the head stops making progress; the manager's pumping byte keeps a set that
- * finishes inside fn_8012CC24 from re-entering this. */
+ * finishes inside advanceResourceSetLoad from re-entering this. */
 extern "C" void processResLoadQueue(void *arg0) {
     ResTocManager *manager = (ResTocManager *)arg0;
     s32 one = 1;
@@ -2649,7 +2649,7 @@ extern "C" void processResLoadQueue(void *arg0) {
             state = getLoadState((s32)entry->request);
             switch (state) {
             case 0:  // idle: have the request read on with this set's path list
-                fn_8012CC24(entry->request, entry->name);
+                advanceResourceSetLoad(entry->request, entry->name);
                 break;
             case 2: {  // the set is in memory: hand it the queue's use count
                 void *node = findResourceSetByName(gResourceSetList, entry->name);
