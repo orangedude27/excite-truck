@@ -48,7 +48,7 @@ extern void __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void*)
 /* C++ this-adjusting destructor thunk: the pointer received is a base subobject
    at +0x34 inside a DisposeCallbackManager, so adjust back to the object start
    and tail-call the real destructor. */
-void fn_8024BDE4(void* subobject) {
+void DisposeCallbackManagerDeleteThunk(void* subobject) {
     __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110((char*)subobject - 0x34);
 }
 
