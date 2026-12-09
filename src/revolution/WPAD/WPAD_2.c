@@ -3662,7 +3662,7 @@ void WPADiInit(void) {
 // wipe the four paired-controller slots from the SC Bluetooth device array,
 // cancel the manager alarm, then drop the HID receive callback and shut the
 // WUD library down so it can be brought back up.
-void fn_8005ED8C(void) {
+void WPADTeardown(void) {
     if (_reset == 0) {
         void* pDev;
         s32 i;
