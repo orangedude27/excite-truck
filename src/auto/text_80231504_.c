@@ -163,7 +163,7 @@ struct Fn80232230_List {
     struct Fn80232230_ListVtable *vtable;
 };
 extern f32 lbl_80563680;
-extern f32 lbl_80563684;
+extern f32 f32OneAlt;
 extern f32 lbl_80563688;
 extern f32 lbl_8056368C;
 extern const f64 lbl_80563698;
@@ -421,7 +421,7 @@ void fn_80231780(void *arg0) {
     s32 index;
 
     f31 = lbl_80563680;
-    f30 = lbl_80563684;
+    f30 = f32OneAlt;
     f29 = lbl_80563688;
     i = 0;
     offset = 0;
@@ -468,9 +468,9 @@ loop_body:
         f27 = f25 + *(f32 *)(record + 0x14);
         f28 = f26 - *(f32 *)(record + 0x10);
         fn_802C8E00(color, 0, f25, f26, *(f32 *)(record + 0x0C), lbl_8056368C, lbl_8056368C);
-        fn_802C8E00(color, 0, f27, f26, *(f32 *)(record + 0x0C), lbl_80563684, lbl_8056368C);
-        fn_802C8E00(color, 1, f25, f28, *(f32 *)(record + 0x0C), lbl_8056368C, lbl_80563684);
-        fn_802C8E00(color, 1, f27, f28, *(f32 *)(record + 0x0C), lbl_80563684, lbl_80563684);
+        fn_802C8E00(color, 0, f27, f26, *(f32 *)(record + 0x0C), f32OneAlt, lbl_8056368C);
+        fn_802C8E00(color, 1, f25, f28, *(f32 *)(record + 0x0C), lbl_8056368C, f32OneAlt);
+        fn_802C8E00(color, 1, f27, f28, *(f32 *)(record + 0x0C), f32OneAlt, f32OneAlt);
         DrawList_endMeshPass();
         DrawList_RestoreNormalMode();
     }
@@ -743,7 +743,7 @@ void fn_80232230(void) {
                     record->field18 = temp_f31;
                     record->handle = (s32)RegisterTextureByName(entry->vtable->getString(entry, lbl_8055B9C8), 0);
                 }
-                record->scale = entry->vtable->getFloat(entry, lbl_8055B9CC, lbl_80563684);
+                record->scale = entry->vtable->getFloat(entry, lbl_8055B9CC, f32OneAlt);
                 record->flag = entry->vtable->getByte(entry, lbl_80340440 + 0xB0, 0);
             }
         }
@@ -1086,7 +1086,7 @@ void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32
 
 extern int vsprintf(char *, const char *, va_list);
 extern f32 lbl_8056368C;
-extern f32 lbl_80563684;
+extern f32 f32OneAlt;
 extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
@@ -1366,7 +1366,7 @@ void drawText(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 
     sp8 = arg2;
     fn_80231714(&sp8);
     if ((s8)*arg0 != 0) {
-        fn_80232040(arg0, arg1, sp8, arg3, 0, farg0, farg1, lbl_80563684, farg2, lbl_80563684, lbl_8056368C);
+        fn_80232040(arg0, arg1, sp8, arg3, 0, farg0, farg1, f32OneAlt, farg2, f32OneAlt, lbl_8056368C);
     }
 }
 #pragma pop
@@ -2083,7 +2083,7 @@ typedef struct {
 /* printf-style text draw for a screen object: formats `fmt` (plus the variadic
    arguments) into a scratch buffer and draws it at (x, y) with drawTextLine, using the
    font, colour, style flags, scale and spacing of the text settings record `style`.
-   The fixed 1.0f (lbl_80563684) is the pen value drawTextLine's callers normally pass
+   The fixed 1.0f (f32OneAlt) is the pen value drawTextLine's callers normally pass
    there. */
 void drawTextStyled(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
     char buffer[0x80];
@@ -2092,7 +2092,7 @@ void drawTextStyled(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
     va_start(args, y);
     vsprintf(buffer, fmt, args);
     drawTextLine(buffer, style->font, style->color, style->style, x, y,
-                style->scale, lbl_80563684, style->spacing);
+                style->scale, f32OneAlt, style->spacing);
 }
 #pragma pop
 extern s32 fn_802315FC(s32);
