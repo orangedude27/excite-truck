@@ -16,8 +16,8 @@ extern __declspec(section ".data") unsigned char lbl_8042F7C0; /* the path it wa
 #define CloseResourceTable releaseValueFile
 extern const char lbl_8032BFD8[];
 extern const char lbl_8032C018[];
-extern const char lbl_80559C40[];
-extern __declspec(section ".sdata") const char lbl_80559C40[];
+extern const char boundNameFormat[];
+extern __declspec(section ".sdata") const char boundNameFormat[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 #pragma dont_inline on
@@ -38,7 +38,7 @@ extern "C" int countBoundEntries(void *arg0) {
     /* Find the first unused numbered slot name on the object by formatting names
        until check() reports no match; warn if very many slots or none found. */
     do {
-        sprintf(nameBuffer, lbl_80559C40, slotIndex++);
+        sprintf(nameBuffer, boundNameFormat, slotIndex++);
         exists = namedObject->check(nameBuffer, 0);
     } while (exists != 0 && slotIndex < 0x2710);
 
@@ -88,7 +88,7 @@ extern "C" void *readNumberedIntPairs(void *namedObject) {
     writePair = (int *)((char *)result + 8);
     pairCount = 0;
     do {
-        sprintf(nameBuffer, lbl_80559C40, pairCount);
+        sprintf(nameBuffer, boundNameFormat, pairCount);
         valueText = obj->check(nameBuffer, 0);
         if (valueText != 0) {
             if (sscanf(valueText, lbl_80559C48, writePair, writePair + 1) == 2) {
