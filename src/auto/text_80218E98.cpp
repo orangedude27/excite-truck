@@ -2896,9 +2896,9 @@ extern "C" void fn_8021C9D8(void *item) {
 extern "C" int lbl_8033D924[];
 extern "C" int lbl_8033D934[];
 /* Initialize a slider/tab UI object with bounds, resource, images, and default state. */
-extern "C" void *constructSliderTabWidget(void *obj, s32 x, s32 y, s32 w, s32 h, void *resource) {
-    s32 dim0;
-    s32 dim1;
+/* Construct the slider/tab UI widget: build the widget base with bounds, store the image resource, size from the resource's dims, load the slider/tab images and default scale, and return the object. */ extern "C" void *constructSliderTabWidget(void *obj, s32 x, s32 y, s32 w, s32 h, void *resource) {
+    s32 width;
+    s32 height;
     struct Arg5Type {
         virtual void v0();
         virtual void get_dims(s32 *, s32 *);
@@ -2908,15 +2908,15 @@ extern "C" void *constructSliderTabWidget(void *obj, s32 x, s32 y, s32 w, s32 h,
     *(void **)((u8 *)obj + 0x248) = resource;
     *(void **)obj = lbl_8033ED44;
     *(u8 *)((u8 *)obj + 0x244) = 0;
-    ((Arg5Type *)resource)->get_dims(&dim0, &dim1);
-    if (dim1 > 0)
-        fn_80219440(obj, 0, (void *)dim0, dim1);
+    ((Arg5Type *)resource)->get_dims(&width, &height);
+    if (height > 0)
+        fn_80219440(obj, 0, (void *)width, height);
     *(s32 *)((u8 *)obj + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D924);
     *(s32 *)((u8 *)obj + 0x250) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D934);
-    s32 res = ((s32 (*)(void))gxGetImageWidth)();
-    f32 f = minusOneScalar;
-    *(s32 *)((u8 *)obj + 0x254) = res;
-    *(f32 *)((u8 *)obj + 0x258) = f;
+    s32 imageWidth = ((s32 (*)(void))gxGetImageWidth)();
+    f32 defaultScale = minusOneScalar;
+    *(s32 *)((u8 *)obj + 0x254) = imageWidth;
+    *(f32 *)((u8 *)obj + 0x258) = defaultScale;
     return obj;
 }
 
