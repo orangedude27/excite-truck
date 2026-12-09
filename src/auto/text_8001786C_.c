@@ -72,7 +72,7 @@ extern void* fn_800167B8(s32);
 extern void* fn_80016510(s32);
 extern void fn_8001786C(s32);
 extern char lbl_8055D564;
-extern void* lbl_8055D560;
+extern void* gForcedEntryCount;
 s32 atoi(void);
 #pragma scheduling invalid_target
 /* Warn on the debug console when a vehicle's name belongs to no car class. */
@@ -392,9 +392,9 @@ s32 getEventTargetEntryCount(s32 arg0) {
     /* Return the max value: forced cap, global max, or max entry field across arg0's list. */
     s32 value, best, index;
     void *list;
-    if ((s32)lbl_8055D560 != 0) {
+    if ((s32)gForcedEntryCount != 0) {
         value = fn_800167F4();
-        best = (s32)lbl_8055D560;
+        best = (s32)gForcedEntryCount;
         if (value > best) best = value;
         return best;
     }
@@ -568,7 +568,7 @@ void fn_80018318(void* outList, s32 contextId) {
 }
 #pragma push
 #pragma dont_inline on
-/* Return the number of entries to use: lbl_8055D560 forces a fixed minimum (capped
+/* Return the number of entries to use: gForcedEntryCount forces a fixed minimum (capped
  * below by the base entry count), otherwise, when only the single base entry
  * exists, the larger of the base entry count and the value at +0x10 of the given
  * entry; with more than one base entry, just the base entry count. */
@@ -576,9 +576,9 @@ s32 fn_800183C0(void *entry) {
     s32 value;
     s32 best;
 
-    if (lbl_8055D560 != 0) {
+    if (gForcedEntryCount != 0) {
         value = fn_800167F4();
-        best = (s32)lbl_8055D560;
+        best = (s32)gForcedEntryCount;
         if (value > best) best = value;
         return best;
     }
@@ -617,9 +617,9 @@ extern void *getContestSlotEntry(s32);
   }
 }
 
-/* Set the forced entry-count override (lbl_8055D560) to atoi()'s result. */
+/* Set the forced entry-count override (gForcedEntryCount) to atoi()'s result. */
 void fn_80018794(void) {
-    lbl_8055D560 = (void*)atoi();
+    gForcedEntryCount = (void*)atoi();
 }
 
 void fn_800187B8(const char* source) {
