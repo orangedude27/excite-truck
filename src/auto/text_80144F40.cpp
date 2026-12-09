@@ -51,7 +51,7 @@ __declspec(section ".sdata") extern char lbl_80559E34[];
 __declspec(section ".sdata") extern char lbl_80559E3C[];
 }
 extern "C" f32 sScreenOriginX;
-extern "C" f32 lbl_8055E204;
+extern "C" f32 sScreenOriginY;
 extern "C" f32 lbl_805615E0;
 extern "C" f32 lbl_805615E4;
 extern "C" f32 lbl_805615E8;
@@ -279,9 +279,9 @@ extern "C" f32 fn_801452A0(s32 flags, f32 value) {
 
 #pragma dont_inline on
 extern "C" f32 fn_801452B4(f32 inputY) {
-    // Convert a game-space Y to screen space: mirror about 240.0 (lbl_805615F0), then add the current Y translation offset (lbl_8055E204).
+    // Convert a game-space Y to screen space: mirror about 240.0 (lbl_805615F0), then add the current Y translation offset (sScreenOriginY).
     f32 screenY = lbl_805615F0 - inputY;
-    screenY = screenY + lbl_8055E204;
+    screenY = screenY + sScreenOriginY;
     return screenY;
 }
 #pragma dont_inline reset
@@ -2288,22 +2288,22 @@ done:
 }
 #pragma dont_inline reset
 extern "C" void pushScreenOffset(void *out, f32 deltaX, f32 deltaY) {
-    // Copies the current screen-space origin (sScreenOriginX/lbl_8055E204, the 2D translation added by the
+    // Copies the current screen-space origin (sScreenOriginX/sScreenOriginY, the 2D translation added by the
     // screen-coordinate helpers gameXToScreenX/fn_801452B4) into out as two consecutive floats, then advances it by the delta.
     *(f32 *)out = sScreenOriginX;
-    *(f32 *)((u8 *)out + 4) = lbl_8055E204;
+    *(f32 *)((u8 *)out + 4) = sScreenOriginY;
     sScreenOriginX += deltaX;
-    lbl_8055E204 += deltaY;
+    sScreenOriginY += deltaY;
 }
 
 extern "C" void *fn_80148294(const char *, void *);
 extern "C" f32 sScreenOriginX;
-extern "C" f32 lbl_8055E204;
+extern "C" f32 sScreenOriginY;
 // Captures the first two floats from an object and optionally finalizes it when the flag is positive.
 extern "C" void *popScreenOffset(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         sScreenOriginX = *(f32 *)arg0;
-        lbl_8055E204 = *(f32 *)((u8 *)arg0 + 4);
+        sScreenOriginY = *(f32 *)((u8 *)arg0 + 4);
         if (arg1 > 0) {
             fn_80128668(arg0);
         }
