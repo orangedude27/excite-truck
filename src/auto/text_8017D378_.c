@@ -109,7 +109,7 @@ extern void PSVECNormalize(float *, float *);
 extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
 extern void fn_8017B5D4(void *, int, int, float *, float *, int, int, void *, float);
-extern float lbl_80561BF0, lbl_80561BF4, lbl_80561BF8, lbl_80561BFC, lbl_80561C00;
+extern float lbl_80561BF0, floatOnePointZero, lbl_80561BF8, lbl_80561BFC, lbl_80561C00;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -132,7 +132,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
     register float factor;
     count = 5;
     gatherPhobLists(lists, &count, pos);
-    one = lbl_80561BF4;
+    one = floatOnePointZero;
     offset = lbl_80561C00;
     zero = lbl_80561BF0;
     iter = lists;
@@ -149,7 +149,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                 diff[2] = pz - *(float *)(obj+0x68);
                 dist = PSVECDotProduct(diff, diff);
                 if (dist < radius*radius && dist > zero) {
-                    if ((unsigned int)obj == (unsigned int)target) factor = lbl_80561BF4;
+                    if ((unsigned int)obj == (unsigned int)target) factor = floatOnePointZero;
                     else factor = one - (float)mslSqrt(dist)/radius;
                     PSVECNormalize(diff, diff);
                     contact[0] = *(float *)(obj+0x60) + diff[0];
@@ -167,7 +167,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                     impulse[0] = diff[0]*(-factor * strength);
                     impulse[1] = diff[1]*(-factor * strength);
                     impulse[2] = diff[2]*(-factor * strength);
-                    fn_8017B5D4(obj, 0, 0, impulse, contact, 1001, 0, result, lbl_80561BF4);
+                    fn_8017B5D4(obj, 0, 0, impulse, contact, 1001, 0, result, floatOnePointZero);
                 }
             }
             node = (void **)node[1];
@@ -380,7 +380,7 @@ void fn_8017DA8C(void *body) {
 extern void fn_8017D404(float *, int, float, float, int);
 /* On a ball-body impact, validate placement/enabled state and game flags, record the body's position and velocity in an EFX event, apply a radial blast near the body, update the attached effect objects, then detach the body for repositioning and forward the event to the base handler. */ void handleBallBodyImpact(void *body, int arg1, int arg2, int impactType, int sourceId) {
     extern int s_optionFlags;
-    extern float lbl_80561BF4, lbl_80561C10, lbl_80561C14;
+    extern float floatOnePointZero, lbl_80561C10, lbl_80561C14;
     extern void fn_801796EC(int, void *, int);
     extern void fn_8017D2C8(void *, int, int, int, int);
     float savedState[6];
@@ -432,7 +432,7 @@ extern void fn_8017D404(float *, int, float, float, int);
         y = position[1];
         z = position[2];
         *(volatile float *)(bodyBytes + 0x20C) = x;
-        x = lbl_80561BF4;
+        x = floatOnePointZero;
         *(volatile float *)(bodyBytes + 0x210) = y;
         *(volatile float *)(bodyBytes + 0x214) = z;
         if (x != *(float *)((char *)effect + 8)) {
@@ -707,11 +707,11 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
 float fn_8017E380(void) { extern float lbl_80561C2C; return lbl_80561C2C; }
 
 /* Initialize a 3x4 transform matrix (12 floats) to the identity: 1.0f on the
- * diagonal, 0.0f everywhere else (lbl_80561BE0=0.0f, lbl_80561BF4=1.0f). */
+ * diagonal, 0.0f everywhere else (lbl_80561BE0=0.0f, floatOnePointZero=1.0f). */
 void fn_8017E388(void *out) {
     extern float lbl_80561BE0;
-    extern float lbl_80561BF4;
-    float zero = lbl_80561BE0, one = lbl_80561BF4;
+    extern float floatOnePointZero;
+    float zero = lbl_80561BE0, one = floatOnePointZero;
     float *m = (float *)out;
     m[1] = zero; m[0] = one; m[2] = zero; m[3] = zero;
     m[4] = one; m[5] = zero; m[6] = zero; m[7] = zero;
@@ -793,7 +793,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
   bd[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
   bd[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-  e = lbl_80561BF4 / (float) mslSqrt((bd[0] * bd[0]) + (bd[1] * bd[1]));
+  e = floatOnePointZero / (float) mslSqrt((bd[0] * bd[0]) + (bd[1] * bd[1]));
   {
     float z = bd[0];
     bd[0] = bd[1] * e;
@@ -812,7 +812,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
     bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
     bd2[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-    e = lbl_80561BF4 / (float) mslSqrt((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
+    e = floatOnePointZero / (float) mslSqrt((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
     {
       float z2 = bd2[0];
       bd2[0] = bd2[1] * e;
@@ -826,10 +826,10 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
 void fn_8017E764(void *arg0, int arg1)
 {
   extern float lbl_8055E460;
-  extern float lbl_80561BF4;
+  extern float floatOnePointZero;
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
-  float delta = lbl_8055E460 - ((0, lbl_80561BF4));
+  float delta = lbl_8055E460 - ((0, floatOnePointZero));
   if (((float) __fabs((0, (double) delta))) <= s_floatEpsilon)
   {
     struct Rot { float m[9]; };
@@ -927,7 +927,7 @@ void fn_8017E96C(void *object, int **outText, signed char *outFlag) {
     }
 }
 
-extern float lbl_80561BF4;
+extern float floatOnePointZero;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 // Updates this object's sound/trigger state based on the current state and input flag.
@@ -945,7 +945,7 @@ void updateTriggerState(void *obj, long param, unsigned char *triggerFlag) {
         if (*triggerFlag != 0) {
             soundId = *(short *)fn_8017EAF4(param);
             shortData = fn_8017EAFC(param);
-            fn_8017DEE0(obj, fn_8017EB04(param), shortData, soundId, lbl_80561BF4);
+            fn_8017DEE0(obj, fn_8017EB04(param), shortData, soundId, floatOnePointZero);
             flags = s_optionFlags;
             isEnabled = 0;
             if ((flags & 1) && (flags & 8)) isEnabled = 1;
