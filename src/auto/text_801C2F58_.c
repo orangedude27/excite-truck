@@ -266,7 +266,7 @@ f32 fn_801C3450(f32 value) {
 #pragma dont_inline on
 /* Test two floats for approximate equality within the game's epsilon (2^-23):
  * the timeline sorter uses this to detect entries recorded at the same time. */
-s32 fn_801C34CC(f32 a, f32 b) {
+s32 floatsNearlyEqual(f32 a, f32 b) {
     f32 difference = a - b;
     f64 absDifference = __fabs((f64)difference);
     return (f32)absDifference <= s_floatEpsilon[0];
@@ -429,9 +429,9 @@ f32 fn_801C3B6C(void) {
     return lbl_8055E7E4 + gameTime;
 }
 
-#pragma dont_inline fn_801C34CC
+#pragma dont_inline floatsNearlyEqual
 /* qsort comparator for 0x30C-byte timeline entries: orders by time at +0
- * (sentinel -1.0f sorts after valid times); ties (fn_801C34CC) by rank at +4. */
+ * (sentinel -1.0f sorts after valid times); ties (floatsNearlyEqual) by rank at +4. */
 s32 compareTimelineEntries(const void *leftEntry, const void *rightEntry) {
     if (*(f32 *)rightEntry < -1.0f) {
         return -1;
@@ -439,7 +439,7 @@ s32 compareTimelineEntries(const void *leftEntry, const void *rightEntry) {
     if (*(f32 *)leftEntry < -1.0f) {
         return 1;
     }
-    if (fn_801C34CC(*(f32 *)leftEntry, *(f32 *)rightEntry)) {
+    if (floatsNearlyEqual(*(f32 *)leftEntry, *(f32 *)rightEntry)) {
         return *(s32 *)((char *)leftEntry + 4) - *(s32 *)((char *)rightEntry + 4);
     }
     if (*(f32 *)leftEntry < *(f32 *)rightEntry) {
@@ -483,7 +483,7 @@ void *appendTimelineEntry(void) {
     byteOffset = 0;
     goto test;
 loop:
-    if (fn_801C34CC(*(f32 *)newEntry, *(f32 *)((char *)sTimelineEntryTable + byteOffset))) {
+    if (floatsNearlyEqual(*(f32 *)newEntry, *(f32 *)((char *)sTimelineEntryTable + byteOffset))) {
         if (*(s32 *)((char *)sTimelineEntryTable + byteOffset + 4) > maxRank)
             maxRank = *(s32 *)((char *)sTimelineEntryTable + byteOffset + 4);
     }
@@ -1847,7 +1847,7 @@ void fn_801C7394(void) {
 }
 
 /* Move the debug timeline selection up one entry.  When the selected entry and
- * the preceding one share the same time (fn_801C34CC), swaps their tie-breaking
+ * the preceding one share the same time (floatsNearlyEqual), swaps their tie-breaking
  * ranks at +0x4 and re-sorts sTimelineEntries. */
 void fn_801C73DC(void) {
     typedef struct TimelineEntry {
@@ -1864,7 +1864,7 @@ void fn_801C73DC(void) {
                 long selectedOff = selectedIndex * 0x30C;
                 TimelineEntry *selected = (TimelineEntry *)((char *)(s32)sTimelineEntries + selectedOff);
                 TimelineEntry *prev = (TimelineEntry *)((char *)(s32)sTimelineEntries + prevOff);
-                if (fn_801C34CC(selected->time, prev->time)) {
+                if (floatsNearlyEqual(selected->time, prev->time)) {
                     /* both entry addresses are rebuilt here to trade their rank words */
                     s32 *selectedRank = (s32 *)((char *)sTimelineEntries + selectedOff);
                     s32 *prevRank = (s32 *)((char *)sTimelineEntries + prevOff);
@@ -1880,7 +1880,7 @@ void fn_801C73DC(void) {
 
 #pragma scheduling invalid_target
 /* Move the debug timeline selection down one entry.  When the entry left and the
- * one entered were recorded at the same time (fn_801C34CC compares the entry
+ * one entered were recorded at the same time (floatsNearlyEqual compares the entry
  * times), their ranks at +0x4 are swapped so the player's order wins over the
  * stored one, and the table is re-sorted the way its writers do. */
 void fn_801C7480(void) {
@@ -1898,7 +1898,7 @@ void fn_801C7480(void) {
                 long selectedOff = selectedIndex * 0x30C;
                 TimelineEntry *selected = (TimelineEntry *)((char *)(s32)sTimelineEntries + selectedOff);
                 TimelineEntry *following = (TimelineEntry *)((char *)(s32)sTimelineEntries + nextOff);
-                if (fn_801C34CC(selected->time, following->time)) {
+                if (floatsNearlyEqual(selected->time, following->time)) {
                     /* both entry addresses are rebuilt here to trade their rank words */
                     s32 *selectedRank = (s32 *)((char *)sTimelineEntries + selectedOff);
                     s32 *followingRank = (s32 *)((char *)sTimelineEntries + nextOff);
@@ -1926,7 +1926,7 @@ void fn_801C7524(void) {
 #pragma scheduling reset
 /* confirmTimelineTimeEdit: finish editing the selected timeline entry's time.
  * Parses sInputLine as the new time, finds the highest rank among the entries
- * that share it (fn_801C34CC compares times approximately), writes the truncated
+ * that share it (floatsNearlyEqual compares times approximately), writes the truncated
  * time (fn_801C3450) and highestRank + 1 into the selected entry, shifts that
  * entry's +0x58 field by the same delta when its +0x8 flag is 1, re-sorts
  * sTimelineEntries, and closes the text input. */
@@ -1943,7 +1943,7 @@ void confirmTimelineTimeEdit(void) {
     entryOffset = 0;
     goto check;
 loop:
-    if (fn_801C34CC(*(f32*)((u8*)sTimelineEntries + entryOffset), (f32)parsedValue)) {
+    if (floatsNearlyEqual(*(f32*)((u8*)sTimelineEntries + entryOffset), (f32)parsedValue)) {
         s32 rank = *(s32*)((u8*)sTimelineEntries + entryOffset + 4);
         if (rank > highestRank)
             highestRank = rank;
@@ -2031,7 +2031,7 @@ extern Unk_80437D88 lbl_80437D88;
 extern void fn_801C7964(void);
 extern s32 lbl_8055E828;
 extern char lbl_8055AA54[5];
-extern s32 fn_801C34CC(f32, f32);
+extern s32 floatsNearlyEqual(f32, f32);
 #pragma scheduling off
 extern s32 lbl_8055E82C;
 void fn_801C855C(void);
@@ -3892,7 +3892,7 @@ void fn_801CA67C(void)
             spanEnd = lbl_8055A958 > lbl_805629D0 ? lbl_8055A958 : lbl_805629D0;
             scale = lbl_805629D8 / spanEnd;
             for (i = 0; i < sTimelineEntryCount; i++) {
-                colorCode = fn_801C34CC(*(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c),
+                colorCode = floatsNearlyEqual(*(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c),
                                         *(f32 *) ((char *)(s32) sTimelineEntryTable + lbl_8055E828 * 0x30c)) == 0 ? 0xff000000 : -1;
                 x = LIMIT_X((s32) (lbl_80562974 + *(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c) * scale) + 0xa);
                 drawScreenRect(x, 0x5a, x + 1, 0x69, colorCode);
