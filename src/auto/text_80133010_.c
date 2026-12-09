@@ -105,7 +105,7 @@ extern const char lbl_8032B8F8[];
 extern const char lbl_8032BA90[];
 
 extern int optionsTable;
-extern int lbl_80559B58;
+extern int defaultOptionsPath;
 extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
@@ -149,15 +149,15 @@ void optionsInit(void) {
     reloadCallbackSlots[11] = 0;
     reloadCallbackSlots[13] = 0;
     reloadCallbackSlots[15] = 0;
-    if (readOptionsFile(lbl_80559B58, 0, 0x12) == 0)
-        Abend_Panic(lbl_8032B88C, lbl_80559B58);
+    if (readOptionsFile(defaultOptionsPath, 0, 0x12) == 0)
+        Abend_Panic(lbl_8032B88C, defaultOptionsPath);
     MemcardRegisterChunk(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
     registerIdentCallback(identClearedCallback);
 }
 #pragma scheduling on
 /* Load default options for a section, or report failure with the section name. */
 void fn_801330E8(int section) {
-    if (!readOptionsFile(lbl_80559B58, 0, section)) {
+    if (!readOptionsFile(defaultOptionsPath, 0, section)) {
         const char *fmt = lbl_8032B8B0;
         int sectionName = optionSectionName(section);
         Abend_Panic(fmt, sectionName);
@@ -845,7 +845,7 @@ void identClearedCallback(int optionValue, int event) {
 }
 
 extern int optionsTable;
-extern int lbl_80559B58;
+extern int defaultOptionsPath;
 extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
