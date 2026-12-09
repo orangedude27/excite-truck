@@ -1340,7 +1340,7 @@ void registerFadeOutTrail(void) {
     fn_80236954(sFadeOutTrailName);
 }
 #pragma pop
-void fn_80265A34(void) {
+void checkFadeOutTrailDone(void) {
     /* Fade-out callback: after updating the trail manager, if the "fade_out" trail exists
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
@@ -1352,7 +1352,7 @@ void fn_80265A34(void) {
 
 extern int lbl_802FA750[5];
 extern void registerFadeOutTrail(void);
-extern void fn_80265A34(void);
+extern void checkFadeOutTrailDone(void);
 #pragma push
 #pragma use_lmw_stmw off
 void fn_80265A74(void)
@@ -1385,7 +1385,7 @@ void fn_80265A74(void)
 
   menu.entries[1].type = 8;
   menu.entries[1].label = (void *)lbl_8055BAB8;
-  menu.entries[1].value = (void *)fn_80265A34;
+  menu.entries[1].value = (void *)checkFadeOutTrailDone;
   menu.entries[1].flags = 2;
   menu.entries[1].id = 0;
 
