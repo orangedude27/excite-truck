@@ -57,7 +57,7 @@ extern float lbl_80562DBC, lbl_80562DC0, lbl_80562DD4, lbl_80562DD8;
 extern float lbl_80562DDC, lbl_80562DE0;
 extern float lbl_802F99F8[4];
 struct FourLongs { long w0, w1, w2, w3; };
-extern long lbl_8055AF10;
+extern long sCourseModelHandle;
 extern void fn_802C6CF8(long);
 extern void PumpSystemTasks(void);
 extern void fn_801E8D48(void);
@@ -1403,7 +1403,7 @@ void drawCourseModel(void) {
     unsigned long entryIndex;
     char *entry;
     long drawMode;
-    if (lbl_8055AF10 != -1) {
+    if (sCourseModelHandle != -1) {
         transformMtx[1] = lbl_80562DBC;
         transformMtx[0] = lbl_80562DD4;
         transformMtx[2] = lbl_80562DBC;
@@ -1427,7 +1427,7 @@ void drawCourseModel(void) {
         flags = *(long *)((char *)getSceneState() + 0x10);
         drawMode = 2;
         if (flags & 2) drawMode = 1;
-        fn_802C7D54(lbl_8055AF10, transformMtx, drawMode, offsetX, offsetY, lbl_80562E18);
+        fn_802C7D54(sCourseModelHandle, transformMtx, drawMode, offsetX, offsetY, lbl_80562E18);
     }
 }
 #pragma pop
@@ -1602,16 +1602,16 @@ if (!done) goto __repair_rows;
     tailres = ((long (*)(void *, void *, long))(*(void ***)slotObj)[6])(slotObj, sbase + 0x204, 0);
     if (tailres != 0)
     {
-        lbl_8055AF10 = fn_802C6FC0((void *)tailres, 0, 0);
+        sCourseModelHandle = fn_802C6FC0((void *)tailres, 0, 0);
     }
 }
 
 #pragma pop
 void fn_801E9BE4(void) {
     /* Release the current model, if one is loaded, then clear its handle. */
-    long modelHandle = lbl_8055AF10;
+    long modelHandle = sCourseModelHandle;
     if (modelHandle != -1) fn_802C6CF8(modelHandle);
-    lbl_8055AF10 = -1;
+    sCourseModelHandle = -1;
 }
 
 extern unsigned char lbl_80487D00[];
