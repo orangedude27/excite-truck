@@ -309,7 +309,6 @@ extern "C" void *fn_802BC9B0(const void *arg0, int arg1, float scale) {
         virtual void m14(int) = 0;
     };
     extern void *operatorNew(int, int);
-    extern float lbl_80564D20;
     extern int lbl_8034AB54[], lbl_80333918[];
     float value = 50000.0f;
     float aInput, bInput;
@@ -318,14 +317,13 @@ extern "C" void *fn_802BC9B0(const void *arg0, int arg1, float scale) {
     float b = bInput * scale;
     float a = aInput * scale;
     char *obj = (char *)operatorNew(0x2C, (int)&lbl_8034AB54);
-    float d20 = lbl_80564D20;
     if (obj != 0) {
         *(int *)(obj + 0xC) = 0;
         *(int *)(obj + 4) = 0;
         *(int *)(obj + 8) = 0;
         *(int *)(obj + 0x18) = 0x54554245;
         *(float *)(obj + 0x10) = value;
-        *(float *)(obj + 0x14) = d20;
+        *(float *)(obj + 0x14) = 0.2f;
         *(int *)(obj + 0x20) = 100;
         *(int *)(obj + 0x1C) = 0;
         *(float *)(obj + 0x24) = b;
