@@ -388,7 +388,7 @@ extern const float lbl_80562730;
 extern float lbl_80562734;
 #pragma push
 #pragma processor 750
-void fn_801B7F4C(void *arg0, int deltaY, int arg2) {
+void setupStartPlacement(void *arg0, int deltaY, int arg2) {
     void *rootObj;
     void *container;
     void *subObject;
@@ -478,7 +478,7 @@ void fn_801B8100(void *placement, int slot, int startType) {
         case 3:
         case 4:
         case 0:
-            fn_801B7F4C(placement, slot, startType);
+            setupStartPlacement(placement, slot, startType);
             return;
         case 1:
         case 2:
