@@ -261,28 +261,28 @@ extern "C" void updateSoundAndEffects(void) {
        (emitFenceRopeMeshEventsThunk/updateVehiclePhysics/notifyCallbackObjects), call each active object's pre-audio hook
        (vtable+0x1c), run the audio update (empty noopAudioUpdate normally, updateReplayAudio
        during replay), then call each active object's post-audio hook (vtable+0x20). */
-    class SoundElement {
+    class ActiveObject {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void preAudio(); virtual void postAudio();
     };
-    int elementIndex;
-    SoundElement **element;
+    int index;
+    ActiveObject **object;
     if (isReplayMode() == 0) {
         emitFenceRopeMeshEventsThunk();
         updateVehiclePhysics();
         notifyCallbackObjects();
-        element = (SoundElement **)activeObjectList;
-        for (elementIndex = 0; elementIndex < activeObjectCount; element++, elementIndex++) {
-            (*element)->preAudio();
+        object = (ActiveObject **)activeObjectList;
+        for (index = 0; index < activeObjectCount; object++, index++) {
+            (*object)->preAudio();
         }
         noopAudioUpdate(registeredElements, registeredElementCount);
     } else {
         updateReplayAudio(registeredElements, registeredElementCount);
     }
-    element = (SoundElement **)activeObjectList;
-    for (elementIndex = 0; elementIndex < activeObjectCount; element++, elementIndex++) {
-        (*element)->postAudio();
+    object = (ActiveObject **)activeObjectList;
+    for (index = 0; index < activeObjectCount; object++, index++) {
+        (*object)->postAudio();
     }
 }
 #pragma scheduling on
