@@ -1359,9 +1359,9 @@ void TrackMusic_initSelection(void) {
     long page;
     long row;
     long zero = 0;
-    long minusTwo = -2;
-    void *audioContainer;
-    struct Dummy_802113D8 *resourceObj;
+    long selOff = SEL_OFF;
+    void *scene;
+    struct Dummy_802113D8 *sceneResource;
 
     /* Initializes track-music selection state, refreshes the current track resource, and decodes the saved song index into page/row selection. */
     if (fn_80265D64() == 0) {
@@ -1369,14 +1369,14 @@ void TrackMusic_initSelection(void) {
     }
     fn_80206444();
     setSoundGroupVolume(sTrackMusicHandle, defaultVolume);
-    trackMusicSelection = minusTwo;
+    trackMusicSelection = selOff;
     trackMusicPage = zero;
     trackMusicPrevSong = trackMusicCurrentSong;
     sResetOnStop = zero;
     sResetOnRandom = zero;
-    audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
-    resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
-    resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT);
+    scene = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
+    sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
+    sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
     entryType = *(long *)findTrackMusicEntry();
     if (entryType == 1) {
         trackMusicSelection = SEL_RANDOM;
