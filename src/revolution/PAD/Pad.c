@@ -29,7 +29,7 @@ BOOL fn_800569D0(void);
 void SPEC0_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 void SPEC1_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]);
-BOOL fn_800572DC(BOOL final, u32 event);
+BOOL padShutdown(BOOL final, u32 event);
 void SamplingHandler(s16 intr, OSContext* ctx);
 BOOL __PADDisableRecalibration(BOOL disable);
 BOOL siTransferBusy(void);
@@ -45,7 +45,7 @@ char sPadVersionString[] =
     "<< RVL_SDK - PAD \trelease build: Sep  7 2006 07:20:50 (0x4200_60422) >>";
 
 OSShutdownFunctionInfo sPadShutdownInfo = {
-    fn_800572DC,
+    padShutdown,
     127,
     NULL,
     NULL
@@ -557,7 +557,7 @@ static BOOL PADSync(void) {
 }
 
 /* PAD shutdown/reset handler: finalize on shutdown or report sync/reset readiness. */
-BOOL fn_800572DC(BOOL final, u32 event) {
+BOOL padShutdown(BOOL final, u32 event) {
     BOOL ready;
 
     if (sPadCallback) {
