@@ -94,7 +94,7 @@ extern u32 lbl_8055E764;         /* .sbss */
 extern u32 lbl_8055E8E8;         /* .sbss */
 extern u32 lbl_8055E940;         /* .sbss */
 extern u8 lbl_803387A8[];        /* .data */
-extern u8 zzPlaceholder804C0098[0x18];    /* .bss */
+extern u8 sMatMapLayerHandles[0x18];    /* .bss */
 
 void* __AXGetStudio_80129164(void) {
     return &lbl_8032A068;
