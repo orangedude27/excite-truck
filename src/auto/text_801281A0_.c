@@ -537,7 +537,7 @@ void fn_80128714(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void MemDumpRing(void *arg0) {
+/* Dump one debug heap ring's usage stats; if it recorded an allocation error, flush it and panic. */ extern "C" void MemDumpRing(void *arg0) {
     struct Obj {
         virtual void v0();
         virtual void v1();
@@ -563,17 +563,17 @@ extern "C" void MemDumpRing(void *arg0) {
         u32 highWaterMark;
         u32 capacity;
     };
-    struct S *heap = (struct S *)arg0;
+    struct S *ring = (struct S *)arg0;
 
     /* Print ring-buffer usage stats and abort if an allocation error was recorded. */
-    Abend_Log(gMemDebugStrings + 0x140, (void *)(heap->startOffset / 1024), (void *)heap->capacity, (void *)(heap->capacity >> 10));
-    Abend_Log(gMemDebugStrings + 0x178, (void *)heap->highWaterMark, (void *)(heap->highWaterMark >> 10), (void *)((heap->capacity - heap->highWaterMark) >> 10));
-    ((void (*)(void *, ...))Abend_Log)(gMemDebugStrings + 0x1AC, (void *)((heap->endOffset - heap->startOffset) / 1024));
-    if (heap->errorCode != 0) {
+    Abend_Log(gMemDebugStrings + 0x140, (void *)(ring->startOffset / 1024), (void *)ring->capacity, (void *)(ring->capacity >> 10));
+    Abend_Log(gMemDebugStrings + 0x178, (void *)ring->highWaterMark, (void *)(ring->highWaterMark >> 10), (void *)((ring->capacity - ring->highWaterMark) >> 10));
+    ((void (*)(void *, ...))Abend_Log)(gMemDebugStrings + 0x1AC, (void *)((ring->endOffset - ring->startOffset) / 1024));
+    if (ring->errorCode != 0) {
         ((Obj *)arg0)->m14(1);
-        ((s32 (*)(void *, ...))Abend_Panic)(gMemDebugStrings + 0x1C8, (void *)heap->errorCode);
+        ((s32 (*)(void *, ...))Abend_Panic)(gMemDebugStrings + 0x1C8, (void *)ring->errorCode);
     }
-    heap->currentUsed = 0;
+    ring->currentUsed = 0;
 }
 #pragma pop
 /* No-op stub that always returns 0 (used as a dummy allocator callback that reports failure). */
