@@ -14469,7 +14469,7 @@ struct SDHostRegIoctl {
     s32 pad14;
 };
 
-extern "C" s32 fn_800BABD0(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+extern "C" s32 getSdHostControllerRegister(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     const char *logStrings = sdCardMessages;
     s32 result;
 
@@ -15024,7 +15024,7 @@ end:
 }
 #pragma pop
 typedef s32 (*FnBB0A8)(s32,s32,s32,s32,s32,s32,s32,s32);
-extern "C" s32 fn_800BABD0(void *, s32, s32 *, s32);
+extern "C" s32 getSdHostControllerRegister(void *, s32, s32 *, s32);
 extern "C" s32 fn_800BACC4(void *, s32, s32 *, s32);
 /* SD host helper: configure card mode (select flag from arg1==4), read/modify/write
  * a register field via SD ioctls, reporting errors through OSReport.
@@ -15047,7 +15047,7 @@ extern "C" s32 fn_800BACC4(void *, s32, s32 *, s32);
         OSReport(sdMsgBase + 0x624, sdMsgBase + 0x608, result);
         return result;
     }
-    result = fn_800BABD0(sdCtx, 0x28, &regValue, 1);
+    result = getSdHostControllerRegister(sdCtx, 0x28, &regValue, 1);
     if (result) {
         OSReport(sdMsgBase + 0x648, sdMsgBase + 0x608, 0x28);
         return result;
