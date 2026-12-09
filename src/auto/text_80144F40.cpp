@@ -50,7 +50,7 @@ __declspec(section ".sdata") extern char lbl_80559E30[];
 __declspec(section ".sdata") extern char lbl_80559E34[];
 __declspec(section ".sdata") extern char lbl_80559E3C[];
 }
-extern "C" f32 lbl_8055E200;
+extern "C" f32 sScreenOriginX;
 extern "C" f32 lbl_8055E204;
 extern "C" f32 lbl_805615E0;
 extern "C" f32 lbl_805615E4;
@@ -261,7 +261,7 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
             break;
         }
     }
-    adjustedX += lbl_8055E200;
+    adjustedX += sScreenOriginX;
     return adjustedX;
 }
 #pragma pop
@@ -2288,21 +2288,21 @@ done:
 }
 #pragma dont_inline reset
 extern "C" void pushScreenOffset(void *out, f32 deltaX, f32 deltaY) {
-    // Copies the current screen-space origin (lbl_8055E200/lbl_8055E204, the 2D translation added by the
+    // Copies the current screen-space origin (sScreenOriginX/lbl_8055E204, the 2D translation added by the
     // screen-coordinate helpers gameXToScreenX/fn_801452B4) into out as two consecutive floats, then advances it by the delta.
-    *(f32 *)out = lbl_8055E200;
+    *(f32 *)out = sScreenOriginX;
     *(f32 *)((u8 *)out + 4) = lbl_8055E204;
-    lbl_8055E200 += deltaX;
+    sScreenOriginX += deltaX;
     lbl_8055E204 += deltaY;
 }
 
 extern "C" void *fn_80148294(const char *, void *);
-extern "C" f32 lbl_8055E200;
+extern "C" f32 sScreenOriginX;
 extern "C" f32 lbl_8055E204;
 // Captures the first two floats from an object and optionally finalizes it when the flag is positive.
 extern "C" void *popScreenOffset(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        lbl_8055E200 = *(f32 *)arg0;
+        sScreenOriginX = *(f32 *)arg0;
         lbl_8055E204 = *(f32 *)((u8 *)arg0 + 4);
         if (arg1 > 0) {
             fn_80128668(arg0);
