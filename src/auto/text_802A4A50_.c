@@ -158,7 +158,7 @@ extern float fn_802C9A4C(float);
 extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
 extern void fn_801E5174(void *, float, float, float);
-extern void fn_801E5348(void);
+extern void endPointBatch(void);
 extern void DrawList_RestoreNormalMode(void);
 extern f32 lbl_8055F880;
 extern f32 lbl_80564884;
@@ -1005,7 +1005,7 @@ void fn_802A5FE4(void *arg0) {
                 off += 0xC;
                 k++;
             }
-            fn_801E5348();
+            endPointBatch();
         }
         DrawList_RestoreNormalMode();
         fn_802C9A4C(saved);
@@ -1427,7 +1427,7 @@ extern int DrawList_getCurrentMatrix(void);
 extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
 extern void fn_801E5174(void *, float, float, float);
-extern void fn_801E5348(void);
+extern void endPointBatch(void);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
@@ -1448,7 +1448,7 @@ void drawRainParticles(void *arg0) {
                 offset += 0xC;
                 i++;
             }
-            fn_801E5348();
+            endPointBatch();
         }
         DrawList_RestoreNormalMode();
         fn_802C9A4C(savedScale);
