@@ -480,7 +480,7 @@ extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
 extern "C" s32 fn_8013126C(void *, s32);
 extern "C" s32 formatFlagNames(void *, s32, s32, const char *);
 #pragma scheduling invalid_target
-extern "C" void fn_801456E8(void *arg0, s32 arg1) {
+extern "C" void dumpExtendedTextEntries(void *arg0, s32 arg1) {
     /* Print a formatted dump of a 0x20-byte-entry list to the given output:
        write two header lines, then for each entry emit its floats, counts, id,
        a flag string, a value, and a resolved name, and finish with "end\r\n". */
@@ -2493,7 +2493,7 @@ extern "C" void fn_80148534(void *arg0) {
     if (value != -1) {
         fn_802E3AD0(value, lbl_8032D28C, 1);
         fn_801457D0(*(void **)((u8 *)arg0 + 0x2C), value);
-        fn_801456E8(*(void **)((u8 *)arg0 + 0x30), value);
+        dumpExtendedTextEntries(*(void **)((u8 *)arg0 + 0x30), value);
         fn_8014589C(*(void **)((u8 *)arg0 + 0x34), value);
         fn_8014595C(*(void **)((u8 *)arg0 + 0x3C), (const char *)value);
         fn_802E3AD0(value, lbl_80559E14);
