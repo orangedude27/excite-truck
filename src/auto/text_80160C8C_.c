@@ -357,7 +357,7 @@ static inline s32 fn_80163F7C_method_read(void *obj, const char *key, s32 index,
 
 extern s32 lbl_8055E300;
 extern unsigned char lbl_8032F858[];
-extern int lbl_8055E2E4;
+extern int sValueScreen;
 extern int lbl_8055A0F8;
 extern int lbl_8055A100;
 extern f32 lbl_80561860;
@@ -835,7 +835,7 @@ extern "C" void setupUiResources(void) {
     void *itemPtr;
 
     sUiManager = createSaveObject(lbl_8032F588 + 0x11C);
-    lbl_8055E2E4 = (int)createSaveObject(lbl_8032F588 + 0x12C);
+    sValueScreen = (int)createSaveObject(lbl_8032F588 + 0x12C);
     lbl_8055E2E8 = (int)RegisterTextureByName(lbl_8032F588 + 0x138, 0);
     lbl_8055E2EC = (int)RegisterTextureByName(lbl_8032F588 + 0x148, 0);
     lbl_8055E2F0 = (int)RegisterTextureByName(lbl_8032F588 + 0x158, 0);
@@ -887,8 +887,8 @@ extern "C" void teardownUiResources(void) {
     if (sUiManager != 0 && sUiManager != 0) {
         ((UIScreen *)sUiManager)->destroy(1);
     }
-    if (lbl_8055E2E4 != 0 && lbl_8055E2E4 != 0) {
-        ((UIScreen *)lbl_8055E2E4)->destroy(1);
+    if (sValueScreen != 0 && sValueScreen != 0) {
+        ((UIScreen *)sValueScreen)->destroy(1);
     }
 
     itemCountPtr = (s32 *)(lbl_8042FDEC + 4);
@@ -2938,7 +2938,7 @@ struct TutorialValueEntry {
      * not have.  An entry that also has a "lyt<N>" parameter gets a value as
      * well: the name that "lyt<N>" holds is looked up in the "tutcmd.val"
      * value table, and the collection it resolves to is turned into a value
-     * object owned by the current screen (lbl_8055E2E4) and stored next to the
+     * object owned by the current screen (sValueScreen) and stored next to the
      * description.  The value table is released again on the way out. */
     TutorialEntriesState *self = (TutorialEntriesState *)state;
     char paramName[0x10];
@@ -2971,7 +2971,7 @@ struct TutorialValueEntry {
             if (valueTable != 0) {
                 void *collection = ((TutorialValueTable *)valueTable)->getCollection(value);
                 if (collection != 0)
-                    entry->value = fn_80146C2C(lbl_8055E2E4, (s32)collection);
+                    entry->value = fn_80146C2C(sValueScreen, (s32)collection);
             }
         }
         i++;
