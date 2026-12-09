@@ -1672,7 +1672,7 @@ extern float lbl_80564F80;
 extern char gxMessageStrings[];
 extern int gXfbBlock[];
 extern unsigned char lbl_804C9830[];
-void fn_802D0914(int, short, short);
+void writeCaptureHeader(int, short, short);
 void fn_802D09E4(void);
 int KERNEL_GetTimeMs(void);
 void Abend_Log(const char *, ...);
@@ -1725,7 +1725,7 @@ void fn_802D0910(int tex, int x, int y, int width, int height, int tileSize) {
 }
 
 #pragma use_lmw_stmw on
-void fn_802D0914(int arg0, short arg1, short arg2) {
+void writeCaptureHeader(int arg0, short arg1, short arg2) {
     extern int File_writeExact(int, unsigned char *, int);
     unsigned char buffer[0x12];
     memset(buffer, 0, sizeof(buffer));
@@ -1775,7 +1775,7 @@ void fn_802D09E8(void) {
             lbl_8055FDC4 = KERNEL_GetTimeMs();
             Abend_Log(base + 0x43C, lbl_804C9830);
             if (gTileGridMode == 0) {
-                ((void (*)(int, int, int))fn_802D0914)(lbl_8055D10C,
+                ((void (*)(int, int, int))writeCaptureHeader)(lbl_8055D10C,
                     gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
             }
         }
