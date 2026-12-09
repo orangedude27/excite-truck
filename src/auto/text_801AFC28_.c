@@ -36,8 +36,6 @@ extern void *sEffectObjects[];
 /* Registry of active sound/effect objects: sEffectObjects holds the pointers,
  * sEffectCount how many are registered, sEffectCursor the current round-robin
  * slot that fn_801AFC44 advances through. */
-#define sEffectCount  lbl_8055E650
-#define sEffectCursor lbl_8055E654
 
 void fn_801AFC28(void) {
     // Clear the sound/effect object registry: reset both the entry count and the round-robin cursor.
