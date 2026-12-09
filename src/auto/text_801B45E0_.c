@@ -320,7 +320,7 @@ struct ReplayFrame {
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern "C" int fn_801B4C1C(int, int);
-extern "C" int fn_801B49D4(void *queue, void **outCurrent, void **outNext, float *outFraction, int tick) {
+extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext, float *outFraction, int tick) {
     int index;
     int dataOfs;
     volatile int *frame;
@@ -493,7 +493,7 @@ void fn_801B5060(int fromFrame, int toFrame, float fraction) {
      * first one, while the u16 fields at +6, +8 and +0xA are turned into
      * pan (-300..300) and two -4..4 mix values, clamped to 0..1 first, and
      * linearly blended by fraction.  updateReplayAudio calls this with the pointers
-     * fn_801B49D4 fetched for the current and the next frame of the replay
+     * getReplayFrameData fetched for the current and the next frame of the replay
      * queue, and the part of the 6-tick frame already played.
      * Proposed name: AudioBlendReplayParams. */
     void *params = __AXGetStudio_80178C90();
@@ -523,7 +523,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
     if (queue == 0 || !fn_801B4B44((char *)queue))
         return;
 
-    if (fn_801B49D4(gReplayPacketQueue, (void **)&data, (void **)&nextData, &fraction, gCurrentTick) != 0) {
+    if (getReplayFrameData(gReplayPacketQueue, (void **)&data, (void **)&nextData, &fraction, gCurrentTick) != 0) {
         int used;
         int nextUsed;
 
