@@ -2,7 +2,7 @@
  * adjusting voice volumes, plus a "sounds.txt" table dump. */
 extern int getVoiceSndEntryCount(void);
 extern char *voiceSndGetEntry(int);
-extern void fn_8020BCE4(void);
+extern void dumpVoiceSndTable(void);
 extern void Abend_Log(const char *, ...);
 
 /* Debug-dash state: display mode and the currently selected entry index. */
@@ -45,7 +45,7 @@ extern void closeFileHandle(int *);
 #pragma readonly_strings on
 /* Dump the voice-sound table to sounds.txt: a header, one "<name>  <volume>" line
  * per entry, then a footer; reports a panic if the file cannot be opened. */
-/* Dump the voice-sound table to sounds.txt: write a header, one "<name>  <volume>" line per entry, then a footer; log a panic message if the file cannot be opened. */ void fn_8020BCE4(void) {
+/* Dump the voice-sound table to sounds.txt: write a header, one "<name>  <volume>" line per entry, then a footer; log a panic message if the file cannot be opened. */ void dumpVoiceSndTable(void) {
     int outFile;
     int entryIdx;
     VoiceSndEntry *sndEntry;
@@ -109,7 +109,7 @@ extern void closeFileHandle(int *);
     case SOUND_DASH_CMD_DUMP:
         if (soundDashMode != 0) break;
         Abend_Log(lbl_8033C5B4);
-        fn_8020BCE4();
+        dumpVoiceSndTable();
         return 1;
     }
     return 0;
