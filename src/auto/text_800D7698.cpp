@@ -874,7 +874,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt14GroupContainerFv(void* self, s32 deleteMod
         if (container != 0)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(container, 0);
         if (deleteMode > 0)
-            ((s32 (*)(void*))fn_80128668)(self);
+            ((s32 (*)(void*))freeCppObject)(self);
     }
     return self;
 }
