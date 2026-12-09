@@ -164,6 +164,7 @@ extern f32 lbl_8055F880;
 extern f32 lbl_80564884;
 extern f32 lbl_80564890;
 extern double lbl_80564848;
+typedef struct { f32 *pts; s32 count; s32 maxCount; s32 texHandle; s32 unk10; f32 scale; f32 rangeMin; f32 rangeMax; f32 pad20[3]; f32 vec[3]; } RainSystem;
 typedef struct { f32 *pts; s32 count; s32 pad8; s32 unkC; s32 unk10; f32 x14; f32 y18; char pad1C[0x28]; f32 vec[3]; } Obj802A5FE4;
 s32 DrawList_setupMode3(s32);
 void DrawList_endOverlayPass(void);
