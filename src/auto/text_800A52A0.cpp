@@ -19714,11 +19714,11 @@ extern "C" void fn_800C64F4(void *homeButtonInfo) {
     fn_800C6CE8(lbl_8055DD98);
 }
 
-/* HBMShutdownHomeButtonManager (fn_800C657C): tears down the Home Button
+/* HBMShutdownHomeButtonManager (shutdownHomeButtonController): tears down the Home Button
  * (HBM / homebutton) manager instance — runs its destructor, frees the
  * instance from the HBM allocator, clears the singleton pointer, and destroys
  * the HBM heap. */
-extern "C" void fn_800C657C(void) {
+extern "C" void shutdownHomeButtonController(void) {
 #define s_homeButtonInstance lbl_8055DD98
 #define s_hbmAllocator lbl_80559708
     deleteHomeButtonController(s_homeButtonInstance, -1);

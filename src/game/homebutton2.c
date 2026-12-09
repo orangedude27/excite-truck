@@ -160,7 +160,7 @@ void initHomeButtonChannel2(void) {
     gHomeBtn2Ready = 1;
 }
 #pragma scheduling on
-extern void fn_800C657C(void);
+extern void shutdownHomeButtonController(void);
 extern void freeNewArrayBlock(s32);
 extern char lbl_8034EB28[];
 extern char gHomeBtn2Callbacks[];
@@ -206,7 +206,7 @@ void shutdownHomeButtonChannel2(void) {
     struct HomeBtn2Resources *res;
 
     gHomeBtn2Ready = 0;
-    fn_800C657C();
+    shutdownHomeButtonController();
 
     callback = (s32 *)gHomeBtn2Callbacks;
     i = 0;
