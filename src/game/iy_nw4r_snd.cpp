@@ -2927,7 +2927,7 @@ extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv_80229B78(void* this_, s32 
 
 extern "C" void* clear__Q211J2DBloSaver19CTextureNameConnectFv(void* this_, s32 flag) {
     if (this_) {
-        fn_802C6CF8(this_, 0);
+        PLACEHOLDER_RLSMODEL(this_, 0);
 
         if (flag > 0) {
             fn_80128668(this_);
