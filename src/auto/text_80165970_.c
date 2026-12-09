@@ -931,7 +931,7 @@ void retargetFloatRamp(float *ramp, float newTarget)
   float oldValue;
   float oldTarget;
   float clampedT;
-  float t;
+  float elapsedFrac;
   if (((float) __fabs(newTarget - ramp[1])) <= s_floatEpsilon)
   {
     return;
@@ -946,9 +946,9 @@ void retargetFloatRamp(float *ramp, float newTarget)
   {
     oldTarget = ((volatile float *) ramp)[1];
     oldValue = ramp[0];
-    t = (gameClock - ramp[2]) / (endTime - ramp[2]);
+    elapsedFrac = (gameClock - ramp[2]) / (endTime - ramp[2]);
     clampedT = FLOAT_ONE;
-    clampedT = (clampedT < t) ? (clampedT) : (t);
+    clampedT = (clampedT < elapsedFrac) ? (clampedT) : (elapsedFrac);
     clampedT = (clampedT > FLOAT_ZERO) ? (clampedT) : (FLOAT_ZERO);
     value = oldValue + (clampedT * (oldTarget - oldValue));
   }
