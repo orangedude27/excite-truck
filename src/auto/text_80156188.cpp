@@ -227,7 +227,7 @@ extern s32 fn_80156248(void*, s32);
 extern s32 loadIdealLineResource(void*);
 extern void Abend_Log(const char*, ...);
 extern s32 fn_80138BA0(s32, s32);
-extern char lbl_8032E270[];
+extern char sGhostcarFallbackMsg[];
 extern char lbl_8032E2AC[];
 #pragma push
 #pragma scheduling invalid_target
@@ -247,7 +247,7 @@ s32 loadRacingLineRes(s32 nameArg, void *provider) {
     formatGhostcarResPath(path, 0x40, nameArg, 0);
     resource = loadIdealLineResource(path);
     if (resource == 0) {
-        Abend_Log(lbl_8032E270, path);
+        Abend_Log(sGhostcarFallbackMsg, path);
         formatGhostcarResPath(path, 0x40, nameArg, 1);
         resource = loadIdealLineResource(path);
     }
