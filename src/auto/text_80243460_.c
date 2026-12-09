@@ -116,7 +116,7 @@ s32 getMenuTableEntryOffset(s32 entryIndex, s32 group) {
  * entry widths before the cursor, from MenuTable_OffsetOfEntry) within a menu
  * group, find the entry whose width range contains it, falling back to the
  * last entry that has a nonzero width. */
-s32 getMenuTableEntryAtOffset(s32 offset, s32 group) {
+/* Finds the menu-table entry whose cumulative width range contains the given offset, falling back to the last entry with a nonzero width. */ s32 getMenuTableEntryAtOffset(s32 offset, s32 group) {
     s32 width;
     s32 startOffset = 0;
     s32 lastEntry = 0;
