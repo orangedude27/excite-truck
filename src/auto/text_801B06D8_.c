@@ -43,7 +43,7 @@ extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by compa
 extern s32 sDeityUpdateQueue[];
 extern void *lbl_8055E694;
 extern f32 lbl_805625F0;
-extern void *lbl_8055E68C;
+extern void *sSubtaskManager;
 extern u8 lbl_8055E690;
 extern void Abend_Panic(const char *, s32, s32);
 extern char lbl_80335BD8[];
@@ -114,7 +114,7 @@ struct Dummy_801B3084 {
     virtual void d3();
     virtual void func(s32, s32, s32, s32);
 };
-#define gPrimaryObject lbl_8055E68C
+#define gPrimaryObject sSubtaskManager
 #pragma cplusplus off
 extern s32 fn_80139EC4(f32, f32);
 extern s32 fn_802B04D4(f32 *, f32, f32, f32);
@@ -390,8 +390,8 @@ extern void fn_801B08FC(void *, void *);
         Deity_startPathFollow(slotIndex);
     }
     if (fn_801B8928(slotIndex, scratch.request, 0) != 0) goto done;
-    if (lbl_8055E68C != 0 &&
-        ((RequestValidator *)lbl_8055E68C)->validate(scratch.request, slotIndex,
+    if (sSubtaskManager != 0 &&
+        ((RequestValidator *)sSubtaskManager)->validate(scratch.request, slotIndex,
             *(s32 *)((u8 *)*(void * volatile *)&sDeitySlotTable + 0x7C), 0) != 0) goto done;
     scratch.value = 0;
     scratch.limit = 0x2710;
@@ -579,7 +579,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
 #pragma pop
 
 extern f32 lbl_805625F0;
-extern void *lbl_8055E68C;
+extern void *sSubtaskManager;
 extern u8 lbl_8055E690;
 #pragma cplusplus on
 #pragma dont_inline on
@@ -597,14 +597,14 @@ extern "C" s32 fn_801B1130(s32 slotIndex) {
 
     result = 1;
     matched = 0;
-    if (lbl_8055E68C != 0) {
-        Dummy *obj = (Dummy *)lbl_8055E68C;
+    if (sSubtaskManager != 0) {
+        Dummy *obj = (Dummy *)sSubtaskManager;
         if (obj->f3(slotIndex, *(s32 *)((u8 *)sDeitySlotTable + (slotIndex << 7) + 0x7C)) != 0)
             matched = 1;
     }
     if (matched == 0) {
         altReady = 0;
-        if (lbl_8055E68C == 0 && lbl_8055E690 != 0)
+        if (sSubtaskManager == 0 && lbl_8055E690 != 0)
             altReady = 1;
         if (altReady == 0)
             result = 0;
@@ -1349,10 +1349,10 @@ extern "C" void fn_801B1FEC(void *deitySlot, s32 nodeIndex, s32 value, s32 *resu
     /* Ask the active deity/AI-truck controller to evaluate a track node for the
      * given 0x80-byte deity slot, returning its outcome through *result. */
     *result = 0;
-    if (lbl_8055E68C == 0) {
+    if (sSubtaskManager == 0) {
         return;
     }
-    ((DeityNodeEvaluator *)lbl_8055E68C)->evaluate(nodeIndex, value, *(s32 *)((u8 *)deitySlot + 0x60), (u8 *)deitySlot + 0x7C, result);
+    ((DeityNodeEvaluator *)sSubtaskManager)->evaluate(nodeIndex, value, *(s32 *)((u8 *)deitySlot + 0x60), (u8 *)deitySlot + 0x7C, result);
 }
 #pragma cplusplus off
 
@@ -1411,10 +1411,10 @@ extern "C" void fn_801B2024(void *arg0) {
     __AXFXGetLfoSinTable_801769CC();
     sDeitySlotCutoff = fn_800081F0();
     primaryObject = ((InitObject *)fn_801B83A0())->initialize();
-    lbl_8055E68C = primaryObject;
+    sSubtaskManager = primaryObject;
     if (primaryObject == 0) {
         primaryObject = fn_8013C9F4(0);
-        lbl_8055E68C = primaryObject;
+        sSubtaskManager = primaryObject;
     }
     lbl_8055E674 = 0;
 }
@@ -1493,16 +1493,16 @@ extern "C" void fn_80139E18(void *);
 extern "C" void fn_801B228C(void) {
     /* Shut down the deity/AI truck subsystem: destroy the 0x80-byte slot pool
      * (sDeitySlotTable) with fn_801B2118, clear the slot base/count, destroy the
-     * primary init object (lbl_8055E68C) via its deleting virtual method, then
+     * primary init object (sSubtaskManager) via its deleting virtual method, then
      * release the two loaded resource containers (lbl_8055E66C, lbl_8055E670). */
     freeArrayWithCallback(sDeitySlotTable, (void (*)(void))fn_801B2118);
     sDeitySlotTable = 0;
     sDeitySlotCount = 0;
-    if (lbl_8055E68C != 0) {
-        if (lbl_8055E68C != 0) {
-            ((VSingle *)lbl_8055E68C)->m(1);
+    if (sSubtaskManager != 0) {
+        if (sSubtaskManager != 0) {
+            ((VSingle *)sSubtaskManager)->m(1);
         }
-        lbl_8055E68C = 0;
+        sSubtaskManager = 0;
     }
     if (lbl_8055E66C != 0) {
         fn_80139E18((void *)lbl_8055E66C);
@@ -1639,7 +1639,7 @@ check_second:
         goto second_loop;
 
     *(volatile s32 *)((u8 *)tableBase + 0x40) = 0;
-    object = lbl_8055E68C;
+    object = sSubtaskManager;
     if (object != 0) {
 #pragma cplusplus on
         struct Dummy {
@@ -1798,8 +1798,8 @@ extern "C" void fn_801B2910(void) {
         u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (m << 7) + 8) - 1;
         lbl_80435C30[idx] = m;
     }
-    if (lbl_8055E68C != 0) {
-        ((Obj *)lbl_8055E68C)->v7();
+    if (sSubtaskManager != 0) {
+        ((Obj *)sSubtaskManager)->v7();
     }
     fn_801B234C(sCurrentGameTime + lbl_80562618);
     one = (s32)sDeitySlotCount == 1;
