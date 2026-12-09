@@ -10,7 +10,7 @@ extern f32 lbl_8055E460, s_floatEpsilon[];
 extern f32 PSVECDotProduct(void *, void *);
 
 extern void *sEffectCount;
-extern void *lbl_8055E654;
+extern void *sEffectCursor;
 extern u8 lbl_80335A00[];
 extern void fn_8017B0B0(void);
 extern void fn_8017A57C(void *);
@@ -40,7 +40,7 @@ extern void *sEffectObjects[];
 void fn_801AFC28(void) {
     // Clear the sound/effect object registry: reset both the entry count and the round-robin cursor.
     sEffectCount = 0;
-    lbl_8055E654 = 0;
+    sEffectCursor = 0;
 }
 
 #pragma scheduling invalid_target
@@ -290,7 +290,7 @@ extern "C" void fn_801B022C(void *self) {
     /* Resets this audio/mix object: clears position/flags, sets +0x60..0x68 to
        (0, -500, 0), copies +0x28 into +0x24, invokes virtual callback slot f8 on
        the selected child (+0x14 when +0x28 > 0) setting its +0x24 to 1.0f, then
-       clears lbl_8055E654 and +0x24. */
+       clears sEffectCursor and +0x24. */
     class Callback {
     public:
         virtual void f0();
@@ -332,7 +332,7 @@ extern "C" void fn_801B022C(void *self) {
         ((Callback *)callback)->f8();
         *(f32 *)((u8 *)callback + 0x24) = lbl_80562588; /* 1.0f */
     }
-    lbl_8055E654 = 0;
+    sEffectCursor = 0;
     *(s32 *)((u8 *)self + 0x24) = 0;
 }
 #pragma cplusplus reset
@@ -572,7 +572,7 @@ extern void fn_801B04B0(void *, s32, s32, s32, void *);
 #pragma scheduling invalid_target
 void fn_801AFC44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Update the current sEffectObjects effect object for arg0/arg1 with params from base+0x6C,
-       copy a per-arg1 float from base into its selected subobject, and advance/wrap lbl_8055E654. */
+       copy a per-arg1 float from base into its selected subobject, and advance/wrap sEffectCursor. */
     void *effectObject;
     void *baseData;
     s32 count;
@@ -580,7 +580,7 @@ void fn_801AFC44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 value;
 
     if ((s32)sEffectCount < 1) return;
-    effectObject = sEffectObjects[(s32)lbl_8055E654];
+    effectObject = sEffectObjects[(s32)sEffectCursor];
     baseData = getRegisteredObject((void *)arg0);
     fn_801B04B0(effectObject, arg2, arg3, arg4, (u8 *)baseData + 0x6C);
     value = sCurrentGameTime;
@@ -593,9 +593,9 @@ void fn_801AFC44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     else subObject = 0;
     value = *(f32 *)((u8 *)baseData + arg1 * 0x74 + 0x23E8);
     *(f32 *)((u8 *)subObject + 0x24) = value;
-    count = (s32)lbl_8055E654 + 1;
-    lbl_8055E654 = (void *)count;
+    count = (s32)sEffectCursor + 1;
+    sEffectCursor = (void *)count;
     if (count < (s32)sEffectCount) return;
-    lbl_8055E654 = 0;
+    sEffectCursor = 0;
 }
 #pragma scheduling on
