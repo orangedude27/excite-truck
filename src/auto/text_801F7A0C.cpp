@@ -539,8 +539,12 @@ extern "C" void transformPoint(void *, void *, void *);
 s32 mat33Mul(void *, void *, s32);
 extern "C" void mat33Mul(void *, void *, void *);
 #pragma scheduling invalid_target
-/* Gets "local_frame" via vtable slot get() into a 3x4 matrix (out); on success fills from frame64 data, else writes identity. If arg is non-null, transforms the translation/rotation parts with arg and returns 1 when a frame or arg was applied. */
-extern "C" s32 buildPlacementMatrix(void *out, void *self, s32 arg) {
+/* Fill `placement` with the node's local 3x4 placement matrix, decoded from the
+ * "frame64" attribute of its "local_frame" child; a node without one gets the
+ * identity matrix. When `parentTransform` is given the matrix is composed with it
+ * (its translation by transformPoint, its 3x3 basis by mat33Mul). Returns non-zero
+ * when a local frame or a parent transform was applied. */
+extern "C" s32 buildPlacementMatrix(void *placement, void *node, s32 parentTransform) {
     struct VCall {
         virtual s32 f0();
         virtual s32 f1();
@@ -563,39 +567,41 @@ extern "C" s32 buildPlacementMatrix(void *out, void *self, s32 arg) {
         virtual s32 f18();
         virtual s32 f19();
         virtual s32 f20();
+        /* The only slot used here; the dummies above put it at vtable +0x5C. */
         virtual s32 get(const u8 *);
     };
-    s32 result = ((VCall *)self)->get(lbl_8033AFE8);
-    if (result != 0) {
-        fn_801F7B10(out, (void *)result, (s32)&lbl_8055B2A0);
+    s32 localFrame = ((VCall *)node)->get(lbl_8033AFE8); /* "local_frame" */
+    if (localFrame != 0) {
+        fn_801F7B10(placement, (void *)localFrame, (s32)&lbl_8055B2A0); /* "frame64" */
     } else {
-        f32 value0 = lbl_80562FF0;
-        f32 value1 = lbl_80562FFC;
-        volatile f32 *dst = (volatile f32 *)out;
-        dst[1] = value0;
-        dst[0] = value1;
-        dst[2] = value0;
-        dst[3] = value0;
-        dst[4] = value1;
-        dst[5] = value0;
-        dst[6] = value0;
-        dst[7] = value0;
-        dst[8] = value1;
-        dst[9] = value0;
-        dst[10] = value0;
-        dst[11] = value0;
+        /* No local frame: the identity 3x4 matrix, one on the diagonal. */
+        f32 zero = lbl_80562FF0;
+        f32 one = lbl_80562FFC;
+        volatile f32 *matrix = (volatile f32 *)placement;
+        matrix[1] = zero;
+        matrix[0] = one;
+        matrix[2] = zero;
+        matrix[3] = zero;
+        matrix[4] = one;
+        matrix[5] = zero;
+        matrix[6] = zero;
+        matrix[7] = zero;
+        matrix[8] = one;
+        matrix[9] = zero;
+        matrix[10] = zero;
+        matrix[11] = zero;
     }
-    if (arg != 0) {
-        transformPoint((u8 *)out + 0x24, (u8 *)out + 0x24, (void *)arg);
-        mat33Mul(out, out, (void *)arg);
+    if (parentTransform != 0) {
+        transformPoint((u8 *)placement + 0x24, (u8 *)placement + 0x24, (void *)parentTransform);
+        mat33Mul(placement, placement, (void *)parentTransform);
     }
-    s32 ret = 0;
-    if (result != 0) goto set_result;
-    if (arg == 0) goto done;
-set_result:
-    ret = 1;
+    s32 applied = 0;
+    if (localFrame != 0) goto set_applied;
+    if (parentTransform == 0) goto done;
+set_applied:
+    applied = 1;
 done:
-    return ret;
+    return applied;
 }
     // Reads a placement group descriptor: stores model/extend_dist/cutoff_dist, then copies
     // each child named "group" as (normal xyz, id) records and writes the record count.
