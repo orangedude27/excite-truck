@@ -127,7 +127,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" double mslSqrt(float);
   extern "C" float randFloatInRange(int, float, float);
     extern "C" void fn_802994C0(void*, unsigned int);
-    extern "C" void fn_80299338(void*, unsigned int, void*, void*, void*, short);
+    extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
     extern float lbl_80564590;
     extern float lbl_805645B8;
     extern float lbl_805645BC;
@@ -403,7 +403,7 @@ extern "C" void tickEmitterSlotPool(void *slotPool) {
 
 extern "C" void *findFreeShadowSlot(void *);
 extern "C" int buildShadowQuad(void *, void *, void *, void *, void *, void *);
-extern "C" void fn_80299338(void *, unsigned int, void *, void *, void *, short);
+extern "C" void addEffectEntry(void *, unsigned int, void *, void *, void *, short);
 extern void *lbl_8055F7C4;
 #pragma push
 #pragma use_lmw_stmw off
@@ -418,7 +418,7 @@ extern "C" int allocateShadowSlot(void *slotPool, void *param1, void *param2, vo
     *(float *)((char *)slot + 0x24) = value;
     *(char *)((char *)slot + 0x28) = 1;
     slotIndex = ((char *)slot - (char *)slotPool) / 44;
-    fn_80299338(lbl_8055F7C4, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
+    addEffectEntry(lbl_8055F7C4, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
     return slotIndex;
 }
 
@@ -431,14 +431,14 @@ extern "C" void fn_8029840C(void *owner, int index) {
 #pragma pop
 extern "C" int buildShadowQuad(void*, void*, void*, void*, void*, void*);
 extern "C" void fn_802994C0(void*, unsigned int);
-extern "C" void fn_80299338(void*, unsigned int, void*, void*, void*, short);
+extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
 /* Build an item from the base entry at index and, if validation succeeds, register it. */
 extern "C" void fn_80298458(int arg0, int arg1, void* arg2, void* arg3, void* arg4, short arg5) {
     short value = arg5;
     int item = arg0 + arg1 * 0x2c;
     if (buildShadowQuad((void*)arg0, (void*)item, arg2, arg3, arg4, &value) != 0) {
         fn_802994C0(lbl_8055F7C4, arg1);
-        fn_80299338(lbl_8055F7C4, arg1, (void*)item, (void*)(item + 0xc), (void*)(item + 0x18), value);
+        addEffectEntry(lbl_8055F7C4, arg1, (void*)item, (void*)(item + 0xc), (void*)(item + 0x18), value);
     }
 }
 
@@ -906,7 +906,7 @@ extern "C" int fn_802996B0(void *, int *);
 #pragma processor 750
 #pragma paired_single off
 #pragma use_lmw_stmw off
-extern "C" void fn_80299338(void *arg0, unsigned int arg1, void *arg2, void *arg3, void *arg4, short arg5)
+extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *arg3, void *arg4, short arg5)
 {
   struct Work
   {
