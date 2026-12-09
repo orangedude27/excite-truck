@@ -338,23 +338,23 @@ void fn_801933FC(void *owner, void *point) {
     fn_8019330C(point, point, (owner = *(void **)((char *)owner + 0x294), (void *)((char *)owner + 0x70)));
 }
 #pragma scheduling reset
-int truckDirectionOverlap(void *first, void *second) {
+/* Return nonzero when the two trucks' direction vectors are not nearly parallel (|dot| < 0.5) and the position delta from A to B projects past both direction axes, i.e. they overlap along their facings. */ int truckDirectionOverlap(void *truckA, void *truckB) {
     /* Returns nonzero if the objects' directions are not nearly parallel and their positions overlap along those directions. */
     extern float PSVECDotProduct(const void *, const void *);
     extern float lbl_8056215C;
-    struct TruckPose *objA = first, *objB = second;
-    int result = 0;
-    float deltaPos[3];
+    struct TruckPose *objA = truckA, *objB = truckB;
+    int overlaps = 0;
+    float delta[3];
     float dirDot;
     dirDot = __fabs(PSVECDotProduct(objA->dir, objB->dir));
     if (dirDot < lbl_8056215C) {
-        deltaPos[0] = objB->pos[0] - objA->pos[0];
-        deltaPos[1] = objB->pos[1] - objA->pos[1];
-        deltaPos[2] = objB->pos[2] - objA->pos[2];
-        dirDot = PSVECDotProduct(deltaPos, objA->dir);
-        result = dirDot > -PSVECDotProduct(deltaPos, objB->dir);
+        delta[0] = objB->pos[0] - objA->pos[0];
+        delta[1] = objB->pos[1] - objA->pos[1];
+        delta[2] = objB->pos[2] - objA->pos[2];
+        dirDot = PSVECDotProduct(delta, objA->dir);
+        overlaps = dirDot > -PSVECDotProduct(delta, objB->dir);
     }
-    return result;
+    return overlaps;
 }
 #pragma processor gekko
 /* Reset a sound object's timing: zero its accumulators and stamp its start time. */
