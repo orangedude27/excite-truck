@@ -367,7 +367,7 @@ extern int sTextureBarBot;
 extern int sTextureTutPass;
 extern int sTextureTutFail;
 extern int sTextureTutTimer;
-extern int lbl_8055E2FC;
+extern int sUiArtSet;
 extern unsigned char lbl_8032F588[];
 
 // Names inside the UI string pool at lbl_8032F588, as offsets into it.  The
@@ -841,7 +841,7 @@ extern "C" void setupUiResources(void) {
     sTextureTutPass = (int)RegisterTextureByName(lbl_8032F588 + 0x158, 0);
     sTextureTutFail = (int)RegisterTextureByName(lbl_8032F588 + 0x168, 0);
     sTextureTutTimer = (int)RegisterTextureByName(lbl_8032F588 + 0x178, 0);
-    lbl_8055E2FC = (int)ArtSetGet(lbl_8032F588 + 0x188);
+    sUiArtSet = (int)ArtSetGet(lbl_8032F588 + 0x188);
 
     itemCountPtr = (s32 *)(lbl_8042FDEC + 4);
     itemIndex = 0;
@@ -882,7 +882,7 @@ extern "C" void teardownUiResources(void) {
     fn_802CAC54(sTextureTutPass);
     fn_802CAC54(sTextureTutFail);
     fn_802CAC54(sTextureTutTimer);
-    releaseArtSet(lbl_8055E2FC);
+    releaseArtSet(sUiArtSet);
 
     if (sUiManager != 0 && sUiManager != 0) {
         ((UIScreen *)sUiManager)->destroy(1);
