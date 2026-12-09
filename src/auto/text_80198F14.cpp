@@ -4712,44 +4712,46 @@ extern "C" void fn_801A22A4(void* obj) {
 
 #pragma push
 #pragma scheduling 603
-extern "C" void *initBoxShapeFromBounds(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4)
+extern "C" void *initBoxShapeFromBounds(void *shape, s32 frame, const void *center, s32 owner, f32 mass, f32 coef, f32 halfX, f32 halfY, f32 halfZ)
 {
-  extern char sBoxShapeVtableAlt[];
-  f32 dy2, dx2, dz2, diffZ, diffY, diffX;
-  f32 dist;
-  f32 z, y, x, radius;
-  diffY = farg3 - 0.2f;
-  diffX = farg2 - 0.2f;
-  diffZ = farg4 - 0.2f;
-  dy2 = diffY * diffY;
-  dx2 = diffX * diffX;
-  dz2 = diffZ * diffZ;
-  dist = dz2 + (dx2 + dy2);
-  *((f32 *) (((u8 *) arg0) + 0x10)) = farg0;
-  *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
-  *((s32 *) (((u8 *) arg0) + 4)) = arg3;
-  *((s32 *) (((u8 *) arg0) + 8)) = 0;
-  *((u32 *) (((u8 *) arg0) + 0x18)) = 0x424F5820;
-  *((f32 *) (((u8 *) arg0) + 0x14)) = farg1;
-  *((s32 *) (((u8 *) arg0) + 0x20)) = 100;
-  *((s32 *) (((u8 *) arg0) + 0x1C)) = 0;
-  *((void **) arg0) = sBoxShapeVtable;
-  *((f32 *) (((u8 *) arg0) + 0x24)) = diffX;
-  *((f32 *) (((u8 *) arg0) + 0x28)) = diffY;
-  *((f32 *) (((u8 *) arg0) + 0x2C)) = diffZ;
-  *((s32 *) (((u8 *) arg0) + 0x34)) = 0;
-  f32 sq = (f32) mslSqrt(dist);
-  const f32 *input = (const f32 *) arg2;
-  x = input[0];
-  y = input[1];
-  radius = 0.2f + sq;
-  z = input[2];
-  *((f32 *) (((u8 *) arg0) + 0x38)) = x;
-  *((f32 *) (((u8 *) arg0) + 0x30)) = radius;
-  *((void **) arg0) = sBoxShapeVtableAlt;
-  *((f32 *) (((u8 *) arg0) + 0x3C)) = y;
-  *((f32 *) (((u8 *) arg0) + 0x40)) = z;
-  return arg0;
+    /* Initialize a box shape at `center` from half-extents: shrink the extents by 0.2,
+     * set radius = 0.2 + sqrt(sum of squares), tag it 'BOX ' and install the box vtable. */
+    extern char sBoxShapeVtableAlt[];
+    f32 dy2, dx2, dz2, diffZ, diffY, diffX;
+    f32 dist;
+    f32 centerZ, centerY, centerX, radius;
+    diffY = halfY - 0.2f;
+    diffX = halfX - 0.2f;
+    diffZ = halfZ - 0.2f;
+    dy2 = diffY * diffY;
+    dx2 = diffX * diffX;
+    dz2 = diffZ * diffZ;
+    dist = dz2 + (dx2 + dy2);
+    *((f32 *) (((u8 *) shape) + 0x10)) = mass;
+    *((s32 *) (((u8 *) shape) + 0xC)) = frame;
+    *((s32 *) (((u8 *) shape) + 4)) = owner;
+    *((s32 *) (((u8 *) shape) + 8)) = 0;
+    *((u32 *) (((u8 *) shape) + 0x18)) = 0x424F5820;
+    *((f32 *) (((u8 *) shape) + 0x14)) = coef;
+    *((s32 *) (((u8 *) shape) + 0x20)) = 100;
+    *((s32 *) (((u8 *) shape) + 0x1C)) = 0;
+    *((void **) shape) = sBoxShapeVtable;
+    *((f32 *) (((u8 *) shape) + 0x24)) = diffX;
+    *((f32 *) (((u8 *) shape) + 0x28)) = diffY;
+    *((f32 *) (((u8 *) shape) + 0x2C)) = diffZ;
+    *((s32 *) (((u8 *) shape) + 0x34)) = 0;
+    f32 sq = (f32) mslSqrt(dist);
+    const f32 *centerVec = (const f32 *) center;
+    centerX = centerVec[0];
+    centerY = centerVec[1];
+    radius = 0.2f + sq;
+    centerZ = centerVec[2];
+    *((f32 *) (((u8 *) shape) + 0x38)) = centerX;
+    *((f32 *) (((u8 *) shape) + 0x30)) = radius;
+    *((void **) shape) = sBoxShapeVtableAlt;
+    *((f32 *) (((u8 *) shape) + 0x3C)) = centerY;
+    *((f32 *) (((u8 *) shape) + 0x40)) = centerZ;
+    return shape;
 }
 #pragma pop
 extern "C" s32 fn_801A2434(s32 object, s32 shouldDestroy) {
