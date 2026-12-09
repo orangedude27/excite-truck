@@ -1828,20 +1828,20 @@ int getEventRegionFlags(int eventType) {
     int group = eventTypeToRegionGroup(eventType);
     int flags = 0;
     RegionGroup *entry;
-    RegionRecord *state;
+    RegionRecord *record;
 
     if (lbl_8055F480 != 0) {
         flags |= 8;
     } else if (group != 6 && group != 0) {
         entry = (RegionGroup *)(lbl_8049A258 + group * 0x14);
-        state = (RegionRecord *)(lbl_80346BA0 + (entry->cursor + entry->start) * 0x28);
-        if (state->flag24 == 0)
+        record = (RegionRecord *)(lbl_80346BA0 + (entry->cursor + entry->start) * 0x28);
+        if (record->flag24 == 0)
             flags |= 1;
-        else if (state->kind == 2)
+        else if (record->kind == 2)
             flags |= 2;
-        else if (state->kind == 0)
+        else if (record->kind == 0)
             flags |= 8;
-        if (state->flag25 == 0)
+        if (record->flag25 == 0)
             flags |= 4;
     } else {
         if (eventType == 1) goto done;
