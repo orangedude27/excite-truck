@@ -1188,7 +1188,7 @@ extern "C" double __fabs(double);
 __declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void updateSpawnerCountdowns(void *spawners) {
+/* Advance each spawner's countdown by the frame delta; when one expires, spawn its pool object and reschedule it with a random delay. */ extern "C" void updateSpawnerCountdowns(void *spawners) {
     #define kSpawnDeltaEpsilon s_floatEpsilon
     #define kSpawnZero lbl_80563034
     #define getDeltaTime readFrameTime
