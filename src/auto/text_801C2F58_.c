@@ -2070,20 +2070,23 @@ extern u8 sSampleMusicFlag;
 extern char sRandomSampleText;
 extern char sSampleNumberFormat;
 extern char sSoundSampleAddedFormat[];
-/* Append a sound sample entry to the debug timeline (random or numbered), format a status message, and sort the timeline. */
+/* Debug-menu "add sample" action: append a sound-sample entry to the debug timeline —
+   tag it with type 3 and the overlap/music/timeline debug flags, and give it the sample
+   number (-1 for a random sample) — then build the entry's display name ("RANDOM" or the
+   typed number), report it on the console line and re-sort the timeline. */
 void addSoundSampleToTimeline(void) {
     char sampleName[0x10];
     void *entry = appendTimelineEntry();
     s32 flag;
 
-    *(s32 *)((char *)entry + 8) = 3;
+    *(s32 *)((char *)entry + 8) = 3;  /* entry type: sound sample */
     *(u8 *)((char *)entry + 0x15) = sDebugTimelineFlag;
     *(u8 *)((char *)entry + 0x14) = sSampleOverlapFlag;
     flag = sSampleMusicFlag;
     *(s32 *)((char *)entry + 0x10) = flag != 0;
     flag = sUseRandomSample;
     if (flag != 0)
-        *(s32 *)((char *)entry + 0xC) = -1;
+        *(s32 *)((char *)entry + 0xC) = -1;  /* random sample: number -1 */
     else
         *(s32 *)((char *)entry + 0xC) = sTypedSampleNumber;
     if (flag != 0) {
