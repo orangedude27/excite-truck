@@ -106,11 +106,9 @@ void* memset(void*, int, unsigned long);
    is nonzero. */
 s32 isInputPending(void) {
 #define recentKeys gKeyHistory
-#define pollInput  fn_802E4A2C
-    pollInput();
+    fn_802E4A2C();
     return recentKeys != 0;
 #undef recentKeys
-#undef pollInput
 }
 
 /* Clear the four-entry (8-byte) recent-key history used for screenshot combos. */
