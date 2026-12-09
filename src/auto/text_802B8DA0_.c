@@ -91,7 +91,7 @@ extern void fn_802B8AE0(void *, void *);
 extern void fn_802B9CF4(void *);
 extern void *fn_802B9C9C(void *, s32);
 extern void *lbl_8055FA7C;
-extern char lbl_804BFFF4[];
+extern char sRenderEntryList[];
 extern int lbl_8055FA6C, lbl_8055FA70;
 extern void *lbl_8055FA74;
 int RegisterTextureByName(int, int);
@@ -213,8 +213,8 @@ void *acquireRenderEntry(int slot, void *source) {
             entry->data = data;
         }
         table[slot] = entry;
-        list = (struct List *)lbl_804BFFF4;
-        items = ((struct List *)lbl_804BFFF4)->items;
+        list = (struct List *)sRenderEntryList;
+        items = ((struct List *)sRenderEntryList)->items;
         count = list->count;
         list->count = count + 1;
         items[count] = (void *)entry;
@@ -430,9 +430,9 @@ off += 0x10 ;
 k1 = lbl_80564CB0 ;
 k2 = lbl_80564CC8 ;
 for ( i = 0 , off = 0 ;
-( unsigned ) i < * ( s32 * ) ( lbl_804BFFF4 + 4 ) ;
+( unsigned ) i < * ( s32 * ) ( sRenderEntryList + 4 ) ;
 i ++ , off += 4 ) {
-kind = fn_802B9ACC ( ( char * ) ( entry = * ( void * * ) ( * ( char * * ) lbl_804BFFF4 + off ) ) + 0xC ) ;
+kind = fn_802B9ACC ( ( char * ) ( entry = * ( void * * ) ( * ( char * * ) sRenderEntryList + off ) ) + 0xC ) ;
 if ( kind != 2 ) {
 if ( kind < 2 ) {
 if ( 0 <= kind ) {
@@ -1380,14 +1380,14 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     fn_802BA848(result,c,b,a);
     *(int *)(result+8)=1;
     name=((Object *)arg0)->name(&lbl_8055CEF8);
-    for(index=0; index < *(int *)((char *)&lbl_804BFFF4+4); index++) {
-        entry=(*(int ***)&lbl_804BFFF4)[index];
+    for(index=0; index < *(int *)((char *)&sRenderEntryList+4); index++) {
+        entry=(*(int ***)&sRenderEntryList)[index];
         if (stricmp((char *)entry[0],name)==0) break;
     }
-    if (index < *(int *)((char *)&lbl_804BFFF4+4)) goto found;
-    count=*(int *)((char *)&lbl_804BFFF4+4);
-    items=*(int ***)&lbl_804BFFF4;
-    *(int *)((char *)&lbl_804BFFF4+4)=count+1;
+    if (index < *(int *)((char *)&sRenderEntryList+4)) goto found;
+    count=*(int *)((char *)&sRenderEntryList+4);
+    items=*(int ***)&sRenderEntryList;
+    *(int *)((char *)&sRenderEntryList+4)=count+1;
     entry=(int *)operatorNew(0x10,&lbl_8055CECC);
     if(entry) {
         entry[0]=(int)name;
@@ -1560,7 +1560,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     name = ((Object *)arg0)->name(&lbl_8055CEF8);
     extra = ((Object *)arg0)->v6(&lbl_8055CEE4, 0x378);
     struct VolatileRenderList { RenderEntry **items; volatile int count; };
-    VolatileRenderList *list = (VolatileRenderList *)&lbl_804BFFF4;
+    VolatileRenderList *list = (VolatileRenderList *)&sRenderEntryList;
     for (index = 0; index < list->count; index++) {
         int *temp;
         temp = (int *)list->items[index];
@@ -1661,7 +1661,7 @@ extern void Abend_Log(void *, ...);
 /* Build the global object-grid pool (lbl_8055FA80, "gpobject"): size it for
    4..64 cell grids over 1024 units, allocate the slot buffer, run fn_802B9108
    for each grid size to populate it, trim unused slots, sort the object list
-   in lbl_804BFFF4, and warn if "XLEndAddObjects" took over 500 ms.
+   in sRenderEntryList, and warn if "XLEndAddObjects" took over 500 ms.
    The scheduling pragma below is load-bearing: without it the code drops to 90.6%. */
 void initObjectGridPool(void) {
     #pragma scheduling invalid_target
@@ -1699,7 +1699,7 @@ void initObjectGridPool(void) {
         fn_801286A0(((void **)table)[3], n * 4);
         ((int *)table)[2] = ((int *)table)[1];
     }
-    qsortWrapper(*(void **)lbl_804BFFF4, *((void **)lbl_804BFFF4 + 1), 4,
+    qsortWrapper(*(void **)sRenderEntryList, *((void **)sRenderEntryList + 1), 4,
                 (int (**)(int **, int **))fn_802B9B50);
     elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - start;
     if (elapsed > 0x1F4)
@@ -1717,11 +1717,11 @@ void fn_802BAF98(void* object, s8 value) {
 #pragma scheduling invalid_target
 void fn_802BAFA0(void) {
     /* Reset global counters (lbl_8055FA6C/lbl_8055FA70) and walk each entry in
-       the table at lbl_804BFFF4 ([0] = pointer to entries, [1] = count): for
+       the table at sRenderEntryList ([0] = pointer to entries, [1] = count): for
        each entry chase the linked list at (*entry)+0xC via next at +0x10 to its
        end. Finally clear the field at lbl_8055FA74+8. */
-    void **entries = *(void ** volatile *)lbl_804BFFF4;
-    int count = *(volatile int *)(lbl_804BFFF4 + 4);
+    void **entries = *(void ** volatile *)sRenderEntryList;
+    int count = *(volatile int *)(sRenderEntryList + 4);
     lbl_8055FA6C = 0;
     lbl_8055FA70 = 0;
     while (count > 0) {
@@ -1794,15 +1794,15 @@ unsigned int fn_802BB0FC(int a, int b)
   int v;
   u16 **items;
   RenderMatrix matrix;
-  for (off = 0, i = 0; i < (*((s32 *) (lbl_804BFFF4 + 4))); i++, off += 4)
+  for (off = 0, i = 0; i < (*((s32 *) (sRenderEntryList + 4))); i++, off += 4)
   {
     if (batch || node->batches)
     {
-      entry = *((RenderEntry **) ((*((char **) lbl_804BFFF4)) + off));
+      entry = *((RenderEntry **) ((*((char **) sRenderEntryList)) + off));
     }
     else
     {
-      entry = *((RenderEntry **) ((*((char **) lbl_804BFFF4)) + off));
+      entry = *((RenderEntry **) ((*((char **) sRenderEntryList)) + off));
     }
     if (entry->kind != 999)
     {
@@ -1926,8 +1926,8 @@ void fn_802BB3B8(int a, int b) {
     int j, v;
     u16 **items;
     RenderMatrix matrix; int zero = 0;
-    for (i = 0, off = 0; i < *(s32 *)(lbl_804BFFF4 + 4); i++, off += 4) {
-        entry = *(RenderEntry **)(*(char **)lbl_804BFFF4 + off);
+    for (i = 0, off = 0; i < *(s32 *)(sRenderEntryList + 4); i++, off += 4) {
+        entry = *(RenderEntry **)(*(char **)sRenderEntryList + off);
         if (entry->kind == 999) continue;
         node = entry->nodes;
         if (!node) continue;
