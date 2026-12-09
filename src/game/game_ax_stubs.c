@@ -153,5 +153,5 @@ s32* __AXFXGetLfoSinTable_801D64F4(void) {
 }
 
 u32 __AXGetStackHead_802BC30C(u32 arg) {
-    return *(u32*)&zzPlaceholder804C0098[arg * 4];
+    return *(u32*)&sMatMapLayerHandles[arg * 4];
 }
