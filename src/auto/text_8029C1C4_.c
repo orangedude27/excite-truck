@@ -54,7 +54,7 @@ extern void fn_80128668(void *);
 extern unsigned char lbl_80349780[];
 extern float kWaterPoolMinSeparation;
 extern float readFrameTime(void);
-extern void fn_8029D574(int);
+extern void WaterPool_Step(int);
 extern float s_floatEpsilon;
 extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
@@ -102,7 +102,7 @@ void fn_8029C22C(void) {
     if (!((float)__fabs((double)frameTime) <= s_floatEpsilon)) {
         poolSlot = (int *)&waterPools;
         for (index = 0; index < numWaterPools; index++) {
-            fn_8029D574(*poolSlot);
+            WaterPool_Step(*poolSlot);
             poolSlot++;
         }
     }
@@ -969,7 +969,7 @@ extern void fn_8029DF64(void *, int, int, float);
 extern void fn_8029DDB8(void *);
 #pragma push
 #pragma processor 750
-void fn_8029D574(int arg0) {
+void WaterPool_Step(int arg0) {
     extern float randFloatBetween(float, float);
     extern void fn_8029DF64(void *, int, int, float);
     float disturbance;
@@ -1299,7 +1299,7 @@ void fn_8029DDB8(void *arg0)
 #pragma pop
 
 extern float readFrameTime(void);
-extern void fn_8029D574(int);
+extern void WaterPool_Step(int);
 extern float s_floatEpsilon;
 extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
@@ -1992,7 +1992,7 @@ int fn_8029EF60(void *effect) {
     return *(unsigned char *)((char *)effect + 0x68);
 }
 extern float readFrameTime(void);
-extern void fn_8029D574(int);
+extern void WaterPool_Step(int);
 extern float s_floatEpsilon;
 extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
