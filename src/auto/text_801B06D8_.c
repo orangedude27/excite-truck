@@ -1366,7 +1366,7 @@ extern void *fn_801B83A0(void);
 extern void *fn_8013C9F4(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void initDeitySlots(void *arg0) {
+/* Initialize the deity (AI truck) slot subsystem: load the named resources, derive the mode and arena flags from `config`, allocate and construct the 0x80-byte slot pool for the configured car count, set up the cutoff tables, then obtain the subtask manager (vtable slot 0xE8) with a fallback allocation. */ extern "C" void initDeitySlots(void *config) {
     /* Initialize this subsystem: load named resources/config, derive mode flags
      * from arg0, allocate and set up the object pool, then obtain the primary
      * object (vtable slot 0xE8 initialize) with a fallback. */
@@ -1390,31 +1390,31 @@ extern "C" void initDeitySlots(void *arg0) {
     };
     register char *resourceBase = lbl_80335A58;
     u32 flags;
-    u8 modeIndex;
-    s32 itemCount;
-    s32 poolMemory;
-    void *primaryObject;
+    u8 mode;
+    s32 slotCount;
+    s32 pool;
+    void *manager;
     lbl_8055E66C = fn_80139D4C(resourceBase + 0xF8);
     lbl_8055E670 = fn_80139D4C(resourceBase + 0x10C);
     fn_80204A1C(resourceBase + 0x120, &lbl_8055E692);
-    flags = *(u32 *)((u8 *)arg0 + 4);
-    modeIndex = (flags >> 8) & 1;
-    lbl_8055E690 = modeIndex;
+    flags = *(u32 *)((u8 *)config + 4);
+    mode = (flags >> 8) & 1;
+    lbl_8055E690 = mode;
     sArenaEventEnabled = (flags >> 9) & 1;
-    itemCount = *fn_801769D8(modeIndex);
-    sDeitySlotCount = (void *)itemCount;
+    slotCount = *fn_801769D8(mode);
+    sDeitySlotCount = (void *)slotCount;
     sPcarSlotCount = 0;
-    poolMemory = operatorNewArray((itemCount << 7) + 0x10, resourceBase + 0x130);
+    pool = operatorNewArray((slotCount << 7) + 0x10, resourceBase + 0x130);
     sDeitySlotTable =
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))fn_8002F37C)(
-            poolMemory, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, itemCount);
+            pool, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, slotCount);
     __AXFXGetLfoSinTable_801769CC();
     sDeitySlotCutoff = fn_800081F0();
-    primaryObject = ((InitObject *)fn_801B83A0())->initialize();
-    sSubtaskManager = primaryObject;
-    if (primaryObject == 0) {
-        primaryObject = fn_8013C9F4(0);
-        sSubtaskManager = primaryObject;
+    manager = ((InitObject *)fn_801B83A0())->initialize();
+    sSubtaskManager = manager;
+    if (manager == 0) {
+        manager = fn_8013C9F4(0);
+        sSubtaskManager = manager;
     }
     lbl_8055E674 = 0;
 }
