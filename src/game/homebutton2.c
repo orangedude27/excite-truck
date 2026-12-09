@@ -231,7 +231,7 @@ void shutdownHomeButtonChannel2(void) {
 }
 #pragma scheduling on
 #pragma small_data on
-extern char lbl_8055D2F8;
+extern char gStatusNormal;
 #pragma small_data off
 extern void WPADControlMotor(s32, s32);
 extern void fn_800C65C4(void);
@@ -269,7 +269,7 @@ void HomeMenu_processRequest(void) {
         HomeMenu_requestPending = 0;
         if (fn_802D9BF0() == 0) {
             logFormat = menuStrings + 0x16C;
-            statusText = &lbl_8055D2F8;
+            statusText = &gStatusNormal;
             isNormalBoot = (u32)__cntlzw((u32)gHomeMenuMode);
             isNormalBoot >>= 5;
             gHandoverRequested = isNormalBoot;
