@@ -261,7 +261,9 @@ void fn_802A4CA8(void) {
 void fn_802A4D00(void) { setViewRangeEnabled(0); }
 
 #pragma scheduling invalid_target
-/* Draws the active overlay/hint UI each frame, using state flags and fade amount. */
+/* Per-frame weather pass: draws the snow quad sprites, clears fog when the weather
+ * state has fog disabled, draws whichever particle system is active (rain, else
+ * snow) and then the fading full-screen weather overlay quad. */
 void drawWeatherEffects(void) {
     u8 *weather = (u8 *)fn_801E1F44();
     s32 activeSystem;
