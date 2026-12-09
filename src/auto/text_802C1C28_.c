@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055CFA0, lbl_8055FB2C, lbl_8055FB30;
+extern int lbl_8055CFA0, lbl_8055FB2C, gTreeList;
 extern float lbl_804C1050[16];
 extern float lbl_8055FB38;
 extern float lbl_80564E50, lbl_80564E54, lbl_80564E60, lbl_80564E70, lbl_80564E78, lbl_80564E7C, lbl_80564E80, lbl_80564E84, lbl_80564E88;
@@ -67,7 +67,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
     if (index < 0) return;
     if (index >= lbl_8055FB2C) return;
     info = (int *)fn_802C110C(index);
-    data = (list = (int **)lbl_8055FB30)[index];
+    data = (list = (int **)gTreeList)[index];
     if (data == 0) return;
     if (o->v6() == 0x3eb) {
         if (((float *)data)[10] < lbl_80564E70)

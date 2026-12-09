@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055FB28, lbl_8055FB2C, lbl_8055FB30, lbl_8055FB34, lbl_8055CFA0;
+extern int lbl_8055FB28, lbl_8055FB2C, gTreeList, lbl_8055FB34, lbl_8055CFA0;
 extern int lbl_8055FB40;
 extern char lbl_804C0810[];
 extern char lbl_804C0E10[];
@@ -108,7 +108,7 @@ void fn_802C1180(void *node) {
     dst[8] = src[10];
     *(struct Pair *)(dst + 9) = *(struct Pair *)(src + 11);
     dst[11] = src[13];
-    ((int **)lbl_8055FB30)[src[0]] = (int *)src[1];
+    ((int **)gTreeList)[src[0]] = (int *)src[1];
     src[1] = 0;
 }
 #pragma scheduling invalid_target
@@ -130,7 +130,7 @@ void *fn_802C120C(void) {
      * 16 tree classes to the "???INVALID???" name and the 8 queued hits, and
      * rewind the hit ring.  Counterpart of fn_802C13A4. */
 #define treeHandleBase lbl_8055CFA0 /* arena block; handle - base = tree index */
-#define treeList       lbl_8055FB30 /* the "treehittree" heap block */
+#define treeList       gTreeList /* the "treehittree" heap block */
 #define treeCount      lbl_8055FB2C /* trees in treeList */
 #define treeClassTable lbl_804C0810 /* the TreeClass table */
 #define treeClassCount lbl_8055FB28 /* classes in it */
@@ -224,7 +224,7 @@ void fn_802C13A4(void) {
     /* Shut down the treehit subsystem (counterpart to initTreeHit): unregister
      * the listener object lbl_8055FB40 (and its second base subobject at +4)
      * from both dispatch lists, free each TreeClass's drop-model array (+0x34)
-     * across lbl_804C0810, free the tree list lbl_8055FB30, and clear the counts. */
+     * across lbl_804C0810, free the tree list gTreeList, and clear the counts. */
     char *classEntry;
     int listenerCheck;
     char *listenerSubobject;
@@ -251,8 +251,8 @@ check:
     if (classIndex < lbl_8055FB28)
         goto loop;
 
-    freeNewArrayBlock(lbl_8055FB30);
-    lbl_8055FB30 = 0;
+    freeNewArrayBlock(gTreeList);
+    gTreeList = 0;
     lbl_8055FB2C = 0;
     lbl_8055FB28 = 0;
 }
@@ -298,7 +298,7 @@ extern "C" int fn_802C143C(void *modelObject) {
 int fn_802C1500(int tree, int classIndex) {
 #pragma scheduling invalid_target
 #define treeClassTable lbl_804C0810 /* the TreeClass table */
-#define treeList       lbl_8055FB30 /* the "treehittree" heap block */
+#define treeList       gTreeList /* the "treehittree" heap block */
 #define treeCount      lbl_8055FB2C /* trees in treeList */
 #define treeHandleBase lbl_8055CFA0 /* arena block; handle - base = tree index */
     /* Append a tree to the treehit list, add its index to the given class's
@@ -539,11 +539,11 @@ void updateTreeHits(void) {
         goto check;
     loop:
         {
-            int *object = (int *)*(int *)((char *)(int *)lbl_8055FB30 + byteOffset);
+            int *object = (int *)*(int *)((char *)(int *)gTreeList + byteOffset);
             if (*(f32 *)((char *)object + 0x28) < threshold) {
                 *(f32 *)((char *)object + 0x28) -= delta;
                 ((void (*)(int *, int))fn_802BDFF4)(
-                    (int *)*(int *)((char *)(int *)lbl_8055FB30 + byteOffset), 1);
+                    (int *)*(int *)((char *)(int *)gTreeList + byteOffset), 1);
             }
         }
         byteOffset += 4;
@@ -562,7 +562,7 @@ void fn_802C1A08(void) {}
  * lbl_804C0810  the tree classes (fn_802C143C adds one per level object,
  *               fn_802C1550 fills them in from the object's parameters,
  *               count lbl_8055FB28, looked up by tree index in fn_802C110C)
- * lbl_8055FB30  the tree list (heap block "treehittree", lbl_8034AEF8),
+ * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),
  *               count lbl_8055FB2C; fn_802C1500 appends a tree to it
  * lbl_8055CFA0  base of the tree handles fn_801500 hands out: handle - base is
  *               the index in the tree list, which is what the level objects
@@ -665,7 +665,7 @@ extern void fn_801796EC(int, void *, int);
     if (treeIndex >= lbl_8055FB2C)
         goto done;
     classEntry = (int *)fn_802C110C(treeIndex); /* the tree's class */
-    base = (char *)lbl_8055FB30;                /* the tree list */
+    base = (char *)gTreeList;                /* the tree list */
     tree = (struct TreeObject *)*(void **)(base + treeIndex * 4);
     if (tree->pos[1] > lbl_80564E70) { /* still above the ground, so: cut it */
         struct PlayerObject *hitter = (struct PlayerObject *)getRegisteredObject(player);
