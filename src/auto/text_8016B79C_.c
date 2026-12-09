@@ -602,40 +602,40 @@ extern "C" void *createRingChallengeMaster(void *setup) {
 
 #pragma cplusplus reset
 
-void *destroyObjectWithChildren(void *arg0, s32 arg1) {
-    void *child;
-    void *child2;
+void *destroyObjectWithChildren(void *object, s32 freeSelf) {
+    void *firstChild;
+    void *secondChild;
 
     /* Destroy this object and its two owned children when initialized, optionally freeing itself. */
-    if (arg0 != 0) {
-        if (*((u8 *)arg0 + 8) != 0) {
-            child = *(void **)arg0;
-            *((u8 *)arg0 + 8) = 0;
-            if (child != 0) {
-                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)child + 0xC), fn_8016C29C);
-                if (child != 0) {
-                    *(s32 *)child = 0;
-                    *((s32 *)child + 1) = 0;
-                    *((s32 *)child + 2) = 0;
+    if (object != 0) {
+        if (*((u8 *)object + 8) != 0) {
+            firstChild = *(void **)object;
+            *((u8 *)object + 8) = 0;
+            if (firstChild != 0) {
+                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)firstChild + 0xC), fn_8016C29C);
+                if (firstChild != 0) {
+                    *(s32 *)firstChild = 0;
+                    *((s32 *)firstChild + 1) = 0;
+                    *((s32 *)firstChild + 2) = 0;
                 }
-                fn_80128668(child);
+                fn_80128668(firstChild);
             }
-            child2 = *((void **)arg0 + 1);
-            *(void **)arg0 = 0;
-            if (child2 != 0) {
-                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)child2 + 0xC), fn_8016C25C);
-                if (child2 != 0) {
-                    *(s32 *)child2 = 0;
-                    *((s32 *)child2 + 1) = 0;
-                    *((s32 *)child2 + 2) = 0;
+            secondChild = *((void **)object + 1);
+            *(void **)object = 0;
+            if (secondChild != 0) {
+                ((s32 (*)(s32, void *))freeArrayWithCallback)(*(s32 *)((u8 *)secondChild + 0xC), fn_8016C25C);
+                if (secondChild != 0) {
+                    *(s32 *)secondChild = 0;
+                    *((s32 *)secondChild + 1) = 0;
+                    *((s32 *)secondChild + 2) = 0;
                 }
-                fn_80128668(child2);
+                fn_80128668(secondChild);
             }
-            *((void **)arg0 + 1) = 0;
+            *((void **)object + 1) = 0;
         }
-        if (arg1 > 0) fn_80128668(arg0);
+        if (freeSelf > 0) fn_80128668(object);
     }
-    return arg0;
+    return object;
 }
 
 /* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
