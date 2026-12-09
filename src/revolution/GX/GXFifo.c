@@ -362,9 +362,12 @@ static void __GXSaveFifoPIStat()
     CPUFifo.wrap = (reg & 0x20000000) ? GX_TRUE : GX_FALSE;
 }
 
+/* Snapshot the CPU and GP FIFO pointers/counts into CPUFifo and GPFifo with
+ * interrupts disabled, taking the read pointer, wrap flag and pending byte count
+ * either from the other FIFO (when the two are linked) or from the CPU FIFO. */
 static void __GXSaveFifo()
 {
-    BOOL en = OSDisableInterrupts();
+    BOOL enabled = OSDisableInterrupts();
 
     if (CPUFifoReady)
     {
@@ -392,7 +395,7 @@ static void __GXSaveFifo()
         }
     }
 
-    OSRestoreInterrupts(en);
+    OSRestoreInterrupts(enabled);
 }
 
 GXBool __GXIsGPFifoReady()
