@@ -1322,7 +1322,7 @@ long fn_8027C4B4(long arg0, long arg1) {
 }
 /* Acquire the shared EventPathOracle (contest/event path table), creating and
  * initializing it on first use and tracking active users with a refcount. */
-void fn_8027C59C(long context) {
+void acquireEventPathOracle(long context) {
     long oracle;
 
     if (lbl_8055F654 == 0) {
@@ -1702,7 +1702,7 @@ __declspec(section ".rodata") extern long lbl_80347B4C;
     }
     savedIdentSlot = getCurrentIdentSlot();
     if (savedIdentSlot != playerGroup) selectIdentSlot(playerGroup);
-    fn_8027C59C(entryIndex);
+    acquireEventPathOracle(entryIndex);
     fn_8027B2F8(slot, &lbl_80347B4C, 1);
     if (savedIdentSlot != playerGroup) selectIdentSlot(savedIdentSlot);
     fn_8027C610();
@@ -1729,7 +1729,7 @@ void loadChallengeEventEntry(long arg0, long arg1, long arg2, long arg3) {
     }
     temp_r3_2 = getCurrentIdentSlot();
     if (temp_r3_2 != arg1) selectIdentSlot(arg1);
-    fn_8027C59C(arg2);
+    acquireEventPathOracle(arg2);
     fn_8027B2F8(arg0, &sEpChalVal, 1);
     if (temp_r3_2 != arg1) selectIdentSlot(temp_r3_2);
     fn_8027C610();
