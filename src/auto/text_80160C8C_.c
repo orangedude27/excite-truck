@@ -821,7 +821,7 @@ extern "C" void fn_802CAC54(int);
 extern "C" void releaseArtSet(int);
 #pragma scheduling invalid_target
 /* Loads global resource handles from named configuration entries, then calls setup() on each item in the global item list. */
-extern "C" void setupUiResources(void) {
+/* Creates the two UI screens, registers the UI textures and art set, then calls setup() on every registered item. */ extern "C" void setupUiResources(void) {
     class Item {
     public:
         virtual void v0();
@@ -831,8 +831,8 @@ extern "C" void setupUiResources(void) {
     };
     s32 itemOffset;
     s32 itemIndex;
-    s32 *itemCountPtr;
-    void *itemPtr;
+    s32 *itemCount;
+    void *item;
 
     sUiManager = createSaveObject(sUiNamePool + 0x11C);
     sValueScreen = (int)createSaveObject(sUiNamePool + 0x12C);
@@ -843,12 +843,12 @@ extern "C" void setupUiResources(void) {
     sTextureTutTimer = (int)RegisterTextureByName(sUiNamePool + 0x178, 0);
     sUiArtSet = (int)ArtSetGet(sUiNamePool + 0x188);
 
-    itemCountPtr = (s32 *)(sItemRegistry + 4);
+    itemCount = (s32 *)(sItemRegistry + 4);
     itemIndex = 0;
     itemOffset = 0;
-    while (itemIndex < *itemCountPtr) {
-        itemPtr = *(void **)(*(s32 *)sItemRegistry + itemOffset);
-        ((Item *)itemPtr)->setup();
+    while (itemIndex < *itemCount) {
+        item = *(void **)(*(s32 *)sItemRegistry + itemOffset);
+        ((Item *)item)->setup();
         itemOffset += 4;
         itemIndex++;
     }
