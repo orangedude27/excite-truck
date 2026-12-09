@@ -476,18 +476,14 @@ extern "C" void initLensFlareSystem(void) {
 #pragma cplusplus reset
 void fn_802921F4(void) {
     /* If the lens-flare system is active, release its global effects and every effect held in the flare table. */
-    #define sFlareActive   gLensFlareActive
-    #define gFlareTable    lbl_804B3EC0
     #define ReleaseGlobal  fn_80291AC8
     #define ReleaseTable   fn_802919AC
-    if (sFlareActive != 0) {
+    if (gLensFlareActive != 0) {
         ReleaseGlobal();
-        ReleaseTable((int *)&gFlareTable);
+        ReleaseTable((int *)&lbl_804B3EC0);
     }
     #undef ReleaseTable
     #undef ReleaseGlobal
-    #undef gFlareTable
-    #undef sFlareActive
 }
 
 #pragma processor 750
