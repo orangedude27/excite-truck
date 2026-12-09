@@ -4027,8 +4027,14 @@ extern "C" void fn_800DC204(void* pane, void* flag) {
 #pragma push
 #pragma opt_propagation off
 extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(void* pane, u32 anim) {
-    extern const char lbl_8031F1FC[];
-    extern const char lbl_8031F1D8[];
+    // nw4hbm::lyt::Pane::UnbindAnimationSelf(AnimTransform*): detach animations
+    // from this pane. First unbind the pane's own animation (virtual slot 3 of
+    // the transform object), then walk the AnimationLink list at +0x1c: with
+    // anim == 0 every link is removed, otherwise only links whose transform
+    // (+0x8) equals anim. Each removed link is erased from the list and its
+    // transform and callback index (+0xc) cleared.
+    extern const char sLinkListFile[];
+    extern const char sNullPtrMsg[];
     extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void*, void**);
     struct AnimList { u32 count; void* first; void* last; };
     struct PaneView {
@@ -4036,33 +4042,33 @@ extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTran
         AnimList animList;
         void* animation;
     };
-    PaneView* p = (PaneView*)pane;
-    void* current;
-    void* animation = p->animation;
+    PaneView* paneView = (PaneView*)pane;
+    void* link;
+    void* animation = paneView->animation;
     if (animation != 0) {
-        struct V { virtual void a(); virtual void b(); virtual void c(); virtual void d(); };
-        ((V*)animation)->d();
+        struct AnimTransformVtable { virtual void v0(); virtual void v1(); virtual void v2(); virtual void unbindSelf(); };
+        ((AnimTransformVtable*)animation)->unbindSelf();
     }
     struct { void* node; } cursor;
     struct { void* end; } sentinel;
-    cursor.node = p->animList.first;
+    cursor.node = paneView->animList.first;
     void*& node = cursor.node;
-    sentinel.end = &p->animList.first;
+    sentinel.end = &paneView->animList.first;
     void*& end = sentinel.end;
     while (node != end) {
-        current = cursor.node;
+        link = cursor.node;
         node = *(void**)node;
         if (anim != 0) {
-            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23d, lbl_8031F1D8);
-            if (*(u32*)((char*)current + 8) != anim) continue;
+            if (link == 0) Panic__Q26nw4hbm2dbFPCciPCce(sLinkListFile, 0x23d, sNullPtrMsg);
+            if (*(u32*)((char*)link + 8) != anim) continue;
         }
         {
-          void* slot = current;
-          Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(&p->animList, &slot);
+          void* slot = link;
+          Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(&paneView->animList, &slot);
         }
-        if (!current) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23d, lbl_8031F1D8);
-        *(u32*)((char*)current + 8) = 0;
-        *(u16*)((char*)current + 0xc) = 0;
+        if (!link) Panic__Q26nw4hbm2dbFPCciPCce(sLinkListFile, 0x23d, sNullPtrMsg);
+        *(u32*)((char*)link + 8) = 0;
+        *(u16*)((char*)link + 0xc) = 0;
     }
 }
 #pragma pop
