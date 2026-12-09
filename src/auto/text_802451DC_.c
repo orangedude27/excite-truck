@@ -102,7 +102,7 @@ extern int KERNEL_WaitMilliseconds(int);
 extern int KERNEL_GetTimeMs(void);
 extern double sin(double);
 extern void gxDrawPictureAt(int, int, float, float, float);
-extern void fn_802337A0(int, int, int, void *, void *, float, float, float, float, float, ...);
+extern void drawFormattedTextLine(int, int, int, void *, void *, float, float, float, float, float, ...);
 extern float s_floatEpsilon[];
 extern char lbl_8055BE60, lbl_8055BE64;
 extern void DrawList_beginFrame(void);
@@ -300,11 +300,11 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
     {
       char *accept = &lbl_8055BE50;
       gxDrawPictureAt(a[2], 0, 4.0f + (fx + (0.5f * getTextWidth(a[4], accept, 1.0f))), 3.0f + fy, 0.0f);
-      fn_802337A0(a[4], -1, 9, &lbl_8055BE58, accept, fx, fy, 0.0f, 0.5f, 1.0f);
+      drawFormattedTextLine(a[4], -1, 9, &lbl_8055BE58, accept, fx, fy, 0.0f, 0.5f, 1.0f);
     }
     else
     {
-      fn_802337A0(a[4], -1, 12, lbl_80343080, &lbl_8055BE5C, fx, fy, 0.0f, 0.5f, 1.0f);
+      drawFormattedTextLine(a[4], -1, 12, lbl_80343080, &lbl_8055BE5C, fx, fy, 0.0f, 0.5f, 1.0f);
     }
     DrawList_drawLetterboxBars(1);
     DrawList_shutdown();

@@ -197,7 +197,7 @@ extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern void drawTextLine(const char *, int, int, int, float, float, float, float, float);
 extern void gxDrawPictureAt(int, int, float, float, float);
-extern void fn_802337A0(int, int, int, const char *, ...);
+extern void drawFormattedTextLine(int, int, int, const char *, ...);
 extern char lbl_80342F98[];
 extern char lbl_8055BE28, lbl_8055BE2C, lbl_8055BE34, lbl_8055BE3C, lbl_8055BE44;
 extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_80563810, lbl_80563814, lbl_80563818, lbl_8056381C, lbl_80563820, lbl_80563824;
@@ -311,7 +311,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
         icon = unl_icon_locked;
         if (entry[2] <= rating || *((u8 *)entry + 0xc)) icon = unl_icon_open;
         gxDrawPictureAt(unl_icon_img(win), icon, xicon, y3, unl_angle);
-        fn_802337A0(unl_font(win), unl_color_auto, unl_style_rating, &unl_fmt_rating, xrating, y2, unl_angle, desc_scale, unl_unit, entry[2]);
+        drawFormattedTextLine(unl_font(win), unl_color_auto, unl_style_rating, &unl_fmt_rating, xrating, y2, unl_angle, desc_scale, unl_unit, entry[2]);
         drawTextLine(desc, unl_font(win), unl_color_auto, unl_style_row, mid, y2, desc_scale, unl_angle, unl_unit);
         }
     }

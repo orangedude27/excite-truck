@@ -1382,7 +1382,7 @@ void fn_802336AC(s32 arg0, s32 arg1, s32 arg2, const char *fmt, f32 farg0, f32 f
     fn_80233600((u8 *)buffer, arg0, arg1, arg2, farg0, farg1, farg2);
 }
 
-void fn_802337A0(f32 a, s32 b, f32 c, s32 d, f32 e, f32 f, s32 g, f32 h, const char *fmt, ...) {
+void drawFormattedTextLine(f32 a, s32 b, f32 c, s32 d, f32 e, f32 f, s32 g, f32 h, const char *fmt, ...) {
     /* Formats a string with vsprintf and draws it via drawTextLine with the given font, color, flags, position, scale, spacing, and extra scale. */
     #pragma scheduling invalid_target
     char buffer[0x80];

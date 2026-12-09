@@ -109,7 +109,7 @@ extern char lbl_802FC518[];
 extern s32 lbl_80558AA4;
 extern f32 lbl_80560280;
 extern f32 lbl_80560264;
-extern void fn_802337A0(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
+extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 extern UnkF22C *lbl_8055D4B0;
 extern void fn_802C6CF8(s32);
 /* Handle of the UI arrow model ("hlparrow.mod") fn_8000F188 loads at startup and
@@ -666,7 +666,7 @@ void drawValueBanner(s32 value, s32 arg1) {
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
     extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
-    extern void fn_802337A0(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
+    extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
     extern f32 lbl_80560300;
     extern f32 lbl_80560304;
     extern f32 lbl_805602B0;
@@ -693,10 +693,10 @@ void drawValueBanner(s32 value, s32 arg1) {
         ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 0, iconX, iconY, lbl_80560280, lbl_80560280);
         ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 1, iconX + iconWidth, iconY, lbl_80560280, lbl_80560280);
     }
-    fn_802337A0(lbl_805602B0 + baseX, lbl_8055D4C4, baseY - lbl_805602B0,
+    drawFormattedTextLine(lbl_805602B0 + baseX, lbl_8055D4C4, baseY - lbl_805602B0,
                 0xFF000000, lbl_80560280, textScale, 0xC, lbl_80560264,
                 (const char *)&lbl_80558AA4, value);
-    fn_802337A0(baseX, lbl_8055D4C4, baseY, -1,
+    drawFormattedTextLine(baseX, lbl_8055D4C4, baseY, -1,
                 lbl_80560280, textScale, 0xC, lbl_80560264,
                 (const char *)&lbl_80558AA4, value);
 }
@@ -774,11 +774,11 @@ extern f32 lbl_805602B0, lbl_805602E8;
         /* Black copy one pixel down and right of the white text; both are drawn
          * centred on their pen point (TEXT_ALIGN_CENTER). */
         f32 textY = TEXT_SHADOW_OFFSET + baseY;
-        fn_802337A0(ONE_PIXEL + centerX, INTERLUDE_FONT,
+        drawFormattedTextLine(ONE_PIXEL + centerX, INTERLUDE_FONT,
                     textY - ONE_PIXEL, COLOR_TEXT_SHADOW,
                     DEFAULT_SCALE, textScale, TEXT_ALIGN_CENTER, ONE_PIXEL,
                     (const char *)&lbl_80558AA4, text);
-        fn_802337A0(centerX, INTERLUDE_FONT, textY, COLOR_TEXT,
+        drawFormattedTextLine(centerX, INTERLUDE_FONT, textY, COLOR_TEXT,
                     DEFAULT_SCALE, textScale, TEXT_ALIGN_CENTER, ONE_PIXEL,
                     (const char *)&lbl_80558AA4, text);
     }
@@ -841,7 +841,7 @@ void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Format a printf-style dash-helper message into a 512-byte buffer and draw it with the
-   dash font via fn_802337A0 (spacing 0, alpha 1, "%s" passthrough) in the given color/font
+   dash font via drawFormattedTextLine (spacing 0, alpha 1, "%s" passthrough) in the given color/font
    at the scaled position; panics with "dashhelper: oversized text elem" if the buffer
    overflows, and does nothing until dashFont is loaded. */
 void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f32 scale, ...) {
@@ -853,7 +853,7 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
         vsprintf(buffer, fmt, args);
         if (strlen(buffer) >= 0x200)
             Abend_Panic((void *)lbl_802FC518, strlen(buffer), fmt);
-        fn_802337A0(x, dashFont, scale, color,
+        drawFormattedTextLine(x, dashFont, scale, color,
                     lbl_80560280, y, fontId, lbl_80560264,
                     (const char *)&lbl_80558AA4, buffer);
     }
@@ -979,7 +979,7 @@ extern s32 dashFont;
   extern UnkF22C *lbl_8055D4B0;
   extern char lbl_802FC518[];
   extern s32 lbl_80558AA4;
-  extern void fn_802337A0(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
+  extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 typedef void (*RegisterTextEntry)(s32 name, s32 id);
 void registerImpairedText(s32 name) {
     /* Register a text entry under the fixed id 0xD (13). */
