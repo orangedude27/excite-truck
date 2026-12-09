@@ -84,7 +84,7 @@ public:
 
 extern "C" {
 extern void **staticObjectListHead;
-extern s32 lbl_8055EC78;
+extern s32 nextStaticObjectId;
 extern u8 lbl_8055EC3C;
 extern void *staticGobList;
 extern void *staticGobListDrawLast;
@@ -1922,7 +1922,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
     if (allocated != 0)
         *(s32 *)allocated = zero;
     staticObjectListHead = (void **)allocated;
-    lbl_8055EC78 = 0x2710;
+    nextStaticObjectId = 0x2710;
     activeAnimCount = zero;
     animPropertyManager = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
     soundPropertyManager = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
@@ -2425,7 +2425,7 @@ extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
 }
 extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
     /* Allocates a StaticObject node, constructs it, pushes it onto the global list, and returns its payload pointer. */
-    s32 id = lbl_8055EC78++;
+    s32 id = nextStaticObjectId++;
     void **list;
     void *context;
     context = fn_8013184C();
@@ -2438,7 +2438,7 @@ extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 extern void **staticObjectListHead;
-extern s32 lbl_8055EC78;
+extern s32 nextStaticObjectId;
 extern u8 lbl_8055EC3C;
 extern void *staticGobList;
 extern u8 lbl_8033B5B8[];
@@ -2834,8 +2834,8 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
         if ((u32)t <= 0x10 && (((1u << t) & 0x12319u) != 0)) need = 1;
     }
     if (need == 0) goto needZero;
-    cnt = lbl_8055EC78;
-    lbl_8055EC78 = cnt + 1;
+    cnt = nextStaticObjectId;
+    nextStaticObjectId = cnt + 1;
     r29 = 0;
     {
         s32 vv = *(s32 *)(self + 0x15c) - 6;
