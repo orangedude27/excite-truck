@@ -350,48 +350,39 @@ void fn_802588C8(void *arg0, const char *arg1, int flags, int arg3, float x, flo
   int index = 0;
   int offset = 0;
   int result;
-  int new_var;
   float c;
   float s;
   goto check;
   loop:
   result = stricmp((const char *) ((*((unsigned int *) (((char *) arg0) + 4))) + offset), arg1);
-
   switch (((unsigned int) __cntlzw(result)) >> 5)
   {
     case 0:
       offset += 0x48;
       index++;
       goto check;
-
     default:
       goto found;
-
   }
-
   check:
   if (index < (*((int *) (((char *) arg0) + 8))))
   {
     goto loop;
   }
-
   index = -1;
   found:
   if (index < 0)
   {
     return;
   }
-
   index = (*((int *) (((char *) arg0) + 4))) + (index * 0x48);
-  new_var = flags & 0x10;
   c = scale * getPictureWidth(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
   s = scale * getPictureHeight(*((int *) (index + 0x40)), *((int *) (index + 0x44)));
   if (flags & 2)
   {
     x -= c;
   }
-  else
-    if (flags & 4)
+  else if (flags & 4)
   {
     x -= lbl_80563ACC * c;
   }
@@ -399,15 +390,11 @@ void fn_802588C8(void *arg0, const char *arg1, int flags, int arg3, float x, flo
   {
     y += s;
   }
-  else
+  else if (flags & 0x10)
   {
- do { } while (0);
-    if (new_var)
-    {
-      y += lbl_80563ACC * s;
-    }
+    y += lbl_80563ACC * s;
   }
-  ((void (*)(int, int, int, float, float, float, float, float)) drawPictureScaled)(*((int *) (index + 0x40)), *((int *) (index + 0x44)), arg3, x, y, lbl_80563AD0, c, s);
+  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), arg3);
 }
 /* Look up a named entry in a 0x48-byte stride table and return its value via getPictureWidth, or 0.0f if not found. */
 float fn_80258A00(void *table, int name) {
