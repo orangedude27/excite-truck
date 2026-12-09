@@ -1048,30 +1048,21 @@ extern "C" void UiGroup_SetCurrentWidget(void *menuGroup, void **widget) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" int findWidgetAt(void *menuGroup, int x, int y) {
-    struct Dummy {
-        virtual int f0(); virtual int f1(); virtual int f2(); virtual int f3();
-        virtual int f4(); virtual int f5(); virtual int f6(); virtual int f7();
-        virtual int f8(); virtual int f9(); virtual int f10(); virtual int f11();
-        virtual int f12(); virtual int f13(); virtual int f14(); virtual int f15();
-        virtual int f16(); virtual int f17(); virtual int f18(); virtual int f19();
-        virtual int f20(); virtual int f21(); virtual int f22(); virtual int f23();
-        virtual int f24(); virtual int f25(); virtual int f26(int, int);
-    };
-    /* Scan menu widgets from back to front and return the index of the last eligible widget whose hit-test (slot 0x70) accepts (x, y), or -1. */
+    /* Scan menu widgets from back to front and return the index of the last eligible widget whose hit-test (UiWidget::HitTest, vtable slot 0x70) accepts (x, y), or -1. */
     char *entry;
     int index = *(int *)((char *)menuGroup + 0x430) - 1;
     entry = (char *)menuGroup + index * 4;
     while (index >= 0) {
-        void *widget = *(void **)(entry + 0x30);
-        if (*(unsigned char *)((char *)widget + 0x1B) != 0) {
+        struct UiWidget *widget = *(struct UiWidget **)(entry + 0x30);
+        if (widget->enabled != 0) {
             int isEligible = 0;
-            if (*(unsigned char *)((char *)widget + 0x1A) != 0) goto eligible_yes;
-            if (*(float *)((char *)widget + 0x20) >= 0.0f) goto eligible_yes;
+            if (widget->shown != 0) goto eligible_yes;
+            if (widget->offTimer >= 0.0f) goto eligible_yes;
             goto eligible_check;
         eligible_yes:
             isEligible = 1;
         eligible_check:
-            if (isEligible != 0 && ((Dummy *)widget)->f26(x, y) != 0)
+            if (isEligible != 0 && widget->HitTest(x, y) != 0)
                 return index;
         }
         entry -= 4;
