@@ -264,7 +264,7 @@ float fn_801DAC5C(void *arg0)
 extern void findNamedTableEntry(int, void *);
 extern void seekPathCursor(int, float);
 extern void Abend_Log(char *, int, void *);
-extern char lbl_803392F0[];
+extern char sPathmanAlreadyActiveMsg[];
 #pragma scheduling invalid_target
 #pragma push
 #pragma processor 750
@@ -285,7 +285,7 @@ void pathmanActivateClient(void *arg0, float arg1) {
     while (count < ctx->count) {
         entry = *(void **)((char *)ctx->items + offset);
         if (*((unsigned char *)entry + 0x18) != 0)
-            ((void (*)(char *, ...))Abend_Log)((char *)lbl_803392F0, count, ctx->info);
+            ((void (*)(char *, ...))Abend_Log)((char *)sPathmanAlreadyActiveMsg, count, ctx->info);
         *((unsigned char *)entry + 0x18) = 1;
         *((float *)((char *)entry + 0x1C)) = arg1;
         findNamedTableEntry(*(int *)((char *)entry + 0x28), ctx->info);
