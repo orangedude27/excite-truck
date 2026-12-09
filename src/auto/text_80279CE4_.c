@@ -326,7 +326,7 @@ extern int strcmp(const char *, const char *);
 extern const char lbl_80347A34[];
 extern void fn_8027A888(float *);
 #pragma scheduling invalid_target
-char *fn_8027A798(char *arg0) {
+char *getCarSetupTweakMatrix(char *arg0) {
     char *entry;
     char *input;
     int i;

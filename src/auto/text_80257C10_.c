@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void runDescriptorUiFlow();
-extern int fn_8027A798(void);
+extern int getCarSetupTweakMatrix(void);
 extern int lbl_802FA5F8[5];
 extern int lbl_80498E50[5];
 extern char lbl_80344D5C[];
@@ -29,7 +29,7 @@ __declspec(section ".sdata") extern char lbl_8055C228[];
 __declspec(section ".sdata") extern char lbl_8055C230[];
 void fn_80257C10(int arg0) {
     int work[0x85];
-    int base = fn_8027A798();
+    int base = getCarSetupTweakMatrix();
     register int lC210a = (int)&lbl_8055C210;
     register int l5C = (int)&lbl_80344D5C;
     register int lC208a = (int)&lbl_8055C208;

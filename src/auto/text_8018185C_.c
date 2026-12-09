@@ -583,7 +583,7 @@ extern void boundedSprintf(char *, long, char *, ...);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void fn_80279F58(void *, void *);
-extern void *fn_8027A798(void *);
+extern void *getCarSetupTweakMatrix(void *);
 extern void fn_8027A8B4(void *, void *);
 extern void fn_8017B0F8(void *, void *, float, float);
 extern void fn_801795D8(void *, int);
@@ -699,7 +699,7 @@ void fn_80182074(void *arg0, void *arg1) {
     obj = fn_80016544(*(int *)(a + 0x25C));
     *(unsigned char *)(a + 0x25C0) = (*(unsigned int *)((unsigned char *)obj + 0xA0) >> 2) & 1;
     fn_80279F58((void *)&state, cfg);
-    fn_8027A8B4((void *)&state, fn_8027A798(a + 0x234));
+    fn_8027A8B4((void *)&state, getCarSetupTweakMatrix(a + 0x234));
     state.m0 = state.m0 * *(float *)(a + 0x2EC);
     state.g0 = state.g0 * (lbl_80561CDC * (*(float *)(a + 0x2F4) + *(float *)(a + 0x2F8)));
     state.g1 = state.g1 * *(float *)(a + 0x2FC);
