@@ -13464,6 +13464,11 @@ extern "C" s32 nandCloseFile(s32 fileId) {
     }
     return slotIndex == SLOT_COUNT ? -22 : 0;
 }
+#undef NandSlots
+#undef NandSemaphore
+#undef SLOT_STRIDE
+#undef SLOT_COUNT
+#undef SLOT_HANDLE
 
 extern "C" u8 lbl_80405D58[];
 extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
