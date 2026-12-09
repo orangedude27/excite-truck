@@ -17,7 +17,7 @@ extern void *lbl_8055D1C0;
 extern u16 gKeyHistory;
 void pollInput(void);
 extern s32 lbl_8055FF5C;
-extern u16 lbl_8055FF5A;
+extern u16 lastInputWord;
 extern u16 lbl_804FC418[];
 extern s32 HomeMenu_isActive(void);
 extern s32 KERNEL_GetTimeMs(void);
@@ -67,7 +67,7 @@ s32 readLatestKey(void) {
     pollInput();
     input = gKeyHistory;
     code = (u32)input & 0xFFFF0FFF;
-    lbl_8055FF5A = input;
+    lastInputWord = input;
     if (code != 0) {
         history = &gKeyHistory;
         next1 = history[1];
@@ -182,7 +182,7 @@ s32 fn_802E47F8(void) {
 }
 #pragma pop
 /* Return the high nibble (bits 12-15) of the cached current-input word. */
-s32 fn_802E4A10(void) { return (lbl_8055FF5A >> 12) & 0xF; }
+s32 fn_802E4A10(void) { return (lastInputWord >> 12) & 0xF; }
 
 extern u8 gKeyboardStateTable[];
 u8 isKeyPressed(s32 keyCode) {
