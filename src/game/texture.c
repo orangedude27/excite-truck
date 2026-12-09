@@ -62,37 +62,37 @@ typedef struct SimpleHeap {
     /* +0x08 */ SimpleHeapBlock *freeList;       /* free blocks */
     /* +0x0C */ SimpleHeapBlock *allocList;      /* blocks handed out */
 } SimpleHeap;
-/* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ void initTextureState(void) {
-    char *messages = textureStrings;
-    int recordOffset;
+/* Initialize the texture subsystem: allocate and clear the 512-entry texture-slot table, register the built-in null and lightmap textures, then bind the lightmap's GX texture object. */ /* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ void initTextureState(void) {
+    char *strings = textureStrings;
+    int slotOffset;
     int slotIndex;
-    int textureId;
-    register int lightmapEntry;
+    int textureSlot;
+    register int lightmapRecord;
 
     gTextureSlotTable = operatorNewArray(0x9800, &texListHeapName);
     fn_802CB424();
     slotIndex = 0;
-    recordOffset = 0;
+    slotOffset = 0;
     do {
-        memset((void *)(gTextureSlotTable + recordOffset), 0, 0x4C);
+        memset((void *)(gTextureSlotTable + slotOffset), 0, 0x4C);
         slotIndex++;
-        recordOffset += 0x4C;
+        slotOffset += 0x4C;
     } while (slotIndex < 0x200);
     gActiveTextureSlot = -2;
-    textureId = ((int (*)(int, int))RegisterTextureByName)(nullTextureName, 0);
-    gDefaultTextureSlot = textureId;
-    if (textureId == -1)
-        Abend_Panic(messages + 0x40, nullTextureName);
-    textureId = ((int (*)(int, int))RegisterTextureByName)((int)(messages + 0x60), 0);
-    lightmapTextureSlot = textureId;
-    if (textureId != -1) {
-        Abend_Log(messages + 0x6C);
-        lightmapEntry = gTextureSlotTable;
-        lightmapEntry += lightmapTextureSlot * 0x4C;
-        fn_802D92B8(*(int *)(lightmapEntry + 0x28));
+    textureSlot = ((int (*)(int, int))RegisterTextureByName)(nullTextureName, 0);
+    gDefaultTextureSlot = textureSlot;
+    if (textureSlot == -1)
+        Abend_Panic(strings + 0x40, nullTextureName);
+    textureSlot = ((int (*)(int, int))RegisterTextureByName)((int)(strings + 0x60), 0);
+    lightmapTextureSlot = textureSlot;
+    if (textureSlot != -1) {
+        Abend_Log(strings + 0x6C);
+        lightmapRecord = gTextureSlotTable;
+        lightmapRecord += lightmapTextureSlot * 0x4C;
+        fn_802D92B8(*(int *)(lightmapRecord + 0x28));
         return;
     }
-    Abend_Log(messages + 0x88);
+    Abend_Log(strings + 0x88);
 }
 
 /* Shut down the texture system: release the built-in texture handles, report any of the 512 texture slots still in use, and free the slot table. */ void fn_802CA1E0(void) {
