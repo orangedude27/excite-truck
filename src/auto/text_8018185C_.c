@@ -1082,7 +1082,7 @@ void fn_8018381C(void *arg0) {
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
 extern void updateVehicleScale(void *, float), fn_80189C64(void *), fn_8018B0D0(void *, int);
 extern int fn_801BF1B8(int, int), fn_801CF064(void);
-extern void resetSceneLights(void *), fn_801B8100(void *, int, int), fn_8013605C(void *);
+extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), fn_8013605C(void *);
 extern void *fn_801B2ED0(int);
 extern void *memset(void *, int, unsigned long);
 void fn_801838C8(void *arg0)
@@ -1339,7 +1339,7 @@ void fn_801838C8(void *arg0)
   obj = fn_801B2ED0(*((int *) (p + 0x1ec)));
   v = (*((void *(**)(void *)) ((*((char **) obj)) + 0x18)))(obj);
   *((int *) (((char *) v) + 0xc)) = 0;
-  fn_801B8100(p + 0x274, *((int *) (p + 0x1ec)), *((int *) (p + 0x1f0)));
+  dispatchStartPlacement(p + 0x274, *((int *) (p + 0x1ec)), *((int *) (p + 0x1f0)));
   (*((void (**)(void *, void *)) ((*((char **) p)) + 0x54)))(p, p + 0x274);
   fn_8013605C(v);
   if (fn_801CF064() == 0)
