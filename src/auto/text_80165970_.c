@@ -370,7 +370,7 @@ void *claimFreeRoleEntry(int id) {
 #pragma scheduling on
 #pragma dont_inline reset
 #pragma pop
-void fn_80166098(void) {
+void GetPlayerRacerObject(void) {
 #define GetPlayerVehicleIndex fn_80179630
 #define GetRacerObject        getDeitySlot
     /* Fetch the reference racer object used for relative progress: resolve
@@ -399,7 +399,7 @@ float fn_801660C0(void) {
         virtual void *getState();
     };
     /* Compute the reference racer's progress-derived value: (progress count - 1) scaled plus a base offset, clamped to a minimum of zero. */
-    RacerObject *racer = (RacerObject *)((void *(*)(void))fn_80166098)();
+    RacerObject *racer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
     int progressCount = *(int *)((char *)racer->getProgress() + 0x10) - 1;
     float scale = ((float (*)(void))fn_8013672C)();
     float value = (float)progressCount * scale + *(float *)((char *)racer->getState() + 0x48);
@@ -440,7 +440,7 @@ extern "C" float fn_8016618C(void *arg0) {
     int objIndex;
     void *refObj;
 
-    refObj = ((void *(*)(void))fn_80166098)();
+    refObj = ((void *(*)(void))GetPlayerRacerObject)();
     refProgress = *(float *)((char *)((Obj *)refObj)->v4() + 0x48);
     objProgress = *(float *)((char *)((Obj *)arg0)->v4() + 0x48);
     objIndex = *(int *)((char *)((Obj *)arg0)->v2() + 4);
