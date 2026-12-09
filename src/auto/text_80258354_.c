@@ -187,12 +187,12 @@ typedef struct UIObjectEntry {
  * most 0x20 characters, the last one given up to the terminator when the string
  * is longer -- then a reference on that art set and the number of the item
  * within it the object shows. */
-void addUIObject(void *mgr, const char *name, const char *artName, int item) {
+/* Add an object to UIObjects_impl's table: copy name and art-set name (max 0x20 chars each), reference the art set, record the shown item. */ void addUIObject(void *objMgr, const char *name, const char *artName, int item) {
     UIObjectEntry *entry;
     int remaining;
     char *dst;
     remaining = 0x20;
-    entry = &((UIObjectEntry *)*(unsigned int *)((char *)mgr + 4))[( *(int *)((char *)mgr + 8))++];
+    entry = &((UIObjectEntry *)*(unsigned int *)((char *)objMgr + 4))[( *(int *)((char *)objMgr + 8))++];
     dst = entry->name;
     goto copy1;
 check1:
