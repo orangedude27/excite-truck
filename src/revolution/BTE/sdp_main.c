@@ -264,7 +264,7 @@ static void sdp_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
 	}
 }
 
-static void sdp_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
+/* Handle an L2CAP disconnect indication on an SDP channel: look up the connection by CID (ignoring unknown ones), acknowledge the disconnect when asked, notify the connection callback with success or failure, then release the control block. */ static void sdp_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
 {
 	tCONN_CB *p_ccb;
 
