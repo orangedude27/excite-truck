@@ -155,7 +155,7 @@ extern "C" s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
 extern s32 trackMesh;
 extern "C" s32 fn_801CFEAC(void*);
 extern s32 lbl_803336EC[];
-extern "C" void fn_801A48E4(void*);
+extern "C" void updateShapeTransform(void*);
 extern "C" void runVehicleSoeventInstance(void);
 extern "C" void fn_801D0738(void*, void*, void*, void*);
 #pragma push
@@ -6132,7 +6132,7 @@ extern "C" void fn_801A48C8(void* owner) {
 }
 
 extern "C" void fn_801EA1E0(void*, s32, f32, f32);
-void fn_801A48E4(void* arg0) {
+void updateShapeTransform(void* arg0) {
     struct Matrix { virtual void v0(); virtual void update(); };
     u8* obj = (u8*)arg0;
     s32 shapeType;
@@ -6243,7 +6243,7 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
     *(void**)arg0 = vtable;
     *(s32*)((u8*)arg0 + 0x30) = t11;
     ((VTable2C*)arg3)->Call(arg0, arg2, (s32)arg3);
-    fn_801A48E4(arg0);
+    updateShapeTransform(arg0);
     return arg0;
 }
 
@@ -6293,7 +6293,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
         *(void**)(p + 0x3C) = 0;
         break;
     }
-    fn_801A48E4(arg0);
+    updateShapeTransform(arg0);
     return arg0;
 }
 #pragma pop
