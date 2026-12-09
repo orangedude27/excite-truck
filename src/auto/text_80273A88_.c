@@ -817,7 +817,7 @@ void fn_80274F74(void *arg0, void *arg1, float angle) {
 }
 #pragma pop
 extern float PSVECDotProduct(float *, float *);
-extern void fn_8026E850(float *, float *, void *, float *);
+extern void buildLookAtMatrix(float *, float *, void *, float *);
 #pragma processor 7400
 /* Aim the object at its look-at target (+0xE4) using a +Y up vector, then slide its position (+0x7C) along the direction at +0x70 to correct the distance. */
 void updateLookAtDistance(void *object, float gain, float desired) {
@@ -830,7 +830,7 @@ void updateLookAtDistance(void *object, float gain, float desired) {
     up[0] = 0.0f;
     up[1] = 1.0f;
     up[2] = 0.0f;
-    fn_8026E850((float *)(p + 0x7C), (float *)(p + 0xE4), object, up);
+    buildLookAtMatrix((float *)(p + 0x7C), (float *)(p + 0xE4), object, up);
     toTarget[0] = *(float *)(p + 0xE4) - *(float *)(p + 0x7C);
     toTarget[1] = *(float *)(p + 0xE8) - *(float *)(p + 0x80);
     toTarget[2] = *(float *)(p + 0xEC) - *(float *)(p + 0x84);
@@ -1195,7 +1195,7 @@ void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
   up.x = lbl_80563FB0;
   up.y = lbl_80563FAC;
   up.z = lbl_80563FB0;
-  do { fn_8026E850((float *) (&pos), (float *) (p + 0xE4), arg0, (float *) (&up)); } while (0);
+  do { buildLookAtMatrix((float *) (&pos), (float *) (p + 0xE4), arg0, (float *) (&up)); } while (0);
   *((float *) (p + 0xBC)) = lbl_80564040;
 }
 #pragma push

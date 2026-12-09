@@ -133,7 +133,7 @@ void fn_8026E688(f32* arg0, f32* __restrict arg1, f32* __restrict arg2, f32* arg
     matrix[6] = z[0]; matrix[7] = z[1]; matrix[8] = z[2];
 }
 
-void fn_8026E850(f32* from, f32* to, f32* obj, f32* up) {
+void buildLookAtMatrix(f32* from, f32* to, f32* obj, f32* up) {
     /* Build the look-at orientation matrix at obj+0x58 (22 floats in), pointing from `from` to `to` with `up`. */
     fn_8026E688(obj + 22, from, to, up);
 }

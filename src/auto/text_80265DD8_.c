@@ -1469,7 +1469,7 @@ extern float sCurrentGameTime;
 extern float lbl_8055C4F0;
 extern float lbl_8055C4F4;
 extern void fn_801E9E78(void *, void *, void *, void *);
-extern void fn_8026E850(void *, void *, void *, void *);
+extern void buildLookAtMatrix(void *, void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 #define VECMAT_80268358(out, v, m)                                          \
@@ -1714,7 +1714,7 @@ void fn_80268358(void *arg0) {
     a = *(float *)(lbl_803467E8 + (lbl_8055F4A0 << 5) + 0x18);
     b2 = *(float *)(lbl_803467E8 + (lbl_8055F4A4 << 5) + 0x18);
     *(float *)((char *)arg0 + 0xBC) = a + w * (b2 - a);
-    fn_8026E850(frame.v30, frame.v24, arg0, frame.v18);
+    buildLookAtMatrix(frame.v30, frame.v24, arg0, frame.v18);
 }
 #pragma pop
 
