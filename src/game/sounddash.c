@@ -1,6 +1,6 @@
 /* Sound debug dash ("SOUND DASH"): an on-screen overlay for browsing and
  * adjusting voice volumes, plus a "sounds.txt" table dump. */
-extern int fn_8020A76C(void);
+extern int getVoiceSndEntryCount(void);
 extern char *voiceSndGetEntry(int);
 extern void fn_8020BCE4(void);
 extern void Abend_Log(const char *, ...);
@@ -54,7 +54,7 @@ extern void closeFileHandle(int *);
         File_writef(outFile, "tabular samples\r\n\0\0");
         File_writef(outFile, "\tname\t\t\tvolume\r\n\0\0\0");
         File_writef(outFile, ";\t----\t\t\t------\r\n\0\0");
-        for (entryIdx = 0; entryIdx < fn_8020A76C(); entryIdx++) {
+        for (entryIdx = 0; entryIdx < getVoiceSndEntryCount(); entryIdx++) {
             sndEntry = (VoiceSndEntry *)voiceSndGetEntry(entryIdx);
             File_writef(outFile, "\t%s\t\t%1.2f\r\n\0\0\0", sndEntry->name, sndEntry->volume);
         }
@@ -76,7 +76,7 @@ extern void closeFileHandle(int *);
         return 1;
     case SOUND_DASH_CMD_NEXT:
         if (soundDashMode != 0) break;
-        index = fn_8020A76C() - 1;
+        index = getVoiceSndEntryCount() - 1;
         soundDashSelectedIndex = index < soundDashSelectedIndex + 1 ? index : soundDashSelectedIndex + 1;
         return 1;
     case SOUND_DASH_CMD_PREV:
@@ -87,7 +87,7 @@ extern void closeFileHandle(int *);
     case SOUND_DASH_CMD_VOL_DOWN:
         if (soundDashMode != 0) break;
         index = soundDashSelectedIndex;
-        if (index < fn_8020A76C()) {
+        if (index < getVoiceSndEntryCount()) {
             entry = (VoiceSndEntry *)voiceSndGetEntry(index);
             volume = entry->volume - lbl_805632C8;
             volume = volume > lbl_805632CC ? volume : lbl_805632CC;
@@ -98,7 +98,7 @@ extern void closeFileHandle(int *);
     case SOUND_DASH_CMD_VOL_UP:
         if (soundDashMode != 0) break;
         index = soundDashSelectedIndex;
-        if (index < fn_8020A76C()) {
+        if (index < getVoiceSndEntryCount()) {
             entry = (VoiceSndEntry *)voiceSndGetEntry(index);
             volume = lbl_805632C8 + entry->volume;
             volume = volume < lbl_805632D0 ? volume : lbl_805632D0;
@@ -152,7 +152,7 @@ void drawSoundDash(void) {
         } while (soundIdx < 0x20);
     } else if (soundDashMode == 0) {
         drawScreenRect(7, 7, 0x12C, 0x1C0, 0x8C000000);
-        soundIdx = fn_8020A76C() * 2;
+        soundIdx = getVoiceSndEntryCount() * 2;
         for (slotIndex = 0; slotIndex < soundIdx; slotIndex++) {
             srcText = voiceSndGetEntry(slotIndex / 2);
             slotSign = (unsigned int)slotIndex >> 31;

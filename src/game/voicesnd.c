@@ -101,7 +101,7 @@ typedef struct { char *callbacks; int state; } VoiceMixerDevice;
 }
 #pragma scheduling on
 /* Return s_voiceEntryCount (sVoiceEntryCount), the number of registered 0x24-byte voice-sound entries. */
-void* fn_8020A76C(void) {
+void* getVoiceSndEntryCount(void) {
     return sVoiceEntryCount;
 }
 
