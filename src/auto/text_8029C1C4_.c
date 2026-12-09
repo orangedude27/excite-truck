@@ -255,38 +255,39 @@ void waterSplashCallback(void *records, int recordCount) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void loadWaterConfig(void) {
-    extern char lbl_80349560[];
-    extern int lbl_8055CAAC;
+    /* Load the flat-water config: open the "flatwtr.mod" resource model (its handle
+     * is cached in waterModelHandle, -1 when absent), then read the "flat_water"
+     * interface's "period" and "amplitude" parameters (defaults 2.0 / 0.025) and
+     * hand them to the water-surface setters fn_802C8230 / fn_802C8234. */
+    extern char lbl_80349560[];   /* water string pool: +0x18 "amplitude", +0x70 "flat_water", +0x7C "flatwtr.mod" */
+    extern int lbl_8055CAAC;      /* "period" */
     extern int fn_8012C33C(void *);
     extern int fn_802C6FC0(void *, int, int);
     extern void **fn_802AE414(void *);
     extern void fn_802C8230(float), fn_802C8234(float);
-    struct Dummy {
+    struct WaterInterface {
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
         virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
         virtual void p8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual void v16();
-        virtual float get(void *);
+        virtual float get(void *);   /* +0x44: read a named float parameter */
     };
-    register float a = 2.0f;
-    register float b = 0.025f;
+    register float period = 2.0f;
+    register float amplitude = 0.025f;
     char *base = lbl_80349560;
-    char *p = base + 0x70;
-    char *q = base + 0x7C;
+    char *ifaceName = base + 0x70;      /* "flat_water" */
+    char *resourcePath = base + 0x7C;   /* "flatwtr.mod" */
     int result;
     void *obj;
-    /* Load the water config: open the resource at base+0x7C if present, look up
-     * the interface at base+0x70 to read "period" and "amplitude" parameters
-     * (defaults 2.0/0.025), then apply them. */
-    if (fn_8012C33C(q)) result = fn_802C6FC0(q, 0, 0); else result = -1;
+    if (fn_8012C33C(resourcePath)) result = fn_802C6FC0(resourcePath, 0, 0); else result = -1;
     waterModelHandle = result;
-    obj = fn_802AE414(p);
+    obj = fn_802AE414(ifaceName);
     if (obj) {
-        a = ((Dummy *)obj)->get(&lbl_8055CAAC);
-        b = ((Dummy *)obj)->get(base + 0x18);
+        period = ((WaterInterface *)obj)->get(&lbl_8055CAAC);
+        amplitude = ((WaterInterface *)obj)->get(base + 0x18);   /* "amplitude" */
     }
-    fn_802C8230(a); fn_802C8234(b);
+    fn_802C8230(period); fn_802C8234(amplitude);
 }
 #pragma pop
 
