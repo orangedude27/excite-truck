@@ -1045,23 +1045,23 @@ extern void fn_80010E94(void *, s32, f32, f32, f32, f32);
 #pragma processor 750
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-void placeCarProgressMarker(void *arg0, u32 arg1, f32 a, f32 b, f32 c, f32 d, f32 e) {
+/* Place a car's progress-marker image along the HUD progress bar: interpolate its x by progress between barLeft and barLeft+barWidth with half-width centering, and put it above or below barY depending on whether the car has a result index. */ void placeCarProgressMarker(void *hud, u32 resultIndex, f32 progress, f32 barLeft, f32 barY, f32 barWidth, f32 markerOffset) {
     /* Position a UI element (arg0+0x38) horizontally by interpolating a between
      * b and b+d with half-width centering, and place it above or below c based on
      * arg1's sign bit, then apply the transform via fn_80010E94. */
     f32 width, height, half, left, y, bottom, x;
-    s32 negative;
-    s32 positive = (arg1 >> 31) ^ 1;
-    width = getPictureWidth(*(void **)((u8 *)arg0 + 0x38), 0);
-    height = getPictureHeight(*(void **)((u8 *)arg0 + 0x38), 0);
-    negative = positive == 0;
+    s32 noResult;
+    s32 hasResult = (resultIndex >> 31) ^ 1;
+    width = getPictureWidth(*(void **)((u8 *)hud + 0x38), 0);
+    height = getPictureHeight(*(void **)((u8 *)hud + 0x38), 0);
+    noResult = hasResult == 0;
     half = width * lbl_805603BC;
-    left = b - half;
-    bottom = c - e;
-    x = left + a * (((b + d) - half) - left);
-    y = c + height;
-    fn_80010E94(*(void **)((u8 *)arg0 + 0x38), negative,
-        x, positive ? y : bottom, lbl_80560360, lbl_80560360);
+    left = barLeft - half;
+    bottom = barY - markerOffset;
+    x = left + progress * (((barLeft + barWidth) - half) - left);
+    y = barY + height;
+    fn_80010E94(*(void **)((u8 *)hud + 0x38), noResult,
+        x, hasResult ? y : bottom, lbl_80560360, lbl_80560360);
 }
 
 #pragma dont_inline on
