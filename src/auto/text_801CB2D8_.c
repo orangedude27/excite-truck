@@ -190,11 +190,11 @@ void fn_801CB4A0(void) {
     fn_801CCBB4();
 }
 
-extern void fn_801CCBC4(void);
+extern void finalizePendingAwards(void);
 void fn_801CB4DC(void) {
     /* Finalize pending awards when no boot option or challenge sub-task is blocking. */
     if (isBootOption400Set() || isChallengeTaskActive()) return;
-    fn_801CCBC4();
+    finalizePendingAwards();
 }
 
 /* If not blocked and in the default mode, clears the active flag and runs cleanup. */
@@ -1111,7 +1111,7 @@ void fn_801CCBB4(void) {
 extern void fn_8001BDA8(void *);
 extern int fn_8001BBB4(s32, s32, void *, s32, s32, f32);
 #pragma scheduling invalid_target
-void fn_801CCBC4(void) {
+void finalizePendingAwards(void) {
     void *awardsState;
     void *entry;
     void *object;
