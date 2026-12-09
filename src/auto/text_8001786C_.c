@@ -151,7 +151,7 @@ s32 fn_800179E4(void *key, s32 values, s32 count) {
     return 0;
 }
 
-s32 fn_80017A14(s32 objectId, s32 exclusions) {
+s32 isObjectIdExcluded(s32 objectId, s32 exclusions) {
     /* True when objectId appears in the exclusion list (count at +0x24, values from +0x28). */
     return fn_800179E4((void *)objectId, exclusions + 0x28, *(s32 *)(exclusions + 0x24));
 }
@@ -214,7 +214,7 @@ check:
 }
 
 extern s32 fn_800165D4(void);
-extern s32 fn_80017A14(s32, s32);
+extern s32 isObjectIdExcluded(s32, s32);
 extern void shuffleList(void*);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -242,7 +242,7 @@ void buildVehicleList(void *arg0, s32 arg1) {
         bit2 = (flags >> 2) & 1;
         bit3 = (flags >> 3) & 1;
         if ((flags & 2) || bit2 || bit3) skip = 1;
-        if (!skip && fn_80017A14(objectIdA, arg1) == 0 && fn_80017A14(objectIdB, arg1) == 0) {
+        if (!skip && isObjectIdExcluded(objectIdA, arg1) == 0 && isObjectIdExcluded(objectIdB, arg1) == 0) {
             count = *(s32 *)((char *)arg0 + 4);
             items = *(void ***)arg0;
             *(s32 *)((char *)arg0 + 4) = count + 1;
