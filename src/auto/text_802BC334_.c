@@ -753,18 +753,28 @@ void *operatorNew(int, int);
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
 #pragma push
-#pragma processor 750
-#pragma scheduling 750
+#pragma scheduling 603
 void fn_802BD414(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
   {
+    int second;
     int first = arg1[0];
-    result[0] = arg1[1];
-    result[2] = first;
-    result[1] = 0;
-    result[1] = result[1] + arg1[0];
+    if (arg1)
+    {
+      result[0] = arg1[1];
+      result[2] = first;
+      result[1] = 0;
+      result[1] = result[1] + arg1[0];
+    }
+    else
+    {
+      result[0] = arg1[1];
+      result[2] = first;
+      result[1] = 0;
+      result[1] = result[1] + arg1[0];
+    }
   }
 }
 #pragma pop
@@ -1402,24 +1412,17 @@ void fn_802BDFF4(void *node, int value) {
     }
 }
 
-#pragma scheduling invalid_target
 void *findMapObjectById(void *arg0) {
-int __repair_literal;
-
-    int count = *(int *)((char *)&lbl_804C00D4 + 4);
     int found;
     char *entry = *(char **)&lbl_804C00D4;
     int i;
-    char *list;
     char *item;
-    for (i = 0; i < count; i++, entry += 0x60) {
-        list = *(char **)(entry + 0x58);
-        if (list != 0) {
-            item = *(char **)(list + 8);
+    for (i = 0; i < *(int *)((char *)&lbl_804C00D4 + 4); i++, entry += 0x60) {
+        if (*(char **)(entry + 0x58) != 0) {
+            item = *(char **)(entry + 0x58);
+            item = *(char **)(item + 8);
             found = 0;
-__repair_literal = 0x10;
-
-            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + (unsigned)*(int *)(item + 4) * __repair_literal) {
+            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + (unsigned)*(int *)(item + 4) * 0x10) {
                 found = 1;
             }
             if (found != 0) {
