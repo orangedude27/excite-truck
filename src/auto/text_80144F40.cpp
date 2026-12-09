@@ -1691,13 +1691,13 @@ extern "C" void Abend_Panic(const char *, ...);
 }
 #pragma scheduling on
 extern "C" void fn_80145C08(void *arg0, const char *arg1);
-extern "C" void hudDrawEntryText(void *arg0, const char *format, ...) {
+/* Formats varargs text into a 512-byte stack buffer and draws it via the text-entry renderer; panics if the result reaches the buffer size. */ extern "C" void hudDrawEntryText(void *entry, const char *format, ...) {
     /* Format varargs text into a stack buffer and pass it to the text renderer.
        If the formatted result would be >= 0x200 bytes (including terminator), log
        an oversized-text error via Abend_Panic with the length and format string,
        but still pass the buffer to fn_80145C08. No-op if arg0 is NULL. */
     char buffer[0x200];
-    if (arg0 != 0) {
+    if (entry != 0) {
         va_list args;
         va_start(args, format);
         vsprintf(buffer, format, args);
@@ -1705,7 +1705,7 @@ extern "C" void hudDrawEntryText(void *arg0, const char *format, ...) {
             s32 length = strlen(buffer);
             Abend_Panic(lbl_8032D1A4, length, format);
         }
-        fn_80145C08(arg0, buffer);
+        fn_80145C08(entry, buffer);
     }
 }
 
