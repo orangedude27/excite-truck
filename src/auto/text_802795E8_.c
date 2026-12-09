@@ -352,16 +352,16 @@ void carStateFadeColors(void *entry, float amount) {
  * the entry than it is read from the buffer. */
 void CarStateCopyIn(unsigned char *entry, unsigned char *buffer) {
     unsigned char secondByte, firstByte;
-    unsigned char *readPtr, *writePtr;
+    unsigned char *src, *dst;
     int i;
-    writePtr = entry + 3;
-    readPtr = buffer - 1;
+    dst = entry + 3;
+    src = buffer - 1;
 
     for (i = 0; i < 0x148; i++) {
-        firstByte = readPtr[1];
-        secondByte = *(readPtr += 2);
-        writePtr[1] = firstByte;
-        *(writePtr += 2) = secondByte;
+        firstByte = src[1];
+        secondByte = *(src += 2);
+        dst[1] = firstByte;
+        *(dst += 2) = secondByte;
     }
 
     *(f32 *)(entry + 0x294) = *(f32 *)(buffer + 0x290);
