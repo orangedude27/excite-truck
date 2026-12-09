@@ -14602,7 +14602,7 @@ extern "C" s32 fn_800BB4B0(s32 device, s32 offset, s32 buffer, s32 length) {
 
 extern "C" s32 sdCardBusy;
 extern "C" s32 *sdIoctlBuffer;
-extern "C" s32 lbl_8055DD78;
+extern "C" s32 sdIoctlScratch;
 extern "C" void *sdHostRegIoctlBuf;
 extern "C" u8 sdCardMutex[0x18];
 extern "C" const char sdCardMessages[];
@@ -14701,7 +14701,7 @@ struct SDCmdRequest {
  * sdLibHeap is the SD library's heap (>= 0 once it was initialised),
  * sdCardMutex its mutex and sdCardBusy the "one request at a time" flag -
  * cleared when the request ends, which for a callback request is when the
- * callback runs.  sdIoctlBuffer and lbl_8055DD78 are its ioctl scratch buffers.
+ * callback runs.  sdIoctlBuffer and sdIoctlScratch are its ioctl scratch buffers.
  * sdCardMessages is the base of the library's message strings; the second
  * argument of the "%s: ..." reports is the reporting function's name, here at
  * +0x398 (its write twin fn_800BB81C uses the one at +0x438).
@@ -14740,7 +14740,7 @@ else {
 if(result!=0){sdCardBusy=0;goto done;}
 }
 DCInvalidateRange((void*)buffer,(u32)length);
-result=sdCommandIoctlv(*(s32*)dev,0x12,3,1,offset,buffer,blocks,blockSize,1,lbl_8055DD78,callback,callbackArg); /* MMC READ_MULTIPLE_BLOCK */
+result=sdCommandIoctlv(*(s32*)dev,0x12,3,1,offset,buffer,blocks,blockSize,1,sdIoctlScratch,callback,callbackArg); /* MMC READ_MULTIPLE_BLOCK */
 if(result!=0){OSReport(messages+0x418,messages+0x398,result);sdCardBusy=0;}
 if(callback==0)sdCardBusy=0; /* waited for it: the card is free again */
 }
@@ -14798,7 +14798,7 @@ else {
 if(result!=0){sdCardBusy=0;goto done;}
 }
 DCFlushRange((void*)buffer,(u32)length); /* the card must see what the CPU wrote */
-result=runSdCardCommand(dev->fd,SD_CMD_WRITE,3,1,offset,buffer,blocks,blockSize,1,lbl_8055DD78,callback,callbackArg); /* MMC WRITE_MULTIPLE_BLOCK */
+result=runSdCardCommand(dev->fd,SD_CMD_WRITE,3,1,offset,buffer,blocks,blockSize,1,sdIoctlScratch,callback,callbackArg); /* MMC WRITE_MULTIPLE_BLOCK */
 if(result!=0){OSReport(messages+0x474,messages+0x438,result);sdCardBusy=0;}
 if(callback==0)sdCardBusy=0; /* waited for it: the card is free again */
 }
@@ -14909,8 +14909,8 @@ extern "C" s32 IPC_initHeap(void) {
                     OSReport(messages + 0x510);
                     result = -22;
                 } else {
-                    lbl_8055DD78 = (s32)iosAlloc(gIpcHeap, 0x20);
-                    if (lbl_8055DD78 == 0) {
+                    sdIoctlScratch = (s32)iosAlloc(gIpcHeap, 0x20);
+                    if (sdIoctlScratch == 0) {
                         OSReport(messages + 0x528);
                         result = -22;
                     } else {
@@ -15089,7 +15089,7 @@ extern "C" s32 setSdHostControllerRegister(void *, s32, s32 *, s32);
 }
 
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 lbl_8055DD78;
+extern "C" s32 sdIoctlScratch;
 extern "C" const char sRegisterIntrHandlerName[];
 extern "C" const char sSdErrorFmt[];
 /* Issues SD command 0x40 via runSdCardCommand with the given callback/argument, validating
@@ -15110,7 +15110,7 @@ neg4:
         result = -4;
         goto report;
 docall:
-        result = runSdCardCommand(*arg0, 0x40, 0, 0, argValue, 0, 0, 0, 0, lbl_8055DD78, arg1, (s32)arg2);
+        result = runSdCardCommand(*arg0, 0x40, 0, 0, argValue, 0, 0, 0, 0, sdIoctlScratch, arg1, (s32)arg2);
         goto report;
     }
 report:
