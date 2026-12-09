@@ -753,28 +753,28 @@ extern float lbl_8055A334;
 extern float lbl_80561C60;
 #pragma push
 #pragma processor 750
-void updateRumbleParameters(void *arg0) {
+/* When the object is active (physics not ready, not in blocked modes), scales its stored rumble parameters and sends them to the rjoy layer; otherwise centers/resets that controller's rumble state. */ void updateRumbleParameters(void *obj) {
     /* Updates rumble/audio parameters from the object's state when active; otherwise resets them. */
     float scaleFactor = lbl_8055A334;
     if (isPhysicsReady() == 0 && fn_801B526C() == 0 && fn_801C5B60() == 0 &&
-        *(unsigned char *)((char *)arg0 + 0x5C) && *(unsigned char *)((char *)arg0 + 0x350)) {
-        float scaledBase = *(float *)((char *)arg0 + 0x30C) * scaleFactor;
-        fn_802E85AC(*(int *)((char *)arg0 + 8), *(float *)((char *)arg0 + 0x314) + scaledBase,
-                    *(float *)((char *)arg0 + 0x310) * scaleFactor, scaledBase);
+        *(unsigned char *)((char *)obj + 0x5C) && *(unsigned char *)((char *)obj + 0x350)) {
+        float scaledBase = *(float *)((char *)obj + 0x30C) * scaleFactor;
+        fn_802E85AC(*(int *)((char *)obj + 8), *(float *)((char *)obj + 0x314) + scaledBase,
+                    *(float *)((char *)obj + 0x310) * scaleFactor, scaledBase);
         {
-            float scaledParamB = *(float *)((char *)arg0 + 0x318) * scaleFactor;
-            float scaledParamC = *(float *)((char *)arg0 + 0x320) * scaleFactor;
-            float paramD = *(float *)((char *)arg0 + 0x31C);
-            fn_802E85A8(*(int *)((char *)arg0 + 8), scaledParamB, paramD, scaledParamC);
+            float scaledParamB = *(float *)((char *)obj + 0x318) * scaleFactor;
+            float scaledParamC = *(float *)((char *)obj + 0x320) * scaleFactor;
+            float paramD = *(float *)((char *)obj + 0x31C);
+            fn_802E85A8(*(int *)((char *)obj + 8), scaledParamB, paramD, scaledParamC);
         }
         {
-            float scaledX = *(float *)((char *)arg0 + 0x324) * scaleFactor;
-            float rawY = *(float *)((char *)arg0 + 0x328);
+            float scaledX = *(float *)((char *)obj + 0x324) * scaleFactor;
+            float rawY = *(float *)((char *)obj + 0x328);
             float absY = __fabs(rawY);
             float absScaledX = __fabs(scaledX);
-            fn_802E8528(*(int *)((char *)arg0 + 8), lbl_80561C60 * absScaledX, absY);
+            fn_802E8528(*(int *)((char *)obj + 8), lbl_80561C60 * absScaledX, absY);
         }
-    } else ((void (*)(int))fn_802E8518)(*(int *)((char *)arg0 + 8));
+    } else ((void (*)(int))fn_802E8518)(*(int *)((char *)obj + 8));
 }
 #pragma pop
 /* Single-precision absolute value (computed in double, then rounded back to float). */
