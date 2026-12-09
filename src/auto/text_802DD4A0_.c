@@ -29,7 +29,7 @@ void *fn_802DD4A0(void *object, int deletingFlag) {
 
 extern int gEfbWidth;
 extern int gEfbHeight;
-extern char lbl_8034CB50[];
+extern char sBlurTexAllocTag[];
 extern char lbl_8034CB5C[];
 extern void *fn_802D2D14(void);
 void *operatorNew(int, void *);
@@ -57,7 +57,7 @@ void createBlurTexture(void) {
     gEfbWidth = *(unsigned short *)((char *)renderMode + 4);
     gEfbHeight = *(unsigned short *)((char *)renderMode + 6);
     {
-        BlurTexture *tex = (BlurTexture *)operatorNew(0x50, lbl_8034CB50);
+        BlurTexture *tex = (BlurTexture *)operatorNew(0x50, sBlurTexAllocTag);
         if (tex != 0) {
             int height, width;
             height = gEfbHeight;
