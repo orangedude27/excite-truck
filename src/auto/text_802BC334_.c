@@ -290,7 +290,11 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void *createTreeVolumeTube(const void *arg0, int arg1, float scale) {
+extern "C" void *createTreeVolumeTube(const void *curve, int shapeType, float scale) {
+    /* Ring-allocates a 0x2C-byte TUBE-tagged collision shape from the "tree-volume"
+       ring, fills it with two scaled curve floats (+0x24/+0x28) plus defaults
+       (+0x10=50000.0f, +0x14=0.2f, +0x20=100), then calls the vtable's slot-0x40
+       setter to store shapeType at +0x20 (0x3EB is the subtype the base ctor tweaks). */
     class Dummy {
     public:
         virtual void m0() = 0;
@@ -312,27 +316,27 @@ extern "C" void *createTreeVolumeTube(const void *arg0, int arg1, float scale) {
     extern void *operatorNew(int, int);
     extern int treeVolumeRingLabel[], sTubeShapeVtable[];
     float value = 50000.0f;
-    float aInput, bInput;
-    bInput = *(const float *)((const char *)arg0 + 0x1C);
-    aInput = *(const float *)((const char *)arg0 + 0x18);
-    float b = bInput * scale;
-    float a = aInput * scale;
-    char *obj = (char *)operatorNew(0x2C, (int)&treeVolumeRingLabel);
-    if (obj != 0) {
-        *(int *)(obj + 0xC) = 0;
-        *(int *)(obj + 4) = 0;
-        *(int *)(obj + 8) = 0;
-        *(int *)(obj + 0x18) = 0x54554245;
-        *(float *)(obj + 0x10) = value;
-        *(float *)(obj + 0x14) = 0.2f;
-        *(int *)(obj + 0x20) = 100;
-        *(int *)(obj + 0x1C) = 0;
-        *(float *)(obj + 0x24) = b;
-        *(float *)(obj + 0x28) = a;
-        *(void **)obj = &sTubeShapeVtable;
+    float curveA, curveB;
+    curveB = *(const float *)((const char *)curve + 0x1C);
+    curveA = *(const float *)((const char *)curve + 0x18);
+    float b = curveB * scale;
+    float a = curveA * scale;
+    char *tube = (char *)operatorNew(0x2C, (int)&treeVolumeRingLabel);
+    if (tube != 0) {
+        *(int *)(tube + 0xC) = 0;
+        *(int *)(tube + 4) = 0;
+        *(int *)(tube + 8) = 0;
+        *(int *)(tube + 0x18) = TUBE_TAG;
+        *(float *)(tube + 0x10) = value;
+        *(float *)(tube + 0x14) = 0.2f;
+        *(int *)(tube + 0x20) = 100;
+        *(int *)(tube + 0x1C) = 0;
+        *(float *)(tube + 0x24) = b;
+        *(float *)(tube + 0x28) = a;
+        *(void **)tube = &sTubeShapeVtable;
     }
-    ((Dummy *)obj)->m14(arg1);
-    return obj;
+    ((Dummy *)tube)->m14(shapeType);
+    return tube;
 }
 #pragma cplusplus reset
 
