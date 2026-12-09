@@ -1899,7 +1899,7 @@ extern "C" void* __dt__Q34nw4r2ef6EffectFv_801CBCA4(void* this_, s32 flag) {
 
 extern "C" void* __dt__Q34nw4r2ef6EffectFv_801D0D7C(void* this_, s32 flag) {
     if (this_) {
-        *(u32*)this_ = (u32)lbl_803381C0;
+        *(u32*)this_ = (u32)lbl_803381C0_PLACEHOLDER;
         fn_801D0DFC(this_);
 
         if (flag > 0) {
