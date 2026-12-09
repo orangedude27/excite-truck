@@ -1825,47 +1825,40 @@ extern "C" void clearEffectArgs(void *);
 extern "C" f32 lbl_8056472C, lbl_80564730, lbl_80564734, lbl_80564738;
 extern "C" f32 lbl_8056475C, lbl_80564760, lbl_805647C8, lbl_80564830;
 extern "C" u8 lbl_80349A8C[];
-/* Create this terrain-effect object's "trail mud" particle effect: zero the
- * 0x8C-byte effect creation descriptor (at config+0x18), fill in the mud
- * trail's parameters, hand it to the effect manager (createParticleEffect) under the
- * name "trail mud" with the object's texture resource, and keep the new
- * effect handle at owner+4 (released by the destructor). */
+/* Fills the "trail mud" particle-effect descriptor and stores the created effect handle at owner+4. */
 extern "C" void createMudTrailEffect(void *owner, s32 textureResource) {
-    u8 config[0xB0]; /* the 0x8C-byte creation descriptor sits at +0x18 */
-    clearEffectArgs(config + 0x18); /* memset the descriptor to 0 */
-    s32 mode = 2;
-    s32 size = 0x100;
-    *(s32 *)(config + 0x18) = mode; /* emission mode */
-    *(s32 *)(config + 0x1C) = size; /* particle count 256 */
-    *(f32 *)(config + 0x20) = lbl_80564734; /* 0.5 */
-    *(f32 *)(config + 0x24) = lbl_80564830; /* 0.85 */
-    *(f32 *)(config + 0x0C) = lbl_80564730; /* 1.0 */
-    *(f32 *)(config + 0x10) = lbl_80564730;
-    *(f32 *)(config + 0x14) = lbl_80564730;
-    *(f32 *)(config + 0x28) = lbl_80564730;
-    *(f32 *)(config + 0x2C) = lbl_80564730;
-    *(f32 *)(config + 0x30) = lbl_80564730;
-    *(f32 *)(config + 0x00) = lbl_80564730;
-    *(f32 *)(config + 0x04) = lbl_80564730;
-    *(f32 *)(config + 0x08) = lbl_80564730;
-    *(f32 *)(config + 0x34) = lbl_80564730;
-    *(f32 *)(config + 0x38) = lbl_80564730;
-    *(f32 *)(config + 0x3C) = lbl_80564730;
-    *(f32 *)(config + 0x48) = lbl_80564738; /* 0.75 */
-    *(f32 *)(config + 0x4C) = lbl_8056472C; /* 0.35 */
-    *(s32 *)(config + 0x5C) = 5;
-    *(f32 *)(config + 0x60) = lbl_80564738; /* 0.75 */
-    *(f32 *)(config + 0x6C) = lbl_805647C8; /* 0.3 */
-    *(f32 *)(config + 0x68) = lbl_80564760; /* 0.4 */
-    *(f32 *)(config + 0x74) = lbl_80564730; /* 1.0 */
-    *(f32 *)(config + 0x70) = lbl_8056475C; /* -1.0 */
-    *(f32 *)(config + 0x8C) = lbl_80564730;
-    *(f32 *)(config + 0x84) = lbl_80564730;
-    *(f32 *)(config + 0x7C) = lbl_80564730;
-    *(f32 *)(config + 0x94) = lbl_80564730;
-    *(s32 *)((u8 *)owner + 4) =
-        ((s32 (*)(void *, void *, s32))createParticleEffect)(config + 0x18, lbl_80349A8C, textureResource);
-    (void)mode; (void)size;
+    EffectDesc desc;
+    clearEffectArgs(&desc.mode);
+    desc.mode = 2;
+    desc.emitterCount = 0x100;
+    desc.emitRate = lbl_80564734;
+    desc.phaseStep = lbl_80564830;
+    desc.f0c = lbl_80564730;
+    desc.f10 = lbl_80564730;
+    desc.f14 = lbl_80564730;
+    desc.f28 = lbl_80564730;
+    desc.f2c = lbl_80564730;
+    desc.f30 = lbl_80564730;
+    desc.f00 = lbl_80564730;
+    desc.f04 = lbl_80564730;
+    desc.f08 = lbl_80564730;
+    desc.f34 = lbl_80564730;
+    desc.f38 = lbl_80564730;
+    desc.f3c = lbl_80564730;
+    desc.f48 = lbl_80564738;
+    desc.f4c = lbl_8056472C;
+    desc.f5c = 5;
+    desc.f60 = lbl_80564738;
+    desc.f6c = lbl_805647C8;
+    desc.f68 = lbl_80564760;
+    desc.f74 = lbl_80564730;
+    desc.f70 = lbl_8056475C;
+    desc.f8c = lbl_80564730;
+    desc.f84 = lbl_80564730;
+    desc.f7c = lbl_80564730;
+    desc.f94 = lbl_80564730;
+    *(s32 *)((char *)owner + 4) =
+        ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, lbl_80349A8C, textureResource);
 }
 
 #pragma use_lmw_stmw off
