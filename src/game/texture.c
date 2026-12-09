@@ -1397,7 +1397,7 @@ void texUnlinkNode(register void **link, void *node, void *scan) {
         Abend_Panic(texMsgUnlinkNodeNotFound);
 }
 
-extern int fn_802D9068(void);
+extern int drTexPoolHasFreeSlot(void);
 extern void startTextureRequestRead(void *, void *);
 extern void TexClearRequestRefs(void *, unsigned int);
 extern void fn_802CC03C(int **, int *, int);
@@ -1446,7 +1446,7 @@ scan_done:
     freeTex = *(char **)(base + 0x283C);
     texId = *(int *)activeTex;
     if (request != 0) {
-        if (fn_802D9068() != 0) {
+        if (drTexPoolHasFreeSlot() != 0) {
             record = (char *)gTextureSlotTable + texId * 0x4C;
             *(int *)(request + 0x10) = zero;
         alloc_loop:
