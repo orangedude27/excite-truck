@@ -92,39 +92,59 @@ extern "C" void fn_8020A400(void);
 extern "C" void shutdownMixer(int);
 extern unsigned char lbl_8055ED84;
 #pragma scheduling invalid_target
+/* Bring up the sound system: initialize the audio mixer, log the name of the
+ * selected mixer device, allocate the "SoundManager" and construct it with that
+ * mixer, then start the music system. Returns 1 when the manager came up and 0
+ * after tearing the mixer down again. */
 extern "C" int initSoundSystem(void) {
-    struct Service {
+    /* The mixer device: only its name is read. */
+    struct MixerDevice {
         virtual void f0();
-        virtual int f1();
+        virtual const char *name();
     };
+    /* Only the manager's dispose slot is used, to destroy a manager that failed to start. */
     struct Dispose {
-        virtual void f0(int);
+        virtual void dispose(int freeMemory);
     };
-    int mixerName;
-    void *soundManager;
+    /* Start of the manager the constructor fills in: byte 4 reports success. */
+    struct SoundManagerHeader {
+        void *vtable;
+        unsigned char ok;
+    };
+#define sSoundManager       lbl_8055ED80 /* the game's single SoundManager */
+#define sRegisterBackends   (lbl_8055ED84 == 0) /* mixer backends are registered/freed unless another system owns them */
+#define SOUND_MANAGER_SIZE  0x118
+#define SOUND_MANAGER_TAG   lbl_8033BC68 /* "SoundManager" */
+#define STR_MIXER_IN_USE    lbl_8033BC50 /* "using sound mixer %s" */
+    const char *mixerName;
+    void *manager;
 
-    /* Initialize the sound system and SoundManager; returns 1 on success, 0 on failure. */
-    initSoundMixer(lbl_8055ED84 == 0);
+    initSoundMixer(sRegisterBackends);
     GetSelectedMixerDevice();
-    mixerName = ((Service *)GetMixerDevice())->f1();
-    Abend_Log(lbl_8033BC50, mixerName); /* "using sound mixer %s" */
-    soundManager = (void *)operatorNew(0x118, lbl_8033BC68); /* "SoundManager" */
-    if (soundManager != 0) {
+    mixerName = ((MixerDevice *)GetMixerDevice())->name();
+    Abend_Log(STR_MIXER_IN_USE, mixerName);
+    manager = (void *)operatorNew(SOUND_MANAGER_SIZE, SOUND_MANAGER_TAG);
+    if (manager != 0) {
         GetSelectedMixerDevice();
-        soundManager = fn_80207990(soundManager, GetMixerDevice());
+        manager = fn_80207990(manager, GetMixerDevice()); /* construct on this mixer */
     }
-    lbl_8055ED80 = (int)soundManager;
-    if (soundManager != 0) {
-        if (((unsigned char *)soundManager)[4] != 0) {
+    sSoundManager = (int)manager;
+    if (manager != 0) {
+        if (((SoundManagerHeader *)manager)->ok != 0) {
             initMusicSystem();
             return 1;
         }
-        if (soundManager != 0)
-            ((Dispose *)soundManager)->f0(1);
-        lbl_8055ED80 = 0;
+        if (manager != 0)
+            ((Dispose *)manager)->dispose(1);
+        sSoundManager = 0;
     }
-    shutdownMixer(lbl_8055ED84 == 0);
+    shutdownMixer(sRegisterBackends);
     return 0;
+#undef STR_MIXER_IN_USE
+#undef SOUND_MANAGER_TAG
+#undef SOUND_MANAGER_SIZE
+#undef sRegisterBackends
+#undef sSoundManager
 }
 #pragma scheduling on
 extern "C" void fn_802063D8(void) {
