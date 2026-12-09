@@ -2790,8 +2790,8 @@ extern "C" void* __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(void*
 
 extern "C" void* __dt__Q210JASDrumSet5TPercFv(void* this_, s32 flag) {
     if (this_) {
-        fn_802CAC54_orphan(*(void**)this_, 0);
-        fn_802CAC54_orphan(*(void**)((u8*)this_ + 4), 0);
+        releaseTextureRef(*(void**)this_, 0);
+        releaseTextureRef(*(void**)((u8*)this_ + 4), 0);
 
         if (flag > 0) {
             fn_80128668(this_);
