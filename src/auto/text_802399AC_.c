@@ -1272,7 +1272,7 @@ s32 fn_8023B404(void) { return 0; }
 
 #pragma cplusplus on
 /* Update the race-music option state, toggling the related UI control and syncing the selected track when availability changes. */
-extern "C" void fn_8023B40C(void *widget) {
+extern "C" void updateRaceMusicOption(void *widget) {
     class Base { public: char pad[0xC]; };
     class Obj : public Base {
     public:
