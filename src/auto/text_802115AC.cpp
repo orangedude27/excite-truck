@@ -583,7 +583,7 @@ extern "C" void *operatorNew(s32, const char *);
 extern "C" s32 fn_8012C33C(s32);
 extern "C" s32 loadStamp(s32);
 extern "C" s32 gxCanvasLoad(s32);
-extern "C" void *fn_802228B0(void *, s32, s32, s32);
+extern "C" void *constructCollisionSpace(void *, s32, s32, s32);
 extern "C" void *fn_802226D4(s32);
 #pragma use_lmw_stmw off
 extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 height, s32 unused) {
@@ -625,7 +625,7 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
     if (stricmp(dot + 1, lbl_8055B738) == 0) {
         obj = operatorNew(16, lbl_8055B73C);
         if (obj)
-            return fn_802228B0(obj, (s32)path, width, height);
+            return constructCollisionSpace(obj, (s32)path, width, height);
         return obj;
     }
     if (stricmp(dot + 1, lbl_8055B744) == 0) {
@@ -970,7 +970,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             node = operatorNew(0x258, strings + 0x3E4);
             if (node != 0) {
                 void *child = operatorNew(0x10, lbl_8055B790);
-                if (child != 0) child = fn_802228B0(child, (s32)text,
+                if (child != 0) child = constructCollisionSpace(child, (s32)text,
                     *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18));
                 node = (void *)fn_8021995C(node, *(s32 *)((char *)arg1 + 8),
                     *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)arg1 + 0x10),

@@ -6129,7 +6129,7 @@ extern "C" void fn_80222800(void *resource, s32 x, s32 y, s32 *outX, s32 *outY, 
 }
 #pragma pop
 /* Initializes an object with vtable lbl_8033F998 and an image/resource handle; uses given size or queries it. */
-extern "C" void *fn_802228B0(void *obj, s32 name, s32 width, s32 height) {
+extern "C" void *constructCollisionSpace(void *obj, s32 name, s32 width, s32 height) {
     typedef s32 (*CreateFn)(s32);
     *(void **)obj = lbl_8033F998;
     *(s32 *)((u8 *)obj + 4) = ((CreateFn)gxGetImageArt)(name);
