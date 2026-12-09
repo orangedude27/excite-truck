@@ -1452,11 +1452,11 @@ extern int __cntlzw(unsigned int);
 /* Check a world position against the loaded map: within the play field, snap
  * x/z to the 8-cell grid, read that tile's flags and return whether its
  * 0x01000000 bit is clear (out-of-range positions also count as clear). */
-s32 isTileClearAtPosition(void *position) {
-    f32 scratch;
+/* Return whether the map tile at a world position has its 0x01000000 flag clear (out-of-range positions count as clear). */ s32 isTileClearAtPosition(void *position) {
+    f32 coord;
     f32 z;
-    f32 negBound;
-    f32 bound;
+    f32 negPlayAreaBound;
+    f32 playAreaBound;
     s32 inRange;
     f32 x;
     f32 zCoord;
@@ -1468,24 +1468,24 @@ s32 isTileClearAtPosition(void *position) {
 
     if (isWaveTableWorkspaceReady() != 0) {
         inRange = 0;
-        bound = playAreaHalfExtent;
-        scratch = gridCellSize;
-        bound *= scratch;
-        negBound = lbl_80564B6C;
-        bound *= negBound;
-        negBound = -bound;
-        scratch = *(f32 *)position;
-        if ((scratch > negBound) && (scratch < bound)) {
+        playAreaBound = playAreaHalfExtent;
+        coord = gridCellSize;
+        playAreaBound *= coord;
+        negPlayAreaBound = lbl_80564B6C;
+        playAreaBound *= negPlayAreaBound;
+        negPlayAreaBound = -playAreaBound;
+        coord = *(f32 *)position;
+        if ((coord > negPlayAreaBound) && (coord < playAreaBound)) {
             z = *(f32 *)((u8 *)position + 8);
-            if ((z > negBound) && (z < bound))
+            if ((z > negPlayAreaBound) && (z < playAreaBound))
                 inRange = 1;
         }
         if (inRange != 0) {
             x = *(f32 *)position;
-            scratch = gridCellSize;
+            coord = gridCellSize;
             zCoord = *(f32 *)((u8 *)position + 8);
-            cellX = (s32)(x / scratch);
-            cellZ = (s32)(zCoord / scratch);
+            cellX = (s32)(x / coord);
+            cellZ = (s32)(zCoord / coord);
             blockX = (s16)((s16)(cellX & ~7) + 4);
             blockZ = (s16)((s16)(cellZ & ~7) + 4);
             tileFlags = *(u32 *)((u8 *)findGridCell(blockX, blockZ, 4) + 8);
