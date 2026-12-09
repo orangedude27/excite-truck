@@ -496,7 +496,7 @@ extern void Abend_Panic(const char *, ...);
     checkDuplicateNumbers();
     fn_8013C8B8();
 }
-__declspec(section ".sdata") extern char lbl_80558BD4[];
+__declspec(section ".sdata") extern char STR_DRIVER[];
 __declspec(section ".sdata") extern char lbl_80558BE0[];
 extern void registerDriverFromNode(void *);
 extern void registerVehicleFromNode(void *);
@@ -514,7 +514,7 @@ extern "C" void registerDriversAndVehicles(void **arg0) {
     int i;
     i = 0;
     for (; (child = ((List *)arg0)->get(i)) != 0; i++) {
-        if (stricmp(((Node *)child)->name(), lbl_80558BD4) == 0) {
+        if (stricmp(((Node *)child)->name(), STR_DRIVER) == 0) {
             registerDriverFromNode(child);
         } else if (stricmp(((Node *)child)->name(), lbl_80558BE0) == 0) {
             registerVehicleFromNode(child);
