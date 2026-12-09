@@ -3219,7 +3219,7 @@ void fn_802D3144(void) {
     lbl_8055FD88 = lbl_8055FD86;
     gRenderRequest[0] = 1;
 }
-int fn_802D31D8(void)
+int gxSetupAlphaOverlayState(void)
 {
     typedef struct { unsigned char r, g, b, a; } Color4;
     sSkipRenderStateSync = 1;
