@@ -9,7 +9,7 @@ typedef struct { GXDescCopy desc; GXMatrix4Copy fmt; GXMatrix4Copy proj; GXMatri
 void *fn_80128668(void *);
 void fn_80128670(int);
 extern void *lbl_8055FED8;
-extern float lbl_804DB6A0[];
+extern float splitRegionTable[];
 /* Scalar deleting-style helper: zero the first three fields when non-null,
  * then free storage via fn_80128668 (operator delete, mode 3) if deletingFlag > 0. */
 void *fn_802DD4A0(void *object, int deletingFlag) {
@@ -102,9 +102,9 @@ void initSplitScreenRegions(int numRegions) {
     one = lbl_8056508C;
     two = lbl_80565094;
     negOne = lbl_80565088;
-    *(int *)((char *)lbl_804DB6A0 + 0x90) = numRegions;
-    entry = lbl_804DB6A0;
-    for (i = 0; i < (regionCount = *(int *)((char *)lbl_804DB6A0 + 0x90)); entry += 9, i++) {
+    *(int *)((char *)splitRegionTable + 0x90) = numRegions;
+    entry = splitRegionTable;
+    for (i = 0; i < (regionCount = *(int *)((char *)splitRegionTable + 0x90)); entry += 9, i++) {
         if (regionCount < 3) {
             entry[0] = negOne; entry[1] = one; entry[4] = zero; entry[5] = one;
         } else if (i % 2 == 0) {
@@ -126,7 +126,7 @@ void initSplitScreenRegions(int numRegions) {
 
 void fn_802DD738(int index, float value) {
     /* Set the +0x20 field of the index-th 0x24-byte entry in the texture-copy cache table. */
-    *(float *)((char *)lbl_804DB6A0 + (index * 0x24) + 0x20) = value;
+    *(float *)((char *)splitRegionTable + (index * 0x24) + 0x20) = value;
 }
 
 void fn_802DD750(void) {
@@ -156,8 +156,8 @@ void fn_802DD754(void)
   int found;
   float *base;
   one = 1;
-  entry = lbl_804DB6A0;
-  for (found = *((int *) (((char *) lbl_804DB6A0) + 0x90)); found > 0; found--, entry += 9)
+  entry = splitRegionTable;
+  for (found = *((int *) (((char *) splitRegionTable) + 0x90)); found > 0; found--, entry += 9)
   {
     if (entry[8] > lbl_80565098)
     {
@@ -171,7 +171,7 @@ void fn_802DD754(void)
   if (found != 0)
   {
     fn_802DE788();
-    base = lbl_804DB6A0;
+    base = splitRegionTable;
     for (i = 0; i < 5; i++)
     {
       texObj = lbl_8055FED8;
@@ -181,7 +181,7 @@ void fn_802DD754(void)
       GXCopyTex(*((void **) (((char *) texObj) + 0x40)), 0);
       *((unsigned char *) (((char *) texObj) + 0x4D)) = one;
       GXLoadTexObj(lbl_8055FED8, 0);
-      entry = lbl_804DB6A0;
+      entry = splitRegionTable;
       for (j = 0; j < (*((int *) (((char *) base) + 0x90))); j++)
       {
         ((void (*)(void *, int, float, float)) fn_802DD898)(entry, new_var, (float) (one << i), lbl_80565094);
@@ -640,7 +640,7 @@ void fn_802DD898(void *arg0, float farg0, float farg1)
 #pragma scheduling on
 void fn_802DE774(void) {
     /* Clear the texture-copy cache by resetting its valid-entry count to zero. */
-#define gTexCopyCache lbl_804DB6A0
+#define gTexCopyCache splitRegionTable
     *(int *)((char *)gTexCopyCache + 0x90) = 0;
 #undef gTexCopyCache
 }

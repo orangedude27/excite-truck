@@ -164,7 +164,7 @@ void fn_802C2C60(void) { initSplitScreenRegions(); }
 
 /* Tail-call wrapper: forwards the region index (r3) and float value (f1) left
    by the caller to fn_802DD738, which stores it in the texture-copy cache
-   table at lbl_804DB6A0. */
+   table at splitRegionTable. */
 void fn_802C2C64(void) { fn_802DD738(); }
 
 /* No-op tail-call wrapper: forwards to the empty fn_802DD750, so the arguments
