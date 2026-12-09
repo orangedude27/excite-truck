@@ -301,18 +301,22 @@ void fn_801334F4(int groupId, int valueId, char *outBuf, int outSize) {
  * int/float/bool readings, mark its type as OPTIONS_VALUE_STRING (3), and warn
  * via lbl_8032B8F8 if the input was truncated (longer than 15 chars). */
 int setStringOption(int section, int key, char *valueStr) {
-    void *entry;
+    /* Set an options entry (section, key) to a string value: copy up to 0x10 bytes
+     * into the entry's text buffer (null-terminated), refresh its int/float/bool
+     * readings, mark its type as OPTIONS_VALUE_STRING, and warn if the input was
+     * truncated (longer than 15 chars). */
+    OptionEntry *entry;
     int savedSection = section;
     int savedKey = key;
-    findOrAddOption(&entry, savedSection, savedKey);
-    strncpy((char *)entry + 0x14, valueStr, 0x10);
-    *((char *)entry + 0x23) = 0;
-    *(int *)((char *)entry + 0xC) = optionStringToInt((char *)entry + 0x14);
-    *(float *)((char *)entry + 0x10) = optionStringToFloat((char *)entry + 0x14);
-    *((unsigned char *)entry + 8) = optionStringToBool((char *)entry + 0x14);
-    *(int *)entry = 3;
+    findOrAddOption((void **)&entry, savedSection, savedKey);
+    strncpy(entry->text, valueStr, 0x10);
+    entry->text[0xF] = 0;
+    entry->intValue = optionStringToInt(entry->text);
+    entry->floatValue = optionStringToFloat(entry->text);
+    entry->boolValue = optionStringToBool(entry->text);
+    entry->valueType = OPTIONS_VALUE_STRING;
     if (strlen(valueStr) > 15) {
-        Abend_Log(lbl_8032B8F8, valueStr, (char *)entry + 0x14);
+        Abend_Log(lbl_8032B8F8, valueStr, entry->text);
     }
 }
 
