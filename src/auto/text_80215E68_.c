@@ -43,7 +43,7 @@ extern s32 fn_802C2B48(void);
 extern s32 fn_80211F64(void);
 extern s32 processUiInput(void);
 extern s32 fn_80129AFC(void);
-extern void fn_80218370(void *);
+extern void updateUiGroupWidgets(void *);
 extern s32 fn_802E97B4(void);
 extern void fn_802166B8(void);
 /* Vtable for the 0x18-byte objects in the 16-element pool at base+0x200:
@@ -389,7 +389,7 @@ void fn_8021662C(void) {
     if (sPrimaryUiGroup != 0) fn_80129AFC();
     fn_802161CC(0);
     if (sPrimaryUiGroup != 0) {
-        fn_80218370(sPrimaryUiGroup);
+        updateUiGroupWidgets(sPrimaryUiGroup);
     }
     if (savedFrameState == (s32)lbl_8055EF78) {
         if ((s32)lbl_8055EF70 == 0) fn_802166B8();

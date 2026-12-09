@@ -1110,7 +1110,7 @@ int fn_8021832C(void *menuGroup) {
 
 extern void selectPreviousMenuEntry(void *);
 #pragma cplusplus on
-extern "C" void fn_80218370(void *menuGroup) {
+extern "C" void updateUiGroupWidgets(void *menuGroup) {
     class Entry {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
