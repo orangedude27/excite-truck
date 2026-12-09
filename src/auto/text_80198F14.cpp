@@ -4336,7 +4336,7 @@ extern "C" void testShapeNodeContact(void*, s32);
 extern "C" void Abend_Log(const char*, ...);
 extern "C" const char lbl_80333650[];
 #pragma scheduling on
-extern "C" void fn_801A1ABC(void* object, void* shapeNode) {
+extern "C" void dispatchCollisionByShapeType(void* object, void* shapeNode) {
     /* Dispatch collision handling by 4-byte shape type tag at shapeNode+0x18.
      * Some types are no-ops; others call the corresponding shape handler.
      * 'GRUP' forwards to its child shape pointer at shapeNode+0x17C.
