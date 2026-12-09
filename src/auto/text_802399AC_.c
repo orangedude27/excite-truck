@@ -90,7 +90,7 @@ extern s32 fn_8021521C(s32, s32, s32);
 extern s32 fn_8027B9EC(s32);
 extern s32 hasTrackMusicSongs(void);
 extern s32 disableActiveWindowGroup(s32);
-extern s32 fn_80214B94(s32);
+extern s32 enableActiveWindowGroup(s32);
 extern void *lbl_8055BAC8;
 #pragma push
 #pragma small_data off
@@ -1147,7 +1147,7 @@ void fn_8023B21C(void) {
 /* If fn_802399AC() is nonzero or this object's flag at +0x1C is set, disable UI slot 6; otherwise enable it. */
 void fn_8023B220(void *object) {
     if ((fn_802399AC() != 0) || (*(unsigned char *)((char *)object + 0x1C) != 0)) {
-        fn_80214B94(6);
+        enableActiveWindowGroup(6);
         fn_80214AF0(6);
         return;
     }
@@ -1294,7 +1294,7 @@ extern "C" void fn_8023B40C(void *widget) {
     s32 selectedTrack;
     musicState = hasTrackMusicSongs();
     if ((unsigned int)musicState == 1) {
-        fn_80214B94(3);
+        enableActiveWindowGroup(3);
     } else {
         optionObject = *(void **)((char *)widget + 0x1C);
         ((Obj *)optionObject)->setB(0);

@@ -12,7 +12,7 @@ extern char lbl_8055BE88;
 extern s32 lbl_8055F26C;
 s32 MRollBothControllersReady(void);
 s32 disableActiveWindowGroup(s32);
-s32 fn_80214B94(s32);
+s32 enableActiveWindowGroup(s32);
 typedef s32 (*UnkFunc)(s32);
 extern float lbl_80563898;
 extern float lbl_805638A8;
@@ -796,7 +796,7 @@ s32 fn_802476FC(void) {
     UnkFunc setItemState;
     if (MRollBothControllersReady() != 0 && lbl_8055F26C > 0) hasMultiplayerMenu = 1;
     if (hasMultiplayerMenu) setItemState = disableActiveWindowGroup;
-    else setItemState = fn_80214B94;
+    else setItemState = enableActiveWindowGroup;
     return (setItemState(4), 0);
 }
 
