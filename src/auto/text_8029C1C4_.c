@@ -1674,12 +1674,12 @@ void fn_8029E8E0(float *arg0, int arg1) {
     }
     DrawList_RestoreNormalMode();
 }
-extern void fn_8029EC64(void *, void *, int);
+extern void spawnWaterContactSplash(void *, void *, int);
 extern float lbl_805646A8;
 #pragma scheduling on
 void fn_8029EA34(void *area, void **__restrict targetRef) {
     /* If target (*targetRef) is within area's XZ radius, test each of its 4
-     * 0x3C-byte entries (flag at +0x9C, bit 3 clear) against area via fn_8029EC64. */
+     * 0x3C-byte entries (flag at +0x9C, bit 3 clear) against area via spawnWaterContactSplash. */
     void *target = *targetRef;
     float radius, areaX, targetX, areaZ, targetZ, radiusSq, dz, dx, dzSq, dxSq, distSq;
     int offset, index;
@@ -1701,7 +1701,7 @@ void fn_8029EA34(void *area, void **__restrict targetRef) {
         do {
             void *base = *targetRef;
             if (!(*(unsigned int *)((char *)base + offset + 0x9C) & 8))
-                ((void (*)(void *, void *, int))fn_8029EC64)(area, base, index);
+                ((void (*)(void *, void *, int))spawnWaterContactSplash)(area, base, index);
             index++;
             offset += 0x3C;
         } while (index < 4);
@@ -1814,7 +1814,7 @@ int fn_8029EAE8(void *object) {
  * forward by pose[20]-scaled distances, the side sign coming from the point's own X.
  * pointHead/pitchCopy/entryBase repeat the point address and a matrix element only
  * to keep MWCC's register allocation identical to the original. */
-void fn_8029EC64(void *area, void *object, int pointIndex)
+void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 {
   struct Locals
   {
