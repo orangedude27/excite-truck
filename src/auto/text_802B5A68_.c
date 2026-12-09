@@ -66,7 +66,7 @@ extern char lbl_8034A8B0[];
 extern float lbl_80564C98;
 #define FRAME_STEP lbl_80564C98 /* 0.05: step added per frame (max clamp is 10) */
 extern void formatDebugTextEntry(void *, const char *, ...);
-extern s32 fn_802B05E4(void);
+extern s32 isSoftWaterMapPresent(void);
 extern s32 rebuildDebugWaterLayerList(void);
 
 extern char lbl_8055FA31;
@@ -955,12 +955,14 @@ void fn_802B6AC0(void) {
     struct Entry { char name[0x20]; u32 width; u32 height; u8 pixels[1]; };
     struct Scratch { char path[0x20]; char formatBuffer[0x40]; char imageBuffer[0x40]; } scratch;
     float seconds;
+    s32 val;
     s32 below;
+    s32 zero;
     s32 *state;
     s32 result;
     s32 mode;
     s32 index;
-    u32 row;
+    
     u32 column;
     u32 height;
     u32 width;
@@ -971,13 +973,17 @@ void fn_802B6AC0(void) {
     char *entryName;
     struct Entry *entry;
     struct Texture *texture;
-    seconds = (float)KERNEL_GetTimeMs() / lbl_80564C70;
+    char c;
+    char c2;
+    val = KERNEL_GetTimeMs();
+    seconds = (float)val / lbl_80564C70;
     below = seconds - *(float *)((u8 *)&lbl_8055FA18 + 4) < lbl_8055FA18;
     if (below)
         return;
-    seconds = (float)KERNEL_GetTimeMs() / lbl_80564C70;
-    state = (s32 *)&lbl_804BE7D8;
-    state[1] = 0;
+    val = KERNEL_GetTimeMs();
+    zero = 0;
+    seconds = (float)val / lbl_80564C70;
+    (state = (s32 *)&lbl_804BE7D8)[1] = 0;
     *(float *)((u8 *)&lbl_8055FA18) = seconds;
     mode = fn_802B6A70(gDebugViewMode);
     ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, mode);
@@ -992,7 +998,6 @@ void fn_802B6AC0(void) {
                 s32 remaining = 0x20;
                 char *dst = entry->name;
                 char *src = scratch.path;
-                char c;
                 goto copy;
                 dec:
                 if (--remaining <= 0) {
@@ -1026,7 +1031,7 @@ void fn_802B6AC0(void) {
                 }
                 {
                     u32 byteOffset = 0;
-                    for (row = 0; row < entry->width; row++, byteOffset += 4) {
+                    for (mode = 0; mode < entry->width; mode++, byteOffset += 4) {
                         for (column = 0; column < entry->height; column++) {
                             pixel = *(u32 *)((u8 *)texture->pixels + byteOffset +
                                 ((texture->height - 1 - column) * texture->width * 4));
@@ -1037,7 +1042,7 @@ void fn_802B6AC0(void) {
                             if (component > color) color = component;
                             component = pixel >> 24;
                             if (component > color) color = component;
-                            entry->pixels[row + column * entry->width] = (u8)color;
+                            entry->pixels[mode + column * entry->width] = (u8)color;
                         }
                     }
                 }
@@ -1053,7 +1058,6 @@ void fn_802B6AC0(void) {
                 }
                 if (remaining > 0) {
                     char *src = suffix;
-                    char c2;
                     goto copy2;
                     dec2:
                     if (--remaining <= 0) {
@@ -1399,7 +1403,8 @@ s32 fn_802B7694(void) {
     return triggered;
 }
 
-#pragma optimization_level 2
+#pragma push
+#pragma opt_propagation off
 void fn_802B773C(void) {
     struct StateBuf {
         s32 f0;
@@ -1409,13 +1414,9 @@ void fn_802B773C(void) {
         u8 pad[0x24];
         s8 f34;
     };
-    struct TblHeader {
-        s32 entries;
-        s32 count;
-    };
     f32 sp8[3];
     struct StateBuf *state = (struct StateBuf *)gDebugInputState;
-    u8 previous = lbl_8055FA58;
+    s32 previous = lbl_8055FA58;
 
     lbl_8055FA58 = 0;
     if (state->f34 != 0)
@@ -1443,11 +1444,11 @@ void fn_802B773C(void) {
         fn_802B7434();
     } else if ((state->f3 & 2) == 0) {
         fn_802B6F34(sp8,
-                    (u8 *)(lbl_804BE7D8 + lbl_8055FA2C * 0x128),
+                    (u8 *)(lbl_804BE7D8 + ((lbl_8055FA2C * 37) << 3)),
                     (void (*)(s16, s16, u8))fn_802B7420);
     }
 }
-#pragma optimization_level reset
+#pragma pop
 extern s32 fn_802B6270(void);
 #pragma cplusplus on
 extern "C" void fn_802B7884(void *arg0) {
@@ -2339,7 +2340,7 @@ void fn_802B8AE0(const char *arg0, s32 arg1)
   u8 b29;
   u8 b30;
   u8 b31;
-  if (fn_802B05E4() != 0)
+  if (isSoftWaterMapPresent() != 0)
   {
     return;
   }

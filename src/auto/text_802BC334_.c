@@ -3,7 +3,7 @@ void fn_802BD814(void);
 extern int lbl_8034AC48, lbl_8055FAA8, lbl_8055FAAC;
 extern void initTreeHit(void);
 extern void fn_802B8AE0(void *, void *);
-extern int fn_802B05E4(void);
+extern int isSoftWaterMapPresent(void);
 extern int fn_802BD210();
 extern void fn_802C2914(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -973,7 +973,7 @@ void fn_802BDBA8(void) {
 #define InitTreeHit     initTreeHit
 #define InitTreeDesc    fn_802BCBDC
 #define RegisterCounter fn_802B8AE0
-#define HasMapTexture   fn_802B05E4
+#define HasMapTexture   isSoftWaterMapPresent
 #define LoadTreeList    fn_802BD210
 #define AllocNamed      operatorNew
 #define InitDispatch    fn_802C2914

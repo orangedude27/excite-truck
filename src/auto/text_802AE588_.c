@@ -144,7 +144,7 @@ extern void fn_802AE64C(void *);
 extern void setDrawListColor(int);
 extern void setLightAmbientColor(int);
 extern void fn_802C10C4(void);
-extern char fn_802B05E4(void);
+extern char isSoftWaterMapPresent(void);
 extern void fn_802BF40C(void);
 extern void fn_802C2410(void);
 extern void fn_802BDC60(void);
@@ -240,12 +240,12 @@ void fn_802C29A0(void);
 void initObjectGridPool(void);
 #pragma scheduling invalid_target
 /* World-grid startup: reset the state flag (fn_802BA004), build the fallback
- * grid-entry list when the "swlmap.tex" present flag (fn_802B05E4) is clear,
+ * grid-entry list when the "swlmap.tex" present flag (isSoftWaterMapPresent) is clear,
  * then finish node accounting (fn_802C29A0) and build/sort the water list
  * (initObjectGridPool). */
 void fn_802AE774(void) {
     fn_802BA004();
-    if (((int (*)(void))fn_802B05E4)() == 0) {
+    if (((int (*)(void))isSoftWaterMapPresent)() == 0) {
         fn_802BA348();
     }
     fn_802C29A0();
@@ -271,7 +271,7 @@ void fn_802AE7C0(void) {
 #pragma processor 750
 /* Default start-up of the world grid / water subsystems, used when the 'FRAG'
  * resource is missing (see loadEBResource).  It remembers whether the "swlmap.tex"
- * texture is in the archive (lbl_8055F980, read back by fn_802B05E4), builds the
+ * texture is in the archive (lbl_8055F980, read back by isSoftWaterMapPresent), builds the
  * grid pyramid's per-level offsets and allocates its buffer (fn_802AE5E0),
  * starts the subsystems, then takes the "water_layer" handle from the game
  * config (lbl_8055CD78, -1 when there is none) and the "crystal_mode" flag
@@ -342,7 +342,7 @@ void fn_802AE7C0(void) {
 void fn_802AE9D0(void) {
     lbl_8055CD78 = (void *)-1;
     fn_802C10C4();
-    if (((int (*)(void))fn_802B05E4)() == 0)
+    if (((int (*)(void))isSoftWaterMapPresent)() == 0)
         fn_802BF40C();
     fn_802C2410();
     fn_802BDC60();
@@ -1596,7 +1596,7 @@ void* fn_802B05DC(void) {
     return lbl_8055CD78;
 }
 
-char fn_802B05E4(void) {
+char isSoftWaterMapPresent(void) {
     /* Returns lbl_8055F980, the startup flag (set by fn_8012C33C on
      * "swlmap.tex") recording whether the soft-water map texture is present;
      * callers use it to pick the no-texture fallback when it is 0. */

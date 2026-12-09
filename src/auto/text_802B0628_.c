@@ -60,7 +60,7 @@ extern float lbl_80564BC8;
 extern float lbl_80564BCC;
 void fn_802B111C(void *);
 void fn_802B110C(void (*)(void *), void *);
-extern char fn_802B05E4(void);
+extern char isSoftWaterMapPresent(void);
 void fn_802B8AE0(void *, void *);
 void fn_802B0710(void);
 int fn_802B0628(int arg0) {
@@ -333,7 +333,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
                     } while (p < (int *)(obj + 0xA38));
                 }
             }
-            *obj = (((int (*)(void))fn_802B05E4)() == 0 && ((int (*)(void))fn_802B06D4)() == 0);
+            *obj = (((int (*)(void))isSoftWaterMapPresent)() == 0 && ((int (*)(void))fn_802B06D4)() == 0);
             idx = 1;
             while (1) {
                 void *mat;
@@ -428,7 +428,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
 
 extern void *gEntryList;
 extern char lbl_8055F980;
-char fn_802B05E4(void);
+char isSoftWaterMapPresent(void);
 char fn_802B05EC(void);
 void fn_802B0904(void);
 void fn_802BAFA0(void);
@@ -503,7 +503,7 @@ void fn_802B11BC(void *arg0) {
     found = 0;
     ((int *)arg0)[0xa38 / 4] = 0;
     ((int *)arg0)[0x328 / 4] = 0;
-    if (((int *)arg0)[1] == -2 || ((int (*)(void))fn_802B05E4)() != 0 || ((int (*)(void))fn_802B05EC)() != 0) {
+    if (((int *)arg0)[1] == -2 || ((int (*)(void))isSoftWaterMapPresent)() != 0 || ((int (*)(void))fn_802B05EC)() != 0) {
         found = 1;
     }
     ((char *)arg0)[1] = (char)found;

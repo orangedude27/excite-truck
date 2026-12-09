@@ -201,7 +201,7 @@ void loadMatMapLayers(void) {
     #define sPanic Abend_Panic
     #define sGetTextureIndex getTextureSlotTexObj
     #define sLoadTexture loadTextureByPath
-    #define sIsSoftWaterMapPresent fn_802B05E4
+    #define sIsSoftWaterMapPresent isSoftWaterMapPresent
     /* Loads the six material-map layers (matmap/matmap2 times b/g/r), saving each
      * layer's file handle and the texture index it maps to, panicking when a layer
      * texture is missing; finally caches the soft-water-map present flag. */
