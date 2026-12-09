@@ -78,7 +78,7 @@ extern "C" void fn_8028E398(void*);
 extern "C" int lbl_80349B28[];
 extern "C" void* s_terrainTrailHandlers[];
 extern "C" int EventUnInstallHandler(void*);
-extern "C" s32 fn_802A1C30(void*);
+extern "C" s32 terrainTrailEventHandler(void*);
 extern "C" void fn_802A1DC0(void);
 extern "C" f32 lbl_80564728; extern "C" f32 lbl_8056472C, lbl_80564750, lbl_80564788, lbl_805647E8, lbl_805647EC, lbl_805647F0, lbl_805647C4; extern "C" char lbl_80349A40[]; 
 extern "C" const char lbl_80349A28[];
@@ -213,7 +213,7 @@ loop:
     fn_80287B38((void *)emitWheelTrailEffectsPerFrame);
     fn_802A1CC4();
     {
-        register void *callback = (void *)fn_802A1C30;
+        register void *callback = (void *)terrainTrailEventHandler;
         Event_RegisterHandler(callback, 5);
     }
 }
@@ -227,7 +227,7 @@ extern "C" void fn_802A1660(void) {
     register void **slot;
     register int slotIndex;
     register int nullSlot = 0;
-    EventUnInstallHandler((void *)fn_802A1C30);
+    EventUnInstallHandler((void *)terrainTrailEventHandler);
     fn_802A1DC0();
     slot = s_terrainTrailHandlers;
     slotIndex = 0;
@@ -483,7 +483,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     }
 }
 
-extern "C" s32 fn_802A1C30(void* arg0) {
+extern "C" s32 terrainTrailEventHandler(void* arg0) {
     /* Dispatch to a plane-sub handler selected by arg0+0x2C; call slot 6 or 7 based on
        whether the value at arg0+0x24 exceeds the threshold, then return 0x30. */
     struct TPlaneSubHandler {
