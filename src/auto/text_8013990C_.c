@@ -375,13 +375,16 @@ extern __declspec(section ".sdata") int lbl_8055E13C;
 extern const char lbl_8032C0F0[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Resolves a named entry from the primary handler if available, otherwise falls back to the default handler. */
+/* Resolves a named resource value: looks it up in the zone's resource table when
+ * that table is open (logging a miss), otherwise falls back to the default source. */
 extern "C" int *getResourceValue(int *outValue, int context, char *name) {
+    /* The zone's resource table as a dispatch object: slot 2 reports whether the
+     * name exists, slot 0 returns its value, slot 21 reads the default source's. */
     class Dispatch {
     public:
-        virtual int f0(char *);
+        virtual int getValue(char *);
         virtual int f1(char *);
-        virtual int f2(char *);
+        virtual int hasEntry(char *);
         virtual int f3(char *);
         virtual int f4(char *);
         virtual int f5(char *);
@@ -400,19 +403,19 @@ extern "C" int *getResourceValue(int *outValue, int context, char *name) {
         virtual int f18(char *);
         virtual int f19(char *);
         virtual int f20(char *);
-        virtual int f21(char *);
+        virtual int getDefault(char *);
     };
 
     *outValue = 0;
-    if (lbl_8055E138 != 0 && *name != 0) {
-        if (((Dispatch *)lbl_8055E138)->f2(name) != 0) {
-            *outValue = ((Dispatch *)lbl_8055E138)->f0(name);
+    if (gResourceTable != 0 && *name != 0) {
+        if (((Dispatch *)gResourceTable)->hasEntry(name) != 0) {
+            *outValue = ((Dispatch *)gResourceTable)->getValue(name);
         } else {
             Abend_Log(lbl_8032C0F0, context, name, &lbl_8042F7C0);
         }
     }
     if (*outValue == 0)
-        *outValue = ((Dispatch *)lbl_8055E13C)->f21(name);
+        *outValue = ((Dispatch *)gResourceSource)->getDefault(name);
     return outValue;
 }
 #pragma cplusplus reset
