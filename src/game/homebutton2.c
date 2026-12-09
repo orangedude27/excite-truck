@@ -60,7 +60,7 @@ s32 fn_802EC4E8(s32 arg0) {
 }
 #pragma dont_inline reset
 extern s32 lbl_80558898[];
-extern s32 lbl_805600E0, lbl_805600E4;
+extern s32 gHomeBtn2UiBuffer, lbl_805600E4;
 extern u8 lbl_805600EC;
 extern u8 lbl_8055D2F0;
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
@@ -153,7 +153,7 @@ void initHomeButtonChannel2(void) {
     fn_801282F4();
 
     buffer = (void *)operatorNewArray(0x19000, uiBufferName);
-    lbl_805600E0 = (s32)buffer;
+    gHomeBtn2UiBuffer = (s32)buffer;
     memset(buffer, zero, 0x19000);
     lbl_805600E4 = fn_802EC4E8((s32)uiResPath);
     fn_800C64F4(resources);
@@ -164,7 +164,7 @@ extern void fn_800C657C(void);
 extern void freeNewArrayBlock(s32);
 extern char lbl_8034EB28[];
 extern char gHomeBtn2Callbacks[];
-extern s32 lbl_805600E0;
+extern s32 gHomeBtn2UiBuffer;
 extern s32 lbl_805600E4;
 extern u8 lbl_805600EC;
 extern s32 lbl_80558898[];
@@ -224,8 +224,8 @@ void shutdownHomeButtonChannel2(void) {
         freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 4));
     freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 8));
     freeNewArrayBlock(*(s32 *)(gHomeBtn2Resources + 12));
-    if (lbl_805600E0 != 0)
-        freeNewArrayBlock(lbl_805600E0);
+    if (gHomeBtn2UiBuffer != 0)
+        freeNewArrayBlock(gHomeBtn2UiBuffer);
     if (lbl_805600E4 != 0)
         freeNewArrayBlock(lbl_805600E4);
 }
@@ -277,7 +277,7 @@ void HomeMenu_processRequest(void) {
             Abend_Log(logFormat, statusText);
             HomeMenu_active = 1;
             for (channel = 0; channel < 4; channel++) WPADControlMotor(channel, 0);
-            fn_800C6774(lbl_805600E4, lbl_805600E0, 0x19000);
+            fn_800C6774(lbl_805600E4, gHomeBtn2UiBuffer, 0x19000);
             fn_800C65C4();
             HomeMenu_isWidescreen();
             fn_800C675C();
