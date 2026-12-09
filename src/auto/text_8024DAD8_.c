@@ -410,7 +410,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     return screen;
 }
 
-void *destroyMenuScreenObject(void *screen, s32 deleteFlag) {
+/* Destroy a menu screen object: restore its two base vtables, release the resource at +0xCC, drop the shared record table's refcount (cleaning it up at zero), release the art set at +0x24 and the object at +0x20, then free the object when deleteFlags > 0. Unlike destroyMenuScreen it leaves the global current-screen pointer alone. */ void *destroyMenuScreenObject(void *object, s32 deleteFlags) {
     extern unsigned char sMenuScreenVtbl[];
     extern unsigned char sMenuEntityVtbl[];
     extern s32 fn_80128670(s32);
@@ -422,22 +422,22 @@ void *destroyMenuScreenObject(void *screen, s32 deleteFlag) {
      * clean it up on zero, then release the art set at +0x24 and the object at
      * +0x20), and free the object itself when deleteFlag is positive. Unlike
      * destroyMenuScreen this does not clear the global current-screen pointer. */
-    if (screen != 0) {
-        *(void **)screen = sMenuScreenVtbl;
-        fn_80128670(*(s32 *)((u8 *)screen + 0xCC));
+    if (object != 0) {
+        *(void **)object = sMenuScreenVtbl;
+        fn_80128670(*(s32 *)((u8 *)object + 0xCC));
         if (--sMenuRecordRefs == 0) {
             CleanupEntries(sMenuRecords);
             sMenuRecords = 0;
         }
-        if (screen != 0) {
-            *(void **)screen = sMenuEntityVtbl;
-            fn_80128670(*(s32 *)((u8 *)screen + 0x18));
-            releaseArtSet(*(s32 *)((u8 *)screen + 0x24));
-            fn_802CAC54(*(s32 *)((u8 *)screen + 0x20));
+        if (object != 0) {
+            *(void **)object = sMenuEntityVtbl;
+            fn_80128670(*(s32 *)((u8 *)object + 0x18));
+            releaseArtSet(*(s32 *)((u8 *)object + 0x24));
+            fn_802CAC54(*(s32 *)((u8 *)object + 0x20));
         }
-        if (deleteFlag > 0) fn_80128668(screen);
+        if (deleteFlags > 0) fn_80128668(object);
     }
-    return screen;
+    return object;
 }
 
 #pragma push
