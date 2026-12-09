@@ -1074,7 +1074,7 @@ int handleEffectEvent(EffectEventParams *request) {
     unsigned char *effectRecord;
     int burst;
     short spawnKind;
-    Unk802A0794Params paramsCopy;
+    EffectEventParams paramsCopy;
     int w5, w4, w3, w2, w1, w0;
     effectRecord = (unsigned char *)findTrackEffectRecord(request->unk_0x1C);
     w0 = ((volatile int *)request)[0];
