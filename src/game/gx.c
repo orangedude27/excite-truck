@@ -3325,9 +3325,14 @@ void gxDrawFullscreenQuad(void) {
     gGxParams[0] = 1;
     gXformDirty = 1;
 }
-void gxCompositeAlphaOverlay(s32 arg0) {
+/* Finish the alpha-overlay pass: copy the framebuffer's viewport region into the
+   screen texture, set TEV/blend state to tint it with the overlay color, and
+   draw it back over the screen as a fullscreen quad. */
+void gxCompositeAlphaOverlay(s32 tintColor) {
+    /* GXColor-sized byte struct, used only for the GXSetTevColor call below. */
     typedef struct { unsigned char r, g, b, a; } Color4;
 
+    /* gGxParams +0x1C/+0x20/+0x24/+0x28 hold the viewport x, y, width, height. */
     GXSetTexCopySrc((u16)*(int *)(gGxParams + 0x1C), (u16)*(int *)(gGxParams + 0x20), (u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28));
     GXSetTexCopyDst((u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28), 0x27, 0);
     GXCopyTex((void *)gGxScreenTexBuffer, 0);
@@ -3346,7 +3351,8 @@ void gxCompositeAlphaOverlay(s32 arg0) {
     GXSetBlendMode(1, 4, 5, 3);
     GXSetZMode(0, 3, 0);
     GXSetTexCoordGen2(0, 1, 0xC, 0x3C, 0, 0x7D);
-    ((void (*)(int, Color4))GXSetTevColor)(1, ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0));
+    /* gxArgbToRgba returns the tint as a word; pass it to GXSetTevColor as a GXColor. */
+    ((void (*)(int, Color4))GXSetTevColor)(1, ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)tintColor));
     gxDrawFullscreenQuad();
 }
 
