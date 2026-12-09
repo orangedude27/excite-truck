@@ -171,7 +171,7 @@ void fn_801E353C(long, float);
 void fn_801E34E4(void *, long);
 #pragma push
 #pragma scheduling invalid_target
-void fn_801EC4A8(void *curve, long param) {
+void applyRotationCurve(void *curve, long param) {
     /* Clamp curve->input between the curve's min and max, locate its segment in
      * the point table, linearly interpolate the output, apply it as a negated
      * Z-rotation to the target object, and update the object with param. */
@@ -1063,13 +1063,13 @@ void fn_801ED718(void *arg0)
     fn_802C70AC(*((int *) (o + 0x178)), o + 4, res, -1);
     fn_802C70AC(*((int *) (*((char **) (o + 0x16C)) + 4)), o + 4, 0, *((int *) (*((char **) (o + 0x3C)) + 0x29C)) & ~0x20060);
   }
-  fn_801EC4A8(o + 0x18C, (long) (o + 4));
-  fn_801EC4A8(o + 0x1E0, (long) (o + 4));
-  fn_801EC4A8(o + 0x234, (long) (o + 4));
-  fn_801EC4A8(o + 0x288, (long) (o + 4));
-  fn_801EC4A8(o + 0x2DC, (long) (o + 4));
-  fn_801EC4A8(o + 0x330, (long) (o + 4));
-  fn_801EC4A8(o + 0x384, (long) (o + 4));
+  applyRotationCurve(o + 0x18C, (long) (o + 4));
+  applyRotationCurve(o + 0x1E0, (long) (o + 4));
+  applyRotationCurve(o + 0x234, (long) (o + 4));
+  applyRotationCurve(o + 0x288, (long) (o + 4));
+  applyRotationCurve(o + 0x2DC, (long) (o + 4));
+  applyRotationCurve(o + 0x330, (long) (o + 4));
+  applyRotationCurve(o + 0x384, (long) (o + 4));
   if ((*((unsigned short *) ((*((char **) (o + 0x3C))) + 0x6E))) & 2)
   {
     fn_801E34E4(*((void **) (o + 0x180)), (long) (o + 4));
