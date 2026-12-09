@@ -122,7 +122,7 @@ extern char lbl_803339B8[];
 extern void fn_8019F03C();
 extern "C" s32 intersectRaySphere(s32, s32, s32, s32, void*, void*, f32);
 extern "C" f64 mslSqrt(f32);
-extern "C" void fn_8019ECC4(void*, s32, s32);
+extern "C" void initBaseShape(void*, s32, s32);
 extern char sSphrShapeVtable[];
 extern f32 lbl_80562314;
 extern f32 lbl_80562318;
@@ -2673,7 +2673,7 @@ extern "C" void fn_8019ECBC(void* obj, s32 value) {
 
 extern char sBaseShapeVtable[];
 #pragma use_lmw_stmw off
-extern "C" void fn_8019ECC4(void* shape, s32 owner, s32 swapBytes) {
+extern "C" void initBaseShape(void* shape, s32 owner, s32 swapBytes) {
     /* Shared base constructor: install the vtable at +0, optionally byte-swap
      * the five packed 32-bit words at +0x10..+0x23 (endian conversion of data
      * loaded from file), then set +8 = owner, +4 = 0 and +0xC = owner + 4. */
@@ -2728,7 +2728,7 @@ extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
     s32 copyFlag = arg2;
     void *self = arg0;
     u8 second, first, opposite, other;
-    ((void(*)(void*,s32,s32))fn_8019ECC4)(self, (s32)arg1, copyFlag);
+    ((void(*)(void*,s32,s32))initBaseShape)(self, (s32)arg1, copyFlag);
     *(void **)self = &sSphrShapeVtable;
     if (copyFlag != 0) {
         first = *(volatile u8 *)((u8 *)self + 0x24);
@@ -4146,7 +4146,7 @@ extern "C" void* fn_801A1520(void* self, void* unused, s32 doSwap) {
     u8 b28;
     u8 b25;
     u8 b29;
-    ((void(*)(void*,s32,s32))fn_8019ECC4)(self, (s32)unused, doSwap);
+    ((void(*)(void*,s32,s32))initBaseShape)(self, (s32)unused, doSwap);
     *(void**)self = &lbl_80333968;
     if (doSwap != 0) {
         b24 = *(u8*)((u8*)self + 0x24);
@@ -4430,7 +4430,7 @@ extern "C" void* fn_801A1CE4(void *shape, s32 owner, s32 swap) {
     // register, so all twenty bytes are read before any is written back.
     u8 b24, b28, b2c, b30, b34;
     u8 b25, b29, b2d, b31, b35;
-    ((void(*)(void*,s32,s32))fn_8019ECC4)(shape, owner, swap);
+    ((void(*)(void*,s32,s32))initBaseShape)(shape, owner, swap);
     *(void**)shape = &lbl_803338C0;
     if (swap != 0) {
         b24 = *(u8*)((u8*)shape + 0x24);
@@ -5025,13 +5025,13 @@ extern void fn_801E3FC8(s32, s32, s32, f32);
 extern s32 lbl_8055E598;
 __declspec(section ".data") extern char lbl_803337C8;
 extern "C" void* fn_801A2CC0(void* object, s32 arg1, s32 swapBytes) {
-    /* Initialize object (via fn_8019ECC4), set its vtable, and optionally byte-swap the two 4-byte fields at +0x24 and +0x28. */
+    /* Initialize object (via initBaseShape), set its vtable, and optionally byte-swap the two 4-byte fields at +0x24 and +0x28. */
     u8 byte24;
     u8 byte28;
     u8 byte25;
     u8 byte29;
 
-    ((void(*)(void*,s32,s32))fn_8019ECC4)(object, arg1, swapBytes);
+    ((void(*)(void*,s32,s32))initBaseShape)(object, arg1, swapBytes);
     *(void**)object = &lbl_803337C8;
     if (swapBytes != 0) {
         byte24 = *(u8*)((u8*)object + 0x24);
@@ -5757,7 +5757,7 @@ extern "C" void fn_801CFA48(void*);
 __declspec(section ".data") extern s32 lbl_80333728;
 /* Initialize a SeqHeap object: set its vtable and, when requested, set up the embedded heap at +0x40. */
 extern "C" void* fn_801A3F5C(void* thisPtr, s32 arg1, s32 initEmbeddedHeap) {
-    ((void(*)(void*,s32,s32))fn_8019ECC4)(thisPtr, arg1, initEmbeddedHeap);
+    ((void(*)(void*,s32,s32))initBaseShape)(thisPtr, arg1, initEmbeddedHeap);
     *(void**)thisPtr = &lbl_80333728;
     if (initEmbeddedHeap != 0) {
         *(void**)((u8*)thisPtr + 0x24) = (u8*)thisPtr + 0x40;
