@@ -51,7 +51,7 @@ int fn_8012F968(unsigned char *block) {
 extern int strlen(const char *);
 extern int fn_8012F968(unsigned char *);
 #pragma use_lmw_stmw off
-int fn_8012F9E8(unsigned char *decodedBytes, int maxDecodedBytes, unsigned char *encodedText) {
+int decodeBase64(unsigned char *decodedBytes, int maxDecodedBytes, unsigned char *encodedText) {
     /* Decodes a base64-like string (length multiple of 4) into bytes, returning 1 on success or 0 on bad length/invalid chars. */
     int encodedLen = strlen((const char *)encodedText);
     int ok = 1;

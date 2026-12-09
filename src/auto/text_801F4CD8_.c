@@ -57,7 +57,7 @@ extern char lbl_8033AC68[];
 extern char *lbl_8033AC9C[5];
 extern char lbl_8033AD08[];
 extern int stricmp(const char *, const char *);
-extern void fn_8012F9E8(void *, void *, void *);
+extern void decodeBase64(void *, void *, void *);
 extern void fn_801F7160(void *);
 extern void fn_801F7220(void *);
 extern void *findParamObject(void);
@@ -141,7 +141,7 @@ extern char lbl_8033AC68[];
 extern char *lbl_8033AC9C[5];
 extern char lbl_8033AD08[];
 extern int stricmp(const char *, const char *);
-extern void fn_8012F9E8(void *, void *, void *);
+extern void decodeBase64(void *, void *, void *);
 extern void freeNewArrayBlock(int);
 /* Look up an anchor style name in lbl_8033AC9C (5 entries); return 1-based index on match, or 0 after logging "mesh: invalid anchor style %s". */
 int getAnchorStyleIndex(const char *styleName) {
@@ -438,7 +438,7 @@ extern "C" int fn_801F52BC(void *self, int sourceId, int outBuf, int outMax) {
        (v14) and base64-decode it into outBuf (up to outMax bytes); 1 on success, 0 else. */
     int decoded = 0;
     if (((F52Obj *)self)->vC()) {
-        decoded = ((int (*)(int, int, int))fn_8012F9E8)(outBuf, outMax, (int)((F52Obj *)self)->v14(sourceId));
+        decoded = ((int (*)(int, int, int))decodeBase64)(outBuf, outMax, (int)((F52Obj *)self)->v14(sourceId));
     }
     return decoded;
 }

@@ -164,7 +164,7 @@ public:
     virtual void v10();
     virtual void *v14(s32);
 };
-extern "C" int fn_8012F9E8(void *, s32, void *);
+extern "C" int decodeBase64(void *, s32, void *);
 class F9Resource {
 public:
     virtual void *s8(void *);
@@ -387,7 +387,7 @@ extern "C" s32 fn_801F7A88(void *self, s32 sourceId, void *outBuf, s32 outMax) {
        (v14) and base64-decode it into outBuf (up to outMax bytes); 1 on success, 0 else. */
     s32 decoded = 0;
     if (((F7A88Class *)self)->vC()) {
-        decoded = fn_8012F9E8(outBuf, outMax, ((F7A88Class *)self)->v14(sourceId));
+        decoded = decodeBase64(outBuf, outMax, ((F7A88Class *)self)->v14(sourceId));
     }
     return decoded;
 }

@@ -148,7 +148,7 @@ extern void* lbl_8042F53C[];
 extern s32 fn_80131920(s32, s32);
 extern void __register_global_object(void*, void (*)(void*), void*);
 extern void Abend_Panic(const char*, ...);
-extern s32 fn_8012F9E8(void*, s32, const char*);
+extern s32 decodeBase64(void*, s32, const char*);
 __declspec(section ".sdata") extern char lbl_80559B24[7]; /* "%f, %f" */
 __declspec(section ".sdata") extern char lbl_80559B2C[], lbl_80559B38[], lbl_80559B40[], lbl_80559B48[];
 extern char lbl_8032B818[]; /* "Bad vector value \"%s\" for \"%s\" i" */
@@ -759,7 +759,7 @@ extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
   float *out;
 
   value = ((A *)arg1)->f3(arg2);
-  if (fn_8012F9E8(arg0, 0x30, value) != 0)
+  if (decodeBase64(arg0, 0x30, value) != 0)
   {
     u8 *p = (u8 *) arg0;
     int i;
@@ -820,7 +820,7 @@ extern "C" float fn_8013278C(void *arg0, s32 arg1) {
     float value;
     float b;
     char *name = ((Dummy*)arg0)->f3();
-    if (fn_8012F9E8(&value, 4, (const char*)name) != 0) {
+    if (decodeBase64(&value, 4, (const char*)name) != 0) {
         unsigned char *p = (unsigned char*)&value;
         unsigned char t0 = p[0];
         unsigned char t1 = p[1];
