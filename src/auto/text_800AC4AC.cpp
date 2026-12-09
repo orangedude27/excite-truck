@@ -8287,42 +8287,45 @@ extern "C" s32 VFiPFFILE_ReadSectorTail(VFiPFCursor *cursor, s32 destAddr, u32 l
 }
 
 extern "C" s32 VFiPFFILE_ReadWholeSectors(void *, s32, u32, u32 *);
-extern "C" s32 VFiPFFILE_Read(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg4) {
-    u32 sp8;
-    u16 *var_r27;
-    void *temp_r7;
-    s32 result;
+extern "C" s32 VFiPFFILE_Read(void *cursor, s32 destAddr, u32 length, s32 *bytesReadOut, s32 unused) {
+    u32 bytesRead;
+    u16 *volume;
+    void *file;
+    s32 status;
 
-    temp_r7 = *(void **)((u8 *)arg0 + 8);
-    *(void **)((u8 *)temp_r7 + 0x34) = (u8 *)arg0 + 0xC;
-    *arg3 = 0;
-    result = VFiPFFILE_ReadSectorHead((VFiPFCursor *)arg0, arg1, arg2, &sp8);
-    *arg3 += sp8;
-    if (result != 0)
-        return result;
-    if (sp8 >= arg2)
+    /* Read length bytes from the file cursor into destAddr in three parts: the
+       unaligned head of the current sector, the whole sectors that fit, then
+       the tail; reports how many bytes were read through bytesReadOut. */
+    file = *(void **)((u8 *)cursor + 8);
+    *(void **)((u8 *)file + 0x34) = (u8 *)cursor + 0xC;
+    *bytesReadOut = 0;
+    status = VFiPFFILE_ReadSectorHead((VFiPFCursor *)cursor, destAddr, length, &bytesRead);
+    *bytesReadOut += bytesRead;
+    if (status != 0)
+        return status;
+    if (bytesRead >= length)
         return 0;
 
-    arg2 -= sp8;
-    if (arg0 == 0)
-        var_r27 = 0;
+    length -= bytesRead;
+    if (cursor == 0)
+        volume = 0;
     else
-        var_r27 = *(u16 **)((u8 *)*(void **)((u8 *)arg0 + 8) + 0x268);
+        volume = *(u16 **)((u8 *)*(void **)((u8 *)cursor + 8) + 0x268);
 
-    while (arg2 >= *var_r27) {
-        result = VFiPFFILE_ReadWholeSectors(arg0, arg1 + *arg3, arg2, &sp8);
-        *arg3 += sp8;
-        if (result != 0)
-            return result;
-        if (!sp8)
+    while (length >= *volume) {
+        status = VFiPFFILE_ReadWholeSectors(cursor, destAddr + *bytesReadOut, length, &bytesRead);
+        *bytesReadOut += bytesRead;
+        if (status != 0)
+            return status;
+        if (!bytesRead)
             break;
-        arg2 -= sp8;
+        length -= bytesRead;
     }
 
-    result = VFiPFFILE_ReadSectorTail((VFiPFCursor *)arg0, arg1 + *arg3, arg2, &sp8);
-    *arg3 += sp8;
-    if (result != 0)
-        return result;
+    status = VFiPFFILE_ReadSectorTail((VFiPFCursor *)cursor, destAddr + *bytesReadOut, length, &bytesRead);
+    *bytesReadOut += bytesRead;
+    if (status != 0)
+        return status;
     return 0;
 }
 
