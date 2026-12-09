@@ -1912,7 +1912,7 @@ extern "C" void* __dt__Q34nw4r2ef6EffectFv_801D0D7C(void* this_, s32 flag) {
 
 extern "C" void* __dt__Q34nw4r2ef6EffectFv(void* this_, s32 flag) {
     if (this_) {
-        *(u32*)this_ = (u32)lbl_8032ACB0;
+        *(u32*)this_ = (u32)__pendingEffectVTable;
         removeBgObject(this_);
 
         if (flag > 0) {
