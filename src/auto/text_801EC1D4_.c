@@ -1450,10 +1450,6 @@ long createWheelObject(void *, long, long);
  * the rear axle's two out of "Rear", allocate a wheel of that class for this car,
  * and the wheel's tire radius goes to the vehicle's radius array at +0x10C. */
 extern "C" void initVehicleWheels(void *car, void *vehicle) {
-    /* Attaches a wheel to each of a car's four wheel slots (+0x4D4): the front axle's
-     * two wheels read their "wheel_class" out of the car's "Front" parameter group and
-     * the rear axle's two out of "Rear", allocate a wheel of that class for this car,
-     * and the wheel's tire radius goes to the vehicle's radius array at +0x10C. */
     /* A car's parameter record: virtual 0 picks a named group ("Front"/"Rear"),
      * virtual 3 reads a key ("wheel_class") out of that group. */
     class ParamNode {
