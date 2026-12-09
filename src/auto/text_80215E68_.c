@@ -435,7 +435,7 @@ void fn_8021676C(void) {
 }
 
 extern char sWidgetWindowAllocName[];
-extern char lbl_8033D7B4[];
+extern char sWindowTableFullMsg[];
 extern void *operatorNew(s32, const char *);
 extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 #pragma push
@@ -455,7 +455,7 @@ void *createWidgetWindow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
             return result;
         }
     }
-    Abend_Panic((const char *)&lbl_8033D7B4);
+    Abend_Panic((const char *)&sWindowTableFullMsg);
     return 0;
 }
 #pragma small_data off
