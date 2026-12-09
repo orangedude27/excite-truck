@@ -590,7 +590,7 @@ static void cbForStateGettingError(u32 intType) {
     }
 }
 
-static void cbForUnrecoveredErrorRetry(u32 intType) {
+/* DVD interrupt callback for an unrecovered error: stamps the interrupt type and routes time/SERR/data-error interrupts to their retry or error states. */ static void cbForUnrecoveredErrorRetry(u32 intType) {
     StampIntType(intType);
 
     if (intType == DVD_INTTYPE_TIME) {
