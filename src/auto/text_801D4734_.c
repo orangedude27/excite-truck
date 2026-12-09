@@ -4253,8 +4253,8 @@ int fn_801D8DC8(int object, int deleteFlag) {
 }
 
 #pragma cplusplus on
-extern "C" int fn_801D8E10(void *arg0, void *arg1);
-extern "C" int fn_801D8E10(void *arg0, void *arg1) {
+extern "C" int readTriggerASEParams(void *arg0, void *arg1);
+extern "C" int readTriggerASEParams(void *arg0, void *arg1) {
     extern char lbl_8055ACF0;
     extern char lbl_8055AD50;
     extern char lbl_8055ACB8;
