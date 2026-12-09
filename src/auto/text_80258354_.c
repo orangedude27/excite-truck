@@ -220,22 +220,22 @@ copied2:
 /* Append a named text entry to the UI object manager's text table: copy `name`
  * into the next 0x24-byte slot, allocate and initialize a UITextObject (its
  * font handle comes from loadFontTexture(`fontName`)) and store it in that slot. */
-void addUITextEntry(void *mgr, const char *name, void *fontName) {
+/* Append a named text entry to the UI object manager's text table: copy the name into the next 0x24-byte slot and initialize its UITextObject. */ void addUITextEntry(void *mgr, const char *name, void *fontName) {
     char *entry;
-    int count = 0x20;
-    char *dst;
+    int remaining = 0x20;
+    char *slot;
     void *text;
     entry = *(char **)((char *)mgr + 0x910) + (*(int *)((char *)mgr + 0x914))++ * 0x24;
-    dst = entry;
+    slot = entry;
     goto copy;
 check:
-    if (--count > 0) {
+    if (--remaining > 0) {
         goto copy;
     }
-    dst[-1] = 0;
+    slot[-1] = 0;
     goto copied;
 copy:
-    if ((*dst++ = *name++) != 0) {
+    if ((*slot++ = *name++) != 0) {
         goto check;
     }
 copied:
