@@ -409,10 +409,8 @@ char HomeMenu_isActive(void) {
 }
 
 void fn_802ECC18(u8 mode) {
-#define gHomeMenuMode lbl_805600E9
     /* Set the home-menu mode flag; zero selects the normal shutdown message. */
-    gHomeMenuMode = mode;
-#undef gHomeMenuMode
+    lbl_805600E9 = mode;
 }
 
 #pragma dont_inline on
