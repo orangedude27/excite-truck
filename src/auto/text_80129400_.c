@@ -122,7 +122,7 @@ void recordInputAction(s32 action, s32 controllerIndex) {
 }
 
 /* Update an input state's auto-repeat timer and repeat count. */
-void fn_8012960C(void *state) {
+void updateAutoRepeat(void *state) {
     u8 *p = (u8 *)state;
     s32 now = KERNEL_GetTimeMs();
     s32 count;
@@ -190,7 +190,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
     params += 2;
   }
   while (i < 0xE);
-  ((void (*)(void *)) fn_8012960C)((u8 *) arg0);
+  ((void (*)(void *)) updateAutoRepeat)((u8 *) arg0);
 }
 /* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
  * buffer at lbl_804223C0 to -1, and passes it to rjoyInitFieldOffsets. */
