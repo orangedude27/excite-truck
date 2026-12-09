@@ -83,7 +83,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void* constructNewArray(void*, void(*)(), s32, s32, s32);
     extern "C" void* operatorNewArray(u32, void*);
   extern "C" int fn_8029C054(int*);
-  extern "C" int fn_801EF024(void*);
+  extern "C" int EventUnInstallHandler(void*);
   extern "C" void* fn_802998F4(void*, int);
   extern "C" void* fn_802992C4(void*, int);
   extern "C" void* fn_80298A4C(void*, int);
@@ -1699,8 +1699,8 @@ extern float lbl_8056460C; /* 2.0f */
 /* Destructor-like cleanup: unregisters handlers, releases owned subobject, and optionally frees the object. */
 extern "C" void* fn_8029A820(void *object, int shouldFree) {
     if (object != 0) {
-        fn_801EF024((void *)fn_8029C024);
-        fn_801EF024((void *)fn_8029C054);
+        EventUnInstallHandler((void *)fn_8029C024);
+        EventUnInstallHandler((void *)fn_8029C054);
         fn_8028E398(*(void **)((char *)object + 0x160));
         if (shouldFree > 0) {
             fn_80128668(object);
@@ -2102,7 +2102,7 @@ extern "C" int fn_8029ADCC(void*);
 extern "C" int fn_8029BA0C(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" void* getTrackNote(void*, int);
-extern "C" int fn_801EF024(void*);
+extern "C" int EventUnInstallHandler(void*);
 extern "C" int fn_8029C190(void*);
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void*, int);
 extern "C" int fn_8029BFF8(void*);
@@ -2439,7 +2439,7 @@ extern "C" int Event_RegisterHandler(void*, int);
    deleting-destructor flag is set. */
 void* fn_8029B9A4(void* this_, int deletingFlag) {
     if (this_ != 0) {
-        fn_801EF024((void*)fn_8029BFF8);
+        EventUnInstallHandler((void*)fn_8029BFF8);
         ((void (*)(void*, int))__dt__Q210JASDrumSet5TPercFv_8029AE88)(*(void**)this_, 1);
         if (deletingFlag > 0) {
             fn_80128668(this_);
@@ -2592,7 +2592,7 @@ extern "C" void* fn_8029BD54(void* object, int deletingFlag) {
     /* Destructor-like cleanup: unregister callback fn_8029C190, destroy the owned
        child object at offset 0, and optionally free this object. */
     if (object != 0) {
-        fn_801EF024((void*)fn_8029C190);
+        EventUnInstallHandler((void*)fn_8029C190);
         fn_8028E398(*(void**)object);
         if (deletingFlag > 0) fn_80128668(object);
     }

@@ -284,7 +284,7 @@ extern "C" void fn_8028A784(void) {
     public:
         virtual void v0(int);
     };
-    extern void fn_801EF024(void *);
+    extern void EventUnInstallHandler(void *);
     extern s32 fn_8028BB14(s32);
     extern s32 fn_8028BA9C(void *);
     extern s32 fn_8028BA44(void *);
@@ -296,11 +296,11 @@ extern "C" void fn_8028A784(void) {
     extern s32 fn_8028BC1C(s32, s32);
     void *object;
 
-    fn_801EF024((void *)fn_8028BB14);
-    fn_801EF024((void *)fn_8028BA9C);
-    fn_801EF024((void *)fn_8028BA44);
-    fn_801EF024((void *)fn_8028B500);
-    fn_801EF024((void *)fn_8028B93C);
+    EventUnInstallHandler((void *)fn_8028BB14);
+    EventUnInstallHandler((void *)fn_8028BA9C);
+    EventUnInstallHandler((void *)fn_8028BA44);
+    EventUnInstallHandler((void *)fn_8028B500);
+    EventUnInstallHandler((void *)fn_8028B93C);
     fn_8028B4CC();
     fn_8028AD78();
     if (explosionSequence) fn_802976DC(explosionSequence);

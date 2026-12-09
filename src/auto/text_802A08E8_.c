@@ -7,7 +7,7 @@ typedef struct Rec54 { u32 w[21]; } Rec54;
 typedef struct Rec48 { u32 w[18]; } Rec48;
 extern int lbl_8055CB68;
 extern int freeNewArrayBlock(int);
-extern long fn_801EF024(long (*)(void *));
+extern long EventUnInstallHandler(long (*)(void *));
 extern void releaseTextureRef(int);
 extern void fn_80128668(void*);
 void *fn_802A08E8(void *object, s32 shouldDelete) {
@@ -89,7 +89,7 @@ void fn_802A0AFC(void) {
 #define chainLinkRecords lbl_8055F834
 #define fenceTextureHandle lbl_8055CB68
 #define ChainLinkEventHandler fn_802A0944 /* event type 6 handler set by fn_802A09B0 */
-#define UnregisterEventHandler fn_801EF024
+#define UnregisterEventHandler EventUnInstallHandler
 #define ReleaseTexture releaseTextureRef
 #define FreeBlock freeNewArrayBlock
 #define TEXTURE_HANDLE_FREE (-2) /* RegisterTextureByName's "no texture" handle value */

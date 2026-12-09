@@ -1108,14 +1108,14 @@ void Camera_ResetSlots(void) {
 #pragma cplusplus on
 extern "C" void fn_8026785C(void) {
     /* Shut down sound subsystems, unregister the event handler, and release the sound object. */
-    extern void fn_801EF024(void *);
+    extern void EventUnInstallHandler(void *);
     extern void fn_80278288(void);
     extern void fn_802733F0(void);
     extern void fn_80209110(void *);
     extern int fn_8026A554(int *);
     extern void *lbl_8055F490;
     extern int lbl_8055F494;
-    fn_801EF024((void *)fn_8026A554);
+    EventUnInstallHandler((void *)fn_8026A554);
     fn_80278288();
     fn_802733F0();
     class SoundObject {
@@ -1140,7 +1140,7 @@ extern void *lbl_8055F490;
 extern int lbl_8055F494;
 extern void *fn_80267EE4(int);
 extern void fn_802735F4(int, int);
-extern void fn_801EF024(void *);
+extern void EventUnInstallHandler(void *);
 extern void fn_80278288(void);
 extern void fn_802733F0(void);
 extern void fn_80209110(void *);

@@ -77,7 +77,7 @@ extern "C" s32 fn_80128668(void);
 extern "C" void fn_8028E398(void*);
 extern "C" int lbl_80349B28[];
 extern "C" void* s_terrainTrailHandlers[];
-extern "C" int fn_801EF024(void*);
+extern "C" int EventUnInstallHandler(void*);
 extern "C" s32 fn_802A1C30(void*);
 extern "C" void fn_802A1DC0(void);
 extern "C" f32 lbl_80564728; extern "C" f32 lbl_8056472C, lbl_80564750, lbl_80564788, lbl_805647E8, lbl_805647EC, lbl_805647F0, lbl_805647C4; extern "C" char lbl_80349A40[]; 
@@ -227,7 +227,7 @@ extern "C" void fn_802A1660(void) {
     register void **slot;
     register int slotIndex;
     register int nullSlot = 0;
-    fn_801EF024((void *)fn_802A1C30);
+    EventUnInstallHandler((void *)fn_802A1C30);
     fn_802A1DC0();
     slot = s_terrainTrailHandlers;
     slotIndex = 0;

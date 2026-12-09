@@ -23,7 +23,7 @@ extern s32 soundPropertyManager;
 void fn_801FC644(void **, void *);
 void *fn_802077A4(s32, s32, void *, void *);
 }
-extern "C" void fn_801EF024(void *);
+extern "C" void EventUnInstallHandler(void *);
 extern "C" {
 extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
 extern u8 sBaseShapeVtable[], lbl_803337C8[], lbl_80333918[];
@@ -1932,14 +1932,14 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
     Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
 }
 
-extern void fn_801EF024(void *);
+extern void EventUnInstallHandler(void *);
 extern void fn_80204020(void);
 extern void fn_80128668(void);
 extern void freeNewArrayBlock(void *);
 /* Shutdown/teardown: unregister callback, reset global handle/state slots,
  * then clear/destroy the tracked subsystem collections and objects. */
 extern "C" void fn_801F9F08(void) {
-    fn_801EF024((void *)applyStaticGobActiveEvent);
+    EventUnInstallHandler((void *)applyStaticGobActiveEvent);
     fn_80204020();
     soundPropertyManager = 0;
     if (staticObjectListHead != 0) {
@@ -1960,7 +1960,7 @@ extern "C" void fn_801F9F08(void) {
 }
 
 extern "C" void fn_802C6CF8(s32);
-void fn_801EF024(void *);
+void EventUnInstallHandler(void *);
 void fn_80204020(void);
 void fn_80128668(void);
 void freeNewArrayBlock(void);
@@ -1973,7 +1973,7 @@ void fn_80128668(void);
 extern "C" void fn_801E6CD0(void *, s32, f32);
 extern "C" void fn_801E6CC4(void *);
 extern "C" void fn_801E6B98(void *);
-void fn_801EF024(void *);
+void EventUnInstallHandler(void *);
 void fn_80204020(void);
 void freeNewArrayBlock(void);
 void fn_801F9A24(void *);

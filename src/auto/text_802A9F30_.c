@@ -898,7 +898,7 @@ void fn_802AB500(void) {}
 
 /* Shutdown: unregister callbacks, destroy owned objects/buffers, and reset handles. */
 void fn_802AB504(void) {
-    extern void fn_801EF024(void (*)(void));
+    extern void EventUnInstallHandler(void (*)(void));
     extern void freeNewArrayBlock(void *);
     extern void releaseTextureRef(int);
     extern s32 fn_802A9F30(void *), fn_802A9F90(s32 *);
@@ -910,9 +910,9 @@ void fn_802AB504(void) {
     int *buffer;
 
     lbl_8055F92C = 0;
-    fn_801EF024((void (*)(void))fn_802A9F30);
-    fn_801EF024((void (*)(void))fn_802A9F90);
-    fn_801EF024((void (*)(void))fn_802A9FB0);
+    EventUnInstallHandler((void (*)(void))fn_802A9F30);
+    EventUnInstallHandler((void (*)(void))fn_802A9F90);
+    EventUnInstallHandler((void (*)(void))fn_802A9FB0);
 
     object = (int *)lbl_8055F924;
     if (object) {

@@ -41,7 +41,7 @@ extern char lbl_8033A328[];
 /* Removes a handler from the event registry (18 event types x 4 slots);
    reports an error if not found. */
 /* Removes a handler from the event registry (18 event types x 4 slots);
-   panics with a "Can't find handler!" message if it was not registered. */ void fn_801EF024(unsigned int handler) {
+   panics with a "Can't find handler!" message if it was not registered. */ void EventUnInstallHandler(unsigned int handler) {
     unsigned int *row = (unsigned int *)gEventHandlers;
     unsigned int *slot;
     int found = 0;
@@ -73,7 +73,7 @@ extern char lbl_8033A354[];
  *   signed char evtType | payload bytes ...
  * Each record's payload is copied into a private 0x400-byte buffer and handed
  * to every handler registered for its type in gEventHandlers (18 event types x
- * 4 handler slots, see Event_RegisterHandler / fn_801EF024); the last handler run
+ * 4 handler slots, see Event_RegisterHandler / EventUnInstallHandler); the last handler run
  * returns how many payload bytes it consumed, and the walk advances past
  * those plus the type byte. A type with no handler is reported
  * ("No handler for evt type %d") and aborts the script. */
