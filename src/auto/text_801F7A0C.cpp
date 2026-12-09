@@ -3455,7 +3455,7 @@ extern "C" f32 DrawList_squaredDistanceToCamera(void *);
 extern "C" f64 mslSqrt(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
 extern f32 s_floatEpsilon;
-extern f32 lbl_80563020;
+extern f32 s_extrudeFadeSeconds;
 #pragma push
 #pragma processor 750
 __declspec(section ".data") extern f32 s_floatEpsilon;
@@ -3487,7 +3487,7 @@ extern "C" void fn_802C7AE0(s32, void *, s32);
     threshold = *((f32 *) (((u8 *) node) + 0x4C));
     pastThresh = distance - threshold;
     startVal = *((f32 *) fadePtr);
-    fadeT = (pastThresh - lbl_80562FF0) / lbl_80563020;
+    fadeT = (pastThresh - lbl_80562FF0) / s_extrudeFadeSeconds;
     fade = lbl_80562FFC;
     fade = (fade < fadeT) ? (fade) : (fadeT);
     fade = (fade > lbl_80562FF0) ? (fade) : (lbl_80562FF0);
