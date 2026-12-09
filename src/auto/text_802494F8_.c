@@ -1769,7 +1769,7 @@ extern "C" void fn_8024BB98(void *arg0) {
 #pragma scheduling on
 #pragma cplusplus off
 
-extern char lbl_80343E60[];
+extern char sFriendlyNameKey[];
 #pragma cplusplus on
 /* Fill this object's contest id (+0x34) and copy the selected contest's
  * "friendly_name" into its +0x38 string buffer (bounded to 100 bytes).
@@ -1815,7 +1815,7 @@ extern "C" void fn_8024BBF4(void *self) {
         void *contest = (void *)getEventContestEntry(eventId, contestIndex);
         *(s32 *)((char *)self + 0x34) = *(s32 *)contest;
         Params *params = *(Params **)((char *)contest + 0x20);
-        src = (unsigned char *)params->get(lbl_80343E60); /* "friendly_name" */
+        src = (unsigned char *)params->get(sFriendlyNameKey); /* "friendly_name" */
         remaining = 0x64;
         dst = (unsigned char *)self + 0x38;
         goto copy;
@@ -1839,7 +1839,7 @@ extern "C" void fn_8024BBF4(void *self) {
 /* Virtual method (reached through the thunk at fn_8024BDF4, which shifts `this` by -0x18).
  * Asks the contest selector held at +0x30 for the current (event, contest) selection, looks
  * that contest record up with getEventContestEntry, keeps the record's id at +0x34 and copies the
- * record's parameter block (record+0x20) "friendly_name" string (lbl_80343E60) into the
+ * record's parameter block (record+0x20) "friendly_name" string (sFriendlyNameKey) into the
  * 100-byte name buffer at +0x38, truncating it to fit. With no selector (+0x30 == 0) the id
  * becomes -1 and the name is cleared. */
 extern "C" void fn_8024BCC0(void *self) {
@@ -1883,7 +1883,7 @@ extern "C" void fn_8024BCC0(void *self) {
         void *contest = (void *)getEventContestEntry(eventId, contestIndex);
         *(s32 *)((char *)self + 0x34) = *(s32 *)contest;
         Params *params = *(Params **)((char *)contest + 0x20);
-        src = (unsigned char *)params->get(lbl_80343E60); /* "friendly_name" */
+        src = (unsigned char *)params->get(sFriendlyNameKey); /* "friendly_name" */
         remaining = 0x64;
         dst = (unsigned char *)self + 0x38;
         goto copy;
