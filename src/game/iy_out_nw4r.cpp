@@ -9,7 +9,7 @@ extern "C" void fn_80128668(void*);
 
 /* ---- homebutton::RemoteSpk::Connect(long) ---- */
 extern "C" u32 fn_80060CC0(void* p, u32 a, u32 b);
-extern "C" void remoteSpkSpeakerCommandCallback(void);
+extern "C" void fn_800D1B1C_renamed(void);
 
 extern "C" void Connect__Q210homebutton9RemoteSpkFl(void* self, s32 soundId) {
     if (((u8*)self)[0x1EC]) {
