@@ -872,7 +872,7 @@ void drTexCacheShutdown(void) {
 extern void fn_802D81C4(void *, int);
 extern void prepareC8TextureForGx(void *, int);
 #pragma processor 603
-void fn_802D8DCC(void *arg0, int arg1) {
+void drPrepareTexRequest(void *arg0, int arg1) {
  unsigned char *p = *(unsigned char **)((char *)arg0 + 0x2C);
  unsigned char t;
  unsigned int kind;
