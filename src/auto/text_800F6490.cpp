@@ -521,7 +521,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void* self, i
     struct { u32 irq; } irqHolder;
     u32 &level = irqHolder.irq;
     level = OSDisableInterrupts();
-    fn_800E402C(Instance__15EmissionManagerFv());
+    stopEmissionPending(Instance__15EmissionManagerFv());
     void* channel = *(void**)((u8*)self + 0xB8);
     while (channel != 0) {
         if (*((u8*)channel + 0x3A) != 0) {
