@@ -272,7 +272,7 @@ int fn_8023BCAC(int object, int deleteFlag) {
 
 extern u8 lbl_8055F291;
 #pragma opt_propagation off
-void fn_8023BCEC(void) {
+void runSingleEventSelection(void) {
     /* Run the single-player menu/event selection loop for player 0 and execute the chosen event. */
     s32 eventParamBuf[0x2C];
     s32 driverId;

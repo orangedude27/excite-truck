@@ -567,7 +567,7 @@ extern void writeMemCardSaveImage(void), fn_80137C78(int);
 extern char *fn_8000DC70(int);
 extern void fn_800169F8(const char *, int);
 extern s32 fn_802E4A10(void);
-extern void fn_80137C84(int, int), fn_8023BCEC(void);
+extern void fn_80137C84(int, int), runSingleEventSelection(void);
 extern void fn_8025812C(void), fn_8025C054(void), fn_800196FC(void), fn_80161DE4(void);
 extern void fn_8027DE6C(void), startCredits(int,int,int);
 extern void Abend_Panic(const char *, ...);
@@ -712,7 +712,7 @@ s32 fn_80246AE8(void) {
                 saved = gMenuFlag; menuFlag = saved & 1; gMenuFlag = saved | 1;
                 fn_800169F8(fn_8000DC70(0), 0); fn_80137C78(1);
                 priorSlot = getCurrentIdentSlot(); fn_80137C84(fn_802E4A10(), priorSlot);
-                fn_80129AEC(fn_802E4A10()); fn_8023BCEC(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
+                fn_80129AEC(fn_802E4A10()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 10: fn_8025812C(); break;
             case 11: fn_8025C054(); break;
             case 12: fn_800196FC(); break;   /* ask for a quit/reset */
@@ -1314,8 +1314,8 @@ void startLogoMover(void)
   frame.item[2] = (s32) fn_80248398;
   frame.item[3] = zero;
   frame.item[4] = zero;
-  frame.item[6] = 5;
   frame.item[5] = (s32) lbl_80343590;
+  frame.item[6] = 5;
   objectPtr = &frame.object;
   frame.item[7] = (s32) objectPtr;
   frame.item[8] = zero;
