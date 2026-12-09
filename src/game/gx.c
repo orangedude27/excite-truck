@@ -3221,32 +3221,23 @@ void fn_802D3144(void) {
 }
 int fn_802D31D8(void)
 {
-  unsigned long new_var;
-  volatile unsigned char col[4];
-  unsigned long c;
-  sSkipRenderStateSync = 1;
-  GXSetColorUpdate(0);
-  GXSetAlphaUpdate(1);
-  GXSetDstAlpha(0, 0);
-  new_var = c;
-  gxResetAlphaCompare();
-  gxRenderStateFlags = (void *) (((unsigned long) gxRenderStateFlags) & 0xFFFFFFF7);
-  GXSetNumTevStages(1);
-  GXSetNumTexGens(0);
-  c = 7;
-  GXSetZMode(1, 6, (int) 0);
-  GXSetTevOrder(0, 0xFF, 0xFF, 4);
-  GXSetTevAlphaIn(0, c, c, c, 1);
-  GXSetTevAlphaOp(0, 0, 0, 0, 0, 0);
-  GXSetTevColorOp(0, 0, 0, 0, 1, 0);
-  GXSetTevColorIn(0, 0xF, 0xF, 0xF, 0xF);
-  c = gxPackRGBA(0, 0, 0, 4);
-  col[3] = c;
-  col[0] = c >> ((0, 24));
-  col[1] = new_var >> 16;
-  col[2] = new_var >> 8;
-  ((void (*)(int, volatile unsigned char *)) GXSetTevColor)(1, col);
-  return 1;
+    typedef struct { unsigned char r, g, b, a; } Color4;
+    sSkipRenderStateSync = 1;
+    GXSetColorUpdate(0);
+    GXSetAlphaUpdate(1);
+    GXSetDstAlpha(0, 0);
+    gxResetAlphaCompare();
+    gxRenderStateFlags = (void *)(((unsigned long)gxRenderStateFlags) & 0xFFFFFFF7);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(0);
+    GXSetZMode(1, 6, 0);
+    GXSetTevOrder(0, 0xFF, 0xFF, 4);
+    GXSetTevAlphaIn(0, 7, 7, 7, 1);
+    GXSetTevAlphaOp(0, 0, 0, 0, 0, 0);
+    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+    GXSetTevColorIn(0, 0xF, 0xF, 0xF, 0xF);
+    ((void (*)(int, Color4))GXSetTevColor)(1, ((Color4 (*)(int, int, int, int))gxPackRGBA)(0, 0, 0, 4));
+    return 1;
 }
 
 #pragma dont_inline reset
