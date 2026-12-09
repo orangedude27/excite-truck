@@ -1004,53 +1004,56 @@ extern void updateNodeTransform(u32, u32, u32, u32, u32, u32);
  * derived state via updateNodeTransform, then copy two 3-float vectors into +0x118 and
  * +0x124. The final argument is unused. */
 void setNodeTransformAndVectors(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u32 unused) {
+    /* Copy a 12-word transform matrix into the node's +0x3C block, rebuild its
+     * world transform via updateNodeTransform, then store two 3-float vectors
+     * at +0x118 and +0x124. The final argument is unused. */
     volatile u32 *src = (volatile u32 *)matrix;
     f32 *v1 = vecA;
     f32 *v2 = vecB;
-    u32 t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    f32 f0, f1, f2, f3, f4, f5;
+    u32 m11, m10, m9, m8, m7, m6, m5, m4, m3, m2, m1, m0;
+    f32 b2, b1, b0, a2, a1, a0;
 
-    t0 = src[0];
-    t1 = src[1];
-    t2 = src[2];
-    t3 = src[3];
-    t4 = src[4];
-    t5 = src[5];
-    t6 = src[6];
-    t7 = src[7];
-    t8 = src[8];
-    t9 = src[9];
-    t10 = src[10];
-    t11 = src[11];
+    m0 = src[0];
+    m1 = src[1];
+    m2 = src[2];
+    m3 = src[3];
+    m4 = src[4];
+    m5 = src[5];
+    m6 = src[6];
+    m7 = src[7];
+    m8 = src[8];
+    m9 = src[9];
+    m10 = src[10];
+    m11 = src[11];
 
-    *(u32*)((char*)obj + 0x3C) = t0;
-    *(u32*)((char*)obj + 0x40) = t1;
-    *(u32*)((char*)obj + 0x44) = t2;
-    *(u32*)((char*)obj + 0x48) = t3;
-    *(u32*)((char*)obj + 0x4C) = t4;
-    *(u32*)((char*)obj + 0x50) = t5;
-    *(u32*)((char*)obj + 0x54) = t6;
-    *(u32*)((char*)obj + 0x58) = t7;
-    *(u32*)((char*)obj + 0x5C) = t8;
-    *(u32*)((char*)obj + 0x60) = t9;
-    *(u32*)((char*)obj + 0x64) = t10;
-    *(u32*)((char*)obj + 0x68) = t11;
+    *(u32*)((char*)obj + 0x3C) = m0;
+    *(u32*)((char*)obj + 0x40) = m1;
+    *(u32*)((char*)obj + 0x44) = m2;
+    *(u32*)((char*)obj + 0x48) = m3;
+    *(u32*)((char*)obj + 0x4C) = m4;
+    *(u32*)((char*)obj + 0x50) = m5;
+    *(u32*)((char*)obj + 0x54) = m6;
+    *(u32*)((char*)obj + 0x58) = m7;
+    *(u32*)((char*)obj + 0x5C) = m8;
+    *(u32*)((char*)obj + 0x60) = m9;
+    *(u32*)((char*)obj + 0x64) = m10;
+    *(u32*)((char*)obj + 0x68) = m11;
 
     ((void (*)(void *))updateNodeTransform)(obj);
 
-    f5 = v1[0];
-    f4 = v1[1];
-    f3 = v1[2];
-    f2 = v2[0];
-    f1 = v2[1];
-    f0 = v2[2];
+    a0 = v1[0];
+    a1 = v1[1];
+    a2 = v1[2];
+    b0 = v2[0];
+    b1 = v2[1];
+    b2 = v2[2];
 
-    *(f32*)((char*)obj + 0x118) = f5;
-    *(f32*)((char*)obj + 0x11C) = f4;
-    *(f32*)((char*)obj + 0x120) = f3;
-    *(f32*)((char*)obj + 0x124) = f2;
-    *(f32*)((char*)obj + 0x128) = f1;
-    *(f32*)((char*)obj + 0x12C) = f0;
+    *(f32*)((char*)obj + 0x118) = a0;
+    *(f32*)((char*)obj + 0x11C) = a1;
+    *(f32*)((char*)obj + 0x120) = a2;
+    *(f32*)((char*)obj + 0x124) = b0;
+    *(f32*)((char*)obj + 0x128) = b1;
+    *(f32*)((char*)obj + 0x12C) = b2;
 }
 
 extern unsigned int fn_801B60F4(void *, float);
