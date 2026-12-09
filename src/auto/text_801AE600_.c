@@ -173,22 +173,22 @@ int getCompetitorPlacingState(void *entry) {
    of the last competitor that sets lap times (id 0x50) and is still unplaced,
    and hand it to the RecordMgr callback (recordPlacingCallback, stubbed out here).  The
    competitor table holds 8 records, so the count > 10 test never lets it run. */
-void reportLapCompetitorPlacing(s32 mode) {
-    register s32 enabled;
-    register CompetitorTable *table;
+/* End of race-result pass (mode 2, full grid): find the unplaced lap-time competitor (id 0x50) with the best rank and report it to the RecordMgr callback. */ void reportLapCompetitorPlacing(s32 mode) {
+    register s32 hasFullGrid;
+    register CompetitorTable *competitorTable;
     register Ent78 *competitor;
     s16 rank;
     s32 index;
 
-    enabled = 0;
+    hasFullGrid = 0;
     if (mode == 2 && ((CompetitorTable *)lbl_80435780)->count > 10)
-        enabled = 1;
-    if (enabled != 0) {
+        hasFullGrid = 1;
+    if (hasFullGrid != 0) {
         competitor = (Ent78 *)lbl_80435780;
-        table = (CompetitorTable *)competitor;
+        competitorTable = (CompetitorTable *)competitor;
         rank = 0;
         index = 0;
-        for (; index < table->count; competitor++, index++) {
+        for (; index < competitorTable->count; competitor++, index++) {
             if (competitor->id == 0x50 && getCompetitorPlacingState(competitor) == 0) {
                 RaceResult *result = (RaceResult *)getRaceResultByIndex(index);
                 if (result != 0)
