@@ -1757,7 +1757,7 @@ extern void setUiTextRaw(void *, ...);
 /* Timer display check: when f11() drops below the threshold and f8() has not shown
  * the panel yet, show the "timer_title"/"timer_art" elements and report the elapsed
  * time (arg0+0x84 minus arg0+0x98) through the "timer"/"%s" debug message. */
-extern "C" s32 fn_80162800(void *arg0) {
+extern "C" s32 drawTutorialTimer(void *arg0) {
     struct TimerDisplay {
         virtual void v0();
         virtual void showTitle(void *title);
