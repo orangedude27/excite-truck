@@ -64,10 +64,10 @@ void fn_80129458(void) {
     *(u16 *)(lbl_804223A0 + 0x14) = 0;
 }
 #pragma pop
-void fn_801294FC(s32 arg0, s32 arg1);
-#pragma dont_inline fn_801294FC
+void recordInputAction(s32 arg0, s32 arg1);
+#pragma dont_inline recordInputAction
 /* Enqueue an input shot: the low 12 bits are the action/trigger id, the upper 4 bits the controller index. */
-void fn_801294FC(s32 action, s32 controllerIndex) {
+void recordInputAction(s32 action, s32 controllerIndex) {
     recordInputHistory(action | ((controllerIndex << 12) & 0xF000));
 }
 
@@ -117,7 +117,7 @@ void fn_801294FC(s32 action, s32 controllerIndex) {
         }
     }
     if (action != 0) {
-        ((void (*)(s32, s32))fn_801294FC)(action, controllerIndex);
+        ((void (*)(s32, s32))recordInputAction)(action, controllerIndex);
     }
 }
 
@@ -180,7 +180,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
         dst[8] = 1;
         if (dst[i + 9] == 0)
         {
-          ((void (*)(s32, s32)) fn_801294FC)(type, arg1);
+          ((void (*)(s32, s32)) recordInputAction)(type, arg1);
         }
       }
       dst[i + 9] = value;
