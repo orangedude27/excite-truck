@@ -312,6 +312,8 @@ void AnimTransformBasic::SetResource(const res::AnimationBlock* pRes, ResourceAc
 }
 
 void AnimTransformBasic::Bind(Pane* pPane, bool bRecursive) {
+    /* Bind this transform to its resource's animation links: for each AnimationContent,
+     * find the matching Pane or Material by name and register an animation link for it. */
     const u32* animContOffsets = detail::ConvertOffsToPtr<u32>(mpRes, mpRes->animContOffsetsOffset);
 
     for (u16 i = 0; i < mpRes->animContNum; i++) {
