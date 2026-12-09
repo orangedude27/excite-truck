@@ -44,19 +44,19 @@ int fn_802AC174(const char *hexString) {
 }
 #pragma scheduling on
 extern char *strstr(const char *, const char *);
-extern int lbl_802FAA50[];
+extern int justifyAlignTable[];
 struct AcTable { int w[24]; };
 #pragma use_lmw_stmw off
 int parseTextJustify(const char *justify, int unused) {
     /* Parse a text "justify" attribute into an alignment bitmask.
-       lbl_802FAA50 is a table of 12-byte { substring, flagBit, horizontal } records:
+       justifyAlignTable is a table of 12-byte { substring, flagBit, horizontal } records:
        left=1, right=2, center=4 (horizontal); top=8, middle=0x10, bottom=0x20,
        baseline=0x40 (vertical). Missing an axis defaults to center (4) / middle (0x10). */
     struct AcTable entries;
     int alignFlags = 0;
     int sawHorizontal = 0;
     int sawVertical = 0;
-    entries = *(struct AcTable *)lbl_802FAA50;
+    entries = *(struct AcTable *)justifyAlignTable;
     {
         int *entry = (int *)&entries;
         while (entry[0] != 0) {
