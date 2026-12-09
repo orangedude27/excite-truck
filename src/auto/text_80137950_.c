@@ -19,7 +19,7 @@ extern void *getValueFile(void *);       /* load a .val file */
 extern void releaseValueFile(void *);        /* close a .val file */
 extern int sprintf(char *, const char *, ...);
 extern int stricmp(const char *, const char *);
-extern char lbl_80559C18, lbl_80559C20, lbl_80559C28, lbl_80559C30; /* val path / "Info" / "car_wid" / "car_len" */
+extern char sValPathFormat, lbl_80559C20, lbl_80559C28, lbl_80559C30; /* val path / "Info" / "car_wid" / "car_len" */
 __declspec(section ".sdata") extern char lbl_80559C38[]; /* heap name "league" */
 extern void *operatorNew(int, const char *); /* allocate from a named heap */
 extern void *memset(void *, int, unsigned long);
@@ -75,7 +75,7 @@ extern "C" void loadLeagueCarInfo(void) {
     int index;
     void *item;
     const char *itemName;
-    sprintf(valPath, (const char *)(void *)&lbl_80559C18, leagueData + 8);
+    sprintf(valPath, (const char *)(void *)&sValPathFormat, leagueData + 8);
     valList = getValueFile(valPath);
     index = 0;
     for (;;) {
