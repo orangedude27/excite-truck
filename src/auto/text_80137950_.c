@@ -50,7 +50,7 @@ char *fn_80137950(int league) {
 #pragma push
 #pragma scheduling invalid_target
 /* Returns the data for the currently selected AI driver league, warning if none is set. */
-int fn_801379CC(void) {
+int getCurrentLeagueData(void) {
     if ((int)lbl_80559C00 == -1) {
         Abend_Panic(lbl_8032BEE4);
     }
@@ -70,7 +70,7 @@ extern "C" void loadLeagueCarInfo(void) {
         virtual float getF(const char *);
     };
     char valPath[0x100];
-    char *leagueData = (char *)fn_801379CC();
+    char *leagueData = (char *)getCurrentLeagueData();
     void *valList;
     int index;
     void *item;
@@ -129,7 +129,7 @@ void fn_80137B20(void) {
         // fn_80137950: 0 Dirt, 1 Modified, 2 Truck, 3 Cup
         strcpy((char *)*slot + 8, fn_80137950(league));
         fn_80137B0C((void *)league);  // make it the current league
-        fn_801379CC();                // warns "league not set" if none
+        getCurrentLeagueData();                // warns "league not set" if none
         lbl_8042F798[0] = 4;          // 4 = no league for that context yet
         lbl_8042F798[1] = 4;
         lbl_8042F798[2] = 4;
