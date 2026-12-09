@@ -898,40 +898,41 @@ void fn_80237D00(void *arg0) {
 #pragma pop
 extern float getActiveTimeSeconds();
 #pragma use_lmw_stmw off
+/* Trail activation hook: marks the named ui_anim trail entry active (recording the
+ * selection time) and clears the active flag of the other entries in its group. */
 void selectTrail(char *name, void *unused) {
     char *context = lbl_8055F0C0;
     register unsigned char zero = 0;
     register unsigned char one = 1;
-    register char *table;
+    register TrailMgr *trailManager;
     register int entryIndex;
     register int entryOffset;
     entryIndex = 0;
-    table = *(char **)(context + 0x30);
+    trailManager = *(TrailMgr **)(context + 0x30);
     entryOffset = 0;
-    /* Find the named table entry, mark it selected with the current value, and clear other entries in the same group. */
-    while (entryIndex < *(int *)(table + 8)) {
-        if (stricmp(*(char **)(table + 4) + entryOffset, name) == 0) {
+    while (entryIndex < trailManager->count) {
+        if (stricmp((char *)trailManager->entries + entryOffset, name) == 0) {
             register int scanIndex;
             register int scanOffset;
             float value;
-            (*(char **)(table + 4) + entryOffset)[0x2d] = one;
+            ((TrailEntry *)((char *)trailManager->entries + entryOffset))->active = one;
             value = getActiveTimeSeconds();
             scanIndex = 0;
             scanOffset = 0;
-            *(float *)(*(char **)(table + 4) + entryOffset + 0x30) = value;
-            while (scanIndex < *(int *)(table + 8)) {
+            ((TrailEntry *)((char *)trailManager->entries + entryOffset))->field30 = value;
+            while (scanIndex < trailManager->count) {
                 if (scanIndex != entryIndex) {
-                    char *entries = *(char **)(table + 4);
-                    char *other = entries + scanOffset;
-                    char *record = (char *)(entryOffset + (int)entries);
-                    if (*(int *)(other + 0x20) == *(int *)(record + 0x20))
-                        other[0x2d] = zero;
+                    char *entries = (char *)trailManager->entries;
+                    TrailEntry *other = (TrailEntry *)(entries + scanOffset);
+                    TrailEntry *record = (TrailEntry *)(entryOffset + (int)entries);
+                    if (other->field20 == record->field20)
+                        other->active = zero;
                 }
-                scanOffset += 0x34;
+                scanOffset += sizeof(TrailEntry);
                 scanIndex++;
             }
         }
-        entryOffset += 0x34;
+        entryOffset += sizeof(TrailEntry);
         entryIndex++;
     }
 }
