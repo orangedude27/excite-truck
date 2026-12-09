@@ -171,7 +171,7 @@ void setTransformZRotation(long, float);
 void setInstanceWorldTransform(void *, long);
 #pragma push
 #pragma scheduling invalid_target
-void applyRotationCurve(void *curve, long param) {
+/* Interpolate the curve's point table at the clamped input, apply the result as a negated Z-rotation to the curve's transform object, and update that instance's world transform from baseTransform. */ void applyRotationCurve(void *curve, long baseTransform) {
     /* Clamp curve->input between the curve's min and max, locate its segment in
      * the point table, linearly interpolate the output, apply it as a negated
      * Z-rotation to the target object, and update the object with param. */
@@ -203,7 +203,7 @@ void applyRotationCurve(void *curve, long param) {
         y0 = *(float *)(point + 0x10);
         y1 = *(float *)(nextPoint + 0x10);
         setTransformZRotation(target, -(y0 + (y1 - y0) * ((inputValue - x0) / (*(float *)(nextPoint + 0xC) - x0))));
-        setInstanceWorldTransform(*(void **)curve, param);
+        setInstanceWorldTransform(*(void **)curve, baseTransform);
     }
 }
 
