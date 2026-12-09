@@ -269,7 +269,7 @@ extern char lbl_803392F0[];
 #pragma push
 #pragma processor 750
 /* Activate all path entries for a client at the given time, warning if already active. */
-void fn_801DACA0(void *arg0, float arg1) {
+void pathmanActivateClient(void *arg0, float arg1) {
     float value;
     int offset;
     int count;
