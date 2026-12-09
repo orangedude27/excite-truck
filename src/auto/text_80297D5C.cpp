@@ -351,7 +351,7 @@ extern "C" void fn_802981F8(void* emitter) {
     basePos[0] = zero;
     basePos[1] = one;
     basePos[2] = zero;
-    fn_8028E584(gTorchFireEffect, emitter, (float *)basePos, 0.0f);
+    fn_8028E584(lbl_8055F7E0, emitter, (float *)basePos, 0.0f);
     fn_80288A40(emitter, (float *)basePos);
 }
 #undef gTorchFireEffect
