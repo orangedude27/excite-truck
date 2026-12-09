@@ -501,20 +501,20 @@ extern float sPhobScaleDamping;
  * +0x118 are damped by sPhobScaleDamping. If neither case applies, resetPhobMotionState
  * resets the object and clears the field at +0x1E4.
  */
-extern "C" void updatePhobMotionState(void *arg0) {
+/* Per-frame phob handler: in mode 2 (car-follow) update motion then fn_801D4598; otherwise damp the scale vector at +0x118 while game time is below spawn time (+0x224) + lifetime (+0x234); once expired, reset the motion state. */ extern "C" void updatePhobMotionState(void *phob) {
     float currentValue;
     float dampingFactor;
     float firstScale;
     float *scaleValues;
     currentValue = sCurrentGameTime;
-    if (*(int *)((char *)arg0 + 0x230) == 2) {
+    if (*(int *)((char *)phob + 0x230) == 2) {
         fn_8017B81C();
-        fn_801D4598(arg0, currentValue);
+        fn_801D4598(phob, currentValue);
         return;
     }
-    if (currentValue < *(float *)((char *)arg0 + 0x224) + *(float *)((char *)arg0 + 0x234)) {
+    if (currentValue < *(float *)((char *)phob + 0x224) + *(float *)((char *)phob + 0x234)) {
         fn_8017B81C();
-        scaleValues = (float *)((char *)arg0 + 0x118);
+        scaleValues = (float *)((char *)phob + 0x118);
         firstScale = scaleValues[0];
         dampingFactor = sPhobScaleDamping;
         scaleValues[0] = firstScale * dampingFactor;
@@ -525,8 +525,8 @@ extern "C" void updatePhobMotionState(void *arg0) {
         scaleValues[5] *= dampingFactor;
         return;
     }
-    resetPhobMotionState(arg0);
-    *(int *)((char *)arg0 + 0x1E4) = 0;
+    resetPhobMotionState(phob);
+    *(int *)((char *)phob + 0x1E4) = 0;
 }
 #pragma cplusplus reset
 #pragma pop
