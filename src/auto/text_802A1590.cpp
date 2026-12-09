@@ -335,7 +335,7 @@ extern "C" int stricmp(const char*, const char*);
 extern "C" void Abend_Panic(const char*, const char*);
 #pragma use_lmw_stmw off
 /* Look up a trail system type ID by name from a static name/ID table. */
-extern "C" s32 fn_802A1864(const char *name) {
+extern "C" s32 getTrailSystemType(const char *name) {
     register s32 table[12];
     register s32 *src = (s32 *)lbl_802FAA10;
     register s32 *dst = table;
@@ -380,7 +380,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     void *result;
 
     receiver->findType((const char *)&lbl_8055CBA4);
-    trailType = ((s32 (*)())fn_802A1864)();
+    trailType = ((s32 (*)())getTrailSystemType)();
     handlerSlots = s_terrainTrailHandlers;
     i = 0;
 
@@ -1331,28 +1331,30 @@ extern "C" void* __dt__14CollisionSpaceFv_802A3370(void* self, s32 shouldDelete)
     return self;
 }
 
-extern "C" void fn_802A33D4(const void *effectGroup, const void *terrain, s32 entryIndex)
+extern "C" void fn_802A33D4(const void *arg0, const void *arg1, s32 arg2)
 {
-  f32 maxDistance;
-  f32 distance;
-  s32 entryOffset;
-  unsigned char *entries;
-  unsigned char *entry;
-  s32 entryIds[3];
-  f32 position[3];
-  f32 spread;
-  maxDistance = 2500.0f;
-  distance = *((f32 *) (((char *) terrain) + 8));
-  entryOffset = entryIndex * 0x3C;
-  entries = *((unsigned char **) terrain);
-  entry = entries + entryIndex * 0x3C;
-  if (distance > maxDistance)
+  f32 limit;
+  f32 value;
+  s32 offset;
+  unsigned char *base;
+  unsigned char *item;
+  s32 a[3];
+  f32 p[3];
+  f32 angle;
+  do {
+  limit = 2500.0f;
+  value = *((f32 *) (((char *) arg1) + 8));
+  offset = arg2 * 0x3C;
+  base = *((unsigned char **) arg1);
+  item = base + offset;
+  } while (0);
+  if (value > limit)
   {
     goto done;
   }
-  if ((*((f32 *) (entry + 0x98))) < 5.0f)
+  if ((*((f32 *) (item + 0x98))) < 5.0f)
   {
-    if (entries)
+    if (base)
     {
       goto done;
     }
@@ -1362,22 +1364,22 @@ extern "C" void fn_802A33D4(const void *effectGroup, const void *terrain, s32 en
     }
   }
   {
-    s32 id0 = *((s32 *) (entry + 0x7C));
-    s32 id1 = *((s32 *) (entry + 0x80));
-    entryIds[0] = id0;
-    entryIds[1] = id1;
-    entryIds[2] = *((s32 *) (entry + 0x84));
+    s32 a0 = *((s32 *) (item + 0x7C));
+    s32 a1 = *((s32 *) (item + 0x80));
+    a[0] = a0;
+    a[1] = a1;
+    a[2] = *((s32 *) (item + 0x84));
   }
-  position[0] = (*((f32 *) (entries + 0x0C))) * lbl_80564804;
-  position[1] = (*((f32 *) (entries + 0x10))) * lbl_80564804;
-  position[2] = (*((f32 *) (entries + 0x14))) * lbl_80564804;
-  position[0] = position[0] + ((*((f32 *) (entries + 0x34))) * lbl_805647C4);
-  position[1] = position[1] + ((*((f32 *) (entries + 0x38))) * lbl_805647C4);
-  position[2] = position[2] + ((*((f32 *) (entries + 0x3C))) * lbl_805647C4);
-  spread = lbl_80564750 * (*((f32 *) (entries + 0x50)));
-  position[0] = position[0] + randFloatInRange(0, -spread, spread);
-  position[2] = position[2] + randFloatInRange(0, -spread, spread);
-  emitEffectEntryJittered(*((s32 *) (((char *) effectGroup) + 4)), (f32 *) entryIds, position, 5.0f);
+  p[0] = (*((f32 *) (base + 0x0C))) * lbl_80564804;
+  p[1] = (*((f32 *) (base + 0x10))) * lbl_80564804;
+  p[2] = (*((f32 *) (base + 0x14))) * lbl_80564804;
+  p[0] = p[0] + ((*((f32 *) (base + 0x34))) * lbl_805647C4);
+  p[1] = p[1] + ((*((f32 *) (base + 0x38))) * lbl_805647C4);
+  p[2] = p[2] + ((*((f32 *) (base + 0x3C))) * lbl_805647C4);
+  angle = lbl_80564750 * (*((f32 *) (base + 0x50)));
+  p[0] = p[0] + randFloatInRange(0, -angle, angle);
+  p[2] = p[2] + randFloatInRange(0, -angle, angle);
+  emitEffectEntryJittered(*((s32 *) (((char *) arg0) + 4)), (f32 *) a, p, 5.0f);
   done:
   ;
 
