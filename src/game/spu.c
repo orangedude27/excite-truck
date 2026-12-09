@@ -936,13 +936,11 @@ __declspec(section ".sdata") extern unsigned char *lbl_8055FF94;
 #pragma scheduling invalid_target
 /* Allocate a free SPU voice channel for the given sample and initialize it for playback. */
 void *spuChannelAllocate(void *sample) {
-#define CHANNEL_COUNT 32
-#define CHANNEL_SIZE  0x2C
     struct SpuChannel *channel;
     int i;
 
-    for (i = 0; i < CHANNEL_COUNT; i++) {
-        channel = (struct SpuChannel *)(lbl_8055FF94 + (i % CHANNEL_COUNT) * CHANNEL_SIZE);
+    for (i = 0; i < SPU_CHANNEL_COUNT; i++) {
+        channel = (struct SpuChannel *)(gSpuChannels + (i % SPU_CHANNEL_COUNT) * SPU_CHANNEL_SIZE);
         if (channel->active == 0) {
             OSDisableInterrupts();
             channel->active = 1;
@@ -959,13 +957,11 @@ void *spuChannelAllocate(void *sample) {
             channel->started = 0;
             channel->playPos = 0;
             ((void (*)(void))OSEnableInterrupts)();
-            ++lbl_8055FF98;
+            ++gSpuActiveVoices;
             return channel;
         }
     }
     return 0;
-#undef CHANNEL_SIZE
-#undef CHANNEL_COUNT
 }
 #pragma scheduling on
 /* Release an SPU voice channel: warn if still playing, drop the sample's active-channel count, clear the in-use flag, decrement the global active voice count. */ void spuChannelRelease(void *channel) {
