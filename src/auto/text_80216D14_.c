@@ -313,50 +313,25 @@ extern void UiGroup_SetCurrentWidget(void *, void **);
 extern int findWidgetAt(void *, int, int);
 #pragma cplusplus on
 extern "C" void UiGroup_PointerDown(void *menuGroup, int screenX, int screenY) {
-    class Dummy {
-    public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual void v7();
-        virtual void v8();
-        virtual void v9();
-        virtual void v10();
-        virtual void v11();
-        virtual void v12();
-        virtual void v13(int, int);
-        virtual void v14();
-        virtual void v15();
-        virtual void v16();
-        virtual void v17();
-        virtual void v18();
-        virtual void v19();
-        virtual void v20();
-        virtual void v21();
-        virtual void v22();
-        virtual void v23();
-        virtual int v24();
-    };
-    char *groupBase = (char *)menuGroup;
+    UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     int localX;
     int localY;
     int hitIndex;
-    Dummy *widget;
+    UiWidget *widget;
 
-    /* On pointer press, hit-test widgets to set the pressed widget, update selection, and notify it. */
-    if (*(void **)(groupBase + 0x44C) == 0) {
-        localX = screenX - *(int *)(groupBase + 0x454);
-        localY = screenY - *(int *)(groupBase + 0x458);
+    /* On pointer press: while no widget is held, hit-test the group's widgets and
+       hold the one under the pointer; move the menu onto it when it is selectable
+       (otherwise clear the selection), then deliver the press to it at the
+       group-local position. */
+    if (group->pressed == 0) {
+        localX = screenX - group->originX;
+        localY = screenY - group->originY;
         hitIndex = findWidgetAt(menuGroup, localX, localY);
         widget = 0;
-        if (hitIndex >= 0) widget = (Dummy *)*(void **)(groupBase + hitIndex * 4 + 0x30);
-        *(void **)(groupBase + 0x44C) = widget;
-        if (widget != 0 && widget->v24() != 0) {
-            if (*(void **)(groupBase + 0x450) != widget)
+        if (hitIndex >= 0) widget = (UiWidget *)group->widgets[hitIndex];
+        group->pressed = widget;
+        if (widget != 0 && widget->IsSelectable() != 0) {
+            if (group->current != widget)
                 UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
         } else {
             UiGroup_SetCurrentWidget(menuGroup, 0);
