@@ -167,7 +167,7 @@ s32 fn_80017A20(void *key, s32 *countAndValues) {
 
 extern void *fn_80016464(s32);
 extern s32 fn_80016508(void);
-extern void fn_80017AC8(void *);
+extern void shuffleList(void *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Build a shuffled list of every driver number that is not in the exclusion set:
@@ -186,11 +186,11 @@ void fn_80017A2C(void *outList, s32 excludedDrivers) {
         }
         driverIndex++;
     }
-    fn_80017AC8(outList);
+    shuffleList(outList);
 }
 // Shuffles an int list (items pointer at +0, count at +4): walk each position
 // and swap its value with one chosen at random in [0, count) from RNG slot 1.
-void fn_80017AC8(void* list) {
+void shuffleList(void* list) {
     extern s32 randomInt(s32);
     register s32* header = (s32*)list;
     register s32 byteOffset = 0;
@@ -215,7 +215,7 @@ check:
 
 extern s32 fn_800165D4(void);
 extern s32 fn_80017A14(s32, s32);
-extern void fn_80017AC8(void*);
+extern void shuffleList(void*);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -250,7 +250,7 @@ void buildVehicleList(void *arg0, s32 arg1) {
         }
         i++;
     }
-    fn_80017AC8(arg0);
+    shuffleList(arg0);
 }
 extern void *fn_80016510(s32);
 extern void *fn_80016474(s32);
