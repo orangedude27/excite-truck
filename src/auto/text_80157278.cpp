@@ -3244,31 +3244,31 @@ extern "C" void* fn_8015C07C(void* arg0, s32 arg1) {
 }
 
 #pragma scheduling on
-/* Reset all entry records in this object's data buffer and clear its playback/aggregate state. */
-extern "C" void resetTimedBonusTracker(Unk801577F0* arg0) {
-    f32 entryValue = 0.0f;
-    s32 entryIndex = 0;
-    s32 entryOffset = 0;
-    s32 zeroWord = 0;
-    for (; entryIndex < arg0->mCount; entryIndex++) {
-        *(s32*)(arg0->mData + entryOffset) = zeroWord;
-        *(s32*)(arg0->mData + entryOffset + 4) = zeroWord;
-        *(s32*)(arg0->mData + entryOffset + 8) = zeroWord;
-        *(f32*)(arg0->mData + entryOffset + 0xC) = entryValue;
-        entryOffset += 0x38;
+/* Reset a timed bonus tracker: clear the counters and value of every 0x38-byte score
+ * record, zero the pending/hold state (keeping the 1.0 multiplier step), run the
+ * tracker's v31 refresh hook, then clear the pending bonus and the per-frame
+ * accumulation tail (0x26C, 0x274, 0x278, 0x27C) that updateTimedBonusTracker uses. */
+extern "C" void resetTimedBonusTracker(Unk801577F0* tracker) {
+    f32 value = 0.0f;
+    s32 index = 0;
+    s32 offset = 0;
+    s32 zero = 0;
+    for (; index < tracker->mCount; index++) {
+        *(s32*)(tracker->mData + offset) = zero;
+        *(s32*)(tracker->mData + offset + 4) = zero;
+        *(s32*)(tracker->mData + offset + 8) = zero;
+        *(f32*)(tracker->mData + offset + 0xC) = value;
+        offset += 0x38;
     }
-    f32 resetValue = 0.0f;
-    entryValue = 1.0f;
-    arg0->m264 = 0;
-    arg0->m260 = 0;
-    arg0->m254 = resetValue;
-    arg0->m25c = entryValue;
-    arg0->v31();
-    f32 tail = 0.0f;
-    arg0->m26c = 0;
-    *(s32*)((u8*)arg0 + 0x274) = 0;
-    arg0->m278 = tail;
-    arg0->m27c = tail;
+    tracker->m264 = 0;
+    tracker->m260 = 0;
+    tracker->m254 = 0.0f;
+    tracker->m25c = 1.0f;
+    tracker->v31();
+    tracker->m26c = 0;
+    *(s32*)((u8*)tracker + 0x274) = 0;
+    *(f32*)((u8*)tracker + 0x278) = 0.0f;
+    *(f32*)((u8*)tracker + 0x27C) = 0.0f;
 }
 #pragma push
 #pragma scheduling invalid_target
