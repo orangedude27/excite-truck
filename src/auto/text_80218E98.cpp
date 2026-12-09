@@ -4543,7 +4543,7 @@ enum {
     SLIDER_HIT_MARGIN = 0x14
 };
 
-extern "C" char lbl_8033D9B0[];
+extern "C" char sliderTrackImageName[];
 extern "C" char sliderFillImageName[];
 #pragma push
 #pragma scheduling on
@@ -4554,7 +4554,7 @@ extern "C" char sliderFillImageName[];
 /* Build a horizontal slider widget over the rect (left, top, width, height): store the bound value pointer and its min/max limits, the step count (negative steps marks reversal), load the slider1.img track / slider2.img fill images, size the track from them, and register the initial menu cursor id. */ extern "C" void *constructHSlider(void *self, s32 left, s32 top, s32 width, s32 height,
                              f32 *valuePtr, s32 steps, f32 minValue, f32 maxValue) {
     #define HSlider_vtable lbl_8033E878
-    #define TrackImageName lbl_8033D9B0
+    #define TrackImageName sliderTrackImageName
     #define FillImageName sliderFillImageName
 
     SliderWidget *slider = (SliderWidget *)self;
@@ -5094,7 +5094,7 @@ extern "C" void fn_8022071C(void *widget) {
     *(s32 *)((u8 *)self + 0x250) = minValue;
     *(s32 *)((u8 *)self + 0x254) = maxValue;
     fn_80219440(self, 0, (void *)valuePtr, 4);
-    *(s32 *)((u8 *)self + 0x248) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9B0);
+    *(s32 *)((u8 *)self + 0x248) = ((s32 (*)(void *))gxGetImageArt)(sliderTrackImageName);
     *(s32 *)((u8 *)self + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(sliderFillImageName);
     if (*(s32 *)((u8 *)self + 0x248) != 0) {
         s32 trackHeight = gxGetImageHeight(*(s32 *)((u8 *)self + 0x248));
