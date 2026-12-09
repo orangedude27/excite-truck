@@ -20,13 +20,13 @@ extern void *operatorNew(int, void *);
 extern char sTextClassName[];
 __declspec(section ".sdata") extern char sTextClassName[];
 extern float lbl_80563AC8;
-extern int loadFontTexture(void *); /* gText: font handle for a font name (used by fn_8025861C) */
+extern int loadFontTexture(void *); /* gText: font handle for a font name (used by addUITextEntry) */
 #pragma scheduling invalid_target
 /* UIObjects_Create: allocate the UI object manager and start its three fixed
  * tables.  Each is a {array, count, capacity} header whose array points at the
  * 0x20 entries kept inline right behind it:
  *   +0x010 objects: 0x48-byte UIObjectEntry (fn_80258550 adds one)
- *   +0x91C texts:   {char name[0x20]; UITextObject *text} (fn_8025861C adds one)
+ *   +0x91C texts:   {char name[0x20]; UITextObject *text} (addUITextEntry adds one)
  *   +0xDA8 sounds:  {char name[0x20]; void *sound; char flags; float scale}
  *                   (fn_802586F0 adds one)
  * destroyUIObjects (vtable +8) releases what the tables hold and clears the counts.
@@ -220,7 +220,7 @@ copied2:
 /* Append a named text entry to the UI object manager's text table: copy `name`
  * into the next 0x24-byte slot, allocate and initialize a UITextObject (its
  * font handle comes from loadFontTexture(`fontName`)) and store it in that slot. */
-void fn_8025861C(void *mgr, const char *name, void *fontName) {
+void addUITextEntry(void *mgr, const char *name, void *fontName) {
     char *entry;
     int count = 0x20;
     char *dst;
@@ -539,7 +539,7 @@ extern int fontGlyphHeight(int, int, int);
 extern double lbl_80563AD8;
 
 /* The per-text object UIObjects_impl keeps (0x14 bytes, alloc name "gText";
- * created by fn_8025861C). */
+ * created by addUITextEntry). */
 typedef struct UITextObject {
     void *font;    /* +0x00 font block loaded by gText (loadFontTexture) */
     int value;     /* +0x04 -1 until a caller sets it */
