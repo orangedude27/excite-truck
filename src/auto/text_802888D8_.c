@@ -82,7 +82,7 @@ extern int createHeavyEngineSmoke(int);
 extern int createEngineFireSmoke(int);
 extern void *operatorNew(int, void *);
 extern int registerCarCallback(void *);
-extern int lbl_8055F6D8;
+extern int sEngineSmokeMgr;
 extern char lbl_80348A90[];
 extern void updateCarSmokeEffects(void **, int);
 /* Initializes global smoke/effect subsystems (alloc+construct four managers) and registers the update callback. */
@@ -92,7 +92,7 @@ void fn_802888D8(void) {
     char *smokeData = lbl_80348A90;
     allocResult = (int)operatorNew(0x6c, smokeData + 0xc);
     if (allocResult) allocResult = fn_80288B40(allocResult);
-    lbl_8055F6D8 = allocResult;
+    sEngineSmokeMgr = allocResult;
     allocResult = (int)operatorNew(8, smokeData + 0x20);
     if (allocResult) allocResult = fn_80289BE8(allocResult);
     lbl_8055F6E0 = (void *)allocResult;
@@ -114,8 +114,8 @@ void fn_80288988(void) {
     lbl_8055F6E0 = 0;
     __dt__Q210JASDrumSet5TPercFv_802894F4((void *)lbl_8055F6DC, 1);
     lbl_8055F6DC = 0;
-    fn_80288B88((void *)lbl_8055F6D8, 1);
-    lbl_8055F6D8 = 0;
+    fn_80288B88((void *)sEngineSmokeMgr, 1);
+    sEngineSmokeMgr = 0;
 }
 
 void fn_802889F0(void) {
@@ -156,7 +156,7 @@ void fn_80288A58(int effectArg, int paramArg) {
 void fn_80288A70(void) {}
 
 extern float readFrameTime(void);
-extern int lbl_8055F6D8, lbl_8055F6DC, lbl_8055F6E4;
+extern int sEngineSmokeMgr, lbl_8055F6DC, lbl_8055F6E4;
 extern float s_floatEpsilon, lbl_80564270;
 extern int fn_80288BF0(int, int, int);
 extern int fn_80289558(int, int);
@@ -184,7 +184,7 @@ void updateCarSmokeEffects(void **entries, int count) {
             if (*((unsigned char *)entry + 0xC) && *((float *)entry + 2) < threshold) {
                 object = (int *)*entry;
                 objectField = object[23];
-                fn_80288BF0(lbl_8055F6D8, *(int *)((char *)baseEntry + 4), objectField);
+                fn_80288BF0(sEngineSmokeMgr, *(int *)((char *)baseEntry + 4), objectField);
                 fn_80289558(lbl_8055F6DC, *(int *)((char *)baseEntry + 4));
                 fn_80289FC4((int **)lbl_8055F6E4, *(int *)((char *)baseEntry + 4), objectField);
             }
