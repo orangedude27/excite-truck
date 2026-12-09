@@ -172,6 +172,10 @@ void AXSetVoiceVolumeDelta(void *object, void *value) {
     OSRestoreInterrupts(enabled);
 }
 
+/* AXPBADDR.format values that select the ADPCM coefficient block of a voice. */
+#define AX_SAMPLE_FORMAT_ADPCM 10
+#define AX_SAMPLE_FORMAT_PCM_S16 25
+
 void AXSetVoiceSampleAddress(void *dest, void *src) {
     int savedInterrupts;
     unsigned short mode;
