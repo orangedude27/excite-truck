@@ -66,7 +66,7 @@ extern double lbl_80563D60;
 extern void fn_80015A20(void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern double fn_8002EFB0(float, float);
-extern int fn_801784AC(void *, void *, void *, void *, void *, void *, int);
+extern int collisionRaycast(void *, void *, void *, void *, void *, void *, int);
 extern int fn_801EA03C(void *, void *);
 extern void fn_80176A24(float);
 extern void fn_8026E22C(void *, void *, void *, float);
@@ -165,7 +165,7 @@ int fn_8026A698(void *arg0, int arg1) {
         mtxEnd[0] = mtxStart[0] + a0 * f29;
         mtxEnd[1] = mtxStart[1] + a1 * f29;
         mtxEnd[2] = mtxStart[2] + a2 * f29;
-        if (fn_801784AC(mtxStart, mtxEnd, rayHit, rayVal, &sp9C_, &sp8_, 0) != 0) {
+        if (collisionRaycast(mtxStart, mtxEnd, rayHit, rayVal, &sp9C_, &sp8_, 0) != 0) {
             if (i == 0) sp10 = fn_8026A63C(rayHit, mtxStart, spA8);
             else sp14 = fn_8026A63C(rayHit, mtxStart, spA8);
         }

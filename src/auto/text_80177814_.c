@@ -655,7 +655,7 @@ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
 #pragma dont_inline off
 
 extern int fn_801E2640(void *, void *, void *, int, void *, void *, void *, int, int);
-int fn_801784AC(void *start, void *end, void *outHit, int flags, void *outValue, void *outObject, int filter) {
+int collisionRaycast(void *start, void *end, void *outHit, int flags, void *outValue, void *outObject, int filter) {
     /* Collision raycast from start toward end against the global object list at
        activeObjectList (count in activeObjectCount); writes hit position/value/object to the out params. */
     return fn_801E2640(start, end, outHit, flags, outValue, outObject, &activeObjectList[0], activeObjectCount, filter);
@@ -676,7 +676,7 @@ s32 raycastGroundDown(const Vec *position, f32 *outHeight, Vec *outNormal, s32 *
     rayEnd.z = endZ;
     rayEnd.x = position->x;
     rayEnd.y = endY;
-    if (((s32 (*)(Vec *, Vec *, Vec *, Vec *, s32 *, s32 *, s32))fn_801784AC)((Vec *)position, &rayEnd, &hitPos, &hitNormal, &surfaceValue, &hitObject, filter)) {
+    if (((s32 (*)(Vec *, Vec *, Vec *, Vec *, s32 *, s32 *, s32))collisionRaycast)((Vec *)position, &rayEnd, &hitPos, &hitNormal, &surfaceValue, &hitObject, filter)) {
         *outHeight = hitPos.y;
         if ((u32)outNormal != 0) {
             outNormal->x = hitNormal.x;
