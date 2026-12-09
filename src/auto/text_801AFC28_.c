@@ -41,8 +41,8 @@ extern void *sEffectObjects[];
 
 void fn_801AFC28(void) {
     // Clear the sound/effect object registry: reset both the entry count and the round-robin cursor.
-    sEffectCount = 0;
-    sEffectCursor = 0;
+    lbl_8055E650 = 0;
+    lbl_8055E654 = 0;
 }
 
 #pragma scheduling invalid_target
