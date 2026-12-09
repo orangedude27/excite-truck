@@ -690,7 +690,7 @@ void fn_802CF600(void) {
     extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, lbl_8055FD6C, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
     extern unsigned short lbl_8055FD0A;
-    extern void *lbl_8055FD68, *lbl_8055FD20;
+    extern void *gGxWorkMemory, *lbl_8055FD20;
     extern unsigned long lbl_8055FDAC;
     extern void fn_802CF830(void), fn_802CF10C(void), fn_802D9A50(void), fn_802CEC44(void);
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
@@ -733,8 +733,8 @@ void fn_802CF600(void) {
     lbl_8055FDAC = 0;
     fn_802D8D1C();
     fn_80127468();
-    lbl_8055FD68 = operatorNewArray((void *)0x300000, base + 0x2BC);
-    lbl_8055FD6C = GXInit((int)lbl_8055FD68, 0x300000);
+    gGxWorkMemory = operatorNewArray((void *)0x300000, base + 0x2BC);
+    lbl_8055FD6C = GXInit((int)gGxWorkMemory, 0x300000);
     fn_802D6810();
     fn_802CF850();
     fn_80127468();
@@ -985,7 +985,7 @@ void fn_802CF850(void) {
  *   GX_DYNAMIC_HIGH_WATER high-water mark of GX_DYNAMIC_DATA, reported here */
 #define GX_XFB_BLOCK gXfbBlock
 #define GX_SCREEN_TEX_BUFFER lbl_804C9940
-#define GX_WORK_MEMORY lbl_8055FD68
+#define GX_WORK_MEMORY gGxWorkMemory
 #define GX_RECORD_TABLE lbl_8055FDB0
 #define GX_DYNAMIC_DATA lbl_8055FDA0
 #define GX_DYNAMIC_OFFSET lbl_8055FD94 /* current bump offset into GX_DYNAMIC_DATA */
@@ -1006,7 +1006,7 @@ void gxShutdown(void) {
     extern void freeCachedBlurTexture(void);
     extern void ZQueryPool_AssertAllReleased(void);
     extern void drVertexFormatCacheShutdown(void);
-    extern void *lbl_8055FD68;
+    extern void *gGxWorkMemory;
     extern unsigned int lbl_8055FD98;
     extern void freeNewArrayBlock();
     extern void StackAlloc_destroyGlobal(void);
