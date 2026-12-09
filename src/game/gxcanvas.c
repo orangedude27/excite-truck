@@ -47,7 +47,7 @@ typedef struct GxCanvas {
     s32 minY;     /* 0x18 against: fn_802C3130 (a point), gxCanvasClipRect */
     s32 maxX;     /* 0x1C (a rectangle) */
     s32 maxY;     /* 0x20 */
-} GxCanvas;       /* 0x24: fn_802C2D94 memsets the whole block on free */
+} GxCanvas;       /* 0x24: freeGxCanvas memsets the whole block on free */
 
 #define CANVAS_FLAG_NO_DRAW 0x04 /* GxCanvas.flags: drawing is turned off */
 #define CANVAS_FORMAT_RGBA4444 1 /* GxCanvas.format: 4-bit components; the fillers keep the destination's alpha nibble (gxCanvasFillRectRGBA4444) */
@@ -113,7 +113,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     fn_802C3014(arg0);
 }
 
-/* Free a GxCanvas: release its pixel buffer, then zero the whole canvas block. */ void fn_802C2D94(void *canvas) {
+/* Free a GxCanvas: release its pixel buffer, then zero the whole canvas block. */ void freeGxCanvas(void *canvas) {
     /* Free a canvas: release its pixel buffer (+0x4) then zero the whole GxCanvas block. */
     fn_80128658((s32)((GxCanvas *)canvas)->pixels);
     memset(canvas, 0, sizeof(GxCanvas));
