@@ -89,7 +89,7 @@ extern u8 lbl_80421F80[];        /* .data */
 extern u32 lbl_8055E0AC;         /* .sbss */
 extern u8 sContextLeagueMap[0x10];    /* .bss */
 extern u8 lbl_804303E0[0x38];    /* .bss */
-extern u32 sEffectCountPlaceholder;         /* .sbss */
+extern u32 sEffectCount;         /* .sbss */
 extern u32 lbl_8055E764;         /* .sbss */
 extern u32 lbl_8055E8E8;         /* .sbss */
 extern u32 lbl_8055E940;         /* .sbss */
