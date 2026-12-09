@@ -4782,7 +4782,7 @@ extern "C" void fn_80159488(Unk801577F0* object) {
 // ordinary truck (player + 0x1F0 == 0x50) that is not a replay playback
 // (isReplayPlayback()); and asks the tracker's drift sound to stop, the way
 // updateDriftSound does once the truck stops sliding.
-extern "C" void endDriftBonus(void *tracker, void *player) {
+/* End the drift bonus tracker's current bonus: hand the built-up value to emitBonusTrackerValue, bank the last record's scored count into the "drift" lifetime counter for single-player (getRecordPlayerCount()==1) truck runs that are not replay playback (isReplayPlayback()), and stop the tracker's drift sound. */ extern "C" void endDriftBonus(void *tracker, void *player) {
     void *playerArg = player;
     s32 scoredCount;
     fn_80158F34(&playerArg);
