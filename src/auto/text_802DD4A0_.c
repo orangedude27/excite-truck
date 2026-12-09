@@ -28,7 +28,7 @@ void *fn_802DD4A0(void *object, int deletingFlag) {
 }
 
 extern int gEfbWidth;
-extern int lbl_8055FED4;
+extern int gEfbHeight;
 extern char lbl_8034CB50[];
 extern char lbl_8034CB5C[];
 void *fn_802D2D14(void);
@@ -43,12 +43,12 @@ void createBlurTexture(void) {
 #pragma opt_common_subs off
     void *renderInfo = fn_802D2D14();
     gEfbWidth = *(unsigned short *)((char *)renderInfo + 4);
-    lbl_8055FED4 = *(unsigned short *)((char *)renderInfo + 6);
+    gEfbHeight = *(unsigned short *)((char *)renderInfo + 6);
     {
         void *texObj = operatorNew(0x50, lbl_8034CB50);
         if (texObj != 0) {
             int height, width;
-            height = lbl_8055FED4;
+            height = gEfbHeight;
             width = gEfbWidth;
             *(unsigned char *)((char *)texObj + 0x4C) = 1;
             if (*(unsigned char *)((char *)texObj + 0x4C)) {
@@ -175,7 +175,7 @@ void fn_802DD754(void)
     for (i = 0; i < 5; i++)
     {
       texObj = cachedBlurTexture;
-      GXSetTexCopySrc(0, 0, (unsigned short) gEfbWidth, (unsigned short) lbl_8055FED4);
+      GXSetTexCopySrc(0, 0, (unsigned short) gEfbWidth, (unsigned short) gEfbHeight);
       GXSetTexCopyDst((unsigned short) (*((int *) (((char *) texObj) + 0x44))), (unsigned short) (*((int *) (((char *) texObj) + 0x48))), 4, *((unsigned char *) (((char *) texObj) + 0x4C)));
       new_var = i;
       GXCopyTex(*((void **) (((char *) texObj) + 0x40)), 0);
@@ -646,7 +646,7 @@ void fn_802DE774(void) {
 }
 
 extern unsigned int lbl_802FAD58[];
-extern int gEfbWidth, lbl_8055FED4;
+extern int gEfbWidth, gEfbHeight;
 extern float lbl_8056508C, lbl_80565090;
 extern double lbl_805650A0;
 extern void GXClearVtxDesc(void);
@@ -684,7 +684,7 @@ void fn_802DE788(void) {
     fmt.words[12] = pf->words[12]; fmt.words[13] = pf->words[13]; fmt.words[14] = pf->words[14]; fmt.words[15] = pf->words[15];
     GXSetVtxAttrFmtv(0,&fmt);
     GXSetViewport(lbl_80565090,lbl_80565090,
-        (float)gEfbWidth,(float)lbl_8055FED4,lbl_80565090,lbl_8056508C);
+        (float)gEfbWidth,(float)gEfbHeight,lbl_80565090,lbl_8056508C);
     proj.words[0] = ((GXMatrix4Copy *)((char *)lbl_802FAD58 + 0x60))->words[0];
     proj.words[1] = pp->words[1]; proj.words[2] = pp->words[2]; proj.words[3] = pp->words[3];
     proj.words[4] = pp->words[4]; proj.words[5] = pp->words[5]; proj.words[6] = pp->words[6]; proj.words[7] = pp->words[7];
