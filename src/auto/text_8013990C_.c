@@ -14,7 +14,7 @@ extern __declspec(section ".data") unsigned char lbl_8042F7C0; /* the path it wa
 #define gResourceSource lbl_8055E13C
 #define gResourcePath   lbl_8042F7C0
 #define CloseResourceTable releaseValueFile
-extern const char lbl_8032BFD8[];
+extern const char warnArenaBoundMaxPoints[];
 extern const char warnTooManyBoundPoints[];
 extern const char boundNameFormat[];
 extern __declspec(section ".sdata") const char boundNameFormat[];
@@ -44,7 +44,7 @@ extern "C" int countBoundEntries(void *arg0) {
 
     if (slotIndex > 0x400) {
         char *name = namedObject->getName();
-        Abend_Log(lbl_8032BFD8, 0x400, name, slotIndex);
+        Abend_Log(warnArenaBoundMaxPoints, 0x400, name, slotIndex);
     }
     if (exists != 0) {
         char *name = namedObject->getName();
