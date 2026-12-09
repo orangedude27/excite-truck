@@ -5230,7 +5230,7 @@ extern void fn_80082548();
 extern u8 fn_80073B30(void);
 int fn_800709FC(void) {
     /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
-     * interface, start the HCI SU task, wait for the reset flag to clear, run
+     * interface, start the HCI SU task, wait for the host-controller reset to clear, run
      * BTA sys init, arm a periodic alarm that switches to the btu message
      * handler fiber, then poll until the BTM layer reports ready. */
     u64 startTime;
