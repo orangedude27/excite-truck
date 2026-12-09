@@ -34,7 +34,7 @@ extern char lbl_8055DF81;
 extern char lbl_8032A448[];
 void fn_801287D0(void *);
 
-s32 fn_801281F4(s32, s32);
+s32 alignUp(s32, s32);
 void Abend_Log(void *, void *, void *, ...);
 s32 Abend_Panic(void *, void *);
 void MemAllocRing(void *, void *, s32);
@@ -60,7 +60,7 @@ u32 fn_801281A0(s32 allocSource) {
     return (u32)&lbl_80559968; /* "unknown" */
 }
 #pragma scheduling off
-s32 fn_801281F4(s32 value, s32 alignment) {
+s32 alignUp(s32 value, s32 alignment) {
     /* Round value up to the next multiple of alignment (alignment is a power of two). */
     return ((value + alignment) - 1) & ~(alignment - 1);
 }
@@ -496,7 +496,7 @@ void fn_801286A0(void *block, s32 size) {
     header[-6] -= alignedSize;
     header[-5] -= alignedSize;
     ((s32 *)lbl_8041E140)[1] -= alignedSize;
-    markerOffset = ((s32 (*)(s32, s32))fn_801281F4)(header[-5], 4);
+    markerOffset = ((s32 (*)(s32, s32))alignUp)(header[-5], 4);
     magic = 0x53544B41;
     *(u32 *)((u8 *)header + markerOffset) = magic;
 }
@@ -609,7 +609,7 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     u8 *start;
     s32 limit;
     s32 rounded;
-    size = ((s32 (*)(s32, s32))fn_801281F4)(size, 0x40);
+    size = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
     found = ((void *(*)(void *, s32))fn_801288A4)(ctx, size);
     if (found != NULL) {
         sprintf((char *)found + 4, lbl_8032A1F8, name, size);
@@ -635,12 +635,12 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     memset(start, 0xE3, size);
     start = (u8 *)record + 0x40;
     p = start + *(s32 *)((u8 *)record + 0x2C);
-    while (p < start + ((s32 (*)(s32, s32))fn_801281F4)(*(s32 *)((u8 *)record + 0x2C), 4))
+    while (p < start + ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4))
         *p++ = 0xE3;
     limit = size + *(s32 *)((u8 *)ctx + 4) + 0x40;
     *(s32 *)((u8 *)ctx + 4) = limit;
     if (limit < *(s32 *)((u8 *)ctx + 8)) {
-        rounded = ((s32 (*)(s32, s32))fn_801281F4)(*(s32 *)((u8 *)record + 0x2C), 4);
+        rounded = ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4);
         *(u32 *)(start + rounded) = 0x53544B41;
     }
     if (*(s32 *)((u8 *)ctx + 0x14) < *(s32 *)((u8 *)ctx + 4))
@@ -673,10 +673,10 @@ void freeRingHeapBlock(void *heap, u8 *blockData, s32 allocSource, s32 unused) {
     signature = *(u32 *)header;
     if (signature != STKA_SIGNATURE)
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x228, header);
-    if (*(u32 *)(blockData + ((s32 (*)(s32, s32))fn_801281F4)(*(s32 *)(blockData - 0x14), 4)) != STKA_SIGNATURE)
+    if (*(u32 *)(blockData + ((s32 (*)(s32, s32))alignUp)(*(s32 *)(blockData - 0x14), 4)) != STKA_SIGNATURE)
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x244, header + 4);
     fillByte = blockData + *(s32 *)(header + 0x2C);
-    while (fillByte < blockData + ((s32 (*)(s32, s32))fn_801281F4)(*(s32 *)(header + 0x2C), 4)) {
+    while (fillByte < blockData + ((s32 (*)(s32, s32))alignUp)(*(s32 *)(header + 0x2C), 4)) {
         if (*fillByte != HEAP_FILL_PATTERN)
             ((s32 (*)(void *, ...))Abend_Panic)(
                 panicMsgs + 0x278, fillByte, fillByte - (blockData + *(s32 *)(header + 0x2C)), header + 4, *fillByte, HEAP_FILL_PATTERN);
@@ -783,7 +783,7 @@ check:
 
 s32 fn_80128E58(void *heap, s32 size) {
     /* Return an aligned allocation address from the end of heap space, or 0 if not enough room. */
-    s32 alignedSize = ((s32 (*)(s32, s32))fn_801281F4)(size, 0x40);
+    s32 alignedSize = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
     s32 used = *(s32 *)((u8 *)heap + 8);
     s32 result;
     if (*(s32 *)((u8 *)heap + 4) < used - alignedSize)
@@ -839,7 +839,7 @@ void fn_80128F68(void *allocator) {
         (void *)(*(s32 *)((u8 *)allocator + 0xC) / 1024));
 }
 
-extern s32 fn_801281F4(s32, s32);
+extern s32 alignUp(s32, s32);
 extern s32 Abend_Panic(void *, void *);
 extern char lbl_8032A470[];
 void *stackArenaAlloc(void *heapBlock, s32 requestSize, void *allocName, s32 allocTag) {
@@ -856,7 +856,7 @@ void *stackArenaAlloc(void *heapBlock, s32 requestSize, void *allocName, s32 all
     volatile u32 *heapVol;
     s32 highWater;
 
-    alignedSize = ((s32 (*)(s32, s32))fn_801281F4)(requestSize, 0x10);
+    alignedSize = ((s32 (*)(s32, s32))alignUp)(requestSize, 0x10);
     totalSize = alignedSize + 0x20;
     if (totalSize + heap[2] > heap[3]) {
         ((void (*)(void *, ...))Abend_Panic)(lbl_8032A470, name, alignedSize / 1024);
@@ -910,7 +910,7 @@ void fn_801290CC(void *arena, void *block) {
 
 s32 fn_801290DC(void *region, s32 size) {
     /* Return an aligned address from the end of the region, or 0 if there is no room. */
-    s32 alignedSize = ((s32 (*)(s32, s32))fn_801281F4)(size, 0x40);
+    s32 alignedSize = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
     s32 end = *(s32 *)((u8 *)region + 0xC);
     s32 result;
     if (*(s32 *)((u8 *)region + 8) < end - alignedSize)
