@@ -402,10 +402,10 @@ extern "C" void resetRaceSubsystems(void) {
         virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
         virtual void postRaceReset();
     };
-    extern void fn_801E12A4(void);
+    extern void redrawBoostAreas(void);
     extern void fn_802A1548(void);
     extern void *fn_801B83A0(void);
-    fn_801E12A4();
+    redrawBoostAreas();
     fn_802A1548();
     ((ArenaMaster *)fn_801B83A0())->postRaceReset();
 }

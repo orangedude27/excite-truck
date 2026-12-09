@@ -618,7 +618,7 @@ extern void DrawList_RestoreNormalMode(void);
 /* Redraw every boost area into the two boost draw lists, tinted with the
  * colours the current player's slot holds (fn_801E1710 works out their RGBA
  * from how much boost that player has built up). */
-void fn_801E12A4(void) {
+void redrawBoostAreas(void) {
     BoostMan_801E0710 *man = (BoostMan_801E0710 *)lbl_8055EA10;
     s32 slot;
     s32 i;
