@@ -1664,7 +1664,7 @@ extern float lbl_80561ED8;
 extern float lbl_8055E4E8;
 extern float lbl_80561DC0;
 #pragma scheduling invalid_target
-void fn_80186DE8(void) {
+void updateVehiclePhysics(void) {
     struct Frame {
         char pad0[0x70];
         int sp78, sp7c, sp80, sp84, sp88;
