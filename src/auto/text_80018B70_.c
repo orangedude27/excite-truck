@@ -132,7 +132,7 @@ extern "C" void fn_80018CCC(void) {
     };
     extern void *lbl_8055D58C;
     extern void *sUnlockableItemNames __attribute__((section(".rodata")));
-    extern void *lbl_803580A4 __attribute__((section(".data")));
+    extern void *sUnlockableLimits __attribute__((section(".data")));
     extern const char lbl_80558C48[] __attribute__((section(".sdata")));
     extern s32 stricmp(const char *, const char *);
     register char *strings = (char *)&sUnlockableItemNames;
@@ -150,7 +150,7 @@ check_object:
         offset = 0;
         goto check_count;
 search:
-        if (stricmp(*(const char **)((char *)*(void **)&lbl_803580A4 + offset), name) != 0)
+        if (stricmp(*(const char **)((char *)*(void **)&sUnlockableLimits + offset), name) != 0)
             goto search_advance;
         else
             goto found;
@@ -158,17 +158,17 @@ search_advance:
         offset += 0x10;
         row++;
 check_count:
-        if (row < *(volatile int *)((char *)&lbl_803580A4 + 4))
+        if (row < *(volatile int *)((char *)&sUnlockableLimits + 4))
             goto search;
         row = -1;
 found:
         if (row < 0) {
-            int count = *(volatile int *)((char *)&lbl_803580A4 + 4);
-            row = *(volatile int *)((char *)&lbl_803580A4 + 4);
-            *(volatile int *)((char *)&lbl_803580A4 + 4) = count + 1;
-            *(const char **)((char *)*(void **)&lbl_803580A4 + count * 0x10) = name;
+            int count = *(volatile int *)((char *)&sUnlockableLimits + 4);
+            row = *(volatile int *)((char *)&sUnlockableLimits + 4);
+            *(volatile int *)((char *)&sUnlockableLimits + 4) = count + 1;
+            *(const char **)((char *)*(void **)&sUnlockableLimits + count * 0x10) = name;
         }
-        name = (char *)*(void **)&lbl_803580A4 + row * 0x10;
+        name = (char *)*(void **)&sUnlockableLimits + row * 0x10;
         *(void **)(name + 4) =
             (void *)object->property(strings + 0x30);
         *(void **)(name + 8) =
@@ -278,7 +278,7 @@ extern char lbl_802FD3B4[];
 extern char lbl_802FD434[];
 extern void *lbl_802FD2DC;
 extern const char lbl_80558C54[] __attribute__((section(".sdata")));
-extern void *lbl_803580A4;
+extern void *sUnlockableLimits;
 extern u8 lbl_80357E0C[12];
 /* Clear the pending quit/reset request flag (the mirror of fn_800196FC). */
 void fn_80019708(void) {
@@ -371,12 +371,12 @@ extern "C" s32 fn_80019534(void) {
     return 0;
 }
 #pragma cplusplus off
-__declspec(section ".data") extern void *lbl_803580A4;
+__declspec(section ".data") extern void *sUnlockableLimits;
 static inline s32 fn_80019098_find_inl(const char *name) {
     s32 offset;
     s32 i;
-    for (i = 0, offset = 0; i < *(volatile s32 *)((char *)&lbl_803580A4 + 4); offset += 0x10, i++) {
-        if (stricmp(*(const char **)((char *)lbl_803580A4 + offset), name) == 0)
+    for (i = 0, offset = 0; i < *(volatile s32 *)((char *)&sUnlockableLimits + 4); offset += 0x10, i++) {
+        if (stricmp(*(const char **)((char *)sUnlockableLimits + offset), name) == 0)
             return i;
     }
     return -1;
@@ -386,11 +386,11 @@ static inline s32 fn_80019098_find_inl(const char *name) {
 #pragma small_data off
 #pragma scheduling invalid_target
 s32 fn_80019098(s32 name) {
-    /* Look up a named record in lbl_803580A4 and return its value at offset 0xC, or 0 if not found. */
+    /* Look up a named record in sUnlockableLimits and return its value at offset 0xC, or 0 if not found. */
     s32 row;
     char *record;
     row = fn_80019098_find_inl((const char *)name);
-    record = (char *)lbl_803580A4 + row * 0x10 + 4;
+    record = (char *)sUnlockableLimits + row * 0x10 + 4;
     if (row < 0) record = 0;
     if (record != 0) return *(s32 *)(record + 8);
     return 0;
@@ -401,8 +401,8 @@ s32 fn_8001EFC0(s32, s32);
 static inline s32 fn_80019144_find_inl(const char *name) {
     s32 offset;
     s32 i;
-    for (i = 0, offset = 0; i < *(volatile s32 *)((char *)&lbl_803580A4 + 4); offset += 0x10, i++) {
-        if (stricmp(*(const char **)((char *)lbl_803580A4 + offset), name) == 0)
+    for (i = 0, offset = 0; i < *(volatile s32 *)((char *)&sUnlockableLimits + 4); offset += 0x10, i++) {
+        if (stricmp(*(const char **)((char *)sUnlockableLimits + offset), name) == 0)
             return i;
     }
     return -1;
@@ -411,7 +411,7 @@ static inline char *fn_80019144_entry_inl(const char *name) {
     s32 index;
     char *entry;
     index = fn_80019144_find_inl(name);
-    entry = (char *)lbl_803580A4 + index * 0x10 + 4;
+    entry = (char *)sUnlockableLimits + index * 0x10 + 4;
     if (index < 0) entry = 0;
     return entry;
 }
@@ -427,13 +427,13 @@ extern "C" s32 fn_80019144(s32 arg0) {
     return 0;
 }
 #pragma cplusplus off
-__declspec(section ".data") extern void *lbl_803580A4;
+__declspec(section ".data") extern void *sUnlockableLimits;
 __declspec(section ".data") extern void *sUnlockableItemNames;
 static inline s32 fn_80019258_find_inl(const char *name) {
     s32 offset;
     s32 i;
-    for (i = 0, offset = 0; i < *(volatile s32 *)((char *)&lbl_803580A4 + 4); offset += 0x10, i++) {
-        if (stricmp(*(const char **)((char *)lbl_803580A4 + offset), name) == 0)
+    for (i = 0, offset = 0; i < *(volatile s32 *)((char *)&sUnlockableLimits + 4); offset += 0x10, i++) {
+        if (stricmp(*(const char **)((char *)sUnlockableLimits + offset), name) == 0)
             return i;
     }
     return -1;
@@ -448,7 +448,7 @@ int fn_80019258(const char *name, int *outValue0, int *outValue1, int unused) {
     s32 row;
     char *pRecord;
     row = fn_80019258_find_inl(name);
-    pRecord = (char *)lbl_803580A4 + row * 0x10 + 4;
+    pRecord = (char *)sUnlockableLimits + row * 0x10 + 4;
     if (row < 0)
         pRecord = 0;
     if (pRecord != 0) {
@@ -461,7 +461,7 @@ int fn_80019258(const char *name, int *outValue0, int *outValue1, int unused) {
 #pragma pop
 extern s32 fn_8001EFC0(s32, s32);
 extern void *sUnlockableItemNames;
-__declspec(section ".data") extern void *lbl_803580A4;
+__declspec(section ".data") extern void *sUnlockableLimits;
 static inline s32 fn_8001931C_find_inl(char *base, const char *name) {
     s32 offset;
     s32 i;
@@ -483,8 +483,8 @@ void fn_8001931C(s32 name) {
     s32 inRange;
     s32 pastEnd;
 
-    i = fn_8001931C_find_inl((char *)&lbl_803580A4, (const char *)name_r);
-    p = (char *)lbl_803580A4 + i * 0x10 + 4;
+    i = fn_8001931C_find_inl((char *)&sUnlockableLimits, (const char *)name_r);
+    p = (char *)sUnlockableLimits + i * 0x10 + 4;
     if (i < 0)
         p = 0;
     if (p != 0) {
