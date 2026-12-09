@@ -17,7 +17,7 @@ enum IdealResExtType {
     IDEAL_EXT_POINT = 1,        /* vec3 at +0x08 -- fn_80137F74 */
     IDEAL_EXT_ROAD_OBJECTS = 2, /* int count at +0x08, float spacing at +0x10,
                                  * count 8-byte {s16 item; s16 radius; s32 path
-                                 * index} records at +0x14 -- fn_80137FF0 */
+                                 * index} records at +0x14 -- byteSwapRoadObjectsExt */
     IDEAL_EXT_MATRIX = 3        /* int size at +0x08, size*size words at +0x0C
                                  * -- fn_801380DC */
 };
@@ -147,7 +147,7 @@ void fn_80137F74(void *data) {
 }
 
 /* Byte-swaps a 6-byte header region at +0x8..+0x13 and then swaps 8-byte records at +0x14 (count from *(int*)(base+8)). */
-void fn_80137FF0(void *arg0) {
+void byteSwapRoadObjectsExt(void *arg0) {
     unsigned char *base = (unsigned char *)arg0;
     unsigned char a, c, e;
     unsigned char *p;
@@ -233,13 +233,13 @@ void fn_801380DC(void *extRecord) {
 
 void fn_80137F30(void *);
 void fn_80137F74(void *);
-void fn_80137FF0(void *);
+void byteSwapRoadObjectsExt(void *);
 void fn_801380DC(void *);
 extern char lbl_8032BF00[];
 void Abend_Panic(char *, ...);
 #pragma dont_inline fn_80137F30
 #pragma dont_inline fn_80137F74
-#pragma dont_inline fn_80137FF0
+#pragma dont_inline byteSwapRoadObjectsExt
 #pragma dont_inline fn_801380DC
 void fn_80138144(void *arg0) {
     /* Byte-swap the 4-byte type field at the start of an "idealres" record,
@@ -256,7 +256,7 @@ void fn_80138144(void *arg0) {
         switch (type) {
         case 0: ((void (*)(void *, int))fn_80137F30)(arg0, type); break;
         case 1: ((void (*)(void *, int))fn_80137F74)((char *)arg0 + 8, type); break;
-        case 2: ((void (*)(void *, int))fn_80137FF0)(arg0, type); break;
+        case 2: ((void (*)(void *, int))byteSwapRoadObjectsExt)(arg0, type); break;
         case 3: ((void (*)(void *, int))fn_801380DC)(arg0, type); break;
         default: Abend_Panic(lbl_8032BF00); break;
         }
