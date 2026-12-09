@@ -3746,7 +3746,7 @@ extern "C" void *destroyResourceSet(void *resourceSet, s32 shouldFree) {
                 base = *(void **)((char *)resourceSet + 0x60);
                 entry = (char *)base + entryOffset;
                 flags = *(u32 *)((char *)entry + 0x34);
-                if ((flags & 4) != 0) Abend_Panic(sExtractedResNotFreedMsg, entry);
+                if ((flags & RES_ENTRY_ALLOCATED) != 0) Abend_Panic(sExtractedResNotFreedMsg, entry);
                 base = *(void **)((char *)resourceSet + 0x60);
                 entry = (char *)base + entryOffset;
                 flags = *(u32 *)((char *)entry + 0x34);
