@@ -84,7 +84,7 @@ extern int fn_801EA994(void);
 extern void fn_801CCBA4(void);
 extern void fn_801CCAEC(int);
 extern void fn_801CCB48(int);
-extern void fn_801CCCAC(void);
+extern void destroyStatHandler(void);
 extern int fn_801CE874(int);
 extern void fn_801CCDAC(int, int, int);
 extern void fn_801CD130(int, int, f32);
@@ -201,7 +201,7 @@ void fn_801CB4DC(void) {
 void fn_801CB518(void) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     lbl_8055E880 = 0;
-    fn_801CCCAC();
+    destroyStatHandler();
 }
 
 /* Queue an award event for a player if awards are active and the player entry is valid. */
@@ -1162,7 +1162,7 @@ extern void releaseArtSet(void);
 extern void deleteThreads__6SystemFv(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801CCCAC(void) {
+extern "C" void destroyStatHandler(void) {
     /* Tear down the global manager state (lbl_8055E884): release active/ref-counted
        handle, destroy owned first/element objects via vtable slot 2, delete embedded
        thread groups at +0x40/+0x2A4, clear the items list, free the state, and null
@@ -2163,7 +2163,7 @@ int fn_801CE75C(void) {
 extern unsigned int fn_801CE898(void);
 extern void destroyEntrySetHolder(void *, int);
 /* The one stat/awards manager (0x618 bytes): made by fn_801CC470, reset by
-   resetStatHandler / resetAwardHandler and freed by fn_801CCCAC.  Its stat block starts at
+   resetStatHandler / resetAwardHandler and freed by destroyStatHandler.  Its stat block starts at
    +0x2C0; the four pointers below the block's state word are the stat objects
    the manager owns. */
 #define sStatManager lbl_8055E884
