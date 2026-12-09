@@ -16,7 +16,7 @@ extern char lbl_8034BCE4[]; /* "loadpool" - allocation name for the load pool */
 extern char lbl_8034BCD8[]; /* "modelpool" - allocation name for model storage */
 extern void modPoolInitSlot(void *);
 __declspec(section ".sdata") extern char lbl_8055D0A8[]; /* "modpool" - allocation name for the manager */
-/* Allocate and initialize a pooled manager: its inner load pool, backing slot storage, and a table of slotCount entries. */ void *fn_802CE3A4(int slotCount, int arg1, int arg2) {
+/* Allocate and initialize a pooled manager: its inner load pool, backing slot storage, and a table of slotCount entries. */ void *modPoolCreate(int slotCount, int arg1, int arg2) {
     int count;
     void *manager;
     void *loadPool;

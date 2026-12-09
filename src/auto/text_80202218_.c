@@ -6,7 +6,7 @@ extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, const char *);
 extern void *constructNewArray(void *, void (*)(void), void *, s32, s32);
-extern void *fn_802CE3A4(s32, s32, s32);
+extern void *modPoolCreate(s32, s32, s32);
 extern s32 fn_802CE630(void *, const char *, s32);
 extern void Abend_Log(const char *, ...);
 extern void fn_802025D4(void);
@@ -182,7 +182,7 @@ void fn_802023D4(void) {
         size = count << 4;
         buffer = operatorNewArray(size + 0x10, config + 0x1C);
         lbl_8055ECC4 = (s32)constructNewArray(buffer, fn_802025D4, NULL, 0x10, lbl_8055ECC0);
-        gModelPool = (s32)fn_802CE3A4(lbl_8055ECC0, 0x20, 0x20000);
+        gModelPool = (s32)modPoolCreate(lbl_8055ECC0, 0x20, 0x20000);
         i = 0;
         offset = 0;
         while (i < lbl_8055ECC0) {
