@@ -18,7 +18,7 @@ extern int lbl_8055E79C;
 extern int lbl_8055E794, lbl_8055E78C, lbl_8055E790, lbl_8055E7A0, lbl_8055E7A4;
 extern int freeNewArrayBlock(int);
 
-/* The per-vehicle simulation pools built by fn_801BD694 (8 vehicles): one block
+/* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
  * per list from the ring-buffer allocator, every list indexed by slot.  The
  * names are the game's own allocation tags ("masslist", "cslist", ...). */
 #define massList      lbl_8055E794 /* 0xB0-byte body record per slot (pose, mass) */
@@ -44,7 +44,7 @@ int fn_801BD628(float *arg0) {
 #pragma push
 #pragma scheduling invalid_target
 /* Initializes object pool lists/buffers for count entries and marks system initialized. */
-void fn_801BD694(int count) {
+void initializeVehiclePools(int count) {
     extern int lbl_8055E78C, lbl_8055E790, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A0, lbl_8055E7A4;
     extern signed char lbl_8055E7A8;
     extern char lbl_80336A50[], lbl_8055A924[], lbl_8055A92C[], lbl_8055A934[], lbl_8055A93C[];
@@ -87,7 +87,7 @@ void fn_801BD78C(void) {
 
 }
 
-/* Releases the per-vehicle simulation pools fn_801BD694 allocated: the mass, cs
+/* Releases the per-vehicle simulation pools initializeVehiclePools allocated: the mass, cs
  * and cc lists were carved out of allocator blocks whose header sits 0x10 below
  * the data, while the cx and a lists are plain buffers.  Clears the mass list
  * pointer, the slot index and the pool capacity. */

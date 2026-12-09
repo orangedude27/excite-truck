@@ -79,7 +79,7 @@ extern void *loadCarMesh(void *);
 extern int fn_801C1C7C(int);
 extern void fn_801D21B4();
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern void fn_801BD694(int, signed char);
+extern void initializeVehiclePools(int, signed char);
 extern void fn_801AFC28(void);
 extern void fn_80181AFC(void);
 extern void fn_8018C50C(void);
@@ -519,7 +519,7 @@ void fn_80181F30(void) {
 
     lbl_8055E4D0 = 0;
     lbl_8055E4F4 = (unsigned char)lfoMode;
-    ((void (*)(int, unsigned int))fn_801BD694)(8, lfoMode);
+    ((void (*)(int, unsigned int))initializeVehiclePools)(8, lfoMode);
     fn_801AFC28();
     lbl_8055E4D4 = 1;
     fn_80181AFC();
