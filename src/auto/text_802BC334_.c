@@ -655,7 +655,7 @@ int fn_802BD210(void *arg0)
   extern void *operatorNew(int, int);
   extern void *fn_802BD414(int, volatile int *);
   extern void *fn_802BD478(int, volatile int *);
-  extern void fn_802BD4DC(void *, int);
+  extern void swapTreeListBlock(void *, int);
   extern void PumpSystemTasks(void);
   register char *strings = (char *) (&lbl_8034AB38);
   unsigned int spC = 0;
@@ -668,7 +668,7 @@ int fn_802BD210(void *arg0)
     {
       if (sp8 != 0)
       {
-        fn_802BD4DC(object, (int) (((char *) object) + 8));
+        swapTreeListBlock(object, (int) (((char *) object) + 8));
       }
       {
         register float normalization = lbl_80564D18;
@@ -786,7 +786,7 @@ void *fn_802BD478(int arg0, volatile int *arg1)
   return (void *) result;
 }
 #pragma pop
-void fn_802BD4DC(void *data, int dataBase) {
+void swapTreeListBlock(void *data, int dataBase) {
     extern void fn_802BD69C(void *, int);
     extern void fn_802BD5B0(void *, int);
 #define SwapTreeFrameList fn_802BD69C
