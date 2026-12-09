@@ -58,7 +58,6 @@ extern s32 lbl_8055EE38;
 #pragma push
 #pragma processor 750
 void fn_8020C140(void) {
-#pragma unroll 1
     f32 factor;
     f32 v1;
     f32 v2;
@@ -85,26 +84,24 @@ void fn_8020C140(void) {
         v31 = v1 * lbl_8055EE54;
         if ((u8)lbl_8055EE46 != 0)
             v31 *= (f32)(0xFF - fn_801E8838()) / lbl_805632E0;
+        ctr = 3;
         fn_80210510(lbl_805632DC);
         factor = lbl_805632D8;
-        {
-            u32 uctr = 3;
-            base = &sPreRaceTrackTable;
-            do {
-                void * __restrict o = *(void **)((char *)base + 0x20);
-                if (o != 0) {
-                    if ((u8)lbl_8055EE40 != 0)
-                        v2 = factor * v31;
-                    else
-                        v2 = v31;
-                    if (v2 != *(f32 *)((char *)o + 8)) {
-                        *(char *)((char *)o + 0x4D) = 1;
-                        *(f32 *)((char *)o + 8) = v2;
-                    }
+        base = &sPreRaceTrackTable;
+        do {
+            void * __restrict o = *(void **)((char *)base + 0x20);
+            if (o != 0) {
+                if ((u8)lbl_8055EE40 != 0)
+                    v2 = factor * v31;
+                else
+                    v2 = v31;
+                if (v2 != *(f32 *)((char *)o + 8)) {
+                    *(char *)((char *)o + 0x4D) = 1;
+                    *(f32 *)((char *)o + 8) = v2;
                 }
-                base += 9;
-            } while (--uctr != 0);
-        }
+            }
+            base += 9;
+        } while (--ctr != 0);
     }
 }
 #pragma pop
@@ -225,7 +222,7 @@ extern s8 lbl_8055EE42;
 extern s8 lbl_8055EE43;
 #pragma push
 #pragma cplusplus on
-/* Pre-race music shutdown: release the goalline SFX and each of the three track sounds, then clear their selectors and setup flags. */ extern "C" void fn_8020C45C(void) {
+/* Pre-race music shutdown: release the goalline SFX and each of the three track sounds, then clear their selectors and setup flags. */ extern "C" void musicPreRaceShutdown(void) {
     /* Pre-race music shutdown: release the goalline SFX and the three track
        sounds, then clear their selector state and setup flags. */
     class Releasable {
