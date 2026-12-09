@@ -738,7 +738,6 @@ void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     obj->unk_40 = a;
   }
 }
-#pragma pop
 void fn_8013605C(void *follower) {
     /* Clear the path-update flag byte at +0x64 of a path follower (Unk_80135278). */
     *(signed char *)((char *)follower + 0x64) = 0;
