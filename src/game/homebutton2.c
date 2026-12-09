@@ -24,7 +24,7 @@ void HomeMenu_endFrame(void);                     /* closes the frame: clears th
 void PumpSystemTasks(void);
   extern s32 ConfigGetAspectRatio(void);
   extern char gHomeBtn2Resources[];
-  extern char lbl_8034E9E0[];
+  extern char gHomeBtn2Strings[];
   extern void *jumptable_8034EA80[];
   void boundedSprintf(void *, s32, void *, s32);
   s32 FileLookup(void *);
@@ -43,7 +43,7 @@ s32 HomeMenu_isWidescreen(void) {
 #pragma dont_inline on
 s32 fn_802EC4E8(s32 arg0) {
     char sp10[0x40];
-    char *base = lbl_8034E9E0;
+    char *base = gHomeBtn2Strings;
     s32 temp_r30;
     s32 sp8;
     s32 temp_r31;
@@ -70,7 +70,7 @@ extern void fn_800C64F4(void *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling on
   extern char gHomeBtn2Resources[];
-  extern char lbl_8034E9E0[];
+  extern char gHomeBtn2Strings[];
   extern void *jumptable_8034EA80[];
 extern void boundedSprintf(void *, s32, void *, s32);
 extern s32 FileLookup(void *);
@@ -85,7 +85,7 @@ extern void closeFileHandle(s32 *);
 /* Return the localized homeBtn_*.arc filename for the console language, resetting out-of-range values to Japanese. */
 void *getHomeBtnArchiveName(void) {
     s32 language = *(s32 *)(gHomeBtn2Resources + 0x1c);
-    char *strBase = lbl_8034E9E0;
+    char *strBase = gHomeBtn2Strings;
     switch (language) {
     default:
         *(s32 *)(gHomeBtn2Resources + 0x1c) = 0;
@@ -103,7 +103,7 @@ void *getHomeBtnArchiveName(void) {
 #pragma scheduling invalid_target
 /* Initializes home-button channel 2: clears the menu flags, sets up fast casts and WPAD info, loads the language archive and UI resources, then marks the module ready. */
 void initHomeButtonChannel2(void) {
-    char *const strBase = lbl_8034E9E0;
+    char *const strBase = gHomeBtn2Strings;
     s32 zero = 0;
     s32 *wpadConfig;
     char *resources;
@@ -256,7 +256,7 @@ extern s32 lbl_80558898[];
  * controllers' KPAD status, report the result, and hand the console back to the
  * kernel reset path once the menu is done. */
 void HomeMenu_processRequest(void) {
-    register char *menuStrings = lbl_8034E9E0;
+    register char *menuStrings = gHomeBtn2Strings;
     const char *statusText;
     char *logFormat;
     register s32 *wpadInfoOut;
