@@ -607,7 +607,7 @@ static inline s32 CacheEntFind(s32 key) {
 extern "C" s32 lbl_8031D7C0[];
 extern "C" void fn_800C51BC(s32 *, s32 *, s32 *);
 extern "C" void fn_800C5298(s32 *, s32 *, s32 *);
-extern "C" void fn_800C5430(s32 *, s32 *, s32 *);
+extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
 extern "C" void fn_800C5508(void *, void *, void *);
 extern "C" void fn_800C55D8(void *, void *, s32 *);
 extern "C" void permuteFftInput(void *, void *, s32);
@@ -19102,7 +19102,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     permuteFftInput(sp, (void *)arg0, 0);
     fn_800C51BC(sp, sp + 16, (s32 *)lbl_8031D7C0);
     fn_800C5298(sp, sp + 8, (s32 *)((u8 *)lbl_8031D7C0 + 0x40));
-    fn_800C5430(sp, sp + 4, (s32 *)((u8 *)lbl_8031D7C0 + 0x60));
+    fftButterflyStride4(sp, sp + 4, (s32 *)((u8 *)lbl_8031D7C0 + 0x60));
     fn_800C5508(sp, sp + 2, (void *)((u8 *)lbl_8031D7C0 + 0x70));
     fn_800C55D8(sp, sp + 1, (s32 *)((u8 *)lbl_8031D7C0 + 0x78));
 
@@ -19196,7 +19196,7 @@ void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
     }
 }
 
-void fn_800C5430(s32 *a, s32 *b, s32 *coeff) {
+void fftButterflyStride4(s32 *a, s32 *b, s32 *coeff) {
     s32 c0 = coeff[0];
     s32 c1 = coeff[1];
     s32 c2 = coeff[2];
