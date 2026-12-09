@@ -1373,7 +1373,7 @@ extern "C" s32 fn_80191108(void *container, s32 offset) {
 #pragma cplusplus on
 extern "C" void fn_801B6660(void);
 #pragma use_lmw_stmw off
-extern "C" void fn_80191178(void *parent, s32 inX, s32 inY, s32 *outX, s32 *outY, f32 scale) {
+extern "C" void queryHybridOffset(void *parent, s32 inX, s32 inY, s32 *outX, s32 *outY, f32 scale) {
     /* Query a base offset and a child object's offset via two virtual calls,
      * returning their sums in outX/outY, then clear a flag byte on the object
      * held at +0x20. */
