@@ -102,7 +102,7 @@ extern char lbl_804BFFE8[];
 extern int sRenderEntryCache[];
 extern char lbl_8055CEC8;
 extern int lbl_8055CECC;
-extern char lbl_8034AA2C[];
+extern char sXLFanEmitterTextureNotFoundMsg[];
 extern int fn_802B110C(void *, char *);
 extern int Abend_Panic(const char *, ...);
 extern void *lbl_8055FA78;
@@ -208,7 +208,7 @@ void *acquireRenderEntry(int slot, void *source) {
                 state = -2;
             entry->state = state;
             if (state == -2 && *(volatile signed char *)name != 0)
-                Abend_Panic(lbl_8034AA2C, name);
+                Abend_Panic(sXLFanEmitterTextureNotFoundMsg, name);
             entry->reserved = 0;
             entry->data = data;
         }
@@ -1394,7 +1394,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
         if ((signed char)*name) state=fn_802B110C((void *)fn_802B8E50,name);
         else state=-2;
         entry[1]=state;
-        if(state==-2 && (signed char)*name) Abend_Panic((char *)&lbl_8034AA2C,name);
+        if(state==-2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg,name);
         entry[3]=0;
         entry[2]=999;
     }
@@ -1579,7 +1579,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
             if ((signed char)*name) state = fn_802B110C((void *)fn_802B8E50, name);
             else state = -2;
             entry[1] = state;
-            if (state == -2 && (signed char)*name) Abend_Panic((char *)&lbl_8034AA2C, name);
+            if (state == -2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg, name);
             entry[3] = 0;
             entry[2] = extra;
         }
