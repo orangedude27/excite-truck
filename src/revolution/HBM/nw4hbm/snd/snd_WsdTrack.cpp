@@ -236,6 +236,7 @@ int WsdTrack::Parse(const WsdCallback* callback, u32 callbackData, bool doNoteOn
     return 0;
 }
 
+// Channel-finished callback for a WSD track: frees the finished channel and unlinks it from the track's channel list.
 void WsdTrack::ChannelCallbackFunc(Channel* dropChannel, Channel::ChannelCallbackStatus status, u32 userData) {
     WsdTrack* track = reinterpret_cast<WsdTrack*>(userData);
     NW4HBMAssertPointerNonnull_Line(dropChannel, 463);
