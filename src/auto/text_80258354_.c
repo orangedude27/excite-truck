@@ -25,7 +25,7 @@ extern int loadFontTexture(void *); /* gText: font handle for a font name (used 
 /* UIObjects_Create: allocate the UI object manager and start its three fixed
  * tables.  Each is a {array, count, capacity} header whose array points at the
  * 0x20 entries kept inline right behind it:
- *   +0x010 objects: 0x48-byte UIObjectEntry (fn_80258550 adds one)
+ *   +0x010 objects: 0x48-byte UIObjectEntry (addUIObject adds one)
  *   +0x91C texts:   {char name[0x20]; UITextObject *text} (addUITextEntry adds one)
  *   +0xDA8 sounds:  {char name[0x20]; void *sound; char flags; float scale}
  *                   (fn_802586F0 adds one)
@@ -168,7 +168,7 @@ L_check3:
 extern int ArtSetGet(void *);
 
 /* One entry of UIObjects_impl's object table (array at +0x04, count at +0x08,
- * 0x20 entries of 0x48 bytes; fn_80258550 adds them and drawUIObjectPicture,
+ * 0x20 entries of 0x48 bytes; addUIObject adds them and drawUIObjectPicture,
  * drawUIObjectPictureScaled, fn_80258A00, fn_80258AB0, fn_80258B60 and fn_80258C08 look them
  * up by name).  The pair at +0x40 says which item of an art set the object
  * shows: getPictureWidth and getPictureHeight read that item's two floats, which the
@@ -187,7 +187,7 @@ typedef struct UIObjectEntry {
  * most 0x20 characters, the last one given up to the terminator when the string
  * is longer -- then a reference on that art set and the number of the item
  * within it the object shows. */
-void fn_80258550(void *mgr, const char *name, const char *artName, int item) {
+void addUIObject(void *mgr, const char *name, const char *artName, int item) {
     UIObjectEntry *entry;
     int remaining;
     char *dst;
