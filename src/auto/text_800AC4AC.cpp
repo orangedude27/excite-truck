@@ -2081,7 +2081,7 @@ extern "C" s32 VFipdm_device_read(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 
     return 0;
 }
 // Reads from a file/device object into a buffer, clamping the request to the available size.
-extern "C" s32 fn_800A7484(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 writeSectorsToDevice(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 result;
     u32 flags;
     u32 size;
@@ -26892,14 +26892,14 @@ fail: return -1;
 zero: return 0;
 }
 
-extern "C" s32 fn_800A7484(void *, s32, u32, s32, s32, s32);
-/* Write sectors through the secondary device op (fn_800A7484); on result 21,
+extern "C" s32 writeSectorsToDevice(void *, s32, u32, s32, s32, s32);
+/* Write sectors through the secondary device op (writeSectorsToDevice); on result 21,
  * cache the device's status value into the global state and the context, and
  * report 0x1000, otherwise map 0/other results to 0/-1. */
 extern "C" s32 volWriteSectors(void *ctx, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 result;
     s32 value;
-    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))fn_800A7484)(*(void **)((u8 *)ctx + 0x1FBC), arg1, arg2, arg3, *(u16 *)ctx, arg4);
+    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))writeSectorsToDevice)(*(void **)((u8 *)ctx + 0x1FBC), arg1, arg2, arg3, *(u16 *)ctx, arg4);
     if (result == 0) goto zero;
     if (result != 21) goto fail;
     value = ((s32 (* volatile)(void *))fn_800A71D8)(*(void **)((u8 *)ctx + 0x1FBC));
