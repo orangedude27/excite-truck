@@ -439,7 +439,7 @@ extern "C" s32 fn_801B0DF0(s32 arg0) {
 extern s32 fn_801B2F40(s32);
 extern s32 fn_801B0DF0(s32);
 #pragma cplusplus on
-extern "C" s32 fn_801B0E40(s32 slotIndex, s32 *minRank) {
+extern "C" s32 reserveDeityRank(s32 slotIndex, s32 *minRank) {
     struct DeitySlot {
         virtual void d0();
         virtual void d1();
@@ -547,7 +547,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
     }
     bool failed = false;
     if (isResource == 0) {
-        if (fn_801B0E40(itemIndex, &value) != 0) {
+        if (reserveDeityRank(itemIndex, &value) != 0) {
             s32 found = 0;
             void *thresholdObject = (void *)((s32 (*)(s32))fn_801B0F18)(0);
             s32 threshold = *(s32 *)((u8 *)thresholdObject + 0x10);
