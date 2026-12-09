@@ -136,7 +136,7 @@ extern void **staticGobIdTable;
 extern s32 staticGobCount;
 void **getQuietValueFile(void *);
 void releaseValueFile(void *);
-void fn_8013A0B0(void **, void *, void *);
+void getResourceValue(void **, void *, void *);
 void fn_8013A198(void **, s32);
 void *fn_8000AC38(void);
 void fn_801F9AA4(void *, s32);
@@ -1761,7 +1761,7 @@ extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
 extern "C" int fn_801F9B28(void) {
     void *objectList;
     char *resourceBase = lbl_8033AF80;
-    fn_8013A0B0(&objectList, resourceBase + 0x35C, &lbl_8055B388);
+    getResourceValue(&objectList, resourceBase + 0x35C, &lbl_8055B388);
     if (objectList != 0) fn_801F9928(objectList, 3);
     fn_801F9AA4(resourceBase + 0x368, 3);
     F9Manager *manager = *(F9Manager **)((u8 *)fn_8000AC38() + 0x20);

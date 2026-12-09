@@ -8,7 +8,7 @@ int releaseValueFile();
 int fn_80128658(int);
 int fn_80139B70(int, float, float);
 extern int lbl_8055E138; /* the resource table getQuietValueFile opened (fn_8013A074 closes it) */
-extern int lbl_8055E13C; /* the source that table was opened from (fn_8013A0B0's fallback lookup) */
+extern int lbl_8055E13C; /* the source that table was opened from (getResourceValue's fallback lookup) */
 extern __declspec(section ".data") unsigned char lbl_8042F7C0; /* the path it was opened from, as text */
 #define gResourceTable  lbl_8055E138
 #define gResourceSource lbl_8055E13C
@@ -325,8 +325,8 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
    getQuietValueFile opens that; when it fails for a device-built path, the same name
    with the ".val" extension is opened instead, without the leading '*'.  The
         table goes to gResourceTable, the text of the path to gResourcePath and the
-     source to gResourceSource (fn_8013A0B0's fallback); fn_8013A074 closes them. */
-/* Opens the current zone's resource table ("c_<zone>" via the loader's source) into gResourceTable, falling back to the .val archive; records the path and source for fn_8013A0B0. */ extern "C" void openZoneResourceTable(void *loader) {
+     source to gResourceSource (getResourceValue's fallback); fn_8013A074 closes them. */
+/* Opens the current zone's resource table ("c_<zone>" via the loader's source) into gResourceTable, falling back to the .val archive; records the path and source for getResourceValue. */ extern "C" void openZoneResourceTable(void *loader) {
     /* The archive source the loader opens through (+0x20).  Two destructor slots
        precede the declared methods, so getPath sits at vtable + 0x18. */
     class Source {
@@ -376,7 +376,7 @@ extern const char lbl_8032C0F0[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Resolves a named entry from the primary handler if available, otherwise falls back to the default handler. */
-extern "C" int *fn_8013A0B0(int *outValue, int context, char *name) {
+extern "C" int *getResourceValue(int *outValue, int context, char *name) {
     class Dispatch {
     public:
         virtual int f0(char *);

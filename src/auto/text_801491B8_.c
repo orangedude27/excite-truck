@@ -6625,7 +6625,7 @@ extern "C" s32 lbl_80559F88;
 extern "C" void *lbl_80559F80;
 extern "C" void *lbl_80559F90;
 extern "C" f32 lbl_80559EB4;
-extern "C" void fn_8013A0B0(void **, void *, void *);
+extern "C" void getResourceValue(void **, void *, void *);
 extern "C" void fn_8013A198(void **, s32);
 extern "C" void *fn_80204CF0(void);
 extern "C" void *fn_80204BB4(void);
@@ -6649,7 +6649,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
     s32 i;
     f32 f1v;
     lbl_8055E24C = lbl_805616D4;
-    fn_8013A0B0(&sp10p, strings + 0xAB0, &lbl_80559F4C);
+    getResourceValue(&sp10p, strings + 0xAB0, &lbl_80559F4C);
     {
         void *o = sp10p;
         if (o != 0) {
