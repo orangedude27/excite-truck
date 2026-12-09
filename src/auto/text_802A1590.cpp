@@ -1426,13 +1426,13 @@ extern "C" void createTrailGrassEffect(void *effectGroup, s32 textureResource) {
         ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, (void *)trailGrassEffectName, textureResource);
 }
 
-extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void fn_802A37C8(void*, s32); }
+extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void createSandTrailEffect(void*, s32); }
 extern "C" void* fn_802A3610(void* object, DummyReceiver_802A3314* terrainObject) {
     /* Initializes an object with vtable lbl_80349B00: queries the terrain object's
      * resource via lbl_8055CBB0, sets up its trail-sand effect, and returns the object. */
     *(void**)object = lbl_80349B00;
     s32 result = terrainObject->v3(&lbl_8055CBB0);
-    fn_802A37C8(object, result);
+    createSandTrailEffect(object, result);
     return object;
 }
 
@@ -1521,7 +1521,7 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
     ;
   }
 }
-extern "C" void fn_802A37C8(void* self, s32 effectSeed) {
+extern "C" void createSandTrailEffect(void* self, s32 effectSeed) {
     /* Fill the "trail sand" effect descriptor and store the created effect at self+4. */
     EffectDesc desc;
 
