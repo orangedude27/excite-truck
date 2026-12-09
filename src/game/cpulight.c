@@ -687,7 +687,7 @@ extern void GXSetTevColor();
     if (positiveAlpha < 0xFF)
         alpha = positiveAlpha;
     alphaByte = (unsigned char)alpha;
-    if (alphaByte != CpuLight_CachedTevAlpha) {
+    if (alphaByte != gCpuLightCachedTevAlpha) {
         color.b = 0xFF;
         color.g = 0xFF;
         color.r = 0xFF;
