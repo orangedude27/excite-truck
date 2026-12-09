@@ -1411,17 +1411,18 @@ void drawTextf(s32 x, s32 y, s32 color, s32 param, const char *fmt, f32 scaleX, 
 extern void drawFontText(u8 *, s32, s32, s32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma use_lmw_stmw off
-// Matched with the shared variadic wrapper signature and 0x80-byte formatting buffer.
+/* printf-style text drawing: formats `fmt` into a 0x80-byte scratch buffer, then
+ * renders it with drawFontText at (x, y) using the given font pointer, color,
+ * flags, scale, spacing and extra scale. */
 void drawFontTextf(f32 x, s32 font, f32 y, s32 color, f32 spacing, f32 scale, s32 flags, f32 extra, const char *fmt, ...) {
-    /* Formats a string with vsprintf and draws it via drawFontText with the given font, color, flags, position, scale, spacing, and extra scale. */
     #pragma scheduling invalid_target
     char buffer[0x80];
     va_list args;
+
     va_start(args, fmt);
     vsprintf(buffer, fmt, args);
     drawFontText((u8 *)buffer, font, color, flags, x, y, scale, spacing, extra);
 }
-
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32); /* fill a 0x18-byte vertex: x, y, z, colour, u, v */
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32, s32, s32, s32, s32);
 typedef struct IndexList_802F9FF0 { u16 idx[6]; } IndexList_802F9FF0; /* quad triangles (0,1,3) and (0,3,2) */
