@@ -360,38 +360,40 @@ void fn_80252F50(f32 dt) {
     }
 }
 #pragma pop
-// Copies a 0x78-byte entry from gUiCameraTable (indexed by index) into out.
-void getUiCameraView(s32 index, void *out) {
-    u8 *src = gUiCameraTable + index * 0x78;
-    u8 *dst = out;
-    u32 b, a;
-    a = *(u32 *)(src + 0); b = *(u32 *)(src + 4); *(u32 *)(dst + 0) = a; *(u32 *)(dst + 4) = b;
-    b = *(u32 *)(src + 8); a = *(u32 *)(src + 12); *(u32 *)(dst + 8) = b; *(u32 *)(dst + 12) = a;
-    b = *(u32 *)(src + 16); a = *(u32 *)(src + 20); *(u32 *)(dst + 16) = b; *(u32 *)(dst + 20) = a;
-    b = *(u32 *)(src + 24); a = *(u32 *)(src + 28); *(u32 *)(dst + 24) = b; *(u32 *)(dst + 28) = a;
-    b = *(u32 *)(src + 32); a = *(u32 *)(src + 36); *(u32 *)(dst + 32) = b; *(u32 *)(dst + 36) = a;
-    b = *(u32 *)(src + 40); a = *(u32 *)(src + 44); *(u32 *)(dst + 40) = b; *(u32 *)(dst + 44) = a;
+/* Copy one 0x78-byte camera view record from the UI camera table (gUiCameraTable,
+   indexed by camera id) into `view`.  The copy is word by word; some words are read
+   and written through a volatile view. */
+void getUiCameraView(s32 cameraIndex, void *view) {
+    u8 *src = gUiCameraTable + cameraIndex * 0x78;
+    u8 *dst = view;
+    u32 word1, word0;
+    word0 = *(u32 *)(src + 0); word1 = *(u32 *)(src + 4); *(u32 *)(dst + 0) = word0; *(u32 *)(dst + 4) = word1;
+    word1 = *(u32 *)(src + 8); word0 = *(u32 *)(src + 12); *(u32 *)(dst + 8) = word1; *(u32 *)(dst + 12) = word0;
+    word1 = *(u32 *)(src + 16); word0 = *(u32 *)(src + 20); *(u32 *)(dst + 16) = word1; *(u32 *)(dst + 20) = word0;
+    word1 = *(u32 *)(src + 24); word0 = *(u32 *)(src + 28); *(u32 *)(dst + 24) = word1; *(u32 *)(dst + 28) = word0;
+    word1 = *(u32 *)(src + 32); word0 = *(u32 *)(src + 36); *(u32 *)(dst + 32) = word1; *(u32 *)(dst + 36) = word0;
+    word1 = *(u32 *)(src + 40); word0 = *(u32 *)(src + 44); *(u32 *)(dst + 40) = word1; *(u32 *)(dst + 44) = word0;
     dst[48] = src[48];
-    b = *(u32 *)(src + 52); a = *(u32 *)(src + 56); *(u32 *)(dst + 52) = b; *(u32 *)(dst + 56) = a;
+    word1 = *(u32 *)(src + 52); word0 = *(u32 *)(src + 56); *(u32 *)(dst + 52) = word1; *(u32 *)(dst + 56) = word0;
     *(u32 *)(dst + 60) = *(u32 *)(src + 60);
     {
         volatile u32 *vsrc = (volatile u32 *)(src + 64);
         volatile u32 *vdst = (volatile u32 *)(dst + 64);
-        b = vsrc[0]; a = vsrc[1]; vdst[0] = b; vdst[1] = a;
+        word1 = vsrc[0]; word0 = vsrc[1]; vdst[0] = word1; vdst[1] = word0;
     }
-    b = *(u32 *)(src + 72); a = *(u32 *)(src + 76); *(u32 *)(dst + 72) = b; *(u32 *)(dst + 76) = a;
-    b = *(u32 *)(src + 80); a = *(u32 *)(src + 84); *(u32 *)(dst + 80) = b; *(u32 *)(dst + 84) = a;
-    b = *(u32 *)(src + 88); a = *(u32 *)(src + 92); *(u32 *)(dst + 88) = b; *(u32 *)(dst + 92) = a;
+    word1 = *(u32 *)(src + 72); word0 = *(u32 *)(src + 76); *(u32 *)(dst + 72) = word1; *(u32 *)(dst + 76) = word0;
+    word1 = *(u32 *)(src + 80); word0 = *(u32 *)(src + 84); *(u32 *)(dst + 80) = word1; *(u32 *)(dst + 84) = word0;
+    word1 = *(u32 *)(src + 88); word0 = *(u32 *)(src + 92); *(u32 *)(dst + 88) = word1; *(u32 *)(dst + 92) = word0;
     {
         volatile u32 *vsrc = (volatile u32 *)(src + 96);
         volatile u32 *vdst = (volatile u32 *)(dst + 96);
-        b = vsrc[0]; a = vsrc[1]; vdst[0] = b; vdst[1] = a;
+        word1 = vsrc[0]; word0 = vsrc[1]; vdst[0] = word1; vdst[1] = word0;
     }
     *(u32 *)(dst + 104) = *(u32 *)(src + 104);
     {
         volatile u32 *vsrc = (volatile u32 *)(src + 108);
         volatile u32 *vdst = (volatile u32 *)(dst + 108);
-        b = vsrc[0]; a = vsrc[1]; vdst[0] = b; vdst[1] = a;
+        word1 = vsrc[0]; word0 = vsrc[1]; vdst[0] = word1; vdst[1] = word0;
     }
     *(u32 *)(dst + 116) = *(u32 *)(src + 116);
 }
