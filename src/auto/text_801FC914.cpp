@@ -1188,7 +1188,7 @@ extern "C" double __fabs(double);
 __declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_801FE448(void *spawners) {
+extern "C" void updateSpawnerCountdowns(void *spawners) {
     #define kSpawnDeltaEpsilon s_floatEpsilon
     #define kSpawnZero lbl_80563034
     #define getDeltaTime readFrameTime
