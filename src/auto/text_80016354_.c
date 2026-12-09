@@ -497,7 +497,7 @@ extern void Abend_Panic(const char *, ...);
     fn_8013C8B8();
 }
 __declspec(section ".sdata") extern char STR_DRIVER[];
-__declspec(section ".sdata") extern char lbl_80558BE0[];
+__declspec(section ".sdata") extern char STR_VEHICLE[];
 extern void registerDriverFromNode(void *);
 extern void registerVehicleFromNode(void *);
 #pragma cplusplus on
@@ -516,7 +516,7 @@ extern "C" void registerDriversAndVehicles(void **arg0) {
     for (; (child = ((List *)arg0)->get(i)) != 0; i++) {
         if (stricmp(((Node *)child)->name(), STR_DRIVER) == 0) {
             registerDriverFromNode(child);
-        } else if (stricmp(((Node *)child)->name(), lbl_80558BE0) == 0) {
+        } else if (stricmp(((Node *)child)->name(), STR_VEHICLE) == 0) {
             registerVehicleFromNode(child);
         }
     }
