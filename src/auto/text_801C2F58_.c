@@ -2476,31 +2476,31 @@ void clearInterludeState(void) {
 }
 #pragma scheduling on
 
+/* Debug-menu item "AI Think": append a type-5 (AI think) timeline entry carrying
+ * the mode, index, x/z position and player mask picked in the interlude submenu,
+ * at the time typed into the duration field; report it on the console line,
+ * re-sort the timeline and reset the submenu state. */
 void appendAiThinkEntry(void) {
-    extern char lbl_80336FC4[];
-    extern f32 sTimelineTimeScale;
-    extern f32 lbl_8055E85C;
-    extern f32 lbl_8055E860;
+    extern char lbl_80336FC4[];   /* "Added AI Think at %.2f" */
     extern f32 sInterludeTime;
-    extern s32 sInterludeIndex;
     Unk_80437D88 *base = &lbl_80437D88;
-    void *obj;
-    f32 value = (f32)atof((char *)base + 0x368);
-    sInterludeTime = sTimelineTimeScale * value;
-    /* Create an AI-think interlude command entry, fill its fields, sort entries, and reset interlude state. */
-    obj = appendTimelineEntry();
-    *(s32 *)((char *)obj + 8) = 5;
-    *(s32 *)((char *)obj + 0x210) = lbl_8055E854;
-    strcpy((char *)obj + 0x10, (char *)base + 0x720);
-    strcpy((char *)obj + 0x110, (char *)base + 0x820);
-    *(s32 *)((char *)obj + 0xC) = parseWhoListMask((s32)obj + 0x10);
-    *(s32 *)((char *)obj + 0xC) &= ~parseWhoListMask((s32)obj + 0x110);
-    *(f32 *)((char *)obj + 0x21C) = lbl_8055E85C;
-    *(f32 *)((char *)obj + 0x220) = lbl_8055E860;
-    *(f32 *)((char *)obj + 0x218) = sInterludeTime;
-    *(s32 *)((char *)obj + 0x214) = sInterludeIndex;
-    sprintf((char *)base + 0x238, lbl_80336FC4, *(f32 *)obj);
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
+    void *entry;
+    f32 duration = (f32)atof((char *)base + 0x368); /* duration typed into the text field */
+
+    sInterludeTime = sTimelineTimeScale * duration;
+    entry = appendTimelineEntry();
+    *(s32 *)((char *)entry + 8) = 5;                     /* event type: AI think */
+    *(s32 *)((char *)entry + 0x210) = sInterludeMode;    /* park (0) or follow (3) */
+    strcpy((char *)entry + 0x10, (char *)base + 0x720);  /* names it applies to */
+    strcpy((char *)entry + 0x110, (char *)base + 0x820); /* names it skips */
+    *(s32 *)((char *)entry + 0xC) = parseWhoListMask((s32)entry + 0x10);
+    *(s32 *)((char *)entry + 0xC) &= ~parseWhoListMask((s32)entry + 0x110);
+    *(f32 *)((char *)entry + 0x21C) = sInterludeX;
+    *(f32 *)((char *)entry + 0x220) = sInterludeZ;
+    *(f32 *)((char *)entry + 0x218) = sInterludeTime;
+    *(s32 *)((char *)entry + 0x214) = sInterludeIndex;
+    sprintf((char *)base + 0x238, lbl_80336FC4, *(f32 *)entry); /* console status line */
+    qsort((void *)sTimelineEntries, sTimelineCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     clearInterludeState();
 }
 
