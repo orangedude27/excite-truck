@@ -266,7 +266,7 @@ void carStateFadeColors(void *entry, float amount) {
  * inverse of CarStateCopyIn). The state starts four bytes into the entry (past
  * its vehicleId), so bytes/floats/words are read 4 bytes further into the
  * entry than they are written to the buffer. */
-void CarStateCopyOut(unsigned char *entry, unsigned char *buffer) {
+/* Pack a carstate entry's state block (starting 4 bytes past vehicleId) into a tightly packed buffer; inverse of CarStateCopyIn. */ void CarStateCopyOut(unsigned char *entry, unsigned char *buffer) {
     unsigned char secondByte = entry[5];
     unsigned char firstByte;
     unsigned char *readPtr;
