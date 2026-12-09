@@ -163,7 +163,7 @@ extern "C" void fn_80128668(void *);
 extern "C" s32 lbl_8055EDBC;
 extern "C" u8 lbl_8033C1E0[];
 /* Destroy this sound-object collection, deleting owned items and freeing when requested. */
-extern "C" void *fn_8020999C(void *collection, s32 shouldFree) {
+extern "C" void *destroyEngineSoundCollection(void *collection, s32 shouldFree) {
     struct ItemDummy {
         virtual void m0(s32) = 0;
     };
