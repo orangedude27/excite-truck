@@ -9,7 +9,7 @@ typedef struct PhobNode {
 
 extern s32 phobNodePool;
 extern s32 phobGridLists;
-extern s32 lbl_8055E714;
+extern s32 bigPhobList;
 extern void fn_80128668(s32);
 extern void freeNewArrayBlock(s32);
 extern void *freePhobListHead;
@@ -69,7 +69,7 @@ void initPhobPools(void) {
     if (node != 0) {
         *(s32 *)node = count;
     }
-    lbl_8055E714 = (s32)node;
+    bigPhobList = (s32)node;
     i = 0;
     offset = 0;
     while (i < phobNodeCount) {
@@ -94,7 +94,7 @@ void NWC24Data_Init_801B6098(s32 *data) {
 
 /* Free the phob (physics object) pools: the big-phob list and the node/cell-grid buffers. */
 void fn_801B60A8(void) {
-    fn_80128668(lbl_8055E714);
+    fn_80128668(bigPhobList);
     if (phobNodePool != 0) freeNewArrayBlock(phobNodePool - 0x10);
     if (phobGridLists != 0) freeNewArrayBlock(phobGridLists - 0x10);
 }
@@ -111,13 +111,13 @@ static inline s32 GridCell(f32 v) {
 }
 
 /* Returns the PhobList head for an object at pos with bounding radius: objects
-   larger than one 20-unit grid cell go into the global bigphoblist (lbl_8055E714),
+   larger than one 20-unit grid cell go into the global bigphoblist (bigPhobList),
    and smaller ones go into the 100x100 XZ cell grid (phobGridLists). */
 s32 fn_801B60F4(void *pos, f32 radius) {
     s32 cellX;
     s32 cellZ;
     if (radius > 20.0f)
-        return lbl_8055E714;
+        return bigPhobList;
     cellX = GridCell(((f32 *)pos)[0]);
     cellZ = GridCell(((f32 *)pos)[2]);
     return phobGridLists + ((cellX + cellZ * 0x64) * 4);
@@ -129,7 +129,7 @@ s32 fn_801B60F4(void *pos, f32 radius) {
  * point. The world's XZ plane is a 100x100 grid of 20-unit cells starting at
  * -1000 (phobGridLists, "phoblist": one list head per cell). Returns in outLists
  * the cells touched by a 9.6-unit box around pos (1, 2 or 4 of them), followed
- * by the "bigphoblist" (lbl_8055E714) of objects too large for a cell;
+ * by the "bigphoblist" (bigPhobList) of objects too large for a cell;
  * *outCount receives how many lists were written.
  */
 /* Gathers the phob grid-cell lists touched by a box around a point, plus the big-phob list, for collision queries. */ void gatherPhobLists(u32 *outLists, s32 *outCount, const f32 *pos) {
@@ -159,7 +159,7 @@ s32 fn_801B60F4(void *pos, f32 radius) {
     }
     {
         /* Big phobs are always tested. */
-        outLists[(*outCount)++] = lbl_8055E714;
+        outLists[(*outCount)++] = bigPhobList;
     }
 }
 #pragma sym on
