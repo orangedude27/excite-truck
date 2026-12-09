@@ -188,7 +188,6 @@ int getTextureResourceSize(int textureName) {
         CloseResource(resourceHandle);
     }
     return resourceSize;
-#undef BuildTextureArchiveName
 #undef OpenResource
 #undef GetResourceSize
 #undef CloseResource
