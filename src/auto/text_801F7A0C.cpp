@@ -19,7 +19,7 @@ extern const char lbl_8033B578[];
 extern const char lbl_80488898[];
 extern u8 lbl_8055EC6C;
 extern u8 lbl_8055EC40;
-extern s32 lbl_8055EC70;
+extern s32 soundPropertyManager;
 void fn_801FC644(void **, void *);
 void *fn_802077A4(s32, s32, void *, void *);
 }
@@ -1925,7 +1925,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
     lbl_8055EC78 = 0x2710;
     activeAnimCount = zero;
     animPropertyManager = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
-    lbl_8055EC70 = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
+    soundPropertyManager = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
     ((void (*)(void *))fn_8020401C)(context);
     Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
 }
@@ -1939,7 +1939,7 @@ extern void fn_80128670(void *);
 extern "C" void fn_801F9F08(void) {
     fn_801EF024((void *)applyStaticGobActiveEvent);
     fn_80204020();
-    lbl_8055EC70 = 0;
+    soundPropertyManager = 0;
     if (lbl_8055EC74 != 0) {
         *lbl_8055EC74 = 0;
         fn_80128668();
@@ -3362,9 +3362,9 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
         data->b = b;
         ResourceGet *resource = *(ResourceGet **)((u8 *)arg1 + 0x34);
         data->c = c;
-        s32 first = ((ManagerLookup *)lbl_8055EC70)->lookup(name, data->b);
+        s32 first = ((ManagerLookup *)soundPropertyManager)->lookup(name, data->b);
         s32 key = resource->get(name, first);
-        ((ManagerFinish *)lbl_8055EC70)->finish(lbl_8055B3C0);
+        ((ManagerFinish *)soundPropertyManager)->finish(lbl_8055B3C0);
         f32 value = ((ResourceValue *)resource)->value(lbl_8055B3C0);
         data->item = fn_802077A4(key, 8, (void *)lbl_80488898, data);
         if (data->item != 0) {
@@ -3390,10 +3390,10 @@ extern "C" void fn_801FC644(void **list, void *node) {
     *list = node;
 }
 
-extern "C" s32 lbl_8055EC70;
+extern "C" s32 soundPropertyManager;
 typedef void (*NoopHandler)(s32, s32, s32);
 extern "C" void fn_801FC654(void *unused, s32 value, void *object) {
-    #define gResourceManager lbl_8055EC70
+    #define gResourceManager soundPropertyManager
     /* Forward to the empty scratch handler with the object's resource-getter
        field (+0x34) and the global resource manager. */
     ((NoopHandler)fn_80204014)(value, *(s32 *)((u8 *)object + 0x34), gResourceManager);
