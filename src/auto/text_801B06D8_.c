@@ -1366,7 +1366,7 @@ extern void *fn_801B83A0(void);
 extern void *fn_8013C9F4(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801B2024(void *arg0) {
+extern "C" void initDeitySlots(void *arg0) {
     /* Initialize this subsystem: load named resources/config, derive mode flags
      * from arg0, allocate and set up the object pool, then obtain the primary
      * object (vtable slot 0xE8 initialize) with a fallback. */

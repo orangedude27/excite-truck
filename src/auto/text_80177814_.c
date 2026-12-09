@@ -1068,7 +1068,7 @@ extern void fn_801AD5EC(void);
 extern void fn_801AE4C4(void);
 extern void fn_801AFAC8(void);
 extern void fn_801B06C8(void);
-extern void fn_801B2024(void);
+extern void initDeitySlots(void);
 extern void fn_801B2320(void);
 extern void fn_801B3448(void);
 extern void fn_801B5274(void);
@@ -1167,7 +1167,7 @@ void fn_80178DD4(int arg0)
   fn_80181F30();
   fn_801DE0A4();
   __AXFXGetLfoSinTable_801769CC();
-  fn_801B2024();
+  initDeitySlots();
   PumpSystemTasks();
   fn_801C4AD0();
   fn_8020C41C();
