@@ -406,40 +406,42 @@ FloatPair8016A6B0 fn_8016A6B0(const char *arg0, s32 arg1) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-/* Counts entries in the named group whose projected offset from the vehicle is below the threshold. */
-s32 countGroupEntriesPassed(const char *arg0, s32 arg1) {
-    register void *veh;
-    register s32 nameOff;
-    register s32 itemOff;
-    register s32 count;
-    register s32 i;
-    register const char *name;
-    register f32 thresh;
-    name = arg0;
-    count = 0;
-    veh = ((void*(*)(s32))getRegisteredObject)(arg1);
-    if (veh != 0) {
-        thresh = lbl_80561970;
-        i = 0;
-        nameOff = 0;
-        itemOff = 0;
-        while (i < lbl_80430340.unk_0x4) {
-            if (stricmp(lbl_80430340.unk_0x0 + nameOff + 1, name) == 0) {
-                char *rec = *(char **)lbl_80430318 + itemOff;
-                f32 d[3];
-                d[0] = *(f32 *)(rec + 0x30) - *(f32 *)((char *)veh + 0x60);
-                d[1] = *(f32 *)(rec + 0x34) - *(f32 *)((char *)veh + 0x64);
-                d[2] = *(f32 *)(rec + 0x38) - *(f32 *)((char *)veh + 0x68);
-                if (((f32(*)(f32*, f32*))PSVECDotProduct)(d, (f32 *)(rec + 0x24)) < thresh) {
-                    count++;
+/* Count the records of the named model group that the object has passed: an
+ * entry counts when (record position - object position) dot the record's local
+ * Z axis is below the zero threshold lbl_80561970. */
+s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
+    register void *object;
+    register s32 groupNameOffset;
+    register s32 recordOffset;
+    register s32 passedCount;
+    register s32 groupIndex;
+    register const char *wantedName;
+    register f32 planeThreshold;
+    wantedName = groupName;
+    passedCount = 0;
+    object = ((void*(*)(s32))getRegisteredObject)(objectIndex);
+    if (object != 0) {
+        planeThreshold = lbl_80561970;
+        groupIndex = 0;
+        groupNameOffset = 0;
+        recordOffset = 0;
+        while (groupIndex < lbl_80430340.unk_0x4) {
+            if (stricmp(lbl_80430340.unk_0x0 + groupNameOffset + 1, wantedName) == 0) {
+                char *record = *(char **)lbl_80430318 + recordOffset;
+                f32 delta[3];
+                delta[0] = *(f32 *)(record + 0x30) - *(f32 *)((char *)object + 0x60);
+                delta[1] = *(f32 *)(record + 0x34) - *(f32 *)((char *)object + 0x64);
+                delta[2] = *(f32 *)(record + 0x38) - *(f32 *)((char *)object + 0x68);
+                if (((f32(*)(f32*, f32*))PSVECDotProduct)(delta, (f32 *)(record + 0x24)) < planeThreshold) {
+                    passedCount++;
                 }
             }
-            nameOff += 0x2c;
-            itemOff += 0x48;
-            i++;
+            groupNameOffset += 0x2c;
+            recordOffset += 0x48;
+            groupIndex++;
         }
     }
-    return count;
+    return passedCount;
 }
 #pragma pop
 
