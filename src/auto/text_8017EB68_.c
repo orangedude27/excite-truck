@@ -109,7 +109,7 @@ struct Di718Slot {
                  *      5 special axis, 6 special button (0 = unbound) */
     s32 value;  /* 0x04 control record holding the device's state */
     s32 axis;   /* 0x08 axis / key code / bit mask within that record */
-    u8 inUse;   /* 0x0C rising-edge latch (fn_801A8E68); cleared when rebound */
+    u8 inUse;   /* 0x0C rising-edge latch (inputPressedOnce); cleared when rebound */
     u8 pad0D[3];
 };
 
@@ -234,7 +234,7 @@ extern void fn_8017F718(void *);
 extern void updatePointerState(s32);
 extern f32 fn_801A7F98(void *);
 extern int fn_801A8E38(void *);
-extern int fn_801A8E68(void *);
+extern int inputPressedOnce(void *);
 extern s32 controlExists(void *);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
@@ -394,7 +394,7 @@ int fn_8017ECC0(int object, int deleteFlag) {
 void fn_8017ED00(f32 dt) {
 #define InputValue        fn_801A7F98   /* a binding's value, 0..1 */
 #define InputPressed      fn_801A8E38   /* ... above the press threshold */
-#define InputPressedOnce  fn_801A8E68   /* ... on the frame it is pressed */
+#define InputPressedOnce  inputPressedOnce   /* ... on the frame it is pressed */
 #define InputIsDigital    fn_801A8EE4   /* the binding is a key/button, not an axis */
 #define InputIsBound      controlExists   /* the device really has that axis/button */
 #define ShapeResponse     fn_8017EB80   /* rescale past the dead spot, keep the sign */
@@ -1275,7 +1275,7 @@ void fn_8017FF4C(f32 dt) {
 
             player->flag5B = fn_801A8E38(&player->slot[16]);
             player->flag58 = fn_801A8E38(&player->slot[11]) || fn_801A8E38(&player->slot[12]);
-            player->flag5D = fn_801A8E68(&player->slot[2]);
+            player->flag5D = inputPressedOnce(&player->slot[2]);
             if (fn_80179300() < 40) {
                 player->flag58 = 0;
             }
@@ -1994,19 +1994,19 @@ void fn_801815DC(void *obj, float level) {
 #undef MAX_LEVEL
 }
 
-extern int fn_801A8E68(void *);
+extern int inputPressedOnce(void *);
 extern void fn_801797F8(int, int, int);
 void fn_8018160C(void *arg0) {
     /* Poll input/state slots on this object and queue events through fn_801797F8
-     * (using the id at +0x4) when fn_801A8E68 reports a triggered edge. */
+     * (using the id at +0x4) when inputPressedOnce reports a triggered edge. */
     char *slotPtr;
     int slotIndex;
-    if (fn_801A8E68((char *)arg0 + 0x25c)) fn_801797F8(*(int *)((char *)arg0 + 4), 2, 0);
-    if (fn_801A8E68((char *)arg0 + 0x26c)) fn_801797F8(*(int *)((char *)arg0 + 4), 1, 0);
-    if (fn_801A8E68((char *)arg0 + 0x27c)) fn_801797F8(*(int *)((char *)arg0 + 4), 3, 0);
-    if (fn_801A8E68((char *)arg0 + 0x24c)) fn_801797F8(*(int *)((char *)arg0 + 4), 0, 0);
+    if (inputPressedOnce((char *)arg0 + 0x25c)) fn_801797F8(*(int *)((char *)arg0 + 4), 2, 0);
+    if (inputPressedOnce((char *)arg0 + 0x26c)) fn_801797F8(*(int *)((char *)arg0 + 4), 1, 0);
+    if (inputPressedOnce((char *)arg0 + 0x27c)) fn_801797F8(*(int *)((char *)arg0 + 4), 3, 0);
+    if (inputPressedOnce((char *)arg0 + 0x24c)) fn_801797F8(*(int *)((char *)arg0 + 4), 0, 0);
     for (slotPtr = (char *)arg0 + 0x2cc, slotIndex = 0; slotIndex < 4; slotIndex++, slotPtr += 0x10) {
-        if (fn_801A8E68(slotPtr)) {
+        if (inputPressedOnce(slotPtr)) {
             fn_801797F8(*(int *)((char *)arg0 + 4), 4, slotIndex);
             break;
         }

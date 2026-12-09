@@ -348,7 +348,7 @@ static inline void copy_recs_801A7A5C(Rec_801A7A5C *src, Rec_801A7A5C *dst, char
 void fn_801A7A5C(void)
 {
   char *base = (char *) gControllerConfig;
-  register Tail_801A7A5C *tail = (Tail_801A7A5C *) (base + 0x320);
+  Tail_801A7A5C *tail = (Tail_801A7A5C *) (base + 0x320);
   float zero = 0.0f;
   Rec_801A7A5C *src;
   Rec_801A7A5C *dst;
@@ -475,8 +475,8 @@ void fn_801A7A5C(void)
   }
 
   {
-    register Tail_801A7A5C *u = (Tail_801A7A5C *) (base + 0x320);
-    register Tail_801A7A5C *vv = (Tail_801A7A5C *) (base + 0x32C);
+    Tail_801A7A5C *u = (Tail_801A7A5C *) (base + 0x320);
+    Tail_801A7A5C *vv = (Tail_801A7A5C *) (base + 0x32C);
     unsigned char c;
     unsigned char b;
     unsigned char a;
@@ -1172,7 +1172,7 @@ int fn_801A8E38(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_801A8E68(void *trigger) {
+int inputPressedOnce(void *trigger) {
     /* Rising-edge detector: for input types 1-6, report 1 once when the monitored analog input
      * crosses its threshold (fn_801A8E38), latching the +0xC flag until the input drops back. */
     int inputType = *(int *)trigger;
