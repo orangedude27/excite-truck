@@ -27,7 +27,7 @@ typedef struct {
     s32 unk_0x4;
     u8 unk_0x8[4];
 } Unk8016A0AC;
-extern Unk8016A0AC lbl_80430340;
+extern Unk8016A0AC sModelEntryTable;
 
 typedef struct {
     u8 flag;
@@ -122,8 +122,8 @@ extern f32 sCurrentGameTime;
 /* Clears active flags in both object/record tables and resets each record's per-entry state and timer values. */
 void fn_8016A0D4(void) {
     s32 entryIndex;
-    for (entryIndex = 0; entryIndex < lbl_80430340.unk_0x4; entryIndex++) {
-        ((u8 *)lbl_80430340.unk_0x0)[entryIndex * 0x2C + 0x28] = 0;
+    for (entryIndex = 0; entryIndex < sModelEntryTable.unk_0x4; entryIndex++) {
+        ((u8 *)sModelEntryTable.unk_0x0)[entryIndex * 0x2C + 0x28] = 0;
     }
     {
         register u8 *record;
@@ -166,9 +166,9 @@ s32 activateModelEntry(const char *name) {
     found = 0;
     entryIdx = 0;
     entryOffset = 0;
-    while (entryIdx < lbl_80430340.unk_0x4) {
-        if (stricmp(lbl_80430340.unk_0x0 + entryOffset + 1, name) == 0) {
-            entry = (u8 *)lbl_80430340.unk_0x0 + entryOffset;
+    while (entryIdx < sModelEntryTable.unk_0x4) {
+        if (stricmp(sModelEntryTable.unk_0x0 + entryOffset + 1, name) == 0) {
+            entry = (u8 *)sModelEntryTable.unk_0x0 + entryOffset;
             entry[0x28] = 1;
             recordIdx = 0;
             while (recordIdx < *(s32 *)(entry + 0x24)) {
@@ -199,9 +199,9 @@ void fn_8016A240(const char *name) {
     s32 groupIndex;
     groupIndex = 0;
     groupOffset = 0;
-    while (groupIndex < lbl_80430340.unk_0x4) {
-        if (stricmp(lbl_80430340.unk_0x0 + groupOffset + 1, name) == 0) {
-            group = (u8 *)lbl_80430340.unk_0x0 + groupOffset;
+    while (groupIndex < sModelEntryTable.unk_0x4) {
+        if (stricmp(sModelEntryTable.unk_0x0 + groupOffset + 1, name) == 0) {
+            group = (u8 *)sModelEntryTable.unk_0x0 + groupOffset;
             group[0x28] = 0;
             instanceIndex = 0;
             while (instanceIndex < *(s32 *)(group + 0x24)) {
@@ -305,9 +305,9 @@ void fn_8016A438(void)
   c78 = lbl_80561978;
   index = 0;
   offset = 0;
-  while (index < lbl_80430340.unk_0x4)
+  while (index < sModelEntryTable.unk_0x4)
   {
-    ent = lbl_80430340.unk_0x0 + offset;
+    ent = sModelEntryTable.unk_0x0 + offset;
     j = *((s32 *) (ent + 0x24));
     while ((j--) > 0)
     {
@@ -381,8 +381,8 @@ FloatPair8016A6B0 fn_8016A6B0(const char *arg0, s32 arg1) {
     index = 0;
     nameOffset = 0;
     recordOffset = 0;
-    while (index < lbl_80430340.unk_0x4) {
-        if (stricmp(lbl_80430340.unk_0x0 + nameOffset + 1, arg0) == 0) {
+    while (index < sModelEntryTable.unk_0x4) {
+        if (stricmp(sModelEntryTable.unk_0x0 + nameOffset + 1, arg0) == 0) {
             char *records = *(char **)lbl_80430318;
             if (arg1 == *(s32 *)(records + recordOffset + 4)) {
                 FloatPair8016A6B0 result;
@@ -425,8 +425,8 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
         groupIndex = 0;
         groupNameOffset = 0;
         recordOffset = 0;
-        while (groupIndex < lbl_80430340.unk_0x4) {
-            if (stricmp(lbl_80430340.unk_0x0 + groupNameOffset + 1, wantedName) == 0) {
+        while (groupIndex < sModelEntryTable.unk_0x4) {
+            if (stricmp(sModelEntryTable.unk_0x0 + groupNameOffset + 1, wantedName) == 0) {
                 char *record = *(char **)lbl_80430318 + recordOffset;
                 f32 delta[3];
                 delta[0] = *(f32 *)(record + 0x30) - *(f32 *)((char *)object + 0x60);
@@ -446,18 +446,18 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 #pragma pop
 
 #pragma use_lmw_stmw off
-/* Count how many named entries in the lbl_80430340 table match the given name (case-insensitive). */
+/* Count how many named entries in the sModelEntryTable table match the given name (case-insensitive). */
 s32 fn_8016A878(const char* name) {
     s32* entryCountPtr;
     s32 entryOffset;
     s32 matchCount;
     s32 index;
-    entryCountPtr = &lbl_80430340.unk_0x4;
+    entryCountPtr = &sModelEntryTable.unk_0x4;
     matchCount = 0;
     index = 0;
     entryOffset = 0;
     while (index < *entryCountPtr) {
-        if (stricmp(lbl_80430340.unk_0x0 + entryOffset + 1, name) == 0) matchCount++;
+        if (stricmp(sModelEntryTable.unk_0x0 + entryOffset + 1, name) == 0) matchCount++;
         entryOffset += 0x2C;
         index++;
     }
@@ -759,7 +759,7 @@ void *fn_8016B550(void *object, s32 shouldFree) {
  * through its element destructor, clear every manager field, and return 0 when
  * the record manager had no array to destroy. */
 int fn_8016B598(void) {
-    #define gModelEntryManager lbl_80430340
+    #define gModelEntryManager sModelEntryTable
     #define gModelRecordManager lbl_80430318
     if (*(void **)((char *)&gModelEntryManager + 0x10) != 0) {
         freeArrayWithCallback(*(void **)((char *)&gModelEntryManager + 0x10), (void *(*)(void *, s32))fn_8016B4FC);
