@@ -57,7 +57,7 @@ void fn_801EFF70(void* alarm) {
 }
 
 #pragma scheduling invalid_target
-void fn_801EFF94(int arg0, int arg1, int arg2) {
+void createWheelObject(int arg0, int arg1, int arg2) {
     /* Allocate a 0x4C-byte "wheel" object and initialize it if allocation succeeds. */
     int result = operatorNew(0x4C, &lbl_8055B0B8);
     if (result != 0) {
@@ -244,7 +244,7 @@ typedef struct WheelModRecord {
     /* 0xEC */ WheelLodTable shadowLods;
 } WheelModRecord;
 
-/* One wheel of a car, as the module above attaches it (0x4C bytes, fn_801EFF94
+/* One wheel of a car, as the module above attaches it (0x4C bytes, createWheelObject
  * allocates them).  fn_801F0DC0 and fn_801F0E88 fill one in for a car's wheel
  * slot, fn_801F1878 registers it in the (car, wheel) table lbl_80488798, and
  * fn_801F0F78 writes its world matrix and spin angle every frame; drawWheelInstance

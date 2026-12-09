@@ -1441,7 +1441,7 @@ loop36:
 extern char lbl_8033A1C8[];
 extern char lbl_8055B070[8];
 extern char lbl_8055B078[8];
-long fn_801EFF94(void *, long, long);
+long createWheelObject(void *, long, long);
 /* Readable aliases; the game's own symbols keep their placeholder names. */
 #define CAR_WHEEL_CLASS_KEY lbl_8033A1C8 /* "wheel_class": the wheel record an axle group names */
 #define CAR_GROUP_FRONT lbl_8055B070      /* "Front" */
@@ -1488,7 +1488,7 @@ extern "C" void initVehicleWheels(void *car, void *vehicle) {
             wheelClass = (ParamNode *)params->getGroup(CAR_GROUP_REAR);
             wheelClass = (ParamNode *)wheelClass->getKey(CAR_WHEEL_CLASS_KEY);
         }
-        *(long *)(wheelSlot + 0x4D4) = fn_801EFF94(wheelClass, *(long *)((char *)car + 0x40), i);
+        *(long *)(wheelSlot + 0x4D4) = createWheelObject(wheelClass, *(long *)((char *)car + 0x40), i);
         *(float *)(radiusOut + 0x10C) = fn_801F159C(*(long *)(wheelSlot + 0x4D4));
         i++;
         wheelSlot += 4;
