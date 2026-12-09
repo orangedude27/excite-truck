@@ -189,34 +189,21 @@ body2:
     }
 }
 void loadMatMapLayers(void) {
-    #define sLayerPathFmt sMatMapPathFormat
-    #define sNoTextureFmt sNoMatMapTexturePanicMsg
-    #define sMatMapPrefix sMatMapNamePrefix
-    #define sMatMap2Prefix sMatMap2NamePrefix
-    #define sLayerHandles sMatMapLayerHandles
-    #define sLayerTextures sMatMapLayerTextures
-    #define sChannelSuffixes sMatMapChannelSuffixes
-    #define sSoftWaterMapPresent sSoftWaterPresentFlag
-    #define sFormatPath boundedSprintf
-    #define sPanic Abend_Panic
-    #define sGetTextureIndex getTextureSlotTexObj
-    #define sLoadTexture loadTextureByPath
-    #define sIsSoftWaterMapPresent isSoftWaterMapPresent
     /* Loads the six material-map layers (matmap/matmap2 times b/g/r), saving each
      * layer's file handle and the texture index it maps to, panicking when a layer
      * texture is missing; finally caches the soft-water-map present flag. */
-    extern int sMatMapPrefix;
-    extern int sMatMap2Prefix;
-    extern int sLayerHandles[];
-    extern int sLayerTextures[];
-    extern signed char sChannelSuffixes;
-    extern signed char sSoftWaterMapPresent;
-    extern char sLayerPathFmt[];
-    extern char sNoTextureFmt[];
-    extern void sFormatPath(char *, int, char *, ...);
-    extern void sPanic(char *, ...);
-    extern int sGetTextureIndex(int);
-    extern signed char sIsSoftWaterMapPresent(void);
+    extern int sMatMapNamePrefix;
+    extern int sMatMap2NamePrefix;
+    extern int sMatMapLayerHandles[];
+    extern int sMatMapLayerTextures[];
+    extern signed char sMatMapChannelSuffixes;
+    extern signed char sSoftWaterPresentFlag;
+    extern char sMatMapPathFormat[];
+    extern char sNoMatMapTexturePanicMsg[];
+    extern void boundedSprintf(char *, int, char *, ...);
+    extern void Abend_Panic(char *, ...);
+    extern int getTextureSlotTexObj(int);
+    extern signed char isSoftWaterMapPresent(void);
     char path[0x20];
     int prefixes[2];
     register int *handleOut;
@@ -226,44 +213,31 @@ void loadMatMapLayers(void) {
     int handle;
     int texture;
 
-    prefixes[0] = sMatMapPrefix;
-    handleOut = sLayerHandles;
-    textureOut = sLayerTextures;
-    prefixes[1] = sMatMap2Prefix;
+    prefixes[0] = sMatMapNamePrefix;
+    handleOut = sMatMapLayerHandles;
+    textureOut = sMatMapLayerTextures;
+    prefixes[1] = sMatMap2NamePrefix;
     layer = 0;
-    suffix = &sChannelSuffixes;
+    suffix = &sMatMapChannelSuffixes;
     for (; layer < 6;) {
-        sFormatPath(path, 0x20, sLayerPathFmt, prefixes[layer / 3], suffix[layer % 3]);
-        handle = sLoadTexture((int)path);
+        boundedSprintf(path, 0x20, sMatMapPathFormat, prefixes[layer / 3], suffix[layer % 3]);
+        handle = loadTextureByPath((int)path);
         *handleOut = handle;
         if (handle == -2) {
-            sPanic(sNoTextureFmt, layer);
+            Abend_Panic(sNoMatMapTexturePanicMsg, layer);
         }
         handle = *handleOut;
         if (handle == -2) {
             texture = 0;
         } else {
-            texture = sGetTextureIndex(handle);
+            texture = getTextureSlotTexObj(handle);
         }
         layer += 1;
         *textureOut = texture;
         handleOut++;
         textureOut++;
     }
-    sSoftWaterMapPresent = sIsSoftWaterMapPresent();
-    #undef sLayerPathFmt
-    #undef sNoTextureFmt
-    #undef sMatMapPrefix
-    #undef sMatMap2Prefix
-    #undef sLayerHandles
-    #undef sLayerTextures
-    #undef sChannelSuffixes
-    #undef sSoftWaterMapPresent
-    #undef sFormatPath
-    #undef sPanic
-    #undef sGetTextureIndex
-    #undef sLoadTexture
-    #undef sIsSoftWaterMapPresent
+    sSoftWaterPresentFlag = isSoftWaterMapPresent();
 }
 #pragma pop
 #pragma push
