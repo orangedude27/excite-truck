@@ -1996,18 +1996,18 @@ void fn_801815DC(void *obj, float level) {
 
 extern int inputPressedOnce(void *);
 extern void queueInputEvent(int, int, int);
-void pollInputEvents(void *arg0) {
+/* Poll this input object's four button slots (+0x25C, +0x26C, +0x27C, +0x24C) and its four extra slots (+0x2CC), queueing one event per newly pressed input through queueInputEvent with the object id at +0x4. */ void pollInputEvents(void *input) {
     /* Poll input/state slots on this object and queue events through queueInputEvent
      * (using the id at +0x4) when inputPressedOnce reports a triggered edge. */
-    char *slotPtr;
+    char *slot;
     int slotIndex;
-    if (inputPressedOnce((char *)arg0 + 0x25c)) queueInputEvent(*(int *)((char *)arg0 + 4), 2, 0);
-    if (inputPressedOnce((char *)arg0 + 0x26c)) queueInputEvent(*(int *)((char *)arg0 + 4), 1, 0);
-    if (inputPressedOnce((char *)arg0 + 0x27c)) queueInputEvent(*(int *)((char *)arg0 + 4), 3, 0);
-    if (inputPressedOnce((char *)arg0 + 0x24c)) queueInputEvent(*(int *)((char *)arg0 + 4), 0, 0);
-    for (slotPtr = (char *)arg0 + 0x2cc, slotIndex = 0; slotIndex < 4; slotIndex++, slotPtr += 0x10) {
-        if (inputPressedOnce(slotPtr)) {
-            queueInputEvent(*(int *)((char *)arg0 + 4), 4, slotIndex);
+    if (inputPressedOnce((char *)input + 0x25c)) queueInputEvent(*(int *)((char *)input + 4), 2, 0);
+    if (inputPressedOnce((char *)input + 0x26c)) queueInputEvent(*(int *)((char *)input + 4), 1, 0);
+    if (inputPressedOnce((char *)input + 0x27c)) queueInputEvent(*(int *)((char *)input + 4), 3, 0);
+    if (inputPressedOnce((char *)input + 0x24c)) queueInputEvent(*(int *)((char *)input + 4), 0, 0);
+    for (slot = (char *)input + 0x2cc, slotIndex = 0; slotIndex < 4; slotIndex++, slot += 0x10) {
+        if (inputPressedOnce(slot)) {
+            queueInputEvent(*(int *)((char *)input + 4), 4, slotIndex);
             break;
         }
     }
