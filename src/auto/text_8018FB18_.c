@@ -19,7 +19,7 @@ extern s32 fn_8018B06C(void *);
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 extern char lbl_80332E70[];
-extern s32 lbl_8055D430;
+extern s32 s_optionFlags;
 typedef struct VObj318 { void **vtbl; } VObj318;
 /* "Hybrid" object (0x3C bytes, name lbl_8055A470, built by createHybrid): owns two
  * driver objects and keeps one of them active at +0x10 (see fn_80191084). */
@@ -1506,7 +1506,7 @@ void fn_801912B4(void *driver) {
     fn_801333E8((*(Driver **)(self + 0x38))->getKey(), optionNames + 0xAC, &optAC);
     fn_801333E8((*(Driver **)(self + 0x38))->getKey(), optionNames + 0xC0, &optC0);
     forced = 0;
-    stateFlags = lbl_8055D430;
+    stateFlags = s_optionFlags;
     if ((stateFlags & 1) && (stateFlags & 4)) {
         forced = 1;
     }
@@ -2018,7 +2018,7 @@ extern s32 fn_8018B06C();
 extern void fn_801B86A4(s32);
 extern s32 fn_801CF050(void);
 extern void **fn_801D0BF8(s32, M2C_UNK);
-extern s32 lbl_8055D430;
+extern s32 s_optionFlags;
 extern f32 sCurrentGameTime;
 extern u8 lbl_8055E52B, lbl_8055E52C;
 extern f32 lbl_80562098, lbl_805620A8, lbl_805620BC, lbl_805620C0;
@@ -2390,7 +2390,7 @@ void fn_80191AB4(void *arg0) {
     } else {
         fn_8018AE24((*(void **)((char *)(arg0) + 0x34)), temp_r29);
         var_r3 = 0;
-        if ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) {
+        if ((s_optionFlags & 1) && (s_optionFlags & 8)) {
             var_r3 = 1;
         }
         if (var_r3 != 0) {

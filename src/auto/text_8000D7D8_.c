@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Game-state flags word, cleared by the AX DSP init callback. */
-#define gGameStateFlags lbl_8055D430
+#define gGameStateFlags s_optionFlags
 extern void *gGameStateFlags;
 
 /* AX DSP init callback: clear the game-state flags word. */

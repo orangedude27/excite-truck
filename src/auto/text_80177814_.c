@@ -792,7 +792,7 @@ int fn_801787B4(void *arg0)
     extern u64 KERNEL_GetTimeUs(void);
     extern s64 fn_80178BBC(s32 *);
     extern s32 gFrameCount;
-    extern s32 lbl_8055D430;
+    extern s32 s_optionFlags;
     extern float lbl_80561B5C;
     extern float lbl_80561B68;
     extern float lbl_80561B6C;
@@ -850,7 +850,7 @@ int fn_801787B4(void *arg0)
         return lbl_8055E3BD ? 1 : ip;
     }
     lbl_8055E460 = lbl_80561B6C;
-    flag = ((lbl_8055D430 & 1) != 0 && (lbl_8055D430 & 0x600) != 0) ? 1 : 0;
+    flag = ((s_optionFlags & 1) != 0 && (s_optionFlags & 0x600) != 0) ? 1 : 0;
     if (flag != 0) {
         *((u8 *)p + 0x14) = 1;
         return 3;

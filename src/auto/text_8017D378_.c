@@ -351,7 +351,7 @@ extern void fn_8017B164(void);
 extern void updateNodeTransform(void *);
 extern void fn_8017D380(float *, int);
 extern float fn_8017D378(void);
-extern int lbl_8055D430;
+extern int s_optionFlags;
 extern float lbl_80561C0C;
 long fn_8017EAF4(long);
 long fn_8017EAFC(long);
@@ -368,7 +368,7 @@ void fn_8017DA8C(void *body) {
     *(float *)((char *)body + 0x68) = spawnPos[2];
     updateNodeTransform(body);
     *((char *)body + 0x1E9) = 0;
-    enabled = (lbl_8055D430 & 1) && (lbl_8055D430 & 8);
+    enabled = (s_optionFlags & 1) && (s_optionFlags & 8);
     if (enabled != 0) {
         *(int *)((char *)body + 0x1F0) = 0;
         *(float *)((char *)body + 0x1F4) = lbl_80561C0C + fn_8017D378();
@@ -379,7 +379,7 @@ void fn_8017DA8C(void *body) {
 
 extern void fn_8017D404(float *, int, float, float, int);
 /* On a ball-body impact, validate placement/enabled state and game flags, record the body's position and velocity in an EFX event, apply a radial blast near the body, update the attached effect objects, then detach the body for repositioning and forward the event to the base handler. */ void handleBallBodyImpact(void *body, int arg1, int arg2, int impactType, int sourceId) {
-    extern int lbl_8055D430;
+    extern int s_optionFlags;
     extern float lbl_80561BF4, lbl_80561C10, lbl_80561C14;
     extern void fn_801796EC(int, void *, int);
     extern void fn_8017D2C8(void *, int, int, int, int);
@@ -398,7 +398,7 @@ extern void fn_8017D404(float *, int, float, float, int);
     if (bodyBytes[0x1FD] == 0)
         goto done;
     if (impactType < 100) {
-        gameFlags = lbl_8055D430;
+        gameFlags = s_optionFlags;
         allowed = 0;
         if (gameFlags & 1) {
             if (gameFlags & 0x90)
@@ -505,7 +505,7 @@ done:
         if (targetTag == FOURCC_ACAR) mode = 2;
         body->followMode = mode;
     }
-    flags = lbl_8055D430;
+    flags = s_optionFlags;
     allowed = 0;
     if ((flags & 1) && (flags & 0x88)) allowed = 1;
     if (allowed == 0) { /* not being simulated: stay on top of the target */
@@ -520,7 +520,7 @@ done:
         body->velocity.z = zero;
     }
     if (!body->placed) {
-        flags = lbl_8055D430;
+        flags = s_optionFlags;
         allowed = 0;
         if ((flags & 1) && (flags & 0x80)) allowed = 1;
         if (allowed != 0) {
@@ -558,7 +558,7 @@ done:
 #pragma ppc_psq_save off
 void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
 {
-  extern int lbl_8055D430;
+  extern int s_optionFlags;
   float point[3];
   float tmp[3];
   float m[12];
@@ -623,7 +623,7 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
   *((int *) (((char *) arg0) + 0x64)) = ((int *) m)[10 & 0xFFFFu];
   *((int *) (((char *) arg0) + 0x68)) = ((int *) m)[11];
   updateNodeTransform(arg0);
-  flags = lbl_8055D430;
+  flags = s_optionFlags;
   var_r3 = ((flags & 1) && (flags & 0x80)) ? (1) : (0);
   if (var_r3 != 0)
   {
@@ -636,7 +636,7 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
   }
   else
   {
-    var_r3_2 = ((lbl_8055D430 & 1) && (flags & 0x10)) ? (1) : (0);
+    var_r3_2 = ((s_optionFlags & 1) && (flags & 0x10)) ? (1) : (0);
     if (var_r3_2 != 0)
     {
       tmp[0] = (m[6] * 0.707f) + (m[3] * 0.4949f);
@@ -655,7 +655,7 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
       *((float *) (((char *) arg0) + 0x11C)) = ((float *) arg2)[1] + ((*((float *) (((char *) arg0) + 0x58))) * (40.0f * farg0));
       *((float *) (((char *) arg0) + 0x120)) = ((float *) arg2)[2] + ((*((float *) (((char *) arg0) + 0x5C))) * (40.0f * farg0));
       var_r3_3 = 11 * 0;
-      if ((lbl_8055D430 & 1) && (flags & 8))
+      if ((s_optionFlags & 1) && (flags & 8))
       {
         var_r3_3 = 1;
       }
@@ -946,7 +946,7 @@ void updateTriggerState(void *obj, long param, unsigned char *triggerFlag) {
             soundId = *(short *)fn_8017EAF4(param);
             shortData = fn_8017EAFC(param);
             fn_8017DEE0(obj, fn_8017EB04(param), shortData, soundId, lbl_80561BF4);
-            flags = lbl_8055D430;
+            flags = s_optionFlags;
             isEnabled = 0;
             if ((flags & 1) && (flags & 8)) isEnabled = 1;
             if (isEnabled != 0) {

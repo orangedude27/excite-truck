@@ -554,13 +554,13 @@ struct EfSettings {
 };
 extern "C" int lbl_803499E8[];
 extern "C" int lbl_803499F4[];
-extern "C" s32 lbl_8055D430;
+extern "C" s32 s_optionFlags;
 extern "C" f32 lbl_80564738, lbl_8056473C;
 #pragma scheduling invalid_target
 extern "C" void fn_802A1CC4(void) {
     u8 config[0x90];
     void *name = lbl_803499E8;
-    s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
+    s32 enabled = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
     if (enabled != 0) {
         clearEffectArgs(config);
         *(int *)(config + 0x04) = 0x80;

@@ -554,7 +554,7 @@ s32 fn_8024739C(void) {
 #pragma pop
 
 extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
-extern unsigned int lbl_8055D430, cacheGeneration;
+extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
 extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
@@ -658,7 +658,7 @@ s32 fn_80246AE8(void) {
 /* Run the attract/demo menu: play its music and movie, dispatch the chosen menu action, lazily resolve the missing-controller warning text, and loop until the menu asks to return. */ void runAttractMenu(void) {
 #define gMessages       lbl_80343270 /* this file's strings, "pop_warn.lyt" first */
 #define gDemoRunning    lbl_8055F260 /* fn_80247624 reports it */
-#define gMenuFlag       lbl_8055D430 /* bit 0: the menu owns the screens */
+#define gMenuFlag       s_optionFlags /* bit 0: the menu owns the screens */
 #define gWarnLine1      lbl_80498980 /* the warning pop-up's two message entries */
 #define gWarnLine2      lbl_8049898C
 #define gWarnLine1Shown lbl_8055F269 /* their text has been asked for once */

@@ -698,19 +698,19 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 /* Create the built-in paint-splat emitter ("paint splat", drawn with
  * splash.tex) and keep its handle in gPaintSplatHandle, or clear that handle when
  * the particle subsystem is switched off (bit 0 and bit 3 of the subsystem
- * flags lbl_8055D430).  Unlike the other emitters, whose settings come from a
+ * flags s_optionFlags).  Unlike the other emitters, whose settings come from a
  * parameter file (fn_8028E654), the splats get fixed defaults written here:
  * 128 splats of 0.5 s, spawning in a 5.0 box and fading out from an opaque
  * cyan. */
-/* Create the built-in paint-splat emitter ("paint splat", drawn with splash.tex) and keep its handle in gPaintSplatHandle, or clear it when the particle subsystem is off (bits 0 and 3 of lbl_8055D430). Fixed defaults: 128 splats of 0.5 s, spawning in a 5.0 box, fading from opaque cyan. */ void createPaintSplatEffect(void) {
-    extern s32 lbl_8055D430, gPaintSplatHandle;
+/* Create the built-in paint-splat emitter ("paint splat", drawn with splash.tex) and keep its handle in gPaintSplatHandle, or clear it when the particle subsystem is off (bits 0 and 3 of s_optionFlags). Fixed defaults: 128 splats of 0.5 s, spawning in a 5.0 box, fading from opaque cyan. */ void createPaintSplatEffect(void) {
+    extern s32 s_optionFlags, gPaintSplatHandle;
     extern char sSplashTextureName[], sPaintSplatName[];
     extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, kScalarNegOnePointFive, kScalarOnePointFive, kScalarZero;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
     char *texture = sSplashTextureName;
-    s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
+    s32 enabled = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
     if (enabled) {
         clearEffectArgs(&cfg);
         cfg.maxEntries = 0x80;

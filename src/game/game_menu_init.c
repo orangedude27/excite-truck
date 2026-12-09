@@ -17,7 +17,7 @@
    these macros keep the file readable while the emitted symbols stay unchanged. */
 #define resolveMenuEntry ResolveMenuSelectionByName
 #define selectionString lbl_8034EC58
-#define menuActiveFlag lbl_8055D430
+#define menuActiveFlag s_optionFlags
 #define menuLogStrings lbl_802FAEA0
 
 extern void KERNEL_ReadStartupCalendar(void* out);
@@ -120,20 +120,20 @@ extern void fn_8000D94C(void);
 extern void ResetProgressMessageBlock(void);
 extern void PostProgressMessage(void*, int, int, f32);
 extern char lbl_802FAEA0[];
-DECL_SECTION(".sdata") extern u32 lbl_8055D430;
+DECL_SECTION(".sdata") extern u32 s_optionFlags;
 
 static inline void MenuLog(const char* format, const char* name) {
     Abend_Log(format, (void (*)(void))name);
 }
 
 static inline void SaveMenuFlag(int* saved) {
-    *saved = lbl_8055D430 & 1;
-    lbl_8055D430 |= 1;
+    *saved = s_optionFlags & 1;
+    s_optionFlags |= 1;
 }
 
 static inline void RestoreMenuFlag(int* saved) {
     if (saved) {
-        lbl_8055D430 = (lbl_8055D430 & ~1) | *saved;
+        s_optionFlags = (s_optionFlags & ~1) | *saved;
     }
 }
 DECL_SECTION(".sdata") extern int lbl_80558900;

@@ -28,7 +28,7 @@ extern void *getRegisteredObject();
 extern int fn_80137788(void *, int, float *);
 extern float lbl_805621C0, lbl_805621F0, lbl_805621F4, lbl_805621F8, lbl_805621FC, lbl_80562200, lbl_80562160, lbl_8056216C;
 extern float carBoostMinDistSq, carBoostBase, carBoostScale, carBoostSide;
-extern unsigned int lbl_8055D430;
+extern unsigned int s_optionFlags;
 extern int defaultProxer;
 typedef float (*Fn931AC)(void *, void *, void *, float, float, float, float);
 typedef float (*Fn948B0)(void *, int, float);
@@ -1571,7 +1571,7 @@ void fn_80194FD0(AIDriver *o, float *out, float dt)
     w = (w > 0.0f) ? (w) : (0.0f);
     out[2] = out[2] * (1.0f + (w * (-0.3f)));
   }
-  ok = ((lbl_8055D430 & 1) && (lbl_8055D430 & 0x20)) ? 1 : 0;
+  ok = ((s_optionFlags & 1) && (s_optionFlags & 0x20)) ? 1 : 0;
   if ((ok != 0) && (o->ignoreCarId != (-1)))
   {
     unsigned char *tbl = (unsigned char *) defaultProxer;
@@ -4178,7 +4178,7 @@ void applyCarBoostWhenFar(void *driver, void *distanceVec, float *impulsePoint, 
     if (isCar != 0) {
         int gate = 0;
         *(float *)((char *)driver + 0x1F4) = *(float *)((char *)driver + 0x26C);
-        if ((lbl_8055D430 & 1) && (lbl_8055D430 & 0x20)) gate = 1;
+        if ((s_optionFlags & 1) && (s_optionFlags & 0x20)) gate = 1;
         if (gate != 0) {
             distSq = PSVECDotProduct(distanceVec, distanceVec);
             minDistSq = carBoostMinDistSq;
