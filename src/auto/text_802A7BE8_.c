@@ -136,7 +136,7 @@ extern s32 fn_8027AC64(void);
 extern s32 fn_8027AC80(void);
 extern s32 fn_800122B4(u32, void *);
 void qsort(void *, u32, u32, s32 (*)(s32 *, s32 *));
-void fn_802339A8(s32 a, f32 b, s32 c, f32 d, ...);
+void drawFontTextf(s32 a, f32 b, s32 c, f32 d, ...);
 
 /* ---- what CarMarkers_Draw draws its markers from ----
    Its cars are the records of the CarMgrEntry table of
@@ -316,7 +316,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
             alphaByte = alpha255 * alpha;
             value = ((unsigned int)(int)alphaByte << 24) | 0x00FFFFFF;
 
-            fn_802339A8(sRankFont, screen[0], value, screen[1], MARKER_MARGIN, MARKER_TEXT_SCALE, 0x44, MARKER_ONE, STR_PERCENT_S, fn_800122B4(car->rank, rankText));
+            drawFontTextf(sRankFont, screen[0], value, screen[1], MARKER_MARGIN, MARKER_TEXT_SCALE, 0x44, MARKER_ONE, STR_PERCENT_S, fn_800122B4(car->rank, rankText));
         }
 
         if (fn_8027AA48() != 0) {

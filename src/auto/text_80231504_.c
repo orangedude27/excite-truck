@@ -1412,7 +1412,7 @@ extern void drawFontText(u8 *, s32, s32, s32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma use_lmw_stmw off
 // Matched with the shared variadic wrapper signature and 0x80-byte formatting buffer.
-void fn_802339A8(f32 x, s32 font, f32 y, s32 color, f32 spacing, f32 scale, s32 flags, f32 extra, const char *fmt, ...) {
+void drawFontTextf(f32 x, s32 font, f32 y, s32 color, f32 spacing, f32 scale, s32 flags, f32 extra, const char *fmt, ...) {
     /* Formats a string with vsprintf and draws it via drawFontText with the given font, color, flags, position, scale, spacing, and extra scale. */
     #pragma scheduling invalid_target
     char buffer[0x80];
