@@ -276,7 +276,7 @@ extern "C" const char lbl_8031E9A0[];
 extern "C" s32 sdCardBusy;
 extern "C" s32 sdLibHeap;
 extern "C" s32 *sdIoctlBuffer;
-extern "C" void *lbl_8055DD7C;
+extern "C" void *sdHostRegIoctlBuf;
 extern "C" const char sdCardMessages[];
 extern "C" const char lbl_8031B878[];
 extern "C" s32 IOS_Open(const char *, s32);
@@ -14430,7 +14430,7 @@ extern "C" s32 getSdCardCapacity(u32 *outSize, u16 *outBlockSize) {
 /* The IOS SD module's host-controller register ioctls: ioctl 1 writes a register
    and ioctl 2 reads one (the answer lands in the library's scratch buffer
    sdIoctlBuffer).  Both take the 0x18 byte block the library allocated at
-   lbl_8055DD7C.  The game's own report strings name the two helpers
+   sdHostRegIoctlBuf.  The game's own report strings name the two helpers
    ISD_SetHCRegister and ISD_GetHCRegister (sdCardMessages +0xC4 and +0x60). */
 #define SD_IOCTL_SET_HC_REG 1
 #define SD_IOCTL_GET_HC_REG 2
@@ -14451,11 +14451,11 @@ extern "C" s32 getSdHostControllerRegister(void *arg0, s32 arg1, s32 *arg2, s32 
     if (sdLibHeap < 0) {
         result = (s32)0xC1000000;
     } else {
-        *(s32 *)lbl_8055DD7C = arg1;
-        *(s32 *)((u8 *)lbl_8055DD7C + 0xC) = arg3;
-        *(s32 *)((u8 *)lbl_8055DD7C + 0x10) = 0;
+        *(s32 *)sdHostRegIoctlBuf = arg1;
+        *(s32 *)((u8 *)sdHostRegIoctlBuf + 0xC) = arg3;
+        *(s32 *)((u8 *)sdHostRegIoctlBuf + 0x10) = 0;
         if (arg2 != 0) {
-            result = IOS_Ioctl(*(s32 *)arg0, 2, lbl_8055DD7C, 0x18, sdIoctlBuffer, 4);
+            result = IOS_Ioctl(*(s32 *)arg0, 2, sdHostRegIoctlBuf, 0x18, sdIoctlBuffer, 4);
             if (result != 0) {
                 OSReport(logStrings + 0x74);
                 result = (s32)0xC1000000;
@@ -14487,11 +14487,11 @@ extern "C" s32 isdSetHCRegister(void *device, s32 reg, s32 *value, s32 arg3) {
     if (sdLibHeap < 0) { /* the SD library's heap: not initialised */
         result = (s32)0xC1000000;
     } else {
-        ((SDHostRegIoctl *)lbl_8055DD7C)->reg = reg;
-        ((SDHostRegIoctl *)lbl_8055DD7C)->field0C = arg3;
+        ((SDHostRegIoctl *)sdHostRegIoctlBuf)->reg = reg;
+        ((SDHostRegIoctl *)sdHostRegIoctlBuf)->field0C = arg3;
         if (value != 0) {
-            ((SDHostRegIoctl *)lbl_8055DD7C)->value = *value;
-            result = IOS_Ioctl(*(s32 *)device, SD_IOCTL_SET_HC_REG, lbl_8055DD7C, 0x18, 0, 0);
+            ((SDHostRegIoctl *)sdHostRegIoctlBuf)->value = *value;
+            result = IOS_Ioctl(*(s32 *)device, SD_IOCTL_SET_HC_REG, sdHostRegIoctlBuf, 0x18, 0, 0);
             if (result != 0) {
                 OSReport(logStrings + 0xD8); /* "Write HC Register Failed" */
                 result = (s32)0xC1000000;
@@ -14577,7 +14577,7 @@ extern "C" s32 fn_800BB4B0(s32 device, s32 offset, s32 buffer, s32 length) {
 extern "C" s32 sdCardBusy;
 extern "C" s32 *sdIoctlBuffer;
 extern "C" s32 lbl_8055DD78;
-extern "C" void *lbl_8055DD7C;
+extern "C" void *sdHostRegIoctlBuf;
 extern "C" u8 sdCardMutex[0x18];
 extern "C" const char sdCardMessages[];
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -14889,8 +14889,8 @@ extern "C" s32 IPC_initHeap(void) {
                         OSReport(messages + 0x528);
                         result = -22;
                     } else {
-                        lbl_8055DD7C = iosAlloc(gIpcHeap, 0x20);
-                        if (lbl_8055DD7C == 0) {
+                        sdHostRegIoctlBuf = iosAlloc(gIpcHeap, 0x20);
+                        if (sdHostRegIoctlBuf == 0) {
                             OSReport(messages + 0x540);
                             result = -22;
                         } else {
