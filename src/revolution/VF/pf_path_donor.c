@@ -257,74 +257,74 @@ u16 VFiPFPATH_GetNextCharOfPattern(struct PF_STR* p_pattern, u32 is_long_name) {
     return c_name == '\0';
 }
 
-s32 VFiPFPATH_cmpNameImpl(const s8* sName, const s8* sPattern, u32* p_is_end) {
-    s32 pw;
-    s32 nw;
-    s32 ret;
-    u16 p;
-    u16 n;
-    u16 tp;
-    u16 tn;
+/* Wildcard comparison of an OEM file name against a pattern ('?' matches one character, '*' any run, width-aware for multi-byte characters): returns 0 on a match and nonzero on a mismatch, setting *p_is_end when either string ended. */ s32 VFiPFPATH_cmpNameImpl(const s8* sName, const s8* sPattern, u32* p_is_end) {
+    s32 patWidth;
+    s32 nameWidth;
+    s32 cmpResult;
+    u16 patChar;
+    u16 nameChar;
+    u16 convPat;
+    u16 convName;
 
     while (*sPattern != '\0') {
-        pw = VFipf_vol_set.codeset.oem_char_width(sPattern);
-        nw = VFipf_vol_set.codeset.oem_char_width(sName);
+        patWidth = VFipf_vol_set.codeset.oem_char_width(sPattern);
+        nameWidth = VFipf_vol_set.codeset.oem_char_width(sName);
 
-        p = (pw == 1) ? (VFipf_toupper(*sPattern)) : ((u16)VFiPF_GET_LE_U16((const u8*)sPattern));
-        n = (nw == 1) ? (VFipf_toupper(*sName)) : ((u16)VFiPF_GET_LE_U16((const u8*)sName));
+        patChar = (patWidth == 1) ? (VFipf_toupper(*sPattern)) : ((u16)VFiPF_GET_LE_U16((const u8*)sPattern));
+        nameChar = (nameWidth == 1) ? (VFipf_toupper(*sName)) : ((u16)VFiPF_GET_LE_U16((const u8*)sName));
 
-        if (pw == 2 && VFiPFPATH_OEM_ConvertFWchar(sPattern, &tp) == 1) {
-            p = tp;
+        if (patWidth == 2 && VFiPFPATH_OEM_ConvertFWchar(sPattern, &convPat) == 1) {
+            patChar = convPat;
         }
 
-        if (nw == 2 && VFiPFPATH_OEM_ConvertFWchar(sName, &tn) == 1) {
-            n = tn;
+        if (nameWidth == 2 && VFiPFPATH_OEM_ConvertFWchar(sName, &convName) == 1) {
+            nameChar = convName;
         }
 
-        sPattern += pw;
+        sPattern += patWidth;
 
-        switch (p) {
+        switch (patChar) {
             case '?': {
-                if (n == 0) {
+                if (nameChar == 0) {
                     return 1;
                 }
                 break;
             }
             case '*': {
                 do {
-                    pw = VFipf_vol_set.codeset.oem_char_width(sPattern);
-                    p = (pw == 1) ? (VFipf_toupper(*sPattern)) : ((u16)VFiPF_GET_LE_U16((const u8*)sPattern));
+                    patWidth = VFipf_vol_set.codeset.oem_char_width(sPattern);
+                    patChar = (patWidth == 1) ? (VFipf_toupper(*sPattern)) : ((u16)VFiPF_GET_LE_U16((const u8*)sPattern));
 
-                    sPattern += pw;
+                    sPattern += patWidth;
 
-                    if (p == '?') {
-                        if (n == 0) {
+                    if (patChar == '?') {
+                        if (nameChar == 0) {
                             return 1;
                         }
-                        sName += nw;
-                        nw = VFipf_vol_set.codeset.oem_char_width(sName);
-                        n = (nw == 1) ? (VFipf_toupper(*sName)) : ((u16)VFiPF_GET_LE_U16((const u8*)sName));
+                        sName += nameWidth;
+                        nameWidth = VFipf_vol_set.codeset.oem_char_width(sName);
+                        nameChar = (nameWidth == 1) ? (VFipf_toupper(*sName)) : ((u16)VFiPF_GET_LE_U16((const u8*)sName));
                     }
-                } while (p == '?' || p == '*');
+                } while (patChar == '?' || patChar == '*');
 
-                if (p == 0) {
+                if (patChar == 0) {
                     return 0;
                 }
 
-                while (n != 0) {
-                    sName += nw;
-                    if (n == p) {
-                        ret = VFiPFPATH_cmpNameImpl(sName, sPattern, p_is_end);
-                        if (ret == 0) {
+                while (nameChar != 0) {
+                    sName += nameWidth;
+                    if (nameChar == patChar) {
+                        cmpResult = VFiPFPATH_cmpNameImpl(sName, sPattern, p_is_end);
+                        if (cmpResult == 0) {
                             return 0;
                         }
                         if (*p_is_end != 0) {
-                            return ret;
+                            return cmpResult;
                         }
                     }
 
-                    nw = VFipf_vol_set.codeset.oem_char_width(sName);
-                    n = (nw == 1) ? (VFipf_toupper(*sName)) : ((u16)VFiPF_GET_LE_U16((const u8*)sName));
+                    nameWidth = VFipf_vol_set.codeset.oem_char_width(sName);
+                    nameChar = (nameWidth == 1) ? (VFipf_toupper(*sName)) : ((u16)VFiPF_GET_LE_U16((const u8*)sName));
                 }
 
                 if (*sName == '\0' || *sPattern == '\0') {
@@ -333,14 +333,14 @@ s32 VFiPFPATH_cmpNameImpl(const s8* sName, const s8* sPattern, u32* p_is_end) {
             }
 
             default: {
-                if (n != p) {
+                if (nameChar != patChar) {
                     return 1;
                 }
                 break;
             }
         }
 
-        sName += nw;
+        sName += nameWidth;
     }
 
     return *sName != '\0';
