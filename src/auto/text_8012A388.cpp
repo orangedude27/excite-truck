@@ -3312,15 +3312,13 @@ extern "C" void fn_8012ED20(void *object) {
 extern "C" s32 openResourceStream(s32, s32, s32);
 extern "C" s32 getResourceSizeAligned(void *);
 extern "C" void runResourceStreamPrefetch(void *);
-extern "C" s32 startResourceStream(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* (Re)start a ResourceStream on a resource file: reset both prefetch slots (cancel and release any active request), reset the read boundary, open the resource (path, typeTag) into both slots recording its id and 0x800-aligned size, then kick the prefetch machine; returns 0 if the resource cannot be opened, otherwise 1. */
+extern "C" s32 startResourceStream(void *arg0, s32 path, s32 typeTag, s32 *idOut, s32 unusedArg) {
     s32 *slot;
     s32 *slots = (s32 *)((char *)arg0 + 4);
     s32 slotIndex;
     s32 initIndex;
     s32 handle;
-    /* Reset both stream slots (release any active request), open the resource
-       identified by (arg1,arg2,arg3) into each slot, record its data size, then
-       start the prefetch; returns 0 if a slot cannot be opened. */
     for (slot = slots, initIndex = 0; initIndex < 2; initIndex++, slot += 4) {
         if (slot[1]) {
             fn_8012C90C((void *)slot[1]);
@@ -3331,7 +3329,7 @@ extern "C" s32 startResourceStream(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     }
     *(s32 *)((char *)arg0 + 0x28) = 0;
     for (slotIndex = 0; slotIndex < 2; slotIndex++, slots += 4) {
-        handle = openResourceStream(arg1, arg2, arg3);
+        handle = openResourceStream(path, typeTag, (s32)idOut);
         slots[1] = handle;
         if (!handle) return 0;
         *(s32 *)((char *)arg0 + 0x24) = getResourceSizeAligned((void *)handle);
