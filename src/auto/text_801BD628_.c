@@ -11,7 +11,7 @@ extern float lbl_80562844;
 __declspec(section ".sdata") extern char csListTag[];
 __declspec(section ".sdata") extern char ccListTag[];
 __declspec(section ".sdata") extern char cxListTag[];
-__declspec(section ".sdata") extern char lbl_8055A93C[];
+__declspec(section ".sdata") extern char aListTag[];
 extern float lbl_80562848;
 extern int lbl_8055E798;
 extern int lbl_8055E79C;
@@ -47,7 +47,7 @@ int fn_801BD628(float *arg0) {
 void initializeVehiclePools(int count) {
     extern int lbl_8055E78C, lbl_8055E790, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A0, lbl_8055E7A4;
     extern signed char lbl_8055E7A8;
-    extern char massListTag[], csListTag[], ccListTag[], cxListTag[], lbl_8055A93C[];
+    extern char massListTag[], csListTag[], ccListTag[], cxListTag[], aListTag[];
     extern void massListElementCtor(void), csListElementCtor(void), ccListElementCtor(void);
     extern void *operatorNewArray(int, const char *);
     extern void *constructNewArray(void *, void (*)(void), int, int, int);
@@ -68,7 +68,7 @@ void initializeVehiclePools(int count) {
     lbl_8055E79C = (int)constructNewArray(memory, ccListElementCtor, 0, 0x190, poolCount);
     /* Allocate cx/alist buffers and set initialized flag (lbl_8055E7A8) */
     lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag);
-    lbl_8055E7A0 = (int)operatorNewArray(lbl_8055E790, lbl_8055A93C);
+    lbl_8055E7A0 = (int)operatorNewArray(lbl_8055E790, aListTag);
     lbl_8055E7A8 = 1;
 }
 #pragma pop
@@ -898,4 +898,4 @@ extern char massListTag[];
 extern char csListTag[];
 extern char ccListTag[];
 extern char cxListTag[];
-extern char lbl_8055A93C[];
+extern char aListTag[];
