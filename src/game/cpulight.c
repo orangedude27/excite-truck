@@ -37,7 +37,7 @@ extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetBlendMode(int, int, int, int);
 extern unsigned char lbl_8055FEBA, lbl_8055FEB8;
 extern signed char gCpuLightTexDirty;
-extern int lbl_8055FEA0, gCpuLightNumTex;
+extern int gCpuLightCachedTevAlpha, gCpuLightNumTex;
 #pragma push
 #pragma small_data off
 extern void *gCpuLightTextures[];
@@ -396,7 +396,7 @@ void setupCpuLightPositionsMode0(int positionArray, int vertexCount) {
     gCpuLightCachedPositionArray = 0;
     gCpuLightCachedVertexCount = 0;
     gCpuLightTexDirty = 1;
-    lbl_8055FEA0 = -1;
+    gCpuLightCachedTevAlpha = -1;
     boundTexture = fn_802D94DC();
     gCpuLightNumTex = 1;
     textureSlots = (void **)&gCpuLightTextures;
@@ -482,7 +482,7 @@ extern u8 lbl_8055FEBA;
 extern u8 lbl_8055FEB8;
 extern int lbl_8055FD30, gCpuLightNumTex;
 extern signed char gCpuLightTexDirty;
-extern int lbl_8055FEA0;
+extern int gCpuLightCachedTevAlpha;
 extern void *gCpuLightCachedPositionArray, *gCpuLightCachedVertexCount;
 extern void *fn_802D94DC(void);
 extern void setupCpuLightPass(unsigned char);
@@ -647,7 +647,7 @@ extern void GXSetTevColor();
 #define CpuLight_AlphaScale lbl_80565040 /* 255.0f */
 #define CpuLight_RoundHalf lbl_80565044  /* 0.5f */
 #define CpuLight_Zero lbl_80565048       /* 0.0f */
-#define CpuLight_CachedTevAlpha lbl_8055FEA0
+#define CpuLight_CachedTevAlpha gCpuLightCachedTevAlpha
 /* Float 5 of the global cpu-light parameter block lbl_804DB068 (the same falloff
  * scale the surf shading uses): current light strength in 0..1. */
 #define CpuLight_FadeScale (((float *)lbl_804DB068)[5])
@@ -1063,7 +1063,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                     int masked = raw & ((-raw & ~raw) >> 31);
                     if (masked < 0xFF) a = masked;
                 }
-                if ((unsigned char)a != lbl_8055FEA0) {
+                if ((unsigned char)a != gCpuLightCachedTevAlpha) {
                     fn_802DCAE4_GXColor color;
                     color.a = a; color.b = 0xFF; color.g = 0xFF; color.r = 0xFF;
                     GXSetTevKColor(1, color);
