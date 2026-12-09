@@ -238,14 +238,11 @@ int fn_802D76DC(int texFormat) {
 #pragma scheduling invalid_target
 void fn_802D7780(const void *arg0, const void *arg1)
 {
-  volatile short filter = *((u32 *) (((u8 *) arg1) + 0x10));
-  u32 opts = *((u32 *) (((u8 *) arg1) + 0x18));
-  int wrapS = filter & 1;
-  int wrapT = (filter & 2) != 0;
-  u32 firstMode;
-  u32 transfer;
-  u32 id;
-  if ((opts & 2) == 0)
+  u32 wrap = *((u32 *) (((u8 *) arg1) + 0x10));
+  u32 t = (wrap >> 1) & 1;
+  int wrapS = wrap & 1;
+  int wrapT = (-t | t) >> 31;
+  if ((*((u32 *) (((u8 *) arg1) + 0x18)) & 2) == 0)
   {
     GXInitTexObjFilter(((u8 *) arg0) + 0x24, 0, 0);
     if ((*((u8 *) (((u8 *) arg0) + 0xCC))) != 0)
@@ -258,12 +255,10 @@ void fn_802D7780(const void *arg0, const void *arg1)
   {
     GXInitTexObjWrapMode(((u8 *) arg0) + 0x78, wrapS, wrapT);
   }
-  firstMode = *((u32 *) (((u8 *) arg1) + 0x14));
-  transfer = *((u32 *) (((u8 *) arg1) + 0x0C));
-  *((u32 *) (((u8 *) arg0) + 0xDC)) = transfer;
+  *((u32 *) (((u8 *) arg0) + 0xDC)) = *((u32 *) (((u8 *) arg1) + 0x0C));
   *((u8 *) (((u8 *) arg0) + 0xE4)) = *((u8 *) (((u8 *) arg1) + 0x1C));
   *((u32 *) (((u8 *) arg0) + 0xE0)) = 0;
-  if (firstMode & 1)
+  if ((*((u32 *) (((u8 *) arg1) + 0x14))) & 1)
   {
     *((u32 *) (((u8 *) arg0) + 0xE0)) |= 4;
   }
@@ -279,8 +274,7 @@ void fn_802D7780(const void *arg0, const void *arg1)
   {
     *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x40;
   }
-  id = *((u32 *) arg1);
-  if (fn_802D76DC(id & 0xFF) != 0)
+  if (fn_802D76DC(*((u32 *) arg1) & 0xFF) != 0)
   {
     *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x100;
   }
