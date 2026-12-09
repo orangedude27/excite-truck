@@ -5,7 +5,7 @@ extern f32 lbl_8055E0A8;
 extern void *aiCarInfoSlots[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
 extern void *currentProxer;   // global "Proxer" object (fn_80137884/buildProxerTable): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
 extern f32 lbl_80561304;
-extern void *lbl_8055E0B0;
+extern void *aiCarCount;
 extern f32 lbl_80560108, lbl_8056010C;
 extern f64 lbl_80561308, lbl_80561310;
 extern void *getContestSlotEntry(s32);
@@ -134,12 +134,12 @@ void fn_8013477C(void *arg0) {
     fn_8013472C();
 #pragma dont_inline reset
     count = *(s32 *)(obj + 0x3C0);
-    *(volatile s32 *)&lbl_8055E0B0 = count;
+    *(volatile s32 *)&aiCarCount = count;
     end = obj + count * 0x78;
 #pragma scheduling invalid_target
     while (count > 0 && *(s32 *)(end - 0x78) == 0x53) {
         count--;
-        *(volatile s32 *)&lbl_8055E0B0 = count;
+        *(volatile s32 *)&aiCarCount = count;
         end -= 0x78;
     }
 #pragma scheduling on
@@ -160,11 +160,11 @@ void fn_8013477C(void *arg0) {
     f1 = getPathProgress();
     f0 = f1 * lbl_80561300;
     lbl_8055E0A4 = fn_80134B58((s32)(strings + 0x44), f0);
-    fn_80137884(*(s32 *)&lbl_8055E0B0);
+    fn_80137884(*(s32 *)&aiCarCount);
     getSceneState();
     fn_80139044();
-    fn_8013BAE4(*(s32 *)&lbl_8055E0B0);
-    fn_801663C8(*(s32 *)&lbl_8055E0B0, obj, (unsigned char *)arg0 + 0x3E4);
+    fn_8013BAE4(*(s32 *)&aiCarCount);
+    fn_801663C8(*(s32 *)&aiCarCount, obj, (unsigned char *)arg0 + 0x3E4);
 #pragma scheduling invalid_target
     entry = obj;
     out = aiCarInfoSlots;
@@ -299,7 +299,7 @@ void fn_80134A88(void) {
 void updateAIProximity(void) {
     extern void *aiCarInfoSlots[];
     extern void *currentProxer;
-    extern void *lbl_8055E0B0;
+    extern void *aiCarCount;
       extern void fn_80136CB8(void *, s32);
       extern void fn_80136D20(void *, s32);
     extern s32 fn_80134A44(s32);
@@ -311,7 +311,7 @@ void updateAIProximity(void) {
     struct Entry *entry;
     s32 index;
     struct Entry **entries = (struct Entry **)aiCarInfoSlots;
-    for (index = 0; index < *(s32 *)&lbl_8055E0B0; index++) {
+    for (index = 0; index < *(s32 *)&aiCarCount; index++) {
         entry = entries[index];
         if (entry != 0) {
             if (entry->flag != 0)
@@ -451,7 +451,7 @@ s32 fn_80134D54(void) {
 }
 
 /* Number of AI cars in the fn_8013477C table (aiCarInfoSlots); kept in sync by fn_8013477C. */
-#define AI_CAR_COUNT ((s32)lbl_8055E0B0)
+#define AI_CAR_COUNT ((s32)aiCarCount)
 /* Layout steps of fn_80134D78 / fn_80134DF8; every one of them holds 4.0f in this build. */
 #define LAYOUT_BASE  lbl_80561304 /* the list's own share */
 #define LAYOUT_EXTRA lbl_80560108 /* per unit answered by fn_80134D54 */
@@ -494,7 +494,7 @@ extern f32 fn_80134C1C(void);
 extern f32 fn_80134D20(void);
 extern f32 fn_80134E00(void);
 #pragma dont_inline on
-extern void *lbl_8055E0B0;
+extern void *aiCarCount;
 extern f32 lbl_80560108;
 extern f32 lbl_8056010C;
 extern f32 lbl_80561304;
@@ -682,8 +682,8 @@ void *fn_801350C0(void) {
 
 void* fn_80135108(void) {
     /* Return the number of AI cars in the fn_8013477C table (global AI_CAR_COUNT
-     * / lbl_8055E0B0), kept in sync as cars are added. */
-    return lbl_8055E0B0;
+     * / aiCarCount), kept in sync as cars are added. */
+    return aiCarCount;
 }
 
 s32 fn_80135110(s32 ptr, s32 count) {
