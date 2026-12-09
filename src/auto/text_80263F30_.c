@@ -1355,7 +1355,7 @@ extern void registerFadeOutTrail(void);
 extern void checkFadeOutTrailDone(void);
 #pragma push
 #pragma use_lmw_stmw off
-void requestCreditsFadeOut(void)
+/* Posts the credits fade-out UI flow: builds a two-item menu (registerFadeOutTrail, then checkFadeOutTrailDone) over the credits_fade.lyt descriptor and runs it modally via runDescriptorUiFlow. */ void requestCreditsFadeOut(void)
 {
   struct Header
   {
@@ -1374,29 +1374,29 @@ void requestCreditsFadeOut(void)
     struct MenuEntry entries[2];
     struct Header footer;
   };
-  struct Menu menu;
-  struct Header header;
+  struct Menu fadeOutMenu;
+  struct Header uiDescriptor;
 
-  menu.entries[0].label = (void *)lbl_8055BAC0;
-  menu.entries[0].type = 8;
-  menu.entries[0].value = (void *)registerFadeOutTrail;
-  menu.entries[0].flags = 0;
-  menu.entries[0].id = 0;
+  fadeOutMenu.entries[0].label = (void *)lbl_8055BAC0;
+  fadeOutMenu.entries[0].type = 8;
+  fadeOutMenu.entries[0].value = (void *)registerFadeOutTrail;
+  fadeOutMenu.entries[0].flags = 0;
+  fadeOutMenu.entries[0].id = 0;
 
-  menu.entries[1].type = 8;
-  menu.entries[1].label = (void *)lbl_8055BAB8;
-  menu.entries[1].value = (void *)checkFadeOutTrailDone;
-  menu.entries[1].flags = 2;
-  menu.entries[1].id = 0;
+  fadeOutMenu.entries[1].type = 8;
+  fadeOutMenu.entries[1].label = (void *)lbl_8055BAB8;
+  fadeOutMenu.entries[1].value = (void *)checkFadeOutTrailDone;
+  fadeOutMenu.entries[1].flags = 2;
+  fadeOutMenu.entries[1].id = 0;
 
-  menu.footer.v[0] = lbl_80498F58[0];
-  menu.footer.v[1] = lbl_80498F58[1];
-  menu.footer.v[2] = lbl_80498F58[2];
-  menu.footer.v[3] = lbl_80498F58[3];
-  menu.footer.v[4] = lbl_80498F58[4];
-  header = *(struct Header *)sCreditsFadeOutDescriptor;
-  header.v[1] = (int)&menu;
-  runDescriptorUiFlow(header.v, -999, -999, 1);
+  fadeOutMenu.footer.v[0] = lbl_80498F58[0];
+  fadeOutMenu.footer.v[1] = lbl_80498F58[1];
+  fadeOutMenu.footer.v[2] = lbl_80498F58[2];
+  fadeOutMenu.footer.v[3] = lbl_80498F58[3];
+  fadeOutMenu.footer.v[4] = lbl_80498F58[4];
+  uiDescriptor = *(struct Header *)sCreditsFadeOutDescriptor;
+  uiDescriptor.v[1] = (int)&fadeOutMenu;
+  runDescriptorUiFlow(uiDescriptor.v, -999, -999, 1);
 }
 #pragma pop
 
