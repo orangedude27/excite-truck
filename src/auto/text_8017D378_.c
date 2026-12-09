@@ -282,7 +282,7 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *fn_8017D93C(void *obj, int deleteFlag) {
+extern "C" void *destroyBallBody(void *obj, int deleteFlag) {
     /* Scalar deleting destructor: resets vtables, tears down the secondary base
        and three owned subobjects (deleting them via vtable slot 2 with flag 1),
        runs the base destructor, and optionally frees this object. */
