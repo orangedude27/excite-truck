@@ -1454,7 +1454,7 @@ extern char *strstr(const char *, const char *);
 extern float PSVECMag(float *);
 extern void PSVECCrossProduct(float *, float *, float *);
 extern void boundedSprintf(void *, long, const char *, ...);
-extern char lbl_803338C0[];
+extern char sBoxShapeVtable[];
 extern char lbl_8055AF2C[6];
 extern char lbl_8055AF34[5];
 extern char lbl_8055AF3C[5];
@@ -1584,7 +1584,7 @@ void fn_801E96D8(long arg0)
                             *(float *)((char *)vol + 0x14) = 0.0f;
                             *(long *)((char *)vol + 0x20) = 100;
                             *(long *)((char *)vol + 0x1C) = 0;
-                            *(void **)vol = lbl_803338C0;
+                            *(void **)vol = sBoxShapeVtable;
                             *(float *)((char *)vol + 0x24) = lbl_80562DF0;
                             *(float *)((char *)vol + 0x28) = lbl_80562E20;
                             *(float *)((char *)vol + 0x2C) = halfLen;

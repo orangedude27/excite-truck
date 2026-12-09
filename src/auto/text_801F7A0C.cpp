@@ -3160,9 +3160,9 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
 }
 #pragma optimization_level reset
 extern f32 lbl_80563014, lbl_80563018;
-extern u8 lbl_803338C0[], lbl_8033B55C[];
+extern u8 sBoxShapeVtable[], lbl_8033B55C[];
 extern "C" f64 mslSqrt(void);
-extern u8 lbl_803338C0[], lbl_3B55C[], lbl_8033B55C[];
+extern u8 sBoxShapeVtable[], lbl_3B55C[], lbl_8033B55C[];
 #pragma scheduling invalid_target
 extern "C" void *fn_801FC12C(void *arg0) {
     f32 save = lbl_80563010;
@@ -3186,7 +3186,7 @@ extern "C" void *fn_801FC12C(void *arg0) {
         *(f32 *)(obj + 0x14) = val14;
         *(u32 *)(obj + 0x20) = 100;
         *(u32 *)(obj + 0x1C) = 0;
-        *(void **)obj = lbl_803338C0;
+        *(void **)obj = sBoxShapeVtable;
         *(f32 *)(obj + 0x28) = y;
         *(f32 *)(obj + 0x24) = x;
         *(f32 *)(obj + 0x2C) = z;

@@ -3052,7 +3052,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern f64 fn_8002EFA8(f32);
     extern s32 fn_801FB1F4(s32);
     extern s32 fn_801FA8E0(void *, f32 *, s32);
-    extern u8 lbl_803338C0[];
+    extern u8 sBoxShapeVtable[];
     extern void *lbl_80559F90;
     extern u8 lbl_80559F98;
     extern u8 lbl_80559FA0;
@@ -3347,7 +3347,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
                     *(f32 *)(vol + 0x14) = 0.0f;
                     *(s32 *)(vol + 0x20) = 100;
                     *(s32 *)(vol + 0x1C) = 0;
-                    *(void **)(vol + 0x00) = lbl_803338C0;
+                    *(void **)(vol + 0x00) = sBoxShapeVtable;
                     *(f32 *)(vol + 0x24) = halfX;
                     *(f32 *)(vol + 0x28) = halfY;
                     *(f32 *)(vol + 0x2C) = halfX;

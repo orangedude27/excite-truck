@@ -4421,7 +4421,7 @@ extern "C" void fn_801A1CA0(void* arg0) {
     }
 }
 #pragma scheduling on
-extern char lbl_803338C0[];
+extern char sBoxShapeVtable[];
 #pragma use_lmw_stmw off
 extern "C" void* initBoxShape(void *shape, s32 owner, s32 swap) {
     // The ten bytes kept aside while reversing: b24 is the byte at 0x24, and so
@@ -4431,7 +4431,7 @@ extern "C" void* initBoxShape(void *shape, s32 owner, s32 swap) {
     u8 b24, b28, b2c, b30, b34;
     u8 b25, b29, b2d, b31, b35;
     ((void(*)(void*,s32,s32))initBaseShape)(shape, owner, swap);
-    *(void**)shape = &lbl_803338C0;
+    *(void**)shape = &sBoxShapeVtable;
     if (swap != 0) {
         b24 = *(u8*)((u8*)shape + 0x24);
         b25 = *(u8*)((u8*)shape + 0x25);
@@ -4715,7 +4715,7 @@ extern "C" void *fn_801A2354(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 far
   *((f32 *) (((u8 *) arg0) + 0x14)) = farg1;
   *((s32 *) (((u8 *) arg0) + 0x20)) = 100;
   *((s32 *) (((u8 *) arg0) + 0x1C)) = 0;
-  *((void **) arg0) = lbl_803338C0;
+  *((void **) arg0) = sBoxShapeVtable;
   *((f32 *) (((u8 *) arg0) + 0x24)) = diffY;
   *((f32 *) (((u8 *) arg0) + 0x28)) = (farg3 - 0.2f);
   *((f32 *) (((u8 *) arg0) + 0x2C)) = diffZ;

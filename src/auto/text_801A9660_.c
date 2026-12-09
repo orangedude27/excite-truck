@@ -328,7 +328,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern void fn_80179F94(void *, void *);
     extern void *fn_801A3190(void *, void *, void *, int, void *, void *, float, float);
     extern char lbl_80335528[];
-    extern char sSphrShapeVtable[], lbl_803338C0[], sBaseShapeVtable[], lbl_80333918[], lbl_80333AF8[];
+    extern char sSphrShapeVtable[], sBoxShapeVtable[], sBaseShapeVtable[], lbl_80333918[], lbl_80333AF8[];
     extern char lbl_8055A888[];
     extern float lbl_80562484;
     struct StackSpace {
@@ -448,7 +448,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                 *(float *)(o + 0x2C) = f27;
                 *(float *)(o + 0x30) = (float)mslSqrt(norm) + 0.2f;
                 *(unsigned int *)(o + 0x34) = 0;
-                *(void **)(o + 0x0) = lbl_803338C0;
+                *(void **)(o + 0x0) = sBoxShapeVtable;
             }
         } else {
             f25 = f26 + f25;
@@ -857,7 +857,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         object = operatorNew(0x38, names + 0xA8);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
-            *(void **)(o + 0x0) = lbl_803338C0;
+            *(void **)(o + 0x0) = sBoxShapeVtable;
             *(void **)(o + 0x4) = self;
             *(void **)(o + 0xC) = p + 0x3C;
             *(unsigned int *)(o + 0x18) = 0x4F465350;

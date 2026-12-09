@@ -614,7 +614,7 @@ extern void fn_80179F94(void *, void *);
 extern void Abend_Log(const char *, ...);
 extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80561BA0, lbl_80561BA4;
-extern const char lbl_80331BF8[], lbl_80331C04[], sBaseShapeVtable[], lbl_803338C0[];
+extern const char lbl_80331BF8[], lbl_80331C04[], sBaseShapeVtable[], sBoxShapeVtable[];
 #pragma dont_inline fn_80179F94
 void fn_8017AD08(void *dst, void *src) {
 #pragma scheduling on
@@ -654,7 +654,7 @@ void fn_8017AD08(void *dst, void *src) {
             *(float *)((unsigned char *)obj + 0x14) = 0.2f;
             *(int *)((unsigned char *)obj + 0x20) = 100;
             *(int *)((unsigned char *)obj + 0x1C) = zero;
-            *(void **)obj = (void *)lbl_803338C0;
+            *(void **)obj = (void *)sBoxShapeVtable;
             *(float *)((unsigned char *)obj + 0x24) = x;
             *(float *)((unsigned char *)obj + 0x28) = y;
             *(float *)((unsigned char *)obj + 0x2C) = z;
