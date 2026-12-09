@@ -1373,7 +1373,7 @@ extern "C" s32 fn_80191108(void *container, s32 offset) {
 #pragma cplusplus on
 extern "C" void fn_801B6660(void);
 #pragma use_lmw_stmw off
-extern "C" void queryHybridOffset(void *parent, s32 inX, s32 inY, s32 *outX, s32 *outY, f32 scale) {
+/* Sum the scaled offsets reported by the hybrid's two child drivers into outX/outY, then clear a flag byte on the object held at +0x20. */ extern "C" void queryHybridOffset(void *hybrid, s32 inX, s32 inY, s32 *outX, s32 *outY, f32 scale) {
     /* Query a base offset and a child object's offset via two virtual calls,
      * returning their sums in outX/outY, then clear a flag byte on the object
      * held at +0x20. */
@@ -1392,12 +1392,12 @@ extern "C" void queryHybridOffset(void *parent, s32 inX, s32 inY, s32 *outX, s32
     s32 childY;
     register f32 scaleValue = scale;
 
-    ((OffsetSource *)*(void **)((u8 *)parent + 0xC))->getOffset(inX, inY, &baseX, &baseY, scaleValue);
-    ((OffsetSource *)*(void **)((u8 *)parent + 8))->getOffset(inX + baseX, inY + baseY, &childX, &childY, scaleValue);
+    ((OffsetSource *)*(void **)((u8 *)hybrid + 0xC))->getOffset(inX, inY, &baseX, &baseY, scaleValue);
+    ((OffsetSource *)*(void **)((u8 *)hybrid + 8))->getOffset(inX + baseX, inY + baseY, &childX, &childY, scaleValue);
     *outX = baseX + childX;
     *outY = baseY + childY;
     fn_801B6660();
-    *(u8 *)((u8 *)*(void **)((u8 *)parent + 0x20) + 0x260C) = 0;
+    *(u8 *)((u8 *)*(void **)((u8 *)hybrid + 0x20) + 0x260C) = 0;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
