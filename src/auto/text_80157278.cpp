@@ -2882,36 +2882,27 @@ extern "C" f32 fn_8015B404(void* arg0) {
     return result;
 }
 #pragma pop
-extern "C" void endCrashBonusTracker(void *arg0, void *context) {
-    class LocalVtable {
-    public:
-        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-        virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-        virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-        virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual void v19();
-        virtual void v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-        virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-        virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-        virtual void v32(); virtual void v33(f32*);
-    };
+extern "C" void endCrashBonusTracker(void *tracker, void *player) {
     f32 selectedValue;
     s32 selectedIndex;
-    s32 itemId;
+    s32 scoredCount;
 
-    /* If the active timer/value at 0x28C is above threshold, refresh selection via vtable hooks. */
-    if (*(f32*)((u8*)arg0 + 0x28C) > s_floatEpsilon[0]) {
-        selectedIndex = ((LocalVtable*)arg0)->v21();
-        selectedValue = ((LocalVtable*)arg0)->v18(selectedIndex);
-        ((LocalVtable*)arg0)->v33(&selectedValue);
-        ((LocalVtable*)arg0)->v31();
+    /* If the crash tracker is active, emit its current selection through the
+       vtable hooks; then bank the last record's scored count in the "crash"
+       lifetime counter for a single-player run in the ordinary truck, outside
+       replay playback. */
+    if (*(f32*)((u8*)tracker + 0x28C) > s_floatEpsilon[0]) {
+        selectedIndex = ((Fn8015B404Obj*)tracker)->v21();
+        selectedValue = ((Fn8015B404Obj*)tracker)->v18(selectedIndex);
+        ((Fn8015B404Obj*)tracker)->v33(&selectedValue);
+        ((Fn8015B404Obj*)tracker)->v31();
     }
-    itemId = *(s32*)(*(u8**)((u8*)arg0 + 8) +
-                     (*(s32*)((u8*)arg0 + 0xC) - 1) * 0x38 + 4);
-    if (itemId > 0 && fn_80179650() == 1 &&
-        *(s32*)((u8*)context + 0x1F0) == 0x50 &&
+    scoredCount = *(s32*)(*(u8**)((u8*)tracker + 8) +
+                          (*(s32*)((u8*)tracker + 0xC) - 1) * 0x38 + 4);
+    if (scoredCount > 0 && fn_80179650() == 1 &&
+        *(s32*)((u8*)player + 0x1F0) == 0x50 &&
         fn_801CF064() == 0) {
-        fn_8001EF5C(7, itemId);
+        fn_8001EF5C(7, scoredCount);
     }
 }
 
