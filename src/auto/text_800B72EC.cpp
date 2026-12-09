@@ -15079,23 +15079,23 @@ extern "C" const char sRegisterIntrHandlerName[];
 extern "C" const char sSdErrorFmt[];
 /* Issues SD command 0x40 via runSdCardCommand with the given callback/argument, validating
  * the SD heap, inputs, and argument pointer, and reports non-zero results. */
-extern "C" s32 sdRegisterIntrCallback(s32 *arg0, s32 arg1, s32 *arg2) {
+extern "C" s32 sdRegisterIntrCallback(s32 *fd, s32 callback, s32 *callbackArg) {
     s32 result;
-    s32 argValue;
+    s32 handlerArg;
     if (sdLibHeap < 0) {
         result = (s32)0xC1000000;
-    } else if (arg1 == 0) {
+    } else if (callback == 0) {
         result = (s32)0xC1000000;
     } else {
-        if (arg2 == 0)
+        if (callbackArg == 0)
             goto neg4;
-        argValue = *arg2;
+        handlerArg = *callbackArg;
         goto docall;
 neg4:
         result = -4;
         goto report;
 docall:
-        result = runSdCardCommand(*arg0, 0x40, 0, 0, argValue, 0, 0, 0, 0, sdIoctlScratch, arg1, (s32)arg2);
+        result = runSdCardCommand(*fd, 0x40, 0, 0, handlerArg, 0, 0, 0, 0, sdIoctlScratch, callback, (s32)callbackArg);
         goto report;
     }
 report:
