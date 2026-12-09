@@ -209,13 +209,14 @@ extern void runDescriptorUiFlow(void *, s32, s32, s32);
 #pragma use_lmw_stmw off
 #pragma optimization_level 3
 #pragma opt_propagation off
-/* Build a logo-layout menu descriptor from a layout filename (e.g. "LogoNint.lyt") and open it.
-   The descriptor has a text block, an item list that points to it and copies five shared globals,
-   and a menu argument block; fn_80216CA8 prepares it before runDescriptorUiFlow displays it. */
+/* Show a logo splash menu for a layout file ("LogoNint.lyt", "LogoMnst.lyt" or
+   "LogoDlby.lyt"): describes a menu holding a single centred text element
+   (2500 ms, shown once) followed by the shared gMenuFooter entry, and hands it
+   to runDescriptorUiFlow, which displays it until the player leaves. */
 void showLogoLayout(void *layoutName) {
-    s32 text[12];
-    s32 item[10];
-    s32 menu[6];
+    s32 text[12];    /* text element: [0] vtable, [7] start time, [8] duration in ms, [9] show once */
+    s32 item[10];    /* menu entries: one type-5 text element, then the 5 footer words */
+    s32 menu[6];     /* menu description: [0] layout name, [1] entry list, [2..4] unused */
     s32 textAddr = (s32)text;
     s32 layoutAddr = (s32)layoutName;
     text[5] = 0;
