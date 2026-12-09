@@ -23,7 +23,7 @@ extern void Abend_Log(void *, ...);
 #define Model_releaseInstance fn_802C6CF8 /* mrmodel: drop one model instance */
 #define Mem_freeArray        fn_80128670  /* free a block operatorNewArray allocated */
 
-/* One entry of the static-shadow list (fn_80297C3C appends, fn_80297AFC draws,
+/* One entry of the static-shadow list (addStaticShadow appends, fn_80297AFC draws,
  * fn_80297A84 releases): the mrmodel instance made from the caller's model, the
  * group mask and 4x3 matrix (3x3 rotation, then the world position at +0x2C)
  * it is drawn with, and the two floats of the per-frame cull. */
@@ -100,17 +100,17 @@ void fn_80297984(void) {
 }
 
 void fn_80297A08();
-void fn_80297C3C(void *, void *, int, float, float);
+void addStaticShadow(void *, void *, int, float, float);
 /* Public entry point for registering a static-shadow listener: tail-calls the
  * internal list-appender (fn_80297A08), passing the caller's object pointer through. */
 void fn_80297988(void) {
     fn_80297A08();
 }
 
-/* Thin wrapper that forwards a static-shadow registration to fn_80297C3C:
+/* Thin wrapper that forwards a static-shadow registration to addStaticShadow:
  * the model instance, its 3x3 matrix, group mask, fade and cull radius. */
 void fn_8029798C(void *modelSource, void *sourceMatrix, int groupMask, float fade, float cullRange) {
-    fn_80297C3C(modelSource, sourceMatrix, groupMask, fade, cullRange);
+    addStaticShadow(modelSource, sourceMatrix, groupMask, fade, cullRange);
 }
 
 /* Set the static-shadow module's shadow-volume handle (0x50000000 sentinel at init, 0 to clear). */
@@ -260,7 +260,7 @@ extern void *fn_802C6FC0(void *, int, int);
 /* Appends a static shadow record (model instance, group mask, transform, fade, and cull
  * range) to the global list by copying the transform from sourceMatrix; does nothing if
  * the list is full. */
-void fn_80297C3C(void *modelSource, void *sourceMatrix, int groupMask, float fade, float cullRange) {
+void addStaticShadow(void *modelSource, void *sourceMatrix, int groupMask, float fade, float cullRange) {
     unsigned int nextWord = 0;
     int count;
     unsigned int *record;
