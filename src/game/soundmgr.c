@@ -219,7 +219,7 @@ extern char lbl_8033BEE8[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Destructor for a sound-manager object: tear down active sounds/resources, log leaks, then optionally delete. */
-/* SoundManager destructor: reset the vtable, destroy tracked items and log every leftover sound id, free the sound-id array at +0xC, call the callback's f7, deregister the object task, clear the active flag, and free the manager itself when shouldFree > 0. */ extern "C" void* fn_80207B60(void* self, signed long shouldFree) {
+/* SoundManager destructor: reset the vtable, destroy tracked items and log every leftover sound id, free the sound-id array at +0xC, call the callback's f7, deregister the object task, clear the active flag, and free the manager itself when shouldFree > 0. */ extern "C" void* SoundMgr_destroy(void* self, signed long shouldFree) {
     struct Obj {
         virtual void f0();
         virtual void f1();
@@ -260,7 +260,7 @@ extern char lbl_8033BEE8[];
 #pragma cplusplus reset
 #pragma pop
 /* No-op member of soundmgr.cpp.  It sits between the SoundManager destructor
- * (fn_80207B60) and the small accessors of a sound object (SoundMgr_setSlotData seeds an
+ * (SoundMgr_destroy) and the small accessors of a sound object (SoundMgr_setSlotData seeds an
  * emitter slot, fn_80207C74 sets the +0x8C flag), next to two other empty stubs,
  * fn_80207C4C and fn_80207C7C: the shipped build compiled their bodies away, so
  * each is just a return.  Nothing in the recovered code calls this one. */
