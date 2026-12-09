@@ -853,6 +853,10 @@ extern char namedcamCameraName[], defNameString[];
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
+/* Special camera node handler for the value file: matches the node's name
+ * against "raceday", "house" and "namedcam", registering a camera entry with
+ * the matching default name. Returns 1 when recognized; the caller logs
+ * unknown nodes when it returns 0. */
 extern "C" int registerSpecialCameraNode(void *camera) {
     class NameGetter {
     public:
@@ -860,7 +864,6 @@ extern "C" int registerSpecialCameraNode(void *camera) {
     };
     char *name;
 
-    /* Match known camera names and register the camera entry. */
     name = ((NameGetter *)camera)->getName();
     if (stricmp(name, &racedayCameraName) == 0) {
         registerCameraEntry(camera, *(int *)&rddefaultNamePtr);
