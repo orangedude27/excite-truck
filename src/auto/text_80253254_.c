@@ -236,7 +236,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
 extern "C" int fn_802C6FC0(void *, int, int);
 extern "C" void *getValueFile(void *);
 extern "C" int fn_801F0010(int, int);
-extern "C" float fn_801F159C(int);
+extern "C" float GetWheelTireRadius(int);
 extern "C" void releaseValueFile(void *, float, float, float);
 extern "C" void fn_8027A714(void *, void *);
 extern "C" void fn_80253890(void *, void *);
@@ -342,8 +342,8 @@ copy_done:
       first_true:
         var_r0 = 1;
       first_done:
-        if (var_r0 != 0) var_f1 = fn_801F159C(*(int *)((unsigned char *)arg0 + 0x18));
-        else var_f1 = fn_801F159C(*(int *)((unsigned char *)arg0 + 0x1C));
+        if (var_r0 != 0) var_f1 = GetWheelTireRadius(*(int *)((unsigned char *)arg0 + 0x18));
+        else var_f1 = GetWheelTireRadius(*(int *)((unsigned char *)arg0 + 0x1C));
         var_r28 += 1;
         *(float *)((unsigned char *)var_r30 + 0x4F4) = var_f1;
         var_r30 = (unsigned char *)var_r30 + 0x24;
@@ -839,7 +839,7 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
     f32 __repair_pin_0 = 0.2032f;
   extern void *memset(void *, int, unsigned long);
   extern void PSVECCrossProduct(float *, float *, float *);
-  extern float fn_801F159C(s32);
+  extern float GetWheelTireRadius(s32);
   extern void PSVECNormalize(float *, float *);
   extern float lbl_80563A04;
   extern float lbl_80563A14;
@@ -910,7 +910,7 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
     lbl_80498E18[2] += v->v14 * lbl_80563A38;
     if (inf->flag0 != 0)
     {
-      float distance = fn_801F159C(inf->id18);
+      float distance = GetWheelTireRadius(inf->id18);
       float scale = -(lbl_80563A3C + inf->f440);
       float lateral;
       float zero = 0.0f;
@@ -1987,7 +1987,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     extern void *fn_802C86DC(void);
     extern void fn_802C942C(int);
     extern void fn_802C8638(void *);
-    extern float fn_801F159C(int);
+    extern float GetWheelTireRadius(int);
     extern void fn_802ABFF8(int, float);
     extern void fn_802ABE50(void);
     extern void fn_802AC070(void);
@@ -2017,7 +2017,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     obj = *(char **)((char *)arg0 + 8);
     if (*(unsigned char *)obj) {
         register float old = *(float *)(obj + 0x594);
-        float y = fn_801F159C(*(int *)(obj + 0x18));
+        float y = GetWheelTireRadius(*(int *)(obj + 0x18));
         adjusted.m[10] += (*(float *)(obj + 0x600) + (*(float *)(obj + 0x5c0) - old)) - y - lbl_80563A90;
     }
     adjusted.m[1] *= lbl_80563A10;
@@ -2032,7 +2032,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     fn_802C8638(&original);
     fn_802C942C(0x40ffffff);
     obj = *(char **)((char *)arg0 + 8);
-    if (*(unsigned char *)obj) height = *(float *)(obj + 0x600) - fn_801F159C(*(int *)(obj + 0x18));
+    if (*(unsigned char *)obj) height = *(float *)(obj + 0x600) - GetWheelTireRadius(*(int *)(obj + 0x18));
     else height = lbl_80563A04;
     vertices[0].y = height;
     vertices[0].x = lbl_80563A04;

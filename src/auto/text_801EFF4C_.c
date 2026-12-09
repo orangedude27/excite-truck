@@ -823,7 +823,7 @@ int fn_801F0F18(int arg0, int arg1) {
 
 extern float lbl_80562F30;
 extern float lbl_80562F34;
-float fn_801F159C(void **);
+float GetWheelTireRadius(void **);
 void fn_80015A20();
 void mat33Mul(void *, void *, void *);
 #pragma push
@@ -889,7 +889,7 @@ void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float sca
     *((int *) (((char *) arg0) + 4)) |= 0x10;
   }
   point.v = *((Vec *) arg1);
-  x = fn_801F159C((void **) arg0);
+  x = GetWheelTireRadius((void **) arg0);
   y = point.v.y;
   z = *((float *) (((char *) arg1) + 0x34));
   point.v.y = y + x;
@@ -1071,7 +1071,7 @@ void fn_801F1494(int arg0, void *arg1, short arg2) {
     }
 }
 #pragma pop
-float fn_801F159C(void **objHandle) {
+float GetWheelTireRadius(void **objHandle) {
     /* Returns the float at offset 0x18 of the object referenced by *objHandle (its Y position / elevation). */
     return *(float *)((char *)*objHandle + 0x18);
 }

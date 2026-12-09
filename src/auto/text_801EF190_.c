@@ -209,7 +209,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
 #pragma pop
 
 extern float lbl_80562EE4, lbl_80562F04, lbl_80562F08, lbl_80562F0C;
-extern float fn_801F159C(void **);
+extern float GetWheelTireRadius(void **);
 extern void fn_801EF53C(void *, Matrix801EF *, void *);
 extern int fn_802C7A34(int, Vec801EF *, int);
 extern void fn_802C70AC(void *, Matrix801EF *, int, int);
@@ -220,7 +220,7 @@ void fn_801EFC90(void **arg0, const void *arg1, void **arg2)
 {
   float z = (*((float *) (((char *) arg1) + 0xf0))) - 1.397f;
   Matrix801EF base = *((Matrix801EF *) arg1);
-  float y = fn_801F159C((void **) arg2[1]) - 0.3556f;
+  float y = GetWheelTireRadius((void **) arg2[1]) - 0.3556f;
   float x = (*((float *) (((char *) arg1) + 0xe8))) - 0.76835f;
   Matrix801EF left;
   Matrix801EF right;

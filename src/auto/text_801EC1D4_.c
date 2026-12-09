@@ -51,7 +51,7 @@ long fn_801E89C8(long);
 float fn_802C99E8(void *, float);
 void fn_801ED718(void *);
 void fn_801ECC70(void *);
-float fn_801F159C(long);
+float GetWheelTireRadius(long);
 long fn_80201018(long, void *, long);
 long fn_801ECB60();
 extern unsigned int lbl_8055EBC8;
@@ -1237,9 +1237,9 @@ long fn_801EE0C8(void *object) {
 }
 
 /* Passes the object pointer held in the +0x4D4 pointer array of `table` at
-   `index` to fn_801F159C (effectively reading that object's +0x18 float). */
+   `index` to GetWheelTireRadius (effectively reading that object's +0x18 float). */
 void fn_801EE0D0(long table, long index) {
-    fn_801F159C(*(long *)(table + index * 4 + 0x4D4));
+    GetWheelTireRadius(*(long *)(table + index * 4 + 0x4D4));
 }
 
 extern void *getValueFile(void *);
@@ -1489,7 +1489,7 @@ extern "C" void initVehicleWheels(void *car, void *vehicle) {
             wheelClass = (ParamNode *)wheelClass->getKey(CAR_WHEEL_CLASS_KEY);
         }
         *(long *)(wheelSlot + 0x4D4) = createWheelObject(wheelClass, *(long *)((char *)car + 0x40), i);
-        *(float *)(radiusOut + 0x10C) = fn_801F159C(*(long *)(wheelSlot + 0x4D4));
+        *(float *)(radiusOut + 0x10C) = GetWheelTireRadius(*(long *)(wheelSlot + 0x4D4));
         i++;
         wheelSlot += 4;
         radiusOut += 4;
