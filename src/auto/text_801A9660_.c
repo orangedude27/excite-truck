@@ -317,7 +317,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern void MRModel_ReleaseResource(void *);
     extern double __fabs(double);
     extern float lbl_80562488;
-    extern void *fn_801A2354(void *, void *, void *, void *, float, float, float, float, float);
+    extern void *initBoxShapeFromBounds(void *, void *, void *, void *, float, float, float, float, float);
     extern void *fn_801A3DAC(void *, void *, void *, void *);
     extern void *fn_8019FFD8(void *, void *, void *);
     extern void fn_801A0258(void *, void *, void *);
@@ -747,7 +747,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             object = fn_8019FFD8(object, p + 0x3C, self);
             fn_801A0258(object, p + 0x3C, p);
             fn_801A0258(object, p + 0x3C, p);
-            object = fn_801A2354(object, p + 0x3C, (void *)stack.v14c, self, x, y, z, f30, f28);
+            object = initBoxShapeFromBounds(object, p + 0x3C, (void *)stack.v14c, self, x, y, z, f30, f28);
             fn_801A0444(self, object);
         }
         break;
@@ -785,7 +785,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             fn_80179F94(self, object);
             object2 = operatorNew(0x74, names + 0x138);
             if (object2 != 0) {
-                object2 = fn_801A2354(object2, p + 0x3C,
+                object2 = initBoxShapeFromBounds(object2, p + 0x3C,
                                       (void *)stack.v14c, self,
                                       x, y, z, f30, f28);
             }
@@ -817,7 +817,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             stack.v14c[2] = 0.0f;
             x = *(float *)(c + 0x58);
             y = *(float *)(c + 0x5C);
-            object = fn_801A2354(object, p + 0x3C, (void *)stack.v14c, self,
+            object = initBoxShapeFromBounds(object, p + 0x3C, (void *)stack.v14c, self,
                                  50000.0f, 0.2f, x, stack.v14c[1], x);
         }
         cfgValue = 0x6E;

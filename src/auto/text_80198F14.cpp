@@ -4712,7 +4712,7 @@ extern "C" void fn_801A22A4(void* obj) {
 
 #pragma push
 #pragma scheduling 603
-extern "C" void *fn_801A2354(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4)
+extern "C" void *initBoxShapeFromBounds(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4)
 {
   extern char lbl_80333868[];
   f32 dy2, dx2, dz2, diffZ, diffY, diffX;

@@ -792,7 +792,7 @@ extern void fn_801E323C(void *);
 extern void *fn_801AE180(void);
 extern void *fn_8019FFD8(void *, void *, void *);
 extern void fn_801A0258(void *, V3 *, V3 *, float, float, float, float, float);
-extern void *fn_801A2354(void *, void *, V3 *, void *, float, float, float, float, float);
+extern void *initBoxShapeFromBounds(void *, void *, V3 *, void *, float, float, float, float, float);
 extern void fn_801A0444(void *, void *);
 extern void fn_80179F94(void *, void *);
 extern char lbl_803325A0[], lbl_8055A3E8[], lbl_8055A3F0[];
@@ -959,7 +959,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     center.x = 0.5f * (maxX + minX);
     obj2 = operatorNew(0x74, lbl_8055A3F0);
     if (obj2 != 0) {
-        obj2 = fn_801A2354(obj2, self->frame, &center, self, lbl_80561CF8 * mass, f30,
+        obj2 = initBoxShapeFromBounds(obj2, self->frame, &center, self, lbl_80561CF8 * mass, f30,
                            0.5f * (maxX - minX), 0.5f * (maxY - minY),
                            0.5f * (maxZ - minZ));
     }
