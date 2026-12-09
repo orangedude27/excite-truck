@@ -93,7 +93,7 @@ typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
 extern FloatPair8016A6B0 fn_8016A6B0(const char *, s32);
 extern s32 fn_8001B308(void *, s32, s32);
 extern void activateModelEntry(char *);
-extern void fn_802BAF98(void *, s8);
+extern void setPooledObjectFlag(void *, s8);
 void *fn_80128668(void *);
 void fn_802C6CF8(int);
 extern s32 freeArrayWithCallback(void *);
@@ -1250,7 +1250,7 @@ void initInlineItemList(void *list) {
                 u8 *gemList = (u8 *)**(void ***)ringSet;
                 void *gemRecord = *(void **)(gemList + gemByteOffset + 4);
                 if (gemRecord != 0) {
-                    fn_802BAF98(gemRecord, 1);       /* release the gem object */
+                    setPooledObjectFlag(gemRecord, 1);       /* release the gem object */
                 }
                 gemByteOffset += 0x44;             /* 0x44 bytes per gem */
                 gemIndex += 1;
@@ -1678,7 +1678,7 @@ void refreshRingSetMapMarker(void *controller)
 extern f32 sCurrentGameTime;
 extern f32 lbl_80561998;
 extern void fn_8001B450(s32);
-extern void fn_802BAF98(void *, s8);
+extern void setPooledObjectFlag(void *, s8);
 void fn_8016DFB8(void *object) {
     /* Formats a mode-specific label for this object's value (+0x2C) based on its
        display mode (+0x44): modes 0/1/2 use format strings at gRingChallengeStrings+0x264/
@@ -1722,7 +1722,7 @@ void fn_8016E06C(void *arg0) {
         while (i < *(s32 *)(*(u8 **)item + 4)) {
             s32 value = *(s32 *)(*(u8 **)*(u8 **)item + offset + 4);
             if (value != 0) {
-                fn_802BAF98((void *)value, 1);
+                setPooledObjectFlag((void *)value, 1);
             }
             offset += 0x44;
             i += 1;
@@ -1802,7 +1802,7 @@ void resetChallengeSetEntry(void *set, s32 setIndex) {
             u8 *children = (u8 *)*(void **)*(void **)entry;
             void *handle = *(void **)(children + offset + 4);
             if (handle != 0) {
-                fn_802BAF98(handle, 0);
+                setPooledObjectFlag(handle, 0);
             }
             offset += 0x44;
             i += 1;

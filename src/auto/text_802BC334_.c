@@ -1395,13 +1395,13 @@ void fn_802BDFBC(void *cell, int distanceBand, float fadeWeight) {
 
 extern float lbl_80564D14;
 extern float lbl_80564D18;
-void fn_802BAF98(void *, int);
+void setPooledObjectFlag(void *, int);
 /* If the owner back-pointer stored 8 bytes before `node` is non-null, set the
- * owner's +0xC byte field to `value` via fn_802BAF98. */
+ * owner's +0xC byte field to `value` via setPooledObjectFlag. */
 void fn_802BDFF4(void *node, int value) {
     node = *(void **)((char *)node - 8);
     if (node != 0) {
-        fn_802BAF98(node, value);
+        setPooledObjectFlag(node, value);
     }
 }
 

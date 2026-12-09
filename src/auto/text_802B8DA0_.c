@@ -60,7 +60,7 @@ typedef struct RoadObject {
     volatile int unused00;          /* 0x00: cleared by the ctor */
     volatile int unused04;          /* 0x04: cleared by the ctor */
     volatile int state;             /* 0x08: 3 in a fresh record, 2 once filled */
-    volatile unsigned char enabled; /* 0x0C: 1 in a fresh record; fn_802BAF98 sets it */
+    volatile unsigned char enabled; /* 0x0C: 1 in a fresh record; setPooledObjectFlag sets it */
     struct RoadObject *next;        /* 0x10: next record sharing the texture entry */
     s16 item;                       /* 0x14: piece index within the road object */
     s16 radius;                     /* 0x18: piece radius */
@@ -1710,7 +1710,7 @@ void initObjectGridPool(void) {
 typedef signed char s8;
 /* Store value into the single-byte state/enable flag at offset +0xC of a
  * pooled object (road pieces, gems and list-node owners all use this byte). */
-void fn_802BAF98(void* object, s8 value) {
+void setPooledObjectFlag(void* object, s8 value) {
     ((s8*)object)[0xC] = value;
 }
 
