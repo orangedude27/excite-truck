@@ -1880,7 +1880,7 @@ extern "C" void fn_80128668(void*);
 /* ------------------------------------------------------------------ */
 extern u8 lbl_80338038[];  /* nw4r2ef::Effect vtable (size 0x70) */
 extern u8 lbl_803381C0[];  /* nw4r2ef::Effect vtable (variant) */
-extern u8 __pendingEffectVTable[];  /* nw4r2ef::Effect vtable (variant) */
+extern u8 sEffectVTable[];  /* nw4r2ef::Effect vtable (variant) */
 extern u8 lbl_80347CF8[];  /* nw4r2ef::Effect vtable (variant) */
 extern u8 lbl_803490D4[];  /* nw4r2ef::Effect vtable (variant) */
 
