@@ -302,7 +302,7 @@ extern char lbl_8034D908[];
 extern int lbl_8034D8E8;
 extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
 #pragma scheduling invalid_target
-/* Reset WPAD controllers and sampling callbacks, wait for shutdown, then free any pending controller handles. */ void fn_802E7D0C(void) {
+/* Reset WPAD controllers and sampling callbacks, wait for shutdown, then free any pending controller handles. */ void RjoyShutdown(void) {
     int *samplingCallbacks;
     int controllerIndex;
     int shutdownIndex;

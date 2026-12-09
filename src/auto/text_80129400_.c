@@ -20,7 +20,7 @@ void addBgCallback(void *, void *);
 void fn_80129458(void);
 void rjoyInitFieldOffsets(void *);
 void removeBgCallback(void *);
-void fn_802E7D0C(void);
+void RjoyShutdown(void);
 
 extern u8 lbl_80422380[0x20];
 extern void *gActiveController;
@@ -222,10 +222,10 @@ u8 fn_80129800(void *recordId, int fieldIndex) {
     return 0;
 }
 
-/* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (fn_80129400), then reset/close the WPAD controllers (fn_802E7D0C). */
+/* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (fn_80129400), then reset/close the WPAD controllers (RjoyShutdown). */
 void fn_80129864(void) {
     removeBgCallback(fn_80129400);
-    fn_802E7D0C();
+    RjoyShutdown();
 }
 
 /* Count how many of the 4 controller ports report connected/ready. */
