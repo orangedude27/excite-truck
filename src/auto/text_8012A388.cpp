@@ -97,7 +97,7 @@ extern "C" void **lbl_8055E010;
 extern "C" u8 lbl_8032AC88[];
 extern "C" u8 sAsyncSetQName[];
 extern "C" u8 lbl_8032ACD0[];
-extern "C" u8 lbl_8032ACB0[];
+extern "C" u8 sEffectVTable[];
 namespace nw4r { namespace ef { class Effect; } }
 extern "C" nw4r::ef::Effect *gResTocManager;
 extern "C" void addBgObject(s32, s32);
@@ -2336,7 +2336,7 @@ struct ResTocNodePool {  // the manager's fixed pool of mount nodes, at +0x8
 };
 
 struct ResTocManager {
-    void *vtable;              // 0x00: lbl_8032ACB0
+    void *vtable;              // 0x00: sEffectVTable
     u8 unk_0x4[0x4];
     ResTocNodePool pool;       // 0x08: where mount nodes come from
     u8 nodes[0xA00];           // 0x18: the 0x20 pool nodes, 0x50 bytes each
@@ -2467,7 +2467,7 @@ extern "C" void initResTocManager(void) {
     if (gTocLibObject != 0) {
         queue = operatorNew(0xA24, sAsyncSetQName);
         if (queue != 0) {
-            *(void **)queue = lbl_8032ACB0;
+            *(void **)queue = sEffectVTable;
             *(s32 *)((char *)queue + 0xC) = 0x20;
             *(void ***)((char *)queue + 8) = (void **)((char *)queue + 0x18);
             *(void **)((char *)queue + 0x14) = 0;
@@ -2513,9 +2513,9 @@ extern "C" void freeNewArrayBlock(s32);
 extern "C" void fn_8012C90C(void *);
 extern "C" void fn_8012C958(void *);
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" u8 lbl_8032ACB0[];
+extern "C" u8 sEffectVTable[];
 namespace nw4r { namespace ef {
-// Effect: the game's effect object.  Its vtable is lbl_8032ACB0 (+0x8 the
+// Effect: the game's effect object.  Its vtable is sEffectVTable (+0x8 the
 // deleting destructor __dt__Q34nw4r2ef6EffectFv, +0xC fn_8012F06C,
 // +0x18 fn_8012DCC0); the one instance, gResTocManager, is the 0xA24-byte
 // "AsyncSetQ" queue initResTocManager allocates and fn_8012DD00 deletes.
@@ -2554,7 +2554,7 @@ extern "C" void *__dt__Q34nw4r2ef6EffectFv(nw4r::ef::Effect *effect, s32 deleteF
      * Restores the vtable pointer, drops the object's record from the effect
      * registry and frees it when the hidden delete flag is set. */
     if (effect) {
-        *(void **)effect = lbl_8032ACB0; // nw4r::ef::Effect's vtable
+        *(void **)effect = sEffectVTable; // nw4r::ef::Effect's vtable
         removeBgObject(effect);
         if (deleteFlag > 0) fn_80128668(effect); // operator delete
     }
