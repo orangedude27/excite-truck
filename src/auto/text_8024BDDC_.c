@@ -36,7 +36,7 @@ extern float lbl_80563914;
 extern float lbl_80563918;
 extern float lbl_8056391C;
 extern void fn_8024BB98(void*);
-extern void fn_8024BBF4(void*);
+extern void refreshSelectedContest(void*);
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x34
    inside the derived object, so adjust back to the object start and tail-call
    the real method. */
@@ -54,9 +54,9 @@ void fn_8024BDE4(void* subobject) {
 
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x18
    inside the derived object, so adjust back to the object start and tail-call
-   the real method fn_8024BBF4. */
+   the real method refreshSelectedContest. */
 void fn_8024BDEC(void* subobject) {
-    fn_8024BBF4((char*)subobject - 0x18);
+    refreshSelectedContest((char*)subobject - 0x18);
 }
 
 extern void fn_8024BCC0(void*);

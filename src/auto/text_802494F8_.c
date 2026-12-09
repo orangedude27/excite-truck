@@ -1774,7 +1774,7 @@ extern char sFriendlyNameKey[];
 /* Fill this object's contest id (+0x34) and copy the selected contest's
  * "friendly_name" into its +0x38 string buffer (bounded to 100 bytes).
  * Leaves the id at -1 and an empty string when no selector is present. */
-extern "C" void fn_8024BBF4(void *self) {
+extern "C" void refreshSelectedContest(void *self) {
     class Base {
     public:
         char pad[0xC];
