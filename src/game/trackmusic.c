@@ -578,7 +578,7 @@ extern long gTrackMusicPage;
 extern long gTrackMusicPageCount;
 extern void resolveTrackMusicSelection(void);
 /* Adjust the track-music selection by delta (-2 = OFF, -1 = RANDOM, >= 0 = a row on the current page), clamping it to the last valid row, and re-resolve the current track when the selection changed. */
-void moveTrackMusicSelection(long delta) {
+/* Adjust the track-music selection by delta (-2 = OFF, -1 = RANDOM, >= 0 = a row on the current page), clamping to the last valid row, and re-resolve the current track when the selection changed. */ void moveTrackMusicSelection(long delta) {
     long oldSelection = gTrackMusicSelection;
     long songCount = gTrackMusicSongCount;
     long maxRow;
