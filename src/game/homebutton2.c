@@ -59,7 +59,7 @@ s32 fn_802EC4E8(s32 arg0) {
     return temp_r31;
 }
 #pragma dont_inline reset
-extern s32 lbl_80558898[];
+extern s32 gWpadInfo[];
 extern s32 gHomeBtn2UiBuffer, gHomeBtn2UiRes;
 extern u8 gHomeBtn2Ready;
 extern u8 lbl_8055D2F0;
@@ -118,7 +118,7 @@ void initHomeButtonChannel2(void) {
     HomeMenu_requestPending = zero;
     OSInitFastCast();
 
-    wpadConfig = lbl_80558898;
+    wpadConfig = gWpadInfo;
     wpadConfig[3] = zero;
     ((f32 *)wpadConfig)[1] = lbl_805651E0;
     ((f32 *)wpadConfig)[2] = lbl_805651E0;
@@ -167,7 +167,7 @@ extern char gHomeBtn2Callbacks[];
 extern s32 gHomeBtn2UiBuffer;
 extern s32 gHomeBtn2UiRes;
 extern u8 gHomeBtn2Ready;
-extern s32 lbl_80558898[];
+extern s32 gWpadInfo[];
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
 extern void fn_801282F4(void);
@@ -250,7 +250,7 @@ extern void fn_802E5438(void);
 extern void RjoyUpdateMotorEnabled(void);
 extern s32 RjoyGetKpadStatus(s32);
 extern void ConfigCacheWpadSettings(void);
-extern s32 lbl_80558898[];
+extern s32 gWpadInfo[];
 /* Process a pending Home-button menu request. Before the menu can open, silence
  * every Wiimote's rumble and back up the UI buffer; then snapshot the four
  * controllers' KPAD status, report the result, and hand the console back to the
@@ -285,12 +285,12 @@ void HomeMenu_processRequest(void) {
     }
     KERNEL_GetTimeMs();
     if ((u8)HomeMenu_active == 0) return;
-    wpadInfoOut = lbl_80558898;
+    wpadInfoOut = gWpadInfo;
     for (i = 0; i < 4; i++) {
         *wpadInfoOut = RjoyGetKpadStatus(i);
         wpadInfoOut += 4;
     }
-    if (fn_800C65CC(lbl_80558898) >= 0) {
+    if (fn_800C65CC(gWpadInfo) >= 0) {
         ConfigCacheWpadSettings();
         RjoyUpdateMotorEnabled();
         fn_802E5438();
