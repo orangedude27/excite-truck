@@ -2182,7 +2182,7 @@ typedef struct StreamPlayer {
     void *field_04;     /* 0x04 */
     void *field_08;     /* 0x08 */
     void *setVolume;    /* 0x0C fn_80119AB0 */
-    void *setPan;       /* 0x10 fn_80119B38 */
+    void *setPan;       /* 0x10 setStreamPan */
     void *setPause;     /* 0x14 fn_80119CB0 */
     void *setPlay;      /* 0x18 fn_80119C0C */
     void *release;      /* 0x1C fn_80119D40 */
@@ -2366,7 +2366,7 @@ extern f32 lbl_805611B0;
 extern f32 lbl_805611B4;
 extern f64 lbl_805611B8;
 extern f32 lbl_805611C0;
-void fn_80119B38(void *obj, s32 input) {
+void setStreamPan(void *obj, s32 input) {
     /* Clamp input to [0, 0x10000], compute complementary 0.3-power weights, store results, and apply. */
     s32 value = input;
     f32 temp_f31;
@@ -2589,7 +2589,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(void **)(ctx + 0x04) = fn_80119994;
     *(void **)(ctx + 0x08) = fn_8011999C;
     *(void **)(ctx + 0x0C) = fn_80119AB0;
-    *(void **)(ctx + 0x10) = fn_80119B38;
+    *(void **)(ctx + 0x10) = setStreamPan;
     *(void **)(ctx + 0x14) = fn_80119CB0;
     *(void **)(ctx + 0x18) = fn_80119C0C;
     *(void **)(ctx + 0x1C) = fn_80119D40;
