@@ -3424,8 +3424,8 @@ extern "C" s32 deleteCppObject();
 extern "C" void fn_800D4F98(void*);
 extern "C" s32 fn_800DB398(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree
-     * when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668();
+            * when deleting, then return it. */
+      if (object != 0 && deleteFlag > 0) deleteCppObject();
     return object;
 }
 
