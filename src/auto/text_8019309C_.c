@@ -462,7 +462,7 @@ public:
 #pragma cplusplus reset
 extern void fn_801352B8(void *);
 extern float lbl_80562144, lbl_80562180;
-extern const char lbl_80333348[];
+extern const char sAIDriverVTable[];
 #pragma cplusplus on
 extern "C" void *constructAIDriver(void *driver) {
     /* Construct an AI driver: install its vtable, set default state fields,
@@ -473,7 +473,7 @@ extern "C" void *constructAIDriver(void *driver) {
     float initial = 0.0f;
     char *obj = (char *)driver + 0x168;
     *(int *)((char *)driver + 0x68) = zero;
-    *(const char **)driver = lbl_80333348;
+    *(const char **)driver = sAIDriverVTable;
     *(int *)((char *)driver + 0x70) = 10000;
     *(float *)((char *)driver + 0x6C) = initial;
     *(int *)((char *)driver + 0x78) = zero;
