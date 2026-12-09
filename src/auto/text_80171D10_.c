@@ -20,8 +20,6 @@ typedef struct { float m[12]; float v[3]; } Fn8017431CCam;
 typedef union { unsigned long long ull; float f[2]; } Fn8017431CPair;
 typedef struct { float a[9]; } Mat3f;
 typedef struct { float a[3]; } Vec3f;
-typedef Mat3f Fn8017431CM9;
-typedef Vec3f Fn8017431CV3;
 typedef struct { Mat3f m; Vec3f pos; Vec3f v; } Fn8017431CFrame;
 typedef struct { int zero; short mark; } Fn8017431CMark;
 typedef struct { float a, b; } Fn8017431CV2;
