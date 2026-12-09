@@ -1771,9 +1771,11 @@ extern "C" void fn_8024BB98(void *arg0) {
 
 extern char sFriendlyNameKey[];
 #pragma cplusplus on
-/* Fill this object's contest id (+0x34) and copy the selected contest's
- * "friendly_name" into its +0x38 string buffer (bounded to 100 bytes).
- * Leaves the id at -1 and an empty string when no selector is present. */
+/* Cache the currently selected contest: ask the selector at +0x30 for its
+ * (event, contest) selection, keep the record's id at +0x34 and copy the
+ * record's "friendly_name" parameter into the 100-byte name buffer at +0x38,
+ * truncating it to fit. With no selector the id becomes -1 and the name is
+ * cleared. */
 extern "C" void refreshSelectedContest(void *self) {
     class Base {
     public:
@@ -1815,7 +1817,7 @@ extern "C" void refreshSelectedContest(void *self) {
         void *contest = (void *)getEventContestEntry(eventId, contestIndex);
         *(s32 *)((char *)self + 0x34) = *(s32 *)contest;
         Params *params = *(Params **)((char *)contest + 0x20);
-        src = (unsigned char *)params->get(sFriendlyNameKey); /* "friendly_name" */
+        src = (unsigned char *)params->get(sFriendlyNameKey);
         remaining = 0x64;
         dst = (unsigned char *)self + 0x38;
         goto copy;
