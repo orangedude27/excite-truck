@@ -1016,7 +1016,7 @@ void gxShutdown(void) {
     extern char sGxDynamicDataUsedMsg[];
     removeBgCallback(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
     unregisterAIDmaCallback();                     /* AIRegisterDMACallback(0) */
-    viSetPreRetraceCallback(0);                    /* VISetPreRetraceCallback(0) */
+    viSetPreRetraceCallback(0);                    /* drop the pre-retrace callback */
     Abend_Log(sGxDynamicDataUsedMsg, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
     freeCachedBlurTexture();                     /* free the cached texture object */
     ZQueryPool_AssertAllReleased();                     /* report visibility tests still in use */
