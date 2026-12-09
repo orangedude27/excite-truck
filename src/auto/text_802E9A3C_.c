@@ -90,31 +90,31 @@ extern long fn_800B7C08(long, long *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Open an MP3 stream handle by id/path, populate info, or log and clean up on failure. */
-extern "C" long *openMp3StreamFile(long arg0) {
+extern "C" long *openMp3StreamFile(long path) {
     extern long Abend_Log(char *, long);
     class Obj {
     public:
         virtual void f(int);
     };
     long info[8];
-    register long *obj;
+    register Mp3Stream *obj;
 
-    obj = lbl_80507600;
-    lbl_80560060 = 1;
+    obj = (Mp3Stream *)lbl_80507600;
+    mp3StreamOpen = 1;
     if (obj != 0) {
-        obj[0] = (long)&lbl_8034E9B0;
-        obj[1] = fn_800B7C34(arg0, &lbl_8055D258);
-        obj[2] = 0;
-        if (obj[1] != 0) {
-            if (fn_800B7C08(obj[1], info) == 0) obj[2] = info[0];
+        obj->vtable = (long *)&mp3StreamFile_vtable;
+        obj->file = VFFileOpen(path, &lbl_8055D258);
+        obj->size = 0;
+        if (obj->file != 0) {
+            if (VFFileInfo(obj->file, info) == 0) obj->size = info[0];
             else {
-                ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E260, arg0);
-                fn_800B7BDC(obj[1]);
-                obj[1] = 0;
+                ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E260, path);
+                VFCloseFile(obj->file);
+                obj->file = 0;
             }
         }
     }
-    if (obj[1] != 0) return obj;
+    if (obj->file != 0) return (long *)obj;
     if (obj != 0) ((Obj *)obj)->f(1);
     return 0;
 }
