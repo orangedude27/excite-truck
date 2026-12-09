@@ -78,7 +78,7 @@ void fn_8028CF64(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_8028CFB0(void) {
+void drawSkidMarks(void) {
     /* Update active entries in the table, processing those with pending work and restoring the previous timer state. */
     int *entry;
     int i;
