@@ -5,7 +5,7 @@ extern int lbl_80333918[64];
 extern "C" s32 fn_8019D618(void*, void*, s32, void*);
 extern "C" char lbl_80333640[];
 extern "C" void* operatorNew(s32, const char*);
-extern "C" void fn_801A0378(void*, void*);
+extern "C" void addCollisionGroupChild(void*, void*);
 extern "C" void getObjectWorldPosition(void*, void*);
 extern "C" s32 fn_8019C854(void*, void*);
 #include <revolution/MTX/vec.h>
@@ -3501,11 +3501,11 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
         object->field28 = x; object->field2C = y; object->field30 = z;
         if (type != 0) fn_8019EECC((void *)type, (Vec *)((u8 *)object + 0x28));
     }
-    fn_801A0378(arg0, object);
+    addCollisionGroupChild(arg0, object);
 }
 
 /* Store an effect in the manager, dispatch its setup callback, and expand the bounding radius. */
-extern "C" void fn_801A0378(void* arg0, void* arg1) {
+extern "C" void addCollisionGroupChild(void* arg0, void* arg1) {
     extern f32 PSVECMag(const Vec*);
     extern f32 lbl_805622E8;
     struct EffectArg {
