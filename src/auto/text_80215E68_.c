@@ -445,7 +445,7 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 #pragma use_lmw_stmw off
 /* Allocate and initialize a 0xDE8-byte widget/window object, register it in
  * the 16-entry window table (lbl_804908C8), or report if the table is full. */
-void *fn_80216770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void *createWidgetWindow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     const char *name = (const char *)lbl_8033D7A4;
     void *result = operatorNew(0xDE8, name);
     s32 i;

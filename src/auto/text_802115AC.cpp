@@ -75,7 +75,7 @@ extern "C" void DrawList_endMeshPass(void);
 extern "C" s32 gxGetImageArt(char *);
 extern "C" s32 gxGetImageWidth(void *);
 extern "C" s32 gxGetImageHeight(void *);
-extern "C" void *fn_80216770(const char *, s32, s32, s32, s32, s32);
+extern "C" void *createWidgetWindow(const char *, s32, s32, s32, s32, s32);
 extern "C" void *UiGroup_Init(void *, const char *, s32, s32, s32, s32, s32);
 extern "C" int strcmp(const char *, const char *);
 extern "C" void fn_80236914(void);
@@ -94,7 +94,7 @@ extern "C" void DrawList_endMeshPass(void);
 extern "C" s32 gxGetImageArt(char *);
 extern "C" s32 gxGetImageWidth(void *);
 extern "C" s32 gxGetImageHeight(void *);
-extern "C" void *fn_80216770(const char *, s32, s32, s32, s32, s32);
+extern "C" void *createWidgetWindow(const char *, s32, s32, s32, s32, s32);
 extern "C" void *UiGroup_Init(void *, const char *, s32, s32, s32, s32, s32);
 extern "C" int strcmp(const char *, const char *);
 extern "C" void fn_80236914(void);
@@ -1560,10 +1560,10 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         if (rec != NULL) {
             out = UiGroup_Init(rec, lbl_8055B7F8, arg2, arg3, v28, v27, arg4);
         } else {
-            out = fn_80216770((const char *)((u8 *)(*(void **)((u8 *)arg1 + 0xC)) + 4), arg2, arg3, v28, v27, arg4);
+            out = createWidgetWindow((const char *)((u8 *)(*(void **)((u8 *)arg1 + 0xC)) + 4), arg2, arg3, v28, v27, arg4);
         }
     } else {
-        out = fn_80216770((const char *)((u8 *)(*(void **)((u8 *)arg1 + 0xC)) + 4), arg2, arg3, v28, v27, arg4);
+        out = createWidgetWindow((const char *)((u8 *)(*(void **)((u8 *)arg1 + 0xC)) + 4), arg2, arg3, v28, v27, arg4);
     }
     *arg0 = out;
     {
