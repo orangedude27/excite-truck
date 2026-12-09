@@ -53,7 +53,7 @@ extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
 extern int lbl_8055CC60, lbl_8055CC64;
-extern float lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
@@ -79,7 +79,7 @@ void fn_80128668(void *);
 extern void *lbl_8055F924;
 extern int lbl_8055F928;
 void fn_8028E080(void);
-__declspec(section ".sdata") extern float lbl_805649F0;
+__declspec(section ".sdata") extern float sFloatZero;
 s32 fn_802A9F30(void *arg0)
 {
   extern double lbl_805649E8;
@@ -128,7 +128,7 @@ s32 fn_802A9FB0(void *args) {
 #pragma opt_propagation reset
 /* Clears the per-entry state block (0x00..0xD8) to the default float zero value. */
 void clearEffectEntryState(void *entry) {
-    float zero = lbl_805649F0;
+    float zero = sFloatZero;
     int offset;
     for (offset = 0; offset <= 0xC0; offset += 4) *(float *)((char *)entry + offset) = zero;
     *(unsigned char *)((char *)entry + 0xC4) = 0;
@@ -144,11 +144,11 @@ void clearEffectEntryState(void *entry) {
  * the active byte at 0xDC, zero the amount at 0xE0, seed the phase at 0xE4 with
  * 0.5, and set the color word at 0xE8 to -1. */
 void fn_802AA0C8(void *entry) {
-    extern float lbl_805649F0;
+    extern float sFloatZero;
     extern float lbl_805649F4;
     float initialPhase;
     float initialAmount;
-    initialAmount = lbl_805649F0;
+    initialAmount = sFloatZero;
     initialPhase = lbl_805649F4;
     *(unsigned char *)((char *)entry + 0xDC) = 0;
     *(float *)((char *)entry + 0xE0) = initialAmount;
@@ -157,10 +157,10 @@ void fn_802AA0C8(void *entry) {
 }
 #pragma scheduling on
 void fn_802AA0EC(void *entry) {
-    extern float lbl_805649F0;
-    float value = lbl_805649F0;
+    extern float sFloatZero;
+    float value = sFloatZero;
     /* Reset the stun-part entry: clear the flag at +0xEC and zero its
-     * accumulated value at +0xF0 (lbl_805649F0 is 0.0f). */
+     * accumulated value at +0xF0 (sFloatZero is 0.0f). */
     *(unsigned char *)((char *)entry + 0xEC) = 0;
     *(float *)((char *)entry + 0xF0) = value;
 }
@@ -265,7 +265,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         var_f3 = (*(float *)((char *)arg0 + 0xD4) - lbl_80564A18) / lbl_80564A1C;
         var_f3 = (1.0f < var_f3) ? 1.0f : var_f3;
         var_f3 = (var_f3 > 0.0f) ? var_f3 : 0.0f;
-        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0 + var_f3 * (var_f4 - lbl_805649F0);
+        *(float *)((char *)arg0 + 0xCC) = sFloatZero + var_f3 * (var_f4 - sFloatZero);
     } else {
         float var_f3_2;
         float var_f1;
@@ -428,11 +428,11 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         arg0->amount = (v += stp) < 1.0f ? v : 1.0f;
     } else {
         v = arg0->amount - lbl_80564A08 * delta;
-        arg0->amount = v > lbl_805649F0 ? v : lbl_805649F0;
+        arg0->amount = v > sFloatZero ? v : sFloatZero;
     }
 
     if ((float)fabs(delta) <= *(float *)s_floatEpsilon) return;
-    if (!(randFloatBetween(lbl_805649F0, lbl_805649FC) < arg0->amount)) return;
+    if (!(randFloatBetween(sFloatZero, lbl_805649FC) < arg0->amount)) return;
 
     angle = randFloatBetween(lbl_80564A48, lbl_80564A4C);
     forward = *(Vec *)arg1;
@@ -449,7 +449,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     pos.y += side.y * scale;
     pos.z += side.z * scale;
 
-    scale = randFloatBetween(lbl_805649F0, lbl_80564A04 * height);
+    scale = randFloatBetween(sFloatZero, lbl_80564A04 * height);
     pos.x += *(float *)((char *)arg1 + 0xC) * scale;
     pos.y += *(float *)((char *)arg1 + 0x10) * scale;
     pos.z += *(float *)((char *)arg1 + 0x14) * scale;
@@ -467,7 +467,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
 #pragma processor 750
 void fn_802AAC80(void *arg0, void *arg1, float farg0) {
     /* Update object m_value (+0xF0): after getPlayerConfigLong(0), ramp toward 1.0 (lbl_805649FC)
-       when m_flag (+0xEC) is set (and clear it), toward 0.0 (lbl_805649F0) when
+       when m_flag (+0xEC) is set (and clear it), toward 0.0 (sFloatZero) when
        state m_condition (+0x118) is clear, else set to 0.0; force 0.0 if state m_flags & 8. */
     struct Object {
         unsigned char pad0[0xEC];
@@ -482,7 +482,7 @@ void fn_802AAC80(void *arg0, void *arg1, float farg0) {
         unsigned char m_condition;
     };
     extern void getPlayerConfigLong(int);
-    extern float lbl_805649F0, lbl_805649FC, lbl_80564A04;
+    extern float sFloatZero, lbl_805649FC, lbl_80564A04;
     struct Object *object = (struct Object *)arg0;
     struct State *state = (struct State *)arg1;
     volatile unsigned char *triggerFlag = &object->m_flag;
@@ -498,18 +498,18 @@ void fn_802AAC80(void *arg0, void *arg1, float farg0) {
         current += delta;
         object->m_value = current < limit ? current : limit;
     } else if (state->m_condition) {
-        object->m_value = lbl_805649F0;
+        object->m_value = sFloatZero;
     } else {
         float limit, current, delta, step;
         step = *(volatile float *)&lbl_80564A04;
         current = *currentValue;
         delta = step * farg0;
-        limit = *(volatile float *)&lbl_805649F0;
+        limit = *(volatile float *)&sFloatZero;
         current -= delta;
         object->m_value = current > limit ? current : limit;
     }
     if (state->m_flags & 8)
-        object->m_value = lbl_805649F0;
+        object->m_value = sFloatZero;
 }
 #pragma push
 #pragma fp_relaxed on
@@ -522,7 +522,7 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
     extern void fn_802C8D74(void);
     extern int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
     extern const double lbl_80564A40;
-    extern float lbl_8055CC6C, lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A24, lbl_80564A30, lbl_80564A54;
+    extern float lbl_8055CC6C, sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A24, lbl_80564A30, lbl_80564A54;
     union { double value; unsigned int words[2]; } conv;
     float *arg;
     volatile float sp10, spC, sp8;
@@ -538,7 +538,7 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
         temp_f26 = lbl_80564A40;
         temp_f27 = lbl_80564A30;
         temp_f28 = lbl_80564A54;
-        temp_f29 = lbl_805649F0;
+        temp_f29 = sFloatZero;
         temp_f30 = lbl_805649F4;
         arg = (float *)arg1;
         for (i = 0; i < 0x10; i++, arg += 3) {
@@ -555,7 +555,7 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
             else temp_f0 = temp_f30 + temp_f0;
             alpha = temp_f0;
             color = ((unsigned char)lbl_8055CC74 << 24) | ((unsigned char)lbl_8055CC70 << 16) | ((unsigned char)lbl_8055CC78 << 8) | ((unsigned char)alpha);
-            temp_f4 = (i % 2) ? lbl_805649F0 : lbl_805649FC;
+            temp_f4 = (i % 2) ? sFloatZero : lbl_805649FC;
             fn_802C8E00(color, 1, sp8, spC, sp10, temp_f4, temp_f31 - temp_f2);
         }
         fn_802C8E48();
@@ -568,7 +568,7 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
 void fn_802AAF00(int drawList, int entry, int object) {}
 
 extern int lbl_8055CC64;
-extern float lbl_805649F0, lbl_805649F4, lbl_805649F8, lbl_805649FC;
+extern float sFloatZero, lbl_805649F4, lbl_805649F8, lbl_805649FC;
 extern float lbl_80564A20, lbl_80564A34, lbl_80564A4C, lbl_80564A54;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
@@ -585,7 +585,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
   extern void DrawList_endMeshPass(void);
   extern void DrawList_RestoreNormalMode(void);
   extern int lbl_8055CC64;
-  extern float lbl_805649F0;
+  extern float sFloatZero;
   extern float lbl_805649F4;
   extern float lbl_805649F8;
   extern float lbl_805649FC;
@@ -676,7 +676,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
     sp80 = (double) (*((float *) (&frame.words[6])));
     temp_f29 = lbl_80564A54;
     sp88 = (double) (*((float *) (&frame.words[7])));
-    temp_f30 = lbl_805649F0;
+    temp_f30 = sFloatZero;
     sp90 = (double) (*((float *) (&frame.words[8])));
     temp_f31 = lbl_805649FC;
     sp98 = (double) lbl_80564A34;
@@ -696,7 +696,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
       temp_f14 = (float) (frame.conv.value - temp_f15);
       if (var_r28 == 0)
       {
-        var_f1 = lbl_805649F0;
+        var_f1 = sFloatZero;
       }
       else
       {
@@ -748,7 +748,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         }
         else
         {
-          var_f4 = lbl_805649F0;
+          var_f4 = sFloatZero;
         }
         fn_802C8E00(color, 1, var_r29[0], var_r29[1], var_r29[2], var_f4, temp_f31 - temp_f14);
         var_r26 += 1;
@@ -803,21 +803,21 @@ void fn_802AB21C(void) {
         frame.s1.field_00 = two;
         frame.s1.field_48 = lbl_805649F4;
         frame.s1.field_44 = five;
-        frame.v[2].x = lbl_805649F0;
+        frame.v[2].x = sFloatZero;
         frame.v[2].y = lbl_805649FC;
-        frame.v[2].z = lbl_805649F0;
-        frame.s1.vA.x = lbl_805649F0;
+        frame.v[2].z = sFloatZero;
+        frame.s1.vA.x = sFloatZero;
         frame.s1.vA.y = lbl_805649FC;
-        frame.s1.vA.z = lbl_805649F0;
+        frame.s1.vA.z = sFloatZero;
         frame.v[3].x = lbl_80564A6C;
         frame.v[3].y = lbl_805649FC;
         frame.v[3].z = lbl_80564A6C;
         frame.s1.vB.x = lbl_80564A6C;
         frame.s1.vB.y = lbl_805649FC;
         frame.s1.vB.z = lbl_80564A6C;
-        frame.s1.vC.x = lbl_805649F0;
+        frame.s1.vC.x = sFloatZero;
         frame.s1.vC.y = lbl_80564A70;
-        frame.s1.vC.z = lbl_805649F0;
+        frame.s1.vC.z = sFloatZero;
         frame.s1.field_34 = lbl_80564A74;
         frame.s1.field_60 = lbl_80564A78;
         frame.s1.field_68 = lbl_80564A78;
@@ -825,7 +825,7 @@ void fn_802AB21C(void) {
         frame.s1.field_64 = lbl_805649FC;
         frame.s1.field_6C = lbl_805649FC;
         frame.s1.field_74 = lbl_805649FC;
-        frame.s1.field_58 = lbl_805649F0;
+        frame.s1.field_58 = sFloatZero;
         frame.s1.field_5C = lbl_80564A7C;
         t31 = frame.s1.field_08 * frame.s1.field_08;
         t13 = lbl_80564A80 * (frame.s1.vC.y / t31);
@@ -833,7 +833,7 @@ void fn_802AB21C(void) {
         t13 = frame.s1.field_48 * t13;
         frame.s1.field_50 = (lbl_80564A84 - t13 * t31) / frame.s1.field_08;
         frame.s1.field_54 = lbl_80564A58;
-        frame.s1.field_78 = lbl_805649F0;
+        frame.s1.field_78 = sFloatZero;
         frame.s1.field_7C = lbl_80564A04;
         r29[0] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s1, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&frame.s2);
@@ -843,21 +843,21 @@ void fn_802AB21C(void) {
         frame.s2.field_00 = two;
         frame.s2.field_48 = lbl_805649F4;
         frame.s2.field_44 = five;
-        frame.v[0].x = lbl_805649F0;
-        frame.v[0].y = lbl_805649F0;
-        frame.v[0].z = lbl_805649F0;
-        frame.s2.vA.x = lbl_805649F0;
-        frame.s2.vA.y = lbl_805649F0;
-        frame.s2.vA.z = lbl_805649F0;
+        frame.v[0].x = sFloatZero;
+        frame.v[0].y = sFloatZero;
+        frame.v[0].z = sFloatZero;
+        frame.s2.vA.x = sFloatZero;
+        frame.s2.vA.y = sFloatZero;
+        frame.s2.vA.z = sFloatZero;
         frame.v[1].x = lbl_805649FC;
         frame.v[1].y = lbl_805649FC;
         frame.v[1].z = lbl_805649FC;
         frame.s2.vB.x = lbl_805649FC;
         frame.s2.vB.y = lbl_805649FC;
         frame.s2.vB.z = lbl_805649FC;
-        frame.s2.vC.x = lbl_805649F0;
+        frame.s2.vC.x = sFloatZero;
         frame.s2.vC.y = lbl_80564A00;
-        frame.s2.vC.z = lbl_805649F0;
+        frame.s2.vC.z = sFloatZero;
         frame.s2.field_34 = lbl_80564A74;
         frame.s2.field_70 = lbl_80564A78;
         frame.s2.field_68 = lbl_80564A78;
@@ -1014,7 +1014,7 @@ void fn_802AB6D4(void) {
 void fn_802AB770(int arg0) {
     extern int lbl_8055F928;
     extern unsigned char lbl_8055F92C, lbl_8055F92D;
-    extern float lbl_805649F0, lbl_805649F4, lbl_805649FC;
+    extern float sFloatZero, lbl_805649F4, lbl_805649FC;
     extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
@@ -1055,7 +1055,7 @@ void fn_802AB770(int arg0) {
         *(float *)(state + 0xE4) = randFloatBetween(lbl_80564A8C, lbl_80564A68);
     else
         *(float *)(state + 0xE4) += lbl_80564A34 * delta;
-    wave = lbl_805649F0;
+    wave = sFloatZero;
     if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon))
         wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, lbl_805649FC);
     angleBelowLimit = angle < lbl_80564A00;
@@ -1066,7 +1066,7 @@ void fn_802AB770(int arg0) {
         if (angleWithinLimit == 0)
             active = 0;
     }
-    result = lbl_805649F0;
+    result = sFloatZero;
     if (active != 0) result = lbl_80564AA8 * *(float *)(state + 0xE4) - wave;
     obj = *(int *)(state + 0xE8);
     lbl_8055F92D = setViewRangeEnabled(1);
@@ -1097,7 +1097,7 @@ extern void clearEffectArgs(void *);
 extern void fn_8028E024(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
-extern float lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
@@ -1123,7 +1123,7 @@ extern float lbl_8055CC80;
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
-    extern float lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
+    extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
     extern void *lbl_8055F924;
     fn_8028DFFC();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
@@ -1137,21 +1137,21 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_00 = two;
         defs.sparkDef.field_48 = lbl_805649F4;
         defs.sparkDef.field_44 = five;
-        defs.v[2].x = lbl_805649F0;
+        defs.v[2].x = sFloatZero;
         defs.v[2].y = lbl_805649FC;
-        defs.v[2].z = lbl_805649F0;
-        defs.sparkDef.vA.x = lbl_805649F0;
+        defs.v[2].z = sFloatZero;
+        defs.sparkDef.vA.x = sFloatZero;
         defs.sparkDef.vA.y = lbl_805649FC;
-        defs.sparkDef.vA.z = lbl_805649F0;
+        defs.sparkDef.vA.z = sFloatZero;
         defs.v[3].x = lbl_80564A6C;
         defs.v[3].y = lbl_805649FC;
         defs.v[3].z = lbl_80564A6C;
         defs.sparkDef.vB.x = lbl_80564A6C;
         defs.sparkDef.vB.y = lbl_805649FC;
         defs.sparkDef.vB.z = lbl_80564A6C;
-        defs.sparkDef.vC.x = lbl_805649F0;
+        defs.sparkDef.vC.x = sFloatZero;
         defs.sparkDef.vC.y = lbl_80564A70;
-        defs.sparkDef.vC.z = lbl_805649F0;
+        defs.sparkDef.vC.z = sFloatZero;
         defs.sparkDef.field_34 = lbl_80564A74;
         defs.sparkDef.field_60 = lbl_80564A78;
         defs.sparkDef.field_68 = lbl_80564A78;
@@ -1159,7 +1159,7 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_64 = lbl_805649FC;
         defs.sparkDef.field_6C = lbl_805649FC;
         defs.sparkDef.field_74 = lbl_805649FC;
-        defs.sparkDef.field_58 = lbl_805649F0;
+        defs.sparkDef.field_58 = sFloatZero;
         defs.sparkDef.field_5C = lbl_80564A7C;
         t31 = lbl_80564A68 * lbl_80564A68;
         t13 = lbl_80564A80 * (lbl_80564A70 / t31);
@@ -1169,7 +1169,7 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_4C = t13;
         defs.sparkDef.field_50 = t2;
         defs.sparkDef.field_54 = lbl_80564A58;
-        defs.sparkDef.field_78 = lbl_805649F0;
+        defs.sparkDef.field_78 = sFloatZero;
         defs.sparkDef.field_7C = lbl_80564A04;
         parts->spark = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.sparkDef, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&defs.puffDef);
@@ -1179,21 +1179,21 @@ extern float lbl_8055CC80;
         defs.puffDef.field_00 = two;
         defs.puffDef.field_48 = lbl_805649F4;
         defs.puffDef.field_44 = five;
-        defs.v[0].x = lbl_805649F0;
-        defs.v[0].y = lbl_805649F0;
-        defs.v[0].z = lbl_805649F0;
-        defs.puffDef.vA.x = lbl_805649F0;
-        defs.puffDef.vA.y = lbl_805649F0;
-        defs.puffDef.vA.z = lbl_805649F0;
+        defs.v[0].x = sFloatZero;
+        defs.v[0].y = sFloatZero;
+        defs.v[0].z = sFloatZero;
+        defs.puffDef.vA.x = sFloatZero;
+        defs.puffDef.vA.y = sFloatZero;
+        defs.puffDef.vA.z = sFloatZero;
         defs.v[1].x = lbl_805649FC;
         defs.v[1].y = lbl_805649FC;
         defs.v[1].z = lbl_805649FC;
         defs.puffDef.vB.x = lbl_805649FC;
         defs.puffDef.vB.y = lbl_805649FC;
         defs.puffDef.vB.z = lbl_805649FC;
-        defs.puffDef.vC.x = lbl_805649F0;
+        defs.puffDef.vC.x = sFloatZero;
         defs.puffDef.vC.y = lbl_80564A00;
-        defs.puffDef.vC.z = lbl_805649F0;
+        defs.puffDef.vC.z = sFloatZero;
         defs.puffDef.field_34 = lbl_80564A74;
         defs.puffDef.field_70 = lbl_80564A78;
         defs.puffDef.field_68 = lbl_80564A78;
@@ -1233,7 +1233,7 @@ void fn_802ABC2C(void) {
 void emitStunParticleInBox(const void *object, const void *direction, float halfWidth, float halfDepth, float halfHeight) {
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
-    extern float lbl_80564A04, lbl_80564A48, lbl_80564A4C, lbl_805649F0, lbl_805649FC;
+    extern float lbl_80564A04, lbl_80564A48, lbl_80564A4C, sFloatZero, lbl_805649FC;
     extern void *lbl_8055F924;
     extern double cos(double), sin(double);
     Vec pos, emitPos, dirVec, sideAxis, forwardAxis;
@@ -1252,7 +1252,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
     pos.x += sideAxis.x * scale;
     pos.y += sideAxis.y * scale;
     pos.z += sideAxis.z * scale;
-    scale = randFloatBetween(lbl_805649F0, lbl_80564A04 * halfHeight);
+    scale = randFloatBetween(sFloatZero, lbl_80564A04 * halfHeight);
     pos.x += ((float *)((char *)object + 0xC))[0] * scale;
     pos.y += ((float *)((char *)object + 0xC))[1] * scale;
     pos.z += ((float *)((char *)object + 0xC))[2] * scale;
@@ -1303,10 +1303,10 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
         *arg0 = current + lbl_80564A34 * delta;
 
     magnitude = (float)fabs(delta);
-    wave = lbl_805649F0;
+    wave = sFloatZero;
     withinTolerance = magnitude <= *(float *)(void *)&s_floatEpsilon;
     if (withinTolerance == 0)
-        wave = lbl_80564A9C * (float)(int)randFloatBetween(lbl_805649F0, lbl_805649FC);
+        wave = lbl_80564A9C * (float)(int)randFloatBetween(sFloatZero, lbl_805649FC);
 
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
@@ -1317,7 +1317,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
             active = 0;
     }
 
-    result = lbl_805649F0;
+    result = sFloatZero;
     if (active != 0)
         result = lbl_80564AA8 * *arg0 - wave;
     *arg1 = result;
