@@ -701,7 +701,7 @@ extern s32 fn_8026A27C(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" /* Cycle the selected track index by an offset, using a remapped order table unless in a special mode. */
-void fn_801B1390(s32 trackIndex, s32 offset) {
+void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
     struct Dummy {
         virtual void d0();
         virtual void d1();
@@ -732,7 +732,7 @@ void applyTrackSelectionDeltas(void) {
     do {
         s32 pendingDelta = fn_8026A27C(slotIndex);
         if (pendingDelta != 0) {
-            fn_801B1390(slotIndex, pendingDelta);
+            applyTrackSelectionDelta(slotIndex, pendingDelta);
         }
         slotIndex++;
     } while (slotIndex < 4);
@@ -753,7 +753,7 @@ extern f32 lbl_805625FC;
 extern s32 fn_801366C0(s32,s32,f32);
 extern void fn_801B14BC(s32*,s32,s32);
 extern s32 fn_8026A27C(s32);
-extern void fn_801B1390(s32, s32);
+extern void applyTrackSelectionDelta(s32, s32);
 #pragma scheduling on
 #pragma dont_inline on
 /* Set the vehicle's "wrong way" flag after roughly 30 consecutive frames of being driven
