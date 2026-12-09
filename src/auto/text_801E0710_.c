@@ -628,7 +628,7 @@ void redrawBoostAreas(void) {
         slot = getCurrentPlayerIndex();
         man->slotArea[slot] = ((s32 (*)(s32))GetPlayerCarIndex)(slot);
         DrawList_ResetAndBeginMode2(man->lineList);
-        colors = (BoostColors_801E12A4 *)((u8 *)man + slot * 0x18);
+        colors = (BoostDrawColors *)((u8 *)man + slot * 0x18);
         for (i = 0; i < boostAreaListCount(&man->areas); i++) {
             drawBoostArea(boostAreaRecordAt((s32 *)&man->areas, i), colors->lineColor);
         }
