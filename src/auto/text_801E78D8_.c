@@ -646,7 +646,7 @@ extern "C" void drawPlayerScene(void) {
     extern void ReadPlayerViewportRect(long *, long *, long *, long *, long);
     extern void ApplySurfaceAngleTable(void);
     extern void DrawSceneObjects(void);
-    extern void fn_801E95DC(void);
+    extern void drawCourseModel(void);
     extern void fn_801EA404(void *, long);
     extern void DrawList_setViewport(long, long, long, long);
     extern void DrawList_loadMatrix(void *);
@@ -729,7 +729,7 @@ extern "C" void drawPlayerScene(void) {
     fn_80203EF4();
     fn_80203EC4();
     fn_80287A6C(0);
-    fn_801E95DC();
+    drawCourseModel();
     {
         long i;
         long index;
@@ -1385,7 +1385,7 @@ void fn_801E9564(long sceneData) {
 }
 #pragma push
 #pragma processor 750
-void fn_801E95DC(void) {
+void drawCourseModel(void) {
     extern double fn_8002EFB4(double, double);
     extern float fn_80203FE0(void);
     extern void fn_802C7D54(long, float *, long, float, float, float);

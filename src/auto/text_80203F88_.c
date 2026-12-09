@@ -22,7 +22,7 @@ void* fn_80203F88(void* object, int shouldDelete) {
 
 /* Returns the constant 16.0f held in lbl_80563140; callers use it as a fixed
  * scale/divisor, e.g. the 16-unit grid spacing when placing scene objects
- * (fn_801E95DC). */
+ * (drawCourseModel). */
 float fn_80203FE0(void) { return lbl_80563140; }
 
 /* No-op virtual-method stub in this unit's run of empty defaults: called during the world/object reset sequence but does nothing. */
