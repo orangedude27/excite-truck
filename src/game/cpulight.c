@@ -760,7 +760,7 @@ extern void buildViewXform(void);
 extern void GXSetupThreeStageTevPipelineAlt(void);
 extern void GXSetupTwoStageTevPipelineNoAlt(void);
 extern void GXSetupAltTextureTevPipeline(void);
-extern void fn_802E0420(void);
+extern void GXSetupOneStageKColorTevPipelineA(void);
 extern void GXSetupThreeStageTevPipeline(void);
 extern void GXSetupModulateAddTevPipeline(void);
 extern int __cntlzw(unsigned int);
@@ -798,7 +798,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     } else {
         if (lbl_8055FEB9 != 0) {
             if (useAlt != 0) GXSetupAltTextureTevPipeline();
-            else fn_802E0420();
+            else GXSetupOneStageKColorTevPipelineA();
             fn_802DC62C();
         } else if (useAlt != 0) GXSetupThreeStageTevPipeline();
         else GXSetupModulateAddTevPipeline();

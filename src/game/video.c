@@ -585,7 +585,7 @@ void GXSetupThreeStageTevPipelineAlt(void) {
  * constant colour K1 for both combine terms:
  *   rgb   = 0 + texC - K1   + 0   (GX_CC_ZERO, TEXC, KONST, ZERO)
  *   alpha = 0 + texA - K1.a + 0   (GX_CA_ZERO, TEXA, KONST, ZERO) */
-void fn_802E0420(void) {
+void GXSetupOneStageKColorTevPipelineA(void) {
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE,
                       GX_PTIDENTITY);
     GXSetNumTexGens(1);
@@ -603,7 +603,7 @@ void fn_802E0420(void) {
 }
 #pragma scheduling on
 /* RealName: GXSetupTwoStageKColorTevPipeline — the "alt texture" variant of
- * fn_802E0420 (both are installed by fn_802DC71C when the second texture wraps
+ * GXSetupOneStageKColorTevPipelineA (both are installed by fn_802DC71C when the second texture wraps
  * with GX_REPEAT; this one is used when that texture carries the extra map).
  * One texture generator: texcoord 0 passes the vertex's texcoord0 through the
  * identity matrix.  Two combiner stages, neither using a vertex colour
