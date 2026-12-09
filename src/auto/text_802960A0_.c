@@ -146,7 +146,7 @@ extern int blendChannelTable[];
 __declspec(section ".sdata") extern char blendAttributeName[];
 extern "C" char *strstr(const char *, const char *);
 #pragma cplusplus on
-/* Return a node's "blend" attribute as a mask of channels (uv=1,color=2,tex=4,pos=8) found in its text, or defaultFlags when the attribute is absent. */ extern "C" int getBlendChannelFlags(void *node, int defaultFlags) {
+/* Return a node's blend attribute as a channel mask (uv=1, color=2, tex=4, pos=8) matched from its text, or defaultFlags when the attribute is absent. */ /* Return a node's "blend" attribute as a mask of channels (uv=1,color=2,tex=4,pos=8) found in its text, or defaultFlags when the attribute is absent. */ extern "C" int getBlendChannelFlags(void *node, int defaultFlags) {
     class Node {
     public:
         virtual void f0();
@@ -154,27 +154,27 @@ extern "C" char *strstr(const char *, const char *);
         virtual void f2();
         virtual char *getText(const char *);
     };
-    int *entry;
+    int *pairPtr;
     int flags = defaultFlags;
-    int entries[8];
-    char *blendText;
-    unsigned int i;
+    int tableCopy[8];
+    char *attributeText;
+    unsigned int index;
     if (((Node *)node)->has((const char *)blendAttributeName) != 0) {
-        entry = (int *)blendChannelTable;
-        entries[0] = *entry++;
-        entries[1] = *entry++;
-        entries[2] = *entry++;
-        entries[3] = *entry++;
-        entries[4] = *entry++;
-        entries[5] = *entry++;
-        entries[6] = *entry++;
-        entries[7] = *entry++;
-        blendText = ((Node *)node)->getText((const char *)blendAttributeName);
+        pairPtr = (int *)blendChannelTable;
+        tableCopy[0] = *pairPtr++;
+        tableCopy[1] = *pairPtr++;
+        tableCopy[2] = *pairPtr++;
+        tableCopy[3] = *pairPtr++;
+        tableCopy[4] = *pairPtr++;
+        tableCopy[5] = *pairPtr++;
+        tableCopy[6] = *pairPtr++;
+        tableCopy[7] = *pairPtr++;
+        attributeText = ((Node *)node)->getText((const char *)blendAttributeName);
         flags = 0;
-        entry = entries;
-        for (i = 0; i < 4; i++, entry += 2) {
-            if (strstr(blendText, (char *)entry[1]) != 0)
-                flags |= entry[0];
+        pairPtr = tableCopy;
+        for (index = 0; index < 4; index++, pairPtr += 2) {
+            if (strstr(attributeText, (char *)pairPtr[1]) != 0)
+                flags |= pairPtr[0];
         }
     }
     return flags;
