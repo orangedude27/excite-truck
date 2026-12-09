@@ -1267,24 +1267,24 @@ extern unsigned char MlistIsObjectFlagged(int, int);
 #pragma processor 750
 void simulateClothGroup(void *group, int visibilityArg) {
     /* One simulation pass over the uniform cloth group (count at +0x900, stride
-     * 0x48): when the global wind is strong enough, build a scaled wind force per
+     * 0x48): when the frame time is significant, build a scaled wind force per
      * ClothEntry and apply it, then relax constraints, re-pin vertices and set
      * each entry's active flag from the visibility test. */
     extern float s_floatEpsilon;
     float windVec[6];
     float windOffset, windScale;
     int windEnabled;
-    void *cloth;
+    ClothEntry *cloth;
     int index;
     windEnabled = !((float)__fabs((double)readFrameTime()) <= s_floatEpsilon);
-    cloth = group;
+    cloth = (ClothEntry *)group;
     index = 0;
     goto check;
 loop:
     if (windEnabled != 0) {
         float dz, dy, dx;
-        windScale = *(float *)((char *)cloth + 0x40);
-        windOffset = *(float *)((char *)cloth + 0x3C);
+        windScale = cloth->windScale;
+        windOffset = cloth->windOffset;
         getWindVector(windVec);
         dx = windVec[0] * windScale;
         dy = windVec[1] * windScale;
@@ -1292,12 +1292,12 @@ loop:
         windVec[3] = dx;
         windVec[4] = dy - windOffset;
         windVec[5] = dz;
-        stepClothWithWind(cloth, windVec + 3, *(float *)((char *)cloth + 0x44));
+        stepClothWithWind(cloth, windVec + 3, cloth->windFactor);
         relaxClothConstraints(cloth);
         applyClothPins(cloth);
     }
-    *(unsigned char *)((char *)cloth + 0x38) = MlistIsObjectFlagged(visibilityArg, *(int *)((char *)cloth + 0x34));
-    cloth = (char *)cloth + 0x48;
+    cloth->active = MlistIsObjectFlagged(visibilityArg, cloth->id);
+    cloth = (ClothEntry *)((char *)cloth + 0x48);
     index++;
 check:
     if (index < *(int *)((char *)group + 0x900)) goto loop;
