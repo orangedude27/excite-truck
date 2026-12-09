@@ -287,7 +287,7 @@ int stricmp(const char *, const char *);
     void *createPlacedObject(void *a, s32 b, s32 c);
   void Abend_Panic(const char *, ...);
   s32 fn_801F9450(void *node);
-      void *fn_801F95C4(void *fn, void *node);
+      void *findNodeByName(void *fn, void *node);
           void fn_801F96A8(void *node);
               void *fn_801F93FC(void *node = 0);
         }
@@ -1478,7 +1478,7 @@ extern "C" void registerResourceOwner(const char *format, ...) {
 }
 
 __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
-extern "C" void *fn_801F95C4(void *arg0, void *arg1) {
+extern "C" void *findNodeByName(void *arg0, void *arg1) {
     /* Search the linked list of owners in gResourceOwnerList for a node accepted by
        the predicate arg0 whose name (looked up with key "name" / lbl_8055B2DC)
        matches arg1. Walks each owner's get(index) sequence; aborts with
@@ -1521,14 +1521,14 @@ done:
     return node;
 }
 
-/* Look up a named "dyno" node: search the owner list via fn_801F95C4, using the dyno-type predicate fn_801F9450, for a node whose name matches `name`. */
+/* Look up a named "dyno" node: search the owner list via findNodeByName, using the dyno-type predicate fn_801F9450, for a node whose name matches `name`. */
 extern "C" void fn_801F96A8(void *name) {
-    fn_801F95C4((void *)fn_801F9450, name);
+    findNodeByName((void *)fn_801F9450, name);
 }
 
-/* Look up a named "object_properties" node: search the owner list via fn_801F95C4, using the object-properties predicate fn_801F948C, for a node whose name matches `name`. */
+/* Look up a named "object_properties" node: search the owner list via findNodeByName, using the object-properties predicate fn_801F948C, for a node whose name matches `name`. */
 extern "C" void findObjectPropertiesNode(void *name) {
-    fn_801F95C4((void *)fn_801F948C, name);
+    findNodeByName((void *)fn_801F948C, name);
 }
 
 #pragma dont_inline on
