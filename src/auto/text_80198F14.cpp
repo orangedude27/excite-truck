@@ -4501,20 +4501,22 @@ extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" s32 intersectRayOBB(s32, s32, s32, void*, f32, f32, f32);
 #pragma paired off
 #pragma paired_single off
-extern "C" s32 intersectRayBox(void *object, s32 rayOrigin, s32 rayDirection, s32 hitDistance, void *outNormal) {
-    /* Tests a ray against the object's oriented bounds using its transform; on hit sets outNormal to (0, 0.5, 0) and returns 1. */
-    register f32 extentZ = *(f32 *)((u8 *)object + 0x2c);
-    register f32 extentY = *(f32 *)((u8 *)object + 0x28);
-    register f32 extentX = *(f32 *)((u8 *)object + 0x24);
-    void *transform = ((VTab1A1E7C *)object)->Call();
-    if (intersectRayOBB(rayOrigin, rayDirection, hitDistance, transform, extentX, extentY, extentZ)) {
-        f32 middle;
-        f32 same;
-        same = s_floatZero;
-        middle = s_floatOne;
-        *(f32 *)outNormal = same;
-        *((f32 *)outNormal + 1) = middle;
-        *((f32 *)outNormal + 2) = same;
+/* Ray-cast a box shape: test the ray against the box's oriented bounds (half-extents
+ * at +0x24..0x2C) using its world transform; on hit, report the up normal (0, 1, 0)
+ * in outNormal and return 1. */
+extern "C" s32 intersectRayBox(void *box, s32 rayOrigin, s32 rayDirection, s32 hitDistance, void *outNormal) {
+    register f32 halfZ = *(f32 *)((u8 *)box + 0x2c);
+    register f32 halfY = *(f32 *)((u8 *)box + 0x28);
+    register f32 halfX = *(f32 *)((u8 *)box + 0x24);
+    void *transform = ((VTab1A1E7C *)box)->Call();
+    if (intersectRayOBB(rayOrigin, rayDirection, hitDistance, transform, halfX, halfY, halfZ)) {
+        f32 up;
+        f32 zero;
+        zero = s_floatZero;
+        up = s_floatOne;
+        *(f32 *)outNormal = zero;
+        *((f32 *)outNormal + 1) = up;
+        *((f32 *)outNormal + 2) = zero;
         return 1;
     }
     return 0;
