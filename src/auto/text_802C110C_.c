@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055FB28, gTreeCount, gTreeList, lbl_8055FB34, lbl_8055CFA0;
+extern int gTreeClassCount, gTreeCount, gTreeList, lbl_8055FB34, lbl_8055CFA0;
 extern int lbl_8055FB40;
 extern char gTreeClasses[];
 extern char gTreeHitRecords[];
@@ -72,7 +72,7 @@ void *fn_802C110C(int treeIndex) {
     /* Look up the tree class (0x60-byte TreeClass in gTreeClasses) whose
        [firstTree, lastTree] range contains treeIndex. Panics if none matches. */
 #define treeClassTable gTreeClasses
-#define treeClassCount lbl_8055FB28
+#define treeClassCount gTreeClassCount
 #define Panic Abend_Panic
 #define sTreeClassNotFoundFmt lbl_8034AED0
     char *entry = treeClassTable;
@@ -133,7 +133,7 @@ void *fn_802C120C(void) {
 #define treeList       gTreeList /* the "treehittree" heap block */
 #define treeCount      gTreeCount /* trees in treeList */
 #define treeClassTable gTreeClasses /* the TreeClass table */
-#define treeClassCount lbl_8055FB28 /* classes in it */
+#define treeClassCount gTreeClassCount /* classes in it */
 #define hitRecords     gTreeHitRecords /* the TreeHitRecord ring */
 #define hitIndex       lbl_8055FB34 /* next slot of that ring */
 #define hitTime        lbl_8055FB38 /* time of the hit being applied */
@@ -248,23 +248,23 @@ loop:
     classEntry += sizeof(struct TreeClass);
     classIndex += 1;
 check:
-    if (classIndex < lbl_8055FB28)
+    if (classIndex < gTreeClassCount)
         goto loop;
 
     freeNewArrayBlock(gTreeList);
     gTreeList = 0;
     gTreeCount = 0;
-    lbl_8055FB28 = 0;
+    gTreeClassCount = 0;
 }
 extern int boundedSprintf(char *, int, const char *, ...);
 extern char lbl_8034AF14[];
 
-extern int lbl_8055FB28;
+extern int gTreeClassCount;
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 /* Add a tree class (struct TreeClass below, the gTreeClasses table) for one of
-   the level's tree objects and return its index; lbl_8055FB28 counts the
+   the level's tree objects and return its index; gTreeClassCount counts the
    classes.  The class has no trees yet (-1) and wobbles until fn_802C1550 reads
    the object's parameters, and its eight "efx_event_id%d" effect events are
    looked up here - the object answers -1 for the ones its model does not have. */
@@ -274,11 +274,11 @@ extern "C" int fn_802C143C(void *modelObject) {
     int *entry;
     u32 i;
     int next;
-    index = lbl_8055FB28;
+    index = gTreeClassCount;
     entry = (int *)((char *)&gTreeClasses + index * 0x60);
     entry[0] = -1;                      /* TreeClass::firstTree */
     next = index + 1;
-    lbl_8055FB28 = next;
+    gTreeClassCount = next;
     *((u8 *)entry + 0x28) = 1;          /* TreeClass::wobbles */
     entry[0x30 / 4] = (int)modelObject; /* TreeClass::modelObject */
     i = 0;
@@ -371,7 +371,7 @@ extern "C" void fn_802C1550(void) {
     diagonal = lbl_80564E54;
     blank = lbl_80564E50;
     depth = lbl_80564E58;
-    while (outer < lbl_8055FB28) {
+    while (outer < gTreeClassCount) {
         int count;
         char *index;
         char *name;
@@ -564,7 +564,7 @@ void fn_802C1A08(void) {}
 /* ---- treehit: the trees the trucks drive into ------------------------------
  * gTreeClasses  the tree classes (fn_802C143C adds one per level object,
  *               fn_802C1550 fills them in from the object's parameters,
- *               count lbl_8055FB28, looked up by tree index in fn_802C110C)
+ *               count gTreeClassCount, looked up by tree index in fn_802C110C)
  * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),
  *               count gTreeCount; fn_802C1500 appends a tree to it
  * lbl_8055CFA0  base of the tree handles fn_801500 hands out: handle - base is
