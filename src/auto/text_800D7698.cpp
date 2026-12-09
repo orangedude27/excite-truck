@@ -4060,7 +4060,7 @@ extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTran
           void* slot = current;
           Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(&p->animList, &slot);
         }
-        if (!current) Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23d, zzLblF1D8);
+        if (!current) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23d, lbl_8031F1D8);
         *(u32*)((char*)current + 8) = 0;
         *(u16*)((char*)current + 0xc) = 0;
     }
