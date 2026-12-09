@@ -57,6 +57,11 @@ extern void fn_802D07E4(char *, s32);
 extern u16 previousCombo;
 extern u32 screenshotCount;
 extern const char shotNameFormat[];
+/* 12-bit key-combo codes for the screenshot hotkey: SHOT_ARM_COMBO must be the
+   most recent nonzero combo before SHOT_COMBO_A or SHOT_COMBO_B fires a shot. */
+#define SHOT_COMBO_A     0x17A
+#define SHOT_COMBO_B     0x17B
+#define SHOT_ARM_COMBO   0x112
 #pragma scheduling invalid_target
 s32 readLatestKey(void) {
     /* Screenshot hotkey check: shift the recent-input history, and when the
