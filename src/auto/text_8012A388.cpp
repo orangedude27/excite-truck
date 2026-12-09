@@ -1260,7 +1260,7 @@ extern "C" void logResourceUsageWarnings(void *resource) {
     }
 }
 #pragma pop
-extern "C" void fn_8012BC24(void **, void *);
+extern "C" void unlinkListNode(void **, void *);
 extern "C" void releaseResource(void *);
 extern "C" s32 fn_80128668(void *);
 /* Always-true gate used by freeResourceSetNode: it is called through a u32(void*) pointer
@@ -1277,7 +1277,7 @@ extern "C" void freeResourceSetNode(s32 listHead, void *node) {
 
     if (((u32 (*)(void *))fn_8012BB18)(node) == 0) return;
     logResourceUsageWarnings(node);
-    fn_8012BC24((void **)listHead, node);
+    unlinkListNode((void **)listHead, node);
     if (node == 0) return;
     if (*(u8 *)((u8 *)node + 0xAC) != 0) {
         i = 0;
@@ -1304,7 +1304,7 @@ extern "C" void freeResourceSetNode(s32 listHead, void *node) {
     }
     fn_80128668(node);
 }
-extern "C" void fn_8012BC24(void **headPtr, void *node) {
+extern "C" void unlinkListNode(void **headPtr, void *node) {
     // Unlink `node` from the singly-linked list whose head pointer is *headPtr;
     // consecutive nodes are chained through the pointer at offset 0xA8 of each node.
     void **link = headPtr;
@@ -1701,7 +1701,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
         s32 index;
 
         logResourceUsageWarnings(self + 4);
-        fn_8012BC24((void **)&gResourceSetList, self + 4);
+        unlinkListNode((void **)&gResourceSetList, self + 4);
         count = 0;
         index = 0;
         goto record_check_three;
@@ -2027,7 +2027,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
         break;
     case 3:
         logResourceUsageWarnings(self + 4);
-        fn_8012BC24((void **)&gResourceSetList, self + 4);
+        unlinkListNode((void **)&gResourceSetList, self + 4);
         for (i = 0, off = 0; i < *(s32 *)(self + 0x8C); i++, off += 0x44) {
             u32 *r = (u32 *)(*(s32 *)(self + 0x64) + off);
             if (r[0x34 / 4] & 4) {
@@ -2178,7 +2178,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         break;
     case 3:
         logResourceUsageWarnings(self + 4);
-        fn_8012BC24((void **)&gResourceSetList, self + 4);
+        unlinkListNode((void **)&gResourceSetList, self + 4);
         count = 0;
         index = 0;
         goto record_check_three;
