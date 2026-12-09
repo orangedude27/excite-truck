@@ -355,13 +355,13 @@ s32 areAwardStatsReady(void) {
 #undef StatManager_IsComplete
 }
 
-extern void fn_801CE7A0(void);
+extern void releaseStatManagerStats(void);
 /* Run the award stat manager's teardown, unless the boot option bit or an active
  * challenge sub-task means the stats should be left in place. */
 void fn_801CB8C0(void) {
 #define BootOptionBit_400 isBootOption400Set
 #define ChallengeSubTask_Active isChallengeTaskActive
-#define StatManager_ReleaseStats fn_801CE7A0
+#define StatManager_ReleaseStats releaseStatManagerStats
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
     StatManager_ReleaseStats();
 #undef BootOptionBit_400
@@ -2179,7 +2179,7 @@ struct StatBlock {
     void *statObjects[3]; /* 0x2CC, 0x2D0, 0x2D4: stat objects with a virtual destroy */
 };
 #pragma cplusplus on
-extern "C" void fn_801CE7A0(void) {
+extern "C" void releaseStatManagerStats(void) {
     /* Give back the four stat objects the manager owns and clear their slots:
        the entry set at +0x2C8 is freed by destroyEntrySetHolder(obj, 1), the three stat
        objects after it through their virtual destroy(1).  Nothing to do while
