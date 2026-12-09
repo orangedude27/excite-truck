@@ -610,7 +610,7 @@ extern SIMain Si_80311630;
 /* TRUE while the SI driver has a transfer in flight: the SI context (SIBios.c's
  * Si) holds the active channel in .chan, or SI_CHAN_NONE when idle. The PAD
  * shutdown handler waits for this to be FALSE before re-polling. */
-BOOL siTransferBusy(void) {
+/* TRUE while the SI driver has a transfer in flight (SIMain.chan != SI_CHAN_NONE); the PAD shutdown handler waits for this to clear. */ BOOL siTransferBusy(void) {
     return Si_80311630.chan != SI_CHAN_NONE;
 }
 #pragma dont_inline off
