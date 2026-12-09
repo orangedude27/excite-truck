@@ -282,7 +282,7 @@ loop_41_test:
 extern void releaseTextureRef(int);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void MlistClear(void *list) {
+/* Clear a material list: release its material handles, detach and null its draw-entry objects, zero the entry count and clear the built flag. */ extern "C" void MlistClear(void *list) {
     int index;
     int byteOffset;
     int reset;
