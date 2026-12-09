@@ -1753,7 +1753,7 @@ int fn_801D6508(int effect) {
 /* While active (state 2), after start delay iterate objects from getRegisteredObject
  * and apply fn_80267E40 to those passing optional filter fn_80139B5C; advance
  * to state 3 once start+duration has elapsed. */
-void fn_801D6534(void *self) {
+void updateTimedEffectCue(void *self) {
     extern int fn_80139B5C(int, int);
     extern int getRegisteredObject(int);
     extern void fn_80267E40(int, float);
