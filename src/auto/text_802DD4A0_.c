@@ -31,11 +31,22 @@ extern int gEfbWidth;
 extern int gEfbHeight;
 extern char lbl_8034CB50[];
 extern char lbl_8034CB5C[];
-void *fn_802D2D14(void);
+extern void *fn_802D2D14(void);
 void *operatorNew(int, void *);
 int operatorNewArray(int, void *);
 void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
 void GXInitTexObjFilter(void *, int, int);
+/* Cached blur render target (0x50 bytes): an embedded GXTexObj, the owned
+ * half-resolution RGB565 copy buffer, that copy's size, the mipmap flag handed
+ * to GXSetTexCopyDst and a flag telling whether the copy is still current. */
+typedef struct BlurTexture {
+    unsigned char texObj[0x40];
+    void *pixels;
+    volatile int width;
+    volatile int height;
+    unsigned char mipmap;
+    unsigned char valid;
+} BlurTexture;
 /* Allocates and initializes the cached blur texture object from the current render
  * target dimensions, storing half-size width/height and an RGB565 texture buffer. */
 void createBlurTexture(void) {
