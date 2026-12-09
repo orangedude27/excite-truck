@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern u8 gZoneLiteActive;
 extern s32 gZoneLiteTextureId;
-extern char lbl_804BD740[];
+extern char gZoneLiteModelSlots[];
 typedef struct { s32 a, b, c; f32 d; } Unk804BD790;
 __declspec(section ".data") extern Unk804BD790 lbl_804BD790[2];
 extern f32 lbl_80564978;
@@ -202,7 +202,7 @@ void initZoneLiteDisplay(void) {
         value0 = *(f32 *)&gZoneLitePlaneNormal;
         value1 = *((f32 *)&gZoneLitePlaneNormal + 1);
         *(f32 *)&gZoneLiteSideNormal = value0;
-        entry = (s32 *)lbl_804BD740;
+        entry = (s32 *)gZoneLiteModelSlots;
         *((f32 *)&gZoneLiteSideNormal + 1) = value1;
         i = 0;
         *(f32 *)&gZoneLiteSideNormal = value1;
@@ -229,7 +229,7 @@ void fn_802A93A4(void) {
     s32 ref;
     u32 i;
     if (gZoneLiteActive != 0) {
-        slot = (s32 *)lbl_804BD740;
+        slot = (s32 *)gZoneLiteModelSlots;
         i = 0;
         do {
             ref = slot[1];
