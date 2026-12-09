@@ -1064,7 +1064,7 @@ test:
 
 #pragma push
 #pragma use_lmw_stmw off
-int handleEffectEvent(Unk802A0794Params *request) {
+int handleEffectEvent(EffectEventParams *request) {
     /* Emit an effect record's bursts: copy the request params, look up the 0x78-byte
        effect record by id (request+0x1C), then for count (record+0x50) iterations optionally
        emit a particle burst (flag 0x60 -> emitEffectParticles) and/or a spawned object
