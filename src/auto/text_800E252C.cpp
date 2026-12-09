@@ -1468,47 +1468,46 @@ extern "C" void resumeEmission(void *manager) {
         unsigned char pad1[0x6c31 - 0x1c];
         unsigned char active;                  /* +0x6C31: 1 while emission is running */
     };
-    /* Re-enable emission and flush what the voices queued while it was off (the
-     * stop path stopEmission): with interrupts off, walk the in-use voice list and
-     * hand every non-null aux-bus input buffer of every voice that has a priority
-     * (0xFF means it has none) to TRKProcessInput, then restore interrupts. */
+    /* Turn AX emission back on (counterpart of stopEmission) and, with interrupts
+     * off, hand every aux-bus input buffer the voices queued while emission was
+     * off to TRKProcessInput, then restore interrupts. */
     struct Manager *mgr = (Manager *)manager;
     struct { unsigned int irq; } irqState;
     unsigned int &level = irqState.irq;
     struct { void *node; } cursor;
-    void *&node = cursor.node;
+    void *&voiceLink = cursor.node;
     struct { void *sentinel; } sentinelHolder;
-    void *&end = sentinelHolder.sentinel;
+    void *&listEnd = sentinelHolder.sentinel;
     level = OSDisableInterrupts();
-    node = mgr->head;
+    voiceLink = mgr->head;
     mgr->active = 1;
-    end = &mgr->head;
-    while (node != end) {
-        if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
-        if (*(int *)((char *)node - 0x84) != 0xff) {
-            if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
-            int rowIndex;
-            int column;
+    listEnd = &mgr->head;
+    while (voiceLink != listEnd) {
+        if (voiceLink == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
+        if (*(int *)((char *)voiceLink - 0x84) != 0xff) {
+            if (voiceLink == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
+            int row;
+            int col;
             char *voice;
             char *rowData;
             char *cell;
-            voice = (char *)node - 0x1a8;
-            rowIndex = 0;
+            voice = (char *)voiceLink - 0x1a8;
+            row = 0;
             rowData = voice;
-            while (rowIndex < *(int *)(voice + 0x104)) {
+            while (row < *(int *)(voice + 0x104)) {
                 cell = rowData;
-                column = 0;
-                while (column < *(int *)(voice + 0x108)) {
-                    void *input = *(void **)(cell + 0xC);
-                    if (input != 0) TRKProcessInput(input, 0x10);
+                col = 0;
+                while (col < *(int *)(voice + 0x108)) {
+                    void *inputBuffer = *(void **)(cell + 0xC);
+                    if (inputBuffer != 0) TRKProcessInput(inputBuffer, 0x10);
                     cell += 4;
-                    column++;
+                    col++;
                 }
                 rowData += 0x10;
-                rowIndex++;
+                row++;
             }
         }
-        node = *(void **)node;
+        voiceLink = *(void **)voiceLink;
     }
     OSRestoreInterrupts(level);
 }
