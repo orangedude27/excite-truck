@@ -704,12 +704,12 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
  * cyan. */
 void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
-    extern char lbl_80348C10[], lbl_80348C1C[];
+    extern char sSplashTextureName[], lbl_80348C1C[];
     extern f32 kScalarOne, kScalarHalf, kScalarTwoPointFive, kScalarFive, kScalarPoint35, kScalarNegOnePointFive, kScalarOnePointFive, kScalarZero;
     extern void clearEffectArgs(void *);
     extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
-    char *texture = lbl_80348C10;
+    char *texture = sSplashTextureName;
     s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
     if (enabled) {
         clearEffectArgs(&cfg);
