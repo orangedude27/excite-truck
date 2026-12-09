@@ -83,7 +83,7 @@ extern void fn_801C8150(void);
 extern void fn_801C73DC(void);
 extern void fn_801C7480(void);
 extern void confirmTimelineTimeEdit(void);
-extern void fn_801C7698(void);
+extern void applyTimelineTimeOffset(void);
 extern void fn_801C84E0(void);
 extern void fn_801C8500(void);
 #include <internal/printf.h>
@@ -1971,7 +1971,7 @@ done:
     set_text_entry(0);
 }
 #pragma pop
-void fn_801C7698(void) {
+void applyTimelineTimeOffset(void) {
     s32 entryOffset;
     s32 entryIndex;
     f32 deltaTime;
@@ -3189,7 +3189,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x1e0)) = items;
   items[0].name = (void *) (base + 0x968);
-  items[0].callback = (void *) fn_801C7698;
+  items[0].callback = (void *) applyTimelineTimeOffset;
   items[0].id = 0xb;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1e0)));
