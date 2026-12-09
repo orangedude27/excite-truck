@@ -19,9 +19,9 @@ void fn_801CECB4(void) {
     gDamageCarInfo = 0;
 }
 
-/* Reset 8 entries of 0x30 bytes (4 sub-slots of 0xC: id, f4, f8) in gDamageCarInfo to inactive/default values. */
+/* Reset the eight "dmg_car_info" records to the inactive state.  Each record is 0x30 bytes and
+ * holds four 0xC-byte slots {int carId; float t4; float t8}: carId becomes -1, the floats 0.0f. */
 void resetDamageCarInfoTable(void) {
-    extern int gDamageCarInfo;
     extern float lbl_80562A20;
     register float zeroValue = lbl_80562A20;
     register char *entryPtr;
