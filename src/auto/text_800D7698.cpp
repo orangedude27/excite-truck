@@ -3321,7 +3321,7 @@ extern "C" void fn_800DB098(void* material, void* option) {
         if (*(u8*)((u8*)link + 0xE) == 0) {
             if (link == 0) Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23D, zzLblF1D8);
             AnimTarget* animTarget = *(AnimTarget**)((u8*)link + 8);
-            if (link == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
+            if (link == 0) Panic__Q26nw4hbm2dbFPCciPCce(zzLblF1FC, 0x23D, zzLblF1D8);
             animTarget->Animate(*(u16*)((u8*)link + 0xC), material);
         }
         link = *(void**)link;
