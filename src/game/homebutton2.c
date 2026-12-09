@@ -194,7 +194,7 @@ extern void fn_800C64F4(void *);
 extern void *memset(void *, int, unsigned int);
 
 /* Home-button channel 2's resource block at lbl_80558860: initHomeButtonChannel2() fills it
- * in at start-up and fn_802EC7AC() releases it at shutdown.  The handles are
+ * in at start-up and shutdownHomeButtonChannel2() releases it at shutdown.  The handles are
  * what fn_802EC4E8() returns for the names after this file's string block. */
 struct HomeBtn2Resources {
     s32 homeBtnArc;   /* 0x00: the per-language homeBtn_*.arc file */
@@ -219,7 +219,7 @@ struct HomeBtn2Resources {
  * "ready" flag, tears down the home-button driver's heap, panics on every
  * callback the game left registered, then frees the archive buffer, the four
  * opened files and the two home-button UI resources. */
-void fn_802EC7AC(void) {
+void shutdownHomeButtonChannel2(void) {
     s32 *callback;
     s32 i;
     struct HomeBtn2Resources *res;

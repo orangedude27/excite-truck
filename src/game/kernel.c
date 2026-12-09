@@ -672,7 +672,7 @@ int KERNEL_Init(void) {
 extern void DCStoreRange(void *, int);
 extern void removeBgCallback(void *);
 extern void KERNEL_ReportStackUsage(void);
-extern void fn_802EC7AC(void);
+extern void shutdownHomeButtonChannel2(void);
 extern void gxShutdown(void);
 extern void fn_802EC038(void);
 extern void destroyStrmBankManager(void);
@@ -699,7 +699,7 @@ extern void KERNEL_Shutdown(void);
 void KERNEL_Shutdown(void) {
     removeBgCallback((void *)fn_802E2A1C); /* unregister stack check callback */
     KERNEL_ReportStackUsage();
-    fn_802EC7AC();
+    shutdownHomeButtonChannel2();
     gxShutdown();
     fn_802EC038();
     destroyStrmBankManager();
@@ -935,7 +935,7 @@ extern void DCFlushRange(void *, int);
 extern void DCStoreRange(void *, int);
 extern void removeBgCallback(void *);
 extern void KERNEL_ReportStackUsage(void);
-extern void fn_802EC7AC(void);
+extern void shutdownHomeButtonChannel2(void);
 extern void gxShutdown(void);
 extern void fn_802EC038(void);
 extern void destroyStrmBankManager(void);
