@@ -11,7 +11,7 @@
 extern char HomeMenu_active;
 extern u8 gHomeMenuMode;
 extern s8 HomeMenu_requestPending;
-extern u8 lbl_805600EB;
+extern u8 gHandoverRequested;
 extern u8 lbl_805600ED;
 /* The renderer of src/game/gx.c and src/game/drgc_surf.c, used by the handover
  * loop below to keep the screen covered while the Home Menu starts up. */
@@ -272,7 +272,7 @@ void HomeMenu_processRequest(void) {
             statusText = &lbl_8055D2F8;
             isNormalBoot = (u32)__cntlzw((u32)gHomeMenuMode);
             isNormalBoot >>= 5;
-            lbl_805600EB = isNormalBoot;
+            gHandoverRequested = isNormalBoot;
             if (isNormalBoot != 0) statusText = menuStrings + 0x198;
             Abend_Log(logFormat, statusText);
             HomeMenu_active = 1;
@@ -438,7 +438,7 @@ void HomeMenu_drainHandover(void) {
     if (lbl_805600ED != 0) {
         return;
     }
-    wasRequested = lbl_805600EB;
+    wasRequested = gHandoverRequested;
     lbl_805600ED = 1;
     if (wasRequested != 0) {
         while ((u8)HomeMenu_active != 0) {
@@ -446,7 +446,7 @@ void HomeMenu_drainHandover(void) {
             PumpSystemTasks();
         }
         HomeMenu_drawBlackFrame();
-        lbl_805600EB = 0;
+        gHandoverRequested = 0;
     }
     lbl_805600ED = 0;
 }
