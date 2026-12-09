@@ -70,7 +70,7 @@ extern void fn_80291B9C(void *, float *, float);
 extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern int lbl_804B3EC0;
 extern unsigned char lbl_8055C920;
-extern int fn_802C2C00(int);
+extern int setViewRangeEnabled(int);
 extern void fn_802D3BB0(int);
 extern void fn_802920D0(void);
 extern void fn_80291E64(void *);
@@ -533,7 +533,7 @@ check:
   goto done;
 
   body:
-  prevViewRange = fn_802C2C00(0);
+  prevViewRange = setViewRangeEnabled(0);
 
   if (*((unsigned char *) (lbl_804B4010 + 0x14)))
   {
@@ -547,7 +547,7 @@ check:
   {
     fn_80291E64(&lbl_804B3EC0);
   }
-  fn_802C2C00(prevViewRange);
+  setViewRangeEnabled(prevViewRange);
   done:
   ;
 

@@ -13,7 +13,7 @@ void fn_802CA0E4(void);
 void fn_801E2F00(void);
 void fn_802C83CC(void);
 void setModelColor(int);
-unsigned char fn_802C2C00(int);
+unsigned char setViewRangeEnabled(int);
 void fn_801E6978(void);
 
 /* View scale range state block: +0 start (f32), +4 end (f32), +8 steps/rate (f32), +0xC scroll enabled (u8). */
@@ -46,7 +46,7 @@ void InitMenuVideoMode(void) {
 #define SetViewFloats fn_802C2B78
 #define gZeroFloat lbl_80564ED8
 #define gOneFloat lbl_80564EDC
-#define SetViewEnable fn_802C2C00
+#define SetViewEnable setViewRangeEnabled
 #define FinalizeSceneInit fn_801E6978
     /* Initialize menu/scene video mode 2 and reset related render/state flags. */
     MenuVideoSelectMode(2);
@@ -141,7 +141,7 @@ void fn_802C2BB8(float *outStart, float *outEnd, float *outRate) {
 }
 
 /* Sets the stored view-range enabled flag and reapplies the current range values, returning the previous flag. */
-unsigned char fn_802C2C00(int enableFlag) {
+unsigned char setViewRangeEnabled(int enableFlag) {
     unsigned char previousFlag = lbl_804C1328[0xC];
     float zValue;
     lbl_804C1328[0xC] = enableFlag;

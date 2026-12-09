@@ -675,7 +675,7 @@ void fn_802AD414(void *arg0, float farg0)
 
 extern float lbl_80564AB4, lbl_80564ACC, lbl_80564AD0, lbl_80564AD4, lbl_80564AD8, lbl_80564AC0;
 extern char lbl_8055CD68;
-extern int fn_802C2C00(int);
+extern int setViewRangeEnabled(int);
 extern void fn_8012F57C(float *, void *, void *, float);
 extern void DrawList_setAlpha(void);
 extern void DrawList_resetAlpha(void);
@@ -710,7 +710,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
   float half;
   float lerp;
   float temp;
-  h = fn_802C2C00(0);
+  h = setViewRangeEnabled(0);
   eps = lbl_80564ACC;
   one = lbl_80564AB4;
   c1 = lbl_80564AD4;
@@ -912,7 +912,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
 
   }
 
-  fn_802C2C00(h);
+  setViewRangeEnabled(h);
 }
 #pragma pop
 

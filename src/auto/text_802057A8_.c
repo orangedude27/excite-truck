@@ -7,7 +7,7 @@ extern void fn_802CAC54(void);
 extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
 extern int GetRacerCount(void);
-extern unsigned char fn_802C2C00(unsigned char);
+extern unsigned char setViewRangeEnabled(unsigned char);
 extern void fn_80205D5C(void);
 extern int fn_80205964(void);
 extern void drawSplitScreenDivider(void);
@@ -382,14 +382,14 @@ void fn_8020625C(void) {
     /* Run the post-race update sequence when more than one participant is active. */
     unsigned char previousState;
     if (GetRacerCount() > 1) {
-        previousState = fn_802C2C00(0);
+        previousState = setViewRangeEnabled(0);
         fn_80205D5C();
         if (fn_80205964() != 0) {
             drawSplitScreenDivider();
             fn_80205FCC();
         }
         fn_802059C0();
-        fn_802C2C00(previousState);
+        setViewRangeEnabled(previousState);
     }
 }
 
@@ -398,7 +398,7 @@ extern void fn_802CAC54(void);
 extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
 extern int GetRacerCount(void);
-extern unsigned char fn_802C2C00(unsigned char);
+extern unsigned char setViewRangeEnabled(unsigned char);
 extern void fn_80205D5C(void);
 extern int fn_80205964(void);
 extern void drawSplitScreenDivider(void);

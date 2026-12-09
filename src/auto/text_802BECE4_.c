@@ -56,7 +56,7 @@ extern char lbl_8034ACC0[];
 extern unsigned char lbl_8055CF71;
 extern int fn_801E85B4(void);
 extern void fn_802BF160(void);
-extern int fn_802C2C00(int);
+extern int setViewRangeEnabled(int);
 extern void fn_802C6CF8();
 extern void *s_splashEffectTable[];
 extern unsigned char lbl_8055CF70;
@@ -389,10 +389,10 @@ extern "C" void fn_802BF508(void) {
     };
     int slotIndex = fn_801E85B4();
     if (s_splashEffectTable[slotIndex] != 0 && lbl_8055CF70 != 0) {
-        int previousState = fn_802C2C00(0);
+        int previousState = setViewRangeEnabled(0);
         SlotObject *slotObject = (SlotObject *)s_splashEffectTable[slotIndex];
         slotObject->onUpdate();
-        fn_802C2C00(previousState);
+        setViewRangeEnabled(previousState);
     }
     fn_802BF160();
 }

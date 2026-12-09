@@ -59,9 +59,9 @@ typedef struct {
     f32 unk38;
     f32 unk3C;
 } Obj802A775C;
-void fn_802C2C00(s32);
+void setViewRangeEnabled(s32);
 void *fn_801E1F44(void);
-void fn_802C2C00(s32);
+void setViewRangeEnabled(s32);
 s32 setModelColor(s32);
 s32 fn_802C2B78(f32, f32, f32);
 f32 fn_802A4A50(void);
@@ -251,14 +251,14 @@ void fn_802A4CA8(void) {
     /* Apply the level's fog parameters when the weather state has fog active. */
     u8 *weather = (u8 *)fn_801E1F44();
     if (weather[0x18] != 0) {
-        fn_802C2C00(1);
+        setViewRangeEnabled(1);
         setModelColor(*(s32 *)(weather + 8));
         fn_802C2B78(*(f32 *)(weather + 0xC), *(f32 *)(weather + 0x10), *(f32 *)(weather + 0x14));
     }
 }
 
-/* Disable fog: fn_802C2C00 enables fog when passed 1, so 0 clears the enable flag and restores the default fog z-value. */
-void fn_802A4D00(void) { fn_802C2C00(0); }
+/* Disable fog: setViewRangeEnabled enables fog when passed 1, so 0 clears the enable flag and restores the default fog z-value. */
+void fn_802A4D00(void) { setViewRangeEnabled(0); }
 
 #pragma scheduling invalid_target
 /* Draws the active overlay/hint UI each frame, using state flags and fade amount. */

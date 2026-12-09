@@ -899,7 +899,7 @@ extern double fn_8002EF30(float);
 extern void DrawList_saveProjection(float *, float, float, float, float);
 extern void DrawList_saveViewport(int *, int, int, int, int);
 extern void fn_802C88CC(int);
-extern int fn_802C2C00(int);
+extern int setViewRangeEnabled(int);
 extern void DrawList_loadMatrix(float *, float, float);
 extern void fn_802C8BD0(int);
 extern int fn_8001B754(float);
@@ -937,7 +937,7 @@ void bakeTrackMarkerTexture(void *obj) {
     tanHalf = *(float *)((char *)obj + 0x1C);
     DrawList_saveViewport(frame.viewport, 0, 0, (int)tanHalf, (int)tanHalf);
     fn_802C88CC(0xFFFFFF);
-    savedState = fn_802C2C00(0);
+    savedState = setViewRangeEnabled(0);
     frame.modelMtx[9] = MARKER_ZERO; frame.modelMtx[10] = aspectRatio; frame.modelMtx[11] = MARKER_ZERO;
     frame.modelMtx[0] = MARKER_ONE; frame.modelMtx[1] = MARKER_ZERO; frame.modelMtx[2] = MARKER_ZERO;
     frame.modelMtx[3] = MARKER_ZERO; frame.modelMtx[4] = MARKER_ZERO; frame.modelMtx[5] = MARKER_ONE;
@@ -949,7 +949,7 @@ void bakeTrackMarkerTexture(void *obj) {
     fn_802C8BD0(*(int *)((char *)obj + 8));
     fn_8001B754(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
     ((void (*)(int))fn_8001B7B8)(1);
-    fn_802C2C00(savedState); fn_802C9294(-2, 0);
+    setViewRangeEnabled(savedState); fn_802C9294(-2, 0);
     DrawList_restoreViewport(frame.viewport, -1); DrawList_restoreProjection(frame.projParams, -1);
 
     #undef MARKER_ZERO

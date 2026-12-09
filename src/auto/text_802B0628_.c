@@ -15,7 +15,7 @@ extern void fn_802B1B60(void *);
 extern int fn_802B1BE4(void *);
 extern void fn_802B1BEC(void);
 extern void fn_802B1758(void *);
-extern int fn_802C2C00(int);
+extern int setViewRangeEnabled(int);
 extern void fn_802CADD0(int, int);
 extern int __AXGetStackHead_802BC30C(int);
 extern void fn_802C28C0(void);
@@ -687,7 +687,7 @@ void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
     fn_802B1BEC();
     if (fn_802B1BE4((char *)materialSet + 0x318) > 0) {
         fn_802B1B60(materialSet);
-        savedState = fn_802C2C00(0);
+        savedState = setViewRangeEnabled(0);
         if (gDebugAltDrawPath != 0) {
             fn_802C8BD0(*(int *)((char *)materialSet + 4));
         } else {
@@ -735,7 +735,7 @@ void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
         }
         CpuLight_ResetFrameState();
         DrawList_RestoreNormalMode();
-        fn_802C2C00(savedState);
+        setViewRangeEnabled(savedState);
         savedState = fn_802B1BE4((char *)materialSet + 0x318);
         fn_802BB0FC(fn_802B1B28((int *)((char *)materialSet + 0x318), 0), savedState);
         fn_802B1758(materialSet);

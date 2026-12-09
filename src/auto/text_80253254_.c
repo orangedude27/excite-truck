@@ -1245,6 +1245,8 @@ extern "C" int fn_8012C33C(void *);
 extern "C" void Abend_Log(void *, ...);
 extern "C" void fn_8025539C(void *, s32);
 void fn_8025539C(void *arg0, s32 arg1) {
+char *__repair_addr;
+
     extern float lbl_80563A04;
     extern float lbl_80563A5C;
     struct Factory {
@@ -1286,19 +1288,23 @@ void fn_8025539C(void *arg0, s32 arg1) {
     register float *inputPtr;
     float output[3];
     struct Vec3 input, initial;
+    char *temp;
 
     strings = gStringPool;
-    manager = strings + 0x128;
+    temp = strings + 0x128;
+    manager = temp;
     if (fn_8012C33C(manager) != 0) {
         obj = getValueFile(manager);
         if (((Factory *)obj)->test(arg1) != 0) {
             result = ((Factory *)obj)->get(arg1);
-            value = ((Query *)result)->value(strings + 0x134, lbl_80563A5C);
+            lbl_80563A5C = ((Query *)result)->value(strings + 0x134, lbl_80563A5C);
             initial.x = lbl_80563A04;
             initial.y = lbl_80563A04;
             initial.z = lbl_80563A04;
             inputPtr = &input.x;
-            *(float *)((char *)arg0 + 0xEC) = value;
+__repair_addr = (char *)((char *)arg0 + 0xEC);
+
+            *(float *)(__repair_addr) = lbl_80563A5C;
             ((int *)&input)[0] = ((int *)&initial)[0];
             ((int *)&input)[1] = ((int *)&initial)[1];
             ((int *)&input)[2] = ((int *)&initial)[2];
@@ -2109,7 +2115,7 @@ extern void fn_802AEB3C(void *);
 extern void fn_802B016C(void);
 extern s32 fn_802C9C8C(s32);             /* start drawing to the screen */
 extern void fn_802C9CE0(void);           /* and show it */
-extern u8 fn_802C2C00(u8);               /* global scale on/off, returns old */
+extern u8 setViewRangeEnabled(u8);               /* global scale on/off, returns old */
 extern s32 setModelColor(s32);             /* model colour, returns old */
 extern void fn_802C2BB8(float *, float *, float *); /* get global scale */
 extern void fn_802C2B78(float, float, float);       /* set global scale */
@@ -2207,7 +2213,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
         drawCarPreviewFourLightPasses(model);
 
     if (model->stretch != 0) {
-        *(u8 *)(frame + 0x18) = fn_802C2C00(1);
+        *(u8 *)(frame + 0x18) = setViewRangeEnabled(1);
         *(s32 *)(frame + 0x8) = setModelColor(0xFF000000);
         fn_802C2BB8((float *)(frame + 0xc), (float *)(frame + 0x10),
                     (float *)(frame + 0x14));
@@ -2235,7 +2241,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
         setModelColor(*(s32 *)(frame + 0x8));
         fn_802C2B78(*(float *)(frame + 0xc), *(float *)(frame + 0x10),
                     *(float *)(frame + 0x14));
-        fn_802C2C00(*(u8 *)(frame + 0x18));
+        setViewRangeEnabled(*(u8 *)(frame + 0x18));
     }
 
     if (model->modelIndex != -1) {

@@ -59,7 +59,7 @@ void fn_802C26F0(void) {
 }
 
 extern s32 drawMorphMapScene(void); /* draw the current scene */
-extern s32 fn_802C2C00(s32); /* save/restore the depth-test state word */
+extern s32 setViewRangeEnabled(s32); /* save/restore the depth-test state word */
 extern s32 DrawList_loadMatrix(f32 *, f32, f32, f32, f32); /* set a transform matrix and scale */
 extern s32 setSavedFadeColor(s32); /* set the clear color */
 extern s32 DrawList_setViewport(s32, s32, s32, s32); /* set a screen rectangle */
@@ -121,9 +121,9 @@ void renderSwlMapFallback(void) {
         setCameraProjection(SWL_ONE, SWL_DEPTH + transform[10], SWL_HALF_PI);
         setSavedFadeColor(0xFF00FF00);
         HomeMenu_applySavedFade(-1);
-        savedState = fn_802C2C00(0);
+        savedState = setViewRangeEnabled(0);
         drawMorphMapScene();
-        fn_802C2C00(savedState);
+        setViewRangeEnabled(savedState);
         fn_802C9294(-1, 0);
     }
 

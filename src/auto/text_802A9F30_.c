@@ -66,7 +66,7 @@ extern void *getSceneState(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 
 void fn_8028E240(int);
-int fn_802C2C00(int);
+int setViewRangeEnabled(int);
 int setModelColor(int);
 void fn_802C2BB8(int *, int *, int *);
 void fn_802C2B78(float, float, float);
@@ -1023,7 +1023,7 @@ void fn_802AB770(int arg0) {
     extern float readFrameTime(void);
     extern float randFloatBetween(float, float);
     extern double fn_8002EFB4(float, double);
-    extern int fn_802C2C00(int);
+    extern int setViewRangeEnabled(int);
     extern int setModelColor(int);
     extern void fn_802C2BB8(int *, int *, int *);
     extern void fn_802C2B78(float, float, float);
@@ -1069,7 +1069,7 @@ void fn_802AB770(int arg0) {
     result = lbl_805649F0;
     if (active != 0) result = lbl_80564AA8 * *(float *)(state + 0xE4) - wave;
     obj = *(int *)(state + 0xE8);
-    lbl_8055F92D = fn_802C2C00(1);
+    lbl_8055F92D = setViewRangeEnabled(1);
     lbl_804BD7B0[0] = setModelColor(obj);
     fn_802C2BB8(&lbl_804BD7B0[1], &lbl_804BD7B0[2], &lbl_804BD7B0[3]);
     fn_802C2B78(result, lbl_80564AAC + result, lbl_805649FC);
@@ -1080,7 +1080,7 @@ void fn_802AB770(int arg0) {
 void fn_802AB994(void) {
     setModelColor(lbl_804BD7B0[0]);
     ((void (*)(void *, float, float, float))fn_802C2B78)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
-    fn_802C2C00(lbl_8055F92D);
+    setViewRangeEnabled(lbl_8055F92D);
 }
 
 /* Alias of fn_8028E070: record the given particle time in lbl_8055F738 and set
@@ -1332,7 +1332,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 void fn_802ABFF8(int tint, float scale) {
 #define savedDrawState lbl_804BD7B0   /* the single restore slot, see fn_802AC070 */
 #define savedScaleOn lbl_8055F92D     /* global-scale on/off flag that was set */
-#define Scale_SetOn fn_802C2C00       /* turn the global scale on/off, old state */
+#define Scale_SetOn setViewRangeEnabled       /* turn the global scale on/off, old state */
 #define Color_Set setModelColor         /* model colour, old colour */
 #define Scale_Get fn_802C2BB8         /* reads back (start, end, rate) */
 #define Scale_Set fn_802C2B78         /* sets (start, end, rate) */
@@ -1359,7 +1359,7 @@ void fn_802ABFF8(int tint, float scale) {
 void fn_802AC070(void) {
     setModelColor(lbl_804BD7B0[0]);
     ((void (*)(void *, float, float, float))fn_802C2B78)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
-    fn_802C2C00(lbl_8055F92D);
+    setViewRangeEnabled(lbl_8055F92D);
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
