@@ -2367,7 +2367,7 @@ int fn_8019643C(int carIndex) {
     extern void fn_801B2F40(int);
     extern int fn_8019643C();
 /* Iterate entries from startIndex to end and return 1 if any checked entry matches the target type. */
-int fn_80196468(int startIndex) {
+int anyPlayerCarFromRank(int startIndex) {
       int end = getDeitySlotCount();
       int i = startIndex;
       while (i <= end) {
@@ -2393,7 +2393,7 @@ extern "C" void applyRandomSpinToVehicle(void *arg0) {
     Vt_80194C4C *controller;
 
     controller = (Vt_80194C4C *)*(void **)((char *)arg0 + 0x28C);
-    if (fn_80196468(*(int *)((char *)controller->v2() + 4)) != 0) {
+    if (anyPlayerCarFromRank(*(int *)((char *)controller->v2() + 4)) != 0) {
         *((unsigned char *)arg0 + 0x2A7) = 1;
         if (randomInt(3, 10) < 5) {
             fn_8018A174(*(void **)((char *)arg0 + 0x294));
