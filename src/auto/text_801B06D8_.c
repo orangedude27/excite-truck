@@ -1071,7 +1071,7 @@ extern char sDeityCenterLineName[], sDeityRacingLineName[];
 extern void updatePathFollowerRange(void *);
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801B1A5C(void *arg0) {
+extern "C" void updateDeitySlot(void *arg0) {
     /* One pass over a 0x80-byte slot of the AI-truck slot table (sDeitySlotTable).
      * The resource manager singleton (getSceneCallbackSingleton) answers for the slot's index
      * (slot+0x60): its +0x10 method returns the id held by the manager's helper
@@ -1694,7 +1694,7 @@ extern "C" s32 fn_801B25B0(const s32 *arg0, const s32 *arg1) {
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_80019B3C(void);
 extern f32 fn_8013B650(int);
-extern void fn_801B1A5C(void *);
+extern void updateDeitySlot(void *);
 extern f32 fn_801B88BC(void);
 extern u8 lbl_8055E698;
 extern s32 lbl_8055E69C;
@@ -1743,7 +1743,7 @@ extern "C" void fn_801B265C(void) {
     memset(lbl_80435C30, -1, 0x20);
     ((Mgr *)getSceneCallbackSingleton())->v6();
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
-        fn_801B1A5C((u8 *)sDeitySlotTable + j);
+        updateDeitySlot((u8 *)sDeitySlotTable + j);
     }
     {
         u8 *obj;
