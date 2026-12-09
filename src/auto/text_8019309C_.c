@@ -1946,7 +1946,7 @@ extern void fn_801944C0(void *);
 extern float lbl_805621BC, lbl_80562210, lbl_80562214, lbl_80562218;
 /* Periodically refreshes an object's state, updates a timed fade/state transition
  * based on threshold checks, and advances its tick counter. */
-void fn_80195CA8(void *arg0) {
+void updateDriverImpactTimer(void *arg0) {
     int savedMode;
     if (!(*(int *)((char *)arg0 + 4) & 0x7F)) {
         fn_80194324();
@@ -2328,7 +2328,7 @@ void fn_801963A0(void *state) {
     ((void (*)(int, int, int, float, float))fn_80136E8C)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
     fn_801958C4(state);
     updateDriverState(state);
-    fn_80195CA8(state);
+    updateDriverImpactTimer(state);
 }
 #pragma dont_inline reset
 void fn_80196414(void *arg0) {
