@@ -2302,11 +2302,13 @@ extern "C" void fn_801AD888(void *object) {
 }
 #pragma cplusplus off
 
-void setObstacleTransformAndActivate(void *arg0, unsigned int *arg1, float *arg2, float *arg3) {
-    /* Copy a 12-word matrix and two 3-float vectors into the object, then update its state. */
-    volatile unsigned int *src = (volatile unsigned int *)arg1;
-    float *vecA = arg2;
-    float *vecB = arg3;
+void setObstacleTransformAndActivate(void *obstacle, unsigned int *matrix, float *velocity, float *velocity2) {
+    /* Copy the 12-word local matrix into the obstacle at +0x3C, recompute its
+     * world transform, store the two velocity vectors at +0x118 and +0x124,
+     * then activate the obstacle (active flag + start time). */
+    volatile unsigned int *src = (volatile unsigned int *)matrix;
+    float *vecA = velocity;
+    float *vecB = velocity2;
     unsigned int t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
     float f0, f1, f2, f3, f4, f5;
     t0 = src[0];
@@ -2321,32 +2323,32 @@ void setObstacleTransformAndActivate(void *arg0, unsigned int *arg1, float *arg2
     t9 = src[9];
     t10 = src[10];
     t11 = src[11];
-    *(unsigned int *)((char *)arg0 + 0x3C) = t0;
-    *(unsigned int *)((char *)arg0 + 0x40) = t1;
-    *(unsigned int *)((char *)arg0 + 0x44) = t2;
-    *(unsigned int *)((char *)arg0 + 0x48) = t3;
-    *(unsigned int *)((char *)arg0 + 0x4C) = t4;
-    *(unsigned int *)((char *)arg0 + 0x50) = t5;
-    *(unsigned int *)((char *)arg0 + 0x54) = t6;
-    *(unsigned int *)((char *)arg0 + 0x58) = t7;
-    *(unsigned int *)((char *)arg0 + 0x5C) = t8;
-    *(unsigned int *)((char *)arg0 + 0x60) = t9;
-    *(unsigned int *)((char *)arg0 + 0x64) = t10;
-    *(unsigned int *)((char *)arg0 + 0x68) = t11;
-    ((void (*)(void *))updateNodeTransform)(arg0);
+    *(unsigned int *)((char *)obstacle + 0x3C) = t0;
+    *(unsigned int *)((char *)obstacle + 0x40) = t1;
+    *(unsigned int *)((char *)obstacle + 0x44) = t2;
+    *(unsigned int *)((char *)obstacle + 0x48) = t3;
+    *(unsigned int *)((char *)obstacle + 0x4C) = t4;
+    *(unsigned int *)((char *)obstacle + 0x50) = t5;
+    *(unsigned int *)((char *)obstacle + 0x54) = t6;
+    *(unsigned int *)((char *)obstacle + 0x58) = t7;
+    *(unsigned int *)((char *)obstacle + 0x5C) = t8;
+    *(unsigned int *)((char *)obstacle + 0x60) = t9;
+    *(unsigned int *)((char *)obstacle + 0x64) = t10;
+    *(unsigned int *)((char *)obstacle + 0x68) = t11;
+    ((void (*)(void *))updateNodeTransform)(obstacle);
     f5 = vecA[0];
     f4 = vecA[1];
     f3 = vecA[2];
     f2 = vecB[0];
     f1 = vecB[1];
     f0 = vecB[2];
-    *(float *)((char *)arg0 + 0x118) = f5;
-    *(float *)((char *)arg0 + 0x11C) = f4;
-    *(float *)((char *)arg0 + 0x120) = f3;
-    *(float *)((char *)arg0 + 0x124) = f2;
-    *(float *)((char *)arg0 + 0x128) = f1;
-    *(float *)((char *)arg0 + 0x12C) = f0;
-    activateObstacle(arg0);
+    *(float *)((char *)obstacle + 0x118) = f5;
+    *(float *)((char *)obstacle + 0x11C) = f4;
+    *(float *)((char *)obstacle + 0x120) = f3;
+    *(float *)((char *)obstacle + 0x124) = f2;
+    *(float *)((char *)obstacle + 0x128) = f1;
+    *(float *)((char *)obstacle + 0x12C) = f0;
+    activateObstacle(obstacle);
 }
 
 #pragma push
