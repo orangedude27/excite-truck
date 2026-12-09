@@ -13301,7 +13301,7 @@ extern "C" s32 fn_800B8F20(s32 buffer, s32 path, s32 length, s32 offset, s32 *ou
 extern "C" s32 NandSlot_writeSectors(s32, s32, s32, s32, s32 *, s32);
 #pragma dont_inline on
 /* Read/resolve NAND data with locking: validates args, performs operation, returns status. */
-extern "C" s32 fn_800B8FE4(s32 buffer, s32 path, s32 length, s32 offset, s32 *outBytes, s32 unused) {
+extern "C" s32 NandSlot_writeSectorsLocked(s32 buffer, s32 path, s32 length, s32 offset, s32 *outBytes, s32 unused) {
     s32 result;
     pfkGetSemaphore(sNandSlotLock);
     *outBytes = 0;
