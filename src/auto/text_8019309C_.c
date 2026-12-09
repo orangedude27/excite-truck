@@ -337,7 +337,7 @@ void fn_801933FC(void *owner, void *point) {
     fn_8019330C(point, point, (owner = *(void **)((char *)owner + 0x294), (void *)((char *)owner + 0x70)));
 }
 #pragma scheduling reset
-int fn_80193524(void *first, void *second) {
+int truckDirectionOverlap(void *first, void *second) {
     /* Returns nonzero if the objects' directions are not nearly parallel and their positions overlap along those directions. */
     extern float PSVECDotProduct(const void *, const void *);
     extern float lbl_8056215C;
@@ -394,7 +394,7 @@ void fn_801935EC(void *sound) {
             }
         }
         if ((*(unsigned int *)(other + 0x10) == 0x41434152 || *(unsigned int *)(other + 0x10) == 0x50434152) &&
-            fn_80193524(*(void **)(owner + 0x294), other))
+            truckDirectionOverlap(*(void **)(owner + 0x294), other))
             *(float *)(owner + 0x2A8) += lbl_80562168;
     }
     if (code < 0x3E8 && PSVECDotProduct(contactNormal, *(char **)(owner + 0x294) + 0x88) < lbl_80562144) {
