@@ -603,7 +603,7 @@ void fn_802EAA08(void) {
 }
 #pragma scheduling on
 #pragma pop
-int fn_802EAA58(int *arg0, int arg1) {
+int validateMp3StreamInfo(int *arg0, int arg1) {
     if (arg1 != 0) {
         switch (arg0[1]) {
         case 11025: case 22050: case 44100: break;
@@ -627,7 +627,7 @@ void fn_802EAB28(void) {
     extern void fn_802E9BCC(void *);
     extern void *fn_802E9BEC(long);
     extern void fn_802EAA08(void);
-    extern int fn_802EAA58(int *, int);
+    extern int validateMp3StreamInfo(int *, int);
     extern void fn_800C3D9C(long);
     extern long Abend_Log(char *, long);
     extern long *fn_802EA834(long, long *);
@@ -834,7 +834,7 @@ void fn_802EAB28(void) {
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x474, info[3]);
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x484, info[4]);
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x494, 4);
-                                if (fn_802EAA58(info, retries > 0) == 0) {
+                                if (validateMp3StreamInfo(info, retries > 0) == 0) {
                                     fn_800C3D9C(lbl_80560098);
                                     retries++;
                                     lbl_80560098 = zero;
