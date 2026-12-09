@@ -71,7 +71,7 @@ void fn_801294FC(s32 action, s32 controllerIndex) {
     recordInputHistory(action | ((controllerIndex << 12) & 0xF000));
 }
 
-void fn_80129508(void *arg0, s32 arg1, void *arg2) {
+void updateAnalogStickDirections(void *arg0, s32 arg1, void *arg2) {
     u8* inputState = (u8*)arg0;
     u8* inputSource = (u8*)arg2;
     s32 action = 0;
@@ -143,7 +143,7 @@ void fn_8012960C(void *state) {
     }
 }
 
-extern void fn_80129508(void *, s32, void *);
+extern void updateAnalogStickDirections(void *, s32, void *);
 #pragma use_lmw_stmw off
 void fn_80129690(void *arg0, s32 arg1, void *arg2)
 {
@@ -165,7 +165,7 @@ void fn_80129690(void *arg0, s32 arg1, void *arg2)
   ((u8 *) arg0)[8] = 0;
   if (active)
   {
-    fn_80129508(dst, arg1, params);
+    updateAnalogStickDirections(dst, arg1, params);
   }
   entries = (s32 *) lbl_804223C0;
   i = 0;
