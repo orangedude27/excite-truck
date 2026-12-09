@@ -51,7 +51,7 @@ extern void *lbl_8055EC1C;
 extern void *lbl_8055EC20;
 extern char lbl_8033ACE8[32];
 __declspec(section ".data") extern float s_floatEpsilon;
-extern void fn_801E8C84(float *);
+extern void getWindVector(float *);
 extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
 extern char *lbl_8033AC9C[5];
@@ -1285,7 +1285,7 @@ loop:
         float dz, dy, dx;
         windScale = *(float *)((char *)cloth + 0x40);
         windOffset = *(float *)((char *)cloth + 0x3C);
-        fn_801E8C84(windVec);
+        getWindVector(windVec);
         dx = windVec[0] * windScale;
         dy = windVec[1] * windScale;
         dz = windVec[2] * windScale;
@@ -1520,7 +1520,7 @@ FN_801F70D0_RETURN fn_801F70D0(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void fn_801E8C84(float *);
+extern void getWindVector(float *);
 #pragma push
 #pragma processor 750
 /* Apply the current wind force to each cloth entry, then step and draw it. */
@@ -1536,7 +1536,7 @@ void fn_801F7160(void *clothGroup) {
         float c, b, a;
         scale = *(float *)((char *)entry + 0x40);
         offset = *(float *)((char *)entry + 0x3C);
-        fn_801E8C84(&sp[0]);
+        getWindVector(&sp[0]);
         a = sp[0] * scale;
         b = sp[1] * scale;
         c = sp[2] * scale;

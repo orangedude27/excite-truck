@@ -110,7 +110,7 @@ void fn_802A6234();
 void fn_802A70E4(void *, f32 *);
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898, lbl_805648AC, lbl_805648B0;
-extern void fn_801E8C84(f32 *);
+extern void getWindVector(f32 *);
 extern float fn_802C9A50(void);
 static inline void Mtx33MultVec_802A6470(const f32 *m, const f32 *src, f32 *dst) {
     if (src == dst) {
@@ -1128,7 +1128,7 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     ratioY = *(f32 *)((u8 *)arg0 + 0x20);
     ratioX = ratioY / d;
     scale = ((f32 (*)(void))fn_802A4AD4)();
-    fn_801E8C84(&v.x);
+    getWindVector(&v.x);
     {
         f32 t = lbl_80564898 * scale;
         v.x = v.x * t;

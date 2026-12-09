@@ -1084,7 +1084,7 @@ void fn_801E89FC(void) {
 }
 #pragma opt_propagation reset
 /* Advances the global wind one step of its random walk.  gWind holds the unit
- * wind direction in [0..2] and its strength in [3] (fn_801E8C84 and fn_801E8CB8
+ * wind direction in [0..2] and its strength in [3] (getWindVector and fn_801E8CB8
  * hand them to the cloth/wind users).  Every axis takes a random offset of
  * +/-0.05; when the vertical component leaves +/-WIND_MAX_SLOPE the two
  * horizontal axes are pushed outward, along the way they already point, by
@@ -1173,7 +1173,7 @@ void fn_801E89FC(void) {
 }
 /* Scale the global unit direction (lbl_804881D8[0..2]) by its stored magnitude
  * (lbl_804881D8[3]) and write the resulting 3D vector to outVec. */
-void fn_801E8C84(float *outVec) {
+void getWindVector(float *outVec) {
     float magnitude = lbl_804881D8[3];
     outVec[0] = lbl_804881D8[0] * magnitude;
     outVec[1] = lbl_804881D8[1] * magnitude;
