@@ -2468,7 +2468,7 @@ void fn_801C821C(void) {
 #pragma scheduling on
 #pragma dont_inline on
 /* Clear the interlude include/exclude name lists, reset the interlude index, and refresh the interlude menu state. */
-void fn_801C8298(void) {
+void clearInterludeState(void) {
     strcpy(sInterludeWhoList, STR_EMPTY);
     strcpy(sInterludeWhoNotList, STR_EMPTY);
     sInterludeIndex = 0;
@@ -2501,7 +2501,7 @@ void appendAiThinkEntry(void) {
     *(s32 *)((char *)obj + 0x214) = sInterludeIndex;
     sprintf((char *)base + 0x238, lbl_80336FC4, *(f32 *)obj);
     qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
-    fn_801C8298();
+    clearInterludeState();
 }
 
 #pragma dont_inline off
@@ -3003,7 +3003,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x170)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C8298;
+  items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = lbl_8055E86C;
@@ -3017,7 +3017,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1b0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C8298;
+  items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = lbl_8055E86C;
@@ -3031,7 +3031,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x180)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C8298;
+  items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = lbl_8055E86C;
@@ -3045,7 +3045,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x190)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C8298;
+  items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = lbl_8055E86C;
@@ -3059,7 +3059,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1a0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C8298;
+  items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = lbl_8055E86C;
