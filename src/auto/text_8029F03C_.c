@@ -74,7 +74,7 @@ extern int fn_801EF024(void *);
 extern void fn_8029FDDC(void);
 extern void fn_8029FFBC(void);
 extern int fn_802A0720(int *, int);
-extern int handleEffectEvent(Unk802A0794Params *);
+extern int handleEffectEvent(EffectEventParams *);
 extern void fn_802A002C(void);
 extern int GetRacerCount(void);
 extern void fn_8029FEF8(void);
