@@ -9,7 +9,7 @@ __declspec(section ".sdata") extern const char lbl_8055B2A8[], lbl_8055B2B0[], l
 extern s32 lbl_8055EC48;
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
-extern "C" s32 lbl_8055EC64;
+extern "C" s32 activeAnimCount;
 extern "C" const char lbl_8033AFDC[];
 extern "C" const f32 lbl_80562FF8;
 extern "C" {
@@ -1896,7 +1896,7 @@ extern "C" void fn_8020401C(void);
 __declspec(section ".sdata") extern const char lbl_8055B390[];
 extern "C" void initStaticGobSubsystem(void *context) {
     /* Initializes global subsystem state, logs setup strings, allocates a small handle slot, and registers callbacks. */
-    extern s32 lbl_8055EC64;
+    extern s32 activeAnimCount;
     extern void *lbl_8055EC68;
     extern void *staticGobListDrawLast;
     extern u8 lbl_8055EC42;
@@ -1923,7 +1923,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
         *(s32 *)allocated = zero;
     lbl_8055EC74 = (void **)allocated;
     lbl_8055EC78 = 0x2710;
-    lbl_8055EC64 = zero;
+    activeAnimCount = zero;
     lbl_8055EC68 = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
     lbl_8055EC70 = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
     ((void (*)(void *))fn_8020401C)(context);
@@ -2140,7 +2140,7 @@ extern "C" void fn_80203FF8(void);
  * stopped swap as the object comes within its radius carrying the tag of the
  * load pass now in effect -- the second byte of lbl_8055EC40, which
  * fn_801FC274 stamps new objects with its first -- and each playing object
- * holds one of the slots lbl_8055EC64 counts against the cap fn_801E7698
+ * holds one of the slots activeAnimCount counts against the cap fn_801E7698
  * returns (8).  A node with several clips picks a new one when the running
  * clip ends.  The sound entries of the other list, lbl_8055EC6C, are then
  * switched on or off by that same tag, and the end-of-pass hook fn_80203FF8
@@ -2178,7 +2178,7 @@ extern "C" void fn_80203FF8(void);
                 /* playing, but out of range or left behind by the load pass:
                  * stop it and give the tracked-object slot back */
                 if (active == 0) {
-                    lbl_8055EC64 = lbl_8055EC64 - 1;
+                    activeAnimCount = activeAnimCount - 1;
                     *(s32 *)(node + 0x60) = stateStopped;
                     /* setAnim(node, stateStopped): the stopped state plays no
                      * clip at all, any other state picks one at random */
@@ -2192,8 +2192,8 @@ extern "C" void fn_80203FF8(void);
             case 1:
                 /* stopped and now in range: start it, while the tracked-object
                  * cap (fn_801E7698) leaves room */
-                if (active != 0 && lbl_8055EC64 < fn_801E7698()) {
-                    lbl_8055EC64 = lbl_8055EC64 + 1;
+                if (active != 0 && activeAnimCount < fn_801E7698()) {
+                    activeAnimCount = activeAnimCount + 1;
                     *(s32 *)(node + 0x60) = statePlaying;
                     if (statePlaying != 1) {
                         s32 clip = ((s32 (*)(s32, s32, s32))fn_80129D90)(statePlaying, statePlaying, *(s32 *)(node + 0x54));

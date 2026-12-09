@@ -313,17 +313,14 @@ void fn_801E6CD0(void *arg0, void *arg1, float farg0)
   float *dst;
   float *src;
   s32 i;
-  double b;
-  double c;
-  double d;
+  double v[4];
   u32 sp8;
-  double a;
   const char *messages = lbl_80339A20;
   *((void **) (((u8 *) arg0) + 0x10)) = arg1;
   *((s32 *) (((u8 *) arg0) + 0x18)) = 0;
   *((s32 *) (((u8 *) arg0) + 0x1C)) = -1;
   *((float *) (((u8 *) arg0) + 0x38)) = -farg0;
-  if ((arg1 != 0) && ((*((s32 *) (((u8 *) arg1) + 8))) > (*((s32 *) (((u8 *) arg0) + 8)))))
+  if ((arg1 != 0) && ((*((s32 *) (((u8 *) arg0) + 8))) < (*((s32 *) (((u8 *) arg1) + 8)))))
   {
     Abend_Panic(messages + 0x80);
   }
@@ -332,20 +329,26 @@ void fn_801E6CD0(void *arg0, void *arg1, float farg0)
   i = 0;
   while (i < ((*((s32 *) (((u8 *) arg0) + 8))) + 1))
   {
-    a = src[0x53C / 4];
+    v[0] = src[0x53C / 4];
     i++;
-    dst[4] = a;
-    b = src[0x540 / 4];
-    dst[5] = b;
-    c = src[0x544 / 4];
-    dst[6] = c;
-    d = src[0x548 / 4];
+    dst[4] = v[0];
+    v[1] = src[0x540 / 4];
+    dst[5] = v[1];
+    v[2] = src[0x544 / 4];
+    dst[6] = v[2];
+    v[3] = src[0x548 / 4];
     src += 4;
-    dst[7] = d;
-    dst[0] = (float) a;
-    dst[1] = (float) b;
-    dst[2] = (float) c;
-    dst[3] = (float) d;
+    dst[7] = v[3];
+    {
+      float t0 = (float) v[0];
+      float t1 = (float) v[1];
+      float t2 = (float) v[2];
+      float t3 = (float) v[3];
+      dst[0] = t0;
+      dst[1] = t1;
+      dst[2] = t2;
+      dst[3] = t3;
+    }
     dst[9] = -farg0;
     dst[8] = -farg0;
     dst += 10;
@@ -576,7 +579,7 @@ s32 fn_801E7650(void *arg0) {
 }
 
 /* RealName: GetMaxTrackedObjects — returns the cap (8) used to clamp the
- * nearby-object counter lbl_8055EC64 in updateStageDistanceAnims. */
+ * nearby-object counter activeAnimCount in updateStageDistanceAnims. */
 int fn_801E7698(void) {
     return 8;
 }
