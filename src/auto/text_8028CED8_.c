@@ -6,7 +6,7 @@ __declspec(section ".data") extern int sSkidHandlers;
 extern int sSkidHandlerCount;
 extern int lbl_8055F724;
 extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
-extern float lbl_8055F710, sSkidClipScale, lbl_805643EC;
+extern float lbl_8055F710, sSkidClipScale, sSkidWidthScale;
 extern float GetPlayerSpeed(int);
 extern float fn_802C9A4C(float);
 extern void fn_802C9648(float);
@@ -88,7 +88,7 @@ void drawSkidMarks(void) {
         savedTime = fn_802C9A4C(lbl_8055F710);
         fn_802C9648(sSkidClipScale);
         entry = &sSkidHandlers;
-        scale = lbl_805643EC;
+        scale = sSkidWidthScale;
         for (i = 0; i < *(volatile int *)&sSkidHandlerCount; i++) {
             if (entry[6] > 1) {
                 DrawList_ResetAndBeginMode2(entry[0]);
