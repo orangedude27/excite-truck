@@ -66,7 +66,7 @@ extern s32 lbl_804B31E0[];
 extern s32 lbl_8055F6C0;
 extern f32 getActiveTimeSeconds(void);
 extern s32 fn_80214AF0(s32);
-extern s32 lbl_8055F6C4;
+extern s32 gCarEffectTable;
 extern s32 lbl_80488648[];
 extern s32 fn_801EE0C8(s32);
 extern s32 findMRJTItemValue(s32, s32);
@@ -660,7 +660,7 @@ s32 getTrackNote(s32 table, s32 index) {
 
 /* Looks up the per-car effect entry for the given instance pointer and forwards the request. */
 void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
-    s32 index = (instancePtr - lbl_8055F6C4) / 40;
+    s32 index = (instancePtr - gCarEffectTable) / 40;
     s32 effectId;
     if ((unsigned int)index < 8U)
         effectId = lbl_80488648[index];
@@ -678,11 +678,11 @@ void initCarEffectTable(void) {
     extern int getCarRecord(int);
     extern int fn_801EE0C8(int);
     extern int lbl_80488648[];
-    extern int lbl_8055F6C4;
+    extern int gCarEffectTable;
     extern char lbl_80348A74[];
     int entryCount = fn_801EA994();
     int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
-    lbl_8055F6C4 = constructNewArray(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
+    gCarEffectTable = constructNewArray(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
     {
         int *idCursor = lbl_80488648;
         int entryOffset;
@@ -700,7 +700,7 @@ void initCarEffectTable(void) {
             else
                 tableId = 0;
             effectId = fn_801EE0C8(tableId);
-            fn_80287CE8(lbl_8055F6C4 + entryOffset,
+            fn_80287CE8(gCarEffectTable + entryOffset,
                         (void *)(carEntry + 0x88), effectId,
                         *(int *)(carEntry + 0xB8));
         }
@@ -717,8 +717,8 @@ void initCarEffectTable(void) {
 void fn_802881D4(void) {
     /* Tear down the global per-car effect table: run the entry destructor
        (fn_80287C80) over every element and free the array, then clear it. */
-    freeArrayWithCallback(lbl_8055F6C4, fn_80287C80);
-    lbl_8055F6C4 = 0;
+    freeArrayWithCallback(gCarEffectTable, fn_80287C80);
+    gCarEffectTable = 0;
 }
 
 s32 getNoteTrack(s32 index) {
