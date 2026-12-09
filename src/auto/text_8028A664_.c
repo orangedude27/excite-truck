@@ -88,7 +88,7 @@ extern f32 getGameTimeSeconds(void);
 extern s32 lbl_804B32B8[];
 
 /* Queue of live explosion-effect instances, at lbl_804B32B8. fn_8028AA6C
-   appends one per explosion (fn_8028BA44's callback), fn_8028AB14 plays and
+   appends one per explosion (fn_8028BA44's callback), updateExplosionSpawns plays and
    retires them; all 16 slots plus the count are cleared on init. */
 struct FxSpawn {
     f32 spawnTime;                  /* +0x00 game time the effect started */
@@ -206,7 +206,7 @@ extern void *effectEmitter;
 extern struct Obj8028 { void **vtable; } *terrainChunkTable[];
 extern void refreshSplatEmitterTransform(s32);
 extern void fn_8028CA70(s32);
-extern void fn_8028AB14(void);
+extern void updateExplosionSpawns(void);
 
 /* Effect-subsystem draw objects created in initEffectResources: f6f0/f6f4 are the two
    paint-splat emitters, f6f8 is the rotating 3-D trail emitter. The three draw
@@ -216,7 +216,7 @@ extern void fn_8028AB14(void);
 #define gTrailEmitter    glassShardSystem
 #define drawSplatEmitter refreshSplatEmitterTransform
 #define drawTrailEmitter fn_8028CA70
-#define updateSpawnQueue fn_8028AB14
+#define updateSpawnQueue updateExplosionSpawns
 extern void fn_8028BD5C(s32);
 extern void fn_8028BFEC(s32);
 extern void updateGlassShards(s32);
@@ -438,7 +438,7 @@ extern s32 updateFXSequence(void *sequence, void *pos, f32 elapsed);
 /* Advances every live explosion in the spawn queue: each instance's FXSequence is
    played at its spawn position for the time since it started, and instances whose
    sequence has finished are dropped, the last queued one moving into their slot. */
-void fn_8028AB14(void) {
+void updateExplosionSpawns(void) {
     f32 now = getGameTimeSeconds();
     struct FxSpawn *spawn = (struct FxSpawn *)lbl_804B32B8;
     s32 i = 0;
