@@ -279,7 +279,7 @@ typedef struct {
     int width2;
     int height2;
 } CanvasConfig;
-void fn_802DB168(void) {
+void drawLoadingScreen(void) {
     /* LOADING screen: clear the external framebuffer to a gray background, install a canvas over it, draw the centered "LOADING" label, then present the frame. */
     #pragma scheduling invalid_target
     CanvasConfig canvas;
