@@ -142,7 +142,7 @@ void* fn_802B8DF8(void* arg0, s32 arg1) {
 
 /* Load a texture from the given path when the DVD/file system is available.
  * Returns the texture handle, or -2 if the path is null or unavailable. */
-int fn_802B8E50(int path) {
+int loadTextureFromPath(int path) {
     int valid = 0;
     if (path != 0 && fn_8012C33C() != 0) valid = 1;
     if (valid != 0) return RegisterTextureByName(path, 0);
@@ -203,7 +203,7 @@ void *acquireRenderEntry(int slot, void *source) {
             entry->name = name;
             data = *(void * volatile *)((char *)source + 8);
             if (*(volatile signed char *)name != 0)
-                state = fn_802B110C((void *)fn_802B8E50, name);
+                state = fn_802B110C((void *)loadTextureFromPath, name);
             else
                 state = -2;
             entry->state = state;
@@ -1391,7 +1391,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     entry=(int *)operatorNew(0x10,&sXlteTypeTag);
     if(entry) {
         entry[0]=(int)name;
-        if ((signed char)*name) state=fn_802B110C((void *)fn_802B8E50,name);
+        if ((signed char)*name) state=fn_802B110C((void *)loadTextureFromPath,name);
         else state=-2;
         entry[1]=state;
         if(state==-2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg,name);
@@ -1576,7 +1576,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
             entry[0] = (int)name;
-            if ((signed char)*name) state = fn_802B110C((void *)fn_802B8E50, name);
+            if ((signed char)*name) state = fn_802B110C((void *)loadTextureFromPath, name);
             else state = -2;
             entry[1] = state;
             if (state == -2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg, name);
@@ -1994,7 +1994,7 @@ extern int fn_802B110C(void *, char *);
 extern int releaseTextureRef(void);
 extern int Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
-extern int fn_802B8E50(int);
+extern int loadTextureFromPath(int);
 #pragma push
 #pragma scheduling invalid_target
 void fn_802BB674(char *arg0, int arg1) {
@@ -2006,7 +2006,7 @@ void fn_802BB674(char *arg0, int arg1) {
         if (*(volatile int *)&entry->state != -2) releaseTextureRef();
         first = *arg0;
         result = -2;
-        if (first != 0) result = fn_802B110C(fn_802B8E50, arg0);
+        if (first != 0) result = fn_802B110C(loadTextureFromPath, arg0);
         entry->state = -2;
         entry->state = result;
         entry->name = arg0;
