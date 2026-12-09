@@ -15,7 +15,7 @@ extern int drCreateTexture(void *, unsigned int);
 extern int nullTextureName;
 extern int texListHeapName;
 extern int operatorNewArray(int, int *);
-extern void fn_802CB424(void);
+extern void createTextureManager(void);
 extern void Abend_Log(const char *, ...);
 extern int fn_802D92B8(int);
 extern int lightmapTextureSlot;
@@ -70,7 +70,7 @@ typedef struct SimpleHeap {
     register int lightmapRecord;
 
     gTextureSlotTable = operatorNewArray(0x9800, &texListHeapName);
-    fn_802CB424();
+    createTextureManager();
     slotIndex = 0;
     slotOffset = 0;
     do {
@@ -938,7 +938,7 @@ int createRenderTargetTexture(int width, int height, int unused, int flagsMask) 
 
 #pragma unroll off
 #pragma ctrloop on
-void fn_802CB424(void)
+void createTextureManager(void)
 {
   typedef struct Node
   {
