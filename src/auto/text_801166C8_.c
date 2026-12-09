@@ -744,7 +744,7 @@ s32 fn_80117598(s32 node, s32 tickCount) {
 #pragma opt_propagation reset
 /* Tick-list "finish" callback for the audio stream manager, registered by
  * fn_8011BEC8 at the manager's node (mgr+0x340) alongside the check callback
- * fn_80117598. The periodic tick driver (fn_8011BD20) calls it once per alarm
+ * fn_80117598. The periodic tick driver (tickWorkManager) calls it once per alarm
  * with the running tick count. Recovers the manager base from the node pointer
  * (mgr = node - 0x340), refills the active output streams via BinkMgr_RefillStreams when
  * any are open (mgr+0x2E8 entry count), then records the tick count at mgr+0x33C.
@@ -3789,7 +3789,7 @@ void fn_8011BCAC(void **head, void *node) {
  * that order with the new tick count.  A mid-pass state change aborts the run. */
 #pragma push
 #pragma opt_propagation off
-void fn_8011BD20(s32 manager) {
+void tickWorkManager(s32 manager) {
     struct TickListener {
         struct TickListener *next;
         struct TickListener *orderedNext;
@@ -3836,14 +3836,14 @@ void fn_8011BD20(s32 manager) {
 }
 #pragma pop
 /* OS alarm handler: recovers the owner object (alarm at +8), and if it has an
- * active work flag at +0x30, runs fn_8011BD20 on it with interrupts disabled. */
+ * active work flag at +0x30, runs tickWorkManager on it with interrupts disabled. */
 void fn_8011BDF0(s32 alarmPtr) {
     s32 owner;
     s32 savedInterrupts;
     owner = alarmPtr - 8;
     if (owner != 0 && *(s32 *)(owner + 0x30) != 0) {
         savedInterrupts = OSEnableInterrupts();
-        fn_8011BD20(owner);
+        tickWorkManager(owner);
         OSRestoreInterrupts(savedInterrupts);
     }
 }
