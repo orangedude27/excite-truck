@@ -372,7 +372,7 @@ s32 fn_8013705C(f32 valueA, f32 valueB) {
 extern float PSVECDotProduct(const void *, const void *);
 #pragma push
 #pragma scheduling on
-s32 fn_80137078(const void *arg0, const void *arg1, f32 farg0, f32 farg1)
+s32 separatingAxisTest(const void *arg0, const void *arg1, f32 farg0, f32 farg1)
 {
   struct { f32 x, y, z; } a, b, c;
   a.x = (*((f32 *) (((char *) arg0) + 0x18)) * farg0) + *((f32 *) (((char *) arg0) + 0x24));
@@ -397,8 +397,8 @@ s32 fn_80137140(s32 indexA, s32 indexB) {
     objB = getRegisteredObject(indexB);
     modelA = fn_802C6C34(*(s32 *)(objA + 0x59C));
     modelB = fn_802C6C34(*(s32 *)(objB + 0x59C));
-    return fn_80137078((void *)(objA + 0x3C), (void *)(objB + 0x3C), *(f32 *)(modelA + 0x40), *(f32 *)(modelB + 0x3C)) &&
-           fn_80137078((void *)(objB + 0x3C), (void *)(objA + 0x3C), *(f32 *)(modelB + 0x40), *(f32 *)(modelA + 0x3C));
+    return separatingAxisTest((void *)(objA + 0x3C), (void *)(objB + 0x3C), *(f32 *)(modelA + 0x40), *(f32 *)(modelB + 0x3C)) &&
+           separatingAxisTest((void *)(objB + 0x3C), (void *)(objA + 0x3C), *(f32 *)(modelB + 0x40), *(f32 *)(modelA + 0x3C));
 }
 
 extern void *fn_80137C54(int);
