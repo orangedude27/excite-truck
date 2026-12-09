@@ -8,7 +8,7 @@
  * creates one from a texture name, fn_8022F2FC finds it by name,
  * fn_8022F364/fn_8022F77C add and remove list nodes, and drawOverlayQuad draws
  * one.  gCurrentQuad holds the "current" settings a quad is copied in and
- * out of (setCurrentOverlayQuad / fn_8022F548).
+ * out of (setCurrentOverlayQuad / copyCurrentOverlayQuad).
  */
 
 /* Affine transform in the row-vector convention: three basis rows followed by
@@ -228,7 +228,7 @@ void *quad;
  * Copies a configuration/state record from the global gCurrentQuad buffer into dst.
  * Mirrors setCurrentOverlayQuad's field layout but reads from the global buffer (omits string copy and 0x30 write).
  */
-void fn_8022F548(void *dstArg) {
+void copyCurrentOverlayQuad(void *dstArg) {
     struct Pair { unsigned int a; unsigned int b; };
     unsigned int *srcWords = (unsigned int *)gCurrentQuad;
     struct Pair *dstPairs = (struct Pair *)dstArg;
@@ -326,7 +326,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
         *(int *)((char *)quad + 0x84) = width;
         *(int *)((char *)quad + 0x88) = height;
     } else {
-        fn_8022F548(quad);
+        copyCurrentOverlayQuad(quad);
     }
     fn_8022F364(quad);
     return quad;
