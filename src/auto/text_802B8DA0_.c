@@ -99,7 +99,7 @@ void fn_802B9FC0(void *);
 int fn_80128668(void *);
 void freeArrayWithCallback(int, void (*)(void));
 extern char lbl_804BFFE8[];
-extern int lbl_804C0088[];
+extern int sRenderEntryCache[];
 extern char lbl_8055CEC8;
 extern int lbl_8055CECC;
 extern char lbl_8034AA2C[];
@@ -188,7 +188,7 @@ void *acquireRenderEntry(int slot, void *source) {
         void **items;
         int count;
     };
-    void **table = (void **)lbl_804C0088;
+    void **table = (void **)sRenderEntryCache;
     struct Entry *entry = (struct Entry *)table[slot];
     void *data;
     char *name;
@@ -817,7 +817,7 @@ void fn_802B9B68(void) {
 
     fn_802B8AE0(base + 0xC, &lbl_8055FA6C);
     fn_802B8AE0(base + 0x18, &lbl_8055FA70);
-    memset(lbl_804C0088, 0, 0x10);
+    memset(sRenderEntryCache, 0, 0x10);
     manager = operatorNew(0x14, base + 0x24);
     if (manager != 0) {
         memory = ((void *(*)(int, void *))operatorNewArray)(0x5010, &lbl_8055CEF0);
@@ -1988,7 +1988,7 @@ clear_nodes:
 }
 #pragma pop
 
-extern int lbl_804C0088[];
+extern int sRenderEntryCache[];
 extern char lbl_8034AA50[];
 extern int fn_802B110C(void *, char *);
 extern int releaseTextureRef(void);
@@ -1999,7 +1999,7 @@ extern int fn_802B8E50(int);
 #pragma scheduling invalid_target
 void fn_802BB674(char *arg0, int arg1) {
     struct Entry { char *name; int state; };
-    struct Entry *entry = ((struct Entry **)lbl_804C0088)[arg1];
+    struct Entry *entry = ((struct Entry **)sRenderEntryCache)[arg1];
     int result;
     char first;
     if (entry != 0 && stricmp(entry->name, arg0) != 0) {
