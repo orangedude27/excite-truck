@@ -61,7 +61,7 @@ extern s32 lbl_8055FC00; /* the canvas the gxCanvas* routines below draw on:
                            *  rowBytes; s32 minX, minY, maxX, maxY;} — format 5 keeps 4-byte pixels
  *  (rowBytes = width * 4), every other format 2-byte ones; +0x14..+0x20 is
  *  the clip rectangle fn_802C3130/fn_802C307C test against */
-extern void fn_802C3754(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void gxCanvasBlitRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void fn_802DB2C8(void);
 extern void gxCanvasFillRect16(s32, s32, s32, s32, u32);
 extern void gxCanvasFillRectRGBA(s32, s32, s32, s32, u32);
@@ -490,7 +490,7 @@ void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
  * dstCanvas at (dstLeft,dstTop), picking the routine that matches the two pixel
  * formats: 16-bit -> 16-bit, 4-byte -> 4-byte, 16-bit -> 4-byte or
  * 4-byte -> 16-bit.  A format-6 canvas takes none of them: "unsupported copy". */
-void fn_802C3754(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
+void gxCanvasBlitRect(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
                  s32 dstCanvas, s32 dstLeft, s32 dstTop) {
     u8 srcFormat = *(u8 *)srcCanvas;
     s32 is16Bit = 0;
@@ -922,7 +922,7 @@ void fn_802C40B8(GxCanvas *canvas, s32 dstX, s32 dstY) {
         fn_802DB2C8();
         return;
     }
-    fn_802C3754((s32)canvas, 0, 0, canvas->width, canvas->height,
+    gxCanvasBlitRect((s32)canvas, 0, 0, canvas->width, canvas->height,
         lbl_8055FC00, dstX, dstY);
 }
 
