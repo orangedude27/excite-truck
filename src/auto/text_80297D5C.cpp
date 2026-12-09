@@ -2424,7 +2424,7 @@ extern "C" void* fn_8029B938(void* arg0) {
     return arg0;
 }
 
-extern "C" void fn_8029BEF8(void *);
+extern "C" void createTorchFireEffect(void *);
 extern "C" int fn_8029C190(void*);
 extern "C" int Event_RegisterHandler(void*, int);
 
@@ -2577,7 +2577,7 @@ done:
 extern "C" int fn_8029BD14(int object) {
     /* Construct a TorchFireMan: build the "torch fire" effect it owns, register
        fn_8029C190 as the event-9 callback, and return the object. */
-    fn_8029BEF8((void*)object);
+    createTorchFireEffect((void*)object);
     Event_RegisterHandler((void*)fn_8029C190, 9);
     return object;
 }
@@ -2593,7 +2593,7 @@ extern "C" void* fn_8029BD54(void* object, int deletingFlag) {
     return object;
 }
 
-extern "C" void fn_8029BEF8(void *);
+extern "C" void createTorchFireEffect(void *);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
 extern "C" void* getNoteTrack(int);
@@ -2606,7 +2606,7 @@ extern "C" void fn_8029BDB8(void *torchFireMan) {
 }
 
 extern "C" void fn_80288A58(void*, float*);
-extern "C" void fn_8029BEF8(void *);
+extern "C" void createTorchFireEffect(void *);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
 extern "C" void* getNoteTrack(int);
@@ -2699,7 +2699,7 @@ void fn_8029BE54(void *arg0, void *arg1)
   *((int *) (((char *) arg0) + 0xA4)) = (*((int *) (((char *) arg0) + 0xA4))) + 1;
 }
 /* Build and create the "torch fire" effect (lbl_80349450), storing the result in out. */
-extern "C" void fn_8029BEF8(void *out) {
+extern "C" void createTorchFireEffect(void *out) {
     unsigned char raw[0xA8];
     float b4, b0, g, f, e, d, y, x, c;
     int one, size, size2, count;
