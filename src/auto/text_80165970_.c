@@ -423,39 +423,40 @@ int fn_8016616C(void) {
 extern "C" float GetRacerProgressTime(void *racer);
 extern "C" float GetRacerProgressTime(void *racer) {
     /* Course-progress time of `racer` relative to the player's racer: reads both
-     * racers' progress floats (getState() + 0x48) and racer indices (getProgress()
-     * + 4). When the index order and the progress order disagree, the trailing
-     * racer's progress is wrapped by one course length (getPathProgress()), so the
-     * difference counts lapped cars correctly. Returns objProgress - refProgress
-     * plus the difficulty-setting time offset at lbl_8042FE38 + 0x58. */
+     * racers' progress floats (getProgressState() + 0x48) and racer indices
+     * (getProgressInfo() + 4). When the index order and the progress order
+     * disagree, the trailing racer's progress is wrapped by one course length
+     * (getPathProgress()), so the difference counts lapped cars correctly.
+     * Returns relativeProgress plus the difficulty-setting time offset at
+     * lbl_8042FE38 + 0x58. */
     class RacerObject {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual void *getProgress(); /* slot 0x10: +4 = racer index, +0x10 = progress count */
-        virtual void v3();
-        virtual void *getState();    /* slot 0x18: +0x48 = progress float */
-        virtual void v5();
-        virtual void v6();
+        virtual void unused0();
+        virtual void unused1();
+        virtual void *getProgressInfo(); /* slot 0x10: +4 = racer index, +0x10 = progress count */
+        virtual void unused3();
+        virtual void *getProgressState(); /* slot 0x18: +0x48 = course-progress float */
+        virtual void unused5();
+        virtual void unused6();
     };
-    float result;
-    float refProgress;
-    float objProgress;
-    int objIndex;
-    RacerObject *refRacer;
+    float relativeProgress;
+    float playerProgress;
+    float racerProgress;
+    int racerIndex;
+    RacerObject *playerRacer;
 
-    refRacer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
-    refProgress = *(float *)((char *)refRacer->getState() + 0x48);
-    objProgress = *(float *)((char *)((RacerObject *)racer)->getState() + 0x48);
-    objIndex = *(int *)((char *)((RacerObject *)racer)->getProgress() + 4);
-    if (*(int *)((char *)refRacer->getProgress() + 4) < objIndex) {
-        if (refProgress < objProgress) refProgress += ((float (*)(void))getPathProgress)();
-        result = objProgress - refProgress;
+    playerRacer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
+    playerProgress = *(float *)((char *)playerRacer->getProgressState() + 0x48);
+    racerProgress = *(float *)((char *)((RacerObject *)racer)->getProgressState() + 0x48);
+    racerIndex = *(int *)((char *)((RacerObject *)racer)->getProgressInfo() + 4);
+    if (*(int *)((char *)playerRacer->getProgressInfo() + 4) < racerIndex) {
+        if (playerProgress < racerProgress) playerProgress += ((float (*)(void))getPathProgress)();
+        relativeProgress = racerProgress - playerProgress;
     } else {
-        if (objProgress < refProgress) objProgress += ((float (*)(void))getPathProgress)();
-        result = objProgress - refProgress;
+        if (racerProgress < playerProgress) racerProgress += ((float (*)(void))getPathProgress)();
+        relativeProgress = racerProgress - playerProgress;
     }
-    return result + *(float *)((char *)&lbl_8042FE38 + 0x58);
+    return relativeProgress + *(float *)((char *)&lbl_8042FE38 + 0x58);
 }
 #pragma cplusplus reset
 #pragma processor reset
