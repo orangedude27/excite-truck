@@ -7055,7 +7055,7 @@ void fn_80122518(s32 arg0, u8 *arg1, void *arg2) {
 }
 
 extern void fftApplyTwiddles(s32, volatile f32 *, f32 *);
-void fftSplitRecursive(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
+/* Recursively splits a complex FFT block into four quarters, applying stage twiddles, falling back to the flat leaf transform for blocks of 0x200 or less. */ void fftSplitRecursive(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
     s32 halfLength;
     s32 quarterLength = length >> 2;
     /* Recursively split a complex FFT block into four quarters, applying the
