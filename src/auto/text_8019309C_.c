@@ -464,7 +464,7 @@ extern void fn_801352B8(void *);
 extern float lbl_80562144, lbl_80562180;
 extern const char lbl_80333348[];
 #pragma cplusplus on
-extern "C" void *fn_801938F4(void *driver) {
+extern "C" void *constructAIDriver(void *driver) {
     /* Construct an AI driver: install its vtable, set default state fields,
      * initialize its two embedded subobjects, and reset their controllers. */
 #pragma scheduling invalid_target
