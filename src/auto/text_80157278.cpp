@@ -4828,7 +4828,7 @@ extern "C" f32 lbl_80561790;
 
 #pragma push
 #pragma processor 750
-extern "C" void updateDriftSound(void *tracker, void *truck) {
+/* One frame of the drift tracker's sound switch: while the truck still slides sideways at speed the drift sound keeps playing; otherwise the tracker asks that sound to stop. */ extern "C" void updateDriftSound(void *tracker, void *truck) {
     // One frame of the drift tracker's sound switch: while the truck is still
     // sliding sideways at speed its drift sound keeps playing, and as soon as
     // it is not, the tracker asks that sound to stop.  A drift counts when the
