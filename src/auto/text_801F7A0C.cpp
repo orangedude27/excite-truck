@@ -2250,26 +2250,26 @@ extern "C" void *staticGobListDrawLast;
 extern "C" void *lbl_8055EC5C;
 extern "C" u8 lbl_8055EC40;
 #pragma scheduling invalid_target
-extern "C" void drawModelNodes(void) {
+/* Submit each active GOB-list node's model for drawing (view-culled), then draw the model of every animation node whose type byte matches the global flag. */ extern "C" void drawModelNodes(void) {
     /* Iterates two global lists: for each active node in the first list triggers fn_802C70AC when enabled, and for each node in the second list matching lbl_8055EC40's second byte calls fn_801E75C8. */
-    void *node;
-    void *otherNode;
-    node = staticGobListDrawLast;
-    while (node != 0) {
-        if (*((u8 *)node + 0x41) == 0 &&
-            *((u8 *)node + 0x40) != 0 &&
+    void *gobNode;
+    void *animNode;
+    gobNode = staticGobListDrawLast;
+    while (gobNode != 0) {
+        if (*((u8 *)gobNode + 0x41) == 0 &&
+            *((u8 *)gobNode + 0x40) != 0 &&
             fn_801F7A0C() != 0) {
-            fn_802C70AC(*(s32 *)node, *(void **)((u8 *)node + 0x34) ? *(void **)((u8 *)node + 0x34) : (u8 *)node + 4, -1, -0xF);
+            fn_802C70AC(*(s32 *)gobNode, *(void **)((u8 *)gobNode + 0x34) ? *(void **)((u8 *)gobNode + 0x34) : (u8 *)gobNode + 4, -1, -0xF);
         }
-        node = *(void **)((u8 *)node + 0x44);
+        gobNode = *(void **)((u8 *)gobNode + 0x44);
     }
-    otherNode = lbl_8055EC5C;
-    while (otherNode != 0) {
+    animNode = lbl_8055EC5C;
+    while (animNode != 0) {
         if (fn_801F7A0C() != 0 &&
-            *(u8 *)((u8 *)otherNode + 0x58) == *((u8 *)&lbl_8055EC40 + 1)) {
-            fn_801E75C8(*(s32 *)((u8 *)otherNode + 0x30), otherNode);
+            *(u8 *)((u8 *)animNode + 0x58) == *((u8 *)&lbl_8055EC40 + 1)) {
+            fn_801E75C8(*(s32 *)((u8 *)animNode + 0x30), animNode);
         }
-        otherNode = *(void **)((u8 *)otherNode + 0x68);
+        animNode = *(void **)((u8 *)animNode + 0x68);
     }
 }
 
