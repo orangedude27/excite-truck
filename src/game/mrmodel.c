@@ -1950,15 +1950,15 @@ extern void StackAlloc_queueMtx(void);
    (records of 0x30 bytes per element, tagged kind 7). */
 void fn_802C7A38(void) { StackAlloc_queueMtx(); }
 
-extern void fn_802DA918(void);
-/* Tail-call thunk: branches to the stack-allocator helper fn_802DA918, which
+extern void queueBoneVec3(void);
+/* Tail-call thunk: branches to the stack-allocator helper queueBoneVec3, which
  * queues a three-float record {x, y, 1/(z*z)} in the BoneHandleAlloc arena.
  * The float arguments (f1-f3) pass straight through the branch; callers use
  * this as void *(*)(float, float, float). */
-void fn_802C7A3C(void) { fn_802DA918(); }
+void fn_802C7A3C(void) { queueBoneVec3(); }
 
 extern void StackAlloc_queueMtx(void);
-extern void fn_802DA918(void);
+extern void queueBoneVec3(void);
 extern void fn_802DA550(void);
 /* Tail-call thunk: branches straight to fn_802DA550, the stack-allocator helper
  * callers know as NewPartKey, which allocates a part-name key record. All six

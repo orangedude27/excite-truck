@@ -806,7 +806,7 @@ extern char lbl_80346798[];
 #pragma scheduling on
 /* Queue a fixed three-float record (kind 7) in the BoneHandleAlloc arena: the
  * payload is {x, y, 1/(z*z)} and the block always occupies 0x2c bytes. */
-void *fn_802DA918(float x, float y, float z) {
+void *queueBoneVec3(float x, float y, float z) {
     /* Queue one Vec3 {x, y, 1/(z*z)} at index 1 of the shared bone vector table
      * lbl_804DB068 through the BoneHandleAlloc arena; returns 0 if it is full. */
     float payload[3];
