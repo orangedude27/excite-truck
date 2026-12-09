@@ -118,7 +118,7 @@ int fn_8024C524(void) {
 #pragma dont_inline reset
 void writeMemCardSaveImage(void);
 void fn_8000DA80(void);
-int fn_8023FAD4(void *, int);
+int showNameEnterDialog(void *, int);
 extern int lbl_8055F2C4;
 extern char lbl_80343F78[];
 extern char lbl_80343F68[];
@@ -143,7 +143,7 @@ int fn_8024C578(int slot) {
         s.w[2] = 0;
         s.w[3] = 0;
         s.h = 0;
-        if (fn_8023FAD4(&s, 0x12) != 0) {
+        if (showNameEnterDialog(&s, 0x12) != 0) {
             selectIdentSlot(slot);
             fn_8000DA80();
             fn_8000DA1C(&s);

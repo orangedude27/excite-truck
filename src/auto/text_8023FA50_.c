@@ -55,7 +55,7 @@ void fn_8023FA9C(void) {
     UIWindow_ShowGroup(UI_GROUP_MAIN_MENU);
 }
 
-int fn_8023FAD4(char *arg0, int arg1) {
+int showNameEnterDialog(char *arg0, int arg1) {
     #pragma use_lmw_stmw off
     struct Header {
         int v[5];
@@ -140,7 +140,7 @@ int fn_8023FAD4(char *arg0, int arg1) {
 
 extern char *getIdentName(int);
 extern void setIdentName(char *, int);
-extern int fn_8023FAD4(char *, int);
+extern int showNameEnterDialog(char *, int);
 extern char *strcpy(char *, const char *);
 extern char *strstr(const char *, const char *);
 extern int strcmp(const char *, const char *);
@@ -151,7 +151,7 @@ __declspec(section ".sdata") extern char sDriverNamePrefix[];
 /* Sanitize a player/driver name for the given slot: copy the current name
  * (getIdentName), replace it with an empty string (sBlankName) if it contains
  * "Player-", "Guest", or "Driver-" (sPlayerNamePrefix/50/58), then if validation
- * (fn_8023FAD4, 0x13) passes and the name changed to a non-empty value, apply it
+ * (showNameEnterDialog, 0x13) passes and the name changed to a non-empty value, apply it
  * back with setIdentName. */
 void sanitizeIdentName(int slot) {
     char path[0x20];
@@ -162,7 +162,7 @@ void sanitizeIdentName(int slot) {
         strstr(path, sDriverNamePrefix) != 0) {
         strcpy(path, sBlankName);
     }
-    if (fn_8023FAD4(path, 0x13) != 0 &&
+    if (showNameEnterDialog(path, 0x13) != 0 &&
         strcmp(getIdentName(slot), path) != 0 &&
         strcmp(path, sBlankName) != 0) {
         setIdentName(path, slot);
