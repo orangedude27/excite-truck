@@ -28,7 +28,7 @@ extern void fn_8001D868(int*);
 extern char lbl_80347CA8[];
 extern char lbl_80347CC0[];
 extern char lbl_80347CF8[];
-extern char lbl_804A4380[];
+extern char gEventPathGroups[];
 extern void *fn_8027B60C(void *);
 extern void __array_delete(void *, void *, int, int);
 extern void *fn_8027D280(void *, int);
@@ -70,8 +70,8 @@ extern void *fn_8025007C(int);
 extern void fn_8027B94C(void);
 #pragma scheduling invalid_target
 void fn_8027D264(void) {
-    /* Tear down the array at lbl_804A4380: 4 player blocks of 0x3B10 bytes each, run through the per-block deleting destructor fn_8027D280 (MSL runtime array_delete). */
-    __array_delete(lbl_804A4380, fn_8027D280, 0x3B10, 4);
+    /* Tear down the array at gEventPathGroups: 4 player blocks of 0x3B10 bytes each, run through the per-block deleting destructor fn_8027D280 (MSL runtime array_delete). */
+    __array_delete(gEventPathGroups, fn_8027D280, 0x3B10, 4);
 }
 #pragma scheduling on
 /* Destroys two embedded element arrays (offset 0x2370, count 2, and base, count 3) and optionally frees the block. */
@@ -152,8 +152,8 @@ void *__dt__Q34nw4r2ef6EffectFv_8027D434(void *this, int deleteFlag) {
 
 void *fn_8027D494(void *playerBlock) {
     /* Constructor of one player's 0x3B10-byte block in the global list array
-     * lbl_804A4380 (4 blocks; the selected player's is at
-     * lbl_804A4380 + getCurrentIdentSlot() * 0x3B10): builds the block's 3 main lists at
+     * gEventPathGroups (4 blocks; the selected player's is at
+     * gEventPathGroups + getCurrentIdentSlot() * 0x3B10): builds the block's 3 main lists at
      * +0 and its 2 secondary lists at +0x2370 -- five 0xBD0-byte lists in all.
      * Each list is built by fn_8027D504 (a header plus 6 inline 0x1F4-byte
      * entries, each holding 6 items) and destroyed by fn_8027D304.  The static

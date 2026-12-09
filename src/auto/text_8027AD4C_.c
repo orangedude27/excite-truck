@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
  // split_file divides it into the game's real files (file_status shows its range).
  
- extern char lbl_804A4380[];
+ extern char gEventPathGroups[];
 extern long fn_80012790(long);
 extern long fn_80012794(void);
 extern long fn_80012810(void);
@@ -74,7 +74,7 @@ extern long fn_8027CF3C(long);
 extern long fn_8027CE4C(long);
 extern long fn_8027CFB4(long);
 
-extern char lbl_804A4380[];
+extern char gEventPathGroups[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -539,7 +539,7 @@ void initPlayerGroupEventEntries(void) {
             fn_80012794();
         fn_80012790(0x130);
     }
-    playerBase = lbl_804A4380;
+    playerBase = gEventPathGroups;
     playerIndex = 0;
     do {
         careerSlot = playerBase;
@@ -570,7 +570,7 @@ void initPlayerGroupEventEntries(void) {
 }
 /* RealName: FreePlayerGroupEventEntries.  The reverse of initPlayerGroupEventEntries: destroy the
  * event-entry container of every slot of every player group in the global table
- * lbl_804A4380 -- the three career slots at the head of a group and the two
+ * gEventPathGroups -- the three career slots at the head of a group and the two
  * challenge slots 0x2370 into it -- and clear the "table is loaded" flag the
  * initializer set.  Runs whenever the game is not in the state fn_80019B3C
  * reports (bit 0 of lbl_8055D5A0) or the table really was initialized. */
@@ -586,7 +586,7 @@ void fn_8027B77C(void) {
     unsigned int groupIndex;
     unsigned int slotIndex;
     if (fn_80019B3C() == 0 || lbl_8055F650 != 0) {
-        groupBase = lbl_804A4380;
+        groupBase = gEventPathGroups;
         groupIndex = 0;
         do {
             slot = groupBase;
@@ -623,17 +623,17 @@ void fn_8027B77C(void) {
 /* RealName: GetPlayerGroupSlot_8027B834 */
 void *fn_8027B834(void *slotIndex) {
     /* Return the slot at the given index within the current player's group block. */
-    return lbl_804A4380 + getCurrentIdentSlot() * 0x3B10 + (long)slotIndex * 0xBD0;
+    return gEventPathGroups + getCurrentIdentSlot() * 0x3B10 + (long)slotIndex * 0xBD0;
 }
 
 #pragma scheduling on
 #pragma pop
 
 #pragma scheduling invalid_target
-/* Returns the slot at index `slotIndex` within the current player's 0x3B10-byte block in lbl_804A4380, offset by 0x2370. */
+/* Returns the slot at index `slotIndex` within the current player's 0x3B10-byte block in gEventPathGroups, offset by 0x2370. */
 void *fn_8027B878(long slotIndex) {
     long playerOffset = getCurrentIdentSlot() * 0x3B10;
-    char *playerBase = lbl_804A4380 + playerOffset;
+    char *playerBase = gEventPathGroups + playerOffset;
     long slotOffset = slotIndex * 0xBD0;
     playerBase += slotOffset;
     playerBase += 0x2370;
