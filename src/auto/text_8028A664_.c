@@ -1035,60 +1035,63 @@ s32 destroyTextureObject(s32 arg0, s32 arg1) {
 extern f32 kScalarOne;
 #pragma push
 #pragma scheduling on
-/* Initialize this object's transform/state block: clear the flag at +4 and set the 0x30-float sequence at +0x1C to identity-like rows (1,0,0,0 repeating). */
-void resetSparkSystem(s32 arg0) {
+/* Reset a spark emitter's per-frame state: clear the spawn count at +4 and
+ * re-initialize the 48-float transform snapshot at +0x1C to twelve
+ * (1,0,0,0) rows; refreshSplatEmitterTransform refreshes that snapshot
+ * every frame. */
+void resetSparkSystem(s32 sparkSystem) {
     f32 zero, one;
-    *(s32 *)(arg0 + 4) = 0;
+    *(s32 *)(sparkSystem + 4) = 0;
     one = 1.0f;
     zero = 0.0f;
-    *(f32 *)(arg0 + 0x1c) = one;
-    *(f32 *)(arg0 + 0x20) = zero;
-    *(f32 *)(arg0 + 0x24) = zero;
-    *(f32 *)(arg0 + 0x28) = zero;
-    *(f32 *)(arg0 + 0x2c) = one;
-    *(f32 *)(arg0 + 0x30) = zero;
-    *(f32 *)(arg0 + 0x34) = zero;
-    *(f32 *)(arg0 + 0x38) = zero;
-    *(f32 *)(arg0 + 0x3c) = one;
-    *(f32 *)(arg0 + 0x40) = zero;
-    *(f32 *)(arg0 + 0x44) = zero;
-    *(f32 *)(arg0 + 0x48) = zero;
-    *(f32 *)(arg0 + 0x4c) = one;
-    *(f32 *)(arg0 + 0x50) = zero;
-    *(f32 *)(arg0 + 0x54) = zero;
-    *(f32 *)(arg0 + 0x58) = zero;
-    *(f32 *)(arg0 + 0x5c) = one;
-    *(f32 *)(arg0 + 0x60) = zero;
-    *(f32 *)(arg0 + 0x64) = zero;
-    *(f32 *)(arg0 + 0x68) = zero;
-    *(f32 *)(arg0 + 0x6c) = one;
-    *(f32 *)(arg0 + 0x70) = zero;
-    *(f32 *)(arg0 + 0x74) = zero;
-    *(f32 *)(arg0 + 0x78) = zero;
-    *(f32 *)(arg0 + 0x7c) = one;
-    *(f32 *)(arg0 + 0x80) = zero;
-    *(f32 *)(arg0 + 0x84) = zero;
-    *(f32 *)(arg0 + 0x88) = zero;
-    *(f32 *)(arg0 + 0x8c) = one;
-    *(f32 *)(arg0 + 0x90) = zero;
-    *(f32 *)(arg0 + 0x94) = zero;
-    *(f32 *)(arg0 + 0x98) = zero;
-    *(f32 *)(arg0 + 0x9c) = one;
-    *(f32 *)(arg0 + 0xa0) = zero;
-    *(f32 *)(arg0 + 0xa4) = zero;
-    *(f32 *)(arg0 + 0xa8) = zero;
-    *(f32 *)(arg0 + 0xac) = one;
-    *(f32 *)(arg0 + 0xb0) = zero;
-    *(f32 *)(arg0 + 0xb4) = zero;
-    *(f32 *)(arg0 + 0xb8) = zero;
-    *(f32 *)(arg0 + 0xbc) = one;
-    *(f32 *)(arg0 + 0xc0) = zero;
-    *(f32 *)(arg0 + 0xc4) = zero;
-    *(f32 *)(arg0 + 0xc8) = zero;
-    *(f32 *)(arg0 + 0xcc) = one;
-    *(f32 *)(arg0 + 0xd0) = zero;
-    *(f32 *)(arg0 + 0xd4) = zero;
-    *(f32 *)(arg0 + 0xd8) = zero;
+    *(f32 *)(sparkSystem + 0x1c) = one;
+    *(f32 *)(sparkSystem + 0x20) = zero;
+    *(f32 *)(sparkSystem + 0x24) = zero;
+    *(f32 *)(sparkSystem + 0x28) = zero;
+    *(f32 *)(sparkSystem + 0x2c) = one;
+    *(f32 *)(sparkSystem + 0x30) = zero;
+    *(f32 *)(sparkSystem + 0x34) = zero;
+    *(f32 *)(sparkSystem + 0x38) = zero;
+    *(f32 *)(sparkSystem + 0x3c) = one;
+    *(f32 *)(sparkSystem + 0x40) = zero;
+    *(f32 *)(sparkSystem + 0x44) = zero;
+    *(f32 *)(sparkSystem + 0x48) = zero;
+    *(f32 *)(sparkSystem + 0x4c) = one;
+    *(f32 *)(sparkSystem + 0x50) = zero;
+    *(f32 *)(sparkSystem + 0x54) = zero;
+    *(f32 *)(sparkSystem + 0x58) = zero;
+    *(f32 *)(sparkSystem + 0x5c) = one;
+    *(f32 *)(sparkSystem + 0x60) = zero;
+    *(f32 *)(sparkSystem + 0x64) = zero;
+    *(f32 *)(sparkSystem + 0x68) = zero;
+    *(f32 *)(sparkSystem + 0x6c) = one;
+    *(f32 *)(sparkSystem + 0x70) = zero;
+    *(f32 *)(sparkSystem + 0x74) = zero;
+    *(f32 *)(sparkSystem + 0x78) = zero;
+    *(f32 *)(sparkSystem + 0x7c) = one;
+    *(f32 *)(sparkSystem + 0x80) = zero;
+    *(f32 *)(sparkSystem + 0x84) = zero;
+    *(f32 *)(sparkSystem + 0x88) = zero;
+    *(f32 *)(sparkSystem + 0x8c) = one;
+    *(f32 *)(sparkSystem + 0x90) = zero;
+    *(f32 *)(sparkSystem + 0x94) = zero;
+    *(f32 *)(sparkSystem + 0x98) = zero;
+    *(f32 *)(sparkSystem + 0x9c) = one;
+    *(f32 *)(sparkSystem + 0xa0) = zero;
+    *(f32 *)(sparkSystem + 0xa4) = zero;
+    *(f32 *)(sparkSystem + 0xa8) = zero;
+    *(f32 *)(sparkSystem + 0xac) = one;
+    *(f32 *)(sparkSystem + 0xb0) = zero;
+    *(f32 *)(sparkSystem + 0xb4) = zero;
+    *(f32 *)(sparkSystem + 0xb8) = zero;
+    *(f32 *)(sparkSystem + 0xbc) = one;
+    *(f32 *)(sparkSystem + 0xc0) = zero;
+    *(f32 *)(sparkSystem + 0xc4) = zero;
+    *(f32 *)(sparkSystem + 0xc8) = zero;
+    *(f32 *)(sparkSystem + 0xcc) = one;
+    *(f32 *)(sparkSystem + 0xd0) = zero;
+    *(f32 *)(sparkSystem + 0xd4) = zero;
+    *(f32 *)(sparkSystem + 0xd8) = zero;
 }
 
 /* Thin tail-call wrapper: forward the effect-list handle to fn_8028BFEC, which ages/filters its spark entries. */
