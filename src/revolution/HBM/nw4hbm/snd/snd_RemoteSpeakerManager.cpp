@@ -34,6 +34,8 @@ RemoteSpeaker& RemoteSpeakerManager::GetRemoteSpeaker(int channelIndex)
 
 void RemoteSpeakerManager::Setup()
 {
+    // Initialize once: set up every controller's speaker params and start the
+    // periodic speaker-update alarm; later calls are no-ops.
     if (mInitialized)
     {
         return;
