@@ -567,7 +567,7 @@ extern long lbl_8055EEE4;
 extern long gTrackMusicPageCount;
 extern void resolveTrackMusicSelection(void);
 /* Adjust the track-music selection by delta (-2 = OFF, -1 = RANDOM, >= 0 = a row on the current page), clamping it to the last valid row, and re-resolve the current track when the selection changed. */
-void fn_8020FFE4(long delta) {
+void moveTrackMusicSelection(long delta) {
     long oldSelection = lbl_8055EEE0;
     long songCount = lbl_8055EEBC;
     long maxRow;
@@ -1223,13 +1223,13 @@ extern long applyTrackMusicRequest(void);
 extern long activateDashSoundSlot(void);
 #pragma scheduling invalid_target
 long fn_802111E4(long keyCode) {
-    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (fn_8020FFE4), 0x125/0x127 step the page or toggle OFF/RANDOM (stepTrackMusicPage), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (activateDashSoundSlot) and return 1; all others return 0. */
+    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (moveTrackMusicSelection), 0x125/0x127 step the page or toggle OFF/RANDOM (stepTrackMusicPage), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (activateDashSoundSlot) and return 1; all others return 0. */
     switch (keyCode) {
     case 0x126:
-        fn_8020FFE4(-1);
+        moveTrackMusicSelection(-1);
         break;
     case 0x128:
-        fn_8020FFE4(1);
+        moveTrackMusicSelection(1);
         break;
     case 0x127:
         stepTrackMusicPage(1);
