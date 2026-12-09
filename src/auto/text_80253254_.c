@@ -76,7 +76,7 @@ static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
 
 #define AO(T, o) (*(T *)((char *)arg0 + (o)))
 /* No-op element-constructor callback for fn_8002F53C: fn_80253210 passes it
- * when constructing the two 0x78-byte objects of the array at lbl_80498D00,
+ * when constructing the two 0x78-byte objects of the array at gUiCameraTable,
  * which need no per-element initialization. */
 void fn_80253254(void) {}
 
@@ -1799,7 +1799,7 @@ struct CarUIModelRec {
 };
 
 /* The 0x78-byte view setup getUiCameraView copies out of the camera table
- * (lbl_80498D00, 0x78 bytes per camera) or buildUiViewFromVehicle builds from a vehicle. */
+ * (gUiCameraTable, 0x78 bytes per camera) or buildUiViewFromVehicle builds from a vehicle. */
 struct UiViewSetup {
     char pad[0x24];
     float pos[3];          /* 0x24: where the model is drawn */

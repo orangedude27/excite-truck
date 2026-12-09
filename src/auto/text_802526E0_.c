@@ -12,7 +12,7 @@ extern f64 sin(f32);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern f32 fn_801DCF48(void *, f32, f32);
 extern s8 lbl_8055F308;
-extern u8 lbl_80498D00[];
+extern u8 gUiCameraTable[];
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8, lbl_805639E8;
 extern u8 lbl_8055F310;
 extern const char lbl_803447A8[];
@@ -170,9 +170,9 @@ void fn_80252BF0(void) {
     fn_801BD808();
     fn_801BDA70(scratch);
     fn_801BDA74(slotIndex, scratch);
-    memset(lbl_80498D00 + slotIndex * 0x78, 0, 0x78);
+    memset(gUiCameraTable + slotIndex * 0x78, 0, 0x78);
     fn_80252B88(slotIndex);
-    lbl_80498D00[slotIndex * 0x78 + 0x30] = 1;
+    gUiCameraTable[slotIndex * 0x78 + 0x30] = 1;
 }
 #pragma scheduling on
 #pragma dont_inline reset
@@ -218,7 +218,7 @@ void fn_80252C90(void)
 
   carPostUpdate();
   phase = lbl_805639D0;
-  dst = lbl_80498D00;
+  dst = gUiCameraTable;
   {
       int i_1;
       for (i_1 = 0; i_1 < count; i_1++, dst += 0x78)
@@ -311,7 +311,7 @@ extern void fn_801BDA70(void *);
 extern void fn_801BDA74(s32, void *);
 extern void fn_80252B88(s32);
 
-extern u8 lbl_80498D00[];
+extern u8 gUiCameraTable[];
 extern void fn_802526E0(void *);
 extern void fn_801BE400(s32, void *, f32);
 extern f32 lbl_805639E8;
@@ -360,9 +360,9 @@ void fn_80252F50(f32 dt) {
     }
 }
 #pragma pop
-// Copies a 0x78-byte entry from lbl_80498D00 (indexed by index) into out.
+// Copies a 0x78-byte entry from gUiCameraTable (indexed by index) into out.
 void getUiCameraView(s32 index, void *out) {
-    u8 *src = lbl_80498D00 + index * 0x78;
+    u8 *src = gUiCameraTable + index * 0x78;
     u8 *dst = out;
     u32 b, a;
     a = *(u32 *)(src + 0); b = *(u32 *)(src + 4); *(u32 *)(dst + 0) = a; *(u32 *)(dst + 4) = b;
@@ -416,10 +416,10 @@ void fn_80253104(s32 arg0, void *arg1) {
     x = *(f32 *)((u8 *)arg1 + 0x12C);
     y = *(f32 *)((u8 *)arg1 + 0x130);
     z = *(f32 *)((u8 *)arg1 + 0x134);
-    ((CamEntry80253104 *)lbl_80498D00)[arg0].pos.x = x;
-    ((CamEntry80253104 *)lbl_80498D00)[arg0].pos.y = y;
-    ((CamEntry80253104 *)lbl_80498D00)[arg0].pos.z = z;
-    cam = (CamEntry80253104 *)lbl_80498D00;
+    ((CamEntry80253104 *)gUiCameraTable)[arg0].pos.x = x;
+    ((CamEntry80253104 *)gUiCameraTable)[arg0].pos.y = y;
+    ((CamEntry80253104 *)gUiCameraTable)[arg0].pos.z = z;
+    cam = (CamEntry80253104 *)gUiCameraTable;
     fn_801BDA74(arg0, arg1);
     if (cam[arg0].flag30 == 0) {
         fn_80252B88(arg0);
@@ -430,7 +430,7 @@ void fn_80253104(s32 arg0, void *arg1) {
     }
 }
 extern s8 lbl_8055F308;
-extern u8 lbl_80498D00[];
+extern u8 gUiCameraTable[];
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8, lbl_805639E8;
 extern u8 lbl_8055F310;
 extern const char lbl_803447A8[];
