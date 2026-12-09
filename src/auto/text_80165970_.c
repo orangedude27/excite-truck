@@ -975,8 +975,8 @@ float samplePingPongLfo(float * __restrict params) {
     float eased;
     float start;
     float end;
-    float term1;
-    float term2;
+    float cubicTerm;
+    float quadraticTerm;
     phase = (float)fn_8002EFB4(elapsed, period, 2.0f);
     if (phase > params[2]) {
         phase = 2.0f * params[2] - phase;
@@ -987,19 +987,19 @@ float samplePingPongLfo(float * __restrict params) {
     } else if (phase > lbl_805618D0) {
         eased = lbl_805618D0;
     } else if (phase > lbl_8056189C) {
-        term1 = lbl_805618F8 * phase;
-        term2 = lbl_805618FC * phase;
-        term1 *= phase;
-        term2 *= phase;
-        term1 = phase * term1;
-        eased = term1 + term2;
+        cubicTerm = lbl_805618F8 * phase;
+        quadraticTerm = lbl_805618FC * phase;
+        cubicTerm *= phase;
+        quadraticTerm *= phase;
+        cubicTerm = phase * cubicTerm;
+        eased = cubicTerm + quadraticTerm;
     } else {
-        term1 = lbl_805618F8 * phase;
-        term2 = lbl_805618FC * phase;
-        term1 *= phase;
-        term2 *= phase;
-        term1 = phase * term1;
-        eased = term1 - term2;
+        cubicTerm = lbl_805618F8 * phase;
+        quadraticTerm = lbl_805618FC * phase;
+        cubicTerm *= phase;
+        quadraticTerm *= phase;
+        cubicTerm = phase * cubicTerm;
+        eased = cubicTerm - quadraticTerm;
     }
     end = params[1];
     start = params[0];
