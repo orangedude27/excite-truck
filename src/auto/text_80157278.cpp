@@ -796,26 +796,26 @@ extern "C" s32 hasAcarTag(s32);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
-    /* Constructor for the 10-record ring tracker (0x27C bytes, built as ringTracker in
-     * fn_801577F0's owner): install the base vtable, zero the 0x38-byte record array,
-     * then store the config/course values and the final vtable.  A "ringhit.sfx"
-     * sound is created for the course unless it is flagged as the player's own car. */
+    /* Constructor for the 0x27C-byte ring tracker (built as ringTracker by
+     * BonusGroup_create): install the base vtable, zero the 0x38-byte record array,
+     * store the config/course values and the final vtable, then create the
+     * "ringhit.sfx" sound unless the course is the player's own car. */
     struct Tail {
         u8 pad[0x244];
-        s32 field26C;
-        unsigned field248;
-        f32 field24C;
-        f32 field250;
-        f32 field254;
-        s32 field258;
-        long field25C;
-        long field260;
-        s32 field244;
-        s32 field268;
-        s32 field264;
-        s32 field270;
-        s32 field274;
-        void* field278;
+        s32 config;       /* 0x244 */
+        unsigned unused00;/* 0x248 */
+        f32 unused04;     /* 0x24C */
+        f32 gain;         /* 0x250 */
+        f32 unused08;     /* 0x254 */
+        s32 unused0C;     /* 0x258 */
+        long unused10;    /* 0x25C */
+        long unused14;    /* 0x260 */
+        s32 unused18;     /* 0x264 */
+        s32 unused1C;     /* 0x268 */
+        s32 unused20;     /* 0x26C */
+        s32 unused24;     /* 0x270 */
+        s32 courseIndex2; /* 0x274 */
+        void* ringSound;  /* 0x278 */
     };
     register u8* record = (u8*)self + 0x14;
     *(void**)((u8*)self + 8) = record;
@@ -827,23 +827,23 @@ extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
         record += 0x38;
     } while (record < (u8*)self + 0x244);
 
-    f32 gain = 2.0f;
+    f32 ringGain = 2.0f;
     u32 zero = 0;
     *(s32*)((u8*)self + 0xC) = zero;
     *(s32*)((u8*)self + 4) = courseIndex;
-    ((Tail*)self)->field26C = config;
-    ((Tail*)self)->field258 = zero;
-    ((Tail*)self)->field250 = gain;
-    ((Tail*)self)->field268 = zero;
-    ((Tail*)self)->field248 = zero;
+    ((Tail*)self)->config = config;
+    ((Tail*)self)->unused0C = zero;
+    ((Tail*)self)->gain = ringGain;
+    ((Tail*)self)->unused1C = zero;
+    ((Tail*)self)->unused00 = zero;
     *(void**)self = &lbl_8032EB58;
-    ((Tail*)self)->field274 = courseIndex;
+    ((Tail*)self)->courseIndex2 = courseIndex;
 
-    bool createSound = !hasAcarTag(courseIndex);
-    if (createSound) {
-        ((Tail*)self)->field278 = fn_802076A0(lbl_8032EAF0, 1, courseIndex, 2);
+    bool createRingSound = !hasAcarTag(courseIndex);
+    if (createRingSound) {
+        ((Tail*)self)->ringSound = fn_802076A0(lbl_8032EAF0, 1, courseIndex, 2);
     } else {
-        ((Tail*)self)->field278 = (void*)zero;
+        ((Tail*)self)->ringSound = (void*)zero;
     }
     return self;
 }
