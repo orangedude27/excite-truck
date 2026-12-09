@@ -638,7 +638,7 @@ extern void getTextWidth(int, int, float);
 extern void Text_drawWordWrapped(int, int, int, int, int, float, float, float, float, float, float);
 extern int fn_800167F4(void);
 extern void fn_80130FCC(void *, int, int);
-extern void fn_80130980(void *, int, int, float);
+extern void formatTime(void *, int, int, float);
 extern void *fn_8001BB58();
 extern char *__AXGetStackHead(void);
 extern int getStatTypeName(int);
@@ -854,7 +854,7 @@ void fn_800209A0(int arg0, float arg1)
           if (fn_800167F4() == 1)
         {
           textId = getLocalizedText(&base[0x1d4]);
-          fn_80130980(buf, 0x40, 2, s_overlayStats.f0);
+          formatTime(buf, 0x40, 2, s_overlayStats.f0);
         }
         else
         {

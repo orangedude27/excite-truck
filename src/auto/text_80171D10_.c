@@ -525,7 +525,7 @@ void *fn_801726C4(void *owner) {
 
 unsigned char *__AXGetStackHead();                             /* extern */
 void formatGroupedInt(void *, int, int);          /* extern */
-void fn_80130980(void *, int, int, float); /* extern */
+void formatTime(void *, int, int, float); /* extern */
 void initLocalizedMessage(void *, void *);      /* extern */
 int fn_80131318();                              /* extern */
 void boundedSprintf(void *, int, void *, float); /* extern */
@@ -664,7 +664,7 @@ extern void fn_801CB648(int, int, float);
                 initLocalizedMessage((CachedMessage *) &lbl_804303B8, &lbl_80330F54);
                 lbl_8055E3AC = 1;
             }
-            fn_80130980(round->timeText, 0x14, 2, (float) left);
+            formatTime(round->timeText, 0x14, 2, (float) left);
             stamp = ((CachedMessage *) &lbl_804303B8)->tag;
             if (stamp != cacheGeneration) {
                 fn_80131318((CachedMessage *) &lbl_804303B8);
@@ -995,7 +995,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
 
 #pragma cplusplus reset
 
-extern void fn_80130980(void *, int, int, float);    /* extern */
+extern void formatTime(void *, int, int, float);    /* extern */
 extern int fn_80204CF0(void);                                  /* extern */
 extern int createSoundObject(void *, int);                   /* extern */
 extern int fn_802ADF34(void *, char *, int *);                /* extern */
@@ -1123,7 +1123,7 @@ void fn_8017353C(void *arg0)
     }
   }
 
-  fn_80130980(obj->f9E, 0x14, 2, lbl_80561AB4);
+  formatTime(obj->f9E, 0x14, 2, lbl_80561AB4);
   obj->fF0 = fn_80204CF0() + 1;
   obj->fF4 = fn_802ADF34(obj->f0C, base + 0x3DC, (int *)u.table);
   obj->f14 = createSoundObject(base + 0x3F0, 1);

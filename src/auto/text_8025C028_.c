@@ -237,7 +237,7 @@ extern float getStatCurrentValue(void *);
 extern void *operatorNewArray(int, void *);
 extern void freeNewArrayBlock(void *);
 extern void formatGroupedInt(char *, int, int);
-extern void fn_80130980(char *, int, int, float);
+extern void formatTime(char *, int, int, float);
 extern char *getLocalizedText(void *);
 extern void **getValueFile(void *);
 extern void releaseValueFile(void *);
@@ -423,7 +423,7 @@ void fn_8025C204(int arg0, int arg1) {
             objs[i].f1C = k;
             objs[i].f24 = *(int *)(details + ref2.b * 4 + 0x64);
         }
-        fn_80130980(recs[i].time, 0x14, 3, bestTime);
+        formatTime(recs[i].time, 0x14, 3, bestTime);
     }
     trackEntry = getContestSlotEntry(arg0);
     if (((int (*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[3])(*(void **)((char *)trackEntry + 0x20), lbl_8055C3A8) != 0) {
@@ -440,7 +440,7 @@ void fn_8025C204(int arg0, int arg1) {
     }
     fn_8001BE94(rec48, getCurrentIdentSlot(), 0x20507, arg0, arg1);
     if (statValueIsSet(rec48) != 0) {
-        fn_80130980(str14, 0x14, 3, getStatCurrentValue(rec48));
+        formatTime(str14, 0x14, 3, getStatCurrentValue(rec48));
     } else {
         copyStr_8025C204(str14, getLocalizedText(base + 0x70), 0x14);
     }

@@ -340,18 +340,24 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
     void *s2 = &lbl_8055B860;
     int cm2 = -2;
     int c13 = 13;
-    CareerMenu *a = (CareerMenu *)&lbl_802FA848;
+    int *atable = (int *)&lbl_802FA848;
     int *bp = (int *)&lbl_804B2FF8;
     int b0 = bp[0];
     int b1 = bp[1];
     int b2 = bp[2];
     int b3 = bp[3];
     int b4 = bp[4];
-    int a0 = a->w0;
-    int a2 = a->w2;
-    int a3 = a->w3;
-    int a4 = a->w4;
-    CareerMenuItemSet(&items[0], s0, c3, (void *)arg0, c0, c0);
+    int a0 = *atable++;
+    int a2 = atable[1];
+    int a3 = atable[2];
+    int a4 = atable[3];
+    void *temp;
+    void *temp2;
+    void *temp3;
+    temp3 = (void *)arg0;
+    temp2 = temp3;
+    temp = temp2;
+    CareerMenuItemSet(&items[0], s0, c3, temp, c0, c0);
     CareerMenuItemSet(&items[1], s1, c3, (void *)arg1, c0, c0);
     CareerMenuItemSet(&items[2], s2, c6, (void *)c0, cm2, c13);
     CareerMenuItemSet(&items[3], (void *)b0, b1, (void *)b2, b3, b4);
@@ -360,7 +366,7 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
     menu.w3 = a3;
     menu.w4 = a4;
     menu.items = items;
-    ((int (*)(void *, int, int, int))runDescriptorUiFlow)(&menu, -999, -999, 1);
+    ((int (*)(void *, int, int, int, int, int, int, int))runDescriptorUiFlow)(&menu, -999, -999, 1, a4, a3, a2, a0);
 #pragma opt_propagation on
 #pragma scheduling invalid_target
 }
@@ -2633,7 +2639,7 @@ extern "C" int getCurrentIdentSlot(void);
 extern "C" int statValueIsSet(void *);
 extern "C" int fn_8001BE94(void *, int, int, int, int);
 extern "C" int getStatCurrentValue(void *);
-extern "C" int fn_80130980(void *, int, int);
+extern "C" int formatTime(void *, int, int);
 extern "C" int getLocalizedText(int);
 #pragma push
 #pragma scheduling 603
@@ -2708,7 +2714,7 @@ extern "C" int fn_80283B58(void) {
                 fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
-                    fn_80130980(base + 0x140, 0x14, 3);
+                    formatTime(base + 0x140, 0x14, 3);
                 } else {
                     s = (const char *)getLocalizedText((int)lbl_8034862C);
                     d = base + 0x140;
@@ -2809,7 +2815,7 @@ extern "C" int fn_80283E28(void) {
                 fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
-                    fn_80130980(base + 0x140, 0x14, 3);
+                    formatTime(base + 0x140, 0x14, 3);
                 } else {
                     s = (const char *)getLocalizedText((int)lbl_8034862C);
                     d = base + 0x140;
@@ -4118,7 +4124,7 @@ extern "C" void fn_80286A34(void *arg0) {
                             fn_8001BE94(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
                             if (statValueIsSet(tmp.buf) != 0) {
                                 getStatCurrentValue(tmp.buf);
-                                fn_80130980(base + 0x140, 0x14, 3);
+                                formatTime(base + 0x140, 0x14, 3);
                             } else {
                                 s = (char *)getLocalizedText((int)(strs + 0x7DC));
                                 c = 0x14;
@@ -4156,7 +4162,7 @@ extern "C" void fn_80286A34(void *arg0) {
                             fn_8001BE94(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
                             if (statValueIsSet(tmp.buf) != 0) {
                                 getStatCurrentValue(tmp.buf);
-                                fn_80130980(base + 0x140, 0x14, 3);
+                                formatTime(base + 0x140, 0x14, 3);
                             } else {
                                 s = (char *)getLocalizedText((int)(strs + 0x7DC));
                                 c = 0x14;
@@ -4243,7 +4249,7 @@ static inline void fn_80286A34_select(int idx) {
             fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
             if (statValueIsSet(tmp) != 0) {
                 getStatCurrentValue(tmp);
-                fn_80130980(base + 0x140, 0x14, 3);
+                formatTime(base + 0x140, 0x14, 3);
             } else {
                 s = (char *)getLocalizedText((int)lbl_8034862C);
                 d = base + 0x140;

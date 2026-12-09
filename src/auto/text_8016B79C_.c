@@ -235,7 +235,7 @@ void *fn_8016B8CC(void *obj, s32 shouldDelete) {
 #pragma cplusplus on
 extern "C" s32 strlen(const char *);
 extern "C" void formatGroupedInt(void *, s32, s32);
-extern "C" void fn_80130980(void *, s32, s32, f32);
+extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" void initLocalizedMessage(void *, void *);
 extern "C" void fn_80131318();
 extern "C" void fn_802ADFF4(s32, s32);
@@ -375,7 +375,7 @@ typedef struct CrushRoundState8016B964 {
             if ((s8)byte == 0) break;
         }
     } else {
-        fn_80130980(round->timeText, 0x14, 2, (f32)left);
+        formatTime(round->timeText, 0x14, 2, (f32)left);
         /* the caption is the text a message key resolved to, re-resolved when the
            message table changed under the cache */
         if (((CachedMessage8016B964 *)lbl_8043036C)->tag != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_8043036C);
@@ -2056,7 +2056,7 @@ extern f32 lbl_805619A4;
     if (sound != 0) { sound->stop = 1; sound->stopOnce = 0; }
 }
 #pragma scheduling off
-extern void fn_80130980(void *, s32, s32, f32);
+extern void formatTime(void *, s32, s32, f32);
 extern s32 createSoundObject(void *, s32);
 extern s32 fn_802ADF34(void *, char *, s32 *);
 extern s32 lbl_802FAA40[3];
@@ -2184,7 +2184,7 @@ void fn_8016EA9C(void *arg0)
     }
   }
 
-  fn_80130980(obj->f9E, 0x14, 2, lbl_805619C4);
+  formatTime(obj->f9E, 0x14, 2, lbl_805619C4);
   obj->fF0 = fn_80204CF0() + 1;
   obj->fF4 = fn_802ADF34(obj->f0C, base + 0x5D4, (s32 *)u.table);
   obj->f14 = createSoundObject(base + 0x5E8, 1);

@@ -515,7 +515,7 @@ extern "C" f64 lbl_805614D8;
 extern "C" f32 getDifficultySettingFloat(const char *);
 extern "C" void boundedSprintf(void *, s32, const char *, ...);
 extern "C" void formatGroupedInt(void *, s32, s32);
-extern "C" void fn_80130980(void *, s32, s32, f32);
+extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" void initLocalizedMessage(void *, void *);
 extern "C" void fn_80131318(void *);
 extern "C" int fn_801609C4(s32);
@@ -2184,7 +2184,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         u8 sp20[0x14];
         f32 d1, d2;
         f32 v26;
-        fn_80130980(sp20, 0x14, 3, *(f32 *)((u8 *)arg2 + 0x108));
+        formatTime(sp20, 0x14, 3, *(f32 *)((u8 *)arg2 + 0x108));
         setUiTextRaw(*(void **)(a + 0x54), base + 0x470, &lbl_80559D68, sp20);
         hudDrawWidgetPair(*(void **)(a + 0x54), base + 0x47C, base + 0x48C, 0);
         {
@@ -2624,7 +2624,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 /* Update one row of the results overlay panel: refresh its text fields (bonus parts, time bonus, mode, total/base score, rank name) and advance its stage/animation. */ extern "C" u32 updateResultsOverlayRow(void *panel, void *item) {
 #define formatInt boundedSprintf
 #define formatScore formatGroupedInt
-#define formatTimeMMSS fn_80130980
+#define formatTimeMMSS formatTime
 #define loadMessage initLocalizedMessage
 #define refreshMessage fn_80131318
 #define rankIndexForScore fn_801609C4
@@ -4379,7 +4379,7 @@ extern "C" void resetAnimPlayer(int);
     if (item != 0) { item->active = 1; item->state = 0; }
 }
 #pragma pop
-extern "C" void fn_80130980(void *, s32, s32, f32);
+extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" s32 fn_80204CF0(void);
 extern "C" s32 createSoundObject(void *, s32);
 extern "C" s32 fn_802ADF34(void *, char *, s32 *);
@@ -4497,7 +4497,7 @@ void fn_80143DC8(void *arg0) {
         }
     }
 
-    fn_80130980(obj->fB2, 0x14, 2, lbl_805615B4);
+    formatTime(obj->fB2, 0x14, 2, lbl_805615B4);
     obj->f104 = fn_80204CF0() + 1;
     obj->f108 = fn_802ADF34(obj->f0C, base + 0x8F0, (s32 *)table);
     obj->f14 = createSoundObject(base + 0x904, 1);

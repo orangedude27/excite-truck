@@ -1750,7 +1750,7 @@ extern int sTextureTutTimer;
 extern int strTimer;
 extern int strFormatS;
 extern int drawArtPanel(int, int, int);
-extern void fn_80130980(void *, int, int, float);
+extern void formatTime(void *, int, int, float);
 extern void setUiTextRaw(void *, ...);
 #pragma cplusplus on
 #pragma processor 750
@@ -1780,7 +1780,7 @@ extern "C" s32 fn_80162800(void *arg0) {
             drawArtPanel((s32)((TimerDisplay *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer);
             ((TimerDisplay *)sUiManager)->showTitle(strTimerTitle);
             drawEntryText();
-            fn_80130980(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
+            formatTime(&timeBuf, 0x14, 3, *(f32 *)((char *)arg0 + 0x84) - *(f32 *)((char *)arg0 + 0x98));
             setUiTextRaw(sUiManager, &strTimer, &strFormatS, &timeBuf);
         }
     }
@@ -2147,7 +2147,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
         if (obj->isOver() == 0) {
             drawArtPanel((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art" + its anim resource
             ((void (*)(void *))drawEntryText)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
-            fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
+            formatTime(timeStr, 0x14, 3, *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x98)); // time left, to tenths
             setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
         }
     }
@@ -2532,7 +2532,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
             if (obj->isOver() == 0) {
                 drawArtPanel((s32)((UiManager *)sUiManager)->getArt(strTimerArt), -1, sTextureTutTimer); // "timer_art"
                 ((void (*)(void *))drawEntryText)(((UiManager *)sUiManager)->getText(strTimerTitle)); // "timer_title"
-                fn_80130980(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
+                formatTime(timeStr, 0x14, 3, *(f32 *)((u8 *)hudObj + 0x84) - *(f32 *)((u8 *)hudObj + 0x98));
                 setUiTextRaw(sUiManager, &strTimer, &strFormatS, timeStr); // "timer": "%s"
             }
         }
