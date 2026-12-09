@@ -766,25 +766,25 @@ void fn_801175C4(s32 node, s32 tickCount) {
  * a video/source object into the output descriptor. Stores base mode 1 if the
  * source has a non-zero flag at +0x380, otherwise fills the extended layout and
  * sets mode 2. */
-void binkGetVideoLayout(void *arg0, void *arg1) {
-    volatile s32 *layout = (volatile s32 *)arg1;
-    s32 temp_r5;
+/* Fill a video object's layout descriptor from a Bink stream: dims at +0x23C/+0x240 rounded up to multiples of 8, half-res strides, flag bit 11 of +0x20, and mode 1/2 chosen by the flag at +0x380 (mode 2 adds the extended layout). */ void binkGetVideoLayout(void *stream, void *out) {
+    volatile s32 *layout = (volatile s32 *)out;
+    s32 val;
     u32 halfDim;
 
     layout[5] = 0;
-    layout[1] = (*(s32 *)((u8 *)arg0 + 0x23C) + 7) & ~7;
-    layout[2] = (*(s32 *)((u8 *)arg0 + 0x240) + 7) & ~7;
-    halfDim = (u32)(*(s32 *)((u8 *)arg0 + 0x23C) + 1);
+    layout[1] = (*(s32 *)((u8 *)stream + 0x23C) + 7) & ~7;
+    layout[2] = (*(s32 *)((u8 *)stream + 0x240) + 7) & ~7;
+    halfDim = (u32)(*(s32 *)((u8 *)stream + 0x23C) + 1);
     layout[3] = ((halfDim >> 1) + 7) & ~7;
-    halfDim = (u32)(*(s32 *)((u8 *)arg0 + 0x240) + 1);
+    halfDim = (u32)(*(s32 *)((u8 *)stream + 0x240) + 1);
     layout[6] = 1;
-    temp_r5 = ((halfDim >> 1) + 7) & ~7;
+    val = ((halfDim >> 1) + 7) & ~7;
     layout[9] = 1;
-    layout[4] = temp_r5;
+    layout[4] = val;
     layout[12] = 1;
-    temp_r5 = (*(u32 *)((u8 *)arg0 + 0x20) >> 20) & 1;
+    val = (*(u32 *)((u8 *)stream + 0x20) >> 20) & 1;
     layout[7] = 0;
-    layout[15] = temp_r5;
+    layout[15] = val;
     layout[10] = 0;
     layout[13] = 0;
     layout[16] = 0;
@@ -792,11 +792,11 @@ void binkGetVideoLayout(void *arg0, void *arg1) {
     layout[11] = 0;
     layout[14] = 0;
     layout[17] = 0;
-    if (*(s32 *)((u8 *)arg0 + 0x380) != 0) { layout[0] = 1; return; }
+    if (*(s32 *)((u8 *)stream + 0x380) != 0) { layout[0] = 1; return; }
     layout[18] = 1; layout[0] = 2;
     layout[19] = 0; layout[20] = 0; layout[21] = 1; layout[22] = 0;
     layout[23] = 0; layout[24] = 1; layout[25] = 0; layout[26] = 0;
-    layout[27] = temp_r5; layout[28] = 0; layout[29] = 0;
+    layout[27] = val; layout[28] = 0; layout[29] = 0;
 }
 
 /* Record the address of the video's layout descriptor in the Bink handle, if it is open. */
