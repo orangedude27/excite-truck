@@ -18,8 +18,6 @@ extern void *memcpy(void *, const void *, unsigned int);
     memset(gEventHandlers, 0, 18 * sizeof(EventHandlerRow));
 }
 #pragma scheduling invalid_target
-/* Registers a handler for event type (eventType & 0xFF): stores it in the first
-   free slot of that type's 4-slot row, or does nothing when the row is full. */
 /* Install a handler in the first free slot of its event-type row, or do nothing if all four slots are taken. */ void Event_RegisterHandler(int handler, unsigned int eventType) {
     unsigned int *scan;
     unsigned int *row;
