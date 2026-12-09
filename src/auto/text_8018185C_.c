@@ -997,7 +997,7 @@ extern void fn_802792EC(int);
    reference, the instance count drops, the base-class destructor fn_80179EE8
    runs and the memory itself is freed (fn_80128668, operator delete) when
    deleteFlag is positive. */
-extern "C" void *destroyCarObject(void *object, int deleteFlag) {
+/* Destructor of the car/game object: reset its vtable, notify listeners, delete owned sub-objects, release sound/effect objects, drop instance refs, run the base destructor and free memory when deleteFlag > 0. */ extern "C" void *destroyCarObject(void *object, int deleteFlag) {
     /* CodeWarrior keeps two destructor slots before the first declared virtual,
        so the one method below is fetched from vtable+8: the sub-object's
        deleting destructor, which the game always calls with the 1 flag. */
