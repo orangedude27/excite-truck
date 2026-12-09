@@ -7078,9 +7078,9 @@ extern void fftSplitLeafMirror(s32, void *, s32, void *);
 extern void fftSplitCoreMirror(s32, void *, s32, void *);
 #pragma scheduling 604
 void fftSplitRecursiveMirror(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
-    s32 quarterLength = length >> 2;
     /* Mirror of fftSplitRecursive: recursively split a complex FFT block into four
        quarters with stage twiddles, falling back to the leaf transform when small. */
+    s32 quarterLength = length >> 2;
     fftApplyConjTwiddles(length, data, (u8 *)twiddleBase + (twiddleOffset - length) * 4);
     if (length > 0x200) {
         fftSplitRecursive(quarterLength, data, twiddleOffset, twiddleBase);
