@@ -388,6 +388,9 @@ void gxCanvasFillRect16(s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
   s32 skip;
   s32 n;
   u16 *p;
+  /* Fill the (x0,y0)-(x1,y1) rectangle on the current 16-bit canvas: clip it,
+     then write the color (its red component on 4-byte-pixel canvases) across
+     each row, stepping to the next row by the canvas row stride. */
   if ((x1 == x0) || (y1 == y0))
   {
     return;
@@ -399,12 +402,12 @@ void gxCanvasFillRect16(s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
   pixel = color >> 16;
   width = x1 - x0;
   height = y1 - y0;
-  if ((s8) (*((u8 *) lbl_8055FC00)) == 3)
+  if ((s8) ((GxCanvas *) lbl_8055FC00)->format == 3)
   {
     pixel = (u16) color;
   }
   p = (u16 *) gxCanvasGetPixelAddr((void *) lbl_8055FC00, x0, y0);
-  skip = ((*((s32 *) (((u8 *) lbl_8055FC00) + 0x10))) - (width * 2)) / 2;
+  skip = (((GxCanvas *) lbl_8055FC00)->rowBytes - (width * 2)) / 2;
   do
   {
     n = width;
