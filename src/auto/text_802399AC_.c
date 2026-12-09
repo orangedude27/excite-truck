@@ -14,7 +14,7 @@ extern s32 freeNewArrayBlock(s32);
 extern char lbl_80340B58[];
 #pragma pop
 extern s32 fn_8027B9EC(s32);
-extern s32 fn_80214CB4(void *);
+extern s32 setActiveWindowMenuIndex(void *);
 extern s32 fn_80214A38(s32);
 extern s32 fn_80214A9C(s32);
 extern s32 fn_80214AF0(s32);
@@ -74,12 +74,12 @@ s32 fn_802399AC(void) {
 
 /* Menu action: capture the active window's current menu index (fn_80214D04)
    into the saved selection lbl_8055BAC8, so the companion action fn_80239AB8
-   can later restore it via fn_80214CB4. */
+   can later restore it via setActiveWindowMenuIndex. */
 void fn_80239A94(void) {
     lbl_8055BAC8 = (void*)fn_80214D04();
 }
 
-extern s32 fn_80214CB4(void *);
+extern s32 setActiveWindowMenuIndex(void *);
 extern s32 fn_80214A38(s32);
 extern s32 fn_80214A9C(s32);
 extern s32 fn_80214AF0(s32);
@@ -100,7 +100,7 @@ extern char lbl_80340C24[];
 extern s32 lbl_8049870C[];
 void fn_80239AB8(void) {
 #define sSavedMenuIndex lbl_8055BAC8
-#define SetMenuIndex    fn_80214CB4
+#define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by fn_80239A94. */
     SetMenuIndex(sSavedMenuIndex);
 #undef sSavedMenuIndex
@@ -1298,7 +1298,7 @@ extern "C" void fn_8023B40C(void *widget) {
     } else {
         optionObject = *(void **)((char *)widget + 0x1C);
         ((Obj *)optionObject)->setB(0);
-        if (fn_80214D04() == 2) fn_80214CB4((void *)1);
+        if (fn_80214D04() == 2) setActiveWindowMenuIndex((void *)1);
         fn_80214B44(3);
     }
     if (musicState == 0) {

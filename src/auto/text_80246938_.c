@@ -50,7 +50,7 @@ extern float lbl_805638B0;
 s32 fn_80221EA8(void);
 extern s32 lbl_8055BEF0;
 extern void *lbl_8055F278;
-extern void fn_80214CB4(s32);
+extern void setActiveWindowMenuIndex(s32);
 extern s32 lbl_802FA3B4[];
 extern void* lbl_8055BEAC;
 
@@ -767,7 +767,7 @@ void fn_8024768C(void) {
 #define gSelectedMenuItem lbl_8055BEAC
 #define gMenuConfigTable lbl_802FA3B4
 #define gCurrentMenuIndex lbl_8055F26C
-#define UI_SetSelectedItem fn_80214CB4
+#define UI_SetSelectedItem setActiveWindowMenuIndex
 #define UI_EnableItem fn_80214B44
 #define UI_FocusItem fn_80214A9C
     s32 itemIndex;
@@ -831,7 +831,7 @@ void fn_8024778C(void) {
             break;
         }
     }
-    fn_80214CB4((s32)lbl_8055BEB0);
+    setActiveWindowMenuIndex((s32)lbl_8055BEB0);
     switch (lbl_8055F26C) {
     case 1:
         fn_80214B44(2);
@@ -967,7 +967,7 @@ void fn_80247A0C(void) {
             break;
         }
     }
-    fn_80214CB4(lbl_8055BEB4);
+    setActiveWindowMenuIndex(lbl_8055BEB4);
     switch (lbl_8055BEBC) {
     case 4:
         fn_80214B44(2);

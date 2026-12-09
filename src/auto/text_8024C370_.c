@@ -169,7 +169,7 @@ int fn_8024C578(int slot) {
 int fn_8027B8E4(int, int);
 int fn_8027B984(int, int);
 int fn_80214A9C(int);
-extern int fn_80214CB4();
+extern int setActiveWindowMenuIndex();
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 void fn_8024C628(void) {
@@ -203,7 +203,7 @@ void fn_8024C628(void) {
             fn_80214A9C(playerIndex + 0xB);
         if (playerIndex == currentPlayer) {
             activeIndex = menuOffset + allComplete;
-            fn_80214CB4(activeIndex);
+            setActiveWindowMenuIndex(activeIndex);
         }
         menuOffset += 2;
     }
@@ -456,9 +456,9 @@ unsigned int fn_8024C768(void)
 #pragma scheduling on
 extern unsigned char lbl_8055F2D0;
 int fn_80214B44(int);
-int fn_80214CB4(void);
+int setActiveWindowMenuIndex(void);
 // For each of the 4 per-slot flags in lbl_8055F2D0, if clear calls fn_80214B44(slot+1),
-// then calls getCurrentIdentSlot and fn_80214CB4.
+// then calls getCurrentIdentSlot and setActiveWindowMenuIndex.
 void fn_8024CBF4(void) {
     unsigned char *p = &lbl_8055F2D0;
     int i = 0;
@@ -469,7 +469,7 @@ void fn_8024CBF4(void) {
         p++;
     } while (i < 4);
     getCurrentIdentSlot();
-    fn_80214CB4();
+    setActiveWindowMenuIndex();
 }
 
 #pragma scheduling invalid_target

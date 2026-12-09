@@ -2006,7 +2006,7 @@ extern "C" void fn_80214C54(s32 updateId, s32 context) {
 }
 
 #pragma dont_inline on
-extern "C" void fn_80214CB4(s32 arg0) {
+extern "C" void setActiveWindowMenuIndex(s32 arg0) {
     /* Set the active UI window's menu index, or report if no window is active. */
     s32 window = fn_802168E4();
     if (window != 0) {
@@ -2929,7 +2929,7 @@ extern "C" s32 fn_80215BC0(void) {
     return 0;
 }
 
-extern "C" void fn_80214CB4(s32);
+extern "C" void setActiveWindowMenuIndex(s32);
 extern "C" void updateUiAnimationClock(s32);
 extern "C" s32 fn_80215BC8(WidgetRect *rect, s32 x, s32 y) {
     /* Hit test: answers 1 when the point (x, y) falls inside this widget's
@@ -2952,18 +2952,18 @@ extern "C" s32 fn_80215C08(void *arg0) {
 
 /* Set the active window's menu index from this widget's flag at +0x18: 1 when the flag is clear, 0 when set. */
 extern "C" void fn_80215C18(void *widget) {
-    fn_80214CB4(*(u8 *)((char *)widget + 0x18) == 0);
+    setActiveWindowMenuIndex(*(u8 *)((char *)widget + 0x18) == 0);
 }
 
 extern "C" s32 fn_80215C28(s32 unused, s32 command) {
     /* Handle menu/UI command codes 0x125-0x128; returns 1 if handled, 0 otherwise. */
     switch (command) {
     case 0x125:
-        fn_80214CB4(0);
+        setActiveWindowMenuIndex(0);
         updateUiAnimationClock(0);
         goto done;
     case 0x127:
-        fn_80214CB4(1);
+        setActiveWindowMenuIndex(1);
         updateUiAnimationClock(0);
         goto done;
     case 0x126:

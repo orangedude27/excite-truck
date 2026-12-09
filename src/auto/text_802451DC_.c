@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_80214CB4(int);
+extern int setActiveWindowMenuIndex(int);
 extern int releaseArtSet(int);
 extern int fn_80128668(void *);
 extern int fn_80214A9C(int);
@@ -728,7 +728,7 @@ void fn_80246210(void) {
         fn_80214A9C(activeCount);
         activeCount++;
     }
-    fn_80214CB4(*(int *)((char *)*(void **)((char *)lbl_8055F244 + 0x20) + 0x10));
+    setActiveWindowMenuIndex(*(int *)((char *)*(void **)((char *)lbl_8055F244 + 0x20) + 0x10));
 }
 
 extern int ArtSetGet(void *);
@@ -845,7 +845,7 @@ void *fn_80246428(void *object, int shouldDelete) {
 
 void fn_80246498(void *widget) {
     /* Set the active window's menu index from the widget's flag at +0x18: index 1 when clear, else 0. */
-    fn_80214CB4(*(unsigned char *)((char *)widget + 0x18) == 0);
+    setActiveWindowMenuIndex(*(unsigned char *)((char *)widget + 0x18) == 0);
 }
 
 void fn_802464A8(void *widget) {
@@ -861,22 +861,22 @@ int handleDirectionInputEvent(void *arg0, int eventId) {
     switch (eventId) {
     case 0x125:
         if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
-            fn_80214CB4(0); updateUiAnimationClock(0);
+            setActiveWindowMenuIndex(0); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
     case 0x127:
         if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
-            fn_80214CB4(1); updateUiAnimationClock(0);
+            setActiveWindowMenuIndex(1); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
     case 0x126:
         if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
-            fn_80214CB4(0); updateUiAnimationClock(0);
+            setActiveWindowMenuIndex(0); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
     case 0x128:
         if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
-            fn_80214CB4(1); updateUiAnimationClock(0);
+            setActiveWindowMenuIndex(1); updateUiAnimationClock(0);
         } else suppressUiKeySound();
         goto done;
     default: return 0;

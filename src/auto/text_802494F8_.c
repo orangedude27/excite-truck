@@ -152,7 +152,7 @@ void fn_80249720(void) {
 
 void fn_80249744(void) {
 #define sSavedMenuIndex lbl_8055BF34
-#define SetMenuIndex    fn_80214CB4
+#define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by fn_80249720. */
     SetMenuIndex(sSavedMenuIndex);
 #undef sSavedMenuIndex
@@ -1427,7 +1427,7 @@ s32 fn_8024B618(s32 base, s32 index) {
 void fn_8024B628(void *obj) {
     s32 index;
     /* Update menu/UI selection state from object fields and refresh display (via fn_8024B260). */
-    fn_80214CB4(*(s32 *)((char *)obj + 0x280));
+    setActiveWindowMenuIndex(*(s32 *)((char *)obj + 0x280));
     index = *(s32 *)((char *)obj + 0x1C);
     goto loop_test;
     do {
@@ -1583,7 +1583,7 @@ s32 fn_8024B8D4(s32 base) {
 void fn_8024B8DC(void *arg0) {
     int offset;
     int index;
-    fn_80214CB4(*(int *)((char *)arg0 + 0x9C));
+    setActiveWindowMenuIndex(*(int *)((char *)arg0 + 0x9C));
     index = 0;
     offset = 0;
     while (index < *(int *)((char *)arg0 + 0x20)) {

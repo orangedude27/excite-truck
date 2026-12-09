@@ -26,7 +26,7 @@ int fn_80257FB8(void) {
 #pragma pop
 
 __declspec(section ".sdata") extern int lbl_8055F370;
-extern void fn_80214CB4(int);
+extern void setActiveWindowMenuIndex(int);
 extern void fn_80214A9C(int);
 extern void fn_80214B44(int);
 extern void fn_80214AF0(int);
@@ -35,7 +35,7 @@ extern void fn_80214AF0(int);
 void fn_80258040(void) {
     /* Update per-track UI elements based on the current playback position/width progress. */
     int total, count, accum, i, width;
-    fn_80214CB4(lbl_8055F370);
+    setActiveWindowMenuIndex(lbl_8055F370);
     total = fn_80161D14();
     count = fn_80161ECC();
     accum = 0;

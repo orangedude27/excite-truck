@@ -26,7 +26,7 @@ extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8025A50C(void), fn_8025CE78(void), fn_8025E034(void);
 
 extern void* lbl_8055C390;
-extern void fn_80214CB4(void*);
+extern void setActiveWindowMenuIndex(void*);
 extern void* fn_80214D04(void);
 extern int lbl_8055F2E8;
 extern int lbl_8055F2E4;
@@ -37,15 +37,15 @@ extern void fn_80128668(void*);
 
 /* Menu action: capture the active window's current menu index (fn_80214D04)
    into the saved selection lbl_8055C390, so the companion action fn_8025C04C
-   can later restore it via fn_80214CB4. */
+   can later restore it via setActiveWindowMenuIndex. */
 void fn_8025C028(void) {
     lbl_8055C390 = fn_80214D04();
 }
 
 /* Menu action: restore the previously saved menu selection from lbl_8055C390
-   back into the active window via fn_80214CB4 (the inverse of fn_8025C028). */
+   back into the active window via setActiveWindowMenuIndex (the inverse of fn_8025C028). */
 void fn_8025C04C(void) {
-    fn_80214CB4(lbl_8055C390);
+    setActiveWindowMenuIndex(lbl_8055C390);
 }
 
 /* Destroy a PSSystem::SeqHeap: install its vtable, release the owned subobject at +0x28, and optionally delete storage. */
