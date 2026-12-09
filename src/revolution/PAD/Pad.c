@@ -159,14 +159,14 @@ void padProbeCallback(s32 chan, u32 status) {
     }
 }
 
-void padDeviceProbeCallback(s32 chan, u32 status) {
-    u32 data[2];
+/* SI device-probe callback: on success reads the channel response, enables polling for it, then advances to the next queued channel and asks for its type. */ void padDeviceProbeCallback(s32 chan, u32 status) {
+    u32 response[2];
     s32 runningChan;
 
     if ((status & 0xF) == 0) {
         runningChan = sProbeChan;
         sPollChanMask |= PAD_CHAN0_BIT >> runningChan;
-        SIGetResponse(runningChan, data);
+        SIGetResponse(runningChan, response);
         SIWriteOutBuffer(runningChan, sPadConfig | 0x00400000);
         SIEnablePolling(sPollChanMask);
         sProbeDoneMask |= PAD_CHAN0_BIT >> sProbeChan;
