@@ -47,6 +47,15 @@ extern unsigned char lbl_8055C0C0;
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void *lbl_8055F2E4;
 extern s32 lbl_8055F2E8;
+/* The two base vtables a menu object is torn down through, most-derived first:
+ * sMenuScreenVtbl owns the resource at +0xCC, sMenuEntityVtbl the art set at
+ * +0x24 and the object at +0x20. */
+#define sMenuScreenVtbl  lbl_803444D8
+#define sMenuEntityVtbl  lbl_8034453C
+/* The record table every live menu object shares, and how many objects are still
+ * using it: the last destructor runs CleanupEntries over it and drops it. */
+#define sMenuRecords     lbl_8055F2E4
+#define sMenuRecordRefs  lbl_8055F2E8
 extern unsigned int gMenuScreen;
 extern void *fn_80018A8C(void *, void *);
 extern s32 fn_80019258(void *, s32 *, s32 *);
@@ -369,35 +378,36 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
 }
 #pragma scheduling on
 #pragma pop
-void *destroyMenuScreen(void *object, s32 destroyFlag) {
-    /* Destructor-like teardown: clear a global state word, optionally run two vtable-staged
-       cleanup sequences releasing associated resources/refcounts, and conditionally perform a
-       final delete/free step based on destroyFlag. */
+/* Destroy the menu screen: clear the global screen pointer, tear it down through
+   its two base vtables (release the +0xCC resource, drop the shared record heap's
+   refcount, release the art set at +0x24 and the object at +0x20), and free the
+   object itself when deleteFlag is positive. */
+void *destroyMenuScreen(void *screen, s32 deleteFlag) {
     extern unsigned int gMenuScreen;
     extern unsigned char lbl_8034453C[];
     extern s32 fn_80128670(s32);
     extern s32 releaseArtSet(s32);
     extern s32 fn_802CAC54(s32);
     extern s32 fn_80128668(void *);
-    if (object != 0) {
+    if (screen != 0) {
         gMenuScreen = 0;
-        if (object != 0) {
-            *(void **)object = lbl_803444D8;
-            fn_80128670(*(s32 *)((u8 *)object + 0xCC));
+        if (screen != 0) {
+            *(void **)screen = lbl_803444D8;
+            fn_80128670(*(s32 *)((u8 *)screen + 0xCC));
             if (--lbl_8055F2E8 == 0) {
                 CleanupEntries(lbl_8055F2E4);
                 lbl_8055F2E4 = 0;
             }
-            if (object != 0) {
-                *(void **)object = lbl_8034453C;
-                fn_80128670(*(s32 *)((u8 *)object + 0x18));
-                releaseArtSet(*(s32 *)((u8 *)object + 0x24));
-                fn_802CAC54(*(s32 *)((u8 *)object + 0x20));
+            if (screen != 0) {
+                *(void **)screen = lbl_8034453C;
+                fn_80128670(*(s32 *)((u8 *)screen + 0x18));
+                releaseArtSet(*(s32 *)((u8 *)screen + 0x24));
+                fn_802CAC54(*(s32 *)((u8 *)screen + 0x20));
             }
         }
-        if (destroyFlag > 0) fn_80128668(object);
+        if (deleteFlag > 0) fn_80128668(screen);
     }
-    return object;
+    return screen;
 }
 
 void *fn_8024E920(void *self, s32 shouldDelete) {
