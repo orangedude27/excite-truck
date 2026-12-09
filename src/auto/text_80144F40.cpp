@@ -686,7 +686,7 @@ extern "C" void drawTextEntry(void * __restrict arg0, u32 arg1) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-extern "C" void fn_80145C08(void * __restrict arg0, const char *text) {
+extern "C" void drawBigTextEntry(void * __restrict arg0, const char *text) {
     // Draw one formatted line of on-screen text in the style `entry` holds:
     // fn_801451DC slides x into the visible area on letterbox screens and
     // fn_801452B4 flips y to the text drawer's origin; drawBigTextf does the
@@ -1690,12 +1690,12 @@ extern "C" void Abend_Panic(const char *, ...);
     }
 }
 #pragma scheduling on
-extern "C" void fn_80145C08(void *arg0, const char *arg1);
+extern "C" void drawBigTextEntry(void *arg0, const char *arg1);
 /* Formats varargs text into a 512-byte stack buffer and draws it via the text-entry renderer; panics if the result reaches the buffer size. */ extern "C" void hudDrawEntryText(void *entry, const char *format, ...) {
     /* Format varargs text into a stack buffer and pass it to the text renderer.
        If the formatted result would be >= 0x200 bytes (including terminator), log
        an oversized-text error via Abend_Panic with the length and format string,
-       but still pass the buffer to fn_80145C08. No-op if arg0 is NULL. */
+       but still pass the buffer to drawBigTextEntry. No-op if arg0 is NULL. */
     char buffer[0x200];
     if (entry != 0) {
         va_list args;
@@ -1705,7 +1705,7 @@ extern "C" void fn_80145C08(void *arg0, const char *arg1);
             s32 length = strlen(buffer);
             Abend_Panic(lbl_8032D1A4, length, format);
         }
-        fn_80145C08(entry, buffer);
+        drawBigTextEntry(entry, buffer);
     }
 }
 
