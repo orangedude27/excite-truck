@@ -3951,7 +3951,7 @@ test:
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Appends a target request to a SurfaceChange_ASE when its object matches the action's group id. */
-extern "C" void addSurfaceChangeAseTarget(void *arg0, void *arg1) {
+/* Append a target request to a SurfaceChange_ASE action's record list when the request's object group_id matches the action's group id; finish the request with the record pointer. */ extern "C" void addSurfaceChangeAseTarget(void *arg0, void *arg1) {
     extern char lbl_803385D0[]; /* "group_id" */
     struct NameObject {
         virtual void *v0();
