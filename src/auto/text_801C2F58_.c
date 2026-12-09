@@ -462,7 +462,7 @@ void fn_801C3C14(s32 arg0) {
 }
 #pragma pop
 extern char sEventTimeFixed;
-extern f32 lbl_8055E810;
+extern f32 sFixedEventTime;
 #pragma scheduling invalid_target
 void *appendTimelineEntry(void) {
     /* Allocate the next 0x30C-byte entry in sTimelineEntryTable, initialize its key at +0,
@@ -473,7 +473,7 @@ void *appendTimelineEntry(void) {
     register s32 index;
     newEntry = (char *)sTimelineEntryTable + sTimelineEntryCount++ * 0x30C;
     if ((u8)sEventTimeFixed != 0) {
-        *(f32 *)newEntry = lbl_8055E810;
+        *(f32 *)newEntry = sFixedEventTime;
     } else {
         fn_801C3B6C();
         *(f32 *)newEntry = ((f32 (*)(void))fn_801C3450)();
@@ -2565,7 +2565,7 @@ extern void fn_801C7374(void);
 /* Parse the text-field input as a time value, quantize it, store it as the new event time, show the confirmation text, and close the text field. */
 void fn_801C8500(void) {
     f32 eventTime = fn_801C3450((f32)atof(sInputLine));
-    lbl_8055E810 = eventTime;
+    sFixedEventTime = eventTime;
     sEventTimeFixed = 1;
     sprintf(lbl_80437FC0, lbl_8033707C, (f32)(f64)eventTime);
     fn_801C7374();
