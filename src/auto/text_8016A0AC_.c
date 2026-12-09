@@ -114,7 +114,7 @@ extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
 extern void* fn_8016B550(void*, s32);
 extern char sModelRecordTable[];
 extern Ctr804302F0 lbl_804302F0;
-extern f32 lbl_80561958;
+extern f32 sFloatMinusOne;
 extern f32 lbl_8056195C;
 extern f32 sCurrentGameTime;
 #pragma small_data off
@@ -131,7 +131,7 @@ void fn_8016A0D4(void) {
         register s32 recordIndex;
         register f32 resetValue1;
         register f32 resetValue2;
-        resetValue2 = lbl_80561958;
+        resetValue2 = sFloatMinusOne;
         resetValue1 = lbl_8056195C;
         recordIndex = 0;
         recordOffset = 0;
@@ -157,7 +157,7 @@ void fn_8016A0D4(void) {
    every record it owns. Returns 1 if the name was found, 0 otherwise. */
 s32 activateModelEntry(const char *name) {
     register s32 found;
-    register f32 resetTime = lbl_80561958;
+    register f32 resetTime = sFloatMinusOne;
     s32 recordIdx;
     u8 *entry;
     u8 *record;
