@@ -998,6 +998,7 @@ static void stateDownRotation(DVDCommandBlock* block) {
 static void stateCoverClosed_CMD(DVDCommandBlock* block) {
 #pragma unused(block)
 
+    // Cover-close state: clear the cover interrupt, log the disk-ID read, and read the disk ID asynchronously.
     DVDLowClearCoverInterrupt(NULL);
 
     StampCommand(COMMAND_READID,
