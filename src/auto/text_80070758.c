@@ -5228,41 +5228,73 @@ extern u8 lbl_80559048;
 extern void fn_80070B54();
 extern void fn_80082548();
 extern u8 fn_80073B30(void);
+/* Bring up the BTE/BTA Bluetooth stack: initialise GKI, register the USB HCI
+ * transport (hcisu_h2) and run its task, wait for UUSB_Open to finish, bring up
+ * the BTM/L2CAP/SDP/profile/BTA layers, arm a ~0.5 ms periodic alarm whose
+ * handler fiber-switches into the BTU task's message handler, then poll
+ * BTA_DmIsDeviceUp until the device reports up. */
 int bteInitStack(void) {
-    /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
-     * interface, start the HCI SU task, wait for the host-controller reset to clear, run
-     * BTA sys init, arm a periodic alarm that switches to the btu message
-     * handler fiber, then poll until the BTM layer reports ready. */
+#define gShutdownCallback  lbl_8055DC74   /* shutdown-callback slot (written by fn_80070AF0) */
+#define p_hcisu_cfg        lbl_8055DC6C   /* tHCI_CFG* handed to the transport's open (bte.h) */
+#define p_hcisu_if         lbl_8055DC68   /* registered HCI transport interface (bte.h) */
+#define uusbHcisuIf        lbl_802EE8D8   /* const tHCI_IF table: init/open/close/send/handle_event */
+#define hcisuCfg           lbl_80559048   /* tHCI_CFG words consumed by hcisu_h2_open (UUSB ids) */
+#define btPeriodicAlarm    lbl_803C0A20   /* OSAlarm driving the BTU msg-handler fiber */
+#define usbOpenPending     lbl_80558FF0   /* 1 after UUSB_Register, cleared by UUSB_Open */
+#define GKI_enable         fn_8006EB88    /* leave the GKI critical section / restore interrupts */
+#define hciCtrlInit        fn_80082548    /* clear the HCI control block, set max packet 0x2A4 */
+#define bteLayersInit      fn_80070B54    /* BTU state + btm/l2c/sdp + profiles + bta_sys_init */
+#define GKI_delay          fn_8006EAD8    /* no-op millisecond sleep stub */
+#define btAlarmFiberSwitch fn_800709E4    /* OSSwitchFiber -> btu_task_msg_handler */
+#define startupNoop        fn_8006EACC    /* no-op stub called once with 0 during startup */
+#define BTA_DmIsDeviceUp   fn_80073B30    /* BTM device-up check, taken under the GKI sched lock */
+#define socClockReg        (*(u32 *)0x800000F8) /* SoC clock register; >>2 yields timer ticks */
     u64 startTime;
     u32 timeHi;
     u32 timeLo;
-    lbl_8055DC74 = 0;
+    gShutdownCallback = 0;
     GKI_init();
-    fn_8006EB88();
-    fn_80082548();
-    lbl_8055DC6C = &lbl_80559048;
-    lbl_8055DC68 = (hcisu_if *)lbl_802EE8D8;
-    ((void (*)(unsigned int, void *))bte_hcisu_task)(0u, lbl_802EE8D8);
+    GKI_enable();
+    hciCtrlInit();
+    p_hcisu_cfg = &hcisuCfg;
+    p_hcisu_if = (hcisu_if *)uusbHcisuIf;
+    ((void (*)(unsigned int, void *))bte_hcisu_task)(0u, uusbHcisuIf);
     goto wait_check;
 wait_delay:
-    ((void (*)(s32))fn_8006EAD8)(100);
+    ((void (*)(s32))GKI_delay)(100);
 wait_check:
-    if (lbl_80558FF0 != 0) { goto wait_delay; }
-    fn_80070B54();
+    if (usbOpenPending != 0) { goto wait_delay; }
+    bteLayersInit();
     startTime = __OSGetSystemTime();
     timeLo = (u32)startTime;
     timeHi = (u32)(startTime >> 32u);
-    OSCreateAlarm(&lbl_803C0A20);
+    OSCreateAlarm(&btPeriodicAlarm);
+    /* Period = (SoC clock / 4 / 500) ticks (~0.5 ms), masked to the alarm's period field. */
     ((void (*)(void *, u64, u64, void (*)(void)))OSSetPeriodicAlarm)(
-        &lbl_803C0A20, startTime,
-        (u64)(((*(u32 *)0x800000F8 >> 2) / 500u) & 0x07FFFFFEu), fn_800709E4);
-    ((void (*)(s32))fn_8006EACC)(0);
+        &btPeriodicAlarm, startTime,
+        (u64)(((socClockReg >> 2) / 500u) & 0x07FFFFFEu), btAlarmFiberSwitch);
+    ((void (*)(s32))startupNoop)(0);
     goto poll_check;
 poll_delay:
-    ((void (*)(s32))fn_8006EAD8)(2000);
+    ((void (*)(s32))GKI_delay)(2000);
 poll_check:
-    if (fn_80073B30() == 0u) { goto poll_delay; }
+    if (BTA_DmIsDeviceUp() == 0u) { goto poll_delay; }
     return 0;
+#undef socClockReg
+#undef BTA_DmIsDeviceUp
+#undef startupNoop
+#undef btAlarmFiberSwitch
+#undef GKI_delay
+#undef bteLayersInit
+#undef hciCtrlInit
+#undef GKI_enable
+#undef usbOpenPending
+#undef btPeriodicAlarm
+#undef hcisuCfg
+#undef uusbHcisuIf
+#undef p_hcisu_if
+#undef p_hcisu_cfg
+#undef gShutdownCallback
 }
 
 void fn_80070AF0(s32 shutdownCallback) {
