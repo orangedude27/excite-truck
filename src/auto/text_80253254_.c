@@ -1600,7 +1600,7 @@ void fn_80255A80(void) {
 __declspec(section ".sdata") extern s32 gActiveModelCount;
 __declspec(section ".sdata") extern u8 sCurrentUiView;
 __declspec(section ".sdata") extern float lbl_80563A64, lbl_80563A68, lbl_80563A6C, lbl_80563A70;
-__declspec(section ".sdata") extern char lbl_8055C1C8[];
+__declspec(section ".sdata") extern char kSkyModName[];
 extern char lbl_80344A48[];
 __declspec(section ".data") extern void *gActiveModelTable[];
 extern void fn_80255604(s32);
@@ -1623,7 +1623,7 @@ void registerUICarModel(void *model) {
     if (sCurrentUiView != 0) {
         fn_80252BF0();
         fn_80252F50(lbl_80563A64);
-        *(s32 *)((char *)model + 0xE4) = fn_802C6FC0(lbl_8055C1C8, 0, 0);
+        *(s32 *)((char *)model + 0xE4) = fn_802C6FC0(kSkyModName, 0, 0);
     } else {
         *(s32 *)((char *)model + 0xE4) = -1;
         if (*(s32 *)((char *)model + 0x120) == 0) {
