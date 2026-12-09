@@ -125,7 +125,7 @@ int fn_80133010(void) {
 extern const char lbl_8032B9FC[];
 
 extern int optionsInited, stagedEntryCount;
-extern const char strOptionsFile[], lbl_8032B88C[];
+extern const char strOptionsFile[], strCantLoad[];
 extern void* operatorNew(int, const char*);
 extern void optionsRecordCallback(long, long);
 extern void identClearedCallback(int, int);
@@ -150,7 +150,7 @@ void optionsInit(void) {
     reloadCallbackSlots[13] = 0;
     reloadCallbackSlots[15] = 0;
     if (readOptionsFile(defaultOptionsPath, 0, 0x12) == 0)
-        Abend_Panic(lbl_8032B88C, defaultOptionsPath);
+        Abend_Panic(strCantLoad, defaultOptionsPath);
     MemcardRegisterChunk(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
     registerIdentCallback(identClearedCallback);
 }
