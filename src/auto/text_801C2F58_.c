@@ -15,7 +15,7 @@ extern char lbl_8055AA48[];
 extern void DBPrintf_80179758(const char *, ...);
 
 /* Debug event timeline drawn by this unit: 0x30C-byte entries appended by
- * appendTimelineEntry and kept sorted by fn_801C3B7C on the time at entry+0x0.
+ * appendTimelineEntry and kept sorted by compareTimelineEntries on the time at entry+0x0.
  * entry+0x4 is the rank among entries sharing a time, entry+0x8 the event type
  * (0..7, which selects the fields drawEntryDetails prints). */
 #define sTimelineEntries   lbl_8055E7F8 /* entry table, 0xC300 bytes = 100 entries */
@@ -134,7 +134,7 @@ extern s32 lbl_80438220[];
 extern s32 lbl_80437E24[];
 extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
-extern s32 fn_801C3B7C(const void *, const void *);
+extern s32 compareTimelineEntries(const void *, const void *);
 extern s32 parseInterludeWhoMask(char *);
 extern char *strcpy(char *, const char *);
 extern char lbl_80437FC0[304];
@@ -432,7 +432,7 @@ f32 fn_801C3B6C(void) {
 #pragma dont_inline fn_801C34CC
 /* qsort comparator for 0x30C-byte timeline entries: orders by time at +0
  * (sentinel -1.0f sorts after valid times); ties (fn_801C34CC) by rank at +4. */
-s32 fn_801C3B7C(const void *leftEntry, const void *rightEntry) {
+s32 compareTimelineEntries(const void *leftEntry, const void *rightEntry) {
     if (*(f32 *)rightEntry < -1.0f) {
         return -1;
     }
@@ -457,7 +457,7 @@ void fn_801C3C14(s32 arg0) {
     s32 offset = arg0 * 0x30C;
     memset((void *)(lbl_8055E7F8 + offset), 0, 0x30C);
     *(f32 *)(lbl_8055E7F8 + offset) = lbl_80562994;
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     lbl_8055E7F0--;
 }
 #pragma pop
@@ -1795,7 +1795,7 @@ void fn_801C7290(void) {
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 2;
     sprintf(lbl_80437FC0, lbl_80336EC8, ((f32 *)entry)[0]);
-    qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+    qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 
 extern char lbl_80336EE8[];
@@ -1805,7 +1805,7 @@ void fn_801C72F0(void) {
     ((s32 *)entry)[2] = 7;
     strncpy((char *)entry + 0x10C, consoleLine, 0x1FF);
     sprintf(lbl_80437FC0, lbl_80336EE8, (double)((f32 *)entry)[0]);
-    qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+    qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     fn_801C957C(0);
 }
 
@@ -1871,7 +1871,7 @@ void fn_801C73DC(void) {
                     int swappedRank = selectedRank[1];
                     selectedRank[1] = prevRank[1];
                     prevRank[1] = swappedRank;
-                    qsort((void *)sTimelineEntries, (size_t)sTimelineCount, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+                    qsort((void *)sTimelineEntries, (size_t)sTimelineCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
                 }
             }
         }
@@ -1905,7 +1905,7 @@ void fn_801C7480(void) {
                     int swappedRank = selectedRank[1];
                     selectedRank[1] = followingRank[1];
                     followingRank[1] = swappedRank;
-                    qsort((void *)sTimelineEntries, (size_t)sTimelineCount, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+                    qsort((void *)sTimelineEntries, (size_t)sTimelineCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
                 }
             }
         }
@@ -1966,7 +1966,7 @@ check:
         fn_801C3450((f32)parsedValue);
     *(s32*)((u8*)sTimelineEntries + sTimelineSelection * 0x30C + 4) = highestRank + 1;
     qsort((void*)sTimelineEntries, sTimelineCount, 0x30C,
-          (int (*)(const void*, const void*))fn_801C3B7C);
+          (int (*)(const void*, const void*))compareTimelineEntries);
 done:
     set_text_entry(0);
 }
@@ -1997,7 +1997,7 @@ void fn_801C7698(void) {
                 entryOffset += 0x30C;
             }
             qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C,
-                  (int (*)(const void *, const void *))fn_801C3B7C);
+                  (int (*)(const void *, const void *))compareTimelineEntries);
         }
     }
     fn_801C957C(0);
@@ -2093,7 +2093,7 @@ void fn_801C77FC(void) {
     }
     sprintf(lbl_80437FC0, lbl_80336F24, sampleName, *(f32 *)entry);
     qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C,
-          (int (*)(const void *, const void *))fn_801C3B7C);
+          (int (*)(const void *, const void *))compareTimelineEntries);
 }
 
 #pragma auto_inline off
@@ -2297,7 +2297,7 @@ void fn_801C7C04(void) {
     }
     sprintf(base + 0x238, lbl_80336F88, *(f32 *)(base+0x6F8), sp[2], *(f32 *)obj);
     fn_801C7BA0();
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 extern s32 lbl_8055E850;
 extern void fn_801C78D8(void);
@@ -2360,7 +2360,7 @@ void fn_801C7FE4(void) {
     ((f32 *)((char *)obj + 0x218))[0] = ((f32 *)((char *)base + 0x4E0))[1];
     ((f32 *)((char *)obj + 0x218))[1] = ((f32 *)((char *)base + 0x4E0))[2];
     sprintf((char *)base + 0x238, lbl_80336FB0, *(f32 *)obj);
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 #pragma opt_propagation reset
 extern f32 lbl_805629B4;
@@ -2500,7 +2500,7 @@ void appendAiThinkEntry(void) {
     *(f32 *)((char *)obj + 0x218) = sInterludeTime;
     *(s32 *)((char *)obj + 0x214) = sInterludeIndex;
     sprintf((char *)base + 0x238, lbl_80336FC4, *(f32 *)obj);
-    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+    qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     fn_801C8298();
 }
 
@@ -4085,7 +4085,7 @@ extern f32 fn_801C3B6C(void);
 
 extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
-extern s32 fn_801C3B7C(const void *, const void *);
+extern s32 compareTimelineEntries(const void *, const void *);
 extern char lbl_80437FC0[304];
 extern char lbl_80336EC8[];
 extern s32 lbl_8055E7F0;
@@ -4281,7 +4281,7 @@ void fn_801C6E40(void) {
         obj->linVel.z = 0.0f;
     }
     sprintf(base + 0x238, lbl_80336EA8, obj->f00);
-    qsort((void *)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
+    qsort((void *)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     fn_801C957C(0);
 }
 #pragma pop
