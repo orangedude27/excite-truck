@@ -2250,7 +2250,7 @@ extern "C" void *staticGobListDrawLast;
 extern "C" void *lbl_8055EC5C;
 extern "C" u8 lbl_8055EC40;
 #pragma scheduling invalid_target
-extern "C" void fn_801FA550(void) {
+extern "C" void drawModelNodes(void) {
     /* Iterates two global lists: for each active node in the first list triggers fn_802C70AC when enabled, and for each node in the second list matching lbl_8055EC40's second byte calls fn_801E75C8. */
     void *node;
     void *otherNode;

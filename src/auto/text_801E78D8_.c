@@ -504,7 +504,7 @@ void fn_801E8144(void) {
 }
 
 extern void fn_80287AF0(void *);
-extern void fn_801FA550(void);
+extern void drawModelNodes(void);
 #pragma cplusplus on
 extern "C" void fn_801E8148(void) {
     /* Call virtual method 2 on each object in the global object table, then run cleanup. */
@@ -529,7 +529,7 @@ extern "C" void fn_801E8148(void) {
         i++;
     }
     fn_80287AF0(0);
-    fn_801FA550();
+    drawModelNodes();
 }
 
 #pragma push
