@@ -293,9 +293,6 @@ extern char sTextureMisalignedMsg[];
 extern char sTextureBadVersionMsg[];
 extern void prepareTextureResource(void *, int, int, int);
 #pragma scheduling invalid_target
-/* Loads a "TEX " texture resource by path (texturePath), verifies 128-byte alignment
-   and version 15 (0xF), and endian-swaps/initializes the loaded header when newly
-   loaded (swapEndian != 0). */
 /* Load a "TEX " texture resource by path, verify 128-byte alignment and version 15, and byte-swap/initialize the loaded header when newly loaded. */ int loadTextureResource(int texturePath, int flags) {
     unsigned int version;
     int dataSize;
