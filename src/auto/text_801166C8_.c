@@ -677,7 +677,7 @@ u32 multiplyDivide(s32, s32, s32);
  * spacing, (values[count] - values[0]) * offset / count, is returned instead.
  * *outFlag reports whether every one of the count values is odd, which is how
  * the caller tells a table of packed entries from one of plain positions. */
-u32 computeBlockSize(s32 count, u32 *values, s32 offset, s32 *outIndex, s32 *outFlag) {
+/* Picks the stream block size from a table of block offsets: the largest gap between entries `offset` apart, or the average spacing when none stands out; *outFlag says whether every entry is odd (packed table). */ u32 computeBlockSize(s32 count, u32 *values, s32 offset, s32 *outIndex, s32 *outFlag) {
     u32 *from;          /* values[i] */
     u32 *to;            /* values[offset + i] */
     s32 remaining;
