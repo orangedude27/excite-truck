@@ -8,7 +8,7 @@ typedef struct PhobNode {
 } PhobNode;
 
 extern s32 phobNodePool;
-extern s32 lbl_8055E70C;
+extern s32 phobGridLists;
 extern s32 lbl_8055E714;
 extern void fn_80128668(s32);
 extern void freeNewArrayBlock(s32);
@@ -62,7 +62,7 @@ void initPhobPools(void) {
     memory = operatorNewArray((count << 3) + 0x10, lbl_80335EE0 + 0x18);
     phobNodePool = constructNewArray(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
     memory = operatorNewArray(0x9C50, lbl_80335EE0 + 0x28);
-    lbl_8055E70C = constructNewArray(memory, (void *)fn_801B608C, 0, 4, 0x2710);
+    phobGridLists = constructNewArray(memory, (void *)fn_801B608C, 0, 4, 0x2710);
     count = 0;
     lbl_8055E710 = 0;
     node = operatorNew(4, lbl_80335EE0 + 0x34);
@@ -96,7 +96,7 @@ void NWC24Data_Init_801B6098(s32 *data) {
 void fn_801B60A8(void) {
     fn_80128668(lbl_8055E714);
     if (phobNodePool != 0) freeNewArrayBlock(phobNodePool - 0x10);
-    if (lbl_8055E70C != 0) freeNewArrayBlock(lbl_8055E70C - 0x10);
+    if (phobGridLists != 0) freeNewArrayBlock(phobGridLists - 0x10);
 }
 
 static inline s32 GridCell(f32 v) {
@@ -112,7 +112,7 @@ static inline s32 GridCell(f32 v) {
 
 /* Returns the PhobList head for an object at pos with bounding radius: objects
    larger than one 20-unit grid cell go into the global bigphoblist (lbl_8055E714),
-   and smaller ones go into the 100x100 XZ cell grid (lbl_8055E70C). */
+   and smaller ones go into the 100x100 XZ cell grid (phobGridLists). */
 s32 fn_801B60F4(void *pos, f32 radius) {
     s32 cellX;
     s32 cellZ;
@@ -120,14 +120,14 @@ s32 fn_801B60F4(void *pos, f32 radius) {
         return lbl_8055E714;
     cellX = GridCell(((f32 *)pos)[0]);
     cellZ = GridCell(((f32 *)pos)[2]);
-    return lbl_8055E70C + ((cellX + cellZ * 0x64) * 4);
+    return phobGridLists + ((cellX + cellZ * 0x64) * 4);
 }
 
 #pragma sym off
 /*
  * PhobList gather: collects the phob (physics object) lists to test against a
  * point. The world's XZ plane is a 100x100 grid of 20-unit cells starting at
- * -1000 (lbl_8055E70C, "phoblist": one list head per cell). Returns in outLists
+ * -1000 (phobGridLists, "phoblist": one list head per cell). Returns in outLists
  * the cells touched by a 9.6-unit box around pos (1, 2 or 4 of them), followed
  * by the "bigphoblist" (lbl_8055E714) of objects too large for a cell;
  * *outCount receives how many lists were written.
@@ -140,22 +140,22 @@ s32 fn_801B60F4(void *pos, f32 radius) {
     if (minX != maxX) {
         if (minZ != maxZ) {
             *outCount = 4;
-            outLists[0] = lbl_8055E70C + ((minX + minZ * 100) * 4);
-            outLists[1] = lbl_8055E70C + ((maxX + minZ * 100) * 4);
-            outLists[2] = lbl_8055E70C + ((minX + maxZ * 100) * 4);
-            outLists[3] = lbl_8055E70C + ((maxX + maxZ * 100) * 4);
+            outLists[0] = phobGridLists + ((minX + minZ * 100) * 4);
+            outLists[1] = phobGridLists + ((maxX + minZ * 100) * 4);
+            outLists[2] = phobGridLists + ((minX + maxZ * 100) * 4);
+            outLists[3] = phobGridLists + ((maxX + maxZ * 100) * 4);
         } else {
             *outCount = 2;
-            outLists[0] = lbl_8055E70C + ((minX + minZ * 100) * 4);
-            outLists[1] = lbl_8055E70C + ((maxX + minZ * 100) * 4);
+            outLists[0] = phobGridLists + ((minX + minZ * 100) * 4);
+            outLists[1] = phobGridLists + ((maxX + minZ * 100) * 4);
         }
     } else if (minZ != maxZ) {
         *outCount = 2;
-        outLists[0] = lbl_8055E70C + ((minX + minZ * 100) * 4);
-        outLists[1] = lbl_8055E70C + ((minX + maxZ * 100) * 4);
+        outLists[0] = phobGridLists + ((minX + minZ * 100) * 4);
+        outLists[1] = phobGridLists + ((minX + maxZ * 100) * 4);
     } else {
         *outCount = 1;
-        outLists[0] = lbl_8055E70C + ((minX + minZ * 100) * 4);
+        outLists[0] = phobGridLists + ((minX + minZ * 100) * 4);
     }
     {
         /* Big phobs are always tested. */
