@@ -696,7 +696,7 @@ void fn_802CF600(void) {
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
     extern void fn_802D8D1C(void), fn_802D6810(void), fn_802CF850(void), fn_802D0BD8(void);
     extern void fn_802CFF10(void), fn_802DACD4(void), fn_802D9C18(void), fn_802DA2F4(void);
-    extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), fn_802DD4FC(void), drawLoadingScreen(void);
+    extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *fn_8002F37C(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
     extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
@@ -765,7 +765,7 @@ void fn_802CF600(void) {
     GXGetLightDir(gxAdvanceDrawSyncToken);
     GXLoadLightObjIndx(fn_802CEC44);
     fn_802D37E4();
-    fn_802DD4FC();
+    createBlurTexture();
     lbl_8055FD40 = negative;
     fn_80127468();
     addBgCallback(fn_802D9A50, &lbl_8055D104);

@@ -38,7 +38,7 @@ void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int,
 void GXInitTexObjFilter(void *, int, int);
 /* Allocates and initializes the cached blur texture object from the current render
  * target dimensions, storing half-size width/height and an RGB565 texture buffer. */
-void fn_802DD4FC(void) {
+void createBlurTexture(void) {
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
     void *renderInfo = fn_802D2D14();
