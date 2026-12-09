@@ -48,6 +48,7 @@ typedef struct VehicleInfo {
 #define GetBaseEntryCount         fn_800167F4 /* records in the fixed base tables */
 #define GetBaseDriver             fn_800167B8 /* DriverInfo *by index in lbl_803577F0 */
 #define GetVehicleByIndex         fn_80016510 /* VehicleInfo *by index */
+#define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
 #define GetVehicleByNumber        fn_80016544 /* VehicleInfo *by number */
 #define SetDriverVehicleOverride  fn_800168B0 /* driver number, vehicle number */
 #define GetCarClass               fn_8013C8E8 /* car class of a vehicle name */
