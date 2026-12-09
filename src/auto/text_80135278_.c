@@ -1083,7 +1083,7 @@ typedef struct {
 
 #pragma cplusplus on
 extern "C" float fn_8013672C(void) {
-    /* RealName: getPathProgress. Return the current progress value held by the active course path tracker. */
+    /* Return the current course-progress value held by the active course path tracker (entry 0, field +8). */
     class CourseTracker {
     public:
         virtual void *getEntry(s32 index);
