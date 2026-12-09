@@ -9,7 +9,7 @@
 #include "revolution/MTX/mtxtypes.h"
 
 extern char HomeMenu_active;
-extern u8 lbl_805600E9;
+extern u8 gHomeMenuMode;
 extern s8 HomeMenu_requestPending;
 extern u8 lbl_805600EB;
 extern u8 lbl_805600ED;
@@ -114,7 +114,7 @@ void initHomeButtonChannel2(void) {
     char *uiBufferName = strBase + 0x128;
     char *uiResPath = strBase + 0x134;
 
-    lbl_805600E9 = zero;
+    gHomeMenuMode = zero;
     HomeMenu_requestPending = zero;
     OSInitFastCast();
 
@@ -270,7 +270,7 @@ void HomeMenu_processRequest(void) {
         if (fn_802D9BF0() == 0) {
             logFormat = menuStrings + 0x16C;
             statusText = &lbl_8055D2F8;
-            isNormalBoot = (u32)__cntlzw((u32)lbl_805600E9);
+            isNormalBoot = (u32)__cntlzw((u32)gHomeMenuMode);
             isNormalBoot >>= 5;
             lbl_805600EB = isNormalBoot;
             if (isNormalBoot != 0) statusText = menuStrings + 0x198;
@@ -410,7 +410,7 @@ char HomeMenu_isActive(void) {
 
 void fn_802ECC18(u8 mode) {
     /* Set the home-menu mode flag; zero selects the normal shutdown message. */
-    lbl_805600E9 = mode;
+    gHomeMenuMode = mode;
 }
 
 #pragma dont_inline on
