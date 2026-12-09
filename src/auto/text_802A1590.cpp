@@ -178,7 +178,7 @@ extern "C" void fn_802A1CC4(void);
 extern "C" void clearEffectArgs(void*);
 extern "C" void Event_RegisterHandler(void *, s32);
 #pragma scheduling invalid_target
-extern "C" void fn_802A1590(void) {
+extern "C" void initTerrainTrailHandlers(void) {
     class Item {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
