@@ -54,7 +54,7 @@ void fn_802A8FEC(const void *arg0, const void *arg1)
     ((f32 *) arg0)[2] = y;
   }
 }
-s32 fn_802A9048(void) {
+s32 isZoneLiteModeActive(void) {
     /* Returns nonzero when the flag at bit 8 of the mode word (offset +4 of
      * getSceneState()) is set and the mode ID, after subtracting 0x180000, is
      * neither 0x303 nor 0x304. */
@@ -195,7 +195,7 @@ void initZoneLiteDisplay(void) {
     s32 *entry;
     u32 i;
 
-    result = (u8)fn_802A9048();
+    result = (u8)isZoneLiteModeActive();
     gZoneLiteActive = result;
     if (result != 0) {
         fn_802A1120(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
