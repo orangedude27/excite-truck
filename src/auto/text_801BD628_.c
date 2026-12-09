@@ -44,28 +44,28 @@ int fn_801BD628(float *arg0) {
 #pragma push
 #pragma scheduling invalid_target
 /* Initializes object pool lists/buffers for count entries and marks system initialized. */
-void initializeVehiclePools(int count) {
+/* Allocates the five per-vehicle simulation pools (mass, cs, cc, cx and a lists) for vehicleCount slots, records the slot capacity, resets the slot index and marks the vehicle system ready. */ void initializeVehiclePools(int vehicleCount) {
     extern int lbl_8055E78C, lbl_8055E790, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A0, lbl_8055E7A4;
     extern signed char vehiclePoolsReady;
     extern char massListTag[], csListTag[], ccListTag[], cxListTag[], aListTag[];
     extern void massListElementCtor(void), csListElementCtor(void), ccListElementCtor(void);
     extern void *operatorNewArray(int, const char *);
     extern void *constructNewArray(void *, void (*)(void), int, int, int);
-    int poolCount;
-    void *memory;
+    int slotCount;
+    void *block;
 
     /* lbl_8055E790 = pool count, lbl_8055E78C = current index */
-    *(volatile int *)&lbl_8055E790 = count;
+    *(volatile int *)&lbl_8055E790 = vehicleCount;
     *(volatile int *)&lbl_8055E78C = 0;
     /* Allocate and build mass/cs/cc lists (element sizes 0xB0, 0x1F0, 0x190) */
-    memory = operatorNewArray(count * 0xB0 + 0x10, massListTag);
-    lbl_8055E794 = (int)constructNewArray(memory, massListElementCtor, 0, 0xB0, count);
-    poolCount = lbl_8055E790;
-    memory = operatorNewArray(poolCount * 0x1F0 + 0x10, csListTag);
-    lbl_8055E798 = (int)constructNewArray(memory, csListElementCtor, 0, 0x1F0, poolCount);
-    poolCount = lbl_8055E790;
-    memory = operatorNewArray(poolCount * 0x190 + 0x10, ccListTag);
-    lbl_8055E79C = (int)constructNewArray(memory, ccListElementCtor, 0, 0x190, poolCount);
+    block = operatorNewArray(vehicleCount * 0xB0 + 0x10, massListTag);
+    lbl_8055E794 = (int)constructNewArray(block, massListElementCtor, 0, 0xB0, vehicleCount);
+    slotCount = lbl_8055E790;
+    block = operatorNewArray(slotCount * 0x1F0 + 0x10, csListTag);
+    lbl_8055E798 = (int)constructNewArray(block, csListElementCtor, 0, 0x1F0, slotCount);
+    slotCount = lbl_8055E790;
+    block = operatorNewArray(slotCount * 0x190 + 0x10, ccListTag);
+    lbl_8055E79C = (int)constructNewArray(block, ccListElementCtor, 0, 0x190, slotCount);
     /* Allocate cx/alist buffers and set initialized flag (vehiclePoolsReady) */
     lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag);
     lbl_8055E7A0 = (int)operatorNewArray(lbl_8055E790, aListTag);
