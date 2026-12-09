@@ -2331,7 +2331,7 @@ s32 fn_8006A460(s32 arg0) {
     OSRestoreInterrupts(old_state);
 
     DBPrintf_8006CFA8(lbl_80313464);
-    bteStackBringUpDup();
+    fn_800709FC();
     fn_80071508(lbl_8055DC34);
     fn_80089E20(lbl_8055DC34);
     fn_80096670(lbl_8055DC34);
