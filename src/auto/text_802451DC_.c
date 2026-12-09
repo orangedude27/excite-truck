@@ -849,7 +849,7 @@ void fn_80246498(void *widget) {
 }
 
 void fn_802464A8(void *widget) {
-    /* Clear the widget's direction-mode flag at +0x19, returning it to the normal selection/value path (see fn_802464B4). */
+    /* Clear the widget's direction-mode flag at +0x19, returning it to the normal selection/value path (see handleDirectionInputEvent). */
     *((signed char *)widget + 0x19) = 0;
 }
 
@@ -857,7 +857,7 @@ extern int updateUiAnimationClock(int);
 extern int suppressUiKeySound(void);
 /* Handle directional input events (0x125-0x128) for a widget, using flag at +0x19
  * to choose between selection/value changes and the alternate action path. */
-int fn_802464B4(void *arg0, int eventId) {
+int handleDirectionInputEvent(void *arg0, int eventId) {
     switch (eventId) {
     case 0x125:
         if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
