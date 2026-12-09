@@ -953,7 +953,7 @@ void drawAnimViewerOverlay(void) {
 #pragma pop
 
 #pragma scheduling on
-int fn_802ADCF8(int key) {
+int handleAnimViewerKey(int key) {
     /* Debug menu key handler: D-pad/select/enter-like controls update animation index or timer state. */
     int newIndex;
     int maxIndexMinus1;
