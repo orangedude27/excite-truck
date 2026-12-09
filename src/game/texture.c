@@ -880,7 +880,7 @@ found:
 
 #pragma push
 #pragma small_data on
-extern char lbl_8055D05C;
+extern char rtargSlotName;
 extern char lbl_8055D064;
 extern unsigned short lbl_8055FCAA;
 #pragma small_data off
@@ -891,7 +891,7 @@ extern int fn_802CB2FC(int, int, int, unsigned char, unsigned short, unsigned ch
 #pragma opt_propagation off
 /* Allocate and initialize a render-target texture slot ("rtarg") and return its slot index. */
 int createRenderTargetTexture(int width, int height, int unused, int flagsMask) {
-#define rtargName       lbl_8055D05C
+#define rtargName       rtargSlotName
 #define rtTexName       lbl_8055D064
 #define nextTexId       lbl_8055FCAA
 #define allocTexSlot    allocateTextureSlot
