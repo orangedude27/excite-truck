@@ -265,7 +265,7 @@ void showDriveStatusMessage(char *message) {
     GX_ShowXFB();
 }
 
-__declspec(section ".sdata") extern char lbl_8055D140[];
+__declspec(section ".sdata") extern char loadingLabel[];
 extern void fn_802CED50(int, int, int, int);
 typedef struct {
     unsigned char kind;
@@ -305,7 +305,7 @@ void drawLoadingScreen(void) {
     canvas.width2 = fbWidth;
     canvas.height2 = fbHeight;
     ((void (*)(void *))gxCanvasSwitch)(&canvas);
-    drawStringToCanvas(-0x1C2, 0x17C, lbl_8055D140);
+    drawStringToCanvas(-0x1C2, 0x17C, loadingLabel);
     GX_ShowXFB();
     fn_802CED50(0x1C2, 0x17C, 0x78, 0x1E);
 }
