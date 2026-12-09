@@ -951,6 +951,10 @@ static void ResetAlarmHandler(OSAlarm* alarm, OSContext* ctx) {
     }
 }
 
+/* Interrupt callback while resetting the drive: dispatch on the interrupt type —
+   time interrupts go to the timeout state, security-bit interrupts to the
+   security-error state, timecode interrupts end the reset and schedule the
+   100 ms ResetAlarm, anything else goes to the generic error state. */
 static void cbForStateReset(u32 intType) {
     if (intType == DVD_INTTYPE_TIME) {
         stateTimeout();
