@@ -4166,7 +4166,7 @@ extern "C" s32 fn_80143218(s32 arg0, u8 *arg1) {
     return 1;
 }
 #pragma scheduling on
-extern "C" void fn_801B8A68(void *, s32);
+extern "C" void submitDeitySlotByIndex(void *, s32);
 /* Update one indexed sub-entry's state when active, then dispatch a follow-up handler. */
 extern "C" void finalizeZoneMasterEntry(TObj20b *owner, s32 index) {
     u8 *entry = *(u8 **)((u8 *)owner + 0xB8) + index * 0x12C;
@@ -4183,7 +4183,7 @@ extern "C" void finalizeZoneMasterEntry(TObj20b *owner, s32 index) {
         }
         *(s32 *)(entry + 0x100) = zero;
     }
-    fn_801B8A68(owner, index);
+    submitDeitySlotByIndex(owner, index);
 }
 
 /* Big interface: the unused virtual slots keep f41 at vtable offset 0xAC. */

@@ -765,7 +765,7 @@ extern "C" int fn_801B8A44(void *obj) {
 #pragma cplusplus off
 /* Callback adapter: ignores the owner/context pointer and forwards the slot index
  * to Deity_submitSlotRequest, which builds and submits the request for that slot. */
-void fn_801B8A68(void *owner, int slotIndex) {
+void submitDeitySlotByIndex(void *owner, int slotIndex) {
     extern void Deity_submitSlotRequest(void *);
     Deity_submitSlotRequest((void *)slotIndex);
 }
