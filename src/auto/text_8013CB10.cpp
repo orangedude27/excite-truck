@@ -4168,7 +4168,7 @@ extern "C" s32 fn_80143218(s32 arg0, u8 *arg1) {
 #pragma scheduling on
 extern "C" void fn_801B8A68(void *, s32);
 /* Update one indexed sub-entry's state when active, then dispatch a follow-up handler. */
-extern "C" void fn_801432D4(TObj20b *owner, s32 index) {
+extern "C" void finalizeZoneMasterEntry(TObj20b *owner, s32 index) {
     u8 *entry = *(u8 **)((u8 *)owner + 0xB8) + index * 0x12C;
     s32 zero = 0;
     if (entry[0x118] != 0 && owner->v20() != 0) {
