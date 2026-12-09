@@ -189,33 +189,36 @@ extern void fn_802A9574(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void initZoneLiteDisplay(void) {
-    f32 value1;
-    f32 value0;
-    u8 result;
-    s32 *entry;
+    /* If Zone-Lite mode is active: record the flag, derive the side normal from
+     * the track-crossing plane normal, create the four track-part models,
+     * rebuild the light plane, and register the zonelite texture. */
+    f32 planeY;
+    f32 planeX;
+    u8 active;
+    s32 *slot;
     u32 i;
 
-    result = (u8)isZoneLiteModeActive();
-    gZoneLiteActive = result;
-    if (result != 0) {
-        fn_802A1120(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
-        value0 = *(f32 *)&gZoneLitePlaneNormal;
-        value1 = *((f32 *)&gZoneLitePlaneNormal + 1);
-        *(f32 *)&gZoneLiteSideNormal = value0;
-        entry = (s32 *)gZoneLiteModelSlots;
-        *((f32 *)&gZoneLiteSideNormal + 1) = value1;
+    active = (u8)isZoneLiteModeActive();
+    gZoneLiteActive = active;
+    if (active != 0) {
+        findDecalTrackCrossing((void *)&gZoneLiteCrossPos, (void *)&gZoneLitePlaneNormal);
+        planeX = *(f32 *)&gZoneLitePlaneNormal;
+        planeY = *((f32 *)&gZoneLitePlaneNormal + 1);
+        *(f32 *)&gZoneLiteSideNormal = planeX;
+        slot = (s32 *)gZoneLiteModelSlots;
+        *((f32 *)&gZoneLiteSideNormal + 1) = planeY;
         i = 0;
-        *(f32 *)&gZoneLiteSideNormal = value1;
-        *((f32 *)&gZoneLiteSideNormal + 1) = -value0;
+        *(f32 *)&gZoneLiteSideNormal = planeY;
+        *((f32 *)&gZoneLiteSideNormal + 1) = -planeX;
         do {
-            if (fn_8012C33C(entry[0]) != 0)
-                entry[1] = mrModelCreateFromPath(entry[0], 0, 0);
+            if (fn_8012C33C(slot[0]) != 0)
+                slot[1] = mrModelCreateFromPath(slot[0], 0, 0);
             i++;
-            entry += 2;
+            slot += 2;
         } while (i < 4U);
         fn_802A9090(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
         gZoneLiteForceSlot = 0;
-        gZoneLiteTextureId = fn_802CAC28(sZoneLiteTextureName, 0);
+        gZoneLiteTextureId = RegisterTextureByName(sZoneLiteTextureName, 0);
         fn_802A9574();
     }
 }
