@@ -267,7 +267,7 @@ extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 extern "C" void *staticGobListDrawLast;
 extern "C" void *lbl_8055EC5C;
 extern "C" void *lbl_8055EC60;
-extern "C" void *lbl_8055EC38;
+extern "C" void *placedObjectList;
 extern "C" void *lbl_8055EC44;
 extern "C" {
 
@@ -281,7 +281,7 @@ __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
 extern s32 lbl_8055B36C;
 __declspec(section ".sdata") extern const char lbl_8055B37C[];
 extern u8 lbl_8055B374[];
-extern void *lbl_8055EC38;
+extern void *placedObjectList;
 extern void *lbl_8055EC44;
 int stricmp(const char *, const char *);
     void *createPlacedObject(void *a, s32 b, s32 c);
@@ -1407,9 +1407,9 @@ get_node:
 #pragma scheduling invalid_target
 extern "C" void *fn_801F93FC(void *node) {
     /* Create a placed object from the given node and push it onto the global
-     * placed-object list (lbl_8055EC38). */
+     * placed-object list (placedObjectList). */
     void *placedObj = createPlacedObject(node, 0, 1);
-    fn_801F9440((F92Node **)&lbl_8055EC38, (F92Node *)placedObj);
+    fn_801F9440((F92Node **)&placedObjectList, (F92Node *)placedObj);
     return placedObj;
 }
 #pragma scheduling on
@@ -1531,9 +1531,9 @@ extern "C" void findObjectPropertiesNode(void *name) {
 
 #pragma dont_inline on
 extern "C" void *fn_801F96C8(void *name) {
-    /* Look up a named item in the linked list at lbl_8055EC38 (next at +0x20);
+    /* Look up a named item in the linked list at placedObjectList (next at +0x20);
        if not found, register the name via fn_801F96A8 and create/append one. */
-#define namedListHead lbl_8055EC38
+#define namedListHead placedObjectList
     void *node = namedListHead;
     while (node != NULL) {
         if (stricmp((char *)name, (char *)node) == 0) {
@@ -1904,7 +1904,7 @@ extern "C" void initStaticGobSubsystem(void *context) {
     s32 stringsBase = (s32)lbl_8033AF80;
     void *allocated;
 
-    lbl_8055EC38 = (void *)zero;
+    placedObjectList = (void *)zero;
     registerResourceOwner((const char *)(stringsBase + 0x3BC));
     registerResourceOwner((const char *)(stringsBase + 0x3D4), context);
     registerResourceOwner((const char *)(stringsBase + 0x39C));
@@ -1952,7 +1952,7 @@ extern "C" void fn_801F9F08(void) {
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobListDrawLast);
     fn_801FA010((void **)&lbl_8055EC5C);
     fn_801FA010((void **)&lbl_8055EC60);
-    fn_801F9A24((F92Node **)&lbl_8055EC38);
+    fn_801F9A24((F92Node **)&placedObjectList);
     fn_801FA0B0((void **)&lbl_8055EC44);
     fn_801FA138((void **)&lbl_8055EC6C);
 }
