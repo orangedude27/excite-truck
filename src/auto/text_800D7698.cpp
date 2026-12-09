@@ -3690,8 +3690,8 @@ extern "C" void* FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const char*
 extern "C" int fn_800D58F0(const char*, const char*);
 extern "C" const char lbl_8031E8FC[];
 extern "C" const char lbl_8031E8D8[];
-extern "C" const char lbl_8031F1D8[];
-extern "C" const char lbl_8031F1FC[];
+extern "C" const char zzLblF1D8[];
+extern "C" const char zzLblF1FC[];
 /* Find the material with the given name on this pane, optionally searching child panes. */
 extern "C" void* FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const char* name, bool recursive) {
     struct PaneVTable {
