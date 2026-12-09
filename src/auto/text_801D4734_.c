@@ -124,7 +124,7 @@ extern char lbl_803388D4[];
 extern char lbl_803388F0[];
 extern char lbl_803389B8[];
 extern char lbl_8033890C[];
-extern void fn_8016A240(const char *arg0);
+extern void deactivateModelEntry(const char *arg0);
 extern int gFrameCount;
 extern double lbl_80562B18;
 extern float f32One;
@@ -2462,7 +2462,7 @@ void fn_801D7240(void *arg0) {
             runningTime += *(float *)((char *)arg0 + 0x28);
             timeLimit = sCurrentGameTime;
             if (remainingTime + runningTime < timeLimit) {
-                fn_8016A240((char *)arg0 + 8);
+                deactivateModelEntry((char *)arg0 + 8);
                 *(int *)((char *)arg0 + 4) = 3;
             } else if (runningTime < timeLimit) {
                 fn_801D6FB8((int)arg0);
@@ -2476,7 +2476,7 @@ void fn_801D7240(void *arg0) {
    object's active flags if present, and clear the running flag. */
 void fn_801D72D0(void *self) {
     char *linked;
-    fn_8016A240((char *)self + 8);
+    deactivateModelEntry((char *)self + 8);
     linked = *(char **)((char *)self + 0x38);
     *(volatile int *)((char *)self + 4) = 1;
     if (linked != 0 && *(unsigned char *)(linked + 0x19) != 0) {

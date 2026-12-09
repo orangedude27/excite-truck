@@ -190,7 +190,7 @@ void fn_8016A0D4(void) {
 extern f32 sCurrentGameTime;
 #pragma push
 #pragma small_data off
-void fn_8016A240(const char *name) {
+void deactivateModelEntry(const char *name) {
     /* Deactivate the named object group: clear its active flag and reset each active instance's timer. */
     s32 instanceIndex;
     u8 *group;

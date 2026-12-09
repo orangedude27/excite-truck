@@ -1763,7 +1763,7 @@ s32 fn_8016E1A4(s32 *basePtr, s32 index) {
     return *basePtr + (index * 0x14);
 }
 
-extern void fn_8016A240(void *);
+extern void deactivateModelEntry(void *);
 
 // Build the HUD label for this ring-challenge set from its state, deactivate the
 // matching object group, reset the indexed entry's runtime fields and child
@@ -1786,7 +1786,7 @@ void resetChallengeSetEntry(void *set, s32 setIndex) {
         Abend_Panic(labelTable + 0x288);
         break;
     }
-    fn_8016A240(label);
+    deactivateModelEntry(label);
     if (setIndex < *(s32 *)((u8 *)set + 0x3c)) {
         register s32 i;
         register void **list = *(void ***)((u8 *)set + 0x18);
