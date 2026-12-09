@@ -5,7 +5,7 @@
 extern int lbl_80435780[];
 extern float fn_801AF9EC(int, float *);
 extern void *getRaceResultByIndex(int);
-extern void fn_801AFABC();
+extern void recordPlacingCallback();
 extern int *lbl_8055E624;
 extern unsigned char *getCarRecord(int);
 extern int fn_801B8728(void);
@@ -171,7 +171,7 @@ int getCompetitorPlacingState(void *entry) {
 #pragma scheduling invalid_target
 /* End of the race-result pass: in mode 2 with a full grid, look up the placing
    of the last competitor that sets lap times (id 0x50) and is still unplaced,
-   and hand it to the RecordMgr callback (fn_801AFABC, stubbed out here).  The
+   and hand it to the RecordMgr callback (recordPlacingCallback, stubbed out here).  The
    competitor table holds 8 records, so the count > 10 test never lets it run. */
 void reportLapCompetitorPlacing(s32 mode) {
     register s32 enabled;
@@ -196,7 +196,7 @@ void reportLapCompetitorPlacing(s32 mode) {
             }
         }
         if (rank >= 1)
-            fn_801AFABC(lbl_8055E628, rank);
+            recordPlacingCallback(lbl_8055E628, rank);
     }
 }
 #pragma scheduling on
@@ -957,7 +957,7 @@ void fn_801AFAB4(void) {
 /* Stubbed RecordMgr callback.  Once the race results are ranked, reportLapCompetitorPlacing reports
  * the finishing placing of the competitor the race keeps lap times for (id 0x50) as
  * (gRecordMgr, rank); this build ignores both arguments. */
-void fn_801AFABC(int recordMgr, int rank) {
+void recordPlacingCallback(int recordMgr, int rank) {
 
 }
 
