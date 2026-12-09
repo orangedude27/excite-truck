@@ -19232,23 +19232,23 @@ extern "C" void fftButterflyStride2(void *sumBlock, void *diffBlock, void *scale
     }
 }
 
+/* Stride-1 butterfly stage of the 32-point fixed-point FFT: for each of four 8-lane
+ * blocks, combine the adjacent pairs at lanes 0, 2, 4, 6 (sum <- sum+diff,
+ * diff <- (sum-diff)*scale >> 24) using one fixed-point twiddle factor. */
 extern "C" void fftButterflyStride1(void *sumBlock, void *diffBlock, s32 *scalePtr) {
     s32 scale = *scalePtr;
     s32 *sum = (s32 *)sumBlock;
     s32 *diff = (s32 *)diffBlock;
-    /* Apply a 4-iteration butterfly step over two 32-int blocks: for selected
-     * lane pairs compute sum/difference, store the sum, and write back the
-     * difference scaled by a fixed-point factor (>> 24). */
-    for (s32 i = 0; i < 4; i++) {
-        s32 b, a, d;
-        b = diff[0]; a = sum[0]; d = a - b;
-        sum[0] = a + b; diff[0] = (s32)(((s64)d * scale) >> 24);
-        b = diff[2]; a = sum[2]; d = a - b;
-        sum[2] = a + b; diff[2] = (s32)(((s64)d * scale) >> 24);
-        b = diff[4]; a = sum[4]; d = a - b;
-        a += b; sum[4] = a; diff[4] = (s32)(((s64)d * scale) >> 24);
-        b = diff[6]; a = sum[6]; d = a - b;
-        sum[6] = a + b; diff[6] = (s32)(((s64)d * scale) >> 24);
+    for (s32 laneBlock = 0; laneBlock < 4; laneBlock++) {
+        s32 diffVal, sumVal, delta;
+        diffVal = diff[0]; sumVal = sum[0]; delta = sumVal - diffVal;
+        sum[0] = sumVal + diffVal; diff[0] = (s32)(((s64)delta * scale) >> 24);
+        diffVal = diff[2]; sumVal = sum[2]; delta = sumVal - diffVal;
+        sum[2] = sumVal + diffVal; diff[2] = (s32)(((s64)delta * scale) >> 24);
+        diffVal = diff[4]; sumVal = sum[4]; delta = sumVal - diffVal;
+        sumVal += diffVal; sum[4] = sumVal; diff[4] = (s32)(((s64)delta * scale) >> 24);
+        diffVal = diff[6]; sumVal = sum[6]; delta = sumVal - diffVal;
+        sum[6] = sumVal + diffVal; diff[6] = (s32)(((s64)delta * scale) >> 24);
         sum += 8;
         diff += 8;
     }
