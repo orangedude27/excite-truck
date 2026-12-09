@@ -425,7 +425,7 @@ int fn_8015ECC0(void *);
 void fillTubeParamEntry(void *, void *);
 #pragma scheduling invalid_target
 /* Collects valid tube-related entries from a list of node groups into the global entry buffer. */
-void fn_8015F320(void **nodeGroups, int groupCount, void *context) {
+void collectTubeParamEntries(void **nodeGroups, int groupCount, void *context) {
     void *candidate;
     void **groupPtr = nodeGroups;
     int childOffset;
@@ -587,7 +587,7 @@ extern void **getQuietValueFile(const char *);
 extern void releaseValueFile(void **);
 extern int fn_8015F148(void **, int);
 extern int fn_8015ED90(void **);
-extern void fn_8015F320(void **, int, void *);
+extern void collectTubeParamEntries(void **, int, void *);
 extern void fn_8015EF84(void **);
 extern void registerCollectionParams(void **, void *);
 extern void fn_8015F3FC(void *);
@@ -642,7 +642,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
             *(void **)((char *)entryRecord + 0xC) = entryArray;
         }
         lbl_8055E29C = (s32)entryRecord;
-        fn_8015F320(arg0, arg1, processContext);
+        collectTubeParamEntries(arg0, arg1, processContext);
         fn_8015EF84(itemObject);
         registerCollectionParams(itemObject, processContext);
         fn_8015F3FC(processContext);
