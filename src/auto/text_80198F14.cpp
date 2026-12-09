@@ -2210,7 +2210,7 @@ extern "C" f32 fn_8019DDEC(void *obj) {
 }
 
 extern f32 lbl_805622E8;
-extern f32 lbl_8056234C;
+extern f32 fltTwo;
 extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
 extern f32 lbl_80562350;
 extern f32 lbl_80562354;
@@ -2241,7 +2241,7 @@ extern "C" s32 intersectRaySphere(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *
     delta[2] = dz;
     delta[0] = dx;
     delta[1] = dy;
-    val = lbl_8056234C * PSVECDotProduct((const Vec *)delta, (const Vec *)arg1);
+    val = fltTwo * PSVECDotProduct((const Vec *)delta, (const Vec *)arg1);
     dot2 = PSVECDotProduct((const Vec *)delta, (const Vec *)delta);
     radiusSq = farg0 * farg0;
     valueSq = val * val;
@@ -3165,7 +3165,7 @@ extern "C" void fn_801B3B24(void*, Vec*, Vec*);
 extern "C" void applyForceAtPoint(s32, Vec*, s32);
 extern "C" f64 fn_8002EFB4(f32, f64);
 extern "C" f64 sin(f64);
-extern f32 lbl_80562380, lbl_80562384, lbl_80562388, sCurrentGameTime, lbl_8056238C, lbl_80562398, lbl_8056239C, lbl_805623A0, lbl_805623A4, lbl_805623A8, lbl_805623AC, lbl_805623B0, lbl_805623B4, lbl_8056234C;
+extern f32 lbl_80562380, lbl_80562384, lbl_80562388, sCurrentGameTime, lbl_8056238C, lbl_80562398, lbl_8056239C, lbl_805623A0, lbl_805623A4, lbl_805623A8, lbl_805623AC, lbl_805623B0, lbl_805623B4, fltTwo;
 extern f64 lbl_80562390;
 #pragma push
 #pragma processor 750
@@ -3300,7 +3300,7 @@ extern "C" void fn_8019F780(void *arg0) {
             b.y = a.y * k3;
             b.z = a.z * k3;
             applyForceAtPoint((s32)body, &b, (s32)(self + 0x34));
-            f2 = lbl_8056234C * *(f32 *)(self + 0x24);
+            f2 = fltTwo * *(f32 *)(self + 0x24);
             k3 = lbl_805623B0 + lbl_8056232C * y;
             if (!(y < f2)) y = f2;
             b.x = s_floatZero;
@@ -3850,7 +3850,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                 v.y += *(f32 *)(obj + 0x4C) * push;
                 v.z += *(f32 *)(obj + 0x50) * push;
                 count = maxCount;
-                fn_801CF080(*(s32 *)(other + 0x24), &v, buffer, &count, *(s32 *)(other + 0xC), lbl_8056234C);
+                fn_801CF080(*(s32 *)(other + 0x24), &v, buffer, &count, *(s32 *)(other + 0xC), fltTwo);
                 Vec *cur = (Vec *)buffer;
                 for (j = 0; j < count; j++) {
                     meshDelta.x = v.x - cur->x;
@@ -3921,7 +3921,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                 v.y += *(f32*)(carObj + 0x4C) * one;
                 v.z += *(f32*)(carObj + 0x50) * one;
                 count = 0x40;
-                fn_801CF080(trackMesh, &v, points, &count, 0, lbl_8056234C);  /* mesh points near it */
+                fn_801CF080(trackMesh, &v, points, &count, 0, fltTwo);  /* mesh points near it */
                 for (s32 j = 0; j < count; j++) {
                     Vec d;                               /* corner minus that point */
                     d.x = v.x - points[j].x;
@@ -4231,7 +4231,7 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
 }
 /* Draw a solid yellow debug beam along a capsule collision shape's axis, from center - axis*extent to center + axis*extent; the beam width scales with the capsule radius. */
 extern "C" void debugDrawCapsule(void* capsule) {
-    extern f32 lbl_8056234C;
+    extern f32 fltTwo;
     extern void fn_801E41D8(void*, void*, s32, f32);
     f32 axisAndCenter[6]; /* [0..2] the axis direction, [3..5] the segment center */
     f32 start[3];
@@ -4255,7 +4255,7 @@ extern "C" void debugDrawCapsule(void* capsule) {
     end[0] = axisAndCenter[3] + axisAndCenter[0] * negExtent;
     end[1] = axisAndCenter[4] + axisAndCenter[1] * negExtent;
     end[2] = axisAndCenter[5] + axisAndCenter[2] * negExtent;
-    fn_801E41D8(start, end, 0x40FFFF00, lbl_8056234C * *(f32*)((u8*)capsule + 0x24));
+    fn_801E41D8(start, end, 0x40FFFF00, fltTwo * *(f32*)((u8*)capsule + 0x24));
 }
 #pragma scheduling on
 extern int lbl_80333918[64];
@@ -5785,8 +5785,8 @@ extern "C" void *__dt__Q28PSSystem7SeqHeapFv_801A3FB8(void *thisPtr, s32 deleteF
 extern "C" void fn_801A401C(void *arg0, void *arg1) {
     /* Dispatch by tag at +0x18: 0x47525550 -> virtual Call via Fn801A401CDispatch;
        0x53504852 -> generate up to 0x40 0xC-byte points with fn_801CF080 into a local buffer
-       (scaled by lbl_8056234C * source->scale) and call fn_8019AA18 for each point. */
-    extern f32 lbl_8056234C;
+       (scaled by fltTwo * source->scale) and call fn_8019AA18 for each point. */
+    extern f32 fltTwo;
     struct SPHRArg {
         u8 pad0[0x18];
         s32 tag;
@@ -5805,7 +5805,7 @@ extern "C" void fn_801A401C(void *arg0, void *arg1) {
         register u8 *currentPoint;
         register SPHRArg *source = (SPHRArg *)arg1;
         volatile s32 pointCount = 0x40;
-        register f32 scaleFactor = lbl_8056234C;
+        register f32 scaleFactor = fltTwo;
         register f32 sourceScale = source->scale;
         fn_801CF080(*(s32 *)((u8 *)arg0 + 0x24), source->data, pointBuffer,
                     (s32 *)&pointCount, *(s32 *)((u8 *)arg0 + 0x0C),
