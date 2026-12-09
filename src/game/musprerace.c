@@ -53,7 +53,7 @@ extern s32 fn_801E8838(void);
 extern void fn_8021037C(void);
 extern s32 createSoundObject(const char *, s32);
 extern const char lbl_8033C5FC[];
-extern s32 lbl_8055EE38;
+extern s32 gGoallineSound;
 #pragma scheduling invalid_target
 #pragma push
 #pragma processor 750
@@ -187,7 +187,7 @@ void fn_8020C2AC(void) {
 #define gTrackSelectionLocked lbl_8055EE46
     /* Initializes pre-race music: sets up the track sounds and creates the goalline SFX, then resets track-selection state. */
     InitTrackMusic();
-    lbl_8055EE38 = CreateSound(kGoallineSfx, 1);
+    gGoallineSound = CreateSound(kGoallineSfx, 1);
     gTrackSelection = 0;
     gTrackSelectionLocked = 0;
 #undef gTrackSelectionLocked
@@ -229,11 +229,11 @@ extern s8 lbl_8055EE43;
     };
     Releasable *sound;
     Releasable *trackSound;
-    sound = (Releasable *)lbl_8055EE38;
+    sound = (Releasable *)gGoallineSound;
     if (sound != 0 && sound != 0) {
         sound->release(1);
     }
-    lbl_8055EE38 = 0;
+    gGoallineSound = 0;
     fn_802103BC();
     {
         s32 *track = &sPreRaceTrackTable;
@@ -346,7 +346,7 @@ void musicPreRaceUpdate(void) {
                if (fn_80009C84() == 0) {
                    /* Remember when the featured track started; fade it in. */
                    lbl_8055EE3C = KERNEL_GetTimeMs();
-                   musicObj = (void *)lbl_8055EE38;
+                   musicObj = (void *)gGoallineSound;
                    if (musicObj != 0) {
                        *(u8 *)((u8 *)musicObj + 0x49) = active;
                        *(u8 *)((u8 *)musicObj + 0x4B) = 0;
@@ -354,7 +354,7 @@ void musicPreRaceUpdate(void) {
                    }
                }
            } else if (cached == 0) {
-               now = lbl_8055EE38;
+               now = gGoallineSound;
                if (now != 0) {
                    /* No music wanted: fade the current track out. */
                    *(u8 *)(now + 0x4A) = 1;
