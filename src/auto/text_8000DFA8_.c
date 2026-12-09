@@ -26,7 +26,7 @@ __declspec(section ".data") extern s32 lbl_803514A0;
 extern f32 lbl_80350EC4[];
 extern f32 lbl_80350ED8[];
 
-extern s32 lbl_8055D490;
+extern s32 gDefaultUiFont;
 extern s32 lbl_80558A90;
 extern f32 gUITextScale;
 extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
@@ -279,7 +279,7 @@ void fn_8000F40C(void) {
 }
 
 extern s32 lbl_8055D4CC;
-extern s32 lbl_8055D490;
+extern s32 gDefaultUiFont;
 extern s32 lbl_80558A90;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
@@ -304,7 +304,7 @@ void fn_8000F464(void) {
 }
 
 extern s32 fontGlyphHeight(s32);
-extern s32 lbl_8055D490;
+extern s32 gDefaultUiFont;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
 /* The UI's 9-slice frame art set: fn_8000F498 opens it by name, drawUiFrameAlt
@@ -832,7 +832,7 @@ void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     /* Format a string and draw it at (x, y) using the given color and scaled text size. */
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
-    drawTextLine(textBuffer, lbl_8055D490, color, lineHeight,
+    drawTextLine(textBuffer, gDefaultUiFont, color, lineHeight,
                 x, y, gUITextScale * scale,
                 lbl_80560280, lbl_80560264);
 }
@@ -868,7 +868,7 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
 #pragma processor 750
 #pragma scheduling invalid_target
 /* printf-style UI text draw: formats the message into a scratch buffer, then queues a
-   word-wrapped draw of it (Text_drawWordWrapped) with the default UI font (lbl_8055D490) in the
+   word-wrapped draw of it (Text_drawWordWrapped) with the default UI font (gDefaultUiFont) in the
    given color/flags at (x, y), wrapped at `width` and drawn at `scale` times the UI
    scale factor gUITextScale. The trailing 1 selects Text_drawWordWrapped's queued-draw mode. */
 void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 width, const char *fmt, ...) {
@@ -876,7 +876,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
     va_list args;
     va_start(args, fmt);
     vsprintf(buffer, fmt, args);
-    Text_drawWordWrapped(buffer, lbl_8055D490,
+    Text_drawWordWrapped(buffer, gDefaultUiFont,
                 x, y, width,
                 gUITextScale * scale,
                 lbl_80560280, lbl_80560264,
@@ -1041,12 +1041,12 @@ void drawEventMessage(s32 x, s32 y, s32 textId) {
 s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
     /* Return a scaled text width in fixed units: measure text with the default UI font and scale factor 1.0, multiply by scaleValue, and divide by lbl_80558A90. */
     f32 defaultScale = 1.0f;
-    return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, defaultScale)) / (f32)lbl_80558A90);
+    return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, defaultScale)) / (f32)lbl_80558A90);
 }
 #pragma pop
 /* Measures text width with the default UI font, scaled by the given factor and the UI text scale. */
 f32 scaledTextWidth(f32 scale, s32 text) {
-    return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, lbl_80560264)) * gUITextScale;
+    return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, lbl_80560264)) * gUITextScale;
 }
 #pragma pop
 extern s32 lbl_80558A90;
@@ -1056,16 +1056,16 @@ extern s32 lbl_80558A90;
 #pragma fp_contract off
 f32 scaledTextHeight(f32 value) {
     /* Scale a value by the UI text scale factor (gUITextScale) and a count
-     * queried from the UI/font object (lbl_8055D490). */
+     * queried from the UI/font object (gDefaultUiFont). */
     f32 count;
-    count = (f32)fontGlyphHeight(lbl_8055D490);
+    count = (f32)fontGlyphHeight(gDefaultUiFont);
     return gUITextScale * (value * count);
 }
 #pragma pop
 /* Scale an integer value by the default UI font's metric using fixed point:
  * (value * fontMetric) / scaleDivisor. Integer counterpart of scaledTextWidthFixed. */
 s32 scaleByFontMetric(s32 value) {
-#define gDefaultFont lbl_8055D490
+#define gDefaultFont gDefaultUiFont
 #define gScaleDivisor lbl_80558A90
 #define getFontMetric fontGlyphHeight
     return (s32)(value * getFontMetric(gDefaultFont)) / (s32)gScaleDivisor;
@@ -1075,7 +1075,7 @@ s32 scaleByFontMetric(s32 value) {
 }
 
 extern s32 fontGlyphHeight(s32);
-extern s32 lbl_8055D490;
+extern s32 gDefaultUiFont;
 extern s32 lbl_80558A90;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
@@ -2087,7 +2087,7 @@ f32 fn_80011EDC(void) {
     do {
         sprintf(digitText, lbl_80558ACC, (char)(digit + 0x30));
         glyphWidth = widthScale * ((f32 (*)(s32, char *, f32))getTextWidth)(
-            lbl_8055D490, digitText, lbl_80560264);
+            gDefaultUiFont, digitText, lbl_80560264);
         if (glyphWidth > maxWidth) {
             maxWidth = glyphWidth;
         }
@@ -2319,7 +2319,7 @@ void fn_8000F158(void) {
     /* Shut down UI text: release the big-text texture, free the active font and
        text queue, then clear the cached default UI font handle. */
 #define bigTextTextureHandle lbl_8055D498
-#define defaultUiFontHandle  lbl_8055D490
+#define defaultUiFontHandle  gDefaultUiFont
     releaseFontBlock(bigTextTextureHandle);
     fn_80234470();
     defaultUiFontHandle = 0;
@@ -2796,7 +2796,7 @@ void fn_8000EF74(s32 arg0) {
 #pragma pop
 /* Initialize UI font/text handles and scaling: cache the default font handle and its scaled metric, store the computed scale factor, and load the big text texture. */
 void fn_8000F0E4(void) {
-#define defaultUiFontHandle   lbl_8055D490
+#define defaultUiFontHandle   gDefaultUiFont
 #define uiTextScaleMetric     lbl_80558A90
 #define uiScaleFactor         lbl_8055D49C
 #define bigTextTextureHandle  lbl_8055D498
