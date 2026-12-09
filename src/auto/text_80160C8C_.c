@@ -3364,7 +3364,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     extern u8 sUiNamePool[];
     extern u8 sItemRegistry[];
     extern f32 lbl_80561848;
-    u8 *menu = (u8 *)arg0;
+    struct LevelSelectMenu *menu = (struct LevelSelectMenu *)arg0;
     f32 out[2];
     f32 in[2];
     s32 unlocked;
@@ -3380,19 +3380,19 @@ void initChallengeLevelSelectMenu(void *arg0) {
     fn_801796BC(1);
     unlocked = fn_80160CE4();
     if (lbl_8055E2DC != 0 && unlocked <= *(s32 *)(subtask_list + 4)) {
-        *(s32 *)(menu + 8) = unlocked;
+        menu->selection = unlocked;
     }
-    if (*(s32 *)(menu + 8) >= *(s32 *)(subtask_list + 4)) {
-        *(s32 *)(menu + 8) = *(s32 *)(subtask_list + 4);
+    if (menu->selection >= *(s32 *)(subtask_list + 4)) {
+        menu->selection = *(s32 *)(subtask_list + 4);
     }
-    *(u8 *)(menu + 4) = 0;
+    menu->confirmed = 0;
     upper = 9999.0f;
     outPtr = out;
     lower = 1.0f;
     inPtr = in;
-    *(u8 *)(menu + 6) = 0;
+    menu->unk06 = 0;
     floorValue = lbl_80561848;
-    *(u8 *)(menu + 5) = 0;
+    menu->done = 0;
     outPtr[0] = upper;
     outPtr[1] = upper;
     inPtr[0] = lower;
