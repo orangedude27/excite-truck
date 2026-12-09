@@ -2797,7 +2797,6 @@ void fn_8000F0E4(void) {
 #define defaultUiFontHandle   gDefaultUiFont
 #define uiTextScaleMetric     lbl_80558A90
 #define uiScaleFactor         lbl_8055D49C
-#define bigTextTextureHandle  bigTextFontHandle
 #define uiTextScaleMultiplier gUITextScale
 #define bigTextTextureName    lbl_802FC414
     s32 fontHandle;
@@ -2808,10 +2807,9 @@ void fn_8000F0E4(void) {
     fontSize = (f32)fontGlyphHeight(fontHandle);
     uiTextScaleMetric = (s32)(uiTextScaleMultiplier * fontSize);
     *(f32 *)&uiScaleFactor = fn_80011EDC();
-    bigTextTextureHandle = loadFontTexture((s32)bigTextTextureName);
+    bigTextFontHandle = loadFontTexture((s32)bigTextTextureName);
 #undef bigTextTextureName
 #undef uiTextScaleMultiplier
-#undef bigTextTextureHandle
 #undef uiScaleFactor
 #undef uiTextScaleMetric
 #undef defaultUiFontHandle
