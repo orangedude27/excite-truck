@@ -2632,7 +2632,7 @@ extern "C" s32 advanceResourceSetLoad(void *, void *);
  * queue collected, mark it ready and retire the queue node.  Stops as soon as
  * the head stops making progress; the manager's pumping byte keeps a set that
  * finishes inside advanceResourceSetLoad from re-entering this. */
-extern "C" void processResLoadQueue(void *arg0) {
+/* Work the manager's load queue: start a read for the head set when none is in flight, and retire the node once its set is in memory. */ extern "C" void processResLoadQueue(void *arg0) {
     ResTocManager *manager = (ResTocManager *)arg0;
     s32 one = 1;
     s32 zero = 0;
