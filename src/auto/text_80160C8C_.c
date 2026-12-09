@@ -2848,7 +2848,7 @@ extern s32 setDrawListColor(s32);
 extern s32 setLightAmbientColor(s32);
 #pragma use_lmw_stmw off
 /* Draw each active entry's sprite when the object is initialized and drawing is enabled. */
-void fn_80164510(void *arg0, s32 arg1) {
+void drawEntryBeams(void *arg0, s32 arg1) {
     s32 entryOffset;
     s32 savedColorState;
     s32 savedDrawState;
