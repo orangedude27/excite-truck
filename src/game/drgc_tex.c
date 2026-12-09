@@ -169,6 +169,20 @@ typedef struct DrTexRecord {
     unsigned int bindCount;      /* at 0xF0: number of times this record has been GX-bound */
 } DrTexRecord;
 
+/* Source texture descriptor handed to the format creators (drCreateTexture's
+ * first argument): the image plus the sampler/render state drApplyTexDescState
+ * copies into the DrTexRecord it builds. */
+typedef struct DrTexDesc {
+    unsigned int format;      /* at 0x00: drgc tex format id in the low byte (enum DrTexFormat) */
+    unsigned int allocFlag;   /* at 0x04: 3 = creators allocate their own texel buffer */
+    unsigned int pad_08;      /* at 0x08 */
+    unsigned int blendMode;   /* at 0x0C: 16-bit GX blend mode recorded on the new record */
+    unsigned int wrapMode;    /* at 0x10: bit0 S wrap, bit1 T wrap (0 GX_REPEAT, 1 GX_MIRROR) */
+    unsigned int depthFlags;  /* at 0x14: bit0 z compare on, bit1 z source; all three set = CPU-lit path */
+    unsigned int stateFlags;  /* at 0x18: bit1 force nearest filter, bit2 force-alpha state bit */
+    unsigned char alphaRef;   /* at 0x1C: alpha-compare reference */
+} DrTexDesc;
+
 /* The GX texture map the setters below bind a record's two GXTexObjs to
  * (GXLoadTexObj's second argument): the base pass takes TEX0 and its alpha
  * plane TEX1, the environment map TEX2 and its alpha plane TEX4, the lightmap
