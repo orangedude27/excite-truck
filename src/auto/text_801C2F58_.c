@@ -1972,7 +1972,7 @@ done:
     set_text_entry(0);
 }
 #pragma pop
-void applyTimelineTimeOffset(void) {
+/* Debug-console command: shift every timeline entry from the selected one by the typed time offset, rejecting changes that would go below zero, then re-sort and close the text field. */ void applyTimelineTimeOffset(void) {
     s32 entryOffset;
     s32 entryIndex;
     f32 deltaTime;
