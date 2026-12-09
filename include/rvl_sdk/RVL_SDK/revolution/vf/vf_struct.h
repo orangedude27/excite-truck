@@ -339,8 +339,13 @@ typedef struct PF_VOLUME {
     long num_opened_directories;              // offset 0x15E4, size 0x4
     struct PF_SECTOR_CACHE cache;             // offset 0x15E8, size 0x24
     signed char label[12];                    // offset 0x160C, size 0xC
+#ifdef VF_EXCITE_TRUCK
+    struct PF_CUR_DIR current_dir[4];         // offset 0x1618, size 0x920
+    unsigned char _et_pad[0x3C];              // aligns tail_entry to 0x1F74
+#else
     struct PF_CUR_DIR current_dir[1];         // offset 0x1618, size 0x248
-    struct PF_DIR_TAIL tail_entry;            // offset 0x1860, size 0xC
+#endif
+    struct PF_DIR_TAIL tail_entry;            // offset 0x1860 (0x1F74 on ET), size 0xC
     long last_error;                          // offset 0x186C, size 0x4
     long last_driver_error;                   // offset 0x1870, size 0x4
     unsigned long file_config;                // offset 0x1874, size 0x4
@@ -378,7 +383,11 @@ typedef struct PF_CHARCODE {
 
 typedef struct PF_VOLUME_SET {
     // total size: 0x27FB8
+#ifdef VF_EXCITE_TRUCK
+    struct PF_CUR_VOLUME current_vol[4];  // offset 0x0, size 0x30 (shifts codeset to 0x48, setting to 0x60)
+#else
     struct PF_CUR_VOLUME current_vol[1];  // offset 0x0, size 0xC
+#endif
     long num_attached_drives;             // offset 0xC, size 0x4
     long num_mounted_volumes;             // offset 0x10, size 0x4
     unsigned long config;                 // offset 0x14, size 0x4

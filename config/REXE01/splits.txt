@@ -1119,14 +1119,47 @@ revolution/SC/scapi_prdinfo.c:
 	.data       start:0x8031B120 end:0x8031B168
 	.sdata      start:0x805591E8 end:0x805591F0
 
+revolution/VF/pf_clib_donor.c:
+	.text       start:0x800A485C end:0x800A499C
+
 auto/text_800A485C.cpp:
-	.text       start:0x800A485C end:0x800AC2A8
+	.text       start:0x800A499C end:0x800A4F08
+
+revolution/VF/pf_str_donor.c:
+	.text       start:0x800A4F08 end:0x800A52A0
+
+auto/text_800A52A0.cpp:
+	.text       start:0x800A52A0 end:0x800A9FF4
+
+revolution/VF/pf_entry_donor.c:
+	.text       start:0x800A9FF4 end:0x800AA5E0
+
+auto/text_800AA5E0.cpp:
+	.text       start:0x800AA5E0 end:0x800AC2A8
 
 revolution/VF/pf_entry_iterator.c:
 	.text       start:0x800AC2A8 end:0x800AC4AC
 
 auto/text_800AC4AC.cpp:
-	.text       start:0x800AC4AC end:0x800C7998
+	.text       start:0x800AC4AC end:0x800B2920
+
+revolution/VF/pf_path_donor.c:
+	.text       start:0x800B2920 end:0x800B36CC
+
+auto/text_800B36CC.cpp:
+	.text       start:0x800B36CC end:0x800B3E3C
+
+revolution/VF/pf_path_donor_2.c:
+	.text       start:0x800B3E3C end:0x800B4BD8
+
+auto/text_800B4BD8.cpp:
+	.text       start:0x800B4BD8 end:0x800B6DDC
+
+revolution/VF/pf_cp932.c:
+	.text       start:0x800B6DDC end:0x800B72EC
+
+auto/text_800B72EC.cpp:
+	.text       start:0x800B72EC end:0x800C7998
 
 revolution/HBM/HBMBase_donor.cpp:
 	.text       start:0x800C7998 end:0x800C7C68

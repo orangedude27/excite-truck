@@ -301,6 +301,13 @@ cflags_rvl_bte_donor = [
     "-i include/rvl_sdk/RVL_SDK/private/bte",
 ]
 
+cflags_rvl_vf_donor = [
+    *[f for f in cflags_rvl_donor if f != "-fp_contract on"],
+    "-ipa file",
+    "-fp_contract off",
+    "-DVF_EXCITE_TRUCK",
+]
+
 config.linker_version = "GC/3.0a5.2"  # Wii-era linker, matches .ctors$10/.dtors$15 renames
 
 Matching = True                 # Compiled .o is byte-identical, use it in link
@@ -1161,7 +1168,12 @@ config.libs = [
             Object(NonMatching, "auto/text_80099E54.c"),
             Object(NonMatching, "auto/text_8009BF34.c"),
             Object(NonMatching, "auto/text_800A485C.cpp"),
+            Object(NonMatching, "auto/text_800A52A0.cpp"),
+            Object(NonMatching, "auto/text_800AA5E0.cpp"),
             Object(NonMatching, "auto/text_800AC4AC.cpp"),
+            Object(NonMatching, "auto/text_800B36CC.cpp"),
+            Object(NonMatching, "auto/text_800B4BD8.cpp"),
+            Object(NonMatching, "auto/text_800B72EC.cpp"),
             Object(NonMatching, "auto/text_800C7C68.cpp"),
             Object(NonMatching, "auto/text_800CA148.cpp"),
             Object(NonMatching, "auto/text_800CD38C.cpp"),
@@ -1431,7 +1443,13 @@ config.libs = [
             Object(NonMatching, "revolution/DVD/dvd_donor_3.c", cflags=cflags_rvl_donor),
             Object(NonMatching, "revolution/DVD/dvd_broadway_donor.c", cflags=cflags_rvl_donor),
             Object(NonMatching, "revolution/VI/vi3in1.c", cflags=cflags_rvl_donor),
+            Object(NonMatching, "revolution/VF/pf_clib_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
+            Object(NonMatching, "revolution/VF/pf_str_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
+            Object(NonMatching, "revolution/VF/pf_entry_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
             Object(NonMatching, "revolution/VF/pf_entry_iterator.c", cflags=cflags_rvl_donor),
+            Object(NonMatching, "revolution/VF/pf_path_donor.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
+            Object(NonMatching, "revolution/VF/pf_path_donor_2.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
+            Object(NonMatching, "revolution/VF/pf_cp932.c", mw_version="GC/3.0a5", cflags=cflags_rvl_vf_donor),
             Object(NonMatching, "revolution/HBM/nw4hbm/ut/ut_TagProcessorBase.cpp", cflags=cflags_rvl_hbm_donor),
             Object(NonMatching, "revolution/HBM/nw4hbm/ut/ut_TextWriterBase.cpp", cflags=cflags_rvl_hbm_donor),
             Object(NonMatching, "revolution/HBM/nw4hbm/lyt/lyt_layout.cpp", cflags=cflags_rvl_hbm_donor),
