@@ -112,7 +112,7 @@ float fn_80291784(float deltaX, float deltaY, float deltaZ, float deltaW) {
 #pragma scheduling 603
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" int fn_802917C0(void *arg0, void *arg1, void *arg2) {
+extern "C" int populateFlareTable(void *arg0, void *arg1, void *arg2) {
     typedef struct { float x, y, z; int id; int unk10; unsigned char flags; unsigned char pad[3]; unsigned int color; float value1, value2; } Entry;
     register void *base = arg0;
     register QueryObject_802917C0 *query_object;
@@ -435,7 +435,7 @@ void fn_802920D0(void) {
 extern void *getWeatherState(void);
 extern void *getQuietValueFile(int *);
 extern void releaseValueFile(void *);
-extern int fn_802917C0(void *, void *, void *);
+extern int populateFlareTable(void *, void *, void *);
 extern void setupSunFlare(void);
 extern int kFlareValFile;
 __declspec(section ".data") extern int kFlareValFile;
@@ -462,7 +462,7 @@ extern "C" void initLensFlareSystem(void) {
         if (object != 0) {
             if (((QueryObject_80292114 *)object)->f2(&gSunQueryKey) != 0) {
                 int value = ((QueryObject_80292114 *)object)->f0(&gSunQueryKey);
-                ((int (*)(void *, void *))fn_802917C0)(&gFlareTable, (void *)value);
+                ((int (*)(void *, void *))populateFlareTable)(&gFlareTable, (void *)value);
             }
             releaseValueFile(object);
         } else {
