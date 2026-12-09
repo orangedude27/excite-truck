@@ -7165,26 +7165,54 @@ extern "C" void fn_8022419C(void *self) {
         fn_802ED038(resource, *(f32 *)((u8 *)self + 0x244), *(f32 *)((u8 *)self + 0x248), *(f32 *)((u8 *)self + 0x24C), *(f32 *)((u8 *)self + 0x250));
 }
 
-/* Initializes a UI image object from a descriptor and loads its image resource. */
-extern "C" void *constructImageWidget(void *object, void *descriptor) {
+/* Constructs a simple image widget (class vtable lbl_8033E2CC): runs the base widget
+ * ctor, centres the box on the descriptor's x/y, caches the descriptor's width (+0x14)
+ * and height (+0x18) as draw floats, then loads the picture named by the descriptor's
+ * path (+0x40) from "*uibig.res/%s"; logs the failure and returns the widget if the
+ * image resource cannot be loaded. */
+extern "C" void *constructImageWidget(void *widget, void *descriptor) {
+#define imageVtable      lbl_8033E2CC
+#define DESC_X           0x8   /* descriptor: widget box left  */
+#define DESC_Y           0xC   /* descriptor: widget box top   */
+#define DESC_WIDTH       0x14  /* descriptor: draw width       */
+#define DESC_HEIGHT      0x18  /* descriptor: draw height      */
+#define DESC_IMAGE_PATH  0x40  /* descriptor: picture name     */
+#define WIDGET_X         0x244 /* widget: centred x float      */
+#define WIDGET_Y         0x248 /* widget: centred y float      */
+#define WIDGET_WIDTH     0x24C /* widget: cached width float   */
+#define WIDGET_HEIGHT    0x250 /* widget: cached height float  */
+#define WIDGET_IMAGE     0x254 /* widget: picture handle       */
     char pathBuffer[256];
 
-    fn_80218F80();
-    *(void **)object = lbl_8033E2CC;
+    fn_80218F80();  /* base ctor; widget and descriptor are still in r3/r4 */
+    *(void **)widget = imageVtable;
 
-    screenToCentered((f32 *)((u8 *)object + 0x244), (f32 *)((u8 *)object + 0x248),
-                *(s32 *)((u8 *)descriptor + 8), *(s32 *)((u8 *)descriptor + 0xC));
-    *(f32 *)((u8 *)object + 0x24C) = *(s32 *)((u8 *)descriptor + 0x14);
-    *(f32 *)((u8 *)object + 0x250) = *(s32 *)((u8 *)descriptor + 0x18);
+    screenToCentered((f32 *)((u8 *)widget + WIDGET_X),
+                     (f32 *)((u8 *)widget + WIDGET_Y),
+                     *(s32 *)((u8 *)descriptor + DESC_X),
+                     *(s32 *)((u8 *)descriptor + DESC_Y));
+    *(f32 *)((u8 *)widget + WIDGET_WIDTH) = *(s32 *)((u8 *)descriptor + DESC_WIDTH);
+    *(f32 *)((u8 *)widget + WIDGET_HEIGHT) = *(s32 *)((u8 *)descriptor + DESC_HEIGHT);
 
-    sprintf(pathBuffer, STR_UIBIG_RES_FMT, (char *)descriptor + 0x40);
+    sprintf(pathBuffer, STR_UIBIG_RES_FMT, (char *)descriptor + DESC_IMAGE_PATH);
     s32 imageRes = ((s32 (*)(void *))gxGetImageArt)(pathBuffer);
-    *(s32 *)((u8 *)object + 0x254) = imageRes;
+    *(s32 *)((u8 *)widget + WIDGET_IMAGE) = imageRes;
     if (imageRes == 0) {
         Abend_Log(STR_IMAGE_LOAD_FAILED, pathBuffer);
     }
 
-    return object;
+    return widget;
+#undef imageVtable
+#undef DESC_X
+#undef DESC_Y
+#undef DESC_WIDTH
+#undef DESC_HEIGHT
+#undef DESC_IMAGE_PATH
+#undef WIDGET_X
+#undef WIDGET_Y
+#undef WIDGET_WIDTH
+#undef WIDGET_HEIGHT
+#undef WIDGET_IMAGE
 }
 
 /* Destructor for a UI image object: restores its vtable, releases the owned image resource, resets base state, and optionally deletes the object. */
