@@ -7,7 +7,7 @@ extern int lbl_8055FFC8;
 /* The buffer printed as "%s" by the "chunk: %s (%x) %d bytes" log: the 4-byte
  * chunk ID followed by a NUL.  The symbol itself is a project placeholder. */
 #define chunkIdString lbl_8055FFC8
-extern unsigned char lbl_804FC8B0[];
+extern unsigned char gMemCardChunkTable[];
 extern int lbl_8055FFC0;
 extern unsigned char lbl_8055FFC4;
 extern unsigned char lbl_8055FFC5;
@@ -26,7 +26,7 @@ extern int rmemcardReadFile(void *, void *, int);
 extern unsigned int lbl_8034D7B0[];
 void fn_802E6B50(void) {
     #pragma scheduling invalid_target
-    #define gChunkTable   lbl_804FC8B0
+    #define gChunkTable   gMemCardChunkTable
     #define gChunkCount   lbl_8055FFC0
     #define gMemcardReady lbl_8055FFC4
     #define gMemcardError lbl_8055FFC5
@@ -67,7 +67,7 @@ extern char lbl_8034D690[];
  * aborts) if a record with this cookie id is already in the table; otherwise append
  * a new 0x14-byte record {id, type, addr, size, callback} and bump the record count. */
 void fn_802E6BD8(unsigned int cookieId, unsigned int recordType, unsigned int recordAddr, unsigned int recordSize, unsigned int recordCallback) {
-    #define gChunkTable lbl_804FC8B0
+    #define gChunkTable gMemCardChunkTable
     #define gChunkCount lbl_8055FFC0
     unsigned char *chunk;
     int index;
@@ -192,7 +192,7 @@ int fn_802E6CA8(void)
           if (__repair_phase_i >= 0)
           {
             (&flags[0])[__repair_phase_i] = 1;
-            slot = lbl_804FC8B0 + (__repair_phase_i * 0x14);
+            slot = gMemCardChunkTable + (__repair_phase_i * 0x14);
             callback = *((void (**)(int)) (slot + 0x10));
             if (callback != 0)
             {
@@ -244,7 +244,7 @@ int fn_802E6CA8(void)
 
     if (anyMissing != 0)
     {
-      slot = lbl_804FC8B0;
+      slot = gMemCardChunkTable;
       __repair_phase_i = 0;
       while (__repair_phase_i < lbl_8055FFC0)
       {
@@ -274,7 +274,7 @@ extern char lbl_8034D784[];
 #pragma push
 #pragma use_lmw_stmw off
 /* Build a memory-card save image in MCSH format from the registered 0x14-byte save
- * entries (lbl_804FC8B0): lay out the header, copy each chunk's payload, compute the
+ * entries (gMemCardChunkTable): lay out the header, copy each chunk's payload, compute the
  * header checksum, write the image through the NAND save helper, then free it. */
 void *writeMemCardSaveImage(void) {
     register unsigned char *saveEntry;
@@ -295,7 +295,7 @@ void *writeMemCardSaveImage(void) {
     *(unsigned int *)(saveImage + 0x2054) = lbl_8055FFC0;
     memset(saveImage + 0x20D0, 0, imageSize - 0x20D0);
     dataDest = saveImage + 0x20D0;
-    saveEntry = lbl_804FC8B0;
+    saveEntry = gMemCardChunkTable;
     descriptor = saveImage + 0x2058;
     entryIndex = 0;
     goto loop_check;
@@ -340,7 +340,7 @@ void fn_802E712C(void) {}
 /* Return the memory-card save image size: the 0x20D0-byte header plus the data
  * size of every registered chunk, rounded up to a 0x2000-byte block boundary. */
 int fn_802E7130(void) {
-#define gChunkTable lbl_804FC8B0
+#define gChunkTable gMemCardChunkTable
 #define gChunkCount lbl_8055FFC0
 #define HEADER_SIZE 0x20D0
 #define BLOCK_ROUND 0x1FFF
@@ -360,7 +360,7 @@ int fn_802E7130(void) {
 }
 /* Finds the index of a memcard record matching (arg0,arg1,arg2); logs and returns -1 on mismatch. */
 /* Find the index of the memory-card chunk entry matching (chunkId, chunkFormat, chunkSize); if the id matches but the format or size differs, log a "bad chunk format" message and return -1. */ int fn_802E721C(unsigned int chunkId, unsigned int chunkFormat, int chunkSize) {
-    unsigned char *chunkEntry = lbl_804FC8B0;
+    unsigned char *chunkEntry = gMemCardChunkTable;
     int chunkCount = lbl_8055FFC0;
     int chunkIndex = 0;
     while (chunkCount > 0) {
