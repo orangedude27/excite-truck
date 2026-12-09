@@ -185,12 +185,12 @@ extern char lbl_803383BC[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
-    /* Look up a config by name in the known config stores and copy it into outConfig, logging if missing. */
+    /* Find configName in the track and race object stores; copy its phob config into outConfig, or panic. */
     int storeIds[2];
     int *storeIdPtr;
     unsigned int storeIndex;
     PhobConfigStore *store;
-    void *configValue;
+    void *storedConfig;
 
     storeIds[0] = sTrkSobjValId;
     storeIdPtr = &storeIds[0];
@@ -200,8 +200,8 @@ extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
         store = (PhobConfigStore *)getQuietValueFile(*storeIdPtr);
         if (store != 0) {
             if (store->isAvailable(configName) != 0) {
-                configValue = store->getValue(configName);
-                readPhobConfig(outConfig, configValue);
+                storedConfig = store->getValue(configName);
+                readPhobConfig(outConfig, storedConfig);
                 releaseValueFile(store);
                 return;
             }
