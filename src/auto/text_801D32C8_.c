@@ -186,7 +186,7 @@ extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
     int storeIds[2];
     int *storeIdPtr;
     unsigned int storeIndex;
-    Fn801D3610Interface *store;
+    PhobConfigStore *store;
     void *configValue;
 
     storeIds[0] = lbl_80562AB0;
