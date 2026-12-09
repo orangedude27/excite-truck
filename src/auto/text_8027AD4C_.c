@@ -964,6 +964,8 @@ void recordSeedContestResults(void) {
     while (row < 3) {
         col = 0;
         while (col < getContestSlotCount()) {
+            /* Cast reorders the call so the float score is set up in f1 ahead of the
+             * integer arguments (recordContestResult takes score as its last param). */
             ((long (*)(float, long, long, long, long, long, long))recordContestResult)(
                 f32SeedContestScore, getCurrentIdentSlot(), col, row, (long)&STR_SNEAKER, 0x1F4, 0);
             col++;
