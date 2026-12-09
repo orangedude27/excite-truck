@@ -13435,32 +13435,34 @@ extern "C" s32 NANDClose(void *);
 #define SLOT_STRIDE   0xf0
 #define SLOT_COUNT    0x17
 #define SLOT_HANDLE   0x58
-/* Close a NAND file slot by handle ID, clearing its slot state on success. */
+/* Close an open NAND file by id: under the NAND semaphore, find the prfile2
+ * slot whose id matches, close its handle, wipe the slot, and release it.
+ * Returns -20 for a null id or a NAND close failure, -22 if no slot matched. */
 extern "C" s32 nandCloseFile(s32 fileId) {
     u8 *slot;
     s32 nandCloseResult = 0;
     u16 slotIndex;
 
-    pfkGetSemaphore(lbl_8055DD30);
+    VFSemaphoreWait(NandSemaphore);
     if (fileId == 0) {
-        pfkReleaseSemaphore(lbl_8055DD30);
-        return -0x14;
+        VFSemaphoreSignal(NandSemaphore);
+        return -20;
     }
 
-    for (slotIndex = 0; slotIndex < 0x17; slotIndex++) {
-        slot = (u8 *)lbl_80405D58 + slotIndex * 0xF0;
+    for (slotIndex = 0; slotIndex < SLOT_COUNT; slotIndex++) {
+        slot = (u8 *)NandSlots + slotIndex * SLOT_STRIDE;
         if (*(u32 *)slot == (u32)fileId) {
-            nandCloseResult = NANDClose(slot + 0x58);
-            vfMemset((const char *)slot, 0, 0xF0);
+            nandCloseResult = NANDClose(slot + SLOT_HANDLE);
+            vfMemset((const char *)slot, 0, SLOT_STRIDE);
             break;
         }
     }
 
-    pfkReleaseSemaphore(lbl_8055DD30);
+    VFSemaphoreSignal(NandSemaphore);
     if (nandCloseResult != 0) {
-        return -0x14;
+        return -20;
     }
-    return slotIndex == 0x17 ? -0x16 : 0;
+    return slotIndex == SLOT_COUNT ? -22 : 0;
 }
 
 extern "C" u8 lbl_80405D58[];
