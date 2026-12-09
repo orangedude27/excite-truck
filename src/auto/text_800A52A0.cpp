@@ -3724,17 +3724,20 @@ process:
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
-extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
-    /* Initializes and populates a file/info record from volume/path data, returning a status code. */
+/* Resolve `path` on `volume` to its entry and fill the caller's info record:
+ * split the path, look the entry up, require a directory entry (attribute
+ * 0x10), copy its cluster/size fields, then store its short and long names in
+ * the encoding the path token uses and hand the record to the finalizer. */
+extern "C" s32 getEntryInfoFromPath(void *volume, s32 path, s32 indexByte, void *pInfo) {
     u32 scratch[0xB4];
 
     s32 result = ((s32 (*)(s32, void *, void *))fn_800B36CC)(
-        pathId, (u8 *)scratch + 0x10, scratch);
+        path, (u8 *)scratch + 0x10, scratch);
     if (result != 0)
         return result;
 
     result = ((s32 (*)(void *, void *, s32, void *))fn_800ACA50)(
-        (u8 *)scratch + 0x20, (u8 *)scratch + 0x90, (s32)volumeContext,
+        (u8 *)scratch + 0x20, (u8 *)scratch + 0x90, (s32)volume,
         (u8 *)scratch + 0x10);
     if (result != 0)
         return result;
@@ -3743,23 +3746,23 @@ extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputI
         return 0x14;
 
     register s32 zero = 0;
-    *(s32 *)((u8 *)outputInfo + 0xC) = *(s32 *)((u8 *)scratch + 0x2C4);
-    *(s32 *)((u8 *)outputInfo + 0x10) = zero;
-    *(s32 *)((u8 *)outputInfo + 8) = *(s32 *)((u8 *)scratch + 0x2BC);
-    *((s8 *)outputInfo + 0x1B) = (s8)outputIndexByte;
-    *(s32 *)((u8 *)outputInfo + 0x14) = zero;
+    *(s32 *)((u8 *)pInfo + 0xC) = *(s32 *)((u8 *)scratch + 0x2C4);
+    *(s32 *)((u8 *)pInfo + 0x10) = zero;
+    *(s32 *)((u8 *)pInfo + 8) = *(s32 *)((u8 *)scratch + 0x2BC);
+    *((s8 *)pInfo + 0x1B) = (s8)indexByte;
+    *(s32 *)((u8 *)pInfo + 0x14) = zero;
 
     if ((u32)getStrPosCode(scratch) == 1U) {
         ((void (*)(void *, void *, void *))getNamesFromPathToken)(
-            (u8 *)outputInfo + 0x1C, (void *)zero, scratch);
-        *(s32 *)((u8 *)outputInfo + 0x14) |= 1;
+            (u8 *)pInfo + 0x1C, (void *)zero, scratch);
+        *(s32 *)((u8 *)pInfo + 0x14) |= 1;
     } else {
         ((void (*)(void *, void *, void *))getNamesFromPathToken)(
-            (u8 *)outputInfo + 0x1C, (u16 *)((u8 *)outputInfo + 0x444), scratch);
-        *(s32 *)((u8 *)outputInfo + 0x14) |= 2;
+            (u8 *)pInfo + 0x1C, (u16 *)((u8 *)pInfo + 0x444), scratch);
+        *(s32 *)((u8 *)pInfo + 0x14) |= 2;
     }
 
-    return fn_800A95B4(outputInfo);
+    return fn_800A95B4(pInfo);
 }
 
 #pragma pop
