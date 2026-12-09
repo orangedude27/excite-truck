@@ -29,7 +29,7 @@ extern unsigned char lbl_804B4030[];
 extern float lbl_805644D8;
 extern int fn_80287B5C(int, void *, float, float, float);
 extern int randomInt(int, int);
-extern unsigned int lbl_80488648[];
+extern unsigned int gCarEffectIdTable[];
 extern float lbl_805644EC;
 extern double lbl_805644F0;
 #pragma cplusplus on
@@ -807,7 +807,7 @@ void fn_80293530(void* arg0) {
 #pragma scheduling invalid_target
 void *fn_802935A0(void *arg0) {
     register u8 *out = (u8 *)arg0;
-    register unsigned int *table = lbl_80488648;
+    register unsigned int *table = gCarEffectIdTable;
     float scale = lbl_805644EC;
     unsigned int color;
     unsigned int checkValue;

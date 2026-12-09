@@ -192,12 +192,12 @@ extern float PSVECDotProduct(const void *, const void *);
 void fn_802AA1D0(unsigned int index) {
     /* Compute and store X/Y/Z extents (max-min) for the object associated with this index. */
     extern int lbl_8055F928;
-    extern int lbl_80488648[];
+    extern int gCarEffectIdTable[];
     extern int fn_801EE0C8(int);
     extern void MRModel_GetBoundingBoxArray(int, float *);
     float bounds[8];
     int *entry = (int *)(lbl_8055F928 + index * 0x108);
-    int sourceObject = fn_801EE0C8(index < 8 ? lbl_80488648[index] : 0);
+    int sourceObject = fn_801EE0C8(index < 8 ? gCarEffectIdTable[index] : 0);
     MRModel_GetBoundingBoxArray(sourceObject, bounds);
     *(float *)((char *)entry + 0xF8) = bounds[1] - bounds[0];
     *(float *)((char *)entry + 0x100) = bounds[3] - bounds[2];
@@ -953,7 +953,7 @@ void fn_802AB628(float deltaTime) {
        with the object returned by GetCarSnapshot(i). */
     extern int getTrackCount(void);              /* object count */
     extern int GetCarSnapshot(int);               /* object pointer/data by index */
-    extern void fn_802AA1D0(unsigned int);     /* per-index setup using lbl_80488648 */
+    extern void fn_802AA1D0(unsigned int);     /* per-index setup using gCarEffectIdTable */
     extern void fn_802AA25C(void *, void *, float);
     extern void updateStunSparkEmitter(UnkAA9D4 *, void *, float);
     extern void fn_802AAC80(void *, void *, float);

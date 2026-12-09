@@ -43,7 +43,7 @@ extern long lbl_8055EB1C;
 extern void *lbl_8055EB2C;
 extern long sScreenWidth, sScreenHeight;
 extern unsigned char lbl_80487D00[];
-extern void *lbl_80488648[];
+extern void *gCarEffectIdTable[];
 extern float lbl_80562DB4, lbl_80562DD0;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -490,7 +490,7 @@ void updateFrameData(void) {
     }
     if ((long)lbl_8055EB2C == 1) {
         idx = GetPlayerCarIndex(0);
-        setRequestedPos((idx < 8 ? (long)lbl_80488648[idx] : 0) + 0x28);
+        setRequestedPos((idx < 8 ? (long)gCarEffectIdTable[idx] : 0) + 0x28);
     }
     fn_80202924();
     fn_80134994();
@@ -552,7 +552,7 @@ extern "C" void fn_801E8148(void) {
     renderSwlMapFallback();
     carSlot = (unsigned long)GetPlayerCarIndex(0);
     if (carSlot < 8)
-        carEntry = lbl_80488648[carSlot];
+        carEntry = gCarEffectIdTable[carSlot];
     else
         carEntry = 0;
     setupCarPreviewScreen(lbl_80487D00, (long)((unsigned char *)carEntry + 0x28),
@@ -638,7 +638,7 @@ extern "C" void drawPlayerScene(void) {
 #define ApplySurfaceAngleTable fn_801E837C /* per-entry surface-angle table setup */
 #define DrawSceneObjects fn_801E8148       /* virtual method 2 on every scene object */
 #define sDrawListBase lbl_80487D00         /* 0x38-byte draw-list block, one per player slot */
-#define sCarEntries lbl_80488648          /* 8 car-manager slots */
+#define sCarEntries gCarEffectIdTable          /* 8 car-manager slots */
 #define sSceneObjectCount lbl_8055EB34    /* registered scene objects */
 #define sSceneObjectTable lbl_8055EB3C    /* pointers to the registered scene objects */
     extern int ModeTimerPastIntro(void);
@@ -1391,7 +1391,7 @@ void drawCourseModel(void) {
     extern void fn_802C7D54(long, float *, long, float, float, float);
     extern double lbl_80562E10;
     extern float lbl_80562E18;
-#define sCarEntries lbl_80488648        /* 8 car-manager slots */
+#define sCarEntries gCarEffectIdTable        /* 8 car-manager slots */
 #define sCurrentPlayer lbl_8055AF0C     /* player this pass draws */
 #define sOne lbl_80562DD4               /* 1.0f */
 #define sZero lbl_80562DBC              /* 0.0f */

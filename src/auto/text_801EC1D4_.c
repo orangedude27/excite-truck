@@ -27,7 +27,7 @@ struct Unk_801EEA64Iface {
     virtual int m1C(char *);
 };
 #pragma cplusplus reset
-extern long lbl_80488648[]; /* up to 8 live vehicle render objects, by render slot */
+extern long gCarEffectIdTable[]; /* up to 8 live vehicle render objects, by render slot */
 extern char lbl_8033A300[];
 extern char lbl_8033A0B0[];
 __declspec(section ".sdata") extern char lbl_8055AFEC[];
@@ -418,9 +418,9 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   fn_801EE0E0(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
   initVehicleWheels(a0, a1);
   loadResourceConfig(a0, a1, (int) (a2 + 0x44), (int) sp8);
-  lbl_80488648[*((int *) (a0 + 0x40))] = (long) a0;
+  gCarEffectIdTable[*((int *) (a0 + 0x40))] = (long) a0;
   *((int *) (a1 + 0xE4)) = *((int *) (a0 + 0x48));
-  t = *((int *) (((char *) fn_80016474(*((int *) (a2 + 0x68)), lbl_80488648)) + 0x50));
+  t = *((int *) (((char *) fn_80016474(*((int *) (a2 + 0x68)), gCarEffectIdTable)) + 0x50));
   *((int *) (a0 + 0x3EC)) = t;
   *((int *) (a1 + 0xE8)) = t;
   fn_801EAB80(a0, a1);
@@ -479,7 +479,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
             cursor += 4;
         }
 
-        lbl_80488648[*(long *)((char *)renderObject + 0x40)] = 0;
+        gCarEffectIdTable[*(long *)((char *)renderObject + 0x40)] = 0;
         destroyXrayContext(*(long *)((char *)renderObject + 0x3F0), 1);
         fn_802792EC(*(long *)((char *)renderObject + 0x188));
         *(long *)((char *)renderObject + 0x188) = 0;
@@ -551,7 +551,7 @@ void fn_801ECC70(void *vehicleRender) {
 #pragma scheduling invalid_target
 long fn_801ECC8C(unsigned int vehicleRender) {
     /* Which update group a vehicle render object (the pointers kept in the
-     * lbl_80488648[] table) belongs to: 1 for the ones that take the
+     * gCarEffectIdTable[] table) belongs to: 1 for the ones that take the
      * per-player effect pass of drawVehiclesForPass (called there with key 0) - the
      * player's own car, remembered in lbl_8055EBC8 when the 'PCAR' object is
      * created, plus any vehicle whose owner data (+0x3C) still has the float
@@ -575,15 +575,15 @@ void drawVehiclesForPass(long renderObj, long pass) {
     int savedDrawColor, savedAmbientColor;
     unsigned vehicleGroup;
     if (*(int *)(renderObj + 0x40) != 0) return;
-    for (i = 0; lbl_80488648[i] != 0 && i < 8; i++) {
-        if ((unsigned)pass != fn_801ECC8C(lbl_80488648[i])) updateVehicleLodIndex((void *)lbl_80488648[i]);
+    for (i = 0; gCarEffectIdTable[i] != 0 && i < 8; i++) {
+        if ((unsigned)pass != fn_801ECC8C(gCarEffectIdTable[i])) updateVehicleLodIndex((void *)gCarEffectIdTable[i]);
     }
     playerVehicleIndex = GetPlayerCarIndex(-1);
-    playerVehicle = playerVehicleIndex < 8 ? (void *)lbl_80488648[playerVehicleIndex] : 0;
+    playerVehicle = playerVehicleIndex < 8 ? (void *)gCarEffectIdTable[playerVehicleIndex] : 0;
     count = 0;
-    for (i = 0; lbl_80488648[i] != 0 && i < 8; i++) {
-        if ((void *)lbl_80488648[i] != playerVehicle) {
-            otherVehicles[count] = (void *)lbl_80488648[i];
+    for (i = 0; gCarEffectIdTable[i] != 0 && i < 8; i++) {
+        if ((void *)gCarEffectIdTable[i] != playerVehicle) {
+            otherVehicles[count] = (void *)gCarEffectIdTable[i];
             count++;
         }
     }
@@ -1604,7 +1604,7 @@ long fn_801EEE38(void)
   unsigned short i;
   long value;
   context = fn_80179CB0();
-  entries = lbl_80488648;
+  entries = gCarEffectIdTable;
   i = 0;
   goto check;
   loop:
@@ -1660,7 +1660,7 @@ void fn_801EEF44(void *renderState, void *vehicle) {
     /* Look up the vehicle's render-object slot in the per-slot table, store three
        data-block pointers from that object into renderState, then finish the setup. */
     slot = *(unsigned int *)((char *)vehicle + 0xFA8);
-    renderObject = *(unsigned int *)((char *)lbl_80488648 + slot * 4);
+    renderObject = *(unsigned int *)((char *)gCarEffectIdTable + slot * 4);
     *(unsigned int *)((char *)renderState + 0x16C) = renderObject + 0x44;
     *(unsigned int *)((char *)renderState + 0x170) = renderObject + 0xC8;
     *(unsigned int *)((char *)renderState + 0x174) = renderObject + 0x148;

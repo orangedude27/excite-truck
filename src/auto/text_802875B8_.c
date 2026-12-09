@@ -67,7 +67,7 @@ extern s32 lbl_8055F6C0;
 extern f32 getActiveTimeSeconds(void);
 extern s32 fn_80214AF0(s32);
 extern s32 gCarEffectTable;
-extern s32 lbl_80488648[];
+extern s32 gCarEffectIdTable[];
 extern s32 fn_801EE0C8(s32);
 extern s32 findMRJTItemValue(s32, s32);
 extern s32 freeArrayWithCallback(s32, void *(*)(void *, s32));
@@ -663,7 +663,7 @@ void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
     s32 index = (instancePtr - gCarEffectTable) / 40;
     s32 effectId;
     if ((unsigned int)index < 8U)
-        effectId = lbl_80488648[index];
+        effectId = gCarEffectIdTable[index];
     else
         effectId = 0;
     effectId = fn_801EE0C8(effectId);
@@ -677,14 +677,14 @@ void initCarEffectTable(void) {
     extern int constructNewArray(int, void *, void *, int, int);
     extern int getCarRecord(int);
     extern int fn_801EE0C8(int);
-    extern int lbl_80488648[];
+    extern int gCarEffectIdTable[];
     extern int gCarEffectTable;
     extern char lbl_80348A74[];
     int entryCount = fn_801EA994();
     int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
     gCarEffectTable = constructNewArray(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
     {
-        int *idCursor = lbl_80488648;
+        int *idCursor = gCarEffectIdTable;
         int entryOffset;
         int index;
         index = 0;
@@ -789,7 +789,7 @@ void fn_802882A0(void) {
     #define ONE_F         lbl_80564260 /* 1.0f */
     #define FLOAT_EPSILON s_floatEpsilon[0] /* "too small to divide by" */
     #define gCarSnapshotPool  sCarSnapshotPool
-    #define gCarRenderObjects lbl_80488648
+    #define gCarRenderObjects gCarEffectIdTable
     typedef struct { s32 words[9]; } IdentityBlock; /* render object +0x04 */
     typedef struct { s32 words[3]; } PositionBlock; /* render object +0x28 */
     u8 **renderObjectSlot;
