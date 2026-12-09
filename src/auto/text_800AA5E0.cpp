@@ -121,7 +121,7 @@ extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *, u8 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
 extern "C" void VFiPFPATH_getLongNameformShortName(void *, void *, s32);
 extern "C" s32 VFiPFCACHE_AcquirePage(void *, void **, u32, void **, s32 *);
-extern "C" s32 fn_800A586C(void *, s32, s32, s32, s32);
+extern "C" s32 volReadSectors(void *, s32, s32, s32, s32);
 extern "C" s32 flushDirtyBlock(void *, void *);
 extern "C" s32 fn_800A9DC0(void *object, void *iterator, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  register u32 attr;
@@ -2518,7 +2518,7 @@ extern "C" s32 flushDirtyBlock(void *volume, void *block) {
  * for the FAT pages, volume+0x1634 for the file data pages) and hand it out
  * through `outPageAddr`.  VFiPFCACHE_AcquirePage finds or reserves the page and reports in
  * `cached` whether it was already in memory; only a page that had to be brought
- * in is read here, as one run of sectors with fn_800A586C.  A read that fails,
+ * in is read here, as one run of sectors with volReadSectors.  A read that fails,
  * or one that comes back short without stopping at the end of the volume, drops
  * the page again -- IN_USE and CHANGED cleared, changed range cleared, empty run
  * (first = -1), no owner, and off the list: either the head moves to its
@@ -2534,7 +2534,7 @@ extern "C" s32 VFiPFCACHE_DoReadPage(void *volume, s32 listAddr, s32 sector, s32
     result = VFiPFCACHE_AcquirePage(volume, list, (u32)sector, (void **)outPageAddr, &cached);
     if (result != 0) return result;
     if (cached == 0) {
-        result = fn_800A586C(volume, (s32)VF_PAGE_BUFFER(*(void **)outPageAddr), (s32)VF_PAGE_FIRST(*(void **)outPageAddr), (s32)VF_PAGE_SECTORS(*(void **)outPageAddr), (s32)&sectorsRead);
+        result = volReadSectors(volume, (s32)VF_PAGE_BUFFER(*(void **)outPageAddr), (s32)VF_PAGE_FIRST(*(void **)outPageAddr), (s32)VF_PAGE_SECTORS(*(void **)outPageAddr), (s32)&sectorsRead);
         if (result != 0) {
             void *page = *(void **)outPageAddr;
             void *head;
@@ -2619,7 +2619,7 @@ extern "C" s32 VFiPFCACHE_DoReadPage(void *volume, s32 listAddr, s32 sector, s32
 /* Takes the cache page covering `sector` off one of the volume's page lists
  * (`list` is the address of the head: volume+0x1630 for the FAT pages,
  * volume+0x1634 for the file data pages) and, when the list had no page for it
- * yet, reads that page's whole run of sectors in (fn_800A586C).  A read that
+ * yet, reads that page's whole run of sectors in (volReadSectors).  A read that
  * fails, or one that comes back short without stopping at the end of the
  * volume, drops the page again - flags cleared, changed range cleared, empty
  * run (first = 0xFFFFFFFF), no owner and off the list - and answers with the
@@ -2646,7 +2646,7 @@ extern "C" s32 VFiPFCACHE_DoReadPage(void *volume, s32 listAddr, s32 sector, s32
     result = VFiPFCACHE_AcquirePage(volume, list, (u32)sector, outPage, &cached);
     if (result != 0) return result;
     if (cached == 0) {
-        result = fn_800A586C(volume, (s32)VF_PAGE_BUFFER(*outPage), (s32)VF_PAGE_FIRST(*outPage), (s32)VF_PAGE_SECTORS(*outPage), (s32)&sectorsRead);
+        result = volReadSectors(volume, (s32)VF_PAGE_BUFFER(*outPage), (s32)VF_PAGE_FIRST(*outPage), (s32)VF_PAGE_SECTORS(*outPage), (s32)&sectorsRead);
         if (result != 0) {
             void *page = *outPage;
             void *h1;
@@ -2729,10 +2729,10 @@ extern "C" s32 VFiPFCACHE_DoReadPage(void *volume, s32 listAddr, s32 sector, s32
     return 0;
 }
 
-extern "C" s32 fn_800A586C(void *, s32, s32, s32, s32);
+extern "C" s32 volReadSectors(void *, s32, s32, s32, s32);
 #pragma opt_propagation off
 extern "C" s32 VFiPFCACHE_DoReadNumSector(void *object, s32 list, s32 dest, u32 start, s32 amount, s32 output) {
-    /* Read `amount` sectors starting at `start` into `dest`: fn_800A586C does the
+    /* Read `amount` sectors starting at `start` into `dest`: volReadSectors does the
      * underlying read, then each cached page overlapping the range is copied in
      * with VFipf_memcpy; report VF_ERR_SHORT_TRANSFER if it came up short. */
     u8 *volume = (u8 *)object;
@@ -2746,7 +2746,7 @@ extern "C" s32 VFiPFCACHE_DoReadNumSector(void *object, s32 list, s32 dest, u32 
     struct { u32 count; u32 end; } readInfo;
     u32 *read = (u32 *)output;
     *read = 0;
-    status = fn_800A586C(object, dest, start, amount, output);
+    status = volReadSectors(object, dest, start, amount, output);
     if (status) return status;
     readInfo.count = *read; page = 0; remaining = readInfo.count; readInfo.end = start + readInfo.count;
     do {
@@ -27352,7 +27352,7 @@ extern "C" s32 fn_800A76A0(void *);
 /* Read from the volume's device and, on a 0x15 (partial/OK) result, record the
  * device status in the global at vfManagerBlock+0x44 and in the volume at 0x1F84.
  * Returns 0x1000 on that result, -1 on other non-zero results, or 0 on zero. */
-extern "C" s32 fn_800A586C(void *arg0, s32 a, s32 b, s32 c, s32 d) {
+extern "C" s32 volReadSectors(void *arg0, s32 a, s32 b, s32 c, s32 d) {
     s32 result;
     s32 value;
     result = ((s32 (*)(void *, s32, s32, s32, u16, s32))fn_800A73A0)(*(void **)((u8 *)arg0 + 0x1FBC), a, b, c, *(u16 *)arg0, d);
