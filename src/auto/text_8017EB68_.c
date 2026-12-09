@@ -1996,7 +1996,7 @@ void fn_801815DC(void *obj, float level) {
 
 extern int inputPressedOnce(void *);
 extern void queueInputEvent(int, int, int);
-void fn_8018160C(void *arg0) {
+void pollInputEvents(void *arg0) {
     /* Poll input/state slots on this object and queue events through queueInputEvent
      * (using the id at +0x4) when inputPressedOnce reports a triggered edge. */
     char *slotPtr;
