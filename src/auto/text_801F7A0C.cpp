@@ -1478,7 +1478,7 @@ extern "C" void registerResourceOwner(const char *format, ...) {
 }
 
 __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
-extern "C" void *findNodeByName(void *arg0, void *arg1) {
+/* Search the resource-owner list for a node accepted by a type predicate whose "name" matches; abort with "Can't find" when absent. */ extern "C" void *findNodeByName(void *arg0, void *arg1) {
     /* Search the linked list of owners in gResourceOwnerList for a node accepted by
        the predicate arg0 whose name (looked up with key "name" / lbl_8055B2DC)
        matches arg1. Walks each owner's get(index) sequence; aborts with
