@@ -22,7 +22,7 @@ __declspec(section ".rodata") extern long lbl_8034E9B0;
 __declspec(section ".data") extern char lbl_805584A0;
 extern long fn_800B7BDC(long);
 /* The game's MP3 stream source, the one object at lbl_80507600.  It plays
- * either from a VF file (fn_802E9A6C installs vtable lbl_8034E9B0) or from a
+ * either from a VF file (openMp3StreamFile installs vtable lbl_8034E9B0) or from a
  * block of memory (fn_802E9A3C installs lbl_8034E9C8); the four virtual slots
  * are close/destroy, seek, size and read(dst, size). */
 typedef struct {
@@ -88,7 +88,7 @@ extern long fn_800B7C08(long, long *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Open an MP3 stream handle by id/path, populate info, or log and clean up on failure. */
-extern "C" long *fn_802E9A6C(long arg0) {
+extern "C" long *openMp3StreamFile(long arg0) {
     extern long Abend_Log(char *, long);
     class Obj {
     public:
@@ -560,7 +560,7 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
         copy = base + 0x200;
         boundedSprintf(buffer, 0x40A, &lbl_8055D294, base, copy);
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x280, buffer);
-        result = fn_802E9A6C((long)buffer);
+        result = openMp3StreamFile((long)buffer);
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x290, buffer, result);
         if (result != 0) {
             ((long (*)(char *, ...))Abend_Log)(messageBase + 0x2A0, buffer, ((Obj *)result)->callback());
