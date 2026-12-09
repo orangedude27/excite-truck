@@ -522,41 +522,52 @@ void resolveTrackMusicSelection(void) {
 
 #pragma push
 #pragma dont_inline off
-void stepTrackMusicPage(long arg0) {
-    long state = gTrackMusicSelection;
-    long count;
-    long pos;
-    long max;
+/* Step the track-music page by direction (+1/-1) and keep the selection valid:
+ * from OFF, +1 enables RANDOM; from RANDOM, -1 goes back to OFF; otherwise the
+ * page is clamped to the page count, the selected row is wrapped to the last
+ * song when it falls off the new page, and the current track is re-resolved
+ * whenever a song row stays selected. */
+void stepTrackMusicPage(long direction) {
+#define OFF    (-2)
+#define RANDOM (-1)
+#define ROWS_PER_PAGE 10
+    long selection = gTrackMusicSelection;
+    long songCount;
+    long oldPage;
+    long newPage;
 
-    if (state == -2 && gTrackMusicSongCount > 0) {
-        if (arg0 == 1) {
-            gTrackMusicSelection = -1;
+    if (selection == OFF && gTrackMusicSongCount > 0) {
+        if (direction == 1) {
+            gTrackMusicSelection = RANDOM;
             resolveTrackMusicSelection();
         }
         return;
-    } else if (state == -1) {
-        if (arg0 == -1) {
-            gTrackMusicSelection = -2;
+    } else if (selection == RANDOM) {
+        if (direction == -1) {
+            gTrackMusicSelection = OFF;
             resolveTrackMusicSelection();
         }
         return;
     } else {
-        pos = gTrackMusicPage;
-        max = clampTrackDigit(pos + arg0, gTrackMusicPageCount - 1);
-        gTrackMusicPage = max;
-        count = gTrackMusicSongCount;
-        if (pos == max) {
+        oldPage = gTrackMusicPage;
+        newPage = clampTrackDigit(oldPage + direction, gTrackMusicPageCount - 1);
+        gTrackMusicPage = newPage;
+        songCount = gTrackMusicSongCount;
+        if (oldPage == newPage) {
             return;
         }
-        if (count == 0) {
-            gTrackMusicSelection = -2;
-        } else if (state >= 0 && state + max * 10 >= count) {
-            gTrackMusicSelection = (count - 1) % 10;
+        if (songCount == 0) {
+            gTrackMusicSelection = OFF;
+        } else if (selection >= 0 && selection + newPage * ROWS_PER_PAGE >= songCount) {
+            gTrackMusicSelection = (songCount - 1) % ROWS_PER_PAGE;
         }
         if (gTrackMusicSelection >= 0) {
             resolveTrackMusicSelection();
         }
     }
+#undef ROWS_PER_PAGE
+#undef RANDOM
+#undef OFF
 }
 #pragma pop
 
