@@ -33,7 +33,7 @@ extern void *sDeitySlotCount; /* count (s32) of deity slot indices in the order 
 extern u8 sDeadlineArmed;
 extern f32 sDeadline;
 extern s32 sDeityScheduleBaseTime;
-extern s32 lbl_8055E66C;
+extern s32 s_resourceContainer;
 extern s32 lbl_8055E670;
 extern void *sDeitySlotCutoff;
 extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
@@ -149,7 +149,7 @@ s32 marchRayUntilHit(void *origin, void *direction, s32 unused) {
         sp10 = x;
         sp18 = y;
         if (fn_802B04D4((f32 *)&sp10, dy, x, dx)) return 1;
-        checkFlag = lbl_8055E66C;
+        checkFlag = s_resourceContainer;
         if (checkFlag && ((s32 (*)(s32, f32, f32))pointInContainer)(checkFlag, sp8, spC)) return 1;
         dist += stepInc;
     }
@@ -1394,7 +1394,7 @@ extern void *fn_8013C9F4(s32);
     s32 slotCount;
     s32 pool;
     void *manager;
-    lbl_8055E66C = fn_80139D4C(resourceBase + 0xF8);
+    s_resourceContainer = fn_80139D4C(resourceBase + 0xF8);
     lbl_8055E670 = fn_80139D4C(resourceBase + 0x10C);
     fn_80204A1C(resourceBase + 0x120, &lbl_8055E692);
     flags = *(u32 *)((u8 *)config + 4);
@@ -1494,7 +1494,7 @@ extern "C" void fn_801B228C(void) {
     /* Shut down the deity/AI truck subsystem: destroy the 0x80-byte slot pool
      * (sDeitySlotTable) with fn_801B2118, clear the slot base/count, destroy the
      * primary init object (sSubtaskManager) via its deleting virtual method, then
-     * release the two loaded resource containers (lbl_8055E66C, lbl_8055E670). */
+     * release the two loaded resource containers (s_resourceContainer, lbl_8055E670). */
     freeArrayWithCallback(sDeitySlotTable, (void (*)(void))fn_801B2118);
     sDeitySlotTable = 0;
     sDeitySlotCount = 0;
@@ -1504,9 +1504,9 @@ extern "C" void fn_801B228C(void) {
         }
         sSubtaskManager = 0;
     }
-    if (lbl_8055E66C != 0) {
-        fn_80139E18((void *)lbl_8055E66C);
-        lbl_8055E66C = 0;
+    if (s_resourceContainer != 0) {
+        fn_80139E18((void *)s_resourceContainer);
+        s_resourceContainer = 0;
     }
     if (lbl_8055E670 != 0) {
         fn_80139E18((void *)lbl_8055E670);
