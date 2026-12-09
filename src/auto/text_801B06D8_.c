@@ -699,7 +699,7 @@ extern s32 getCameraSubject(void);
 extern void cameraSetWantedSubject(s32, s32);
 extern s32 fn_8026A27C(s32);
 #pragma cplusplus on
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Sets camera cameraIndex's wanted subject to the deity slot `offset` positions away
  * in rank order; in replay mode the current subject index is cycled directly,
  * otherwise it is mapped through the slot's rank node first. */
