@@ -38,7 +38,7 @@ int fn_8018FD38(void);
 extern void *activeObjectList[];
 extern void **registeredElements;
 extern int registeredElementCount;
-extern int lbl_8055E468;
+extern int activeObjectCount;
 extern int lbl_8055E448;
 extern unsigned char lbl_8055E44C;
 __declspec(section ".data") extern long lbl_80331938;
@@ -62,8 +62,8 @@ void fn_80177814(int *arg0)
 extern "C" void fn_801778C0(void) {
     /* Rebuild the compact array of active objects: scan the global object list,
        keeping an entry only when both of its virtual enable checks pass, and
-       store survivors in activeObjectList with their count in lbl_8055E468. */
-    lbl_8055E468 = 0;
+       store survivors in activeObjectList with their count in activeObjectCount. */
+    activeObjectCount = 0;
     struct Obj {
         virtual int v0();
         virtual int v1();
@@ -91,7 +91,7 @@ extern "C" void fn_801778C0(void) {
     for (; listIndex < registeredElementCount; slotOffset += 4, listIndex++) {
         obj = (Obj *)*(void **)((char *)registeredElements + slotOffset);
         if (obj->v15() != 0 && obj->v14() != 0) {
-            activeList[lbl_8055E468++] = (void *)obj;
+            activeList[activeObjectCount++] = (void *)obj;
         }
     }
 }
@@ -271,7 +271,7 @@ extern "C" void updateSoundAndEffects(void) {
         fn_80186DE8();
         fn_801D0F38();
         element = (SoundElement **)activeObjectList;
-        for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
+        for (elementIndex = 0; elementIndex < activeObjectCount; element++, elementIndex++) {
             (*element)->preAudio();
         }
         fn_801B535C(registeredElements, registeredElementCount);
@@ -279,7 +279,7 @@ extern "C" void updateSoundAndEffects(void) {
         updateReplayAudio(registeredElements, registeredElementCount);
     }
     element = (SoundElement **)activeObjectList;
-    for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
+    for (elementIndex = 0; elementIndex < activeObjectCount; element++, elementIndex++) {
         (*element)->postAudio();
     }
 }
@@ -439,7 +439,7 @@ void fn_80177F40(void)
     fn_801778C0();
     if (!other)
     {
-      fn_801E22D0(base + 0x3B30, lbl_8055E468);
+      fn_801E22D0(base + 0x3B30, activeObjectCount);
     }
     updateSoundAndEffects();
     __repair_phase_i = 0;
@@ -655,8 +655,8 @@ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
 extern int fn_801E2640(void *, void *, void *, int, void *, void *, void *, int, int);
 int fn_801784AC(void *start, void *end, void *outHit, int flags, void *outValue, void *outObject, int filter) {
     /* Collision raycast from start toward end against the global object list at
-       activeObjectList (count in lbl_8055E468); writes hit position/value/object to the out params. */
-    return fn_801E2640(start, end, outHit, flags, outValue, outObject, &activeObjectList[0], lbl_8055E468, filter);
+       activeObjectList (count in activeObjectCount); writes hit position/value/object to the out params. */
+    return fn_801E2640(start, end, outHit, flags, outValue, outObject, &activeObjectList[0], activeObjectCount, filter);
 }
 
 extern float lbl_80561B64;
