@@ -2451,7 +2451,7 @@ extern "C" void fn_8021BEBC(void *widget) {
 }
 
 extern "C" char lbl_8033EEDC[];
-extern "C" void *fn_8021BEC0(void *object, s32 x, s32 y, void *callback, s32 param4, s32 param5, s32 param6, s32 param7) {
+extern "C" void *initSelectorWidget(void *object, s32 x, s32 y, void *callback, s32 param4, s32 param5, s32 param6, s32 param7) {
     /* Initialize a UI/widget object, attach callback-provided data, and cache its computed id. */
     struct Callback {
         virtual void v0();

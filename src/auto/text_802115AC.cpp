@@ -768,7 +768,7 @@ extern "C" s32 fn_8021A808(void *, s32, s32, s32, s32, s32);
 extern "C" s32 lbl_8055B754;
 extern "C" char lbl_8055B7B8[];
 extern "C" s32 lbl_8055EF54;
-extern "C" s32 fn_8021BEC0(void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 initSelectorWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021CA0C(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021C97C(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7B0[];
@@ -1168,7 +1168,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
             void *node = operatorNew(0x2BC, lbl_8055B7B0);
-            if (node != 0) node = (void *)fn_8021BEC0(node, b,
+            if (node != 0) node = (void *)initSelectorWidget(node, b,
                 *(s32 *)((char *)arg1 + 0xC), text,
                 mode == 1 ? 0x14 : 0xF, a, c, d);
             results[0] = node; count = 1;
