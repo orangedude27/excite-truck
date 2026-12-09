@@ -152,7 +152,7 @@ extern void fn_802C6CF8(s32);
 #pragma scheduling invalid_target
 /* Release every model group tracked by the global registry: delete each group's
    model handles, clear its counters/lists and free the group object itself. */
-void fn_802A85C8(void) {
+void releaseAllModelGroups(void) {
     typedef struct {
         u8 unk_0x0[0x28];
         s32 *modelHandles;

@@ -28,7 +28,7 @@ extern void fn_8028CF18(void);
 extern void fn_8028A784(void);
 extern void fn_802A1660(void);
 extern void fn_80288988(void);
-extern void fn_802A85C8(void);
+extern void releaseAllModelGroups(void);
 extern void fn_802881D4(void);
 extern void fn_802882A0(void);
 extern void fn_802A86A4(void);
@@ -273,7 +273,7 @@ void fn_802878A8(void) {
     fn_8028A784();
     fn_802A1660();
     fn_80288988();
-    fn_802A85C8();
+    releaseAllModelGroups();
     fn_802881D4();
     fn_802882A0();
 }
@@ -340,7 +340,7 @@ extern void fn_8028CF18(void);
 extern void fn_8028A784(void);
 extern void fn_802A1660(void);
 extern void fn_80288988(void);
-extern void fn_802A85C8(void);
+extern void releaseAllModelGroups(void);
 extern void fn_802881D4(void);
 extern void fn_802882A0(void);
 extern void fn_802A86A4(void);
