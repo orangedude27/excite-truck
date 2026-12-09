@@ -3091,7 +3091,7 @@ extern "C" u8 *getLocalizedText(const char *);
 extern "C" char lbl_80559D80[1];
 extern "C" char challengeComplete1Key[];
 extern "C" char challengeComplete2Key[];
-extern "C" char lbl_8032CC64[];
+extern "C" char challengeTimedOutKey[];
 // Returns floor(value): the greatest integer less than or equal to value.
 extern "C" f32 fn_80141C9C(f32 value) {
     return floor(value);
@@ -3175,7 +3175,7 @@ extern "C" void fn_80141CC0(char *arg0) {
 // Initializes several fixed-size string fields on a record (copies a results overlay timeout label and two empty strings).
 extern "C" void fn_80141DAC(char *arg0) {
     {
-        char *src = (char *)getLocalizedText(lbl_8032CC64);
+        char *src = (char *)getLocalizedText(challengeTimedOutKey);
         char c;
         long len = 20;
         char *dst = arg0 + 0xEE;
