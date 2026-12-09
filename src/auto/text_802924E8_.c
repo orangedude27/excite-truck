@@ -85,7 +85,6 @@ static inline void init_all_802924F4(float one, float offset) {
     }
 }
 #pragma push
-#pragma processor gekko
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_802924F4(void) {
