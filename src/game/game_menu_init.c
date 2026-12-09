@@ -55,7 +55,7 @@ extern void fn_8020A634(void);
 extern void fn_8020CA30(void);
 extern void fn_8020CA34(void);
 extern void fn_802063D8(void);
-extern void fn_802062E8(void);
+extern void initSoundSystem(void);
 
 extern void fn_80211F4C(void);
 extern void fn_80211F44(void);
@@ -308,7 +308,7 @@ int fn_80004D64(char* args) {
     InitMenuVideoMode(lbl_80558900);
     PumpSystemTasks();
     PumpSystemTasks();
-    fn_802062E8();
+    initSoundSystem();
     fn_80230090();
     fn_801303A8();
     fn_80245118();

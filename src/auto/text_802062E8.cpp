@@ -92,7 +92,7 @@ extern "C" void fn_8020A400(void);
 extern "C" void shutdownMixer(int);
 extern unsigned char lbl_8055ED84;
 #pragma scheduling invalid_target
-extern "C" int fn_802062E8(void) {
+extern "C" int initSoundSystem(void) {
     struct Service {
         virtual void f0();
         virtual int f1();
