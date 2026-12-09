@@ -4167,7 +4167,11 @@ extern "C" s32 fn_80143218(s32 arg0, u8 *arg1) {
 }
 #pragma scheduling on
 extern "C" void submitDeitySlotByIndex(void *, s32);
-/* Update one indexed sub-entry's state when active, then dispatch a follow-up handler. */
+/* Finalize one 0x12C-byte ZoneMaster entry (table base at owner+0xB8): while the
+ * entry is active (+0x118) and the owner's slot-8 check passes, clear +0x104,
+ * finish any live countdown (+0xE4 -> saved at +0xF4, end stamp +0xF0), refresh
+ * the elapsed-seconds field +0xD4 from the game clock, and clear +0x100; then
+ * forward the slot request for this index. */
 extern "C" void finalizeZoneMasterEntry(TObj20b *owner, s32 index) {
     u8 *entry = *(u8 **)((u8 *)owner + 0xB8) + index * 0x12C;
     s32 zero = 0;
