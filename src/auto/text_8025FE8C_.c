@@ -524,7 +524,7 @@ extern s32 lbl_802FA6C0[];
 extern u8 lbl_80498F00[];
 extern s32 getGameMode(void);
 extern void unloadModeResources(void);
-extern void fn_80012790(s32);
+extern void loadModeResourcesThunk(s32);
 extern void *fn_8027B878(s32);
 extern void fn_8026003C(void);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
@@ -598,7 +598,7 @@ extern "C" void fn_80260954(s32 arg0) {
               if (initialMode != 0x134) {
                   unloadModeResources();
               }
-              fn_80012790(0x130);
+              loadModeResourcesThunk(0x130);
           }
           lbl_8055F3E4 = fn_8027B878(arg0);
           header = frame.header;
@@ -720,7 +720,7 @@ extern "C" void fn_80260954(s32 arg0) {
                   unloadModeResources();
               }
               if (initialMode != 0x134) {
-                  fn_80012790(initialMode);
+                  loadModeResourcesThunk(initialMode);
               }
           }
       }

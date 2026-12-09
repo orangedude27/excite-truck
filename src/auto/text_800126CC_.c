@@ -78,7 +78,7 @@ void fn_80012780(void) { loadModeResources(0x130); }
 void fn_80012788(void) { loadModeResources(0x132); }
 
 /* Initialize/load the resource set for the given game mode id (tail-call to loadModeResources). */
-void fn_80012790(int modeId) {
+void loadModeResourcesThunk(int modeId) {
     loadModeResources(modeId);
 }
 

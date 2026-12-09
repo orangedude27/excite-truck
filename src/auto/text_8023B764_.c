@@ -319,7 +319,7 @@ check:
 void fn_8023BE38(int unused, int runMultiplayerLoop) {
     /* Run the truck-selection flow, then either the multiplayer event loop or a polling loop until selection completes. */
     unloadModeResources();
-    fn_80012790(0x130);
+    loadModeResourcesThunk(0x130);
     fn_802411C8();
     if (runMultiplayerLoop != 0) {
         fn_8023BBA8();

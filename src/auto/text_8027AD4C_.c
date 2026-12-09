@@ -2,7 +2,7 @@
  // split_file divides it into the game's real files (file_status shows its range).
  
  extern char gEventPathGroups[];
-extern long fn_80012790(long);
+extern long loadModeResourcesThunk(long);
 extern long unloadModeResources(void);
 extern long getGameMode(void);
 extern void fn_8027CCB4(long, long, long, long);
@@ -537,7 +537,7 @@ void initPlayerGroupEventEntries(void) {
     if (savedMode != 0x130) {
         if (savedMode != 0x134)
             unloadModeResources();
-        fn_80012790(0x130);
+        loadModeResourcesThunk(0x130);
     }
     playerBase = gEventPathGroups;
     playerIndex = 0;
@@ -565,7 +565,7 @@ void initPlayerGroupEventEntries(void) {
         if (currentMode != 0x134)
             unloadModeResources();
         if (savedMode != 0x134)
-            fn_80012790(savedMode);
+            loadModeResourcesThunk(savedMode);
     }
 }
 /* RealName: FreePlayerGroupEventEntries.  The reverse of initPlayerGroupEventEntries: destroy the
@@ -919,7 +919,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
 }
 #pragma cplusplus reset
 #pragma pop
-extern long fn_80012790(long);
+extern long loadModeResourcesThunk(long);
 extern long unloadModeResources(void);
 extern long getGameMode(void);
 extern long fn_8001683C(long, long);
@@ -935,7 +935,7 @@ void fn_8027BF38(void) {
     if (savedMode != 0x130) {
         if (savedMode != 0x134)
             unloadModeResources();
-        fn_80012790(0x130);
+        loadModeResourcesThunk(0x130);
     }
     fn_8001683C(0, 0);
     row = 0;
@@ -954,7 +954,7 @@ void fn_8027BF38(void) {
         if (currentMode != 0x134)
             unloadModeResources();
         if (savedMode != 0x134)
-            fn_80012790(savedMode);
+            loadModeResourcesThunk(savedMode);
     }
 }
 /* Attribute names the game queries the scene-graph objects with. */
@@ -1674,7 +1674,7 @@ void fn_8027CCB4(long arg0, long arg1, long arg2, long arg3) {
     savedMode = getGameMode();
     if (savedMode != 0x130) {
         if (savedMode != 0x134) unloadModeResources();
-        fn_80012790(0x130);
+        loadModeResourcesThunk(0x130);
     }
     savedContext = getCurrentIdentSlot();
     if (savedContext != arg1) selectIdentSlot(arg1);
@@ -1685,7 +1685,7 @@ void fn_8027CCB4(long arg0, long arg1, long arg2, long arg3) {
     currentMode = getGameMode();
     if (savedMode != currentMode) {
         if (currentMode != 0x134) unloadModeResources();
-        if (savedMode != 0x134) fn_80012790(savedMode);
+        if (savedMode != 0x134) loadModeResourcesThunk(savedMode);
     }
 }
 
@@ -1701,7 +1701,7 @@ void fn_8027CD80(long arg0, long arg1, long arg2, long arg3) {
     temp_r3 = getGameMode();
     if (temp_r3 != 0x130) {
         if (temp_r3 != 0x134) unloadModeResources();
-        fn_80012790(0x130);
+        loadModeResourcesThunk(0x130);
     }
     temp_r3_2 = getCurrentIdentSlot();
     if (temp_r3_2 != arg1) selectIdentSlot(arg1);
@@ -1712,7 +1712,7 @@ void fn_8027CD80(long arg0, long arg1, long arg2, long arg3) {
     temp_r3_3 = getGameMode();
     if (temp_r3 != temp_r3_3) {
         if (temp_r3_3 != 0x134) unloadModeResources();
-        if (temp_r3 != 0x134) fn_80012790(temp_r3);
+        if (temp_r3 != 0x134) loadModeResourcesThunk(temp_r3);
     }
 }
 

@@ -65,7 +65,7 @@ extern void *lbl_8055F2E4;
 extern int lbl_8055F2E8;
 extern int getGameMode(void);
 extern void unloadModeResources(void);
-extern void fn_80012790(int);
+extern void loadModeResourcesThunk(int);
 extern void *fn_8027B834(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void releaseTextureRef(int);
@@ -109,7 +109,7 @@ void fn_8025E034(void)
     int old = getGameMode();
     if (old != 0x130) {
         unloadModeResources();
-        fn_80012790(0x130);
+        loadModeResourcesThunk(0x130);
     }
     lbl_8055F3D4 = &ctx;
     {
@@ -173,7 +173,7 @@ void fn_8025E034(void)
 
     if (old != 0x130) {
         unloadModeResources();
-        fn_80012790(old);
+        loadModeResourcesThunk(old);
     }
     lbl_8055F3D4 = 0;
     {

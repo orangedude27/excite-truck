@@ -18,7 +18,7 @@ extern void drawPictureScaled(int, unsigned char, int, float, float, float, floa
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
 extern int getGameMode(void);
 extern void unloadModeResources(void);
-extern void fn_80012790(int);
+extern void loadModeResourcesThunk(int);
 extern char lbl_803454C8[];
 extern void *fn_8025D9D0(void *);
 extern int lbl_8055F2E8;
@@ -101,7 +101,7 @@ void fn_8025CE78(void)
   if (heapType != 304)
   {
     unloadModeResources();
-    fn_80012790(304);
+    loadModeResourcesThunk(304);
   }
   fn_8025D9D0(buf0);
   fn_8025D9D0(buf1);
@@ -464,7 +464,7 @@ void fn_8025CE78(void)
   if (304 != heapType)
   {
     unloadModeResources();
-    fn_80012790(heapType);
+    loadModeResourcesThunk(heapType);
   }
   lbl_8055F3C4 = 0;
   sp34 = 0;
