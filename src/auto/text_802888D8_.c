@@ -157,7 +157,7 @@ void fn_80288A70(void) {}
 
 extern float readFrameTime(void);
 extern int sEngineSmokeMgr, sExhaustSmokeMgr, sRadiatorSmokeMgr;
-extern float s_floatEpsilon, lbl_80564270;
+extern float s_floatEpsilon, f_10000_0;
 extern int fn_80288BF0(int, int, int);
 extern int fn_80289558(int, int);
 extern void fn_80289FC4(int **, int, int);
@@ -177,7 +177,7 @@ void updateCarSmokeEffects(void **entries, int count) {
     /* For each entry whose flag is set and value is below the threshold, notify subsystems. */
     magnitude = __fabs(readFrameTime());
     if (!(magnitude <= s_floatEpsilon)) {
-        threshold = lbl_80564270;
+        threshold = f_10000_0;
         baseEntry = entries;
         entry = entries;
         for (index = 0; index < count; index++) {
