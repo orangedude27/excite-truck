@@ -542,7 +542,7 @@ static s32 VFiPFENT_ITER_MoveTo(struct PF_ENT_ITER* p_iter, u32 index, u32 may_a
     return 0;
 }
 
-s32 VFiPFENT_ITER_Advance(struct PF_ENT_ITER* p_iter, u32 may_allocate) {
+/* Advance a directory-entry iterator past the current entry, allowing the next sector to be allocated when needed. */ s32 VFiPFENT_ITER_Advance(struct PF_ENT_ITER* p_iter, u32 may_allocate) {
     return VFiPFENT_ITER_MoveTo(p_iter, p_iter->index + 1, may_allocate);
 }
 
