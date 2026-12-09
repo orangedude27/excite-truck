@@ -529,26 +529,27 @@ extern int sscanf(const char *, const char *, ...);
 #pragma push
 #pragma processor gekko
 #pragma dont_inline parseColorString
-int parseColorString(const char *arg0) {
-    unsigned int hex, red, green, blue;
-    int c;
-    int first = *(const unsigned char *)arg0;
-    int result = 0xFF008040;
-    if (first == '0') {
-        c = arg0[1];
-        c = (c < 0 || c >= 256) ? c : __current_locale.cmap->to_lower_table[c];
-        if (c == 'x') {
-            const char *p = arg0 + 2;
-            if (sscanf(p, hexColorFormat, &hex) == 1) result = hex;
+/* Parse a color string ("0xRRGGBB" hex or "R, G, B" decimal) into an ARGB color, defaulting to 0xFF008040. */
+int parseColorString(const char *text) {
+    unsigned int hexValue, red, green, blue;
+    int ch;
+    int firstChar = *(const unsigned char *)text;
+    int color = 0xFF008040;
+    if (firstChar == '0') {
+        ch = text[1];
+        ch = (ch < 0 || ch >= 256) ? ch : __current_locale.cmap->to_lower_table[ch];
+        if (ch == 'x') {
+            const char *hexText = text + 2;
+            if (sscanf(hexText, hexColorFormat, &hexValue) == 1) color = hexValue;
             goto done;
         }
     }
-    if ((signed char)first >= '0' && (signed char)first <= '9' &&
-        sscanf(arg0, rgbColorFormat, &red, &green, &blue) == 3) {
-        result = (blue & 255) | ((green & 255) << 8) | ((red & 255) << 16) | 0xFF000000;
+    if ((signed char)firstChar >= '0' && (signed char)firstChar <= '9' &&
+        sscanf(text, rgbColorFormat, &red, &green, &blue) == 3) {
+        color = (blue & 255) | ((green & 255) << 8) | ((red & 255) << 16) | 0xFF000000;
     }
 done:
-    return result;
+    return color;
 }
 
 extern char sDriverNumberKey, sDriverNameKey, sDriverRankKey;
