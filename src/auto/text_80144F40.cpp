@@ -671,7 +671,7 @@ extern "C" void fn_80145B50(const void *arg0, s32 arg1)
  * fn_801452B4 and screen-space X via fn_801451DC from the entry fields, then
  * passes stored color, font, format arg, alpha, screen X, and screen Y to
  * drawScaledText to format and draw the text. */
-extern "C" void fn_80145B94(void * __restrict arg0, u32 arg1) {
+extern "C" void drawTextEntry(void * __restrict arg0, u32 arg1) {
     f32 screenY = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
     f32 logicalX = *(f32 *)((u8 *)arg0 + 4);
     s32 justification = *(s32 *)((u8 *)arg0 + 0xC);
@@ -1400,7 +1400,7 @@ extern "C" void fn_80146824(void *arg0) {
 }
 extern "C" f32 scaledTextWidth(const char *, f32);
 extern "C" void releaseArtSet();
-extern "C" void fn_80145B94(void *, u32);
+extern "C" void drawTextEntry(void *, u32);
 extern "C" void fn_80146BD4(u8 *dst, const s8 *src, s32 maxLen) {
     /* Bounded string copy: copy bytes from src to dst until NUL, or NUL-terminate at maxLen on truncation. */
     goto copy;
@@ -1685,7 +1685,7 @@ extern "C" void hudSetEntryText(void *arg0, const char *arg1, ...) {
         vsprintf(buffer, arg1, args);
         if (strlen(buffer) >= 0x200)
             Abend_Panic(lbl_8032D1A4, strlen(buffer), arg1);
-        fn_80145B94(arg0, (u32)buffer);
+        drawTextEntry(arg0, (u32)buffer);
     }
 }
 #pragma scheduling on
@@ -1712,7 +1712,7 @@ extern int vsprintf(char *, const char *, va_list);
 extern unsigned int strlen(const char *);
 extern char lbl_8032D1A4[];
 
-void fn_80145B94(void *, const char *);
+void drawTextEntry(void *, const char *);
 extern "C" void setUiText(void *arg0, s32 arg1, const char *format, ...) {
     /* Format text and apply it to the UI element returned by arg0's vtable slot 1.
      * Warns if the formatted string reaches the 0x200-byte buffer limit. */
@@ -1732,7 +1732,7 @@ extern "C" void setUiText(void *arg0, s32 arg1, const char *format, ...) {
             s32 textLength = strlen(textBuffer);
             Abend_Panic(lbl_8032D1A4, textLength, format);
         }
-        fn_80145B94(element, (u32)textBuffer);
+        drawTextEntry(element, (u32)textBuffer);
     }
 }
 
@@ -1780,7 +1780,7 @@ extern "C" void fn_801475D0(void *arg0, s32 arg1, const char *format, ...) {
 /* Draw this text entry using the text/value pointer held in its +0x1C field. */
 extern "C" void fn_801476C4(void *entry) {
     if (entry != 0)
-        fn_80145B94(entry, *(u32 *)((u8 *)entry + 0x1c));
+        drawTextEntry(entry, *(u32 *)((u8 *)entry + 0x1c));
 }
 
 #pragma scheduling on
