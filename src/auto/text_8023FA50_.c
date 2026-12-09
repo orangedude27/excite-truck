@@ -153,19 +153,19 @@ __declspec(section ".sdata") extern char sDriverNamePrefix[];
  * "Player-", "Guest", or "Driver-" (sPlayerNamePrefix/50/58), then if validation
  * (showNameEnterDialog, 0x13) passes and the name changed to a non-empty value, apply it
  * back with setIdentName. */
-void sanitizeIdentName(int slot) {
-    char path[0x20];
+/* Sanitize a driver slot name: blank defaults (Player-/Guest/Driver-), prompt the name-enter dialog, and store the new name if it changed and is non-empty. */ void sanitizeIdentName(int slot) {
+    char name[0x20];
 
-    strcpy(path, getIdentName(slot));
-    if (strstr(path, sPlayerNamePrefix) != 0 ||
-        strstr(path, sGuestName) != 0 ||
-        strstr(path, sDriverNamePrefix) != 0) {
-        strcpy(path, sBlankName);
+    strcpy(name, getIdentName(slot));
+    if (strstr(name, sPlayerNamePrefix) != 0 ||
+        strstr(name, sGuestName) != 0 ||
+        strstr(name, sDriverNamePrefix) != 0) {
+        strcpy(name, sBlankName);
     }
-    if (showNameEnterDialog(path, 0x13) != 0 &&
-        strcmp(getIdentName(slot), path) != 0 &&
-        strcmp(path, sBlankName) != 0) {
-        setIdentName(path, slot);
+    if (showNameEnterDialog(name, 0x13) != 0 &&
+        strcmp(getIdentName(slot), name) != 0 &&
+        strcmp(name, sBlankName) != 0) {
+        setIdentName(name, slot);
     }
 }
 
