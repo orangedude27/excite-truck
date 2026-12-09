@@ -714,7 +714,7 @@ extern "C" void fn_80145C08(void * __restrict arg0, const char *text) {
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Draw a formatted text entry from a context: scale Y, compute X by justification, then call the text drawer with "%s" and the provided text argument. */
-extern "C" void fn_80145C7C(void * __restrict arg0, u32 arg1) {
+extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
     f32 scale = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
     f32 input = *(f32 *)((u8 *)arg0 + 4);
     s32 id = *(s32 *)((u8 *)arg0 + 0xC);
@@ -1742,7 +1742,7 @@ extern "C" void fn_801474EC(void *arg0, const char *arg1, ...) {
     /* Format varargs text into a stack buffer and append it to the text object.
        If the formatted result would be >= 0x200 bytes (including terminator), log
        an oversized-text error via Abend_Panic with the length and format string,
-       but still pass the buffer to fn_80145C7C. No-op if arg0 is NULL. */
+       but still pass the buffer to drawTextEntryRaw. No-op if arg0 is NULL. */
     char buffer[0x200];
     if (arg0 != 0) {
         va_list args;
@@ -1750,7 +1750,7 @@ extern "C" void fn_801474EC(void *arg0, const char *arg1, ...) {
         vsprintf(buffer, arg1, args);
         if (strlen(buffer) >= 0x200)
             Abend_Panic(lbl_8032D1A4, strlen(buffer), arg1);
-        fn_80145C7C(arg0, (u32)buffer);
+        drawTextEntryRaw(arg0, (u32)buffer);
     }
 }
 #pragma dont_inline reset
@@ -1773,7 +1773,7 @@ extern "C" void fn_801475D0(void *arg0, s32 arg1, const char *format, ...) {
             s32 length = strlen(buffer);
             Abend_Panic(lbl_8032D1A4, length, format);
         }
-        fn_80145C7C(result, (u32)buffer);
+        drawTextEntryRaw(result, (u32)buffer);
     }
 }
 
