@@ -275,7 +275,7 @@ static inline void swap32(unsigned char *p) {
 /* Byte-swap and relocate a loaded "TEX " resource header in place once (the 0x80
  * flag at +5 marks it converted), then build a texture request from it and
  * dispatch texture creation via drPrepareTexRequest. */
-void prepareTextureResource(void *texData, int texturePath, int value, int flags) {
+/* Byte-swap and relocate a loaded big-endian "TEX " resource header in place once (0x80 guard at +5), then build a texture request and dispatch creation via drPrepareTexRequest. */ void prepareTextureResource(void *texData, int texturePath, int value, int flags) {
     unsigned char *header = (unsigned char *)texData;
     char request[0x34];
     if ((header[5] & 0x80) == 0) {
