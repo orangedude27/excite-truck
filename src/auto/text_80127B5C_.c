@@ -143,26 +143,27 @@ void addBgObject(int arg0, int arg1) {
     if (available == 0)
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80329FC0);
 }
-/* Remove the alarm entry whose id matches arg0 and whose object slot (+0xC) is 0.
- * If the table is currently iterating (gBgTaskTable byte 0 set), mark the entry
- * for deferred deletion (byte at +0x14). Otherwise swap-remove it with the last
- * entry and decrement the count at +4. Entries are 16 bytes. */
-void removeBgCallback(unsigned int arg0) {
-    char *entry = (char *)gBgTaskTable;
-    int i = 0;
-    int count = *(int *)(entry + 4);
-    for (; i < count; entry += 16, i++) {
+/* Remove the callback task whose callback pointer matches `callback` and whose object
+ * slot is 0 (a pure-callback entry). If the table is currently iterating (gBgTaskTable
+ * byte 0 set), mark the entry for deferred deletion (byte at entry +0xC) instead;
+ * otherwise swap-remove it with the last entry and decrement the count at +4.
+ * Entries are 16 bytes: callback, object, name, deleted-flag. */
+void removeBgCallback(unsigned int callback) {
+    char *cursor = (char *)gBgTaskTable;
+    int index = 0;
+    int count = *(int *)(cursor + 4);
+    for (; index < count; cursor += 16, index++) {
         int found = 0;
-        if (*(unsigned int *)(entry + 8) == arg0 && *(int *)(entry + 12) == 0)
+        if (*(unsigned int *)(cursor + 8) == callback && *(int *)(cursor + 12) == 0)
             found = 1;
         if (found != 0) {
-            if (i < 0)
+            if (index < 0)
                 return;
-            if (i >= count)
+            if (index >= count)
                 return;
             if (*(unsigned char *)gBgTaskTable != 0) {
                 char *mark = (char *)gBgTaskTable;
-                mark += i * 16;
+                mark += index * 16;
                 mark[20] = 1;
                 return;
             }
@@ -171,7 +172,7 @@ void removeBgCallback(unsigned int arg0) {
                 int last;
                 char *base = (char *)gBgTaskTable;
                 last = *(int *)(base + 4);
-                dest = base + i * 16;
+                dest = base + index * 16;
                 last--;
                 *(int *)(base + 4) = last;
                 {
