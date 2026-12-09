@@ -47,7 +47,7 @@ void updateSunDirection(int resourceId) {
     /* Update the cached sun direction/light vector for the given resource id,
      * loading direction data from the resource when available or falling back
      * to defaults, then normalizing and applying it. */
-    extern char lbl_8055FB14[4];
+    extern char gSunResourceId[4];
     extern char lbl_8055CF90[4];
     extern float lbl_804C0800[3];
     extern float lbl_80564E38;
@@ -61,8 +61,8 @@ void updateSunDirection(int resourceId) {
     void *sp8;
     float vector[3];
 
-    if (*(int *)lbl_8055FB14 != resourceId) {
-        *(int *)lbl_8055FB14 = resourceId;
+    if (*(int *)gSunResourceId != resourceId) {
+        *(int *)gSunResourceId = resourceId;
         sp8 = 0;
         if (resourceId == -1) {
             goto default_values;
@@ -139,7 +139,7 @@ extern void fn_8029231C(char *);
 extern int fn_8012C33C(char (*)[4]);
 extern int fn_802B2C34(void *, char (*)[4]);
 extern int fn_802C6DC4(char (*)[4], int, int);
-extern char lbl_8055FB14[4];
+extern char gSunResourceId[4];
 extern char lbl_8055CF98[4];
 extern float lbl_804C0800[3];
 extern float lbl_80564E38;
@@ -162,7 +162,7 @@ extern float lbl_80564E48;
 void fn_802C1020(void) {
     float matrix[12];
     float *drawlistBase;
-    if (*(int *)lbl_8055FB14 != -1) {
+    if (*(int *)gSunResourceId != -1) {
         float *matrixPtr = matrix;
         matrix[1] = lbl_80564E38;
         matrix[0] = lbl_80564E48;
@@ -177,7 +177,7 @@ void fn_802C1020(void) {
         matrix[9] = drawlistBase[9];
         matrix[10] = drawlistBase[10];
         matrix[11] = drawlistBase[11];
-        MRModel_SetInstanceTransform(*(int *)lbl_8055FB14, matrixPtr);
+        MRModel_SetInstanceTransform(*(int *)gSunResourceId, matrixPtr);
     }
     drawSnowWeather();
     fn_8029231C((char *)lbl_804C0800);
@@ -185,7 +185,7 @@ void fn_802C1020(void) {
 #pragma pop
 /* Invalidate the cached sun/light resource id, then reload the sky resource and reapply its sun direction. */
 void fn_802C10B8(void) {
-    *(s32 *)lbl_8055FB14 = -1;
+    *(s32 *)gSunResourceId = -1;
     fn_802C0F4C();
 }
 
