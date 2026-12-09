@@ -2144,14 +2144,14 @@ extern void drawTexturedQuad(s32, s32, u32, f32, f32, f32, f32, f32, f32, f32, f
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void drawMenuEntryLayers(void *arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
+/* Draw a menu entry as three picture layers (ids 0, 3, 6) at (x,y,w,h); the middle layer is tinted with the per-entry color from self's entry table at +0xCC. */ void drawMenuEntryLayers(void *self, s32 index, f32 x, f32 y, f32 w, f32 h) {
     /* Draw a UI element in three layers (ids 0, 3, 6) at (x,y,w,h): the middle
      * layer uses a per-entry value from arg0's table at +0xCC, indexed by arg1. */
-    s32 value = *(s32 *)(*(char **)((char *)arg0 + 0xCC) + arg1 * 0x14 + 0x10);
-    drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 0, -1, x, y, lbl_80563960, w, h);
+    s32 entryColor = *(s32 *)(*(char **)((char *)self + 0xCC) + index * 0x14 + 0x10);
+    drawPictureScaled(*(s32 *)((char *)self + 0x24), 0, -1, x, y, lbl_80563960, w, h);
     getScreenFadeFactor();
-    drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 3, value, x, y, lbl_80563960, w, h);
-    drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 6, -1, x, y, lbl_80563960, w, h);
+    drawPictureScaled(*(s32 *)((char *)self + 0x24), 3, entryColor, x, y, lbl_80563960, w, h);
+    drawPictureScaled(*(s32 *)((char *)self + 0x24), 6, -1, x, y, lbl_80563960, w, h);
 }
 #pragma scheduling on
 
