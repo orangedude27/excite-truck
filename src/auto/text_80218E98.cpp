@@ -5085,7 +5085,7 @@ extern "C" void fn_8022071C(void *widget) {
     }
 }
 
-/* Build the slider bar widget (vtable sliderBarWidgetVtable) over the rect (x, y, width, height): load slider1.img groove and slider2.img fill, size the widget from them, store the value pointer and its min/max, and register the initial menu cursor id. */ extern "C" void *constructSliderBar(void *self, s32 x, s32 y, s32 width, s32 height, s32 valuePtr, s32 minValue, s32 maxValue) {
+/* Build the slider bar widget (vtable sliderBarWidgetVtable) over the rect (x, y, width, height): load the slider1.img groove and slider2.img fill, size the widget from them, store the value pointer with its min/max, and register the initial menu cursor id. */ /* Build the slider bar widget (vtable sliderBarWidgetVtable) over the rect (x, y, width, height): load slider1.img groove and slider2.img fill, size the widget from them, store the value pointer and its min/max, and register the initial menu cursor id. */ extern "C" void *constructSliderBar(void *self, s32 x, s32 y, s32 width, s32 height, s32 valuePtr, s32 minValue, s32 maxValue) {
     extern void *sliderBarWidgetVtable[];
     /* Initializes a slider-like UI object: sets bounds, vtable, image resources, and an initial value. */
     constructUiWidgetBase(self, x, y, x + width, y + height, 0);
