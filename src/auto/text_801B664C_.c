@@ -9,7 +9,7 @@ void fn_801B664C(void) {}
 /* No operation. */
 void fn_801B6650(void) {}
 
-/* Stubbed notification hook.  fn_8018FE8C (the lbl_80333018 object's destructor)
+/* Stubbed notification hook.  fn_8018FE8C (the hybridVtable object's destructor)
  * calls it while tearing the object down, but only when the query fn_801B6668
  * reports the feature enabled -- which it never does in this build, so this
  * no-op is dead. */

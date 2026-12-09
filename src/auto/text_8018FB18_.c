@@ -242,7 +242,7 @@ extern s32 fn_801293A4(void);
 extern void fn_8018FC38(void);
 extern void fn_801B664C(void);
 extern s32 fn_801B6668();
-extern u8 lbl_80333018[];
+extern u8 hybridVtable[];
 extern void* hybridInstances[];
 extern f32 lbl_8055A468, lbl_8055A46C;
 extern s32 hybridCount;
@@ -258,7 +258,7 @@ extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
     f32 minLimit;
     s32 zeroInit = 0;
 
-    *(void**)hybrid = lbl_80333018;
+    *(void**)hybrid = hybridVtable;
     if (hybridCount == 0) ((void (*)(void))fn_8018FC38)();
     hybridInstances[hybridCount++] = hybrid;
     ((u8*)hybrid)[0x38] = 1;
@@ -304,7 +304,7 @@ extern "C" void *fn_8018FE8C(void *self, s32 deleteFlag) {
     s32 remaining;
     V *child;
     if (self != 0) {
-        *(void **)self = lbl_80333018;
+        *(void **)self = hybridVtable;
         if (fn_801B6668() != 0) fn_801B6654();
         child = *(V **)((char *)self + 4);
         if (child != 0) child->v30(1);
