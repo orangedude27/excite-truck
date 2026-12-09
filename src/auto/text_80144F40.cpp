@@ -53,7 +53,7 @@ __declspec(section ".sdata") extern char lbl_80559E3C[];
 extern "C" f32 sScreenOriginX;
 extern "C" f32 sScreenOriginY;
 extern "C" f32 lbl_805615E0;
-extern "C" f32 lbl_805615E4;
+extern "C" f32 sTextJustifyRightLimit;
 extern "C" f32 lbl_805615E8;
 extern "C" f32 lbl_805615EC;
 extern "C" s32 isWidescreenMode(void);
@@ -242,7 +242,7 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
         if (mode == 0) {
             if (adjustedX < lbl_805615E8) {
                 mode = 2;
-            } else if (adjustedX > lbl_805615E4) {
+            } else if (adjustedX > sTextJustifyRightLimit) {
                 mode = 1;
             } else {
                 mode = 3;
