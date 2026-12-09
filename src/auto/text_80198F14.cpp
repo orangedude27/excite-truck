@@ -2673,7 +2673,7 @@ extern "C" void fn_8019ECBC(void* obj, s32 value) {
 
 extern char sBaseShapeVtable[];
 #pragma use_lmw_stmw off
-extern "C" void initBaseShape(void* shape, s32 owner, s32 swapBytes) {
+/* Shared base-shape constructor: install sBaseShapeVtable at +0, byte-swap the five packed 32-bit words at +0x10..+0x23 when `byteSwap` is set (data loaded from file is big-endian), then set +8 = owner, +4 = 0 and +0xC = owner + 4. */ extern "C" void initBaseShape(void* shape, s32 owner, s32 byteSwap) {
     /* Shared base constructor: install the vtable at +0, optionally byte-swap
      * the five packed 32-bit words at +0x10..+0x23 (endian conversion of data
      * loaded from file), then set +8 = owner, +4 = 0 and +0xC = owner + 4. */
@@ -2683,7 +2683,7 @@ extern "C" void initBaseShape(void* shape, s32 owner, s32 swapBytes) {
     u8 b18, b10, b14, b20, b1c;
     u8 b19, b11, b15, b21, b1d;
     *(void**)shape = &sBaseShapeVtable;
-    if (swapBytes != 0) {
+    if (byteSwap != 0) {
         b18 = *(u8*)((u8*)shape + 0x18);
         b19 = *(u8*)((u8*)shape + 0x19);
         b10 = *(u8*)((u8*)shape + 0x10);
