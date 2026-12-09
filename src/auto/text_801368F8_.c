@@ -372,19 +372,20 @@ s32 fn_8013705C(f32 valueA, f32 valueB) {
 extern float PSVECDotProduct(const void *, const void *);
 #pragma push
 #pragma scheduling on
-s32 separatingAxisTest(const void *arg0, const void *arg1, f32 farg0, f32 farg1)
+s32 separatingAxisTest(const void *objA, const void *objB, f32 scaleA, f32 scaleB)
 {
-  struct { f32 x, y, z; } a, b, c;
-  a.x = (*((f32 *) (((char *) arg0) + 0x18)) * farg0) + *((f32 *) (((char *) arg0) + 0x24));
-  a.y = (*((f32 *) (((char *) arg0) + 0x1C)) * farg0) + *((f32 *) (((char *) arg0) + 0x28));
-  a.z = (*((f32 *) (((char *) arg0) + 0x20)) * farg0) + *((f32 *) (((char *) arg0) + 0x2C));
-  b.x = (*((f32 *) (((char *) arg1) + 0x18)) * farg1) + *((f32 *) (((char *) arg1) + 0x24));
-  b.y = (*((f32 *) (((char *) arg1) + 0x1C)) * farg1) + *((f32 *) (((char *) arg1) + 0x28));
-  b.z = (*((f32 *) (((char *) arg1) + 0x20)) * farg1) + *((f32 *) (((char *) arg1) + 0x2C));
-  c.x = a.x - b.x;
-  c.y = a.y - b.y;
-  c.z = a.z - b.z;
-  return PSVECDotProduct((const void *) &c, (const void *) (((const char *) arg1) + 0x18)) > f_zero;
+  /* Separating-axis style test: scale each object's +0x18 vector by its factor, add the +0x24 vector, and return TRUE when the delta of the two scaled centers projects positively onto objB's +0x18 axis. */
+  struct { f32 x, y, z; } centerA, centerB, delta;
+  centerA.x = (*((f32 *) (((char *) objA) + 0x18)) * scaleA) + *((f32 *) (((char *) objA) + 0x24));
+  centerA.y = (*((f32 *) (((char *) objA) + 0x1C)) * scaleA) + *((f32 *) (((char *) objA) + 0x28));
+  centerA.z = (*((f32 *) (((char *) objA) + 0x20)) * scaleA) + *((f32 *) (((char *) objA) + 0x2C));
+  centerB.x = (*((f32 *) (((char *) objB) + 0x18)) * scaleB) + *((f32 *) (((char *) objB) + 0x24));
+  centerB.y = (*((f32 *) (((char *) objB) + 0x1C)) * scaleB) + *((f32 *) (((char *) objB) + 0x28));
+  centerB.z = (*((f32 *) (((char *) objB) + 0x20)) * scaleB) + *((f32 *) (((char *) objB) + 0x2C));
+  delta.x = centerA.x - centerB.x;
+  delta.y = centerA.y - centerB.y;
+  delta.z = centerA.z - centerB.z;
+  return PSVECDotProduct((const void *) &delta, (const void *) (((const char *) objB) + 0x18)) > f_zero;
 }
 #pragma pop
 s32 fn_80137140(s32 indexA, s32 indexB) {
