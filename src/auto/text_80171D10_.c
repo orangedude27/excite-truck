@@ -1700,9 +1700,9 @@ void fn_80174794(void **crushMaster) {
     }
 }
 /* One camera key: a point on the ground plane (x, z) the camera can be parked at. */
-typedef struct { float x, z; } Fn8017483CKey;
+typedef struct { float x, z; } CameraKey;
 /* The list of camera keys a route/cutscene walks through. */
-typedef struct { void *f0; Fn8017483CKey *keys; int keyCount; } Fn8017483CKeyList;
+typedef struct { void *f0; CameraKey *keys; int keyCount; } CameraKeyList;
 /* A camera frame (basis, position and view vector, as fn_8017431C builds one) with the
    ground-query handle fn_801B7C8C samples the terrain through right behind it. */
 typedef struct {
@@ -1713,20 +1713,20 @@ typedef struct {
     short tileIndex;     /* 0x40 ground tile the camera is over; -1 = not looked up */
     short pad42;
     int mode;            /* 0x44 camera mode; 2 = fixed key looking at the world origin */
-    int f48;             /* 0x48 ground-query result */
-    int f4C;             /* 0x4C ground-query result */
-} Fn8017483CFrame;
+    int groundResult1;   /* 0x48 ground-query result */
+    int groundResult2;   /* 0x4C ground-query result */
+} CameraKeyFrame;
 
 /* Aim the camera at key `index` of a camera-key list: place it on that key's ground point
    and point it back at the world origin (the key negated and normalized), then set the
    frame up as a fixed key camera.  Returns 0 if the list holds no such key. */
-int aimCameraAtKey(Fn8017483CKeyList *keyList, Fn8017483CFrame *frame, int index) {
+int aimCameraAtKey(CameraKeyList *keyList, CameraKeyFrame *frame, int index) {
     extern double mslSqrt(float);
     extern void fn_801B7C8C(void *, void *, float *);
     /* lbl_80561A50 = -1.0f, lbl_80561AD0 = 0.01f (shortest vector), lbl_80561A40 = 1.0f */
     extern float lbl_80561A40, lbl_80561A50, lbl_80561AD0;
     float dirXZ[2], length, minimum, scale;
-    Fn8017483CKey *key;
+    CameraKey *key;
     if (index < keyList->keyCount) {
         key = &keyList->keys[index];
         dirXZ[0] = key->x * lbl_80561A50;
@@ -1739,8 +1739,8 @@ int aimCameraAtKey(Fn8017483CKeyList *keyList, Fn8017483CFrame *frame, int index
         dirXZ[1] = dirXZ[1] * scale;
         fn_801B7C8C(frame, key, dirXZ);
         frame->mode = 2;
-        frame->f48 = 0;
-        frame->f4C = 0;
+        frame->groundResult1 = 0;
+        frame->groundResult2 = 0;
         return 1;
     }
     return 0;
