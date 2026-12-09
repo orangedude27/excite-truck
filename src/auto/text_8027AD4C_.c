@@ -808,14 +808,14 @@ extern "C" long fn_8027BAB8(void *list) {
 #pragma pop
 
 long sumPlayerGroupResourceSizes(long, long, long, long);
-void fn_8027BCC0(long root, long outSum, long outTotal) {
+void sumPlayerGroupFullResourceSizes(long root, long outSum, long outTotal) {
     /* Sum each item's full loaded resource size in the two-level list rooted at root;
      * write the accumulated sum to *outSum and total item size to *outTotal (either may be null). */
     sumPlayerGroupResourceSizes(root, outSum, outTotal, 0);
 }
 
 void fn_8027BCC8(long root, long outSum, long outTotal) {
-    /* As fn_8027BCC0, but counting each item only up to the size its loaded resource
+    /* As sumPlayerGroupFullResourceSizes, but counting each item only up to the size its loaded resource
      * actually has (sumPlayerGroupResourceSizes's clamp flag), so unloaded parts are not charged. */
     sumPlayerGroupResourceSizes(root, outSum, outTotal, 1);
 }
@@ -1266,7 +1266,7 @@ long fn_8027C4B4(long arg0, long arg1) {
         *(long *)(arg0 + 0xAF10) = 0;
         offset = 0;
         while (i < *(long *)(arg0 + 0xB00C)) {
-            fn_80131818(*(long *)(*(long *)(arg0 + 0xB008) + offset));
+            releaseValueFile(*(long *)(*(long *)(arg0 + 0xB008) + offset));
             offset += 4;
             i++;
         }

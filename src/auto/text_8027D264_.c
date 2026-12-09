@@ -528,7 +528,7 @@ void updateCareerResults(void) {
     playerEntry[0] = 0;
     i = 0;
     do {
-        fn_8027BCC0(i, &outA, &unusedA);
+        sumPlayerGroupFullResourceSizes(i, &outA, &unusedA);
         playerEntry[0] += outA;
         i++;
     } while (i < 3);
