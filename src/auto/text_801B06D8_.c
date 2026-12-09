@@ -39,7 +39,7 @@ extern void *sDeitySlotCutoff;
 extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
 extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
-extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (fn_801B1318) */
+extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (sortDeitySlotsByRank) */
 extern s32 lbl_80435BE8[];
 extern void *lbl_8055E694;
 extern f32 lbl_805625F0;
@@ -673,7 +673,7 @@ s32 fn_801B1310(s32 obj) { return obj + 4; }
 extern s32 compareDeitySlotRank(const void *, const void *);
 extern void qsort(void *, unsigned long, unsigned long, s32 (*)(const void *, const void *));
 #pragma dont_inline on
-void fn_801B1318(void) {
+void sortDeitySlotsByRank(void) {
 #define deitySlotOrderTable lbl_80435C30
 #define deitySlotCount sDeitySlotCount
 #define deitySlotBase sDeitySlotTable
@@ -1620,7 +1620,7 @@ check_first:
     if (i < pendingTable->count)
         goto first_loop;
 
-    fn_801B1318();
+    sortDeitySlotsByRank();
 
     tableBase = (s32 *)&lbl_80435BE8;
     j = 0;
