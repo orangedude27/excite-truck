@@ -7073,7 +7073,7 @@ void fftSplitRecursive(s32 length, void *data, s32 twiddleOffset, void *twiddleB
 }
 
 #pragma scheduling invalid_target
-extern void fn_801237C4(s32, void *, void *);
+extern void fftApplyConjTwiddles(s32, void *, void *);
 extern void fn_801231B8(s32, void *, s32, void *);
 extern void fftSplitCoreMirror(s32, void *, s32, void *);
 #pragma scheduling 604
@@ -7081,7 +7081,7 @@ void fftSplitRecursiveMirror(s32 length, void *data, s32 twiddleOffset, void *tw
     s32 quarterLength = length >> 2;
     /* Mirror of fftSplitRecursive: recursively split a complex FFT block into four
        quarters with stage twiddles, falling back to the leaf transform when small. */
-    fn_801237C4(length, data, (u8 *)twiddleBase + (twiddleOffset - length) * 4);
+    fftApplyConjTwiddles(length, data, (u8 *)twiddleBase + (twiddleOffset - length) * 4);
     if (length > 0x200) {
         fftSplitRecursive(quarterLength, data, twiddleOffset, twiddleBase);
         fftSplitRecursiveMirror(quarterLength, (u8 *)data + quarterLength * 4, twiddleOffset, twiddleBase);
@@ -7113,7 +7113,7 @@ void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
       for (k = m - n; k < arg0; k += step)
       {
         fftApplyTwiddles(n, (volatile f32 *) (a + k), pa);
-        fn_801237C4(n, a + (m + k), pb);
+        fftApplyConjTwiddles(n, a + (m + k), pb);
         fftApplyTwiddles(n, (volatile f32 *) (a + (k + (m * 2))), pa);
       }
 
@@ -7137,7 +7137,7 @@ void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
         fftApplyTwiddles(n, (volatile f32 *) (a + k), pa);
         fftSplitCore(n, a + k, arg2, w);
         q = a + (m + k);
-        fn_801237C4(n, q, pb);
+        fftApplyConjTwiddles(n, q, pb);
         fftSplitCoreMirror(n, q, arg2, w);
         q = a + (k + (m * 2));
         fftApplyTwiddles(n, (volatile f32 *) q, pa);
@@ -7169,8 +7169,8 @@ void fn_801231B8(s32 n, void *data, s32 index, void *table) {
                 fftApplyTwiddles(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - (size >> 1)) * 4));
             }
             for (i = di - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di * 2, p = (f32 *)((u8 *)p + step * 16)) {
-                fn_801237C4(size, p, (f32 *)((u8 *)table + (index - size) * 4));
-                fn_801237C4(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - size) * 4));
+                fftApplyConjTwiddles(size, p, (f32 *)((u8 *)table + (index - size) * 4));
+                fftApplyConjTwiddles(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - size) * 4));
             }
         }
         size >>= 2;
@@ -7185,9 +7185,9 @@ void fn_801231B8(s32 n, void *data, s32 index, void *table) {
             fftSplitCore(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
         }
         for (i = di - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di * 2, p = (f32 *)((u8 *)p + step * 16)) {
-            fn_801237C4(size, p, (f32 *)((u8 *)table + (index - size) * 4));
+            fftApplyConjTwiddles(size, p, (f32 *)((u8 *)table + (index - size) * 4));
             fftSplitCoreMirror(size, p, index, table);
-            fn_801237C4(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - size) * 4));
+            fftApplyConjTwiddles(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - size) * 4));
             fftSplitCoreMirror(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
         }
     }
@@ -7513,7 +7513,7 @@ void fftApplyTwiddles(s32 arg0, volatile f32 *input, f32 *arg2)
 }
 
 #pragma scheduling reset
-void fn_801237C4(s32 n, void *arg1, void *arg2) {
+void fftApplyConjTwiddles(s32 n, void *arg1, void *arg2) {
     u8 *a = (u8 *)arg1;
     u8 *w = (u8 *)arg2;
     s32 l, m, m2, m3;
