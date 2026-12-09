@@ -58,7 +58,7 @@ extern s32 lbl_8055F2E8;
 #define sMenuRecordRefs  lbl_8055F2E8
 extern unsigned int gMenuScreen;
 extern void *fn_80018A8C(void *, void *);
-extern s32 fn_80019258(void *, s32 *, s32 *);
+extern s32 getUnlockableLimits(void *, s32 *, s32 *);
 extern void *fn_8001EFC0(s32, void *);
 extern void writeTextNumber(void *, s32, void *);
 extern void boundedSprintf(void *, s32, void *, ...);
@@ -767,7 +767,7 @@ copy_loop_c_end: ;
     M2C_FIELD(M2C_FIELD(base, void *, 0x4C), s8, 0xDD) = (s8) ((*(EntryList **)(base + 0xD0))->getUnknown(index) == 0);
     record0 = -1;
     record1 = -1;
-    if (fn_80019258(origName, &record0, &record1) == 0) {
+    if (getUnlockableLimits(origName, &record0, &record1) == 0) {
         record1 = -1;
         record0 = -1;
     }
@@ -829,7 +829,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern unsigned char lbl_8055C114;
     extern void *fn_80016544(void *);
     extern void *fn_80018A8C(void *, void *);
-    extern s32 fn_80019258(void *, s32 *, s32 *);
+    extern s32 getUnlockableLimits(void *, s32 *, s32 *);
     extern void *fn_8001EFC0(s32, void *);
     extern void *operatorNew(unsigned int, void *);
     extern void *operatorNewArray(s32, void *);
@@ -1076,7 +1076,7 @@ loop_76:
     temp_r3_23 = M2C_FIELD(this_obj, void **, 0xD0);
     *(s8 *)((u8 *)v_arg5 + 0xDD) = (s8)(((s32 (*)(void *, s32))temp_r3_23[7])(temp_r3_23, var_r23_2) == 0);
     sp8 = -1; spC = -1;
-    if (fn_80019258(temp_r14, &sp8, &spC) == 0) { spC = -1; sp8 = -1; }
+    if (getUnlockableLimits(temp_r14, &sp8, &spC) == 0) { spC = -1; sp8 = -1; }
     temp_r3_24 = M2C_FIELD(this_obj, void **, 0xD0);
     if ((((s32 (*)(void *, s32))temp_r3_24[9])(temp_r3_24, var_r23_2) == 0) && (sp8 >= 0) && (spC >= 0)) {
         boundedSprintf((u8 *)this_obj + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, (u8 *)this_obj + 0x60), sp8);
@@ -1653,7 +1653,7 @@ copy_c125_continue: ;
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s8, 0xDD) = (s8) (((Selector*)temp_r3_11)->get1(temp_r27) == 0);
             sp18 = -1;
             sp1C = -1;
-            if (fn_80019258(temp_r30, &sp18, &sp1C) == 0) {
+            if (getUnlockableLimits(temp_r30, &sp18, &sp1C) == 0) {
                 sp1C = -1;
                 sp18 = -1;
             }
@@ -1818,7 +1818,7 @@ copy_c127_continue: ;
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s8, 0xDD) = (s8) (((Selector*)temp_r3_23)->get1(temp_r27_2) == 0);
             sp10 = -1;
             sp14 = -1;
-            if (fn_80019258(temp_r30_2, &sp10, &sp14) == 0) {
+            if (getUnlockableLimits(temp_r30_2, &sp10, &sp14) == 0) {
                 sp14 = -1;
                 sp10 = -1;
             }
@@ -1990,7 +1990,7 @@ copy_c128_continue: ;
                 M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s8, 0xDD) = (s8) (((Selector*)temp_r3_36)->get1(temp_r27_3) == 0);
                 sp8 = -1;
                 spC = -1;
-                if (fn_80019258(temp_r30_3, &sp8, &spC) == 0) {
+                if (getUnlockableLimits(temp_r30_3, &sp8, &spC) == 0) {
                     spC = -1;
                     sp8 = -1;
                 }

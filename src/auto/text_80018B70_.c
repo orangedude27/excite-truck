@@ -442,7 +442,7 @@ static inline s32 fn_80019258_find_inl(const char *name) {
 #pragma use_lmw_stmw off
 #pragma small_data off
 #pragma scheduling invalid_target
-int fn_80019258(const char *name, int *outValue0, int *outValue1, int unused) {
+int getUnlockableLimits(const char *name, int *outValue0, int *outValue1, int unused) {
     /* Find the named record in the global registry and return its two int
      * payload fields; return 0 if no record matches. */
     s32 row;
