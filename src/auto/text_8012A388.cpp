@@ -3429,36 +3429,38 @@ extern "C" s32 fn_8012EFB0(void *stream, void *dst, s32 length) {
 
 extern "C" s32 getLoadState(s32);
 #pragma scheduling invalid_target
-/* Pumps queued resource requests on this loader: starts idle requests, attaches completed resources into the global list, and pops them, guarded by the busy flag at +0xA20. */
+/* Pumps queued resource requests on this manager: starts idle requests, attaches
+ * completed resource sets into the global list with the uses the queue collected,
+ * and pops the finished mounts, guarded by the pumping byte at +0xA20. */
 extern "C" void pumpResLoadQueue(void *arg0) {
-    u8 *loader = (u8 *)arg0;
-    if (loader[0xA20] == 0) {
+    ResTocManager *manager = (ResTocManager *)arg0;
+    if (manager->pumping == 0) {
         s32 one = 1;
         s32 done;
-        loader[0xA20] = (u8)one;
+        manager->pumping = (u8)one;
         do {
             done = 0;
-            void *entry = (void *)readListSlot((s32 *)(loader + 0xA18));
-            if (entry != 0) {
-                s32 state = getLoadState(*(s32 *)((u8 *)entry + 0x4C));
+            ResTocMount *mount = (ResTocMount *)readListSlot((s32 *)&manager->mounts);
+            if (mount != 0) {
+                s32 state = getLoadState((s32)mount->request);
                 switch (state) {
-                case 0:
-                    restartQueuedResourceLoad((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
+                case 0:  // idle: have the request read on with this set's path list
+                    restartQueuedResourceLoad(mount->request, (s32)mount->name);
                     break;
-                case 2: {
-                    void *resource = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
-                    *(s32 *)((u8 *)resource + 0x9C) = *(s32 *)((u8 *)entry + 8);
-                    *(u8 *)((u8 *)resource + 0xAD) = (u8)one;
-                    popQueueFront(loader + 0xA18);
+                case 2: {  // the set is in memory: hand it the queue's use count
+                    void *resourceSet = findResourceSetByName(gResourceSetList, mount->name);
+                    *(s32 *)((u8 *)resourceSet + 0x9C) = mount->uses;
+                    *(u8 *)((u8 *)resourceSet + 0xAD) = (u8)one;
+                    popQueueFront(&manager->mounts);
                     done = 1;
                     break;
                 }
-                default:
+                default:  // a read is still in flight: nothing more to do for now
                     break;
                 }
             }
         } while (done != 0);
-        loader[0xA20] = 0;
+        manager->pumping = 0;
     }
 }
 #pragma scheduling on
