@@ -361,22 +361,22 @@ void fn_802C57B0(void) { }
 }
 #pragma push
 #pragma use_lmw_stmw off
-/* Resolve a resource name through the model name-override table gModelNameOverrideTable, bounded-copying the matching replacement (or the original lookupName) into outName. */ void resolveModelResourceName(char *outName, int maxLen, const char *lookupName, int id) {
+/* Resolve a resource name through gModelNameOverrideTable: bounded-copy the matching (name, id) entry's replacement into outName, or the original lookupName when there is no match. */ /* Resolve a resource name through the model name-override table gModelNameOverrideTable, bounded-copying the matching replacement (or the original lookupName) into outName. */ void resolveModelResourceName(char *outName, int maxLen, const char *lookupName, int id) {
     /* Resolve a resource name through the (name,id) override table, bounded-copying
        the replacement into outName, or the original name when there is no override. */
-    int entryOffset;
+    int entryByteOffset;
     int entryIndex;
-    char *overrideEntry;
-    register const unsigned char *copySrc;
+    char *overrideRecord;
+    register const unsigned char *copySource;
     unsigned char ch;
     entryIndex = 0;
-    entryOffset = 0;
+    entryByteOffset = 0;
     goto table_check;
 table_loop:
-    overrideEntry = (char *)(unsigned long)gModelNameOverrideTable[2] + entryOffset;
-    if (stricmp(lookupName, overrideEntry) == 0) {
-        if (id == *(int *)(overrideEntry + 0x10)) {
-            copySrc = (const unsigned char *)(overrideEntry + 0x14);
+    overrideRecord = (char *)(unsigned long)gModelNameOverrideTable[2] + entryByteOffset;
+    if (stricmp(lookupName, overrideRecord) == 0) {
+        if (id == *(int *)(overrideRecord + 0x10)) {
+            copySource = (const unsigned char *)(overrideRecord + 0x14);
             goto copy_body;
 copy_check:
             if (--maxLen <= 0) {
@@ -384,14 +384,14 @@ copy_check:
                 goto done;
             }
 copy_body:
-            ch = *copySrc++;
+            ch = *copySource++;
             *outName++ = ch;
             if ((signed char)ch == 0) goto done;
             goto copy_check;
         }
     }
 table_next:
-    entryOffset += 0x2C;
+    entryByteOffset += 0x2C;
     entryIndex++;
 table_check:
     if (entryIndex < gModelNameOverrideTable[0]) goto table_loop;
