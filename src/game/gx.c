@@ -3325,7 +3325,7 @@ void fn_802D3420(void) {
     gGxParams[0] = 1;
     gXformDirty = 1;
 }
-void fn_802D362C(s32 arg0) {
+void gxCompositeAlphaOverlay(s32 arg0) {
     typedef struct { unsigned char r, g, b, a; } Color4;
 
     GXSetTexCopySrc((u16)*(int *)(gGxParams + 0x1C), (u16)*(int *)(gGxParams + 0x20), (u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28));

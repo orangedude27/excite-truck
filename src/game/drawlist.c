@@ -14,7 +14,7 @@ extern int fn_8013365C(int, int);
 extern int fn_802C9C58(int);
 extern void setCameraProjection(float, float, float);
 extern float lbl_8055FC6C;
-extern void fn_802D362C(int);
+extern void gxCompositeAlphaOverlay(int);
 extern void gxResetDefaultState(void);
 extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern void DrawList_setViewport(int, int, int, int);
@@ -1354,7 +1354,7 @@ void* fn_802C9C50(void) {
 /* Finish an alpha-only overlay pass: blend the saved-tint alpha mask back over
    the screen, reset GX to its default state and resume normal rendering. */
 void fn_802C9CE0(void) {
-    fn_802D362C(sOverlayTint);
+    gxCompositeAlphaOverlay(sOverlayTint);
     gxResetDefaultState();
     sRenderMode = RENDER_MODE_NORMAL;
 }
