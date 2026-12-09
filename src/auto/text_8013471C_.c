@@ -304,7 +304,7 @@ void updateAIProximity(void) {
       extern void fn_80136D20(void *, s32);
     extern s32 fn_80134A44(s32);
     extern void fn_801371E0(void *);
-    extern void fn_8013A204(s32);
+    extern void proxEntryNotifyHook(s32);
     extern void fn_8013BC54(void);
     extern void fn_80166A24(void);
     struct Entry { s32 value; u8 flag; };
@@ -319,7 +319,7 @@ void updateAIProximity(void) {
             else
                 fn_80136D20(currentProxer, entry->value);
             entry->flag = 0;
-            fn_8013A204(entry->value);
+            proxEntryNotifyHook(entry->value);
         }
     }
     if (fn_80134A44(-1) != 0)

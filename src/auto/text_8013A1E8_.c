@@ -32,7 +32,7 @@ void fn_8013A200(s32 carIndex) {
 
 /* No-op hook notified with a proximity entry's value after its enabled/disabled
  * transition is applied (updateAIProximity); the shipped game leaves it empty. */
-void fn_8013A204(s32 value) {
+void proxEntryNotifyHook(s32 value) {
 
 }
 
