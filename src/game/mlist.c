@@ -282,7 +282,7 @@ loop_41_test:
 extern void releaseTextureRef(int);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_802CD254(void *list) {
+extern "C" void MlistClear(void *list) {
     int index;
     int byteOffset;
     int reset;
