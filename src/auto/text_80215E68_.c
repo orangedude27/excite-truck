@@ -443,16 +443,16 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 #pragma use_lmw_stmw off
 /* Allocate and initialize a 0xDE8-byte widget/window object, register it in
  * the 16-entry window table (sWindowGroupTable), or report if the table is full. */
-void *createWidgetWindow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    const char *name = (const char *)sWidgetWindowAllocName;
-    void *result = operatorNew(0xDE8, name);
-    s32 i;
-    if (result != 0)
-        result = UiGroup_Init(result, arg0, arg1, arg2, arg3, arg4, arg5);
-    for (i = 0; i < 16; i++) {
-        if (sWindowGroupTable[i] == 0) {
-            sWindowGroupTable[i] = (u32)result;
-            return result;
+/* Allocate a 0xDE8-byte "WidgetWindow" object, initialize it via UiGroup_Init, and register it in the 16-entry sWindowGroupTable; panic if the table is full. */ void *createWidgetWindow(s32 backgroundPath, s32 originX, s32 originY, s32 width, s32 height, s32 extra) {
+    const char *allocName = (const char *)sWidgetWindowAllocName;
+    void *group = operatorNew(0xDE8, allocName);
+    s32 slot;
+    if (group != 0)
+        group = UiGroup_Init(group, backgroundPath, originX, originY, width, height, extra);
+    for (slot = 0; slot < 16; slot++) {
+        if (sWindowGroupTable[slot] == 0) {
+            sWindowGroupTable[slot] = (u32)group;
+            return group;
         }
     }
     Abend_Panic((const char *)&sWindowTableFullMsg);
