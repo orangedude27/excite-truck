@@ -1550,7 +1550,7 @@ float getPictureHeight(s32, s32);
 void drawPicture(s32, s32, float, float, float);
 #pragma push
 #pragma processor 750
-void drawScrolledPicture(void *element) {
+/* Draw a scrolling element's picture: wrap its +0x1C scroll offset into one element width, pick picture 0 or 1 once the offset passes 370 (lbl_805638C8), and draw it at the screen-centered layout position, bottom-aligned via getPictureHeight. */ void drawScrolledPicture(void *element) {
     /* Position a UI element relative to layout coords, wrapping its local X
      * offset within the element width and placing it with computed Y. */
     float layoutX, layoutY;
