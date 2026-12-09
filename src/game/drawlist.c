@@ -150,7 +150,7 @@ void fn_802C82C0(void) {
 
 #pragma cplusplus on
 extern "C" int fn_80133010(void);
-extern "C" void setDisplayMode(int requestedMode) {
+/* Set the mr renderer display mode (normal/widescreen/letterbox), forcing widescreen when the locale or console aspect ratio requires it; update mode flags, screen scale and log. */ extern "C" void setDisplayMode(int requestedMode) {
 #define DISPLAY_TYPE_KEY lbl_8034B498
 #define LOG_NORMAL_MODE  lbl_8034B4A8
 #define LOG_WIDESCREEN_MODE lbl_8034B4B8
