@@ -147,7 +147,7 @@ extern int fn_80278924(float *, float *);
 extern float getGameTimeSeconds(void);
 extern void fn_801E85BC(int);
 extern void fn_801E85CC(int);
-extern void fn_80010188(int, int, const char *, ...);
+extern void drawUITextf(int, int, const char *, ...);
 extern int sprintf(char *, const char *, ...);
 #define ID_LIST (&lbl_8034F3D0)
 static inline void IdList_Add(s32 *src) {
@@ -610,21 +610,21 @@ void fn_80008F98(void)
     {
       var_f25 = (var_f29 * ((float) sScreenWidth)) - var_f30;
       var_f24 = (var_f29 * ((float) sScreenHeight)) - var_f30;
-      fn_80010188(-1, 10, lbl_805589F0, lbl_805601B8, var_f25, var_f24, var_f1);
+      drawUITextf(-1, 10, lbl_805589F0, lbl_805601B8, var_f25, var_f24, var_f1);
       var_f24 += var_f31;
       if (fn_80278358() != 0)
       {
-        fn_80010188((int) 0xFFFF0000, 10, lbl_805589F8, lbl_805601B8, var_f25, var_f24);
+        drawUITextf((int) 0xFFFF0000, 10, lbl_805589F8, lbl_805601B8, var_f25, var_f24);
       }
       var_f24 += var_f31;
       if (fn_80278358() == 0)
       {
-        fn_80010188((int) 0xFF8040FF, 10, p27 + 0x1C0, lbl_805601B8, var_f25, var_f24, spC);
+        drawUITextf((int) 0xFF8040FF, 10, p27 + 0x1C0, lbl_805601B8, var_f25, var_f24, spC);
       }
       var_f24 += var_f31;
       if (fn_80278358() == 0)
       {
-        fn_80010188((int) 0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
+        drawUITextf((int) 0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
       }
     }
     fn_802C855C();

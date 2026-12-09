@@ -825,7 +825,7 @@ extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
+void drawUITextf(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
     char textBuffer[0x200];
     va_list args;
 
@@ -889,7 +889,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
 /* printf-style draw with the large font: formats the message into a scratch buffer
    and queues a draw of it (drawTextLine) with the "bigtext.gtx" font context
    (lbl_8055D498) in the given colour and line height, at (x, y) and at the given
-   text scale -- unlike fn_80010188, which draws the same way with the normal UI
+   text scale -- unlike drawUITextf, which draws the same way with the normal UI
    font, the scale is used as-is and not multiplied by the UI scale gUITextScale.
    The two trailing floats are the default 0.0f and 1.0f pen values. */
 void fn_800104B0(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
