@@ -1,9 +1,9 @@
 extern void *memset(void *, int, unsigned int);
-extern void *lbl_8055F28C;
+extern void *soundEntryTable;
 extern int MRollBothControllersReady(void);
 extern unsigned char lbl_8055F290;
 static inline int find_sound_entry_inline(int *key) {
-    void *table = lbl_8055F28C;
+    void *table = soundEntryTable;
     int i;
     int count = *(int *)((char *)table + 4);
     for (i = 0; i < count; i++) {
@@ -23,7 +23,7 @@ static inline int find_sound_entry_first(int *key) {
     register int i;
     register int table;
     int count;
-    table = (int)lbl_8055F28C;
+    table = (int)soundEntryTable;
     i = 0;
     byteOffset = 0;
     count = *(int *)((char *)table + 4);
@@ -91,7 +91,7 @@ int filterExciteContestSoundEntry(int *key) {
     #pragma scheduling invalid_target
     int result = key[2] == EXCITE_EVENT_ID;
     if (result) result = find_sound_entry_first(key) != -1;
-    if (result) result = *(unsigned char *)(*(char **)lbl_8055F28C + find_sound_entry_inline(key) * 0x18 + 0x14);
+    if (result) result = *(unsigned char *)(*(char **)soundEntryTable + find_sound_entry_inline(key) * 0x18 + 0x14);
     #undef EXCITE_EVENT_ID
     return result;
 }
@@ -292,7 +292,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         *(s32 *)((char *)block + 8) = 0x80;
         *(s32 *)((char *)block + 4) = 0;
     }
-    lbl_8055F28C = block;
+    soundEntryTable = block;
     fn_8027BCD0(block);
     lbl_8055F291 = 0;
     *arg0 = -1;
@@ -391,7 +391,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         &contestSel, initialArg0, initialArg1);
     boundedSprintf(movieSel.path, 0x20, lbl_80343E70, movieSel.items[movieSel.index * 2 + 1], &lbl_8055BFF8);
 
-    p = lbl_8055F28C;
+    p = soundEntryTable;
     {
         u8 *arch = archiveBuf;
         fn_80236008(arch, *(s32 *)((char *)p + 4), 0);
@@ -481,7 +481,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     setIntOption(0, lbl_8055BF18, *arg2);
     lbl_8055F294 = 0;
     {
-        void *tmp = lbl_8055F28C;
+        void *tmp = soundEntryTable;
         if (tmp != 0) {
             *(s32 *)((char *)tmp + 0) = 0;
             *(s32 *)((char *)tmp + 4) = 0;
@@ -489,7 +489,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
             fn_80128668(tmp);
         }
     }
-    lbl_8055F28C = 0;
+    soundEntryTable = 0;
     if (res == -1) {
         fn_8022D7C4(sp58, 0);
         fn_80236074(archiveBuf, 0);
@@ -689,7 +689,7 @@ outer_body:
             {
                 int tableOffset = 0;
                 int tableIndex = 0;
-                void *table = lbl_8055F28C;
+                void *table = soundEntryTable;
                 int tableCount = *(int *)((char *)table + 4);
                 while (tableIndex < tableCount) {
                     int temp;
@@ -1905,12 +1905,12 @@ extern "C" void fn_8024BCC0(void *self) {
 }
 #pragma scheduling on
 #pragma cplusplus off
-extern void *lbl_8055F28C;
+extern void *soundEntryTable;
 static inline int find_sound_entry(int id) {
     int i;
-    int count = *(int *)((char *)lbl_8055F28C + 4);
+    int count = *(int *)((char *)soundEntryTable + 4);
     for (i = 0; i < count; i++) {
-        if (*(int *)(*(char **)lbl_8055F28C + i * 0x18) == id) return i;
+        if (*(int *)(*(char **)soundEntryTable + i * 0x18) == id) return i;
     }
     return -1;
 }
