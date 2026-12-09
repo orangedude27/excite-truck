@@ -375,7 +375,7 @@ void fn_80005B68(void) {
 #pragma dont_inline on
 void fn_80005B6C(void) {
     /* Empty no-op hook run near the end of the frame update dispatch
-     * (fn_80007238); one of a run of default callback slots that do nothing. */
+     * (runSceneUpdate); one of a run of default callback slots that do nothing. */
     return;
 }
 #pragma pop
@@ -1558,7 +1558,7 @@ extern s32 fn_800053CC(void);
 extern s32 updateTipsOverlayFade(void);
 #pragma dont_inline fn_800057BC
 /* Updates per-frame game state values and runs the main scene update/dispatch sequence. */
-void fn_80007238(void) {
+void runSceneUpdate(void) {
     char stack[0x28];
     f32 f3;
     f32 f0;

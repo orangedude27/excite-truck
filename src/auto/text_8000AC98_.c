@@ -56,7 +56,7 @@ void fn_8000ACAC(void) {
 /* Run the normal per-frame scene update only when no blocking UI screen is active (fn_802044E8 returns 0). */
 void fn_8000ACB0(void) {
 #define UiHasActiveScreen fn_802044E8
-#define RunSceneUpdate    fn_80007238
+#define RunSceneUpdate    runSceneUpdate
     if (UiHasActiveScreen() == 0) {
         RunSceneUpdate();
     }
@@ -65,7 +65,7 @@ void fn_8000ACB0(void) {
 }
 
 int fn_802044E8(void);
-int fn_80007238();
+int runSceneUpdate();
 int handleTuneDashKey(void);
 int fn_800074EC(int);
 /* RealName: unknown (rename_symbol unavailable). Returns 1 if handleTuneDashKey reports
