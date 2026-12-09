@@ -499,7 +499,7 @@ int fn_801781C0(int modeId) {
     }
 }
 #pragma scheduling on
-unsigned char *fn_801781F4(long code) {
+unsigned char *fourCCToString(long code) {
     /* Store a 32-bit four-character code in the static scratch buffer and
      * reverse its four bytes in place so it reads in order as a string. */
     volatile unsigned char *buf = &lbl_8055E46C;
@@ -631,13 +631,13 @@ extern "C" long Abend_Panic(const char *, long, ...);
                 fn_80179D8C(object, blockSize);
                 ((struct Handler *)object)->run(dataBlock);
             } else {
-                Abend_Panic(errorMessages + 0xF4, (long)fn_801781F4(*dataBlock));
+                Abend_Panic(errorMessages + 0xF4, (long)fourCCToString(*dataBlock));
             }
         } else {
-            Abend_Panic(errorMessages + 0x110, (long)fn_801781F4(*dataBlock));
+            Abend_Panic(errorMessages + 0x110, (long)fourCCToString(*dataBlock));
         }
     } else {
-        Abend_Panic(errorMessages + 0x134, (long)fn_801781F4(*dataBlock));
+        Abend_Panic(errorMessages + 0x134, (long)fourCCToString(*dataBlock));
     }
     lbl_8055E454 = 0;
     return object;
@@ -1590,7 +1590,7 @@ extern void *lbl_8055E430;
 extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
 extern const char lbl_80331B40[];
-extern unsigned char *fn_801781F4(long);
+extern unsigned char *fourCCToString(long);
 /* Return the cached snapshot of the registered-record count (captured from fn_80137C74 at init), used as the race's record/player count. */
 void* fn_80179650(void) {
     return lbl_8055E430;
@@ -1604,7 +1604,7 @@ s32 fn_80179658(long arg0) {
     if (entry != 0) {
         return *(s32 *)(entry + 4);
     }
-    Abend_Panic(lbl_80331B40, (long)fn_801781F4(arg0));
+    Abend_Panic(lbl_80331B40, (long)fourCCToString(arg0));
     return -1;
 }
 
