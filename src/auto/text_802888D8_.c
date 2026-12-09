@@ -160,7 +160,7 @@ extern int sEngineSmokeMgr, sExhaustSmokeMgr, sRadiatorSmokeMgr;
 extern float s_floatEpsilon, f_10000_0;
 extern int fn_80288BF0(int, int, int);
 extern int fn_80289558(int, int);
-extern void fn_80289FC4(int **, int, int);
+extern void updateRadiatorSmokeTrack(int **, int, int);
 __declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
 #pragma processor 750
@@ -186,7 +186,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
                 carState = carObject[23];
                 fn_80288BF0(sEngineSmokeMgr, *(int *)((char *)carBase + 4), carState);
                 fn_80289558(sExhaustSmokeMgr, *(int *)((char *)carBase + 4));
-                fn_80289FC4((int **)sRadiatorSmokeMgr, *(int *)((char *)carBase + 4), carState);
+                updateRadiatorSmokeTrack((int **)sRadiatorSmokeMgr, *(int *)((char *)carBase + 4), carState);
             }
             carBase = (void **)((char *)carBase + 0x10);
             car = (void **)((char *)car + 0x10);
@@ -1220,7 +1220,7 @@ int fn_80289F54(int arg0) {
     }
 }
 #pragma scheduling invalid_target
-void fn_80289FC4(int **smokeMan, int trackIndex, int state) {
+void updateRadiatorSmokeTrack(int **smokeMan, int trackIndex, int state) {
     /* For one radiator-smoke track: state 3 picks/reuses a 0x18-byte work slot and transforms it to emit smoke; other states release the slot. */
     char *track = (char *)*smokeMan + trackIndex * 0x68;
     int slotCount;
@@ -1380,7 +1380,7 @@ typedef struct RadiatorArm {
 
 /* One row of the "smoke car tab" table, per car-effect slot: the truck's
  * radiator nozzles, how many there are, and the nozzle currently emitting
- * (fn_80289F54 clears that field, fn_80289FC4 hands out one of the arms). */
+ * (fn_80289F54 clears that field, updateRadiatorSmokeTrack hands out one of the arms). */
 typedef struct RadiatorSmokeTrack {
     RadiatorArm arms[4];    /* +0x00 */
     int armCount;           /* +0x60 */
