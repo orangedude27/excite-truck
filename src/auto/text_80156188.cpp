@@ -172,7 +172,7 @@ s32 fn_80156248(void *outBuffer, s32 bufferSize) {
 #pragma dont_inline off
 #pragma pop
 
-extern "C" u8 *fn_801E879C(void);
+extern "C" u8 *getGhostState(void);
 extern "C" void stripFileExtension(u8 *);
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" char sGhostcarResPathFmt[];
@@ -187,7 +187,7 @@ extern "C" char sIliPathFmt;
  * optional '_' infix when a name is provided) or .ili depending on the flag. */
 s32 formatGhostcarResPath(void *out, s32 arg1, s32 nameArg, s32 useIl0Path) {
     u8 buffer[0x20];
-    u8 *src = fn_801E879C();
+    u8 *src = getGhostState();
     s32 count = 0x20;
     u8 *dst = buffer;
     u8 *name = (u8 *)nameArg;

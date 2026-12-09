@@ -33,7 +33,7 @@ extern void Abend_Log(char *, ...);
 extern float getStageElementDelta(void *, void *, void *, void *);
 extern int *getSceneState(void);
 extern int fn_80135108(void);
-extern void fn_801E879C(void);
+extern void getGhostState(void);
 extern void *fn_80016464(int);
 extern int fn_80016508(void *);
 extern int fn_80129D90(int, int, int);
@@ -278,7 +278,7 @@ extern "C" void fn_8013AC2C(int *__restrict arg0) {
 }
 extern int *getSceneState(void);
 extern int fn_80135108(void);
-extern void fn_801E879C(void);
+extern void getGhostState(void);
 extern void *fn_80016464(int);
 extern int fn_80016508(void *);
 extern int fn_80129D90(int, int, int);
@@ -286,7 +286,7 @@ extern void qsort(void *, int, int, int (*)(void *, void *));
 extern int fn_8013A6C4(void *, void *);
 extern "C" int *getSceneState(void);
 extern "C" int fn_80135108(void);
-extern "C" void fn_801E879C(void);
+extern "C" void getGhostState(void);
 extern "C" void *fn_80016464(int);
 extern "C" int fn_80016508(void *);
 extern "C" int fn_80129D90(int, int, int);
@@ -316,7 +316,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     int *pp;
     a = getSceneState();
     count = fn_80135108();
-    fn_801E879C();
+    getGhostState();
     if (arg0 == 0) {
         getContestSkillSpeed(sp8, a);
     } else {
