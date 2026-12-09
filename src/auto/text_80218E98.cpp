@@ -1183,7 +1183,7 @@ struct LayoutEntry {
 };
 
 /* The dynamic text-label widget's vtable (0x284-byte object; built by
-   fn_80219A28, drawn by fn_80219FE0, destroyed by fn_80219E44). */
+   fn_80219A28, drawn by fn_80219FE0, destroyed by destroyArtWidget). */
 #define TextLabelVTable lbl_8033F434
 
 #pragma push
@@ -1209,7 +1209,7 @@ extern "C" void releaseArtSet(void *);
 extern char lbl_8033D8B8[];
 
 /* The fields initArtWidget sets up below the 0x244-byte base widget, which the
- * drawer fn_80219FE0 and the destructor fn_80219E44 read back:
+ * drawer fn_80219FE0 and the destructor destroyArtWidget read back:
  *   0x244 kind: what the label draws (2,4,5 text; 3,6,8,9 a picture)
  *   0x248 the loaded resource: a gText font (text) or an ArtSet (picture)
  *   0x24C the font file name, or the value the label follows (3,6)
@@ -1313,7 +1313,7 @@ extern char lbl_8033D8B8[];
     #undef UNKNOWN_KIND
 }
 
-extern "C" void *fn_80219E44(void *obj, s32 shouldDelete) {
+extern "C" void *destroyArtWidget(void *obj, s32 shouldDelete) {
     if (obj != 0) {
         /* Destroys a text/UI object: restore base vtable, release owned resource by kind, run base destructor, optionally delete storage. */
         *(void **)obj = lbl_8033F434;
