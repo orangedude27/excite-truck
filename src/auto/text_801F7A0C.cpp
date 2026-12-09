@@ -2754,7 +2754,7 @@ extern "C" s32 fn_801FB244(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" f32 fn_801EA0E8(f32, f32, f32, f32, f32, f32);
+extern "C" f32 fn_801EA0E8(f32 x, f32 z);
 extern "C" void buildFloatFrame(void *, void *, void *);
 extern "C" void reflectPlacementOnLoad(void *arg0, void *arg1) {
     ((void (*)(void))buildFloatFrame)();
