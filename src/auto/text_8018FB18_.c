@@ -286,11 +286,10 @@ extern int fn_80128668();
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void *destroyHybrid(void *self, s32 deleteFlag) {
-    /* RealName: Hybrid_scalarDeletingDestructor. Tears down a Hybrid (the 0x3C-byte
-       object built by createHybrid): reset its vtable, ping the optional stub hook,
-       destroy the three owned subobjects and clear their slots, then decrement the
-       live-object count (releasing all replay buffers when it reaches zero), freeing
-       this object now when deleteFlag > 0. */
+    /* Hybrid scalar deleting destructor: reset the vtable, run the optional
+       notification hook, destroy the three owned subobjects and clear their
+       slots, then drop the live-object count (releasing all replay buffers
+       when it reaches zero) and free this object when deleteFlag > 0. */
     struct V {
         virtual void v0(int); virtual void v1(int); virtual void v2(int); virtual void v3(int);
         virtual void v4(int); virtual void v5(int); virtual void v6(int); virtual void v7(int);
@@ -301,23 +300,23 @@ extern "C" void *destroyHybrid(void *self, s32 deleteFlag) {
         virtual void v24(int); virtual void v25(int); virtual void v26(int); virtual void v27(int);
         virtual void v28(int); virtual void v29(int); virtual void v30(int);
     };
-    s32 remaining;
-    V *child;
+    s32 liveCount;
+    V *subobject;
     if (self != 0) {
         *(void **)self = hybridVtable;
         if (fn_801B6668() != 0) fn_801B6654();
-        child = *(V **)((char *)self + 4);
-        if (child != 0) child->v30(1);
-        child = *(V **)((char *)self + 8);
+        subobject = *(V **)((char *)self + 4);
+        if (subobject != 0) subobject->v30(1);
+        subobject = *(V **)((char *)self + 8);
         *(void **)((char *)self + 4) = 0;
-        if (child != 0) child->v0(1);
-        child = *(V **)((char *)self + 0xC);
+        if (subobject != 0) subobject->v0(1);
+        subobject = *(V **)((char *)self + 0xC);
         *(void **)((char *)self + 8) = 0;
-        if (child != 0) child->v0(1);
+        if (subobject != 0) subobject->v0(1);
         *(void **)((char *)self + 0xC) = 0;
-        remaining = hybridCount - 1;
-        hybridCount = remaining;
-        if (remaining == 0) releaseHybridResources();
+        liveCount = hybridCount - 1;
+        hybridCount = liveCount;
+        if (liveCount == 0) releaseHybridResources();
         if (deleteFlag > 0) fn_80128668(self);
     }
     return self;
