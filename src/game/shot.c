@@ -15,7 +15,7 @@
 
 extern void *lbl_8055D1C0;
 extern u16 gKeyHistory;
-void fn_802E4A2C(void);
+void pollInput(void);
 extern s32 lbl_8055FF5C;
 extern u16 lbl_8055FF5A;
 extern u16 lbl_804FC418[];
@@ -69,7 +69,7 @@ s32 readLatestKey(void) {
     char fileName[0x20];
     volatile u16 *history;
     u16 next1, next2, next3;
-    fn_802E4A2C();
+    pollInput();
     input = s_keyHistory;
     code = (u32)input & 0xFFFF0FFF;
     lastInputWord = input;
@@ -106,7 +106,7 @@ void* memset(void*, int, unsigned long);
    is nonzero. */
 s32 isInputPending(void) {
 #define recentKeys gKeyHistory
-    fn_802E4A2C();
+    pollInput();
     return recentKeys != 0;
 #undef recentKeys
 }
@@ -200,7 +200,7 @@ u8 isKeyPressed(s32 keyCode) {
     return gKeyboardStateTable[keyCode];
 }
 
-/* When a saved-state pointer is valid, zero a 64-word scratch snapshot on the stack; otherwise do nothing. */ void fn_802E4A2C(void) {
+/* When a saved-state pointer is valid, zero a 64-word scratch snapshot on the stack; otherwise do nothing. */ void pollInput(void) {
     /* When a saved state exists, zero a 64-word stack scratch area (the clearing
        itself is the only effect of this routine). */
 #define gSavedStatePtr lbl_8055D1C0
