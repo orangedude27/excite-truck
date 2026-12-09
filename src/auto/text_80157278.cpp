@@ -75,7 +75,7 @@ struct Fn80157CF0Obj {
 // Frame-driven player over a list of 0x38-byte records (mRecords / mCount).
 // BonusTracker_updateFromPlayer and BonusTracker_updateFromInput advance the progress counters by
 // (speed * lbl_8056177C) each frame, lbl_8056177C being one 60 Hz frame
-// (0.0166834 s); emitBonusTrackerValue, fn_80159AB4 and fn_8015B23C
+// (0.0166834 s); emitBonusTrackerValue, BonusTracker_updateStandalone and fn_8015B23C
 // emit the current record's value and reset the counters.
 class Fn8015889C {
 public:
@@ -2017,7 +2017,7 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
 // progress counter has passed the level, hand the current record's value to
 // v35 and let v33 emit it, notify v38 when that value is not zero, then clear
 // the progress counters and advance the elapsed time by one 60 Hz frame.
-extern "C" void fn_80159AB4(void* arg0) {
+extern "C" void BonusTracker_updateStandalone(void* arg0) {
     Fn8015889C* self = (Fn8015889C*)arg0;
     volatile f32 value = 0.0f;
     if (self->mProgress25C > self->mLevel24C) {
