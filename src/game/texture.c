@@ -1510,22 +1510,22 @@ void startTextureRequestRead(void *mgr, void *request) {
 extern char texMsgLoadFail[];
 extern char texMsgBadVersion[];
 int drAllocHandleTexSlot(void);
-void prepareTextureRequest(int **listHead, int *record, int texId) {
+/* Prepare a texture request for loading: build the ".tm0" archive name for texId, open its TEX resource stream, record the tex id and drgc handle-tex slot, panic on load/version errors, then move the request to the front of the manager's request list. */ void prepareTextureRequest(int **texMgr, int *request, int texId) {
     int entryOffset = texId * 0x4C;
-    char nameBuf[0x20];
+    char texName[0x20];
     int version;
 
     /* Set up a texture record for texId: build its ".tm0" name, load the TEX
        resource (version to version), store texId and drgc-tex context, report
        load/version errors, then link the record into the list. */
-    record[0] = openResourceStream((char *)buildTextureArchiveName(nameBuf, 0x20, (int)((char *)gTextureSlotTable + entryOffset + 4)), 0x54455820, &version);
-    record[1] = texId;
-    record[3] = drAllocHandleTexSlot();
-    if (record[0] == 0)
-        Abend_Panic(texMsgLoadFail, nameBuf);
+    request[0] = openResourceStream((char *)buildTextureArchiveName(texName, 0x20, (int)((char *)gTextureSlotTable + entryOffset + 4)), 0x54455820, &version);
+    request[1] = texId;
+    request[3] = drAllocHandleTexSlot();
+    if (request[0] == 0)
+        Abend_Panic(texMsgLoadFail, texName);
     if ((unsigned int)version != 0xF)
-        Abend_Panic(texMsgBadVersion, nameBuf, version, 0xF);
-    ((void (*)(int **, int, int *))TexRequestMoveToFront)(listHead, (int)listHead + 4, record);
+        Abend_Panic(texMsgBadVersion, texName, version, 0xF);
+    ((void (*)(int **, int, int *))TexRequestMoveToFront)(texMgr, (int)texMgr + 4, request);
 }
 
 #pragma optimization_level 2
