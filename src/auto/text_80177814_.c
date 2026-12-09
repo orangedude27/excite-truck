@@ -249,7 +249,7 @@ extern "C" void refreshNextObjectBasis(void) {
 }
 
 #pragma cplusplus on
-extern "C" int fn_801B526C(void);
+extern "C" int isReplayMode(void);
 extern "C" void fn_801AD5F0(void);
 extern "C" void fn_80186DE8(void);
 extern "C" void fn_801D0F38(void);
@@ -266,7 +266,7 @@ extern "C" void fn_80177E14(void) {
     };
     int elementIndex;
     SoundElement **element;
-    if (fn_801B526C() == 0) {
+    if (isReplayMode() == 0) {
         fn_801AD5F0();
         fn_80186DE8();
         fn_801D0F38();
@@ -316,7 +316,7 @@ void reportSoeventSpawns(void);
 void musicPreRaceUpdate(void);
 void fn_801DEFE0(void);
 void fn_801EA1F0(void);
-int fn_801B526C(void);
+int isReplayMode(void);
 void fn_801B8BF4(void);
 int fn_801C5B60(void);
 void fn_801B841C(void);
@@ -389,7 +389,7 @@ void fn_80177F40(void)
   {
     fn_801EA1F0();
   }
-  other = fn_801B526C();
+  other = isReplayMode();
   if ((other != 0) || (flag == 0))
   {
     int off;
@@ -875,7 +875,7 @@ int fn_801787B4(void *arg0)
             *(s64 *)(p + 2) = (t + 0x2000) & ~(s64)0x3FFF;
         } else {
             result = ((s32)fn_80178BBC(p) + 0x2095) / 16683;
-            if (fn_801B526C() != 0) {
+            if (isReplayMode() != 0) {
                 if ((result < 0 ? -result : result) > 10) {
                     *((u8 *)p + 0x14) = 1;
                 }
@@ -1714,7 +1714,7 @@ void *fn_80179824(void) {
     *(int *)(p + 0x384) = tbl[0];
     *(int *)(p + 0x38c) = tbl[2];
     *(int *)(p + 0x390) = tbl[3];
-    if (fn_801CF050(&lbl_80430590[0]) == 0 || (int)fn_801781C0(fn_8026A368(0)) != 0 || fn_801B526C() != 0) {
+    if (fn_801CF050(&lbl_80430590[0]) == 0 || (int)fn_801781C0(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
         *(int *)(p + 0x394) = 1;
     }
     lbl_8055E444 = *(void **)(p + 0x394);

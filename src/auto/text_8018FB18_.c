@@ -467,7 +467,7 @@ extern "C" void fn_80190184(void *target, void *source) {
     childB->v2(source);
 }
 
-extern "C" int fn_801B526C(void);
+extern "C" int isReplayMode(void);
 extern "C" int isPhysicsReady(void);
 extern "C" unsigned char lbl_8055E521;
 #pragma cplusplus on
@@ -516,7 +516,7 @@ extern "C" int fn_801901F0(void *self) {
         virtual int e5();
     };
     int result;
-    if (fn_801B526C() == 0) {
+    if (isReplayMode() == 0) {
         if (*(void **)((char *)self + 4) != 0 && isPhysicsReady() != 0) {
             VT1 *obj = *(VT1 **)((char *)self + 4);
             obj->d28(0);

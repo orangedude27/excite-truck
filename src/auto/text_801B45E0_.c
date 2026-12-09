@@ -570,7 +570,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
 #pragma cplusplus off
 #pragma pop
 
-char fn_801B526C(void) {
+char isReplayMode(void) {
     /* Returns the replay-state flag byte lbl_8055E6D0 (grouped with the replay
      * packet queue globals and cleared by the replay reset fn_801B5274).
      * Callers test it as a boolean mode flag to gate driving effects and to

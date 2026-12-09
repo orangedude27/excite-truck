@@ -110,7 +110,7 @@ extern const char lbl_8055C59C[4];
 extern const char lbl_80346D90[];
 extern const char lbl_80346DC8[];
 extern char cameraRegionDefs[];
-extern int fn_801B526C(void);
+extern int isReplayMode(void);
 extern void fn_80136414(void *, void *, int);
 extern int fn_801363A0(void *, void *);
 extern void Abend_Log(const char *, ...);
@@ -472,7 +472,7 @@ int fn_80270EC4(void *arg0, int arg1)
         float *dest;
         p = (*(Manager **)((char *)subject + 0x270))->getCamera();
         dest = &cameraPeriod;
-        if (fn_801B526C() != 0) {
+        if (isReplayMode() != 0) {
             fn_80136414(&alongRay, p, *(int *)((char *)subject + 0x2678));
             *dest = *(float *)((char *)alongRay.region + 0x1C) + *(float *)((char *)alongRay.region + 0x18) * alongRay.t;
         } else {
