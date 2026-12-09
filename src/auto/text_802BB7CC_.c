@@ -191,7 +191,7 @@ body2:
 void loadMatMapLayers(void) {
     #define sLayerPathFmt lbl_8034AAB8
     #define sNoTextureFmt lbl_8034AAC4
-    #define sMatMapPrefix lbl_80564CF8
+    #define sMatMapPrefix sMatMapNamePrefix
     #define sMatMap2Prefix lbl_80564CFC
     #define sLayerHandles lbl_804C0098
     #define sLayerTextures lbl_804C00B0
