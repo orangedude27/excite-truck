@@ -204,12 +204,12 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
         unsigned char *baseTexObj;
         texObj = *objIter;
         baseTexMap = nextTexMap;
-        baseTexObj = texObj + 0x24;
+        baseTexObj = texObj + CPULIGHT_TEX_PRIMARY_OFF;
         nextTexMap = baseTexMap + 1;
         GXLoadTexObj(baseTexObj, baseTexMap);
-        if (texObj[0xCC]) {
+        if (texObj[CPULIGHT_TEX_HAS_SECOND]) {
             int extraTexMap = nextTexMap++;
-            GXLoadTexObj(texObj + 0x78, extraTexMap);
+            GXLoadTexObj(texObj + CPULIGHT_TEX_SECONDARY_OFF, extraTexMap);
             GXSetTevOrder(tevStage++, texIndex, extraTexMap, GX_COLOR_NULL);
         }
         {
