@@ -95,7 +95,7 @@ extern "C" {
 void fn_8001880C(void);
 void loadCarClassObjects(void);
 void fn_802556BC(void *, s32);
-void *fn_802410F8(void *, s32, s32 *, s32);
+void *MRollCarIcon_init(void *, s32, s32 *, s32);
 void *MRollContainer_init(void *);
 void *MRollRecordOption_constructor(void *, s32, void *, void *, void *, void *);
 void *MRollMenuItem_constructor(void *, int *, void *);
@@ -192,7 +192,7 @@ struct MRollPlayerData {
     s32 value;
     MRollPlayerData() {}
     MRollPlayerData(char *slot, s32 arg0) {
-        fn_802410F8(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
+        MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
         MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
@@ -201,7 +201,7 @@ struct MRollPlayerData {
         fn_802409A4(&container, arg0);
     }
     void init(char *slot, s32 arg0) {
-        fn_802410F8(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
+        MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
         MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
@@ -211,7 +211,7 @@ struct MRollPlayerData {
     }
     inline void setup(char *slot, s32 arg0) {
         fn_802556BC(&base, 0);
-        fn_802410F8(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
+        MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
         MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
@@ -460,7 +460,7 @@ typedef struct MRollRecordOption {
     s32 result;          /* +0x6C: collection getResult(index) */
 } MRollRecordOption;
 
-/* One player's car icon on the roll (player-select) screen: built by fn_802410F8
+/* One player's car icon on the roll (player-select) screen: built by MRollCarIcon_init
    and destroyed by MRollCarIcon_deletingDestructor.  Like MRollRecordOption it sits behind the
    0xC-byte non-virtual base, so its own vtable is at +0xC and the secondary
    base subobject's at +0x10 (both inside the class's vtable lbl_803426B0;
@@ -475,7 +475,7 @@ typedef struct MRollCarIcon {
     s32 field20;           /* +0x20 */
     s32 field24;           /* +0x24 */
     s32 field28;           /* +0x28 */
-    s32 value;             /* +0x2C: copy of *valuePtr taken by fn_802410F8 */
+    s32 value;             /* +0x2C: copy of *valuePtr taken by MRollCarIcon_init */
     s32 *valuePtr;         /* +0x30: the value this icon follows */
     s32 id;                /* +0x34: id the icon was built with */
     s32 field38;           /* +0x38 */
@@ -517,7 +517,7 @@ extern s32 releaseArtSet(s32, s32);
    and, when deleteFlag > 0, frees the object itself through the game's free(). */
 /* Deleting destructor for a player's roll-screen car icon: restore vtables, recycle its id and release the art resource, freeing the object when deleteFlag > 0. */ void *MRollCarIcon_deletingDestructor(MRollCarIcon *self, s32 deleteFlag) {
 #define CarIcon_vtable lbl_803426B0 /* this class's vtable; the secondary base's is at +0x18 */
-#define sNextCarIconId lbl_8055F1F4 /* next id handed out by fn_802410F8 */
+#define sNextCarIconId lbl_8055F1F4 /* next id handed out by MRollCarIcon_init */
 #define Resource_release releaseArtSet /* drops one reference on a loaded resource */
     s32 lastId;
     if (self != 0) {
@@ -943,7 +943,7 @@ void *MRollStatLabel_init(void *statLabel) {
 
 /* Construct an object (vtable lbl_803426B0, secondary +0x18), copy *valuePtr, store id/arg3,
    assign next id from lbl_8055F1F4, load resource "caricona.art" via ArtSetGet, init floats to 0.0f. */
-/* Construct a roll/player-info object: set its two vtables and fields, copy the supplied value, assign and bump the global id counter, load the car-icon art set, and zero its float fields. */ void *fn_802410F8(void *self, s32 id, s32 *valuePtr, s32 arg3) {
+/* Construct a roll/player-info object: set its two vtables and fields, copy the supplied value, assign and bump the global id counter, load the car-icon art set, and zero its float fields. */ void *MRollCarIcon_init(void *self, s32 id, s32 *valuePtr, s32 arg3) {
     s32 nextId;
     s32 resource;
     float zero;
