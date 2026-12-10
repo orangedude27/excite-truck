@@ -1953,7 +1953,7 @@ extern "C" void fn_8029B1B8(void *);
 extern "C" void *getNoteTrack(int);
 extern "C" int fn_80287E20(void *, const char *);
 extern "C" void *fn_80287E80(void *, const char *);
-extern "C" char lbl_80349508[];
+extern "C" char attrExhaustTorchSize[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1986,7 +1986,7 @@ extern "C" int ExhaustTorchMan_init(void *arg0) {
         *(float *)((char *)cursor + 0x1C0) = defaultSize;
         if (fn_80287E20(obj, (const char *)&attrEngine) != 0) {
             obj = fn_80287E80(obj, (const char *)&attrEngine);
-            *(float *)((char *)cursor + 0x1C0) = ((Dummy *)obj)->apply(lbl_80349508, *(float *)((char *)cursor + 0x1C0));
+            *(float *)((char *)cursor + 0x1C0) = ((Dummy *)obj)->apply(attrExhaustTorchSize, *(float *)((char *)cursor + 0x1C0));
         }
         cursor = (char *)cursor + 4;
         i += 1;
