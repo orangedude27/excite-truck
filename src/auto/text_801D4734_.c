@@ -107,7 +107,7 @@ typedef struct { char *name; int state; } UnkStruct_801D701C;
  * through (0 unset, 1 ready, 2 running, 3 finished - see enum TimedEffectState). */
 typedef struct { char *typeInfo; int state; } AseElementHeader;
 /* One "Text_ASE" subtitle cue: initTextASE constructs it, readTextASEParams reads its
- * parameters from the value file and fn_801D6EE4 copies it into the on-screen
+ * parameters from the value file and triggerTextASE copies it into the on-screen
  * display buffer lbl_80442310 when it is triggered. */
 struct TextAseElement {
     void *typeInfo;    /* 0x00 the class's type/vtable table lbl_80338B98 */
@@ -2225,7 +2225,7 @@ int fn_801D6ED0(void) {
 }
 
 /* Text_ASE_GetState: return the state word (+4) of a Text_ASE action-sequence
- * element -- the value its trigger fn_801D6EE4 checks before showing the text. */
+ * element -- the value its trigger triggerTextASE checks before showing the text. */
 int fn_801D6EDC(int textElem) {
     return ((int *)textElem)[1];
 }
@@ -2235,7 +2235,7 @@ int fn_801D6EDC(int textElem) {
    duration (+8), start timestamp (sCurrentGameTime), 64-byte title (+0xC) and 64-byte
    body text (+0x4C) into the global display buffer (lbl_80442310), and advances
    its state to 3. */
-int fn_801D6EE4(void *textElem) {
+int triggerTextASE(void *textElem) {
     extern char lbl_80442310[];
     extern float sCurrentGameTime;
     register unsigned char c1;
