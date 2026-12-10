@@ -470,24 +470,26 @@ extern char sTrackGndPath[];
 extern char sGroundVersionMismatchMsg[];
 #pragma auto_inline off
 #pragma scheduling invalid_target
-/* Load the ground resource "track.gnd" (tag 'Grnd'), log a version/size mismatch if reported, and free the buffer when flagged. */
+/* Load the ground resource "track.gnd" (tag 'Grnd' = 0x47726E64): wait for it via the
+ * resource manager, fetch its data, panic on a version/size mismatch, byte-swap the
+ * big-endian buffer when flagged, and return it (0 on failure). */
 int loadTrackGround(void) {
     char *path = sTrackGndPath;
     s32 size = 0;
     u8 flag;
-    int result;
+    int ground;
 
     ensureResourceLoaded(path);
-    result = (int)getResourceData(path, 0x47726E64, &size, 0, 0, &flag);
-    if (result != 0) {
+    ground = (int)getResourceData(path, 0x47726E64, &size, 0, 0, &flag);
+    if (ground != 0) {
         if (size != 0) {
             Abend_Panic(sGroundVersionMismatchMsg, path, size, 0);
         }
         if (flag != 0) {
-            byteswapGroundResource((void *)result);
+            byteswapGroundResource((void *)ground);
         }
     }
-    return result;
+    return ground;
 }
 #pragma scheduling on
 
