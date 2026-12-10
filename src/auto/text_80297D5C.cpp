@@ -63,7 +63,7 @@ extern "C" float lbl_805645E8;
 extern "C" int fn_8029C190(void*);
 
   extern "C" int getTrackCount(void);
-  extern "C" void fn_80299830(void*, int);
+  extern "C" void drawEffectSlotElements(void*, int);
   extern "C" void DrawList_ResetAndBeginMode2(int);
   extern "C" int beginDrawListPass(int);
   extern "C" void DrawList_endMeshPass(void);
@@ -1067,7 +1067,7 @@ extern "C" void fn_80299628(void *arg0) {
         void *slotPtr = arg0;
         int slotIndex = 0;
         do {
-            if (*(int *)((char *)slotPtr + 0x34) != 0) fn_80299830(arg0, slotIndex);
+            if (*(int *)((char *)slotPtr + 0x34) != 0) drawEffectSlotElements(arg0, slotIndex);
             slotPtr = (char *)slotPtr + 0x40;
             slotIndex++;
         } while (slotIndex < 4);
@@ -1156,7 +1156,7 @@ extern "C" void *fn_802997F4(void *slots, int id) {
 extern "C" void fn_802C8E00(int arg0, int arg1, float farg0, float farg1, float farg2, float farg3, float farg4);
 extern float lbl_805645E0;
 extern float lbl_80564590, lbl_8056459C, lbl_805645E0;
-extern "C" void fn_80299830(void* arg0, int arg1) {
+extern "C" void drawEffectSlotElements(void* arg0, int arg1) {
     /* Draw up to 4 elements for an entry when its scaled alpha value is >= 1. */
     char* var_r31 = (char*)arg0 + (arg1 << 6);
     int temp_r0 = (int)(255.0f * *(float*)(var_r31 + 0x3C));
@@ -1182,7 +1182,7 @@ extern "C" void fn_80299830(void* arg0, int arg1) {
     }
 }
 
-extern "C" void fn_80299830(void*, int);
+extern "C" void drawEffectSlotElements(void*, int);
 extern "C" void DrawList_ResetAndBeginMode2(int);
 extern "C" int beginDrawListPass(int);
 extern "C" void DrawList_endMeshPass(void);
