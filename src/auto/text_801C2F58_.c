@@ -380,23 +380,25 @@ extern void buildEulerRotationMatrix(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
 #pragma push
 #pragma processor 750
-/* Applies a base Y offset (plus node offset) and a Z-axis rotation to the given transform object. */
+/* Places the object along the session owner's path (distance = the first
+   non-flagged node's base offset + yOffset, via applyPathSampleMode1), then
+   rotates the object's transform by zRotation around the Z axis. */
 void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
-    char out[0x24];
-    f32 values[3];
-    void *p = getSessionOwner();
-    void *r = *(void **)(*(char **)((char *)p + 0x2C) + 0x20);
-    while (r != 0 && *(u8 *)((char *)r + 0x34) != 0)
-        r = *(void **)((char *)r + 0x14);
+    char rotMatrix[0x24];
+    f32 angles[3];
+    void *owner = getSessionOwner();
+    void *node = *(void **)(*(char **)((char *)owner + 0x2C) + 0x20);
+    while (node != 0 && *(u8 *)((char *)node + 0x34) != 0)
+        node = *(void **)((char *)node + 0x14);
     {
-        f32 offset = (r != 0) ? *(f32 *)((char *)r + 0x1C) : lbl_80562970;
-        applyPathSampleMode1(target, p, lbl_80562970, offset + yOffset);
+        f32 nodeOffset = (node != 0) ? *(f32 *)((char *)node + 0x1C) : FLOAT_ZERO;
+        applyPathSampleMode1(target, owner, FLOAT_ZERO, nodeOffset + yOffset);
     }
-    values[0] = lbl_80562970;
-    values[1] = zRotation;
-    values[2] = lbl_80562970;
-    buildEulerRotationMatrix(out, values);
-    mat33Mul(target, out, target);
+    angles[0] = FLOAT_ZERO;
+    angles[1] = zRotation;
+    angles[2] = FLOAT_ZERO;
+    buildEulerRotationMatrix(rotMatrix, angles);
+    mat33Mul(target, rotMatrix, target);
 }
 #pragma push
 #pragma processor 750
