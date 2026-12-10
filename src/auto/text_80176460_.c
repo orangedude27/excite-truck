@@ -90,7 +90,7 @@ extern void fn_8017EC30(void);
 extern void fn_801E1D2C(void);
 extern void fn_801777C0(void);
 extern void fn_8017779C(void);
-extern void fn_80176DE0(void);
+extern void armPhysicsFadeIn(void);
 extern s32 allocMixerVolumeHandle(s32);
 extern s32 lbl_8055E3DC;
 extern s32 sPhysicsMixerHandle;
@@ -269,7 +269,7 @@ loop_body:
 loop_test:
     if (sPhysicsState == 1) goto loop_body;
     sPhysicsState = 3;
-    fn_80176DE0();
+    armPhysicsFadeIn();
     sPhysicsMixerHandle = allocMixerVolumeHandle((s32)&lbl_8055A2F8);
     fn_8017779C();
 }
@@ -888,7 +888,7 @@ void fn_80176DD4(void) {
 }
 
 /* Arms a fade-in without applying a pending physics command, starting the ramp from black on the next step. */
-void fn_80176DE0(void) {
+void armPhysicsFadeIn(void) {
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
     *(s32 *)(sFadeState + 0x10) = 0;
     *(s32 *)(sFadeState + 4) = ((s32 (*)(void))KERNEL_GetTimeMs)() + 0x32;
@@ -940,7 +940,7 @@ void fn_80176F24(void) {
  * the transition is through (Sound_start), and re-arms the fader to fade back
  * in -- FADE_MODE_IN with the ramp restarted at 0, no done handler and nothing
  * held at the end, its next step 50 ms / 3 frames out so the screen stays
- * black for a moment.  fn_80176DE0 arms the same fade-in without applying a
+ * black for a moment.  armPhysicsFadeIn arms the same fade-in without applying a
  * command first. */
 void fn_80176F28(void) {
     fn_80176EC0();
