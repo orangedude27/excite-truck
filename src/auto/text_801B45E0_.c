@@ -103,7 +103,7 @@ extern int lbl_80335E28[];
 #pragma pop
 void fn_801B45E0(void *self) {
     /* Reset a frame/resource object to a blank state by zeroing all ten of its
-     * int fields (0x00..0x24), in the same order as fn_801B4610's teardown. */
+     * int fields (0x00..0x24), in the same order as destroyFramePool's teardown. */
     *(int *)((char *)self + 0x00) = 0;
     *(int *)((char *)self + 0x14) = 0;
     *(int *)((char *)self + 0x10) = 0;
@@ -119,7 +119,7 @@ void fn_801B45E0(void *self) {
 #pragma push
 #pragma cplusplus on
 /* Destroy this object: release its owned subobject/resources, clear its fields, and optionally free it. */
-extern "C" void *fn_801B4610(void *self, int shouldDelete) {
+extern "C" void *destroyFramePool(void *self, int shouldDelete) {
     int zero;
     if (self != 0) {
         F801B4610 *obj = *(F801B4610 **)self;
@@ -284,10 +284,10 @@ int fn_801B4904(int self) {
 }
 #pragma pop
 int __dt__15shdStateMachineFv_801B496C(int arg0, int arg1) {
-    /* shdStateMachine destructor (clone): destroy the embedded subobject at +4 via fn_801B4610(-1),
+    /* shdStateMachine destructor (clone): destroy the embedded subobject at +4 via destroyFramePool(-1),
      * and if arg1 > 0 free the object with fn_80128668 (mode 3). Returns arg0. */
     if (arg0 != 0) {
-        fn_801B4610((void *)(arg0 + 4), -1);
+        destroyFramePool((void *)(arg0 + 4), -1);
         if (arg1 > 0) {
             fn_80128668((void *)arg0);
         }
