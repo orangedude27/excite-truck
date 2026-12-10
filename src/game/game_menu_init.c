@@ -112,7 +112,7 @@ extern void InitMenuVideoMode(int);
 extern void fn_802C2B18(void);
 extern void fn_8027DAF4(void);
 extern void fn_80007F40(void);
-extern void fn_80007F68(void);
+extern void shutdownRaceEventSubsystem(void);
 extern void fn_8000D7E4(void);
 extern void fn_8000D878(void);
 extern void fn_8000D8C8(void);
@@ -409,7 +409,7 @@ int resolveMenuEntry(const char *menuName)
     fn_8001EFCC();
     fn_8001BA84();
     fn_8000D94C();
-    fn_80007F68();
+    shutdownRaceEventSubsystem();
     fn_801E3C88();
     fn_800163F0();
     fn_80137BE4();
