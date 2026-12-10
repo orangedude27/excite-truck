@@ -17,7 +17,7 @@ extern "C" f32 lbl_8042FD08[];
 extern "C" f32 s_floatEpsilon[];
 extern "C" f32 PSVECDotProduct(const void *, const void *);
 extern "C" f32 lbl_80561750, lbl_80561754, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_80561790, lbl_80561794, lbl_80561798;
-// The bonus trackers' two shared multipliers, used from the first reset below.
+// The bonus trackers' shared multipliers, used from the first reset below.
 #define BONUS_FULL  lbl_80561750 // .sdata2: 1.0f, the multiplier an event starts at
 #define BONUS_NONE  lbl_80561754 // .sdata2: 0.0f
 #define BONUS_DOUBLE lbl_80561758 // .sdata2: 2.0f, the doubled-record multiplier
