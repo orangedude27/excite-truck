@@ -1855,7 +1855,9 @@ void addFabricEntry(void *mesh, void *source, void *mlist, int flags) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma always_inline on
-static inline void SwapEndianRecords_801F76F8(unsigned char *b, int count) {
+/* Byte-swap 24-byte records: reverse bytes 0/3, 1/2, 4/7, 5/6, ... within
+ * each record, advancing 0x18 bytes per record. */
+static inline void swapEndian24Records(unsigned char *b, int count) {
     unsigned char t;
     for (int i = 0; i < count; i++) {
         t = b[0]; b[0] = b[3]; b[3] = t;
@@ -1875,17 +1877,17 @@ static inline void SwapEndianRecords_801F76F8(unsigned char *b, int count) {
 }
 #pragma pop
 
+/* Byte-swap the little-endian archive record fields in the 0x64-byte block at
+ * p+0x2c: mirror the 16-byte field at 0x2c, three 24-byte records at 0x3c,
+ * then mirror the 12-byte field at 0x84. */
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void swapArchiveEndian90(void *arg0, unsigned char *p)
+extern "C" void swapArchiveEndian90(void *unused, unsigned char *p)
 {
     unsigned char a;
-    unsigned char a_b2;
-    unsigned char a_2;
-    unsigned char a3_1;
     unsigned char b;
     a = p[0x2c] & 0xFFFFFFFFu;
     p[0x2c] = p[0x3b];
@@ -1911,7 +1913,7 @@ extern "C" void swapArchiveEndian90(void *arg0, unsigned char *p)
     a = p[0x33];
     p[0x33] = p[0x34];
     p[0x34] = a;
-    SwapEndianRecords_801F76F8(p + 0x3c, 3);
+    swapEndian24Records(p + 0x3c, 3);
     b = p[0x84] & 0xFFFFFFFFu;
     p[0x84] = p[0x8f];
     p[0x8f] = b;
