@@ -692,7 +692,7 @@ void fn_802CF5FC(void) {
 #pragma opt_propagation off
 void initGraphicsSubsystem(void) {
     extern char gxMessageStrings[], lbl_8055D104;
-    extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, gGxInitResult, lbl_8055FD40;
+    extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, gGxPrevDrawSyncCount, gGxInitResult, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
@@ -718,7 +718,7 @@ void initGraphicsSubsystem(void) {
     lbl_8055FD48 = 3;
     lbl_8055FD4C = zero;
     lbl_8055FD50 = zero;
-    lbl_8055FD2C = -0x259;
+    gGxPrevDrawSyncCount = -0x259;
     gGxDrawSyncCount = -0x258;
     gCurrentRenderMode = (void *)zero;
     gBoundTexObj = zero;
@@ -1136,7 +1136,7 @@ int HomeMenu_drawUIAndFlush(void) {
      * disarming the break point. */
     extern unsigned int GX_DYNAMIC_HIGH_WATER;
     extern unsigned int lbl_8055FDA8;
-    extern int lbl_8055FD2C;
+    extern int gGxPrevDrawSyncCount;
     extern int lbl_8055FD38;
     extern unsigned char lbl_8055FD34;
     extern int lbl_8055FD40;
@@ -1182,7 +1182,7 @@ int HomeMenu_drawUIAndFlush(void) {
         }
     }
     sGxBusy = 0;
-    lbl_8055FD2C = (int)gGxDrawSyncCount - 1;
+    gGxPrevDrawSyncCount = (int)gGxDrawSyncCount - 1;
     GXDisableBreakPt();
 }
 #pragma scheduling on

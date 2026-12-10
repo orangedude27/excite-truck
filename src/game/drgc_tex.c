@@ -13,7 +13,7 @@ extern float lbl_8056501C;
 extern double lbl_80565020;
 extern void GXInitTexObjFilter(void *, int, int);
 extern void GXInitTexObjWrapMode(void *, int, int);
-extern unsigned int lbl_8055FD2C;
+extern unsigned int gGxPrevDrawSyncCount;
 extern void *lbl_8055FE1C;
 extern void *lbl_8055FE20;
 extern void gxDrawSyncAlarm(void);
@@ -957,7 +957,7 @@ void fn_802D8FB4(void *texObj) {
      * free its two CLUT allocations and its slot/resource handle, then clear it
      * from whichever of the three cached active-texture slots points at it. */
     if (tex->bindCount != 0 &&
-        (unsigned int)(lbl_8055FD2C - tex->lastBoundFrame) >= 0xFFFFFF00U) {
+        (unsigned int)(gGxPrevDrawSyncCount - tex->lastBoundFrame) >= 0xFFFFFF00U) {
         gxDrawSyncAlarm();
     }
     if (tex->rgbClut != 0) {
@@ -978,7 +978,7 @@ void fn_802D8FB4(void *texObj) {
     }
 }
 
-extern unsigned int lbl_8055FD2C;
+extern unsigned int gGxPrevDrawSyncCount;
 extern void *lbl_8055FE1C;
 extern void *lbl_8055FE20;
 extern void gxDrawSyncAlarm(void);
@@ -1066,7 +1066,7 @@ void fn_802D9230(void *texRecord) {
 
 extern void gxDrawSyncAlarm(void);
 extern void freeNewArrayBlock(void *);
-extern unsigned int lbl_8055FD2C;
+extern unsigned int gGxPrevDrawSyncCount;
 /* Sets the active lightmap texture, validates it (no alpha channel or LUT), and loads it into GX texture slot 3. */
 void setLightmapTexture(void *lightmap) {
     char *lightmapBytes;
