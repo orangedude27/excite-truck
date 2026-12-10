@@ -356,7 +356,7 @@ extern "C" float fn_801452E0(void *propertySource, const char *propertyName) {
 #pragma pop
 
 extern "C" f32 lbl_805615E0;
-extern "C" s32 lbl_80559DE0;
+extern "C" s32 keyWid;
 extern "C" s32 lbl_80559DE4;
 extern "C" s32 lbl_80559DE8;
 extern "C" s32 lbl_80559DEC;
@@ -371,7 +371,7 @@ extern "C" void fn_80145438(void *outEntry, void *propertySource) {
     class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual f32 f7(const char *); };
     V *obj = (V *)propertySource;
     initBasicTextEntry(outEntry, propertySource);
-    *(f32 *)((u8 *)outEntry + 0x10) = obj->f7((const char *)&lbl_80559DE0); /* "wid" */
+    *(f32 *)((u8 *)outEntry + 0x10) = obj->f7((const char *)&keyWid); /* "wid" */
     *(f32 *)((u8 *)outEntry + 0x14) = obj->f7((const char *)&lbl_80559DE4); /* "hit" */
     *(f32 *)((u8 *)outEntry + 0x18) = fn_801452E0(propertySource, (const char *)&lbl_80559DE8); /* "u0" */
     *(f32 *)((u8 *)outEntry + 0x20) = fn_801452E0(propertySource, (const char *)&lbl_80559DEC); /* "u1" */
@@ -425,7 +425,7 @@ extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) 
     };
     PropertySet *props = (PropertySet *)propertySource;
     initBasicTextEntry(entry, propertySource);
-    entry->width = props->getFloat((const char *)&lbl_80559DE0);  /* "wid" */
+    entry->width = props->getFloat((const char *)&keyWid);  /* "wid" */
     entry->height = props->getFloat((const char *)&lbl_80559DE4); /* "hit" */
     entry->color = parseColorProp(propertySource, keyColor);     /* "color" */
 }
