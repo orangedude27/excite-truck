@@ -57,8 +57,8 @@ extern double sin(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-/* Fill the direction ring at lbl_803582C0 with 20 unit-circle samples (cos, sin, 0) spaced pi/10 apart, then zero the 21st slot. */ void initDirectionRing(void) {
-    /* Initialize lbl_803582C0 with 20 (cos, sin, 0) samples around a circle and a final zero vector. */
+/* Fill the direction ring at lbl_803582C0 with 20 unit-circle samples (cos, sin, 0) spaced pi/10 apart, then zero the 21st slot. */
+void initDirectionRing(void) {
     register float angleStep = 0.314159f;
     register float zeroZ;
     register float angle = 0.0f;
