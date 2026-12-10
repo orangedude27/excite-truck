@@ -163,52 +163,64 @@ void fn_801ADB3C(void *subObject) {
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
-    struct { s32 flag; f32 r[3], e[3], v[3], w[3], t[3], d[3], pos[3], n[3], hit[3]; } s;
+    struct ObjVtbl {
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+        virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+        virtual void v16(f32 *, f32 *, s32, s32);
+    };
+    struct Vec { f32 x, y, z; };
+    Vec hit, n, pos, d, t, w, v, e, r;
+    s32 flag;
     s32 found;
     f32 dist, dot, m, k, lim, q;
     f32 *av = a->v;
-    if (av[1] * F(b, 0x4C) + av[0] * F(b, 0x40) + av[2] * F(b, 0x58) > lbl_80562520) {
-        return;
+    {
+        f32 x, m1, m7, y, m4;
+        m4 = F(b, 0x4C);
+        m1 = F(b, 0x40);
+        m7 = F(b, 0x58);
+        y = av[1];
+        x = av[0];
+        if (av[2] * m7 + (x * m1 + y * m4) > lbl_80562520) {
+            return;
+        }
     }
-    xf(s.pos, a->v, (u8 *)b);
-    s.pos[0] += b->org[0];
-    s.pos[1] += b->org[1];
-    s.pos[2] += b->org[2];
+    xf_mtx(&pos.x, a->v, b->mtx);
+    pos.x += b->org[0];
+    pos.y += b->org[1];
+    pos.z += b->org[2];
     dist = lbl_80562520;
-    s.flag = 0;
-    found = fn_801E9EC4(b->unk_0x6C, s.hit, s.n, &s.flag);
+    flag = 0;
+    found = ((s32 (*)(void *, void *, void *, s32 *, f32, f32))fn_801E9EC4)(b->unk_0x6C, &hit.x, &n.x, &flag, pos.x, pos.z);
     if (found) {
-        s.d[0] = s.hit[0] - s.pos[0];
-        s.d[1] = s.hit[1] - s.pos[1];
-        s.d[2] = s.hit[2] - s.pos[2];
-        dist = PSVECDotProduct(s.d, s.n);
+        d.x = hit.x - pos.x;
+        d.y = hit.y - pos.y;
+        d.z = hit.z - pos.z;
+        dist = PSVECDotProduct(&d.x, &n.x);
     }
     if (!found || dist > lbl_80562524) {
-        s.n[0] = s.pos[0] - b->org[0];
-        s.n[1] = s.pos[1] - b->org[1];
-        s.n[2] = s.pos[2] - b->org[2];
-        PSVECNormalize(s.n, s.n);
-        s.n[0] *= lbl_80562528;
-        s.n[1] *= lbl_80562528;
-        s.n[2] *= lbl_80562528;
+        n.x = pos.x - b->org[0];
+        n.y = pos.y - b->org[1];
+        n.z = pos.z - b->org[2];
+        PSVECNormalize(&n.x, &n.x);
+        n.x *= lbl_80562528;
+        n.y *= lbl_80562528;
+        n.z *= lbl_80562528;
         dist = lbl_8056252C;
     }
     if (dist > lbl_80562520) {
-        fn_8017B6D4(b, s.t, s.pos);
-        dot = PSVECDotProduct(s.t, s.n);
+        fn_8017B6D4(b, &t.x, &pos.x);
+        dot = PSVECDotProduct(&t.x, &n.x);
         {
-            f32 w0 = s.t[0] + s.n[0] * -dot;
-            f32 w1 = s.t[1] + s.n[1] * -dot;
-            f32 w2 = s.t[2] + s.n[2] * -dot;
-            f32 a0 = a->acc[0] + w0 * lbl_80562530;
-            f32 a1 = a->acc[1] + w1 * lbl_80562530;
-            f32 a2 = a->acc[2] + w2 * lbl_80562530;
-            s.w[0] = w0;
-            s.w[1] = w1;
-            s.w[2] = w2;
-            a->acc[0] = a0;
-            a->acc[1] = a1;
-            a->acc[2] = a2;
+            f32 ndot = -dot;
+            w.x = t.x + n.x * ndot;
+            w.y = t.y + n.y * ndot;
+            w.z = t.z + n.z * ndot;
+            a->acc[0] += w.x * lbl_80562530;
+            a->acc[1] += w.y * lbl_80562530;
+            a->acc[2] += w.z * lbl_80562530;
         }
         m = PSVECMag(a->acc);
         if (m > lbl_80562534) {
@@ -219,46 +231,47 @@ extern "C" void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
         }
         if ((f32)__fabs(a->unk_0x18) <= s_floatEpsilon[0]) {
             f32 sg = (dot < lbl_80562520) ? lbl_80562538 : lbl_8056252C;
-            m = (dist * a->unk_0x10) * sg;
+            q = dist * a->unk_0x10;
+            m = q * sg;
         } else {
             q = dist * a->unk_0x10 - dot * a->unk_0x18;
             m = lbl_80562520;
             m = (m > q) ? m : q;
         }
-        s.v[0] = s.n[0] * m;
-        s.v[1] = s.n[1] * m;
-        s.v[2] = s.n[2] * m;
-        k = lbl_8056253C * b->unk_0xD4;
-        s.e[0] = s.w[0] * k;
-        s.e[1] = s.w[1] * k;
-        s.e[2] = s.w[2] * k;
-        k = lbl_80562540 * b->unk_0xD4;
-        s.e[0] += a->acc[0] * k;
-        s.e[1] += a->acc[1] * k;
-        s.e[2] += a->acc[2] * k;
-        k = PSVECMag(s.e);
+        v.x = n.x * m;
+        v.y = n.y * m;
+        v.z = n.z * m;
+        {
+            f32 s1 = b->unk_0xD4;
+            s1 = lbl_8056253C * s1;
+            f32 s2 = lbl_80562540 * ((e.x = w.x * s1, e.y = w.y * s1, e.z = w.z * s1), b->unk_0xD4);
+            e.x += a->acc[0] * s2;
+            e.y += a->acc[1] * s2;
+            e.z += a->acc[2] * s2;
+        }
+        k = PSVECMag(&e.x);
         lim = m * a->unk_0x14;
         lim = (lim > lbl_80562544) ? lim : lbl_80562544;
         if (k > lim) {
             k = lim / k;
-            s.e[0] *= k;
-            s.e[1] *= k;
-            s.e[2] *= k;
+            e.x *= k;
+            e.y *= k;
+            e.z *= k;
         }
-        s.v[0] += s.e[0];
-        s.v[1] += s.e[1];
-        s.v[2] += s.e[2];
-        ((void (*)(void *, f32 *, f32 *, s32, s32))b->vtbl[0x48 / 4])(b, s.v, s.pos, s.flag, 0);
-        k = fn_8019DF88(b->org, s.t, b->unk_0x148, s.pos, s.n, b->unk_0xD4, lbl_80562520);
+        v.x += e.x;
+        v.y += e.y;
+        v.z += e.z;
+        ((ObjVtbl *)b)->v16(&v.x, &pos.x, flag, 0);
+        k = fn_8019DF88(b->org, &t.x, b->unk_0x148, &pos.x, &n.x, b->unk_0xD4, lbl_80562520);
         if (k > lbl_80562520) {
-            s.r[0] = s.n[0] * k;
-            s.r[1] = s.n[1] * k;
-            s.r[2] = s.n[2] * k;
+            r.x = n.x * k;
+            r.y = n.y * k;
+            r.z = n.z * k;
             found = b->unk_0x24 > 0 ? b->unk_0x14 : 0;
             k = lbl_80562548 > dist ? lbl_80562548 : dist;
-            applyExternalImpulse(b, found, 0, s.r, s.pos, s.flag, 0, 0, k);
+            applyExternalImpulse(b, found, 0, &r.x, &pos.x, flag, 0, 0, k);
             if (b->id == 0x50434152) {
-                Abend_Log(lbl_80335950, gFrameCount, s.pos[0], s.pos[1], s.pos[2]);
+                Abend_Log(lbl_80335950, gFrameCount, pos.x, pos.y, pos.z);
             }
         }
     } else {
