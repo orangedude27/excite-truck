@@ -1,6 +1,6 @@
 #include "MSL/ctype.h"
 extern void fn_8001766C();
-extern void *lbl_8055D550;
+extern void *sVehicleCount;
 extern void *lbl_8055D554;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -53,7 +53,7 @@ void fn_80016354(void) {
 void shutdownDriverVehicleTables(void) {
     extern void *lbl_8055D538;
     extern void *lbl_8055D53C;
-    lbl_8055D550 = 0;
+    sVehicleCount = 0;
     freeNewArrayBlock(sVehicleList);
     sVehicleList = 0;
     lbl_8055D54C = 0;
@@ -106,13 +106,13 @@ void* fn_80016508(void) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Return the address of 0xA8-byte entry `index`: the first lbl_8055D550 entries live in
+/* Return the address of 0xA8-byte entry `index`: the first sVehicleCount entries live in
    the dynamic table (sVehicleList), the rest in the static table (lbl_80357960). */
 int fn_80016510(int index) {
-    extern void *lbl_8055D550;
-    if (index < (int)lbl_8055D550)
+    extern void *sVehicleCount;
+    if (index < (int)sVehicleCount)
         return (int)(sVehicleList + index * 0xA8);
-    return (int)(lbl_80357960 + (index - (int)lbl_8055D550) * 0xA8);
+    return (int)(lbl_80357960 + (index - (int)sVehicleCount) * 0xA8);
 }
 
 #pragma scheduling invalid_target
@@ -132,7 +132,7 @@ void *fn_80016544(int id) {
         unsigned char *fallbackBase;
         int k = 0;
         fallbackEntry = fallbackBase = sVehicleList;
-        for (k = 0; k < (int)lbl_8055D550; fallbackEntry += 0xA8, k++) {
+        for (k = 0; k < (int)sVehicleCount; fallbackEntry += 0xA8, k++) {
             if (id == *(int *)(fallbackEntry + 4)) {
                 return fallbackBase + k * 0xA8;
             }
@@ -145,16 +145,16 @@ void *fn_80016544(int id) {
 #pragma scheduling on
 #pragma dont_inline reset
 
-extern void *lbl_8055D550;
+extern void *sVehicleCount;
 /* Return the number of dynamically registered 0xA8-byte entries held in
- * lbl_8055D550 (the count of records in the dynamic table sVehicleList). */
+ * sVehicleCount (the count of records in the dynamic table sVehicleList). */
 void* fn_800165D4(void) {
-    return lbl_8055D550;
+    return sVehicleCount;
 }
 
 /* The 0x5C-byte record whose id matches `id` (fn_80016474) holds, at +0x4C, the
  * index of a 0xA8-byte entry; return that entry's address (fn_80016510 hands
- * out entries: the first lbl_8055D550 of them live in the dynamic table
+ * out entries: the first sVehicleCount of them live in the dynamic table
  * sVehicleList, the rest in the static table lbl_80357960). */
 void *fn_800165DC(int id) {
     return (void *)fn_80016510(*(int *)((char *)fn_80016474(id) + 0x4C));
@@ -163,7 +163,7 @@ void *fn_800165DC(int id) {
 int fn_80016604(const char *name) {
     /* Count entries in sVehicleList (0xA8-byte stride) whose name at +0x2C matches (case-insensitive). */
     int offset = 0, count = 0, i = 0;
-    while (i < (int)lbl_8055D550) {
+    while (i < (int)sVehicleCount) {
         if (stricmp((const char *)(sVehicleList + offset + 0x2C), name) == 0)
             count++;
         offset += 0xA8;
@@ -182,7 +182,7 @@ void *findRecordByName(const char *name, int matchIndex) {
     matchCount = 0;
     index = 0;
     offset = 0;
-    while (index < (int)lbl_8055D550) {
+    while (index < (int)sVehicleCount) {
         if (stricmp((const char *)(sVehicleList + offset + 0x2C), name) == 0) {
             if (matchCount == matchIndex)
                 return sVehicleList + index * 0xA8;
@@ -213,7 +213,7 @@ void *fn_8001675C(unsigned int mask, int matchIndex) {
     int found = 0;
     int i = 0;
     entry = base = sVehicleList;
-    for (i = 0; i < (int)lbl_8055D550; entry += 0xA8, i++) {
+    for (i = 0; i < (int)sVehicleCount; entry += 0xA8, i++) {
         if (mask == (mask & *(unsigned int *)(entry + 0xA0))) {
             if (found == matchIndex)
                 return base + i * 0xA8;
@@ -473,12 +473,12 @@ extern void Abend_Panic(const char *, ...);
 
     loadCarClassObjects();
     lbl_8055D54C = 0;
-    lbl_8055D550 = 0;
+    sVehicleCount = 0;
     if (lbl_8055D538 != 0) registerDriversAndVehicles(lbl_8055D538);
     if (lbl_8055D53C != 0) registerDriversAndVehicles(lbl_8055D53C);
-    if (lbl_8055D550 == 0) Abend_Panic(lbl_802FCEEC);
+    if (sVehicleCount == 0) Abend_Panic(lbl_802FCEEC);
     for (driverIndex = 0, driverOffset = 0; driverIndex < (int)lbl_8055D54C; driverOffset += 0x5C, driverIndex++) {
-        vehicleCount = (int)lbl_8055D550;
+        vehicleCount = (int)sVehicleCount;
         foundVehicle = 0;
         driverPtr = lbl_8055D540 + driverOffset;
         vehiclePtr = sVehicleList;
@@ -489,7 +489,7 @@ extern void Abend_Panic(const char *, ...);
                 break;
             }
         }
-        if (!foundVehicle) *(int *)(driverPtr + 0x4C) = driverIndex % (int)lbl_8055D550;
+        if (!foundVehicle) *(int *)(driverPtr + 0x4C) = driverIndex % (int)sVehicleCount;
     }
     checkDuplicateNumbers();
     fn_8013C8B8();
@@ -650,11 +650,11 @@ extern "C" void registerVehicleFromNode(void *arg0) {
     int flag;
     int c;
     int count;
-    count = (int)lbl_8055D550;
+    count = (int)sVehicleCount;
     base = lbl_802FCEA8;
     entry = (char *)sVehicleList + count * 0xA8;
     *(int *)entry = count;
-    *(int *)(entry + 4) = (int)lbl_8055D550 | 0x40000000;
+    *(int *)(entry + 4) = (int)sVehicleCount | 0x40000000;
     {
         char *s = ((Interface *)arg0)->m3(lbl_80558C08, count);
         int n = 0x20;
@@ -699,7 +699,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
                     *found = 0;
                     eidx = 0;
                     off = 0;
-                    while (eidx < (int)lbl_8055D550) {
+                    while (eidx < (int)sVehicleCount) {
                         if (stricmp(sp88, (char *)sVehicleList + off + 0x2C) == 0) {
                             *(int *)(entry + 8) = *(int *)((char *)sVehicleList + eidx * 0xA8 + 4);
                             *(int *)((char *)sVehicleList + eidx * 0xA8 + 8) = *(int *)(entry + 4);
@@ -784,7 +784,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         eidx++;
     }
     boundedSprintf(entry + 0x5C, 8, lbl_80558BD0, *(int *)(entry + 4) & 0xBFFFFFFF);
-    lbl_8055D550 = (void *)((int)lbl_8055D550 + 1);
+    sVehicleCount = (void *)((int)sVehicleCount + 1);
 }
 #pragma cplusplus reset
 #pragma pop
@@ -837,8 +837,8 @@ extern char lbl_802FD040[];
         register int number;
         register int nextNumber;
 
-        for (i = 0, offset = 0; i < (int)lbl_8055D550; offset += 0xA8, i++) {
-            for (j = i + 1, nextOffset = j * 0xA8; j < (int)lbl_8055D550; nextOffset += 0xA8, j++) {
+        for (i = 0, offset = 0; i < (int)sVehicleCount; offset += 0xA8, i++) {
+            for (j = i + 1, nextOffset = j * 0xA8; j < (int)sVehicleCount; nextOffset += 0xA8, j++) {
                 number = *(int *)((u32)offset + (u32)sVehicleList + 4);
                 nextNumber = *(int *)(sVehicleList + nextOffset + 4);
                 if (number == nextNumber) {
@@ -909,7 +909,7 @@ void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotReco
     slot->colorIndex2 = derivedColor;
 }
 #pragma dont_inline on
-/* Clear the 0x960-byte output buffer and, for each active vehicle entry (stride 0xA8, count lbl_8055D550) not flagged +0xA0 bit 2, fill 4 slots via fillVehicleSlotColor/getVehicleSlotRecord. */
+/* Clear the 0x960-byte output buffer and, for each active vehicle entry (stride 0xA8, count sVehicleCount) not flagged +0xA0 bit 2, fill 4 slots via fillVehicleSlotColor/getVehicleSlotRecord. */
 void fn_800177B8(void) {
     int entryOffset;
     int entryIndex;
@@ -932,7 +932,7 @@ loop_body:
     entryOffset += 0xA8;
     entryIndex++;
 loop_test:
-    if (entryIndex < (int)lbl_8055D550) {
+    if (entryIndex < (int)sVehicleCount) {
         goto loop_body;
     }
 }
