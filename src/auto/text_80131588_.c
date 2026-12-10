@@ -350,7 +350,7 @@ s32 fn_80131B50(void *arg0)
 #pragma use_lmw_stmw off
 extern s32 findValueTableEntry(void*, const char*);
 /* Return nonzero if `name` exists in this table's entries or, if not found, in its child table. */
-s32 fn_80131BD0(void* table, const char* name) {
+s32 hasValueTableEntry(void* table, const char* name) {
     volatile struct { const char *n; s32 v; } key;
     s32 index;
     char *found;
