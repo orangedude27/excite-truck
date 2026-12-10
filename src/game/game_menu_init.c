@@ -116,7 +116,7 @@ extern void shutdownRaceEventSubsystem(void);
 extern void fn_8000D7E4(void);
 extern void fn_8000D878(void);
 extern void fn_8000D8C8(void);
-extern void fn_8000D94C(void);
+extern void shutdownIdentInfoSystem(void);
 extern void ResetProgressMessageBlock(void);
 extern void PostProgressMessage(void*, int, int, f32);
 extern char lbl_802FAEA0[];
@@ -408,7 +408,7 @@ int resolveMenuEntry(const char *menuName)
     fn_8000D7E4();
     shutdownAchievementSystem();
     shutdownStatSystem();
-    fn_8000D94C();
+    shutdownIdentInfoSystem();
     shutdownRaceEventSubsystem();
     fn_801E3C88();
     fn_800163F0();

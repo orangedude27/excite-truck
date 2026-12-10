@@ -76,7 +76,7 @@ void fn_8000D8C8(void) {
     }
 }
 #pragma pop
-void fn_8000D94C(void) {
+void shutdownIdentInfoSystem(void) {
 #define gIdentInfoBlock  lbl_8055D468
 #define gIdentInfoSlots  identSlots
 #define MemFree          fn_80128658
