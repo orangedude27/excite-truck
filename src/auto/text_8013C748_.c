@@ -145,7 +145,7 @@ void fn_8013C8B8(void) {
 }
 #pragma dont_inline off
 void *fn_8013C770();
-__declspec(section ".sdata") extern char lbl_80559D10[];
+__declspec(section ".sdata") extern char strChassisMemberKey[];
 int stricmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -196,7 +196,7 @@ extern "C" int findChassisClassType(const char *chassisName) {
     classIndex = 0;
     do {
         classEntry = ((void *(*)(int))fn_8013C800)(classIndex);
-        chassis = ((ChassisList *)*(void **)((char *)classEntry + 8))->get(lbl_80559D10);
+        chassis = ((ChassisList *)*(void **)((char *)classEntry + 8))->get(strChassisMemberKey);
         for (resultIndex = 0; ((volatile ChassisResult *)chassis)->query(resultIndex, &unusedIndex, &candidateName) != 0; resultIndex++) {
             if (stricmp(candidateName, chassisName) == 0)
                 return *(int *)((char *)classEntry + 4);
