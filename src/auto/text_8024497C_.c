@@ -144,38 +144,40 @@ void fn_80244C54(void) { fn_8013C8B8(); }
 #define unl_icon_img(w)   (*(int *)((char *)(w) + 0xB4)) /* "chcklock.img" */
 #define UNLOCK_ROWS       3            /* rows drawn per frame */
 
-/* Handle a seek/index command: record the current kernel timer tick into the state's
- * timestamp slot for command 0x126 (decrement index) or 0x128 (increment index),
- * then clamp the index at +0x1C to the range [0, *(s32*)(state+0x18) - 3].
- * Returns 1 if the command was handled, 0 otherwise. */
-s32 UnlockList_ScrollMessage(void *state, s32 command)
+/* Scroll-message handler of the unlockable-list window: command 0x126 moves the
+ * top row up and 0x128 down, stamping KERNEL_GetTimeMs() at +0xA8 (up) / +0xAC
+ * (down) so fn_80244D0C's auto-repeat keeps the list scrolling while a direction
+ * is held.  The top index is then clamped into [0, count - UNLOCK_ROWS] so a
+ * full screen of rows always stays on screen.  Returns 1 when the command was
+ * handled, 0 otherwise. */
+s32 UnlockList_ScrollMessage(void *window, s32 command)
 {
 #pragma scheduling invalid_target
-    s32 *indexPtr = (s32 *)((char *)state + 0x1C);
-    s32 indexValue;
+    s32 *topPtr = (s32 *)&unl_top(window); /* index of the top visible row */
+    s32 topValue;
     s32 upperBound;
     s32 clamped;
 
     switch (command) {
-    case 0x126:
-        *(s32 *)((char *)state + 0xA8) = KERNEL_GetTimeMs();
-        *indexPtr = *indexPtr - 1;
+    case 0x126: /* scroll up */
+        *(s32 *)((char *)window + 0xA8) = KERNEL_GetTimeMs();
+        *topPtr = *topPtr - 1;
         break;
-    case 0x128:
-        *(s32 *)((char *)state + 0xAC) = KERNEL_GetTimeMs();
-        *indexPtr = *indexPtr + 1;
+    case 0x128: /* scroll down */
+        *(s32 *)((char *)window + 0xAC) = KERNEL_GetTimeMs();
+        *topPtr = *topPtr + 1;
         break;
     default:
         return 0;
     }
 
-    indexValue = *indexPtr;
-    upperBound = *(s32 *)((char *)state + 0x18) - 3;
-    clamped = indexValue & ((-indexValue & ~indexValue) >> 31);
+    topValue = *topPtr;
+    upperBound = unl_count(window) - UNLOCK_ROWS;
+    clamped = topValue & ((-topValue & ~topValue) >> 31); /* topValue clamped at 0 */
     if (clamped < upperBound) {
         upperBound = clamped;
     }
-    *indexPtr = upperBound;
+    *topPtr = upperBound;
     return 1;
 }
 
