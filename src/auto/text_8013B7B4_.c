@@ -84,7 +84,7 @@ extern "C" int fn_80179630(int);
 extern "C" int getDeitySlotCount(void);
 extern "C" int fn_801B2F40(int);
 extern "C" void *fn_801B2ED0(int);
-extern "C" float fn_801B2F90(int, int);
+extern "C" double fn_801B2F90(int, int);
 extern "C" u8 fn_8013BC70(float *);
 extern "C" void fn_8013B950(void);
 extern float lbl_80561470;
