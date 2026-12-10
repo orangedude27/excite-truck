@@ -6181,7 +6181,7 @@ extern "C" void fn_802229FC(void *object) {
 
 #pragma push
 #pragma processor 750
-extern "C" void fn_80222A3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void drawCollisionSpace(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 spC;
     f32 sp8;
     register f32 value;
