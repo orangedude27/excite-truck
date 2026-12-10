@@ -60,7 +60,7 @@ extern char lbl_8033170C[];
 extern f32 lbl_8055E3FC;
 extern f32 lbl_80561B38;
 extern f32 lbl_80561B3C;
-s32 fn_8012F458(s32, s32);
+s32 MemStreamPtr_writeWord(s32, s32);
 s32 fn_8012F4AC(s32, void *, s32);
 s32 fn_80179658(s32);
 __declspec(section ".data") extern u8 lbl_80430418;
@@ -266,7 +266,7 @@ void stepPhysicsState(void) {
 /* Initialize physics: seal the init stream with a sentinel and log how much of it was used, pump the state machine until it leaves the init state (abort after 10 ticks), then enter state 3, arm the fade-in and notify listeners. */ void fn_80176614(void) {
     s32 ticks;
     lbl_8055E3F4 = 1;
-    fn_8012F458(lbl_8055E3E0, -1);
+    MemStreamPtr_writeWord(lbl_8055E3E0, -1);
     Abend_Log(sPhysicsDebugStrings, MemStreamPtr_tell(lbl_8055E3E0), 0x10000);
     ticks = 0;
     goto loop_test;
@@ -401,7 +401,7 @@ void startDspIfIdle(void) {
 void fn_80176948(void *chunk, s32 *outOffset) {
     s32 offset = lbl_8055E3CC;
     *outOffset = offset;
-    fn_8012F458(lbl_8055E3E0, offset);
+    MemStreamPtr_writeWord(lbl_8055E3E0, offset);
     fn_8012F4AC(lbl_8055E3E0, chunk, *(s32 *)((char *)chunk + 4));
     lbl_8055E3CC += fn_80179658(*(s32 *)chunk);
 }
