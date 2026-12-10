@@ -2231,13 +2231,14 @@ int fn_801D6EDC(int textElem) {
 }
 
 #pragma scheduling invalid_target
-/* Triggers a Text_ASE action-sequence element when ready (state == 1): copies its
-   duration (+8), start timestamp (sCurrentGameTime), 64-byte title (+0xC) and 64-byte
-   body text (+0x4C) into the global display buffer (gTextDisplayBuffer), and advances
-   its state to 3. */
+/* triggerTextASE: when the cue is ready (state == 1), copy its length, start time,
+   title and body text into the global on-screen display buffer (start time +0,
+   duration +4, text +8, title +0x48) and mark the cue finished (state 3);
+   returns 1 if it triggered, 0 otherwise. */
 int triggerTextASE(void *textElem) {
     extern char gTextDisplayBuffer[];
     extern float sCurrentGameTime;
+    struct TextAseElement *cue = (struct TextAseElement *)textElem;
     register unsigned char c1;
     register unsigned char *src1;
     register unsigned char *dst1;
@@ -2249,15 +2250,15 @@ int triggerTextASE(void *textElem) {
     register char *displayBuf;
     float duration;
     float startTime;
-    if (*(int *)((char *)textElem + 4) != 1) {
+    if (cue->state != 1) {
         goto fail;
     }
     displayBuf = gTextDisplayBuffer;
-    duration = *(float *)((char *)textElem + 8);
+    duration = cue->length;
     startTime = sCurrentGameTime;
     *(float *)(displayBuf + 4) = duration;
     *(float *)displayBuf = startTime;
-    src1 = (unsigned char *)textElem + 0xC;
+    src1 = (unsigned char *)cue->title;
     dst1 = (unsigned char *)displayBuf + 0x48;
     count1 = 0x40;
     goto copy_first;
@@ -2274,7 +2275,7 @@ copy_first:
         goto first_count;
     }
 first_done:
-    src2 = (unsigned char *)textElem + 0x4C;
+    src2 = (unsigned char *)cue->text;
     dst2 = (unsigned char *)gTextDisplayBuffer + 8;
     count2 = 0x40;
     goto copy_second;
@@ -2291,7 +2292,7 @@ copy_second:
         goto second_count;
     }
 second_done:
-    *(int *)((char *)textElem + 4) = 3;
+    cue->state = 3;
     return 1;
 fail:
     return 0;
