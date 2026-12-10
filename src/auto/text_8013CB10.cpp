@@ -1044,7 +1044,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             }
             PathNode *after = 0;
             for (int k = 1; k < group->count; k++) {
-                after = &group->nodes[((group->count + k) + j) % group->count];
+                after = &group->nodes[(j + (k + group->count)) % group->count];
                 if (!after->data[0x1e]) break;
             }
             fn_8013DF24(node, before, after);
@@ -1072,11 +1072,10 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     char name[32];
     PathData *data = (PathData *)out;
-    const char *base = (const char *)zoneHudLayout;
-    int n = fn_8013DDD4((TObjC *)document, base + 0x1a8);
+    int n = fn_8013DDD4((TObjC *)document, (const char *)zoneHudLayout + 0x1a8);
     data->count = n;
     data->groups = (PathGroup *)constructNewArray(
-        operatorNewArray(n * 0x14 + 0x10, base + 0x1b4),
+        operatorNewArray(n * 0x14 + 0x10, (const char *)zoneHudLayout + 0x1b4),
         0,
         (void (*)())fn_8013E33C,
         0x14,
@@ -1084,6 +1083,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     );
     int index = 0;
     int groupIndex = 0;
+    const char *base = (const char *)zoneHudLayout;
     while (document->child(index) != 0) {
         TPathElement *element = (TPathElement *)document->child(index);
         if (fn_8013CB44(base + 0x1a8, (TObj10 *)element)) {
