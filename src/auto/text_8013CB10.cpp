@@ -1045,7 +1045,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             }
             PathNode *after = 0;
             for (int k = 1; k < count; k++) {
-                after = &group->nodes[(j + (count + k)) % count];
+                after = &group->nodes[(j + (k + count)) % count];
                 if (!after->data[0x1e]) break;
             }
             fn_8013DF24(node, before, after);
