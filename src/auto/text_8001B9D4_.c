@@ -47,7 +47,7 @@ extern s32 Abend_Panic(const char *);
 extern void initStatSaveSystem(void);
 extern void fn_8001CAF8(void);
 extern s32 getContestName(s32);
-extern void fn_8001CD4C(s32, s32, s32);
+extern void ensureStatRecord(s32, s32, s32);
 extern s32 getConfigValue(s32, const char *, void *);
 extern void *initRecordValue();
 extern char gEmptyStatTableSentinel[];
@@ -293,7 +293,7 @@ void *initRecordValue(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     count = getContestName(arg3);
     if (count != 0) {
         *(void **)(base + 0x18) =
-            ((void *(*)(s32, s32, s32))fn_8001CD4C)(*(s32 *)(base + 0), *(s32 *)(base + 4), count);
+            ((void *(*)(s32, s32, s32))ensureStatRecord)(*(s32 *)(base + 0), *(s32 *)(base + 4), count);
         *(u8 *)(base + 0x10) = getConfigValue(*(s32 *)(base + 4), (const char *)count, base + 0x14);
     } else {
         *(void **)(base + 0x18) = &gEmptyStatTableSentinel;
@@ -1030,7 +1030,7 @@ extern void *lbl_8055E050;
 #pragma scheduling on
 #pragma dont_inline reset
 /* Ensures an entry exists for the given key: looks it up, and creates it if not found. */
-void fn_8001CD4C(s32 arg0, s32 arg1, s32 arg2) {
+void ensureStatRecord(s32 arg0, s32 arg1, s32 arg2) {
     fn_8001C4D8();
     if (((s32 (*)(s32, s32, s32))fn_8001C2CC)(arg0, arg1, arg2) == 0) {
         fn_8001C35C(arg0, arg1, arg2);
