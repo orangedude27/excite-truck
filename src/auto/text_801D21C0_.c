@@ -16,7 +16,7 @@ extern void fn_801D25BC(void *, void *);
 extern void readSpawnObject(void *, void *);
 extern void fn_801D2A24(void *);
 extern s32 strncmp(char *, char *, s32);
-extern s32 lbl_8055AC28;
+extern s32 sSoeventPrefix;
 extern u8 lbl_80338300[];
 extern u32 lbl_8055ABE0;
 extern u32 lbl_8055AC18;
@@ -796,7 +796,7 @@ extern "C" void fn_801D2AD4(void *arg0) {
     index = 0;
     while (list->child(index) != NULL) {
         Dummy *child = list->child(index);
-        if (strncmp(child->fn8(), (char *)&lbl_8055AC28, 7) == 0) {
+        if (strncmp(child->fn8(), (char *)&sSoeventPrefix, 7) == 0) {
             fn_801D2A24(child);
         }
         index++;
