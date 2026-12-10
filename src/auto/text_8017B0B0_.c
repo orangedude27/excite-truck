@@ -338,7 +338,7 @@ typedef struct RigidBody {
 } RigidBody;
 
 #pragma scheduling on
-void fn_8017B6D4(RigidBody * __restrict body, Vec * __restrict pointVel, const Vec * __restrict worldPoint) {
+void velocityAtPoint(RigidBody * __restrict body, Vec * __restrict pointVel, const Vec * __restrict worldPoint) {
     Vec lever;
     float px = worldPoint->x;
     float py = worldPoint->y;

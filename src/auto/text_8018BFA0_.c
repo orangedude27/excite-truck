@@ -10,7 +10,7 @@ extern void buildEulerRotationMatrix(void *, void *);
 extern void mat33Mul(float *, int *, float *);
 extern int randomInt(int, int);
 extern void fn_8014452C(int *, float, float, float);
-extern void fn_8017B6D4(void *, float *, float *, float, float);
+extern void velocityAtPoint(void *, float *, float *, float, float);
 extern void fn_8017B778(void *, float *, float *);
 extern void composeTransform34(void *, float *, int *, int, float, float);
 extern float lbl_80561F88, lbl_80561F90, lbl_80561F94, lbl_80561F98, lbl_80561F9C, lbl_80561FA0, lbl_80561FA4, lbl_80561FA8, lbl_80561FAC, lbl_80561FB0, lbl_80561FB4, lbl_80561FB8, lbl_80561FBC, velocityDamping, lbl_80561FC4;
@@ -634,7 +634,7 @@ void fn_8018CB3C(char *arg0) {
             world[0] += M2C_FIELD(arg0, float *, 0x60);
             world[1] += M2C_FIELD(arg0, float *, 0x64);
             world[2] += M2C_FIELD(arg0, float *, 0x68);
-            ((void (*)(void *, float *, float *))fn_8017B6D4)(arg0, velocity, world);
+            ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, velocity, world);
             fn_8017B778(arg0, force, origin);
             force[1] += 4.905f;
             force[0] *= 0.4f;
@@ -1697,7 +1697,7 @@ loop_80:
                                     spD4 += M2C_FIELD(arg0, float *, 0x60);
                                     spD8 = temp_f2_7 + M2C_FIELD(arg0, float *, 0x64);
                                     spDC = temp_f1_11 + M2C_FIELD(arg0, float *, 0x68);
-                                    fn_8017B6D4(arg0, spE0, &spD4, temp_f1_11, temp_f2_7);
+                                    velocityAtPoint(arg0, spE0, &spD4, temp_f1_11, temp_f2_7);
                                     spEC = M2C_FIELD(arg0, short *, 0x6C);
                                     appendEventRecord(7, &spD4, 0x1C);
                                 }
@@ -2012,7 +2012,7 @@ void fn_8018F76C(void *arg0, int arg1) {
     f.pos[0] += f.mtx[3] * lbl_80561F98;
     f.pos[1] += f.mtx[4] * lbl_80561F98;
     f.pos[2] += f.mtx[5] * lbl_80561F98;
-    ((void (*)(void *, float *, float *))fn_8017B6D4)(arg0, f.vel, f.pos);
+    ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, f.vel, f.pos);
     if ((float)__fabs((double)*(float *)(state + 0x23AC)) < lbl_80561F9C && *(float *)(state + 0x23AC) < lbl_80561F74) {
         float k = *(float *)(state + 0x23AC);
         f.out[0] = f.mtx[0] * k;

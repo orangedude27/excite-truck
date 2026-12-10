@@ -16,7 +16,7 @@ extern s32 raycastQuery(void *, void *, void *, s32 *);
 extern f32 PSVECDotProduct(const f32 *, const f32 *);
 extern f32 PSVECMag(const f32 *);
 extern void PSVECNormalize(const f32 *, f32 *);
-extern void fn_8017B6D4(void *, f32 *, f32 *);
+extern void velocityAtPoint(void *, f32 *, f32 *);
 extern f32 fn_8019DF88(void *, f32 *, void *, f32 *, f32 *, f32, f32);
 extern void applyExternalImpulse(void *, s32, s32, f32 *, f32 *, s32, s32, s32, f32);
 extern void Abend_Log(void *, s32, ...);
@@ -211,7 +211,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
         dist = lbl_8056252C;
     }
     if (dist > lbl_80562520) {
-        fn_8017B6D4(b, &t.x, &pos.x);
+        velocityAtPoint(b, &t.x, &pos.x);
         dot = PSVECDotProduct(&t.x, &n.x);
         {
             f32 ndot = -dot;

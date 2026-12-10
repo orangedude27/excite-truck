@@ -2021,7 +2021,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     extern float lbl_805624A4;                     /* -1.0f */
     extern float lbl_805624AC;                     /* 1.0f */
     extern float lbl_80562518;                     /* 0.001f */
-    extern void fn_8017B6D4(void *, Vec *, Vec *); /* velocity of a body at a world point */
+    extern void velocityAtPoint(void *, Vec *, Vec *); /* velocity of a body at a world point */
     extern void applyForceAtPoint(void *, Vec *, Vec *); /* add a force at a world point */
     Vec anchorPos;
     Vec targetPos;
@@ -2077,10 +2077,10 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
         direction.x = delta.x * invLength;
         direction.y = delta.y * invLength;
         direction.z = delta.z * invLength;
-        fn_8017B6D4(spring->body, &anchorVel, &anchorPos);
+        velocityAtPoint(spring->body, &anchorVel, &anchorPos);
 
         if (spring->other != 0) {
-            fn_8017B6D4(spring->other, &targetVel, &targetPos);
+            velocityAtPoint(spring->other, &targetVel, &targetPos);
         } else {
             targetVel.x = lbl_8056247C;
             targetVel.y = lbl_8056247C;

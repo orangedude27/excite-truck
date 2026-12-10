@@ -54,7 +54,7 @@ typedef struct Ev30_801B34DC { V3_801B34DC p; V3_801B34DC q; V3_801B34DC r; f32 
 extern f32 PSVECDotProduct(void *, void *);
 extern f32 PSVECMag(void *);
 extern s32 gFrameCount;
-extern void fn_8017B6D4(void *, void *, void *);
+extern void velocityAtPoint(void *, void *, void *);
 extern void appendEventRecord(s32, void *, s32);
 extern void fn_801B5360(s32, void *, s32);
 extern void fn_801B85E0(void *, void *, void *, void *);
@@ -265,10 +265,10 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
       arg5 = *((s32 *) (((u8 *) sw) + 0x20));
     }
   }
-  fn_8017B6D4(*((void **) (((u8 *) arg0) + 4)), &p1, pos);
+  velocityAtPoint(*((void **) (((u8 *) arg0) + 4)), &p1, pos);
   if ((arg1 != 0) && ((*((void **) (((u8 *) arg1) + 4))) != 0))
   {
-    fn_8017B6D4(*((void **) (((u8 *) arg1) + 4)), &p2, pos);
+    velocityAtPoint(*((void **) (((u8 *) arg1) + 4)), &p2, pos);
   }
   else
   {

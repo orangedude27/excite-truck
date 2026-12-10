@@ -114,7 +114,7 @@ static inline void Fn8019DF88MultVec(const f32 *m, const f32 *src, f32 *dst) {
 extern "C" void fn_801B34DC(void*, s32, Vec*, Vec*, Vec*, s32);
 extern "C" f32 PSVECMag(const Vec*);
 extern "C" f32 PSVECDotProduct(const Vec*, const Vec*);
-extern "C" void fn_8017B6D4(s32, Vec*, s32);
+extern "C" void velocityAtPoint(s32, Vec*, s32);
 extern "C" void fn_8019AC44(void*, void*, void*, f32);
 inline void fn_8019AC44_compat(f32* a, f32* b, f32 c) {}
 static inline void fn_8019AC44_3(f32* a, f32* b, f32 c) {}
@@ -264,7 +264,7 @@ void fn_8019F1A4(void) __attribute__((noreturn));
 
 extern "C" s32 fn_80128668(void);
 extern "C" void fn_801A5C4C(void*, u32 = 0);
-extern "C" void fn_8017B6D4(s32, Vec*, s32);
+extern "C" void velocityAtPoint(s32, Vec*, s32);
 extern f32 s_floatZero, lbl_805622E4, lbl_805622E8;
 extern "C" f32 PSVECMag(const Vec*);
 #pragma dont_inline on
@@ -526,7 +526,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* The slip a contact has to rub off.  For the two shapes that touch, it takes
- * the velocity each one has at the contact point (fn_8017B6D4; a shape with no
+ * the velocity each one has at the contact point (velocityAtPoint; a shape with no
  * rigid body at +0x04 counts as still), takes their difference and drops the
  * part of it along the contact normal, leaving how the two surfaces slide over
  * each other.  That tangential slip is turned around and scaled by kSlipScale,
@@ -548,9 +548,9 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
     f32 dot, mag, limit;
     s32 bodyA = ((Collider *)shapeA)->body;
     s32 bodyB = ((Collider *)shapeB)->body;
-    if (bodyA) fn_8017B6D4(bodyA, &velA, contactPoint);
+    if (bodyA) velocityAtPoint(bodyA, &velA, contactPoint);
     else { velA.x=kZero; velA.y=kZero; velA.z=kZero; }
-    if (bodyB) fn_8017B6D4(bodyB, &velB, contactPoint);
+    if (bodyB) velocityAtPoint(bodyB, &velB, contactPoint);
     else { velB.x=kZero; velB.y=kZero; velB.z=kZero; }
     rel.x=velA.x-velB.x; rel.y=velA.y-velB.y; rel.z=velA.z-velB.z;
     dot=PSVECDotProduct(normal,&rel);
@@ -767,7 +767,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
   }
   if (temp_r29 != NULL)
   {
-    fn_8017B6D4((s32) temp_r29, (Vec *) ((f32 *) (&sp[67])), (s32) ((f32 *) arg2_raw));
+    velocityAtPoint((s32) temp_r29, (Vec *) ((f32 *) (&sp[67])), (s32) ((f32 *) arg2_raw));
   }
   else
   {
@@ -777,7 +777,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
   }
   if (temp_r28 != NULL)
   {
-    fn_8017B6D4((s32) temp_r28, (Vec *) ((f32 *) (&sp[64])), (s32) ((f32 *) arg2_raw));
+    velocityAtPoint((s32) temp_r28, (Vec *) ((f32 *) (&sp[64])), (s32) ((f32 *) arg2_raw));
   }
   else
   {
@@ -1177,7 +1177,7 @@ extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4,
         dir.x = d.x * (s_floatOne / mag);
         dir.y = d.y * (s_floatOne / mag);
         dir.z = d.z * (s_floatOne / mag);
-        fn_8017B6D4(obj, &v20, arg2);
+        velocityAtPoint(obj, &v20, arg2);
         k = rem * *(f32*)((u8*)arg0 + 0x10);
         PSVECDotProduct(&v20, &dir);
         delta.x = dir.x * k;
@@ -1267,7 +1267,7 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
     if (trackMesh!=0) { count=0x40; fn_801CF080((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) fn_8019A820(arg0,arg1,(s32)wp,0x6e,0,farg0); }
     if (probeContactTwice((u8*)body+0x6c,arg1,&p70,(s32)&p64,(s32)&sp8,farg0)!=0) {
         dx=((Vec*)arg1)->x-p70.x; dy=((Vec*)arg1)->y-p70.y; dz=((Vec*)arg1)->z-p70.z; delta.x=dx; delta.y=dy; delta.z=dz;
-        dot=PSVECDotProduct(&p64,&delta); f31=farg0-dot; fn_8017B6D4((s32)body,&p4c,(s32)&p70);
+        dot=PSVECDotProduct(&p64,&delta); f31=farg0-dot; velocityAtPoint((s32)body,&p4c,(s32)&p70);
         farg0=f31* *(f32*)((u8*)arg0+0x10); dot=-PSVECDotProduct(&p4c,&p64);
         px=p64.x; pz=p64.z; py=p64.y;
         tx = px * farg0;
@@ -1480,7 +1480,7 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
         }
         if (arg3 != 0) Abend_Panic(dbg + 0x78);
         Vec vel;
-        fn_8017B6D4((s32)r26, &vel, (s32)arg2);
+        velocityAtPoint((s32)r26, &vel, (s32)arg2);
         f32 bx = *(f32 *)arg2 + vel.x * lbl_8056233C;
         f32 bz = *(volatile f32 *)((u8 *)arg2 + 8) + vel.z * lbl_8056233C;
         f32 ex = bx - m[9];
@@ -3181,7 +3181,7 @@ extern "C" void fn_8019F780(void *arg0) {
     if (probeContactTwice(body + 0x6c, &q, &hit, (s32)&nrm, (s32)&sp8, lbl_80562380 + *(f32 *)(self + 0x24)) != 0) {
         if (sp8 == 7) {
             if (self[0x4c] == 0) {
-                fn_8017B6D4((s32)body, &sp84, (s32)&hit);
+                velocityAtPoint((s32)body, &sp84, (s32)&hit);
                 fn_801B3B24(arg0, &hit, &sp84);
                 self[0x4c] = 1;
             }
@@ -3219,7 +3219,7 @@ extern "C" void fn_8019F780(void *arg0) {
                 dist = PSVECDotProduct(&delta, &nrm);
                 if (dist > k29) {
                     f32 d2, fac, push, lim, mag;
-                    fn_8017B6D4((s32)body, &sp60, (s32)&w);
+                    velocityAtPoint((s32)body, &sp60, (s32)&w);
                     d2 = PSVECDotProduct(&sp60, &nrm);
                     fac = -d2;
                     sp54.x = sp60.x + nrm.x * fac;
@@ -3286,7 +3286,7 @@ extern "C" void fn_8019F780(void *arg0) {
         f32 y, k3, k26, k24, f2, s, t;
         Vec a, b;
         y = (*(f32 *)(self + 0x50) - *(f32 *)(self + 0x38)) + *(f32 *)(self + 0x24);
-        fn_8017B6D4((s32)body, &a, (s32)(self + 0x34));
+        velocityAtPoint((s32)body, &a, (s32)(self + 0x34));
         t = lbl_8056238C * sCurrentGameTime;
         s = (f32)sin((f64)(f32)fn_8002EFB4(*(f32 *)(self + 0x34) + t * lbl_805622E8, lbl_80562390));
         y += lbl_80562398 * (s_floatOne + s);
