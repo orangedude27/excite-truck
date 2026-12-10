@@ -11,7 +11,7 @@ extern void fn_801282F4(void);
 extern void *operatorNewArray(u32, void *);
 extern void *simpleHeapAlloc(u32);
 extern void simpleHeapFree(u32);
-extern u8 lbl_8055D150, sBMemTag, lbl_8055D160;
+extern u8 lbl_8055D150, sBMemTag, sBHeapTag;
 extern int boundedSprintf(void *, int, const char *, ...);
 extern char *gameStrrchr(char *, int);
 extern void VideoObject_OpenMovie(void *);
@@ -973,7 +973,7 @@ extern void fn_801176FC(s32, void *);
     fn_801282EC(0x80);
     fn_801282F4();
     gSimpleHeapMem = operatorNewArray(0x600000, &sBMemTag);
-    heapHead = ((void *(*)(u32, void *))operatorNew)(0x10, &lbl_8055D160);
+    heapHead = ((void *(*)(u32, void *))operatorNew)(0x10, &sBHeapTag);
     if (heapHead != 0) {
         register void *freeBlock = gSimpleHeapMem;
         *(u32 *)((char *)heapHead + 0xC) = 0;
@@ -1326,7 +1326,7 @@ extern void fn_801282F4(void);
 extern void *simpleHeapAlloc(u32);
 extern void simpleHeapFree(u32);
 extern char lbl_8034CBD0[];
-extern u8 lbl_8055D150, sBMemTag, lbl_8055D160;
+extern u8 lbl_8055D150, sBMemTag, sBHeapTag;
 extern void *gSimpleHeap, *gSimpleHeapMem;
 /* Movie-layer query stub: always answers 0.  The movie player's wrapper
  * movieHasFinished hands it the handle stored in its MoviePlayInfo record (the one
