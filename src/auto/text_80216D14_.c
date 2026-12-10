@@ -1577,13 +1577,13 @@ extern "C" void fn_80218D54(void *menu, int widgetId) {
     }
 }
 #pragma cplusplus off
-extern void fn_80214D50(int);
+extern void playUiSound(int);
 void playUiKeySound(void *menuGroup, int key) {
     /* Play the UI key sound for `key` unless the suppression flag is set: keys 0xD/0x113 use sound 2, 0x1B uses sound 3, the rest sound 0. */
     if ((unsigned char)gUiKeySoundSuppressed != 0) return;
-    if (key == 0xD || (unsigned int)key == 0x113) fn_80214D50(2);
-    else if ((unsigned int)key == 0x1B) fn_80214D50(3);
-    else fn_80214D50(0);
+    if (key == 0xD || (unsigned int)key == 0x113) playUiSound(2);
+    else if ((unsigned int)key == 0x1B) playUiSound(3);
+    else playUiSound(0);
 }
 
 #pragma dont_inline reset

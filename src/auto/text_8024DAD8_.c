@@ -547,7 +547,7 @@ extern "C" s32 fn_8024EC3C(void) {
     extern s32 fn_80129800(void *, int);
     extern s32 fn_802E4A10(void);
     extern void suppressUiKeySound(void);
-    extern s32 fn_80214D50(s32);
+    extern s32 playUiSound(s32);
     s32 flagsSatisfied = 0;
     if (fn_80129800((void *)fn_802E4A10(), 5) != 0) {
         if (fn_80129800((void *)fn_802E4A10(), 6) != 0) flagsSatisfied = 1;
@@ -561,7 +561,7 @@ extern "C" s32 fn_8024EC3C(void) {
     return 1;
 do_fallback:
     suppressUiKeySound();
-    fn_80214D50(1);
+    playUiSound(1);
     return 0;
 }
 
@@ -1387,7 +1387,7 @@ extern "C" s32 fn_80250204(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
     typedef signed char s8;
     extern f32 s_floatEpsilon;
     extern void suppressUiKeySound(void);
-    extern s32 fn_80214D50(s32);
+    extern s32 playUiSound(s32);
 
     class Selector {
     public:
@@ -1681,7 +1681,7 @@ copy_c125_continue: ;
             fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_4);
         } else {
             suppressUiKeySound();
-            fn_80214D50(1);
+            playUiSound(1);
         }
         return 1;
     case 0x127: {
@@ -1846,7 +1846,7 @@ copy_c127_continue: ;
             fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_8);
         } else {
             suppressUiKeySound();
-            fn_80214D50(1);
+            playUiSound(1);
         }
         
         }return 1;
@@ -2021,7 +2021,7 @@ copy_c128_continue: ;
             }
         } else {
             suppressUiKeySound();
-            fn_80214D50(1);
+            playUiSound(1);
         }
         return 1;
     default:
@@ -2157,7 +2157,7 @@ extern void drawTexturedQuad(s32, s32, u32, f32, f32, f32, f32, f32, f32, f32, f
 
 #pragma cplusplus on
 extern "C" void suppressUiKeySound(void);
-extern "C" s32 fn_80214D50(s32);
+extern "C" s32 playUiSound(s32);
 extern "C" void fn_80255918(void *, s32);
 extern "C" void boundedSprintf(void *, s32, void *, ...);
 #pragma push
@@ -2236,7 +2236,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
         }
 
         suppressUiKeySound();
-        fn_80214D50(1);
+        playUiSound(1);
     done_1:
         return 1;
     }
@@ -2308,7 +2308,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
         }
 
         suppressUiKeySound();
-        fn_80214D50(1);
+        playUiSound(1);
     done_2:
         return 1;
     }

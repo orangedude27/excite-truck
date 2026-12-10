@@ -2040,7 +2040,7 @@ extern "C" f32 getFrameDeltaTime(void) {
 }
 
 #pragma use_lmw_stmw off
-extern "C" void fn_80214D50(s32 groupIndex) {
+extern "C" void playUiSound(s32 groupIndex) {
     #pragma opt_common_subs off
     struct Entry {
         s32 unk0;

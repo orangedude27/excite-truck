@@ -1863,7 +1863,7 @@ void fn_802491A8(const void *arg0)
   *((float *) (base + 0x2C)) += lbl_80563900 * (((float) (*((int *) (base + 0x28)))) - (*((float *) (base + 0x2C))));
 }
 #pragma pop
-/* Handle menu navigation input: adjust selected index at +0x28 within [0, count at +0x24), calling fn_80214D50(0) on move or (1) on boundary. */
+/* Handle menu navigation input: adjust selected index at +0x28 within [0, count at +0x24), calling playUiSound(0) on move or (1) on boundary. */
 s32 fn_80249334(void *menu, s32 input) {
     s32 *index = (s32 *)((char *)menu + 0x28);
 
@@ -1872,18 +1872,18 @@ s32 fn_80249334(void *menu, s32 input) {
         break;
     case 0x125:
         if (*index > 0) {
-            fn_80214D50(0);
+            playUiSound(0);
             *index = *index - 1;
         } else {
-            fn_80214D50(1);
+            playUiSound(1);
         }
         break;
     case 0x127:
         if (*index + 1 < *(s32 *)((char *)menu + 0x24)) {
-            fn_80214D50(0);
+            playUiSound(0);
             *index = *index + 1;
         } else {
-            fn_80214D50(1);
+            playUiSound(1);
         }
         break;
     }

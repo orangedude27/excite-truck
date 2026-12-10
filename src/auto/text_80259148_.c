@@ -17,7 +17,7 @@ extern unsigned char lbl_8055F67C;
 
 extern float lbl_80563AE8;
 extern void suppressUiKeySound(void);
-extern void fn_80214D50(int);
+extern void playUiSound(int);
 extern unsigned char *getAchievementLevelName(int, int);
 extern int boundedSprintf(char *, int, const char *, int);
 extern const char sLevelFmt[];
@@ -1652,7 +1652,7 @@ prev_done:
                         getAchievementLevelName(button->achievement, button->level));
         } else {
             suppressUiKeySound();
-            fn_80214D50(1);
+            playUiSound(1);
         }
         return 1;
     case 0x126:  // one level up
@@ -1695,7 +1695,7 @@ next_done:
                         getAchievementLevelName(button->achievement, button->level));
         } else {
             suppressUiKeySound();
-            fn_80214D50(1);
+            playUiSound(1);
         }
         return 1;
     default:
@@ -2060,7 +2060,7 @@ int handleAchievementRowInput(void *self, int input) {
                 break;
             }
         }
-        fn_80214D50(1);
+        playUiSound(1);
         return 0;
     case 0x1B:
         if (row->flagC4 == 0) {

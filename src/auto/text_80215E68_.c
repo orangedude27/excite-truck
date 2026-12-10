@@ -534,7 +534,7 @@ void fn_802168EC(void *parent, void *child, int id) {
 }
 
 extern s32 getGamePadState(void);
-extern void fn_80214D50(s32);
+extern void playUiSound(s32);
 extern void fn_8023660C(void);
 extern void gxResetFrameCopyState(s32);
 extern void fn_80127A84(void *, void *, void *);
@@ -568,7 +568,7 @@ s32 fn_802168F0(void *arg0) {
     s32 old = lbl_8055EF78;
     lbl_8055EF78 = old + 1;
     if (getGamePadState() != 0) return -1;
-    if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) fn_80214D50(5);
+    if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) playUiSound(5);
     else fn_8023660C();
     gxResetFrameCopyState(0);
     *(u8 *)&lbl_8055EF98 = 1;
@@ -629,7 +629,7 @@ s32 fn_802168F0(void *arg0) {
     f31 = f30 / f2;
     if ((f32)__fabs(sp[1]) <= s_floatEpsilon) f30 = lbl_80563458;
     lbl_8055EF94 = f30;
-    if (*(u8 *)&lbl_8055EF99 == 0) fn_80214D50(4);
+    if (*(u8 *)&lbl_8055EF99 == 0) playUiSound(4);
     else *(u8 *)&lbl_8055EF99 = 0;
     f28 = lbl_80563458;
     for (;;) {
@@ -665,7 +665,7 @@ s32 fn_802168F0(void *arg0) {
 #pragma pop
 
 extern char lbl_8055EF99;
-/* Set the one-shot flag that suppresses the next fn_80214D50(4) speaker-volume
+/* Set the one-shot flag that suppresses the next playUiSound(4) speaker-volume
    refresh in the screen update; that update clears the flag once it is used. */
 void fn_80216CA8(void) {
 #define sSkipSpeakerRefresh lbl_8055EF99

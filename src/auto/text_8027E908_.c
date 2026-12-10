@@ -1459,7 +1459,7 @@ extern "C" int fn_802808D0(void) {
         }
     };
     extern int fn_80019714(void);
-    extern int fn_80214D50(int);
+    extern int playUiSound(int);
     extern void boundedSprintf();
     extern void fn_80236954(char *);
     extern char lbl_80348480[];
@@ -1486,7 +1486,7 @@ extern "C" int fn_802808D0(void) {
             return 1;
         }
         suppressUiKeySound();
-        fn_80214D50(1);
+        playUiSound(1);
         return 0;
     }
     suppressUiKeySound();

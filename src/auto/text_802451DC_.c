@@ -165,7 +165,7 @@ void fn_802452E4(struct MenuTextContext *context) {
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" int fn_80214D50(int);
+extern "C" int playUiSound(int);
 extern "C" int fn_80245360(int *a, struct Menu *b)
 {
   int sp8;
@@ -317,7 +317,7 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
         case 0x126:
           if (selected > 0)
           {
-            fn_80214D50(0);
+            playUiSound(0);
             selected--;
           }
           break;
@@ -325,13 +325,13 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
         case 0x128:
           if ((selected + 1) < b->count)
           {
-            fn_80214D50(0);
+            playUiSound(0);
             selected++;
           }
           break;
 
         case 0xd:
-          fn_80214D50(2);
+          playUiSound(2);
           return *((int *)((((char *)b) + 0x1C) + (selected * 8)));
       }
     }
@@ -494,7 +494,7 @@ void fn_8024590C(int *a, int *b)
 #pragma pop
 
 extern int fn_8012C33C(void *, void *);
-extern int fn_80214D50(int);
+extern int playUiSound(int);
 extern char lbl_8034308C[];
 #pragma cplusplus on
 extern "C" void fn_80245CC8(void *object) {
@@ -520,7 +520,7 @@ extern "C" void fn_80245CC8(void *object) {
 /* Close/deactivate this UI/dialog object: clear active flag (offset 0x1C),
  * if the layout/subobject was not successfully loaded (0x1D == 0) invoke
  * virtual slot 1 on the embedded subobject at offset +4, then notify the
- * UI system (fn_80214D50) with reason 4. */
+ * UI system (playUiSound) with reason 4. */
 extern "C" void fn_80245D2C(void *object) {
     unsigned char layoutLoaded;
 
@@ -535,7 +535,7 @@ extern "C" void fn_80245D2C(void *object) {
         };
         ((VSubobject *)((char *)object + 4))->f1();
     }
-    fn_80214D50(4);
+    playUiSound(4);
 }
 
 #pragma push
@@ -692,7 +692,7 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
     frame.args[1] = (unsigned int)&frame.cfg[0];
     fn_80216CA8();
     if (((int *)a1)[2]) {
-        fn_80214D50(5);
+        playUiSound(5);
     }
     runDescriptorUiFlow((int *)frame.args, -999, -999, 1);
     *(void **)((char *)a0 + 0x20) = 0;
