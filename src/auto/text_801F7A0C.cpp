@@ -898,20 +898,22 @@ extern "C" void *sSoundDITag;
 extern u8 sSoundDIVT[];
 #pragma scheduling invalid_target
 extern "C" void *createSoundDI(void) {
-    /* Allocate and initialize a SoundDI object (0x10C bytes): set initial/final vtables,
-     * default fields, fill the first 0x30 bytes with 0x61, and mark index -1. */
+    /* Creator for "sound"-type placed objects (a row of placedObjectCreators, matched by
+     * fn_801F815C): allocate the 0x10C-byte SoundDI object, initialize it like fn_801F92AC
+     * (base dispatch table, default fields, 0x61-filled name/model buffers, -1 index),
+     * then switch +0x108 to the sound vtable sSoundDIVT. */
     F92Obj *obj = (F92Obj *)operatorNew(0x10C, &sSoundDITag);
     if (obj) {
-        f32 b = gDefaultDropHeight;
-        f32 a = gZero;
+        f32 dropHeight = gDefaultDropHeight;
+        f32 zero = gZero;
         obj->w108 = sPlacedObjInitVT;
         obj->w78 = 0;
-        obj->f7c = a;
-        obj->f80 = a;
+        obj->f7c = zero;
+        obj->f80 = zero;
         obj->w104 = 0;
         obj->f24 = 0;
         obj->f20 = 0;
-        obj->f28 = b;
+        obj->f28 = dropHeight;
         obj->b60 = 1;
         memset(obj, 0x61, 0x20);
         memset((char *)obj + 0x61, 0x61, 0x10);
