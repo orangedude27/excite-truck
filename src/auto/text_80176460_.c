@@ -233,7 +233,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   fn_80177790();
 }
 #pragma opt_common_subs reset
-/* Shuts down the physics module: unregisters its update callback, clears state, runs subsystem shutdown steps, frees the physics heap/work buffers, resets scene timing, and marks the module inactive. (renames unavailable: fn_801765B8->Physics_Shutdown, lbl_8055E3F4->sPhysicsState, lbl_8055E3E0->sPhysicsHeapBlock, lbl_8055E3DC->sPhysicsWorkBuffer, lbl_8055E3BC->sPhysicsModuleActive) */
+/* Shuts down the physics module: unregisters its update callback, clears state, runs subsystem shutdown steps, frees the physics heap/work buffers, resets scene timing, and marks the module inactive. */
 void fn_801765B8(void) {
     fn_801777C0();
     lbl_8055E3F4 = 0;
