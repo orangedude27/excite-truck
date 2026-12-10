@@ -1663,7 +1663,7 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
 
 #pragma push
 #pragma processor gekko
-#pragma scheduling on
+#pragma scheduling 603
 #pragma opt_lifetimes on
 void fn_802C74D8(int arg0, void *arg1, int arg2) {
     struct LocalResult {
