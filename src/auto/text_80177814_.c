@@ -1719,7 +1719,7 @@ static int s_fn80179824_vec2[0x1004 / 4];
 
 #pragma push
 extern int isReplayModeActive();
-extern int fn_8026A368(int);
+extern int getCameraMode(int);
 extern void fn_802678E8(void *, int);
 extern void fillRaceStateSnapshot(void *);
 extern void populateDamageCarSlots(void *);
@@ -1773,7 +1773,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     arg = p->racerBlock;
     p->count394 = lbl_8055E440;
     p->sub384 = s_fn80179824_sub0;
-    if (isReplayModeActive() == 0 || ((int (*)(int))isSpecialGameMode)(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
+    if (isReplayModeActive() == 0 || ((int (*)(int))isSpecialGameMode)(getCameraMode(0)) != 0 || isReplayMode() != 0) {
         p->count394 = 1;
     }
     lbl_8055E444 = (void *)p->count394;

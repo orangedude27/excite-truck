@@ -2362,7 +2362,7 @@ int getCameraSubject(int cameraIndex) {
 }
 void *fn_80267EE4();
 /* Return the active mode (Camera.mode) of the given camera: 0..0x21, 10 = unset. */
-int fn_8026A368(int cameraIndex) {
+int getCameraMode(int cameraIndex) {
     return ((Camera *)fn_80267EE4(cameraIndex))->mode;
 }
 /* Return a pointer to the primary camera's transform matrix (camera 0); callers
