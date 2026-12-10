@@ -2197,84 +2197,103 @@ extern "C" char lbl_8055B830;
 extern "C" char lbl_8055B838;
 extern "C" char lbl_8055B83C;
 extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    typedef struct { s32 f0, f1, f2, f3, f4; } Ctx802;
-    s32 stack[47];
-    s32 *values;
-    Ctx802 *ctx;
-    s32 state, result, zero;
-    s32 ctx2, ctx3, ctx4;
-    s32 value0, value1, value2, value3, value4;
-    s32 label0, labelA, labelB, labelC, labelD, labelE;
+    struct Header {
+        s32 v[5];
+    };
+    struct DialogObj {
+        void *vtable;
+        s32 pad[4];
+        s32 unk14;
+        u8 flag;
+        u8 pad19[3];
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct Menu {
+        struct MenuEntry entries[6];
+        struct Header footer;
+    };
+    struct Menu menu;
+    struct DialogObj obj;
+    struct Header header;
+    s32 state;
+    s32 result;
 
     state = fn_802168E4();
     if (state != 0) {
         hideActiveWindowGroup(0x1F);
     }
-    *(u8 *)((u8 *)stack + 0x2C) = (u8)arg3;
-    ctx2 = (ctx = (Ctx802 *)lbl_802F9ECC)->f2;
-    stack[2] = ctx2;
-    values = lbl_80490510;
-    value0 = values[0];
-    value1 = values[1];
-    value2 = values[2];
-    value4 = values[4];
-    value3 = values[3];
-    label0 = (s32)lbl_8033D420;
-    labelA = (s32)&lbl_8055B6A8;
-    labelB = (s32)&lbl_8055B824;
-    labelC = (s32)&lbl_8055B830;
-    labelD = (s32)&lbl_8055B838;
-    labelE = (s32)&lbl_8055B83C;
-    zero = 0;
 
-    stack[5] = label0;
-    stack[13] = 5;
-    stack[14] = (s32)&stack[5];
-    stack[12] = labelA;
-    stack[15] = zero;
-    stack[16] = zero;
-    stack[10] = zero;
-    stack[17] = labelB;
-    stack[18] = 3;
-    stack[19] = arg0;
-    stack[20] = 4;
-    stack[21] = zero;
-    stack[23] = 3;
-    stack[22] = labelC;
-    stack[24] = arg1;
-    stack[25] = 4;
-    stack[26] = zero;
-    stack[28] = zero;
-    stack[27] = labelD;
-    stack[29] = zero;
-    stack[31] = zero;
-    stack[30] = -2;
-    stack[33] = zero;
-    stack[32] = labelE;
-    stack[34] = zero;
-    stack[35] = -3;
-    stack[36] = zero;
-    stack[38] = 6;
-    stack[37] = (s32)&lbl_8055B860;
-    stack[39] = zero;
-    stack[40] = -3;
-    stack[41] = 0x1B;
-    stack[42] = value0;
-    stack[43] = value1;
-    stack[44] = value2;
-    stack[45] = value3;
-    stack[46] = value4;
-    value1 = ctx->f0;
-    ctx3 = ctx->f3;
-    ctx4 = ctx->f4;
-    stack[0] = value1;
-    stack[3] = ctx3;
-    stack[4] = ctx4;
-    stack[1] = (s32)&stack[12];
-    stack[2] = arg2;
+    obj.flag = (u8)arg3;
+    {
+        register void *sNo = &lbl_8055B83C;
+        register void *sYes = &lbl_8055B838;
+        register void *sMsg = &lbl_8055B830;
+        register void *sTitle = &lbl_8055B824;
+        register s32 cZero = 0;
+        register s32 cFour = 4;
+        register s32 cThree = 3;
+        register s32 cNeg2 = -2;
+        register s32 cNeg3 = -3;
+        register s32 cSix = 6;
+        register void *sEmpty = &lbl_8055B860;
+        register s32 cKey = 0x1B;
 
-    result = (runDescriptorUiFlow((void *)stack, -0x3E7, -0x3E7, 1,
-                          ctx3, value1, value4, value3) + 2) == 0;
+        obj.vtable = lbl_8033D420;
+        obj.unk14 = cZero;
+
+        menu.entries[0].label = &lbl_8055B6A8;
+        menu.entries[0].type = 5;
+        menu.entries[0].value = &obj;
+        menu.entries[0].flags = cZero;
+        menu.entries[0].id = cZero;
+
+        menu.entries[1].type = cThree;
+        menu.entries[1].label = sTitle;
+        menu.entries[1].value = (void *)arg0;
+        menu.entries[1].flags = cFour;
+        menu.entries[1].id = cZero;
+
+        menu.entries[2].type = cThree;
+        menu.entries[2].label = sMsg;
+        menu.entries[2].value = (void *)arg1;
+        menu.entries[2].flags = cFour;
+        menu.entries[2].id = cZero;
+
+        menu.entries[3].type = cZero;
+        menu.entries[3].label = sYes;
+        menu.entries[3].value = (void *)cZero;
+        menu.entries[3].flags = cNeg2;
+        menu.entries[3].id = cZero;
+
+        menu.entries[4].type = cZero;
+        menu.entries[4].label = sNo;
+        menu.entries[4].value = (void *)cZero;
+        menu.entries[4].flags = cNeg3;
+        menu.entries[4].id = cZero;
+
+        menu.entries[5].type = cSix;
+        menu.entries[5].label = sEmpty;
+        menu.entries[5].value = (void *)cZero;
+        menu.entries[5].flags = cNeg3;
+        menu.entries[5].id = cKey;
+    }
+
+    menu.footer.v[0] = lbl_80490510[0];
+    menu.footer.v[1] = lbl_80490510[1];
+    menu.footer.v[2] = lbl_80490510[2];
+    menu.footer.v[3] = lbl_80490510[3];
+    menu.footer.v[4] = lbl_80490510[4];
+    header = *(struct Header *)lbl_802F9ECC;
+    header.v[1] = (s32)&menu;
+    header.v[2] = arg2;
+
+    result = (((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(header.v, -999, -999, 1) + 2) == 0;
     if (state != 0) {
         showActiveWindowGroup(0x1F);
     }
@@ -2433,7 +2452,7 @@ extern "C" void fn_80215418(void) {
  * at +0x244 (fn_802158F0).  A widget that reads a live value overrides it to
  * subscribe to that value -- fn_8021D154, fn_802208EC, fn_8022071C and
  * fn_8021F7EC all register (group +0x2C, id) with fn_80217BD8, cache the entry
- * and watch it through fn_80219440.  The base widget watches nothing, so the
+ * and watch it through addWidgetNotifyData.  The base widget watches nothing, so the
  * default does nothing. */
 extern "C" void fn_8021541C(void *widget) {
 

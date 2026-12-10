@@ -538,7 +538,7 @@ extern "C" int lbl_8033FA28[];
 extern "C" void releaseTextureRef(int);
 extern "C" char lbl_8033DFB4[];
 extern "C" s32 fn_80128668(void *);
-extern "C" void fn_80219440(void *, s32, void *, s32);
+extern "C" void addWidgetNotifyData(void *, s32, void *, s32);
 extern "C" void freeNewArrayBlock(s32);
 extern "C" int lbl_8033F4B8[];
 extern "C" int lbl_8033FB38[];
@@ -569,7 +569,7 @@ extern "C" void *fn_80219568(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void updateWidgetBounds(void *);
 extern "C" u8 lbl_8033F3B0[];
 extern "C" u8 lbl_8033F434[];
-extern "C" void fn_80219440(void *, s32, void *, s32);
+extern "C" void addWidgetNotifyData(void *, s32, void *, s32);
 extern f32 oneScalar;
 extern "C" f32 zeroScalar;
 extern "C" void fn_802C5280(void *, s32, s32, s32, s32, void *);
@@ -960,7 +960,7 @@ extern "C" void UIWindow_FadeOutSlot(void *obj, f32 value) {
 
 #pragma dont_inline on
 /* Store a copy of widget notification data in the object's old-data list. */
-extern "C" void fn_80219440(void *self, s32 tag, void *data, s32 size) {
+extern "C" void addWidgetNotifyData(void *self, s32 tag, void *data, s32 size) {
     void *copy = (void *)operatorNewArray((void *)size, lbl_8033D878);
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x34) = tag;
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x30) = (s32)data;
@@ -1118,7 +1118,7 @@ extern "C" void *fn_80219870(void *object, s32 arg1, s32 arg2, char *name, s32 a
     *(void **)object = lbl_8033F768;
     strcpy((char *)object + 0x258, name);
     *(s32 *)((u8 *)object + 0x254) = arg4;
-    fn_80219440(object, 0, (void *)arg4, 1);
+    addWidgetNotifyData(object, 0, (void *)arg4, 1);
     updateWidgetBounds(object);
     return object;
 }
@@ -1146,7 +1146,7 @@ extern "C" void *fn_8021995C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)((u8 *)arg0 + 0x254) = arg5;
     *(void **)arg0 = lbl_8033F4B8;
     if (arg5 != 0) {
-        fn_80219440(arg0, 0, (void *)arg5, 4);
+        addWidgetNotifyData(arg0, 0, (void *)arg5, 4);
     }
     return arg0;
 }
@@ -1227,7 +1227,7 @@ extern char lbl_8033D8B8[];
     #define GTexFontHeight fn_80232B70 /* gText: a font's nominal glyph height */
     #define GTexMeasure    getTextWidth /* gText: how wide a string is in a font */
     #define ArtSetLoad     ArtSetGet /* the ArtSet picture set of a resource name */
-    #define WatchValue     fn_80219440 /* start following the value at a pointer */
+    #define WatchValue     addWidgetNotifyData /* start following the value at a pointer */
     #define FLOAT_ONE      oneScalar /* 1.0f */
     #define UNKNOWN_KIND   lbl_8033D8B8 /* "ArtWidget: unknown type %d" */
 
@@ -1622,7 +1622,7 @@ extern "C" void *fn_8021A77C(void *self, s32 x, s32 y, s32 cursorId, s32 cursorP
     *(void **)self = lbl_8033F324;
     *(s32 *)((u8 *)self + 0x258) = cursorId;
     if (cursorPtr != 0) {
-        fn_80219440(self, 0, (void *)cursorPtr, 4);
+        addWidgetNotifyData(self, 0, (void *)cursorPtr, 4);
     }
     return self;
 }
@@ -1642,7 +1642,7 @@ extern "C" s32 fn_8021A804(void *widget, s32 message) {
  * lbl_8033F298, UI layout node types 16 and 27 in fn_80211690) and by the plain
  * fn_8021A77C (vtable lbl_8033F324), which watches only the cursor.  The base
  * widget (fn_80222340) keeps its box at +0x04/+0x08, the values it watches at
- * +0x30 (stride 0x10, count +0x230, added by fn_80219440), the drawer that
+ * +0x30 (stride 0x10, count +0x230, added by addWidgetNotifyData), the drawer that
  * names the graphic to draw at +0x244 and where to draw it at
  * +0x248/+0x24C/+0x250.  This class adds the binding: +0x254 points at the
  * selection the menu cursor writes and +0x258 is the entry this widget stands
@@ -1659,7 +1659,7 @@ extern "C" int lbl_8033F298[];
 /* Builds a cursor-bound icon widget at (x, y): the drawer names the graphic it
  * shows, cursor is the selection this menu entry is bound to and cursorId the
  * value that selects it.  Both the selection (tag 0, only when there is one)
- * and the UI mode byte (tag 1) are handed to fn_80219440 to watch, so the
+ * and the UI mode byte (tag 1) are handed to addWidgetNotifyData to watch, so the
  * widget is told when either changes. */
 extern "C" void *fn_8021A808(void *object, s32 x, s32 y, s32 cursorId, s32 *cursor, s32 drawer) {
     CursorIconWidget *widget = (CursorIconWidget *)object;
@@ -1669,9 +1669,9 @@ extern "C" void *fn_8021A808(void *object, s32 x, s32 y, s32 cursorId, s32 *curs
     *(void **)object = lbl_8033F298;
     widget->cursorId = cursorId;
     if (cursor != 0) {
-        fn_80219440(object, 0, cursor, 4);
+        addWidgetNotifyData(object, 0, cursor, 4);
     }
-    fn_80219440(object, 1, fn_80216708(), 1);
+    addWidgetNotifyData(object, 1, fn_80216708(), 1);
     return object;
 }
 
@@ -2338,7 +2338,7 @@ extern "C" void initColumnWidget(void *column, s32 width, s32 areaHeight, s32 ta
     *(s32 *)((u8 *)column + 0x244) = style;
     style = UIStyle_getTextHeight(style, &SAMPLE_TEXT_FOO) - 0x17;
     *(s32 *)((u8 *)column + 0x260) = style / 2;
-    fn_80219440(column, 0, (u8 *)table + 0x24, 4);
+    addWidgetNotifyData(column, 0, (u8 *)table + 0x24, 4);
     fn_8022D924((void *)table, areaHeight / lineHeight);
 }
 
@@ -2440,7 +2440,7 @@ extern "C" void fn_8021BD48(void *widget, s32 textStyle) {
  * UI layout node type 7, alloc tag lbl_8033CAE8 + 0x44C) and by fn_8021BD98
  * (vtable lbl_8033EF68).  The base widget (constructUiWidgetBase / fn_80219568) keeps its box
  * at +0x04/+0x08 (left/top) and +0x10, the values it watches at +0x30 (stride 0x10,
- * count +0x230, added by fn_80219440), a text scroll offset at +0x244/+0x248, a draw
+ * count +0x230, added by addWidgetNotifyData), a text scroll offset at +0x244/+0x248, a draw
  * style at +0x250 and a redraw request at +0x234.  This class adds the readout
  * itself: the value to show, the sprintf format to print it with, the scale/offset
  * that turn the value into the shown number, and the text.  fn_8021CEEC's class
@@ -2471,7 +2471,7 @@ extern "C" __declspec(align(32)) char lbl_8033EF68[];
 /* Builds a floating-point text readout: after the base widget's box it installs this
    class' vtable and the readout itself - the f32 to watch, the sprintf format to
    print it with and the scale/offset that turn it into the shown number - starts
-   watching the value through fn_80219440 and prints it once. */
+   watching the value through addWidgetNotifyData and prints it once. */
 extern "C" void *fn_8021BD98(void *object, s32 x, s32 y, void *value, const char *format,
                              s32 style, f32 scale, f32 offset) {
     TextReadoutWidget *widget = (TextReadoutWidget *)object;
@@ -2483,7 +2483,7 @@ extern "C" void *fn_8021BD98(void *object, s32 x, s32 y, void *value, const char
     widget->offset = offset;
     widget->format = format;
     widget->text[0] = 0;
-    fn_80219440(object, 0, value, 4);
+    addWidgetNotifyData(object, 0, value, 4);
     fn_8021BE48(object);
     return object;
 }
@@ -2539,7 +2539,7 @@ extern "C" void *initSelectorWidget(void *widget, s32 x, s32 y, void *selector, 
     *(s32 *)((u8 *)widget + 0x2B8) = boundY;
     ((SelectorData *)selector)->GetData(&data, &size);
     if (size > 0)
-        fn_80219440(widget, 0, (void *)data, size);
+        addWidgetNotifyData(widget, 0, (void *)data, size);
     refreshSelectorWidget(widget);
     *(s32 *)((u8 *)widget + 0x2A8) = 0;
     *(s32 *)((u8 *)widget + 0x2AC) = packCellId(x, y);
@@ -2559,7 +2559,7 @@ extern "C" void fn_8021BF90(void *widget) {
         handle = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C),
                              *(s32 *)((u8 *)widget + 0x2AC), widget);
         *(void **)((u8 *)widget + 0x2A8) = handle;
-        ((void (*)(void *, s32, void *, s32))fn_80219440)(widget, 1, handle, 4);
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, handle, 4);
     }
 }
 
@@ -2736,7 +2736,7 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
     *(u8 *)((u8 *)self + 0x2D0) = 0;
     ((SelectorCallback *)selectorObj)->Call(&textPtr, &textLen);
     if (textLen > 0) {
-        fn_80219440(self, 0, (void *)textPtr, textLen);
+        addWidgetNotifyData(self, 0, (void *)textPtr, textLen);
     }
     fn_8021C6D0(self);
     *(s32 *)((u8 *)self + 0x2A8) = 0;
@@ -2746,14 +2746,14 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
 
 /* If active (fn_80129BC4), inserts the pair (field +0x2C, field +0x2AC) for self
  * into the table via fn_80217BD8, stores the result at +0x2A8, and notifies via
- * fn_80219440 with tag 1 and size 4. */
+ * addWidgetNotifyData with tag 1 and size 4. */
 extern "C" void fn_8021C478(void *self) {
     void *value;
     if (fn_80129BC4() != 0) {
         value = fn_80217BD8(*(s32 *)((u8 *)self + 0x2C),
                             *(s32 *)((u8 *)self + 0x2AC), self);
         *(void **)((u8 *)self + 0x2A8) = value;
-        ((void (*)(void *, s32, void *, s32))fn_80219440)(self, 1, value, 4);
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(self, 1, value, 4);
     }
 }
 
@@ -2973,7 +2973,7 @@ extern "C" int lbl_8033D934[];
     *(u8 *)((u8 *)obj + 0x244) = 0;
     ((Arg5Type *)resource)->get_dims(&width, &height);
     if (height > 0)
-        fn_80219440(obj, 0, (void *)width, height);
+        addWidgetNotifyData(obj, 0, (void *)width, height);
     *(s32 *)((u8 *)obj + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D924);
     *(s32 *)((u8 *)obj + 0x250) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D934);
     s32 imageWidth = ((s32 (*)(void))gxGetImageWidth)();
@@ -3182,7 +3182,7 @@ extern "C" void *fn_8021CEEC(void *object, s32 arg1, s32 arg2, s32 arg3, s32 arg
     *(f32 *)((u8 *)object + 0x258) = y;
     *(s32 *)((u8 *)object + 0x260) = arg4;
     *(u8 *)((u8 *)object + 0x264) = 0;
-    fn_80219440(object, 0, (void *)arg3, 4);
+    addWidgetNotifyData(object, 0, (void *)arg3, 4);
     fn_8021CF9C(object);
     return object;
 }
@@ -3234,7 +3234,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
         optionTable[(*(u32 *)((u8 *)obj + 0x258))++] = option;
     }
 
-    fn_80219440(obj, 0, (void *)selectedIndexPtr, 4);
+    addWidgetNotifyData(obj, 0, (void *)selectedIndexPtr, 4);
     fn_8021D61C(obj);
     *(s32 *)((u8 *)obj + 0x2BC) = 0;
     *(s32 *)((u8 *)obj + 0x2C0) = packCellId(left, top);
@@ -3249,7 +3249,7 @@ extern "C" void fn_8021D154(void *widget) {
         entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C),
                             *(s32 *)((u8 *)widget + 0x2C0), widget);
         *(void **)((u8 *)widget + 0x2BC) = entry;
-        ((void (*)(void *, s32, void *, s32))fn_80219440)(widget, 1, entry, 4);
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
 }
 
@@ -3527,7 +3527,7 @@ extern "C" void fn_8021D878(void *widget) {
     if (fn_80129BC4() != 0) {
         entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
         *(void **)((u8 *)widget + 0x258) = entry;
-        ((void (*)(void *, s32, void *, s32))fn_80219440)(widget, 1, entry, 4);
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
 }
 
@@ -3787,11 +3787,11 @@ extern "C" void paintValueRows(u8 *self) {
     if (value) {
         *(u32 *)value = *(u32 *)((u8 *)optionTable + 8);
         *(s32 *)((u8 *)value + 4) = *(s32 *)((u8 *)self + 0x254);
-        fn_80219440(self, 0, value, 0xC);
+        addWidgetNotifyData(self, 0, value, 0xC);
         fn_8021E7D4(self);
     }
-    fn_80219440(self, 0, (u8 *)indexPtr, 4);
-    fn_80219440(self, 0, (u8 *)optionTable + 0xC, 4);
+    addWidgetNotifyData(self, 0, (u8 *)indexPtr, 4);
+    addWidgetNotifyData(self, 0, (u8 *)optionTable + 0xC, 4);
     return self;
 }
 #pragma pop
@@ -4212,7 +4212,7 @@ extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 hei
     fields[0x244 / 4] = 0;
     fields[0xA5C / 4] = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D978);
     fields[0x250 / 4] = strlen(textBuffer);
-    fn_80219440(self, 0, textBuffer, fields[0x248 / 4] * fields[0x24C / 4]);
+    addWidgetNotifyData(self, 0, textBuffer, fields[0x248 / 4] * fields[0x24C / 4]);
     if (fields[0xA60 / 4] != 0) {
         s32 sliderHeight = gxGetImageHeight(fields[0xA60 / 4]);
         setWidgetEdges(self, ((Vf78 *)self)->get(), sliderHeight);
@@ -4492,7 +4492,7 @@ extern "C" void *fn_8021F394(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(void **)arg0 = lbl_8033E8FC;
     *(s32 *)((u8 *)arg0 + 0x270) = arg4;
     writeControlBindingText((u8 *)arg0 + 0x254, 0x18, arg4);
-    fn_80219440(arg0, 0, (void *)arg4, 0x10);
+    addWidgetNotifyData(arg0, 0, (void *)arg4, 0x10);
     updateWidgetBounds(arg0);
     return arg0;
 }
@@ -4667,7 +4667,7 @@ extern "C" char sliderFillImageName[];
     end = *(s32 *)((u8 *)self + 0x10);
     if (end - len > count) count = end - len;
     ((void (*)(void *, s32, s32))setWidgetEdges)(self, ((Vf78 *)self)->get() - 1, count);
-    ((void (*)(void *, s32, void *, s32))fn_80219440)(self, 0, (void *)valuePtr, 4);
+    ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(self, 0, (void *)valuePtr, 4);
     slider->cursorPtr = 0;
     slider->cursorId = packCellId(left, top);
 
@@ -4678,7 +4678,7 @@ extern "C" char sliderFillImageName[];
 }
 #pragma pop
 /* Initialize this object's cached handle (+0x274) from table entry +0x278
- * under key +0x2C when fn_80129BC4() allows, then register it via fn_80219440
+ * under key +0x2C when fn_80129BC4() allows, then register it via addWidgetNotifyData
  * with tag 1 and size 4. */
 extern "C" void fn_8021F7EC(void *object) {
     void *handle;
@@ -4687,7 +4687,7 @@ extern "C" void fn_8021F7EC(void *object) {
         handle = fn_80217BD8(*(s32 *)((u8 *)object + 0x2C),
                              *(s32 *)((u8 *)object + 0x278), object);
         *(void **)((u8 *)object + 0x274) = handle;
-        ((void (*)(void *, s32, void *, s32))fn_80219440)(object, 1, handle, 4);
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(object, 1, handle, 4);
     }
 }
 
@@ -5166,7 +5166,7 @@ extern "C" void fn_8022071C(void *widget) {
     if (fn_80129BC4() != 0) {
         entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
         *(void **)((u8 *)widget + 0x258) = entry;
-        ((void (*)(void *, s32, void *, s32))fn_80219440)(widget, 1, entry, 4);
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
 }
 
@@ -5178,7 +5178,7 @@ extern "C" void fn_8022071C(void *widget) {
     *(void **)self = sliderBarWidgetVtable;
     *(s32 *)((u8 *)self + 0x250) = minValue;
     *(s32 *)((u8 *)self + 0x254) = maxValue;
-    fn_80219440(self, 0, (void *)valuePtr, 4);
+    addWidgetNotifyData(self, 0, (void *)valuePtr, 4);
     *(s32 *)((u8 *)self + 0x248) = ((s32 (*)(void *))gxGetImageArt)(sliderTrackImageName);
     *(s32 *)((u8 *)self + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(sliderFillImageName);
     if (*(s32 *)((u8 *)self + 0x248) != 0) {
@@ -5234,7 +5234,7 @@ extern "C" void fn_802208EC(void *widget) {
         entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C),
                             *(s32 *)((u8 *)widget + 0x260), widget);
         *(void **)((u8 *)widget + 0x25C) = entry;
-        ((void (*)(void *, s32, void *, s32))fn_80219440)(widget, 1, entry, 4);
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
 }
 
@@ -5449,7 +5449,7 @@ extern "C" void fn_80220E08(void *widget, s32 canvasState) {
     }
     *(s32 *)(p + 0x244) = value;
     *(s32 *)(p + 0x254) = mode;
-    fn_80219440(arg0, 0, (void *)value, 0xC);
+    addWidgetNotifyData(arg0, 0, (void *)value, 0xC);
     *(u8 *)(p + 0x250) = 0;
     return arg0;
 }
@@ -5827,7 +5827,7 @@ extern "C" void fn_80221E7C(void *parent) {
  * which the manager copies and records for change notification.
  */
 extern "C" void registerPanelField(void *panel, s32 fieldId, void *value, s32 size) {
-    fn_80219440(*(void **)((u8 *)panel + 0x14), fieldId, value, size);
+    addWidgetNotifyData(*(void **)((u8 *)panel + 0x14), fieldId, value, size);
 }
 #pragma dont_inline reset
 extern "C" char lbl_8033DA2C[];
@@ -5998,7 +5998,7 @@ fail_x:
 }
 
 #pragma diag_default 1735
-extern "C" void fn_80219440(void *arg0, s32 arg1, void *arg2, s32 arg3);
+extern "C" void addWidgetNotifyData(void *arg0, s32 arg1, void *arg2, s32 arg3);
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void *fn_80222340(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -6833,9 +6833,9 @@ extern "C" void *fn_80223800(void *self, s32 arg1, s32 arg2, s32 arg3, void *par
     *(void **)((u8 *)self + 0x420) = param;
     *(void **)self = lbl_8033E458;
     if (param != 0) {
-        fn_80219440(self, 0, param, 4);
+        addWidgetNotifyData(self, 0, param, 4);
     }
-    fn_80219440(self, 1, fn_80216708(), 1);
+    addWidgetNotifyData(self, 1, fn_80216708(), 1);
     return self;
 }
 
@@ -7395,7 +7395,7 @@ extern "C" void fn_8022455C(void *arg0) {
        as a "WidgetNotify::old_data" record (tag 0) so the change can be observed/notified. */
     void *result = (void *)fn_80217BD8(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x254), arg0);
     *(void **)((u8 *)arg0 + 0x258) = result;
-    fn_80219440(arg0, 0, result, 4);
+    addWidgetNotifyData(arg0, 0, result, 4);
     ((Dummy2455C *)arg0)->d27(0, 0);
 }
 
@@ -7536,7 +7536,7 @@ after_state_update:
 // ---------------------------------------------------------------------------
 // One handler of the menu widget that tracks an entry of the list its owner
 // holds at +0x2C (fn_80217BD8 makes the tracking object for an id and
-// fn_80219440 links it in; fn_8022455C is what stores it here).  Of the
+// addWidgetNotifyData links it in; fn_8022455C is what stores it here).  Of the
 // fields this handler touches:
 //
 //   +0x250 s32          the value handed to the confirm callback
@@ -7983,7 +7983,7 @@ extern "C" void fn_802258C8(void *arg0) {
 
     entry = fn_80217BD8(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x280), arg0);
     *(void **)((u8 *)arg0 + 0x27C) = entry;
-    fn_80219440(arg0, 1, entry, 4);
+    addWidgetNotifyData(arg0, 1, entry, 4);
 }
 
 #pragma pop
@@ -8398,7 +8398,7 @@ extern "C" void fn_80226708(void *arg0) {
     void *result;
     result = fn_80217BD8(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x260), arg0);
     *(void **)((u8 *)arg0 + 0x264) = result;
-    fn_80219440(arg0, 1, result, 4);
+    addWidgetNotifyData(arg0, 1, result, 4);
 }
 
 extern "C" void fn_80226758(void *self) {
