@@ -88,7 +88,7 @@ extern "C" double fn_801B2F90(int, int);
 extern "C" u8 fn_8013BC70(float *);
 extern "C" void fn_8013B950(void);
 extern float lbl_80561470;
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void fn_8013B950(void) {
     struct Dummy {
         virtual void v0() = 0;
@@ -101,7 +101,7 @@ void fn_8013B950(void) {
     int remaining;
     int index;
     int bestIndex;
-    float score;
+    double score;
     float rounded;
 
     *((volatile u8 *)lbl_8042F8A8 + 4) = 0;
@@ -124,6 +124,8 @@ void fn_8013B950(void) {
                 score = fn_801B2F90(selected, bestIndex);
                 rounded = score;
                 *(float *)lbl_8042F8A8 = score;
+                *(int *)((char *)lbl_8042F8A8 + 0xc) = bestIndex;
+                *((u8 *)lbl_8042F8A8 + 4) = (rounded < lbl_80561470);
                 *(int *)((char *)lbl_8042F8A8 + 0xc) = bestIndex;
                 *((u8 *)lbl_8042F8A8 + 4) = (rounded < lbl_80561470);
             }
