@@ -4557,7 +4557,7 @@ void fn_8011CE18(void *arg0, void *arg1) {
     u32 fill;
     u8 *lookup;
     u8 *table;
-    u32 sym;
+    
     u8 run;
     u32 fw;
     if (*(u32 *)arg0 != *(u32 *)((u8 *)arg0 + 4)) return;
@@ -4594,42 +4594,47 @@ void fn_8011CE18(void *arg0, void *arg1) {
                     s = lookup[code];
                     len = s >> 4;
                     code = s & 15;
-                    sym = table[code];
+                    fw = table[code];
                     value >>= len;
                     bitCount -= len;
                 } else {
                     u32 next = *bits;
                     code = (value | (next << bitCount)) & maskStorage.value;
                     s = lookup[code];
-                    len = s >> 4;
-                    code = s & 15;
-                    sym = table[code];
-                    if (bitCount >= len) { value >>= len; bitCount -= len; }
-                    else { value = next >> (len - bitCount); bits++; bitCount = bitCount + 32 - len; }
+                    fw = table[s & 15];
+                    s >>= 4;
+                    if (bitCount >= s) { value >>= s; bitCount -= s; }
+                    else { value = next >> (s - bitCount); bits++; bitCount = bitCount + 32 - s; }
                 }
-                if (sym >= 12) {
-                    run = lbl_80561208[sym - 12];
-                    count -= run;
+                if (fw >= 12) {
+                    run = lbl_80561208[fw - 12];
                     fw = fill | (fill << 8);
                     fw |= fw << 16;
+                    count -= run;
                     if ((u32)dst & 3) {
                         do {
-                            *dst++ = fill;
+                            *dst++ = fw;
                             run--;
                         } while (run != 0);
-                    }
-                    while (run >= 4) {
-                        *(u32 *)dst = fw;
-                        dst += 4;
-                        run -= 4;
-                    }
-                    while (run != 0) {
-                        *dst++ = fill;
-                        run--;
+                        while (run >= 4) {
+                            *(u32 *)dst = fw;
+                            dst += 4;
+                            run -= 4;
+                        }
+                        while (run != 0) {
+                            *dst++ = fw;
+                            run--;
+                        }
+                    } else {
+                        do {
+                            *(u32 *)dst = fw;
+                            dst += 4;
+                            run -= 4;
+                        } while (run != 0);
                     }
                 } else {
-                    *dst++ = sym;
-                    fill = sym;
+                    *dst++ = fw;
+                    fill = fw;
                     count--;
                 }
             }
