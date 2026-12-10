@@ -2365,8 +2365,8 @@ s32 fn_8000DFC0(s32 index) {
 }
 
 #pragma optimize_for_size off
-void fn_8000DFD8(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    s32 *__restrict p = (s32 *)arg0;
+void fn_8000DFD8(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
+    const s32 *p = (const s32 *)arg0;
     s32 count = p[13];
     if (count > 0 && p[14] == 9) {
         ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
@@ -2382,7 +2382,7 @@ void fn_8000DFD8(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
         (u32)arg1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
         ((f32)p[11] * lbl_80560250) / lbl_80560260,
         lbl_80560254);
-    ((void (*)(s32, s32, const char *, void *, f32, ...))drawShadowedText)(
+    ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
         -1, 0x14, (const char *)&lbl_80558AA4, arg0,
         gFloatOne, arg2 + lbl_80560250 * lbl_8056025C, arg3);
 }
