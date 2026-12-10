@@ -82,7 +82,7 @@ void fn_80177138(void);
 extern void fn_80176E4C(void);
 extern s32 fn_8012F450(s32);
 extern s32 MemStream_destroy(s32);
-extern s32 fn_8012F418(s32);
+extern s32 MemStreamPtr_destroy(s32);
 extern void fn_801D0BF4(void);
 extern void fn_801B6614(void);
 extern void fn_801AE5AC(void);
@@ -245,7 +245,7 @@ void fn_801765B8(void) {
     fn_801B6614();
     fn_801AE5AC();
     fn_8017EC30();
-    fn_8012F418(sPhysicsHeapBlock);
+    MemStreamPtr_destroy(sPhysicsHeapBlock);
     MemStream_destroy(sPhysicsWorkBuffer);
     fn_801E1D2C();
     sPhysicsModuleActive = 0;

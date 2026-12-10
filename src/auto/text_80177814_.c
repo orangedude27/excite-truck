@@ -1061,7 +1061,7 @@ extern int operatorNewArray(int, void *);
 extern void fn_80129C80(int, int, int);
 extern int MemStreamPtr_create(int);
 extern void fn_8012F43C(void *);
-extern void fn_8012F418(void *);
+extern void MemStreamPtr_destroy(void *);
 extern int initLineSampler(int, int, int);
 extern int fn_80137C74(void);
 extern int loadStreamObjectOfType(void *, void **, int);
@@ -1227,7 +1227,7 @@ void fn_80178DD4(int arg0)
   }
   while (var_r27_2 < 3);
   PumpSystemTasks();
-  fn_8012F418((void *) var_r26_2);
+  MemStreamPtr_destroy((void *) var_r26_2);
   fn_801B52CC();
   fn_801E21BC();
   PumpSystemTasks();
