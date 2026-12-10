@@ -1266,7 +1266,7 @@ int fn_802CFFA0(int size) {
 
 void setRequestedBlendMode(unsigned short blendMode) {
     /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
-       The pipeline rebuild (fn_802D3144) compares this with the applied copy lbl_8055FD88. */
+       The pipeline rebuild (fn_802D3144) compares this with the applied copy gAppliedBlendMode. */
     gRequestedBlendMode = blendMode;
 }
 
@@ -2010,7 +2010,7 @@ void fn_802D0EEC(void) {
     extern int lbl_804DB458[];
     extern float lbl_80564FC4;
     extern unsigned short lbl_8055FD08;
-    extern unsigned short lbl_8055FD88;
+    extern unsigned short gAppliedBlendMode;
     extern unsigned char lbl_8055FD84;
     extern void GXInitLightPos(void *, float, float, float);
     extern void GXInitLightColor(void *, unsigned char *);
@@ -2082,7 +2082,7 @@ void fn_802D0EEC(void) {
                 lo = gxRemapBlendFactor((int)gRequestedBlendMode & 0xFF);
                 GXSetBlendMode(1, gxRemapBlendFactor(hi), lo, 5);
             }
-            lbl_8055FD88 = gRequestedBlendMode;
+            gAppliedBlendMode = gRequestedBlendMode;
             s->raw[0xB0] = 1;
         }
         if (diff & 0x100)
@@ -2095,7 +2095,7 @@ void fn_802D0EEC(void) {
         gAlphaCompareAppliedRef = gAlphaCompareRef;
     }
 
-    if (gRequestedBlendMode != lbl_8055FD88) {
+    if (gRequestedBlendMode != gAppliedBlendMode) {
         if (gRequestedBlendMode == lbl_8055FD08) {
             GXSetBlendMode(0, 0, 0, 5);
         } else {
@@ -2103,7 +2103,7 @@ void fn_802D0EEC(void) {
             diff = gxRemapBlendFactor((int)gRequestedBlendMode & 0xFF);
             GXSetBlendMode(1, gxRemapBlendFactor(hi2), diff, 5);
         }
-        lbl_8055FD88 = gRequestedBlendMode;
+        gAppliedBlendMode = gRequestedBlendMode;
         s->raw[0xB0] = 1;
     }
 
@@ -2195,7 +2195,7 @@ void fn_802D0EEC(void) {
 }
 #pragma pop
 extern unsigned short lbl_8055FD08;
-extern unsigned short lbl_8055FD88;
+extern unsigned short gAppliedBlendMode;
 
 #pragma push
 #pragma processor 750
@@ -3222,7 +3222,7 @@ void fn_802D3144(void) {
         lowMapped = gxRemapBlendFactor(low);
         GXSetBlendMode(1, gxRemapBlendFactor(high), lowMapped, 5);
     }
-    lbl_8055FD88 = gRequestedBlendMode;
+    gAppliedBlendMode = gRequestedBlendMode;
     gRenderRequest[0] = 1;
 }
 /* Set up GX for the alpha-only overlay pass: skip state sync, disable color writes and enable alpha writes (dst alpha 0), reset the alpha compare, clear the CPU-lighting flag, then use one TEV stage with constant inputs and a constant color (a=4); always returns 1. */ int gxSetupAlphaOverlayState(void)
@@ -3672,7 +3672,7 @@ int isTileCaptureActive(void) {
 
 extern unsigned short gRequestedBlendMode;
 /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
-   The pipeline rebuild (fn_802D3144) compares this with the applied copy lbl_8055FD88. */
+   The pipeline rebuild (fn_802D3144) compares this with the applied copy gAppliedBlendMode. */
 void fn_802D3ECC(unsigned short blendMode) {
     gRequestedBlendMode = blendMode;
 }
