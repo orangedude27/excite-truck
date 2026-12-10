@@ -81,7 +81,7 @@ __declspec(section ".sdata") extern char lbl_8055CA30[];
 }
 
 #pragma dont_inline on
-extern "C" void *fn_802972A4(void *node) {
+extern "C" void *createSeqNodeElement(void *node) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
@@ -110,7 +110,7 @@ __declspec(section ".sdata") extern char *lbl_8055CA38[];
 extern char lbl_80349384[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
-extern void *fn_802972A4(void *);
+extern void *createSeqNodeElement(void *);
 __declspec(section ".sdata") extern char lbl_8055CA48[];
 __declspec(section ".sdata") extern char lbl_8055CA50[];
 #pragma scheduling invalid_target
@@ -133,7 +133,7 @@ static inline float Obj_get10_97354(void *p) { return ((ObjDummy97354 *)p)->get(
 #pragma cplusplus reset
 s32 fn_80297354(void *arg0, void *arg1) {
     struct Vec3 { float x; float y; float z; };
-    void *obj = fn_802972A4(arg1);
+    void *obj = createSeqNodeElement(arg1);
     if (obj != 0) {
         struct Vec3 value;
         struct Vec3 copy;
