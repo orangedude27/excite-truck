@@ -950,7 +950,7 @@ void fn_80277828(void)
   }
 }
 #pragma pop
-int fn_80277960(void *name, void *outCamera, float *outParam) {
+int getCameraEntryTransform(void *name, void *outCamera, float *outParam) {
     /* Look up the named camera record and copy its matrix, translation vector
      * and trailing float into the caller's outputs; return whether it was found. */
     struct Matrix { unsigned int words[9]; };

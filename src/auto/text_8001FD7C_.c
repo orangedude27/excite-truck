@@ -135,7 +135,7 @@ void fn_80131318();
 int drawTextLine(int, int, int, int, float, float, float, float, float);
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
-extern int fn_80277960(void *, void *, void *);
+extern int getCameraEntryTransform(void *, void *, void *);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern int fn_80019B84(void);
@@ -369,7 +369,7 @@ int computeOverlayFade(void) {
 
 /* One "camera" entry of the tips sequence (0x70 bytes; up to 8 of them live in
    the array at lbl_8035B758, their count is lbl_8055D630 and the one being
-   shown lbl_8055D634).  fn_80277960 fills the two camera records by name, each
+   shown lbl_8055D634).  getCameraEntryTransform fills the two camera records by name, each
    with the extra float its lookup returns. */
 struct TipsCamera_8035B758 {
     unsigned char startCamera[0x30]; /* the "start_camera" record */
@@ -409,11 +409,11 @@ struct TipsCamera_8035B758 {
                     struct TipsCamera_8035B758 *entry =
                         (struct TipsCamera_8035B758 *)(lbl_8035B758 + lbl_8055D630 * 0x70);
                     lbl_8055D630 += 1;
-                    if (fn_80277960(startName, entry->startCamera, &entry->startCameraParam) == 0) {
+                    if (getCameraEntryTransform(startName, entry->startCamera, &entry->startCameraParam) == 0) {
                         Abend_Panic(TIPS_MSG_NO_CAM1, startName);
                     }
                     /* the game reports the start camera's name here, too */
-                    if (fn_80277960(endName, entry->endCamera, &entry->endCameraParam) == 0) {
+                    if (getCameraEntryTransform(endName, entry->endCamera, &entry->endCameraParam) == 0) {
                         Abend_Panic(TIPS_MSG_NO_CAM2, startName);
                     }
                     entry->duration = item->f24(TIPS_PROP_TIME);
