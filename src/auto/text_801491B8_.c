@@ -6607,148 +6607,152 @@ extern "C" f64 mslSqrt(void);
 extern "C" int sprintf(void *, void *, s32);
 #pragma push
 #pragma processor 750
-extern "C" void loadTriggerAndPuddleData(s32 arg0) {
-    class EvalObj { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual f32 eval(void *, f32); };
-    class LfoObj { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void *lookup(void *, void *); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void *get(s32); };
-    class Manager { public: virtual void d0(); virtual void *get(s32); };
-    class Entry { public: virtual void d0(); virtual s32 has(void *); virtual void d2(); virtual void next(void *); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual Vec2 value(void *); };
-    void *sp10p;
-    Vec2 pt;
-    Vec pos;
-    u8 sp40[32];
-    Vec2 pts[32];
-    s32 n;
-    void *manager;
-    s32 idx3;
-    void *e1;
-    void *lfo;
-    void *e3;
-    s32 idx1;
-    void *e2;
-    void *resource;
-    s32 r;
-    s32 idx2;
+extern "C" void loadTriggerAndPuddleData(s32 course) {
+    /* Evaluate the course "info" parameters (bonus score value, logged value), then build
+     * "trigger" objects from the scene's value file - entries whose type key matches the
+     * current scene type, falling back to the stage props' bound entries - and "puddle"
+     * objects (centroid, radius and ground height of bound0..N) into the course struct. */
+    class ExprEval { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual f32 eval(void *, f32); };
+    class StageProps { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void *lookup(void *, void *); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void *get(s32); };
+    class ValueFile { public: virtual void d0(); virtual void *get(s32); };
+    class ValueEntry { public: virtual void d0(); virtual s32 has(void *); virtual void d2(); virtual void next(void *); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual Vec2 value(void *); };
+    void *infoValue;
+    Vec2 boundPoint;
+    Vec puddlePos;
+    u8 boundKey[32];
+    Vec2 boundPts[32];
+    s32 boundCount;
+    void *triggerFile;
+    s32 boundFileIdx;
+    void *triggerEntry;
+    void *stageProps;
+    void *boundEntry;
+    s32 triggerIdx;
+    void *fallbackEntry;
+    void *boundFile;
+    s32 currentType;
+    s32 fallbackIdx;
     u8 *strings;
-    s32 i;
-    f32 f1v;
+    s32 countCopy;
+    f32 maxDistSq;
     sBonusScoreValue = kBonusScoreDefault;
     strings = lbl_8032D358;
-    getResourceValue(&sp10p, strings + 0xAB0, &sInfoKey);
+    getResourceValue(&infoValue, strings + 0xAB0, &sInfoKey);
     {
-        EvalObj *o = (EvalObj *)sp10p;
-        if (o != 0) {
-            sBonusScoreValue = kBonusScoreScale * o->eval(strings + 0xABC, kBonusScoreEvalDefault);
+        ExprEval *eval = (ExprEval *)infoValue;
+        if (eval != 0) {
+            sBonusScoreValue = kBonusScoreScale * eval->eval(strings + 0xABC, kBonusScoreEvalDefault);
             {
-                sLoggedEvalValue = o->eval(strings + 0xACC, 1.0f);
+                sLoggedEvalValue = eval->eval(strings + 0xACC, 1.0f);
                 Abend_Log(strings + 0xADC, sLoggedEvalValue);
             }
         }
     }
-    fn_8013A198(&sp10p, -1);
-    manager = getQuietValueFile((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
+    fn_8013A198(&infoValue, -1);
+    triggerFile = getQuietValueFile((const char *)((StageProps *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
     bool found;
-    if (manager != 0) {
-        idx1 = 0;
-        while ((e1 = ((Manager *)manager)->get(idx1)) != 0) {
-            r = (s32)fn_80204CF0();
-            s32 check;
-            if (((Entry *)e1)->has(strings + 0xA30) != 0) {
-                ((Entry *)e1)->next(strings + 0xA30);
-                check = (s32)fn_80204BB4();
-            } else check = r;
-            if (check == r) {
-                s32 spC;
+    if (triggerFile != 0) {
+        triggerIdx = 0;
+        while ((triggerEntry = ((ValueFile *)triggerFile)->get(triggerIdx)) != 0) {
+            currentType = (s32)fn_80204CF0();
+            s32 entryType;
+            if (((ValueEntry *)triggerEntry)->has(strings + 0xA30) != 0) {
+                ((ValueEntry *)triggerEntry)->next(strings + 0xA30);
+                entryType = (s32)fn_80204BB4();
+            } else entryType = currentType;
+            if (entryType == currentType) {
+                s32 triggerVal;
                 void *alloc = (void *)operatorNew(0xD4, &sTriggerTag);
-                if (alloc != 0) alloc = fn_8015011C(alloc, e1);
-                spC = (s32)alloc;
-                fn_801500F8((void *)(arg0 + 0x14), &spC);
+                if (alloc != 0) alloc = fn_8015011C(alloc, triggerEntry);
+                triggerVal = (s32)alloc;
+                fn_801500F8((void *)(course + 0x14), &triggerVal);
             }
-            idx1++;
+            triggerIdx++;
         }
-        releaseValueFile(manager);
+        releaseValueFile(triggerFile);
         found = true;
     } else {
         found = false;
     }
     if (!found) {
-        lfo = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
-        idx2 = 0;
-        while ((e2 = ((LfoObj *)lfo)->get(idx2)) != 0) {
-            if (((Entry *)e2)->has(&sBound0Key) != 0) {
-                s32 sp8;
+        stageProps = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        fallbackIdx = 0;
+        while ((fallbackEntry = ((StageProps *)stageProps)->get(fallbackIdx)) != 0) {
+            if (((ValueEntry *)fallbackEntry)->has(&sBound0Key) != 0) {
+                s32 fallbackVal;
                 void *alloc = (void *)operatorNew(0xD4, &sTriggerTag);
-                if (alloc != 0) alloc = fn_8015011C(alloc, e2);
-                sp8 = (s32)alloc;
-                fn_801500F8((void *)(arg0 + 0x14), &sp8);
+                if (alloc != 0) alloc = fn_8015011C(alloc, fallbackEntry);
+                fallbackVal = (s32)alloc;
+                fn_801500F8((void *)(course + 0x14), &fallbackVal);
             }
-            idx2++;
+            fallbackIdx++;
         }
     }
-    resource = getQuietValueFile((const char *)(strings + 0xB1C));
-    if (resource != 0) {
-        idx3 = 0;
-        while (((e3 = ((Manager *)resource)->get(idx3)) != 0)) {
+    boundFile = getQuietValueFile((const char *)(strings + 0xB1C));
+    if (boundFile != 0) {
+        boundFileIdx = 0;
+        while (((boundEntry = ((ValueFile *)boundFile)->get(boundFileIdx)) != 0)) {
             Vec2 sum;
             sum.x = 0.0f;
             sum.y = 0.0f;
             {
-                n = 0;
-                Vec2 *dst = pts;
+                boundCount = 0;
+                Vec2 *dst = boundPts;
                 while (1) {
-                    ((int (*)(void *, void *, ...))sprintf)(sp40, &sBoundKeyFormat, n);
-                    if (((Entry *)e3)->has(sp40) == 0) break;
-                    pt = ((Entry *)e3)->value(sp40);
-                    dst->x = pt.x;
-                    dst->y = pt.y;
+                    ((int (*)(void *, void *, ...))sprintf)(boundKey, &sBoundKeyFormat, boundCount);
+                    if (((ValueEntry *)boundEntry)->has(boundKey) == 0) break;
+                    boundPoint = ((ValueEntry *)boundEntry)->value(boundKey);
+                    dst->x = boundPoint.x;
+                    dst->y = boundPoint.y;
                     sum.x += dst->x;
                     sum.y += dst->y;
                     dst++;
-                    n++;
+                    boundCount++;
                 }
-                i = n;
+                countCopy = boundCount;
                 {
-                    Vec2 *p = pts;
-                    sum.x = sum.x * (1.0f / (f32)n);
-                    sum.y = sum.y * (1.0f / (f32)n);
-                    f32 maxv = 0.0f;
+                    Vec2 *p = boundPts;
+                    sum.x = sum.x * (1.0f / (f32)boundCount);
+                    sum.y = sum.y * (1.0f / (f32)boundCount);
+                    f32 maxSq = 0.0f;
                     s32 k;
-                    for (k = 0; k < n; k++, p++) {
+                    for (k = 0; k < boundCount; k++, p++) {
                         Vec2 diff;
                         f32 dy = p->y - sum.y;
                         f32 dx = p->x - sum.x;
                         diff.y = dy;
                         diff.x = dx;
                         f32 dist = diff.x * diff.x + diff.y * diff.y;
-                        maxv = (maxv > dist) ? maxv : dist;
+                        maxSq = (maxSq > dist) ? maxSq : dist;
                     }
-                    f1v = maxv;
+                    maxDistSq = maxSq;
                 }
             }
             {
                 f32 z;
-                f32 rad = (f32)((f64 (*)(f64))mslSqrt)(f1v);
+                f32 rad = (f32)((f64 (*)(f64))mslSqrt)(maxDistSq);
                 z = sum.y;
-                pos.y = fn_801EA0E8(sum.x, z);
-                pos.x = sum.x;
-                pos.z = z;
+                puddlePos.y = fn_801EA0E8(sum.x, z);
+                puddlePos.x = sum.x;
+                puddlePos.z = z;
                 void *alloc = (void *)operatorNew(0x14, &sPuddleTag);
                 if (alloc != 0) {
-                    ((f32 *)alloc)[0] = pos.x;
-                    ((f32 *)alloc)[1] = pos.y;
-                    ((f32 *)alloc)[2] = pos.z;
+                    ((f32 *)alloc)[0] = puddlePos.x;
+                    ((f32 *)alloc)[1] = puddlePos.y;
+                    ((f32 *)alloc)[2] = puddlePos.z;
                     *(f32 *)((u8 *)alloc + 12) = rad;
                     *((u8 *)alloc + 16) = 1;
                 }
                 {
-                    s32 cnt = *(s32 *)(arg0 + 0x224);
-                    s32 *arr = *(s32 **)(arg0 + 0x220);
-                    *(s32 *)(arg0 + 0x224) = cnt + 1;
+                    s32 cnt = *(s32 *)(course + 0x224);
+                    s32 *arr = *(s32 **)(course + 0x220);
+                    *(s32 *)(course + 0x224) = cnt + 1;
                     arr[cnt] = (s32)alloc;
                 }
             }
-            idx3++;
+            boundFileIdx++;
         }
-        releaseValueFile(resource);
+        releaseValueFile(boundFile);
     }
 }
 
