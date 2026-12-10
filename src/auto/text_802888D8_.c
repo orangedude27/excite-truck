@@ -91,7 +91,7 @@ void initSmokeSystems(void) {
     int lastAlloc;
     char *smokeData = lbl_80348A90;
     allocResult = (int)operatorNew(0x6c, smokeData + 0xc);
-    if (allocResult) allocResult = fn_80288B40(allocResult);
+    if (allocResult) allocResult = initEngineSmokeMgr(allocResult);
     sEngineSmokeMgr = allocResult;
     allocResult = (int)operatorNew(8, smokeData + 0x20);
     if (allocResult) allocResult = fn_80289BE8(allocResult);
@@ -194,9 +194,9 @@ __declspec(section ".data") extern float s_floatEpsilon;
     }
 }
 #pragma pop
-/* fn_80288B40: initializes this object's sub-components by invoking their
+/* initEngineSmokeMgr: initializes this object's sub-components by invoking their
  * setup routines in order, then returns the object pointer. */
-int fn_80288B40(int obj) {
+int initEngineSmokeMgr(int obj) {
     buildEngineSmokeTracks();
     createLightEngineSmoke(obj);
     createHeavyEngineSmoke(obj);
