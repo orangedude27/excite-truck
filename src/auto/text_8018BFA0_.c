@@ -1073,7 +1073,7 @@ void propagateForceAlongLinks(void *carBase, int boneIndex, float *force, int sk
 #pragma pop
 #pragma cplusplus on
 extern "C" void *fn_801B83A0(void);
-extern "C" int fn_80161A38(int, int, int);
+extern "C" int dispatchChallengeSubTask(int, int, int);
 extern "C" int resetSlipRecord(int);
 class Mgr_8018E330 {
 public:
@@ -1101,7 +1101,7 @@ extern "C" void resetTruckSlipState(void *state) {
     register float f1;
     manager = (void *)fn_801B83A0();
     ((Mgr_8018E330 *)manager)->v39(state);
-    fn_80161A38(0, *(int *)((char *)state + 0x1EC), 0);
+    dispatchChallengeSubTask(0, *(int *)((char *)state + 0x1EC), 0);
     resetSlipRecord(*(int *)((char *)state + 0x1EC));
     f0 = lbl_80561F74;
     f1 = lbl_80561F8C;
@@ -2066,7 +2066,7 @@ extern float lbl_80562050;
 extern float lbl_80561F8C;
 extern float sCurrentGameTime;
 extern float lbl_80561F70;
-int fn_80161A38(int, int, int);
+int dispatchChallengeSubTask(int, int, int);
 int resetSlipRecord(int);
 float PSQUATMultiply(void *, void *);
 

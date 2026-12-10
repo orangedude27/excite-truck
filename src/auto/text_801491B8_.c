@@ -137,7 +137,7 @@ extern f32 lbl_8056172C, lbl_80561730;
 extern s32 fn_80009C84(void);
 extern void fn_801796EC(s32, void *, s32);
 extern void fn_8018A120(void *);
-extern void fn_80161A38(s32, s32, s32);
+extern void dispatchChallengeSubTask(s32, s32, s32);
 extern void fn_80206750(void *, s32, s32);
 static inline void Transform801533E8(f32 *dst, const f32 *src, const f32 *m) {
     if (dst == src) {
@@ -5579,7 +5579,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
                     manager[0x49]=1; manager[0x4B]=0; manager[0x4A]=0;
                 }
                 fn_8018A120(k.player);
-                fn_80161A38(3,k.index,0);
+                dispatchChallengeSubTask(3,k.index,0);
             }
         }
         }

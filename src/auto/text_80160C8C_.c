@@ -954,7 +954,7 @@ extern "C" void fn_80161A18(void) {
     }
 }
 #pragma cplusplus on
-extern "C" void fn_80161A38(s32 action, s32 index, s32 value) {
+extern "C" void dispatchChallengeSubTask(s32 action, s32 index, s32 value) {
     /* Forwards three arguments to the active challenge sub-task's virtual dispatch at vtable+0x40; does nothing if none is active. */
     struct ChallengeSubTask {
         virtual void v0();
