@@ -20,7 +20,7 @@ extern char lbl_8034287C[];
 extern double lbl_80563750;
 extern u8 lbl_8055F1FC;
 extern s32 lbl_8055F200;
-extern float lbl_80563758;
+extern float gZeroF32;
 extern char sCarIconArtName[];
 extern char kStatLabelFontName[];
 extern s32 ArtSetGet(char *, s32, char *, s32);
@@ -965,7 +965,7 @@ void *MRollStatLabel_init(void *statLabel) {
     sCarIconIdCounter = nextId + 1;
 
     resource = ((s32 (*)(char *))ArtSetGet)(sCarIconArtName);
-    zero = lbl_80563758;
+    zero = gZeroF32;
     *(s32 *)((u8 *)self + 0x44) = resource;
     *(float *)((u8 *)self + 0x58) = zero;
     *(float *)((u8 *)self + 0x54) = zero;
@@ -1015,7 +1015,7 @@ s32 MRollBothControllersReady(void) {
 
 extern u8 lbl_8055F1FC;
 extern s32 lbl_8055F200;
-extern float lbl_80563758;
+extern float gZeroF32;
 extern char sCarIconArtName[];
 extern char kStatLabelFontName[];
 s32 ArtSetGet(char *, s32, char *, s32);
@@ -1076,7 +1076,7 @@ extern float lbl_8056375C, lbl_80563760, lbl_80563764;
             style = 9;
         }
         localizedText = getLocalizedText(msgKey);
-        ((int (*)(int, int, int, int, float, float, float, float, float))drawTextLine)(localizedText, *(int *)((char *)statLabel + MROLL_STAT_FONT_OFFSET), -0x100, style, centeredX, centeredY, textScale, lbl_80563758, lbl_80563764);
+        ((int (*)(int, int, int, int, float, float, float, float, float))drawTextLine)(localizedText, *(int *)((char *)statLabel + MROLL_STAT_FONT_OFFSET), -0x100, style, centeredX, centeredY, textScale, gZeroF32, lbl_80563764);
     }
 }
 #pragma processor reset
@@ -1176,8 +1176,8 @@ s32 fn_80241354(void *arg0, s32 arg1)
         frame = (int) (getActiveTimeSeconds(animation) * lbl_80563768);
         temp = ((float) (frame - (*((int *) (base + 0x48))))) / lbl_8056376C;
         t = (lbl_80563764 < temp) ? (lbl_80563764) : (temp);
-        t = (t > lbl_80563758) ? (t) : (lbl_80563758);
-        curve = (t < lbl_80563770) ? (lbl_80563770) : ((t > lbl_80563764) ? (lbl_80563764) : ((t > lbl_80563758) ? ((t * ((lbl_80563774 * t) * t)) + ((lbl_80563778 * t) * t)) : ((t * ((lbl_80563774 * t) * t)) - ((lbl_80563778 * t) * t))));
+        t = (t > gZeroF32) ? (t) : (gZeroF32);
+        curve = (t < lbl_80563770) ? (lbl_80563770) : ((t > lbl_80563764) ? (lbl_80563764) : ((t > gZeroF32) ? ((t * ((lbl_80563774 * t) * t)) + ((lbl_80563778 * t) * t)) : ((t * ((lbl_80563774 * t) * t)) - ((lbl_80563778 * t) * t))));
         end = *((float *) (base + 0x50));
         start = *((float *) (base + 0x4C));
         ;
@@ -1246,8 +1246,8 @@ s32 fn_80241354(void *arg0, s32 arg1)
         frame = (int) (getActiveTimeSeconds(animation) * lbl_80563768);
         temp = ((float) (frame - (*((int *) (base + 0x48))))) / lbl_8056376C;
         t = (lbl_80563764 < temp) ? (lbl_80563764) : (temp);
-        t = (t > lbl_80563758) ? (t) : (lbl_80563758);
-        curve = (t < lbl_80563770) ? (lbl_80563770) : ((t > lbl_80563764) ? (lbl_80563764) : ((t > lbl_80563758) ? ((t * ((lbl_80563774 * t) * t)) + ((lbl_80563778 * t) * t)) : ((t * ((lbl_80563774 * t) * t)) - ((lbl_80563778 * t) * t))));
+        t = (t > gZeroF32) ? (t) : (gZeroF32);
+        curve = (t < lbl_80563770) ? (lbl_80563770) : ((t > lbl_80563764) ? (lbl_80563764) : ((t > gZeroF32) ? ((t * ((lbl_80563774 * t) * t)) + ((lbl_80563778 * t) * t)) : ((t * ((lbl_80563774 * t) * t)) - ((lbl_80563778 * t) * t))));
         end = *((float *) (base + 0x50));
         start = *((float *) (base + 0x4C));
         diff = end - start;
@@ -1293,11 +1293,11 @@ void fn_80241820(void *arg0) {
         cw = w / lbl_80563780;
         t = (float)((int)(lbl_80563768 * getActiveTimeSeconds()) - *(int *)(self + 0x48)) / lbl_8056376C;
         t = (lbl_80563764 < t) ? lbl_80563764 : t;
-        t = (t > lbl_80563758) ? t : lbl_80563758;
-        c = (t < lbl_80563770) ? lbl_80563770 : ((t > lbl_80563764) ? lbl_80563764 : ((t > lbl_80563758) ? (t * ((lbl_80563774 * t) * t) + (lbl_80563778 * t) * t) : (t * ((lbl_80563774 * t) * t) - (lbl_80563778 * t) * t)));
+        t = (t > gZeroF32) ? t : gZeroF32;
+        c = (t < lbl_80563770) ? lbl_80563770 : ((t > lbl_80563764) ? lbl_80563764 : ((t > gZeroF32) ? (t * ((lbl_80563774 * t) * t) + (lbl_80563778 * t) * t) : (t * ((lbl_80563774 * t) * t) - (lbl_80563778 * t) * t)));
         f4c = *(float *)(self + 0x4c);
         half = lbl_80563784;
-        zero = lbl_80563758;
+        zero = gZeroF32;
         one = lbl_80563764;
         k07 = lbl_8056378C;
         k03 = lbl_80563788;
@@ -1319,18 +1319,18 @@ void fn_80241820(void *arg0) {
                 white = (a << 24) | 0xFFFFFF;
                 col = (col & 0xFFFFFF) | (a << 24);
                 if (x > sx && x + cw < sx + w) {
-                    drawPictureScaled(*(int *)(self + 0x44), 3, col, x, sy, lbl_80563758, cw, h);
-                    drawPictureScaled(*(int *)(self + 0x44), 6, white, x, sy, lbl_80563758, cw, h);
+                    drawPictureScaled(*(int *)(self + 0x44), 3, col, x, sy, gZeroF32, cw, h);
+                    drawPictureScaled(*(int *)(self + 0x44), 6, white, x, sy, gZeroF32, cw, h);
                 } else if (x > sx) {
                     float p = cw - ((x + cw) - (sx + w));
                     float q = p / cw;
-                    fn_80235758(*(int *)(self + 0x44), 3, col, x, sy, p, h, lbl_80563758, lbl_80563758, q, lbl_80563764);
-                    fn_80235758(*(int *)(self + 0x44), 6, white, x, sy, p, h, lbl_80563758, lbl_80563758, q, lbl_80563764);
+                    fn_80235758(*(int *)(self + 0x44), 3, col, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
+                    fn_80235758(*(int *)(self + 0x44), 6, white, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
                 } else {
                     float p = cw - (sx - x);
                     float q = (cw - p) / cw;
-                    fn_80235758(*(int *)(self + 0x44), 3, col, sx, sy, p, h, q, lbl_80563758, lbl_80563764, lbl_80563764);
-                    fn_80235758(*(int *)(self + 0x44), 6, white, sx, sy, p, h, q, lbl_80563758, lbl_80563764, lbl_80563764);
+                    fn_80235758(*(int *)(self + 0x44), 3, col, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
+                    fn_80235758(*(int *)(self + 0x44), 6, white, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
                 }
             }
         }
@@ -1339,20 +1339,20 @@ void fn_80241820(void *arg0) {
                 s32 o = fn_80211660(0);
                 float k = (h - getPictureHeight(o, 1)) * lbl_80563784;
                 float m = lbl_80563794 + *(float *)(self + 0x54);
-                drawPicture(o, 1, (sx - getPictureWidth(o, 1)) - m, sy - k, lbl_80563758);
+                drawPicture(o, 1, (sx - getPictureWidth(o, 1)) - m, sy - k, gZeroF32);
             }
             if (*(int *)(self + 0x2c) < *(int *)(*(char **)self + 0x28) + 0x98 == 0) {}
             if (*(int *)(self + 0x2c) < *(int *)(*(char **)(self + 0x28) + 0x98) - 1) {
                 s32 o = fn_80211660(1);
                 float k = (h - getPictureHeight(o, 1)) * lbl_80563784;
-                drawPicture(o, 1, (lbl_80563794 + *(float *)(self + 0x58)) + (sx + w), sy - k, lbl_80563758);
+                drawPicture(o, 1, (lbl_80563794 + *(float *)(self + 0x58)) + (sx + w), sy - k, gZeroF32);
             }
             {
                 float a = *(float *)(self + 0x54) - lbl_80563764;
                 float b;
-                *(float *)(self + 0x54) = (lbl_80563758 > a) ? lbl_80563758 : a;
+                *(float *)(self + 0x54) = (gZeroF32 > a) ? gZeroF32 : a;
                 b = *(float *)(self + 0x58) - lbl_80563764;
-                *(float *)(self + 0x58) = (lbl_80563758 > b) ? lbl_80563758 : b;
+                *(float *)(self + 0x58) = (gZeroF32 > b) ? gZeroF32 : b;
             }
         }
     } else {
@@ -1360,7 +1360,7 @@ void fn_80241820(void *arg0) {
         float y = (float)*(int *)(self + 0x18);
         float w = (float)*(int *)(self + 0x1c);
         float h = (float)*(int *)(self + 0x20);
-        fn_8022BD40(0xCC, self + 0x5C, 0, 0, x + lbl_80563784 * w, y + lbl_80563784 * h, lbl_80563758, w, h, lbl_80563764, x, y);
+        fn_8022BD40(0xCC, self + 0x5C, 0, 0, x + lbl_80563784 * w, y + lbl_80563784 * h, gZeroF32, w, h, lbl_80563764, x, y);
     }
 }
 
