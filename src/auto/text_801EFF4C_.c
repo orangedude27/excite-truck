@@ -163,8 +163,10 @@ extern float lbl_80562F1C;
 extern char lbl_8033A420[];
 
 #pragma scheduling invalid_target
-extern "C" void readWheelModDimensions(void *out, void *source) {
-    class Fn801F0148VTable {
+extern "C" void readWheelModDimensions(void *wheel, void *dimensionsSource) {
+    /* The "dimensions" sub-resource of a wheel class's .val file: getFloat reads
+     * one float value by key name. */
+    class WheelDimensions {
     public:
         virtual void v0();
         virtual void v1();
@@ -173,19 +175,21 @@ extern "C" void readWheelModDimensions(void *out, void *source) {
         virtual void v4();
         virtual void v5();
         virtual void v6();
-        virtual float v7(int);
+        virtual float getFloat(int key);
     };
     float value;
-    Fn801F0148VTable *object = (Fn801F0148VTable *)source;
+    WheelDimensions *dimensions = (WheelDimensions *)dimensionsSource;
 
-    /* Read tire_diameter, rim_diameter, and width values via v7, scale them, and store results into out. */
-    value = object->v7((int)&sKeyTireDiameter) * inchesToMeters;
-    *(float *)((char *)out + 0x18) = value * diameterToRadius;
-    value = object->v7((int)&sKeyRimDiameter) * inchesToMeters;
-    *(float *)((char *)out + 0x1C) = value * diameterToRadius;
-    value = object->v7((int)&sKeyWidth) * inchesToMeters;
-    *(float *)((char *)out + 0x24) = lbl_80562F18;
-    *(float *)((char *)out + 0x20) = value;
+    /* Read tire_diameter, rim_diameter and width (inches) via getFloat, convert to
+     * metres and store into the wheel record: tire radius at 0x18, rim radius at
+     * 0x1C, width at 0x20, and 1.0 at 0x24. */
+    value = dimensions->getFloat((int)&sKeyTireDiameter) * inchesToMeters;
+    *(float *)((char *)wheel + 0x18) = value * diameterToRadius;
+    value = dimensions->getFloat((int)&sKeyRimDiameter) * inchesToMeters;
+    *(float *)((char *)wheel + 0x1C) = value * diameterToRadius;
+    value = dimensions->getFloat((int)&sKeyWidth) * inchesToMeters;
+    *(float *)((char *)wheel + 0x24) = lbl_80562F18;
+    *(float *)((char *)wheel + 0x20) = value;
 }
 
 /* --- wheel mod LOD table -------------------------------------------------
