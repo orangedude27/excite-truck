@@ -2390,9 +2390,10 @@ extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260,
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
-void fn_8000E15C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    s32 count = *(s32 *)((char *)arg0 + 0x34);
-    if (count > 0 && *(s32 *)((char *)arg0 + 0x38) == 9) {
+void fn_8000E15C(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
+    const s32 *p = (const s32 *)arg0;
+    s32 count = p[13];
+    if (count > 0 && p[14] == 9) {
         ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
             (u32)(((s32)(lbl_80560258 * (f32)count) << 24) | 0x00FDB300),
             arg2, arg3 + lbl_80560254 * lbl_8056025C,
@@ -2400,13 +2401,13 @@ void fn_8000E15C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     }
     ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
         (u32)-1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
-        ((f32)*(s32 *)((char *)arg0 + 0x30) * lbl_80560250) / lbl_80560260,
+        ((f32)p[12] * lbl_80560250) / lbl_80560260,
         lbl_80560254);
     ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
         (u32)arg1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
-        ((f32)*(s32 *)((char *)arg0 + 0x2C) * lbl_80560250) / lbl_80560260,
+        ((f32)p[11] * lbl_80560250) / lbl_80560260,
         lbl_80560254);
-    ((void (*)(s32, s32, const char *, void *, f32, ...))drawShadowedText)(
+    ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
         -1, 0x11, (const char *)&lbl_80558AA4, arg0,
         gFloatOne, lbl_80560270 + arg2, arg3);
 }
