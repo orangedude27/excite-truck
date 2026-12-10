@@ -38,7 +38,7 @@ extern float getDifficultyValue(int, int);
 extern int randomInt(int, int);
 extern char *gStatFallbackText;
 extern int getCurrentIdentSlot(void);
-extern int fn_8001BA90(int, int, int, int, int);
+extern int getStatValueIndex(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -590,7 +590,7 @@ void drawLoadbackPicture(int arg0) {
 #pragma push
 #pragma scheduling invalid_target
 void getStatValueText(int arg0, unsigned char *arg1, int arg2) {
-    /* Look up a string/value for arg0 via fn_8001BA90(getCurrentIdentSlot(), arg0, s_stageIndex,
+    /* Look up a string/value for arg0 via getStatValueIndex(getCurrentIdentSlot(), arg0, s_stageIndex,
      * s_difficultyType, -1). If found, copy it with fn_8001BA70; otherwise copy the
      * fallback string at gStatFallbackText into the output buffer, truncating to arg2. */
     char ch;
@@ -601,7 +601,7 @@ void getStatValueText(int arg0, unsigned char *arg1, int arg2) {
 
     remaining = arg2;
     dst = arg1;
-    index = fn_8001BA90(getCurrentIdentSlot(), arg0, s_stageIndex, s_difficultyType, -1);
+    index = getStatValueIndex(getCurrentIdentSlot(), arg0, s_stageIndex, s_difficultyType, -1);
     if ((unsigned int)((s32)index + 0x10000) != 0xFFFF) {
         fn_8001BA70(arg0, index, dst, remaining);
         return;
@@ -1162,7 +1162,7 @@ void fn_800216C8(void) {
 extern int s_stageIndex, s_difficultyType;
 extern char *gStatFallbackText;
 extern int getCurrentIdentSlot(void);
-extern int fn_8001BA90(int, int, int, int, int);
+extern int getStatValueIndex(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
 #pragma dont_inline on
 /* True while the tips/results overlay is being shown and is not paused. */
