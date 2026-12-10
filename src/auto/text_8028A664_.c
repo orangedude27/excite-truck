@@ -966,7 +966,7 @@ s32 evtHdlSplat(s32 payload) {
     return 0x18;
 }
 
-__declspec(section ".sdata") extern char lbl_8055C8BC[];
+__declspec(section ".sdata") extern char sSparkPoolTag[];
 #pragma cplusplus on
 extern "C" void sparkElementCtor(void);
 /* Build one of the two spark emitters initEffectResources creates: take the
@@ -978,7 +978,7 @@ extern "C" void sparkElementCtor(void);
 void *createSparkSystem(void *emitter, s32 count, f32 life) {
     extern char sSparkTexName[]; /* "spark.tex" */
     extern f64 sFortyThirds;    /* 40/3 */
-    #define sparkPoolTag    lbl_8055C8BC /* "sparks", the heap tag of the pool */
+    #define sparkPoolTag    sSparkPoolTag /* "sparks", the heap tag of the pool */
     #define MemAllocPool    operatorNewArray  /* "new[]" heap allocation */
     #define ArrayConstruct  constructNewArray  /* runtime: construct `count` elements */
     #define SparkCtor       sparkElementCtor  /* per-spark constructor, does nothing */
