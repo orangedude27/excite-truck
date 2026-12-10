@@ -1760,7 +1760,7 @@ extern "C" f32 fn_8013EFBC(f32 value) { return lbl_80561514 - value; }
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
-extern "C" unsigned int fn_8013EFC8(const void *zoneMaster, int index) {
+extern "C" unsigned int checkZoneMasterMotion(const void *zoneMaster, int index) {
     class ZoneQuery {
     public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
