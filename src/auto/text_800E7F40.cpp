@@ -2087,7 +2087,7 @@ extern float lbl_80560F44;
 extern const char lbl_803222A0[];
 extern "C" void fn_800E5E74(void *, int, int, int, int, int, int);
 extern "C" void fn_800E68EC(void *, int, volatile unsigned char, void *, int);
-extern "C" void fn_80033408(void *, int);
+extern "C" void SetVoiceMixMode(void *, int);
 extern double lbl_80560F48;
 
 /* ------------------------------------------------------------------ *
@@ -2290,7 +2290,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
             slot = base; outIndex2 = 0;
             while (outIndex2 < voice->voiceOutCount) {
                 void *axVoice = *(void **)(slot + 0xC);
-                if (axVoice != 0) fn_80033408(axVoice, mixMode);
+                if (axVoice != 0) SetVoiceMixMode(axVoice, mixMode);
                 slot += 4; outIndex2++;
             }
             base += 0x10; channel2++;

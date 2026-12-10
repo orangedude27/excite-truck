@@ -1072,7 +1072,7 @@ void fn_802E6264(void) {
     extern void AXSetVoiceState(int, int);
     extern int OSRestoreInterrupts(int);
     extern void fn_80031C6C(int);
-    extern void fn_80033408(void *, int);
+    extern void SetVoiceMixMode(void *, int);
     extern void fn_80033538(int, int);
     extern void fn_80033584(void *, void *);
     extern void AXSetVoiceVolumeDelta(void *, void *);
@@ -1249,7 +1249,7 @@ void fn_802E6264(void) {
                         sp10[0] = 1;
                         sp10[1] = 0;
                         sp10[2] = 0;
-                        fn_80033408(*(void **)(v + 4), 1);
+                        SetVoiceMixMode(*(void **)(v + 4), 1);
                         fn_800339B0(*(void **)(v + 4), &sp10[0]);
                     }
                     if (VU8(0x23) != 0) {
