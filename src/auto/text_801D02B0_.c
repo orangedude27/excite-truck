@@ -6,6 +6,7 @@
   extern char lbl_802F9940[];
 #define sSurfaceTypeTable lbl_802F9940 /* 13 {name,value} surface-type pairs */
   extern char lbl_8033819C[];
+#define sInvalidSurfaceTypeMsg lbl_8033819C /* "surftype: invalid surface type '%s'" */
   extern int stricmp(const char *, const char *);
   extern int Abend_Panic(const char *, ...);
   typedef struct { const char *name; int value; } Entry;
