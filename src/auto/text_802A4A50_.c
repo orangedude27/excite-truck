@@ -11,7 +11,7 @@ extern f32 PSQUATMultiply(void *, void *);
 extern f32 PSVECDotProduct(f32 *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern f32 PSVECMag(f32 *);
-extern s32 fn_80287B5C(s32);
+extern s32 randomIntBelow(s32);
 extern f32 randFloatBetween(f32, f32);
 extern s32 fn_8028E584(s32, f32 *, f32 *);
 extern void DrawList_ResetAndBeginMode2(s32);
@@ -659,7 +659,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     sp20[1] = mp[14] + sp20[1] * f30;
                     sp20[2] = mp[15] + sp20[2] * f30;
                 }
-                cnt2 = fn_80287B5C(cnt2) + 1;
+                cnt2 = randomIntBelow(cnt2) + 1;
                 for (k = 0; k < cnt2; k++) {
                     f32 r = randFloatBetween(lbl_80564858, lbl_8056485C);
                     f32 r2 = randFloatBetween(lbl_80564858, lbl_8056485C);

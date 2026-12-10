@@ -27,7 +27,7 @@ extern void fn_80292EB4(void *);
 extern int fn_80292FB4(unsigned char *, void *);
 extern unsigned char rotationAxisTable[];
 extern float lbl_805644D8;
-extern int fn_80287B5C(int, void *, float, float, float);
+extern int randomIntBelow(int, void *, float, float, float);
 extern int randomInt(int, int);
 extern unsigned int gCarEffectIdTable[];
 extern float lbl_805644EC;
@@ -729,12 +729,12 @@ void fn_80293230(void *arg0, float *arg1, float *arg2, short arg3, signed char a
     *(float *)(record + 0x68) = d;
     *(short *)(record + 0x6C) = arg3;
     {
-        int res = ((int (*)(int))fn_80287B5C)(3);
+        int res = ((int (*)(int))randomIntBelow)(3);
         int mode = 3;
         if (res != 0) mode = 2;
         *(int *)(record + 0x70) = mode;
     }
-    *(unsigned char *)(record + 0x74) = ((int (*)(int))fn_80287B5C)(*(int *)(object + 0x28));
+    *(unsigned char *)(record + 0x74) = ((int (*)(int))randomIntBelow)(*(int *)(object + 0x28));
     *(unsigned char *)(record + 0x75) = (unsigned char)arg1;
     *(unsigned char *)(record + 0x76) = (unsigned char)arg4;
     count = *(int *)(object + 0x2FAC);
@@ -954,7 +954,7 @@ void fn_802936C4(void *arg0)
       {
         if (fn_80292BA8(tmp + 3, tmp + 6, tmp, par) != 0)
         {
-          type = (unsigned char) ((int (*)(int)) fn_80287B5C)(6);
+          type = (unsigned char) ((int (*)(int)) randomIntBelow)(6);
           if (tmp[7] < dt2)
           {
             ageDt = lbl_805644D8;
@@ -1363,7 +1363,7 @@ void updateTerrainChunks(void *effect)
             {
                 if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
                 {
-                    type = (unsigned char) ((int (*)(int)) fn_80287B5C)(6); /* new template, drawn at random */
+                    type = (unsigned char) ((int (*)(int)) randomIntBelow)(6); /* new template, drawn at random */
                     if (vel.y < 0.2f)
                     {
                         ageDt = 0.0f;
@@ -1520,7 +1520,7 @@ check:
     if (index < *(s32 *)((u8 *)arg0 + 0x222C)) goto body;
 }
 #pragma scheduling on
-extern int fn_80287B5C(int, void *, float, float, float);
+extern int randomIntBelow(int, void *, float, float, float);
 void fn_80294408(void *arg0, const float *arg1, const float *arg2)
 {
   int count;
@@ -1571,7 +1571,7 @@ void fn_80294408(void *arg0, const float *arg1, const float *arg2)
     c = second[2];
     *((float *) (record + 0x64)) = c;
     *((float *) (record + 0x68)) = lbl_805644D8;
-    *((unsigned char *) (record + 0x6C)) = fn_80287B5C(*((int *) (object + 0x28)), template, c, b, a);
+    *((unsigned char *) (record + 0x6C)) = randomIntBelow(*((int *) (object + 0x28)), template, c, b, a);
     *((unsigned char *) (record + 0x6D)) = (unsigned char) first;
     count = *((int *) (object + 0x222C));
     *((int *) (object + 0x222C)) = count + 1;

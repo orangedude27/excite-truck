@@ -67,7 +67,7 @@ extern void *lbl_8055F6E0;
 extern int sRadiatorSmokeMgr;
 extern int fn_80289554(int);
 extern int fn_80289F54(int);
-extern int fn_80287B5C(void);
+extern int randomIntBelow(void);
 extern int getTrackCount(void);
 extern int fn_8028A330(int *, int);
 extern int fn_8028E398(int);
@@ -204,7 +204,7 @@ int fn_80288B40(int obj) {
     return obj;
 }
 
-int fn_80287B5C(void);
+int randomIntBelow(void);
 int fn_8028A330(int *, int);
 int getTrackCount(void);
 int fn_8028E398(int);
@@ -1226,7 +1226,7 @@ void updateRadiatorSmokeTrack(int **smokeMan, int trackIndex, int state) {
     int slotCount;
     if (state == 3 && *(void **)(track + 0x64) == 0 &&
         (slotCount = *(int *)(track + 0x60)) > 0) {
-        int slotIndex = ((int (*)(int))fn_80287B5C)(slotCount);
+        int slotIndex = ((int (*)(int))randomIntBelow)(slotCount);
         *(void **)(track + 0x64) = track + slotIndex * 0x18;
         fn_8028A330((int *)smokeMan, trackIndex);
     } else if (state != 3 && *(void **)(track + 0x64) != 0) {

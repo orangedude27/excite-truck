@@ -2057,7 +2057,7 @@ extern "C" int GetCarSnapshot(int);
 extern "C" void transformPoint(void*, void*, int);
 extern "C" void mat33Mul(void*, void*, int);
 extern "C" float randFloatBetween(float, float);
-extern "C" int fn_80287B5C(int);
+extern "C" int randomIntBelow(int);
 extern float lbl_80564620;
 extern float lbl_805645EC;
 extern float lbl_8056461C;
@@ -2077,7 +2077,7 @@ extern "C" void updateRaceEffectSlot(void* manager, int index, void* pose) {
         float flicker = lbl_80564590 + randFloatBetween(lbl_80564620, lbl_805645EC);
         float sizeScale = lbl_8056461C * *(float*)((char*)manager + index * 4 + 0x1C0);
         *(float*)(slot + 0x30) = sizeScale * flicker;
-        *(unsigned char*)(slot + 0x34) = (unsigned char)fn_80287B5C(0x10);
+        *(unsigned char*)(slot + 0x34) = (unsigned char)randomIntBelow(0x10);
         if (*(unsigned char*)(slot + 0x35) == 0) {
             *(unsigned char*)(slot + 0x35) = 1;
             *(int*)((char*)manager + 0x1E0) += 1;
@@ -2524,7 +2524,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
             *(int *)(record + 4) = 2;
             *(float *)(record + 8) = ((const Args *)arg1)->rate;
             *(float *)(record + 0xC) = randFloatBetween(lbl_80564598, lbl_80564590);
-            value = fn_80287B5C(size);
+            value = randomIntBelow(size);
             *(int *)(record + 0x10) = value;
             value = ((int *)lbl_802FA9F0)[value] % size;
             *(int *)(record + 0x14) = (int)getTrackNote(info, value);
@@ -2571,7 +2571,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
         goto done;
     }
     if ((*(unsigned int *)(record + 4) & 0x10) != 0) goto done;
-    if (fn_80287B5C(0x28) != 0) goto done;
+    if (randomIntBelow(0x28) != 0) goto done;
     void *info = getNoteTrack(idx);
     int size = *(int *)((char *)info + 0x24);
     int sequence = *(int *)(record + 0x10) + 1;

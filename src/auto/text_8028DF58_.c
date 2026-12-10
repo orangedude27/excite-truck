@@ -1464,7 +1464,7 @@ void initEffectFromArgs(void *effectOut, void *createArgs, int unused) {
     fn_8028F8C4((int)effectOut);
 }
 
-extern int fn_80287B5C(int);
+extern int randomIntBelow(int);
 extern int Abend_Log(void *, const char *, ...);
 extern char lbl_8055C918[4];
 extern char lbl_80349024[];
@@ -1491,13 +1491,13 @@ void appendParticleEntry(void *emitterPtr, int basePosAddr, float *generatedPos,
     entry.f1 = scale;
     switch (emitter->mode) {
     case 0:
-        entry.c0 = emitter->en38 ? fn_80287B5C(4) : 0;
+        entry.c0 = emitter->en38 ? randomIntBelow(4) : 0;
         break;
     case 1:
-        entry.c1 = emitter->en88 ? fn_80287B5C(emitter->v84) : 0;
+        entry.c1 = emitter->en88 ? randomIntBelow(emitter->v84) : 0;
         break;
     case 2:
-        entry.c2 = emitter->en38 ? fn_80287B5C(0xff) : 0;
+        entry.c2 = emitter->en38 ? randomIntBelow(0xff) : 0;
         entry.f0 = rotation;
         break;
     default:

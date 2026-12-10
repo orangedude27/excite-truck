@@ -7,7 +7,7 @@ extern void fn_8028C8BC(void);
 
 struct Vec3i { s32 a, b, c; };
 extern f32 readFrameTime(void);
-extern s32 fn_80287B5C(s32);
+extern s32 randomIntBelow(s32);
 extern f32 randFloatBetween(f32, f32);
 extern void PSVECNormalize(f32 *, f32 *);
 extern f64 fabs(f64);
@@ -625,7 +625,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                 t = tbl_base + type * 16;
                 if (*(s32 *)t == 0) continue;
                 if (*(s32 *)(e + 0x2C) & 8) continue;
-                roll = fn_80287B5C(0x64);
+                roll = randomIntBelow(0x64);
                 if (FLD(e, 0x28) > FLD(t, 4) && roll < *(s32 *)(t + 8)) {
                     f32 r;
                     *(struct Vec3i *)a1 = *(struct Vec3i *)(e + 0xC);
