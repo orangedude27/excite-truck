@@ -31,7 +31,7 @@ void InitAlarmEventQueue(void) {
 }
 #pragma scheduling on
 /* Tear down the alarm-event queue: free the ring-buffer allocation and clear the pointer. */
-void fn_801B8BBC(void) {
+void FreeAlarmEventQueue(void) {
     freeNewArrayBlock((int)s_alarmEventQueue);
     s_alarmEventQueue = 0;
 }
