@@ -733,7 +733,7 @@ extern "C" char lbl_8055B770[];
 extern "C" char lbl_8055B760[];
 extern "C" char lbl_8055B780[];
 extern "C" char lbl_8033D54C[];
-extern "C" s32 fn_8021D6A0(void *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 constructMemoryCardResource(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021B460(void *, void *, s32, s32);
 extern "C" void fn_802123B8(void *, void *, void *);
 extern "C" s32 fn_802224B4(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -874,7 +874,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                     s32 v1 = fn_80212214(*(s32 *)((char *)arg1 + 0x9C));
                     s32 v2 = fn_80212214(*(s32 *)((char *)arg1 + 0xA0));
                     node = operatorNew(0x2C8, strings + 0x308);
-                    if (node != 0) node = (void *)fn_8021D6A0(node,
+                    if (node != 0) node = (void *)constructMemoryCardResource(node,
                         *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                         *(s32 *)((char *)child + 8), *(s32 *)((char *)child + 0xC),
                         (s32)((char *)arg1 + 0x20), *(s32 *)((char *)arg1 + 4), v1, v2);

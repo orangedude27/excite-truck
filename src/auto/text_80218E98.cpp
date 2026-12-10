@@ -3375,7 +3375,7 @@ extern "C" void fn_8021D61C(void *self) {
         *(u8 *)((u8 *)self + 0x234) = 1;
 }
 
-extern "C" void *fn_8021D6A0(void *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
+extern "C" void *constructMemoryCardResource(void *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
                              s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     /* Initialize a MemoryCard::Resource object, configure it, and return it. */
     s32 zero = 0;
