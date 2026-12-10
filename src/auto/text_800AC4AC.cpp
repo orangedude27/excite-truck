@@ -524,7 +524,7 @@ extern "C" u32 lbl_8055DD90;
 #define gArenaCursor lbl_8055DD94 /* next free address, rounded up to a 4-byte boundary */
 extern "C" void fn_800C4BD8(s32 *, s32, u32);
 extern "C" void initDecodeArena(s32, s32);
-extern "C" void *fn_800C4B8C(s32);
+extern "C" void *allocFromArena(s32);
 extern "C" u32 lbl_802EEF40[];
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat16ClusterEntry(void *, s32, s32 *);
@@ -6908,7 +6908,7 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
 extern void initDecodeArena(s32 arenaStart, s32 arenaSize);
 
 
-extern "C" void* fn_800C4B8C(s32 size);
+extern "C" void* allocFromArena(s32 size);
 
 
 extern void *lbl_8055DD94;
