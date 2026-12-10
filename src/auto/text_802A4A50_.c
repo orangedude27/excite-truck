@@ -651,17 +651,14 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                 }
                 {
                     f32 t = f29 * dot;
-                    f32 a0 = sp38[0] + sp2C[0] * t;
-                    f32 a1 = sp38[1] + sp2C[1] * t;
-                    f32 a2 = sp38[2] + sp2C[2] * t;
                     f32 *mp;
-                    sp20[0] = a0;
-                    sp20[1] = a1;
-                    sp20[2] = a2;
+                    sp20[0] = sp38[0] + sp2C[0] * t;
+                    sp20[1] = sp38[1] + sp2C[1] * t;
+                    sp20[2] = sp38[2] + sp2C[2] * t;
                     mp = *(f32 **)item;
-                    sp20[0] = mp[13] + a0 * f30;
-                    sp20[1] = mp[14] + a1 * f30;
-                    sp20[2] = mp[15] + a2 * f30;
+                    sp20[0] = mp[13] + sp20[0] * f30;
+                    sp20[1] = mp[14] + sp20[1] * f30;
+                    sp20[2] = mp[15] + sp20[2] * f30;
                 }
                 cnt2 = fn_80287B5C(n) + 1;
                 for (k = 0; k < cnt2; k++) {
@@ -685,7 +682,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     }
 }
 #pragma pop
-extern void *fn_802AE4C8(s32);
+extern void *getSceneObjectByIndex(s32);
 extern s32 initMistItemFromObject(s32, void *);
 extern int strncmp(const char *, const char *, unsigned long);
 extern char lbl_8055CBF0;
@@ -712,7 +709,7 @@ extern "C" s32 collectMistChildItems(void) {
     }
     handleTable = lbl_804BCFA8;
     listIndex = 0;
-    while ((listItem = (Item *)fn_802AE4C8(listIndex)) != 0) {
+    while ((listItem = (Item *)getSceneObjectByIndex(listIndex)) != 0) {
         childIndex = 0;
         while (listItem->child(childIndex) != 0) {
             childItem = (Item *)listItem->child(childIndex);

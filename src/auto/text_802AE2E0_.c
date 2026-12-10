@@ -101,7 +101,7 @@ extern u8 lbl_8055F959;
 extern void fn_802AE328(void);
 #pragma scheduling invalid_target
 /* Return the entry at the given index from the global object list, initializing the list on first use. */
-s32 fn_802AE4C8(s32 index) {
+s32 getSceneObjectByIndex(s32 index) {
 #define objectListInitialized lbl_8055F958
 #define objectList lbl_804BD8CC
 #define InitObjectList fn_802AE328

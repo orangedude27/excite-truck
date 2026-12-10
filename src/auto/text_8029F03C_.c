@@ -778,7 +778,7 @@ check:
     return -1;
 }
 
-  extern void *fn_802AE4C8(int);
+  extern void *getSceneObjectByIndex(int);
   extern void fn_8029F658(void *);
   extern char lbl_80349854[];
   extern int strncmp(const char *, const char *, unsigned int);
@@ -798,7 +798,7 @@ extern "C" void registerTrackEffectObjects(void) {
     int childIndex;
     Dummy_8029FEF8 *childObj;
 
-    while ((sceneObj = (Dummy_8029FEF8 *)fn_802AE4C8(objIndex)) != 0) {
+    while ((sceneObj = (Dummy_8029FEF8 *)getSceneObjectByIndex(objIndex)) != 0) {
         childIndex = 0;
         while (sceneObj->f1(childIndex) != 0) {
             childObj = (Dummy_8029FEF8 *)sceneObj->f1(childIndex);
