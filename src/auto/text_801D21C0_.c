@@ -12,7 +12,7 @@ extern s32 binarySearchTable(s32 *, u8 *, s32, s32, s32 (*)(s32 *, s32 *));
 extern void qsort(void *, s32, s32, void *);
 extern void *getQuietValueFile(void);
 extern void releaseValueFile(void *);
-extern void fn_801D25BC(void *, void *);
+extern void readSpawnEffects(void *, void *);
 extern void readSpawnObject(void *, void *);
 extern void addSoeventFromSceneObj(void *);
 extern s32 strncmp(char *, char *, s32);
@@ -568,7 +568,7 @@ extern const char lbl_8033830C[];
 extern u32 lbl_8055ABE4;
 #pragma dont_inline on
 #pragma cplusplus on
-void fn_801D25BC(void *arg0, void *arg1) {
+void readSpawnEffects(void *arg0, void *arg1) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -772,7 +772,7 @@ extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
     s32 *eventEntry = (s32 *)(soeventClassTable + soeventClassCount * 0x4C4);
     Dummy *sceneObj = (Dummy *)sceneObj_;
     eventEntry[0] = sceneObj->fn1C((u32)&lbl_8055ABE0); /* "id" */
-    fn_801D25BC(&eventEntry[1], sceneObj->fn5C((u32)&lbl_8055AC18)); /* "effect" */
+    readSpawnEffects(&eventEntry[1], sceneObj->fn5C((u32)&lbl_8055AC18)); /* "effect" */
     readSpawnObject(&eventEntry[12], sceneObj->fn5C((u32)&lbl_8055AC20)); /* "spawn" */
     soeventClassCount += 1;
 }
