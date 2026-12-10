@@ -546,7 +546,7 @@ void fn_800182A0(void* dst, void* srcList) {
 
 #pragma push
 #pragma dont_inline on
-void fn_80018318(void* outList, s32 contextId) {
+void buildEntrySelectionList(void* outList, s32 contextId) {
     /* Build a 0x48-byte output list: load car class data, collect the base
        entries, append a clamped extra selection, merge both lists, apply ID
        patches for the given context, then unload the data. */
