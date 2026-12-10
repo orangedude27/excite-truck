@@ -94,7 +94,7 @@ extern void fn_802C2298(void);
 extern void fn_802BF350(void);
 extern void collectUMatSets(void);
 extern void *fn_802B59CC(void);
-extern void fn_802BEAB0(void);
+extern void initDefaultFanGridCells(void);
 #pragma cplusplus on
 class ETConfigAccess {
 public:
@@ -331,7 +331,7 @@ void fn_802AE7C0(void) {
             next++;
         }
     }
-    fn_802BEAB0();
+    initDefaultFanGridCells();
     lbl_8055F97C = 0xFA;
 }
 #pragma pop

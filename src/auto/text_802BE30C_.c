@@ -323,7 +323,7 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
   entry->b.best = best;
 }
 #pragma scheduling invalid_target
-void fn_802BEAB0(void) {
+void initDefaultFanGridCells(void) {
     s32 step;
     s32 start;
     s32 value;
