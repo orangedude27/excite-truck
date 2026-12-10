@@ -19,7 +19,7 @@ extern s32 gSecondaryFileSystem;
 
 extern char kFileSourceName[];
 extern char lbl_8034D000[];
-extern s32 fn_802E33D8(s32, const char *, s32);
+extern s32 validateFileHandle(s32, const char *, s32);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -111,7 +111,7 @@ s32 FileCd_flush(void) { return 0; }
 
 #pragma scheduling invalid_target
 /* Validate a file-handle id (panic if out of range or its table entry is marked unused) and return the address of that entry in the file table. */
-s32 fn_802E33D8(s32 fileId, const char *name, s32 line) {
+s32 validateFileHandle(s32 fileId, const char *name, s32 line) {
     s32 entryOffset;
     unsigned char *entry;
     if (fileId < 0 || fileId == -1 || fileId > 0x10) {
@@ -263,7 +263,7 @@ extern "C" s32 FileLookup(s32 path) {
         virtual void a8();
         virtual ObjectOwner *getOwner();
     };
-    s32 fileEntry = fn_802E33D8(*handlePtr, kFileSourceName, 0xE4);
+    s32 fileEntry = validateFileHandle(*handlePtr, kFileSourceName, 0xE4);
     FileObject *fileObject = *(FileObject **)((unsigned char *)fileEntry + 0x24);
     ObjectOwner *owner = fileObject->getOwner();
     owner->destroy(fileObject);
@@ -285,7 +285,7 @@ extern "C" s32 FileLookup(s32 path) {
         virtual void getSize();         /* vtable slot +0x18 */
     };
 
-    s32 fileEntry = fn_802E33D8(fileHandle, kFileSourceFile, 0x125);
+    s32 fileEntry = validateFileHandle(fileHandle, kFileSourceFile, 0x125);
     s32 fileObject = *(s32 *)(fileEntry + 0x24);
     ((Obj *)fileObject)->getSize();
 #undef kFileSourceFile
@@ -297,7 +297,7 @@ extern char lbl_8034CFC0[];
 extern "C" void fn_802E3898(s32, const char *, s32 *);
 /* Read byteCount bytes from file handle fileId into buffer: validate the handle, read via fn_802E3898, and warn through Abend_Panic if the bytes read differ from the request. */ extern "C" void fn_802E3804(s32 fileId, const char *buffer, s32 byteCount) {
     /* Read arg2 bytes from file handle arg0 into arg1 (file.cpp:0x130 context), and warn via Abend_Panic if the bytes read differ. */
-    s32 fileEntry = fn_802E33D8(fileId, kFileSourceName, 0x130);
+    s32 fileEntry = validateFileHandle(fileId, kFileSourceName, 0x130);
     s32 bytesRead = byteCount;
     fn_802E3898(fileId, buffer, &bytesRead);
     if (bytesRead != byteCount) {
@@ -318,7 +318,7 @@ extern "C" void fn_802E3898(s32, const char *, s32 *);
     s32 stream;
     s32 justRead;
 
-    fileEntry = fn_802E33D8(fileId, kFileSourceName, 0x142);
+    fileEntry = validateFileHandle(fileId, kFileSourceName, 0x142);
     bytesToRead = *countPtr;
     bytesRead = 0;
     while (bytesToRead > 0) {
@@ -345,7 +345,7 @@ extern "C" void File_read(s32 fileHandle, s32 buffer, s32 byteCount) {
         virtual void v1();
         virtual void read(int, int);
     };
-    s32 fileEntry = fn_802E33D8(fileHandle, kFileSourceName, 0x15e);
+    s32 fileEntry = validateFileHandle(fileHandle, kFileSourceName, 0x15e);
     s32 stream = *(s32 *)(fileEntry + 0x24);
     ((FileStream *)stream)->read(buffer, byteCount);
 }
@@ -360,7 +360,7 @@ extern "C" void File_read(s32 fileHandle, s32 buffer, s32 byteCount) {
         virtual void v2();
         virtual void v3();
     };
-    s32 fileEntry = fn_802E33D8(fileHandle, kFileSourceName, 0x16c);
+    s32 fileEntry = validateFileHandle(fileHandle, kFileSourceName, 0x16c);
     s32 fileObject = *(s32 *)(fileEntry + 0x24);
     ((Obj *)fileObject)->v3();
 }
@@ -389,7 +389,7 @@ extern "C" void fn_802E3A14(s32 fileHandle, s32 offset) {
         virtual void v7();
         virtual void v6();
     };
-    register int fileObject = fn_802E33D8(fileHandle, kFileSourceFile, 0x1ab);
+    register int fileObject = validateFileHandle(fileHandle, kFileSourceFile, 0x1ab);
     s32 stream = *(s32 *)(fileObject + 0x24);
     ((FileStream *)stream)->Seek(offset);
 #undef kFileSourceFile
@@ -402,7 +402,7 @@ extern "C" s32 File_writeExact(s32 fileHandle, s32 buffer, s32 size) {
         virtual void v0();
         virtual s32 write(s32, s32);
     };
-    s32 fileEntry = fn_802E33D8(fileHandle, kFileSourceName, 0x1c3);
+    s32 fileEntry = validateFileHandle(fileHandle, kFileSourceName, 0x1c3);
     s32 stream = *(s32 *)(fileEntry + 0x24);
     s32 bytesWritten = ((FileStream *)stream)->write(buffer, size);
     return size == bytesWritten;
