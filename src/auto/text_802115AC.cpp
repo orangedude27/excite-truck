@@ -1903,7 +1903,7 @@ extern "C" void fn_80219354(void);
  * hidden-group mask at +0x464 and starts a fade-out on every slot the group
  * is set in, UIWindow_FadeOutSlot).  The fade time is 0.0f, so the group vanishes at
  * once; with no active window the game prints the message below instead.
- * UIShowGroup (fn_80214AF0) is the way back. */
+ * UIShowGroup (showActiveWindowGroup) is the way back. */
 extern "C" void hideActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow fn_802168E4
 #define UIWindow_HideGroup fn_802168CC
@@ -1932,7 +1932,7 @@ extern "C" char lbl_8033D2C0[];
  * is set in, UIWindow_FadeInSlot).  The fade time is 0.0f, so the group appears at
  * once; with no active window the game panics with the message below.
  * UIHideGroup (hideActiveWindowGroup) is the way back. */
-extern "C" void fn_80214AF0(s32 groupId) {
+extern "C" void showActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow fn_802168E4
 #define UIWindow_ShowGroup fn_802168D0
 #define UIPanic Abend_Panic
@@ -2167,7 +2167,7 @@ extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
     runDescriptorUiFlow(&stack[1], -0x3E7, -0x3E7, 1,
                 context2, context0, value4, value3);
     if (state != 0) {
-        fn_80214AF0(0x1F);
+        showActiveWindowGroup(0x1F);
     }
 }
 #pragma small_data off
@@ -2275,7 +2275,7 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     result = (runDescriptorUiFlow((void *)stack, -0x3E7, -0x3E7, 1,
                           ctx3, value1, value4, value3) + 2) == 0;
     if (state != 0) {
-        fn_80214AF0(0x1F);
+        showActiveWindowGroup(0x1F);
     }
     return result;
 }

@@ -1439,7 +1439,7 @@ void fn_8024B628(void *obj) {
     if (*(unsigned char *)((char *)obj + 0x284) == 0)
         hideActiveWindowGroup(10);
     else
-        fn_80214AF0(10);
+        showActiveWindowGroup(10);
     fn_8024B260(obj);
 }
 

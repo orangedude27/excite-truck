@@ -23,7 +23,7 @@ void KERNEL_WaitMilliseconds(s32);
 void setMusicVolumeSetting(float);
 void fn_8020A634(void);
 s32 KERNEL_GetTimeMs(void);
-void fn_80214AF0(s32);
+void showActiveWindowGroup(s32);
 void hideActiveWindowGroup(s32);
 extern char cupTileVtable[16];
 /* Menu widget for a "cup" tile: two art models, a track image and a text label. */
@@ -170,7 +170,7 @@ s32 fn_80246938(void) {
             frame.args[1] = (s32)&frame.values[0];
             runDescriptorUiFlow((s32 *)frame.args, -0x3E7, -0x3E7, 1);
         }
-        fn_80214AF0(0x1F);
+        showActiveWindowGroup(0x1F);
     }
     return 1;
 }
@@ -754,7 +754,7 @@ char fn_80247624(void) {
 
 s32 fn_8024762C(void) {
     /* Periodically toggles a UI state flag on/off based on the millisecond timer (on for 2/3 of each 1500ms cycle). */
-    if (KERNEL_GetTimeMs() % 1500 > 500) fn_80214AF0(1);
+    if (KERNEL_GetTimeMs() % 1500 > 500) showActiveWindowGroup(1);
     else hideActiveWindowGroup(1);
     return 0;
 }
@@ -1465,7 +1465,7 @@ void updateTextElementMotion(void *element) {
      * frame delta into progress, apply the mode's easing, then forward the new
      * position and mark a one-shot move complete when progress reaches 1. */
     if (*(s32 *)((char *)element + 0x20) != *(s32 *)((char *)element + 0x24)) {
-        if (*(s32 *)((char *)element + 0x20) == 0) fn_80214AF0(*(s32 *)((char *)element + 0x1C));
+        if (*(s32 *)((char *)element + 0x20) == 0) showActiveWindowGroup(*(s32 *)((char *)element + 0x1C));
         else hideActiveWindowGroup(*(s32 *)((char *)element + 0x1C));
         *(s32 *)((char *)element + 0x24) = *(s32 *)((char *)element + 0x20);
     }
@@ -1605,7 +1605,7 @@ void fn_80248C0C(void *obj) {
         hideActiveWindowGroup(0x1E);
     } else {
         *timer -= getFrameDeltaTime();
-        fn_80214AF0(0x1E);
+        showActiveWindowGroup(0x1E);
     }
     if (*timer < s_floatEpsilon[0]) {
         fn_80221F94(obj, 0);
@@ -1906,7 +1906,7 @@ typedef struct UIGroupList {
 #pragma push
 #pragma optimization_level 3
 /* Show or hide every UI group of a menu: walks the list of entries and calls
- * UIShowGroup (fn_80214AF0) for the ones flagged shown, UIHideGroup
+ * UIShowGroup (showActiveWindowGroup) for the ones flagged shown, UIHideGroup
  * (hideActiveWindowGroup) for the rest, on the window those two pick up themselves. */
 void fn_802493E8(void *arg0) {
     s32 byteOffset = 0;
@@ -1915,7 +1915,7 @@ void fn_802493E8(void *arg0) {
     while (i < list->count) {
         UIGroupEntry *entry = (UIGroupEntry *)((char *)list->entries + byteOffset);
         if (entry->shown != 0)
-            fn_80214AF0(entry->groupId);
+            showActiveWindowGroup(entry->groupId);
         else
             hideActiveWindowGroup(entry->groupId);
         byteOffset += 8;

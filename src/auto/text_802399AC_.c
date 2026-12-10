@@ -17,7 +17,7 @@ extern s32 fn_8027B9EC(s32);
 extern s32 setActiveWindowMenuIndex(void *);
 extern s32 fn_80214A38(s32);
 extern s32 hideActiveWindowGroup(s32);
-extern s32 fn_80214AF0(s32);
+extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
 extern s32 fn_8000DB34(void);
@@ -82,7 +82,7 @@ void fn_80239A94(void) {
 extern s32 setActiveWindowMenuIndex(void *);
 extern s32 fn_80214A38(s32);
 extern s32 hideActiveWindowGroup(s32);
-extern s32 fn_80214AF0(s32);
+extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
 extern s32 fn_8000DB34(void);
@@ -277,7 +277,7 @@ extern "C" s32 fn_80239EF0(void) {
 #define gOptionsState lbl_8049870C
 #define gEraseDataWidget lbl_8055F10C
 #define UIOptions_ApplyAudioVideo fn_80239E5C
-#define UIShowGroup fn_80214AF0
+#define UIShowGroup showActiveWindowGroup
 #define UIHideGroup hideActiveWindowGroup
     UIOptions_ApplyAudioVideo(gOptionsState, 0);
     gOptionsState[1] = gOptionsState[0];
@@ -1148,7 +1148,7 @@ void fn_8023B21C(void) {
 void fn_8023B220(void *object) {
     if ((fn_802399AC() != 0) || (*(unsigned char *)((char *)object + 0x1C) != 0)) {
         enableActiveWindowGroup(6);
-        fn_80214AF0(6);
+        showActiveWindowGroup(6);
         return;
     }
     disableActiveWindowGroup(6);
@@ -1346,7 +1346,7 @@ void fn_8023B4F8(void *widget) {
 void fn_8023B574(void *option) {
     /* Show or hide UI group 29 depending on this option's status byte at +0x18. */
     if (*(unsigned char *)((char *)option + 0x18) != 0) {
-        fn_80214AF0(0x1D);
+        showActiveWindowGroup(0x1D);
     } else {
         hideActiveWindowGroup(0x1D);
     }
@@ -1372,10 +1372,10 @@ s32 fn_802399DC(s32 arg0) {
     getCurrentIdentSlot();
     result = fn_8021521C(fn_8000DB34(), bodyMsg, 0);
     if (flag1D) {
-        fn_80214AF0(0x1d);
+        showActiveWindowGroup(0x1d);
     }
     if (flag1E) {
-        fn_80214AF0(0x1e);
+        showActiveWindowGroup(0x1e);
     }
     return result;
 }

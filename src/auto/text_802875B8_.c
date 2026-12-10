@@ -65,7 +65,7 @@ extern u8 sCarSnapshotPool[12];
 extern s32 lbl_804B31E0[];
 extern s32 lbl_8055F6C0;
 extern f32 getActiveTimeSeconds(void);
-extern s32 fn_80214AF0(s32);
+extern s32 showActiveWindowGroup(s32);
 extern s32 gCarEffectTable;
 extern s32 gCarEffectIdTable[];
 extern s32 fn_801EE0C8(s32);
@@ -162,7 +162,7 @@ void fn_802876E8(void *arg0) {
         ((TimerObj *)arg0)->expired = 1;
     }
     if (((TimerObj *)arg0)->expired != 0) {
-        fn_80214AF0(0x1D);
+        showActiveWindowGroup(0x1D);
     }
 #undef startTime
 #undef expired

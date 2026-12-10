@@ -19,7 +19,7 @@ extern u8 lbl_80341CC8[];
 extern u8 lbl_8055F1AC;
 extern s32 lbl_8055F1C8;
 extern s32 hideActiveWindowGroup(s32);
-extern s32 fn_80214AF0(s32);
+extern s32 showActiveWindowGroup(s32);
 extern s32 KERNEL_GetTimeMs(void);
 
 // Returns the base of the global table of UI layout names and menu messages (starts with "mem3line.lyt").
@@ -273,7 +273,7 @@ void fn_8023EC94(void) {
     index = 0;
     do {
         if (*flag != 0) {
-            fn_80214AF0(index + 1);
+            showActiveWindowGroup(index + 1);
         } else {
             hideActiveWindowGroup(index + 1);
         }

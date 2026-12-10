@@ -1536,20 +1536,20 @@ copyDone:
 }
 
 extern int hideActiveWindowGroup(int);
-extern int fn_80214AF0(int);
+extern int showActiveWindowGroup(int);
 /* Update 5-star level indicators: highlight selected (0x74) and show achieved (<= 0x1C). */
 /* Show/hide the five star level indicators: highlight the selected star and mark stars up to the achieved level. */ void updateStarLevelIndicators(void *menu) {
     int i;
     for (i = 1; i <= 5; i++) {
         if (*(int *)((char *)menu + 0x74) == i)
-            fn_80214AF0(i + 5);
+            showActiveWindowGroup(i + 5);
         else
             hideActiveWindowGroup(i + 5);
         if (i <= *(int *)((char *)menu + 0x1C)) {
-            fn_80214AF0(i);
+            showActiveWindowGroup(i);
             hideActiveWindowGroup(i + 10);
         } else {
-            fn_80214AF0(i + 10);
+            showActiveWindowGroup(i + 10);
             hideActiveWindowGroup(i);
         }
     }
@@ -1948,7 +1948,7 @@ shown_done:;
         ((AchievementBanner *)lbl_8055F394)->finish(ctx + 0x40);
         if (row->flagC4 && row->flagC5) {
             ((AchievementBanner *)lbl_8055F394)->show(ctx + 0x20);
-            fn_80214AF0(0x10);
+            showActiveWindowGroup(0x10);
             row->timer = lbl_80563AE4;
         }
     }
@@ -2019,18 +2019,18 @@ blank_copy:
 rank_done:
     // The last threshold has a name of its own instead of a "next goal" line.
     if (row->rank >= fn_8001EFA8(row->achievement)) {
-        fn_80214AF0(0x15); hideActiveWindowGroup(0x14);
+        showActiveWindowGroup(0x15); hideActiveWindowGroup(0x14);
     } else {
-        fn_80214AF0(0x14); hideActiveWindowGroup(0x15);
+        showActiveWindowGroup(0x14); hideActiveWindowGroup(0x15);
     }
     if (row->rank == 0 || row->flagC4) hideActiveWindowGroup(0xF);
-    else fn_80214AF0(0xF);
+    else showActiveWindowGroup(0xF);
     if (row->flagC4) hideActiveWindowGroup(0xE);
-    else fn_80214AF0(0xE);
+    else showActiveWindowGroup(0xE);
     if (row->rank < 2 || row->flagC4) hideActiveWindowGroup(0x11);
-    else fn_80214AF0(0x11);
+    else showActiveWindowGroup(0x11);
     if (row->done || IsLowAndFlagged_(row)) hideActiveWindowGroup(0xD);
-    else fn_80214AF0(0xD);
+    else showActiveWindowGroup(0xD);
 }
 #pragma cplusplus reset
 

@@ -14,7 +14,7 @@ extern s32 lbl_8055C440;
 extern f32 lbl_80563BC8;
 extern s32 updateUiAnimationClock(s32);
 extern f32 getActiveTimeSeconds(void);
-extern s32 fn_80214AF0(s32);
+extern s32 showActiveWindowGroup(s32);
 extern s32 fn_80128668(void);
 extern s32 getLocalizedText(const u8 *name); /* resource/text lookup by name */
 extern void drawTextIntArgs(s32 style, s32 x, s32 y, s32 w, s32 h, s32 param5, s32 text, s32 index, s32 flags, f32 scale);
@@ -48,7 +48,7 @@ void fn_8026300C(void *arg0) {
         *((u8 *)arg0 + 0x1C) = 1;
     }
     if (*((u8 *)arg0 + 0x1C) != 0) {
-        fn_80214AF0(0x1D);
+        showActiveWindowGroup(0x1D);
     }
 }
 

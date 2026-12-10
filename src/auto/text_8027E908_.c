@@ -658,7 +658,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern void *fn_8027ED70();
     extern int fn_802168E4();
     extern int hideActiveWindowGroup(int);
-    extern int fn_80214AF0(int);
+    extern int showActiveWindowGroup(int);
     extern char lbl_80347E50[];
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
@@ -829,7 +829,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
         b4, b3);
     ((void (*)(void *, int, int, int))runDescriptorUiFlow)(&frame.spC, -999, -999, 1);
 
-    if (rr != 0) fn_80214AF0(0x1F);
+    if (rr != 0) showActiveWindowGroup(0x1F);
 
     frame.widget.vtable = (void *)lbl_80348798;
     if (lbl_8055F688 == (unsigned int)&frame.widget) lbl_8055F688 = 0;
@@ -3207,7 +3207,7 @@ extern "C" void fn_8027F204(char *);
 }
 
 extern "C" int fn_80019714(void);
-extern "C" int fn_80214AF0(int);
+extern "C" int showActiveWindowGroup(int);
 extern "C" int hideActiveWindowGroup(int);
 extern "C" void fn_80214BE4(int, int, int);
 extern "C" float getFrameDeltaTime(void);
@@ -3254,7 +3254,7 @@ extern "C" void fn_802849E8(void *arg0) {
     if (p[0x64] == 0) {
         if (*(int *)(p + 0x20) != *(int *)(p + 0x24)) {
             if (*(int *)(p + 0x20) == 0)
-                fn_80214AF0(*(int *)(p + 0x1c));
+                showActiveWindowGroup(*(int *)(p + 0x1c));
             else
                 hideActiveWindowGroup(*(int *)(p + 0x1c));
             *(int *)(p + 0x24) = *(int *)(p + 0x20);
@@ -3347,9 +3347,9 @@ extern "C" void fn_802849E8(void *arg0) {
         }
         *(int *)(p + 0xb0) = ((Lookup *)((void *(*)(void))fn_8027ED70)())->getValue(v);
         v = w->getId();
-        if (w->ready(0) != 0) fn_80214AF0(0xb);
+        if (w->ready(0) != 0) showActiveWindowGroup(0xb);
         else hideActiveWindowGroup(0xb);
-        if (p[0xcc] != 0) fn_80214AF0(0x15);
+        if (p[0xcc] != 0) showActiveWindowGroup(0x15);
         else hideActiveWindowGroup(0x15);
         p[0xcc] = (unsigned char)w->isActive();
         {
@@ -3419,7 +3419,7 @@ extern "C" void fn_802849E8(void *arg0) {
             if (*(void **)((char *)(void *)lbl_8055F688 + 0x60) != 0 &&
                 (fn_80019714() != 0 || ((Widget **)((char *)(void *)lbl_8055F688 + 0x60))[0]->ready(0) != 0))
                 sel = 1;
-            if (sel) { fn_80214AF0(0x1f); return; }
+            if (sel) { showActiveWindowGroup(0x1f); return; }
         }
         hideActiveWindowGroup(0x1f);
     }
@@ -3663,7 +3663,7 @@ void fn_80285CB8(void *arg0) {
     extern unsigned int lbl_804B30D8[];
     extern float lbl_8056420C, lbl_80564210, lbl_80564214, lbl_80564218,
                  lbl_8056422C, lbl_80564244;
-    extern int fn_80214AF0(int);
+    extern int showActiveWindowGroup(int);
     extern int hideActiveWindowGroup(int);
     extern float getFrameDeltaTime(void);
     extern void fn_80214BE4(int, int, int);
@@ -3687,7 +3687,7 @@ void fn_80285CB8(void *arg0) {
 
     if (*(int *)(b + 0x20) != *(int *)(b + 0x24)) {
         if (*(int *)(b + 0x20) == 0)
-            fn_80214AF0(*(int *)(b + 0x1C));
+            showActiveWindowGroup(*(int *)(b + 0x1C));
         else
             hideActiveWindowGroup(*(int *)(b + 0x1C));
         *(int *)(b + 0x24) = *(int *)(b + 0x20);
@@ -3840,11 +3840,11 @@ void fn_80285CB8(void *arg0) {
         fn_80214BE4(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B, v28, 0);
         fn_80214BE4(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15, v28, 0);
         if (b[0x98] != 0)
-            fn_80214AF0(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
+            showActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
         else
             hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
         if (b[0x99] != 0)
-            fn_80214AF0(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
+            showActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
         else
             hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
         b[0x98] = (unsigned char)(*(Child **)(b + 0x60))->flagA();
@@ -3856,7 +3856,7 @@ void fn_80285CB8(void *arg0) {
 }
 #pragma auto_inline reset
 #pragma cplusplus on
-extern "C" int fn_80214AF0(int);
+extern "C" int showActiveWindowGroup(int);
 extern "C" int hideActiveWindowGroup(int);
 /* Forward virtual v1() to this title plane's sub-object (m_sub at +0x1C). */
 extern "C" void fn_80286724(void* plane) {
@@ -4017,7 +4017,7 @@ class Fn86A34Draw { public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void use(char *);
 };
-extern "C" int fn_80214AF0(int);
+extern "C" int showActiveWindowGroup(int);
 extern "C" int getLocalizedText(int);
 #pragma cplusplus off
 /* Handles control request 13 by storing the span length of the linked object as a float. */
@@ -4099,7 +4099,7 @@ extern "C" void fn_80286A34(void *arg0) {
         check_flag:
             if (flag == 0) {
                 int idx;
-                fn_80214AF0(0x1F);
+                showActiveWindowGroup(0x1F);
                 idx = *(int *)(self + 0x17C);
                 if (idx >= 0) {
                     Obj *obj;

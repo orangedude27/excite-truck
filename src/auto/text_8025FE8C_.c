@@ -8,7 +8,7 @@ struct Words5_80260E04 { s32 w[5]; };
 extern float lbl_80563B88;
 extern void hideActiveWindowGroup(s32);
 extern s32 fn_8025C204(s32);
-extern void fn_80214AF0(s32);
+extern void showActiveWindowGroup(s32);
 extern void updateUiAnimationClock(s32);
 extern void fn_80236914(void);
 extern u8 lbl_8055F3E9;
@@ -891,7 +891,7 @@ extern "C" s32 fn_802610C8(void) {
         manager = *(Manager **)(managerBase + managerBase[0] + 0x18);
         param = manager->getParam((u8 *)managerBase);
         ((s32 (*)(s32, s32))fn_8025C204)(param, value);
-        fn_80214AF0(30);
+        showActiveWindowGroup(30);
         updateUiAnimationClock(0);
         lbl_8055F3EA = 0;
     }
@@ -1624,14 +1624,14 @@ s32 fn_80262160(void) {
 
 void fn_80262168(void *obj) {
     /* If the object's flag at +0x1E is set while lbl_8055F3E9 is set and lbl_8055F3EA is clear,
-       clear that flag and call updateUiAnimationClock(0). Then enable UI element 0x1E with fn_80214AF0 if
+       clear that flag and call updateUiAnimationClock(0). Then enable UI element 0x1E with showActiveWindowGroup if
        lbl_8055F3EB is set and lbl_8055F3EA is clear, otherwise disable it with hideActiveWindowGroup. */
     if (*(u8 *)((u8 *)obj + 0x1E) && lbl_8055F3E9 && !lbl_8055F3EA) {
         updateUiAnimationClock(0);
         *(u8 *)((u8 *)obj + 0x1E) = 0;
     }
     if (lbl_8055F3EB && !lbl_8055F3EA) {
-        fn_80214AF0(0x1E);
+        showActiveWindowGroup(0x1E);
         return;
     }
     hideActiveWindowGroup(0x1E);
@@ -1875,7 +1875,7 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
   }
   if (((*((u8 *) (((u8 *) arg0) + 0x1E))) != 0) && (lbl_8055F3E9 != 0))
   {
-    fn_80214AF0((*((s32 *) (((u8 *) arg0) + 0x20))) + 0xA);
+    showActiveWindowGroup((*((s32 *) (((u8 *) arg0) + 0x20))) + 0xA);
   }
   else
   {

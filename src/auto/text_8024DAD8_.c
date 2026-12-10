@@ -2325,7 +2325,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
     extern const f32 lbl_80563964, lbl_80563968, lbl_8056396C, lbl_80563970;
     extern double __fabs(double);
     extern void hideActiveWindowGroup(s32, f32);
-    extern void fn_80214AF0(s32);
+    extern void showActiveWindowGroup(s32);
     #define SmoothFactor lbl_80563968
     #define AnimSpeed    lbl_8056396C
     #define AnimMax      lbl_80563964
@@ -2402,7 +2402,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
         if (selector->check(*(s32 *)((u8 *)menu + 0x2C)) == 0)
             ((void (*)(s32))hideActiveWindowGroup)(2);
         else
-            fn_80214AF0(2);
+            showActiveWindowGroup(2);
     }
 }
 
@@ -2542,7 +2542,7 @@ extern "C" void fn_80251D7C(void *arg0) {
     };
     extern void fn_80255920(void *, s32);
     extern f32 getFrameDeltaTime(void);
-    extern void fn_80214AF0(s32);
+    extern void showActiveWindowGroup(s32);
     extern s32 fn_8025590C(void *);
     extern void fn_80236954(void *);
     extern double __fabs(double);
@@ -2777,7 +2777,7 @@ copy7_end: ;
         f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
         M2C_FIELD(arg0, f32, 0x194) = lim;
         if ((f32)__fabs((double)lim) <= s_floatEpsilon) {
-            fn_80214AF0(0x1F);
+            showActiveWindowGroup(0x1F);
         }
     }
     {
@@ -2785,7 +2785,7 @@ copy7_end: ;
         f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
         M2C_FIELD(arg0, f32, 0x198) = lim;
         if ((f32)__fabs((double)lim) <= s_floatEpsilon) {
-            fn_80214AF0(0x1F);
+            showActiveWindowGroup(0x1F);
         }
     }
 }

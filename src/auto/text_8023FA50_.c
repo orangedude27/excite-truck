@@ -21,13 +21,13 @@ extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8023FA9C(void);
 extern void fn_80236914(void);
 extern int hideActiveWindowGroup(int);
-extern int fn_80214AF0(int);
+extern int showActiveWindowGroup(int);
 extern int fn_8024683C(void);
 
 /* The active UI window's group visibility helpers, and the wireless-controller
  * warning check (shows a warning when a Wiimote is detected). */
 #define UIWindow_HideGroup          hideActiveWindowGroup
-#define UIWindow_ShowGroup          fn_80214AF0
+#define UIWindow_ShowGroup          showActiveWindowGroup
 #define checkAndShowWirelessWarning fn_8024683C
 
 /* UI groups toggled around the wireless warning. */

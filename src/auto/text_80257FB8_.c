@@ -29,7 +29,7 @@ __declspec(section ".sdata") extern int lbl_8055F370;
 extern void setActiveWindowMenuIndex(int);
 extern void hideActiveWindowGroup(int);
 extern void disableActiveWindowGroup(int);
-extern void fn_80214AF0(int);
+extern void showActiveWindowGroup(int);
 #pragma push
 #pragma use_lmw_stmw off
 void updateChallengeProgressUI(void) {
@@ -47,11 +47,11 @@ void updateChallengeProgressUI(void) {
         hideActiveWindowGroup(i + 18);
         if (total <= accum) {
             disableActiveWindowGroup(i + 1);
-            fn_80214AF0(i + 18);
+            showActiveWindowGroup(i + 18);
         } else if (total > accum + width) {
-            fn_80214AF0(i + 10);
+            showActiveWindowGroup(i + 10);
         } else {
-            fn_80214AF0(i + 14);
+            showActiveWindowGroup(i + 14);
         }
         accum += width;
     }
