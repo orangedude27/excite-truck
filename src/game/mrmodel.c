@@ -2089,6 +2089,7 @@ void fn_802C7AE0(int arg0, void *arg1, int arg2, float farg0) {
         }
     }
 }
+#pragma pop
 #pragma opt_propagation reset
 extern signed char gModelBatchActive;
 extern int fn_802C9C58(int);
