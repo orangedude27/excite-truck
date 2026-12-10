@@ -5001,24 +5001,31 @@ extern "C" s32 setSdHostControllerRegister(void *device, s32 reg, s32 *value, s3
     return result;
 }
 
-extern "C" s32 probeSdCard(s32 arg0) {
-    // Opens the SD/IOS device, queries its status, performs setup if needed, and closes it.
-    u8 buffer[0x28];
-    void* context = buffer;
-    u32 flags;
+/* Probe the SD card for slot `slot`: open its IOS device, read the card status
+ * word, run the setup sequence when the card is not ready yet, then close the
+ * device again. Returns 0 when the card is ready (status bit 0x10000), or
+ * -0x33 when the SD library is uninitialised or the device cannot be opened. */
+extern "C" s32 probeSdCard(s32 slot) {
+    /* Local 0x28-byte device context: IOS handle at +0x00, card status word at
+     * +0x10, device state at +0x24 (filled in by openSdCardDevice). */
+    u8 contextBuffer[0x28];
+    void *context = contextBuffer;
+    u32 cardStatus;
     s32 result = -0x33;
-    if (sdLibHeap >= 0 && openSdCardDevice(arg0, &context) == 0) {
-        if (readSdCardStatus(context, &flags) == 0) {
-            if (flags & 0x10000) result = 0;
-            else {
+    if (sdLibHeap >= 0 && openSdCardDevice(slot, &context) == 0) {
+        if (readSdCardStatus(context, &cardStatus) == 0) {
+            if (cardStatus & 0x10000) {
+                result = 0;  /* card already set up */
+            } else {
                 result = setupSdCard(context);
                 if (sdCardStatus == 0x10000) result = 0;
             }
         }
-        void* closeContext = context;
-        *(s32*)((u8*)closeContext + 0x24) = 0;
-        IOS_Close(*(s32*)closeContext);
-        *(s32*)closeContext = -1;
+        /* Close the IOS device: state 0, close the handle, mark it closed. */
+        void *closeContext = context;
+        *(s32 *)((u8 *)closeContext + 0x24) = 0;
+        IOS_Close(*(s32 *)closeContext);
+        *(s32 *)closeContext = -1;
     }
     return result;
 }
