@@ -1321,6 +1321,27 @@ void fn_801F1AD0(void *arg0) {
 #pragma dont_inline off
 void copyTransformFields(void);
 int fn_801F1848(void);
+#pragma push
+#pragma cplusplus on
+struct SubMtx_801F1B1C {
+    float m[3][4];
+};
+struct BaseDesc_801F1B1C {
+    SubMtx_801F1B1C mtx;
+    short s30;
+};
+struct Desc_801F1B1C : BaseDesc_801F1B1C {
+    int w34;
+    int w38;
+    float f3C;
+    unsigned char flag;
+};
+struct Obj_801F1B1C {
+    int pad[15];
+    Desc_801F1B1C desc;
+    int handle;
+};
+#pragma pop
 
 void fn_801F1B1C(void *arg0, void *arg1) {
     float v17;
