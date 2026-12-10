@@ -2324,16 +2324,16 @@ void fn_8026A298(int slotIndex) {
     lbl_80499E50[slotIndex] = -1;
 }
 
-extern void fn_801EA994(void);
+extern void getRealCarRecordCount(void);
 extern int lbl_80499E50[];
 /* Queue a forward (+1) track-selection delta for the given player slot. */
 void fn_8026A2B0(int slotIndex) {
     lbl_80499E50[slotIndex] = 1;
 }
 
-/* Tail-call alias: forwards to fn_801EA994, passing through the car-info count in r3. */
+/* Tail-call alias: forwards to getRealCarRecordCount, passing through the car-info count in r3. */
 void fn_8026A2C8(void) {
-    fn_801EA994();
+    getRealCarRecordCount();
 }
 
 #pragma scheduling invalid_target

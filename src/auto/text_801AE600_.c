@@ -239,7 +239,7 @@ void initMissingRaceResults(void) {
     int offset;
     int index;
     char *entry;
-    count = fn_801EA994();
+    count = getRealCarRecordCount();
     duration = lbl_80562560;
     index = 0;
     offset = 0;
@@ -281,7 +281,7 @@ extern double lbl_80562568;
 extern float lbl_8056255C;
 extern void markRaceResultTookPart(unsigned short *, int);
 extern void computeRaceResultSpeed(void *);
-extern int fn_801EA994(void);
+extern int getRealCarRecordCount(void);
 extern double __fabs(double);
 int fn_801AEA64(float a, float b) {
 #define gZeroEpsilon s_floatEpsilon

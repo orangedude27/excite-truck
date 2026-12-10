@@ -676,7 +676,7 @@ void initCarEffectTable(void) {
        (fn_80287CE8 parses it) using the effect-group pointer at +0x48 of the car's
        slot object in gCarEffectIdTable (0 beyond the first 8 cars) and the flags at
        +0xB8 of the car record. */
-    extern int fn_801EA994(void);
+    extern int getRealCarRecordCount(void);
     extern int operatorNewArray(int, const char *, int);
     extern int constructNewArray(int, void *, void *, int, int);
     extern int getCarRecord(int);
@@ -684,7 +684,7 @@ void initCarEffectTable(void) {
     extern int gCarEffectIdTable[];
     extern int gCarEffectTable;
     extern char lbl_80348A74[]; /* "efx car tab": the array's name for the allocator */
-    int entryCount = fn_801EA994();
+    int entryCount = getRealCarRecordCount();
     int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
     gCarEffectTable = constructNewArray(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
     {
@@ -712,7 +712,7 @@ void initCarEffectTable(void) {
         entryOffset += 0x28;
         index++;
     test:
-        entryCount = fn_801EA994();
+        entryCount = getRealCarRecordCount();
         if (index < entryCount)
             goto loop;
     }
@@ -733,13 +733,13 @@ s32 getNoteTrack(s32 index) {
 extern char lbl_80348A80[];
 extern void fn_8028829C(void);
 extern void fn_80288218(int);
-/* Allocates and initializes the global object pool at sCarSnapshotPool for fn_801EA994() entries of 0x160 bytes each, constructing elements with fn_8028829C and zeroing the storage. */
+/* Allocates and initializes the global object pool at sCarSnapshotPool for getRealCarRecordCount() entries of 0x160 bytes each, constructing elements with fn_8028829C and zeroing the storage. */
 void fn_80288218(int arg0) {
-    int count = fn_801EA994();
+    int count = getRealCarRecordCount();
     int size = count * 0x160;
     int memory = operatorNewArray(size + 0x10, lbl_80348A80, size);
     *(void **)sCarSnapshotPool = (void *)constructNewArray(memory, fn_8028829C, 0, 0x160, count);
-    count = fn_801EA994();
+    count = getRealCarRecordCount();
     *(int *)(sCarSnapshotPool + 4) = count;
     sCarSnapshotPool[8] = 0;
     memset(*(void **)sCarSnapshotPool, 0, count * 0x160);

@@ -1075,7 +1075,7 @@ extern void queueColoredQuad(s32, f32, f32, f32, f32);
 extern f32 fn_80011E60(void);
 extern f32 getPathProgress(void);
 extern void *getGameStateSub(void);
-extern s32 fn_801EA994();
+extern s32 getRealCarRecordCount();
 extern void *getCarRecord(s32);
 extern f32 lbl_805603C0, lbl_805603C4, lbl_805603C8;
 extern f64 lbl_80560390;
@@ -1105,7 +1105,7 @@ extern f64 lbl_80560390;
     frameCount = *(s32 *)((u8 *)getGameStateSub() + 8);
     index = 0;
     total = delta * (f32)frameCount;
-    while (index < fn_801EA994()) {
+    while (index < getRealCarRecordCount()) {
         record = getCarRecord(index);
         entry = *(void **)((u8 *)record + 8);
         progress = lbl_80560360;
@@ -1127,7 +1127,7 @@ extern f64 lbl_80560390;
         index++;
     }
 }
-extern s32 fn_801EA994(void);
+extern s32 getRealCarRecordCount(void);
 extern s32 fn_801EA9B0(s32);
 extern void drawScaledText(s32, s32, void *, s32, s32, f32, f32, f32, ...);
 extern f32 lbl_80560368, lbl_80560384, lbl_805603CC, lbl_805603D0;
@@ -1146,7 +1146,7 @@ extern char lbl_80558BC4;
   register s32 splitPlace;
   register f32 screenY;
   register f32 rowStep;
-  racerCount = fn_801EA994();
+  racerCount = getRealCarRecordCount();
   standings = *((s32 **) (((char *) lbl_8055D350) + 0x30));
   rowsBefore = 2;
   rowsAfter = 2;
@@ -1182,7 +1182,7 @@ extern char lbl_80558BC4;
   drawScaledText(-0x100, 9, &lbl_80558BC4, splitPlace, (*((s32 *) (((u8 *) lbl_8055D350) + 0x28))) + 0x48, lbl_80560368, lbl_805603D0, screenY);
   rowStep = lbl_80560384;
   screenY -= rowStep;
-  for (place = (*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + 1; (place <= ((*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + rowsAfter)) && (place <= fn_801EA994()); ++place)
+  for (place = (*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + 1; (place <= ((*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + rowsAfter)) && (place <= getRealCarRecordCount()); ++place)
   {
     drawScaledText(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
     screenY -= rowStep;

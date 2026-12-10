@@ -80,7 +80,7 @@ extern int isChallengeTaskActive(void);
 extern void pushAwardsRaceTime(int, int, f32);
 extern s32 *sStatHandler;
 extern unsigned char *getCarRecord();
-extern int fn_801EA994(void);
+extern int getRealCarRecordCount(void);
 extern void fn_801CCBA4(void);
 extern void fn_801CCAEC(int);
 extern void fn_801CCB48(int);
@@ -166,7 +166,7 @@ void fn_801CB3F8(void) {
        unless the relevant global pause/block flag or another guard is set. */
     int participantCount, participantIndex;
     if (isBootOption400Set() || isChallengeTaskActive()) return;
-    participantCount = fn_801EA994();
+    participantCount = getRealCarRecordCount();
     for (participantIndex = 0; participantIndex < participantCount; participantIndex++) fn_801CCAEC(participantIndex);
 }
 
@@ -1155,7 +1155,7 @@ second_loop:
     }
     index += 1;
 check_second:
-    if (index < fn_801EA994())
+    if (index < getRealCarRecordCount())
         goto second_loop;
 }
 #pragma scheduling on

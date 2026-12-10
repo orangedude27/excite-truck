@@ -1067,7 +1067,7 @@ extern f32 fn_80011E34(void); /* left edge of the whole-screen layout box */
 extern f32 fn_80011E54(void); /* top edge of the whole-screen layout box */
 extern void *fn_800122B4(s32 number, void *buffer); /* write number as decimal text */
 extern void boundedSprintf(void *buffer, s32 size, const char *fmt, ...); /* snprintf-style formatting */
-extern s32 fn_801EA994(void); /* number of real car records in the CarMgr table */
+extern s32 getRealCarRecordCount(void); /* number of real car records in the CarMgr table */
 extern void *fn_801EA9B0(s32 slot); /* CarMgr slot table -> car record, rank order */
 extern f32 lbl_80560118, lbl_80560170, lbl_80560178, lbl_8056017C;
 extern f32 lbl_80560180, lbl_80560188;
@@ -1130,7 +1130,7 @@ void drawAwardsList(void *screen) {
     textLift = lbl_8056017C;
     zero = lbl_8056011C;
     hundred = lbl_80560188;
-    for (; carSlot < fn_801EA994(); carSlot++) {
+    for (; carSlot < getRealCarRecordCount(); carSlot++) {
         awardCar = fn_801EA9B0(carSlot);
         rowY = (f32)carSlot;
         rowStep = lbl_80560174;

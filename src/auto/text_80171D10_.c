@@ -517,7 +517,7 @@ void *fn_801726C4(void *owner) {
     void *object = operatorNew(0x12C, lbl_80330F48);
     if (object != 0) {
         *(void **)object = lbl_80330FE8;
-        *(int *)((char *)object + 0x124) = fn_801EA994();
+        *(int *)((char *)object + 0x124) = getRealCarRecordCount();
         *(void **)((char *)object + 0x128) = owner;
     }
     return object;
@@ -1686,14 +1686,14 @@ extern "C" void fillCarEntryList(int *carList, int *entryList, int unused) {
 void fn_80174794(void **crushMaster) {
     extern float fn_801B306C(void);
     extern int isTipsOverlayShown(void);
-    extern int fn_801EA994(void);
+    extern int getRealCarRecordCount(void);
     extern int GetPlayerCarIndex(int);
     extern void drawTargetMarker(int);
     extern float lbl_80561A44;
     int carCount;
     int carIdx;
     if (fn_801B306C() < lbl_80561A44 && isTipsOverlayShown() == 0) {
-        carCount = fn_801EA994();
+        carCount = getRealCarRecordCount();
         for (carIdx = 0; carIdx < carCount; carIdx++) {
             if (carIdx != GetPlayerCarIndex(-1) &&
                 ((struct Dummy_80174794 *)crushMaster)->f6(carIdx) != 0) {
@@ -2741,7 +2741,7 @@ virtual Config73058 *section(const char *);
 #pragma cplusplus reset
 extern void *fn_8000AC38(void);
 extern int createSaveObject(const char *);
-extern int fn_801EA994(void);
+extern int getRealCarRecordCount(void);
 extern char *getDifficultySettingString(const char *);
 extern void *operatorNew(unsigned int, void *);
 extern void *fn_802ADDD8(void *, int);
@@ -2773,7 +2773,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     int carIndex;
     void *animPlayer;
     *(int *)(crush + 0x1A8) = createSaveObject(labels + 0x1FC);
-    *(int *)(crush + 0x170) = fn_801EA994();
+    *(int *)(crush + 0x170) = getRealCarRecordCount();
     record = crush;
     initialTime = -1.0f;
     entry = crush + 0x90;

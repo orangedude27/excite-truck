@@ -127,7 +127,7 @@ extern f32 lbl_8056491C;
 extern f32 lbl_80564920;
 extern char lbl_8055CC30[4];
 extern s32 isReplayPlayback(void);
-extern s32 fn_801EA994(void);
+extern s32 getRealCarRecordCount(void);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8027AA48(void);
 extern void *lookupRegistryEntry(s32);
@@ -267,11 +267,11 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
         return;
     }
 
-    for (value = 0, cursor = order; value < fn_801EA994(); cursor++, value++) {
+    for (value = 0, cursor = order; value < getRealCarRecordCount(); cursor++, value++) {
         *cursor = value;
     }
 
-    qsort(order, fn_801EA994(), 4, CarMarkers_CompareByDistance);
+    qsort(order, getRealCarRecordCount(), 4, CarMarkers_CompareByDistance);
 
     one = MARKER_ONE;
     cursor = order;
@@ -283,7 +283,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
     alpha255 = MARKER_ALPHA_255;
     teamRange = MARKER_TEAM_RANGE;
 
-    for (i = 0; i < fn_801EA994(); cursor++, i++) {
+    for (i = 0; i < getRealCarRecordCount(); cursor++, i++) {
         carIndex = *cursor;
         if (carIndex == GetPlayerCarIndex(-1)) {
             continue;

@@ -288,7 +288,7 @@ extern s32 GetPlayerCarIndex(s32);
 extern void *fn_801E8718(s32);
 extern double fn_8002EFB0(f32, f32);
 extern void *getCarRecord(s32);
-extern s32 fn_801EA994(void);
+extern s32 getRealCarRecordCount(void);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_8055D5B4;
 extern s32 fn_80016474(s32);
@@ -377,7 +377,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     s.data = *(s32 **)((u8 *)obj + 0x10);
     s.obj = obj;
     memset((u8 *)s.data + 4, 0, 0x40);
-    *(s32 *)((u8 *)s.data + 0x44) = fn_801EA994();
+    *(s32 *)((u8 *)s.data + 0x44) = getRealCarRecordCount();
     index = 0;
     offset = 0;
     goto recordCheck;
@@ -583,7 +583,7 @@ subtractCheck:
                         *(f32 *)((u8 *)record + 8));
         }
         index++;
-    } while (index < fn_801EA994());
+    } while (index < getRealCarRecordCount());
     index = 0;
     offset = 0;
     while (index < 16) {

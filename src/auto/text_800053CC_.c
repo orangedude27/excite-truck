@@ -5,7 +5,7 @@
 
 extern s32 copyPadStateRecord(f32 *, s32);
 extern s32 fn_801769B8(void);
-extern s32 fn_801EA994(void);
+extern s32 getRealCarRecordCount(void);
 extern u8 lbl_8034EE84[];
 extern void mslSqrt();
 extern void queueColoredQuad(s32, f32, f32, f32, f32);
@@ -58,7 +58,7 @@ void reservedNoOp1(void) {
 }
 
 extern s32 fn_801769B8(void);
-extern s32 fn_801EA994(void);
+extern s32 getRealCarRecordCount(void);
 extern u8 lbl_8034EE84[];
 #pragma scheduling invalid_target
 /* Reset the session mode flags in lbl_8034EE84 from the current game mode. */
@@ -67,7 +67,7 @@ void resetSessionModeFlags(void) {
     s32 *w = (s32 *)lbl_8034EE84;
     w[1] = mode;
     lbl_8034EE84[0] = 0;
-    if (mode == 2 && fn_801EA994() > 1) {
+    if (mode == 2 && getRealCarRecordCount() > 1) {
         lbl_8034EE84[0] = 1;
     }
     lbl_8034EE84[1] = 1;

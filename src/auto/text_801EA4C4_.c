@@ -203,7 +203,7 @@ void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
 }
 #pragma pop
 /* Return CarMgrTail.realCount: one past the highest car record whose type is real. */
-s32 fn_801EA994(void) {
+s32 getRealCarRecordCount(void) {
 #define gCarInfoBlock lbl_8055EB78
     return *(s32 *)((u8 *)(*(s32 *)&gCarInfoBlock) + 0x5E4);
 #undef gCarInfoBlock
