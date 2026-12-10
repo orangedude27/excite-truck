@@ -154,13 +154,13 @@ void fn_80238A74(int x, int y, int text, int color) {
     ((DrawCenteredTextFn)drawTextCentered)(x, y - 3, text, color, 9);
 }
 
-void drawOverlayText(int arg0, int arg1, int arg2, const char *fmt, ...) {
+/* Format a printf-style string into a 256-byte buffer and draw it centered at (x, y) in the given color via fn_80238A74. */ void drawOverlayText(int x, int y, int color, const char *fmt, ...) {
     /* Format a printf-style string into a local buffer and pass it to fn_80238A74. */
     char buffer[256];
     va_list args;
     va_start(args, fmt);
     vsprintf(buffer, fmt, args);
-    ((void (*)(int, int, int, int))fn_80238A74)(arg0, arg1, (int)buffer, arg2);
+    ((void (*)(int, int, int, int))fn_80238A74)(x, y, (int)buffer, color);
 }
 
 #pragma use_lmw_stmw off
