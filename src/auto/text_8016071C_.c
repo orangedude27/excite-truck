@@ -183,14 +183,14 @@ int getStatTableValue(int index) {
 #pragma dont_inline off
 
 /* Returns a rank index for value using the active handler if present, otherwise scans the 5-entry bounds table. */
-int getGradeRank(int value) {
+/* Grade rank for a value: the active handler's 5-entry table when bound, otherwise the first nonnegative gradeBounds entry <= value (default rank 4). */ int getGradeRank(int value) {
     int index;
-    int *boundPtr;
+    int *bounds;
     if (activeGradeHandler != 0)
         return fn_8001D9B4((int *)activeGradeHandler, value);
-    boundPtr = gradeBounds;
+    bounds = gradeBounds;
     for (index = 0; index < 5; index++) {
-        int bound = *boundPtr++;
+        int bound = *bounds++;
         if (bound >= 0 && value >= bound)
             return index;
     }
