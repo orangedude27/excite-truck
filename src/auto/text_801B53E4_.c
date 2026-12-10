@@ -420,7 +420,7 @@ void fn_801B5BDC(void **out, s32 count, void *link) {
 }
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801B5C58(void *container) {
+extern "C" void destroyQuadNode(void *container) {
     /* Destroy each entry's contents and owned subobject, then destroy the container. */
     class D {
     public:
@@ -523,7 +523,7 @@ void *fn_801B5D30(s32 *arg0)
   obj->p = (s32) (((u8 *) obj) + 0x18);
   obj->q = (s32) (((u8 *) (((u8 *) obj) + 0x18)) + (count * 4U));
   obj->tail = (s32) (((u8 *) (((u8 *) (((u8 *) obj) + 0x18)) + (count * 4U))) + (ec * 2));
-  obj->callback = (s32) fn_801B5C58;
+  obj->callback = (s32) destroyQuadNode;
   fn_801B5BDC(p, count, (void *) (*arg0));
   tmp2[1] = 0;
   tmp2[2] = 0;
