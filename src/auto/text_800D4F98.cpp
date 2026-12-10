@@ -5083,8 +5083,8 @@ extern "C" void* fn_800D55B0(void *self, s32 shouldDelete) {
     return self;
 }
 #pragma pop
-extern "C" s32 searchArchivesForFile(void *list, s32 arg1, s32 arg2, s32 arg3) {
-    u8 *base = (u8 *)list;
+/* Walk the accessor's archive list (each entry: ARC handle at +8, root path at +0x24) and return the first nonzero getArcFileAddress(subDirFourCC, fileName, outSize) result, or 0. */ extern "C" s32 searchArchivesForFile(void *accessor, s32 subDirFourCC, s32 fileName, s32 outSize) {
+    u8 *base = (u8 *)accessor;
     struct { u32 node; } cursor;
     cursor.node = *(u32 *)(base + 8);
     u32 &entry = cursor.node;
@@ -5099,7 +5099,7 @@ extern "C" s32 searchArchivesForFile(void *list, s32 arg1, s32 arg2, s32 arg3) {
         u32 next = entry + 8;
         if (entry == 0)
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F4A4, 0x23d, lbl_8031F480);
-        s32 result = ((s32 (*)(long, long, long, long, long))getArcFileAddress)(next, entry + 0x24, arg1, arg2, arg3);
+        s32 result = ((s32 (*)(long, long, long, long, long))getArcFileAddress)(next, entry + 0x24, subDirFourCC, fileName, outSize);
         if (result != 0) return result;
         entry = *(u32 *)entry;
     }
