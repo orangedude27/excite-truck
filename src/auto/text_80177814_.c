@@ -721,7 +721,7 @@ extern "C" void fn_801785A4(void *object) {
 #pragma pop
 /* Classifies a sound archive/header buffer: returns 0 for known archive magics
  * (CAR, PCAR, ACAR, NCAR), 2 for an OBST header with field 0x50 == 0x14, else 1. */
-int fn_80178604(void *header) {
+int classifyHeader(void *header) {
     int isKnownArchive = 0;
     unsigned int magic = *(unsigned int *)header;
     if (magic == 0x43415220 || magic == 0x50434152 ||
@@ -740,7 +740,7 @@ int fn_80178604(void *header) {
 int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
     /* Reads the next record of a resource stream: the 4-byte size (negative at end
      * of stream, when 0 is returned), then the 8-byte block header and the whole
-     * data block.  If the header's class (fn_80178604) equals expectedType, the
+     * data block.  If the header's class (classifyHeader) equals expectedType, the
      * block becomes a stream object via createStreamObject, else *outObject is 0;
      * returns 1 when a record was consumed. */
     int dataSize;
@@ -759,7 +759,7 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
     MemStreamPtr_seek(stream, savedPos);
     MemStreamPtr_getPointer(stream, &buffer, ((int *)buffer)[1]);
 
-    if (expectedType == fn_80178604(buffer)) {
+    if (expectedType == classifyHeader(buffer)) {
         loadedObj = createStreamObject(buffer, dataSize);
     } else {
         loadedObj = 0;
