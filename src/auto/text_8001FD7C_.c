@@ -589,7 +589,7 @@ void drawLoadbackPicture(int arg0) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_800208F0(int arg0, unsigned char *arg1, int arg2) {
+void getStatValueText(int arg0, unsigned char *arg1, int arg2) {
     /* Look up a string/value for arg0 via fn_8001BA90(getCurrentIdentSlot(), arg0, s_stageIndex,
      * s_difficultyType, -1). If found, copy it with fn_8001BA70; otherwise copy the
      * fallback string at lbl_80558D8C into the output buffer, truncating to arg2. */
@@ -801,27 +801,27 @@ void fn_800209A0(int arg0, float arg1)
       {
         case 0:
           textId = getStatTypeName(0x22205);
-          fn_800208F0(0x22205, (unsigned char *) buf, 0x40);
+          getStatValueText(0x22205, (unsigned char *) buf, 0x40);
           break;
 
         case 1:
           textId = getStatTypeName(0x40901);
-          fn_800208F0(0x40901, (unsigned char *) buf, 0x40);
+          getStatValueText(0x40901, (unsigned char *) buf, 0x40);
           break;
 
         case 2:
           textId = getStatTypeName(0x40902);
-          fn_800208F0(0x40902, (unsigned char *) buf, 0x40);
+          getStatValueText(0x40902, (unsigned char *) buf, 0x40);
           break;
 
         case 3:
           textId = getStatTypeName(0x41206);
-          fn_800208F0(0x41206, (unsigned char *) buf, 0x40);
+          getStatValueText(0x41206, (unsigned char *) buf, 0x40);
           break;
 
         case 4:
           textId = getStatTypeName(0x20507);
-          fn_800208F0(0x20507, (unsigned char *) buf, 0x40);
+          getStatValueText(0x20507, (unsigned char *) buf, 0x40);
           break;
 
         case 5:
