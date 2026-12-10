@@ -362,7 +362,7 @@ extern "C" s32 lbl_80559DE8;
 extern "C" s32 lbl_80559DEC;
 extern "C" s32 lbl_80559DF0;
 extern "C" s32 lbl_80559DF4;
-extern "C" __declspec(section ".sdata") char lbl_80559DFC[];
+extern "C" __declspec(section ".sdata") char keyColor[];
 extern "C" __declspec(section ".sdata") char lbl_80559E04[];
 extern "C" __declspec(section ".sdata") char lbl_80559E0C[];
 extern "C" char lbl_8032CEC8[];
@@ -427,7 +427,7 @@ extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) 
     initBasicTextEntry(entry, propertySource);
     entry->width = props->getFloat((const char *)&lbl_80559DE0);  /* "wid" */
     entry->height = props->getFloat((const char *)&lbl_80559DE4); /* "hit" */
-    entry->color = fn_801454E8(propertySource, lbl_80559DFC);     /* "color" */
+    entry->color = fn_801454E8(propertySource, keyColor);     /* "color" */
 }
 
 #pragma use_lmw_stmw off
@@ -466,7 +466,7 @@ extern "C" void fillExtendedTextEntry(void *outEntry, void *propertySource) {
     initBasicTextEntry(outEntry, propertySource);
     entry->styleFlags = fn_80144F40(props->getString(lbl_80559E04), (void *)(strings + 0x10)); /* "just" */
     entry->scale = props->getFloat(lbl_80559E0C); /* "scale" */
-    entry->color = fn_801454E8(propertySource, lbl_80559DFC); /* "color" */
+    entry->color = fn_801454E8(propertySource, keyColor); /* "color" */
     entry->nameRef = props->compareStrings(strings + 0x5C, strings + 0x70); /* "default_text" vs "XXX BADTEXT XXX" */
 }
 #pragma dont_inline reset
@@ -1493,7 +1493,7 @@ extern "C" __declspec(section ".sdata") char lbl_80559E50[];
 extern "C" __declspec(section ".sdata") char lbl_80559E58[];
 extern "C" __declspec(section ".sdata") char lbl_80559E60[];
 extern "C" __declspec(section ".data") void *lbl_8032D1D8;
-extern "C" __declspec(section ".sdata") char lbl_80559DFC[];
+extern "C" __declspec(section ".sdata") char keyColor[];
 #pragma opt_deadstores off
 #pragma opt_common_subs off
 extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
@@ -1665,7 +1665,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     result2->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
                     record[1] = ((ItemShort *)item)->get(sArtSectionName);
-                    record[2] = (void *)fn_801454E8(item, lbl_80559DFC);
+                    record[2] = (void *)fn_801454E8(item, keyColor);
                 }
                 i++;
             }
