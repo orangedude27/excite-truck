@@ -1957,8 +1957,13 @@ extern "C" char attrExhaustTorchSize[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" int ExhaustTorchMan_init(void *arg0) {
-    class Dummy {
+/* Initializes the "ExhaustTorchMan" object: loads the backfire textures (fn_8029B1B8),
+ * then sets each note track's exhaust/torch size slot (at +0x1C0, stride 4) to 1.0,
+ * overriding it with the engine object's "exhaust_torch_size" when the track has an
+ * "engine" property, and finally clears the object's base storage (fn_8029AEE8). */
+extern "C" int ExhaustTorchMan_init(void *torches) {
+    /* The engine property object: slot 0x20 applies a named float property. */
+    class EngineObject {
     public:
         virtual void v0();
         virtual void v1();
@@ -1968,31 +1973,30 @@ extern "C" int ExhaustTorchMan_init(void *arg0) {
         virtual void v5();
         virtual void v6();
         virtual void v7();
-        virtual float apply(const char *, float);
+        virtual float apply(const char *name, float value);
     };
-    int count;
-    void *cursor;
-    int i;
-    void *obj;
+    int trackCount;
+    void *sizeSlot;
+    int trackIndex;
+    void *trackObj;
     register float defaultSize;
-    /* Initializes exhaust/torch sizes per engine: sets each slot's value (at +0x1C0, stride 4) to 1.0, overriding with "exhaust_torch_size" from the "engine" property when present. */
-    fn_8029B1B8(arg0);
-    count = getTrackCount();
-    defaultSize = lbl_80564590;
-    cursor = arg0;
-    i = 0;
-    while (i < count) {
-        obj = getNoteTrack(i);
-        *(float *)((char *)cursor + 0x1C0) = defaultSize;
-        if (fn_80287E20(obj, (const char *)&attrEngine) != 0) {
-            obj = fn_80287E80(obj, (const char *)&attrEngine);
-            *(float *)((char *)cursor + 0x1C0) = ((Dummy *)obj)->apply(attrExhaustTorchSize, *(float *)((char *)cursor + 0x1C0));
+    fn_8029B1B8(torches);
+    trackCount = getTrackCount();
+    defaultSize = lbl_80564590; /* 1.0f */
+    sizeSlot = torches;
+    trackIndex = 0;
+    while (trackIndex < trackCount) {
+        trackObj = getNoteTrack(trackIndex);
+        *(float *)((char *)sizeSlot + 0x1C0) = defaultSize;
+        if (fn_80287E20(trackObj, (const char *)&attrEngine) != 0) {
+            trackObj = fn_80287E80(trackObj, (const char *)&attrEngine);
+            *(float *)((char *)sizeSlot + 0x1C0) = ((EngineObject *)trackObj)->apply(attrExhaustTorchSize, *(float *)((char *)sizeSlot + 0x1C0));
         }
-        cursor = (char *)cursor + 4;
-        i += 1;
+        sizeSlot = (char *)sizeSlot + 4;
+        trackIndex += 1;
     }
-    fn_8029AEE8(arg0);
-    return (int)arg0;
+    fn_8029AEE8(torches);
+    return (int)torches;
 }
 #pragma pop
 
