@@ -78,7 +78,7 @@ void *modPoolCreate(int slotCount, int maxActive, int loadStride) {
 }
 
 int fn_801345A4(int, int);
-void fn_8013436C(int);
+void loadPoolPoll(int);
 void Abend_Log(const char *, ...);
 extern char lbl_8034BCF0[]; /* "modpool: oldest_model is NULL (%d)" */
 #pragma push
@@ -134,7 +134,7 @@ void modPoolEvictOldestModel(void *pool, int arg1) {
             Abend_Log(lbl_8034BCF0, *(int *)((char *)manager + 0x10));
         }
     }
-    fn_8013436C(*(int *)((char *)manager + 4));
+    loadPoolPoll(*(int *)((char *)manager + 4));
 }
 #pragma pop
 #pragma scheduling on

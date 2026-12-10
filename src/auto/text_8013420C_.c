@@ -84,7 +84,7 @@ void *loadPoolDestroy(LoadPool *pool, s32 deletePool, s32 unused) {
     return pool;
 }
 /* Polls the load pool: for each entry in the loading state, check completion and invoke the callback if ready. */
-void fn_8013436C(LoadPool *pool, s32 unused) {
+void loadPoolPoll(LoadPool *pool, s32 unused) {
     s32 i;
     LoadPoolEntry *entry;
     s32 result;
