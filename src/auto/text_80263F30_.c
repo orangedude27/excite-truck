@@ -424,7 +424,7 @@ void fn_802645FC(void *obj) {
     *(float *)((char *)obj + 0x20) = riseValue;
 }
 #pragma dont_inline on
-void fn_80264618(void *obj) {
+void updateCreditsTimer(void *obj) {
     extern float s_floatEpsilon[];
     extern float lbl_80563BF0;
     extern float getFrameDeltaTime(void);
