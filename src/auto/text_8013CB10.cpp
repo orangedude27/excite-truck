@@ -1068,8 +1068,8 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         }
     }
     group->cfg.timeScale = getDifficultySettingFloat(base + 0x1e0);
-    group->pad[1] = 1;
-    group->pad[2] = 10;
+    group->cfg.mode = 1;
+    group->cfg.flag = 10;
 }
 static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStringInt20 *settings, int lapId, const char *base) {
     if (settings) {
