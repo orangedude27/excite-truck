@@ -179,9 +179,15 @@ extern "C" void *fn_801A538C(void *self, int shouldDelete) {
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void checkTruckGroundContact(void *arg0) {
-    /* Periodically validate this object's position and notify via v41 if stuck. */
-    class Obj {
+extern "C" void checkTruckGroundContact(void *truck) {
+    /* Ground-contact probe for the truck: every 32nd frame (staggered by the car's
+     * element index at +0x1EC, and always while the miss counter is nonzero) it
+     * resolves the ground under the truck's world position at +0x60 -- the resolved
+     * surface is written back there and the ground-tile index lands at +0x6C.
+     * Consecutive failed probes count at +0x2700; above 10 in a row the arena-event
+     * master is told this truck's element index through vtable slot 0xAC and the
+     * counter resets. */
+    class ArenaMasterVTable {
     public:
         virtual void f0();
         virtual void f1();
@@ -224,31 +230,31 @@ extern "C" void checkTruckGroundContact(void *arg0) {
         virtual void f38();
         virtual void f39();
         virtual void f40();
-        virtual void f41(int);
+        virtual void reportTruckWithoutGround(int); /* vtable slot 0xAC */
     };
-    int count;
+    int missCount;
     int position[3];
-    int first;
-    int second;
-    void *obj;
-    count = *(int *)((char *)arg0 + 0x2700);
-    if (count == 0 &&
-        ((gFrameCount + *(int *)((char *)arg0 + 0x1EC)) & 0x1F) != 0)
+    int posX;
+    int posY;
+    void *master;
+    missCount = *(int *)((char *)truck + 0x2700);
+    if (missCount == 0 &&
+        ((gFrameCount + *(int *)((char *)truck + 0x1EC)) & 0x1F) != 0)
         return;
-    first = *(int *)((char *)arg0 + 0x60);
-    second = *(int *)((char *)arg0 + 0x64);
-    position[0] = first;
-    position[1] = second;
-    position[2] = *(int *)((char *)arg0 + 0x68);
-    if (((int (*)(void *, int *, int))probeGroundSurface)((char *)arg0 + 0x6C, position, first) == 0) {
-        *(int *)((char *)arg0 + 0x2700) = *(int *)((char *)arg0 + 0x2700) + 1;
+    posX = *(int *)((char *)truck + 0x60);
+    posY = *(int *)((char *)truck + 0x64);
+    position[0] = posX;
+    position[1] = posY;
+    position[2] = *(int *)((char *)truck + 0x68);
+    if (((int (*)(void *, int *, int))probeGroundSurface)((char *)truck + 0x6C, position, posX) == 0) {
+        *(int *)((char *)truck + 0x2700) = *(int *)((char *)truck + 0x2700) + 1;
     } else {
-        *(int *)((char *)arg0 + 0x2700) = 0;
+        *(int *)((char *)truck + 0x2700) = 0;
     }
-    if (*(int *)((char *)arg0 + 0x2700) > 10) {
-        obj = getArenaMaster();
-        ((Obj *)obj)->f41(*(int *)((char *)arg0 + 0x1EC));
-        *(int *)((char *)arg0 + 0x2700) = 0;
+    if (*(int *)((char *)truck + 0x2700) > 10) {
+        master = getArenaMaster();
+        ((ArenaMasterVTable *)master)->reportTruckWithoutGround(*(int *)((char *)truck + 0x1EC));
+        *(int *)((char *)truck + 0x2700) = 0;
     }
 }
 extern "C" void fn_80186DE4(void);
