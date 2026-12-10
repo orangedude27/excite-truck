@@ -385,7 +385,7 @@ extern "C" char lbl_8055B87C;
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void drawFormattedText(s32, s32, s32, s32, s32, s32);
 extern "C" u8 columnWidgetVTable[];
-extern "C" void fn_8021BE48(void *);
+extern "C" void refreshTextReadout(void *);
 #define RET_802223C4 void*
 extern "C" RET_802223C4 fn_802223C4(void *arg0, s32 arg1);
 extern f32 floatHalf;
@@ -2486,7 +2486,7 @@ extern "C" void *constructFloatTextReadout(void *object, s32 x, s32 y, void *val
     widget->format = format;
     widget->text[0] = 0;
     addWidgetNotifyData(object, 0, value, 4);
-    fn_8021BE48(object);
+    refreshTextReadout(object);
     return object;
 }
 
@@ -2495,7 +2495,7 @@ extern "C" void *constructFloatTextReadout(void *object, s32 x, s32 y, void *val
  * (value = *ptr@0x25C, formatted as offset@0x258 + value*scale@0x254 using
  * format@0x260 into buffer@0x264), normalize the buffer, refresh layout, and
  * mark it dirty if active (flag@0x1A / dirty@0x234). */
-extern "C" void fn_8021BE48(void *widget) {
+extern "C" void refreshTextReadout(void *widget) {
     f32 value = *(f32 *)*(void **)((u8 *)widget + 0x25C);
     volatile char *buf = (char *)widget + 0x264;
     sprintf((char *)buf,
@@ -2512,9 +2512,9 @@ extern "C" void fn_8021BE48(void *widget) {
 
 #pragma scheduling on
 /* Widget virtual: refresh this numeric text label by delegating to the
- * formatter fn_8021BE48 (recompute the displayed value and mark it dirty). */
+ * formatter refreshTextReadout (recompute the displayed value and mark it dirty). */
 extern "C" void fn_8021BEBC(void *widget) {
-    fn_8021BE48(widget);
+    refreshTextReadout(widget);
 }
 
 extern "C" char lbl_8033EEDC[];
@@ -2550,7 +2550,7 @@ extern "C" void *initSelectorWidget(void *widget, s32 x, s32 y, void *selector, 
 
 extern "C" s32 fn_80129BC4(void);
 extern "C" void *fn_80217BD8(s32, s32, void *);
-extern "C" void fn_8021BE48(void *);
+extern "C" void refreshTextReadout(void *);
 extern "C" void refreshSelectorWidget(void *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void fn_80130568(char *);
