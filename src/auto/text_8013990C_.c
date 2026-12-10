@@ -264,15 +264,18 @@ extern "C" void *buildBoundSetList(void) {
 }
 #pragma cplusplus reset
 #pragma scheduling on
-/* Destroy this container: free each stored item, release its owned handle, clear its fields, and free itself. */
-void destroyResourceContainer(void *self) {
-    int index;
-    int offset;
-    int handle;
-    int base;
-    if (self == 0)
+/* Destroy a resource container: free each heap item it stores (items array at
+ * +0x04, item count at +0x08, each item freed as a MemAlloc block), release the
+ * value-file handle it owns at +0x00, clear the item fields, then free the
+ * container itself as a new-object block. */
+void destroyResourceContainer(void *container) {
+    int index;   /* items processed so far */
+    int offset;  /* byte offset of the current item in the items array */
+    int handle;  /* value-file handle owned by the container (+0x00) */
+    int base;    /* container address as an int, for the field offsets */
+    if (container == 0)
         return;
-    base = (int)self;
+    base = (int)container;
     index = 0;
     offset = 0;
     while (index < *(int *)((char *)base + 8)) {
