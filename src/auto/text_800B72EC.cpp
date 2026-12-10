@@ -4337,7 +4337,7 @@ extern "C" const char strFailedToRegistIntrHandlerRemoval[];
 
 extern "C" u8 lbl_80407320[];
 extern "C" s32 IPC_initHeap(void);
-extern "C" void fn_800BBCB4(void *);
+extern "C" void closeSdCardDevice(void *);
 extern "C" s32 probeSdCard(s32);
 #pragma push
 #pragma opt_propagation off
@@ -4378,7 +4378,7 @@ extern "C" s32 probeSdCard(s32);
                 status = sdRegisterIntrCallback((s32 *)device, (s32)sdIntrEvent2Callback, &sdIntrEventId);
                 if (status != 0) {
                     OSReport(errorMessages + 0x130, status);
-                    fn_800BBCB4(device);
+                    closeSdCardDevice(device);
                     return 0x15;
                 }
             } else {
@@ -4386,7 +4386,7 @@ extern "C" s32 probeSdCard(s32);
                 status = sdRegisterIntrCallback((s32 *)device, (s32)sdIntrEvent1Callback, &sdIntrEventId);
                 if (status != 0) {
                     OSReport(errorMessages + 0x130, status);
-                    fn_800BBCB4(device);
+                    closeSdCardDevice(device);
                     return 0x15;
                 }
             }
@@ -5302,7 +5302,7 @@ extern "C" const char sdCardMessages[];
 extern "C" s32 readSdCardScr(void *, s32 *);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 
-extern "C" void fn_800BBCB4(void* ctx) {
+extern "C" void closeSdCardDevice(void* ctx) {
     /* Close IOS device handle stored at offset 0, clear state at 0x24, and invalidate handle to -1. */
     *(s32*)((u8*)ctx + 0x24) = 0;
     IOS_Close(*(s32*)ctx);

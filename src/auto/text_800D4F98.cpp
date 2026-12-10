@@ -2844,7 +2844,7 @@ extern "C" s32 sdIntrEvent2Callback(s32 arg0);
 
 extern "C" u8 lbl_80407320[];
 extern "C" s32 IPC_initHeap(void);
-extern "C" void fn_800BBCB4(void *);
+extern "C" void closeSdCardDevice(void *);
 extern "C" s32 probeSdCard(s32);
 #pragma push
 #pragma opt_propagation off
@@ -3031,7 +3031,7 @@ extern "C" const char sdCardMessages[];
 extern "C" s32 readSdCardScr(void *, s32 *);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 
-extern "C" void fn_800BBCB4(void* ctx);
+extern "C" void closeSdCardDevice(void* ctx);
 
 
 extern "C" void *IPCGetBufferLo(void);
