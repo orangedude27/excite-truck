@@ -255,7 +255,7 @@ void stepPhysicsState(void) {
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
-/* Initialize physics: seal the init stream with a sentinel and log how much of it was used, pump the state machine until it leaves the init state (abort after 10 ticks), then enter state 3, arm the fade-in and notify listeners. */ void fn_80176614(void) {
+/* Initialize physics: seal the init stream with a sentinel and log how much of it was used, pump the state machine until it leaves the init state (abort after 10 ticks), then enter state 3, arm the fade-in and notify listeners. */ void initPhysicsModule(void) {
     s32 ticks;
     sPhysicsState = 1;
     MemStreamPtr_writeWord(lbl_8055E3E0, -1);
