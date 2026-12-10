@@ -34,19 +34,19 @@ s32 fn_80214BE4(s32, s32);
 void Abend_Log(void *);
 void setDisplayMode(s32);
 void NullMixerSetSoundMode(void);
-extern s32 pendingSoundMode, pendingDisplayMode, appliedSoundMode, appliedDisplayMode, lbl_8055F154;
+extern s32 pendingSoundMode, pendingDisplayMode, appliedSoundMode, appliedDisplayMode, settingsAdjustValue;
 extern char lbl_8055BB48[];
 __declspec(section ".sdata") extern char lbl_8055BB48[];
 #pragma scheduling invalid_target
 s32 settingsMenuTick(s32 allowAdjust) {
-    /* Settings-menu tick: when allowed, nudge the 0..70 value lbl_8055F154 up/down
+    /* Settings-menu tick: when allowed, nudge the 0..70 value settingsAdjustValue up/down
        by 5 (down when the active menu index is 2), clamping to 0..70 and notifying
        the UI on change; then propagate changed display-mode (pendingDisplayMode/appliedDisplayMode)
        and sound-mode (pendingSoundMode/appliedSoundMode) settings to their handlers. */
     s32 newValue, currentValue, delta, decrease;
     if (allowAdjust) {
         decrease = (u32)(getActiveWindowMenuIndex() - 2) == 0;
-        currentValue = lbl_8055F154;
+        currentValue = settingsAdjustValue;
         if (decrease) {
             newValue = currentValue - 5;
             newValue = newValue & ~(newValue >> 31);
@@ -58,7 +58,7 @@ s32 settingsMenuTick(s32 allowAdjust) {
                 newValue = raised;
         }
         delta = newValue - currentValue;
-        lbl_8055F154 = lbl_8055F154 + delta;
+        settingsAdjustValue = settingsAdjustValue + delta;
         if (delta) ((void (*)(s32, s32, s32))fn_80214BE4)(7, 0, delta);
     }
     {
@@ -240,7 +240,7 @@ void fn_8023C55C(void *arg0) {
     data[34] = s[4];
     hdr[0] = (s32)arg0;
     hdr[1] = (s32)data;
-    lbl_8055F154 = 0;
+    settingsAdjustValue = 0;
     while (1) {
         if (((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(hdr, -0x3E7, -0x3E7, 1) == 3)
             runSettingsAdjustMenu();
