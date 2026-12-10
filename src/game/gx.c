@@ -110,10 +110,10 @@ extern unsigned char gZQueryPool[];
 extern char sVisQueryStillInUseMsg[];
 extern void fn_802D2ED8(int, int);
 // Render request block (0x804C5700, 16 bytes). The scene sets a field and marks
-// the request pending; fn_802D2B0C compares it with the applied copy at
+// the request pending; gxApplyRenderRequest compares it with the applied copy at
 // 0x804C9930 and rebuilds the GX pipeline for the new mode.
 //   +0x00 u8  request pending (cleared once applied)
-//   +0x04 s32 pipeline mode (0 = scene default, see fn_802D2B0C)
+//   +0x04 s32 pipeline mode (0 = scene default, see gxApplyRenderRequest)
 //   +0x08 u8  add a second, modulated texture stage (GX_TEXMAP1)
 //   +0x09 u8  detail pass: base texture * texture 3, raster color ignored
 //   +0x0A u8  add the indirect (bump) texture stage
@@ -2801,7 +2801,7 @@ extern void (*lbl_8055FD80)(void);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 // Builds the GX TEV pipeline for the scene's default draw mode (mode 0 of the
-// render request block gRenderRequest, applied by fn_802D2B0C): a base texture
+// render request block gRenderRequest, applied by gxApplyRenderRequest): a base texture
 // pass, plus optional detail, second-texture and indirect (bump) stages.
 /* Builds the GX TEV/texture pipeline for the scene's default material (request mode 0): a base texture pass, plus optional detail, second-texture and indirect bump stages. */ /* Builds the GX TEV/texture pipeline for the scene's default material (request mode 0): a base texture pass plus optional detail, second-texture and indirect bump stages. */ void buildDefaultTevPipeline(void) {
     unsigned int passThroughFlag; // GX state flag 0x40: TEV0 passes the texture through
@@ -2922,7 +2922,7 @@ extern void GXResetWaterBumpTevPipelineB(void);
 extern void GXSetupWaterBumpTevPipelineA(void);
 extern void GXResetWaterBumpTevPipelineA(void);
 #pragma cplusplus on
-extern "C" void fn_802D2B0C(void) {
+extern "C" void gxApplyRenderRequest(void) {
     struct RenderReq {
         bool f0;
         int f4;

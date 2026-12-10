@@ -37,7 +37,7 @@ extern void *operatorNewArray(s32, void *);
 extern void DCInvalidateRange(void *, u32);
 extern void drInvalidateVertexFormatCache(void);
 extern void gxPrepareFrame(void);
-extern void fn_802D2B0C(void);
+extern void gxApplyRenderRequest(void);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
@@ -1110,7 +1110,7 @@ void drApplySurfStateCommand(void *packet) {
     extern u32 gTevColor2;
     extern u8 gUseReflectionTevPipeline;
     extern void gxPrepareFrame(void);
-    extern void fn_802D2B0C(void);
+    extern void gxApplyRenderRequest(void);
     u8 *cmd = (u8 *)packet;
     u8 stateFlags;
     u8 detailTexMode;
@@ -1150,7 +1150,7 @@ void drApplySurfStateCommand(void *packet) {
     }
 
     gxPrepareFrame();
-    fn_802D2B0C();
+    gxApplyRenderRequest();
 
     #undef pktPipelineClass
     #undef pktStateFlags
@@ -1876,7 +1876,7 @@ extern void freeNewArrayBlock(s32);
     gRenderRequest[9] = 0;
     *(u32 *)(gRenderRequest + 4) = 0;
     gxPrepareFrame();
-    fn_802D2B0C();
+    gxApplyRenderRequest();
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
