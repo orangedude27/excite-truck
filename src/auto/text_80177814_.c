@@ -737,7 +737,6 @@ int fn_80178604(void *header) {
 #pragma use_lmw_stmw off
 #pragma scheduling on
 #pragma dont_inline on
-/* Load an object from a stream into *outObject when its header type matches expectedType. */
 int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
     int dataSize;
     void *buffer;
