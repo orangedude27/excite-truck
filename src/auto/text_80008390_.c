@@ -102,7 +102,7 @@ extern void fn_80012624(float);
 extern void DrawList_drawLetterboxBars(s32);
 extern s32 fn_802787F4(void);
 extern void fn_800073D8(s32);
-extern void fn_80007318(s32);
+extern void updateSessionCarInfo(s32);
 extern void drawFullscreenQuad(s32);
 extern void DrawList_shutdown(void);
 extern void fn_80211F64(void);
@@ -1073,7 +1073,7 @@ skip16:
                 updateReplayOverlay(var15);
         }
         if (lbl_8055D37A == 0)
-            fn_80007318(0);
+            updateSessionCarInfo(0);
         if (fn_801E8838() != 0) {
             drawFullscreenQuad(fn_801E8838() << 24);
         }

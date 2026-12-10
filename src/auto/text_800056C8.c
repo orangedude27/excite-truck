@@ -1605,7 +1605,7 @@ done:
 }
 #pragma cplusplus on
 /* Initializes game state/frame context and related managers (sets up state in lbl_8034EE84 from manager lbl_8055D350, triggers v7 on object at lbl_8034EEB8+0x54, and runs init/update routines). */
-extern "C" void fn_80007318(void) {
+extern "C" void updateSessionCarInfo(void) {
     class Dummy {
     public:
         virtual void v0(void);
