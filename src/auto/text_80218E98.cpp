@@ -8390,24 +8390,24 @@ extern "C" s32 fn_802268A0(void *arg0, s32 commandId) {
     return commandId == 0xD || (u32)commandId == 0x126 || (u32)commandId == 0x128;
 }
 
-extern "C" u32 getCellDisplayState(void *arg0) {
+/* Return this menu cell widget's display state code: 0 when untracked, else match/active flags, downgraded by the related object's f5() query and forced to 4 when inactive (+0x1B). */ extern "C" u32 getCellDisplayState(void *widget) {
     class Obj7 { public: virtual s32 f0(); virtual s32 f1(); virtual s32 f2(); virtual s32 f3(); virtual s32 f4(); virtual s32 f5(); virtual s32 f6(); virtual s32 f7(); };
     /* Compute a UI/state result from tracked/flag fields and a related object's vtable query. */
-    s32 *trackedValue;
-    s32 isMatch;
-    u32 state;
-    void *obj;
-    trackedValue = *(s32 **)((char *)arg0 + 0x264);
-    if (trackedValue == 0) return 0;
-    isMatch = (*(s32 *)((char *)arg0 + 0x260) == *trackedValue);
-    if (*(u8 *)((char *)arg0 + 0x18) != 0)
-        state = (u32)(isMatch != 0) + 2;
+    s32 *trackedIdPtr;
+    s32 matchesCellId;
+    u32 stateCode;
+    void *relatedObj;
+    trackedIdPtr = *(s32 **)((char *)widget + 0x264);
+    if (trackedIdPtr == 0) return 0;
+    matchesCellId = (*(s32 *)((char *)widget + 0x260) == *trackedIdPtr);
+    if (*(u8 *)((char *)widget + 0x18) != 0)
+        stateCode = (u32)(matchesCellId != 0) + 2;
     else
-        state = (u32)(isMatch != 0);
-    obj = *(void **)((char *)arg0 + 0x244);
-    if (((Obj7 *)obj)->f5() == 3 && state == 3) state = 1;
-    if (*(u8 *)((char *)arg0 + 0x1B) == 0) state = 4;
-    return state;
+        stateCode = (u32)(matchesCellId != 0);
+    relatedObj = *(void **)((char *)widget + 0x244);
+    if (((Obj7 *)relatedObj)->f5() == 3 && stateCode == 3) stateCode = 1;
+    if (*(u8 *)((char *)widget + 0x1B) == 0) stateCode = 4;
+    return stateCode;
 }
 
 extern char lbl_8033DAF8[];
