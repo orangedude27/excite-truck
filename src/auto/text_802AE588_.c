@@ -677,7 +677,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
 
     u8 *workspace = (u8 *)lbl_804BD8E8;
     fn_802AEAAC();
-    fn_802B11BC(lbl_8055F974);
+    initMaterialRenderState(lbl_8055F974);
     fn_802B2D24(lbl_8055F978);
     temp_r14 = workspace + 0x7C8;
     input0 = *(volatile s32 *)arg0;

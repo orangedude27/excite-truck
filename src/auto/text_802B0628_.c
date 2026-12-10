@@ -476,7 +476,7 @@ void *fn_802B1138(const char *name) {
 }
 #pragma optimize_for_size on
 #pragma dont_inline on
-void fn_802B11BC(void *arg0) {
+void initMaterialRenderState(void *arg0) {
     int *p;
     int i;
     int found;
