@@ -79,8 +79,8 @@ extern "C" void rebuildActiveObjectList(void) {
         virtual int v11();
         virtual int v12();
         virtual int v13();
-        virtual int v14();
-        virtual int v15();
+        virtual int isValid(); /* vtable slot 0x40: object has work to do this frame */
+        virtual int v15();     /* vtable slot 0x44: enable check, run before isValid */
         virtual int v16();
         virtual int v17();
     };
@@ -90,7 +90,7 @@ extern "C" void rebuildActiveObjectList(void) {
     Obj *obj;
     for (; listIndex < registeredElementCount; slotOffset += 4, listIndex++) {
         obj = (Obj *)*(void **)((char *)registeredElements + slotOffset);
-        if (obj->v15() != 0 && obj->v14() != 0) {
+        if (obj->v15() != 0 && obj->isValid() != 0) {
             activeList[activeObjectCount++] = (void *)obj;
         }
     }
