@@ -19,7 +19,7 @@ extern int gameStrcat(char *, int);
 extern int getDifficultyPrefix(int);
 extern int Abend_Panic(char *, ...);
 extern char lbl_8032C1A0[];
-extern char lbl_8032C1E8[];
+extern char speedFactorKey[];
 extern char lbl_8032C1F8[];
 extern void *getContestSlotEntry(int);
 extern void *getEveRecord(int);
@@ -116,7 +116,7 @@ void fn_8013A7E8(unkVtable **arg0, char *arg1, char *arg2) {
     } while (i < 3);
 }
 #pragma pop
-extern char lbl_8032C1E8[];
+extern char speedFactorKey[];
 extern char lbl_8032C1F8[];
 #pragma cplusplus on
 extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
@@ -132,10 +132,10 @@ extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
         virtual float get(char *);
     };
     /* Read "speed_factor"/"skill_range" from reader into outValues[0..1] (skill_range, speed_factor); return nonzero if present. */
-    int hasValue = ((LocalVtable *)reader)->check(lbl_8032C1E8);
+    int hasValue = ((LocalVtable *)reader)->check(speedFactorKey);
     if (hasValue != 0) {
         outValues[0] = ((LocalVtable *)reader)->get(lbl_8032C1F8);
-        outValues[1] = ((LocalVtable *)reader)->get(lbl_8032C1E8);
+        outValues[1] = ((LocalVtable *)reader)->get(speedFactorKey);
     }
     return hasValue;
 }
