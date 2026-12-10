@@ -2812,7 +2812,7 @@ extern "C" void fn_8021C478(void *self) {
 
 extern "C" void fn_8021C6D0(void *);
 extern "C" void uiContextRelease(void *);
-extern "C" void *lbl_8033E248[];
+extern "C" void *gIntensityFadeVtable[];
 extern "C" u8 lbl_8033E0BC[];
 extern "C" void fn_8021C6CC(void) {
     /* Argument-forwarding thunk: tail-branch to fn_8021C6D0. The no-argument call
@@ -7330,7 +7330,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
     char name[0x100];
 
     ((void *(*)(void *, void *))fn_80218F80)(self, resource);
-    *(void **)self = lbl_8033E248;
+    *(void **)self = gIntensityFadeVtable;
     screenToCentered((f32 *)(self + 0x270), (f32 *)(self + 0x274),
                      *(s32 *)(resource + 8), *(s32 *)(resource + 0xc));
 
@@ -7371,7 +7371,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
 extern "C" void *fn_802244C8(void *self, s32 shouldDelete) {
     if (self != 0) {
         void *ownedPtr = *(void **)((u8 *)self + 0x280);
-        *(void **)self = lbl_8033E248;
+        *(void **)self = gIntensityFadeVtable;
         if (ownedPtr != 0)
             releaseImageArt(ownedPtr);
         *(void **)((u8 *)self + 0x280) = 0;
@@ -7396,7 +7396,7 @@ extern "C" void fn_8022455C(void *arg0) {
 extern "C" double sin(double);
 
 /* --- Intensity fade ----------------------------------------------------
- * constructIntensityFade builds one of these (vtable lbl_8033E248) from a resource whose
+ * constructIntensityFade builds one of these (vtable gIntensityFadeVtable) from a resource whose
  * +0x9C word gives the fade rate, its sign picking the mode.  fn_80224864
  * starts a fade when the effect starts or stops playing, updateIntensityFade runs it
  * every frame and renderIntensityFade hands the value to the effect slot at +0x284,
