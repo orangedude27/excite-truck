@@ -1343,35 +1343,35 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
 
 extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
 extern void fn_8017B164(void *);
-/* Reactivates a fence post: activates the obstacle, copies its matrix into the node local matrix, refreshes the transform, resets stream state, re-arms the visible flag. */ void reinitFencePost(void *post) {
-    int saved1EC, saved1F8, saved1F4, saved1F0, saved1EC_copy, saved1FC, saved200, saved204, saved208, saved20C, saved210, saved214;
-    /* Reinitializes object state: calls setup helpers, copies 12 ints from +0x1EC..+0x218 to +0x3C..+0x68, forwards a subset to updateNodeTransform, finalizes, and propagates flags (+0x223, +0x234<-+0x235). */
+void reinitFencePost(void *post) {
+    int m11, m3, m2, m1, m0, m4, m5, m6, m7, m8, m9, m10;
+    /* Reactivate a fence post: copy its 12-float matrix (+0x1EC) into the node local matrix (+0x3C), refresh the transform, reset stream state, re-arm the visible flag. */
     activateObstacle(post);
-    saved1EC_copy = *(volatile int *)((char *)post + 0x1EC);
-    saved1F0 = *(volatile int *)((char *)post + 0x1F0);
-    saved1F4 = *(volatile int *)((char *)post + 0x1F4);
-    saved1F8 = *(volatile int *)((char *)post + 0x1F8);
-    saved1FC = *(volatile int *)((char *)post + 0x1FC);
-    saved200 = *(volatile int *)((char *)post + 0x200);
-    saved204 = *(volatile int *)((char *)post + 0x204);
-    saved208 = *(volatile int *)((char *)post + 0x208);
-    saved20C = *(volatile int *)((char *)post + 0x20C);
-    saved210 = *(volatile int *)((char *)post + 0x210);
-    saved214 = *(volatile int *)((char *)post + 0x214);
-    saved1EC = *(volatile int *)((char *)post + 0x218);
-    *(int *)((char *)post + 0x3C) = saved1EC_copy;
-    *(int *)((char *)post + 0x40) = saved1F0;
-    *(int *)((char *)post + 0x44) = saved1F4;
-    *(int *)((char *)post + 0x48) = saved1F8;
-    *(int *)((char *)post + 0x4C) = saved1FC;
-    *(int *)((char *)post + 0x50) = saved200;
-    *(int *)((char *)post + 0x54) = saved204;
-    *(int *)((char *)post + 0x58) = saved208;
-    *(int *)((char *)post + 0x5C) = saved20C;
-    *(int *)((char *)post + 0x60) = saved210;
-    *(int *)((char *)post + 0x64) = saved214;
-    *(int *)((char *)post + 0x68) = saved1EC;
-    updateNodeTransform(post, saved214, saved210, saved20C, saved208, saved204, saved200, saved1FC);
+    m0 = *(volatile int *)((char *)post + 0x1EC);
+    m1 = *(volatile int *)((char *)post + 0x1F0);
+    m2 = *(volatile int *)((char *)post + 0x1F4);
+    m3 = *(volatile int *)((char *)post + 0x1F8);
+    m4 = *(volatile int *)((char *)post + 0x1FC);
+    m5 = *(volatile int *)((char *)post + 0x200);
+    m6 = *(volatile int *)((char *)post + 0x204);
+    m7 = *(volatile int *)((char *)post + 0x208);
+    m8 = *(volatile int *)((char *)post + 0x20C);
+    m9 = *(volatile int *)((char *)post + 0x210);
+    m10 = *(volatile int *)((char *)post + 0x214);
+    m11 = *(volatile int *)((char *)post + 0x218);
+    *(int *)((char *)post + 0x3C) = m0;
+    *(int *)((char *)post + 0x40) = m1;
+    *(int *)((char *)post + 0x44) = m2;
+    *(int *)((char *)post + 0x48) = m3;
+    *(int *)((char *)post + 0x4C) = m4;
+    *(int *)((char *)post + 0x50) = m5;
+    *(int *)((char *)post + 0x54) = m6;
+    *(int *)((char *)post + 0x58) = m7;
+    *(int *)((char *)post + 0x5C) = m8;
+    *(int *)((char *)post + 0x60) = m9;
+    *(int *)((char *)post + 0x64) = m10;
+    *(int *)((char *)post + 0x68) = m11;
+    updateNodeTransform(post, m10, m9, m8, m7, m6, m5, m4);
     fn_8017B164(post);
     *(unsigned char *)((char *)post + 0x223) = 1;
     *(unsigned char *)((char *)post + 0x234) = *(unsigned char *)((char *)post + 0x235);
