@@ -759,17 +759,17 @@ void releaseTextureHandle(s32* arg0) {
 #pragma dont_inline off
 
 #pragma scheduling invalid_target
-void releaseCachedResources(void) {
+/* Free all cached texture resources: the shadow-map render target, the three registered texture slots, the draw/bump-map state, and every entry in the numbered-texture list. */ void releaseCachedResources(void) {
     /* Release global texture/resource handles, reset cached resources, and clear all entries in the global resource list. */
-    struct lbl_8048897C_t *resourceListBase;
-    struct lbl_8048897C_t *resourceList;
+    struct lbl_8048897C_t *resourceListUnused;
+    struct lbl_8048897C_t *numberedTextures;
     s32 byteOffset;
     s32 index;
-    s32 savedResource;
+    s32 shadowMapSlot;
 
-    savedResource = sShadowMapTexture;
+    shadowMapSlot = sShadowMapTexture;
     *(volatile u8 *)&sTexturesLoaded = 0;
-    if (savedResource != -2) {
+    if (shadowMapSlot != -2) {
         freeTextureSlot();
         sShadowMapTexture = -2;
     }
@@ -778,16 +778,16 @@ void releaseCachedResources(void) {
     releaseTextureHandle(&lbl_8055ED0C);
     ((void (*)(void *))gxSetDrawState)(0);
     gxSetBumpMapGfxState(0);
-    resourceListBase = (struct lbl_8048897C_t *)((s32)&lbl_8048897C - 0x8000);
-    resourceList = (struct lbl_8048897C_t *)((s32)resourceListBase + 0x8000);
+    resourceListUnused = (struct lbl_8048897C_t *)((s32)&lbl_8048897C - 0x8000);
+    numberedTextures = (struct lbl_8048897C_t *)((s32)resourceListUnused + 0x8000);
     index = 0;
     byteOffset = 0;
-    while (index < resourceList->count) {
+    while (index < numberedTextures->count) {
         releaseTextureHandle((s32 *)((u8 *)lbl_8048897C.ptr + byteOffset));
         byteOffset += 8;
         index += 1;
     }
-    resourceList->count = 0;
+    numberedTextures->count = 0;
 }
 extern void gxSetDrawState(void*);
 void setupCarPreviewScreen(void) {
