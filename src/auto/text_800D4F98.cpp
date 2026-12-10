@@ -5109,24 +5109,25 @@ extern "C" void* fn_800D55B0(void *self, s32 shouldDelete) {
     return 0;
 }
 #pragma pop
-extern "C" s32 GetFont__Q36nw4hbm3lyt24MultiArcResourceAccessorFPc(void *container, const char *name) {
-    /* Find an entry by name in the intrusive list rooted at container+0x14 and return its value at offset 0x88, or 0 if not found. */
-    u8 *base = (u8 *)container;
-    struct { u32 node; } nodeCursor;
-    nodeCursor.node = *(u32 *)(base + 0x14);
-    u32 &node = nodeCursor.node;
-    struct { u32 end; } headCursor;
-    headCursor.end = (u32)base + 0x14;
-    u32 &head = headCursor.end;
-    while (node != head) {
-        if (node == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F534, 0x23d, lbl_8031F510);
-        if (strcmp(name, (char *)(node + 8)) == 0) {
-            if (node == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F534, 0x23d, lbl_8031F510);
-            return *(s32 *)(node + 0x88);
+extern "C" void* GetFont__Q36nw4hbm3lyt24MultiArcResourceAccessorFPc(void *accessor, const char *name) {
+    /* MultiArcResourceAccessor::GetFont: walk the FontRefLinkList (sentinel node at +0x14) and return the
+       mpFont (+0x88) of the FontRefLink whose mFontName (+0x08) matches, or 0 if none does. */
+    u8 *base = (u8 *)accessor;
+    struct { u32 node; } cursor;
+    cursor.node = *(u32 *)(base + 0x14);
+    u32 &entry = cursor.node;
+    struct { u32 end; } sentinel;
+    sentinel.end = (u32)base + 0x14;
+    u32 &listEnd = sentinel.end;
+    while (entry != listEnd) {
+        if (entry == 0)
+            Panic__Q26nw4hbm2dbFPCciPCce(sLinkListHFile, 0x23d, sPointerNonnullMsg);
+        if (strcmp(name, (char *)(entry + 8)) == 0) {
+            if (entry == 0)
+                Panic__Q26nw4hbm2dbFPCciPCce(sLinkListHFile, 0x23d, sPointerNonnullMsg);
+            return *(void **)(entry + 0x88);
         }
-        node = *(u32 *)node;
+        entry = *(u32 *)entry;
     }
     return 0;
 }
