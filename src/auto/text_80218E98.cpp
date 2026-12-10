@@ -6206,17 +6206,17 @@ extern "C" void fn_80222788(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     }
 }
 #pragma pop
-extern "C" void measurePictureBounds(void *resource, s32 x, s32 y, s32 *outX, s32 *outY, s32 *outRight, s32 *outBottom) {
+/* Measure a picture object's bounds: origin (x,y), extent via getPictureWidth/Height (or a 10x10 fallback when the handle is null); note the original adds the height to x, not y, for outBottom. */ extern "C" void measurePictureBounds(void *object, s32 x, s32 y, s32 *outX, s32 *outY, s32 *outRight, s32 *outBottom) {
     /* Compute bounds for a resource: returns (x,y) and (x+width, x+height); uses 10x10 when the handle is null. */
     *outX = x;
     *outY = y;
-    s32 handle = *(s32 *)((u8 *)resource + 4);
-    if (handle == 0) {
+    s32 pictureHandle = *(s32 *)((u8 *)object + 4);
+    if (pictureHandle == 0) {
         *outRight = x + 10;
         *outBottom = y + 10;
     } else {
-        *outRight = x + (s32)getPictureWidth(handle, 0);
-        *outBottom = x + (s32)getPictureHeight(*(s32 *)((u8 *)resource + 4), 0);
+        *outRight = x + (s32)getPictureWidth(pictureHandle, 0);
+        *outBottom = x + (s32)getPictureHeight(*(s32 *)((u8 *)object + 4), 0);
     }
 }
 #pragma pop
