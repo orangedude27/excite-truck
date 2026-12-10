@@ -228,12 +228,12 @@ void closePopup(void) {
 
 #pragma small_data on
 
-/* Return the index of the given event/popup name in the 7-entry lbl_802F99C8 name table, or 0 if not found. */
+/* Return the index of the given event/popup name in the 7-entry sEventNameTable name table, or 0 if not found. */
 unsigned int findEventNameIndex(const char *name) {
-    extern const char *lbl_802F99C8[7];
+    extern const char *sEventNameTable[7];
     extern int stricmp(const char *, const char *);
     const char *nameTable[7];
-    const char **src = lbl_802F99C8;
+    const char **src = sEventNameTable;
     const char **entry;
     unsigned int index;
     nameTable[0] = *src++;
