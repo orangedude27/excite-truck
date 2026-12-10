@@ -695,7 +695,7 @@ found:
 
 #pragma scheduling invalid_target
 /* Find the named entry (entries at +0xD9C, count at +0xDA0, stride 0x2C) and set its float value at +0x28. */
-void fn_8025904C(void *table, int name, float value) {
+void setNamedSoundVolume(void *table, int name, float value) {
     int index = 0;
     int offset = 0;
     int cmp;
