@@ -1604,7 +1604,10 @@ done:
     updateTipsOverlayFade();
 }
 #pragma cplusplus on
-/* Initializes game state/frame context and related managers (sets up state in lbl_8034EE84 from manager lbl_8055D350, triggers v7 on object at lbl_8034EEB8+0x54, and runs init/update routines). */
+/* Per-frame session refresh: caches player 0's car slot, CarMgr entry, car id and
+ * car-data pointers plus the game clock into the session block (what lbl_8055D350
+ * points at), runs the ReplayOverlay's slot-0x1C call (OVERLAY_MGR+0x54), then
+ * flushes the queued drawing and resets the draw-list alpha. */
 extern "C" void updateSessionCarInfo(void) {
     class Dummy {
     public:
@@ -1617,22 +1620,22 @@ extern "C" void updateSessionCarInfo(void) {
         virtual void v6(void);
         virtual void v7(void);
     };
-    char context[0x28];
-    u32 *state;
-    u32 **manager;
+    char viewMatrix[0x28];
+    u32 *session;
+    u32 **sessionPtr;
     fn_80005C20();
-    fn_80230B5C(context);
-    DrawList_loadMatrix(context);
+    fn_80230B5C(viewMatrix);
+    DrawList_loadMatrix(viewMatrix);
     setCameraProjection(lbl_80560130, lbl_80560124, lbl_8056019C);
-    state = (u32 *)lbl_8034EE84;
-    state[0x1C / 4] = 0;
-    state[0x24 / 4] = ((s32 (*)(s32))GetPlayerCarIndex)(0);
-    ((u32 *)lbl_8034EE84)[0x28 / 4] = (u32)((void *(*)(void *))getCarRecord)(*(void **)((u8 *)lbl_8055D350 + 0x24));
-    manager = (u32 **)lbl_8055D350;
-    state[0x2C / 4] = *(u32 *)((u8 *)manager[0x28 / 4] + 8);
-    state[0x30 / 4] = (u32)((u8 *)manager[0x28 / 4] + 0xC);
-    *(f32 *)&state[0x10 / 4] = ((f32 (*)(void))getGameTimeSeconds)();
-    ((Dummy *)*(void **)((u8 *)lbl_8034EEB8 + 0x54))->v7();
+    session = (u32 *)gSessionState;
+    session[SESSION_CUR_PLAYER_WORD] = 0;
+    session[SESSION_CAR_SLOT_WORD] = ((s32 (*)(s32))GetPlayerCarIndex)(0);
+    ((u32 *)gSessionState)[SESSION_CAR_ENTRY_WORD] = (u32)((void *(*)(void *))getCarRecord)(*(void **)((u8 *)lbl_8055D350 + 0x24));
+    sessionPtr = (u32 **)lbl_8055D350;
+    session[SESSION_CAR_ID_WORD] = *(u32 *)((u8 *)sessionPtr[SESSION_CAR_ENTRY_WORD] + 8);
+    session[SESSION_CAR_DATA_WORD] = (u32)((u8 *)sessionPtr[SESSION_CAR_ENTRY_WORD] + CAR_ENTRY_DATA_OFFSET);
+    *(f32 *)&session[SESSION_GAME_TIME_WORD] = ((f32 (*)(void))getGameTimeSeconds)();
+    ((Dummy *)*(void **)((u8 *)OVERLAY_MGR + 0x54))->v7();
     fn_800057BC();
     flushQueuedDrawing();
     DrawList_resetAlpha();
