@@ -5194,7 +5194,7 @@ extern "C" void fn_80154754(u8 *self) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern u8 lbl_8032E150[];
-extern f32 lbl_8055E24C, lbl_80561724, lbl_80561728;
+extern f32 sBonusScoreValue, lbl_80561724, lbl_80561728;
 extern void fn_801552C8(void **), fn_80155318(void *);
 extern s32 fn_8014F088(s32,s32);
 extern void *fn_802076A0(void *,s32,s32,s32);
@@ -5275,7 +5275,7 @@ void fn_80154D30(char *p) {
             if(fn_8012C33C(path2)) *(s32 *)(entry+0xaa0)=RegisterTextureByName(path2,0);
             else { ((void (*)(char *,...))Abend_Log)((char *)strings+0xd90,path2); *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0); }
         }
-        *(s32 *)(entry+0x9f4)=BonusGroup_create(*(void **)(entry+0x9ec),*(s32 *)(entry+0x9e4),&lbl_8055E24C);
+        *(s32 *)(entry+0x9f4)=BonusGroup_create(*(void **)(entry+0x9ec),*(s32 *)(entry+0x9e4),&sBonusScoreValue);
         *(void **)(entry+0xa94)=0; *(void **)(entry+0xa90)=0;
         if(!iscar) {
             sound=fn_802076A0(strings+0xdb4,1,*(s32 *)(entry+0x9e4),2);
@@ -6592,7 +6592,7 @@ extern "C" void fn_8014FB7C(void *arg0) {
         obj -= 0x240;
     } while (i >= 0);
 }
-extern "C" f32 lbl_8055E24C;
+extern "C" f32 sBonusScoreValue;
 extern "C" f32 lbl_805616D4, lbl_805616D8, lbl_805616DC;
 extern "C" s32 sBound0Key;
 extern "C" void *sTriggerTag;
@@ -6631,13 +6631,13 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
     u8 *strings;
     s32 i;
     f32 f1v;
-    lbl_8055E24C = lbl_805616D4;
+    sBonusScoreValue = lbl_805616D4;
     strings = lbl_8032D358;
     getResourceValue(&sp10p, strings + 0xAB0, &sInfoKey);
     {
         EvalObj *o = (EvalObj *)sp10p;
         if (o != 0) {
-            lbl_8055E24C = lbl_805616D8 * o->eval(strings + 0xABC, lbl_805616DC);
+            sBonusScoreValue = lbl_805616D8 * o->eval(strings + 0xABC, lbl_805616DC);
             {
                 lbl_80559EB4 = o->eval(strings + 0xACC, 1.0f);
                 Abend_Log(strings + 0xADC, lbl_80559EB4);
