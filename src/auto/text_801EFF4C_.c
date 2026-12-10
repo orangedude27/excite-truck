@@ -13,7 +13,7 @@ extern float lbl_80562F1C;
 extern float lbl_80562F18;
 extern int __cntlzw(unsigned int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern int lbl_80488798[64];
+extern int gWheelEntryTable[64];
 extern unsigned char lbl_80488798_u8[];
 extern char lbl_8033A51C[];
 extern void Abend_Panic(const char *, ...);
@@ -250,7 +250,7 @@ typedef struct WheelModRecord {
 
 /* One wheel of a car, as the module above attaches it (0x4C bytes, createWheelObject
  * allocates them).  fn_801F0DC0 and fn_801F0E88 fill one in for a car's wheel
- * slot, fn_801F1878 registers it in the (car, wheel) table lbl_80488798, and
+ * slot, fn_801F1878 registers it in the (car, wheel) table gWheelEntryTable, and
  * fn_801F0F78 writes its world matrix and spin angle every frame; drawWheelInstance
  * below hands the model to the model manager. */
 typedef struct WheelInstance {
@@ -1176,14 +1176,14 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
 /* Reset callback: clear all 64 wheel-module slots in the (car, wheel) entry
  * table. The alarm-derived argument passed by the caller is not used. */
 void fn_801F17C8(int unused) {
-    memset(lbl_80488798, 0, sizeof(lbl_80488798));
+    memset(gWheelEntryTable, 0, sizeof(gWheelEntryTable));
 }
 
 #pragma push
 #pragma scheduling invalid_target
-/* Panic if any of the 64 wheel-module slots in lbl_80488798 are still allocated. */
+/* Panic if any of the 64 wheel-module slots in gWheelEntryTable are still allocated. */
 int fn_801F17DC(void *arg0) {
-    int *entry = lbl_80488798;
+    int *entry = gWheelEntryTable;
     int i = 0;
     do {
         if (*entry != 0)
@@ -1193,7 +1193,7 @@ int fn_801F17DC(void *arg0) {
     } while (i < 0x40);
 }
 #pragma pop
-extern int lbl_80488798[64];
+extern int gWheelEntryTable[64];
 extern char lbl_8033A544[];
 void Abend_Panic(const char *, ...);
 int fn_801F196C(int, int);
@@ -1201,11 +1201,11 @@ int fn_801F196C(int, int);
 #pragma small_data off
 #pragma pop
 int fn_801F196C();
-/* Return the wheel-entry pointer held in the (car, wheel) slot table lbl_80488798 for the current car/wheel indices. */
+/* Return the wheel-entry pointer held in the (car, wheel) slot table gWheelEntryTable for the current car/wheel indices. */
 #pragma push
 #pragma dont_inline on
 int getWheelEntry(void) {
-    return lbl_80488798[fn_801F196C()];
+    return gWheelEntryTable[fn_801F196C()];
 }
 #pragma pop
 #pragma push
@@ -1215,14 +1215,14 @@ void fn_801F1878(void *entry) {
     /* Register a wheel entry in the (car, wheel) slot table, warning if the slot is already occupied. */
     int slotIndex = fn_801F196C(*(int *)((char *)entry + 8), *(int *)((char *)entry + 0xC));
 
-    if (lbl_80488798[slotIndex] != 0) {
+    if (gWheelEntryTable[slotIndex] != 0) {
         Abend_Panic(
             lbl_8033A544,
             *(int *)((char *)entry + 8),
             *(int *)((char *)entry + 0xC));
     }
 
-    lbl_80488798[slotIndex] = (int)entry;
+    gWheelEntryTable[slotIndex] = (int)entry;
 }
 
 #pragma push
@@ -1232,12 +1232,12 @@ void fn_801F1878(void *entry) {
 int fn_801F18F0(void *entry) {
     int slotIndex = fn_801F196C(*(int *)((char *)entry + 8),
                                 *(int *)((char *)entry + 0xC));
-    if (lbl_80488798[slotIndex] == 0) {
+    if (gWheelEntryTable[slotIndex] == 0) {
         Abend_Panic(lbl_8033A578,
                     *(int *)((char *)entry + 8),
                     *(int *)((char *)entry + 0xC));
     }
-    lbl_80488798[slotIndex] = 0;
+    gWheelEntryTable[slotIndex] = 0;
 }
 #pragma pop
 int fn_801F196C(int index, int base) {
