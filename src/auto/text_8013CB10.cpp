@@ -1818,7 +1818,7 @@ extern "C" f32 lbl_8056155C;
 extern "C" f32 lbl_80561560;
 extern "C" f32 lbl_80561564;
 extern "C" f32 lbl_80561568;
-extern "C" void fn_80147F30(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" void drawScreenSpaceLines(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void *fn_80147C50(u32, s32, f32);
 extern "C" void drawArtPanel(void *, void *, s32);
 extern "C" void fn_80147EE0(void *, f32);
@@ -1888,9 +1888,9 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         f29 = *(f32 *)((u8 *)firstResult + 8);
         drawCount = (s32)(lbl_80561520 * progress);
         if (drawCount > 0) {
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_80561528, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524 + lbl_80561528 * (f32)drawCount, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
+            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_80561528, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
+            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
+            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524 + lbl_80561528 * (f32)drawCount, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
         }
         ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0);
         result = ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0);
@@ -2068,7 +2068,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     f32 q = x / (*((f32 *) (lbl_8042FB3C + 8)));
     f32 one = lbl_805614AC;
     f32 diff = one - q;
-    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) fn_80147F30)((((s32) (lbl_8056151C * diff)) << 24) | 0xFFFFFF, (s32) (lbl_80561568 * (one - diff)), *((s32 *) (a0 + 0xA8)), lbl_80561510, lbl_80561560, lbl_80561548, lbl_805614A4, lbl_80561524, lbl_80561564, lbl_805614A4, lbl_805614A4, one, one);
+    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) (lbl_8056151C * diff)) << 24) | 0xFFFFFF, (s32) (lbl_80561568 * (one - diff)), *((s32 *) (a0 + 0xA8)), lbl_80561510, lbl_80561560, lbl_80561548, lbl_805614A4, lbl_80561524, lbl_80561564, lbl_805614A4, lbl_805614A4, one, one);
   }
 }
 #pragma pop

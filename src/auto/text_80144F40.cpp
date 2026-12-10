@@ -2218,7 +2218,7 @@ extern "C" void fn_80147EE0(void *arg0, f32 scale)
 extern "C" void fn_80011630(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma dont_inline gameYToScreenY
 /* Transform the first two float coordinates and forward the full argument set to fn_80011630. */
-extern "C" void fn_80147F30(s32 color, s32 param1, s32 layer,
+extern "C" void drawScreenSpaceLines(s32 color, s32 param1, s32 layer,
                             f32 x, f32 y, f32 z, f32 scaleX,
                             f32 scaleY, f32 rot, f32 param7, f32 param8,
                             f32 param9, f32 param10) {

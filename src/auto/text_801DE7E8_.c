@@ -108,7 +108,7 @@ void fn_801DE88C(void) {
 extern void setUiText(void *, const char *, ...);
 extern int KERNEL_GetTimeMs(void);
 extern void drawArtPanel(int, int, int);
-extern void fn_80147F30(int, int, int, float, float, float, float, float, float, float, float, float, float);
+extern void drawScreenSpaceLines(int, int, int, float, float, float, float, float, float, float, float, float, float);
 extern void fn_8014E7D8(int, int, int);
 extern int sScreenWidth;
 extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, gDefaultEffectsVolume;
@@ -150,7 +150,7 @@ extern "C" void drawPopupExtras(int arg0) {
                 r8v = *(float *)((char *)result + 8);
                 bf4 = gDefaultEffectsVolume;
                 be0 = lbl_80562BE0;
-                fn_80147F30(0xFFC8C800, 0x3E8, -1, r4v + t6, r8v + t5, be0 * t6,
+                drawScreenSpaceLines(0xFFC8C800, 0x3E8, -1, r4v + t6, r8v + t5, be0 * t6,
                     lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, lbl_80562BE8, lbl_80562BE8,
                     bf4, bf4);
             }

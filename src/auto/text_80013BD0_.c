@@ -1452,7 +1452,7 @@ void fn_80015EB0(void *outMatrix, f32 angle) {
 }
 extern f32 lbl_805603F8,lbl_805603FC,lbl_80560408,lbl_8056040C,lbl_80560410,lbl_80560414;
 extern void fn_801478E0(void*,void*,s32,s32);
-extern void fn_80147F30(s32,s32,s32,f32,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+extern void drawScreenSpaceLines(s32,s32,s32,f32,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 extern void fn_80148134(f32*,f32*,s32,f32,f32);
 #pragma push
 #pragma processor 750
@@ -1494,7 +1494,7 @@ extern "C" void fn_80015F30(void* arg0) {
    if(a<0.0f) b=a-0.5f; else b=0.5f+a;
    rounded=(s32)b;
    f32 scale=(high-low)/lbl_8056040C;
-   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))fn_80147F30)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.5f,0.0f,1.0859375f,0.5859375f);
+   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.5f,0.0f,1.0859375f,0.5859375f);
   } else {
    f32 a=lbl_8056040C*value;
    f32 b;
@@ -1502,7 +1502,7 @@ extern "C" void fn_80015F30(void* arg0) {
    if(a<lbl_80560360) b=a-0.5f; else b=0.5f+a;
    rounded=(s32)b;
    f32 scale=(high-low)/lbl_8056040C;
-   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))fn_80147F30)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.0f,0.0f,0.5859375f,0.5859375f);
+   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.0f,0.0f,0.5859375f,0.5859375f);
   }
  }
  fn_801478E0(*(void**)((u8*)arg0+0x50),base+0x240,*(s32*)((u8*)arg0+0x40),0);
