@@ -1067,7 +1067,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             fn_8013DF24(node, before, after);
         }
     }
-    *(f32 *)((char *)group + 8) = getDifficultySettingFloat(base + 0x1e0);
+    group->cfg.timeScale = getDifficultySettingFloat(base + 0x1e0);
     group->pad[1] = 1;
     group->pad[2] = 10;
 }
