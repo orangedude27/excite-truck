@@ -1345,7 +1345,7 @@ extern const char lbl_802FDAD8[];
 
 /* Relocate a saved record pointer: add the statistics string archive's base address
  * (the first field of the descriptor pointed to by lbl_8055D5D0) to an archive-relative
- * offset. Used as the apply callback by fn_8001D484; inverse of fn_8001D474. */
+ * offset. Used as the apply callback by applyTransformToStatRecords; inverse of fn_8001D474. */
 s32 fn_8001D464(s32 offset) {
     return offset + *lbl_8055D5D0;
 }
@@ -1360,7 +1360,7 @@ s32 fn_8001D474(s32 pointer) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_8001D484(void *entries, s32 count, s32 (*transform)(s32), s32 unused) {
+void applyTransformToStatRecords(void *entries, s32 count, s32 (*transform)(s32), s32 unused) {
     /* Apply a transform callback to each active 0x74-byte entry's base value and to each of its 0x14-byte subentries. */
     u8 *entry = (u8 *)entries;
     u8 *subentry;
@@ -1403,11 +1403,11 @@ loop_outer_528:
         entryPtr += 0x2C;
         entryIndex += 1;
     }
-    ((void (*)(void *, s32, s32 (*)(s32)))fn_8001D484)(slotBase + 0x6E04, 0xF0, fixupCallback);
+    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(slotBase + 0x6E04, 0xF0, fixupCallback);
     slotIndex += 1;
     slotOffset += 0xDAC4;
     if (slotIndex < 4) goto loop_outer_528;
-    ((void (*)(void *, s32, s32 (*)(s32)))fn_8001D484)(lbl_8055D5CC + 0x36B10, 0xF0, fixupCallback);
+    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(lbl_8055D5CC + 0x36B10, 0xF0, fixupCallback);
 }
 #pragma scheduling reset
 extern s32 fn_8001D464(s32);
