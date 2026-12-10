@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* The current arena-event master object ("amaster"): initArenaEvent installs the one
- * fn_801B81E0 built for the arena event, or the "null_amaster" null object.  The
+ * createArenaMaster built for the arena event, or the "null_amaster" null object.  The
  * wrappers in this file forward to its vtable (see struct ArenaMaster); it is 0
  * between fn_801B832C (shut down) and the next event. */
 extern void *lbl_8055E744;
 extern void *operatorNew(int, const char *);
 extern void *getContestSlotEntry(int);
-extern int fn_801B81E0(void *);
+extern int createArenaMaster(void *);
 extern void initContestEntryList(void);
 extern char lbl_8033676C[];
 extern char lbl_8033677C[];
@@ -94,7 +94,7 @@ struct Dummy_801B8318 {
     virtual void f59();
 };
               /* The arena-event "master" object lbl_8055E744 points at.  initArenaEvent picks it
- * by the arena event id at +0x3E8: fn_801B81E0 builds a ZoneMaster (0x180201) or
+ * by the arena event id at +0x3E8: createArenaMaster builds a ZoneMaster (0x180201) or
  * one of the other event masters, and an event that needs none gets the
  * "null_amaster" null object with the empty vtable lbl_8033678C.  MWCC keeps two
  * empty words (offset-to-top, type info) ahead of the first method, so d0 is the
@@ -163,8 +163,8 @@ struct ArenaMaster {
 #pragma cplusplus off
 #pragma push
 #pragma scheduling invalid_target
-#pragma dont_inline fn_801B81E0
-int fn_801B81E0(void *__restrict arg0) {
+#pragma dont_inline createArenaMaster
+int createArenaMaster(void *__restrict arg0) {
     extern int fn_8014145C(void);
     extern int createBetamaster(void);
     extern int createRingChallengeMaster(void);
@@ -202,7 +202,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     int value = arg0->f3e8;
     lbl_8055E74C = value;
     if (value & 0x200) {
-        lbl_8055E744 = (void *)fn_801B81E0((void *)arg0);
+        lbl_8055E744 = (void *)createArenaMaster((void *)arg0);
     } else {
         void *object = operatorNew(4, lbl_8033676C);
         if (object != 0) {
@@ -249,7 +249,7 @@ extern "C" void fn_801B832C(void) {
 #pragma cplusplus off
 void* getArenaMaster(void) {
     /* lbl_8055E744 is the global master object (the arena-event master), created
-     * by fn_801B81E0 and cleared on shutdown; return it. */
+     * by createArenaMaster and cleared on shutdown; return it. */
     #define gGlobalObject lbl_8055E744
     return gGlobalObject;
     #undef gGlobalObject

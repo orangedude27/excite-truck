@@ -1222,7 +1222,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
      * not what the original does. */
     u8 *session;
     /* The current mode's master object: getArenaMaster returns the instance
-     * fn_801B81E0 created for the running mode.  Only its slot-0xF8 hook is
+     * createArenaMaster created for the running mode.  Only its slot-0xF8 hook is
      * called here, so the 60 slots before it are placeholders. */
     struct ModeMaster {
         virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0;
@@ -1301,7 +1301,7 @@ extern void *memset(void *, int, unsigned int);
         virtual void v2() = 0;
     };
     /* The current mode's master object: getArenaMaster returns the instance
-     * fn_801B81E0 created for the running mode (a ZoneMaster in zone mode).
+     * createArenaMaster created for the running mode (a ZoneMaster in zone mode).
      * Only its slot-0xF8 hook is called here, so the slots before it are
      * placeholders. */
     struct ModeMaster {

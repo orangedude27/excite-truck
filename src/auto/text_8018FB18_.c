@@ -117,7 +117,7 @@ extern "C" char lbl_80332E80[];
 extern "C" char lbl_8055A470[7];
 /* Builds the local player's car for a race.
  * The current game mode's master object (getArenaMaster, one of the masters chosen by
- * fn_801B81E0 from the mode id in the session settings record) says which driver
+ * createArenaMaster from the mode id in the session settings record) says which driver
  * object drives the car; when it has none, one is made here: an AI driver
  * ("AIDriver", fn_80134E90) for modes flagged 0x100 or for the 0x180201 mode,
  * otherwise a park driver ("ParkDriver", fn_80135078).
