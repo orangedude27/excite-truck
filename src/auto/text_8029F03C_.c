@@ -89,7 +89,7 @@ extern void *memset(void *, int, unsigned int);
 extern void drawModPoolWaveModels(void);
 extern void fn_802C92D0(void);
 extern void fn_802C92D8(void);
-extern void fn_801E88B4(int *, int *, int *, int *, int);
+extern void getPlayerViewportRect(int *, int *, int *, int *, int);
 extern void drawSolidScreenQuad(int, int, int, int, int);
 extern float lbl_805646B0;
 extern int lbl_8055F824;
@@ -285,7 +285,7 @@ loop:
     if (GetRacerCount() == 1) {
         fn_802C92D0();
         if (((unsigned int)*(int *)((char *)lbl_8055F820 + byteOffset) >> 24) != 0) {
-            fn_801E88B4(&left, &top, &right, &bottom, entryIndex);
+            getPlayerViewportRect(&left, &top, &right, &bottom, entryIndex);
             drawSolidScreenQuad(left, top, right, bottom, *(int *)((char *)lbl_8055F820 + byteOffset));
         }
         fn_802C92D8();

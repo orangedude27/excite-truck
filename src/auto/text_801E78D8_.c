@@ -30,7 +30,7 @@ extern void fn_802CC73C(int);
 extern void fn_801E83D4(void);
 extern void drawPlayerScene(void);
 extern int fn_801B89F8(void);
-extern void fn_801E88B4(long *, long *, long *, long *, long);
+extern void getPlayerViewportRect(long *, long *, long *, long *, long);
 extern void fn_8020625C(void);
 extern void fn_8029227C(void);
 extern void drawWeatherEffects(void);
@@ -581,7 +581,7 @@ second_check:
     lbl_8055AF0C = (void *)-1;
     if (fn_801B89F8() == 0 && (long)lbl_8055EB2C > 1) {
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-        fn_801E88B4(&values[3], &values[2], &values[1], &values[0], 1);
+        getPlayerViewportRect(&values[3], &values[2], &values[1], &values[0], 1);
         fn_8020625C();
     }
     if ((long)lbl_8055EB2C == 1) {
@@ -633,7 +633,7 @@ void fn_801E83D4(void) {
 extern "C" void drawPlayerScene(void) {
 #define ModeTimerPastIntro fn_801B89F8       /* nonzero once the intro timer has expired */
 #define CurrentPlayerIndex lbl_8055AF0C      /* player this pass draws, set by updateGameFrame */
-#define ReadPlayerViewportRect fn_801E88B4  /* per-player viewport rect out of the camera configs */
+#define ReadPlayerViewportRect getPlayerViewportRect  /* per-player viewport rect out of the camera configs */
 #define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
 #define ApplySurfaceAngleTable fn_801E837C /* per-entry surface-angle table setup */
 #define DrawSceneObjects fn_801E8148       /* virtual method 2 on every scene object */
@@ -995,7 +995,7 @@ float fn_801E8894(long playerIndex) {
 
 /* Read a player's viewport rectangle (left/top/right/bottom) out of the
    per-player camera config table; a negative index means the current player. */
-void fn_801E88B4(long *outLeft, long *outTop, long *outRight, long *outBottom, long playerIndex) {
+void getPlayerViewportRect(long *outLeft, long *outTop, long *outRight, long *outBottom, long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
 #define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
     long index = playerIndex;

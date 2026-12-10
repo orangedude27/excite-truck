@@ -281,7 +281,7 @@ extern "C" void selectPlayerHudOverlays(void) {
  * given the player index (slot 0x2C). */
 extern "C" s32 drawAllPlayerHuds(void) {
     extern s32 GetRacerCount(void);                            /* viewports on screen */
-    extern void fn_801E88B4(s32 *, s32 *, s32 *, s32 *, s32); /* one player's viewport rect */
+    extern void getPlayerViewportRect(s32 *, s32 *, s32 *, s32 *, s32); /* one player's viewport rect */
     extern s32 getRacePhase(void);          /* race phase: 0 before start, 1 racing, 3 finishing */
     extern s32 DrawList_saveViewport(void *, s32, s32, s32, s32);  /* save the viewport, set a new one */
     extern s32 DrawList_restoreViewport(void *, s32);                 /* put a saved viewport back */
@@ -320,7 +320,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
         if (overlay->ownsScreen()) {
             viewportRect[3] = 0; viewportRect[2] = 0; viewportRect[1] = sScreenWidth; viewportRect[0] = sScreenHeight;
         } else {
-            fn_801E88B4(&viewportRect[3], &viewportRect[2], &viewportRect[1], &viewportRect[0], playerIndex);
+            getPlayerViewportRect(&viewportRect[3], &viewportRect[2], &viewportRect[1], &viewportRect[0], playerIndex);
         }
         DrawList_saveViewport(savedViewportRect, viewportRect[3], viewportRect[2], viewportRect[1], viewportRect[0]);
         overlay->update();
