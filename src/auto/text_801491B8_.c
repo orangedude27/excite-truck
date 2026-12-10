@@ -6617,43 +6617,53 @@ extern "C" void fn_8014FC8C(s32 arg0) {
     Vec pos;
     u8 sp40[32];
     Vec2 pts[32];
-    u8 *strings = lbl_8032D358;
+    s32 n;
+    void *manager;
+    s32 idx3;
+    void *e1;
+    void *lfo;
+    void *e3;
+    s32 idx1;
+    void *e2;
     void *resource;
+    s32 r;
+    s32 idx2;
+    u8 *strings;
     s32 i;
     f32 f1v;
     lbl_8055E24C = lbl_805616D4;
+    strings = lbl_8032D358;
     getResourceValue(&sp10p, strings + 0xAB0, &lbl_80559F4C);
     {
-        void *o = sp10p;
+        EvalObj *o = (EvalObj *)sp10p;
         if (o != 0) {
-            lbl_8055E24C = lbl_805616D8 * ((EvalObj *)o)->eval(strings + 0xABC, lbl_805616DC);
+            lbl_8055E24C = lbl_805616D8 * o->eval(strings + 0xABC, lbl_805616DC);
             {
-                lbl_80559EB4 = ((EvalObj *)o)->eval(strings + 0xACC, 1.0f);
+                lbl_80559EB4 = o->eval(strings + 0xACC, 1.0f);
                 Abend_Log(strings + 0xADC, lbl_80559EB4);
             }
         }
     }
     fn_8013A198(&sp10p, -1);
-    void *manager = getQuietValueFile((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
+    manager = getQuietValueFile((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
     bool found;
     if (manager != 0) {
-        s32 idx = 0;
-        void *e;
-        while ((e = ((Manager *)manager)->get(idx)) != 0) {
-            s32 r = (s32)fn_80204CF0();
+        idx1 = 0;
+        while ((e1 = ((Manager *)manager)->get(idx1)) != 0) {
+            r = (s32)fn_80204CF0();
             s32 check;
-            if (((Entry *)e)->has(strings + 0xA30) != 0) {
-                ((Entry *)e)->next(strings + 0xA30);
+            if (((Entry *)e1)->has(strings + 0xA30) != 0) {
+                ((Entry *)e1)->next(strings + 0xA30);
                 check = (s32)fn_80204BB4();
             } else check = r;
             if (check == r) {
                 s32 spC;
                 void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
-                if (alloc != 0) alloc = fn_8015011C(alloc, e);
+                if (alloc != 0) alloc = fn_8015011C(alloc, e1);
                 spC = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &spC);
             }
-            idx++;
+            idx1++;
         }
         releaseValueFile(manager);
         found = true;
@@ -6661,42 +6671,41 @@ extern "C" void fn_8014FC8C(s32 arg0) {
         found = false;
     }
     if (!found) {
-        void *lfo = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
-        s32 idx = 0;
-        void *e;
-        while ((e = ((LfoObj *)lfo)->get(idx)) != 0) {
-            if (((Entry *)e)->has(&lbl_80559F88) != 0) {
+        lfo = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        idx2 = 0;
+        while ((e2 = ((LfoObj *)lfo)->get(idx2)) != 0) {
+            if (((Entry *)e2)->has(&lbl_80559F88) != 0) {
                 s32 sp8;
                 void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
-                if (alloc != 0) alloc = fn_8015011C(alloc, e);
+                if (alloc != 0) alloc = fn_8015011C(alloc, e2);
                 sp8 = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &sp8);
             }
-            idx++;
+            idx2++;
         }
     }
     resource = getQuietValueFile((const char *)(strings + 0xB1C));
     if (resource != 0) {
-        s32 idx = 0;
-        void *e;
-        while (((e = ((Manager *)resource)->get(idx)) != 0)) {
+        idx3 = 0;
+        while (((e3 = ((Manager *)resource)->get(idx3)) != 0)) {
             Vec2 sum;
             sum.x = 0.0f;
             sum.y = 0.0f;
             {
-                s32 n = 0;
+                n = 0;
                 Vec2 *dst = pts;
                 while (1) {
                     ((int (*)(void *, void *, ...))sprintf)(sp40, &lbl_80559F90, n);
-                    if (((Entry *)e)->has(sp40) == 0) break;
-                    pt = ((Entry *)e)->value(sp40);
-                    n++;
-                    sum.x += pt.x;
+                    if (((Entry *)e3)->has(sp40) == 0) break;
+                    pt = ((Entry *)e3)->value(sp40);
                     dst->x = pt.x;
                     dst->y = pt.y;
-                    sum.y += pt.y;
+                    sum.x += dst->x;
+                    sum.y += dst->y;
                     dst++;
+                    n++;
                 }
+                i = n;
                 {
                     Vec2 *p = pts;
                     sum.x = sum.x * (1.0f / (f32)n);
@@ -6705,8 +6714,10 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                     s32 k;
                     for (k = 0; k < n; k++, p++) {
                         Vec2 diff;
-                        diff.y = p->y - sum.y;
-                        diff.x = p->x - sum.x;
+                        f32 dy = p->y - sum.y;
+                        f32 dx = p->x - sum.x;
+                        diff.y = dy;
+                        diff.x = dx;
                         f32 dist = diff.x * diff.x + diff.y * diff.y;
                         maxv = (maxv > dist) ? maxv : dist;
                     }
@@ -6714,8 +6725,9 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                 }
             }
             {
+                f32 z;
                 f32 rad = (f32)((f64 (*)(f64))mslSqrt)(f1v);
-                f32 z = sum.y;
+                z = sum.y;
                 pos.y = fn_801EA0E8(sum.x, z);
                 pos.x = sum.x;
                 pos.z = z;
@@ -6734,7 +6746,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                     arr[cnt] = (s32)alloc;
                 }
             }
-            idx++;
+            idx3++;
         }
         releaseValueFile(resource);
     }
