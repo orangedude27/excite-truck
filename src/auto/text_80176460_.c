@@ -342,40 +342,46 @@ void fn_80176858(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void restartPhysicsPostRace(s32 arg0) {
-    /* Wait for physics to restart (unless arg0==3), set requested physics state, then spin until post-race transition completes. */
-    s32 i;
+void restartPhysicsPostRace(s32 mode) {
+    /* Restart physics for the post-race transition: unless mode==3, force the
+     * state machine into its shutdown state and spin until it leaves, then
+     * record the requested mode and spin until the postrace physics step ran. */
+    s32 spinCount;
+    #define STR_PHYS_NO_RESTART lbl_803316EC    /* "can't get physics to restart" */
+    #define STR_PHYS_NO_POSTRACE lbl_8033170C   /* "can't get physics to postrace phobs" */
 
-    if (arg0 != 3) {
+    if (mode != 3) {
         __AXDSPInitCallback_801769E0();
-        sPhysicsState = 5;
-        i = 0;
+        sPhysicsState = 5; /* shutdown state */
+        spinCount = 0;
         goto first_test;
     first_body:
         stepPhysicsStateMachine();
-        i += 1;
-        if (i >= 10) {
-            Abend_Panic(lbl_803316EC);
+        spinCount += 1;
+        if (spinCount >= 10) {
+            Abend_Panic(STR_PHYS_NO_RESTART);
         }
     first_test:
         if (sPhysicsState == 5) {
             goto first_body;
         }
     }
-    sRequestedPhysicsMode = (void *)arg0;
+    sRequestedPhysicsMode = (void *)mode;
     sPostRacePhysicsPending = 1;
-    i = 0;
+    spinCount = 0;
     goto second_test;
 second_body:
     stepPhysicsStateMachine();
-    i += 1;
-    if (i >= 10) {
-        Abend_Panic(lbl_8033170C);
+    spinCount += 1;
+    if (spinCount >= 10) {
+        Abend_Panic(STR_PHYS_NO_POSTRACE);
     }
 second_test:
     if (sPostRacePhysicsPending != 0) {
         goto second_body;
     }
+    #undef STR_PHYS_NO_RESTART
+    #undef STR_PHYS_NO_POSTRACE
 }
 #pragma scheduling on
 #pragma pop
