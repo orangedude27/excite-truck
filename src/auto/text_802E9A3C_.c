@@ -965,41 +965,43 @@ extern int lbl_8055D26C;
 extern void *memset(void *, int, int);
 #pragma use_lmw_stmw off
 int fn_802EB7D4(void *arg0, int arg1, int arg2) {
-    register int elem = *(volatile int *)&lbl_8055D26C;
+    int elem = *(volatile int *)&lbl_8055D26C;
+    int writePos = *(volatile int *)&lbl_805600B8;
     int bytes;
     int rem;
     int avail;
-    if (((volatile int *)&lbl_805600B0)[arg2] == lbl_805600B8) {
+    if (((volatile int *)&lbl_805600B0)[arg2] == writePos) {
         memset(arg0, 0, arg1);
-        ((int *)&lbl_805600C0)[arg2] = ((int *)&lbl_805600C0)[arg2] + 1;
+        ((volatile int *)&lbl_805600C0)[arg2] = ((volatile int *)&lbl_805600C0)[arg2] + 1;
         goto done;
     }
-    if (((volatile int *)&lbl_805600B0)[arg2] < lbl_805600B8) {
+    if (((volatile int *)&lbl_805600B0)[arg2] < writePos) {
         bytes = arg1 * elem;
-        rem = lbl_805600B8 - ((volatile int *)&lbl_805600B0)[arg2];
+        rem = writePos - ((volatile int *)&lbl_805600B0)[arg2];
         avail = bytes < rem ? bytes : rem;
-        if (avail < bytes && ((int *)&lbl_805600C0)[arg2] != 0) {
+        if (avail < bytes && ((volatile int *)&lbl_805600C0)[arg2] != 0) {
             memset(arg0, 0, arg1);
-            ((int *)&lbl_805600C0)[arg2] = ((int *)&lbl_805600C0)[arg2] + 1;
+            ((volatile int *)&lbl_805600C0)[arg2] = ((volatile int *)&lbl_805600C0)[arg2] + 1;
             return arg1;
         }
         {
             unsigned short *dst = (unsigned short *)arg0;
             unsigned short *src;
-            int i;
             int count = avail / (elem * 2);
-            ((int *)&lbl_805600C0)[arg2] = 0;
+            ((volatile int *)&lbl_805600C0)[arg2] = 0;
             src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&lbl_805600B0)[arg2]);
             if (elem == 2) {
+                int i;
                 for (i = 0; i < count; i++) {
                     dst[i] = src[i * 2 + arg2];
                 }
             } else {
+                int i;
                 for (i = 0; i < count; i++) {
                     dst[i] = src[i];
                 }
             }
-            ((volatile int *)&lbl_805600B0)[arg2] = ((volatile int *)&lbl_805600B0)[arg2] + avail;
+            ((volatile int *)&lbl_805600B0)[arg2] += avail;
             if (((volatile int *)&lbl_805600B0)[arg2] >= lbl_805600A4) {
                 ((volatile int *)&lbl_805600B0)[arg2] = 0;
             }
@@ -1007,28 +1009,30 @@ int fn_802EB7D4(void *arg0, int arg1, int arg2) {
         }
     } else {
         int remTotal;
-        bytes = arg1 * elem;
+        remTotal = lbl_805600A4 - (((volatile int *)&lbl_805600B0)[arg2] - writePos);
         rem = lbl_805600A4 - ((volatile int *)&lbl_805600B0)[arg2];
-        remTotal = lbl_805600A4 - (((volatile int *)&lbl_805600B0)[arg2] - lbl_805600B8);
-        avail = bytes < rem ? bytes : rem;
-        if (remTotal < bytes && ((int *)&lbl_805600C0)[arg2] != 0) {
+        avail = (arg1 * elem) < rem ? (arg1 * elem) : rem;
+        if (remTotal < (arg1 * elem) && ((volatile int *)&lbl_805600C0)[arg2] != 0) {
             memset(arg0, 0, arg1);
-            ((int *)&lbl_805600C0)[arg2] = ((int *)&lbl_805600C0)[arg2] + 1;
+            ((volatile int *)&lbl_805600C0)[arg2] = ((volatile int *)&lbl_805600C0)[arg2] + 1;
             return arg1;
         }
         {
             unsigned short *dst = (unsigned short *)arg0;
+            int countBytes;
             unsigned short *src;
-            int i;
-            int count = avail / (elem * 2);
-            int countBytes = avail / elem;
-            ((int *)&lbl_805600C0)[arg2] = 0;
+            int count;
+            countBytes = avail / elem;
+            count = avail / (elem * 2);
+            ((volatile int *)&lbl_805600C0)[arg2] = 0;
             src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&lbl_805600B0)[arg2]);
             if (elem == 2) {
+                int i;
                 for (i = 0; i < count; i++) {
                     dst[i] = src[i * 2 + arg2];
                 }
             } else {
+                int i;
                 for (i = 0; i < count; i++) {
                     dst[i] = src[i];
                 }
