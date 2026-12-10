@@ -237,7 +237,7 @@ extern "C" s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, floa
 extern "C" s32 screenToViewportRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern float lbl_80563450;
 extern "C" float getEffectiveMasterVolume(void);
-extern "C" int lbl_8055EF5C;
+extern "C" int sUiSoundSlot;
 extern "C" unsigned char gUiSoundGroups[];
 extern "C" char *lbl_8055B6B0;
 
@@ -2056,11 +2056,11 @@ extern "C" void playUiSound(s32 groupIndex) {
      * scaled value to that slot's object, if present. */
     if (hasSoundManager() == 0)
         return;
-    slotIndex = lbl_8055EF5C + 1;
-    lbl_8055EF5C = slotIndex;
+    slotIndex = sUiSoundSlot + 1;
+    sUiSoundSlot = slotIndex;
     if (slotIndex >= 4) {
         slotIndex = 0;
-        lbl_8055EF5C = 0;
+        sUiSoundSlot = 0;
     }
     entryOffset = groupIndex * 0x18;
     table = (struct Entry *)gUiSoundGroups;
