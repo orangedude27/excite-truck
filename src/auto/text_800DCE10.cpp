@@ -111,7 +111,7 @@ extern "C" s32 fn_800DCE60(void) {
     return 0;
 }
 
-extern "C" void fn_800DCE68(void *dst, const void *src) {
+extern "C" void packColorMapping(void *dst, const void *src) {
     /* Clamp four signed 16-bit color channels to 0..255, store as bytes, and
      * write the packed 32-bit value to dst (used by nw4hbm::lyt::TextBox). */
     const s16 *channels = (const s16 *)src;

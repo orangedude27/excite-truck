@@ -111,7 +111,7 @@ extern "C" s32 fn_800DCE60(void) {
     return 0;
 }
 
-extern "C" void fn_800DCE68(void *dst, const void *src) {
+extern "C" void packColorMapping(void *dst, const void *src) {
     /* Clamp four signed 16-bit color channels to 0..255, store as bytes, and
      * write the packed 32-bit value to dst (used by nw4hbm::lyt::TextBox). */
     const s16 *channels = (const s16 *)src;
@@ -480,10 +480,10 @@ extern "C" void DrawSelf__Q36nw4hbm3lyt7TextBoxFRCQ36nw4hbm3lyt8DrawInfo(registe
         u16 *m = *(u16 **)(self + 0x28);
         u32 a, b;
         q0[0] = m[0x24/2]; q0[1] = m[0x26/2]; q0[2] = m[0x28/2]; q0[3] = m[0x2A/2];
-        fn_800DCE68(&a, q0);
+        packColorMapping(&a, q0);
         m = *(u16 **)(self + 0x28);
         q1[0] = m[0x2C/2]; q1[1] = m[0x2E/2]; q1[2] = m[0x30/2]; q1[3] = m[0x32/2];
-        fn_800DCE68(&b, q1);
+        packColorMapping(&b, q1);
         c2 = a; c3 = b;
         SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(&w, &c2, &c3);
     }
