@@ -1476,33 +1476,33 @@ void **fn_801AC3AC(void **obj, int shouldFree) {
 
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
-void initFencePole(void *self, void *config) {
+/* Initialize a fence pole: build the obstacle base from config, store the radius fields, and bind to the previous post in sFencePostTable if within fencePoleBindRangeSq. */ void initFencePole(void *post, void *config) {
     extern float fencePoleBindRangeSq;
     extern char sFencePoleBindLog[];
-    int poleCount;
-    int hasPreviousPole;
-    float defaultValue;
-    float configuredRadius;
-    void *candidatePole;
+    int postIndex;
+    int hasPreviousPost;
+    float defaultRadius;
+    float radius;
+    void *previousPost;
 
     /* Initialize fence pole state, copy base fields from config, and bind to the previous pole if it is within range. */
-    *(void **)((char *)self + 0x23C) = 0;
-    *(void **)((char *)self + 0x240) = 0;
-    fn_801A9AB0(self, config);
-    poleCount = *(int *)((char *)self + 0x250);
-    configuredRadius = *(float *)((char *)config + 0x5C);
-    defaultValue = sZeroF32;
-    hasPreviousPole = poleCount > 0;
-    *(float *)((char *)self + 0x248) = configuredRadius;
-    *(float *)((char *)self + 0x244) = defaultValue;
-    *(float *)((char *)self + 0x24C) = defaultValue;
-    *(void **)((char *)self + 0x23C) = 0;
-    if (hasPreviousPole) {
-        candidatePole = sFencePostTable[poleCount - 1];
-        if (PSVECSquareDistance((const Vec *)((char *)candidatePole + 0x60),
-                                (const Vec *)((char *)self + 0x60)) < fencePoleBindRangeSq) {
-            *(void **)((char *)self + 0x23C) = candidatePole;
-            Abend_Log(sFencePoleBindLog, candidatePole);
+    *(void **)((char *)post + 0x23C) = 0;
+    *(void **)((char *)post + 0x240) = 0;
+    fn_801A9AB0(post, config);
+    postIndex = *(int *)((char *)post + 0x250);
+    radius = *(float *)((char *)config + 0x5C);
+    defaultRadius = sZeroF32;
+    hasPreviousPost = postIndex > 0;
+    *(float *)((char *)post + 0x248) = radius;
+    *(float *)((char *)post + 0x244) = defaultRadius;
+    *(float *)((char *)post + 0x24C) = defaultRadius;
+    *(void **)((char *)post + 0x23C) = 0;
+    if (hasPreviousPost) {
+        previousPost = sFencePostTable[postIndex - 1];
+        if (PSVECSquareDistance((const Vec *)((char *)previousPost + 0x60),
+                                (const Vec *)((char *)post + 0x60)) < fencePoleBindRangeSq) {
+            *(void **)((char *)post + 0x23C) = previousPost;
+            Abend_Log(sFencePoleBindLog, previousPost);
         }
     }
 }
