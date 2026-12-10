@@ -242,42 +242,45 @@ void fn_801AFF64(void *arg0, int arg1) {
     *(unsigned char *)(dst + 0x40) = *(unsigned char *)(src + 0x1F8);
 }
 
-/* Update this object's active flag and selection value based on its Y position
- * relative to a threshold and a vertical range. */
-void updateEffectActivation(void *this_) {
-    f32 minY;
-    f32 threshold;
-    f32 yOffset;
+/* Per-frame update for a registered effect object: sets the active/payload flag at +0x1F8
+ * while the game clock is inside the effect's sEffectActiveWindow-second window measured
+ * from the trigger time at +0x1EC, clears it when the object's Y (+0x64) has sunk to
+ * -499.5 or below, and once the flag is set and sEffectSelectDelay seconds have passed,
+ * copies the selected slot (+0x28) into the current slot (+0x24) (otherwise clears it). */
+void updateEffectActivation(void *effect) {
+    f32 now;
+    f32 triggerTime;
+    f32 cullY;
     f32 yPos;
-    u8 inRange;
-    u8 activeFlag;
-    long shouldSelect;
-    s32 selectedValue;
+    u8 inWindow;
+    u8 active;
+    long armed;
+    s32 slot;
 
-    fn_8017A57C(this_);
-    threshold = sCurrentGameTime;
-    inRange = 0;
-    yOffset = *(f32 *)((u8 *)this_ + 0x1EC);
-    if (threshold > yOffset && threshold < sEffectActiveWindow + yOffset) {
-        inRange = 1;
+    fn_8017A57C(effect);
+    now = sCurrentGameTime;
+    inWindow = 0;
+    triggerTime = *(f32 *)((u8 *)effect + 0x1EC);
+    if (now > triggerTime && now < sEffectActiveWindow + triggerTime) {
+        inWindow = 1;
     }
-    yPos = *(f32 *)((u8 *)this_ + 0x64);
-    minY = -499.5f;
-    *(u8 *)((u8 *)this_ + 0x1F8) = inRange;
-    if (yPos <= minY) {
-        *(u8 *)((u8 *)this_ + 0x1F8) = 0;
+    yPos = *(f32 *)((u8 *)effect + 0x64);
+    cullY = -499.5f;
+    *(u8 *)((u8 *)effect + 0x1F8) = inWindow;
+    if (yPos <= cullY) {
+        *(u8 *)((u8 *)effect + 0x1F8) = 0;
     }
-    activeFlag = *(u8 *)((u8 *)this_ + 0x1F8);
-    shouldSelect = 0;
-    if (activeFlag != 0 && threshold >= sEffectSelectDelay + *(f32 *)((u8 *)this_ + 0x1EC)) {
-        shouldSelect = 1;
+    active = *(u8 *)((u8 *)effect + 0x1F8);
+    armed = 0;
+    if (active != 0 && now >= sEffectSelectDelay + *(f32 *)((u8 *)effect + 0x1EC)) {
+        armed = 1;
     }
-    if (shouldSelect) {
-        selectedValue = *(s32 *)((u8 *)this_ + 0x28);
+    if (armed) {
+        slot = *(s32 *)((u8 *)effect + 0x28);
     } else {
-        selectedValue = 0;
+        slot = 0;
     }
-    *(s32 *)((u8 *)this_ + 0x24) = selectedValue;
+    *(s32 *)((u8 *)effect + 0x24) = slot;
 }
 
 extern s32 fn_8017D274(u8 *);
