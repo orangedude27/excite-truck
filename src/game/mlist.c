@@ -89,7 +89,7 @@ int MlistTestEntryCullRadius(void *__restrict entry, float *view, float baseRadi
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-int fn_802CCD0C(const void *arg0, const void *arg1) {
+int MlistCompareMaterialRecords(const void *arg0, const void *arg1) {
     register char *a = (char *)arg0;
     char *b = (char *)arg1;
     int x = fn_802CAFC8(*(int *)(a + 0x10));
@@ -157,7 +157,7 @@ loop_2_test:
         if (var_r28 < *(int *)((char *)arg0 + 0x30)) goto loop_2_body;
     }
     {
-        int (*compare)(const void *, const void *) = (int (*)(const void *, const void *))fn_802CCD0C;
+        int (*compare)(const void *, const void *) = (int (*)(const void *, const void *))MlistCompareMaterialRecords;
         qsort(*(void **)((char *)arg0 + 0x34), *(int *)((char *)arg0 + 0x30), 0x1C, compare);
     }
     {
