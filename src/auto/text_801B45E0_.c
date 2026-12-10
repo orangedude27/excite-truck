@@ -122,13 +122,16 @@ void fn_801B45E0(void *self) {
 
 #pragma push
 #pragma cplusplus on
-/* Destroy this object: release its owned subobject/resources, clear its fields, and optionally free it. */
+/* Deleting destructor for the replay frame pool: run the vmem object's destroying
+ * destructor (delete flag 1) to free the backing buffer, free the frame record array
+ * at +0x18, clear all ten int fields (0x00..0x24) in fn_801B45E0's reset order, and
+ * free the pool itself via fn_80128668 when shouldDelete is set. Returns self. */
 extern "C" void *destroyFramePool(void *self, int shouldDelete) {
     int zero;
     if (self != 0) {
-        F801B4610 *obj = *(F801B4610 **)self;
-        if (obj != 0) {
-            obj->f2(1);
+        FramePoolVmem *vmem = *(FramePoolVmem **)self;
+        if (vmem != 0) {
+            vmem->f2(1);
         }
         zero = 0;
         *(int *)((char *)self + 0x00) = zero;
