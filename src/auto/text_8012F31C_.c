@@ -75,7 +75,7 @@ void MemStreamPtr_rewind(MemStreamPtr *cursor) {
 }
 
 /* MemStreamPtr_Seek: set the byte position of a cursor's next access. */
-void fn_8012F448(MemStreamPtr *cursor, s32 pos) {
+void MemStreamPtr_seek(MemStreamPtr *cursor, s32 pos) {
     cursor->pos = pos;
 }
 
