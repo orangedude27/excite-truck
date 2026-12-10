@@ -555,7 +555,7 @@ void fn_80181FEC(void* alarm) {
 extern int fn_80128668(void);
 extern void updateNodeTransform(int, int, int, int, int, int, int);
 extern void fn_8017B164(void *);
-extern void fn_801838C8(void *);
+extern void resetVehicleState(void *);
 extern int fn_801769C4(void);
 extern void fn_80181EAC(int);
 extern void fn_8018F538();
@@ -781,7 +781,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(signed char *)(a + 0x25C8) = flag;
     if ((unsigned int)(*(int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4) - 0x180000) == 0x304)
         *(signed char *)(a + 0x25C8) = 1;
-    fn_801838C8(a);
+    resetVehicleState(a);
 }
 
 extern void *operatorNew(int, const char *);
@@ -1074,7 +1074,7 @@ void fn_8018381C(void *arg0) {
     *(int *)((char *)arg0 + 0x68) = l;
     ((void (*)(void *))updateNodeTransform)(arg0);
     fn_8017B164(arg0);
-    fn_801838C8(arg0);
+    resetVehicleState(arg0);
 }
 
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
@@ -1086,7 +1086,7 @@ extern void *memset(void *, int, unsigned long);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void fn_801838C8(void *arg0) {
+extern "C" void resetVehicleState(void *arg0) {
     struct Obj18 {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void *v18();
@@ -2995,7 +2995,7 @@ void fn_8018A9F0(void *arg0, void *arg1)
 }
 
 /* Set the truck's physics float at +0x25DC, the first of the triplet at
- * +0x25DC/+0x25E0/+0x25E4 that reset code (fn_801838C8/fn_80183E7C) sets to 0/0/1. */
+ * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1. */
 void fn_8018ADA4(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
 
 /* Set the truck's +0x25DC physics float (same field as fn_8018ADA4); callers such
@@ -3008,7 +3008,7 @@ void fn_8018ADB4(void *car, f32 value) {
 }
 
 /* Set the truck's physics float at +0x25E4, the third of the triplet at
- * +0x25DC/+0x25E0/+0x25E4 that reset code (fn_801838C8/fn_80183E7C) sets to 0/0/1. */
+ * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1. */
 void fn_8018ADBC(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25E4) = value; }
 
 void fn_8018ADC4(void *car, f32 value) {
@@ -3674,7 +3674,7 @@ int fn_8018BF64(void) {
 extern int fn_80128668(void);
 extern void updateNodeTransform(int, int, int, int, int, int, int);
 extern void fn_8017B164(void *);
-extern void fn_801838C8(void *);
+extern void resetVehicleState(void *);
 extern int fn_801769C4(void);
 extern void fn_80181EAC(int);
 extern void fn_8018F538();
