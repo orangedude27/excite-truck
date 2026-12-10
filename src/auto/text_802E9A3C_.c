@@ -1091,7 +1091,7 @@ void initMp3Music(void)
   extern int lbl_8055D25C;
   extern int lbl_8055D260;
   extern int lbl_8055D264;
-  extern int lbl_80560088;
+  extern int spuStreamSlots;
   extern int lbl_8056009C;
   extern int lbl_805600A8;
   extern int lbl_805600AC;
@@ -1137,7 +1137,7 @@ void initMp3Music(void)
   do
   {
     *((volatile int *) (((char *) (&lbl_805600B0)) + off)) = 0;
-    *((volatile int *) (((char *) (&lbl_80560088)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, fn_802EB7D4, i);
+    *((volatile int *) (((char *) (&spuStreamSlots)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, fn_802EB7D4, i);
     *((volatile int *) (((char *) (&lbl_80560090)) + off)) = spuChannelAllocate();
     if (i == 0)
     {
@@ -1179,7 +1179,7 @@ void initMp3Music(void)
   addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
 }
 
-extern int lbl_80560088, lbl_8056009C, lbl_805600A8;
+extern int spuStreamSlots, lbl_8056009C, lbl_805600A8;
 extern void spuChannelStop(int);
 extern void spuChannelRelease(int);
 extern void Spu_freeStreamBuffer(int);
@@ -1193,7 +1193,7 @@ extern void freeNewArrayBlock(int);
     int *slotState;
     int i;
     slotHandle = &lbl_80560090;
-    slotState = &lbl_80560088;
+    slotState = &spuStreamSlots;
     i = 0;
     do {
         if (*slotHandle != 0) {
