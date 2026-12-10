@@ -34,14 +34,14 @@ s32 fn_80214BE4(s32, s32);
 void Abend_Log(void *);
 void setDisplayMode(s32);
 void NullMixerSetSoundMode(void);
-extern s32 lbl_8055F144, lbl_8055F148, lbl_8055F14C, lbl_8055F150, lbl_8055F154;
+extern s32 lbl_8055F144, pendingDisplayMode, lbl_8055F14C, lbl_8055F150, lbl_8055F154;
 extern char lbl_8055BB48[];
 __declspec(section ".sdata") extern char lbl_8055BB48[];
 #pragma scheduling invalid_target
 s32 settingsMenuTick(s32 allowAdjust) {
     /* Settings-menu tick: when allowed, nudge the 0..70 value lbl_8055F154 up/down
        by 5 (down when the active menu index is 2), clamping to 0..70 and notifying
-       the UI on change; then propagate changed display-mode (lbl_8055F148/lbl_8055F150)
+       the UI on change; then propagate changed display-mode (pendingDisplayMode/lbl_8055F150)
        and sound-mode (lbl_8055F144/lbl_8055F14C) settings to their handlers. */
     s32 newValue, currentValue, delta, decrease;
     if (allowAdjust) {
@@ -62,11 +62,11 @@ s32 settingsMenuTick(s32 allowAdjust) {
         if (delta) ((void (*)(s32, s32, s32))fn_80214BE4)(7, 0, delta);
     }
     {
-        s32 displayMode = lbl_8055F148;
+        s32 displayMode = pendingDisplayMode;
         if (displayMode != lbl_8055F150) {
             lbl_8055F150 = displayMode;
             ((void (*)(void *, s32, ...))Abend_Log)(lbl_8055BB48, displayMode);
-            setDisplayMode(lbl_8055F148);
+            setDisplayMode(pendingDisplayMode);
         }
     }
     if (lbl_8055F144 != lbl_8055F14C) {
@@ -195,9 +195,9 @@ void fn_8023C55C(void *arg0) {
     s32 *s = lbl_80498788;
     register s32 *v = lbl_802FA07C;
 
-    lbl_8055F148 = fn_802C83C4();
-    lbl_8055F150 = lbl_8055F148;
-    constructStringMultiSequence(obj1, (s32)&lbl_8055F148, getLocalizedText(base + 0x10), getLocalizedText(base + 0x24), 0);
+    pendingDisplayMode = fn_802C83C4();
+    lbl_8055F150 = pendingDisplayMode;
+    constructStringMultiSequence(obj1, (s32)&pendingDisplayMode, getLocalizedText(base + 0x10), getLocalizedText(base + 0x24), 0);
     lbl_8055F144 = fn_802090CC();
     lbl_8055F14C = lbl_8055F144;
     constructStringMultiSequence(obj2, (s32)&lbl_8055F144, getLocalizedText(base + 0x38), getLocalizedText(base + 0x44), getLocalizedText(base + 0x54), 0);
