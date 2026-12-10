@@ -5169,7 +5169,7 @@ struct VFiPFDriverParams {
 
 extern "C" s32 fn_800B94EC(s32, s32);
 extern "C" void fn_800B7710(void *);
-extern "C" s32 fn_800A53F8(void *);
+extern "C" s32 openVolumeDevice(void *);
 #pragma push
 #pragma use_lmw_stmw off
 
@@ -8833,7 +8833,7 @@ extern "C" void fn_800A53E8(void *volume) { *(u16 *)((u8 *)volume + 0x1F8C) = (u
 
 #pragma push
 #pragma dont_inline on
-extern "C" s32 fn_800A53F8(void *volume) {
+extern "C" s32 openVolumeDevice(void *volume) {
     /* Install the device's two callbacks, prepare the device, and on a retriable
        device error cache it and ask the caller to retry. */
     void *callbacks[2];

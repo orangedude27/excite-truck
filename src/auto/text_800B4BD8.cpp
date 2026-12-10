@@ -11689,7 +11689,7 @@ struct VFiPFDriverParams {
 
 extern "C" s32 fn_800B94EC(s32, s32);
 extern "C" void fn_800B7710(void *);
-extern "C" s32 fn_800A53F8(void *);
+extern "C" s32 openVolumeDevice(void *);
 #pragma push
 #pragma use_lmw_stmw off
 /* Attach driver's device as a drive of the file system, mounting the volume on
@@ -11701,7 +11701,7 @@ extern "C" s32 fn_800A53F8(void *);
  * run with no free slot or with 26 drives attached already is VF_ERR_NO_SLOT.
  * The slot found is cleared and set up: named 'A' + its index, with its own
  * lock, an empty FAT bitmap list and the page cache of the driver, and its
- * device is opened for it (fn_800A53F8), which installs the media-change
+ * device is opened for it (openVolumeDevice), which installs the media-change
  * callbacks.  The drive is then marked attached and counted; if the device
  * reported media, the file system is mounted here (fn_800B5988) unless it is
  * mounted already, and the pending mount is dropped either way - a mount that
@@ -11753,7 +11753,7 @@ extern "C" s32 fn_800A53F8(void *);
     fn_800B7710(slot->lock);
     slot->fatBlocks = 1;
     slot->fatLink = &slot->fatList;
-    open_result = fn_800A53F8(slot);
+    open_result = openVolumeDevice(slot);
     if (open_result != 0) result = open_result;
     else {
         cache = driver->params;
@@ -26684,7 +26684,7 @@ extern "C" void fn_800A53E8(void *volume) { *(u16 *)((u8 *)volume + 0x1F8C) = (u
 
 #pragma push
 #pragma dont_inline on
-extern "C" s32 fn_800A53F8(void *volume) {
+extern "C" s32 openVolumeDevice(void *volume) {
     /* Install the device's two callbacks, prepare the device, and on a retriable
        device error cache it and ask the caller to retry. */
     void *callbacks[2];

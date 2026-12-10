@@ -3634,7 +3634,7 @@ struct VFiPFDriverParams {
 
 extern "C" s32 fn_800B94EC(s32, s32);
 extern "C" void fn_800B7710(void *);
-extern "C" s32 fn_800A53F8(void *);
+extern "C" s32 openVolumeDevice(void *);
 #pragma push
 #pragma use_lmw_stmw off
 
@@ -7249,7 +7249,7 @@ extern "C" void fn_800A53E8(void *volume);
 
 #pragma push
 #pragma dont_inline on
-extern "C" s32 fn_800A53F8(void *volume);
+extern "C" s32 openVolumeDevice(void *volume);
 
 #pragma pop
 
