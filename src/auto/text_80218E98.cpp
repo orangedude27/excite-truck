@@ -5855,7 +5855,7 @@ extern "C" void fn_80222120(void *self) {
         *(u8 *)((u8 *)self + 0x234) = 1;
 }
 
-extern "C" void fn_80222178(void *arg0) {
+extern "C" void confirmGridMenuSelection(void *arg0) {
     s32 secondaryIndex;
     s32 primaryIndex;
     void *entry;
