@@ -1197,7 +1197,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-/* fn_80006D9C - start the game's managers up; shutdownGameManagers is its reverse.
+/* startupGameManagers - start the game's managers up; shutdownGameManagers is its reverse.
  *
  * It opens the subsystems shutdownGameManagers closes again at its end - Tips_LoadCameraSequence
  * (shut by fn_80020430), the HUD font read from "uifnt_o.gtx" (freed by
@@ -1211,7 +1211,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
  * master object gets its slot-0xF8 hook, the same one shutdownGameManagers calls on the
  * way out.
  */
-extern "C" void fn_80006D9C(void) {
+extern "C" void startupGameManagers(void) {
     /* The game's own strings, the block the overlay names live in.  The
      * volatile is what makes the compiler materialise the base in r30 before
      * the first calls, as the original does - do not drop it. */
@@ -1262,7 +1262,7 @@ extern "C" void fn_80006D9C(void) {
 #pragma pop
 
 void fn_80006E50(void) {
-    /* Empty no-op hook between manager startup (fn_80006D9C) and teardown
+    /* Empty no-op hook between manager startup (startupGameManagers) and teardown
      * (shutdownGameManagers); a reserved slot with no work to do in this build. */
 }
 
@@ -1274,7 +1274,7 @@ extern void fn_80020430(void);
 extern void releaseMixerVolumeHandle(void *);
 extern void *memset(void *, int, unsigned int);
 #pragma cplusplus on
-/* shutdownGameManagers - tear the game's managers down (the reverse of fn_80006D9C).
+/* shutdownGameManagers - tear the game's managers down (the reverse of startupGameManagers).
  *
  * The managers sit in the table at lbl_8034EEB8 that fn_80005C88 builds and
  * resetHudOverlays walks every frame: one object per entry at +0x18, +0x28 ...
@@ -1283,7 +1283,7 @@ extern void *memset(void *, int, unsigned int);
  * Each is dropped through the shared base class's release(1), and the table is
  * zeroed afterwards.  A manager installed over the +0x5C entry (lbl_8055D344,
  * set before fn_80005C88 runs) gets its own slot-0x10 hook instead of being
- * released.  The calls at the end shut down the subsystems fn_80006D9C
+ * released.  The calls at the end shut down the subsystems startupGameManagers
  * started up, the last of them the mode master's own teardown.
  */
 /* Tear down the game's managers: call the mode master's teardown hook, release every object in the manager table and its singletons, clear the table, then shut down the subsystems the startup routine opened. */ extern "C" void shutdownGameManagers(void) {
@@ -1447,7 +1447,7 @@ loop_test:
     }
 
     memset(lbl_8034EEB8, 0, 0x64);        /* the whole table is empty now */
-    releaseMixerVolumeHandle(&dashboardVolumeHandle);           /* the subsystems fn_80006D9C started */
+    releaseMixerVolumeHandle(&dashboardVolumeHandle);           /* the subsystems startupGameManagers started */
     fn_8000FB44();
     fn_800120BC();
     fn_8000F158();
@@ -1483,7 +1483,7 @@ extern "C" void resetSessionModeFlags(void);
  * one next frame.  The "dashboard" sound group (dashboardVolumeHandle, registered by name from
  * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; resetHudPaneStates resets the six
  * screen managers, resetMessageState the message/text state and resetSessionModeFlags the session's mode
- * flags.  Called once startup finishes (fn_80006D9C), on a mode change (fn_8000AEC4) and
+ * flags.  Called once startup finishes (startupGameManagers), on a mode change (fn_8000AEC4) and
  * from fn_80007210.
  */
 extern "C" void resetHudOverlays(void) {
