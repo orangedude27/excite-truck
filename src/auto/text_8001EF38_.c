@@ -297,23 +297,26 @@ void fn_8001EFF0(void) {
     }
 }
 #pragma scheduling on
+/* Shutdown step (run from shutdownAchievementSystem's alarm callback): free the
+ * threshold list attached to each of the 8 lifetime-counter slots of
+ * sSrcCoefTable, then release the achievements value file sAchvValueFile and
+ * clear its handle. `alarm` is the notifying alarm handle; it is not used. */
 s32 releaseAchievementAttachments(void* alarm) {
-    /* Release each lifetime-counter attachment and close the achievements archive. */
     if (sAchvValueFile != 0) {
         SrcCoef* slot = sSrcCoefTable;
-        void* attachment;
+        AchThresholdList* list;
         u32 index = 0;
         void* zero = NULL;
         do {
-            attachment = slot->unkC;
-            if (attachment != NULL) {
-                if (attachment != NULL) {
-                    if (*(s32*)attachment != 0) {
-                        freeNewArrayBlock(*(s32*)attachment);
+            list = slot->unkC;
+            if (list != NULL) {
+                if (list != NULL) {
+                    if (list->rows != 0) {
+                        freeNewArrayBlock((s32)list->rows);
                     }
-                    *(s32*)attachment = (s32)zero;
-                    ((s32*)attachment)[1] = (s32)zero;
-                    fn_80128668(attachment);
+                    list->rows = 0;
+                    list->count = 0;
+                    fn_80128668(list); /* free the list object itself */
                 }
                 slot->unkC = zero;
             }
