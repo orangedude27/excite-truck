@@ -2704,7 +2704,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
  * tracking progress in the sent/total counters, and completes when done. */
 void fn_8006B26C_orphan(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 lbl_8055DC39_orphan; /* sInstallPatchSentCount */
-    extern u8 lbl_8055DC3A; /* sInstallPatchTotalCount */
+    extern u8 lbl_8055DC3A_orphan; /* sInstallPatchTotalCount */
     extern u8 lbl_80313600[]; /* sInstallPatchData */
     extern void wudInitSub(void); /* WUDiInstallPatchComplete */
     s32 count;
