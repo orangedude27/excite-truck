@@ -286,14 +286,25 @@ extern "C" void fn_80171A80(void *arg0) {
         virtual void m21();
         virtual Node *get(int);
     };
-    char sp8[8];
-    f32 v[4];
-    f32 *p;
+    struct Vec2 {
+        f32 x;
+        f32 y;
+        Vec2() {}
+        Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
+        f32 LengthSq() const {
+            return x * x + y * y;
+        }
+    };
+    struct Poly2D {
+        s32 count;
+        s32 pad4;
+        Vec2 pts[1];
+    };
+    Poly2D *p;
     int j, k;
     char *e;
     int n;
     f32 *o;
-    f32 d1, d2;
     Mgr *mgr = *(Mgr **)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
     int i = 0;
     f32 y = lbl_80561A34;
@@ -309,33 +320,34 @@ extern "C" void fn_80171A80(void *arg0) {
             *(char *)(e + 0x25) = node->m10(lbl_80330F18, 1);
             *(int *)(e + 0x20) = node->m6(lbl_8055A290, 0);
             node->m21(lbl_8055A294);
-            p = (f32 *)readNumberedIntPairs();
-            *(f32 **)(e + 0x18) = p;
+            p = (Poly2D *)readNumberedIntPairs();
+            *(Poly2D **)(e + 0x18) = p;
             k = 2;
             *(char *)(e + 0x24) = 0;
-            v[0] = p[2] - p[4];
-            v[1] = p[3] - p[5];
-            d2 = v[0] * v[0] + v[1] * v[1];
-            v[2] = p[2] - p[6];
-            v[3] = p[3] - p[7];
-            d1 = v[2] * v[2] + v[3] * v[3];
-            if (d2 > d1) {
-                d1 = d2;
-                k = 0;
+            {
+                Vec2 d0(p->pts[0].x - p->pts[2].x, p->pts[0].y - p->pts[2].y);
+                f32 bestLen = d0.LengthSq();
+                for (int m = 0; m < 2; m++) {
+                    Vec2 d1(p->pts[m].x - p->pts[m + 1].x, p->pts[m].y - p->pts[m + 1].y);
+                    f32 d = d1.LengthSq();
+                    if (d > bestLen) {
+                        bestLen = d;
+                        k = m;
+                    }
+                }
             }
-            v[1] = p[5] - p[7];
-            v[0] = p[4] - p[6];
-            if (v[0] * v[0] + v[1] * v[1] > d1)
-                k = 1;
-            invalidateIndex(sp8);
-            o = (f32 *)e;
-            for (j = 0; j < 2; j++) {
-                f32 *q = (f32 *)(*(char **)(e + 0x18) + ((k + j) % 3) * 8);
-                o[0] = q[2];
-                o[1] = y;
-                o[2] = q[3];
-                probeGroundSurface(sp8, o);
-                o += 3;
+            {
+                char sp8[8];
+                invalidateIndex(sp8);
+                o = (f32 *)e;
+                for (j = 0; j < 2; j++) {
+                    f32 *q = (f32 *)(*(char **)(e + 0x18) + ((k + j) % 3) * 8);
+                    o[0] = q[2];
+                    o[1] = y;
+                    o[2] = q[3];
+                    probeGroundSurface(sp8, o);
+                    o += 3;
+                }
             }
         }
         i++;
