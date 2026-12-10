@@ -452,10 +452,10 @@ void fn_8028E584(void *emitter, int pos, float *basePos) {
     fn_8028FB98(emitter, pos, basePos, sEmitFullSpread);
 }
 
-extern void fn_8028FAE4(void *, int, float *, float);
+extern void emitFixedRotationEffectEntry(void *, int, float *, float);
 void fn_8028E58C(void *emitter, int posA, float *basePos, float angle) {
-    /* Forward to the effect emitter (fn_8028FAE4). */
-    fn_8028FAE4(emitter, posA, basePos, angle);
+    /* Forward to the effect emitter (emitFixedRotationEffectEntry). */
+    emitFixedRotationEffectEntry(emitter, posA, basePos, angle);
 }
 
 extern void emitJitteredEffectEntry(void *, int, float *, float);
@@ -1211,7 +1211,7 @@ done:
  * 1.0 (1.0 - s_floatEpsilon) and its playback index at +0x90 differs from the entry
  * count at +0x94: build a random 3D value from the +0x10/+0x1C/+0x28 fields and
  * forward it with appendParticleEntry. */
-void fn_8028FAE4(void *emitter, int posA, float *basePos, float angle) {
+void emitFixedRotationEffectEntry(void *emitter, int posA, float *basePos, float angle) {
     extern void appendParticleEntry(void *, int, float *, float, float);
     float generatedPos[3];
     int shouldEmit = 0;
