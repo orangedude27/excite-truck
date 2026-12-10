@@ -443,7 +443,7 @@ extern "C" void *destroyRaceOverlay(void *hud, s32 deleting) {
 #pragma pop
 
 extern int __cntlzw(unsigned int);
-void fn_80014750(void *arg0) {
+void queueCameraMode23(void *arg0) {
     void *gameManager;
     void *gameState;
     void *padInput;
