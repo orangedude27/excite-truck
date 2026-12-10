@@ -188,7 +188,7 @@ extern s32 lbl_8055A0B8;
 extern s32 lbl_8055A0C0;
 extern u8 lbl_8055E2DC;
 
-extern s32 fn_80161E40(s32);
+extern s32 findTutorialContest(s32);
 
 extern void *sUiManager;
 extern int drawEntryText(void);
@@ -730,7 +730,7 @@ s32 fn_801615B4(s32 count) {
     s32 index = 0;
     goto test;
 body:
-    fn_80161E40(index);
+    findTutorialContest(index);
     total = total + fn_8016208C();
     index = index + 1;
 test:
@@ -1251,7 +1251,7 @@ s32 fn_80161D50(void) {
     index = 0;
     goto test_loop;
 loop:
-    fn_80161E40(index);
+    findTutorialContest(index);
     item = getContestSlotEntry();
 #pragma cplusplus on
     matched = ((Dummy_80161D50 *)*(void **)((u8 *)item + 0x20))->test(lbl_8032F72C, 0);
@@ -1277,12 +1277,12 @@ extern const char lbl_8032F738[];
 void fn_80161DE4(void) {
     s32 dataSize;
     dataSize = fn_801615B4(countTutorialContests() - 1);
-    fn_80161E40(countTutorialContests() - 1);
+    findTutorialContest(countTutorialContests() - 1);
     dataSize = (s32)((char *)fn_8016208C() + dataSize);
     setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, dataSize + 1);
 }
 
-s32 fn_80161E40(s32 targetValue) {
+s32 findTutorialContest(s32 targetValue) {
     /* Return the index of the first contest whose parameter table reads the
      * "tutorial" element (default -999) as targetValue, or -1. */
     s32 index;
@@ -1304,7 +1304,7 @@ extern const char lbl_8032F738[];
 
 int countTutorialContests(void) {
     /* Counts how many consecutive tutorial indices are valid (stops at the first invalid index). */
-#define Tutorial_GetIndex fn_80161E40
+#define Tutorial_GetIndex findTutorialContest
     int index = 0;
 
     while (Tutorial_GetIndex(index) >= 0)
@@ -1366,7 +1366,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     s32 index;
 
     getTutorialLevel();
-    value = fn_80161E40(arg0);
+    value = findTutorialContest(arg0);
     obj = getContestSlotEntry();
     fn_80137C78(1);
     label1 = lbl_8032F744;
@@ -1405,7 +1405,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
 int fn_8016208C(void) {
     /* Count how many "challenge" elements ("challenge", lbl_8032F5DC) appear in
      * the contest parameter table returned by getContestSlotEntry (taking the contest
-     * index left in r3 by the preceding fn_80161E40 call). */
+     * index left in r3 by the preceding findTutorialContest call). */
     extern int stricmp(const char *, const char *);
     struct ContestEntry *contest = (struct ContestEntry *)getContestSlotEntry();
     int challengeCount = 0;
