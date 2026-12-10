@@ -143,7 +143,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern float lbl_805645E0;
     __declspec(section ".data") extern float s_floatEpsilon;
     #pragma scheduling invalid_target
-extern "C" int fn_80297D5C(void *rootOut, int square) {
+extern "C" int integerSquareRoot(void *rootOut, int square) {
     /* If square is the square of an integer 1..15, store its root through rootOut and return 1; otherwise return 0. */
     int root;
     for (root = 1; root < 0x10; ++root) {
@@ -2105,7 +2105,7 @@ extern "C" void fn_8029B138(void* arg0, int arg1, float* arg2, float* arg3, floa
 }
 
 extern "C" int RegisterTextureByName(int, int);
-extern "C" int fn_80297D5C(void*, int);
+extern "C" int integerSquareRoot(void*, int);
 extern "C" int fn_80297D90(void*, int);
 extern "C" int Abend_Panic(const char*, ...);
 extern "C" int operatorNew(int, const char*);
@@ -2130,7 +2130,7 @@ extern "C" void initBackfireTextures(void* arg0) {
     char* p = (char*)arg0;
     *(int*)(p + 0x1E4) = RegisterTextureByName(lbl_8055CA84, 0); /* "bfface.tex" */
     *(int*)(p + 0x1E8) = RegisterTextureByName(lbl_8055CA88, 0); /* "bfedge.tex" */
-    if (fn_80297D5C(p + 0x1EC, 0x10) == 0 || fn_80297D90(p + 0x1F0, *(int*)(p + 0x1EC)) == 0) {
+    if (integerSquareRoot(p + 0x1EC, 0x10) == 0 || fn_80297D90(p + 0x1F0, *(int*)(p + 0x1EC)) == 0) {
         Abend_Panic(lbl_8034951C); /* "fire: numerical error with backfire textures" */
     }
     int v = *(int*)(p + 0x1F0);
