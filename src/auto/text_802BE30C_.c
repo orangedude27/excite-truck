@@ -9,11 +9,11 @@ extern void releaseResource(void *);
 extern void Abend_Panic(const char *, ...);
 extern char lbl_8034AC68[];
 extern char lbl_8034AC74[];
-extern void *lbl_804C06E0[];
+extern void *gFanInfoGrids[];
 extern u8 gFanInfoLoaded;
 
 /* The FanInfo grids (faninfo.fnf) are one cell grid per cell size, indexed by the
- * size itself: only entries 4, 8, 16, 32 and 64 of lbl_804C06E0 are ever used. */
+ * size itself: only entries 4, 8, 16, 32 and 64 of gFanInfoGrids are ever used. */
 #define FAN_INFO_MIN_CELL_SIZE 4
 #define FAN_INFO_MAX_CELL_SIZE 0x40
 /* exclusive upper bound the grid loops use: cellSize < FAN_INFO_CELL_SIZE_LIMIT */
@@ -80,7 +80,7 @@ s32 fn_802BE378(s32 cellSize) {
 
 #pragma scheduling invalid_target
 /* Load faninfo.fnf (magic FINF, version 2), byte-swap its words when asked and
-   patch the fan-cell grids in lbl_804C06E0 with the per-cell field bits. */
+   patch the fan-cell grids in gFanInfoGrids with the per-cell field bits. */
 void loadFanInfo(void) {
     void *fileData;
     u32 loadInfo[3];
@@ -117,7 +117,7 @@ void loadFanInfo(void) {
                 gridIndex = header->index;
                 cursor += 2;
                 for (cellIndex = 0; cellIndex < (s32)cellCount; cellIndex++) {
-                    FanEntry *entry = (FanEntry *)lbl_804C06E0[gridIndex] + cellIndex;
+                    FanEntry *entry = (FanEntry *)gFanInfoGrids[gridIndex] + cellIndex;
                     entry->field = (entry->field & 0xFF800200) | (*cursor & 0x7FFDFF);
                     cursor++;
                 }
@@ -138,16 +138,16 @@ extern char lbl_8034AC90[];
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-/* Allocate and clear the FanInfo cell grids for each supported cell size (lbl_804C06E0, indexed by cell size 4..64), then load faninfo.fnf via loadFanInfo. */
+/* Allocate and clear the FanInfo cell grids for each supported cell size (gFanInfoGrids, indexed by cell size 4..64), then load faninfo.fnf via loadFanInfo. */
 void fn_802BE694(void) {
     s32 cellCount;
     u32 cellSize;
     s32 cellIndex;
     for (cellSize = 4; cellSize < 0x41U; cellSize <<= 1) {
         cellCount = fn_802BE378((s16)cellSize);
-        lbl_804C06E0[cellSize] = operatorNewArray(cellCount * 0xC, lbl_8034AC90);
+        gFanInfoGrids[cellSize] = operatorNewArray(cellCount * 0xC, lbl_8034AC90);
         for (cellIndex = 0; cellIndex < cellCount; cellIndex++) {
-            fn_802BE364((char *)lbl_804C06E0[cellSize] + cellIndex * 0xC);
+            fn_802BE364((char *)gFanInfoGrids[cellSize] + cellIndex * 0xC);
         }
     }
     loadFanInfo();
@@ -157,7 +157,7 @@ void fn_802BE694(void) {
 #pragma dont_inline off
 extern void fn_802BE780(void *);
 void fn_802BE72C(void) {
-#define fanInfoGrids lbl_804C06E0
+#define fanInfoGrids gFanInfoGrids
 #define freeFanInfoGrid fn_802BE780
     /* Frees the FanInfo cell grid allocated for each cell size (4, 8, 16, 32, 64)
      * and clears the pointer to it. */
@@ -214,7 +214,7 @@ void fn_802BE840(void) { fn_802BE72C(); }
 void *findGridCell(s32 x, s32 y, s32 cellSize) {
     if (x < -0x200 || x >= 0x200 || y < -0x200 || y >= 0x200)
         return &lbl_804C07E4;
-    return (char *)lbl_804C06E0[cellSize] + fn_802BE7C4(x, y, cellSize) * 0xC;
+    return (char *)gFanInfoGrids[cellSize] + fn_802BE7C4(x, y, cellSize) * 0xC;
 }
 
 extern s32 fn_802BBD38(s16, s16, s32);
