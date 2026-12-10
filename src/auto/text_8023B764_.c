@@ -51,7 +51,7 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void fn_8023B77C(void) {
+void submitEventScreenRect(void) {
     /* Compute a horizontal scissor/rect region and submit it; values depend on isWidescreenMode(). */
     s32 left;
     s32 right;
@@ -74,7 +74,7 @@ void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
     s32 tempBuf[16];
     HomeMenu_setMode(0);
     fn_802445FC(arg1, arg2, arg3);
-    fn_8023B77C();
+    submitEventScreenRect();
     stopMusic();
     clearEventPathGroups();
     shutdownUiCompletely();
@@ -90,7 +90,7 @@ void MSingle_EndEventFrame(s32 context) {
     fn_8000ABE0();
     fn_800126C0(context, context + 0x3F8);
     fn_80244738();
-    fn_8023B77C();
+    submitEventScreenRect();
     fn_80211F44();
     if (fn_80019B3C() == 0) {
         initPlayerGroupEventEntries();
