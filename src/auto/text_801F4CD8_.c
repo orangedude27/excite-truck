@@ -48,7 +48,7 @@ extern void *lbl_8055EC18;
 extern void *gNonUniformClothGroup;
 extern void *gUniformClothGroup;
 extern void *gUniformFabricDrawEntry;
-extern void *lbl_8055EC20;
+extern void *gNonUniformFabricDrawEntry;
 extern char lbl_8033ACE8[32];
 __declspec(section ".data") extern float s_floatEpsilon;
 extern void getWindVector(float *);
@@ -100,7 +100,7 @@ void fn_801F4CD8(void) {
     }
     lbl_8055EC18 = allocated;
     gUniformFabricDrawEntry = 0;
-    lbl_8055EC20 = 0;
+    gNonUniformFabricDrawEntry = 0;
 }
 
 void fn_801F4D64(void) {
@@ -112,7 +112,7 @@ void fn_801F4D64(void) {
     fn_801F6A08(gUniformClothGroup, 1);
     gUniformClothGroup = 0;
     gUniformFabricDrawEntry = 0;
-    lbl_8055EC20 = 0;
+    gNonUniformFabricDrawEntry = 0;
 }
 
 /* Run one wind/simulation pass (simulateFabricGroup) over the global cloth group held in lbl_8055EC18. */
@@ -1835,12 +1835,12 @@ void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
         }
     } else {
         addNonUniformFabric(gNonUniformClothGroup, (int)sp8, (int)temp_r29, temp_r30, arg3);
-        if (arg2 != 0 && lbl_8055EC20 == 0) {
+        if (arg2 != 0 && gNonUniformFabricDrawEntry == 0) {
             allocated = (void **)operatorNew(4, data + 0x254);
             if (allocated != 0) {
                 *allocated = lbl_8033AF08;
             }
-            lbl_8055EC20 = allocated;
+            gNonUniformFabricDrawEntry = allocated;
             MlistAddDrawEntry(arg2, (int)allocated);
         }
     }
@@ -1871,121 +1871,62 @@ static inline void SwapEndianRecords_801F76F8(unsigned char *b, int count) {
 }
 #pragma pop
 
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
 #pragma use_lmw_stmw off
-void fn_801F76F8(void *arg0, unsigned char *p)
+#pragma scheduling on
+extern "C" void fn_801F76F8(void *arg0, unsigned char *p)
 {
-  register unsigned char *q = p + 0x3c;
-  unsigned int b0;
-  unsigned int b1;
-  unsigned int b2;
-  unsigned int b3;
-  unsigned int b4;
-  unsigned int b5;
-  unsigned int b6;
-  unsigned int a0;
-  unsigned int b7;
-  unsigned int a1;
-  unsigned int a2;
-  unsigned int a3;
-  unsigned int a4;
-  unsigned int a6;
-  unsigned int a7;
-  int i;
-  unsigned char c0;
-  unsigned char d0;
-  unsigned char c1;
-  unsigned int a5;
-  unsigned char d1;
-  unsigned char c2;
-  unsigned char d2;
-  if (a2 != 0U)
-  {
-    a0 = p[0x2c];
-    b0 = p[0x3b];
-    a1 = p[0x2d];
-    b1 = p[0x3a];
-    a2 = p[0x2e];
-    b2 = p[0x39];
-    a3 = p[0x2f];
-    b3 = p[0x38];
-    a4 = p[0x30];
-    b4 = p[0x37];
-    a5 = p[0x31];
-    b5 = p[0x36];
-    a6 = p[0x32];
-    b6 = p[0x35];
-    a7 = p[0x33];
-    b7 = p[0x34];
-    p[0x2c] = (unsigned char) b0;
-    p[0x3b] = (unsigned char) a0;
-    p[0x2d] = (unsigned char) b1;
-    p[0x3a] = (unsigned char) a1;
-    p[0x2e] = (unsigned char) b2;
-    p[0x39] = (unsigned char) a2;
-    p[0x2f] = (unsigned char) b3;
-    p[0x38] = (unsigned char) a3;
-    p[0x30] = (unsigned char) b4;
-    p[0x37] = (unsigned char) a4;
-    p[0x31] = (unsigned char) b5;
-    p[0x36] = (unsigned char) a5;
-    p[0x32] = (unsigned char) b6;
-    p[0x35] = (unsigned char) a6;
-    p[0x33] = (unsigned char) b7;
-    p[0x34] = (unsigned char) a7;
-  }
-  else
-  {
-    a0 = p[0x2c];
-    b0 = p[0x3b];
-    a1 = p[0x2d];
-    b1 = p[0x3a];
-    a2 = p[0x2e];
-    b2 = p[0x39];
-    a3 = p[0x2f];
-    b3 = p[0x38];
-    a4 = p[0x30];
-    b4 = p[0x37];
-    a5 = p[0x31];
-    b5 = p[0x36];
-    a6 = p[0x32];
-    b6 = p[0x35];
-    a7 = p[0x33];
-    b7 = p[0x34];
-    p[0x2c] = (unsigned char) b0;
-    p[0x3b] = (unsigned char) a0;
-    p[0x2d] = (unsigned char) b1;
-    p[0x3a] = (unsigned char) a1;
-    p[0x2e] = (unsigned char) b2;
-    p[0x39] = (unsigned char) a2;
-    p[0x2f] = (unsigned char) b3;
-    p[0x38] = (unsigned char) a3;
-    p[0x30] = (unsigned char) b4;
-    p[0x37] = (unsigned char) a4;
-    p[0x31] = (unsigned char) b5;
-    p[0x36] = (unsigned char) a5;
-    p[0x32] = (unsigned char) b6;
-    p[0x35] = (unsigned char) a6;
-    p[0x33] = (unsigned char) b7;
-    p[0x34] = (unsigned char) a7;
-  }
-  for (i = 0; i < 3; i++, q += 0x18)
-  {
-    c0 = q[0]; q[0] = q[3]; q[3] = c0; c1 = q[1]; q[1] = q[2]; q[2] = c1;
-    c2 = q[4]; q[4] = q[7]; q[7] = c2; d0 = q[5]; q[5] = q[6]; q[6] = d0;
-    d1 = q[8]; q[8] = q[0xb]; q[0xb] = d1; d2 = q[9]; q[9] = q[0xa]; q[0xa] = d2;
-    c0 = q[0xc]; q[0xc] = q[0xf]; q[0xf] = c0; c1 = q[0xd]; q[0xd] = q[0xe]; q[0xe] = c1;
-    c2 = q[0x10]; q[0x10] = q[0x13]; q[0x13] = c2; d0 = q[0x11]; q[0x11] = q[0x12]; q[0x12] = d0;
-    d1 = q[0x14]; q[0x14] = q[0x17]; q[0x17] = d1; d2 = q[0x15]; q[0x15] = q[0x16]; q[0x16] = d2;
-  }
-
-  a0 = p[0x84]; b0 = p[0x8f]; a1 = p[0x85]; b1 = p[0x8e];
-  a2 = p[0x86]; b2 = p[0x8d]; a3 = p[0x87]; b3 = p[0x8c];
-  a4 = p[0x88]; b4 = p[0x8b]; a5 = p[0x89]; b7 = p[0x8a];
-  p[0x84] = (unsigned char) b0; p[0x8f] = (unsigned char) a0; p[0x85] = (unsigned char) b1; p[0x8e] = (unsigned char) a1;
-  p[0x86] = (unsigned char) b2; p[0x8d] = (unsigned char) a2; p[0x87] = (unsigned char) b3; p[0x8c] = (unsigned char) a3;
-  p[0x88] = (unsigned char) b4; p[0x8b] = (unsigned char) a4; p[0x89] = (unsigned char) b7; p[0x8a] = (unsigned char) a5;
+    unsigned char a;
+    unsigned char a_b2;
+    unsigned char a_2;
+    unsigned char a3_1;
+    a = p[0x2c] & 0xFFFFFFFFu;
+    p[0x2c] = p[0x3b];
+    p[0x3b] = a;
+    a3_1 = p[0x2d];
+    p[0x2d] = p[0x3a];
+    p[0x3a] = a3_1;
+    a_2 = p[0x2e];
+    p[0x2e] = p[0x39];
+    p[0x39] = a_2;
+    a_b2 = p[0x2f];
+    p[0x2f] = p[0x38];
+    p[0x38] = a_b2;
+    a = p[0x30];
+    p[0x30] = p[0x37];
+    p[0x37] = a;
+    a = p[0x31];
+    p[0x31] = p[0x36];
+    p[0x36] = a;
+    a = p[0x32];
+    p[0x32] = p[0x35];
+    p[0x35] = a;
+    a = p[0x33];
+    p[0x33] = p[0x34];
+    p[0x34] = a;
+    SwapEndianRecords_801F76F8(p + 0x3c, 3);
+    a = p[0x84];
+    p[0x84] = p[0x8f];
+    p[0x8f] = a;
+    a = p[0x85];
+    p[0x85] = p[0x8e];
+    p[0x8e] = a;
+    a = p[0x86];
+    p[0x86] = p[0x8d];
+    p[0x8d] = a;
+    a = p[0x87];
+    p[0x87] = p[0x8c];
+    p[0x8c] = a;
+    a = p[0x88];
+    p[0x88] = p[0x8b];
+    p[0x8b] = a;
+    a = p[0x89];
+    p[0x89] = p[0x8a];
+    p[0x8a] = a;
 }
-#pragma use_lmw_stmw on
+#pragma pop
 /* No-op stub. */
 void fn_801F78D8(void) {
 
