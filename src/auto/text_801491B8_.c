@@ -6607,7 +6607,7 @@ extern "C" f64 mslSqrt(void);
 extern "C" int sprintf(void *, void *, s32);
 #pragma push
 #pragma processor 750
-extern "C" void fn_8014FC8C(s32 arg0) {
+extern "C" void loadTriggerAndPuddleData(s32 arg0) {
     class EvalObj { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual f32 eval(void *, f32); };
     class LfoObj { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void *lookup(void *, void *); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void *get(s32); };
     class Manager { public: virtual void d0(); virtual void *get(s32); };
