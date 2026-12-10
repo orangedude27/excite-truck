@@ -71,9 +71,9 @@ typedef struct BallBody {
     /* 0x1FF */ u8 pad1FF;
     /* 0x200 */ Vec spawnPosA;    /* position copy handed to a sound emitter */
     /* 0x20C */ Vec spawnPosB;    /* second position copy handed to a sound emitter */
-    /* 0x218 */ void *sound0;     /* owned sound emitters; destroyBallBody deletes these */
-    /* 0x21C */ void *sound1;
-    /* 0x220 */ void *sound2;
+    /* 0x218 */ s32 sound0;       /* owned sound emitter handles; destroyBallBody deletes these */
+    /* 0x21C */ s32 sound1;
+    /* 0x220 */ s32 sound2;
     /* 0x224 */ f32 field224[3];  /* copied from the spawn params at setup */
 } BallBody;
 
