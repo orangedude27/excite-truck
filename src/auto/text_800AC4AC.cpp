@@ -585,7 +585,7 @@ extern "C" void fn_800B7E18(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
   extern "C" Unk800B7E18Callback sdCardStatusCallback2;
   extern "C" s32 fn_800BA3F4(Unk800B7E18Callback, Unk800B7E18Callback);
-extern "C" s32 fn_800BBB58(s32, void**);
+extern "C" s32 openSdCardDevice(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
@@ -6518,7 +6518,7 @@ extern "C" s32 probeSdCard(s32 arg0);
 
 
 extern "C" s32 readSdCardBlocks(s32,s32,s32,s32,s32,s32);
-extern "C" s32 fn_800BBB58(s32, void**);
+extern "C" s32 openSdCardDevice(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
@@ -6614,7 +6614,7 @@ extern "C" s32 readSdCardBlocks(s32 device, s32 offset, s32 buffer, s32 length, 
 extern "C" s32 SDCard_writeBlocks(s32 device, s32 offset, s32 buffer, s32 length, s32 callback, s32 callbackArg);
 
 
-extern "C" s32 fn_800BBB58(s32 arg0, void **arg1);
+extern "C" s32 openSdCardDevice(s32 arg0, void **arg1);
 
 
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);

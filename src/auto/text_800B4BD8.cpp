@@ -635,7 +635,7 @@ extern "C" void fn_800B7E18(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
   extern "C" Unk800B7E18Callback sdCardStatusCallback2;
   extern "C" s32 fn_800BA3F4(Unk800B7E18Callback, Unk800B7E18Callback);
-extern "C" s32 fn_800BBB58(s32, void**);
+extern "C" s32 openSdCardDevice(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
@@ -13908,7 +13908,7 @@ extern "C" s32 probeSdCard(s32);
             }
             if (probeSdCard(0) == 0) *(s32 *)(VFiPFSD_state + 0x10) = 1;
             device = lbl_80407320;
-            status = fn_800BBB58(0, &device);
+            status = openSdCardDevice(0, &device);
             if (status != 0) {
                 OSReport(errorMessages + 0xF4, status);
                 return 0x15;
@@ -14542,7 +14542,7 @@ extern "C" s32 probeSdCard(s32 arg0) {
     void* context = buffer;
     u32 flags;
     s32 result = -0x33;
-    if (sdLibHeap >= 0 && fn_800BBB58(arg0, &context) == 0) {
+    if (sdLibHeap >= 0 && openSdCardDevice(arg0, &context) == 0) {
         if (readSdCardStatus(context, &flags) == 0) {
             if (flags & 0x10000) result = 0;
             else {
@@ -14559,7 +14559,7 @@ extern "C" s32 probeSdCard(s32 arg0) {
 }
 
 extern "C" s32 readSdCardBlocks(s32,s32,s32,s32,s32,s32);
-extern "C" s32 fn_800BBB58(s32, void**);
+extern "C" s32 openSdCardDevice(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
@@ -14781,7 +14781,7 @@ done:
 return result;
 }
 
-extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
+extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
     const char *pathTable;
     const char *messages = sdCardMessages;
     u32 zero = 0;
