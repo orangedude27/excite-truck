@@ -6,7 +6,7 @@
 struct VT_C { void *v0; void *v4; void *v8; int (*fC)(void *, void *); };
 struct VT_20 { void *v0; void *v4; void *v8; void *vc; void *v10; void *v14; void *v18; void *v1c; int (*f20)(void *, void *, int); };
 __declspec(section ".sdata") extern const char lbl_8055B2A8[], lbl_8055B2B0[], lbl_8055B2B8[], lbl_8055B2C0[];
-extern s32 lbl_8055EC48;
+extern s32 gBatchedGobList;
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" s32 activeAnimCount;
@@ -2285,7 +2285,7 @@ extern "C" u8 lbl_8055EC40;
 #define ModelFlushBatch     submitModelBatch  /* submit the 9 sort groups and end the run */
 #define ModelFinishBatch    fn_802C7AD4  /* ModelFlushGroup(9): the last group, then reset */
 #define ModelDraw           MRModel_SubmitInstanceAt  /* draw a model instance at a world matrix */
-#define GOB_DRAW_LIST       lbl_8055EC48 /* head of the batched GOB list */
+#define GOB_DRAW_LIST       gBatchedGobList /* head of the batched GOB list */
 #define GOB_GROUP_MASK      (-0xF)       /* draw groups to keep: all but the first four */
 
 /* One node of the batched object ("GOB") list chained through `next`, beside
@@ -2303,7 +2303,7 @@ struct BatchedGob {
     BatchedGob *next;    // +0x54 next GOB in the list
 };
 
-/* Draws the batched GOB list (lbl_8055EC48) in one run: picks the cull mode for
+/* Draws the batched GOB list (gBatchedGobList) in one run: picks the cull mode for
  * the view (front when the render state says it is mirrored, back otherwise),
  * opens a batched submit run in the model manager, draws every node whose batch
  * flag is set at its own world matrix, then flushes the sort groups and
@@ -2984,8 +2984,8 @@ branchB:
             if (*(s32 *)(self + 0x78) != 0) fn_80297988(obj);
             obj[0x50] = (u8)cnt;
             if (cnt != 0) {
-                *(void **)(obj + 0x54) = (void *)(u32)lbl_8055EC48;
-                lbl_8055EC48 = (s32)obj;
+                *(void **)(obj + 0x54) = (void *)(u32)gBatchedGobList;
+                gBatchedGobList = (s32)obj;
             } else {
                 *(s32 *)(obj + 0x54) = 0;
             }
@@ -3429,7 +3429,7 @@ extern "C" void fn_801FC670(void) {
 }
 
 extern u8 lbl_8033B588[];
-extern s32 lbl_8055EC48;
+extern s32 gBatchedGobList;
 void MRModel_ReleaseModel(s32);
 void *__dt__Q28PSSystem7SeqHeapFv_801EACF8(void *, s32);
 void fn_80128668(void *);
@@ -3440,7 +3440,7 @@ extern "C" void *destroyBatchedGob(void *arg0, s32 shouldDelete) {
     void *next;
     if (arg0 != 0) {
         *(void **)arg0 = lbl_8033B588;
-        link = (void **)&lbl_8055EC48;
+        link = (void **)&gBatchedGobList;
         while ((next = *link) != 0) {
             if (next == arg0) { *link = *(void **)((u8 *)arg0 + 0x54); break; }
             link = (void **)((u8 *)next + 0x54);
