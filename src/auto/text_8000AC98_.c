@@ -317,7 +317,7 @@ extern void teardownUiResources(void);
 extern void fn_801CB8C0(void);
 extern void fn_80238920(void);
 extern void fn_801E8820(void (*)(void));
-extern void fn_801E7DEC(int);
+extern void endRaceEntry(int);
 extern char lbl_802FBEC8[];
 #pragma scheduling invalid_target
 /* Initialize subsystems and register per-slot callbacks/handlers during startup. */
@@ -345,7 +345,7 @@ extern char lbl_802FBEC8[];
     fn_801CB8C0();
     fn_80238920();
     fn_801E8820(fn_8000AEC4);
-    fn_801E7DEC(sceneData);
+    endRaceEntry(sceneData);
 }
 
 extern void restartPhysicsPostRace(int);
