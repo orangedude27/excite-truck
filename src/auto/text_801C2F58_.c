@@ -75,7 +75,7 @@ extern char lbl_80336B00[];
 extern f32 sTimelineTimeScale;
 extern s32 lbl_80562954, lbl_80562958, lbl_8056295C, lbl_80562960;
 __declspec(section ".sdata") extern char lbl_8055AB00[], lbl_8055AB08[];
-extern void fn_801C8420(void);
+extern void loadSelectedInterludeFile(void);
 extern void fn_801C6D94(void);
 extern void fn_801C6E40(void);
 extern void fn_801C80E8(void);
@@ -2534,7 +2534,7 @@ extern void fn_80128684(void);
 extern void queueAndWaitForResourceSet(void *);
 extern void fn_8012BF24(void *);
 extern void fn_80128678(void);
-void fn_801C8420(void) {
+void loadSelectedInterludeFile(void) {
     /* Load the selected interlude file from the debug menu: query path/name parts, build the file path, load it, and report status. */
     char filePath[256];
     char *debugStrings = lbl_80336B00;
@@ -2719,7 +2719,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x80)));
   items[1].name = (void *) (base + 0x6c0);
-  items[1].callback = (void *) fn_801C8420;
+  items[1].callback = (void *) loadSelectedInterludeFile;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = lbl_8055E86C;
