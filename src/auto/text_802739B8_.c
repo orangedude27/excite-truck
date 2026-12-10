@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern char lbl_8049A258[];
 extern float lbl_8055F538;
 extern float lbl_8055F540, lbl_8055F544, lbl_8055F560;
@@ -17,8 +17,9 @@ extern void fn_80273ABC(void);
 extern void fn_80273AA4(void);
 extern void fn_80273978(void);
 extern void fn_80273A88(void);
+#pragma push
+#pragma scheduling generic
 #pragma opt_propagation off
-#pragma processor 750
 void fn_802739B8(void) {
     char *base = lbl_8049A258;
     fn_8000D838(&lbl_8055F538);
