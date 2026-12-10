@@ -7,7 +7,7 @@ void addAchievementCounterValue();
 s32 canRecordAchievements(void);
 extern s8 sCapExcitePoints;
 extern s32 sMaxExcitePoints;
-extern char lbl_802FE060[];
+extern char sScoringLimiterMsg[];
 
 /* One of the 8 lifetime counters (lbl_802FDF30): the short key a caller
  * looks it up by ("score", "win", ...), its "Achievements:<KEY>" archive
@@ -516,7 +516,7 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
             clampedAmount = amount;
             if (limit < amount)
                 clampedAmount = limit;
-            Abend_Log(lbl_802FE060, amount, clampedAmount);
+            Abend_Log(sScoringLimiterMsg, amount, clampedAmount);
             amount = clampedAmount;
         }
         *(s32 *)(sPendingAchievementsBlock + counterId * 4) += amount;
