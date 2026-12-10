@@ -148,29 +148,30 @@ void fn_8000CE60(void) {
 
 #pragma cplusplus on
 extern "C" void releasePauseMenuUiResources(void) {
-    /* Release owned UI objects/resources and reset associated state flags. */
+    /* Release the mixer volume handle, save object and sound objects created by the
+     * pause/menu UI init (fn_8000CE60), then clear the audio state flags. */
     class Object {
     public:
         virtual void release(s32);
     };
-    Object *p;
+    Object *obj;
 
-    p = (Object *)menuSoundObjectA;
-    if (p != NULL) {
-        if (p != NULL)
-            p->release(1);
+    obj = (Object *)menuSoundObjectA;
+    if (obj != NULL) {
+        if (obj != NULL)
+            obj->release(1);
         menuSoundObjectA = NULL;
     }
-    p = (Object *)menuSoundObjectB;
-    if (p != NULL) {
-        if (p != NULL)
-            p->release(1);
+    obj = (Object *)menuSoundObjectB;
+    if (obj != NULL) {
+        if (obj != NULL)
+            obj->release(1);
         menuSoundObjectB = NULL;
     }
-    p = (Object *)menuSaveObject;
-    if (p != NULL) {
-        if (p != NULL)
-            p->release(1);
+    obj = (Object *)menuSaveObject;
+    if (obj != NULL) {
+        if (obj != NULL)
+            obj->release(1);
         menuSaveObject = NULL;
     }
     releaseMixerVolumeHandle((s32)&menuVolumeHandle);
