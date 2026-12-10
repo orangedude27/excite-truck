@@ -1673,7 +1673,7 @@ check_second:
 #pragma processor 750
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" s32 compareDeitySlotsByRank(const s32 *arg0, const s32 *arg1) {
+/* qsort comparator: orders two deity (AI truck) slots by the rank float at +0x20 of each slot's resource; values below 1.0 become the 100000.0 unranked sentinel so they sort last. */ extern "C" s32 compareDeitySlotsByRank(const s32 *entryA, const s32 *entryB) {
     struct First {
         virtual void v0();
         virtual void v1();
@@ -1684,20 +1684,20 @@ extern "C" s32 compareDeitySlotsByRank(const s32 *arg0, const s32 *arg1) {
         virtual void v1();
         virtual void *get();
     };
-    register s32 index1 = *arg1;
-    register s32 index0 = *arg0;
+    register s32 index1 = *entryB;
+    register s32 index0 = *entryA;
     void *base = sDeitySlotTable;
     First *obj0 = (First *)((u8 *)base + (index0 << 7));
     Second *obj1 = (Second *)((u8 *)base + (index1 << 7));
     void *result0 = obj0->get(index1, base);
-    register f32 var_f31 = *(f32 *)((u8 *)result0 + 0x20);
+    register f32 rankA = *(f32 *)((u8 *)result0 + 0x20);
     void *result1 = obj1->get();
-    f32 var_f1 = *(f32 *)((u8 *)result1 + 0x20);
+    f32 rankB = *(f32 *)((u8 *)result1 + 0x20);
 
-    if (var_f31 < lbl_80562604) var_f31 = s_unrankedSentinel;
-    if (var_f1 < lbl_80562604) var_f1 = s_unrankedSentinel;
-    if (var_f31 < var_f1) return -1;
-    return var_f31 > var_f1;
+    if (rankA < lbl_80562604) rankA = s_unrankedSentinel;
+    if (rankB < lbl_80562604) rankB = s_unrankedSentinel;
+    if (rankA < rankB) return -1;
+    return rankA > rankB;
 }
 #pragma cplusplus off
 extern void *__AXFXGetLfoSinTable_801769CC(void);
