@@ -2409,7 +2409,7 @@ extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260,
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
-void fn_8000E15C(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
+void drawHudList1Bar(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     const s32 *p = (const s32 *)arg0;
     s32 count = p[13];
     if (count > 0 && p[14] == 9) {
@@ -2668,7 +2668,7 @@ void fn_8000E874(s32 arg0) {
             drawHudBarRow(entry, a, x2 + inset, y1);
             break;
         case 9:
-            fn_8000E15C(entry, 0xFF2D2DC8, x2, y1);
+            drawHudList1Bar(entry, 0xFF2D2DC8, x2, y1);
             break;
         case 10:
             aWidth = y1 + half * twenty;
