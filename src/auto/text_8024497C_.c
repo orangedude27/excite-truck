@@ -142,6 +142,7 @@ void fn_80244C54(void) { fn_8013C8B8(); }
 #define unl_top(w)        (*(int *)((char *)(w) + 0x1C)) /* index of the top row */
 #define unl_font(w)       (*(int *)((char *)(w) + 0xB0)) /* "uifnt.gtx" */
 #define unl_icon_img(w)   (*(int *)((char *)(w) + 0xB4)) /* "chcklock.img" */
+#define UNLOCK_ROWS       3            /* rows drawn per frame */
 
 /* Handle a seek/index command: record the current kernel timer tick into the state's
  * timestamp slot for command 0x126 (decrement index) or 0x128 (increment index),
