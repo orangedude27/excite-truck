@@ -593,7 +593,7 @@ extern u8 sDeityMode;
 #pragma cplusplus on
 #pragma dont_inline on
 /* Return nonzero if the slot's vtable method (+0x14) accepts its table entry at +0x7C, or if no object but the fallback flag is set. */
-extern "C" s32 fn_801B1130(s32 slotIndex) {
+extern "C" s32 isDeitySlotAllowed(s32 slotIndex) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -1139,7 +1139,7 @@ extern "C" void updateDeitySlot(void *slotData) {
 M2C_UNK fn_801353C4(void *, f32 *);                 /* extern */
 s32 fn_80136068(void *, f32 *, f32 *);              /* extern */
 s32 fn_801363A0(void *);                            /* extern */
-s32 fn_801B1130(s32);                               /* extern */
+s32 isDeitySlotAllowed(s32);                               /* extern */
 f32 fn_801B2F90(s32, s32);                          /* extern */
 M2C_UNK memmove(void *, void *, s32);               /* extern */
 extern s32 gFrameCount;
@@ -1248,7 +1248,7 @@ extern "C" void fn_801B1B30(void *arg0) {
     temp_r3_2 = ((E *)temp_r3)->f5((*(s32 *)((char *)(arg0) + 0x60)));
     ((F *)(*(void **)((char *)(arg0) + 0x3C)))->f4(temp_r3_2, stack.points, 0);
     var_r29 = 0;
-    if ((fn_801B1130((*(s32 *)((char *)(arg0) + 0x60))) != 0) && ((s32) lbl_8055E692 == 0)) {
+    if ((isDeitySlotAllowed((*(s32 *)((char *)(arg0) + 0x60))) != 0) && ((s32) lbl_8055E692 == 0)) {
         var_r29 = 1;
     }
     stack.sp8 = lbl_805625BC;
