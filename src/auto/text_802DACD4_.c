@@ -3,7 +3,7 @@
 
 extern int lbl_8055FE78;
 extern int lbl_8055FE80;
-int fn_802D8FB4(int);
+int drFreeTexture(int);
 int fn_80128658(int);
 unsigned short OSGetFontEncode(void);
 int OSInitFont(void);
@@ -72,7 +72,7 @@ void fn_802DACD4(void) {
 /* Free debug font/text resources initialized by fn_802DACD4, if present. */
 void freeDebugFontResources(void) {
     if (lbl_8055FE78 != 0) {
-        fn_802D8FB4(lbl_8055FE80);
+        drFreeTexture(lbl_8055FE80);
         lbl_8055FE80 = 0;
         fn_80128658(lbl_8055FE78);
         lbl_8055FE78 = 0;

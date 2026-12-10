@@ -950,7 +950,7 @@ done:
     return texture;
 }
 #pragma pop
-void fn_802D8FB4(void *texObj) {
+void drFreeTexture(void *texObj) {
     DrTexRecord *tex = (DrTexRecord *)texObj;
 
     /* Release a drgc texture: drain pending GX work if it was bound recently,

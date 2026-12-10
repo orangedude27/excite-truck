@@ -33,7 +33,7 @@ int loadPoolReleaseObject(int);
 DECL_SECTION(".sdata") extern int gTextureSlotTable;
 DECL_SECTION(".sdata") extern int gDefaultTextureSlot;
 DECL_SECTION(".sdata") extern int gActiveTextureSlot;
-void fn_802D8FB4(void);
+void drFreeTexture(void);
 void gxBindTexture(int, int);
 void fn_802DBDE8(int, int);
 #pragma small_data off
@@ -564,10 +564,10 @@ void releaseTextureRef(int arg0)
     fn_802CB82C(arg0);
     releaseResource((void *) entry[0x2C / 4]);
     entry[0x2C / 4] = 0;
-    ((void (*)(int)) fn_802D8FB4)(entry[0x28 / 4]);
+    ((void (*)(int)) drFreeTexture)(entry[0x28 / 4]);
   }
 }
-/* Release one reference to a texture slot (the matching counterpart to releaseTextureRef's non-cached release path); on the final reference, clear the slot's resource handle at +0x2C and free its GPU texture object at +0x28 via fn_802D8FB4. */ void fn_802CAD28(int slotIndex) {
+/* Release one reference to a texture slot (the matching counterpart to releaseTextureRef's non-cached release path); on the final reference, clear the slot's resource handle at +0x2C and free its GPU texture object at +0x28 via drFreeTexture. */ void fn_802CAD28(int slotIndex) {
     int *textureSlot;
     int refCount;
 #define gTextureSlots gTextureSlotTable
@@ -581,7 +581,7 @@ void releaseTextureRef(int arg0)
     if (textureSlot[0x2C / 4] == 0)
         return;
     textureSlot[0x2C / 4] = 0;
-    ((void (*)(int))fn_802D8FB4)(textureSlot[0x28 / 4]);
+    ((void (*)(int))drFreeTexture)(textureSlot[0x28 / 4]);
 #undef gTextureSlots
 }
 
@@ -716,7 +716,7 @@ int fn_802CA898(int, int, int, int);
 DECL_SECTION(".sdata") extern int gTextureSlotTable;
 #pragma small_data off
 #pragma pop
-void fn_802D8FB4(void);
+void drFreeTexture(void);
 extern int defaultTextureName;
 extern int mip0Path;
 #pragma scheduling invalid_target
@@ -731,7 +731,7 @@ int loadMipTexture(void *loadedBlock, void *createParam, void *relocateBase) {
 }
 #pragma scheduling on
 void fn_802CB3F4(void) {
-#define releaseTexture fn_802D8FB4
+#define releaseTexture drFreeTexture
     /* Tail-forward the caller's texture handle to the texture-object releaser. */
     releaseTexture();
 #undef releaseTexture
@@ -923,7 +923,7 @@ int createRenderTargetTexture(int width, int height, int unused, int flagsMask) 
 /* Release a texture slot: destroy its GPU texture object, free its resource handle, and clear the slot. */
 /* Release a texture slot: destroy its GPU texture handle (+0x28), free its resource handle (+0x2C), then clear both handles and the refcount (+0) to empty the slot. */ void freeTextureSlot(int slotIndex) {
     int *slot = (int *)(gTextureSlotTable + slotIndex * 0x4C);
-    ((void (*)(int))fn_802D8FB4)(slot[0x28 / 4]);
+    ((void (*)(int))drFreeTexture)(slot[0x28 / 4]);
     fn_80128668(slot[0x2C / 4]);
     slot[0x2C / 4] = 0;
     slot[0] = 0;
@@ -1530,85 +1530,87 @@ int drAllocHandleTexSlot(void);
 
 #pragma optimization_level 2
 #pragma opt_common_subs off
-int fn_802CC10C(void *arg0, int arg1, int arg2, int arg3) {
-    int result = 0;
-    char *table;
-    char *node;
-    char *pool;
-    char **link;
-    char **mergeLink;
-    char **scanLink;
-    char *other;
-    char *joined;
-    int pageSize;
-    int mergeCandidate;
-    int merged;
-
-    node = *(char **)((char *)arg0 + 0x10);
-    if (node != 0) {
-        table = (char *)(gTextureSlotTable + arg1 * 0x4C);
-        *(int *)(node + 4) = *(int *)(table + 0x40);
-        *(int *)(node + 8) = arg2;
-        *(int *)(node + 0xC) = arg3;
-        *(char **)node = table + 4;
-        ((void (*)(void **, void **, void *))texMoveNode)(
-            (void **)((char *)arg0 + 0xC),
-            (void **)((char *)arg0 + 0x10), node);
-        *(int *)(table + 0x40) = 0;
-
-        pool = *(char **)(*(char **)((char *)arg0 + 0x38) + 4);
-        link = (char **)(pool + 0xC);
-        node = (char *)(*(int *)(table + 0x44) - (*(int *)(pool + 4) + 1));
-        for (other = *link; other != 0; other = *link) {
-            if (other == node) {
-                *link = *(char **)(node + 8);
-                break;
-            }
-            link = (char **)(other + 8);
-        }
-
-        mergeLink = (char **)(pool + 8);
-        *(char **)(node + 8) = *mergeLink;
-        *mergeLink = node;
-        do {
-            scanLink = (char **)(pool + 8);
-            merged = 0;
-            other = *scanLink;
-            while (other != 0) {
-                joined = *mergeLink;
-                pageSize = *(int *)(pool + 4);
-                mergeCandidate = 1;
-                if (((char *)((unsigned int)joined + pageSize +
-                               *(int *)(joined + 4) + 1) != other) &&
-                    ((char *)((unsigned int)other + pageSize +
-                               *(int *)(other + 4) + 1) != joined))
-                    mergeCandidate = 0;
-                if (mergeCandidate != 0) {
-                    link = mergeLink;
-                    if ((char *)((unsigned int)other + pageSize +
-                                 *(int *)(other + 4) + 1) == joined) {
-                        link = scanLink;
-                        scanLink = mergeLink;
-                    }
-                    joined = *link;
-                    mergeLink = link;
-                    merged = 1;
-                    *(int *)(joined + 4) =
-                        (((pageSize + 0x10) & ~pageSize) +
-                         (*(int *)(joined + 4) + *(int *)(*scanLink + 4)));
-                    *scanLink = *(char **)(*scanLink + 8);
-                    scanLink = (char **)(joined + 8);
-                } else {
-                    scanLink = (char **)(other + 8);
-                }
-                other = *scanLink;
-            }
-        } while (merged != 0);
-        *(int *)(table + 0x44) = 0;
-        result = 1;
-        ((void (*)(void *, void *))fn_802CB3F8)(table + 4, &lbl_8034BA98);
+int fn_802CC10C(void *arg0, int arg1, int arg2, int arg3)
+{
+  int result = 0;
+  char *joined;
+char *__repair_phase_joined;
+  char *other;
+  char **link;
+  char **scanLink;
+  char *table;
+  int merged;
+  int mergeCandidate;
+  int pageSize;
+  char *pool;
+  char **mergeLink;
+  joined = *((char **) (((char *) arg0) + 0x10));
+  if (joined != 0)
+  {
+    table = (char *) (gTextureSlotTable + (arg1 * 0x4C));
+    *((int *) (joined + 4)) = *((int *) (table + 0x40));
+    *((int *) (joined + 8)) = arg2;
+    *((int *) (joined + 0xC)) = arg3;
+    *((char **) joined) = table + 4;
+    ((void (*)(void **, void **, void *)) texMoveNode)((void **) (((char *) arg0) + 0xC), (void **) (((char *) arg0) + 0x10), joined);
+    *((int *) (table + 0x40)) = 0;
+    pool = *((char **) ((*((char **) (((char *) arg0) + 0x38))) + 4));
+    link = (char **) (pool + 0xC);
+    joined = (char *) ((long long) ((*((int *) (table + 0x44))) - ((*((int *) (pool + 4))) + 1)));
+    for (other = *link; other != 0; other = *link)
+    {
+      if (other == joined)
+      {
+        *link = *((char **) (joined + 8));
+        break;
+      }
+      link = (char **) (other + 8);
     }
-    return result;
+
+    mergeLink = (char **) (pool + 8);
+    *((char **) (joined + 8)) = *mergeLink;
+    *mergeLink = joined;
+    do
+    {
+      scanLink = (char **) (pool + 8);
+      merged = 0;
+      while ((other = *scanLink) != 0) {
+        joined = *mergeLink;
+        pageSize = *((int *) (pool + 4));
+        mergeCandidate = 1;
+        if ((((char *) (((((unsigned int) joined) + (*((int *) (joined + 4)))) + pageSize) + 1)) != other) && (((char *) (((((unsigned int) other) + pageSize) + (*((int *) (other + 4)))) + 1)) != joined))
+        {
+          mergeCandidate = 0;
+        }
+        if (mergeCandidate != 0)
+        {
+          char **link_a1;
+          link_a1 = mergeLink;
+          if (((char *) (((((unsigned int) other) + pageSize) + (*((int *) (other + 4)))) + 1)) == joined)
+          {
+            link_a1 = scanLink;
+            scanLink = mergeLink;
+          }
+          __repair_phase_joined = *link_a1;
+          mergeLink = link_a1;
+          merged = 1;
+          *((int *) (__repair_phase_joined + 4)) = ((*((int *) (__repair_phase_joined + 4))) + (*((int *) ((*scanLink) + 4)))) + ((pageSize + ((short) 0x10)) & (~pageSize));
+          *scanLink = *((char **) ((*scanLink) + 8));
+          scanLink = (char **) (__repair_phase_joined + 8);
+        }
+        else
+        {
+          scanLink = (char **) (other + 8);
+        }
+      }
+
+    }
+    while (merged != 0);
+    *((int *) (table + 0x44)) = 0;
+    result = 1;
+    ((void (*)(void *, void *)) fn_802CB3F8)(table + 4, &lbl_8034BA98);
+  }
+  return result;
 }
 #pragma opt_common_subs on
 #pragma optimization_level reset
