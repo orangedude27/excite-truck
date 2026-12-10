@@ -788,28 +788,31 @@ void fn_80293530(void* arg0) {
 }
 
 #pragma cplusplus on
-void *initEffectCarColors(void *arg0) {
-    int g, b;
-    unsigned int pr;
-    unsigned int color;
-    unsigned int *p;
-    unsigned int i;
-    int r;
-    u8 *out = (u8 *)arg0;
-    p = gCarEffectIdTable;
-    for (i = 0; (i < 8U ? (void *)*p : 0) != 0; p++, i++) {
-        u8 *car = (u8 *)(i < 8U ? (void *)*p : 0);
-        color = *(unsigned int *)(car + 0x3EC);
-        r = (int)(0.5f * (float)(u8)color);
-        pr = (r > 0xFF ? 0xFF : r) & 0xFF;
-        g = (int)(0.5f * (float)(u8)(color >> 8));
-        g = ((g > 0xFF ? 0xFF : g) & 0xFF) << 8;
-        b = (int)(0.5f * (float)(u8)(color >> 16));
-        *(unsigned int *)(out + 0x2FB0) = pr | (g | ((((b > 0xFF ? 0xFF : b) & 0xFF) << 16) | 0xFF000000));
-        *(unsigned int *)(out + 0x2FB4) = color;
-        out += 8;
+void *initEffectCarColors(void *effect) {
+    /* Build the effect's per-car color table: for each live car in gCarEffectIdTable,
+     * store a half-brightness packed color (from car+0x3EC) and the full car color
+     * as 8-byte pairs at effect+0x2FB0. */
+    int greenScaled, blueScaled;
+    unsigned int redClamped;
+    unsigned int carColor;
+    unsigned int *carTable;
+    unsigned int carIndex;
+    int redScaled;
+    u8 *dst = (u8 *)effect;
+    carTable = gCarEffectIdTable;
+    for (carIndex = 0; (carIndex < 8U ? (void *)*carTable : 0) != 0; carTable++, carIndex++) {
+        u8 *car = (u8 *)(carIndex < 8U ? (void *)*carTable : 0);
+        carColor = *(unsigned int *)(car + 0x3EC);
+        redScaled = (int)(0.5f * (float)(u8)carColor);
+        redClamped = (redScaled > 0xFF ? 0xFF : redScaled) & 0xFF;
+        greenScaled = (int)(0.5f * (float)(u8)(carColor >> 8));
+        greenScaled = ((greenScaled > 0xFF ? 0xFF : greenScaled) & 0xFF) << 8;
+        blueScaled = (int)(0.5f * (float)(u8)(carColor >> 16));
+        *(unsigned int *)(dst + 0x2FB0) = redClamped | (greenScaled | ((((blueScaled > 0xFF ? 0xFF : blueScaled) & 0xFF) << 16) | 0xFF000000));
+        *(unsigned int *)(dst + 0x2FB4) = carColor;
+        dst += 8;
     }
-    return out;
+    return dst;
 }
 #pragma cplusplus off
 void fn_802936C4(void *arg0)
