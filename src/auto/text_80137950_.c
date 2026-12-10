@@ -111,7 +111,7 @@ void clearSelectedLeague(void) {
  * (Dirt, Modified, Truck, Cup) under the heap name "league", store the name
  * that loadLeagueCarInfo opens as "<name>.val", and read that file's Info entry
  * (car_wid/car_len) into it.  Marks the table built (sLeagueTablesBuilt), leaves no
- * league selected and no context assigned to one; fn_80137BE4 frees it again. */
+ * league selected and no context assigned to one; shutdownLeagueTables frees it again. */
 void buildLeagueTables(void) {
     // One entry of the league table, as allocated here.
     typedef struct League {
@@ -141,7 +141,7 @@ void buildLeagueTables(void) {
     } while (league < 4);
     setSelectedLeague((void *)0);  // Dirt is the league to start on
 }
-void fn_80137BE4(void) {
+void shutdownLeagueTables(void) {
     // Free and clear a fixed table of four heap-allocated pointers, then mark it uninitialized.
     void **slot = sLeagueTable;
     int index = 0;

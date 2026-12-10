@@ -99,7 +99,7 @@ extern void fn_80130518(void);
 extern void optionsInit(void);
 extern void fn_80133144(void);
 extern void buildLeagueTables(void);
-extern void fn_80137BE4(void);
+extern void shutdownLeagueTables(void);
 extern void fn_80141454(void);
 extern void fn_80141458(void);
 extern void fn_801AED54(void);
@@ -412,7 +412,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownRaceEventSubsystem();
     releaseWhiteTextureAndSphereModel();
     shutdownDriverVehicleTables();
-    fn_80137BE4();
+    shutdownLeagueTables();
     fn_8023243C();
     fn_80012628();
     fn_80130518();
