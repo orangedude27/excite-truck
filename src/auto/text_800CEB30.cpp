@@ -4950,12 +4950,12 @@ extern "C" void fn_800D16C4() {
 #pragma unroll reset
 /* Initialize a remote-speaker object: install vtable lbl_8031E9C0, publish it in
  * lbl_8055DDB0, optionally open an ARC handle, and initialize 4 alarm slots. */
-extern "C" void *createRemoteSpk(void *arg0, s32 arg1) {
-    void *r26 = arg0;
+/* Initialize the RemoteSpk object: install vtable, publish it as the singleton, optionally open an ARC handle, and initialize 4 alarm slots. */ extern "C" void *createRemoteSpk(void *self, s32 arcFile) {
+    void *r26 = self;
     *(u32 *)((u8 *)r26 + 0x1F0) = (u32)&lbl_8031E9C0;
     lbl_8055DDB0 = (u32)r26;
-    if (arg1 != 0) {
-        BOOL result = ARCInitHandle((void *)arg1, (ARCHandle *)((u8 *)r26 + 0x1D0));
+    if (arcFile != 0) {
+        BOOL result = ARCInitHandle((void *)arcFile, (ARCHandle *)((u8 *)r26 + 0x1D0));
         s32 neg = -result;
         s32 or_result = neg | result;
         ((u8 *)r26)[0x1EC] = (u8)((u32)or_result >> 31);
