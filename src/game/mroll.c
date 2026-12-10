@@ -118,7 +118,7 @@ extern s32 lbl_802FA30C[];
 extern u8 lbl_8055FC8C;
 extern char sMRollRecordOptionVtable[];
 extern char sMRollCarIconVtable[];
-extern s32 lbl_8055F1F4;
+extern s32 sCarIconIdCounter;
 }
 
 struct MRollRecordCol {
@@ -146,8 +146,8 @@ struct MRollCarIconCpp {
         s32 lastId;
         vtable = sMRollCarIconVtable;
         secondaryVtable = sMRollCarIconVtable + 0x18;
-        lastId = lbl_8055F1F4;
-        lbl_8055F1F4 = lastId - 1;
+        lastId = sCarIconIdCounter;
+        sCarIconIdCounter = lastId - 1;
         releaseArtSet(carIconResource, lastId);
     }
 };
@@ -479,7 +479,7 @@ typedef struct MRollCarIcon {
     s32 *valuePtr;         /* +0x30: the value this icon follows */
     s32 id;                /* +0x34: id the icon was built with */
     s32 field38;           /* +0x38 */
-    s32 instanceId;        /* +0x3C: id taken from the next-id counter lbl_8055F1F4 */
+    s32 instanceId;        /* +0x3C: id taken from the next-id counter sCarIconIdCounter */
     s32 field40;           /* +0x40 */
     s32 carIconResource;   /* +0x44: "caricona.art" handle loaded by ArtSetGet */
 } MRollCarIcon;
@@ -509,7 +509,7 @@ extern "C" void *fn_80240830(MRollRecordOption *self, s32 shouldFree) {
 #pragma cplusplus reset
 extern char sMRollRecordOptionVtable[];
 extern char sMRollCarIconVtable[];
-extern s32 lbl_8055F1F4;
+extern s32 sCarIconIdCounter;
 extern s32 releaseArtSet(s32, s32);
 /* Deleting destructor of a player's MRollCarIcon (the "caricona.art" car icon of
    the roll screen): installs this class's two vtables, hands the id it was given
@@ -517,7 +517,7 @@ extern s32 releaseArtSet(s32, s32);
    and, when deleteFlag > 0, frees the object itself through the game's free(). */
 /* Deleting destructor for a player's roll-screen car icon: restore vtables, recycle its id and release the art resource, freeing the object when deleteFlag > 0. */ void *MRollCarIcon_deletingDestructor(MRollCarIcon *self, s32 deleteFlag) {
 #define CarIcon_vtable sMRollCarIconVtable /* this class's vtable; the secondary base's is at +0x18 */
-#define sNextCarIconId lbl_8055F1F4 /* next id handed out by MRollCarIcon_init */
+#define sNextCarIconId sCarIconIdCounter /* next id handed out by MRollCarIcon_init */
 #define Resource_release releaseArtSet /* drops one reference on a loaded resource */
     s32 lastId;
     if (self != 0) {
@@ -942,7 +942,7 @@ void *MRollStatLabel_init(void *statLabel) {
 }
 
 /* Construct an object (vtable sMRollCarIconVtable, secondary +0x18), copy *valuePtr, store id/arg3,
-   assign next id from lbl_8055F1F4, load resource "caricona.art" via ArtSetGet, init floats to 0.0f. */
+   assign next id from sCarIconIdCounter, load resource "caricona.art" via ArtSetGet, init floats to 0.0f. */
 /* Construct a roll/player-info object: set its two vtables and fields, copy the supplied value, assign and bump the global id counter, load the car-icon art set, and zero its float fields. */ void *MRollCarIcon_init(void *self, s32 id, s32 *valuePtr, s32 arg3) {
     s32 nextId;
     s32 resource;
@@ -960,9 +960,9 @@ void *MRollStatLabel_init(void *statLabel) {
     *(s32 *)((u8 *)self + 0x34) = id;
     *(s32 *)((u8 *)self + 0x38) = arg3;
 
-    nextId = lbl_8055F1F4;
+    nextId = sCarIconIdCounter;
     *(s32 *)((u8 *)self + 0x3C) = nextId;
-    lbl_8055F1F4 = nextId + 1;
+    sCarIconIdCounter = nextId + 1;
 
     resource = ((s32 (*)(char *))ArtSetGet)(sCarIconArtName);
     zero = lbl_80563758;
