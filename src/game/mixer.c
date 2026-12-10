@@ -118,7 +118,7 @@ void ReloadMixerSettings(void) {
 /* Identity-event callback: keeps the player-specific "player_sfx_vol" setting in sync
  * with the global "effects_volume".  Event 0 resets effects volume to the default,
  * event 3 loads the player's value into effects, events 1/2 copy effects back to the player. */
-void fn_80208AC8(int playerSlot, int event) {
+void identEventCallback(int playerSlot, int event) {
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
 #define CONFIG_KEY_PLAYER_SFX_VOL lbl_8033BF08
 #define OPTIONS_SECTION_SOUND     4
@@ -209,7 +209,7 @@ void initSoundMixer(int initBackends) {
     setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, DEFAULT_EFFECTS_VOLUME);
     ReloadMixerSettings();
     gMixerReloadSlot = fn_8013365C((int)&MIXER_CALLBACK_NAME, (int)ReloadMixerSettings);
-    registerIdentCallback((void *)fn_80208AC8);
+    registerIdentCallback((void *)identEventCallback);
 }
 #pragma pop
 /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ int fn_80208CFC(int object, int deleteFlag) {
