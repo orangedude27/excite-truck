@@ -533,7 +533,7 @@ extern "C" s32 parseAudioStreamHeader(void *, s32, s32);
 extern "C" void synthSamplePair(s32 *, s32 *, u32, s16 *, u32, s32);
 extern "C" void synthSampleBlock(void *, void *, s32, s32, s32);
 extern "C" u32 synthCoefsPrimary[];
-extern "C" u32 lbl_802F4108[];
+extern "C" u32 synthCoefsBlock[];
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_8055DD28; }
 extern "C" s32 sNandSlotLock;
 extern "C" s32 pfkGetSemaphore(s32);
