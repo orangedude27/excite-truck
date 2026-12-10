@@ -1045,7 +1045,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             }
             PathNode *after = 0;
             for (int k = 1; k < group->count; k++) {
-                after = &group->nodes[((j + k) + group->count) % group->count];
+                after = &group->nodes[(j + (group->count + k)) % group->count];
                 if (!after->data[0x1e]) break;
             }
             fn_8013DF24(node, before, after);
@@ -1069,8 +1069,10 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma dont_inline on
+#pragma dont_inline off
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
+    int index;
+    int groupIndex;
     char name[32];
     PathData *data = (PathData *)out;
     const char *base = (const char *)zoneHudLayout;
@@ -1083,9 +1085,9 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
         0x14,
         n
     );
-    int index = 0;
-    int groupIndex = 0;
-    while (document->child(index) != 0) {
+    index = 0;
+    groupIndex = 0;
+    while (document->child(index)) {
         TPathElement *element = (TPathElement *)document->child(index);
         if (fn_8013CB44(base + 0x1a8, (TObj10 *)element)) {
             PathGroup *previous = groupIndex > 0 ? data->groups : 0;
