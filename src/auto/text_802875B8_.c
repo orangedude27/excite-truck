@@ -575,7 +575,7 @@ extern "C" void fn_80287E80(void **objectPtr, s32 nameSource) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict objectPtr, s32 featureId, const char *name) {
+extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict modelOwner, s32 featureId, const char *name) {
     struct ModelInterface {
         virtual void *getFeature(s32);
         virtual void f1();
@@ -591,14 +591,14 @@ extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict objectPtr, s32 
         virtual Vec3i_80287F90 getNamedVector(const char *);
     };
 #define kUnsupportedModel sModelNoFeatureMsg /* "efx: this model doesn't support '%s'" */
-    /* RealName: GetModelEffectVector. Fetch the requested feature of a model
-       interface and return that feature's named vector; panic if the model
-       does not support the feature. */
-    ModelInterface *model = *(ModelInterface **)objectPtr;
+    /* RealName: GetModelEffectVector. Fetch the requested feature of the model
+       interface behind modelOwner and return that feature's named vector; panic
+       if the model or the feature does not exist. */
+    ModelInterface *model = *(ModelInterface **)modelOwner;
     if (model == 0 || model->getFeature(featureId) == 0) {
         Abend_Panic(kUnsupportedModel, featureId);
     }
-    model = *(ModelInterface **)objectPtr;
+    model = *(ModelInterface **)modelOwner;
     return ((ModelInterface *)model->getFeature(featureId))->getNamedVector(name);
 #undef kUnsupportedModel
 }
