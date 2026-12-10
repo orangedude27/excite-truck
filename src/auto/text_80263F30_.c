@@ -375,10 +375,10 @@ void* fn_80264580(void) {
 #pragma dont_inline on
 /* Return the current credits clock (+0x20) when the credits object's gate (+0x18) is near zero, else -1. */
 float fn_80264588(void) {
-    extern int fn_802645C0(void);
+    extern int creditsGateIsOpen(void);
     extern float lbl_80563BF4;
 #define sCurrentObject  lbl_8055F444
-#define CreditsGateOpen fn_802645C0
+#define CreditsGateOpen creditsGateIsOpen
 #define sNoClock        lbl_80563BF4 /* -1 sentinel */
     if (CreditsGateOpen() != 0) {
         return *(float *)((char *)sCurrentObject + 0x20);
@@ -389,7 +389,7 @@ float fn_80264588(void) {
 #undef sCurrentObject
 }
 
-int fn_802645C0(void) {
+int creditsGateIsOpen(void) {
     extern float s_floatEpsilon[];
     /* True when the current credits object's gate field (+0x18) is within float
      * epsilon of zero (s_floatEpsilon[0] = 2^-23), i.e. the gate is open. */
@@ -428,7 +428,7 @@ void updateCreditsTimer(void *obj) {
     extern float s_floatEpsilon[];
     extern float lbl_80563BF0;
     extern float getFrameDeltaTime(void);
-    extern int fn_802645C0(void);
+    extern int creditsGateIsOpen(void);
     extern void requestFadeResult(void *, int);
     extern void fn_80216CA8(void);
     float value;
@@ -448,7 +448,7 @@ void updateCreditsTimer(void *obj) {
     clamped = clamped - value;
     clamped = minValue > clamped ? minValue : clamped;
     *(float *)((char *)obj + 0x18) = clamped;
-    if (fn_802645C0() != 0) {
+    if (creditsGateIsOpen() != 0) {
         delta = getFrameDeltaTime();
         clamped = *(float *)((char *)obj + 0x20);
         clamped = clamped + delta;
