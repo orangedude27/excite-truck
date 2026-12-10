@@ -48,7 +48,7 @@ extern struct {
     void *ptr;
     s32 value;
     s32 flags;
-} lbl_804C07E4;
+} gFallbackFanCell;
 void* fn_802BE30C(void* object, s32 shouldDelete) {
     /* Clears a 3-word object header and frees it when requested (global destructor). */
     if (object != 0) {
@@ -200,12 +200,12 @@ void fn_802BE7F4(void) {}
 void fn_802BE7F8(void) {
     s32 *p;
     fn_802BE694();
-    lbl_804C07E4.ptr = &lbl_8055FAC8;
-    p = (s32 *)&lbl_804C07E4;
+    gFallbackFanCell.ptr = &lbl_8055FAC8;
+    p = (s32 *)&gFallbackFanCell;
     p[2] = 0x200;
     p[2] |= 0x84;
     p[1] = 0;
-    lbl_804C07E4.flags |= 0x800000;
+    gFallbackFanCell.flags |= 0x800000;
 }
 /* Thin shutdown wrapper for fn_802BE72C: frees every allocated FanInfo cell grid. */
 void fn_802BE840(void) { fn_802BE72C(); }
@@ -213,7 +213,7 @@ void fn_802BE840(void) { fn_802BE72C(); }
 /* Returns a pointer to the cell entry for (x, y) in the grid for the given cell size, or a fallback entry if out of range. */
 void *findGridCell(s32 x, s32 y, s32 cellSize) {
     if (x < -0x200 || x >= 0x200 || y < -0x200 || y >= 0x200)
-        return &lbl_804C07E4;
+        return &gFallbackFanCell;
     return (char *)gFanInfoGrids[cellSize] + fn_802BE7C4(x, y, cellSize) * 0xC;
 }
 
