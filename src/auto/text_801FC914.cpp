@@ -1042,6 +1042,25 @@ extern "C" void* fn_801FE188(void* obj) {
     return obj;
 }
 
+static inline void SwapEndianRecords_801FE1D8(unsigned char *b, int count) {
+    unsigned char t;
+    for (int i = 0; i < count; i++) {
+        t = b[0]; b[0] = b[3]; b[3] = t;
+        t = b[1]; b[1] = b[2]; b[2] = t;
+        t = b[4]; b[4] = b[7]; b[7] = t;
+        t = b[5]; b[5] = b[6]; b[6] = t;
+        t = b[8]; b[8] = b[0xb]; b[0xb] = t;
+        t = b[9]; b[9] = b[0xa]; b[0xa] = t;
+        t = b[0xc]; b[0xc] = b[0xf]; b[0xf] = t;
+        t = b[0xd]; b[0xd] = b[0xe]; b[0xe] = t;
+        t = b[0x10]; b[0x10] = b[0x13]; b[0x13] = t;
+        t = b[0x11]; b[0x11] = b[0x12]; b[0x12] = t;
+        t = b[0x14]; b[0x14] = b[0x17]; b[0x17] = t;
+        t = b[0x15]; b[0x15] = b[0x16]; b[0x16] = t;
+        b += 0x18;
+    }
+}
+
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
