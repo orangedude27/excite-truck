@@ -1059,7 +1059,7 @@ extern int PumpSystemTasks(void);
 extern int fn_801284E8(void *, int);
 extern int operatorNewArray(int, void *);
 extern void fn_80129C80(int, int, int);
-extern int fn_8012F3CC(int);
+extern int MemStreamPtr_create(int);
 extern void fn_8012F43C(void *);
 extern void fn_8012F418(void *);
 extern int initLineSampler(int, int, int);
@@ -1208,7 +1208,7 @@ void fn_80178DD4(int arg0)
   *((int *) (base + 0x22E8)) = var_r31;
   *((int *) (base + 0x2E0)) = var_r31;
   *((int *) (base + 0x12E4)) = var_r31;
-  var_r26_2 = fn_8012F3CC(arg0);
+  var_r26_2 = MemStreamPtr_create(arg0);
   fn_801AE4C4();
   PumpSystemTasks();
   var_r27_2 = 0;
