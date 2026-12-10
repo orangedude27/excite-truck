@@ -103,7 +103,7 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801A973C(void *self, 
 }
 
 extern void *fn_801AE180(void);
-extern f32 lbl_80562478, lbl_8056247C;
+extern f32 lbl_80562478, sZeroF32;
 
 struct Node_801A9798 {
     struct Node_801A9798 *next;
@@ -118,7 +118,7 @@ static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
     node->values[2] = v->z;
     node->values[3] = w;
     node->values[4] = lbl_80562478;
-    constB = lbl_8056247C;
+    constB = sZeroF32;
     node->values[6] = constB;
     node->values[7] = constB;
     node->values[8] = constB;
@@ -126,7 +126,7 @@ static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
     node->next = *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0);
     *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0) = node;
 }
-extern f32 lbl_80562478, lbl_8056247C;
+extern f32 lbl_80562478, sZeroF32;
 #pragma push
 #pragma processor 750
 void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
@@ -177,7 +177,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[0] = sp5c;
   node->values[1] = sp60;
   node->values[2] = (sp64 = -farg2);
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   node->values[7] = constB;
   node->values[6] = constB;
   node->values[4] = (constA_1 = lbl_80562478);
@@ -192,7 +192,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[3] = farg3;
   node->values[0] = sp50;
   node->values[1] = sp54;
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   node->values[2] = sp58;
   constA_2 = lbl_80562478;
   node->values[7] = constB;
@@ -209,7 +209,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[3] = farg3;
   node->values[0] = sp44;
   node->values[1] = sp48;
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   node->values[2] = sp4c;
   constA_3 = lbl_80562478;
   node->values[7] = constB;
@@ -227,7 +227,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[0] = sp38;
   node->values[1] = (0, sp3c);
   node->values[2] = sp40;
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   constA_4 = lbl_80562478;
   node->values[7] = constB;
   node->values[6] = constB;
@@ -243,7 +243,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[3] = farg3;
   node->values[0] = sp2c;
   node->values[1] = sp30;
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   node->values[2] = sp34;
   constA_5 = lbl_80562478;
   node->values[7] = constB;
@@ -260,7 +260,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[3] = farg3;
   node->values[0] = sp20;
   node->values[1] = sp24;
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   node->values[2] = sp28;
   constA_6 = lbl_80562478;
   node->values[7] = constB;
@@ -277,7 +277,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[3] = farg3;
   node->values[0] = sp14;
   node->values[1] = sp18;
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   node->values[2] = sp1c;
   constA_7 = lbl_80562478;
   node->values[7] = constB;
@@ -294,7 +294,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
   node->values[3] = farg3;
   node->values[0] = sp8;
   node->values[1] = spC;
-  constB = lbl_8056247C;
+  constB = sZeroF32;
   node->values[2] = sp10;
   constA_8 = lbl_80562478;
   node->values[7] = constB;
@@ -1064,7 +1064,7 @@ void clampObstacleAxisVelocity(void *obstacle) {
      * (+0x238): when |dot| exceeds the limit the component is pulled back to
      * exactly +/-limit, while a |dot| above 0.01 but within the limit gets only
      * a half-strength correction; otherwise the velocity is left alone. */
-    extern float lbl_80562478, lbl_8056247C, lbl_805624A4, lbl_805624AC, lbl_805624D8;
+    extern float lbl_80562478, sZeroF32, lbl_805624A4, lbl_805624AC, lbl_805624D8;
     float dot, magnitude, sign, limit;
     double absolute;
     float x, y, z;
@@ -1072,12 +1072,12 @@ void clampObstacleAxisVelocity(void *obstacle) {
     char *p = obstacle;
     dot = PSVECDotProduct((Vec *)(p + 0x124), (Vec *)(p + 0x54));
     limit = *(float *)(p + 0x238);
-    scale = lbl_8056247C;
+    scale = sZeroF32;
     absolute = __fabs(dot);
     magnitude = (float)absolute;
     if (magnitude > limit) {
         limit = limit < magnitude ? limit : magnitude;
-        if (dot > lbl_8056247C) sign = lbl_805624AC;
+        if (dot > sZeroF32) sign = lbl_805624AC;
         else sign = lbl_805624A4;
         scale = -sign * limit;
     } else if (magnitude > lbl_805624D8) {
@@ -1124,7 +1124,7 @@ extern "C" void updateObstacle(void *arg0) {
         if (gFrameCount == 1 ||
             sCurrentGameTime > lbl_805624AC + *(float *)(p + 0x21c)) {
             fn_801AC254(arg0);
-            scale = lbl_8056247C;
+            scale = sZeroF32;
             *(float *)(p + 0x124) = scale;
             *(float *)(p + 0x128) = scale;
             *(float *)(p + 0x12c) = scale;
@@ -1153,7 +1153,7 @@ extern "C" void updateObstacle(void *arg0) {
                 r5 = f * s;
                 check = *(volatile float *)(p + 0x238);
                 *(float *)(p + 0x118) = r0;
-                needCall = check > lbl_8056247C;
+                needCall = check > sZeroF32;
                 *(float *)(p + 0x12c) = r5;
                 *(float *)(p + 0x11c) = r1;
                 *(float *)(p + 0x120) = r2;
@@ -1181,7 +1181,7 @@ extern "C" void updateObstacle(void *arg0) {
             t9 = *(int *)(p + 0x210);
             t10 = *(int *)(p + 0x214);
             t11 = *(int *)(p + 0x218);
-            scale = lbl_8056247C;
+            scale = sZeroF32;
             *(float *)(p + 0x124) = scale;
             *(float *)(p + 0x128) = scale;
             *(float *)(p + 0x12c) = scale;
@@ -1491,7 +1491,7 @@ void initFencePole(void *self, void *config) {
     fn_801A9AB0(self, config);
     poleCount = *(int *)((char *)self + 0x250);
     configuredRadius = *(float *)((char *)config + 0x5C);
-    defaultValue = lbl_8056247C;
+    defaultValue = sZeroF32;
     hasPreviousPole = poleCount > 0;
     *(float *)((char *)self + 0x248) = configuredRadius;
     *(float *)((char *)self + 0x244) = defaultValue;
@@ -1573,7 +1573,7 @@ void fn_801AC544(void *arg0)
     float base = lbl_80562478;
     float factor = lbl_805624F0;
     float val = lbl_805624F8;
-    float zero = lbl_8056247C;
+    float zero = sZeroF32;
     npoints = (nlinks = (nanchors = 0));
     {
       void **iter = sFencePostTable;
@@ -1712,7 +1712,7 @@ void updateFencePost(void *post) {
        +0x124 by 0.9x, zero +0x118, twist the sway by 0.1 * cross(+0x48, +0x1F8)
        while the factor at +0x4C is below 0.92, and copy +0x210 to +0x60. */
     extern void updateObstacle(void *);
-    extern float lbl_8056247C /* 0.0 */, lbl_805624CC /* 0.9 */, lbl_80562508 /* 0.92 */, lbl_8056250C /* 0.1 */;
+    extern float sZeroF32 /* 0.0 */, lbl_805624CC /* 0.9 */, lbl_80562508 /* 0.92 */, lbl_8056250C /* 0.1 */;
     float dampedX, dampedY, dampedZ;
     float damping, zero, swayX;
     float posZ, posY, posX;
@@ -1725,7 +1725,7 @@ void updateFencePost(void *post) {
         dampedX = swayX * damping;
         dampedY = *(float *)(postBytes + 0x128) * damping;
         dampedZ = *(float *)(postBytes + 0x12C) * damping;
-        zero = lbl_8056247C;
+        zero = sZeroF32;
         *(float *)(postBytes + 0x118) = zero;
         *(float *)(postBytes + 0x11C) = zero;
         *(float *)(postBytes + 0x120) = zero;
@@ -1799,7 +1799,7 @@ void fn_801ACB30(void *arg0, int arg1) {
 typedef struct { u8 pad[0x23C]; void *unk_0x23C; u8 pad2[0x14]; s32 unk_0x254; } Obj_801ACF94;
 typedef struct { u8 pad[0x254]; s32 unk_0x254; } Mesh_801ACF94;
 extern int lbl_8055E5EC, lbl_8055E5F0;
-extern float lbl_8056247C, lbl_805624AC, lbl_80562510;
+extern float sZeroF32, lbl_805624AC, lbl_80562510;
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void appendEventRecord(int, void *, int);
 #pragma scheduling invalid_target
@@ -1830,7 +1830,7 @@ extern void appendEventRecord(int, void *, int);
   rope = (void *) lbl_8055E5F0;
   if (rope != 0)
   {
-    fillValue = lbl_8056247C;
+    fillValue = sZeroF32;
     markerValue = lbl_805624AC;
     tailValue = lbl_80562510;
     *((int *) paramTemplate) = 0x13C;
@@ -1912,7 +1912,7 @@ typedef struct Spring {
 
 extern float lbl_8056250C;
 extern float lbl_80562514;
-extern float lbl_8056247C;
+extern float sZeroF32;
 #pragma scheduling off
 #pragma opt_propagation off
 /* Initialize a spring: store the world target and the local anchor, the second
@@ -1923,7 +1923,7 @@ void fn_801AD0E0(void *spring, void *target, void *other, void *anchor, float st
     int zeroInt;
     damping = lbl_80562514;
     zeroInt = 0;
-    zeroFloat = lbl_8056247C;
+    zeroFloat = sZeroF32;
     scaledStrength = damping * strength;
     damping = lbl_8056250C;
     *(int *)&((Spring *)spring)->other = zeroInt;
@@ -2017,7 +2017,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
 #pragma scheduling invalid_target
 /* Measure a spring between a body anchor and its target, store its stretch/flat distance, and apply the damping plus stretch force to both connected bodies. */ void applySpringForce(Spring *spring) {
     extern double mslSqrt(float);              /* sqrt */
-    extern float lbl_8056247C;                     /* 0.0f */
+    extern float sZeroF32;                     /* 0.0f */
     extern float lbl_805624A4;                     /* -1.0f */
     extern float lbl_805624AC;                     /* 1.0f */
     extern float lbl_80562518;                     /* 0.001f */
@@ -2070,7 +2070,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
         float zero;
         float damping;
         invLength = lbl_805624AC / length;
-        zero = lbl_8056247C;
+        zero = sZeroF32;
         force.x = zero;
         force.y = zero;
         force.z = zero;
@@ -2082,9 +2082,9 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
         if (spring->other != 0) {
             velocityAtPoint(spring->other, &targetVel, &targetPos);
         } else {
-            targetVel.x = lbl_8056247C;
-            targetVel.y = lbl_8056247C;
-            targetVel.z = lbl_8056247C;
+            targetVel.x = sZeroF32;
+            targetVel.y = sZeroF32;
+            targetVel.z = sZeroF32;
         }
 
         /* Damping works against the speed the two ends approach each other at,
