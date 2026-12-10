@@ -1881,10 +1881,10 @@ s32 buildCompetitorResultTable(void *outTable) {
        scalars into the header, derive the sign byte of (lbl_8055E69C - sPcarSlotCount)
        with an XOR/borrow trick, then fill one 0x14-byte entry per deity slot from
        the 0x80-byte slot table. */
-    s32 xorDiff;
-    unsigned int signBits;
-    unsigned int compareValue;
-    s32 borrowMask;
+    s32 countXor;
+    unsigned int shiftedSign;
+    unsigned int carSlots;
+    s32 borrow;
     s32 zero;
     struct CompetitorEntry {
         s32 unknown0;
@@ -1902,13 +1902,13 @@ s32 buildCompetitorResultTable(void *outTable) {
     zero = 0;
     *(u8 *)((u8 *)outTable + 0xC) = zero;
     *(u8 *)((u8 *)outTable + 0xD) = lbl_8055E698;
-    xorDiff = (unsigned)lbl_8055E69C;
-    compareValue = sPcarSlotCount;
-    xorDiff = compareValue ^ xorDiff;
-    signBits = xorDiff >> 1;
-    borrowMask = xorDiff & compareValue;
-    signBits = signBits - borrowMask;
-    *(u8 *)((u8 *)outTable + 0xE) = (u32)signBits >> 31;
+    countXor = (unsigned)lbl_8055E69C;
+    carSlots = sPcarSlotCount;
+    countXor = carSlots ^ countXor;
+    shiftedSign = countXor >> 1;
+    borrow = countXor & carSlots;
+    shiftedSign = shiftedSign - borrow;
+    *(u8 *)((u8 *)outTable + 0xE) = (u32)shiftedSign >> 31;
     entry = (struct CompetitorEntry *)((u8 *)outTable + 0x10);
     i = 0;
     slotOffset = 0;
