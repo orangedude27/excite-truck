@@ -98,6 +98,9 @@ struct SurfDraw {
     /* 0x28 */ void *colors;      // GX_VA_CLR1 (or GX_VA_TEX0) array
     /* 0x2C */ u32 listSize;      // display list size in bytes
     /* 0x30 */ void *displayList; // prebuilt display list
+    /* 0x34 */ u32 pad34;         // unused gap; only the layout-20 drawer reads the two angles below
+    /* 0x38 */ f32 rot0;          // layout 20: rotation angle of the first position matrix
+    /* 0x3C */ f32 rot1;          // layout 20: rotation angle of the second position matrix
 };
 
 /* One deferred vertex transform: `count` source vertices at `src`, rebuilt into the
