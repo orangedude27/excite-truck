@@ -360,7 +360,6 @@ extern void fn_801B30D0(s32);
 extern void Deity_startPathFollow(s32);
 extern s32 fn_801B8928(s32, void *, s32);
 extern void resolvePcarRequestNode(void *, void *);
-extern void fn_801B07B4(void *, void *);
 extern void fn_801B08FC(void *, void *);
 #pragma cplusplus on
 /* Build and dispatch a request for the deity (AI-truck) slot at slotIndex: for PCAR-tagged metadata run slot setup and take node/weight/limit from the payload, otherwise from inline slot fields; optionally reject via the arena master's validator, then process the request and finalize it. */ extern "C" void Deity_submitSlotRequest(s32 slotIndex) {
