@@ -84,7 +84,7 @@ float fn_8017D378(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_8017D380(float *arg0, int arg1) {
+void getTargetSpawnPosition(float *arg0, int arg1) {
     extern void *fn_80178C9C();
     extern float lbl_80561BE0;
     extern float lbl_80561BE4;
@@ -215,7 +215,7 @@ extern "C" void setupBallBody(void *arg0, void *arg1) {
     v[2] = 0.0f;
     *(int *)(a + 0x1F8) = *(int *)(b + 0x18);
     f29 = f5 * sq;
-    fn_8017D380(pos, *(int *)(a + 0x1F8));
+    getTargetSpawnPosition(pos, *(int *)(a + 0x1F8));
     *(float *)(a + 0x60) = pos[0];
     *(float *)(a + 0x64) = pos[1];
     *(float *)(a + 0x68) = pos[2];
@@ -347,7 +347,7 @@ extern int lbl_8055A310;
 extern char sBallBodyVtable[];
 extern void fn_8017B164(void);
 extern void updateNodeTransform(void *);
-extern void fn_8017D380(float *, int);
+extern void getTargetSpawnPosition(float *, int);
 extern float fn_8017D378(void);
 extern int s_optionFlags;
 extern float floatOnePointFive;
@@ -360,7 +360,7 @@ void fn_8017DA8C(void *body) {
     float spawnPos[3];
     int enabled;
     fn_8017B164();
-    fn_8017D380(spawnPos, *(int *)((char *)body + 0x1F8));
+    getTargetSpawnPosition(spawnPos, *(int *)((char *)body + 0x1F8));
     *(float *)((char *)body + 0x60) = spawnPos[0];
     *(float *)((char *)body + 0x64) = spawnPos[1];
     *(float *)((char *)body + 0x68) = spawnPos[2];
@@ -470,7 +470,7 @@ done:
     float zero;
 
     extern void fn_8017B164(void);                  /* drops the body's contacts; object in r3 */
-    extern void fn_8017D380(float *, int);          /* the spawn point of a target id */
+    extern void getTargetSpawnPosition(float *, int);          /* the spawn point of a target id */
     extern void updateNodeTransform(void *);                /* refreshes the body's world transform */
     extern float fn_8017D378(void);                 /* the clock the body's timers run on */
     extern void *getRegisteredObject(int);                  /* scene object by id; its tag is at +0x10 */
@@ -489,7 +489,7 @@ done:
 
     if (body->needsReposition) {
         fn_8017B164();
-        fn_8017D380(spawnPos, body->targetId);
+        getTargetSpawnPosition(spawnPos, body->targetId);
         body->position.x = spawnPos[0];
         body->position.y = spawnPos[1];
         body->position.z = spawnPos[2];
@@ -507,7 +507,7 @@ done:
     allowed = 0;
     if ((flags & 1) && (flags & 0x88)) allowed = 1;
     if (allowed == 0) { /* not being simulated: stay on top of the target */
-        fn_8017D380(idlePos, body->targetId);
+        getTargetSpawnPosition(idlePos, body->targetId);
         body->position.x = idlePos[0];
         body->position.y = idlePos[1];
         body->position.z = idlePos[2];
