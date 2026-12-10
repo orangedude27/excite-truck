@@ -278,12 +278,8 @@ void* fn_802C21B8(void) {
 
 void fn_802C21C0(void) {
     /* Reload the road-opacity texture from "roadopac.tga" if its descriptor is still allocated. */
-#define roadOpacityTexture gRoadOpacityTexture
-#define roadOpacityTga lbl_8034AFD8
-    if (roadOpacityTexture != 0)
-        ((int (*)(int, void *))saveSimpleTga)((int)roadOpacityTga, (void *)roadOpacityTexture);
-#undef roadOpacityTexture
-#undef roadOpacityTga
+    if (gRoadOpacityTexture != 0)
+        ((int (*)(int, void *))saveSimpleTga)((int)lbl_8034AFD8, (void *)gRoadOpacityTexture);
 }
 
 #pragma push
