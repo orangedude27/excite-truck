@@ -247,7 +247,7 @@ extern void fn_80128668(void *);
 }
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void updateUiGroupWidgetsAndNotify(void *menuGroup) {
+/* Update every widget of the UI group; while the group's +0x440 flag is set, record each widget's value (through the pointer at +0x240, else the long at +0x23C) as a uiAnime flag, then run the +0x438 after-update callback. */ extern "C" void updateUiGroupWidgetsAndNotify(void *menuGroup) {
     register char *widgetSlot = (char *)menuGroup;
     register char *self = (char *)menuGroup;
     register int index = 0;
