@@ -3174,7 +3174,7 @@ extern "C" void fn_8021CEAC(void *self) {
 }
 
 extern char lbl_8033ECB8[];
-extern "C" void fn_8021CF9C(void *);
+extern "C" void refreshIntTextReadout(void *);
 // Initialize a UI text/value object: run base setup, install vtable/fields, store source data, then refresh display.
 extern "C" void *constructIntTextReadout(void *object, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y) {
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, arg1, arg2, 0, arg5, 0, 0);
@@ -3185,7 +3185,7 @@ extern "C" void *constructIntTextReadout(void *object, s32 arg1, s32 arg2, s32 a
     *(s32 *)((u8 *)object + 0x260) = arg4;
     *(u8 *)((u8 *)object + 0x264) = 0;
     addWidgetNotifyData(object, 0, (void *)arg3, 4);
-    fn_8021CF9C(object);
+    refreshIntTextReadout(object);
     return object;
 }
 
@@ -3198,7 +3198,7 @@ extern "C" void *constructIntTextReadout(void *object, s32 arg1, s32 arg2, s32 a
  * offset + value * scale rounded to the nearest whole number, swaps the '.' of
  * the result for the current locale's decimal separator, re-fits the text to
  * the widget's box and asks for a redraw when the widget is live. */
-extern "C" void fn_8021CF9C(void *arg0) {
+extern "C" void refreshIntTextReadout(void *arg0) {
     TextReadoutWidget *widget = (TextReadoutWidget *)arg0;
     f32 value = (f32)*(s32 *)widget->value;
     volatile char *buf = widget->text;
@@ -3210,11 +3210,11 @@ extern "C" void fn_8021CF9C(void *arg0) {
 }
 #pragma scheduling on
 #pragma pop
-void fn_8021CF9C(void);
+void refreshIntTextReadout(void);
 void fn_8021AC24(void *, int, int, int);
-extern "C" void fn_8021CF9C(void);
-/* Tail-call alias for fn_8021CF9C (numeric text-readout widget update); callers pass the widget pointer through. */
-extern "C" void fn_8021D040(void) { fn_8021CF9C(); }
+extern "C" void refreshIntTextReadout(void);
+/* Tail-call alias for refreshIntTextReadout (numeric text-readout widget update); callers pass the widget pointer through. */
+extern "C" void fn_8021D040(void) { refreshIntTextReadout(); }
 
 /* Initializes a multi-choice list UI object: sets base fields/vtable, copies the packed
  * string options into an allocated table, selects the initial string, and computes an id. */
