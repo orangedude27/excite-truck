@@ -609,56 +609,56 @@ int fn_802B127C(const void *arg0, const Vec3_802B *src) {
 }
 
 #pragma scheduling invalid_target
-void finalizePoolRecord(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
-    typedef struct Node_802B {
+void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordType, float recordTime) {
+    typedef struct BlockNode {
         void *data;
-        volatile int size;
+        volatile int usedSize;
         int capacity;
-        struct Node_802B *next;
-    } Node_802B;
+        struct BlockNode *next;
+    } BlockNode;
 
-    typedef struct Entry_802B {
+    typedef struct TimedRecord {
         int id;
         float time;
-    } Entry_802B;
+    } TimedRecord;
 
-    typedef struct Self_802B {
+    typedef struct RecordOwner {
         char pad[0x324];
-        Entry_802B *entries;
+        TimedRecord *entries;
         volatile int used;
         int capacity;
-    } Self_802B;
+    } RecordOwner;
 
-    Self_802B *self = (Self_802B *)arg0;
-    Node_802B **nodeSlotPtr;
-    Node_802B *blockNode;
+    RecordOwner *self = (RecordOwner *)owner;
+    BlockNode **nodeSlotPtr;
+    BlockNode *blockNode;
     int recordId;
     int shouldQueue;
     unsigned short recordSize;
-    Entry_802B *entry;
+    TimedRecord *entry;
     float remainingTime;
 
-    /* Finalizes a pending record: shrinks the active block at +0xA38 by (0x18 - desc.size), clears it, queues (id, 1.0-time) when type==4 and time<1.0, then notifies fn_802BAFF8. */
+    /* Finalizes the record reservePoolRecord reserved: shrinks the pending block at +0xA38 by the unused part of its 0x18-unit reservation and clears the pending slot; when recordType == 4 and recordTime < 1.0, queues (recordId, 1.0 - recordTime) in the timed-record list; then notifies fn_802BAFF8. */
     if (self == 0) return;
 
-    recordId = *(int *)arg2;
-    nodeSlotPtr = *(Node_802B ***)((char *)self + 0xa38);
-    recordSize = *(unsigned short *)((char *)arg2 + 4);
+    recordId = *(int *)recordDesc;
+    nodeSlotPtr = *(BlockNode ***)((char *)self + 0xa38);
+    recordSize = *(unsigned short *)((char *)recordDesc + 4);
     blockNode = *nodeSlotPtr;
-    blockNode->size -= 0x18 - recordSize;
+    blockNode->usedSize -= 0x18 - recordSize;
     *(void **)((char *)self + 0xa38) = 0;
 
-    shouldQueue = (arg3 == 4 && farg0 < lbl_80564BD0);
+    shouldQueue = (recordType == 4 && recordTime < lbl_80564BD0); /* 1.0f */
     if (shouldQueue) {
         if (self->used + 1 <= self->capacity) {
-            remainingTime = lbl_80564BD0 - farg0;
+            remainingTime = lbl_80564BD0 - recordTime;
             entry = &self->entries[self->used++];
             entry->time = remainingTime;
             entry->id = recordId;
         }
     }
 
-    fn_802BAFF8(arg1, &recordId);
+    fn_802BAFF8(gridCell, &recordId);
 }
 
 #pragma push
