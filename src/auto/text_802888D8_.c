@@ -86,7 +86,7 @@ extern int sEngineSmokeMgr;
 extern char lbl_80348A90[];
 extern void updateCarSmokeEffects(void **, int);
 /* Initializes global smoke/effect subsystems (alloc+construct four managers) and registers the update callback. */
-void fn_802888D8(void) {
+void initSmokeSystems(void) {
     int allocResult;
     int lastAlloc;
     char *smokeData = lbl_80348A90;
@@ -1179,7 +1179,7 @@ int createLargeFireSmoke(void *effectSlot) {
 
 extern int buildRadiatorSmokeTracks(int);
 int fn_80289EA0(int manager) {
-    /* Construct the "radiator smoke man" fn_802888D8 allocates 8 bytes for (its
+    /* Construct the "radiator smoke man" initSmokeSystems allocates 8 bytes for (its
      * name is the string at lbl_80348A90+0x44).  createRadiatorSmoke creates the
      * radiator smoke effect and keeps its handle at +4 - it is written to take
      * no argument but still builds it for the manager left in r3; buildRadiatorSmokeTracks
