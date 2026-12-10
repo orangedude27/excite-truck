@@ -793,7 +793,7 @@ public:
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 /* Scan every scene object's children and register each one whose name starts with "trkeffect" as a track-effect entry. */
-extern "C" void registerTrackEffectObjects(void) {
+/* Scan every scene object's children and register each one whose name starts with "trkeffect" as a track-effect entry. */ extern "C" void registerTrackEffectObjects(void) {
     SceneObject *sceneObj;
     int objIndex = 0;
     int childIndex;
