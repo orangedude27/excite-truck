@@ -1345,7 +1345,7 @@ extern "C" void *fn_801F92AC(F92Obj *obj) {
 extern "C" s32 buildPlacementMatrix(void *out, void *self, s32 arg);
 extern "C" int strcmp(const char *, const char *);
 #pragma use_lmw_stmw off
-extern "C" void *fn_801F9338(void *self) {
+extern "C" void *collectObjectChildren(void *self) {
     /* Collect child nodes named "object" and build a linked list of placed instances. */
     class Node {
     public:
