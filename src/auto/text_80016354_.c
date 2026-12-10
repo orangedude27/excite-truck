@@ -426,7 +426,7 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
         char pad[0x94];
         int flags;        /* +0xA0 */
     };
-    /* One of the four per-vehicle records fn_80017708 fills in. */
+    /* One of the four per-vehicle records fillVehicleSlotColor fills in. */
     struct VehicleSlot {
         int colorIndex;     /* +0x00 colour index into VehicleInfo +0x64 */
         int colorIndex2;    /* +0x04 starts the same; callers keep them apart */
@@ -875,7 +875,7 @@ void fn_8001766C(int arg0)
   base[0x410 + offset8] = 0;
 }
 #pragma processor reset
-void fn_80017708(const void *arg0, int slotIndex, void *arg2) {
+void fillVehicleSlotColor(const void *arg0, int slotIndex, void *arg2) {
     /* Fill a vehicle's slot record with the color index chosen for one of its
      * four slots: use the preferred color offset by the slot when set, or else
      * derive it from the vehicle number. */
@@ -913,7 +913,7 @@ void fn_80017708(const void *arg0, int slotIndex, void *arg2) {
     slot->colorIndex2 = derivedColor;
 }
 #pragma dont_inline on
-/* Clear the 0x960-byte output buffer and, for each active vehicle entry (stride 0xA8, count lbl_8055D550) not flagged +0xA0 bit 2, fill 4 slots via fn_80017708/getVehicleSlotRecord. */
+/* Clear the 0x960-byte output buffer and, for each active vehicle entry (stride 0xA8, count lbl_8055D550) not flagged +0xA0 bit 2, fill 4 slots via fillVehicleSlotColor/getVehicleSlotRecord. */
 void fn_800177B8(void) {
     int entryOffset;
     int entryIndex;
@@ -929,7 +929,7 @@ loop_body:
     if ((*(int *)((char *)entry + 0xA0) & 2) == 0) {
         slotIndex = 0;
         do {
-            fn_80017708(entry, slotIndex, getVehicleSlotRecord(entry, slotIndex));
+            fillVehicleSlotColor(entry, slotIndex, getVehicleSlotRecord(entry, slotIndex));
             slotIndex++;
         } while (slotIndex < 4);
     }
