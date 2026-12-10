@@ -49,7 +49,7 @@ extern void fn_8001CAF8(void);
 extern s32 getContestName(s32);
 extern void ensureStatRecord(s32, s32, s32);
 extern s32 getConfigValue(s32, const char *, void *);
-extern void *initRecordValue();
+extern void *initRecordValue(void *, s32, s32, s32, s32);
 extern char gEmptyStatTableSentinel[];
 extern s32 fn_8001CDB8(s32, s32, s32, s32, s32);
 extern s32 fn_8001CE34(s32, s32, s32, s32);
