@@ -5855,29 +5855,32 @@ extern "C" void fn_80222120(void *self) {
         *(u8 *)((u8 *)self + 0x234) = 1;
 }
 
-extern "C" void confirmGridMenuSelection(void *arg0) {
-    s32 secondaryIndex;
-    s32 primaryIndex;
+extern "C" void confirmGridMenuSelection(void *widget) {
+    /* Confirms the pending grid-menu selection (column at +0x24C, row at +0x250):
+       looks up the entry in the selected column, runs its optional callback (+0x24)
+       with the entry's target (+0x20) and requests a fade unless the callback vetoes;
+       then clears both indices and marks the widget dirty (+0x234) if it is active (+0x1A). */
+    s32 rowIndex;
+    s32 columnIndex;
     void *entry;
     s32 (*callback)(void *);
-    /* Confirms the pending selection (indices at +0x24C/+0x250): looks up the entry, invokes its callback with its target (+0x20) and, if accepted (or no callback), triggers requestFade; then clears the selection and marks dirty if +0x1A is set. */
-    ((VfObj *)arg0)->vf17();
-    primaryIndex = *(s32 *)((u8 *)arg0 + 0x24C);
-    *(u8 *)((u8 *)arg0 + 0x248) = 0;
-    if (primaryIndex < 0)
+    ((VfObj *)widget)->vf17();
+    columnIndex = *(s32 *)((u8 *)widget + 0x24C);
+    *(u8 *)((u8 *)widget + 0x248) = 0;
+    if (columnIndex < 0)
         goto done;
-    secondaryIndex = *(s32 *)((u8 *)arg0 + 0x250);
-    if (secondaryIndex < 0)
+    rowIndex = *(s32 *)((u8 *)widget + 0x250);
+    if (rowIndex < 0)
         goto done;
-    entry = ((void *(*)(void *, s32))gridMenuEntryAt)(*(void **)(*(s32 *)((u8 *)arg0 + 0x244) + primaryIndex * 0x24), secondaryIndex);
+    entry = ((void *(*)(void *, s32))gridMenuEntryAt)(*(void **)(*(s32 *)((u8 *)widget + 0x244) + columnIndex * 0x24), rowIndex);
     callback = *(s32 (**)(void *))((u8 *)entry + 0x24);
     if (callback == 0 || callback(*(void **)((u8 *)entry + 0x20)) != 0)
         requestFade(*(void **)((u8 *)entry + 0x20));
 done:
-    *(s32 *)((u8 *)arg0 + 0x24C) = -1;
-    *(s32 *)((u8 *)arg0 + 0x250) = -1;
-    if (*(u8 *)((u8 *)arg0 + 0x1A) != 0)
-        *(u8 *)((u8 *)arg0 + 0x234) = 1;
+    *(s32 *)((u8 *)widget + 0x24C) = -1;
+    *(s32 *)((u8 *)widget + 0x250) = -1;
+    if (*(u8 *)((u8 *)widget + 0x1A) != 0)
+        *(u8 *)((u8 *)widget + 0x234) = 1;
 }
 
 extern "C" void updateGridMenuSelection(void *widget, s32 pointerX, s32 pointerY) {
