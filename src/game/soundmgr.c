@@ -436,7 +436,7 @@ extern void* memmove(void*, const void*, unsigned long);
     while (index < *(signed long *)((char *)mgr + 0x114)) {
         item = *(void **)((char *)slotCursor + 0x94);
         sound = *(void **)((char *)item + 0xC);
-        if (((LoopItem_80207E70 *)sound)->f7() == 3) {
+        if (((LoopItem *)sound)->f7() == 3) {
             item = *(void **)((char *)slotCursor + 0x94);
             if (item != 0)
                 ((LoopItem_80207E70 *)item)->f0(1);
