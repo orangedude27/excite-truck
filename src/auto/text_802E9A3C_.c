@@ -647,7 +647,7 @@ void fn_802EAB28(void) {
     extern char lbl_805584A0;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
     extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_8055D268, lbl_8055D26C;
-    extern int lbl_80560070, lbl_80560098, lbl_8056009C, lbl_805600A8, lbl_805600AC, lbl_805600B0, lbl_805600BC, lbl_805600C0, lbl_805600CC;
+    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, lbl_805600A8, lbl_805600AC, lbl_805600B0, lbl_805600BC, lbl_805600C0, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
     char *base;
@@ -824,7 +824,7 @@ void fn_802EAB28(void) {
                         }
                         if (lbl_80560098 == 0) {
                             if (r15 == 0) {
-                                lbl_80560098 = fn_800C3CDC(buf + r21, r28 - r21, lbl_8056009C, 0xED80);
+                                lbl_80560098 = fn_800C3CDC(buf + r21, r28 - r21, mp3DecodeBuffer, 0xED80);
                                 if (lbl_80560098 == 0) {
                                     ((long (*)(char *, ...))Abend_Log)(base + 0x420);
                                     r27 = 1;
@@ -1092,7 +1092,7 @@ void initMp3Music(void)
   extern int lbl_8055D260;
   extern int lbl_8055D264;
   extern int spuStreamSlots;
-  extern int lbl_8056009C;
+  extern int mp3DecodeBuffer;
   extern int lbl_805600A8;
   extern int lbl_805600AC;
   extern int lbl_805600B0;
@@ -1125,7 +1125,7 @@ void initMp3Music(void)
   lbl_8055D260 = -1;
   lbl_8055D25C = 0xAC44;
   lbl_80560078 = (void *) (-1);
-  lbl_8056009C = (int) operatorNewArray(0xED80, ((char *) (&lbl_8034E260)) + 0x6BC);
+  mp3DecodeBuffer = (int) operatorNewArray(0xED80, ((char *) (&lbl_8034E260)) + 0x6BC);
   lbl_805600A4 = 0x47FC0;
   ((long (*)(char *, ...)) Abend_Log)(((char *) (&lbl_8034E260)) + 0x6C8, lbl_805600A4 / 1024);
   lbl_805600A0 = (int) operatorNewArray(((lbl_805600A4 + 0x1200) * 2) - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
@@ -1179,7 +1179,7 @@ void initMp3Music(void)
   addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
 }
 
-extern int spuStreamSlots, lbl_8056009C, lbl_805600A8;
+extern int spuStreamSlots, mp3DecodeBuffer, lbl_805600A8;
 extern void spuChannelStop(int);
 extern void spuChannelRelease(int);
 extern void Spu_freeStreamBuffer(int);
@@ -1210,8 +1210,8 @@ extern void freeNewArrayBlock(int);
     removeBgCallback(fn_802E9EB8);
     fn_802EBD40();
     fn_802E9DDC();
-    freeNewArrayBlock(lbl_8056009C);
-    lbl_8056009C = 0;
+    freeNewArrayBlock(mp3DecodeBuffer);
+    mp3DecodeBuffer = 0;
     freeNewArrayBlock(lbl_805600A0);
     lbl_805600A0 = 0;
     freeNewArrayBlock(lbl_805600A8);
