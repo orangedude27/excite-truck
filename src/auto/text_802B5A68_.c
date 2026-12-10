@@ -590,7 +590,7 @@ next:
  * own and its test function accepts *name; the entry found is called with the
  * name and a pointer to itself.  runDropdownControlAction walks the 4-entry dropdown table
  * (lbl_8034A670: "layer_dropdown", "brush_dropdown") the same way. */
-void runEditorMenuControlAction(const char **name) {
+/* Run the action of the track-editor menu control named *name: match it against the 11-entry control table by name or test function, then call the matched entry's action with a pointer to itself. */ void runEditorMenuControlAction(const char **name) {
     struct ControlEntry {
         const char *name;
         s32 (*test)(const char *);
