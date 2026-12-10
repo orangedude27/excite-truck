@@ -609,6 +609,10 @@ void updateControllerSpeakerMenuItem(void *self) {
         *(s32 *)((u8 *)self + 0x1C) = 0;
         *((u8 *)self + 0x29) = 0;
     }
+#undef menuPageIndex
+#undef rumbleFullLevel
+#undef rumbleSilentLevel
+#undef rumblePulseSeconds
 }
 #pragma pop
 extern const u8 lbl_80346280[];
