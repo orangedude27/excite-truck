@@ -395,7 +395,7 @@ void fn_801AED54(void) {
 }
 
 /* No-op teardown stub: called during the menu/bootstrap shutdown sequence but does nothing. */
-void fn_801AED58(void) {
+void raceResultsTeardownStub(void) {
 
 }
 

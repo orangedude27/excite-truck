@@ -1277,7 +1277,7 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
   float b = p[2];
   float e = p[3];
   float a = p[5];
-  float y = d + (lbl_80561498 * (c - d));
+  float y = ((lbl_80561498 * (c - d))) + (d);
   float z = g + (lbl_80561498 * (e - g));
   float x = b + (lbl_80561498 * (a - b));
   *((float *) (&s[8])) = x;
@@ -2841,7 +2841,7 @@ extern "C" void fn_80141454(void) {
 }
 
 /* Zone system's teardown pair to fn_80141454: called with no arguments from the
- * game/menu shutdown sequence (ShutdownGameMenuSubsystems) right after fn_801AED58.  The body
+ * game/menu shutdown sequence (ShutdownGameMenuSubsystems) right after raceResultsTeardownStub.  The body
  * is empty -- the zone system is really torn down elsewhere -- so this compiles
  * to a bare 'blr'. */
 extern "C" void fn_80141458(void) {

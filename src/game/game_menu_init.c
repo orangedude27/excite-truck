@@ -103,7 +103,7 @@ extern void shutdownLeagueTables(void);
 extern void fn_80141454(void);
 extern void fn_80141458(void);
 extern void fn_801AED54(void);
-extern void fn_801AED58(void);
+extern void raceResultsTeardownStub(void);
 extern void fn_801E3C04(void);
 extern void releaseWhiteTextureAndSphereModel(void);
 extern void fn_80245118(void);
@@ -403,7 +403,7 @@ int resolveMenuEntry(const char *menuName)
     fn_802789B0();
     shutdownUnlockManager();
     shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see fn_80019864) */
-    fn_801AED58();
+    raceResultsTeardownStub();
     fn_80141458();
     fn_8000D7E4();
     shutdownAchievementSystem();
