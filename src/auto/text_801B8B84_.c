@@ -63,7 +63,7 @@ outer_body: {
         int *dst;
         i = 0;
         off = 0;
-        while (i < (int)s_alarmEventCount) {
+        while (i < s_alarmEventCount) {
             events = (struct AlarmEvent *)s_alarmEventQueue;
             src = (int *)&events[i + 1];
             dst = (int *)((char *)events + off);
