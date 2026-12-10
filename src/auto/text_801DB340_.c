@@ -938,7 +938,7 @@ extern float s_floatEpsilon[];
 #pragma inline_depth(8)
 static inline double fabs_msl(double x) { return __fabs(x); }
 static inline float fabsf_msl(float x) { return fabs_msl(x); }
-extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
+extern "C" void queueGroundLayerInfluence(float *value, int flag, float x, float z)
 {
     struct Slot {
         float *value;
