@@ -271,7 +271,7 @@ public:
     virtual void *bindMaterial(void *, bool);
 };
 extern "C" u8 sdCardMutex[0x18];
-extern "C" u8 lbl_80407580[];
+extern "C" u8 sdCardPaths[];
 extern "C" const char lbl_8031E9A0[];
 extern "C" s32 sdCardBusy;
 extern "C" s32 sdLibHeap;
@@ -14795,7 +14795,7 @@ extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
             return -4;
         }
 
-        pathTable = (const char *)lbl_80407580;
+        pathTable = (const char *)sdCardPaths;
         handle = IOS_Open(pathTable + ((u32)arg0 << 5), 0);
         if (handle < 0) {
             if (handle == -2) {
@@ -14849,7 +14849,7 @@ extern "C" void *lbl_8055DD84;
 extern "C" s32 IPC_initHeap(void) {
 #define gIpcErrorText  sdCardMessages
 #define gIpcMutex      sdCardMutex
-#define gIpcPaths      lbl_80407580
+#define gIpcPaths      sdCardPaths
 #define gIpcBufferBase lbl_8055DD84
 #define gIpcHeap       sdLibHeap
     const char *messages = gIpcErrorText;

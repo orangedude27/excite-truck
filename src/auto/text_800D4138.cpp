@@ -221,7 +221,7 @@ public:
     virtual void *bindMaterial(void *, bool);
 };
 extern "C" u8 sdCardMutex[0x18];
-extern "C" u8 lbl_80407580[];
+extern "C" u8 sdCardPaths[];
 extern "C" const char lbl_8031E9A0[];
 extern "C" s32 sdCardBusy;
 extern "C" s32 sdLibHeap;
