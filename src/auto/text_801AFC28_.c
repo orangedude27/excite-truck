@@ -30,7 +30,7 @@ extern f32 lbl_8056257C, lbl_80562580, lbl_80562584;
 extern char lbl_803359F0[], sSphrShapeVtable[];
 extern void *operatorNew(s32, char *);
 extern void fn_8019EECC(void *, void *);
-extern void fn_80179F94(void *, void *);
+extern void appendMeasuredChild(void *, void *);
 extern void *sEffectObjects[];
 
 /* Registry of active sound/effect objects: sEffectObjects holds the pointers,
@@ -182,7 +182,7 @@ void fn_801AFDCC(void *arg0, void *arg1)
     if (arg0 != NULL)
     {
       fn_8019EECC(arg0, &allocated->field28);
-      fn_80179F94(arg0, allocated);
+      appendMeasuredChild(arg0, allocated);
       temp_f0 = *((volatile f32 *) (&lbl_80562578));
       *((u8 *) (((u8 *) arg0) + 0x1E8)) = 1;
       *((f32 *) (((u8 *) arg0) + 0x1EC)) = temp_f0;

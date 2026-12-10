@@ -325,7 +325,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern void *getValueFile(void *);
     extern void *releaseValueFile(void *);
     extern int strcmp(const char *, const char *);
-    extern void fn_80179F94(void *, void *);
+    extern void appendMeasuredChild(void *, void *);
     extern void *fn_801A3190(void *, void *, void *, int, void *, void *, float, float);
     extern char lbl_80335528[];
     extern char sSphrShapeVtable[], sBoxShapeVtable[], sBaseShapeVtable[], sTubeShapeVtable[], lbl_80333AF8[];
@@ -782,7 +782,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         z = *(float *)(c + 0x60);
         object = operatorNew(0x54, names + 0x124);
         if (object != 0) {
-            fn_80179F94(self, object);
+            appendMeasuredChild(self, object);
             object2 = operatorNew(0x74, names + 0x138);
             if (object2 != 0) {
                 object2 = initBoxShapeFromBounds(object2, p + 0x3C,
@@ -994,7 +994,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         if (flags & 8) mode = 0;
         if (object != 0) {
             ((struct ObjectVTable *)*(void **)object)->method(object, cfgValue);
-            fn_80179F94(self, object);
+            appendMeasuredChild(self, object);
             *(unsigned char *)(p + 0x1E8) = (unsigned char)mode;
         }
         node = *(void **)(p + 0xD0);

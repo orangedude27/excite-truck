@@ -228,7 +228,7 @@ extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
 #pragma push
 #pragma scheduling off
 #pragma cplusplus on
-extern "C" void fn_80179F94(void *container, void *child) {
+extern "C" void appendMeasuredChild(void *container, void *child) {
     /* Append a child to the container's list, call its measure callback (vslot 0x3C), and track the maximum result. */
     s32 count;
     void *slot;
@@ -610,12 +610,12 @@ void** fn_8017ACCC(void** self) {
 
 typedef struct { int a, b; } Pair8;
 extern void *operatorNew(int, void *);
-extern void fn_80179F94(void *, void *);
+extern void appendMeasuredChild(void *, void *);
 extern void Abend_Log(const char *, ...);
 extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80561BA0, lbl_80561BA4;
 extern const char lbl_80331BF8[], lbl_80331C04[], sBaseShapeVtable[], sBoxShapeVtable[];
-#pragma dont_inline fn_80179F94
+#pragma dont_inline appendMeasuredChild
 void fn_8017AD08(void *dst, void *src) {
 #pragma scheduling on
 #pragma dont_inline on
@@ -661,7 +661,7 @@ void fn_8017AD08(void *dst, void *src) {
             *(int *)((unsigned char *)obj + 0x34) = zero;
             *(float *)((unsigned char *)obj + 0x30) = 0.2f +
                 (float)((double (*)(float))mslSqrt)(x * x + y * y + z * z);
-            fn_80179F94(dst, obj);
+            appendMeasuredChild(dst, obj);
             return;
         }
         break;

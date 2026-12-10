@@ -19,7 +19,7 @@ extern void *operatorNew(int, void *);
 extern void fn_8017B0F8(void);
 extern void updateNodeTransform(void *);
 extern void fn_8019EECC(void *, void *);
-extern void fn_80179F94(void *, void *);
+extern void appendMeasuredChild(void *, void *);
 extern void fn_801D0C58(void *, int, int);
 extern int fn_802077A4(void *, int, void *, void *);
 extern float lbl_80561BE0;
@@ -253,7 +253,7 @@ extern "C" void setupBallBody(void *arg0, void *arg1) {
         if (arg0 != 0) fn_8019EECC(arg0, obj + 0x28);
     }
     ((VObj_8017D6E0 *)obj)->f40(0x3E9);
-    fn_80179F94(arg0, obj);
+    appendMeasuredChild(arg0, obj);
     *(char *)(a + 0x1E8) = 1;
     *(char *)(a + 0x1E9) = 0;
     sub = arg0;

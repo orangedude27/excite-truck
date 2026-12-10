@@ -794,7 +794,7 @@ extern void *fn_8019FFD8(void *, void *, void *);
 extern void fn_801A0258(void *, V3 *, V3 *, float, float, float, float, float);
 extern void *initBoxShapeFromBounds(void *, void *, V3 *, void *, float, float, float, float, float);
 extern void fn_801A0444(void *, void *);
-extern void fn_80179F94(void *, void *);
+extern void appendMeasuredChild(void *, void *);
 extern char lbl_803325A0[], lbl_8055A3E8[], lbl_8055A3F0[];
 extern float lbl_80561D40, lbl_80561D68, lbl_80561D6C, lbl_80561D70, lbl_80561D74, lbl_80561D78;
 extern float lbl_80561D7C, lbl_80561D80, lbl_80561D84, lbl_80561D88, lbl_80561D8C;
@@ -964,7 +964,7 @@ extern "C" void fn_80182DF4(void *arg0) {
                            0.5f * (maxZ - minZ));
     }
     fn_801A0444(self->group, obj2);
-    fn_80179F94(self, self->group);
+    appendMeasuredChild(self, self->group);
     self->unk1E8 = 1;
     self->group->method14(0x6D);
     if (self->tag == 'PCAR') {

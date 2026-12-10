@@ -749,7 +749,7 @@ void *fn_801C0180(void *self, int deleteFlag) {
     extern void fn_8017B0F8(void *, void *);
     extern void *operatorNew(int, void *);
     extern void *fn_801A25F8(void *, void *, int, void *, float);
-    extern void fn_80179F94(void *, void *);
+    extern void appendMeasuredChild(void *, void *);
     extern float lbl_805628B8, lbl_805628D0, lbl_805628D4, lbl_805628D8;
     extern float lbl_805628DC, lbl_805628E0, lbl_805628E4;
     extern char lbl_80336AE4[];
@@ -793,7 +793,7 @@ void *fn_801C0180(void *self, int deleteFlag) {
         int field = *(int *)((char *)obj + 0x214);
         result = fn_801A25F8(result, (char *)obj + 0x3C, field, obj, value);
     }
-    fn_80179F94(obj, result);
+    appendMeasuredChild(obj, result);
     *(unsigned char *)((char *)obj + 0x1E8) = 0;
 }
 

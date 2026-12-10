@@ -327,7 +327,7 @@ void *fn_801D3894(void *thisPtr, int shouldFree) {
 #pragma scheduling on
 extern void fn_8017B0F8(void);
 extern void fn_8019EECC(void *, void *);
-extern void fn_80179F94(void *, void *);
+extern void appendMeasuredChild(void *, void *);
 extern char sBaseShapeVtable[];
 extern int sSphrShapeVtable[];
 extern float lbl_80562AAC, lbl_80562AB8;
@@ -397,7 +397,7 @@ struct Obj3910 {
         if (phob != 0)
             fn_8019EECC(phob, sphere + 0x28);
     }
-    fn_80179F94(phob, *(void **)((char *)phob + 0x244));
+    appendMeasuredChild(phob, *(void **)((char *)phob + 0x244));
     *(char *)((char *)phob + 0x1E8) = 1;
     poolIndex = *(int *)&lbl_8055E940;
     sPhobPool[poolIndex] = phob;
