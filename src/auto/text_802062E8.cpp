@@ -954,7 +954,7 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
 }
 #pragma scheduling on
 /* initSoundObject writes its first three arguments through this macro. */
-#define initSoundBase() initSoundBase(arg0, arg1, arg2)
+#define initSoundBase() initSoundBase(object, soundName, soundClass)
 #define SOUND_DEFAULT_VALUE lbl_805631FC  /* .sdata2: pooled 0.0f, default for sound parameters */
 extern "C" f32 fn_802072DC(void) {
     /* Return the shared default sound-parameter value (0.0f). */
@@ -966,22 +966,22 @@ extern "C" f32 fn_802072DC(void) {
 /* Initialize a sound object: set its vtable and default fields, acquire a
  * VoiceSnd handle from the sound manager, register it, and cache the sound's
  * initial parameter value. */
-extern "C" void *initSoundObject(void *arg0, int arg1, int arg2) {
+extern "C" void *initSoundObject(void *object, int soundName, int soundClass) {
     void *vtable;
     float cachedValue;
     void *voiceSnd;
     initSoundBase();
     vtable = &soundVtable;
-    *(volatile void **)arg0 = vtable;
-    *(float *)((char *)arg0 + 0x64) = 0.0f;
-    *(char *)((char *)arg0 + 0x6C) = 1;
-    *(float *)((char *)arg0 + 0x68) = 1.0f;
-    *(char *)((char *)arg0 + 0x6D) = 1;
-    voiceSnd = fn_80208994(lbl_8055ED80, arg1, arg2, 0.0f);
-    *(void **)((char *)arg0 + 0xC) = voiceSnd;
+    *(volatile void **)object = vtable;
+    *(float *)((char *)object + 0x64) = 0.0f;
+    *(char *)((char *)object + 0x6C) = 1;
+    *(float *)((char *)object + 0x68) = 1.0f;
+    *(char *)((char *)object + 0x6D) = 1;
+    voiceSnd = fn_80208994(lbl_8055ED80, soundName, soundClass, 0.0f);
+    *(void **)((char *)object + 0xC) = voiceSnd;
     if (voiceSnd != 0)
-        fn_802085E8(lbl_8055ED80, arg0);
-    voiceSnd = *(void **)((char *)arg0 + 0xC);
+        fn_802085E8(lbl_8055ED80, object);
+    voiceSnd = *(void **)((char *)object + 0xC);
     if (voiceSnd != 0) {
         struct Cb {
             virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
@@ -996,8 +996,8 @@ extern "C" void *initSoundObject(void *arg0, int arg1, int arg2) {
     } else {
         cachedValue = 0.0f;
     }
-    *(float *)((char *)arg0 + 0x24) = cachedValue;
-    return arg0;
+    *(float *)((char *)object + 0x24) = cachedValue;
+    return object;
 }
 #pragma pop
 /* Updates queued mix dispatch state, then flushes two pending float commands (flags at +0x6C/+0x6D, values at +0x64/+0x68) to the owned object at +0x0C via vtable slots +0x3C/+0x40. */
