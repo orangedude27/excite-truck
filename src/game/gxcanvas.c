@@ -856,29 +856,36 @@ extern const char lbl_8034B100[];
 #define CANVAS_UNSUPPORTED_COPY_MSG lbl_8034B100 /* "Unsupported copy format: %d -> %d" */
 #pragma push
 #pragma scheduling 603
-void gxCanvasCopy32to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+/* Copy the 32-bit source rectangle (srcLeft,srcTop)-(srcRight,srcBottom) onto the
+ * 16-bit destination canvas at (dstLeft,dstTop), converting each RGBA pixel into the
+ * destination's RGB1555 (format 3) or RGB565 (format 4) layout; any other destination
+ * format is an "unsupported copy" panic. */
+void gxCanvasCopy32to16(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom,
+                 s32 dstCanvas, s32 dstLeft, s32 dstTop) {
     s32 width, height, dstY, dstX, srcY, srcX;
     u32 *src;
     u16 *dst;
     u32 pixel;
     s32 format, skipSrc, skipDst, i;
 
-    srcX = arg1;
-    srcY = arg2;
-    dstX = arg6;
-    dstY = arg7;
-    width = arg3 - arg1;
-    height = arg4 - arg2;
-    if (gxCanvasClipBlitRect((void *)arg5, &dstX, &dstY, &srcX, &srcY, &width, &height) != 0) {
-        src = (u32 *)gxCanvasGetPixelAddr32((void *)arg0, srcX, srcY);
-        dst = (u16 *)gxCanvasGetPixelAddr((void *)arg5, dstX, dstY);
+    srcX = srcLeft;
+    srcY = srcTop;
+    dstX = dstLeft;
+    dstY = dstTop;
+    width = srcRight - srcLeft;
+    height = srcBottom - srcTop;
+    /* Clip against the destination's clip rectangle; nonzero means something remains. */
+    if (gxCanvasClipBlitRect((void *)dstCanvas, &dstX, &dstY, &srcX, &srcY, &width, &height) != 0) {
+        src = (u32 *)gxCanvasGetPixelAddr32((void *)srcCanvas, srcX, srcY);
+        dst = (u16 *)gxCanvasGetPixelAddr((void *)dstCanvas, dstX, dstY);
         {
-            u8 fb = *(u8 *)arg5;
-            skipSrc = (((GxCanvas *)arg0)->rowBytes - width * 4) / 4;
+            /* Destination format byte; row skips in whole pixels past the clipped width. */
+            u8 fb = *(u8 *)dstCanvas;
+            skipSrc = (((GxCanvas *)srcCanvas)->rowBytes - width * 4) / 4;
             format = (s8)fb;
-            skipDst = (((GxCanvas *)arg5)->rowBytes - width * 2) / 2;
+            skipDst = (((GxCanvas *)dstCanvas)->rowBytes - width * 2) / 2;
         }
-        if (format == 3) {
+        if (format == CANVAS_FORMAT_RGB1555) {
             s32 srcAdd = skipSrc * 4;
             s32 dstAdd = skipDst * 2;
             s32 i;
@@ -887,6 +894,8 @@ void gxCanvasCopy32to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
                 do {
                     pixel = *src++;
                     {
+                        /* RGBA source: keep the top 5 bits of each component,
+                         * red at 10-14, green at 5-9, blue at 0-4. */
                         s32 r = (u8)(pixel >> 16);
                         s32 g = (u8)(pixel >> 8);
                         s32 b = (u8)pixel;
@@ -898,12 +907,13 @@ void gxCanvasCopy32to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
                 dst = (u16 *)((u8 *)dst + dstAdd);
                 height--;
             } while (height > 0);
-        } else if (format == 4) {
+        } else if (format == CANVAS_FORMAT_RGB565) {
             do {
                 i = width;
                 do {
                     pixel = *src++;
                     i--;
+                    /* Red -> 11-15, green -> 5-10, blue -> 0-4 of R5G6B5. */
                     *dst++ = (u16)(((pixel >> 8) & 0xF800) | ((pixel >> 5) & 0x7E0) | ((pixel >> 3) & 0x1F));
                 } while (i > 0);
                 src += skipSrc;
@@ -911,7 +921,7 @@ void gxCanvasCopy32to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
                 height--;
             } while (height > 0);
         } else {
-            Abend_Panic(lbl_8034B100, (s32)*(s8 *)arg0, format);
+            Abend_Panic(CANVAS_UNSUPPORTED_COPY_MSG, (s32)*(s8 *)srcCanvas, format);
         }
     }
 }
