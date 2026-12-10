@@ -265,7 +265,7 @@ extern "C" s32 applyStaticGobActiveEvent(void *);
 extern "C" void fn_801FA138(void **);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 extern "C" void *staticGobListDrawLast;
-extern "C" void *lbl_8055EC5C;
+extern "C" void *sStageAnimList;
 extern "C" void *lbl_8055EC60;
 extern "C" void *placedObjectList;
 extern "C" void *gResourceOwnerList;
@@ -1952,7 +1952,7 @@ extern "C" void fn_801F9F08(void) {
     }
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobList);
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobListDrawLast);
-    fn_801FA010((void **)&lbl_8055EC5C);
+    fn_801FA010((void **)&sStageAnimList);
     fn_801FA010((void **)&lbl_8055EC60);
     fn_801F9A24((F92Node **)&placedObjectList);
     fn_801FA0B0((void **)&gResourceOwnerList);
@@ -2062,7 +2062,7 @@ extern "C" void fn_801FA138(void **arg0) {
 
 extern void* staticGobList;
 extern void* staticGobListDrawLast;
-extern void* lbl_8055EC5C;
+extern void* sStageAnimList;
 extern s32 fn_80129D90(s32, s32);
 extern s32 fn_801E6CD0(s32, s32, f32);
 extern "C" s32 fn_80129D90(s32, s32, s32);
@@ -2083,7 +2083,7 @@ extern "C" void fn_801FA1D4(void) {
         node[0x40] = 1;
         node = *(unsigned char **)(node + 0x44);
     }
-    groupNode = lbl_8055EC5C;
+    groupNode = sStageAnimList;
     while (groupNode != 0) {
         clipCount = *(s32 *)((char *)groupNode + 0x54);
         if (clipCount > 0) {
@@ -2129,7 +2129,7 @@ extern "C" s32 fn_801E7698(void);
 extern "C" void fn_80203FF8(void);
 /* Once per frame the stage's distance-controlled animations -- the objects
  * fn_801FC274 built from the "objects" resource and pushed on the list
- * lbl_8055EC5C -- are started and stopped by how far the player is from them,
+ * sStageAnimList -- are started and stopped by how far the player is from them,
  * and every animation player is advanced by the frame time.  A node of that
  * list:
  *   +0x24 its world position (the last column of the 3x4 matrix at +0x00)
@@ -2158,7 +2158,7 @@ extern "C" void fn_80203FF8(void);
     int stateStopped;
     f32 dt;
     dt = readFrameTime();
-    node = (u8 *)lbl_8055EC5C;
+    node = (u8 *)sStageAnimList;
     stateStopped = 1;
     passTag = (u8 *)&lbl_8055EC40;
     statePlaying = 0;
@@ -2247,7 +2247,7 @@ extern "C" void fn_801E75C8(s32, void *);
 extern "C" u32 fn_801F7A0C(void);
 extern "C" void fn_802C70AC(s32, void *, s32, s32);
 extern "C" void *staticGobListDrawLast;
-extern "C" void *lbl_8055EC5C;
+extern "C" void *sStageAnimList;
 extern "C" u8 lbl_8055EC40;
 #pragma scheduling invalid_target
 /* Submit each active GOB-list node's model for drawing (view-culled), then draw the model of every animation node whose type byte matches the global flag. */ extern "C" void drawModelNodes(void) {
@@ -2263,7 +2263,7 @@ extern "C" u8 lbl_8055EC40;
         }
         gobNode = *(void **)((u8 *)gobNode + 0x44);
     }
-    animNode = lbl_8055EC5C;
+    animNode = sStageAnimList;
     while (animNode != 0) {
         if (fn_801F7A0C() != 0 &&
             *(u8 *)((u8 *)animNode + 0x58) == *((u8 *)&lbl_8055EC40 + 1)) {
@@ -3334,7 +3334,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
         *(u32 *)((u8 *)object + 0x68) = zero;
         *(u8 *)((u8 *)object + 0x58) = lbl_8055EC40;
     }
-    fn_801FC4D8((void **)&lbl_8055EC5C, object);
+    fn_801FC4D8((void **)&sStageAnimList, object);
 }
 
 /* Push node onto the front of the intrusive singly-linked list whose head pointer is list;
