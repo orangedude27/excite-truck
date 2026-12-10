@@ -63,7 +63,7 @@ extern char sRadiatorSmokeName[];
 extern char sHeavyEngineSmokeName[];
 extern float f_1_5, f_neg_0_15, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
 extern float f_0_8, f_0_5, f_neg_0_5, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
-extern void *lbl_8055F6E0;
+extern void *sMiscSmokeMgr;
 extern int sRadiatorSmokeMgr;
 extern int fn_80289554(int);
 extern int fn_80289F54(int);
@@ -95,7 +95,7 @@ void initSmokeSystems(void) {
     sEngineSmokeMgr = allocResult;
     allocResult = (int)operatorNew(8, smokeData + 0x20);
     if (allocResult) allocResult = initMiscSmokeMgr(allocResult);
-    lbl_8055F6E0 = (void *)allocResult;
+    sMiscSmokeMgr = (void *)allocResult;
     allocResult = (int)operatorNew(0xa8, smokeData + 0x30);
     if (allocResult) allocResult = initExhaustSmokeMgr(allocResult);
     sExhaustSmokeMgr = allocResult;
@@ -110,8 +110,8 @@ void fn_80288988(void) {
     /* Destroy the global smoke/effect subsystem managers and clear their pointers. */
     fn_80289EE0((void *)sRadiatorSmokeMgr, 1);
     sRadiatorSmokeMgr = 0;
-    __dt__12PhysicsWorldFv_80289C20(lbl_8055F6E0, 1);
-    lbl_8055F6E0 = 0;
+    __dt__12PhysicsWorldFv_80289C20(sMiscSmokeMgr, 1);
+    sMiscSmokeMgr = 0;
     __dt__Q210JASDrumSet5TPercFv_802894F4((void *)sExhaustSmokeMgr, 1);
     sExhaustSmokeMgr = 0;
     fn_80288B88((void *)sEngineSmokeMgr, 1);
@@ -137,18 +137,18 @@ void fn_80288A20(void) {
     readFrameTime();
 }
 #pragma pop
-extern void *lbl_8055F6E0;
+extern void *sMiscSmokeMgr;
 extern int fn_8028E584(int, int, int);
 /* Forwards the global PhysicsWorld's secondary handle (field +0x4) and the
  * caller's source/target arguments to fn_8028E584 to spawn an effect. */
 void fn_80288A40(int source, int target) {
-    fn_8028E584(*(int *)((char *)lbl_8055F6E0 + 4), source, target);
+    fn_8028E584(*(int *)((char *)sMiscSmokeMgr + 4), source, target);
 }
 
 void fn_80288A58(int effectArg, int paramArg) {
     /* Spawn an effect through the global effect manager's primary handle,
      * forwarding the two caller values to the common effect creator. */
-    fn_8028E584(*(int *)lbl_8055F6E0, effectArg, paramArg);
+    fn_8028E584(*(int *)sMiscSmokeMgr, effectArg, paramArg);
 }
 
 /* No-op physics helper: called with an object and an output vector pointer, would
