@@ -937,7 +937,7 @@ extern "C" void fn_800A5954(void) {
     fn_800A6048();
 }
 
-extern "C" s32 fn_800A71D8(void *);
+extern "C" s32 getDeviceValue(void *);
 extern "C" s32 VFipdm_device_read(void *, s32, u32, s32, s32, s32);
 extern "C" s32 fn_800A7338(void *, s32 = 0);
 extern "C" s32 fn_800A7568(void *, s32);
@@ -1532,7 +1532,7 @@ extern "C" void recordRequestResult(void *, s32);
  * is a vtable of the operations) and works for the request last bound to it by
  * bindRequestToDevice.  Every operation answers the same way: 0 while there is nothing to
  * report, VF_OP_ERROR once the operation is over and has left its error in that
- * request (fn_800A71D8 reads the error back), and VF_OP_NO_SEMAPHORE when the object
+ * request (getDeviceValue reads the error back), and VF_OP_NO_SEMAPHORE when the object
  * has no semaphore to run under at all. */
 #define VF_DEV_TARGET(o)    (*(void **)((u8 *)(o) + 0x04)) /* the device being driven */
 #define VF_DEV_SEMAPHORE(o) (*(s32 *)((u8 *)(o) + 0x14))   /* operations run under this */
@@ -1966,7 +1966,7 @@ extern "C" void recordRequestResult(void *request, s32 result) {
 }
 
 extern "C" s32 fn_800A6268(s32, void *);
-extern "C" s32 fn_800A71D8(void *device) {
+extern "C" s32 getDeviceValue(void *device) {
     /* Return the device's result/parsed-value word at +0x14 (the field recordRequestResult writes). */
     return (*(s32 *)((u8 *)device + 0x14));
 }
@@ -8935,7 +8935,7 @@ enum {
 
 /* What the device layer answers when the device itself failed, and what the
  * volume code hands up in that case: 0x15 says there is a device code to read
- * back with fn_800A71D8, and 0x1000 says the caller may pass that code to the
+ * back with getDeviceValue, and 0x1000 says the caller may pass that code to the
  * volume's retry handler (volume + 0x1FC0) and try the run again. */
 #define VF_DEV_FAILED               0x15
 #define VF_ERR_DEVICE_RETRY         0x1000
@@ -26701,7 +26701,7 @@ extern "C" s32 openVolumeDevice(void *volume) {
     if (status != 0) {
         clearDeviceCallbacks(*(void **)((u8 *)volume + 0x1FBC));
         if (status == 0x15) {
-            deviceError = fn_800A71D8(*(void **)((u8 *)volume + 0x1FBC));
+            deviceError = getDeviceValue(*(void **)((u8 *)volume + 0x1FBC));
             *(s32 *)((u8 *)vfManagerBlock + 0x44) = deviceError;
             *(s32 *)((u8 *)volume + 0x1F84) = deviceError;
             return 0x1000;
@@ -26727,7 +26727,7 @@ continue_check:
         goto done;
     if (status != 21)
         goto error;
-    devErr = fn_800A71D8(*(void **)((u8 *)volume + 0x1FBC));
+    devErr = getDeviceValue(*(void **)((u8 *)volume + 0x1FBC));
     *(s32 *)((u8 *)vfManagerBlock + 0x44) = devErr;
     *(s32 *)((u8 *)volume + 0x1F84) = devErr;
     return 0x1000;
@@ -26796,7 +26796,7 @@ struct VFiPFDeviceInfo {
     result = fn_800A728C(VF_VOL_DEVICE(p));
     if (result) {
         if (result == VF_DEV_FAILED) {
-            devErr = fn_800A71D8(VF_VOL_DEVICE(p));
+            devErr = getDeviceValue(VF_VOL_DEVICE(p));
             VF_LAST_DEVICE_ERROR = devErr;
             VF_VOL_DEVICE_ERROR(p) = devErr;
             return VF_ERR_DEVICE_RETRY;
@@ -26813,7 +26813,7 @@ struct VFiPFDeviceInfo {
     /* The boot sector, read into the page's buffer. */
     result = VFipdm_device_read(VF_VOL_DEVICE(p), (s32)page->buffer, 0, 1, 0x200, (s32)&blocksRead);
     if (result) {
-        if (result == VF_DEV_FAILED) { devErr = fn_800A71D8(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
+        if (result == VF_DEV_FAILED) { devErr = getDeviceValue(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
         else result = -1;
         fn_800A7568(VF_VOL_DEVICE(p), 0);
         return result;
@@ -26825,7 +26825,7 @@ struct VFiPFDeviceInfo {
         /* FAT32 keeps its free-cluster counts in the FSInfo sector. */
         result = VFipdm_device_read(VF_VOL_DEVICE(p), (s32)page->buffer, VF_VOL_FSINFO_SECTOR(p), 1, 0x200, (s32)&blocksRead);
         if (result) {
-            if (result == VF_DEV_FAILED) { devErr = fn_800A71D8(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
+            if (result == VF_DEV_FAILED) { devErr = getDeviceValue(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
             else result = -1;
             fn_800A7568(VF_VOL_DEVICE(p), 0); return result;
         }
@@ -26847,7 +26847,7 @@ extern "C" s32 fn_800A5788(void *volume, s32 arg) {
         goto notReady;
     if (result != 21)
         goto fail;
-    status = ((s32 (*)(void *))fn_800A71D8)(*(void **)((u8 *)volume + 0x1FBC));
+    status = ((s32 (*)(void *))getDeviceValue)(*(void **)((u8 *)volume + 0x1FBC));
     *(s32 *)((u8 *)vfManagerBlock + 0x44) = status;
     *(s32 *)((u8 *)volume + 0x1F84) = status;
     return 0x1000;
@@ -26860,7 +26860,7 @@ notReady:
 extern "C" s32 fn_800A5800(void *arg0, s32 arg1) {
 #define gParserContext vfManagerBlock
 #define ParserStep fn_800A7338
-#define GetParsedValue fn_800A71D8
+#define GetParsedValue getDeviceValue
     /* Queries parser state for arg1; on command 21 caches the parsed value in the global context and object, returning 0x1000. */
     s32 parseResult;
     s32 parsedValue;
@@ -26890,7 +26890,7 @@ extern "C" s32 volReadSectors(void *arg0, s32 a, s32 b, s32 c, s32 d) {
     result = ((s32 (*)(void *, s32, s32, s32, u16, s32))VFipdm_device_read)(*(void **)((u8 *)arg0 + 0x1FBC), a, b, c, *(u16 *)arg0, d);
     if (result == 0) goto zero;
     if (result != 21) goto fail;
-    value = ((s32 (* volatile)(void *))fn_800A71D8)(*(void **)((u8 *)arg0 + 0x1FBC));
+    value = ((s32 (* volatile)(void *))getDeviceValue)(*(void **)((u8 *)arg0 + 0x1FBC));
     *(s32 *)((u8 *)vfManagerBlock + 0x44) = value;
     *(s32 *)((u8 *)arg0 + 0x1F84) = value;
     return 0x1000;
@@ -26908,7 +26908,7 @@ extern "C" s32 volWriteSectors(void *ctx, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     result = ((s32 (*)(void *, s32, s32, s32, u16, s32))writeSectorsToDevice)(*(void **)((u8 *)ctx + 0x1FBC), arg1, arg2, arg3, *(u16 *)ctx, arg4);
     if (result == 0) goto zero;
     if (result != 21) goto fail;
-    value = ((s32 (* volatile)(void *))fn_800A71D8)(*(void **)((u8 *)ctx + 0x1FBC));
+    value = ((s32 (* volatile)(void *))getDeviceValue)(*(void **)((u8 *)ctx + 0x1FBC));
     *(s32 *)((u8 *)vfManagerBlock + 0x44) = value;
     *(s32 *)((u8 *)ctx + 0x1F84) = value;
     return 0x1000;

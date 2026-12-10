@@ -885,7 +885,7 @@ extern "C" s32 lbl_80559208;
 extern "C" void fn_800A5954(void);
 
 
-extern "C" s32 fn_800A71D8(void *);
+extern "C" s32 getDeviceValue(void *);
 extern "C" s32 VFipdm_device_read(void *, s32, u32, s32, s32, s32);
 extern "C" s32 fn_800A7338(void *, s32 = 0);
 extern "C" s32 fn_800A7568(void *, s32);
@@ -999,7 +999,7 @@ extern "C" void recordRequestResult(void *, s32);
  * is a vtable of the operations) and works for the request last bound to it by
  * bindRequestToDevice.  Every operation answers the same way: 0 while there is nothing to
  * report, VF_OP_ERROR once the operation is over and has left its error in that
- * request (fn_800A71D8 reads the error back), and VF_OP_NO_SEMAPHORE when the object
+ * request (getDeviceValue reads the error back), and VF_OP_NO_SEMAPHORE when the object
  * has no semaphore to run under at all. */
 #define VF_DEV_TARGET(o)    (*(void **)((u8 *)(o) + 0x04)) /* the device being driven */
 #define VF_DEV_SEMAPHORE(o) (*(s32 *)((u8 *)(o) + 0x14))   /* operations run under this */
@@ -1058,7 +1058,7 @@ extern "C" void recordRequestResult(void *request, s32 result);
 
 
 extern "C" s32 fn_800A6268(s32, void *);
-extern "C" s32 fn_800A71D8(void *device);
+extern "C" s32 getDeviceValue(void *device);
 
 
 extern "C" s32 fn_800A71E0(s32 device, void *info);
@@ -2077,7 +2077,7 @@ enum {
 
 /* What the device layer answers when the device itself failed, and what the
  * volume code hands up in that case: 0x15 says there is a device code to read
- * back with fn_800A71D8, and 0x1000 says the caller may pass that code to the
+ * back with getDeviceValue, and 0x1000 says the caller may pass that code to the
  * volume's retry handler (volume + 0x1FC0) and try the run again. */
 #define VF_DEV_FAILED               0x15
 #define VF_ERR_DEVICE_RETRY         0x1000
