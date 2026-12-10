@@ -75,7 +75,7 @@ extern int writeTexelNibble(short, short, unsigned int);
 /* For each of the six material-map layer textures, if its byte at (worldX, worldY)
  * changes between oldValues and newValues, write the new byte (replicated to all
  * four nibbles) into that layer's texture. */
-void fn_802BB958(short worldX, int worldY, unsigned char *newValues, unsigned char *oldValues) {
+void updateMatMapLayerTexels(short worldX, int worldY, unsigned char *newValues, unsigned char *oldValues) {
     int *layerTexture;
     short texX;
     int texY;
@@ -518,7 +518,7 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
                 }
                 normalizeLayerWeights(sp8, arg2, cur);
                 fn_802BBF44(sp8, arg2);
-                fn_802BB958(arg0, arg1, sp8, sp10);
+                updateMatMapLayerTexels(arg0, arg1, sp8, sp10);
                 result = 1;
             }
         }
