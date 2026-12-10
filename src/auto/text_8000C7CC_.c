@@ -41,7 +41,7 @@ extern s32 lbl_8055D408;
 extern s32 lbl_8055D40C;
 extern s32 lbl_8055D420;
 extern void **menuSaveObject;
-extern void **lbl_8055D418;
+extern void **menuSoundObjectA;
 extern void **lbl_8055D41C;
 extern s32 menuVolumeHandle;
 
@@ -141,7 +141,7 @@ void fn_8000CE60(void) {
     menuVolumeHandle = fn_802090D4((void*)(lbl_802FC058 + 0x140));
     setSoundGroupVolume(lbl_80560218);
     menuSaveObject = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
-    lbl_8055D418 = (void**)createSoundObject((void*)(lbl_802FC058 + 0x158), 0);
+    menuSoundObjectA = (void**)createSoundObject((void*)(lbl_802FC058 + 0x158), 0);
     lbl_8055D41C = (void**)createSoundObject((void*)(lbl_802FC058 + 0x164), 0);
     lbl_8055D420 = -1;
 }
@@ -155,11 +155,11 @@ extern "C" void releasePauseMenuUiResources(void) {
     };
     Object *p;
 
-    p = (Object *)lbl_8055D418;
+    p = (Object *)menuSoundObjectA;
     if (p != NULL) {
         if (p != NULL)
             p->release(1);
-        lbl_8055D418 = NULL;
+        menuSoundObjectA = NULL;
     }
     p = (Object *)lbl_8055D41C;
     if (p != NULL) {
@@ -183,14 +183,14 @@ void fn_8000D070(void) {
     /* Update active audio/UI state object if present, run init/update hooks, reset a flag, apply mixer volume, and enable some mode. */
     u8 *state;
 
-    if (lbl_8055D418 != NULL) {
+    if (menuSoundObjectA != NULL) {
         f32 value = getEffectiveMasterVolume();
-        f32 *valuePtr = (f32 *)((u8 *)lbl_8055D418 + 8);
+        f32 *valuePtr = (f32 *)((u8 *)menuSoundObjectA + 8);
         if (value != *valuePtr) {
-            *(u8 *)((u8 *)lbl_8055D418 + 0x4D) = 1;
+            *(u8 *)((u8 *)menuSoundObjectA + 0x4D) = 1;
             *valuePtr = value;
         }
-        state = (u8 *)lbl_8055D418;
+        state = (u8 *)menuSoundObjectA;
         state[0x49] = 1;
         state[0x4B] = 0;
         state[0x4A] = 0;
