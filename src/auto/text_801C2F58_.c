@@ -4099,8 +4099,8 @@ extern s32 sTimelineEntryTable;
 #pragma push
 #pragma scheduling reset
 void runPendingBannerMessages(void) {
-    const char *name1;
-    const char *name0;
+    const char *valueBanner;
+    const char *interludeBanner;
 
     /* If the pending timer at sPendingBannerState[2] is active, either reset it when out of window relative to sCurrentGameTime, or trigger actions for the two stored string names. */
     if (*(f32 *)&sPendingBannerState[2] >= lbl_80562970) {
@@ -4110,13 +4110,13 @@ void runPendingBannerMessages(void) {
             sPendingBannerState[1] = 0;
             return;
         }
-        name1 = (const char *)sPendingBannerState[1];
-        if (strlen(name1) != 0) {
-            drawValueBanner(name1);
+        valueBanner = (const char *)sPendingBannerState[1];
+        if (strlen(valueBanner) != 0) {
+            drawValueBanner(valueBanner);
         }
-        name0 = (const char *)sPendingBannerState[0];
-        if (strlen(name0) != 0) {
-            drawInterludeBanner(name0);
+        interludeBanner = (const char *)sPendingBannerState[0];
+        if (strlen(interludeBanner) != 0) {
+            drawInterludeBanner(interludeBanner);
         }
     }
 }
