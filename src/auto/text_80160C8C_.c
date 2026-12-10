@@ -3061,6 +3061,27 @@ struct MathVec2_648 {
     static float LerpFRef(const float &a, const float &b, float t) {
         return a + t * (b - a);
     }
+    static float EdgeLenSq(const MathVec2_648 *pts, s32 i) {
+        return MathVec2_648(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
+    }
+    static s32 FindLongest(const MathVec2_648 *pts) {
+        s32 best = 2;
+        float bestLen = MathVec2_648(pts[2].x - pts[0].x, pts[2].y - pts[0].y).LengthSq();
+        for (s32 i = 0; i < 2; i++) {
+            float d = EdgeLenSq(pts, i);
+            if (d > bestLen) {
+                bestLen = d;
+                best = i;
+            }
+        }
+        return best;
+    }
+    static void AssignMid(MathVec2_648 &dst, float x, float y) {
+        dst = MathVec2_648(x, y);
+    }
+    static void AssignMidWrap(MathVec2_648 &dst, float x, float y) {
+        AssignMid(dst, x, y);
+    }
 };
 struct ObjInner_648 {
     virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
@@ -3171,14 +3192,18 @@ extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
           best = i;
         }
       }
-      copy = MathVec2_648(
-        pts[best].x + lbl_8056185C * (pts[(best + 1) % 3].x - pts[best].x),
-        pts[best].y + lbl_8056185C * (pts[(best + 1) % 3].y - pts[best].y)
-      );
-      pos.x = copy.x;
-      pos.y = copy.y;
-      dir.x = pts[(best + 2) % 3].x - copy.x;
-      dir.y = pts[(best + 2) % 3].y - copy.y;
+      {
+        s32 i1 = (best + 1) % 3;
+        s32 i2 = (best + 2) % 3;
+        copy = MathVec2_648(
+          MathVec2_648::LerpF(pts[best].x, pts[i1].x, 0.5f),
+          MathVec2_648::LerpF(pts[best].y, pts[i1].y, 0.5f)
+        );
+        pos.x = copy.x;
+        pos.y = copy.y;
+        dir.x = pts[i2].x - copy.x;
+        dir.y = pts[i2].y - copy.y;
+      }
       len = (float) mslSqrt((dir.x * dir.x) + (dir.y * dir.y));
       inv = lbl_80561840 / len;
       dir.x = dir.x * inv;
@@ -3192,11 +3217,10 @@ extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
         state.frac = lbl_80561848;
         fn_801355C0(obj, &pos, 0, &state, 0);
         node = state.node;
-        frac = state.frac;
-        pos.x = (*((float *) node)) + (frac * ((*((float *) (*((void **) (((char *) node) + 0x14))))) - (*((float *) node))));
-        pos.y = (*((float *) (((char *) node) + 4))) + (frac * ((*((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 4))) - (*((float *) (((char *) node) + 4)))));
-        dir.x = (*((float *) (((char *) node) + 8))) + (frac * ((*((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 8))) - (*((float *) (((char *) node) + 8)))));
-        dir.y = (*((float *) (((char *) node) + 0xC))) + (frac * ((*((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 0xC))) - (*((float *) (((char *) node) + 0xC)))));
+        pos.x = MathVec2_648::LerpF(*((float *) node), *((float *) (*((void **) (((char *) node) + 0x14)))), state.frac);
+        pos.y = MathVec2_648::LerpF(*((float *) (((char *) node) + 4)), *((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 4)), state.frac);
+        dir.x = MathVec2_648::LerpF(*((float *) (((char *) node) + 8)), *((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 8)), state.frac);
+        dir.y = MathVec2_648::LerpF(*((float *) (((char *) node) + 0xC)), *((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 0xC)), state.frac);
         len = (float) mslSqrt((dir.x * dir.x) + (dir.y * dir.y));
         inv = lbl_80561840 / len;
         dir.x = dir.x * inv;
