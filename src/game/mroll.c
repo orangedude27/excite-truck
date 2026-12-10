@@ -21,7 +21,7 @@ extern double lbl_80563750;
 extern u8 lbl_8055F1FC;
 extern s32 lbl_8055F200;
 extern float lbl_80563758;
-extern char lbl_803425A8[];
+extern char sCarIconArtName[];
 extern char kStatLabelFontName[];
 extern s32 ArtSetGet(char *, s32, char *, s32);
 extern s32 loadFontTexture(char *, char *, s32);
@@ -964,7 +964,7 @@ void *MRollStatLabel_init(void *statLabel) {
     *(s32 *)((u8 *)self + 0x3C) = nextId;
     lbl_8055F1F4 = nextId + 1;
 
-    resource = ((s32 (*)(char *))ArtSetGet)(lbl_803425A8);
+    resource = ((s32 (*)(char *))ArtSetGet)(sCarIconArtName);
     zero = lbl_80563758;
     *(s32 *)((u8 *)self + 0x44) = resource;
     *(float *)((u8 *)self + 0x58) = zero;
@@ -1016,7 +1016,7 @@ s32 MRollBothControllersReady(void) {
 extern u8 lbl_8055F1FC;
 extern s32 lbl_8055F200;
 extern float lbl_80563758;
-extern char lbl_803425A8[];
+extern char sCarIconArtName[];
 extern char kStatLabelFontName[];
 s32 ArtSetGet(char *, s32, char *, s32);
 s32 loadFontTexture(char *, char *, s32);
