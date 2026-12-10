@@ -220,7 +220,7 @@ divide:
     goto store;
 }
 /* Indexed accessor: returns the address of the index-th entry in a 40-byte-record array. */
-int fn_8022D97C(int *basePtr, int index) {
+int gridMenuEntryAt(int *basePtr, int index) {
     return *basePtr + index * 0x28;
 }
 

@@ -532,7 +532,7 @@ public:
 
 extern "C" void fn_8023976C(s32);
 extern "C" void requestFade(void *);
-extern "C" void *fn_8022D97C(s32);
+extern "C" void *gridMenuEntryAt(s32);
 extern "C" void *lbl_8033F90C[];
 extern "C" int lbl_8033FA28[];
 extern "C" void releaseTextureRef(int);
@@ -5830,7 +5830,7 @@ outer_body:
             temp_r18 = temp_r30;
             if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
                 temp_r18 = temp_r28;
-            fn_802C4F58(var_r24 + 2, var_r25, (const char *)((s32 (*)(s32 *, s32))fn_8022D97C)((s32 *)temp_r21, var_r20), temp_r18);
+            fn_802C4F58(var_r24 + 2, var_r25, (const char *)((s32 (*)(s32 *, s32))gridMenuEntryAt)((s32 *)temp_r21, var_r20), temp_r18);
             var_r27 += 0xA;
             var_r26 += 0xA;
             var_r25 += 0xA;
@@ -5869,7 +5869,7 @@ extern "C" void confirmGridMenuSelection(void *arg0) {
     secondaryIndex = *(s32 *)((u8 *)arg0 + 0x250);
     if (secondaryIndex < 0)
         goto done;
-    entry = ((void *(*)(void *, s32))fn_8022D97C)(*(void **)(*(s32 *)((u8 *)arg0 + 0x244) + primaryIndex * 0x24), secondaryIndex);
+    entry = ((void *(*)(void *, s32))gridMenuEntryAt)(*(void **)(*(s32 *)((u8 *)arg0 + 0x244) + primaryIndex * 0x24), secondaryIndex);
     callback = *(s32 (**)(void *))((u8 *)entry + 0x24);
     if (callback == 0 || callback(*(void **)((u8 *)entry + 0x20)) != 0)
         requestFade(*(void **)((u8 *)entry + 0x20));
