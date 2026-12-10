@@ -407,14 +407,14 @@ void refreshSoundOptionPanel(SoundOptions *panel) {
 }
 
 extern void SetSelectedMixerDevice(int);
-extern void fn_8020A5F8(float *, float);
+extern void setMusicVolumeSetting(float *, float);
 
 #define sound_device_count  GetMixerDeviceCount /* size of the sound device list */
 #define sound_device_get    GetMixerDevice /* index -> device (getName at vtable +0xC) */
 #define sound_device_select SetSelectedMixerDevice /* index -> current device */
 #define effects_volume_set  SetEffectsVolume /* clamped, saved as "effects_volume" */
 #define speaker_mode_set    SetSoundQuality /* 0..2, else 0 */
-#define music_volume_set    fn_8020A5F8 /* f32 music volume */
+#define music_volume_set    setMusicVolumeSetting /* f32 music volume */
 #define STR_N_A             lbl_8055BB98 /* "N/A" */
 /* Sound-options panel's "field changed" method (vtable lbl_803415E8 slot 0x18):
  * pushes the value of the field the player moved into the sound code.  Field 2

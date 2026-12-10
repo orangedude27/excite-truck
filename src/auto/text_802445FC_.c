@@ -108,7 +108,7 @@ __declspec(section ".sdata") extern double lbl_805637F8;
 void fn_802447C4(void *fadeState) {
 #define HideOverlay fn_8002167C
 #define ClearMusicPlayFlag fn_8020A634
-#define SetPlayerMusicVolume fn_8020A5F8
+#define SetPlayerMusicVolume setMusicVolumeSetting
     /* Start a race music fade: hide the tips/results overlay, clear the
      * "music: play!" flag and set player music volume to the state's start value. */
     HideOverlay();
@@ -133,7 +133,7 @@ void fn_802447FC(void *fadeState) {
     blend = lbl_805637F4;
     factor = lbl_805637F0 - ((float)elapsedMs / (float)*(int *)((char *)fadeState + 0x24));
     blend = blend > factor ? blend : factor;
-    fn_8020A5F8(*(float *)((char *)fadeState + 0x28) * blend);
+    setMusicVolumeSetting(*(float *)((char *)fadeState + 0x28) * blend);
     if (elapsedMs > *(int *)((char *)fadeState + 0x24) && HomeMenu_isActive() == 0) {
         fn_80221F94(fadeState, 0);
     }

@@ -29,7 +29,7 @@ void* fn_8020A69C(void) {
 
 extern f32 lbl_8055EDD8;
 /* Set the global music playback volume (the "Music" setting), read back by fn_8020A5F0. */
-void fn_8020A5F8(f32 volume) {
+void setMusicVolumeSetting(f32 volume) {
     lbl_8055EDD8 = volume;
 }
 
@@ -113,7 +113,7 @@ extern char lbl_8055B568;
     } while (i < 2);
 }
 
-/* Return the global music playback volume (the "Music" setting), set by fn_8020A5F8 and used as the level music plays at. */
+/* Return the global music playback volume (the "Music" setting), set by setMusicVolumeSetting and used as the level music plays at. */
 f32 fn_8020A5F0(void) {
     return lbl_8055EDD8;
 }
@@ -148,7 +148,7 @@ extern void LoadFloatOption(int, void *, f32 *);
     /* Load the saved "music_volume" setting (current volume as default) and apply it. */
     newVolume = fn_8020A5F0();
     fn_801331C4(4, (void *)lbl_8033C278, &newVolume);
-    fn_8020A5F8(newVolume);
+    setMusicVolumeSetting(newVolume);
 }
 
 #pragma push
@@ -365,7 +365,7 @@ extern "C" void handleMusicVolumeEvent(s32 musicObj, s32 event) {
     case 3:
         LoadFloatOption(musicObj + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, &volume);
         setFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
-        fn_8020A5F8(volume);
+        setMusicVolumeSetting(volume);
         break;
     case 1:
     case 2:
@@ -374,7 +374,7 @@ extern "C" void handleMusicVolumeEvent(s32 musicObj, s32 event) {
         break;
     case 0:
         setFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
-        fn_8020A5F8(volume);
+        setMusicVolumeSetting(volume);
         break;
     }
 #undef CONFIG_KEY_MUSIC_VOLUME

@@ -4,7 +4,7 @@ typedef s32 (*UnkFunc)(s32);
 extern s32 lbl_8049870C[];
 extern s32 SetEffectsVolume(float);
 extern s32 NullMixerSetSoundMode(s32);
-extern s32 fn_8020A5F8(float);
+extern s32 setMusicVolumeSetting(float);
 extern s32 setDisplayMode(s32);
 extern s32 Abend_Log(s32, ...);
 extern s32 fn_80128668();
@@ -235,7 +235,7 @@ s32 fn_80239DE4(void) {
 void fn_80239E5C(void *__restrict arg0, s32 arg1) {
     s32 *p = (s32 *)arg0;
     SetEffectsVolume(*(float *)((char *)arg0 + 0x14));
-    fn_8020A5F8(*(float *)((char *)arg0 + 0x10));
+    setMusicVolumeSetting(*(float *)((char *)arg0 + 0x10));
     if (arg1 != 0 || ((s32 *)arg0)[0] != p[1]) {
         Abend_Log((s32)&lbl_8055BB00, p[0]);
         setDisplayMode(p[0]);
@@ -602,7 +602,7 @@ void fn_80239F74(void) {
 #pragma opt_propagation reset
 extern s32 SetEffectsVolume(float);
 extern s32 NullMixerSetSoundMode(s32);
-extern s32 fn_8020A5F8(float);
+extern s32 setMusicVolumeSetting(float);
 extern s32 setDisplayMode(s32);
 extern s32 lbl_8055BB00;
 extern void *lbl_8055F10C;

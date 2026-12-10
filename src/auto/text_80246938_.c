@@ -20,7 +20,7 @@ extern double lbl_805638A0;
 void fn_80246CAC(float);
 void PumpSystemTasks(void);
 void KERNEL_WaitMilliseconds(s32);
-void fn_8020A5F8(float);
+void setMusicVolumeSetting(float);
 void fn_8020A634(void);
 s32 KERNEL_GetTimeMs(void);
 void fn_80214AF0(s32);
@@ -195,9 +195,9 @@ void *__dt__Q28PSSystem7SeqHeapFv_80246C48(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_80246CAC(float volume) {
-    /* Set the music master volume (fn_8020A5F8) to volume scaled by the level saved when demo mode began (lbl_8055F264); 0.0 silences playback. */
+    /* Set the music master volume (setMusicVolumeSetting) to volume scaled by the level saved when demo mode began (lbl_8055F264); 0.0 silences playback. */
 #define SAVED_DEMO_VOLUME lbl_8055F264
-    fn_8020A5F8(volume * SAVED_DEMO_VOLUME);
+    setMusicVolumeSetting(volume * SAVED_DEMO_VOLUME);
 #undef SAVED_DEMO_VOLUME
 }
 #pragma dont_inline reset

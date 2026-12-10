@@ -134,7 +134,7 @@ case_four:
 }
 #pragma pop
 extern float lbl_80563318;
-extern void fn_8020A5F8(float);
+extern void setMusicVolumeSetting(float);
 extern void fn_8020C908(float);
 extern void SetEffectsVolume(float);
 extern void setFloatOption(int, char *, float);
@@ -181,7 +181,7 @@ call_four:
 
 void fn_8020D06C(void) {
     /* Apply current music/effects volume settings and refresh/persist them. */
-    fn_8020A5F8(lbl_8055EE8C);
+    setMusicVolumeSetting(lbl_8055EE8C);
     fn_8020C908(lbl_8055EE8C);
     SetEffectsVolume(lbl_8055EE90);
     setFloatOption(4, lbl_8033C690, lbl_8055EE8C);
