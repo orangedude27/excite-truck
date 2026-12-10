@@ -390,7 +390,7 @@ void fn_801303A8(void) {
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
-void fn_80130518(void) {
+void shutdownLocaleData(void) {
     /* Reset locale/resource state and clear the locale data buffer. */
     releaseCurrentLocale();
     *(int *)((char *)&sLocaleDataBlock + 4) = 0;

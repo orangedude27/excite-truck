@@ -95,7 +95,7 @@ extern void PumpSystemTasks(void);
 extern void fn_80127434(void);
 
 extern void fn_801303A8(void);
-extern void fn_80130518(void);
+extern void shutdownLocaleData(void);
 extern void optionsInit(void);
 extern void fn_80133144(void);
 extern void buildLeagueTables(void);
@@ -415,7 +415,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownLeagueTables();
     shutdownArtSetRecords();
     resetProgressStateBlock();
-    fn_80130518();
+    shutdownLocaleData();
     fn_80245124();
     fn_80230114();
     fn_802063D8();
