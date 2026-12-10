@@ -1698,7 +1698,7 @@ struct Dummy6320 {
 };
 extern "C" int fn_801D6320(void *out, void *object) {
     extern char lbl_80338460;
-    extern char lbl_8055ACB0, lbl_8055ACB8, lbl_8055ACC0, lbl_8055ACC8;
+    extern char lbl_8055ACB0, sDelayKey, lbl_8055ACC0, lbl_8055ACC8;
     extern float f32Zero, lbl_80562AE4, lbl_80562B0C;
     extern int fn_801399FC(void);
     extern void fn_802E30C8(const char *, const char *);
@@ -1713,7 +1713,7 @@ extern "C" int fn_801D6320(void *out, void *object) {
     {
         float threshold = f32Zero;
         *(int *)((char *)out + 0xC) = (int)(lbl_80562B0C * a);
-        *(int *)((char *)out + 8) = (int)(lbl_80562B0C * o->getFloatArg(&lbl_8055ACB8, threshold));
+        *(int *)((char *)out + 8) = (int)(lbl_80562B0C * o->getFloatArg(&sDelayKey, threshold));
     }
     if (o->getBool(&lbl_8055ACC0) == 0) { LOG(messages + 0x2A4); return 0; }
     b = o->getFloatArg(&lbl_8055ACC0, lbl_80562AE4);
@@ -1814,7 +1814,7 @@ extern "C" int initEffectRecordFromConfig(void *effectRecord, void *config) {
     extern char lbl_80338798[];  /* "run_solo" */
     extern char lbl_803387B8[];  /* "effect_id" */
     extern char lbl_8055ACB0;    /* "length" */
-    extern char lbl_8055ACB8;    /* "delay" */
+    extern char sDelayKey;    /* "delay" */
     extern char lbl_8055ACD0;    /* "loc" */
     extern char lbl_8055ACD4;    /* "v" */
     extern float lbl_80562B0C;   /* 59.94 frames per second */
@@ -1842,7 +1842,7 @@ extern "C" int initEffectRecordFromConfig(void *effectRecord, void *config) {
     float delaySeconds;
     float framesPerSecond;
     lengthSeconds = configObj->value(&lbl_8055ACB0, 0.0f);
-    delaySeconds = configObj->value(&lbl_8055ACB8, 0.0f);
+    delaySeconds = configObj->value(&sDelayKey, 0.0f);
     framesPerSecond = lbl_80562B0C;
     *(int *)((char *)effectRecord + 8) = (int)(framesPerSecond * lengthSeconds);
     *(int *)((char *)effectRecord + 0xC) = (int)(framesPerSecond * delaySeconds);
@@ -1959,7 +1959,7 @@ int fn_801D6900(int arg0, int arg1) {
 extern "C" int fn_801D6948(void *out, void *object) {
     extern char lbl_80338460;
     extern char lbl_8055ACB0;
-    extern char lbl_8055ACB8;
+    extern char sDelayKey;
     extern char lbl_8055ACD0;
     extern char lbl_8055ACD4;
     extern char lbl_8055ACD8;
@@ -1999,7 +1999,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
     float scale;
 
     first = obj->value(&lbl_8055ACB0, f32Zero);
-    second = obj->value(&lbl_8055ACB8, f32Zero);
+    second = obj->value(&sDelayKey, f32Zero);
     scale = lbl_80562B0C;
     *(int *)((char *)out + 8) = (int)(scale * first);
     *(int *)((char *)out + 0xC) = (int)(scale * second);
@@ -2362,7 +2362,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern char lbl_803388C8[];
     extern char lbl_8055AC80;
     extern char lbl_8055ACB0;
-    extern char lbl_8055ACB8;
+    extern char sDelayKey;
     extern float f32Zero;
     extern float lbl_80562AEC;
     extern int createSoundObject(char *, int);
@@ -2391,7 +2391,7 @@ copy_body:
     if ((signed char)(*dst++ = *src++) != 0)
         goto copy_limit;
 copy_done:
-    *(float *)((char *)arg0 + 0x28) = obj->value(&lbl_8055ACB8, 0.0f);
+    *(float *)((char *)arg0 + 0x28) = obj->value(&sDelayKey, 0.0f);
     second = -1.0f;
     *(float *)((char *)arg0 + 0x30) = obj->value(&lbl_8055ACB0, second);
     *(float *)((char *)arg0 + 0x2C) = 0.0f;
@@ -2923,7 +2923,7 @@ int fn_801D796C(void *arg0, int *arg1, int arg2) {
 }
 
 extern void *fn_801D9A54(const char *);
-extern char lbl_8055ACB0, lbl_8055ACB8, lbl_8055AD10, lbl_8055AD18;
+extern char lbl_8055ACB0, sDelayKey, lbl_8055AD10, lbl_8055AD18;
 extern float lbl_80562AEC, lbl_80562B0C;
 #pragma cplusplus on
 extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
@@ -2967,7 +2967,7 @@ extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
     value = obj->value(&lbl_8055ACB0, lbl_80562AEC);
     if (value < 0.0f) return 0;
     *(int *)((char *)arg0 + 0xC) = (int)(lbl_80562B0C * value);
-    value = obj->value(&lbl_8055ACB8, 0.0f);
+    value = obj->value(&sDelayKey, 0.0f);
     *(int *)((char *)arg0 + 0x10) = (int)(lbl_80562B0C * value);
     obj->value(base + 0xAD8, 0.0f);
     *(float *)((char *)arg0 + 0x14) = ((ManagerAlt *)arg1)->value(&lbl_8055AD10);
@@ -3201,7 +3201,7 @@ struct PhysPathAse {
     extern char lbl_8055AD20; /* "path" */
     extern char lbl_8055AD28; /* "object" */
     extern char lbl_8055AD30; /* "*" - the object name when the table names none */
-    extern char lbl_8055ACB8; /* "delay" */
+    extern char sDelayKey; /* "delay" */
 #define MSG_NO_PATH (base + 0xB24) /* "PhysPathActionSequenceEvent: no \"path\" was found in the table!" */
 #define KEY_KILL_BOUND (base + 0xB64) /* "kill_bound" */
 #define MSG_INITIALIZED (base + 0xB70) /* "PhysPathActionSequenceEvent: initialized with object \"%s\", path \"%s\"" */
@@ -3253,7 +3253,7 @@ copy_object_body:
 copy_object_done:
     killBound = table->getInt(KEY_KILL_BOUND);
     effect->killBound = killBound == 0 ? 0 : (void *)readNumberedIntPairs();
-    delaySeconds = table->getFloat(0.0f, &lbl_8055ACB8);
+    delaySeconds = table->getFloat(0.0f, &sDelayKey);
     ticksPerSecond = TICKS_PER_SECOND;
     effect->direction = 0;
     ticks = ticksPerSecond * delaySeconds;
@@ -3572,14 +3572,14 @@ struct EmbeddedTrackEffectAse {
         virtual float getFloat(float, char *);    /* 0x28: default in f1, key in r4 */
     };
     extern char lbl_8055ACB0; /* "length" */
-    extern char lbl_8055ACB8; /* "delay" */
+    extern char sDelayKey; /* "delay" */
     extern char lbl_8055AD48; /* "effect" */
     extern int findEmitterIdByName(char *); /* an emitter name's id, -1 when the table has none */
 #define TICKS_PER_SECOND 59.94f /* the value files' seconds-to-ticks scale */
     EmbeddedTrackEffectAse *effect = (EmbeddedTrackEffectAse *)arg0;
     ValueTable *table = (ValueTable *)arg1;
     float lengthSeconds = table->getFloat(0.0f, &lbl_8055ACB0);
-    float delaySeconds = table->getFloat(0.0f, &lbl_8055ACB8);
+    float delaySeconds = table->getFloat(0.0f, &sDelayKey);
     float lengthTicks = TICKS_PER_SECOND * lengthSeconds;
     float delayTicks = TICKS_PER_SECOND * delaySeconds;
     int lengthFrames = (int)lengthTicks;
@@ -3711,7 +3711,7 @@ extern "C" void fn_801D8624(void *obj) {
 
 #pragma peephole on
 extern "C" int fn_801D8634(void *out, void *obj) {
-    extern char lbl_8055ACB8;
+    extern char sDelayKey;
     extern char lbl_8055ACB0;
     extern char lbl_803385D0[];
     extern char lbl_80339050[];
@@ -3730,7 +3730,7 @@ extern "C" int fn_801D8634(void *out, void *obj) {
     };
     Dummy *thing = (Dummy *)obj;
     int result;
-    *(float *)((char *)out + 0xC) = thing->v8(&lbl_8055ACB8, 0.0f);
+    *(float *)((char *)out + 0xC) = thing->v8(&sDelayKey, 0.0f);
     *(float *)((char *)out + 0x14) = thing->v7(&lbl_8055ACB0);
     *(int *)((char *)out + 8) = thing->v5(lbl_803385D0);
     thing->v3(lbl_80339050);
@@ -4032,7 +4032,7 @@ extern "C" void fn_801D8ABC(void *obj) {
 #pragma push
 #pragma cplusplus on
 extern "C" s32 fn_801D8ACC(void *effectPtr, void *valueReader) {
-    extern char lbl_8055ACB8;
+    extern char sDelayKey;
     extern char lbl_8055ACB0;
     struct ValueReader {
         virtual void v0();
@@ -4053,7 +4053,7 @@ extern "C" s32 fn_801D8ACC(void *effectPtr, void *valueReader) {
        start time, and read the "delay" (default 0) and "length" (default 5). */
     effect->state = 1;
     effect->startTime = zero;
-    effect->delay = reader->readFloat(&lbl_8055ACB8, zero);
+    effect->delay = reader->readFloat(&sDelayKey, zero);
     effect->length = reader->readFloat(&lbl_8055ACB0, 5.0f);
     return 1;
 }
@@ -4087,7 +4087,7 @@ void fn_801D8B5C(void) {
 #pragma cplusplus on
 extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
     extern char lbl_80339070[];
-    extern char lbl_8055ACB8;
+    extern char sDelayKey;
     extern char lbl_8055ACB0;
     struct ValueReader {
         virtual void v0();
@@ -4112,7 +4112,7 @@ extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
     effect->state = 1;
     zero = 0.0f;
     effect->startTime = zero;
-    effect->delay = reader->readFloat(&lbl_8055ACB8, zero);
+    effect->delay = reader->readFloat(&sDelayKey, zero);
     effect->length = reader->readFloat(&lbl_8055ACB0, 5.0f);
     return 1;
 }
@@ -4284,7 +4284,7 @@ extern "C" int readTriggerASEParams(void *trigger, void *valueNode) {
         float field20;        /* 0x20 zeroed here */
     };
     extern char lbl_8055AD50;    /* "actseq" */
-    extern char lbl_8055ACB8;    /* "delay" */
+    extern char sDelayKey;    /* "delay" */
     extern char lbl_8055ACF0;    /* "" - the default string */
     extern char lbl_8033908C[];  /* "TriggerActionSequenceEvent: no actseq value found" */
     extern void Abend_Log();
@@ -4313,7 +4313,7 @@ copied:
         ((void (*)(const char *, ...))Abend_Log)(lbl_8033908C);
         return 0;
     }
-    float val = node->getFloat(&lbl_8055ACB8, 0.0f);
+    float val = node->getFloat(&sDelayKey, 0.0f);
     float def = 0.0f;
     triggerCue->delay = val;
     triggerCue->field20 = def;
