@@ -1666,21 +1666,21 @@ extern "C" s32 stepDeviceRequest(void *request, s32 finalize) {
 }
 
 /* Steps a pending device operation: when active (state 1) runs the device callback under the semaphore, records a nonzero result, returns 0x15 if failed or 0x14 on semaphore error; returns 0xD when idle (state 0), otherwise decrements the state counter. */
-extern "C" s32 stepRequest(void *arg0) {
-    s16 state = *(s16 *)((u8 *)arg0 + 0xC);
+/* Step one iteration of a pending device request: when active (state 1), run the device handler under the request's semaphore and record a nonzero result; return 0x15 on failure, 0x14 on semaphore error, 0xD when idle, otherwise decrement the state countdown. */ extern "C" s32 stepRequest(void *request) {
+    s16 state = *(s16 *)((u8 *)request + 0xC);
     s32 result;
     void *device;
     if (state == 1) {
-        if (pfkGetSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
-        device = *(void **)((u8 *)arg0 + 4);
-        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)device + 4)))(arg0, device);
-        if (pfkReleaseSemaphore(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x14;
+        if (pfkGetSemaphore(*(s32 *)((u8 *)request + 0x14)) != 0) return 0x14;
+        device = *(void **)((u8 *)request + 4);
+        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)device + 4)))(request, device);
+        if (pfkReleaseSemaphore(*(s32 *)((u8 *)request + 0x14)) != 0) return 0x14;
         if (result != 0) {
-            recordRequestResult((void *)*(s32 *)((u8 *)arg0 + 0x2C), result);
+            recordRequestResult((void *)*(s32 *)((u8 *)request + 0x2C), result);
             return 0x15;
         }
     } else if (state == 0) return 0xD;
-    *(s16 *)((u8 *)arg0 + 0xC) -= 1;
+    *(s16 *)((u8 *)request + 0xC) -= 1;
     return 0;
 }
 
