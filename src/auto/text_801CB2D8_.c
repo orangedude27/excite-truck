@@ -87,7 +87,7 @@ extern void fn_801CCB48(int);
 extern void destroyStatHandler(void);
 extern int fn_801CE874(int);
 extern void fn_801CCDAC(int, int, int);
-extern void fn_801CD130(int, int, f32);
+extern void pushAwardsStatValue(int, int, f32);
 extern void queueAwardPlace(int, int);
 extern signed char lbl_8055E880;
 extern void fn_801CEA28(void *);
@@ -272,7 +272,7 @@ done:
     return;
 }
 
-/* If not blocked by isBootOption400Set, forwards the call to fn_801CD130 when isChallengeTaskActive() returns 0. */
+/* If not blocked by isBootOption400Set, forwards the call to pushAwardsStatValue when isChallengeTaskActive() returns 0. */
 void fn_801CB750(int arg0, int arg1, f32 farg0) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
@@ -282,7 +282,7 @@ void fn_801CB750(int arg0, int arg1, f32 farg0) {
         goto done;
     }
 action:
-    fn_801CD130(arg0, arg1, farg0);
+    pushAwardsStatValue(arg0, arg1, farg0);
 done:
     return;
 }
@@ -1368,7 +1368,7 @@ s32 fn_801CD100(void) {
 #pragma paired_single off
 #pragma cplusplus on
 #pragma paired_single off
-extern "C" void fn_801CD130(int arg0, int arg1, f32 farg0) {
+extern "C" void pushAwardsStatValue(int arg0, int arg1, f32 farg0) {
     struct StatNode {
         u8 active;
         u8 fading;
