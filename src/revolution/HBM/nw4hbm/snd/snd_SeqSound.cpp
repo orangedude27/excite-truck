@@ -46,6 +46,7 @@ void SeqSound::Prepare(const SeqLoadCallback* callback, u32 callbackData) {
     mLoadingFlag = true;
 }
 
+// Async-load completion callback: clear the loading flag, stop the sequence on failure, otherwise Prepare() it for playback.
 void SeqSound::NotifyLoadAsyncEndSeqData(bool result, const void* seqBase, s32 seqOffset, void* userData) {
     detail::SeqSound* sound = static_cast<detail::SeqSound*>(userData);
     NW4HBMAssertPointerNonnull_Line(sound, 154);
