@@ -548,7 +548,7 @@ extern int strcmp(const char *, const char *);
  *   the entry found is called with the name and a pointer to itself, which
  *   restarts that dropdown's reference timer.  fn_802B6358 walks the
  *   11-entry table of named controls the same way. */
-void fn_802B62A4(const char **name) {
+void runDropdownControlAction(const char **name) {
     struct ControlEntry {
         const char *name;
         s32 (*test)(const char *);
@@ -588,7 +588,7 @@ next:
  * "generate_wmap", "save_matmap", "toggle_objects", "dump_world_model", ...).
  * An entry matches when its name equals *name, or when it has no name of its
  * own and its test function accepts *name; the entry found is called with the
- * name and a pointer to itself.  fn_802B62A4 walks the 4-entry dropdown table
+ * name and a pointer to itself.  runDropdownControlAction walks the 4-entry dropdown table
  * (lbl_8034A670: "layer_dropdown", "brush_dropdown") the same way. */
 void fn_802B6358(const char **name) {
     struct ControlEntry {
@@ -718,7 +718,7 @@ extern void hudSetEntryText(void *, const char *, ...);
             }
         }
         *(s32 *)((char *)arg0 + 0x18) = -1;
-        fn_802B62A4(arg0);
+        runDropdownControlAction(arg0);
         if (*(s32 *)&gDebugInputState == 0) {
             fn_802B6358(arg0);
             {
