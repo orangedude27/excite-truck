@@ -939,7 +939,7 @@ extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *volume, void *fsInfo, u32 *out
 
 extern "C" s32 installDeviceCallbacks(void *, void **, void **);
 extern "C" s32 prepareDevice(void *);
-extern "C" void fn_800A535C(u32);
+extern "C" void mediaPresentCallback(u32);
 extern "C" void fn_800A52DC(u32);
 
 extern "C" int vfMemset(const char *, int, int);
@@ -2408,7 +2408,7 @@ struct VFiPFVolume {
 #define VF_VOLUME(v) ((VFiPFVolume *)(v))
 
 /* VFiPFVolume.flags; the last four are driven by the media-change callbacks
- * fn_800A535C (media present: sets 0x4|0x10) and fn_800A52DC (media gone:
+ * mediaPresentCallback (media present: sets 0x4|0x10) and fn_800A52DC (media gone:
  * sets 0x20 when mounted, clears 0x4|0x8).  0x2, 0x40 and 0x80 are taken over
  * from the device's own info flags by the mount, VFiPFMountVolume. */
 #define VF_VOL_IN_USE          0x0001 /* the slot holds an attached device */
@@ -6409,7 +6409,7 @@ extern "C" void vfSetVolumeName(void *volume, const void *name);
 extern "C" void fn_800A52DC(u32 arg0);
 
 #pragma opt_propagation reset
-extern "C" void fn_800A535C(u32 arg0);
+extern "C" void mediaPresentCallback(u32 arg0);
 
 
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *volume);
