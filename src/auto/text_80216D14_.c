@@ -253,7 +253,7 @@ extern "C" void updateUiGroupWidgetsAndNotify(void *menuGroup) {
     register int index = 0;
     Fn8021734CEntry *object;
     void *source;
-    long value;
+    long flagIndex;
     void (*callback)(void);
 
     goto check;
@@ -263,8 +263,8 @@ loop:
     if (*(int *)(self + 0x440) != 0) {
         object = *(Fn8021734CEntry **)(widgetSlot + 0x30);
         source = *(void **)((char *)object + 0x240);
-        value = source ? *(long *)source : *(long *)((char *)object + 0x23C);
-        markUiAnimeFlag(value);
+        flagIndex = source ? *(long *)source : *(long *)((char *)object + 0x23C);
+        markUiAnimeFlag(flagIndex);
     }
     widgetSlot += 4;
     index++;
