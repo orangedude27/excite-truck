@@ -494,7 +494,7 @@ void SplineCursor_Advance(void *cursor, int timeValue, int hardReset, int resetS
   *((float *) (((char *) cursor) + 0xC)) = output;
 }
 
-void fn_802662D8(float *params, float *outPoint, float *basePoint, float *direction, int count) {
+void adjustCameraPositionAlongDirection(float *params, float *outPoint, float *basePoint, float *direction, int count) {
     float dot;
     float weight;
     float factor;

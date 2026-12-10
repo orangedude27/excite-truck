@@ -694,7 +694,7 @@ extern "C" void *isPhysicsReady(void);
 extern "C" void NoiseWalk_Advance(void *, int, void *);
 extern "C" void fn_80266070(void *, void *, void *, void *);
 extern "C" void SplineCursor_Advance(void *, int, void *, int, float);
-extern "C" void fn_802662D8(void *, void *, void *, void *, void *);
+extern "C" void adjustCameraPositionAlongDirection(void *, void *, void *, void *, void *);
 extern "C" void fn_80266388(void *, void *, void *, void *, void *);
 extern "C" void invalidateIndex(void *);
 extern "C" int probeGroundSurface(void *, void *);
@@ -946,7 +946,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
             }
             lbl_8055F54C = e->mode;
             if (e->flags & 1)
-                fn_802662D8(o + 0x178, o + 0x7C, o + 0x7C, o + 0x70, o + 0x4C);
+                adjustCameraPositionAlongDirection(o + 0x178, o + 0x7C, o + 0x7C, o + 0x70, o + 0x4C);
             if (e->flags & 4)
                 fn_80266388(o + 0x188, isPhysicsReady(), o + 0x58, e, *(void **)(o + 0x140));
             if (e->flags & 8) {
