@@ -431,35 +431,39 @@ void updateCreditsTimer(void *obj) {
     extern int creditsGateIsOpen(void);
     extern void requestFadeResult(void *, int);
     extern void requestSpeakerRefreshSkip(void);
-    float value;
-    float clamped;
-    float delta;
+#define sZeroFloor lbl_80563BF0 /* 0.0f, the shared float constant */
+    float absTimer;
+    float dt;
+    float field;
     float minValue;
 
-    /* If the timer/counter at +0x1C has reached zero, clear state and run callback; then decay fields at +0x18,+0x20,+0x1C by frame delta down to min. */
-    value = (float)__fabs((double)*(float *)((char *)obj + 0x1C));
-    if (value <= s_floatEpsilon[0]) {
+    /* When the timer (+0x1C) has reached zero, request the fade-out and skip the next
+     * speaker refresh; then decay the gate (+0x18) and timer (+0x1C) by the frame delta
+     * (never below zero), accumulating the credits clock (+0x20) while the gate is open. */
+    absTimer = (float)__fabs((double)*(float *)((char *)obj + 0x1C));
+    if (absTimer <= s_floatEpsilon[0]) {
         requestFadeResult(obj, 0);
         requestSpeakerRefreshSkip();
     }
-    value = getFrameDeltaTime();
-    clamped = *(float *)((char *)obj + 0x18);
-    minValue = lbl_80563BF0;
-    clamped = clamped - value;
-    clamped = minValue > clamped ? minValue : clamped;
-    *(float *)((char *)obj + 0x18) = clamped;
+    dt = getFrameDeltaTime();
+    field = *(float *)((char *)obj + 0x18);
+    minValue = sZeroFloor;
+    field = field - dt;
+    field = minValue > field ? minValue : field;
+    *(float *)((char *)obj + 0x18) = field;
     if (creditsGateIsOpen() != 0) {
-        delta = getFrameDeltaTime();
-        clamped = *(float *)((char *)obj + 0x20);
-        clamped = clamped + delta;
-        *(float *)((char *)obj + 0x20) = clamped;
+        dt = getFrameDeltaTime();
+        field = *(float *)((char *)obj + 0x20);
+        field = field + dt;
+        *(float *)((char *)obj + 0x20) = field;
     }
-    delta = getFrameDeltaTime();
-    clamped = *(float *)((char *)obj + 0x1C);
-    minValue = lbl_80563BF0;
-    clamped = clamped - delta;
-    clamped = minValue > clamped ? minValue : clamped;
-    *(float *)((char *)obj + 0x1C) = clamped;
+    dt = getFrameDeltaTime();
+    field = *(float *)((char *)obj + 0x1C);
+    minValue = sZeroFloor;
+    field = field - dt;
+    field = minValue > field ? minValue : field;
+    *(float *)((char *)obj + 0x1C) = field;
+#undef sZeroFloor
 }
 
 #pragma push
