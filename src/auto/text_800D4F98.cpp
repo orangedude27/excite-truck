@@ -770,6 +770,8 @@ extern "C" void* __dt__Q36nw4hbm3lyt4PaneFv(void*, unsigned int);
 extern "C" const char lbl_8031F540[];
 extern "C" const char lbl_8031F510[];
 extern "C" const char lbl_8031F534[];
+#define sLinkListHFile lbl_8031F534       /* "LinkList.h" */
+#define sPointerNonnullMsg lbl_8031F510  /* "NW4HBM:Pointer must not be NULL (p)" */
 extern "C" int strcmp(const char*, const char*);
 struct Vec2 { float x, y; };
 struct Size { float x, y; };
