@@ -548,7 +548,7 @@ extern void fn_80261A40(s32);
 extern s32 selectorMoveCursorUp(void);
 extern s32 selectorMoveCursorDown(void);
 extern s32 selectorOpenGroup(void *);
-extern s32 fn_802610C8(void);
+extern s32 selectorOpenItemDetails(void);
 extern s32 selectorCloseGroup(void);
 #pragma push
 #pragma small_data on
@@ -653,7 +653,7 @@ extern "C" void fn_80260954(s32 arg0) {
           fn_80261688(&frame.objects[13], 0x126, 0, (s32)selectorMoveCursorUp);
           fn_80261688(&frame.objects[14], 0x128, 0, (s32)selectorMoveCursorDown);
           fn_80261688(&frame.objects[15], 0xD, -2, (s32)selectorOpenGroup);
-          fn_80261688(&frame.objects[16], 0x121, 0, (s32)fn_802610C8);
+          fn_80261688(&frame.objects[16], 0x121, 0, (s32)selectorOpenItemDetails);
           fn_80261688(&frame.objects[17], 0x1B, -1, (s32)selectorCloseGroup);
           fn_80260E04((s32 *)&frame.objects[18], (s32 *)&lbl_80498F00);
       
@@ -870,7 +870,7 @@ struct SelectorWidget {
 #pragma push
 #pragma cplusplus on
 /* If active, lock, invoke two virtual getters on the current manager object, pass results to handler, then unlock/clear state. */
-extern "C" s32 fn_802610C8(void) {
+extern "C" s32 selectorOpenItemDetails(void) {
     struct Manager {
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual void v3(); virtual void v4(); virtual void v5();
