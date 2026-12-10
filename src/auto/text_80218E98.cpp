@@ -7325,9 +7325,15 @@ extern "C" void fn_80224328(void *self) {
 }
 
 #pragma scheduling invalid_target
+/* Build an intensity-fade widget (vtable gIntensityFadeVtable) over a preallocated UI
+ * object: initialize the base widget from the layout resource, center its screen position,
+ * derive the fade mode and speed from the signed fade rate at resource+0x9C (sign picks the
+ * resting intensity 0.0/0.1, magnitude the ramp speed), seed the start time, take two
+ * identity UI contexts, and load the image art named at resource+0x40, logging a failure
+ * when the handle comes back 0. */
 extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
                              s32 length, s32 *link) {
-    char name[0x100];
+    char imageName[0x100];
 
     ((void *(*)(void *, void *))fn_80218F80)(self, resource);
     *(void **)self = gIntensityFadeVtable;
@@ -7336,34 +7342,34 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
 
     *(f32 *)(self + 0x278) = (f32)*(s32 *)(resource + 0x14);
     *(f32 *)(self + 0x27c) = (f32)*(s32 *)(resource + 0x18);
-    *(u8 *)(self + 0x260) = 0;
-    *(u8 *)(self + 0x261) = 0;
+    *(u8 *)(self + 0x260) = 0;  /* fadingIn */
+    *(u8 *)(self + 0x261) = 0;  /* fadingOut */
 
-    u32 top = *(u32 *)(resource + 0x9c) >> 31;
-    *(u32 *)(self + 0x248) = top;
-    f32 color = (top == 0) ? zeroScalar : lbl_805634B0;
-    *(f32 *)(self + 0x26c) = color;
-    *(f32 *)(self + 0x268) = color;
+    u32 mode = *(u32 *)(resource + 0x9c) >> 31;
+    *(u32 *)(self + 0x248) = mode;
+    f32 restValue = (mode == 0) ? zeroScalar : lbl_805634B0;
+    *(f32 *)(self + 0x26c) = restValue;  /* startValue */
+    *(f32 *)(self + 0x268) = restValue;  /* value */
 
     *(s32 *)(self + 0x254) =
         packCellId(*(s32 *)(self + 4), *(s32 *)(self + 8));
     *(s32 *)(self + 0x258) = 0;
     *(s32 *)(self + 0x25c) = length;
     *(s32 *)(self + 0x250) = initial;
-    s32 flags = *(s32 *)(resource + 0x9c);
-    s32 sign = flags >> 31;
-    *(s32 *)(self + 0x264) = (sign ^ flags) - sign;
+    s32 fadeRate = *(s32 *)(resource + 0x9c);
+    s32 sign = fadeRate >> 31;
+    *(s32 *)(self + 0x264) = (sign ^ fadeRate) - sign;  /* speed = |fade rate| */
 
     *(void **)(self + 0x284) = pushIdentityUIContext();
     *(void **)(self + 0x288) = pushIdentityUIContext();
-    *(f32 *)(self + 0x24c) = 0.0f;
+    *(f32 *)(self + 0x24c) = 0.0f;  /* startTime */
 
     *(s32 *)(self + 0x244) = (link != 0) ? *link : 0;
-    strcpy(name, (char *)(resource + 0x40));
-    s32 handle = ((s32 (*)(void *))gxGetImageArt)(name);
-    *(s32 *)(self + 0x280) = handle;
-    if (handle == 0)
-        Abend_Log(STR_IMAGE_LOAD_FAILED, name);
+    strcpy(imageName, (char *)(resource + 0x40));
+    s32 imageHandle = ((s32 (*)(void *))gxGetImageArt)(imageName);
+    *(s32 *)(self + 0x280) = imageHandle;
+    if (imageHandle == 0)
+        Abend_Log(STR_IMAGE_LOAD_FAILED, imageName);
 
     return self;
 }
