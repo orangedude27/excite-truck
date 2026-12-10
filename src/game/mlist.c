@@ -123,7 +123,7 @@ struct MListEntry {
 
 // qsort comparator for the 4-byte entry pointers in the array at mlist+0x90
 // (installed by MlistSort): orders the entries by their virtual sort key.
-/* qsort comparator: order the MList draw entries by their virtual sort key. */ extern "C" int fn_802CCDC4(void *** __restrict itemA, void *** __restrict itemB) {
+/* qsort comparator: order the MList draw entries by their virtual sort key. */ extern "C" int MlistCompareDrawEntries(void *** __restrict itemA, void *** __restrict itemB) {
     /* qsort comparator: order the MList draw entries by their virtual sort key. */
     MListEntry *entryA = (MListEntry *)*itemA;
     MListEntry *entryB = (MListEntry *)*itemB;
@@ -195,7 +195,7 @@ extern "C" void MlistSort(void *arg0) {
     }
 
     qsort(mlist->entries, mlist->entryCount, sizeof(MListEntry *),
-          (int (*)(const void *, const void *))fn_802CCDC4);
+          (int (*)(const void *, const void *))MlistCompareDrawEntries);
 
     memset(mlist->groups, 0, sizeof(mlist->groups));
 
