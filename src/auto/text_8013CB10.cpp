@@ -424,7 +424,7 @@ extern "C" void drawZoneHudPlayer(void *, int);
 extern "C" s32 isArenaEventActive(void);
   extern "C" u8 *getRegisteredObject(s32);
   extern "C" u32 fn_8013D148(u8 *, f32);
-  extern "C" void *fn_802C6C34(s32);
+  extern "C" void *mrModelGetInstanceGroupList(s32);
   extern "C" void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
   
   // user virtuals start at vtable offset 0x8 (two destructor slots first)
@@ -3832,13 +3832,13 @@ extern "C" void *fn_80142C28(void *manager, void *current) {
 #pragma dont_inline off
 extern "C" void fn_80142C5C(void *out, u8 *car) {
     /* Store (model->0x30 - model->0x2C) into out+0x128, using the model looked up from the car's id at +0x59C. */
-    void *model = fn_802C6C34(*(s32 *)(car + 0x59C));
+    void *model = mrModelGetInstanceGroupList(*(s32 *)(car + 0x59C));
     *(f32 *)((u8 *)out + 0x128) = *(f32 *)((u8 *)model + 0x30) - *(f32 *)((u8 *)model + 0x2C);
 }
 
 extern "C" u8 *getRegisteredObject(s32);
 extern "C" u32 fn_8013D148(u8 *, f32);
-extern "C" void *fn_802C6C34(s32);
+extern "C" void *mrModelGetInstanceGroupList(s32);
 extern "C" u8 *fn_80142C9C(u8 *arg0, s32 arg1) {
     struct Object {
         virtual void f0();

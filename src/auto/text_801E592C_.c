@@ -1,7 +1,7 @@
 #include <types.h>
 #include <revolution/MTX/mtxtypes.h> /* Vec */
 
-extern void *fn_802C6C34(void);
+extern void *mrModelGetInstanceGroupList(void);
 extern float dotProduct3(float, float, float, float, float, float);
 extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
@@ -24,7 +24,7 @@ s32 *fn_801E592C(void) {
     s32 *entry;
 
     /* Find the first table entry whose tag dword is 'MRBN' (0x4D52424E). */
-    tableBase = fn_802C6C34();
+    tableBase = mrModelGetInstanceGroupList();
     count = *(s32 *)((s8 *)tableBase + 0x10);
     for (i = 0; i < count; i++) {
         entry = ((s32 ***)tableBase)[5][i];
@@ -360,16 +360,16 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
   if (arg3 != 0)
   {
     a0 = ((s32 *) arg1)[0];
-    a2 = ((s32 *) arg1)[2];
-    a1 = ((s32 *) arg1)[1];
     a5 = ((s32 *) arg1)[5];
+    a1 = ((s32 *) arg1)[1];
+    a2 = ((s32 *) arg1)[2];
     a3 = ((s32 *) arg1)[3];
     a4 = ((s32 *) arg1)[4];
     a8 = ((s32 *) arg1)[8];
     a6 = ((s32 *) arg1)[6];
     a7 = ((s32 *) arg1)[7];
-    a9 = ((s32 *) arg1)[9];
     a11 = ((s32 *) arg1)[11];
+    a9 = ((s32 *) arg1)[9];
     a10 = ((s32 *) arg1)[10];
     ((s32 *) arg3)[0] = a0;
     ((s32 *) arg3)[1] = a1;
@@ -397,21 +397,21 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
       a1 = a[1];
       a2 = a[2];
       a3 = a[3];
-      a5 = a[5];
       a4 = a[4];
       a8 = a[8];
+      a5 = a[5];
       a6 = a[6];
       a7 = a[7];
-      a9 = a[9];
       a11 = a[11];
+      a9 = a[9];
       a10 = a[10];
       b0 = b[0];
       b2 = b[2];
       b1 = b[1];
       b4 = b[4];
       b3 = b[3];
-      b5 = b[5];
       b6 = b[6];
+      b5 = b[5];
       b7 = b[7];
       b8 = b[8];
       sp38[0] = a0;
@@ -421,8 +421,8 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
       sp38[4] = a4;
       sp38[5] = a5;
       sp38[6] = a6;
-      sp38[7] = a7;
       sp38[8] = a8;
+      sp38[7] = a7;
       sp38[9] = a9;
       sp38[10] = a10;
       sp38[11] = a11;

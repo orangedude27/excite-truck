@@ -67,7 +67,7 @@ extern s32 lbl_8032BEB4[];
 extern void fn_801376A8(s32, s32 *, s32, s32, s32 *);
 extern void fn_80136D20(void *, s32);
 extern s32 getRegisteredObject(s32);
-extern s32 fn_802C6C34(s32);
+extern s32 mrModelGetInstanceGroupList(s32);
 extern void *fn_801B2ED0(s32);
 #pragma push
 #pragma scheduling invalid_target
@@ -396,8 +396,8 @@ s32 fn_80137140(s32 indexA, s32 indexB) {
     /* Return whether cars indexA and indexB are close enough for their collision shapes to touch, testing both separating directions. */
     objA = getRegisteredObject(indexA);
     objB = getRegisteredObject(indexB);
-    modelA = fn_802C6C34(*(s32 *)(objA + 0x59C));
-    modelB = fn_802C6C34(*(s32 *)(objB + 0x59C));
+    modelA = mrModelGetInstanceGroupList(*(s32 *)(objA + 0x59C));
+    modelB = mrModelGetInstanceGroupList(*(s32 *)(objB + 0x59C));
     return separatingAxisTest((void *)(objA + 0x3C), (void *)(objB + 0x3C), *(f32 *)(modelA + 0x40), *(f32 *)(modelB + 0x3C)) &&
            separatingAxisTest((void *)(objB + 0x3C), (void *)(objA + 0x3C), *(f32 *)(modelB + 0x40), *(f32 *)(modelA + 0x3C));
 }
@@ -576,7 +576,9 @@ extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) 
     s32 index;
     s32 temp;
     CompareMethod *method;
-    *(void **)(arg0 + 4) = (void *)arg3;
+    s32 *temp2;
+    temp2 = (s32 *)(arg0 + 4);
+    *temp2 = arg3;
     length = *(s32 *)arg0;
     method = (CompareMethod *)arg2;
     start = 0;

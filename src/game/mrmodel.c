@@ -1244,7 +1244,7 @@ void fn_802C6C30(void) { }
 /* Public accessor used across the game: hand an instance id to MRModel_GetInstanceGroupList and
  * return the model instance's group list (the +0x4 field of its 0x10-byte record)
  * as an opaque pointer. */
-void *fn_802C6C34(int instanceId) { return (void *)MRModel_GetInstanceGroupList(instanceId); }
+void *mrModelGetInstanceGroupList(int instanceId) { return (void *)MRModel_GetInstanceGroupList(instanceId); }
 
 #pragma scheduling invalid_target
 /* Decrement the instance refcount; when it reaches zero, release each display-node reference in the instance's group/element tables and clear the group and link pointers. */ void MRModel_ReleaseInstance(int modelId) {
@@ -2091,7 +2091,7 @@ void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask,
             fn_802D6C4C(extraScale);
             fn_802DB2BC(node.status);
             MRModelSetTransform((void *)transform);
-            groupList = fn_802C6C34(instanceId);
+            groupList = mrModelGetInstanceGroupList(instanceId);
             for (i = 0; i < *(int *)groupList; i++) {
                 char *item = *(char **)((char *)groupList + 4) + i * 0x10;
                 if (groupMask & (1 << *(int *)item)) {

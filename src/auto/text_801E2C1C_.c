@@ -34,7 +34,7 @@ int getMRJTItemByIndex(void *archiveCtx, int index, void **outName, void **outVa
 #pragma scheduling invalid_target
     /* Get the name and value pointers of the MRJT item at index in the sound
      * archive; returns 1 on success, 0 if no matching group or item exists. */
-    int archive = fn_802C6C34();
+    int archive = mrModelGetInstanceGroupList();
     int groupCount = *(int *)(archive + 0x10);
     int groupOffset = 0;
     while (groupCount > 0) {
@@ -131,7 +131,7 @@ extern const char sItemNameFormat[3];
 
     off = 0;
     zero = 0;
-    archive = (struct Archive *)fn_802C6C34();
+    archive = (struct Archive *)mrModelGetInstanceGroupList();
     groupIndex = zero;
     groupOffset = off;
     while (groupIndex < archive->groupCount) {

@@ -1247,7 +1247,7 @@ __declspec(section ".sdata") extern char lbl_8055AFFC[], lbl_8055B000[], lbl_805
 extern int fn_8012C33C(void *);
 extern void releaseValueFile(void *);
 extern int fn_801E320C(int, int);
-extern void *fn_802C6C34(int);
+extern void *mrModelGetInstanceGroupList(int);
 extern void fn_80297988(void *);
 extern int fn_802002D4(int, int, int);
 extern int createXrayContext(int);
@@ -1356,7 +1356,7 @@ loop16:
         }
         *(int *)((char *)arg0 + 0x480) = j2;
         if (j2 > 0) {
-            obj = fn_802C6C34(*(int *)((char *)arg0 + 0x400));
+            obj = mrModelGetInstanceGroupList(*(int *)((char *)arg0 + 0x400));
             fmag = PSVECMag((char *)obj + 0x20);
             *(float *)((char *)arg0 + 0x484) = *(float *)((char *)obj + 0x1C) + fmag;
             ((void (*)(void *))fn_80297988)(arg0);
