@@ -1156,29 +1156,32 @@ extern "C" void *fn_802997F4(void *slots, int id) {
 extern "C" void fn_802C8E00(int arg0, int arg1, float farg0, float farg1, float farg2, float farg3, float farg4);
 extern float lbl_805645E0;
 extern float lbl_80564590, lbl_8056459C, lbl_805645E0;
-extern "C" void drawEffectSlotElements(void* arg0, int arg1) {
-    /* Draw up to 4 elements for an entry when its scaled alpha value is >= 1. */
-    char* var_r31 = (char*)arg0 + (arg1 << 6);
-    int temp_r0 = (int)(255.0f * *(float*)(var_r31 + 0x3C));
-    if (temp_r0 >= 1) {
-        int var_r30 = temp_r0 << 24;
-        int var_r29 = 0;
+/* Draw up to four 0xC-byte elements of one 0x40-byte effect slot when the slot's
+ * +0x3C alpha scaled by 255 is >= 1: each element's three floats go to fn_802C8E00
+ * with the slot color (alpha << 24), a mirror sign that is -1 for elements 2-3,
+ * and two 1.0/0.0 flag floats (flagA = bit0, flagB = NOT bit1). */
+extern "C" void drawEffectSlotElements(void *effects, int slotIndex) {
+    char *elementPtr = (char *)effects + (slotIndex << 6);
+    int alphaByte = (int)(255.0f * *(float *)(elementPtr + 0x3C));
+    if (alphaByte >= 1) {
+        int color = alphaByte << 24;
+        int i = 0;
         do {
-            float var_f4;
-            float var_f5;
-            if (var_r29 & 1) var_f4 = lbl_80564590;
-            else var_f4 = lbl_8056459C;
-            if (var_r29 & 2) var_f5 = lbl_8056459C;
-            else var_f5 = lbl_80564590;
-            int t = var_r29 ^ 1;
-            int temp_r3 = t >> 1;
-            t &= var_r29;
-            t = temp_r3 - t;
-            fn_802C8E00(var_r30, (unsigned int)t >> 31,
-                *(float*)(var_r31 + 4), *(float*)(var_r31 + 8), *(float*)(var_r31 + 0xC), var_f4, var_f5);
-            var_r29++;
-            var_r31 += 0xC;
-        } while (var_r29 < 4);
+            float flagA;
+            float flagB;
+            if (i & 1) flagA = lbl_80564590;
+            else flagA = lbl_8056459C;
+            if (i & 2) flagB = lbl_8056459C;
+            else flagB = lbl_80564590;
+            int flip = i ^ 1;
+            int flipHalf = flip >> 1;
+            flip &= i;
+            flip = flipHalf - flip;
+            fn_802C8E00(color, (unsigned int)flip >> 31,
+                *(float *)(elementPtr + 4), *(float *)(elementPtr + 8), *(float *)(elementPtr + 0xC), flagA, flagB);
+            i++;
+            elementPtr += 0xC;
+        } while (i < 4);
     }
 }
 
