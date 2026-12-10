@@ -81,6 +81,13 @@ typedef struct StatSlot {
 /* the record count a slot is saved with, at the head of the slot */
 #define STAT_SAVED_COUNT(slot)                                             \
     (*(s32 *)((u8 *)gStatBuffer + (slot) * STAT_SLOT_SIZE + 0x6E00))
+/* inside each slot: the saved record count, then the StatRecord table */
+#define STAT_SAVED_COUNT_OFFSET  0x6E00
+#define STAT_RECORD_TABLE_OFFSET 0x6E04
+#define STAT_RECORD_TABLE_COUNT  0xF0   /* StatRecords per slot table */
+/* the shared record table just past the four slots (== 4 * STAT_SLOT_SIZE);
+ * findContestRecord uses it when asked for a negative slot */
+#define STAT_GLOBAL_RECORD_TABLE 0x36B10
 #define STAT_FIRST_LOAD lbl_8055D5D8 /* set until the first load is reported */
 
 /* One row of a contest record's ranking list (StatRecord.entries, stride 0x14);
