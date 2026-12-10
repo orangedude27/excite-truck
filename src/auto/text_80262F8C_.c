@@ -403,7 +403,7 @@ extern f32 millisecondsPerSecond;
 extern f32 lbl_80563BE8;
 extern f32 lbl_80563BEC;
 extern s32 KERNEL_GetTimeMs(void);
-extern s32 fn_802E8528(s32, f32, f32);
+extern s32 RjoySetRumbleLevel(s32, f32, f32);
 /* Destroys this object: installs its vtable, releases the owned resource at +0x18,
  * clears it, and optionally deletes the object; returns this. */
 void *fn_80263740(void *this, s32 deleting) {
@@ -580,7 +580,7 @@ s32 handleToggleSwitchInput(void *item, s32 inputCode) {
 #pragma fp_contract on
 void fn_80263AB4(void *self) {
     /* After KERNEL_GetTimeMs ticks (ms) exceed the start time at +0x2C by 0.5s, fades
-       the handle at +0x24 to (0,0) via fn_802E8528, else to (1,0). Mirrors active
+       the handle at +0x24 to (0,0) via RjoySetRumbleLevel, else to (1,0). Mirrors active
        selection (lbl_8055F434 == id at +0x20) into flags at +0x1C/+0x29. */
     f32 nowMs = (f32)KERNEL_GetTimeMs();
     f32 fadeA;
@@ -591,9 +591,9 @@ void fn_80263AB4(void *self) {
         fadeA = lbl_80563BD4;
         fadeB = lbl_80563BEC;
         handle = *(s32 *)((u8 *)self + 0x24);
-        ((s32 (*)(s32, f32, f32))fn_802E8528)(handle, fadeA, fadeB);
+        ((s32 (*)(s32, f32, f32))RjoySetRumbleLevel)(handle, fadeA, fadeB);
     } else {
-        ((s32 (*)(s32, f32, f32))fn_802E8528)(
+        ((s32 (*)(s32, f32, f32))RjoySetRumbleLevel)(
             *(s32 *)((u8 *)self + 0x24), lbl_80563BEC, lbl_80563BEC);
     }
 

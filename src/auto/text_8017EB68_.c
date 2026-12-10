@@ -746,7 +746,7 @@ void fn_8017ED00(f32 dt) {
 extern int isPhysicsReady(void);
 extern int isReplayMode(void);
 extern int fn_801C5B60(void);
-extern void fn_802E8528(int, float, float);
+extern void RjoySetRumbleLevel(int, float, float);
 extern void fn_802E85A8(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);
 extern float lbl_8055A334;
@@ -772,7 +772,7 @@ extern float lbl_80561C60;
             float rawY = *(float *)((char *)obj + 0x328);
             float absY = __fabs(rawY);
             float absScaledX = __fabs(scaledX);
-            fn_802E8528(*(int *)((char *)obj + 8), lbl_80561C60 * absScaledX, absY);
+            RjoySetRumbleLevel(*(int *)((char *)obj + 8), lbl_80561C60 * absScaledX, absY);
         }
     } else ((void (*)(int))fn_802E8518)(*(int *)((char *)obj + 8));
 }
@@ -2093,7 +2093,7 @@ unsigned char fn_8018184C(void *object) { return ((struct Di718 *)object)->flag3
 extern int isPhysicsReady(void);
 extern int isReplayMode(void);
 extern int fn_801C5B60(void);
-extern void fn_802E8528(int, float, float);
+extern void RjoySetRumbleLevel(int, float, float);
 extern void fn_802E85A8(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);
 extern float lbl_8055A334;

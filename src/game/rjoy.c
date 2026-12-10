@@ -36,7 +36,7 @@ extern int wpadAllocTag;
 extern int gWpadAllocCount;
 extern unsigned char gRjoyMotorEnabled;
 extern char ConfigGetWpadMotorMode(void);
-  void fn_802E8528(int, float, float);
+  void RjoySetRumbleLevel(int, float, float);
 /* Stub for the rjoy input-filter predicate (called with a controller channel):
    always returns 0, so this filter path never marks input as filtered. */
 int fn_802E77B8(void) { return 0; }
@@ -666,7 +666,7 @@ unsigned char RjoyIsPadConnected(int controller) {
  * so it stores the small centering level in that controller's state record. */
 void fn_802E8518(int controllerIndex) {
 #define RJOY_ZERO lbl_80565164 /* 0.0f */
-    fn_802E8528(controllerIndex, RJOY_ZERO, RJOY_ZERO);
+    RjoySetRumbleLevel(controllerIndex, RJOY_ZERO, RJOY_ZERO);
 #undef RJOY_ZERO
 }
 
@@ -679,7 +679,7 @@ void fn_802E8524(void) {}
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_802E8528(int controllerIndex, float level, float unused) {
+void RjoySetRumbleLevel(int controllerIndex, float level, float unused) {
 #define gWiimoteStateTable lbl_80505978
     /* Sets a controller's rumble force: scale the 0..1 level to 16 bits, clamp
      * to 0..0xFFFF and store at +0xB0 of its Wiimote state record (arg 3 unused). */
