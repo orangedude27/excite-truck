@@ -207,11 +207,9 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
     float f31, f30, f29, f5, sq;
     char *obj;
     void *sub;
+    float temp;
     fn_8017B0F8();
-    f5 = 4.45f * *(float *)(b + 0x24) / 0.0254f;
-    f31 = *(float *)(b + 0x2C);
-    f30 = 0.0254f * *(float *)(b + 0x20);
-    sq = *(float *)(b + 0x28) * *(float *)(b + 0x28);
+    sq = *(float *)(b + 0x28) * *(float *)(b + 0x28); f30 = 0.0254f * *(float *)(b + 0x20); f31 = *(float *)(b + 0x2C); temp = 4.45f * *(float *)(b + 0x24) / 0.0254f; f5 = temp;
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
