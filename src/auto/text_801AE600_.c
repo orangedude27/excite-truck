@@ -6,7 +6,7 @@ extern int lbl_80435780[];
 extern float fn_801AF9EC(int, float *);
 extern void *getRaceResultByIndex(int);
 extern void recordPlacingCallback();
-extern int *lbl_8055E624;
+extern int *gRaceResultTable;
 extern unsigned char *getCarRecord(int);
 extern int fn_801B8728(void);
 extern int fn_801B2C70(void *);
@@ -42,7 +42,7 @@ extern void fn_801AFA20(void);
  *   +0x040  lbl_80435780: the competitor table (CompetitorTable)
  * and it points at the tables the race allocates on the heap:
  *   gCarLapTable "CarLapTable"      8 slots, a LapResultTable (0x1F5 laps) each
- *   lbl_8055E624 "RaceResultTable"  { RaceResult *records; s32 count; }
+ *   gRaceResultTable "RaceResultTable"  { RaceResult *records; s32 count; }
  *   lbl_8055E628 "RecordMgr"        handle the stubbed event callbacks take.
  */
 typedef struct {
@@ -135,7 +135,7 @@ void assignRaceResultPoints(int context) {
     topScores.bestScore = -1;
     topScores.numTied = 0;
     for (scanIndex = 0, byteOffset = 0; scanIndex < lbl_80435780[0x3C0 / 4]; byteOffset += 0x1C, scanIndex++) {
-        record = (char *)*lbl_8055E624 + byteOffset;
+        record = (char *)*gRaceResultTable + byteOffset;
         if (isRaceResultActive(record) != 0) {
             if (*(short *)(record + 0x14) >= topScores.bestScore) {
                 if (*(short *)(record + 0x14) > topScores.bestScore) {
@@ -147,7 +147,7 @@ void assignRaceResultPoints(int context) {
         }
     }
     for (recordIndex = 0, scanIndex = 0; recordIndex < lbl_80435780[0x3C0 / 4]; scanIndex += 0x1C, recordIndex++) {
-        resultRecord = (char *)*lbl_8055E624 + scanIndex;
+        resultRecord = (char *)*gRaceResultTable + scanIndex;
         if (isRaceResultActive(resultRecord) != 0) {
             *(short *)(resultRecord + 0x10) = getPointsForPlacing(context, *(short *)(resultRecord + 0xC));
             *(short *)(resultRecord + 0x12) = 0;
@@ -244,8 +244,8 @@ void fn_801AE928(void) {
     index = 0;
     offset = 0;
     while (index < count) {
-        if (index < lbl_8055E624[1]) {
-            entry = (char *)lbl_8055E624[0] + offset;
+        if (index < gRaceResultTable[1]) {
+            entry = (char *)gRaceResultTable[0] + offset;
             if (!isRaceResultActive(entry)) {
                 fn_801AE874((unsigned short *)(entry + 0xE), 1);
                 *(unsigned short *)(entry + 0xE) |= 8;
@@ -264,7 +264,7 @@ float fn_801AE9E0(int competitorIndex, float *outValue) {
     /* Returns a competitor's stored lap/time value, optionally writing a derived inverse value to outValue. */
     char *entry;
     if (outValue != 0) *outValue = lbl_80562560;
-    entry = (char *)lbl_8055E624[0] + competitorIndex * 0x1C;
+    entry = (char *)gRaceResultTable[0] + competitorIndex * 0x1C;
     if (isRaceResultActive(entry)) {
         if (outValue != 0) *outValue = lbl_8055E630 / *(float *)(entry + 8);
         return *(float *)(entry + 8);
@@ -363,7 +363,7 @@ void fn_801AEBD0(void)
   int remainder;
   for (i = 0; i < ((char) count); i++)
   {
-    short *item = (short *) ((*lbl_8055E624) + (i * 0x1C));
+    short *item = (short *) ((*gRaceResultTable) + (i * 0x1C));
     value -= item[0x14 / 2];
   }
 
@@ -373,14 +373,14 @@ void fn_801AEBD0(void)
     int offset;
     for (i = 0, offset = 0; i < (*((volatile int *) (((char *) lbl_80435780) + 0x3C0))); i++, offset += 0x1C)
     {
-      char *entry = ((char *) (*((volatile int *) lbl_8055E624))) + offset;
+      char *entry = ((char *) (*((volatile int *) gRaceResultTable))) + offset;
       short type = *((short *) (entry + 0xC));
       if (type < 4)
       {
         *((short *) (entry + 0x14)) += share;
         if (type == 1)
         {
-          *((short *) ((((char *) (*((volatile int *) lbl_8055E624))) + offset) + 0x14)) += remainder;
+          *((short *) ((((char *) (*((volatile int *) gRaceResultTable))) + offset) + 0x14)) += remainder;
         }
       }
     }
@@ -442,7 +442,7 @@ void fn_801AED74(void)
   register int zero;
   if ((*((unsigned char *) (&lbl_8055E634))) == 0)
   {
-    base = lbl_8055E624;
+    base = gRaceResultTable;
     i = 0;
     value = lbl_80562558;
     offset = 0;
@@ -614,7 +614,7 @@ void fn_801AEF28(Src *arg0)
     }
 
   }
-  lbl_8055E624 = q;
+  gRaceResultTable = q;
   lbl_8055E628 = ((int (*)(void *)) fn_801AFA20)(arg0); } while (0);
   {
     Ent78 *dst = (Ent78 *) (((char *) lbl_80435740) + 0x40);
@@ -720,7 +720,7 @@ void fn_801AF598(void) {
     }
     {
         register int **raceResultTable;
-        raceResultTable = (int **)lbl_8055E624;
+        raceResultTable = (int **)gRaceResultTable;
         gCarLapTable = 0;
         if (raceResultTable != 0) {
             freeNewArrayBlock((void *)*raceResultTable);
@@ -728,7 +728,7 @@ void fn_801AF598(void) {
             fn_80128668(raceResultTable);
         }
     }
-    lbl_8055E624 = 0;
+    gRaceResultTable = 0;
 }
 #pragma scheduling on
 
@@ -740,7 +740,7 @@ void fn_801AF65C(void) {
     int index = 0;
 
     while (index < tableBase[0x3C0 / 4]) {
-        char *entry = (char *)lbl_8055E624[0] + entryOffset;
+        char *entry = (char *)gRaceResultTable[0] + entryOffset;
         if (isRaceResultActive(entry) && *getCarRecord(index)) {
             *(unsigned short *)(entry + 0xE) |= 2;
         }
@@ -792,7 +792,7 @@ void fn_801AF6FC(void)
 
   if (notTwo == 0)
   {
-    ((void (*)(int, int, int)) fn_801AFAB4)(lbl_8055E628, lbl_8055E624[0], lbl_8055E624[1]);
+    ((void (*)(int, int, int)) fn_801AFAB4)(lbl_8055E628, gRaceResultTable[0], gRaceResultTable[1]);
   }
   if (mode == 1)
   {
@@ -814,7 +814,7 @@ void fn_801AF6FC(void)
     {
       short index = *sorted;
       short rankValue = rank + 1;
-      *((short *) ((((char *) lbl_8055E624[0]) + (index * 0x1C)) + 0xC)) = rankValue;
+      *((short *) ((((char *) gRaceResultTable[0]) + (index * 0x1C)) + 0xC)) = rankValue;
     }
 
   }
@@ -822,7 +822,7 @@ void fn_801AF6FC(void)
   assignRaceResultPoints((int) fn_80137C4C());
   if (notTwo == 0)
   {
-    ((void (*)(int, int, int)) fn_801AFAB8)(lbl_8055E628, lbl_8055E624[0], lbl_8055E624[1]);
+    ((void (*)(int, int, int)) fn_801AFAB8)(lbl_8055E628, gRaceResultTable[0], gRaceResultTable[1]);
   }
   reportLapCompetitorPlacing(mode);
   if (mode == 1)
@@ -845,8 +845,8 @@ void fn_801AF6FC(void)
 void *getRaceResultByIndex(int index) {
     void *entry = 0;
 
-    if (index < lbl_8055E624[1]) {
-        entry = (char *)lbl_8055E624[0] + index * 0x1C;
+    if (index < gRaceResultTable[1]) {
+        entry = (char *)gRaceResultTable[0] + index * 0x1C;
         if (!isRaceResultActive(entry)) {
             entry = 0;
         }
@@ -974,7 +974,7 @@ extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
 extern float lbl_80435740[];
-extern int *lbl_8055E624;
+extern int *gRaceResultTable;
 extern unsigned char *getCarRecord(int);
 extern int fn_801B8728(void);
 extern int fn_801B2C70(void *);
