@@ -8705,17 +8705,17 @@ extern "C" void fn_800C3088(volatile s32 *out, const volatile s32 *a, const vola
 }
 
 #pragma dont_inline applySynthStages
-extern "C" void applySynthStages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Synthesize a 30-sample stereo frame at out[index]: one synthSamplePair from the table with primary coefficients, then one synthSampleBlock from the secondary table; mode==0 writes with wider spacing (out+4) and mirrored layout. */ extern "C" void applySynthStages(s32 table, s32 out, s32 index, s32 mode) {
     /* Apply two synthesis/filter stages with mode-dependent output offset (arg3 == 0 uses wider spacing). */
     typedef void (*Fn3960)(void *, void *, s32, s32, s32, s32);
 
-    if (arg3 == 0) {
-        ((Fn3960)synthSamplePair)((void *)arg0, synthCoefsPrimary, arg2, arg1, 0x3FF, arg3);
-        synthSampleBlock((void *)arg0, synthCoefsBlock, arg2 + 1, arg1 + 4, arg3);
+    if (mode == 0) {
+        ((Fn3960)synthSamplePair)((void *)table, synthCoefsPrimary, index, out, 0x3FF, mode);
+        synthSampleBlock((void *)table, synthCoefsBlock, index + 1, out + 4, mode);
         return;
     }
-    ((Fn3960)synthSamplePair)((void *)arg0, synthCoefsPrimary, arg2, arg1, 0x3FF, arg3);
-    synthSampleBlock((void *)arg0, synthCoefsBlock, arg2 + 1, arg1 + 2, arg3);
+    ((Fn3960)synthSamplePair)((void *)table, synthCoefsPrimary, index, out, 0x3FF, mode);
+    synthSampleBlock((void *)table, synthCoefsBlock, index + 1, out + 2, mode);
 }
 
 #pragma use_lmw_stmw on
