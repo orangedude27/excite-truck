@@ -47,7 +47,7 @@ s32 fn_801DDE78(void) {
 /**
  * Returns the address of the active vehicle's tunable-parameter block: the
  * vehicle value from fn_801DDE78 plus the 0x32C block offset. The caller
- * passes it to fn_801DDFE8 to reset the vehicle's tuning floats.
+ * passes it to syncSuspensionTuning to reset the vehicle's tuning floats.
  */
 s32 fn_801DDEAC(void) {
     return activeVehicle() + TUNE_BLOCK_OFFSET;
@@ -121,7 +121,7 @@ void fn_801DDF0C(void)
 #pragma push
 #pragma processor 750
 /* Copies two float blocks forward by 0x24 bytes (0x80..0xA0 -> 0xA4..0xC4, 0xC8..0xE8 -> 0xEC..0x10C). */
-void fn_801DDFE8(void* obj) {
+void syncSuspensionTuning(void* obj) {
     float temp_e8; float temp_e4; float temp_e0; float temp_dc;
     float temp_d8; float temp_d4; float temp_d0; float temp_cc; float temp_c8;
     float temp_a0; float temp_9c; float temp_98; float temp_94; float temp_90;
@@ -426,7 +426,7 @@ extern void applyVehicleTuning(s32);
                 limit = entry->min;
                 *value = (limit > x) ? limit : x;
             }
-            fn_801DDFE8((void *)fn_801DDEAC());
+            syncSuspensionTuning((void *)fn_801DDEAC());
             applyVehicleTuning(vehicle);
         }
         break;
