@@ -733,9 +733,7 @@ extern s32 lbl_802F96CC[];
 extern s32 fn_801B4428(u32 *, u32 *);
 extern void *fn_801B447C(void *, void *, s32);
 extern void qsort(void *, u32, u32, s32 (*)(u32 *, u32 *));
-#pragma push
-#pragma cplusplus on
-extern "C" void fn_801B4204(void *arg0) {
+void fn_801B4204(void *arg0) {
     s32 key;
     s32 a;
     s32 b;
@@ -769,7 +767,6 @@ extern "C" void fn_801B4204(void *arg0) {
     qsort(base + 0x48, 0x2B, 0x10, fn_801B4428);
     *(void **)(base + 0x2F8) = fn_801B447C(arg0, base + 0x48, 0x2B);
 }
-#pragma pop
 
 #pragma push
 #pragma processor 750
