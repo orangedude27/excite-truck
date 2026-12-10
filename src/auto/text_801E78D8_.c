@@ -15,7 +15,7 @@ extern long *operatorNewArray(long, void *);
 extern void fn_8001255C(const char *, float);
 extern void fn_8000D878(void);
 extern void Abend_Log(const char *, ...);
-extern void fn_802ECC18(long);
+extern void HomeMenu_setMode(long);
 extern void fn_801E89FC(void);
 extern void fn_801E9564(long);
 extern void KERNEL_GetTimeUs(void);
@@ -166,7 +166,7 @@ void fn_801E7984(long arg0) {
     fn_802023D4(); PumpSystemTasks(); fn_800125D4(strings + 0x4c, 1);
     fn_8000D878(); fn_802C2C60(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
     Abend_Log(strings + 0x60, KERNEL_GetTimeMs() - start);
-    fn_802ECC18(1); PumpSystemTasks();
+    HomeMenu_setMode(1); PumpSystemTasks();
 }
 #pragma scheduling on
 
@@ -212,7 +212,7 @@ void fn_801E7C1C(long sceneData) {
     public:
         virtual void finalizeObject(long); /* first virtual method, vtable+8 */
     };
-    extern void fn_802ECC18(long);
+    extern void HomeMenu_setMode(long);
     extern void fn_80203FE8(void);
     extern void fn_802025D8(void);
     extern void fn_802C2C6C(void);
@@ -265,7 +265,7 @@ void fn_801E7C1C(long sceneData) {
     long index;
     WorldObject *obj;
 
-    fn_802ECC18(0);
+    HomeMenu_setMode(0);
     fn_801E797C();
     fn_80203FE8();
     fn_802025D8();

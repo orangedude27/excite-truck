@@ -42,7 +42,7 @@ extern "C" s32 lbl_80563430;
 extern "C" f32 lbl_80563438;
 extern "C" f32 lbl_8056343C;
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" void fn_802ECC18(int);
+extern "C" void HomeMenu_setMode(int);
 extern "C" void fn_8022D2BC(s32, s32);
 extern "C" void fn_8022D7C4(s32, s32);
 extern "C" void fn_8022DB94(s32, s32);
@@ -441,7 +441,7 @@ extern "C" void fn_80211690(s32 arg0) {
     r25 = (const char *)&lbl_8055B718;
     if (isZero != 0) r25 = base + 0x280;
     Abend_Log(base + 0x28C, r25, (fn_80128314(0) - lbl_8055EF18) / 1024);
-    fn_802ECC18(1);
+    HomeMenu_setMode(1);
 }
 
 #pragma use_lmw_stmw off
@@ -465,7 +465,7 @@ extern "C" void shutdownUISubsystem(int mode) {
 #define s_artSets         lbl_80490528 /* 3 x 4 art sets loaded by name, 0 when not loaded */
 #define s_heapBytesAtInit lbl_8055EF18 /* heap in use when fn_80211690 set the UI up */
 
-    fn_802ECC18(0); /* home-menu mode: the normal shutdown message */
+    HomeMenu_setMode(0); /* home-menu mode: the normal shutdown message */
     isMinimalShutdown = (mode == 0);
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 4; j++) {

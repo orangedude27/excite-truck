@@ -30,7 +30,7 @@ extern void Abend_Panic(const char *, ...);
 extern const char lbl_80341354[]; /* "Can't set %d players.  That's crazy." */
 extern s32 lbl_8055BB30;
 extern s32 Difficulty_ReadBool(s32, s32, s32);
-extern void fn_802ECC18(s32);
+extern void HomeMenu_setMode(s32);
 extern void fn_802445FC(s32, s32, s32);
 extern void fn_8020A634(void);
 extern void fn_8027B77C(void);
@@ -72,7 +72,7 @@ void fn_8023B77C(void) {
 /* Initialize and run one game context frame sequence, preparing buffers/state used by subsequent systems. */
 void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
     s32 tempBuf[16];
-    fn_802ECC18(0);
+    HomeMenu_setMode(0);
     fn_802445FC(arg1, arg2, arg3);
     fn_8023B77C();
     fn_8020A634();

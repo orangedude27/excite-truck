@@ -408,7 +408,7 @@ char HomeMenu_isActive(void) {
     return HomeMenu_active;
 }
 
-void fn_802ECC18(u8 mode) {
+void HomeMenu_setMode(u8 mode) {
     /* Set the home-menu mode flag; zero selects the normal shutdown message. */
     gHomeMenuMode = mode;
 }
