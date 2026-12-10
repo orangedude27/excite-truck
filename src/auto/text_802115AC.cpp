@@ -2184,9 +2184,7 @@ extern "C" void fn_80214FD8(s32 title, s32 message) {
 }
 
 #pragma push
-#pragma dont_inline on
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 #pragma small_data on
 extern "C" s32 lbl_802F9ECC[];
 extern "C" char lbl_8033D420[];
@@ -2195,7 +2193,6 @@ extern "C" char lbl_8055B824;
 extern "C" char lbl_8055B830;
 extern "C" char lbl_8055B838;
 extern "C" char lbl_8055B83C;
-#pragma optimization off
 extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct { s32 f0, f1, f2, f3, f4; } Ctx802;
     s32 stack[47];
