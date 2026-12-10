@@ -382,7 +382,7 @@ check:
 
 #pragma pop
 __declspec(section ".data") extern unsigned char lbl_8049FEE0;
-extern char rddefaultNamePtr, lbl_8055C63C, houseCameraName;
+extern char rddefaultNamePtr, cameraNameKey, houseCameraName;
 extern void initCameraEntryFromConfig(void *, void *, int);
 extern int stricmp(const char *, const char *);
 extern char *strncpy(char *, const char *, unsigned int);
@@ -433,7 +433,7 @@ extern "C" void registerCameraEntry(void *camera, int defaultName) {
         /* the object's parameter called key, or defaultValue when it has none */
         virtual char *getString(const char *key, int defaultValue);
     };
-    char *name = ((CameraParams *)camera)->getString(&lbl_8055C63C /* "name" */, defaultName);
+    char *name = ((CameraParams *)camera)->getString(&cameraNameKey /* "name" */, defaultName);
     int i = lbl_8055F5A0;
     struct CameraEntry *entry = (struct CameraEntry *)&lbl_8049FEE0 + i;
     lbl_8055F5A0 = i + 1;
@@ -1207,7 +1207,7 @@ void fn_80277A14(void *arg0, int arg1) {
     *(float *)((char *)entry + 0x20) = config->get((char *)lbl_80347378 + 0x1F0);
     *(float *)((char *)entry + 0x24) = config->get((char *)lbl_80347378 + 0x1FC);
     *(float *)((char *)entry + 0x34) = config->get((char *)&lbl_8055C658);
-    entryName = ((NameDummy *)camera)->getName(&lbl_8055C63C, &lbl_8055C65C);
+    entryName = ((NameDummy *)camera)->getName(&cameraNameKey, &lbl_8055C65C);
     strncpy((char *)entry + 0x38, entryName, 0x10);
     *(unsigned char *)entry = 1;
 }
