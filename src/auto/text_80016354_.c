@@ -21,7 +21,7 @@ extern int getValueFile(void *);
 extern int operatorNewArray(int, void *);
 extern void buildDriverVehicleTables(void);
 extern void fn_8000D884(int, int, void *, int, void *);
-extern void fn_800177B8(void);
+extern void refreshVehicleSlotColors(void);
 extern void *getVehicleSlotRecord(void *, int);
 
 extern void *lbl_8055D54C;
@@ -44,7 +44,7 @@ void fn_80016354(void) {
         slotIndex++;
     } while (slotIndex < 4);
 
-    fn_8000D884(0x44727672, 1, &sVehicleSlotTable, 0x960, fn_800177B8);
+    fn_8000D884(0x44727672, 1, &sVehicleSlotTable, 0x960, refreshVehicleSlotColors);
 }
 #pragma scheduling reset
 /* Resets/tears down the global object state used by this subsystem: clears
@@ -412,7 +412,7 @@ void fn_800169F8(const char *source, int entryIndex) {
     }
     fn_8027953C(tuning);
 }
-/* Address of the 12-byte record the 'Drvr' resource (fn_800177B8) keeps for the
+/* Address of the 12-byte record the 'Drvr' resource (refreshVehicleSlotColors) keeps for the
  * vehicle `entry` in slot group `slot` (0..3).  A vehicle that borrows another
  * one's data (+0xA0 flag bit 2) answers with the record of the vehicle whose
  * number is at +8. */
@@ -910,7 +910,7 @@ void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotReco
 }
 #pragma dont_inline on
 /* Clear the 0x960-byte output buffer and, for each active vehicle entry (stride 0xA8, count sVehicleCount) not flagged +0xA0 bit 2, fill 4 slots via fillVehicleSlotColor/getVehicleSlotRecord. */
-void fn_800177B8(void) {
+void refreshVehicleSlotColors(void) {
     int entryOffset;
     int entryIndex;
     void *entry;
