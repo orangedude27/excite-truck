@@ -26,7 +26,7 @@ extern unsigned char gRenderRequest[12];
 extern void GXLoadTexObj(void *, int);
 extern void freeNewArrayBlock(void *);
 extern void *sDrTexRecordPool;
-extern void *lbl_8055FE18;
+extern void *gActiveTexRecord;
 extern void drDebugDumpTexSlots(void);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
@@ -967,8 +967,8 @@ void fn_802D8FB4(void *texObj) {
         freeNewArrayBlock(tex->alphaClut);
     }
     drTexRecordFree(texObj);
-    if (lbl_8055FE18 == texObj) {
-        lbl_8055FE18 = 0;
+    if (gActiveTexRecord == texObj) {
+        gActiveTexRecord = 0;
     }
     if (lbl_8055FE1C == texObj) {
         lbl_8055FE1C = 0;
@@ -1017,7 +1017,7 @@ extern unsigned int gGxDrawSyncCount;
     char *tex = (char *)texture;
     /* Bind a texture (and optional secondary texture/T LUT) to GX state and record it as the active primary texture. */
     drInvalidateVertexFormatCache();
-    lbl_8055FE18 = texture;
+    gActiveTexRecord = texture;
     fn_802CFF5C((void *)(*(unsigned int *)(tex + 0xE0) | (gxRenderStateFlags & ~0x14E)));
     setRequestedBlendMode(*(unsigned int *)(tex + 0xDC));
     gAlphaCompareRef = *(unsigned char *)(tex + 0xE4);
@@ -1151,7 +1151,7 @@ extern char lbl_8034C5B8[];
 extern void *operatorNewArray(void *, void *);
 /* Returns the currently bound primary texture object, or NULL when none is bound. */
 void* fn_802D94DC(void) {
-    return lbl_8055FE18;
+    return gActiveTexRecord;
 }
 
 extern float texBlendScale;
@@ -1366,7 +1366,7 @@ void fn_802D8D1C(void) {
     gBoundTexObj = 0;
     lbl_8055FE20 = 0;
     lbl_8055FE1C = 0;
-    lbl_8055FE18 = 0;
+    gActiveTexRecord = 0;
     sDrTexRecordPool = operatorNewArray((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &lbl_8034C5B8);
 
     entryIndex = 0;
