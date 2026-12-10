@@ -1387,10 +1387,11 @@ void applyTransformToStatRecords(void *entries, s32 count, s32 (*transform)(s32)
 }
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Apply a pointer-relocation callback to record pointers in the statistics buffer
- * (gStatBuffer): fix up all entries in each of the four per-slot tables and
- * their associated record blocks, then the shared trailing block at +0x36B10. */
-void relocateStatRecordPointers(void *arg0) {
+/* Apply a pointer-relocation callback to every record pointer in the statistics
+ * buffer: for each of the four slots, relocate the saved records' name pointers
+ * (count at +0x6E00, 0x2C-byte records from +0x6E04), then the slot's StatRecord
+ * table, and finally the shared global record table past the four slots. */
+void relocateStatRecordPointers(void *relocationCallback) {
     s32 slotOffset;
     u8 *entryPtr;
     s32 slotIndex;
@@ -1398,23 +1399,23 @@ void relocateStatRecordPointers(void *arg0) {
     s32 entryIndex;
     s32 (*fixupCallback)(s32);
 
-    fixupCallback = (s32 (*)(s32))arg0;
+    fixupCallback = (s32 (*)(s32))relocationCallback;
     slotIndex = 0;
     slotOffset = 0;
 loop_outer_528:
     entryIndex = 0;
     slotBase = gStatBuffer + slotOffset;
     entryPtr = slotBase;
-    while (entryIndex < *(s32 *)(slotBase + 0x6E00)) {
+    while (entryIndex < *(s32 *)(slotBase + STAT_SAVED_COUNT_OFFSET)) {
         *(s32 *)(entryPtr + 4) = fixupCallback(*(s32 *)(entryPtr + 4));
         entryPtr += 0x2C;
         entryIndex += 1;
     }
-    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(slotBase + 0x6E04, 0xF0, fixupCallback);
+    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(slotBase + STAT_RECORD_TABLE_OFFSET, STAT_RECORD_TABLE_COUNT, fixupCallback);
     slotIndex += 1;
-    slotOffset += 0xDAC4;
+    slotOffset += STAT_SLOT_SIZE;
     if (slotIndex < 4) goto loop_outer_528;
-    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(gStatBuffer + 0x36B10, 0xF0, fixupCallback);
+    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(gStatBuffer + STAT_GLOBAL_RECORD_TABLE, STAT_RECORD_TABLE_COUNT, fixupCallback);
 }
 #pragma scheduling reset
 extern s32 statOffsetToArchivePointer(s32);
