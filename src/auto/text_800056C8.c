@@ -390,6 +390,7 @@ void fn_80005B70(void) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline on
+/* Draw the PA-timing hint when the option bit is set: read the 'pa_sample_request_t' deadline from the contest sample object and show 'Please trigger PA' or '%.1f seconds til grab' against the session clock. */
 extern "C" void drawPaTimingHint(void) {
     class PaSampleValue {
     public:
