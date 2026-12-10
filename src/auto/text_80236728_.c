@@ -285,14 +285,14 @@ void fn_80236960(char *fileName) {
 }
 #pragma scheduling on
 void buildDefaultValFileName(char *dst, int size, int index) {
-    extern char lbl_8055BA08[8], lbl_8055BA10[8];
+    extern char sDefaultValNameFmt[8], lbl_8055BA10[8];
     extern int boundedSprintf(void *, int, const char *, ...);
     extern char *gameStrrchr(char *, int);
     char *dot;
     const char *suffix;
 
     /* Build "a_<index>.val" into dst by formatting a prefix, stripping any extension, and appending ".val". */
-    boundedSprintf(dst, size, lbl_8055BA08, index);
+    boundedSprintf(dst, size, sDefaultValNameFmt, index);
     dot = gameStrrchr(dst, '.');
     if (dot) *dot = 0;
     suffix = lbl_8055BA10;
@@ -773,7 +773,7 @@ void fn_80237A84(void *allocator) {
     *(int *)((char *)allocator + 4) = 0;
 }
 
-extern char lbl_8055BA08[];
+extern char sDefaultValNameFmt[];
 extern char lbl_8055BA10[];
 extern char lbl_80498664[];
 extern char *gameStrrchr(char *, int);
