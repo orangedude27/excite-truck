@@ -743,15 +743,18 @@ extern "C" void readSpawnObject(void *spawnCfgArg, void *sceneObjArg) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
-/* Initializes the next event entry (stride 0x4C4 in soeventClassTable, indexed by soeventClassCount) from a scene object: id, effect sub-object, and spawn sub-object. */
-extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
-    struct Dummy {
+/* Appends one soevent record (stride 0x4C4 in soeventClassTable, next slot soeventClassCount)
+ * from a scene object: its "id", plus its "effect" and "spawn" sub-objects. */
+extern "C" void addSoeventFromSceneObj(void *sceneObjArg) {
+    /* Scene-object config interface, by vtable slot. */
+    class SoeventSceneObject {
+    public:
         virtual void v0();
         virtual void v1();
         virtual void v2();
         virtual void v3();
         virtual void v4();
-        virtual s32 fn1C(u32);
+        virtual s32 getConfigInt(u32);
         virtual void v20();
         virtual void v24();
         virtual void v28();
@@ -767,13 +770,13 @@ extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
         virtual void v50();
         virtual void v54();
         virtual void v58();
-        virtual void *fn5C(u32);
+        virtual void *findChild(u32);
     };
     s32 *eventEntry = (s32 *)(soeventClassTable + soeventClassCount * 0x4C4);
-    Dummy *sceneObj = (Dummy *)sceneObj_;
-    eventEntry[0] = sceneObj->fn1C((u32)&lbl_8055ABE0); /* "id" */
-    readSpawnEffects(&eventEntry[1], sceneObj->fn5C((u32)&lbl_8055AC18)); /* "effect" */
-    readSpawnObject(&eventEntry[12], sceneObj->fn5C((u32)&lbl_8055AC20)); /* "spawn" */
+    SoeventSceneObject *sceneObj = (SoeventSceneObject *)sceneObjArg;
+    eventEntry[0] = sceneObj->getConfigInt((u32)&lbl_8055ABE0); /* "id" */
+    readSpawnEffects(&eventEntry[1], sceneObj->findChild((u32)&lbl_8055AC18)); /* "effect" */
+    readSpawnObject(&eventEntry[12], sceneObj->findChild((u32)&lbl_8055AC20)); /* "spawn" */
     soeventClassCount += 1;
 }
 #pragma scheduling on
