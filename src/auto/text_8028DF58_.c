@@ -1211,7 +1211,7 @@ done:
  * 1.0 (1.0 - s_floatEpsilon) and its playback index at +0x90 differs from the entry
  * count at +0x94: build a random 3D value from the +0x10/+0x1C/+0x28 fields and
  * forward it with appendParticleEntry. */
-void emitFixedRotationEffectEntry(void *emitter, int posA, float *basePos, float angle) {
+/* Emit one effect entry when the emitter's wrapped phase (+0x9C) reached 1.0 and its playback index (+0x90) differs from the entry count (+0x94): build a randomized position with computeEmitPosition and append it with the fixed rotation lbl_80564420 and the caller's scale. */ void emitFixedRotationEffectEntry(void *emitter, int entryParam, float *basePos, float scale) {
     extern void appendParticleEntry(void *, int, float *, float, float);
     float generatedPos[3];
     int shouldEmit = 0;
@@ -1225,7 +1225,7 @@ void emitFixedRotationEffectEntry(void *emitter, int posA, float *basePos, float
                     (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
                     *(float *)((char *)emitter + 0x28), sEmitFullSpread);
-        appendParticleEntry(emitter, posA, generatedPos, lbl_80564420, angle);
+        appendParticleEntry(emitter, entryParam, generatedPos, lbl_80564420, scale);
     }
 }
 #pragma scheduling on
