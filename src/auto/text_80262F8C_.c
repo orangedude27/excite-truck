@@ -9,7 +9,7 @@ typedef float f32;
 extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
 extern const u8 lbl_803462A8[];
 extern const u8 lbl_80346048[];
-extern s32 lbl_8055F434;
+extern s32 activeMenuPage;
 extern s32 lbl_8055C440;
 extern f32 lbl_80563BC8;
 extern s32 updateUiAnimationClock(s32);
@@ -58,7 +58,7 @@ s32 fn_80263070(void *obj) {
 }
 
 s32 fn_80263080(void) {
-#define menuPageIndex lbl_8055F434
+#define menuPageIndex activeMenuPage
 #define Menu_RefreshState updateUiAnimationClock
     /* Decrement the menu page index, clamping at 0, then refresh the menu state. */
     s32 newPageIndex;
@@ -75,7 +75,7 @@ s32 fn_80263080(void) {
 
 s32 fn_802630C0(void) {
     /* Advances the menu page index by one, clamping it to the maximum, then refreshes menu state. */
-#define menuPageIndex lbl_8055F434
+#define menuPageIndex activeMenuPage
 #define menuPageMax lbl_8055C440
 #define Menu_RefreshState updateUiAnimationClock
     s32 current = menuPageIndex;
@@ -94,7 +94,7 @@ s32 fn_802630C0(void) {
 
 extern int fn_80263104(void);
 int fn_80263104(void) {
-#define menuPageIndex lbl_8055F434
+#define menuPageIndex activeMenuPage
 #define menuPageMax lbl_8055C440
     return menuPageIndex == menuPageMax;
 #undef menuPageIndex
@@ -325,10 +325,10 @@ void fn_8026311C(void) {
             fn_802E8518(i);
             i += 1;
         }
-        lbl_8055F434 = 0;
+        activeMenuPage = 0;
         break;
     case -1:
-        lbl_8055F434 = 0;
+        activeMenuPage = 0;
         break;
     default:
         Abend_Panic((void *)(base45 + 0x40));
@@ -434,7 +434,7 @@ void *fn_802637B0(void *obj, s32 doDelete) {
 void fn_8026381C(void) {}
 
 void fn_80263820(void *widget) {
-#define menuPageIndex lbl_8055F434
+#define menuPageIndex activeMenuPage
 #define menuPageMax lbl_8055C440
     /* Sets this widget's flag at +0x18 to 1 when the current menu page is the last page, else 0. */
     if (menuPageIndex == menuPageMax)
@@ -495,10 +495,10 @@ done:
 
 /* Mirror the current menu page selection into a menu item's two flags: set the
  * s32 at +0x1C and the byte at +0x29 when the item's page id (+0x20) matches
- * lbl_8055F434 (the current page index), clear them otherwise. */
+ * activeMenuPage (the current page index), clear them otherwise. */
 void fn_8026392C(void *item) {
     s32 pageIndex;
-    pageIndex = lbl_8055F434;
+    pageIndex = activeMenuPage;
     if (pageIndex == *(s32 *)((u8 *)item + 0x20)) {
         *(s32 *)((u8 *)item + 0x1C) = 1;
         *((u8 *)item + 0x29) = 1;
@@ -583,7 +583,7 @@ void updateControllerSpeakerMenuItem(void *self) {
        the start time at +0x2C it drives the selected controller's rumble at full
        level (1.0), then silence (0.0); mirrors whether this item's page (id at +0x20)
        is the active menu page into the selected flags at +0x1C/+0x29. */
-#define menuPageIndex lbl_8055F434
+#define menuPageIndex activeMenuPage
 #define rumbleFullLevel lbl_80563BD4     /* 1.0f */
 #define rumbleSilentLevel lbl_80563BEC  /* 0.0f */
 #define rumblePulseSeconds lbl_80563BE8 /* 0.5f */
@@ -692,7 +692,7 @@ void fn_80263CA8(void *obj) {
         *((u8 *)child + 0x4B) = 0;
         *((u8 *)child + 0x4A) = 0;
     }
-    if (lbl_8055F434 == *(s32 *)((u8 *)obj + 0x20)) {
+    if (activeMenuPage == *(s32 *)((u8 *)obj + 0x20)) {
         *(s32 *)((u8 *)obj + 0x1C) = 1;
         *((u8 *)obj + 0x29) = 1;
     } else {
