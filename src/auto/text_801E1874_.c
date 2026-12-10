@@ -283,9 +283,6 @@ void fn_801E1E30(void) {
 }
 
 extern int loadWeatherState(void);
-extern float lbl_80562CCC;
-extern float lbl_80562CD0;
-extern float lbl_80562CD4;
 extern void stepWeatherSounds(void);
 /* Once per frame of play: ask the level's rain loop to keep running (the
  * weather's own loudness is applied to it elsewhere), and, on a level whose
