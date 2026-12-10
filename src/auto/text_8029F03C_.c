@@ -273,7 +273,7 @@ void fn_8029F124(void) {
 #pragma scheduling invalid_target
 /* Per-frame: refresh HUD/effect state, then for each active view (when count is 1) draw a
    screen quad if the entry at lbl_8055F820 has a nonzero high byte; clears each entry. */
-void fn_8029F300(void) {
+void drawScreenFlashQuads(void) {
     int byteOffset, entryIndex, clearValue;
     int left, top, right, bottom;
     drawModPoolWaveModels();

@@ -415,7 +415,7 @@ void fn_80287A6C(s32 mode) {
     if (mode == 1 && (u8)lbl_8055F6BC == 0) return;
     fn_80294CC8(mode); fn_801B8834(); fn_802A1584(); renderWater();
     fn_8028A9BC(mode); fn_8028E240(mode); fn_80288A1C(mode); fn_802A17FC(mode);
-    fn_80298124(mode); fn_8029F300(); fn_802A7C68(); fn_802AB6D4();
+    fn_80298124(mode); drawScreenFlashQuads(); fn_802A7C68(); fn_802AB6D4();
 }
 
 /* Runs the virtual method 3 update pass over both global object collections:
