@@ -1491,49 +1491,25 @@ void uiWindowSetNodeContext(void *arg0, int arg1, void *arg2) {
     ((float *)dst)[14] = z;
 }
 #pragma opt_lifetimes reset
-/* Registers a child object in the parent's list and activates it if needed. */
-extern "C" void UiGroup_AddWidget(void *parent, void **child, int arg2) {
-    class Obj {
-    public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual int v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual void v7();
-        virtual void v8();
-        virtual void v9();
-        virtual void v10();
-        virtual void v11();
-        virtual void v12();
-        virtual void v13();
-        virtual void v14();
-        virtual void v15();
-        virtual void v16();
-        virtual void v17();
-        virtual void v18();
-        virtual void v19();
-        virtual void v20();
-        virtual void v21();
-        virtual void v22();
-        virtual void v23();
-        virtual int v24();
-    };
-    char *base = (char *)parent;
-    Obj *obj = (Obj *)child;
-    int count = *(int *)(base + 0x430);
-    *(void **)(base + 0x30 + count * 4) = child;
-    *(int *)(base + 0x430) = count + 1;
-    if (obj->v24() != 0 &&
-        *(int *)(base + 0x450) == 0 &&
-        *(unsigned char *)(base + 0xDE4) != 0) {
+/* UiGroup_AddWidget - register a child widget under the menu group `parent`:
+   append it to the widget array at +0x30, make it the group's current widget
+   when it is selectable, the group has no current widget and the group was
+   built without a background (+0xDE4), then give it its sound-group mask
+   (from `soundId`), record its parent and run its attach hook (v3). */
+extern "C" void UiGroup_AddWidget(void *parent, void **child, int soundId) {
+    struct UiMenuGroup *group = (struct UiMenuGroup *)parent;
+    struct UiWidget *widget = (struct UiWidget *)child;
+    int count = group->widgetCount;
+    group->widgets[count] = child;
+    group->widgetCount = count + 1;
+    if (widget->IsSelectable() != 0 &&
+        group->current == 0 &&
+        ((unsigned char *)((char *)group + 0xDE4))[0] != 0) { /* no-background flag from UiGroup_Init */
         UiGroup_SetCurrentWidget(parent, child);
     }
-    *(int *)((char *)obj + 0x238) = UIGroupIdToMask(arg2);
-    *(void **)((char *)obj + 0x2C) = parent;
-    obj->v3();
+    widget->soundMask = UIGroupIdToMask(soundId);
+    widget->parent = parent;
+    widget->v3();
 }
 extern "C" void fn_80218D54(void *menu, int widgetId) {
     class Obj {
