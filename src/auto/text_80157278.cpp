@@ -2108,39 +2108,39 @@ extern "C" s32 fn_80159E6C(void) {
     return 4;
 }
 
-extern "C" void* closeCallTracker_destroy(void* arg0, s32 arg1) {
-    /* Destructor-like cleanup: installs vtable lbl_8032EFA8, optionally destroys the
-     * owned subobject at +0x2D8, clears the embedded subobject at +8, and frees when
-     * arg1 > 0. */
-    if (arg0 != 0) {
-        void* owned = *(void**)((char*)arg0 + 0x2D8);
-        *(void**)arg0 = lbl_8032EFA8;
+extern "C" void* closeCallTracker_destroy(void* tracker, s32 shouldFree) {
+    /* Close-call bonus-tracker destructor: restores the vtable (lbl_8032EFA8), destroys
+     * the owned subobject at +0x2D8, clears the embedded list header at +8..0x10, and
+     * frees the tracker through the ring heap when shouldFree > 0. */
+    if (tracker != 0) {
+        void* owned = *(void**)((char*)tracker + 0x2D8);
+        *(void**)tracker = lbl_8032EFA8;
         if (owned != 0) {
             if (owned != 0) {
-                struct VTable {
+                struct SubObjectVTable {
                     virtual void destroy(s32);
                 };
-                ((VTable*)owned)->destroy(1);
+                ((SubObjectVTable*)owned)->destroy(1);
             }
         }
-        if (arg0 != 0) {
-            if (arg0 != 0) {
-                if ((u32)arg0 + 8 != 0) {
-                    if ((u32)arg0 + 8 != 0) {
-                        if ((u32)arg0 + 8 != 0) {
-                            *(u32*)((char*)arg0 + 8) = 0;
-                            *(u32*)((char*)arg0 + 0xC) = 0;
-                            *(u32*)((char*)arg0 + 0x10) = 0;
+        if (tracker != 0) {
+            if (tracker != 0) {
+                if ((u32)tracker + 8 != 0) {
+                    if ((u32)tracker + 8 != 0) {
+                        if ((u32)tracker + 8 != 0) {
+                            *(u32*)((char*)tracker + 8) = 0;
+                            *(u32*)((char*)tracker + 0xC) = 0;
+                            *(u32*)((char*)tracker + 0x10) = 0;
                         }
                     }
                 }
             }
         }
-        if (arg1 > 0) {
-            fn_80128668(arg0);
+        if (shouldFree > 0) {
+            fn_80128668(tracker);
         }
     }
-    return arg0;
+    return tracker;
 }
 
 extern "C" u8 fn_80159F24(void* tracker) {
