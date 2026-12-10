@@ -109,7 +109,7 @@ void fn_801E9E78(void *context, void *srcPoint, s32 outPos, s32 outInfo) {
     resolveGroundSurface(context, &pointCopy, (s32)srcPoint, outPos, outInfo, x);
 }
 #pragma scheduling on
-void fn_801E9EC4(void *context, void *point, s32 outPos, s32 outInfo, f32 x, f32 z) {
+void raycastQuery(void *context, void *point, s32 outPos, s32 outInfo, f32 x, f32 z) {
     /* Query using point's Y with the given X/Z, forwarding to resolveGroundSurface. */
     f32 y = *(f32 *)((char *)point + 4);
     f32 queryPos[3];

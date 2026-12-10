@@ -12,7 +12,7 @@ extern const f32 lbl_80562520;
 extern const f32 lbl_8056254C;
 extern const f32 lbl_80562550;
 
-extern s32 fn_801E9EC4(void *, void *, void *, s32 *);
+extern s32 raycastQuery(void *, void *, void *, s32 *);
 extern f32 PSVECDotProduct(const f32 *, const f32 *);
 extern f32 PSVECMag(const f32 *);
 extern void PSVECNormalize(const f32 *, f32 *);
@@ -193,7 +193,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
     pos.z += b->org[2];
     dist = lbl_80562520;
     flag = 0;
-    found = ((s32 (*)(void *, void *, void *, s32 *, f32, f32))fn_801E9EC4)(b->unk_0x6C, &hit.x, &n.x, &flag, pos.x, pos.z);
+    found = ((s32 (*)(void *, void *, void *, s32 *, f32, f32))raycastQuery)(b->unk_0x6C, &hit.x, &n.x, &flag, pos.x, pos.z);
     if (found) {
         d.x = hit.x - pos.x;
         d.y = hit.y - pos.y;
