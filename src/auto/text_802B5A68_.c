@@ -1256,7 +1256,7 @@ s32 drawTerrainMarker(s16 x, s16 y, s32 arg2, s32 arg3, f32 farg0) {
     extern float lbl_80564C74;
     extern float lbl_80564C78;
     extern float lbl_80564C88;
-    extern s32 fn_801E41D8(void *, void *, s32, f32);
+    extern s32 drawSolidBeam(void *, void *, s32, f32);
     f32 points[6];
     f32 height;
     f32 y1;
@@ -1288,7 +1288,7 @@ s32 drawTerrainMarker(s16 x, s16 y, s32 arg2, s32 arg3, f32 farg0) {
         alpha = 0xFF000000u;
         color = 0x20u;
     }
-    return fn_801E41D8(&points[3], &points[0],
+    return drawSolidBeam(&points[3], &points[0],
                  (alpha & 0xFFFFFFu) | (color << 24), scale);
 }
 extern float lbl_80564C8C;

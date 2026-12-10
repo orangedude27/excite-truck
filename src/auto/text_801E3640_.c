@@ -431,13 +431,13 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
 extern float lbl_8055EA68, lbl_80562CF4;
 extern int MRModel_SetInstanceTransform(int, float *);
 extern int fn_801E4040(void *, void *, int, int, float);
-#pragma dont_inline fn_801E41D8
-void fn_801E41D8(void *arg0, void *arg1, int arg2, float farg0);
-#pragma dont_inline fn_801E41D8
+#pragma dont_inline drawSolidBeam
+void drawSolidBeam(void *arg0, void *arg1, int arg2, float farg0);
+#pragma dont_inline drawSolidBeam
 /* Draw a solid-colour 3D beam between the two points: the fn_801E4040 convenience
    form that passes the same RGBA colour for both ends of the beam's colour
    gradient. `width` is the beam's cross-section size, applied half-and-half. */
-void fn_801E41D8(void *from, void *to, int color, float width) {
+void drawSolidBeam(void *from, void *to, int color, float width) {
     fn_801E4040(from, to, color, color, width);
 }
 
@@ -527,15 +527,15 @@ void drawFrameAxes(const void *mat, float scale, float width)
   point[0] = matrix[9] + (matrix[0] * scale);
   point[1] = matrix[10] + (matrix[1] * scale);
   point[2] = matrix[11] + (matrix[2] * scale);
-  ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFFFF0000, width);
+  ((LineCall) drawSolidBeam)(((char *) mat) + 0x24, point, 0xFFFF0000, width);
   point[0] = (matrix[3] * scale) + matrix[9];
   point[1] = matrix[10] + (matrix[4] * scale);
   point[2] = (matrix[5] * scale) + matrix[11];
-  ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFF00FF00, width);
+  ((LineCall) drawSolidBeam)(((char *) mat) + 0x24, point, 0xFF00FF00, width);
   point[0] = matrix[9] + (matrix[6] * scale);
   point[1] = matrix[10] + (matrix[7] * scale);
   point[2] = (matrix[8] * scale) + matrix[11];
-  ((LineCall) fn_801E41D8)(((char *) mat) + 0x24, point, 0xFF0000FF, width);
+  ((LineCall) drawSolidBeam)(((char *) mat) + 0x24, point, 0xFF0000FF, width);
 }
 #pragma pop
 extern void fn_801E370C();

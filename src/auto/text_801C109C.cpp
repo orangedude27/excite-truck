@@ -1036,7 +1036,7 @@ extern "C" void fn_801C2BDC(void *obj, unsigned int *outCount, unsigned int *out
 
 extern "C" int lbl_8055E7C8;
 extern "C" float lbl_80562948;
-extern "C" void fn_801E41D8(float *, float *, int, float);
+extern "C" void drawSolidBeam(float *, float *, int, float);
 struct Vec3f { float x, y, z; };
 static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
     if (dst == src) {
@@ -1127,7 +1127,7 @@ extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
                 }
                 { float x = dst->x + m[9]; float y = dst->y + m[10]; float z = dst->z + m[11]; dst->x = x; dst->y = y; dst->z = z; }
             }
-            fn_801E41D8(&outA.x, &outB.x, color, lbl_80562948);
+            drawSolidBeam(&outA.x, &outB.x, color, lbl_80562948);
         }
     }
 }

@@ -3850,7 +3850,7 @@ extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
 void drawPuddleBeams(register void *arg0) {
     extern s32 getCurrentPlayerIndex(void);
     extern s32 GetPlayerCarIndex(s32);
-    extern void fn_801E41D8(void *, void *, s32, f32);
+    extern void drawSolidBeam(void *, void *, s32, f32);
     extern s32 puddleBeamColor;
     struct Vec3 {
         f32 x, y, z;
@@ -3884,7 +3884,7 @@ void drawPuddleBeams(register void *arg0) {
             to = item->pos;
             from.y -= 0.75f;
             to.y += 0.75f;
-            fn_801E41D8(&from, &to, color, item->width);
+            drawSolidBeam(&from, &to, color, item->width);
         }
     }
 }

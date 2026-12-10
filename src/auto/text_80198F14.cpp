@@ -4241,7 +4241,7 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
 /* Draw a solid yellow debug beam along a capsule collision shape's axis, from center - axis*extent to center + axis*extent; the beam width scales with the capsule radius. */
 extern "C" void debugDrawCapsule(void* capsule) {
     extern f32 fltTwo;
-    extern void fn_801E41D8(void*, void*, s32, f32);
+    extern void drawSolidBeam(void*, void*, s32, f32);
     f32 axisAndCenter[6]; /* [0..2] the axis direction, [3..5] the segment center */
     f32 start[3];
     f32 end[3];
@@ -4264,7 +4264,7 @@ extern "C" void debugDrawCapsule(void* capsule) {
     end[0] = axisAndCenter[3] + axisAndCenter[0] * negExtent;
     end[1] = axisAndCenter[4] + axisAndCenter[1] * negExtent;
     end[2] = axisAndCenter[5] + axisAndCenter[2] * negExtent;
-    fn_801E41D8(start, end, 0x40FFFF00, fltTwo * *(f32*)((u8*)capsule + 0x24));
+    drawSolidBeam(start, end, 0x40FFFF00, fltTwo * *(f32*)((u8*)capsule + 0x24));
 }
 #pragma scheduling on
 extern int sTubeShapeVtable[64];
@@ -5625,7 +5625,7 @@ extern int fn_8019A788(void *, int, void *, void *, int, int, float, float, floa
     }
     }
 extern f32 lbl_80562314;
-extern "C" void fn_801E41D8(void*, void*, s32, f32);
+extern "C" void drawSolidBeam(void*, void*, s32, f32);
 extern "C" void fn_801A3BE0(void *arg0, void *arg1)
 {
   f32 pos[3];
@@ -5686,7 +5686,7 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
     out[0] += m[9];
     out[1] += m[10];
     out[2] += m[11];
-    fn_801E41D8(pos, out, g, lbl_80562314);
+    drawSolidBeam(pos, out, g, lbl_80562314);
   }
 
 }
