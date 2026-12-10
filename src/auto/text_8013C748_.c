@@ -100,7 +100,7 @@ extern "C" char str_carclass_no_file[];
 extern "C" int lbl_8055E188;
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void loadCarClassObjects(void) {
+/* Loads carclass.val and registers each returned search object into the car-class registry by name, skipping type-6 entries; panics if the value file is missing. */ extern "C" void loadCarClassObjects(void) {
     /* Load the "carclass.val" search manager, then for each returned object look up
      * its registry entry by name and, unless the entry's type (+4) is 6, store the
      * object pointer at +8. Reports an error if the manager cannot be loaded. */
