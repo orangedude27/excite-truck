@@ -184,9 +184,9 @@ void fn_801EADD8(void *arg0) {
 }
 
 #pragma use_lmw_stmw off
-/* Copies a model/command descriptor (src, 0x40 bytes) into both the base transform
-   region (via copyTransformFields) and the cached descriptor slot at dst + 0x3C..0x78. */
-/* Copy a 0x40-byte model/command descriptor into the object: transform fields via copyTransformFields plus the cached descriptor slot at +0x3C..0x78. */ void copyDescriptor(void *object, void *descriptor) {
+/* Copy a 0x40-byte model/command descriptor into the object: transform fields via
+   copyTransformFields plus the cached descriptor slot at object + 0x3C..0x78. */
+void copyDescriptor(void *object, void *descriptor) {
     s32 w3C, w38, w34, half30, w2C, w28, w24, w20, w1C, w18, w14, w10, w0C, w08, w04, w00;
     copyTransformFields(object, descriptor);
     w00 = *(volatile s32 *)((char *)descriptor + 0x00);
