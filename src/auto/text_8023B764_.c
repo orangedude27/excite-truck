@@ -70,16 +70,16 @@ void submitEventScreenRect(void) {
 #pragma push
 #pragma opt_common_subs off
 /* Initialize and run one game context frame sequence, preparing buffers/state used by subsequent systems. */
-void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
+/* Prepare one event frame: reset home-menu mode, run the entry-selection UI flow, set the screen rect, stop music, clear event-path slots, fully shut down the UI, then copy the contest track name, build the entry selection/vehicle lists and load race resources. */ void MSingle_BeginEventFrame(void *context, s32 cupIndex, s32 eventIndex, s32 mirrorMode) {
     s32 tempBuf[16];
     HomeMenu_setMode(0);
-    fn_802445FC(arg1, arg2, arg3);
+    fn_802445FC(cupIndex, eventIndex, mirrorMode);
     submitEventScreenRect();
     stopMusic();
     clearEventPathGroups();
     shutdownUiCompletely();
-    setupContestTrack(context, arg1, arg2);
-    buildEntrySelectionList((u8 *)context + 0x3F8, arg1);
+    setupContestTrack(context, cupIndex, eventIndex);
+    buildEntrySelectionList((u8 *)context + 0x3F8, cupIndex);
     setupVehicleIds(context, (u8 *)context + 0x3F8, 0, 1);
     buildReversedEntryPairs(tempBuf, *(s32 *)((u8 *)context + 0x3E4), (u8 *)context + 0x3F8);
     setupRaceEntryState(context, tempBuf);
