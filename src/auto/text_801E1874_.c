@@ -306,19 +306,19 @@ extern "C" void fn_801E1EA4(void *arg0) {
     for (var_r7 = 0; var_r7 < *(int *)((char *)arg0 + 0x394); var_r6 += 0xE0, var_r7++) {
         switch (*(int *)&lbl_804874B8) {
         case 2:
-            *(float *)(var_r6 + 0xD4) = 0.25f * *(float *)((char *)&lbl_804874B8 + 4);
-            *(float *)(var_r6 + 0xD8) = 0.1f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(var_r6 + 0xD4) = lbl_80562CCC * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(var_r6 + 0xD8) = lbl_80562CD0 * *(float *)((char *)&lbl_804874B8 + 4);
             *(float *)(var_r6 + 0xDC) = *(float *)((char *)&lbl_804874B8 + 0x10);
             break;
         case 3:
-            *(float *)(var_r6 + 0xD4) = 0.0f;
-            *(float *)(var_r6 + 0xD8) = 0.15f * *(float *)((char *)&lbl_804874B8 + 4);
-            *(float *)(var_r6 + 0xDC) = 0.0f;
+            *(float *)(var_r6 + 0xD4) = lbl_80562CAC;
+            *(float *)(var_r6 + 0xD8) = lbl_80562CD4 * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(var_r6 + 0xDC) = lbl_80562CAC;
             break;
         default:
-            *(float *)(var_r6 + 0xD4) = 0.0f;
-            *(float *)(var_r6 + 0xD8) = 0.0f;
-            *(float *)(var_r6 + 0xDC) = 0.0f;
+            *(float *)(var_r6 + 0xD4) = lbl_80562CAC;
+            *(float *)(var_r6 + 0xD8) = lbl_80562CAC;
+            *(float *)(var_r6 + 0xDC) = lbl_80562CAC;
             break;
         }
     }
