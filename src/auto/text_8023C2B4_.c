@@ -38,7 +38,7 @@ extern s32 lbl_8055F144, lbl_8055F148, lbl_8055F14C, lbl_8055F150, lbl_8055F154;
 extern char lbl_8055BB48[];
 __declspec(section ".sdata") extern char lbl_8055BB48[];
 #pragma scheduling invalid_target
-s32 fn_8023C308(s32 allowAdjust) {
+s32 settingsMenuTick(s32 allowAdjust) {
     /* Settings-menu tick: when allowed, nudge the 0..70 value lbl_8055F154 up/down
        by 5 (down when the active menu index is 2), clamping to 0..70 and notifying
        the UI on change; then propagate changed display-mode (lbl_8055F148/lbl_8055F150)
@@ -247,7 +247,7 @@ void fn_8023C55C(void *arg0) {
         else
             break;
     }
-    fn_8023C308(0);
+    settingsMenuTick(0);
     *(s32 **)(obj2 + 0xC) = &lbl_80341448;
     freeNewArrayBlock(*(s32 *)(obj2 + 0x10));
     *(s32 **)(obj1 + 0xC) = &lbl_80341448;
