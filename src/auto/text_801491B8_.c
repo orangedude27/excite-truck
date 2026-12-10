@@ -4822,26 +4822,29 @@ void fn_80154580(s32 raceData, void *results) {
 
 #pragma cplusplus on
 extern "C" s32 isArenaActiveWithNoRacerMatch(void *arg0) {
-    s32 **playerIter = (s32 **)&gCarTable;
+    /* For each racer car (type 0x50 at +0x1F0) in the car table gCarTable, ask arg0
+     * through virtual slot 0x20 with the car index. Returns 1 only when no racer car
+     * answered nonzero and the arena-event master is active (isArenaEventActive());
+     * otherwise returns 0. The iterator register is reused to hold the result. */
+    s32 **carIter = (s32 **)&gCarTable;
     s32 anyMatched = 0;
     s32 index = 0;
-    /* Returns 1 if no player in state 0x50 matched arg0's vf6 check but isArenaEventActive() is set; otherwise returns whether any such match occurred. */
     while (index < getDeitySlotCount()) {
-        if (*(s32 *)((u8 *)*playerIter + 0x1F0) == 0x50) {
+        if (*(s32 *)((u8 *)*carIter + 0x1F0) == CAR_TYPE_RACER) {
             if (((TObj80154618 *)arg0)->f6(index) != 0) {
                 anyMatched = 1;
             }
         }
-        playerIter++;
+        carIter++;
         index++;
     }
-    playerIter = (s32 **)0;
+    carIter = (s32 **)0;
     if (anyMatched == 0) {
         if (isArenaEventActive() != 0) {
-            playerIter = (s32 **)1;
+            carIter = (s32 **)1;
         }
     }
-    return (s32)playerIter;
+    return (s32)carIter;
 }
 #pragma cplusplus off
 void fn_801546D4(s32 arg0) {
