@@ -151,16 +151,20 @@ int stricmp(const char *, const char *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Searches the five car-class registry entries for a chassis whose name matches
- * chassisName (case-insensitive). Returns the entry's class type (+4) on a match,
- * otherwise 6 when no chassis matches. */
+/* Searches the car-class registry for the chassis named chassisName (case-insensitive):
+ * for each class type 0..4 it reads the entry's cached object (+8), fetches its
+ * "chassis" member list (vtable +0x5C) and scans the entries; returns the matching
+ * entry's class type (+4), or 6 ("no chassis") when none match. */
 extern "C" int findChassisClassType(const char *chassisName) {
+    /* One chassis entry of the member list; vtable slot 2 (+0x10) enumerates them. */
     class ChassisResult {
     public:
         virtual void v0();
         virtual void v1();
-        virtual int query(int, int *, const char **) volatile;
+        virtual int getEntry(int index, int *idOut, const char **nameOut) volatile;
     };
+    /* A class registry entry's cached object; vtable slot 23 (+0x5C) fetches a
+     * member list by key ("chassis"). */
     class ChassisList {
     public:
         virtual void v0();
@@ -184,7 +188,7 @@ extern "C" int findChassisClassType(const char *chassisName) {
         virtual void v18();
         virtual void v19();
         virtual void v20();
-        virtual ChassisResult *get(const char *);
+        virtual ChassisResult *getMember(const char *key);
     };
     int classIndex;
     ChassisResult *chassis;
@@ -196,8 +200,8 @@ extern "C" int findChassisClassType(const char *chassisName) {
     classIndex = 0;
     do {
         classEntry = ((void *(*)(int))getCarClassEntry)(classIndex);
-        chassis = ((ChassisList *)*(void **)((char *)classEntry + 8))->get(strChassisMemberKey);
-        for (resultIndex = 0; ((volatile ChassisResult *)chassis)->query(resultIndex, &unusedIndex, &candidateName) != 0; resultIndex++) {
+        chassis = ((ChassisList *)*(void **)((char *)classEntry + 8))->getMember(strChassisMemberKey);
+        for (resultIndex = 0; ((volatile ChassisResult *)chassis)->getEntry(resultIndex, &unusedIndex, &candidateName) != 0; resultIndex++) {
             if (stricmp(candidateName, chassisName) == 0)
                 return *(int *)((char *)classEntry + 4);
         }
