@@ -637,7 +637,7 @@ extern "C" void fn_80206B08(void) {
  * fn_80206B08 and Sound3D_unusedHook) sitting between the Sound3D mix-value flush
  * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
  * calls them and none of this module's sound vtables (lbl_8033BD78,
- * lbl_8033BD90, lbl_8033BDA8, soundBaseVtable -- four slots each) points at them,
+ * lbl_8033BD90, sound3DVtable, soundBaseVtable -- four slots each) points at them,
  * so they are hooks the original source left without a body. */
 extern "C" void fn_80206B0C(void) {
 	return;
@@ -648,7 +648,7 @@ extern "C" void fn_80206B0C(void) {
  * (fn_80206B08, fn_80206B0C, this one) between the Sound3D mix-value flush
  * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
  * none of this module's sound vtables (lbl_8033BD78, lbl_8033BD90,
- * lbl_8033BDA8, soundBaseVtable) has a slot for them. */
+ * sound3DVtable, soundBaseVtable) has a slot for them. */
 extern "C" void Sound3D_unusedHook(void) {
 	return;
 }
@@ -916,8 +916,8 @@ extern "C" void *initSoundBase(void *, int, int);
 extern "C" void *SoundMgr_playSoundStub(int, int, int, float);
 extern "C" void SoundMgr_registerSoundStub(int, void *);
 extern float sound3DDefaultRadius;
-extern char lbl_8033BDA8;
-__declspec(section ".rodata") extern char lbl_8033BDA8;
+extern char sound3DVtable;
+__declspec(section ".rodata") extern char sound3DVtable;
 #pragma scheduling invalid_target
 extern "C" void *initSound3D(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     /* Initialize sound object: set vtable/default fields, acquire sound handle, and cache its value. */
@@ -928,7 +928,7 @@ extern "C" void *initSound3D(void *arg0, int arg1, int arg2, int arg3, int arg4)
 
     initSoundBase();
     value = *(volatile float *)&lbl_805631FC;
-    vtable = &lbl_8033BDA8;
+    vtable = &sound3DVtable;
     defaultRadius = *(volatile float *)&sound3DDefaultRadius;
     *(volatile void **)arg0 = vtable;
     *(float *)((char *)arg0 + 0x68) = value;
