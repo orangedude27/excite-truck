@@ -90,7 +90,7 @@ extern void *staticGobList;
 extern void *staticGobListDrawLast;
 __declspec(section ".sdata") extern char lbl_8055B398[];
 __declspec(section ".sdata") extern char lbl_8055B3A0[];
-extern u8 lbl_8033B588[];
+extern u8 gBatchedGobVtable[];
 extern const float gZero;
 extern "C" void *mrModelCreateFromPath(void *, int, int);
 extern "C" void *DrawList_getGlobalDrawDirection(void);
@@ -2293,7 +2293,7 @@ extern "C" u8 lbl_8055EC40;
  * the draw passes read are named; the rest is handled by the code that builds
  * and destroys the node (its destructor is destroyBatchedGob). */
 struct BatchedGob {
-    void *vtable;        // +0x00 the node's vtable, lbl_8033B588
+    void *vtable;        // +0x00 the node's vtable, gBatchedGobVtable
     f32 world[12];       // +0x04 3x4 world matrix the model is drawn at
     u8 pad34[8];         // +0x34 what the node keeps after its matrix
     s32 gobId;           // +0x3C model instance drawn from `world`
@@ -2970,7 +2970,7 @@ branchB:
         obj = (u8 *)operatorNew(0x58, (void *)(base + 0x54c));
         if (obj != 0) {
             fn_801EAC44(obj, self + 0x10c, self + 0x61);
-            *(void **)obj = lbl_8033B588;
+            *(void **)obj = gBatchedGobVtable;
             *(s32 *)(obj + 0x44) = -1;
             *(f32 *)(obj + 0x48) = gZero;
             *(f32 *)(obj + 0x4c) = gZero;
@@ -3428,7 +3428,7 @@ extern "C" void fn_801FC670(void) {
 
 }
 
-extern u8 lbl_8033B588[];
+extern u8 gBatchedGobVtable[];
 extern s32 gBatchedGobList;
 void MRModel_ReleaseModel(s32);
 void *__dt__Q28PSSystem7SeqHeapFv_801EACF8(void *, s32);
@@ -3439,7 +3439,7 @@ extern "C" void *destroyBatchedGob(void *arg0, s32 shouldDelete) {
     void **link;
     void *next;
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_8033B588;
+        *(void **)arg0 = gBatchedGobVtable;
         link = (void **)&gBatchedGobList;
         while ((next = *link) != 0) {
             if (next == arg0) { *link = *(void **)((u8 *)arg0 + 0x54); break; }
