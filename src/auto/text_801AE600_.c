@@ -691,7 +691,7 @@ extern void freeNewArrayBlock(void *);
    gRaceResultTable, gRecordMgr and gResultsReady are allocated by
    createRaceResultTables and released by destroyRaceResultTables below. */
 #pragma scheduling invalid_target
-void destroyRaceResultTables(void) {
+/* Tear down the heap-backed end-of-race tables created by createRaceResultTables. */ void destroyRaceResultTables(void) {
     /* Tear down the heap-backed end-of-race tables allocated by createRaceResultTables:
        destroy the RecordMgr, free each of the 8 CarLapTables (their lap arrays
        and the table structs), then the table array, and finally the
