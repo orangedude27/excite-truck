@@ -988,24 +988,27 @@ extern int copyPadStateRecord(void *, int);
 extern int openMessageDialog(const char *, const char *);
 extern char sWirelessWarningTitle[];
 extern char sWirelessWarningMessage[];
-/* Warn the user if any connected controller is wireless (current slot or any slot when none selected). */
+/* Warn the user if any connected controller is wireless: with no controller
+ * focused (active index -1) all four slots are checked, otherwise just the
+ * focused one.  The wireless bit is bit 0 of the pad record word copied to
+ * dst+0x50, then the "Wireless Warning" dialog is opened. */
 void warnIfWirelessController(void) {
-    unsigned char status[0xD0];
+    unsigned char padStatus[0xD0];
     int isWireless;
-    int chan;
-    int currentChan;
+    int slot;
+    int activeSlot;
 
-    currentChan = getActiveControllerIndex();
+    activeSlot = getActiveControllerIndex();
     isWireless = 0;
-    if (currentChan == -1) {
-        chan = 0;
+    if (activeSlot == -1) {
+        slot = 0;
         do {
-            if (copyPadStateRecord(status + 0x64, chan) != 0 && (*(unsigned int *)(status + 0xB4) & 1) != 0) {
+            if (copyPadStateRecord(padStatus + 0x64, slot) != 0 && (*(unsigned int *)(padStatus + 0xB4) & 1) != 0) {
                 isWireless = 1;
             }
-            chan++;
-        } while (chan < 4);
-    } else if (copyPadStateRecord(status, currentChan) != 0 && (*(unsigned int *)(status + 0x50) & 1) != 0) {
+            slot++;
+        } while (slot < 4);
+    } else if (copyPadStateRecord(padStatus, activeSlot) != 0 && (*(unsigned int *)(padStatus + 0x50) & 1) != 0) {
         isWireless = 1;
     }
     if (isWireless != 0) {
