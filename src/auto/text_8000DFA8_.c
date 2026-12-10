@@ -736,7 +736,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
  * translucent black panel with the "interlude.art" end caps on both ends, and the
  * message (a "%s" printf of one argument, measured with getTextWidth) scaled to
  * INTERLUDE_TEXT_HEIGHT pixels and centred on the screen's middle, white over a
- * black shadow. Called from fn_801C6B70 while an interlude message is pending.
+ * black shadow. Called from runPendingBannerMessages while an interlude message is pending.
  * The original took a second, unused argument. */
 /* Draws a bottom-screen interlude text banner: a translucent panel with end caps and centred, shadowed text. */ void drawInterludeBanner(const char *text) {
     extern f32 fn_80011E60(void);

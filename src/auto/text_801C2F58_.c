@@ -32,7 +32,7 @@ extern void DBPrintf_80179758(const char *, ...);
 
 #define FLOAT_TEN lbl_80562978 /* 10.0f: squared it is the 1/100 quantum
                                 * truncateToTwoDecimals truncates to, and a 10-unit
-                                * threshold in fn_801C6B70 */
+                                * threshold in runPendingBannerMessages */
 
 /* Text field the debug menu's "set ..." items read; the strings it copies into
  * hold space-separated name lists, which parseWhoListMask turns into a player mask
@@ -4098,7 +4098,7 @@ extern s32 sTimelineEntryCount;
 extern s32 sTimelineEntryTable;
 #pragma push
 #pragma scheduling reset
-void fn_801C6B70(void) {
+void runPendingBannerMessages(void) {
     const char *name1;
     const char *name0;
 
