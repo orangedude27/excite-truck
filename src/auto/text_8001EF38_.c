@@ -59,7 +59,7 @@ extern s32 getCurrentIdentSlot(void);
 void fn_80128668(void*);
 void freeNewArrayBlock(s32);
 void releaseValueFile(s32);
-s32 fn_8001F89C();
+s32 getAchievementCounterValue();
 s32 fn_8001F2C8();
 s32 fn_8001F388();
 s32 fn_8001F3AC();
@@ -121,7 +121,7 @@ void addPendingCounterValue(void) {
 
 void fn_8001EF60(void* alarm) {
 #define CurrentPlayer      getCurrentIdentSlot
-#define GetAchCounterValue fn_8001F89C
+#define GetAchCounterValue getAchievementCounterValue
     /* Alarm callback: read the current player's stored achievements counter value for the counter id carried by alarm. */
     GetAchCounterValue(alarm, CurrentPlayer());
 #undef GetAchCounterValue
@@ -129,7 +129,7 @@ void fn_8001EF60(void* alarm) {
 }
 
 s32 fn_8001EF98(s32 counterId, s32 profileIndex) {
-#define GetAchCounterValue fn_8001F89C
+#define GetAchCounterValue getAchievementCounterValue
     /* Profile-init thunk: return the stored achievements counter value for counterId in the given profile. */
     return GetAchCounterValue(counterId, profileIndex);
 #undef GetAchCounterValue
@@ -512,7 +512,7 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
 
     if (canRecordAchievements()) {
         if (counterId == 0 && *(u8 *)&sCapExcitePoints != 0) {
-            limit = sMaxExcitePoints - fn_8001F89C(counterId, getCurrentIdentSlot());
+            limit = sMaxExcitePoints - getAchievementCounterValue(counterId, getCurrentIdentSlot());
             clampedAmount = amount;
             if (limit < amount)
                 clampedAmount = limit;
@@ -527,7 +527,7 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
 extern char lbl_802FE0A0[];
 extern char lbl_80358698[];
 extern char lbl_8035A718[];
-s32 fn_8001F89C(s32 counterId, s32 profileIndex) {
+s32 getAchievementCounterValue(s32 counterId, s32 profileIndex) {
     /* Return the stored achievements value for a counter in the given profile block. */
     if (profileIndex >= 0 && (u32)profileIndex < 4) {
         return *(s32 *)(lbl_8035A718 + counterId * 4)
