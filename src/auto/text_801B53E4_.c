@@ -420,45 +420,49 @@ void fn_801B5BDC(void **out, s32 count, void *link) {
 }
 #pragma push
 #pragma cplusplus on
-extern "C" void destroyQuadNode(void *container) {
-    /* Destroy each entry's contents and owned subobject, then destroy the container. */
-    class D {
+extern "C" void destroyQuadNode(void *node) {
+    /* QuadNode destroy callback (fn_801B5D30 stores this in node->callback): for
+     * each ObjectLink in the node's entry array at *(node + 4), release the link's
+     * notify interface, destroy the BPX object the link stands for (vtable slot 0,
+     * argument 1), then destroy the link itself (vtable slot 0x2C, argument 1);
+     * finally free the node's heap block. */
+    class EntryVTable {
     public:
-        virtual void m0(int);
-        virtual void m1();
-        virtual void m2();
-        virtual void m3();
-        virtual void m4();
-        virtual void m5();
-        virtual void m6();
-        virtual void m7();
-        virtual void m8();
-        virtual void m9(int);
+        virtual void destroy(int);  /* slot 0x00: on the BPX object at link+0x3C */
+        virtual void f1();
+        virtual void f2();
+        virtual void f3();
+        virtual void f4();
+        virtual void f5();
+        virtual void f6();
+        virtual void f7();
+        virtual void f8();
+        virtual void release(int); /* slot 0x2C: on the ObjectLink itself */
     };
     s32 offset = 0;
     s32 i = 0;
-    void *entry;
-    void *owned;
+    void *link;
+    void *bpxObject;
 
-    while (i < *(s32 *)container) {
-        entry = *(void **)((unsigned char *)container + 4);
-        entry = *(void **)((unsigned char *)entry + offset);
-        fn_801A49FC(entry);
-        entry = *(void **)((unsigned char *)container + 4);
-        entry = *(void **)((unsigned char *)entry + offset);
-        owned = *(void **)((unsigned char *)entry + 0x3C);
-        if (owned != 0) {
-            ((D *)owned)->m0(1);
+    while (i < *(s32 *)node) {
+        link = *(void **)((unsigned char *)node + 4);
+        link = *(void **)((unsigned char *)link + offset);
+        fn_801A49FC(link);
+        link = *(void **)((unsigned char *)node + 4);
+        link = *(void **)((unsigned char *)link + offset);
+        bpxObject = *(void **)((unsigned char *)link + 0x3C);
+        if (bpxObject != 0) {
+            ((EntryVTable *)bpxObject)->destroy(1);
         }
-        entry = *(void **)((unsigned char *)container + 4);
-        entry = *(void **)((unsigned char *)entry + offset);
-        if (entry != 0) {
-            ((D *)entry)->m9(1);
+        link = *(void **)((unsigned char *)node + 4);
+        link = *(void **)((unsigned char *)link + offset);
+        if (link != 0) {
+            ((EntryVTable *)link)->release(1);
         }
         offset += 4;
         i++;
     }
-    fn_80128658(container);
+    fn_80128658(node);
 }
 #pragma pop
 /* Count the links in the object list headed by `link`, following each
