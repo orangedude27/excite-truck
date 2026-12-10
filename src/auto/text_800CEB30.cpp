@@ -5175,6 +5175,8 @@ extern void *debugConsoleHead;
 extern "C" void __VprintfThunk(const char *, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void *, void *, const char *, void *);
 extern "C" void dbPrintf(const char *fmt, ...) {
+    /* printf-style output: formats into the shared debug console with Console_VFPrintf
+     * when the console head exists, and falls back to __VprintfThunk when it does not. */
     va_list vlist;
     va_start(vlist, fmt);
     void *console = debugConsoleHead;
