@@ -1132,7 +1132,7 @@ extern "C" f32 lbl_80561764;
 extern "C" char lbl_8032EC98[];
 #pragma small_data off
 #pragma scheduling invalid_target
-extern "C" void* SpinTracker_create(void* self, s32 initialValue, s32 owner) {
+/* Constructor for the 0x27C-byte spin tracker (built as spinTracker by BonusGroup_create): install the base vtable, zero the 0x38-byte record array, store the config/course values, a 999.0f limit and the final vtable. */ extern "C" void* SpinTracker_create(void* self, s32 config, s32 courseIndex) {
     /* Constructor for a 10-record track object: install the base vtable, zero the
      * 0x38-byte records, then store the owner/initial values and final vtable. */
     u8* record = (u8*)self + 0x14;
@@ -1148,14 +1148,14 @@ extern "C" void* SpinTracker_create(void* self, s32 initialValue, s32 owner) {
     f32 initialLimit = 999.0f;
     zero = 0.0f;
     *(s32*)((u8*)self + 0xC) = 0;
-    *(s32*)((u8*)self + 4) = owner;
-    ((Fn80157CF0Obj*)self)->unk244 = initialValue;
+    *(s32*)((u8*)self + 4) = courseIndex;
+    ((Fn80157CF0Obj*)self)->unk244 = config;
     *(s32*)((u8*)self + 0x258) = 0;
     *(f32*)((u8*)self + 0x250) = initialLimit;
     *(s32*)((u8*)self + 0x268) = 0;
     *(s32*)((u8*)self + 0x248) = 0;
     *(void**)self = lbl_8032EC98;
-    *(s32*)((u8*)self + 0x270) = owner;
+    *(s32*)((u8*)self + 0x270) = courseIndex;
     *(f32*)((u8*)self + 0x27C) = zero;
     return self;
 }
