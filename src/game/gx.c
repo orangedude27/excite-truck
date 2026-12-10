@@ -688,6 +688,8 @@ void fn_802CF5FC(void) {
 
 #pragma opt_lifetimes on
 #pragma dont_inline reset
+#pragma push
+#pragma opt_propagation off
 void fn_802CF600(void) {
     extern char gxMessageStrings[], lbl_8055D104;
     extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, gGxInitResult, lbl_8055FD40;
@@ -773,7 +775,7 @@ void fn_802CF600(void) {
     VISetBlack(0);
     VIFlush();
 }
-#pragma opt_propagation on
+#pragma pop
 #pragma dont_inline on
 /* No-op callback passed to the GX buffer manager during startup when it
  * creates gGxRecordTable over the display-list buffer; only a placeholder
