@@ -258,18 +258,14 @@ void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
 extern void fn_800199B8(void);
 extern int fn_80028F94(char*, const char*, int);
 
-/* Names for scanBootArguments's globals (the project can't rename the game's symbols yet, so they are
- * aliased here; read_data on each address shows the string it holds):
+/* Globals of scanBootArguments:
  *   interludeOptionName  .data  "interlude" - boot option name, written "-interlude" or "/interlude"
  *   resPathPrefix  .sdata "res:"      - resource-path prefix, compared for but never used
  *   interludeModeFlag  .sbss              - boot flag, set to 1 once the interlude option was given
  * fn_800199B8 walks the option-name table at lbl_802FD528 (name, flag, handler) over the argument
  * string and ORs the flags of the options it finds into lbl_8055D5A0. */
-#define INTERLUDE_OPT_NAME interludeOptionName
 #define INTERLUDE_OPT_LEN 9 /* strlen("interlude") */
-#define RES_PATH_PREFIX resPathPrefix
 #define RES_PATH_PREFIX_LEN 4 /* strlen("res:") */
-#define sInterludeMode interludeModeFlag
 
 /* Boot option scan run by main() before anything else: hands the argument string to the option-name
  * table parser, then looks through it for "-interlude"/"/interlude" and turns on the interlude-mode
@@ -283,10 +279,10 @@ int scanBootArguments(char* args) {
             switch (*argPtr) {
             case '-':
             case '/':
-                if (strncmp(argPtr + 1, INTERLUDE_OPT_NAME, INTERLUDE_OPT_LEN) == 0) {
-                    sInterludeMode = 1;
+                if (strncmp(argPtr + 1, interludeOptionName, INTERLUDE_OPT_LEN) == 0) {
+                    interludeModeFlag = 1;
                 } else {
-                    strncmp(argPtr + 1, RES_PATH_PREFIX, RES_PATH_PREFIX_LEN); /* result unused */
+                    strncmp(argPtr + 1, resPathPrefix, RES_PATH_PREFIX_LEN); /* result unused */
                 }
                 break;
             case ' ':
