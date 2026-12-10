@@ -991,7 +991,7 @@ extern "C" s32 countEntriesNamed(TObj60 *, const char *);
 extern "C" void fn_8013DF24(void *, void *, void *);
 extern "C" void fn_8013E054(void *, void *, f32);
 extern "C" void fn_8013E19C(void *, f32);
-extern "C" void fn_8013E2AC(void *, void *);
+extern "C" void copyPathNode(void *, void *);
 extern "C" f32 vectorLength2D(void *);
 #pragma push
 #pragma dont_inline off
@@ -1010,7 +1010,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         TVec2 tangent = attr->vector(lbl_80559D40);
         float scale = (2.0f * vectorLength2D(&tangent)) * getDifficultySettingFloat(base + 0x1c0);
         for (int i = 0; i < group->count; i++) {
-            fn_8013E2AC(&group->nodes[i], &previous->nodes[i]);
+            copyPathNode(&group->nodes[i], &previous->nodes[i]);
             fn_8013E19C(&group->nodes[i], scale);
         }
     } else {
@@ -1289,7 +1289,7 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
    0x18, the short at 0x1C, the flag byte at 0x1E and the value at 0x20. loadPathGroups
    starts a new path group by copying the previous group's nodes and then scaling the
    copies with fn_8013E19C. */
-extern "C" void fn_8013E2AC(void *destPtr, void *srcPtr) {
+extern "C" void copyPathNode(void *destPtr, void *srcPtr) {
     /* A path node as fn_8013E054 builds it: the two 3D points of the road's edges at
        this node (their y is the constant at lbl_805614A4), a short written through
        invalidateIndex, a flag byte read off the node's source element and, when that flag
@@ -1345,7 +1345,7 @@ extern "C" f32 vectorLength2D(void * __restrict vec) {
 /* Element-constructor callback for the 0x24-byte PathNode arrays of a path group:
  * loadPathGroups hands it to the runtime array constructor constructNewArray, which calls
  * it as ctor(node, 1) for every node it lays out.  A PathNode is plain data that
- * fn_8013E054/fn_8013E2AC fill in afterwards, so there is nothing to initialize. */
+ * fn_8013E054/copyPathNode fill in afterwards, so there is nothing to initialize. */
 extern "C" void fn_8013E338(void) {
 
 }
