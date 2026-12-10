@@ -3696,7 +3696,6 @@ extern unsigned long tileCaptureIndex;
 __declspec(section ".data") extern unsigned char lbl_804C5710[4];
 extern int lbl_8055FD4C;
 extern unsigned char lbl_8055FD50;
-extern unsigned char gRenderRequest[12];
 extern float lbl_80564F90;
 /* Clear the indirect-texture / bump-pass request flag (render request +0x0D) so
    buildDefaultTevPipeline leaves that stage disabled; pairs with fn_802D3DF8. */
@@ -3760,7 +3759,6 @@ extern unsigned long tileCaptureIndex;
 extern unsigned char lbl_804C5710[4];
 extern int lbl_8055FD4C;
 extern unsigned char lbl_8055FD50;
-extern unsigned char gRenderRequest[12];
 extern unsigned char lbl_8055FD60;
 extern float lbl_80564F90;
 extern int GXSetDstAlpha(int, int);
@@ -3768,7 +3766,6 @@ extern unsigned long tileCaptureIndex;
 extern unsigned char lbl_804C5710[4];
 extern int lbl_8055FD4C;
 extern unsigned char lbl_8055FD50;
-extern unsigned char gRenderRequest[12];
 extern unsigned char gAlphaCompareAppliedRef;
 extern unsigned char sGxResetRegisterPending;
 extern char sGxResetCallbackName;
