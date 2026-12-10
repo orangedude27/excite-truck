@@ -362,14 +362,14 @@ void fn_80205FCC(void) {
 void fn_802061F8(void) {
 #define gMpovCarTexture lbl_8055ED6C
 #define kMpovCarTexPath lbl_8033BC40
-    /* Load the "mpov_car.tex" texture and cache its handle for the post-race cleanup in fn_80206228. */
+    /* Load the "mpov_car.tex" texture and cache its handle for the post-race cleanup in releaseCarTextureCache. */
     gMpovCarTexture = RegisterTextureByName(kMpovCarTexPath, 0);
 #undef kMpovCarTexPath
 #undef gMpovCarTexture
 }
 
 typedef void (*ReleaseTextureFn)(int);
-void fn_80206228(void) {
+void releaseCarTextureCache(void) {
     /* Release the "mpov_car.tex" texture cached by fn_802061F8, if any (-2 means none loaded). */
     if (lbl_8055ED6C != -2) {
         ((ReleaseTextureFn)releaseTextureRef)(lbl_8055ED6C);
