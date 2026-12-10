@@ -1805,7 +1805,7 @@ void fn_801F7400(void *out, void *base, void *obj)
 extern void *ResourceEntry_GetName(void *);
 extern void MlistAddDrawEntry(void *, int);
 extern char gUniformFabricDrawEntryVtable[];
-extern char lbl_8033AF08[];
+extern char gNonUniformFabricDrawEntryVtable[];
 #pragma push
 #pragma use_lmw_stmw off
 void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
@@ -1838,7 +1838,7 @@ void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
         if (arg2 != 0 && gNonUniformFabricDrawEntry == 0) {
             allocated = (void **)operatorNew(4, data + 0x254);
             if (allocated != 0) {
-                *allocated = lbl_8033AF08;
+                *allocated = gNonUniformFabricDrawEntryVtable;
             }
             gNonUniformFabricDrawEntry = allocated;
             MlistAddDrawEntry(arg2, (int)allocated);
@@ -1882,6 +1882,7 @@ extern "C" void fn_801F76F8(void *arg0, unsigned char *p)
     unsigned char a_b2;
     unsigned char a_2;
     unsigned char a3_1;
+    unsigned char b;
     a = p[0x2c] & 0xFFFFFFFFu;
     p[0x2c] = p[0x3b];
     p[0x3b] = a;
@@ -1907,24 +1908,24 @@ extern "C" void fn_801F76F8(void *arg0, unsigned char *p)
     p[0x33] = p[0x34];
     p[0x34] = a;
     SwapEndianRecords_801F76F8(p + 0x3c, 3);
-    a = p[0x84];
+    b = p[0x84] & 0xFFFFFFFFu;
     p[0x84] = p[0x8f];
-    p[0x8f] = a;
-    a = p[0x85];
+    p[0x8f] = b;
+    b = p[0x85];
     p[0x85] = p[0x8e];
-    p[0x8e] = a;
-    a = p[0x86];
+    p[0x8e] = b;
+    b = p[0x86];
     p[0x86] = p[0x8d];
-    p[0x8d] = a;
-    a = p[0x87];
+    p[0x8d] = b;
+    b = p[0x87];
     p[0x87] = p[0x8c];
-    p[0x8c] = a;
-    a = p[0x88];
+    p[0x8c] = b;
+    b = p[0x88];
     p[0x88] = p[0x8b];
-    p[0x8b] = a;
-    a = p[0x89];
+    p[0x8b] = b;
+    b = p[0x89];
     p[0x89] = p[0x8a];
-    p[0x8a] = a;
+    p[0x8a] = b;
 }
 #pragma pop
 /* No-op stub. */
