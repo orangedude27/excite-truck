@@ -93,7 +93,7 @@ extern void fn_8017779C(void);
 extern void fn_80176DE0(void);
 extern s32 allocMixerVolumeHandle(s32);
 extern s32 lbl_8055E3DC;
-extern s32 lbl_8055E3F0;
+extern s32 sPhysicsMixerHandle;
 extern s32 lbl_8055A2F8;
 extern char sPhysicsDebugStrings[];
 extern char lbl_803315C8[];
@@ -143,7 +143,7 @@ typedef struct FadeState {
 #define SMOOTH_KEEP     lbl_80561B34 /* 0.95f: EMA retention factor of sSmoothedInitMs */
 #define RAMP_PER_FRAME  lbl_80561B40 /* 45.0f: ramp units a frame adds at time scale 1 */
 #define FADE_TO_VOLUME  lbl_80561B44 /* 255.0f: divides a fade level into a mixer volume */
-#define sFaderVolume    lbl_8055E3F0 /* mixer volume handle the fader drives (allocMixerVolumeHandle/setSoundGroupVolume) */
+#define sFaderVolume    sPhysicsMixerHandle /* mixer volume handle the fader drives (allocMixerVolumeHandle/setSoundGroupVolume) */
 extern void *getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_80561B44;
@@ -270,14 +270,14 @@ loop_test:
     if (sPhysicsState == 1) goto loop_body;
     sPhysicsState = 3;
     fn_80176DE0();
-    lbl_8055E3F0 = allocMixerVolumeHandle((s32)&lbl_8055A2F8);
+    sPhysicsMixerHandle = allocMixerVolumeHandle((s32)&lbl_8055A2F8);
     fn_8017779C();
 }
 #pragma scheduling on
 extern char lbl_803315E8[];
 extern s32 releaseMixerVolumeHandle(s32 *);
 void fn_801766C4(void) {
-    /* Pump the physics/scene state machine until it reaches state 8, then release lbl_8055E3F0. */
+    /* Pump the physics/scene state machine until it reaches state 8, then release sPhysicsMixerHandle. */
     s32 i = 0;
     sPhysicsState = 7;
     goto check_state;
@@ -289,7 +289,7 @@ loop:
 check_state:
     if (sPhysicsState != 8)
         goto loop;
-    releaseMixerVolumeHandle(&lbl_8055E3F0);
+    releaseMixerVolumeHandle(&sPhysicsMixerHandle);
 }
 
 #pragma scheduling invalid_target
