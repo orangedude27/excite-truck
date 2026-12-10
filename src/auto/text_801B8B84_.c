@@ -4,7 +4,7 @@
 /* Alarm-event queue: a tagged 0x500-byte buffer of AlarmEvent records, a pending
  * count, and the DSP frame counter used as the current time. */
 extern void *lbl_8055E760; /* alarm-event queue allocation */
-extern void *lbl_8055E764; /* number of pending events */
+extern int lbl_8055E764; /* number of pending events */
 extern int lbl_80336990[]; /* "alarm_event" allocation tag */
 extern int gFrameCount; /* current DSP frame count */
 #define s_alarmEventTag lbl_80336990
@@ -54,7 +54,7 @@ outer_body: {
     if (now < event->time)
         return;
     event->callback(event->a, event->b, event->c);
-    s_alarmEventCount = (void *)((int)s_alarmEventCount - 1);
+    s_alarmEventCount = s_alarmEventCount - 1;
     {
         struct AlarmEvent *events;
         int *src;
