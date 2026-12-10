@@ -1386,110 +1386,143 @@ extern "C" void updateArtWidget(void *widget) {
 
 #pragma push
 #pragma optimization_level 4
-extern "C" void fn_80219FE0(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    f32 time = getActiveTimeSeconds();
-    f32 zero = zeroScalar;
-    f32 x;
-    f32 y;
-    x = zero;
-    y = zero;
-    screenToCentered(&x, &y, *(s32 *)(self + 4), *(s32 *)(self + 8));
-    switch (*(u32 *)(self + 0x244)) {
+extern "C" void fn_80219FE0(void *arg0)
+{
+  u8 *self = (u8 *) arg0;
+  f32 time = getActiveTimeSeconds();
+  f32 zero = zeroScalar;
+  f32 x = zero;
+  f32 y = zero;
+  screenToCentered(&x, &y, *((s32 *) (self + 4)), *((s32 *) (self + 8)));
+  switch (*((u32 *) (self + 0x244)))
+  {
     case 0:
-    case 1: {
-        s32 flag = 2;
-        if (*(s32 *)(self + 0x244) == 0)
-            flag = 1;
-        s32 h = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
-        f32 wf = (f32)((VfObj *)self)->vf28();
-        drawScrollingOverlayQuad(*(s32 *)(self + 0x254), flag | 8, x, y - (f32)h, zero, wf, (f32)h,
-                    (f32)*(s32 *)(self + 0x250), time, lbl_805634C0);
-        break;
+
+    case 1:
+    {
+      s32 flag = 2;
+      if ((*((s32 *) (self + 0x244))) == 0)
+      {
+        flag = 1;
+      }
+      s32 h = (*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8)));
+      f32 wf = (f32) ((VfObj *) self)->vf28();
+      ((void (*)(f32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawScrollingOverlayQuad)(x, y - ((f32) h), zero, wf, (f32) h, (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), flag | 8, lbl_805634C0);
+      break;
     }
-    case 9: {
-        s32 obj = *(s32 *)(self + 0x248);
-        if (obj != 0) {
-            s32 w = ((VfObj *)self)->vf28();
-            f32 base = *(f32 *)((u8 *)lbl_8055E050 + 0x70) + (f32)w;
-            x = x - base * floatHalf;
-            f32 hf = (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8));
-            drawPictureScaled(obj, 0, -1, x, y, zero, base, hf);
-            s32 n = fn_80235FD8(obj);
-            if (n >= 2) {
-                f32 g = getPictureWidth(obj, 1);
-                drawPictureScaled(obj, 1, -1, x - g, y, zero, g, hf);
-            }
-            if (n >= 3) {
-                f32 g2 = getPictureWidth(obj, 2);
-                drawPictureScaled(obj, 2, -1, x + base, y, zero, g2, hf);
-            }
+
+    case 9:
+    {
+      s32 obj = *((s32 *) (self + 0x248));
+      if (obj != 0)
+      {
+        s32 w = ((VfObj *) self)->vf28();
+        f32 base = (*((f32 *) (((u8 *) lbl_8055E050) + 0x70))) + ((f32) w);
+        x = x - (base * floatHalf);
+        f32 hf = (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))));
+        drawPictureScaled(obj, 0, -1, x, y, zero, base, hf);
+        s32 n = fn_80235FD8(obj);
+        if (n >= 2)
+        {
+          f32 g = getPictureWidth(obj, 1);
+          drawPictureScaled(obj, 1, -1, x - g, y, zero, g, hf);
         }
-        break;
-    }
-    case 8: {
-        s32 obj = *(s32 *)(self + 0x248);
-        if (obj != 0) {
-            s32 sel;
-            if (*(s32 **)(self + 0x24C) != 0)
-                sel = **(s32 **)(self + 0x24C);
-            else
-                sel = *(s32 *)(self + 0x250);
-            if (sel % 2 == 0) {
-                f32 size = lbl_805634C8;
-                f32 t = (f32)fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);
-                f32 s = (f32)sin(lbl_805634D8 * t);
-                f32 amp = size * (floatHalf + floatHalf * s) - size * floatHalf;
-                drawPictureScaled(obj, sel, -1, x - floatHalf * amp, y + floatHalf * amp, zeroScalar,
-                    amp + (f32)((VfObj *)self)->vf28(), amp + (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
-            } else {
-                drawPictureScaled(obj, sel, -1, x, y, zeroScalar,
-                    (f32)((VfObj *)self)->vf28(), (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
-            }
+        if (n >= 3)
+        {
+          f32 g2 = getPictureWidth(obj, 2);
+          drawPictureScaled(obj, 2, -1, x + base, y, zero, g2, hf);
         }
-        break;
+      }
+      break;
     }
+
+    case 8:
+    {
+      s32 obj = *((s32 *) (self + 0x248));
+      if (obj != 0)
+      {
+        s32 sel;
+        if ((*((s32 **) (self + 0x24C))) != 0)
+        {
+          sel = *(*((s32 **) (self + 0x24C)));
+        }
+        else
+        {
+          sel = *((s32 *) (self + 0x250));
+        }
+        if ((sel % 2) == 0)
+        {
+          f32 size = lbl_805634C8;
+          f32 t = (f32) fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);
+          f32 s = (f32) sin(lbl_805634D8 * t);
+          f32 amp = (size * (floatHalf + (floatHalf * s))) - (size * floatHalf);
+          drawPictureScaled(obj, sel, -1, x - (floatHalf * amp), y + (floatHalf * amp), zeroScalar, amp + ((f32) ((VfObj *) self)->vf28()), amp + ((f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))))));
+        }
+        else
+        {
+          drawPictureScaled(obj, sel, -1, x, y, zeroScalar, (f32) ((VfObj *) self)->vf28(), (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8)))));
+        }
+      }
+      break;
+    }
+
     case 3:
-    case 6: {
-        s32 obj = *(s32 *)(self + 0x248);
-        if (obj != 0) {
-            s32 sel;
-            if (*(s32 **)(self + 0x24C) != 0)
-                sel = **(s32 **)(self + 0x24C);
-            else
-                sel = *(s32 *)(self + 0x250);
-            if (self[0x280] != 0) {
-                f32 hh = getPictureHeight(obj, sel);
-                f32 ww = getPictureWidth(obj, sel);
-                drawPictureScaled(obj, sel, -1, x, y, zeroScalar, ww, hh);
-            } else {
-                drawPictureScaled(obj, sel, -1, x, y, zeroScalar,
-                    (f32)((VfObj *)self)->vf28(), (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
-            }
+
+    case 6:
+    {
+      s32 obj = *((s32 *) (self + 0x248));
+      if (obj != 0)
+      {
+        s32 sel;
+        if ((*((s32 **) (self + 0x24C))) != 0)
+        {
+          sel = *(*((s32 **) (self + 0x24C)));
         }
-        break;
+        else
+        {
+          sel = *((s32 *) (self + 0x250));
+        }
+        if (self[0x280] != 0)
+        {
+          drawPictureScaled(obj, sel, -1, x, y, zeroScalar, getPictureWidth(obj, sel), getPictureHeight(obj, sel));
+        }
+        else
+        {
+          drawPictureScaled(obj, sel, -1, x, y, zeroScalar, (f32) ((VfObj *) self)->vf28(), (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8)))));
+        }
+      }
+      break;
     }
+
     case 2:
-        if (*(s32 *)(self + 0x248) != 0)
-            drawTextWithXWrap(*(s32 *)(self + 0x258), *(s32 *)(self + 0x248), *(s32 *)(self + 0x254), 9, x, y,
-                        zero, *(f32 *)(self + 0x27C), (f32)*(s32 *)(self + 0x250), time, lbl_805634C0);
-        break;
+      if ((*((s32 *) (self + 0x248))) != 0)
+    {
+      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawTextWithXWrap)(*((s32 *) (self + 0x258)), *((s32 *) (self + 0x248)), x, y, zero, *((f32 *) (self + 0x27C)), (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), 9, lbl_805634C0);
+    }
+      break;
+
     case 4:
-        if (*(s32 *)(self + 0x248) != 0)
-            fn_80230650(*(s32 *)(self + 0x258), *(s32 *)(self + 0x248), *(s32 *)(self + 0x254), 0x41, x, y,
-                        zero, *(f32 *)(self + 0x27C), (f32)*(s32 *)(self + 0x250), time, lbl_805634DC);
-        break;
+      if ((*((s32 *) (self + 0x248))) != 0)
+    {
+      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) fn_80230650)(*((s32 *) (self + 0x258)), *((s32 *) (self + 0x248)), x, y, zero, *((f32 *) (self + 0x27C)), (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), 0x41, lbl_805634DC);
+    }
+      break;
+
     case 5:
-        if (*(s32 *)(self + 0x248) != 0)
-            drawTextWithYWrap(*(s32 *)(self + 0x258), *(s32 *)(self + 0x248), *(s32 *)(self + 0x254), 9, x, y,
-                        zero, *(f32 *)(self + 0x27C), (f32)*(s32 *)(self + 0x250), time, lbl_805634E0);
-        break;
-    case 7: {
-        ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(*(s32 *)(self + 0x254), x, y,
-            x + (f32)((VfObj *)self)->vf28(), y - (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)), zero);
-        break;
+      if ((*((s32 *) (self + 0x248))) != 0)
+    {
+      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawTextWithYWrap)(*((s32 *) (self + 0x258)), *((s32 *) (self + 0x248)), x, y, zero, *((f32 *) (self + 0x27C)), (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), 9, lbl_805634E0);
     }
+      break;
+
+    case 7:
+    {
+      ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(*((s32 *) (self + 0x254)), x, y, x + ((f32) ((VfObj *) self)->vf28()), y - ((f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))))), zero);
+      break;
     }
+
+  }
+
 }
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" u8 lbl_8033F3B0[];
