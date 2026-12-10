@@ -1804,7 +1804,7 @@ void fn_801F7400(void *out, void *base, void *obj)
 #pragma scheduling invalid_target
 extern void *ResourceEntry_GetName(void *);
 extern void MlistAddDrawEntry(void *, int);
-extern char lbl_8033AF20[];
+extern char gUniformFabricDrawEntryVtable[];
 extern char lbl_8033AF08[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -1828,7 +1828,7 @@ void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
         if (arg2 != 0 && gUniformFabricDrawEntry == 0) {
             allocated = (void **)operatorNew(4, data + 0x240);
             if (allocated != 0) {
-                *allocated = lbl_8033AF20;
+                *allocated = gUniformFabricDrawEntryVtable;
             }
             gUniformFabricDrawEntry = allocated;
             MlistAddDrawEntry(arg2, (int)allocated);
