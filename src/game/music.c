@@ -27,10 +27,10 @@ void* fn_8020A69C(void) {
 
 #include "types.h"
 
-extern f32 lbl_8055EDD8;
+extern f32 gMusicVolumeSetting;
 /* Set the global music playback volume (the "Music" setting), read back by getMusicVolumeSetting. */
 void setMusicVolumeSetting(f32 volume) {
-    lbl_8055EDD8 = volume;
+    gMusicVolumeSetting = volume;
 }
 
 #pragma scheduling invalid_target
@@ -115,7 +115,7 @@ extern char lbl_8055B568;
 
 /* Return the global music playback volume (the "Music" setting), set by setMusicVolumeSetting and used as the level music plays at. */
 f32 getMusicVolumeSetting(void) {
-    return lbl_8055EDD8;
+    return gMusicVolumeSetting;
 }
 
 s32 freeNewArrayBlock(s32);               /* free an allocation made by operatorNewArray */
@@ -198,7 +198,7 @@ void updateMusicPlayback(void) {
             }
             obj = (u8 *)slot[0];
             if (obj != 0) {
-                f32 v = lbl_8055EDD8 * scale;
+                f32 v = gMusicVolumeSetting * scale;
                 if (v != *(f32 *)(obj + 8)) {
                     obj[0x4D] = 1;
                     *(f32 *)(obj + 8) = v;
@@ -237,7 +237,7 @@ void initMusicSystem(void) {
 #define MUS_BUF_TAG      lbl_8055B578  /* "mus_buf" */
 #define DEFAULT_VOLUME   lbl_80563290  /* 0.7f */
 #define PLAY_FLAG        musicPlayFlag
-#define MUSIC_VOLUME     lbl_8055EDD8
+#define MUSIC_VOLUME     gMusicVolumeSetting
 #define VOLUME_KEY       lbl_8033C278  /* "music_volume" */
 #define MUSIC_CB_NAME    lbl_8055B580  /* "Music" */
 #define MUSIC_CB_HANDLE  lbl_8055B550
