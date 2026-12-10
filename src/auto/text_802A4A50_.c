@@ -587,9 +587,9 @@ special:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
+#pragma cplusplus on
+extern "C" {
 void fn_802A53B0(void *arg0, s32 arg1) {
-int __repair_literal;
-
     f32 sp38[3];
     f32 sp2C[3];
     f32 sp20[3];
@@ -624,9 +624,7 @@ int __repair_literal;
     sp38[1] = *(f32 *)(base + 0x30) * f1;
     sp38[2] = *(f32 *)(base + 0x34) * f1;
     for (i = 0; i < arg1; i++) {
-__repair_literal = 0x10;
-
-        item = (u8 *)arg0 + i * __repair_literal;
+        item = (u8 *)arg0 + i * 0x10;
         entry = lbl_804BCFB8 + (*(s32 *)(item + 4) * 0xC4);
         if (*(f32 *)(item + 8) > f27) {
             continue;
@@ -683,6 +681,8 @@ __repair_literal = 0x10;
         }
     }
 }
+}
+#pragma cplusplus reset
 #pragma pop
 extern void *getSceneObjectByIndex(s32);
 extern s32 initMistItemFromObject(s32, void *);
