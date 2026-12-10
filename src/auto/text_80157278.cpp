@@ -1588,10 +1588,11 @@ extern "C" void flushBonusTrackerIfProgress(void* player) {
 #pragma push
 #pragma processor 750
 extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
-    /* Returns the f32 value (+0x10) of record `recordIndex`, or 0.0 when the index is
-       out of range.  When the shared AXFX state word carries flag 0x200000, the value is
-       scaled by 2.0x while the mode-1 enable flag (0x270) is set, by 1.0x while the
-       mode-0 flag (0x271) is set, and forced to 0.0 when neither is set. */
+    /* Returns the f32 value (+0x10) of record `recordIndex`, or BONUS_NONE (0.0f) when the
+       index is out of range.  When the shared AXFX state word carries flag 0x200000, the
+       value is scaled by BONUS_DOUBLE (2.0x) while the mode-1 enable flag (0x270) is set,
+       by BONUS_FULL (1.0x) while the mode-0 flag (0x271) is set, and forced to BONUS_NONE
+       (0.0f) when neither is set. */
     struct RecordVtable {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
