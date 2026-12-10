@@ -36,7 +36,7 @@ extern void drBlendTextures(f32, s32, s32);
 typedef struct { s32 w0; s32 w1; } lbl_8048897C_entry;
 struct lbl_8048897C_t { lbl_8048897C_entry* ptr; s32 count; s32 unk_08; s32 unk_0C; };
 extern struct lbl_8048897C_t lbl_8048897C;
-extern s32 lbl_8055ECFC;
+extern s32 sShadowMapTexture;
 extern s32 lbl_8055ED00;
 extern s32 lbl_8055ED04;
 extern s32 lbl_8055ED0C;
@@ -663,10 +663,10 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
 void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 stack[0x60];
-  do { Texture_BindRenderTarget(lbl_8055ECFC); } while (0);
+  do { Texture_BindRenderTarget(sShadowMapTexture); } while (0);
   if (lbl_8055ED08 != 0)
   {
-    selectViewTexture(lbl_8055ECFC, 0);
+    selectViewTexture(sShadowMapTexture, 0);
     ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
     ((f32 *) (stack + 0x30))[10] = lbl_80563134;
     ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
@@ -738,10 +738,10 @@ void fn_80203C50(unsigned int arg0)
   }
 
   resource = createRenderTargetTexture(0x100, 0x100, 0, 1);
-  lbl_8055ECFC = resource;
+  sShadowMapTexture = resource;
   fn_802CAE98(resource, first);
   fn_802CAE98(lbl_8055ED00, base + 0x3C);
-  TextureSlot_setModes(lbl_8055ECFC, 6, 0x50);
+  TextureSlot_setModes(sShadowMapTexture, 6, 0x50);
   fn_80202BE4();
   lbl_8055ED08 = 1;
 }
@@ -767,11 +767,11 @@ void releaseCachedResources(void) {
     s32 index;
     s32 savedResource;
 
-    savedResource = lbl_8055ECFC;
+    savedResource = sShadowMapTexture;
     *(volatile u8 *)&lbl_8055ED18 = 0;
     if (savedResource != -2) {
         freeTextureSlot();
-        lbl_8055ECFC = -2;
+        sShadowMapTexture = -2;
     }
     releaseTextureHandle(&lbl_8055ED00);
     releaseTextureHandle(&lbl_8055ED04);
@@ -798,7 +798,7 @@ void setupCarPreviewScreen(void) {
     #define GetTexSlotField getTextureSlotTexObj   /* reads field +0x28 of the texture-slot record at the given index */
     #define LoadEnvTexture  fn_802D9230   /* loads the environment texture object into GX */
     #define SetDrawMode     gxSetDrawState   /* stores the current draw mode (0 = normal) */
-    #define ShadowMapSlot   lbl_8055ECFC  /* texture-slot index of the shadow/SWL map */
+    #define ShadowMapSlot   sShadowMapTexture  /* texture-slot index of the shadow/SWL map */
     #define EnvMapSlot      lbl_8055ED04  /* texture-slot index of the environment map */
 
     ((void (*)(void))DrawShadowMap)();
@@ -822,10 +822,10 @@ void fn_80203EC0(void) {
 
 /* When scene state (lbl_8055ED14) equals 2 -- fn_80202BE4 is false for that value
  * -- resolve the shadow/SWL map's texture-slot record via Texture_BindShadowMap.
- * lbl_8055ECFC is that map's texture-slot index. */
+ * sShadowMapTexture is that map's texture-slot index. */
 void fn_80203EC4(void) {
     if (fn_80202BE4() == 0) {
-        Texture_BindShadowMap(lbl_8055ECFC);
+        Texture_BindShadowMap(sShadowMapTexture);
     }
 }
 
@@ -834,7 +834,7 @@ void fn_80203EF4(void) {
     if (lbl_8055ED10 == 0) {
         return;
     }
-    drawShadowMapPasses(lbl_8055ECFC);
+    drawShadowMapPasses(sShadowMapTexture);
 }
 
 /* Empty hook closing the scene draw group, right after the shadow/SWL-map pass
