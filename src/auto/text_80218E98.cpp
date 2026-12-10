@@ -2197,16 +2197,19 @@ extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s
 
 #pragma push
 #pragma small_data off
-extern "C" void *constructColumnWidget(void *self, void *desc, s32 arg2, s32 arg3) {
-    /* Construct an object from descriptor fields, set vtable columnWidgetVTable, and initialize via initColumnWidget. */
-    fn_80218F80();
-    *(u32 *)self = (u32)(void *)&columnWidgetVTable;
+/* Column widget constructor (layout node factory case 31): base-construct the widget via
+ * fn_80218F80, install columnWidgetVTable, then initialize it through initColumnWidget from
+ * the layout descriptor (format +0x4, box +0x14/+0x18/+0x1C, style data +0x20, style words
+ * +0x84/+0x90/+0x94/+0x98/+0xA4) and the caller's table/field25C pair. */
+extern "C" void *constructColumnWidget(void *widget, void *desc, s32 table, s32 field25C) {
+    fn_80218F80(); /* base ctor; widget and descriptor are still in r3/r4 */
+    *(u32 *)widget = (u32)(void *)&columnWidgetVTable;
     initColumnWidget(
-        self,
+        widget,
         *(s32 *)((u8 *)desc + 0x14),
         *(s32 *)((u8 *)desc + 0x18),
-        arg2,
-        arg3,
+        table,
+        field25C,
         (u8 *)desc + 0x20,
         *(s32 *)((u8 *)desc + 4),
         *(s32 *)((u8 *)desc + 0x90),
@@ -2215,7 +2218,7 @@ extern "C" void *constructColumnWidget(void *self, void *desc, s32 arg2, s32 arg
         *(s32 *)((u8 *)desc + 0x98),
         (s32)*(f32 *)((u8 *)desc + 0x1C),
         *(s32 *)((u8 *)desc + 0x84));
-    return self;
+    return widget;
 }
 
 extern "C" char SAMPLE_TEXT_FOO;
