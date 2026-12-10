@@ -2277,7 +2277,7 @@ extern u8 lbl_803392B0[];  /* CollisionSpace vtable (variant) */
 extern u8 lbl_80343000[];  /* CollisionSpace vtable (variant) */
 extern u8 lbl_80343040[];  /* CollisionSpace vtable (variant) */
 extern u8 lbl_80343080[];  /* CollisionSpace vtable (variant) */
-extern u8 sTempPlaceholderMemCardVtable[];  /* Game::MemoryCard::Resource vtable (0x70) */
+extern u8 memoryCardResourceVTable[];  /* Game::MemoryCard::Resource vtable (0x70) */
 extern u8 lbl_8033E7F4[];  /* Game::MemoryCard::Resource vtable (variant) */
 extern u8 lbl_8033EAC0[];  /* Game::MemoryCard::Resource vtable (variant) */
 extern u8 lbl_8033EB50[];  /* Game::MemoryCard::Resource vtable (variant) */
