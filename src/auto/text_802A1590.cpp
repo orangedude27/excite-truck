@@ -1078,7 +1078,7 @@ extern "C" f32 lbl_80564838;
 extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *constructNewArray(void *, void (*)(void), s32, s32, s32);
 extern "C" void *RegisterTextureByName(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" f64 fn_8002F208(f32, f32, f32);
+extern "C" f64 mslLog2(f32, f32, f32);
 /* Build the "large dust" effect slot of a terrain-object instance: pack the
  * effect's curve tuning constants into a parameter block, allocate a 0x68
  * object under the "large dust" tag, let fn_802A42C8 turn the block into a
@@ -1955,7 +1955,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
   }
   f32 product = (*((f32 *) (object + 0x44))) * clampLower;
   f32 base = (*((f32 *) (object + 0x40))) + product;
-  *((f32 *) (((char *) arg0) + 0x64)) = (f32) fn_8002F208(lbl_805647AC / (base + ((*((f32 *) (((char *) arg0) + 0x48))) * clampUpper)), base, product);
+  *((f32 *) (((char *) arg0) + 0x64)) = (f32) mslLog2(lbl_805647AC / (base + ((*((f32 *) (((char *) arg0) + 0x48))) * clampUpper)), base, product);
   fn_802A4524((char *) arg0);
   return (char *) arg0;
 }

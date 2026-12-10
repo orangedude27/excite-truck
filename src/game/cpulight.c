@@ -19,7 +19,7 @@ extern double lbl_80565058, lbl_80565070;
 extern float lbl_80565050, lbl_80565060, lbl_80565064, lbl_80565068, lbl_80565078;
 extern void GXSetNumTexGens(unsigned char);
 extern void GXSetNumTevStages(unsigned char);
-extern double fn_8002F208(double);
+extern double mslLog2(double);
 extern double fn_8002EFBC(double, double);
 extern double ceil(double);
 extern double __fabs(double);
@@ -1122,7 +1122,7 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
     if (indTexSlot != -2) {
         lbl_8055FEC0 = 1;
         base = lbl_80565050 * lightLevel;
-        logDiff = (float)fn_8002F208(lbl_80565058) - (float)fn_8002F208(base);
+        logDiff = (float)mslLog2(lbl_80565058) - (float)mslLog2(base);
         magnitude = (float)ceil(lbl_80565060 + (float)__fabs(logDiff));
         if (logDiff > lbl_80565048) {
             sign = lbl_80565064;

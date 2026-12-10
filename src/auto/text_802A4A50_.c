@@ -1688,7 +1688,7 @@ void fn_802A71C4(void *arg0)
 extern char lbl_80349CB8[];
 extern char lbl_80349CC8[];
 extern char lbl_8055CBF8, lbl_8055CBFC, lbl_8055CC04, lbl_8055CC0C, lbl_8055CC10, lbl_8055CC14, lbl_8055CC18, lbl_8055CC20, lbl_8055CC28;
-extern double fn_8002F208(float);
+extern double mslLog2(float);
 extern s32 fn_801EA140(void *);
 #pragma push
 #pragma processor 750
@@ -1738,7 +1738,7 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
         s32 h = RegisterTextureByName(obj->v3(&lbl_8055CC18), 0);
         {
             f32 inv = (lbl_80564850, *(f32 *)(arg0 + 8), *(s32 *)(arg0 + 0x2C) = h, lbl_80564850 / *(f32 *)(arg0 + 8));
-            *(f32 *)(arg0 + 0x30) = (f32)fn_8002F208(inv);
+            *(f32 *)(arg0 + 0x30) = (f32)mslLog2(inv);
         }
     }
     {

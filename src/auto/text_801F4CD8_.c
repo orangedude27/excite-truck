@@ -769,7 +769,7 @@ void fn_801F5970(void *arg0, void *arg1) {
     }
 }
 extern float PSQUATMultiply(void *, void *);
-extern double fn_8002F208(float);
+extern double mslLog2(float);
 extern void fn_801F5970(void *, void *);
 extern void fn_801F5508(void *);
 extern void fn_801F5664(void *, int);
@@ -845,7 +845,7 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     var_f1_5 = (var_f1_5 > temp_f0_5) ? var_f1_5 : temp_f0_5;
     temp_f0_5 = var_f1_5;
     var_f31 = (var_f31 > var_f30) ? var_f31 : var_f30;
-    *(float *)((char *)arg0 + 0x28) = (float)fn_8002F208(temp_f0_5 / var_f31);
+    *(float *)((char *)arg0 + 0x28) = (float)mslLog2(temp_f0_5 / var_f31);
     fn_801F5970(arg0, (void *)arg1); fn_801F5508(arg0); fn_801F5664(arg0, arg3);
 }
 #pragma pop

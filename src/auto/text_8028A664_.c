@@ -80,7 +80,7 @@ static inline void ConcatMtx(f32 *dst, f32 *m1, f32 *m2) {
 extern s32 operatorNewArray(s32, void *, s32);
 extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
-extern f64 fn_8002F208(f64);
+extern f64 mslLog2(f64);
 extern char lbl_80348C34[], lbl_80348C40[];
 extern f64 lbl_805643C8;
 
@@ -983,7 +983,7 @@ void *createSparkSystem(void *emitter, s32 count, f32 life) {
     #define ArrayConstruct  constructNewArray  /* runtime: construct `count` elements */
     #define SparkCtor       sparkElementCtor  /* per-spark constructor, does nothing */
     #define TextureRegister RegisterTextureByName
-    #define Log2            fn_8002F208
+    #define Log2            mslLog2
     struct SparkSystem *sys = (struct SparkSystem *)emitter;
     s32 poolSize = count;
     s32 bytes = count * sizeof(struct Spark);
@@ -1413,7 +1413,7 @@ void *createShardSystem(void *arg0, s32 arg1) {
     ((s32 *)arg0)[1] = 0;
     ((s32 *)arg0)[2] = count;
     ((s32 *)arg0)[3] = RegisterTextureByName((void *)&lbl_80348C40, 0);
-    ((f32 *)arg0)[4] = (f32)fn_8002F208(lbl_805643C8);
+    ((f32 *)arg0)[4] = (f32)mslLog2(lbl_805643C8);
     return arg0;
 }
 /* No-op constructor callback passed to the array builder constructNewArray when it allocates
@@ -1425,7 +1425,7 @@ extern void freeNewArrayBlock(s32);
 extern s32 operatorNewArray(s32, void *, s32);
 extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
-extern f64 fn_8002F208(f64);
+extern f64 mslLog2(f64);
 extern char lbl_80348C34[];
 extern char lbl_80348C40[];
 extern f64 lbl_805643C8;

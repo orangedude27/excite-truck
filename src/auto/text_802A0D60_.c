@@ -295,7 +295,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
 #undef kSegStart
 #pragma pop
 
-extern double fn_8002F208(double);
+extern double mslLog2(double);
 extern double mslSqrt(double);
 extern void invalidateIndex(void *);
 extern s32 fn_802A0FBC(void);
@@ -326,7 +326,7 @@ void fn_802A1290(void) {
         n = (s32)(lbl_80564704 / lbl_80564708) | 1;
         sz = lbl_80564708 * (float)n;
         lbl_8055F840 = DrawListWrapper_create(n * 12 / 2);
-        lbl_8055F848 = (float)fn_8002F208(lbl_80564710);
+        lbl_8055F848 = (float)mslLog2(lbl_80564710);
         findDecalTrackCrossing(lbl_8055F850, lbl_8055F858);
         lbl_8055F860[0] = lbl_8055F858[0];
         lbl_8055F860[1] = lbl_8055F858[1];
