@@ -996,7 +996,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern void mat33Mul(void *, void *, void *);
     extern void buildTipsViewMatrix(void *, void *);
     extern double fn_8002EF30(double);
-    extern double fn_8002EFB0(double, double);
+    extern double atan2Thunk(double, double);
     extern int fn_80178CA4(void);
     extern void *getRegisteredObject(int);
     extern int fn_801B89F8(void);
@@ -1053,7 +1053,7 @@ void fn_80277A14(void *arg0, int arg1) {
     spB4[1] = cam[0x3A];
     spB4[2] = cam[0x3B];
 
-    f30 = (float)fn_8002EFB0(cam[0x36], cam[0x38]);
+    f30 = (float)atan2Thunk(cam[0x36], cam[0x38]);
     {
     float *rot = sp90;
     float c = (float)cos(f30);

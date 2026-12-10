@@ -343,7 +343,7 @@ void RjoyShutdown(void) {
     }
     gWpadAllocCount = 0;
 }
-extern double fn_8002EFB0(float, float);
+extern double atan2Thunk(float, float);
 extern float RjoyShapeSteeringAxis(float);
 extern float lbl_80565160, lbl_8056517C, lbl_80565180, lbl_80565184, lbl_80565188;
 extern float lbl_8056518C, lbl_80565190, lbl_80565194, lbl_80565198;
@@ -431,7 +431,7 @@ void convertControllerInput(void *arg0, void * __restrict arg1)
   ay = *((volatile float *) (&in->acc.y));
   ax = *((volatile float *) (&in->acc.x));
   out->buttonMask = var_r5;
-  temp_f0 = -((float) fn_8002EFB0(ax, -ay));
+  temp_f0 = -((float) atan2Thunk(ax, -ay));
   out->heading = temp_f0;
   temp_f1 = temp_f0;
   var_f31 = (float) temp_f1;

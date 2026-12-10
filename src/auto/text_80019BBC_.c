@@ -23,7 +23,7 @@ extern float lbl_80560418;
 extern float lbl_8056041C;
 extern void fn_80019BBC(void);
 extern void bakeTrackMarkerTexture(void*);
-extern double fn_8002EFB0(float, float);
+extern double atan2Thunk(float, float);
 extern void *memset(void*, int, unsigned long);
 extern char lbl_802FD618[];
 extern char lbl_802FD6CC[];
@@ -96,7 +96,7 @@ struct TrackMarker {
         { float x = v[0]; v[0] = v[1]; v[1] = -x; }
         unk4 = 0;
         unk10 = 0.0f;
-        { float a = v[0]; angle = (float)fn_8002EFB0(v[1], a); }
+        { float a = v[0]; angle = (float)atan2Thunk(v[1], a); }
     }
 };
 
@@ -286,7 +286,7 @@ static inline void transformBasis(f32 *dst, const f32 *src,
 }
 extern s32 GetPlayerCarIndex(s32);
 extern void *fn_801E8718(s32);
-extern double fn_8002EFB0(f32, f32);
+extern double atan2Thunk(f32, f32);
 extern void *getCarRecord(s32);
 extern s32 getRealCarRecordCount(void);
 extern void *memset(void *, int, unsigned long);
@@ -370,7 +370,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     destination[0] = c; destination[1] = d; destination[2] = e; destination[3] = f;
     destination[4] = g; destination[5] = h; destination[7] = i; destination[9] = j;
     destination[10] = k; destination[11] = l;
-    result = (f32)fn_8002EFB0(angle, result);
+    result = (f32)atan2Thunk(angle, result);
     *(f32 *)((u8 *)s.global + 0x10) = result;
     record = getCarRecord(s.resource);
     *(u32 *)((u8 *)s.global + 4) = *(u32 *)((u8 *)record + 0x1C);
@@ -387,7 +387,7 @@ recordLoop:
     *(u32 *)((u8 *)s.data + offset + 4) = *(u32 *)((u8 *)part + 0x50);
     part = *(void **)((u8 *)record + 8);
     if (part != 0) {
-        angle = (f32)fn_8002EFB0(*(f32 *)((u8 *)part + 0x20), *(f32 *)((u8 *)part + 0x18));
+        angle = (f32)atan2Thunk(*(f32 *)((u8 *)part + 0x20), *(f32 *)((u8 *)part + 0x18));
         *(f32 *)((u8 *)s.data + offset + 8) = -angle;
     }
     index++;
@@ -406,7 +406,7 @@ recordCheck:
     destination2[0] = c; destination2[1] = d; destination2[2] = e; destination2[3] = f;
     destination2[4] = g; destination2[5] = h; destination2[7] = i; destination2[9] = j;
     destination2[10] = k; destination2[11] = l;
-    result = (f32)fn_8002EFB0(angle, result);
+    result = (f32)atan2Thunk(angle, result);
     angle = -result;
     index = 0;
     offset = 0;

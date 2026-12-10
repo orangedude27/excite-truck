@@ -731,7 +731,7 @@ extern void fn_80176858(void);
 extern s32 lbl_8055E7EC;
 extern void fn_80129360(s32, s32);
 extern void fn_8020C8F4(void);
-extern double fn_8002EFB0(f32, f32);
+extern double atan2Thunk(f32, f32);
 extern f32 fn_80139048(void);
 extern u8 *fn_80137C54(s32);
 extern void dispatchStartPlacement(void *, s32, s32);
@@ -960,7 +960,7 @@ __repair_literal = 4;
                         mtx.trans.x += mtx.rot.m[6] * z;
                         mtx.trans.y += mtx.rot.m[7] * z;
                         mtx.trans.z += mtx.rot.m[8] * z;
-                        angle = fn_8002EFB0(mtx.rot.m[6], mtx.rot.m[8]);
+                        angle = atan2Thunk(mtx.rot.m[6], mtx.rot.m[8]);
                         pos2[1] = mtx.trans.z;
                         pos2[0] = mtx.trans.x;
                         fn_801C3AF8((s32)pl, (s32)pos2, angle);
@@ -2249,7 +2249,7 @@ void fn_801C7BA0(void) {
 void fn_801C7C04(void) {
     extern f32 sTimelineTimeScale, lbl_8055E84C;
     extern char lbl_80336F4C[], lbl_80336F88[];
-    extern double fn_8002EFB0(f32, f32);
+    extern double atan2Thunk(f32, f32);
     char *base = (char *)&lbl_80437D88;
     char *obj;
     f32 *sp = (f32 *)(base + 0x6F8), *mp = (f32 *)(base + 0x704), *ep = (f32 *)(base + 0x710);
@@ -2295,7 +2295,7 @@ void fn_801C7C04(void) {
             scale = lbl_8056296C / (f32)mslSqrt(len);
             h[0] *= scale; h[1] *= scale; q = h;
         }
-        *(f32 *)(obj + 0x220) = (f32)fn_8002EFB0(p[0]*q[1]-q[0]*p[1], p[0]*q[0]+p[1]*q[1]);
+        *(f32 *)(obj + 0x220) = (f32)atan2Thunk(p[0]*q[1]-q[0]*p[1], p[0]*q[0]+p[1]*q[1]);
         break;
     default:
         Abend_Panic(lbl_80336F4C);

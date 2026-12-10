@@ -83,7 +83,7 @@ void *fn_801EC204(void) {
     return &lbl_80488668[1];
 }
 
-extern double fn_8002EFB0(float,float);
+extern double atan2Thunk(float,float);
 extern void boundedSprintf(void *,int,const char *,...);
 extern int createModelHandle(int,const char *,int);
 extern void Abend_Panic(const char *,...);
@@ -139,7 +139,7 @@ extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg
         if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(buf), base + 0x10, &entry->pos, &c, &d) != 3)
             Abend_Panic(base + 0x1C, buf);
         nd = -(d - b);
-        entry->angle = (float)fn_8002EFB0(c - a, nd);
+        entry->angle = (float)atan2Thunk(c - a, nd);
         t = entry->pos * scale;
         entry->pos = t + f2;
         out->count = out->count + 1;

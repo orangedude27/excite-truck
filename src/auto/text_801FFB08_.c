@@ -29,7 +29,7 @@ extern int fn_801C1BA4();
 extern void fn_801C1CBC();
 extern char lbl_802F9C60[], lbl_802F9CC0[];
 extern int Abend_Panic(const char *, ...);
-extern double fn_8002EFB0(float, float);
+extern double atan2Thunk(float, float);
 extern char lbl_802F9BC0[], lbl_802F9C20[];
 typedef struct { float x, y, z; } Vec74;
 typedef struct { Vec74 v; float p0, p1; } VecPad74;
@@ -139,7 +139,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
     Abend_Panic(base + 0x5C, arg0);
   }
   o[4] = sp8[9]; o[5] = sp8[10]; o[6] = sp8[11];
-  o[12] = fn_8002EFB0(sp8[5], sp8[4]);
+  o[12] = atan2Thunk(sp8[5], sp8[4]);
   { __typeof__(o[4]) t0 = o[4], t1 = out[9]; o[4] = t0 - t1; }
   o[5] = o[5] - out[10];
   { __typeof__(o[6]) t0 = o[6], t1 = out[11]; o[6] = (0, t0 - t1); }
@@ -234,7 +234,7 @@ extern int fn_801E592C(void);
 extern void fn_801E3488(float *, int);
 extern void *fn_801FFB74(int, int, int);
 extern int Abend_Panic(const char *, ...);
-extern double fn_8002EFB0(float, float);
+extern double atan2Thunk(float, float);
 extern char lbl_8055B408;
 extern float lbl_80563060, lbl_80563064;
 extern float lbl_80563050, lbl_80563060, lbl_80563054, lbl_80563064;

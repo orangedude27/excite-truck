@@ -80,7 +80,7 @@ extern f32 PSVECMag(const void *);
 extern float __fabsf(float);
 extern double __fabs(double);
 extern double mslSqrt(f32, f32);
-extern double fn_8002EFB0(f32, f32);
+extern double atan2Thunk(f32, f32);
 extern void *DrawList_getGlobalDrawDirection(void);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
@@ -311,7 +311,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         temp_f0_3 = temp_f3_3 * lbl_805630F4;
         work[2].f = temp_f0_3;
         work[3].f = temp_f2_3;
-        temp_f1_4 = (f32)fn_8002EFB0(-temp_f0_3, temp_f2_3);
+        temp_f1_4 = (f32)atan2Thunk(-temp_f0_3, temp_f2_3);
         temp_f2_3 = lbl_805630FC;
         work[0].f = temp_f2_3;
         temp_f29 = -temp_f1_4;

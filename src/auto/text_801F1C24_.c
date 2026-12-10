@@ -6,7 +6,7 @@ struct BillboardIndices { unsigned short a[6]; };
 extern void *DrawList_getCurrentMatrix(void);
 extern float getGameTimeSeconds(void);
 extern float PSVECDotProduct(float *, float *);
-extern double fn_8002EFB0();
+extern double atan2Thunk();
 extern void fn_8029231C();
 extern void PSVECNormalize(void *, void *);
 extern void *operatorNew(int, void *);
@@ -1008,8 +1008,8 @@ void fn_801F3158(float *dst, float *src) {
 
 float fn_801F3174(void) {
     /* atan2 wrapper: callers cast this to float(float,float); the two floats stay in
-     * f1/f2 and pass straight to fn_8002EFB0, whose double result is rounded here. */
-    return fn_8002EFB0();
+     * f1/f2 and pass straight to atan2Thunk, whose double result is rounded here. */
+    return atan2Thunk();
 }
 
 // Normalize a 3D vector in place.

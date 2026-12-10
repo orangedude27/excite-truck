@@ -65,7 +65,7 @@ extern float lbl_80563D5C;
 extern double lbl_80563D60;
 extern void buildEulerRotationMatrix(void *, void *);
 extern void mat33Mul(void *, void *, void *);
-extern double fn_8002EFB0(float, float);
+extern double atan2Thunk(float, float);
 extern int collisionRaycast(void *, void *, void *, void *, void *, void *, int);
 extern int fn_801EA03C(void *, void *);
 extern void fn_80176A24(float);
@@ -185,7 +185,7 @@ int fn_8026A698(void *arg0, int arg1) {
     *(int *)(e + 0x2C) = *(int *)(p + 0xB0);
     *(int *)(e + 0x30) = *(int *)(p + 0xB4);
     *(float *)(e + 0x34) = *(float *)(p + 0x194);
-    *(float *)(e + 0x38) = (float)fn_8002EFB0(*(float *)(e + 0x1C), *(float *)(e + 0x24));
+    *(float *)(e + 0x38) = (float)atan2Thunk(*(float *)(e + 0x1C), *(float *)(e + 0x24));
     f29 = lbl_80563D2C;
     if (!(PSVECDotProduct((char *)(*(void **)(p + 0x140)) + 0x118, p + 0xC0) > lbl_80563D18)) f29 = -f29;
     *(float *)(e + 0x64) = f29;

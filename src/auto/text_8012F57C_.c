@@ -8,7 +8,7 @@ extern double sin(double);
 extern double fabs(double);
 extern double __fabs(double);
 extern double mslSqrt(float);
-extern double fn_8002EFB0(float, float);
+extern double atan2Thunk(float, float);
 extern float lbl_805612B8;
 extern float lbl_805612BC;
 extern float lbl_805612C0;
@@ -58,7 +58,7 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
     out[3] = t3;
     return;
   }
-  ang = fn_8002EFB0(s, d);
+  ang = atan2Thunk(s, d);
   d = lbl_805612C0 / s;
   w = (float) sin((lbl_805612C0 - t) * ang);
   w = d * w;

@@ -98,7 +98,7 @@ extern void setTransformZRotation(void *, float);
 extern void setInstanceWorldTransform(void *, Matrix801EF *);
 extern void PSVECNormalize(Vec801EF *, Vec801EF *);
 extern float PSVECDotProduct(Vec801EF *, Vec801EF *);
-extern double fn_8002EFB0(float, float);
+extern double atan2Thunk(float, float);
 extern float dotProduct3(float, float, float, float, float, float);
 extern void fn_801E35D4(void *, void *);
 extern float cos(float);
@@ -144,7 +144,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   d.z = a.z - b.z;
   PSVECNormalize(&d, &d);
   s = scale * PSVECDotProduct(&d, &arg1->x);
-  r = (float) fn_8002EFB0(s, PSVECDotProduct(&d, &arg1->y));
+  r = (float) atan2Thunk(s, PSVECDotProduct(&d, &arg1->y));
   f31 = lbl_80562EF8;
   setTransformZRotation(((void **) p0)[1], (r * scale) - (scale * f31));
   a.x = m.pos.x + (m.y.x * lbl_80562F00);
@@ -156,7 +156,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   d.z = a.z - b.z;
   PSVECNormalize(&d, &d);
   s = scale * PSVECDotProduct(&d, &arg1->x);
-  r = (float) fn_8002EFB0(s, PSVECDotProduct(&d, &arg1->y));
+  r = (float) atan2Thunk(s, PSVECDotProduct(&d, &arg1->y));
   f31 = r * scale;
   setTransformZRotation(((void **) p0)[2], f31);
   fn_801E3440(&b, ((void **) p0)[5], arg1);
@@ -168,7 +168,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   {
     float f24 = PSVECDotProduct(&d, &arg1->y);
     float dotx = PSVECDotProduct(&d, &arg1->x);
-    float fv = (-scale) * ((float) fn_8002EFB0(scale * dotx, f24));
+    float fv = (-scale) * ((float) atan2Thunk(scale * dotx, f24));
     setTransformZRotation(arg0[5], fv - f31);
     setTransformZRotation(arg0[4], fv);
   }
