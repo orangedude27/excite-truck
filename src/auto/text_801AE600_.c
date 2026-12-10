@@ -232,7 +232,7 @@ void fn_801AE874(unsigned short *flags, int extra) {
 
 #pragma processor 750
 #pragma dont_inline on
-void fn_801AE928(void) {
+void initMissingRaceResults(void) {
     /* For each active entry (stride 0x1C), initialize inactive ones: set flags, store default duration, recompute. */
     int count;
     float duration;
@@ -752,7 +752,7 @@ void fn_801AF65C(void) {
     }
 }
 extern int fn_801769B8(void);
-extern void fn_801AE928(void);
+extern void initMissingRaceResults(void);
 extern void fn_801AF65C(void);
 extern void fn_801AFAB0(void);
 extern void fn_801AFAB4(void);
@@ -781,7 +781,7 @@ void fn_801AF6FC(void)
   notTwo = ((unsigned int) ((2 - mode) | (mode - 2))) >> 31;
   if (notTwo == 0)
   {
-    fn_801AE928();
+    initMissingRaceResults();
   }
   fn_801AF65C();
   for (entryCount = 0, entryOffset = 0; entryCount < (*((int *) (((char *) gCarLapTable) + 0x20))); entryOffset += 4, entryCount++)
