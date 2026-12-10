@@ -55,7 +55,7 @@ void fn_801CF01C(void) {
 
 #pragma scheduling on
 /* Return nonzero while replay mode is active (replay-mode flag set). */
-int fn_801CF050(void) {
+int isReplayModeActive(void) {
     return *(unsigned char *)&sReplayMode != 0;
 }
 

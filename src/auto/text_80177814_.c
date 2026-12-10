@@ -1445,7 +1445,7 @@ void fn_80179320(void) {
     lbl_8055E44C = 0;
     lbl_8055E458 = 0;
     fn_80177990();
-    if (fn_801CF050() != 0) {
+    if (isReplayModeActive() != 0) {
         fn_80177814(&lbl_8055E418);
         fn_80177814(&lbl_8055E420);
         fn_80177814(&lbl_8055E428);
@@ -1718,7 +1718,7 @@ static int s_fn80179824_vec2[0x1004 / 4];
 #pragma pop
 
 #pragma push
-extern int fn_801CF050();
+extern int isReplayModeActive();
 extern int fn_8026A368(int);
 extern void fn_802678E8(void *, int);
 extern void fillRaceStateSnapshot(void *);
@@ -1773,7 +1773,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     arg = p->racerBlock;
     p->count394 = lbl_8055E440;
     p->sub384 = s_fn80179824_sub0;
-    if (fn_801CF050() == 0 || ((int (*)(int))fn_801781C0)(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
+    if (isReplayModeActive() == 0 || ((int (*)(int))fn_801781C0)(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
         p->count394 = 1;
     }
     lbl_8055E444 = (void *)p->count394;

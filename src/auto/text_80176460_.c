@@ -34,7 +34,7 @@ extern u8 lbl_80430558[];
 extern s32 lbl_804303D4[];
 extern void fn_801AED68(void);
 extern void fn_801AED5C(void);
-extern s32 fn_801CF050(void);
+extern s32 isReplayModeActive(void);
 extern void fn_80176A34(s32);
 extern void fn_80176C4C(void);
 extern s32 KERNEL_GetTimeMs();
@@ -922,7 +922,7 @@ void fn_80176EC0(void) {
             fn_801AED5C();
         }
     }
-    if (fn_801CF050() == 0) {
+    if (isReplayModeActive() == 0) {
         fn_80176A34(0);
     }
     fn_80176C4C();

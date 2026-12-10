@@ -76,7 +76,7 @@ extern double fabs(double);
 extern double __fabs(double);
 void fn_80191084(int, int);
 int fn_801B89E0(void);
-extern s32 fn_801CF050(void);
+extern s32 isReplayModeActive(void);
 extern void fn_801B6658(void);
 extern f32 lbl_805620BC;
 extern char lbl_804349B0[];
@@ -408,7 +408,7 @@ extern "C" void createReplayDriver(void *self, void *car, void *options) {
         *(void **)((u8 *)replDi + 4) = getOrCreateDriverInterface(mode);
         *(s32 *)((u8 *)replDi + 0xC) = 0;
         lbl_8055E524 = 0;
-        if (fn_801CF050() != 0) {
+        if (isReplayModeActive() != 0) {
             driver = *(DriverInterface **)((u8 *)replDi + 4);
             *(u8 *)((u8 *)replDi + 0x11) = driver->get5c();
             driver = *(DriverInterface **)((u8 *)replDi + 4);
@@ -764,7 +764,7 @@ extern "C" void fn_80190388(void *arg0)
         idx = lim - 1;
     }
     driver->record = (char *)driver->entries + idx * 8;
-    if (fn_801CF050() != 0) {
+    if (isReplayModeActive() != 0) {
         if (idx >= driver->count) {
             int nw = idx + 1;
             driver->count = nw;
@@ -1179,7 +1179,7 @@ extern "C" void fn_80190E70(void *owner) {
     *(s8 *)((s8 *)hybrid + 0x24) = (s8)one;
     hybridWarnIssued = (u8)zero;
     subObject = *(void **)((s8 *)hybrid + 4);
-    if (fn_801CF050() != 0) {
+    if (isReplayModeActive() != 0) {
         *(s32 *)((s8 *)subObject + 0xC) = zero;
         lbl_8055E524 = zero;
     }
@@ -2020,7 +2020,7 @@ extern f32 fn_8018AE4C(void *, f32);
 extern void fn_8018AE54(void *, f32);
 extern s32 fn_8018B06C();
 extern void fn_801B86A4(s32);
-extern s32 fn_801CF050(void);
+extern s32 isReplayModeActive(void);
 extern void **fn_801D0BF8(s32, M2C_UNK);
 extern s32 s_optionFlags;
 extern f32 sCurrentGameTime;
@@ -2454,7 +2454,7 @@ void fn_80191AB4(void *arg0) {
     temp_f26 = (*(f32 *)((char *)(arg0) + 0x40)) + temp_f1_12;
     fn_8018AE54((*(void **)((char *)(arg0) + 0x34)), temp_f1_12);
     temp_r29 = ((u32) gFrameCount >> 1U) & 1;
-    if ((fn_801796B4() == 0) && (fn_801CF050() != 0) && (fn_801796C4() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= s_floatEpsilon)) {
+    if ((fn_801796B4() == 0) && (isReplayModeActive() != 0) && (fn_801796C4() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= s_floatEpsilon)) {
         fn_8002EFB4(sCurrentGameTime, lbl_80562120);
         if (temp_r29 != 0) {
             var_f2_2 = lbl_80562094;
