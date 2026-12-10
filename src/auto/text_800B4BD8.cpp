@@ -185,7 +185,7 @@ extern "C" const char lbl_8031E7E8[];
 extern "C" const char lbl_8031E83C[];
 
 static inline s32 fn_800C2DBC_mul20(s32 a, s32 b) { return (s32)(((s64)a * b) >> 20); }
-/* The audio-stream context fn_800C3CDC allocates (0xED78 bytes); these are the
+/* The audio-stream context initAudioStream allocates (0xED78 bytes); these are the
  * fields the stream-header reader (parseAudioStreamHeader) fills and fn_800BEDE0 reports. */
 struct VFiPFCard {
     s8 unk0;      /* channels: 1 mono, 2 stereo */
@@ -18484,7 +18484,7 @@ extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask
 #pragma push
 #pragma opt_dead_assignments off
 /* Allocate and initialize a 0xED78-byte audio/decode context, then run device init. */
-extern "C" s32 fn_800C3CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 initAudioStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *p;
     fn_800C4B5C(arg2, arg3);
     p = (s32 *)fn_800C4B8C(0xED78);

@@ -636,7 +636,7 @@ void fn_802EAB28(void) {
     extern void fn_800C3D9C(long);
     extern long Abend_Log(char *, long);
     extern long *fn_802EA834(long, long *);
-    extern long fn_800C3CDC(void *, long, long, long);
+    extern long initAudioStream(void *, long, long, long);
     extern void fn_800BEDE0(long, void *);
     extern long fn_800BDF4C(long, long, void *, long, long, long *, long);
     extern int strncmp(const char *, const char *, unsigned long);
@@ -824,7 +824,7 @@ void fn_802EAB28(void) {
                         }
                         if (lbl_80560098 == 0) {
                             if (r15 == 0) {
-                                lbl_80560098 = fn_800C3CDC(buf + r21, r28 - r21, mp3DecodeBuffer, 0xED80);
+                                lbl_80560098 = initAudioStream(buf + r21, r28 - r21, mp3DecodeBuffer, 0xED80);
                                 if (lbl_80560098 == 0) {
                                     ((long (*)(char *, ...))Abend_Log)(base + 0x420);
                                     r27 = 1;
