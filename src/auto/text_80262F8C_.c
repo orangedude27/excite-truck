@@ -401,7 +401,7 @@ extern "C" void *fn_80263698(void *obj, s32 shouldDelete) {
 extern const u8 lbl_80346048[];
 extern f32 millisecondsPerSecond;
 extern f32 halfFloat;
-extern f32 lbl_80563BEC;
+extern f32 zeroPointZero;
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 RjoySetRumbleLevel(s32, f32, f32);
 /* Destroys this object: installs its vtable, releases the owned resource at +0x18,
@@ -585,7 +585,7 @@ void updateControllerSpeakerMenuItem(void *self) {
        is the active menu page into the selected flags at +0x1C/+0x29. */
 #define menuPageIndex activeMenuPage
 #define rumbleFullLevel oneFloat     /* 1.0f */
-#define rumbleSilentLevel lbl_80563BEC  /* 0.0f */
+#define rumbleSilentLevel zeroPointZero  /* 0.0f */
 #define rumblePulseSeconds halfFloat /* 0.5f */
     f32 nowMs = (f32)KERNEL_GetTimeMs();
     f32 rumbleLevelA;
