@@ -35,7 +35,7 @@ void __AXDSPInitCallback_801B8BE8(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_801B8BF4(void) {
+void DispatchAlarmEvents(void) {
     /* Run alarm events whose scheduled time has
        arrived: invoke the head's callback, remove it and slide the rest of the
        queue down, stopping as soon as the head is not yet due. */

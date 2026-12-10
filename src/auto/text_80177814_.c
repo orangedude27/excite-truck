@@ -319,7 +319,7 @@ void musicPreRaceUpdate(void);
 void fn_801DEFE0(void);
 void fn_801EA1F0(void);
 int isReplayMode(void);
-void fn_801B8BF4(void);
+void DispatchAlarmEvents(void);
 int fn_801C5B60(void);
 void fn_801B841C(void);
 void fn_801C4CE8(void);
@@ -415,7 +415,7 @@ void fn_80177F40(void)
       float s = (float) sin(lbl_80561B54 * w);
       setMorphAudioWeight(cur, lbl_80561B5C + (lbl_80561B5C * s));
     }
-    fn_801B8BF4();
+    DispatchAlarmEvents();
     if (fn_801C5B60() == 0)
     {
       fn_801B841C();
