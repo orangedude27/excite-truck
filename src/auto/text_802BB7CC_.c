@@ -75,17 +75,17 @@ extern int writeTexelNibble(short, short, unsigned int);
 /* For each of the six material-map layer textures, if its byte at (worldX, worldY)
  * changes between oldValues and newValues, write the new byte (replicated to all
  * four nibbles) into that layer's texture. */
-void updateMatMapLayerTexels(short worldX, int worldY, unsigned char *newValues, unsigned char *oldValues) {
-    int *layerTexture;
+/* For each of the six material-map layers whose weight byte at (worldX, worldY) changed between oldValues and newValues, write the new weight (replicated to all four nibbles) into that layer's texture. */ void updateMatMapLayerTexels(short worldX, int worldY, unsigned char *newValues, unsigned char *oldValues) {
+    int *layer;
     short texX;
     int texY;
-    int layerIndex;
+    int i;
     texX = fn_802BB928(worldX);
     texY = fn_802BB93C(worldY);
-    layerTexture = sMatMapLayerTextures;
-    layerIndex = 0;
+    layer = sMatMapLayerTextures;
+    i = 0;
     do {
-        int texture = *layerTexture;
+        int texture = *layer;
         if (texture != 0) {
             unsigned char newValue = *newValues;
             if (newValue != *oldValues) {
@@ -95,11 +95,11 @@ void updateMatMapLayerTexels(short worldX, int worldY, unsigned char *newValues,
                     (void *)texture, texX, texY, packedValue);
             }
         }
-        layerIndex += 1;
-        layerTexture += 1;
+        i += 1;
+        layer += 1;
         oldValues++;
         newValues++;
-    } while (layerIndex < 6);
+    } while (i < 6);
 }
 
 extern void *fn_802B51E4(int, int);
