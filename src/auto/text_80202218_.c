@@ -231,7 +231,7 @@ void fn_802025D4(void) {
 
 }
 
-void fn_802025D8(void) {
+void shutdownModPool(void) {
     extern int lbl_8055ECC0;
     extern int lbl_8055ECC4;
     extern int gModelPool;

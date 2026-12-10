@@ -214,7 +214,7 @@ void fn_801E7C1C(long sceneData) {
     };
     extern void HomeMenu_setMode(long);
     extern void fn_80203FE8(void);
-    extern void fn_802025D8(void);
+    extern void shutdownModPool(void);
     extern void fn_802C2C6C(void);
     extern void PostProgressMessage(const char *, long, long, float);
     extern void fn_801EA390(void);
@@ -268,7 +268,7 @@ void fn_801E7C1C(long sceneData) {
     HomeMenu_setMode(0);
     fn_801E797C();
     fn_80203FE8();
-    fn_802025D8();
+    shutdownModPool();
     fn_802C2C6C();
     PostProgressMessage(strings + MSG_WORLD_END, 1, 1, WORLD_END_TARGET);
     fn_801EA390();
