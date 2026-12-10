@@ -1238,7 +1238,7 @@ extern "C" void DBPrintf_801797A8(const char *, ...);
 extern "C" char lbl_80332EDC[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void fn_80190FA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void dispatchHybridEvent(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Dispatch a virtual event call to the current target, warning once if it hits the fallback object. */
     class Dummy {
     public:
