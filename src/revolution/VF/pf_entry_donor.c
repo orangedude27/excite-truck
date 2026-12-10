@@ -75,7 +75,7 @@ static s32 VFiPFENT_getEntry(struct PF_DIR_ENT* p_ent, struct PF_ENT_ITER* p_ite
                 p_ent->long_name[0] = 0;
             }
 
-            VFiPFPATH_getShortName((s8*)p_ent->short_name, p_iter->buf, p_iter->buf[11]);
+            VFiPFPATH_getShortName_TMP((s8*)p_ent->short_name, p_iter->buf, p_iter->buf[11]);
             if (p_ent->short_name[0] == 5) {
                 p_ent->short_name[0] = 0xE5;
             }
