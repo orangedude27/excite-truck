@@ -1210,7 +1210,7 @@ void fn_802C4610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
   }
 }
 
-extern int fn_800241CC(int); /* abs(): (v >> 31) ^ v - (v >> 31) */
+extern int getAbs(int); /* abs(): (v >> 31) ^ v - (v >> 31) */
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1218,7 +1218,7 @@ extern int fn_800241CC(int); /* abs(): (v >> 31) ^ v - (v >> 31) */
    handing every point to gxPoint, the pixel plotter above.  An
    axis-aligned line just steps one pixel at a time along the axis it spans;
    any other line is walked by DDA: the major axis (the one spanning more,
-   see fn_800241CC = abs) moves a whole pixel at a time in `dir`, while the
+   see getAbs = abs) moves a whole pixel at a time in `dir`, while the
    minor coordinate accumulates the slope as a float and is truncated at each
    point. */
 /* Draw a line between two canvas points with gxPoint: step single pixels for axis-aligned lines, otherwise walk the major axis with a floating-point DDA. */ void gxDrawLine(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
@@ -1250,8 +1250,8 @@ extern int fn_800241CC(int); /* abs(): (v >> 31) ^ v - (v >> 31) */
         return;
     }
     {
-        s32 absDy = fn_800241CC(dy);
-        if (fn_800241CC(dx) < absDy) {
+        s32 absDy = getAbs(dy);
+        if (getAbs(dx) < absDy) {
             f32 slope;
             f32 fx;
             dir = -1;

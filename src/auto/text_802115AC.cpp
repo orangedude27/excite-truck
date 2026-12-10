@@ -756,7 +756,7 @@ extern "C" s32 constructHSlider(void *, s32, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 fn_8021AF0C(void *, s32, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 fn_8021BD98(void *, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 fn_8021CEEC(void *, s32, s32, s32, s32, s32, f32, f32);
-extern "C" s32 fn_800241CC(s32);
+extern "C" s32 getAbs(s32);
 extern "C" char lbl_8055B7A0[];
 extern "C" char lbl_8055B7A8[];
 extern "C" s32 lbl_8055EF50;
@@ -1097,7 +1097,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             if (node0 != 0) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
                 s32 control = ((s32 (*)(s32, s32))fn_80215270)(0, 1);
-                s32 state = fn_800241CC(*(s32 *)((char *)arg1 + 0x9C));
+                s32 state = getAbs(*(s32 *)((char *)arg1 + 0x9C));
                 node0 = (void *)fn_8021AF0C(node0,
                     *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC) + 1,
                     text, -1, control, state, value1, value2);
@@ -1107,7 +1107,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             if (node1 != 0) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
                 s32 control = ((s32 (*)(s32, s32))fn_80215270)(1, 1);
-                s32 state = fn_800241CC(*(s32 *)((char *)arg1 + 0x9C));
+                s32 state = getAbs(*(s32 *)((char *)arg1 + 0x9C));
                 node1 = (void *)fn_8021AF0C(node1,
                     *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0xE,
                     *(s32 *)((char *)arg1 + 0xC) + 1, text, 1, control, state,

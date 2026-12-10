@@ -18,7 +18,7 @@ typedef struct {
 } Obj801D;
 extern unsigned char *gCarTable[];
 extern float lbl_80562A58, lbl_80562A6C, lbl_80562A70, lbl_80562A74, lbl_80562A78, lbl_80562A7C, lbl_80562A80, lbl_80562A84, lbl_80562A88, lbl_80562A8C;
-extern int fn_800241CC(int);
+extern int getAbs(int);
 #pragma scheduling invalid_target
 extern char lbl_80338238[];
 extern char lbl_80338244[];
@@ -349,7 +349,7 @@ void fn_801D183C(int arg0, int idx)
   }
   if (cur != 0)
   {
-    x = p->rec[fn_800241CC(cur) - 1].a * p->mul;
+    x = p->rec[getAbs(cur) - 1].a * p->mul;
   }
   else
   {

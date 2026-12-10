@@ -952,13 +952,13 @@ eligible_check:
                 if (deltaY * direction <= 10) goto next_candidate;
             }
             if (arg1 != 0) {
-                value = fn_800241CC(deltaY) - 10;
+                value = getAbs(deltaY) - 10;
                 value &= ~(value >> 31);
                 direction = arg2 != 0 ? -1 : 1;
                 score = deltaX * direction;
                 score += value * 300;
             } else {
-                value = fn_800241CC(deltaX) - 10;
+                value = getAbs(deltaX) - 10;
                 value &= ~(value >> 31);
                 direction = arg2 != 0 ? -1 : 1;
                 score = deltaY * direction;

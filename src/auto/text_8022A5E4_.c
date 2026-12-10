@@ -103,7 +103,7 @@ extern void initTextRecordFromDescriptor();
 extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
-extern int fn_800241CC(int);
+extern int getAbs(int);
 void fn_8022A5E4(void) {
 #pragma scheduling invalid_target
     extern unsigned char lbl_80497D68[];
@@ -550,7 +550,7 @@ void UIStyle_getTextBounds(int styleIndex, char *text, float *outMinX, float *ou
 extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
-extern int fn_800241CC(int);
+extern int getAbs(int);
 extern void measureTextEndPosition(int, const char *, int, int *, int *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -562,7 +562,7 @@ body: {
         int cursorX, cursorY;
         int distance;
         measureTextEndPosition(textContext, text, charIndex, &cursorX, &cursorY);
-        distance = fn_800241CC(cursorX - targetX) + fn_800241CC(cursorY - targetY);
+        distance = getAbs(cursorX - targetX) + getAbs(cursorY - targetY);
         if (bestDistance < 0 || distance < bestDistance) {
             bestIndex = charIndex;
             bestDistance = distance;
