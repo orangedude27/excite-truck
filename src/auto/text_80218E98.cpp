@@ -565,7 +565,7 @@ extern "C" void drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, f32);
 extern "C" s32 operatorNewArray(void *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" char *strcpy(char *, const char *);
-extern "C" void *fn_80219568(void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" void *constructMenuTextWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void updateWidgetBounds(void *);
 extern "C" u8 lbl_8033F3B0[];
 extern "C" u8 lbl_8033F434[];
@@ -1024,7 +1024,7 @@ __repair_addr = (char *)((u8*)target + 0x454);
         *(s32*)((u8*)target + 0x458) = posY + deltaY;
     }
 }
-extern "C" void *fn_80219568(void *obj, s32 x, s32 y, s32 arg3, s32 arg4, s32 width, s32 height, s32 arg7) {
+extern "C" void *constructMenuTextWidget(void *obj, s32 x, s32 y, s32 arg3, s32 arg4, s32 width, s32 height, s32 arg7) {
     /* Initialize a menu text widget: set up base bounds, vtable, and fields at 0x244-0x250. */
     constructUiWidgetBase(obj, x, y, x + width, y + height, arg3);
     *(s32 *)((u8 *)obj + 0x244) = 0;
@@ -1116,7 +1116,7 @@ extern "C" void screenToViewportRect(s32, s32, s32, s32, s32 *, s32 *, s32 *, s3
 
 extern "C" void *fn_80219870(void *object, s32 arg1, s32 arg2, char *name, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     /* Initialize the object, install its vtable, copy the name, store arg4, and run setup. */
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32, s32))fn_80219568)(object, arg1, arg2, 0, arg5, 0, 0, arg7);
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, arg1, arg2, 0, arg5, 0, 0, arg7);
     *(void **)object = lbl_8033F768;
     strcpy((char *)object + 0x258, name);
     *(s32 *)((u8 *)object + 0x254) = arg4;
@@ -2068,10 +2068,10 @@ extern "C" void fn_8021B224(void *obj) {
     }
 }
 
-#pragma dont_inline fn_80219568
+#pragma dont_inline constructMenuTextWidget
 /* Constructs a dynamic text label widget: initializes the base label at (x, y), binds the watched string pointer (+0x254) and caches its initial text (+0x268), stores the state pointer (+0x264), and computes the text bounds. */
 extern "C" void *fn_8021B2B0(void *widget, s32 x, s32 y, const char *textPtr, s32 fontId, s32 statePtr, s32 align) {
-#define UILabel_InitBase fn_80219568
+#define UILabel_InitBase constructMenuTextWidget
 #define UILabel_UpdateBounds updateWidgetBounds
 #define gDynamicLabelVtable lbl_8033F20C
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))UILabel_InitBase)(widget, x, y, align, fontId, 0, 0);
@@ -2440,7 +2440,7 @@ extern "C" void fn_8021BD48(void *widget, s32 textStyle) {
 
 /* Text readout widget (0x2B4 bytes), built by fn_8021CEEC (vtable lbl_8033ECB8,
  * UI layout node type 7, alloc tag lbl_8033CAE8 + 0x44C) and by constructFloatTextReadout
- * (vtable lbl_8033EF68).  The base widget (constructUiWidgetBase / fn_80219568) keeps its box
+ * (vtable lbl_8033EF68).  The base widget (constructUiWidgetBase / constructMenuTextWidget) keeps its box
  * at +0x04/+0x08 (left/top) and +0x10, the values it watches at +0x30 (stride 0x10,
  * count +0x230, added by addWidgetNotifyData), a text scroll offset at +0x244/+0x248, a draw
  * style at +0x250 and a redraw request at +0x234.  This class adds the readout
@@ -2457,7 +2457,7 @@ struct TextReadoutWidget {
     u8 _235[0x244 - 0x235];
     s32 scrollX;         /* 0x244: how far the text is scrolled out to the left */
     s32 scrollY;         /* 0x248: ... and out to the top */
-    s32 _24C;            /* 0x24C: base widget field (fn_80219568 sets it) */
+    s32 _24C;            /* 0x24C: base widget field (constructMenuTextWidget sets it) */
     s32 style;           /* 0x250: text style/handle screenToViewportRect draws with */
     f32 scale;           /* 0x254: multiplies the watched value */
     f32 offset;          /* 0x258: added to the scaled value */
@@ -2478,7 +2478,7 @@ extern "C" void *constructFloatTextReadout(void *object, s32 x, s32 y, void *val
                              s32 style, f32 scale, f32 offset) {
     TextReadoutWidget *widget = (TextReadoutWidget *)object;
 
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))fn_80219568)(object, x, y, 0, style, 0, 0);
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, x, y, 0, style, 0, 0);
     widget->value = value;
     *(void **)object = lbl_8033EF68;
     widget->scale = scale;
@@ -2533,7 +2533,7 @@ extern "C" void *initSelectorWidget(void *widget, s32 x, s32 y, void *selector, 
     s32 data;
     s32 size;
 
-    fn_80219568(widget, x, y, 0, style, 0, 0, boundY);
+    constructMenuTextWidget(widget, x, y, 0, style, 0, 0, boundY);
     *(void **)((u8 *)widget + 0x2A4) = selector;
     *(void **)widget = lbl_8033EEDC;
     *(s32 *)((u8 *)widget + 0x2B0) = bound0;
@@ -2718,7 +2718,7 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
      * (line height, text Y, flags, text id, mode) and the text column offset,
      * pulls the initial text through the callback, refreshes the bounds and
      * caches the widget's grid cell (x + y*1000) at +0x2AC. */
-    fn_80219568(self, x, y, 0, param4, 0, 0, flags);
+    constructMenuTextWidget(self, x, y, 0, param4, 0, 0, flags);
     *(void **)((u8 *)self + 0x2A4) = selectorObj;
     *(void **)self = lbl_8033EE50;
     *(s32 *)((u8 *)self + 0x2B0) = lineHeight;
@@ -3177,7 +3177,7 @@ extern char lbl_8033ECB8[];
 extern "C" void fn_8021CF9C(void *);
 // Initialize a UI text/value object: run base setup, install vtable/fields, store source data, then refresh display.
 extern "C" void *fn_8021CEEC(void *object, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y) {
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))fn_80219568)(object, arg1, arg2, 0, arg5, 0, 0);
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, arg1, arg2, 0, arg5, 0, 0);
     *(s32 *)((u8 *)object + 0x25C) = arg3;
     *(void **)object = lbl_8033ECB8;
     *(f32 *)((u8 *)object + 0x254) = x;
@@ -3220,7 +3220,7 @@ extern "C" void fn_8021D040(void) { fn_8021CF9C(); }
  * string options into an allocated table, selects the initial string, and computes an id. */
 extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selectedIndexPtr, const char *stringList,
                              s32 width, s32 height, s32 param7, s32 param8) {
-    fn_80219568(obj, left, top, 0, width, 0, 0, param7);
+    constructMenuTextWidget(obj, left, top, 0, width, 0, 0, param7);
     *(s32 *)((u8 *)obj + 0x25C) = height;
     *(void **)obj = lbl_8033EBA0;
     *(s32 *)((u8 *)obj + 0x260) = param7;
@@ -3493,7 +3493,7 @@ extern "C" void *__dt__Q34Game10MemoryCard8ResourceFv(void *self, s32 shouldDele
 #pragma optimization_level 3
 extern "C" void *fn_8021D7C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 value;
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))fn_80219568)(arg0, arg1, arg2, 0, arg5, arg3, arg4);
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(arg0, arg1, arg2, 0, arg5, arg3, arg4);
     *(void **)arg0 = lbl_8033EC2C;
     value = getActiveTimeSeconds() - 0.3f;
     *(s32 *)((u8 *)arg0 + 0x254) = arg6;
@@ -4489,7 +4489,7 @@ typedef struct KeyPrompt {
 #pragma small_data off
 extern "C" void *fn_8021F394(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Initialize object, set vtable lbl_8033E8FC, store arg3/arg4, and prepare subdata. */
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))fn_80219568)(arg0, arg1, arg2, 0, arg5, 0, 0);
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(arg0, arg1, arg2, 0, arg5, 0, 0);
     *(s32 *)((u8 *)arg0 + 0x26C) = arg3;
     *(void **)arg0 = lbl_8033E8FC;
     *(s32 *)((u8 *)arg0 + 0x270) = arg4;
