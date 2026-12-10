@@ -4667,7 +4667,7 @@ extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
   }
 }
 
-extern "C" void fn_801A22A4(void* obj) {
+extern "C" void debugDrawObjectTransform(void* obj) {
     /* Copy a 12-word transform from the object's vtable slot 0x50 into a temp buffer and submit it with this object's position (+0x24/28/2C) to fn_801E44F4 (tag 0x50000000). */
     volatile u32* result = (volatile u32*)((VTab1A1E7C*)obj)->Call();
     volatile u32 words[12];
