@@ -1,5 +1,5 @@
 #include "types.h"
-void fn_802A8A4C(s32, s32);
+void moveObjectToward(s32, s32);
 static inline void transform_802A8A4C(f32 *m, f32 *src, f32 *dst) {
     if (src == dst) {
         f32 x=dst[0], y=dst[1], z=dst[2];
@@ -328,9 +328,9 @@ void fn_802A8978(void) {
     sLastGameTime = currentTime;
     for (objectIndex = 0, objectOffset = 0; objectIndex < ((s32 *)&gModelGroupRegistry)[1]; objectOffset += 4, objectIndex++) {
         object = *(u8 **)((u32)gModelGroupRegistry[0] + objectOffset);
-        fn_802A8A4C((s32)object, (s32)(object + 0x60));
+        moveObjectToward((s32)object, (s32)(object + 0x60));
         for (childIndex = 0; childIndex < getRecordArrayCount((void *)(object + 0x6c)); childIndex++) {
-            fn_802A8A4C(getRecordArrayElement((s32 *)(object + 0x6c), childIndex), (s32)object);
+            moveObjectToward(getRecordArrayElement((s32 *)(object + 0x6c), childIndex), (s32)object);
         }
     }
 }
@@ -352,7 +352,7 @@ extern f64 lbl_80564960;
 #pragma processor 750
 #pragma scheduling 603
 #pragma opt_common_subs off
-void fn_802A8A4C(s32 arg0, s32 arg1)
+void moveObjectToward(s32 arg0, s32 arg1)
 {
   f32 m[9];
   f32 v[2];
