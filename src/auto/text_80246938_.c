@@ -76,7 +76,7 @@ extern float lbl_805638C8;
 #pragma pop
 float getFrameDeltaTime(void);
 unsigned char RjoyIsReady(s32);
-void fn_80221F94(void *, s32);
+void requestFadeResult(void *, s32);
 #pragma push
 #pragma small_data off
 extern float lbl_805638CC;
@@ -1568,7 +1568,7 @@ void drawPicture(s32, s32, float, float, float);
 
 /* UI element that waits for a controller to become ready: a countdown it restarts
  * from 2 seconds (fn_80248BD0) and holds while that controller is ready, then runs
- * down -- showing UI group 0x1E -- until it closes the screen through fn_80221F94
+ * down -- showing UI group 0x1E -- until it closes the screen through requestFadeResult
  * (per-frame update fn_80248C0C, confirm handler fn_80248C94). */
 typedef struct ControllerWait {
     char pad0[0x18];
@@ -1594,7 +1594,7 @@ void fn_80248C0C(void *obj) {
     /* Update a countdown/timer object: read a ready flag from RjoyIsReady(obj+0x18) into +0x1C.
        When ready, reset timer at +0x20 to 2.0f and disable UI element 0x1E; otherwise decrement
        the timer by frame delta and enable UI element 0x1E. If the timer goes below 0, trigger
-       fn_80221F94(obj, 0). */
+       requestFadeResult(obj, 0). */
     unsigned char ready;
     float *timer = (float *)((char *)obj + 0x20);
 
@@ -1608,7 +1608,7 @@ void fn_80248C0C(void *obj) {
         showActiveWindowGroup(0x1E);
     }
     if (*timer < s_floatEpsilon[0]) {
-        fn_80221F94(obj, 0);
+        requestFadeResult(obj, 0);
     }
 }
 
@@ -1617,7 +1617,7 @@ int fn_80248C94(void *arg0, int arg1) {
     #define objReady  (*(unsigned char *)((char *)arg0 + 0x1C))
 
     if (objReady == 0 && arg1 == 13) {
-        fn_80221F94(arg0, 0);
+        requestFadeResult(arg0, 0);
         return 1;
     } else {
         return 0;
@@ -1730,9 +1730,9 @@ extern void stopMusic(void);
 
     if (now > demo->startMs + demo->durationMs) {
         switch (demo->endingType) {
-        case 1: fn_80221F94(demo, -0xEA); break;
-        case 4: fn_80221F94(demo, -1); break;
-        case 2: fn_80221F94(demo, -2); break;
+        case 1: requestFadeResult(demo, -0xEA); break;
+        case 4: requestFadeResult(demo, -1); break;
+        case 2: requestFadeResult(demo, -2); break;
         default: Abend_Panic(UNHANDLED_ENDING, demo->endingType); break;
         }
         if ((demo->musicEndings & demo->endingType) != 0 && fn_8020A640() != 0) {

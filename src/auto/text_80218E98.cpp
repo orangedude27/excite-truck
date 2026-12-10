@@ -5775,7 +5775,7 @@ extern "C" s32 fn_80221EA8(void *arg0) {
     return 0;
 }
 #pragma opt_common_subs reset
-extern "C" void fn_80221F94(void *context, s32 result) {
+extern "C" void requestFadeResult(void *context, s32 result) {
     /* Callback thunk: ignore the context and request a fade with the given result. */
     requestFade((void *)result);
 }

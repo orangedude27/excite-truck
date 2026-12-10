@@ -2472,7 +2472,7 @@ extern "C" void fn_80251B04(void *arg0) {
 #pragma optimize_for_size reset
 extern void fn_80255904(s32);
 extern void hideActiveWindowGroup(s32, f32);
-extern void fn_80221F94(void *, s32);
+extern void requestFadeResult(void *, s32);
 extern void *operatorNew(u32, void *);
 extern void *operatorNewArray(s32, void *);
 extern void initLocalizedMessage(void *, void *);
@@ -2801,7 +2801,7 @@ s32 fn_80252238(void *object, s32 inputCode) {
     #define valueA       (*(f32 *)((char *)object + 0x194))
     #define valueB       (*(f32 *)((char *)object + 0x198))
     #define restEpsilon  s_floatEpsilon
-    #define requestClose fn_80221F94
+    #define requestClose requestFadeResult
 
     if (inputCode == 13 &&
         (fn_80252238_fabs(valueA) <= restEpsilon ||

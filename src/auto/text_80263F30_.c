@@ -429,7 +429,7 @@ void fn_80264618(void *obj) {
     extern float lbl_80563BF0;
     extern float getFrameDeltaTime(void);
     extern int fn_802645C0(void);
-    extern void fn_80221F94(void *, int);
+    extern void requestFadeResult(void *, int);
     extern void fn_80216CA8(void);
     float value;
     float clamped;
@@ -439,7 +439,7 @@ void fn_80264618(void *obj) {
     /* If the timer/counter at +0x1C has reached zero, clear state and run callback; then decay fields at +0x18,+0x20,+0x1C by frame delta down to min. */
     value = (float)__fabs((double)*(float *)((char *)obj + 0x1C));
     if (value <= s_floatEpsilon[0]) {
-        fn_80221F94(obj, 0);
+        requestFadeResult(obj, 0);
         fn_80216CA8();
     }
     value = getFrameDeltaTime();

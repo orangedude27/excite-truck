@@ -135,7 +135,7 @@ void updateRaceMusicFade(void *fadeState) {
     blend = blend > factor ? blend : factor;
     setMusicVolumeSetting(*(float *)((char *)fadeState + 0x28) * blend);
     if (elapsedMs > *(int *)((char *)fadeState + 0x24) && HomeMenu_isActive() == 0) {
-        fn_80221F94(fadeState, 0);
+        requestFadeResult(fadeState, 0);
     }
 }
 void fn_802448BC(void *fadeState) {
