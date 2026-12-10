@@ -381,7 +381,7 @@ extern "C" void fn_80145438(void *outEntry, void *propertySource) {
 
 #pragma push
 #pragma dont_inline on
-extern "C" s32 fn_801454E8(void *propertySource, const char *propertyName) {
+extern "C" s32 parseColorProp(void *propertySource, const char *propertyName) {
     /* Parse a "#rrggbb" hex color property and return it, or -1 if missing/invalid. */
     class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual const char *f3(const char *); };
     extern int fmtColorHex;
@@ -405,12 +405,12 @@ struct TextSizeEntry80145538 {
     s32 justification; /* +0x0C "elem_just": 0 auto, 1 right, 2 left, 3 centre; |0x20 = scale by aspect */
     f32 width;         /* +0x10 "wid" */
     f32 height;        /* +0x14 "hit" */
-    s32 color;         /* +0x18 "color", "#rrggbb" parsed by fn_801454E8 */
+    s32 color;         /* +0x18 "color", "#rrggbb" parsed by parseColorProp */
 };
 
 /* Fills one on-screen text entry from a level's property set: the common
    id/x/y/justification fields by initBasicTextEntry, then the "wid"/"hit" pixel size
-   and the "#rrggbb" "color" that fn_801454E8 parses as an integer. */
+   and the "#rrggbb" "color" that parseColorProp parses as an integer. */
 extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) {
     class PropertySet {
     public:
@@ -427,7 +427,7 @@ extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) 
     initBasicTextEntry(entry, propertySource);
     entry->width = props->getFloat((const char *)&lbl_80559DE0);  /* "wid" */
     entry->height = props->getFloat((const char *)&lbl_80559DE4); /* "hit" */
-    entry->color = fn_801454E8(propertySource, keyColor);     /* "color" */
+    entry->color = parseColorProp(propertySource, keyColor);     /* "color" */
 }
 
 #pragma use_lmw_stmw off
@@ -466,7 +466,7 @@ extern "C" void fillExtendedTextEntry(void *outEntry, void *propertySource) {
     initBasicTextEntry(outEntry, propertySource);
     entry->styleFlags = matchStringFlags(props->getString(keyJust), (void *)(strings + 0x10)); /* "just" */
     entry->scale = props->getFloat(keyScale); /* "scale" */
-    entry->color = fn_801454E8(propertySource, keyColor); /* "color" */
+    entry->color = parseColorProp(propertySource, keyColor); /* "color" */
     entry->nameRef = props->compareStrings(strings + 0x5C, strings + 0x70); /* "default_text" vs "XXX BADTEXT XXX" */
 }
 #pragma dont_inline reset
@@ -699,7 +699,7 @@ struct TextEntry80145C08 {
     s32 justification; /* +0x0C "elem_just": 0 auto, 1 right, 2 left, 3 centre; |0x20 = scale by aspect */
     f32 scale;         /* +0x10 */
     s32 fontId;        /* +0x14 font the drawer picks */
-    s32 color;         /* +0x18 colour, parsed from "#rrggbb" by fn_801454E8 */
+    s32 color;         /* +0x18 colour, parsed from "#rrggbb" by parseColorProp */
 };
 
 extern "C" f32 lbl_80561608;
@@ -1534,7 +1534,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         s32 size;
         void *end;
     };
-    extern s32 fn_801454E8(void *, const char *);
+    extern s32 parseColorProp(void *, const char *);
     register s32 i;
     register s32 count;
     Object *object = (Object *)operatorNew(0x18, (char *)lbl_8032CEC8 + 0x26C);
@@ -1665,7 +1665,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     result2->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
                     record[1] = ((ItemShort *)item)->get(sArtSectionName);
-                    record[2] = (void *)fn_801454E8(item, keyColor);
+                    record[2] = (void *)parseColorProp(item, keyColor);
                 }
                 i++;
             }
