@@ -23143,7 +23143,7 @@ extern "C" void fn_800D54E0(s32 archive, s32 subDirFourCC, s32 fileName, s32 out
     getArcFileAddress(archive + 4, archive + 0x30, subDirFourCC, fileName, outSize, subDirFourCC);
 }
 
-extern "C" s32 fn_800D5500(void *container, const char *name) {
+extern "C" s32 GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *container, const char *name) {
     /* Find the entry with the given name in this container's list and return its value, or 0 if not found. */
     u8 *base = (u8 *)container;
     struct { u32 node; } cursor;
