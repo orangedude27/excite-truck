@@ -164,7 +164,7 @@ extern u8 betamasterVTable[];
 typedef struct { void *pad[2]; void (*destroy)(void *, int); } VTable8014E9C4;
 typedef struct { VTable8014E9C4 *vtable; } Object8014E9C4;
 
-extern s32 lbl_8055E238;
+extern s32 raceLayout1P;
 extern s32 lbl_8055E23C;
 extern s32 getRecordPlayerCount(void);
 extern s32 GetRacerCount(void);
@@ -2136,7 +2136,7 @@ extern "C" void *createBetamaster(void) {
         }
         ((void (*)(void *, void *, void *, s32, s32))fn_8002F53C)(obj + 0x9E4, initPlaceBonusEntry, destroyRaceEntry, 0xC0, 8);
         betamasterInstance = obj;
-        lbl_8055E238 = createSaveObject(strings + 0x424);
+        raceLayout1P = createSaveObject(strings + 0x424);
         lbl_8055E23C = createSaveObject(strings + 0x430);
         lbl_8055E240 = createSaveObject(isWidescreenMode() == 0 ? strings + 0x458 : strings + 0x440);
         lbl_8055E244 = createSaveObject(strings + 0x46C);
@@ -2568,9 +2568,9 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         /* the file of loadFontTexture and the five save objects of createSaveObject */
         releaseFontBlock(betamasterFontTexture);
         betamasterFontTexture = 0;
-        object = (Cleanup8014E9C4 *)lbl_8055E238;
+        object = (Cleanup8014E9C4 *)raceLayout1P;
         if (object) object->destroy(1);
-        lbl_8055E238 = 0;
+        raceLayout1P = 0;
         object = (Cleanup8014E9C4 *)lbl_8055E23C;
         if (object) object->destroy(1);
         lbl_8055E23C = 0;
@@ -2762,9 +2762,9 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         /* the file of loadFontTexture and the five save objects of createSaveObject */
         releaseFontBlock(betamasterFontTexture);
         betamasterFontTexture = 0;
-        object = (Cleanup8014E9C4 *)lbl_8055E238;
+        object = (Cleanup8014E9C4 *)raceLayout1P;
         if (object) object->destroy(1);
-        lbl_8055E238 = 0;
+        raceLayout1P = 0;
         object = (Cleanup8014E9C4 *)lbl_8055E23C;
         if (object) object->destroy(1);
         lbl_8055E23C = 0;
@@ -4465,7 +4465,7 @@ extern "C" void drawPlayerRaceEntry(void *owner, long playerIndex) {
     if (GetRacerCount() == 2)
         manager = (void *)*(volatile long *)&lbl_8055E23C;
     else
-        manager = (void *)*(volatile long *)&lbl_8055E238;
+        manager = (void *)*(volatile long *)&raceLayout1P;
     ((Manager *)manager)->prepare();
     base = (long)owner + GetPlayerCarIndex(playerIndex) * 0xC0;
     entry = base + 0x9E4;
@@ -4473,7 +4473,7 @@ extern "C" void drawPlayerRaceEntry(void *owner, long playerIndex) {
         if (GetRacerCount() == 2)
             manager = (void *)*(volatile long *)&lbl_8055E23C;
         else
-            manager = (void *)*(volatile long *)&lbl_8055E238;
+            manager = (void *)*(volatile long *)&raceLayout1P;
         fn_8014AFD4((void *)entry, manager, playerIndex);
         fn_801CB7BC(0);
     }
@@ -4489,7 +4489,7 @@ void fn_801539C0(s32 owner, s32 playerIndex) {
     s32 manager;
     if (entry != 0) {
         if (GetRacerCount() == 2) manager = *(volatile long *)&lbl_8055E23C;
-        else manager = *(volatile long *)&lbl_8055E238;
+        else manager = *(volatile long *)&raceLayout1P;
         fn_8014CA48(entry, manager, playerIndex);
     }
 }
@@ -4501,7 +4501,7 @@ extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32,s32,s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
 extern s32 fn_801CB7BC(s32);
-extern s32 lbl_8055E238;
+extern s32 raceLayout1P;
 extern s32 lbl_8055E23C;
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
 s32 fn_80153A30(void) { return 0; }
@@ -4694,8 +4694,8 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     v7 = v6 - lbl_80561694;
     v9 = v7 - lbl_8056168C;
     x = *(f32 *)((u8 *)p + 0x10);
-    { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r28 = ((Dummy *)obj)->method(strings + 0xC34); }
-    { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r27 = ((Dummy *)obj)->method(strings + 0xC44); }
+    { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } r28 = ((Dummy *)obj)->method(strings + 0xC34); }
+    { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } r27 = ((Dummy *)obj)->method(strings + 0xC44); }
     if (x < v9) drawCountdownTimer();
     if (isChallengeTaskActive() == 0) {
     if (x < smooth) {
@@ -4705,8 +4705,8 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * lbl_8056164C;
         v1 = lbl_80561648 + fv;
-        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
-        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
         notifyScoreOverlayUpdate(GetPlayerCarIndex(arg1), 0);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
@@ -4736,16 +4736,16 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         case 2: r30 = 5; break;
         default: Abend_Log(strings + 0x2F0, r30); r30 = 1; break;
         }
-        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } hudDrawWidgetPair(obj, strings + 0x334, strings + 0x228, r30); }
-        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } hudDrawWidgetPair(obj, strings + 0x350, strings + 0x360, 0); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } hudDrawWidgetPair(obj, strings + 0x334, strings + 0x228, r30); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } hudDrawWidgetPair(obj, strings + 0x350, strings + 0x360, 0); }
         clamped = lbl_8056164C;
         u = (x - v4) / (v5 - v4);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * lbl_8056164C;
         v1 = lbl_80561648 + fv;
-        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC90); }
-        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } v344 = ((Dummy *)obj)->method(strings + 0x344); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC90); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = lbl_8055E23C; break; } v344 = ((Dummy *)obj)->method(strings + 0x344); }
         if (r28 != 0 && r27 != 0 && r26 != 0 && v344 != 0) {
             diff = *(f32 *)(arg0 + 0x8DC) - *(f32 *)(arg0 + 0x8D4);
             maxv = lbl_80561648;
