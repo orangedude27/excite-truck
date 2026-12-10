@@ -1185,7 +1185,7 @@ void fn_80006D30(void) {
 extern void Tips_LoadCameraSequence(void);
 extern void fn_801A7F8C(void);
 extern void fn_800054E0(void);
-extern void fn_8000F0E4(void *);
+extern void initUiFontHandles(void *);
 extern void fn_8000F884(void);
 extern void InitDashSoundPlayer(void);
 extern s32 fn_80137C74(void);
@@ -1244,7 +1244,7 @@ extern "C" void startupGameManagers(void) {
     Tips_LoadCameraSequence();
     fn_801A7F8C();
     fn_800054E0();
-    fn_8000F0E4((u8 *)names + 0x1EC);   /* "uifnt_o.gtx": the HUD's font texture */
+    initUiFontHandles((u8 *)names + 0x1EC);   /* "uifnt_o.gtx": the HUD's font texture */
     fn_8000F884();
     InitDashSoundPlayer();
     session = lbl_8034EE84;
