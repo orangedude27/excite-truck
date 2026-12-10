@@ -544,22 +544,22 @@ extern void drawTransformAxisFrame();
 /* Scale the three basis columns of a 3x4 transform (three axis vectors followed
  * by a translation) by xScale/yScale/zScale, keep the translation, and pass the
  * result to the debug line drawer drawTransformAxisFrame with the packed colour `color`. */
-void debugDrawScaledTransformAxes(const void *mat, void *color, float xScale, float yScale, float zScale) {
-    const float *m = (const float *)mat;
+void debugDrawScaledTransformAxes(const void *transform, void *packedColor, float xScale, float yScale, float zScale) {
+    const float *src = (const float *)transform;
     float scaled[12];
 
-    scaled[9] = m[0x09];
-    scaled[10] = m[0x0A];
-    scaled[11] = m[0x0B];
-    scaled[0] = m[0x00] * xScale;
-    scaled[1] = m[0x01] * xScale;
-    scaled[2] = m[0x02] * xScale;
-    scaled[3] = m[0x03] * yScale;
-    scaled[4] = m[0x04] * yScale;
-    scaled[5] = m[0x05] * yScale;
-    scaled[6] = m[0x06] * zScale;
-    scaled[7] = m[0x07] * zScale;
-    scaled[8] = m[0x08] * zScale;
-    drawTransformAxisFrame(scaled, (int)color, (int)color);
+    scaled[9] = src[0x09];
+    scaled[10] = src[0x0A];
+    scaled[11] = src[0x0B];
+    scaled[0] = src[0x00] * xScale;
+    scaled[1] = src[0x01] * xScale;
+    scaled[2] = src[0x02] * xScale;
+    scaled[3] = src[0x03] * yScale;
+    scaled[4] = src[0x04] * yScale;
+    scaled[5] = src[0x05] * yScale;
+    scaled[6] = src[0x06] * zScale;
+    scaled[7] = src[0x07] * zScale;
+    scaled[8] = src[0x08] * zScale;
+    drawTransformAxisFrame(scaled, (int)packedColor, (int)packedColor);
 }
 
