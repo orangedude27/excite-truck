@@ -385,7 +385,7 @@ static inline s32 fn_80019098_find_inl(const char *name) {
 #pragma use_lmw_stmw off
 #pragma small_data off
 #pragma scheduling invalid_target
-s32 getUnlockableValue(s32 name) {
+/* Search the unlockable table sUnlockableLimits for the named record and return its value field (+0xC), or 0 when the name is not found. */ s32 getUnlockableValue(s32 name) {
     /* Look up a named record in sUnlockableLimits and return its value at offset 0xC, or 0 if not found. */
     s32 row;
     char *record;
