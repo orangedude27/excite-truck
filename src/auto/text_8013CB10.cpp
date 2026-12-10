@@ -1092,6 +1092,11 @@ static inline void allocPathData(PathData *data, int n, const char *tag) {
     );
 }
 #pragma pop
+/* Builds the zone's path groups from a parsed zone document: allocates the PathData
+ * group array sized by the document's "ZoneLevel" element count, initializes each
+ * group from its element (reusing the previous group's nodes when present) and
+ * applies the group's "scoring_level%d" settings when the document defines them.
+ * Returns the PathData it filled in. */
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline off
