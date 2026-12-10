@@ -22,7 +22,7 @@ extern void fn_801933FC(void *, void *);
     extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204, lbl_805621E4;
 extern const float lbl_80562208;
 
-      extern void fn_80194FD0(AIDriver *, float *, float);
+      extern void computeAIDriverTargetPoint(AIDriver *, float *, float);
 typedef struct { void *a; float b; int c; } Samp80194FD0;
 extern void *getRegisteredObject();
 extern int fn_80137788(void *, int, float *);
@@ -1325,11 +1325,11 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
     int slotIndex;
 
     /* Compute the AI driver's control output for its steering controller: base
-     * path-following values from fn_80194FD0, the global AI rate scale with an
+     * path-following values from computeAIDriverTargetPoint, the global AI rate scale with an
      * optional race-end rubber-band, a rival truck's contribution or a quaternion
      * alignment boost, and an interpolated frame index; then dispatch to the car's
      * controller callback and raise its drive flags. */
-    ((void (*)(void *, float *))fn_80194FD0)(driver, out);
+    ((void (*)(void *, float *))computeAIDriverTargetPoint)(driver, out);
     work = *(void **)(driver + 0x288);
     rateScale = *(float *)((char *)work + 0x34);
     out[0] += *(float *)(driver + 0x58) * rateScale;
@@ -1438,7 +1438,7 @@ void fn_80194FC8(void *driver) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80194FD0(AIDriver *o, float *out, float dt)
+extern "C" void computeAIDriverTargetPoint(AIDriver *o, float *out, float dt)
 {
   class ControllerObj
   {
@@ -1662,7 +1662,7 @@ extern "C" void fn_80194FD0(AIDriver *o, float *out, float dt)
 /* Compute a trajectory sample position and offset it by the object's local translation scaled by its current scale. */
 void fn_801955F0(void *obj, float *outPos) {
     float scale;
-    ((void (*)(void *, float *))fn_80194FD0)(obj, outPos);
+    ((void (*)(void *, float *))computeAIDriverTargetPoint)(obj, outPos);
     scale = *(float *)((unsigned char *)obj + 0x2B8);
     outPos[0] += *(float *)((unsigned char *)obj + 0x58) * scale;
     outPos[1] += *(float *)((unsigned char *)obj + 0x5C) * scale;
@@ -1781,7 +1781,7 @@ void updateAIDriverTarget(void *self, void *out)
   {
     if (1)
     {
-      ((void (*)(void *, void *, float)) fn_80194FD0)(self, out, interpolated);
+      ((void (*)(void *, void *, float)) computeAIDriverTargetPoint)(self, out, interpolated);
     }
     if ((driver->timeNow - driver->timeBase) < driver->rampLimit)
     {
