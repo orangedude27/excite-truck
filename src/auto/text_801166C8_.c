@@ -54,7 +54,7 @@ void feedStreamVoices();
 #define M2C_FIELD(base, type, offset) (*(type)((u8 *)(base) + (offset)))
 
 extern void* HomeMenu_drainHandover(void*);
-extern void *fn_8011FFC4(s32);
+extern void *axfxAllocBlock(s32);
 extern f32 lbl_80329D48[];
 extern const f64 lbl_805611D8;
 extern void fn_8011A330(void *);
@@ -3851,7 +3851,7 @@ void workManagerAlarmHandler(s32 alarmPtr) {
 void *createTickObject(s32 arg0) {
     void *ptr;
 
-    ptr = fn_8011FFC4(0x40);
+    ptr = axfxAllocBlock(0x40);
     if (ptr != NULL) {
         memset(ptr, 0, 0x40);
         *(s32 *)((u8 *)ptr + 0x00) = 0;
@@ -5407,7 +5407,7 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
     u32 rounded;
     u32 extra;
     if (lbl_80559950 == lbl_8055DEF4) {
-        newBuffer = fn_8011FFC4(lbl_80559950 << 4);
+        newBuffer = axfxAllocBlock(lbl_80559950 << 4);
         newSizes = (u8 *)newBuffer + (lbl_80559950 << 3);
         memcpy(newBuffer, lbl_80559948, lbl_80559950 << 2);
         memcpy(newSizes, lbl_8055994C, lbl_80559950 << 2);
@@ -5434,7 +5434,7 @@ extern void *lbl_8055DEFC;
 extern u32 lbl_8055DEF4;
 extern void **lbl_80559948;
 extern u32 *lbl_8055994C;
-extern void *fn_8011FFC4(s32);
+extern void *axfxAllocBlock(s32);
 void* fn_8011FF24(void) {
     /* Return the current pending allocation base (global lbl_8055DEF0): the
      * running byte offset into the next 32-byte-aligned sub-allocation block. */
@@ -5444,7 +5444,7 @@ void* fn_8011FF24(void) {
 void *fn_8011FF2C(s32 baseSize) {
     /* Allocate a 32-byte-aligned block and assign sub-allocations into registered pointers. */
     u32 alignedSize = (baseSize + 0x1F) & ~0x1F;
-    void *block = fn_8011FFC4((s32)lbl_8055DEF0 + alignedSize);
+    void *block = axfxAllocBlock((s32)lbl_8055DEF0 + alignedSize);
     lbl_8055DEF0 = 0;
     if (block != NULL) {
         u32 i;
@@ -5459,7 +5459,7 @@ void *fn_8011FF2C(s32 baseSize) {
 }
 
 /* Install the custom allocator and free hooks used by the 32-byte-aligned
-   AXFX allocator (fn_8011FFC4) and deallocator (fn_80120084). */
+   AXFX allocator (axfxAllocBlock) and deallocator (fn_80120084). */
 void AXFXSetHooks_8011FFB8(void *allocHook, void *freeHook) {
     lbl_8055DEF8 = allocHook;
     lbl_8055DEFC = freeHook;
@@ -5467,7 +5467,7 @@ void AXFXSetHooks_8011FFB8(void *allocHook, void *freeHook) {
 
 extern void *malloc(u32);
 extern void free(void *);
-void *fn_8011FFC4(s32 arg0) {
+void *axfxAllocBlock(s32 arg0) {
     s32 base;
     u8 offset;
     u32 mode;
@@ -5498,11 +5498,11 @@ got_memory:
 }
 
 /* Free hook installed by AXFXSetHooks_8011FFB8 alongside the alloc hook
-   lbl_8055DEF8; fn_8011FFC4 records it in the header of every block it takes
+   lbl_8055DEF8; axfxAllocBlock records it in the header of every block it takes
    from that hook so it can still be released after the hook is replaced. */
 typedef void (*FreeHook)(void *block);
 
-/* Release a block handed out by the 32-byte aligned allocator fn_8011FFC4.
+/* Release a block handed out by the 32-byte aligned allocator axfxAllocBlock.
  * That allocator leaves a small header just below the pointer it returns:
  *   -1 : bytes it added to the raw block to reach the alignment
  *   -2 : allocation mode -- 3 = custom allocator hook lbl_8055DEF8, 0 = malloc

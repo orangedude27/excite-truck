@@ -238,7 +238,7 @@ extern unsigned int lookupTextureWidth(unsigned int);
     (void)unused;
     ((Calc)calcImageBankSlotLayout)((char *)obj + 0x100, &combinedWidth, &combinedPlusHeight, &alignedWidthA, &rowBytes, &totalBytes, &widthA, &widthB);
     /* one rowBytes-aligned row of image data per slot, plus the alignment slack */
-    bufferHandle = fn_8011FFC4(totalBytes + rowBytes * *(int *)((char *)obj + 0x100) + 0x7F, rowBytes);
+    bufferHandle = axfxAllocBlock(totalBytes + rowBytes * *(int *)((char *)obj + 0x100) + 0x7F, rowBytes);
     if (bufferHandle == 0) goto fail;
     *(int *)((char *)obj + 0x178) = bufferHandle;
     image = (unsigned char *)(((unsigned int)bufferHandle + 0x7F) & ~0x7F);
