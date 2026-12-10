@@ -32,7 +32,7 @@ extern void disableActiveWindowGroup(int);
 extern void fn_80214AF0(int);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80258040(void) {
+void updateChallengeProgressUI(void) {
     /* Update per-track UI elements based on the current playback position/width progress. */
     int total, count, accum, i, width;
     setActiveWindowMenuIndex(lbl_8055F370);
@@ -93,7 +93,7 @@ extern MenuHeader lbl_802FA610;
 extern int lbl_8055B860, lbl_8055BAB8, lbl_8055BAC0;
 extern int lbl_8055C238, lbl_8055C240, lbl_8055C248, lbl_8055C250;
 extern void fn_80236914(void);
-extern void fn_80258040(void);
+extern void updateChallengeProgressUI(void);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -111,7 +111,7 @@ void fn_8025812C(void) {
         *(volatile int *)&lbl_8055F370 = old;
     }
 
-    args.entries[0].value = (void *)fn_80258040;
+    args.entries[0].value = (void *)updateChallengeProgressUI;
     args.entries[0].label = &lbl_8055BAC0;
     args.entries[0].type = 8;
     args.entries[0].flags = 0;
