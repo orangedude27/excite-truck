@@ -1191,7 +1191,7 @@ extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4, s32 *arg5);
 
 
-extern "C" s32 fn_800A8AD4(void *arg0, void *arg1);
+extern "C" s32 vfFlushCachePageList(void *arg0, void *arg1);
 
 
 #pragma dont_inline reset
@@ -1226,7 +1226,7 @@ extern "C" s32 touchCachePage(void *, void *, s32, s32);
 
 extern "C" s32 VFiPFCACHE_WriteSector(void *, void *, s32, u32);
 extern "C" s32 VFiPFCACHE_SearchForPage(s32, s32, s32);
-extern "C" s32 fn_800A8AD4(void *, void *);
+extern "C" s32 vfFlushCachePageList(void *, void *);
 extern "C" s32 VFiPFCACHE_WriteFATSectorAndFreeIfNeeded(void *volume, s32 buffer, u32 sector);
 
 

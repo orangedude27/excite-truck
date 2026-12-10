@@ -3066,7 +3066,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   return 0;
 }
 
-extern "C" s32 fn_800A8AD4(void *arg0, void *arg1) {
+extern "C" s32 vfFlushCachePageList(void *arg0, void *arg1) {
     /* Flush all in-use pages in a circular cache-page list, returning the first flush error. */
     void *head = arg1;
     void *node = arg1;
@@ -3308,7 +3308,7 @@ extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
 
 extern "C" s32 VFiPFCACHE_WriteSector(void *, void *, s32, u32);
 extern "C" s32 VFiPFCACHE_SearchForPage(s32, s32, s32);
-extern "C" s32 fn_800A8AD4(void *, void *);
+extern "C" s32 vfFlushCachePageList(void *, void *);
 // Writes a FAT sector via the volume's FAT cache, returning 0 on success, 0x10 if out of range, or -1 on error.
 extern "C" s32 VFiPFCACHE_WriteFATSectorAndFreeIfNeeded(void *volume, s32 buffer, u32 sector) {
     s32 result;
@@ -3335,7 +3335,7 @@ extern "C" void fn_800A90F8(void *volume, s32 sector) {
 
 extern "C" s32 vfFlushFatPages(void *volume) {
     /* Flush this volume's in-use cache pages and pass back the first error code. */
-    s32 result = ((s32 (*)(void *, s32))fn_800A8AD4)(volume, *(s32 *)((u8 *)volume + 0x1630));
+    s32 result = ((s32 (*)(void *, s32))vfFlushCachePageList)(volume, *(s32 *)((u8 *)volume + 0x1630));
     return result & ((s32)(-result | result) >> 31);
 }
 
@@ -3372,11 +3372,11 @@ extern "C" s32 VFiPFCACHE_FlushAllCaches(void *volume) {
      * return 0 on success or the first/last nonzero flush error. */
     s32 result;
 
-    result = ((s32 (*)(void *, s32))fn_800A8AD4)(volume, *(s32 *)((u8 *)volume + 0x1630));
+    result = ((s32 (*)(void *, s32))vfFlushCachePageList)(volume, *(s32 *)((u8 *)volume + 0x1630));
     if (result != 0) {
         return result;
     }
-    result = ((s32 (*)(void *, s32))fn_800A8AD4)(volume, *(s32 *)((u8 *)volume + 0x1634));
+    result = ((s32 (*)(void *, s32))vfFlushCachePageList)(volume, *(s32 *)((u8 *)volume + 0x1634));
     return result & ((s32)(-result | result) >> 31);
 }
 
