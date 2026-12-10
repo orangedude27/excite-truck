@@ -119,7 +119,7 @@ extern void fn_802D2ED8(int, int);
 //   +0x0A u8  add the indirect (bump) texture stage
 //   +0x0C u8  texcoord0 through GX_TEXMTX0 instead of GX_IDENTITY
 //   +0x0D u8  alpha blend + indirect stage (buildDefaultTevPipeline's bump pass)
-extern unsigned char gRenderRequest[12];
+extern unsigned char gRenderRequest[16];
 extern int Abend_Panic(const char *, ...);
 extern int GXInitLightDir(unsigned short, unsigned short, unsigned long *);
 extern float lbl_80564FAC, lbl_80564FA8, lbl_80564F88;
