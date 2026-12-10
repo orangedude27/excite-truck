@@ -289,39 +289,39 @@ extern char *strncpy(char *, const char *, unsigned int);
 extern char lbl_80349348[], lbl_80349354[];
 extern void fn_80296D24(void);
 #pragma use_lmw_stmw off
-void destroyFlipBook(void *obj) {
-    int offset;
-    int i;
-    int entryPtr;
-    int state;
-    void *entries;
+/* Destroy a FlipBook: release each frame's texture ref (frame +0x18, -1/-2 mean unused), free the 0x30-byte frame array at book+0x24, then free the book. */ void destroyFlipBook(void *book) {
+    int frameOffset;
+    int frameIndex;
+    int frame;
+    int texState;
+    void *frameArray;
 
     /* Destroy: release each active entry's resource (state at +0x18, -1/-2 unused) via releaseTextureRef and mark freed, then free the 0x30-sized entry array and the object. */
-    if (obj == 0) {
+    if (book == 0) {
         return;
     }
-    entries = *(void **)((char *)obj + 0x24);
-    if (entries != 0) {
-        i = 0;
-        offset = 0;
-        while (i < *(int *)((char *)obj + 0x2C)) {
-            entries = *(void **)((char *)obj + 0x24);
-            entryPtr = (int)entries + offset;
-            state = *(int *)(entryPtr + 0x18);
-            if (state != -1 && state != -2) {
-                releaseTextureRef(state);
-                *(int *)(entryPtr + 0x18) = -2;
+    frameArray = *(void **)((char *)book + 0x24);
+    if (frameArray != 0) {
+        frameIndex = 0;
+        frameOffset = 0;
+        while (frameIndex < *(int *)((char *)book + 0x2C)) {
+            frameArray = *(void **)((char *)book + 0x24);
+            frame = (int)frameArray + frameOffset;
+            texState = *(int *)(frame + 0x18);
+            if (texState != -1 && texState != -2) {
+                releaseTextureRef(texState);
+                *(int *)(frame + 0x18) = -2;
             }
-            offset += 0x30;
-            i++;
+            frameOffset += 0x30;
+            frameIndex++;
         }
-        entries = *(void **)((char *)obj + 0x24);
-        if (entries != 0) {
-            freeNewArrayBlock((char *)entries - 0x10);
+        frameArray = *(void **)((char *)book + 0x24);
+        if (frameArray != 0) {
+            freeNewArrayBlock((char *)frameArray - 0x10);
         }
-        *(void **)((char *)obj + 0x24) = 0;
+        *(void **)((char *)book + 0x24) = 0;
     }
-    fn_80128668(obj);
+    fn_80128668(book);
 }
 #pragma use_lmw_stmw on
 /* Increment the object's reference count; on the first reference, link it
