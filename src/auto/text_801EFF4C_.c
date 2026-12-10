@@ -1343,50 +1343,15 @@ struct Obj_801F1B1C {
 };
 #pragma pop
 
-void fn_801F1B1C(void *arg0, void *arg1) {
-    float v17;
-    unsigned char flag;
-    int v13, v14;
-    short v16;
-    int v12, v11, v10, v9, v8, v7, v6;
-    register int v1, v2, v3, v4, v5;
-    ((void (*)(void *, void *))copyTransformFields)(arg0, arg1);
-    flag = *(volatile unsigned char *)((char *)arg1 + 0x40);
-    v1 = *(volatile int *)((char *)arg1 + 0x00);
-    v2 = *(volatile int *)((char *)arg1 + 0x04);
-    v3 = *(volatile int *)((char *)arg1 + 0x08);
-    v4 = *(volatile int *)((char *)arg1 + 0x0C);
-    v5 = *(volatile int *)((char *)arg1 + 0x10);
-    v6 = *(volatile int *)((char *)arg1 + 0x14);
-    v7 = *(volatile int *)((char *)arg1 + 0x18);
-    v8 = *(volatile int *)((char *)arg1 + 0x1C);
-    v9 = *(volatile int *)((char *)arg1 + 0x20);
-    v10 = *(volatile int *)((char *)arg1 + 0x24);
-    v11 = *(volatile int *)((char *)arg1 + 0x28);
-    v12 = *(volatile int *)((char *)arg1 + 0x2C);
-    v16 = *(volatile short *)((char *)arg1 + 0x30);
-    v13 = *(volatile int *)((char *)arg1 + 0x34);
-    v14 = *(volatile int *)((char *)arg1 + 0x38);
-    v17 = *(volatile float *)((char *)arg1 + 0x3C);
-    *(volatile int *)((char *)arg0 + 0x3C) = v1;
-    *(volatile int *)((char *)arg0 + 0x40) = v2;
-    *(volatile int *)((char *)arg0 + 0x44) = v3;
-    *(volatile int *)((char *)arg0 + 0x48) = v4;
-    *(volatile int *)((char *)arg0 + 0x4C) = v5;
-    *(volatile int *)((char *)arg0 + 0x50) = v6;
-    *(volatile int *)((char *)arg0 + 0x54) = v7;
-    *(volatile int *)((char *)arg0 + 0x58) = v8;
-    *(volatile int *)((char *)arg0 + 0x5C) = v9;
-    *(volatile int *)((char *)arg0 + 0x60) = v10;
-    *(volatile int *)((char *)arg0 + 0x64) = v11;
-    *(volatile int *)((char *)arg0 + 0x68) = v12;
-    *(volatile short *)((char *)arg0 + 0x6C) = v16;
-    *(volatile int *)((char *)arg0 + 0x70) = v13;
-    *(volatile int *)((char *)arg0 + 0x74) = v14;
-    *(volatile float *)((char *)arg0 + 0x78) = v17;
-    *(volatile unsigned char *)((char *)arg0 + 0x7C) = flag;
-    if (flag != 0)
-        *(volatile int *)((char *)arg0 + 0x80) = fn_801F1848();
-    else
-        *(volatile int *)((char *)arg0 + 0x80) = 0;
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_801F1B1C(Obj_801F1B1C *obj, const Desc_801F1B1C *src) {
+    ((void (*)(void *, const void *))copyTransformFields)(obj, src);
+    obj->desc = *src;
+    if (src->flag != 0) {
+        obj->handle = ((int (*)(int, int))fn_801F1848)(src->w34, src->w38);
+    } else {
+        obj->handle = 0;
+    }
 }
+#pragma pop
