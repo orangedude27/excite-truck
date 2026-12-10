@@ -2108,7 +2108,7 @@ extern "C" s32 fn_80159E6C(void) {
     return 4;
 }
 
-extern "C" void* fn_80159E74(void* arg0, s32 arg1) {
+extern "C" void* closeCallTracker_destroy(void* arg0, s32 arg1) {
     /* Destructor-like cleanup: installs vtable lbl_8032EFA8, optionally destroys the
      * owned subobject at +0x2D8, clears the embedded subobject at +8, and frees when
      * arg1 > 0. */
