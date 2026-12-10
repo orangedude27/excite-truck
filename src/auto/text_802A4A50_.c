@@ -584,9 +584,7 @@ special:
 }
 
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling 603
 #pragma cplusplus on
 extern "C" {
 void fn_802A53B0(void *arg0, s32 arg1) {
@@ -649,6 +647,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                 if (((s32)(-dot * tmp)) < 1) {
                     continue;
                 }
+                cnt2 = (s32)(-dot * tmp);
                 {
                     f32 t = f29 * dot;
                     f32 *mp;
@@ -660,7 +659,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     sp20[1] = mp[14] + sp20[1] * f30;
                     sp20[2] = mp[15] + sp20[2] * f30;
                 }
-                cnt2 = fn_80287B5C(((s32)(-dot * tmp))) + 1;
+                cnt2 = fn_80287B5C(cnt2) + 1;
                 for (k = 0; k < cnt2; k++) {
                     f32 r = randFloatBetween(lbl_80564858, lbl_8056485C);
                     f32 r2 = randFloatBetween(lbl_80564858, lbl_8056485C);
