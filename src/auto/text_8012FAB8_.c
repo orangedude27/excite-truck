@@ -267,39 +267,40 @@ void refreshMessageCache(void *arg0)
 }
 
 /* Byte-swap a loaded big-endian LANG table in place: the 32-bit entry count at
-   +0x40 is swapped first, then every stored pointer offset at +0x44 onward is
-   byte-swapped and relocated by adding the table base address. */
+   +0x40 is swapped first, then every 8-byte entry from +0x44 on has its two
+   32-bit offsets byte-reversed and turned into absolute pointers by adding
+   the table base address. */
 void byteSwapMessageTable(unsigned char *table) {
     #pragma scheduling invalid_target
-    unsigned char t3, t1, t0;
-    unsigned char *wordA;
-    unsigned char *wordB;
-    unsigned char *reloc;
-    unsigned char t2;
-    int i;
+    unsigned char b3, b1, b0;
+    unsigned char *offsetA;
+    unsigned char *offsetB;
+    unsigned char *entry;
+    unsigned char b2;
+    int n;
 
-    t0 = table[0x40];
-    reloc = table;
-    t1 = table[0x42];
-    wordA = table + 0x44;
-    t2 = table[0x41];
-    t3 = table[0x43];
-    wordB = table + 0x48;
+    b0 = table[0x40];
+    entry = table;
+    b1 = table[0x42];
+    offsetA = table + 0x44;
+    b2 = table[0x41];
+    b3 = table[0x43];
+    offsetB = table + 0x48;
     table[0x40] = table[0x43];
-    i = 0;
-    table[0x43] = t0;
+    n = 0;
+    table[0x43] = b0;
     table[0x41] = table[0x42];
-    table[0x42] = t2;
-    for (; i < *(int *)(table + 0x40); i++) {
-        t1 = wordA[0]; t3 = wordA[3]; wordA[0] = t3; wordA[3] = t1;
-        t3 = wordA[1]; t1 = wordA[2]; wordA[1] = t1; wordA[2] = t3;
-        wordA += 8;
-        t3 = wordB[0]; t1 = wordB[3]; wordB[0] = t1; wordB[3] = t3;
-        t3 = wordB[1]; t1 = wordB[2]; wordB[1] = t1; wordB[2] = t3;
-        wordB += 8;
-        *(unsigned int *)(reloc + 0x44) += (unsigned int)table;
-        *(unsigned int *)(reloc + 0x48) += (unsigned int)table;
-        reloc += 8;
+    table[0x42] = b2;
+    for (; n < *(int *)(table + 0x40); n++) {
+        b1 = offsetA[0]; b3 = offsetA[3]; offsetA[0] = b3; offsetA[3] = b1;
+        b3 = offsetA[1]; b1 = offsetA[2]; offsetA[1] = b1; offsetA[2] = b3;
+        offsetA += 8;
+        b3 = offsetB[0]; b1 = offsetB[3]; offsetB[0] = b1; offsetB[3] = b3;
+        b3 = offsetB[1]; b1 = offsetB[2]; offsetB[1] = b1; offsetB[2] = b3;
+        offsetB += 8;
+        *(unsigned int *)(entry + 0x44) += (unsigned int)table;
+        *(unsigned int *)(entry + 0x48) += (unsigned int)table;
+        entry += 8;
     }
 }
 
