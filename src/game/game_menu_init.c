@@ -146,7 +146,7 @@ extern void shutdownDriverVehicleTables(void);
 extern void fn_80018F40(void);
 extern void shutdownUnlockManager(void);
 extern void fn_80019864(void);
-extern void fn_80019884(void);
+extern void shutdownGameReputation(void);
 extern void fn_8001BA78(void);
 extern void shutdownStatSystem(void);
 extern void fn_8001EF38(void);
@@ -402,7 +402,7 @@ int resolveMenuEntry(const char *menuName)
     fn_8020CA34();
     fn_802789B0();
     shutdownUnlockManager();
-    fn_80019884(); /* Game Reputation shutdown: nothing to release (see fn_80019864) */
+    shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see fn_80019864) */
     fn_801AED58();
     fn_80141458();
     fn_8000D7E4();

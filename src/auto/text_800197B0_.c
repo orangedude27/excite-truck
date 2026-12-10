@@ -47,7 +47,7 @@ void fn_80019864(void) {
     MemcardRegisterChunk(0x52657030, 0, (void *)lbl_803582B0, 0xC, 0);
 }
 #pragma scheduling reset
-void fn_80019884(void) {
+void shutdownGameReputation(void) {
     return;
 }
 
