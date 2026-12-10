@@ -2680,7 +2680,7 @@ s32 fn_8016FFE4(void) { return 0x1408; /* fixed constant 0x1408 (5128) */ }
 
 extern void *fn_8000AC38(void);
 extern char fmt_start_pos[];
-__declspec(section ".sdata") extern char lbl_8055A270[];
+__declspec(section ".sdata") extern char fmt_bound[];
 __declspec(section ".sdata") extern char lbl_8055A278[];
 extern float lbl_80561980;
 #pragma push
@@ -2859,7 +2859,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
       boundIdx = 0;
       do
       {
-        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(boundName, 0x10, lbl_8055A270, boundIdx);
+        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(boundName, 0x10, fmt_bound, boundIdx);
         Vec2_FFEC ret = ((Obj2_FFEC *) startPosObj)->o13(boundName);
         pt->x = ret.x;
         pt->y = ret.y;
