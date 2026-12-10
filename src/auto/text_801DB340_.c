@@ -928,174 +928,101 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
 }
 extern float s_floatEpsilon[];
 #pragma push
-#pragma processor 750
+#pragma cplusplus on
+#pragma scheduling 603
+#pragma opt_propagation on
+#pragma opt_unroll_loops on
 #pragma use_lmw_stmw off
-#pragma opt_propagation off
-void fn_801DD3BC(float *value, int flag, float x, float z)
+static inline float absf_801DD3BC(float x) { return (float)__fabs((double)x); }
+static inline bool isZero_801DD3BC(float x) { return absf_801DD3BC(x) <= s_floatEpsilon[0]; }
+static inline bool isZeroDirect_801DD3BC(float x) { return (float)__fabs((double)x) <= s_floatEpsilon[0]; }
+static inline int isZeroInt_801DD3BC(float x) { return (float)__fabs((double)x) <= s_floatEpsilon[0]; }
+static inline bool ltAbs_801DD3BC(float a, float b) { return absf_801DD3BC(a) < absf_801DD3BC(b); }
+extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
 {
-  float saved[75];
-  float before;
-  float base;
-  float delta;
-  float minimum;
-  float t;
-  float t1;
-  float zero;
-  float one;
-  float *p;
-  float *q;
-  float *weights;
-  int layer;
-  unsigned char *pair;
-  unsigned char *slot;
-  int i;
-  int count;
-  int smallest;
-  int depth = (int) lbl_8055E9A8;
-  lbl_8055E9A8 = (void *) (depth + 1);
-  slot = lbl_80446F18 + (depth * 0x20);
-  *((float **) slot) = value;
-  before = ((float (*)(float, float)) fn_801DCF0C)(x, z);
-  for (i = 0; i < 72; i += 8)
-  {
-    saved[i + 0] = terrainWeights[i + 0]; terrainWeights[i + 0] = lbl_80562B84;
-    saved[i + 1] = terrainWeights[i + 1]; terrainWeights[i + 1] = lbl_80562B84;
-    saved[i + 2] = terrainWeights[i + 2]; terrainWeights[i + 2] = lbl_80562B84;
-    saved[i + 3] = terrainWeights[i + 3]; terrainWeights[i + 3] = lbl_80562B84;
-    saved[i + 4] = terrainWeights[i + 4]; terrainWeights[i + 4] = lbl_80562B84;
-    saved[i + 5] = terrainWeights[i + 5]; terrainWeights[i + 5] = lbl_80562B84;
-    saved[i + 6] = terrainWeights[i + 6]; terrainWeights[i + 6] = lbl_80562B84;
-    saved[i + 7] = terrainWeights[i + 7]; terrainWeights[i + 7] = lbl_80562B84;
-  }
+    struct Slot {
+        float *value;
+        float base;
+        struct {
+            int index;
+            float weight;
+        } entries[3];
+    };
+    Slot *slot;
+    float saved[75];
+    float before;
+    float base;
+    float delta;
+    int i, j;
+    int count;
+    int any;
 
-  zero = lbl_80562B84;
-  p = terrainWeights;
-  q = saved;
-  p += i;
-  q += i;
-  t = p[0];
-  p[0] = zero;
-  t1 = p[1];
-  q[0] = t;
-  p[1] = zero;
-  q[1] = t1;
-  q[2] = p[2];
-  p[2] = zero;
-  base = ((float (*)(float, float)) fn_801DCF0C)(x, z);
-  if (flag == 0)
-  {
-    before = base;
-  }
-  *((float *) (slot + 4)) = base + ((*value) - before);
-  count = 0;
-  *((int *) (slot + 8)) = count;
-  *((float *) (slot + 12)) = lbl_80562B84;
-  *((int *) (slot + 16)) = count;
-  *((float *) (slot + 20)) = lbl_80562B84;
-  *((int *) (slot + 24)) = count;
-  *((float *) (slot + 28)) = lbl_80562B84;
-  pair = slot; zero = lbl_80562B84; one = lbl_80562B70;
-  weights = terrainWeights;
-  for (flag = 0; flag < 75; flag++, weights++)
-  {
-    *weights = one;
-    delta = ((float (*)(float, float)) fn_801DCF0C)(x, z) - base;
-    if (!(((float) fabs(delta)) <= s_floatEpsilon[0]))
     {
-      if (count >= 3)
-      {
-        smallest = -1; minimum = lbl_80562B84;
-        if ((smallest < 0) || (((float) fabs(*((float *) (slot + 12)))) < ((float) ((0, fabs(minimum))))))
-        {
-          smallest = 0; minimum = *((float *) (slot + 12));
-        }
-        if ((smallest < 0) || (((float) fabs(*((float *) (slot + 20)))) < ((float) fabs(minimum))))
-        {
-          smallest = 1; minimum = *((float *) (slot + 20));
-        }
-        if ((smallest < 0) || (((float) fabs(*((float *) (slot + 28)))) < ((float) fabs(minimum))))
-        {
-          smallest = 2;
-        }
-        {
-          float magnitude = (float) fabs(delta);
-          float *best = (float *) ((slot + 12) + (smallest * 8));
-          if (((float) fabs(*best)) < magnitude)
-          {
-            *best = delta;
-            *((int *) ((slot + 8) + (smallest * 8))) = flag;
-          }
-        }
-      }
-      else
-        if (count < 3)
-      {
-        *((int *) (pair + 8)) = flag;
-        *((float *) (pair + 12)) = delta;
-        count++;
-        pair += 8;
-      }
-      else
-      {
-      }
+        int depth = (int)lbl_8055E9A8;
+        lbl_8055E9A8 = (void *)(depth + 1);
+        slot = (Slot *)(lbl_80446F18 + depth * 0x20);
     }
-    *weights = zero;
-  }
+    slot->value = value;
+    before = ((float (*)(float, float))fn_801DCF0C)(x, z);
 
-  for (i = 0; i < 72; i += 24)
-  {
-    terrainWeights[i + 0] = saved[i + 0];
-    terrainWeights[i + 1] = saved[i + 1];
-    terrainWeights[i + 2] = saved[i + 2];
-    terrainWeights[i + 3] = saved[i + 3];
-    terrainWeights[i + 4] = saved[i + 4];
-    terrainWeights[i + 5] = saved[i + 5];
-    terrainWeights[i + 6] = saved[i + 6];
-    terrainWeights[i + 7] = saved[i + 7];
-    terrainWeights[i + 8] = saved[i + 8];
-    terrainWeights[i + 9] = saved[i + 9];
-    terrainWeights[i + 10] = saved[i + 10];
-    terrainWeights[i + 11] = saved[i + 11];
-    terrainWeights[i + 12] = saved[i + 12];
-    terrainWeights[i + 13] = saved[i + 13];
-    terrainWeights[i + 14] = saved[i + 14];
-    terrainWeights[i + 15] = saved[i + 15];
-    terrainWeights[i + 16] = saved[i + 16];
-    terrainWeights[i + 17] = saved[i + 17];
-    terrainWeights[i + 18] = saved[i + 18];
-    terrainWeights[i + 19] = saved[i + 19];
-    terrainWeights[i + 20] = saved[i + 20];
-    terrainWeights[i + 21] = saved[i + 21];
-    terrainWeights[i + 22] = saved[i + 22];
-    terrainWeights[i + 23] = saved[i + 23];
-  }
+    for (i = 0; i < 75; i++) {
+        saved[i] = terrainWeights[i];
+        terrainWeights[i] = 0.0f;
+    }
 
-  {
-    float threshold = s_floatEpsilon[0];
-    int any = 0;
-    float magnitude = (float) fabs(*((float *) (slot + 12)));
-    p = terrainWeights + i;
-    q = saved + i;
-    p[0] = q[0];
-    p[1] = q[1];
-    p[2] = q[2];
-    if (!(magnitude <= threshold))
-    {
-      any = 1;
+    base = ((float (*)(float, float))fn_801DCF0C)(x, z);
+    if (flag == 0) {
+        before = base;
     }
-    if (!(((float) fabs(*((float *) (slot + 20)))) <= threshold))
-    {
-      any = 1;
+    slot->base = base + (*value - before);
+
+    count = 0;
+    for (i = 0; i < 3; i++) {
+        slot->entries[i].index = count;
+        slot->entries[i].weight = 0.0f;
     }
-    if (!(((float) fabs(*((float *) (slot + 28)))) <= threshold))
-    {
-      any = 1;
+
+    for (flag = 0; flag < 75; flag++) {
+        float absDelta;
+        terrainWeights[flag] = 1.0f;
+        delta = ((float (*)(float, float))fn_801DCF0C)(x, z) - base;
+        absDelta = (float)fabs(delta);
+        if (!(absDelta <= s_floatEpsilon[0])) {
+            if (count >= 3) {
+                int smallest = -1;
+                float minimum = 0.0f;
+                for (j = 0; j < 3; j++) {
+                    if (smallest < 0 || (float)fabs(minimum) > (float)fabs(slot->entries[j].weight)) {
+                        smallest = j;
+                        minimum = slot->entries[j].weight;
+                    }
+                }
+                if ((float)fabs(delta) > (float)fabs(slot->entries[smallest].weight)) {
+                    slot->entries[smallest].weight = delta;
+                    slot->entries[smallest].index = flag;
+                }
+            } else if (count < 3) {
+                slot->entries[count].index = flag;
+                slot->entries[count].weight = delta;
+                count++;
+            }
+        }
+        terrainWeights[flag] = 0.0f;
     }
-    if (!any)
-    {
-      lbl_8055E9A8 = (void *) (((int) lbl_8055E9A8) - 1);
+
+    for (i = 0; i < 75; i++) {
+        terrainWeights[i] = saved[i];
     }
-  }
+
+    any = 0;
+    for (i = 0; i < 3; i++) {
+        if (!((float)fabs(slot->entries[i].weight) <= s_floatEpsilon[0])) {
+            any = 1;
+        }
+    }
+    if (!any) {
+        lbl_8055E9A8 = (void *)((int)lbl_8055E9A8 - 1);
+    }
 }
 #pragma pop
 
