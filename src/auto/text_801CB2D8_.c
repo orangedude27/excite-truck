@@ -399,7 +399,7 @@ extern void *operatorNew(s32, void *);
 extern s32 getContestSlotCount(void);
 extern void *fn_8001C070(void *, s32, s32, s32, s32);
 extern void *fn_8001BE94(void *, s32, s32, s32, s32);
-extern void fn_8001BC38(void *, s32, s32, s32, s32);
+extern void initRecordValue(void *, s32, s32, s32, s32);
 extern s32 statValueIsSet(void *);
 extern s32 fn_8001BD6C(void *, void *);
 extern void Abend_Panic(char *, s32);
@@ -450,13 +450,13 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                     if (c.i == *(s32 *)c.arg1 && c.j == *(s32 *)((char *)c.arg1 + 4)) {
                         continue;
                     }
-                    fn_8001BC38(sp, getCurrentIdentSlot(), c.arg0, c.i, c.j);
+                    initRecordValue(sp, getCurrentIdentSlot(), c.arg0, c.i, c.j);
                     if (statValueIsSet(sp)) {
                         if (c.best < 0) {
                             c.best = c.i;
                             c.best2 = c.j;
                         } else {
-                            fn_8001BC38(sp2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
+                            initRecordValue(sp2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                             if (fn_8001BD6C(sp, sp2)) {
                                 c.best = c.i;
                                 c.best2 = c.j;
@@ -496,13 +496,13 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                     if (c.i == *(s32 *)c.arg1 && c.j == *(s32 *)((char *)c.arg1 + 4)) {
                         continue;
                     }
-                    fn_8001BC38(sp, getCurrentIdentSlot(), c.arg0, c.i, c.j);
+                    initRecordValue(sp, getCurrentIdentSlot(), c.arg0, c.i, c.j);
                     if (statValueIsSet(sp)) {
                         if (c.best < 0) {
                             c.best = c.i;
                             c.best2 = c.j;
                         } else {
-                            fn_8001BC38(sp2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
+                            initRecordValue(sp2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                             if (fn_8001BD6C(sp, sp2)) {
                                 c.best = c.i;
                                 c.best2 = c.j;

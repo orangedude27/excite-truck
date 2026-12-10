@@ -579,7 +579,7 @@ extern void *getContestSlotEntry(int);
 extern int getEveRecord(void *);
 extern void *fn_80016510(int);
 extern int getStatTypeName(void *);
-extern void fn_8001BC38(void *, void *, void *, int, int);
+extern void initRecordValue(void *, void *, void *, int, int);
 extern int statValueIsSet(void *);
 extern int fn_8001BD6C(void *, void *);
 extern void fn_8001BD38(void *, void *, int);
@@ -614,11 +614,11 @@ extern "C" void selectBestRecordDisplay(void *arg0, void *arg1) {
     char *obj=(char *)arg0;
     for (j=0;j<3;j++) {
         for(i=0;i<getContestSlotCount();i++) {
-            fn_8001BC38(current,getCurrentIdentSlot(),arg1,i,j);
+            initRecordValue(current,getCurrentIdentSlot(),arg1,i,j);
             if (statValueIsSet(current)) {
                 if(best_i<0) { best_i=i; best_j=j; }
                 else {
-                    fn_8001BC38(best,getCurrentIdentSlot(),arg1,best_i,best_j);
+                    initRecordValue(best,getCurrentIdentSlot(),arg1,best_i,best_j);
                     if(fn_8001BD6C(current,best)) { best_i=i; best_j=j; }
                 }
             }
@@ -646,7 +646,7 @@ copy2:      *dst++=*src++; } while(dst[-1]);
         char *table;
         int index, offset;
         int category;
-        fn_8001BC38(selected,getCurrentIdentSlot(),arg1,best_i,best_j);
+        initRecordValue(selected,getCurrentIdentSlot(),arg1,best_i,best_j);
         fn_8001BD38(selected,obj+4,0x14);
         entry=(char *)getContestSlotEntry(best_i);
         if((*(Source **)(entry+0x20))->has(&lbl_8055C3EC))
@@ -725,4 +725,4 @@ check:
         goto loop;
 }
 #pragma pop
-extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *fn_80016510(int); extern int getStatTypeName(void *); extern void fn_8001BC38(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int fn_8001BD6C(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];
+extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *fn_80016510(int); extern int getStatTypeName(void *); extern void initRecordValue(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int fn_8001BD6C(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];

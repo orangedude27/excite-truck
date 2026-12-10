@@ -7,7 +7,7 @@ extern void *lbl_8055F3D4;
 extern float lbl_80558DC0[];
 extern void *memset(void *, int, int);
 extern char *getCurrentIdentSlot(void *);
-extern void fn_8001BC38(void *, void *, void *, void *, int);
+extern void initRecordValue(void *, void *, void *, void *, int);
 extern int fn_8001BD6C(void *, void *);
 extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
@@ -333,11 +333,11 @@ extern "C" int fn_8025E678(void) {
 
                 int t;
                 t = o1->v20();
-                fn_8001BC38(buf0, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 0);
+                initRecordValue(buf0, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 0);
                 t = o1->v20();
-                fn_8001BC38(buf1, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 1);
+                initRecordValue(buf1, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 1);
                 t = o1->v20();
-                fn_8001BC38(buf2, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 2);
+                initRecordValue(buf2, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 2);
 
                 ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
                 if (fn_8001BD6C(buf0, buf1) != 0) {
@@ -569,11 +569,11 @@ extern "C" int fn_8025ECBC(void)
         }
         while (c != 0);
         t = o1->v20();
-        fn_8001BC38(buf0, getCurrentIdentSlot((void *) t), (void *) 0x20507, (void *) t, 0);
+        initRecordValue(buf0, getCurrentIdentSlot((void *) t), (void *) 0x20507, (void *) t, 0);
         t = o1->v20();
-        fn_8001BC38(buf1, getCurrentIdentSlot((void *) t), (void *) 0x20507, (void *) t, 1);
+        initRecordValue(buf1, getCurrentIdentSlot((void *) t), (void *) 0x20507, (void *) t, 1);
         t = o1->v20();
-        fn_8001BC38(buf2, getCurrentIdentSlot((void *) t), (void *) 0x20507, (void *) t, 2);
+        initRecordValue(buf2, getCurrentIdentSlot((void *) t), (void *) 0x20507, (void *) t, 2);
         *((unsigned char *) ((*((char **) (base + 0x300))) + 0x25)) = 1;
         if (fn_8001BD6C(buf0, buf1) != 0)
         {
@@ -827,7 +827,7 @@ check_row:
 extern float lbl_80558DC0[];
 extern void *memset(void *, int, int);
 extern char *getCurrentIdentSlot(void *);
-extern void fn_8001BC38(void *, void *, void *, void *, int);
+extern void initRecordValue(void *, void *, void *, void *, int);
 extern int fn_8001BD6C(void *, void *);
 extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
@@ -965,11 +965,11 @@ extern "C" void populateTimesScreen(void *arg0)
 
         int t;
         t = o1->v20();
-        fn_8001BC38(buf0, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 0);
+        initRecordValue(buf0, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 0);
         t = o1->v20();
-        fn_8001BC38(buf1, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 1);
+        initRecordValue(buf1, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 1);
         t = o1->v20();
-        fn_8001BC38(buf2, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 2);
+        initRecordValue(buf2, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 2);
 
         ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
         if (fn_8001BD6C(buf0, buf1) != 0) {

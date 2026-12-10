@@ -49,7 +49,7 @@ extern void fn_8001CAF8(void);
 extern s32 fn_8001D25C(s32);
 extern void fn_8001CD4C(s32, s32, s32);
 extern s32 getConfigValue(s32, const char *, void *);
-extern void *fn_8001BC38();
+extern void *initRecordValue();
 extern char gEmptyStatTableSentinel[];
 extern s32 fn_8001CDB8(s32, s32, s32, s32, s32);
 extern s32 fn_8001CE34(s32, s32, s32, s32);
@@ -283,7 +283,7 @@ void fn_8001BC28(void *record, s32 value) {
 #pragma push
 #pragma small_data off
 /* Initialize a resource/track record: store ids, resolve backing data and count, and cache a derived value. */
-void *fn_8001BC38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *initRecordValue(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *base = (u8 *)arg0;
     s32 count;
     *(s32 *)(base + 0) = arg1;
@@ -396,9 +396,9 @@ void fn_8001BE70(void *obj) {
 }
 #pragma scheduling reset
 void *fn_8001BE94(void *dest, int val, size_t count) {
-    /* memset-style wrapper: fill dest by delegating to fn_8001BC38 with the
+    /* memset-style wrapper: fill dest by delegating to initRecordValue with the
      * same three arguments, then return the original destination pointer. */
-    ((void *(*)())fn_8001BC38)(dest, val, count);
+    ((void *(*)())initRecordValue)(dest, val, count);
     return dest;
 }
 
@@ -484,7 +484,7 @@ typedef void *(*FillMemFn)();
 /* memset-style wrapper: fill count bytes at dest with the byte val via the
  * low-level fill routine, then return the original dest pointer. */
 void *fn_8001C070(void *dest, int val, size_t count) {
-    ((FillMemFn)fn_8001BC38)(dest, val, count);
+    ((FillMemFn)initRecordValue)(dest, val, count);
     return dest;
 }
 

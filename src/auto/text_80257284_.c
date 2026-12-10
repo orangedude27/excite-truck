@@ -394,7 +394,7 @@ void fn_80257A6C(int *index, int delta, int count) { *index = (*index + (count +
 int getCurrentIdentSlot(void);
 int lookupStatTypeById(int);
 void *getStatTypeName(void);
-void fn_8001BC38(void *, int, int, int, int);
+void initRecordValue(void *, int, int, int, int);
 int statValueIsSet(void *);
 void *fn_8001BD38(void *, void *, int);
 void fn_8022D76C(void);
@@ -420,7 +420,7 @@ struct UITable {
     int recordSet;            /* 0x30 which set of records to list */
 };
 
-/* One record of the listed set, as filled in by fn_8001BC38: the config node
+/* One record of the listed set, as filled in by initRecordValue: the config node
    carrying the record plus the value stored for it. */
 struct RecordValue {
     int context;              /* 0x00 profile/archive the record belongs to */
@@ -448,7 +448,7 @@ struct RecordValue {
     do {
         statType = lookupStatTypeById(row + 1);
         UITable_WriteCell(table, row, 0, getStatTypeName(), 0);
-        fn_8001BC38(&recordValue, getCurrentIdentSlot(), statType, table->recordSet, 0);
+        initRecordValue(&recordValue, getCurrentIdentSlot(), statType, table->recordSet, 0);
         if (statValueIsSet(&recordValue) != 0) {
             UITable_WriteCell(table, row, 1, fn_8001BD38(&recordValue, valueText, 0x14), 0);
         } else {
