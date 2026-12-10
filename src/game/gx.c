@@ -1635,7 +1635,7 @@ void fn_802D0610(int arg0)
   }
   lbl_8055FD8C = arg0;
 }
-void requestScreenshot(char *arg0, int arg1)
+/* Screenshot hotkey handler: aborts an in-progress capture, otherwise stores the output filename, flags the capture pending, and optionally starts the tile-capture sweep immediately. */ void requestScreenshot(char *filename, int immediate)
 {
   extern unsigned long tileCaptureIndex;
   extern int gTileGridWidth;
@@ -1646,7 +1646,7 @@ void requestScreenshot(char *arg0, int arg1)
   extern char msgAbortingScreenshot[];
   extern char msgTakingScreenshot[];
   extern void Abend_Log(const char *, ...);
-  unsigned char *src = (unsigned char *) arg0;
+  unsigned char *src = (unsigned char *) filename;
   register unsigned char c;
   register int count;
   register unsigned char *dst;
@@ -1680,7 +1680,7 @@ void requestScreenshot(char *arg0, int arg1)
     goto dec;
   }
   done:
-  if (arg1 != 0)
+  if (immediate != 0)
   {
     Abend_Log(msgTakingScreenshot, gTileGridWidth * gXfbBlock[2], gTileGridHeight * gXfbBlock[3]);
     tileCaptureIndex = 0;
