@@ -1009,7 +1009,7 @@ extern "C" void copyPathNode(void *, void *);
 extern "C" f32 vectorLength2D(void *);
 #pragma push
 #pragma dont_inline off
-static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *element, PathGroup *previous, const char *base) {
+static inline void initPathGroup(PathGroup *group, TPathElement *element, PathGroup *previous, const char *base) {
     if (previous) {
         int count = previous->count;
         group->count = count;
@@ -1071,7 +1071,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
     group->cfg.mode = 1;
     group->cfg.flag = 10;
 }
-static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStringInt20 *settings, int lapId, const char *base) {
+static inline void loadPathGroupSettings(PathGroup *group, TDispatchStringInt20 *settings, int lapId, const char *base) {
     if (settings) {
         group->cfg.mode = settings->v20(&sMStr, lapId);
         group->cfg.flag = settings->v20(&sFlagStr, 10);
@@ -1081,7 +1081,7 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
     }
     group->cfg.flag = (s32)((f32)group->cfg.flag * getDifficultySettingFloat(base + 0x200));
 }
-static inline void allocPathData_8013D8D0(PathData *data, int n, const char *tag) {
+static inline void allocPathData(PathData *data, int n, const char *tag) {
     data->count = n;
     data->groups = (PathGroup *)constructNewArray(
         operatorNewArray(n * 0x14 + 0x10, tag),
@@ -1097,7 +1097,7 @@ static inline void allocPathData_8013D8D0(PathData *data, int n, const char *tag
 #pragma dont_inline off
 extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
     PathData *data = (PathData *)out;
-    allocPathData_8013D8D0(
+    allocPathData(
         data,
         countChildrenNamed((TObjC *)document, (const char *)zoneHudLayout + 0x1a8),
         (const char *)zoneHudLayout + 0x1b4
@@ -1109,13 +1109,13 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
         TPathElement *element = (TPathElement *)document->child(index);
         if (elementHasName(base + 0x1a8, (TObj10 *)element)) {
             PathGroup *previous = groupIndex > 0 ? data->groups : 0;
-            initPathGroup_8013D8D0(&data->groups[groupIndex], element, previous, base);
+            initPathGroup(&data->groups[groupIndex], element, previous, base);
             char name[32];
             sprintf(name, base + 0x1f0, groupIndex + 1);
             if (document->has(name)) {
-                loadPathGroupSettings_8013D8D0(&data->groups[groupIndex], (TDispatchStringInt20 *)document->find(name), groupIndex + 1, base);
+                loadPathGroupSettings(&data->groups[groupIndex], (TDispatchStringInt20 *)document->find(name), groupIndex + 1, base);
             } else {
-                loadPathGroupSettings_8013D8D0(&data->groups[groupIndex], 0, groupIndex + 1, base);
+                loadPathGroupSettings(&data->groups[groupIndex], 0, groupIndex + 1, base);
             }
             groupIndex++;
         }
