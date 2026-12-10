@@ -276,7 +276,7 @@ extern "C" void *fn_80178AA4(void);
 extern "C" f64 mslSqrt(f32);
 extern "C" s32 fn_801E9E30(void *, f32 *);
 extern "C" s32 fn_80136594(void **, s32, f32 *, f32);
-extern "C" s32 fn_80178C9C(void);
+extern "C" s32 getSessionOwner(void);
 extern "C" f32 PSVECSquareDistance(void *, void *);
 extern "C" void fn_802A9BFC(void *, void *, s32, s32, s32, s32, s32, f32);
 extern "C" f32 lbl_80561504;
@@ -3898,7 +3898,7 @@ extern "C" void fn_80142D4C(void *arg0)
           coords[3] = z;
           coords[2] = y;
           coords[1] = x;
-          s32 handle = fn_80178C9C();
+          s32 handle = getSessionOwner();
           pair[0] = coords[1];
           pair[1] = coords[3];
           fn_80136594((void **) (&out), handle, pair, coords[3]);

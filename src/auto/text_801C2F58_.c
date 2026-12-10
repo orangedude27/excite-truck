@@ -153,7 +153,7 @@ extern const f32 lbl_80562970;
 extern f32 cos(f32);
 extern f32 sin(f32);
 extern void setupGroundCameraFrame(s32, s32, f32 *);
-extern void *fn_80178C9C(void);
+extern void *getSessionOwner(void);
 extern void fn_801B8054(s32, void *, f32, f32);
 extern void fn_80015A20(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
@@ -374,7 +374,7 @@ s32 fn_801C3A00(u32 playerMask) {
 extern f32 cos(f32);
 extern f32 sin(f32);
 extern void setupGroundCameraFrame(s32, s32, f32 *);
-extern void *fn_80178C9C(void);
+extern void *getSessionOwner(void);
 extern void fn_801B8054(s32, void *, f32, f32);
 extern void fn_80015A20(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
@@ -384,7 +384,7 @@ extern void mat33Mul(s32, void *, s32);
 void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
     char out[0x24];
     f32 values[3];
-    void *p = fn_80178C9C();
+    void *p = getSessionOwner();
     void *r = *(void **)(*(char **)((char *)p + 0x2C) + 0x20);
     while (r != 0 && *(u8 *)((char *)r + 0x34) != 0)
         r = *(void **)((char *)r + 0x14);

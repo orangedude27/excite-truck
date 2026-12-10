@@ -622,13 +622,13 @@ void fn_8027156C(void) {
 
 typedef signed int s32;
 typedef unsigned char u8;
-void *fn_80178C9C(void);
+void *getSessionOwner(void);
 s32 fn_80270EC4(void *, s32);
 /* RealName: fn_80271578 (reinitialize current object state while preserving a field) */
 void fn_80271578(void) {
 #define savedField temp_r31
 #define obj temp_r30
-#define getCurrentObject fn_80178C9C
+#define getCurrentObject getSessionOwner
     /* Reinitialize the current object via fn_80270EC4/fn_80270B50, preserving its field at offset 0xC. */
     s32 savedField;
     void *obj;

@@ -382,7 +382,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   ((float *) arg0)[0xE] = 0.0f;
 }
 #pragma pop
-extern void *fn_80178C9C(void);
+extern void *getSessionOwner(void);
 extern void applyPathSample(int, int, int, float, float, float);
 extern void fn_801B8054(int, int, float, float);
 extern float lbl_80562720;
@@ -400,14 +400,14 @@ extern float lbl_80562734;
     /* Position arg0 relative to the current root: offset from a subobject if present, else use a scaled delta. */
     (void)startType;
     slotDistance = lbl_80562730;
-    if (*(void **)((char *)*(void **)((char *)fn_80178C9C() + 0x2C) + 0x20) != 0) {
-        sceneData = *(void **)((char *)fn_80178C9C() + 0x2C);
+    if (*(void **)((char *)*(void **)((char *)getSessionOwner() + 0x2C) + 0x20) != 0) {
+        sceneData = *(void **)((char *)getSessionOwner() + 0x2C);
         heightSource = *(void **)((char *)sceneData + 0x20);
         baseHeight = lbl_80562734 + *(float *)((char *)heightSource + 0x1C);
-        owner = fn_80178C9C();
+        owner = getSessionOwner();
         fn_801B8054((int)placement, (int)owner, lbl_80562708, (lbl_80562720 + baseHeight) + (float)startSlot * slotDistance);
     } else {
-        owner = fn_80178C9C();
+        owner = getSessionOwner();
         applyPathSample((int)placement, (int)owner, 0, lbl_80562708, (float)startSlot * slotDistance, lbl_80562708);
     }
 }

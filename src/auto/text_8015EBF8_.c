@@ -582,7 +582,7 @@ void fn_8015F5F4(int *slot) {
     #undef Mem_freeObject
 }
 
-extern void *fn_80178C9C(void);
+extern void *getSessionOwner(void);
 extern void **getQuietValueFile(const char *);
 extern void releaseValueFile(void **);
 extern int fn_8015F148(void **, int);
@@ -617,7 +617,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
     void *entryRecord;
     void *entryArray;
 
-    processContext = fn_80178C9C();
+    processContext = getSessionOwner();
     resourceHandle = getQuietValueFile(lbl_8032F4AC);
     if (resourceHandle != 0) {
         itemObject = ((Resource *)resourceHandle)->get(lbl_8055A0A0);

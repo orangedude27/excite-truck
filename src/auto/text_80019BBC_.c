@@ -297,7 +297,7 @@ extern f32 lbl_80560424;
 extern f32 lbl_80560418;
 extern f32 lbl_8056043C;
 extern f32 lbl_80560440;
-extern void *fn_80178C9C(void);
+extern void *getSessionOwner(void);
 extern void samplePathAtDistance(void *, void *, f32);
 extern void *getRegisteredObject(s32);
 extern void *fn_802678E4(s32);
@@ -429,7 +429,7 @@ subtractCheck:
     if (lbl_80560424 < ratio) f25 = ratio;
     else f25 = lbl_80560424;
     if (f25 > lbl_80560418) f25 = lbl_80560418;
-    state = fn_80178C9C();
+    state = getSessionOwner();
     samplePathAtDistance(frame.vectors, state, f21);
     actor = getRegisteredObject(s.resource);
     state = fn_802678E4(s.objKey);

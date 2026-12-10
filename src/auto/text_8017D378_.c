@@ -107,11 +107,11 @@ float fn_8017D378(void) {
 
 #pragma scheduling invalid_target
 void getTargetSpawnPosition(float *arg0, int arg1) {
-    extern void *fn_80178C9C();
+    extern void *getSessionOwner();
     extern float lbl_80561BE0;
     extern float lbl_80561BE4;
     extern double lbl_80561BE8;
-    void *root = fn_80178C9C();
+    void *root = getSessionOwner();
     void *sub = *(void **)((char *)root + 0x2C);
     int scaled = arg1 * 2;
     volatile float *values = *(volatile float **)((char *)sub + 0x1C);
@@ -359,7 +359,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8017DA34(long this_, long deleteF
 }
 
 extern float sCurrentGameTime;
-extern void *fn_80178C9C(void);
+extern void *getSessionOwner(void);
 extern float lbl_80561BE0;
 extern float lbl_80561BE4;
 extern double lbl_80561BE8;

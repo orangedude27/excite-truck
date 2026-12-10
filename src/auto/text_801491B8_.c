@@ -3009,7 +3009,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern void fn_801EA1E0(void *, s32, f32, f32);
     extern void fn_801E9DC4(void *);
     extern void fn_801E9E30(void *, void *);
-    extern void *fn_80178C9C(void);
+    extern void *getSessionOwner(void);
     extern void MRModel_GetBoundingBoxArray(s32, f32 *);
     extern void fn_80136594(void *, void *, const Vec2 &);
     extern f64 mslSqrt(f32);
@@ -3255,7 +3255,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
             }
         }
         {
-            void *track = fn_80178C9C();
+            void *track = getSessionOwner();
             if (*(s32 *)(self + 0x38) == 3) {
                 f32 bbox[6];
                 f32 cross[3];
