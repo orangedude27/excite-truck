@@ -434,7 +434,6 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
     };
     #define VEHICLE_BORROWS     2       /* flags bit: use borrowNumber's records */
     #define VEHICLES_PER_SLOT   50      /* vehicles in one slot group */
-    #define sVehicleSlotTable   lbl_8055D548 /* VehicleSlot[4][50], 'Drvr' resource */
     #define FindVehicleByNumber fn_80016544  /* vehicle entry with a given number */
 
     struct VehicleInfo *entry;
@@ -444,12 +443,11 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
     if (entry->flags & VEHICLE_BORROWS) {
         entry = (struct VehicleInfo *)FindVehicleByNumber(entry->borrowNumber);
     }
-    record = (struct VehicleSlot *)((char *)sVehicleSlotTable +
+    record = (struct VehicleSlot *)((char *)lbl_8055D548 +
                                     ((entry->index + (slot * VEHICLES_PER_SLOT)) *
                                      sizeof(struct VehicleSlot)));
 #undef VEHICLE_BORROWS
 #undef VEHICLES_PER_SLOT
-#undef sVehicleSlotTable
 #undef FindVehicleByNumber
     return record;
 }
