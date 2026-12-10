@@ -9,7 +9,7 @@ extern void recordPlacingCallback();
 extern int *gRaceResultTable;
 extern unsigned char *getCarRecord(int);
 extern int fn_801B8728(void);
-extern int fn_801B2C70(void *);
+extern int buildCompetitorResultTable(void *);
 extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
@@ -874,7 +874,7 @@ void *getRaceResultByIndex(int index) {
 
     if (fn_801B8728() != 0)
         goto done;
-    if (fn_801B2C70(summary) != 0)
+    if (buildCompetitorResultTable(summary) != 0)
         goto done;
 
     count = lbl_80435780[0x3C0 / 4];
@@ -982,4 +982,4 @@ extern float lbl_80435740[];
 extern int *gRaceResultTable;
 extern unsigned char *getCarRecord(int);
 extern int fn_801B8728(void);
-extern int fn_801B2C70(void *);
+extern int buildCompetitorResultTable(void *);

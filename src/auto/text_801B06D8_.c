@@ -1876,7 +1876,7 @@ void fn_801B2C6C(void) {
 }
 
 #pragma opt_propagation off
-s32 fn_801B2C70(void *outTable) {
+s32 buildCompetitorResultTable(void *outTable) {
     /* Build the competitor-result table: zero it, copy the deity-slot count and key
        scalars into the header, derive the sign byte of (lbl_8055E69C - sPcarSlotCount)
        with an XOR/borrow trick, then fill one 0x14-byte entry per deity slot from

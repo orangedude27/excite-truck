@@ -778,10 +778,10 @@ void fn_801B8A70(void *ctx, int itemIndex, int payload) {
 }
 
 /* Callback adapter: ignores the context pointer and forwards the summary-buffer
- * pointer to fn_801B2C70, which fills a competitor result table there. */
+ * pointer to buildCompetitorResultTable, which fills a competitor result table there. */
 void fn_801B8A7C(void *ctx, int buffer) {
-    extern void fn_801B2C70(void *);
-    fn_801B2C70((void *)buffer);
+    extern void buildCompetitorResultTable(void *);
+    buildCompetitorResultTable((void *)buffer);
 }
 
 /* Callback: create the default "csubtasktmgr" (challenge sub-task manager).
