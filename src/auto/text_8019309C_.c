@@ -4151,7 +4151,7 @@ void fn_80198530(AIDriver *o)
 /* Controller deleting destructor: restore the Controller vtable, unregister the
  * object from the global controller list (moving the last entry into its slot),
  * and free it when `deleteFlag` asks for deletion. */
-void *deleteController(void *controller, int deleteFlag) {
+/* Controller scalar deleting destructor: restore the vtable, unregister from the global controller list, free when deleteFlag > 0. */ void *deleteController(void *controller, int deleteFlag) {
     #define controllerVtable lbl_80333390  /* Controller vtable (slot 0 = this destructor) */
     #define controllerList lbl_804349E0    /* Controllers { entries[8]; count; } */
     #define MemFreeObject fn_80128668
