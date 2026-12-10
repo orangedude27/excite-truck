@@ -4609,24 +4609,27 @@ finish:
 #pragma use_lmw_stmw off
 /* If multiple entries exist, OR a vtable query over all and dispatch an action when any is set. */
 extern "C" void updateRaceEntryIfRaceActive(void *self, s32 id) {
-    struct Dummy {
+    /* When more than one racer is present and any of them is still racing
+     * (isRacerStillRacing, the vtable slot 0x20 query), update the player's
+     * 0xC0-byte race entry at +0x9E4 via fn_8014D918. */
+    struct BetaMasterVTable {
         virtual void v0();
         virtual void v1();
         virtual void v2();
         virtual void v3();
         virtual void v4();
         virtual void v5();
-        virtual s32 method(s32);
+        virtual s32 isRacerStillRacing(s32);
     };
-    Dummy *obj = (Dummy *)self;
-    s32 count = GetRacerCount();
-    if (count > 1) {
-        s32 any = 0;
+    BetaMasterVTable *obj = (BetaMasterVTable *)self;
+    s32 racerCount = GetRacerCount();
+    if (racerCount > 1) {
+        s32 anyActive = 0;
         s32 i;
-        for (i = 0; i < count; i++) {
-            any = (any | obj->method(GetPlayerCarIndex(i))) != 0;
+        for (i = 0; i < racerCount; i++) {
+            anyActive = (anyActive | obj->isRacerStillRacing(GetPlayerCarIndex(i))) != 0;
         }
-        if (any != 0) {
+        if (anyActive != 0) {
             fn_8014D918((char *)self + getPlayerConfigLong(id) * 0xC0 + 0x9E4, lbl_8055E240, id);
         }
     }
