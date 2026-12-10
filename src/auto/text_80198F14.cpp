@@ -4667,9 +4667,9 @@ extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
   }
 }
 
-extern "C" void debugDrawObjectTransform(void* obj) {
+/* Debug-draws an object's world transform: fetches its 12-word matrix via vtable slot 0x50, copies it to the stack and submits it to fn_801E44F4 with color 0x50000000 and the scale fields at +0x24/+0x28/+0x2C. */ extern "C" void debugDrawObjectTransform(void* object) {
     /* Copy a 12-word transform from the object's vtable slot 0x50 into a temp buffer and submit it with this object's position (+0x24/28/2C) to fn_801E44F4 (tag 0x50000000). */
-    volatile u32* result = (volatile u32*)((VTab1A1E7C*)obj)->Call();
+    volatile u32* result = (volatile u32*)((VTab1A1E7C*)object)->Call();
     volatile u32 words[12];
     u32 value1;
     u32 value0;
@@ -4703,11 +4703,11 @@ extern "C" void debugDrawObjectTransform(void* obj) {
     words[10] = value10;
     u32 value11 = result[11];
     words[11] = value11;
-    f32 tailZ = *(f32*)((u8*)obj + 0x2c);
-    f32 tailY = *(f32*)((u8*)obj + 0x28);
-    f32 tailX = *(f32*)((u8*)obj + 0x24);
+    f32 scaleZ = *(f32*)((u8*)object + 0x2c);
+    f32 scaleY = *(f32*)((u8*)object + 0x28);
+    f32 scaleX = *(f32*)((u8*)object + 0x24);
     typedef void (*Fn801E44F4)(volatile u32*, u32, u32, f32, f32, f32);
-    ((Fn801E44F4)fn_801E44F4)(words, 0x50000000, value9, tailX, tailY, tailZ);
+    ((Fn801E44F4)fn_801E44F4)(words, 0x50000000, value9, scaleX, scaleY, scaleZ);
 }
 
 #pragma push
