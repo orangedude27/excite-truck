@@ -12,6 +12,14 @@ extern int gFrameCount; /* current DSP frame count */
 #define s_alarmEventCount lbl_8055E764
 #define s_frameCount gFrameCount
 
+/* One queued alarm event: the DSP frame count at which it fires, a callback
+   and the callback's three integer arguments. Records are 20 bytes. */
+struct AlarmEvent {
+    int time;
+    void (*callback)(int, int, int);
+    int a, b, c;
+};
+
 void freeNewArrayBlock(int);
 int operatorNewArray(int, int *);
 #pragma scheduling invalid_target
