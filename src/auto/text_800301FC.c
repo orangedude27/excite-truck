@@ -42,7 +42,7 @@ extern volatile u32 AXOutDmaBufIndex;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
 extern u8 AXOutDmaBufs[];
-extern u8 lbl_8035FB80[];
+extern u8 AXDspTask[];
 extern u64 OSGetTime(void);
 extern void AXOutNewFrame(u32);
 extern void DSPAssertTask(void *);
@@ -1404,7 +1404,7 @@ void fn_80031ED4(void) {
         AXOutNewFrame(0);
     } else {
         AXOutDspState = 2;
-        DSPAssertTask(lbl_8035FB80);
+        DSPAssertTask(AXDspTask);
     }
     if (AXOutputRingMode == 1U) {
         AIInitDMA(AXOutDmaBufs + AXOutDmaBufIndex * 0x180, 0x180);
@@ -1422,7 +1422,7 @@ extern volatile u32 AXOutDmaBufIndex;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
 extern u8 AXOutDmaBufs[];
-extern u8 lbl_8035FB80[];
+extern u8 AXDspTask[];
 extern u64 OSGetTime(void);
 extern void AXOutNewFrame(u32);
 extern void OSWakeupThread(void *);
@@ -1513,7 +1513,7 @@ void fn_80032004(void) {
         void (*unk2C)(void);
         void (*unk30)(void);
         void (*unk34)(void);
-    } *task = (void *)lbl_8035FB80;
+    } *task = (void *)AXDspTask;
     register void **resource = (void **)lbl_802FFD60;
     task->unk4 = 0;
     lbl_8055D770 = 0;
@@ -1532,7 +1532,7 @@ void fn_80032004(void) {
     lbl_8055D76C = 0;
     OSInitThreadQueue(&lbl_8055D760);
     if (DSPReset() == 0) DSPInit();
-    DSPAssertInt(lbl_8035FB80);
+    DSPAssertInt(AXDspTask);
     while (lbl_8055D770 == 0) {}
 }
 
@@ -1643,7 +1643,7 @@ void fn_800320E8(s32 arg0) {
  * stops the AI DMA. */
 void fn_800322E4(void) {
 #define s_aiDmaCallback lbl_8055D774 /* callback AIRegisterDMACallback registers */
-#define s_dspTask lbl_8035FB80       /* the AX DSP task fn_80032004 set up */
+#define s_dspTask AXDspTask       /* the AX DSP task fn_80032004 set up */
 #define s_dspSleepQueue lbl_8055D760 /* queue __AXDSPDoneCallback wakes */
     s32 enabled = OSDisableInterrupts();
     s_aiDmaCallback = 0;
