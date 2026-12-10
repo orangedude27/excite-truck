@@ -86,23 +86,23 @@ extern int sEngineSmokeMgr;
 extern char lbl_80348A90[];
 extern void updateCarSmokeEffects(void **, int);
 /* Initializes global smoke/effect subsystems (alloc+construct four managers) and registers the update callback. */
-void initSmokeSystems(void) {
-    int allocResult;
-    int lastAlloc;
-    char *smokeData = lbl_80348A90;
-    allocResult = (int)operatorNew(0x6c, smokeData + 0xc);
-    if (allocResult) allocResult = initEngineSmokeMgr(allocResult);
-    sEngineSmokeMgr = allocResult;
-    allocResult = (int)operatorNew(8, smokeData + 0x20);
-    if (allocResult) allocResult = initMiscSmokeMgr(allocResult);
-    sMiscSmokeMgr = (void *)allocResult;
-    allocResult = (int)operatorNew(0xa8, smokeData + 0x30);
-    if (allocResult) allocResult = initExhaustSmokeMgr(allocResult);
-    sExhaustSmokeMgr = allocResult;
-    allocResult = (int)operatorNew(8, smokeData + 0x44);
-    lastAlloc = allocResult;
-    if (allocResult) lastAlloc = initRadiatorSmokeMgr(allocResult);
-    sRadiatorSmokeMgr = lastAlloc;
+/* Allocate and construct the four global smoke managers (engine, misc, exhaust, radiator), then register the per-car smoke update callback. */ void initSmokeSystems(void) {
+    int manager;
+    int radiatorMgr;
+    char *smokeNames = lbl_80348A90;
+    manager = (int)operatorNew(0x6c, smokeNames + 0xc);
+    if (manager) manager = initEngineSmokeMgr(manager);
+    sEngineSmokeMgr = manager;
+    manager = (int)operatorNew(8, smokeNames + 0x20);
+    if (manager) manager = initMiscSmokeMgr(manager);
+    sMiscSmokeMgr = (void *)manager;
+    manager = (int)operatorNew(0xa8, smokeNames + 0x30);
+    if (manager) manager = initExhaustSmokeMgr(manager);
+    sExhaustSmokeMgr = manager;
+    manager = (int)operatorNew(8, smokeNames + 0x44);
+    radiatorMgr = manager;
+    if (manager) radiatorMgr = initRadiatorSmokeMgr(manager);
+    sRadiatorSmokeMgr = radiatorMgr;
     registerCarCallback(updateCarSmokeEffects);
 }
 
