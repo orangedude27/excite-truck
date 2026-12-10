@@ -4819,7 +4819,7 @@ void fn_80154580(s32 raceData, void *results) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80154618(void *arg0) {
+extern "C" s32 isArenaActiveWithNoRacerMatch(void *arg0) {
     s32 **playerIter = (s32 **)&gCarTable;
     s32 anyMatched = 0;
     s32 index = 0;
