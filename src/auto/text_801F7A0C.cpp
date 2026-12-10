@@ -895,7 +895,7 @@ extern "C" s32 fn_801F85DC(s32 object, s32 deleteFlag) {
 }
 
 extern "C" void *sSoundDITag;
-extern u8 lbl_8033B3F0[];
+extern u8 sSoundDIVT[];
 #pragma scheduling invalid_target
 extern "C" void *createSoundDI(void) {
     /* Allocate and initialize a SoundDI object (0x10C bytes): set initial/final vtables,
@@ -916,7 +916,7 @@ extern "C" void *createSoundDI(void) {
         memset(obj, 0x61, 0x20);
         memset((char *)obj + 0x61, 0x61, 0x10);
         obj->w74 = -1;
-        obj->w108 = lbl_8033B3F0;
+        obj->w108 = sSoundDIVT;
     }
     return obj;
 }
