@@ -2365,7 +2365,7 @@ s32 fn_8000DFC0(s32 index) {
 }
 
 #pragma optimize_for_size off
-void fn_8000DFD8(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
+void drawHudBarRow(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     const s32 *p = (const s32 *)arg0;
     s32 count = p[13];
     if (count > 0 && p[14] == 9) {
@@ -2543,20 +2543,20 @@ __repair_literal = 1;
             break;
         case 6:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
-            fn_8000DFD8(entry, a, x0 + inset, y1);
+            drawHudBarRow(entry, a, x0 + inset, y1);
             break;
         case 7:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
-            fn_8000DFD8(entry, a, x0 + inset, y1);
+            drawHudBarRow(entry, a, x0 + inset, y1);
             q = (f32)*(u32 *)(entry + 0x34) * lbl_80560250 / lbl_80560260;
             fn_800109E4(lbl_8055D48C, x0 + inset + q, y1 + lbl_80560254 * lbl_8056025C, lbl_80560250 - q, lbl_80560254);
             break;
         case 8:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
-            fn_8000DFD8(entry, a, x0 + inset, y1);
+            drawHudBarRow(entry, a, x0 + inset, y1);
             break;
         case 9:
-            fn_8000DFD8(entry, 0xFF2D2DC8, x0 + inset, y1);
+            drawHudBarRow(entry, 0xFF2D2DC8, x0 + inset, y1);
             break;
         }
         limit = limit > *(f32 *)(entry + 0x3c) ? limit : *(f32 *)(entry + 0x3c);
@@ -2637,16 +2637,16 @@ void fn_8000E874(s32 arg0) {
             break;
         case 6:
             a = fn_8000E338(*(s32 *)(entry+0x2c));
-            fn_8000DFD8(entry, a, x2, y1);
+            drawHudBarRow(entry, a, x2, y1);
             break;
         case 7:
             a = fn_8000E338(*(s32 *)(entry+0x2c));
-            fn_8000DFD8(entry, a, x2, y1);
+            drawHudBarRow(entry, a, x2, y1);
             fn_800109E4(lbl_8055D48C, x2 + ((f32)*(s32 *)(entry+0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f*half, 2.0f, 17.0f);
             break;
         case 8:
             a = fn_8000E338(*(s32 *)(entry+0x2c));
-            fn_8000DFD8(entry, a, x2 + inset, y1);
+            drawHudBarRow(entry, a, x2 + inset, y1);
             break;
         case 9:
             fn_8000E15C(entry, 0xFF2D2DC8, x2, y1);
