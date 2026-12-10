@@ -165,31 +165,31 @@ void fn_8023D704(long scheme) {
 #pragma scheduling invalid_target
 void PrepareMenuSelectionLookup(void) {
     /* Initialize five menu option byte fields (offsets 0x368,0x378,0x38C,0x3A0,0x3B0) to defaults over five entries. */
-    register long valueSize;
+    register long section;
     register char *optionBase = gControlOptions;
-    register long index = 0;
-    char value368;
-    char value378;
-    char value38C;
-    char value3A0;
-    char value3B0;
+    register long i = 0;
+    char def368;
+    char def378;
+    char def38C;
+    char def3A0;
+    char def3B0;
 
     do {
-        valueSize = 0x10;
-        if (index < 4)
-            valueSize = index + 0xC;
-        value368 = 1;
-        value378 = 1;
-        value38C = 0;
-        value3A0 = 0;
-        value3B0 = 1;
-        LoadBoolOptionValue(valueSize, optionBase + 0x368, &value368);
-        LoadBoolOptionValue(valueSize, optionBase + 0x378, &value378);
-        LoadBoolOptionValue(valueSize, optionBase + 0x38C, &value38C);
-        LoadBoolOptionValue(valueSize, optionBase + 0x3A0, &value3A0);
-        LoadBoolOptionValue(valueSize, optionBase + 0x3B0, &value3B0);
-        index++;
-    } while (index < 5);
+        section = 0x10;
+        if (i < 4)
+            section = i + 0xC;
+        def368 = 1;
+        def378 = 1;
+        def38C = 0;
+        def3A0 = 0;
+        def3B0 = 1;
+        LoadBoolOptionValue(section, optionBase + 0x368, &def368);
+        LoadBoolOptionValue(section, optionBase + 0x378, &def378);
+        LoadBoolOptionValue(section, optionBase + 0x38C, &def38C);
+        LoadBoolOptionValue(section, optionBase + 0x3A0, &def3A0);
+        LoadBoolOptionValue(section, optionBase + 0x3B0, &def3B0);
+        i++;
+    } while (i < 5);
 }
 
 /* Initialize the four control-option slots: apply default bindings to each, read the
