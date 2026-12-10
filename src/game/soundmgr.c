@@ -17,20 +17,6 @@ extern unsigned long lbl_802F9E4C[];
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { int a, b, c; } W3;
 
-#pragma cplusplus on
-struct LoopItem_80207E70 {
-    virtual int f0(int);
-    virtual int f1();
-    virtual int f2();
-    virtual int f3();
-    virtual int f4();
-    virtual int f5();
-    virtual int f6();
-    virtual int f7();
-};
-typedef struct LoopItem_80207E70 LoopItem;
-#pragma cplusplus reset
-
 extern void fn_80208408(void *, void *);
 extern void SoundMgr_playSound(void *, signed long, signed long);
 extern signed long fn_80128668(void);
