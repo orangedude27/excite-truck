@@ -11,7 +11,7 @@ extern void *getContestSlotEntry(int);
 extern int createArenaMaster(void *);
 extern void initContestEntryList(void);
 extern char sNullAmaster[];
-extern char lbl_8033677C[];
+extern char sDamageFactor[];
 extern char lbl_8033678C[];
 extern float damageFactor;
 extern char arenaEventActive;
@@ -212,7 +212,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     }
     void *manager = getContestSlotEntry(arg0->f3e4);
     void *object = *((void **)((char *)manager + 0x20));
-    damageFactor = ((Dummy_801B826C *)object)->d10(lbl_8033677C, defaultDamageFactor);
+    damageFactor = ((Dummy_801B826C *)object)->d10(sDamageFactor, defaultDamageFactor);
     arenaEventActive = 0;
     initContestEntryList();
     modeTimer = lbl_80562744;
