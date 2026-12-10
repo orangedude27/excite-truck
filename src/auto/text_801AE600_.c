@@ -70,7 +70,7 @@ typedef struct {              /* one RaceResultTable record, 0x1C bytes */
     s16 points;               /* 0x10 for the placing (getPointsForPlacing, stubbed) */
     s16 bonus;                /* 0x12 */
     s16 score;                /* 0x14 shared out by fn_801AEBD0 */
-    s16 f16;                  /* 0x16 first sort key of fn_801AEAA4 */
+    s16 f16;                  /* 0x16 first sort key of compareRaceResultsByPlacing */
     s16 f18;
     s16 carId;                /* 0x1A racer the record belongs to (fn_801B3050) */
 } RaceResult;
@@ -301,7 +301,7 @@ int fn_801AEA64(float a, float b) {
 /* Compare two race-result indices by placement for qsort: sort non-disqualified
  * entries by their recorded rank key, break ties by race time, and push
  * disqualified or missing entries to the end. */
-int fn_801AEAA4(const void *left, const void *right) {
+int compareRaceResultsByPlacing(const void *left, const void *right) {
     int leftIndex = *(const int *)left;
     int rightIndex = *(const int *)right;
     RaceResult *leftResult = (RaceResult *)getRaceResultByIndex(leftIndex);
@@ -760,7 +760,7 @@ extern void fn_801AFAB0(void);
 extern void fn_801AFAB4(void);
 extern void fn_801AFAB8(void);
 extern int fn_80137C4C(void);
-extern int fn_801AEAA4(const void *, const void *);
+extern int compareRaceResultsByPlacing(const void *, const void *);
 extern int fn_801AEB58(const void *, const void *);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 extern void fn_801B3208(int, int, float);
@@ -810,7 +810,7 @@ void fn_801AF6FC(void)
   }
   {
     sorted = (int *) tbl->order;
-    qsort(sorted, tbl->count, 4, (mode == 1) ? (fn_801AEB58) : (fn_801AEAA4));
+    qsort(sorted, tbl->count, 4, (mode == 1) ? (fn_801AEB58) : (compareRaceResultsByPlacing));
   }
   {
     rank = 0;
