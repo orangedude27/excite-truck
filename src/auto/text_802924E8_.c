@@ -787,51 +787,31 @@ void fn_80293530(void* arg0) {
     }
 }
 
-#pragma scheduling invalid_target
+#pragma cplusplus on
 void *fn_802935A0(void *arg0) {
-    register u8 *out = (u8 *)arg0;
-    register unsigned int *table = gCarEffectIdTable;
-    float scale = lbl_805644EC;
+    int g, b;
+    unsigned int pr;
     unsigned int color;
-    unsigned int checkValue;
-    unsigned int count = 0;
-    s32 tmp;
-    s32 comp;
-    s32 red;
-    s32 green;
-    unsigned int packed;
-    void *item;
-    goto check_loop;
-body:
-    if (count < 8U) item = (void *)*table;
-    else item = 0;
-    color = *(unsigned int *)((u8 *)item + 0x3EC);
-    comp = 0xFF;
-    tmp = (s32)(scale * (float)(u8)color);
-    if (tmp <= 0xFF) comp = tmp;
-    red = comp & 0xFF;
-    comp = 0xFF;
-    tmp = (s32)(scale * (float)(u8)(color >> 8));
-    if (tmp <= 0xFF) comp = tmp;
-    green = (comp & 0xFF) << 8;
-    comp = 0xFF;
-    tmp = (s32)(scale * (float)(u8)(color >> 16));
-    if (tmp <= 0xFF) comp = tmp;
-    packed = ((comp & 0xFF) << 16) | 0xFF000000;
-    packed = green | packed;
-    packed = red | packed;
-    *(unsigned int *)(out + 0x2FB0) = packed;
-    *(unsigned int *)(out + 0x2FB4) = color;
-    table++;
-    count++;
-    out += 8;
-check_loop:
-    if (count < 8U) checkValue = *table;
-    else checkValue = 0;
-    if (checkValue != 0) goto body;
+    unsigned int *p;
+    unsigned int i;
+    int r;
+    u8 *out = (u8 *)arg0;
+    p = gCarEffectIdTable;
+    for (i = 0; (i < 8U ? (void *)*p : 0) != 0; p++, i++) {
+        u8 *car = (u8 *)(i < 8U ? (void *)*p : 0);
+        color = *(unsigned int *)(car + 0x3EC);
+        r = (int)(0.5f * (float)(u8)color);
+        pr = (r > 0xFF ? 0xFF : r) & 0xFF;
+        g = (int)(0.5f * (float)(u8)(color >> 8));
+        g = ((g > 0xFF ? 0xFF : g) & 0xFF) << 8;
+        b = (int)(0.5f * (float)(u8)(color >> 16));
+        *(unsigned int *)(out + 0x2FB0) = pr | (g | ((((b > 0xFF ? 0xFF : b) & 0xFF) << 16) | 0xFF000000));
+        *(unsigned int *)(out + 0x2FB4) = color;
+        out += 8;
+    }
     return out;
 }
-#pragma scheduling on
+#pragma cplusplus off
 void fn_802936C4(void *arg0)
 {
   struct Rec
