@@ -2716,7 +2716,7 @@ void fn_8006B26C_orphan(tBTM_VSC_CMPL *p_vsc_cmpl) {
             wudInitSub();
             return;
         }
-        count = lbl_8055DC3A - lbl_8055DC39;
+        count = lbl_8055DC3A_orphan - lbl_8055DC39_orphan;
         count = count < 0x13 ? count : 0x13;
         packet[0] = count;
         count = (u8)count;
