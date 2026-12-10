@@ -1648,7 +1648,7 @@ long fn_8027CBF0(void) { return 1; }
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8027CBF8(long unused, char *dst, long maxLen) {
+void formatChallengeEventPathStatus(long unused, char *dst, long maxLen) {
     char *src;
     char ch;
     /* Copies a bounded string into dst, choosing source by isEventPathCleared() (lbl_80347B78 or lbl_80347C14). */
@@ -1881,7 +1881,7 @@ extern "C" void fn_8027D158(long contestName, char *outText, long maxLen) {
         formatEventGoalStatus(entry, (unsigned char *)outText, maxLen);
         break;
     case 1:
-        fn_8027CBF8((long)entry, outText, maxLen);
+        formatChallengeEventPathStatus((long)entry, outText, maxLen);
         break;
     default:
         ((void (*)(char *, ...))Abend_Panic)(lbl_80347C38, contestName, pathType);
