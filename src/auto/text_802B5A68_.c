@@ -548,7 +548,7 @@ extern int strcmp(const char *, const char *);
  *   the entry found is called with the name and a pointer to itself, which
  *   restarts that dropdown's reference timer.  fn_802B6358 walks the
  *   11-entry table of named controls the same way. */
-void runDropdownControlAction(const char **name) {
+/* Run the action of the track-editor debug dropdown control named *name: match it against the 4-entry layer/brush table by name or test function, then call the matched entry's action with a pointer to itself. */ void runDropdownControlAction(const char **name) {
     struct ControlEntry {
         const char *name;
         s32 (*test)(const char *);
