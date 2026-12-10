@@ -205,7 +205,7 @@ extern s32 fn_80169928(s32, s32, s32, s32);
 extern double mslSqrt(f32);
 
 int sscanf(const char *, const char *, ...);
-void fn_801E9E30(void *, f32 *);
+void probeGroundSurface(void *, f32 *);
 void fn_801EA1E0(f32 *, s32, f32, f32);
 }
 
@@ -605,7 +605,7 @@ record_body:
         register f32 sum;
 
         pickup = (u8 *)(u32)*(u32 *)manager + recordOffset;
-        fn_801E9E30(0, (f32 *)(pickup + 4));
+        probeGroundSurface(0, (f32 *)(pickup + 4));
         object = (u8 *)(u32)*(u32 *)pickup;
         recordIndex += 1;
         y = *(f32 *)(pickup + 8);
@@ -954,7 +954,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         virtual void v0();
         virtual s32 check(const char *name);
     };
-    register char *strBase = lbl_80330000;
+    char *strBase = lbl_80330000;
     DummyPatternTable pats;
     DummyLaneTypes laneTypes;
     DummyVec2 dir;
@@ -967,6 +967,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     DummyVec2 d1;
     DummyVec2 dc;
     s32 *values;
+    s32 segCount;
     s32 isRoad;
     s32 laneCount;
     s32 laneId;
@@ -974,16 +975,12 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     DummyPattern *pat;
     DummyVec2 *pts;
     f32 total;
+    f32 pos;
+    f32 step;
     s32 i;
     s32 n;
-    s32 segCount;
-    f32 step;
     s32 id;
     DummyEntry *entry;
-    f32 zero;
-    f32 half;
-    f32 one;
-    f32 pos;
     s32 seg;
     s32 last;
     f32 t;
@@ -1011,11 +1008,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         pats = lbl_802F94B8;
         pat = pats.p;
         while (pat->type != 6) {
-            const char *prefix = pat->prefix;
-            s32 plen = strlen(prefix);
-            s32 *temp;
-            temp = (s32 *)prefix;
-            if (fn_8002B1D8((s32)arg1->getName(), temp, plen) == 0)
+            if (fn_8002B1D8((s32)arg1->getName(), (s32 *)pat->prefix, strlen(pat->prefix)) == 0)
                 break;
             pat++;
         }
@@ -1028,7 +1021,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         }
     }
 
-    total = lbl_80561924;
+    total = 0.0f;
     pts = (DummyVec2 *)(values + 2);
     n = *values;
     for (i = 1; i < n; i++) {
@@ -1050,15 +1043,11 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     if (values != 0) {
         s32 k;
         f32 *cur;
-        f32 z1;
-        f32 temp2;
         entry->byte1C = 1;
         center.u = fn_80139C5C(values);
-        temp2 = center.f[0];
-        z1 = lbl_80561924;
-        entry->f8 = temp2;
+        entry->f8 = center.f[0];
         entry->fC = center.f[1];
-        entry->f10 = z1;
+        entry->f10 = 0.0f;
         cur = (f32 *)values;
         for (k = 0; k < *values; k++) {
             f32 d2;
@@ -1068,30 +1057,26 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             entry->f10 = entry->f10 > d2 ? entry->f10 : d2;
             cur += 2;
         }
-        entry->f10 = lbl_80561950 * (f32)mslSqrt(entry->f10);
+        entry->f10 = 1.1f * (f32)mslSqrt(entry->f10);
     } else {
-        f32 z0;
         entry->byte1C = 0;
-        z0 = lbl_80561924;
-        entry->f8 = z0;
-        entry->fC = z0;
-        entry->f10 = z0;
+        entry->f8 = 0.0f;
+        entry->fC = 0.0f;
+        entry->f10 = 0.0f;
     }
     entry->recordStart = arg2->recordCount;
     entry->recordCount = 0;
-    pos = lbl_80561924;
-    one = lbl_80561928;
-    zero = pos;
-    half = lbl_80561938;
-    entry->id = id;
     entry->byte1D = 0;
+    entry->id = id;
     entry->active = 1;
     arg2->flag1E158 = 1;
 
     laneTypes = lbl_802F9500;
+    f32 zero = 0.0f;
+    pos = 0.0f;
     seg = 1;
     pts = (DummyVec2 *)(values + 2);
-    for (i = 0; i <= segCount; i++) {
+    for (j = 0; j <= segCount; j++) {
         last = *values - 1;
         while (seg < last && (d.y = pts[1].y - pts[0].y, d.x = pts[1].x - pts[0].x,
                               len = (f32)mslSqrt(d.x * d.x + d.y * d.y), len < pos)) {
@@ -1102,29 +1087,29 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         d1.y = pts[1].y - pts[0].y;
         d1.x = pts[1].x - pts[0].x;
         t = pos / (f32)mslSqrt(d1.x * d1.x + d1.y * d1.y);
-        if (one < t)
-            t = one;
+        if (1.0f < t)
+            t = 1.0f;
         dir.x = pts[1].x - pts[0].x;
         dir.y = pts[1].y - pts[0].y;
         *(f64 *)&normal = *(f64 *)&dir;
         {
-            f64 tmp = normal.x;
+            f32 tmp = normal.y;
             f32 inv;
-            normal.x = normal.y;
-            normal.y = -tmp;
-            inv = one / (f32)mslSqrt(normal.x * normal.x + normal.y * normal.y);
+            normal.y = -normal.x;
+            normal.x = tmp;
+            inv = 1.0f / (f32)mslSqrt(normal.x * normal.x + normal.y * normal.y);
             normal.x *= inv;
             normal.y *= inv;
         }
         base.x = pts[0].x + dir.x * t;
         base.y = pts[0].y + dir.y * t;
-        for (j = 0; j < laneCount; j++) {
+        for (i = 0; i < laneCount; i++) {
             DummyRecord *rec;
-            f32 off = arg3[2] * (half + ((f32)j - half * (f32)laneCount));
+            f32 off = arg3[2] * (0.5f + ((f32)i - 0.5f * (f32)laneCount));
             p.x = base.x + normal.x * off;
             p.y = base.y + normal.y * off;
             if (isRoad)
-                sel = laneTypes.t[j];
+                sel = laneTypes.t[i];
             else
                 sel = type;
             rec = &arg2->records[arg2->recordCount++];
@@ -1134,7 +1119,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             rec->y = zero;
             rec->z = p.y;
             rec->hit = zero;
-            fn_801E9E30(0, &rec->x);
+            probeGroundSurface(0, &rec->x);
             {
                 f32 tmp = rec->y + rec->obj->f18;
                 rec->y = tmp + rec->hit;
@@ -1292,7 +1277,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                 rec->y = 0.0f;
                 rec->z = p.y;
                 rec->hit = 0.0f;
-                fn_801E9E30(0, &rec->x);
+                probeGroundSurface(0, &rec->x);
                 {
                     f32 liftedY = rec->y + rec->obj->f18;
                     rec->y = liftedY + rec->hit;
@@ -1466,7 +1451,7 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
         pickup->y = zero;
         pickup->z = placement[3];
         pickup->hit = zero;
-        fn_801E9E30(0, &pickup->x);
+        probeGroundSurface(0, &pickup->x);
         {
             f32 liftedY = pickup->y + pickup->obj->f18;
             pickup->y = liftedY + pickup->hit;
@@ -1567,7 +1552,7 @@ extern "C" s32 placePoopGroup(void *unused, DummyArg1 *table, DummyManager *mana
         pickup->y = zero;
         pickup->z = loc.y;
         pickup->hit = hit;
-        fn_801E9E30(0, &pickup->x);  /* drop y onto the ground under (x, z) */
+        probeGroundSurface(0, &pickup->x);  /* drop y onto the ground under (x, z) */
         sum = pickup->y + pickup->obj->f18; /* the type's standing height */
         pickup->y = sum + pickup->hit;      /* plus this item's own lift */
         pickup->flag = 0;

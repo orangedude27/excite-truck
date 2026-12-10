@@ -21,7 +21,7 @@ extern char lbl_80333C20[];
 extern int gControllerConfig[];
 extern void claimWallContact(void *, unsigned int, void *, void *);
 extern void Abend_Log(const char *, ...);
-int fn_801E9E30(void *, int *, int *);
+int probeGroundSurface(void *, int *, int *);
 void *getArenaMaster(void);
 void fn_80265D3C(void *);
 void destroyCarObject(void *, int);
@@ -240,7 +240,7 @@ extern "C" void checkTruckGroundContact(void *arg0) {
     position[0] = first;
     position[1] = second;
     position[2] = *(int *)((char *)arg0 + 0x68);
-    if (((int (*)(void *, int *, int))fn_801E9E30)((char *)arg0 + 0x6C, position, first) == 0) {
+    if (((int (*)(void *, int *, int))probeGroundSurface)((char *)arg0 + 0x6C, position, first) == 0) {
         *(int *)((char *)arg0 + 0x2700) = *(int *)((char *)arg0 + 0x2700) + 1;
     } else {
         *(int *)((char *)arg0 + 0x2700) = 0;

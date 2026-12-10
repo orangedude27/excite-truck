@@ -274,7 +274,7 @@ extern "C" void fn_80168734(void *, f32, f32, f32, f32);
 extern "C" void *fn_80178A9C(void);
 extern "C" void *fn_80178AA4(void);
 extern "C" f64 mslSqrt(f32);
-extern "C" s32 fn_801E9E30(void *, f32 *);
+extern "C" s32 probeGroundSurface(void *, f32 *);
 extern "C" s32 fn_80136594(void **, s32, f32 *, f32);
 extern "C" s32 getSessionOwner(void);
 extern "C" f32 PSVECSquareDistance(void *, void *);
@@ -1682,7 +1682,7 @@ extern "C" void fn_8013ED74(void *arg0) {
                     p = item;
                     v = 0;
                     do {
-                        fn_801E9E30(item + 0x1C, (f32 *)p);
+                        probeGroundSurface(item + 0x1C, (f32 *)p);
                         *(f32 *)(p + 4) += spread;
                         v++;
                         p += 0xC;
@@ -3864,7 +3864,7 @@ extern "C" void fn_80142D4C(void *arg0)
           point = item;
           do
           {
-            fn_801E9E30(point + 0x1C, (f32 *) point);
+            probeGroundSurface(point + 0x1C, (f32 *) point);
             *((f32 *) (point + 4)) += spread;
             point += 0xC;
             vertex++;

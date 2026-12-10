@@ -1148,7 +1148,7 @@ void fn_80275938(void *arg0)
 extern float sCurrentGameTime, lbl_8055F588, lbl_80563FC4, lbl_80563FD8, lbl_80564040;
 extern double lbl_80564038;
 extern double fn_8002EFB4(float, double);
-extern int fn_801E9E30(void *, float *);
+extern int probeGroundSurface(void *, float *);
 #pragma processor 750
 void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
 {
@@ -1178,7 +1178,7 @@ void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
   pos.x = (*((float *) (p + 0xE4))) + offset.x;
   pos.y = (*((float *) (p + 0xE8))) + offset.y;
   pos.z = (*((float *) (p + 0xEC))) + offset.z;
-  if (fn_801E9E30(p + 0x1EC, (float *) (&pos)) == 0)
+  if (probeGroundSurface(p + 0x1EC, (float *) (&pos)) == 0)
   {
     float temp2;
     factor = lbl_80563FC4;

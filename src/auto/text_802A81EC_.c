@@ -25,7 +25,7 @@ extern void *operatorNew(int, void *);
 extern int boundedSprintf(char *, int, const char *, ...);
 extern int mrModelCreateFromPath(int, int, int);
 extern void invalidateIndex(void *);
-extern void fn_801E9E30(void *, void *);
+extern void probeGroundSurface(void *, void *);
 extern int Abend_Log(const char *, ...);
 extern void releaseValueFile(void *);
 extern int stricmp(const char *, const char *);
@@ -122,7 +122,7 @@ extern "C" void fn_802A81F0(void) {
                 *(float *)(entry + 0x68) = rb.f[1];
                 ofs = obj->getf(lbl_8055CC54);
                 invalidateIndex(tmp);
-                fn_801E9E30(tmp, entry + 0x60);
+                probeGroundSurface(tmp, entry + 0x60);
                 *(float *)(entry + 0x64) += ofs;
                 *(float *)(entry + 0x44) = obj->getd(cfg->unk0 + 0xc, lbl_8056492C);
                 *(float *)(entry + 0x48) = obj->getd(cfg->unk0 + 0x18, lbl_80564930);

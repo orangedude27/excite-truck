@@ -264,7 +264,7 @@ void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
     arg0[6] = b.x; arg0[7] = b.y; arg0[8] = b.z;
 }
 void invalidateIndex(void *, float *, float *);
-int fn_801E9E30(void *, float *);
+int probeGroundSurface(void *, float *);
 void fn_801E9E78(void *, float *, float *, int *);
 void fn_801B7BA8(float *, float *, float *);
 extern float lbl_80562710, lbl_80562724, lbl_80562728, lbl_8056272C;
@@ -346,7 +346,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   failed = 0;
   for (i = 0, p = pts; i < 3; i++, p += 3)
   {
-    if (fn_801E9E30(((char *) arg0) + 0x40, p) == 0)
+    if (probeGroundSurface(((char *) arg0) + 0x40, p) == 0)
     {
       failed = 1;
       break;

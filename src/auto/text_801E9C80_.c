@@ -93,7 +93,7 @@ f32 fn_801E9DDC(void *outGroundIndex, f32 x, f32 z) {
     return 0.0f;
 }
 /* Copy a 3-word vector and query resolveGroundSurface against it, passing the original pointer as context. */
-void fn_801E9E30(void *arg0, void *point) {
+void probeGroundSurface(void *arg0, void *point) {
     struct Vec3 { s32 x, y, z; };
     struct Vec3 pointCopy = *(struct Vec3 *)point;
     ((s32 (*)(void *, void *, s32, s32, s32))resolveGroundSurface)(arg0, &pointCopy, (s32)point, 0, 0);

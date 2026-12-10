@@ -341,7 +341,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
 extern f32 PSVECDotProduct(void *, void *);
 extern void fn_8017B81C(void);
 extern void fn_8017B4AC(void *, void *);
-extern s32 fn_801E9E30(void *, void *);
+extern s32 probeGroundSurface(void *, void *);
 extern f32 lbl_80562578, lbl_80562588, lbl_80562598, lbl_8056259C;
 extern f32 lbl_805625A0, lbl_805625A4, lbl_805625A8, lbl_805625AC;
 #pragma push
@@ -429,7 +429,7 @@ void fn_801B02E0(void *arg0)
         result[1] = x;
         result[2] = *((volatile s32 *) (self + 0x68));
       }
-      if (fn_801E9E30(self + 0x6C, result) != 0)
+      if (probeGroundSurface(self + 0x6C, result) != 0)
       {
         active = 0;
       }

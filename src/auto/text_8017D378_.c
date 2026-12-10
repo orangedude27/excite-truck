@@ -92,7 +92,7 @@ typedef struct BallSpawnParams {
     f32 field34[3];  /* 0x34 */
 } BallSpawnParams;
 
-/* A Vec handed to the ground query fn_801E9E30 as the three words it reads. */
+/* A Vec handed to the ground query probeGroundSurface as the three words it reads. */
 typedef struct WordVec3 { s32 x, y, z; } WordVec3;
 void fn_802066C8(void*, unsigned int);
 void fn_80206C70(void*);
@@ -506,7 +506,7 @@ done:
     extern void *fn_801602B4(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
     extern void GXInitLightAttnA_80144B44(float *, float, float, float); /* writes three floats */
     extern void fn_8017DEE0(void *, long, long, short, float); /* move the body to a transform */
-    extern int fn_801E9E30(void *, void *);         /* the ground under a point */
+    extern int probeGroundSurface(void *, void *);         /* the ground under a point */
     extern void fn_8017B81C(void *);                /* the rigid-body step */
 
     if (body->needsReposition) {
@@ -565,7 +565,7 @@ done:
         }
     }
     posWords = *(const WordVec3 *)&body->position;
-    if (fn_801E9E30(&body->groundId, &posWords) == 0) body->needsReposition = 1;
+    if (probeGroundSurface(&body->groundId, &posWords) == 0) body->needsReposition = 1;
     fn_8017B81C(arg0);
 }
 #pragma pop
@@ -744,7 +744,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
 {
   extern void *__AXFXGetLfoSinTable_801769CC();
   extern void *getDeitySlot(int);
-  extern int fn_801E9E30(void *, void *);
+  extern int probeGroundSurface(void *, void *);
   extern void invalidateIndex(void *);
   extern double mslSqrt(float);
   extern float lbl_80561C30;
@@ -825,7 +825,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   query[1] = lbl_80561BE0;
   query[2] = out[1];
   invalidateIndex(arg2);
-  if (fn_801E9E30(arg2, query) == 0)
+  if (probeGroundSurface(arg2, query) == 0)
   {
     float z0 = lbl_80561BE0;
     out[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));

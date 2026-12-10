@@ -15,7 +15,7 @@ extern double __fabs(double);
 extern float s_floatEpsilon[];
 extern float lbl_805646E8, lbl_805646EC, lbl_805646F4;
 extern double lbl_805646F8;
-extern void fn_801E9E30(s32, float *);
+extern void probeGroundSurface(s32, float *);
 extern void fn_802CA09C(s32, u32, u32, float, float, float, float, float);
 extern void fn_802A9428(void);
 extern s32 lbl_8055F840;
@@ -82,7 +82,7 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
             sp10[2] = x;
             sp10[3] = zero;
             sp10[4] = y;
-            fn_801E9E30(arg0, &sp10[2]);
+            probeGroundSurface(arg0, &sp10[2]);
             u = a != 0 ? lbl_805646F4 : lbl_805646F0;
             w = b != 0 ? lbl_805646F4 : lbl_805646F0;
             fn_802CA09C(lbl_8055F840, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);

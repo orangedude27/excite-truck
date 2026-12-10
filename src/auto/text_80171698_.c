@@ -222,7 +222,7 @@ extern "C" void *getContestSlotEntry(s32);
 extern "C" void *readNumberedIntPairs(void);
 extern "C" s32 fn_801D4888(void);
 extern "C" void invalidateIndex(void *);
-extern "C" void fn_801E9E30(void *, void *);
+extern "C" void probeGroundSurface(void *, void *);
 extern "C" void Abend_Log(void *, ...);
 extern "C" int strcmp(const char *, const char *);
 extern char lbl_80330F18[];
@@ -334,7 +334,7 @@ extern "C" void fn_80171A80(void *arg0) {
                 o[0] = q[2];
                 o[1] = y;
                 o[2] = q[3];
-                fn_801E9E30(sp8, o);
+                probeGroundSurface(sp8, o);
                 o += 3;
             }
         }

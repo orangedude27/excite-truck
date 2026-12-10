@@ -697,7 +697,7 @@ extern "C" void SplineCursor_Advance(void *, int, void *, int, float);
 extern "C" void fn_802662D8(void *, void *, void *, void *, void *);
 extern "C" void fn_80266388(void *, void *, void *, void *, void *);
 extern "C" void invalidateIndex(void *);
-extern "C" int fn_801E9E30(void *, void *);
+extern "C" int probeGroundSurface(void *, void *);
 extern "C" float fn_801E9DDC(void *, float, float);
 extern "C" int randomIntInRange(int, int, int);
 extern "C" void fn_80274730(void *, float, float, float, float);
@@ -989,7 +989,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
         *(float *)(o + 0x7C) = k * ((float)(int)(c + (h + *(float *)(o + 0xE4) / k)) - h);
         *(float *)(o + 0x84) = k * ((float)(int)(c + (h + *(float *)(o + 0xEC) / k)) - h);
         invalidateIndex(o + 0x1EC);
-        if (fn_801E9E30(o + 0x1EC, o + 0x7C) == 0)
+        if (probeGroundSurface(o + 0x1EC, o + 0x7C) == 0)
             *(float *)(o + 0x80) = fn_801E9DDC(o + 0x1EC, *(float *)(o + 0xE4), *(float *)(o + 0xEC));
         *(float *)(o + 0x80) += lbl_80563F78;
         fn_80274E94(o);

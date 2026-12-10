@@ -449,7 +449,7 @@ extern "C" void fn_80298458(int arg0, int arg1, void* arg2, void* arg3, void* ar
 struct Vec3f { float x, y, z; };
 extern "C" void fn_801E9DD4(int, int);
 extern "C" void fn_801E9DD8(void);
-extern "C" int fn_801E9E30(void*, float*);
+extern "C" int probeGroundSurface(void*, float*);
 extern "C" float PSVECDotProduct(const float*, const float*);
 extern "C" double fabs(double);
 extern int lbl_8055CA70;
@@ -485,7 +485,7 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
     p1[0] = a0; p1[1] = a1; p1[2] = a2;
     p2[0] = b0; p2[1] = b1; p2[2] = b2;
     fn_801E9DD4(lbl_8055CA70, lbl_8055CA7C);
-    if (fn_801E9E30(ctx, p0) == 0 || fn_801E9E30(ctx, p1) == 0 || fn_801E9E30(ctx, p2) == 0) {
+    if (probeGroundSurface(ctx, p0) == 0 || probeGroundSurface(ctx, p1) == 0 || probeGroundSurface(ctx, p2) == 0) {
         fn_801E9DD8();
         return 0;
     }
@@ -901,7 +901,7 @@ extern "C" void* fn_802992C4(void* obj, int freeFlag) {
 extern float getGameTimeSeconds(int);
 extern void fn_801E9DD4(int, int, float, float, float, float, float, float, float, float, float, float, float, float, float);
 extern void fn_801E9DD8(void);
-extern void fn_801E9E30(short *, float *);
+extern void probeGroundSurface(short *, float *);
 extern int fn_802996B0(int *);
 extern int lbl_8055CA70, lbl_8055CA7C;
 extern float lbl_8056459C, lbl_805645D8, lbl_805645DC;
@@ -981,7 +981,7 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
     i = 0;
     do
     {
-      fn_801E9E30((void *) (&work.angle), src);
+      probeGroundSurface((void *) (&work.angle), src);
       src[1] = src[1] + step;
       out[1] = src[0];
       out[2] = src[1];
