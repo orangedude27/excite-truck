@@ -341,83 +341,86 @@ void convertPaletteToCluts(void *arg0, void *arg1, unsigned int arg2, unsigned i
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *drCreatePaletteTexture(void *arg0, void *arg1) {
-    int count;
-    int loopCount;
-    int palBytes;
-    int palSrc;
-    char *dst;
+void *drCreatePaletteTexture(void *sourceDesc, void *sourceName) {
+    /* Create a paletted (C4/C8) texture record: reuse or allocate a slot, copy the name,
+     * build the RGB565 and alpha CLUTs from the source RGBA8888 palette, and init both
+     * GXTexObjs (the second, alpha-plane object shares the same texel data). */
+    int clutEntries;
+    int nameCount;
+    int clutBytes;
+    int srcClut;
+    char *cursor;
     int width;
     int height;
-    char *texData;
+    char *srcData;
     unsigned char ch;
-    int size;
-    unsigned int type;
-    char *name = (char *)arg1;
-    void *obj = arg0;
+    int texelBytes;
+    unsigned int format;
+    char *name = (char *)sourceName;
+    void *desc = sourceDesc;
     int isCi4 = 1;
-    void *texture;
+    void *record;
 
-    type = *(unsigned int *)obj;
-    if (type != 0 && type != 0x40) {
+    format = *(unsigned int *)desc;
+    if (format != 0 && format != DRTEX_C4) {
         isCi4 = 0;
     }
-    texture = *(void **)((char *)obj + 0x30);
-    texture = texture != 0 ? texture : drAllocTexSlot(name);
+    record = *(void **)((char *)desc + 0x30);
+    record = record != 0 ? record : drAllocTexSlot(name);
 
-    loopCount = 0x20;
-    dst = (char *)texture;
+    nameCount = 0x20;
+    cursor = (char *)record;
     goto copy_char;
 count_down:
-    loopCount--;
-    if (loopCount > 0) {
+    nameCount--;
+    if (nameCount > 0) {
         goto copy_char;
     }
-    dst[-1] = 0;
+    cursor[-1] = 0;
     goto copied_name;
 copy_char:
     ch = (unsigned char)*name;
     name++;
-    *dst = (char)ch;
-    dst++;
+    *cursor = (char)ch;
+    cursor++;
     if ((signed char)ch != 0) {
         goto count_down;
     }
 copied_name:
-    count = 0x100;
+    clutEntries = 0x100;
     if (isCi4 != 0) {
-        count = 0x10;
+        clutEntries = 0x10;
     }
-    palSrc = *(int *)(*(char **)((char *)obj + 0x2C));
+    srcClut = *(int *)(*(char **)((char *)desc + 0x2C));
     fn_801282EC(0x20);
-    palBytes = count * 2;
-    *(void **)((char *)texture + 0x70) = operatorNewArray((void *)palBytes, lbl_8034C4DC);
+    clutBytes = clutEntries * 2;
+    *(void **)((char *)record + 0x70) = operatorNewArray((void *)clutBytes, lbl_8034C4DC);
     fn_801282EC(0x20);
-    dst = (char *)operatorNewArray((void *)palBytes, lbl_8034C4E8);
-    *(void **)((char *)texture + 0xC4) = dst;
-    *((char *)texture + 0xCC) = 1;
-    *(int *)((char *)texture + 0xD8) = palSrc;
-    *(int *)((char *)texture + 0x74) = palBytes;
-    convertPaletteToCluts(*(void **)((char *)texture + 0x70), dst, palSrc, count);
-    DCFlushRange(*(void **)((char *)texture + 0x70), *(unsigned int *)((char *)texture + 0x74));
-    GXInitTlutObj((char *)texture + 0x64, *(void **)((char *)texture + 0x70), 1, (unsigned short)count);
-    *(int *)((char *)texture + 0xC8) = palBytes;
-    DCFlushRange(*(void **)((char *)texture + 0xC4), palBytes);
-    GXInitTlutObj((char *)texture + 0xB8, *(void **)((char *)texture + 0xC4), 0, (unsigned short)count);
-    width = *(int *)((char *)obj + 0x24);
-    height = *(int *)((char *)obj + 0x28);
+    cursor = (char *)operatorNewArray((void *)clutBytes, lbl_8034C4E8);
+    *(void **)((char *)record + 0xC4) = cursor;
+    *((char *)record + 0xCC) = 1;
+    *(int *)((char *)record + 0xD8) = srcClut;
+    *(int *)((char *)record + 0x74) = clutBytes;
+    convertPaletteToCluts(*(void **)((char *)record + 0x70), cursor, srcClut, clutEntries);
+    DCFlushRange(*(void **)((char *)record + 0x70), *(unsigned int *)((char *)record + 0x74));
+    GXInitTlutObj((char *)record + 0x64, *(void **)((char *)record + 0x70), 1, (unsigned short)clutEntries);
+    *(int *)((char *)record + 0xC8) = clutBytes;
+    DCFlushRange(*(void **)((char *)record + 0xC4), clutBytes);
+    GXInitTlutObj((char *)record + 0xB8, *(void **)((char *)record + 0xC4), 0, (unsigned short)clutEntries);
+    width = *(int *)((char *)desc + 0x24);
+    height = *(int *)((char *)desc + 0x28);
     GXGetTexBufferSize((unsigned short)width, (unsigned short)height, (unsigned int)(isCi4 ? (void *)8 : (void *)9), 0, 1);
-    texData = *(char **)((char *)obj + 0x2C);
-    dst = *(char **)(texData + 4);
-    *(char **)((char *)texture + 0xD0) = dst;
-    size = (width * height) / ((isCi4 != 0) + 1);
-    *(int *)((char *)texture + 0xD4) = size;
-    DCFlushRange(dst, size);
-    GXInitTexObjCI((char *)texture + 0x24, *(void **)(texData + 4), (unsigned short)width, (unsigned short)height, (int)(isCi4 ? (void *)8 : (void *)9), 1, 1, 0, 0);
-    GXInitTexObjCI((char *)texture + 0x78, *(void **)(texData + 4), (unsigned short)width, (unsigned short)height, (int)(isCi4 ? (void *)8 : (void *)9), 1, 1, 0, 1);
+    srcData = *(char **)((char *)desc + 0x2C);
+    cursor = *(char **)(srcData + 4);
+    *(char **)((char *)record + 0xD0) = cursor;
+    texelBytes = (width * height) / ((isCi4 != 0) + 1);
+    *(int *)((char *)record + 0xD4) = texelBytes;
+    DCFlushRange(cursor, texelBytes);
+    GXInitTexObjCI((char *)record + 0x24, *(void **)(srcData + 4), (unsigned short)width, (unsigned short)height, (int)(isCi4 ? (void *)8 : (void *)9), 1, 1, 0, 0);
+    GXInitTexObjCI((char *)record + 0x78, *(void **)(srcData + 4), (unsigned short)width, (unsigned short)height, (int)(isCi4 ? (void *)8 : (void *)9), 1, 1, 0, 1);
     GXInvalidateTexAll();
-    drApplyTexDescState(texture, obj);
-    return texture;
+    drApplyTexDescState(record, desc);
+    return record;
 }
 #pragma pop
 
