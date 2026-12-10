@@ -1849,6 +1849,7 @@ void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
 
 #pragma push
 #pragma cplusplus on
+#pragma always_inline on
 static inline void SwapEndianRecords_801F76F8(unsigned char *b, int count) {
     unsigned char t;
     for (int i = 0; i < count; i++) {
