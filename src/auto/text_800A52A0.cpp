@@ -1289,7 +1289,7 @@ extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *volume, void *fsInfo, u32 *out
     return 0;
 }
 
-extern "C" s32 fn_800A7688(void *, void **, void **);
+extern "C" s32 installDeviceCallbacks(void *, void **, void **);
 extern "C" s32 fn_800A7214(void *);
 extern "C" void fn_800A535C(u32);
 extern "C" void fn_800A52DC(u32);
@@ -2187,7 +2187,7 @@ mark_clear:
     return 0;
 }
 
-extern "C" s32 fn_800A7688(void *object, void **callbacks, void **unused) {
+extern "C" s32 installDeviceCallbacks(void *object, void **callbacks, void **unused) {
     /* Installs the two callback pointers into the object at +0x20/+0x24; returns 0. */
     *(void **)((u8 *)object + 0x20) = callbacks[0];
     *(void **)((u8 *)object + 0x24) = callbacks[1];
@@ -8843,7 +8843,7 @@ extern "C" s32 openVolumeDevice(void *volume) {
     callbacks[0] = (void *)fn_800A535C;
     callbacks[1] = (void *)fn_800A52DC;
 
-    if (((s32 (*)(void *, void **))fn_800A7688)(*(void **)((u8 *)volume + 0x1FBC), callbacks) != 0)
+    if (((s32 (*)(void *, void **))installDeviceCallbacks)(*(void **)((u8 *)volume + 0x1FBC), callbacks) != 0)
         return -1;
 
     status = fn_800A7214(*(void **)((u8 *)volume + 0x1FBC));

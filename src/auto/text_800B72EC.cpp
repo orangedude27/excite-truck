@@ -944,7 +944,7 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *volume, void *fsInfo, u32 *outFreeClusters, u32 *outNextFree);
 
 
-extern "C" s32 fn_800A7688(void *, void **, void **);
+extern "C" s32 installDeviceCallbacks(void *, void **, void **);
 extern "C" s32 fn_800A7214(void *);
 extern "C" void fn_800A535C(u32);
 extern "C" void fn_800A52DC(u32);
@@ -1095,7 +1095,7 @@ extern "C" s32 fn_800A7568(void *arg0, s32 arg1);
 extern "C" s32 fn_800A7610(void *operation);
 
 
-extern "C" s32 fn_800A7688(void *object, void **callbacks, void **unused);
+extern "C" s32 installDeviceCallbacks(void *object, void **callbacks, void **unused);
 
 
 extern "C" s32 fn_800A76A0(void *object);
