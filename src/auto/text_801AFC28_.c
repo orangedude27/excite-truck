@@ -289,7 +289,7 @@ extern void updateNodeTransform(void *, f32);
 extern f32 lbl_80562598;
 extern f32 lbl_80562588;
 #pragma cplusplus on
-extern "C" void fn_801B022C(void *self) {
+extern "C" void resetEffectObject(void *self) {
     /* Resets this audio/mix object: clears position/flags, sets +0x60..0x68 to
        (0, -500, 0), copies +0x28 into +0x24, invokes virtual callback slot f8 on
        the selected child (+0x14 when +0x28 > 0) setting its +0x24 to 1.0f, then
