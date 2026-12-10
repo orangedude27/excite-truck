@@ -563,7 +563,7 @@ null_arg:
 s32 arrayVirtualDispatchThunk(void *, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling 603
+#pragma scheduling 604
 #pragma cplusplus on
 extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
     struct CompareObject { s32 compare(s32, s32); };
@@ -576,7 +576,7 @@ extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) 
     s32 index;
     s32 temp;
     CompareMethod *method;
-    *(volatile s32 *)(arg0 + 4) = arg3;
+    *(void **)(arg0 + 4) = (void *)arg3;
     length = *(s32 *)arg0;
     method = (CompareMethod *)arg2;
     start = 0;
