@@ -7325,14 +7325,8 @@ extern "C" void fn_80224328(void *self) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
-                                    s32 arg3, s32 *arg4, void *unused) {
-    register u8 *resource = (u8 *)arg2;
-    register s32 initial = arg1;
-    register u8 *self = (u8 *)arg0;
-    register s32 length = arg3;
-    register s32 *link = arg4;
-    s32 zero;
+extern "C" void *fn_8022435C(u8 *self, s32 initial, u8 *resource,
+                             s32 length, s32 *link) {
     char name[0x100];
 
     ((void *(*)(void *, void *))fn_80218F80)(self, resource);
@@ -7341,25 +7335,19 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
                      *(s32 *)(resource + 8), *(s32 *)(resource + 0xc));
 
     *(f32 *)(self + 0x278) = (f32)*(s32 *)(resource + 0x14);
-    *(u8 *)(self + 0x260) = 0;
     *(f32 *)(self + 0x27c) = (f32)*(s32 *)(resource + 0x18);
+    *(u8 *)(self + 0x260) = 0;
     *(u8 *)(self + 0x261) = 0;
 
     u32 top = *(u32 *)(resource + 0x9c) >> 31;
     *(u32 *)(self + 0x248) = top;
-    f32 color;
-    if (top == 0) {
-        color = zeroScalar;
-    } else {
-        color = lbl_805634B0;
-    }
+    f32 color = (top == 0) ? zeroScalar : lbl_805634B0;
     *(f32 *)(self + 0x26c) = color;
     *(f32 *)(self + 0x268) = color;
 
     *(s32 *)(self + 0x254) =
         packCellId(*(s32 *)(self + 4), *(s32 *)(self + 8));
-    zero = 0;
-    *(s32 *)(self + 0x258) = zero;
+    *(s32 *)(self + 0x258) = 0;
     *(s32 *)(self + 0x25c) = length;
     *(s32 *)(self + 0x250) = initial;
     s32 flags = *(s32 *)(resource + 0x9c);
@@ -7368,17 +7356,15 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
 
     *(void **)(self + 0x284) = pushIdentityUIContext();
     *(void **)(self + 0x288) = pushIdentityUIContext();
-    *(f32 *)(self + 0x24c) = zeroScalar;
+    *(f32 *)(self + 0x24c) = 0.0f;
 
-    if (link != 0) {
-        zero = *link;
-        *(s32 *)(self + 0x244) = zero;
-        strcpy(name, (char *)(resource + 0x40));
-        s32 handle = ((s32 (*)(void *))gxGetImageArt)(name);
-        *(s32 *)(self + 0x280) = handle;
-        if (handle == 0)
-            Abend_Log(STR_IMAGE_LOAD_FAILED, name);
-    }
+    *(s32 *)(self + 0x244) = (link != 0) ? *link : 0;
+    strcpy(name, (char *)(resource + 0x40));
+    s32 handle = ((s32 (*)(void *))gxGetImageArt)(name);
+    *(s32 *)(self + 0x280) = handle;
+    if (handle == 0)
+        Abend_Log(STR_IMAGE_LOAD_FAILED, name);
+
     return self;
 }
 /* Destructor: reset vtable, release owned resources, destroy base, and optionally delete self. */
