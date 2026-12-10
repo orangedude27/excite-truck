@@ -193,25 +193,26 @@ f32 fn_802A4AD4(void) {
 
 #pragma cplusplus on
 extern "C" void initWeatherResources(void) {
-    /* Initialize weather presentation resources: set up the weather effect,
-     * load the snow quad texture and resolve/load the snow model. */
-    struct Dummy {
+    /* Initialize weather presentation: spawn the rain/snow system for the current
+     * weather state, register the car splash callback, load the snow quad texture,
+     * then resolve and load the snow model. */
+    struct WeatherParams {
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void f3();
-        virtual s32 f4(void *, void *);
+        virtual s32 resolveModelPath(void *, void *);
     };
     u8 *stringBase = lbl_80349BF0;
-    s32 playerData = (s32)getWeatherState();
-    if (fn_800167F4() == 1) fn_802A5384(playerData);
+    s32 weatherState = (s32)getWeatherState();
+    if (fn_800167F4() == 1) fn_802A5384(weatherState);
     registerCarCallback((void *)fn_802A53B0);
     collectMistChildItems();
     lbl_8055F89C = RegisterTextureByName((char *)stringBase + 0x28, 0);
     {
         s32 modelPath = (s32)((char *)stringBase + 0x38);
-        struct Dummy *weatherManager = (struct Dummy *)findParamObject(&lbl_8055CBC8);
-        if (weatherManager != 0) modelPath = weatherManager->f4((void *)((char *)stringBase + 0x48), (void *)modelPath);
+        struct WeatherParams *params = (struct WeatherParams *)findParamObject(&lbl_8055CBC8);
+        if (params != 0) modelPath = params->resolveModelPath((void *)((char *)stringBase + 0x48), (void *)modelPath);
         lbl_8055F898 = mrModelCreateFromPath((void *)modelPath, 0, 0);
     }
 }
