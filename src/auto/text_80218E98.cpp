@@ -10214,7 +10214,7 @@ extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80229B78(void *arg0, s32 
  * vtable slot 0x78 - and by the font's line height. A pane that is attached to
  * a layout (this+0x1A) marks itself dirty (this+0x234) so it gets redrawn.
  */
-extern "C" void fn_80229BE8(void *this_) {
+extern "C" void updateTextPaneText(void *this_) {
     struct TextPaneVTable {
         // Two destructor slots lead this ABI's vtables, so the 29th declared
         // method is the one at 0x78.
