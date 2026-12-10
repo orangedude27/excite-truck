@@ -120,7 +120,7 @@ void fn_802DB394(void) {
 }
 #pragma push
 #pragma scheduling on
-void fn_802DB4E4(void) {
+void loadCpuLightTexMtx01(void) {
     /* Build the CPU-light pass's two 2x4 texture matrices from the global light
      * parameter block and load them into GX_TEXMTX0 and GX_TEXMTX1: TEXMTX0 takes
      * its U/V terms from params[3]/params[4], TEXMTX1 from params[6]/params[7],
@@ -297,7 +297,7 @@ void setCpuLightBlendMode(int replaceFramebuffer) {
 /* Sets up GX for one batch of CPU-lit billboards and picks the pipeline for it.
 
  * The two 2x4 texture matrices of the light pass are copied out of the read-only
- * matrix pair and loaded into GX_TEXMTX2 and GX_TEXMTX3 (fn_802DB4E4 loads the
+ * matrix pair and loaded into GX_TEXMTX2 and GX_TEXMTX3 (loadCpuLightTexMtx01 loads the
  * GX_TEXMTX0/GX_TEXMTX1 pair next to them), the alpha compare is set to always
  * pass, and then one of the two texture sets of gCpuLightTextures is bound to texmaps
  * 0-4: each entry is a texture wrapper whose first GXTexObj sits at +0x24 and
@@ -328,7 +328,7 @@ void setCpuLightBlendMode(int replaceFramebuffer) {
     GXLoadTexMtxImm((float *)lightMatrix3, GX_TEXMTX3, 1 /* GX_MTX2x4_TB */);
 
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
-    fn_802DB4E4();
+    loadCpuLightTexMtx01();
     if (secondMode == 0) {
         GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, GX_TEXMAP0);
         GXLoadTexObj((unsigned char *)gCpuLightTextures[1] + 0x24, GX_TEXMAP1);
