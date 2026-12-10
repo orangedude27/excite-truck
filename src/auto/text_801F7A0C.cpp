@@ -212,7 +212,7 @@ struct FIter60 {
 
 extern u8 sPlacedObjInitVT[];
 extern const f32 gZero;
-extern const f32 lbl_80563000;
+extern const f32 gDefaultDropHeight;
 extern "C" void *memset(void *, s32, u32);
 
 struct F92VT {
@@ -862,7 +862,7 @@ extern "C" int sprintf(char *, const char *, ...);
         *(s32 *)(object + 0x104) = 0;
         *(s32 *)(object + 0x24) = 0;
         *(s32 *)(object + 0x20) = 0;
-        *(f32 *)(object + 0x28) = lbl_80563000;
+        *(f32 *)(object + 0x28) = gDefaultDropHeight;
         object[0x60] = 1;
         memset(object, 0x61, 0x20);
         memset(object + 0x61, 0x61, 0x10);
@@ -902,7 +902,7 @@ extern "C" void *createSoundDI(void) {
      * default fields, fill the first 0x30 bytes with 0x61, and mark index -1. */
     F92Obj *obj = (F92Obj *)operatorNew(0x10C, &sSoundDITag);
     if (obj) {
-        f32 b = lbl_80563000;
+        f32 b = gDefaultDropHeight;
         f32 a = gZero;
         obj->w108 = sPlacedObjInitVT;
         obj->w78 = 0;
@@ -1325,7 +1325,7 @@ extern "C" void fn_801F92A8(void) {
 #pragma scheduling invalid_target
 extern "C" void *fn_801F92AC(F92Obj *obj) {
     /* Initialize an F92Obj with default fields, zeroed name buffers, and sentinel index. */
-    f32 defaultMin = lbl_80563000;
+    f32 defaultMin = gDefaultDropHeight;
     f32 defaultMax = gZero;
     obj->w108 = sPlacedObjInitVT;
     obj->w78 = 0;
