@@ -246,7 +246,7 @@ extern u8 hybridVtable[];
 extern void* hybridInstances[];
 extern f32 lbl_8055A468, lbl_8055A46C;
 extern s32 hybridCount;
-extern u8 hybridWarnIssued, lbl_8055E523;
+extern u8 hybridWarnIssued, hybridWarnEnabled;
 extern f64 lbl_80562070;
 extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
 #pragma dont_inline fn_8018FC38
@@ -263,7 +263,7 @@ extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
     hybridInstances[hybridCount++] = hybrid;
     ((u8*)hybrid)[0x38] = 1;
     hybridWarnIssued = (u8)zeroInit;
-    lbl_8055E523 = (u8)zeroInit;
+    hybridWarnEnabled = (u8)zeroInit;
     *(s32*)((u8*)hybrid + 8) = driver;
     *(s32*)((u8*)hybrid + 0xC) = session;
     *(s32*)((u8*)hybrid + 0x10) = zeroInit;
@@ -900,7 +900,7 @@ extern "C" void fn_80190388(void *arg0)
             *(int *)(*(unsigned char **)(self + 0x18) + 0xC) = 0;
         }
     }
-    if (*(void **)(self + 0x10) == *(void **)(self + 0xC) && lbl_8055E523 != 0 &&
+    if (*(void **)(self + 0x10) == *(void **)(self + 0xC) && hybridWarnEnabled != 0 &&
         hybridWarnIssued == 0) {
         any = 0;
         i = 0;
@@ -1261,7 +1261,7 @@ extern "C" void dispatchHybridEvent(void *arg0, s32 arg1, s32 arg2, s32 arg3, s3
 
     if (currentTarget != 0) {
         if (currentTarget == *(void **)((u8 *)arg0 + 0xC) &&
-            lbl_8055E523 != 0 &&
+            hybridWarnEnabled != 0 &&
             hybridWarnIssued == 0 &&
             arg3 != 1) {
             hybridWarnIssued = 1;
