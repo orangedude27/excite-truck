@@ -527,21 +527,23 @@ void *fn_8025D96C(void *self, int shouldDelete)
   return self;
 }
 
-/* Initialize a UI/record object: clear its status fields, load the "caricona.art" art set into +0x434,
- * copy the (empty) default name into the 20-byte inline buffer at +4, and point the name fields at it. */
-void *initRecordDisplay(void *self) {
+/* Record-display constructor (consumed by selectBestRecordDisplay): clears the status and
+ * record-list fields, loads the "caricona.art" car-icon art set into the resource slot at
+ * +0x434, installs the PSSystem::SeqHeap vtable at +0x40C, and initializes the name -- the
+ * pointer at +0x0 and the 20-byte inline buffer at +0x4 -- from the empty default name. */
+void *initRecordDisplay(void *display) {
 #pragma scheduling invalid_target
-    char *defaultName;
-    int remaining;
-    char *nameDst;
-    char *defaultNameEnd;
-    *(volatile int *)((char *)self + 0x420) = 0;
-    *(volatile void **)((char *)self + 0x40C) = lbl_80345718;
-    *(int *)((char *)self + 0x424) = 0;
-    *((char *)self + 0x42C) = 0;
-    *(void **)((char *)self + 0x434) = ((void *(*)(const char *))ArtSetGet)(sCarIconaArtFile);
-    nameDst = (char *)self + 4;
-    *(void **)self = (void *)&sEmptyDefaultName;
+    char *defaultName;       /* source string being copied (the empty default name) */
+    int remaining;           /* copy budget: at most 0x14 (20) bytes */
+    char *nameDst;           /* write cursor into the +0x4 inline name buffer */
+    char *nameFieldDefault;  /* separate reload of the default name for the +0x18/+0x1C stores (scheduling) */
+    *(volatile int *)((char *)display + 0x420) = 0;
+    *(volatile void **)((char *)display + 0x40C) = sSeqHeapVtable;
+    *(int *)((char *)display + 0x424) = 0;
+    *((char *)display + 0x42C) = 0;
+    *(void **)((char *)display + 0x434) = ((void *(*)(const char *))ArtSetGet)(sCarIconaArtFile);
+    nameDst = (char *)display + 4;
+    *(void **)display = (void *)&sEmptyDefaultName;
     defaultName = (char *)&sEmptyDefaultName;
     remaining = 0x14;
     goto copy;
@@ -553,13 +555,13 @@ void *initRecordDisplay(void *self) {
     copy:
         *nameDst++ = *defaultName++;
     } while (nameDst[-1]);
-    defaultNameEnd = (char *)&sEmptyDefaultName;
-    *(int *)((char *)self + 0x408) = 0;
-    *(void **)((char *)self + 0x1C) = defaultNameEnd;
-    *(void **)((char *)self + 0x18) = defaultNameEnd;
-    *((char *)self + 0x20) = 0;
-    *((char *)self + 0x42C) = 0;
-    return self;
+    nameFieldDefault = (char *)&sEmptyDefaultName;
+    *(int *)((char *)display + 0x408) = 0;
+    *(void **)((char *)display + 0x1C) = nameFieldDefault;
+    *(void **)((char *)display + 0x18) = nameFieldDefault;
+    *((char *)display + 0x20) = 0;
+    *((char *)display + 0x42C) = 0;
+    return display;
 }
 
 /* Destructor for PSSystem::SeqHeap (address-suffixed variant): restore vtable, release the owned subobject/resource, and conditionally delete storage. */
