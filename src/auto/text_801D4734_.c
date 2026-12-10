@@ -1889,34 +1889,40 @@ int fn_801D67E8(int effect) {
 
 #pragma push
 #pragma scheduling invalid_target
-void updateTrackEffectASE(void *arg0) {
+/* Per-frame step of the TrackEffect_ASE element: while the cue is RUNNING and its
+   delay has elapsed, post a type-10 event record carrying the effect's position,
+   velocity and effect id (sender index left invalid); move to FINISHED once the
+   duration has run out. */
+void updateTrackEffectASE(void *effect) {
     extern int gFrameCount;
     extern void invalidateIndex(void *);
     extern void appendEventRecord(int, void *, int);
-    struct MessageData {
-        float values[6];
-        int unk18;
-        int unk1C;
+    /* Payload of the type-10 event record: six data floats (position + velocity),
+       then the sender's slot index and the event's value. */
+    struct EventRecord {
+        float data[6];
+        s16 index;   /* +0x18: reset to -1 (invalid) before sending */
+        s16 pad;
+        s32 value;   /* +0x1C: the effect's id */
     };
-    struct MessageData messageData;
-    int state = *(int *)((char *)arg0 + 4);
-    int startTick = *(int *)((char *)arg0 + 0x10);
-    int delayTicks = *(int *)((char *)arg0 + 0x0C);
+    struct EventRecord record;
+    int state = *(int *)((char *)effect + 4);
+    int startTick = *(int *)((char *)effect + 0x10);
+    int delayTicks = *(int *)((char *)effect + 0x0C);
     int elapsedTicks = gFrameCount - (startTick + delayTicks);
 
-    /* If active (state 2) and delay elapsed, send a 0x20-byte message from arg0 fields and advance to state 3 when duration expires. */
-    if (state == 2 && elapsedTicks > 0) {
-        messageData.values[0] = *(float *)((char *)arg0 + 0x14);
-        messageData.values[1] = *(float *)((char *)arg0 + 0x18);
-        messageData.values[2] = *(float *)((char *)arg0 + 0x1C);
-        messageData.values[3] = *(float *)((char *)arg0 + 0x20);
-        messageData.values[4] = *(float *)((char *)arg0 + 0x24);
-        messageData.values[5] = *(float *)((char *)arg0 + 0x28);
-        invalidateIndex((char *)&messageData + 0x18);
-        messageData.unk1C = *(int *)((char *)arg0 + 0x2C);
-        appendEventRecord(10, messageData.values, 0x20);
-        if (elapsedTicks >= *(int *)((char *)arg0 + 8)) {
-            *(int *)((char *)arg0 + 4) = 3;
+    if (state == TIMED_EFFECT_RUNNING && elapsedTicks > 0) {
+        record.data[0] = *(float *)((char *)effect + 0x14);
+        record.data[1] = *(float *)((char *)effect + 0x18);
+        record.data[2] = *(float *)((char *)effect + 0x1C);
+        record.data[3] = *(float *)((char *)effect + 0x20);
+        record.data[4] = *(float *)((char *)effect + 0x24);
+        record.data[5] = *(float *)((char *)effect + 0x28);
+        invalidateIndex((char *)&record + 0x18);
+        record.value = *(int *)((char *)effect + 0x2C);
+        appendEventRecord(10, record.data, 0x20);
+        if (elapsedTicks >= *(int *)((char *)effect + 8)) {
+            *(int *)((char *)effect + 4) = TIMED_EFFECT_FINISHED;
         }
     }
 }
