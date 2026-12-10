@@ -578,7 +578,7 @@ s32 handleToggleSwitchInput(void *item, s32 inputCode) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma fp_contract on
-void fn_80263AB4(void *self) {
+void updateControllerSpeakerMenuItem(void *self) {
     /* After KERNEL_GetTimeMs ticks (ms) exceed the start time at +0x2C by 0.5s, fades
        the handle at +0x24 to (0,0) via RjoySetRumbleLevel, else to (1,0). Mirrors active
        selection (lbl_8055F434 == id at +0x20) into flags at +0x1C/+0x29. */
