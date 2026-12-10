@@ -969,11 +969,11 @@ void* getSessionOwner(void) {
     return lbl_8055E414;
 }
 
-extern void *lbl_8055E444;
-/* Return the cached global count in lbl_8055E444, mirrored from raceCarCount
+extern void *activeRacerCount;
+/* Return the cached global count in activeRacerCount, mirrored from raceCarCount
  * into field +0x394 of the session state (e.g. the relevant lobby/version count). */
 void* fn_80178CA4(void) {
-    return lbl_8055E444;
+    return activeRacerCount;
 }
 
 #pragma use_lmw_stmw off
@@ -1240,7 +1240,7 @@ void fn_80178DD4(int arg0)
     value = version;
   }
   raceCarCount = value;
-  lbl_8055E444 = (void *) value;
+  activeRacerCount = (void *) value;
   Camera_Init();
   gameStateBlock = fn_801284E8(table + 0x23C, lbl_8055E3CC + 0x2EE8);
   fn_801AD5EC();
@@ -1729,7 +1729,7 @@ extern void copyLengthPrefixedVector(void *, void *);
 #pragma cplusplus on
 extern "C" void *updateRaceStateBuffer(void) {
     extern int raceCarCount;
-    extern void *lbl_8055E444;
+    extern void *activeRacerCount;
     extern float lbl_8055E460;
     extern float lbl_80561B6C;
     extern float sCurrentGameTime;
@@ -1776,14 +1776,14 @@ extern "C" void *updateRaceStateBuffer(void) {
     if (isReplayModeActive() == 0 || ((int (*)(int))isSpecialGameMode)(getCameraMode(0)) != 0 || isReplayMode() != 0) {
         p->count394 = 1;
     }
-    lbl_8055E444 = (void *)p->count394;
+    activeRacerCount = (void *)p->count394;
     for (i = 0; i < raceCarCount; i++) {
         CarSlot *car = &p->cars[i];
         fn_802678E8(car, i);
         car->f70 = s_fn80179824_events[i][0];
         car->f6c = s_fn80179824_events[i][1];
     }
-    fn_80206550((int)lbl_8055E444);
+    fn_80206550((int)activeRacerCount);
     {
         float scale;
         float bottom;
