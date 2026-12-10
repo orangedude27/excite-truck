@@ -1802,22 +1802,27 @@ long fn_8027CF3C(long name) {
 }
 
 #pragma cplusplus on
-extern "C" long getContestGrade(long arg0) {
-    /* Looks up the grade-table entry for the current context and returns the
-       first non-negative value (index 0..4) from its result, or 0 if none. */
-    long *entry = findContestEvent(gEventPathOracle, arg0);
+/* EventPath query for a contest name: looks the contest up in the oracle's
+ * contest-event array, reads the "grade_table" difficulty property for the
+ * current context (stageIndex -1), then follows that grade's info record
+ * through the contest slot's stage-props object (virtual slot 21).  Returns
+ * the first non-negative grade value (0..4) from the record, or 0 when the
+ * record holds none.  fn_8027AD4C stores the answer at +0x2C of the
+ * "event_goal" object it is reading. */
+extern "C" long getContestGrade(long contestName) {
+    long *entry = findContestEvent(gEventPathOracle, contestName);
     long gradeId = getDifficultyProperty(sGradeTableProp,
                                *(long *)((char *)(long)gEventPathOracle + 0xB01C), -1);
-    void *courseManager = getContestSlotEntry(*(long *)((char *)entry + 4));
-    ContestStageProps *gradeTable = *(ContestStageProps **)((char *)courseManager + 0x20);
+    void *slot = getContestSlotEntry(*(long *)((char *)entry + 4));
+    ContestStageProps *gradeTable = *(ContestStageProps **)((char *)slot + 0x20);
     char gradeInfo[0x18];
     long i;
     readGradeInfo(gradeInfo, gradeTable->lookup(gradeId));
     i = 0;
     do {
-        long found = getArrayElement(gradeInfo, i);
-        if (found >= 0)
-            return found;
+        long grade = getArrayElement(gradeInfo, i);
+        if (grade >= 0)
+            return grade;
         i++;
     } while (i < 5);
     return 0;
