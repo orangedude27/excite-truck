@@ -2068,7 +2068,7 @@ extern s32 startAnimPlayer(s32, s32, f32);
 extern "C" s32 randomIntInRange(s32, s32, s32);
 /* Marks flag/list nodes as active and starts playback for each active animation
  * group node in the third list (random choice when multiple clips, or clip 0). */
-extern "C" void activateStageAnimations(void) {
+/* Mark every static gob node active, then start each stage animation group: a random clip when its state is not stopped, otherwise clip 0. */ extern "C" void activateStageAnimations(void) {
     unsigned char *node;
     void *groupNode;
     s32 clipIndex;
