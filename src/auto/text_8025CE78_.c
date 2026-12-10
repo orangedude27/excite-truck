@@ -3,6 +3,7 @@ typedef struct { int id, category, flags; } Record8025;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80345718[];
+#define sSeqHeapVtable lbl_80345718 /* PSSystem::SeqHeap virtual table (global rename blocked: stale index) */
 extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 extern int lbl_8055F3C4;
