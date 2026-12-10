@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-extern s32 fn_801333E8(s32, const u8 *, u8 *, u8 *);
+extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
 extern const u8 lbl_803462A8[];
 extern const u8 lbl_80346048[];
 extern s32 lbl_8055F434;
@@ -226,10 +226,10 @@ void fn_8026311C(void) {
     do {
         *(s32 *)(v22 + 0x24) = i;
         *(s32 *)(v22 + 0x20) = r;
-        ((void (*)(s32, s32, u8 *))fn_801333E8)(i + 8, (s32)&lbl_803462A8, (u8 *)(v22 + 0x28));
+        ((void (*)(s32, s32, u8 *))LoadBoolOptionValue)(i + 8, (s32)&lbl_803462A8, (u8 *)(v22 + 0x28));
         *(s32 *)(v24 + 0x24) = i;
         *(s32 *)(v24 + 0x20) = r + 1;
-        ((void (*)(s32, s32, u8 *))fn_801333E8)(i + 8, (s32)&lbl_80346280, (u8 *)(v24 + 0x28));
+        ((void (*)(s32, s32, u8 *))LoadBoolOptionValue)(i + 8, (s32)&lbl_80346280, (u8 *)(v24 + 0x28));
         i += 1;
         *(s32 *)(v24 + 0x2C) |= 1 << *(s32 *)(v24 + 0x24);
         v22 += 0x30;
@@ -516,11 +516,11 @@ s32 fn_8026395C(void *item, s32 index) {
        value into +0x28. */
     *(s32 *)((u8 *)item + 0x24) = index;
     *(s32 *)((u8 *)item + 0x20) = index * 2;
-    return fn_801333E8(index + 8, lbl_803462A8, (u8 *)item + 0x28, (u8 *)item);
+    return LoadBoolOptionValue(index + 8, lbl_803462A8, (u8 *)item + 0x28, (u8 *)item);
 }
 #pragma pop
 extern s32 fn_80133460(s32, const u8 *, u8, s32);
-extern s32 fn_801333E8(s32, const u8 *, u8 *, u8 *);
+extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
 extern const u8 lbl_803462B8[];
 extern const u8 lbl_803462A8[];
 extern const u8 lbl_80346280[];
@@ -614,7 +614,7 @@ void fn_80263B68(void *object, s32 index) {
     s32 selectedIndex;
     *(s32 *)((u8 *)object + 0x24) = index;
     *(s32 *)((u8 *)object + 0x20) = (index * 2) + 1;
-    ((void (*)(s32, const u8 *, u8 *))fn_801333E8)(index + 8, lbl_80346280, (u8 *)object + 0x28);
+    ((void (*)(s32, const u8 *, u8 *))LoadBoolOptionValue)(index + 8, lbl_80346280, (u8 *)object + 0x28);
     selectedIndex = *(s32 *)((u8 *)object + 0x24);
     *(s32 *)((u8 *)object + 0x2C) |= 1 << selectedIndex;
 }

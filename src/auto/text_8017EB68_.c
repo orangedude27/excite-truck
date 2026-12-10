@@ -94,7 +94,7 @@ __declspec(section ".sdata") extern const char lbl_8055A388[];
 __declspec(section ".sdata") extern const char lbl_8055A390[];
 __declspec(section ".sdata") extern const char lbl_8055A398[];
 extern void LoadFloatOption(int, const char *, void *);
-extern void fn_801333E8(int, const char *, void *);
+extern void LoadBoolOptionValue(int, const char *, void *);
 extern void fn_801A7974(void *, const char *, int);
 extern void fn_801A7DFC(int, int, int);
 extern void fn_801A9110(void *, const char *);
@@ -833,8 +833,8 @@ void fn_8017F718(void *arg0) {
     fn_801331C4(v->soundId, lbl_803321E4, (char *)v + 0x4C);
     fn_801331C4(v->soundId, lbl_803321D0, (char *)v + 0x60);
     v->flag5C = 1;
-    fn_801333E8(v->soundId, lbl_803321C4, (char *)v + 0x340);
-    fn_801333E8(v->soundId, lbl_803321B8, &v->flag341);
+    LoadBoolOptionValue(v->soundId, lbl_803321C4, (char *)v + 0x340);
+    LoadBoolOptionValue(v->soundId, lbl_803321B8, &v->flag341);
     v->flag5E = 1;
     value = lbl_80561C48;
     value = value < (v->pad60 - lbl_80561C48) ? value : (v->pad60 - lbl_80561C48);
@@ -943,13 +943,13 @@ void fn_8017F718(void *arg0) {
     fn_801331C4(v->soundId, lbl_80332050, &lbl_8055A340);
     fn_801331C4(v->soundId, lbl_8033203C, &lbl_8055A344);
     v->flag341 = 0;
-    fn_801333E8(v->soundId, lbl_80332030, (char *)v + 0x341);
+    LoadBoolOptionValue(v->soundId, lbl_80332030, (char *)v + 0x341);
     v->pad345[1] = 0;
     v->pad345[0] = 1;
-    fn_801333E8(v->soundId, lbl_80332020, (char *)v + 0x346);
-    fn_801333E8(v->soundId, lbl_80332008, (char *)v + 0x345);
+    LoadBoolOptionValue(v->soundId, lbl_80332020, (char *)v + 0x346);
+    LoadBoolOptionValue(v->soundId, lbl_80332008, (char *)v + 0x345);
     flag = 0;
-    fn_801333E8(v->soundId, lbl_80331FFC, &flag);
+    LoadBoolOptionValue(v->soundId, lbl_80331FFC, &flag);
     if (flag != 0) {
         Abend_Log(lbl_80331FF0);
         v->pad345[1] = 0;
@@ -1439,7 +1439,7 @@ __declspec(section ".sdata") extern const char lbl_8055A388[];
 __declspec(section ".sdata") extern const char lbl_8055A390[];
 __declspec(section ".sdata") extern const char lbl_8055A398[];
 extern void LoadFloatOption(int, const char *, void *);
-extern void fn_801333E8(int, const char *, void *);
+extern void LoadBoolOptionValue(int, const char *, void *);
 extern void fn_801A7974(void *, const char *, int);
 extern void fn_801A7DFC(int, int, int);
 extern void fn_801A9110(void *, const char *);
@@ -1471,7 +1471,7 @@ void fn_801808DC(void) {
     int *slot;
     struct Di718 *v;
     int count;
-    fn_801333E8(8, lbl_80331E58, &lbl_8055E4B9);
+    LoadBoolOptionValue(8, lbl_80331E58, &lbl_8055E4B9);
     lbl_8055E4B8 = 1;
     f48 = lbl_80561C48;
     f7C = lbl_80561C7C;
@@ -1510,8 +1510,8 @@ void fn_801808DC(void) {
         LoadFloatOption(v->soundId, lbl_803321E4, (char *)v + 0x4C);
         LoadFloatOption(v->soundId, lbl_803321D0, (char *)v + 0x60);
         v->flag5C = 1;
-        fn_801333E8(v->soundId, lbl_803321C4, (char *)v + 0x340);
-        fn_801333E8(v->soundId, lbl_803321B8, &v->flag341);
+        LoadBoolOptionValue(v->soundId, lbl_803321C4, (char *)v + 0x340);
+        LoadBoolOptionValue(v->soundId, lbl_803321B8, &v->flag341);
         v->flag5E = 1;
         {
             float limit;
@@ -1594,13 +1594,13 @@ void fn_801808DC(void) {
         LoadFloatOption(v->soundId, lbl_80332050, &lbl_8055A340);
         LoadFloatOption(v->soundId, lbl_8033203C, &lbl_8055A344);
         v->flag341 = 0;
-        fn_801333E8(v->soundId, lbl_80332030, (char *)v + 0x341);
+        LoadBoolOptionValue(v->soundId, lbl_80332030, (char *)v + 0x341);
         v->pad345[1] = 0;
         v->pad345[0] = 1;
-        fn_801333E8(v->soundId, lbl_80332020, (char *)v + 0x346);
-        fn_801333E8(v->soundId, lbl_80332008, (char *)v + 0x345);
+        LoadBoolOptionValue(v->soundId, lbl_80332020, (char *)v + 0x346);
+        LoadBoolOptionValue(v->soundId, lbl_80332008, (char *)v + 0x345);
         flag = 0;
-        fn_801333E8(v->soundId, lbl_80331FFC, &flag);
+        LoadBoolOptionValue(v->soundId, lbl_80331FFC, &flag);
         if (flag != 0) {
             Abend_Log(lbl_80331FF0);
             v->pad345[1] = 0;

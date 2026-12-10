@@ -347,7 +347,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
 extern u8 lbl_80558B80;
 extern void *ArtSetGet(void *);
 extern void *RegisterTextureByName(void *, s32);
-extern void fn_801333E8(s32, void *, void *);
+extern void LoadBoolOptionValue(s32, void *, void *);
 extern void *fn_80019C68(s32);
 extern s32 fn_800167F4(void);
 extern void *createSaveObject(void *);
@@ -370,7 +370,7 @@ extern void *createSaveObject(void *);
     *(void **)(self + 0x44) = RegisterTextureByName(nameTable + 0x168, 0);
     *(s32 *)(self + 4) = index;
     self[0x4C] = 0;
-    fn_801333E8(5, &lbl_80558B80, self + 0x4C);
+    LoadBoolOptionValue(5, &lbl_80558B80, self + 0x4C);
     *(void **)(self + 0x48) = fn_80019C68(index);
     if (fn_800167F4() == 1)
         *(void **)(self + 0x50) = createSaveObject(nameTable + 0x178);
@@ -786,7 +786,7 @@ typedef struct RaceOverlay {
     s32 racerIndex;    /* 0x18: racer the readouts were last built for */
     u8 pad1C[0x2C];
     s32 mapFrame;      /* 0x48: track-map marker object, 0 when there is none */
-    void *messageSlot; /* 0x4C: written by the message hook fn_801333E8 registers */
+    void *messageSlot; /* 0x4C: written by the message hook LoadBoolOptionValue registers */
     void *layout;      /* 0x50: the "raceovr.val" layout the readouts live in */
 } RaceOverlay;
 

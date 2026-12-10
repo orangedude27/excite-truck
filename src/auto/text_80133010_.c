@@ -257,7 +257,7 @@ int setIntOption(int section, int key, int value) {
  * option up and adds it when it is missing, so an option that is not in the
  * table yet takes the caller's *value as its default (through fn_80133460,
  * which also writes its int/float/text readings) instead of reading back 0. */
-void fn_801333E8(int section, int key, unsigned char *value) {
+void LoadBoolOptionValue(int section, int key, unsigned char *value) {
     OptionEntry *entry;
     if (findOrAddOption((void **)&entry, section, key) != 0) {
         *value = entry->boolValue;

@@ -304,7 +304,7 @@ extern int fn_802792E4(char *);
 extern void fn_801EA59C(int, int, void *);
 extern void fn_801EAB80(void *, void *);
 extern void *fn_80016474(int, long *);
-extern void fn_801333E8(int, void *, void *);
+extern void LoadBoolOptionValue(int, void *, void *);
 extern void fn_801EE0E0(void *, char *, int, int, char *);
 #pragma push
 #pragma dont_inline on
@@ -427,7 +427,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   *((char *) (a0 + 0x3F4)) = 1;
   if (((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152)
   {
-    fn_801333E8(1, lbl_8033A0B0, a0 + 0x3F4);
+    LoadBoolOptionValue(1, lbl_8033A0B0, a0 + 0x3F4);
   }
   if ((((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152) && (((unsigned) ((*((int *) (((char *) getSceneState()) + 4))) - 0x180000)) == 0x304))
   {

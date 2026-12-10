@@ -149,7 +149,7 @@ void* getControlScheme(void) {
 }
 #pragma dont_inline reset
 
-extern void fn_801333E8(long, void *, char *);
+extern void LoadBoolOptionValue(long, void *, char *);
 extern void fn_80133460(void);
 extern long fn_80137C74(void);
 extern unsigned long __AXGetStackHead_80137CFC(long);
@@ -183,11 +183,11 @@ void PrepareMenuSelectionLookup(void) {
         value38C = 0;
         value3A0 = 0;
         value3B0 = 1;
-        fn_801333E8(valueSize, optionBase + 0x368, &value368);
-        fn_801333E8(valueSize, optionBase + 0x378, &value378);
-        fn_801333E8(valueSize, optionBase + 0x38C, &value38C);
-        fn_801333E8(valueSize, optionBase + 0x3A0, &value3A0);
-        fn_801333E8(valueSize, optionBase + 0x3B0, &value3B0);
+        LoadBoolOptionValue(valueSize, optionBase + 0x368, &value368);
+        LoadBoolOptionValue(valueSize, optionBase + 0x378, &value378);
+        LoadBoolOptionValue(valueSize, optionBase + 0x38C, &value38C);
+        LoadBoolOptionValue(valueSize, optionBase + 0x3A0, &value3A0);
+        LoadBoolOptionValue(valueSize, optionBase + 0x3B0, &value3B0);
         index++;
     } while (index < 5);
 }
@@ -267,7 +267,7 @@ void InitControlOptionSlots(void) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 /* Config boolean helper: when isSet is nonzero, write value into its (section,key)
- * record via fn_80133460 (the args are still in r3-r5); otherwise fn_801333E8
+ * record via fn_80133460 (the args are still in r3-r5); otherwise LoadBoolOptionValue
  * reads the option, creating it from value if it is not present yet. */
 void fn_8023DA2C(long section, void *key, char value, long isSet) {
     char boolValue;
@@ -276,7 +276,7 @@ void fn_8023DA2C(long section, void *key, char value, long isSet) {
         fn_80133460();
         return;
     }
-    fn_801333E8(section, key, &boolValue);
+    LoadBoolOptionValue(section, key, &boolValue);
 }
 
 extern char *fn_8023DCCC(char *);

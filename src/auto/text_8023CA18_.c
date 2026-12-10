@@ -34,7 +34,7 @@ extern s32 lbl_8055F178;
 extern s32 lbl_8055F17C;
 extern s32 lbl_8055BB70;
 extern f32 lbl_80563738;
-extern void fn_801333E8(s32, s32 *, u8 *);
+extern void LoadBoolOptionValue(s32, s32 *, u8 *);
 extern void LoadFloatOption(s32, void *, f32 *);
 extern void LoadIntOptionValue(s32, void *, s32 *);
 extern void SetEffectsVolume(f32);
@@ -45,7 +45,7 @@ void fn_8023CA54(void) {
     s32 zero = 0;
     char *base = (char *)&lbl_803414D0;
     lbl_8055F160 = zero;
-    fn_801333E8(4, (s32 *)&base[0], &lbl_8055F160);
+    LoadBoolOptionValue(4, (s32 *)&base[0], &lbl_8055F160);
     lbl_8055F164 = lbl_80563738;
     LoadFloatOption(4, base + 0x10, &lbl_8055F164);
     lbl_8055F168 = lbl_80563738;

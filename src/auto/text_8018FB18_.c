@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #endif
 
-extern void fn_801333E8(void *, void *, void *);
+extern void LoadBoolOptionValue(void *, void *, void *);
 extern s32 fn_8018B06C(void *);
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
@@ -1477,13 +1477,13 @@ void fn_801912B4(void *driver) {
     *(int *)(*(unsigned char **)(self + 0x34) + 0x267C) = 0;
     *(float *)(*(unsigned char **)(self + 0x34) + 0x5F0) = 1.0f;
 
-    /* Read the two enable options, defaulting to on: fn_801333E8 stores the
+    /* Read the two enable options, defaulting to on: LoadBoolOptionValue stores the
      * default back into the table when the save file has no such option yet. */
     enabled = 1;
     self[4] = 1;
-    fn_801333E8((*(Driver **)(self + 0x38))->getKey(), optionNames + 0x7C, self + 4);
+    LoadBoolOptionValue((*(Driver **)(self + 0x38))->getKey(), optionNames + 0x7C, self + 4);
     self[5] = 1;
-    fn_801333E8((*(Driver **)(self + 0x38))->getKey(), optionNames + 0x8C, self + 5);
+    LoadBoolOptionValue((*(Driver **)(self + 0x38))->getKey(), optionNames + 0x8C, self + 5);
     if (self[4] != 0) {
         self[5] = 1;
     }
@@ -1502,9 +1502,9 @@ void fn_801912B4(void *driver) {
     opt98 = 1;
     optAC = 1;
     optC0 = 0;
-    fn_801333E8((*(Driver **)(self + 0x38))->getKey(), optionNames + 0x98, &opt98);
-    fn_801333E8((*(Driver **)(self + 0x38))->getKey(), optionNames + 0xAC, &optAC);
-    fn_801333E8((*(Driver **)(self + 0x38))->getKey(), optionNames + 0xC0, &optC0);
+    LoadBoolOptionValue((*(Driver **)(self + 0x38))->getKey(), optionNames + 0x98, &opt98);
+    LoadBoolOptionValue((*(Driver **)(self + 0x38))->getKey(), optionNames + 0xAC, &optAC);
+    LoadBoolOptionValue((*(Driver **)(self + 0x38))->getKey(), optionNames + 0xC0, &optC0);
     forced = 0;
     stateFlags = s_optionFlags;
     if ((stateFlags & 1) && (stateFlags & 4)) {

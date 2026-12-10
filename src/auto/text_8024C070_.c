@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_80128668(void);
-extern int fn_801333E8(int, const char *, unsigned char *);
+extern int LoadBoolOptionValue(int, const char *, unsigned char *);
 extern int fn_80133460(int, const char *, unsigned char);
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int fn_80236914;
@@ -50,7 +50,7 @@ void fn_8024C070(void) {
     int result;
 
     frame.flag = 0;
-    fn_801333E8(5, &lbl_8055C010, &frame.flag);
+    LoadBoolOptionValue(5, &lbl_8055C010, &frame.flag);
     value = frame.flag != 0;
     frame.value = value;
     frame.settings[0] = lbl_80563928;
