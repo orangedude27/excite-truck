@@ -37,7 +37,7 @@ extern f32 lbl_8056492C, lbl_80564930, lbl_80564934, lbl_80564938, lbl_8056493C,
 extern f32 sCurrentGameTime;
 
 extern s32 gModelGroupRegistry[];
-extern f32 lbl_8055F8D4;
+extern f32 sFrameDelta;
 extern f32 lbl_8055F8D8;
 extern f32 lbl_80564954;
 
@@ -321,9 +321,9 @@ void fn_802A8978(void) {
     f32 currentTime;
 
     currentTime = sCurrentGameTime;
-    lbl_8055F8D4 = currentTime - lbl_8055F8D8;
+    sFrameDelta = currentTime - lbl_8055F8D8;
     if (currentTime < lbl_8055F8D8) {
-        lbl_8055F8D4 = lbl_80564954;
+        sFrameDelta = lbl_80564954;
     }
     lbl_8055F8D8 = currentTime;
     for (objectIndex = 0, objectOffset = 0; objectIndex < ((s32 *)&gModelGroupRegistry)[1]; objectOffset += 4, objectIndex++) {
@@ -403,7 +403,7 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
     f32 turn = a[7];
     f32 s1 = lbl_80564928 + (scale * (angle - lbl_80564928));
     f32 s0 = lbl_8056496C * turn;
-    angle = lbl_8055F8D4 * (s1 * s0);
+    angle = sFrameDelta * (s1 * s0);
   }
   c = (f32) cos(angle); s = (f32) sin(angle);
   {
@@ -427,7 +427,7 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   a[3] = x;
   a[4] = y;
   a[5] = z;
-  dt = lbl_8055F8D4;
+  dt = sFrameDelta;
   a[0] = px + x * dt;
   a[1] = py + y * dt;
   a[2] = pz + z * dt;
