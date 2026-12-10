@@ -359,7 +359,7 @@ extern "C" void fn_801DFEB8(void *arg0, int arg1, int arg2, int arg3) {
 int fn_801DFF08(int index) { return gCarTable[index]; }
 
 /* One slip/skid instance: how far one vehicle's tyres have been sliding, and
- * the sound zone and screen effect that slip has reached.  fn_801DFF1C sets one
+ * the sound zone and screen effect that slip has reached.  resetSlipRecord sets one
  * up, fn_801E02B0 clears them all and updateSlipSkidEffects runs them once a frame. */
 struct SlipRecord {
     float charge;           /* 0x00: 0.15..1.0, how strong the effect is */
@@ -387,7 +387,7 @@ struct SlipSlot {
  * sound zone cleared, and its slip is seeded from the speed the vehicle already
  * has (20 * 2 * speed / 53.3333) so that a vehicle which is already sliding
  * reaches the sound zones updateSlipSkidEffects tests without waiting for it to build up. */
-void fn_801DFF1C(int index) {
+void resetSlipRecord(int index) {
     #define SLIP_SEED_SCALE lbl_80562C44 /* 20.0 */
     #define SLIP_SPEED_SCALE lbl_8055AE30 /* 2.0 */
     #define SLIP_SEED_LIMIT lbl_80562C48 /* 53.3333 */
@@ -590,7 +590,7 @@ void fn_801E02B0(void *manager) {
     }
 }
 
-/* The record layout is in struct SlipRecord, above fn_801DFF1C; the array
+/* The record layout is in struct SlipRecord, above resetSlipRecord; the array
  * starts at the manager's +4 and holds lbl_8055E4D0 records, one per vehicle
  * of gCarTable. */
 
