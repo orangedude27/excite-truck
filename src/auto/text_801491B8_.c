@@ -6593,7 +6593,7 @@ extern "C" void fn_8014FB7C(void *arg0) {
     } while (i >= 0);
 }
 extern "C" f32 sBonusScoreValue;
-extern "C" f32 kBonusScoreDefault, kBonusScoreScale, lbl_805616DC;
+extern "C" f32 kBonusScoreDefault, kBonusScoreScale, kBonusScoreEvalDefault;
 extern "C" s32 sBound0Key;
 extern "C" void *sTriggerTag;
 extern "C" void *sBoundKeyFormat;
@@ -6637,7 +6637,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
     {
         EvalObj *o = (EvalObj *)sp10p;
         if (o != 0) {
-            sBonusScoreValue = kBonusScoreScale * o->eval(strings + 0xABC, lbl_805616DC);
+            sBonusScoreValue = kBonusScoreScale * o->eval(strings + 0xABC, kBonusScoreEvalDefault);
             {
                 lbl_80559EB4 = o->eval(strings + 0xACC, 1.0f);
                 Abend_Log(strings + 0xADC, lbl_80559EB4);
