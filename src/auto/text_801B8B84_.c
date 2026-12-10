@@ -56,24 +56,24 @@ outer_body: {
     event->callback(event->a, event->b, event->c);
     s_alarmEventCount = s_alarmEventCount - 1;
     {
-        struct AlarmEvent *events;
-        int *src;
-        int off;
-        int i;
-        int *dst;
-        i = 0;
-        off = 0;
-        while (i < s_alarmEventCount) {
-            events = (struct AlarmEvent *)s_alarmEventQueue;
-            src = (int *)&events[i + 1];
-            dst = (int *)((char *)events + off);
-            *dst++ = src[0];
-            dst[0] = src[1];
-            dst[1] = src[2];
-            dst[2] = src[3];
-            dst[3] = src[4];
-            i = i + 1;
-            off = off + 20;
+        struct AlarmEvent *queue;
+        int *due;
+        int slotByteOffset;
+        int slot;
+        int *slotWords;
+        slot = 0;
+        slotByteOffset = 0;
+        while (slot < s_alarmEventCount) {
+            queue = (struct AlarmEvent *)s_alarmEventQueue;
+            due = (int *)&queue[slot + 1];
+            slotWords = (int *)((char *)queue + slotByteOffset);
+            *slotWords++ = due[0];
+            slotWords[0] = due[1];
+            slotWords[1] = due[2];
+            slotWords[2] = due[3];
+            slotWords[3] = due[4];
+            slot = slot + 1;
+            slotByteOffset = slotByteOffset + 20;
         }
     }
 }
