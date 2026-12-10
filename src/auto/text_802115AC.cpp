@@ -1904,6 +1904,8 @@ extern "C" void fn_80219354(void);
  * is set in, UIWindow_FadeOutSlot).  The fade time is 0.0f, so the group vanishes at
  * once; with no active window the game prints the message below instead.
  * UIShowGroup (showActiveWindowGroup) is the way back. */
+#pragma push
+#pragma dont_inline on
 extern "C" void hideActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow fn_802168E4
 #define UIWindow_HideGroup fn_802168CC
@@ -1950,6 +1952,7 @@ extern "C" void showActiveWindowGroup(s32 groupId) {
 #undef UIWindow_ShowGroup
 #undef UIGetActiveWindow
 }
+#pragma pop
 
 #pragma scheduling invalid_target
 /* RealName: UIDisableGroup — disable a UI group on the active window, or warn if none is active. */
