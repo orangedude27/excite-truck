@@ -215,32 +215,32 @@ void fn_802438EC(char *str) {
 
 __declspec(section ".sdata") extern char lbl_8055BE14[];
 /* Appends the "_" placeholder suffix to a menu text buffer in place, unless it already ends in '_' or lacks room (capacity is a pointer-sized buffer size); truncates to fit. */
-void appendTextPlaceholder(char *text, char *capacity) {
+/* Append the "_" placeholder suffix to a menu text buffer in place, unless it already ends in '_' or the numeric capacity (passed as a pointer) has no room; truncates the copy to fit. */ void appendTextPlaceholder(char *text, char *capacityValue) {
 #define kPlaceholderSuffix lbl_8055BE14
-    register int length = strlen(text);
+    register int textLength = strlen(text);
     register char *cursor = text;
     register char *suffix;
 
-    if (length != 0) {
-        if (text[length - 1] == '_') goto done;
+    if (textLength != 0) {
+        if (text[textLength - 1] == '_') goto done;
     }
-    if (length + 1 >= (s32)capacity) goto done;
+    if (textLength + 1 >= (s32)capacityValue) goto done;
 
     suffix = kPlaceholderSuffix;
     goto scan_test;
 
 scan_body:
-    capacity = (char *)(capacity - 1);
+    capacityValue = (char *)(capacityValue - 1);
     cursor += 1;
 
 scan_test:
     if (*cursor != 0) goto scan_body;
-    if ((s32)capacity <= 0) goto done;
+    if ((s32)capacityValue <= 0) goto done;
     goto copy_body;
 
 copy_check:
-    capacity = (char *)(capacity - 1);
-    if ((s32)capacity > 0) goto copy_body;
+    capacityValue = (char *)(capacityValue - 1);
+    if ((s32)capacityValue > 0) goto copy_body;
     cursor[-1] = 0;
     goto done;
 
