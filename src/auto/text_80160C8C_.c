@@ -782,11 +782,25 @@ extern int setIntOption(int, int, int);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void clearContestEntries(void) {
-    /* Apply a stored option value, invoke and reset each item in the global object list, then clear its count and current selection. */
+    /* Save the tutorial-level option for the current ident, run() every entry of
+       the global contest-entry list (sItemRegistry), reset each entry, then empty
+       the list and clear the current selection. */
     register s32 *itemCount;
     register s32 itemOffset;
     register s32 index;
     void *item;
+#pragma cplusplus on
+    /* One entry of the global contest-entry list; slot 0x08 runs it. */
+    struct ContestEntryItem {
+        virtual void f0();
+        virtual void f1();
+        virtual void run();
+    };
+    /* The same entry seen as resettable; slot 0x00 resets it (1 = hard). */
+    struct ResettableEntry {
+        virtual void reset(int);
+    };
+#pragma cplusplus off
 
     setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, sTutorialLevelValue);
     itemCount = (s32 *)((u8 *)sItemRegistry + 4);
@@ -796,12 +810,12 @@ void clearContestEntries(void) {
 loop:
     item = *(void **)((u8 *)*(void **)sItemRegistry + itemOffset);
 #pragma cplusplus on
-    ((Dummy_801616FC_A *)item)->invoke();
+    ((ContestEntryItem *)item)->run();
 #pragma cplusplus off
     item = *(void **)((u8 *)*(void **)sItemRegistry + itemOffset);
     if (item != 0) {
 #pragma cplusplus on
-        ((Dummy_801616FC_B *)item)->reset(1);
+        ((ResettableEntry *)item)->reset(1);
 #pragma cplusplus off
     }
     itemOffset += 4;
