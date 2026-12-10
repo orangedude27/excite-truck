@@ -192,27 +192,45 @@ int createArenaMaster(void *__restrict arg0) {
 #pragma cplusplus on
 #pragma scheduling 603
 #pragma dont_inline on
-struct Arg_801B826C {
+/* The arena-event fields at the end of the scene definition that WorldBeginCommon
+ * (fn_801E7984) receives. */
+struct ArenaEventScene {
     char pad[0x3E4];
-    int f3e4;
-    int f3e8;
+    int contestIndex; /* +0x3E4: index into contestEntryTable */
+    int arenaEventId; /* +0x3E8: event id; bit 0x200 means the event has a real master */
 };
-extern "C" void initArenaEvent(const Arg_801B826C *arg0)
+/* Save the arena event id, install the event's master object (the one createArenaMaster
+ * builds when the id has bit 0x200, otherwise the "null_amaster" placeholder), read the
+ * event's damage factor from its contest's parameter table, and reset the arena state. */
+extern "C" void initArenaEvent(const ArenaEventScene *sceneData)
 {
-    int value = arg0->f3e8;
-    arenaEventId = value;
-    if (value & 0x200) {
-        gArenaMaster = (void *)createArenaMaster((void *)arg0);
+    /* Vtable of the contest parameter-table object (ContestEntry+0x20): MWCC keeps two
+     * hidden entries ahead of the first virtual, so getFloat is the slot at vtable+0x28. */
+    struct ContestParamTable {
+        virtual void d0();
+        virtual void d1();
+        virtual void d2();
+        virtual void d3();
+        virtual void d4();
+        virtual void d5();
+        virtual void d6();
+        virtual void d7();
+        virtual float getFloat(const char *, float);
+    };
+    int eventId = sceneData->arenaEventId;
+    arenaEventId = eventId;
+    if (eventId & 0x200) {
+        gArenaMaster = (void *)createArenaMaster((void *)sceneData);
     } else {
-        void *object = operatorNew(4, sNullAmaster);
-        if (object != 0) {
-            *((char **)object) = nullAmasterVtable;
+        void *nullMaster = operatorNew(4, sNullAmaster);
+        if (nullMaster != 0) {
+            *((char **)nullMaster) = nullAmasterVtable;
         }
-        gArenaMaster = object;
+        gArenaMaster = nullMaster;
     }
-    void *manager = getContestSlotEntry(arg0->f3e4);
-    void *object = *((void **)((char *)manager + 0x20));
-    damageFactor = ((Dummy_801B826C *)object)->d10(sDamageFactor, defaultDamageFactor);
+    void *contestEntry = getContestSlotEntry(sceneData->contestIndex);
+    void *paramTable = *(void **)((char *)contestEntry + 0x20);
+    damageFactor = ((ContestParamTable *)paramTable)->getFloat(sDamageFactor, defaultDamageFactor);
     arenaEventActive = 0;
     initContestEntryList();
     modeTimer = zeroF32;
