@@ -340,11 +340,11 @@ extern const char lbl_8055C120;
  * is logged once and the backlog is dropped instead of spiralling further
  * behind.  Called from the minworld update with the frame delta (or a fixed
  * 0.02 s while a replay-style mode is active). */
-void stepVehicleSimulation(f32 dt) {
+void stepVehicleSimulation(f32 frameDelta) {
     f32 threshold = 0.0f;
     f32 step = kSimStep;
     s32 steps = 0;
-    gSimTimeOwed += kSimTimeScale * dt;
+    gSimTimeOwed += kSimTimeScale * frameDelta;
     while (gSimTimeOwed > threshold) {
         runVehicleSimStep();
         steps++;
