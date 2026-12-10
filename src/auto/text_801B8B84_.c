@@ -47,7 +47,6 @@ void DispatchAlarmEvents(void) {
     /* Run alarm events whose scheduled time has
        arrived: invoke the head's callback, remove it and slide the rest of the
        queue down, stopping as soon as the head is not yet due. */
-    struct AlarmEvent { int time; void (*callback)(int, int, int); int a, b, c; };
     int now = s_frameCount;
     goto outer_check;
 outer_body: {
