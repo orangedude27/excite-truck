@@ -19,7 +19,7 @@ int isIdentSlotActive(int);
 int isIdentSlotEmpty(int);
 void boundedSprintf(void *, int, const char *, ...);
 extern char gIdentSlotNames[];
-extern int lbl_80498A48[];
+extern int gIdentSlotStates[];
 extern char lbl_8055C018[];
 /* Intentionally empty handler for the corresponding menu/dialog selection (case 13):
  * selecting it has no side effects. */
@@ -84,7 +84,7 @@ __declspec(section ".sdata") extern char lbl_8055C018[];
 void refreshIdentSlotDisplay(void) {
     /* Refresh per-slot name/state arrays from slot info and the currently selected slot. */
     char *nameBuf = gIdentSlotNames;
-    int *stateBuf = lbl_80498A48;
+    int *stateBuf = gIdentSlotStates;
     int slot = 0;
     int stateNone = 0;
     int stateAvailable = 1;
