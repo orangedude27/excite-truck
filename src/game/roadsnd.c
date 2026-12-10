@@ -63,7 +63,7 @@ typedef struct RoadSndParamDir Dir_8020CA3C;
  * shutdown hook roadSoundTeardownStub; the third empty hook fn_8020CA38 is called by
  * fn_8000AA38 when it releases the sound/UI state.  Nothing to do here: the
  * road-sound container is built per owner by RoadSnd_createContainer and released by
- * fn_8020CC78, so the module keeps no global state to start up. */
+ * RoadSnd_destroyContainer, so the module keeps no global state to start up. */
 void fn_8020CA30(void) {
 
 }
@@ -72,7 +72,7 @@ void fn_8020CA30(void) {
  * the start-up hook fn_8020CA30: the bootstrap teardown ShutdownGameMenuSubsystems calls it
  * among the other subsystem stops (between shutdownTipsOverlay and fn_802789B0).
  * Nothing to release here -- every road-sound container is destroyed by
- * fn_8020CC78 through its own vtable, so the module holds no global state. */
+ * RoadSnd_destroyContainer through its own vtable, so the module holds no global state. */
 void roadSoundTeardownStub(void) {
 
 }
@@ -82,7 +82,7 @@ void roadSoundTeardownStub(void) {
  * roadSoundTeardownStub: fn_8000AA38 calls it while tearing the sound/UI state down
  * (after releasing the sound block through fn_80129324 and resetting the
  * mixer through fn_80206518).  Nothing to give back: each road-sound
- * container is destroyed by fn_8020CC78 through its own vtable, so the
+ * container is destroyed by RoadSnd_destroyContainer through its own vtable, so the
  * module holds no global state to release. */
 void fn_8020CA38(void) {
 
@@ -151,7 +151,7 @@ static inline void CC78_call(void *p, int v) { ((CC78_Item *)p)->s0(v); }
 #pragma cplusplus reset
 #pragma scheduling invalid_target
 /* Destroys a road-sound container: installs its vtable, calls slot 0(v=1) on each active 0x24-byte entry's object, and optionally frees the container. */
-/* Road-sound container destructor: install its vtable, release the object held by each active 0x24-byte entry, and optionally free the container. */ void *fn_8020CC78(void *container, int shouldFree) {
+/* Road-sound container destructor: install its vtable, release the object held by each active 0x24-byte entry, and optionally free the container. */ void *RoadSnd_destroyContainer(void *container, int shouldFree) {
     void *entry;
     int entryIndex;
     if (container != 0) {
