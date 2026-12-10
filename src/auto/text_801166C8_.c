@@ -3884,22 +3884,22 @@ void registerTickListener(void *tick, void *node, s32 checkFn, s32 tickFn) {
 
 void binkTickFree(s32);
 #pragma opt_propagation on
-s32 unregisterTickListener(s32 arg0, s32 arg1, s32 arg2) {
-    s32 ret = 0;
-    void *node = (void *)arg1;
-    s32 save;
-    if (arg0 != 0 && node != 0 && *(s32 *)((u8 *)node + 0x18) != 0 && *(s32 *)((u8 *)node + 0x14) != 0) {
-        save = OSDisableInterrupts();
-        if (unlinkTickNode((void *)arg0, node) != 0) {
-            *(s32 *)(arg0 + 0x38) -= 1;
-            if ((arg2 & 1) != 0 && *(s32 *)(arg0 + 0x30) == 0) {
-                binkTickFree(arg0);
-                ret = 1;
+/* Unlink a Bink tick-listener node from the tick's list; when destroyFlag is set and the list becomes empty, free the tick object (binkTickFree) and return 1. */ s32 unregisterTickListener(s32 tick, s32 listener, s32 destroyFlag) {
+    s32 removed = 0;
+    void *node = (void *)listener;
+    s32 interruptState;
+    if (tick != 0 && node != 0 && *(s32 *)((u8 *)node + 0x18) != 0 && *(s32 *)((u8 *)node + 0x14) != 0) {
+        interruptState = OSDisableInterrupts();
+        if (unlinkTickNode((void *)tick, node) != 0) {
+            *(s32 *)(tick + 0x38) -= 1;
+            if ((destroyFlag & 1) != 0 && *(s32 *)(tick + 0x30) == 0) {
+                binkTickFree(tick);
+                removed = 1;
             }
         }
-        OSRestoreInterrupts(save);
+        OSRestoreInterrupts(interruptState);
     }
-    return ret;
+    return removed;
 }
 s32 fn_8011BFFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Combines two unregisterTickListener results into a 2-bit status: bit 0 from
