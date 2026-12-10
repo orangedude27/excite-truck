@@ -135,7 +135,7 @@ int fn_8024C550(void) {
 }
 #pragma scheduling 603
 /* Selects a memory-card slot for use. If the slot is empty, shows the name-entry flow and creates/saves a new slot entry; otherwise selects the existing slot. */
-int fn_8024C578(int slot) {
+int selectIdentSlotForUse(int slot) {
     int result;
     if (((int (*)(void))isIdentSlotEmpty)() != 0) {
         /* Temporary 0x12-byte slot name/state buffer (matches slot record layout). */
@@ -225,7 +225,7 @@ extern int runDescriptorUiFlow(int *, int, int, int);
 extern void fn_802149C4(int);
 extern void fn_802149FC(int);
 extern int fn_8024C524(void);
-extern int fn_8024C578(int);
+extern int selectIdentSlotForUse(int);
 extern int lbl_802FA538[];
 extern int lbl_802FA54C[];
 extern char lbl_804989E8[];
@@ -377,7 +377,7 @@ unsigned int fn_8024C768(void)
         break;
 
       default:
-        var_r15 = fn_8024C578(var_r16);
+        var_r15 = selectIdentSlotForUse(var_r16);
         break;
 
     }
