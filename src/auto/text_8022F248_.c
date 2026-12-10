@@ -151,25 +151,28 @@ void *operatorNew(int, const char *);
 void fn_80128668(void *);
 int getCurrentUIContext(void);
 void transformPoint(void *, void *, int);
-/* Add an overlay quad to the global list (lbl_8055F014). Each 0xC-byte
- * "gBack tracker" node (lbl_803403CC) holds {payload, refCount, next}. */
-void addBackgroundQuad(void *quad) {
-    void *node;
+/* Append one background overlay quad to the tracker list gBackQuadList: allocate
+ * a 0xC-byte "gBack tracker" node (lbl_803403CC), link it at the end of the list
+ * and initialize it as {payload = quad, refCount = 1, next = 0}.  A NULL quad is
+ * ignored; createOverlayQuad calls this for every new quad and fn_8022F77C
+ * unlinks the node again when the quad goes away. */
+void addBackgroundQuad(OverlayQuad *quad) {
+    QuadNode *node;
     if (quad == 0) return;
-    node = lbl_8055F014;
+    node = gBackQuadList;
     if (node == 0) {
         node = operatorNew(0xc, lbl_803403CC);
-        lbl_8055F014 = node;
+        gBackQuadList = node;
         *(void **)node = quad;
-        *(int *)((char *)lbl_8055F014 + 4) = 1;
-        *(void **)((char *)lbl_8055F014 + 8) = 0;
+        *(int *)((char *)gBackQuadList + 4) = 1;
+        *(void **)((char *)gBackQuadList + 8) = 0;
     } else {
-        while (*(void **)((char *)node + 8) != 0) node = *(void **)((char *)node + 8);
-        *(void **)((char *)node + 8) = operatorNew(0xc, lbl_803403CC);
-        node = *(void **)((char *)node + 8);
-        *(void **)node = quad;
-        *(int *)((char *)node + 4) = 1;
-        *(void **)((char *)node + 8) = 0;
+        while (node->next != 0) node = node->next;
+        node->next = operatorNew(0xc, lbl_803403CC);
+        node = node->next;
+        node->payload = quad;
+        node->refCount = 1;
+        node->next = 0;
     }
 }
 
