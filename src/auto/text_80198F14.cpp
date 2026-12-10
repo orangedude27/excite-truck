@@ -4150,7 +4150,7 @@ __declspec(section ".data") extern void* lbl_80333968;
 extern f32 lbl_80562370;
 #pragma push
 #pragma small_data off
-extern "C" void* fn_801A1520(void* self, void* unused, s32 doSwap) {
+extern "C" void* initCapsuleShape(void* self, void* unused, s32 doSwap) {
     u8 b24;
     u8 b28;
     u8 b25;
@@ -4268,10 +4268,10 @@ extern "C" void debugDrawCapsule(void* capsule) {
 }
 #pragma scheduling on
 extern int sTubeShapeVtable[64];
-extern "C" void* fn_801A1520(void*, void*, s32);
+extern "C" void* initCapsuleShape(void*, void*, s32);
 #pragma scheduling off
 extern "C" void** fn_801A1898(void** object) {
-#define BaseCtor fn_801A1520
+#define BaseCtor initCapsuleShape
 #define DerivedVtable sTubeShapeVtable
     /* Construct a derived object: run the base initializer, then install the derived vtable. */
     ((void* (*)(void*))BaseCtor)(object);
