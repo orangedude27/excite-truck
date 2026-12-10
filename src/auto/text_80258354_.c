@@ -169,7 +169,7 @@ extern int ArtSetGet(void *);
 
 /* One entry of UIObjects_impl's object table (array at +0x04, count at +0x08,
  * 0x20 entries of 0x48 bytes; addUIObject adds them and drawUIObjectPicture,
- * drawUIObjectPictureScaled, fn_80258A00, fn_80258AB0, fn_80258B60 and fn_80258C08 look them
+ * drawUIObjectPictureScaled, getUIObjectPictureWidth, fn_80258AB0, fn_80258B60 and fn_80258C08 look them
  * up by name).  The pair at +0x40 says which item of an art set the object
  * shows: getPictureWidth and getPictureHeight read that item's two floats, which the
  * callers use as the x and y offset to draw at. */
@@ -387,7 +387,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), colorIndex);
 }
 /* Look up a named entry in a 0x48-byte stride table and return its value via getPictureWidth, or 0.0f if not found. */
-float fn_80258A00(void *table, int name) {
+float getUIObjectPictureWidth(void *table, int name) {
     int index = 0;
     int offset = 0;
     int compareResult;
