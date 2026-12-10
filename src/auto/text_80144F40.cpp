@@ -361,7 +361,7 @@ extern "C" s32 keyHit;
 extern "C" s32 keyU0;
 extern "C" s32 keyU1;
 extern "C" s32 keyV0;
-extern "C" s32 lbl_80559DF4;
+extern "C" s32 keyV1;
 extern "C" __declspec(section ".sdata") char keyColor[];
 extern "C" __declspec(section ".sdata") char keyJust[];
 extern "C" __declspec(section ".sdata") char keyScale[];
@@ -376,7 +376,7 @@ extern "C" void fn_80145438(void *outEntry, void *propertySource) {
     *(f32 *)((u8 *)outEntry + 0x18) = fn_801452E0(propertySource, (const char *)&keyU0); /* "u0" */
     *(f32 *)((u8 *)outEntry + 0x20) = fn_801452E0(propertySource, (const char *)&keyU1); /* "u1" */
     *(f32 *)((u8 *)outEntry + 0x1C) = fn_801452E0(propertySource, (const char *)&keyV0); /* "v0" */
-    *(f32 *)((u8 *)outEntry + 0x24) = fn_801452E0(propertySource, (const char *)&lbl_80559DF4); /* "v1" */
+    *(f32 *)((u8 *)outEntry + 0x24) = fn_801452E0(propertySource, (const char *)&keyV1); /* "v1" */
 }
 
 #pragma push
