@@ -127,7 +127,7 @@ extern char sSphrShapeVtable[];
 extern f32 lbl_80562314;
 extern f32 lbl_80562318;
 extern f32 lbl_8056235C, lbl_80562360, lbl_80562364, lbl_80562368;
-extern f32 lbl_80562370;
+extern f32 floatThreePointThreeFive;
 extern f32 lbl_8056232C;
 extern "C" void** getArenaMaster(void);
 extern "C" f32 fn_8018AE7C(void*);
@@ -2764,7 +2764,7 @@ extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
         *(volatile u8 *)((u8 *)self + 0x31) = other;
         *(volatile u8 *)((u8 *)self + 0x32) = opposite;
         if (*(volatile s32 *)((u8 *)self + 0x20) == 0x3eb)
-            *(f32 *)((u8 *)self + 0x24) += lbl_80562370;
+            *(f32 *)((u8 *)self + 0x24) += floatThreePointThreeFive;
     }
     f32 zero = s_floatZero;
     *(f32 *)((u8 *)self + 0x34) = zero;
@@ -4147,7 +4147,7 @@ check:
 }
 
 __declspec(section ".data") extern void* sCapsuleShapeVtable;
-extern f32 lbl_80562370;
+extern f32 floatThreePointThreeFive;
 #pragma push
 #pragma small_data off
 extern "C" void* initCapsuleShape(void* self, void* unused, s32 doSwap) {
@@ -4171,7 +4171,7 @@ extern "C" void* initCapsuleShape(void* self, void* unused, s32 doSwap) {
         *(u8*)((u8*)self + 0x29) = *(u8*)((u8*)self + 0x2A);
         *(u8*)((u8*)self + 0x2A) = b29;
         if (*(s32*)((u8*)self + 0x20) == 0x3EB)
-            *(f32*)((u8*)self + 0x24) += lbl_80562370;
+            *(f32*)((u8*)self + 0x24) += floatThreePointThreeFive;
     }
     return self;
 }
@@ -6506,7 +6506,7 @@ extern "C" void fn_801A51D4(void* object, s32 value) {
     *(s32*)((u8*)object + 0x34) = value;
 }
 extern void* sCapsuleShapeVtable;
-extern f32 lbl_80562370;
+extern f32 floatThreePointThreeFive;
 typedef void (*VFunc)(void*);
 typedef void (*VFuncArg)(void*, s32);
 extern f32 lbl_805622DC;
