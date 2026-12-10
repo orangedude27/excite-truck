@@ -384,7 +384,7 @@ extern "C" u8 lbl_8033EB14[];
 extern "C" char lbl_8055B87C;
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void drawFormattedText(s32, s32, s32, s32, s32, s32);
-extern "C" u8 lbl_8033F0FC[];
+extern "C" u8 columnWidgetVTable[];
 extern "C" void fn_8021BE48(void *);
 #define RET_802223C4 void*
 extern "C" RET_802223C4 fn_802223C4(void *arg0, s32 arg1);
@@ -2198,9 +2198,9 @@ extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s
 #pragma push
 #pragma small_data off
 extern "C" void *fn_8021B9AC(void *self, void *desc, s32 arg2, s32 arg3) {
-    /* Construct an object from descriptor fields, set vtable lbl_8033F0FC, and initialize via initColumnWidget. */
+    /* Construct an object from descriptor fields, set vtable columnWidgetVTable, and initialize via initColumnWidget. */
     fn_80218F80();
-    *(u32 *)self = (u32)(void *)&lbl_8033F0FC;
+    *(u32 *)self = (u32)(void *)&columnWidgetVTable;
     initColumnWidget(
         self,
         *(s32 *)((u8 *)desc + 0x14),
@@ -2281,7 +2281,7 @@ extern "C" void popUIContext(void);
 /* Destructor for a UI/object type: install its vtable, release owned resources, run base teardown, and optionally free the object. */
 extern "C" void *fn_8021BBA0(void *object, s32 shouldDelete) {
     if (object != 0) {
-        *(void **)object = lbl_8033F0FC;
+        *(void **)object = columnWidgetVTable;
         fn_8022A8E4(*(s32 *)((u8 *)object + 0x244));
         {
             void *ownedPtr = *(void **)((u8 *)object + 0x258);
