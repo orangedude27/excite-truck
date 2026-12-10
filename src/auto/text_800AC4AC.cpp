@@ -978,7 +978,7 @@ extern "C" s32 fn_800A6268(s32 device, void *info);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" s32 fn_800A62A8(void *operation);
+extern "C" s32 stepOperation(void *operation);
 
 #pragma dont_inline reset
 
@@ -1053,7 +1053,7 @@ extern "C" s32 fn_800A71E0(s32 device, void *info);
 
 
 extern "C" s32 bindRequestToDevice(void *, s32);
-extern "C" s32 fn_800A62A8(void *);
+extern "C" s32 stepOperation(void *);
 extern "C" s32 prepareDevice(void *device);
 
 

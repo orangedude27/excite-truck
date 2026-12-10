@@ -1477,7 +1477,7 @@ extern "C" s32 fn_800A6298(void *object, u16 *outValue) {
 
 #pragma dont_inline on
 /* Run step 0 of this operation: check cancel, invoke target vtable slot 0, report errors, then advance step. */
-extern "C" s32 fn_800A62A8(void *operation) {
+extern "C" s32 stepOperation(void *operation) {
     s16 step = *(s16 *)((u8 *)operation + 0xC);
     s32 status;
     void *target;
@@ -1999,7 +1999,7 @@ extern "C" s32 fn_800A71E0(s32 device, void *info) {
 }
 
 extern "C" s32 bindRequestToDevice(void *, s32);
-extern "C" s32 fn_800A62A8(void *);
+extern "C" s32 stepOperation(void *);
 extern "C" s32 prepareDevice(void *device) {
     /* Mark the device as ready: call its prepare/open handlers once if not already done. */
     s32 status;
@@ -2014,7 +2014,7 @@ extern "C" s32 prepareDevice(void *device) {
         return status;
     }
 
-    status2 = fn_800A62A8(*(void **)((u8 *)device + 4));
+    status2 = stepOperation(*(void **)((u8 *)device + 4));
     if (status2 != 0) {
         return status2;
     }
