@@ -278,7 +278,7 @@ extern u32 placedObjectCreators[8];
 __declspec(section ".sdata") extern u8 lbl_8055B2CC[];
 __declspec(section ".sdata") extern u8 lbl_8055B2D4[];
 __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
-extern s32 lbl_8055B36C;
+extern s32 sObjectNameStr;
 __declspec(section ".sdata") extern const char lbl_8055B37C[];
 extern u8 lbl_8055B374[];
 extern void *placedObjectList;
@@ -1393,7 +1393,7 @@ extern "C" void *fn_801F9338(void *self) {
     goto get_node;
 
 body:
-    if (strcmp(((Node *)child)->name(), (const char *)&lbl_8055B36C) == 0) {
+    if (strcmp(((Node *)child)->name(), (const char *)&sObjectNameStr) == 0) {
         void *placed = createPlacedObject(child, (s32)transform, 0);
         *(void **)((u8 *)placed + 0x24) = head;
         head = placed;
@@ -1644,7 +1644,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
 }
 
 #pragma dont_inline on
-/* Scans nodeList by index and applies createDynoObject to the node named "object" (lbl_8055B36C). */
+/* Scans nodeList by index and applies createDynoObject to the node named "object" (sObjectNameStr). */
 extern "C" void fn_801F9928(void *nodeList, s32 flags) {
     class Node {
     public:
@@ -1682,7 +1682,7 @@ extern "C" void fn_801F9928(void *nodeList, s32 flags) {
     goto get_cur;
 body:
     nodeName = (char *)((Node *)node)->getName();
-    if (stricmp(nodeName, (const char *)&lbl_8055B36C) == 0) {
+    if (stricmp(nodeName, (const char *)&sObjectNameStr) == 0) {
         createDynoObject(node, flags);
     }
     index++;
