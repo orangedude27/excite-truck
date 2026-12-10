@@ -161,7 +161,7 @@ extern void fn_801B8040(void *, void *, f32);
 extern f32 lbl_805625C8, lbl_805625CC, lbl_805625D0, lbl_805625D4, lbl_805625D8;
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_801B07B4(void *arg0, const void *arg1) {
+extern "C" void Deity_launchRequest(void *arg0, const void *arg1) {
     struct Cursor {
         void *node;
         f32 dist;
@@ -414,7 +414,7 @@ extern void fn_801B08FC(void *, void *);
         scratch.weight = *(f32 *)((u8 *)slot + 0x50);
         scratch.limit = *(s32 *)((u8 *)slot + 0x54);
     }
-    fn_801B07B4(scratch.request, &scratch.value);
+    Deity_launchRequest(scratch.request, &scratch.value);
 done:
     fn_801B08FC(slot, scratch.request);
 }
@@ -580,7 +580,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
         return;
     }
     request.marker = -1;
-    fn_801B07B4(&request, &state);
+    Deity_launchRequest(&request, &state);
     fn_801B08FC(item, &request);
 }
 #pragma cplusplus reset
