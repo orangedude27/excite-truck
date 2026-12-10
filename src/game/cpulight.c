@@ -284,7 +284,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
 /* SetCpuLightBlendMode: set additive alpha blending for one CPU-lit billboard
  * batch; the first light of a chain replaces the framebuffer (dst=ZERO) while
  * later ones add to it (dst=ONE). Skipped in the second lighting mode. */
-void fn_802DB9DC(int replaceFramebuffer) {
+void setCpuLightBlendMode(int replaceFramebuffer) {
     if (lbl_8055FEBA != 0)
         return;
     if (replaceFramebuffer != 0) {
@@ -492,7 +492,7 @@ extern int gCpuLightCachedTevAlpha;
 extern void *gCpuLightCachedPositionArray, *gCpuLightCachedVertexCount;
 extern void *fn_802D94DC(void);
 extern void setupCpuLightPass(unsigned char);
-extern void fn_802DB9DC(int);
+extern void setCpuLightBlendMode(int);
 extern void fn_802DBBE4(int,int);
 extern void replayTriangleFanList(unsigned short *__restrict, int);
 extern void GXSetColorUpdate(int);
@@ -539,7 +539,7 @@ extern void GXBegin(int, int, unsigned short);
 /* DrawLitBillboardBatch: apply the lighting pipeline, blend mode and position array for one batch, then replay its triangle-fan list; in the second mode replay it again with color writes off to fill the Z buffer. */ void drawLitBillboardBatch(void* positions, s32 posCount, u16* list, s32 size, s32 first,
                  s32 light) {
     setupCpuLightPass(lbl_8055FEBA);
-    fn_802DB9DC(first);
+    setCpuLightBlendMode(first);
     fn_802DBBE4((int)positions, posCount);
     replayTriangleFanList(list, size);
     if (lbl_8055FEBA != 0) {
