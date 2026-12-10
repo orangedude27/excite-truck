@@ -667,7 +667,7 @@ extern s32 releaseResource(s32);
 extern void fn_802AE9D0(void);
 extern void fn_802AEA44(void);
 extern void MRModel_ReleaseModel(s32);
-extern void fn_802CCE24(s32);
+extern void MlistSort(s32);
 /* Shut down the EB context: stop its sound handles, tear down and free the active object if present, otherwise run fallback cleanup. */
 void fn_801EBBB4(void) {
     MRModel_ReleaseModel(lbl_8055AFBC);
@@ -688,8 +688,8 @@ void fn_801EBBB4(void) {
 void fn_801EBC2C(void) {
     /* If an EB context is active, prepare its two subordinate resource lists; otherwise run the fallback cleanup. */
     if (gEBSceneContext != 0) {
-        fn_802CCE24(((s32 *)gEBSceneContext)[1]);
-        fn_802CCE24(((s32 *)gEBSceneContext)[2]);
+        MlistSort(((s32 *)gEBSceneContext)[1]);
+        MlistSort(((s32 *)gEBSceneContext)[2]);
         return;
     }
     fn_802AEA44();

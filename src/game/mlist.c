@@ -122,7 +122,7 @@ struct MListEntry {
 };
 
 // qsort comparator for the 4-byte entry pointers in the array at mlist+0x90
-// (installed by fn_802CCE24): orders the entries by their virtual sort key.
+// (installed by MlistSort): orders the entries by their virtual sort key.
 /* qsort comparator: order the MList draw entries by their virtual sort key. */ extern "C" int fn_802CCDC4(void *** __restrict itemA, void *** __restrict itemB) {
     /* qsort comparator: order the MList draw entries by their virtual sort key. */
     MListEntry *entryA = (MListEntry *)*itemA;
@@ -138,7 +138,7 @@ extern char lbl_8034BBC0[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-extern "C" void fn_802CCE24(void *arg0) {
+extern "C" void MlistSort(void *arg0) {
     struct MlistMaterial {
         char name[0x10];
         int texHandle;
