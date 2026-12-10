@@ -1351,7 +1351,7 @@ void fn_80267E40(unsigned int targetId, float value) {
 #pragma pop
 extern void getEventRegionFlags(void);
 extern char lbl_80499080[];
-extern float lbl_80499050[];
+extern float sCurrentDebugMatrix[];
 extern float lbl_8055F47C;
 extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
@@ -1489,9 +1489,9 @@ extern void PSVECCrossProduct(void *, void *, void *);
     } while (0)
 void fn_802682B0(void *object) {
     /* Update object transforms/output: if flag at +0x138 is set, fill the 3x4
-       float matrix at lbl_80499050 as identity rows {1,0,0,0} repeated; then
-       compute transformPoint(object+0x7C, lbl_80499050+9, object+0xC0), copy via
-       mat33Mul(object+0x58, lbl_80499050, object+0xC0), and store
+       float matrix at sCurrentDebugMatrix as identity rows {1,0,0,0} repeated; then
+       compute transformPoint(object+0x7C, sCurrentDebugMatrix+9, object+0xC0), copy via
+       mat33Mul(object+0x58, sCurrentDebugMatrix, object+0xC0), and store
        lbl_8055F47C into object+0xBC. */
     char *p = (char *)object;
     float *base;
@@ -1500,7 +1500,7 @@ void fn_802682B0(void *object) {
         float oneVal;
         float *matrixCursor;
         oneVal = lbl_80563C2C;       /* 1.0f */
-        matrixCursor = lbl_80499050 - 1;
+        matrixCursor = sCurrentDebugMatrix - 1;
         zeroVal = lbl_80563C20;      /* 0.0f */
         *++matrixCursor = oneVal;
         matrixCursor[1] = zeroVal; matrixCursor[2] = zeroVal; matrixCursor[3] = zeroVal;
@@ -1509,7 +1509,7 @@ void fn_802682B0(void *object) {
         matrixCursor[8] = oneVal;
         matrixCursor[9] = zeroVal; matrixCursor[10] = zeroVal; matrixCursor[11] = zeroVal;
     }
-    base = lbl_80499050;
+    base = sCurrentDebugMatrix;
     transformPoint(p + 0x7c, base + 9, p + 0xc0);
     mat33Mul(p + 0x58, base, p + 0xc0);
     *(float *)(p + 0xbc) = lbl_8055F47C;

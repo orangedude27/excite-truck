@@ -689,7 +689,7 @@ extern "C" unsigned char lbl_8055F480;
 extern "C" float lbl_8055C598;
 extern "C" float lbl_80563F40, lbl_80563F50, lbl_80563F54, lbl_80563F58, lbl_80563F5C, lbl_80563F60, lbl_80563F64, lbl_80563F68, lbl_80563F6C, lbl_80563F70, lbl_80563F74, lbl_80563F78;
 extern "C" char lbl_80346E9C[], lbl_80346EC8[];
-extern "C" int lbl_80499050[12];
+extern "C" int sCurrentDebugMatrix[12];
 extern "C" void *isPhysicsReady(void);
 extern "C" void NoiseWalk_Advance(void *, int, void *);
 extern "C" void fn_80266070(void *, void *, void *, void *);
@@ -979,7 +979,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
             transformPoint(o + 0x7C, a, o + 0xC0);
             mat33Mul(o + 0x58, m, o + 0xC0);
             for (w = 0; w < 12; w++)
-                ((int *)lbl_80499050)[w] = ((int *)(o + 0x58))[w];
+                ((int *)sCurrentDebugMatrix)[w] = ((int *)(o + 0x58))[w];
         }
     } else {
         float k = lbl_80563F70;
@@ -994,7 +994,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
         *(float *)(o + 0x80) += lbl_80563F78;
         fn_80274E94(o);
         for (w = 0; w < 12; w++)
-            ((int *)lbl_80499050)[w] = ((int *)(o + 0x58))[w];
+            ((int *)sCurrentDebugMatrix)[w] = ((int *)(o + 0x58))[w];
     }
 }
 #pragma cplusplus reset

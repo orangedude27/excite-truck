@@ -130,7 +130,7 @@ extern Vec lbl_8043848C;
 extern char consoleLine[256];
 extern f32 lbl_8055E834;
 extern f32 lbl_8055F47C;
-extern s32 lbl_80499050[];
+extern s32 sCurrentDebugMatrix[];
 extern s32 sCapturedMatrix[];
 extern s32 sPendingBannerState[];
 extern void *appendTimelineEntry(void);
@@ -144,7 +144,7 @@ extern char lbl_80336EE8[];
 extern char lbl_80336F0C[];
 extern s32 sTimelineEntryCount;
 extern s32 sTimelineEntryTable;
-extern s32 lbl_80499050[12];
+extern s32 sCurrentDebugMatrix[12];
 extern s32 lbl_804381F0[12];
 extern s32 sCapturedMatrix[12];
 extern f32 lbl_8056296C;
@@ -1358,12 +1358,12 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
     }
     if ((fn_801C5B60() != 0) && ((u8) lbl_8055E80C == 0)) {
         temp_f0 = (f32) (*(f32 *)((char *)(state) + 0x50));
-        (*(f32 *)((char *)(&lbl_80499050) + 0x24)) = (f32) (*(f32 *)((char *)(state) + 8));
-        (*(f32 *)((char *)(&lbl_80499050) + 0x28)) = (f32) (*(f32 *)((char *)(state) + 0xC));
-        (*(f32 *)((char *)(&lbl_80499050) + 0x2C)) = (f32) (*(f32 *)((char *)(state) + 0x10));
+        (*(f32 *)((char *)(&sCurrentDebugMatrix) + 0x24)) = (f32) (*(f32 *)((char *)(state) + 8));
+        (*(f32 *)((char *)(&sCurrentDebugMatrix) + 0x28)) = (f32) (*(f32 *)((char *)(state) + 0xC));
+        (*(f32 *)((char *)(&sCurrentDebugMatrix) + 0x2C)) = (f32) (*(f32 *)((char *)(state) + 0x10));
         {
             u32 *src = (u32 *)((char *)state + 0x14);
-            u32 *dst = (u32 *)lbl_80499050;
+            u32 *dst = (u32 *)sCurrentDebugMatrix;
             u32 copy8 = src[8];
             u32 copy7 = src[7];
             u32 copy6 = src[6];
@@ -1783,7 +1783,7 @@ void fn_801C6D00(void) {
     struct MtxCopy {
         s32 data[12];
     };
-    *(struct MtxCopy *)lbl_804381F0 = *(struct MtxCopy *)lbl_80499050;
+    *(struct MtxCopy *)lbl_804381F0 = *(struct MtxCopy *)sCurrentDebugMatrix;
     lbl_8055E834 = lbl_8055F47C;
 }
 
@@ -3857,7 +3857,7 @@ void fn_801CA67C(void)
     #define LIMIT_X(v) ((v) <= 0x104 ? (v) : 0x104)
     lineHeight = fn_80238A20();
     prod = (0x1b2 / lineHeight) * lineHeight;
-    mtx_to_quat((float (*)[3]) lbl_80499050, quat);
+    mtx_to_quat((float (*)[3]) sCurrentDebugMatrix, quat);
     angle = (f32) fn_8002EFA8(quat[3]);
     sinAngle = sin(angle);
     if ((f32) __fabs((f64) sinAngle) > s_floatEpsilon[0]) {
@@ -3885,9 +3885,9 @@ void fn_801CA67C(void)
         sprintf(buffer, lbl_80336B00 + 0xe98, lbl_8055E7F4, sTimelineEntryCount);
         fn_80238A74(0x6e, 0x19, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xea4,
-                *(f32 *) ((char *) lbl_80499050 + 0x24),
-                *(f32 *) ((char *) lbl_80499050 + 0x28),
-                *(f32 *) ((char *) lbl_80499050 + 0x2c));
+                *(f32 *) ((char *) sCurrentDebugMatrix + 0x24),
+                *(f32 *) ((char *) sCurrentDebugMatrix + 0x28),
+                *(f32 *) ((char *) sCurrentDebugMatrix + 0x2c));
         fn_80238A74(0xa, 0x32, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xebc, color[0], color[1], color[2]);
         fn_80238A74(0xa, 0x41, buffer, -0x100);
@@ -4158,7 +4158,7 @@ void captureMatrixAndOpenTextEntry(void) {
     struct MtxCopy {
         s32 data[12];
     };
-    *(struct MtxCopy*)sCapturedMatrix = *(struct MtxCopy*)lbl_80499050;
+    *(struct MtxCopy*)sCapturedMatrix = *(struct MtxCopy*)sCurrentDebugMatrix;
     fn_801C957C(1);
 }
 
