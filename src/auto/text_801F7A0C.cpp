@@ -1846,7 +1846,7 @@ extern "C" void buildStaticGobTable(void) {
  * event type 0xC, registered by initStaticGobSubsystem.  The script hands over a payload record;
  * binary-search the GOB id table buildStaticGobTable built for the GOB id it names and, on a hit,
  * write the record's byte into that GOB's +0x40 active flag (fn_801FA6B8 only draws a GOB
- * with the flag set, and fn_801FA1D4 starts every GOB with it set).  Always reports the
+ * with the flag set, and activateStageAnimations starts every GOB with it set).  Always reports the
  * 8 payload bytes as consumed. */
 extern "C" s32 applyStaticGobActiveEvent(void *payload) {
     /* The event record: a GOB id and the flag value to give it. */
@@ -2068,7 +2068,7 @@ extern s32 fn_801E6CD0(s32, s32, f32);
 extern "C" s32 fn_80129D90(s32, s32, s32);
 /* Marks flag/list nodes as active and starts playback for each active animation
  * group node in the third list (random choice when multiple clips, or clip 0). */
-extern "C" void fn_801FA1D4(void) {
+extern "C" void activateStageAnimations(void) {
     unsigned char *node;
     void *groupNode;
     s32 clipIndex;
