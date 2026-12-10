@@ -93,7 +93,7 @@ static s32 abs_val(s32 x) {
 }
 
 extern "C" void refreshSelectorWidget(void *);
-extern "C" void fn_8021E7D4(void *);
+extern "C" void clampOptionListScroll(void *);
 
 extern "C" s32 OptionList_handleKey(void *, s32);
 extern "C" void fn_8021E684(void *arg0);
@@ -3797,7 +3797,7 @@ extern "C" void paintValueRows(u8 *self) {
         *(u32 *)value = *(u32 *)((u8 *)optionTable + 8);
         *(s32 *)((u8 *)value + 4) = *(s32 *)((u8 *)self + 0x254);
         addWidgetNotifyData(self, 0, value, 0xC);
-        fn_8021E7D4(self);
+        clampOptionListScroll(self);
     }
     addWidgetNotifyData(self, 0, (u8 *)indexPtr, 4);
     addWidgetNotifyData(self, 0, (u8 *)optionTable + 0xC, 4);
@@ -4028,7 +4028,7 @@ probe:
     }
 }
 #pragma scheduling on
-extern "C" void fn_8021E7D4(void *);
+extern "C" void clampOptionListScroll(void *);
 // Manual jump table dispatch to match target
 #pragma push
 #pragma optimization_level 4
@@ -4036,12 +4036,12 @@ extern "C" void fn_8021E7D4(void *);
 extern "C" s32 OptionList_handleKey(void *widget, s32 key) {
     /* Navigation keys for the option list: move the selection (+0x25C) by one
      * line or one page and slide the visible window (+0x248), clamp with
-     * fn_8021E7D4, and return 1 for a handled key. */
+     * clampOptionListScroll, and return 1 for a handled key. */
     switch (key) {
     case 0x121: {
         if (**(s32 **)((u8 *)widget + 0x25C) > 0)
             (**(s32 **)((u8 *)widget + 0x25C))--;
-        fn_8021E7D4(widget);
+        clampOptionListScroll(widget);
         return 1;
     }
     case 0x122: {
@@ -4049,7 +4049,7 @@ extern "C" s32 OptionList_handleKey(void *widget, s32 key) {
         s32 nextIndex = *indexPtr + 1;
         if (nextIndex < *(s32 *)((u8 *)*(void **)((u8 *)widget + 0x244) + 8))
             *indexPtr = nextIndex;
-        fn_8021E7D4(widget);
+        clampOptionListScroll(widget);
         return 1;
     }
     case 0x123: {
@@ -4071,7 +4071,7 @@ extern "C" s32 OptionList_handleKey(void *widget, s32 key) {
             if (window[2] < 0)
                 window[2] = 0;
         }
-        fn_8021E7D4(widget);
+        clampOptionListScroll(widget);
         return 1;
     }
     case 0x124: {
@@ -4088,17 +4088,17 @@ extern "C" s32 OptionList_handleKey(void *widget, s32 key) {
             if (window[2] < 0)
                 window[2] = 0;
         }
-        fn_8021E7D4(widget);
+        clampOptionListScroll(widget);
         return 1;
     }
     case 0x125:
         *(s32 *)*(s32 **)((u8 *)widget + 0x25C) = 0;
-        fn_8021E7D4(widget);
+        clampOptionListScroll(widget);
         return 1;
     case 0x126: {
         s32 lastIndex = *(s32 *)((u8 *)*(void **)((u8 *)widget + 0x244) + 8) - 1;
         *(s32 *)*(s32 **)((u8 *)widget + 0x25C) = lastIndex;
-        fn_8021E7D4(widget);
+        clampOptionListScroll(widget);
         return 1;
     }
     case 0x127:
@@ -4110,7 +4110,7 @@ extern "C" s32 OptionList_handleKey(void *widget, s32 key) {
 #pragma pop
 
 /* Clamp the visible range at widget+0x248 so it stays within bounds and includes the current index at widget+0x25C. */
-extern "C" void fn_8021E7D4(void *widget) {
+extern "C" void clampOptionListScroll(void *widget) {
     s32 maxVisible;
     s32 maxVisible2;
     s32 rangeBase;
