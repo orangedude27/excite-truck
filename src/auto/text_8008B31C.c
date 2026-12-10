@@ -2652,7 +2652,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
      * WUDiInstallPatchComplete. */
     #define PatchSentCount   lbl_8055DC39_orphan
     #define PatchTotalCount  lbl_8055DC3A_orphan
-    #define PatchData        lbl_80313600
+    #define PatchData        lbl_80313600_orphan
     #define DownloadOffset   lbl_8055DC40
     #define DownloadTotal    lbl_8055DC44
     #define DownloadHeader   lbl_8055DC3C
