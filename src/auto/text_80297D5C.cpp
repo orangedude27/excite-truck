@@ -1949,7 +1949,7 @@ extern "C" void transformTwoPoints(int outBase, int slotIndex, void *xform)
   }
 }
 extern "C" int ExhaustTorchMan_init(void *arg0);
-extern "C" void fn_8029B1B8(void *);
+extern "C" void initBackfireTextures(void *);
 extern "C" void *getNoteTrack(int);
 extern "C" int fn_80287E20(void *, const char *);
 extern "C" void *fn_80287E80(void *, const char *);
@@ -1957,7 +1957,7 @@ extern "C" char attrExhaustTorchSize[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Initializes the "ExhaustTorchMan" object: loads the backfire textures (fn_8029B1B8),
+/* Initializes the "ExhaustTorchMan" object: loads the backfire textures (initBackfireTextures),
  * then sets each note track's exhaust/torch size slot (at +0x1C0, stride 4) to 1.0,
  * overriding it with the engine object's "exhaust_torch_size" when the track has an
  * "engine" property, and finally clears the object's base storage (fn_8029AEE8). */
@@ -1980,7 +1980,7 @@ extern "C" int ExhaustTorchMan_init(void *torches) {
     int trackIndex;
     void *trackObj;
     register float defaultSize;
-    fn_8029B1B8(torches);
+    initBackfireTextures(torches);
     trackCount = getTrackCount();
     defaultSize = lbl_80564590; /* 1.0f */
     sizeSlot = torches;
@@ -2126,7 +2126,7 @@ extern int lbl_8055CA84, lbl_8055CA88;
 extern const char lbl_8034951C[], lbl_80349550[];
 #pragma dont_inline on
 /* Initializes backfire texture handles, validates size/shift params, and caches derived constants. */
-extern "C" void fn_8029B1B8(void* arg0) {
+extern "C" void initBackfireTextures(void* arg0) {
     char* p = (char*)arg0;
     *(int*)(p + 0x1E4) = RegisterTextureByName(lbl_8055CA84, 0); /* "bfface.tex" */
     *(int*)(p + 0x1E8) = RegisterTextureByName(lbl_8055CA88, 0); /* "bfedge.tex" */
