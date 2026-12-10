@@ -104,7 +104,7 @@ extern float diameterToRadius;
 extern float lbl_80562F18;
 extern char sKeyTireDiameter[];
 extern char sKeyRimDiameter[];
-extern int lbl_8055B0C0;
+extern int sKeyWidth;
 extern void *MRModel_LoadModel(void);
 extern int MRModel_ReleaseResource(void *);
 extern int mrModelRegisterNameOverrides(void *, int);
@@ -183,7 +183,7 @@ extern "C" void readWheelModDimensions(void *out, void *source) {
     *(float *)((char *)out + 0x18) = value * diameterToRadius;
     value = object->v7((int)&sKeyRimDiameter) * inchesToMeters;
     *(float *)((char *)out + 0x1C) = value * diameterToRadius;
-    value = object->v7((int)&lbl_8055B0C0) * inchesToMeters;
+    value = object->v7((int)&sKeyWidth) * inchesToMeters;
     *(float *)((char *)out + 0x24) = lbl_80562F18;
     *(float *)((char *)out + 0x20) = value;
 }
@@ -556,7 +556,7 @@ extern "C" void initWheelMod(int wheel, const char *className) {
 extern float inchesToMeters;
 extern float diameterToRadius;
 extern float lbl_80562F18;
-extern int lbl_8055B0C0;
+extern int sKeyWidth;
 extern int wheelModTable;
 extern int wheelModCount;
 int stricmp(const char *, const char *);
