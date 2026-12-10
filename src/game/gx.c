@@ -696,7 +696,7 @@ void initGraphicsSubsystem(void) {
     extern unsigned char gFadeMode;
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
-    extern unsigned long lbl_8055FDAC;
+    extern unsigned long gGxRecordIndex;
     extern void fn_802CF830(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
     extern void fn_802D8D1C(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
@@ -735,7 +735,7 @@ void initGraphicsSubsystem(void) {
     gGxDynamicOffset = zero;
     buffer = operatorNewArray((void *)0x26010, base + 0x2B0);
     gGxRecordTable = constructNewArray(buffer, fn_802CF830, 0, 0x4C, 0x800);
-    lbl_8055FDAC = zero;
+    gGxRecordIndex = zero;
     fn_802D8D1C();
     fn_80127468();
     buffer = operatorNewArray((void *)0x300000, base + 0x2BC);
@@ -1199,7 +1199,7 @@ extern void HomeMenu_beginFrame(void*);
 }
 
 extern unsigned long lbl_8055FD44;
-extern unsigned long lbl_8055FDAC;
+extern unsigned long gGxRecordIndex;
 extern void fn_802D0C98(void);
 extern void gxSetViewportFromRenderTarget(void);
 #pragma peephole off
@@ -1208,7 +1208,7 @@ extern void gxSetViewportFromRenderTarget(void);
  * the dynamic-data ring index and the FIFO threshold-exceeded flag. */
 void HomeMenu_endFrame(void) {
 #define sFrameCounter  lbl_8055FD44
-#define sDynDataIndex  lbl_8055FDAC
+#define sDynDataIndex  gGxRecordIndex
 #define sThresholdFlag lbl_8055FE39
     int zero = 0;
     sFrameCounter = zero;
@@ -1490,7 +1490,7 @@ int fn_802D0514(const void *source)
 {
   unsigned int b;
   unsigned int __rise;
-  extern unsigned long lbl_8055FDAC;
+  extern unsigned long gGxRecordIndex;
   extern void *gGxRecordTable;
   register unsigned int *src;
   register unsigned char *dst;
@@ -1504,7 +1504,7 @@ int fn_802D0514(const void *source)
   unsigned char *temp;
   unsigned int temp2;
   
-  index = (int) lbl_8055FDAC;
+  index = (int) gGxRecordIndex;
   if (index >= 0x800)
   {
     return 0;
@@ -1516,7 +1516,7 @@ int fn_802D0514(const void *source)
   dst = temp;
   a_1 = temp2;temp2=0;
   next = index + 1;
-  lbl_8055FDAC = next;
+  gGxRecordIndex = next;
   *((unsigned int *) (dst + 0)) = a_1;
   index = src[2];
   *((unsigned int *) (dst + 4)) = b;
