@@ -242,7 +242,6 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
 
 /* Row layout in pixels.  The text sizes are divided by the font's own
  * height (byte 4 of the font object) to get the drawer's scale. */
-#define UNLOCK_ROWS       3            /* rows drawn per frame */
 #define unl_row_step      lbl_80563824 /* 33.0 from one row to the next */
 #define unl_name_dy       lbl_80563810 /* 3.0: label above the row anchor */
 #define unl_desc_dy       lbl_80563814 /* 4.0: description below it */
