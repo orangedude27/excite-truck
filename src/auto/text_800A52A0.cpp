@@ -3091,23 +3091,23 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   return 0;
 }
 
-extern "C" s32 fn_800A8AD4(void *arg0, void *arg1) {
+extern "C" s32 fn_800A8AD4(void *volume, void *pageList) {
     /* Flush all in-use pages in a circular cache-page list, returning the first flush error. */
-    void *head = arg1;
-    void *node = arg1;
-    u16 flags = *(u16 *)arg1;
+    void *head = pageList;
+    void *node = pageList;
+    u16 flags = *(u16 *)pageList;
     s32 result = 0;
     s32 cfg;
     if ((flags & 1) == 0)
         return 0;
-    cfg = *(s32 *)((u8 *)arg0 + 0x1624);
+    cfg = *(s32 *)((u8 *)volume + 0x1624);
     if ((cfg & 1) || ((cfg & 4) && (flags & 4)))
         return 0;
     do {
         s32 t;
         if ((*(u16 *)node & 1) == 0)
             break;
-        t = flushDirtyBlock(arg0, node);
+        t = flushDirtyBlock(volume, node);
         if (t != 0 && result == 0)
             result = t;
         node = *(void **)((u8 *)node + 0x20);
