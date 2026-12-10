@@ -45,7 +45,7 @@ __declspec(section ".sdata") extern char lbl_8055BAB8[];
 extern s32 sanitizeIdentName(void);
 extern s32 fn_8023D1C0(void);
 extern s32 fn_8023C958(void);
-extern s32 fn_8000DA80(void);
+extern s32 clearIdentSlots(void);
 extern s32 fn_8023C94C(void);
 extern s32 fn_802E4A10(void);
 extern s32 fn_8023D4B8(void);
@@ -157,7 +157,7 @@ void fn_80239AC0(void)
             fn_8023C958();
             break;
         case 8:
-            fn_8000DA80();
+            clearIdentSlots();
             done = 1;
             break;
         case 7:
@@ -369,7 +369,7 @@ void fn_80239F74(void) {
     extern void setIntOption(s32, void *, s32);
     extern s32 fn_8027B8C0(s32), hasTrackMusicSongs(void), trackMusicSetSlotStates(s32);
     extern s32 fn_802E8D84(void), writeMemCardSaveImage(void);
-    extern s32 clearEventPathGroups(void), fn_8000DA80(void), initPlayerGroupEventEntries(void);
+    extern s32 clearEventPathGroups(void), clearIdentSlots(void), initPlayerGroupEventEntries(void);
     extern s32 fn_8026311C(void), startCredits(s32, s32, s32);
     extern s32 freeNewArrayBlock(s32), releaseFontBlock(s32);
     extern s32 lbl_803410D8, sVideoListCustomVTable;
@@ -557,7 +557,7 @@ void fn_80239F74(void) {
             continue;
         case 8:
             clearEventPathGroups();
-            fn_8000DA80();
+            clearIdentSlots();
             initPlayerGroupEventEntries();
             flag = 0;
             continue;

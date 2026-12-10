@@ -10,7 +10,7 @@ extern int fn_801284E8(const char *, int);
 extern void MemcardRegisterChunk(int, int, int, int, void *);
 extern void resetIdentInfoTable(void);
 extern void selectIdentSlot(int);
-extern void fn_8000DA80(void);
+extern void clearIdentSlots(void);
 extern void handleIdentInfoEvent(int);
 extern int lbl_8055D468;  /* IdentInfo: the allocated block the slot table lives in */
 extern unsigned char lbl_8034F650[];
@@ -72,7 +72,7 @@ void fn_8000D8C8(void) {
     resetIdentInfoTable();
     for (id = 3; id >= 0; id--) {
         selectIdentSlot(id);
-        fn_8000DA80();
+        clearIdentSlots();
     }
 }
 #pragma pop
@@ -150,7 +150,7 @@ copy:
     #undef gIdentInfoSlots
 }
 #pragma pop
-void fn_8000DA80(void) {
+void clearIdentSlots(void) {
     int *entry;
     int i;
 

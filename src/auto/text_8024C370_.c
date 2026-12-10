@@ -6,7 +6,7 @@ extern unsigned int fn_8024C768(void);
 extern signed char lbl_8055F2C8;
 int fn_8024CEF0(void);
 extern int selectIdentSlot(int);
-extern void fn_8000DA80(void);
+extern void clearIdentSlots(void);
 extern char *getIdentName(int); /* per-slot display name, 0x12 bytes */
 extern void nameCurrentIdentSlot(void *);
 extern int fn_802E8D84(void);
@@ -119,7 +119,7 @@ int fn_8024C524(void) {
 }
 #pragma dont_inline reset
 void writeMemCardSaveImage(void);
-void fn_8000DA80(void);
+void clearIdentSlots(void);
 int showNameEnterDialog(void *, int);
 extern int gSelectedIdentSlotName;
 extern char lbl_80343F78[];
@@ -147,7 +147,7 @@ int selectIdentSlotForUse(int slot) {
         s.h = 0;
         if (showNameEnterDialog(&s, 0x12) != 0) {
             selectIdentSlot(slot);
-            fn_8000DA80();
+            clearIdentSlots();
             nameCurrentIdentSlot(&s);
             writeMemCardSaveImage();
             refreshIdentSlotDisplay();
@@ -647,7 +647,7 @@ void fn_8024CF60(void) {
     int slot;
     if (fn_8024CF38(&slot) != 0) {
         selectIdentSlot(slot);              /* make this identity the current one */
-        fn_8000DA80();                  /* clear its registered save blocks */
+        clearIdentSlots();                  /* clear its registered save blocks */
         nameCurrentIdentSlot(getIdentName(slot)); /* mark it in use, named after the slot */
         if (fn_802E8D84() != 0)
             fn_802E7128();              /* build and write the memory-card image */
