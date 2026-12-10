@@ -1010,34 +1010,37 @@ s32 fn_800151D4(void) { return 1; }
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 drawRaceWarnings(void *arg0) {
-    class Obj {
+/* Draw the session's HUD warning texts: "reset" when the reset-warning mask bit
+   is set and the truck reports a reset (the word at truck+0x2C0 has bit 0x10),
+   and "wrong_way" when the wrong-way mask bit is set and the player's standing
+   entry has bit 0x2; returns 1 when the wrong-way warning was drawn. */
+extern "C" s32 drawRaceWarnings(void *overlay) {
+    class MessageLayout {
     public:
         virtual void v0();
-        virtual void v3(void *);
+        virtual void showWarning(const char *);
     };
-    s32 result;
-    void *manager = lbl_8055D350;
-    void *obj;
+    s32 wrongWay;
+    RaceSession *session = gSession;
+    void *messageObj;
 
-    /* Check manager/state flags and invoke object handlers (reset/wrong-way) when conditions match. */
-    if ((*(u32 *)((u8 *)manager + 0x20) & 0x400) &&
-        (*(u32 *)((u8 *)*(void **)((u8 *)manager + 0x2C) + 0x2C0) & 0x10)) {
-        obj = *(void **)((u8 *)arg0 + 0x50);
-        ((Obj *)obj)->v3(lbl_80558BBC);
+    if ((session->hudMask & HUD_RESETWARN) &&
+        (*(u32 *)((u8 *)session->truck + 0x2C0) & 0x10)) {
+        messageObj = *(void **)((u8 *)overlay + 0x50);
+        ((MessageLayout *)messageObj)->showWarning((const char *)MSG_RESET);
         drawEntryText();
     }
 
-    manager = lbl_8055D350;
-    result = 0;
-    if ((*(u32 *)((u8 *)*(void **)((u8 *)manager + 0x30)) & 4) && (*(u32 *)((u8 *)manager + 0x20) & 0x200)) result = 1;
-    if (result) {
-        obj = *(void **)((u8 *)arg0 + 0x50);
-        ((Obj *)obj)->v3(lbl_802FCDB4);
+    session = gSession;
+    wrongWay = 0;
+    if ((*(u32 *)session->standing & 4) && (session->hudMask & HUD_WRONGWAY)) wrongWay = 1;
+    if (wrongWay) {
+        messageObj = *(void **)((u8 *)overlay + 0x50);
+        ((MessageLayout *)messageObj)->showWarning((const char *)MSG_WRONGWAY);
         drawEntryText();
     }
 
-    return result;
+    return wrongWay;
 }
 #pragma pop
 extern f32 getPictureWidth(void *, s32);
