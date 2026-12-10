@@ -28,6 +28,7 @@ struct LoopItem_80207E70 {
     virtual int f6();
     virtual int f7();
 };
+typedef struct LoopItem_80207E70 LoopItem;
 #pragma cplusplus reset
 
 extern void fn_80208408(void *, void *);
