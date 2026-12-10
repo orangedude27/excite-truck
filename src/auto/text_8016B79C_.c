@@ -2679,7 +2679,7 @@ void fn_8016FF98(void *container) {
 s32 fn_8016FFE4(void) { return 0x1408; /* fixed constant 0x1408 (5128) */ }
 
 extern void *fn_8000AC38(void);
-extern char lbl_80330DF4[];
+extern char fmt_start_pos[];
 __declspec(section ".sdata") extern char lbl_8055A270[];
 __declspec(section ".sdata") extern char lbl_8055A278[];
 extern float lbl_80561980;
@@ -2847,7 +2847,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
   manager = *((void **) (((char *) fn_8000AC38()) + 0x20));
   if (manager != 0)
   {
-    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(placeName, 0x10, lbl_80330DF4, startPosIndex);
+    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(placeName, 0x10, fmt_start_pos, startPosIndex);
     startPosObj = ((ObjInner_FFEC *) manager)->i21(placeName);
     if (startPosObj != 0)
     {
