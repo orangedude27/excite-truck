@@ -1239,14 +1239,14 @@ extern char lbl_8032F72C[];
 #pragma dont_inline on
 s32 fn_80161D50(void) {
     /* Sum fn_8016208C over all items whose virtual test against "mandatory"
-     * (lbl_8032F72C) matches, iterating indices 0..fn_80161ECC()-1. */
+     * (lbl_8032F72C) matches, iterating indices 0..countTutorialContests()-1. */
     register s32 itemCount;
     register s32 total;
     register s32 index;
     register void *item;
     s32 matched;
 
-    itemCount = fn_80161ECC();
+    itemCount = countTutorialContests();
     total = 0;
     index = 0;
     goto test_loop;
@@ -1276,8 +1276,8 @@ extern const char lbl_8032F738[];
 /* Compute the total data size for all valid tutorial levels and store it in the "tutorial_level" setting. */
 void fn_80161DE4(void) {
     s32 dataSize;
-    dataSize = fn_801615B4(fn_80161ECC() - 1);
-    fn_80161E40(fn_80161ECC() - 1);
+    dataSize = fn_801615B4(countTutorialContests() - 1);
+    fn_80161E40(countTutorialContests() - 1);
     dataSize = (s32)((char *)fn_8016208C() + dataSize);
     setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, dataSize + 1);
 }
@@ -1302,7 +1302,7 @@ s32 fn_80161E40(s32 targetValue) {
 extern s32 getContestSlotCount();
 extern const char lbl_8032F738[];
 
-int fn_80161ECC(void) {
+int countTutorialContests(void) {
     /* Counts how many consecutive tutorial indices are valid (stops at the first invalid index). */
 #define Tutorial_GetIndex fn_80161E40
     int index = 0;
