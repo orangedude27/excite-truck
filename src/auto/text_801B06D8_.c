@@ -48,7 +48,7 @@ extern u8 lbl_8055E690;
 extern void Abend_Panic(const char *, s32, s32);
 extern char lbl_80335BD8[];
 extern void fn_801B196C(s32, s32);
-extern void fn_801B18B8();
+extern void Deity_launchPathFollow();
 extern void setRacePhase(s32);
 extern s32 getRacePhase(void);
 extern f32 lbl_805625B8;
@@ -963,7 +963,7 @@ extern void initPathFollower(s32, f32 *, f32 *, s32);
 /* Build position/offset parameter arrays from a deity slot's source transform
  * (slot+0x5C, scaled local offsets plus base position) and forward them to the
  * slot's attached handlers at +0x58 and +0x3C. */
-void fn_801B18B8(void *slot, s32 arg1, s32 arg2) {
+void Deity_launchPathFollow(void *slot, s32 arg1, s32 arg2) {
     f32 positionData[5];
     f32 offsetData[2];
     f32 baseY;
@@ -2147,7 +2147,7 @@ extern void fn_801B196C(s32, s32);
 #pragma dont_inline on
 /* Update the deity (AI truck) in the 0x80-byte slot at slotIndex, forwarding arg1/arg2 to its position renderer. */
 void fn_801B30C0(s32 slotIndex, s32 arg1, s32 arg2) {
-    fn_801B18B8((void *)((u8 *)sDeitySlotTable + (slotIndex << 7)), arg1, arg2);
+    Deity_launchPathFollow((void *)((u8 *)sDeitySlotTable + (slotIndex << 7)), arg1, arg2);
 }
 #pragma dont_inline reset
 /* Run one processing pass over the 0x80-byte AI-truck (deity) slot at
