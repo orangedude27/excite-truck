@@ -81,7 +81,7 @@ int fn_801E36F0(int color) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma use_lmw_stmw off
-void fn_801E370C(const float *arg0, int arg1, int arg2)
+void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
 {
   float outbuf[3];
   float inbuf[3];
@@ -425,7 +425,7 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
     matrix[3][0] = tx;
     matrix[3][1] = ty;
     matrix[3][2] = tz;
-    fn_801E370C(&matrix[0][0], arg2, arg3);
+    drawTransformAxisFrame(&matrix[0][0], arg2, arg3);
 }
 #pragma pop
 extern float lbl_8055EA68, lbl_80562CF4;
@@ -538,12 +538,12 @@ void drawFrameAxes(const void *mat, float scale, float width)
   ((LineCall) drawSolidBeam)(((char *) mat) + 0x24, point, 0xFF0000FF, width);
 }
 #pragma pop
-extern void fn_801E370C();
+extern void drawTransformAxisFrame();
 #pragma processor 7400
 #pragma scheduling on
 /* Scale the three basis columns of a 3x4 transform (three axis vectors followed
  * by a translation) by xScale/yScale/zScale, keep the translation, and pass the
- * result to the debug line drawer fn_801E370C with the packed colour `color`. */
+ * result to the debug line drawer drawTransformAxisFrame with the packed colour `color`. */
 void debugDrawScaledTransformAxes(const void *mat, void *color, float xScale, float yScale, float zScale) {
     const float *m = (const float *)mat;
     float scaled[12];
@@ -560,6 +560,6 @@ void debugDrawScaledTransformAxes(const void *mat, void *color, float xScale, fl
     scaled[6] = m[0x06] * zScale;
     scaled[7] = m[0x07] * zScale;
     scaled[8] = m[0x08] * zScale;
-    fn_801E370C(scaled, (int)color, (int)color);
+    drawTransformAxisFrame(scaled, (int)color, (int)color);
 }
 
