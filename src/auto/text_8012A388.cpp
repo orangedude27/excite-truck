@@ -354,13 +354,9 @@ extern "C" s32 findOrAddStreamEntry(void *);
 extern "C" s32 getStreamEntryInfo(s32, s32 *, s32 *);
 #pragma scheduling off
 extern "C" void markLoadRetryAndWait(void) {
-#define sLoadRetryFlag gLoadRetryFlag
-#define waitMs KERNEL_WaitMilliseconds
     /* Raise the load-retry flag and busy-wait 50 ms (0x32) on the millisecond timer. */
-    sLoadRetryFlag = 1;
-    waitMs(0x32);
-#undef waitMs
-#undef sLoadRetryFlag
+    gLoadRetryFlag = 1;
+    KERNEL_WaitMilliseconds(0x32);
 }
 
 static inline void Swap4(u8 *q) {
