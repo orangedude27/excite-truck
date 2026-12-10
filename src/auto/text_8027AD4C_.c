@@ -72,7 +72,7 @@ extern void fn_8001D8B4(void *, long);
 extern long fn_8027CEC4(long);
 extern long fn_8027CF3C(long);
 extern long fn_8027CE4C(long);
-extern long fn_8027CFB4(long);
+extern long getContestGrade(long);
 
 extern char gEventPathGroups[];
 #pragma push
@@ -150,7 +150,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
             ((void (*)(char *, ...))Abend_Panic)(base + 0x98, name);
             return 0;
         }
-        *(long *)(a0 + 0x2C) = fn_8027CFB4((long)name);
+        *(long *)(a0 + 0x2C) = getContestGrade((long)name);
         *(char *)(a0 + 0x10) = fn_8027CEC4((long)name);
         *(char *)(a0 + 0x11) = fn_8027CE4C((long)name);
         *(char *)(a0 + 0x12) = fn_8027CF3C((long)name);
@@ -1800,7 +1800,7 @@ long fn_8027CF3C(long name) {
 }
 
 #pragma cplusplus on
-extern "C" long fn_8027CFB4(long arg0) {
+extern "C" long getContestGrade(long arg0) {
     /* Looks up the grade-table entry for the current context and returns the
        first non-negative value (index 0..4) from its result, or 0 if none. */
     long *entry = findContestEvent(lbl_8055F654, arg0);
