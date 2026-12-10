@@ -734,7 +734,7 @@ struct ShadowDesc {
 };
 
 /* The part of a created object that the factory fills in; composite/animation/sound
- * objects carry more after this (see fn_801F861C and createObstacle). */
+ * objects carry more after this (see createSoundDI and createObstacle). */
 struct PlacedObj {
     char name[0x20];      /* 0x00 "name", copied when the caller asks for it */
     u8 pad20[0x28 - 0x20];
@@ -897,7 +897,7 @@ extern "C" s32 fn_801F85DC(s32 object, s32 deleteFlag) {
 extern "C" void *lbl_8055B2F8;
 extern u8 lbl_8033B3F0[];
 #pragma scheduling invalid_target
-extern "C" void *fn_801F861C(void) {
+extern "C" void *createSoundDI(void) {
     /* Allocate and initialize a SoundDI object (0x10C bytes): set initial/final vtables,
      * default fields, fill the first 0x30 bytes with 0x61, and mark index -1. */
     F92Obj *obj = (F92Obj *)operatorNew(0x10C, &lbl_8055B2F8);
