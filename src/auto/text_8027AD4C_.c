@@ -1024,7 +1024,7 @@ struct EventPathRecord {
 /* Fills one contest-event record: keeps the event id, the parent record's field and
  * the scene object it was read from, reads that object's "contest_name" attribute,
  * then looks the name up in the global contest table to store the contest's id. */
-extern "C" void fn_8027C014(void *recordPtr, long eventId, long parentField, void *object) {
+extern "C" void fillContestEvent(void *recordPtr, long eventId, long parentField, void *object) {
     /* The object the event was read from: slot 0x14 reads a string attribute. */
     class EventObject {
     public:
@@ -1240,7 +1240,7 @@ inner_loop:
             itemCount = ctx->itemCount;
             tableArray_a1 = ctx->tableArray;
             ctx->itemCount = itemCount + 1;
-            fn_8027C014((char *)tableArray_a1 + itemCount * 0x14, arg1, *(long *)(record + 4), innerItem);
+            fillContestEvent((char *)tableArray_a1 + itemCount * 0x14, arg1, *(long *)(record + 4), innerItem);
         }
         innerIndex++;
 fetch_inner:
