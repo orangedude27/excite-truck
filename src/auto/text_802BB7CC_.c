@@ -305,7 +305,7 @@ extern char lbl_8034AAF0[];
 #pragma scheduling invalid_target
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802BBE34(void) {
+void verifyMatMapLayerWeights(void) {
     #define sBadWeightFmt lbl_8034AAF0
     #define sLayerTextures sMatMapLayerTextures
     #define sampleTexture fn_802D972C
@@ -350,7 +350,7 @@ void fn_802BBEE4(void) {
     register int savedState;
     register unsigned char isEnabled;
 
-    fn_802BBE34();
+    verifyMatMapLayerWeights();
     savedState = fn_80128690();
     isEnabled = (unsigned char)savedState;
     if (isEnabled == 0)
