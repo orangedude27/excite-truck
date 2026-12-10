@@ -93,7 +93,7 @@ void MRoll_getPlayerInfo(s32 playerIndex, s32 *outField2, s32 *outField3, s32 *o
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_8001880C(void);
-void fn_8013C804(void);
+void loadCarClassObjects(void);
 void fn_802556BC(void *, s32);
 void *fn_802410F8(void *, s32, s32 *, s32);
 void *MRollContainer_init(void *);
@@ -295,7 +295,7 @@ extern "C" s32 fn_8023FF1C(s32 arg0) {
     s32 running;
 
     fn_8001880C();
-    fn_8013C804();
+    loadCarClassObjects();
     MRollTwoPlayers players(arg0);
 
     widget.vtable = lbl_803425B8;

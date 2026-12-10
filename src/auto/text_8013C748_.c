@@ -100,7 +100,7 @@ extern "C" char lbl_8032C4D0[];
 extern "C" int lbl_8055E188;
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void fn_8013C804(void) {
+extern "C" void loadCarClassObjects(void) {
     /* Load the "carclass.val" search manager, then for each returned object look up
      * its registry entry by name and, unless the entry's type (+4) is 6, store the
      * object pointer at +8. Reports an error if the manager cannot be loaded. */

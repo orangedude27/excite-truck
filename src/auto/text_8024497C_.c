@@ -120,13 +120,13 @@ void *fn_80244BD0(void *obj, s32 freeFlag) {
     return obj;
 }
 
-void fn_8013C804(void);
+void loadCarClassObjects(void);
 void fn_8013C8B8(void);
 s32 KERNEL_GetTimeMs(void);
 extern char lbl_80342ED8[];
 /* Unlockable-list window thunk: load the car classes from "carclass.val" into
  * the class registry so car rows can resolve their display names. */
-void fn_80244C50(void) { fn_8013C804(); }
+void fn_80244C50(void) { loadCarClassObjects(); }
 
 /* Callback that tears down the car-class search manager used for car-name
  * lookups, delegating to fn_8013C8B8 (clear class cache, release the loaded

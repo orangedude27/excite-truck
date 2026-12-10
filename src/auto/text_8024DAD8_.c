@@ -107,7 +107,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern char lbl_8055C0B0;
     extern char lbl_8055C0B8;
     extern char lbl_8055B860;
-    extern void fn_8013C804(void);
+    extern void loadCarClassObjects(void);
     extern void fn_8001880C(void);
     extern void fn_802556BC(void *, s32);
     extern s32 fn_802E4A10(void);
@@ -174,7 +174,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
         }
     }
     *(bool *)(g + 0x1c) = ((ObjV *)obj)->v5() == 1;
-    fn_8013C804();
+    loadCarClassObjects();
     fn_8001880C();
     result = -1;
     fn_802556BC(m.work, 0);
@@ -1126,7 +1126,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
         virtual void m12(); virtual void m13();
         virtual void configure(void *, float);
     };
-    extern void fn_8013C804(void);
+    extern void loadCarClassObjects(void);
     extern void fn_8001880C(void);
     extern void fn_802556BC(void *, s32);
     extern s32 fn_802E4A10(void);
@@ -1154,7 +1154,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     s32 i, count;
     void *object;
     fn_8001880C();
-    fn_8013C804();
+    loadCarClassObjects();
     fn_802556BC(stack+0x320, 1);
     *(s32 *)(stack+0x3f8) = fn_802E4A10();
     fn_8002F53C(stack+0x470, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);

@@ -457,7 +457,7 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
 extern void *lbl_8055D538;
 extern void *lbl_8055D53C;
 extern char lbl_802FCEEC[];
-extern void fn_8013C804(void);
+extern void loadCarClassObjects(void);
 extern void fn_8013C8B8(void);
 extern void checkDuplicateNumbers(void);
 extern void registerDriversAndVehicles(void **);
@@ -473,7 +473,7 @@ extern void Abend_Panic(const char *, ...);
     int foundVehicle, vehicleIndex;
     int vehicleCount;
 
-    fn_8013C804();
+    loadCarClassObjects();
     lbl_8055D54C = 0;
     lbl_8055D550 = 0;
     if (lbl_8055D538 != 0) registerDriversAndVehicles(lbl_8055D538);

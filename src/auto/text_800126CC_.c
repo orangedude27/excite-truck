@@ -24,7 +24,7 @@ extern char resourcesReady;
 extern char eveRecordTable[];
 extern void applyMyoEventCounts(void);
 extern void registerResourceObject(int);
-extern void fn_8013C804(void);
+extern void loadCarClassObjects(void);
 extern void fn_8013C8B8(void);
 extern int fn_8019B3C(void);
 extern int fn_8019B54(void);
@@ -206,7 +206,7 @@ void loadModeResources(int modeId) {
     void *modeInfo;
     int includeObject;
 
-    fn_8013C804();
+    loadCarClassObjects();
     modeInfo = lookupModeInfoEntry(modeId);
     lbl_8055D514 = 0;
     currentGameMode = *(int *)modeInfo;

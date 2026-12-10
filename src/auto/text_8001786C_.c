@@ -559,7 +559,7 @@ void buildEntrySelectionList(void* outList, s32 contextId) {
     extern void applyForceChassisOverride(void*, s32);
     extern void applyCarNameOverrides(void*, s32);
     extern void fn_8013C8B8(void);
-    fn_8013C804();
+    loadCarClassObjects();
     fn_80017944(&baseList);
     extraCount = getEventTargetEntryCount(contextId) - baseList.driverCount;
     BuildEntryPairs((s32 *)&selectedList, extraCount & ~(extraCount >> 31), (s32 *)&baseList);
