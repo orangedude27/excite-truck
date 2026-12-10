@@ -49,6 +49,32 @@ typedef struct Obj801ADB44 {
     u8 unk_0x148[1];
 } Obj801ADB44;
 
+/* Readable aliases (identical layout) used by updateVehicleNodeForces. */
+typedef struct VehicleNode {
+    void *next;       /* +0x00: next node in the vehicle's node list */
+    f32 pos[3];       /* +0x04: node position offset in vehicle space */
+    f32 forceScale;   /* +0x10: scales contact distance into normal force */
+    f32 limitScale;   /* +0x14: scales force magnitude into the drag clamp limit */
+    f32 spin;         /* +0x18: spin rate that biases the normal force */
+    f32 acc[3];       /* +0x1C: acceleration accumulated across updates */
+} VehicleNode;
+
+typedef struct VehicleBody {
+    void **vtbl;        /* +0x00 */
+    u8 pad4[0xC];
+    s32 id;             /* +0x10: 4-char type id; 0x50434152 = "PCAR" (player car) */
+    s32 unk_0x14;       /* +0x14 */
+    u8 pad18[0xC];
+    s32 unk_0x24;       /* +0x24 */
+    u8 pad28[0x14];
+    f32 mtx[9];         /* +0x3C: orientation matrix */
+    f32 org[3];         /* +0x60: world-space origin */
+    u8 rayCtx[0x68];    /* +0x6C: raycast context for raycastQuery */
+    f32 mass;           /* +0xD4: mass parameter (1/mass in the contact solver) */
+    u8 padD8[0x70];
+    u8 inertiaMtx[1];   /* +0x148: inertia matrix for the contact solver */
+} VehicleBody;
+
 static inline void xf_mtx(f32 *out, f32 *in, const f32 *m) {
     if (out == in) {
         f32 m8, m5, m2, m7, m4, m1, m6, m3, m0;
