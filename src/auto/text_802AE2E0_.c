@@ -66,13 +66,15 @@ extern "C" void fn_802AE328(void);
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
 #pragma dont_inline on
-/* Dispatch over the parsed value-file objects (trkefx.val, sh_trkefx.val, race.res/efx.val): lazily parse them on first use, then return the first object whose Accepts(query) passes, calling its Handle(query); 0 if none accepts. */ extern "C" int findParamObject(void *arg) {
-    /* Find the first registered handler that accepts arg and return its result, initializing the list if needed. */
+extern "C" int findParamObject(void *query) {
+    /* Dispatch over the parsed value-file objects (trkefx.val, sh_trkefx.val,
+     * race.res/efx.val): lazily parse them on first use, then return the first
+     * object whose Accepts(query) passes, calling its Handle(query); 0 if none. */
     class Handler {
     public:
-        virtual int Handle(void *arg);
+        virtual int Handle(void *query);
         virtual void Reserved();
-        virtual int Accepts(void *arg);
+        virtual int Accepts(void *query);
     };
     register int offset;
     register int index;
@@ -84,9 +86,9 @@ extern "C" void fn_802AE328(void);
     offset = 0;
     while (index < lbl_804BD8CC[1]) {
         handler = *(Handler * volatile *)((char *)lbl_804BD8CC[0] + offset);
-        if (handler->Accepts(arg)) {
+        if (handler->Accepts(query)) {
             handler = ((Handler **)lbl_804BD8CC[0])[index];
-            return handler->Handle(arg);
+            return handler->Handle(query);
         }
         offset += 4;
         index++;
