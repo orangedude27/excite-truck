@@ -1086,7 +1086,7 @@ extern void *memset(void *, int, unsigned long);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void resetVehicleState(void *arg0) {
+extern "C" void resetVehicleState(void *veh) {
     struct Obj18 {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void *v18();
@@ -1108,11 +1108,10 @@ extern "C" void resetVehicleState(void *arg0) {
         virtual void d0(); virtual void d1();
         virtual void v10();
     };
-    struct Vec3 { float x, y, z; };
-    struct CarArr {
+    struct TrailArrays {
         unsigned char pad00[0x5fc];
-        Vec3 arrA[0xa2];
-        Vec3 arrB[0xa2];
+        V3 arrA[0xa2];
+        V3 arrB[0xa2];
     };
     struct Slot80 {
         unsigned char pad00[0x0c];
@@ -1124,7 +1123,7 @@ extern "C" void resetVehicleState(void *arg0) {
         unsigned char pad79[0x03];
         int i7c;
     };
-    struct Slot74 {
+    struct WheelSlot {
         float f00, f04, f08, f0c;
         float f10, f14, f18, f1c;
         char c20;
@@ -1139,8 +1138,11 @@ extern "C" void resetVehicleState(void *arg0) {
         int i70;
     };
 
-    int i;
-    char *p = (char *)arg0;
+    int n;
+    char *p = (char *)veh;
+    /* Reset the vehicle's simulation state to defaults: zero physics/tuning fields,
+     * clear the trail arrays, reset the wheel slots, then re-run start placement
+     * and scene sync. Called from the vehicle-creation paths. */
     *(float *)(p + 0x5e4) = 0.0f;
     updateVehicleScale(p, 1.0f);
     *(float *)(p + 0x5ec) = 0.0f;
@@ -1233,15 +1235,15 @@ extern "C" void resetVehicleState(void *arg0) {
     *(float *)(p + 0x26bc) = 0.0f;
     ((void (*)(int, void *))fn_801BDA74)(*(int *)(p + 0x1ec), p + 0x32c);
 
-    CarArr *ca = (CarArr *)p;
-    for (i = 0; i < 0xa2; i++) {
-        memset(&ca->arrA[i], 0, sizeof(Vec3));
-        ca->arrA[i].x = 0.0f;
-        ca->arrA[i].y = 0.0f;
-        ca->arrA[i].z = 0.0f;
-        ca->arrB[i].x = 0.0f;
-        ca->arrB[i].y = 0.0f;
-        ca->arrB[i].z = 0.0f;
+    TrailArrays *ca = (TrailArrays *)p;
+    for (n = 0; n < 0xa2; n++) {
+        memset(&ca->arrA[n], 0, sizeof(V3));
+        ca->arrA[n].x = 0.0f;
+        ca->arrA[n].y = 0.0f;
+        ca->arrA[n].z = 0.0f;
+        ca->arrB[n].x = 0.0f;
+        ca->arrB[n].y = 0.0f;
+        ca->arrB[n].z = 0.0f;
     }
 
     for (int i = 0; i < 18; i++) {
@@ -1262,7 +1264,7 @@ extern "C" void resetVehicleState(void *arg0) {
     *(int *)(p + 0x1e40) = 0;
 
     for (int i = 0; i < 4; i++) {
-        Slot74 *s = (Slot74 *)(p + 0x23ac) + i;
+        WheelSlot *s = (WheelSlot *)(p + 0x23ac) + i;
         s->f08 = 0.0f;
         s->f04 = 0.0f;
         s->f00 = 0.0f;
