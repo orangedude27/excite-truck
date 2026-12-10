@@ -19,7 +19,7 @@ extern void createTextureManager(void);
 extern void Abend_Log(const char *, ...);
 extern int setLightmapTexture(int);
 extern int lightmapTextureSlot;
-extern char lbl_8034B5F0[];
+extern char sTextureStillInUseMsg[];
 void releaseTextureRef(int);
 void destroyTextureManager(void);
 int freeNewArrayBlock(int);
@@ -113,7 +113,7 @@ void initTextureState(void) {
     byteOffset = 0;
     do {
         if (*(int *)(gTextureSlotTable + byteOffset) != 0)
-            Abend_Panic(lbl_8034B5F0, slotIndex, gTextureSlotTable + byteOffset + 4);
+            Abend_Panic(sTextureStillInUseMsg, slotIndex, gTextureSlotTable + byteOffset + 4);
         slotIndex++;
         byteOffset += 0x4C;
     } while (slotIndex < 0x200);
@@ -2058,7 +2058,7 @@ extern void Abend_Panic(const char *, ...);
 extern char texMsgBadExtractionName[];
 
 extern int lightmapTextureSlot;
-extern char lbl_8034B5F0[];
+extern char sTextureStillInUseMsg[];
 void releaseTextureRef(int);
 void destroyTextureManager(void);
 int freeNewArrayBlock(int);
