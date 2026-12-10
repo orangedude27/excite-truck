@@ -1951,7 +1951,7 @@ extern s32 sScreenWidth;
 extern s32 sScreenHeight;
 /* Adjust the selected item's lower value by the step for deltaIndex, clamping it
  * between 0.05f and the item's upper value, and mark it dirty if it changes. */
-s32 fn_802B825C(s32 deltaIndex) {
+s32 adjustSelectedDebugLowerValue(s32 deltaIndex) {
     struct { s32 pad[2]; float *values; } result;
     float *values;
     float clampedValue;
