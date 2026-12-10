@@ -631,7 +631,7 @@ extern "C" void writeControlBindingText(char *dst, int len, const char *keySpec)
 #pragma cplusplus off
 #pragma dont_inline reset
 
-void fn_801A7F8C(void) {
+void reenableKeyboardInput(void) {
     /* Re-enable keyboard input by clearing the flag that makes fn_801A7F98
      * ignore keyboard scan codes; called when a session starts and ends. */
     extern char lbl_8055E5C8;

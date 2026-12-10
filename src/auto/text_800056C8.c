@@ -1183,7 +1183,7 @@ void fn_80006D30(void) {
 #pragma scheduling on
 
 extern void Tips_LoadCameraSequence(void);
-extern void fn_801A7F8C(void);
+extern void reenableKeyboardInput(void);
 extern void fn_800054E0(void);
 extern void initUiFontHandles(void *);
 extern void fn_8000F884(void);
@@ -1242,7 +1242,7 @@ extern "C" void startupGameManagers(void) {
         virtual void hook() = 0; /* +0xF8 */
     };
     Tips_LoadCameraSequence();
-    fn_801A7F8C();
+    reenableKeyboardInput();
     fn_800054E0();
     initUiFontHandles((u8 *)names + 0x1EC);   /* "uifnt_o.gtx": the HUD's font texture */
     fn_8000F884();
@@ -1451,7 +1451,7 @@ loop_test:
     fn_8000FB44();
     fn_800120BC();
     fn_8000F158();
-    fn_801A7F8C();
+    reenableKeyboardInput();
     fn_80020430();
 }
 #pragma cplusplus off
