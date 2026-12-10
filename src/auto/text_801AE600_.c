@@ -301,7 +301,7 @@ int compareFloatsWithEpsilon(float a, float b) {
 /* Compare two race-result indices by placement for qsort: sort non-disqualified
  * entries by their recorded rank key, break ties by race time, and push
  * disqualified or missing entries to the end. */
-int compareRaceResultsByPlacing(const void *left, const void *right) {
+/* qsort comparator over race-result indices: rank key first, race time as tiebreak, disqualified or missing entries last. */ int compareRaceResultsByPlacing(const void *left, const void *right) {
     int leftIndex = *(const int *)left;
     int rightIndex = *(const int *)right;
     RaceResult *leftResult = (RaceResult *)getRaceResultByIndex(leftIndex);
