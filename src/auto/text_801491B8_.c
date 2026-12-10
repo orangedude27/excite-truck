@@ -4429,7 +4429,7 @@ void *fn_801538E4(void *entry) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void drawPlayerRaceEntry(void *owner, long playerIndex) {
+/* Betamaster virtual: notify via vtable slot 0x88 when the +0x9E0 flag is set, else prepare the racer-count-selected race layout and draw the player's race entry at +0x9E4. */ extern "C" void drawPlayerRaceEntry(void *owner, long playerIndex) {
     struct FlagOwner {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -4449,8 +4449,8 @@ extern "C" void drawPlayerRaceEntry(void *owner, long playerIndex) {
     extern long GetPlayerCarIndex(long);
     extern long fn_8014AFD4(void *, void *, long);
     extern long fn_801CB7BC(long);
-    void *manager;
-    long base;
+    void *layout;
+    long carBase;
     long entry;
     unsigned char flag;
     /* If owner's flag at +0x9E0 is set, notify it (vtable slot 0x88) and stop;
@@ -4463,18 +4463,18 @@ extern "C" void drawPlayerRaceEntry(void *owner, long playerIndex) {
         return;
     }
     if (GetRacerCount() == 2)
-        manager = (void *)*(volatile long *)&raceLayout2P;
+        layout = (void *)*(volatile long *)&raceLayout2P;
     else
-        manager = (void *)*(volatile long *)&raceLayout1P;
-    ((Manager *)manager)->prepare();
-    base = (long)owner + GetPlayerCarIndex(playerIndex) * 0xC0;
-    entry = base + 0x9E4;
+        layout = (void *)*(volatile long *)&raceLayout1P;
+    ((Manager *)layout)->prepare();
+    carBase = (long)owner + GetPlayerCarIndex(playerIndex) * 0xC0;
+    entry = carBase + 0x9E4;
     if (entry != 0) {
         if (GetRacerCount() == 2)
-            manager = (void *)*(volatile long *)&raceLayout2P;
+            layout = (void *)*(volatile long *)&raceLayout2P;
         else
-            manager = (void *)*(volatile long *)&raceLayout1P;
-        fn_8014AFD4((void *)entry, manager, playerIndex);
+            layout = (void *)*(volatile long *)&raceLayout1P;
+        fn_8014AFD4((void *)entry, layout, playerIndex);
         fn_801CB7BC(0);
     }
 }
