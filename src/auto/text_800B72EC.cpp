@@ -11078,14 +11078,14 @@ extern "C" s32 fn_800D1EA8(void *remoteSpk, s32 channel);
 extern void *lbl_8055DDBC;
 extern "C" void __VprintfThunk(const char *, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void *, void *, const char *, void *);
-extern "C" void fn_800D1EC4(const char *fmt, ...);
+extern "C" void dbPrintf(const char *fmt, ...);
 
 
 struct Fn800D1F7CStringTable { const char header[0x28]; const char summary[0x20]; const char node[1]; };
 extern "C" const char lbl_8031E9D0[];
 extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597D8[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597DC[]; }
-extern "C" void fn_800D1EC4(const char *, ...);
+extern "C" void dbPrintf(const char *, ...);
 extern "C" s32 fn_800D3824(void);
 extern "C" s32 fn_800D40B4(s32, s32, s32, void *, void *);
 extern "C" s32 MapFile_Exists__Q26nw4hbm2dbFv(void);

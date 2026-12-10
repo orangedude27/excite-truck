@@ -5174,7 +5174,7 @@ extern "C" s32 fn_800D1EA8(void *remoteSpk, s32 channel) {
 extern void *lbl_8055DDBC;
 extern "C" void __VprintfThunk(const char *, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void *, void *, const char *, void *);
-extern "C" void fn_800D1EC4(const char *fmt, ...) {
+extern "C" void dbPrintf(const char *fmt, ...) {
     va_list vlist;
     va_start(vlist, fmt);
     void *console = lbl_8055DDBC;
@@ -5190,7 +5190,7 @@ struct Fn800D1F7CStringTable { const char header[0x28]; const char summary[0x20]
 extern "C" const char lbl_8031E9D0[];
 extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597D8[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597DC[]; }
-extern "C" void fn_800D1EC4(const char *, ...);
+extern "C" void dbPrintf(const char *, ...);
 extern "C" s32 fn_800D3824(void);
 extern "C" s32 fn_800D40B4(s32, s32, s32, void *, void *);
 extern "C" s32 MapFile_Exists__Q26nw4hbm2dbFv(void);
@@ -5204,8 +5204,8 @@ extern "C" void fn_800D1F7C(s32 *arg0, s32 arg1) {
     u32 temp_r28;
     u32 var_r27;
     s32 var_r0;
-    fn_800D1EC4(messages->header + 0);
-    fn_800D1EC4(messages->summary);
+    dbPrintf(messages->header + 0);
+    dbPrintf(messages->summary);
     var_r27 = 0;
 loop_1:
     if (arg0 == 0)
@@ -5214,7 +5214,7 @@ loop_1:
         goto done;
     if (((u32)arg0 & 0x80000000) == 0)
         goto done;
-    fn_800D1EC4(messages->node, arg0, *(s32 *)arg0, *((s32 *)arg0 + 1));
+    dbPrintf(messages->node, arg0, *(s32 *)arg0, *((s32 *)arg0 + 1));
     temp_r28 = (u32)*((s32 *)arg0 + 1);
     if (MapFile_Exists__Q26nw4hbm2dbFv() == 0) {
         var_r0 = 0;
@@ -5223,14 +5223,14 @@ loop_1:
     } else {
         typedef s32 (*CheckFn)(s32, s32, s32);
         if (((CheckFn)MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl)(temp_r28, (s32)scratch, 0x104) != 0) {
-            fn_800D1EC4(lbl_805597D8, scratch);
+            dbPrintf(lbl_805597D8, scratch);
             var_r0 = 1;
         } else {
             var_r0 = 0;
         }
     }
     if (var_r0 == 0)
-        fn_800D1EC4(lbl_805597DC);
+        dbPrintf(lbl_805597DC);
     var_r27 += 1;
     arg0 = (s32 *)*(s32 *)arg0;
     if (var_r27 < 0x10)
