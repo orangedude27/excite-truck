@@ -1631,48 +1631,57 @@ void fn_802D0610(int arg0)
   }
   lbl_8055FD8C = arg0;
 }
-void fn_802D07E4(char* arg0, int arg1) {
-    extern unsigned long lbl_8055D0B8;
-    extern int lbl_8055D0BC;
-    extern int lbl_8055D0C0;
-    extern signed char lbl_8055FD90;
-    extern unsigned char lbl_804C9830[];
-    extern int lbl_804C9760[];
-    extern char lbl_8034C0EC[], lbl_8034C108[];
-    extern void fn_802E30C8(const char*, ...);
-    unsigned char *src = (unsigned char *)arg0;
-    register unsigned char c;
-    register int count;
-    register unsigned char *dst;
-    if ((int)lbl_8055D0B8 >= 0) {
-        do { fn_802E30C8(lbl_8034C0EC); } while (0);
-        lbl_8055D0B8 = lbl_8055D0BC * lbl_8055D0C0;
-        return;
-    }
-    lbl_8055FD90 = 1;
-    dst = lbl_804C9830;
-    count = 0x100;
+void fn_802D07E4(char *arg0, int arg1)
+{
+  extern unsigned long tileCaptureIndex;
+  extern int gTileGridWidth;
+  extern int gTileGridHeight;
+  extern signed char lbl_8055FD90;
+  extern unsigned char lbl_804C9830[];
+  extern int gXfbBlock[];
+  extern char lbl_8034C0EC[];
+  extern char lbl_8034C108[];
+  extern void Abend_Log(const char *, ...);
+  unsigned char *src = (unsigned char *) arg0;
+  register unsigned char c;
+  register int count;
+  register unsigned char *dst;
+  if (((int) tileCaptureIndex) >= 0)
+  {
+    Abend_Log(lbl_8034C0EC);
+    tileCaptureIndex = gTileGridWidth * gTileGridHeight;
+    return;
+  }
+  lbl_8055FD90 = 1;
+  dst = lbl_804C9830;
+  count = 0x100;
+  goto copy;
+  dec:
+  count -= 1;
+
+  if (count > 0)
+  {
     goto copy;
-dec:
-    count -= 1;
-    if (count > 0) {
-        goto copy;
-    }
-    dst[-1] = 0;
-    goto done;
-copy:
-    c = *src;
-    src += 1;
-    *dst = c;
-    dst += 1;
-    if ((signed char)c != 0) {
-        goto dec;
-    }
-done:
-    if (arg1 != 0) {
-        fn_802E30C8(lbl_8034C108, lbl_8055D0BC * lbl_804C9760[2], lbl_8055D0C0 * lbl_804C9760[3], lbl_804C9760, lbl_8055D0BC);
-        lbl_8055D0B8 = 0;
-    }
+  }
+  dst[-1] = 0;
+  goto done;
+  copy:
+  c = *src;
+
+  src += 1;
+  *dst = c;
+  dst += 1;
+  if (((signed char) c) != 0)
+  {
+    goto dec;
+  }
+  done:
+  if (arg1 != 0)
+  {
+    Abend_Log(lbl_8034C108, gTileGridWidth * gXfbBlock[2], gTileGridHeight * gXfbBlock[3]);
+    tileCaptureIndex = 0;
+  }
+
 }
 extern unsigned char lbl_8055FD78;
 extern int GXSetCullMode(int);
