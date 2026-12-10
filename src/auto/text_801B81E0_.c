@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-/* The current arena-event master object ("amaster"): fn_801B826C installs the one
+/* The current arena-event master object ("amaster"): initArenaEvent installs the one
  * fn_801B81E0 built for the arena event, or the "null_amaster" null object.  The
  * wrappers in this file forward to its vtable (see struct ArenaMaster); it is 0
  * between fn_801B832C (shut down) and the next event. */
@@ -93,7 +93,7 @@ struct Dummy_801B8318 {
     virtual void f58();
     virtual void f59();
 };
-              /* The arena-event "master" object lbl_8055E744 points at.  fn_801B826C picks it
+              /* The arena-event "master" object lbl_8055E744 points at.  initArenaEvent picks it
  * by the arena event id at +0x3E8: fn_801B81E0 builds a ZoneMaster (0x180201) or
  * one of the other event masters, and an event that needs none gets the
  * "null_amaster" null object with the empty vtable lbl_8033678C.  MWCC keeps two
@@ -197,7 +197,7 @@ struct Arg_801B826C {
     int f3e4;
     int f3e8;
 };
-extern "C" void fn_801B826C(const Arg_801B826C *arg0)
+extern "C" void initArenaEvent(const Arg_801B826C *arg0)
 {
     int value = arg0->f3e8;
     lbl_8055E74C = value;

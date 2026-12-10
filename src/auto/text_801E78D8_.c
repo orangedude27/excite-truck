@@ -155,7 +155,7 @@ void fn_801E7984(long arg0) {
     createRaceResultTables(arg0); PumpSystemTasks(); fn_80176460(arg0 + 0x3e4, arg0, &sp8);
     if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(arg0);
     fn_801EA1D8(); fn_80287780(arg0); fn_801F4CD8(); fn_801EA31C(arg0 + 0x3e4);
-    fn_801EA394(); fn_801FFB6C(); fn_8000A868(); fn_801B826C(arg0);
+    fn_801EA394(); fn_801FFB6C(); fn_8000A868(); initArenaEvent(arg0);
     fn_80136764(); fn_8013477C(arg0); initStaticGobSubsystem(arg0); fn_80265D8C(arg0);
     fn_8001255C(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
     fn_801FC8DC(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
