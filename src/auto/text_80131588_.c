@@ -808,26 +808,28 @@ extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
   }
 }
 #pragma cplusplus on
-extern "C" float getFloatProperty(void *arg0, s32 arg1) {
-    class Dummy {
+extern "C" float getFloatProperty(void *node, s32 index) {
+    /* Value-table node: virtual slot f0() returns the node's name (used in the
+     * panic message), slot f3() returns the property's raw text value. */
+    class Node {
     public:
         virtual char *f0();
         virtual void f1();
         virtual void f2();
         virtual char *f3();
     };
-    /* Read a 4-byte float property value from the object and byte-swap it; log an error if unavailable. */
+    /* Decode the node's 4-byte base64 text into a float and byte-swap it
+     * (big-endian source); panic with the node name if the text is malformed. */
     float value;
-    float b;
-    char *name = ((Dummy*)arg0)->f3();
-    if (decodeBase64(&value, 4, (const char*)name) != 0) {
-        unsigned char *p = (unsigned char*)&value;
+    char *text = ((Node *)node)->f3();
+    if (decodeBase64(&value, 4, (const char *)text) != 0) {
+        unsigned char *p = (unsigned char *)&value;
         unsigned char t0 = p[0];
         unsigned char t1 = p[1];
         p[0] = p[3]; p[3] = t0;
         p[1] = p[2]; p[2] = t1;
     } else {
-        Abend_Panic(strBadReal64Value, (long)name, arg1, ((Dummy*)arg0)->f0());
+        Abend_Panic(strBadReal64Value, (long)text, index, ((Node *)node)->f0());
     }
     return value;
 }
