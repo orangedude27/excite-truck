@@ -203,7 +203,7 @@ void fn_80246CAC(float volume) {
 #pragma dont_inline reset
 
 extern char textElementVtable[];
-extern void fn_80216CA8(void);
+extern void requestSpeakerRefreshSkip(void);
 extern void runDescriptorUiFlow(void *, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
@@ -241,7 +241,7 @@ void showLogoLayout(void *layoutName) {
     menu[4] = 0;
     menu[0] = layoutAddr;
     menu[1] = (s32)item;
-    fn_80216CA8();
+    requestSpeakerRefreshSkip();
     runDescriptorUiFlow(menu, -999, -999, 1);
 }
 #pragma pop

@@ -100,7 +100,7 @@ extern int fn_8001EF9C(int, int, int, const void *, const void *);
 extern int RegisterTextureByName(void *, int, float);
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern void fn_802368E0(void);
-extern void fn_80216CA8(void);
+extern void requestSpeakerRefreshSkip(void);
 extern int fn_8025921C(void);
 extern void fn_80259740(int, float);
 extern char lbl_803450F8[];
@@ -310,7 +310,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(int *)(((char *)frame + 0x18 - 8)) = lbl_802FA63C[4];
     *(int *)(((char *)frame + 0x14 - 8)) = lbl_802FA63C[3];
     fn_802368E0();
-    fn_80216CA8();
+    requestSpeakerRefreshSkip();
     n = runDescriptorUiFlow((int *)(((char *)frame + 0x08 - 8)), -0x3E7, -0x3E7, 1);
 
     if (button)
@@ -801,7 +801,7 @@ int fn_8025978C(void **arg0)
   fn_802368E0();
   if ((*((u8 *) (((char *) arg0) + 0xC4))) != 0)
   {
-    fn_80216CA8();
+    requestSpeakerRefreshSkip();
   }
   n = runDescriptorUiFlow((int *) (&(*((void **) ((((char *) frame) + 0x14) - 8)))), -0x3E7, -0x3E7, 1);
   result = n;
@@ -2073,7 +2073,7 @@ int handleAchievementRowInput(void *self, int input) {
         if (row->flagC4 == 0) {
             row->soundPending = 1;
             row->soundId = 1;
-            fn_80216CA8();
+            requestSpeakerRefreshSkip();
             break;
         }
         return 0;
@@ -2081,7 +2081,7 @@ int handleAchievementRowInput(void *self, int input) {
         if (row->flagC4 == 0) {
             row->soundPending = 1;
             row->soundId = 2;
-            fn_80216CA8();
+            requestSpeakerRefreshSkip();
             break;
         }
         return 0;

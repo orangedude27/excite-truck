@@ -5,7 +5,7 @@
 extern int fn_80128668();
 extern int fn_8023695C(void *);
 
-extern void fn_80216CA8(void);
+extern void requestSpeakerRefreshSkip(void);
 extern void requestFade(int);
 extern float getPictureHeight(void *, int);
 extern float getPictureWidth(void *, int);
@@ -430,7 +430,7 @@ void updateCreditsTimer(void *obj) {
     extern float getFrameDeltaTime(void);
     extern int creditsGateIsOpen(void);
     extern void requestFadeResult(void *, int);
-    extern void fn_80216CA8(void);
+    extern void requestSpeakerRefreshSkip(void);
     float value;
     float clamped;
     float delta;
@@ -440,7 +440,7 @@ void updateCreditsTimer(void *obj) {
     value = (float)__fabs((double)*(float *)((char *)obj + 0x1C));
     if (value <= s_floatEpsilon[0]) {
         requestFadeResult(obj, 0);
-        fn_80216CA8();
+        requestSpeakerRefreshSkip();
     }
     value = getFrameDeltaTime();
     clamped = *(float *)((char *)obj + 0x18);
@@ -1266,7 +1266,7 @@ void updateFadeInTrail(void) {
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
     if (fn_8023695C(lbl_8055C4A8) == 2) {
-        fn_80216CA8();
+        requestSpeakerRefreshSkip();
         requestFade(0);
     }
 }
@@ -1331,7 +1331,7 @@ void startFadeIn(void)
 #pragma pop
 extern void fn_80236954(void *);
 extern int fn_8023695C(void *);
-extern void fn_80216CA8(void);
+extern void requestSpeakerRefreshSkip(void);
 extern void requestFade(int);
 extern char lbl_803464EC[];
 #define sFadeOutTrailName lbl_803464EC /* "fade_out" trail/achievement name */
@@ -1350,7 +1350,7 @@ void checkFadeOutTrailDone(void) {
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
     if (fn_8023695C(lbl_803464EC) == 2) {
-        fn_80216CA8();
+        requestSpeakerRefreshSkip();
         requestFade(0);
     }
 }
