@@ -118,7 +118,7 @@ void ReloadMixerSettings(void) {
 /* Identity-event callback: keeps the player-specific "player_sfx_vol" setting in sync
  * with the global "effects_volume".  Event 0 resets effects volume to the default,
  * event 3 loads the player's value into effects, events 1/2 copy effects back to the player. */
-void identEventCallback(int playerSlot, int event) {
+/* Identity-event callback: keeps the player's "player_sfx_vol" setting in sync with the global "effects_volume" (0 resets, 3 loads player value, 1/2 copy effects back). */ void identEventCallback(int playerSlot, int event) {
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
 #define CONFIG_KEY_PLAYER_SFX_VOL lbl_8033BF08
 #define OPTIONS_SECTION_SOUND     4
