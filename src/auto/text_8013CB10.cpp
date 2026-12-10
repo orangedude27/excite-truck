@@ -1069,7 +1069,6 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
 }
 #pragma pop
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline off
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
