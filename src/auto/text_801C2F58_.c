@@ -76,7 +76,7 @@ extern f32 sTimelineTimeScale;
 extern s32 lbl_80562954, lbl_80562958, lbl_8056295C, lbl_80562960;
 __declspec(section ".sdata") extern char lbl_8055AB00[], lbl_8055AB08[];
 extern void loadSelectedInterludeFile(void);
-extern void fn_801C6D94(void);
+extern void captureMatrixAndOpenTextEntry(void);
 extern void fn_801C6E40(void);
 extern void fn_801C80E8(void);
 extern void fn_801C811C(void);
@@ -2772,7 +2772,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x20)) = items;
   items[0].name = (void *) (base + 0x730);
-  items[0].callback = (void *) fn_801C6D94;
+  items[0].callback = (void *) captureMatrixAndOpenTextEntry;
   items[0].id = 0x20;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x20)));
@@ -4153,7 +4153,7 @@ void fadeValueTowardMax(s32 *value) {
     }
 }
 
-void fn_801C6D94(void) {
+void captureMatrixAndOpenTextEntry(void) {
     /* Copy a 12-word state block into the working buffer, then enable mode 1. */
     struct MtxCopy {
         s32 data[12];
