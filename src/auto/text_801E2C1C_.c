@@ -30,15 +30,15 @@ void *createModelHandle();
 #pragma push
 #pragma small_data off
 #pragma pop
+/* Get the name and value pointers of the MRJT item at index in the sound
+ * archive; returns 1 on success, 0 if no matching group or item exists. */
 int getMRJTItemByIndex(void *archiveCtx, int index, void **outName, void **outValue) {
-#pragma scheduling invalid_target
-    /* Get the name and value pointers of the MRJT item at index in the sound
-     * archive; returns 1 on success, 0 if no matching group or item exists. */
-    int archive = mrModelGetInstanceGroupList();
-    int groupCount = *(int *)(archive + 0x10);
+#pragma scheduling 603
+    int groupList = (int)mrModelGetInstanceGroupList();
+    int groupCount = *(int *)(groupList + 0x10);
     int groupOffset = 0;
     while (groupCount > 0) {
-        int group = *(int *)(*(int *)(archive + 0x14) + groupOffset);
+        int group = *(int *)(*(int *)(groupList + 0x14) + groupOffset);
         if (*(unsigned int *)group == 0x4D524A54 && index >= 0 && index < *(int *)(group + 8)) {
             int item = group + index * 0x50;
             *outName = (void *)(item + 0xC);
