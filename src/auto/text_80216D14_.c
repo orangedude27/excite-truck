@@ -1407,17 +1407,17 @@ void fn_80218A34(void *group, int bitIndex) {
 }
 /* Sets a group disable-mask bit and disables/enqueues refresh for affected widgets. */
 void UiGroup_DisableSoundGroup(void *group, int bitIndex) {
-    char *cursor;
+    char *widgetSlot;
     void *widget;
-    int i, one = 1, zero = 0;
+    int index, one = 1, zero = 0;
     int mask = UIGroupIdToMask(bitIndex);
     if ((*(int *)((char *)group + 0x468) & mask) == 0) {
         mask = UIGroupIdToMask(bitIndex);
         *(int *)((char *)group + 0x468) |= mask;
-        cursor = (char *)group;
-        i = 0;
-        for (; i < *(int *)((char *)group + 0x430); cursor += 4, i++) {
-            widget = *(void **)(cursor + 0x30);
+        widgetSlot = (char *)group;
+        index = 0;
+        for (; index < *(int *)((char *)group + 0x430); widgetSlot += 4, index++) {
+            widget = *(void **)(widgetSlot + 0x30);
             if (*(int *)((char *)group + 0x468) & *(int *)((char *)widget + 0x238)) {
                 *(unsigned char *)((char *)widget + 0x1B) = zero;
                 if (*(unsigned char *)((char *)widget + 0x1A))
