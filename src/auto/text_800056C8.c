@@ -402,7 +402,7 @@ void fn_80005B70(void) {
         virtual void method6() = 0;
         virtual f32 getValue(const char *) = 0;
     };
-    extern s32 fn_80019B54(void);
+    extern s32 isPaHintOptionSet(void);
     extern s32 *__AXFXGetLfoSinTable_801769CC(void);
     extern void *getContestSlotEntry(s32);
     extern void drawUiLabel(const char *, s32);
@@ -411,7 +411,7 @@ void fn_80005B70(void) {
     f32 targetTime, currentTime;
     void *object;
     u8 *base = lbl_802FB0C8;
-    if (fn_80019B54() != 0) {
+    if (isPaHintOptionSet() != 0) {
         object = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
         targetTime = ((LfoValue *)object)->getValue((char *)base + 0x24);
         currentTime = *(f32 *)((u8 *)lbl_8055D350 + 0x10);

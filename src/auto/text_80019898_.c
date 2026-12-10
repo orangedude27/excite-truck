@@ -222,7 +222,7 @@ int fn_80019B48(void) {
 }
 
 /* Return bit 2 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B54(void) { return (lbl_8055D5A0 >> 2) & 1; }
+int isPaHintOptionSet(void) { return (lbl_8055D5A0 >> 2) & 1; }
 
 /* Return bit 3 of the startup-option flag word built by parseBootOptions:
    nonzero when the "-no_sound" switch is active. */

@@ -55,7 +55,7 @@ extern u8 lbl_8055E529;
 extern f32 getFramePlayerSpeed(void *);
 extern s32 fn_801B851C(s32);
 extern s32 fn_8026B7B4(s32);
-extern s32 fn_80019B54(void);
+extern s32 isPaHintOptionSet(void);
 extern s32 fn_80176A34(s32);
 extern void __AXDSPInitCallback_801769E0(void);
 extern s32 isReplayPlayback(void);
@@ -819,7 +819,7 @@ extern "C" void fn_80190388(void *arg0)
         diff = sCurrentGameTime - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8);
         isLess = (diff < lbl_80562098) ? 1 : 0;
         if (*(int *)((char *)unit + 0x24) == 3 || lbl_8055E528 != 0 ||
-            fn_80019B54() != 0 || isLess != 0) {
+            isPaHintOptionSet() != 0 || isLess != 0) {
             fn_80191084((int)arg0, *(int *)(self + 8));
         } else if (self[0x25] != 0) {
             if (self[0x26] == 0) {

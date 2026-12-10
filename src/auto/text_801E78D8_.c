@@ -34,7 +34,7 @@ extern void getPlayerViewportRect(long *, long *, long *, long *, long);
 extern void fn_8020625C(void);
 extern void fn_8029227C(void);
 extern void drawWeatherEffects(void);
-extern int fn_80019B54(void);
+extern int isPaHintOptionSet(void);
 extern void fn_802DB2A4(void);
 extern void fn_802DD754(void);
 extern void fn_802A4D00(void);
@@ -587,7 +587,7 @@ second_check:
     if ((long)lbl_8055EB2C == 1) {
         fn_8029227C();
         drawWeatherEffects();
-        if (fn_80019B54() != 0)
+        if (isPaHintOptionSet() != 0)
             value = lbl_80562DB4;
         else
             value = *(float *)((char *)lbl_8055EB04 + 0x58);
