@@ -8638,9 +8638,9 @@ void btm_qos_setup_complete(UINT8 status, UINT16 handle, FLOW_SPEC *p_flow) {
             qossu.flow.peak_bandwidth = p_flow->peak_bandwidth;
             qossu.flow.latency = p_flow->latency;
             qossu.flow.delay_variation = p_flow->delay_variation;
-            if (*(volatile u8 *)(lbl_803C0F78 + 0x27C0) >= 5) {
-                ((void (*)(u32, void *, u32))fn_80070954)(0xD0004, lbl_80315F24, p_flow->delay_variation);
-            }
+        }
+        if (*(volatile u8 *)(lbl_803C0F78 + 0x27C0) >= 5) {
+            ((void (*)(u32, void *, u32))fn_80070954)(0xD0004, lbl_80315F24, p_flow->delay_variation);
         }
         (*p_cb)((void *)&qossu);
     }
