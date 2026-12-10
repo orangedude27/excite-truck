@@ -691,7 +691,7 @@ extern void fn_801293C4(void);
 extern void File_ShutdownSubsystem(void);
 extern void fn_802E77AC(void);
 extern void fn_802E2A1C(void);
-extern int fn_80004D64(void *);
+extern int scanBootArguments(void *);
 extern int KERNEL_Init(void);
 extern void fn_80004E20(void);
 extern void KERNEL_Shutdown(void);
@@ -725,7 +725,7 @@ int main(void) {
     int bootArgs[0x40] = {0};
 
     /* Initialize from boot arguments, run the main loop, then shut down; panic if it returns. */
-    if (fn_80004D64(bootArgs) != 0) {
+    if (scanBootArguments(bootArgs) != 0) {
         if (KERNEL_Init() != 0) {
             fn_80004E20();
             KERNEL_Shutdown();
@@ -952,7 +952,7 @@ extern void fn_802E3090(void);
 extern void fn_801293C4(void);
 extern void File_ShutdownSubsystem(void);
 extern void fn_802E77AC(void);
-extern int fn_80004D64(void *);
+extern int scanBootArguments(void *);
 extern int KERNEL_Init(void);
 extern void fn_80004E20(void);
 extern void OSPanic(const char *, int, const char *, ...);

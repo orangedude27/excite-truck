@@ -258,7 +258,7 @@ void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
 extern void fn_800199B8(void);
 extern int fn_80028F94(char*, const char*, int);
 
-/* Names for fn_80004D64's globals (the project can't rename the game's symbols yet, so they are
+/* Names for scanBootArguments's globals (the project can't rename the game's symbols yet, so they are
  * aliased here; read_data on each address shows the string it holds):
  *   lbl_802FAFD4  .data  "interlude" - boot option name, written "-interlude" or "/interlude"
  *   lbl_80558910  .sdata "res:"      - resource-path prefix, compared for but never used
@@ -274,7 +274,7 @@ extern int fn_80028F94(char*, const char*, int);
 /* Boot option scan run by main() before anything else: hands the argument string to the option-name
  * table parser, then looks through it for "-interlude"/"/interlude" and turns on the interlude-mode
  * flag when it finds one. Always returns 1, so the boot continues either way. */
-int fn_80004D64(char* args) {
+int scanBootArguments(char* args) {
     char* argPtr;
 
     if (args != NULL) {
