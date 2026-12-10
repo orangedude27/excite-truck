@@ -12,9 +12,13 @@ extern void freeNewArrayBlock(int);
 extern void fn_80128668(void *);
 #pragma cplusplus on
 extern "C" {
-struct F801B4610 {
-    virtual void f2(int) = 0;
+/* The VirtualMemory object (game/vmem.c, vtable VirtualMemory_vtable) at the top of the
+ * replay frame pool: its first virtual slot (0x8) is the destroying destructor, which
+ * destroyFramePool calls with delete flag 1 to free the pool's backing buffer. */
+struct FramePoolVmem {
+    virtual void f2(int deleteFlag) = 0;
 };
+typedef struct FramePoolVmem F801B4610;
 struct F801B4720 {
     virtual void f0(void) = 0;
     virtual void f1(void) = 0;
