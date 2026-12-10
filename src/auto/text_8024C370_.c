@@ -121,7 +121,7 @@ int fn_8024C524(void) {
 void writeMemCardSaveImage(void);
 void fn_8000DA80(void);
 int showNameEnterDialog(void *, int);
-extern int lbl_8055F2C4;
+extern int gSelectedIdentSlotName;
 extern char lbl_80343F78[];
 extern char lbl_80343F68[];
 int getLocalizedText(const char *);
@@ -156,8 +156,8 @@ int selectIdentSlotForUse(int slot) {
             result = 0;
         }
     } else {
-        /* lbl_8055F2C4: pointer to the selected slot's name within gIdentSlotNames (0x12 bytes per slot). */
-        lbl_8055F2C4 = (int)(gIdentSlotNames + slot * 0x12);
+        /* gSelectedIdentSlotName: pointer to the selected slot's name within gIdentSlotNames (0x12 bytes per slot). */
+        gSelectedIdentSlotName = (int)(gIdentSlotNames + slot * 0x12);
         selectIdentSlot(slot);
         refreshIdentSlotDisplay();
         result = 1;
