@@ -19,6 +19,7 @@ void SeqSound::InitParam() {
     mCallbackData = 0;
 }
 
+// Set up this sequence sound: require a note-on callback and a sound player, reset parameters, then configure the member SeqPlayer.
 SeqPlayer::SetupResult SeqSound::Setup(SeqTrackAllocator* allocator, u32 allocTrackFlags, int voices,
                                        NoteOnCallback* callback) {
     NW4HBMAssertPointerNonnull_Line(callback, 87);
