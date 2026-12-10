@@ -40,7 +40,7 @@ extern u8 lbl_8055D407;
 extern s32 lbl_8055D408;
 extern s32 lbl_8055D40C;
 extern s32 lbl_8055D420;
-extern void **lbl_8055D414;
+extern void **menuSaveObject;
 extern void **lbl_8055D418;
 extern void **lbl_8055D41C;
 extern s32 menuVolumeHandle;
@@ -140,7 +140,7 @@ void fn_8000CE60(void) {
     lbl_8055D40C = 0;
     menuVolumeHandle = fn_802090D4((void*)(lbl_802FC058 + 0x140));
     setSoundGroupVolume(lbl_80560218);
-    lbl_8055D414 = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
+    menuSaveObject = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
     lbl_8055D418 = (void**)createSoundObject((void*)(lbl_802FC058 + 0x158), 0);
     lbl_8055D41C = (void**)createSoundObject((void*)(lbl_802FC058 + 0x164), 0);
     lbl_8055D420 = -1;
@@ -167,11 +167,11 @@ extern "C" void releasePauseMenuUiResources(void) {
             p->release(1);
         lbl_8055D41C = NULL;
     }
-    p = (Object *)lbl_8055D414;
+    p = (Object *)menuSaveObject;
     if (p != NULL) {
         if (p != NULL)
             p->release(1);
-        lbl_8055D414 = NULL;
+        menuSaveObject = NULL;
     }
     fn_80209110((s32)&menuVolumeHandle);
     lbl_8055D404 = 0;
@@ -288,8 +288,8 @@ extern "C" void fn_8000D1DC(void) {
         fn_8000CD24();
         goto done;
     }
-    if (lbl_8055D414 != 0) {
-        setUiText(lbl_8055D414, lbl_80558A7C, lbl_80558A70, getLocalizedText((s32)(base + 0x198)));
+    if (menuSaveObject != 0) {
+        setUiText(menuSaveObject, lbl_80558A7C, lbl_80558A70, getLocalizedText((s32)(base + 0x198)));
         factor = lbl_80560234;
         scale = lbl_80560238;
         i = 0;
@@ -299,7 +299,7 @@ extern "C" void fn_8000D1DC(void) {
                 boundedSprintf(name0, 0x20, (const char *)base + 0x94, i);
                 boundedSprintf(name1, 0x20, lbl_80558A74, i);
                 selected = (i == lbl_8055D400);
-                obj = ((Dummy *)lbl_8055D414)->get3(name1);
+                obj = ((Dummy *)menuSaveObject)->get3(name1);
                 item.a = obj[0]; item.b = obj[1]; item.c = obj[2]; item.d = obj[3];
                 item.e = ((f32 *)obj)[4];
                 item.f = obj[5]; item.g = obj[6]; item.h = obj[7];
@@ -307,10 +307,10 @@ extern "C" void fn_8000D1DC(void) {
                 selectedVal = factor;
                 if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
                 if (((s32 (*)(s32))fn_8000C840)(i) == 0) item.g = (item.g & 0xFFFFFF) | 0x80000000;
-                obj = ((Dummy *)lbl_8055D414)->get5(name0);
+                obj = ((Dummy *)menuSaveObject)->get5(name0);
                 if (obj != 0) {
                     if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
-                    ((void (*)(void *, void *, const char *, s32))fn_80147940)(lbl_8055D414, obj, (const char *)base + 0xA4, ((-selected | selected) >> 31) + 2);
+                    ((void (*)(void *, void *, const char *, s32))fn_80147940)(menuSaveObject, obj, (const char *)base + 0xA4, ((-selected | selected) >> 31) + 2);
                     if (selected != 0) {
                         out.value = obj[0]; out.x = obj[1]; out.y = obj[2]; out.flags = obj[3]; out.z = ((f32 *)obj)[4]; out.w = ((f32 *)obj)[5];
                         temp_f0 = baseVal + selectedVal;
@@ -328,7 +328,7 @@ extern "C" void fn_8000D1DC(void) {
                         out.w = temp_f7 * temp_f0;
                         out.color = (temp_r8 & 0x00FF0000) | ((u32)alpha << 24) | (temp_r8 & 0xFFFF);
                         ((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(
-                            lbl_8055D414, &out, (const char *)base + 0xA4, 1, alpha, temp_r8,
+                            menuSaveObject, &out, (const char *)base + 0xA4, 1, alpha, temp_r8,
                             temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
                     }
                 }
@@ -336,9 +336,9 @@ extern "C" void fn_8000D1DC(void) {
             }
             ++i;
         } while (i < 4);
-        ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xB0);
+        ((Dummy *)menuSaveObject)->get3((const char *)base + 0xB0);
         drawEntryText();
-        ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xC0);
+        ((Dummy *)menuSaveObject)->get3((const char *)base + 0xC0);
         drawEntryText();
     }
 done:
@@ -533,11 +533,11 @@ fn_80230B5C(matrix);
 DrawList_loadMatrix(matrix);
 setCameraProjection(lbl_80560218, lbl_8056021C, lbl_80560220);
 fn_800109E4(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
-if (lbl_8055D414 != 0) {
+if (menuSaveObject != 0) {
 labels[0] = lbl_80560210;
 labels[1] = lbl_80560214;
-setUiText(lbl_8055D414, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((s32 *)(base + 0x40))[lbl_8055D400]));
-setUiText(lbl_8055D414, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
+setUiText(menuSaveObject, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((s32 *)(base + 0x40))[lbl_8055D400]));
+setUiText(menuSaveObject, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
 factor = lbl_80560234;
 labelp = labels;
 scale = lbl_80560238;
@@ -546,7 +546,7 @@ baseVal = lbl_80560218;
 do {
 boundedSprintf(name0, 0x20, (char *)(base + 0x94), i + 1);
 boundedSprintf(name1, 0x20, lbl_80558A74, i + 1);
-obj = ((Dummy *)lbl_8055D414)->get3(name1);
+obj = ((Dummy *)menuSaveObject)->get3(name1);
 selected = 0;
 item.a = obj[0]; item.b = obj[1]; item.c = obj[2]; item.d = obj[3];
 item.e = ((f32 *)obj)[4];
@@ -555,11 +555,11 @@ alpha = 0xFF;
 selectedVal = factor;
 if ((i == 0 && lbl_8055D406 != 0) || (i == 1 && lbl_8055D406 == 0)) selected = 1;
 if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
-obj = ((Dummy *)lbl_8055D414)->get5(name0);
+obj = ((Dummy *)menuSaveObject)->get5(name0);
 if (obj != 0) {
 if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
 drawMode = ((-selected | selected) >> 31) + 2;
-((void (*)(void *, void *, const char *, s32))fn_80147940)(lbl_8055D414, obj, (char *)(base + 0xA4), drawMode);
+((void (*)(void *, void *, const char *, s32))fn_80147940)(menuSaveObject, obj, (char *)(base + 0xA4), drawMode);
 if (selected != 0) {
 out.value = obj[0]; out.x = obj[1]; out.y = obj[2]; out.flags = obj[3]; out.z = ((f32 *)obj)[4];
 temp_f0 = baseVal + selectedVal;
@@ -578,15 +578,15 @@ temp_f1_2 = temp_f2 - temp_f3;
 *(f32 *)&out.y = temp_f1_2;
 out.w = temp_f7 * temp_f0;
 out.color = (temp_r8 & 0x00FF0000) | ((u32)alpha << 24) | (temp_r8 & 0xFFFF);
-((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(lbl_8055D414, &out, (char *)(base + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
+((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(menuSaveObject, &out, (char *)(base + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
 }
 }
 hudSetEntryText(&item, lbl_80558A70, (const char *)getLocalizedText(*labelp));
 ++i; ++labelp;
 } while (i < 2);
-((Dummy *)lbl_8055D414)->get3((const char *)base + 0xB0);
+((Dummy *)menuSaveObject)->get3((const char *)base + 0xB0);
 drawEntryText();
-((Dummy *)lbl_8055D414)->get3((const char *)base + 0xC0);
+((Dummy *)menuSaveObject)->get3((const char *)base + 0xC0);
 drawEntryText();
 }
 flushQueuedDrawing();
@@ -650,16 +650,16 @@ extern "C" void fn_8000CD24(void) {
     f32 out1;
     s32 names[2];
 
-    service = (ConfigService *)lbl_8055D414;
+    service = (ConfigService *)menuSaveObject;
     if (service == 0) return;
     object = service->open((const char *)base + 0xFC);
     if (object != 0) {
-        temp = ((ConfigService *)*(volatile void ***)&lbl_8055D414)->find((const char *)base + 0x108);
+        temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->find((const char *)base + 0x108);
         fn_80148070(object, 0x96FFFFFF, (s32)temp);
     }
-    ((ConfigService *)*(volatile void ***)&lbl_8055D414)->lookup((const char *)base + 0x118);
+    ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x118);
     drawEntryText();
-    temp = ((ConfigService *)*(volatile void ***)&lbl_8055D414)->lookup((const char *)base + 0x12C);
+    temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x12C);
     if (temp == 0) return;
     names[0] = lbl_80560240;
     names[1] = lbl_80560244;
