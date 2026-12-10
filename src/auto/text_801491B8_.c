@@ -6597,7 +6597,7 @@ extern "C" f32 kBonusScoreDefault, kBonusScoreScale, kBonusScoreEvalDefault;
 extern "C" s32 sBound0Key;
 extern "C" void *sTriggerTag;
 extern "C" void *sBoundKeyFormat;
-extern "C" f32 lbl_80559EB4;
+extern "C" f32 sLoggedEvalValue;
 extern "C" void getResourceValue(void **, void *, void *);
 extern "C" void fn_8013A198(void **, s32);
 extern "C" void *fn_80204CF0(void);
@@ -6639,8 +6639,8 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
         if (o != 0) {
             sBonusScoreValue = kBonusScoreScale * o->eval(strings + 0xABC, kBonusScoreEvalDefault);
             {
-                lbl_80559EB4 = o->eval(strings + 0xACC, 1.0f);
-                Abend_Log(strings + 0xADC, lbl_80559EB4);
+                sLoggedEvalValue = o->eval(strings + 0xACC, 1.0f);
+                Abend_Log(strings + 0xADC, sLoggedEvalValue);
             }
         }
     }
