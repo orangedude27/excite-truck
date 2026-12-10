@@ -2672,7 +2672,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
      * of download data, and once it is all sent start the 0xFC4F install-patch VSC
       * (whose chunks the install-patch callback sends). A null completion aborts
    * and reinitializes the Bluetooth stack (wudInitSub). */
-    #define PatchSentCount   lbl_8055DC39
+    #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  lbl_8055DC3A
     #define PatchData        lbl_80313600
     #define DownloadOffset   lbl_8055DC40
@@ -2726,7 +2726,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
  * progress in the sent/total counters, and reinitializes the BT stack when the
  * last chunk is done or the controller reports an error. */
 void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
-    #define PatchSentCount   lbl_8055DC39
+    #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  lbl_8055DC3A
     #define PatchData        lbl_80313600
     #define MaxPatchCommands 0x13   /* WUD_MAX_PATCHES */

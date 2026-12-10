@@ -2650,7 +2650,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
      * of download data, and once it is all sent start the 0xFC4F install-patch VSC
      * (whose chunks are sent by WUDiInstallPatchCallback). A null completion aborts and calls
      * WUDiInstallPatchComplete. */
-    #define PatchSentCount   lbl_8055DC39
+    #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  lbl_8055DC3A
     #define PatchData        lbl_80313600
     #define DownloadOffset   lbl_8055DC40
@@ -2703,7 +2703,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
  * next chunk (up to 0x13 entries * 0xD bytes each) from the patch data table,
  * tracking progress in the sent/total counters, and completes when done. */
 void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
-    extern u8 lbl_8055DC39; /* sInstallPatchSentCount */
+    extern u8 wudPatchSentCount; /* sInstallPatchSentCount */
     extern u8 lbl_8055DC3A; /* sInstallPatchTotalCount */
     extern u8 lbl_80313600[]; /* sInstallPatchData */
     extern void wudInitSub(void); /* WUDiInstallPatchComplete */
@@ -2712,17 +2712,17 @@ void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     u8 packet[0x100];
 
     if (p_vsc_cmpl != 0) {
-        if (lbl_8055DC3A == lbl_8055DC39) {
+        if (lbl_8055DC3A == wudPatchSentCount) {
             wudInitSub();
             return;
         }
-        count = lbl_8055DC3A - lbl_8055DC39;
+        count = lbl_8055DC3A - wudPatchSentCount;
         count = count < 0x13 ? count : 0x13;
         packet[0] = count;
         count = (u8)count;
         size = count * 0xD;
-        memcpy(packet + 1, lbl_80313600 + lbl_8055DC39 * 0xD + 1, size);
-        lbl_8055DC39 += count;
+        memcpy(packet + 1, lbl_80313600 + wudPatchSentCount * 0xD + 1, size);
+        wudPatchSentCount += count;
         BTM_VendorSpecificCommand(0xFC4F, size + 1, packet, WUDiInstallPatchCallback);
         return;
     }
