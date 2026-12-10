@@ -9,13 +9,14 @@ extern void fn_80128668(void *);
 extern void unregisterPhysicsListener(void *);
 extern void __dt__Q210JASDrumSet5TPercFv(void *, int);
 extern char lbl_80330ED8[];
-void *fn_80171698(void) {
-#pragma scheduling invalid_target
-    extern void *operatorNew(int, void *);
-    extern void fn_801414A4(void *);
-    extern void fn_801777CC(void *);
-    extern char lbl_80330EC8[];
-    extern char lbl_80330ED8[];
+#pragma push
+#pragma cplusplus on
+extern "C" void *operatorNew(int, void *);
+extern "C" void fn_801414A4(void *);
+extern "C" void fn_801777CC(void *);
+extern "C" char lbl_80330EC8[];
+extern "C" char lbl_80330ED8[];
+extern "C" void *fn_80171698(void) {
     struct Object {
         void *vtable;
         void *vtable2;
@@ -80,6 +81,8 @@ void *fn_80171698(void) {
     }
     return (void *)obj;
 }
+#pragma pop
+#pragma scheduling 603
 
 #pragma push
 #pragma use_lmw_stmw off
