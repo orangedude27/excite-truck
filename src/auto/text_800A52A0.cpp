@@ -2034,11 +2034,11 @@ mark_ready:
 extern "C" s32 advanceDeviceOperation(void *);
 extern "C" s32 stepDeviceRequest(void *, s32);
 extern "C" s32 fn_800A6B74(void *);
+/* Bring a volume's device up for mounting: reject if it is already open (0xC), bind the request to the target device, advance the async operation, then read the boot directory; on success clear the busy flag and mark the device open, otherwise step the request and return the error. */
 extern "C" s32 openDeviceForMount(void *device) {
     s32 result;
-    /* Opens/readies the device, returning 0 on success or an error/status code. */
     if ((*(u32 *)device & 8) != 0)
-        goto retC;
+        goto alreadyOpen;
     result = bindRequestToDevice(*(void **)((u8 *)device + 4), (s32)device);
     if (result != 0)
         return result;
@@ -2047,12 +2047,12 @@ extern "C" s32 openDeviceForMount(void *device) {
         return result;
     result = fn_800A6B74(device);
     if (result == 0)
-        goto setflag;
+        goto markOpen;
     stepDeviceRequest(*(void **)((u8 *)device + 4), 0);
     return result;
-retC:
+alreadyOpen:
     return 0xC;
-setflag:
+markOpen:
     *(u32 *)device = (*(u32 *)device & ~2) | 8;
     return 0;
 }
