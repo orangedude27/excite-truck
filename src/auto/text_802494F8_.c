@@ -103,10 +103,10 @@ int fn_80249660(void) { return 1; }
 #pragma push
 #pragma scheduling invalid_target
 int updateWindowMenuTitle(int *outResult) {
-    /* Copy a language-selected location string into lbl_8055F294 and optionally set a failure result. */
+    /* Copy a language-selected location string into gWindowTextBuffer and optionally set a failure result. */
     extern char *lbl_802FA4C8[3];
     extern unsigned char lbl_8055F290;
-    extern unsigned char *lbl_8055F294;
+    extern unsigned char *gWindowTextBuffer;
     extern int MRollBothControllersReady(void);
     char *strings[3];
     char **stringPtr = lbl_802FA4C8;
@@ -120,7 +120,7 @@ int updateWindowMenuTitle(int *outResult) {
     strings[2] = *stringPtr;
     index2 = getActiveWindowMenuIndex();
     src2 = strings[index2];
-    dst2 = lbl_8055F294;
+    dst2 = gWindowTextBuffer;
     count2 = 0x100;
     goto copy2;
 decrement2:
@@ -216,7 +216,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 lbl_8055BFF0;
     extern s32 lbl_8055C000;
     extern u8 lbl_8055F291;
-    extern unsigned char *lbl_8055F294;
+    extern unsigned char *gWindowTextBuffer;
 
     typedef struct { s32 words[5]; } ConfigTemplate;
     typedef struct {
@@ -441,7 +441,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     *(s32 *)(sp58 + 0x48) = 0;
     *(void **)(sp58 + 0x4C) = &contestSel;
     textBuf[0] = 0;
-    lbl_8055F294 = (unsigned char *)textBuf;
+    gWindowTextBuffer = (unsigned char *)textBuf;
 
     entries[0] = (s32)&lbl_8055BAC0; entries[1] = 8; entries[2] = (s32)fn_80249744; entries[3] = 0; entries[4] = 0;
     entries[5] = (s32)&lbl_8055BABC; entries[6] = 8; entries[7] = (s32)fn_80249720; entries[8] = 1; entries[9] = 0;
@@ -479,7 +479,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     setIntOption(0, lbl_8055BF14, *arg0);
     setIntOption(0, lbl_8055BF10, *arg1);
     setIntOption(0, lbl_8055BF18, *arg2);
-    lbl_8055F294 = 0;
+    gWindowTextBuffer = 0;
     {
         void *tmp = soundEntryTable;
         if (tmp != 0) {
