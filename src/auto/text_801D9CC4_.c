@@ -163,49 +163,55 @@ int findNamedTableEntry(void *lookup, const char *name, int unused) {
 
 #pragma push
 #pragma scheduling invalid_target
-void advancePathCursor(void *arg0, float farg0) {
-    struct S { int pad0; void *obj; int idx; float cur; };
-    volatile struct S *vs = (volatile struct S *)arg0;
+/* Advance a path-follower cursor's time (+0xC) by `delta`, then re-resolve its segment
+ * index (+8) against the curve's keyframes: the curve at cursor+4 holds its segment count
+ * at +0x10 and an array of 0x20-byte keyframes at +0x14 (each keyframe's entry time at
+ * +0 and its next keyframe's time at +8).  A non-negative delta walks the index forward
+ * while the next keyframe's time is below the new time; a negative one walks it back
+ * while the current keyframe's time is above it.  The index stays within [0, count-1]. */
+void advancePathCursor(void *cursor, float delta) {
+    struct PathCursor { int pad0; void *curve; int index; float time; };
+    volatile struct PathCursor *vs = (volatile struct PathCursor *)cursor;
     float zero;
-    float old;
-    float *values;
-    void *o;
-    int idx;
-    if (vs->obj == 0) {
+    float oldTime;
+    float *keyframes;
+    void *curve;
+    int index;
+    if (vs->curve == 0) {
         return;
     }
     zero = lbl_80562B38;
-    old = vs->cur;
-    vs->cur = old + farg0;
-    if (farg0 >= zero) goto forward;
+    oldTime = vs->time;
+    vs->time = oldTime + delta;
+    if (delta >= zero) goto forward;
     goto backward_check;
 forward:
     goto fwd_body;
 fwd_inc:
-    ++vs->idx;
+    ++vs->index;
 fwd_body:
-    o = (void *)vs->obj;
-    idx = vs->idx;
-    if (idx + 1 >= *(int *)((char *)o + 0x10)) {
+    curve = (void *)vs->curve;
+    index = vs->index;
+    if (index + 1 >= *(int *)((char *)curve + 0x10)) {
         return;
     }
-    values = *(float **)((char *)o + 0x14);
-    if (*(float *)((char *)arg0 + 0xC) > values[idx * 8 + 8]) {
+    keyframes = *(float **)((char *)curve + 0x14);
+    if (*(float *)((char *)cursor + 0xC) > keyframes[index * 8 + 8]) {
         goto fwd_inc;
     } else {
         return;
     }
     goto backward_check;
 backward:
-    --vs->idx;
+    --vs->index;
 backward_check:
-    idx = vs->idx;
-    if (idx <= 0) {
+    index = vs->index;
+    if (index <= 0) {
         return;
     }
-    o = (void *)vs->obj;
-    values = *(float **)((char *)o + 0x14);
-    if (values[idx * 8] > *(float *)((char *)arg0 + 0xC)) goto backward;
+    curve = (void *)vs->curve;
+    keyframes = *(float **)((char *)curve + 0x14);
+    if (keyframes[index * 8] > *(float *)((char *)cursor + 0xC)) goto backward;
 }
 #pragma scheduling on
 #pragma pop
