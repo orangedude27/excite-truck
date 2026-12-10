@@ -626,7 +626,7 @@ __declspec(section ".sdata") extern char lbl_80558BD0[];
 extern char *gameStrrchr(char *, int);
 extern "C" char *getLocalizedText(char *);
 extern int parseColorString(const char *);
-extern int fn_8013C8E8(char *);
+extern int findChassisClassType(char *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" void registerVehicleFromNode(void *arg0) {
@@ -767,7 +767,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         *(int *)(entry + 0x98) = *(int *)(entry + 0x98) + 1;
     }
     *(int *)(entry + 0x94) = ((Interface *)arg0)->m6(base + 0x134, 0) - 1;
-    *(int *)(entry + 0x9C) = fn_8013C8E8(entry + 0x2C);
+    *(int *)(entry + 0x9C) = findChassisClassType(entry + 0x2C);
     *(int *)(entry + 0xA0) = 0;
     if (((Interface *)arg0)->m10(base + 0x14C, 0) != 0) *(int *)(entry + 0xA0) |= 1;
     if (v29 != 0) *(int *)(entry + 0xA0) |= 2;

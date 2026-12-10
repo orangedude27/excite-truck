@@ -41,7 +41,7 @@ typedef struct VehicleInfo {
     /* 0xA4 */ s32 classMask;
 } VehicleInfo;
 
-#define VEHICLE_CLASS_UNCLASSIFIED 6 /* fn_8013C8E8's answer for an unknown name */
+#define VEHICLE_CLASS_UNCLASSIFIED 6 /* findChassisClassType's answer for an unknown name */
 
 /* Driver/vehicle record accessors (src/auto/text_80016354_.c) and the pairing
  * list helpers defined below in this file. */
@@ -51,7 +51,7 @@ typedef struct VehicleInfo {
 #define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
 #define GetVehicleByNumber        fn_80016544 /* VehicleInfo *by number */
 #define SetDriverVehicleOverride  fn_800168B0 /* driver number, vehicle number */
-#define GetCarClass               fn_8013C8E8 /* car class of a vehicle name */
+#define GetCarClass               findChassisClassType /* car class of a vehicle name */
 #define debug_printf              Abend_Log /* debug console print */
 #define STR_UNCLASSIFIED_CAR      lbl_802FD088 /* "DAVMap: WARNING! Player is driving the %s, an unclassified car!" */
 #define AddDriverVehiclePair      fn_800178BC /* append one driver/vehicle number pair */
@@ -64,7 +64,7 @@ typedef struct VehicleInfo {
 
 extern void* fn_80016544(s32);
 extern void Abend_Log(const char*, ...);
-extern s32 fn_8013C8E8(s32);
+extern s32 findChassisClassType(s32);
 extern const char lbl_802FD088[];
 extern s32 fn_800168B0(s32, s32);
 extern s32 fn_800167F4(void);

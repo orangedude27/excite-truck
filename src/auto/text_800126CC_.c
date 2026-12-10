@@ -282,7 +282,7 @@ extern void appendSuffixToStringList(void *arg0, int arg1, int arg2);
 extern int fn_80137C54(int arg0);
 extern int fn_800080E8(void *arg0);
 extern int fn_8013C9A4(void);
-extern int fn_8013C8E8(int arg0);
+extern int findChassisClassType(int arg0);
 extern void fn_800135AC(char *arg0, void *arg1, char *arg2);
 extern int fn_80008050(void);
 extern float lbl_8056035C;
@@ -411,7 +411,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
     idx = 0;
     while (((int (*)(void *, int, int *, int *)) (*((void **) (((char *) (*((void **) (*((void **) (obj + 0x7C)))))) + 0x10))))(*((void **) (obj + 0x7C)), idx, &spC, &sp8) != 0)
     {
-      if (fn_8013C8E8(spC) == 6)
+      if (findChassisClassType(spC) == 6)
       {
         Abend_Panic(base + 0x1D8, obj + 0x28, spC);
       }

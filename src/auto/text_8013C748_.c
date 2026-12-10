@@ -154,7 +154,7 @@ int stricmp(const char *, const char *);
 /* Searches the five car-class registry entries for a chassis whose name matches
  * chassisName (case-insensitive). Returns the entry's class type (+4) on a match,
  * otherwise 6 when no chassis matches. */
-extern "C" int fn_8013C8E8(const char *chassisName) {
+extern "C" int findChassisClassType(const char *chassisName) {
     class ChassisResult {
     public:
         virtual void v0();
