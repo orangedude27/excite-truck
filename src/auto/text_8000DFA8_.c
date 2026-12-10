@@ -23,7 +23,7 @@ extern unsigned int strlen(const char *);
 __declspec(section ".data") extern s32 lbl_803514A0;
 
 
-extern f32 lbl_80350EC4[];
+extern f32 gScreenLayoutBox[];
 extern f32 lbl_80350ED8[];
 
 extern s32 gDefaultUiFont;
@@ -2024,39 +2024,39 @@ f32 getLayoutRegionSplitTop(s32 regionId) {
 }
 
 f32 fn_80011E34(void) {
-    /* Left edge of the whole-screen layout box lbl_80350EC4, stored as {top, left, right, bottom}. */
-    return lbl_80350EC4[1];
+    /* Left edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
+    return gScreenLayoutBox[1];
 }
 
 f32 fn_80011E44(void) {
-    /* Right edge of the whole-screen layout box lbl_80350EC4, stored as {top, left, right, bottom}. */
-    return lbl_80350EC4[2];
+    /* Right edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
+    return gScreenLayoutBox[2];
 }
 
 f32 getScreenLayoutTop(void) {
-    /* Top edge of the whole-screen layout box lbl_80350EC4, stored as {top, left, right, bottom}. */
-    return lbl_80350EC4[0];
+    /* Top edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
+    return gScreenLayoutBox[0];
 }
 
-extern f32 lbl_80350EC4[];
-/* Bottom edge of the whole-screen layout box lbl_80350EC4, stored as {top, left, right, bottom}. */
+extern f32 gScreenLayoutBox[];
+/* Bottom edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
 f32 fn_80011E60(void) {
-    return lbl_80350EC4[3];
+    return gScreenLayoutBox[3];
 }
 
 f32 fn_80011E70(void) {
     f32 horizontalCenter;
-    /* Horizontal centre of the whole-screen layout box lbl_80350EC4, stored as
+    /* Horizontal centre of the whole-screen layout box gScreenLayoutBox, stored as
      * {top, left, right, bottom}: (left + right) * 0.5 (gFloatHalf). */
-    horizontalCenter = lbl_80350EC4[1] + lbl_80350EC4[2];
+    horizontalCenter = gScreenLayoutBox[1] + gScreenLayoutBox[2];
     return horizontalCenter * gFloatHalf;
 }
 
-/* Vertical centre of the whole-screen layout box lbl_80350EC4, stored as
+/* Vertical centre of the whole-screen layout box gScreenLayoutBox, stored as
  * {top, left, right, bottom}: (top + bottom) * 0.5 (gFloatHalf). */
 f32 getScreenLayoutVerticalCentre(void) {
     f32 verticalCenter;
-    verticalCenter = lbl_80350EC4[0] + lbl_80350EC4[3];
+    verticalCenter = gScreenLayoutBox[0] + gScreenLayoutBox[3];
     return verticalCenter * gFloatHalf;
 }
 
@@ -2742,7 +2742,7 @@ s32 fn_8000EE54(s32 itemKind) {
 #pragma dont_inline on
 f32 getHudListTop(s32 regionId, f32 listHeight) {
     /* Top edge of a HUD list of the given total height inside layout region
-     * regionId (negative: the whole screen, whose box is lbl_80350EC4 as
+     * regionId (negative: the whole screen, whose box is gScreenLayoutBox as
      * {top, left, right, bottom}, so getScreenLayoutVerticalCentre is its vertical centre).
      * With one player (GetRacerCount is the player count) the list simply starts
      * 100 below the region's top; with more players the top is blended 0.2/0.8
