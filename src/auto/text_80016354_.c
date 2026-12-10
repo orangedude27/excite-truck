@@ -841,12 +841,12 @@ extern char lbl_802FD040[];
         register int number;
         register int nextNumber;
 
-        for (i = 0, offset = 0; i < (int)sVehicleCount; offset += 0xA8, i++) {
-            for (j = i + 1, nextOffset = j * 0xA8; j < (int)sVehicleCount; nextOffset += 0xA8, j++) {
-                number = *(int *)((u32)offset + (u32)sVehicleList + 4);
-                nextNumber = *(int *)(sVehicleList + nextOffset + 4);
+        for (i = 0, offset = 0; i < (int)lbl_8055D550; offset += 0xA8, i++) {
+            for (j = i + 1, nextOffset = j * 0xA8; j < (int)lbl_8055D550; nextOffset += 0xA8, j++) {
+                number = *(int *)((u32)offset + (u32)lbl_8055D544 + 4);
+                nextNumber = *(int *)(lbl_8055D544 + nextOffset + 4);
                 if (number == nextNumber) {
-                    debug_print(STR_DUP_VEHICLE_NUM, (void *)((u32)offset + (u32)sVehicleList + 0x2C), sVehicleList + nextOffset + 0x2C, number);
+                    debug_print(STR_DUP_VEHICLE_NUM, (void *)((u32)offset + (u32)lbl_8055D544 + 0x2C), lbl_8055D544 + nextOffset + 0x2C, number);
                 }
             }
         }
