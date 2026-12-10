@@ -1709,12 +1709,14 @@ struct StateSub20 {
     float e;
 };
 
-static StateSub16 s_fn80179824_sub0;
-static int s_fn80179824_events[4][2];
-static StateSub20 s_fn80179824_sub30;
-static float s_fn80179824_weights[0x29c / 4];
-static int s_fn80179824_vec1[0x1004 / 4];
-static int s_fn80179824_vec2[0x1004 / 4];
+/* Zero-at-boot templates that updateRaceStateBuffer copies into the race-state
+ * buffer each frame (the build places them at the original .bss offsets). */
+static StateSub16 s_sub384Init;
+static int s_carEventInit[4][2];
+static StateSub20 s_sub57cInit;
+static float s_weightsInit[0x29c / 4];
+static int s_vec1Init[0x1004 / 4];
+static int s_vec2Init[0x1004 / 4];
 #pragma pop
 
 #pragma push
@@ -1772,7 +1774,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     p->step398 = raceStepCount;
     arg = p->racerBlock;
     p->count394 = raceCarCount;
-    p->sub384 = s_fn80179824_sub0;
+    p->sub384 = s_sub384Init;
     if (isReplayModeActive() == 0 || ((int (*)(int))isSpecialGameMode)(getCameraMode(0)) != 0 || isReplayMode() != 0) {
         p->count394 = 1;
     }
@@ -1780,8 +1782,8 @@ extern "C" void *updateRaceStateBuffer(void) {
     for (i = 0; i < raceCarCount; i++) {
         CarSlot *car = &p->cars[i];
         fn_802678E8(car, i);
-        car->f70 = s_fn80179824_events[i][0];
-        car->f6c = s_fn80179824_events[i][1];
+        car->f70 = s_carEventInit[i][0];
+        car->f6c = s_carEventInit[i][1];
     }
     fn_80206550((int)activeRacerCount);
     {
@@ -1804,14 +1806,14 @@ extern "C" void *updateRaceStateBuffer(void) {
     fillRaceStateSnapshot(p);
     populateDamageCarSlots(p);
     fn_801B848C(p);
-    p->sub57c = s_fn80179824_sub30;
+    p->sub57c = s_sub57cInit;
     fn_801E1EA4(p);
     for (i = 0; i < 75; i++) {
-        p->weights[i] = s_fn80179824_weights[i];
+        p->weights[i] = s_weightsInit[i];
     }
-    copyLengthPrefixedVector(p->dataEe0, s_fn80179824_vec1);
-    copyLengthPrefixedVector(p->data1ee4, s_fn80179824_vec2);
-    s_fn80179824_vec2[0] = 0;
+    copyLengthPrefixedVector(p->dataEe0, s_vec1Init);
+    copyLengthPrefixedVector(p->data1ee4, s_vec2Init);
+    s_vec2Init[0] = 0;
     return p;
 }
 #pragma pop
