@@ -7,7 +7,7 @@ extern unsigned char lbl_80423040[];
 extern unsigned char messageStrings[];
 extern unsigned char lbl_8055E038;
 extern unsigned int lbl_8055E040;
-extern void *lbl_8055E050;
+extern void *gLocaleInfo;
 #pragma scheduling invalid_target
 void fn_80131444(void)
 {
@@ -29,7 +29,7 @@ void fn_80131444(void)
   struct Header *h = (struct Header *) base;
   upper = base + 0x10000;
   fn_8000D838(&lbl_8055E038);
-  lbl_8055E050 = base + 0x14;
+  gLocaleInfo = base + 0x14;
   h->a = 0;
   lbl_8055E040 = 0x7F000000;
   h->c = 0;

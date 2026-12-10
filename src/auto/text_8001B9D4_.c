@@ -973,7 +973,7 @@ extern int stricmp(const char *, const char *);
 extern char sRealStatInvalidCompareFmt[];
 extern char lbl_80558CD8;
 extern void *lbl_8055D5D4;
-extern void *lbl_8055E050;
+extern void *gLocaleInfo;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -1032,7 +1032,7 @@ extern void *lbl_8055E050;
             floatValue = node->GetFloat(archive[1]);
             switch (flags & 0x1FC00) {
             case 0x800:
-                floatValue /= *(f32 *)((char *)lbl_8055E050 + 0x10);
+                floatValue /= *(f32 *)((char *)gLocaleInfo + 0x10);
                 break;
             }
             *(s32 *)outValue = *(s32 *)&floatValue;

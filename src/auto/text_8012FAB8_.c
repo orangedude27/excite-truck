@@ -90,7 +90,7 @@ typedef struct {
 
 extern int localeLanguages[];
 extern int lbl_8055E04C;
-extern char *lbl_8055E050;
+extern char *gLocaleInfo;
 extern int fn_8012BF24(void *);
 extern int stricmp(const char *, const char *);
 void refreshMessageCache(void *arg0)
@@ -430,12 +430,12 @@ static inline void format_append(char *dstp, int sizep, char *str) {
 extern char *strchr(const char *, int);
 #pragma opt_propagation off
 #pragma opt_common_subs off
-/* Localize decimal points: replace every '.' in text with the active locale's decimal-separator character (lbl_8055E050[0]); no-op when that separator is '.'. */
+/* Localize decimal points: replace every '.' in text with the active locale's decimal-separator character (gLocaleInfo[0]); no-op when that separator is '.'. */
 void fn_80130568(char *text) {
     char *base = text;
-    if (*(char *)lbl_8055E050 != '.') {
+    if (*(char *)gLocaleInfo != '.') {
         while ((text = strchr(base, '.')) != 0) {
-            *text = *(char *)lbl_8055E050;
+            *text = *(char *)gLocaleInfo;
         }
     }
 }
@@ -534,10 +534,10 @@ void fn_8013072C(char *arg0, int arg1, int arg2) {
 #pragma opt_lifetimes reset
 void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0);
 #pragma dont_inline on
-/* Format with the global locale record at lbl_8055E050+8 into dst (size bytes);
+/* Format with the global locale record at gLocaleInfo+8 into dst (size bytes);
  * suffixKind picks the appended unit suffix and value is scaled by the record's factor. */
 void fn_801308E4(void *dst, int size, int suffixKind, float value) {
-    fn_801305C4(dst, size, (Rec10 *)((char *)lbl_8055E050 + 8), suffixKind, value);
+    fn_801305C4(dst, size, (Rec10 *)((char *)gLocaleInfo + 8), suffixKind, value);
 }
 #pragma dont_inline reset
 
@@ -742,7 +742,7 @@ void formatTime(char *out, int size, int level, float seconds) {
         hasPrev = 1;
     }
     if (level >= 3) {
-        boundedSprintf(tenthsSep, 8, lbl_80559AF0, *lbl_8055E050);
+        boundedSprintf(tenthsSep, 8, lbl_80559AF0, *gLocaleInfo);
         if (hasPrev)
             boundedSprintf(tenthsStr, 10, lbl_80559AE4, tenthsSep, 1, tenths);
         else

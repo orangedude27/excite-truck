@@ -928,7 +928,7 @@ extern void drawTextLine(char *, int, int, int, float, float, float, float, floa
 extern void drawSolidRect(int, float, float, float, float, float);
 extern void computeHighlightPulse();
 extern double sin();
-extern void *lbl_8055E050;
+extern void *gLocaleInfo;
 extern float lbl_805635A8;
 extern double lbl_805635B0;
 extern float lbl_805635B8;
@@ -1053,14 +1053,14 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         }
         fl = base->flags;
         if (fl & 4) {
-            sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, i30)) / 2.0f;
+            sp20 -= (*(float *)((char *)gLocaleInfo + 0x70) + getPictureWidth(base->pic6C, i30)) / 2.0f;
         } else if ((fl & 2) && i19 != 0 && base->font != 0) {
             float tw;
             f29v = fn_8022CA40(base);
             tw = ((float (*)(void *, char *, float))getTextWidth)((void *)base->font, i19, 1.0f);
             sp20 -= tw * f29v;
         }
-        f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, i30);
+        f29v = *(float *)((char *)gLocaleInfo + 0x70) + getPictureWidth(base->pic6C, i30);
         f30v = getPictureHeight(base->pic6C, i30);
         drawPictureScaled(base->pic6C, i30, -1, sp20, sp1C, 0.0f, f29v, f30v);
         switch (first) {
@@ -1093,9 +1093,9 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         }
         fl = base->flags;
         if (fl & 4) {
-            sp18 -= (*(float *)((char *)lbl_8055E050 + 0x70) + farg3) / 2.0f;
+            sp18 -= (*(float *)((char *)gLocaleInfo + 0x70) + farg3) / 2.0f;
         } else if (fl & 2) {
-            sp18 -= *(float *)((char *)lbl_8055E050 + 0x70) + farg3;
+            sp18 -= *(float *)((char *)gLocaleInfo + 0x70) + farg3;
         }
         drawSolidRect(base->rectColor[arg2u], sp18, sp14, sp18 + farg3, sp14 - farg4, farg2);
     }

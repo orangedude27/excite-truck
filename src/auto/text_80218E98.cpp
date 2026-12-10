@@ -61,7 +61,7 @@ extern "C" s32 fn_8022AA84(s32);
 extern "C" s32 fn_80211660(s32);
 extern "C" f32 lbl_80563508;
 extern "C" f32 lbl_8056350C;
-extern "C" void *lbl_8055E050;
+extern "C" void *gLocaleInfo;
 
 extern "C" void fn_8022375C(void);
 
@@ -1417,7 +1417,7 @@ extern "C" void drawArtWidget(void *arg0)
       if (obj != 0)
       {
         s32 w = ((VfObj *) self)->vf28();
-        f32 base = (*((f32 *) (((u8 *) lbl_8055E050) + 0x70))) + ((f32) w);
+        f32 base = (*((f32 *) (((u8 *) gLocaleInfo) + 0x70))) + ((f32) w);
         x = x - (base * floatHalf);
         f32 hf = (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))));
         drawPictureScaled(obj, 0, -1, x, y, zero, base, hf);
@@ -3641,7 +3641,7 @@ extern "C" void paintValueRows(u8 *self) {
     f32 originY = zeroScalar;
     screenToCentered(&originX, &originY, *(s32 *)(self + 4), *(s32 *)(self + 8));
     f32 frameIndex = (f32)((VfObj *)self)->vf28();
-    rowHeight = *(f32 *)((u8 *)lbl_8055E050 + 0x70) + frameIndex;
+    rowHeight = *(f32 *)((u8 *)gLocaleInfo + 0x70) + frameIndex;
     f32 rectHeight = (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8));
     drawWidgetText(self);
     s32 row0Style;
