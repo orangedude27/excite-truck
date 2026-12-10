@@ -411,14 +411,16 @@ found:
     return lbl_80563AD0;
 }
 
-// Look up a named entry in a 0x48-byte stride table and return its computed float value, or 0.0f if not found.
-float getUIObjectPictureHeight(void *table, int name) {
+/* Look up a named UI object in the manager's table (0x48-byte UIObjectEntry
+ * records, case-insensitive) and return the height of the picture it shows via
+ * getPictureHeight, or 0.0f when the name is not found. */
+float getUIObjectPictureHeight(void *mgr, int name) {
     int index = 0;
     int offset = 0;
     int compareResult;
     goto check;
 loop:
-    compareResult = stricmp((const char *)(*(unsigned int *)((char *)table + 4) + offset), (const char *)name);
+    compareResult = stricmp((const char *)(*(unsigned int *)((char *)mgr + 4) + offset), (const char *)name);
     if (((unsigned int)__cntlzw(compareResult) >> 5)) {
         if (lbl_80563AD0) goto found;
         else goto found;
@@ -426,12 +428,12 @@ loop:
     offset += 0x48;
     index++;
 check:
-    if (index < *(int *)((char *)table + 8)) goto loop;
+    if (index < *(int *)((char *)mgr + 8)) goto loop;
     index = -1;
 found:
     if (index >= 0) {
-        unsigned int entry = *(unsigned int *)((char *)table + 4) + index * 0x48;
-        return getPictureHeight(*(unsigned int *)(entry + 0x40), *(unsigned int *)(entry + 0x44));
+        UIObjectEntry *entry = (UIObjectEntry *)((char *)*(unsigned int *)((char *)mgr + 4) + index * 0x48);
+        return getPictureHeight((int)entry->art, entry->item);
     }
     return lbl_80563AD0;
 }
