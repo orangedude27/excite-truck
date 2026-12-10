@@ -12,7 +12,7 @@ extern void *gRoadOpacityTexHandle;
 extern char lbl_8034AFB8[];
 extern char lbl_8034AFC8[];
 extern char lbl_8034AFD8[];
-extern int lbl_8055FB54;
+extern int gRoadOpacityTexture;
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 void saveSimpleTga(void *);
@@ -264,7 +264,7 @@ void fn_802B52B4(void *);
 #pragma dont_inline on
 void fn_802C217C(void) {
 #define roadOpacityTexHandle gRoadOpacityTexHandle
-#define roadOpacityTexture lbl_8055FB54
+#define roadOpacityTexture gRoadOpacityTexture
     /* RealName: ReleaseRoadOpacity - release the road opacity texture handle and
      * free the texture descriptor object, clearing the descriptor global. */
     fn_802C20DC((int *)&roadOpacityTexHandle);
@@ -284,7 +284,7 @@ void* fn_802C21B8(void) {
 
 void fn_802C21C0(void) {
     /* Reload the road-opacity texture from "roadopac.tga" if its descriptor is still allocated. */
-#define roadOpacityTexture lbl_8055FB54
+#define roadOpacityTexture gRoadOpacityTexture
 #define roadOpacityTga lbl_8034AFD8
     if (roadOpacityTexture != 0)
         ((int (*)(int, void *))saveSimpleTga)((int)roadOpacityTga, (void *)roadOpacityTexture);
@@ -297,7 +297,7 @@ void fn_802C21C0(void) {
 #pragma dont_inline on
 void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
 #define roadOpacityTexHandle gRoadOpacityTexHandle
-#define roadOpacityTexture   lbl_8055FB54
+#define roadOpacityTexture   gRoadOpacityTexture
     /* Plot one pixel of the road-opacity image: replicate value's low byte into a
      * packed RGBA word, store it in the texture buffer, then pack its low nibble
      * into the matching texel of the uploaded texture. */
