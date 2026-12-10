@@ -2013,7 +2013,7 @@ mark_ready:
 extern "C" s32 advanceDeviceOperation(void *);
 extern "C" s32 stepDeviceRequest(void *, s32);
 extern "C" s32 fn_800A6B74(void *);
-extern "C" s32 fn_800A728C(void *device) {
+extern "C" s32 openDeviceForMount(void *device) {
     s32 result;
     /* Opens/readies the device, returning 0 on success or an error/status code. */
     if ((*(u32 *)device & 8) != 0)
@@ -26737,7 +26737,7 @@ done:
     return 0;
 }
 
-extern "C" s32 fn_800A728C(void *);
+extern "C" s32 openDeviceForMount(void *);
 extern "C" s32 fn_800A71E0(s32, void *);
 extern "C" s32 fn_800A5AE4(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
@@ -26776,7 +26776,7 @@ struct VFiPFDeviceInfo {
 /*
  * Mount a volume - what the file system does before anything can be read.
  *
- * Brings the volume's device up (fn_800A728C) and takes the device's own info
+ * Brings the volume's device up (openDeviceForMount) and takes the device's own info
  * over into the volume's flags: whether it refuses writes, the value the mount
  * has to hand back to it, and whether its FAT is to be left as it is.  The
  * boot sector is then read into a cache page and the volume's FAT fields are
@@ -26793,7 +26793,7 @@ struct VFiPFDeviceInfo {
     VFiPFCACHEPage *page;
     s32 result, devErr, blocksRead;
 
-    result = fn_800A728C(VF_VOL_DEVICE(p));
+    result = openDeviceForMount(VF_VOL_DEVICE(p));
     if (result) {
         if (result == VF_DEV_FAILED) {
             devErr = getDeviceValue(VF_VOL_DEVICE(p));

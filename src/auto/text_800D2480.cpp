@@ -1060,7 +1060,7 @@ extern "C" s32 prepareDevice(void *device);
 extern "C" s32 advanceDeviceOperation(void *);
 extern "C" s32 stepDeviceRequest(void *, s32);
 extern "C" s32 fn_800A6B74(void *);
-extern "C" s32 fn_800A728C(void *device);
+extern "C" s32 openDeviceForMount(void *device);
 
 
 extern "C" s32 fn_800A7338(void *object, s32 param);
@@ -6187,7 +6187,7 @@ extern "C" s32 openVolumeDevice(void *volume);
 extern "C" s32 fn_800A54AC(void *volume);
 
 
-extern "C" s32 fn_800A728C(void *);
+extern "C" s32 openDeviceForMount(void *);
 extern "C" s32 fn_800A71E0(s32, void *);
 extern "C" s32 fn_800A5AE4(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
