@@ -492,7 +492,10 @@ void gxReportGPStatus(void) {
 /* Emit GX FIFO commands that set up performance-metric state: when enable is
  * set, program GP metrics and load nonzero BP/XF register values; otherwise
  * load the same registers with their zero (idle) values. */
-/* Program GX performance-metric state over the FIFO: when enable is set, configure GP metrics and load nonzero BP/XF register values; otherwise load those same registers with their zero (idle) values. */ void gxSetPerformanceMetrics(int enableMetrics) {
+void gxSetPerformanceMetrics(int enableMetrics) {
+    /* Program the GX performance-counter state over the FIFO: when enabled, set the GP
+       metrics (0x23/0x16) and load the active BP/XF register values; otherwise load the
+       same registers with their zero (idle) values. */
     if (enableMetrics != 0) {
         GXSetGPMetric(0x23, 0x16);
         WGPIPE.c = GX_FIFO_CMD_LOAD_BP_REG;
