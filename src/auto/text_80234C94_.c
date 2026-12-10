@@ -100,7 +100,7 @@ typedef struct ArtPicture {
 } ArtPicture;
 /* An art set, 0x8C bytes: the art file it was loaded from, how many hold it,
  * the display list that file's textures were made into (RegisterTextureByName) and the
- * pictures, in the file's order (fn_8023505C walks them by index). */
+ * pictures, in the file's order (getArtPicture walks them by index). */
 typedef struct ArtSet {
     char name[0x80];             /* 0x00 */
     int refCount;                /* 0x80 */
@@ -234,7 +234,7 @@ extern void startFadeIn(void);
 #pragma scheduling on
 #pragma dont_inline on
 /* Returns the picture at the given index in an art set's linked list (or null past the end). */
-void *fn_8023505C(ArtSet *artSet, int index) {
+void *getArtPicture(ArtSet *artSet, int index) {
     ArtPicture *picture;
     int i;
 
@@ -373,7 +373,7 @@ extern void DrawList_beginMode2Draw(int, int);
 void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
     void *pictureNode;
     if (pictureIndex < 0) return;
-    pictureNode = ((void *(*)(void *, int))fn_8023505C)((void *)artSet, pictureIndex);
+    pictureNode = ((void *(*)(void *, int))getArtPicture)((void *)artSet, pictureIndex);
     if (pictureNode == 0) {
         Abend_Log(lbl_80340808, pictureIndex, artSet);
         return;
@@ -412,7 +412,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   {
     return;
   }
-  picture = fn_8023505C((void *) artSet, pictureIndex);
+  picture = getArtPicture((void *) artSet, pictureIndex);
   if (picture == 0)
   {
     Abend_Log(lbl_80340808, pictureIndex, artSet);
@@ -484,7 +484,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
     if (arg1 < 0)
         return;
 
-    node = fn_8023505C((void *)arg0, arg1);
+    node = getArtPicture((void *)arg0, arg1);
     if (node == 0) {
         Abend_Log(lbl_80340808, arg1, arg0);
         return;
@@ -591,7 +591,7 @@ extern unsigned short lbl_802FA014[];
     matrix[7] = zero;
     matrix[8] = lbl_805636B0;
 
-    node = ((void *(*)(void *, int))fn_8023505C)(arg0, texNodeIndex);
+    node = ((void *(*)(void *, int))getArtPicture)(arg0, texNodeIndex);
     halfWidth = width * lbl_805636B4;
     halfHeight = height * lbl_805636B4;
     fillVertex(frame.vertices[0], vertexFlags, -halfWidth, halfHeight, zero,
@@ -632,7 +632,7 @@ extern unsigned short lbl_802FA014[];
     } __attribute__((aligned(16))) frame;
     if (pictureIndex < 0)
         return;
-    picture = fn_8023505C(artSet, pictureIndex);
+    picture = getArtPicture(artSet, pictureIndex);
     if (picture == 0) {
         Abend_Log(lbl_80340808, pictureIndex, artSet);
         return;
@@ -662,7 +662,7 @@ float getPictureWidth(int resourceSet, int index) {
 
     if (resourceSet == 0)
         return lbl_805636B8;
-    node = fn_8023505C((void *)resourceSet, index);
+    node = getArtPicture((void *)resourceSet, index);
     if (node == 0) {
         Abend_Log(lbl_80340834, resourceSet, index);
         return lbl_805636B8;
@@ -678,7 +678,7 @@ float getPictureHeight(int resourceSet, int index) {
 
     if (resourceSet == 0)
         return lbl_805636B8;
-    node = fn_8023505C((void *)resourceSet, index);
+    node = getArtPicture((void *)resourceSet, index);
     if (node == 0) {
         Abend_Log(lbl_80340878, resourceSet, index);
         return lbl_805636B8;

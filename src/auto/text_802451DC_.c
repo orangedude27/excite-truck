@@ -899,7 +899,7 @@ struct BarWidget {
     int height;    /* 0x10 */
     int pad14;     /* 0x14 */
     float fill;    /* 0x18 part of the bar to fill, 0.0 .. 1.0 */
-    int image;     /* 0x1C bar image (see fn_8023505C parts), 0 = plain rectangle */
+    int image;     /* 0x1C bar image (see getArtPicture parts), 0 = plain rectangle */
 };
 
 /* Bar image pieces: two rows of three, the outer ones being fixed-width caps.
