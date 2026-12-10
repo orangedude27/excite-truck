@@ -428,7 +428,7 @@ int MRModel_ReleaseResource(int);
 void releaseValueFile();
 extern int fn_802B1DA0(void *);
 extern int surfaceTypeFromName(void);
-extern int fn_802C143C(void *);
+extern int addTreeClass(void *);
 extern float PSVECMag(const Vec *);
 extern void PSVECNormalize(const Vec *, Vec *);
 extern int lbl_8034AB38;
@@ -503,7 +503,7 @@ extern "C" void fn_802BCBDC(void) {
             *(unsigned char *)(entry + 0x30) = ((int (*)(void *, const char *, int))(*(void ***)item)[12])(item, rdata + 0x68, 1);
             ((void (*)(void *, const char *, const char *))(*(void ***)item)[6])(item, rdata + 0x74, lbl_8055CF48);
             *(int *)(entry + 0x2C) = surfaceTypeFromName();
-            *(int *)(entry + 0x28) = fn_802C143C(item);
+            *(int *)(entry + 0x28) = addTreeClass(item);
             *(Vec *)&bounds[0].x = ((Query *)item)->get(lbl_8055CF50);
             *(Vec *)&bounds[1].x = ((Query *)item)->get(lbl_8055CF58);
             {

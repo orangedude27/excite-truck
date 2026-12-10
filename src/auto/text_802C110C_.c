@@ -23,7 +23,7 @@ extern void returnTreeHitPose(void *);
 extern int Abend_Panic(const char *);
 extern char lbl_8034AED0[];
 #pragma cplusplus on
-/* One of the level's tree objects: fn_802C143C gives it a tree class and
+/* One of the level's tree objects: addTreeClass gives it a tree class and
    fn_802C1550 reads back the parameters its model was saved with.  Slot 0x20
    resolves a parameter name to an int, or to the default it is given when the
    model has no such parameter. */
@@ -268,7 +268,7 @@ extern int gTreeClassCount;
    classes.  The class has no trees yet (-1) and wobbles until fn_802C1550 reads
    the object's parameters, and its eight "efx_event_id%d" effect events are
    looked up here - the object answers -1 for the ones its model does not have. */
-extern "C" int fn_802C143C(void *modelObject) {
+extern "C" int addTreeClass(void *modelObject) {
     char paramName[0x20];
     int index;
     int *entry;
@@ -562,7 +562,7 @@ void updateTreeHits(void) {
 void fn_802C1A08(void) {}
 
 /* ---- treehit: the trees the trucks drive into ------------------------------
- * gTreeClasses  the tree classes (fn_802C143C adds one per level object,
+ * gTreeClasses  the tree classes (addTreeClass adds one per level object,
  *               fn_802C1550 fills them in from the object's parameters,
  *               count gTreeClassCount, looked up by tree index in fn_802C110C)
  * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),
