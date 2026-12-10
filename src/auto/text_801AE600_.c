@@ -204,7 +204,7 @@ extern int lbl_8055E62C;
 extern float lbl_8056255C;
 extern double lbl_80562568;
 /* Mark a race-result flags word as "took part" (0x1); when extra is nonzero also set 0x4. */
-void fn_801AE874(unsigned short *flags, int extra) {
+void markRaceResultTookPart(unsigned short *flags, int extra) {
     unsigned short marked = *flags | 1;
     *flags = marked;
     if (extra) *flags = marked | 4;
@@ -247,7 +247,7 @@ void initMissingRaceResults(void) {
         if (index < gRaceResultTable[1]) {
             entry = (char *)gRaceResultTable[0] + offset;
             if (!isRaceResultActive(entry)) {
-                fn_801AE874((unsigned short *)(entry + 0xE), 1);
+                markRaceResultTookPart((unsigned short *)(entry + 0xE), 1);
                 *(unsigned short *)(entry + 0xE) |= 8;
                 *(float *)entry = duration;
                 fn_801AE894(entry);
@@ -279,7 +279,7 @@ extern float lbl_80562558;
 extern int lbl_8055E62C;
 extern double lbl_80562568;
 extern float lbl_8056255C;
-extern void fn_801AE874(unsigned short *, int);
+extern void markRaceResultTookPart(unsigned short *, int);
 extern void fn_801AE894(void *);
 extern int fn_801EA994(void);
 extern double __fabs(double);
