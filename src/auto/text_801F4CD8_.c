@@ -73,7 +73,7 @@ extern FN_801F70D0_RETURN fn_801F70D0(void *, int);
 extern void *fn_801F6D60(void *, int);
 typedef void *FN_801F6A08_RETURN;
 extern FN_801F6A08_RETURN fn_801F6A08(void *, int);
-extern void fn_801F75A4();
+extern void addFabricEntry();
 extern void *fn_801F69C8(void *);
 extern void *fn_801F6D20(void *);
 extern void *fn_801F7090(void *);
@@ -1808,7 +1808,7 @@ extern char lbl_8033AF20[];
 extern char lbl_8033AF08[];
 #pragma push
 #pragma use_lmw_stmw off
-void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
+void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
     char *data = lbl_8033AC68;
     void *temp_r30;
     void *temp_r29;
@@ -1967,11 +1967,11 @@ void fn_801F78D8(void) {
 
 }
 
-extern void fn_801F75A4();
+extern void addFabricEntry();
 #pragma scheduling invalid_target
 void fn_801F78DC(void *unused, void *owner, void *object) {
-    /* Trampoline: forward (object, object+0x2C, owner) to fn_801F75A4; the first argument is unused. */
-    fn_801F75A4(object, (char *)object + 0x2C, owner);
+    /* Trampoline: forward (object, object+0x2C, owner) to addFabricEntry; the first argument is unused. */
+    addFabricEntry(object, (char *)object + 0x2C, owner);
 }
 #pragma scheduling on
 extern const char lbl_8033AECC[];
