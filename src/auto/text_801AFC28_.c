@@ -244,7 +244,7 @@ void fn_801AFF64(void *arg0, int arg1) {
 
 /* Update this object's active flag and selection value based on its Y position
  * relative to a threshold and a vertical range. */
-void fn_801B0174(void *this_) {
+void updateEffectActivation(void *this_) {
     f32 minY;
     f32 threshold;
     f32 yOffset;
