@@ -109,7 +109,7 @@ extern "C" void FileFind_GetSubsystem(void) {
 /* No-op flush for the read-only FileCd vtable (slot 0x24); always reports success. */
 s32 FileCd_flush(void) { return 0; }
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Validate a file-handle id (panic if out of range or its table entry is marked unused) and return the address of that entry in the file table. */
 s32 validateFileHandle(s32 fileId, const char *name, s32 line) {
     s32 entryOffset;
@@ -124,7 +124,6 @@ s32 validateFileHandle(s32 fileId, const char *name, s32 line) {
     }
     return (s32)gOpenFileTable + entryOffset;
 }
-#pragma scheduling on
 /* Initialize the file subsystem: clear the open-file table and lazily create the default DVD file-system object. */ /* Initialize the file subsystem: clear the open-file table and lazily create the default DVD file-system object. */ void fn_802E3498(void) {
     /* RealName: File_InitSubsystem (clears the open-file table and lazily creates the default DVD file-system object). */
 #define sOpenFileTable gOpenFileTable
