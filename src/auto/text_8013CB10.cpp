@@ -282,7 +282,21 @@ extern "C" void fn_802A9BFC(void *, void *, s32, s32, s32, s32, s32, f32);
 extern "C" f32 lbl_80561504;
 extern "C" f32 lbl_80561508;
 struct PathNode { u8 data[0x24]; };
-struct PathGroup { s32 count; PathNode *nodes; s32 pad[3]; };
+/* One zone path group: a ring of PathNode checkpoints. cfg.timeScale is the zone's
+ * zone_time_scale difficulty multiplier; cfg.mode/cfg.flag come from the group's
+ * "scoring_level%d" document keys "m"/"flag" (see loadPathGroupSettings). */
+struct PathGroup {
+    s32 count;        /* number of nodes */
+    PathNode *nodes;  /* node array (0x24 bytes each, 0x10-byte heap header) */
+    union {
+        s32 pad[3];   /* legacy indexing */
+        struct {
+            f32 timeScale;    /* +0x08 */
+            s32 mode;         /* "m" setting, default = lap id */
+            s32 flag;         /* "flag" setting x zone score scale, default 10 */
+        } cfg;
+    };
+};
 struct PathData { s32 count; PathGroup *groups; };
 static inline PathGroup *PathGroupAt(u8 *self) {
     return &(*(PathData **)(self + 0x64))->groups[*(s32 *)(self + 0x68)];
