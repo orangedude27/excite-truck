@@ -128,16 +128,49 @@ static inline void Mtx33MultVec_802A6470(const f32 *m, const f32 *src, f32 *dst)
 }
 static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
     if (dst == src) {
-        f32 x = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
-        f32 y = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
-        f32 z = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
-        dst[0] = x;
-        dst[1] = y;
-        dst[2] = z;
+        f32 m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+        m3 = m[3];
+        y = src[1];
+        m4 = m[4];
+        m5 = m[5];
+        m0 = m[0];
+        x = src[0];
+        m1 = m[1];
+        m2 = m[2];
+        m6 = m[6];
+        z = src[2];
+        m7 = m[7];
+        m8 = m[8];
+        dst[0] = (z * m6) + ((x * m0) + (y * m3));
+        dst[1] = (z * m7) + ((x * m1) + (y * m4));
+        dst[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        dst[0] = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
-        dst[1] = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
-        dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+        f32 basis6, basis7, basis8;
+        basis6 = m[6];
+        {
+            f32 m6, m0, m3;
+            m3 = m[3];
+            m0 = m[0];
+            m6 = basis6;
+            dst[0] = (src[2] * m6) + ((src[0] * m0) + (src[1] * m3));
+        }
+        basis7 = m[7];
+        {
+            f32 m7, m1, m4;
+            m4 = m[4];
+            m1 = m[1];
+            m7 = basis7;
+            dst[1] = (src[2] * m7) + ((src[0] * m1) + (src[1] * m4));
+            if (1) {}
+        }
+        basis8 = m[8];
+        {
+            f32 m8, m2, m5;
+            m5 = m[5];
+            m2 = m[2];
+            m8 = basis8;
+            dst[2] = (src[2] * m8) + ((src[0] * m2) + (src[1] * m5));
+        }
     }
 }
 extern f32 __fabsf(f32);
