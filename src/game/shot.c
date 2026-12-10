@@ -6,7 +6,7 @@
 // pollInput (fn_802E4A2C), restoreSavedState (restoreSavedInputState),
 // lastInputWord (lbl_8055FF5A), previousCombo (lbl_8055FF60),
 // screenshotCount (lbl_8055FF64), shotNameFormat (lbl_8034D1C0).
-// Still generated: fn_802D07E4 (screenshot capture trigger, unmatched at 95%),
+// Still generated: requestScreenshot (screenshot capture trigger, unmatched at 95%),
 // fn_802E47F8 (subsystem stub).
 // Recovered TU window 0x802E46AC..0x802E4C0C (see docs/attribution_analysis.md).
 // Static-init thunk fn_802E4C0C (+ .ctors slot 0x802ED5FC) remains in
@@ -53,7 +53,7 @@ void fn_802E46E4(void) {
 }
 
 extern int sprintf(char *, const char *, ...);
-extern void fn_802D07E4(char *, s32);
+extern void requestScreenshot(char *, s32);
 extern u16 previousCombo;
 extern u32 screenshotCount;
 extern const char shotNameFormat[];
@@ -94,7 +94,7 @@ s32 readLatestKey(void) {
 check:
     if (previousCombo != SHOT_ARM_COMBO) goto done;
     sprintf(fileName, shotNameFormat, screenshotCount);
-    fn_802D07E4(fileName, combo == SHOT_COMBO_B);
+    requestScreenshot(fileName, combo == SHOT_COMBO_B);
     combo = 0;
     screenshotCount++;
 done:

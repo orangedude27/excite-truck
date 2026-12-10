@@ -689,16 +689,16 @@ void fn_802CF5FC(void) {
 #pragma opt_lifetimes on
 #pragma dont_inline reset
 void fn_802CF600(void) {
-    extern char lbl_8034BD18[], lbl_8055D104;
-    extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, lbl_8055FD6C, lbl_8055FD40;
+    extern char gxMessageStrings[], lbl_8055D104;
+    extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, gGxInitResult, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
     extern unsigned short lbl_8055FD0A;
-    extern void *gGxWorkMemory, *lbl_8055FD20;
+    extern void *gGxWorkMemory, *gGxDirtyStateMask;
     extern unsigned long lbl_8055FDAC;
-    extern void fn_802CF830(void), fn_802CF10C(void), fn_802D9A50(void), fn_802CEC44(void);
+    extern void fn_802CF830(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
-    extern void fn_802D8D1C(void), fn_802D6810(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
-    extern void fn_802CFF10(void), fn_802DACD4(void), fn_802D9C18(void), fn_802DA2F4(void);
+    extern void fn_802D8D1C(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
+    extern void HomeMenu_endFrame(void), fn_802DACD4(void), fn_802D9C18(void), BoneHandleAlloc_init(void);
     extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
@@ -706,10 +706,10 @@ void fn_802CF600(void) {
     extern void viSetPreRetraceCallback(int), addBgCallback(void (*)(void), void *);
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     int zero = 0;
     int negative;
-    char *base = lbl_8034BD18;
+    char *base = gxMessageStrings;
     void *buffer;
     int size;
     lbl_8055FD7C = 0;
@@ -722,7 +722,7 @@ void fn_802CF600(void) {
     gBoundTexObj = 0;
     fn_80127468();
     initializeVI();
-    fn_802CEAC4();
+    gxInitRenderMode();
     fn_80127468();
     VIConfigure(gCurrentRenderMode);
     fn_802CEA34();
@@ -737,27 +737,27 @@ void fn_802CF600(void) {
     fn_802D8D1C();
     fn_80127468();
     gGxWorkMemory = operatorNewArray((void *)0x300000, base + 0x2BC);
-    lbl_8055FD6C = GXInit((int)gGxWorkMemory, 0x300000);
-    fn_802D6810();
+    gGxInitResult = GXInit((int)gGxWorkMemory, 0x300000);
+    drVertexFormatCacheInit();
     fn_802CF850();
     fn_80127468();
-    fn_802E30C8(base + 0x2C8);
+    Abend_Log(base + 0x2C8);
     gxSetViewportFromRenderTarget();
-    fn_802E30C8(base + 0x2E0);
+    Abend_Log(base + 0x2E0);
     fn_80127468();
-    fn_802CFF10();
-    fn_802E30C8(base + 0x2FC);
+    HomeMenu_endFrame();
+    Abend_Log(base + 0x2FC);
     fn_80127468();
-    fn_802CF5A8();
+    ((void (*)(void))gxRegisterResetCallback)();
     fn_802DACD4();
     fn_802D9C18();
     viSetPreRetraceCallback((int)fn_802CF10C);
     fn_80127468();
-    fn_802DA2F4();
+    BoneHandleAlloc_init();
     fn_802CFF5C((void *)0x17);
     fn_802CFFA4(lbl_8055FD0A);
     negative = -1;
-    lbl_8055FD20 = (void *)negative;
+    gGxDirtyStateMask = (void *)negative;
     size = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
     fn_801282EC(0x20);
     buffer = operatorNewArray((void *)size, base + 0x30C);
@@ -766,12 +766,12 @@ void fn_802CF600(void) {
     GXInitTexObj(&gGxScreenTexBuffer + 1, buffer, 0x280, 0x1C0, 1, 0, 0, 0);
 #pragma small_data on
     GXGetLightDir(gxAdvanceDrawSyncToken);
-    GXLoadLightObjIndx(fn_802CEC44);
+    GXLoadLightObjIndx(gxDrawDoneCallback);
     fn_802D37E4();
     createBlurTexture();
     lbl_8055FD40 = negative;
     fn_80127468();
-    addBgCallback(fn_802D9A50, &lbl_8055D104);
+    addBgCallback(monitorDvdDriveAndPower, &lbl_8055D104);
     drawLoadingScreen();
     lbl_8055FD48 = zero;
     VISetBlack(zero);
@@ -1631,7 +1631,7 @@ void fn_802D0610(int arg0)
   }
   lbl_8055FD8C = arg0;
 }
-void fn_802D07E4(char *arg0, int arg1)
+void requestScreenshot(char *arg0, int arg1)
 {
   extern unsigned long tileCaptureIndex;
   extern int gTileGridWidth;
