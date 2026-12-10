@@ -133,7 +133,7 @@ void loadFanInfo(void) {
 extern void *operatorNewArray(s32, void *);
 extern s32 fn_802BE378(s32);
 extern void fn_802BE364(void *);
-extern s32 fn_802BE7C4(s32, s32, s32);
+extern s32 fanGridCellIndex(s32, s32, s32);
 extern char lbl_8034AC90[];
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -182,7 +182,7 @@ void fn_802BE780(void *arg0) {
 #pragma scheduling invalid_target
 /* Map world coordinates (x, y) to a linear cell index in the square FanInfo grid for
  * this cell size; the grid covers -0x200..0x200 on each axis. */
-s32 fn_802BE7C4(s32 x, s32 y, s32 cellSize) {
+s32 fanGridCellIndex(s32 x, s32 y, s32 cellSize) {
     s32 cellSpan;
     s32 cellsPerRow;
     y -= cellSize;
@@ -214,7 +214,7 @@ void fn_802BE840(void) { fn_802BE72C(); }
 void *findGridCell(s32 x, s32 y, s32 cellSize) {
     if (x < -0x200 || x >= 0x200 || y < -0x200 || y >= 0x200)
         return &gFallbackFanCell;
-    return (char *)gFanInfoGrids[cellSize] + fn_802BE7C4(x, y, cellSize) * 0xC;
+    return (char *)gFanInfoGrids[cellSize] + fanGridCellIndex(x, y, cellSize) * 0xC;
 }
 
 extern s32 fn_802BBD38(s16, s16, s32);
