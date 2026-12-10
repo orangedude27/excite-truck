@@ -1492,7 +1492,7 @@ void uiWindowSetNodeContext(void *arg0, int arg1, void *arg2) {
 }
 #pragma opt_lifetimes reset
 /* Registers a child object in the parent's list and activates it if needed. */
-extern "C" void fn_80218C98(void *parent, void **child, int arg2) {
+extern "C" void UiGroup_AddWidget(void *parent, void **child, int arg2) {
     class Obj {
     public:
         virtual void v0();
