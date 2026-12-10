@@ -986,7 +986,7 @@ extern "C" s32 fn_8013D890(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" s32 fn_8013DDD4(TObjC *, const char *);
+extern "C" s32 countChildrenNamed(TObjC *, const char *);
 extern "C" s32 fn_8013DE7C(TObj60 *, const char *);
 extern "C" void fn_8013DF24(void *, void *, void *);
 extern "C" void fn_8013E054(void *, void *, f32);
@@ -1085,7 +1085,7 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
     PathData *data = (PathData *)out;
     allocPathData_8013D8D0(
         data,
-        fn_8013DDD4((TObjC *)document, (const char *)zoneHudLayout + 0x1a8),
+        countChildrenNamed((TObjC *)document, (const char *)zoneHudLayout + 0x1a8),
         (const char *)zoneHudLayout + 0x1b4
     );
     const char *base = (const char *)zoneHudLayout;
@@ -1115,7 +1115,7 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
 
 #pragma dont_inline on
 // Count elements in the collection whose name matches, as tested by elementHasName.
-extern "C" s32 fn_8013DDD4(TObjC *collection, const char *name) {
+extern "C" s32 countChildrenNamed(TObjC *collection, const char *name) {
     s32 count = 0;
     s32 index = 0;
 
