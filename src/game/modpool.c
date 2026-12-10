@@ -4,7 +4,7 @@
 // auto/text_802CE858_.c pending a promotion pass.
 int fn_80128668(void *);
 int freeNewArrayBlock(int);
-int fn_801342B0(int, int);
+int loadPoolDestroy(int, int);
 char *strcpy(char *, const char *);
 void mrModelUnregisterTextures(int);
 void fn_802C703C(int);
@@ -72,7 +72,7 @@ void *modPoolCreate(int slotCount, int maxActive, int loadStride) {
         if (slotStorage != 0) {
             freeNewArrayBlock(slotStorage - 0x10);
         }
-        fn_801342B0(*(int *)((char *)manager + 4), 1);
+        loadPoolDestroy(*(int *)((char *)manager + 4), 1);
         fn_80128668(manager);
     }
 }
