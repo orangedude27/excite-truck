@@ -2612,11 +2612,11 @@ extern "C" s32 fn_800B72E4(void);
 
 
 #pragma dont_inline on
-extern "C" s32 fn_800B73BC(s32 status);
+extern "C" s32 vfStatusToMask(s32 status);
 
 #pragma dont_inline reset
 
-extern "C" s32 fn_800B73BC(s32);
+extern "C" s32 vfStatusToMask(s32);
 
 #pragma dont_inline on
 

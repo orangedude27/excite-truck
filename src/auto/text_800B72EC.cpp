@@ -2658,7 +2658,7 @@ extern "C" s32 VFiPFAPI_ParseOpenModeString(char *modeString) {
 #pragma dont_inline on
 /* Branchless status mask: 0 when status is zero, -1 (all bits set) for any
  * nonzero value.  Callers fold VF driver/status results into this 0/-1 mask. */
-extern "C" s32 fn_800B73BC(s32 status) {
+extern "C" s32 vfStatusToMask(s32 status) {
     return (-status | status) >> 31;
 }
 #pragma dont_inline reset
@@ -2680,13 +2680,13 @@ extern "C" s32 fn_800B73E4(s32 status) {
     return -1;
 }
 
-extern "C" s32 fn_800B73BC(s32);
+extern "C" s32 vfStatusToMask(s32);
 
 #pragma dont_inline on
-/* Attaches/mounts a NULL-terminated list of VF drivers (VFiPFDRV_Attach). Optional context at +0x50 is passed as the third argument; on empty list sets vfManagerBlock+0x40 (last error) to 10 and returns fn_800B73BC(result). */
+/* Attaches/mounts a NULL-terminated list of VF drivers (VFiPFDRV_Attach). Optional context at +0x50 is passed as the third argument; on empty list sets vfManagerBlock+0x40 (last error) to 10 and returns vfStatusToMask(result). */
 extern "C" void attachVfDrivers(s32* drivers, void* context) {
     extern s32 VFiPFDRV_Attach(void*, void*, s32);
-    extern s32 fn_800B73BC(s32);
+    extern s32 vfStatusToMask(s32);
     extern s32 vfManagerBlock[];
     s32 result;
     if ((drivers == 0) || (*drivers == 0)) {
@@ -2699,13 +2699,13 @@ extern "C" void attachVfDrivers(s32* drivers, void* context) {
             else
                 result = VFiPFDRV_Attach((void*)*drivers, 0, 0);
             if (result != 0) {
-                fn_800B73BC(result);
+                vfStatusToMask(result);
                 return;
             }
             drivers++;
         }
     }
-    fn_800B73BC(result);
+    vfStatusToMask(result);
 }
 #pragma dont_inline reset
 
@@ -2713,10 +2713,10 @@ extern "C" void attachVfDrivers(s32* drivers, void* context) {
 extern "C" s32 fn_800B74B8(s8 drive) {
     typedef s32 (*StatusFn)(void);
     /* Mount the virtual drive named by `drive` (mountDriveByLetter), then map its FRESULT
-       to a success code (fn_800B73BC). The no-arg cast is a trampoline that leaves
+       to a success code (vfStatusToMask). The no-arg cast is a trampoline that leaves
        r3, holding the mount result, live for the mapping call. */
     mountDriveByLetter(drive);
-    return ((StatusFn)fn_800B73BC)();
+    return ((StatusFn)vfStatusToMask)();
 }
 #pragma dont_inline reset
 
@@ -2724,16 +2724,16 @@ extern "C" void* VFiPFFILE_p_fclose(void*);
 extern "C" void fn_800B74E0(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     /* File-thread alarm callback: the alarm pointer doubles as the file handle
-       to close; fold the close result into fn_800B73BC's 0/-1 status mask. */
-    fn_800B73BC((s32)VFiPFFILE_p_fclose(alarm));
+       to close; fold the close result into vfStatusToMask's 0/-1 status mask. */
+    vfStatusToMask((s32)VFiPFFILE_p_fclose(alarm));
 }
 
 extern "C" void* VFiPFFILE_GetFileInfo(void*, void*);
 extern "C" void fn_800B7504(OSAlarm *alarm, OSContext *ctx) {
     /* File-thread alarm callback: retrieve info for the file object carried in
        `alarm` into `ctx` (the info buffer), then fold the result into
-       fn_800B73BC's 0/-1 status mask. */
-    fn_800B73BC((s32)VFiPFFILE_GetFileInfo(alarm, ctx));
+       vfStatusToMask's 0/-1 status mask. */
+    vfStatusToMask((s32)VFiPFFILE_GetFileInfo(alarm, ctx));
 }
 
 extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
@@ -2770,8 +2770,8 @@ extern "C" s32 vfSeekFile(void *, u32, s32);
 extern "C" void fn_800B75EC(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     /* File-thread alarm callback: run the VFiPFFILE seek (vfSeekFile) with the
-     * alarm as its handle and normalize the returned status via fn_800B73BC. */
-    fn_800B73BC((s32)((void *(*)(void *))vfSeekFile)(alarm));
+     * alarm as its handle and normalize the returned status via vfStatusToMask. */
+    vfStatusToMask((s32)((void *(*)(void *))vfSeekFile)(alarm));
 }
 
 extern "C" s32 fn_800A4E80(void *, s32, u32);
@@ -2779,7 +2779,7 @@ extern "C" s32 openFileByPath(void *, s32, s32);
 /* Opens a file/path handle with fn_800A4E80 (mode 1) and, on success, performs
  * an additional setup/operation via openFileByPath on the local handle; on failure
  * stores the error code in vfManagerBlock's field at offset 0x40, then finalizes
- * via fn_800B73BC. */
+ * via vfStatusToMask. */
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     s32 handle;
     s32 result = fn_800A4E80(&handle, (s32)path, 1);
@@ -2788,14 +2788,14 @@ extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     } else {
         M2C_FIELD(vfManagerBlock, s32 *, 0x40) = result;
     }
-    ((void (*)(void))fn_800B73BC)();
+    ((void (*)(void))vfStatusToMask)();
 }
 
 extern "C" void* fn_800A9B0C(void*);
 extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    // Alarm callback: resolve the file state for this alarm (fn_800A9B0C), then fold the result into a nonzero sign mask (fn_800B73BC).
-    fn_800B73BC((s32)fn_800A9B0C(alarm));
+    // Alarm callback: resolve the file state for this alarm (fn_800A9B0C), then fold the result into a nonzero sign mask (vfStatusToMask).
+    vfStatusToMask((s32)fn_800A9B0C(alarm));
 }
 
 #pragma dont_inline on
@@ -2806,7 +2806,7 @@ extern "C" s32 fn_800B76A8(s32 flags, s32 callback) {
     if (status == 0) {
         fn_800B78EC();
     }
-    return fn_800B73BC(status);
+    return vfStatusToMask(status);
 }
 #pragma dont_inline reset
 
