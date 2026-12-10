@@ -258,8 +258,9 @@ extern void *operatorNew(int, const void *);
 extern void *fn_80293034(void *, void *, int);
 extern void *fn_80293A00(void *, void *, int, int, int);
 extern void *fn_80294254(void *, void *, int, int, int);
-extern void fn_802E317C(void *);
-#pragma cplusplus on
+/* Allocates and initializes the chunk system for the given chunk type:
+ * type 1/2/3 = car/ter/wood (new + its init fn); anything else panics.
+ * Returns the initialized system (or 0 after the panic path is unreachable). */
 int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     char *str = gChunkSysNames;
     void *ptr;
@@ -284,7 +285,7 @@ int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
         }
         break;
     default:
-        fn_802E317C(str + 0x30);
+        Abend_Panic(str + 0x30);
         return 0;
     }
     return (int)ptr;
