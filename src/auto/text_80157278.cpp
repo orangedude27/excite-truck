@@ -4457,31 +4457,46 @@ extern "C" void fn_8015E5F4(ArrayTracker* group, s32 value) {
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void fn_8015E674(void *arg0, int arg1) {
- struct A { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void call(int); };
- int i=0, offset=0; void **array; void *state,*obj;
- goto check;
-loop:
- array=*(void ***)((char *)arg0+4);
- ((A *)array[offset/4])->call(arg1);
- offset+=4; i++;
-check:
- if(i<*(int *)((char *)arg0+8)) goto loop;
- state=*(void **)((char *)arg0+0x50); obj=*(void **)state;
- if(!obj) goto done;
- if(*(int *)((char *)state+8)==0) {
-  *(char *)((char *)obj+0x4a)=0; *(char *)((char *)obj+0x4b)=1; *(char *)((char *)obj+0x49)=1;
- } else {
-  void *temp;
-  obj=*(void **)((char *)state+4);
-  if(obj && *(int *)((char *)state+0xc)==0) {
-   *(char *)((char *)obj+0x49)=1; *(char *)((char *)obj+0x4b)=0; *(char *)((char *)obj+0x4a)=0;
-  }
-  temp = *(void **)state;
-  obj=temp; *(char *)((char *)obj+0x4a)=1; *(char *)((char *)obj+0x4c)=0;
- }
- *(int *)((char *)state+0xc)=*(int *)((char *)state+8);
- *(int *)((char *)state+8)=1;
-done:;
+    struct A {
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5();
+        virtual void v6();
+        virtual void v7();
+        virtual void call(int);
+    };
+    int offset = 0;
+    int i = 0;
+    while (i < *(int *)((char *)arg0 + 8)) {
+        A *item = *(A **)((char *)*(void **)((char *)arg0 + 4) + offset);
+        item->call(arg1);
+        offset += 4;
+        i += 1;
+    }
+    void *state = *(void **)((char *)arg0 + 0x50);
+    void *obj = *(void **)state;
+    if (obj != 0) {
+        if (*(int *)((char *)state + 8) == 0) {
+            *(char *)((char *)obj + 0x4a) = 0;
+            *(char *)((char *)obj + 0x4b) = 1;
+            *(char *)((char *)obj + 0x49) = 1;
+        } else {
+            obj = *(void **)((char *)state + 4);
+            if (obj != 0 && *(int *)((char *)state + 0xc) == 0) {
+                *(char *)((char *)obj + 0x49) = 1;
+                *(char *)((char *)obj + 0x4b) = 0;
+                *(char *)((char *)obj + 0x4a) = 0;
+            }
+            void *cur = *(void **)state;
+            *(char *)((char *)cur + 0x4a) = 1;
+            *(char *)((char *)cur + 0x4c) = 0;
+        }
+    }
+    *(int *)((char *)state + 0xc) = *(int *)((char *)state + 8);
+    *(int *)((char *)state + 8) = 1;
 }
 #pragma pop
 /* Broadcast a 3-argument (s32, s32, f32) call to each active child entry when this container is enabled. */
