@@ -6,7 +6,7 @@
 extern unsigned char __current_locale[];
 /* Locale-aware strncmp: compare up to n bytes of two strings through the active
  * locale's collation table, returning -1, 0, or 1. */
-int fn_800248A4(unsigned char *str1, unsigned char *str2, int n)
+int _strcoll(unsigned char *str1, unsigned char *str2, int n)
 {
     register int locale;
     register int c1;
