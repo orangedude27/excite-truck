@@ -3453,7 +3453,7 @@ public:
 };
 /* Near-deadline hook: fire the virtual callback (or the flagged fallbacks), then
  * return 1 unless this object's status field at +0xAC equals 4. */
-extern "C" u32 fn_80170FDC(const void *self) {
+extern "C" u32 updateDeadlineCallbackState(const void *self) {
     s32 status;
     const u8 *bytes = (const u8 *)self;
     if ((sCurrentGameTime - *(const f32 *)(bytes + 0xA0)) < 2.25f) {
