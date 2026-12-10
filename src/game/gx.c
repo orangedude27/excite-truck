@@ -1806,7 +1806,7 @@ void fn_802D09E8(void) {
     }
 }
 
-void gxSetViewportFromRenderTarget(void) {
+/* Set the GX viewport to the current render target's full extent (jittered per VI field when the target enables jitter), then invalidate the vertex and texture caches. */ void gxSetViewportFromRenderTarget(void) {
     /* Set the GX viewport from the current render target: jittered by the next
      * field when the target enables it, otherwise plain; then invalidate the
      * vertex and texture caches. */
@@ -1814,13 +1814,13 @@ void gxSetViewportFromRenderTarget(void) {
     unsigned char *renderTarget = (unsigned char *)gCurrentRenderMode;
     unsigned short width;
     unsigned short height;
-    unsigned long field;
+    unsigned long viField;
 
     if (renderTarget[0x18]) {
-        field = VIGetNextField();
+        viField = VIGetNextField();
         width = *(unsigned short *)(renderTarget + 4);
         height = *(unsigned short *)(renderTarget + 6);
-        ((void (*)(unsigned long, float, float, float, float, float, float))GXSetViewportJitter)(field, lbl_80564F88, lbl_80564F88, (float)width, (float)height, lbl_80564F88, lbl_80564F8C);
+        ((void (*)(unsigned long, float, float, float, float, float, float))GXSetViewportJitter)(viField, lbl_80564F88, lbl_80564F88, (float)width, (float)height, lbl_80564F88, lbl_80564F8C);
     } else {
         width = *(unsigned short *)(renderTarget + 4);
         height = *(unsigned short *)(renderTarget + 6);
