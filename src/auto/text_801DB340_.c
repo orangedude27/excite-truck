@@ -983,21 +983,19 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
     }
 
     for (flag = 0; flag < 75; flag++) {
-        float absDelta;
         terrainWeights[flag] = 1.0f;
         delta = ((float (*)(float, float))fn_801DCF0C)(x, z) - base;
-        absDelta = (float)fabs_msl(delta);
-        if (!(absDelta <= s_floatEpsilon[0])) {
+        if (!(fabsf_msl(delta) <= s_floatEpsilon[0])) {
             if (count >= 3) {
                 int smallest = -1;
                 float minimum = 0.0f;
                 for (j = 0; j < 3; j++) {
-                    if (smallest < 0 || (float)fabs_msl(slot->entries[j].weight) < (float)fabs_msl(minimum)) {
+                    if (smallest < 0 || fabsf_msl(slot->entries[j].weight) < fabsf_msl(minimum)) {
                         smallest = j;
                         minimum = slot->entries[j].weight;
                     }
                 }
-                if ((float)fabs_msl(slot->entries[smallest].weight) < (float)fabs_msl(delta)) {
+                if (fabsf_msl(slot->entries[smallest].weight) < fabsf_msl(delta)) {
                     slot->entries[smallest].weight = delta;
                     slot->entries[smallest].index = flag;
                 }
@@ -1016,7 +1014,7 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
 
     any = 0;
     for (i = 0; i < 3; i++) {
-        if (!((float)fabs_msl(slot->entries[i].weight) <= s_floatEpsilon[0])) {
+        if (!(fabsf_msl(slot->entries[i].weight) <= s_floatEpsilon[0])) {
             any = 1;
         }
     }
