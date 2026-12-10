@@ -353,7 +353,7 @@ extern "C" s32 fn_802E4CA8(void *, s32, s32);
 extern "C" s32 findOrAddStreamEntry(void *);
 extern "C" s32 getStreamEntryInfo(s32, s32 *, s32 *);
 #pragma scheduling off
-extern "C" void fn_8012A7FC(void) {
+extern "C" void markLoadRetryAndWait(void) {
 #define sLoadRetryFlag gLoadRetryFlag
 #define waitMs KERNEL_WaitMilliseconds
     /* Raise the load-retry flag and busy-wait 50 ms (0x32) on the millisecond timer. */
@@ -834,7 +834,7 @@ done2:
             parseResult = ((s32 (*)(void *, s32))validateResToc)(node, size);
         }
         if (parseResult == 0) {
-            fn_8012A7FC();
+            markLoadRetryAndWait();
             if (node != 0) {
                 if (node[0xAC] != 0) {
                     var_r31 = 0;
@@ -1112,7 +1112,7 @@ static inline s32 LoadEntryDataBody(struct ResManager *manager, s32 entryIndex) 
                                 KERNEL_GetTimeMs() - startTime); /* "EXTRACTION: LOADED %s/%s %d msec" */
                 } else {
                     Abend_Log(strings + 0x3E4, entry); /* "res: crc failure on extraction: %s" */
-                    fn_8012A7FC();
+                    markLoadRetryAndWait();
                 }
                 closeFileHandle(&handle);
             }
@@ -1570,7 +1570,7 @@ extern "C" s32 fn_8012C33C(char *path) {
 #pragma use_lmw_stmw off
 /* ResourceGet: the public resource lookup, a retrying wrapper around the
  * entry lookup of ResourceGetEntry.  Every attempt clears the load-retry flag
- * (raised by fn_8012A7FC when a read of the archive had to wait), asks for
+ * (raised by markLoadRetryAndWait when a read of the archive had to wait), asks for
  * `path`'s data carrying the type tag `dataTag` (a fourcc such as 'ETOC') and
  * stops as soon as no read error happened or the data is in hand; a failed
  * read is logged and the background-task pump (PumpSystemTasks) is run so the
