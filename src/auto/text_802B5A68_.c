@@ -1939,13 +1939,13 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
 }
 #pragma opt_common_subs reset
 #pragma scheduling on
-f32 fn_802B822C(s32 frames) {
+f32 frameCountToStep(s32 frames) {
     // Convert a frame count into a float step, advancing FRAME_STEP (0.05) per frame.
     return FRAME_STEP * (f32)frames;
 }
 
 extern s32 getSelectedDebugEntry(void *);
-extern f32 fn_802B822C(s32);
+extern f32 frameCountToStep(s32);
 extern float lbl_80564C9C;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
@@ -1960,7 +1960,7 @@ s32 fn_802B825C(s32 deltaIndex) {
     if (getSelectedDebugEntry(&result) != 0) {
         values = result.values;
         clampedValue = values[1];
-        adjustedValue = values[0] + fn_802B822C(deltaIndex);
+        adjustedValue = values[0] + frameCountToStep(deltaIndex);
         clampedValue = clampedValue < adjustedValue ? clampedValue : adjustedValue;
         clampedValue = clampedValue > FRAME_STEP ? clampedValue : FRAME_STEP;
         if (clampedValue != values[0]) {
@@ -1990,7 +1990,7 @@ s32 fn_802B8310(s32 deltaIndex) {
     if (getSelectedDebugEntry(&result) != 0) {
         values = result.values;
         lowerBound = values[0];
-        adjustedValue = values[1] + fn_802B822C(deltaIndex);
+        adjustedValue = values[1] + frameCountToStep(deltaIndex);
         clampedValue = (clampedValue < adjustedValue) ? clampedValue : adjustedValue;
         clampedValue = (clampedValue > lowerBound) ? clampedValue : lowerBound;
         if (clampedValue != values[1]) {
