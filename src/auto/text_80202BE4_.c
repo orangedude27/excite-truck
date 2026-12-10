@@ -13,7 +13,7 @@ typedef struct {
 } fn_80203C50Data;
 
 
-void fn_80203D84(s32* arg0);
+void releaseTextureHandle(s32* arg0);
 void releaseCachedResources(void);
 void setupCarPreviewScreen(void);
 void fn_80203EC4(void);
@@ -747,7 +747,7 @@ void fn_80203C50(unsigned int arg0)
 }
 #pragma pop
 /* Release a resource handle slot if it is valid and mark it as unused (-2). */
-void fn_80203D84(s32* arg0) {
+void releaseTextureHandle(s32* arg0) {
     s32 temp_r0;
 
     temp_r0 = *arg0;
@@ -773,9 +773,9 @@ void releaseCachedResources(void) {
         freeTextureSlot();
         lbl_8055ECFC = -2;
     }
-    fn_80203D84(&lbl_8055ED00);
-    fn_80203D84(&lbl_8055ED04);
-    fn_80203D84(&lbl_8055ED0C);
+    releaseTextureHandle(&lbl_8055ED00);
+    releaseTextureHandle(&lbl_8055ED04);
+    releaseTextureHandle(&lbl_8055ED0C);
     ((void (*)(void *))fn_802D050C)(0);
     fn_802D30DC(0);
     resourceListBase = (struct lbl_8048897C_t *)((s32)&lbl_8048897C - 0x8000);
@@ -783,7 +783,7 @@ void releaseCachedResources(void) {
     index = 0;
     byteOffset = 0;
     while (index < resourceList->count) {
-        fn_80203D84((s32 *)((u8 *)lbl_8048897C.ptr + byteOffset));
+        releaseTextureHandle((s32 *)((u8 *)lbl_8048897C.ptr + byteOffset));
         byteOffset += 8;
         index += 1;
     }
