@@ -394,19 +394,22 @@ float GetPlayerProgressTimer(void) {
     public:
         virtual void v0();
         virtual void v1();
-        virtual void *getProgress();
+        virtual void *getProgressInfo(); /* slot 0x10: +0x10 = completed-lap count */
         virtual void unused();
-        virtual void *getState();
+        virtual void *getProgressState(); /* slot 0x18: +0x48 = progress along the current lap */
     };
-    /* Compute the reference racer's progress-derived value: (progress count - 1) scaled plus a base offset, clamped to a minimum of zero. */
+    /* Player progress timer: (lap count - 1) laps scaled by the course length
+     * (getPathProgress), plus progress along the current lap, clamped to a
+     * minimum of zero (lbl_8056189C). Callers store this in lbl_8055E320 and
+     * compare it against the session timing thresholds at lbl_8042FE38. */
     RacerObject *racer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
-    int progressCount = *(int *)((char *)racer->getProgress() + 0x10) - 1;
-    float scale = ((float (*)(void))getPathProgress)();
-    float value = (float)progressCount * scale + *(float *)((char *)racer->getState() + 0x48);
-    if (lbl_8056189C > value) {
+    int completedLaps = *(int *)((char *)racer->getProgressInfo() + 0x10) - 1;
+    float courseLength = ((float (*)(void))getPathProgress)();
+    float timer = (float)completedLaps * courseLength + *(float *)((char *)racer->getProgressState() + 0x48);
+    if (lbl_8056189C > timer) {
         return lbl_8056189C;
     }
-    return value;
+    return timer;
 }
 #pragma cplusplus reset
 #pragma pop
