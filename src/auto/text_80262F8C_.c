@@ -629,39 +629,39 @@ void fn_80263BCC(void *setting) {
 
 #pragma scheduling invalid_target
 /* Handles UI/state events 0x125-0x127 using flags at +0x28, +0x29, and +0x2A. */
-s32 handleControllerSpeakerToggleInput(void *arg0, s32 event) {
-    u8 *state = (u8 *)arg0;
+/* D-pad input for the controller_speaker options toggle: up (0x125) latches +0x28 and sets the +0x2A pending-sync flag, down (0x127) clears +0x28; dispatch runs twice, second pass latches without re-setting the flag. */ s32 handleControllerSpeakerToggleInput(void *item, s32 inputCode) {
+    u8 *itemBytes = (u8 *)item;
 
-    if (state[0x29] != 0) {
-        switch (event) {
+    if (itemBytes[0x29] != 0) {
+        switch (inputCode) {
         case 0x125:
-            if (state[0x28] == 0) {
-                state[0x28] = 1;
-                state[0x2A] = 1;
+            if (itemBytes[0x28] == 0) {
+                itemBytes[0x28] = 1;
+                itemBytes[0x2A] = 1;
             }
             break;
         case 0x126:
             break;
         case 0x127:
-            if (state[0x28] != 0) {
-                state[0x28] = 0;
+            if (itemBytes[0x28] != 0) {
+                itemBytes[0x28] = 0;
             }
             break;
         }
     }
 
-    if (state[0x29] != 0) {
-        switch (event) {
+    if (itemBytes[0x29] != 0) {
+        switch (inputCode) {
         case 0x125:
-            if (state[0x28] == 0) {
-                state[0x28] = 1;
+            if (itemBytes[0x28] == 0) {
+                itemBytes[0x28] = 1;
             }
             break;
         case 0x126:
             break;
         case 0x127:
-            if (state[0x28] != 0) {
-                state[0x28] = 0;
+            if (itemBytes[0x28] != 0) {
+                itemBytes[0x28] = 0;
             }
             break;
         }
