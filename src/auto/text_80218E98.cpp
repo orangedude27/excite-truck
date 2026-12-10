@@ -2197,7 +2197,7 @@ extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s
 
 #pragma push
 #pragma small_data off
-extern "C" void *fn_8021B9AC(void *self, void *desc, s32 arg2, s32 arg3) {
+extern "C" void *constructColumnWidget(void *self, void *desc, s32 arg2, s32 arg3) {
     /* Construct an object from descriptor fields, set vtable columnWidgetVTable, and initialize via initColumnWidget. */
     fn_80218F80();
     *(u32 *)self = (u32)(void *)&columnWidgetVTable;
