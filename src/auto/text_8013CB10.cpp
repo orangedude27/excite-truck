@@ -1067,15 +1067,6 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
     }
     group->pad[2] = (s32)((f32)group->pad[2] * getDifficultySettingFloat(base + 0x200));
 }
-static inline PathGroup *allocPathGroups_8013D8D0(int n, const char *tag) {
-    return (PathGroup *)constructNewArray(
-        operatorNewArray(n * 0x14 + 0x10, tag),
-        0,
-        (void (*)())fn_8013E33C,
-        0x14,
-        n
-    );
-}
 static inline void allocPathData_8013D8D0(PathData *data, int n, const char *tag) {
     data->count = n;
     data->groups = (PathGroup *)constructNewArray(
