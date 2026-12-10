@@ -69,7 +69,7 @@ extern int fn_80289554(int);
 extern int fn_80289F54(int);
 extern int randomIntBelow(void);
 extern int getTrackCount(void);
-extern int fn_8028A330(int *, int);
+extern int emitRadiatorSmokeTrack(int *, int);
 extern int fn_8028E398(int);
 extern int fn_80128668(void *);
 extern void *fn_80288B88(void *, int);
@@ -205,7 +205,7 @@ int fn_80288B40(int obj) {
 }
 
 int randomIntBelow(void);
-int fn_8028A330(int *, int);
+int emitRadiatorSmokeTrack(int *, int);
 int getTrackCount(void);
 int fn_8028E398(int);
 int fn_80128668(void *);
@@ -1228,11 +1228,11 @@ void updateRadiatorSmokeTrack(int **smokeMan, int trackIndex, int state) {
         (slotCount = *(int *)(track + 0x60)) > 0) {
         int slotIndex = ((int (*)(int))randomIntBelow)(slotCount);
         *(void **)(track + 0x64) = track + slotIndex * 0x18;
-        fn_8028A330((int *)smokeMan, trackIndex);
+        emitRadiatorSmokeTrack((int *)smokeMan, trackIndex);
     } else if (state != 3 && *(void **)(track + 0x64) != 0) {
         *(void **)(track + 0x64) = 0;
     } else if (*(void **)(track + 0x64) != 0) {
-        fn_8028A330((int *)smokeMan, trackIndex);
+        emitRadiatorSmokeTrack((int *)smokeMan, trackIndex);
     }
 }
 #pragma scheduling on
@@ -1443,7 +1443,7 @@ extern float lbl_805642B4;
 extern void *GetCarSnapshot(int);
 #pragma push
 #pragma opt_common_subs off
-int fn_8028A330(int *arg0, int arg1)
+int emitRadiatorSmokeTrack(int *arg0, int arg1)
 {
   float sp14[3];
   float sp8[3];
