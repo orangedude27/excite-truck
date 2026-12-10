@@ -381,7 +381,7 @@ extern void mat33Mul(s32, void *, s32);
 #pragma push
 #pragma processor 750
 /* Applies a base Y offset (plus node offset) and a Z-axis rotation to the given transform object. */
-void fn_801C3A3C(s32 target, f32 yOffset, f32 zRotation) {
+void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
     char out[0x24];
     f32 values[3];
     void *p = fn_80178C9C();
@@ -910,7 +910,7 @@ __repair_literal = 4;
                 place.m.trans.z = lbl_80562970;
                 switch (*(s32 *)(rec + 0x210)) {
                 case 1:
-                    fn_801C3A3C((s32)pl, *(f32 *)(rec + 0x218) + (f32)n * *(f32 *)(rec + 0x21c), *(f32 *)(rec + 0x220));
+                    applyYOffsetAndZRotation((s32)pl, *(f32 *)(rec + 0x218) + (f32)n * *(f32 *)(rec + 0x21c), *(f32 *)(rec + 0x220));
                     break;
                 case 0:
                     lane[0] = *(f32 *)(rec + 0x218) + *(f32 *)(rec + 0x224) * (f32)n;
