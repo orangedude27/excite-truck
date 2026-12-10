@@ -964,36 +964,40 @@ extern int pcmUnderrunCount;
 extern int pcmChannelCount;
 extern void *memset(void *, int, int);
 #pragma use_lmw_stmw off
-int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
-    int elem = *(volatile int *)&pcmChannelCount;
+int readPcmStreamSamples(void *outBuffer, int byteCount, int channel) {
+    /* SPU stream callback: copy the next `byteCount` bytes of decoded PCM for
+       `channel` out of the pcmSampleBuffer ring (wrapping at pcmBufferSize, then
+       recursing for the wrap-around tail); on underrun zero-fill outBuffer and
+       bump pcmUnderrunCount.  Returns `byteCount`. */
+    int elemSize = *(volatile int *)&pcmChannelCount;
     int writePos = *(volatile int *)&pcmWritePos;
     int bytes;
     int rem;
     int avail;
-    if (((volatile int *)&pcmReadPos)[arg2] == writePos) {
-        memset(arg0, 0, arg1);
-        ((volatile int *)&pcmUnderrunCount)[arg2] = ((volatile int *)&pcmUnderrunCount)[arg2] + 1;
+    if (((volatile int *)&pcmReadPos)[channel] == writePos) {
+        memset(outBuffer, 0, byteCount);
+        ((volatile int *)&pcmUnderrunCount)[channel] = ((volatile int *)&pcmUnderrunCount)[channel] + 1;
         goto done;
     }
-    if (((volatile int *)&pcmReadPos)[arg2] < writePos) {
-        bytes = arg1 * elem;
-        rem = writePos - ((volatile int *)&pcmReadPos)[arg2];
+    if (((volatile int *)&pcmReadPos)[channel] < writePos) {
+        bytes = byteCount * elemSize;
+        rem = writePos - ((volatile int *)&pcmReadPos)[channel];
         avail = bytes < rem ? bytes : rem;
-        if (avail < bytes && ((volatile int *)&pcmUnderrunCount)[arg2] != 0) {
-            memset(arg0, 0, arg1);
-            ((volatile int *)&pcmUnderrunCount)[arg2] = ((volatile int *)&pcmUnderrunCount)[arg2] + 1;
-            return arg1;
+        if (avail < bytes && ((volatile int *)&pcmUnderrunCount)[channel] != 0) {
+            memset(outBuffer, 0, byteCount);
+            ((volatile int *)&pcmUnderrunCount)[channel] = ((volatile int *)&pcmUnderrunCount)[channel] + 1;
+            return byteCount;
         }
         {
-            unsigned short *dst = (unsigned short *)arg0;
+            unsigned short *dst = (unsigned short *)outBuffer;
             unsigned short *src;
-            int count = avail / (elem * 2);
-            ((volatile int *)&pcmUnderrunCount)[arg2] = 0;
-            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[arg2]);
-            if (elem == 2) {
+            int count = avail / (elemSize * 2);
+            ((volatile int *)&pcmUnderrunCount)[channel] = 0;
+            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[channel]);
+            if (elemSize == 2) {
                 int i;
                 for (i = 0; i < count; i++) {
-                    dst[i] = src[i * 2 + arg2];
+                    dst[i] = src[i * 2 + channel];
                 }
             } else {
                 int i;
@@ -1001,35 +1005,35 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
                     dst[i] = src[i];
                 }
             }
-            ((volatile int *)&pcmReadPos)[arg2] += avail;
-            if (((volatile int *)&pcmReadPos)[arg2] >= pcmBufferSize) {
-                ((volatile int *)&pcmReadPos)[arg2] = 0;
+            ((volatile int *)&pcmReadPos)[channel] += avail;
+            if (((volatile int *)&pcmReadPos)[channel] >= pcmBufferSize) {
+                ((volatile int *)&pcmReadPos)[channel] = 0;
             }
             goto done;
         }
     } else {
         int remTotal;
-        remTotal = pcmBufferSize - (((volatile int *)&pcmReadPos)[arg2] - writePos);
-        rem = pcmBufferSize - ((volatile int *)&pcmReadPos)[arg2];
-        avail = (arg1 * elem) < rem ? (arg1 * elem) : rem;
-        if (remTotal < (arg1 * elem) && ((volatile int *)&pcmUnderrunCount)[arg2] != 0) {
-            memset(arg0, 0, arg1);
-            ((volatile int *)&pcmUnderrunCount)[arg2] = ((volatile int *)&pcmUnderrunCount)[arg2] + 1;
-            return arg1;
+        remTotal = pcmBufferSize - (((volatile int *)&pcmReadPos)[channel] - writePos);
+        rem = pcmBufferSize - ((volatile int *)&pcmReadPos)[channel];
+        avail = (byteCount * elemSize) < rem ? (byteCount * elemSize) : rem;
+        if (remTotal < (byteCount * elemSize) && ((volatile int *)&pcmUnderrunCount)[channel] != 0) {
+            memset(outBuffer, 0, byteCount);
+            ((volatile int *)&pcmUnderrunCount)[channel] = ((volatile int *)&pcmUnderrunCount)[channel] + 1;
+            return byteCount;
         }
         {
-            unsigned short *dst = (unsigned short *)arg0;
+            unsigned short *dst = (unsigned short *)outBuffer;
             int countBytes;
             unsigned short *src;
             int count;
-            countBytes = avail / elem;
-            count = avail / (elem * 2);
-            ((volatile int *)&pcmUnderrunCount)[arg2] = 0;
-            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[arg2]);
-            if (elem == 2) {
+            countBytes = avail / elemSize;
+            count = avail / (elemSize * 2);
+            ((volatile int *)&pcmUnderrunCount)[channel] = 0;
+            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[channel]);
+            if (elemSize == 2) {
                 int i;
                 for (i = 0; i < count; i++) {
-                    dst[i] = src[i * 2 + arg2];
+                    dst[i] = src[i * 2 + channel];
                 }
             } else {
                 int i;
@@ -1037,18 +1041,18 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
                     dst[i] = src[i];
                 }
             }
-            ((volatile int *)&pcmReadPos)[arg2] += avail;
-            if (((volatile int *)&pcmReadPos)[arg2] >= pcmBufferSize) {
-                ((volatile int *)&pcmReadPos)[arg2] = 0;
-                if (arg1 > countBytes) {
-                    readPcmStreamSamples((char *)arg0 + countBytes, arg1 - countBytes, arg2);
+            ((volatile int *)&pcmReadPos)[channel] += avail;
+            if (((volatile int *)&pcmReadPos)[channel] >= pcmBufferSize) {
+                ((volatile int *)&pcmReadPos)[channel] = 0;
+                if (byteCount > countBytes) {
+                    readPcmStreamSamples((char *)outBuffer + countBytes, byteCount - countBytes, channel);
                 }
             }
             goto done;
         }
     }
 done:
-    return arg1;
+    return byteCount;
 }
 int fn_802EBD40(void) {
     extern void OSSleepTicks(unsigned long long);
