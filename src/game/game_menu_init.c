@@ -148,7 +148,7 @@ extern void fn_80018F7C(void);
 extern void fn_80019864(void);
 extern void fn_80019884(void);
 extern void fn_8001BA78(void);
-extern void fn_8001BA84(void);
+extern void shutdownStatSystem(void);
 extern void fn_8001EF38(void);
 extern void shutdownAchievementSystem(void);
 extern void fn_800218F4(void);
@@ -407,7 +407,7 @@ int resolveMenuEntry(const char *menuName)
     fn_80141458();
     fn_8000D7E4();
     shutdownAchievementSystem();
-    fn_8001BA84();
+    shutdownStatSystem();
     fn_8000D94C();
     shutdownRaceEventSubsystem();
     fn_801E3C88();

@@ -216,7 +216,7 @@ void fn_8001BA78(void) {
 
 /* Tear down the statistics section: clear the initialized flag, then free its
  * buffer and four slots (fn_8001CAF8) — the inverse of fn_8001BA78. */
-void fn_8001BA84(void) {
+void shutdownStatSystem(void) {
 #define s_statSectionActive lbl_8055D5C8
     s_statSectionActive = 0;
 #undef s_statSectionActive
