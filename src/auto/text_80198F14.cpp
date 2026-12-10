@@ -2597,7 +2597,7 @@ extern "C" s32 fn_8019EA7C(void* arg0, void* arg1) {
     return (u16)fn_8019E874(arg0, (void**)arg1, temp_r5, temp_f1, temp_f2, temp_f3, temp_f4) != 0;
 }
 #pragma use_lmw_stmw on
-extern "C" void byteSwapHierarchyNodes(s32 baseRaw, s32 index) {
+/* Byte-swap all four 16-bit fields of each 8-byte hierarchy node in a SOLB resource's table, recursing into the four children of every node whose child-start index (+4) is non-zero. */ extern "C" void byteSwapHierarchyNodes(s32 baseRaw, s32 index) {
     u8 *base = (u8 *)baseRaw;
     u32 offset = index * 8;
     u8 *node = base + offset;
