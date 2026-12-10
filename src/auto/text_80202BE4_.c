@@ -38,7 +38,7 @@ struct lbl_8048897C_t { lbl_8048897C_entry* ptr; s32 count; s32 unk_08; s32 unk_
 extern struct lbl_8048897C_t lbl_8048897C;
 extern s32 sShadowMapTexture;
 extern s32 lbl_8055ED00;
-extern s32 lbl_8055ED04;
+extern s32 sEnvMapTexture;
 extern s32 lbl_8055ED0C;
 extern u8 lbl_8055ED10;
 extern u8 lbl_8055ED08;
@@ -721,7 +721,7 @@ void fn_80203C50(unsigned int arg0)
     first = base + 0xC;
   }
   lbl_8055ED00 = RegisterTextureByName(first, 0);
-  lbl_8055ED04 = RegisterTextureByName(base + 0x18, 0);
+  sEnvMapTexture = RegisterTextureByName(base + 0x18, 0);
   lbl_8055ED0C = RegisterTextureByName(base + 0x24, 0);
   for (i = 0; i < 0x5A; i++)
   {
@@ -774,7 +774,7 @@ void releaseCachedResources(void) {
         sShadowMapTexture = -2;
     }
     releaseTextureHandle(&lbl_8055ED00);
-    releaseTextureHandle(&lbl_8055ED04);
+    releaseTextureHandle(&sEnvMapTexture);
     releaseTextureHandle(&lbl_8055ED0C);
     ((void (*)(void *))gxSetDrawState)(0);
     gxSetBumpMapGfxState(0);
@@ -799,7 +799,7 @@ void setupCarPreviewScreen(void) {
     #define LoadEnvTexture  fn_802D9230   /* loads the environment texture object into GX */
     #define SetDrawMode     gxSetDrawState   /* stores the current draw mode (0 = normal) */
     #define ShadowMapSlot   sShadowMapTexture  /* texture-slot index of the shadow/SWL map */
-    #define EnvMapSlot      lbl_8055ED04  /* texture-slot index of the environment map */
+    #define EnvMapSlot      sEnvMapTexture  /* texture-slot index of the environment map */
 
     ((void (*)(void))DrawShadowMap)();
     GetTexSlotField(ShadowMapSlot);
