@@ -96,7 +96,7 @@ extern void fn_8022D228(void *, s32, s32);
 extern void fn_8022D350(void *, void *, s32);
 extern void fn_8022D2BC(void *, s32);
 extern void setFloatOption(s32, void *, f32);
-extern void fn_80133460(s32, void *, u8);
+extern void setBoolOption(s32, void *, u8);
 extern void setIntOption(s32, void *, s32);
 extern void fn_80236914(void);
 extern void fn_8023CA54(void);
@@ -302,7 +302,7 @@ void fn_8023CC84(char *arg0) {
     }
     lbl_8055F160 = (lbl_8055F164 > lbl_80563740) ? 1 : 0;
     setFloatOption(4, lbl_803414D0 + 0x10, lbl_8055F164);
-    fn_80133460(4, lbl_803414D0, lbl_8055F160);
+    setBoolOption(4, lbl_803414D0, lbl_8055F160);
     setFloatOption(4, lbl_803414D0 + 0x20, lbl_8055F168);
     setFloatOption(4, lbl_803414D0 + 0x40, lbl_8055F170);
     setFloatOption(4, lbl_803414D0 + 0x4C, lbl_8055F174);

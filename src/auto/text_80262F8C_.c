@@ -132,7 +132,7 @@ typedef struct {
 void fn_8026311C(void) {
 #pragma scheduling invalid_target
     extern s32 fn_80129890(void);
-    extern s32 fn_80133460(s32, const u8 *, u8, s32);
+    extern s32 setBoolOption(s32, const u8 *, u8, s32);
     extern void *createSoundObject(void *, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     extern void *loadFontTexture(void *);
@@ -309,9 +309,9 @@ void fn_8026311C(void) {
     case -2:
         k = 0;
         do {
-            ((void (*)(s32, const u8 *, u8))fn_80133460)(
+            ((void (*)(s32, const u8 *, u8))setBoolOption)(
                 *(s32 *)(v30 + 0x24) + 8, lbl_803462B8, *(u8 *)(v30 + 0x28));
-            ((void (*)(s32, const u8 *, u8))fn_80133460)(
+            ((void (*)(s32, const u8 *, u8))setBoolOption)(
                 *(s32 *)(v29b + 0x24) + 8, lbl_80346294, *(u8 *)(v29b + 0x28));
             k += 1;
             v30 += 0x30;
@@ -519,7 +519,7 @@ s32 fn_8026395C(void *item, s32 index) {
     return LoadBoolOptionValue(index + 8, lbl_803462A8, (u8 *)item + 0x28, (u8 *)item);
 }
 #pragma pop
-extern s32 fn_80133460(s32, const u8 *, u8, s32);
+extern s32 setBoolOption(s32, const u8 *, u8, s32);
 extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
 extern const u8 lbl_803462B8[];
 extern const u8 lbl_803462A8[];
@@ -528,7 +528,7 @@ void fn_80263980(void *setting) {
     /* Write this setting's "force_feedback" option: section index + 8, its
      * current byte value at +0x28, and the index itself. */
     s32 index = *(s32 *)((u8 *)setting + 0x24);
-    fn_80133460(index + 8, lbl_803462B8, *((u8 *)setting + 0x28), index);
+    setBoolOption(index + 8, lbl_803462B8, *((u8 *)setting + 0x28), index);
 }
 
 extern double lbl_80563BE0;
@@ -624,7 +624,7 @@ void fn_80263BCC(void *setting) {
     /* Write this setting's "controller_speaker" option: section index + 8, its
      * current byte value at +0x28, and the index itself. */
     s32 index = *(s32 *)((u8 *)setting + 0x24);
-    fn_80133460(index + 8, lbl_80346294, *((u8 *)setting + 0x28), index);
+    setBoolOption(index + 8, lbl_80346294, *((u8 *)setting + 0x28), index);
 }
 
 #pragma scheduling invalid_target

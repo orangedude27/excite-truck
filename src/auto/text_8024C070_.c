@@ -3,7 +3,7 @@
 
 extern int fn_80128668(void);
 extern int LoadBoolOptionValue(int, const char *, unsigned char *);
-extern int fn_80133460(int, const char *, unsigned char);
+extern int setBoolOption(int, const char *, unsigned char);
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int fn_80236914;
 extern int lbl_802FA520[];
@@ -101,7 +101,7 @@ void fn_8024C070(void) {
     ((int (*)(int *, int, int, int))runDescriptorUiFlow)(frame.config, -999, -999, 1);
     result = !(frame.value - 1);
     frame.flag = result;
-    fn_80133460(5, &lbl_8055C010, result);
+    setBoolOption(5, &lbl_8055C010, result);
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on

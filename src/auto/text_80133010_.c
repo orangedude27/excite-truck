@@ -4,7 +4,7 @@
 // Options files: readOptionsFile parses a text file ("default.opt", written back
 // out as "options.dat") into the table optionsTable, which optionsInit
 // allocates here.  findOrAddOption looks an option up by section + key and adds it
-// when it is missing; LoadIntOptionValue/setIntOption/setFloatOption/fn_80133460/
+// when it is missing; LoadIntOptionValue/setIntOption/setFloatOption/setBoolOption/
 // setStringOption read and write the typed values it keeps.
 
 // Fourcc the resource manager (getResourceData) looks an options file up by.
@@ -44,7 +44,7 @@ typedef enum OptionSection {
 // read straight out of the file.
 typedef enum OptionValueType {
     OPTIONS_VALUE_FILE = 0,
-    OPTIONS_VALUE_BOOL = 1,   // fn_80133460
+    OPTIONS_VALUE_BOOL = 1,   // setBoolOption
     OPTIONS_VALUE_INT = 2,    // setIntOption
     OPTIONS_VALUE_STRING = 3, // setStringOption
     OPTIONS_VALUE_FLOAT = 4   // setFloatOption
@@ -209,7 +209,7 @@ int setFloatOption(int section, int key, float value) {
 }
 #pragma pop
 extern int setIntOption(int, int, int);
-extern int fn_80133460(int, int, unsigned char);
+extern int setBoolOption(int, int, unsigned char);
 extern const char lbl_8032B940[];
 extern const char lbl_8032B968[];
 extern int sprintf(char *, const char *, ...);
@@ -221,7 +221,7 @@ extern double lbl_805612E0;
 extern const char lbl_80559B64[];
 extern const char lbl_80559B68[];
 int setIntOption(int, int, int);
-int fn_80133460(int, int, unsigned char);
+int setBoolOption(int, int, unsigned char);
 int sprintf(char *, const char *, ...);
 #pragma scheduling invalid_target
 /* Reads an option (section, key) as an integer: findOrAddOption looks the option up
@@ -255,21 +255,21 @@ int setIntOption(int section, int key, int value) {
 #pragma scheduling invalid_target
 /* Reads an option (section, key) as a true/false value: findOrAddOption looks the
  * option up and adds it when it is missing, so an option that is not in the
- * table yet takes the caller's *value as its default (through fn_80133460,
+ * table yet takes the caller's *value as its default (through setBoolOption,
  * which also writes its int/float/text readings) instead of reading back 0. */
 void LoadBoolOptionValue(int section, int key, unsigned char *value) {
     OptionEntry *entry;
     if (findOrAddOption((void **)&entry, section, key) != 0) {
         *value = entry->boolValue;
     } else {
-        fn_80133460(section, key, *value);
+        setBoolOption(section, key, *value);
     }
 }
 
 __declspec(section ".sdata") extern const char lbl_80559B64[];
 __declspec(section ".sdata") extern const char lbl_80559B68[];
 #pragma scheduling invalid_target
-int fn_80133460(int section, int key, unsigned char value) {
+int setBoolOption(int section, int key, unsigned char value) {
     char *entryData;
     char *result;
     /* Store a boolean setting in its (section,key) record: type 1, numeric/float value and a "yes"/"no" string. */

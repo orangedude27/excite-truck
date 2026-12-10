@@ -150,7 +150,7 @@ void* getControlScheme(void) {
 #pragma dont_inline reset
 
 extern void LoadBoolOptionValue(long, void *, char *);
-extern void fn_80133460(void);
+extern void setBoolOption(void);
 extern long fn_80137C74(void);
 extern unsigned long __AXGetStackHead_80137CFC(long);
 extern char gControlOptions[0x400];
@@ -267,13 +267,13 @@ void InitControlOptionSlots(void) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 /* Config boolean helper: when isSet is nonzero, write value into its (section,key)
- * record via fn_80133460 (the args are still in r3-r5); otherwise LoadBoolOptionValue
+ * record via setBoolOption (the args are still in r3-r5); otherwise LoadBoolOptionValue
  * reads the option, creating it from value if it is not present yet. */
 void fn_8023DA2C(long section, void *key, char value, long isSet) {
     char boolValue;
     boolValue = value;
     if (isSet != 0) {
-        fn_80133460();
+        setBoolOption();
         return;
     }
     LoadBoolOptionValue(section, key, &boolValue);
