@@ -1067,6 +1067,25 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
     }
     group->pad[2] = (s32)((f32)group->pad[2] * getDifficultySettingFloat(base + 0x200));
 }
+static inline PathGroup *allocPathGroups_8013D8D0(int n, const char *tag) {
+    return (PathGroup *)constructNewArray(
+        operatorNewArray(n * 0x14 + 0x10, tag),
+        0,
+        (void (*)())fn_8013E33C,
+        0x14,
+        n
+    );
+}
+static inline void allocPathData_8013D8D0(PathData *data, int n, const char *tag) {
+    data->count = n;
+    data->groups = (PathGroup *)constructNewArray(
+        operatorNewArray(n * 0x14 + 0x10, tag),
+        0,
+        (void (*)())fn_8013E33C,
+        0x14,
+        n
+    );
+}
 #pragma pop
 #pragma push
 #pragma use_lmw_stmw off
@@ -1075,17 +1094,16 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     PathData *data = (PathData *)out;
     int n = fn_8013DDD4((TObjC *)document, (const char *)zoneHudLayout + 0x1a8);
     data->count = n;
-    void *mem = operatorNewArray(n * 0x14 + 0x10, (const char *)zoneHudLayout + 0x1b4);
     data->groups = (PathGroup *)constructNewArray(
-        mem,
+        operatorNewArray(n * 0x14 + 0x10, (const char *)zoneHudLayout + 0x1b4),
         0,
         (void (*)())fn_8013E33C,
         0x14,
         n
     );
+    const char *base = (const char *)zoneHudLayout;
     int index = 0;
     int groupIndex = 0;
-    const char *base = (const char *)zoneHudLayout;
     while (document->child(index) != 0) {
         TPathElement *element = (TPathElement *)document->child(index);
         if (fn_8013CB44(base + 0x1a8, (TObj10 *)element)) {
