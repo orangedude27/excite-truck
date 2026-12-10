@@ -40,13 +40,56 @@ typedef struct Obj801ADB44 {
     s32 unk_0x14;
     u8 pad18[0xC];
     s32 unk_0x24;
-    u8 pad28[0x38];
+    u8 pad28[0x14];
+    f32 mtx[9];
     f32 org[3];
     u8 unk_0x6C[0x68];
     f32 unk_0xD4;
     u8 padD8[0x70];
     u8 unk_0x148[1];
 } Obj801ADB44;
+
+static inline void xf_mtx(f32 *out, f32 *in, const f32 *m) {
+    if (out == in) {
+        f32 m8, m5, m2, m7, m4, m1, m6, m3, m0;
+        f32 z, y, x;
+        m3 = m[3]; m4 = m[4]; m5 = m[5];
+        m0 = m[0]; m1 = m[1]; m2 = m[2];
+        m6 = m[6]; m7 = m[7]; m8 = m[8];
+        x = in[0]; y = in[1]; z = in[2];
+        out[0] = z * m6 + (x * m0 + y * m3);
+        out[1] = z * m7 + (x * m1 + y * m4);
+        out[2] = z * m8 + (x * m2 + y * m5);
+    } else {
+        {
+            f32 m3 = m[3];
+            f32 y0 = in[1] * m3;
+            f32 m0 = m[0];
+            f32 x0 = in[0] * m0;
+            f32 m6 = m[6];
+            f32 z0 = in[2] * m6;
+            out[0] = z0 + (x0 + y0);
+        }
+        {
+            f32 m4 = m[4];
+            f32 y1 = in[1] * m4;
+            f32 m1 = m[1];
+            f32 x1 = in[0] * m1;
+            f32 m7 = m[7];
+            f32 z1 = in[2] * m7;
+            out[1] = z1 + (x1 + y1);
+        }
+        {
+            f32 m5 = m[5];
+            f32 y2 = in[1] * m5;
+            f32 m2 = m[2];
+            f32 x2 = in[0] * m2;
+            f32 m8 = m[8];
+            f32 z2 = in[2] * m8;
+            out[2] = z2 + (x2 + y2);
+        }
+    }
+}
 
 static inline void xf(f32 *out, f32 *in, u8 *m) {
     if (out == in) {
