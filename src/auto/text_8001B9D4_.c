@@ -35,7 +35,7 @@ typedef struct EntryRef {
 
 extern s8 lbl_8055D5C8;
 extern s32 *lbl_8055D5D0;
-extern u8 *lbl_8055D5CC;
+extern u8 *gStatBuffer;
 extern char lbl_803583C8[];
 extern void __array_delete(void *, void *, s32, s32);
 extern s32 fn_8001BA10(s32, s32);
@@ -57,7 +57,7 @@ extern s32 fn_8001CE74(s32, s32, s32, s32);
 extern s32 lbl_80558C90;
 
 /* --- the "Stat" memory-card section ---------------------------------------
- * initStatSaveSystem allocates the 0x3E7D0-byte statistics buffer (lbl_8055D5CC) and
+ * initStatSaveSystem allocates the 0x3E7D0-byte statistics buffer (gStatBuffer) and
  * registers it with the memory-card code as the 'Stat' section, with
  * statSectionCallback as its callback; the card code calls that back with 0 before and
  * 1 after the section is read in, 2 when no save was found, and 3 before and
@@ -75,12 +75,12 @@ typedef struct StatSlot {
 } StatSlot;
 
 #define STAT_SLOTS       ((StatSlot **)lbl_80358658)
-#define STAT_BUFFER      lbl_8055D5CC
+#define STAT_BUFFER      gStatBuffer
 #define STAT_BUFFER_SIZE 0x3E7D0
 #define STAT_SLOT_SIZE   0xDAC4
 /* the record count a slot is saved with, at the head of the slot */
 #define STAT_SAVED_COUNT(slot)                                             \
-    (*(s32 *)((u8 *)lbl_8055D5CC + (slot) * STAT_SLOT_SIZE + 0x6E00))
+    (*(s32 *)((u8 *)gStatBuffer + (slot) * STAT_SLOT_SIZE + 0x6E00))
 #define STAT_FIRST_LOAD lbl_8055D5D8 /* set until the first load is reported */
 
 /* One row of a contest record's ranking list (StatRecord.entries, stride 0x14);
@@ -667,7 +667,7 @@ done:
     *(u8 *)(entry + 0x10) = 0;
     *(u8 *)(entry + 0x1C) = 0;
     *(u8 *)(entry + 0x28) = 0;
-    *(s32 *)(lbl_8055D5CC + arg0 * 0xDAC4 + 0x6E00) = *(s32 *)((u8 *)lbl_80358658[arg0] + 4);
+    *(s32 *)(gStatBuffer + arg0 * 0xDAC4 + 0x6E00) = *(s32 *)((u8 *)lbl_80358658[arg0] + 4);
     return (s32)entry;
 }
 #pragma pop
@@ -728,9 +728,9 @@ char *__repair_addr;
     char *record;
 
     if (arg0 < 0) {
-        record = (char *)(lbl_8055D5CC + 0x36B10);
+        record = (char *)(gStatBuffer + 0x36B10);
     } else {
-        record = (char *)(lbl_8055D5CC + arg0 * 0xDAC4 + 0x6E04);
+        record = (char *)(gStatBuffer + arg0 * 0xDAC4 + 0x6E04);
     }
     freeEntry = 0;
     i = 0;
@@ -964,8 +964,8 @@ void fn_8001CAF8(void) {
         i++;
         slotPtr++;
     } while (i < 4);
-    fn_80128668(lbl_8055D5CC);
-    lbl_8055D5CC = 0;
+    fn_80128668(gStatBuffer);
+    gStatBuffer = 0;
 }
 
 extern s32 *fn_8001C4E0(s32);
@@ -1381,7 +1381,7 @@ void applyTransformToStatRecords(void *entries, s32 count, s32 (*transform)(s32)
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Apply a pointer-relocation callback to record pointers in the statistics buffer
- * (lbl_8055D5CC): fix up all entries in each of the four per-slot tables and
+ * (gStatBuffer): fix up all entries in each of the four per-slot tables and
  * their associated record blocks, then the shared trailing block at +0x36B10. */
 void relocateStatRecordPointers(void *arg0) {
     s32 slotOffset;
@@ -1396,7 +1396,7 @@ void relocateStatRecordPointers(void *arg0) {
     slotOffset = 0;
 loop_outer_528:
     entryIndex = 0;
-    slotBase = lbl_8055D5CC + slotOffset;
+    slotBase = gStatBuffer + slotOffset;
     entryPtr = slotBase;
     while (entryIndex < *(s32 *)(slotBase + 0x6E00)) {
         *(s32 *)(entryPtr + 4) = fixupCallback(*(s32 *)(entryPtr + 4));
@@ -1407,7 +1407,7 @@ loop_outer_528:
     slotIndex += 1;
     slotOffset += 0xDAC4;
     if (slotIndex < 4) goto loop_outer_528;
-    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(lbl_8055D5CC + 0x36B10, 0xF0, fixupCallback);
+    ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(gStatBuffer + 0x36B10, 0xF0, fixupCallback);
 }
 #pragma scheduling reset
 extern s32 statOffsetToArchivePointer(s32);
