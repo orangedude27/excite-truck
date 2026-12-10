@@ -27,7 +27,7 @@ extern void *fn_801B21B8(void *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern char lbl_80335BFC[];
 extern f32 lbl_80562604;
-extern f32 lbl_80562610;
+extern f32 s_unrankedSentinel;
 extern void *memset(void *, int, unsigned long);
 extern void *sDeitySlotCount; /* count (s32) of deity slot indices in the order table lbl_80435C30 */
 extern u8 sDeadlineArmed;
@@ -1694,8 +1694,8 @@ extern "C" s32 fn_801B25B0(const s32 *arg0, const s32 *arg1) {
     void *result1 = obj1->get();
     f32 var_f1 = *(f32 *)((u8 *)result1 + 0x20);
 
-    if (var_f31 < lbl_80562604) var_f31 = lbl_80562610;
-    if (var_f1 < lbl_80562604) var_f1 = lbl_80562610;
+    if (var_f31 < lbl_80562604) var_f31 = s_unrankedSentinel;
+    if (var_f1 < lbl_80562604) var_f1 = s_unrankedSentinel;
     if (var_f31 < var_f1) return -1;
     return var_f31 > var_f1;
 }
