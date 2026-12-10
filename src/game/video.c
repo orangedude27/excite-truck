@@ -52,7 +52,7 @@ extern void GXSetTevDirect(GXTevStageID);
 extern void fn_80118DC0(void *);
 extern void freeStoredBufferHandle(void *);
 
-/* SimpleHeap: the small first-fit heap this TU creates in fn_802E0F98.
+/* SimpleHeap: the small first-fit heap this TU creates in initSimpleHeap.
  * One 0x10-byte header owns two block lists; every block carries a
  * 0xABCFEED0 signature and the user pointer sits at block + 0x10. */
 typedef struct SimpleHeapBlock {
@@ -966,7 +966,7 @@ extern void fn_801176FC(s32, void *);
     }
 }
 
-/* InitSimpleHeap: register the best-fit alloc/free callbacks, allocate 0x600000 bytes of backing memory and a heap-head node, then link them into one aligned free block as the initial heap. */ void fn_802E0F98(void) {
+/* InitSimpleHeap: register the best-fit alloc/free callbacks, allocate 0x600000 bytes of backing memory and a heap-head node, then link them into one aligned free block as the initial heap. */ void initSimpleHeap(void) {
     void *heapHead;
     fn_80119214((void *)fn_802E0C04, (void *)fn_802E0D44);
     fn_80116E54(&fn_8011A168, &lbl_8055D150);

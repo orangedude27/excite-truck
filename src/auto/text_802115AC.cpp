@@ -5,7 +5,7 @@
 
 extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 fn_80128314(s32);
-extern "C" void fn_802E0F98(void);
+extern "C" void initSimpleHeap(void);
 extern "C" void queueAndWaitForResourceSet(const char *);
 extern "C" void fn_800125C4(void);
 extern "C" void fn_800125D4(const char *, s32);
@@ -310,7 +310,7 @@ extern "C" void fn_80211690(s32 arg0) {
     const char *r25;
     char **srow;
     s32 *drow;
-    fn_802E0F98();
+    initSimpleHeap();
     lbl_8055EF40 = arg0;
     isZero = arg0 == 0;
     notZero = isZero == 0;
