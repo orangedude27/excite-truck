@@ -5541,7 +5541,7 @@ extern "C" void fn_80221538(void *scrollBar) {
     *(u8 *)((u8 *)scrollBar + 0x250) = 0;
 }
 
-extern "C" void fn_80228E80(s32, s32, s32, s32, s32, s32);
+extern "C" void clipImageHalvesVertical(s32, s32, s32, s32, s32, s32);
 extern "C" s32 lbl_8055FBE0;
 extern "C" s32 lbl_8055FBFC;
 #pragma push
@@ -5558,7 +5558,7 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
     s32 childBase;
     gxCanvasSwitch(arg1);
     if (self->flag == 0) {
-        fn_80228E80(arg1, self->texture, self->x, self->y,
+        clipImageHalvesVertical(arg1, self->texture, self->x, self->y,
                     self->end - self->y, 0);
     } else {
         s32 top = self->y;
@@ -5582,7 +5582,7 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
                 s32 overlay = self->overlay;
                 if (overlay != 0) {
                     s32 diff = gxGetImageWidth(self->texture) - gxGetImageWidth(overlay);
-                    fn_80228E80(arg1, overlay, (self->x + 1) + ((diff + (diff < 0)) >> 1),
+                    clipImageHalvesVertical(arg1, overlay, (self->x + 1) + ((diff + (diff < 0)) >> 1),
                                 y0, y1 - y0, 0);
                 } else {
                     gxCanvasFillRect(left, y0, right, y1, lbl_8055FBDC);
@@ -9524,7 +9524,7 @@ extern "C" void fn_80228DC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 extern "C" void fn_80218E98(void *, void *);
 extern "C" void fn_80218EBC(void *, void *);
 extern "C" void fn_80218EE0(void *, s32, s32, s32, s32);
-extern "C" void fn_80228E80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" void clipImageHalvesVertical(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Draw an image in two clipped pieces split vertically at the midpoint of arg4, saving/restoring the draw rectangle around each piece. */
     s32 savedRect;
     s32 imageWidth;
