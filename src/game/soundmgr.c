@@ -38,10 +38,6 @@ typedef struct SoundMgrObj {
     char pad48[0x20];
     float priorityScore;    /* priority score; higher ranks first in the class list */
 } SoundMgrObj;
-/* temporary bridge while renaming use sites */
-#define field_10 ownerIndex
-#define field_44 sndClass
-#define field_68 priorityScore
 
 typedef struct SoundMgr {
     char pad0[0x8];
