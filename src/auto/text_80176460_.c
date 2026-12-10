@@ -18,7 +18,7 @@ extern void fn_801AE5A8(void);
 extern void fn_801B6604(void);
 extern void fn_801D0BE4(void);
 extern void fn_80177790(void);
-extern void *lbl_8055E3E8;
+extern void *sRequestedPhysicsMode;
 extern void __AXDSPInitCallback_801769E0(void);
 extern u8 lbl_8055E3E4;
 extern char lbl_803316B4[];
@@ -198,7 +198,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055E3C0 = zero;
   lbl_8055E3D4 = zero;
   lbl_8055E3EC = zero;
-  lbl_8055E3E8 = 0;
+  sRequestedPhysicsMode = 0;
   lbl_8055E3D8 = one;
   lbl_8055A2F0 = (void *) one;
   lbl_8055A2F4 = lbl_80561B18;
@@ -370,7 +370,7 @@ void restartPhysicsPostRace(s32 arg0) {
             goto first_body;
         }
     }
-    lbl_8055E3E8 = (void *)arg0;
+    sRequestedPhysicsMode = (void *)arg0;
     lbl_8055E3EC = 1;
     i = 0;
     goto second_test;
@@ -418,12 +418,12 @@ void *fn_801769B8(void) {
     return (void *)((PhysicsCommand *)lbl_804303C8)->mode;
 }
 
-extern void *lbl_8055E3E8;
+extern void *sRequestedPhysicsMode;
 void* fn_801769C4(void) {
-    /* lbl_8055E3E8 is the requested post-race physics mode: fn_80176460 clears
+    /* sRequestedPhysicsMode is the requested post-race physics mode: fn_80176460 clears
      * it on init, restartPhysicsPostRace sets it, and callers such as fn_80183DF8 test it
      * for mode 2. */
-    return lbl_8055E3E8;
+    return sRequestedPhysicsMode;
 }
 
 extern u8 lbl_804303E0[];
