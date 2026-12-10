@@ -1810,22 +1810,27 @@ extern "C" void fn_8014D700(void *context, s32 param) {
 }
 
 #pragma push
-extern "C" void applyRaceResultSlotEffect(void *state, void *context) {
-    /* When state's active flag (+0xA0) is clear, apply mode-specific parameters to context's target object (+8). */
+extern "C" void applyRaceResultSlotEffect(void *state, void *slotState) {
+    /* Race-result overlay (from updateRaceResultOverlays): while the racer's HUD entry
+     * `state` (the 0xC0-stride record, +0x9E4 node) is inactive (flag +0xA0 clear), run the
+     * effect timeline of the slot's target object (the pointer at slotState+8, `slotState`
+     * being the player slot's 0x240-stride record at +0x454): with exactly two record
+     * entries the timeline gets the parameters {1.5, 8.5, 39.0, 0.0}, otherwise no
+     * parameters. state's timer at +0x64 is then compared against 0.0. */
     getGameTimeSeconds();
     if (*(u8 *)((u8 *)state + 0xA0) == 0) {
         if (getRecordEntryCount() == 2) {
-            void *target = *(void **)((u8 *)context + 8);
+            void *target = *(void **)((u8 *)slotState + 8);
             f32 values[4];
-            values[0] = lbl_80561688;
-            values[1] = lbl_805616C0;
-            values[2] = lbl_805616C4;
-            values[3] = lbl_80561648;
+            values[0] = lbl_80561688; /* 1.5 */
+            values[1] = lbl_805616C0; /* 8.5 */
+            values[2] = lbl_805616C4; /* 39.0 */
+            values[3] = lbl_80561648; /* 0.0 */
             if (target != 0) {
                 ((void (*)(void *, void *))applyEffectTimeline)(target, values);
             }
         } else {
-            void *target = *(void **)((u8 *)context + 8);
+            void *target = *(void **)((u8 *)slotState + 8);
             if (target != 0) {
                 ((void (*)(void *, void *))applyEffectTimeline)(target, 0);
             }
