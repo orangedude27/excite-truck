@@ -2525,7 +2525,7 @@ extern "C" void removeBgObject(void *);
 extern "C" void freePhysBlock(s32);
 extern "C" void freeNewArrayBlock(s32);
 extern "C" void fn_8012C90C(void *);
-extern "C" void fn_8012C958(void *);
+extern "C" void loadPoolReleaseObject(void *);
 extern "C" void *memcpy(void *, const void *, u32);
 extern "C" u8 sEffectVTable[];
 namespace nw4r { namespace ef {
@@ -3301,7 +3301,7 @@ extern "C" void fn_8012ED20(void *object) {
     for (index = 0, slot = (u8 *)object + 4; index < 2; index++, slot += 0x10) {
         if (*(s32 *)(slot + 4)) {
             fn_8012C90C((void *)*(s32 *)(slot + 4));
-            fn_8012C958((void *)*(s32 *)(slot + 4));
+            loadPoolReleaseObject((void *)*(s32 *)(slot + 4));
             *(s32 *)(slot + 4) = 0;
         }
     }
@@ -3322,7 +3322,7 @@ extern "C" s32 startResourceStream(void *arg0, s32 path, s32 typeTag, s32 *idOut
     for (slot = slots, initIndex = 0; initIndex < 2; initIndex++, slot += 4) {
         if (slot[1]) {
             fn_8012C90C((void *)slot[1]);
-            fn_8012C958((void *)slot[1]);
+            loadPoolReleaseObject((void *)slot[1]);
             slot[1] = 0;
             slot[3] = 0;
         }
@@ -3670,7 +3670,7 @@ extern "C" void fn_8012C90C(void *request) {
 }
 
 /* Releases an active load if present, resets the load request fields, and tags it as freed. */
-extern "C" void fn_8012C958(void *arg0) {
+extern "C" void loadPoolReleaseObject(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0xC) != -1) {
         fn_8012C90C(arg0);
     }

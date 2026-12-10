@@ -35,7 +35,7 @@ extern char lbl_8032BB24[]; /* "loadpool: canceling stream..." */
 
 s32 operatorNewArray(s32, void *); /* allocate a tagged block (heap op 0) */
 s32 completeStreamRead(void *, s32 *); /* poll a stream load for completion */
-void fn_8012C958(void *); /* finalize/reset stream/load object */
+void loadPoolReleaseObject(void *); /* finalize/reset stream/load object */
 void fn_8012C90C(void *); /* cancel/stop active stream/load object */
 void freeNewArrayBlock(void *); /* free block (heap op 0) */
 void fn_80128668(void *); /* free block (heap op 3) */
@@ -73,7 +73,7 @@ void *loadPoolCreate(void *self, s32 count, s32 stride) {
                 if (entry->state == 1) {
                     Abend_Log(sLoadPoolCancelStreamMsg);
                     fn_8012C90C(entry->obj);
-                    fn_8012C958(entry->obj);
+                    loadPoolReleaseObject(entry->obj);
                 }
             }
         }
@@ -96,7 +96,7 @@ void loadPoolPoll(LoadPool *pool, s32 unused) {
             result = completeStreamRead(entry->obj, &value);
             if (result != 0) {
                 entry->state = 2;
-                fn_8012C958(entry->obj);
+                loadPoolReleaseObject(entry->obj);
                 entry->obj = 0;
                 if (entry->cb != 0) entry->cb((void *)result, (void *)value, entry->unk10);
             }

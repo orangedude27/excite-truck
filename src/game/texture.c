@@ -26,7 +26,7 @@ int freeNewArrayBlock(int);
 int buildTextureArchiveName(void *, int, int);
 int openResourceStream(void *, int, int *);
 int getResourceSizeAligned(void);
-int fn_8012C958(int);
+int loadPoolReleaseObject(int);
 
 #pragma push
 #pragma small_data on
@@ -175,7 +175,7 @@ int buildTextureArchiveName(void *dst, int capacity, int srcName) {
 int getTextureResourceSize(int textureName) {
 #define OpenResource openResourceStream
 #define GetResourceSize getResourceSizeAligned
-#define CloseResource fn_8012C958
+#define CloseResource loadPoolReleaseObject
     char archiveName[0x20];
     int resourceHandleOut;
     int resourceSize;
@@ -1218,7 +1218,7 @@ void fn_802CB82C(int arg0) {
                 }
                 if (*(int *)(temp_r30 + 0x10) == -1)
                     fn_8012C90C(*(int *)temp_r30);
-                fn_8012C958(*(int *)temp_r30);
+                loadPoolReleaseObject(*(int *)temp_r30);
                 *(int *)temp_r30 = 0;
                 fn_802D915C(*(void **)(temp_r30 + 0xC));
                 *(int *)(temp_r30 + 0xC) = 0;
@@ -1719,7 +1719,7 @@ outer:
                     (void *)request[3],
                     (void *)*(int *)(gTextureSlotTable + 0x34 + request[1] * 0x4C));
                 request[3] = nullValue;
-                fn_8012C958(request[0]);
+                loadPoolReleaseObject(request[0]);
                 request[0] = nullValue;
                 request[2] = nullValue;
                 TexRequestMoveToFront((int **)(manager + 4), (int)manager, request);
@@ -2063,7 +2063,7 @@ int freeNewArrayBlock(int);
 int buildTextureArchiveName(void *, int, int);
 int openResourceStream(void *, int, int *);
 int getResourceSizeAligned(void);
-int fn_8012C958(int);
+int loadPoolReleaseObject(int);
 extern char textureStrings[];
 extern char textureNullName[];
 extern char invalidTextureName[];
