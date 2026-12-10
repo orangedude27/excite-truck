@@ -17,6 +17,7 @@ typedef struct {
 
 extern Unk801E4E44Vertex batchVertices[];
 extern u16 lbl_80487B18[];
+#define sMeshIndices lbl_80487B18 /* u16 triangle-index buffer of the active mesh batch */
 extern Unk801E4E44State lbl_80487C88;
 extern s32 batchVertexCount, batchIndexCount, batchDrawMode;
 void flushMeshBatch(void);
