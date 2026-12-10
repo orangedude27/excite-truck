@@ -914,7 +914,6 @@ extern "C" void Sound3D_zoneUpdate(void *self, void *list, int count) {
 #pragma scheduling on
 #pragma dont_inline reset
 extern "C" void *initSoundBase(void *, int, int);
-#define initSoundBase() initSoundBase(arg0, arg1, arg2)
 extern "C" void *SoundMgr_playSoundStub(int, int, int, float);
 extern "C" void SoundMgr_registerSoundStub(int, void *);
 extern float sound3DDefaultRadius;
