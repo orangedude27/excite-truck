@@ -8292,27 +8292,21 @@ extern "C" s32 fn_80226528(void *arg0, s32 arg1) {
 #undef selfStateId
 }
 
-extern "C" void moveScrollListTargets(void *arg0, s32 arg1) {
-    /* Update each scroll item's previous/current Y: copy current to previous, advance by step*arg1, and wrap into [min,max] range. */
-    s32 offset;
+extern "C" void moveScrollListTargets(void *self, s32 dir) {
+    /* Move every row's scroll target (toY) one rowHeight in direction `dir`
+     * (-1 down, +1 up), wrapping it back into the [yMin, yMax] band by the
+     * full loop height; also caches y into fromY for the tween. */
+    ScrollList *list = (ScrollList *)self;
     s32 i;
 
-    i = 0;
-    offset = 0;
-    for (; i < *(s32 *)(*(u8 **)((u8 *)arg0 + 0x244) + 8); offset += 12, i++) {
-        *(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x278) + offset + 4) =
-            *(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x278) + offset);
-        *(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x278) + offset + 8) -=
-            *(f32 *)((u8 *)arg0 + 0x25C) * (f32)arg1;
-        if (*(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x278) + offset + 8) >
-            *(f32 *)((u8 *)arg0 + 0x264)) {
-            *(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x278) + offset + 8) -=
-                *(f32 *)((u8 *)arg0 + 0x260);
+    for (i = 0; i < list->rowTable->rowCount; i++) {
+        list->rows[i].fromY = list->rows[i].y;
+        list->rows[i].toY -= list->rowHeight * (f32)dir;
+        if (list->rows[i].toY > list->yMax) {
+            list->rows[i].toY -= list->loopHeight;
         }
-        if (*(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x278) + offset + 8) <
-            *(f32 *)((u8 *)arg0 + 0x268)) {
-            *(f32 *)((u8 *)*(void **)((u8 *)arg0 + 0x278) + offset + 8) +=
-                *(f32 *)((u8 *)arg0 + 0x260);
+        if (list->rows[i].toY < list->yMin) {
+            list->rows[i].toY += list->loopHeight;
         }
     }
 }
