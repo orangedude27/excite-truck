@@ -492,7 +492,7 @@ void gxReportGPStatus(void) {
 /* Emit GX FIFO commands that set up performance-metric state: when enable is
  * set, program GP metrics and load nonzero BP/XF register values; otherwise
  * load the same registers with their zero (idle) values. */
-/* Program GX performance-metric state over the FIFO: when enable is set, configure GP metrics and load nonzero BP/XF register values; otherwise load those same registers with their zero (idle) values. */ void fn_802CF048(int enableMetrics) {
+/* Program GX performance-metric state over the FIFO: when enable is set, configure GP metrics and load nonzero BP/XF register values; otherwise load those same registers with their zero (idle) values. */ void gxSetPerformanceMetrics(int enableMetrics) {
     if (enableMetrics != 0) {
         GXSetGPMetric(0x23, 0x16);
         WGPIPE.c = GX_FIFO_CMD_LOAD_BP_REG;
@@ -516,9 +516,9 @@ void gxReportGPStatus(void) {
 }
 
 #pragma dont_inline on
-/* Enable GX performance metrics and emit their FIFO setup commands by calling fn_802CF048 with its enable flag set. */
+/* Enable GX performance metrics and emit their FIFO setup commands by calling gxSetPerformanceMetrics with its enable flag set. */
 void fn_802CF104(void) {
-    fn_802CF048(1);
+    gxSetPerformanceMetrics(1);
 }
 
 void fn_802CF10C(void)
@@ -1169,7 +1169,7 @@ int HomeMenu_drawUIAndFlush(void) {
             OSReport(lbl_8034C058);
             gxReportGPStatus();
             GXReinit();
-            fn_802CF048(1);
+            gxSetPerformanceMetrics(1);
             lbl_8055FD40 = KERNEL_GetTimeMs();
             break;
         }
