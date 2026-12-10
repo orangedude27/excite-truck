@@ -1610,21 +1610,21 @@ found:
 #pragma push
 #pragma use_lmw_stmw off
 /* Lazily create the DroneManager object for this slot, register it, and update its active range. */
-extern "C" void addLargeDronePathEntry(void *slot, int context, int start, int unused) {
-    void *obj = *(void **)((char *)slot + 4);
+/* Lazily create the large DroneManager (64 path segments) held at holder+4, register it with the draw list, then add a path entry covering [start, start+0x2C). */ extern "C" void addLargeDronePathEntry(void *holder, int drawList, int start, int unused) {
+    void *manager = *(void **)((char *)holder + 4);
     int end = start + 0x2C;
-    if (obj == 0) {
-        obj = operatorNew(0x14CC, lbl_8033B86C);
-        if (obj != 0) {
-            *(void **)obj = (void *)lbl_8033B880;
-            fn_8002F53C((char *)obj + 4, (void *)fn_801FEF80, (void *)fn_801FCA14, 0x40, 0x40);
-            *(int *)((char *)obj + 0x1004) = 0;
-            fn_801FF6A4((char *)obj + 0x1008);
+    if (manager == 0) {
+        manager = operatorNew(0x14CC, lbl_8033B86C);
+        if (manager != 0) {
+            *(void **)manager = (void *)lbl_8033B880;
+            fn_8002F53C((char *)manager + 4, (void *)fn_801FEF80, (void *)fn_801FCA14, 0x40, 0x40);
+            *(int *)((char *)manager + 0x1004) = 0;
+            fn_801FF6A4((char *)manager + 0x1008);
         }
-        *(void **)((char *)slot + 4) = obj;
-        MlistAddDrawEntry(context, obj);
+        *(void **)((char *)holder + 4) = manager;
+        MlistAddDrawEntry(drawList, manager);
     }
-    fn_801FF2B8(*(void **)((char *)slot + 4), start, end);
+    fn_801FF2B8(*(void **)((char *)holder + 4), start, end);
 }
 #pragma pop
 /* Construction callback for fn_8002F53C's pool: zero each element's first two words (its list links). */
