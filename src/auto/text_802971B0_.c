@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 __declspec(section ".sdata") extern char kSeqNodeNameKey[];
 __declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
-extern char lbl_80349384[];
+extern char kMsgUnrecognizedEfxType[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
 extern s32 fn_80296D28(s32 flipBook); /* FlipBook_release: drop one reference */
@@ -98,7 +98,7 @@ extern "C" void *createSeqNodeElement(void *node) {
         handled = 1;
     }
     if (handled == 0) {
-        Abend_Panic(lbl_80349384, typeName);
+        Abend_Panic(kMsgUnrecognizedEfxType, typeName);
     }
     return element;
 }
@@ -107,7 +107,7 @@ extern "C" void *createSeqNodeElement(void *node) {
 #pragma scheduling on
 __declspec(section ".sdata") extern char kSeqNodeNameKey[];
 __declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
-extern char lbl_80349384[];
+extern char kMsgUnrecognizedEfxType[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
 extern void *createSeqNodeElement(void *);
@@ -370,7 +370,7 @@ extern s32 getFlipBookDuration(s32);
 extern float lbl_80564578;
 __declspec(section ".sdata") extern char kSeqNodeNameKey[];
 __declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
-extern char lbl_80349384[];
+extern char kMsgUnrecognizedEfxType[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
 /* FlipBookElem::play (vtable slot 0x14) -- tail-calls the FlipBook keyframe
