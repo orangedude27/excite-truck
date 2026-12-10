@@ -6595,7 +6595,7 @@ extern "C" void fn_8014FB7C(void *arg0) {
 extern "C" f32 lbl_8055E24C;
 extern "C" f32 lbl_805616D4, lbl_805616D8, lbl_805616DC;
 extern "C" s32 lbl_80559F88;
-extern "C" void *lbl_80559F80;
+extern "C" void *sTriggerTag;
 extern "C" void *lbl_80559F90;
 extern "C" f32 lbl_80559EB4;
 extern "C" void getResourceValue(void **, void *, void *);
@@ -6658,7 +6658,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
             } else check = r;
             if (check == r) {
                 s32 spC;
-                void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
+                void *alloc = (void *)operatorNew(0xD4, &sTriggerTag);
                 if (alloc != 0) alloc = fn_8015011C(alloc, e1);
                 spC = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &spC);
@@ -6676,7 +6676,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
         while ((e2 = ((LfoObj *)lfo)->get(idx2)) != 0) {
             if (((Entry *)e2)->has(&lbl_80559F88) != 0) {
                 s32 sp8;
-                void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
+                void *alloc = (void *)operatorNew(0xD4, &sTriggerTag);
                 if (alloc != 0) alloc = fn_8015011C(alloc, e2);
                 sp8 = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &sp8);
