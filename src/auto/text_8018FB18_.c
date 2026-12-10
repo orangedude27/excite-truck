@@ -471,10 +471,12 @@ extern "C" int isReplayMode(void);
 extern "C" int isPhysicsReady(void);
 extern "C" unsigned char lbl_8055E521;
 #pragma cplusplus on
-/* Query the current status/result flags for this object, combining subobject state
- * and applying additional flags when local conditions (at +0x34, lbl_8055E521) hold. */
-extern "C" int queryHybridStatus(void *self) {
-    class VT1 {
+/* Returns the hybrid's status: the active sub-driver's status word, plus 0x10 while
+ * the hybrid is still warming up (+0x34 flag clear) and 0x100 when the global
+ * lbl_8055E521 is set; 4 when no driver is active, 0 in replay mode. */
+extern "C" int queryHybridStatus(void *hybrid) {
+    /* Vtable of the replay-driver interface at +4; d28 sits at slot 0x78. */
+    class ReplayDriverVTable {
     public:
         virtual int d0(void );
         virtual int d1(void );
@@ -506,7 +508,8 @@ extern "C" int queryHybridStatus(void *self) {
         virtual int d27(void );
         virtual int d28(int arg);
     };
-    class VT2 {
+    /* Vtable of the active driver at +0x10; e3 sits at slot 0x14. */
+    class ActiveDriverVTable {
     public:
         virtual int e0();
         virtual int e1();
@@ -515,26 +518,26 @@ extern "C" int queryHybridStatus(void *self) {
         virtual int e4();
         virtual int e5();
     };
-    int result;
+    int status;
     if (isReplayMode() == 0) {
-        if (*(void **)((char *)self + 4) != 0 && isPhysicsReady() != 0) {
-            VT1 *obj = *(VT1 **)((char *)self + 4);
-            obj->d28(0);
+        if (*(void **)((char *)hybrid + 4) != 0 && isPhysicsReady() != 0) {
+            ReplayDriverVTable *replayDriver = *(ReplayDriverVTable **)((char *)hybrid + 4);
+            replayDriver->d28(0);
         }
-        if (*(void **)((char *)self + 0x10) != 0) {
-            VT2 *obj = *(VT2 **)((char *)self + 0x10);
-            result = obj->e3();
-            if (*(unsigned char *)((char *)self + 0x34) == 0)
-                result |= 0x10;
+        if (*(void **)((char *)hybrid + 0x10) != 0) {
+            ActiveDriverVTable *activeDriver = *(ActiveDriverVTable **)((char *)hybrid + 0x10);
+            status = activeDriver->e3();
+            if (*(unsigned char *)((char *)hybrid + 0x34) == 0)
+                status |= 0x10;
             if (lbl_8055E521 != 0)
-                result |= 0x100;
+                status |= 0x100;
         } else {
-            result = 4;
+            status = 4;
         }
     } else {
-        result = 0;
+        status = 0;
     }
-    return result;
+    return status;
 }
 
 #pragma push
