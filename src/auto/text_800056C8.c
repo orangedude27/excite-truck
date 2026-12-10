@@ -1639,7 +1639,7 @@ extern "C" void updateSessionCarInfo(void) {
 }
 #pragma cplusplus reset
 /* Ensures the object at lbl_8034EEB8+0x5C is in state 3 with an associated value, sets its mode (p[4]) from arg0 (0..2), then dispatches and updates. */
-void fn_800073D8(s32 mode) {
+void updateSelectionOverlay(s32 mode) {
     s32 *obj;
     s32 value;
     fn_80005C20();

@@ -101,7 +101,7 @@ extern void setCameraProjection(float, float, float);
 extern void fn_80012624(float);
 extern void DrawList_drawLetterboxBars(s32);
 extern s32 fn_802787F4(void);
-extern void fn_800073D8(s32);
+extern void updateSelectionOverlay(s32);
 extern void updateSessionCarInfo(s32);
 extern void drawFullscreenQuad(s32);
 extern void DrawList_shutdown(void);
@@ -1068,7 +1068,7 @@ skip16:
         }
         if (fn_802787F4() == 0) {
             if (lbl_8055D37A != 0)
-                fn_800073D8(var16);
+                updateSelectionOverlay(var16);
             else
                 updateReplayOverlay(var15);
         }
