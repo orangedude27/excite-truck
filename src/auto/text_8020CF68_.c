@@ -72,7 +72,7 @@ extern float getMusicVolumeSetting(void);
 extern int fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void updateUiAnimationClock(int);
-extern void *fn_802090D4(void *);
+extern void *allocMixerVolumeHandle(void *);
 extern void *createSaveObject(void *);
 extern void releaseMixerVolumeHandle(void *);
 #pragma cplusplus on
@@ -215,7 +215,7 @@ void fn_8020D178(void) {
     #define s_volMenuLayout lbl_8055EEA0
     #define VOLUME_FULL lbl_8056331C
 
-    s_volMenuHandle = (int)fn_802090D4(lbl_8033C6B0);
+    s_volMenuHandle = (int)allocMixerVolumeHandle(lbl_8033C6B0);
     setSoundGroupVolume(s_volMenuHandle, VOLUME_FULL);
     s_volMenuCallback = 0;
     s_volMenuDrawCallback = 0;

@@ -1189,7 +1189,7 @@ extern void fn_8000F0E4(void *);
 extern void fn_8000F884(void);
 extern void InitDashSoundPlayer(void);
 extern s32 fn_80137C74(void);
-extern s32 fn_802090D4(void *);
+extern s32 allocMixerVolumeHandle(void *);
 extern void LoadFloatOption(s32 kind, void *name, f32 *value); /* the saved float setting `name`, or *value as its default */
 extern void resetSessionModeFlags(void);
 extern void fn_8001DB54(void);
@@ -1250,7 +1250,7 @@ extern "C" void startupGameManagers(void) {
     session = lbl_8034EE84;
     ((SessionState *)session)->field08 = getSceneState();
     ((SessionState *)session)->playerCount = fn_80137C74();
-    dashboardVolumeHandle = fn_802090D4((u8 *)names + 0x1F8);     /* the "dashboard" sound group */
+    dashboardVolumeHandle = allocMixerVolumeHandle((u8 *)names + 0x1F8);     /* the "dashboard" sound group */
     LoadFloatOption(4, (u8 *)names + 0x204, &lbl_8055892C);  /* saved "effects_volume", else 1.0 */
     resetSessionModeFlags();                        /* the session's mode flags off */
     fn_80005C88();                        /* build the HUD overlay managers */

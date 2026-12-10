@@ -52,7 +52,7 @@ void releaseMixerVolumeHandle(s32);
 
 // Externs for fn_8000CE60
 extern u8 lbl_802FC058[];
-extern s32 fn_802090D4(void*);
+extern s32 allocMixerVolumeHandle(void*);
 extern void setSoundGroupVolume(f32);
 extern s32 createSaveObject(void*);
 extern s32 createSoundObject(void*, s32);
@@ -138,7 +138,7 @@ void fn_8000CE60(void) {
     lbl_8055D400 = 0;
     lbl_8055D408 = 0;
     lbl_8055D40C = 0;
-    menuVolumeHandle = fn_802090D4((void*)(lbl_802FC058 + 0x140));
+    menuVolumeHandle = allocMixerVolumeHandle((void*)(lbl_802FC058 + 0x140));
     setSoundGroupVolume(lbl_80560218);
     menuSaveObject = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
     menuSoundObjectA = (void**)createSoundObject((void*)(lbl_802FC058 + 0x158), 0);

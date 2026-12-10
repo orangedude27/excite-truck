@@ -966,7 +966,7 @@ void trackMusicUpdate(unsigned char mute) {
 
  
 extern long createSaveObject(void *);
-extern long fn_802090D4(void *);
+extern long allocMixerVolumeHandle(void *);
 extern long releaseMixerVolumeHandle(void *);
 #pragma cplusplus on
 struct Dummy_80210904 {
@@ -984,7 +984,7 @@ void fn_802108C8(void) {
 #define sTrackMusicResource lbl_8055EED4
 #define sTrackMusicHandle lbl_8055EEF0
 #define OverlayLayoutCreate createSaveObject
-#define sound_volume_open fn_802090D4
+#define sound_volume_open allocMixerVolumeHandle
 #define kTrackMusicLayoutName lbl_8033C9BC  /* "tmuslyt.val" */
 #define kTrackMusicSoundName lbl_8033C9C8   /* "TrkMusDash" */
     sTrackMusicResource = OverlayLayoutCreate(&kTrackMusicLayoutName[0]);

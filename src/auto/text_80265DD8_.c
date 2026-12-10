@@ -128,7 +128,7 @@ typedef struct Camera {
 #define STR_CHEER3_SFX    lbl_803467DC /* "cheer3.sfx" */
 #define sCrashVolume      lbl_8055F494 /* volume slot of STR_CRASH_VOL */
 #define sCheerSound       lbl_8055F490 /* sound object of STR_CHEER3_SFX */
-#define sound_volume_open fn_802090D4  /* name -> {float volume; int name} slot */
+#define sound_volume_open allocMixerVolumeHandle  /* name -> {float volume; int name} slot */
 #define sound_volume_set  setSoundGroupVolume  /* slot, level (clamped to 0..1) */
 #define sound_object_create createSoundObject /* name, arg -> 0x70-byte sound object */
 #define callback_install  Event_RegisterHandler  /* fn, category -> first free of 4 slots */

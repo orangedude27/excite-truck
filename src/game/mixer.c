@@ -22,7 +22,7 @@ extern float fn_80208A18(float);
 extern char lbl_80489258[];
 
 /* Mixer volume-handle table (bss lbl_80489258): up to 8 named volume handles.
- * A sound subsystem opens one with fn_802090D4(name) to scale the master
+ * A sound subsystem opens one with allocMixerVolumeHandle(name) to scale the master
  * volume, sets its value with setSoundGroupVolume and gives it back with
  * releaseMixerVolumeHandle; fn_80208A18 multiplies the handles that have a name (an empty
  * name means the slot is free) and shutdownMixer dumps the ones still held at
@@ -407,7 +407,7 @@ void* fn_802090CC(void) {
 /* Open a mixer volume handle for `name`, initialized to full volume (1.0f);
  * return the new handle, or NULL when all MIXER_VOLUME_HANDLE_MAX slots are in
  * use. */
-void *fn_802090D4(int name) {
+void *allocMixerVolumeHandle(int name) {
     struct MixerVolumeHandle *table = MIXER_VOLUME_HANDLES;
     int slotIndex = MIXER_VOLUME_HANDLE_COUNT;
     void *handle;

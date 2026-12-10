@@ -7,7 +7,7 @@ extern void LoadIntOptionValue(int, int*, int*);
 extern int gPopupSoundIndex;
 extern void *getQuietValueFile(void *);
 extern void Abend_Log(const char *, ...);
-extern int fn_802090D4(void *);
+extern int allocMixerVolumeHandle(void *);
 extern void *createSoundObject(void *, int);
 extern int stricmp(const char *, const char *);
 __declspec(section ".sdata") extern char lbl_8055AE00[];
@@ -304,7 +304,7 @@ extern "C" void fn_801DEC18(void) {
     } else {
         Abend_Log(base + 0xD8, name);
     }
-    lbl_8055E9EC = fn_802090D4(lbl_8055AE20);
+    lbl_8055E9EC = allocMixerVolumeHandle(lbl_8055AE20);
     gPopupSound = createSoundObject(base + 0xF8, 0);
     sp8 = gDefaultEffectsVolume;
     LoadFloatOption(4, (int *)(base + 0x4C), &sp8);
