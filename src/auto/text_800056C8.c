@@ -950,7 +950,7 @@ void stepMenuSelection(void *menu, s32 delta) {
 extern void fn_8027AA48(void);
 extern void fn_80011E70(void);
 extern void fn_80011E90(void);
-extern void fn_800109E4(s32, f32, f32, f32, f32);
+extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void hudDrawWidgetPair(void *, void *, s32);
 extern f32 sin(f32);
 extern f64 lbl_80560128;
@@ -994,7 +994,7 @@ extern "C" void fn_800066B4(void *arg0) {
     fn_80011E70();
     two = 2;
     fn_80011E90();
-    ((void (*)(u32, f32, f32, f32, f32, f64))fn_800109E4)(0x7F000000, lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C, (f64)two);
+    ((void (*)(u32, f32, f32, f32, f32, f64))drawSolidQuad)(0x7F000000, lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C, (f64)two);
     obj = *(void **)((u8 *)arg0 + 0x1C);
     if (obj) ((void (*)(void *, void *, void *, s32))hudDrawWidgetPair)(obj, base + 0x1B4, base + 0x1C0, 0);
     f = (f32)KERNEL_GetTimeMs();

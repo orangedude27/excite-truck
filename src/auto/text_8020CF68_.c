@@ -36,7 +36,7 @@ extern float lbl_80563340, lbl_80563344, lbl_80563348, lbl_8056334C, lbl_8056335
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
-extern void fn_800109E4(int, float, float, float, float);
+extern void drawSolidQuad(int, float, float, float, float);
 extern char *getLocalizedText(const char *);
 extern void setUiText(int, const char *, const char *, const char *, ...);
 extern void boundedSprintf(char *, int, const char *, ...);
@@ -345,7 +345,7 @@ extern "C" void fn_8020D2D4(void)
   DrawList_loadMatrix(buf130);
   setCameraProjection(lbl_8056331C, lbl_80563324, lbl_80563328);
   f21 = lbl_8056332C * ((float) KERNEL_GetTimeMs());
-  fn_800109E4(0x7F000000 & 0xFFu, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C);
+  drawSolidQuad(0x7F000000 & 0xFFu, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C);
   if (lbl_8055EEA0 != 0)
   {
     setUiText(lbl_8055EEA0, lbl_8055B630, lbl_8055B638, getLocalizedText(fmt + 0x68));

@@ -15,7 +15,7 @@ extern char lbl_80558A7C[];
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
-extern void fn_800109E4(s32, f32, f32, f32, f32);
+extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
@@ -284,7 +284,7 @@ extern "C" void fn_8000D1DC(void) {
     fn_80230B5C(matrix);
     DrawList_loadMatrix(matrix);
     setCameraProjection(lbl_80560218, lbl_8056021C, lbl_80560220);
-    fn_800109E4(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
+    drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
     if (audioFlagD != 0) {
         fn_8000CD24();
         goto done;
@@ -499,7 +499,7 @@ done:
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
-extern void fn_800109E4(s32, f32, f32, f32, f32);
+extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
@@ -533,7 +533,7 @@ register s32 *obj;
 fn_80230B5C(matrix);
 DrawList_loadMatrix(matrix);
 setCameraProjection(lbl_80560218, lbl_8056021C, lbl_80560220);
-fn_800109E4(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
+drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
 if (menuSaveObject != 0) {
 labels[0] = lbl_80560210;
 labels[1] = lbl_80560214;

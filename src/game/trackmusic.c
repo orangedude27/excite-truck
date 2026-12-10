@@ -1031,7 +1031,7 @@ void AXFXSetHooks_80210950(void *allocHook, void *freeHook) {
 extern "C" void fn_80230B5C(void *);
 extern "C" void DrawList_loadMatrix(void *);
 extern "C" void setCameraProjection(float, float, float);
-extern "C" void fn_800109E4(unsigned int, float, float, float, float);
+extern "C" void drawSolidQuad(unsigned int, float, float, float, float);
 extern "C" void flushQueuedDrawing(void);
 extern "C" float fn_80230EF4(long);
 extern "C" float scaledTextWidth(char *, float);
@@ -1109,7 +1109,7 @@ extern "C" void fn_8021095C(void) {
     fn_80230B5C(matrix);
     DrawList_loadMatrix(matrix);
     setCameraProjection(lbl_80563404, lbl_80563408, lbl_8056340C);
-    fn_800109E4(0x7F000000, lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C);
+    drawSolidQuad(0x7F000000, lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C);
     flushQueuedDrawing();
     if (lbl_8055EED4 != 0) {
         layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 0, layout->picture(base + 0xA0));

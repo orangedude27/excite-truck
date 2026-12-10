@@ -701,7 +701,7 @@ void drawValueBanner(s32 value, s32 arg1) {
                 (const char *)&lbl_80558AA4, value);
 }
 
-extern void fn_800109E4(s32, f32, f32, f32, f32);
+extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern f32 lbl_80560308, lbl_8056030C, lbl_80560310, lbl_80560314;
 extern f32 lbl_805602B0, lbl_805602E8;
 
@@ -756,7 +756,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 
     /* Translucent panel behind the whole banner, then the end caps hanging off
      * both ends of the text, vertically centred on the banner's middle. */
-    fn_800109E4(COLOR_PANEL, left - INTERLUDE_SIDE_PAD,
+    drawSolidQuad(COLOR_PANEL, left - INTERLUDE_SIDE_PAD,
                 INTERLUDE_BOTTOM_GAP + baseY, INTERLUDE_EXTRA_WIDTH + textWidth,
                 INTERLUDE_PANEL_HEIGHT);
     if (INTERLUDE_ART != 0) {
@@ -1087,9 +1087,9 @@ f32 metricToScale(s32 value)
     return (f32)value / (f32)lbl_80558A90;
 }
 
-#pragma dont_inline fn_800109E4
+#pragma dont_inline drawSolidQuad
 /* Sets up and draws an axis-aligned colored quad using the same color for all corners. */
-void fn_800109E4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+void drawSolidQuad(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     f32 sp8;
     f32 spC;
     f32 sp10;
@@ -2369,16 +2369,16 @@ void drawHudBarRow(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     const s32 *p = (const s32 *)arg0;
     s32 count = p[13];
     if (count > 0 && p[14] == 9) {
-        ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
+        ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
             (u32)(((s32)(lbl_80560258 * (f32)count) << 24) | 0x00FDB300),
             arg2, arg3 + lbl_80560254 * lbl_8056025C,
             lbl_80560250, lbl_80560254);
     }
-    ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
+    ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
         (u32)-1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
         ((f32)p[12] * lbl_80560250) / lbl_80560260,
         lbl_80560254);
-    ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
+    ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
         (u32)arg1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
         ((f32)p[11] * lbl_80560250) / lbl_80560260,
         lbl_80560254);
@@ -2394,16 +2394,16 @@ void fn_8000E15C(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     const s32 *p = (const s32 *)arg0;
     s32 count = p[13];
     if (count > 0 && p[14] == 9) {
-        ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
+        ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
             (u32)(((s32)(lbl_80560258 * (f32)count) << 24) | 0x00FDB300),
             arg2, arg3 + lbl_80560254 * lbl_8056025C,
             lbl_80560250, lbl_80560254);
     }
-    ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
+    ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
         (u32)-1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
         ((f32)p[12] * lbl_80560250) / lbl_80560260,
         lbl_80560254);
-    ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
+    ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
         (u32)arg1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
         ((f32)p[11] * lbl_80560250) / lbl_80560260,
         lbl_80560254);
@@ -2478,7 +2478,7 @@ int __repair_literal;
     extern s32 fn_8000E338(s32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
     extern s32 fn_800122B4(s32, s32);
-    extern void fn_800109E4(s32, f32, f32, f32, f32);
+    extern void drawSolidQuad(s32, f32, f32, f32, f32);
     extern int sprintf(char *, const char *, ...);
     char buf[16];
     char *base, *entry;
@@ -2549,7 +2549,7 @@ __repair_literal = 1;
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
             q = (f32)*(u32 *)(entry + 0x34) * lbl_80560250 / lbl_80560260;
-            fn_800109E4(lbl_8055D48C, x0 + inset + q, y1 + lbl_80560254 * lbl_8056025C, lbl_80560250 - q, lbl_80560254);
+            drawSolidQuad(lbl_8055D48C, x0 + inset + q, y1 + lbl_80560254 * lbl_8056025C, lbl_80560250 - q, lbl_80560254);
             break;
         case 8:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
@@ -2642,7 +2642,7 @@ void fn_8000E874(s32 arg0) {
         case 7:
             a = fn_8000E338(*(s32 *)(entry+0x2c));
             drawHudBarRow(entry, a, x2, y1);
-            fn_800109E4(lbl_8055D48C, x2 + ((f32)*(s32 *)(entry+0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f*half, 2.0f, 17.0f);
+            drawSolidQuad(lbl_8055D48C, x2 + ((f32)*(s32 *)(entry+0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f*half, 2.0f, 17.0f);
             break;
         case 8:
             a = fn_8000E338(*(s32 *)(entry+0x2c));
