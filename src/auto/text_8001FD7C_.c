@@ -550,7 +550,7 @@ void updateTimedOverlayState(void) {
     if ((lbl_8055D644 != 0) && (lbl_8055D645 == 0)) {
         KERNEL_GetTimeMs();
     }
-    if ((lbl_8055D644 != 0) && (lbl_8055D645 != 0) && ((fn_801E8838() > 0xF0) || ((KERNEL_GetTimeMs() - lbl_8055D640) > 0x4B0))) {
+    if ((lbl_8055D644 != 0) && (lbl_8055D645 != 0) && ((getOverlayFadeValue() > 0xF0) || ((KERNEL_GetTimeMs() - lbl_8055D640) > 0x4B0))) {
         lbl_8055D645 = 0;
         lbl_8055D644 = 0;
     }
@@ -952,7 +952,7 @@ void fn_800209A0(int arg0, float arg1)
 #pragma pop
 
 extern int computeOverlayFade(void);
-extern int fn_801E8838(void);
+extern int getOverlayFadeValue(void);
 extern int fn_8020DE1C(void);
 /* One of the module's lazily-created UI text objects.  initLocalizedMessage starts one
    from a "Page:Element" path, fn_80131318 resolves that path against the font
@@ -993,7 +993,7 @@ int updateResultsOverlay(void) {
        the box's own fade-out (fully opaque for the first 300 ms, gone a second
        later); while it is up the loadback picture is drawn over the box
        (drawLoadbackPicture) and the box gets no fade of its own, otherwise the
-       box follows the race's 0..255 overlay fade (fn_801E8838), scaled to 0..1.
+       box follows the race's 0..255 overlay fade (getOverlayFadeValue), scaled to 0..1.
        Finally, when the volume menu is not open (fn_8020DE1C), the two
        "press a button" prompts are drawn under the box. */
     int fade;
@@ -1003,7 +1003,7 @@ int updateResultsOverlay(void) {
     fade = computeOverlayFade();
     if (fade > 0) drawLoadbackPicture(fade);
     if (fade > 0) boxAlpha = lbl_805604B4; /* 0.0f */
-    else boxAlpha = (float)fn_801E8838() / ALPHA_TO_UNIT;
+    else boxAlpha = (float)getOverlayFadeValue() / ALPHA_TO_UNIT;
     fn_800209A0(ALPHA_OPAQUE, boxAlpha);
     if (fn_8020DE1C() == 0) {
         /* the two prompts are built once, the first time they are needed */
@@ -1036,7 +1036,7 @@ int fn_800213DC(int keyCode) {
     /* Handles specific key presses when enabled and no blocking state is active. */
     int handled;
     if (lbl_8055D644) {
-        if (!lbl_8055D645 && !fn_801E8838() && !fn_802E4A10()) {
+        if (!lbl_8055D645 && !getOverlayFadeValue() && !fn_802E4A10()) {
             switch (keyCode) {
                 case 0x58:
                     fn_8001FEB8();

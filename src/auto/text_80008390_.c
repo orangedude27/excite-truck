@@ -82,7 +82,7 @@ extern s32 Abend_Log(void *, ...);
 extern void fn_80008F98(void);
 extern void updateUiAnimationClock(s32);
 extern void startDspIfIdle(void);
-extern s32 fn_801E8838(void);
+extern s32 getOverlayFadeValue(void);
 extern s32 SoundTest_keyToCommand(s32);
 extern s32 fn_80008F68(s32);
 extern void fn_8026DDD8(s32);
@@ -923,7 +923,7 @@ skip16:
                 }
                 goto after_first;
             }
-            if (fn_801E8838() != 0) {
+            if (getOverlayFadeValue() != 0) {
                 var15 = 0;
                 var15 = SoundTest_keyToCommand((unsigned short)var15);
                 if (var15 != 0 && fn_80008F68(var15) == 0) {
@@ -1074,8 +1074,8 @@ skip16:
         }
         if (lbl_8055D37A == 0)
             updateSessionCarInfo(0);
-        if (fn_801E8838() != 0) {
-            drawFullscreenQuad(fn_801E8838() << 24);
+        if (getOverlayFadeValue() != 0) {
+            drawFullscreenQuad(getOverlayFadeValue() << 24);
         }
         DrawList_shutdown();
         fn_80211F64();

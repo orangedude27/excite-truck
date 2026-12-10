@@ -722,7 +722,7 @@ void fn_801C4B74(void) {
 #pragma pop
 extern float lbl_8055A958;
 extern void fn_80176A00(s32);
-extern s32 fn_801E8838(void);
+extern s32 getOverlayFadeValue(void);
 extern s32 fn_80202B00(void);
 extern s32 requestPhysicsMode(s32, s32);
 extern float lbl_8055A958, lbl_805629B0, lbl_805629AC;
@@ -796,7 +796,7 @@ int __repair_literal;
     lbl_8055E7E3 = 0;
     fn_80176A00(1);
     if ((u8)lbl_8055E7E8 != 0) {
-        lbl_8055E7E8 = (fn_801E8838() != 0);
+        lbl_8055E7E8 = (getOverlayFadeValue() != 0);
     }
     wait = 0;
 __repair_literal = 4;

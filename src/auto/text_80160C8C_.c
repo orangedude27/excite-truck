@@ -3520,7 +3520,7 @@ void fn_80165248(void) {
 extern void fn_80147940(void *, void *, const char *, s32);
 extern void computeHighlightPulse(void *, void *, void *, s32);
 extern void hudSetEntryText(void *, const char *, s32);
-extern int fn_801E8838(void);
+extern int getOverlayFadeValue(void);
 extern s32 getCurrentEventName(s32);
 extern int updateUiAnimationClock();
 extern char lbl_8055A130, lbl_8055A138, lbl_8055A140, lbl_8055A148;
@@ -3542,7 +3542,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  char *uiNames=(char*)sUiNamePool; ContestRec *contest; void *baseIcon,*altIcon,*selectionSprite,*markerSprite; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char levelName[10]; f32 pulse; u8 pulseAlpha;
  if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(headText,bodyText);}
  else{
-  if(fn_801E8838()>100)updateUiAnimationClock(1);
+  if(getOverlayFadeValue()>100)updateUiAnimationClock(1);
   drawArtPanel((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A0F8),-1,sTextureBarTop);
   drawArtPanel((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A100),-1,sTextureBarBot);
   contest=(ContestRec*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);

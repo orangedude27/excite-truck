@@ -953,7 +953,7 @@ void fn_801E882C(void) {
 
 /* Returns the 0..255 overlay fade value stored at +0xDB0 of the player-config
    block, or 255 when that block is not allocated. */
-int fn_801E8838(void) {
+int getOverlayFadeValue(void) {
     if (sPlayerConfigs != 0) {
         return *(int *)((char *)sPlayerConfigs + 0xDB0);
     }

@@ -408,7 +408,7 @@ extern int fn_801DF060(void);
 extern void updateGameFrame(int, void (*)(void *));
 extern void drawWhiteoutFlash(void);
 extern void DrawList_drawLetterboxBars(int);
-extern int fn_801E8838(void);
+extern int getOverlayFadeValue(void);
 extern int fn_800217AC(void);
 extern void drawFullscreenQuad(int);
 extern void DrawList_shutdown(void);
@@ -422,8 +422,8 @@ void fn_8000B2AC(void) {
         : (void (*)(void *))fn_8000B210);
     drawWhiteoutFlash();
     DrawList_drawLetterboxBars(0);
-    if (fn_801E8838() != 0 && fn_800217AC() != 0) {
-        drawFullscreenQuad(fn_801E8838() << 24);
+    if (getOverlayFadeValue() != 0 && fn_800217AC() != 0) {
+        drawFullscreenQuad(getOverlayFadeValue() << 24);
     }
     DrawList_shutdown();
     GetRacerCount();
@@ -631,7 +631,7 @@ check_124:
 
 event_1b:
     if (Sound_isActive() == 0 &&
-        fn_801E8838() == 0 &&
+        getOverlayFadeValue() == 0 &&
         fn_800075A0(playerIndex) != 0) {
         fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 0);
         fn_8000ADE0(1);
@@ -774,7 +774,7 @@ void GameLoop_handleHomeAndKeys(void) {
         fn_801DF060() == 0 &&
         isTipsOverlayShown() == 0 &&
         fn_80161C70() != 0 &&
-        fn_801E8838() == 0 &&
+        getOverlayFadeValue() == 0 &&
         gCurrentState == (void *)gGameStateTable) {
         value = fn_8000D764();
         if (value != -1) {
@@ -803,7 +803,7 @@ void GameLoop_handleHomeAndKeys(void) {
             goto call_key;
         if (Sound_isActive() != 0 ||
             fn_8020DE1C() != 0 ||
-            fn_801E8838() != 0)
+            getOverlayFadeValue() != 0)
             goto call_key;
         requestPhysicsMode(2, 0);
         return;

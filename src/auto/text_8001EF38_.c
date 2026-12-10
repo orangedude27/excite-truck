@@ -736,11 +736,11 @@ int __repair_phase_arg0;
 
 #pragma pop
 
-extern s32 fn_801E8838(void);
+extern s32 getOverlayFadeValue(void);
 // TRUE when the race manager's state field at +0xDB0 is clear (no physics step
 // or transition in progress) — the gate that allows achievements to be recorded.
 s32 canRecordAchievements(void) {
-    return fn_801E8838() == 0;
+    return getOverlayFadeValue() == 0;
 }
 
 extern s8 sCapExcitePoints;
