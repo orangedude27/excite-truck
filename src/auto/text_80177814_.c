@@ -1060,7 +1060,7 @@ extern int fn_801284E8(void *, int);
 extern int operatorNewArray(int, void *);
 extern void fn_80129C80(int, int, int);
 extern int MemStreamPtr_create(int);
-extern void fn_8012F43C(void *);
+extern void MemStreamPtr_rewind(void *);
 extern void MemStreamPtr_destroy(void *);
 extern int initLineSampler(int, int, int);
 extern int fn_80137C74(void);
@@ -1214,7 +1214,7 @@ void fn_80178DD4(int arg0)
   var_r27_2 = 0;
   do
   {
-    fn_8012F43C((void *) var_r26_2);
+    MemStreamPtr_rewind((void *) var_r26_2);
     while (loadStreamObjectOfType((void *) var_r26_2, &object, var_r27_2) != 0)
     {
       if (object != (4 * 0))

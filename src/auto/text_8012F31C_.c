@@ -70,7 +70,7 @@ void MemStreamPtr_destroy(MemStreamPtr *cursor) {
 }
 
 /* MemStreamPtr_Rewind: reset a cursor's byte position to the start. */
-void fn_8012F43C(MemStreamPtr *cursor) {
+void MemStreamPtr_rewind(MemStreamPtr *cursor) {
     cursor->pos = 0;
 }
 

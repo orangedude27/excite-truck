@@ -10,7 +10,7 @@ extern f32 lbl_80561B18;
 extern char *strcpy(char *, const char *);
 extern s32 MemStream_create(s32);
 extern s32 MemStreamPtr_create(void);
-extern void fn_8012F43C(void);
+extern void MemStreamPtr_rewind(void);
 extern void fn_801E1D20(void);
 extern void fn_80178DD0(void);
 extern void fn_8017EBE0(void);
@@ -225,7 +225,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055E3CC = zero;
   lbl_8055E3DC = MemStream_create(0x10000);
   lbl_8055E3E0 = MemStreamPtr_create();
-  fn_8012F43C();
+  MemStreamPtr_rewind();
   fn_8017EBE0();
   fn_801AE5A8();
   fn_801B6604();
