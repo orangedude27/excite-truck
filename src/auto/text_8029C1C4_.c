@@ -205,7 +205,7 @@ typedef struct NearObject {
 void waterSplashCallback(void *records, int recordCount) {
     extern float readFrameTime(void);
     extern void WaterPool_VehicleSplash(int, void **);
-    extern void fn_8029EA34(void *, void **);
+    extern void spawnWaterContactSplashesIfNear(void *, void **);
     extern void emitWaterSplashes(void *);
     extern int isSplashSystemActive(void);
     extern int numWaterPools, numShallowWaterAreas;
@@ -236,7 +236,7 @@ void waterSplashCallback(void *records, int recordCount) {
                 }
                 shallow = 0;
                 while (shallow < numShallowWaterAreas) {
-                    fn_8029EA34((void *)shallowWaterAreas[shallow], (void **)record);
+                    spawnWaterContactSplashesIfNear((void *)shallowWaterAreas[shallow], (void **)record);
                     shallow++;
                 }
                 if (isSplashSystemActive() != 0) {
@@ -1678,7 +1678,7 @@ void fn_8029E8E0(float *arg0, int arg1) {
 extern void spawnWaterContactSplash(void *, void *, int);
 extern float lbl_805646A8;
 #pragma scheduling on
-void fn_8029EA34(void *area, void **__restrict targetRef) {
+void spawnWaterContactSplashesIfNear(void *area, void **__restrict targetRef) {
     /* If target (*targetRef) is within area's XZ radius, test each of its 4
      * 0x3C-byte entries (flag at +0x9C, bit 3 clear) against area via spawnWaterContactSplash. */
     void *target = *targetRef;
