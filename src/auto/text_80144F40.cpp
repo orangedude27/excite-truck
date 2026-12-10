@@ -652,22 +652,35 @@ extern "C" void dumpTextSizeTable(void *table, s32 outputHandle) {
 }
 #pragma use_lmw_stmw off
 /* Prints table/list debug info via formatted output (File_writef): header lines, each entry's (field+4, field+0) values, then "end". */
-extern "C" void dumpGartSetTable(void *list, const char *out) {
-    char *base = lbl_8032CEC8;
-    File_writef((s32)out, base + 0x1D0);
-    File_writef((s32)out, base + 0x1E4);
+extern "C" void dumpGartSetTable(void *table, const char *outputHandle) {
+    /* One 0xC-byte entry of the level's "gart_set" table, filled by fillGartSetEntry. */
+    struct GArtSetEntry {
+        const char *name;         /* +0x00 "name" */
+        const char *resourceName; /* +0x04 "resource_name" */
+        void *resource;           /* +0x08 gArt resource */
+    };
+    struct List {
+        GArtSetEntry *entries;
+        s32 count;
+    };
+    /* DumpGArtSetTable: write the two header lines, one "\t<name> <resource_name>" line
+       per entry using the format strings in lbl_8032CEC8, and finish with "end\r\n". */
+    char *base = lbl_8032CEC8; /* format strings; "gart set" block */
+    List *list = (List *)table;
     s32 offset;
     s32 i;
+    File_writef((s32)outputHandle, base + 0x1D0);
+    File_writef((s32)outputHandle, base + 0x1E4);
     i = 0;
     offset = 0;
-    while (i < *(s32 *)((u8 *)list + 4)) {
-        void *entry = (void *)(*(u8 **)list + offset);
-        File_writef((s32)out, base + 0x1FC,
+    while (i < list->count) {
+        GArtSetEntry *entry = (GArtSetEntry *)((u8 *)list->entries + offset);
+        File_writef((s32)outputHandle, base + 0x1FC,
             *(s32 *)((u8 *)entry + 4), *(s32 *)entry);
         offset += 0xC;
         i++;
     }
-    File_writef((s32)out, lbl_80559E14);
+    File_writef((s32)outputHandle, lbl_80559E14); /* "end\r\n" */
 }
 #pragma dont_inline on
 extern "C" f32 fn_80145A08(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
