@@ -136,7 +136,7 @@ void fn_802B5B6C(void) {
 }
 
 extern void *gDebugEntryIndex;
-s32 fn_802B5B74(void *arg0) {
+s32 getSelectedDebugEntry(void *arg0) {
 #pragma push
 #pragma opt_propagation on
     s32 workspace[51];
@@ -1863,7 +1863,7 @@ extern "C" void fn_802B7D4C(void) {
         formatDebugTextEntry(&line2, lbl_8055CE70, (void *)entry[0]);
         offset += 12;
     }
-    if (fn_802B5B74(selected)) {
+    if (getSelectedDebugEntry(selected)) {
         fn_802B67C8((s32)(base + 0x36C));
 
         drawEntryText(((Dummy *)gDebugHandler)->call(base + 0x378));
@@ -1944,7 +1944,7 @@ f32 fn_802B822C(s32 frames) {
     return FRAME_STEP * (f32)frames;
 }
 
-extern s32 fn_802B5B74(void *);
+extern s32 getSelectedDebugEntry(void *);
 extern f32 fn_802B822C(s32);
 extern float lbl_80564C9C;
 extern s32 sScreenWidth;
@@ -1957,7 +1957,7 @@ s32 fn_802B825C(s32 deltaIndex) {
     float clampedValue;
     float adjustedValue;
     s32 changed = 0;
-    if (fn_802B5B74(&result) != 0) {
+    if (getSelectedDebugEntry(&result) != 0) {
         values = result.values;
         clampedValue = values[1];
         adjustedValue = values[0] + fn_802B822C(deltaIndex);
@@ -1987,7 +1987,7 @@ s32 fn_802B8310(s32 deltaIndex) {
     register s32 changed;
     f32 adjustedValue;
     changed = 0;
-    if (fn_802B5B74(&result) != 0) {
+    if (getSelectedDebugEntry(&result) != 0) {
         values = result.values;
         lowerBound = values[0];
         adjustedValue = values[1] + fn_802B822C(deltaIndex);
