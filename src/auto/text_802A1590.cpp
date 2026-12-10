@@ -911,7 +911,7 @@ extern "C" int lbl_80349AB0[];
 extern "C" void fn_8028E584(void*, void*);
 extern "C" s32 getTrackCount(void*);
 #pragma scheduling invalid_target
-extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
+extern "C" void updateTrailEmitterPhase(void* particleSystem, const void* emitter) {
     /* Advance an emitter's looping 0..1 phase, firing the emission callback and
      * wrapping the phase when it reaches the end of the cycle. */
     f32 wrapPoint = 1.0f;
