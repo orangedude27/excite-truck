@@ -685,17 +685,22 @@ extern char lbl_8032B790[];
 #pragma processor 750
 #pragma small_data on
 #pragma cplusplus on
-/* Parses a "min, max" range string from a node and returns linear interpolation by factor. */
+/* Parse a "min, max" range from the node's string value (vtable f3) and return
+ * min + factor * (max - min); on parse failure panic "Bad scale value" with the
+ * node's name (f0). */
 extern "C" f32 getRangeLerpFromNode(void *node, s32 index, f32 factor) {
-    class A {
+    class ValueNode {
     public:
-        virtual char *f0(); virtual void f1(); virtual void f2(); virtual char *f3();
+        virtual char *GetContextName(); /* +0x08: the node's name, for the panic */
+        virtual void v1();
+        virtual void v2();
+        virtual char *GetStringValue(); /* +0x14: the node's raw text value */
     };
     f32 minVal;
     f32 maxVal;
-    char *text = ((A *)node)->f3();
+    char *text = ((ValueNode *)node)->GetStringValue();
     if (sscanf(text, strFormatFloatPair, &minVal, &maxVal) != 2) {
-        Abend_Panic(strBadScaleValue, text, index, ((A *)node)->f0());
+        Abend_Panic(strBadScaleValue, text, index, ((ValueNode *)node)->GetContextName());
     }
     return minVal + factor * (maxVal - minVal);
 }
