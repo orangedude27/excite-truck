@@ -195,29 +195,31 @@ int fn_801B3390(void) {
 }
 
 #pragma use_lmw_stmw off
-/* Copy 0x38 bytes from src into a local buffer and pass them to appendEventRecord; returns the size copied. */
-s32 handleReplayCollisionEvent(void* src) {
-    Unk801B3398 local;
+/* Replay command handler for opcode 0xF: copy the recorded collision-event
+   payload into a local buffer, re-append it to the event log as event type 1,
+   and return the number of payload bytes consumed. */
+s32 handleReplayCollisionEvent(void *payload) {
+    CollisionEventPayload event;
     s32 t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    t0 = *(volatile s32 *)((char *)src + 0x00);
-    t1 = *(volatile s32 *)((char *)src + 0x04);
-    t2 = *(volatile s32 *)((char *)src + 0x08);
-    t3 = *(volatile s32 *)((char *)src + 0x0C);
-    t4 = *(volatile s32 *)((char *)src + 0x10);
-    t5 = *(volatile s32 *)((char *)src + 0x14);
-    t6 = *(volatile s32 *)((char *)src + 0x18);
-    t7 = *(volatile s32 *)((char *)src + 0x1C);
-    t8 = *(volatile s32 *)((char *)src + 0x20);
-    t9 = *(volatile s32 *)((char *)src + 0x24);
-    t10 = *(volatile s32 *)((char *)src + 0x28);
-    t11 = *(volatile s32 *)((char *)src + 0x2C);
-    t12 = *(volatile s32 *)((char *)src + 0x30);
-    t13 = *(volatile s32 *)((char *)src + 0x34);
-    local.unk_0x00 = t0; local.unk_0x04 = t1; local.unk_0x08 = t2; local.unk_0x0C = t3;
-    local.unk_0x10 = t4; local.unk_0x14 = t5; local.unk_0x18 = t6; local.unk_0x1C = t7;
-    local.unk_0x20 = t8; local.unk_0x24 = t9; local.unk_0x28 = t10; local.unk_0x2C = t11;
-    local.unk_0x30 = t12; local.unk_0x34 = t13;
-    appendEventRecord(1, &local, 0x38);
+    t0 = *(volatile s32 *)((char *)payload + 0x00);
+    t1 = *(volatile s32 *)((char *)payload + 0x04);
+    t2 = *(volatile s32 *)((char *)payload + 0x08);
+    t3 = *(volatile s32 *)((char *)payload + 0x0C);
+    t4 = *(volatile s32 *)((char *)payload + 0x10);
+    t5 = *(volatile s32 *)((char *)payload + 0x14);
+    t6 = *(volatile s32 *)((char *)payload + 0x18);
+    t7 = *(volatile s32 *)((char *)payload + 0x1C);
+    t8 = *(volatile s32 *)((char *)payload + 0x20);
+    t9 = *(volatile s32 *)((char *)payload + 0x24);
+    t10 = *(volatile s32 *)((char *)payload + 0x28);
+    t11 = *(volatile s32 *)((char *)payload + 0x2C);
+    t12 = *(volatile s32 *)((char *)payload + 0x30);
+    t13 = *(volatile s32 *)((char *)payload + 0x34);
+    event.w00 = t0; event.w04 = t1; event.w08 = t2; event.w0C = t3;
+    event.w10 = t4; event.w14 = t5; event.w18 = t6; event.w1C = t7;
+    event.w20 = t8; event.w24 = t9; event.w28 = t10; event.w2C = t11;
+    event.id = t12; event.kind = t13;
+    appendEventRecord(1, &event, 0x38);
     return 0x38;
 }
 #pragma push
