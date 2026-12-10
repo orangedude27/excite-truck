@@ -266,6 +266,7 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
         a->acc[2] = lbl_80562520;
     }
 }
+#pragma cplusplus off
 /* Zero the 3-component acceleration (acc) vector at +0x1C..+0x24 of an entity. */
 void fn_801AE158(void *obj) {
     struct { f32 x; f32 y; f32 z; } zeroVec;
