@@ -22,7 +22,7 @@ extern void freeTextureSlot(void);
 extern void Texture_BindShadowMap(s32);
 extern void getTextureSlotTexObj(s32);
 extern void fn_802D050C(s32);
-extern void fn_802D30DC(s32);
+extern void gxSetBumpMapGfxState(s32);
 extern void fn_802D9230(void);
 extern void fn_80203B20();
 extern void fn_802D050C_var(void);
@@ -208,7 +208,7 @@ void fn_80202D50(f32 *arg0) {
         s32 idx = lbl_8048897C.count - 1;
         r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8048897C.ptr[idx].w0);
     }
-    fn_802D30DC(r);
+    gxSetBumpMapGfxState(r);
 }
 
 #pragma push
@@ -777,7 +777,7 @@ void releaseCachedResources(void) {
     releaseTextureHandle(&lbl_8055ED04);
     releaseTextureHandle(&lbl_8055ED0C);
     ((void (*)(void *))fn_802D050C)(0);
-    fn_802D30DC(0);
+    gxSetBumpMapGfxState(0);
     resourceListBase = (struct lbl_8048897C_t *)((s32)&lbl_8048897C - 0x8000);
     resourceList = (struct lbl_8048897C_t *)((s32)resourceListBase + 0x8000);
     index = 0;

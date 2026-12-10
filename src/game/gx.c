@@ -3123,7 +3123,7 @@ void gxLoadDefaultIndTexMtx(void) {
 extern void *gBumpMapGfxState;
 /* Set the global graphics-state object pointer (read by gxGetBumpMapTexObjImpl et al.
    for the GXTexObj/indirect-texture state at +0x24). */
-void fn_802D30DC(void* state) {
+void gxSetBumpMapGfxState(void* state) {
     gBumpMapGfxState = state;
 }
 
