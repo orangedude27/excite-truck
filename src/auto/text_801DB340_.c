@@ -933,11 +933,6 @@ extern float s_floatEpsilon[];
 #pragma opt_propagation on
 #pragma opt_unroll_loops on
 #pragma use_lmw_stmw off
-static inline float absf_801DD3BC(float x) { return (float)__fabs((double)x); }
-static inline bool isZero_801DD3BC(float x) { return absf_801DD3BC(x) <= s_floatEpsilon[0]; }
-static inline bool isZeroDirect_801DD3BC(float x) { return (float)__fabs((double)x) <= s_floatEpsilon[0]; }
-static inline int isZeroInt_801DD3BC(float x) { return (float)__fabs((double)x) <= s_floatEpsilon[0]; }
-static inline bool ltAbs_801DD3BC(float a, float b) { return absf_801DD3BC(a) < absf_801DD3BC(b); }
 extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
 {
     struct Slot {
