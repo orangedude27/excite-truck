@@ -8,7 +8,7 @@ extern s32 lbl_8055E3D8;
 extern f32 lbl_8055A3A0;
 extern f32 lbl_80561B18;
 extern char *strcpy(char *, const char *);
-extern s32 fn_8012F31C(s32);
+extern s32 MemStream_create(s32);
 extern s32 fn_8012F3CC(void);
 extern void fn_8012F43C(void);
 extern void fn_801E1D20(void);
@@ -223,7 +223,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055E3E4 = 1;
   lbl_8055A3A0 = lbl_80561B1C;
   lbl_8055E3CC = zero;
-  lbl_8055E3DC = fn_8012F31C(0x10000);
+  lbl_8055E3DC = MemStream_create(0x10000);
   lbl_8055E3E0 = fn_8012F3CC();
   fn_8012F43C();
   fn_8017EBE0();
