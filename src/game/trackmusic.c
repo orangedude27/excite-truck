@@ -468,7 +468,7 @@ static inline long clampTrackDigit(long value, long limit) {
     return value < limit ? value : limit;
 }
 #pragma dont_inline on
-/* Initialize the current track-music slot (found by findTrackMusicEntry): store the track id, copy the display name, and copy the slot key (truncated to 0x20 bytes). */ void fn_8020FDE4(long trackId, const char *name, register char *slotKey) {
+/* Initialize the current track-music slot (found by findTrackMusicEntry): store the track id, copy the display name, and copy the slot key (truncated to 0x20 bytes). */ void TrackMusic_initEntry(long trackId, const char *name, register char *slotKey) {
     /* Initialize a track-music slot: store the track id, copy the display name, and copy the slot key (truncated to 0x20). */
     char *entry;
     long remaining;
@@ -618,7 +618,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
     if (request == -2) {
         audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
-        fn_8020FDE4(0, (const char *)&BLANK_NAME,
+        TrackMusic_initEntry(0, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
         if ((unsigned char)RESET_ON_OFF != 0) {
             TrackMusic_clearContext(0, getCurrentIdentSlot());
@@ -626,7 +626,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
     } else if (request == -1) {
         audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
-        fn_8020FDE4(1, (const char *)&BLANK_NAME,
+        TrackMusic_initEntry(1, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
         if ((unsigned char)RESET_ON_RANDOM != 0) {
             TrackMusic_clearContext(1, getCurrentIdentSlot());
@@ -635,7 +635,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
         songIndex = request + PAGE * SONGS_PER_PAGE;
         audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
-        fn_8020FDE4(2, (const char *)gTrackMusicPathList.m_entries[songIndex],
+        TrackMusic_initEntry(2, (const char *)gTrackMusicPathList.m_entries[songIndex],
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
         gTrackMusicCurrentSong = songIndex;
     }
