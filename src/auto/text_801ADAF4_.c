@@ -26,29 +26,6 @@ extern const f32 s_floatEpsilon[];
 extern const f32 floatZeroPointOneFive, floatNegativeOne, floatZeroPointTwo, s_nodeDragMix, s_nodeAccMax, s_floatOnePointZero, s_torqueMix, s_accMix, s_forceFloor, s_impulseFloor;
 #define F(p, o) (*(f32 *)((u8 *)(p) + (o)))
 
-typedef struct {
-    s32 unk_0x0;
-    f32 v[3];
-    f32 unk_0x10, unk_0x14, unk_0x18;
-    f32 acc[3];
-} Ent801ADB44;
-
-typedef struct Obj801ADB44 {
-    void **vtbl;
-    u8 pad4[0xC];
-    s32 id;
-    s32 unk_0x14;
-    u8 pad18[0xC];
-    s32 unk_0x24;
-    u8 pad28[0x14];
-    f32 mtx[9];
-    f32 org[3];
-    u8 unk_0x6C[0x68];
-    f32 unk_0xD4;
-    u8 padD8[0x70];
-    u8 unk_0x148[1];
-} Obj801ADB44;
-
 /* Readable aliases (identical layout) used by updateVehicleNodeForces. */
 typedef struct VehicleNode {
     void *next;       /* +0x00: next node in the vehicle's node list */
