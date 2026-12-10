@@ -1864,7 +1864,7 @@ void fn_802491A8(const void *arg0)
 }
 #pragma pop
 /* Handle menu navigation input: adjust selected index at +0x28 within [0, count at +0x24), calling playUiSound(0) on move or (1) on boundary. */
-s32 fn_80249334(void *menu, s32 input) {
+s32 handleMenuNavInput(void *menu, s32 input) {
     s32 *index = (s32 *)((char *)menu + 0x28);
 
     switch (input) {
