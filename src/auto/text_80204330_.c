@@ -21,7 +21,7 @@ extern float lbl_80563188;
 extern void* lbl_8055ED48;
 extern int KERNEL_GetTimeMs(void);
 int getGuiElapsedMs(void);
-extern const float lbl_80563168, lbl_8056316C, lbl_80563170, lbl_80563174, lbl_80563178, lbl_8056317C;
+extern const float lbl_80563168, lbl_8056316C, lbl_80563170, lbl_80563174, kFadeAlphaMax, lbl_8056317C;
 extern double lbl_80563180;
 extern char lbl_80488BD0[];
 struct Entry80204 { int unk_0x0, unk_0x4, unk_0x8; float unk_0xc, unk_0x10, unk_0x14; };
@@ -95,7 +95,7 @@ void updateTuneDashTextFade(int *colorPtr) {
         value = 0.0f;
     }
     *out &= 0xFFFFFF;
-    ((struct ColorBits *)out)->a = (int)(lbl_80563178 + value * lbl_8056317C);
+    ((struct ColorBits *)out)->a = (int)(kFadeAlphaMax + value * lbl_8056317C);
 }
 #pragma pop
 /* Start up the Tune Dash tuning screen: clear the entry count, selected row and
