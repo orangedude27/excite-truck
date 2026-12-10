@@ -101,7 +101,7 @@ void initSmokeSystems(void) {
     sExhaustSmokeMgr = allocResult;
     allocResult = (int)operatorNew(8, smokeData + 0x44);
     lastAlloc = allocResult;
-    if (allocResult) lastAlloc = fn_80289EA0(allocResult);
+    if (allocResult) lastAlloc = initRadiatorSmokeMgr(allocResult);
     sRadiatorSmokeMgr = lastAlloc;
     registerCarCallback(updateCarSmokeEffects);
 }
@@ -1178,7 +1178,7 @@ int createLargeFireSmoke(void *effectSlot) {
 }
 
 extern int buildRadiatorSmokeTracks(int);
-int fn_80289EA0(int manager) {
+int initRadiatorSmokeMgr(int manager) {
     /* Construct the "radiator smoke man" initSmokeSystems allocates 8 bytes for (its
      * name is the string at lbl_80348A90+0x44).  createRadiatorSmoke creates the
      * radiator smoke effect and keeps its handle at +4 - it is written to take
