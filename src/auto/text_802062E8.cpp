@@ -290,7 +290,7 @@ extern "C" void *fn_80206570(int soundClass) {
 
 extern "C" char *strncpy(char *, const char *, unsigned int);
 /* Base constructor shared by the "Sound3D" (initSound3D) and "Sound"
- * (fn_802072E4) objects, which call it before installing their own vtable:
+ * (initSoundObject) objects, which call it before installing their own vtable:
  * set the base vtable, copy up to 12 characters of the sound's name (`name`,
  * a char * passed as an int per this unit's style) into +0x37 and NUL-terminate,
  * remember the handle the sound was made with at +0x44, and give every field
@@ -953,7 +953,7 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
     return object;
 }
 #pragma scheduling on
-/* fn_802072E4 writes its first three arguments through this macro. */
+/* initSoundObject writes its first three arguments through this macro. */
 #define initSoundBase() initSoundBase(arg0, arg1, arg2)
 #define SOUND_DEFAULT_VALUE lbl_805631FC  /* .sdata2: pooled 0.0f, default for sound parameters */
 extern "C" f32 fn_802072DC(void) {
@@ -966,7 +966,7 @@ extern "C" f32 fn_802072DC(void) {
 /* Initialize a sound object: set its vtable and default fields, acquire a
  * VoiceSnd handle from the sound manager, register it, and cache the sound's
  * initial parameter value. */
-extern "C" void *fn_802072E4(void *arg0, int arg1, int arg2) {
+extern "C" void *initSoundObject(void *arg0, int arg1, int arg2) {
     void *vtable;
     float cachedValue;
     void *voiceSnd;
@@ -1025,7 +1025,7 @@ extern "C" void fn_802073A4(void *self, int arg1, int arg2) {
     }
 }
 
-extern "C" void *fn_802072E4(void *, int, int);
+extern "C" void *initSoundObject(void *, int, int);
 #undef initSoundBase
 extern void fn_802085E8(int, void *);
 extern void *fn_80208994(int, int, int, float);
@@ -1036,7 +1036,7 @@ extern char lbl_8033BD78;
 __declspec(section ".rodata") extern char lbl_8033BD78;
 extern "C" void *fn_80207428(void *object, int arg1, int arg2, int soundIndex, int enableAux) {
     void *self = object;
-    fn_802072E4(self, arg1, arg2);
+    initSoundObject(self, arg1, arg2);
     *(int *)((char *)self + 0x10) = soundIndex;
     *(void **)self = &lbl_8033BD78;
     fn_80206750(self, soundIndex, enableAux);
@@ -1120,7 +1120,7 @@ extern "C" void *createSoundObject(int soundId, int flags) {
     struct Callback { virtual ~Callback(); };
     void *obj = (void *)operatorNew(0x70, lbl_8055B4C8);
     if (obj != 0)
-        obj = fn_802072E4(obj, soundId, flags);
+        obj = initSoundObject(obj, soundId, flags);
     if (obj != 0 && *(int *)((char *)obj + 0xC) == 0) {
         delete (Callback *)obj;
         obj = 0;
@@ -1130,11 +1130,11 @@ extern "C" void *createSoundObject(int soundId, int flags) {
 
 #pragma scheduling invalid_target
 extern "C" void *fn_802078CC(int arg0, int arg1, void *object) {
-    /* Resolve object through fn_802072E4 when non-null, returning it only if its
+    /* Resolve object through initSoundObject when non-null, returning it only if its
      * handle at +0xC is set. */
     void *result = object;
     if (object != 0) {
-        result = fn_802072E4(object, arg0, arg1);
+        result = initSoundObject(object, arg0, arg1);
     }
     return (*(int *)((u8 *)result + 0xC) != 0) ? result : 0;
 }
@@ -1149,7 +1149,7 @@ extern int lbl_8055ED94;
 extern char lbl_8033BD58[];
 extern "C" void Sound3D_flushQueuedMix(void *, int, int);
 extern "C" void Sound3D_zoneUpdate(void *, void *, int);
-extern "C" void *fn_802072E4(void *, int, int);
+extern "C" void *initSoundObject(void *, int, int);
 extern "C" void Abend_Log(const char *, ...);
 extern int lbl_8055ED94;
 extern "C" void Abend_Log(const char *, ...);
