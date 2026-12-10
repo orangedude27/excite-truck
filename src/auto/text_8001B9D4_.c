@@ -302,7 +302,6 @@ void fn_8001BC28(void *record, s32 value) {
  * value into the record, and cache the value stored for entryIndex. */
 void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s32 entryIndex) {
     RecordValue *record = (RecordValue *)recordArg;
-    u8 *base = (u8 *)record;
     s32 contestName;
     record->context = context;
     record->entryIndex = entryIndex;
