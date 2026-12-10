@@ -568,11 +568,11 @@ void fn_801C3D88(void *arg0) {
     }
 }
 
-void fn_801C9834(void);
+void resetTypeTableSelection(void);
 void fn_801C4AD0(void) {
     /* Reset the debug overlay: clear the timeline, filter flags and pending
      * timer (lbl_80437E24, -999 = inactive), reset the time base, then rescan
-     * the event-type table via fn_801C9834. */
+     * the event-type table via resetTypeTableSelection. */
     lbl_8055E7E9 = 0;
     lbl_8055E7E8 = 0;
     lbl_8055E7E2 = 0;
@@ -583,7 +583,7 @@ void fn_801C4AD0(void) {
     lbl_8055E7E4 = lbl_80562970;
     *(f32 *)&lbl_80437E24[2] = lbl_80562994;
     *(s32 *)&lbl_80437E24[0] = 0;
-    fn_801C9834();
+    resetTypeTableSelection();
 }
 
 extern void fn_801C98F0(void);
@@ -3389,7 +3389,7 @@ void fn_801C9830(void) {
 
 extern void fn_801C855C(void);
 /* Initializes/reloads state, finds the first 0xFF terminator in the byte table to set the active count, and clears the selection index. */
-void fn_801C9834(void) {
+void resetTypeTableSelection(void) {
     u8 *tablePtr;
     s32 tempIndex1;
     s32 tempIndex2;
