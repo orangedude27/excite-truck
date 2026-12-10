@@ -367,7 +367,7 @@ extern "C" __declspec(section ".sdata") char keyJust[];
 extern "C" __declspec(section ".sdata") char keyScale[];
 extern "C" char lbl_8032CEC8[];
 /* Initializes a textured/text entry from property keys: base fields via initBasicTextEntry, width/height via virtual getter (slot 0x24), and UV bounds via fn_801452E0. */
-extern "C" void fn_80145438(void *outEntry, void *propertySource) {
+extern "C" void fillArtEntry(void *outEntry, void *propertySource) {
     class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual f32 f7(const char *); };
     V *obj = (V *)propertySource;
     initBasicTextEntry(outEntry, propertySource);
@@ -920,7 +920,7 @@ extern "C" void *operatorNew(u32, void *);
 extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *constructNewArray(void *, s32, s32, s32);
 extern "C" s32 countNamedItems(void *, const char *);
-extern "C" void fn_80145438(void *, void *);
+extern "C" void fillArtEntry(void *, void *);
 extern "C" void fn_801460F4(void);
 extern "C" char overlayDsaHeapName[];
 extern "C" char dsaBufHeapName[];
@@ -956,7 +956,7 @@ extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32
             void *data = result->data;
             s32 offset = count * 0x28;
             result->count = count + 1;
-            fn_80145438((char *)data + offset, item);
+            fillArtEntry((char *)data + offset, item);
         }
         i++;
     }
