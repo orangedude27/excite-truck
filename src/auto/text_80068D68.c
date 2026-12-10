@@ -2674,7 +2674,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
    * and reinitializes the Bluetooth stack (wudInitSub). */
     #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  wudPatchTotalCount
-    #define PatchData        lbl_80313600
+    #define PatchData        wudPatchData
     #define DownloadOffset   lbl_8055DC40
     #define DownloadTotal    lbl_8055DC44
     #define DownloadHeader   lbl_8055DC3C
@@ -2728,7 +2728,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
 void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  wudPatchTotalCount
-    #define PatchData        lbl_80313600
+    #define PatchData        wudPatchData
     #define MaxPatchCommands 0x13   /* WUD_MAX_PATCHES */
     #define PatchCmdSize     0xD    /* sizeof(WUDPatchCmd) */
     extern u8 PatchSentCount;

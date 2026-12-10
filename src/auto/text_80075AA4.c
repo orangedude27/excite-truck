@@ -2652,7 +2652,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
      * WUDiInstallPatchComplete. */
     #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  wudPatchTotalCount
-    #define PatchData        lbl_80313600
+    #define PatchData        wudPatchData
     #define DownloadOffset   lbl_8055DC40
     #define DownloadTotal    lbl_8055DC44
     #define DownloadHeader   lbl_8055DC3C
@@ -2705,7 +2705,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
 void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 wudPatchSentCount; /* sInstallPatchSentCount */
     extern u8 wudPatchTotalCount; /* sInstallPatchTotalCount */
-    extern u8 lbl_80313600[]; /* sInstallPatchData */
+    extern u8 wudPatchData[]; /* sInstallPatchData */
     extern void wudInitSub(void); /* WUDiInstallPatchComplete */
     s32 count;
     s32 size;
@@ -2721,7 +2721,7 @@ void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
         packet[0] = count;
         count = (u8)count;
         size = count * 0xD;
-        memcpy(packet + 1, lbl_80313600 + wudPatchSentCount * 0xD + 1, size);
+        memcpy(packet + 1, wudPatchData + wudPatchSentCount * 0xD + 1, size);
         wudPatchSentCount += count;
         BTM_VendorSpecificCommand(0xFC4F, size + 1, packet, WUDiInstallPatchCallback);
         return;
