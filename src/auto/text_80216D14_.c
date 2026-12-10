@@ -248,7 +248,7 @@ extern void fn_80128668(void *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void updateUiGroupWidgetsAndNotify(void *menuGroup) {
-    register char *entry = (char *)menuGroup;
+    register char *widgetSlot = (char *)menuGroup;
     register char *self = (char *)menuGroup;
     register int i = 0;
     Fn8021734CEntry *object;
@@ -258,15 +258,15 @@ extern "C" void updateUiGroupWidgetsAndNotify(void *menuGroup) {
 
     goto check;
 loop:
-    object = *(Fn8021734CEntry **)(entry + 0x30);
+    object = *(Fn8021734CEntry **)(widgetSlot + 0x30);
     object->update();
     if (*(int *)(self + 0x440) != 0) {
-        object = *(Fn8021734CEntry **)(entry + 0x30);
+        object = *(Fn8021734CEntry **)(widgetSlot + 0x30);
         source = *(void **)((char *)object + 0x240);
         value = source ? *(long *)source : *(long *)((char *)object + 0x23C);
         markUiAnimeFlag(value);
     }
-    entry += 4;
+    widgetSlot += 4;
     i++;
 check:
     if (i < *(int *)(self + 0x430))
