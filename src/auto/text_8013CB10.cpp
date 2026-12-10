@@ -995,7 +995,7 @@ extern "C" void fn_8013E2AC(void *, void *);
 extern "C" f32 fn_8013E300(void *);
 #pragma push
 #pragma dont_inline off
-static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *element, PathGroup *previous, const char *base) {
+static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *element, PathGroup *previous) {
     if (previous) {
         int count = previous->count;
         group->count = count;
@@ -1008,7 +1008,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         );
         TPathValue *attr = (TPathValue *)element->attribute(&lbl_80559D38);
         TVec2 tangent = attr->vector(lbl_80559D40);
-        float scale = (2.0f * fn_8013E300(&tangent)) * getDifficultySettingFloat(base + 0x1c0);
+        float scale = (2.0f * fn_8013E300(&tangent)) * getDifficultySettingFloat((const char *)zoneHudLayout + 0x1c0);
         for (int i = 0; i < group->count; i++) {
             fn_8013E2AC(&group->nodes[i], &previous->nodes[i]);
             fn_8013E19C(&group->nodes[i], scale);
@@ -1024,7 +1024,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             count
         );
         TPathValue *attr = (TPathValue *)element->attribute(&lbl_80559D28);
-        float scale = getDifficultySettingFloat(base + 0x1c0) * attr->number(base + 0x1d0, lbl_805614AC);
+        float scale = getDifficultySettingFloat((const char *)zoneHudLayout + 0x1c0) * attr->number((const char *)zoneHudLayout + 0x1d0, lbl_805614AC);
         int used = 0;
         for (int j = 0; element->child(j); j++) {
             TPathElement *node = (TPathElement *)element->child(j);
@@ -1044,17 +1044,17 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             }
             PathNode *after = 0;
             for (int k = 1; k < group->count; k++) {
-                after = &group->nodes[(j + (group->count + k)) % group->count];
+                after = &group->nodes[((j + k) + group->count) % group->count];
                 if (!after->data[0x1e]) break;
             }
             fn_8013DF24(node, before, after);
         }
     }
-    *(f32 *)((char *)group + 8) = getDifficultySettingFloat(base + 0x1e0);
+    *(f32 *)((char *)group + 8) = getDifficultySettingFloat((const char *)zoneHudLayout + 0x1e0);
     group->pad[1] = 1;
     group->pad[2] = 10;
 }
-static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStringInt20 *settings, int lapId, const char *base) {
+static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStringInt20 *settings, int lapId) {
     if (settings) {
         group->pad[1] = settings->v20(&lbl_80559D4C, lapId);
         group->pad[2] = settings->v20(&lbl_80559D50, 10);
@@ -1062,13 +1062,13 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
         group->pad[1] = lapId;
         group->pad[2] = 10;
     }
-    group->pad[2] = (s32)((f32)group->pad[2] * getDifficultySettingFloat(base + 0x200));
+    group->pad[2] = (s32)((f32)group->pad[2] * getDifficultySettingFloat((const char *)zoneHudLayout + 0x200));
 }
 #pragma pop
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma dont_inline on
+#pragma dont_inline off
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     int index;
     int groupIndex;
