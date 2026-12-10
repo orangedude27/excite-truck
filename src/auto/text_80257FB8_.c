@@ -33,27 +33,34 @@ extern void showActiveWindowGroup(int);
 #pragma push
 #pragma use_lmw_stmw off
 void updateChallengeProgressUI(void) {
-    /* Update per-track UI elements based on the current playback position/width progress. */
-    int total, count, accum, i, width;
+    /* Challenge-progress menu callback: for each tutorial level, select its contest,
+       hide the row's three UI groups, then show the completed/current/locked group
+       depending on the running challenge total vs the tutorial level, and disable
+       rows beyond the level. */
+    int tutorialLevel;
+    int contestCount;
+    int challengeTotal;
+    int level;
+    int challengeCount;
     setActiveWindowMenuIndex(gSavedMenuIndex);
-    total = getTutorialLevel();
-    count = countTutorialContests();
-    accum = 0;
-    for (i = 0; i < count; i++) {
-        findTutorialContest(i);
-        width = countChallengeElements();
-        hideActiveWindowGroup(i + 10);
-        hideActiveWindowGroup(i + 14);
-        hideActiveWindowGroup(i + 18);
-        if (total <= accum) {
-            disableActiveWindowGroup(i + 1);
-            showActiveWindowGroup(i + 18);
-        } else if (total > accum + width) {
-            showActiveWindowGroup(i + 10);
+    tutorialLevel = getTutorialLevel();
+    contestCount = countTutorialContests();
+    challengeTotal = 0;
+    for (level = 0; level < contestCount; level++) {
+        findTutorialContest(level);
+        challengeCount = countChallengeElements();
+        hideActiveWindowGroup(level + 10);
+        hideActiveWindowGroup(level + 14);
+        hideActiveWindowGroup(level + 18);
+        if (tutorialLevel <= challengeTotal) {
+            disableActiveWindowGroup(level + 1);
+            showActiveWindowGroup(level + 18);
+        } else if (tutorialLevel > challengeTotal + challengeCount) {
+            showActiveWindowGroup(level + 10);
         } else {
-            showActiveWindowGroup(i + 14);
+            showActiveWindowGroup(level + 14);
         }
-        accum += width;
+        challengeTotal += challengeCount;
     }
 }
 #pragma pop
