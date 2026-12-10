@@ -117,7 +117,7 @@ extern s32 lbl_80498810[];
 extern s32 lbl_802FA30C[];
 extern u8 lbl_8055FC8C;
 extern char sMRollRecordOptionVtable[];
-extern char lbl_803426B0[];
+extern char sMRollCarIconVtable[];
 extern s32 lbl_8055F1F4;
 }
 
@@ -144,8 +144,8 @@ struct MRollCarIconCpp {
     u8 pad48[0x54];
     ~MRollCarIconCpp() {
         s32 lastId;
-        vtable = lbl_803426B0;
-        secondaryVtable = lbl_803426B0 + 0x18;
+        vtable = sMRollCarIconVtable;
+        secondaryVtable = sMRollCarIconVtable + 0x18;
         lastId = lbl_8055F1F4;
         lbl_8055F1F4 = lastId - 1;
         releaseArtSet(carIconResource, lastId);
@@ -463,12 +463,12 @@ typedef struct MRollRecordOption {
 /* One player's car icon on the roll (player-select) screen: built by MRollCarIcon_init
    and destroyed by MRollCarIcon_deletingDestructor.  Like MRollRecordOption it sits behind the
    0xC-byte non-virtual base, so its own vtable is at +0xC and the secondary
-   base subobject's at +0x10 (both inside the class's vtable lbl_803426B0;
+   base subobject's at +0x10 (both inside the class's vtable sMRollCarIconVtable;
    fn_80243470 is that secondary's deleting destructor). */
 typedef struct MRollCarIcon {
     u8 base[0xC];          /* +0x00: shared non-virtual base (u8 flag, s32 id = -1, u8 active) */
-    void *vtable;          /* +0x0C: lbl_803426B0 */
-    void *secondaryVtable; /* +0x10: lbl_803426B0 + 0x18 */
+    void *vtable;          /* +0x0C: sMRollCarIconVtable */
+    void *secondaryVtable; /* +0x10: sMRollCarIconVtable + 0x18 */
     s32 field14;           /* +0x14 */
     s32 field18;           /* +0x18 */
     s32 field1C;           /* +0x1C */
@@ -508,7 +508,7 @@ extern "C" void *fn_80240830(MRollRecordOption *self, s32 shouldFree) {
 }
 #pragma cplusplus reset
 extern char sMRollRecordOptionVtable[];
-extern char lbl_803426B0[];
+extern char sMRollCarIconVtable[];
 extern s32 lbl_8055F1F4;
 extern s32 releaseArtSet(s32, s32);
 /* Deleting destructor of a player's MRollCarIcon (the "caricona.art" car icon of
@@ -516,7 +516,7 @@ extern s32 releaseArtSet(s32, s32);
    back to the next-id counter, releases the car-icon resource owned at +0x44
    and, when deleteFlag > 0, frees the object itself through the game's free(). */
 /* Deleting destructor for a player's roll-screen car icon: restore vtables, recycle its id and release the art resource, freeing the object when deleteFlag > 0. */ void *MRollCarIcon_deletingDestructor(MRollCarIcon *self, s32 deleteFlag) {
-#define CarIcon_vtable lbl_803426B0 /* this class's vtable; the secondary base's is at +0x18 */
+#define CarIcon_vtable sMRollCarIconVtable /* this class's vtable; the secondary base's is at +0x18 */
 #define sNextCarIconId lbl_8055F1F4 /* next id handed out by MRollCarIcon_init */
 #define Resource_release releaseArtSet /* drops one reference on a loaded resource */
     s32 lastId;
@@ -941,19 +941,19 @@ void *MRollStatLabel_init(void *statLabel) {
     return statLabel;
 }
 
-/* Construct an object (vtable lbl_803426B0, secondary +0x18), copy *valuePtr, store id/arg3,
+/* Construct an object (vtable sMRollCarIconVtable, secondary +0x18), copy *valuePtr, store id/arg3,
    assign next id from lbl_8055F1F4, load resource "caricona.art" via ArtSetGet, init floats to 0.0f. */
 /* Construct a roll/player-info object: set its two vtables and fields, copy the supplied value, assign and bump the global id counter, load the car-icon art set, and zero its float fields. */ void *MRollCarIcon_init(void *self, s32 id, s32 *valuePtr, s32 arg3) {
     s32 nextId;
     s32 resource;
     float zero;
 
-    *(void **)((u8 *)self + 0xC) = lbl_803426B0;
+    *(void **)((u8 *)self + 0xC) = sMRollCarIconVtable;
     *(s32 *)((u8 *)self + 4) = -1;
     *(u8 *)self = 0;
     *((u8 *)self + 8) = 1;
     *(s32 *)((u8 *)self + 0x24) = 0;
-    *(void **)((u8 *)self + 0x10) = lbl_803426B0 + 0x18;
+    *(void **)((u8 *)self + 0x10) = sMRollCarIconVtable + 0x18;
     *(s32 *)((u8 *)self + 0x28) = 0;
     *(s32 *)((u8 *)self + 0x2C) = *valuePtr;
     *(s32 **)((u8 *)self + 0x30) = valuePtr;
