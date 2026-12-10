@@ -554,24 +554,26 @@ extern int getAbs(int);
 extern void measureTextEndPosition(int, const char *, int, int *, int *);
 #pragma push
 #pragma use_lmw_stmw off
-/* Returns the character index in `text` whose measured cursor position is closest to (`targetX`, `targetY`) in Manhattan distance. */
-int findClosestCharIndex(int textContext, const char *text, int targetX, int targetY) {
-    int bestIndex = 0, bestDistance = -1, charIndex = 0;
+/* Scan every prefix of `text`: measure the cursor position after charCount characters,
+ * and return the char count whose end position is closest to (targetX, targetY)
+ * in Manhattan distance. */
+int findClosestCharIndex(int styleIndex, const char *text, int targetX, int targetY) {
+    int bestIndex = 0, bestDistance = -1, charCount = 0;
     goto check;
 body: {
         int cursorX, cursorY;
-        int distance;
-        measureTextEndPosition(textContext, text, charIndex, &cursorX, &cursorY);
-        distance = getAbs(cursorX - targetX) + getAbs(cursorY - targetY);
-        if (bestDistance < 0 || distance < bestDistance) {
-            bestIndex = charIndex;
-            bestDistance = distance;
+        int manhattanDistance;
+        measureTextEndPosition(styleIndex, text, charCount, &cursorX, &cursorY);
+        manhattanDistance = getAbs(cursorX - targetX) + getAbs(cursorY - targetY);
+        if (bestDistance < 0 || manhattanDistance < bestDistance) {
+            bestIndex = charCount;
+            bestDistance = manhattanDistance;
         }
-        charIndex = charIndex + 1;
+        charCount = charCount + 1;
     }
 check:
-    if (charIndex == 0) goto body;
-    if ((signed char)text[charIndex - 1] != 0) goto body;
+    if (charCount == 0) goto body;
+    if ((signed char)text[charCount - 1] != 0) goto body;
     return bestIndex;
 }
 extern int fontStringWidth(int *, const char *);
