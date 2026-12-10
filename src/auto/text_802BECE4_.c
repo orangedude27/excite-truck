@@ -27,7 +27,7 @@ extern int fn_8012C33C();
 extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
-extern int lbl_8055CF68;
+extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
 extern float lbl_80564D80, lbl_80564D84, lbl_80564D88, lbl_80564D8C;
@@ -330,8 +330,8 @@ void fn_802BF350(void) {
             Abend_Log(lbl_8034AD78);
         }
     }
-    if (fn_8012C33C(lbl_8055CF68) != 0) {
-        lbl_8055CF6C = mrModelCreateFromPath(lbl_8055CF68, 0, 0);
+    if (fn_8012C33C(sGenSurfModPath) != 0) {
+        lbl_8055CF6C = mrModelCreateFromPath(sGenSurfModPath, 0, 0);
     } else {
         lbl_8055CF6C = -1;
     }
@@ -1445,7 +1445,7 @@ extern int fn_8012C33C();
 extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
-extern int lbl_8055CF68;
+extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
 extern float lbl_80564D80, lbl_80564D84, lbl_80564D88, lbl_80564D8C;
