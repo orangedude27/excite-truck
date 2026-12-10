@@ -63,7 +63,7 @@ void *loadPoolCreate(void *self, s32 count, s32 stride) {
 }
 #pragma use_lmw_stmw off
 /* Cancels any in-progress load/stream slots, frees pool buffers, and optionally deletes the pool. */
-void *loadPoolDestroy(LoadPool *pool, s32 deletePool, s32 unused) {
+/* Cancel any loading pool slots still streaming, free the entry and data blocks, and delete the pool itself when deletePool is set. */ void *loadPoolDestroy(LoadPool *pool, s32 deletePool, s32 unused) {
     s32 i;
     LoadPoolEntry *entry;
     if (pool != 0) {
