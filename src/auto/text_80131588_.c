@@ -6,7 +6,7 @@
 #pragma small_data off
 __declspec(section ".sdata") extern char lbl_80559B10[], lbl_80559B18[];
 __declspec(section ".sdata") extern char lbl_80559B1C[7];
-extern char lbl_8032B7BC[], lbl_8032B73C[];
+extern char strBadScaleValue[], lbl_8032B73C[];
 extern int sscanf(const char*, ...);
 
 extern s32 fn_80128668(void);
@@ -695,7 +695,7 @@ extern "C" f32 getRangeLerpFromNode(void *node, s32 index, f32 factor) {
     f32 maxVal;
     char *text = ((A *)node)->f3();
     if (sscanf(text, lbl_80559B1C, &minVal, &maxVal) != 2) {
-        Abend_Panic(lbl_8032B7BC, text, index, ((A *)node)->f0());
+        Abend_Panic(strBadScaleValue, text, index, ((A *)node)->f0());
     }
     return minVal + factor * (maxVal - minVal);
 }
