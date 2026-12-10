@@ -667,7 +667,7 @@ void fn_80293128(void* effect) {
 }
 
 #pragma use_lmw_stmw off
-void fn_80293178(void *arg0, int unused) {
+void drawCarChunks(void *arg0, int unused) {
     /* Draw each entry using per-entry state/color parameters, restoring prior state. */
     register unsigned char *entryPtr;
     int savedState9950;
