@@ -356,21 +356,21 @@ extern const char lbl_8033C288[];
 /* Music event 3 exports the local volume, 1/2 import it, and 0 applies default. */
 #pragma cplusplus on
 /* Handles music volume events by syncing the global and per-player music volume settings. */
-extern "C" void handleMusicVolumeEvent(s32 musicObj, s32 event) {
+/* Music-volume event handler: event 3 exports the per-player player_music_vol to the global music_volume, events 1/2 import it, event 0 applies the 0.7f default. */ extern "C" void handleMusicVolumeEvent(s32 playerSlot, s32 event) {
 #define CONFIG_KEY_MUSIC_VOLUME     lbl_8033C278
 #define CONFIG_KEY_PLAYER_MUSIC_VOL lbl_8033C288
 #define OPTIONS_SECTION_SOUND       4
     f32 volume = 0.7f;
     switch (event) {
     case 3:
-        LoadFloatOption(musicObj + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, &volume);
+        LoadFloatOption(playerSlot + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, &volume);
         setFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
         setMusicVolumeSetting(volume);
         break;
     case 1:
     case 2:
         LoadFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, &volume);
-        setFloatOption(musicObj + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, volume);
+        setFloatOption(playerSlot + 0xC, (void *)CONFIG_KEY_PLAYER_MUSIC_VOL, volume);
         break;
     case 0:
         setFloatOption(OPTIONS_SECTION_SOUND, (void *)CONFIG_KEY_MUSIC_VOLUME, volume);
