@@ -8684,7 +8684,7 @@ extern "C" void *fn_80226F00(void *self, s32 shouldDelete) {
     return self;
 }
 
-extern "C" void fn_80226F94(void *arg0) {
+extern "C" void drawPictureWidget(void *arg0) {
     /* Renders/transforms this UI element when its drawable and index are valid,
        optionally bracketing with a temporary matrix/state when flag is set. */
     struct Widget {
