@@ -108,7 +108,7 @@ typedef struct { char *name; int state; } UnkStruct_801D701C;
 typedef struct { char *typeInfo; int state; } AseElementHeader;
 /* One "Text_ASE" subtitle cue: initTextASE constructs it, readTextASEParams reads its
  * parameters from the value file and triggerTextASE copies it into the on-screen
- * display buffer lbl_80442310 when it is triggered. */
+ * display buffer gTextDisplayBuffer when it is triggered. */
 struct TextAseElement {
     void *typeInfo;    /* 0x00 the class's type/vtable table lbl_80338B98 */
     int state;         /* 0x04, enum TimedEffectState; 1 once read */
@@ -278,7 +278,7 @@ void fn_801D4908(void) {
 }
 
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
-extern char lbl_80442310[];
+extern char gTextDisplayBuffer[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
 extern float sCurrentGameTime, lbl_80562AD8, f32Zero, f32One, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
@@ -293,8 +293,8 @@ void fn_801D490C(void) {
     char *dst;
     char text[0x40], *part, *caret;
     int color;
-    x = *(float *)lbl_80442310;
-    width = *(float *)(lbl_80442310 + 4);
+    x = *(float *)gTextDisplayBuffer;
+    width = *(float *)(gTextDisplayBuffer + 4);
     right = x + width;
     if (limit < right) {
         float alpha = f32One;
@@ -316,8 +316,8 @@ void fn_801D490C(void) {
             }
         }
         color = (((unsigned int)(int)(lbl_80562AF0 * alpha) << 24) | 0x00ffffff) & 0xffffff00;
-        drawScaledText(color, 0xC, lbl_8055AD5C, lbl_80562AF4, f32Zero, lbl_80562AF8, lbl_80442310 + 0x48);
-        src = lbl_80442310 + 8; dst = text; n = 0x40;
+        drawScaledText(color, 0xC, lbl_8055AD5C, lbl_80562AF4, f32Zero, lbl_80562AF8, gTextDisplayBuffer + 0x48);
+        src = gTextDisplayBuffer + 8; dst = text; n = 0x40;
         goto copy;
     limit_lbl:
         if (--n > 0) goto copy;
@@ -2233,10 +2233,10 @@ int fn_801D6EDC(int textElem) {
 #pragma scheduling invalid_target
 /* Triggers a Text_ASE action-sequence element when ready (state == 1): copies its
    duration (+8), start timestamp (sCurrentGameTime), 64-byte title (+0xC) and 64-byte
-   body text (+0x4C) into the global display buffer (lbl_80442310), and advances
+   body text (+0x4C) into the global display buffer (gTextDisplayBuffer), and advances
    its state to 3. */
 int triggerTextASE(void *textElem) {
-    extern char lbl_80442310[];
+    extern char gTextDisplayBuffer[];
     extern float sCurrentGameTime;
     register unsigned char c1;
     register unsigned char *src1;
@@ -2252,7 +2252,7 @@ int triggerTextASE(void *textElem) {
     if (*(int *)((char *)textElem + 4) != 1) {
         goto fail;
     }
-    displayBuf = lbl_80442310;
+    displayBuf = gTextDisplayBuffer;
     duration = *(float *)((char *)textElem + 8);
     startTime = sCurrentGameTime;
     *(float *)(displayBuf + 4) = duration;
@@ -2275,7 +2275,7 @@ copy_first:
     }
 first_done:
     src2 = (unsigned char *)textElem + 0x4C;
-    dst2 = (unsigned char *)lbl_80442310 + 8;
+    dst2 = (unsigned char *)gTextDisplayBuffer + 8;
     count2 = 0x40;
     goto copy_second;
 second_count:
