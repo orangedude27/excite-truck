@@ -618,7 +618,7 @@ extern f32 lbl_80563500;
 
 /* Save the drawing object's clip rectangle -- the four words left/top/right/bottom
  * at +0x14 -- into the caller's savedRect buffer (fn_80218EBC restores it). */
-extern "C" void fn_80218E98(void *obj, void *savedRect) {
+extern "C" void saveCanvasClipRect(void *obj, void *savedRect) {
     s32 bottom, right, top, left;
     volatile s32 *clip = (volatile s32 *)((u8 *)obj + 0x14);
     s32 *save = (s32 *)savedRect;
@@ -633,7 +633,7 @@ extern "C" void fn_80218E98(void *obj, void *savedRect) {
 }
 
 extern "C" void fn_80218EBC(void *drawObj, void *savedRect) {
-    /* Restore a drawing object's clip rectangle (the four s32 words at +0x14) from a saved buffer; inverse of fn_80218E98. */
+    /* Restore a drawing object's clip rectangle (the four s32 words at +0x14) from a saved buffer; inverse of saveCanvasClipRect. */
     s32 bottom, right, top, left;
     volatile s32 *src = (volatile s32 *)savedRect;
     s32 *dst = (s32 *)((u8 *)drawObj + 0x14);
@@ -649,7 +649,7 @@ extern "C" void fn_80218EBC(void *drawObj, void *savedRect) {
 
 /* Clip the drawing object's rectangle to the one given: the object keeps only the part
  * it shares with (left, top, right, bottom) -- the later of the two left and top edges,
- * the earlier of the two right and bottom ones. fn_80218E98 and fn_80218EBC save and
+ * the earlier of the two right and bottom ones. saveCanvasClipRect and fn_80218EBC save and
  * restore these same four words around a clipped draw. */
 extern "C" void fn_80218EE0(void *arg0, s32 left, s32 top, s32 right, s32 bottom) {
     /* the object's clip rectangle, the four words at +0x14 */
@@ -9503,7 +9503,7 @@ extern "C" void clipImageHalvesHorizontal(s32 arg0, s32 arg1, s32 arg2, s32 arg3
     u32 halfRounded;
 
     gxCanvasSwitch(arg0);
-    fn_80218E98((void *)arg0, &savedRect);
+    saveCanvasClipRect((void *)arg0, &savedRect);
     gxGetImageWidth(arg1);
     imageHeight = gxGetImageHeight(arg1);
     halfRounded = (u32)arg4 >> 31;
@@ -9515,7 +9515,7 @@ extern "C" void clipImageHalvesHorizontal(s32 arg0, s32 arg1, s32 arg2, s32 arg3
     fn_80218EBC((void *)arg0, &savedRect);
 }
 
-extern "C" void fn_80218E98(void *, void *);
+extern "C" void saveCanvasClipRect(void *, void *);
 extern "C" void fn_80218EBC(void *, void *);
 extern "C" void fn_80218EE0(void *, s32, s32, s32, s32);
 /* Switch to the canvas, then intersect its clip rect with the top and bottom halves of the image region at (x,y) of size width x height (split at half of height), saving/restoring the clip around each piece; the ROM keeps no draw call, so only the canvas switch persists. */ extern "C" void clipImageHalvesVertical(s32 canvas, s32 image, s32 x, s32 y, s32 height, s32 unused) {
@@ -9527,7 +9527,7 @@ extern "C" void fn_80218EE0(void *, s32, s32, s32, s32);
     u32 halfRounded;
 
     gxCanvasSwitch(canvas);
-    fn_80218E98((void *)canvas, &savedRect);
+    saveCanvasClipRect((void *)canvas, &savedRect);
     imageWidth = gxGetImageWidth(image);
     imageHeight = gxGetImageHeight(image);
     halfRounded = (u32)height >> 31;
