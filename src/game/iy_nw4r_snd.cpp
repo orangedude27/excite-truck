@@ -2465,7 +2465,7 @@ extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802295AC(
 
 extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv(void* this_, s32 flag) {
     if (this_) {
-        void* vtable = (void*)sTempPlaceholderMemCardVtable;
+        void* vtable = (void*)memoryCardResourceVTable;
         void* field_0x2c4;
         *(u32*)this_ = (u32)vtable;
         field_0x2c4 = *(void**)((u8*)this_ + 0x2c4);
