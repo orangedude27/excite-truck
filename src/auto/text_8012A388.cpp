@@ -123,7 +123,7 @@ extern "C" void PumpSystemTasks(void);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" const char lbl_8032AB78[];
-extern "C" u8 lbl_8055DFF9;
+extern "C" u8 gLoadRetryFlag;
 extern "C" void *gResourceSetList;
 extern "C" s32 releaseResourceRef(void *, void *, s32);
 extern "C" s32 findResourceOwningMount(s32, s32);
@@ -354,7 +354,7 @@ extern "C" s32 findOrAddStreamEntry(void *);
 extern "C" s32 getStreamEntryInfo(s32, s32 *, s32 *);
 #pragma scheduling off
 extern "C" void fn_8012A7FC(void) {
-#define sLoadRetryFlag lbl_8055DFF9
+#define sLoadRetryFlag gLoadRetryFlag
 #define waitMs KERNEL_WaitMilliseconds
     /* Raise the load-retry flag and busy-wait 50 ms (0x32) on the millisecond timer. */
     sLoadRetryFlag = 1;
@@ -1394,16 +1394,16 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
     if (p == 0) {
         tries = 0;
         do {
-            lbl_8055DFF9 = 0;
+            gLoadRetryFlag = 0;
             p = fn_8012B32C(arg0);
             if (p != 0) {
                 *(void **)((char *)p + 0xA8) = *arg1;
                 *arg1 = p;
-            } else if (lbl_8055DFF9 != 0) {
+            } else if (gLoadRetryFlag != 0) {
                 Abend_Log(lbl_8032AB2C, arg0);
                 PumpSystemTasks();
             }
-            if (lbl_8055DFF9 != 0 && p == 0) ++tries;
+            if (gLoadRetryFlag != 0 && p == 0) ++tries;
             else break;
         } while (tries < 10);
         if (p == 0) {
@@ -1579,7 +1579,7 @@ extern "C" s32 fn_8012C33C(char *path) {
  * out pointers ResourceGetEntry fills: entry id, data size, first reference and
  * newly-requested flag. */
 extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s32 outFirstUse, s32 outNewRequest) {
-#define sLoadRetryFlag   lbl_8055DFF9
+#define sLoadRetryFlag   gLoadRetryFlag
 #define ResourceGetInner ResourceGetEntry
 #define badReadMsg       lbl_8032AB78 /* "ResourceGet(%s): BAD READ, retrying" */
 #define pumpTasks        PumpSystemTasks
@@ -3701,7 +3701,7 @@ extern "C" void *fn_8012C9C8(void) {
   
   extern "C" void PumpSystemTasks(void);
   extern "C" const char lbl_8032AB78[];
-  extern "C" u8 lbl_8055DFF9;
+  extern "C" u8 gLoadRetryFlag;
   extern "C" s32 lbl_8055E00C;
   extern "C" void **lbl_8055E010;
 /* Return one item to the shared pool tracked by lbl_8055E010 and destroy the pool
