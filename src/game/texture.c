@@ -98,7 +98,7 @@ void initTextureState(void) {
     Abend_Log(strings + 0x88);
 }
 
-/* Shut down the texture system: release the built-in texture handles, report any of the 512 texture slots still in use, and free the slot table. */ void fn_802CA1E0(void) {
+/* Shut down the texture system: release the built-in texture handles, report any of the 512 texture slots still in use, and free the slot table. */ void shutdownTextureState(void) {
     /* Texture system shutdown: release active texture handles, warn for any of the
        512 0x4C-byte texture slots still in use, then free the texture pool. */
     int byteOffset;
