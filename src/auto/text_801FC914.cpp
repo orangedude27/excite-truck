@@ -62,7 +62,7 @@ struct DronePath {
 // The larger "DroneManager" addLargeDronePathEntry builds: up to 64 drone path segments
 // from +4 with the count at +0x1004, and a table of up to 8 named pools at
 // +0x1008 (its own count at +0x4C0) that each file the segments under their
-// name (addDroneToPool). fn_801FF014 builds a smaller one: 32 segments of 0x70
+// name (addDroneToPool). addSmallDronePathEntry builds a smaller one: 32 segments of 0x70
 // bytes, count at +0xE04, pools at +0xE08 (the PathPoolTable above).
 struct DroneManager {
     void *vtable;              // +0x000
@@ -1668,13 +1668,13 @@ extern "C" void fn_801FEFC0(void) {
 
 /* No-op virtual method (vtable lbl_8033B700, slot 0x10: the first one after the
  * deleting/complete destructors) of the holder class that owns the DroneManager
- * entry point fn_801FF014; this class leaves the handler empty. */
+ * entry point addSmallDronePathEntry; this class leaves the handler empty. */
 extern "C" void fn_801FF114(void *self) {
 
 }
 
 /* No-op virtual method (vtable lbl_8033B700, slot 0xC) of the menu/holder class
- * that also owns the DroneManager entry point fn_801FF014; does nothing here. */
+ * that also owns the DroneManager entry point addSmallDronePathEntry; does nothing here. */
 extern "C" void fn_801FF118(void) {
 
 }
@@ -2039,7 +2039,7 @@ extern "C" void *fn_801FEFC8(void *object, int shouldDelete) {
 #pragma push
 #pragma use_lmw_stmw off
 /* Lazily creates and initializes the DroneManager object stored at (char*)arg0 + 4, then adds an entry covering [start, start + 0x2C). */
-extern "C" void fn_801FF014(void *arg0, int arg1, int start, int arg3) {
+extern "C" void addSmallDronePathEntry(void *arg0, int arg1, int start, int arg3) {
     void *manager = *(void **)((char *)arg0 + 4);
     int end = start + 0x2C;
     if (manager == 0) {
