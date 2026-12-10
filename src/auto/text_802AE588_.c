@@ -91,7 +91,7 @@ extern void fn_802C2138(void);
 extern void fn_802B9B68(void);
 extern void fn_802BDBA8(void);
 extern void fn_802C2298(void);
-extern void fn_802BF350(void);
+extern void initWaterSystem(void);
 extern void collectUMatSets(void);
 extern void *fn_802B59CC(void);
 extern void initDefaultFanGridCells(void);
@@ -298,7 +298,7 @@ void fn_802AE7C0(void) {
     fn_802BDBA8();
     fn_802C2298();
     if ((unsigned char)lbl_8055F980 == 0)
-        fn_802BF350(); /* no swlmap texture: fall back */
+        initWaterSystem(); /* no swlmap texture: fall back */
     collectUMatSets();
     {
         ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();

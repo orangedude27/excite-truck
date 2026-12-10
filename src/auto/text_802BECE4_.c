@@ -319,7 +319,7 @@ void fn_802BF160(void)
   fn_802D3D80();
   fn_802C967C();
 }
-void fn_802BF350(void) {
+void initWaterSystem(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
     int i;
     fn_802BEDFC();
