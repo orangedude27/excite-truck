@@ -573,7 +573,7 @@ extern "C" u32 lbl_8055DD90;
 #define gArenaEnd lbl_8055DD90    /* start + size - 4: high-water mark for bump allocations */
 #define gArenaCursor lbl_8055DD94 /* next free address, rounded up to a 4-byte boundary */
 extern "C" void fn_800C4BD8(s32 *, s32, u32);
-extern "C" void fn_800C4B5C(s32, s32);
+extern "C" void initDecodeArena(s32, s32);
 extern "C" void *fn_800C4B8C(s32);
 extern "C" u32 lbl_802EEF40[];
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
@@ -18480,7 +18480,7 @@ extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask
 /* Allocate and initialize a 0xED78-byte audio/decode context, then run device init. */
 extern "C" s32 initAudioStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *p;
-    fn_800C4B5C(arg2, arg3);
+    initDecodeArena(arg2, arg3);
     p = (s32 *)fn_800C4B8C(0xED78);
     ((void (*)(void *, s32, s32))fn_800C4BD8)(p, 0, 0xED78);
     p[1] = 0;
@@ -18867,7 +18867,7 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
 
 /* Set up the 4-byte-aligned bump arena: the cursor is arenaStart rounded up to
  * a multiple of 4, and the end marker is arenaStart + arenaSize - 4. */
-void fn_800C4B5C(s32 arenaStart, s32 arenaSize) {
+void initDecodeArena(s32 arenaStart, s32 arenaSize) {
     u32 alignTemp;
     s32 pad;
     s32 end;
