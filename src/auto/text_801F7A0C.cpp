@@ -1970,7 +1970,7 @@ extern "C" void fn_801FA0B0(void **);
 void fn_801FA138(void *);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 void fn_80128668(void);
-extern "C" void fn_801E6CD0(void *, s32, f32);
+extern "C" void startAnimPlayer(void *, s32, f32);
 extern "C" void fn_801E6CC4(void *);
 extern "C" void fn_801E6B98(void *);
 void EventUnInstallHandler(void *);
@@ -2005,7 +2005,7 @@ extern "C" void fn_801FA010(void **listHead) {
     while (node != 0) {
         next = *(void **)((char *)node + 0x68);
         if (node != 0) {
-            fn_801E6CD0(*(void **)((char *)node + 0x30), 0, lbl_80562FF0);
+            startAnimPlayer(*(void **)((char *)node + 0x30), 0, lbl_80562FF0);
             itemPtr = node;
             for (index = 0; index < *(s32 *)((char *)node + 0x54); index++) {
                 fn_801E6CC4(*(void **)((char *)itemPtr + 0x34));
@@ -2064,7 +2064,7 @@ extern void* staticGobList;
 extern void* staticGobListDrawLast;
 extern void* sStageAnimList;
 extern s32 fn_80129D90(s32, s32);
-extern s32 fn_801E6CD0(s32, s32, f32);
+extern s32 startAnimPlayer(s32, s32, f32);
 extern "C" s32 fn_80129D90(s32, s32, s32);
 /* Marks flag/list nodes as active and starts playback for each active animation
  * group node in the third list (random choice when multiple clips, or clip 0). */
@@ -2089,11 +2089,11 @@ extern "C" void activateStageAnimations(void) {
         if (clipCount > 0) {
             if (*(s32 *)((char *)groupNode + 0x60) != 1) {
                 clipIndex = fn_80129D90(0, 0, clipCount);
-                fn_801E6CD0(*(s32 *)((char *)groupNode + 0x30),
+                startAnimPlayer(*(s32 *)((char *)groupNode + 0x30),
                             *(s32 *)((char *)groupNode + 0x34 + clipIndex * 4),
                             lbl_80562FF0);
             } else {
-                fn_801E6CD0(*(s32 *)((char *)groupNode + 0x30), 0, lbl_80562FF0);
+                startAnimPlayer(*(s32 *)((char *)groupNode + 0x30), 0, lbl_80562FF0);
             }
         }
         groupNode = *(void **)((char *)groupNode + 0x68);
@@ -2116,9 +2116,9 @@ extern "C" void fn_801FA298(void) {
 inline void fn_801FA2C4_setAnim(u8 *p, s32 mode) {
     typedef s32 (*Fn3)(s32, s32, s32);
     if (mode == 1)
-        fn_801E6CD0(*(void **)(p + 0x30), 0, lbl_80562FF0);
+        startAnimPlayer(*(void **)(p + 0x30), 0, lbl_80562FF0);
     else
-        fn_801E6CD0(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)fn_80129D90)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), lbl_80562FF0);
+        startAnimPlayer(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)fn_80129D90)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), lbl_80562FF0);
 }
 extern "C" f32 readFrameTime(void);
 extern "C" u8 *fn_801E8718(s32);
@@ -2186,9 +2186,9 @@ extern "C" void fn_80203FF8(void);
                      * clip at all, any other state picks one at random */
                     if (stateStopped != 1) {
                         s32 clip = ((s32 (*)(s32, s32, s32))fn_80129D90)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
-                        fn_801E6CD0(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
                     } else
-                        fn_801E6CD0(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
                 }
                 break;
             case 1:
@@ -2199,9 +2199,9 @@ extern "C" void fn_80203FF8(void);
                     *(s32 *)(node + 0x60) = statePlaying;
                     if (statePlaying != 1) {
                         s32 clip = ((s32 (*)(s32, s32, s32))fn_80129D90)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
-                        fn_801E6CD0(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
                     } else
-                        fn_801E6CD0(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
                 }
                 break;
             }
@@ -2213,9 +2213,9 @@ extern "C" void fn_80203FF8(void);
             s32 state2 = *(s32 *)(node + 0x60);
             if (state2 != 1) {
                 s32 clip = ((s32 (*)(s32, s32, s32))fn_80129D90)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
-                fn_801E6CD0(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
+                startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
             } else
-                fn_801E6CD0(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
+                startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
         }
     }
     {
@@ -3299,10 +3299,10 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
             if (*(s32 *)((u8 *)object + 0x60) != 1) {
                 unsigned index = fn_80129D90(0, 0, *(s32 *)((u8 *)object + 0x54));
                 volatile s32 *entries = (volatile s32 *)((u8 *)object + index * 4);
-                fn_801E6CD0(*(void **)((u8 *)object + 0x30),
+                startAnimPlayer(*(void **)((u8 *)object + 0x30),
                             entries[0x34 / 4], lbl_80562FF0);
             } else {
-                fn_801E6CD0(*(void **)((u8 *)object + 0x30), 0, lbl_80562FF0);
+                startAnimPlayer(*(void **)((u8 *)object + 0x30), 0, lbl_80562FF0);
             }
         }
         register u32 zero = 0;

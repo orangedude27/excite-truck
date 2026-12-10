@@ -307,7 +307,7 @@ extern double mslSqrt(double);
 #pragma dont_inline on
 #pragma push
 #pragma processor 750
-void fn_801E6CD0(void *arg0, void *arg1, float farg0)
+void startAnimPlayer(void *arg0, void *arg1, float farg0)
 {
   float *dst;
   float *src;
@@ -499,7 +499,7 @@ void fn_801E6E9C(AnimPlayer *obj, float dt)
       obj->time = newTime;
       if (((obj->flagC != 0) && (obj->frame >= data->count)) && (newTime >= data->endTime))
       {
-        fn_801E6CD0(obj, data, lbl_80562D78);
+        startAnimPlayer(obj, data, lbl_80562D78);
       }
     }
   }
