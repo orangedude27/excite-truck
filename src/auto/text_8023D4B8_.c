@@ -784,13 +784,16 @@ int fn_8023E3D8(int arg0, int arg1)
   fn_8023E33C(p);
 }
 
-/* Initialize a component record and resolve its entry index by matching descriptor fields. */
+/* Construct a control-binding UI entry: clear the flag bytes, set the id at +4 and the
+   binding index at +0x10 to -1 (none), install the class vtable at +0xC, then scan every
+   input binding (highest index down to 0) and remember the index whose name/type match
+   desc; finally resolve the display name into the +0x14 buffer. */
 void *initControlBindingEntry(void *self, void *desc) {
     extern int fn_801A902C(void);
     extern int fn_801A9050(void *, int);
     extern void fn_8023E33C(void *);
     extern char lbl_80341C50[];
-    struct Out { int first; int pad; unsigned int second; char tail[4]; } entry;
+    struct BindingRecord { int name; int id; unsigned int type; char pad[4]; } entry;
     int zero = 0;
     int index;
     *(char *)self = zero;
@@ -801,10 +804,10 @@ void *initControlBindingEntry(void *self, void *desc) {
     index = fn_801A902C();
     goto test;
 loop:
-    entry.pad = zero;
-    entry.tail[0] = zero;
+    entry.id = zero;
+    entry.pad[0] = zero;
     fn_801A9050(&entry, index);
-    if (entry.first == *(s32 *)desc && entry.second == *(unsigned int *)((char *)desc + 8))
+    if (entry.name == *(s32 *)desc && entry.type == *(unsigned int *)((char *)desc + 8))
         *(s32 *)((char *)self + 0x10) = index;
 test:
     if (index-- > 0)
