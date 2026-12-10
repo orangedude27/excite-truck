@@ -32,7 +32,7 @@ extern void* operatorNew(int, const char*);
 extern void* getValueFile(const char*);
   extern void releaseValueFile(void*);
   extern void fn_80128668(void*);
-extern void* fn_802077A4(int, int, void*, void*);
+extern void* createSound3D(int, int, void*, void*);
 extern int Abend_Log(const char*, ...);
 extern int strcmp(const char*, const char*);
 #pragma cplusplus on
@@ -123,7 +123,7 @@ void fn_8020CA38(void) {
                 *(int*)(container + 8) = count + 1;
                 entry = container + count * 0x24;
                 soundId = item->getA(lbl_8055B628);
-                sound3d = fn_802077A4(soundId, 4, owner + 0x118, owner + 0x60);
+                sound3d = createSound3D(soundId, 4, owner + 0x118, owner + 0x60);
                 *(void**)(entry + 0xC) = sound3d;
                 if (sound3d == 0 && *(int*)(owner + 0x1EC) == 0) {
                     Abend_Log(lbl_8033C678, soundId);

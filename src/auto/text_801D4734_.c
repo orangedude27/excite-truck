@@ -156,7 +156,7 @@ extern "C" void fn_801D4734(void) {
     extern char lbl_804422F0[];
     extern signed char lbl_8055E954;
     extern float lbl_80562AD8;
-    extern void *fn_802077A4(void *, int, void *, void *);
+    extern void *createSound3D(void *, int, void *, void *);
     extern void loadActionSequences(char *);
     extern void *getContestSlotEntry(void *);
     extern void **__AXFXGetLfoSinTable_801769CC(void);
@@ -166,7 +166,7 @@ extern "C" void fn_801D4734(void) {
     Mgr *m;
     int zero = 0;
     lbl_8055E954 = 1;
-    obj = fn_802077A4(&base[zero], 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
+    obj = createSound3D(&base[zero], 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
     *(void **)lbl_804422F0 = obj;
     if (obj != 0) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
@@ -1960,7 +1960,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
     extern char lbl_8055ACE0;
     extern float lbl_80562B0C;
     extern float lbl_80562B10;
-    extern void *fn_802077A4(int, int, void *, void *);
+    extern void *createSound3D(int, int, void *, void *);
     extern int createSoundObject(char *, int);
     extern void Abend_Log(char *);
     struct Vec3 {
@@ -2018,7 +2018,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         ((float *)out)[11] = v.z;
     }
     if (obj->flag(&lbl_8055ACE0, 0) != 0) {
-        void *p = fn_802077A4(id, 5, &((float *)out)[9], &((float *)out)[6]);
+        void *p = createSound3D(id, 5, &((float *)out)[9], &((float *)out)[6]);
         ((void **)out)[12] = p;
         if (p != 0) {
             *(float *)((char *)p + 0x6C) = obj->value(base + 0x3C8, lbl_80562B10);

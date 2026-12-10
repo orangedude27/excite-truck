@@ -5,7 +5,7 @@
 #include "types.h"
 
 // One truck's sound effects. fn_8020DE74() creates the sounds named below --
-// fn_802077A4() makes the 3D ones, fn_802076A0() the dashboard ones -- and
+// createSound3D() makes the 3D ones, fn_802076A0() the dashboard ones -- and
 // its destructor releases them again. The race-only sounds stay null in
 // the other modes.
 typedef struct CarSound {
@@ -59,7 +59,7 @@ extern float lbl_805633FC;
 
 #pragma scheduling invalid_target
 #pragma cplusplus on
-// A sound the car owns: fn_802077A4() makes the "Sound3D" ones and
+// A sound the car owns: createSound3D() makes the "Sound3D" ones and
 // fn_802076A0() the "SoundDash" ones. Their first virtual -- the destructor
 // slot of the vtable -- tears the sound down, and a flag of one frees it.
 struct Sound {
@@ -70,7 +70,7 @@ struct Sound {
 extern void *lbl_8033C8C4[];
 extern "C" void fn_80128668(void *);
 extern "C" void *operatorNew(int, const char *);
-extern "C" void *fn_802077A4(const char *, int, void *, void *);
+extern "C" void *createSound3D(const char *, int, void *, void *);
 extern "C" void *fn_802076A0(const char *, int, void *, int);
 extern "C" int boundedSprintf(char *, int, const char *, ...);
 extern "C" void *fn_80016544(s32);
@@ -110,13 +110,13 @@ void *fn_8020DE74(void *arg0) {
     is_race = *(u32 *)((u8 *)arg0 + 0x10) == 0x50434152;
 
     if (is_race != 0) {
-        obj->waterBounce = fn_802077A4(lbl_8033C7A0, 5, left, right);
-        obj->airtime = fn_802077A4(labels + 0x10, 8, left, right);
+        obj->waterBounce = createSound3D(lbl_8033C7A0, 5, left, right);
+        obj->airtime = createSound3D(labels + 0x10, 8, left, right);
     } else {
         obj->waterBounce = 0;
         obj->airtime = 0;
     }
-    obj->backfire = fn_802077A4(labels + 0x1c, 5, left, right);
+    obj->backfire = createSound3D(labels + 0x1c, 5, left, right);
     obj->boostCount = 0;
     memset(obj->boosts, 0, 8);
     obj->lastBoost = 0;
@@ -127,7 +127,7 @@ void *fn_8020DE74(void *arg0) {
     do {
         boundedSprintf(name, 0x20, labels + 0x2c, i + 1);
         slot = (void **)((u8 *)obj + offset);
-        child = fn_802077A4(name, 5, left, right);
+        child = createSound3D(name, 5, left, right);
         slot[4] = child;
         if (child == 0) break;
         *(void **)((u8 *)child + 0x10) = group;
@@ -142,7 +142,7 @@ void *fn_8020DE74(void *arg0) {
         obj->boostCount += 1;
     } while (i < 2);
 
-    if (is_race != 0) obj->boostManual = fn_802077A4(labels + 0x38, 5, left, right);
+    if (is_race != 0) obj->boostManual = createSound3D(labels + 0x38, 5, left, right);
     else obj->boostManual = 0;
     child = *(void * volatile *)((u8 *)obj + 8);
     if (child != 0) {
@@ -161,13 +161,13 @@ void *fn_8020DE74(void *arg0) {
     child = obj->airtime;
     if (child != 0) *(void **)((u8 *)child + 0x10) = group;
 
-    if (is_race != 0) obj->carGnd1 = fn_802077A4(labels + 0x4c, 5, left, right);
+    if (is_race != 0) obj->carGnd1 = createSound3D(labels + 0x4c, 5, left, right);
     else obj->carGnd1 = 0;
-    obj->badland = fn_802077A4(labels + 0x5c, 5, left, right);
-    obj->waterDrive = fn_802077A4(labels + 0x68, 5, left, right);
+    obj->badland = createSound3D(labels + 0x5c, 5, left, right);
+    obj->waterDrive = createSound3D(labels + 0x68, 5, left, right);
     if (is_race != 0) {
-        obj->waterIn = fn_802077A4(labels + 0x78, 5, left, right);
-        obj->waterOut = fn_802077A4(labels + 0x88, 5, left, right);
+        obj->waterIn = createSound3D(labels + 0x78, 5, left, right);
+        obj->waterOut = createSound3D(labels + 0x88, 5, left, right);
     } else {
         obj->waterIn = 0;
         obj->waterOut = 0;
@@ -178,13 +178,13 @@ void *fn_8020DE74(void *arg0) {
     if (child != 0) *(void **)((u8 *)child + 0x10) = group;
     child = obj->waterOut;
     if (child != 0) *(void **)((u8 *)child + 0x10) = group;
-    child = fn_802077A4(labels + 0x98, 5, left, right);
+    child = createSound3D(labels + 0x98, 5, left, right);
     obj->dirtSkid = child;
     if (child != 0) *(void **)((u8 *)child + 0x10) = group;
 
     if (is_race != 0) {
-        obj->niceLand = fn_802077A4(labels + 0xa8, 5, left, right);
-        obj->boostTurboTap = fn_802077A4(labels + 0xb8, 5, left, right);
+        obj->niceLand = createSound3D(labels + 0xa8, 5, left, right);
+        obj->boostTurboTap = createSound3D(labels + 0xb8, 5, left, right);
         obj->heatBeep = fn_802076A0(labels + 0xcc, 1, group, 2);
         obj->overheat = fn_802076A0(labels + 0xdc, 1, group, 2);
         obj->overheatStart = fn_802076A0(labels + 0xec, 1, group, 2);

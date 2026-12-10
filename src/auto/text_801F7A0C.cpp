@@ -21,7 +21,7 @@ extern u8 lbl_8055EC6C;
 extern u8 lbl_8055EC40;
 extern s32 soundPropertyManager;
 void fn_801FC644(void **, void *);
-void *fn_802077A4(s32, s32, void *, void *);
+void *createSound3D(s32, s32, void *, void *);
 }
 extern "C" void EventUnInstallHandler(void *);
 extern "C" {
@@ -3372,7 +3372,7 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
         s32 key = resource->get(name, first);
         ((ManagerFinish *)soundPropertyManager)->finish(lbl_8055B3C0);
         f32 value = ((ResourceValue *)resource)->value(lbl_8055B3C0);
-        data->item = fn_802077A4(key, 8, (void *)lbl_80488898, data);
+        data->item = createSound3D(key, 8, (void *)lbl_80488898, data);
         if (data->item != 0) {
             void *item = data->item;
             if (value != *(f32 *)((u8 *)item + 8)) {

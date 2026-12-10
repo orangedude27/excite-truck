@@ -21,7 +21,7 @@ extern void updateNodeTransform(void *);
 extern void fn_8019EECC(void *, void *);
 extern void appendMeasuredChild(void *, void *);
 extern void fn_801D0C58(void *, int, int);
-extern int fn_802077A4(void *, int, void *, void *);
+extern int createSound3D(void *, int, void *, void *);
 extern float lbl_80561BE0;
 extern float lbl_80561C04;
 extern float lbl_80561C08;
@@ -269,9 +269,9 @@ extern "C" void setupBallBody(void *arg0, void *arg1) {
         *(float *)(a + 0x210) = *(float *)(a + 0x64);
         *(float *)(a + 0x214) = *(float *)(a + 0x68);
     }
-    *(int *)(a + 0x218) = fn_802077A4(lbl_80331DA4, 5, a + 0x118, a + 0x200);
-    *(int *)(a + 0x21C) = fn_802077A4(lbl_80331D98, 8, a + 0x118, a + 0x60);
-    *(int *)(a + 0x220) = fn_802077A4(lbl_80331D8C, 5, a + 0x118, a + 0x20C);
+    *(int *)(a + 0x218) = createSound3D(lbl_80331DA4, 5, a + 0x118, a + 0x200);
+    *(int *)(a + 0x21C) = createSound3D(lbl_80331D98, 8, a + 0x118, a + 0x60);
+    *(int *)(a + 0x220) = createSound3D(lbl_80331D8C, 5, a + 0x118, a + 0x20C);
 }
 #pragma opt_propagation reset
 #pragma pop

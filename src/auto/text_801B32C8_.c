@@ -24,7 +24,7 @@ extern void freeNewArrayBlock(s32);
 extern void fn_80128668(void*);
 extern void __array_delete(void*, void*, s32, s32);
 extern void* fn_801B3BD4(void*, s32);
-extern s32 fn_802077A4();
+extern s32 createSound3D();
 extern s32 lbl_80335DAC[3];
 extern f32 lbl_80562624;
 extern void fn_8002F53C(void*, void*, void*, s32, s32);
@@ -780,7 +780,7 @@ void fn_801B42D0(void *owner) {
     s32 i;
     s32 zero = 0;
     for (i = 0; i < 0x10; i++, entry += 0x2C) {
-        *(s32 *)(entry + 0x1C) = fn_802077A4(context, 5, entry + 0x10, entry + 4);
+        *(s32 *)(entry + 0x1C) = createSound3D(context, 5, entry + 0x10, entry + 4);
         *(s32 *)(entry + 0x20) = 0;
         *(s32 *)(entry + 0x24) = 0;
         *(f32 *)(entry + 0x28) = initialValue;
