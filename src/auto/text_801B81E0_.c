@@ -20,19 +20,6 @@ extern float modeTimer;
 extern float defaultDamageFactor;
 extern float zeroF32;
 #pragma cplusplus on
-/* The stage-props object hung at +0x20 of a contest slot entry; the method at
- * vtable+0x28 looks a float property up by name, with a default value. */
-struct StageProps {
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual float getFloat(const char *name, float defaultValue); /* slot 0x28 */
-};
 struct Dummy_801B8318 {
     virtual void f0(int);
     virtual void f1();
