@@ -2009,7 +2009,7 @@ void fn_802D0EEC(void) {
     extern unsigned char lbl_8055FE58;
     extern int lbl_804DB458[];
     extern float lbl_80564FC4;
-    extern unsigned short lbl_8055FD08;
+    extern unsigned short gNoBlendMode;
     extern unsigned short gAppliedBlendMode;
     extern unsigned char lbl_8055FD84;
     extern void GXInitLightPos(void *, float, float, float);
@@ -2075,7 +2075,7 @@ void fn_802D0EEC(void) {
             s->raw[0xB0] = 1;
         }
         if (diff & 0x80) {
-            if (gRequestedBlendMode == lbl_8055FD08) {
+            if (gRequestedBlendMode == gNoBlendMode) {
                 GXSetBlendMode(0, 0, 0, 5);
             } else {
                 hi = (int)gRequestedBlendMode >> 8;
@@ -2096,7 +2096,7 @@ void fn_802D0EEC(void) {
     }
 
     if (gRequestedBlendMode != gAppliedBlendMode) {
-        if (gRequestedBlendMode == lbl_8055FD08) {
+        if (gRequestedBlendMode == gNoBlendMode) {
             GXSetBlendMode(0, 0, 0, 5);
         } else {
             int hi2 = (int)gRequestedBlendMode >> 8;
@@ -2194,7 +2194,7 @@ void fn_802D0EEC(void) {
     }
 }
 #pragma pop
-extern unsigned short lbl_8055FD08;
+extern unsigned short gNoBlendMode;
 extern unsigned short gAppliedBlendMode;
 
 #pragma push
@@ -3211,7 +3211,7 @@ void* gxGetSceneTexObj(void) {
 #pragma scheduling on
 #pragma dont_inline on
 void fn_802D3144(void) {
-    if ((unsigned int)gRequestedBlendMode == (unsigned int)lbl_8055FD08) {
+    if ((unsigned int)gRequestedBlendMode == (unsigned int)gNoBlendMode) {
         GXSetBlendMode(0, 0, 0, 5);
     } else {
         int lowMapped;

@@ -5,7 +5,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, u32, u32, u32);
-extern s16 lbl_8055FD08, lbl_8055FD0A, lbl_8055FD0C;
+extern s16 gNoBlendMode, lbl_8055FD0A, lbl_8055FD0C;
 extern unsigned char lbl_8055FD00;
 extern unsigned char lbl_804CA088[];
 extern void fn_802D3F30(void);
@@ -13,12 +13,12 @@ extern void fn_802D3F30(void);
 #pragma scheduling invalid_target
 void fn_802D3ED4(void) {
     /* Static-init thunk: initialize lbl_8055FD00 block (fn_8000D838), set related globals
-     * at lbl_8055FD08/0A/0C, then construct 7 elements of 0x14 bytes at lbl_804CA088
+     * at gNoBlendMode/0A/0C, then construct 7 elements of 0x14 bytes at lbl_804CA088
      * via fn_8002F53C using fn_802D3F30 as ctor. */
     register int value;
     fn_8000D838(&lbl_8055FD00);
     value = 0x405;
-    lbl_8055FD08 = 0x100;
+    gNoBlendMode = 0x100;
     lbl_8055FD0A = value;
     lbl_8055FD0C = 0x401;
     fn_8002F53C(lbl_804CA088, &fn_802D3F30, 0, 0x14, 7);
