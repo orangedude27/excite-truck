@@ -3436,22 +3436,24 @@ void MRModel_ReleaseModel(s32);
 void *__dt__Q28PSSystem7SeqHeapFv_801EACF8(void *, s32);
 void fn_80128668(void *);
 #pragma small_data off
-/* Destroy this object: set its vtable, unlink it from the global list, release its owned resource/id, run base destruction, and optionally free it. */
-extern "C" void *destroyBatchedGob(void *arg0, s32 shouldDelete) {
+/* Destroy one batched-GOB node: restore its vtable, unlink it from gBatchedGobList,
+ * release the model it owns (when one was created), run the SeqHeap base destructor,
+ * and free the node itself when shouldDelete is set. Returns the node. */
+extern "C" void *destroyBatchedGob(BatchedGob *node, s32 shouldDelete) {
     void **link;
     void *next;
-    if (arg0 != 0) {
-        *(void **)arg0 = gBatchedGobVtable;
+    if (node != 0) {
+        node->vtable = gBatchedGobVtable;
         link = (void **)&gBatchedGobList;
         while ((next = *link) != 0) {
-            if (next == arg0) { *link = *(void **)((u8 *)arg0 + 0x54); break; }
+            if (next == node) { *link = node->next; break; }
             link = (void **)((u8 *)next + 0x54);
         }
-        if ((u32)arg0 + 0x44 != 0 && ((s32 *)arg0)[17] != -1) MRModel_ReleaseModel(((s32 *)arg0)[17]);
-        __dt__Q28PSSystem7SeqHeapFv_801EACF8(arg0, 0);
-        if (shouldDelete > 0) fn_80128668(arg0);
+        if ((u32)node + 0x44 != 0 && node->ownedModel != -1) MRModel_ReleaseModel(node->ownedModel);
+        __dt__Q28PSSystem7SeqHeapFv_801EACF8(node, 0);
+        if (shouldDelete > 0) fn_80128668(node);
     }
-    return arg0;
+    return node;
 }
 
 /* Draw pass for one batched-GOB node outside the batched run: if the node is not
