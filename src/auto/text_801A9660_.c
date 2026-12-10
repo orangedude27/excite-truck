@@ -1477,7 +1477,7 @@ void **fn_801AC3AC(void **obj, int shouldFree) {
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
 void initFencePole(void *self, void *config) {
-    extern float lbl_805624EC;
+    extern float fencePoleBindRangeSq;
     extern char lbl_80335728[];
     int poleCount;
     int hasPreviousPole;
@@ -1500,7 +1500,7 @@ void initFencePole(void *self, void *config) {
     if (hasPreviousPole) {
         candidatePole = lbl_80435628[poleCount - 1];
         if (PSVECSquareDistance((const Vec *)((char *)candidatePole + 0x60),
-                                (const Vec *)((char *)self + 0x60)) < lbl_805624EC) {
+                                (const Vec *)((char *)self + 0x60)) < fencePoleBindRangeSq) {
             *(void **)((char *)self + 0x23C) = candidatePole;
             Abend_Log(lbl_80335728, candidatePole);
         }
