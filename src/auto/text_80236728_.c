@@ -284,7 +284,7 @@ void fn_80236960(char *fileName) {
 #undef VAL_FILE_NAME_SIZE
 }
 #pragma scheduling on
-void fn_802369A8(char *dst, int size, int index) {
+void buildDefaultValFileName(char *dst, int size, int index) {
     extern char lbl_8055BA08[8], lbl_8055BA10[8];
     extern int boundedSprintf(void *, int, const char *, ...);
     extern char *gameStrrchr(char *, int);
@@ -368,7 +368,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     float trailDefaults[5];
 
     if (lbl_80498664[0] == 0)
-        fn_802369A8(lbl_80498664, 0x64, (int)arg0);
+        buildDefaultValFileName(lbl_80498664, 0x64, (int)arg0);
     parser = getQuietValueFile(lbl_80498664);
     if (parser == 0)
         return;
