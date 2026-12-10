@@ -2125,17 +2125,19 @@ extern double lbl_805645F8;
 extern const char* sBffaceTexName, *sBfedgeTexName;
 extern const char sBackfirePanicText[], lbl_80349550[];
 #pragma dont_inline on
-/* Initializes backfire texture handles, validates size/shift params, and caches derived constants. */
-extern "C" void initBackfireTextures(void* arg0) {
-    char* p = (char*)arg0;
-    *(int*)(p + 0x1E4) = RegisterTextureByName(sBffaceTexName, 0); /* "bfface.tex" */
-    *(int*)(p + 0x1E8) = RegisterTextureByName(sBfedgeTexName, 0); /* "bfedge.tex" */
-    if (integerSquareRoot(p + 0x1EC, 0x10) == 0 || singleBitIndex(p + 0x1F0, *(int*)(p + 0x1EC)) == 0) {
+/* Registers the ExhaustTorchMan backfire textures ("bfface.tex"/"bfedge.tex"),
+ * checks the texture dimension (0x10) has an integer root that is a power of two
+ * (panics otherwise), and caches 1.0/dimension and 16 - 2*shift for the UV code. */
+extern "C" void initBackfireTextures(void* torches) {
+    char* self = (char*)torches;
+    *(int*)(self + 0x1E4) = RegisterTextureByName(sBffaceTexName, 0); /* "bfface.tex" */
+    *(int*)(self + 0x1E8) = RegisterTextureByName(sBfedgeTexName, 0); /* "bfedge.tex" */
+    if (integerSquareRoot(self + 0x1EC, 0x10) == 0 || singleBitIndex(self + 0x1F0, *(int*)(self + 0x1EC)) == 0) {
         Abend_Panic(sBackfirePanicText); /* "fire: numerical error with backfire textures" */
     }
-    int v = *(int*)(p + 0x1F0);
-    *(float*)(p + 0x1F8) = onePointZero / (float)*(int*)(p + 0x1EC);
-    *(int*)(p + 0x1F4) = 0x10 - (v << 1);
+    int shift = *(int*)(self + 0x1F0);
+    *(float*)(self + 0x1F8) = onePointZero / (float)*(int*)(self + 0x1EC);
+    *(int*)(self + 0x1F4) = 0x10 - (shift << 1);
 }
 
 extern "C" void fn_8029B138(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5);
