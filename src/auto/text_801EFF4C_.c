@@ -1204,7 +1204,7 @@ int fn_801F196C();
 /* Return the wheel-entry pointer held in the (car, wheel) slot table lbl_80488798 for the current car/wheel indices. */
 #pragma push
 #pragma dont_inline on
-int fn_801F1848(void) {
+int getWheelEntry(void) {
     return lbl_80488798[fn_801F196C()];
 }
 #pragma pop
@@ -1320,7 +1320,7 @@ void fn_801F1AD0(void *arg0) {
 
 #pragma dont_inline off
 void copyTransformFields(void);
-int fn_801F1848(void);
+int getWheelEntry(void);
 #pragma push
 #pragma cplusplus on
 struct WheelMtx {
@@ -1350,7 +1350,7 @@ extern "C" void initWheelObject(WheelObject *wheel, const WheelDesc *desc) {
     ((void (*)(void *, const void *))copyTransformFields)(wheel, desc);
     wheel->desc = *desc;
     if (desc->hasEntry != 0) {
-        wheel->handle = ((int (*)(int, int))fn_801F1848)(desc->carId, desc->wheelId);
+        wheel->handle = ((int (*)(int, int))getWheelEntry)(desc->carId, desc->wheelId);
     } else {
         wheel->handle = 0;
     }
