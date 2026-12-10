@@ -22,7 +22,7 @@ void fn_801BDA74(s32, void *);
 void fn_80252B88(s32);
 void fn_802526E0(void *);
 void fn_801BE400(s32, void *, f32);
-void fn_80252C90(void);
+void runVehicleSimStep(void);
 void Abend_Log(const char *, const char *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -199,7 +199,7 @@ extern double lbl_805639F0;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_80252C90(void)
+void runVehicleSimStep(void)
 {
   int a;
   int b;
@@ -317,7 +317,7 @@ extern void fn_801BE400(s32, void *, f32);
 extern f32 lbl_805639E8;
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8;
 extern u8 lbl_8055F310;
-extern void fn_80252C90(void);
+extern void runVehicleSimStep(void);
 extern void Abend_Log(const char *, const char *);
 extern const char lbl_803447A8[];
 extern const char lbl_8055C120;
@@ -333,7 +333,7 @@ extern const char lbl_8055C120;
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Run the vehicle simulation in fixed steps.  The frame time, scaled by
- * kSimTimeScale, is banked in gSimTimeOwed and one step (fn_80252C90, which
+ * kSimTimeScale, is banked in gSimTimeOwed and one step (runVehicleSimStep, which
  * advances every vehicle and refreshes the camera table from it) is run for
  * every kSimStep still owed.  Should that come to more than kSimMaxSteps, the
  * game is running too slowly to keep up: the "minworld: loop timeout!" warning
@@ -346,7 +346,7 @@ void stepVehicleSimulation(f32 dt) {
     s32 steps = 0;
     gSimTimeOwed += kSimTimeScale * dt;
     while (gSimTimeOwed > threshold) {
-        fn_80252C90();
+        runVehicleSimStep();
         steps++;
         gSimTimeOwed -= step;
         if (steps > kSimMaxSteps) {
@@ -442,5 +442,5 @@ void fn_801BDA74(s32, void *);
 void fn_80252B88(s32);
 void fn_802526E0(void *);
 void fn_801BE400(s32, void *, f32);
-void fn_80252C90(void);
+void runVehicleSimStep(void);
 void Abend_Log(const char *, const char *);
