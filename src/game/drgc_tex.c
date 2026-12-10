@@ -308,7 +308,7 @@ void drApplyTexDescState(void *arg0, const void *arg1)
 
 #pragma push
 #pragma dont_inline on
-void fn_802D78D4(void *arg0, void *arg1, unsigned int arg2, unsigned int arg3)
+void convertPaletteToCluts(void *arg0, void *arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned short __repair_narrow_0;
   union Pixel
@@ -398,7 +398,7 @@ copied_name:
     *((char *)texture + 0xCC) = 1;
     *(int *)((char *)texture + 0xD8) = palSrc;
     *(int *)((char *)texture + 0x74) = palBytes;
-    fn_802D78D4(*(void **)((char *)texture + 0x70), dst, palSrc, count);
+    convertPaletteToCluts(*(void **)((char *)texture + 0x70), dst, palSrc, count);
     DCFlushRange(*(void **)((char *)texture + 0x70), *(unsigned int *)((char *)texture + 0x74));
     GXInitTlutObj((char *)texture + 0x64, *(void **)((char *)texture + 0x70), 1, (unsigned short)count);
     *(int *)((char *)texture + 0xC8) = palBytes;
@@ -1003,7 +1003,7 @@ extern void GXInitTexObjWrapMode(void *, int, int);
 extern void GXLoadTexObj(void *, int);
 extern void DCFlushRange(void *, unsigned int);
 extern unsigned int GXGetTexObjTlut(void *);
-extern void fn_802D78D4(void *, void *, unsigned int, unsigned int);
+extern void convertPaletteToCluts(void *, void *, unsigned int, unsigned int);
 extern void GXInvalidateTexAll(void);
 extern void fn_802D9230(void *);
 /* Re-apply the active environment-map texture after a GX state reset: rebind
@@ -1040,7 +1040,7 @@ void setLightmapTexture(void *lightmap) {
 
 /* Push a freshly created drgc texture out to memory so GX can read it: flush the
  * texel image, re-split the source RGBA8888 palette into the record's RGB565
- * and alpha CLUTs when it has one (fn_802D78D4, entry count from the primary
+ * and alpha CLUTs when it has one (convertPaletteToCluts, entry count from the primary
  * tlut object) and flush both palettes, then invalidate GX's whole texture
  * cache.  DRTEXPLACEHOLDER (drCreateTexture) calls it on whatever its format
  * creator returned, including the 0 it returns on an unknown format. */
@@ -1052,7 +1052,7 @@ void drFlushTexture(void *record) {
         DCFlushRange((void *)texelAddr, tex->texelSize);
     }
     if (tex->rgbClut != 0 && tex->rgbClutSize != 0) {
-        fn_802D78D4(tex->rgbClut, tex->alphaClut, (unsigned int)tex->srcClut,
+        convertPaletteToCluts(tex->rgbClut, tex->alphaClut, (unsigned int)tex->srcClut,
                     GXGetTexObjTlut(&tex->tlutObj) & 0xFFFF);
         DCFlushRange(tex->rgbClut, tex->rgbClutSize);
     }
