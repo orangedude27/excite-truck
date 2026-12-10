@@ -2048,12 +2048,13 @@ extern "C" void playUiSound(s32 groupIndex) {
         void *objects[4];
     };
     s32 slotIndex;
-    struct Entry *table;
+    struct Entry *groups;
     s32 entryOffset;
-    void *object;
-    f32 targetScale;
-    /* Advance the rotating slot for the given group and apply the current
-     * scaled value to that slot's object, if present. */
+    void *sound;
+    f32 scaledVolume;
+    /* Play the UI sound of group `groupIndex` if the sound manager is up:
+     * advance the rotating emitter slot and give that slot's sound object the
+     * group's scaled volume. */
     if (hasSoundManager() == 0)
         return;
     slotIndex = sUiSoundSlot + 1;
@@ -2063,18 +2064,18 @@ extern "C" void playUiSound(s32 groupIndex) {
         sUiSoundSlot = 0;
     }
     entryOffset = groupIndex * 0x18;
-    table = (struct Entry *)gUiSoundGroups;
-    object = table[groupIndex].objects[slotIndex];
-    if (object == 0)
+    groups = (struct Entry *)gUiSoundGroups;
+    sound = groups[groupIndex].objects[slotIndex];
+    if (sound == 0)
         return;
-    targetScale = *(f32 *)((u8 *)table + entryOffset + 4) * getEffectiveMasterVolume();
-    if (targetScale != *(f32 *)((char *)object + 8)) {
-        *((u8 *)object + 0x4D) = 1;
-        *(f32 *)((char *)object + 8) = targetScale;
+    scaledVolume = *(f32 *)((u8 *)groups + entryOffset + 4) * getEffectiveMasterVolume();
+    if (scaledVolume != *(f32 *)((char *)sound + 8)) {
+        *((u8 *)sound + 0x4D) = 1;
+        *(f32 *)((char *)sound + 8) = scaledVolume;
     }
-    *((u8 *)object + 0x49) = 1;
-    *((u8 *)object + 0x4B) = 0;
-    *((u8 *)object + 0x4A) = 0;
+    *((u8 *)sound + 0x49) = 1;
+    *((u8 *)sound + 0x4B) = 0;
+    *((u8 *)sound + 0x4A) = 0;
 }
 
 #pragma push
