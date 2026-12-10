@@ -68,7 +68,29 @@ typedef struct BallBody {
     /* 0x1FC */ u8 needsReposition;
     /* 0x1FD */ u8 enabled;
     /* 0x1FE */ u8 placed;
+    /* 0x1FF */ u8 pad1FF;
+    /* 0x200 */ Vec spawnPosA;    /* position copy handed to a sound emitter */
+    /* 0x20C */ Vec spawnPosB;    /* second position copy handed to a sound emitter */
+    /* 0x218 */ void *sound0;     /* owned sound emitters; destroyBallBody deletes these */
+    /* 0x21C */ void *sound1;
+    /* 0x220 */ void *sound2;
+    /* 0x224 */ f32 field224[3];  /* copied from the spawn params at setup */
 } BallBody;
+
+/* Spawn configuration handed to setupBallBody: which object to follow, the
+ * ball's physical sizes, and three floats copied onto the body. Only fields
+ * this file uses are named. */
+typedef struct BallSpawnParams {
+    u8  pad00[0x18];
+    s32 targetId;    /* 0x18 */
+    f32 scale0x20;   /* 0x20 */
+    f32 scale0x24;   /* 0x24 */
+    f32 radius0x28;  /* 0x28 */
+    f32 height0x2C;  /* 0x2C */
+    u8  enabled;     /* 0x30 */
+    u8  pad31[0x03];
+    f32 field34[3];  /* 0x34 */
+} BallSpawnParams;
 
 /* A Vec handed to the ground query fn_801E9E30 as the three words it reads. */
 typedef struct WordVec3 { s32 x, y, z; } WordVec3;
