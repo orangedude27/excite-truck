@@ -1077,14 +1077,14 @@ void fn_8018381C(void *arg0) {
     fn_801838C8(arg0);
 }
 
-#pragma push
-#pragma processor 750
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
 extern void updateVehicleScale(void *, float), fn_80189C64(void *), fn_8018B0D0(void *, int);
 extern int fn_801BF1B8(int, int), isReplayPlayback(void);
 extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), fn_8013605C(void *);
 extern void *fn_801B2ED0(int);
 extern void *memset(void *, int, unsigned long);
+#pragma push
+#pragma processor 750
 void fn_801838C8(void *arg0)
 {
   char *p = (char *) arg0;
