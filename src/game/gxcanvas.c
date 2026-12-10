@@ -856,63 +856,61 @@ extern const char lbl_8034B100[];
 #pragma push
 #pragma scheduling 603
 void fn_802C3F00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 sp1C, sp18, sp14, sp10, spC, sp8;
-    u8 *sourceObj, *targetObj;
+    s32 width, height, dstY, dstX, srcY, srcX;
     u32 *src;
-    s16 *dst;
-    s32 format, skipSrc, skipDst, i;
-    u8 formatByte;
+    u16 *dst;
     u32 pixel;
+    s32 format, skipSrc, skipDst, i;
 
-    sourceObj = (u8 *)arg0;
-    targetObj = (u8 *)arg5;
-    sp8 = arg1;
-    spC = arg2;
-    sp10 = arg6;
-    sp14 = arg7;
-    sp1C = arg3 - arg1;
-    sp18 = arg4 - arg2;
-    if (fn_802C3170(targetObj, &sp10, &sp14, &sp8, &spC, &sp1C, &sp18) != 0) {
-        src = (u32 *)fn_802C3060(sourceObj, sp8, spC);
-        dst = (s16 *)fn_802C3044(targetObj, sp10, sp14);
-        formatByte = *(u8 *)targetObj;
-        skipSrc = (*(s32 *)(sourceObj + 0x10) - sp1C * 4) / 4;
-        format = (s8)formatByte;
-        skipDst = (*(s32 *)(targetObj + 0x10) - sp1C * 2) / 2;
+    srcX = arg1;
+    srcY = arg2;
+    dstX = arg6;
+    dstY = arg7;
+    width = arg3 - arg1;
+    height = arg4 - arg2;
+    if (gxCanvasClipBlitRect((void *)arg5, &dstX, &dstY, &srcX, &srcY, &width, &height) != 0) {
+        src = (u32 *)gxCanvasGetPixelAddr32((void *)arg0, srcX, srcY);
+        dst = (u16 *)gxCanvasGetPixelAddr((void *)arg5, dstX, dstY);
+        {
+            u8 fb = *(u8 *)arg5;
+            skipSrc = (((GxCanvas *)arg0)->rowBytes - width * 4) / 4;
+            format = (s8)fb;
+            skipDst = (((GxCanvas *)arg5)->rowBytes - width * 2) / 2;
+        }
         if (format == 3) {
+            s32 srcAdd = skipSrc * 4;
+            s32 dstAdd = skipDst * 2;
             s32 i;
             do {
-                i = sp1C;
+                i = width;
                 do {
-                    pixel = *src += 1;
-                    i--;
+                    pixel = *src++;
                     {
-                        s32 part = ((pixel >> 6) & 0x3E0) |
-                                   ((((s32)(u8)(pixel >> 8) >> 3) << 10) & 0x7C00);
-                        *dst = (s16)(((s32)(u8)pixel >> 3) | part);
+                        s32 r = (u8)(pixel >> 16);
+                        s32 g = (u8)(pixel >> 8);
+                        s32 b = (u8)pixel;
+                        i--;
+                        *dst++ = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
                     }
-                    dst++;
                 } while (i > 0);
-                src += skipSrc;
-                dst += skipDst;
-                sp18--;
-            } while (sp18 > 0);
+                src = (u32 *)((u8 *)src + srcAdd);
+                dst = (u16 *)((u8 *)dst + dstAdd);
+                height--;
+            } while (height > 0);
         } else if (format == 4) {
             do {
-                i = sp1C;
+                i = width;
                 do {
                     pixel = *src++;
                     i--;
-                    *dst++ = (s16)((((pixel >> 8) & 0xF800 & ~0x7E0) |
-                        ((pixel >> 5) & 0x7E0) & ~0x1F) |
-                        ((pixel >> 3) & 0x1F));
+                    *dst++ = (u16)(((pixel >> 8) & 0xF800) | ((pixel >> 5) & 0x7E0) | ((pixel >> 3) & 0x1F));
                 } while (i > 0);
                 src += skipSrc;
                 dst += skipDst;
-                sp18 -= 1;
-            } while (sp18 > 0);
+                height--;
+            } while (height > 0);
         } else {
-            fn_802E317C((char *)lbl_8034B100, *(s8 *)sourceObj);
+            Abend_Panic(lbl_8034B100, (s32)*(s8 *)arg0, format);
         }
     }
 }
