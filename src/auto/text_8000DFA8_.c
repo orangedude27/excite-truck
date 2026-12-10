@@ -2568,7 +2568,6 @@ extern s32 fn_8000DFA8(s32);
 extern s32 fn_8000DFC0(s32);
 extern s32 fn_8000E2D8(s32);
 extern s32 fn_8000E338(s32);
-extern void fn_8000DFD8(void *, s32, f32, f32);
 extern void fn_8000E15C(void *, s32, f32, f32);
 extern f32 fn_80011DEC(s32);
 extern f32 fn_80011E34(void);
