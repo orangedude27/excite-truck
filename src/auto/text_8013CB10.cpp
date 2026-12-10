@@ -4072,14 +4072,18 @@ extern "C" void fn_80143128(u8 *obj) {
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
+/* Fill the zone-system summary buffer `out`: the header holds the entry count
+   (self+0xBC), the match target (self+0x130) and two flag bytes (+0xC = 0, +0xD from
+   vtable slot 0x24), then one 0x14-byte record per racer slot: the slot's racer-state
+   word (+4, via getDeitySlot(i)->v10()) and the zone entry's score word (+0x10C of
+   the 0x12C-byte entry in the table at self+0xB8). */
 extern "C" void fillZoneEntrySummary(u8 *self, u8 *out) {
     class TObj10Local {
     public:
         virtual void d0();
         virtual void d1();
-        virtual u8 *v10();
+        virtual u8 *v10();  /* vtable +0x10: the slot's racer-state block */
     };
-    /* Copies header/state fields into out and serializes per-entry data for each element (count at +0xBC, stride 0x12C/0x14) using getDeitySlot entry info and table at +0xB8. */
     *(s32 *)out = *(s32 *)(self + 0xBC);
     *(s32 *)(out + 4) = *(s32 *)(self + 0x130);
     *(u8 *)(out + 0xD) = ((TObj24 *)self)->v24();
