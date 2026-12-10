@@ -458,11 +458,11 @@ void fn_8028E58C(void *emitter, int posA, float *basePos, float angle) {
     fn_8028FAE4(emitter, posA, basePos, angle);
 }
 
-extern void fn_8028FC40(void *, int, float *, float);
+extern void emitJitteredEffectEntry(void *, int, float *, float);
 /* Forwarder: emit a particle from the emitter when its index range and probability
-   allow it, applying the given angle offset (fn_8028FC40). */
+   allow it, applying the given angle offset (emitJitteredEffectEntry). */
 void emitEffectEntryJittered(void *emitter, int param, float *basePos, float angleOffset) {
-    fn_8028FC40(emitter, param, basePos, angleOffset);
+    emitJitteredEffectEntry(emitter, param, basePos, angleOffset);
 }
 
 #pragma push
@@ -1292,7 +1292,7 @@ extern float randFloatBetween(float, float);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Emits an effect at a computed position when the emitter is active and its index has changed. */
-void fn_8028FC40(void *emitter, int param, float *basePos, float angleOffset) {
+void emitJitteredEffectEntry(void *emitter, int param, float *basePos, float angleOffset) {
     extern void appendParticleEntry(void *, int, float *, float, float);
     float pos[3];
     float range;
