@@ -54,7 +54,7 @@ extern void HomeMenu_applySavedFade(s32);
 extern s32 lbl_8055ED14;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern s8 lbl_8055ED18;
+extern s8 sTexturesLoaded;
 extern s32 lbl_8055ED1C;
 extern f32 lbl_80563130;
 struct lbl_80488B88_t { s32 w[12]; };
@@ -715,7 +715,7 @@ void fn_80203C50(unsigned int arg0)
   lbl_8048897C_entry *entries;
   s32 resource;
   lbl_8055ED14 = arg0;
-  lbl_8055ED18 = 1;
+  sTexturesLoaded = 1;
   if (arg0 == 1)
   {
     first = base + 0xC;
@@ -768,7 +768,7 @@ void releaseCachedResources(void) {
     s32 savedResource;
 
     savedResource = sShadowMapTexture;
-    *(volatile u8 *)&lbl_8055ED18 = 0;
+    *(volatile u8 *)&sTexturesLoaded = 0;
     if (savedResource != -2) {
         freeTextureSlot();
         sShadowMapTexture = -2;
