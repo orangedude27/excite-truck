@@ -108,7 +108,7 @@ extern "C" void *lbl_8033EA90[];
 extern "C" char lbl_8055B880;
 #pragma pop
 extern "C" void *lbl_8033E3D4[];
-extern "C" void *lbl_8033DF30[];
+extern "C" void *TopTabDisplayVTable[];
 extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 fn_8022D1B4(const char *);
 extern "C" const char lbl_8033D940[];
@@ -9058,7 +9058,7 @@ extern "C" void fn_80227DE8(void *self) {
 
     ((void *(*)(void *, void *))fn_80218F80)(widget, descriptor);
     *(s32 *)((u8 *)widget + 0x248) = stringTable;
-    *(void **)widget = lbl_8033DF30;
+    *(void **)widget = TopTabDisplayVTable;
     *(s32 *)((u8 *)widget + 0x24C) = labelOverride;
     resource = *(s32 *)((u8 *)descriptor + 0xB0);
     *(u8 *)((u8 *)widget + 0x244) = (s8)((resource - 1) == 0);
@@ -9080,7 +9080,7 @@ extern "C" void fn_80227DE8(void *self) {
 extern "C" void *destructTopTabDisplay(void *obj, s32 shouldFree) {
     if (obj != 0) {
         s32 resource0 = *(s32 *)((u8 *)obj + 0x250);
-        *(void **)obj = lbl_8033DF30;
+        *(void **)obj = TopTabDisplayVTable;
         if (resource0 != 0) {
             releaseFontBlock((void *)resource0);
         }
@@ -10132,7 +10132,7 @@ extern "C" void fn_802299FC(void *arg0) {
              *(s32 *)((u8 *)arg0 + 0x250), currentValue, rangeLength, convertedStart);
 }
 
-extern "C" void *lbl_8033DF30[];
+extern "C" void *TopTabDisplayVTable[];
 extern "C" void *lbl_8033DEAC[];
 extern "C" void releaseFontBlock(void *);
 extern "C" void fn_80227C9C(s32, f32, f32, f32, f32);
