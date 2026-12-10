@@ -62,7 +62,7 @@ public:
 };
 #pragma cplusplus off
 #pragma pop
-extern float fn_801660C0(void);
+extern float GetPlayerProgressTimer(void);
 extern int *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(int);
 extern void fn_80165FAC(void);
@@ -389,7 +389,7 @@ void GetPlayerRacerObject(void) {
 #pragma processor 750
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
-float fn_801660C0(void) {
+float GetPlayerProgressTimer(void) {
     class RacerObject {
     public:
         virtual void v0();
@@ -786,7 +786,7 @@ extern "C" void fn_80166A24(void)
   {
     lbl_8055E31C *= fn_80166274();
   }
-  lbl_8055E320 = fn_801660C0();
+  lbl_8055E320 = GetPlayerProgressTimer();
   if (((int (*)(void)) fn_8016616C)() && (!wasActive))
   {
     if (lbl_8055E328 != 0)
@@ -1336,7 +1336,7 @@ void fn_80167684(float arg0) {
      * (based on orbit/turtle timing thresholds in lbl_8042FE38 and current progress). */
     float temp_f31;
     if (!lbl_8055E32B && arg0 < *(float *)((char *)&lbl_8042FE38 + 0x5C)) {
-        temp_f31 = (lbl_8055E324 - fn_801660C0()) / *(float *)((char *)&lbl_8042FE38 + 0x60);
+        temp_f31 = (lbl_8055E324 - GetPlayerProgressTimer()) / *(float *)((char *)&lbl_8042FE38 + 0x60);
         if (temp_f31 > arg0) {
             Abend_Log(lbl_8032FF8C);
             Abend_Log(lbl_8032FFC4, arg0, temp_f31);
