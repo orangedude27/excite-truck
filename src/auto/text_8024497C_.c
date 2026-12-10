@@ -133,6 +133,16 @@ void fn_80244C50(void) { loadCarClassObjects(); }
  * manager and null its global).  Pairs with fn_80244C50, which loads it. */
 void fn_80244C54(void) { fn_8013C8B8(); }
 
+/* The window's fields, read through these offsets; the game's symbols cannot
+ * be named, so these accessors are what the code uses. */
+#define unl_screen_x(w)   (*(int *)((char *)(w) + 0x04)) /* window origin, screen pixels */
+#define unl_screen_y(w)   (*(int *)((char *)(w) + 0x08))
+#define unl_width(w)      (*(int *)((char *)(w) + 0x0C)) /* width of a row */
+#define unl_count(w)      (*(int *)((char *)(w) + 0x18)) /* entries in the list */
+#define unl_top(w)        (*(int *)((char *)(w) + 0x1C)) /* index of the top row */
+#define unl_font(w)       (*(int *)((char *)(w) + 0xB0)) /* "uifnt.gtx" */
+#define unl_icon_img(w)   (*(int *)((char *)(w) + 0xB4)) /* "chcklock.img" */
+
 /* Handle a seek/index command: record the current kernel timer tick into the state's
  * timestamp slot for command 0x126 (decrement index) or 0x128 (increment index),
  * then clamp the index at +0x1C to the range [0, *(s32*)(state+0x18) - 3].
