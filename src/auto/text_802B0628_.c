@@ -23,7 +23,7 @@ extern void DrawList_ResetAndBeginMode2();
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802DBF00(void);
 extern void CpuLight_ResetFrameState(void);
-extern void fn_802DC078(int, int, int, int, int, int);
+extern void drawLitBillboardBatch(int, int, int, int, int, int);
 extern void fn_802BB0FC(int, int);
 extern void fn_802BB3B8(int, int);
 
@@ -668,7 +668,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
 #pragma opt_lifetimes off
 /* Render/dispatch pass for this manager's cached entries: set up the active
  * path (single or alternate based on gDebugAltDrawPath), walk each slot group and
- * submit non-empty node records to fn_802DC078, then tear down and run the
+ * submit non-empty node records to drawLitBillboardBatch, then tear down and run the
  * post-pass callbacks. */
 /* Draw all CPU-lit billboard batches for a material set: set up lighting and texture state, walk each slot group's node lists and submit non-empty records to the batch drawer, then restore state and run the post-pass callbacks. */ void drawLitBillboardPass(void *materialSet) {
     int recordCount;
@@ -718,7 +718,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                     for (node = (int *)fn_802B1B10(slot); node != 0; node = (int *)node[3]) {
                         recordCount = fn_802B1B08(node);
                         if (recordCount > 0) {
-                            fn_802DC078(cacheBase, cacheCount, fn_802B1AF8(node, 0), recordCount, isFirstInGroup, slotGroupIndex);
+                            drawLitBillboardBatch(cacheBase, cacheCount, fn_802B1AF8(node, 0), recordCount, isFirstInGroup, slotGroupIndex);
                         }
                     }
                 }
