@@ -709,11 +709,15 @@ void initGraphicsSubsystem(void) {
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
     extern void Abend_Log(const char *, ...);
-    int negative;
+    int minusOne;
     int zero = 0;
-    char *base = gxMessageStrings;
+    char *msgBase = gxMessageStrings;
     void *buffer;
-    int size;
+    int texSize;
+    /* Bring up the graphics subsystem once at kernel init: clear the GX frame/texture
+     * state words, configure VI and the render mode, allocate the dynamic-data,
+     * record-table and work-memory buffers, initialize GX and the screen texture,
+     * install the reset/pre-retrace/DVD callbacks, then show the loading screen. */
     lbl_8055FD7C = zero;
     gBlackFrameCountdown = 3;
     gViFrameCount = zero;
@@ -731,25 +735,25 @@ void initGraphicsSubsystem(void) {
     fn_80127468();
     fn_801282EC(0x20);
     fn_801282F4();
-    gGxDynamicData = (unsigned long)operatorNewArray((void *)0x177000, base + 0x2A4);
+    gGxDynamicData = (unsigned long)operatorNewArray((void *)0x177000, msgBase + 0x2A4);
     gGxDynamicOffset = zero;
-    buffer = operatorNewArray((void *)0x26010, base + 0x2B0);
+    buffer = operatorNewArray((void *)0x26010, msgBase + 0x2B0);
     gGxRecordTable = constructNewArray(buffer, fn_802CF830, 0, 0x4C, 0x800);
     gGxRecordIndex = zero;
     fn_802D8D1C();
     fn_80127468();
-    buffer = operatorNewArray((void *)0x300000, base + 0x2BC);
+    buffer = operatorNewArray((void *)0x300000, msgBase + 0x2BC);
     gGxWorkMemory = buffer;
     gGxInitResult = GXInit((int)buffer, 0x300000);
     drVertexFormatCacheInit();
     fn_802CF850();
     fn_80127468();
-    Abend_Log(base + 0x2C8);
+    Abend_Log(msgBase + 0x2C8);
     gxSetViewportFromRenderTarget();
-    Abend_Log(base + 0x2E0);
+    Abend_Log(msgBase + 0x2E0);
     fn_80127468();
     HomeMenu_endFrame();
-    Abend_Log(base + 0x2FC);
+    Abend_Log(msgBase + 0x2FC);
     fn_80127468();
     ((void (*)(void))gxRegisterResetCallback)();
     fn_802DACD4();
@@ -759,11 +763,11 @@ void initGraphicsSubsystem(void) {
     BoneHandleAlloc_init();
     fn_802CFF5C((void *)0x17);
     setRequestedBlendMode(lbl_8055FD0A);
-    negative = -1;
-    gGxDirtyStateMask = (void *)negative;
-    size = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
+    minusOne = -1;
+    gGxDirtyStateMask = (void *)minusOne;
+    texSize = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
     fn_801282EC(0x20);
-    buffer = operatorNewArray((void *)size, base + 0x30C);
+    buffer = operatorNewArray((void *)texSize, msgBase + 0x30C);
 #pragma small_data off
     gGxScreenTexBuffer = (unsigned long)buffer;
     GXInitTexObj(&gGxScreenTexBuffer + 1, buffer, 0x280, 0x1C0, 1, 0, 0, 0);
@@ -772,7 +776,7 @@ void initGraphicsSubsystem(void) {
     GXLoadLightObjIndx(gxDrawDoneCallback);
     fn_802D37E4();
     createBlurTexture();
-    gGxTimeoutTimeMs = negative;
+    gGxTimeoutTimeMs = minusOne;
     fn_80127468();
     addBgCallback(monitorDvdDriveAndPower, &lbl_8055D104);
     drawLoadingScreen();
