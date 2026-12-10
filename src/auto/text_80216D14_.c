@@ -250,7 +250,7 @@ extern void fn_80128668(void *);
 extern "C" void updateUiGroupWidgetsAndNotify(void *menuGroup) {
     register char *widgetSlot = (char *)menuGroup;
     register char *self = (char *)menuGroup;
-    register int i = 0;
+    register int index = 0;
     Fn8021734CEntry *object;
     void *source;
     long value;
@@ -267,9 +267,9 @@ loop:
         markUiAnimeFlag(value);
     }
     widgetSlot += 4;
-    i++;
+    index++;
 check:
-    if (i < *(int *)(self + 0x430))
+    if (index < *(int *)(self + 0x430))
         goto loop;
     callback = *(void (**)(void))(self + 0x438);
     if (callback != 0)
