@@ -2291,7 +2291,7 @@ extern "C" u8 lbl_8055EC40;
 /* One node of the batched object ("GOB") list chained through `next`, beside
  * the two StaticGob lists in staticGobList and staticGobListDrawLast.  Only the fields
  * the draw passes read are named; the rest is handled by the code that builds
- * and destroys the node (its destructor is fn_801FC674). */
+ * and destroys the node (its destructor is destroyBatchedGob). */
 struct BatchedGob {
     void *vtable;        // +0x00 the node's vtable, lbl_8033B588
     f32 world[12];       // +0x04 3x4 world matrix the model is drawn at
@@ -3435,7 +3435,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_801EACF8(void *, s32);
 void fn_80128668(void *);
 #pragma small_data off
 /* Destroy this object: set its vtable, unlink it from the global list, release its owned resource/id, run base destruction, and optionally free it. */
-extern "C" void *fn_801FC674(void *arg0, s32 shouldDelete) {
+extern "C" void *destroyBatchedGob(void *arg0, s32 shouldDelete) {
     void **link;
     void *next;
     if (arg0 != 0) {
