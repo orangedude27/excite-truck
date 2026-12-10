@@ -801,7 +801,7 @@ int fn_801787B4(void *arg0)
     extern s32 s_optionFlags;
     extern float lbl_80561B5C;
     extern float lbl_80561B68;
-    extern float lbl_80561B6C;
+    extern float animLerpBase;
     extern float animLerpFraction;
     extern double lbl_80561B70;
     char *tbl = sMessagePool;
@@ -855,7 +855,7 @@ int fn_801787B4(void *arg0)
         *((u8 *)p + 0x14) = 1;
         return lbl_8055E3BD ? 1 : ip;
     }
-    animLerpFraction = lbl_80561B6C;
+    animLerpFraction = animLerpBase;
     flag = ((s_optionFlags & 1) != 0 && (s_optionFlags & 0x600) != 0) ? 1 : 0;
     if (flag != 0) {
         *((u8 *)p + 0x14) = 1;
@@ -1731,7 +1731,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     extern int raceCarCount;
     extern void *activeRacerCount;
     extern float animLerpFraction;
-    extern float lbl_80561B6C;
+    extern float animLerpBase;
     extern float sCurrentGameTime;
     class Element {
     public:
@@ -1791,7 +1791,7 @@ extern "C" void *updateRaceStateBuffer(void) {
         float diff;
         float center;
         top = animLerpFraction;
-        bottom = lbl_80561B6C;
+        bottom = animLerpBase;
         scale = lbl_80561B60;
         diff = top - bottom;
         center = sCurrentGameTime;
@@ -1815,7 +1815,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     return p;
 }
 #pragma pop
-extern float lbl_80561B6C;
+extern float animLerpBase;
 extern float animLerpFraction;
 extern char s_floatEpsilon[];
 #pragma push
@@ -1833,10 +1833,10 @@ void fn_80179AF4(void *arg0, int arg1)
   };
   extern char s_floatEpsilon[];
   extern float animLerpFraction;
-  extern float lbl_80561B6C;
+  extern float animLerpBase;
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
-  float base = lbl_80561B6C;
+  float base = animLerpBase;
   float top = animLerpFraction;
   float delta = top - base;
   float temp2;
