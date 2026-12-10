@@ -1661,7 +1661,10 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
     }
 }
 
+#pragma push
+#pragma processor gekko
 #pragma scheduling on
+#pragma opt_lifetimes on
 void fn_802C74D8(int arg0, void *arg1, int arg2) {
     struct LocalResult {
         unsigned char status;
@@ -1676,10 +1679,10 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
     float *input;
     int a2 = arg2;
     void *a1 = arg1;
-    struct ModelInstance *inst = (struct ModelInstance *)MRModel_GetInstance(arg0);
-    rot = (float *)((char *)*(struct GroupList * volatile *)&inst->groups + 0x20);
+    void *inst = MRModel_GetInstance(arg0);
+    rot = (float *)((char *)*(void * volatile *)((char *)inst + 4) + 0x20);
     out = local.vector;
-    entry = inst->groups;
+    node = *(void **)((char *)inst + 4); entry=(void *)node;
     input = (float *)a1;
     if (out == rot) {
         float x, y, z;
@@ -1725,7 +1728,7 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
         out[1] = ty;
         out[2] = tz;
     }
-    if (isPointInViewVolume(local.vector, &local.status, &local.scalar, *(float *)((char *)*(void **)((char *)inst + 4) + 0x1C))) {
+    if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)inst + 4) + 0x1C), local.vector, &local.status, &local.scalar)) {
         if ((u8)gModelBatchActive != 0) {
             int i_a1;
             node = fn_802C5EFC(a2);
@@ -1746,6 +1749,7 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
         }
     }
 }
+#pragma pop
  extern void fn_802DABA4(const float *);
 /* Forward the caller's six-float model transform to fn_802DABA4, which
  * scales it into a 12-float array and queues it as a draw record.  It is a
