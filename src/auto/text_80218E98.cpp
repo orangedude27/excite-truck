@@ -6321,7 +6321,7 @@ extern f32 lbl_8056351C;
 extern f64 lbl_80563520;
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *constructCircleListWidget(void *resource, void *params, s32 resourceId) {
+/* Construct the "Widget CircleList" UI resource: run the base widget constructor, install this class's vtable, load the list's font texture from the name in params, then copy the font block and metric fields into it. */ extern "C" void *constructCircleListWidget(void *widget, void *params, s32 resourceId) {
 #define initBase          fn_80218F80
 #define loadFont          loadFontTexture
 #define panic             Abend_Panic
@@ -6330,19 +6330,19 @@ extern "C" void *constructCircleListWidget(void *resource, void *params, s32 res
     /* Construct a "Widget CircleList" memory-card resource: run the base object
      * constructor, install this class's vtable, load the list's font texture from
      * the name in params, then copy the font block and metric fields into it. */
-    ((void *(*)(void *, void *))initBase)(resource, params);
-    *(s32 *)((u8 *)resource + 0x244) = resourceId;
-    *(void **)resource = gCircleListVtable;
-    s32 fontBlock = loadFont((s32)params + 0x40);
-    *(s32 *)((u8 *)resource + 0x248) = fontBlock;
-    if (fontBlock == 0) {
+    ((void *(*)(void *, void *))initBase)(widget, params);
+    *(s32 *)((u8 *)widget + 0x244) = resourceId;
+    *(void **)widget = gCircleListVtable;
+    s32 fontHandle = loadFont((s32)params + 0x40);
+    *(s32 *)((u8 *)widget + 0x248) = fontHandle;
+    if (fontHandle == 0) {
         panic(sInvalidFontMsg, (char *)params + 0x40);
     }
-    *(s32 *)((u8 *)resource + 0x24C) = *(s32 *)((u8 *)params + 0xA0);
+    *(s32 *)((u8 *)widget + 0x24C) = *(s32 *)((u8 *)params + 0xA0);
     f32 fontMetric = *(u32 *)((u8 *)params + 0x9C);
-    *(f32 *)((u8 *)resource + 0x254) = 0.2094f;
-    *(f32 *)((u8 *)resource + 0x250) = fontMetric;
-    return resource;
+    *(f32 *)((u8 *)widget + 0x254) = 0.2094f;
+    *(f32 *)((u8 *)widget + 0x250) = fontMetric;
+    return widget;
 #undef sInvalidFontMsg
 #undef gCircleListVtable
 #undef panic
