@@ -1108,12 +1108,12 @@ s32 fn_8001CE74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  * from the highest key down and entries of one key from the best score down; a
  * score is smaller-is-better on "excite" contests, which rank a finish time,
  * and larger-is-better on every other contest type. */
-s32 findContestRankInsertIndex(void *arg0, s32 contestIdx, s32 key, f32 score) {
+s32 findContestRankInsertIndex(void *record, s32 contestIdx, s32 key, f32 score) {
     struct ContestEntry *contest = (struct ContestEntry *)getContestSlotEntry(contestIdx);
-    s32 count = ((struct StatRecord *)arg0)->entryCount;
+    s32 count = ((struct StatRecord *)record)->entryCount;
     s32 i;
-    for (i = 0; i < count; arg0 = (u8 *)arg0 + 0x14, i++) {
-        struct StatEntry *entry = (struct StatEntry *)((u8 *)arg0 + 8);
+    for (i = 0; i < count; record = (u8 *)record + 0x14, i++) {
+        struct StatEntry *entry = (struct StatEntry *)((u8 *)record + 8);
         s32 entryKey;
         if (entry->name == 0) break;
         entryKey = entry->key;
