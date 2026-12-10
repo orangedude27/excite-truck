@@ -3257,7 +3257,7 @@ enum StreamSlotState {
 // Double-buffered streaming reader over a resource file ("ResourceStream"), 0x2C
 // bytes. The slots read the file ahead in chunks of `size` bytes into the buffer
 // of 2 * size bytes made by fn_8012EC90; runResourceStreamPrefetch runs the machine each frame
-// and fn_8012EFB0 takes bytes out of a ready chunk at `boundary`.
+// and readResourceStream takes bytes out of a ready chunk at `boundary`.
 struct ResourceStream {
     s32 size;                                  // +0x00 bytes of the file one slot holds
     ResourceStreamEntry entries[STREAM_SLOT_COUNT];  // +0x04 the prefetch slots
@@ -3409,7 +3409,7 @@ next_slot:
 #pragma pop
 
 /* Reads bytes from the current buffered stream chunk if available; advances read position on success. */
-extern "C" s32 fn_8012EFB0(void *stream, void *dst, s32 length) {
+extern "C" s32 readResourceStream(void *stream, void *dst, s32 length) {
     s32 pos = *(s32 *)((u8 *)stream + 0x28);
     s32 i;
     if (pos + length >= *(s32 *)((u8 *)stream + 0x24)) return 0;
