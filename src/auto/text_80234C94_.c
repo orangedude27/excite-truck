@@ -9,6 +9,10 @@ extern int RegisterTextureByName(const char *, int);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80128668(void *);
+/* Free a C++ "new" block (MemFreeRing allocation source 3); pairs with freeNewArrayBlock.
+   The global rename to freeNewBlock is blocked by the stale function index (phantom
+   build target text_800D86F0.o, see the note in text_801AE600_.c), so use this alias. */
+#define freeNewBlock fn_80128668
 static inline void CopyStr_8023512C(char *dst, const char *src, int n) {
     unsigned char c;
     goto body;
