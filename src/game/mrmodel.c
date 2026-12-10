@@ -2007,8 +2007,11 @@ void fn_802D754C(void);
 /* Tail-call alias: forwards the game-mode flag bit (in r3) to fn_802D754C, which stores it to a global. */
 void fn_802C7ADC(void) { fn_802D754C(); }
 
-#pragma opt_propagation off
-void fn_802C7AE0(int arg0, void *arg1, int arg2, float farg0) {
+#pragma push
+#pragma processor 750
+#pragma opt_propagation on
+#pragma opt_lifetimes off
+void fn_802C7AE0(int arg0, const float *arg1, int arg2, float farg0) {
     int i;
     struct {
         unsigned char status;
@@ -2017,12 +2020,12 @@ void fn_802C7AE0(int arg0, void *arg1, int arg2, float farg0) {
     void *manager;
     void *entry;
     float *rot;
-    float *input;
+    const float *input;
 
     manager = MRModel_GetInstance(arg0);
     local.status = 1;
     rot = (float *)((char *)*(void **)((char *)manager + 4) + 0x20);
-    input = (float *)arg1;
+    input = arg1;
     if (local.vector == rot) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
@@ -2062,7 +2065,7 @@ void fn_802C7AE0(int arg0, void *arg1, int arg2, float farg0) {
     {
         float tx = local.vector[0] + input[9];
         float ty = local.vector[1] + input[10];
-        float tz = input[11] + local.vector[2];
+        float tz = local.vector[2] + input[11];
         local.vector[0] = tx;
         local.vector[1] = ty;
         local.vector[2] = tz;
@@ -2076,7 +2079,7 @@ void fn_802C7AE0(int arg0, void *arg1, int arg2, float farg0) {
         if (fn_802C9638(local.vector, &local.status, scale + *(float *)((char *)*(void **)((char *)manager + 4) + 0x1C)) != 0) {
             fn_802D6C4C(farg0);
             fn_802DB2BC(local.status);
-            MRModelSetTransform(arg1);
+            MRModelSetTransform((void *)arg1);
             entry = fn_802C6C34(arg0);
             for (i = 0; i < *(int *)entry; i++) {
                 char *item = *(char **)((char *)entry + 4) + i * 0x10;
@@ -2087,7 +2090,7 @@ void fn_802C7AE0(int arg0, void *arg1, int arg2, float farg0) {
         }
     }
 }
-#pragma opt_propagation reset
+#pragma pop
 extern signed char gModelBatchActive;
 extern int fn_802C9C58(int);
 extern void *DrawList_getCurrentMatrix(void);
