@@ -20,7 +20,7 @@ static inline void MtxMulVec3(f32 *m, f32 *src, f32 *dst) {
 
 extern void fn_80128668(void *);
 extern void invalidateIndex(void *);
-extern s32 lbl_80331C70[16];
+extern s32 sStreamObjectVtable[16];
 extern f32 lbl_80561B78;
 extern f32 lbl_80561B7C;
 extern void updateNodeTransform(void *);
@@ -68,14 +68,14 @@ extern void fn_80179E00_virtual_call(void *);
 #pragma scheduling off
 static f32 fn_load(void) { return lbl_80561B78; }
 #pragma scheduling invalid_target
-/* Initialize a freshly created stream object: install the vtable lbl_80331C70,
+/* Initialize a freshly created stream object: install the vtable sStreamObjectVtable,
    clear its data-block pointer, set the identity transform matrix at +0x3C,
    then refresh the transform and initialize the subobject at +0x6C. */
 void *fn_80179D08(void *object) {
     f32 zeroF = 0.0f;
     f32 oneF = 1.0f;
     s32 noBlock;
-    *(s32 *)object = (s32)&lbl_80331C70[0];
+    *(s32 *)object = (s32)&sStreamObjectVtable[0];
     noBlock = 0;
     *(s32 *)((u8 *)object + 0xC) = noBlock;
     *(f32 *)((u8 *)object + 0x3C) = oneF;
@@ -95,12 +95,12 @@ void *fn_80179D08(void *object) {
     return object;
 }
 #pragma scheduling on
-/* Head of a stream-loaded object (vtable lbl_80331C70).  createStreamObject creates one
+/* Head of a stream-loaded object (vtable sStreamObjectVtable).  createStreamObject creates one
  * through its provider, records the size of the data block it came from and calls
  * the first virtual method, fn_80179D94, which reads the block and stores its
  * pointer at +0x0C. */
 struct StreamObjectHeader {
-    void *vtable;    /* 0x00: lbl_80331C70 */
+    void *vtable;    /* 0x00: sStreamObjectVtable */
     s32 unk04;       /* 0x04: cleared by fn_80179D94 and updateStreamObject */
     s32 blockSize;   /* 0x08: size of the data block the object was loaded from */
     void *block;     /* 0x0C: the data block itself */
@@ -204,7 +204,7 @@ extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
 
     /* Destroys contained items (vtable+0x8) and optionally frees the object; returns obj. */
     if (obj != NULL) {
-        *(s32 *)obj = (s32)&lbl_80331C70[0];
+        *(s32 *)obj = (s32)&sStreamObjectVtable[0];
         p = (u8 *)obj;
         i = 0;
         goto check;
