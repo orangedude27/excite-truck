@@ -423,9 +423,7 @@ void* fn_801769C4(void) {
     /* lbl_8055E3E8 is the requested post-race physics mode: fn_80176460 clears
      * it on init, restartPhysicsPostRace sets it, and callers such as fn_80183DF8 test it
      * for mode 2. */
-    #define sRequestedPhysicsMode lbl_8055E3E8
-    return sRequestedPhysicsMode;
-    #undef sRequestedPhysicsMode
+    return lbl_8055E3E8;
 }
 
 extern u8 lbl_804303E0[];
