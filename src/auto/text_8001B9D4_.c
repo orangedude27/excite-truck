@@ -1429,11 +1429,7 @@ extern s32 statPointerToArchiveOffset(s32);
 /* Before writing the Stat section to the memory card, subtract the string
    archive base from every stored record pointer, turning pointers into offsets. */
 void fn_8001D5E4(void) {
-#define sApplyFixupToSlots relocateStatRecordPointers
-#define sPointerToArchiveOffset statPointerToArchiveOffset
-    sApplyFixupToSlots(sPointerToArchiveOffset);
-#undef sPointerToArchiveOffset
-#undef sApplyFixupToSlots
+    relocateStatRecordPointers(statPointerToArchiveOffset);
 }
 
 extern void fn_8001D5D8(void);
