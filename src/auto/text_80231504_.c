@@ -1058,7 +1058,9 @@ void fn_80232B80(s32 coordTransform) {
 void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
     s32 adjustedColor = color;
 
-    /* Let the debug hook adjust the color, then render with default extra spacing when text is non-empty. */
+    /* drawTextLineFlags with alignment flags 0 and 0.0f default extra spacing (lbl_8056368C):
+     * let the debug hook adjust the color, then draw the line via drawTextLineCore
+     * when the text is non-empty. */
     debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
         drawTextLineCore((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
