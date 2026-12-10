@@ -3826,7 +3826,7 @@ void fn_80151918(void *arg0, void *arg1) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 handleBetamasterConfirmAction(void *arg0, s32 arg1, s32 arg2) {
     register s32 entryCount;
     register u8 *objectIter;
     register s32 entryIndex;
