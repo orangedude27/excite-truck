@@ -139,7 +139,7 @@ static inline void RestoreMenuFlag(int* saved) {
 DECL_SECTION(".sdata") extern int lbl_80558900;
 DECL_SECTION(".sdata2") extern const f32 lbl_80560100;
 extern void fn_800125C4(void);
-extern void fn_80012628(void);
+extern void resetProgressStateBlock(void);
 extern int getEveRecordCount(void);
 extern void fn_80016354(void);
 extern void shutdownDriverVehicleTables(void);
@@ -414,7 +414,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownDriverVehicleTables();
     shutdownLeagueTables();
     shutdownArtSetRecords();
-    fn_80012628();
+    resetProgressStateBlock();
     fn_80130518();
     fn_80245124();
     fn_80230114();
