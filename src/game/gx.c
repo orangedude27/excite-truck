@@ -2905,7 +2905,7 @@ void GXResetSceneLightsPipeline(void) {
 }
 
 #pragma dont_inline off
-extern unsigned char lbl_804C9930[16];
+extern unsigned char gAppliedRenderRequest[16];
 extern unsigned short lbl_8055FD0C;
 extern int memcmp(const void *, const void *, unsigned long);
 extern void GXSetupTevPipelineMode1(void);
@@ -2930,7 +2930,7 @@ extern "C" void gxApplyRenderRequest(void) {
     };
     int diff;
     if (*(unsigned char *)&sSkipRenderStateSync == 0) {
-        diff = memcmp(lbl_804C9930, gRenderRequest, 0x10);
+        diff = memcmp(gAppliedRenderRequest, gRenderRequest, 0x10);
         if ((((unsigned int)((0 - diff) | diff)) >> 31) != 0) {
             if (lbl_8055FD80 != 0) {
                 lbl_8055FD80();
@@ -2984,7 +2984,7 @@ extern "C" void gxApplyRenderRequest(void) {
                 break;
             }
             ((RenderReq *)gRenderRequest)->f0 = false;
-            *(RenderReq *)lbl_804C9930 = *(RenderReq *)gRenderRequest;
+            *(RenderReq *)gAppliedRenderRequest = *(RenderReq *)gRenderRequest;
         }
     }
     gxApplyViewXform();

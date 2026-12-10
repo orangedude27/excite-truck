@@ -197,7 +197,7 @@ enum DrTexMap {
 
 /* Byte 0x0B of the render request block gRenderRequest (the state the setters
  * hand to the pipeline builder buildDefaultTevPipeline/gxApplyRenderRequest, which keeps the last
- * applied copy at lbl_804C9930): the texture bound as environment map ships a
+ * applied copy at gAppliedRenderRequest): the texture bound as environment map ships a
  * second, alpha-plane texture, so the pass needs its extra stage. */
 #define DRREQ_ENV_ALPHA_TEX 0x0B
 
