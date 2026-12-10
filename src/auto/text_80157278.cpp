@@ -2416,30 +2416,30 @@ extern "C" s32 fn_8015A814(void) {
 }
 
 #pragma scheduling invalid_target
-/* Reset a bonus tracker: zero every 0x38-byte entry record (three counters and a value), clear the header fields, run v31, then clear two trailing fields. */
-extern "C" void resetCarThrowBonusTracker(Unk801577F0* arg0) {
-    f32 entryValue = 0.0f;
-    s32 entryIndex = 0;
-    s32 entryOffset = 0;
-    s32 zeroWord = 0;
-    for (; entryIndex < arg0->mCount; entryIndex++) {
-        *(s32*)(arg0->mData + entryOffset) = zeroWord;
-        *(s32*)(arg0->mData + entryOffset + 4) = zeroWord;
-        *(s32*)(arg0->mData + entryOffset + 8) = zeroWord;
-        *(f32*)(arg0->mData + entryOffset + 0xC) = entryValue;
-        entryOffset += 0x38;
+/* Reset the car_throw bonus tracker: clear every entry record's counters and value, zero the progress counters, re-arm the gain counter at 1.0, notify the tracker (v31), then clear the active object slot and the "any slot active" flag. */
+extern "C" void resetCarThrowBonusTracker(Unk801577F0* tracker) {
+    f32 value = 0.0f;
+    s32 index = 0;
+    s32 offset = 0;
+    s32 zero = 0;
+    for (; index < tracker->mCount; index++) {
+        *(s32*)(tracker->mData + offset) = zero;
+        *(s32*)(tracker->mData + offset + 4) = zero;
+        *(s32*)(tracker->mData + offset + 8) = zero;
+        *(f32*)(tracker->mData + offset + 0xC) = value;
+        offset += 0x38;
     }
     f32 resetValue = 0.0f;
-    entryValue = 1.0f;
-    arg0->m264 = zeroWord;
-    arg0->m260 = zeroWord;
-    arg0->m254 = resetValue;
-    arg0->m25c = entryValue;
-    arg0->v31();
-    *(s32*)((u8*)arg0 + 0x26c) = zeroWord;
-    *(u8*)((u8*)arg0 + 0x2f0) = (u8)zeroWord;
+    value = 1.0f;
+    tracker->m264 = zero;
+    tracker->m260 = zero;
+    tracker->m254 = resetValue;
+    tracker->m25c = value;
+    tracker->v31();
+    *(s32*)((u8*)tracker + 0x26c) = zero;
+    *(u8*)((u8*)tracker + 0x2f0) = (u8)zero;
 }
-
+#pragma scheduling on
 extern "C" s32 fn_801D48FC(s32);
 extern "C" s32 fn_801D4908(s32, void*, s32);
 extern "C" s32 fn_801DDA84(void*, void*, s32, f32, f32, f32);
