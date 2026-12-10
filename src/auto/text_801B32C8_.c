@@ -734,8 +734,8 @@ extern s32 fn_801B4428(u32 *, u32 *);
 extern void *fn_801B447C(void *, void *, s32);
 extern void qsort(void *, u32, u32, s32 (*)(u32 *, u32 *));
 #pragma push
-#pragma scheduling off
-void fn_801B4204(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_801B4204(void *arg0) {
     s32 key;
     s32 a;
     s32 b;
