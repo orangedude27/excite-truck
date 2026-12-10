@@ -920,36 +920,36 @@ extern float sound3DDefaultRadius;
 extern char sound3DVtable;
 __declspec(section ".rodata") extern char sound3DVtable;
 #pragma scheduling invalid_target
-extern "C" void *initSound3D(void *object, int soundName, int soundClass, int position, int velocity) {
+/* Sound3D constructor: base init, vtable/defaults, voice request, registration, cached value. */ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int position, int velocity) {
     /* Sound3D constructor: run the shared sound-base init, install the Sound3D
      * vtable and defaults (radius, position/velocity pointers), ask the sound
      * manager for a voice, register the object with the manager, and cache the
      * voice's initial value. */
     SoundVoiceIface *voice;
-    float value;
+    float cachedValue;
     float radius;
     void *vtable;
 
     initSoundBase(object, soundName, soundClass);
-    value = *(volatile float *)&lbl_805631FC;
+    cachedValue = *(volatile float *)&lbl_805631FC;
     vtable = &sound3DVtable;
     radius = *(volatile float *)&sound3DDefaultRadius;
     *(volatile void **)object = vtable;
-    *(float *)((char *)object + 0x68) = value;
+    *(float *)((char *)object + 0x68) = cachedValue;
     *(float *)((char *)object + 0x6C) = radius;
     *(char *)((char *)object + 0x64) = 1;
     *(int *)((char *)object + 0x70) = position;
     *(int *)((char *)object + 0x74) = velocity;
-    voice = (SoundVoiceIface *)SoundMgr_playSoundStub(lbl_8055ED80, soundName, soundClass, value);
+    voice = (SoundVoiceIface *)SoundMgr_playSoundStub(lbl_8055ED80, soundName, soundClass, cachedValue);
     *(SoundVoiceIface **)((char *)object + 0xC) = voice;
     if (voice != 0)
         SoundMgr_registerSoundStub(lbl_8055ED80, object);
     voice = *(SoundVoiceIface **)((char *)object + 0xC);
     if (voice != 0)
-        value = voice->get();
+        cachedValue = voice->get();
     else
-        value = lbl_805631FC;
-    *(float *)((char *)object + 0x24) = value;
+        cachedValue = lbl_805631FC;
+    *(float *)((char *)object + 0x24) = cachedValue;
     return object;
 }
 #pragma scheduling on
