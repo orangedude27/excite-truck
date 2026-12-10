@@ -466,13 +466,13 @@ extern void *fn_8012E96C(const char *);
 extern void *getResourceData(const char *, u32, s32 *, void *, void *, u8 *);
 extern void Abend_Panic(const char *, ...);
 extern void fn_801DC32C(void *);
-extern char lbl_8033940C[];
+extern char sTrackGndPath[];
 extern char lbl_80339418[];
 #pragma auto_inline off
 #pragma scheduling invalid_target
 /* Load the ground resource "track.gnd" (tag 'Grnd'), log a version/size mismatch if reported, and free the buffer when flagged. */
 int loadTrackGround(void) {
-    char *path = lbl_8033940C;
+    char *path = sTrackGndPath;
     s32 size = 0;
     u8 flag;
     int result;
