@@ -9,7 +9,7 @@ extern void fn_80129C64(int);
 #define DebugPrintf Abend_Log
 #define sSeedLogFormat lbl_8032A5C0    /* "seed[%d]: %d, %d" */
 #define gRngStateBuffer lbl_804223F8   /* array of 0x19C-byte RNG state entries */
-#define Rng_NextFloat fn_8012A080      /* next [0,1) float drawn from a state block */
+#define Rng_NextFloat nextRngFloat      /* next [0,1) float drawn from a state block */
 
 /* One RNG state block (RNG_STATE_SIZE bytes): a table of 97 floats in [0,1)
    walked by two cursors 64 apart, whose differences (wrapped back into [0,1))
@@ -52,7 +52,7 @@ extern int fn_80129E34(void *, int, int);
 extern int isDirectToTrackOptionSet(void);
 extern int Abend_Log(const char *, int, int, int);
 extern char lbl_8032A5C0[];
-extern float fn_8012A080(void *);
+extern float nextRngFloat(void *);
 #pragma scheduling invalid_target
 void fn_80129C64(int slotIndex) {
     /* Initialize one RNG state slot with the default seed pair. */
@@ -164,7 +164,7 @@ extern float lbl_80561298;
  * float in [0,1): difference the two table cursors (wrapping negatives back into
  * range), decrement both cursors, update the second-stage accumulator, then return
  * the delta minus that accumulator wrapped into range. */
-float fn_8012A080(void *rngState) {
+float nextRngFloat(void *rngState) {
     RngState *state = (RngState *)rngState;
     int index0 = state->index0;
     int index1 = state->index1;
