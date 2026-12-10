@@ -401,20 +401,20 @@ void btm_read_hci_buf_size_complete(UINT8 *p, UINT16 evt_len)
 	btm_get_local_version();
 }
 
-void btm_read_local_version_complete(UINT8 *p, UINT16 evt_len)
+void btm_read_local_version_complete(UINT8 *p_evt, UINT16 evt_len)
 {
 	tBTM_VERSION_INFO *p_vi = &btm_cb.devcb.local_version;
 	UINT8 status;
 
-	STREAM_TO_UINT8(p, &status);
+	STREAM_TO_UINT8(p_evt, &status);
 
 	if (status == HCI_SUCCESS)
 	{
-		STREAM_TO_UINT8(p, &p_vi->hci_version);
-		STREAM_TO_UINT16(p, &p_vi->hci_revision);
-		STREAM_TO_UINT8(p, &p_vi->lmp_version);
-		STREAM_TO_UINT16(p, &p_vi->manufacturer);
-		STREAM_TO_UINT16(p, &p_vi->lmp_subversion);
+		STREAM_TO_UINT8(p_evt, &p_vi->hci_version);
+		STREAM_TO_UINT16(p_evt, &p_vi->hci_revision);
+		STREAM_TO_UINT8(p_evt, &p_vi->lmp_version);
+		STREAM_TO_UINT16(p_evt, &p_vi->manufacturer);
+		STREAM_TO_UINT16(p_evt, &p_vi->lmp_subversion);
 	}
 
 	btm_cb.devcb.state = BTM_DEV_STATE_4;
