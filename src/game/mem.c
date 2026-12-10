@@ -5,22 +5,22 @@
 extern void Abend_Panic(const char *, ...);
 extern char kMsgBadMemoryId[];
 #pragma scheduling invalid_target
-/* Return the 128-byte-aligned base and size of the MEM1 (0) or MEM2 (1) arena; a bad arena id is a fatal error. */ void getMemoryArenaBounds(int arena, void **outLo, unsigned int *outSize) {
-    unsigned int hi = 0;
-    unsigned int lo = 0;
+/* Return the 128-byte-aligned base and size of the MEM1 (id 0) or MEM2 (id 1) arena; a bad memory id panics with "mem: bad memory id %d". */ /* Return the 128-byte-aligned base and size of the MEM1 (0) or MEM2 (1) arena; a bad arena id is a fatal error. */ void getMemoryArenaBounds(int memId, void **baseOut, unsigned int *sizeOut) {
+    unsigned int arenaHi = 0;
+    unsigned int arenaLo = 0;
 
     /* Query MEM1 (0) or MEM2 (1) arena bounds, align lo up to 128 bytes, and return the aligned base/size; log bad arena ids. */
-    if (arena == 0) {
-        lo = OSGetMEM1ArenaLo();
-        hi = OSGetMEM1ArenaHi();
-    } else if (arena == 1) {
-        lo = OSGetMEM2ArenaLo();
-        hi = OSGetMEM2ArenaHi();
+    if (memId == 0) {
+        arenaLo = OSGetMEM1ArenaLo();
+        arenaHi = OSGetMEM1ArenaHi();
+    } else if (memId == 1) {
+        arenaLo = OSGetMEM2ArenaLo();
+        arenaHi = OSGetMEM2ArenaHi();
     } else {
-        Abend_Panic(kMsgBadMemoryId, arena);
+        Abend_Panic(kMsgBadMemoryId, memId);
     }
-    lo = (lo + 0x7f) & ~0x7f;
-    *outLo = (void *)lo;
-    *outSize = hi - lo;
+    arenaLo = (arenaLo + 0x7f) & ~0x7f;
+    *baseOut = (void *)arenaLo;
+    *sizeOut = arenaHi - arenaLo;
 }
 #pragma scheduling on
