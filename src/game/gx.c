@@ -93,7 +93,7 @@ extern unsigned long gGxDynamicData;
   extern int lbl_8055FD8C;
   extern int lbl_8055FD9C;
   extern int lbl_8055FDA4;
-  extern unsigned int lbl_8055FD30;
+  extern unsigned int gGxDrawSyncCount;
       extern float fabsf(float);
     extern unsigned char gGxFogState[];
     extern unsigned short lbl_8055FD86;
@@ -719,7 +719,7 @@ void initGraphicsSubsystem(void) {
     lbl_8055FD4C = zero;
     lbl_8055FD50 = zero;
     lbl_8055FD2C = -0x259;
-    lbl_8055FD30 = -0x258;
+    gGxDrawSyncCount = -0x258;
     gCurrentRenderMode = (void *)zero;
     gBoundTexObj = zero;
     fn_80127468();
@@ -1066,7 +1066,7 @@ void HomeMenu_beginFrame(void *alarm) {
     float sampleValue;
 #define sGxFifoFlushStart lbl_8055FDA4
 #define sGxPendingBytes   lbl_8055FD9C
-#define sGxDrawSyncCount  lbl_8055FD30
+#define sGxDrawSyncCount  gGxDrawSyncCount
 #define sRenderRequest    gRenderRequest
 #define sSensorStatus     gGxFogState
 #define sJitterThreshold  s_floatEpsilon
@@ -1182,7 +1182,7 @@ int HomeMenu_drawUIAndFlush(void) {
         }
     }
     sGxBusy = 0;
-    lbl_8055FD2C = (int)lbl_8055FD30 - 1;
+    lbl_8055FD2C = (int)gGxDrawSyncCount - 1;
     GXDisableBreakPt();
 }
 #pragma scheduling on

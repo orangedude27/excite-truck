@@ -31,7 +31,7 @@ typedef struct { unsigned char r, g, b, a; } fn_802DCAE4_GXColor;
 extern void GXSetTevKColor(int, fn_802DCAE4_GXColor);
 
 extern unsigned char lbl_8055FEC0;
-extern int lbl_8055FD30;
+extern int gGxDrawSyncCount;
 extern void gxInitRenderState(void);
 extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetBlendMode(int, int, int, int);
@@ -427,7 +427,7 @@ void fn_802DBDE8(int arg0, void *arg1) {
 
     if (arg1 != 0) {
         oldCount = *(int *)((char *)arg1 + 0xF0);
-        value = lbl_8055FD30;
+        value = gGxDrawSyncCount;
         *(int *)((char *)arg1 + 0xF0) = oldCount + 1;
         *(int *)((char *)arg1 + 0xEC) = value;
     }
@@ -486,7 +486,7 @@ extern void GXSetNumChans(int);
 extern void GXSetChanCtrl(int, int, int, int, int, int, int);
 extern u8 gCpuLightMode;
 extern u8 lbl_8055FEB8;
-extern int lbl_8055FD30, gCpuLightNumTex;
+extern int gGxDrawSyncCount, gCpuLightNumTex;
 extern signed char gCpuLightTexDirty;
 extern int gCpuLightCachedTevAlpha;
 extern void *gCpuLightCachedPositionArray, *gCpuLightCachedVertexCount;

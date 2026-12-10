@@ -165,7 +165,7 @@ typedef struct DrTexRecord {
     unsigned char alphaRef;   /* at 0xE4: alpha-compare reference used when the record is bound (gAlphaCompareRef) */
     char pad_E5[0x03];        /* at 0xE5..0xE7 */
     void *resourceHandle;     /* at 0xE8: owned texel buffer (a MemAlloc block), freed when the slot is released */
-    unsigned int lastBoundFrame; /* at 0xEC: GX draw-sync count when last bound (lbl_8055FD30) */
+    unsigned int lastBoundFrame; /* at 0xEC: GX draw-sync count when last bound (gGxDrawSyncCount) */
     unsigned int bindCount;      /* at 0xF0: number of times this record has been GX-bound */
 } DrTexRecord;
 
@@ -1012,7 +1012,7 @@ extern void fn_802CFFA4(unsigned int);
 extern void GXLoadTlut(void *, int);
 extern unsigned int gxRenderStateFlags;
 extern unsigned char gAlphaCompareRef;
-extern unsigned int lbl_8055FD30;
+extern unsigned int gGxDrawSyncCount;
 /* Bind a texture (and optional secondary texture/TLUT) to GX state and record it as the active primary texture. */ void gxBindTexture(void *texture) {
     char *tex = (char *)texture;
     /* Bind a texture (and optional secondary texture/T LUT) to GX state and record it as the active primary texture. */
@@ -1027,7 +1027,7 @@ extern unsigned int lbl_8055FD30;
         if (*(int *)(tex + 0xC4) != 0) GXLoadTlut(tex + 0xB8, 1);
         GXLoadTexObj(tex + 0x78, 1);
     }
-    *(volatile unsigned int *)(tex + 0xEC) = lbl_8055FD30;
+    *(volatile unsigned int *)(tex + 0xEC) = gGxDrawSyncCount;
     *(unsigned int *)(tex + 0xF0) += 1;
     gRenderRequest[8] = *(volatile unsigned char *)(tex + 0xCC);
 }
