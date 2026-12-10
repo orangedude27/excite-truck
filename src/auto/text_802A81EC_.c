@@ -42,7 +42,7 @@ extern f32 sLastGameTime;
 extern f32 sDefaultFrameDelta;
 
 s32 getRecordArrayCount(void* ptr);
-s32 fn_802A8A3C(s32 *arg0, s32 arg1);
+s32 getRecordArrayElement(s32 *arg0, s32 arg1);
 void fn_802A8978(void);
 void fn_802A81EC(void);
 
@@ -330,7 +330,7 @@ void fn_802A8978(void) {
         object = *(u8 **)((u32)gModelGroupRegistry[0] + objectOffset);
         fn_802A8A4C((s32)object, (s32)(object + 0x60));
         for (childIndex = 0; childIndex < getRecordArrayCount((void *)(object + 0x6c)); childIndex++) {
-            fn_802A8A4C(fn_802A8A3C((s32 *)(object + 0x6c), childIndex), (s32)object);
+            fn_802A8A4C(getRecordArrayElement((s32 *)(object + 0x6c), childIndex), (s32)object);
         }
     }
 }
@@ -341,7 +341,7 @@ s32 getRecordArrayCount(void* arrayDesc) {
 }
 
 /* Return the address of element index in the 0x28-byte record array whose base address is held in *basePtr. */
-s32 fn_802A8A3C(s32 *basePtr, s32 index) {
+s32 getRecordArrayElement(s32 *basePtr, s32 index) {
     return *basePtr + index * 0x28;
 }
 
