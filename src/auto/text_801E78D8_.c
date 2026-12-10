@@ -234,7 +234,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801EA3B8(void);
     extern void fn_801FFB70(void);
     extern void fn_801EFF70(void);
-    extern void fn_80203DC8(void);
+    extern void releaseCachedResources(void);
     extern void mrModelClearNameOverrides(void);
     extern void fn_801FC900(void);
     extern void fn_802877D0(void);
@@ -305,7 +305,7 @@ void fn_801E7C1C(long sceneData) {
     fn_801EA3B8();
     fn_801FFB70();
     fn_801EFF70();
-    fn_80203DC8();
+    releaseCachedResources();
     mrModelClearNameOverrides();
     fn_801FC900();
     fn_802877D0();

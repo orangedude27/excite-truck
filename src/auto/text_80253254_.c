@@ -1360,7 +1360,7 @@ void fn_8025567C(void) {
     #define resetViewState     fn_80252BC8
     #define freeStunParts      fn_802ABC2C
     #define releaseAlarmObject fn_801EFF70
-    #define releaseCachedRes   fn_80203DC8
+    #define releaseCachedRes   releaseCachedResources
     #define resetCarModelFlag  mrModelClearNameOverrides
     extern u8 sCurrentUiView;
     /* Tear down the active UI view (if any), then free all cached UI and resource state. */

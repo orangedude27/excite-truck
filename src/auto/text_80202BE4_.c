@@ -14,7 +14,7 @@ typedef struct {
 
 
 void fn_80203D84(s32* arg0);
-void fn_80203DC8(void);
+void releaseCachedResources(void);
 void setupCarPreviewScreen(void);
 void fn_80203EC4(void);
 extern void releaseTextureRef(s32);
@@ -759,7 +759,7 @@ void fn_80203D84(s32* arg0) {
 #pragma dont_inline off
 
 #pragma scheduling invalid_target
-void fn_80203DC8(void) {
+void releaseCachedResources(void) {
     /* Release global texture/resource handles, reset cached resources, and clear all entries in the global resource list. */
     struct lbl_8048897C_t *resourceListBase;
     struct lbl_8048897C_t *resourceList;
