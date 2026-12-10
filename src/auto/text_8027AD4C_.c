@@ -51,7 +51,7 @@ extern char lbl_80347C38[];
 extern char lbl_80347C70[];
 extern char *getLocalizedText(char *);
 long isEventPathCleared(void *);
-extern long lbl_8055F654;
+extern long gEventPathOracle;
 long fn_8027C1C8(void *, const char *);
 void *fn_8027C258(void *, long);
 long *fn_8027C26C(void *, const char *);
@@ -1325,11 +1325,11 @@ long fn_8027C4B4(long arg0, long arg1) {
 void acquireEventPathOracle(long context) {
     long oracle;
 
-    if (lbl_8055F654 == 0) {
+    if (gEventPathOracle == 0) {
         oracle = operatorNew(0xB020, lbl_80347B68);
         if (oracle != 0)
             oracle = ((long (*)(long, long))fn_8027C41C)(oracle, context);
-        lbl_8055F654 = oracle;
+        gEventPathOracle = oracle;
         lbl_8055F658 = 1;
     } else {
         lbl_8055F658 += 1;
@@ -1339,7 +1339,7 @@ void acquireEventPathOracle(long context) {
 // Releases one user of the shared EventPathOracle: decrement the refcount and,
 // on the last release, destroy the oracle and clear the shared pointer.
 void releaseEventPathOracle(void) {
-#define oracle   lbl_8055F654
+#define oracle   gEventPathOracle
 #define refCount lbl_8055F658
 
     long remaining = refCount - 1;
@@ -1378,7 +1378,7 @@ void releaseEventPathOracle(void) {
     gradeRecord = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contest + 4), contextValue, 0);
     if (gradeRecord != 0) {
         gradeId = getDifficultyProperty(lbl_80347AB0,
-                              *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
+                              *(long *)((char *)(long)gEventPathOracle + 0xB01C), -1);
         courseManager = getContestSlotEntry(*(long *)((char *)contest + 4));
         gradeTable = *(GradeTableList **)((char *)courseManager + 0x20);
         readGradeInfo(gradeInfo, gradeTable->lookup(gradeId));
@@ -1435,7 +1435,7 @@ extern "C" long isCareerPathCleared(void *pathRecord) {
     long index = 0;
     while ((goal = ((PathObject *)record->pathObject)->getChild(index)) != 0) {
         if (stricmp(goal->getTypeName(), OBJ_TYPE_EVENT_GOAL) == 0) {
-            if (checkContestGradeRequirement(findContestEvent(lbl_8055F654,
+            if (checkContestGradeRequirement(findContestEvent(gEventPathOracle,
                                         (long)goal->getString(ATTR_CONTEST_NAME))) == 0) {
                 return 0;
             }
@@ -1454,11 +1454,11 @@ long fn_8027C850(void *arg0) {
     register void *a;
     a = *(char *volatile *)((char *)arg0 + 4);
     name = a;
-    index = fn_8027C1C8((void *)*(volatile long *)&lbl_8055F654, name);
+    index = fn_8027C1C8((void *)*(volatile long *)&gEventPathOracle, name);
     if (index == 0)
         return 1;
-    return isCareerPathCleared(fn_8027C26C((void *)lbl_8055F654,
-        *(char **)((char *)fn_8027C258((void *)lbl_8055F654, index - 1) + 4)));
+    return isCareerPathCleared(fn_8027C26C((void *)gEventPathOracle,
+        *(char **)((char *)fn_8027C258((void *)gEventPathOracle, index - 1) + 4)));
 }
 #pragma pop
 /* Career-path branch handler for fn_8027CE4C: a constant "return true" predicate
@@ -1587,7 +1587,7 @@ long fn_8027CB20(void) { return 1; }
 extern "C" long isContestGradePassing(void *arg0);
 /* Challenge-mode goal check for one "event_path" (the record fn_8027C26C finds by name):
  * walks the path object's child nodes and, for every "event_goal" among them, looks the
- * contest named by its "contest_name" attribute up in the contest-event table (lbl_8055F654)
+ * contest named by its "contest_name" attribute up in the contest-event table (gEventPathOracle)
  * and asks isContestGradePassing whether the saved grade for that contest reaches the goal's
  * "passing_grade". Returns 0 as soon as one goal is still open, 1 once the whole path is
  * cleared. */
@@ -1630,7 +1630,7 @@ extern "C" long isContestGradePassing(void *arg0);
     long index = 0;
     while ((goal = ((PathObject *)record->pathObject)->getChild(index)) != 0) {
         if (stricmp(goal->getTypeName(), OBJ_TYPE_EVENT_GOAL) == 0) {
-            if (isContestGradePassing(findContestEvent(lbl_8055F654,
+            if (isContestGradePassing(findContestEvent(gEventPathOracle,
                                         (long)goal->getString(ATTR_CONTEST_NAME))) == 0) {
                 return 0;
             }
@@ -1746,7 +1746,7 @@ __declspec(section ".rodata") extern long sEpChalVal;
 long fn_8027CE4C(long contestName) {
     /* Look up contestName in the event-path table and dispatch by its path type:
        0 -> career handler, 1 -> challenge handler; unknown types are reported and treated as handled. */
-    long pathType = *findContestEvent(lbl_8055F654, contestName);
+    long pathType = *findContestEvent(gEventPathOracle, contestName);
     switch (pathType) {
     case 0:
         return ((long (*)(void))fn_8027C8B0)();
@@ -1758,7 +1758,7 @@ long fn_8027CE4C(long contestName) {
     }
 }
 /* EventPath query for a contest name: finds the contest in the manager's contest-event
- * array (lbl_8055F654, see findContestEvent) and asks the handler for that record's
+ * array (gEventPathOracle, see findContestEvent) and asks the handler for that record's
  * event-path type (0 = career, 1 = challenge) whether the contest's save record has
  * reached its passing grade -- the career handler (checkContestGradeRequirement) compares it with the
  * grade the grade table demands, the challenge handler (isContestGradePassing) with the grade
@@ -1767,7 +1767,7 @@ long fn_8027CE4C(long contestName) {
  * reported and counted as passed.  The record pointer is still in r3 when the
  * handler is called, which is why the call is written as taking no argument. */
 long fn_8027CEC4(long contestName) {
-    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(lbl_8055F654, contestName);
+    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, contestName);
     long pathType = event->eventId;
     switch (pathType) {
     case 0:
@@ -1786,7 +1786,7 @@ long fn_8027CEC4(long contestName) {
  * the contest has a save record whose grade is still zero.  fn_8027AD4C stores the answer
  * at +0x12 of the "event_goal" object it is reading. */
 long fn_8027CF3C(long name) {
-    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(lbl_8055F654, name);
+    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, name);
     long pathType = event->eventId;
     switch (pathType) {
     case 0:
@@ -1803,9 +1803,9 @@ long fn_8027CF3C(long name) {
 extern "C" long getContestGrade(long arg0) {
     /* Looks up the grade-table entry for the current context and returns the
        first non-negative value (index 0..4) from its result, or 0 if none. */
-    long *entry = findContestEvent(lbl_8055F654, arg0);
+    long *entry = findContestEvent(gEventPathOracle, arg0);
     long gradeId = getDifficultyProperty(lbl_80347AB0,
-                               *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
+                               *(long *)((char *)(long)gEventPathOracle + 0xB01C), -1);
     void *courseManager = getContestSlotEntry(*(long *)((char *)entry + 4));
     Fn8027CFB4List *gradeTable = *(Fn8027CFB4List **)((char *)courseManager + 0x20);
     char gradeInfo[0x18];
@@ -1822,7 +1822,7 @@ extern "C" long getContestGrade(long arg0) {
 }
 
 /* EventPath query for a bracket: finds the bracket's record in the manager's goal
- * table (lbl_8055F654 + 0xAF0C, through fn_8027C26C) and asks the handler for that
+ * table (gEventPathOracle + 0xAF0C, through fn_8027C26C) and asks the handler for that
  * record's event-path type (0 = career, 1 = challenge) whether the bracket has been
  * *reached*, that is whether the bracket ahead of it in the path is through.  The
  * career handler (fn_8027C850) looks this bracket up in the goal table, takes the
@@ -1835,7 +1835,7 @@ extern "C" long getContestGrade(long arg0) {
  * handler is called, which is why the call is written as taking no argument. */
 extern "C" long fn_8027D068(long bracketName) {
     struct EventPathRecord *record =
-        (struct EventPathRecord *)fn_8027C26C((void *)lbl_8055F654, (const char *)bracketName);
+        (struct EventPathRecord *)fn_8027C26C((void *)gEventPathOracle, (const char *)bracketName);
     long pathType = record->goalType;
     switch (pathType) {
     case 0:
@@ -1850,7 +1850,7 @@ extern "C" long fn_8027D068(long bracketName) {
 }
 
 /* EventPath query for a bracket: finds the bracket's record in the manager's goal
- * table (lbl_8055F654 + 0xAF0C) and asks the handler for that record's event-path
+ * table (gEventPathOracle + 0xAF0C) and asks the handler for that record's event-path
  * type (0 = career, 1 = challenge) whether every "event_goal" contest of the
  * bracket passes that mode's unlock check (checkContestGradeRequirement / isContestGradePassing compare the
  * contest's save record with what it takes to clear it).  Returns 0 as soon as one
@@ -1859,7 +1859,7 @@ extern "C" long fn_8027D068(long bracketName) {
  * called, which is why the call is written as taking no argument. */
 extern "C" long fn_8027D0E0(long bracketName) {
     struct EventPathRecord *record =
-        (struct EventPathRecord *)fn_8027C26C((void *)lbl_8055F654, (const char *)bracketName);
+        (struct EventPathRecord *)fn_8027C26C((void *)gEventPathOracle, (const char *)bracketName);
     long pathType = record->goalType;
     switch (pathType) {
     case 0:
@@ -1876,7 +1876,7 @@ extern "C" long fn_8027D0E0(long bracketName) {
  * Dispatches on the entry's type (0: formatted goal status, 1: completion/challenge string);
  * panics on an unknown type. */
 extern "C" void fn_8027D158(long contestName, char *outText, long maxLen) {
-    long *entry = fn_8027C26C((void *)lbl_8055F654, (const char *)contestName);
+    long *entry = fn_8027C26C((void *)gEventPathOracle, (const char *)contestName);
     long pathType = *entry;
     switch (pathType) {
     case 0:
@@ -1891,7 +1891,7 @@ extern "C" void fn_8027D158(long contestName, char *outText, long maxLen) {
     }
 }
 long getContestContextValue(void) {
-#define oracle lbl_8055F654
+#define oracle gEventPathOracle
     /* Returns the current contest/event context value stored at +0xB01C of the shared EventPathOracle. */
     return *(long *)((char *)oracle + 0xB01C);
 #undef oracle
