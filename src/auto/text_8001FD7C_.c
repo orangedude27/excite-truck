@@ -36,7 +36,7 @@ extern int getRankOverride(void);
 extern int getArrayElement(void *, int);
 extern float getDifficultyValue(int, int);
 extern int randomInt(int, int);
-extern char *lbl_80558D8C;
+extern char *gStatFallbackText;
 extern int getCurrentIdentSlot(void);
 extern int fn_8001BA90(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
@@ -592,7 +592,7 @@ void drawLoadbackPicture(int arg0) {
 void getStatValueText(int arg0, unsigned char *arg1, int arg2) {
     /* Look up a string/value for arg0 via fn_8001BA90(getCurrentIdentSlot(), arg0, s_stageIndex,
      * s_difficultyType, -1). If found, copy it with fn_8001BA70; otherwise copy the
-     * fallback string at lbl_80558D8C into the output buffer, truncating to arg2. */
+     * fallback string at gStatFallbackText into the output buffer, truncating to arg2. */
     char ch;
     int remaining;
     unsigned char *dst;
@@ -606,7 +606,7 @@ void getStatValueText(int arg0, unsigned char *arg1, int arg2) {
         fn_8001BA70(arg0, index, dst, remaining);
         return;
     }
-    src = lbl_80558D8C;
+    src = gStatFallbackText;
     goto loop_body;
 count_check:
     remaining -= 1;
@@ -876,7 +876,7 @@ void fn_800209A0(int arg0, float arg1)
           else
           {
             int n = 0x40;
-            s = lbl_80558D8C;
+            s = gStatFallbackText;
           }
           do
           {
@@ -906,7 +906,7 @@ void fn_800209A0(int arg0, float arg1)
         else
         {
           char *d = buf;
-          char *s = lbl_80558D8C;
+          char *s = gStatFallbackText;
           do
           {
             ch = *(s++);
@@ -1160,7 +1160,7 @@ void fn_800216C8(void) {
     fn_8001FF34(-1);
 }
 extern int s_stageIndex, s_difficultyType;
-extern char *lbl_80558D8C;
+extern char *gStatFallbackText;
 extern int getCurrentIdentSlot(void);
 extern int fn_8001BA90(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
