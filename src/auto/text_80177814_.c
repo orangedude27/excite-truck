@@ -1729,7 +1729,11 @@ extern void fn_801B848C(void *);
 extern void fn_801E1EA4(void *);
 extern void copyLengthPrefixedVector(void *, void *);
 #pragma cplusplus on
-/* Rebuild the per-frame race-state buffer (gameStateBlock): publish car count/step, refresh car camera slots and interpolated time, notify registered elements, fill snapshot, damage slots, weather floats, weights and vectors; return the buffer. */ extern "C" void *updateRaceStateBuffer(void) {
+/* Rebuild the per-frame race-state buffer (gameStateBlock): publish car count/step,
+ * refresh each car slot's camera state and the interpolated race time, notify every
+ * registered element, fill the race snapshot, damage slots, weather floats, weights
+ * and two length-prefixed vectors; return the buffer. */
+extern "C" void *updateRaceStateBuffer(void) {
     extern int raceCarCount;
     extern void *activeRacerCount;
     extern float animLerpFraction;
