@@ -686,7 +686,7 @@ extern char lbl_8032B790[];
 #pragma small_data on
 #pragma cplusplus on
 /* Parses a "min, max" range string from a node and returns linear interpolation by factor. */
-extern "C" f32 fn_80132354(void *node, s32 index, f32 factor) {
+extern "C" f32 getRangeLerpFromNode(void *node, s32 index, f32 factor) {
     class A {
     public:
         virtual char *f0(); virtual void f1(); virtual void f2(); virtual char *f3();
