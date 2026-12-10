@@ -313,11 +313,11 @@ void fn_802A86A4(void)
 #pragma pop
 
 /* Updates the global frame delta from the current time and runs per-object and child updates for all entries in gModelGroupRegistry. */
-void updateModelGroupMovement(void) {
-    u8 *object;
+/* Updates the frame delta from the game clock, then moves each model-group object toward its target and each child toward its parent. */ void updateModelGroupMovement(void) {
+    u8 *model;
     s32 childIndex;
-    s32 objectOffset;
-    s32 objectIndex;
+    s32 byteOffset;
+    s32 modelIndex;
     f32 currentTime;
 
     currentTime = sCurrentGameTime;
@@ -326,11 +326,11 @@ void updateModelGroupMovement(void) {
         sFrameDelta = sDefaultFrameDelta;
     }
     sLastGameTime = currentTime;
-    for (objectIndex = 0, objectOffset = 0; objectIndex < ((s32 *)&gModelGroupRegistry)[1]; objectOffset += 4, objectIndex++) {
-        object = *(u8 **)((u32)gModelGroupRegistry[0] + objectOffset);
-        moveObjectToward((s32)object, (s32)(object + 0x60));
-        for (childIndex = 0; childIndex < getRecordArrayCount((void *)(object + 0x6c)); childIndex++) {
-            moveObjectToward(getRecordArrayElement((s32 *)(object + 0x6c), childIndex), (s32)object);
+    for (modelIndex = 0, byteOffset = 0; modelIndex < ((s32 *)&gModelGroupRegistry)[1]; byteOffset += 4, modelIndex++) {
+        model = *(u8 **)((u32)gModelGroupRegistry[0] + byteOffset);
+        moveObjectToward((s32)model, (s32)(model + 0x60));
+        for (childIndex = 0; childIndex < getRecordArrayCount((void *)(model + 0x6c)); childIndex++) {
+            moveObjectToward(getRecordArrayElement((s32 *)(model + 0x6c), childIndex), (s32)model);
         }
     }
 }
