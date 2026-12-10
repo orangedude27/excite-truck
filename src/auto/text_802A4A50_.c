@@ -584,7 +584,7 @@ special:
 }
 
 #pragma push
-#pragma processor 750
+#pragma processor gekko
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 void fn_802A53B0(void *arg0, s32 arg1) {
@@ -638,15 +638,13 @@ void fn_802A53B0(void *arg0, s32 arg1) {
         if (*(s32 *)(entry + 0xC0) > 0) {
             p = entry;
             for (; j < *(s32 *)(entry + 0xC0); p += 0x30, j++) {
-                s32 n;
                 f32 tmp;
                 VecMtxMult_802A53B0(mat, (f32 *)p, sp2C);
                 dot = PSVECDotProduct(sp38, sp2C);
                 PSVECCrossProduct((f32 *)(p + 0x18), (f32 *)(p + 0x24), sp14);
                 mag = PSVECMag(sp14);
                 tmp = f28 * mag;
-                n = (s32)(-dot * tmp);
-                if (n < 1) {
+                if (((s32)(-dot * tmp)) < 1) {
                     continue;
                 }
                 {
@@ -660,7 +658,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     sp20[1] = mp[14] + sp20[1] * f30;
                     sp20[2] = mp[15] + sp20[2] * f30;
                 }
-                cnt2 = fn_80287B5C(n) + 1;
+                cnt2 = fn_80287B5C(((s32)(-dot * tmp))) + 1;
                 for (k = 0; k < cnt2; k++) {
                     f32 r = randFloatBetween(lbl_80564858, lbl_8056485C);
                     f32 r2 = randFloatBetween(lbl_80564858, lbl_8056485C);
