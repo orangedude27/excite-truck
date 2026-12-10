@@ -629,7 +629,7 @@ void fn_80263BCC(void *setting) {
 
 #pragma scheduling invalid_target
 /* Handles UI/state events 0x125-0x127 using flags at +0x28, +0x29, and +0x2A. */
-s32 fn_80263BE4(void *arg0, s32 event) {
+s32 handleControllerSpeakerToggleInput(void *arg0, s32 event) {
     u8 *state = (u8 *)arg0;
 
     if (state[0x29] != 0) {
