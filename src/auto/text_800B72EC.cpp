@@ -18249,8 +18249,8 @@ extern "C" void fn_800C3088(volatile s32 *out, const volatile s32 *a, const vola
     out[29] = term1;
 }
 
-#pragma dont_inline fn_800C34B4
-extern "C" void fn_800C34B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma dont_inline applySynthStages
+extern "C" void applySynthStages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Apply two synthesis/filter stages with mode-dependent output offset (arg3 == 0 uses wider spacing). */
     typedef void (*Fn3960)(void *, void *, s32, s32, s32, s32);
 
@@ -18994,11 +18994,11 @@ extern "C" void fn_800C4BD8(s32 *p, s32 value, u32 size) {
 }
 #pragma unroll reset
 #pragma optimize_for_size reset
-extern "C" void fn_800C34B4(s32, s32, s32, s32);
+extern "C" void applySynthStages(s32, s32, s32, s32);
 extern "C" s32 fn_800C4E5C(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
-#pragma dont_inline fn_800C34B4
+#pragma dont_inline applySynthStages
 void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
   struct W16 { s32 v; } w16;
   struct W17 { s32 v; } w17;
@@ -19045,19 +19045,19 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     {
       if (arg5 == 0)
       {
-        ((void (*)(s32, s32, s32, s32)) fn_800C34B4)(arg1, arg3 + var_r17, *((s16 *) (((u8 *) new_var) + 0x27C)), arg5);
-        ((void (*)(s32, s32, s32, s32)) fn_800C34B4)(arg1 + 0x1000, arg3 + ((var_r27 + 1) * 2), *((s16 *) (((u8 *) arg0) + 0x27C)), arg5);
+        ((void (*)(s32, s32, s32, s32)) applySynthStages)(arg1, arg3 + var_r17, *((s16 *) (((u8 *) new_var) + 0x27C)), arg5);
+        ((void (*)(s32, s32, s32, s32)) applySynthStages)(arg1 + 0x1000, arg3 + ((var_r27 + 1) * 2), *((s16 *) (((u8 *) arg0) + 0x27C)), arg5);
       }
       else
       {
-        ((void (*)(s32, s32, s32, s32)) fn_800C34B4)(arg1, arg3 + var_r16, *((s16 *) (((u8 *) arg0) + 0x27C)), arg5);
+        ((void (*)(s32, s32, s32, s32)) applySynthStages)(arg1, arg3 + var_r16, *((s16 *) (((u8 *) arg0) + 0x27C)), arg5);
         var_r25 = *((s16 *) (((u8 *) new_var) + 0x27C));
-        ((void (*)(s32, s32, s32, s32)) fn_800C34B4)(arg1 + 0x1000, arg3 + ((var_r26 + var_r29) * 2), var_r25, arg5);
+        ((void (*)(s32, s32, s32, s32)) applySynthStages)(arg1 + 0x1000, arg3 + ((var_r26 + var_r29) * 2), var_r25, arg5);
       }
     }
     else
     {
-      ((void (*)(s32, s32, s32, s32)) fn_800C34B4)(arg1, arg3 + var_r16, *((s16 *) (((u8 *) arg0) + 0x27C)), 1);
+      ((void (*)(s32, s32, s32, s32)) applySynthStages)(arg1, arg3 + var_r16, *((s16 *) (((u8 *) arg0) + 0x27C)), 1);
     }
     ++var_r22;
     var_r28 += 0x100;
