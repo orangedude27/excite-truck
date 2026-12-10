@@ -42,7 +42,7 @@ extern f32 gFloatHalf;
 extern f32 gFloatHundred;
 extern f32 lbl_805602C4;
 extern f32 lbl_805602C0;
-extern f32 fn_80011E54(void);
+extern f32 getScreenLayoutTop(void);
 extern f32 fn_80011E90(void);
 extern f32 getLayoutRegionSplitTop(s32);
 extern f32 getLayoutRegionTop(s32);
@@ -124,7 +124,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern s32 fn_8023441C(void);
   extern f32 fn_80011EDC(void);
       extern s32 GetRacerCount(void);
-  extern f32 fn_80011E54(void);
+  extern f32 getScreenLayoutTop(void);
   extern f32 fn_80011E90(void);
   extern f32 getLayoutRegionSplitTop(s32);
   extern f32 getLayoutRegionTop(s32);
@@ -661,7 +661,7 @@ void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
 #pragma paired_single off
 void drawValueBanner(s32 value, s32 arg1) {
     extern s32 fontGlyphHeight(s32);
-    extern f32 fn_80011E54(void);
+    extern f32 getScreenLayoutTop(void);
     extern f32 fn_80011E70(void);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
@@ -684,7 +684,7 @@ void drawValueBanner(s32 value, s32 arg1) {
     temp_f1 = (f32)fontGlyphHeight(lbl_8055D4C4);
     textScale = lbl_80560300 / temp_f1;
     baseX = fn_80011E70();
-    baseY = fn_80011E54();
+    baseY = getScreenLayoutTop();
     if (lbl_8055D4C0 != 0) {
         iconWidth = getPictureWidth(lbl_8055D4C0, 0);
         totalIconWidth = iconWidth + getPictureWidth(lbl_8055D4C0, 1);
@@ -2033,7 +2033,7 @@ f32 fn_80011E44(void) {
     return lbl_80350EC4[2];
 }
 
-f32 fn_80011E54(void) {
+f32 getScreenLayoutTop(void) {
     /* Top edge of the whole-screen layout box lbl_80350EC4, stored as {top, left, right, bottom}. */
     return lbl_80350EC4[0];
 }
@@ -2491,7 +2491,7 @@ int __repair_literal;
     extern char lbl_80558ABC;
     extern f32 fn_80011E34(void);
     extern f32 fn_80011DD4(s32);
-    extern f32 fn_80011E54(void);
+    extern f32 getScreenLayoutTop(void);
     extern f32 getLayoutRegionTop(s32);
     extern s32 fn_8000DFA8(s32);
     extern s32 fn_8000DFC0(s32);
@@ -2511,7 +2511,7 @@ int __repair_literal;
 __repair_literal = 1;
 
     if (*(s32 *)((char *)&lbl_80350F88 + 0x288) < __repair_literal) return;
-    if (arg0 < 0) y = fn_80011E54();
+    if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
     a = fn_8000DFA8(0);
     h = getPictureHeight(lbl_80350F88, a);
@@ -2609,7 +2609,7 @@ void fn_8000E874(s32 arg0) {
     if (*(s32 *)((char *)&lbl_80351214 + 0x288) < 1) return;
     if (arg0 < 0) width = fn_80011E34();
     else width = fn_80011DEC(arg0);
-    if (arg0 < 0) y = fn_80011E54();
+    if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
     a = fn_8000DFA8(0);
     h = getPictureHeight(lbl_80351214, a);
@@ -2752,7 +2752,7 @@ f32 getHudListTop(s32 regionId, f32 listHeight) {
     f32 scaledTop;
     f32 scaledAltTop;
     if (GetRacerCount() == 1) {
-        if (regionId < 0) top = fn_80011E54();
+        if (regionId < 0) top = getScreenLayoutTop();
         else top = getLayoutRegionTop(regionId);
         return top - gFloatHundred; /* 100.0f */
     }
