@@ -15,7 +15,7 @@ extern void GXInitTexObjFilter(void *, int, int);
 extern void GXInitTexObjWrapMode(void *, int, int);
 extern unsigned int gGxPrevDrawSyncCount;
 extern void *gEnvMapTexRecord;
-extern void *lbl_8055FE20;
+extern void *gLightmapTexRecord;
 extern void gxDrawSyncAlarm(void);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern char lbl_8034C4B0[];
@@ -973,14 +973,14 @@ void fn_802D8FB4(void *texObj) {
     if (gEnvMapTexRecord == texObj) {
         gEnvMapTexRecord = 0;
     }
-    if (lbl_8055FE20 == texObj) {
-        lbl_8055FE20 = 0;
+    if (gLightmapTexRecord == texObj) {
+        gLightmapTexRecord = 0;
     }
 }
 
 extern unsigned int gGxPrevDrawSyncCount;
 extern void *gEnvMapTexRecord;
-extern void *lbl_8055FE20;
+extern void *gLightmapTexRecord;
 extern void gxDrawSyncAlarm(void);
 
 /* Return 1 if any texture slot in the drgc pool has no owner (inUse == 0), else 0. */
@@ -1033,7 +1033,7 @@ extern unsigned int gGxDrawSyncCount;
 }
 
 extern void *gEnvMapTexRecord;
-extern void *lbl_8055FE20;
+extern void *gLightmapTexRecord;
 extern char lbl_8034C5F0[];
 extern char lbl_8034C620[];
 extern char lbl_8034C650[];
@@ -1070,7 +1070,7 @@ extern unsigned int gGxPrevDrawSyncCount;
 /* Sets the active lightmap texture, validates it (no alpha channel or LUT), and loads it into GX texture slot 3. */
 void setLightmapTexture(void *lightmap) {
     char *lightmapBytes;
-    lbl_8055FE20 = lightmap;
+    gLightmapTexRecord = lightmap;
     if (((unsigned char *)lightmap)[0xCC]) Abend_Panic(lbl_8034C620, lightmap);
     if (*(unsigned int *)((char *)lightmap + 0x70)) Abend_Panic(lbl_8034C650, lightmap);
     lightmapBytes = (char *)lightmap;
@@ -1364,7 +1364,7 @@ void fn_802D8D1C(void) {
     int entryIndex;
 
     gBoundTexObj = 0;
-    lbl_8055FE20 = 0;
+    gLightmapTexRecord = 0;
     gEnvMapTexRecord = 0;
     gActiveTexRecord = 0;
     sDrTexRecordPool = operatorNewArray((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &lbl_8034C5B8);

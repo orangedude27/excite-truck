@@ -819,7 +819,7 @@ extern unsigned short lbl_8055FD0A;
 extern char gLightingEnabled;
 extern unsigned char lbl_8055FD85;
 extern char sSkipRenderStateSync;
-extern int lbl_8055FE20;
+extern int gLightmapTexRecord;
 extern float lbl_80564F90;
 extern float lbl_80564F98;
 extern float lbl_80564F9C;
@@ -895,7 +895,7 @@ void fn_802CF850(void) {
     extern unsigned char lbl_8055FD84;
     extern unsigned char lbl_8055FD85;
     extern char lbl_8055FDB4;
-    extern int lbl_8055FE20;
+    extern int gLightmapTexRecord;
     extern float lbl_80564F8C;
     extern float lbl_80564F90;
     extern float lbl_80564F98;
@@ -976,7 +976,7 @@ void fn_802CF850(void) {
     fn_802CFF50();
     setRequestedBlendMode(lbl_8055FD0A);
     if ((int)gEnvMapTexRecord != 0) fn_802D9230();
-    if (lbl_8055FE20 != 0) setLightmapTexture();
+    if (gLightmapTexRecord != 0) setLightmapTexture();
     lbl_8055FDB4 = 0;
 }
 
