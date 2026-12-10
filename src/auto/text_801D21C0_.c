@@ -14,7 +14,7 @@ extern void *getQuietValueFile(void);
 extern void releaseValueFile(void *);
 extern void fn_801D25BC(void *, void *);
 extern void readSpawnObject(void *, void *);
-extern void fn_801D2A24(void *);
+extern void addSoeventFromSceneObj(void *);
 extern s32 strncmp(char *, char *, s32);
 extern s32 sSoeventPrefix;
 extern u8 lbl_80338300[];
@@ -488,7 +488,7 @@ typedef struct SoeventSpawn {
 } SoeventSpawn;
 
 /* One record of the soevent class table lbl_80438958 (lbl_8055E930 of them,
- * sorted by id; fn_801D2A24 fills one from a 'soevent' scene object). */
+ * sorted by id; addSoeventFromSceneObj fills one from a 'soevent' scene object). */
 typedef struct SoeventClass {
     /* 0x00 */ s32 id;
     /* 0x04 */ u8 spawnActive;    /* first group armed */
@@ -622,7 +622,7 @@ void fn_801D25BC(void *arg0, void *arg1) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-/* Fill in the spawn configuration of one event entry (fn_801D2A24 passes the entry's
+/* Fill in the spawn configuration of one event entry (addSoeventFromSceneObj passes the entry's
  * "spawn" sub-object) from the scene object that carries it: the entry's physics block,
  * effect id and model handle, then up to 12 "chunkN" child nodes, each with its
  * offset/throw vectors, spawn mask, optional per-chunk physics block and scale factors. */
@@ -744,7 +744,7 @@ extern "C" void readSpawnObject(void *spawnCfgArg, void *sceneObjArg) {
 #pragma scheduling on
 #pragma cplusplus reset
 /* Initializes the next event entry (stride 0x4C4 in lbl_80438958, indexed by lbl_8055E930) from a scene object: id, effect sub-object, and spawn sub-object. */
-extern "C" void fn_801D2A24(void *sceneObj_) {
+extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
@@ -784,7 +784,7 @@ extern "C" void fn_801D2A24(void *sceneObj_) {
 extern "C" void readSoeventValueFile(void *valueFilePath) {
     /* Open the scene-object value file at valueFilePath and, for each top-level
      * child whose name starts with "soevent", initialize its event entry
-     * (fn_801D2A24); release the value file afterwards. */
+     * (addSoeventFromSceneObj); release the value file afterwards. */
     struct ValueNode {
         virtual char *getName();
         virtual ValueNode *getChild(s32 index);
@@ -800,7 +800,7 @@ extern "C" void readSoeventValueFile(void *valueFilePath) {
     while (list->getChild(index) != NULL) {
         struct ValueNode *child = list->getChild(index);
         if (strncmp(child->getName(), (char *)&sSoeventPrefix, 7) == 0) {
-            fn_801D2A24(child);
+            addSoeventFromSceneObj(child);
         }
         index++;
     }
