@@ -582,12 +582,12 @@ void initPlayerGroupEventEntries(void) {
 #undef CHALLENGE_SLOTS
 #undef CHALLENGE_COUNT
 }
-/* RealName: FreePlayerGroupEventEntries.  The reverse of initPlayerGroupEventEntries: destroy the
+/* FreePlayerGroupEventEntries: the reverse of initPlayerGroupEventEntries -- destroy the
  * event-entry container of every slot of every player group in the global table
- * gEventPathGroups -- the three career slots at the head of a group and the two
- * challenge slots 0x2370 into it -- and clear the "table is loaded" flag the
- * initializer set.  Runs whenever the game is not in the state isDirectToTrackOptionSet
- * reports (bit 0 of lbl_8055D5A0) or the table really was initialized. */
+ * gEventPathGroups (the three career slots at the head of a group and the two
+ * challenge slots 0x2370 into it) and clear the "table is loaded" flag the
+ * initializer set.  Runs whenever the game is not in direct-to-track mode
+ * (isDirectToTrackOptionSet, bit 0 of lbl_8055D5A0) or the table was initialized. */
 void clearEventPathGroups(void) {
 #define PLAYER_GROUP_COUNT 4      /* the groups the table holds */
 #define PLAYER_GROUP_SIZE  0x3B10 /* one group: five 0xBD0 slots */
