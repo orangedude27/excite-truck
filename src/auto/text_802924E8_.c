@@ -667,24 +667,24 @@ void fn_80293128(void* effect) {
 }
 
 #pragma use_lmw_stmw off
-void drawCarChunks(void *arg0, int unused) {
+/* Car chunk effect's draw virtual: submit each chunk record as a model instance with per-record colour state, restoring the prior colours. */ void drawCarChunks(void *effect, int unused) {
     /* Draw each entry using per-entry state/color parameters, restoring prior state. */
-    register unsigned char *entryPtr;
-    int savedState9950;
-    int savedState9994;
+    register unsigned char *record;
+    int savedColor;
+    int savedAmbient;
     register int index;
 
-    savedState9950 = setDrawListColor(0);
-    savedState9994 = setLightAmbientColor(0);
-    entryPtr = (unsigned char *)arg0 + 0x2C;
+    savedColor = setDrawListColor(0);
+    savedAmbient = setLightAmbientColor(0);
+    record = (unsigned char *)effect + 0x2C;
     index = 0;
-    for (; index < *(int *)((char *)arg0 + 0x2FAC); entryPtr += 0x4C, index++) {
-        setDrawListColor(*(int *)((char *)arg0 + (*(unsigned char *)(entryPtr + 0x4A) << 3) + 0x2FB0));
-        setLightAmbientColor(*(int *)((char *)arg0 + (*(unsigned char *)(entryPtr + 0x4A) << 3) + 0x2FB4));
-        MRModel_SetInstanceTransform(*(void **)((char *)arg0 + (*(unsigned char *)(entryPtr + 0x48) << 2) + 8), entryPtr);
+    for (; index < *(int *)((char *)effect + 0x2FAC); record += 0x4C, index++) {
+        setDrawListColor(*(int *)((char *)effect + (*(unsigned char *)(record + 0x4A) << 3) + 0x2FB0));
+        setLightAmbientColor(*(int *)((char *)effect + (*(unsigned char *)(record + 0x4A) << 3) + 0x2FB4));
+        MRModel_SetInstanceTransform(*(void **)((char *)effect + (*(unsigned char *)(record + 0x48) << 2) + 8), record);
     }
-    setLightAmbientColor(savedState9994);
-    setDrawListColor(savedState9950);
+    setLightAmbientColor(savedAmbient);
+    setDrawListColor(savedColor);
 }
 
 #pragma optimize_for_size on
