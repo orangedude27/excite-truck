@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern volatile int rddefaultCameraEntry, lbl_8055F59C, cameraEntryCount;
+extern volatile int rddefaultCameraEntry, houseCameraEntry, cameraEntryCount;
 __declspec(section ".data") extern unsigned char lbl_8049FEE0;
 extern int stricmp(const char *, const char *);
 __declspec(section ".data") extern unsigned char lbl_8049FD58[];
@@ -440,7 +440,7 @@ extern "C" void registerCameraEntry(void *camera, int defaultName) {
     initCameraEntryFromConfig(entry, camera, i + 1);
     strncpy(entry->name, name, 0x10);
     if (stricmp(name, &houseCameraName /* "house" */) == 0) {
-        lbl_8055F59C = (int)entry;
+        houseCameraEntry = (int)entry;
         return;
     }
     if (stricmp(name, *(char **)&rddefaultNamePtr /* "rddefault" */) == 0)
@@ -841,11 +841,11 @@ float fn_80277704(int blendIndex) {
 }
 
 /* Resets the camera table: record count (cameraEntryCount), the "rddefault" camera
-   (rddefaultCameraEntry) and the "house" camera (lbl_8055F59C) all back to zero. */
+   (rddefaultCameraEntry) and the "house" camera (houseCameraEntry) all back to zero. */
 void fn_80277740(void) {
     cameraEntryCount = 0;
     rddefaultCameraEntry = 0;
-    lbl_8055F59C = 0;
+    houseCameraEntry = 0;
 }
 
 extern char racedayCameraName;
@@ -938,15 +938,15 @@ void fn_80277828(void)
     entry->inUse = one;
     sprintf(entry->name, fmt);
   }
-  if (lbl_8055F59C == 0)
+  if (houseCameraEntry == 0)
   {
     i = cameraEntryCount;
     entry = ((struct CameraEntry *) (&lbl_8049FEE0)) - (-i);
-    lbl_8055F59C = (int) entry;
+    houseCameraEntry = (int) entry;
     cameraEntryCount = i + 1;
     *(volatile unsigned char *)&entry->inUse = 1;
     entry->fov = *(volatile float *)&lbl_80564074;
-    strcpy(((struct CameraEntry *) lbl_8055F59C)->name, &houseCameraName);
+    strcpy(((struct CameraEntry *) houseCameraEntry)->name, &houseCameraName);
   }
 }
 #pragma pop
