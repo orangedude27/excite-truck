@@ -4086,7 +4086,7 @@ void fn_801D8B5C(void) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
-    extern char lbl_80339070[];
+    extern char sIntervalKey[];
     extern char sDelayKey;
     extern char sLengthKey;
     struct ValueReader {
@@ -4108,7 +4108,7 @@ extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
        float by name with a default): "interval" (default 999), "delay" (default
        0) and "length" (default 5) fill the effect's fields, state 1 marks it
        READY, and its start time is zeroed. */
-    effect->interval = reader->readFloat(lbl_80339070, 999.0f);
+    effect->interval = reader->readFloat(sIntervalKey, 999.0f);
     effect->state = 1;
     zero = 0.0f;
     effect->startTime = zero;
