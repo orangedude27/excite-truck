@@ -15,7 +15,7 @@ extern void fn_801EA4B4(int *, int);
 
 /* CarStateInit: build the carstate table from the counted vehicle array in
  * `config`.  The first argument (the game context) is unused. */
-void fn_800126B4(void *context, CarStateConfig *config) {
+void setupVehicleIds(void *context, CarStateConfig *config) {
     fn_801EA4B4(config->vehicleIds, config->vehicleCount);
 }
 
