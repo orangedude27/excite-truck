@@ -503,10 +503,10 @@ void fn_8001F780(void) {
     fn_8000DB18();
 }
 
+/* RealName: Achievements_AddPendingCounterValue. Add `amount` to lifetime counter
+ * `counterId` in this session's pending block while achievements can be recorded;
+ * excite points (counter 0) are capped at the unlocked max. */
 void addAchievementCounterValue(s32 counterId, s32 amount) {
-    /* RealName: Achievements_AddPendingCounterValue. Add `amount` to lifetime
-       counter `counterId` in this session's pending block while achievements can
-       be recorded; excite points (counter 0) are capped at the unlocked max. */
     s32 limit;
     s32 clampedAmount;
 
