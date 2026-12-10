@@ -739,30 +739,34 @@ void *fn_80236008(void *arg0, int arg1, int arg2) {
     return arg0;
 }
 
-/* Destructor-like cleanup: clears vtable/entries, releases per-element resources and the backing array, optionally deletes the object when arg1 > 0. */
-void *destroyDynoTexPool(void *object, int deleteFlag) {
-    int offset;
-    int i;
-    int mode;
-    if (object != 0) {
-        *(void **)object = sDynoTexVtable;
-        i = 0;
-        offset = 0;
-        while (i < *(int *)((char *)object + 0xC)) {
-            releaseTextureRef(*(void **)(*(char **)((char *)object + 4) + offset + 0x24));
-            offset += 0x2C;
-            i++;
+/* Destroy a dynotex pool: release the texture ref held by each entry and the entry
+   array itself, clear capacity/count/heldTextureId, and optionally free the pool
+   object itself (freeNewBlock, allocation source 3). Returns the pool. */
+void *destroyDynoTexPool(DynoTexPool *pool, int freeObject) {
+    DynoTexEntry *entry;
+    int byteOffset;
+    int index;
+    int textureId;
+    if (pool != 0) {
+        pool->vtable = (void **)sDynoTexVtable;
+        index = 0;
+        byteOffset = 0;
+        while (index < pool->count) {
+            entry = (DynoTexEntry *)((char *)pool->entries + byteOffset);
+            releaseTextureRef(entry->textureId);
+            byteOffset += 0x2C;
+            index++;
         }
-        freeNewArrayBlock(*(void **)((char *)object + 4));
-        mode = *(int *)((char *)object + 0x10);
-        *(int *)((char *)object + 8) = 0;
-        *(int *)((char *)object + 0xC) = 0;
-        if (mode != -2)
-            releaseTextureRef();
-        if (deleteFlag > 0)
-            fn_80128668(object);
+        freeNewArrayBlock(pool->entries);
+        textureId = pool->heldTextureId;
+        pool->capacity = 0;
+        pool->count = 0;
+        if (textureId != -2)
+            releaseTextureRef(textureId);
+        if (freeObject > 0)
+            freeNewBlock(pool);
     }
-    return object;
+    return pool;
 }
 
 #pragma dont_inline reset
