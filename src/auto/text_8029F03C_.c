@@ -324,14 +324,14 @@ int findEmitterIdByName(unsigned char *name) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void attachObjectToNamedEmitters(const char *name, int value) {
+/* Attach an object to every emitter sharing this name: strip an optional leading '$', look up the emitter's id, then store the object in the +0x30 attached-object field of each matching 0x34-byte emitter record. */ void attachObjectToNamedEmitters(const char *name, int object) {
     /* Copy name (minus an optional leading '$'), look up its id, and write value to the +0x30 field of every 0x34-byte record in the table whose id matches. */
     unsigned char nameBuf[0x20];
     unsigned char c;
     int remaining;
     unsigned char *dst;
     int id;
-    unsigned char *entry;
+    unsigned char *record;
     int offset;
     int *table;
     int i;
@@ -357,9 +357,9 @@ lookup:
     i = 0;
     offset = 0;
     for (; i < ((volatile int *)table)[1]; i++) {
-        entry = (unsigned char *)*(volatile int *)&gEmitterRecordAllocator[0] + offset;
-        if (*(int *)entry == id)
-            *(int *)(entry + 0x30) = value;
+        record = (unsigned char *)*(volatile int *)&gEmitterRecordAllocator[0] + offset;
+        if (*(int *)record == id)
+            *(int *)(record + 0x30) = object;
         offset += 0x34;
     }
 }
