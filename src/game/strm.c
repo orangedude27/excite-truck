@@ -125,7 +125,7 @@ fail:
 #pragma push
 #pragma use_lmw_stmw off
 /* Read from the stream: find the stream entry covering this sector, open its file, seek to the byte offset within it and read up to maxBytes into dst; return the file handle (or -1 on failure). */
-int StreamRead(int sector, void *dst, int maxBytes, int arg3) {
+/* Read from the stream: find the stream entry covering this sector, look up its file, seek to the byte offset within it and read up to maxBytes into dst; return the file handle (or -1 on failure). The caller's fileOffset is not used here. */ int StreamRead(int sector, void *dst, int maxBytes, int fileOffset) {
     unsigned char *entry;
     int bytesToRead;
     int entryIndex;
