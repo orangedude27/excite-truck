@@ -920,7 +920,7 @@ extern float sound3DDefaultRadius;
 extern char sound3DVtable;
 __declspec(section ".rodata") extern char sound3DVtable;
 #pragma scheduling invalid_target
-/* Sound3D constructor: base init, vtable/defaults, voice request, registration, cached value. */ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int position, int velocity) {
+extern "C" void *initSound3D(void *object, int soundName, int soundClass, int position, int velocity) {
     /* Sound3D constructor: run the shared sound-base init, install the Sound3D
      * vtable and defaults (radius, position/velocity pointers), ask the sound
      * manager for a voice, register the object with the manager, and cache the
