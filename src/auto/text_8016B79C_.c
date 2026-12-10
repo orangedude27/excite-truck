@@ -1679,25 +1679,23 @@ extern f32 sCurrentGameTime;
 extern f32 lbl_80561998;
 extern void fn_8001B450(s32);
 extern void setPooledObjectFlag(void *, s8);
-void resetRingSetModels(void *object) {
-    /* Formats a mode-specific label for this object's value (+0x2C) based on its
-       display mode (+0x44): modes 0/1/2 use format strings at gRingChallengeStrings+0x264/
-       0x270/0x27C, any other logs the error string at +0x288, then passes the
-       resulting text buffer to activateModelEntry. */
-    char textBuffer[30];
-    char *formatBase = gRingChallengeStrings;
-    switch (*(s32 *)((u8 *)object + 0x44)) {
+void resetRingSetModels(void *controller) {
+    /* Format the controller's selected ring set's "set_<index>_<5|10|15>" name for
+       its difficulty (+0x44) and reset that set's gems via activateModelEntry. */
+    char textBuffer[0x1E];
+    register char *strings = gRingChallengeStrings;
+    switch (*(s32 *)((u8 *)controller + 0x44)) {
     case 0:
-        boundedSprintf(textBuffer, 0x1E, formatBase + 0x264, *(s32 *)((u8 *)object + 0x2C));
+        boundedSprintf(textBuffer, 0x1E, SET_FMT_5, *(s32 *)((u8 *)controller + 0x2C));
         break;
     case 1:
-        boundedSprintf(textBuffer, 0x1E, formatBase + 0x270, *(s32 *)((u8 *)object + 0x2C));
+        boundedSprintf(textBuffer, 0x1E, SET_FMT_10, *(s32 *)((u8 *)controller + 0x2C));
         break;
     case 2:
-        boundedSprintf(textBuffer, 0x1E, formatBase + 0x27C, *(s32 *)((u8 *)object + 0x2C));
+        boundedSprintf(textBuffer, 0x1E, SET_FMT_15, *(s32 *)((u8 *)controller + 0x2C));
         break;
     default:
-        Abend_Panic(formatBase + 0x288);
+        Abend_Panic(SET_BAD_DIFFICULTY);
         break;
     }
     activateModelEntry(textBuffer);
