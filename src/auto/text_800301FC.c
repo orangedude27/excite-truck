@@ -41,7 +41,7 @@ extern volatile u32 AXOutFrameTimeLo;
 extern volatile u32 AXOutDmaBufIndex;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
-extern u8 lbl_8035F700[];
+extern u8 AXOutDmaBufs[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
 extern void AXOutNewFrame(u32);
@@ -1407,7 +1407,7 @@ void fn_80031ED4(void) {
         DSPAssertTask(lbl_8035FB80);
     }
     if (AXOutputRingMode == 1U) {
-        AIInitDMA(lbl_8035F700 + AXOutDmaBufIndex * 0x180, 0x180);
+        AIInitDMA(AXOutDmaBufs + AXOutDmaBufIndex * 0x180, 0x180);
         AXOutDmaBufIndex += 1;
         AXOutDmaBufIndex %= 3;
     }
@@ -1421,7 +1421,7 @@ extern volatile u32 AXOutFrameTimeLo;
 extern volatile u32 AXOutDmaBufIndex;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
-extern u8 lbl_8035F700[];
+extern u8 AXOutDmaBufs[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
 extern void AXOutNewFrame(u32);
