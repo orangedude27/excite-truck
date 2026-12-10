@@ -1017,27 +1017,27 @@ extern "C" void fn_801D4F2C(void *container) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void destroyAllActionSequences(void) {
+/* Destroy every ActionSequence in the global actionSequenceList: tick each one's elements, remove it from the list (swap-with-last), then release it. */ extern "C" void destroyAllActionSequences(void) {
     /* Destroy all entries in the global object list: clean up each, remove from list (swap-with-last), and release. */
     struct Entry { virtual void release(int); };
-    int count;
-    void *entry;
-    count = actionSequenceList[1];
+    int sequenceCount;
+    void *sequence;
+    sequenceCount = actionSequenceList[1];
     goto check;
 loop:
-    entry = ((void **)actionSequenceList[0])[count];
-    fn_801D4F2C(entry);
-    if (count >= 0 && count < actionSequenceList[1]) {
-        if (count != actionSequenceList[1] - 1) {
-            ((void **)actionSequenceList[0])[count] = ((void **)actionSequenceList[0])[actionSequenceList[1] - 1];
+    sequence = ((void **)actionSequenceList[0])[sequenceCount];
+    fn_801D4F2C(sequence);
+    if (sequenceCount >= 0 && sequenceCount < actionSequenceList[1]) {
+        if (sequenceCount != actionSequenceList[1] - 1) {
+            ((void **)actionSequenceList[0])[sequenceCount] = ((void **)actionSequenceList[0])[actionSequenceList[1] - 1];
         }
         actionSequenceList[1] = actionSequenceList[1] - 1;
     }
-    if (entry != 0) {
-        ((Entry *)entry)->release(1);
+    if (sequence != 0) {
+        ((Entry *)sequence)->release(1);
     }
 check:
-    if (count-- > 0) {
+    if (sequenceCount-- > 0) {
         goto loop;
     }
 }
