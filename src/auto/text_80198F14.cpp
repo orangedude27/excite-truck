@@ -4150,7 +4150,8 @@ __declspec(section ".data") extern void* sCapsuleShapeVtable;
 extern f32 floatThreePointThreeFive;
 #pragma push
 #pragma small_data off
-/* Capsule shape constructor: run the shared base-shape init, install the capsule vtable, and when the data came from a file (byteSwap) reverse the radius (+0x24) and half-height (+0x28) floats; subtype 0x3EB shapes then grow the radius by 3.35. */ extern "C" void* initCapsuleShape(void* shape, void* owner, s32 byteSwap) {
+/* Capsule shape constructor: run the shared base-shape init, install the capsule vtable, and when the data came from a file (byteSwap) reverse the radius (+0x24) and half-height (+0x28) floats; subtype 0x3EB shapes then grow the radius by 3.35. */
+extern "C" void* initCapsuleShape(void* shape, void* owner, s32 byteSwap) {
     u8 byte24;
     u8 byte28;
     u8 byte25;
