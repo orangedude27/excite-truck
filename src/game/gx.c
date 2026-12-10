@@ -701,7 +701,7 @@ void initGraphicsSubsystem(void) {
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
     extern void fn_802D8D1C(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), fn_802DACD4(void), fn_802D9C18(void), BoneHandleAlloc_init(void);
-    extern void fn_802CFF5C(void *), setRequestedBlendMode(unsigned short), fn_802D37E4(void), createBlurTexture(void), drawLoadingScreen(void);
+    extern void fn_802CFF5C(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
     extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
@@ -774,7 +774,7 @@ void initGraphicsSubsystem(void) {
 #pragma small_data on
     GXGetLightDir(gxAdvanceDrawSyncToken);
     GXLoadLightObjIndx(gxDrawDoneCallback);
-    fn_802D37E4();
+    clearZQueryPool();
     createBlurTexture();
     gGxTimeoutTimeMs = minusOne;
     fn_80127468();
@@ -3374,7 +3374,7 @@ void gxCompositeAlphaOverlay(s32 tintColor) {
 // Depth queries, pool at 0x804C9984 (gZQueryPool). fn_802D39A4 takes a free
 // query, fn_802D3A5C projects a world point into it (pixel x/y + its 24-bit
 // fixed point depth) and queues it for a depth read, and fn_802D3900 reads the
-// depth back for every queued query. fn_802D37E4 releases them all.
+// depth back for every queued query. clearZQueryPool releases them all.
 typedef struct {
     int x;                 // +0x00 screen pixel column of the point
     int y;                 // +0x04 screen pixel row of the point
@@ -3393,7 +3393,7 @@ typedef struct {
 
 #pragma dont_inline reset
 /* Release every depth query in the pool: mark all 64 unused/invisible and empty the pending queue. */
-/* Clear the depth-query pool: mark all 64 queries unused and invisible, and reset the pending-query count. */ void fn_802D37E4(void) {
+/* Clear the depth-query pool: mark all 64 queries unused and invisible, and reset the pending-query count. */ void clearZQueryPool(void) {
     ZQueryPool *pool = (ZQueryPool *)gZQueryPool;
     int queryIndex;
     for (queryIndex = 0; queryIndex < 64; queryIndex++) {
