@@ -3018,7 +3018,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern s32 fn_801FB1F4(s32);
     extern s32 fn_801FA8E0(void *, f32 *, s32);
     extern u8 sBoxShapeVtable[];
-    extern void *lbl_80559F90;
+    extern void *sBoundKeyFormat;
     extern u8 lbl_80559F98;
     extern u8 lbl_80559FA0;
     extern u8 lbl_80559FA8;
@@ -3201,7 +3201,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         sum.x = 0.0f;
         sum.y = 0.0f;
         for (;;) {
-            ((s32 (*)(char *, const char *, ...))sprintf)(buf, (const char *)&lbl_80559F90, count);
+            ((s32 (*)(char *, const char *, ...))sprintf)(buf, (const char *)&sBoundKeyFormat, count);
             if (entry->has(buf) == 0) {
                 break;
             }
@@ -6596,7 +6596,7 @@ extern "C" f32 lbl_8055E24C;
 extern "C" f32 lbl_805616D4, lbl_805616D8, lbl_805616DC;
 extern "C" s32 sBound0Key;
 extern "C" void *sTriggerTag;
-extern "C" void *lbl_80559F90;
+extern "C" void *sBoundKeyFormat;
 extern "C" f32 lbl_80559EB4;
 extern "C" void getResourceValue(void **, void *, void *);
 extern "C" void fn_8013A198(void **, s32);
@@ -6695,7 +6695,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
                 n = 0;
                 Vec2 *dst = pts;
                 while (1) {
-                    ((int (*)(void *, void *, ...))sprintf)(sp40, &lbl_80559F90, n);
+                    ((int (*)(void *, void *, ...))sprintf)(sp40, &sBoundKeyFormat, n);
                     if (((Entry *)e3)->has(sp40) == 0) break;
                     pt = ((Entry *)e3)->value(sp40);
                     dst->x = pt.x;
