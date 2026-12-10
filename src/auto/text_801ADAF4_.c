@@ -23,7 +23,7 @@ extern void Abend_Log(void *, s32, ...);
 extern char lbl_80335950[];
 extern s32 gFrameCount;
 extern const f32 s_floatEpsilon[];
-extern const f32 lbl_80562524, lbl_80562528, lbl_8056252C, lbl_80562530, lbl_80562534, lbl_80562538, lbl_8056253C, lbl_80562540, lbl_80562544, lbl_80562548;
+extern const f32 floatZeroPointOneFive, lbl_80562528, lbl_8056252C, lbl_80562530, lbl_80562534, lbl_80562538, lbl_8056253C, lbl_80562540, lbl_80562544, lbl_80562548;
 #define F(p, o) (*(f32 *)((u8 *)(p) + (o)))
 
 typedef struct {
@@ -200,7 +200,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
         d.z = hit.z - pos.z;
         dist = PSVECDotProduct(&d.x, &n.x);
     }
-    if (!found || dist > lbl_80562524) {
+    if (!found || dist > floatZeroPointOneFive) {
         n.x = pos.x - b->org[0];
         n.y = pos.y - b->org[1];
         n.z = pos.z - b->org[2];
