@@ -5293,7 +5293,7 @@ extern "C" void fn_802208EC(void *widget) {
     }
 }
 
-extern "C" void fn_80220A50(void *menu, s32 frameNow) {
+extern "C" void updateMenuSelectionTween(void *menu, s32 frameNow) {
     struct MenuWidget {
         virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
         virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
