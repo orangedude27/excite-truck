@@ -3411,20 +3411,20 @@ checked:
 #pragma pop
 
 #pragma dont_inline on
-extern "C" void drawSelectedMenuEntry(void *arg0, s32 arg1) {
+/* Draw a menu entry: switch to `canvas`, fill the entry's span with the text-shadow color when its linked selection id (+0x2BC) matches +0x2C0, then draw its text (fn_802195DC). */ extern "C" void drawSelectedMenuEntry(void *widget, s32 canvas) {
     /* Set the active gx canvas, then if this object's linked selection id
        (+0x2BC) matches the expected id (+0x2C0), draw the object's horizontal
        span via gxCanvasFillRect using vf28() as width and global gTextColorShadow
        (sbss, purpose unclear). Finally forward to fn_802195DC. */
-    gxCanvasSwitch(arg1);
-    s32 *selectionIdPtr = *(s32 **)((u8 *)arg0 + 0x2BC);
-    if (selectionIdPtr != 0 && *(s32 *)((u8 *)arg0 + 0x2C0) == *selectionIdPtr) {
-        s32 left = *(s32 *)((u8 *)arg0 + 4);
-        s32 top = *(s32 *)((u8 *)arg0 + 8);
-        s32 width = ((VfObj *)arg0)->vf28();
-        gxCanvasFillRect(left, top, left + width, *(s32 *)((u8 *)arg0 + 0x10), gTextColorShadow);
+    gxCanvasSwitch(canvas);
+    s32 *selectionIdPtr = *(s32 **)((u8 *)widget + 0x2BC);
+    if (selectionIdPtr != 0 && *(s32 *)((u8 *)widget + 0x2C0) == *selectionIdPtr) {
+        s32 left = *(s32 *)((u8 *)widget + 4);
+        s32 top = *(s32 *)((u8 *)widget + 8);
+        s32 width = ((VfObj *)widget)->vf28();
+        gxCanvasFillRect(left, top, left + width, *(s32 *)((u8 *)widget + 0x10), gTextColorShadow);
     }
-    fn_802195DC(arg0, arg1);
+    fn_802195DC(widget, canvas);
 }
 #pragma dont_inline reset
 extern "C" void fn_8021D614(void *widget, s32 x, s32 y) {
