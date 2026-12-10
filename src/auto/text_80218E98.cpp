@@ -6181,23 +6181,24 @@ extern "C" void fn_802229FC(void *object) {
 
 #pragma push
 #pragma processor 750
-extern "C" void drawCollisionSpace(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    f32 spC;
-    f32 sp8;
-    register f32 value;
+extern "C" void drawCollisionSpace(void *space, s32 x, s32 y, s32 unused, s32 frame) {
+    f32 screenX;
+    f32 screenY;
+    register f32 z;
 
-    /* If object has a valid image/resource, compute screen coords and draw frame arg4 (when not -1). */
-    if (gxGetImageFrameCount(*(s32 *)((u8 *)arg0 + 4)) != 0) {
-        value = zeroScalar;
-        spC = value;
-        sp8 = value;
-        screenToCentered(&spC, &sp8, arg1, arg2);
-        if ((u32)(arg4 + 0x10000) != 0xFFFFU) {
-            gxDrawPicture(*(s32 *)((u8 *)arg0 + 4),
-                        arg4 % gxGetImageFrameCount(*(s32 *)((u8 *)arg0 + 4)),
-                        spC, sp8, value,
-                        *(f32 *)((u8 *)arg0 + 8),
-                        *(f32 *)((u8 *)arg0 + 0xC));
+    /* If the space holds a non-empty image, center (x,y) on screen and draw the
+     * requested frame (unless -1) at the space's float width/height. */
+    if (gxGetImageFrameCount(*(s32 *)((u8 *)space + 4)) != 0) {
+        z = zeroScalar;
+        screenX = z;
+        screenY = z;
+        screenToCentered(&screenX, &screenY, x, y);
+        if ((u32)(frame + 0x10000) != 0xFFFFU) {
+            gxDrawPicture(*(s32 *)((u8 *)space + 4),
+                        frame % gxGetImageFrameCount(*(s32 *)((u8 *)space + 4)),
+                        screenX, screenY, z,
+                        *(f32 *)((u8 *)space + 8),
+                        *(f32 *)((u8 *)space + 0xC));
         }
     }
 }
