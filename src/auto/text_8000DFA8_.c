@@ -2388,16 +2388,15 @@ void fn_8000DFD8(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
 }
 extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260, gFloatOne, lbl_80560270;
 #pragma push
-#pragma scheduling on
+#pragma scheduling 603
+#pragma opt_lifetimes off
 void fn_8000E15C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     s32 count = *(s32 *)((char *)arg0 + 0x34);
-    if (count > 0) {
-        if (*(s32 *)((char *)arg0 + 0x38) == 9) {
-            ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
-                (u32)(((s32)(lbl_80560258 * (f32)count) << 24) | 0x00FDB300),
-                arg2, arg3 + lbl_80560254 * lbl_8056025C,
-                lbl_80560250, lbl_80560254);
-        }
+    if (count > 0 && *(s32 *)((char *)arg0 + 0x38) == 9) {
+        ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
+            (u32)(((s32)(lbl_80560258 * (f32)count) << 24) | 0x00FDB300),
+            arg2, arg3 + lbl_80560254 * lbl_8056025C,
+            lbl_80560250, lbl_80560254);
     }
     ((void (*)(u32, f32, f32, f32, f32))fn_800109E4)(
         (u32)-1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
@@ -2568,7 +2567,6 @@ extern s32 fn_8000DFA8(s32);
 extern s32 fn_8000DFC0(s32);
 extern s32 fn_8000E2D8(s32);
 extern s32 fn_8000E338(s32);
-extern void fn_8000E15C(void *, s32, f32, f32);
 extern f32 fn_80011DEC(s32);
 extern f32 fn_80011E34(void);
 extern f32 fn_80011EC8(s32);
