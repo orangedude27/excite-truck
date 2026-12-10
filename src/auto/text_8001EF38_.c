@@ -227,7 +227,7 @@ void fn_8001EFC8(void) {
 #undef ClearAchievementBlocks
 }
 
-void fn_8001EFCC(void* alarm) {
+void shutdownAchievementSystem(void* alarm) {
 #define releaseAchievementAttachments fn_8001F2C8
 #define clearAchievementBlocks fn_8001F578
     /* Alarm callback: release the achievement attachment slots, then zero the active and pending achievement blocks. */
