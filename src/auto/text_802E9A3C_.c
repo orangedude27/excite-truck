@@ -1187,7 +1187,7 @@ extern void fn_802E9EB8(void);
 extern void removeBgCallback(void (*)(void));
 extern void fn_802E9DDC(void);
 extern void freeNewArrayBlock(int);
-void shutdownMp3Music(void) {
+/* Shut down the MP3 music subsystem (counterpart of initMp3Music): stop and release the two SPU stream channels, free their stream buffers, drop the bg callback and SD-card state, and free the three global MP3 buffers. */ void shutdownMp3Music(void) {
     /* Shuts down two audio/SPU slots (releasing active handles and clearing slot pointers), then unregisters/tears down subsystems and frees global buffers. */
     int *slotHandle;
     int *slotState;
