@@ -287,7 +287,7 @@ extern "C" void *fn_80206570(int soundClass) {
 }
 
 extern "C" char *strncpy(char *, const char *, unsigned int);
-/* Base constructor shared by the "Sound3D" (fn_80207218) and "Sound"
+/* Base constructor shared by the "Sound3D" (initSound3D) and "Sound"
  * (fn_802072E4) objects, which call it before installing their own vtable:
  * set the base vtable, copy up to 12 characters of the sound's name (`name`,
  * a char * passed as an int per this unit's style) into +0x37 and NUL-terminate,
@@ -919,7 +919,7 @@ extern float lbl_80563220;
 extern char lbl_8033BDA8;
 __declspec(section ".rodata") extern char lbl_8033BDA8;
 #pragma scheduling invalid_target
-extern "C" void *fn_80207218(void *arg0, int arg1, int arg2, int arg3, int arg4) {
+extern "C" void *initSound3D(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     /* Initialize sound object: set vtable/default fields, acquire sound handle, and cache its value. */
     ObjIface80207218 *soundHandle;
     float value;
@@ -1101,7 +1101,7 @@ extern "C" void *fn_802077A4(int arg0, int arg1, int arg2, int arg3) {
     struct Callback { virtual ~Callback(); };
     void *obj = fn_80206BF8(0x78, lbl_8055B4C0);
     if (obj != 0)
-        obj = fn_80207218(obj, arg0, arg1, arg2, arg3);
+        obj = initSound3D(obj, arg0, arg1, arg2, arg3);
     if (obj != 0 && *(int *)((char *)obj + 0xC) == 0) {
         delete (Callback *)obj;
         obj = 0;
