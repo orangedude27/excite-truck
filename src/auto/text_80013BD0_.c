@@ -443,24 +443,24 @@ extern "C" void *destroyRaceOverlay(void *hud, s32 deleting) {
 #pragma pop
 
 extern int __cntlzw(unsigned int);
-void queueCameraMode23(void *arg0) {
-    void *gameManager;
+/* Queue the one-shot camera-mode 0x17 override for all players: when the session timer is within 2.75 of the state timestamp, or when the smoothed state value is in range and input flag 0x20 is clear. */ void queueCameraMode23(void *context) {
+    void *session;
     void *gameState;
-    void *padInput;
+    void *input;
     f32 stateValue;
     s32 inRange;
-    s32 buttonPressed;
+    s32 inputFlagClear;
 
     /* Triggers transition 0x17 when flag set and timeout elapsed, or when state value is in range and button 0x20 pressed. */
-    if (*(u8 *)((u8 *)arg0 + 8)) {
-        gameManager = lbl_8055D350;
-        gameState = *(void **)((u8 *)gameManager + 0xC);
-        if (*(f32 *)((u8 *)gameManager + 0x10) - *(f32 *)((u8 *)gameState + 0xC) <
+    if (*(u8 *)((u8 *)context + 8)) {
+        session = lbl_8055D350;
+        gameState = *(void **)((u8 *)session + 0xC);
+        if (*(f32 *)((u8 *)session + 0x10) - *(f32 *)((u8 *)gameState + 0xC) <
             lbl_80562068 - lbl_8056039C)
             queuePlayerGameOverride(0x17, -1);
     } else {
-        gameManager = lbl_8055D350;
-        gameState = *(void **)((u8 *)gameManager + 0xC);
+        session = lbl_8055D350;
+        gameState = *(void **)((u8 *)session + 0xC);
         stateValue = *(f32 *)((u8 *)gameState + 0x10);
         inRange = 0;
         if (stateValue > lbl_8056039C) {
@@ -471,9 +471,9 @@ void queueCameraMode23(void *arg0) {
         set_result:
             inRange = 1;
         }
-        padInput = *(void **)((u8 *)gameManager + 0x2C);
-        buttonPressed = (u32)__cntlzw(*(u32 *)((u8 *)padInput + 0x2C0) & 0x20) >> 5;
-        inRange = inRange && buttonPressed;
+        input = *(void **)((u8 *)session + 0x2C);
+        inputFlagClear = (u32)__cntlzw(*(u32 *)((u8 *)input + 0x2C0) & 0x20) >> 5;
+        inRange = inRange && inputFlagClear;
         if (inRange != 0)
             queuePlayerGameOverride(0x17, -1);
     }
