@@ -161,7 +161,7 @@ extern "C" void fn_802063D8(void) {
     shutdownMixer(value);
 }
 
-extern "C" int fn_80206430(void) {
+extern "C" int hasSoundManager(void) {
     /* Returns 1 if the global status flag lbl_8055ED80 is set, 0 otherwise. */
     extern int lbl_8055ED80;
     return lbl_8055ED80 != 0;
@@ -203,7 +203,7 @@ extern "C" void fn_80206480(void) {
 
 extern "C" void GetSelectedMixerDevice(void);
 extern "C" void *GetMixerDevice(void);
-extern "C" int fn_80206430(void);
+extern "C" int hasSoundManager(void);
 /* Dispatch an event notification to the current mixer through its callback interface. */
 extern "C" void fn_80206484(int event) {
     struct MixerCallback {

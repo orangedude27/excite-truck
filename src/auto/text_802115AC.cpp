@@ -232,7 +232,7 @@ extern "C" char lbl_8033D404[];
 extern "C" char lbl_8055B820;
 #pragma small_data off
 extern "C" s32 fn_80214FE0(s32, s32, s32, s32);
-extern "C" s32 fn_80206430(void);
+extern "C" s32 hasSoundManager(void);
 extern "C" s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
 extern "C" s32 screenToViewportRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern float lbl_80563450;
@@ -2054,7 +2054,7 @@ extern "C" void playUiSound(s32 groupIndex) {
     f32 targetScale;
     /* Advance the rotating slot for the given group and apply the current
      * scaled value to that slot's object, if present. */
-    if (fn_80206430() == 0)
+    if (hasSoundManager() == 0)
         return;
     slotIndex = lbl_8055EF5C + 1;
     lbl_8055EF5C = slotIndex;
