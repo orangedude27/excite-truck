@@ -28,7 +28,7 @@ typedef struct TunableParam {
     /* 0x18 */ f32 step;           // how far one key press moves it
 } TunableParam;
 s32 createSaveObject(void*);
-extern u32 lbl_804348E8[];
+extern u32 gCarTable[];
 s32 fn_80179630(s32);
 s32 fn_801DDE78(void);
 void fn_801DDED0(s32, f32*, s32, f32, f32, f32);
@@ -37,11 +37,11 @@ typedef struct DbgRec { s32 a; s32 b; s32 c; s32 d; f32 e; s32 f; s32 g; s32 h; 
 typedef s32 (*UnkFunc2)(void*, s32);
 typedef struct UnkObj { UnkFunc2 *vtable; } UnkObj;
 #pragma dont_inline on
-/* Return the currently selected value from the lbl_804348E8 table, using the
+/* Return the currently selected value from the gCarTable table, using the
    index that fn_80179630 reports for slot 0; callers treat it as the active
    vehicle identifier when gathering the garage's tunable parameters. */
 s32 fn_801DDE78(void) {
-    return lbl_804348E8[fn_80179630(0)];
+    return gCarTable[fn_80179630(0)];
 }
 
 /**

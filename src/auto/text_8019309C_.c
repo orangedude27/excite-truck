@@ -82,7 +82,7 @@ public:
 typedef unsigned char u8;
 extern void *lbl_804349C0[];
 extern float lbl_8056223C, lbl_8055E57C;
-extern int lbl_804348E8[];
+extern int gCarTable[];
 extern void *lbl_804349E0[];
 extern char lbl_80333390[0x10000];
   void applyRandomSpinToVehicle(void *);
@@ -2361,7 +2361,7 @@ tail:
 int isPlayerCar(int carIndex) {
 #define CAR_TAG_PLAYER_CAR 0x50434152 /* 'PCAR' */
     /* True when the car at carIndex in the car table carries the player-car FourCC at +0x10. */
-    return *(int *)(lbl_804348E8[carIndex] + 0x10) == CAR_TAG_PLAYER_CAR;
+    return *(int *)(gCarTable[carIndex] + 0x10) == CAR_TAG_PLAYER_CAR;
 #undef CAR_TAG_PLAYER_CAR
 }
 

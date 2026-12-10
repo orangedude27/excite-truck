@@ -123,7 +123,7 @@ public:
 };
 }
 
-extern "C" s32 lbl_804348E8[];
+extern "C" s32 gCarTable[];
 extern "C" char lbl_8032F2BC[];
 extern "C" char lbl_8032EBF8[];
 extern "C" char lbl_8032EE68[];
@@ -523,8 +523,8 @@ extern "C" s32 lbl_8032E540[];
 #define gBonusCategoryNames lbl_8032E540
 #pragma scheduling invalid_target
 extern "C" s32 hasAcarTag(s32 carIndex) {
-    /* Return nonzero if the car entry at carIndex in lbl_804348E8 has the 'ACAR' tag at offset 0x10. */
-    s32 *carEntry = (s32 *)lbl_804348E8[carIndex];
+    /* Return nonzero if the car entry at carIndex in gCarTable has the 'ACAR' tag at offset 0x10. */
+    s32 *carEntry = (s32 *)gCarTable[carIndex];
     s32 tag = carEntry[4];
     return tag == 0x41434152;
 }

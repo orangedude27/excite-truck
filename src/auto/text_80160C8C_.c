@@ -166,7 +166,7 @@ struct TutorialLevel {
     s32 metCount;                      // 0x5AC: goals met so far
 };
 
-/* Vehicle type FourCC at +0x10 of the trucks in the car table lbl_804348E8
+/* Vehicle type FourCC at +0x10 of the trucks in the car table gCarTable
    ('CAR ', 'PCAR', 'ACAR', 'NCAR', 'TRLR' all appear in the game). */
 #define CAR_TAG_PLAYER_CAR 0x50434152 /* 'PCAR' */
 #pragma cplusplus off
@@ -189,7 +189,7 @@ extern float sCurrentGameTime;
 extern float lbl_80561868;
 extern int fn_80161BB8(void);
 extern unsigned char lbl_8032FCB0[];
-extern int lbl_804348E8[];
+extern int gCarTable[];
 extern float lbl_80561848;
 extern unsigned char sItemRegistry[0x10];
 extern int lbl_8055E304;
@@ -1548,7 +1548,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
     if (fn_801C5B60()==0) tryShowPopup(8,0);
     if (((Dummy_801638A0 *)mgr)->f7()==0) {
         one=lbl_80561840; minAlignment=lbl_80561854; minSpeedSq=lbl_80561850;
-        for (carIndex=0,carTable=lbl_804348E8;carIndex<getDeitySlotCount();carTable++,carIndex++) {
+        for (carIndex=0,carTable=gCarTable;carIndex<getDeitySlotCount();carTable++,carIndex++) {
             car=(u8 *)*carTable;
             if (*(u32 *)(car+0x10)!=CAR_TAG_PLAYER_CAR) continue;
             for (gateIndex=0,gateOffset=0;gateIndex<*(s32 *)(mgr+0xE4);gateOffset+=0x48,gateIndex++) {
@@ -1597,7 +1597,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
     } else {
         if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
             fn_80276DC8(0);
-            for (resetCarIndex=0,resetCarTable=lbl_804348E8;resetCarIndex<getDeitySlotCount();resetCarTable++,resetCarIndex++) {
+            for (resetCarIndex=0,resetCarTable=gCarTable;resetCarIndex<getDeitySlotCount();resetCarTable++,resetCarIndex++) {
                 Dummy_801638A0 *manager=(Dummy_801638A0 *)fn_801B83A0();
                 manager->f35((void *)*resetCarTable,resetCarIndex);
             }
@@ -1708,7 +1708,7 @@ s32 fn_80162748(void *obj) { return *(s32 *)((u8 *)obj + 8) == 1; }
 
 #pragma cplusplus on
 extern "C" void fn_8016275C(void *arg0, s32 event, s32 index) {
-    /* On event 0, if not blocked by f7() and the object at lbl_804348E8[index]
+    /* On event 0, if not blocked by f7() and the object at gCarTable[index]
      * has tag 'PCAR' (0x50434152) at +0x10, invoke f22(2) and set flag +0x91. */
     if (((Obj8016275C *)arg0)->f7() != 0) {
         goto done;
@@ -1720,7 +1720,7 @@ extern "C" void fn_8016275C(void *arg0, s32 event, s32 index) {
         goto done;
     }
 body:
-    if (((s32 *)lbl_804348E8[index])[4] == (s32)0x50434152) {
+    if (((s32 *)gCarTable[index])[4] == (s32)0x50434152) {
         ((Obj8016275C *)arg0)->f22(2);
         *((u8 *)arg0 + 0x91) = 1;
     }
@@ -1976,7 +1976,7 @@ done:
     if (fn_801C5B60() == 0) tryShowPopup(8, 0);
     if (((State_80162BA8 *)mgr)->f9() == 0) {
         one = lbl_80561840; minAlignment = lbl_80561854; minSpeedSq = lbl_80561850;
-        for (carIndex = 0, carTable = lbl_804348E8; carIndex < getDeitySlotCount(); carTable++, carIndex++) {
+        for (carIndex = 0, carTable = gCarTable; carIndex < getDeitySlotCount(); carTable++, carIndex++) {
             car = (u8 *)*carTable;
             if (*(u32 *)(car + 0x10) != 0x50434152) continue;
             for (gateIndex = 0, gateOffset = 0; gateIndex < *(s32 *)(mgr + 0xE4); gateOffset += 0x48, gateIndex++) {
@@ -2026,7 +2026,7 @@ done:
     } else {
         if ((f32)__fabs(*(f32 *)(mgr + 0x8C)) <= *(f32 *)&s_floatEpsilon) {
             fn_80276DC8(0);
-            for (index = 0, introCarTable = lbl_804348E8; index < getDeitySlotCount(); introCarTable++, index++) {
+            for (index = 0, introCarTable = gCarTable; index < getDeitySlotCount(); introCarTable++, index++) {
                 void *manager = fn_801B83A0();
                 ((State_80162BA8 *)manager)->f37(*introCarTable, index);
             }
@@ -2083,7 +2083,7 @@ s32 fn_80163058(void *object) {
 }
 
 #pragma cplusplus on
-/* Dispatches an object action based on arg1 when the object is ready; for case 0, if the indexed table entry (lbl_804348E8[arg2]) has tag 'PCAR' at +0x10 it finalizes and sets a flag at +0x91. */
+/* Dispatches an object action based on arg1 when the object is ready; for case 0, if the indexed table entry (gCarTable[arg2]) has tag 'PCAR' at +0x10 it finalizes and sets a flag at +0x91. */
 /* Handle a challenge sub-task action: forward events 1-4 as dispatches, and on action 0 finish the challenge if the selected car is the player car. */ extern "C" void handleChallengeAction(void *object, s32 action, s32 index) {
     class Obj {
     public:
@@ -2117,7 +2117,7 @@ s32 fn_80163058(void *object) {
     }
 
 check_tag:
-    if (*(u32 *)(lbl_804348E8[index] + 0x10) == 0x50434152) {
+    if (*(u32 *)(gCarTable[index] + 0x10) == 0x50434152) {
         obj->finish(2);
         *((u8 *)object + 0x91) = 1;
     }
@@ -2259,7 +2259,7 @@ extern "C" s32 fn_801634F0(void *arg0) {
     TutorialGoal *goal;
     s32 goalMet;
 
-    if (*(u32 *)(lbl_804348E8[carIndex] + 0x10) != CAR_TAG_PLAYER_CAR)
+    if (*(u32 *)(gCarTable[carIndex] + 0x10) != CAR_TAG_PLAYER_CAR)
         return;
     if (level->metCount >= level->goalCount)
         return;
@@ -2439,7 +2439,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
     if (fn_801C5B60()==0) tryShowPopup(8,0);
     if (((Dummy_801638A0 *)mgr)->f7()==0) {
         one=lbl_80561840; minAlignment=lbl_80561854; minSpeedSq=lbl_80561850;
-        for (carIndex=0,carTable=lbl_804348E8;carIndex<getDeitySlotCount();carTable++,carIndex++) {
+        for (carIndex=0,carTable=gCarTable;carIndex<getDeitySlotCount();carTable++,carIndex++) {
             car=(u8 *)*carTable;
             if (*(u32 *)(car+0x10)!=CAR_TAG_PLAYER_CAR) continue;
             for (gateIndex=0,gateOffset=0;gateIndex<*(s32 *)(mgr+0xE4);gateOffset+=0x48,gateIndex++) {
@@ -2488,7 +2488,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
     } else {
         if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
             fn_80276DC8(0);
-            for (carIndex=0,resetCarTable=lbl_804348E8;carIndex<getDeitySlotCount();resetCarTable++,carIndex++) {
+            for (carIndex=0,resetCarTable=gCarTable;carIndex<getDeitySlotCount();resetCarTable++,carIndex++) {
                 Dummy_801638A0 *manager=(Dummy_801638A0 *)fn_801B83A0();
                 manager->f35((void *)*resetCarTable,carIndex);
             }
@@ -3268,7 +3268,7 @@ extern s32 lbl_8055E4D0;
 #define challenge_step_max sTutorialLevelValue
 /* The car table: one pointer per vehicle of the race (each carries its FourCC
  * tag at +0x10), and how many entries are in use. */
-#define car_table lbl_804348E8
+#define car_table gCarTable
 #define car_count lbl_8055E4D0
 /* The challenge sub-task list (data pointer, count, capacity and an inline
  * array of pointers -- see initContestEntryList), and the entry the player picked, which
@@ -3620,7 +3620,7 @@ int fn_80165848(int arg0, int arg1, int arg2, int arg3, int arg4, int *outFlags)
 extern "C" int fn_80165894(s32 unused0, s32 unused1, float *outValue, s32 index) {
     /* If the slot at index is active, writes a default value and dispatches to
      * a cached object's virtual method (slot 12). Always returns 0. */
-#define cacheSlotActive lbl_804348E8
+#define cacheSlotActive gCarTable
 #define cacheTableBase sItemRegistry
 #define cacheObjectIndex lbl_8055E304
 #define cacheDefaultValue lbl_80561848

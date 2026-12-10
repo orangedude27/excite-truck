@@ -359,7 +359,7 @@ typedef struct VehicleObject {
 } VehicleObject;
 
 /* One armed soevent spawn: slot N of the 8-record table lbl_80438898, which
- * runs beside the car table lbl_804348E8 (the vehicle it follows).  fn_801D2C70
+ * runs beside the car table gCarTable (the vehicle it follows).  fn_801D2C70
  * arms a record when a class' spawn group fires; reportSoeventSpawns reports it every
  * frame until the game clock passes its due time. */
 typedef struct SoeventRecord {
@@ -380,7 +380,7 @@ typedef struct SoeventSpawnInfo {
 } SoeventSpawnInfo; /* size 0x20, which is what the event carries */
 
 extern s32 getDeitySlotCount(void);
-extern void *lbl_804348E8[];
+extern void *gCarTable[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
@@ -388,7 +388,7 @@ extern void *lbl_804348E8[];
  * transforming its vehicle-relative point into world space for event 10. */
 void reportSoeventSpawns(void) {
 #define sSoeventRecords lbl_80438898 /* the 8 spawn records, one per car slot */
-#define sCarTable lbl_804348E8 /* this race's vehicles; getDeitySlotCount() of them */
+#define sCarTable gCarTable /* this race's vehicles; getDeitySlotCount() of them */
 #define sGameTime sCurrentGameTime /* current game time, in seconds */
     SoeventSpawnInfo event;
     f32 now;

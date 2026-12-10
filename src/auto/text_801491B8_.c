@@ -192,7 +192,7 @@ extern s32 fn_80161C94(void);
 extern void fn_801B8A84(s32);
 extern s32 getDeitySlotCount(void);
 extern s32 isArenaEventActive(void);
-extern s32 lbl_804348E8[];
+extern s32 gCarTable[];
 extern void fn_801B8A7C(void);
 extern s32 lbl_8032E030[];
 extern s32 lbl_8032E048[];
@@ -4820,7 +4820,7 @@ void fn_80154580(s32 raceData, void *results) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80154618(void *arg0) {
-    s32 **playerIter = (s32 **)&lbl_804348E8;
+    s32 **playerIter = (s32 **)&gCarTable;
     s32 anyMatched = 0;
     s32 index = 0;
     /* Returns 1 if no player in state 0x50 matched arg0's vf6 check but isArenaEventActive() is set; otherwise returns whether any such match occurred. */
@@ -4971,7 +4971,7 @@ extern "C" void fn_80154754(u8 *self) {
     } c;
     f32 mat1[12], mat2[12], rot1[3], pos1[3], rot2[3], pos2[3];
     c.base = self;
-    c.table = (s32 **)lbl_804348E8;
+    c.table = (s32 **)gCarTable;
     c.i = 0;
     c.slot = self;
     c.zero = 0;
@@ -5214,7 +5214,7 @@ void fn_80154D30(char *p) {
     if (*(s32 *)(p+0xfe4) > 0) {
     fallback=strings+0xd14; sound1=strings+0xd30; sound2=strings+0xd3c;
     entry=p;
-    table=(void **)lbl_804348E8;
+    table=(void **)gCarTable;
     zero=lbl_8056164C;
     for(;i<*(s32 *)(p+0xfe4);table++,entry+=0xc0,i++) {
         iscar=(*(s32 *)((char *)*table+0x10)==0x41434152);
@@ -5367,7 +5367,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
             if(id==((s32(*)(void*,void*))(*(void***)arg1)[9])(arg1,entry)){
                 entry=(*(u8***)((const u8*)arg0+0x14))[i];
                 if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(entry)+0x34))){
-                    if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(lbl_804348E8[index])+0x2690)) && fn_80161BB8()==0)
+                    if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(gCarTable[index])+0x2690)) && fn_80161BB8()==0)
                         entry[index+0xC4]=1;
                 }
             }
@@ -5375,12 +5375,12 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
         }
     }
     if(((s32(*)(void*))(*(void***)arg1)[8])(arg1)==0x73){
-        positive=*(f32 *)((u8 *)(lbl_804348E8[index])+0x25BC)>s_floatEpsilon[0];
+        positive=*(f32 *)((u8 *)(gCarTable[index])+0x25BC)>s_floatEpsilon[0];
         p=(const u8*)arg0+0xa8c+offset;
         flags=(u8*)(p+0x0);
         if(*flags){
             obj=*(u8* *)((const u8 *)(p)-0x98);
-            ((void(*)(void*,s32))(*(void***)obj)[15])(obj,lbl_804348E8[*(const s32 *)((const u8 *)(p)-0xa8)]);
+            ((void(*)(void*,s32))(*(void***)obj)[15])(obj,gCarTable[*(const s32 *)((const u8 *)(p)-0xa8)]);
         }
         if(flags[1]){
             p= (0xa8c+offset) + ((const u8*)arg0);
@@ -5428,7 +5428,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
             if(lbl_80559EC0==3){flags[3]=1;flags[1]=1;}
         }
         obj=*(u8* *)((const u8 *)((const u8*)arg0+offset)+0x9F4);
-        ((void(*)(void*,s32))(*(void***)obj)[13])(obj,lbl_804348E8[*(const s32 *)((const u8 *)(p)-0xa8)]);
+        ((void(*)(void*,s32))(*(void***)obj)[13])(obj,gCarTable[*(const s32 *)((const u8 *)(p)-0xa8)]);
     }
 }
 #pragma pop

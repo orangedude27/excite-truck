@@ -16,7 +16,7 @@ typedef struct {
     float mul;
     Rec801D rec[8];
 } Obj801D;
-extern unsigned char *lbl_804348E8[];
+extern unsigned char *gCarTable[];
 extern float lbl_80562A58, lbl_80562A6C, lbl_80562A70, lbl_80562A74, lbl_80562A78, lbl_80562A7C, lbl_80562A80, lbl_80562A84, lbl_80562A88, lbl_80562A8C;
 extern int fn_800241CC(int);
 #pragma scheduling invalid_target
@@ -51,7 +51,7 @@ extern float lbl_80562A50, lbl_80562A54, lbl_80562A5C, lbl_80562A60, lbl_80562A6
 void fn_801D1540(Obj801D *p, int idx)
 {
   float new_var2;
-  unsigned char *cfg = lbl_804348E8[idx];
+  unsigned char *cfg = gCarTable[idx];
   float *curve = (float *) (lbl_8055E908 + (idx * 0x34));
   unsigned char *ratios = cfg + 0x32c;
   float new_var;
@@ -215,7 +215,7 @@ void fn_801D1810(int obj, int idx) {
 void fn_801D183C(int arg0, int idx)
 {
   Obj801D *p = (Obj801D *) arg0;
-  unsigned char *cfg = lbl_804348E8[idx];
+  unsigned char *cfg = gCarTable[idx];
   float g = *((float *) (cfg + 0x25F4));
   int in = p->in;
   int cur;

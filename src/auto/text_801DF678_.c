@@ -10,7 +10,7 @@ public:
     virtual void* find(const char*) = 0;
 };
 #pragma cplusplus off
-extern int lbl_804348E8[4];
+extern int gCarTable[4];
 extern double fn_8002EFB4(void);
 extern void drawArtPanel(int, int);
 extern void fn_80128668(void*);
@@ -355,8 +355,8 @@ extern "C" void fn_801DFEB8(void *arg0, int arg1, int arg2, int arg3) {
     ((void (*)(void *, int, int))drawArtPanel)(target, arg2, arg3);
 }
 #pragma cplusplus reset
-/* Return the vehicle stored in the car table (lbl_804348E8) at the given slot index. */
-int fn_801DFF08(int index) { return lbl_804348E8[index]; }
+/* Return the vehicle stored in the car table (gCarTable) at the given slot index. */
+int fn_801DFF08(int index) { return gCarTable[index]; }
 
 /* One slip/skid instance: how far one vehicle's tyres have been sliding, and
  * the sound zone and screen effect that slip has reached.  fn_801DFF1C sets one
@@ -374,7 +374,7 @@ struct SlipRecord {
 };
 
 /* The manager built by fn_801DF6FC (the object in gEffectManager) holds one slip
- * record per vehicle of lbl_804348E8, starting at its +4.  Its setters address
+ * record per vehicle of gCarTable, starting at its +4.  Its setters address
  * slot i as the object plus i * 0x1C, so a slot begins one word before the
  * record it holds: that word is the previous slot's zone. */
 struct SlipSlot {
@@ -392,7 +392,7 @@ void fn_801DFF1C(int index) {
     #define SLIP_SPEED_SCALE lbl_8055AE30 /* 2.0 */
     #define SLIP_SEED_LIMIT lbl_80562C48 /* 53.3333 */
     struct SlipSlot *slot = (struct SlipSlot *)((char *)gEffectManager + index * 0x1C);
-    void *vehicle = ((void **)lbl_804348E8)[index];
+    void *vehicle = ((void **)gCarTable)[index];
     float longAgo = -100.0f;
     float zero = 0.0f;
     float minCharge = 0.15f;
@@ -592,7 +592,7 @@ void fn_801E02B0(void *manager) {
 
 /* The record layout is in struct SlipRecord, above fn_801DFF1C; the array
  * starts at the manager's +4 and holds lbl_8055E4D0 records, one per vehicle
- * of lbl_804348E8. */
+ * of gCarTable. */
 
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void dispatchBetaraceEvent(int, int, float);
@@ -617,7 +617,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
 #pragma cplusplus on
 /* One frame of the slip/skid effects the manager built by fn_801DF6FC holds.
  *
- * For every running instance (one per vehicle in lbl_804348E8) it adds a
+ * For every running instance (one per vehicle in gCarTable) it adds a
  * frame to the instance's timers and, while its sound has not started yet,
  * builds up slip from the vehicle's speed and spin; once that slip passes a
  * named zone's threshold the zone's sound is started.  A waiting instance
@@ -647,7 +647,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
           slipScale, spinLimit, speedLimit, frameTime, time, sinceSlip, slipLimit,
           timerValue, timeDiv;
     if ((((int *)__AXFXGetLfoSinTable_801769CC())[1] & 0x4000) != 0) return;   /* session flags */
-    vehicles = lbl_804348E8;
+    vehicles = gCarTable;
     zero = lbl_80562C1C; chargeStep = lbl_80562C4C; chargeMax = lbl_80562C68;
     entry = (struct SlipRecord *)((char *)manager + 4);
     chargeDecay = lbl_80562C6C; chargeMin = lbl_80562C3C;

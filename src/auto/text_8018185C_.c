@@ -114,7 +114,7 @@ void destroyVehiclePools(void);
 extern float lbl_80434930[];
 extern float lbl_80434908[];
 extern float lbl_80434950[];
-extern float lbl_804348E8[];
+extern float gCarTable[];
 extern unsigned char lbl_8055E4F4;
 extern const float lbl_80561CC4;
 extern const float lbl_80561CC8;
@@ -301,7 +301,7 @@ float fn_80181A14(void *truck) {
 }
 
 float fn_80181A48(void *arg0) {
-    volatile float *p = lbl_804348E8;
+    volatile float *p = gCarTable;
     float f;
     if (*((unsigned char *)arg0 + 0x259D)) {
         p += 18;
@@ -365,7 +365,7 @@ static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
 #pragma opt_propagation off
 void fn_80181AFC(void)
 {
-  register char *base = (char *) lbl_804348E8;
+  register char *base = (char *) gCarTable;
   register char *names = lbl_803322B0;
   char *temp_r31;
   register float temp_f31;
@@ -572,7 +572,7 @@ void *fn_80182010(void *object) {
     *(int **)objectBytes = (int *)lbl_803326F8;
     *(short *)(objectBytes + 0x2B4) = -1;
     fn_801BD808(lbl_803326F8);
-    ((void **)lbl_804348E8)[lbl_8055E4D0++] = object;
+    ((void **)gCarTable)[lbl_8055E4D0++] = object;
     return object;
 }
 
@@ -989,7 +989,7 @@ extern void fn_802792EC(int);
 #pragma cplusplus on
 /* Destructor of the car/game object whose vtable is lbl_803326F8: the
    constructor fn_80182010 installs that vtable and files the instance in the
-   lbl_804348E8[] list, of which lbl_8055E4D0 are alive.  Here the vtable goes
+   gCarTable[] list, of which lbl_8055E4D0 are alive.  Here the vtable goes
    back to this class, every registered listener is told the +0x1EC object is
    going away (fn_801D1100), the three sub-objects owned at +0x257C..+0x2584
    are deleted through their own virtual destructors, the sound/effect objects
@@ -1701,7 +1701,7 @@ void updateVehiclePhysics(void) {
     ((void (*)(void *))(*(void ***)r18)[0xC8 / 4])(r18);
     frame.sp78 = 0;
     fn_801BEDA8(&frame.sp88, &frame.sp84, &frame.sp80, &frame.sp7c, &frame.sp78);
-    table = (void **)lbl_804348E8;
+    table = (void **)gCarTable;
     f18 = lbl_80561CAC;
     f14 = lbl_80561D34;
     f15 = lbl_80561CE4;
@@ -1779,7 +1779,7 @@ void updateVehiclePhysics(void) {
     carPostUpdate();
     frame.values[1] = lbl_80561D2C;
     frame.tableBase = (int)0x80430000;
-    frame.state[7] = (int)(void *)lbl_804348E8;
+    frame.state[7] = (int)(void *)gCarTable;
     frame.values[0] = lbl_80561D44;
     frame.state[0] = 0;
     frame.values[2] = lbl_80561DD0;
