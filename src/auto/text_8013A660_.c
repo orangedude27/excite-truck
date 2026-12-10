@@ -143,10 +143,12 @@ extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float arg3) {
-    /* Interpolate a table float between row arg2 and arg2+1 for column arg1.
-     * Builds the element name for each row via buildDifficultyElementName and reads it through
-     * vtable slot 0x24 (get float by name), then lerps: value2 + arg3*(value1-value2). */
+extern "C" float getInterpolatedElement(void *table, int elementName, int difficultyIndex, float fraction) {
+    /* Interpolate a table float between two difficulty levels: build the
+     * "easy_"/"medium_"/"hard_" names for elementName at difficultyIndex and
+     * difficultyIndex + 1 (via buildDifficultyElementName), read both through the
+     * table's vtable slot 0x24 (get float by name), then lerp:
+     * lower + fraction * (upper - lower). */
     class LocalVtable {
     public:
         virtual void v0();
@@ -158,15 +160,15 @@ extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float ar
         virtual void v6();
         virtual float get(char *);
     };
-    char nameNext[0x20];
-    char nameCur[0x20];
-    float temp_f1;
-    float temp_f31;
-    temp_f31 = ((LocalVtable *)arg0)->get(
-        ((char *(*)(char *, int, int))buildDifficultyElementName)(nameCur, arg2 + 1, arg1));
-    temp_f1 = ((LocalVtable *)arg0)->get(
-        ((char *(*)(char *, int, int))buildDifficultyElementName)(nameNext, arg2, arg1));
-    return temp_f1 + arg3 * (temp_f31 - temp_f1);
+    char lowerName[0x20];
+    char upperName[0x20];
+    float lowerValue;
+    float upperValue;
+    upperValue = ((LocalVtable *)table)->get(
+        ((char *(*)(char *, int, int))buildDifficultyElementName)(upperName, difficultyIndex + 1, elementName));
+    lowerValue = ((LocalVtable *)table)->get(
+        ((char *(*)(char *, int, int))buildDifficultyElementName)(lowerName, difficultyIndex, elementName));
+    return lowerValue + fraction * (upperValue - lowerValue);
 }
 #pragma pop
 
