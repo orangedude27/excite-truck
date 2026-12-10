@@ -4,7 +4,7 @@
 #include <types.h>
 #include <stdarg.h>
 extern void Text_drawWordWrapped();
-extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, lbl_8056025C, lbl_80560260, gFloatOne;
+extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, lbl_80560260, gFloatOne;
 extern s32 lbl_80558AA4;
 extern s32 lbl_802FC2A8[];
 static inline void setRange(s32 *p, s32 a, s32 b) {
@@ -38,7 +38,7 @@ extern f32 fn_80011EDC(void);
 extern s32 loadFontTexture(s32);
 extern char lbl_802FC414[];
 extern s32 lbl_8055D49C;
-extern f32 lbl_8056025C;
+extern f32 gFloatHalf;
 extern f32 lbl_80560260;
 extern f32 lbl_805602C4;
 extern f32 lbl_805602C0;
@@ -429,7 +429,7 @@ extern "C" void fn_8000F4F0(void)
         obj[0x4B] = 0;
         obj[0x4A] = 0;
       }
-      x = ((-time) - lbl_8056025C) / gFloatOne;
+      x = ((-time) - gFloatHalf) / gFloatOne;
       x = (gFloatOne < x) ? (gFloatOne) : (x);
       x = (x > gFloatZero) ? (x) : (gFloatZero);
       temp = gFloatZero + (x * gFloatOne);
@@ -648,7 +648,7 @@ void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
     arg1 += gFloatOne;
     temp_f3 = getPictureHeight(lbl_8055D4CC, 4);
     temp_f3 = temp_f3 * arg2;
-    temp = arg1 + (temp_f3 * lbl_8056025C);
+    temp = arg1 + (temp_f3 * gFloatHalf);
     temp_f31 = lbl_805602F8 + temp_f3;
     temp_f29 = lbl_80560290 + temp;
     temp_f30 = arg0 - lbl_80560290;
@@ -688,8 +688,8 @@ void drawValueBanner(s32 value, s32 arg1) {
     if (lbl_8055D4C0 != 0) {
         iconWidth = getPictureWidth(lbl_8055D4C0, 0);
         totalIconWidth = iconWidth + getPictureWidth(lbl_8055D4C0, 1);
-        iconX = baseX - (lbl_8056025C * totalIconWidth);
-        iconY = (baseY - lbl_80560304) + (lbl_8056025C * getPictureHeight(lbl_8055D4C0, 0));
+        iconX = baseX - (gFloatHalf * totalIconWidth);
+        iconY = (baseY - lbl_80560304) + (gFloatHalf * getPictureHeight(lbl_8055D4C0, 0));
         ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 0, iconX, iconY, gFloatZero, gFloatZero);
         ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
     }
@@ -722,7 +722,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 #define INTERLUDE_PANEL_HEIGHT lbl_80560314 /* 26.0f, i.e. 2 * INTERLUDE_BOTTOM_GAP */
 #define TEXT_SHADOW_OFFSET lbl_805602B0 /* 2.0f: how far above the base line the text sits */
 #define ONE_PIXEL gFloatOne /* 1.0f: the shadow's pixel offset, and the text draw's default spacing */
-#define HALF_PIXEL lbl_8056025C /* 0.5f */
+#define HALF_PIXEL gFloatHalf /* 0.5f */
 #define DEFAULT_SCALE gFloatZero /* 0.0f: "unscaled" for the sprite draw fn_80010E94 */
 #define COLOR_PANEL 0x66000000 /* black at 40% alpha */
 #define COLOR_TEXT_SHADOW 0xFF000000 /* opaque black */
@@ -920,7 +920,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern void fn_80010C74(f32, f32, f32);
     extern void fn_80010D88(f64, f64, f64);
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
-    extern f32 lbl_8056025C;
+    extern f32 gFloatHalf;
     extern f32 gFloatOne;
     extern f32 lbl_805602EC;
     extern f32 lbl_805602F8;
@@ -953,7 +953,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
         boxHeight = lbl_805602EC;
     else
         boxHeight = lbl_80560314;
-    boxX = (-boxWidth * lbl_8056025C) + fn_80011E04(regionId);
+    boxX = (-boxWidth * gFloatHalf) + fn_80011E04(regionId);
     baseX = fn_80011E04(regionId);
     textOffset = (isHighlighted != 0) ? 0 : -0x28;
     textY = (f32)textOffset + fn_80011E1C(regionId);
@@ -971,7 +971,7 @@ extern void fn_80010FDC(char *, s32);
 extern f32 gFloatZero;
 extern f32 getTextWidth(s32, f32);
 extern f32 getPictureHeight(s32, s32);
-extern f32 lbl_8056025C;
+extern f32 gFloatHalf;
 extern f32 gFloatOne;
 extern f32 lbl_80560290;
 extern f32 lbl_805602F8;
@@ -996,7 +996,7 @@ void drawEventMessage(s32 x, s32 y, s32 textId) {
 #define msgBoxPadY        lbl_8056031C  /* 6.0f: extra height added around the text */
 #define screenRightEdge   lbl_80560320  /* 320.0f */
 #define screenBottomEdge  lbl_805602F4  /* 240.0f */
-#define centerScale       lbl_8056025C  /* 0.5f */
+#define centerScale       gFloatHalf  /* 0.5f */
 #define uiTextScaleMetric lbl_80558A90
 #define percentSFormat    lbl_80558AA4  /* "%s" */
     extern s32 scaledTextWidthFixed();
@@ -1671,7 +1671,7 @@ extern void DrawList_beginMode2Draw(s32, s32);
 extern s32 beginMeshPass(s32);
 extern s32 addMeshVertex(s32, s32, f32, f32, f32, f32, f32);
 extern void endMeshPass(void);
-extern f32 lbl_8056025C, gFloatOne, gFloatZero, lbl_805602E0, lbl_805602E4;
+extern f32 gFloatHalf, gFloatOne, gFloatZero, lbl_805602E0, lbl_805602E4;
 extern f32 lbl_805602E0;
 extern f32 lbl_805602E4;
  #pragma scheduling on
@@ -1730,7 +1730,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     sp10 = temp_f4_1;
     spC = temp_f25 * farg2;
     sp8 = temp_f4_1 * farg2;
-    temp_f0 = (temp_f4_1 - lbl_805602E0) * lbl_8056025C;
+    temp_f0 = (temp_f4_1 - lbl_805602E0) * gFloatHalf;
     var_f5 = (var_f5 < temp_f0) ? (var_f5) : (temp_f0);
     var_f5 = (var_f5 > gFloatZero) ? (var_f5) : (gFloatZero);
     temp_f29 = farg6 + (var_f5 * (arg_sp8 - farg6));
@@ -1742,7 +1742,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     temp_f0_2 = var_f3 * (arg_spC - farg7);
     addMeshVertex(arg0, 0, farg0 + sp8, farg1 + spC, gFloatZero, temp_f29, farg7 + temp_f0_2);
     var_f4 = gFloatOne;
-    temp_f0_3 = ((w * sp10) - lbl_805602E0) * lbl_8056025C;
+    temp_f0_3 = ((w * sp10) - lbl_805602E0) * gFloatHalf;
     var_f4 = (var_f4 < temp_f0_3) ? (var_f4) : (temp_f0_3);
     var_f4 = (var_f4 > gFloatZero) ? (var_f4) : (gFloatZero);
     temp_f29 = farg6 + (var_f4 * (arg_sp8 - farg6));
@@ -1757,7 +1757,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     temp_f31 = arg_spC - farg7;
     temp_f28 = gFloatZero;
     temp_f26 = lbl_805602E0;
-    temp_f27 = lbl_8056025C;
+    temp_f27 = gFloatHalf;
     var_r31 = 0;
     temp_f30 = lbl_805602E4;
     do
@@ -2047,17 +2047,17 @@ f32 fn_80011E60(void) {
 f32 fn_80011E70(void) {
     f32 horizontalCenter;
     /* Horizontal centre of the whole-screen layout box lbl_80350EC4, stored as
-     * {top, left, right, bottom}: (left + right) * 0.5 (lbl_8056025C). */
+     * {top, left, right, bottom}: (left + right) * 0.5 (gFloatHalf). */
     horizontalCenter = lbl_80350EC4[1] + lbl_80350EC4[2];
-    return horizontalCenter * lbl_8056025C;
+    return horizontalCenter * gFloatHalf;
 }
 
 /* Vertical centre of the whole-screen layout box lbl_80350EC4, stored as
- * {top, left, right, bottom}: (top + bottom) * 0.5 (lbl_8056025C). */
+ * {top, left, right, bottom}: (top + bottom) * 0.5 (gFloatHalf). */
 f32 fn_80011E90(void) {
     f32 verticalCenter;
     verticalCenter = lbl_80350EC4[0] + lbl_80350EC4[3];
-    return verticalCenter * lbl_8056025C;
+    return verticalCenter * gFloatHalf;
 }
 
 f32 fn_80011EB0(s32 regionId) {
@@ -2340,7 +2340,7 @@ extern f64 fn_8002EFB4(f64);
 extern void getGameTimeSeconds(void);
 extern s32 lbl_802FC2A8[];
 #define sBlinkPeriodSec lbl_80560278
-#define sBlinkHalfDuty lbl_8056025C
+#define sBlinkHalfDuty gFloatHalf
 #define Math_fmod(x, y) ((f64 (*)(f32, f64))fn_8002EFB4)(x, y)
 #define Game_getTimeSec() ((f32 (*)(void))getGameTimeSeconds)()
 
@@ -2368,7 +2368,7 @@ s32 fn_8000DFC0(s32 index) {
 #define HUD_BAR_WIDTH     gHudBarWidth /* 89.0f: full bar width */
 #define HUD_BAR_HEIGHT    gHudBarHeight /* 17.0f: bar height */
 #define HUD_BAR_PCT_SCALE gHudBarAlphaScale /* 2.55f: 0..100 percent -> 0..255 alpha */
-#define HUD_BAR_HALF      lbl_8056025C /* 0.5f */
+#define HUD_BAR_HALF      gFloatHalf /* 0.5f */
 #define HUD_BAR_FULL      lbl_80560260 /* 100.0f: percent denominator */
 #define HUD_ROW_MARKER    9            /* row type whose bar carries a fade marker */
 /* 0x40-byte HUD row entry (lists at lbl_80350F88 / lbl_80351214); only the tail is used here. */
@@ -2405,7 +2405,7 @@ void drawHudBarRow(const void *entry, s32 barColor, f32 x, f32 y) {
         -1, 0x14, (const char *)&lbl_80558AA4, entry,
         gFloatOne, x + HUD_BAR_WIDTH * HUD_BAR_HALF, y);
 }
-extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, lbl_8056025C, lbl_80560260, gFloatOne, lbl_80560270;
+extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, lbl_80560260, gFloatOne, lbl_80560270;
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
@@ -2415,15 +2415,15 @@ void drawHudList1Bar(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     if (count > 0 && p[14] == 9) {
         ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
             (u32)(((s32)(gHudBarAlphaScale * (f32)count) << 24) | 0x00FDB300),
-            arg2, arg3 + gHudBarHeight * lbl_8056025C,
+            arg2, arg3 + gHudBarHeight * gFloatHalf,
             gHudBarWidth, gHudBarHeight);
     }
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-        (u32)-1, arg2, arg3 + gHudBarHeight * lbl_8056025C,
+        (u32)-1, arg2, arg3 + gHudBarHeight * gFloatHalf,
         ((f32)p[12] * gHudBarWidth) / lbl_80560260,
         gHudBarHeight);
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-        (u32)arg1, arg2, arg3 + gHudBarHeight * lbl_8056025C,
+        (u32)arg1, arg2, arg3 + gHudBarHeight * gFloatHalf,
         ((f32)p[11] * gHudBarWidth) / lbl_80560260,
         gHudBarHeight);
     ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
@@ -2466,7 +2466,7 @@ int __repair_literal;
 
     extern f32 gHudBarWidth;
     extern f32 gHudBarHeight;
-    extern f32 lbl_8056025C;
+    extern f32 gFloatHalf;
     extern f32 lbl_80560260;
     extern f32 gFloatOne;
     extern f32 lbl_80560270;
@@ -2529,7 +2529,7 @@ __repair_literal = 1;
         getPictureWidth(lbl_80350F88, b);
         x0 = x + lbl_80560290;
         x2 = x + aWidth;
-        y1 = gFloatOne + (y - h * lbl_8056025C);
+        y1 = gFloatOne + (y - h * gFloatHalf);
         x2 = x2 - lbl_80560290;
         x1 = lbl_80560290 + x0;
         switch (*(s32 *)(entry + 0x38)) {
@@ -2568,7 +2568,7 @@ __repair_literal = 1;
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
             q = (f32)*(u32 *)(entry + 0x34) * gHudBarWidth / lbl_80560260;
-            drawSolidQuad(lbl_8055D48C, x0 + inset + q, y1 + gHudBarHeight * lbl_8056025C, gHudBarWidth - q, gHudBarHeight);
+            drawSolidQuad(lbl_8055D48C, x0 + inset + q, y1 + gHudBarHeight * gFloatHalf, gHudBarWidth - q, gHudBarHeight);
             break;
         case 8:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
@@ -2613,7 +2613,7 @@ void fn_8000E874(s32 arg0) {
     base = (char *)&lbl_80351214;
     inset = *(u8 *)(base+4) ? 56.0f : 0.0f;
     
-    half = lbl_8056025C; twenty = lbl_805602B4;
+    half = gFloatHalf; twenty = lbl_805602B4;
     entry = base + 8;
     end = (char *)&lbl_80351214;
     limit = 0.0f;
@@ -2757,7 +2757,7 @@ f32 fn_8000EEC8(s32 regionId, f32 listHeight) {
         scaledAltTop = fn_80011E1C(regionId) * lbl_805602C0; /* 0.8f */
         top = scaledAltTop + scaledTop;
     }
-    return top + (lbl_8056025C * listHeight); /* 0.5f */
+    return top + (gFloatHalf * listHeight); /* 0.5f */
 }
 
 #pragma push
