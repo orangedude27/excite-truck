@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 #pragma ppc_psq_save off
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
-extern const char lbl_80340808[];
+extern const char sArtPictureNotFoundMsg[];
 extern const char lbl_80340834[];
 extern float lbl_805636B8;
 extern int fn_8012C33C(const char *);
@@ -375,7 +375,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
     if (pictureIndex < 0) return;
     pictureNode = ((void *(*)(void *, int))getArtPicture)((void *)artSet, pictureIndex);
     if (pictureNode == 0) {
-        Abend_Log(lbl_80340808, pictureIndex, artSet);
+        Abend_Log(sArtPictureNotFoundMsg, pictureIndex, artSet);
         return;
     }
     drawPictureScaled(artSet, pictureIndex, -1, x, y, z, *(float *)((char *)pictureNode + 0x14), *(float *)((char *)pictureNode + 0x10));
@@ -415,7 +415,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   picture = getArtPicture((void *) artSet, pictureIndex);
   if (picture == 0)
   {
-    Abend_Log(lbl_80340808, pictureIndex, artSet);
+    Abend_Log(sArtPictureNotFoundMsg, pictureIndex, artSet);
     return;
   }
   spanY = height;
@@ -486,7 +486,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
 
     node = getArtPicture((void *)arg0, arg1);
     if (node == 0) {
-        Abend_Log(lbl_80340808, arg1, arg0);
+        Abend_Log(sArtPictureNotFoundMsg, arg1, arg0);
         return;
     }
 
@@ -634,7 +634,7 @@ extern unsigned short lbl_802FA014[];
         return;
     picture = getArtPicture(artSet, pictureIndex);
     if (picture == 0) {
-        Abend_Log(lbl_80340808, pictureIndex, artSet);
+        Abend_Log(sArtPictureNotFoundMsg, pictureIndex, artSet);
         return;
     }
     u0 = picture->s0;
@@ -771,7 +771,7 @@ void *destroyDynoTexPool(DynoTexPool *pool, int freeObject) {
 
 #pragma dont_inline reset
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
-extern const char lbl_80340808[];
+extern const char sArtPictureNotFoundMsg[];
 extern const char lbl_80340834[];
 extern float lbl_805636B8;
 extern int fn_8012C33C(const char *);
@@ -885,7 +885,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
 
 #pragma scheduling on
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
-extern const char lbl_80340808[];
+extern const char sArtPictureNotFoundMsg[];
 extern const char lbl_80340834[];
 extern float lbl_805636B8;
 extern int fn_8012C33C(const char *);
