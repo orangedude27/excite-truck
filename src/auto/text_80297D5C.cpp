@@ -1948,7 +1948,7 @@ extern "C" void transformTwoPoints(int outBase, int slotIndex, void *xform)
     out[1] = y1;
   }
 }
-extern "C" int fn_8029ADCC(void *arg0);
+extern "C" int ExhaustTorchMan_init(void *arg0);
 extern "C" void fn_8029B1B8(void *);
 extern "C" void *getNoteTrack(int);
 extern "C" int fn_80287E20(void *, const char *);
@@ -1957,7 +1957,7 @@ extern "C" char lbl_80349508[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" int fn_8029ADCC(void *arg0) {
+extern "C" int ExhaustTorchMan_init(void *arg0) {
     class Dummy {
     public:
         virtual void v0();
@@ -2105,7 +2105,7 @@ extern "C" int fn_80297D5C(void*, int);
 extern "C" int fn_80297D90(void*, int);
 extern "C" int Abend_Panic(const char*, ...);
 extern "C" int operatorNew(int, const char*);
-extern "C" int fn_8029ADCC(void*);
+extern "C" int ExhaustTorchMan_init(void*);
 extern "C" int fn_8029BA0C(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" void* getTrackNote(void*, int);
@@ -2429,7 +2429,7 @@ extern "C" void fn_8029B824(void *arg0)
 extern "C" void* fn_8029B938(void* arg0) {
     int result = operatorNew(0x1FC, lbl_80349550);
     if (result != 0) {
-        result = fn_8029ADCC((void*)result);
+        result = ExhaustTorchMan_init((void*)result);
     }
     *(int*)arg0 = result;
     Event_RegisterHandler((void*)fn_8029BFF8, 4);
