@@ -4152,7 +4152,7 @@ extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 hei
     return self;
 }
 #pragma scheduling on
-extern "C" void fn_8022B2D4(void *, s32, s32, s32, s32, s32, s32);
+extern "C" void findClosestCharIndex(void *, s32, s32, s32, s32, s32, s32);
 extern "C" char lbl_8033E988[];
 /* Destructor-like cleanup: install this object's vtable, release resources at
    offsets 0xA5C and 0xA60, run base cleanup, and optionally free the object. */
@@ -4266,7 +4266,7 @@ extern "C" void fn_8021EFE0(void *self, s32 x, s32 y) {
      * computed relative to this object's position, and mark it dirty if it is active. */
     s32 dx = x - *(s32 *)((u8 *)self + 4);
     s32 dy = y - *(s32 *)((u8 *)self + 8);
-    *(s32 *)((u8 *)self + 0x250) = ((s32 (*)(s32, s32, s32, s32))fn_8022B2D4)(
+    *(s32 *)((u8 *)self + 0x250) = ((s32 (*)(s32, s32, s32, s32))findClosestCharIndex)(
         *(s32 *)((u8 *)self + 0xA58), *(s32 *)((u8 *)self + 0xA54), dx, dy);
     if (*(u8 *)((u8 *)self + 0x1A) != 0)
         *(u8 *)((u8 *)self + 0x234) = 1;

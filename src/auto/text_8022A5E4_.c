@@ -555,7 +555,7 @@ extern void measureTextEndPosition(int, const char *, int, int *, int *);
 #pragma push
 #pragma use_lmw_stmw off
 /* Returns the character index in `text` whose measured cursor position is closest to (`targetX`, `targetY`) in Manhattan distance. */
-int fn_8022B2D4(int textContext, const char *text, int targetX, int targetY) {
+int findClosestCharIndex(int textContext, const char *text, int targetX, int targetY) {
     int bestIndex = 0, bestDistance = -1, charIndex = 0;
     goto check;
 body: {
