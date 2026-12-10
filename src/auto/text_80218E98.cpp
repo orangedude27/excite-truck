@@ -3411,7 +3411,7 @@ checked:
 #pragma pop
 
 #pragma dont_inline on
-extern "C" void fn_8021D568(void *arg0, s32 arg1) {
+extern "C" void drawSelectedMenuEntry(void *arg0, s32 arg1) {
     /* Set the active gx canvas, then if this object's linked selection id
        (+0x2BC) matches the expected id (+0x2C0), draw the object's horizontal
        span via gxCanvasFillRect using vf28() as width and global lbl_8055FBC0
