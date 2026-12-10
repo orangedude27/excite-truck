@@ -1728,6 +1728,7 @@ extern void populateDamageCarSlots(void *);
 extern void fn_801B848C(void *);
 extern void fn_801E1EA4(void *);
 extern void copyLengthPrefixedVector(void *, void *);
+#pragma push
 #pragma cplusplus on
 /* Rebuild the per-frame race-state buffer (gameStateBlock): publish car count/step,
  * refresh each car slot's camera state and the interpolated race time, notify every
@@ -1771,54 +1772,54 @@ extern "C" void *updateRaceStateBuffer(void) {
         char data1ee4[0x2ee8 - 0x1ee4];
         char racerBlock[4];
     };
-    GameState *p = (GameState *)gameStateBlock;
-    void *arg;
-    int k, i;
+    GameState *race = (GameState *)gameStateBlock;
+    void *elementArg;
+    int elementIdx, idx;
 
-    p->step398 = raceStepCount;
-    arg = p->racerBlock;
-    p->count394 = raceCarCount;
-    p->sub384 = s_sub384Init;
+    race->step398 = raceStepCount;
+    elementArg = race->racerBlock;
+    race->count394 = raceCarCount;
+    race->sub384 = s_sub384Init;
     if (isReplayModeActive() == 0 || ((int (*)(int))isSpecialGameMode)(getCameraMode(0)) != 0 || isReplayMode() != 0) {
-        p->count394 = 1;
+        race->count394 = 1;
     }
-    activeRacerCount = (void *)p->count394;
-    for (i = 0; i < raceCarCount; i++) {
-        CarSlot *car = &p->cars[i];
-        fn_802678E8(car, i);
-        car->f70 = s_carEventInit[i][0];
-        car->f6c = s_carEventInit[i][1];
+    activeRacerCount = (void *)race->count394;
+    for (idx = 0; idx < raceCarCount; idx++) {
+        CarSlot *car = &race->cars[idx];
+        fn_802678E8(car, idx);
+        car->f70 = s_carEventInit[idx][0];
+        car->f6c = s_carEventInit[idx][1];
     }
     fn_80206550((int)activeRacerCount);
     {
-        float scale;
-        float bottom;
-        float top;
-        float diff;
-        float center;
-        top = animLerpFraction;
-        bottom = animLerpBase;
-        scale = animLerpScale;
-        diff = top - bottom;
-        center = sCurrentGameTime;
-        scale *= diff;
-        p->time = scale + center;
+        float fracScale;
+        float fracBase;
+        float fracCur;
+        float fracDelta;
+        float baseTime;
+        fracCur = animLerpFraction;
+        fracBase = animLerpBase;
+        fracScale = animLerpScale;
+        fracDelta = fracCur - fracBase;
+        baseTime = sCurrentGameTime;
+        fracScale *= fracDelta;
+        race->time = fracScale + baseTime;
     }
-    for (k = 0; k < registeredElementCount; k++) {
-        ((Element *)registeredElements[k])->v8(arg);
+    for (elementIdx = 0; elementIdx < registeredElementCount; elementIdx++) {
+        ((Element *)registeredElements[elementIdx])->v8(elementArg);
     }
-    fillRaceStateSnapshot(p);
-    populateDamageCarSlots(p);
-    fn_801B848C(p);
-    p->sub57c = s_sub57cInit;
-    fn_801E1EA4(p);
-    for (i = 0; i < 75; i++) {
-        p->weights[i] = s_weightsInit[i];
+    fillRaceStateSnapshot(race);
+    populateDamageCarSlots(race);
+    fn_801B848C(race);
+    race->sub57c = s_sub57cInit;
+    fn_801E1EA4(race);
+    for (idx = 0; idx < 75; idx++) {
+        race->weights[idx] = s_weightsInit[idx];
     }
-    copyLengthPrefixedVector(p->dataEe0, s_vec1Init);
-    copyLengthPrefixedVector(p->data1ee4, s_vec2Init);
+    copyLengthPrefixedVector(race->dataEe0, s_vec1Init);
+    copyLengthPrefixedVector(race->data1ee4, s_vec2Init);
     s_vec2Init[0] = 0;
-    return p;
+    return race;
 }
 #pragma pop
 extern float animLerpBase;
