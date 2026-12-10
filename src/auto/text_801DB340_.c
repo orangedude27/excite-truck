@@ -30,7 +30,7 @@ extern char sGroundOutOfRangeMsg[];
 extern void Abend_Panic(const char *, ...);
 
 /* The ground descriptor block lbl_8055E990 points at (0x34 bytes).  It comes
- * from the "track.gnd" resource, byte-swapped and rebased by fn_801DC32C, or
+ * from the "track.gnd" resource, byte-swapped and rebased by byteswapGroundResource, or
  * is built procedurally by fn_801DCA60 (which leaves the tile tables empty,
  * so only the flat heightmap at lbl_80446F08 is used). */
 typedef struct GroundDesc {
@@ -330,7 +330,7 @@ int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg
 
 #pragma use_lmw_stmw off
 #pragma opt_unroll_loops off
-void fn_801DC32C(void *base)
+void byteswapGroundResource(void *base)
 {
   unsigned char *arg0 = base;
   int i;
@@ -465,7 +465,7 @@ void fn_801DC32C(void *base)
 extern void *fn_8012E96C(const char *);
 extern void *getResourceData(const char *, u32, s32 *, void *, void *, u8 *);
 extern void Abend_Panic(const char *, ...);
-extern void fn_801DC32C(void *);
+extern void byteswapGroundResource(void *);
 extern char sTrackGndPath[];
 extern char sGroundVersionMismatchMsg[];
 #pragma auto_inline off
@@ -484,7 +484,7 @@ int loadTrackGround(void) {
             Abend_Panic(sGroundVersionMismatchMsg, path, size, 0);
         }
         if (flag != 0) {
-            fn_801DC32C((void *)result);
+            byteswapGroundResource((void *)result);
         }
     }
     return result;
