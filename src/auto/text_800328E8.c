@@ -459,7 +459,7 @@ extern unsigned char lbl_80363C60[];
 extern unsigned long OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(unsigned long);
 /* Sets the voice mix mode fields at offsets 0x140/0x142 and flags bit 0 of the status word at 0x1C under disabled interrupts. */
-void SetVoiceMixMode(void *voice, int mode) {
+/* Set a voice's mix-rate class fields (0x140/0x142) and flag its status word, with interrupts disabled. */ void SetVoiceMixMode(void *voice, int mode) {
     unsigned char *p = (unsigned char *)voice;
     unsigned long saved = OSDisableInterrupts();
     switch (mode) {
