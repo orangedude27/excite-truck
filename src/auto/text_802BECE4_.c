@@ -58,7 +58,7 @@ extern int getCurrentPlayerIndex(void);
 extern void fn_802BF160(void);
 extern int setViewRangeEnabled(int);
 extern void MRModel_ReleaseModel();
-extern void *s_splashEffectTable[];
+extern void *s_waterQuadTable[];
 extern unsigned char lbl_8055CF70;
 extern int lbl_8055FADC;
 extern int lbl_8055CF6C;
@@ -325,8 +325,8 @@ void fn_802BF350(void) {
     fn_802BEDFC();
     lbl_8055FADC = getSceneEntryCount();
     for (i = 0; i < lbl_8055FADC; i++) {
-        s_splashEffectTable[i] = (void *)createWaterQuad();
-        if (i == 0 && s_splashEffectTable[i] != 0) {
+        s_waterQuadTable[i] = (void *)createWaterQuad();
+        if (i == 0 && s_waterQuadTable[i] != 0) {
             Abend_Log(lbl_8034AD78);
         }
     }
@@ -349,12 +349,12 @@ extern "C" void fn_802BF40C(void) {
     void *obj;
     int handle;
     for (i = 0; i < lbl_8055FADC; i++) {
-        obj = s_splashEffectTable[i];
+        obj = s_waterQuadTable[i];
         if (obj != 0) {
             if (obj != 0) {
                 ((Obj *)obj)->f0(1);
             }
-            s_splashEffectTable[i] = 0;
+            s_waterQuadTable[i] = 0;
         }
     }
     handle = lbl_8055CF6C;
@@ -375,7 +375,7 @@ int fn_802BF4B0(int object, int deleteFlag) {
 
 int isSplashSystemActive(void) {
     /* Return nonzero when the water/splash effect instance table is present (the splash system is active). */
-    return (int)(unsigned int)s_splashEffectTable != 0;
+    return (int)(unsigned int)s_waterQuadTable != 0;
 }
 
 #pragma cplusplus on
@@ -388,9 +388,9 @@ extern "C" void fn_802BF508(void) {
         virtual void onUpdate();
     };
     int slotIndex = getCurrentPlayerIndex();
-    if (s_splashEffectTable[slotIndex] != 0 && lbl_8055CF70 != 0) {
+    if (s_waterQuadTable[slotIndex] != 0 && lbl_8055CF70 != 0) {
         int previousState = setViewRangeEnabled(0);
-        SlotObject *slotObject = (SlotObject *)s_splashEffectTable[slotIndex];
+        SlotObject *slotObject = (SlotObject *)s_waterQuadTable[slotIndex];
         slotObject->onUpdate();
         setViewRangeEnabled(previousState);
     }
@@ -410,7 +410,7 @@ extern "C" void fn_802BF598(int param, float value) {
         virtual void f1(int, float);
     };
     int slotIndex = getCurrentPlayerIndex();
-    Dummy *slotObject = (Dummy *)s_splashEffectTable[slotIndex];
+    Dummy *slotObject = (Dummy *)s_waterQuadTable[slotIndex];
     if (slotObject != 0) {
         slotObject->f1(param, value);
     }
@@ -510,7 +510,7 @@ extern "C" int fn_802BF6AC(void) {
 #pragma cplusplus reset
 extern void *operatorNew(int, const char*);
 extern const char lbl_8034AD90[];
-extern void* s_splashEffectTable[];
+extern void* s_waterQuadTable[];
 extern float lbl_80564DA8, lbl_80564DB0, lbl_8055FAE0;
 int fn_802BF740(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
