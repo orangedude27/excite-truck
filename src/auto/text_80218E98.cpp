@@ -7938,7 +7938,7 @@ extern "C" f32 lbl_80563548;
 #pragma unroll off
 #pragma opt_loop_invariants off
 /* Runs one frame of the list's one-row scroll.  A scroll message (handleScrollListMessage,
- * after fn_80226570 moved every row's target one rowHeight and wrapped it into
+ * after moveScrollListTargets moved every row's target one rowHeight and wrapped it into
  * the band) leaves scrollDir 1 for rows moving down or 2 for rows moving up and
  * stamps scrollStart; here each row's y is interpolated from the y that scroll
  * started at toward its target over SCROLL_TWEEN_TIME seconds.  A target that
@@ -8223,7 +8223,7 @@ extern "C" void fn_80225B6C(void *arg0)
 #pragma pop
 extern "C" s32 selectNextMenuEntry(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
-extern "C" void fn_80226570(void *, s32);
+extern "C" void moveScrollListTargets(void *, s32);
 extern "C" s32 fn_8022DBE8(void *);
 extern "C" s32 fn_8022DBFC(void *);
 extern "C" s32 fn_8022DC20(void *);
@@ -8254,13 +8254,13 @@ extern "C" s32 handleScrollListMessage(void *self, s32 message) {
         return 1;
     case MENU_KEY_DOWN:
         fn_8022DBFC(list->rowTable);
-        fn_80226570(self, -1);
+        moveScrollListTargets(self, -1);
         list->scrollDir = 2;
         list->scrollStart = activeTime();
         return 1;
     case MENU_KEY_UP:
         fn_8022DC20(list->rowTable);
-        fn_80226570(self, 1);
+        moveScrollListTargets(self, 1);
         list->scrollDir = 1;
         list->scrollStart = activeTime();
         return 1;
@@ -8292,7 +8292,7 @@ extern "C" s32 fn_80226528(void *arg0, s32 arg1) {
 #undef selfStateId
 }
 
-extern "C" void fn_80226570(void *arg0, s32 arg1) {
+extern "C" void moveScrollListTargets(void *arg0, s32 arg1) {
     /* Update each scroll item's previous/current Y: copy current to previous, advance by step*arg1, and wrap into [min,max] range. */
     s32 offset;
     s32 i;
