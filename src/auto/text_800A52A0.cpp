@@ -12803,7 +12803,7 @@ extern "C" s32 pfkReleaseSemaphore(s32 arg0) {
 extern "C" s32 NANDGetType(char *);
 extern "C" s32 NANDOpen(void *, void *, s32);
 extern "C" s32 formatNandFatImage(void *);
-extern "C" s32 fn_800B808C(s32 arg0, void *fileState, s32 retryMode) {
+extern "C" s32 fiPrepare(s32 arg0, void *fileState, s32 retryMode) {
     /* Open or prepare a NAND-backed file state: check NAND path/type, open if needed, optionally force retry, and store arg0 on success. */
     s32 result = NANDGetType((char *)&lbl_80405D18);
     if (result != 0)
@@ -13224,7 +13224,7 @@ extern "C" s32 fn_800B8BE8(s32 context) {
     return 0;
 }
 
-extern "C" s32 fn_800B808C(s32, void *, s32);
+extern "C" s32 fiPrepare(s32, void *, s32);
 extern "C" unsigned char lbl_80405D58[];
 #pragma dont_inline on
 /* Acquire a NAND file-state slot for a file handle, reusing an existing or free slot and marking it busy. */ extern "C" s32 NandAcquireFileSlot(s32 fileHandle) {
@@ -13273,7 +13273,7 @@ extern "C" unsigned char lbl_80405D58[];
 got:
     if (found == 0) { VFSemaphoreSignal(NandSemaphore); return -22; }
     if (*(s32 *)found != 0) result = 0;
-    else result = fn_800B808C(fileHandle, found, 0);
+    else result = fiPrepare(fileHandle, found, 0);
     if (result == 0) *(s32 *)(found + SLOT_FLAGS) |= SLOT_BUSY;
     VFSemaphoreSignal(NandSemaphore);
     return result;
@@ -13290,7 +13290,7 @@ got:
 extern "C" s32 retryInitNandSlot(s32 fileId) {
     /* NAND prfile2: retry-initialize the slot for fileId. Lock the slot table,
      * find the matching slot, temporarily set its opening flag while calling
-     * fn_800B808C in retry mode, then clear the flag and unlock.
+     * fiPrepare in retry mode, then clear the flag and unlock.
      * Errors: -20 bad handle / slot not found, -22 no matching slot.
      * (lbl_/fn_ names kept: rename_symbol unavailable for game symbols.) */
     #define NandSlots     lbl_80405D58
@@ -13320,7 +13320,7 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
         return -0x14;
     }
     *(s32 *)(entry + SLOT_FLAGS) |= SLOT_OPENING;
-    result = fn_800B808C(fileId, entry, 1);
+    result = fiPrepare(fileId, entry, 1);
     *(s32 *)(entry + SLOT_FLAGS) &= 0xFFFFFFFB;
     pfkReleaseSemaphore(NandSemaphore);
     return result;
