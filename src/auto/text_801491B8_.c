@@ -5883,7 +5883,7 @@ extern u8 lbl_80559F64, lbl_80559F68, lbl_80559F6C, lbl_80559F70, lbl_80559F74, 
 extern s32 lbl_802FAA40[3];
 extern void *fn_80131234(void *);
 extern s32 fn_80207848(void *, s32);
-extern s32 fn_802ADF34(s32, void *, void *);
+extern s32 addAnimByName(s32, void *, void *);
 void fn_8014F194(void *arg0) {
     s32 sp3BC, sp3B8, sp3B4, sp3B0;
     void *sp3AC;
@@ -6538,7 +6538,7 @@ void fn_8014F194(void *arg0) {
         var_ctr_2 -= 1;
     } while (var_ctr_2 != 0);
     *(s32 *)(p + 0x23C) = (s32)fn_80204CF0() + 1;
-    *(s32 *)(p + 0x1C) = fn_802ADF34(*(s32 *)(p + 8), lbl_8032D358 + 0xA60, &sp1E0);
+    *(s32 *)(p + 0x1C) = addAnimByName(*(s32 *)(p + 8), lbl_8032D358 + 0xA60, &sp1E0);
     *(s32 *)(p + 0x10) = (s32)createSoundObject(lbl_8032D358 + 0xA74, 1);
     *(s32 *)(p + 0x14) = (s32)createSoundObject(lbl_8032D358 + 0xA84, 1);
     *(s32 *)(p + 0x18) = (s32)createSoundObject(lbl_8032D358 + 0xA9C, 1);

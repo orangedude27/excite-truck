@@ -1046,7 +1046,7 @@ loop_test:
     return entrySetHolder;
 }
 /* Loads an animation and appends it to the list, copying its name into the new entry and returning its index. */
-int fn_802ADF34(void **listPtr, char *name, int table) {
+int addAnimByName(void **listPtr, char *name, int table) {
     int animId;
     char *list;
     int remaining;

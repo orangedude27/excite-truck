@@ -998,7 +998,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
 extern void formatTime(void *, int, int, float);    /* extern */
 extern int fn_80204CF0(void);                                  /* extern */
 extern int createSoundObject(void *, int);                   /* extern */
-extern int fn_802ADF34(void *, char *, int *);                /* extern */
+extern int addAnimByName(void *, char *, int *);                /* extern */
 extern int lbl_802FAA40[3];
 extern int lbl_8055A2C8;
 extern unsigned char lbl_8055A2D0;
@@ -1125,7 +1125,7 @@ void fn_8017353C(void *arg0)
 
   formatTime(obj->f9E, 0x14, 2, lbl_80561AB4);
   obj->fF0 = fn_80204CF0() + 1;
-  obj->fF4 = fn_802ADF34(obj->f0C, base + 0x3DC, (int *)u.table);
+  obj->fF4 = addAnimByName(obj->f0C, base + 0x3DC, (int *)u.table);
   obj->f14 = createSoundObject(base + 0x3F0, 1);
   obj->f18 = createSoundObject(base + 0x404, 1);
   obj->f1C = createSoundObject(base + 0x420, 1);

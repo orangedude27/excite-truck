@@ -2058,7 +2058,7 @@ extern f32 lbl_805619A4;
 #pragma scheduling off
 extern void formatTime(void *, s32, s32, f32);
 extern s32 createSoundObject(void *, s32);
-extern s32 fn_802ADF34(void *, char *, s32 *);
+extern s32 addAnimByName(void *, char *, s32 *);
 extern s32 lbl_802FAA40[3];
 extern u8 lbl_8055A250;
 extern u8 lbl_8055A258;
@@ -2186,7 +2186,7 @@ void fn_8016EA9C(void *arg0)
 
   formatTime(obj->f9E, 0x14, 2, lbl_805619C4);
   obj->fF0 = fn_80204CF0() + 1;
-  obj->fF4 = fn_802ADF34(obj->f0C, base + 0x5D4, (s32 *)u.table);
+  obj->fF4 = addAnimByName(obj->f0C, base + 0x5D4, (s32 *)u.table);
   obj->f14 = createSoundObject(base + 0x5E8, 1);
   obj->f18 = createSoundObject(base + 0x5FC, 1);
   obj->f1C = createSoundObject(base + 0x618, 1);

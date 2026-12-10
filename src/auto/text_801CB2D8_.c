@@ -1958,7 +1958,7 @@ void fn_801CDE00(s32 arg0) {
     extern char lbl_8055AB4C[4];
     extern s32 lbl_802FAA40[];
     extern void *fn_802ADDD8(void *, s32);
-    extern s32 fn_802ADF34(void *, char *, s32 *);
+    extern s32 addAnimByName(void *, char *, s32 *);
     void *tmp;
     s32 s31;
     char *base;
@@ -2046,7 +2046,7 @@ void fn_801CDE00(s32 arg0) {
     ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&t5, (s32)lbl_8055AB4C, (s32)((char *)arg0 + 0x338), t4.field4);
     dest[102] = t5.field0; dest[103] = t5.field4; dest[104] = t5.field8;
     dest[107] = lbl_802FAA40[2]; dest[106] = lbl_802FAA40[1]; dest[105] = lbl_802FAA40[0];
-    *(s32 *)((char *)arg0 + 0x1c) = fn_802ADF34(*(void **)((char *)arg0 + 8), base + 0x504, dest);
+    *(s32 *)((char *)arg0 + 0x1c) = addAnimByName(*(void **)((char *)arg0 + 8), base + 0x504, dest);
     *(void **)((char *)arg0 + 0xc) = createSoundObject((void *)(base + 0x514), 1);
     *(void **)((char *)arg0 + 0x10) = createSoundObject((void *)(base + 0x528), 1);
     *(void **)((char *)arg0 + 0x14) = createSoundObject((void *)(base + 0x53c), 1);
