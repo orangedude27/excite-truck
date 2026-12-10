@@ -233,27 +233,29 @@ void markRaceResultTookPart(unsigned short *flags, int extra) {
 #pragma processor 750
 #pragma dont_inline on
 void initMissingRaceResults(void) {
-    /* For each active entry (stride 0x1C), initialize inactive ones: set flags, store default duration, recompute. */
-    int count;
-    float duration;
-    int offset;
+    /* Gives every real car record's RaceResultTable slot a default result while it is
+       still inactive: took-part and disqualified flags, the -1 default time, then the
+       speed recomputed from those fields (which stays -1). */
+    int recordCount;
+    f32 defaultTime;
+    int byteOffset;
     int index;
-    char *entry;
-    count = getRealCarRecordCount();
-    duration = defaultRaceTime;
+    RaceResult *result;
+    recordCount = getRealCarRecordCount();
+    defaultTime = defaultRaceTime;
     index = 0;
-    offset = 0;
-    while (index < count) {
+    byteOffset = 0;
+    while (index < recordCount) {
         if (index < gRaceResultTable[1]) {
-            entry = (char *)gRaceResultTable[0] + offset;
-            if (!isRaceResultActive(entry)) {
-                markRaceResultTookPart((unsigned short *)(entry + 0xE), 1);
-                *(unsigned short *)(entry + 0xE) |= 8;
-                *(float *)entry = duration;
-                computeRaceResultSpeed(entry);
+            result = (RaceResult *)((char *)gRaceResultTable[0] + byteOffset);
+            if (!isRaceResultActive(result)) {
+                markRaceResultTookPart(&result->flags, 1);
+                result->flags |= 8; /* disqualified */
+                result->time = defaultTime;
+                computeRaceResultSpeed(result);
             }
         }
-        offset += 0x1C;
+        byteOffset += 0x1C;
         index++;
     }
 }
