@@ -47,7 +47,7 @@ struct Locals {
     float sp20, sp24, sp28, sp2C;
 };
 extern "C" void updateRaceEffectEntries(void*, int);
-extern "C" u32 lbl_8055CA90;
+extern "C" u32 attrEngine;
 extern "C" u32 lbl_8055CA98;
 extern "C" u32 lbl_8055CA9C;
 extern "C" float lbl_8056459C;
@@ -1984,8 +1984,8 @@ extern "C" int ExhaustTorchMan_init(void *arg0) {
     while (i < count) {
         obj = getNoteTrack(i);
         *(float *)((char *)cursor + 0x1C0) = defaultSize;
-        if (fn_80287E20(obj, (const char *)&lbl_8055CA90) != 0) {
-            obj = fn_80287E80(obj, (const char *)&lbl_8055CA90);
+        if (fn_80287E20(obj, (const char *)&attrEngine) != 0) {
+            obj = fn_80287E80(obj, (const char *)&attrEngine);
             *(float *)((char *)cursor + 0x1C0) = ((Dummy *)obj)->apply(lbl_80349508, *(float *)((char *)cursor + 0x1C0));
         }
         cursor = (char *)cursor + 4;
@@ -2891,11 +2891,11 @@ extern "C" void* fn_802988A4(void* arg0) {
         int tSpC;
         int tSp8;
         info = getNoteTrack(i);
-        if (fn_80287E20(info, (const char*)&lbl_8055CA90) != 0) {
+        if (fn_80287E20(info, (const char*)&attrEngine) != 0) {
             float t2C;
             float t30;
             float t34;
-            ((void(*)(void*, void*, int, int))getModelEffectVector)((void*)&frame.sp2C, info, (int)&lbl_8055CA90, (int)&lbl_8055CA98);
+            ((void(*)(void*, void*, int, int))getModelEffectVector)((void*)&frame.sp2C, info, (int)&attrEngine, (int)&lbl_8055CA98);
             {
                 char* dest = (char*)*(void**)arg0 + off;
                 t2C = frame.sp2C;
@@ -2914,7 +2914,7 @@ extern "C" void* fn_802988A4(void* arg0) {
                 frame.sp18 = tSpC;
                 frame.sp1C = tSp10;
             }
-            ((void(*)(void*, void*, int, int, void*))fn_80287F90)((void*)&frame.sp20, info, (int)&lbl_8055CA90, (int)&lbl_8055CA9C, srcPtr);
+            ((void(*)(void*, void*, int, int, void*))fn_80287F90)((void*)&frame.sp20, info, (int)&attrEngine, (int)&lbl_8055CA9C, srcPtr);
             {
                 char* d = (char*)*(void**)arg0 + off;
                 *(float*)(((char*)*(void**)arg0 + off) + 0xC) = frame.sp20;
