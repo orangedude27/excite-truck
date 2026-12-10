@@ -423,6 +423,11 @@ void OSClearContext(OSContext* ctx) {
     }
 }
 
+/* Initialize a fresh OSContext: store the entry point (_srr0) and the initial stack
+   pointer (as gpr[1]), set srr1 to 0x9032 (standard user-mode state), zero CR/XER and
+   every GPR/GQR, then tail-call OSClearContext. The register hints and store order of
+   the routine below are what the original was compiled to. */
+
 asm void OSInitContext(register OSContext* ctx, register void* _srr0,
                        register void* stack) {
     // clang-format off
