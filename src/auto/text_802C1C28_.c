@@ -288,7 +288,7 @@ typedef struct RoadOpacityTex { int width; int height; unsigned int *pixels; } R
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
+/* Plot one pixel of the road-opacity image: replicate the color's low byte into a packed RGBA word, store it in the texture buffer, then pack its low nibble into the matching texel. */ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int color) {
     /* Plot one pixel of the road-opacity image: replicate value's low byte into a
      * packed RGBA word, store it in the texture buffer, then pack its low nibble
      * into the matching texel of the uploaded texture. */
@@ -302,10 +302,10 @@ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
     int width;
     RoadOpacityTex *texture;
     int pixelIndex;
-    int texObject;
+    int texObj;
     if (gRoadOpacityTexture != 0) {
-        byteLow = ((value & 0xFF) << 8) | (value & 0xFF);
-        byteHigh = ((value & 0xFF) << 24) | ((value & 0xFF) << 16);
+        byteLow = ((color & 0xFF) << 8) | (color & 0xFF);
+        byteHigh = ((color & 0xFF) << 24) | ((color & 0xFF) << 16);
         packedColor = byteLow | byteHigh;
         texX = coordToRoadTexelIndex(worldX);
         texY = coordToRoadTexelIndex(worldY);
@@ -318,8 +318,8 @@ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
         height = height - 1 - texYCoord;
         pixelIndex = height * width + texXCoord;
         pixels[pixelIndex] = packedColor;
-        texObject = ((int (*)(int))getTextureSlotTexObj)((int)gRoadOpacityTexHandle);
-        ((void (*)(void *, int, int, unsigned int))writeTexelNibble)((void *)texObject, texX, texY, packedColor);
+        texObj = ((int (*)(int))getTextureSlotTexObj)((int)gRoadOpacityTexHandle);
+        ((void (*)(void *, int, int, unsigned int))writeTexelNibble)((void *)texObj, texX, texY, packedColor);
     }
 }
 #pragma pop
