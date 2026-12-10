@@ -4153,13 +4153,14 @@ void fadeValueTowardMax(s32 *value) {
     }
 }
 
+/* Debug-menu callback (id 0x20): copy the current 12-word debug matrix into the
+ * capture buffer, then open the debug text entry for editing. */
 void captureMatrixAndOpenTextEntry(void) {
-    /* Copy a 12-word state block into the working buffer, then enable mode 1. */
     struct MtxCopy {
         s32 data[12];
     };
     *(struct MtxCopy*)sCapturedMatrix = *(struct MtxCopy*)sCurrentDebugMatrix;
-    fn_801C957C(1);
+    set_text_entry(1);
 }
 
 extern f32 lbl_8055E830;
