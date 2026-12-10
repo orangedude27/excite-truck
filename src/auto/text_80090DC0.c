@@ -2722,7 +2722,7 @@ void fn_8006B26C_orphan(tBTM_VSC_CMPL *p_vsc_cmpl) {
         count = (u8)count;
         size = count * 0xD;
         memcpy(packet + 1, lbl_80313600_orphan + lbl_8055DC39_orphan * 0xD + 1, size);
-        lbl_8055DC39 += count;
+        lbl_8055DC39_orphan += count;
         BTM_VendorSpecificCommand(0xFC4F, size + 1, packet, fn_8006B26C_orphan);
         return;
     }
