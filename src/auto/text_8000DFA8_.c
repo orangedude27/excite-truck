@@ -44,7 +44,7 @@ extern f32 lbl_805602C4;
 extern f32 lbl_805602C0;
 extern f32 fn_80011E54(void);
 extern f32 fn_80011E90(void);
-extern f32 fn_80011E1C(s32);
+extern f32 getLayoutRegionSplitTop(s32);
 extern f32 getLayoutRegionTop(s32);
 extern s32 bigTextFontHandle;
 extern void fn_80234470(void);
@@ -126,7 +126,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
       extern s32 GetRacerCount(void);
   extern f32 fn_80011E54(void);
   extern f32 fn_80011E90(void);
-  extern f32 fn_80011E1C(s32);
+  extern f32 getLayoutRegionSplitTop(s32);
   extern f32 getLayoutRegionTop(s32);
   extern f32 gFloatHundred;
   extern f32 lbl_805602C4;
@@ -915,7 +915,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern s32 fn_80137C74(void);
     extern f32 scaledTextWidth(f32, s32);
     extern f32 fn_80011E04(s32);
-    extern f32 fn_80011E1C(s32);
+    extern f32 getLayoutRegionSplitTop(s32);
     extern void queueColoredQuad(s32, f32, f32, f32, f32);
     extern void fn_80010C74(f32, f32, f32);
     extern void fn_80010D88(f64, f64, f64);
@@ -956,7 +956,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     boxX = (-boxWidth * gFloatHalf) + fn_80011E04(regionId);
     baseX = fn_80011E04(regionId);
     textOffset = (isHighlighted != 0) ? 0 : -0x28;
-    textY = (f32)textOffset + fn_80011E1C(regionId);
+    textY = (f32)textOffset + getLayoutRegionSplitTop(regionId);
     queueColoredQuad(0x90000000, boxX, textY, boxWidth, boxHeight);
     fn_80010C74(boxX, gFloatOne + textY, gFloatOne + boxWidth);
     fn_80010D88(boxX + boxWidth, textY, boxHeight);
@@ -2018,7 +2018,7 @@ f32 fn_80011E04(s32 regionId) {
     return lbl_80350F28[regionId][4];
 }
 
-f32 fn_80011E1C(s32 regionId) {
+f32 getLayoutRegionSplitTop(s32 regionId) {
     /* Second stored top of layout region regionId (the [region][5] column of lbl_80350F28), used to blend split-screen layout vertically. */
     return lbl_80350F28[regionId][5];
 }
@@ -2759,7 +2759,7 @@ f32 getHudListTop(s32 regionId, f32 listHeight) {
     if (regionId < 0) top = fn_80011E90();
     else {
         scaledTop = lbl_805602C4 * getLayoutRegionTop(regionId); /* 0.2f */
-        scaledAltTop = fn_80011E1C(regionId) * lbl_805602C0; /* 0.8f */
+        scaledAltTop = getLayoutRegionSplitTop(regionId) * lbl_805602C0; /* 0.8f */
         top = scaledAltTop + scaledTop;
     }
     return top + (gFloatHalf * listHeight); /* 0.5f */
