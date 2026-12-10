@@ -1044,37 +1044,39 @@ int fn_801837DC(int object, int deleteFlag) {
     return object;
 }
 
-/* Restore saved transform/state words from +0x274..+0x2A0 into +0x3C..+0x68, then refresh and reinitialize. */
-void resetCarToSavedPose(void *arg0) {
-    int l, k, j, i, h, g, f, e, d, c, b, a;
+/* Restore the 12 saved transform words from +0x274..+0x2A0 into the node's local
+ * matrix at +0x3C..+0x68, then refresh the node transform and fully reset the
+ * object and vehicle state (shared init path for cars and trailers). */
+void resetCarToSavedPose(void *object) {
+    int savedWord11, savedWord10, savedWord9, savedWord8, savedWord7, savedWord6, savedWord5, savedWord4, savedWord3, savedWord2, savedWord1, savedWord0;
 
-    a = *(volatile int *)((char *)arg0 + 0x274);
-    b = *(volatile int *)((char *)arg0 + 0x278);
-    c = *(volatile int *)((char *)arg0 + 0x27C);
-    d = *(volatile int *)((char *)arg0 + 0x280);
-    e = *(volatile int *)((char *)arg0 + 0x284);
-    f = *(volatile int *)((char *)arg0 + 0x288);
-    g = *(volatile int *)((char *)arg0 + 0x28C);
-    h = *(volatile int *)((char *)arg0 + 0x290);
-    i = *(volatile int *)((char *)arg0 + 0x294);
-    j = *(volatile int *)((char *)arg0 + 0x298);
-    k = *(volatile int *)((char *)arg0 + 0x29C);
-    l = *(volatile int *)((char *)arg0 + 0x2A0);
-    *(int *)((char *)arg0 + 0x3C) = a;
-    *(int *)((char *)arg0 + 0x40) = b;
-    *(int *)((char *)arg0 + 0x44) = c;
-    *(int *)((char *)arg0 + 0x48) = d;
-    *(int *)((char *)arg0 + 0x4C) = e;
-    *(int *)((char *)arg0 + 0x50) = f;
-    *(int *)((char *)arg0 + 0x54) = g;
-    *(int *)((char *)arg0 + 0x58) = h;
-    *(int *)((char *)arg0 + 0x5C) = i;
-    *(int *)((char *)arg0 + 0x60) = j;
-    *(int *)((char *)arg0 + 0x64) = k;
-    *(int *)((char *)arg0 + 0x68) = l;
-    ((void (*)(void *))updateNodeTransform)(arg0);
-    resetObjectFully(arg0);
-    resetVehicleState(arg0);
+    savedWord0 = *(volatile int *)((char *)object + 0x274);
+    savedWord1 = *(volatile int *)((char *)object + 0x278);
+    savedWord2 = *(volatile int *)((char *)object + 0x27C);
+    savedWord3 = *(volatile int *)((char *)object + 0x280);
+    savedWord4 = *(volatile int *)((char *)object + 0x284);
+    savedWord5 = *(volatile int *)((char *)object + 0x288);
+    savedWord6 = *(volatile int *)((char *)object + 0x28C);
+    savedWord7 = *(volatile int *)((char *)object + 0x290);
+    savedWord8 = *(volatile int *)((char *)object + 0x294);
+    savedWord9 = *(volatile int *)((char *)object + 0x298);
+    savedWord10 = *(volatile int *)((char *)object + 0x29C);
+    savedWord11 = *(volatile int *)((char *)object + 0x2A0);
+    *(int *)((char *)object + 0x3C) = savedWord0;
+    *(int *)((char *)object + 0x40) = savedWord1;
+    *(int *)((char *)object + 0x44) = savedWord2;
+    *(int *)((char *)object + 0x48) = savedWord3;
+    *(int *)((char *)object + 0x4C) = savedWord4;
+    *(int *)((char *)object + 0x50) = savedWord5;
+    *(int *)((char *)object + 0x54) = savedWord6;
+    *(int *)((char *)object + 0x58) = savedWord7;
+    *(int *)((char *)object + 0x5C) = savedWord8;
+    *(int *)((char *)object + 0x60) = savedWord9;
+    *(int *)((char *)object + 0x64) = savedWord10;
+    *(int *)((char *)object + 0x68) = savedWord11;
+    ((void (*)(void *))updateNodeTransform)(object);
+    resetObjectFully(object);
+    resetVehicleState(object);
 }
 
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
