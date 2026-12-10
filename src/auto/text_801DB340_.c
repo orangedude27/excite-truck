@@ -467,7 +467,7 @@ extern void *getResourceData(const char *, u32, s32 *, void *, void *, u8 *);
 extern void Abend_Panic(const char *, ...);
 extern void fn_801DC32C(void *);
 extern char sTrackGndPath[];
-extern char lbl_80339418[];
+extern char sGroundVersionMismatchMsg[];
 #pragma auto_inline off
 #pragma scheduling invalid_target
 /* Load the ground resource "track.gnd" (tag 'Grnd'), log a version/size mismatch if reported, and free the buffer when flagged. */
@@ -481,7 +481,7 @@ int loadTrackGround(void) {
     result = (int)getResourceData(path, 0x47726E64, &size, 0, 0, &flag);
     if (result != 0) {
         if (size != 0) {
-            Abend_Panic(lbl_80339418, path, size, 0);
+            Abend_Panic(sGroundVersionMismatchMsg, path, size, 0);
         }
         if (flag != 0) {
             fn_801DC32C((void *)result);
