@@ -12,7 +12,7 @@
 extern int closeFileHandle(int *);
 extern int findStreamEntryBySector(int);
 extern int FileLookup(void *);
-extern void fn_802E3A14(int);
+extern void fileStreamSeek(int);
 extern void File_read(int, void *, int);
 extern unsigned char sStreamEntries[];
 extern int sStreamEntryCount;
@@ -137,7 +137,7 @@ int StreamRead(int sector, void *dst, int maxBytes, int arg3) {
     fileId = FileLookup(entry + 0x10);
     if (fileId == -1) return -1;
     byteOffset = (sector - *(int *)entry) << 11;
-    ((void (*)(int, int))fn_802E3A14)(fileId, byteOffset);
+    ((void (*)(int, int))fileStreamSeek)(fileId, byteOffset);
     bytesToRead = (*(int *)(entry + 8) - byteOffset + 0x1f) & ~0x1f;
     if (bytesToRead > maxBytes) bytesToRead = maxBytes;
     File_read(fileId, dst, bytesToRead);

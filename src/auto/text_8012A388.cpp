@@ -67,7 +67,7 @@ extern "C" char lbl_805599AC[];
 extern "C" void fn_801282F4(void);
 extern "C" void fn_801284F0(void *, void *);
 extern "C" s32 FileLookup(void);
-extern "C" void fn_802E3A14(s32, s32);
+extern "C" void fileStreamSeek(s32, s32);
 extern "C" s32 fn_802E3804(s32, void *, s32);
 extern "C" void closeFileHandle(s32 *);
 extern "C" s8 lbl_8055DFF8;
@@ -823,7 +823,7 @@ done2:
         fn_801282F4();
         fn_801282EC(0x80);
         data = (s32)((void *(*)(void *, s32))fn_801284F0)(arg1, size);
-        fn_802E3A14(handle, *(s32 *)(node + 0x80));
+        fileStreamSeek(handle, *(s32 *)(node + 0x80));
         fn_802E3804(handle, (void *)data, size);
         *(s32 *)(node + 0xA0) = data;
         if (header[3] & 1) {
@@ -1099,7 +1099,7 @@ static inline s32 LoadEntryDataBody(struct ResManager *manager, s32 entryIndex) 
                 *(struct ResEntry **)((u8 *)object + 0x78) = entry;
                 *(u32 *)((u8 *)object + 0x7C) = 0x4D474921; /* 'MGI!' */
                 header = (u8 *)object + 0x78;
-                fn_802E3A14(handle, entry->offset + manager->dataOffset);
+                fileStreamSeek(handle, entry->offset + manager->dataOffset);
                 fn_802E3804(handle, header + 8, entry->size);
                 if (entry->crc == (u32)computeCRC32(header + 8, entry->size)) {
                     flags = entry->flags | RES_ENTRY_ALLOCATED | RES_ENTRY_LOADED;
@@ -1446,7 +1446,7 @@ extern "C" void fn_8012BF24(void *resName) {
 }
 
 extern "C" s32 FileFindFirst(s32, char *, s32);
-extern "C" void fn_802E3A14(s32, s32);
+extern "C" void fileStreamSeek(s32, s32);
 extern "C" s32 fn_802E3804(s32, void *, s32);
 extern "C" s32 fn_802E3C24(s32, char *, s32);
 extern "C" void FileFind_Close(s32);
@@ -1502,7 +1502,7 @@ append_1:
 suffix_done_1:
                 inner = ((s32 (*)(char *))FileLookup)(filename);
                 if (inner != -1) {
-                    fn_802E3A14(inner, 0x14); fn_802E3804(inner, header, 0x14);
+                    fileStreamSeek(inner, 0x14); fn_802E3804(inner, header, 0x14);
                     if (header[0] == 0) {
                         src_c = filename; dst_c = name; rem_c = 0x80; goto copy_name_body;
 copy_name_limit:

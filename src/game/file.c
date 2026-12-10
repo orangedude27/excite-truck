@@ -374,7 +374,7 @@ s32 fn_802E39D0(s32 fileId, s32 buffer, s32 count) {
 #pragma cplusplus on
 /* Seek an open file's stream to a byte offset: validate the handle, fetch its
    stream object and invoke the stream's virtual Seek method. */
-extern "C" void fn_802E3A14(s32 fileHandle, s32 offset) {
+extern "C" void fileStreamSeek(s32 fileHandle, s32 offset) {
 #define kFileSourceFile kFileSourceName
     class FileStream {
     public:
