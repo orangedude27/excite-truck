@@ -1673,7 +1673,7 @@ check_second:
 #pragma processor 750
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" s32 fn_801B25B0(const s32 *arg0, const s32 *arg1) {
+extern "C" s32 compareDeitySlotsByRank(const s32 *arg0, const s32 *arg1) {
     struct First {
         virtual void v0();
         virtual void v1();
@@ -1778,7 +1778,7 @@ extern "C" void fn_801B265C(void) {
     for (i = 0; i < (s32)sDeitySlotCount; i++) {
         order[i] = i;
     }
-    qsort(order, (unsigned long)sDeitySlotCount, 4, (s32 (*)(const void *, const void *))fn_801B25B0);
+    qsort(order, (unsigned long)sDeitySlotCount, 4, (s32 (*)(const void *, const void *))compareDeitySlotsByRank);
     for (i = 0; i < (s32)sDeitySlotCount; i++) {
         *(s32 *)((u8 *)sDeitySlotTable + (order[i] << 7) + 0x6C) = i;
     }
@@ -2056,7 +2056,7 @@ s32 fn_801B2F40(s32 rankIndex) {
 
 typedef void (*VFnPtr)(void *);
  #define sDeitySlotBase sDeitySlotTable /* base of the 0x80-byte deity (AI truck) slot table */
- #define DEITY_SLOT_RANK 0x6C /* +0x6C: qualifying rank/placement, assigned by the fn_801B25B0 sort */
+ #define DEITY_SLOT_RANK 0x6C /* +0x6C: qualifying rank/placement, assigned by the compareDeitySlotsByRank sort */
 
 #pragma cplusplus on
 /* RealName: DeitySlot_GetResourceType. Return the magic/tag at +0x10 of the resource held by a deity (AI truck) slot (0x50434152 = "PCAR"). */
