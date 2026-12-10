@@ -579,25 +579,30 @@ s32 handleToggleSwitchInput(void *item, s32 inputCode) {
 #pragma scheduling invalid_target
 #pragma fp_contract on
 void updateControllerSpeakerMenuItem(void *self) {
-    /* After KERNEL_GetTimeMs ticks (ms) exceed the start time at +0x2C by 0.5s, fades
-       the handle at +0x24 to (0,0) via RjoySetRumbleLevel, else to (1,0). Mirrors active
-       selection (lbl_8055F434 == id at +0x20) into flags at +0x1C/+0x29. */
+    /* Per-frame update of a controller/speaker option item: for the first 0.5s after
+       the start time at +0x2C it drives the selected controller's rumble at full
+       level (1.0), then silence (0.0); mirrors whether this item's page (id at +0x20)
+       is the active menu page into the selected flags at +0x1C/+0x29. */
+#define menuPageIndex lbl_8055F434
+#define rumbleFullLevel lbl_80563BD4     /* 1.0f */
+#define rumbleSilentLevel lbl_80563BEC  /* 0.0f */
+#define rumblePulseSeconds lbl_80563BE8 /* 0.5f */
     f32 nowMs = (f32)KERNEL_GetTimeMs();
-    f32 fadeA;
-    f32 fadeB;
-    s32 handle;
+    f32 rumbleLevelA;
+    f32 rumbleLevelB;
+    s32 controllerIndex;
 
-    if (nowMs / millisecondsPerSecond - *(f32 *)((u8 *)self + 0x2C) < lbl_80563BE8) {
-        fadeA = lbl_80563BD4;
-        fadeB = lbl_80563BEC;
-        handle = *(s32 *)((u8 *)self + 0x24);
-        ((s32 (*)(s32, f32, f32))RjoySetRumbleLevel)(handle, fadeA, fadeB);
+    if (nowMs / millisecondsPerSecond - *(f32 *)((u8 *)self + 0x2C) < rumblePulseSeconds) {
+        rumbleLevelA = rumbleFullLevel;
+        rumbleLevelB = rumbleSilentLevel;
+        controllerIndex = *(s32 *)((u8 *)self + 0x24);
+        ((s32 (*)(s32, f32, f32))RjoySetRumbleLevel)(controllerIndex, rumbleLevelA, rumbleLevelB);
     } else {
         ((s32 (*)(s32, f32, f32))RjoySetRumbleLevel)(
-            *(s32 *)((u8 *)self + 0x24), lbl_80563BEC, lbl_80563BEC);
+            *(s32 *)((u8 *)self + 0x24), rumbleSilentLevel, rumbleSilentLevel);
     }
 
-    if (lbl_8055F434 == *(s32 *)((u8 *)self + 0x20)) {
+    if (menuPageIndex == *(s32 *)((u8 *)self + 0x20)) {
         *(s32 *)((u8 *)self + 0x1C) = 1;
         *((u8 *)self + 0x29) = 1;
     } else {
