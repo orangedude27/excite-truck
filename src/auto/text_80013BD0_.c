@@ -12,7 +12,7 @@ extern void fn_80011E04(s32);
 extern void fn_80010FDC(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
-extern u8 lbl_8055E520;
+extern u8 hybridWarnIssued;
 extern u8 lbl_802FCE04[], lbl_802FCE88[];
 extern u8 lbl_802FCD44[], lbl_802FCD78[];
 extern u8 lbl_80558BA0;
@@ -1533,7 +1533,7 @@ s32 fn_80016214(void) {
     f32 speed = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
     f32 value = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(speed, scale);
     s32 greater = value > lbl_805603BC;
-    if (greater != 0 && lbl_8055E520 != 0) {
+    if (greater != 0 && hybridWarnIssued != 0) {
         fn_80011E04(0);
         fn_80010FDC(lbl_802FCE04, 0xC);
         return 1;
@@ -1549,7 +1549,7 @@ extern void fn_80011E04(s32);
 extern void fn_80010FDC(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
-extern u8 lbl_8055E520;
+extern u8 hybridWarnIssued;
 extern u8 lbl_802FCE04[];
 extern u8 lbl_802FCE88[];
 // Return the static data block at lbl_802FCE88 used as the AX FX LFO sine-table pointer.
@@ -1561,5 +1561,5 @@ extern void fn_80011E04(s32);
 extern void fn_80010FDC(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
-extern u8 lbl_8055E520;
+extern u8 hybridWarnIssued;
 extern u8 lbl_802FCE04[], lbl_802FCE88[];

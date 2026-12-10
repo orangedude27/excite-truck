@@ -246,7 +246,7 @@ extern u8 hybridVtable[];
 extern void* hybridInstances[];
 extern f32 lbl_8055A468, lbl_8055A46C;
 extern s32 hybridCount;
-extern u8 lbl_8055E520, lbl_8055E523;
+extern u8 hybridWarnIssued, lbl_8055E523;
 extern f64 lbl_80562070;
 extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
 #pragma dont_inline fn_8018FC38
@@ -262,7 +262,7 @@ extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
     if (hybridCount == 0) ((void (*)(void))fn_8018FC38)();
     hybridInstances[hybridCount++] = hybrid;
     ((u8*)hybrid)[0x38] = 1;
-    lbl_8055E520 = (u8)zeroInit;
+    hybridWarnIssued = (u8)zeroInit;
     lbl_8055E523 = (u8)zeroInit;
     *(s32*)((u8*)hybrid + 8) = driver;
     *(s32*)((u8*)hybrid + 0xC) = session;
@@ -901,7 +901,7 @@ extern "C" void fn_80190388(void *arg0)
         }
     }
     if (*(void **)(self + 0x10) == *(void **)(self + 0xC) && lbl_8055E523 != 0 &&
-        lbl_8055E520 == 0) {
+        hybridWarnIssued == 0) {
         any = 0;
         i = 0;
         off = 0;
@@ -914,7 +914,7 @@ extern "C" void fn_80190388(void *arg0)
             off += 0x74;
         } while (i < 4);
         if (any != 0) {
-            lbl_8055E520 = 1;
+            hybridWarnIssued = 1;
             DBPrintf_801797A8(*(const char **)(self + 0x28), lbl_80332EC4);
         }
     }
@@ -1177,7 +1177,7 @@ extern "C" void fn_80190E70(void *owner) {
     *(s8 *)((s8 *)hybrid + 0x25) = (s8)zero;
     *(s8 *)((s8 *)hybrid + 0x26) = (zero == 0);
     *(s8 *)((s8 *)hybrid + 0x24) = (s8)one;
-    lbl_8055E520 = (u8)zero;
+    hybridWarnIssued = (u8)zero;
     subObject = *(void **)((s8 *)hybrid + 4);
     if (fn_801CF050() != 0) {
         *(s32 *)((s8 *)subObject + 0xC) = zero;
@@ -1262,9 +1262,9 @@ extern "C" void dispatchHybridEvent(void *arg0, s32 arg1, s32 arg2, s32 arg3, s3
     if (currentTarget != 0) {
         if (currentTarget == *(void **)((u8 *)arg0 + 0xC) &&
             lbl_8055E523 != 0 &&
-            lbl_8055E520 == 0 &&
+            hybridWarnIssued == 0 &&
             arg3 != 1) {
-            lbl_8055E520 = 1;
+            hybridWarnIssued = 1;
             DBPrintf_801797A8((const char *)*(void **)((u8 *)arg0 + 0x28), lbl_80332EDC);
         }
         ((Dummy *)*(void **)((u8 *)arg0 + 0x10))->v13(arg1, arg2, arg3, arg4);
