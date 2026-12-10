@@ -1054,33 +1054,23 @@ extern "C" s32 fn_80219658(void) { return 0; }
 
 #pragma push
 #pragma scheduling invalid_target
+/* Draw this widget's text: compute the on-screen bounds from the widget rect
+ * (+4/+8/+0x10) plus its scroll offsets (+0x244/+0x248), query the vtable for the
+ * content height (vf28), draw style (vf31) and string (vf32), and forward them to
+ * drawTextIntArgs at full scale. */
 extern "C" void drawWidgetText(void *arg0) {
-    struct Dispatch {
-        virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
-        virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
-        virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11();
-        virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15();
-        virtual s32 v16(); virtual s32 v17(); virtual s32 v18(); virtual s32 v19();
-        virtual s32 v20(); virtual s32 v21(); virtual s32 v22(); virtual s32 v23();
-        virtual s32 v24(); virtual s32 v25(); virtual s32 v26(); virtual s32 v27();
-        virtual s32 At78();
-        virtual s32 v29(); virtual s32 v30();
-        virtual s32 At84();
-        virtual s32 At88();
-    };
     register void *self = arg0;
     register s32 textSlot;
     register s32 textIndex;
     register s32 height;
     register s32 left;
     register s32 top;
-    /* Draw the widget's text by computing its on-screen bounds and forwarding them to the text draw helper. */
     top = *(s32 *)((u8 *)self + 8);
     left = *(s32 *)((u8 *)self + 4);
     height = *(s32 *)((u8 *)self + 0x10) - top;
-    textIndex = ((Dispatch *)self)->At84();
-    textSlot = ((Dispatch *)self)->At88();
-    register s32 contentHeight = ((Dispatch *)self)->At78();
+    textIndex = ((VfObj *)self)->vf31();
+    textSlot = ((VfObj *)self)->vf32();
+    register s32 contentHeight = ((VfObj *)self)->vf28();
     f32 scale = 1.0f;
     ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, f32, u8))drawTextIntArgs)(
         *(s32 *)((u8 *)self + 0x250),
