@@ -1280,7 +1280,7 @@ extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *volume, void *fsInfo, u32 *out
 }
 
 extern "C" s32 installDeviceCallbacks(void *, void **, void **);
-extern "C" s32 fn_800A7214(void *);
+extern "C" s32 prepareDevice(void *);
 extern "C" void fn_800A535C(u32);
 extern "C" void fn_800A52DC(u32);
 extern "C" s32 VFipdm_disk_convert_sector_into_block(void *ctx, s32 sector, s32 count, u32 sectorSize, s32 *outBlock, s32 *outCount) {
@@ -1982,7 +1982,7 @@ extern "C" s32 fn_800A71E0(s32 device, void *info) {
 
 extern "C" s32 bindRequestToDevice(void *, s32);
 extern "C" s32 fn_800A62A8(void *);
-extern "C" s32 fn_800A7214(void *device) {
+extern "C" s32 prepareDevice(void *device) {
     /* Mark the device as ready: call its prepare/open handlers once if not already done. */
     s32 status;
     s32 status2;
@@ -26697,7 +26697,7 @@ extern "C" s32 openVolumeDevice(void *volume) {
     if (((s32 (*)(void *, void **))installDeviceCallbacks)(*(void **)((u8 *)volume + 0x1FBC), callbacks) != 0)
         return -1;
 
-    status = fn_800A7214(*(void **)((u8 *)volume + 0x1FBC));
+    status = prepareDevice(*(void **)((u8 *)volume + 0x1FBC));
     if (status != 0) {
         clearDeviceCallbacks(*(void **)((u8 *)volume + 0x1FBC));
         if (status == 0x15) {
