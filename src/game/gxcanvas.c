@@ -233,22 +233,22 @@ s32 gxCanvasGetPixelAddr32(void *canvasPtr, s32 x, s32 y) {
     return canvas->rowBytes * y + ((s32)canvas->pixels + x * 4);
 }
 
-s32 gxCanvasClipRect(void *arg0, s32 *left, s32 *top, s32 *right, s32 *bottom) {
+/* Clip the rectangle (*left,*top)-(*right,*bottom) to the canvas's clip rectangle (GxCanvas minX/minY/maxX/maxY), updating the corners in place; returns nonzero if the result is non-empty. */ s32 gxCanvasClipRect(void *canvas, s32 *left, s32 *top, s32 *right, s32 *bottom) {
     /* Clip the rectangle (*left,*top)-(*right,*bottom) to the canvas's clip
        rectangle, updating the corners in place; returns nonzero if non-empty. */
-    s32 leftValue = *left;
-    s32 bound;
-    s32 rightBound;
-    if (leftValue >= ((GxCanvas *)arg0)->maxX) return 0;
-    if (*top >= ((GxCanvas *)arg0)->maxY) return 0;
-    bound = ((GxCanvas *)arg0)->minX;
-    if (leftValue < bound) *left = bound;
-    bound = ((GxCanvas *)arg0)->minY;
-    if (*top < bound) *top = bound;
-    bound = ((GxCanvas *)arg0)->maxX;
-    if (*right > bound) *right = bound;
-    rightBound = ((GxCanvas *)arg0)->maxY;
-    if (*bottom > rightBound) *bottom = rightBound;
+    s32 leftVal = *left;
+    s32 clipBound;
+    s32 bottomBound;
+    if (leftVal >= ((GxCanvas *)canvas)->maxX) return 0;
+    if (*top >= ((GxCanvas *)canvas)->maxY) return 0;
+    clipBound = ((GxCanvas *)canvas)->minX;
+    if (leftVal < clipBound) *left = clipBound;
+    clipBound = ((GxCanvas *)canvas)->minY;
+    if (*top < clipBound) *top = clipBound;
+    clipBound = ((GxCanvas *)canvas)->maxX;
+    if (*right > clipBound) *right = clipBound;
+    bottomBound = ((GxCanvas *)canvas)->maxY;
+    if (*bottom > bottomBound) *bottom = bottomBound;
     if (*left >= *right) return 0;
     return *top < *bottom;
 }
