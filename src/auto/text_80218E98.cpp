@@ -9494,25 +9494,27 @@ extern "C" void fn_80228DAC(void *widget) {
    bare return), alongside the vf6()/vf7() forwarding methods. */
 extern "C" void fn_80228DC0(void) { }
 
-extern "C" void clipImageHalvesHorizontal(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    /* Draw an image in two clipped pieces split horizontally at the midpoint of arg4,
-     * saving/restoring the draw rectangle around each piece. */
+/* clipImageHalvesHorizontal - switch to the canvas, then intersect its clip rect
+   with the side-by-side halves of the image region at (x, y) (split at half of
+   `width`, rounded like the vertical twin), saving and restoring the clip around
+   each piece; the ROM keeps no draw call, so only the canvas switch persists. */
+extern "C" void clipImageHalvesHorizontal(s32 canvas, s32 image, s32 x, s32 y, s32 width, s32 unused) {
     s32 savedRect;
     s32 imageHeight;
     s32 midX;
     u32 halfRounded;
 
-    gxCanvasSwitch(arg0);
-    saveCanvasClipRect((void *)arg0, &savedRect);
-    gxGetImageWidth(arg1);
-    imageHeight = gxGetImageHeight(arg1);
-    halfRounded = (u32)arg4 >> 31;
-    halfRounded += (u32)arg4;
-    midX = arg2 + ((s32)halfRounded >> 1);
-    clipCanvasToRect((void *)arg0, arg2, arg3, midX, arg3 + imageHeight);
-    restoreCanvasClipRect((void *)arg0, &savedRect);
-    clipCanvasToRect((void *)arg0, midX, arg3, arg2 + arg4, arg3 + imageHeight);
-    restoreCanvasClipRect((void *)arg0, &savedRect);
+    gxCanvasSwitch(canvas);
+    saveCanvasClipRect((void *)canvas, &savedRect);
+    gxGetImageWidth(image);
+    imageHeight = gxGetImageHeight(image);
+    halfRounded = (u32)width >> 31;
+    halfRounded += (u32)width;
+    midX = x + ((s32)halfRounded >> 1);
+    clipCanvasToRect((void *)canvas, x, y, midX, y + imageHeight);
+    restoreCanvasClipRect((void *)canvas, &savedRect);
+    clipCanvasToRect((void *)canvas, midX, y, x + width, y + imageHeight);
+    restoreCanvasClipRect((void *)canvas, &savedRect);
 }
 
 extern "C" void saveCanvasClipRect(void *, void *);
