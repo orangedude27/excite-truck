@@ -1046,35 +1046,35 @@ loop_test:
     return entrySetHolder;
 }
 /* Loads an animation and appends it to the list, copying its name into the new entry and returning its index. */
-int addAnimByName(void **listPtr, char *name, int table) {
-    int animId;
-    char *list;
-    int remaining;
-    char *dst;
+/* Load an animation by name and append it to the manager's entry list; returns the new index, or -1 if the load failed. */ int addAnimByName(void **manager, char *name, int symbolTable) {
+    int anim;
+    char *header;
+    int bytesLeft;
+    char *cursor;
     char *entry;
-    unsigned char ch;
-    animId = fn_802AC4A8(name, table);
-    if (animId != 0) {
-        list = (char *)*listPtr;
-        entry = *(char **)list + (*(int *)(list + 4))++ * 0x74;
-        dst = entry;
-        remaining = 0x64;
+    unsigned char character;
+    anim = fn_802AC4A8(name, symbolTable);
+    if (anim != 0) {
+        header = (char *)*manager;
+        entry = *(char **)header + (*(int *)(header + 4))++ * 0x74;
+        cursor = entry;
+        bytesLeft = 0x64;
         goto copy;
 check:
-        remaining--;
-        if (remaining > 0) goto copy;
-        dst[-1] = 0;
+        bytesLeft--;
+        if (bytesLeft > 0) goto copy;
+        cursor[-1] = 0;
         goto copied;
 copy:
-        ch = *name++;
-        *dst++ = ch;
-        if ((signed char)ch != 0) goto check;
+        character = *name++;
+        *cursor++ = character;
+        if ((signed char)character != 0) goto check;
 copied:
-        *(int *)(entry + 0x64) = animId;
+        *(int *)(entry + 0x64) = anim;
         entry[0x68] = 0;
         entry[0x69] = 0;
-        list = (char *)*listPtr;
-        return *(int *)(list + 4) - 1;
+        header = (char *)*manager;
+        return *(int *)(header + 4) - 1;
     }
     return -1;
 }
