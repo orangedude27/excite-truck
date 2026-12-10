@@ -226,46 +226,46 @@ s32 getCurrentUIContext(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-void *uiContextNewFromTransform(f32 *proto, f32 brightness) {
+void *uiContextNewFromTransform(f32 *templateCtx, f32 brightness) {
     /* Take a fresh UIContext off the "UIContext::pool" pool and start it as a copy
      * of the draw transform `proto` -- its 3x3 matrix and the three offsets, the
      * first 0x30 bytes of a UIContext, word by word through two temporaries --
      * with the given brightness and scale and rate both 1.0.  Callers push the
      * result (pushUIContext) to draw a widget in this new context. */
-    s32 t0 = 0;
-    s32 *dst = (s32 *)UIContext_New();
-    s32 *src = (s32 *)proto;
-    s32 t1;
-    f32 one;
-    t1 = src[0];
-    t0 = src[1];
-    dst[0] = t1;
-    t1 = src[2];
-    dst[1] = t0;
-    t0 = src[3];
-    dst[2] = t1;
-    t1 = src[4];
-    dst[3] = t0;
-    t0 = src[5];
-    dst[4] = t1;
-    t1 = src[6];
-    dst[5] = t0;
-    t0 = src[7];
-    dst[6] = t1;
-    t1 = src[8];
-    dst[7] = t0;
-    t0 = src[9];
-    dst[8] = t1;
-    t1 = src[10];
-    dst[9] = t0;
-    t0 = src[11];
-    dst[10] = t1;
-    one = lbl_805635E0; /* 1.0f */
-    dst[11] = t0;
-    ((UIContext *)dst)->brightness = brightness;
-    ((UIContext *)dst)->scale = one;
-    ((UIContext *)dst)->rate = one;
-    return dst;
+    s32 tempA = 0;
+    s32 *dstWords = (s32 *)UIContext_New();
+    s32 *srcWords = (s32 *)templateCtx;
+    s32 tempB;
+    f32 oneF;
+    tempB = srcWords[0];
+    tempA = srcWords[1];
+    dstWords[0] = tempB;
+    tempB = srcWords[2];
+    dstWords[1] = tempA;
+    tempA = srcWords[3];
+    dstWords[2] = tempB;
+    tempB = srcWords[4];
+    dstWords[3] = tempA;
+    tempA = srcWords[5];
+    dstWords[4] = tempB;
+    tempB = srcWords[6];
+    dstWords[5] = tempA;
+    tempA = srcWords[7];
+    dstWords[6] = tempB;
+    tempB = srcWords[8];
+    dstWords[7] = tempA;
+    tempA = srcWords[9];
+    dstWords[8] = tempB;
+    tempB = srcWords[10];
+    dstWords[9] = tempA;
+    tempA = srcWords[11];
+    dstWords[10] = tempB;
+    oneF = lbl_805635E0; /* 1.0f */
+    dstWords[11] = tempA;
+    ((UIContext *)dstWords)->brightness = brightness;
+    ((UIContext *)dstWords)->scale = oneF;
+    ((UIContext *)dstWords)->rate = oneF;
+    return dstWords;
 }
 #pragma pop
 
