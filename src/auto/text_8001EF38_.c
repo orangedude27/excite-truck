@@ -5,7 +5,7 @@
 
 void addAchievementCounterValue();
 s32 canRecordAchievements(void);
-extern s8 lbl_8055D614;
+extern s8 sCapExcitePoints;
 extern s32 lbl_8055D618;
 extern char lbl_802FE060[];
 
@@ -511,7 +511,7 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
     s32 clampedAmount;
 
     if (canRecordAchievements()) {
-        if (counterId == 0 && *(u8 *)&lbl_8055D614 != 0) {
+        if (counterId == 0 && *(u8 *)&sCapExcitePoints != 0) {
             limit = lbl_8055D618 - fn_8001F89C(counterId, getCurrentIdentSlot());
             clampedAmount = amount;
             if (limit < amount)
@@ -743,12 +743,12 @@ s32 canRecordAchievements(void) {
     return fn_801E8838() == 0;
 }
 
-extern s8 lbl_8055D614;
+extern s8 sCapExcitePoints;
 extern s32 lbl_8055D618;
 extern s32 fn_80018FB4(void);
 void fn_8001FD4C(s8 enabled) {
     /* Sets the excite-point cap flag and caches the MAX_EXCITE_POINTS unlockable value used by addAchievementCounterValue. */
-    lbl_8055D614 = enabled;
+    sCapExcitePoints = enabled;
     lbl_8055D618 = fn_80018FB4();
 }
 
