@@ -532,7 +532,7 @@ extern "C" u32 cacheGeneration;
 extern "C" u8 lbl_8042FB78[], lbl_8032CA74[];
 extern "C" f32 sCurrentGameTime;
 extern "C" void *fn_8013E33C(void *, s32);
-extern "C" void fn_8013E338(void);
+extern "C" void pathNodeElementCtor(void);
 
 extern "C" s32 fn_8013D1F0(s32);
 
@@ -1001,7 +1001,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         group->count = count;
         group->nodes = (PathNode *)constructNewArray(
             operatorNewArray(count * 0x24 + 0x10, &lbl_80559D30),
-            fn_8013E338,
+            pathNodeElementCtor,
             0,
             0x24,
             count
@@ -1018,7 +1018,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         group->count = count;
         group->nodes = (PathNode *)constructNewArray(
             operatorNewArray(count * 0x24 + 0x10, &lbl_80559D44),
-            fn_8013E338,
+            pathNodeElementCtor,
             0,
             0x24,
             count
@@ -1346,7 +1346,7 @@ extern "C" f32 vectorLength2D(void * __restrict vec) {
  * loadPathGroups hands it to the runtime array constructor constructNewArray, which calls
  * it as ctor(node, 1) for every node it lays out.  A PathNode is plain data that
  * fn_8013E054/copyPathNode fill in afterwards, so there is nothing to initialize. */
-extern "C" void fn_8013E338(void) {
+extern "C" void pathNodeElementCtor(void) {
 
 }
 
