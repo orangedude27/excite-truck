@@ -6206,7 +6206,7 @@ extern "C" void fn_80222788(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     }
 }
 #pragma pop
-extern "C" void fn_80222800(void *resource, s32 x, s32 y, s32 *outX, s32 *outY, s32 *outRight, s32 *outBottom) {
+extern "C" void measurePictureBounds(void *resource, s32 x, s32 y, s32 *outX, s32 *outY, s32 *outRight, s32 *outBottom) {
     /* Compute bounds for a resource: returns (x,y) and (x+width, x+height); uses 10x10 when the handle is null. */
     *outX = x;
     *outY = y;
