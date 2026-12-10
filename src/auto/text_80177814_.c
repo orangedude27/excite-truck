@@ -39,7 +39,7 @@ extern void *activeObjectList[];
 extern void **registeredElements;
 extern int registeredElementCount;
 extern int activeObjectCount;
-extern int lbl_8055E448;
+extern int raceStepCount;
 extern unsigned char lbl_8055E44C;
 __declspec(section ".data") extern long lbl_80331938;
 __declspec(section ".data") extern long lbl_8033192C;
@@ -1232,7 +1232,7 @@ void fn_80178DD4(int arg0)
   fn_801E21BC();
   PumpSystemTasks();
   fn_8017D2CC(0x200);
-  lbl_8055E448 = var_r31;
+  raceStepCount = var_r31;
   value = 1;
   version = (int) lbl_8055E430;
   if (version > 1)
@@ -1267,7 +1267,7 @@ void fn_80178DD4(int arg0)
 extern void fn_801B2C6C(void);
 extern void fn_801B5354(void);
 void fn_80179110(void) {
-#define gStepCount lbl_8055E448
+#define gStepCount raceStepCount
     /* Advance the audio subsystem one step: run the two update hooks, then
      * increment the global step counter. */
     fn_801B2C6C();
@@ -1413,16 +1413,16 @@ void* fn_80179300(void) {
 }
 
 void fn_80179308(void) {
-    #define gStepCount lbl_8055E448
+    #define gStepCount raceStepCount
     /* Advance the audio subsystem's global step counter by one. */
     gStepCount += 1;
     #undef gStepCount
 }
 
 void* fn_80179318(void) {
-    /* lbl_8055E448 is the global step counter advanced by the audio update
+    /* raceStepCount is the global step counter advanced by the audio update
      * hooks (fn_80179110 / fn_80179308); return its current value. */
-    #define gStepCount lbl_8055E448
+    #define gStepCount raceStepCount
     return (void *)gStepCount;
     #undef gStepCount
 }
@@ -1515,8 +1515,8 @@ void fn_80179320(void) {
         field[6] = 0;
     }
 
-    old = lbl_8055E448;
-    lbl_8055E448 = old + 1;
+    old = raceStepCount;
+    raceStepCount = old + 1;
     fn_801349C4(old);
     fn_801CB320();
     fn_801D481C();
@@ -1769,7 +1769,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     void *arg;
     int k, i;
 
-    p->step398 = lbl_8055E448;
+    p->step398 = raceStepCount;
     arg = p->racerBlock;
     p->count394 = raceCarCount;
     p->sub384 = s_fn80179824_sub0;
