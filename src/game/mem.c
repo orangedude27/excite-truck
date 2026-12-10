@@ -3,7 +3,7 @@
 // Static-init thunk fn_802E3EA8 (+ .ctors slot 0x802ED5F4) remains in
 // auto/text_802E3EA8_.c pending a promotion pass.
 extern void Abend_Panic(const char *, ...);
-extern char lbl_8034D020[];
+extern char kMsgBadMemoryId[];
 #pragma scheduling invalid_target
 /* Return the 128-byte-aligned base and size of the MEM1 (0) or MEM2 (1) arena; a bad arena id is a fatal error. */ void getMemoryArenaBounds(int arena, void **outLo, unsigned int *outSize) {
     unsigned int hi = 0;
@@ -17,7 +17,7 @@ extern char lbl_8034D020[];
         lo = OSGetMEM2ArenaLo();
         hi = OSGetMEM2ArenaHi();
     } else {
-        Abend_Panic(lbl_8034D020, arena);
+        Abend_Panic(kMsgBadMemoryId, arena);
     }
     lo = (lo + 0x7f) & ~0x7f;
     *outLo = (void *)lo;
