@@ -2255,7 +2255,7 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
     struct State { char pad[0x17C]; volatile float upper; };
     extern int GetPlayerCarIndex(int);
     extern float getGameElapsedSeconds(void *);
-    extern int fn_802AE220(int, int);
+    extern int applyEffectTimeline(int, int);
     extern void showContinueMenu(void);
     extern float lbl_80561A44;
     float timeDelta;
@@ -2270,7 +2270,7 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
         if (*(unsigned char *)((char *)self + 0x1B4) != 0)
             ((Query *)self)->callback(index);
         if (*(int *)((char *)self + 0x1B8) != 0)
-            fn_802AE220(*(int *)((char *)self + 0x1B8), 0);
+            applyEffectTimeline(*(int *)((char *)self + 0x1B8), 0);
     }
     if (((Query *)self)->query() != 0)
         showContinueMenu();

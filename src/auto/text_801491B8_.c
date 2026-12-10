@@ -277,7 +277,7 @@ typedef struct { VTableE708 *vtable; } ObjE708;
 
 extern s32 fn_800167F4(void);
 extern f32 getGameTimeSeconds(void);
-extern void fn_802AE220(void *);
+extern void applyEffectTimeline(void *);
 extern void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_80561648, lbl_80561688, lbl_805616C0, lbl_805616C4;
 extern u8 lbl_8032E190[];
@@ -1830,12 +1830,12 @@ extern "C" void fn_8014D794(void *state, void *context) {
             values[2] = lbl_805616C4;
             values[3] = lbl_80561648;
             if (target != 0) {
-                ((void (*)(void *, void *))fn_802AE220)(target, values);
+                ((void (*)(void *, void *))applyEffectTimeline)(target, values);
             }
         } else {
             void *target = *(void **)((u8 *)context + 8);
             if (target != 0) {
-                ((void (*)(void *, void *))fn_802AE220)(target, 0);
+                ((void (*)(void *, void *))applyEffectTimeline)(target, 0);
             }
         }
         if (*(f32 *)((u8 *)state + 0x64) >= lbl_80561648) {

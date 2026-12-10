@@ -1731,7 +1731,7 @@ extern "C" void fn_8013ED74(void *arg0) {
 #pragma pop
 extern "C" f32 lbl_80561510;
 extern "C" f32 lbl_80561514;
-extern "C" void fn_802AE220(int);
+extern "C" void applyEffectTimeline(int);
 extern "C" int showContinueMenu(void);
 extern "C" f32 fn_8013EFB0(f32 value) {
     /* Shift a screen X coordinate relative to the 320.0f centre line (half of the
@@ -1741,7 +1741,7 @@ extern "C" f32 fn_8013EFB0(f32 value) {
 
 extern f32 lbl_80561514;
 extern f32 lbl_80561510;
-extern void fn_802AE220(int);
+extern void applyEffectTimeline(int);
 extern int showContinueMenu(void);
 extern f32 lbl_805614A4;
 extern f32 lbl_805614AC;
@@ -1772,7 +1772,7 @@ extern "C" unsigned int checkZoneMasterMotion(const void *zoneMaster, int index)
         virtual void d22(); virtual void d23(); virtual int needsContinue();
     };
 #define kFloatEps        s_floatEpsilon
-#define StopEffects      fn_802AE220
+#define StopEffects      applyEffectTimeline
 #define ShowContinueMenu showContinueMenu
     /* RealName: CheckZoneMasterMotion. When the master's motion (+0x250) is
        near zero, optionally notify it and stop its effects; otherwise just

@@ -3438,7 +3438,7 @@ u32 fn_80170FD4(void) {
 }
 
 extern f32 lbl_80561A1C;
-extern s32 fn_802AE220(s32, s32);
+extern s32 applyEffectTimeline(s32, s32);
 extern s32 showContinueMenu(void);
 #pragma cplusplus on
 class Q70FDC {
@@ -3462,7 +3462,7 @@ extern "C" u32 fn_80170FDC(const void *self) {
         if (*(const u8 *)(bytes + 0xB4) != 0)
             ((Q70FDC *)(void *)self)->f17();
         if (*(const s32 *)(bytes + 0xB8) != 0)
-            fn_802AE220(*(const s32 *)(bytes + 0xB8), 0);
+            applyEffectTimeline(*(const s32 *)(bytes + 0xB8), 0);
     }
     if (((Q70FDC *)(void *)self)->query() != 0)
         showContinueMenu();

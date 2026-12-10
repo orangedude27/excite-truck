@@ -1172,7 +1172,7 @@ void fn_802AE168(void *arg0) {
 }
 #pragma pop
 /* Evaluate active timeline entries at the current time, passing an extra parameter. */
-void fn_802AE220(void *arg0, int arg1) {
+void applyEffectTimeline(void *arg0, int arg1) {
     int offset = 0;
     int i = 0;
     unsigned char *entry;

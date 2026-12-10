@@ -2129,7 +2129,7 @@ void fn_801CE6CC(void) {
 extern unsigned char *getCarRecord();
 extern s32 *sStatHandler;
 extern void fn_801CBD48(void *, void *);
-extern void fn_802AE220(void *);
+extern void applyEffectTimeline(void *);
 extern void showContinueMenu(void);
 // Initializes a 3-word descriptor with a fixed kind tag (3) and two caller values.
 void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
@@ -2147,7 +2147,7 @@ void fn_801CE6F8(void) {
     state = sStatHandler;
     fn_801CBD48((void *)(state + 0x2C0 / 4), (void *)state);
     if (state[0x2C8 / 4] != 0)
-        ((void (*)(void *, void *))fn_802AE220)((void *)state[0x2C8 / 4], (void *)(state + 0x608 / 4));
+        ((void (*)(void *, void *))applyEffectTimeline)((void *)state[0x2C8 / 4], (void *)(state + 0x608 / 4));
     if (state[0x2C0 / 4] == 3)
         showContinueMenu();
 }
