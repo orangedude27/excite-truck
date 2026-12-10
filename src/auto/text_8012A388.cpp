@@ -1574,7 +1574,7 @@ extern "C" s32 fn_8012C33C(char *path) {
  * returned: the entry's data, or 0.  The four arguments after dataTag are the
  * out pointers ResourceGetEntry fills: entry id, data size, first reference and
  * newly-requested flag. */
-extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s32 outFirstUse, s32 outNewRequest) {
+/* ResourceGet: retrying wrapper around ResourceGetEntry - clears gLoadRetryFlag, up to 10 attempts, logging bad reads and pumping system tasks between them. */ extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s32 outFirstUse, s32 outNewRequest) {
     s32 result;
     s32 attempt;
     for (attempt = 0; attempt < 10; attempt++) {
