@@ -2786,7 +2786,7 @@ extern "C" s32 fn_8015B2E0(void* __restrict tracker) {
 /* Return the fixed constant 12 (0xC) used by this subsystem. */
 extern "C" s32 fn_8015B338(void) { return 0xC; }
 
-extern "C" void resetRingTrackerState(Unk801577F0* self) {
+extern "C" void resetCarHitBonusTracker(Unk801577F0* self) {
     // Reset every track record (three counters and its float), call v31(), then clear the tail state.
     f32 zeroFloat = 0.0f;
     s32 recordIndex = 0;
