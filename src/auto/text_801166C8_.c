@@ -60,7 +60,7 @@ extern const f64 lbl_805611D8;
 extern void fn_8011A330(void *);
 void AXFXSetHooks_8011FFB8();
 void fn_80120084();
-extern void *lbl_8055DEF8;
+extern void *gAxfxAllocHook;
 extern void *lbl_8055DEFC;
 extern void dispatchBgTasksOnAlarm(void*);
 extern void dispatchBgTasksIfDue(void*);
@@ -5429,7 +5429,7 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
 }
 
 extern void *lbl_8055DEF0;
-extern void *lbl_8055DEF8;
+extern void *gAxfxAllocHook;
 extern void *lbl_8055DEFC;
 extern u32 lbl_8055DEF4;
 extern void **lbl_80559948;
@@ -5461,7 +5461,7 @@ void *fn_8011FF2C(s32 baseSize) {
 /* Install the custom allocator and free hooks used by the 32-byte-aligned
    AXFX allocator (axfxAllocBlock) and deallocator (fn_80120084). */
 void AXFXSetHooks_8011FFB8(void *allocHook, void *freeHook) {
-    lbl_8055DEF8 = allocHook;
+    gAxfxAllocHook = allocHook;
     lbl_8055DEFC = freeHook;
 }
 
@@ -5476,8 +5476,8 @@ void *axfxAllocBlock(s32 arg0) {
     /* Allocate arg0+0x40 bytes via custom allocator hook (mode 3) or malloc (mode 0),
        return a 32-byte-aligned pointer with metadata stored before it. */
     if (arg0 == 0 || (u32)(arg0 + 0x10000) == 0xFFFF) return 0;
-    if (lbl_8055DEF8 != 0) {
-        result = ((s32 (*)(s32))lbl_8055DEF8)(arg0 + 0x40);
+    if (gAxfxAllocHook != 0) {
+        result = ((s32 (*)(s32))gAxfxAllocHook)(arg0 + 0x40);
         if (result != 0) {
             if (result == -1) return 0;
             mode = 3;
@@ -5498,14 +5498,14 @@ got_memory:
 }
 
 /* Free hook installed by AXFXSetHooks_8011FFB8 alongside the alloc hook
-   lbl_8055DEF8; axfxAllocBlock records it in the header of every block it takes
+   gAxfxAllocHook; axfxAllocBlock records it in the header of every block it takes
    from that hook so it can still be released after the hook is replaced. */
 typedef void (*FreeHook)(void *block);
 
 /* Release a block handed out by the 32-byte aligned allocator axfxAllocBlock.
  * That allocator leaves a small header just below the pointer it returns:
  *   -1 : bytes it added to the raw block to reach the alignment
- *   -2 : allocation mode -- 3 = custom allocator hook lbl_8055DEF8, 0 = malloc
+ *   -2 : allocation mode -- 3 = custom allocator hook gAxfxAllocHook, 0 = malloc
  *   -8 : the free hook (lbl_8055DEFC) that was installed when the block was
  *        allocated, stored there only for mode 3
  * Subtracting the first of those gets back to the raw block, which goes back to
