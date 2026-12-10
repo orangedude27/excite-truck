@@ -1799,7 +1799,7 @@ extern "C" void noopTrackerPreHook(void**);
 extern "C" f32 emitBonusTrackerValue(void*, void*);
 /* Run a per-frame update for this object: apply a pre-hook, emit its current value when active,
  * and trigger an event for the selected entry under specific game-state conditions. */
-extern "C" void endAirBonus(void* self, void* context) {
+/* End the air bonus tracker's frame update: pre-hook, emit when active, and event for the selected entry under replay/single-player conditions. */ extern "C" void endAirBonus(void* self, void* context) {
     void* savedContext = context;
     s32 selectedValue;
     noopTrackerPreHook(&savedContext);
