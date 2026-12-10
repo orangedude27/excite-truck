@@ -325,7 +325,6 @@ int findEmitterIdByName(unsigned char *name) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Attach an object to every emitter sharing this name: strip an optional leading '$', look up the emitter's id, then store the object in the +0x30 attached-object field of each matching 0x34-byte emitter record. */ void attachObjectToNamedEmitters(const char *name, int object) {
-    /* Copy name (minus an optional leading '$'), look up its id, and write value to the +0x30 field of every 0x34-byte record in the table whose id matches. */
     unsigned char nameBuf[0x20];
     unsigned char c;
     int remaining;
