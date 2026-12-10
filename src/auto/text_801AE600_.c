@@ -86,7 +86,7 @@ typedef struct {
 int fn_801AE618(int arg0);
 #pragma dont_inline on
 /* True for competitor id 0x50, the one racer the end-of-race tables keep lap
-   times for: fn_801AEF28 gives that competitor a CarLapTable slot and
+   times for: createRaceResultTables gives that competitor a CarLapTable slot and
    reportLapCompetitorPlacing looks its placing up.  (Not renameable yet: keep fn_801AE600.) */
 int fn_801AE600(int competitorId) {
     return competitorId == 0x50;
@@ -579,7 +579,7 @@ void fn_801AED74(void)
     ((char *)(d))[98] = ((char *)(s))[98]; ((char *)(d))[99] = ((char *)(s))[99];
 #pragma push
 #pragma paired_single off
-void fn_801AEF28(Src *arg0)
+void createRaceResultTables(Src *arg0)
 {
   int *p;
   int *q;
@@ -689,7 +689,7 @@ extern void fn_80128668();
    end-of-race setup pass and released by the teardown function below. */
 #pragma scheduling invalid_target
 void destroyRaceResultTables(void) {
-    /* Tear down the heap-backed end-of-race tables allocated by fn_801AEF28:
+    /* Tear down the heap-backed end-of-race tables allocated by createRaceResultTables:
        destroy the RecordMgr, free each of the 8 CarLapTables (their lap arrays
        and the table structs), then the table array, and finally the
        RaceResultTable and its records. */
