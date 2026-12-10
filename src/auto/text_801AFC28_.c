@@ -289,11 +289,13 @@ extern void updateNodeTransform(void *, f32);
 extern f32 lbl_80562598;
 extern f32 lbl_80562588;
 #pragma cplusplus on
-extern "C" void resetEffectObject(void *self) {
-    /* Resets this audio/mix object: clears position/flags, sets +0x60..0x68 to
-       (0, -500, 0), copies +0x28 into +0x24, invokes virtual callback slot f8 on
-       the selected child (+0x14 when +0x28 > 0) setting its +0x24 to 1.0f, then
-       clears sEffectCursor and +0x24. */
+extern "C" void resetEffectObject(void *effect) {
+    /* Reset an effect object to its hidden state: clear its trigger time (+0x1EC)
+       and active flag (+0x1F8), sink its Y (+0x64) to -500 so updateEffectActivation
+       keeps it inactive, refresh the world transform, re-select slot +0x28 into the
+       current slot +0x24 and fire the selected child's f8 callback (resetting its
+       +0x24 to 1.0f); finally clear the global effect cursor and the current slot.
+       resetObjectFully runs with the object already in r3. */
     class Callback {
     public:
         virtual void f0();
@@ -306,8 +308,8 @@ extern "C" void resetEffectObject(void *self) {
         virtual void f7();
         virtual void f8();
     };
-    s32 selectedId;
-    void *callback;
+    s32 selectedSlot;
+    void *child;
     f32 neg500;
     f32 zero;
     volatile f32 stackPos[3];
@@ -315,28 +317,28 @@ extern "C" void resetEffectObject(void *self) {
     resetObjectFully();
     zero = lbl_80562578;    /* 0.0f */
     neg500 = lbl_80562598;  /* -500.0f */
-    *(volatile f32 *)((u8 *)self + 0x1EC) = zero;
-    *(volatile u8 *)((u8 *)self + 0x1F8) = 0;
+    *(volatile f32 *)((u8 *)effect + 0x1EC) = zero;
+    *(volatile u8 *)((u8 *)effect + 0x1F8) = 0;
     stackPos[0] = zero;
     stackPos[1] = neg500;
     stackPos[2] = zero;
-    *(volatile f32 *)((u8 *)self + 0x60) = zero;
-    *(volatile f32 *)((u8 *)self + 0x64) = neg500;
-    *(volatile f32 *)((u8 *)self + 0x68) = zero;
-    ((void (*)(void *))updateNodeTransform)(self);
-    selectedId = *(s32 *)((u8 *)self + 0x28);
-    *(s32 *)((u8 *)self + 0x24) = selectedId;
-    if (selectedId > 0) {
-        callback = *(void **)((u8 *)self + 0x14);
+    *(volatile f32 *)((u8 *)effect + 0x60) = zero;
+    *(volatile f32 *)((u8 *)effect + 0x64) = neg500;
+    *(volatile f32 *)((u8 *)effect + 0x68) = zero;
+    ((void (*)(void *))updateNodeTransform)(effect);
+    selectedSlot = *(s32 *)((u8 *)effect + 0x28);
+    *(s32 *)((u8 *)effect + 0x24) = selectedSlot;
+    if (selectedSlot > 0) {
+        child = *(void **)((u8 *)effect + 0x14);
     } else {
-        callback = NULL;
+        child = NULL;
     }
-    if (callback != NULL) {
-        ((Callback *)callback)->f8();
-        *(f32 *)((u8 *)callback + 0x24) = lbl_80562588; /* 1.0f */
+    if (child != NULL) {
+        ((Callback *)child)->f8();
+        *(f32 *)((u8 *)child + 0x24) = lbl_80562588; /* 1.0f */
     }
     sEffectCursor = 0;
-    *(s32 *)((u8 *)self + 0x24) = 0;
+    *(s32 *)((u8 *)effect + 0x24) = 0;
 }
 #pragma cplusplus reset
 extern f32 PSVECMag(void *);
