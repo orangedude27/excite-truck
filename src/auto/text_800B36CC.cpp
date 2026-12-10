@@ -582,7 +582,7 @@ extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 parseAudioStreamHeader(void *, s32, s32);
 extern "C" void synthSamplePair(s32 *, s32 *, u32, s16 *, u32, s32);
 extern "C" void synthSampleBlock(void *, void *, s32, s32, s32);
-extern "C" u32 lbl_802F4088[];
+extern "C" u32 synthCoefsPrimary[];
 extern "C" u32 lbl_802F4108[];
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_8055DD28; }
 extern "C" s32 sNandSlotLock;
@@ -18243,11 +18243,11 @@ extern "C" void applySynthStages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef void (*Fn3960)(void *, void *, s32, s32, s32, s32);
 
     if (arg3 == 0) {
-        ((Fn3960)synthSamplePair)((void *)arg0, lbl_802F4088, arg2, arg1, 0x3FF, arg3);
+        ((Fn3960)synthSamplePair)((void *)arg0, synthCoefsPrimary, arg2, arg1, 0x3FF, arg3);
         synthSampleBlock((void *)arg0, lbl_802F4108, arg2 + 1, arg1 + 4, arg3);
         return;
     }
-    ((Fn3960)synthSamplePair)((void *)arg0, lbl_802F4088, arg2, arg1, 0x3FF, arg3);
+    ((Fn3960)synthSamplePair)((void *)arg0, synthCoefsPrimary, arg2, arg1, 0x3FF, arg3);
     synthSampleBlock((void *)arg0, lbl_802F4108, arg2 + 1, arg1 + 2, arg3);
 }
 
