@@ -976,33 +976,22 @@ extern "C" void sparkElementCtor(void);
  * count, pool size, spark lifetime and its reciprocal, the texture handle
  * for "spark.tex" and a fixed log2 scale.  Returns the emitter. */
 void *createSparkSystem(void *emitter, s32 count, f32 life) {
-    extern char sSparkTexName[]; /* "spark.tex" */
-    extern f64 sFortyThirds;    /* 40/3 */
-    #define sparkPoolTag    sSparkPoolTag /* "sparks", the heap tag of the pool */
-    #define MemAllocPool    operatorNewArray  /* "new[]" heap allocation */
-    #define ArrayConstruct  constructNewArray  /* runtime: construct `count` elements */
-    #define SparkCtor       sparkElementCtor  /* per-spark constructor, does nothing */
-    #define TextureRegister RegisterTextureByName
-    #define Log2            mslLog2
+    extern char sSparkTexName[];   /* "spark.tex" */
+    extern f64 sFortyThirds;       /* 40/3 */
     struct SparkSystem *sys = (struct SparkSystem *)emitter;
     s32 poolSize = count;
     s32 bytes = count * sizeof(struct Spark);
-    s32 memory = MemAllocPool(bytes + 0x10, sparkPoolTag, bytes);
-    void *array = ((void *(*)(s32, void *, s32, s32, s32))ArrayConstruct)(memory, (void *)SparkCtor, 0, sizeof(struct Spark), poolSize);
+    s32 memory = operatorNewArray(bytes + 0x10, sSparkPoolTag, bytes);
+    void *array = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(
+        memory, (void *)sparkElementCtor, 0, sizeof(struct Spark), poolSize);
     sys->spark = (struct Spark *)array;
     sys->spawned = 0;
     sys->live = poolSize;
     sys->life = life;
     sys->invLife = 1.0f / life;
-    sys->texture = TextureRegister((void *)sSparkTexName, 0);
-    sys->log2Value = (f32)Log2(sFortyThirds);
+    sys->texture = RegisterTextureByName((void *)sSparkTexName, 0);
+    sys->log2Value = (f32)mslLog2(sFortyThirds);
     return emitter;
-    #undef sparkPoolTag
-    #undef MemAllocPool
-    #undef ArrayConstruct
-    #undef SparkCtor
-    #undef TextureRegister
-    #undef Log2
 }
 #pragma cplusplus off
 void sparkElementCtor(void) {
