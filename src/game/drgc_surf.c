@@ -1500,7 +1500,10 @@ extern void fn_802D65F8(s32, s32);
 extern void Abend_Panic(const char *, ...);
 extern const char lbl_8034C440[];
 #pragma scheduling invalid_target
-/* LoadSurface: byte-swap a surface's 4-byte type code in place; convert it if the format is known, otherwise panic reporting the bad type as a string. */ void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
+/* Byte-swap a surface's 4-byte type code in place; if the type is the known
+   format convert the surface data, otherwise panic reporting the bad type
+   as a string. */
+void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
     extern s32 drIsKnownSurfFormat(void *);
     extern void fn_802D65F8(s32, s32);
     extern void Abend_Panic(const char *, ...);
@@ -1509,33 +1512,32 @@ extern const char lbl_8034C440[];
 #define ConvertSurfData   fn_802D65F8
 #define Panic             Abend_Panic
 #define kBadSurfTypeMsg   lbl_8034C440 /* "gx: %s has bad surf type %s" */
-    /* RealName: LoadSurface. Byte-swap a model surface's 4-byte type code; if it
-       is the supported format convert the surface data in place, otherwise
-       panic reporting the offending type as a string. */
-    union Buf { u32 word; u8 bytes[5]; } buf;
-    s32 format;
-    u8 tmp;
-    tmp = surface[0];
+    /* typeCodeBuf holds the surface's 4-byte type code plus a NUL, ready to
+       print as the %s in the panic message. */
+    union TypeCodeBuf { u32 word; u8 bytes[5]; } typeCodeBuf;
+    s32 knownFormat;
+    u8 swap;
+    swap = surface[0];
     surface[0] = surface[3];
-    surface[3] = tmp;
-    tmp = surface[1];
+    surface[3] = swap;
+    swap = surface[1];
     surface[1] = surface[2];
-    surface[2] = tmp;
-    format = IsKnownSurfFormat(surface);
-    if (format != 0) {
-        ((void (*)(s32, s32, s32))ConvertSurfData)(format, modelBase, name);
+    surface[2] = swap;
+    knownFormat = IsKnownSurfFormat(surface);
+    if (knownFormat != 0) {
+        ((void (*)(s32, s32, s32))ConvertSurfData)(knownFormat, modelBase, name);
     } else {
-        u8 *p = buf.bytes;
-        u8 x, y;
-        buf.word = *(u32 *)surface;
-        x = p[0];
-        p[0] = p[3];
-        p[3] = x;
-        y = p[1];
-        p[1] = p[2];
-        p[2] = y;
-        buf.bytes[4] = 0;
-        Panic(kBadSurfTypeMsg, name, &buf);
+        u8 *typeBytes = typeCodeBuf.bytes;
+        u8 swap0, swap1;
+        typeCodeBuf.word = *(u32 *)surface;
+        swap0 = typeBytes[0];
+        typeBytes[0] = typeBytes[3];
+        typeBytes[3] = swap0;
+        swap1 = typeBytes[1];
+        typeBytes[1] = typeBytes[2];
+        typeBytes[2] = swap1;
+        typeCodeBuf.bytes[4] = 0;
+        Panic(kBadSurfTypeMsg, name, &typeCodeBuf);
     }
 #undef IsKnownSurfFormat
 #undef ConvertSurfData
