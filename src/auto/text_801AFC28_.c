@@ -18,7 +18,7 @@ extern void fn_80179EE8(void *, u32);
 extern void fn_80128668(void *);
 extern f32 lbl_80562578;
 extern f32 sCurrentGameTime;
-extern f32 lbl_8056258C;
+extern f32 sEffectActiveWindow;
 extern f32 lbl_80562590;
 extern f32 lbl_80562594;
 extern f32 lbl_80562598;
@@ -258,7 +258,7 @@ void fn_801B0174(void *this_) {
     threshold = sCurrentGameTime;
     inRange = 0;
     yOffset = *(f32 *)((u8 *)this_ + 0x1EC);
-    if (threshold > yOffset && threshold < lbl_8056258C + yOffset) {
+    if (threshold > yOffset && threshold < sEffectActiveWindow + yOffset) {
         inRange = 1;
     }
     yPos = *(f32 *)((u8 *)this_ + 0x64);
