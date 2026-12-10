@@ -2118,22 +2118,25 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   }
 }
 #pragma pop
-extern "C" int allActiveZoneEntriesExpired(void* self) {
-    /* Counts active entries (flag at +0x118 in each 0x12C-byte record, base at
-       +0xB8, count at +0xBC) for which virtual slot a6(index) returns 0, and
-       returns 1 once that count reaches the threshold at +0x130. */
+extern "C" int allActiveZoneEntriesExpired(void *self) {
+    /* ZoneMaster (vtable lbl_8032CAF0, slot 0x24): return 1 once every entry
+       flagged active (byte at +0x118 of each 0x12C-byte record in the table at
+       +0xB8) fails its timer check - fn_8013FD20, vtable slot 0x20, which answers
+       0 when the record is timed (+0x11C) while the zone timer (+0x74/+0x78) is
+       not running.  The number of entries to satisfy is the +0x130 count taken
+       when the table was built; returns 0 while any active entry is still ok. */
     struct V {
         virtual int a0(int); virtual int a1(int); virtual int a2(int);
         virtual int a3(int); virtual int a4(int); virtual int a5(int);
-        virtual int a6(int);
+        virtual int zoneEntryNotTimedOut(int);
     };
-    int entryOffset = 0, matchCount = 0, index = 0;
+    int entryOffset = 0, expiredCount = 0, index = 0;
     V* obj = (V*)self;
     while (index < *(int*)((char*)self + 0xBC)) {
         if (*(unsigned char*)(*(char**)((char*)self + 0xB8) + entryOffset + 0x118)) {
-            if (obj->a6(index) == 0) {
-                matchCount++;
-                if (matchCount >= *(int*)((char*)self + 0x130)) return 1;
+            if (obj->zoneEntryNotTimedOut(index) == 0) {
+                expiredCount++;
+                if (expiredCount >= *(int*)((char*)self + 0x130)) return 1;
             }
         }
         entryOffset += 0x12C;
