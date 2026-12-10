@@ -310,14 +310,14 @@ void fn_80207C7C(void) {
 	return;
 }
 
-void fn_80207E70(void* arg0);
+void SoundMgr_removeFinishedSounds(void* arg0);
 void fn_80207F34(void *arg0);
 typedef struct SlotLimits { signed long total; signed long lim[9]; signed long pad; } SlotLimits;
 
 /* SoundManager per-frame update: run the audibility pass (fn_802067C8) over
  * every tracked sound, flush the queued mix values (fn_8020835C/fn_80207F34),
  * run each sound's own update (Sound3D_update), then finish with
- * fn_8020815C/fn_80207E70. */
+ * fn_8020815C/SoundMgr_removeFinishedSounds. */
 void SoundMgr_refreshSounds(void *soundMgr) {
     /* The manager's view of its tracked sounds (the full object is laid out in
      * fn_80207990): +0x0C is the array of sound ids, +0x10 its count, +0x5C the
@@ -351,7 +351,7 @@ void SoundMgr_refreshSounds(void *soundMgr) {
         ++index;
     }
     fn_8020815C(soundMgr);
-    fn_80207E70(soundMgr);
+    SoundMgr_removeFinishedSounds(soundMgr);
 }
 
 #pragma dont_inline on
@@ -423,7 +423,7 @@ extern void* memmove(void*, const void*, unsigned long);
 #pragma cplusplus on
 /* Compacts the owner's pointer list at +0x94/+0x114 by removing entries whose
  * child object reports state 3 (f7()==3), deleting them (f0(1)) as it goes. */
-/* Remove finished sounds from the manager's tracked-item list at +0x94 (count at +0x114). Each item holds its sound object at +0xC; the object's f7() reports its state, and state 3 means done, so the item is deleted via f0(1), the count is decremented and the remaining pointers are shifted down with memmove. */ extern "C" void fn_80207E70(void *soundMgr) {
+/* Remove finished sounds from the manager's tracked-item list at +0x94 (count at +0x114). Each item holds its sound object at +0xC; the object's f7() reports its state, and state 3 means done, so the item is deleted via f0(1), the count is decremented and the remaining pointers are shifted down with memmove. */ extern "C" void SoundMgr_removeFinishedSounds(void *soundMgr) {
     void *mgr = soundMgr;
     void *slotCursor = mgr;
     void *nextSlot = (char *)mgr + 0x98;
