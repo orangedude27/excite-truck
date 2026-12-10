@@ -363,7 +363,7 @@ extern "C" s32 lbl_80559DEC;
 extern "C" s32 lbl_80559DF0;
 extern "C" s32 lbl_80559DF4;
 extern "C" __declspec(section ".sdata") char keyColor[];
-extern "C" __declspec(section ".sdata") char lbl_80559E04[];
+extern "C" __declspec(section ".sdata") char keyJust[];
 extern "C" __declspec(section ".sdata") char lbl_80559E0C[];
 extern "C" char lbl_8032CEC8[];
 /* Initializes a textured/text entry from property keys: base fields via initBasicTextEntry, width/height via virtual getter (slot 0x24), and UV bounds via fn_801452E0. */
@@ -464,7 +464,7 @@ extern "C" void fillExtendedTextEntry(void *outEntry, void *propertySource) {
     TextEntry *entry = (TextEntry *)outEntry;
     PropertySet *props = (PropertySet *)propertySource;
     initBasicTextEntry(outEntry, propertySource);
-    entry->styleFlags = fn_80144F40(props->getString(lbl_80559E04), (void *)(strings + 0x10)); /* "just" */
+    entry->styleFlags = fn_80144F40(props->getString(keyJust), (void *)(strings + 0x10)); /* "just" */
     entry->scale = props->getFloat(lbl_80559E0C); /* "scale" */
     entry->color = fn_801454E8(propertySource, keyColor); /* "color" */
     entry->nameRef = props->compareStrings(strings + 0x5C, strings + 0x70); /* "default_text" vs "XXX BADTEXT XXX" */
