@@ -1795,7 +1795,7 @@ extern "C" void fn_802A3E58(const void *arg0, const void *arg1, int arg2)
 
 extern "C" f32 lbl_80564834;
 #pragma scheduling invalid_target
-extern "C" void fn_802A4118(const void *particleSystem, const void *emitter)
+extern "C" void updateEmitterPhaseJittered(const void *particleSystem, const void *emitter)
 {
     /* Advance an emitter's looping 0..1 phase, firing the particle emitter with a
      * random angle offset when the phase passes the wrap point, then wrapping and
