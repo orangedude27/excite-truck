@@ -144,7 +144,7 @@ extern int getEveRecordCount(void);
 extern void fn_80016354(void);
 extern void shutdownDriverVehicleTables(void);
 extern void fn_80018F40(void);
-extern void fn_80018F7C(void);
+extern void shutdownUnlockManager(void);
 extern void fn_80019864(void);
 extern void fn_80019884(void);
 extern void fn_8001BA78(void);
@@ -401,7 +401,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownTipsOverlay();
     fn_8020CA34();
     fn_802789B0();
-    fn_80018F7C();
+    shutdownUnlockManager();
     fn_80019884(); /* Game Reputation shutdown: nothing to release (see fn_80019864) */
     fn_801AED58();
     fn_80141458();

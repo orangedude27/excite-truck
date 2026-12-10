@@ -559,7 +559,7 @@ int fn_80018FB4(s32 unused) {
 }
 #pragma pop
 /* Releases the unlock/properties manager object and clears its global pointer. */
-void fn_80018F7C(void) {
+void shutdownUnlockManager(void) {
     s32 manager = (s32)sUnlockManager;
     releaseValueFile(manager);
     sUnlockManager = 0;
