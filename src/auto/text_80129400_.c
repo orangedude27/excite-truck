@@ -307,7 +307,7 @@ void *fn_80129AE8(void *dst, int controllerIndex) {
 extern void *gActiveController;
 /* Return the index of the active/focused controller held in gActiveController
  * (-1 means none), used to gate per-controller processing. */
-void* fn_80129AF4(void) {
+void* getActiveControllerIndex(void) {
     return gActiveController;
 }
 /* Set the active/focused controller index held in gActiveController (-1 means none). */

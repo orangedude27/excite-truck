@@ -983,7 +983,7 @@ extern void fn_80235758(int, int, int, float, float, float, float, float, float,
     }
 }
 #pragma pop
-extern int fn_80129AF4(void);
+extern int getActiveControllerIndex(void);
 extern int copyPadStateRecord(void *, int);
 extern int fn_80214FD8(const char *, const char *);
 extern char lbl_80343210[];
@@ -995,7 +995,7 @@ void warnIfWirelessController(void) {
     int chan;
     int currentChan;
 
-    currentChan = fn_80129AF4();
+    currentChan = getActiveControllerIndex();
     isWireless = 0;
     if (currentChan == -1) {
         chan = 0;
