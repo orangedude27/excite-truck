@@ -4146,7 +4146,7 @@ check:
     *(f32*)((u8*)child + 0x2c) = tailZ;
 }
 
-__declspec(section ".data") extern void* lbl_80333968;
+__declspec(section ".data") extern void* sCapsuleShapeVtable;
 extern f32 lbl_80562370;
 #pragma push
 #pragma small_data off
@@ -4156,7 +4156,7 @@ extern "C" void* initCapsuleShape(void* self, void* unused, s32 doSwap) {
     u8 b25;
     u8 b29;
     ((void(*)(void*,s32,s32))initBaseShape)(self, (s32)unused, doSwap);
-    *(void**)self = &lbl_80333968;
+    *(void**)self = &sCapsuleShapeVtable;
     if (doSwap != 0) {
         b24 = *(u8*)((u8*)self + 0x24);
         b25 = *(u8*)((u8*)self + 0x25);
@@ -6505,7 +6505,7 @@ extern "C" s32 fn_801A51CC(void* object) {
 extern "C" void fn_801A51D4(void* object, s32 value) {
     *(s32*)((u8*)object + 0x34) = value;
 }
-extern void* lbl_80333968;
+extern void* sCapsuleShapeVtable;
 extern f32 lbl_80562370;
 typedef void (*VFunc)(void*);
 typedef void (*VFuncArg)(void*, s32);
