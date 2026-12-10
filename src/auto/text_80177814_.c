@@ -487,7 +487,7 @@ extern char sMessagePool[];
 long fn_801781B8(void) { return 0; }
 
 #pragma scheduling invalid_target
-int fn_801781C0(int modeId) {
+int isSpecialGameMode(int modeId) {
     /* True when the game/mode id is one of the special modes 19, 21, 24, 26 or 31. */
     switch (modeId - 0x13) {
     case 0:
@@ -1773,7 +1773,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     arg = p->racerBlock;
     p->count394 = lbl_8055E440;
     p->sub384 = s_fn80179824_sub0;
-    if (isReplayModeActive() == 0 || ((int (*)(int))fn_801781C0)(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
+    if (isReplayModeActive() == 0 || ((int (*)(int))isSpecialGameMode)(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
         p->count394 = 1;
     }
     lbl_8055E444 = (void *)p->count394;
