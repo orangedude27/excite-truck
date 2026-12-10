@@ -538,7 +538,7 @@ extern "C" void* fn_801579F4(void*, s32, s32);
 extern "C" void* fn_80157B00(void*, s32, s32);
 extern "C" void* fn_80157CF0(void*, s32, s32);
 extern "C" void* fn_80157DA0(void*, s32, s32);
-extern "C" void* fn_80157F98(void*, s32, s32);
+extern "C" void* SpinTracker_create(void*, s32, s32);
 extern "C" void* fn_80158054(void*, s32, s32, void*);
 extern "C" void* fn_8015812C(void*, s32, s32, void*);
 extern "C" void* fn_801582A4(void*, s32, s32, void*);
@@ -591,7 +591,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&closeCallTracker);
         tracker = operatorNew(0x280, (void*)(allocLabels + 0x59C));
         if (tracker != 0) {
-            tracker = fn_80157F98(tracker, configPtr, courseIndex);
+            tracker = SpinTracker_create(tracker, configPtr, courseIndex);
         }
         spinTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&spinTracker);
@@ -1132,7 +1132,7 @@ extern "C" f32 lbl_80561764;
 extern "C" char lbl_8032EC98[];
 #pragma small_data off
 #pragma scheduling invalid_target
-extern "C" void* fn_80157F98(void* self, s32 initialValue, s32 owner) {
+extern "C" void* SpinTracker_create(void* self, s32 initialValue, s32 owner) {
     /* Constructor for a 10-record track object: install the base vtable, zero the
      * 0x38-byte records, then store the owner/initial values and final vtable. */
     u8* record = (u8*)self + 0x14;
