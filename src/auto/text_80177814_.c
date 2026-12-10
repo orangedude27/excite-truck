@@ -18,7 +18,7 @@ extern int lbl_804305A0[];
 extern int lbl_80430830[];
 
 extern long fn_80178C1C(long *);
-extern float lbl_80561B60;
+extern float animLerpScale;
 void fn_80179EE8(void*, unsigned int);
 void fn_80128668(void*);
 extern unsigned char fourCCScratch;
@@ -437,7 +437,7 @@ void fn_80177F40(void)
     refreshNextObjectBasis();
     *((int *) (base + 0x22E8)) = 0;
     fn_80177EE4();
-    fn_8017FF4C(lbl_80561B60);
+    fn_8017FF4C(animLerpScale);
     rebuildActiveObjectList();
     if (!other)
     {
@@ -465,7 +465,7 @@ void fn_80177F40(void)
   }
   else
   {
-    fn_8017FF4C(lbl_80561B60);
+    fn_8017FF4C(animLerpScale);
   }
   applyPendingDeityUpdates();
   fn_80265D88();
@@ -1664,7 +1664,7 @@ long fn_801796EC(long eventType, long payload, long size) {
 float fn_8017970C(void) {
     /* Return the global object's counter value scaled to a time-like float. */
 #define sGlobalObject lbl_80430850
-#define sCounterToTimeScale lbl_80561B60
+#define sCounterToTimeScale animLerpScale
 
     return sCounterToTimeScale * (float)fn_80178C1C((long *)sGlobalObject);
 
@@ -1792,7 +1792,7 @@ extern "C" void *updateRaceStateBuffer(void) {
         float center;
         top = animLerpFraction;
         bottom = animLerpBase;
-        scale = lbl_80561B60;
+        scale = animLerpScale;
         diff = top - bottom;
         center = sCurrentGameTime;
         scale *= diff;
@@ -1928,7 +1928,7 @@ extern unsigned char lbl_8055E45E;
 extern long fn_8017873C(long *, long, long, long, long);
 extern long lbl_80430850[];
 extern long fn_80178C1C(long *);
-extern float lbl_80561B60;
+extern float animLerpScale;
 extern double lbl_80561B70;
 extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
