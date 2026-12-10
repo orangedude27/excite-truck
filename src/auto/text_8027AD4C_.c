@@ -46,7 +46,7 @@ extern char lbl_80347B68[];
 extern char lbl_80347BD0[];
 
 extern char msgEventPathCompleted[];
-extern char lbl_80347C14[];
+extern char msgEventPathChallengeUnlockedPath[];
 extern char lbl_80347C38[];
 extern char lbl_80347C70[];
 extern char *getLocalizedText(char *);
@@ -1651,7 +1651,7 @@ long fn_8027CBF0(void) { return 1; }
 void formatChallengeEventPathStatus(long unused, char *dst, long maxLen) {
     char *src;
     char ch;
-    /* Copies a bounded string into dst, choosing source by isEventPathCleared() (msgEventPathCompleted or lbl_80347C14). */
+    /* Copies a bounded string into dst, choosing source by isEventPathCleared() (msgEventPathCompleted or msgEventPathChallengeUnlockedPath). */
     if (((long (*)(void))isEventPathCleared)()) {
         src = getLocalizedText(msgEventPathCompleted);
         goto copy_a;
@@ -1667,7 +1667,7 @@ void formatChallengeEventPathStatus(long unused, char *dst, long maxLen) {
             goto done;
         goto check_a;
     } else {
-        src = getLocalizedText(lbl_80347C14);
+        src = getLocalizedText(msgEventPathChallengeUnlockedPath);
         goto copy_b;
     check_b:
         if (--maxLen > 0)
