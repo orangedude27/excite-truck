@@ -807,7 +807,7 @@ void fn_802C6080(void) {
 extern void mrRelocatePointer(s32 *value, s32 delta);
 extern void mrRelocateEntryPtr(s32 *value, s32 delta);
 extern void fn_802C6AFC(s32 *value, s32 delta);
-extern void fn_802D6B80(unsigned char *arg0, s32 arg1, s32 arg2);
+extern void drLoadSurface(unsigned char *arg0, s32 arg1, s32 arg2);
 static inline void mr_swap4(unsigned char *q) {
     unsigned char t = q[0]; q[0] = q[3]; q[3] = t;
     t = q[1]; q[1] = q[2]; q[2] = t;
@@ -1012,7 +1012,7 @@ void mrModelFixupResource(void *arg0, int arg1)
     SW4(e, 8);
     SW4(e, 0xC);
     mrRelocateEntryPtr((s32 *) (e + 0xC), (s32) arg0);
-    fn_802D6B80(*((unsigned char **) (e + 0xC)), (s32) arg0, arg1);
+    drLoadSurface(*((unsigned char **) (e + 0xC)), (s32) arg0, arg1);
     fn_802C6AFC((s32 *) (e + 8), (s32) arg0);
     i++;
   }

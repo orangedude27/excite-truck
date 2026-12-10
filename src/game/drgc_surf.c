@@ -1500,7 +1500,7 @@ extern void fn_802D65F8(s32, s32);
 extern void Abend_Panic(const char *, ...);
 extern const char lbl_8034C440[];
 #pragma scheduling invalid_target
-/* LoadSurface: byte-swap a surface's 4-byte type code in place; convert it if the format is known, otherwise panic reporting the bad type as a string. */ void fn_802D6B80(u8 *surface, s32 modelBase, s32 name) {
+/* LoadSurface: byte-swap a surface's 4-byte type code in place; convert it if the format is known, otherwise panic reporting the bad type as a string. */ void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
     extern s32 drIsKnownSurfFormat(void *);
     extern void fn_802D65F8(s32, s32);
     extern void Abend_Panic(const char *, ...);
