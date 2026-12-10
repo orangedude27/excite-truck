@@ -305,29 +305,29 @@ extern char kFmtAtCoordSum[];
 #pragma scheduling invalid_target
 #pragma push
 #pragma use_lmw_stmw off
-void verifyMatMapLayerWeights(void) {
+/* Verify the matmap layer weights: scan every pixel of the 0x200x0x200 map, sum the 8-bit samples of the six sMatMapLayerTextures, and log any pixel whose sum is not 0xFF. */ void verifyMatMapLayerWeights(void) {
     #define sBadWeightFmt kFmtAtCoordSum
     #define sLayerTextures sMatMapLayerTextures
     #define sampleTexture drSampleTexture
     #define logMessage Abend_Log
-    int *texture;
-    int x;
-    int y;
-    unsigned int sum;
-    int layer;
+    int *layerTex;
+    int px;
+    int py;
+    unsigned int weightSum;
+    int layerIdx;
     /* Scans every point of the 0x200 x 0x200 lightweight colormap and logs any
      * pixel whose six matmap layers do not add up to 0xFF. */
-    for (x = 0; x < 0x200; x++) {
-        for (y = 0; y < 0x200; y++) {
-            sum = 0;
-            for (layer = 0, texture = sLayerTextures; layer < 6; layer++, texture++) {
-                if (*texture != 0) {
-                    sum += ((unsigned int)((int (*)(void *, int, int))sampleTexture)(
-                        (void *)*texture, x, y) >> 8) & 0xFF;
+    for (px = 0; px < 0x200; px++) {
+        for (py = 0; py < 0x200; py++) {
+            weightSum = 0;
+            for (layerIdx = 0, layerTex = sLayerTextures; layerIdx < 6; layerIdx++, layerTex++) {
+                if (*layerTex != 0) {
+                    weightSum += ((unsigned int)((int (*)(void *, int, int))sampleTexture)(
+                        (void *)*layerTex, px, py) >> 8) & 0xFF;
                 }
             }
-            if (sum != 0xFF) {
-                logMessage(sBadWeightFmt, x, y, sum);
+            if (weightSum != 0xFF) {
+                logMessage(sBadWeightFmt, px, py, weightSum);
             }
         }
     }
