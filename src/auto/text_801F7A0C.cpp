@@ -2339,23 +2339,27 @@ extern "C" void fn_801FA6B8(void) {
 }
 #pragma dont_inline reset
 
+/* drawBatchedStaticGobs - draw the static GOB nodes flagged for the batched pass
+   (flag41 and flag40 set) in one run: pick the cull mode from the render state
+   (front when the view is mirrored, back otherwise), open a batched submit run,
+   draw every such node at its world matrix (the +0x34 override when set, else
+   the inline matrix at +4), then flush the sort groups and restore the cull mode. */
 extern "C" void drawBatchedStaticGobs(void) {
-    // Selects mode from game flags, then iterates staticGobList nodes (flag +0x41 set, +0x40 set) to trigger fn_802C70AC while audio/state is prepared.
-    u32 flags = *(u32 *)((u8 *)getSceneState() + 0x10);
-    s32 mode = 2;
-    if (flags & 2) mode = 1;
-    s32 old = fn_802C9C58(mode);
-    beginModelBatch();
-    void *node = staticGobList;
+    u32 flags = *(u32 *)((u8 *)GetRenderState() + 0x10);
+    GXCullMode cullMode = GX_CULL_BACK;
+    if (flags & RENDER_FLAG_MIRROR) cullMode = GX_CULL_FRONT;
+    GXCullMode prevCullMode = (GXCullMode)ModelSetCullMode(cullMode);
+    ModelBeginBatch();
+    StaticGob *node = (StaticGob *)staticGobList;
     while (node != 0) {
-        if (*((u8 *)node + 0x41) != 0 && *((u8 *)node + 0x40) != 0 && fn_801F7A0C() != 0) {
-            fn_802C70AC(*(s32 *)node, *(void **)((u8 *)node + 0x34) ? *(void **)((u8 *)node + 0x34) : (u8 *)node + 4, -1, -0xF);
+        if (node->flag41 != 0 && node->flag40 != 0 && fn_801F7A0C() != 0) {
+            ModelDraw(node->modelId, node->worldOverride != 0 ? node->worldOverride : node->world, -1, GOB_GROUP_MASK);
         }
-        node = *(void **)((u8 *)node + 0x44);
+        node = node->next;
     }
-    submitModelBatch();
-    fn_802C7AD4();
-    fn_802C9C58(old);
+    ModelFlushBatch();
+    ModelFinishBatch();
+    ModelSetCullMode((s32)prevCullMode);
 }
 
 extern "C" void *fn_801F96C8(void *);
