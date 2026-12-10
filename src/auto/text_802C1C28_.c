@@ -11,7 +11,7 @@ extern float randFloatInRange(int, float, float);
 extern void *gRoadOpacityTexHandle;
 extern char sRoadOpacityTexName[];
 extern char sRoadOpacityTexFallbackName[];
-extern char lbl_8034AFD8[];
+extern char sRoadOpacityTgaName[];
 extern int gRoadOpacityTexture;
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
@@ -279,7 +279,7 @@ void* fn_802C21B8(void) {
 void fn_802C21C0(void) {
     /* Reload the road-opacity texture from "roadopac.tga" if its descriptor is still allocated. */
     if (gRoadOpacityTexture != 0)
-        ((int (*)(int, void *))saveSimpleTga)((int)lbl_8034AFD8, (void *)gRoadOpacityTexture);
+        ((int (*)(int, void *))saveSimpleTga)((int)sRoadOpacityTgaName, (void *)gRoadOpacityTexture);
 }
 
 #pragma push
