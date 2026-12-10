@@ -856,7 +856,7 @@ extern void fn_802840F4(void);
 extern void fn_802840F8(void);
 extern int fn_802840FC(int *arg0, void *arg1, unsigned char *arg2);
 extern int fn_8027BAB8(void *arg0);
-extern int fn_80019098(void *arg0);
+extern int getUnlockableValue(void *arg0);
 extern int fn_8001931C(void *arg0);
 extern int fn_800194C8(void);
 extern int fn_800195C0(void);
@@ -1017,7 +1017,7 @@ int __repair_phase_bab1;
         obj29 = fn_8025007C(2);
         if ((flag29 == 0) && (cnt30 != 0))
         {
-          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, fn_80019098((char *) (info + 0x2C)), 1, 0);
+          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, getUnlockableValue((char *) (info + 0x2C)), 1, 0);
           info = fn_8001931C(((char *) info) + 0x2C);
           ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, info);
         }

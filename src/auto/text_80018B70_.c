@@ -4,7 +4,7 @@ s32 fn_80019430(void);
 s32 fn_80019438(void);
 void *fn_80019054(s32);
 s32 fn_80019088(void);
-s32 fn_80019098(s32);
+s32 getUnlockableValue(s32);
 s32 fn_80019144(s32);
 s32 fn_8027DE68(s32);
 void getLocalizedText(void *);
@@ -385,7 +385,7 @@ static inline s32 fn_80019098_find_inl(const char *name) {
 #pragma use_lmw_stmw off
 #pragma small_data off
 #pragma scheduling invalid_target
-s32 fn_80019098(s32 name) {
+s32 getUnlockableValue(s32 name) {
     /* Look up a named record in sUnlockableLimits and return its value at offset 0xC, or 0 if not found. */
     s32 row;
     char *record;
@@ -512,7 +512,7 @@ s32 fn_80019438(void) {
     while (index < fn_80019088()) {
         void *unlockableEntry = fn_80019054(index);
         if (stricmp(*(const char **)unlockableEntry, lbl_80558C54) == 0) {
-            if (fn_80019098(((s32 *)unlockableEntry)[1]) != 0 && fn_80019144(((s32 *)unlockableEntry)[1]) == 0) {
+            if (getUnlockableValue(((s32 *)unlockableEntry)[1]) != 0 && fn_80019144(((s32 *)unlockableEntry)[1]) == 0) {
                 return 0;
             }
         }

@@ -12,7 +12,7 @@ __declspec(section ".sdata") extern char lbl_8055C0E0[];
 extern char lbl_80344378[], lbl_80344384[], lbl_80344690[];
 extern unsigned char emptyString;
 extern unsigned int cacheGeneration;
-extern unsigned char *fn_80019098(unsigned char *);
+extern unsigned char *getUnlockableValue(unsigned char *);
 extern int fn_80131318(void *);
 extern u8 *getLocalizedText(void *);
 extern unsigned char lbl_8034287C[];
@@ -2886,7 +2886,7 @@ copied1:
     record->flag20 = flagByte;
     record->flag41 = useNameLookup;
     if (useNameLookup != 0) {
-        src = (char *)fn_80019098(nameStr);
+        src = (char *)getUnlockableValue(nameStr);
         boundedStrCopy(src, 0x20, record->name2);
     } else {
         char *d;
