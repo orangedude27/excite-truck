@@ -59,7 +59,7 @@ extern int fn_802C9638(void *, unsigned char *, float);
  * instance's own 4x3 world matrix and view tolerance follow that header at
  * +0x1C and +0x20 (MRModel_SubmitInstanceAt transforms a caller's matrix into them).  Each
  * group holds the ModelElements of the model that belong to it, and an element
- * keeps one display-node pointer per instance from +0x14.  fn_802C53C4 links a
+ * keeps one display-node pointer per instance from +0x14.  MRModel_LinkDisplayEntry links a
  * display entry into a node's list and fn_802C5720 sorts those entries and
  * submits them; gModelBatchActive says whether the caller is batching the submits
  * (beginModelBatch sets it, submitModelBatch clears it), and lbl_8055D008 is the mask of
@@ -110,7 +110,7 @@ int instanceId;
     return *(int *)((char *)instances + (instanceId << 4) + 4);
 }
 #pragma scheduling invalid_target
-void fn_802C53C4(void *a, void *b, int x, int y, signed char z) {
+void MRModel_LinkDisplayEntry(void *a, void *b, int x, int y, signed char z) {
     unsigned char *entry;
     register int count = gDisplayEntryPool[0];
     register int limit = gDisplayEntryPool[1];
@@ -287,7 +287,7 @@ void fn_802C57B0(void) { }
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma dont_inline fn_802C53C4
+#pragma dont_inline MRModel_LinkDisplayEntry
 /* Submit one model instance: link a display entry for every visible group element, then sort and submit unless batching. */ void MRModel_SubmitInstance(int instanceId, int transformId, int entryId, unsigned char status, float distance) {
     extern int lbl_8055D008;
     extern s8 gModelBatchActive;
@@ -347,7 +347,7 @@ void fn_802C57B0(void) { }
                     if (draw) {
                         void *displayNode = *(void **)(nodeSlotOffset + (int)modelElem + 0x14);
                         void *lookupData;
-                        ((void (*)(void *, void *, int, int, int))fn_802C53C4)(entry, displayNode, transformId, entryId, entryStatus);
+                        ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, displayNode, transformId, entryId, entryStatus);
                         lookupData = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
                         fn_802CC550(*(int *)displayNode, lookupData, distance, *(float *)((char *)lookupData + 0x18));
                     }
@@ -1548,7 +1548,7 @@ extern unsigned char gModelDrawContext[];
 extern float gModelBaseRadius;
 extern float PSVECSquareDistance(const float *, const float *);
 /* For each type-2 group of the model, cull it by SPHL sphere distance and submit
- * its eligible elements through fn_802C53C4 / fn_802CC550 using the global context. */
+ * its eligible elements through MRModel_LinkDisplayEntry / fn_802CC550 using the global context. */
 /* Cull each type-2 group of a model instance by its SPHL bounding-sphere distance from the camera, then link a display entry for every eligible element and update that element's texture-slot weight. */ /* Submit eligible elements of the model's type-2 groups for display, culling groups by SPHL sphere distance first. */ void MRModel_SubmitType2Groups(int instanceId, float viewDistance) {
     char *group;
     int transformId;
@@ -1627,7 +1627,7 @@ extern float PSVECSquareDistance(const float *, const float *);
             if (valid) {
                 void *node = *(void **)((char *)element + 0x14);
                 void *lookupData;
-                fn_802C53C4(group, node, transformId, -1, 0);
+                MRModel_LinkDisplayEntry(group, node, transformId, -1, 0);
                 lookupData = ((void *(*)(void *))fn_802C57B0)(
                     *(void **)(group + 0xC));
                 fn_802CC550(*(int *)node, lookupData, baseRadius,
@@ -1736,7 +1736,7 @@ void MRModel_SubmitInstanceWithTexture(int arg0, const float *arg1, int arg2) {
             a1 = (const float *)fn_802D0514((void *)a1);
             for (i_a1 = 0; i_a1 < *(int *)entry; i_a1++) {
                 char *item = *(char **)((char *)entry + 4) + i_a1 * 0x10;
-                ((void (*)(void *, void *, int, int, int))fn_802C53C4)(item, node, (int)a1, -1, local.status);
+                ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(item, node, (int)a1, -1, local.status);
             }
         } else {
             int i;
@@ -2104,7 +2104,7 @@ extern float PSQUATMultiply(void *, void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma dont_inline fn_802C53C4
+#pragma dont_inline MRModel_LinkDisplayEntry
 void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, float fc) {
     register void *instance2;
     void *node;
@@ -2285,7 +2285,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
                     if (valid) {
                         void *r4;
                         node = *(void **)(nodeSlotOffset + (int)elem + 0x14);
-                        ((void (*)(void *, void *, int, int, int))fn_802C53C4)(entry, node, r20, (int)r21, entryStatus);
+                        ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, node, r20, (int)r21, entryStatus);
                         r4 = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
                         fn_802CC550(*(int *)node, r4, savedScalar, *(float *)((char *)r4 + 0x18));
                     }
