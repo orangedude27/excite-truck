@@ -209,7 +209,7 @@ int fn_801D481C(void) {
 #pragma cplusplus on
 extern "C" signed char lbl_8055E954;
 extern "C" char lbl_804422F0[];
-extern "C" void fn_801D5730(void);
+extern "C" void destroyAllActionSequences(void);
 extern "C" void fn_801D483C(void) {
     /* Clears the active flag, releases the global object at lbl_804422F0 (virtual slot 2, arg 1) if present, and runs cleanup. */
     struct TObjD1Arg { virtual void d0(int); };
@@ -218,7 +218,7 @@ extern "C" void fn_801D483C(void) {
     if (obj != 0) {
         obj->d0(1);
     }
-    fn_801D5730();
+    destroyAllActionSequences();
 }
 #pragma cplusplus reset
 
@@ -1017,7 +1017,7 @@ extern "C" void fn_801D4F2C(void *container) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_801D5730(void) {
+extern "C" void destroyAllActionSequences(void) {
     /* Destroy all entries in the global object list: clean up each, remove from list (swap-with-last), and release. */
     struct Entry { virtual void release(int); };
     int count;
