@@ -1605,7 +1605,7 @@ extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s3
  * callback(entry, entry->data, manager, userData) for every loaded entry
  * (RES_ENTRY_LOADED) of every manager whose directory matches dirName --
  * every manager when dirName is NULL. Stops at the first callback returning 0. */
-extern "C" void forEachResourceEntry(s32 (*callback)(void *, void *, void *, s32), s32 userData, const char *dirName) {
+/* Calls callback(entry, dataTag, manager, userData) for every loaded entry of every resource set whose directory matches dirName (NULL matches all); stops when the callback returns 0. */ extern "C" void forEachResourceEntry(s32 (*callback)(void *, void *, void *, s32), s32 userData, const char *dirName) {
     s32 off;
     struct ResManager *manager;
     s32 i;
