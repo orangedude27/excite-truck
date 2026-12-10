@@ -2681,7 +2681,7 @@ s32 fn_8016FFE4(void) { return 0x1408; /* fixed constant 0x1408 (5128) */ }
 extern void *fn_8000AC38(void);
 extern char fmt_start_pos[];
 __declspec(section ".sdata") extern char fmt_bound[];
-__declspec(section ".sdata") extern char lbl_8055A278[];
+__declspec(section ".sdata") extern char str_speed[];
 extern float lbl_80561980;
 #pragma push
 #pragma processor 750
@@ -2904,7 +2904,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
         ((void (*)(void *, s32)) fn_8013530C)(followerObj, -1);
       }
       setupGroundCameraFrame(camFrame, &pos.x, &dir.x);
-      speed = ((Obj2_FFEC *) startPosObj)->o8(lbl_8055A278, lbl_80561980);
+      speed = ((Obj2_FFEC *) startPosObj)->o8(str_speed, lbl_80561980);
       scale = lbl_80561A10 * speed;
       *((float *) (((char *) camFrame) + 0x30)) = (*((float *) (((char *) camFrame) + 0x18))) * scale;
       *((float *) (((char *) camFrame) + 0x34)) = (*((float *) (((char *) camFrame) + 0x1C))) * scale;
