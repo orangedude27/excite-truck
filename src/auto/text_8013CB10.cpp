@@ -2832,7 +2832,7 @@ done4:;}
 
 /* Zone system's bootstrap entry point: the game/menu init sequence
  * (InitGameMenuSubsystems in src/game/game_menu_init.c) calls it with no arguments where
- * each subsystem sets itself up, and its pair fn_80141458 is called from the
+ * each subsystem sets itself up, and its pair zoneMasterTeardownStub is called from the
  * matching teardown (ShutdownGameMenuSubsystems).  Both bodies are empty -- the zone system
  * is really built by ZoneMaster_Create -- so this compiles to a bare 'blr'
  * and the call site keeps it in the build. */
@@ -2844,7 +2844,7 @@ extern "C" void fn_80141454(void) {
  * game/menu shutdown sequence (ShutdownGameMenuSubsystems) right after raceResultsTeardownStub.  The body
  * is empty -- the zone system is really torn down elsewhere -- so this compiles
  * to a bare 'blr'. */
-extern "C" void fn_80141458(void) {
+extern "C" void zoneMasterTeardownStub(void) {
 
 }
 
