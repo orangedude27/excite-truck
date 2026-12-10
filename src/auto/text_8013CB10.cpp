@@ -4139,7 +4139,7 @@ extern "C" f32 lbl_805615A4;
 extern "C" f32 lbl_805615A8;
 #pragma scheduling invalid_target
 /* Computes and stores a transformed/scaled position from the given object state, updating its active flag and cleaning up the temporary transform context. */
-extern "C" s32 fn_80143218(s32 arg0, u8 *arg1) {
+extern "C" s32 positionAndScaleObjectFromPath(s32 arg0, u8 *arg1) {
     u8 transformCtx[0x38];
     volatile f32 *inputPos = (volatile f32 *)(arg1 + 0x18);
     f32 *outputPos = (f32 *)(arg1 + 0x30);
