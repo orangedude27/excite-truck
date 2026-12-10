@@ -164,7 +164,7 @@ static s32 VFiPFENT_getEntry(struct PF_DIR_ENT* p_ent, struct PF_ENT_ITER* p_ite
             break;
         }
         if (iter.buf[0] != 229 && (iter.buf[11] & 0xF) != 0xF && (iter.buf[11] & 8) == 0) {
-            VFiPFPATH_getShortName(sfnbuf, iter.buf, 0);
+            VFiPFPATH_getShortName_TMP(sfnbuf, iter.buf, 0);
             for (sfn_taillen = 1; sfnbuf[sfn_taillen] != 126 && sfnbuf[sfn_taillen] && sfn_taillen < 7; ++sfn_taillen);
             if (sfn_taillen < 7 && sfnbuf[sfn_taillen] == 126) {
                 for (sfn_baselen = sfn_taillen + 1; sfnbuf[sfn_baselen] >= 48 && sfnbuf[sfn_baselen] <= 57; ++sfn_baselen);
