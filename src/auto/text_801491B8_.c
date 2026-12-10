@@ -3847,7 +3847,7 @@ extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-void fn_80151A40(register void *arg0) {
+void drawPuddleBeams(register void *arg0) {
     extern s32 getCurrentPlayerIndex(void);
     extern s32 GetPlayerCarIndex(s32);
     extern void fn_801E41D8(void *, void *, s32, f32);
