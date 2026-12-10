@@ -694,7 +694,7 @@ void fn_802CF600(void) {
     extern unsigned long lbl_8055FDAC;
     extern void fn_802CF830(void), fn_802CF10C(void), fn_802D9A50(void), fn_802CEC44(void);
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
-    extern void fn_802D8D1C(void), fn_802D6810(void), fn_802CF850(void), fn_802D0BD8(void);
+    extern void fn_802D8D1C(void), fn_802D6810(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
     extern void fn_802CFF10(void), fn_802DACD4(void), fn_802D9C18(void), fn_802DA2F4(void);
     extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
@@ -739,7 +739,7 @@ void fn_802CF600(void) {
     fn_802CF850();
     fn_80127468();
     fn_802E30C8(base + 0x2C8);
-    fn_802D0BD8();
+    gxSetViewportFromRenderTarget();
     fn_802E30C8(base + 0x2E0);
     fn_80127468();
     fn_802CFF10();
@@ -1194,7 +1194,7 @@ extern void HomeMenu_beginFrame(void*);
 extern unsigned long lbl_8055FD44;
 extern unsigned long lbl_8055FDAC;
 extern void fn_802D0C98(void);
-extern void fn_802D0BD8(void);
+extern void gxSetViewportFromRenderTarget(void);
 #pragma peephole off
 /* Reset per-frame GX state at the end of a home-menu frame: clear the draw-sync
  * frame counter, run the display-copy/frame-swap and viewport setup, then clear
@@ -1207,7 +1207,7 @@ void HomeMenu_endFrame(void) {
     sFrameCounter = zero;
     fn_802CF5D0();
     fn_802D0C98();
-    fn_802D0BD8();
+    gxSetViewportFromRenderTarget();
     sDynDataIndex = zero;
     sThresholdFlag = zero;
 #undef sFrameCounter
@@ -1806,7 +1806,7 @@ void fn_802D09E8(void) {
     }
 }
 
-void fn_802D0BD8(void) {
+void gxSetViewportFromRenderTarget(void) {
     /* Set the GX viewport from the current render target: jittered by the next
      * field when the target enables it, otherwise plain; then invalidate the
      * vertex and texture caches. */
