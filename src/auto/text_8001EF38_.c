@@ -60,7 +60,7 @@ void fn_80128668(void*);
 void freeNewArrayBlock(s32);
 void releaseValueFile(s32);
 s32 getAchievementCounterValue();
-s32 fn_8001F2C8();
+s32 releaseAchievementAttachments();
 s32 fn_8001F388();
 s32 fn_8001F3AC();
 s32 stricmp(const char*, const char*);
@@ -230,7 +230,7 @@ void fn_8001EFC8(void) {
 void shutdownAchievementSystem(void* alarm) {
 #define clearAchievementBlocks fn_8001F578
     /* Alarm callback: release the achievement attachment slots, then zero the active and pending achievement blocks. */
-    clearAchievementBlocks(fn_8001F2C8(alarm));
+    clearAchievementBlocks(releaseAchievementAttachments(alarm));
 #undef clearAchievementBlocks
 }
 
@@ -297,7 +297,7 @@ void fn_8001EFF0(void) {
     }
 }
 #pragma scheduling on
-s32 fn_8001F2C8(void* alarm) {
+s32 releaseAchievementAttachments(void* alarm) {
     /* Release each lifetime-counter attachment and close the achievements archive. */
     if (lbl_8055D610 != 0) {
         SrcCoef* slot = lbl_802FDF30;
