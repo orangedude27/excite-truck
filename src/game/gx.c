@@ -692,7 +692,7 @@ void fn_802CF5FC(void) {
 #pragma opt_propagation off
 void initGraphicsSubsystem(void) {
     extern char gxMessageStrings[], lbl_8055D104;
-    extern int lbl_8055FD7C, lbl_8055FD48, gViFrameCount, gGxPrevDrawSyncCount, gGxInitResult, lbl_8055FD40;
+    extern int lbl_8055FD7C, gBlackFrameCountdown, gViFrameCount, gGxPrevDrawSyncCount, gGxInitResult, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
@@ -715,7 +715,7 @@ void initGraphicsSubsystem(void) {
     void *buffer;
     int size;
     lbl_8055FD7C = zero;
-    lbl_8055FD48 = 3;
+    gBlackFrameCountdown = 3;
     gViFrameCount = zero;
     lbl_8055FD50 = zero;
     gGxPrevDrawSyncCount = -0x259;
@@ -776,7 +776,7 @@ void initGraphicsSubsystem(void) {
     fn_80127468();
     addBgCallback(monitorDvdDriveAndPower, &lbl_8055D104);
     drawLoadingScreen();
-    lbl_8055FD48 = zero;
+    gBlackFrameCountdown = zero;
     VISetBlack(0);
     VIFlush();
 }
@@ -1869,7 +1869,7 @@ extern void GXCopyDisp(void *, int);
 extern void fn_802D09E8(void);
 extern void gxMarkAllStateDirty(void);
 void fn_802D0C98(void) {
-    extern int lbl_8055FD48, gViFrameCount;
+    extern int gBlackFrameCountdown, gViFrameCount;
     extern unsigned int lbl_8055FD74;
     extern unsigned char lbl_8055D0C4;
     extern void *gCurrentRenderMode;
@@ -1896,11 +1896,11 @@ void fn_802D0C98(void) {
                     (unsigned char *)gCurrentRenderMode + 0x32);
     GXCopyDisp((void *)gXfbBlock[1], 1);
     VISetNextFrameBuffer((void *)gXfbBlock[1]);
-    if (lbl_8055FD48 > 0) {
-        lbl_8055FD48 -= 1;
+    if (gBlackFrameCountdown > 0) {
+        gBlackFrameCountdown -= 1;
         VISetBlack(1);
     } else {
-        lbl_8055FD48 = temp_r30;
+        gBlackFrameCountdown = temp_r30;
         VISetBlack(0);
     }
     VIFlush();
