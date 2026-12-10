@@ -1648,10 +1648,12 @@ long fn_8027CBF0(void) { return 1; }
 
 #pragma push
 #pragma scheduling invalid_target
-void formatChallengeEventPathStatus(long unused, char *dst, long maxLen) {
+void formatChallengeEventPathStatus(long record, char *dst, long maxLen) {
     char *src;
     char ch;
-    /* Copies a bounded string into dst, choosing source by isEventPathCleared() (msgEventPathCompleted or msgEventPathChallengeUnlockedPath). */
+    /* Writes the status text for a challenge event path into dst, truncated to maxLen bytes:
+       "EventPath:COMPLETED" when the path is cleared, else "EventPath:CHALLENGE_UNLOCKED_PATH".
+       `record` reaches isEventPathCleared in r3 through the no-argument cast call; keep that shape. */
     if (((long (*)(void))isEventPathCleared)()) {
         src = getLocalizedText(msgEventPathCompleted);
         goto copy_a;
