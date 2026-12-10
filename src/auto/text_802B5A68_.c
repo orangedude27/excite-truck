@@ -546,7 +546,7 @@ extern int strcmp(const char *, const char *);
  *   nameless "brush:<n>" test fn_802B5E8C.  An entry matches when its own name
  *   equals *name, or when it has no name and its test function accepts *name;
  *   the entry found is called with the name and a pointer to itself, which
- *   restarts that dropdown's reference timer.  fn_802B6358 walks the
+ *   restarts that dropdown's reference timer.  runEditorMenuControlAction walks the
  *   11-entry table of named controls the same way. */
 /* Run the action of the track-editor debug dropdown control named *name: match it against the 4-entry layer/brush table by name or test function, then call the matched entry's action with a pointer to itself. */ void runDropdownControlAction(const char **name) {
     struct ControlEntry {
@@ -590,7 +590,7 @@ next:
  * own and its test function accepts *name; the entry found is called with the
  * name and a pointer to itself.  runDropdownControlAction walks the 4-entry dropdown table
  * (lbl_8034A670: "layer_dropdown", "brush_dropdown") the same way. */
-void fn_802B6358(const char **name) {
+void runEditorMenuControlAction(const char **name) {
     struct ControlEntry {
         const char *name;
         s32 (*test)(const char *);
@@ -720,7 +720,7 @@ extern void hudSetEntryText(void *, const char *, ...);
         *(s32 *)((char *)arg0 + 0x18) = -1;
         runDropdownControlAction(arg0);
         if (*(s32 *)&gDebugInputState == 0) {
-            fn_802B6358(arg0);
+            runEditorMenuControlAction(arg0);
             {
                 char *src = *(char **)arg0;
                 s32 n = 32;
