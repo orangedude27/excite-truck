@@ -571,7 +571,7 @@ void DrawList_setupMode2(void) {
  * into sSavedDrawListMatrix and flag the save as active, build an orthographic projection
  * matrix, load it as the current GX matrix, then reset material/vertex state while
  * selecting texture slot `texSlot`. */
-void DrawList_beginOrthoProjection(int texSlot) {
+/* Begin an orthographic draw-list pass: save the current world matrix, build and load the ortho projection (fn_802C89E8), then reset GX state on texSlot via mode-2 setup. */ void DrawList_beginOrthoProjection(int texSlot) {
     struct DlMtx34 *currentMtx = (struct DlMtx34 *)lbl_804C1410;
     struct DlMtx34 *savedMtx = (struct DlMtx34 *)sSavedDrawListMatrix;
     float orthoMtx[12];
