@@ -732,8 +732,6 @@ void fn_80208408(void *arg0, void *arg1)
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
     Hdr *h = (Hdr *)arg0;
     int idx = *(int *)((char *)arg1 + 0x44);
-    register void *obj = arg1;
-    register Hdr *ph = h;
     int i;
     Ent *ent = &h->ents[idx];
     int *p = ent->ptr;
@@ -744,7 +742,7 @@ void fn_80208408(void *arg0, void *arg1)
     *(void **)p = arg1;
     ent->count++;
     h->total++;
-    fn_80208404();
+    ((void (*)(void *))fn_80208404)(arg0);
 }
 #pragma pop
 
@@ -766,7 +764,7 @@ extern "C" void fn_80208994(void) {
  * adaptation.  The sound-object initializer initSound3D in text_802062E8.cpp
  * calls this stub and keeps the returned handle at object+0xC; fn_80208994 is
  * the identical stub the other initializer uses. */
-extern "C" void fn_80208998(void) {
+extern "C" void SoundMgr_playSoundStub(void) {
 	((void (*)(void))SoundMgr_playSound)();
 }
 

@@ -913,7 +913,7 @@ extern "C" void Sound3D_zoneUpdate(void *self, void *list, int count) {
 #pragma dont_inline reset
 extern "C" void *initSoundBase(void *, int, int);
 #define initSoundBase() initSoundBase(arg0, arg1, arg2)
-extern "C" void *fn_80208998(int, int, int, float);
+extern "C" void *SoundMgr_playSoundStub(int, int, int, float);
 extern "C" void fn_802085EC(int, void *);
 extern float lbl_80563220;
 extern char lbl_8033BDA8;
@@ -936,7 +936,7 @@ extern "C" void *initSound3D(void *arg0, int arg1, int arg2, int arg3, int arg4)
     *(char *)((char *)arg0 + 0x64) = 1;
     *(int *)((char *)arg0 + 0x70) = arg3;
     *(int *)((char *)arg0 + 0x74) = arg4;
-    soundHandle = (ObjIface80207218 *)fn_80208998(lbl_8055ED80, arg1, arg2, value);
+    soundHandle = (ObjIface80207218 *)SoundMgr_playSoundStub(lbl_8055ED80, arg1, arg2, value);
     *(ObjIface80207218 **)((char *)arg0 + 0xC) = soundHandle;
     if (soundHandle != 0)
         fn_802085EC(lbl_8055ED80, arg0);
