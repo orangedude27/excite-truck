@@ -137,7 +137,7 @@ void fn_80244C54(void) { fn_8013C8B8(); }
  * timestamp slot for command 0x126 (decrement index) or 0x128 (increment index),
  * then clamp the index at +0x1C to the range [0, *(s32*)(state+0x18) - 3].
  * Returns 1 if the command was handled, 0 otherwise. */
-s32 fn_80244C58(void *state, s32 command)
+s32 UnlockList_ScrollMessage(void *state, s32 command)
 {
 #pragma scheduling invalid_target
     s32 *indexPtr = (s32 *)((char *)state + 0x1C);
@@ -168,7 +168,7 @@ s32 fn_80244C58(void *state, s32 command)
     return 1;
 }
 
-/* Scroll auto-repeat.  fn_80244C58 stamps the time (+0xA8 for a scroll-up
+/* Scroll auto-repeat.  UnlockList_ScrollMessage stamps the time (+0xA8 for a scroll-up
  * message, +0xAC for scroll-down) it last received one; the two flags the
  * update below writes (+0xA0 up, +0xA4 down) stay set for SCROLL_REPEAT_MS
  * after it, which is what keeps the list scrolling while a direction is held. */
@@ -176,7 +176,7 @@ s32 fn_80244C58(void *state, s32 command)
 #pragma scheduling invalid_target
 /* Window update (vtable slot 0x1C) of the unlockable list: refresh its two
  * scroll auto-repeat flags.  Each direction counts as still held while the
- * clock is within SCROLL_REPEAT_MS of the time fn_80244C58 stamped for its
+ * clock is within SCROLL_REPEAT_MS of the time UnlockList_ScrollMessage stamped for its
  * last message (+0xA8 up, +0xAC down). */
 void fn_80244D0C(void *window) {
     int now = KERNEL_GetTimeMs(); /* milliseconds since the clock started */
@@ -207,7 +207,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
  * lbl_80342E38: the layout "unlock.lyt", the font "uifnt.gtx" (handle at
  * 0xB0) and the lock icon "chcklock.img" (handle at 0xB4), with the
  * player's Game Reputation Rating (fn_80019888) in its header.
- * fn_80244C58 scrolls the top row (0x1C) through the list and UnlockList_DrawRows
+ * UnlockList_ScrollMessage scrolls the top row (0x1C) through the list and UnlockList_DrawRows
  * draws UNLOCK_ROWS of them: the unlockable's name on the left, a
  * description under it, the rating it costs and the lock icon, which
  * shows unlocked once the rating reaches the entry's requirement.
