@@ -960,47 +960,47 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
 #pragma cplusplus reset
 extern void fn_80135F64(s32, f32 *, f32 *, s32, s32, void *, f32, f32, f32, f32, f32);
 extern void initPathFollower(s32, f32 *, f32 *, s32);
-/* Build position/offset parameter arrays from a deity slot's source transform
- * (slot+0x5C, scaled local offsets plus base position) and forward them to the
- * slot's attached handlers at +0x58 and +0x3C. */
-void Deity_launchPathFollow(void *slot, s32 arg1, s32 arg2) {
+/* Build position/offset arrays from the source transform at slot+0x5C (scaled
+ * local axis offsets plus the base world position) and start path following on
+ * the slot's handlers at +0x58 (fn_80135F64) and +0x3C (initPathFollower). */
+void Deity_launchPathFollow(void *slot, s32 stampNodes, s32 startNode) {
     f32 positionData[5];
     f32 offsetData[2];
-    f32 baseY;
+    f32 baseZ;
     f32 scale;
-    f32 localY;
-    f32 worldY;
+    f32 axisZ;
+    f32 z;
     f32 baseX;
     void *source;
-    f32 localZ;
-    f32 baseZ;
-    f32 worldZ;
-    f32 localX;
-    f32 worldX;
+    f32 axisY;
+    f32 baseY;
+    f32 y;
+    f32 axisX;
+    f32 x;
 
     source = *(void **)((u8 *)slot + 0x5C);
     scale = *(f32 *)((u8 *)source + 0x5BC);
-    worldX = *(f32 *)((u8 *)source + 0x54) * scale;
-    worldY = *(f32 *)((u8 *)source + 0x5C) * scale;
+    x = *(f32 *)((u8 *)source + 0x54) * scale;
+    z = *(f32 *)((u8 *)source + 0x5C) * scale;
     baseX = *(f32 *)((u8 *)source + 0x94);
-    baseY = *(f32 *)((u8 *)source + 0x9C);
-    localZ = *(f32 *)((u8 *)source + 0x58);
-    worldX = baseX + worldX;
-    baseZ = *(f32 *)((u8 *)source + 0x98);
-    worldY = baseY + worldY;
-    worldZ = localZ * scale;
-    positionData[0] = worldX;
-    positionData[1] = worldY;
-    worldZ = baseZ + worldZ;
+    baseZ = *(f32 *)((u8 *)source + 0x9C);
+    axisY = *(f32 *)((u8 *)source + 0x58);
+    x = baseX + x;
+    baseY = *(f32 *)((u8 *)source + 0x98);
+    z = baseZ + z;
+    y = axisY * scale;
+    positionData[0] = x;
+    positionData[1] = z;
+    y = baseY + y;
     source = *(void **)((u8 *)slot + 0x5C);
-    positionData[2] = worldX;
-    localX = *(f32 *)((u8 *)source + 0x54);
-    positionData[3] = worldZ;
-    offsetData[0] = localX;
-    localY = *(f32 *)((u8 *)source + 0x5C);
-    positionData[4] = worldY;
-    offsetData[1] = localY;
-    fn_80135F64(*(s32 *)((u8 *)slot + 0x58), positionData, offsetData, arg1, arg2, source, worldY, worldZ, localZ, worldX, scale);
+    positionData[2] = x;
+    axisX = *(f32 *)((u8 *)source + 0x54);
+    positionData[3] = y;
+    offsetData[0] = axisX;
+    axisZ = *(f32 *)((u8 *)source + 0x5C);
+    positionData[4] = z;
+    offsetData[1] = axisZ;
+    fn_80135F64(*(s32 *)((u8 *)slot + 0x58), positionData, offsetData, stampNodes, startNode, source, z, y, axisY, x, scale);
     initPathFollower(*(s32 *)((u8 *)slot + 0x3C), positionData, offsetData, 0);
 }
 
