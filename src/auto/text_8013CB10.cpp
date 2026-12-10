@@ -1025,13 +1025,15 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         );
         TPathValue *attr = (TPathValue *)element->attribute(&lbl_80559D28);
         float scale = getDifficultySettingFloat(base + 0x1c0) * attr->number(base + 0x1d0, lbl_805614AC);
+        int j = 0;
         int used = 0;
-        for (int j = 0; element->child(j); j++) {
+        while (element->child(j) != 0) {
             TPathElement *node = (TPathElement *)element->child(j);
             if (fn_8013CB44(&lbl_80559D38, (TObj10 *)node)) {
                 fn_8013E054(&group->nodes[used], node, scale);
                 used++;
             }
+            j++;
         }
     }
     for (int j = 0; j < group->count; j++) {
@@ -1071,12 +1073,12 @@ static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStr
 #pragma use_lmw_stmw off
 #pragma dont_inline off
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
-    char name[32];
     PathData *data = (PathData *)out;
     int n = fn_8013DDD4((TObjC *)document, (const char *)zoneHudLayout + 0x1a8);
     data->count = n;
+    void *mem = operatorNewArray(n * 0x14 + 0x10, (const char *)zoneHudLayout + 0x1b4);
     data->groups = (PathGroup *)constructNewArray(
-        operatorNewArray(n * 0x14 + 0x10, (const char *)zoneHudLayout + 0x1b4),
+        mem,
         0,
         (void (*)())fn_8013E33C,
         0x14,
@@ -1090,6 +1092,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
         if (fn_8013CB44(base + 0x1a8, (TObj10 *)element)) {
             PathGroup *previous = groupIndex > 0 ? data->groups : 0;
             initPathGroup_8013D8D0(&data->groups[groupIndex], element, previous, base);
+            char name[32];
             sprintf(name, base + 0x1f0, groupIndex + 1);
             if (document->has(name)) {
                 loadPathGroupSettings_8013D8D0(&data->groups[groupIndex], (TDispatchStringInt20 *)document->find(name), groupIndex + 1, base);
