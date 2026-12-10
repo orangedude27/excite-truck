@@ -215,7 +215,7 @@ void fn_802438EC(char *str) {
 
 __declspec(section ".sdata") extern char lbl_8055BE14[];
 /* Appends the "_" placeholder suffix to a menu text buffer in place, unless it already ends in '_' or lacks room (capacity is a pointer-sized buffer size); truncates to fit. */
-void fn_80243938(char *text, char *capacity) {
+void appendTextPlaceholder(char *text, char *capacity) {
 #define kPlaceholderSuffix lbl_8055BE14
     register int length = strlen(text);
     register char *cursor = text;
@@ -294,7 +294,7 @@ void fn_80243A38(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x24) = gxGetImageArt((s32)(globalBase + 0x3CC));
     if (*(s32 *)((u8 *)arg0 + 0x24) == 0)
         Abend_Log(globalBase + 0x3D8);
-    fn_80243938(*(char **)((u8 *)arg0 + 0x18), *(char **)((u8 *)arg0 + 0x1C));
+    appendTextPlaceholder(*(char **)((u8 *)arg0 + 0x18), *(char **)((u8 *)arg0 + 0x1C));
 
     base = (s32 *)globalBase;
     group = 0;
@@ -628,7 +628,7 @@ copy3_body:
                 while ((*dest3++ = *source++) != 0) goto copy3_check;
 copy3_done:;
             }
-            fn_80243938(*(char **)((u8 *)menu+0x18), *(char **)((u8 *)menu+0x1c));
+            appendTextPlaceholder(*(char **)((u8 *)menu+0x18), *(char **)((u8 *)menu+0x1c));
             if (*(s32 *)((u8 *)menu+0x1c)==MenuList_GetTextLength(menu)+1) {
                 for (group=0;group<5;group++) {
                     for (index=0;index<16;index++) {
@@ -655,11 +655,11 @@ copy3_done:;
 }
 #pragma pop
 
-extern void fn_80243938(char *, char *);
+extern void appendTextPlaceholder(char *, char *);
 /* Finalizes a menu text field: strips a trailing '_' marker, removes the last character, and appends the '_' placeholder suffix. */
 void fn_802443C0(void *arg0) {
 #define MenuList_TrimTrailingMarker fn_802438EC
-#define MenuList_AppendPlaceholderSuffix fn_80243938
+#define MenuList_AppendPlaceholderSuffix appendTextPlaceholder
     char *text;
     MenuList_TrimTrailingMarker(*(char **)((char *)arg0 + 0x18));
     text = *(char **)((char *)arg0 + 0x18);
