@@ -592,30 +592,32 @@ extern void *sSubtaskManager;
 extern u8 sDeityMode;
 #pragma cplusplus on
 #pragma dont_inline on
-/* Return nonzero if the slot's vtable method (+0x14) accepts its table entry at +0x7C, or if no object but the fallback flag is set. */
+/* Query the subtask manager's slot-acceptance method (virtual +0x14) with the
+ * deity slot's entry value at +0x7C: nonzero when the slot may be used. With no
+ * manager, the mode flag sDeityMode allows the slot instead. */
 extern "C" s32 isDeitySlotAllowed(s32 slotIndex) {
-    struct Dummy {
+    struct SlotQuery {
         virtual void f0();
         virtual void f1();
         virtual void f2();
-        virtual s32 f3(s32, s32);
+        virtual s32 acceptsSlot(s32 slotIndex, s32 entry); /* machine vtable slot 0x14 */
     };
     s32 result;
     s32 matched;
-    s32 altReady;
+    s32 modeFallback;
 
     result = 1;
     matched = 0;
     if (sSubtaskManager != 0) {
-        Dummy *obj = (Dummy *)sSubtaskManager;
-        if (obj->f3(slotIndex, *(s32 *)((u8 *)sDeitySlotTable + (slotIndex << 7) + 0x7C)) != 0)
+        SlotQuery *query = (SlotQuery *)sSubtaskManager;
+        if (query->acceptsSlot(slotIndex, *(s32 *)((u8 *)sDeitySlotTable + (slotIndex << 7) + 0x7C)) != 0)
             matched = 1;
     }
     if (matched == 0) {
-        altReady = 0;
+        modeFallback = 0;
         if (sSubtaskManager == 0 && sDeityMode != 0)
-            altReady = 1;
-        if (altReady == 0)
+            modeFallback = 1;
+        if (modeFallback == 0)
             result = 0;
     }
     return result;
