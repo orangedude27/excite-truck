@@ -4085,6 +4085,9 @@ void fn_801D8B5C(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
+/* Initialize a timed cue from the named-value reader (vtable+0x28 reads a float by name
+ * with a default): "interval" (default 999), "delay" (default 0) and "length" (default 5)
+ * fill the effect's fields, state 1 marks it READY, and its start time is zeroed. */
 extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
     extern char sIntervalKey[];
     extern char sDelayKey;
@@ -4104,10 +4107,6 @@ extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
     TimedEffect *effect = (TimedEffect *)effectPtr;
     float zero;
 
-    /* Initialize a timed cue from the named-value reader (vtable+0x28 reads a
-       float by name with a default): "interval" (default 999), "delay" (default
-       0) and "length" (default 5) fill the effect's fields, state 1 marks it
-       READY, and its start time is zeroed. */
     effect->interval = reader->readFloat(sIntervalKey, 999.0f);
     effect->state = 1;
     zero = 0.0f;
