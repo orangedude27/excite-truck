@@ -10,7 +10,7 @@ void uiCreateTable(int, int, int *);
 void fn_8022D7C4(int, int);
 int fn_80128668(int);
 extern int lbl_80563AB8;
-int fn_8000DB34(void);
+int getIdentSlotName(void);
 int fn_80012778(void);
 int fn_80012780(void);
 int unloadModeResources(void);
@@ -121,7 +121,7 @@ void fn_80257284(void)
   frame.entries[4].flags = 1;
   frame.entries[4].id = 0;
   getCurrentIdentSlot((int) p99, (int) p21, (int) p7, (float) 13, &lbl_8055C1D8, &lbl_8055C1E0, &lbl_8055C1E8, &lbl_8055C1F0);
-  result = fn_8000DB34();
+  result = getIdentSlotName();
   frame.entries[5].value = result;
   table = (int *) (((char *) (&lbl_802FA5E0)) - 4);
   frame.header.v[0] = *(++table);

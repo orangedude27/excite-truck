@@ -564,7 +564,7 @@ extern void formatGroupedInt(void *, s32, s32);
 extern char *__AXGetStackHead(s32);
 extern f32 getStatCurrentValue(void *);
 extern void fn_8001BB0C(int, s32, s32);
-extern char *fn_8000DB34(int);
+extern char *getIdentSlotName(int);
 extern void fn_802ADFF4(s32, s32);
 extern void fn_802AE02C(s32, s32);
 extern void fn_802AE168(s32);
@@ -645,7 +645,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
             formatTenthsTime(slot + 0x28, 0x14, -lbl_80558DC0[0]);
         }
     }
-    STRNCPY_801CBD48(obj + 0x264, fn_8000DB34(getCurrentIdentSlot()), 0x12);
+    STRNCPY_801CBD48(obj + 0x264, getIdentSlotName(getCurrentIdentSlot()), 0x12);
     valid = 0;
     idx = *(s32 *)((u8 *)sStatHandler + 0x2B4);
     if ((int)idx >= 0 && (u32)idx < 5) {

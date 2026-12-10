@@ -177,7 +177,7 @@ void fn_8000DB18(void) {
     currentSlot[1] = 2;
 }
 
-void *fn_8000DB34(int index) {
+void *getIdentSlotName(int index) {
     /* Return a 0x18-byte table entry's data, loading the fallback resource if not ready. */
     char *entry;
     fn_80247624();

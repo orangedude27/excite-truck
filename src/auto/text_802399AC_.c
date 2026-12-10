@@ -20,7 +20,7 @@ extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
-extern s32 fn_8000DB34(void);
+extern s32 getIdentSlotName(void);
 extern s32 fn_8021521C(s32, s32, s32);
 #pragma push
 #pragma small_data off
@@ -85,7 +85,7 @@ extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
-extern s32 fn_8000DB34(void);
+extern s32 getIdentSlotName(void);
 extern s32 fn_8021521C(s32, s32, s32);
 extern s32 fn_8027B9EC(s32);
 extern s32 hasTrackMusicSongs(void);
@@ -1370,7 +1370,7 @@ s32 fn_802399DC(s32 arg0) {
     }
     bodyMsg = getLocalizedText(lbl_80340B58);
     getCurrentIdentSlot();
-    result = fn_8021521C(fn_8000DB34(), bodyMsg, 0);
+    result = fn_8021521C(getIdentSlotName(), bodyMsg, 0);
     if (flag1D) {
         showActiveWindowGroup(0x1d);
     }

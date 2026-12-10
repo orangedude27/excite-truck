@@ -67,7 +67,7 @@ extern void fn_8017EC30(void);
 extern void fn_8022D7C4(void *, int);
 extern int fn_802E85B8(int, void *, int, int, void *, int, void *, int);
 extern int getCurrentIdentSlot(void);
-extern int fn_8000DB34(void);
+extern int getIdentSlotName(void);
 extern int lbl_8055BC58;
 extern int lbl_8055BC60;
 extern int lbl_802FA258[];
@@ -121,7 +121,7 @@ void fn_8023D4B8(int arg0) {
     r7 = ((int (*)(int))fn_802E85B8)(arg0);
     recs[7].name = lbl_803419EC; recs[7].type = 3; recs[7].arg = (void *)r7; recs[7].x = 0; recs[7].id = 0;
     getCurrentIdentSlot();
-    i = fn_8000DB34();
+    i = getIdentSlotName();
     recs[8].type = 3; recs[8].name = lbl_80341A00; recs[8].arg = (void *)i; recs[8].x = 0; recs[8].id = 0;
     recs[9].name = (void *)lbl_804987B8[0];
     recs[9].type = lbl_804987B8[1];

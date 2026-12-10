@@ -294,7 +294,7 @@ extern u8 lbl_8055F291;
         if (((int (*)(s32 *, s32 *, s32 *, s32))fn_8023BC24)(&driverId, &vehicleParam, &trackParam, 0) != 0) {
             resetFlag = lbl_8055F291;
             getCurrentIdentSlot();
-            fn_800169F8(fn_8000DB34(), 0);
+            fn_800169F8(getIdentSlotName(), 0);
             fn_80016970(0, driverId, vehicleParam, trackParam);
             MSingle_DoEvent(cupIndex, eventIndex, (s32)resultBuffer, mirrorMode, resetFlag);
             fn_80137C80(0);

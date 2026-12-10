@@ -1322,7 +1322,7 @@ int countTutorialContests(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern s32 fn_8000DB34(void);
+extern s32 getIdentSlotName(void);
 extern void *getContestSlotEntry(void);
 extern void *fn_80016464(s32);
 extern void *fn_800165DC(s32);
@@ -1390,7 +1390,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
         selection = *(s32 *)((char *)fn_80016544((s32)item) + index * 4 + 0x64);
     }
     getCurrentIdentSlot();
-    ((s32 (*)(s32, s32))fn_800169F8)(fn_8000DB34(), 0);
+    ((s32 (*)(s32, s32))fn_800169F8)(getIdentSlotName(), 0);
     fn_80016970(0, (s32)manager, (s32)item, selection);
     lbl_8055A0BC = arg0;
     lbl_8055A0C0 = fn_801615B4(arg0);

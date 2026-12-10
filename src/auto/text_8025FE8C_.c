@@ -146,7 +146,7 @@ extern "C" void *fn_80016544(void *);
 extern "C" void fn_80019144(void *);
 extern "C" void fn_80016970(s32, s32, s32, s32);
 extern "C" s32 getCurrentIdentSlot(void);
-extern "C" void *fn_8000DB34(s32);
+extern "C" void *getIdentSlotName(s32);
 extern "C" void fn_800169F8(const char *, s32);
 extern "C" s32 fn_802E4A10(void);
 extern "C" void fn_80137C84(s32, s32);
@@ -233,7 +233,7 @@ closeWidgets:
     }
     #pragma cplusplus reset
     fn_80016970(0, firstVal, localC, local8);
-    fn_800169F8((const char *)fn_8000DB34(getCurrentIdentSlot()), 0);
+    fn_800169F8((const char *)getIdentSlotName(getCurrentIdentSlot()), 0);
     fn_80137C84(fn_802E4A10(), 0);
     {
         char buf[0xB0];
