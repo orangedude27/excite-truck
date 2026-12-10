@@ -2869,7 +2869,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
 
 #pragma cplusplus on
 /* Destructor: restores vtable, destroys owned objects at +0x125C/+0x1258, cleans the array at +4, and optionally deletes self when deleteFlag > 0. */
-extern "C" void *fn_8014EF00(void *object, s32 deleteFlag) {
+extern "C" void *destroyNodePoolOwner(void *object, s32 deleteFlag) {
     class VObj {
     public:
         virtual void d0(s32);
