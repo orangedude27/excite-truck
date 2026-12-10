@@ -104,12 +104,12 @@ int fn_80249660(void) { return 1; }
 #pragma scheduling invalid_target
 int updateWindowMenuTitle(int *outResult) {
     /* Copy a language-selected location string into gWindowTextBuffer and optionally set a failure result. */
-    extern char *lbl_802FA4C8[3];
+    extern char *gMenuTitleStrings[3];
     extern unsigned char gControllersReadyCheck;
     extern unsigned char *gWindowTextBuffer;
     extern int MRollBothControllersReady(void);
     char *strings[3];
-    char **stringPtr = lbl_802FA4C8;
+    char **stringPtr = gMenuTitleStrings;
     int index2;
     char *src2;
     int count2;
