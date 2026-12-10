@@ -289,21 +289,22 @@ extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 #pragma push
 #pragma scheduling 603
-void buildLookAtFrame(float *arg0, const float *arg1, const float *arg2) {
-    float sp[3];
-    sp[0] = 0.0f;
-    sp[1] = 1.0f;
-    sp[2] = 0.0f;
-    arg0[9] = arg1[0];
-    arg0[10] = arg1[1];
-    arg0[11] = arg1[2];
-    arg0[6] = arg2[0] - arg1[0];
-    arg0[7] = arg2[1] - arg1[1];
-    arg0[8] = arg2[2] - arg1[2];
-    PSVECNormalize(arg0 + 6, arg0 + 6);
-    PSVECCrossProduct(sp, arg0 + 6, arg0);
-    PSVECNormalize(arg0, arg0);
-    PSVECCrossProduct(arg0 + 6, arg0, arg0 + 3);
+/* Builds an orthonormal look-at frame into `frame` (row-major 3x4): translation = target, forward row = eye - target, right/up derived from the world up axis. */
+void buildLookAtFrame(float *frame, const float *target, const float *eye) {
+    float worldUp[3];
+    worldUp[0] = 0.0f;
+    worldUp[1] = 1.0f;
+    worldUp[2] = 0.0f;
+    frame[9] = target[0];
+    frame[10] = target[1];
+    frame[11] = target[2];
+    frame[6] = eye[0] - target[0];
+    frame[7] = eye[1] - target[1];
+    frame[8] = eye[2] - target[2];
+    PSVECNormalize(frame + 6, frame + 6);
+    PSVECCrossProduct(worldUp, frame + 6, frame);
+    PSVECNormalize(frame, frame);
+    PSVECCrossProduct(frame + 6, frame, frame + 3);
 }
 #pragma pop
 extern void fn_802D03F4(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
