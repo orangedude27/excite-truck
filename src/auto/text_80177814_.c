@@ -738,6 +738,11 @@ int fn_80178604(void *header) {
 #pragma scheduling on
 #pragma dont_inline on
 int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
+    /* Reads the next record of a resource stream: the 4-byte size (negative at end
+     * of stream, when 0 is returned), then the 8-byte block header and the whole
+     * data block.  If the header's class (fn_80178604) equals expectedType, the
+     * block becomes a stream object via createStreamObject, else *outObject is 0;
+     * returns 1 when a record was consumed. */
     int dataSize;
     void *buffer;
     int savedPos;
