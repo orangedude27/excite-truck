@@ -47,7 +47,7 @@ extern char lbl_8033AD94[];
 extern void *lbl_8055EC18;
 extern void *gNonUniformClothGroup;
 extern void *gUniformClothGroup;
-extern void *lbl_8055EC1C;
+extern void *gUniformFabricDrawEntry;
 extern void *lbl_8055EC20;
 extern char lbl_8033ACE8[32];
 __declspec(section ".data") extern float s_floatEpsilon;
@@ -99,7 +99,7 @@ void fn_801F4CD8(void) {
         allocated = fn_801F7090(allocated);
     }
     lbl_8055EC18 = allocated;
-    lbl_8055EC1C = 0;
+    gUniformFabricDrawEntry = 0;
     lbl_8055EC20 = 0;
 }
 
@@ -111,7 +111,7 @@ void fn_801F4D64(void) {
     gNonUniformClothGroup = 0;
     fn_801F6A08(gUniformClothGroup, 1);
     gUniformClothGroup = 0;
-    lbl_8055EC1C = 0;
+    gUniformFabricDrawEntry = 0;
     lbl_8055EC20 = 0;
 }
 
@@ -1825,12 +1825,12 @@ void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
     if ((getPropertyFlags(temp_r30) & 1) == 0) {
         ((void (*)(void *, void *, void *, void *, int))addUniformFabric)(
             gUniformClothGroup, sp8, temp_r29, temp_r30, arg3);
-        if (arg2 != 0 && lbl_8055EC1C == 0) {
+        if (arg2 != 0 && gUniformFabricDrawEntry == 0) {
             allocated = (void **)operatorNew(4, data + 0x240);
             if (allocated != 0) {
                 *allocated = lbl_8033AF20;
             }
-            lbl_8055EC1C = allocated;
+            gUniformFabricDrawEntry = allocated;
             MlistAddDrawEntry(arg2, (int)allocated);
         }
     } else {
