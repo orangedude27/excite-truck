@@ -301,12 +301,12 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
 extern void fn_802BB8E4(int*);
 extern int fn_802D972C(void *, int, int);
 extern int Abend_Log(const char*, ...);
-extern char lbl_8034AAF0[];
+extern char kFmtAtCoordSum[];
 #pragma scheduling invalid_target
 #pragma push
 #pragma use_lmw_stmw off
 void verifyMatMapLayerWeights(void) {
-    #define sBadWeightFmt lbl_8034AAF0
+    #define sBadWeightFmt kFmtAtCoordSum
     #define sLayerTextures sMatMapLayerTextures
     #define sampleTexture fn_802D972C
     #define logMessage Abend_Log
