@@ -1229,7 +1229,7 @@ void writeTexelNibble(register void *arg0, register int arg1, register int arg2,
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
-int fn_802D972C(register void *arg0, register int arg1, register int arg2)
+int drSampleTexture(register void *arg0, register int arg1, register int arg2)
 {
   register int wrap;
   register int mip;

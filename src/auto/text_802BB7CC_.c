@@ -139,7 +139,7 @@ int fn_802BBA08(void *arg0, int arg1) {
                 p = layers;
                 for (k = 0, shift = 0; k < 3; k++, p++, shift += 8) {
                     if (*p != 0) {
-                        pix |= ((fn_802D972C((void *)*p, y, x) >> 8) & 0xFF) << shift;
+                        pix |= ((drSampleTexture((void *)*p, y, x) >> 8) & 0xFF) << shift;
                     }
                 }
                 idx = (image->height - 1 - x) * image->width + y;
@@ -262,7 +262,7 @@ void fn_802BBCC4(void) {
 #pragma use_lmw_stmw off
 unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
     extern signed char sSoftWaterPresentFlag;
-    extern int fn_802D972C(void *, int, int);
+    extern int drSampleTexture(void *, int, int);
     int *slot;
     int value;
     int x;
@@ -289,7 +289,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
             y2 = (short)fn_802BB93C(arg1);
             x2 = (short)fn_802BB928(arg0);
             value = *slot;
-            return (unsigned char)(((unsigned int)((int (*)(void *, int, int))fn_802D972C)(
+            return (unsigned char)(((unsigned int)((int (*)(void *, int, int))drSampleTexture)(
                 (void *)value, x2, y2)) >> 8);
         } else {
             result = ~((arg2 - 2) | (2 - arg2)) >> 31;
@@ -299,7 +299,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
 }
   extern int sMatMapLayerHandles[];
 extern void fn_802BB8E4(int*);
-extern int fn_802D972C(void *, int, int);
+extern int drSampleTexture(void *, int, int);
 extern int Abend_Log(const char*, ...);
 extern char kFmtAtCoordSum[];
 #pragma scheduling invalid_target
@@ -308,7 +308,7 @@ extern char kFmtAtCoordSum[];
 void verifyMatMapLayerWeights(void) {
     #define sBadWeightFmt kFmtAtCoordSum
     #define sLayerTextures sMatMapLayerTextures
-    #define sampleTexture fn_802D972C
+    #define sampleTexture drSampleTexture
     #define logMessage Abend_Log
     int *texture;
     int x;
