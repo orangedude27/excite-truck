@@ -44,7 +44,7 @@ extern s32 sDeityUpdateQueue[];
 extern void *lbl_8055E694;
 extern f32 lbl_805625F0;
 extern void *sSubtaskManager;
-extern u8 lbl_8055E690;
+extern u8 sDeityMode;
 extern void Abend_Panic(const char *, s32, s32);
 extern char lbl_80335BD8[];
 extern void fn_801B196C(s32, s32);
@@ -589,7 +589,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
 
 extern f32 lbl_805625F0;
 extern void *sSubtaskManager;
-extern u8 lbl_8055E690;
+extern u8 sDeityMode;
 #pragma cplusplus on
 #pragma dont_inline on
 /* Return nonzero if the slot's vtable method (+0x14) accepts its table entry at +0x7C, or if no object but the fallback flag is set. */
@@ -613,7 +613,7 @@ extern "C" s32 fn_801B1130(s32 slotIndex) {
     }
     if (matched == 0) {
         altReady = 0;
-        if (sSubtaskManager == 0 && lbl_8055E690 != 0)
+        if (sSubtaskManager == 0 && sDeityMode != 0)
             altReady = 1;
         if (altReady == 0)
             result = 0;
@@ -804,7 +804,7 @@ void fn_801B157C(void *state, s32 eventId) {
        and, when event dispatch is enabled, notify the event system with its id. */
     p->active = 1;
     p->timer = sCurrentGameTime;
-    if (lbl_8055E690) fn_801CB6B4(p->id, eventId, 2);
+    if (sDeityMode) fn_801CB6B4(p->id, eventId, 2);
 }
 
 extern void fn_8000D7F8(s32, f32);
@@ -1410,7 +1410,7 @@ extern void *fn_8013C9F4(s32);
     fn_80204A1C(resourceBase + 0x120, &lbl_8055E692);
     flags = *(u32 *)((u8 *)config + 4);
     mode = (flags >> 8) & 1;
-    lbl_8055E690 = mode;
+    sDeityMode = mode;
     sArenaEventEnabled = (flags >> 9) & 1;
     slotCount = *fn_801769D8(mode);
     sDeitySlotCount = (void *)slotCount;
