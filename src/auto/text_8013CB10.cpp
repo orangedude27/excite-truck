@@ -389,7 +389,7 @@ public:
 extern "C" void *operatorNewArray(s32, const char *);
 extern "C" void *constructNewArray(void *, void (*)(), void (*)(), s32, s32);
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" char lbl_80559D28, lbl_80559D30, lbl_80559D38, lbl_80559D44, lbl_80559D4C, lbl_80559D50;
+extern "C" char sConfigStr, lbl_80559D30, lbl_80559D38, lbl_80559D44, lbl_80559D4C, lbl_80559D50;
 extern "C" f32 lbl_805614C4;
 
 // Quaternion and Vec types for vector/quaternion math
@@ -900,8 +900,8 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     void *docB = getQuietValueFile(base + 0xB0);
     if (docA != 0) {
         void *attr = 0;
-        if (docB != 0 && ((V08_10 *)docB)->v10(&lbl_80559D28) != 0) {
-            attr = ((V08_10 *)docB)->v08(&lbl_80559D28);
+        if (docB != 0 && ((V08_10 *)docB)->v10(&sConfigStr) != 0) {
+            attr = ((V08_10 *)docB)->v08(&sConfigStr);
         }
         initTimeBonusParams(lbl_8042FB3C, attr);
         void **p64 = operatorNew(8, (void *)(base + 0xC0));
@@ -1023,7 +1023,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             0x24,
             count
         );
-        TPathValue *attr = (TPathValue *)element->attribute(&lbl_80559D28);
+        TPathValue *attr = (TPathValue *)element->attribute(&sConfigStr);
         float scale = getDifficultySettingFloat(base + 0x1c0) * attr->number(base + 0x1d0, lbl_805614AC);
         int j = 0;
         int used = 0;
