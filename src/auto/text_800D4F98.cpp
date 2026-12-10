@@ -5040,9 +5040,10 @@ extern "C" void fn_800D54E0(s32 archive, s32 subDirFourCC, s32 fileName, s32 out
     getArcFileAddress(archive + 4, archive + 0x30, subDirFourCC, fileName, outSize, subDirFourCC);
 }
 
-extern "C" s32 GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *container, const char *name) {
-    /* Find the entry with the given name in this container's list and return its value, or 0 if not found. */
-    u8 *base = (u8 *)container;
+extern "C" void* GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *accessor, const char *name) {
+    /* ArcResourceAccessor::GetFont: walk the FontRefLinkList (sentinel node at +0x28) and return the
+       mpFont (+0x88) of the FontRefLink whose mFontName (+0x08) matches, or 0 if none does. */
+    u8 *base = (u8 *)accessor;
     struct { u32 node; } cursor;
     cursor.node = *(u32 *)(base + 0x28);
     u32 &entry = cursor.node;
@@ -5055,7 +5056,7 @@ extern "C" s32 GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *container, c
         if (strcmp(name, (char *)(entry + 8)) == 0) {
             if (entry == 0)
                 Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F534, 0x23d, lbl_8031F510);
-            return *(s32 *)(entry + 0x88);
+            return *(void **)(entry + 0x88);
         }
         entry = *(u32 *)entry;
     }
