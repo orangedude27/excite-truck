@@ -1088,6 +1088,8 @@ bool Material::SetupGX(bool bModVtxCol, u8 alpha) {
 
 void Material::BindAnimation(AnimTransform* animTrans) { animTrans->Bind(this); }
 
+/* Removes every animation link from this material: all links when animTrans is
+ * NULL, otherwise only the links driven by that AnimTransform. */
 void Material::UnbindAnimation(AnimTransform* animTrans) {
     for (AnimationLinkList::Iterator it = mAnimList.GetBeginIter(); it != mAnimList.GetEndIter();) {
         AnimationLinkList::Iterator currIt = it++;
