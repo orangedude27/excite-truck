@@ -745,7 +745,7 @@ void fn_801DCF00(void) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-float fn_801DCF0C(void) {
+float groundHeightAt(void) {
     /* Ground-height lookup at the incoming world (x, z): returns -1000.0f when
        no ground is found. Surface type and normal outputs are not requested. */
     float height = -1000.0f;
@@ -963,14 +963,14 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
         slot = (Slot *)(lbl_80446F18 + depth * 0x20);
     }
     slot->value = value;
-    before = ((float (*)(float, float))fn_801DCF0C)(x, z);
+    before = ((float (*)(float, float))groundHeightAt)(x, z);
 
     for (i = 0; i < 75; i++) {
         saved[i] = terrainWeights[i];
         terrainWeights[i] = 0.0f;
     }
 
-    base = ((float (*)(float, float))fn_801DCF0C)(x, z);
+    base = ((float (*)(float, float))groundHeightAt)(x, z);
     if (flag == 0) {
         before = base;
     }
@@ -984,7 +984,7 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
 
     for (flag = 0; flag < 75; flag++) {
         terrainWeights[flag] = 1.0f;
-        delta = ((float (*)(float, float))fn_801DCF0C)(x, z) - base;
+        delta = ((float (*)(float, float))groundHeightAt)(x, z) - base;
         if (!(fabsf_msl(delta) <= s_floatEpsilon[0])) {
             if (count >= 3) {
                 int smallest = -1;
@@ -1046,11 +1046,11 @@ void fn_801DD808(void) {
 }
 
 extern float lbl_80562B84;
-extern float fn_801DCF0C(void);
+extern float groundHeightAt(void);
 #pragma scheduling invalid_target
 // Query the base ground height at (x, z) with every terrain weight temporarily
 // zeroed, then restore the weights. With the weights cleared, the height lookup
-// (fn_801DCF0C) returns the unmodified terrain height, which is what this
+// (groundHeightAt) returns the unmodified terrain height, which is what this
 // function hands back (in f1 from the call).
 /* Sample the base ground height at (x, z) with terrain weights temporarily zeroed, then restore them. */ float sampleBaseGroundHeight(float x, float z) {
     float savedWeights[75];
@@ -1085,7 +1085,7 @@ extern float fn_801DCF0C(void);
         p[2] = 0.0f;
     }
 
-    ((float (*)(float, float))fn_801DCF0C)(x, z);
+    ((float (*)(float, float))groundHeightAt)(x, z);
 
     for (j = 0; j < 72; j += 24) {
         terrainWeights[j + 0] = savedWeights[j + 0];
