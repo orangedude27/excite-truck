@@ -422,9 +422,24 @@ extern void* memmove(void*, const void*, unsigned long);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Compacts the owner's pointer list at +0x94/+0x114 by removing entries whose
- * child object reports state 3 (f7()==3), deleting them (f0(1)) as it goes. */
-/* Remove finished sounds from the manager's tracked-item list at +0x94 (count at +0x114). Each item holds its sound object at +0xC; the object's f7() reports its state, and state 3 means done, so the item is deleted via f0(1), the count is decremented and the remaining pointers are shifted down with memmove. */ extern "C" void SoundMgr_removeFinishedSounds(void *soundMgr) {
+/* Remove finished sounds from the manager's tracked-item list at +0x94
+ * (count at +0x114).  Each item holds its sound object at +0xC; the object's
+ * getState() reports its state, and state 3 means done, so the item is
+ * deleted via release(1), the count is decremented and the remaining
+ * pointers are shifted down with memmove. */
+extern "C" void SoundMgr_removeFinishedSounds(void *soundMgr) {
+    /* A tracked sound item: vtable slot +0x08 releases it (called with flag 1),
+     * slot +0x24 reports its state, where 3 means finished. */
+    struct LoopItem {
+        virtual int release(int);
+        virtual int f1();
+        virtual int f2();
+        virtual int f3();
+        virtual int f4();
+        virtual int f5();
+        virtual int f6();
+        virtual int getState();
+    };
     void *mgr = soundMgr;
     void *slotCursor = mgr;
     void *nextSlot = (char *)mgr + 0x98;
@@ -436,10 +451,10 @@ extern void* memmove(void*, const void*, unsigned long);
     while (index < *(signed long *)((char *)mgr + 0x114)) {
         item = *(void **)((char *)slotCursor + 0x94);
         sound = *(void **)((char *)item + 0xC);
-        if (((LoopItem *)sound)->f7() == 3) {
+        if (((LoopItem *)sound)->getState() == 3) {
             item = *(void **)((char *)slotCursor + 0x94);
             if (item != 0)
-                ((LoopItem *)item)->f0(1);
+                ((LoopItem *)item)->release(1);
             newCount = *(signed long *)((char *)mgr + 0x114) - 1;
             *(signed long *)((char *)mgr + 0x114) = newCount;
             memmove(holeSlot, nextSlot, (unsigned long)(newCount - index) * 4);
