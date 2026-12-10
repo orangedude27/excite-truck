@@ -987,7 +987,7 @@ extern "C" s32 fn_8013D890(s32 object, s32 deleteFlag) {
 }
 
 extern "C" s32 countChildrenNamed(TObjC *, const char *);
-extern "C" s32 fn_8013DE7C(TObj60 *, const char *);
+extern "C" s32 countEntriesNamed(TObj60 *, const char *);
 extern "C" void fn_8013DF24(void *, void *, void *);
 extern "C" void fn_8013E054(void *, void *, f32);
 extern "C" void fn_8013E19C(void *, f32);
@@ -1014,7 +1014,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             fn_8013E19C(&group->nodes[i], scale);
         }
     } else {
-        int count = fn_8013DE7C((TObj60 *)element, &lbl_80559D38);
+        int count = countEntriesNamed((TObj60 *)element, &lbl_80559D38);
         group->count = count;
         group->nodes = (PathNode *)constructNewArray(
             operatorNewArray(count * 0x24 + 0x10, &lbl_80559D44),
@@ -1130,7 +1130,7 @@ extern "C" s32 countChildrenNamed(TObjC *collection, const char *name) {
 
 #pragma dont_inline on
 /* Count how many elements in the container have the given name (compared via elementHasName). */
-extern "C" s32 fn_8013DE7C(TObj60 *container, const char *name) {
+extern "C" s32 countEntriesNamed(TObj60 *container, const char *name) {
     s32 count = 0;
     s32 index = 0;
 
