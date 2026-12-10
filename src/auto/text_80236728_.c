@@ -284,15 +284,16 @@ void fn_80236960(char *fileName) {
 #undef VAL_FILE_NAME_SIZE
 }
 #pragma scheduling on
-void buildDefaultValFileName(char *dst, int size, int index) {
+void buildDefaultValFileName(char *dst, int size, const char *name) {
     extern char sDefaultValNameFmt[8], sValFileSuffix[8];
     extern int boundedSprintf(void *, int, const char *, ...);
     extern char *gameStrrchr(char *, int);
     char *dot;
     const char *suffix;
 
-    /* Build "a_<index>.val" into dst by formatting a prefix, stripping any extension, and appending ".val". */
-    boundedSprintf(dst, size, sDefaultValNameFmt, index);
+    /* Build the default value-file name "a_<name>.val" into dst: format the "a_%s"
+       prefix, strip any extension from the result, then append ".val" (truncating to fit). */
+    boundedSprintf(dst, size, sDefaultValNameFmt, name);
     dot = gameStrrchr(dst, '.');
     if (dot) *dot = 0;
     suffix = sValFileSuffix;
