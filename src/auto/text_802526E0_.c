@@ -321,7 +321,7 @@ extern void fn_80252C90(void);
 extern void Abend_Log(const char *, const char *);
 extern const char lbl_803447A8[];
 extern const char lbl_8055C120;
-/* Fixed-timestep vehicle simulation state, run by fn_80252F50. */
+/* Fixed-timestep vehicle simulation state, run by stepVehicleSimulation. */
 #define gSimTimeOwed      lbl_8055F30C /* banked simulation time still to run, in seconds */
 #define gSimTimeoutWarned lbl_8055F310 /* the loop-timeout warning has been logged */
 #define kSimStep          0.0192f      /* one simulation step, in seconds */
@@ -340,7 +340,7 @@ extern const char lbl_8055C120;
  * is logged once and the backlog is dropped instead of spiralling further
  * behind.  Called from the minworld update with the frame delta (or a fixed
  * 0.02 s while a replay-style mode is active). */
-void fn_80252F50(f32 dt) {
+void stepVehicleSimulation(f32 dt) {
     f32 threshold = 0.0f;
     f32 step = kSimStep;
     s32 steps = 0;
