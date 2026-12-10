@@ -21,7 +21,7 @@ extern void drawPictureScaled(void *, int, int, float, float, float, float, floa
 extern void *getSceneCallbackSingleton(void);
 extern float lbl_80560418;
 extern float lbl_8056041C;
-extern void fn_80019BBC(void);
+extern void initDirectionRing(void);
 extern void bakeTrackMarkerTexture(void*);
 extern double atan2Thunk(float, float);
 extern void *memset(void*, int, unsigned long);
@@ -57,7 +57,7 @@ extern double sin(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void fn_80019BBC(void) {
+void initDirectionRing(void) {
     /* Initialize lbl_803582C0 with 20 (cos, sin, 0) samples around a circle and a final zero vector. */
     register float angleStep = 0.314159f;
     register float zValue;
@@ -135,7 +135,7 @@ extern "C" void* fn_80019C68(int arg0) {
  char *p;
  void *resource,*node;
  union { unsigned long long bits; float f[2]; } xy;
- fn_80019BBC();
+ initDirectionRing();
  if(lbl_8055D5B8==0) {
  lbl_8055D5B4=new(*(HeapName*)&base[arg0-arg0]) TrackMarker;
  ++lbl_8055D5B8;
