@@ -671,7 +671,7 @@ void fn_80264A5C(float farg0, float farg1) {
     extern void screenToCentered(float *, float *, int, int);
     extern float fn_80129DC4(int, float, float);
     extern int randomInt(int, int);
-    extern int fn_80235FD8(int);
+    extern int countArtSetEntries(int);
     extern double cos(double);
     extern double sin(double);
     volatile float sp1C;
@@ -730,7 +730,7 @@ void fn_80264A5C(float farg0, float farg1) {
             *(float *)((char *)temp_r30 + 0x10) = fn_80129DC4(6, 0.0f, 6.283185f);
             *(float *)((char *)temp_r30 + 0x14) = fn_80129DC4(6, *(float *)((char *)temp_r31 + 0x34), *(float *)((char *)temp_r31 + 0x38));
             *(float *)((char *)temp_r30 + 0x18) = *(float *)((char *)temp_r31 + 0x44);
-            *(int *)((char *)temp_r30 + 0x1C) = randomInt(6, fn_80235FD8(*(int *)((char *)temp_r31 + 0x54)));
+            *(int *)((char *)temp_r30 + 0x1C) = randomInt(6, countArtSetEntries(*(int *)((char *)temp_r31 + 0x54)));
         }
         temp_r31_2 = gCurrentCreditsPage;
         temp_f4 = spC;
@@ -756,7 +756,7 @@ void fn_80264A5C(float farg0, float farg1) {
             *(float *)((char *)temp_r30_2 + 0x10) = fn_80129DC4(6, 0.0f, 6.283185f);
             *(float *)((char *)temp_r30_2 + 0x14) = fn_80129DC4(6, *(float *)((char *)temp_r31_2 + 0x94), *(float *)((char *)temp_r31_2 + 0x98));
             *(float *)((char *)temp_r30_2 + 0x18) = *(float *)((char *)temp_r31_2 + 0xA4);
-            *(int *)((char *)temp_r30_2 + 0x1C) = randomInt(6, fn_80235FD8(*(int *)((char *)temp_r31_2 + 0xB4)));
+            *(int *)((char *)temp_r30_2 + 0x1C) = randomInt(6, countArtSetEntries(*(int *)((char *)temp_r31_2 + 0xB4)));
         }
     }
 }

@@ -166,7 +166,7 @@ extern "C" f32 lbl_80563514;
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
 extern "C" u8 lbl_8055EFBC;
 extern "C" char lbl_8055B8A4[4];
-extern "C" s32 fn_80235FD8(s32);
+extern "C" s32 countArtSetEntries(s32);
 extern "C" void fn_80227044(void *, f32, f32, f32);
 
 extern "C" s32 createOverlayQuad(s32, s32, s32, s32, f32);
@@ -1421,7 +1421,7 @@ extern "C" void drawArtWidget(void *arg0)
         x = x - (base * floatHalf);
         f32 hf = (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))));
         drawPictureScaled(obj, 0, -1, x, y, zero, base, hf);
-        s32 n = fn_80235FD8(obj);
+        s32 n = countArtSetEntries(obj);
         if (n >= 2)
         {
           f32 g = getPictureWidth(obj, 1);
@@ -8612,8 +8612,8 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     char *name = base + 0x328;
     *(s32 *)(self + 0x244) = ArtSetGet((s32)name);
     if (!*(s32 *)(self + 0x244)) Abend_Log(base + 0x338, name);
-    if (*(s32 *)(self + 0x244) && fn_80235FD8(*(s32 *)(self + 0x244)) != 15) {
-        Abend_Log(base + 0x368, name, fn_80235FD8(*(s32 *)(self + 0x244)));
+    if (*(s32 *)(self + 0x244) && countArtSetEntries(*(s32 *)(self + 0x244)) != 15) {
+        Abend_Log(base + 0x368, name, countArtSetEntries(*(s32 *)(self + 0x244)));
         releaseArtSet(*(void **)(self + 0x244));
         *(s32 *)(self + 0x244) = 0;
     }

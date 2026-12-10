@@ -919,7 +919,7 @@ extern float getActiveTimeSeconds(void);
 extern float getPictureWidth(int arg0, int arg1);
 extern float getPictureHeight(int arg0, int arg1);
 extern int gxGetImageFrameCount();
-extern int fn_80235FD8();
+extern int countArtSetEntries();
 extern void gxDrawPictureAt(int, int, float, float, float);
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern void fn_80232928(int);
@@ -1044,7 +1044,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         gxDrawPictureAt(base->pic68, arg2u % (unsigned int)gxGetImageFrameCount(base->pic68), sp28, sp24, 0.0f);
     } else if (base->pic6C != 0) {
         ((void (*)(float *, float *, float, float))screenToCenteredFloat)(&sp20, &sp1C, f0v, f28v);
-        i30 = arg2u % (unsigned int)fn_80235FD8(base->pic6C);
+        i30 = arg2u % (unsigned int)countArtSetEntries(base->pic6C);
         fl = base->flags;
         if (fl & 0x10) {
             sp1C += getPictureHeight(base->pic6C, i30) / 2.0f;

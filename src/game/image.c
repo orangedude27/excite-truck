@@ -3,7 +3,7 @@
 // Static-init thunk fn_802C5364 (+ .ctors slot 0x802ED5A0) remains in
 // auto/text_802C5364_.c pending a promotion pass.
 extern void releaseArtSet(void);
-extern int fn_80235FD8(void);
+extern int countArtSetEntries(void);
 typedef float f32;
 extern f32 getPictureWidth(int);
 extern f32 lbl_80564EE8;
@@ -38,9 +38,9 @@ int gxGetImageArt(char* imageName) {
 }
 
 /* Returns the number of frames in the image resource set behind @p image
- * (the linked-entry count from fn_80235FD8), or 1 for a null handle. */
+ * (the linked-entry count from countArtSetEntries), or 1 for a null handle. */
 /* Return the frame count of the image/art set behind image, or 1 when image is null. */ int gxGetImageFrameCount(void* image) {
-    if (image != 0) return fn_80235FD8();
+    if (image != 0) return countArtSetEntries();
     return 1;
 }
 

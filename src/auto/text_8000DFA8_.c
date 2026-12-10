@@ -494,7 +494,7 @@ extern "C" void fn_8000F4F0(void)
 void fn_8000F884(void) {
     extern s32 fn_800167F4();
     extern s32 createSaveObject(s32);
-    extern s32 fn_80235FD8(s32);
+    extern s32 countArtSetEntries(s32);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
     extern void Abend_Log(const char *, ...);
@@ -531,12 +531,12 @@ u32 __repair_phase_id;
         lbl_80351738[0x14] = handle;
         if (handle == 0) {
             Abend_Log(lbl_802FC5CC, id);
-        } else if (fn_80235FD8(handle) < 4) {
+        } else if (countArtSetEntries(handle) < 4) {
             Abend_Log(lbl_802FC590, id);
             releaseArtSet(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;
-            handle = fn_80235FD8(lbl_80351738[0x14]);
+            handle = countArtSetEntries(lbl_80351738[0x14]);
             n = 8;
             if (handle < 8) n = handle;
             p = (u8 *)lbl_80351738 + n * 8;
@@ -556,12 +556,12 @@ u32 __repair_phase_id;
         lbl_80351738[0x14] = handle;
         if (handle == 0) {
             Abend_Log(lbl_802FC5CC, __repair_phase_id);
-        } else if (fn_80235FD8(handle) < 4) {
+        } else if (countArtSetEntries(handle) < 4) {
             Abend_Log(lbl_802FC590, __repair_phase_id);
             releaseArtSet(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;
-            handle = fn_80235FD8(lbl_80351738[0x14]);
+            handle = countArtSetEntries(lbl_80351738[0x14]);
             n = 8;
             if (handle < 8) n = handle;
             p = (u8 *)lbl_80351738 + n * 8;
@@ -2747,8 +2747,11 @@ f32 fn_8000EEC8(s32 regionId, f32 listHeight) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
-void fn_8000EF74(s32 arg0) {
+#pragma optimize_for_size off
+#pragma unroll on
+#pragma scheduling on
+#pragma use_lmw_stmw off
+void fn_8000EF74(register s32 arg0) {
     extern f32 fn_8000EDC0(s32);
     extern s32 fn_8000EE54(s32);
     extern f32 fn_8000EEC8(s32, f32);
@@ -2757,12 +2760,12 @@ void fn_8000EF74(s32 arg0) {
     u8 *root;
     u8 *entry1;
     u8 *entry2;
-    f32 temp_f28;
+    u8 *root2;
     s32 i2;
     s32 i1;
     f32 temp_f29;
     f32 temp_f30;
-    f32 temp_f31;
+    f32 temp_f28;
     f32 temp_f27;
     f32 temp_f26;
     f32 temp_f25;
@@ -2780,18 +2783,18 @@ void fn_8000EF74(s32 arg0) {
         }
         temp_f30 *= (f32)lbl_80558A90;
         temp_f28 = fn_8000EEC8(arg0, temp_f30);
-        temp_f31 = lbl_8056025C;
+        root2 = (u8 *)&lbl_803514A0;
         entry2 = root + 8;
-        i2 = 0;
-        while (i2 < *(s32 *)(root + 0x288)) {
+        i1 = 0;
+        while (i1 < *(s32 *)(root2 + 0x288)) {
             temp_f27 = fn_8000EDC0(*(s32 *)(entry2 + 0x38));
             temp_f26 = temp_f27 * (f32)lbl_80558A90;
-            temp_f25 = temp_f28 - temp_f31 * temp_f26;
+            temp_f25 = temp_f28 - 0.5f * temp_f26;
             drawShadowedText(fn_8000EE54(*(s32 *)(entry2 + 0x38)), 0x14,
                         (const char *)entry2, temp_f27, temp_f29, temp_f25);
             temp_f28 -= temp_f26;
             entry2 += 0x40;
-            i2++;
+            i1++;
         }
     }
 }

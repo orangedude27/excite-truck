@@ -686,7 +686,7 @@ float getPictureHeight(int resourceSet, int index) {
     return *(float *)((char *)node + 0x10);
 }
 #pragma dont_inline reset
-int fn_80235FD8(void *resourceSet) {
+int countArtSetEntries(void *resourceSet) {
     /* Count the entries in the linked list hanging off +0x88 of the resource
        set, following each node's +0x18 next pointer; a null set has zero. */
     void *node;
