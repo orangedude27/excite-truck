@@ -353,9 +353,13 @@ extern float lbl_8056518C, lbl_80565190, lbl_80565194, lbl_80565198;
 #pragma dont_inline on
 #pragma paired off
 #pragma paired_single off
-void convertControllerInput(void *arg0, void * __restrict arg1)
+/* Converts one controller's raw sample (held buttons and accelerometer at record + 0xC8)
+ * into the record's derived driving fields: a compass heading from atan2 of the
+ * accelerometer wrapped to +/-pi, the dead-zone-shaped steering angle and tilt clamped
+ * to [-1, 1], the remapped button mask and button bytes, and the accelerometer's
+ * scaled direction vector. */
+void convertControllerInput(void *recordPtr, void * __restrict rawInput)
 {
-  int temp;
   typedef struct 
   {
     float x;
@@ -392,84 +396,84 @@ void convertControllerInput(void *arg0, void * __restrict arg1)
     unsigned char pad70[0x5B4];
     int sound;
   } Record;
-  float var_f4;
-  Record *out = (Record *) arg0;
-  Input *in = (Input *) arg1;
-  register unsigned int temp_r31 = in->hold;
-  float temp_f0;
-  float temp_f0_2;
-  float var_f1;
-  float var_f31;
+  float tiltClamp;
+  Record *record = (Record *) recordPtr;
+  Input *input = (Input *) rawInput;
+  register unsigned int heldButtons = input->hold;
+  float calc;
+  float tiltCalc;
+  float steeringInput;
+  float wrappedHeading;
   float ax;
   float ay;
   float vectorX;
   float vectorY;
   float vectorZ;
-  double temp_f1;
-  int var_r5;
-  out->valid = out->sound != 0;
-  out->config0 = 0x800F;
-  out->config1 = 0xFF;
-  var_r5 = 0;
-  out->flags |= 0x10;
-  if (temp_r31 & 2)
+  double headingDouble;
+  int mask;
+  record->valid = record->sound != 0;
+  record->config0 = 0x800F;
+  record->config1 = 0xFF;
+  mask = 0;
+  record->flags |= 0x10;
+  if (heldButtons & 2)
   {
-    var_r5 |= 1;
+    mask |= 1;
   }
-  if (temp_r31 & 1)
+  if (heldButtons & 1)
   {
-    var_r5 |= 4;
+    mask |= 4;
   }
-  if (temp_r31 & 8)
+  if (heldButtons & 8)
   {
-    var_r5 |= 8;
+    mask |= 8;
   }
-  if (temp_r31 & 4)
+  if (heldButtons & 4)
   {
-    var_r5 |= 2;
+    mask |= 2;
   }
-  ay = *((volatile float *) (&in->acc.y));
-  ax = *((volatile float *) (&in->acc.x));
-  out->buttonMask = var_r5;
-  temp_f0 = -((float) atan2Thunk(ax, -ay));
-  out->heading = temp_f0;
-  temp_f1 = temp_f0;
-  var_f31 = (float) temp_f1;
-  if (var_f31 > 3.1415927f)
+  ay = *((volatile float *) (&input->acc.y));
+  ax = *((volatile float *) (&input->acc.x));
+  record->buttonMask = mask;
+  calc = -((float) atan2Thunk(ax, -ay));
+  record->heading = calc;
+  headingDouble = calc;
+  wrappedHeading = (float) headingDouble;
+  if (wrappedHeading > 3.1415927f)
   {
-    var_f31 -= 6.2831855f;
+    wrappedHeading -= 6.2831855f;
   }
-  else if (var_f31 < -3.1415927f)
+  else if (wrappedHeading < -3.1415927f)
   {
-    var_f31 += 6.2831855f;
+    wrappedHeading += 6.2831855f;
   }
-  var_f1 = 1.0f;
-  temp_f0 = -2.0f * in->acc.z;
-  if (var_f1 < temp_f0) { var_f1 = var_f1; } else { var_f1 = temp_f0; }
-  if (var_f1 > -1.0f) { var_f1 = var_f1; } else { var_f1 = -1.0f; }
-  out->angle = RjoyShapeSteeringAxis(var_f1);
-  temp_f0_2 = 0.16666667f * ((-8.0f * var_f31) / 3.1415927f);
-  var_f4 = 1.0f;
-  if (var_f4 < temp_f0_2) { var_f4 = var_f4; } else { var_f4 = temp_f0_2; }
-  if (var_f4 > -1.0f) { var_f4 = var_f4; } else { var_f4 = -1.0f; }
+  steeringInput = 1.0f;
+  calc = -2.0f * input->acc.z;
+  if (steeringInput < calc) { steeringInput = steeringInput; } else { steeringInput = calc; }
+  if (steeringInput > -1.0f) { steeringInput = steeringInput; } else { steeringInput = -1.0f; }
+  record->angle = RjoyShapeSteeringAxis(steeringInput);
+  tiltCalc = 0.16666667f * ((-8.0f * wrappedHeading) / 3.1415927f);
+  tiltClamp = 1.0f;
+  if (tiltClamp < tiltCalc) { tiltClamp = tiltClamp; } else { tiltClamp = tiltCalc; }
+  if (tiltClamp > -1.0f) { tiltClamp = tiltClamp; } else { tiltClamp = -1.0f; }
   {
     float scale = lbl_80565198;
-    vectorX = scale * (-in->acc.z);
-    vectorY = scale * in->acc.y;
-    vectorZ = scale * (-in->acc.x);
+    vectorX = scale * (-input->acc.z);
+    vectorY = scale * input->acc.y;
+    vectorZ = scale * (-input->acc.x);
   }
-  out->tilt = var_f4;
-  out->buttons[1] = (temp_r31 >> 9) & 1;
-  out->buttons[0] = (temp_r31 >> 8) & 1;
-  out->buttons[4] = (temp_r31 >> 11) & 1;
-  out->buttons[2] = (temp_r31 >> 10) & 1;
-  out->buttons[7] = (temp_r31 >> 4) & 1;
-  out->buttons[3] = (temp_r31 >> 12) & 1;
-  out->buttons[5] = (temp_r31 >> 15) & 1;
-  out->flags |= 0x20;
-  out->x = vectorX;
-  out->y = vectorY;
-  out->z = vectorZ;
+  record->tilt = tiltClamp;
+  record->buttons[1] = (heldButtons >> 9) & 1;
+  record->buttons[0] = (heldButtons >> 8) & 1;
+  record->buttons[4] = (heldButtons >> 11) & 1;
+  record->buttons[2] = (heldButtons >> 10) & 1;
+  record->buttons[7] = (heldButtons >> 4) & 1;
+  record->buttons[3] = (heldButtons >> 12) & 1;
+  record->buttons[5] = (heldButtons >> 15) & 1;
+  record->flags |= 0x20;
+  record->x = vectorX;
+  record->y = vectorY;
+  record->z = vectorZ;
 }
 
 extern int KPADRead(int, void *, int);
