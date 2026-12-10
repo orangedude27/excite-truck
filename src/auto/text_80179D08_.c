@@ -614,7 +614,7 @@ extern void appendMeasuredChild(void *, void *);
 extern void Abend_Log(const char *, ...);
 extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80561BA0, lbl_80561BA4;
-extern const char lbl_80331BF8[], lbl_80331C04[], sBaseShapeVtable[], sBoxShapeVtable[];
+extern const char str_box_volume[], lbl_80331C04[], sBaseShapeVtable[], sBoxShapeVtable[];
 #pragma dont_inline appendMeasuredChild
 void setupBoxCollisionVolume(void *dst, void *src) {
 #pragma scheduling on
@@ -640,7 +640,7 @@ void setupBoxCollisionVolume(void *dst, void *src) {
     updateNodeTransform(dst);
     switch (*(int *)(srcBytes + 0x38)) {
     case 0:
-        obj = operatorNew(0x38, (void *)lbl_80331BF8);
+        obj = operatorNew(0x38, (void *)str_box_volume);
         if (obj != 0) {
             z = *(float *)(srcBytes + 0x44);
             y = *(float *)(srcBytes + 0x40);
