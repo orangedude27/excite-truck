@@ -16,7 +16,7 @@ extern char lbl_8033678C[];
 extern float lbl_8055A910;
 extern char arenaEventActive;
 extern int arenaEventId;
-extern float lbl_8055E750;
+extern float modeTimer;
 extern float lbl_80562740;
 extern float lbl_80562744;
 #pragma cplusplus on
@@ -215,7 +215,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     lbl_8055A910 = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
     arenaEventActive = 0;
     initContestEntryList();
-    lbl_8055E750 = lbl_80562744;
+    modeTimer = lbl_80562744;
 }
 #pragma dont_inline reset
 #pragma pop
@@ -262,7 +262,7 @@ extern "C" void fn_801B83A8(void) {
     #define gGlobalObject lbl_8055E744
     #define gSharedFloats lbl_80436D08
     #define gStatusFlag arenaEventActive
-    #define gTimer lbl_8055E750
+    #define gTimer modeTimer
     #define gZeroFloat lbl_80562744
     #define RunGlobalUpdate fn_801619A8
 
@@ -300,7 +300,7 @@ void fn_801B8418(void) {
 #pragma cplusplus on
 extern "C" void fn_801B841C(void) {
     extern void fn_80161A18(void);
-    extern float lbl_8055E750;
+    extern float modeTimer;
     extern float lbl_80562744;
     extern float lbl_80562748;
     struct Dummy {
@@ -318,9 +318,9 @@ extern "C" void fn_801B841C(void) {
     ((Dummy *)lbl_8055E744)->d1();
     fn_80161A18();
     if (((Dummy *)lbl_8055E744)->d7() != 0)
-        lbl_8055E750 += lbl_80562748;
+        modeTimer += lbl_80562748;
     else
-        lbl_8055E750 = lbl_80562744;
+        modeTimer = lbl_80562744;
 }
 #pragma cplusplus off
 /* No operation. */
@@ -707,20 +707,20 @@ extern "C" void fn_801B89C8(void *obj) {
 #pragma cplusplus off
 int fn_801B89E0(void) {
     /* True once the mode timer has passed the intro-end threshold. */
-    extern float lbl_8055E750;
+    extern float modeTimer;
     extern float lbl_8056274C;
-    return lbl_8055E750 > lbl_8056274C;
+    return modeTimer > lbl_8056274C;
 }
 
 int fn_801B89F8(void) {
-    /* True once the mode timer (lbl_8055E750) has passed the intro-end
+    /* True once the mode timer (modeTimer) has passed the intro-end
      * threshold (lbl_8056274C). */
-    extern float lbl_8055E750;
+    extern float modeTimer;
     extern float lbl_8056274C;
-    return lbl_8055E750 > lbl_8056274C;
+    return modeTimer > lbl_8056274C;
 }
 
-extern float lbl_8055E750;
+extern float modeTimer;
 extern float lbl_8056274C;
 extern void fn_801CB6B4(int, int, int);
 /* Callback adapter: ignores its user-data pointer and forwards the id and event id to the event gate with event category 2. */
@@ -845,7 +845,7 @@ void fn_801B8AFC(void) {
 }
 
 /* Returns the arena event's intro-end threshold (4.0), the fixed value the mode
- * timer lbl_8055E750 is compared against to decide when its intro phase is over. */
+ * timer modeTimer is compared against to decide when its intro phase is over. */
 float fn_801B8B00(void) {
     #define gIntroEndThreshold lbl_8056274C
     return gIntroEndThreshold;
