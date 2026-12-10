@@ -17,7 +17,7 @@ extern char s_floatEpsilon[];
 extern float lbl_8055E630;
 extern float lbl_8056255C;
   extern float lbl_80562558;
-  extern float lbl_80562560;
+  extern float defaultRaceTime;
 extern float lbl_80562570;
 extern int gRecordMgr;
 extern signed char gResultsReady;
@@ -227,7 +227,7 @@ void markRaceResultTookPart(unsigned short *flags, int extra) {
             return;
         }
     }
-    *(float *)((char *)record + 4) = lbl_80562560;
+    *(float *)((char *)record + 4) = defaultRaceTime;
 }
 
 #pragma processor 750
@@ -240,7 +240,7 @@ void initMissingRaceResults(void) {
     int index;
     char *entry;
     count = getRealCarRecordCount();
-    duration = lbl_80562560;
+    duration = defaultRaceTime;
     index = 0;
     offset = 0;
     while (index < count) {
@@ -263,7 +263,7 @@ void initMissingRaceResults(void) {
 float fn_801AE9E0(int competitorIndex, float *outValue) {
     /* Returns a competitor's stored lap/time value, optionally writing a derived inverse value to outValue. */
     char *entry;
-    if (outValue != 0) *outValue = lbl_80562560;
+    if (outValue != 0) *outValue = defaultRaceTime;
     entry = (char *)gRaceResultTable[0] + competitorIndex * 0x1C;
     if (isRaceResultActive(entry)) {
         if (outValue != 0) *outValue = lbl_8055E630 / *(float *)(entry + 8);
@@ -273,7 +273,7 @@ float fn_801AE9E0(int competitorIndex, float *outValue) {
 }
 
 #pragma small_data off
-extern float lbl_80562560;
+extern float defaultRaceTime;
 extern float lbl_8055E630;
 extern float lbl_80562558;
 extern int lbl_8055E62C;
@@ -663,7 +663,7 @@ void createRaceResultTables(Src *arg0)
     int n = *((int *) (((char *) base) + 0x400));
     for (i = 0; i < n; i++)
     {
-      *(fp++) = lbl_80562560;
+      *(fp++) = defaultRaceTime;
       *(fp++) = lbl_8056255C;
     }
 
