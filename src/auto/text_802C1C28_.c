@@ -9,7 +9,7 @@ extern void *fn_802C110C(int);
 extern void *fn_802C120C(void);
 extern float randFloatInRange(int, float, float);
 extern void *gRoadOpacityTexHandle;
-extern char lbl_8034AFB8[];
+extern char sRoadOpacityTexName[];
 extern char lbl_8034AFC8[];
 extern char lbl_8034AFD8[];
 extern int gRoadOpacityTexture;
@@ -253,7 +253,7 @@ short coordToRoadTexelIndex(int coord) {
 /* Load the road opacity texture, falling back to an alternate texture if the preferred one is unavailable. */
 void fn_802C2138(void) {
     int handle;
-    handle = fn_802C2074(lbl_8034AFB8);
+    handle = fn_802C2074(sRoadOpacityTexName);
     gRoadOpacityTexHandle = (void *)handle;
     if (handle == -2) {
         gRoadOpacityTexHandle = (void *)fn_802C2074(lbl_8034AFC8);
