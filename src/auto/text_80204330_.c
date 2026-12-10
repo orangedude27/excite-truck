@@ -71,7 +71,7 @@ int fn_8020437C(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_802043B0(int *colorPtr) {
+void updateTuneDashTextFade(int *colorPtr) {
     /* Compute a fade-in alpha from GUI elapsed time and write it into the high byte of the 32-bit color. */
     struct ColorBits {
         unsigned int a : 8;
@@ -161,7 +161,7 @@ extern "C" int fn_802044E8(void) {
    area = (char *)((Gui80204 *)lbl_8055ED44)->v3(lbl_8055B440);
    if (a && b && c && area) {
     normal = a->color; selected = b->color;
-    fn_802043B0(&normal); fn_802043B0(&selected);
+    updateTuneDashTextFade(&normal); updateTuneDashTextFade(&selected);
     step = b->y - a->y;
     count = (int)(*(float *)(area+0x14)/step);
     label.unk_0x0=a->unk_0x0;
