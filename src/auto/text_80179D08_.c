@@ -616,18 +616,24 @@ extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80561BA0, lbl_80561BA4;
 extern const char str_box_volume[], str_collision_not_supported[], sBaseShapeVtable[], sBoxShapeVtable[];
 #pragma dont_inline appendMeasuredChild
-void setupBoxCollisionVolume(void *dst, void *src) {
+void setupBoxCollisionVolume(void *volume, void *descriptor) {
+    /* Initialize a collision-volume object from a descriptor: run the state
+     * block init, copy the transform/state fields, recompute the node's world
+     * transform, then for descriptor type 0 allocate a 0x38-byte "box-volume"
+     * shape centered at the descriptor's translation (radius inflated by the
+     * half-diagonal) and append it as a measured child.  Other types are not
+     * supported and only get logged. */
 #pragma scheduling on
 #pragma dont_inline on
 #pragma optimization_level 3
-    unsigned char *srcBytes = (unsigned char *)src;
-    unsigned char *dstBytes = (unsigned char *)dst;
-    void *obj;
+    unsigned char *srcBytes = (unsigned char *)descriptor;
+    unsigned char *dstBytes = (unsigned char *)volume;
+    void *shape;
     int box = 0x424F5820;
     int zero = 0;
     float x, y, z;
 
-    ((void (*)(void *))fn_80179D94)(dst);
+    ((void (*)(void *))fn_80179D94)(volume);
 
     *(Pair8 *)(dstBytes + 0x3C) = *(Pair8 *)(srcBytes + 8);
     *(Pair8 *)(dstBytes + 0x44) = *(Pair8 *)(srcBytes + 0x10);
@@ -637,32 +643,32 @@ void setupBoxCollisionVolume(void *dst, void *src) {
     *(Pair8 *)(dstBytes + 0x60) = *(Pair8 *)(srcBytes + 0x2C);
     *(int *)(dstBytes + 0x68) = *(int *)(srcBytes + 0x34);
 
-    updateNodeTransform(dst);
+    updateNodeTransform(volume);
     switch (*(int *)(srcBytes + 0x38)) {
     case 0:
-        obj = operatorNew(0x38, (void *)str_box_volume);
-        if (obj != 0) {
+        shape = operatorNew(0x38, (void *)str_box_volume);
+        if (shape != 0) {
             z = *(float *)(srcBytes + 0x44);
             y = *(float *)(srcBytes + 0x40);
             x = *(float *)(srcBytes + 0x3C);
-            *(void **)obj = (void *)sBaseShapeVtable;
-            *(void **)((unsigned char *)obj + 0xC) = dstBytes + 0x3C;
-            *(int *)((unsigned char *)obj + 4) = zero;
-            *(int *)((unsigned char *)obj + 8) = zero;
-            *(int *)((unsigned char *)obj + 0x18) = box;
-            *(float *)((unsigned char *)obj + 0x10) = 50000.0f;
-            *(float *)((unsigned char *)obj + 0x14) = 0.2f;
-            *(int *)((unsigned char *)obj + 0x20) = 100;
-            *(int *)((unsigned char *)obj + 0x1C) = zero;
-            *(void **)obj = (void *)sBoxShapeVtable;
-            *(float *)((unsigned char *)obj + 0x24) = x;
-            *(float *)((unsigned char *)obj + 0x28) = y;
-            *(float *)((unsigned char *)obj + 0x2C) = z;
-            *(int *)((unsigned char *)obj + 0x34) = zero;
-            *(float *)((unsigned char *)obj + 0x30) = 0.2f +
+            *(void **)shape = (void *)sBaseShapeVtable;
+            *(void **)((unsigned char *)shape + 0xC) = dstBytes + 0x3C;
+            *(int *)((unsigned char *)shape + 4) = zero;
+            *(int *)((unsigned char *)shape + 8) = zero;
+            *(int *)((unsigned char *)shape + 0x18) = box;
+            *(float *)((unsigned char *)shape + 0x10) = 50000.0f;
+            *(float *)((unsigned char *)shape + 0x14) = 0.2f;
+            *(int *)((unsigned char *)shape + 0x20) = 100;
+            *(int *)((unsigned char *)shape + 0x1C) = zero;
+            *(void **)shape = (void *)sBoxShapeVtable;
+            *(float *)((unsigned char *)shape + 0x24) = x;
+            *(float *)((unsigned char *)shape + 0x28) = y;
+            *(float *)((unsigned char *)shape + 0x2C) = z;
+            *(int *)((unsigned char *)shape + 0x34) = zero;
+            *(float *)((unsigned char *)shape + 0x30) = 0.2f +
                 (float)((double (*)(float))mslSqrt)(x * x + y * y + z * z);
         }
-        appendMeasuredChild(dst, obj);
+        appendMeasuredChild(volume, shape);
         break;
     default:
         Abend_Log(str_collision_not_supported);
