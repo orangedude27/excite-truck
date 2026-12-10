@@ -61,7 +61,7 @@ extern f32 lbl_8055E3FC;
 extern f32 lbl_80561B38;
 extern f32 lbl_80561B3C;
 s32 MemStreamPtr_writeWord(s32, s32);
-s32 fn_8012F4AC(s32, void *, s32);
+s32 MemStreamPtr_write(s32, void *, s32);
 s32 fn_80179658(s32);
 __declspec(section ".data") extern u8 lbl_80430418;
 extern u32 jumptable_8033182C[];
@@ -402,7 +402,7 @@ void fn_80176948(void *chunk, s32 *outOffset) {
     s32 offset = lbl_8055E3CC;
     *outOffset = offset;
     MemStreamPtr_writeWord(lbl_8055E3E0, offset);
-    fn_8012F4AC(lbl_8055E3E0, chunk, *(s32 *)((char *)chunk + 4));
+    MemStreamPtr_write(lbl_8055E3E0, chunk, *(s32 *)((char *)chunk + 4));
     lbl_8055E3CC += fn_80179658(*(s32 *)chunk);
 }
 
