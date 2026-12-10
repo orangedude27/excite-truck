@@ -77,7 +77,7 @@ void *modPoolCreate(int slotCount, int maxActive, int loadStride) {
     }
 }
 
-int fn_801345A4(int, int);
+int loadPoolReleaseSlot(int, int);
 void loadPoolPoll(int);
 void Abend_Log(const char *, ...);
 extern char lbl_8034BCF0[]; /* "modpool: oldest_model is NULL (%d)" */
@@ -106,7 +106,7 @@ void modPoolEvictOldestModel(void *pool, int arg1) {
     while (i < *(int *)((char *)manager + 8)) {
         entry = (char *)*(void **)manager + offset;
         if (*(int *)((char *)entry + 0x38) == 3 &&
-            fn_801345A4(*(int *)((char *)manager + 4), *(int *)((char *)entry + 0x2C))) {
+            loadPoolReleaseSlot(*(int *)((char *)manager + 4), *(int *)((char *)entry + 0x2C))) {
             *(int *)((char *)entry + 0x38) = 0;
             *(int *)((char *)entry + 0x2C) = -1;
         }
