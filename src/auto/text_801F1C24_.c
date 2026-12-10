@@ -47,36 +47,38 @@ extern int lbl_8055B138;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 extern void PSVECCrossProduct(float *, float *, float *);
-int buildCameraBasis(void *arg0) {
-    /* Build a camera-facing orthonormal basis (right, up, forward) from the camera direction. */
+int buildCameraBasis(void *frame) {
+    /* Build a camera-facing orthonormal basis (right, up, forward) from the view matrix direction;
+       falls back to an axis-aligned right vector when the cross product is degenerate. */
     extern float lbl_80562F48;
     extern float lbl_80562F4C;
     struct Vec { float x, y, z; };
     struct Frame { struct Vec right, up, forward; };
-    struct Frame *basis = (struct Frame *)arg0;
+    struct Frame *basis = (struct Frame *)frame;
     char *camera;
-    float f1, f0, f2, cameraX;
+    /* Declaration order fixes float register allocation: negOne->f1, one->f0, zero->f2. */
+    float negOne, one, zero, cameraX;
 
     camera = (char *)DrawList_getCurrentMatrix();
-    f2 = lbl_80562F40;
-    f0 = lbl_80562F44;
-    *(volatile float *)&basis->up.x = f2;
-    f1 = lbl_80562F48;
-    *(volatile float *)&basis->up.y = f0;
-    basis->up.z = f2;
+    zero = lbl_80562F40;
+    one = lbl_80562F44;
+    *(volatile float *)&basis->up.x = zero;
+    negOne = lbl_80562F48;
+    *(volatile float *)&basis->up.y = one;
+    basis->up.z = zero;
     cameraX = *(float *)(camera + 0x18);
-    basis->forward.x = cameraX * f1;
-    basis->forward.y = *(float *)(camera + 0x1C) * f1;
-    basis->forward.z = *(float *)(camera + 0x20) * f1;
+    basis->forward.x = cameraX * negOne;
+    basis->forward.y = *(float *)(camera + 0x1C) * negOne;
+    basis->forward.z = *(float *)(camera + 0x20) * negOne;
     PSVECCrossProduct((float *)&basis->up, (float *)&basis->forward, (float *)&basis->right);
     if (PSVECDotProduct((float *)&basis->right, (float *)&basis->right) > lbl_80562F4C) {
         PSVECNormalize((float *)&basis->right, (float *)&basis->right);
     } else {
-        f2 = lbl_80562F40;
-        f1 = lbl_80562F44;
-        basis->right.y = f2;
-        basis->right.x = f1;
-        basis->right.z = f2;
+        zero = lbl_80562F40;
+        negOne = lbl_80562F44;
+        basis->right.y = zero;
+        basis->right.x = negOne;
+        basis->right.z = zero;
     }
     PSVECCrossProduct((float *)&basis->forward, (float *)&basis->right, (float *)&basis->up);
 }
