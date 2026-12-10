@@ -407,7 +407,7 @@ extern "C" s32 File_writeExact(s32 fileHandle, s32 buffer, s32 size) {
     return size == bytesWritten;
 }
 extern "C" int vsprintf(char *, const char *, va_list);
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Format `fmt` and its varargs into a 0x400-byte buffer and append the text to
    open file `fileHandle`; the special handle -0x29A instead prints the text
    through the default file system's print method. */
