@@ -2850,7 +2850,7 @@ void fn_801D77EC(void *list, unsigned int item) {
 #pragma cplusplus on
 extern "C" char lbl_803385D0[];
 #pragma cplusplus on
-extern "C" void addCollectableToEvent(void *event, void *collectable) {
+/* Adds a collectable node to an event's item list when its obstacle's "group_id" attribute matches the event's group. */ extern "C" void addCollectableToEvent(void *event, void *collectable) {
 #define kGroupIdKey lbl_803385D0
     struct Collectable {
         virtual void *getObstacle();
