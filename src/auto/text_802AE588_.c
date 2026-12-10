@@ -1065,7 +1065,7 @@ loop_107:
                         } while (var_r28 < 4);
                         fn_802AFF80(&sp20, 0);
                         fn_802AFF6C(&sp20);
-                        fn_802B13F8(lbl_8055F974, sp140, &sp20, fn_802B0130(temp_r26), temp_f21);
+                        finalizePoolRecord(lbl_8055F974, sp140, &sp20, fn_802B0130(temp_r26), temp_f21);
                         if ((var_r27 != 0) && ((fn_802B0130(temp_r26) < 8) || ((fn_802B0130(temp_r26) == 8) && (*(f32 *)((u8 *)(temp_r26) + (8)) > temp_f28)))) {
                             temp_r16 = fn_802B0118(sp140) * 4;
                             var_r15_3 = 0;

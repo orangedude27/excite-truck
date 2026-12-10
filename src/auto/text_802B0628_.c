@@ -537,7 +537,7 @@ int fn_802B127C(const void *arg0, const Vec3_802B *src) {
  * owner+0x934[index] (index = selector[2]&0x3F, or 0 for the mode>=4 special case),
  * carving a fresh node from gBlockPoolManager when the head node is missing or full.
  * On success writes {buffer, 0x18} to *outDesc, records the chain head at
- * owner+0xA38 (later shrunk/finalized by fn_802B13F8), and returns 1; 0 on failure. */
+ * owner+0xA38 (later shrunk/finalized by finalizePoolRecord), and returns 1; 0 on failure. */
 /* Reserves 0x18 units from the global block pool for one record, chaining a node into owner+0x934[index] and recording the head at owner+0xA38. */ int reservePoolRecord(void *owner, void *outDesc, void *selector, int mode) {
     typedef struct BlockNode {
         void *data;
@@ -609,7 +609,7 @@ int fn_802B127C(const void *arg0, const Vec3_802B *src) {
 }
 
 #pragma scheduling invalid_target
-void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
+void finalizePoolRecord(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
     typedef struct Node_802B {
         void *data;
         volatile int size;
