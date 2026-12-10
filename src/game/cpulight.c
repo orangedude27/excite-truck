@@ -35,7 +35,7 @@ extern int lbl_8055FD30;
 extern void gxInitRenderState(void);
 extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetBlendMode(int, int, int, int);
-extern unsigned char lbl_8055FEBA, lbl_8055FEB8;
+extern unsigned char gCpuLightMode, lbl_8055FEB8;
 extern signed char gCpuLightTexDirty;
 extern int gCpuLightCachedTevAlpha, gCpuLightNumTex;
 #pragma push
@@ -285,7 +285,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
  * batch; the first light of a chain replaces the framebuffer (dst=ZERO) while
  * later ones add to it (dst=ONE). Skipped in the second lighting mode. */
 void setCpuLightBlendMode(int replaceFramebuffer) {
-    if (lbl_8055FEBA != 0)
+    if (gCpuLightMode != 0)
         return;
     if (replaceFramebuffer != 0) {
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ZERO, GX_LO_NOOP);
@@ -302,7 +302,7 @@ void setCpuLightBlendMode(int replaceFramebuffer) {
  * pass, and then one of the two texture sets of gCpuLightTextures is bound to texmaps
  * 0-4: each entry is a texture wrapper whose first GXTexObj sits at +0x24 and
  * whose second one at +0x78. The first lighting mode binds the plain textures and
- * installs GXSetupFiveStageTevPipelineA; the second mode (lbl_8055FEBA) binds the
+ * installs GXSetupFiveStageTevPipelineA; the second mode (gCpuLightMode) binds the
  * set that includes the two extra textures, installs
  * GXSetupFiveStageTevPipelineB and turns the Z test off, because that mode
  * replays the batch a second time with colour writes off to fill the Z buffer. */
@@ -467,10 +467,10 @@ void fn_802DBECC(void) {
 }
 
 #pragma dont_inline on
-/* Reset the CPU-light GX vertex-array/pipeline state, then set the current lighting mode byte (lbl_8055FEBA). */
+/* Reset the CPU-light GX vertex-array/pipeline state, then set the current lighting mode byte (gCpuLightMode). */
 /* Reset the CPU-light GX state, then set the current lighting mode byte. */ void fn_802DBF00(signed char lightMode) {
     cpulightResetGxCache();
-    lbl_8055FEBA = lightMode;
+    gCpuLightMode = lightMode;
 }
 #pragma dont_inline reset
 typedef unsigned char u8;
@@ -484,7 +484,7 @@ extern void drawFifoTriangles(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetNumChans(int);
 extern void GXSetChanCtrl(int, int, int, int, int, int, int);
-extern u8 lbl_8055FEBA;
+extern u8 gCpuLightMode;
 extern u8 lbl_8055FEB8;
 extern int lbl_8055FD30, gCpuLightNumTex;
 extern signed char gCpuLightTexDirty;
@@ -497,7 +497,7 @@ extern void bindCpuLightPositionArray(int,int);
 extern void replayTriangleFanList(unsigned short *__restrict, int);
 extern void GXSetColorUpdate(int);
 extern void GXSetZMode(int,int,int);
-extern unsigned char lbl_8055FEBA;
+extern unsigned char gCpuLightMode;
 #pragma dont_inline on
 /* Reset per-frame render state: clear the CPU light tracking pointers
    (CpuLight_InvalidatePositionArray) and restore all TEV swap-mode selectors to their defaults
@@ -533,16 +533,16 @@ extern void GXBegin(int, int, unsigned short);
  * blend mode, points GX at the batch's position array and replays the list into
  * the FIFO.  `first` is the lowest light of a chain, which replaces the
  * framebuffer instead of adding to it; the light index is passed in unused.
- * In the second mode (lbl_8055FEBA) the list is replayed once more with colour
+ * In the second mode (gCpuLightMode) the list is replayed once more with colour
  * writes off and the Z test and Z write on, so the batch also fills the Z
  * buffer it was blended over. */
 /* DrawLitBillboardBatch: apply the lighting pipeline, blend mode and position array for one batch, then replay its triangle-fan list; in the second mode replay it again with color writes off to fill the Z buffer. */ void drawLitBillboardBatch(void* positions, s32 posCount, u16* list, s32 size, s32 first,
                  s32 light) {
-    setupCpuLightPass(lbl_8055FEBA);
+    setupCpuLightPass(gCpuLightMode);
     setCpuLightBlendMode(first);
     bindCpuLightPositionArray((int)positions, posCount);
     replayTriangleFanList(list, size);
-    if (lbl_8055FEBA != 0) {
+    if (gCpuLightMode != 0) {
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
         GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
         GXSetColorUpdate(GX_DISABLE);
