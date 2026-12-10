@@ -270,7 +270,7 @@ extern int fn_80028F94(char*, const char*, int);
 /* Boot option scan run by main() before anything else: hands the argument string to the option-name
  * table parser, then looks through it for "-interlude"/"/interlude" and turns on the interlude-mode
  * flag when it finds one. Always returns 1, so the boot continues either way. */
-int scanBootArguments(char* args) {
+/* Boot argument scan: parse the option table, then set the interlude flag when "-interlude" or "/interlude" appears; always returns 1. */ int scanBootArguments(char* args) {
     char* argPtr;
 
     if (args != NULL) {
