@@ -59,7 +59,7 @@ void fn_80177814(int *arg0)
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801778C0(void) {
+extern "C" void rebuildActiveObjectList(void) {
     /* Rebuild the compact array of active objects: scan the global object list,
        keeping an entry only when both of its virtual enable checks pass, and
        store survivors in activeObjectList with their count in activeObjectCount. */
@@ -329,7 +329,7 @@ void fn_80134B50(void);
 void refreshNextObjectBasis(void);
 void fn_80177EE4(void);
 void fn_8017FF4C(float);
-void fn_801778C0(void);
+void rebuildActiveObjectList(void);
 void fn_801E22D0(void *, int);
 void updateSoundAndEffects(void);
 void fn_801E1E64(void);
@@ -438,7 +438,7 @@ void fn_80177F40(void)
     *((int *) (base + 0x22E8)) = 0;
     fn_80177EE4();
     fn_8017FF4C(lbl_80561B60);
-    fn_801778C0();
+    rebuildActiveObjectList();
     if (!other)
     {
       fn_801E22D0(base + 0x3B30, activeObjectCount);
