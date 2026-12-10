@@ -1097,7 +1097,7 @@ extern void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-void fn_80232D3C(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
+void drawTextLineFlags(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
     /* Adjust color via debug hook, then draw text with default extra spacing when non-empty. */
     s32 adjustedColor = color;
 
@@ -1405,7 +1405,7 @@ void drawTextf(s32 x, s32 y, s32 color, s32 param, const char *fmt, f32 scaleX, 
 
     va_start(args, alpha);
     vsprintf(textBuffer, fmt, args);
-    fn_80232D3C((u8 *)textBuffer, x, y, color, param, scaleX, scaleY, unkF3, unkF2, alpha);
+    drawTextLineFlags((u8 *)textBuffer, x, y, color, param, scaleX, scaleY, unkF3, unkF2, alpha);
 }
 #pragma pop
 
