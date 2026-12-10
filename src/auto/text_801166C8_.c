@@ -4548,7 +4548,7 @@ void fn_8011CD90(s32 objectBase, s32 bitReader, s32 workBuffer) {
 }
 
 const u8 lbl_80561208[] = {0x04, 0x08, 0x0C, 0x20};
-void fn_8011CE18(void *arg0, void *arg1) {
+void decodeRunLengthBandBlock(void *arg0, void *arg1) {
     u32 *bits;
     u32 value, bitCount, available, count, code, len, s, w;
     u32 indexBits;
