@@ -89,7 +89,7 @@ extern void fn_801AE5AC(void);
 extern void fn_8017EC30(void);
 extern void fn_801E1D2C(void);
 extern void fn_801777C0(void);
-extern void fn_8017779C(void);
+extern void notifyPhysicsListeners(void);
 extern void armPhysicsFadeIn(void);
 extern s32 allocMixerVolumeHandle(s32);
 extern s32 lbl_8055E3DC;
@@ -271,7 +271,7 @@ loop_test:
     sPhysicsState = 3;
     armPhysicsFadeIn();
     sPhysicsMixerHandle = allocMixerVolumeHandle((s32)&lbl_8055A2F8);
-    fn_8017779C();
+    notifyPhysicsListeners();
 }
 #pragma scheduling on
 extern char lbl_803315E8[];
@@ -974,7 +974,7 @@ extern "C" void fn_80177608(void* listener) {
 
 extern "C" void fn_80177618(int* listener) {
     /* Physics-listener fan-out invoker: call the listener's 2nd virtual method
-       (vtable +0xC). fn_8017779C passes this to fn_80177658 to run that slot
+       (vtable +0xC). notifyPhysicsListeners passes this to fn_80177658 to run that slot
        on every registered listener. */
     struct Dummy {
         virtual void f0();
@@ -1076,7 +1076,7 @@ void fn_80177790(void) { fn_80177658((void *)fn_80177608); }
 #pragma small_data off
 /* Runs the slot-1 virtual method on every registered listener by handing the
    fan-out callback fn_80177618 to the per-listener iteration helper. */
-void fn_8017779C(void) { fn_80177658((void *)fn_80177618); }
+void notifyPhysicsListeners(void) { fn_80177658((void *)fn_80177618); }
 /* Runs the slot-2 virtual method on every registered listener by handing the
    fan-out callback fn_80177628 to the per-listener iteration helper. */
 void fn_801777A8(void) { fn_80177658(&fn_80177628); }
