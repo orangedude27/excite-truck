@@ -964,7 +964,7 @@ extern int lbl_805600C0;
 extern int lbl_8055D26C;
 extern void *memset(void *, int, int);
 #pragma use_lmw_stmw off
-int fn_802EB7D4(void *arg0, int arg1, int arg2) {
+int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
     int elem = *(volatile int *)&lbl_8055D26C;
     int writePos = *(volatile int *)&lbl_805600B8;
     int bytes;
@@ -1041,7 +1041,7 @@ int fn_802EB7D4(void *arg0, int arg1, int arg2) {
             if (((volatile int *)&lbl_805600B0)[arg2] >= lbl_805600A4) {
                 ((volatile int *)&lbl_805600B0)[arg2] = 0;
                 if (arg1 > countBytes) {
-                    fn_802EB7D4((char *)arg0 + countBytes, arg1 - countBytes, arg2);
+                    readPcmStreamSamples((char *)arg0 + countBytes, arg1 - countBytes, arg2);
                 }
             }
             goto done;
@@ -1119,7 +1119,7 @@ void initMp3Music(void)
   extern void KERNEL_AddResetCallback();
   extern void OSResumeThread(void *);
   extern void addBgCallback();
-  extern int fn_802EB7D4();
+  extern int readPcmStreamSamples();
   extern void fn_802EAB28(void);
   extern void fn_802E9EB8(void);
   int i;
@@ -1141,7 +1141,7 @@ void initMp3Music(void)
   do
   {
     *((volatile int *) (((char *) (&lbl_805600B0)) + off)) = 0;
-    *((volatile int *) (((char *) (&spuStreamSlots)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, fn_802EB7D4, i);
+    *((volatile int *) (((char *) (&spuStreamSlots)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, readPcmStreamSamples, i);
     *((volatile int *) (((char *) (&spuChannelSlots)) + off)) = spuChannelAllocate();
     if (i == 0)
     {
