@@ -3847,7 +3847,7 @@ extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-void drawPuddleBeams(register void *arg0) {
+/* Draw a vertical beam through every active puddle item on the actor's item list (offsets 0x220/0x224); the beam colour comes from puddleBeamColor. */ void drawPuddleBeams(register void *actor) {
     extern s32 getCurrentPlayerIndex(void);
     extern s32 GetPlayerCarIndex(s32);
     extern void drawSolidBeam(void *, void *, s32, f32);
@@ -3861,7 +3861,7 @@ void drawPuddleBeams(register void *arg0) {
         u8 active;
     };
     s32 index = GetPlayerCarIndex(getCurrentPlayerIndex());
-    s32 *stateEntry = (s32 *)(index * 0xC0 + (s32)arg0 + 0x9E4);
+    s32 *stateEntry = (s32 *)(index * 0xC0 + (s32)actor + 0x9E4);
     s32 color;
     s32 i;
     s32 animateColors;
@@ -3875,8 +3875,8 @@ void drawPuddleBeams(register void *arg0) {
         }
     }
     color = puddleBeamColor;
-    for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x224); i++) {
-        struct Item *item = (*(struct Item ***)((u8 *)arg0 + 0x220))[i];
+    for (i = 0; i < *(s32 *)((u8 *)actor + 0x224); i++) {
+        struct Item *item = (*(struct Item ***)((u8 *)actor + 0x220))[i];
         if (item->active != 0) {
             struct Vec3 to;
             struct Vec3 from;
