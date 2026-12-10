@@ -1389,21 +1389,25 @@ void AXOutNewFrame(u32 baseCycles) {
 
 #undef profile
 }
-/* Initialize/tick the audio/DSP path: capture start time on first entry,
- * transition state (reset + AXOutNewFrame or assert DSP task), and
- * advance the AI DMA buffer ring when enabled. */
+/* AI (audio interface) interrupt callback of the AX output path: when idle it
+ * (re)stamps the frame-start time, then either runs one output frame here (DSP
+ * task up) or asserts the DSP task and waits for the DSP to take over; in ring
+ * mode it also hands the next 0x180-byte DMA block to the AI engine. */
 void AXOutAiCallback(void) {
+    #define AX_OUT_DSP_IDLE     0U  /* idle: capture the frame-start time */
+    #define AX_OUT_DSP_UP       1U  /* DSP task up: run the frame in the callback */
+    #define AX_OUT_DSP_WAITING  2U  /* task asserted: waiting for the DSP to take it */
     u64 time;
     if ((s32)AXOutDspState == 0) {
         time = OSGetTime();
         AXOutFrameTimeLo = (u32)time;
         AXOutFrameTimeHi = (u32)(time >> 32);
     }
-    if (AXOutDspState == 1U) {
-        AXOutDspState = 0;
+    if (AXOutDspState == AX_OUT_DSP_UP) {
+        AXOutDspState = AX_OUT_DSP_IDLE;
         AXOutNewFrame(0);
     } else {
-        AXOutDspState = 2;
+        AXOutDspState = AX_OUT_DSP_WAITING;
         DSPAssertTask(AXDspTask);
     }
     if (AXOutputRingMode == 1U) {
@@ -1411,6 +1415,9 @@ void AXOutAiCallback(void) {
         AXOutDmaBufIndex += 1;
         AXOutDmaBufIndex %= 3;
     }
+    #undef AX_OUT_DSP_IDLE
+    #undef AX_OUT_DSP_UP
+    #undef AX_OUT_DSP_WAITING
 }
 
 extern s32 lbl_8055D770;
