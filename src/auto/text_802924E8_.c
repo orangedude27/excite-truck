@@ -290,7 +290,6 @@ int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     }
     return (int)ptr;
 }
-#pragma cplusplus reset
 extern int buildChunkSys(int, int, int, int, int, int);
 /* Creates a fresh chunk (no parent) of the requested type via the subsystem
  * dispatcher buildChunkSys, forwarding the data pointer and init parameters. */
