@@ -4072,7 +4072,7 @@ extern "C" void fn_80143128(u8 *obj) {
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void fn_80143138(u8 *self, u8 *out) {
+extern "C" void fillZoneEntrySummary(u8 *self, u8 *out) {
     class TObj10Local {
     public:
         virtual void d0();
