@@ -683,7 +683,10 @@ void createRaceResultTables(Src *arg0)
 #pragma pop
 extern void deleteRecordMgr(int);
 extern void freeNewArrayBlock(void *);
-extern void fn_80128668();
+  /* fn_80128668: frees a C++ new object from ring allocation source id 3 (tail-call to
+     MemFreeRing(obj, 3)). Rename to freeRingNewObject is blocked: a stale index references
+     a non-existent build target text_800D86F0.o, so rename_symbol cannot rebuild. */
+  extern void fn_80128668();
 /* Heap-backed end-of-race tables: gCarLapTable (the car-lap-table slot array),
    gRaceResultTable, gRecordMgr and gResultsReady are allocated by
    createRaceResultTables and released by destroyRaceResultTables below. */
