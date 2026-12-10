@@ -8685,35 +8685,36 @@ extern "C" void *fn_80226F00(void *self, s32 shouldDelete) {
 }
 
 extern "C" void drawPictureWidget(void *arg0) {
-    /* Renders/transforms this UI element when its drawable and index are valid,
-       optionally bracketing with a temporary matrix/state when flag is set. */
-    struct Widget {
+    /* Virtual draw for the picture widget: optionally push a temporary UI context
+       built from the widget's matrix context, convert the box to screen-centre
+       coordinates, and draw the selected picture from its art set scaled. */
+    struct PictureWidget {
         u8 pad0[4];
         s32 width;
         s32 height;
         u8 pad1[0x238];
-        void *drawable;
+        void *artSet;
         f32 x;
         f32 y;
-        f32 scaleZ;
-        f32 scaleW;
-        s32 index;
-        s32 matrixValue;
-        u8 useMatrix;
+        f32 heightScale;
+        f32 widthScale;
+        s32 pictureIndex;
+        s32 matrixContext;
+        u8 hasMatrix;
     };
     u8 matrixScratch[0x40];
-    Widget *widget = (Widget *)arg0;
+    PictureWidget *widget = (PictureWidget *)arg0;
 
-    if (widget->useMatrix != 0) {
-        UIContext_combine(matrixScratch, widget->matrixValue, getCurrentUIContext());
+    if (widget->hasMatrix != 0) {
+        UIContext_combine(matrixScratch, widget->matrixContext, getCurrentUIContext());
         pushUIContext(matrixScratch);
     }
     screenToCentered(&widget->x, &widget->y, widget->width, widget->height);
-    if (widget->drawable != 0 && widget->index >= 0 && widget->index < 0xF) {
-        drawPictureScaled((s32)widget->drawable, widget->index, -1,
-                    widget->x, widget->y, zeroScalar, widget->scaleW, widget->scaleZ);
+    if (widget->artSet != 0 && widget->pictureIndex >= 0 && widget->pictureIndex < 0xF) {
+        drawPictureScaled((s32)widget->artSet, widget->pictureIndex, -1,
+                    widget->x, widget->y, zeroScalar, widget->widthScale, widget->heightScale);
     }
-    if (widget->useMatrix != 0) {
+    if (widget->hasMatrix != 0) {
         popUIContext();
     }
 }
