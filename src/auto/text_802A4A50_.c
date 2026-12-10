@@ -138,33 +138,13 @@ static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
         dst[1] = z * m21 + (x * m01 + y * m11);
         dst[2] = z * m22 + (x * m02 + y * m12);
     } else {
-        {
-            f32 m3 = m[3];
-            f32 y0 = src[1] * m3;
-            f32 m0 = m[0];
-            f32 x0 = src[0] * m0;
-            f32 m6 = m[6];
-            f32 z0 = src[2] * m6;
-            dst[0] = z0 + (x0 + y0);
-        }
-        {
-            f32 m4 = m[4];
-            f32 y1 = src[1] * m4;
-            f32 m1 = m[1];
-            f32 x1 = src[0] * m1;
-            f32 m7 = m[7];
-            f32 z1 = src[2] * m7;
-            dst[1] = z1 + (x1 + y1);
-        }
-        {
-            f32 m5 = m[5];
-            f32 y2 = src[1] * m5;
-            f32 m2 = m[2];
-            f32 x2 = src[0] * m2;
-            f32 m8 = m[8];
-            f32 z2 = src[2] * m8;
-            dst[2] = z2 + (x2 + y2);
-        }
+        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m00 = m[0]; m20 = m[6];
+        dst[0] = src[2] * m20 + (src[0] * m00 + src[1] * m10);
+        m11 = m[4]; m01 = m[1]; m21 = m[7];
+        dst[1] = src[2] * m21 + (src[0] * m01 + src[1] * m11);
+        m12 = m[5]; m02 = m[2]; m22 = m[8];
+        dst[2] = src[2] * m22 + (src[0] * m02 + src[1] * m12);
     }
 }
 extern f32 __fabsf(f32);
