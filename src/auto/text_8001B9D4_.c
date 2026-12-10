@@ -317,7 +317,7 @@ void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s3
         record->entries = &gEmptyStatTableSentinel;
         record->found = 0;
     }
-    record->value = *(s32 *)((u8 *)*(void **)(base + 0x18) + *(s32 *)(base + 0xC) * 0xC + 8);
+    record->value = *(s32 *)((u8 *)record->entries + record->entryIndex * 0xC + 8);
     record->changed = 0;
     return recordArg;
 }
