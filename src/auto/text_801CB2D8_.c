@@ -1230,7 +1230,13 @@ extern f32 lbl_80562A0C;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void pushAwardsStatInt(int arg0, int arg1, int arg2) {
+extern "C" void pushAwardsStatInt(int statType, int carIndex, int count) {
+    /* Push an integer stat value of statType for a car into the award stat handler
+     * (sStatHandler): after the unavailable/paused and car-status checks, scan the
+     * stat array for a slot whose type is statType (panicking "Awards: can't find
+     * stat info for type %d!" when none), set the value through that stat object's
+     * virtual setter v1(int), and when it is accepted restart or allocate a
+     * 3-second award display node from the node pool and flag the HUD object. */
     struct StatNode {
         u8 active;
         u8 fading;
@@ -1262,10 +1268,10 @@ extern "C" void pushAwardsStatInt(int arg0, int arg1, int arg2) {
     if (handler->paused != 0) {
         return;
     }
-    u8 *car = ((u8 *(*)(s32))getCarRecord)(arg1);
-    s32 slot = (car[0] != 0) ? (car[0xB4] & 3) : -1;
-    s32 blocked = (slot >= 0) ? handler->player[slot] : 1;
-    if (blocked != 0) {
+    u8 *carRecord = ((u8 *(*)(s32))getCarRecord)(carIndex);
+    s32 playerSlot = (carRecord[0] != 0) ? (carRecord[0xB4] & 3) : -1;
+    s32 playerStatus = (playerSlot >= 0) ? handler->player[playerSlot] : 1;
+    if (playerStatus != 0) {
         return;
     }
 
@@ -1275,7 +1281,7 @@ extern "C" void pushAwardsStatInt(int arg0, int arg1, int arg2) {
     idx = 0;
     offset = 0;
     while (idx < handler->entryCount) {
-        switch (awardStatMatches(*(int **)((u8 *)handler->entries + offset), arg0)) {
+        switch (awardStatMatches(*(int **)((u8 *)handler->entries + offset), statType)) {
         case 0:
             offset += 4;
             idx++;
@@ -1287,14 +1293,14 @@ extern "C" void pushAwardsStatInt(int arg0, int arg1, int arg2) {
     idx = -1;
 found:
     if (idx < 0) {
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_80337CA0, arg0);
+        ((void (*)(const char *, ...))Abend_Panic)(lbl_80337CA0, statType);
     }
 
     stat = handler->entries[idx];
     if (stat == 0) {
         return;
     }
-    if (((Dummy_801CCDAC *)stat)->v1(arg2) == 0) {
+    if (((Dummy_801CCDAC *)stat)->v1(count) == 0) {
         return;
     }
 
