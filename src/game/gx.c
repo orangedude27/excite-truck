@@ -707,9 +707,6 @@ void fn_802CF600(void) {
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
     extern void Abend_Log(const char *, ...);
-    int zero = 0;
-    int negative;
-    char *base = gxMessageStrings;
     void *buffer;
     int size;
     lbl_8055FD7C = 0;
@@ -729,24 +726,24 @@ void fn_802CF600(void) {
     fn_80127468();
     fn_801282EC(0x20);
     fn_801282F4();
-    gGxDynamicData = (unsigned long)operatorNewArray((void *)0x177000, base + 0x2A4);
+    gGxDynamicData = (unsigned long)operatorNewArray((void *)0x177000, gxMessageStrings + 0x2A4);
     lbl_8055FD94 = 0;
-    buffer = operatorNewArray((void *)0x26010, base + 0x2B0);
+    buffer = operatorNewArray((void *)0x26010, gxMessageStrings + 0x2B0);
     gGxRecordTable = constructNewArray(buffer, fn_802CF830, 0, 0x4C, 0x800);
     lbl_8055FDAC = 0;
     fn_802D8D1C();
     fn_80127468();
-    gGxWorkMemory = operatorNewArray((void *)0x300000, base + 0x2BC);
+    gGxWorkMemory = operatorNewArray((void *)0x300000, gxMessageStrings + 0x2BC);
     gGxInitResult = GXInit((int)gGxWorkMemory, 0x300000);
     drVertexFormatCacheInit();
     fn_802CF850();
     fn_80127468();
-    Abend_Log(base + 0x2C8);
+    Abend_Log(gxMessageStrings + 0x2C8);
     gxSetViewportFromRenderTarget();
-    Abend_Log(base + 0x2E0);
+    Abend_Log(gxMessageStrings + 0x2E0);
     fn_80127468();
     HomeMenu_endFrame();
-    Abend_Log(base + 0x2FC);
+    Abend_Log(gxMessageStrings + 0x2FC);
     fn_80127468();
     ((void (*)(void))gxRegisterResetCallback)();
     fn_802DACD4();
@@ -756,11 +753,10 @@ void fn_802CF600(void) {
     BoneHandleAlloc_init();
     fn_802CFF5C((void *)0x17);
     fn_802CFFA4(lbl_8055FD0A);
-    negative = -1;
-    gGxDirtyStateMask = (void *)negative;
+    gGxDirtyStateMask = (void *)-1;
     size = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
     fn_801282EC(0x20);
-    buffer = operatorNewArray((void *)size, base + 0x30C);
+    buffer = operatorNewArray((void *)size, gxMessageStrings + 0x30C);
 #pragma small_data off
     gGxScreenTexBuffer = (unsigned long)buffer;
     GXInitTexObj(&gGxScreenTexBuffer + 1, buffer, 0x280, 0x1C0, 1, 0, 0, 0);
@@ -769,12 +765,12 @@ void fn_802CF600(void) {
     GXLoadLightObjIndx(gxDrawDoneCallback);
     fn_802D37E4();
     createBlurTexture();
-    lbl_8055FD40 = negative;
+    lbl_8055FD40 = -1;
     fn_80127468();
     addBgCallback(monitorDvdDriveAndPower, &lbl_8055D104);
     drawLoadingScreen();
-    lbl_8055FD48 = zero;
-    VISetBlack(zero);
+    lbl_8055FD48 = 0;
+    VISetBlack(0);
     VIFlush();
 }
 #pragma dont_inline on
@@ -1636,7 +1632,7 @@ void requestScreenshot(char *arg0, int arg1)
   extern unsigned long tileCaptureIndex;
   extern int gTileGridWidth;
   extern int gTileGridHeight;
-  extern signed char lbl_8055FD90;
+  extern signed char tileCaptureActive;
   extern unsigned char lbl_804C9830[];
   extern int gXfbBlock[];
   extern char lbl_8034C0EC[];
@@ -1652,7 +1648,7 @@ void requestScreenshot(char *arg0, int arg1)
     tileCaptureIndex = gTileGridWidth * gTileGridHeight;
     return;
   }
-  lbl_8055FD90 = 1;
+  tileCaptureActive = 1;
   dst = lbl_804C9830;
   count = 0x100;
   goto copy;
@@ -1688,7 +1684,7 @@ extern int GXSetCullMode(int);
 extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 extern int gTileGridWidth;
 extern int gTileGridHeight;
-extern signed char lbl_8055FD90;
+extern signed char tileCaptureActive;
 extern unsigned char gTileGridMode;
 extern int lbl_8055D10C;
 extern int lbl_8055FDC0;
@@ -1782,9 +1778,9 @@ void fn_802D09E8(void) {
     char *base = gxMessageStrings;
     int temp_r0, div, rem, val;
     union { double d; unsigned int w[2]; } cvt;
-    if ((unsigned char)lbl_8055FD90 == 0) return;
+    if ((unsigned char)tileCaptureActive == 0) return;
     if ((long)tileCaptureIndex < 0) {
-        lbl_8055FD90 = 0;
+        tileCaptureActive = 0;
         ((void (*)(void))fn_802D09E4)();
         return;
     }
@@ -1797,7 +1793,7 @@ void fn_802D09E8(void) {
             lbl_8055D10C = r;
             if (r == -1) {
                 Abend_Log(base + 0x428, lbl_804C9830);
-                lbl_8055FD90 = 0;
+                tileCaptureActive = 0;
                 tileCaptureIndex = -1;
                 return;
             }
@@ -1818,7 +1814,7 @@ void fn_802D09E8(void) {
             tileCaptureIndex++;
         }
         if ((long)tileCaptureIndex >= (long)(gTileGridWidth * gTileGridHeight)) {
-            lbl_8055FD90 = 0;
+            tileCaptureActive = 0;
             tileCaptureIndex = -1;
             closeFileHandle(&lbl_8055D10C);
             lbl_8055D10C = -1;
