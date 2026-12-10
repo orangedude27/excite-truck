@@ -862,37 +862,37 @@ void *getRaceResultByIndex(int index) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Populate a competitor summary buffer with count and per-entry result ids/states (skipped if blocked). */
-void buildCompetitorSummary(void *output) {
-    void *base = output;
+/* Fill a competitor summary buffer (count header + 0x14-byte entries with each race result's placing, -1 when missing); skipped when the arena-event query or the deity-slot table build reports nonzero. */ void buildCompetitorSummary(void *output) {
+    void *summary = output;
     char *entry;
     int count;
-    register int i;
+    register int index;
     register int zero;
-    register int minusOne;
+    register int missingPlacing;
 
     if (fn_801B8728() != 0)
         goto done;
-    if (fn_801B2C70(base) != 0)
+    if (fn_801B2C70(summary) != 0)
         goto done;
 
     count = lbl_80435780[0x3C0 / 4];
     zero = 0;
-    *(int *)base = count;
-    entry = (char *)base + 0x10;
-    *(int *)((char *)base + 4) = zero;
-    minusOne = -1;
-    *((signed char *)base + 0xC) = zero;
-    *((signed char *)base + 0xD) = 1;
-    i = 0;
+    *(int *)summary = count;
+    entry = (char *)summary + 0x10;
+    *(int *)((char *)summary + 4) = zero;
+    missingPlacing = -1;
+    *((signed char *)summary + 0xC) = zero;
+    *((signed char *)summary + 0xD) = 1;
+    index = 0;
 
-    for (; i < count; entry += 0x14, i++) {
-        void *item = getRaceResultByIndex(i);
+    for (; index < count; entry += 0x14, index++) {
+        void *item = getRaceResultByIndex(index);
         if (item != 0) {
             *(int *)(entry + 4) = *(short *)((char *)item + 0xC);
             *(int *)(entry + 8) = zero;
             entry[0x10] = zero;
         } else {
-            *(int *)(entry + 4) = minusOne;
+            *(int *)(entry + 4) = missingPlacing;
             *(int *)(entry + 8) = zero;
             entry[0x10] = zero;
         }
