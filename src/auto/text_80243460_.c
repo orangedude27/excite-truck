@@ -82,8 +82,8 @@ void fn_80243470(void* child) {
 }
 
 #pragma dont_inline on
-/* MenuTable entry count: number of used entries in a menu-table group, i.e.
- * the entries up to (but not including) the first one with a null label. */
+/* Count the used entries in a menu-table group: entries up to the first one
+ * with a null label (at most 16). */
 s32 getMenuTableEntryCount(s32 group) {
     #pragma scheduling 603
     MenuTableEntry *entry = MENU_TABLE[group];
