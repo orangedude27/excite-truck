@@ -4,7 +4,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern f32 getTextWidth(s32, char *, f32);
 extern s32 lbl_8055F04C;
 extern s32 lbl_8055F070;
@@ -634,7 +634,7 @@ extern void fn_80233E34(s32 *, s32, s32);
 extern void fn_80233EBC(void);
 extern void drawGlyphQuad(void *, s32, f32, f32, f32, f32, f32, f32);
 #pragma opt_peephole off
-void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5)
+void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5)
 {
   s32 sp14;
   f32 sp10;
@@ -1061,22 +1061,22 @@ void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32
     /* Let the debug hook adjust the color, then render with default extra spacing when text is non-empty. */
     debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
-        fn_80232040((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
+        drawTextLineCore((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
     }
 }
 
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-/* Measures string width/spacing and draws it (via fn_80232040) when non-empty, after adjusting arg2 via debugHookTextColor. */
-/* Draw one line of text justified to a fixed width: spread (lineWidth - measured width) over the string's characters as extra letter spacing, then draw it (via fn_80232040) when it is not empty. */ void drawJustifiedTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 lineWidth, f32 spacing, f32 alpha) {
+/* Measures string width/spacing and draws it (via drawTextLineCore) when non-empty, after adjusting arg2 via debugHookTextColor. */
+/* Draw one line of text justified to a fixed width: spread (lineWidth - measured width) over the string's characters as extra letter spacing, then draw it (via drawTextLineCore) when it is not empty. */ void drawJustifiedTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 lineWidth, f32 spacing, f32 alpha) {
     s32 adjustedColor = color;
     f32 justifySpacing = lineWidth - scaleY * getTextWidth(font, text, alpha);
 
     justifySpacing /= (f32)strlen(text);
     debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
-        fn_80232040((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, justifySpacing);
+        drawTextLineCore((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, justifySpacing);
     }
 }
 #pragma pop
@@ -1087,7 +1087,7 @@ void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32
 extern int vsprintf(char *, const char *, va_list);
 extern f32 lbl_8056368C;
 extern f32 f32OneAlt;
-extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void applyTextAlignmentOffset(u8 *arg0, u8 *arg1, f32 *arg2, f32 *arg3, s32 arg4, f32 farg0, f32 farg1);
@@ -1103,7 +1103,7 @@ extern void DrawList_RestoreNormalMode(void);
 
     debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
-        fn_80232040(text, font, adjustedColor, x, flags, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
+        drawTextLineCore(text, font, adjustedColor, x, flags, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
     }
 }
 #pragma push
@@ -1349,7 +1349,7 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
 #pragma scheduling reset
 extern void fn_8022C8B98(void);
 extern s32 gCurrentDrawColor;
-extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern void drawText(u8 *, s32, s32, s32, f32, f32, f32);
 /* Draw text at (x, y) using the given font, with no picture, default color, and no extra offset. */
 void fn_802335F0(u8 *text, s32 font, f32 x, f32 y) {
@@ -1366,7 +1366,7 @@ void drawText(u8 *text, s32 font, s32 color, s32 lineSpacing, f32 x, f32 y, f32 
     colorValue = color;
     debugHookTextColor(&colorValue);
     if ((s8)*text != 0) {
-        fn_80232040(text, font, colorValue, lineSpacing, 0, x, y, f32OneAlt, z, f32OneAlt, lbl_8056368C);
+        drawTextLineCore(text, font, colorValue, lineSpacing, 0, x, y, f32OneAlt, z, f32OneAlt, lbl_8056368C);
     }
 }
 #pragma pop
