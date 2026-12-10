@@ -966,29 +966,35 @@ extern void fn_801176FC(s32, void *);
     }
 }
 
-/* InitSimpleHeap: register the best-fit alloc/free callbacks, allocate 0x600000 bytes of backing memory and a heap-head node, then link them into one aligned free block as the initial heap. */ void initSimpleHeap(void) {
-    void *heapHead;
+/* Initialize the global SimpleHeap: install simpleHeapAlloc/simpleHeapFree as the
+   memory hooks (fn_80119214) and hand the same pair to the Bink-layer registration
+   (fn_80116E54 via fn_8011A168), set the pending heap allocation size to 0x80 and
+   pick the secondary ring (fn_801282EC/fn_801282F4), then allocate the 0x600000-byte
+   backing memory ("bmemory") and the 0x10-byte heap header ("bheap") and link the
+   backing memory in as the heap's single free block, alignment mask 0x1F. */
+void initSimpleHeap(void) {
+    SimpleHeap *heap;
     fn_80119214((void *)simpleHeapAlloc, (void *)simpleHeapFree);
     fn_80116E54(&fn_8011A168, &sSimpleHeapHooks);
     fn_801282EC(0x80);
     fn_801282F4();
     gSimpleHeapMem = operatorNewArray(0x600000, &sBMemTag);
-    heapHead = ((void *(*)(u32, void *))operatorNew)(0x10, &sBHeapTag);
-    if (heapHead != 0) {
-        register void *freeBlock = gSimpleHeapMem;
-        *(u32 *)((char *)heapHead + 0xC) = 0;
-        *(u32 *)((char *)heapHead + 4) = 0x1F;
-        *(u32 *)freeBlock = 0xABCFEED0;
-        *(u32 *)((char *)freeBlock + 8) = 0;
+    heap = (SimpleHeap *)((void *(*)(u32, void *))operatorNew)(0x10, &sBHeapTag);
+    if (heap != 0) {
+        register SimpleHeapBlock *freeBlock = (SimpleHeapBlock *)gSimpleHeapMem;
+        heap->allocList = 0;
+        heap->alignMask = 0x1F;
+        freeBlock->magic = 0xABCFEED0;
+        freeBlock->next = 0;
         {
-            u32 align = *(u32 *)((char *)heapHead + 4);
-            *(u32 *)((char *)freeBlock + 4) = 0x600000 - ((align + 0x10) & ~align);
+            u32 align = heap->alignMask;
+            freeBlock->size = 0x600000 - ((align + 0x10) & ~align);
         }
-        *(void **)((char *)freeBlock + 0xC) = heapHead;
-        *(void **)((char *)heapHead + 8) = freeBlock;
-        *(u8 *)heapHead = 1;
+        freeBlock->heap = heap;
+        heap->freeList = freeBlock;
+        heap->enabled = 1;
     }
-    gSimpleHeap = heapHead;
+    gSimpleHeap = heap;
 }
 
 /* Destroy the global SimpleHeap (gSimpleHeap): if blocks are still handed out, dump
