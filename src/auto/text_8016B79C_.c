@@ -1176,7 +1176,7 @@ void initInlineItemList(void *list) {
  * 0x1B4-byte singleton built by createRingChallengeMaster under the heap name "ringchalmaster"
  * (gRingChallengeStrings + 0x20).  Its ring-set controller sub-object starts at +0x30
  * (constructed by constructRingSetController), so the fields below are that sub-object's
- * +0x18 .. +0x44; the same sub-object is what refreshRingSetMapMarker / fn_8016DFB8 /
+ * +0x18 .. +0x44; the same sub-object is what refreshRingSetMapMarker / resetRingSetModels /
  * fn_8016E06C / resetChallengeSetEntry are handed directly.
  *   +0x48  ring-set list: pointer to the array of 0x14-byte ring-set entries
  *   +0x50  map "mapgems.art" object the marker is drawn on
@@ -1479,7 +1479,7 @@ extern s32 fn_8016DD98(void *);
 extern s32 fn_8016DE08(void *);
 extern s32 fn_8016DE10(s32 *, s32);
 extern void fn_8016E06C(void *);
-extern void fn_8016DFB8(void *);
+extern void resetRingSetModels(void *);
 extern void refreshRingSetMapMarker(void *);
 extern void fn_8016E118(void *);
 extern void fn_8016E15C(void *);
@@ -1537,7 +1537,7 @@ extern void fn_8016E15C();
     entryIdx = M2C_FIELD(obj, s32 *, 0x5C);
     if (entryIdx >= 0 && entryIdx < M2C_FIELD(obj, s32 *, 0x68)) {
         fn_8016E06C((u8 *) obj + 0x30);
-        fn_8016DFB8((u8 *) obj + 0x30);
+        resetRingSetModels((u8 *) obj + 0x30);
         refreshRingSetMapMarker((u8 *) obj + 0x30);
     }
     for (j = 0; j < fn_8016DE08(M2C_FIELD(obj, void **, 0x4C)); j++) {
@@ -1679,7 +1679,7 @@ extern f32 sCurrentGameTime;
 extern f32 lbl_80561998;
 extern void fn_8001B450(s32);
 extern void setPooledObjectFlag(void *, s8);
-void fn_8016DFB8(void *object) {
+void resetRingSetModels(void *object) {
     /* Formats a mode-specific label for this object's value (+0x2C) based on its
        display mode (+0x44): modes 0/1/2 use format strings at gRingChallengeStrings+0x264/
        0x270/0x27C, any other logs the error string at +0x288, then passes the
@@ -3070,7 +3070,7 @@ extern "C" void fn_80170414(void *arg0) {
                     temp_r3_3 = countGroupEntriesPassed(&sp8, fn_80170E78((void *)temp_r22));
                     if ((temp_r3_3 == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) == 0)) {
                         (*(u8 *)((char *)(arg0) + 0x7A)) = 1U;
-                        fn_8016DFB8((u8 *)arg0 + 0x30);
+                        resetRingSetModels((u8 *)arg0 + 0x30);
                     }
                     if (((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0) && ((s32) (*(s32 *)((char *)(arg0) + 0x54)) == -1)) {
                         refreshRingSetMapMarker((u8 *)arg0 + 0x30);
