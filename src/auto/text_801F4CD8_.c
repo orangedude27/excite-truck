@@ -1814,7 +1814,6 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
     void *temp_r29;
     void *sp8[0x1A];
     void **allocated;
-    register void * volatile copy4;
 
     temp_r30 = ((void *(*)(void *))findParamObject)(arg1);
     if (temp_r30 == 0) {
@@ -1828,23 +1827,21 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
             lbl_8055EC10, sp8, temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC1C == 0) {
             allocated = (void **)operatorNew(4, data + 0x240);
-            copy4 = allocated;
             if (allocated != 0) {
                 *allocated = lbl_8033AF20;
-                lbl_8055EC1C = allocated;
-                MlistAddDrawEntry(arg2, (int)copy4);
             }
+            lbl_8055EC1C = allocated;
+            MlistAddDrawEntry(arg2, (int)allocated);
         }
     } else {
         addNonUniformFabric(lbl_8055EC14, (int)sp8, (int)temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC20 == 0) {
             allocated = (void **)operatorNew(4, data + 0x254);
-            copy4 = allocated;
             if (allocated != 0) {
                 *allocated = lbl_8033AF08;
-                lbl_8055EC20 = allocated;
-                MlistAddDrawEntry(arg2, (int)copy4);
             }
+            lbl_8055EC20 = allocated;
+            MlistAddDrawEntry(arg2, (int)allocated);
         }
     }
 }
