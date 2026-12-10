@@ -5054,10 +5054,10 @@ extern "C" void* GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *accessor, 
     u32 &listEnd = sentinel.end;
     while (entry != listEnd) {
         if (entry == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F534, 0x23d, lbl_8031F510);
+            Panic__Q26nw4hbm2dbFPCciPCce(sLinkListHFile, 0x23d, sPointerNonnullMsg);
         if (strcmp(name, (char *)(entry + 8)) == 0) {
             if (entry == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F534, 0x23d, lbl_8031F510);
+                Panic__Q26nw4hbm2dbFPCciPCce(sLinkListHFile, 0x23d, sPointerNonnullMsg);
             return *(void **)(entry + 0x88);
         }
         entry = *(u32 *)entry;
