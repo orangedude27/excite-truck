@@ -229,16 +229,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
  *   0x08 int   rating; Game Reputation Rating needed to unlock it
  *   0x0C u8    flag;   shows the icon unlocked whatever the rating is
  *
- * The window's fields are read through these offsets; the game's symbols
- * cannot be named, so the accessors below are what the code uses.
  * ------------------------------------------------------------------- */
-#define unl_screen_x(w)   (*(int *)((char *)(w) + 0x04)) /* window origin, screen pixels */
-#define unl_screen_y(w)   (*(int *)((char *)(w) + 0x08))
-#define unl_width(w)      (*(int *)((char *)(w) + 0x0C)) /* width of a row */
-#define unl_count(w)      (*(int *)((char *)(w) + 0x18)) /* entries in the list */
-#define unl_top(w)        (*(int *)((char *)(w) + 0x1C)) /* index of the top row */
-#define unl_font(w)       (*(int *)((char *)(w) + 0xB0)) /* "uifnt.gtx" */
-#define unl_icon_img(w)   (*(int *)((char *)(w) + 0xB4)) /* "chcklock.img" */
 
 /* The two entry types the window can describe, and what it says. */
 #define unl_type_car      lbl_8055BE28 /* "car" */
