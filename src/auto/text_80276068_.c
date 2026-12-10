@@ -950,16 +950,16 @@ void fn_80277828(void)
   }
 }
 #pragma pop
-int getCameraEntryTransform(void *name, void *outCamera, float *outParam) {
-    /* Look up the named camera record and copy its matrix, translation vector
-     * and trailing float into the caller's outputs; return whether it was found. */
-    struct Matrix { unsigned int words[9]; };
-    struct Vector { unsigned int words[3]; };
-    unsigned char *entry = (unsigned char *)findCameraEntryByName(name);
+int getCameraEntryTransform(void *name, void *outCamera, float *outFov) {
+    /* Look up the named camera record and copy its rotation matrix, position
+     * vector and field of view into the caller's outputs; return whether it was found. */
+    struct CameraRot { float m[3][3]; };
+    struct CameraPos { float p[3]; };
+    struct CameraEntry *entry = (struct CameraEntry *)findCameraEntryByName(name);
     if (entry != 0) {
-        *(struct Matrix *)outCamera = *(struct Matrix *)(entry + 4);
-        *(struct Vector *)((unsigned char *)outCamera + 0x24) = *(struct Vector *)(entry + 0x28);
-        *outParam = *(float *)(entry + 0x34);
+        *(struct CameraRot *)outCamera = *(struct CameraRot *)((unsigned char *)entry + 4);
+        *(struct CameraPos *)((unsigned char *)outCamera + 0x24) = *(struct CameraPos *)((unsigned char *)entry + 0x28);
+        *outFov = entry->fov;
         return 1;
     }
     return 0;
