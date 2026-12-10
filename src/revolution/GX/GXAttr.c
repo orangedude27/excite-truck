@@ -153,7 +153,7 @@ void GXSetVtxDescv(const GXVtxDescList* list) {
     gxdt->gxDirtyFlags |= GX_DIRTY_VCD;
 }
 
-void __GXSetVCD(void) {
+/* Push the current vertex-descriptor-change (VCD) low/high registers to the CP, then upload the transformed vertex specs to the XF. */ void __GXSetVCD(void) {
     GX_CP_LOAD_REG(GX_CP_REG_VCD_LO, gxdt->vcdLoReg);
     GX_CP_LOAD_REG(GX_CP_REG_VCD_HI, gxdt->vcdHiReg);
     __GXXfVtxSpecs();
