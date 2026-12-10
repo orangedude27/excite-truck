@@ -2364,6 +2364,21 @@ s32 fn_8000DFC0(s32 index) {
     return lbl_802FC2A8[index * 3 + 2];
 }
 
+/* Geometry of the 89 x 17 pixel HUD bar box used by the results/HUD row lists. */
+#define HUD_BAR_WIDTH     lbl_80560250 /* 89.0f: full bar width */
+#define HUD_BAR_HEIGHT    lbl_80560254 /* 17.0f: bar height */
+#define HUD_BAR_PCT_SCALE lbl_80560258 /* 2.55f: 0..100 percent -> 0..255 alpha */
+#define HUD_BAR_HALF      lbl_8056025C /* 0.5f */
+#define HUD_BAR_FULL      lbl_80560260 /* 100.0f: percent denominator */
+#define HUD_ROW_MARKER    9            /* row type whose bar carries a fade marker */
+/* 0x40-byte HUD row entry (lists at lbl_80350F88 / lbl_80351214); only the tail is used here. */
+typedef struct HudBarRow {
+    char pad[0x2C];
+    s32 valuePct;   /* +0x2C: colored fill percent (also picks the bar color) */
+    s32 backingPct; /* +0x30: white backing bar percent */
+    s32 markerPct;  /* +0x34: marker alpha / position percent */
+    s32 rowType;    /* +0x38: row type (6..9 draw bars) */
+} HudBarRow;
 #pragma optimize_for_size off
 void drawHudBarRow(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     const s32 *p = (const s32 *)arg0;
