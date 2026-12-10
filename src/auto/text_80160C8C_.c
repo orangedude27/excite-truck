@@ -3107,7 +3107,7 @@ extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
 extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
-extern char lbl_8032FB9C[];
+extern char STR_PLACE_FORMAT[];
 extern char lbl_8032FBA8[];
 extern char lbl_8055A120;
 extern char lbl_8055A128;
@@ -3119,7 +3119,7 @@ extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 fn_80135D60(void *, s32);
 extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
-extern char lbl_8032FB9C[];
+extern char STR_PLACE_FORMAT[];
 extern char lbl_8032FBA8[];
 extern char lbl_8055A120;
 extern char lbl_8055A128;
@@ -3161,7 +3161,7 @@ extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
   *((float *) (((char *) scalePtr) + 0x14)) = lbl_80561848;
   if ((*((void **) (((char *) self) + 4))) != 0)
   {
-    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(place, 0x10, lbl_8032FB9C, arg2);
+    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(place, 0x10, STR_PLACE_FORMAT, arg2);
     obj2 = ((ObjInner_648 *) (*((void **) (((char *) self) + 4))))->i21(place);
     if (obj2 != 0)
     {
