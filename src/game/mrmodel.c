@@ -1247,7 +1247,7 @@ void fn_802C6C30(void) { }
 void *fn_802C6C34(int instanceId) { return (void *)MRModel_GetInstanceGroupList(instanceId); }
 
 #pragma scheduling invalid_target
-void MRModel_ReleaseInstance(int modelId) {
+/* Decrement the instance refcount; when it reaches zero, release each display-node reference in the instance's group/element tables and clear the group and link pointers. */ void MRModel_ReleaseInstance(int modelId) {
     u8 *instance = (u8 *)MRModel_GetInstance(modelId);
     s32 groupOff, elementOff, groupIndex;
     u8 *group;
