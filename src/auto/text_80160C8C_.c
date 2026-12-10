@@ -3055,6 +3055,12 @@ struct MathVec2_648 {
     static MathVec2_648 Lerp(const MathVec2_648 &a, const MathVec2_648 &b, float t) {
         return MathVec2_648(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y));
     }
+    static float LerpF(float a, float b, float t) {
+        return a + t * (b - a);
+    }
+    static float LerpFRef(const float &a, const float &b, float t) {
+        return a + t * (b - a);
+    }
 };
 struct ObjInner_648 {
     virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
@@ -3098,8 +3104,9 @@ extern char lbl_8055A120;
 extern char lbl_8055A128;
 extern float lbl_80561840;
 extern float lbl_8056186C;
-#pragma opt_common_subs off
-s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
+#pragma opt_common_subs reset
+#pragma cplusplus on
+extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
 {
   struct State
   {
@@ -3108,27 +3115,22 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
     s32 id;
   };
   char obj[0x40];
-  struct Vec2_648 pts[3];
+  MathVec2_648 pts[3];
   char place[0x10];
-  struct State state;
+  State state;
   char bound[0x10];
-  struct Vec2_648 pos;
-  struct Vec2_648 dir;
-  struct Vec2_648 copy;
-  struct Vec2_648 ret;
-  struct Vec2_648 e2;
-  struct Vec2_648 e1;
-  struct Vec2_648 mid;
+  MathVec2_648 pos;
+  MathVec2_648 dir;
+  MathVec2_648 copy;
   void *self;
   void *scalePtr;
   void *obj2;
   s32 i;
-  struct Vec2_648 *p;
+  MathVec2_648 *p;
   s32 best;
   float bestLen;
   float len;
   float inv;
-  float len01;
   void *node;
   float frac;
   float speed;
@@ -3139,7 +3141,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
   if ((*((void **) (((char *) self) + 4))) != 0)
   {
     ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(place, 0x10, lbl_8032FB9C, arg2);
-    obj2 = ((struct ObjInner_648 *) (*((void **) (((char *) self) + 4))))->i21(place);
+    obj2 = ((ObjInner_648 *) (*((void **) (((char *) self) + 4))))->i21(place);
     if (obj2 != 0)
     {
       pos.x = lbl_80561848;
@@ -3151,7 +3153,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       do
       {
         ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(bound, 0x10, (char *) (&lbl_8055A120), i);
-        ret = ((struct Obj2_648 *) obj2)->o13(bound);
+        Vec2_648 ret = ((Obj2_648 *) obj2)->o13(bound);
         p->x = ret.x;
         p->y = ret.y;
         p++;
@@ -3159,26 +3161,20 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       }
       while (i < 3);
       best = 2;
-      e2.y = pts[2].y - pts[0].y;
-      e2.x = pts[2].x - pts[0].x;
-      bestLen = (e2.x * e2.x) + (e2.y * e2.y);
-      e1.y = pts[0].y - pts[1].y;
-      e1.x = pts[0].x - ((0, pts[1].x));
-      len01 = (e1.x * e1.x) + (e1.y * e1.y);
-      if (len01 > bestLen)
+      bestLen = MathVec2_648(pts[2].x - pts[0].x, pts[2].y - pts[0].y).LengthSq();
+      for (i = 0; i < 2; i++)
       {
-        bestLen = len01;
-        best = 0;
+        float d = MathVec2_648(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
+        if (d > bestLen)
+        {
+          bestLen = d;
+          best = i;
+        }
       }
-      e1.y = pts[1].y - pts[2].y;
-      e1.x = pts[1].x - pts[2].x;
-      if (((e1.x * e1.x) + (e1.y * e1.y)) > bestLen)
-      {
-        best = 1;
-      }
-      mid.x = pts[best].x + (lbl_8056185C * (pts[(best + 1) % 3].x - pts[best].x));
-      mid.y = pts[best].y + (lbl_8056185C * (pts[(((short) best) + 1) % 3].y - pts[best].y));
-      *((double *) (&copy)) = *((double *) (&mid));
+      copy = MathVec2_648(
+        pts[best].x + lbl_8056185C * (pts[(best + 1) % 3].x - pts[best].x),
+        pts[best].y + lbl_8056185C * (pts[(best + 1) % 3].y - pts[best].y)
+      );
       pos.x = copy.x;
       pos.y = copy.y;
       dir.x = pts[(best + 2) % 3].x - copy.x;
@@ -3187,10 +3183,10 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       inv = lbl_80561840 / len;
       dir.x = dir.x * inv;
       dir.y = dir.y * inv;
-      if (((struct Obj2_648 *) obj2)->o10(lbl_8032FBA8, 1) != 0)
+      if (((Obj2_648 *) obj2)->o10(lbl_8032FBA8, 1) != 0)
       {
         constructPathFollower(obj);
-        fn_80135D60(obj, ((struct Mgr_648 *) getSceneCallbackSingleton())->m1(0));
+        fn_80135D60(obj, ((Mgr_648 *) getSceneCallbackSingleton())->m1(0));
         state.node = 0;
         state.id = 0x2710;
         state.frac = lbl_80561848;
@@ -3208,7 +3204,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
         fn_8013530C(obj, -1);
       }
       setupGroundCameraFrame(arg1, &pos, &dir);
-      speed = ((struct Obj2_648 *) obj2)->o8((char *) (&lbl_8055A128), lbl_80561848);
+      speed = ((Obj2_648 *) obj2)->o8((char *) (&lbl_8055A128), lbl_80561848);
       scale = lbl_8056186C * speed;
       *((float *) (((char *) arg1) + 0x30)) = (*((float *) (((char *) arg1) + 0x18))) * scale;
       *((float *) (((char *) arg1) + 0x34)) = (*((float *) (((char *) arg1) + 0x1C))) * scale;
@@ -3219,6 +3215,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
   }
   return 0;
 }
+#pragma cplusplus off
 #pragma opt_common_subs reset
 extern f32 lbl_80561870;
 extern f32 fn_80164CD4(void);
