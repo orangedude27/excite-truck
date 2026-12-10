@@ -8705,8 +8705,8 @@ extern "C" void fn_800C3088(volatile s32 *out, const volatile s32 *a, const vola
 }
 
 #pragma dont_inline applySynthStages
-/* Synthesize a 30-sample stereo frame at out[index]: one synthSamplePair from the table with primary coefficients, then one synthSampleBlock from the secondary table; mode==0 writes with wider spacing (out+4) and mirrored layout. */ extern "C" void applySynthStages(s32 table, s32 out, s32 index, s32 mode) {
-    /* Apply two synthesis/filter stages with mode-dependent output offset (arg3 == 0 uses wider spacing). */
+/* Two-stage wavetable synth: one synthSamplePair with the primary coefficient bank, then a 15-step synthSampleBlock; mode 0 writes the block with wider spacing (out + 4). */
+extern "C" void applySynthStages(s32 table, s32 out, s32 index, s32 mode) {
     typedef void (*Fn3960)(void *, void *, s32, s32, s32, s32);
 
     if (mode == 0) {
