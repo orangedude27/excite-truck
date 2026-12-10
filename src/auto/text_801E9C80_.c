@@ -223,7 +223,7 @@ void fn_801EA18C(void *point, s32 arg1, s32 arg2) {
 }
 #pragma scheduling on
 /* Thunk: reset the active-entry count via fn_801DCEF4, emptying the pending
- * value-accumulation queue (sActiveEntryCount / lbl_8055E9A8). */
+ * value-accumulation queue (sActiveEntryCount / pendingEntryCount). */
 void fn_801EA1D8(void) {
     fn_801DCEF4();
 }

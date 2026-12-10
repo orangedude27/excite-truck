@@ -727,18 +727,18 @@ void fn_801DCEF0(void) {
 
 }
 
-extern void *lbl_8055E9A8;
+extern void *pendingEntryCount;
 void fn_801DCEF4(void) {
     /* Reset the active-entry count, emptying the pending value-accumulation queue. */
-#define sActiveEntryCount lbl_8055E9A8
+#define sActiveEntryCount pendingEntryCount
     sActiveEntryCount = 0;
 #undef sActiveEntryCount
 }
 
-extern void *lbl_8055E9A8;
+extern void *pendingEntryCount;
 /* Reset the active-entry count, emptying the pending value-accumulation queue. */
 void fn_801DCF00(void) {
-    #define sActiveEntryCount lbl_8055E9A8
+    #define sActiveEntryCount pendingEntryCount
     sActiveEntryCount = 0;
     #undef sActiveEntryCount
 }
@@ -958,8 +958,8 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
     int any;
 
     {
-        int depth = (int)lbl_8055E9A8;
-        lbl_8055E9A8 = (void *)(depth + 1);
+        int depth = (int)pendingEntryCount;
+        pendingEntryCount = (void *)(depth + 1);
         slot = (Slot *)(lbl_80446F18 + depth * 0x20);
     }
     slot->value = value;
@@ -1019,7 +1019,7 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
         }
     }
     if (!any) {
-        lbl_8055E9A8 = (void *)((int)lbl_8055E9A8 - 1);
+        pendingEntryCount = (void *)((int)pendingEntryCount - 1);
     }
 }
 #pragma pop
@@ -1031,7 +1031,7 @@ void fn_801DD808(void) {
        value with three indexed terms from terrainWeights. */
     unsigned char *entry = lbl_80446F18;
     int i = 0;
-    while (i < (int)lbl_8055E9A8) {
+    while (i < (int)pendingEntryCount) {
         int index0 = *(int *)(entry + 8);
         int index1 = *(int *)(entry + 0x10);
         int index2 = *(int *)(entry + 0x18);
