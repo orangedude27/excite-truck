@@ -3882,7 +3882,7 @@ void registerTickListener(void *tick, void *node, s32 checkFn, s32 tickFn) {
     OSRestoreInterrupts(interruptState);
 }
 
-void fn_8011C364(s32);
+void binkTickFree(s32);
 #pragma opt_propagation on
 s32 unregisterTickListener(s32 arg0, s32 arg1, s32 arg2) {
     s32 ret = 0;
@@ -3893,7 +3893,7 @@ s32 unregisterTickListener(s32 arg0, s32 arg1, s32 arg2) {
         if (unlinkTickNode((void *)arg0, node) != 0) {
             *(s32 *)(arg0 + 0x38) -= 1;
             if ((arg2 & 1) != 0 && *(s32 *)(arg0 + 0x30) == 0) {
-                fn_8011C364(arg0);
+                binkTickFree(arg0);
                 ret = 1;
             }
         }
@@ -4014,7 +4014,7 @@ void binkTickUnlock(s32 lockTick, void *lockObj) {
 
 extern s32 fn_8011C0E0();
 /* Cancels the OSAlarm embedded at +8 of the given object, then frees the object. */
-void fn_8011C364(s32 obj) {
+void binkTickFree(s32 obj) {
     if (obj != 0) {
         fn_8011C0E0();
         OSCancelAlarm((OSAlarm *)(obj + 8));
