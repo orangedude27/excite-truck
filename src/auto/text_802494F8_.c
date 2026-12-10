@@ -103,38 +103,41 @@ int fn_80249660(void) { return 1; }
 #pragma push
 #pragma scheduling invalid_target
 int updateWindowMenuTitle(int *outResult) {
-    /* Copy a language-selected location string into gWindowTextBuffer and optionally set a failure result. */
+    /* UI config callback: copies the title string of the currently selected window menu
+       ("Select Location" / "Select Event" / "Select Difficulty") into the window's text
+       buffer, then, when the controllers-ready check is enabled and both controllers are
+       not ready, reports failure (*outResult = -1, returns 1). */
     extern char *gMenuTitleStrings[3];
     extern unsigned char gControllersReadyCheck;
     extern unsigned char *gWindowTextBuffer;
     extern int MRollBothControllersReady(void);
-    char *strings[3];
-    char **stringPtr = gMenuTitleStrings;
-    int index2;
-    char *src2;
-    int count2;
-    unsigned char *dst2;
-    unsigned char c2;
-    strings[0] = *stringPtr++;
-    strings[1] = *stringPtr++;
-    strings[2] = *stringPtr;
-    index2 = getActiveWindowMenuIndex();
-    src2 = strings[index2];
-    dst2 = gWindowTextBuffer;
-    count2 = 0x100;
-    goto copy2;
-decrement2:
-    count2--;
-    if (count2 > 0)
-        goto copy2;
-    dst2[-1] = 0;
-    goto done2;
-copy2:
-    c2 = *src2++;
-    *dst2++ = c2;
-    if ((signed char)c2 != 0)
-        goto decrement2;
-done2:
+    char *titleStrings[3];
+    char **titlePtr = gMenuTitleStrings;
+    int menuIndex;
+    char *title;
+    int bytesLeft;
+    unsigned char *dest;
+    unsigned char ch;
+    titleStrings[0] = *titlePtr++;
+    titleStrings[1] = *titlePtr++;
+    titleStrings[2] = *titlePtr;
+    menuIndex = getActiveWindowMenuIndex();
+    title = titleStrings[menuIndex];
+    dest = gWindowTextBuffer;
+    bytesLeft = 0x100;
+    goto copyByte;
+decrement:
+    bytesLeft--;
+    if (bytesLeft > 0)
+        goto copyByte;
+    dest[-1] = 0;
+    goto done;
+copyByte:
+    ch = *title++;
+    *dest++ = ch;
+    if ((signed char)ch != 0)
+        goto decrement;
+done:
     if (gControllersReadyCheck != 0 && MRollBothControllersReady() == 0) {
         *(volatile int *)outResult = -1;
         return 1;
