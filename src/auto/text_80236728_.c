@@ -369,7 +369,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     float trailDefaults[5];
 
     if (lbl_80498664[0] == 0)
-        ((void (*)(char *, int, const char *))buildDefaultValFileName)(lbl_80498664, 0x64, arg0);
+        buildDefaultValFileName(lbl_80498664, 0x64, (char *)arg0);
     parser = getQuietValueFile(lbl_80498664);
     if (parser == 0)
         return;
