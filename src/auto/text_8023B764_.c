@@ -39,7 +39,7 @@ extern void setupContestTrack(void *, s32, s32);
 extern void buildEntrySelectionList(void *, s32);
 extern void setupVehicleIds(void *, void *, s32, s32);
 extern void buildReversedEntryPairs(s32 *, s32, void *);
-extern void fn_8000AB48(void *, s32 *);
+extern void setupRaceEntryState(void *, s32 *);
 extern s32 isWidescreenMode(void);
 extern void fn_802CED50(s32, s32, s32, s32);
 extern const char lbl_80341308[];
@@ -82,7 +82,7 @@ void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
     buildEntrySelectionList((u8 *)context + 0x3F8, arg1);
     setupVehicleIds(context, (u8 *)context + 0x3F8, 0, 1);
     buildReversedEntryPairs(tempBuf, *(s32 *)((u8 *)context + 0x3E4), (u8 *)context + 0x3F8);
-    fn_8000AB48(context, tempBuf);
+    setupRaceEntryState(context, tempBuf);
 }
 #pragma pop
 /* Run one context/frame update: initialize per-frame state, run subsystems, then post-update steps. */

@@ -74,7 +74,7 @@ void fn_8000AA38(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AA9C(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AABC(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE4(void* arg0) DECOMP_DONT_INLINE;
-void fn_8000AB48(void* arg0, s32 arg1);
+void setupRaceEntryState(void* arg0, s32 arg1);
 void fn_8000ABE0(void* arg0);
 u32 fn_8000AC38(void);
 
@@ -347,7 +347,7 @@ void fn_8000AB44(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8000AB48(void* arg0, s32 arg1) {
+void setupRaceEntryState(void* arg0, s32 arg1) {
     /* Sets up per-entry UI/resource state from arg1, runs per-slot init callbacks, then loads overlays and initializes pre-race/track music for arg0. */
     char* p;
     s32 i;

@@ -754,7 +754,7 @@ void fn_8021037C(void) {
 }
 #pragma scheduling on
 /* Tail-call thunk: mark all three track-music load slots as loaded (branches to
- * TrackMusic_MarkAllLoaded). Called at the end of pre-race setup (fn_8000AB48); the pointer it
+ * TrackMusic_MarkAllLoaded). Called at the end of pre-race setup (setupRaceEntryState); the pointer it
  * is passed is ignored by the callee. */
 void fn_802103B8(void) {
     TrackMusic_MarkAllLoaded();
