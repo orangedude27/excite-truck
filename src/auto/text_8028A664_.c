@@ -977,7 +977,7 @@ extern "C" void sparkElementCtor(void);
  * for "spark.tex" and a fixed log2 scale.  Returns the emitter. */
 void *createSparkSystem(void *emitter, s32 count, f32 life) {
     extern char sSparkTexName[]; /* "spark.tex" */
-    extern f64 lbl_805643B0;    /* 40/3 */
+    extern f64 sFortyThirds;    /* 40/3 */
     #define sparkPoolTag    lbl_8055C8BC /* "sparks", the heap tag of the pool */
     #define MemAllocPool    operatorNewArray  /* "new[]" heap allocation */
     #define ArrayConstruct  constructNewArray  /* runtime: construct `count` elements */
@@ -995,7 +995,7 @@ void *createSparkSystem(void *emitter, s32 count, f32 life) {
     sys->life = life;
     sys->invLife = 1.0f / life;
     sys->texture = TextureRegister((void *)sSparkTexName, 0);
-    sys->log2Value = (f32)Log2(lbl_805643B0);
+    sys->log2Value = (f32)Log2(sFortyThirds);
     return emitter;
     #undef sparkPoolTag
     #undef MemAllocPool
