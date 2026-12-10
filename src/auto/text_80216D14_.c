@@ -1511,7 +1511,7 @@ extern "C" void UiGroup_AddWidget(void *parent, void **child, int soundId) {
     widget->parent = parent;
     widget->v3();
 }
-extern "C" void fn_80218D54(void *menu, int widgetId) {
+extern "C" void UiGroup_SelectWidgetById(void *menu, int widgetId) {
     class Obj {
     public:
         virtual int v0();

@@ -106,7 +106,7 @@ extern "C" s32 sScreenWidth;
 extern "C" s32 sScreenHeight;
 extern "C" void *lbl_8055EF44;
 extern "C" void fn_802141A0(void **, void *, s32, s32, s32, s32);
-extern "C" void fn_80218D54(void *, s32);
+extern "C" void UiGroup_SelectWidgetById(void *, s32);
 extern "C" void fn_80212340(void *);
 extern "C" s32 fn_802168F0(void *);
 extern "C" void fn_8021683C(void *);
@@ -1736,7 +1736,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     fn_80127A24();
     ClearKeyHistory();
     savedResultCallback = lbl_8055EF0C;
-    fn_80218D54(window, 0);
+    UiGroup_SelectWidgetById(window, 0);
     lbl_8055EF0C = *(s32 (**)(s32 *))((char *)descriptor + 8);
     flowData = *(void **)descriptor;
     {
