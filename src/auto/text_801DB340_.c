@@ -26,7 +26,7 @@ extern int fn_801DB348();
 extern float fn_801DB398(float grid[4][4], float, float);
 extern void *memset(void *, int, unsigned int);
 extern char sGroundGridLogMsg[];
-extern char lbl_803393E0[];
+extern char sGroundOutOfRangeMsg[];
 extern void Abend_Panic(const char *, ...);
 
 /* The ground descriptor block lbl_8055E990 points at (0x34 bytes).  It comes
@@ -426,7 +426,7 @@ void fn_801DC32C(void *base)
     node = (*((unsigned char **) (arg0 + 0x18))) + (i * 0x894);
     if (((((*((int *) (node + 0x808))) < gGroundMinX) || ((*((int *) (node + 0x80C))) < gGroundMinZ)) || (((*((int *) (node + 0x808))) - gGroundMinX) >= 0x60)) || (((*((int *) (node + 0x80C))) - gGroundMinZ) >= 0x60))
     {
-      fn_802E317C(lbl_803393E0, (*((int *) (node + 0x808))) - gGroundMinX, (*((int *) (node + 0x80C))) - gGroundMinZ, 0x60, 0x60);
+      fn_802E317C(sGroundOutOfRangeMsg, (*((int *) (node + 0x808))) - gGroundMinX, (*((int *) (node + 0x80C))) - gGroundMinZ, 0x60, 0x60);
     }
     ((unsigned short (*)[0x60]) gGroundTileIndex)[(*((int *) (node + 0x808))) - gGroundMinX][(*((int *) (node + 0x80C))) - gGroundMinZ] = i;
   }
