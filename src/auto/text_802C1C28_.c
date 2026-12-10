@@ -8,7 +8,7 @@ extern float lbl_80564E50, lbl_80564E54, lbl_80564E60, treeCutGroundY, lbl_80564
 extern void *fn_802C110C(int);
 extern void *fn_802C120C(void);
 extern float randFloatInRange(int, float, float);
-extern void *lbl_8055FB50;
+extern void *gRoadOpacityTexHandle;
 extern char lbl_8034AFB8[];
 extern char lbl_8034AFC8[];
 extern char lbl_8034AFD8[];
@@ -254,16 +254,16 @@ short coordToRoadTexelIndex(int coord) {
 void fn_802C2138(void) {
     int handle;
     handle = fn_802C2074(lbl_8034AFB8);
-    lbl_8055FB50 = (void *)handle;
+    gRoadOpacityTexHandle = (void *)handle;
     if (handle == -2) {
-        lbl_8055FB50 = (void *)fn_802C2074(lbl_8034AFC8);
+        gRoadOpacityTexHandle = (void *)fn_802C2074(lbl_8034AFC8);
     }
 }
 
 void fn_802B52B4(void *);
 #pragma dont_inline on
 void fn_802C217C(void) {
-#define roadOpacityTexHandle lbl_8055FB50
+#define roadOpacityTexHandle gRoadOpacityTexHandle
 #define roadOpacityTexture lbl_8055FB54
     /* RealName: ReleaseRoadOpacity - release the road opacity texture handle and
      * free the texture descriptor object, clearing the descriptor global. */
@@ -276,7 +276,7 @@ void fn_802C217C(void) {
 }
 #pragma dont_inline reset
 void* fn_802C21B8(void) {
-#define roadOpacityTexHandle lbl_8055FB50
+#define roadOpacityTexHandle gRoadOpacityTexHandle
     /* RealName: GetRoadOpacityTexHandle - return the current road-opacity texture handle. */
     return roadOpacityTexHandle;
 #undef roadOpacityTexHandle
@@ -296,7 +296,7 @@ void fn_802C21C0(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
-#define roadOpacityTexHandle lbl_8055FB50
+#define roadOpacityTexHandle gRoadOpacityTexHandle
 #define roadOpacityTexture   lbl_8055FB54
     /* Plot one pixel of the road-opacity image: replicate value's low byte into a
      * packed RGBA word, store it in the texture buffer, then pack its low nibble
