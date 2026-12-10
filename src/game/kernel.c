@@ -43,7 +43,7 @@ extern void OSTicksToCalendarTime(u64, struct OSTimeCalendar *);
 /* Frees the 32-byte-aligned texture-buffer handle cached at +0x178 of the image bank, then clears the field. */ void freeStoredBufferHandle(void *imageBank) {
     int bufferHandle = *(int *)((char *)imageBank + 0x178);
     if (bufferHandle != 0) {
-        fn_80120084(bufferHandle);
+        axfxFreeBlock(bufferHandle);
         *(int *)((char *)imageBank + 0x178) = 0;
     }
 }

@@ -59,7 +59,7 @@ extern f32 lbl_80329D48[];
 extern const f64 lbl_805611D8;
 extern void fn_8011A330(void *);
 void AXFXSetHooks_8011FFB8();
-void fn_80120084();
+void axfxFreeBlock();
 extern void *gAxfxAllocHook;
 extern void *gAxfxFreeHook;
 extern void dispatchBgTasksOnAlarm(void*);
@@ -1127,7 +1127,7 @@ err_oom:
                 allocated->field_384 = copiedMetadata;
                 if (copiedMetadata == 0) {
 err_free_alloc:
-                    ((void (*)(void *))fn_80120084)(allocated);
+                    ((void (*)(void *))axfxFreeBlock)(allocated);
                     goto err_oom;
                 }
                 allocated->field_B8 = copiedMetadata;
@@ -1177,7 +1177,7 @@ err_free_alloc:
                 if (buffer == 0) {
                     oldBuffer = allocated->field_B8;
                     if (oldBuffer != 0)
-                        ((void (*)(void *))fn_80120084)(oldBuffer);
+                        ((void (*)(void *))axfxFreeBlock)(oldBuffer);
                     goto err_free_alloc;
                 }
                 ((void (*)(void *, void *, s32, s32, s32))allocated->file3)(
@@ -1710,7 +1710,7 @@ status_done:
         fn_8011BC48(((BinkFrame *)((u8 *)bink->frames + offset))->texture);
         {
             void *data = ((BinkFrame *)((u8 *)bink->frames + offset))->data;
-            if (data != 0) fn_80120084(data);
+            if (data != 0) axfxFreeBlock(data);
         }
         offset += 0x17C;
         i += 1;
@@ -1719,18 +1719,18 @@ status_done:
         void *fileBuffer = bink->fileBuffer;
         if (fileBuffer != 0) {
             if ((bink->flags & 0x04000000) == 0) /* not opened from memory */
-                fn_80120084(fileBuffer);
+                axfxFreeBlock(fileBuffer);
         } else {
             bink->fileClose(&bink->file);
-            fn_80120084(bink->fileData);
+            axfxFreeBlock(bink->fileData);
         }
     }
     {
         void *textureLayout = bink->textureLayout;
-        if (textureLayout != 0) fn_80120084(textureLayout);
+        if (textureLayout != 0) axfxFreeBlock(textureLayout);
     }
     memset(bink, zero, sizeof(Bink));
-    fn_80120084(bink);
+    axfxFreeBlock(bink);
 }
 
 /* Updates recorded interval durations for an object: when a start tick at +0x274 is set, computes (endTick - startTick), clears the start, and promotes it into the longest (+0x278/+0x27C tag from +0xC) or second-longest (+0x280/+0x284) slot as needed. */
@@ -3723,11 +3723,11 @@ void fn_8011B94C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5
     if (arg4) *arg4 = arg3 + result;
 }
 #pragma pop
-/* Free one memory block: forwards to the shared deallocator fn_80120084, which
+/* Free one memory block: forwards to the shared deallocator axfxFreeBlock, which
  * calls the registered free hook for mode-3 blocks and free() otherwise.
  * BinkClose uses it to release each frame's texture. */
 void fn_8011BC48(void *block) {
-    fn_80120084(block);
+    axfxFreeBlock(block);
 }
 
 s32 fn_8011BC4C(void *list, void *node) {
@@ -4018,7 +4018,7 @@ void fn_8011C364(s32 obj) {
     if (obj != 0) {
         fn_8011C0E0();
         OSCancelAlarm((OSAlarm *)(obj + 8));
-        fn_80120084(obj);
+        axfxFreeBlock(obj);
     }
 }
 
@@ -5413,7 +5413,7 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
         memcpy(newSizes, lbl_8055994C, lbl_80559950 << 2);
         lbl_80559950 <<= 1;
         if (lbl_80559950 != 0x40) {
-            fn_80120084(lbl_80559948);
+            axfxFreeBlock(lbl_80559948);
         }
         lbl_80559948 = (void **)newBuffer;
         lbl_8055994C = (u32 *)newSizes;
@@ -5459,7 +5459,7 @@ void *fn_8011FF2C(s32 baseSize) {
 }
 
 /* Install the custom allocator and free hooks used by the 32-byte-aligned
-   AXFX allocator (axfxAllocBlock) and deallocator (fn_80120084). */
+   AXFX allocator (axfxAllocBlock) and deallocator (axfxFreeBlock). */
 void AXFXSetHooks_8011FFB8(void *allocHook, void *freeHook) {
     gAxfxAllocHook = allocHook;
     gAxfxFreeHook = freeHook;
@@ -5510,7 +5510,7 @@ typedef void (*FreeHook)(void *block);
  *        allocated, stored there only for mode 3
  * Subtracting the first of those gets back to the raw block, which goes back to
  * whichever allocator owns it. */
-void fn_80120084(void *block) {
+void axfxFreeBlock(void *block) {
     u8 *ptr = block;
     if (ptr == 0) return;
     if (ptr[-2] == 3) {
