@@ -142,7 +142,7 @@ extern void fn_800125C4(void);
 extern void fn_80012628(void);
 extern int getEveRecordCount(void);
 extern void fn_80016354(void);
-extern void fn_800163F0(void);
+extern void shutdownDriverVehicleTables(void);
 extern void fn_80018F40(void);
 extern void fn_80018F7C(void);
 extern void fn_80019864(void);
@@ -411,7 +411,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownIdentInfoSystem();
     shutdownRaceEventSubsystem();
     releaseWhiteTextureAndSphereModel();
-    fn_800163F0();
+    shutdownDriverVehicleTables();
     fn_80137BE4();
     fn_8023243C();
     fn_80012628();

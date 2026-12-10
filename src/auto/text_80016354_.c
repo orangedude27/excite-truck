@@ -50,7 +50,7 @@ void fn_80016354(void) {
 /* Resets/tears down the global object state used by this subsystem: clears
  * counters/handles, frees the primary buffers (lbl_8055D544, lbl_8055D540),
  * and destroys the two auxiliary objects (lbl_8055D538, lbl_8055D53C) if set. */
-void fn_800163F0(void) {
+void shutdownDriverVehicleTables(void) {
     extern void *lbl_8055D538;
     extern void *lbl_8055D53C;
     lbl_8055D550 = 0;
