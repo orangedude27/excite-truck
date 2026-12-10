@@ -87,7 +87,7 @@ extern char sGxResetCallbackName;
   extern void GXEnableBreakPt(int);
   extern void GXInvalidateVtxCache(void);
   extern void GXMiscInit(int);
-  extern unsigned long lbl_8055FD94;
+  extern unsigned long gGxDynamicOffset;
 extern unsigned long gGxDynamicData;
     extern unsigned char lbl_8055FE39;
   extern int lbl_8055FD8C;
@@ -732,7 +732,7 @@ void initGraphicsSubsystem(void) {
     fn_801282EC(0x20);
     fn_801282F4();
     gGxDynamicData = (unsigned long)operatorNewArray((void *)0x177000, base + 0x2A4);
-    lbl_8055FD94 = zero;
+    gGxDynamicOffset = zero;
     buffer = operatorNewArray((void *)0x26010, base + 0x2B0);
     gGxRecordTable = constructNewArray(buffer, fn_802CF830, 0, 0x4C, 0x800);
     lbl_8055FDAC = zero;
@@ -995,7 +995,7 @@ void fn_802CF850(void) {
 #define GX_WORK_MEMORY gGxWorkMemory
 #define GX_RECORD_TABLE gGxRecordTable
 #define GX_DYNAMIC_DATA gGxDynamicData
-#define GX_DYNAMIC_OFFSET lbl_8055FD94 /* current bump offset into GX_DYNAMIC_DATA */
+#define GX_DYNAMIC_OFFSET gGxDynamicOffset /* current bump offset into GX_DYNAMIC_DATA */
 #define GX_DYNAMIC_HIGH_WATER gGxDynamicHighWater
 
 /* Shuts the graphics subsystem down.  Called from the engine's exit sequence
@@ -1072,7 +1072,7 @@ void HomeMenu_beginFrame(void *alarm) {
 #define sJitterThreshold  s_floatEpsilon
     drInvalidateVertexFormatCache();
     *(volatile unsigned char *)&lbl_8055FE39 = 1;
-    sGxFifoFlushStart = lbl_8055FD94;
+    sGxFifoFlushStart = gGxDynamicOffset;
     sGxPendingBytes = 0;
     sRenderRequest[0] = 1;
     lbl_8055FD8C = -1;
@@ -3673,7 +3673,7 @@ void fn_802D3ECC(unsigned short blendMode) {
     lbl_8055FD86 = blendMode;
 }
 
-extern unsigned long lbl_8055FD94;
+extern unsigned long gGxDynamicOffset;
 extern unsigned long gGxDynamicData;
 extern unsigned char gGxFogState[];
 extern unsigned long gxPackRGBA();
