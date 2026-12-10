@@ -131,7 +131,7 @@ extern char consoleLine[256];
 extern f32 lbl_8055E834;
 extern f32 lbl_8055F47C;
 extern s32 lbl_80499050[];
-extern s32 lbl_80438220[];
+extern s32 sCapturedMatrix[];
 extern s32 sPendingBannerState[];
 extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
@@ -146,7 +146,7 @@ extern s32 sTimelineEntryCount;
 extern s32 sTimelineEntryTable;
 extern s32 lbl_80499050[12];
 extern s32 lbl_804381F0[12];
-extern s32 lbl_80438220[12];
+extern s32 sCapturedMatrix[12];
 extern f32 lbl_8056296C;
 extern f32 sCurrentGameTime;
 extern const f32 lbl_80562970;
@@ -4158,7 +4158,7 @@ void captureMatrixAndOpenTextEntry(void) {
     struct MtxCopy {
         s32 data[12];
     };
-    *(struct MtxCopy*)lbl_80438220 = *(struct MtxCopy*)lbl_80499050;
+    *(struct MtxCopy*)sCapturedMatrix = *(struct MtxCopy*)lbl_80499050;
     fn_801C957C(1);
 }
 
