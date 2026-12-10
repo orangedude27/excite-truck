@@ -186,41 +186,41 @@ void fn_801EADD8(void *arg0) {
 #pragma use_lmw_stmw off
 /* Copies a model/command descriptor (src, 0x40 bytes) into both the base transform
    region (via copyTransformFields) and the cached descriptor slot at dst + 0x3C..0x78. */
-void copyDescriptor(void *dst, void *src) {
+/* Copy a 0x40-byte model/command descriptor into the object: transform fields via copyTransformFields plus the cached descriptor slot at +0x3C..0x78. */ void copyDescriptor(void *object, void *descriptor) {
     s32 w3C, w38, w34, half30, w2C, w28, w24, w20, w1C, w18, w14, w10, w0C, w08, w04, w00;
-    copyTransformFields(dst, src);
-    w00 = *(volatile s32 *)((char *)src + 0x00);
-    w04 = *(volatile s32 *)((char *)src + 0x04);
-    w08 = *(volatile s32 *)((char *)src + 0x08);
-    w0C = *(volatile s32 *)((char *)src + 0x0C);
-    w10 = *(volatile s32 *)((char *)src + 0x10);
-    w14 = *(volatile s32 *)((char *)src + 0x14);
-    w18 = *(volatile s32 *)((char *)src + 0x18);
-    w1C = *(volatile s32 *)((char *)src + 0x1C);
-    w20 = *(volatile s32 *)((char *)src + 0x20);
-    w24 = *(volatile s32 *)((char *)src + 0x24);
-    w28 = *(volatile s32 *)((char *)src + 0x28);
-    w2C = *(volatile s32 *)((char *)src + 0x2C);
-    half30 = *(volatile s16 *)((char *)src + 0x30);
-    w34 = *(volatile s32 *)((char *)src + 0x34);
-    w38 = *(volatile s32 *)((char *)src + 0x38);
-    w3C = *(volatile s32 *)((char *)src + 0x3C);
-    *(s32 *)((char *)dst + 0x54) = w18;
-    *(s32 *)((char *)dst + 0x3C) = w00;
-    *(s32 *)((char *)dst + 0x40) = w04;
-    *(s32 *)((char *)dst + 0x44) = w08;
-    *(s32 *)((char *)dst + 0x48) = w0C;
-    *(s32 *)((char *)dst + 0x4C) = w10;
-    *(s32 *)((char *)dst + 0x50) = w14;
-    *(s32 *)((char *)dst + 0x58) = w1C;
-    *(s32 *)((char *)dst + 0x5C) = w20;
-    *(s32 *)((char *)dst + 0x60) = w24;
-    *(s32 *)((char *)dst + 0x64) = w28;
-    *(s32 *)((char *)dst + 0x68) = w2C;
-    *(s16 *)((char *)dst + 0x6C) = (s16)half30;
-    *(s32 *)((char *)dst + 0x70) = w34;
-    *(s32 *)((char *)dst + 0x74) = w38;
-    *(s32 *)((char *)dst + 0x78) = w3C;
+    copyTransformFields(object, descriptor);
+    w00 = *(volatile s32 *)((char *)descriptor + 0x00);
+    w04 = *(volatile s32 *)((char *)descriptor + 0x04);
+    w08 = *(volatile s32 *)((char *)descriptor + 0x08);
+    w0C = *(volatile s32 *)((char *)descriptor + 0x0C);
+    w10 = *(volatile s32 *)((char *)descriptor + 0x10);
+    w14 = *(volatile s32 *)((char *)descriptor + 0x14);
+    w18 = *(volatile s32 *)((char *)descriptor + 0x18);
+    w1C = *(volatile s32 *)((char *)descriptor + 0x1C);
+    w20 = *(volatile s32 *)((char *)descriptor + 0x20);
+    w24 = *(volatile s32 *)((char *)descriptor + 0x24);
+    w28 = *(volatile s32 *)((char *)descriptor + 0x28);
+    w2C = *(volatile s32 *)((char *)descriptor + 0x2C);
+    half30 = *(volatile s16 *)((char *)descriptor + 0x30);
+    w34 = *(volatile s32 *)((char *)descriptor + 0x34);
+    w38 = *(volatile s32 *)((char *)descriptor + 0x38);
+    w3C = *(volatile s32 *)((char *)descriptor + 0x3C);
+    *(s32 *)((char *)object + 0x54) = w18;
+    *(s32 *)((char *)object + 0x3C) = w00;
+    *(s32 *)((char *)object + 0x40) = w04;
+    *(s32 *)((char *)object + 0x44) = w08;
+    *(s32 *)((char *)object + 0x48) = w0C;
+    *(s32 *)((char *)object + 0x4C) = w10;
+    *(s32 *)((char *)object + 0x50) = w14;
+    *(s32 *)((char *)object + 0x58) = w1C;
+    *(s32 *)((char *)object + 0x5C) = w20;
+    *(s32 *)((char *)object + 0x60) = w24;
+    *(s32 *)((char *)object + 0x64) = w28;
+    *(s32 *)((char *)object + 0x68) = w2C;
+    *(s16 *)((char *)object + 0x6C) = (s16)half30;
+    *(s32 *)((char *)object + 0x70) = w34;
+    *(s32 *)((char *)object + 0x74) = w38;
+    *(s32 *)((char *)object + 0x78) = w3C;
 }
 #pragma use_lmw_stmw on
 s32 fn_801EAF20(s32 object, s32 deleteFlag) {
