@@ -59,7 +59,7 @@ struct DronePath {
     int index;         // +0x3C: -1 until the segment is placed
 };
 
-// The larger "DroneManager" fn_801FEEC0 builds: up to 64 drone path segments
+// The larger "DroneManager" addLargeDronePathEntry builds: up to 64 drone path segments
 // from +4 with the count at +0x1004, and a table of up to 8 named pools at
 // +0x1008 (its own count at +0x4C0) that each file the segments under their
 // name (addDroneToPool). fn_801FF014 builds a smaller one: 32 segments of 0x70
@@ -1610,7 +1610,7 @@ found:
 #pragma push
 #pragma use_lmw_stmw off
 /* Lazily create the DroneManager object for this slot, register it, and update its active range. */
-extern "C" void fn_801FEEC0(void *slot, int context, int start, int unused) {
+extern "C" void addLargeDronePathEntry(void *slot, int context, int start, int unused) {
     void *obj = *(void **)((char *)slot + 4);
     int end = start + 0x2C;
     if (obj == 0) {
@@ -1650,7 +1650,7 @@ extern "C" void fn_801FEFB4(void* object) {
 }
 
 /* No-op virtual method (vtable lbl_8033B730, slot 0x1C) of the drone-holder class
- * that owns the DroneManager entry point fn_801FEEC0; the sibling class at
+ * that owns the DroneManager entry point addLargeDronePathEntry; the sibling class at
  * vtable lbl_8033B700 leaves its slot 0x1C (fn_801FF110) empty as well. */
 extern "C" void fn_801FEFBC(void *self) {
 
@@ -1659,7 +1659,7 @@ extern "C" void fn_801FEFBC(void *self) {
 /* No-op virtual method (vtable lbl_8033B730, slot 0x10: the first virtual after
  * the deleting destructor fn_801FEFC8 and the empty complete destructor
  * fn_801FEFC4) of the drone-holder class that owns the DroneManager entry point
- * fn_801FEEC0.  The sibling holder class implements this slot as its path-entry
+ * addLargeDronePathEntry.  The sibling holder class implements this slot as its path-entry
  * adder (fn_801FE708, vtable lbl_8033B760 slot 0x10); this variant takes no
  * entries, so the handler does nothing. */
 extern "C" void fn_801FEFC0(void) {
