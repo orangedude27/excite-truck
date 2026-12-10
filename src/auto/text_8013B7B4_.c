@@ -101,7 +101,7 @@ void fn_8013B950(void) {
     int remaining;
     int index;
     int bestIndex;
-    double score;
+    float score;
     float rounded;
 
     *((volatile u8 *)lbl_8042F8A8 + 4) = 0;
