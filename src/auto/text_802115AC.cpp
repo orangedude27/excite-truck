@@ -2189,8 +2189,6 @@ extern "C" void fn_80214FD8(s32 title, s32 message) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma small_data on
-#pragma dont_inline hideActiveWindowGroup
-#pragma dont_inline showActiveWindowGroup
 extern "C" s32 lbl_802F9ECC[];
 extern "C" char lbl_8033D420[];
 extern "C" char lbl_8055B6A8;
