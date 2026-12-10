@@ -84,7 +84,7 @@ typedef struct StatSlot {
 #define STAT_FIRST_LOAD lbl_8055D5D8 /* set until the first load is reported */
 
 /* One row of a contest record's ranking list (StatRecord.entries, stride 0x14);
- * fn_8001D020 builds one and fn_8001CED4 finds where a new one belongs. */
+ * fn_8001D020 builds one and findContestRankInsertIndex finds where a new one belongs. */
 struct StatEntry {
     char *name;  /* +0x00: player name, into the string archive; null ends the list */
     s32 key;     /* +0x04: what the list is ordered by first, highest first */
@@ -1108,7 +1108,7 @@ s32 fn_8001CE74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  * from the highest key down and entries of one key from the best score down; a
  * score is smaller-is-better on "excite" contests, which rank a finish time,
  * and larger-is-better on every other contest type. */
-s32 fn_8001CED4(void *arg0, s32 contestIdx, s32 key, f32 score) {
+s32 findContestRankInsertIndex(void *arg0, s32 contestIdx, s32 key, f32 score) {
     struct ContestEntry *contest = (struct ContestEntry *)getContestSlotEntry(contestIdx);
     s32 count = ((struct StatRecord *)arg0)->entryCount;
     s32 i;
@@ -1131,12 +1131,12 @@ int fn_8001CF8C(arg0, arg1, arg2, arg3, arg4)
 s32 arg0, arg1, arg2, arg3;
 double arg4;
 {
-    /* Look up a contest StatRecord for contest arg1 in slot arg0/id arg2, then return fn_8001CED4's insert/rank index for key arg3 and score arg4 (5 when the contest has no record). */
+    /* Look up a contest StatRecord for contest arg1 in slot arg0/id arg2, then return findContestRankInsertIndex's insert/rank index for key arg3 and score arg4 (5 when the contest has no record). */
     s32 contestRecordIndex = fn_8001D25C(arg1);
     void *statRecord;
     if (contestRecordIndex != 0) {
         statRecord = fn_8001C540(arg0, contestRecordIndex, arg2, 1);
-        return ((int (*)(void *, s32, s32, double))fn_8001CED4)(statRecord, arg1, arg3, arg4);
+        return ((int (*)(void *, s32, s32, double))findContestRankInsertIndex)(statRecord, arg1, arg3, arg4);
     }
     return 5;
 }
@@ -1169,7 +1169,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
     temp = fn_8001D25C(arg1);
     if (temp != 0) {
         record = fn_8001C540(arg0, temp, arg2, 1);
-        count = fn_8001CED4(record, arg1, arg4, arg6);
+        count = findContestRankInsertIndex(record, arg1, arg4, arg6);
         if (5 > count) {
             pool = lbl_8055D5D0;
             *(u8 *)((u8 *)pool + 8) = 0;
