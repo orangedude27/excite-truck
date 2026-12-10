@@ -4048,7 +4048,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
 extern double cos(double), sin(double), fn_8002EFB4(double,double);
 extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
-extern void MRModel_SetInstanceTransform(s32,f32*), fn_802C74D8(s32,f32*,s32);
+extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
 extern s32 lbl_80559EDC, lbl_8055E254;
 extern f32 lbl_80561638,lbl_8056163C,lbl_8056164C,lbl_805616FC,lbl_80561700;
 extern f64 lbl_805616A0,lbl_80561708;
@@ -4134,7 +4134,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     b[8] = c;
 
     if (arg1 != 0) {
-        fn_802C74D8(*r29, r30, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*r29, r30, lbl_80559EDC);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, r30);
     }
@@ -4146,7 +4146,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     }
 
     if (arg1 != 0) {
-        fn_802C74D8(*(s32 *)r29, a, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, lbl_80559EDC);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, a);
     }
@@ -4215,13 +4215,13 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     }
 
     if (arg1 != 0) {
-        fn_802C74D8(*(s32 *)r29, b, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, b, lbl_80559EDC);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, b);
     }
 
     if (arg1 != 0) {
-        fn_802C74D8(*(s32 *)r29, a, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, lbl_80559EDC);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, a);
     }
@@ -4284,13 +4284,13 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     }
 
     if (arg1 != 0) {
-        fn_802C74D8(*(s32 *)r29, b, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, b, lbl_80559EDC);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, b);
     }
 
     if (arg1 != 0) {
-        fn_802C74D8(*(s32 *)r29, a, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, lbl_80559EDC);
         return;
     }
     MRModel_SetInstanceTransform(*(s32 *)r29, a);

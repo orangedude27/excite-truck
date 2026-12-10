@@ -1666,7 +1666,7 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
 #pragma scheduling reset
 #pragma opt_propagation on
 #pragma opt_lifetimes on
-void fn_802C74D8(int arg0, const float *arg1, int arg2) {
+void MRModel_SubmitInstanceWithTexture(int arg0, const float *arg1, int arg2) {
     struct LocalResult {
         unsigned char status;
         unsigned char padding[3];
