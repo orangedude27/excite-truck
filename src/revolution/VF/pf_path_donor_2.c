@@ -585,7 +585,9 @@ s32 VFiPFPATH_putShortName(u8* pDirEntry, const s8* short_name, u8 attr) {
     return 0;
 }
 
-s32 VFiPFPATH_getShortName(s8* short_name, const u8* pDirEntry, u8 attr) {
+/* Donor variant of the SDK's VFiPFPATH_getShortName; the ROM's real implementation
+ * lives in auto/text_800B36CC.cpp under the SDK name (this unit is not linked yet). */
+s32 VFiPFPATH_getShortName_donorImpl(s8* short_name, const u8* pDirEntry, u8 attr) {
     s32 i;
     s32 nLen;
 
