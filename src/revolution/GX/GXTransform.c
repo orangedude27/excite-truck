@@ -176,7 +176,7 @@ void GXSetCurrentMtx(u32 id) {
     gxdt->gxDirtyFlags |= GX_DIRTY_MTX_IDX;
 }
 
-void GXLoadTexMtxImm(const Mtx mtx, u32 id, GXMtxType type) {
+/* GX SDK: load a texture matrix (3x4 or 2x4) into the texture-matrix slot of XF memory, writing the matrix rows to the graphics pipe. */ void GXLoadTexMtxImm(const Mtx mtx, u32 id, GXMtxType type) {
     u32 addr;
     u32 num;
 
