@@ -50,7 +50,7 @@ void initPhobBody(void *self, float *config) {
     resetPhobState(self);
 }
 #pragma scheduling on
-void fn_8017B164(void *object) {
+void resetObjectFully(void *object) {
     /* Fully reset the object: refresh per-frame state/child transforms, then restore its default motion and matrix state. */
     updateStreamObject(object);
     resetPhobState(object);

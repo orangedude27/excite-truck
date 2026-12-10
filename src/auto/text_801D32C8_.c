@@ -86,7 +86,7 @@ extern float lbl_80562AB8;
 extern float lbl_80562ABC;
 extern void fn_8017A57C(void *);
 extern void updateNodeTransform(void *);
-extern void fn_8017B164(void *);
+extern void resetObjectFully(void *);
 
 /* No-op stub. */
 void fn_801D32C8(void) {
@@ -481,12 +481,12 @@ struct Obj3910 {
     fn_8017A57C(object);
     *(struct Mtx48Copy *)(self + 0x3C) = *(struct Mtx48Copy *)(self + 0x1F4);
     updateNodeTransform(object);
-    fn_8017B164(object);
+    resetObjectFully(object);
 }
 #pragma opt_propagation reset
 extern void fn_8017A57C(void *);
 extern void updateNodeTransform();
-extern void fn_8017B164(void *);
+extern void resetObjectFully(void *);
 extern void fn_8017B81C(void);
 extern void fn_801D4598(void *, float);
 extern float sCurrentGameTime;

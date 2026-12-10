@@ -554,7 +554,7 @@ void fn_80181FEC(void* alarm) {
 
 extern int fn_80128668(void);
 extern void updateNodeTransform(int, int, int, int, int, int, int);
-extern void fn_8017B164(void *);
+extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
 extern int fn_801769C4(void);
 extern void fn_80181EAC(int);
@@ -1073,7 +1073,7 @@ void fn_8018381C(void *arg0) {
     *(int *)((char *)arg0 + 0x64) = k;
     *(int *)((char *)arg0 + 0x68) = l;
     ((void (*)(void *))updateNodeTransform)(arg0);
-    fn_8017B164(arg0);
+    resetObjectFully(arg0);
     resetVehicleState(arg0);
 }
 
@@ -3675,7 +3675,7 @@ int fn_8018BF64(void) {
 }
 extern int fn_80128668(void);
 extern void updateNodeTransform(int, int, int, int, int, int, int);
-extern void fn_8017B164(void *);
+extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
 extern int fn_801769C4(void);
 extern void fn_80181EAC(int);

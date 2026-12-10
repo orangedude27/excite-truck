@@ -367,7 +367,7 @@ extern void *operatorNew(int, void *);
 extern void fn_8017B0B0(void);
 extern int lbl_8055A310;
 extern char sBallBodyVtable[];
-extern void fn_8017B164(void);
+extern void resetObjectFully(void);
 extern void updateNodeTransform(void *);
 extern void getTargetSpawnPosition(float *, int);
 extern float fn_8017D378(void);
@@ -381,7 +381,7 @@ void fn_8017DA8C(void *body) {
     /* Reset the ball body to its target's spawn position and clear movement/placement state. */
     float spawnPos[3];
     int enabled;
-    fn_8017B164();
+    resetObjectFully();
     getTargetSpawnPosition(spawnPos, *(int *)((char *)body + 0x1F8));
     *(float *)((char *)body + 0x60) = spawnPos[0];
     *(float *)((char *)body + 0x64) = spawnPos[1];
@@ -491,7 +491,7 @@ done:
     int flags;
     float zero;
 
-    extern void fn_8017B164(void);                  /* drops the body's contacts; object in r3 */
+    extern void resetObjectFully(void);                  /* drops the body's contacts; object in r3 */
     extern void getTargetSpawnPosition(float *, int);          /* the spawn point of a target id */
     extern void updateNodeTransform(void *);                /* refreshes the body's world transform */
     extern float fn_8017D378(void);                 /* the clock the body's timers run on */
@@ -510,7 +510,7 @@ done:
     extern void fn_8017B81C(void *);                /* the rigid-body step */
 
     if (body->needsReposition) {
-        fn_8017B164();
+        resetObjectFully();
         getTargetSpawnPosition(spawnPos, body->targetId);
         body->position.x = spawnPos[0];
         body->position.y = spawnPos[1];

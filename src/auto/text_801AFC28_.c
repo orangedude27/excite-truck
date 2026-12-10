@@ -23,7 +23,7 @@ extern f32 lbl_80562590;
 extern f32 sEffectSelectDelay;
 extern f32 lbl_80562598;
 extern f32 lbl_80562588;
-extern void fn_8017B164(void);
+extern void resetObjectFully(void);
 extern void updateNodeTransform(void *, f32);
 extern s32 fn_8017D274(u8 *);
 extern f32 lbl_8056257C, lbl_80562580, lbl_80562584;
@@ -284,7 +284,7 @@ void updateEffectActivation(void *effect) {
 }
 
 extern s32 fn_8017D274(u8 *);
-extern void fn_8017B164(void);
+extern void resetObjectFully(void);
 extern void updateNodeTransform(void *, f32);
 extern f32 lbl_80562598;
 extern f32 lbl_80562588;
@@ -312,7 +312,7 @@ extern "C" void resetEffectObject(void *self) {
     f32 zero;
     volatile f32 stackPos[3];
 
-    fn_8017B164();
+    resetObjectFully();
     zero = lbl_80562578;    /* 0.0f */
     neg500 = lbl_80562598;  /* -500.0f */
     *(volatile f32 *)((u8 *)self + 0x1EC) = zero;

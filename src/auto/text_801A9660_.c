@@ -1342,7 +1342,7 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
 #pragma pop
 
 extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
-extern void fn_8017B164(void *);
+extern void resetObjectFully(void *);
 void reinitFencePost(void *post) {
     int m11, m3, m2, m1, m0, m4, m5, m6, m7, m8, m9, m10;
     /* Reactivate a fence post: copy its 12-float matrix (+0x1EC) into the node local matrix (+0x3C), refresh the transform, reset stream state, re-arm the visible flag. */
@@ -1372,7 +1372,7 @@ void reinitFencePost(void *post) {
     *(int *)((char *)post + 0x64) = m10;
     *(int *)((char *)post + 0x68) = m11;
     updateNodeTransform(post, m10, m9, m8, m7, m6, m5, m4);
-    fn_8017B164(post);
+    resetObjectFully(post);
     *(unsigned char *)((char *)post + 0x223) = 1;
     *(unsigned char *)((char *)post + 0x234) = *(unsigned char *)((char *)post + 0x235);
 }

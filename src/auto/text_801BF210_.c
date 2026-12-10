@@ -811,7 +811,7 @@ void fn_801C02F4(void *arg0) {
         float m[4][3];
     };
     extern float lbl_805628B8, lbl_805628BC, lbl_805628E8, lbl_805628EC;
-    extern void fn_8017B164(void *);
+    extern void resetObjectFully(void *);
     void *self;
     struct Mat43 mat;
     float f = lbl_805628E8;
@@ -824,7 +824,7 @@ void fn_801C02F4(void *arg0) {
     } else {
         *(int *)((char *)arg0 + 0x1F0) = -1;
     }
-    fn_8017B164(arg0);
+    resetObjectFully(arg0);
 
     mat.m[0][0] = lbl_805628BC;
     mat.m[0][1] = lbl_805628B8;
