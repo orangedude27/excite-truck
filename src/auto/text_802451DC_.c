@@ -985,7 +985,7 @@ extern void fn_80235758(int, int, int, float, float, float, float, float, float,
 #pragma pop
 extern int getActiveControllerIndex(void);
 extern int copyPadStateRecord(void *, int);
-extern int fn_80214FD8(const char *, const char *);
+extern int openMessageDialog(const char *, const char *);
 extern char lbl_80343210[];
 extern char lbl_80343224[];
 /* Warn the user if any connected controller is wireless (current slot or any slot when none selected). */
@@ -1009,7 +1009,7 @@ void warnIfWirelessController(void) {
         isWireless = 1;
     }
     if (isWireless != 0) {
-        fn_80214FD8(lbl_80343210, lbl_80343224);
+        openMessageDialog(lbl_80343210, lbl_80343224);
     }
 }
 

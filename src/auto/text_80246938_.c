@@ -561,7 +561,7 @@ extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
 extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
 extern void fn_8027DDCC(int), fn_80260954(int), fn_8023BEA8(void);
 extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
-extern void fn_80214FD8(void *, void *), fn_80239F74(void);
+extern void openMessageDialog(void *, void *), fn_80239F74(void);
 extern s32 getCurrentIdentSlot(void);
 extern int isIdentSlotEmpty(void);
 extern void writeMemCardSaveImage(void), fn_80137C78(int);
@@ -701,7 +701,7 @@ s32 fn_80246AE8(void) {
                     if (!gWarnLine2Shown) { initLocalizedMessage(gWarnLine2, messages + 0x13c); gWarnLine2Shown = 1; }
                     if (*(unsigned int *)(gWarnLine1 + 8) != gMessageStamp) fn_80131318(gWarnLine1);
                     if (*(unsigned int *)(gWarnLine2 + 8) != gMessageStamp) fn_80131318(gWarnLine2);
-                    fn_80214FD8(*(void **)(gWarnLine1 + 4), *(void **)(gWarnLine2 + 4));
+                    openMessageDialog(*(void **)(gWarnLine1 + 4), *(void **)(gWarnLine2 + 4));
                 }
                 gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 7: /* a profile screen: save and leave the demo once the current
