@@ -10,7 +10,7 @@ extern void Abend_Panic(const char *, ...);
 extern char lbl_8034AC68[];
 extern char lbl_8034AC74[];
 extern void *lbl_804C06E0[];
-extern u8 lbl_8055FACC;
+extern u8 gFanInfoLoaded;
 
 /* The FanInfo grids (faninfo.fnf) are one cell grid per cell size, indexed by the
  * size itself: only entries 4, 8, 16, 32 and 64 of lbl_804C06E0 are ever used. */
@@ -94,7 +94,7 @@ void loadFanInfo(void) {
 
     path = (u32)lbl_8034AC68;
     fn_8012E96C(path);
-    lbl_8055FACC = 0;
+    gFanInfoLoaded = 0;
     fileData = (void *)getResourceData(path, 0x46494E46, (s32)&loadInfo[2], (s32)&loadInfo[1], 0, (s32)&loadInfo[0]);
     if (fileData != NULL) {
         if (loadInfo[2] == 2) {
@@ -122,7 +122,7 @@ void loadFanInfo(void) {
                     cursor++;
                 }
             }
-            lbl_8055FACC = 1;
+            gFanInfoLoaded = 1;
         } else {
             Abend_Panic(lbl_8034AC74, loadInfo[2]);
         }
@@ -333,7 +333,7 @@ void initDefaultFanGridCells(void) {
     void *p;
 
     /* Initialize grid entries for each tile size (4..64) when not already initialized, adjusting flags at offset +8. */
-    if (lbl_8055FACC == 0) {
+    if (gFanInfoLoaded == 0) {
         for (size = 4; size <= 0x40; size *= 2) {
             start = size - 0x200;
             x = start;
@@ -377,7 +377,7 @@ void fn_802BEB70(void)
   f64 new_var2;
   f32 offset;
   f32 scale;
-  if (lbl_8055FACC != 0)
+  if (gFanInfoLoaded != 0)
   {
     return;
   }
