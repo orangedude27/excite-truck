@@ -1346,14 +1346,14 @@ extern const char lbl_802FDAD8[];
 /* Relocate a saved record pointer: add the statistics string archive's base address
  * (the first field of the descriptor pointed to by lbl_8055D5D0) to an archive-relative
  * offset. Used as the apply callback by applyTransformToStatRecords; inverse of fn_8001D474. */
-s32 fn_8001D464(s32 offset) {
+s32 statOffsetToArchivePointer(s32 offset) {
     return offset + *lbl_8055D5D0;
 }
 
 /* Un-relocate a saved record pointer: subtract the statistics string archive's
  * base address (the first field of the descriptor pointed to by lbl_8055D5D0),
  * turning an in-memory archive pointer back into a relative offset before it is
- * written to the memory card. Inverse of fn_8001D464. */
+ * written to the memory card. Inverse of statOffsetToArchivePointer. */
 s32 fn_8001D474(s32 pointer) {
     return pointer - *lbl_8055D5D0;
 }
@@ -1410,11 +1410,11 @@ loop_outer_528:
     ((void (*)(void *, s32, s32 (*)(s32)))applyTransformToStatRecords)(lbl_8055D5CC + 0x36B10, 0xF0, fixupCallback);
 }
 #pragma scheduling reset
-extern s32 fn_8001D464(s32);
+extern s32 statOffsetToArchivePointer(s32);
 extern void relocateStatRecordPointers(void *);
-/* Relocate the statistics record pointers after the "Stat" section is read from the memory card: add the string archive's base address to every saved offset (relocateStatRecordPointers applies fn_8001D464). */
+/* Relocate the statistics record pointers after the "Stat" section is read from the memory card: add the string archive's base address to every saved offset (relocateStatRecordPointers applies statOffsetToArchivePointer). */
 void fn_8001D5D8(void) {
-    relocateStatRecordPointers(fn_8001D464);
+    relocateStatRecordPointers(statOffsetToArchivePointer);
 }
 
 extern s32 fn_8001D474(s32);
