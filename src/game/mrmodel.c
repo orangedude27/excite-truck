@@ -2012,7 +2012,7 @@ void fn_802C7ADC(void) { fn_802D754C(); }
 #pragma processor 750
 #pragma opt_propagation on
 #pragma opt_lifetimes off
-void fn_802C7AE0(int arg0, const float *arg1, int arg2, float farg0) {
+void mrModelDrawIfVisible(int arg0, const float *arg1, int arg2, float farg0) {
     int i;
     struct {
         unsigned char status;

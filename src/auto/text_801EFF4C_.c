@@ -1028,15 +1028,15 @@ void fn_801F13F4(int *arg0, float arg1, float arg2) {
             count--;
         }
         if (count < 0) return;
-        fn_802C7AE0(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
+        mrModelDrawIfVisible(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
     }
 }
 void fn_801F1474(int *objectHandle, void *param) {
     /* If the object has active entries (count at +0x12C > 0), apply its model transform:
-       call fn_802C7AE0 with the model handle at +0xEC, the given param and a -1 mask. */
+       call mrModelDrawIfVisible with the model handle at +0xEC, the given param and a -1 mask. */
     int object = *objectHandle;
     if (*(int *)(object + 0x12C) <= 0) return;
-    fn_802C7AE0(*(int *)(object + 0xEC), param, -1);
+    mrModelDrawIfVisible(*(int *)(object + 0xEC), param, -1);
 }
 
 #pragma push
@@ -1069,7 +1069,7 @@ void fn_801F1494(int arg0, void *arg1, short arg2) {
             float second = *(float *)((char *)arg1 + 0x28);
             if (second > vec.y) {
                 float f = *(float *)(table + 0x44) + second - vec.y;
-                fn_802C7AE0(*(int *)(table + index * 8), arg1, -1, f);
+                mrModelDrawIfVisible(*(int *)(table + index * 8), arg1, -1, f);
             }
         }
     }

@@ -3465,7 +3465,7 @@ extern "C" void fn_801FC720(BatchedGob *node) {
 extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
 extern "C" f64 mslSqrt(void);
-extern "C" void fn_802C7AE0(s32, void *, s32);
+extern "C" void mrModelDrawIfVisible(s32, void *, s32);
 extern f32 s_floatEpsilon;
 extern f32 s_extrudeFadeSeconds;
 #pragma push
@@ -3474,7 +3474,7 @@ __declspec(section ".data") extern f32 s_floatEpsilon;
 extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
 extern "C" f64 mslSqrt(void);
-extern "C" void fn_802C7AE0(s32, void *, s32);
+extern "C" void mrModelDrawIfVisible(s32, void *, s32);
 #pragma push
 #pragma processor 750
 /* Extrude-scale update: if the node's camera distance times player speed exceeds the node's threshold (+0x4C), fade its +0x48 scale toward 0 over 5 s past the threshold (clamped [0,1]); else keep it. Submit the node's model instance (matrix at +0x04) with that extrude when it is not ~0. */ extern "C" void GOB_UpdateExtrude(void *node)
@@ -3512,7 +3512,7 @@ extern "C" void fn_802C7AE0(s32, void *, s32);
   if (!(((f32) __fabs((f64) extrude)) <= s_floatEpsilon))
   {
     idPtr = ((u8 *) node) + 0x44;
-    ((void (*)(s32, void *, s32, f32)) fn_802C7AE0)(*((s32 *) idPtr), ((u8 *) node) + 4, -1, extrude);
+    ((void (*)(s32, void *, s32, f32)) mrModelDrawIfVisible)(*((s32 *) idPtr), ((u8 *) node) + 4, -1, extrude);
   }
 }
 #pragma pop

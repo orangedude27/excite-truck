@@ -706,7 +706,7 @@ void UpdateMenuPreviewDrawState(void *arg0) {
     fn_802543FC(arg0);
 }
 #pragma opt_lifetimes reset
-extern void fn_802C7AE0(s32, void *, s32, float);
+extern void mrModelDrawIfVisible(s32, void *, s32, float);
 #define kTransformParam lbl_80563A2C
 #pragma scheduling invalid_target
 /* Applies a transform to the vehicle's shared buffer, then binds one of two model
@@ -716,7 +716,7 @@ void fn_80254354(void *vehicle) {
     u8 *slot;
     s32 partIndex;
     s32 usePrimaryModel;
-    fn_802C7AE0(*(s32 *)((u8 *)vehicle + 0x14), (u8 *)vehicle + 0x598, -1, kTransformParam);
+    mrModelDrawIfVisible(*(s32 *)((u8 *)vehicle + 0x14), (u8 *)vehicle + 0x598, -1, kTransformParam);
     slot = (u8 *)vehicle + 0x5D8;
     partIndex = 0;
     do {

@@ -1174,7 +1174,7 @@ short fn_801EAC3C(void*, long);
 long fn_801E9E78(void*, void*, float*, long*, float);
 float PSVECDotProduct(float*, void*);
 void* DrawList_getGlobalDrawDirection(void);
-void fn_802C7AE0(long, void*, long, float);
+void mrModelDrawIfVisible(long, void*, long, float);
 void fn_801F13F4(long, float, float);
 #pragma push
 #pragma processor 750
@@ -1218,7 +1218,7 @@ process:
         var_f29 = lbl_80562E88;
         var_f30 = lbl_80562EC8;
     }
-    fn_802C7AE0(*(long*)((char*)arg0 + index * 8 + 0x400),
+    mrModelDrawIfVisible(*(long*)((char*)arg0 + index * 8 + 0x400),
                 (char*)arg0 + 0x4A0, -1,
                 var_f30 * (var_f29 + *(float*)((char*)arg0 + 0x484)));
     i = 0;

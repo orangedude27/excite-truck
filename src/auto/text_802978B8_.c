@@ -198,7 +198,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern float GetPlayerSpeed(int);
 extern double mslSqrt(void);
 extern float PSVECSquareDistance(void *, void *);
-extern void fn_802C7AE0(int, void *, int);
+extern void mrModelDrawIfVisible(int, void *, int);
 extern const float lbl_80564580;
 extern const float lbl_80564584;
 extern const float lbl_80564588;
@@ -251,7 +251,7 @@ void fn_80297AFC(void) {
         }
 
         if (!((float)__fabs((double)value) <= *(float *)s_floatEpsilon)) {
-            fn_802C7AE0(*(int *)record, record + 8, *(int *)(record + 4));
+            mrModelDrawIfVisible(*(int *)record, record + 8, *(int *)(record + 4));
         }
     }
 }
