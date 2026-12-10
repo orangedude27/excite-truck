@@ -188,122 +188,128 @@ void fn_801ADB3C(void *subObject) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
+extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
+    /* Per-frame contact/wake force between the vehicle and one attached node:
+     * skip nodes above the vehicle's Y plane, raycast down from the node's
+     * world position, mix the vehicle's point velocity into the node's
+     * accumulated acceleration, push the resulting normal + drag force through
+     * the vehicle's vtable, and apply the contact reaction impulse back to the
+     * vehicle (logging "hit corner" for the player car). */
     struct ObjVtbl {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-        virtual void v16(f32 *, f32 *, s32, s32);
+        virtual void applyForceAtPoint(f32 *, f32 *, s32, s32);
     };
     struct Vec { f32 x, y, z; };
-    Vec hit, n, pos, d, t, w, v, e, r;
-    s32 flag;
-    s32 found;
-    f32 dist, dot, m, k, lim, q;
-    f32 *av = a->v;
+    Vec hitPoint, normal, worldPos, delta, pointVel, tangentVel, force, dragForce, impulseVec;
+    s32 hitFlag;
+    s32 rayHit;
+    f32 dist, velDotNormal, accMag, scale, forceLimit, rawForce;
+    f32 *localPos = node->pos;
     {
         f32 x, m1, m7, y, m4;
-        m4 = F(b, 0x4C);
-        m1 = F(b, 0x40);
-        m7 = F(b, 0x58);
-        y = av[1];
-        x = av[0];
-        if (av[2] * m7 + (x * m1 + y * m4) > floatZeroPointZero) {
+        m4 = F(veh, 0x4C);
+        m1 = F(veh, 0x40);
+        m7 = F(veh, 0x58);
+        y = localPos[1];
+        x = localPos[0];
+        if (localPos[2] * m7 + (x * m1 + y * m4) > floatZeroPointZero) {
             return;
         }
     }
-    xf_mtx(&pos.x, a->v, b->mtx);
-    pos.x += b->org[0];
-    pos.y += b->org[1];
-    pos.z += b->org[2];
+    xf_mtx(&worldPos.x, node->pos, veh->mtx);
+    worldPos.x += veh->org[0];
+    worldPos.y += veh->org[1];
+    worldPos.z += veh->org[2];
     dist = floatZeroPointZero;
-    flag = 0;
-    found = ((s32 (*)(void *, void *, void *, s32 *, f32, f32))raycastQuery)(b->unk_0x6C, &hit.x, &n.x, &flag, pos.x, pos.z);
-    if (found) {
-        d.x = hit.x - pos.x;
-        d.y = hit.y - pos.y;
-        d.z = hit.z - pos.z;
-        dist = PSVECDotProduct(&d.x, &n.x);
+    hitFlag = 0;
+    rayHit = ((s32 (*)(void *, void *, void *, s32 *, f32, f32))raycastQuery)(veh->rayCtx, &hitPoint.x, &normal.x, &hitFlag, worldPos.x, worldPos.z);
+    if (rayHit) {
+        delta.x = hitPoint.x - worldPos.x;
+        delta.y = hitPoint.y - worldPos.y;
+        delta.z = hitPoint.z - worldPos.z;
+        dist = PSVECDotProduct(&delta.x, &normal.x);
     }
-    if (!found || dist > floatZeroPointOneFive) {
-        n.x = pos.x - b->org[0];
-        n.y = pos.y - b->org[1];
-        n.z = pos.z - b->org[2];
-        PSVECNormalize(&n.x, &n.x);
-        n.x *= floatNegativeOne;
-        n.y *= floatNegativeOne;
-        n.z *= floatNegativeOne;
+    if (!rayHit || dist > floatZeroPointOneFive) {
+        normal.x = worldPos.x - veh->org[0];
+        normal.y = worldPos.y - veh->org[1];
+        normal.z = worldPos.z - veh->org[2];
+        PSVECNormalize(&normal.x, &normal.x);
+        normal.x *= floatNegativeOne;
+        normal.y *= floatNegativeOne;
+        normal.z *= floatNegativeOne;
         dist = floatZeroPointTwo;
     }
     if (dist > floatZeroPointZero) {
-        velocityAtPoint(b, &t.x, &pos.x);
-        dot = PSVECDotProduct(&t.x, &n.x);
+        velocityAtPoint(veh, &pointVel.x, &worldPos.x);
+        velDotNormal = PSVECDotProduct(&pointVel.x, &normal.x);
         {
-            f32 ndot = -dot;
-            w.x = t.x + n.x * ndot;
-            w.y = t.y + n.y * ndot;
-            w.z = t.z + n.z * ndot;
-            a->acc[0] += w.x * s_nodeDragMix;
-            a->acc[1] += w.y * s_nodeDragMix;
-            a->acc[2] += w.z * s_nodeDragMix;
+            f32 ndot = -velDotNormal;
+            tangentVel.x = pointVel.x + normal.x * ndot;
+            tangentVel.y = pointVel.y + normal.y * ndot;
+            tangentVel.z = pointVel.z + normal.z * ndot;
+            node->acc[0] += tangentVel.x * s_nodeDragMix;
+            node->acc[1] += tangentVel.y * s_nodeDragMix;
+            node->acc[2] += tangentVel.z * s_nodeDragMix;
         }
-        m = PSVECMag(a->acc);
-        if (m > s_nodeAccMax) {
-            k = s_nodeAccMax / m;
-            a->acc[0] *= k;
-            a->acc[1] *= k;
-            a->acc[2] *= k;
+        accMag = PSVECMag(node->acc);
+        if (accMag > s_nodeAccMax) {
+            scale = s_nodeAccMax / accMag;
+            node->acc[0] *= scale;
+            node->acc[1] *= scale;
+            node->acc[2] *= scale;
         }
-        if ((f32)__fabs(a->unk_0x18) <= s_floatEpsilon[0]) {
-            f32 sg = (dot < floatZeroPointZero) ? s_floatOnePointZero : floatZeroPointTwo;
-            q = dist * a->unk_0x10;
-            m = q * sg;
+        if ((f32)__fabs(node->spin) <= s_floatEpsilon[0]) {
+            f32 sg = (velDotNormal < floatZeroPointZero) ? s_floatOnePointZero : floatZeroPointTwo;
+            rawForce = dist * node->forceScale;
+            accMag = rawForce * sg;
         } else {
-            q = dist * a->unk_0x10 - dot * a->unk_0x18;
-            m = floatZeroPointZero;
-            m = (m > q) ? m : q;
+            rawForce = dist * node->forceScale - velDotNormal * node->spin;
+            accMag = floatZeroPointZero;
+            accMag = (accMag > rawForce) ? accMag : rawForce;
         }
-        v.x = n.x * m;
-        v.y = n.y * m;
-        v.z = n.z * m;
+        force.x = normal.x * accMag;
+        force.y = normal.y * accMag;
+        force.z = normal.z * accMag;
         {
-            f32 s1 = b->unk_0xD4;
+            f32 s1 = veh->mass;
             s1 = s_torqueMix * s1;
-            f32 s2 = s_accMix * ((e.x = w.x * s1, e.y = w.y * s1, e.z = w.z * s1), b->unk_0xD4);
-            e.x += a->acc[0] * s2;
-            e.y += a->acc[1] * s2;
-            e.z += a->acc[2] * s2;
+            f32 s2 = s_accMix * ((dragForce.x = tangentVel.x * s1, dragForce.y = tangentVel.y * s1, dragForce.z = tangentVel.z * s1), veh->mass);
+            dragForce.x += node->acc[0] * s2;
+            dragForce.y += node->acc[1] * s2;
+            dragForce.z += node->acc[2] * s2;
         }
-        k = PSVECMag(&e.x);
-        lim = m * a->unk_0x14;
-        lim = (lim > s_forceFloor) ? lim : s_forceFloor;
-        if (k > lim) {
-            k = lim / k;
-            e.x *= k;
-            e.y *= k;
-            e.z *= k;
+        scale = PSVECMag(&dragForce.x);
+        forceLimit = accMag * node->limitScale;
+        forceLimit = (forceLimit > s_forceFloor) ? forceLimit : s_forceFloor;
+        if (scale > forceLimit) {
+            scale = forceLimit / scale;
+            dragForce.x *= scale;
+            dragForce.y *= scale;
+            dragForce.z *= scale;
         }
-        v.x += e.x;
-        v.y += e.y;
-        v.z += e.z;
-        ((ObjVtbl *)b)->v16(&v.x, &pos.x, flag, 0);
-        k = fn_8019DF88(b->org, &t.x, b->unk_0x148, &pos.x, &n.x, b->unk_0xD4, floatZeroPointZero);
-        if (k > floatZeroPointZero) {
-            r.x = n.x * k;
-            r.y = n.y * k;
-            r.z = n.z * k;
-            found = b->unk_0x24 > 0 ? b->unk_0x14 : 0;
-            k = s_impulseFloor > dist ? s_impulseFloor : dist;
-            applyExternalImpulse(b, found, 0, &r.x, &pos.x, flag, 0, 0, k);
-            if (b->id == 0x50434152) {
-                Abend_Log(s_hitCornerFmt, gFrameCount, pos.x, pos.y, pos.z);
+        force.x += dragForce.x;
+        force.y += dragForce.y;
+        force.z += dragForce.z;
+        ((ObjVtbl *)veh)->applyForceAtPoint(&force.x, &worldPos.x, hitFlag, 0);
+        scale = fn_8019DF88(veh->org, &pointVel.x, veh->inertiaMtx, &worldPos.x, &normal.x, veh->mass, floatZeroPointZero);
+        if (scale > floatZeroPointZero) {
+            impulseVec.x = normal.x * scale;
+            impulseVec.y = normal.y * scale;
+            impulseVec.z = normal.z * scale;
+            rayHit = veh->unk_0x24 > 0 ? veh->unk_0x14 : 0;
+            scale = s_impulseFloor > dist ? s_impulseFloor : dist;
+            applyExternalImpulse(veh, rayHit, 0, &impulseVec.x, &worldPos.x, hitFlag, 0, 0, scale);
+            if (veh->id == 0x50434152) {
+                Abend_Log(s_hitCornerFmt, gFrameCount, worldPos.x, worldPos.y, worldPos.z);
             }
         }
     } else {
-        a->acc[0] = floatZeroPointZero;
-        a->acc[1] = floatZeroPointZero;
-        a->acc[2] = floatZeroPointZero;
+        node->acc[0] = floatZeroPointZero;
+        node->acc[1] = floatZeroPointZero;
+        node->acc[2] = floatZeroPointZero;
     }
 }
 #pragma cplusplus off
