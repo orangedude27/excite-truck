@@ -66,7 +66,7 @@ extern "C" void fn_802AE328(void);
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
 #pragma dont_inline on
-extern "C" int findParamObject(void *arg) {
+/* Dispatch over the parsed value-file objects (trkefx.val, sh_trkefx.val, race.res/efx.val): lazily parse them on first use, then return the first object whose Accepts(query) passes, calling its Handle(query); 0 if none accepts. */ extern "C" int findParamObject(void *arg) {
     /* Find the first registered handler that accepts arg and return its result, initializing the list if needed. */
     class Handler {
     public:
