@@ -510,29 +510,32 @@ void fn_801286A0(void *block, s32 size) {
     *(u32 *)((u8 *)header + markerOffset) = magic;
 }
 #pragma scheduling on
-/* Initializes a memory-region descriptor; when a base address is provided logs its range, otherwise aborts if a nonzero size was requested. */
-void MemRingInit(void *arg0, s32 arg1, s32 arg2) {
-    s32 *region = (s32 *)arg0;
-    char *strings = gMemDebugStrings; /* MemAlloc string table */
+/* Initialize a MemAlloc heap ring descriptor: record the capacity (+0x08) and
+ * base address (+0x0C), zero the counters, and log the ring's range when a base
+ * is given (setting the +0x18 ring flag to 0x02000000). A ring requested with a
+ * size but without a base address is a bug: panic with the size in KB. */
+void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
+    s32 *words = (s32 *)ring;
+    char *messages = gMemDebugStrings; /* MemAlloc string table */
     s32 zero = 0;
-    region[2] = arg2;
-    region[1] = zero;
-    region[4] = zero;
-    region[3] = arg1;
-    if (arg1 != 0) {
-        Abend_Log(strings + 0xE8, (void *)arg1, (void *)arg2);
-        Abend_Log(strings + 0x10C, (void *)region[3], (void *)(region[3] + region[2]));
-        region[7] = zero;
-        region[5] = zero;
-        region[6] = 0x02000000;
+    words[2] = sizeBytes;
+    words[1] = zero;
+    words[4] = zero;
+    words[3] = baseAddr;
+    if (baseAddr != 0) {
+        Abend_Log(messages + 0xE8, (void *)baseAddr, (void *)sizeBytes);
+        Abend_Log(messages + 0x10C, (void *)words[3], (void *)(words[3] + words[2]));
+        words[7] = zero;
+        words[5] = zero;
+        words[6] = 0x02000000;
         return;
     }
-    if (arg2 == 0) {
-        region[7] = zero;
-        region[5] = zero;
+    if (sizeBytes == 0) {
+        words[7] = zero;
+        words[5] = zero;
         return;
     }
-    ((s32 (*)(const char *, ...))Abend_Panic)(strings + 0x130, (void *)(arg2 / 1024));
+    ((s32 (*)(const char *, ...))Abend_Panic)(messages + 0x130, (void *)(sizeBytes / 1024));
 }
 
 #pragma push
