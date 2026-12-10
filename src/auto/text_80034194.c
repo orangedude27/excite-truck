@@ -1195,7 +1195,7 @@ void cbForCancelSync(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline logErrorInfo
-void logErrorInfo(s32 error, s32 param1, s32 param2) {
+/* Records an (error, param1, param2, tick) entry in the next __ErrorInfo ring slot, wrapping the 5-entry index, with interrupts disabled. */ void logErrorInfo(s32 error, s32 param1, s32 param2) {
     u8 *info;
     s32 interrupts;
     u32 tick;
