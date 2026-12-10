@@ -285,7 +285,7 @@ void fn_80236960(char *fileName) {
 }
 #pragma scheduling on
 void buildDefaultValFileName(char *dst, int size, int index) {
-    extern char sDefaultValNameFmt[8], lbl_8055BA10[8];
+    extern char sDefaultValNameFmt[8], sValFileSuffix[8];
     extern int boundedSprintf(void *, int, const char *, ...);
     extern char *gameStrrchr(char *, int);
     char *dot;
@@ -295,7 +295,7 @@ void buildDefaultValFileName(char *dst, int size, int index) {
     boundedSprintf(dst, size, sDefaultValNameFmt, index);
     dot = gameStrrchr(dst, '.');
     if (dot) *dot = 0;
-    suffix = lbl_8055BA10;
+    suffix = sValFileSuffix;
     while ((signed char)*dst) { --size; ++dst; }
     if (size > 0) {
         while ((signed char)(*dst++ = *suffix++) != 0) {
@@ -774,7 +774,7 @@ void fn_80237A84(void *allocator) {
 }
 
 extern char sDefaultValNameFmt[];
-extern char lbl_8055BA10[];
+extern char sValFileSuffix[];
 extern char lbl_80498664[];
 extern char *gameStrrchr(char *, int);
 /* No-op trail/anim hook: fn_80236950 forwards here alongside the trail
