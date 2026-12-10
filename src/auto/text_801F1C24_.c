@@ -1761,7 +1761,7 @@ void fn_801F4280(void) {
 
 }
 
-void fn_801F4284(void *unused, void *arg1) {
+void panicWaterObjectUnsupported(void *unused, void *arg1) {
     extern unsigned char lbl_8033AAB8[]; /* "Water objects not currently supported" */
     volatile unsigned char *p;
     int i;
