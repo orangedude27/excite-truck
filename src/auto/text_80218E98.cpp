@@ -9524,7 +9524,7 @@ extern "C" void fn_80228DC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 extern "C" void fn_80218E98(void *, void *);
 extern "C" void fn_80218EBC(void *, void *);
 extern "C" void fn_80218EE0(void *, s32, s32, s32, s32);
-extern "C" void clipImageHalvesVertical(s32 canvas, s32 image, s32 x, s32 y, s32 height, s32 unused) {
+/* Switch to the canvas, then intersect its clip rect with the top and bottom halves of the image region at (x,y) of size width x height (split at half of height), saving/restoring the clip around each piece; the ROM keeps no draw call, so only the canvas switch persists. */ extern "C" void clipImageHalvesVertical(s32 canvas, s32 image, s32 x, s32 y, s32 height, s32 unused) {
     /* Draw an image in two clipped pieces split vertically at the midpoint of arg4, saving/restoring the draw rectangle around each piece. */
     s32 savedRect;
     s32 imageWidth;
