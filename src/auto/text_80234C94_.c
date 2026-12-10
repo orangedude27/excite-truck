@@ -779,17 +779,17 @@ extern int RegisterTextureByName(const char *, int);
 #pragma scheduling invalid_target
 /* If the name is valid, append a new 0x2C-byte entry to the pool: copy up to 0x21
  * bytes of the name (null-terminating on truncation), then store the resolved
- * resource id at +0x24 and the caller's value at +0x28. */
-void addDynoTexEntry(void *namePool, int userValue, const char *name) {
+ * texture slot id at +0x24 and the caller's value at +0x28. */
+void addDynoTexEntry(DynoTexPool *namePool, int userValue, const char *name) {
     unsigned char character;
     char *cursor;
     int remaining;
-    char *entry;
+    DynoTexEntry *entry;
     int resourceId;
     if (fn_8012C33C(name) != 0) {
         resourceId = RegisterTextureByName(name, 0);
-        entry = *(char **)((char *)namePool + 4) + (*(int *)((char *)namePool + 0xC))++ * 0x2C;
-        cursor = entry;
+        entry = (DynoTexEntry *)((char *)namePool->entries + (namePool->count++) * 0x2C);
+        cursor = (char *)entry;
         remaining = 0x21;
         goto loop_body;
     count_check:
@@ -805,8 +805,8 @@ void addDynoTexEntry(void *namePool, int userValue, const char *name) {
         if ((signed char)character != 0)
             goto count_check;
     finish:
-        *(int *)(entry + 0x28) = userValue;
-        *(int *)(entry + 0x24) = resourceId;
+        entry->userValue = userValue;
+        entry->textureId = resourceId;
     }
 }
 
