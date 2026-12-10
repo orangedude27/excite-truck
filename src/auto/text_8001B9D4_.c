@@ -301,12 +301,13 @@ void fn_8001BC28(void *record, s32 value) {
  * for the record set, get (or create) its stat-record table, read the config node's
  * value into the record, and cache the value stored for entryIndex. */
 void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s32 entryIndex) {
-    u8 *base = (u8 *)recordArg;
+    RecordValue *record = (RecordValue *)recordArg;
+    u8 *base = (u8 *)record;
     s32 contestName;
-    *(s32 *)(base + 0) = context;
-    *(s32 *)(base + 0xC) = entryIndex;
-    *(s32 *)(base + 4) = flags;
-    *(s32 *)(base + 8) = recordSet;
+    record->context = context;
+    record->entryIndex = entryIndex;
+    record->flags = flags;
+    record->recordSet = recordSet;
     contestName = getContestName(recordSet);
     if (contestName != 0) {
         *(void **)(base + 0x18) =
