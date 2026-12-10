@@ -120,7 +120,8 @@ extern char speedFactorKey[];
 extern char skillRangeKey[];
 #pragma cplusplus on
 extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
-    class LocalVtable {
+    /* Skill-table reader: slot 0x0C = has-key, slot 0x24 = get-float-by-key. */
+    class SkillTableReader {
     public:
         virtual void v1();
         virtual int check(char *);
@@ -131,11 +132,11 @@ extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
         virtual void v7();
         virtual float get(char *);
     };
-    /* Read "speed_factor"/"skill_range" from reader into outValues[0..1] (skill_range, speed_factor); return nonzero if present. */
-    int hasValue = ((LocalVtable *)reader)->check(speedFactorKey);
+    /* Read "skill_range" and "speed_factor" for the current difficulty into outValues[0..1]; return nonzero if "speed_factor" is present. */
+    int hasValue = ((SkillTableReader *)reader)->check(speedFactorKey);
     if (hasValue != 0) {
-        outValues[0] = ((LocalVtable *)reader)->get(skillRangeKey);
-        outValues[1] = ((LocalVtable *)reader)->get(speedFactorKey);
+        outValues[0] = ((SkillTableReader *)reader)->get(skillRangeKey);
+        outValues[1] = ((SkillTableReader *)reader)->get(speedFactorKey);
     }
     return hasValue;
 }
