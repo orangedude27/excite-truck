@@ -2896,6 +2896,7 @@ void GXResetSceneLightsPipeline(void) {
 #undef ResetTevSwapModes
 }
 
+#pragma dont_inline off
 extern unsigned char lbl_804C9930[];
 extern unsigned short lbl_8055FD0C;
 extern int memcmp(const void *, const void *, unsigned long);
