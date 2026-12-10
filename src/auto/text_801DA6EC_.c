@@ -56,7 +56,7 @@ extern int fn_801D9CC4(int);
 extern void fn_801D9F84(int, int);
 extern char *fn_801DA03C(int, int);
 extern float sampleBaseGroundHeight(int, int, int);
-extern int fn_8029F458(unsigned char *, int);
+extern int attachObjectToNamedEmitters(unsigned char *, int);
 extern char lbl_8055ADA0;
 extern char lbl_8055ADA8;
 extern float lbl_80562B50;
@@ -132,7 +132,7 @@ copied:
     }
     *(float *)(record + 0x14) = f32Zero2;
 finished:
-    fn_8029F458(name, value);
+    attachObjectToNamedEmitters(name, value);
 }
 #pragma pop
 extern int fn_801D9FC4(char **, const char *);

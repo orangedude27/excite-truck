@@ -324,7 +324,7 @@ int fn_8029F3BC(unsigned char *name) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_8029F458(const char *name, int value) {
+void attachObjectToNamedEmitters(const char *name, int value) {
     /* Copy name (minus an optional leading '$'), look up its id, and write value to the +0x30 field of every 0x34-byte record in the table whose id matches. */
     unsigned char nameBuf[0x20];
     unsigned char c;
