@@ -10187,7 +10187,7 @@ static inline s32 CopyBaseName(u8 *out, const u8 *in) {
 }
 extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *__restrict short_name, u8 *__restrict pDirEntry, u8 attr) {
     /* Format an 11-byte FAT directory-entry name field into a "BASE.EXT" short name
-     * (SDK name VFiPFPATH_getShortName, declared in pf_path.h): copy the 8-byte base
+     * (SDK get-short-name routine, declared in pf_path.h): copy the 8-byte base
      * name trimmed of trailing spaces, then append '.' plus the trimmed 3-byte
      * extension unless the entry is a volume label (attr bit 3); NUL-terminate,
      * return 0. */
