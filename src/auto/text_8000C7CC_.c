@@ -36,7 +36,7 @@ extern s32 lbl_8055D400;
 extern u8 audioActiveFlag;
 extern u8 audioFlagB;
 extern u8 lbl_8055D406;
-extern u8 lbl_8055D407;
+extern u8 audioFlagD;
 extern s32 lbl_8055D408;
 extern s32 lbl_8055D40C;
 extern s32 lbl_8055D420;
@@ -96,7 +96,7 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
 #define sAudioActiveFlag audioActiveFlag
 #define sAudioFlagB audioFlagB
 #define sAudioFlagC lbl_8055D406
-#define sAudioFlagD lbl_8055D407
+#define sAudioFlagD audioFlagD
 #define sAudioParamB lbl_8055D40C
 #define sAudioParamC lbl_8055D400
 #define sAudioSlot lbl_8055D420
@@ -120,7 +120,7 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
 #undef FindFreeAudioSlot
 }
 void fn_8000D000(s32, s32, s32);
-#define sAudioFlagD lbl_8055D407
+#define sAudioFlagD audioFlagD
 void fn_8000D048(void) {
     /* Initialize the audio state, then set audio flag D active. */
     ((void (*)(void))fn_8000D000)();
@@ -134,7 +134,7 @@ void fn_8000CE60(void) {
 
     *activeFlag = 0;
     audioFlagB = 0;
-    lbl_8055D407 = 0;
+    audioFlagD = 0;
     lbl_8055D400 = 0;
     lbl_8055D408 = 0;
     lbl_8055D40C = 0;
@@ -176,7 +176,7 @@ extern "C" void releasePauseMenuUiResources(void) {
     releaseMixerVolumeHandle((s32)&menuVolumeHandle);
     audioActiveFlag = 0;
     audioFlagB = 0;
-    lbl_8055D407 = 0;
+    audioFlagD = 0;
 }
 #pragma cplusplus off
 void fn_8000D070(void) {
@@ -233,7 +233,7 @@ void fn_8000D100(void) {
 }
 void fn_8000D19C(void) {
     /* Update the cached audio slot while the audio flag is set; clear it if no slot is available. */
-#define sAudioFlagD lbl_8055D407
+#define sAudioFlagD audioFlagD
 #define sAudioSlot lbl_8055D420
 #define FindFreeAudioSlot fn_8000CCB8
     if (sAudioFlagD != 0) {
@@ -284,7 +284,7 @@ extern "C" void fn_8000D1DC(void) {
     DrawList_loadMatrix(matrix);
     setCameraProjection(lbl_80560218, lbl_8056021C, lbl_80560220);
     fn_800109E4(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
-    if (lbl_8055D407 != 0) {
+    if (audioFlagD != 0) {
         fn_8000CD24();
         goto done;
     }
@@ -352,7 +352,7 @@ done:
     if (audioFlagB != 0) {
         return handleMenuInputAlternate(messageId);
     }
-    if (lbl_8055D407 != 0) {
+    if (audioFlagD != 0) {
         return 0;
     }
     switch (messageId) {
