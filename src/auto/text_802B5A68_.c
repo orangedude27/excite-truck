@@ -1949,8 +1949,9 @@ extern f32 frameCountToStep(s32);
 extern float lbl_80564C9C;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
-/* Adjust the selected item's lower value by the step for deltaIndex, clamping it
- * between 0.05f and the item's upper value, and mark it dirty if it changes. */
+/* Raise the selected debug entry's lower value by the step for deltaIndex, clamped
+ * to be at least the entry's upper value and at least FRAME_STEP (0.05f); store it
+ * and mark the entry dirty if it changes, returning whether it changed. */
 s32 adjustSelectedDebugLowerValue(s32 deltaIndex) {
     struct { s32 pad[2]; float *values; } result;
     float *values;
