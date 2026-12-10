@@ -1512,13 +1512,16 @@ extern "C" void UiGroup_AddWidget(void *parent, void **child, int soundId) {
     widget->v3();
 }
 extern "C" void UiGroup_SelectWidgetById(void *menu, int widgetId) {
+    /* Walk the menu group's widget array (+0x30, widgetCount at +0x430) and make
+       the first selectable widget whose id (vtable slot 4) equals `widgetId` the
+       group's current widget; do nothing when no widget matches. */
     class Obj {
     public:
         virtual int v0();
         virtual int v1();
         virtual int v2();
         virtual int v3();
-        virtual int v4();
+        virtual int GetId();
         virtual int v5();
         virtual int v6();
         virtual int v7();
@@ -1538,17 +1541,16 @@ extern "C" void UiGroup_SelectWidgetById(void *menu, int widgetId) {
         virtual int v21();
         virtual int v22();
         virtual int v23();
-        virtual int v24();
+        virtual int IsSelectable();
     };
     char *base = (char *)menu;
     char *cursor = base;
     int i = 0;
 
-    /* Find the first selectable child widget with matching id and set it as current. */
     while (i < *(int *)(base + 0x430)) {
         Obj *child = *(Obj **)(cursor + 0x30);
-        if (child->v24() != 0 &&
-            (*(Obj **)(cursor + 0x30))->v4() == widgetId) {
+        if (child->IsSelectable() != 0 &&
+            (*(Obj **)(cursor + 0x30))->GetId() == widgetId) {
             UiGroup_SetCurrentWidget(menu, *(void ***)(base + i * 4 + 0x30));
             return;
         }
