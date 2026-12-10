@@ -245,7 +245,7 @@ extern "C" void Abend_Panic(const char *, ...);
 extern "C" void *mrModelCreateFromPath(const char *, s32, s32);
 extern "C" f32 lbl_805614C4;
 class TPathDocument;
-extern "C" void *fn_8013D8D0(void *out, TPathDocument *document);
+extern "C" void *loadPathGroups(void *out, TPathDocument *document);
 extern "C" void fn_80141B58(void *);
 extern "C" f32 lbl_80561494;
 extern "C" f32 lbl_8056149C;
@@ -906,7 +906,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
         initTimeBonusParams(lbl_8042FB3C, attr);
         void **p64 = operatorNew(8, (void *)(base + 0xC0));
         if (p64 != 0) {
-            p64 = (void **)fn_8013D8D0(p64, (TPathDocument *)docA);
+            p64 = (void **)loadPathGroups(p64, (TPathDocument *)docA);
         }
         *(void ***)(self + 0x64) = p64;
         if (docB != 0) {
@@ -1081,7 +1081,7 @@ static inline void allocPathData_8013D8D0(PathData *data, int n, const char *tag
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline off
-extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
+extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
     PathData *data = (PathData *)out;
     allocPathData_8013D8D0(
         data,
@@ -1286,7 +1286,7 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
 #pragma pop
 
 /* Copies one path node over another: the six words of its two edge points, the float at
-   0x18, the short at 0x1C, the flag byte at 0x1E and the value at 0x20. fn_8013D8D0
+   0x18, the short at 0x1C, the flag byte at 0x1E and the value at 0x20. loadPathGroups
    starts a new path group by copying the previous group's nodes and then scaling the
    copies with fn_8013E19C. */
 extern "C" void fn_8013E2AC(void *destPtr, void *srcPtr) {
@@ -1343,7 +1343,7 @@ extern "C" f32 fn_8013E300(void * __restrict vec) {
     return (f32)mslSqrt(x * x + y * y);
 }
 /* Element-constructor callback for the 0x24-byte PathNode arrays of a path group:
- * fn_8013D8D0 hands it to the runtime array constructor constructNewArray, which calls
+ * loadPathGroups hands it to the runtime array constructor constructNewArray, which calls
  * it as ctor(node, 1) for every node it lays out.  A PathNode is plain data that
  * fn_8013E054/fn_8013E2AC fill in afterwards, so there is nothing to initialize. */
 extern "C" void fn_8013E338(void) {
