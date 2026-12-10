@@ -1030,8 +1030,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         while (element->child(j) != 0) {
             TPathElement *node = (TPathElement *)element->child(j);
             if (fn_8013CB44(&lbl_80559D38, (TObj10 *)node)) {
-                fn_8013E054(&group->nodes[used], node, scale);
-                used++;
+                fn_8013E054(&group->nodes[used++], node, scale);
             }
             j++;
         }
