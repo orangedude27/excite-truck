@@ -46,7 +46,7 @@ extern char lbl_8033AD94[];
 
 extern void *lbl_8055EC18;
 extern void *lbl_8055EC14;
-extern void *lbl_8055EC10;
+extern void *gUniformClothGroup;
 extern void *lbl_8055EC1C;
 extern void *lbl_8055EC20;
 extern char lbl_8033ACE8[32];
@@ -86,7 +86,7 @@ void fn_801F4CD8(void) {
     if (allocated != 0) {
         allocated = fn_801F69C8(allocated);
     }
-    lbl_8055EC10 = allocated;
+    gUniformClothGroup = allocated;
 
     allocated = operatorNew(0x2A4, poolData + 0x5C);
     if (allocated != 0) {
@@ -109,8 +109,8 @@ void fn_801F4D64(void) {
     lbl_8055EC18 = 0;
     fn_801F6D60(lbl_8055EC14, 1);
     lbl_8055EC14 = 0;
-    fn_801F6A08(lbl_8055EC10, 1);
-    lbl_8055EC10 = 0;
+    fn_801F6A08(gUniformClothGroup, 1);
+    gUniformClothGroup = 0;
     lbl_8055EC1C = 0;
     lbl_8055EC20 = 0;
 }
@@ -1615,15 +1615,15 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
 #pragma cplusplus reset
 extern void simulateClothGroup();
 /* Run one wind/simulation pass (simulateClothGroup) over the global uniform cloth group
- * held in lbl_8055EC10; fn_801F73E8 is its draw twin. */
+ * held in gUniformClothGroup; fn_801F73E8 is its draw twin. */
 void fn_801F73E0(void) {
-    simulateClothGroup(lbl_8055EC10);
+    simulateClothGroup(gUniformClothGroup);
 }
 
 extern void fn_801F6B98(void *);
-/* Draw the active entries of the global uniform cloth group (lbl_8055EC10)
+/* Draw the active entries of the global uniform cloth group (gUniformClothGroup)
  * via fn_801F6B98; fn_801F73E0 is its simulation twin. */
-void fn_801F73E8(void) { fn_801F6B98(lbl_8055EC10); }
+void fn_801F73E8(void) { fn_801F6B98(gUniformClothGroup); }
 
 extern void simulateManualClothGroup();
 /* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
@@ -1824,7 +1824,7 @@ void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
 
     if ((getPropertyFlags(temp_r30) & 1) == 0) {
         ((void (*)(void *, void *, void *, void *, int))addUniformFabric)(
-            lbl_8055EC10, sp8, temp_r29, temp_r30, arg3);
+            gUniformClothGroup, sp8, temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC1C == 0) {
             allocated = (void **)operatorNew(4, data + 0x240);
             if (allocated != 0) {
