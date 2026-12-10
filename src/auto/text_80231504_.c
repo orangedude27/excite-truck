@@ -754,7 +754,7 @@ void fn_80232230(void) {
 extern void releaseArtSet(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_8023243C(void) {
+void shutdownArtSetRecords(void) {
     s32 offset = 0;
     s32 i = 0;
 

@@ -67,7 +67,7 @@ extern void fn_802789B0(void);
 extern void fn_80230090(void);
 extern void fn_80230114(void);
 extern void fn_80232230(void);
-extern void fn_8023243C(void);
+extern void shutdownArtSetRecords(void);
 extern void KERNEL_GetTimeMs(void);
 extern void ClearKeyHistory(void);
 extern void fn_802E712C(void);
@@ -413,7 +413,7 @@ int resolveMenuEntry(const char *menuName)
     releaseWhiteTextureAndSphereModel();
     shutdownDriverVehicleTables();
     shutdownLeagueTables();
-    fn_8023243C();
+    shutdownArtSetRecords();
     fn_80012628();
     fn_80130518();
     fn_80245124();
