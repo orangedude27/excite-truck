@@ -1647,31 +1647,36 @@ void fn_8017431C(int arg0, int arg1)
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fillCarEntryList(int *arg0, int *arg1, int arg2) {
+extern "C" void fillCarEntryList(int *carList, int *entryList, int unused) {
+    /* Fills entryList with a header (the entry count at carList +0x170 and a mode
+     * flag from carList's vtable slot 0x24), then one 0x14-byte record per entry:
+     * a byte saying the slot is NOT the player's truck, the slot index, and a
+     * scaled offset carList +0x94 + (carList +0x98 + carList +0x9C) * config[5],
+     * where config is the race settings table lbl_8043038C. */
     extern float lbl_8043038C[];
-    register int *src;
-    register int *table;
-    register int *row;
-    register int i;
-    register int *dst;
-    int is_zero;
-    src = arg0;
-    dst = arg1;
-    dst[0] = src[0x170 / 4];
-    dst[1] = 1;
-    *(unsigned char *)((unsigned char *)dst + 0xD) = (unsigned char)((T746D0 *)src)->v9();
-    row = (int *)((unsigned char *)dst + 0x10);
-    *(unsigned char *)((unsigned char *)dst + 0xC) = 0;
-    table = (int *)lbl_8043038C;
-    i = 0;
-    while (i < dst[0]) {
-        is_zero = !((int (*)(int))isPlayerTruck)(i);
-        *(unsigned char *)((unsigned char *)row + 0x10) = (unsigned char)is_zero;
-        row[1] = i;
-        i += 1;
-        row[2] = src[0x94 / 4] + ((src[0x9C / 4] + src[0x98 / 4]) * table[5]);
-        row = (int *)((unsigned char *)row + 0x14);
-        src += 0x1C / 4;
+    register int *car;
+    register int *config;
+    register int *entry;
+    register int index;
+    register int *list;
+    int notPlayer;
+    car = carList;
+    list = entryList;
+    list[0] = car[0x170 / 4];
+    list[1] = 1;
+    *(unsigned char *)((unsigned char *)list + 0xD) = (unsigned char)((T746D0 *)car)->v9();
+    entry = (int *)((unsigned char *)list + 0x10);
+    *(unsigned char *)((unsigned char *)list + 0xC) = 0;
+    config = (int *)lbl_8043038C;
+    index = 0;
+    while (index < list[0]) {
+        notPlayer = !((int (*)(int))isPlayerTruck)(index);
+        *(unsigned char *)((unsigned char *)entry + 0x10) = (unsigned char)notPlayer;
+        entry[1] = index;
+        index += 1;
+        entry[2] = car[0x94 / 4] + ((car[0x9C / 4] + car[0x98 / 4]) * config[5]);
+        entry = (int *)((unsigned char *)entry + 0x14);
+        car += 0x1C / 4;
     }
 }
 #pragma cplusplus reset
