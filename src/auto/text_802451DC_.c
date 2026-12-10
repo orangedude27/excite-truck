@@ -989,7 +989,7 @@ extern int fn_80214FD8(const char *, const char *);
 extern char lbl_80343210[];
 extern char lbl_80343224[];
 /* Warn the user if any connected controller is wireless (current slot or any slot when none selected). */
-void fn_8024683C(void) {
+void warnIfWirelessController(void) {
     unsigned char status[0xD0];
     int isWireless;
     int chan;

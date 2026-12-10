@@ -22,13 +22,13 @@ extern void fn_8023FA9C(void);
 extern void fn_80236914(void);
 extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
-extern int fn_8024683C(void);
+extern int warnIfWirelessController(void);
 
 /* The active UI window's group visibility helpers, and the wireless-controller
  * warning check (shows a warning when a Wiimote is detected). */
 #define UIWindow_HideGroup          hideActiveWindowGroup
 #define UIWindow_ShowGroup          showActiveWindowGroup
-#define checkAndShowWirelessWarning fn_8024683C
+#define checkAndShowWirelessWarning warnIfWirelessController
 
 /* UI groups toggled around the wireless warning. */
 #define UI_GROUP_MAIN_MENU 0xC
