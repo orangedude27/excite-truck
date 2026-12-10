@@ -94,7 +94,7 @@ void initSmokeSystems(void) {
     if (allocResult) allocResult = initEngineSmokeMgr(allocResult);
     sEngineSmokeMgr = allocResult;
     allocResult = (int)operatorNew(8, smokeData + 0x20);
-    if (allocResult) allocResult = fn_80289BE8(allocResult);
+    if (allocResult) allocResult = initMiscSmokeMgr(allocResult);
     lbl_8055F6E0 = (void *)allocResult;
     allocResult = (int)operatorNew(0xa8, smokeData + 0x30);
     if (allocResult) allocResult = fn_802894B4(allocResult);
@@ -993,7 +993,7 @@ void createSmallFireSmoke(int *);
 /* Constructs the "misc smoke man" object: creates its two smoke effects —
  * "small fire smoke" in the first slot (createSmallFireSmoke) and "large fire smoke" in
  * the second (createLargeFireSmoke) — then returns the object. */
-int fn_80289BE8(int object) {
+int initMiscSmokeMgr(int object) {
     createSmallFireSmoke((int *)object);
     createLargeFireSmoke(object);
     return object;
@@ -1026,7 +1026,7 @@ extern float lbl_80564308;
      * lfs order below is kept); createParticleEffect builds the effect from it, naming it
      * lbl_80348B44 and taking its texture from smokeTexName ("smoke.tex").
      * arg0 is the first of the two effect slots of the "misc smoke man" object
-     * fn_80289BE8 creates (createLargeFireSmoke puts "large fire smoke" in the second). */
+     * initMiscSmokeMgr creates (createLargeFireSmoke puts "large fire smoke" in the second). */
     SmokeEffectArgs frame;
     register float negPoint75;
     register float point75;
@@ -1104,7 +1104,7 @@ extern float f_3_0, f_neg_0_15, lbl_805642B8, lbl_805642D8;
 extern float lbl_80564308, lbl_8056430C, lbl_80564310;
 int createLargeFireSmoke(void *effectSlot) {
     /* Create the "large fire smoke" effect (name lbl_80348B58) and store its handle in the
-     * second slot (+4) of the "misc smoke man" object built by fn_80289BE8. The 0x8C-byte
+     * second slot (+4) of the "misc smoke man" object built by initMiscSmokeMgr. The 0x8C-byte
      * nw4r::ef create-args block at frame.sp20 is cleared by clearEffectArgs, then filled here
      * from fixed sdata2 constants (read through volatile to keep the lfs order); createParticleEffect
      * builds the effect from it using the "smoke.tex" texture named by smokeTexName.
