@@ -123,7 +123,7 @@ void fn_8013B950(void) {
                 *(int *)((char *)bestItem + 4)) {
                 score = fn_801B2F90(selected, bestIndex);
                 rounded = score;
-                *(float *)lbl_8042F8A8 = rounded;
+                *(float *)lbl_8042F8A8 = score;
                 *(int *)((char *)lbl_8042F8A8 + 0xc) = bestIndex;
                 *((u8 *)lbl_8042F8A8 + 4) = (rounded < lbl_80561470);
             }
