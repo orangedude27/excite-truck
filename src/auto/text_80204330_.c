@@ -26,7 +26,7 @@ extern double lbl_80563180;
 extern char lbl_80488BD0[];
 struct Entry80204 { int unk_0x0, unk_0x4, unk_0x8; float unk_0xc, unk_0x10, unk_0x14; };
 #pragma dont_inline on
-void fn_80204330(void) {
+void stampGuiTimestamp(void) {
 #define getCurrentTime KERNEL_GetTimeMs
 #define sGuiTimestamp  lbl_8055ED48
     /* Stamp the GUI timestamp with the current time when the screen opens. */
@@ -40,7 +40,7 @@ int getGuiElapsedMs(void) {
 #define getCurrentTime KERNEL_GetTimeMs
 #define sGuiTimestamp  lbl_8055ED48
     /* Return the milliseconds elapsed since the GUI timestamp was set;
-     * fn_80204330 stamps it with the current time when the screen opens. */
+     * stampGuiTimestamp stamps it with the current time when the screen opens. */
     return getCurrentTime() - (int)sGuiTimestamp;
 #undef sGuiTimestamp
 #undef getCurrentTime
@@ -190,7 +190,7 @@ extern "C" int fn_802044E8(void) {
  } else {
   ((Gui80204 *)lbl_8055ED44)->v1(base+0x38);
   drawEntryText();
-  if (copyPadStateRecord(input,0) && input[0x25]) fn_80204330();
+  if (copyPadStateRecord(input,0) && input[0x25]) stampGuiTimestamp();
  }
  flushQueuedDrawing();
  return result;
@@ -265,7 +265,7 @@ int handleTuneDashKey(int key) {
     return_zero:
         return 0;
     update:
-        fn_80204330();
+        stampGuiTimestamp();
         return 1;
     }
     return 0;
@@ -323,10 +323,10 @@ void fn_80204A1C(int label, int valuePtr)
 #pragma pop
 /* Restart the Tune Dash tuning screen's timer: this is the module's outside
  * entry point for it, and it only tail-calls the timestamp stamper
- * fn_80204330, which stores the current time (KERNEL_GetTimeMs, milliseconds) in
+ * stampGuiTimestamp, which stores the current time (KERNEL_GetTimeMs, milliseconds) in
  * the screen's timestamp; getGuiElapsedMs then counts up from 0 again. */
 void fn_80204A50(void) {
-#define StampGuiTimestamp fn_80204330
+#define StampGuiTimestamp stampGuiTimestamp
     StampGuiTimestamp();
 #undef StampGuiTimestamp
 }
