@@ -601,7 +601,7 @@ extern "C" signed long fn_8020815C(void *arg0) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Comparator for insertion-sorting positional sounds: returns nonzero when lhs ranks ahead of rhs by priority score (field_68). ENGINE/TIRESQUEAL voices of the same class owned by the camera's subject (the player's truck) are ranked first. */ extern "C" signed long fn_8020820C(SoundMgrObj* lhsObj, SoundMgrObj* rhsObj) {
+/* Comparator for insertion-sorting positional sounds: returns nonzero when lhs ranks ahead of rhs by priority score (field_68). ENGINE/TIRESQUEAL voices of the same class owned by the camera's subject (the player's truck) are ranked first. */ extern "C" signed long SoundMgr_comparePriority(SoundMgrObj* lhsObj, SoundMgrObj* rhsObj) {
     float rhsScore = rhsObj->field_68;
     float lhsScore = lhsObj->field_68;
     unsigned long lhsHigherScore = lhsScore > rhsScore;
@@ -628,7 +628,7 @@ extern "C" void fn_802082C0(void *soundMgr, void *classList) {
     register signed long shiftIndex;
 
     /* Insertion-sort a sound class's object list (classList: items pointer at +0,
-     * count at +4) in place, ranking each item with fn_8020820C.  soundMgr is
+     * count at +4) in place, ranking each item with SoundMgr_comparePriority.  soundMgr is
      * passed by the caller but unused here. */
     items = *(signed long **)classList;
     itemIndex = 1;
@@ -641,7 +641,7 @@ outer:
     item = *nextItem;
     shiftIndex = itemIndex;
     insertSlot = (signed long *)((unsigned long)items + (unsigned long)slotByteOffset);
-    while (shiftIndex > 0 && fn_8020820C((SoundMgrObj *)item, (SoundMgrObj *)insertSlot[-1]) != 0) {
+    while (shiftIndex > 0 && SoundMgr_comparePriority((SoundMgrObj *)item, (SoundMgrObj *)insertSlot[-1]) != 0) {
         *insertSlot = insertSlot[-1];
         shiftIndex--;
         insertSlot--;
@@ -730,19 +730,21 @@ void fn_80208408(void *arg0, void *arg1)
 {
     typedef struct { int *ptr; int count; } Ent;
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
-    Hdr *h = (Hdr *)arg0;
     int idx = *(int *)((char *)arg1 + 0x44);
-    int i;
+    Hdr *h = (Hdr *)arg0;
+    void *obj = arg1;
+    int off = idx * 8;
     Ent *ent = &h->ents[idx];
     int *p = ent->ptr;
+    int i;
     memmove(p + 1, p, (h->total - (p - h->base)) * 4);
     for (i = idx + 1; i < 9; i++) {
         h->ents[i].ptr++;
     }
-    *(void **)p = arg1;
-    ent->count++;
+    *(void **)ent->ptr = obj;
+    ((signed long *)((char *)h + off))[6]++;
     h->total++;
-    ((void (*)(void *))fn_80208404)(arg0);
+    ((void (*)(void *))fn_80208404)(obj);
 }
 #pragma pop
 
