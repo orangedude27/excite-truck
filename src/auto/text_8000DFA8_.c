@@ -45,7 +45,7 @@ extern f32 lbl_805602C0;
 extern f32 fn_80011E54(void);
 extern f32 fn_80011E90(void);
 extern f32 fn_80011E1C(s32);
-extern f32 fn_80011DC0(s32);
+extern f32 getLayoutRegionTop(s32);
 extern s32 bigTextFontHandle;
 extern void fn_80234470(void);
 extern void releaseFontBlock();
@@ -127,7 +127,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern f32 fn_80011E54(void);
   extern f32 fn_80011E90(void);
   extern f32 fn_80011E1C(s32);
-  extern f32 fn_80011DC0(s32);
+  extern f32 getLayoutRegionTop(s32);
   extern f32 gFloatHundred;
   extern f32 lbl_805602C4;
   extern f32 lbl_805602C0;
@@ -1997,7 +1997,7 @@ void fn_80011A5C(s32 arg0)
   lbl_8055D4A4 = 1;
 }
 
-f32 fn_80011DC0(s32 regionId) {
+f32 getLayoutRegionTop(s32 regionId) {
     /* First stored top of layout region regionId (the [region][0] column of lbl_80350F28). */
     return lbl_80350F28[regionId][0];
 }
@@ -2492,7 +2492,7 @@ int __repair_literal;
     extern f32 fn_80011E34(void);
     extern f32 fn_80011DD4(s32);
     extern f32 fn_80011E54(void);
-    extern f32 fn_80011DC0(s32);
+    extern f32 getLayoutRegionTop(s32);
     extern s32 fn_8000DFA8(s32);
     extern s32 fn_8000DFC0(s32);
     extern f32 getPictureHeight(s32, s32);
@@ -2512,7 +2512,7 @@ __repair_literal = 1;
 
     if (*(s32 *)((char *)&lbl_80350F88 + 0x288) < __repair_literal) return;
     if (arg0 < 0) y = fn_80011E54();
-    else y = fn_80011DC0(arg0);
+    else y = getLayoutRegionTop(arg0);
     a = fn_8000DFA8(0);
     h = getPictureHeight(lbl_80350F88, a);
     limit = fn_80011EC8(arg0) - h;
@@ -2610,7 +2610,7 @@ void fn_8000E874(s32 arg0) {
     if (arg0 < 0) width = fn_80011E34();
     else width = fn_80011DEC(arg0);
     if (arg0 < 0) y = fn_80011E54();
-    else y = fn_80011DC0(arg0);
+    else y = getLayoutRegionTop(arg0);
     a = fn_8000DFA8(0);
     h = getPictureHeight(lbl_80351214, a);
     limit = fn_80011EC8(arg0) - h;
@@ -2753,12 +2753,12 @@ f32 getHudListTop(s32 regionId, f32 listHeight) {
     f32 scaledAltTop;
     if (GetRacerCount() == 1) {
         if (regionId < 0) top = fn_80011E54();
-        else top = fn_80011DC0(regionId);
+        else top = getLayoutRegionTop(regionId);
         return top - gFloatHundred; /* 100.0f */
     }
     if (regionId < 0) top = fn_80011E90();
     else {
-        scaledTop = lbl_805602C4 * fn_80011DC0(regionId); /* 0.2f */
+        scaledTop = lbl_805602C4 * getLayoutRegionTop(regionId); /* 0.2f */
         scaledAltTop = fn_80011E1C(regionId) * lbl_805602C0; /* 0.8f */
         top = scaledAltTop + scaledTop;
     }
