@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned char u8;
 typedef signed int s32;
-__declspec(section ".sdata") extern char lbl_8055CA40[];
+__declspec(section ".sdata") extern char kSeqNodeNameKey[];
 __declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
 extern char lbl_80349384[];
 extern int stricmp(const char *, const char *);
@@ -90,7 +90,7 @@ extern "C" void *createSeqNodeElement(void *node) {
     };
     s32 handled = 0;
     void *element = 0;
-    char *typeName = ((Dummy *)node)->v3(lbl_8055CA40);
+    char *typeName = ((Dummy *)node)->v3(kSeqNodeNameKey);
 
     /* Create the FlipBookElem handler when the node's "name" is "FlipBookElem" (gFlipBookFactoryPair factory/name pair); otherwise log the unrecognized type. */
     if (stricmp(gFlipBookFactoryPair[1], typeName) == 0) {
@@ -105,7 +105,7 @@ extern "C" void *createSeqNodeElement(void *node) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma scheduling on
-__declspec(section ".sdata") extern char lbl_8055CA40[];
+__declspec(section ".sdata") extern char kSeqNodeNameKey[];
 __declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
 extern char lbl_80349384[];
 extern int stricmp(const char *, const char *);
@@ -368,7 +368,7 @@ s32 fn_8029788C(void *arg0) {
 extern s32 fn_80296D2C(s32);
 extern s32 getFlipBookDuration(s32);
 extern float lbl_80564578;
-__declspec(section ".sdata") extern char lbl_8055CA40[];
+__declspec(section ".sdata") extern char kSeqNodeNameKey[];
 __declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
 extern char lbl_80349384[];
 extern int stricmp(const char *, const char *);
