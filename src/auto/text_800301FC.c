@@ -39,7 +39,7 @@ extern void __DSPHandler(void *);
 extern volatile u32 lbl_8055D778;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
-extern u32 lbl_8055D780;
+extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
@@ -1394,16 +1394,16 @@ void AXOutNewFrame(u32 baseCycles) {
  * advance the AI DMA buffer ring when enabled. */
 void fn_80031ED4(void) {
     u64 time;
-    if ((s32)lbl_8055D780 == 0) {
+    if ((s32)AXOutDspState == 0) {
         time = OSGetTime();
         lbl_8055D77C = (u32)time;
         lbl_8055D778 = (u32)(time >> 32);
     }
-    if (lbl_8055D780 == 1U) {
-        lbl_8055D780 = 0;
+    if (AXOutDspState == 1U) {
+        AXOutDspState = 0;
         AXOutNewFrame(0);
     } else {
-        lbl_8055D780 = 2;
+        AXOutDspState = 2;
         DSPAssertTask(lbl_8035FB80);
     }
     if (AXOutputRingMode == 1U) {
@@ -1419,7 +1419,7 @@ extern s32 lbl_8055D760;
 extern volatile u32 lbl_8055D778;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
-extern u32 lbl_8055D780;
+extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
@@ -1440,11 +1440,11 @@ void fn_80031F9C(void) {
     /* AXOut.c's DSP-task resume callback: fn_80032004 stores it at
      * __AXDSPTask + 0x2C, between __AXDSPInitCallback_80031F90 and
      * __AXDSPDoneCallback, and the DSP interrupt runs it when the audio task
-     * resumes on the DSP.  Names this build lost: lbl_8055D780 is
+     * resumes on the DSP.  Names this build lost: AXOutDspState is
      * __AXOutDspReady, lbl_8055D778/7C the time stamp fn_80031ED4
      * (__AXOutAiCallback) takes when it asserts the task, and
      * AXOutNewFrame() is __AXOutNewFrame(). */
-#define __AXOutDspReady       lbl_8055D780
+#define __AXOutDspReady       AXOutDspState
 #define __AXDSPAssertTimeHi   lbl_8055D778
 #define __AXDSPAssertTimeLo   lbl_8055D77C
 #define AX_OUT_DSP_IDLE       0U  /* nothing pending */
@@ -1621,7 +1621,7 @@ void fn_800320E8(s32 arg0) {
         CircleBufferReadBytes((u32)(base + 0x5E0), (u32)(dma + 0x180), buffers);
     }
 
-    lbl_8055D780 = 1;
+    AXOutDspState = 1;
     lbl_8055D774 = 0;
     if (AXOutputRingMode == 1) {
         dma = base + 0x8E0;
@@ -1684,15 +1684,17 @@ extern u8 lbl_8035EE60[];
 extern void DCInvalidateRange(void *, u32);
 #pragma opt_common_subs off
 s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
-    s32 count;
     s32 index;
+    s32 count;
     s32 i;
     count = AXRmtDspPtr - 0x24;
     if (count < 0) count += AXRmtBuffLen;
     count = count - AXRmtCpuPtr;
     if (count < 0) count += AXRmtBuffLen;
-    count = (arg2 > count) ? arg2 : count;
-    index = *(volatile s32 *)&AXRmtCpuPtr;
+    if (arg2 > count) {
+        count = arg2;
+    }
+    index = AXRmtCpuPtr;
     for (i = count; i > 0; i--) {
         *arg1++ = *(s16 *)(lbl_8035EE60 + arg0 * 0x168 + index * 2);
         index++;
