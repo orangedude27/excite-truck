@@ -323,27 +323,27 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
   entry->b.best = best;
 }
 #pragma scheduling invalid_target
-void initDefaultFanGridCells(void) {
-    s32 step;
-    s32 start;
-    s32 value;
-    s16 size;
+/* Seed every FanInfo grid cell (sizes 4..64) with default flags when faninfo.fnf was never loaded. */ void initDefaultFanGridCells(void) {
+    s32 cellStep;
+    s32 firstCoord;
+    s32 rawFlags;
+    s16 cellSize;
     s16 x;
     s16 y;
-    void *p;
+    void *cell;
 
     /* Initialize grid entries for each tile size (4..64) when not already initialized, adjusting flags at offset +8. */
     if (gFanInfoLoaded == 0) {
-        for (size = 4; size <= 0x40; size *= 2) {
-            start = size - 0x200;
-            x = start;
-            step = size * 2;
-            for (; x < 0x200; x += step) {
-                for (y = start; y < 0x200; y += step) {
-                    findGridCell(x, y, size);
-                    p = findGridCell(x, y, size);
-                    value = *(s32 *)((char *)p + 8);
-                    *(s32 *)((char *)p + 8) = (((value & ~0x3F) | 2) & ~0x1C0) | 0x40;
+        for (cellSize = 4; cellSize <= 0x40; cellSize *= 2) {
+            firstCoord = cellSize - 0x200;
+            x = firstCoord;
+            cellStep = cellSize * 2;
+            for (; x < 0x200; x += cellStep) {
+                for (y = firstCoord; y < 0x200; y += cellStep) {
+                    findGridCell(x, y, cellSize);
+                    cell = findGridCell(x, y, cellSize);
+                    rawFlags = *(s32 *)((char *)cell + 8);
+                    *(s32 *)((char *)cell + 8) = (((rawFlags & ~0x3F) | 2) & ~0x1C0) | 0x40;
                 }
             }
         }
