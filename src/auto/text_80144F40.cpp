@@ -568,7 +568,7 @@ extern "C" void dumpArtTable(void *table, s32 outputHandle) {
     File_writef(outputHandle, lbl_80559E14); /* "end\r\n" */
 }
 #pragma scheduling on
-extern "C" void fn_8014589C(void *arg0, s32 outputHandle) {
+extern "C" void dumpTextSizeTable(void *arg0, s32 outputHandle) {
     /* Dump a table of 0x1C-byte entries (floats and ids) to the output handle using format strings from lbl_8032CEC8. */
     char *formatBase = lbl_8032CEC8;
     s32 offset;
@@ -2518,7 +2518,7 @@ extern char sTableInfoFmt[];
         File_writef(file, sTableInfoFmt, 1);
         dumpArtTable(*(void **)((u8 *)object + 0x2C), file);
         dumpExtendedTextEntries(*(void **)((u8 *)object + 0x30), file);
-        fn_8014589C(*(void **)((u8 *)object + 0x34), file);
+        dumpTextSizeTable(*(void **)((u8 *)object + 0x34), file);
         fn_8014595C(*(void **)((u8 *)object + 0x3C), (const char *)file);
         File_writef(file, lbl_80559E14);
         closeFileHandle(&file);
