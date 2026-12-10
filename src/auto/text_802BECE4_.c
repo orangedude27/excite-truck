@@ -60,7 +60,7 @@ extern int setViewRangeEnabled(int);
 extern void MRModel_ReleaseModel();
 extern void *s_waterQuadTable[];
 extern unsigned char lbl_8055CF70;
-extern int lbl_8055FADC;
+extern int sWaterQuadCount;
 extern int lbl_8055CF6C;
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -323,8 +323,8 @@ void fn_802BF350(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
     int i;
     fn_802BEDFC();
-    lbl_8055FADC = getSceneEntryCount();
-    for (i = 0; i < lbl_8055FADC; i++) {
+    sWaterQuadCount = getSceneEntryCount();
+    for (i = 0; i < sWaterQuadCount; i++) {
         s_waterQuadTable[i] = (void *)createWaterQuad();
         if (i == 0 && s_waterQuadTable[i] != 0) {
             Abend_Log(lbl_8034AD78);
@@ -348,7 +348,7 @@ extern "C" void fn_802BF40C(void) {
     int i;
     void *obj;
     int handle;
-    for (i = 0; i < lbl_8055FADC; i++) {
+    for (i = 0; i < sWaterQuadCount; i++) {
         obj = s_waterQuadTable[i];
         if (obj != 0) {
             if (obj != 0) {
@@ -358,7 +358,7 @@ extern "C" void fn_802BF40C(void) {
         }
     }
     handle = lbl_8055CF6C;
-    lbl_8055FADC = 0;
+    sWaterQuadCount = 0;
     if (handle != -1) {
         MRModel_ReleaseModel(handle);
         lbl_8055CF6C = -1;
