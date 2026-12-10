@@ -888,7 +888,7 @@ static void cbForStateCheckID2(u32 intType) {
     }
 }
 
-static void stateCoverClosed(void) {
+/* Cover-closed state handler: commands needing a disc are failed with DVD_RESULT_COVER_CLOSED, status commands resume busy, and read/seek/default commands spin the drive up and reset it. */ static void stateCoverClosed(void) {
     DVDCommandBlock* block;
 
     MotorState = MOTOR_STATE_PENDING_STOP;
