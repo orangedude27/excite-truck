@@ -6321,7 +6321,7 @@ extern f32 lbl_8056351C;
 extern f64 lbl_80563520;
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *fn_80222BDC(void *resource, void *params, s32 resourceId) {
+extern "C" void *constructCircleListWidget(void *resource, void *params, s32 resourceId) {
 #define initBase          fn_80218F80
 #define loadFont          loadFontTexture
 #define panic             Abend_Panic

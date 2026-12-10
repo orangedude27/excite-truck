@@ -774,7 +774,7 @@ extern "C" s32 fn_8021C97C(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7B0[];
 extern "C" s32 initTextEditWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 constructUiWidgetBase(void *, s32, s32, s32, s32, s32);
-extern "C" s32 fn_80222BDC(void *, void *, s32);
+extern "C" s32 constructCircleListWidget(void *, void *, s32);
 extern "C" s32 constructListWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 initPanelWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021B1C4(void *, s32, s32, s32, s32, s32);
@@ -1285,7 +1285,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 35: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xA);
         void *node = operatorNew(0x258, strings + 0x4A4);
-        if (node != 0) node = (void *)fn_80222BDC(node, arg1,
+        if (node != 0) node = (void *)constructCircleListWidget(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF24);
         results[0] = node; count = 1;
         break;
