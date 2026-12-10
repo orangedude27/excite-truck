@@ -749,7 +749,7 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
     void *loadedObj;
 
     buffer = 0;
-    fn_8012F500(stream, &dataSize);
+    MemStreamPtr_readWord(stream, &dataSize);
     if (dataSize < 0) {
         return 0;
     }

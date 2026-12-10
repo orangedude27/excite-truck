@@ -100,7 +100,7 @@ void MemStreamPtr_write(MemStreamPtr *cursor, const void *src, s32 size) {
 
 /* MemStreamPtr_ReadWord: copy 4 bytes from the cursor's current position into
    dest, then advance the cursor past them. */
-void fn_8012F500(MemStreamPtr *cursor, void *dest) {
+void MemStreamPtr_readWord(MemStreamPtr *cursor, void *dest) {
     MemStream *stream = cursor->stream;
     memcpy(dest, stream->buffer + cursor->pos, 4);
     cursor->pos += 4;
