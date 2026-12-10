@@ -2439,7 +2439,6 @@ extern "C" void resetCarThrowBonusTracker(Unk801577F0* tracker) {
     *(s32*)((u8*)tracker + 0x26c) = zero;
     *(u8*)((u8*)tracker + 0x2f0) = (u8)zero;
 }
-#pragma scheduling on
 extern "C" s32 fn_801D48FC(s32);
 extern "C" s32 fn_801D4908(s32, void*, s32);
 extern "C" s32 fn_801DDA84(void*, void*, s32, f32, f32, f32);
