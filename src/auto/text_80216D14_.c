@@ -45,6 +45,10 @@ struct UiWidget {
     unsigned char enabled; /* 0x1B: cleared while the group holds this widget's mask bit */
     unsigned char gap1[4];
     float offTimer;        /* 0x20: runs down while `shown` is clear */
+    unsigned char gap2[8];
+    void *parent;          /* 0x2C: the window/group this widget was added to (UIWindow_AddChild) */
+    unsigned char gap3[0x208];
+    int soundMask;         /* 0x238: sound-group bits (UIGroupIdToMask); fn_80218B88 dispatches on it */
 };
 
 /* One entry of a menu group's selection list.  fn_80217BD8 appends a pair and
