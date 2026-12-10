@@ -2380,26 +2380,30 @@ typedef struct HudBarRow {
     s32 rowType;    /* +0x38: row type (6..9 draw bars) */
 } HudBarRow;
 #pragma optimize_for_size off
-void drawHudBarRow(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    const s32 *p = (const s32 *)arg0;
-    s32 count = p[13];
-    if (count > 0 && p[14] == 9) {
+/* Draw one HUD/results bar row at (x, y): for marker rows a teal quad whose alpha
+ * follows markerPct, the white backing bar, the colored fill bar (both widths are
+ * value percent of the 89 x 17 bar box), then the row's "%s" text centered over it. */
+void drawHudBarRow(const void *entry, s32 barColor, f32 x, f32 y) {
+    const HudBarRow *row = (const HudBarRow *)entry;
+    s32 markerPct = row->markerPct;
+
+    if (markerPct > 0 && row->rowType == HUD_ROW_MARKER) {
         ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-            (u32)(((s32)(lbl_80560258 * (f32)count) << 24) | 0x00FDB300),
-            arg2, arg3 + lbl_80560254 * lbl_8056025C,
-            lbl_80560250, lbl_80560254);
+            (u32)(((s32)(HUD_BAR_PCT_SCALE * (f32)markerPct) << 24) | 0x00FDB300),
+            x, y + HUD_BAR_HEIGHT * HUD_BAR_HALF,
+            HUD_BAR_WIDTH, HUD_BAR_HEIGHT);
     }
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-        (u32)-1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
-        ((f32)p[12] * lbl_80560250) / lbl_80560260,
-        lbl_80560254);
+        (u32)-1, x, y + HUD_BAR_HEIGHT * HUD_BAR_HALF,
+        ((f32)row->backingPct * HUD_BAR_WIDTH) / HUD_BAR_FULL,
+        HUD_BAR_HEIGHT);
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-        (u32)arg1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
-        ((f32)p[11] * lbl_80560250) / lbl_80560260,
-        lbl_80560254);
+        (u32)barColor, x, y + HUD_BAR_HEIGHT * HUD_BAR_HALF,
+        ((f32)row->valuePct * HUD_BAR_WIDTH) / HUD_BAR_FULL,
+        HUD_BAR_HEIGHT);
     ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
-        -1, 0x14, (const char *)&lbl_80558AA4, arg0,
-        gFloatOne, arg2 + lbl_80560250 * lbl_8056025C, arg3);
+        -1, 0x14, (const char *)&lbl_80558AA4, entry,
+        gFloatOne, x + HUD_BAR_WIDTH * HUD_BAR_HALF, y);
 }
 extern f32 lbl_80560250, lbl_80560254, lbl_80560258, lbl_8056025C, lbl_80560260, gFloatOne, lbl_80560270;
 #pragma push
