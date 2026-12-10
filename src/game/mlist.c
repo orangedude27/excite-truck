@@ -135,150 +135,113 @@ extern void Abend_Panic(const char *, ...);
 extern void *memset(void *, int, unsigned int);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 extern char lbl_8034BBC0[];
-#pragma push
+#pragma cplusplus on
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_802CCE24(void *arg0) {
-    union SwapTemp { unsigned int word[3]; unsigned short half[6]; };
-    union SwapTemp saved;
-    {
-        int var_r27;
-        unsigned char *record;
-        int var_r28;
-        var_r28 = 0;
-        var_r27 = 0;
-        goto loop_2_test;
-loop_2_body:
-        record = *(unsigned char **)((char *)arg0 + 0x34) + var_r27;
-        *(int *)(record + 0x10) = RegisterTextureByName(record, 0);
-        var_r27 += 0x1C;
-        var_r28 += 1;
-loop_2_test:
-        if (var_r28 < *(int *)((char *)arg0 + 0x30)) goto loop_2_body;
+#pragma scheduling 603
+extern "C" void fn_802CCE24(void *arg0) {
+    struct MlistMaterial {
+        char name[0x10];
+        int texHandle;
+        int start;
+        int end;
+    };
+
+    struct MlistItem {
+        unsigned short a;
+        unsigned short b;
+        unsigned short c;
+        unsigned short d;
+        void *e;
+    };
+
+    struct MlistGroup {
+        int matStart;
+        int matEnd;
+        int entryStart;
+        int entryEnd;
+    };
+
+    struct Mlist {
+        unsigned char pad00[0x08];
+        unsigned int flags;
+        unsigned char pad0C[0x20];
+        MlistItem *items;
+        int matCount;
+        MlistMaterial *materials;
+        MlistGroup groups[5];
+        int entryCount;
+        unsigned char pad8C[0x04];
+        MListEntry **entries;
+    };
+
+    Mlist *mlist = (Mlist *)arg0;
+
+    for (int i = 0; i < mlist->matCount; i++) {
+        MlistMaterial *rec = &mlist->materials[i];
+        rec->texHandle = RegisterTextureByName(rec->name, 0);
     }
-    {
-        int (*compare)(const void *, const void *) = (int (*)(const void *, const void *))MlistCompareMaterialRecords;
-        qsort(*(void **)((char *)arg0 + 0x34), *(int *)((char *)arg0 + 0x30), 0x1C, compare);
-    }
-    {
-        int var_r3 = 0;
-        int var_r11 = 0;
-        goto loop_11_test;
-loop_11_body:
-        {
-            unsigned char *dst;
-            unsigned char *temp_r5 = *(unsigned char **)((char *)arg0 + 0x34) + var_r11;
-            int temp_r7 = *(int *)(temp_r5 + 0x14);
-            unsigned char *other;
-            int temp_len;
-            unsigned char *base;
-            int half;
-            int var_r4;
-            temp_len = *(int *)(temp_r5 + 0x18) - temp_r7;
-            base = *(unsigned char **)((char *)arg0 + 0x2C) + temp_r7 * 0xC;
-            half = temp_len / 2;
-            dst = base;
-            for (var_r4 = 0; var_r4 < half; var_r4++) {
-                other = base + (temp_len - var_r4) * 0xC;
-                saved.word[0] = *(unsigned int *)dst;
-                saved.word[1] = *(unsigned int *)(dst + 4);
-                saved.word[2] = *(unsigned int *)(dst + 8);
-                *(unsigned short *)dst = *(unsigned short *)(other - 0xC);
-                *(unsigned short *)(dst + 2) = *(unsigned short *)(other - 0xA);
-                *(unsigned short *)(dst + 4) = *(unsigned short *)(other - 8);
-                *(unsigned short *)(dst + 6) = *(unsigned short *)(other - 6);
-                *(unsigned int *)(dst + 8) = *(unsigned int *)(other - 4);
-                *(unsigned short *)(other - 0xC) = saved.half[0];
-                *(unsigned short *)(other - 0xA) = saved.half[1];
-                *(unsigned short *)(other - 8) = saved.half[2];
-                *(unsigned short *)(other - 6) = saved.half[3];
-                *(unsigned int *)(other - 4) = saved.word[2];
-                dst += 0xC;
-            }
-            var_r11 += 0x1C;
-            var_r3++;
+
+    qsort(mlist->materials, mlist->matCount, sizeof(MlistMaterial), MlistCompareMaterialRecords);
+
+    for (int i = 0; i < mlist->matCount; i++) {
+        MlistMaterial *rec = &mlist->materials[i];
+        int len = rec->end - rec->start;
+        MlistItem *base = &mlist->items[rec->start];
+        for (int j = 0; j < len / 2; j++) {
+            MlistItem tmp = base[j];
+            base[j] = base[(len - j) - 1];
+            base[(len - j) - 1] = tmp;
         }
-loop_11_test:
-        if (var_r3 < *(int *)((char *)arg0 + 0x30)) goto loop_11_body;
     }
-    qsort(*(void **)((char *)arg0 + 0x90), *(unsigned int *)((char *)arg0 + 0x88), 4,
+
+    qsort(mlist->entries, mlist->entryCount, sizeof(MListEntry *),
           (int (*)(const void *, const void *))fn_802CCDC4);
-    memset((char *)arg0 + 0x38, 0, 0x50);
-    {
-        int var_r26 = 0;
-        int var_r25 = 0;
-        int var_r27 = 0;
-        char *var_r28 = (char *)arg0;
-        int var_r25_2;
-        int value;
-        void *object;
-        do {
-            var_r25 = 0;
-            var_r27 = 0;
-            *(int *)(var_r28 + 0x38) = *(int *)((char *)arg0 + 0x30);
-            *(int *)(var_r28 + 0x3C) = -1;
-            *(int *)(var_r28 + 0x40) = 0;
-            *(int *)(var_r28 + 0x44) = 0;
-            goto loop_21_test;
-loop_21_body:
-            object = *(void **)((char *)*(void ***)((char *)arg0 + 0x90) + var_r27);
-            value = ((int (*)(void *))((int (**)(void *))*(void **)object)[4])(object);
-            if (var_r26 == value) {
-                *(int *)(var_r28 + 0x40) = var_r25;
-                var_r25_2 = var_r25 + 1;
-                var_r27 = var_r25_2 * 4;
-                *(int *)(var_r28 + 0x44) = var_r25_2;
-                goto loop_23_test;
+
+    memset(mlist->groups, 0, sizeof(mlist->groups));
+
+    for (int prio = 0; prio < 5; prio++) {
+        mlist->groups[prio].matStart = mlist->matCount;
+        mlist->groups[prio].matEnd = -1;
+        mlist->groups[prio].entryStart = 0;
+        mlist->groups[prio].entryEnd = 0;
+        for (int j = 0; j < mlist->entryCount; j++) {
+            if (mlist->entries[j]->getSortKey() == prio) {
+                mlist->groups[prio].entryStart = j;
+                mlist->groups[prio].entryEnd = ++j;
+                for (; j < mlist->entryCount; j++) {
+                    if (mlist->entries[j]->getSortKey() != prio) {
+                        break;
+                    }
+                    mlist->groups[prio].entryEnd++;
+                }
+                break;
             }
-            goto loop_21_inc;
-loop_23_body:
-            object = *(void **)((char *)*(void ***)((char *)arg0 + 0x90) + var_r27);
-            value = ((int (*)(void *))((int (**)(void *))*(void **)object)[4])(object);
-            if (var_r26 != value) goto loop_21_inc;
-            var_r27 += 4;
-            var_r25_2++;
-            *(int *)(var_r28 + 0x44) += 1;
-loop_23_test:
-            if (var_r25_2 < *(int *)((char *)arg0 + 0x88)) goto loop_23_body;
-            goto loop_21_inc;
-loop_21_inc:
-            var_r27 += 4;
-            var_r25++;
-loop_21_test:
-            if (var_r25 < *(int *)((char *)arg0 + 0x88)) goto loop_21_body;
-            var_r26++;
-            var_r28 += 0x10;
-        } while (var_r26 < 5);
+        }
     }
-    {
-        int index = 0;
-        int recordOffset = 0;
-        char *group;
-        unsigned char *record;
-        int type;
-        int category;
-        goto loop_41_test;
-loop_41_body:
-        record = *(unsigned char **)((char *)arg0 + 0x34) + recordOffset;
-        type = getTextureSlotFilter(*(int *)(record + 0x10));
-        category = 0;
-        if (type == 1) category = 0;
-        else if ((unsigned int)(type - 2) <= 1U) category = 1;
-        else if (type == 4) category = 2;
-        else if (type >= 5 && type <= 8) category = 3;
-        else if (type == 9) category = 4;
-        else Abend_Panic(lbl_8034BBC0, type);
-        group = (char *)arg0 + category * 0x10 + 0x38;
-        if (index < *(int *)group) *(int *)group = index;
-        if (index + 1 > *(int *)(group + 4)) *(int *)(group + 4) = index + 1;
-        recordOffset += 0x1C;
-        index++;
-loop_41_test:
-        if (index < *(int *)((char *)arg0 + 0x30)) goto loop_41_body;
+
+    for (int i = 0; i < mlist->matCount; i++) {
+        int type = getTextureSlotFilter(mlist->materials[i].texHandle);
+        int cat = 0;
+        if (type == 1) {
+            cat = 0;
+        } else if ((unsigned int)(type - 2) <= 1U) {
+            cat = 1;
+        } else if (type == 4) {
+            cat = 2;
+        } else if (type >= 5 && type <= 8) {
+            cat = 3;
+        } else if (type == 9) {
+            cat = 4;
+        } else {
+            Abend_Panic(lbl_8034BBC0, type);
+        }
+        mlist->groups[cat].matStart = (i < mlist->groups[cat].matStart) ? i : mlist->groups[cat].matStart;
+        mlist->groups[cat].matEnd = (i + 1 > mlist->groups[cat].matEnd) ? (i + 1) : mlist->groups[cat].matEnd;
     }
-    *(unsigned int *)((char *)arg0 + 8) |= 2;
+
+    mlist->flags |= 2;
 }
-#pragma pop
+#pragma cplusplus reset
 extern void releaseTextureRef(int);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
