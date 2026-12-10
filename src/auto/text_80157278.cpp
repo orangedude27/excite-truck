@@ -4800,7 +4800,7 @@ extern "C" void stopBonusTracker(Unk801577F0* tracker) {
     }
 }
 // The lifetime counters addPendingCounterValue(id, amount) adds to, by the key each one
-// is looked up by in the table at lbl_802FDF30.  The bonus trackers bank their
+// is looked up by in the table at sSrcCoefTable.  The bonus trackers bank their
 // record's count here when their bonus ends: air, tree_run, drift, rings and
 // crash are the categories fn_80158E88, fn_8015A538, endDriftBonus, fn_8015D270
 // and endCrashBonusTracker belong to.

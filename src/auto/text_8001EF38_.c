@@ -9,7 +9,7 @@ extern s8 sCapExcitePoints;
 extern s32 sMaxExcitePoints;
 extern char sScoringLimiterMsg[];
 
-/* One of the 8 lifetime counters (lbl_802FDF30): the short key a caller
+/* One of the 8 lifetime counters (sSrcCoefTable): the short key a caller
  * looks it up by ("score", "win", ...), its "Achievements:<KEY>" archive
  * key, the id resolved by getLocalizedText and the value list fn_8001EFF0 builds. */
 typedef struct SrcCoef {
@@ -53,7 +53,7 @@ typedef struct AchEntry {
     s32 value[2];             /* the two statistics fn_8001FAC8 sums up */
 } AchEntry;                   /* == ACH_ENTRY_SIZE */
 
-extern SrcCoef lbl_802FDF30[8];
+extern SrcCoef sSrcCoefTable[8];
 extern s32 sAchvValueFile;
 extern s32 getCurrentIdentSlot(void);
 void fn_80128668(void*);
@@ -300,7 +300,7 @@ void fn_8001EFF0(void) {
 s32 releaseAchievementAttachments(void* alarm) {
     /* Release each lifetime-counter attachment and close the achievements archive. */
     if (sAchvValueFile != 0) {
-        SrcCoef* slot = lbl_802FDF30;
+        SrcCoef* slot = sSrcCoefTable;
         void* attachment;
         u32 index = 0;
         void* zero = NULL;
@@ -327,7 +327,7 @@ s32 releaseAchievementAttachments(void* alarm) {
 #pragma scheduling reset
 /* Return the source-coefficient table slot at `index` (SrcCoef entries, 16 bytes each). */
 f32* __AXFXGetSrcCoef(u32 index) {
-    return (f32*)&lbl_802FDF30[index];
+    return (f32*)&sSrcCoefTable[index];
 }
 
 #pragma dont_inline on
@@ -350,7 +350,7 @@ null_result:
 }
 
 s32 fn_8001F41C(const char* arg) {
-    SrcCoef* p = lbl_802FDF30;
+    SrcCoef* p = sSrcCoefTable;
     u32 idx = 0;
     for (;;) {
         if (stricmp((const char*)p->unk0, arg) == 0) {
@@ -563,7 +563,7 @@ s32 fn_8001F9A4(s32 counter, s32 value) {
     s32 levels;
     if (counter < 0) goto no_coef;
     if ((u32)counter >= 8) goto no_coef;
-    list = (volatile AchThresholdList*)lbl_802FDF30[counter].unkC;
+    list = (volatile AchThresholdList*)sSrcCoefTable[counter].unkC;
     if (list == 0) goto no_coef;
     row = list->rows;
     if (row != 0) goto have_data;
@@ -587,7 +587,7 @@ s32 fn_8001FA20(s32 counter, s32 level) {
     s32 rows;
     if (counter < 0) goto no_coef;
     if ((u32)counter >= 8) goto no_coef;
-    list = lbl_802FDF30[counter].unkC;
+    list = sSrcCoefTable[counter].unkC;
     if (list == 0) goto no_coef;
     rows = list[0];
     if (rows == 0) goto invalid;
@@ -613,7 +613,7 @@ s32 fn_8001FA8C(s32 counter) {
         goto zero;
     if ((u32)counter >= 8)
         goto zero;
-    base = lbl_802FDF30;
+    base = sSrcCoefTable;
     list = (AchThresholdList *)base[counter].unkC;
     if (list == 0)
         goto zero;

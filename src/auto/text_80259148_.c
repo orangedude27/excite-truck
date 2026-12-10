@@ -1704,7 +1704,7 @@ next_done:
 }
 
 // One row of the achievements display: a value counting up to a goal, graded
-// against the thresholds of one achievement (lbl_802FDF30, "score", "win",
+// against the thresholds of one achievement (sSrcCoefTable, "score", "win",
 // "AAA", "air", "tree_run", "drift", "rings", ...).  resetAchievementRow fills a row
 // in and updateAchievementRow updates it once per frame.
 #ifndef ACHIEVEMENT_ROW_DEFINED
