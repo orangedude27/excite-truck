@@ -1228,7 +1228,7 @@ extern float texBlendScale;
 #pragma pop
 
 #pragma opt_common_subs off
-void fn_802D9628(register void *arg0, register int arg1, register int arg2, register int arg3)
+void writeTexelNibble(register void *arg0, register int arg1, register int arg2, register int arg3)
 {
   register int mip;
   register int wrap;

@@ -67,7 +67,7 @@ short fn_802BB93C(int worldY) {
 
 extern int releaseTextureRef(int);
 extern int sMatMapLayerTextures[];
-extern int fn_802D9628(short, short, unsigned int);
+extern int writeTexelNibble(short, short, unsigned int);
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw off
@@ -91,7 +91,7 @@ void fn_802BB958(short worldX, int worldY, unsigned char *newValues, unsigned ch
             if (newValue != *oldValues) {
                 unsigned int packedValue = ((unsigned int)newValue << 24) | ((unsigned int)newValue << 16) |
                                       ((unsigned int)newValue << 8) | newValue;
-                ((void (*)(void *, int, int, unsigned int))fn_802D9628)(
+                ((void (*)(void *, int, int, unsigned int))writeTexelNibble)(
                     (void *)texture, texX, texY, packedValue);
             }
         }
@@ -531,4 +531,4 @@ extern int sMatMapLayerHandles[4];
 int __AXGetStackHead_802BC30C(int index) { return sMatMapLayerHandles[index]; }
 extern int releaseTextureRef(int);
 extern int sMatMapLayerTextures[6];
-extern int fn_802D9628(short, short, unsigned int);
+extern int writeTexelNibble(short, short, unsigned int);

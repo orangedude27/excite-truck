@@ -17,7 +17,7 @@ int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 void saveSimpleTga(void *);
 int getTextureSlotTexObj(void *, int, int, int, void *);
-int fn_802D9628(short, short, unsigned int);
+int writeTexelNibble(short, short, unsigned int);
 /* No-op constructor for each 0x48-byte TreeHitRecord in the hit ring
  * (gTreeHitRecords): fn_8002F53C calls it once per element while fn_802C1BB4
  * builds the array, but the records need no per-element setup. */
@@ -329,7 +329,7 @@ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
         pixelIndex = height * width + texXCoord;
         pixels[pixelIndex] = packedColor;
         texObject = ((int (*)(int))getTextureSlotTexObj)((int)roadOpacityTexHandle);
-        ((void (*)(void *, int, int, unsigned int))fn_802D9628)((void *)texObject, texX, texY, packedColor);
+        ((void (*)(void *, int, int, unsigned int))writeTexelNibble)((void *)texObject, texX, texY, packedColor);
     }
 #undef roadOpacityTexture
 #undef roadOpacityTexHandle
