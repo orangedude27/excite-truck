@@ -1810,7 +1810,7 @@ extern "C" void fn_8014D700(void *context, s32 param) {
 }
 
 #pragma push
-extern "C" void applyRaceResultSlotEffect(void *state, void *slotState) {
+/* Race-result overlay: applies mode-specific effect-timeline parameters to the player slot's HUD target while the entry is inactive. */ extern "C" void applyRaceResultSlotEffect(void *state, void *slotState) {
     /* Race-result overlay (from updateRaceResultOverlays): while the racer's HUD entry
      * `state` (the 0xC0-stride record, +0x9E4 node) is inactive (flag +0xA0 clear), run the
      * effect timeline of the slot's target object (the pointer at slotState+8, `slotState`
