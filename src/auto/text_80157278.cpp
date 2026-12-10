@@ -1605,14 +1605,14 @@ extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
     if (recordIndex >= ((RecordVtable*)player)->GetRecordCount(recordIndex))
         recordValue = *(f32*)(player->mData + recordIndex * 0x38 + 0x10);
     else
-        recordValue = lbl_80561754; /* 0.0f */
+        recordValue = BONUS_NONE; /* 0.0f */
     if ((*((u32*)__AXFXGetLfoSinTable_801769CC() + 1) & 0x200000) != 0) {
         if (*((u8*)player + 0x271) != 0) {  /* mode-0 enable flag */
-            if (*((u8*)player + 0x270) != 0) scale = lbl_80561758; /* 2.0f, mode-1 flag */
-            else scale = lbl_80561750; /* 1.0f */
+            if (*((u8*)player + 0x270) != 0) scale = BONUS_DOUBLE; /* 2.0f, mode-1 flag */
+            else scale = BONUS_FULL; /* 1.0f */
             return recordValue * scale;
         }
-        return lbl_80561754; /* 0.0f */
+        return BONUS_NONE; /* 0.0f */
     }
     return recordValue;
 }
