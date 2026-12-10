@@ -22,7 +22,7 @@ extern char lbl_8034AE08[];
 extern float lbl_8055FB04, lbl_80564DF0;
 extern void fn_802BEDFC(void);
 extern int getSceneEntryCount(void);
-extern int fn_802C00A4(void);
+extern int createWaterQuad(void);
 extern int fn_8012C33C();
 extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
@@ -325,7 +325,7 @@ void fn_802BF350(void) {
     fn_802BEDFC();
     lbl_8055FADC = getSceneEntryCount();
     for (i = 0; i < lbl_8055FADC; i++) {
-        s_splashEffectTable[i] = (void *)fn_802C00A4();
+        s_splashEffectTable[i] = (void *)createWaterQuad();
         if (i == 0 && s_splashEffectTable[i] != 0) {
             Abend_Log(lbl_8034AD78);
         }
@@ -923,7 +923,7 @@ extern void *operatorNew(int, const char *);
 extern void *fn_802C0138(void *);
 extern char lbl_8034ADC8[];
 #pragma cplusplus on
-extern "C" int fn_802C00A4(void) {
+extern "C" int createWaterQuad(void) {
     /* Creates a water quad object and initializes it if valid */
     class WaterQuad {
     public:
@@ -1440,7 +1440,7 @@ unsigned char fn_802C0D3C(void *object) {
 }
 
 extern int getSceneEntryCount(void);
-extern int fn_802C00A4(void);
+extern int createWaterQuad(void);
 extern int fn_8012C33C();
 extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
