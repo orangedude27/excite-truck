@@ -1499,7 +1499,7 @@ struct VSingle {
 };
 #pragma cplusplus on
 extern "C" void freeArrayWithCallback(void *, void (*)(void));
-extern "C" void fn_80139E18(void *);
+extern "C" void destroyResourceContainer(void *);
 #pragma cplusplus on
 extern "C" void fn_801B228C(void) {
     /* Shut down the deity/AI truck subsystem: destroy the 0x80-byte slot pool
@@ -1516,11 +1516,11 @@ extern "C" void fn_801B228C(void) {
         sSubtaskManager = 0;
     }
     if (s_resourceContainer != 0) {
-        fn_80139E18((void *)s_resourceContainer);
+        destroyResourceContainer((void *)s_resourceContainer);
         s_resourceContainer = 0;
     }
     if (s_secondaryResourceContainer != 0) {
-        fn_80139E18((void *)s_secondaryResourceContainer);
+        destroyResourceContainer((void *)s_secondaryResourceContainer);
         s_secondaryResourceContainer = 0;
     }
 }

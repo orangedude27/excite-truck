@@ -88,7 +88,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 #pragma pop
 extern void fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
-extern void fn_80139E18();
+extern void destroyResourceContainer();
 extern void *memset(void *, int, unsigned int);
 extern unsigned char lbl_8055E32C;
 extern float lbl_805618F0;
@@ -646,7 +646,7 @@ void fn_80166814(void) {
     void *temp_r31;
 
     if (*(void **)&lbl_8055E334 != 0) {
-        fn_80139E18(*(void **)&lbl_8055E334);
+        destroyResourceContainer(*(void **)&lbl_8055E334);
         *(void **)&lbl_8055E334 = 0;
     }
     temp_r31 = *(void **)&lbl_8055E32C;
@@ -1372,6 +1372,6 @@ extern float gameClock;
 
 extern float randFloatInRange(int, float, float, float);
 extern void freeNewArrayBlock(void *);
-extern void fn_80139E18(void);
+extern void destroyResourceContainer(void);
 extern unsigned char lbl_8055E32C;
 extern unsigned char lbl_8055E334;

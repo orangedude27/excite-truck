@@ -891,7 +891,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
     extern char lbl_80331018[];
     extern int lbl_8055E3A4;
     extern float lbl_8055E3A8;
-    extern void fn_80139E18(void *noGoZones);
+    extern void destroyResourceContainer(void *noGoZones);
     extern void releaseTextureRef(int texture);
     extern void destroyEntrySetHolder(int entrySet, int freeHolder);
     extern void fn_80128668(void *object);
@@ -905,7 +905,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
             if (preraceSound != 0) preraceSound->destroy(1);
         }
         if (lbl_8055E3A4 != 0) {
-            fn_80139E18((void *)lbl_8055E3A4);
+            destroyResourceContainer((void *)lbl_8055E3A4);
             lbl_8055E3A4 = 0;
         }
         releaseTextureRef(*(int *)&lbl_8055E3A8);

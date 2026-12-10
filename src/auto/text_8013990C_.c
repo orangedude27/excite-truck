@@ -265,7 +265,7 @@ extern "C" void *buildBoundSetList(void) {
 #pragma cplusplus reset
 #pragma scheduling on
 /* Destroy this container: free each stored item, release its owned handle, clear its fields, and free itself. */
-void fn_80139E18(void *self) {
+void destroyResourceContainer(void *self) {
     int index;
     int offset;
     int handle;
