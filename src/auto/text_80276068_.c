@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern volatile int lbl_8055F598, lbl_8055F59C, lbl_8055F5A0;
+extern volatile int lbl_8055F598, lbl_8055F59C, cameraEntryCount;
 __declspec(section ".data") extern unsigned char lbl_8049FEE0;
 extern int stricmp(const char *, const char *);
 __declspec(section ".data") extern unsigned char lbl_8049FD58[];
@@ -375,7 +375,7 @@ loop:
     entry += 0x48;
     i++;
 check:
-    if (i < lbl_8055F5A0) goto loop;
+    if (i < cameraEntryCount) goto loop;
     return 0;
 }
 #pragma dont_inline off
@@ -387,7 +387,7 @@ extern void initCameraEntryFromConfig(void *, void *, int);
 extern int stricmp(const char *, const char *);
 extern char *strncpy(char *, const char *, unsigned int);
 
-/* One camera record of the table at lbl_8049FEE0 (lbl_8055F5A0 of them, each
+/* One camera record of the table at lbl_8049FEE0 (cameraEntryCount of them, each
  * filled from a camera object's named parameters by initCameraEntryFromConfig). The record
  * just before the table, at lbl_8049FE98, is the fallback all others blend from. */
 struct CameraEntry {
@@ -420,7 +420,7 @@ struct CameraBlend {
 
 #pragma cplusplus on
 /* Adds a record for a camera object to the table of CameraEntry records at
- * lbl_8049FEE0 (lbl_8055F5A0 of them): takes the camera's "name" parameter,
+ * lbl_8049FEE0 (cameraEntryCount of them): takes the camera's "name" parameter,
  * defaultName when it has none, fills the next record from the camera's
  * parameters and remembers it as the house camera ("house") or the default
  * camera ("rddefault") one. */
@@ -434,9 +434,9 @@ extern "C" void registerCameraEntry(void *camera, int defaultName) {
         virtual char *getString(const char *key, int defaultValue);
     };
     char *name = ((CameraParams *)camera)->getString(&cameraNameKey /* "name" */, defaultName);
-    int i = lbl_8055F5A0;
+    int i = cameraEntryCount;
     struct CameraEntry *entry = (struct CameraEntry *)&lbl_8049FEE0 + i;
-    lbl_8055F5A0 = i + 1;
+    cameraEntryCount = i + 1;
     initCameraEntryFromConfig(entry, camera, i + 1);
     strncpy(entry->name, name, 0x10);
     if (stricmp(name, &houseCameraName /* "house" */) == 0) {
@@ -840,10 +840,10 @@ float fn_80277704(int blendIndex) {
     return BLEND_NONE;
 }
 
-/* Resets the camera table: record count (lbl_8055F5A0), the "rddefault" camera
+/* Resets the camera table: record count (cameraEntryCount), the "rddefault" camera
    (lbl_8055F598) and the "house" camera (lbl_8055F59C) all back to zero. */
 void fn_80277740(void) {
-    lbl_8055F5A0 = 0;
+    cameraEntryCount = 0;
     lbl_8055F598 = 0;
     lbl_8055F59C = 0;
 }
@@ -917,7 +917,7 @@ void fn_80277828(void)
   if (lbl_8055F598 == 0)
   {
     char *fmt = *((char **) (&rddefaultNamePtr));
-    i = lbl_8055F5A0;
+    i = cameraEntryCount;
     entry = ((struct CameraEntry *) (&lbl_8049FEE0)) + i;
     entry->rot[0][0] = 1.0f;
     entry->rot[0][1] = 0.0f;
@@ -933,17 +933,17 @@ void fn_80277828(void)
     entry->pos[2] = 0.0f;
     entry->fov = 1.5707964f;
     ((volatile char *) entry->name)[0] = zero;
-    lbl_8055F5A0 = i + 1;
+    cameraEntryCount = i + 1;
     lbl_8055F598 = (int) entry;
     entry->inUse = one;
     sprintf(entry->name, fmt);
   }
   if (lbl_8055F59C == 0)
   {
-    i = lbl_8055F5A0;
+    i = cameraEntryCount;
     entry = ((struct CameraEntry *) (&lbl_8049FEE0)) - (-i);
     lbl_8055F59C = (int) entry;
-    lbl_8055F5A0 = i + 1;
+    cameraEntryCount = i + 1;
     *(volatile unsigned char *)&entry->inUse = 1;
     entry->fov = *(volatile float *)&lbl_80564074;
     strcpy(((struct CameraEntry *) lbl_8055F59C)->name, &houseCameraName);
