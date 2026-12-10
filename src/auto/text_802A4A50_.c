@@ -192,7 +192,7 @@ f32 fn_802A4AD4(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_802A4ADC(void) {
+extern "C" void initWeatherResources(void) {
     /* Initialize weather presentation resources: set up the weather effect,
      * load the snow quad texture and resolve/load the snow model. */
     struct Dummy {
