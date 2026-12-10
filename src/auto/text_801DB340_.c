@@ -462,7 +462,7 @@ void byteswapGroundResource(void *base)
 
 }
 #pragma opt_unroll_loops reset
-extern void *fn_8012E96C(const char *);
+extern void *ensureResourceLoaded(const char *);
 extern void *getResourceData(const char *, u32, s32 *, void *, void *, u8 *);
 extern void Abend_Panic(const char *, ...);
 extern void byteswapGroundResource(void *);
@@ -477,7 +477,7 @@ int loadTrackGround(void) {
     u8 flag;
     int result;
 
-    fn_8012E96C(path);
+    ensureResourceLoaded(path);
     result = (int)getResourceData(path, 0x47726E64, &size, 0, 0, &flag);
     if (result != 0) {
         if (size != 0) {

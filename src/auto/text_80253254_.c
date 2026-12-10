@@ -1348,7 +1348,7 @@ void fn_80255604(s32 mode) {
     WaitForNamedResource(gStringPool + 0x1E0); /* wait for this resource to load */
     WaitForNamedResource(gStringPool + 0x1F0);
     WaitForNamedResource(gStringPool + 0x1FC);
-    fn_8012E96C(gStringPool + 0x208); /* make sure this one is loaded */
+    ensureResourceLoaded(gStringPool + 0x208); /* make sure this one is loaded */
     fn_80203C50(mode != 0);            /* env/ambient/illumination map textures */
     fn_801EFF4C();                     /* wheelmod class table */
     sCurrentUiView = 0;

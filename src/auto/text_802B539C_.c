@@ -8,7 +8,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *s_globalParametersItem;
-extern int fn_8012E96C(const char *);
+extern int ensureResourceLoaded(const char *);
 extern int loadUMatArchives(const char *);
 extern int fn_8013184C(void);
 extern const char lbl_8034A588[];
@@ -235,7 +235,7 @@ extern "C" void fn_802B57B8(void) {
     /* Load the umat.val resource and ensure the global parameters singleton exists. */
     int resourcePath;
     resourcePath = (int)lbl_8034A588;
-    fn_8012E96C((const char *)resourcePath);
+    ensureResourceLoaded((const char *)resourcePath);
     loadUMatArchives((const char *)resourcePath);
     if (s_globalParametersItem == 0) {
         s_globalParametersItem = (void *)fn_8013184C();

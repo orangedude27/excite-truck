@@ -3098,7 +3098,7 @@ extern "C" s32 fn_8012E938(s32 name) {
 }
 
 /* Ensures the resource named by arg0 is loaded via the external-TOC manager: locates its owning set/mount, then waits for that resource to become ready. */
-extern "C" void fn_8012E96C(s32 arg0) {
+extern "C" void ensureResourceLoaded(s32 arg0) {
     s32 sp8;
     s32 result;
     s32 arg = arg0;
@@ -3118,7 +3118,7 @@ extern "C" void fn_8012E96C(s32 arg0) {
 // Which mounted resource set owns the resource name arg1?  Walks arg0's mount
 // list the way reportGetBeforeWaitError does - "<set>.toc" read as an ETOC block, its header
 // and entries byte-reversed if the read just brought it in - and returns the
-// mount whose table lists arg1 (fn_8012E96C reports the set by its name at
+// mount whose table lists arg1 (ensureResourceLoaded reports the set by its name at
 // +0xC), or 0 when no mounted set has it.
 /* Find which mounted external-TOC set owns a named resource: build each set's .toc path, load and byte-swap its ETOC table when freshly read, then search the entries for the name and return the owning mount (or 0). */ extern "C" s32 findResourceOwningMount(s32 manager, s32 resName) {
     char tocPath[128];
