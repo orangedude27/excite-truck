@@ -655,15 +655,16 @@ found:
     *(unsigned char *)((char *)sound + 0x4A) = 0;
 }
 
-/* Find the named entry (table at +0xD9C, count at +0xDA0, stride 0x2C) and mark its object active (+0x4A=1, +0x4C=0). */
-/* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C) and mark its object active (+0x4A=1, +0x4C=0). */ void activateNamedSound(void *root, const char *name) {
+/* UIObjects: find the named sound in the manager's sound table (+0xD9C, count +0xDA0,
+ * stride 0x2C) and mark its sound object active (+0x4A=1, +0x4C=0). */
+void activateNamedSound(void *mgr, const char *name) {
     int index = 0;
     int offset = 0;
     unsigned int entry;
-    void *object;
+    void *sound;
     goto check;
 loop:
-    switch ((unsigned int)__cntlzw(stricmp((const char *)(*(unsigned int *)((char *)root + 0xD9C) + offset), name)) >> 5) {
+    switch ((unsigned int)__cntlzw(stricmp((const char *)(*(unsigned int *)((char *)mgr + 0xD9C) + offset), name)) >> 5) {
     case 0:
         offset += 0x2C;
         index++;
@@ -672,16 +673,16 @@ loop:
         goto found;
     }
 check:
-    if (index < *(int *)((char *)root + 0xDA0)) goto loop;
+    if (index < *(int *)((char *)mgr + 0xDA0)) goto loop;
     index = -1;
 found:
     if (index >= 0) {
-        entry = *(unsigned int *)((char *)root + 0xD9C);
+        entry = *(unsigned int *)((char *)mgr + 0xD9C);
         entry += index * 0x2C;
-        object = *(void **)(entry + 0x20);
-        if (object != 0) {
-            *(unsigned char *)((char *)object + 0x4A) = 1;
-            *(unsigned char *)((char *)object + 0x4C) = 0;
+        sound = *(void **)(entry + 0x20);
+        if (sound != 0) {
+            *(unsigned char *)((char *)sound + 0x4A) = 1;
+            *(unsigned char *)((char *)sound + 0x4C) = 0;
         }
     }
 }
