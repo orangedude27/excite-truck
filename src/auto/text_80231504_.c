@@ -1520,17 +1520,17 @@ void fn_80233E34(s32 *arg0, s32 arg1, s32 arg2) {
     DrawList_beginMode2Draw(*arg0, arg1);
 }
 
-extern void fn_802C8C04(s32);
+extern void DrawList_beginOrthoProjection(s32);
 /* Current text/UI draw color, packed RGBA with brightness-scaled red. */
 #define CurrentDrawColor gCurrentDrawColor
 void fn_80233E80(s32 *font, s32 color) {
     /* Set the current draw color from an RGBA value, then submit the font object to the draw list. */
     CurrentDrawColor = applyGlobalBrightness(color);
-    fn_802C8C04(*font);
+    DrawList_beginOrthoProjection(*font);
 }
 
 /* gText: end a text draw pass. Restores the drawlist's normal GX render mode and
- * reapplies the matrix state saved by fn_80233E80/fn_802C8C04, then clears it. */
+ * reapplies the matrix state saved by fn_80233E80/DrawList_beginOrthoProjection, then clears it. */
 void fn_80233EBC(void) {
     DrawList_RestoreNormalMode();
 }

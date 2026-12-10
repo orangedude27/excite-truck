@@ -1139,7 +1139,7 @@ void BinkMovie_Update(void) {
     }
 }
 extern void GXSetZMode(GXBool, GXCompare, GXBool);
-extern void fn_802C8C04(s32);
+extern void DrawList_beginOrthoProjection(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32, u16, u16, u16, u16);
 extern void fn_802D007C(f32);
@@ -1186,7 +1186,7 @@ void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
   gxInitRenderState();
   if ((*((u32 **) (((u8 *) temp_r31) + 4))) != 0)
   {
-    fn_802C8C04(-1);
+    DrawList_beginOrthoProjection(-1);
     var_r3 = (u8 *) sp30;
     var_r6 = 0;
     for (var_ctr = 0; var_ctr < 2; var_ctr++)

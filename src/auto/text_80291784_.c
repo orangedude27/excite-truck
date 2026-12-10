@@ -414,7 +414,7 @@ void fn_80291E64(void *arg0)
     fn_802C8E70(v, ent);
     if (((*((unsigned char *) (ent + 0x14))) != 0) && (fn_802C8FF4(ent, lbl_80564484) != 0))
     {
-      fn_802C8C04(*((int *) (ent + 0xC)));
+      DrawList_beginOrthoProjection(*((int *) (ent + 0xC)));
       fn_80291C7C(ent, 0);
       DrawList_RestoreNormalMode();
     }
@@ -427,7 +427,7 @@ void fn_80291E64(void *arg0)
 void fn_802920D0(void) {
     /* Reset/close the track camera state: release resource slot [3], apply state update, then finalize. */
     int *state = (int *)&lbl_804B4010;
-    fn_802C8C04(state[3]);
+    DrawList_beginOrthoProjection(state[3]);
     fn_80291C7C(state, 1);
     DrawList_RestoreNormalMode();
 }

@@ -100,7 +100,7 @@ u32 fn_80202BE4(void) {
 extern s32 kNoTexSlot, kBlackColor, kWhiteColor;
 extern f32 kShadowQuadMin, lbl_805630CC, kShadowQuadMax, lbl_805630D4;
 extern u16 kShadowQuadIndices[];
-extern void fn_802C8C04(s32);
+extern void DrawList_beginOrthoProjection(s32);
 extern void DrawList_SubmitTriangles(f32*, s32, u16*, s32);
 #pragma push
 #pragma paired_single off
@@ -109,7 +109,7 @@ extern void DrawList_SubmitTriangles(f32*, s32, u16*, s32);
 /* Draw the shadow/SWL map in two passes: pass 0 renders a black quad with no
    texture slot selected, pass 1 renders the same quad in white into the map's
    own texture slot. Each pass sets up an orthographic 2D draw list
-   (fn_802C8C04), submits a 256x256 quad at (50,50) spanning the full S/T range
+   (DrawList_beginOrthoProjection), submits a 256x256 quad at (50,50) spanning the full S/T range
    (kShadowQuadIndices), then restores the normal draw mode. */
 void drawShadowMapPasses(s32 shadowMapTexSlot) {
     /* One vertex of the submitted quad: position, color and S/T coordinates. */
@@ -140,7 +140,7 @@ void drawShadowMapPasses(s32 shadowMapTexSlot) {
     work.colors[1] = *(volatile s32 *)&kWhiteColor;
     oneCoord = lbl_805630D4;
     do {
-        fn_802C8C04(*texSlotPtr);
+        DrawList_beginOrthoProjection(*texSlotPtr);
         tbl0 = indexTable[0]; tbl1 = indexTable[1]; tbl2 = indexTable[2];
         tbl3 = indexTable[3]; tbl4 = indexTable[4]; tbl5 = indexTable[5];
         work.indices[0] = tbl0; work.indices[1] = tbl1; work.indices[2] = tbl2;

@@ -66,7 +66,7 @@ struct DrawListWrapper {
  * fn_802C9C8C begins, 6 the pass beginDrawListPass begins. */
 #define sRenderMode  lbl_8055FC70
 #define sOverlayTint lbl_8055FC84 /* colour DrawList_EndAlphaOverlay blends the screen back with */
-extern void fn_802C8C04(int);
+extern void DrawList_beginOrthoProjection(int);
 
 #define RENDER_MODE_ALPHA_OVERLAY 4 /* GX writes alpha only, see fn_802C9C8C */
 #define RENDER_MODE_NORMAL 1        /* the game's normal GX state */
@@ -571,7 +571,7 @@ void DrawList_setupMode2(void) {
  * into sSavedDrawListMatrix and flag the save as active, build an orthographic projection
  * matrix, load it as the current GX matrix, then reset material/vertex state while
  * selecting texture slot `texSlot`. */
-void fn_802C8C04(int texSlot) {
+void DrawList_beginOrthoProjection(int texSlot) {
     struct DlMtx34 *currentMtx = (struct DlMtx34 *)lbl_804C1410;
     struct DlMtx34 *savedMtx = (struct DlMtx34 *)sSavedDrawListMatrix;
     float orthoMtx[12];
@@ -713,9 +713,9 @@ int DrawList_isOutsideScene(void) {
     return sRenderMode == 0;
 }
 
-/* Begin a 2D draw-list pass through fn_802C8C04 (saving the world matrix) and record render mode 3. */
+/* Begin a 2D draw-list pass through DrawList_beginOrthoProjection (saving the world matrix) and record render mode 3. */
 void DrawList_setupMode3(void) {
-    ((void (*)(void))fn_802C8C04)();
+    ((void (*)(void))DrawList_beginOrthoProjection)();
     sRenderMode = 3;
 }
 
@@ -738,7 +738,7 @@ void selectViewTexture(int textureIndex, int mode) {
     selectTexture(textureIndex);
 }
 #pragma scheduling on
-extern void fn_802C8C04(int);
+extern void DrawList_beginOrthoProjection(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int lbl_8055FC70;
 extern int selectTexture(void);
@@ -753,7 +753,7 @@ extern void drawSolidScreenQuad(int, int, int, int, int);
    letting DrawList_BeginProjection be inlined. */
 void fn_802C92D0(void) {
 #pragma dont_inline off
-    fn_802C8C04(-1);
+    DrawList_beginOrthoProjection(-1);
 }
 
 /* Tail-call wrapper for DrawList_RestoreNormalMode: restores the
