@@ -2786,32 +2786,35 @@ extern "C" s32 fn_8015B2E0(void* __restrict tracker) {
 /* Return the fixed constant 12 (0xC) used by this subsystem. */
 extern "C" s32 fn_8015B338(void) { return 0xC; }
 
-extern "C" void resetCarHitBonusTracker(Unk801577F0* self) {
-    // Reset every track record (three counters and its float), call v31(), then clear the tail state.
+extern "C" void resetCarHitBonusTracker(Unk801577F0* tracker) {
+    /* Reset the car-hit bonus tracker: clear the three counters and value float of every
+     * 0x38-byte record slot, call v31(), then zero the eight per-truck hold-window slots
+     * (0x24C..0x284), the best-active/best-finished aggregates (0x28C, 0x290) and the
+     * finished flag (0x294). */
     f32 zeroFloat = 0.0f;
     s32 recordIndex = 0;
     s32 byteOffset = 0;
     s32 zeroInt = 0;
-    for (; recordIndex < self->mCount; recordIndex++) {
-        *(s32*)(self->mData + byteOffset) = zeroInt;
-        *(s32*)(self->mData + byteOffset + 4) = zeroInt;
-        *(s32*)(self->mData + byteOffset + 8) = zeroInt;
-        *(f32*)(self->mData + byteOffset + 0xC) = zeroFloat;
+    for (; recordIndex < tracker->mCount; recordIndex++) {
+        *(s32*)(tracker->mData + byteOffset) = zeroInt;
+        *(s32*)(tracker->mData + byteOffset + 4) = zeroInt;
+        *(s32*)(tracker->mData + byteOffset + 8) = zeroInt;
+        *(f32*)(tracker->mData + byteOffset + 0xC) = zeroFloat;
         byteOffset += 0x38;
     }
-    self->v31();
+    tracker->v31();
     f32 zeroTail = 0.0f;
-    *(u8*)((u8*)self + 0x294) = 0;
-    *(f32*)((u8*)self + 0x290) = zeroTail;
-    *(f32*)((u8*)self + 0x28C) = zeroTail;
-    *(f32*)((u8*)self + 0x24C) = zeroTail;
-    *(f32*)((u8*)self + 0x254) = zeroTail;
-    *(f32*)((u8*)self + 0x25C) = zeroTail;
-    *(f32*)((u8*)self + 0x264) = zeroTail;
-    *(f32*)((u8*)self + 0x26C) = zeroTail;
-    *(f32*)((u8*)self + 0x274) = zeroTail;
-    *(f32*)((u8*)self + 0x27C) = zeroTail;
-    *(f32*)((u8*)self + 0x284) = zeroTail;
+    *(u8*)((u8*)tracker + 0x294) = 0;
+    *(f32*)((u8*)tracker + 0x290) = zeroTail;
+    *(f32*)((u8*)tracker + 0x28C) = zeroTail;
+    *(f32*)((u8*)tracker + 0x24C) = zeroTail;
+    *(f32*)((u8*)tracker + 0x254) = zeroTail;
+    *(f32*)((u8*)tracker + 0x25C) = zeroTail;
+    *(f32*)((u8*)tracker + 0x264) = zeroTail;
+    *(f32*)((u8*)tracker + 0x26C) = zeroTail;
+    *(f32*)((u8*)tracker + 0x274) = zeroTail;
+    *(f32*)((u8*)tracker + 0x27C) = zeroTail;
+    *(f32*)((u8*)tracker + 0x284) = zeroTail;
 }
 
 #pragma push
