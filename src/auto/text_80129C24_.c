@@ -23,6 +23,7 @@ typedef struct RngState {
     int index0;                /* 0x194: table cursor, wraps back to 96 */
     int index1;                /* 0x198: table cursor, wraps back to 96 */
 } RngState;
+#define RNG_LAST_INDEX 96       /* last table slot; cursors wrap back to it */
 
 void fn_80129C24(void) {
 #define InitRngSlot fn_80129C64
