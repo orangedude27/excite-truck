@@ -110,13 +110,13 @@ void fn_801D32DC(void) {
 
 }
 
-int fn_801D36E8(void);
+int acquirePhobObject(void);
 void fn_801D3FA4();
 #pragma use_lmw_stmw off
 int fn_801D32E0(int configName, int typeId, int position, int orientation, int spawnParams, int initData) {
     int object;
 
-    object = fn_801D36E8();
+    object = acquirePhobObject();
     fn_801D3FA4(object, configName, typeId, position, orientation, spawnParams, initData);
     return object;
 }
@@ -221,7 +221,7 @@ extern void *sPhobPool[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Select a phob object from the global pool: return the first slot whose vtable check reports free, otherwise reset and reuse the slot with the smallest timestamp at +0x224. */
-extern "C" int fn_801D36E8(void) {
+extern "C" int acquirePhobObject(void) {
     struct PhobPoolObject {
         virtual void f0();
         virtual void f1();
