@@ -300,8 +300,8 @@ void fn_8001BC28(void *record, s32 value) {
 /* Fill in one RecordValue: store the context/id/set/index, resolve the contest name
  * for the record set, get (or create) its stat-record table, read the config node's
  * value into the record, and cache the value stored for entryIndex. */
-void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s32 entryIndex) {
-    RecordValue *record = (RecordValue *)recordArg;
+void *initRecordValue(void *recordValue, s32 context, s32 flags, s32 recordSet, s32 entryIndex) {
+    RecordValue *record = (RecordValue *)recordValue;
     s32 contestName;
     record->context = context;
     record->entryIndex = entryIndex;
@@ -318,7 +318,7 @@ void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s3
     }
     record->value = *(s32 *)((u8 *)record->entries + record->entryIndex * 0xC + 8);
     record->changed = 0;
-    return recordArg;
+    return recordValue;
 }
 #pragma pop
 s32 statValueIsSet(void *arg0) {
