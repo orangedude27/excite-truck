@@ -433,25 +433,41 @@ extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) 
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 /* Fills one 0x20-byte extended on-screen text entry from a level element's property set: base id/x/y/justification, then style flags from "just", a "scale" float, a "#rrggbb" color, and a comparison flag. */
-extern "C" void fillExtendedTextEntry(void *entry, void *propertySource) {
+extern "C" void fillExtendedTextEntry(void *outEntry, void *propertySource) {
+    /* One 0x20-byte entry of the level's "text" table; dumpExtendedTextEntries writes them out. */
+    struct TextEntry {
+        s32 id;            /* +0x00 element id ("name") */
+        f32 x;             /* +0x04 screen x */
+        f32 y;             /* +0x08 screen y */
+        s32 justification; /* +0x0C "elem_just" */
+        f32 scale;         /* +0x10 "scale" property */
+        s32 styleFlags;    /* +0x14 style flags matched in the "just" string */
+        s32 color;         /* +0x18 "#rrggbb" color */
+        s32 nameRef;       /* +0x1C localeUnXlator handle for the entry's name */
+    };
     class PropertySet {
     public:
         virtual void f0();
         virtual void f1();
         virtual void f2();
-        virtual const char *getString(const char *);
-        virtual s32 compareStrings(const char *, const char *);
+        virtual const char *getString(const char *); /* vtable slot 0x14: string property */
+        virtual s32 compareStrings(const char *, const char *); /* vtable slot 0x18 */
         virtual void f5();
         virtual void f6();
-        virtual f32 getFloat(const char *);
+        virtual f32 getFloat(const char *); /* vtable slot 0x24: float property */
     };
-    char *const baseline = lbl_8032CEC8;
+    /* Fills one extended on-screen text entry from a level element's properties: base
+       id/x/y/justification via initBasicTextEntry, style flags matched in the "just" string,
+       the "scale" float, the "#rrggbb" "color", and a name reference from "default_text"
+       vs the "XXX BADTEXT XXX" marker. */
+    char *const strings = lbl_8032CEC8; /* string blob; +0x10 is the style-flag name table */
+    TextEntry *entry = (TextEntry *)outEntry;
     PropertySet *props = (PropertySet *)propertySource;
-    initBasicTextEntry(entry, propertySource);
-    *(s32 *)((u8 *)entry + 0x14) = fn_80144F40(props->getString(lbl_80559E04), baseline + 0x10);
-    *(f32 *)((u8 *)entry + 0x10) = props->getFloat(lbl_80559E0C);
-    *(s32 *)((u8 *)entry + 0x18) = fn_801454E8(propertySource, lbl_80559DFC);
-    *(s32 *)((u8 *)entry + 0x1C) = props->compareStrings(baseline + 0x5C, baseline + 0x70);
+    initBasicTextEntry(outEntry, propertySource);
+    entry->styleFlags = fn_80144F40(props->getString(lbl_80559E04), (void *)(strings + 0x10)); /* "just" */
+    entry->scale = props->getFloat(lbl_80559E0C); /* "scale" */
+    entry->color = fn_801454E8(propertySource, lbl_80559DFC); /* "color" */
+    entry->nameRef = props->compareStrings(strings + 0x5C, strings + 0x70); /* "default_text" vs "XXX BADTEXT XXX" */
 }
 #pragma dont_inline reset
 #pragma scheduling on
