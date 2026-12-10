@@ -1880,7 +1880,7 @@ static inline void SwapEndianRecords_801F76F8(unsigned char *b, int count) {
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fn_801F76F8(void *arg0, unsigned char *p)
+extern "C" void swapArchiveEndian90(void *arg0, unsigned char *p)
 {
     unsigned char a;
     unsigned char a_b2;
