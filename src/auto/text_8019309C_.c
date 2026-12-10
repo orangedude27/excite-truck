@@ -1438,7 +1438,7 @@ void fn_80194FC8(void *driver) {
 }
 
 #pragma cplusplus on
-extern "C" void computeAIDriverTargetPoint(AIDriver *o, float *out, float dt)
+extern "C" void computeAIDriverTargetPoint(AIDriver *driver, float *target, float dt)
 {
   class ControllerObj
   {
@@ -1452,211 +1452,218 @@ extern "C" void computeAIDriverTargetPoint(AIDriver *o, float *out, float dt)
     float x;
     float y;
   };
-  AIConfig *cfg = o->config;
-  AIPathSample b2;
-  AIPathSample a2;
-  AIPathSample b3;
-  AIPathSample a3;
-  AIPathSample s0;
-  AIPathSample sc;
-  float q1_2[2];
-  float q0_2[2];
-  float p1_2[2];
-  float p0_2[2];
-  float q1_3[2];
-  float q0_3[2];
-  float p1_3[2];
-  float p0_3[2];
-  V2 v28;
-  float r_2[2];
-  float r_3[2];
-  float info[2];
-  V2 v8;
-  float f31;
-  float f30;
+  /* Compute where this AI driver aims this frame: a lookahead-scaled point on
+   * the path (target[0..1]), the road slope there (target[2]) and the target
+   * speed (target[3]).  During the 1.5 s fade after a path change the previous
+   * and current path followers are blended; afterwards only the current one
+   * is used.  The result then goes through the slope/active/mode-3 speed
+   * shaping, a right-vector offset, and optional follow-the-car-in-front
+   * targeting, before the controller object consumes it. */
+  AIConfig *cfg = driver->config;
+  AIPathSample crossCurr;   /* current-path sample used for the target point */
+  AIPathSample crossPrev;   /* previous-path sample used during the fade */
+  AIPathSample spdCurr;     /* current-path sample used for the slope */
+  AIPathSample spdPrev;     /* previous-path sample used during the fade */
+  AIPathSample speedSample; /* first sample: drives the lookahead distance */
+  AIPathSample slopeSample; /* current-path sample for the no-fade slope */
+  float crossCurrDir[2];
+  float crossPrevDir[2];
+  float crossCurrPos[2];
+  float crossPrevPos[2];
+  float spdCurrDir[2];
+  float spdPrevDir[2];
+  float spdCurrPos[2];
+  float spdPrevPos[2];
+  V2 posStore;
+  float crossValues[2];
+  float spdValues[2];
+  float proxInfo[2];
+  V2 posLerp;
+  float now;
+  float lookahead;
   float vb;
-  float t;
-  float ret;
-  float k;
-  int ok;
-  int lt;
-  s0.node = 0;
-  s0.limit = 0x2710;
-  s0.t = 0.0f;
-  advancePathFollower(o->pathFollower, 0, 0, 0, &s0, cfg->lookaheadBase + (cfg->lookaheadScale * o->speed));
+  float speedDist;
+  float speedFactor;
+  float crossBlend;
+  int useProx;
+  int inFade;
+  speedSample.node = 0;
+  speedSample.limit = 0x2710;
+  speedSample.t = 0.0f;
+  advancePathFollower(driver->pathFollower, 0, 0, 0, &speedSample, cfg->lookaheadBase + (cfg->lookaheadScale * driver->speed));
   {
-    void *x;
-    float a;
-    float b;
-    float t0;
-    float d;
-    b = s0.node->next->param24;
-    a = ((AIPathNode * volatile &)s0.node)->param24;
-    x = P80194FD0(o->pathFollower, 0x2C);
-    t0 = s0.t;
-    d = F80194FD0(x, 0x14);
-    ret = ((float (*)(float, float, float, float)) fn_801931AC)(a + (t0 * (b - a)), cfg->lookaheadParam60, cfg->lookaheadParam64, d);
+    void *node;
+    float paramA;
+    float paramB;
+    float sampleT;
+    float denom;
+    paramB = speedSample.node->next->param24;
+    paramA = ((AIPathNode * volatile &)speedSample.node)->param24;
+    node = P80194FD0(driver->pathFollower, 0x2C);
+    sampleT = speedSample.t;
+    denom = F80194FD0(node, 0x14);
+    speedFactor = ((float (*)(float, float, float, float)) fn_801931AC)(paramA + (sampleT * (paramB - paramA)), cfg->lookaheadParam60, cfg->lookaheadParam64, denom);
   }
-  out[3] = o->speedScale * ret;
-  t = out[3] * o->speed;
-  f30 = o->config->minLookahead;
-  f30 = (f30 > t) ? (f30) : (t);
-  f31 = o->currentTime;
-  lt = (f31 - o->crossStartTime) < 1.5f;
-  if (lt)
+  target[3] = driver->speedScale * speedFactor;
+  speedDist = target[3] * driver->speed;
+  lookahead = driver->config->minLookahead;
+  lookahead = (lookahead > speedDist) ? (lookahead) : (speedDist);
+  now = driver->currentTime;
+  inFade = (now - driver->crossStartTime) < 1.5f;
+  if (inFade)
   {
-    a2.node = 0;
-    a2.limit = 0x2710;
-    a2.t = 0.0f;
-    b2.node = 0;
-    b2.limit = 0x2710;
-    b2.t = 0.0f;
-    advancePathFollower(&o->prevFollowerPad[0], p0_2, q0_2, &r_2[0], &a2, f30);
-    advancePathFollower(&o->currFollowerPad[0], p1_2, q1_2, &r_2[1], &b2, f30);
-    if ((out + 2) != 0)
+    crossPrev.node = 0;
+    crossPrev.limit = 0x2710;
+    crossPrev.t = 0.0f;
+    crossCurr.node = 0;
+    crossCurr.limit = 0x2710;
+    crossCurr.t = 0.0f;
+    advancePathFollower(&driver->prevFollowerPad[0], crossPrevPos, crossPrevDir, &crossValues[0], &crossPrev, lookahead);
+    advancePathFollower(&driver->currFollowerPad[0], crossCurrPos, crossCurrDir, &crossValues[1], &crossCurr, lookahead);
+    if ((target + 2) != 0)
     {
-      float temp;
-      k = (f31 - o->crossStartTime) / 1.5f;
-      temp = r_2[1];
-      out[2] = (k * (temp - r_2[0])) + r_2[0];
+      float valueB;
+      crossBlend = (now - driver->crossStartTime) / 1.5f;
+      valueB = crossValues[1];
+      target[2] = (crossBlend * (valueB - crossValues[0])) + crossValues[0];
     }
-    if (out != 0)
+    if (target != 0)
     {
       float x0;
       float x1;
       float y0;
       float y1;
-      float t2;
-      t2 = (f31 - o->crossStartTime) / lbl_805621C0;
-      y1 = p1_2[1];
-      y0 = p0_2[1];
-      x1 = p1_2[0];
-      x0 = p0_2[0];
-      v8.y = y0 + (t2 * (y1 - y0));
-      v8.x = x0 + (t2 * (x1 - x0));
-      *((double *) (&v28)) = *((double *) (&v8));
-      out[0] = v28.x;
-      out[1] = v28.y;
+      float fadeT;
+      fadeT = (now - driver->crossStartTime) / lbl_805621C0;
+      y1 = crossCurrPos[1];
+      y0 = crossPrevPos[1];
+      x1 = crossCurrPos[0];
+      x0 = crossPrevPos[0];
+      posLerp.y = y0 + (fadeT * (y1 - y0));
+      posLerp.x = x0 + (fadeT * (x1 - x0));
+      *((double *) (&posStore)) = *((double *) (&posLerp));
+      target[0] = posStore.x;
+      target[1] = posStore.y;
     }
-    if (&o->pathSlope != 0)
+    if (&driver->pathSlope != 0)
     {
-      AIPathNode *first = b2.node;
+      AIPathNode *first = crossCurr.node;
       AIPathNode *left = first->next;
-      AIPathNode *right = a2.node->next;
+      AIPathNode *right = crossPrev.node->next;
       {
         float nextA = left->param2C;
         float baseA = first->param2C;
         float deltaA = nextA - baseA;
-        float scaleA = b2.t;
+        float scaleA = crossCurr.t;
         float baseB, nextB, scaleB, valueA, valueB, fraction;
         nextB = right->param2C;
-        baseB = ((AIPathNode * volatile &)a2.node)->param2C;
-        scaleB = a2.t;
+        baseB = ((AIPathNode * volatile &)crossPrev.node)->param2C;
+        scaleB = crossPrev.t;
         valueA = baseA + (scaleA * deltaA);
         valueB = baseB + (scaleB * (nextB - baseB));
-        fraction = (f31 - o->crossStartTime) / lbl_805621C0;
-        o->pathSlope = valueB + (fraction * (valueA - valueB));
+        fraction = (now - driver->crossStartTime) / lbl_805621C0;
+        driver->pathSlope = valueB + (fraction * (valueA - valueB));
       }
     }
   }
-  else if (&o->pathSlope != 0)
+  else if (&driver->pathSlope != 0)
   {
-    sc.node = 0;
-    sc.limit = 0x2710;
-    sc.t = 0.0f;
-    advancePathFollower(&o->currFollowerPad[0], out, 0, out + 2, &sc, f30);
-    float a;
-    float t;
-    float b = sc.node->next->param2C;
-    a = ((AIPathNode * volatile &)sc.node)->param2C;
-    t = sc.t;
-    o->pathSlope = a + (t * (b - a));
+    slopeSample.node = 0;
+    slopeSample.limit = 0x2710;
+    slopeSample.t = 0.0f;
+    advancePathFollower(&driver->currFollowerPad[0], target, 0, target + 2, &slopeSample, lookahead);
+    float slopeA;
+    float slopeT;
+    float slopeB = slopeSample.node->next->param2C;
+    slopeA = ((AIPathNode * volatile &)slopeSample.node)->param2C;
+    slopeT = slopeSample.t;
+    driver->pathSlope = slopeA + (slopeT * (slopeB - slopeA));
   }
   else
   {
-    advancePathFollower(&o->currFollowerPad[0], out, 0, out + 2, 0, f30);
+    advancePathFollower(&driver->currFollowerPad[0], target, 0, target + 2, 0, lookahead);
   }
-  f31 = o->currentTime;
-  o->targetX = out[0];
-  o->targetY = out[1];
-  o->hasTarget = 1;
-  lt = (f31 - o->crossStartTime) < 1.5f;
-  if (lt)
+  now = driver->currentTime;
+  driver->targetX = target[0];
+  driver->targetY = target[1];
+  driver->hasTarget = 1;
+  inFade = (now - driver->crossStartTime) < 1.5f;
+  if (inFade)
   {
-    a3.node = 0;
-    a3.limit = 0x2710;
-    a3.t = 0.0f;
-    b3.node = 0;
-    b3.limit = 0x2710;
-    b3.t = 0.0f;
-    advancePathFollower(&o->prevFollowerPad[0], p0_3, q0_3, &r_3[0], &a3, 0.65f * f30);
-    advancePathFollower(&o->currFollowerPad[0], p1_3, q1_3, &r_3[1], &b3, 0.65f * f30);
-    if ((out + 2) != 0)
+    spdPrev.node = 0;
+    spdPrev.limit = 0x2710;
+    spdPrev.t = 0.0f;
+    spdCurr.node = 0;
+    spdCurr.limit = 0x2710;
+    spdCurr.t = 0.0f;
+    advancePathFollower(&driver->prevFollowerPad[0], spdPrevPos, spdPrevDir, &spdValues[0], &spdPrev, 0.65f * lookahead);
+    advancePathFollower(&driver->currFollowerPad[0], spdCurrPos, spdCurrDir, &spdValues[1], &spdCurr, 0.65f * lookahead);
+    if ((target + 2) != 0)
     {
-      float temp;
-      k = (f31 - o->crossStartTime) / 1.5f;
-      temp = r_3[1];
-      out[2] = (k * (temp - r_3[0])) + r_3[0];
+      float valueB;
+      crossBlend = (now - driver->crossStartTime) / 1.5f;
+      valueB = spdValues[1];
+      target[2] = (crossBlend * (valueB - spdValues[0])) + spdValues[0];
     }
   }
   else
   {
-    advancePathFollower(&o->currFollowerPad[0], 0, 0, out + 2, 0, 0.65f * f30);
+    advancePathFollower(&driver->currFollowerPad[0], 0, 0, target + 2, 0, 0.65f * lookahead);
   }
-  out[2] = out[2] * ((Fn94FC8) fn_80194FC8)(o);
-  if (o->activeState != 0)
+  target[2] = target[2] * ((Fn94FC8) fn_80194FC8)(driver);
+  if (driver->activeState != 0)
   {
-    float top = 10.0f + o->activeStartTime;
-    float cur = o->currentTime;
-    float u = (cur - o->activeStartTime) / (top - o->activeStartTime);
+    float top = 10.0f + driver->activeStartTime;
+    float cur = driver->currentTime;
+    float u = (cur - driver->activeStartTime) / (top - driver->activeStartTime);
     float w = 1.0f;
     w = (w < u) ? (w) : (u);
     w = (w > 0.0f) ? (w) : (0.0f);
     float scale = lbl_80562144 + (w * lbl_80562140);
-    out[2] = out[2] * (lbl_80562140 + (scale * lbl_805621F4));
+    target[2] = target[2] * (lbl_80562140 + (scale * lbl_805621F4));
   }
-  ret = ((Fn948B0) fn_801948B0)(o, 0, dt);
-  out[0] = out[0] + (o->rightDirX * ret);
-  out[1] = out[1] + (o->rightDirY * ret);
-  if (o->aiMode == 3)
+  speedFactor = ((Fn948B0) fn_801948B0)(driver, 0, dt);
+  target[0] = target[0] + (driver->rightDirX * speedFactor);
+  target[1] = target[1] + (driver->rightDirY * speedFactor);
+  if (driver->aiMode == 3)
   {
-    float top = 12.0f + o->mode3StartTime;
-    float cur = o->currentTime;
-    float u = (cur - o->mode3StartTime) / (top - o->mode3StartTime);
+    float top = 12.0f + driver->mode3StartTime;
+    float cur = driver->currentTime;
+    float u = (cur - driver->mode3StartTime) / (top - driver->mode3StartTime);
     float w = 1.0f;
     w = (w < u) ? (w) : (u);
     w = (w > 0.0f) ? (w) : (0.0f);
-    out[2] = out[2] * (1.0f + (w * lbl_805621FC));
+    target[2] = target[2] * (1.0f + (w * lbl_805621FC));
   }
-  ok = ((s_optionFlags & 1) && (s_optionFlags & 0x20)) ? 1 : 0;
-  if (ok != 0)
+  useProx = ((s_optionFlags & 1) && (s_optionFlags & 0x20)) ? 1 : 0;
+  if (useProx != 0)
   {
-    if (o->ignoreCarId != (-1))
+    if (driver->ignoreCarId != (-1))
     {
       struct PT { unsigned char pad[0xC]; int stride; unsigned char *base; };
       PT *tbl = (PT *) defaultProxer;
-      void **row = (void **) (tbl->base + (o->carIndex * tbl->stride) + 0x18);
-      void *ent = row[o->ignoreCarId];
+      void **row = (void **) (tbl->base + (driver->carIndex * tbl->stride) + 0x18);
+      void *ent = row[driver->ignoreCarId];
       if (F80194FD0(ent, 0x18) < 2500.0f)
       {
-        AIVehicle *veh = ((AIVehicle *(*)(int))getRegisteredObject)(o->ignoreCarId);
-        fn_80137788(ent, o->carIndex, info);
-        if (info[1] > 0.0f)
+        AIVehicle *veh = ((AIVehicle *(*)(int))getRegisteredObject)(driver->ignoreCarId);
+        fn_80137788(ent, driver->carIndex, proxInfo);
+        if (proxInfo[1] > 0.0f)
         {
-          out[0] = veh->pos[0];
-          out[1] = veh->pos[2];
-          out[2] = ((0, veh->speed25CC)) + (80.0f / 3.6f);
+          target[0] = veh->pos[0];
+          target[1] = veh->pos[2];
+          target[2] = ((0, veh->speed25CC)) + (80.0f / 3.6f);
         }
         else
         {
           float z = veh->speed25CC - (16.0f / 3.6f);
           z = (z > (16.0f / 3.6f)) ? (z) : (16.0f / 3.6f);
-          out[2] = z;
+          target[2] = z;
         }
       }
     }
   }
-  ((ControllerObj *)o->controller)->call(out, out + 2, &o->flags);
+  ((ControllerObj *)driver->controller)->call(target, target + 2, &driver->flags);
 }
 #pragma cplusplus reset
 /* Compute a trajectory sample position and offset it by the object's local translation scaled by its current scale. */
