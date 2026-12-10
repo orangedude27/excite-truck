@@ -2276,7 +2276,7 @@ struct CarProgress {
     virtual void v1() {}
     virtual void *getRecord() { return 0; }
 };
-/* The arena-event master getArenaMaster returns (lbl_8055E744).  MWCC keeps two
+/* The arena-event master getArenaMaster returns (gArenaMaster).  MWCC keeps two
  * reserved words above the first declared virtual, so slotCC is the vtable slot
  * at 0xCC, the master's answer about the car of a given element index. */
 struct ArenaMaster {

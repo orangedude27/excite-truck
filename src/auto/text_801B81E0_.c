@@ -5,7 +5,7 @@
  * createArenaMaster built for the arena event, or the "null_amaster" null object.  The
  * wrappers in this file forward to its vtable (see struct ArenaMaster); it is 0
  * between fn_801B832C (shut down) and the next event. */
-extern void *lbl_8055E744;
+extern void *gArenaMaster;
 extern void *operatorNew(int, const char *);
 extern void *getContestSlotEntry(int);
 extern int createArenaMaster(void *);
@@ -93,7 +93,7 @@ struct Dummy_801B8318 {
     virtual void f58();
     virtual void f59();
 };
-              /* The arena-event "master" object lbl_8055E744 points at.  initArenaEvent picks it
+              /* The arena-event "master" object gArenaMaster points at.  initArenaEvent picks it
  * by the arena event id at +0x3E8: createArenaMaster builds a ZoneMaster (0x180201) or
  * one of the other event masters, and an event that needs none gets the
  * "null_amaster" null object with the empty vtable lbl_8033678C.  MWCC keeps two
@@ -202,13 +202,13 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     int value = arg0->f3e8;
     arenaEventId = value;
     if (value & 0x200) {
-        lbl_8055E744 = (void *)createArenaMaster((void *)arg0);
+        gArenaMaster = (void *)createArenaMaster((void *)arg0);
     } else {
         void *object = operatorNew(4, lbl_8033676C);
         if (object != 0) {
             *((char **)object) = lbl_8033678C;
         }
-        lbl_8055E744 = object;
+        gArenaMaster = object;
     }
     void *manager = getContestSlotEntry(arg0->f3e4);
     void *object = *((void **)((char *)manager + 0x20));
@@ -221,9 +221,9 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
 #pragma pop
 
 #pragma cplusplus on
-/* Forward to the arena-event master (lbl_8055E744) via its f59 vtable slot. */
+/* Forward to the arena-event master (gArenaMaster) via its f59 vtable slot. */
 extern "C" void fn_801B8318(void) {
-    ((Dummy_801B8318 *)lbl_8055E744)->f59();
+    ((Dummy_801B8318 *)gArenaMaster)->f59();
 }
 #pragma cplusplus on
 /* Shut down the current object: notify the system, invoke its vfunc (slot f0)
@@ -234,10 +234,10 @@ extern "C" void fn_801B832C(void) {
     extern float lbl_80436D08[];
     extern float lbl_80562744;
     clearContestEntries();
-    if (lbl_8055E744 != 0)
-        ((Dummy_801B8318 *)lbl_8055E744)->f0(1);
+    if (gArenaMaster != 0)
+        ((Dummy_801B8318 *)gArenaMaster)->f0(1);
     lbl_80436D08[0] = lbl_80562744;
-    lbl_8055E744 = 0;
+    gArenaMaster = 0;
     lbl_80436D08[1] = lbl_80562744;
     lbl_80436D08[2] = lbl_80562744;
     lbl_80436D08[3] = lbl_80562744;
@@ -248,9 +248,9 @@ extern "C" void fn_801B832C(void) {
 }
 #pragma cplusplus off
 void* getArenaMaster(void) {
-    /* lbl_8055E744 is the global master object (the arena-event master), created
+    /* gArenaMaster is the global master object (the arena-event master), created
      * by createArenaMaster and cleared on shutdown; return it. */
-    #define gGlobalObject lbl_8055E744
+    #define gGlobalObject gArenaMaster
     return gGlobalObject;
     #undef gGlobalObject
 }
@@ -259,7 +259,7 @@ void* getArenaMaster(void) {
 extern "C" void fn_801B83A8(void) {
     /* Reset the global object's state via its vtable, clear the shared float array and status flag,
      * run the global update step, and reset the associated timer to zero. */
-    #define gGlobalObject lbl_8055E744
+    #define gGlobalObject gArenaMaster
     #define gSharedFloats lbl_80436D08
     #define gStatusFlag arenaEventActive
     #define gTimer modeTimer
@@ -315,9 +315,9 @@ extern "C" void fn_801B841C(void) {
     };
 
     /* Run the global object's per-frame update, then advance or reset its timer. */
-    ((Dummy *)lbl_8055E744)->d1();
+    ((Dummy *)gArenaMaster)->d1();
     fn_80161A18();
-    if (((Dummy *)lbl_8055E744)->d7() != 0)
+    if (((Dummy *)gArenaMaster)->d7() != 0)
         modeTimer += lbl_80562748;
     else
         modeTimer = lbl_80562744;
@@ -330,13 +330,13 @@ void fn_801B8488(void) {
 
 #pragma cplusplus on
 extern "C" void fn_801B848C(void *obj) {
-    /* Forward obj to the arena-event master (lbl_8055E744) via its f3 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f3(obj);
+    /* Forward obj to the arena-event master (gArenaMaster) via its f3 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f3(obj);
 }
 #pragma cplusplus on
 extern "C" void fn_801B84A4(void *playerIndex) {
-    /* Forward the player index to the arena-event master (lbl_8055E744) via its f17 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f17(playerIndex);
+    /* Forward the player index to the arena-event master (gArenaMaster) via its f17 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f17(playerIndex);
 }
 #pragma cplusplus off
 /* No operation. */
@@ -346,13 +346,13 @@ void fn_801B84BC(void) {
 
 #pragma cplusplus on
 extern "C" void fn_801B84C0(void *obj) {
-    /* Forward obj to the arena-event master (lbl_8055E744) via its f18 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f18(obj);
+    /* Forward obj to the arena-event master (gArenaMaster) via its f18 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f18(obj);
 }
 #pragma cplusplus on
 extern "C" void fn_801B84D8(void *obj) {
-    /* Forward obj to the arena-event master (lbl_8055E744) via its f19 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f19(obj);
+    /* Forward obj to the arena-event master (gArenaMaster) via its f19 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f19(obj);
 }
 #pragma cplusplus off
 /* No-arg stub among the arena-event master wrappers: always reports 0 (false)
@@ -364,10 +364,10 @@ int fn_801B84F0(void) {
 #pragma cplusplus on
 extern "C" void activateArenaEventMaster(void) {
     /* Mark the arena-event master active (arenaEventActive = 1) and invoke the f4()
-     * virtual entry on the global master object (lbl_8055E744). */
+     * virtual entry on the global master object (gArenaMaster). */
     extern char arenaEventActive;
     arenaEventActive = 1;
-    ((Dummy_801B8318 *)lbl_8055E744)->f4();
+    ((Dummy_801B8318 *)gArenaMaster)->f4();
 }
 #pragma cplusplus off
 extern char arenaEventActive;
@@ -377,7 +377,7 @@ char isArenaEventActive(void) {
 }
 
 #pragma cplusplus on
-/* Hand obj on to the arena-event master (lbl_8055E744) through its vtable slot
+/* Hand obj on to the arena-event master (gArenaMaster) through its vtable slot
  * 0x28: ZoneMaster's fn_801B8A20 runs obj's own slot 0x1C while the master is
  * active (arenaEventActive), and the "null_amaster" answer is a plain 1.  Nothing is
  * handed on, and 0 comes back, while the screen's challenge sub-task reports
@@ -385,36 +385,36 @@ char isArenaEventActive(void) {
 extern "C" int fn_801B851C(void *obj) {
     extern int fn_80161BB8(void);
     if (fn_80161BB8() != 0) return 0;
-    return ((ArenaMaster *)lbl_8055E744)->d8(obj);
+    return ((ArenaMaster *)gArenaMaster)->d8(obj);
 }
 /* Return 1 if the global object accepts arg0 and fn_80161B94 reports clear. */
 extern "C" int fn_801B8570(int arg0) {
     extern int fn_80161B94(void);
     int accepted = 0;
-    if (((Dummy_801B8570 *)lbl_8055E744)->d9(arg0) != 0 && fn_80161B94() == 0) accepted = 1;
+    if (((Dummy_801B8570 *)gArenaMaster)->d9(arg0) != 0 && fn_80161B94() == 0) accepted = 1;
     return accepted;
 }
 
 #pragma cplusplus on
 /* Forward f7 to the current arena-event master via its vtable slot. */
 extern "C" void fn_801B85CC(void) {
-    ((Dummy_801B8318 *)lbl_8055E744)->f7();
+    ((Dummy_801B8318 *)gArenaMaster)->f7();
 }
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void fn_801B85E0(void *arg0, void *arg1, void *arg2, void *arg3) {
     /* Forward four arguments to slot d34 of the current arena master object. */
-    ((Dummy_801B8874 *)lbl_8055E744)->d34(arg0, arg1, arg2, arg3);
+    ((Dummy_801B8874 *)gArenaMaster)->d34(arg0, arg1, arg2, arg3);
 }
 #pragma scheduling on
 extern "C" void fn_801B8610(void *arg0, void *arg1) {
     /* Forward two arguments to the current arena master's vtable slot f36. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f36(arg0, arg1);
+    ((Dummy_801B8318 *)gArenaMaster)->f36(arg0, arg1);
 }
 #pragma cplusplus on
 extern "C" int fn_801B8630(int arg0, int arg1, int arg2) {
     /* Forwards three arguments to vtable slot 0xA0 of the global UI/game object
-     * (lbl_8055E744), returning 1 immediately if fn_80161BDC indicates blocked. */
+     * (gArenaMaster), returning 1 immediately if fn_80161BDC indicates blocked. */
     struct Dummy_801B8630 {
         virtual void d0();
         virtual void d1();
@@ -458,11 +458,11 @@ extern "C" int fn_801B8630(int arg0, int arg1, int arg2) {
     };
     extern int fn_80161BDC(void);
     if (fn_80161BDC() != 0) return 1;
-    return ((Dummy_801B8630 *)lbl_8055E744)->call(arg0, arg1, arg2);
+    return ((Dummy_801B8630 *)gArenaMaster)->call(arg0, arg1, arg2);
 }
 /* Forwards an object to virtual slot f41 of the current arena-event master object. */
 extern "C" void fn_801B86A4(void *object) {
-    ((Dummy_801B8318 *)lbl_8055E744)->f41(object);
+    ((Dummy_801B8318 *)gArenaMaster)->f41(object);
 }
 #pragma cplusplus on
 /* Forward to a virtual handler, scale the float at +0x50 by damageFactor, then call fn_8027DED8 with the original value. */
@@ -470,7 +470,7 @@ extern "C" void fn_801B86BC(int arg0, void *arg1) {
     extern float damageFactor;
     extern void fn_8027DED8(int, void *, float);
     register float value;
-    ((Dummy_801B8318 *)lbl_8055E744)->f43(arg0, arg1);
+    ((Dummy_801B8318 *)gArenaMaster)->f43(arg0, arg1);
     value = *(float *)((char *)arg1 + 0x50);
     *(float *)((char *)arg1 + 0x50) = value * damageFactor;
     fn_8027DED8(arg0, arg1, value);
@@ -537,17 +537,17 @@ extern "C" int fn_801B8728(int arg0) {
         virtual void d54();
         virtual int call2();
     };
-    ((Dummy_801B8728 *)lbl_8055E744)->call1(arg0);
-    return ((Dummy_801B8728 *)lbl_8055E744)->call2() == 0;
+    ((Dummy_801B8728 *)gArenaMaster)->call1(arg0);
+    return ((Dummy_801B8728 *)gArenaMaster)->call2() == 0;
 }
 extern "C" void fn_801B8778(void) {
-    /* Forward the f46() virtual call to the arena-event master object (lbl_8055E744). */
-    ((Dummy_801B8318 *)lbl_8055E744)->f46();
+    /* Forward the f46() virtual call to the arena-event master object (gArenaMaster). */
+    ((Dummy_801B8318 *)gArenaMaster)->f46();
 }
 #pragma cplusplus on
 extern "C" void fn_801B878C(void) {
-    /* Forward the f47() virtual call to the arena-event master object (lbl_8055E744). */
-    ((Dummy_801B8318 *)lbl_8055E744)->f47();
+    /* Forward the f47() virtual call to the arena-event master object (gArenaMaster). */
+    ((Dummy_801B8318 *)gArenaMaster)->f47();
 }
 #pragma cplusplus on
 extern "C" int fn_801B87A0(int arg0, int arg1) {
@@ -592,7 +592,7 @@ extern "C" int fn_801B87A0(int arg0, int arg1) {
     if (fn_80161B0C() != 0) {
         return 1;
     }
-    return ((UiObjectVTable_801B87A0 *)lbl_8055E744)->method(arg0, arg1);
+    return ((UiObjectVTable_801B87A0 *)gArenaMaster)->method(arg0, arg1);
 }
 #pragma cplusplus off
 /* No-arg stub among the arena-event master wrappers: always reports 0 (false)
@@ -600,39 +600,39 @@ extern "C" int fn_801B87A0(int arg0, int arg1) {
 int fn_801B8804(void) { return 0; }
 
 #pragma cplusplus on
-/* Forward the f31() virtual call to the arena-event master object (lbl_8055E744). */
+/* Forward the f31() virtual call to the arena-event master object (gArenaMaster). */
 extern "C" void fn_801B880C(void) {
-    ((Dummy_801B8318 *)lbl_8055E744)->f31();
+    ((Dummy_801B8318 *)gArenaMaster)->f31();
 }
 #pragma cplusplus on
-/* Forward to the arena-event master (lbl_8055E744) via its f14 vtable slot. */
+/* Forward to the arena-event master (gArenaMaster) via its f14 vtable slot. */
 extern "C" void fn_801B8820(void) {
-    ((Dummy_801B8318 *)lbl_8055E744)->f14();
+    ((Dummy_801B8318 *)gArenaMaster)->f14();
 }
 #pragma cplusplus on
 extern "C" void fn_801B8834(void) {
-    /* Forward to the arena-event master (lbl_8055E744) via its f15 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f15();
+    /* Forward to the arena-event master (gArenaMaster) via its f15 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f15();
 }
 #pragma cplusplus on
 extern "C" void fn_801B8848(void) {
-    /* Forward to the arena-event master (lbl_8055E744) via its f11 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f11();
+    /* Forward to the arena-event master (gArenaMaster) via its f11 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f11();
 }
 #pragma cplusplus on
 extern "C" void fn_801B885C(void *obj) {
-    /* Forward obj to the arena-event master (lbl_8055E744) via its f13 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f13(obj);
+    /* Forward obj to the arena-event master (gArenaMaster) via its f13 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f13(obj);
 }
 extern "C" int fn_801B8874(void) {
-    /* If a certain system state is active, run its handler and report handled; otherwise forward to slot 0x88 of lbl_8055E744. */
+    /* If a certain system state is active, run its handler and report handled; otherwise forward to slot 0x88 of gArenaMaster. */
     extern int isChallengeTaskActive(void);
     extern void fn_80161A70(void);
     if (isChallengeTaskActive() != 0) {
         fn_80161A70();
         return 1;
     }
-    return ((Dummy_801B8874 *)lbl_8055E744)->d32();
+    return ((Dummy_801B8874 *)gArenaMaster)->d32();
 }
 #pragma cplusplus on
 /* If a specific state is active, run its handler; otherwise forward to the arena master vtable slot f12. */
@@ -643,23 +643,23 @@ extern "C" void fn_801B88BC(void) {
         fn_80161B70();
         return;
     }
-    ((Dummy_801B8318 *)lbl_8055E744)->f12();
+    ((Dummy_801B8318 *)gArenaMaster)->f12();
 }
 extern "C" void fn_801B8900(void) {
-    /* Forward the f30() virtual call to the arena-event master object (lbl_8055E744). */
-    ((Dummy_801B8318 *)lbl_8055E744)->f30();
+    /* Forward the f30() virtual call to the arena-event master object (gArenaMaster). */
+    ((Dummy_801B8318 *)gArenaMaster)->f30();
 }
 #pragma cplusplus on
 extern "C" void fn_801B8914(void) {
-    /* Forward to the arena-event master (lbl_8055E744) via its f10 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f10();
+    /* Forward to the arena-event master (gArenaMaster) via its f10 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f10();
 }
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Forward a per-slot request to the arena master's f42 vtable method, which
  * validates it (the tail call returns its status: nonzero rejects the request). */
 extern "C" void fn_801B8928(void *slotIndex, void *request, void *flags) {
-    ((Dummy_801B8318 *)lbl_8055E744)->f42(slotIndex, request, flags);
+    ((Dummy_801B8318 *)gArenaMaster)->f42(slotIndex, request, flags);
 }
 #pragma scheduling on
 #pragma cplusplus off
@@ -678,31 +678,31 @@ void fn_801B8964(int index, float value) {
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" void fn_801B8978(void) {
-    /* Forward the f25() virtual call to the arena-event master object (lbl_8055E744). */
-    ((Dummy_801B8318 *)lbl_8055E744)->f25();
+    /* Forward the f25() virtual call to the arena-event master object (gArenaMaster). */
+    ((Dummy_801B8318 *)gArenaMaster)->f25();
 }
 #pragma cplusplus on
 extern "C" void fn_801B898C(void) {
-    /* Forward the f26() virtual call to the arena-event master object lbl_8055E744. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f26();
+    /* Forward the f26() virtual call to the arena-event master object gArenaMaster. */
+    ((Dummy_801B8318 *)gArenaMaster)->f26();
 }
 #pragma cplusplus off
 extern int fn_80128668(void);
-extern void* lbl_8055E744;
+extern void* gArenaMaster;
 #pragma cplusplus on
 extern "C" void fn_801B89A0(void) {
-    /* Forward the f27() virtual call to the arena-event master object lbl_8055E744. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f27();
+    /* Forward the f27() virtual call to the arena-event master object gArenaMaster. */
+    ((Dummy_801B8318 *)gArenaMaster)->f27();
 }
 #pragma cplusplus on
 extern "C" void fn_801B89B4(void) {
-    /* Forward the f28() virtual call to the arena-event master object lbl_8055E744. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f28();
+    /* Forward the f28() virtual call to the arena-event master object gArenaMaster. */
+    ((Dummy_801B8318 *)gArenaMaster)->f28();
 }
 #pragma cplusplus on
 extern "C" void fn_801B89C8(void *obj) {
-    /* Forward obj to the arena-event master (lbl_8055E744) via its f29 vtable slot. */
-    ((Dummy_801B8318 *)lbl_8055E744)->f29(obj);
+    /* Forward obj to the arena-event master (gArenaMaster) via its f29 vtable slot. */
+    ((Dummy_801B8318 *)gArenaMaster)->f29(obj);
 }
 #pragma cplusplus off
 int fn_801B89E0(void) {
