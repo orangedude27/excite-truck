@@ -55,7 +55,7 @@ extern s32 lbl_8055D484;
 extern s32 lbl_8055D488;
 extern s32 lbl_802ED758[4];
 extern s32 lbl_802ED770[4];
-extern f32 lbl_80350F28[][6];
+extern f32 gLayoutRegionTops[][6];
 
 typedef struct Unk0x18 {
     f32 unk_0x00;
@@ -1998,29 +1998,29 @@ void fn_80011A5C(s32 arg0)
 }
 
 f32 getLayoutRegionTop(s32 regionId) {
-    /* First stored top of layout region regionId (the [region][0] column of lbl_80350F28). */
-    return lbl_80350F28[regionId][0];
+    /* First stored top of layout region regionId (the [region][0] column of gLayoutRegionTops). */
+    return gLayoutRegionTops[regionId][0];
 }
 
 f32 fn_80011DD4(s32 regionId) {
-    /* Left edge of layout region regionId (the [region][1] column of lbl_80350F28). */
-    return lbl_80350F28[regionId][1];
+    /* Left edge of layout region regionId (the [region][1] column of gLayoutRegionTops). */
+    return gLayoutRegionTops[regionId][1];
 }
 
 f32 fn_80011DEC(s32 regionId) {
-    /* Width of layout region regionId (the [region][2] column of lbl_80350F28). */
-    return lbl_80350F28[regionId][2];
+    /* Width of layout region regionId (the [region][2] column of gLayoutRegionTops). */
+    return gLayoutRegionTops[regionId][2];
 }
 
 f32 fn_80011E04(s32 regionId) {
     /* Base X position of layout region regionId (the [region][4] column of
-     * lbl_80350F28), used as the anchor for region-local text. */
-    return lbl_80350F28[regionId][4];
+     * gLayoutRegionTops), used as the anchor for region-local text. */
+    return gLayoutRegionTops[regionId][4];
 }
 
 f32 getLayoutRegionSplitTop(s32 regionId) {
-    /* Second stored top of layout region regionId (the [region][5] column of lbl_80350F28), used to blend split-screen layout vertically. */
-    return lbl_80350F28[regionId][5];
+    /* Second stored top of layout region regionId (the [region][5] column of gLayoutRegionTops), used to blend split-screen layout vertically. */
+    return gLayoutRegionTops[regionId][5];
 }
 
 f32 fn_80011E34(void) {
@@ -2746,7 +2746,7 @@ f32 getHudListTop(s32 regionId, f32 listHeight) {
      * {top, left, right, bottom}, so getScreenLayoutVerticalCentre is its vertical centre).
      * With one player (GetRacerCount is the player count) the list simply starts
      * 100 below the region's top; with more players the top is blended 0.2/0.8
-     * between the region's two stored tops (lbl_80350F28[region][0] and [5]),
+     * between the region's two stored tops (gLayoutRegionTops[region][0] and [5]),
      * and half the list's height is added back to centre it. */
     f32 top;
     f32 scaledTop;
