@@ -152,7 +152,7 @@ extern void fn_8001BA84(void);
 extern void fn_8001EF38(void);
 extern void fn_8001EFCC(void);
 extern void fn_800218F4(void);
-extern void fn_800218F8(void);
+extern void shutdownTipsOverlay(void);
 
 extern u32 lbl_8055890C;
 extern u32 lbl_802FAFA0[];
@@ -398,7 +398,7 @@ int resolveMenuEntry(const char *menuName)
     fn_802E9874(0);
     fn_802E986C(0);
     shutdownUiCompletely();
-    fn_800218F8();
+    shutdownTipsOverlay();
     fn_8020CA34();
     fn_802789B0();
     fn_80018F7C();

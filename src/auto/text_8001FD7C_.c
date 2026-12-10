@@ -1268,7 +1268,7 @@ void fn_800218F4(void) {
     #undef InitOverlayConfig
 }
 
-void fn_800218F8(void) {
+void shutdownTipsOverlay(void) {
     #define ShutdownOverlay fn_8001FE20
     /* Tear down the tips/results overlay: clear its state and free its texture and UI handles. */
     ShutdownOverlay();
