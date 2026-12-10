@@ -433,7 +433,7 @@ extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) 
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 /* Fills one 0x20-byte extended on-screen text entry from a level element's property set: base id/x/y/justification, then style flags from "just", a "scale" float, a "#rrggbb" color, and a comparison flag. */
-extern "C" void fn_801455B8(void *entry, void *propertySource) {
+extern "C" void fillExtendedTextEntry(void *entry, void *propertySource) {
     class PropertySet {
     public:
         virtual void f0();
@@ -488,7 +488,7 @@ extern "C" s32 formatFlagNames(void *, s32, s32, const char *);
  * builds) to an output handle: two header lines, one formatted line per entry with its
  * position, justification, color, style-flag names, scale and id, then "end\r\n". */
 extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
-    /* One 0x20-byte entry, filled by fn_801455B8 from a level element's properties. */
+    /* One 0x20-byte entry, filled by fillExtendedTextEntry from a level element's properties. */
     struct TextEntry {
         s32 id;            /* +0x00 element id */
         f32 x;             /* +0x04 screen x */
@@ -674,7 +674,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
 #pragma processor reset
 
 // One line of the game's on-screen text, as read from the level's text data
-// (see initBasicTextEntry / fn_801455B8, which fill it from the "name", "x", "y",
+// (see initBasicTextEntry / fillExtendedTextEntry, which fill it from the "name", "x", "y",
 // "elem_just", ... keys) and drawn by the fn_80145B50..fn_80145CF4 printers.
 struct TextEntry80145C08 {
     s32 id;            /* +0x00 "name" */
@@ -986,7 +986,7 @@ extern "C" void *collectNamedTextEntries(void *collection, const char *wantedNam
             void *data = result->data;
             s32 offset = count * 0x20;
             result->count = count + 1;
-            fn_801455B8((char *)data + offset, item);
+            fillExtendedTextEntry((char *)data + offset, item);
         }
         i++;
     }
