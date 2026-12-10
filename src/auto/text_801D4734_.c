@@ -1889,7 +1889,7 @@ int fn_801D67E8(int effect) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_801D6814(void *arg0) {
+void updateTrackEffectASE(void *arg0) {
     extern int gFrameCount;
     extern void fn_801E9DC4(void *);
     extern void fn_801796CC(int, void *, int);
