@@ -96,7 +96,7 @@ extern unsigned long gGxDynamicData;
   extern unsigned int gGxDrawSyncCount;
       extern float fabsf(float);
     extern unsigned char gGxFogState[];
-    extern unsigned short lbl_8055FD86;
+    extern unsigned short gRequestedBlendMode;
 extern unsigned char lbl_8055FD60;
 extern float lbl_80564F94;
 extern unsigned char lbl_804C5690[];
@@ -1267,7 +1267,7 @@ int fn_802CFFA0(int size) {
 void setRequestedBlendMode(unsigned short blendMode) {
     /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
        The pipeline rebuild (fn_802D3144) compares this with the applied copy lbl_8055FD88. */
-    lbl_8055FD86 = blendMode;
+    gRequestedBlendMode = blendMode;
 }
 
 #pragma scheduling on
@@ -2075,14 +2075,14 @@ void fn_802D0EEC(void) {
             s->raw[0xB0] = 1;
         }
         if (diff & 0x80) {
-            if (lbl_8055FD86 == lbl_8055FD08) {
+            if (gRequestedBlendMode == lbl_8055FD08) {
                 GXSetBlendMode(0, 0, 0, 5);
             } else {
-                hi = (int)lbl_8055FD86 >> 8;
-                lo = gxRemapBlendFactor((int)lbl_8055FD86 & 0xFF);
+                hi = (int)gRequestedBlendMode >> 8;
+                lo = gxRemapBlendFactor((int)gRequestedBlendMode & 0xFF);
                 GXSetBlendMode(1, gxRemapBlendFactor(hi), lo, 5);
             }
-            lbl_8055FD88 = lbl_8055FD86;
+            lbl_8055FD88 = gRequestedBlendMode;
             s->raw[0xB0] = 1;
         }
         if (diff & 0x100)
@@ -2095,15 +2095,15 @@ void fn_802D0EEC(void) {
         gAlphaCompareAppliedRef = gAlphaCompareRef;
     }
 
-    if (lbl_8055FD86 != lbl_8055FD88) {
-        if (lbl_8055FD86 == lbl_8055FD08) {
+    if (gRequestedBlendMode != lbl_8055FD88) {
+        if (gRequestedBlendMode == lbl_8055FD08) {
             GXSetBlendMode(0, 0, 0, 5);
         } else {
-            int hi2 = (int)lbl_8055FD86 >> 8;
-            diff = gxRemapBlendFactor((int)lbl_8055FD86 & 0xFF);
+            int hi2 = (int)gRequestedBlendMode >> 8;
+            diff = gxRemapBlendFactor((int)gRequestedBlendMode & 0xFF);
             GXSetBlendMode(1, gxRemapBlendFactor(hi2), diff, 5);
         }
-        lbl_8055FD88 = lbl_8055FD86;
+        lbl_8055FD88 = gRequestedBlendMode;
         s->raw[0xB0] = 1;
     }
 
@@ -2964,7 +2964,7 @@ extern "C" void gxApplyRenderRequest(void) {
                 gXformDirty = 1;
                 break;
             case 3:
-                if (lbl_8055FD86 == lbl_8055FD0C) {
+                if (gRequestedBlendMode == lbl_8055FD0C) {
                     buildDefaultTevPipeline();
                 } else {
                     if (gRenderRequest[8] != 0) {
@@ -3211,18 +3211,18 @@ void* gxGetSceneTexObj(void) {
 #pragma scheduling on
 #pragma dont_inline on
 void fn_802D3144(void) {
-    if ((unsigned int)lbl_8055FD86 == (unsigned int)lbl_8055FD08) {
+    if ((unsigned int)gRequestedBlendMode == (unsigned int)lbl_8055FD08) {
         GXSetBlendMode(0, 0, 0, 5);
     } else {
         int lowMapped;
         int high;
         int low;
-        high = lbl_8055FD86 >> 8;
-        low = lbl_8055FD86 & 0xFF;
+        high = gRequestedBlendMode >> 8;
+        low = gRequestedBlendMode & 0xFF;
         lowMapped = gxRemapBlendFactor(low);
         GXSetBlendMode(1, gxRemapBlendFactor(high), lowMapped, 5);
     }
-    lbl_8055FD88 = lbl_8055FD86;
+    lbl_8055FD88 = gRequestedBlendMode;
     gRenderRequest[0] = 1;
 }
 /* Set up GX for the alpha-only overlay pass: skip state sync, disable color writes and enable alpha writes (dst alpha 0), reset the alpha compare, clear the CPU-lighting flag, then use one TEV stage with constant inputs and a constant color (a=4); always returns 1. */ int gxSetupAlphaOverlayState(void)
@@ -3670,11 +3670,11 @@ int isTileCaptureActive(void) {
     return (tileCaptureIndex >> 0x1FU) ^ 1;
 }
 
-extern unsigned short lbl_8055FD86;
+extern unsigned short gRequestedBlendMode;
 /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
    The pipeline rebuild (fn_802D3144) compares this with the applied copy lbl_8055FD88. */
 void fn_802D3ECC(unsigned short blendMode) {
-    lbl_8055FD86 = blendMode;
+    gRequestedBlendMode = blendMode;
 }
 
 extern unsigned long gGxDynamicOffset;
