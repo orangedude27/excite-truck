@@ -282,6 +282,9 @@ void fn_802C21C0(void) {
         ((int (*)(int, void *))saveSimpleTga)((int)sRoadOpacityTgaName, (void *)gRoadOpacityTexture);
 }
 
+/* Road-opacity image descriptor: width/height in texels plus the RGBA pixel buffer. */
+typedef struct RoadOpacityTex { int width; int height; unsigned int *pixels; } RoadOpacityTex;
+
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -289,7 +292,6 @@ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
     /* Plot one pixel of the road-opacity image: replicate value's low byte into a
      * packed RGBA word, store it in the texture buffer, then pack its low nibble
      * into the matching texel of the uploaded texture. */
-    typedef struct { int width; int height; unsigned int *pixels; } RoadOpacityTex;
     unsigned int byteLow; unsigned int byteHigh; unsigned int packedColor;
     short texX;
     short texY;
