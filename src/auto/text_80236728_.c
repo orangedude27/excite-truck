@@ -846,7 +846,7 @@ void uiAnime_scriptGetSetValue(int channel, float *valuesOut, float valueIn)
 extern int stricmp(const char *, const char *);
 extern char lbl_8034094C[];
 extern void *operatorNew(int, char *);
-char *constructUiAnimeNode(void) {
+/* Allocate and zero-clear a 0x34-byte uiAnime queue node (the AnimeSetStack link at +0x24 and manager slots start empty); appendUiAnimeNode links these into the queue. */ char *constructUiAnimeNode(void) {
     /* Allocate and initialize a 0x34-byte AnimeSetStack node. */
     char *node = operatorNew(0x34, lbl_8034094C);
     int *next;
