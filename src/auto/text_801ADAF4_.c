@@ -23,7 +23,7 @@ extern void Abend_Log(void *, s32, ...);
 extern char lbl_80335950[];
 extern s32 gFrameCount;
 extern const f32 s_floatEpsilon[];
-extern const f32 floatZeroPointOneFive, floatNegativeOne, floatZeroPointTwo, s_nodeDragMix, s_nodeAccMax, s_floatOnePointZero, s_torqueMix, s_accMix, s_forceFloor, lbl_80562548;
+extern const f32 floatZeroPointOneFive, floatNegativeOne, floatZeroPointTwo, s_nodeDragMix, s_nodeAccMax, s_floatOnePointZero, s_torqueMix, s_accMix, s_forceFloor, s_impulseFloor;
 #define F(p, o) (*(f32 *)((u8 *)(p) + (o)))
 
 typedef struct {
@@ -268,7 +268,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
             r.y = n.y * k;
             r.z = n.z * k;
             found = b->unk_0x24 > 0 ? b->unk_0x14 : 0;
-            k = lbl_80562548 > dist ? lbl_80562548 : dist;
+            k = s_impulseFloor > dist ? s_impulseFloor : dist;
             applyExternalImpulse(b, found, 0, &r.x, &pos.x, flag, 0, 0, k);
             if (b->id == 0x50434152) {
                 Abend_Log(lbl_80335950, gFrameCount, pos.x, pos.y, pos.z);
