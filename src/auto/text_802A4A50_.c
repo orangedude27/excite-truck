@@ -587,25 +587,7 @@ special:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-#pragma cplusplus on
-struct Vec3_802A53B0 {
-    f32 x, y, z;
-    inline Vec3_802A53B0 operator*(f32 s) const {
-        Vec3_802A53B0 r;
-        r.x = x * s;
-        r.y = y * s;
-        r.z = z * s;
-        return r;
-    }
-    inline Vec3_802A53B0 operator+(const Vec3_802A53B0 &o) const {
-        Vec3_802A53B0 r;
-        r.x = x + o.x;
-        r.y = y + o.y;
-        r.z = z + o.z;
-        return r;
-    }
-};
-extern "C" void fn_802A53B0(void *arg0, s32 arg1) {
+void fn_802A53B0(void *arg0, s32 arg1) {
     f32 sp38[3];
     f32 sp2C[3];
     f32 sp20[3];
@@ -691,13 +673,12 @@ extern "C" void fn_802A53B0(void *arg0, s32 arg1) {
                     sp8[0] += mat[9];
                     sp8[1] += mat[10];
                     sp8[2] += mat[11];
-                    ((s32 (*)(s32, f32 *, f32 *))fn_8028E584)(lbl_8055F894, sp8, sp20);
+                    fn_8028E584(lbl_8055F894, sp8, sp20);
                 }
             }
         }
     }
 }
-#pragma cplusplus off
 #pragma pop
 extern void *getSceneObjectByIndex(s32);
 extern s32 initMistItemFromObject(s32, void *);
