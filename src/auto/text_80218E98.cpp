@@ -959,15 +959,17 @@ extern "C" void UIWindow_FadeOutSlot(void *obj, f32 value) {
 }
 
 #pragma dont_inline on
-/* Store a copy of widget notification data in the object's old-data list. */
-extern "C" void addWidgetNotifyData(void *self, s32 tag, void *data, s32 size) {
+/* Registers a watch entry: copies `size` bytes at `data` (tag picks which watch
+ * kind) into the widget's old-data list at +0x30 (stride 0x10, count at +0x230)
+ * so the widget is told when the watched value changes. */
+extern "C" void addWidgetNotifyData(void *widget, s32 tag, void *data, s32 size) {
     void *copy = (void *)operatorNewArray((void *)size, sWidgetNotifyOldDataTag);
-    *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x34) = tag;
-    *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x30) = (s32)data;
-    *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x38) = size;
-    *(void **)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x3C) = copy;
+    *(s32 *)((u8 *)widget + ((*(s32 *)((u8 *)widget + 0x230)) << 4) + 0x34) = tag;
+    *(s32 *)((u8 *)widget + ((*(s32 *)((u8 *)widget + 0x230)) << 4) + 0x30) = (s32)data;
+    *(s32 *)((u8 *)widget + ((*(s32 *)((u8 *)widget + 0x230)) << 4) + 0x38) = size;
+    *(void **)((u8 *)widget + ((*(s32 *)((u8 *)widget + 0x230)) << 4) + 0x3C) = copy;
     memcpy(copy, data, (unsigned long)size);
-    *(s32 *)((u8 *)self + 0x230) = *(s32 *)((u8 *)self + 0x230) + 1;
+    *(s32 *)((u8 *)widget + 0x230) = *(s32 *)((u8 *)widget + 0x230) + 1;
 }
 #pragma dont_inline reset
 
