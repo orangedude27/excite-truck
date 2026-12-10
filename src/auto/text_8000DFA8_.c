@@ -43,7 +43,7 @@ extern f32 gFloatHundred;
 extern f32 lbl_805602C4;
 extern f32 lbl_805602C0;
 extern f32 getScreenLayoutTop(void);
-extern f32 fn_80011E90(void);
+extern f32 getScreenLayoutVerticalCentre(void);
 extern f32 getLayoutRegionSplitTop(s32);
 extern f32 getLayoutRegionTop(s32);
 extern s32 bigTextFontHandle;
@@ -125,7 +125,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern f32 fn_80011EDC(void);
       extern s32 GetRacerCount(void);
   extern f32 getScreenLayoutTop(void);
-  extern f32 fn_80011E90(void);
+  extern f32 getScreenLayoutVerticalCentre(void);
   extern f32 getLayoutRegionSplitTop(s32);
   extern f32 getLayoutRegionTop(s32);
   extern f32 gFloatHundred;
@@ -2054,7 +2054,7 @@ f32 fn_80011E70(void) {
 
 /* Vertical centre of the whole-screen layout box lbl_80350EC4, stored as
  * {top, left, right, bottom}: (top + bottom) * 0.5 (gFloatHalf). */
-f32 fn_80011E90(void) {
+f32 getScreenLayoutVerticalCentre(void) {
     f32 verticalCenter;
     verticalCenter = lbl_80350EC4[0] + lbl_80350EC4[3];
     return verticalCenter * gFloatHalf;
@@ -2743,7 +2743,7 @@ s32 fn_8000EE54(s32 itemKind) {
 f32 getHudListTop(s32 regionId, f32 listHeight) {
     /* Top edge of a HUD list of the given total height inside layout region
      * regionId (negative: the whole screen, whose box is lbl_80350EC4 as
-     * {top, left, right, bottom}, so fn_80011E90 is its vertical centre).
+     * {top, left, right, bottom}, so getScreenLayoutVerticalCentre is its vertical centre).
      * With one player (GetRacerCount is the player count) the list simply starts
      * 100 below the region's top; with more players the top is blended 0.2/0.8
      * between the region's two stored tops (lbl_80350F28[region][0] and [5]),
@@ -2756,7 +2756,7 @@ f32 getHudListTop(s32 regionId, f32 listHeight) {
         else top = getLayoutRegionTop(regionId);
         return top - gFloatHundred; /* 100.0f */
     }
-    if (regionId < 0) top = fn_80011E90();
+    if (regionId < 0) top = getScreenLayoutVerticalCentre();
     else {
         scaledTop = lbl_805602C4 * getLayoutRegionTop(regionId); /* 0.2f */
         scaledAltTop = getLayoutRegionSplitTop(regionId) * lbl_805602C0; /* 0.8f */
