@@ -1165,7 +1165,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802199D0(void *self, 
    reads are named here. */
 struct LayoutEntry {
     u8 pad0[0x4];
-    s32 drawKind; /* 0x04: which draw routine the label runs (see fn_80219FE0) */
+    s32 drawKind; /* 0x04: which draw routine the label runs (see drawArtWidget) */
     u8 pad8[0x94];
     s32 field9C;  /* -> label+0x250: value shown when nothing is being watched */
     s32 fieldA0;  /* -> label+0x254: text style handed to the draw call */
@@ -1173,7 +1173,7 @@ struct LayoutEntry {
 };
 
 /* The dynamic text-label widget's vtable (0x284-byte object; built by
-   fn_80219A28, drawn by fn_80219FE0, destroyed by destroyArtWidget). */
+   fn_80219A28, drawn by drawArtWidget, destroyed by destroyArtWidget). */
 #define TextLabelVTable lbl_8033F434
 
 #pragma push
@@ -1199,7 +1199,7 @@ extern "C" void releaseArtSet(void *);
 extern char lbl_8033D8B8[];
 
 /* The fields initArtWidget sets up below the 0x244-byte base widget, which the
- * drawer fn_80219FE0 and the destructor destroyArtWidget read back:
+ * drawer drawArtWidget and the destructor destroyArtWidget read back:
  *   0x244 kind: what the label draws (2,4,5 text; 3,6,8,9 a picture)
  *   0x248 the loaded resource: a gText font (text) or an ArtSet (picture)
  *   0x24C the font file name, or the value the label follows (3,6)
@@ -1386,7 +1386,7 @@ extern "C" void updateArtWidget(void *widget) {
 
 #pragma push
 #pragma optimization_level 4
-extern "C" void fn_80219FE0(void *arg0)
+extern "C" void drawArtWidget(void *arg0)
 {
   u8 *self = (u8 *) arg0;
   f32 time = getActiveTimeSeconds();
