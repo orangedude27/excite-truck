@@ -183,25 +183,25 @@ int fn_801B3390(void) {
    and return the number of payload bytes consumed. */
 s32 handleReplayCollisionEvent(void *payload) {
     CollisionEventPayload event;
-    s32 t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    t0 = *(volatile s32 *)((char *)payload + 0x00);
-    t1 = *(volatile s32 *)((char *)payload + 0x04);
-    t2 = *(volatile s32 *)((char *)payload + 0x08);
-    t3 = *(volatile s32 *)((char *)payload + 0x0C);
-    t4 = *(volatile s32 *)((char *)payload + 0x10);
-    t5 = *(volatile s32 *)((char *)payload + 0x14);
-    t6 = *(volatile s32 *)((char *)payload + 0x18);
-    t7 = *(volatile s32 *)((char *)payload + 0x1C);
-    t8 = *(volatile s32 *)((char *)payload + 0x20);
-    t9 = *(volatile s32 *)((char *)payload + 0x24);
-    t10 = *(volatile s32 *)((char *)payload + 0x28);
-    t11 = *(volatile s32 *)((char *)payload + 0x2C);
-    t12 = *(volatile s32 *)((char *)payload + 0x30);
-    t13 = *(volatile s32 *)((char *)payload + 0x34);
-    event.w00 = t0; event.w04 = t1; event.w08 = t2; event.w0C = t3;
-    event.w10 = t4; event.w14 = t5; event.w18 = t6; event.w1C = t7;
-    event.w20 = t8; event.w24 = t9; event.w28 = t10; event.w2C = t11;
-    event.id = t12; event.kind = t13;
+    s32 kind, id, w2C, w28, w24, w20, w1C, w18, w14, w10, w0C, w08, w04, w00;
+    w00 = *(volatile s32 *)((char *)payload + 0x00);
+    w04 = *(volatile s32 *)((char *)payload + 0x04);
+    w08 = *(volatile s32 *)((char *)payload + 0x08);
+    w0C = *(volatile s32 *)((char *)payload + 0x0C);
+    w10 = *(volatile s32 *)((char *)payload + 0x10);
+    w14 = *(volatile s32 *)((char *)payload + 0x14);
+    w18 = *(volatile s32 *)((char *)payload + 0x18);
+    w1C = *(volatile s32 *)((char *)payload + 0x1C);
+    w20 = *(volatile s32 *)((char *)payload + 0x20);
+    w24 = *(volatile s32 *)((char *)payload + 0x24);
+    w28 = *(volatile s32 *)((char *)payload + 0x28);
+    w2C = *(volatile s32 *)((char *)payload + 0x2C);
+    id = *(volatile s32 *)((char *)payload + 0x30);
+    kind = *(volatile s32 *)((char *)payload + 0x34);
+    event.w00 = w00; event.w04 = w04; event.w08 = w08; event.w0C = w0C;
+    event.w10 = w10; event.w14 = w14; event.w18 = w18; event.w1C = w1C;
+    event.w20 = w20; event.w24 = w24; event.w28 = w28; event.w2C = w2C;
+    event.id = id; event.kind = kind;
     appendEventRecord(1, &event, 0x38);
     return 0x38;
 }
