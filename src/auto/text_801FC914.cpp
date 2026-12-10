@@ -2039,8 +2039,11 @@ extern "C" void *fn_801FEFC8(void *object, int shouldDelete) {
 #pragma push
 #pragma use_lmw_stmw off
 /* Lazily creates and initializes the DroneManager object stored at (char*)arg0 + 4, then adds an entry covering [start, start + 0x2C). */
-extern "C" void addSmallDronePathEntry(void *arg0, int arg1, int start, int arg3) {
-    void *manager = *(void **)((char *)arg0 + 4);
+extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, int unused) {
+    /* Lazily create the small DroneManager (32 path segments of 0x70 bytes) held at
+     * holder+4, register it with the draw list, then add a path entry covering
+     * [start, start+0x2C). Counterpart of addLargeDronePathEntry. */
+    void *manager = *(void **)((char *)holder + 4);
     int end = start + 0x2C;
     if (manager == 0) {
         manager = operatorNew(0x10CC, lbl_8033B86C);
@@ -2050,10 +2053,10 @@ extern "C" void addSmallDronePathEntry(void *arg0, int arg1, int start, int arg3
             *(int *)((char *)manager + 0xE04) = 0;
             fn_801FF354((char *)manager + 0xE08);
         }
-        *(void **)((char *)arg0 + 4) = manager;
-        MlistAddDrawEntry(arg1, manager);
+        *(void **)((char *)holder + 4) = manager;
+        MlistAddDrawEntry(drawList, manager);
     }
-    fn_801FF1C4(*(void **)((char *)arg0 + 4), start, end);
+    fn_801FF1C4(*(void **)((char *)holder + 4), start, end);
 }
 #pragma pop
 /* Array-element constructor passed to fn_8002F53C alongside the deleting
