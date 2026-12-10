@@ -2897,115 +2897,147 @@ void GXResetSceneLightsPipeline(void) {
 }
 
 extern unsigned char lbl_804C9930[];
-static inline void SetAppliedFlags_802D2B0C(unsigned char f8, unsigned char f9, unsigned char fA,
-                                            unsigned char fB, unsigned char fC, unsigned char fD) {
-    lbl_804C9930[8] = f8;
-    lbl_804C9930[9] = f9;
-    lbl_804C9930[0xA] = fA;
-    lbl_804C9930[0xB] = fB;
-    lbl_804C9930[0xC] = fC;
-    lbl_804C9930[0xD] = fD;
-}
-void fn_802D2B0C(void) {
-    extern unsigned char lbl_804C9930[];
-    extern unsigned short lbl_8055FD0C;
-    extern int memcmp(const void *, const void *, unsigned long);
-    extern void GXSetupTevPipelineMode1(void);
-    extern void GXResetTevSwapMode0(void);
-    extern void GXSetupTevPipelineMode5(void);
-    extern void fn_802E0B68(void);
-    extern void GXSetupTevPipelineMode2(void);
-    extern void fn_802DF46C(void);
-    extern void GXSetupIndirectTevPipeline(void);
-    extern void GXResetIndirectTevPipeline(void);
-    extern void gxSetupSceneLights(void);
-    extern void GXSetupTwoStageTexModulateTevPipeline(void);
-    extern void GXResetSceneLightsPipeline(void);
-    extern void fn_802DF6D0(void);
-    extern void GXResetWaterBumpTevPipelineB(void);
-    extern void fn_802DF4A8(void);
-    extern void GXResetWaterBumpTevPipelineA(void);
-    extern void gxApplyViewXform(void);
-    int diff;
-    int t4;
-    unsigned char t8, t9, tA, tB, tC, tD;
-    unsigned char *src;
-    unsigned char *dst;
-    if (*(unsigned char *)&sSkipRenderStateSync == 0) {
-        diff = memcmp(lbl_804C9930, gRenderRequest, 0x10);
-        if (((unsigned int)(unsigned int)(0 - diff | diff) >> 31) != 0) {
-            if (lbl_8055FD80 != 0) {
-                lbl_8055FD80();
-                lbl_8055FD80 = 0;
-            }
-            switch (*(int *)(gRenderRequest + 4)) {
-            case 1:
-                gXformDirty = 1;
-                GXSetupTevPipelineMode1();
-                lbl_8055FD80 = GXResetTevSwapMode0;
-                break;
-            case 5:
-                gXformDirty = 1;
-                GXSetupTevPipelineMode5();
-                lbl_8055FD80 = fn_802E0B68;
-                break;
-            case 2:
-                gXformDirty = 1;
-                if (gRenderRequest[0xA] != 0) {
-                    GXSetupTevPipelineMode2();
-                    lbl_8055FD80 = fn_802DF46C;
-                } else {
-                    GXSetupIndirectTevPipeline();
-                    lbl_8055FD80 = GXResetIndirectTevPipeline;
-                }
-                break;
-            case 4:
-                gxSetupSceneLights();
-                GXSetupTwoStageTexModulateTevPipeline();
-                lbl_8055FD80 = GXResetSceneLightsPipeline;
-                gXformDirty = 1;
-                break;
-            case 3:
-                if (lbl_8055FD86 == lbl_8055FD0C) {
-                    buildDefaultTevPipeline();
-                } else {
-                    if (gRenderRequest[8] != 0) {
-                        fn_802DF6D0();
-                        lbl_8055FD80 = GXResetWaterBumpTevPipelineB;
-                    } else {
-                        fn_802DF4A8();
-                        lbl_8055FD80 = GXResetWaterBumpTevPipelineA;
-                    }
-                    gXformDirty = 1;
-                }
-                break;
-            case 0:
-                buildDefaultTevPipeline();
-                break;
-            default:
-                break;
-            }
-            src = gRenderRequest;
-            dst = lbl_804C9930;
-            t4 = *(int *)(src + 4);
-            t8 = src[8];
-            t9 = src[9];
-            tA = src[0xA];
-            tB = src[0xB];
-            tC = src[0xC];
-            tD = src[0xD];
-            *src = 0;
-            *dst = 0;
-            *(int *)(dst + 4) = t4;
-            dst[8] = t8;
-            dst[9] = t9;
-            dst[0xA] = tA;
-            dst[0xB] = tB;
-            dst[0xC] = tC;
-            dst[0xD] = tD;
+extern unsigned short lbl_8055FD0C;
+extern int memcmp(const void *, const void *, unsigned long);
+extern void GXSetupTevPipelineMode1(void);
+extern void GXResetTevSwapMode0(void);
+extern void GXSetupTevPipelineMode5(void);
+extern void fn_802E0B68(void);
+extern void GXSetupTevPipelineMode2(void);
+extern void fn_802DF46C(void);
+extern void GXSetupIndirectTevPipeline(void);
+extern void GXResetIndirectTevPipeline(void);
+extern void GXSetupTwoStageTexModulateTevPipeline(void);
+extern void GXSetupWaterBumpTevPipelineB(void);
+extern void GXResetWaterBumpTevPipelineB(void);
+extern void GXSetupWaterBumpTevPipelineA(void);
+extern void GXResetWaterBumpTevPipelineA(void);
+void fn_802D2B0C(void)
+{
+  extern unsigned char lbl_804C9930[];
+  extern unsigned short lbl_8055FD0C;
+  extern int memcmp(const void *, const void *, unsigned long);
+  extern void GXSetupTevPipelineMode1(void);
+  extern void GXResetTevSwapMode0(void);
+  extern void GXSetupTevPipelineMode5(void);
+  extern void fn_802E0B68(void);
+  extern void GXSetupTevPipelineMode2(void);
+  extern void fn_802DF46C(void);
+  extern void GXSetupIndirectTevPipeline(void);
+  extern void GXResetIndirectTevPipeline(void);
+  extern void gxSetupSceneLights(void);
+  extern void GXSetupTwoStageTexModulateTevPipeline(void);
+  extern void GXResetSceneLightsPipeline(void);
+  extern void GXSetupWaterBumpTevPipelineB(void);
+  extern void GXResetWaterBumpTevPipelineB(void);
+  extern void GXSetupWaterBumpTevPipelineA(void);
+  extern void GXResetWaterBumpTevPipelineA(void);
+  extern void gxApplyViewXform(void);
+  unsigned char t9;
+  int diff;
+  int t4;
+  unsigned char t8;
+  unsigned char tA;
+  unsigned char tB;
+  unsigned int tC;
+  unsigned char tD;
+  if ((*((unsigned char *) (&sSkipRenderStateSync))) == 0)
+  {
+    diff = memcmp(lbl_804C9930, gRenderRequest, 0x10);
+    if ((((unsigned int) ((unsigned int) ((0 - diff) | diff))) >> 31) != 0)
+    {
+      if (lbl_8055FD80 != 0)
+      {
+        lbl_8055FD80();
+        lbl_8055FD80 = 0;
+      }
+      switch (*((int *) (gRenderRequest + 4)))
+      {
+        case 1:
+          gXformDirty = 1;
+          GXSetupTevPipelineMode1();
+          lbl_8055FD80 = GXResetTevSwapMode0;
+          break;
+
+        case 5:
+          gXformDirty = 1;
+          GXSetupTevPipelineMode5();
+          lbl_8055FD80 = fn_802E0B68;
+          break;
+
+        case 2:
+          gXformDirty = 1;
+          if (gRenderRequest[0xA] != 0)
+        {
+          GXSetupTevPipelineMode2();
+          lbl_8055FD80 = fn_802DF46C;
         }
+        else
+        {
+          GXSetupIndirectTevPipeline();
+          lbl_8055FD80 = GXResetIndirectTevPipeline;
+        }
+          break;
+
+        case 4:
+          gxSetupSceneLights();
+          GXSetupTwoStageTexModulateTevPipeline();
+          lbl_8055FD80 = GXResetSceneLightsPipeline;
+          gXformDirty = 1;
+          break;
+
+        case 3:
+          if (lbl_8055FD86 == lbl_8055FD0C)
+        {
+          buildDefaultTevPipeline();
+        }
+        else
+        {
+          if (gRenderRequest[8] != 0)
+          {
+            GXSetupWaterBumpTevPipelineB();
+            lbl_8055FD80 = GXResetWaterBumpTevPipelineB;
+          }
+          else
+          {
+            GXSetupWaterBumpTevPipelineA();
+            lbl_8055FD80 = GXResetWaterBumpTevPipelineA;
+          }
+          gXformDirty = 1;
+        }
+          break;
+
+        case 0:
+          buildDefaultTevPipeline();
+          break;
+
+        default:
+          break;
+
+      }
+
+      {
+        unsigned char z = 0;
+        t4 = *((int *) (gRenderRequest + 4));
+        t8 = gRenderRequest[8];
+        t9 = gRenderRequest[9];
+        tA = gRenderRequest[0xA];
+        tB = gRenderRequest[0xB];
+        tC = gRenderRequest[0xC];
+        tD = gRenderRequest[0xD];
+        gRenderRequest[0] = z;
+        lbl_804C9930[0] = z;
+        *((int *) (lbl_804C9930 + 4)) = t4;
+        lbl_804C9930[8] = t8;
+        lbl_804C9930[9] = t9;
+        lbl_804C9930[0xA] = tA;
+        lbl_804C9930[0xB] = tB;
+        lbl_804C9930[0xC] = tC;
+        lbl_804C9930[0xD] = tD & 0xFFFFu;
+      }
     }
-    gxApplyViewXform();
+  }
+  gxApplyViewXform();
 }
 
 #pragma small_data off
