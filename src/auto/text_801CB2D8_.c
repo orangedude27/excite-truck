@@ -380,7 +380,7 @@ void fn_801CB8FC(void) {
    +0x04, e.g. 0x22205 or 0x20507). The Awards code scans the array
    (sStatHandler + 0x18, count at +0x1C) with this and reports
    "Awards: can't find stat info for type %d!" when no slot matches. */
-int fn_801CB900(int *statSlot, int statType) {
+int awardStatMatches(int *statSlot, int statType) {
 #define Award_statGetType getStatTypeWord
     int result = 0;
     if (statSlot != 0 && statType == Award_statGetType(*statSlot)) {
@@ -1275,7 +1275,7 @@ extern "C" void fn_801CCDAC(int arg0, int arg1, int arg2) {
     idx = 0;
     offset = 0;
     while (idx < handler->entryCount) {
-        switch (fn_801CB900(*(int **)((u8 *)handler->entries + offset), arg0)) {
+        switch (awardStatMatches(*(int **)((u8 *)handler->entries + offset), arg0)) {
         case 0:
             offset += 4;
             idx++;
@@ -1413,7 +1413,7 @@ extern "C" void pushAwardsStatValue(int arg0, int arg1, f32 farg0) {
     idx = 0;
     offset = 0;
     while (idx < handler->entryCount) {
-        switch (fn_801CB900(*(int **)((u8 *)handler->entries + offset), arg0)) {
+        switch (awardStatMatches(*(int **)((u8 *)handler->entries + offset), arg0)) {
         case 0:
             offset += 4;
             idx++;
@@ -1679,7 +1679,7 @@ extern "C" void pushAwardsRaceTime(int playerIndex, int pushEnabled, f32 raceTim
         slotIndex = 0;
         slotOffset = 0;
         while (slotIndex < awards->entryCount) {
-            switch (fn_801CB900(*(int **)((u8 *)awards->entries + slotOffset), statTypeBase + 0x507)) {
+            switch (awardStatMatches(*(int **)((u8 *)awards->entries + slotOffset), statTypeBase + 0x507)) {
             case 0:
                 slotOffset += 4;
                 slotIndex++;
