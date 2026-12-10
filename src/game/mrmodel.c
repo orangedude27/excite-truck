@@ -2012,22 +2012,27 @@ void fn_802C7ADC(void) { fn_802D754C(); }
 #pragma processor 750
 #pragma opt_propagation on
 #pragma opt_lifetimes off
-void mrModelDrawIfVisible(int arg0, const float *arg1, int arg2, float farg0) {
+void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask, float extraScale) {
+    /* Transform the model instance's world rotation by the caller's 3x3 matrix,
+     * add the matrix translation and a global draw-direction offset, then test
+     * the resulting point against the view volume (fn_802C9638).  When it is
+     * visible, queue the 12-float transform as the current draw state and draw
+     * every group surface whose type bit is set in groupMask. */
     int i;
     struct {
         unsigned char status;
         float vector[3];
-    } local;
-    void *manager;
-    void *entry;
-    float *rot;
+    } node;
+    void *instance;
+    void *groupList;
+    float *worldRot;
     const float *input;
 
-    manager = MRModel_GetInstance(arg0);
-    local.status = 1;
-    rot = (float *)((char *)*(void **)((char *)manager + 4) + 0x20);
-    input = arg1;
-    if (local.vector == rot) {
+    instance = MRModel_GetInstance(instanceId);
+    node.status = 1;
+    worldRot = (float *)((char *)*(void **)((char *)instance + 4) + 0x20);
+    input = transform;
+    if (node.vector == worldRot) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
         m3 = input[3];
@@ -2039,12 +2044,12 @@ void mrModelDrawIfVisible(int arg0, const float *arg1, int arg2, float farg0) {
         m6 = input[6];
         m7 = input[7];
         m8 = input[8];
-        x = rot[0];
-        y = rot[1];
-        z = rot[2];
-        local.vector[0] = z * m6 + (x * m0 + y * m3);
-        local.vector[1] = z * m7 + (x * m1 + y * m4);
-        local.vector[2] = z * m8 + (x * m2 + y * m5);
+        x = worldRot[0];
+        y = worldRot[1];
+        z = worldRot[2];
+        node.vector[0] = z * m6 + (x * m0 + y * m3);
+        node.vector[1] = z * m7 + (x * m1 + y * m4);
+        node.vector[2] = z * m8 + (x * m2 + y * m5);
     } else {
         float m00, m10, m20, m01, m11, m21, m02, m12, m22;
         float y;
@@ -2057,34 +2062,34 @@ void mrModelDrawIfVisible(int arg0, const float *arg1, int arg2, float farg0) {
         m12 = input[5];
         m02 = input[2];
         m22 = input[8];
-        local.vector[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
-        y = rot[1];
-        local.vector[1] = rot[2] * m21 + (rot[0] * m01 + y * m11);
-        y = rot[1];
-        local.vector[2] = rot[2] * m22 + (rot[0] * m02 + y * m12);
+        node.vector[0] = worldRot[2] * m20 + (worldRot[0] * m00 + worldRot[1] * m10);
+        y = worldRot[1];
+        node.vector[1] = worldRot[2] * m21 + (worldRot[0] * m01 + y * m11);
+        y = worldRot[1];
+        node.vector[2] = worldRot[2] * m22 + (worldRot[0] * m02 + y * m12);
     }
     {
-        float tx = local.vector[0] + input[9];
-        float ty = local.vector[1] + input[10];
-        float tz = local.vector[2] + input[11];
-        local.vector[0] = tx;
-        local.vector[1] = ty;
-        local.vector[2] = tz;
+        float tx = node.vector[0] + input[9];
+        float ty = node.vector[1] + input[10];
+        float tz = node.vector[2] + input[11];
+        node.vector[0] = tx;
+        node.vector[1] = ty;
+        node.vector[2] = tz;
     }
     {
         float *vec = DrawList_getGlobalDrawDirection();
-        float scale = lbl_80564EF4 * farg0;
-        local.vector[0] += vec[0] * scale;
-        local.vector[1] += vec[1] * scale;
-        local.vector[2] += vec[2] * scale;
-        if (fn_802C9638(local.vector, &local.status, scale + *(float *)((char *)*(void **)((char *)manager + 4) + 0x1C)) != 0) {
-            fn_802D6C4C(farg0);
-            fn_802DB2BC(local.status);
-            MRModelSetTransform((void *)arg1);
-            entry = fn_802C6C34(arg0);
-            for (i = 0; i < *(int *)entry; i++) {
-                char *item = *(char **)((char *)entry + 4) + i * 0x10;
-                if (arg2 & (1 << *(int *)item)) {
+        float scale = lbl_80564EF4 * extraScale;
+        node.vector[0] += vec[0] * scale;
+        node.vector[1] += vec[1] * scale;
+        node.vector[2] += vec[2] * scale;
+        if (fn_802C9638(node.vector, &node.status, scale + *(float *)((char *)*(void **)((char *)instance + 4) + 0x1C)) != 0) {
+            fn_802D6C4C(extraScale);
+            fn_802DB2BC(node.status);
+            MRModelSetTransform((void *)transform);
+            groupList = fn_802C6C34(instanceId);
+            for (i = 0; i < *(int *)groupList; i++) {
+                char *item = *(char **)((char *)groupList + 4) + i * 0x10;
+                if (groupMask & (1 << *(int *)item)) {
                     fn_802D6B08(*(int *)(item + 0xC));
                 }
             }
