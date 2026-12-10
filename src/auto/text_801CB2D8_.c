@@ -86,7 +86,7 @@ extern void fn_801CCAEC(int);
 extern void fn_801CCB48(int);
 extern void destroyStatHandler(void);
 extern int fn_801CE874(int);
-extern void fn_801CCDAC(int, int, int);
+extern void pushAwardsStatInt(int, int, int);
 extern void pushAwardsStatValue(int, int, f32);
 extern void queueAwardPlace(int, int);
 extern signed char lbl_8055E880;
@@ -208,7 +208,7 @@ void fn_801CB518(void) {
 void fn_801CB55C(int playerIndex, int param) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     if (fn_801CE874(playerIndex)) {
-        fn_801CCDAC(0x22205, playerIndex, param);
+        pushAwardsStatInt(0x22205, playerIndex, param);
         queueAwardPlace(playerIndex, param);
     }
 }
@@ -257,7 +257,7 @@ void fn_801CB6B4(void) {
     }
 }
 
-/* Dispatches an event through fn_801CCDAC when not in a blocked state. */
+/* Dispatches an event through pushAwardsStatInt when not in a blocked state. */
 void fn_801CB6E4(int eventId, int contextId, int param) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
@@ -267,7 +267,7 @@ void fn_801CB6E4(int eventId, int contextId, int param) {
         goto done;
     }
 action:
-    fn_801CCDAC(eventId, contextId, param);
+    pushAwardsStatInt(eventId, contextId, param);
 done:
     return;
 }
@@ -1230,7 +1230,7 @@ extern f32 lbl_80562A0C;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801CCDAC(int arg0, int arg1, int arg2) {
+extern "C" void pushAwardsStatInt(int arg0, int arg1, int arg2) {
     struct StatNode {
         u8 active;
         u8 fading;
