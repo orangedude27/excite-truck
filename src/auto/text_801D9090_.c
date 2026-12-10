@@ -240,7 +240,7 @@ extern int lbl_8055E960;
 extern float lbl_80562B28;
 extern int MRModel_ReleaseModel(int);
 extern int fn_801D985C(int *);
-extern int fn_801D9948(int *);
+extern int freeOmlModelSetList(int *);
 extern void fn_801D9120(float *, float *, int, float);
 #pragma dont_inline on
 void *fn_801D9260(int steps) {
@@ -510,7 +510,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
 void fn_801D9828(void) {
     MRModel_ReleaseModel(wlMapModel);
     fn_801D985C((int *)&morphGroupList);
-    fn_801D9948((int *)&omlList);
+    freeOmlModelSetList((int *)&omlList);
 }
 
 extern void fn_801D98F0(void **);
@@ -551,7 +551,7 @@ void fn_801D98F0(void **listHead) {
 }
 
 #pragma use_lmw_stmw off
-int fn_801D9948(int *listHead) {
+int freeOmlModelSetList(int *listHead) {
     register int *head = listHead;
     register int index;
     register int byteOffset;
