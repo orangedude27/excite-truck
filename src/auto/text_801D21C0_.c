@@ -4,7 +4,7 @@
 #include <types.h>
 #include <revolution/MTX/mtxtypes.h> /* Vec */
 
-extern u8 lbl_80438958[];
+extern u8 soeventClassTable[];
 extern s32 lbl_8055E930;
 extern s32 fn_801D2BF4(s32 *, s32 *);
 extern void MRModel_ReleaseModel(s32);
@@ -53,7 +53,7 @@ typedef struct { void *pad[0x12]; void (*fn48)(void *, f32 *, void *, s32, s32);
 #pragma dont_inline on
 void fn_801D2B94(void) {
     /* Finalize each soevent class: release its loaded resource handle if one was acquired. */
-    u8 *entry = lbl_80438958;
+    u8 *entry = soeventClassTable;
     s32 index = 0;
     s32 resourceHandle;
     while (index < lbl_8055E930) {
@@ -75,7 +75,7 @@ s32 fn_801D2BF4(s32 *lhsId, s32 *rhsId) {
 #pragma scheduling invalid_target
 void fn_801D2C04(void) {
     /* Sort the soevent class table by id so id lookups can binary-search it. */
-#define sSoeventClassTable lbl_80438958
+#define sSoeventClassTable soeventClassTable
 #define sSoeventClassCount lbl_8055E930
 #define SoeventClassCompare fn_801D2BF4
     qsort(sSoeventClassTable, sSoeventClassCount, 0x4C4, SoeventClassCompare);
@@ -86,7 +86,7 @@ void fn_801D2C04(void) {
 #pragma dont_inline on
 s32 fn_801D2C20(s32 arg0) {
     /* Look up a soevent class entry by id in the sorted class table; returns 0 if the id is non-positive or not found. */
-#define sSoeventClassTable lbl_80438958
+#define sSoeventClassTable soeventClassTable
 #define sSoeventClassCount lbl_8055E930
 #define SoeventClassCompare fn_801D2BF4
     s32 sp8;
@@ -487,7 +487,7 @@ typedef struct SoeventSpawn {
     /* 0x04 */ f32 bonus;       /* added to the time the spawn is due */
 } SoeventSpawn;
 
-/* One record of the soevent class table lbl_80438958 (lbl_8055E930 of them,
+/* One record of the soevent class table soeventClassTable (lbl_8055E930 of them,
  * sorted by id; addSoeventFromSceneObj fills one from a 'soevent' scene object). */
 typedef struct SoeventClass {
     /* 0x00 */ s32 id;
@@ -743,7 +743,7 @@ extern "C" void readSpawnObject(void *spawnCfgArg, void *sceneObjArg) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
-/* Initializes the next event entry (stride 0x4C4 in lbl_80438958, indexed by lbl_8055E930) from a scene object: id, effect sub-object, and spawn sub-object. */
+/* Initializes the next event entry (stride 0x4C4 in soeventClassTable, indexed by lbl_8055E930) from a scene object: id, effect sub-object, and spawn sub-object. */
 extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
     struct Dummy {
         virtual void v0();
@@ -769,7 +769,7 @@ extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
         virtual void v58();
         virtual void *fn5C(u32);
     };
-    s32 *eventEntry = (s32 *)(lbl_80438958 + lbl_8055E930 * 0x4C4);
+    s32 *eventEntry = (s32 *)(soeventClassTable + lbl_8055E930 * 0x4C4);
     Dummy *sceneObj = (Dummy *)sceneObj_;
     eventEntry[0] = sceneObj->fn1C((u32)&lbl_8055ABE0); /* "id" */
     fn_801D25BC(&eventEntry[1], sceneObj->fn5C((u32)&lbl_8055AC18)); /* "effect" */
