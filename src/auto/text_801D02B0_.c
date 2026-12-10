@@ -99,18 +99,22 @@ SurfRec *fn_801D04A8(int index) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Look up a surface type name in the 13-entry table at lbl_802F9940
+/* Look up a surface type name in the 13-entry table sSurfaceTypeTable
    ({name,value}: default->100, concrete->101, metal->105, plastic->106,
    rubber->107, wood->108, hay->110, water->111, powerup/glass?->1000,
    magic_concrete/dirt?->114, tree/grass?->115, tree_fragile/mud?->116,
    spring/sand?->1002). Copies the table to the stack, returns the matching
-   value on a case-insensitive match, or logs lbl_8033819C
-   "surftype: invalid surface type '%s'" via Abend_Panic and returns 100. */
+   value on a case-insensitive match, or panics with sInvalidSurfaceTypeMsg
+   "surftype: invalid surface type '%s'" and returns 100. */
 int surfaceTypeFromName(const char *surfaceName) {
-    Entry surfaceTable[13];
+    struct SurfaceTypeEntry {
+        const char *name;
+        int value;
+    };
+    struct SurfaceTypeEntry surfaceTable[13];
     unsigned int index;
     int *dst = (int *)surfaceTable - 1;
-    int *src = (int *)lbl_802F9940 - 1;
+    int *src = (int *)sSurfaceTypeTable - 1;
     index = 13;
     while (index) {
         index--;
@@ -121,7 +125,7 @@ int surfaceTypeFromName(const char *surfaceName) {
         if (stricmp(surfaceName, surfaceTable[index].name) == 0)
             return surfaceTable[index].value;
     }
-    Abend_Panic(lbl_8033819C, surfaceName);
+    Abend_Panic(sInvalidSurfaceTypeMsg, surfaceName);
     return 100;
 }
 #pragma pop
