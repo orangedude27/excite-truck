@@ -808,7 +808,7 @@ extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
   }
 }
 #pragma cplusplus on
-extern "C" float fn_8013278C(void *arg0, s32 arg1) {
+extern "C" float getFloatProperty(void *arg0, s32 arg1) {
     class Dummy {
     public:
         virtual char *f0();
