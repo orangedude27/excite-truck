@@ -4,7 +4,7 @@
 #include <types.h>
 #include <stdarg.h>
 extern void Text_drawWordWrapped();
-extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, lbl_80560260, gFloatOne;
+extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne;
 extern s32 lbl_80558AA4;
 extern s32 lbl_802FC2A8[];
 static inline void setRange(s32 *p, s32 a, s32 b) {
@@ -39,7 +39,7 @@ extern s32 loadFontTexture(s32);
 extern char lbl_802FC414[];
 extern s32 lbl_8055D49C;
 extern f32 gFloatHalf;
-extern f32 lbl_80560260;
+extern f32 gFloatHundred;
 extern f32 lbl_805602C4;
 extern f32 lbl_805602C0;
 extern f32 fn_80011E54(void);
@@ -128,7 +128,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern f32 fn_80011E90(void);
   extern f32 fn_80011E1C(s32);
   extern f32 fn_80011DC0(s32);
-  extern f32 lbl_80560260;
+  extern f32 gFloatHundred;
   extern f32 lbl_805602C4;
   extern f32 lbl_805602C0;
 extern s32 createSoundObject(void *, s32);
@@ -2369,7 +2369,7 @@ s32 fn_8000DFC0(s32 index) {
 #define HUD_BAR_HEIGHT    gHudBarHeight /* 17.0f: bar height */
 #define HUD_BAR_PCT_SCALE gHudBarAlphaScale /* 2.55f: 0..100 percent -> 0..255 alpha */
 #define HUD_BAR_HALF      gFloatHalf /* 0.5f */
-#define HUD_BAR_FULL      lbl_80560260 /* 100.0f: percent denominator */
+#define HUD_BAR_FULL      gFloatHundred /* 100.0f: percent denominator */
 #define HUD_ROW_MARKER    9            /* row type whose bar carries a fade marker */
 /* 0x40-byte HUD row entry (lists at lbl_80350F88 / lbl_80351214); only the tail is used here. */
 typedef struct HudBarRow {
@@ -2405,7 +2405,7 @@ void drawHudBarRow(const void *entry, s32 barColor, f32 x, f32 y) {
         -1, 0x14, (const char *)&lbl_80558AA4, entry,
         gFloatOne, x + HUD_BAR_WIDTH * HUD_BAR_HALF, y);
 }
-extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, lbl_80560260, gFloatOne, lbl_80560270;
+extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne, lbl_80560270;
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
@@ -2420,11 +2420,11 @@ void drawHudList1Bar(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     }
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
         (u32)-1, arg2, arg3 + gHudBarHeight * gFloatHalf,
-        ((f32)p[12] * gHudBarWidth) / lbl_80560260,
+        ((f32)p[12] * gHudBarWidth) / gFloatHundred,
         gHudBarHeight);
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
         (u32)arg1, arg2, arg3 + gHudBarHeight * gFloatHalf,
-        ((f32)p[11] * gHudBarWidth) / lbl_80560260,
+        ((f32)p[11] * gHudBarWidth) / gFloatHundred,
         gHudBarHeight);
     ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
         -1, 0x11, (const char *)&lbl_80558AA4, arg0,
@@ -2467,7 +2467,7 @@ int __repair_literal;
     extern f32 gHudBarWidth;
     extern f32 gHudBarHeight;
     extern f32 gFloatHalf;
-    extern f32 lbl_80560260;
+    extern f32 gFloatHundred;
     extern f32 gFloatOne;
     extern f32 lbl_80560270;
     extern f32 gFloatZero;
@@ -2567,7 +2567,7 @@ __repair_literal = 1;
         case 7:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
-            q = (f32)*(u32 *)(entry + 0x34) * gHudBarWidth / lbl_80560260;
+            q = (f32)*(u32 *)(entry + 0x34) * gHudBarWidth / gFloatHundred;
             drawSolidQuad(lbl_8055D48C, x0 + inset + q, y1 + gHudBarHeight * gFloatHalf, gHudBarWidth - q, gHudBarHeight);
             break;
         case 8:
@@ -2749,7 +2749,7 @@ f32 fn_8000EEC8(s32 regionId, f32 listHeight) {
     if (GetRacerCount() == 1) {
         if (regionId < 0) top = fn_80011E54();
         else top = fn_80011DC0(regionId);
-        return top - lbl_80560260; /* 100.0f */
+        return top - gFloatHundred; /* 100.0f */
     }
     if (regionId < 0) top = fn_80011E90();
     else {
