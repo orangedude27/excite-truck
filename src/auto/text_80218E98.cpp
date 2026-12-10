@@ -4170,7 +4170,7 @@ extern "C" void *fn_8021EB9C(void *self, s32 deletingFlag) {
 }
 
 extern "C" void gxCanvasSetClipRect(s32, s32, s32, s32, s32);
-extern "C" void fn_80228DC4(s32, s32, s32, s32, s32, s32);
+extern "C" void clipImageHalvesHorizontal(s32, s32, s32, s32, s32, s32);
 extern "C" void measureTextEndPosition(s32, s32, s32, s32*, s32*);
 extern "C" void gxDrawLine(s32, s32, s32, s32, s32, s32);
 extern "C" void gxCanvasResetClipRect(s32);
@@ -4186,7 +4186,7 @@ extern "C" s32 lbl_8055FBF8;
     if (*(s32*)((u8*)box+0xA60)) {
         posY_2 = *(s32*)((u8*)box+8);
         posX_2 = *(s32*)((u8*)box+4);
-        fn_80228DC4(canvas, *(s32*)((u8*)box+0xA60), posX_2, posY_2, ((Vf78*)box)->get(), 0);
+        clipImageHalvesHorizontal(canvas, *(s32*)((u8*)box+0xA60), posX_2, posY_2, ((Vf78*)box)->get(), 0);
     }
     posX_3 = *(s32*)((u8*)box+4);
     posY_3 = *(s32*)((u8*)box+8);
@@ -4808,11 +4808,11 @@ extern "C" void fn_8021FC40(void *arg0, s32 arg1) {
     if (var_r28 != 0) {
         temp_r31 = *(s32 *)((u8 *)arg0 + 8);
         temp_r30 = *(s32 *)((u8 *)arg0 + 4);
-        fn_80228DC4(arg1, *(s32 *)((u8 *)arg0 + 0x25C),
+        clipImageHalvesHorizontal(arg1, *(s32 *)((u8 *)arg0 + 0x25C),
             temp_r30, temp_r31, ((VfObj *)arg0)->vf28(), var_r28);
     }
 
-    fn_80228DC4(arg1, *(s32 *)((u8 *)arg0 + 0x260),
+    clipImageHalvesHorizontal(arg1, *(s32 *)((u8 *)arg0 + 0x260),
         *(s32 *)((u8 *)arg0 + 4) + 5, *(s32 *)((u8 *)arg0 + 8) + 5,
         temp_r29, var_r28);
 }
@@ -5291,8 +5291,8 @@ extern "C" void fn_80220B3C(void *widget) {
     y = *(s32 *)((u8 *)slider + 8);
     x = *(s32 *)((u8 *)slider + 4);
     width = ((VfObj *)slider)->vf28();
-    fn_80228DC4(canvas, *(s32 *)((u8 *)slider + 0x248), x, y, width, highlighted);
-    fn_80228DC4(canvas, *(s32 *)((u8 *)slider + 0x24C), *(s32 *)((u8 *)slider + 4) + 5, *(s32 *)((u8 *)slider + 8) + 5, fillWidth, highlighted);
+    clipImageHalvesHorizontal(canvas, *(s32 *)((u8 *)slider + 0x248), x, y, width, highlighted);
+    clipImageHalvesHorizontal(canvas, *(s32 *)((u8 *)slider + 0x24C), *(s32 *)((u8 *)slider + 4) + 5, *(s32 *)((u8 *)slider + 8) + 5, fillWidth, highlighted);
 }
 
 #pragma push
@@ -5564,7 +5564,7 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
         s32 top = self->y;
         s32 left = self->x;
         s32 result = ((Vf78 *)arg0)->get();
-        fn_80228DC4(arg1, self->texture, left, top, result, 0);
+        clipImageHalvesHorizontal(arg1, self->texture, left, top, result, 0);
     }
     child = self->child;
     childBase = child->base;
@@ -5606,7 +5606,7 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
                 s32 overlay = self->overlay;
                 if (overlay != 0) {
                     s32 diff = gxGetImageHeight(self->texture) - gxGetImageHeight(overlay);
-                    fn_80228DC4(arg1, overlay, left, top + ((diff + (diff < 0)) >> 1),
+                    clipImageHalvesHorizontal(arg1, overlay, left, top + ((diff + (diff < 0)) >> 1),
                                 right - left, 0);
                 } else {
                     gxCanvasFillRect(left, top, right, bottom, lbl_8055FBDC);
@@ -9494,7 +9494,7 @@ extern "C" void fn_80228DAC(void *widget) {
    bare return), alongside the vf6()/vf7() forwarding methods. */
 extern "C" void fn_80228DC0(void) { }
 
-extern "C" void fn_80228DC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" void clipImageHalvesHorizontal(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Draw an image in two clipped pieces split horizontally at the midpoint of arg4,
      * saving/restoring the draw rectangle around each piece. */
     s32 savedRect;
