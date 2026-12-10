@@ -366,6 +366,20 @@ extern "C" __declspec(section ".sdata") char keyColor[];
 extern "C" __declspec(section ".sdata") char keyJust[];
 extern "C" __declspec(section ".sdata") char keyScale[];
 extern "C" char lbl_8032CEC8[];
+/* One 0x28-byte "art" entry: collectNamedItems() gathers the level's "art" section
+   items and fillArtEntry() fills each from the element's property keys. */
+struct ArtEntry {
+    s32 id;            /* +0x00 "name" */
+    f32 x;             /* +0x04 "x" */
+    f32 y;             /* +0x08 "y" */
+    s32 justification; /* +0x0C "elem_just" */
+    f32 width;         /* +0x10 "wid" */
+    f32 height;        /* +0x14 "hit" */
+    f32 u0;            /* +0x18 "u0": texture UV min u */
+    f32 v0;            /* +0x1C "v0": texture UV min v */
+    f32 u1;            /* +0x20 "u1": texture UV max u */
+    f32 v1;            /* +0x24 "v1": texture UV max v */
+};
 /* Initializes a textured/text entry from property keys: base fields via initBasicTextEntry, width/height via virtual getter (slot 0x24), and UV bounds via fn_801452E0. */
 extern "C" void fillArtEntry(void *outEntry, void *propertySource) {
     class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual f32 f7(const char *); };
