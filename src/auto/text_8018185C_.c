@@ -1045,7 +1045,7 @@ int fn_801837DC(int object, int deleteFlag) {
 }
 
 /* Restore saved transform/state words from +0x274..+0x2A0 into +0x3C..+0x68, then refresh and reinitialize. */
-void fn_8018381C(void *arg0) {
+void resetCarToSavedPose(void *arg0) {
     int l, k, j, i, h, g, f, e, d, c, b, a;
 
     a = *(volatile int *)((char *)arg0 + 0x274);

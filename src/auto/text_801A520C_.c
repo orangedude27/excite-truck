@@ -14,7 +14,7 @@ int fn_8018BA54();
 void fn_80189CB4(void);
 void fn_8018AF00(void);
 void fn_80183DF8(void);
-void fn_8018381C(void);
+void resetCarToSavedPose(void);
 extern float lbl_805623C8, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
 extern int gFrameCount;
 extern char lbl_80333C20[];
@@ -317,7 +317,7 @@ extern "C" void fn_801A55BC(void *arg0) {
     };
     register Obj *obj;
     int zero = 0;
-    fn_8018381C();
+    resetCarToSavedPose();
     *(int *)((char *)arg0 + 0x2744) = zero;
     *(int *)((char *)arg0 + 0x2768) = zero;
     *(int *)((char *)arg0 + 0x278C) = zero;

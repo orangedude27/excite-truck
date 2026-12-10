@@ -25,7 +25,7 @@ extern void applySpringForce(void *);
 extern void Abend_Log(const char *, ...);
 extern long appendEventRecord(long, long, long);
 extern float PSVECDotProduct(const float *, const float *);
-extern void fn_8018381C(void *);
+extern void resetCarToSavedPose(void *);
 extern void fn_80189C64(void *, void **);
 extern void fn_8018A08C(void *);
 extern void fn_801AD148(void *, float *, void *, float, float, float);
@@ -637,7 +637,7 @@ extern "C" void resetTrailerCar(struct TrlrCar *car) {
     f32 forwardSpeed;
     car->flag275C = 0;
     car->unk2758 = 0.0f;
-    fn_8018381C(car); /* back to the pose saved at +0x274, with the motion cleared */
+    resetCarToSavedPose(car); /* back to the pose saved at +0x274, with the motion cleared */
     offset[0] = car->carPos.x - car->anchorPos.x;
     offset[1] = car->carPos.y - car->anchorPos.y;
     offset[2] = car->carPos.z - car->anchorPos.z;

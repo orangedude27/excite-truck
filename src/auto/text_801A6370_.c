@@ -134,7 +134,7 @@ void *fn_801A6484(void *arg0) {
 void fn_801A6520(void) {
 }
 
-extern void fn_8018381C(void);
+extern void resetCarToSavedPose(void);
 extern void fn_801A6558(void *);
 extern void fn_801A67B0(void *);
 extern void *KERNEL_GetTimeMs(void);
@@ -156,7 +156,7 @@ struct Fn801A67C4Vt {
 #pragma cplusplus reset
 void fn_801A6524(void *object) {
     /* Initialize the object: run the shared transform/state setup path, then its type-specific field initialization. */
-    fn_8018381C();
+    resetCarToSavedPose();
     fn_801A6558(object);
 }
 
