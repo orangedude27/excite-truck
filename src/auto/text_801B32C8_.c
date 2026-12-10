@@ -101,23 +101,6 @@ typedef struct Unk801B3BD4 {
     void* unk_0x1C;
 } Unk801B3BD4;
 
-typedef struct Unk801B3398 {
-    s32 unk_0x00;
-    s32 unk_0x04;
-    s32 unk_0x08;
-    s32 unk_0x0C;
-    s32 unk_0x10;
-    s32 unk_0x14;
-    s32 unk_0x18;
-    s32 unk_0x1C;
-    s32 unk_0x20;
-    s32 unk_0x24;
-    s32 unk_0x28;
-    s32 unk_0x2C;
-    s32 unk_0x30;
-    s32 unk_0x34;
-} Unk801B3398;
-
 /* Replay collision-event payload (0x38 bytes): twelve raw float words
    (four V3s, see Ev38_801B34DC) followed by the object id and kind. */
 typedef struct CollisionEventPayload {
