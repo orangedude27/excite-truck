@@ -1579,25 +1579,17 @@ extern "C" s32 fn_8012C33C(char *path) {
  * out pointers ResourceGetEntry fills: entry id, data size, first reference and
  * newly-requested flag. */
 extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s32 outFirstUse, s32 outNewRequest) {
-#define sLoadRetryFlag   gLoadRetryFlag
-#define ResourceGetInner ResourceGetEntry
-#define badReadMsg       sBadReadMsg /* "ResourceGet(%s): BAD READ, retrying" */
-#define pumpTasks        PumpSystemTasks
     s32 result;
     s32 attempt;
     for (attempt = 0; attempt < 10; attempt++) {
-        sLoadRetryFlag = 0;
-        result = ResourceGetInner(path, dataTag, outId, outSize, outFirstUse, outNewRequest);
-        if (sLoadRetryFlag == 0 || result != 0)
+        gLoadRetryFlag = 0;
+        result = ResourceGetEntry(path, dataTag, outId, outSize, outFirstUse, outNewRequest);
+        if (gLoadRetryFlag == 0 || result != 0)
             break;
-        Abend_Log(badReadMsg, path);
-        pumpTasks();
+        Abend_Log(sBadReadMsg, path);
+        PumpSystemTasks();
     }
     return result;
-#undef sLoadRetryFlag
-#undef ResourceGetInner
-#undef badReadMsg
-#undef pumpTasks
 }
 #pragma push
 #pragma use_lmw_stmw off
