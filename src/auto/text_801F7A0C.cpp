@@ -2297,7 +2297,9 @@ struct BatchedGob {
     f32 world[12];       // +0x04 3x4 world matrix the model is drawn at
     u8 pad34[8];         // +0x34 what the node keeps after its matrix
     s32 gobId;           // +0x3C model instance drawn from `world`
-    u8 pad40[0x50 - 0x40];
+    u8 pad40[4];         // +0x40 unused gap before the owned model
+    s32 ownedModel;      // +0x44 model this node created and owns; -1 when it has none
+    u8 pad48[0x50 - 0x48];
     u8 batchDraw;        // +0x50 set: drawn by the batched pass, clear: drawn on its own
     u8 pad51[3];
     BatchedGob *next;    // +0x54 next GOB in the list
