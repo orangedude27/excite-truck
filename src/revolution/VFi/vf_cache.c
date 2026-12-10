@@ -76,7 +76,7 @@ s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded_800A9098(void* p_vol,
 s32 VFiPFCACHE_FlushAllCaches(void* p_vol) {
     s32 err;
 
-    err = fn_800A8AD4(p_vol, *(void**)&((u8*)p_vol)[0x1630]);
+    err = fnFlushCachePageList_tmp(p_vol, *(void**)&((u8*)p_vol)[0x1630]);
     if (err != 0) {
         return err;
     }
