@@ -2650,7 +2650,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
      * of download data, and once it is all sent start the 0xFC4F install-patch VSC
      * (whose chunks are sent by fn_8006B26C_orphan). A null completion aborts and calls
      * WUDiInstallPatchComplete. */
-    #define PatchSentCount   lbl_8055DC39
+    #define PatchSentCount   lbl_8055DC39_orphan
     #define PatchTotalCount  lbl_8055DC3A
     #define PatchData        lbl_80313600
     #define DownloadOffset   lbl_8055DC40
