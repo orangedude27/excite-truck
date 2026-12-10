@@ -353,7 +353,7 @@ extern "C" f32 lbl_80563528;
 #pragma small_data on
 extern "C" char lbl_8055B8A8[];
 #pragma pop
-extern "C" void fn_80015A20(void *, f32 *, s32, f32, f32, f32);
+extern "C" void buildEulerRotationMatrix(void *, f32 *, s32, f32, f32, f32);
 extern "C" void mat33Mul(void *, void *, void *);
 extern "C" s32 fn_8022D3F8(s32, s32, s32 *, s32, s32);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
@@ -2155,7 +2155,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         rot[0] = lbl_805634F8 * vector2[2];
         rot[1] = lbl_805634F8 * vector2[1];
         rot[2] = lbl_805634F8 * vector2[0];
-        ((void (*)(void *, f32 *))fn_80015A20)(matrix2, rot);
+        ((void (*)(void *, f32 *))buildEulerRotationMatrix)(matrix2, rot);
         mat33Mul(matrix, matrix2, matrix);
         vec[0] = -vec[0];
         vec[1] = -vec[1];
@@ -6422,7 +6422,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   stack.sp20.x = var_r21;
   stack.sp20.y = var_r21;
   stack.sp20.z = temp_f29 * var_f28_2 + temp_f31;
-  ((void (*)(void *, void *, f32, f32))fn_80015A20)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
+  ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
   mat33Mul(temp_r28, &sp38, temp_r28);
   pushUIContext(temp_r28);
   drawTextLine(stack.sp8, *(s32 *)((u8 *)temp_r25 + 0x248), *(s32 *)((u8 *)temp_r25 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)temp_r25 + 0x250)), oneScalar, zeroScalar, oneScalar);
@@ -7614,7 +7614,7 @@ extern "C" void fn_80224DDC(void *arg0, f32 x, f32 y, f32 z) {
     scaled[1] = 0.017453292f * y;
     scaled[2] = 0.017453292f * z;
     void *handle = *(void **)((u8 *)arg0 + 0x29C);
-    ((void (*)(void *, void *, f32, f32))fn_80015A20)(&result[0], &scaled[0], scaled[0], scaled[1]);
+    ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)(&result[0], &scaled[0], scaled[0], scaled[1]);
     mat33Mul(handle, &result[0], handle);
 }
 #pragma scheduling invalid_target
@@ -8473,7 +8473,7 @@ extern "C" void *fn_80226AD0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void fn_80015A20(void *, f32 *, s32, f32, f32, f32);
+extern "C" void buildEulerRotationMatrix(void *, f32 *, s32, f32, f32, f32);
 extern "C" void mat33Mul(void *, void *, void *);
 extern "C" f32 lbl_805634E4;
 extern "C" f32 oneScalar;
@@ -8519,7 +8519,7 @@ extern "C" void fn_80226B6C(void *arg0) {
 
     {
         void *obj = *(void **)(p + 0x248);
-        ((void (*)(void *, void *))fn_80015A20)(scratch + 0x0c, scratch);
+        ((void (*)(void *, void *))buildEulerRotationMatrix)(scratch + 0x0c, scratch);
         mat33Mul(obj, scratch + 0x0c, obj);
     }
 
@@ -8658,7 +8658,7 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
     scaled[1] = 0.017453292f * y;
     scaled[2] = 0.017453292f * z;
     void *handle = *(void **)((u8 *)arg0 + 0x25C);
-    ((void (*)(void *, void *, f32, f32))fn_80015A20)(&result[0], &scaled[0], scaled[0], scaled[1]);
+    ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)(&result[0], &scaled[0], scaled[0], scaled[1]);
     mat33Mul(handle, &result[0], handle);
 }
 #pragma pop
@@ -8819,7 +8819,7 @@ extern "C" void fn_802272D4(void *arg0) {
         }
         v.x = 0.0f; v.y = 0.0f; v.z = *(f32 *)(p + 0x26C);
         void *h = *(void **)(p + 0x260);
-        ((void (*)(void *, f32 *))fn_80015A20)(sp2C, &v.x);
+        ((void (*)(void *, f32 *))buildEulerRotationMatrix)(sp2C, &v.x);
         mat33Mul(h, sp2C, h);
         v.z = 0.0f;
         v.x = (f32)screenWidthPx * 0.5f;
@@ -10600,7 +10600,7 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     *(u32 *)((u8 *)obj + 0x34) = first;
     matrixValue = (s32)second;
     scratch[4] = axisZero; scratch[5] = axisValue; scratch[6] = axisZero;
-    ((void (*)(void *, f32 *, s32, f32))fn_80015A20)(&scratch[16], &scratch[4], matrixValue, scratch[5]);
+    ((void (*)(void *, f32 *, s32, f32))buildEulerRotationMatrix)(&scratch[16], &scratch[4], matrixValue, scratch[5]);
     dst = (u8 *)obj + 8;
     mat33Mul((void *)dst, &scratch[16], (void *)dst);
     MRModel_GetBoundingBoxArray(*(s32 *)((u8 *)obj + 4), &scratch[10]);

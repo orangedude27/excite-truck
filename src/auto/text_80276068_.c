@@ -992,7 +992,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern double atan(double);
     extern double cos(double);
     extern double sin(double);
-    extern void fn_80015A20(void *, const void *);
+    extern void buildEulerRotationMatrix(void *, const void *);
     extern void mat33Mul(void *, void *, void *);
     extern void fn_80020434(void *, void *);
     extern double fn_8002EF30(double);
@@ -1066,13 +1066,13 @@ void fn_80277A14(void *arg0, int arg1) {
     sp3C[0] = 0.0f;
     sp3C[1] = f31 * 2.6179938f;
     sp3C[2] = 0.0f;
-    fn_80015A20(sp6C, sp3C);
+    buildEulerRotationMatrix(sp6C, sp3C);
     mat33Mul(rot, sp6C, rot);
 
     sp30[0] = 0.2617994f;
     sp30[1] = 0.0f;
     sp30[2] = 0.0f;
-    fn_80015A20(sp48, sp30);
+    buildEulerRotationMatrix(sp48, sp30);
     mat33Mul(rot, sp48, rot);
     }
 

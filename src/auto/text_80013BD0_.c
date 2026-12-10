@@ -1222,7 +1222,7 @@ void drawCountsHud(void *overlay) {
     ((void (*)(s32, s32, void *, s32, ...))drawScaledText)(-0x100, 0xA, &lbl_80558BA4, count1, lbl_805603E0, x - lbl_805603A0, y - lbl_805603E4);
 }
 #pragma pop
-void fn_80015A20();
+void buildEulerRotationMatrix();
 #pragma push
 #pragma use_lmw_stmw off
 void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c)
@@ -1244,7 +1244,7 @@ void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c)
   vec[0] = lbl_80560360;
   vec[1] = lbl_80560360;
   vec[2] = c;
-  fn_80015A20(mtx, vec);
+  buildEulerRotationMatrix(mtx, vec);
   z = lbl_80560360;
   oz = (f32) z;
   mtx[9] = x;
@@ -1323,7 +1323,7 @@ void fn_80015EB0(void *, f32);
 /* Build a 3x3 rotation matrix in outMatrix from the Euler angles in angles:
    start with the Y rotation, then multiply in an X rotation and a Z rotation,
    each built into a scratch matrix and applied with mat33Mul. */
-void fn_80015A20(void *outMatrix, const Vec3_80015A20 *angles) {
+void buildEulerRotationMatrix(void *outMatrix, const Vec3_80015A20 *angles) {
     f32 stepMatrix[9];
     f32 yaw = angles->y;
     f32 pitch = angles->x;
@@ -1342,7 +1342,7 @@ extern void mat33Mul(void *, void *, void *);
 extern f64 cos(void);
 extern f64 sin(f32);
 #pragma scheduling on
-/* Build the Z-axis (roll) step matrix used by fn_80015A20: a column-major 3x3
+/* Build the Z-axis (roll) step matrix used by buildEulerRotationMatrix: a column-major 3x3
  * rotation [c -s 0; s c 0; 0 0 1] with c = cos(angle), s = sin(angle). */
 void fn_80015AA0(void *outMatrix, f32 angle) {
     f32 one;
@@ -1403,7 +1403,7 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
     }
 }
 #pragma scheduling on
-/* Build the X-axis (pitch) step matrix used by fn_80015A20: a column-major
+/* Build the X-axis (pitch) step matrix used by buildEulerRotationMatrix: a column-major
  * 3x3 rotation [1 0 0; 0 c -s; 0 s c] with c = cos(angle), s = sin(angle). */
 void fn_80015E30(void *outMatrix, f32 angle) {
     f32 negSine;
@@ -1427,7 +1427,7 @@ void fn_80015E30(void *outMatrix, f32 angle) {
     *(f32 *)((u8 *)outMatrix + 0x20) = cosine;
 }
 #pragma scheduling on
-/* Build the Y-axis (yaw) step matrix used by fn_80015A20: a column-major 3x3
+/* Build the Y-axis (yaw) step matrix used by buildEulerRotationMatrix: a column-major 3x3
  * rotation [c 0 s; 0 1 0; -s 0 c] with c = cos(angle), s = sin(angle). */
 void fn_80015EB0(void *outMatrix, f32 angle) {
     f32 one;

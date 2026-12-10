@@ -90,7 +90,7 @@ int *destroyXrayContext(int *contextPtr, int freeContext) {
 
 extern float lbl_80562EE4;
 extern float lbl_80562EF0, lbl_80562EF4, lbl_80562EF8, lbl_80562EFC, lbl_80562F00;
-extern void fn_80015A20(void *, Vec801EF *);
+extern void buildEulerRotationMatrix(void *, Vec801EF *);
 extern void mat33Mul(void *, void *, void *);
 extern void MRModel_SetInstanceTransform(void *, void *);
 extern void fn_801E3440(Vec801EF *, void *, Matrix801EF *);
@@ -130,7 +130,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   if ((((((scale + 1) - 1) - 1) + 1) + 1) > ((((((0, ((lbl_80562EE4 - (-1)) + -1) - ((0, 1)))) + 1) - 1) + 1) + 1))
   {
     zv.x = lbl_80562EE4; zv.y = lbl_80562EF4; zv.z = lbl_80562EE4;
-    fn_80015A20(&d, &zv);
+    buildEulerRotationMatrix(&d, &zv);
     mat33Mul(&m, &d, &m);
   }
   temp = (void **) p0;

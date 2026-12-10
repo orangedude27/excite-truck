@@ -828,7 +828,7 @@ int fn_801F0F18(int arg0, int arg1) {
 extern float lbl_80562F30;
 extern float lbl_80562F34;
 float GetWheelTireRadius(void **);
-void fn_80015A20();
+void buildEulerRotationMatrix();
 void mat33Mul(void *, void *, void *);
 #pragma push
 #pragma processor 750
@@ -953,13 +953,13 @@ void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float sca
   angles.y = lbl_80562F1C;
   angles.x = lbl_80562F1C;
   angles.z = *((float *) (((char *) arg1) + 0x2c));
-  fn_80015A20(matrix, (float *) (&angles));
+  buildEulerRotationMatrix(matrix, (float *) (&angles));
   mat33Mul(((char *) arg0) + 0x18, matrix, ((char *) arg0) + 0x18);
   y = (*((float *) (((char *) arg1) + 0x28))) + ((mode) ? (lbl_80562F1C) : (lbl_80562F34));
   angles2.x = lbl_80562F1C;
   angles2.y = y;
   angles2.z = lbl_80562F1C;
-  fn_80015A20(matrix2, (float *) (&angles2));
+  buildEulerRotationMatrix(matrix2, (float *) (&angles2));
   mat33Mul(((char *) arg0) + 0x18, matrix2, ((char *) arg0) + 0x18);
   if (!(((float) __fabs(scale - lbl_80562F18)) <= s_floatEpsilon))
   {
@@ -1152,7 +1152,7 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
         float rollAngle = spinAngle * spinDirection;
         float zeroAngle = wheelmod_angle_zero;
         rollAngles.x = rollAngle; rollAngles.y = zeroAngle; rollAngles.z = zeroAngle;
-        fn_80015A20(rollMatrix, &rollAngles, rollAngle);
+        buildEulerRotationMatrix(rollMatrix, &rollAngles, rollAngle);
         mat33Mul(worldMatrix, rollMatrix, worldMatrix);
     }
     {

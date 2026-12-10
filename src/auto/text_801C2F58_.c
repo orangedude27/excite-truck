@@ -155,7 +155,7 @@ extern f32 sin(f32);
 extern void setupGroundCameraFrame(s32, s32, f32 *);
 extern void *getSessionOwner(void);
 extern void applyPathSampleMode1(s32, void *, f32, f32);
-extern void fn_80015A20(void *, f32 *);
+extern void buildEulerRotationMatrix(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
 extern f32 lbl_80562978;
 extern f32 lbl_80562980;
@@ -376,7 +376,7 @@ extern f32 sin(f32);
 extern void setupGroundCameraFrame(s32, s32, f32 *);
 extern void *getSessionOwner(void);
 extern void applyPathSampleMode1(s32, void *, f32, f32);
-extern void fn_80015A20(void *, f32 *);
+extern void buildEulerRotationMatrix(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
 #pragma push
 #pragma processor 750
@@ -395,7 +395,7 @@ void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
     values[0] = lbl_80562970;
     values[1] = zRotation;
     values[2] = lbl_80562970;
-    fn_80015A20(out, values);
+    buildEulerRotationMatrix(out, values);
     mat33Mul(target, out, target);
 }
 #pragma push
@@ -948,7 +948,7 @@ __repair_literal = 4;
                         euler[0] = lbl_80562970;
                         euler[1] = *(f32 *)(rec + 0x220);
                         euler[2] = lbl_80562970;
-                        fn_80015A20(rot, euler);
+                        buildEulerRotationMatrix(rot, euler);
                         mat33Mul((s32)&mtx, rot, (s32)&mtx);
                         x = xz[0];
                         mtx.trans.x += mtx.rot.m[0] * x;

@@ -22,7 +22,7 @@ extern s32 fn_80128668(void);
 extern char lbl_80344B98[];
 extern char lbl_80344BC0[];
 extern void setupUICarObject(void *, s32);
-extern void fn_80015A20(void *, void *);
+extern void buildEulerRotationMatrix(void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern float getActiveTimeSeconds(void);
 
@@ -617,13 +617,13 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
       pin2[0] = zero;
       pin2[1] = pi;
       pin2[2] = zero;
-      fn_80015A20(rot1, pin2);
+      buildEulerRotationMatrix(rot1, pin2);
       mat33Mul(&buf, rot1, &buf);
     }
     pin1[0] = (*p3) * (r30 ? lbl_80563A14 : lbl_80563A10);
     pin1[1] = zero;
     pin1[2] = zero;
-    fn_80015A20(rot2, pin1);
+    buildEulerRotationMatrix(rot2, pin1);
     mat33Mul(&buf, rot2, &buf);
     *(struct Mtx33 *)(outp + 0x5D8) = buf.rot;
     *(struct Vec3 *)(outp + 0x5FC) = buf.pos;
@@ -1135,12 +1135,12 @@ loop_27:
         sp1C = lbl_80563A04;
         sp20 = farg0;
         sp24 = lbl_80563A04;
-        fn_80015A20(&sp4C, &sp1C);
+        buildEulerRotationMatrix(&sp4C, &sp1C);
         mat33Mul(arg0 + 0xA8, &sp4C, arg0 + 0xA8);
         sp10 = var_f31;
         sp14 = lbl_80563A04;
         sp18 = lbl_80563A04;
-        fn_80015A20(&sp28, &sp10);
+        buildEulerRotationMatrix(&sp28, &sp10);
         mat33Mul(arg0 + 0xA8, &sp28, arg0 + 0xA8);
         temp_f6 = (M2C_FIELD(arg0, f32 *, 0xD0) - M2C_FIELD(M2C_FIELD(arg0, void **, 8), f32 *, 0x594)) + M2C_FIELD(arg0, f32 *, 0xF4);
         temp_f7_2 = (M2C_FIELD(arg0, f32 *, 0xD4) - M2C_FIELD(arg0, f32 *, 0xEC)) + M2C_FIELD(arg0, f32 *, 0xF8);

@@ -6,7 +6,7 @@ typedef struct { float m[12]; } Matrix8018;
 extern void PSVECCrossProduct(float *, float *, int *);
 extern float PSVECDotProduct(int *, float *);
 extern void *__AXFXGetLfoSinTable_801769CC();
-extern void fn_80015A20(void *, void *);
+extern void buildEulerRotationMatrix(void *, void *);
 extern void mat33Mul(float *, int *, float *);
 extern int randomInt(int, int);
 extern void fn_8014452C(int *, float, float, float);
@@ -620,7 +620,7 @@ void fn_8018CB3C(char *arg0) {
                 scaleVec[1] = ay * temp_f3;
                 scaleVec[2] = az * temp_f3;
             }
-            fn_80015A20((int *)scaleMatrix, scaleVec);
+            buildEulerRotationMatrix((int *)scaleMatrix, scaleVec);
             mat33Mul(matrix.rot.m, (int *)scaleMatrix, matrix.rot.m);
             matVecLocal_8018((Vec_8018 *)localPos, matrix.rot.m, &var_r19->offset);
             localPos[0] += matrix.pos.x;

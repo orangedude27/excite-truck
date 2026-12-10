@@ -105,7 +105,7 @@ void fn_802C2410(void) {
 }
 
 extern double sin(float);
-extern void fn_80015A20(void *, float *);
+extern void buildEulerRotationMatrix(void *, float *);
 extern void mat33Mul(void *, void *, void *);
 extern void MRModel_SetInstanceTransform(int, float *, float, float, float, float, float);
 extern float sCurrentGameTime;
@@ -209,7 +209,7 @@ void fn_802C2488(void)
   scratch.rotation[1] = c27;
   scratch.rotation[0] = angleSine;
   scratch.rotation[2] = angleSine;
-  fn_80015A20((void *) scratch.rotationMatrix, (float *) scratch.rotation);
+  buildEulerRotationMatrix((void *) scratch.rotationMatrix, (float *) scratch.rotation);
   mat33Mul((void *) scratch.matrix, (void *) scratch.rotationMatrix, (void *) scratch.matrix);
   sum9 = scratch.matrix[9];
   y = *((float *) (&scratch.values[0]));

@@ -860,7 +860,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
 #pragma cplusplus reset
 extern float lbl_80564DCC, lbl_80564DD0, lbl_80564DD4;
 extern const unsigned short lbl_802FAC20[6];
-extern void fn_80015A20(void *, float *);
+extern void buildEulerRotationMatrix(void *, float *);
 extern void mat33Mul(float *, void *, float *);
 extern void DrawList_beginMode2Draw(int, float *);
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
@@ -897,7 +897,7 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
         mat[4] = lbl_80564D80; mat[5] = lbl_80564D90; mat[6] = lbl_80564D90; mat[7] = lbl_80564D90;
         mat[8] = lbl_80564D80;
         vec[0] = lbl_80564DD4; vec[1] = lbl_80564D90; vec[2] = lbl_80564D90;
-        fn_80015A20(rot, vec);
+        buildEulerRotationMatrix(rot, vec);
         mat33Mul(mat, rot, mat);
         DrawList_beginMode2Draw(*(int *)((char *)arg0 + 0x18), mat);
         DrawList_SubmitTriangles(v, 4, idx.a, 6);

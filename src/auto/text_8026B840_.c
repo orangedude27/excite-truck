@@ -45,7 +45,7 @@ extern f32 lbl_80563D9C;
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isKeyPressed();
 extern s32 copyPadStateRecord(f32 *, s32);
-extern void fn_80015A20();
+extern void buildEulerRotationMatrix();
 extern f32 lbl_80563D90;
 extern f32 lbl_80563DA4;
 extern f32 lbl_80563DA8;
@@ -235,12 +235,12 @@ void fn_8026B8A0(void) {
     ((f32 *)lbl_80499050)[8] = lbl_80563D94;
     ang1.y = lbl_8055F4F4;
     ang1.z = lbl_80563D78;
-    fn_80015A20(m1, &ang1);
+    buildEulerRotationMatrix(m1, &ang1);
     mat33Mul((f32 *)lbl_80499050, m1, (f32 *)lbl_80499050);
     ang2.x = -lbl_8055F4F8;
     ang2.y = lbl_80563D78;
     ang2.z = lbl_80563D78;
-    fn_80015A20(m2, &ang2);
+    buildEulerRotationMatrix(m2, &ang2);
     mat33Mul((f32 *)lbl_80499050, m2, (f32 *)lbl_80499050);
 }
 #pragma pop
@@ -276,7 +276,7 @@ extern f32 lbl_80563DE0;
 extern f32 lbl_80563DE4;
 extern u32 lbl_802FA768[4];
 extern u32 lbl_802FA778[4];
-extern void fn_80015A20();
+extern void buildEulerRotationMatrix();
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void PSVECNormalize(f32 *, f32 *);
 #pragma dont_inline on
@@ -752,7 +752,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
             (*(f32 *)((u8 *)(lbl_80499050) + (0x24))) = temp_f3_2;
             (*(f32 *)((u8 *)(lbl_80499050) + (0x28))) = temp_f2_2;
             (*(f32 *)((u8 *)(lbl_80499050) + (0x2C))) = (f32) (temp_f1_3 + (*(f32 *)(localFrame + (0x70 - 0x10))));
-            fn_80015A20(&(*(f32 *)(localFrame + (0x1e8 - 0x10))), (f32 *)(globalBase + 0x94));
+            buildEulerRotationMatrix(&(*(f32 *)(localFrame + (0x1e8 - 0x10))), (f32 *)(globalBase + 0x94));
             mat33Mul(lbl_80499050, &(*(f32 *)(localFrame + (0x1e8 - 0x10))), (f32 *)lbl_80499050);
         } else if ((*(s32 *)(localFrame + (0x2f4 - 0x10))) & 0x10) {
             temp_r3_6 = KERNEL_GetTimeMs();
@@ -834,13 +834,13 @@ void fn_8026C014(s32 arg0, void *arg1) {
             (*(f32 *)(localFrame + (0xe0 - 0x10))) = lbl_80563D78;
             (*(f32 *)(localFrame + (0xe4 - 0x10))) = temp_f30;
             (*(f32 *)(localFrame + (0xe8 - 0x10))) = lbl_80563D78;
-            fn_80015A20(&(*(f32 *)(localFrame + (0x1c4 - 0x10))), &(*(f32 *)(localFrame + (0xe0 - 0x10))));
+            buildEulerRotationMatrix(&(*(f32 *)(localFrame + (0x1c4 - 0x10))), &(*(f32 *)(localFrame + (0xe0 - 0x10))));
             mat33Mul(lbl_80499050, &(*(f32 *)(localFrame + (0x1c4 - 0x10))), (f32 *)lbl_80499050);
             temp_f1_4 = -lbl_8055F510;
             (*(f32 *)(localFrame + (0xd8 - 0x10))) = lbl_80563D78;
             (*(f32 *)(localFrame + (0xd4 - 0x10))) = temp_f1_4;
             (*(f32 *)(localFrame + (0xdc - 0x10))) = lbl_80563D78;
-            fn_80015A20(&(*(f32 *)(localFrame + (0x1a0 - 0x10))), &(*(f32 *)(localFrame + (0xd4 - 0x10))));
+            buildEulerRotationMatrix(&(*(f32 *)(localFrame + (0x1a0 - 0x10))), &(*(f32 *)(localFrame + (0xd4 - 0x10))));
             mat33Mul(lbl_80499050, &(*(f32 *)(localFrame + (0x1a0 - 0x10))), (f32 *)lbl_80499050);
             var_f0 = lbl_80563D78;
             var_f3_2 = var_f0;
@@ -938,7 +938,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                     temp_f1_6 = temp_f30_2 * temp_f1_5;
                     (*(f32 *)(localFrame + (0xc4 - 0x10))) = var_f27 * temp_f30_2;
                     (*(f32 *)(localFrame + (0xbc - 0x10))) = temp_f1_6;
-                    fn_80015A20(&(*(f32 *)(localFrame + (0x17c - 0x10))), &(*(f32 *)(localFrame + (0xbc - 0x10))));
+                    buildEulerRotationMatrix(&(*(f32 *)(localFrame + (0x17c - 0x10))), &(*(f32 *)(localFrame + (0xbc - 0x10))));
                     mat33Mul(lbl_80499050, &(*(f32 *)(localFrame + (0x17c - 0x10))), (f32 *)lbl_80499050);
                     temp_f6_3 = (*(f32 *)(localFrame + (0x2b0 - 0x10))) * temp_f31_2;
                     temp_f7_5 = -(*(f32 *)(localFrame + (0x2ac - 0x10))) * temp_f31_2;
@@ -1021,7 +1021,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                     temp_f1_9 = temp_f30_2 * temp_f1_8;
                     (*(f32 *)(localFrame + (0x94 - 0x10))) = var_f27 * temp_f30_2;
                     (*(f32 *)(localFrame + (0x8c - 0x10))) = temp_f1_9;
-                    fn_80015A20(&(*(f32 *)(localFrame + (0x158 - 0x10))), &(*(f32 *)(localFrame + (0x8c - 0x10))));
+                    buildEulerRotationMatrix(&(*(f32 *)(localFrame + (0x158 - 0x10))), &(*(f32 *)(localFrame + (0x8c - 0x10))));
                     mat33Mul(globalBase, &(*(f32 *)(localFrame + (0x158 - 0x10))), globalBase);
                     temp_f6_6 = (*(f32 *)(localFrame + (0x2b0 - 0x10))) * temp_f31_2;
                     temp_f7_8 = -(*(f32 *)(localFrame + (0x2ac - 0x10))) * temp_f31_2;
