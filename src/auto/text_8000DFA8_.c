@@ -2740,7 +2740,7 @@ s32 fn_8000EE54(s32 itemKind) {
 }
 
 #pragma dont_inline on
-f32 getHudListTop(s32 regionId, f32 listHeight) {
+/* Returns the top edge of a HUD list inside layout region regionId (negative: whole screen), blending the region's stored tops for multi-player races and centering it by half the list height. */ f32 getHudListTop(s32 regionId, f32 listHeight) {
     /* Top edge of a HUD list of the given total height inside layout region
      * regionId (negative: the whole screen, whose box is gScreenLayoutBox as
      * {top, left, right, bottom}, so getScreenLayoutVerticalCentre is its vertical centre).
