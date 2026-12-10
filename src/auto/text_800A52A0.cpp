@@ -567,7 +567,7 @@ extern "C" s32 VFiPFENT_findFreeEntries(void *arg0, u32 arg1, void *arg2, void *
 extern "C" s32 findVFiPDirectoryEntry(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6, s32 *arg7);
 extern "C" s32 acquireDeviceRequestSlot(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 fn_800A7610(void *);
-extern "C" s32 fn_800A76A0(void *);
+extern "C" s32 clearDeviceCallbacks(void *);
 extern "C" void *lbl_8055DD94;
 extern "C" u32 lbl_8055DD90;
 #define gArenaEnd lbl_8055DD90    /* start + size - 4: high-water mark for bump allocations */
@@ -2195,7 +2195,7 @@ extern "C" s32 installDeviceCallbacks(void *object, void **callbacks, void **unu
 }
 
 /* Clear the object's two stored callback pointers at +0x20/+0x24; returns 0. */
-extern "C" s32 fn_800A76A0(void *object) {
+extern "C" s32 clearDeviceCallbacks(void *object) {
     *(u32 *)((u8 *)object + 0x20) = 0;
     *(u32 *)((u8 *)object + 0x24) = 0;
     return 0;
@@ -8848,7 +8848,7 @@ extern "C" s32 openVolumeDevice(void *volume) {
 
     status = fn_800A7214(*(void **)((u8 *)volume + 0x1FBC));
     if (status != 0) {
-        fn_800A76A0(*(void **)((u8 *)volume + 0x1FBC));
+        clearDeviceCallbacks(*(void **)((u8 *)volume + 0x1FBC));
         if (status == 0x15) {
             deviceError = fn_800A71D8(*(void **)((u8 *)volume + 0x1FBC));
             *(s32 *)((u8 *)vfManagerBlock + 0x44) = deviceError;
@@ -8867,7 +8867,7 @@ extern "C" s32 fn_800A54AC(void *volume) {
        cache the device error and ask the caller to retry. */
     s32 status;
     s32 devErr;
-    if (fn_800A76A0(*(void **)((u8 *)volume + 0x1FBC)) == 0)
+    if (clearDeviceCallbacks(*(void **)((u8 *)volume + 0x1FBC)) == 0)
         goto continue_check;
     return -1;
 continue_check:
@@ -9029,7 +9029,7 @@ zero: return 0;
 
 extern "C" s32 fn_800A71A0(s32 *);
 extern "C" s32 fn_800A7610(void *);
-extern "C" s32 fn_800A76A0(void *);
+extern "C" s32 clearDeviceCallbacks(void *);
 /* Read from the volume's device and, on a 0x15 (partial/OK) result, record the
  * device status in the global at vfManagerBlock+0x44 and in the volume at 0x1F84.
  * Returns 0x1000 on that result, -1 on other non-zero results, or 0 on zero. */
