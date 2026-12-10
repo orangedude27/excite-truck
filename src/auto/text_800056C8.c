@@ -406,7 +406,7 @@ void fn_80005B70(void) {
     extern s32 *__AXFXGetLfoSinTable_801769CC(void);
     extern void *getContestSlotEntry(s32);
     extern void drawUiLabel(const char *, s32);
-    extern f32 lbl_80560120;
+    extern f32 kPaHintWindowSeconds;
     char message[0x20];
     f32 targetTime, currentTime;
     void *object;
@@ -416,7 +416,7 @@ void fn_80005B70(void) {
         targetTime = ((LfoValue *)object)->getValue((char *)base + 0x24);
         currentTime = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
         if (currentTime > targetTime) {
-            if (currentTime - targetTime < lbl_80560120)
+            if (currentTime - targetTime < kPaHintWindowSeconds)
                 drawUiLabel((char *)base + 0x38, 0);
         } else {
             sprintf(message, (char *)base + 0x4C, targetTime - currentTime);
