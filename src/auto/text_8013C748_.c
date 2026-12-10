@@ -37,7 +37,7 @@ void fn_8013C748(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Finds the 12-byte registry entry in lbl_8032C478 whose name matches (case-insensitive), returning a pointer to the entry (or the null terminator entry if not found). */
-void *fn_8013C770(const char *name) {
+void *findCarClassEntryByName(const char *name) {
     int *entry;
 
     entry = (int *)&lbl_8032C478;
@@ -94,7 +94,7 @@ void *getCarClassEntry(int classType) {
 extern "C" int getValueFile(int);
 extern "C" void Abend_Panic(int, ...);
 extern "C" void fn_8013C748(void);
-extern "C" void *fn_8013C770(const char *);
+extern "C" void *findCarClassEntryByName(const char *);
 extern "C" char lbl_8032C4C0[];
 extern "C" char lbl_8032C4D0[];
 extern "C" int lbl_8055E188;
@@ -118,7 +118,7 @@ extern "C" void loadCarClassObjects(void) {
     goto report_error;
 loop_body:
     objectName = managerObject->name();
-    registryEntry = fn_8013C770(objectName);
+    registryEntry = findCarClassEntryByName(objectName);
     if (*(int *)((char *)registryEntry + 4) != 6) {
         *(void **)((char *)registryEntry + 8) = managerObject;
     }
@@ -144,7 +144,7 @@ void fn_8013C8B8(void) {
     CarClassManager = 0;
 }
 #pragma dont_inline off
-void *fn_8013C770();
+void *findCarClassEntryByName();
 __declspec(section ".sdata") extern char strChassisMemberKey[];
 int stricmp(const char *, const char *);
 #pragma push
@@ -213,8 +213,8 @@ extern "C" int findChassisClassType(const char *chassisName) {
 #pragma scheduling on
 #pragma pop
 int fn_8013C9A4(void) {
-    /* Return the class-type field (+4) of the car-class registry entry found by fn_8013C770. */
-    void *entry = fn_8013C770();
+    /* Return the class-type field (+4) of the car-class registry entry found by findCarClassEntryByName. */
+    void *entry = findCarClassEntryByName();
     return *(int *)((char *)entry + 4);
 }
 
