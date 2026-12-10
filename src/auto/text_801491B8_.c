@@ -6594,7 +6594,7 @@ extern "C" void fn_8014FB7C(void *arg0) {
 }
 extern "C" f32 lbl_8055E24C;
 extern "C" f32 lbl_805616D4, lbl_805616D8, lbl_805616DC;
-extern "C" s32 lbl_80559F88;
+extern "C" s32 sBound0Key;
 extern "C" void *sTriggerTag;
 extern "C" void *lbl_80559F90;
 extern "C" f32 lbl_80559EB4;
@@ -6674,7 +6674,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
         lfo = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
         idx2 = 0;
         while ((e2 = ((LfoObj *)lfo)->get(idx2)) != 0) {
-            if (((Entry *)e2)->has(&lbl_80559F88) != 0) {
+            if (((Entry *)e2)->has(&sBound0Key) != 0) {
                 s32 sp8;
                 void *alloc = (void *)operatorNew(0xD4, &sTriggerTag);
                 if (alloc != 0) alloc = fn_8015011C(alloc, e2);
