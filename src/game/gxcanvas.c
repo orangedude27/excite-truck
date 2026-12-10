@@ -854,7 +854,8 @@ loop_3:
 
 extern const char lbl_8034B100[];
 #pragma push
-#pragma scheduling 603
+#pragma processor 750
+#pragma scheduling 750
 void fn_802C3F00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 sp1C, sp18, sp14, sp10, spC, sp8;
     u8 *sourceObj, *targetObj;
