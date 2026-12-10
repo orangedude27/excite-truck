@@ -10185,32 +10185,38 @@ static inline s32 CopyBaseName(u8 *out, const u8 *in) {
     }
     return last;
 }
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *__restrict out, u8 *__restrict in, u8 flags) {
-    s32 last = -1;
-    s32 ext;
+extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *__restrict short_name, u8 *__restrict pDirEntry, u8 attr) {
+    s8 *__restrict dst = (s8 *__restrict)short_name;
     s32 i;
-    u8 c;
+    s32 nLen;
+
+    i = 0;
+    nLen = -1;
     for (i = 0; i < 8; i++) {
-        c = in[i];
-        out[i] = c;
-        if (c != ' ') last = i;
-    }
-    out += last + 1;
-    ext = 7;
-    if ((u32)in[8] != ' ') {
-        ext = 8;
-        if ((u32)*(volatile u8*)&in[9] != ' ') {
-            ext = 9;
-            if ((u32)*(volatile u8*)&in[10] != ' ') ext = 10;
+        dst[i] = pDirEntry[i];
+        if ((s32)dst[i] != ' ') {
+            nLen = i;
         }
     }
-    if (ext > 7) {
-        if ((flags & 8) == 0) {
-            *out++ = '.';
+
+    dst += (nLen += 1);
+
+    nLen = 7;
+    for (i = 8; i < 11; i++) {
+        if ((u32)pDirEntry[i] != ' ') {
+            nLen = i;
         }
-        for (i = 8; i <= ext; i++) *out++ = in[i];
     }
-    *out = 0;
+
+    if (nLen > 7) {
+        if ((attr & 8) == 0) {
+            *dst++ = '.';
+        }
+        for (i = 8; i <= nLen; i++) {
+            *dst++ = pDirEntry[i];
+        }
+    }
+    *dst = '\0';
     return (RET_fn_800B3BEC)0;
 }
 
