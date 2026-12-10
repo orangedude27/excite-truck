@@ -12240,7 +12240,7 @@ extern "C" s32 fn_800B73BC(s32);
 
 #pragma dont_inline on
 /* Attaches/mounts a NULL-terminated list of VF drivers (VFiPFDRV_Attach). Optional context at +0x50 is passed as the third argument; on empty list sets vfManagerBlock+0x40 (last error) to 10 and returns fn_800B73BC(result). */
-extern "C" void fn_800B7408(s32* drivers, void* context) {
+extern "C" void attachVfDrivers(s32* drivers, void* context) {
     extern s32 VFiPFDRV_Attach(void*, void*, s32);
     extern s32 fn_800B73BC(s32);
     extern s32 vfManagerBlock[];
@@ -12490,7 +12490,7 @@ extern "C" s32 fn_800BA404(void);
     s32 status;
     /* Dispatches a VF/NAND drive request (arg0 selects the operation) for the drive
      * context in arg3: validates inputs, resolves a handle for ops 0-2, submits it
-     * via fn_800B7408 (copying extra info when arg0==2), and updates the per-drive
+     * via attachVfDrivers (copying extra info when arg0==2), and updates the per-drive
      * handle/id tables indexed by the drive letter at arg3+8. */
     if (operation >= 4) return -2;
     if (drive == 0) return -2;
@@ -12507,9 +12507,9 @@ extern "C" s32 fn_800BA404(void);
         req.extra = extraInfo;
     }
     if (operation == 2) {
-        status = ((s32 (*)(void*, void*))fn_800B7408)(req.list, req.info);
+        status = ((s32 (*)(void*, void*))attachVfDrivers)(req.list, req.info);
     } else {
-        status = ((s32 (*)(void*, void*))fn_800B7408)(req.list, 0);
+        status = ((s32 (*)(void*, void*))attachVfDrivers)(req.list, 0);
     }
     if (status) return -1;
     s32 driveIndex = *(s8*)((u8*)drive + 8) - 0x41;
