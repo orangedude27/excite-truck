@@ -439,7 +439,7 @@ void gxReportGPStatus(void) {
     }
 }
 #pragma scheduling invalid_target
-/* Per-frame GX hang watchdog; calls gxReportGPStatus and OSPanic if the GP stalls. */ void gxWatchForHang(void) {
+/* Per-frame GX hang watchdog: if the GP stays busy on the same GX thread for 10 consecutive checks, report GP status and panic with the high-watermark hang warning. */ /* Per-frame GX hang watchdog; calls gxReportGPStatus and OSPanic if the GP stalls. */ void gxWatchForHang(void) {
     /* GX hang watchdog: when the GP stays busy on the same GX thread for ten
      * consecutive checks, dump GP status and panic with a hang warning. */
     extern void GXGetGPStatus(char *, char *, char *, char *, char *);
