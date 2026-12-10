@@ -1971,31 +1971,36 @@ s32 fn_80007A84(s32 object, s32 shouldDestroy) {
 }
 
 #pragma cplusplus on
-extern "C" void initResultsOverlay(void *arg0) {
-    class Obj {
+/* ResultsOverlay init (vtable slot 0x1C of lbl_802FB478): calls v5 (fn_800060A0) to
+ * clear the DSP-init flag and the overlay's state word, picks a display mode from the
+ * session's player count (3 with more than one player) or the scene-state word (2 for
+ * scenes 0x180201/0x180302/0x180303/0x180304, else 1), clears the field at +0x8, sets
+ * the field at +0x10 when stats are not accessible (fn_801CB8FC), and marks the DSP
+ * initialized again. */
+extern "C" void initResultsOverlay(void *self) {
+    class OverlayVTable {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
+        virtual void destroy(s32);      /* +0x08: fn_800079F0 */
+        virtual void noop();            /* +0x0C: fn_800060B4 */
+        virtual void v2();              /* +0x10 */
+        virtual void v3();              /* +0x14 */
+        virtual void v4();              /* +0x18 */
+        virtual void resetDspInit();    /* +0x1C: fn_800060A0 */
     };
-    s32 temp_r3;
-    u32 temp_r0;
+    s32 sceneWord;
+    u32 sceneDelta;
 
-    /* Initialize object state from game mode/id and global flags, and set lbl_8055D340[1]. */
-    ((Obj *)arg0)->v5();
-    temp_r3 = ((s32 *)getSceneState())[1];
-    if (((s32 *)lbl_8055D350)[5] > 1) ((s32 *)arg0)[1] = 3;
+    ((OverlayVTable *)self)->resetDspInit();
+    sceneWord = ((s32 *)getSceneState())[1];
+    if (((s32 *)lbl_8055D350)[5] > 1) ((s32 *)self)[1] = 3;
     else {
-        temp_r0 = temp_r3 + 0xFFE80000;
-        if (temp_r0 == 0x302 || temp_r0 == 0x303 || temp_r0 == 0x304 || temp_r0 == 0x201) ((s32 *)arg0)[1] = 2;
-        else ((s32 *)arg0)[1] = 1;
+        sceneDelta = sceneWord + 0xFFE80000;
+        if (sceneDelta == 0x302 || sceneDelta == 0x303 || sceneDelta == 0x304 || sceneDelta == 0x201) ((s32 *)self)[1] = 2;
+        else ((s32 *)self)[1] = 1;
     }
-    ((s32 *)arg0)[2] = 0;
-    ((s32 *)arg0)[4] = 0;
-    if (fn_801CB8FC() == 0) ((s32 *)arg0)[4] = 1;
+    ((s32 *)self)[2] = 0;
+    ((s32 *)self)[4] = 0;
+    if (fn_801CB8FC() == 0) ((s32 *)self)[4] = 1;
     lbl_8055D340[1] = 1;
 }
 #pragma cplusplus off
