@@ -476,37 +476,37 @@ void *fn_802B1138(const char *name) {
 }
 #pragma optimize_for_size on
 #pragma dont_inline on
-void initMaterialRenderState(void *arg0) {
-    int *p;
-    int i;
-    int found;
+/* Reset terrain-material render state at course load: clear the gmat/wmap triangle counters, allocate the material display-list buffer, reset the block pool, clear the 13-entry batch table, and set the special-render flag when the material id is -2 or the map is a soft-water/crystal map. */ void initMaterialRenderState(void *materialState) {
+    int *batchTable;
+    int batchIndex;
+    int specialMode;
 
     /* Initialize global state and object fields, clear a 13-entry table, and set a flag based on id/conditions. */
     lbl_8055F99C = 0;
     lbl_8055F998 = 0;
-    ((int *)arg0)[0x318 / 4] = ((int (*)(int))fn_802CFFA0)(0x24000);
-    ((int *)arg0)[0x320 / 4] = 0x3000;
-    ((int *)arg0)[0x31c / 4] = 0;
+    ((int *)materialState)[0x318 / 4] = ((int (*)(int))fn_802CFFA0)(0x24000);
+    ((int *)materialState)[0x320 / 4] = 0x3000;
+    ((int *)materialState)[0x31c / 4] = 0;
     fn_802BAFA0();
     fn_802B0904();
 
-    p = (int *)arg0;
-    for (i = 0; i < 13; i++) {
-        ((int *)((char *)p + 0x934))[0] = 0;
-        ((int *)((char *)p + 0x934))[1] = 0;
-        ((int *)((char *)p + 0x934))[2] = 0;
-        ((int *)((char *)p + 0x934))[3] = 0;
-        ((int *)((char *)p + 0x934))[4] = 0;
-        p = (int *)((char *)p + 0x14);
+    batchTable = (int *)materialState;
+    for (batchIndex = 0; batchIndex < 13; batchIndex++) {
+        ((int *)((char *)batchTable + 0x934))[0] = 0;
+        ((int *)((char *)batchTable + 0x934))[1] = 0;
+        ((int *)((char *)batchTable + 0x934))[2] = 0;
+        ((int *)((char *)batchTable + 0x934))[3] = 0;
+        ((int *)((char *)batchTable + 0x934))[4] = 0;
+        batchTable = (int *)((char *)batchTable + 0x14);
     }
 
-    found = 0;
-    ((int *)arg0)[0xa38 / 4] = 0;
-    ((int *)arg0)[0x328 / 4] = 0;
-    if (((int *)arg0)[1] == -2 || ((int (*)(void))isSoftWaterMapPresent)() != 0 || ((int (*)(void))fn_802B05EC)() != 0) {
-        found = 1;
+    specialMode = 0;
+    ((int *)materialState)[0xa38 / 4] = 0;
+    ((int *)materialState)[0x328 / 4] = 0;
+    if (((int *)materialState)[1] == -2 || ((int (*)(void))isSoftWaterMapPresent)() != 0 || ((int (*)(void))fn_802B05EC)() != 0) {
+        specialMode = 1;
     }
-    ((char *)arg0)[1] = (char)found;
+    ((char *)materialState)[1] = (char)specialMode;
 }
 #pragma dont_inline reset
 #pragma optimize_for_size off
