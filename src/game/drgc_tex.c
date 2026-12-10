@@ -14,7 +14,7 @@ extern double lbl_80565020;
 extern void GXInitTexObjFilter(void *, int, int);
 extern void GXInitTexObjWrapMode(void *, int, int);
 extern unsigned int gGxPrevDrawSyncCount;
-extern void *lbl_8055FE1C;
+extern void *gEnvMapTexRecord;
 extern void *lbl_8055FE20;
 extern void gxDrawSyncAlarm(void);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -970,8 +970,8 @@ void fn_802D8FB4(void *texObj) {
     if (gActiveTexRecord == texObj) {
         gActiveTexRecord = 0;
     }
-    if (lbl_8055FE1C == texObj) {
-        lbl_8055FE1C = 0;
+    if (gEnvMapTexRecord == texObj) {
+        gEnvMapTexRecord = 0;
     }
     if (lbl_8055FE20 == texObj) {
         lbl_8055FE20 = 0;
@@ -979,7 +979,7 @@ void fn_802D8FB4(void *texObj) {
 }
 
 extern unsigned int gGxPrevDrawSyncCount;
-extern void *lbl_8055FE1C;
+extern void *gEnvMapTexRecord;
 extern void *lbl_8055FE20;
 extern void gxDrawSyncAlarm(void);
 
@@ -1032,7 +1032,7 @@ extern unsigned int gGxDrawSyncCount;
     gRenderRequest[8] = *(volatile unsigned char *)(tex + 0xCC);
 }
 
-extern void *lbl_8055FE1C;
+extern void *gEnvMapTexRecord;
 extern void *lbl_8055FE20;
 extern char lbl_8034C5F0[];
 extern char lbl_8034C620[];
@@ -1047,16 +1047,16 @@ extern void fn_802D78D4(void *, void *, unsigned int, unsigned int);
 extern void GXInvalidateTexAll(void);
 extern void fn_802D9230(void *);
 /* Re-apply the active environment-map texture after a GX state reset: rebind
- * the cached record lbl_8055FE1C through fn_802D9230 to reload its GX slots. */
+ * the cached record gEnvMapTexRecord through fn_802D9230 to reload its GX slots. */
 void fn_802D92B0(void) {
-    fn_802D9230(lbl_8055FE1C);
+    fn_802D9230(gEnvMapTexRecord);
 }
 /* Cache a drgc texture record as the active environment map, warn if it has a
  * CLUT, bind its primary and optional alpha GXTexObjs to TEX2/TEX4, and flag the
  * alpha stage in the render request block. */
 void fn_802D9230(void *texRecord) {
     DrTexRecord *record;
-    lbl_8055FE1C = texRecord;
+    gEnvMapTexRecord = texRecord;
     if (((DrTexRecord *)texRecord)->rgbClut != 0) Abend_Panic(lbl_8034C5F0, texRecord);
     record = (DrTexRecord *)texRecord;
     GXLoadTexObj(record->texObj, DRTEXMAP_ENV);
@@ -1365,7 +1365,7 @@ void fn_802D8D1C(void) {
 
     gBoundTexObj = 0;
     lbl_8055FE20 = 0;
-    lbl_8055FE1C = 0;
+    gEnvMapTexRecord = 0;
     gActiveTexRecord = 0;
     sDrTexRecordPool = operatorNewArray((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &lbl_8034C5B8);
 

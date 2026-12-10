@@ -105,7 +105,7 @@ extern unsigned char gAlphaCompareRef;
 extern void GXSetAlphaCompare(int, unsigned char, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern int lbl_802FACB0[6];
-extern void *lbl_8055FE1C;
+extern void *gEnvMapTexRecord;
 extern unsigned char gZQueryPool[];
 extern char sVisQueryStillInUseMsg[];
 extern void fn_802D2ED8(int, int);
@@ -975,7 +975,7 @@ void fn_802CF850(void) {
     fn_802CFF5C((void *)0x17);
     fn_802CFF50();
     setRequestedBlendMode(lbl_8055FD0A);
-    if ((int)lbl_8055FE1C != 0) fn_802D9230();
+    if ((int)gEnvMapTexRecord != 0) fn_802D9230();
     if (lbl_8055FE20 != 0) setLightmapTexture();
     lbl_8055FDB4 = 0;
 }
@@ -3153,11 +3153,11 @@ void *gxGetIndirectTexObj(void) {
 }
 
 #pragma dont_inline on
-/* Return the GXTexObj at +0x24 of the global GX state block held in lbl_8055FE1C;
+/* Return the GXTexObj at +0x24 of the global GX state block held in gEnvMapTexRecord;
  * the caller loads it as the indirect texture (GXLoadTexObj, map 6). */
 void* fn_802D30F0(void) {
     struct { char pad[0x24]; char texObj; } *state;
-    state = lbl_8055FE1C;
+    state = gEnvMapTexRecord;
     return &state->texObj;
 }
 #pragma dont_inline off
@@ -3292,7 +3292,7 @@ extern void GXSetTevOp(int, int);
         texCoord += 1;
     } while (texCoord < 4);
     gxDisableIndirectTexturing();
-    if (lbl_8055FE1C != 0) fn_802D92B0();
+    if (gEnvMapTexRecord != 0) fn_802D92B0();
     GXSetTevOrder(0, 0, 0, 4);
     GXSetTevOp(0, 0);
     GXSetCurrentMtx(0);
