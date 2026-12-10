@@ -894,13 +894,13 @@ extern "C" s32 fn_801F85DC(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void *lbl_8055B2F8;
+extern "C" void *sSoundDITag;
 extern u8 lbl_8033B3F0[];
 #pragma scheduling invalid_target
 extern "C" void *createSoundDI(void) {
     /* Allocate and initialize a SoundDI object (0x10C bytes): set initial/final vtables,
      * default fields, fill the first 0x30 bytes with 0x61, and mark index -1. */
-    F92Obj *obj = (F92Obj *)operatorNew(0x10C, &lbl_8055B2F8);
+    F92Obj *obj = (F92Obj *)operatorNew(0x10C, &sSoundDITag);
     if (obj) {
         f32 b = lbl_80563000;
         f32 a = gZero;
