@@ -673,6 +673,9 @@ void fn_801DCE10(void) {
 
 #pragma push
 #pragma scheduling invalid_target
+/* Resolve a world point to the ground surface: clear the caller's ground-index
+ * field, sample the height and terrain type at (x, z), and return the resolved
+ * (x, ground height, z) in outPos. */
 int resolveGroundSurface(short *groundIndex, const float *queryPos, float *outPos, int outNormal, int *outType) {
     float height;
     int type;
@@ -682,16 +685,13 @@ int resolveGroundSurface(short *groundIndex, const float *queryPos, float *outPo
     float outHeight;
     float outZ;
 
-    /* Resolve a world point to the ground surface: clear the caller's ground-index
-     * field, sample the height and terrain type at (x, z), and return the resolved
-     * (x, ground height, z) in outPos. */
     if (groundIndex != 0) {
         *groundIndex = 0;
     }
     type = 0xFF;
     worldX = queryPos[0];
     worldZ = queryPos[2];
-    if (((int (*)(float *, int *, short *, int, float, float))sampleGroundHeight)((float *)&height, &type, groundIndex, outNormal, worldX, worldZ) != 0) {
+    if (sampleGroundHeight(&height, &type, groundIndex, (float *)outNormal, worldX, worldZ) != 0) {
         if (outType != 0) {
             *outType = type;
         }
