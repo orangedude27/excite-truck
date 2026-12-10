@@ -101,7 +101,7 @@ void fn_8024477C(void *arg0) {
 }
 
 extern int lbl_80342E28[];
-__declspec(section ".sdata") extern float lbl_805637F0;
+__declspec(section ".sdata") extern float sFadeOne;
 __declspec(section ".sdata") extern float lbl_805637F4;
 __declspec(section ".sdata") extern double lbl_805637F8;
 
@@ -131,7 +131,7 @@ void updateRaceMusicFade(void *fadeState) {
     float blend;
     elapsedMs = KERNEL_GetTimeMs() - *(int *)((char *)fadeState + 0x20);
     blend = lbl_805637F4;
-    factor = lbl_805637F0 - ((float)elapsedMs / (float)*(int *)((char *)fadeState + 0x24));
+    factor = sFadeOne - ((float)elapsedMs / (float)*(int *)((char *)fadeState + 0x24));
     blend = blend > factor ? blend : factor;
     setMusicVolumeSetting(*(float *)((char *)fadeState + 0x28) * blend);
     if (elapsedMs > *(int *)((char *)fadeState + 0x24) && HomeMenu_isActive() == 0) {
