@@ -101,7 +101,7 @@ extern s32 lbl_8055E828;
 extern s32 lbl_8055E81C;
 extern s32 lbl_8055E820;
 extern s32 sSelectedSlot;
-extern char lbl_8055E838;
+extern char sConsoleTextActive;
 extern u8 sDebugTimelineFlag;
 extern u8 sSampleMusicFlag;
 extern u8 *lbl_8055E86C;
@@ -3286,7 +3286,7 @@ int fn_801C957C(int enabled)
         table = (u8 *)lbl_80337474;
         table[sSelectedSlot] = 0xFF;
     }
-    lbl_8055E838 = enabled;
+    sConsoleTextActive = enabled;
     return (int)table;
 }
 
@@ -3436,7 +3436,7 @@ void resetTypeTableSelection(void) {
             }
         }
     }
-    lbl_8055E838 = 0;
+    sConsoleTextActive = 0;
 }
 #pragma scheduling on
 /* Tail-call wrapper that forwards to fn_801C9444. */
@@ -3922,7 +3922,7 @@ void fn_801CA67C(void)
             ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x190, y, itemText, lbl_8055E820 == i ? -0x100 : -1);
             y += lineHeight + 6;
         }
-        if ((u8) lbl_8055E838 != 0) {
+        if ((u8) sConsoleTextActive != 0) {
             drawScreenRect(0xc8, 0xc8, 0x190, lineHeight + 0xd4, lbl_8055E7DC);
             sprintf(buffer, lbl_8055AB28, consoleLine);
             ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xce, 0xce, buffer, -1);
@@ -4034,7 +4034,7 @@ void fn_801C9514(void);
  * overlay itself is fn_801CA67C and its help text the "%c - ..." strings of the
  * lbl_80336B00 pool from +0xE50 ("Un/Pause", "Restart", "Change Cam",
  * "+0.1 Secs", "Save", "Hide", "[ and ] Scroll"). */
-#define sTextInputActive  lbl_8055E838 /* a console text field is being typed into */
+#define sTextInputActive  sConsoleTextActive /* a console text field is being typed into */
 #define sOverlayHidden    lbl_8055E7E0 /* 'h': overlay shows only "HIDDEN ('H')" */
 #define sRestartRequested lbl_8055E7E1 /* 'r': interlude restart was asked for */
 #define sFreeCamera       lbl_8055E80C /* 'c': interlude stops driving the camera */
