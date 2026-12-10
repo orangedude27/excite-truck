@@ -1692,20 +1692,22 @@ int queueInputEvent(int slotId, int eventType, int param) {
     return table[slotId][1]++;
 }
 
-typedef struct {
+#pragma push
+#pragma cplusplus on
+struct StateSub16 {
     int a;
     int b;
     int c;
     int d;
-} StateSub16;
+};
 
-typedef struct {
+struct StateSub20 {
     int a;
     int b;
     float c;
     float d;
     float e;
-} StateSub20;
+};
 
 static StateSub16 s_fn80179824_sub0;
 static int s_fn80179824_events[4][2];
@@ -1713,6 +1715,7 @@ static StateSub20 s_fn80179824_sub30;
 static float s_fn80179824_weights[0x29c / 4];
 static int s_fn80179824_vec1[0x1004 / 4];
 static int s_fn80179824_vec2[0x1004 / 4];
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
