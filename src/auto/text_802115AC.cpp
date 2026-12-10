@@ -672,24 +672,24 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 #pragma small_data on
 #pragma small_data off
-extern "C" void *findLayoutNode(void *arg0, const char *arg1, s32 arg2)
+/* Find a layout node entry by type and case-insensitive name (with or without a '#' prefix); stops at an empty entry (type 0x7B). */ extern "C" void *findLayoutNode(void *entries, const char *name, s32 type)
 {
   char buf[0x100];
-  if (arg1[0] == '#')
+  if (name[0] == '#')
   {
-    arg1++;
+    name++;
   }
-  sprintf(buf, hashNameFormat, arg1);
-  while (*((s32 *)(((char *)arg0) + 4)) != 0x7B)
+  sprintf(buf, hashNameFormat, name);
+  while (*((s32 *)(((char *)entries) + 4)) != 0x7B)
   {
-    if (*((s32 *)(((char *)arg0) + 4)) == arg2 && *((char **)arg0) != 0)
+    if (*((s32 *)(((char *)entries) + 4)) == type && *((char **)entries) != 0)
     {
-      if (stricmp(*((char **)arg0), arg1) == 0 || stricmp(*((char **)arg0), buf) == 0)
+      if (stricmp(*((char **)entries), name) == 0 || stricmp(*((char **)entries), buf) == 0)
       {
-        return arg0;
+        return entries;
       }
     }
-    arg0 = ((char *)arg0) + 0x14;
+    entries = ((char *)entries) + 0x14;
   }
   return 0;
 }
