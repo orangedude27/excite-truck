@@ -3109,7 +3109,7 @@ extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
 extern char STR_ON_RACINGLINE[];
-extern char lbl_8055A120;
+extern char STR_BOUND_FORMAT;
 extern char lbl_8055A128;
 extern float lbl_80561840;
 extern float lbl_8056186C;
@@ -3121,7 +3121,7 @@ extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
 extern char STR_ON_RACINGLINE[];
-extern char lbl_8055A120;
+extern char STR_BOUND_FORMAT;
 extern char lbl_8055A128;
 extern float lbl_80561840;
 extern float lbl_8056186C;
@@ -3173,7 +3173,7 @@ extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       i = 0;
       do
       {
-        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(bound, 0x10, (char *) (&lbl_8055A120), i);
+        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(bound, 0x10, (char *) (&STR_BOUND_FORMAT), i);
         Vec2_648 ret = ((Obj2_648 *) obj2)->o13(bound);
         p->x = ret.x;
         p->y = ret.y;
