@@ -625,7 +625,7 @@ s32 fn_802C5E7C(void *resource) {
     }
     return (s32)result;
 }
-void *fn_802C5EFC(int textureSlotId) {
+void *MRModel_FindDisplayNode(int textureSlotId) {
     /* Find the active model display node (refs != 0) whose texture-slot key0 matches textureSlotId; return the node or NULL. */
     int count = lbl_804C13A8[0];
     struct ModelDisplayNode *node = (struct ModelDisplayNode *)(unsigned long)lbl_804C13A8[2];
@@ -1732,7 +1732,7 @@ void MRModel_SubmitInstanceWithTexture(int arg0, const float *arg1, int arg2) {
     if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)inst + 4) + 0x1C), local.vector, &local.status, &local.scalar)) {
         if ((u8)gModelBatchActive != 0) {
             int i_a1;
-            node = fn_802C5EFC(a2);
+            node = MRModel_FindDisplayNode(a2);
             a1 = (const float *)fn_802D0514((void *)a1);
             for (i_a1 = 0; i_a1 < *(int *)entry; i_a1++) {
                 char *item = *(char **)((char *)entry + 4) + i_a1 * 0x10;
