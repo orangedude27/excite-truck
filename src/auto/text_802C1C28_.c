@@ -263,16 +263,12 @@ void fn_802C2138(void) {
 void fn_802B52B4(void *);
 #pragma dont_inline on
 void fn_802C217C(void) {
-#define roadOpacityTexHandle gRoadOpacityTexHandle
-#define roadOpacityTexture gRoadOpacityTexture
     /* RealName: ReleaseRoadOpacity - release the road opacity texture handle and
      * free the texture descriptor object, clearing the descriptor global. */
-    fn_802C20DC((int *)&roadOpacityTexHandle);
-    if (roadOpacityTexture == 0) return;
-    fn_802B52B4((void *)roadOpacityTexture);
-    roadOpacityTexture = 0;
-#undef roadOpacityTexHandle
-#undef roadOpacityTexture
+    fn_802C20DC((int *)&gRoadOpacityTexHandle);
+    if (gRoadOpacityTexture == 0) return;
+    fn_802B52B4((void *)gRoadOpacityTexture);
+    gRoadOpacityTexture = 0;
 }
 #pragma dont_inline reset
 void* fn_802C21B8(void) {
