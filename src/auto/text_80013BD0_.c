@@ -66,7 +66,7 @@ extern void formatTenthsTime(void *, s32, f32);
 typedef struct { char pad0[4]; int f4; char pad8[4]; void *fC; char pad10[0x20]; void *f30; } State148;
 f32 fn_80013D60(f32);
 void updateLapInfoHudDisplay(void *);
-s32 fn_800151DC(void *);
+s32 drawRaceWarnings(void *);
 void drawRaceStandings(void);
 void drawCountsHud(void *);
 s32 fn_80016214(void);
@@ -967,7 +967,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 /* The speed warning of fn_80016214 only runs while no lap or reset
                  * warning is on screen. */
                 s32 warning = 0;
-                if ((gSession->hudMask & (HUD_WRONGWAY | HUD_RESETWARN)) && fn_800151DC(overlay) != 0) {
+                if ((gSession->hudMask & (HUD_WRONGWAY | HUD_RESETWARN)) && drawRaceWarnings(overlay) != 0) {
                     warning = 1;
                 }
                 if (getRacePhase() == 1 && warning == 0) {
@@ -1010,7 +1010,7 @@ s32 fn_800151D4(void) { return 1; }
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_800151DC(void *arg0) {
+extern "C" s32 drawRaceWarnings(void *arg0) {
     class Obj {
     public:
         virtual void v0();
