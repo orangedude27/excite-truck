@@ -179,7 +179,7 @@ extern "C" void *fn_801A538C(void *self, int shouldDelete) {
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void fn_801A5434(void *arg0) {
+extern "C" void checkTruckGroundContact(void *arg0) {
     /* Periodically validate this object's position and notify via v41 if stuck. */
     class Obj {
     public:
@@ -252,7 +252,7 @@ extern "C" void fn_801A5434(void *arg0) {
     }
 }
 extern "C" void fn_80186DE4(void);
-extern "C" void fn_801A5434(void *);
+extern "C" void checkTruckGroundContact(void *);
 extern "C" void applyWallContactImpulse(void *, void *, float *);
 extern "C" void fn_801A61B0(void *, void *, float);
 extern unsigned char lbl_8055A518;
@@ -260,7 +260,7 @@ extern unsigned char lbl_8055A518;
 #pragma scheduling invalid_target
 extern "C" void truckUpdate(void *carPtr) {
     /* Per-frame truck update: fn_80186DE4 is a tail-call wrapper for
-     * applyWaveAnimationOffsets and fn_801A5434 is the stuck check, then the
+     * applyWaveAnimationOffsets and checkTruckGroundContact is the stuck check, then the
      * subobject at +0x270C is notified (vtable slot 0x2C).  When the truck's
      * +0x2710 flag and the global lbl_8055A518 are both set, the +0x270 record
      * object is asked for its info (vtable slot 0x1C) and the hop state machine
@@ -282,7 +282,7 @@ extern "C" void truckUpdate(void *carPtr) {
     unsigned int i;
     char *car = (char *)carPtr;
     fn_80186DE4();
-    fn_801A5434(carPtr);
+    checkTruckGroundContact(carPtr);
     ((SubobjectVTable *)*(void **)(car + 0x270C))->f9();
     if (*(unsigned char *)(car + 0x2710) != 0 && lbl_8055A518 != 0) {
         info = ((RecordSource *)*(void **)(car + 0x270))->getInfo();
