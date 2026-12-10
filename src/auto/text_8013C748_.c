@@ -13,7 +13,7 @@ public:
 #pragma cplusplus off
 // split_file divides it into the game's real files (file_status shows its range).
 
-void *fn_8013C7D0();
+void *findCarClassEntryByType();
 
 extern int lbl_8055E188;
 void releaseValueFile(int);
@@ -62,7 +62,7 @@ done:
 /* Find the car-class registry entry in lbl_8032C478 whose class-type field (+4)
  * equals classType. Returns a pointer to the matching 12-byte entry, or to the
  * zero-terminator entry when no type matches. */
-void *fn_8013C7D0(classType)
+void *findCarClassEntryByType(classType)
 int classType;
 {
     int *classEntry;
@@ -83,11 +83,11 @@ done:
 #pragma scheduling on
 #pragma dont_inline off
 
-/* Wrapper around the car-class registry lookup by class type (fn_8013C7D0):
+/* Wrapper around the car-class registry lookup by class type (findCarClassEntryByType):
  * the class type arrives in r3 and the matching 12-byte entry pointer leaves
  * in r3, so this is a plain tail call. */
 void *getCarClassEntry(int classType) {
-    return fn_8013C7D0(classType);
+    return findCarClassEntryByType(classType);
 }
 
 #pragma cplusplus on
