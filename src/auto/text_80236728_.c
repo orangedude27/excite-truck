@@ -849,17 +849,17 @@ extern void *operatorNew(int, char *);
 char *constructUiAnimeNode(void) {
     /* Allocate and initialize a 0x34-byte AnimeSetStack node. */
     char *node = operatorNew(0x34, lbl_8034094C);
-    int *field24;
-    int index;
+    int *next;
+    int i;
 
-    for (index = 0; index < 0x21; index++) {
-        node[index] = 0;
+    for (i = 0; i < 0x21; i++) {
+        node[i] = 0;
     }
 
     *((int *)(node + 0x28)) = 0;
     *((int *)(node + 0x2c)) = 0;
-    field24 = (int *)(node + 0x24);
-    *field24 = 0;
+    next = (int *)(node + 0x24);
+    *next = 0;
     return node;
 }
   
