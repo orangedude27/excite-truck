@@ -2683,7 +2683,10 @@ extern "C" s32 fn_800B73E4(s32 status) {
 extern "C" s32 vfStatusToMask(s32);
 
 #pragma dont_inline on
-/* Attaches/mounts a NULL-terminated list of VF drivers (VFiPFDRV_Attach). Optional context at +0x50 is passed as the third argument; on empty list sets vfManagerBlock+0x40 (last error) to 10 and returns vfStatusToMask(result). */
+/* Attach and mount a NULL-terminated list of VF drivers (VFiPFDRV_Attach). The optional
+   context at +0x50 supplies the driver index when given. On an empty list, records last
+   error 10 in vfManagerBlock+0x40; the final/per-driver status is folded into a 0/-1 mask
+   by vfStatusToMask. On the first failed attach it reports and returns early. */
 extern "C" void attachVfDrivers(s32* drivers, void* context) {
     extern s32 VFiPFDRV_Attach(void*, void*, s32);
     extern s32 vfStatusToMask(s32);
