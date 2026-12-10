@@ -63,30 +63,21 @@ static inline void xf_mtx(f32 *out, f32 *in, const f32 *m) {
     } else {
         {
             f32 m3 = m[3];
-            f32 y0 = in[1] * m3;
             f32 m0 = m[0];
-            f32 x0 = in[0] * m0;
             f32 m6 = m[6];
-            f32 z0 = in[2] * m6;
-            out[0] = z0 + (x0 + y0);
+            out[0] = in[2] * m6 + (in[0] * m0 + in[1] * m3);
         }
         {
             f32 m4 = m[4];
-            f32 y1 = in[1] * m4;
             f32 m1 = m[1];
-            f32 x1 = in[0] * m1;
             f32 m7 = m[7];
-            f32 z1 = in[2] * m7;
-            out[1] = z1 + (x1 + y1);
+            out[1] = in[2] * m7 + (in[0] * m1 + in[1] * m4);
         }
         {
             f32 m5 = m[5];
-            f32 y2 = in[1] * m5;
             f32 m2 = m[2];
-            f32 x2 = in[0] * m2;
             f32 m8 = m[8];
-            f32 z2 = in[2] * m8;
-            out[2] = z2 + (x2 + y2);
+            out[2] = in[2] * m8 + (in[0] * m2 + in[1] * m5);
         }
     }
 }
