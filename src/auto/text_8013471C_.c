@@ -614,7 +614,7 @@ s32 fn_80134F40(void) {
 }
 
 // Select an AX/effect factory implementation from global state/config, then allocate and construct an object with it.
-void *fn_80134F48(void) {
+void *createAiLocalCar(void) {
     void *factory = __AXFXGetLfoSinTable_801769CC();
     s32 useAltFactory = 0;
     void *result;
