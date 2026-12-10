@@ -1528,31 +1528,35 @@ FN_801F70D0_RETURN fn_801F70D0(void *arg0, int arg1) {
 extern void getWindVector(float *);
 #pragma push
 #pragma processor 750
-/* Apply the current wind force to each cloth entry, then step and draw it. */
+/* Wind/simulation pass over the fabric table (entry count at +0x120, entries 0x48
+ * bytes apart, filled by addManualFabric): apply the current wind to each entry,
+ * then step it, relax its distance constraints and re-pin its vertices. Unlike
+ * simulateClothGroup / simulateManualClothGroup there is no visibility culling and
+ * the wind is always applied. */
 void simulateFabricGroup(void *clothGroup) {
-    float sp[6];
-    float offset, scale;
-    void *entry;
-    int i;
+    float windVec[6];
+    float windOffset, windScale;
+    ClothEntry *cloth;
+    int index;
 
-    entry = clothGroup;
-    i = 0;
-    while (i < *(int *)((char *)clothGroup + 0x120)) {
-        float c, b, a;
-        scale = *(float *)((char *)entry + 0x40);
-        offset = *(float *)((char *)entry + 0x3C);
-        getWindVector(&sp[0]);
-        a = sp[0] * scale;
-        b = sp[1] * scale;
-        c = sp[2] * scale;
-        sp[3] = a;
-        sp[4] = b - offset;
-        sp[5] = c;
-        stepClothWithWind(entry, &sp[3], *(float *)((char *)entry + 0x44));
-        relaxClothConstraints(entry);
-        applyClothPins(entry);
-        entry = (char *)entry + 0x48;
-        i++;
+    cloth = (ClothEntry *)clothGroup;
+    index = 0;
+    while (index < *(int *)((char *)clothGroup + 0x120)) {
+        float dz, dy, dx;
+        windScale = cloth->windScale;
+        windOffset = cloth->windOffset;
+        getWindVector(windVec);
+        dx = windVec[0] * windScale;
+        dy = windVec[1] * windScale;
+        dz = windVec[2] * windScale;
+        windVec[3] = dx;
+        windVec[4] = dy - windOffset;
+        windVec[5] = dz;
+        stepClothWithWind(cloth, windVec + 3, cloth->windFactor);
+        relaxClothConstraints(cloth);
+        applyClothPins(cloth);
+        cloth = (ClothEntry *)((char *)cloth + 0x48);
+        index++;
     }
 }
 #pragma pop
