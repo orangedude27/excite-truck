@@ -1345,7 +1345,7 @@ extern const char lbl_802FDAD8[];
 
 /* Relocate a saved record pointer: add the statistics string archive's base address
  * (the first field of the descriptor pointed to by lbl_8055D5D0) to an archive-relative
- * offset. Used as the apply callback by applyTransformToStatRecords; inverse of fn_8001D474. */
+ * offset. Used as the apply callback by applyTransformToStatRecords; inverse of statPointerToArchiveOffset. */
 s32 statOffsetToArchivePointer(s32 offset) {
     return offset + *lbl_8055D5D0;
 }
@@ -1354,7 +1354,7 @@ s32 statOffsetToArchivePointer(s32 offset) {
  * base address (the first field of the descriptor pointed to by lbl_8055D5D0),
  * turning an in-memory archive pointer back into a relative offset before it is
  * written to the memory card. Inverse of statOffsetToArchivePointer. */
-s32 fn_8001D474(s32 pointer) {
+s32 statPointerToArchiveOffset(s32 pointer) {
     return pointer - *lbl_8055D5D0;
 }
 
@@ -1417,12 +1417,12 @@ void fn_8001D5D8(void) {
     relocateStatRecordPointers(statOffsetToArchivePointer);
 }
 
-extern s32 fn_8001D474(s32);
+extern s32 statPointerToArchiveOffset(s32);
 /* Before writing the Stat section to the memory card, subtract the string
    archive base from every stored record pointer, turning pointers into offsets. */
 void fn_8001D5E4(void) {
 #define sApplyFixupToSlots relocateStatRecordPointers
-#define sPointerToArchiveOffset fn_8001D474
+#define sPointerToArchiveOffset statPointerToArchiveOffset
     sApplyFixupToSlots(sPointerToArchiveOffset);
 #undef sPointerToArchiveOffset
 #undef sApplyFixupToSlots
