@@ -389,9 +389,13 @@ int resolveMenuEntry(const char *menuName)
     RestoreMenuFlag(&savedMenuActiveFlag);
     return 0;
 }
-/* Shutdown/reset sequence for game/menu subsystems during bootstrap teardown. */
-/* Shut down all game and menu subsystems during bootstrap teardown, calling each subsystem's reset/teardown routine in order. */ void ShutdownGameMenuSubsystems(void) {
+/* Shuts down all game/menu subsystems in order during bootstrap teardown: music, scene-callback
+   hooks, UI, stats/ident info, achievements, race/league tables, locale, save interface, and
+   finally the boot init-table resources. Pairs with InitGameMenuSubsystems. */
+void ShutdownGameMenuSubsystems(void) {
     stopMusic();
+    /* Scene-callback de-registration hooks (registered with callbacks in InitGameMenuSubsystems);
+       these are empty no-ops in this build. */
     fn_802E9880(0);
     fn_802E9884(0);
     fn_802E9878(0);
@@ -400,12 +404,12 @@ int resolveMenuEntry(const char *menuName)
     shutdownUiCompletely();
     shutdownTipsOverlay();
     roadSoundTeardownStub();
-    fn_802789B0();
+    fn_802789B0(); /* Empty teardown hook paired with init fn_802789A8 */
     shutdownUnlockManager();
     shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see fn_80019864) */
     raceResultsTeardownStub();
     zoneMasterTeardownStub();
-    fn_8000D7E4();
+    fn_8000D7E4(); /* Empty callback in the scene/menu shutdown chain */
     shutdownAchievementSystem();
     shutdownStatSystem();
     shutdownIdentInfoSystem();
@@ -422,7 +426,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownDrawAndTextureState();
     shutdownOptionsTable();
     ReleaseInitTableResources();
-    fn_8000D878();
+    fn_8000D878(); /* Empty callback paired with static-destructor registration */
 }
 
 /* One main-loop iteration: run startup services, dispatch to the mode selected by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, else the normal game loop), then run shutdown services. */ /* One iteration of the main application loop: run startup services, dispatch to the mode chosen by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, otherwise the normal game loop), then run shutdown services. */ void fn_80004E20(void) {
