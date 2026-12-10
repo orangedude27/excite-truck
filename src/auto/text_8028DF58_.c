@@ -64,7 +64,7 @@ typedef struct EfEffect {
     float invSqrtCount;      /* 0xAC: 1.0f / sqrtCount */
 } EfEffect;
 
-/* One of the nine emitter lists the effect sorter keeps at lbl_804B34B0
+/* One of the nine emitter lists the effect sorter keeps at gPrimaryEmitterList
  * (0x104 bytes each): up to 64 emitter pointers with the number held at
  * +0x100.  appendToList appends an emitter, fn_8028ED74 empties the list and
  * fn_8028EDA8 drops one by identity. */
@@ -109,7 +109,7 @@ extern float sEmitFullSpread;
 extern void fn_8028FB98(void *, int, float *, float);
 extern float lbl_8055F738;
 extern unsigned char lbl_8055F73C;
-extern int lbl_804B34B0;
+extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028EE28(void *);
@@ -189,7 +189,7 @@ void fn_8028E070(float time) {
 
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern int lbl_804B34B0;
+__declspec(section ".data") extern int gPrimaryEmitterList;
 #pragma scheduling invalid_target
 /* End a particle update pass: advance every effect in the primary emitter list by
  * the frame time, then disallow further particle adds. */
@@ -199,7 +199,7 @@ void fn_8028E080(void) {
     EfList *list;
     int *emitter;
     int i;
-    emitter = (int *)&lbl_804B34B0;
+    emitter = (int *)&gPrimaryEmitterList;
     list = (EfList *)emitter;
     gAllowParticleAdd = 0;
     i = 0;
@@ -215,9 +215,9 @@ test:
 }
 #pragma scheduling on
 void fn_8028DF58(void) {
-    char *base = (char *)&lbl_804B34B0;
+    char *base = (char *)&gPrimaryEmitterList;
     char *p = base;
-    fn_8028ED74(*(char (*)[0x104])&lbl_804B34B0);
+    fn_8028ED74(*(char (*)[0x104])&gPrimaryEmitterList);
     p += 0x104;
     fn_8028ED74(p);
     p += 0x104;
@@ -227,7 +227,7 @@ void fn_8028DF58(void) {
     lbl_8055F748 = 0;
 }
 void fn_8028E0F0(void) {
-    char* base = (char*)&lbl_804B34B0;
+    char* base = (char*)&gPrimaryEmitterList;
     do { fn_8028F5A4(); } while (0);
     fn_8028EE28(base + 0x208);
     fn_8028ED80(base + 0x104);
@@ -245,7 +245,7 @@ void fn_8028E138(void) {
     struct Table { int entries[64]; int count; } *list;
     int *emitter;
     int i;
-    emitter = (int *)&lbl_804B34B0;
+    emitter = (int *)&gPrimaryEmitterList;
     list = (struct Table *)emitter;
     lbl_8055F738 = 0.0f;
     i = 0;
@@ -281,7 +281,7 @@ void fn_8028E1D0(void) {
     struct Table { int entries[64]; int count; } *list;
     int *emitter;
     int i;
-    emitter = (int *)&lbl_804B34B0;
+    emitter = (int *)&gPrimaryEmitterList;
     list = (struct Table *)emitter;
     gAllowParticleAdd = 0;
     i = 0;
@@ -313,7 +313,7 @@ void drawEmittersByTexture(void) {
     savedState = fn_802C9A4C(lbl_80564420);
     currentSlot = *(int *)((char *)gCurrentEmitter + 0xa4);
     DrawList_ResetAndBeginMode2(currentSlot);
-    entry = &lbl_804B34B0;
+    entry = &gPrimaryEmitterList;
     base = entry;
     index = (int)(base - base);
     goto test;
@@ -342,7 +342,7 @@ int createParticleEffect(int initData, int postArg, int resourceId) {
         object = ((int (*)(int, int, int))fn_8028F7AC)(object, initData, resourceId);
     }
     appendToList(&lbl_804B35B4[0], object);
-    appendToList(&lbl_804B34B0, object);
+    appendToList(&gPrimaryEmitterList, object);
     noopPostCreateHook(postArg, object);
     return object;
 }
@@ -380,7 +380,7 @@ void fn_8028E398(int arg0) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" int emitterCache[];
-extern "C" int lbl_804B34B0;
+extern "C" int gPrimaryEmitterList;
 extern "C" char particleTableNotFound[];
 extern "C" int partmanAllocTag;
 extern "C" int textureResourceName;
@@ -428,7 +428,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
         emitter = fn_8028F7AC((void *)emitter, effectArgs, resourceId);
     }
     addCacheEntry(emitterCache, emitter, tableName);
-    appendToList(&lbl_804B34B0, emitter);
+    appendToList(&gPrimaryEmitterList, emitter);
     noopPostCreateHook((int)tableName, emitter);
     return emitter;
 }
@@ -440,7 +440,7 @@ extern int emitterCache[];
 void fn_8028E528(int emitter) {
     /* If the emitter is in the emitterCache pool, remove it from the global emitter list and destroy it. */
     if (fn_8028EF44(&emitterCache[0], (unsigned int)emitter) != 0) {
-        fn_8028EF44(&lbl_804B34B0, (unsigned int)emitter);
+        fn_8028EF44(&gPrimaryEmitterList, (unsigned int)emitter);
         fn_8028F858(emitter, 1);
     }
 }
@@ -2173,7 +2173,7 @@ unsigned char fn_80291720(void *object) {
 extern int lbl_8055F748;
 extern float lbl_8055F738;
 extern unsigned char lbl_8055F73C;
-extern int lbl_804B34B0;
+extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028F2EC();

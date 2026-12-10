@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_8055F730;
-extern unsigned char lbl_804B34B0[];
+extern unsigned char gPrimaryEmitterList[];
 extern char lbl_80349100[];
 extern void fn_8000D838(void *);
 
@@ -22,7 +22,7 @@ void fn_80291728(void) {
     volatile unsigned int *a;
     volatile unsigned int *b;
     volatile unsigned int *c;
-    p = lbl_804B34B0;
+    p = gPrimaryEmitterList;
     fn_8000D838(&lbl_8055F730);
     a = (volatile unsigned int *)p;
     a[64] = 0;
