@@ -1177,7 +1177,7 @@ void initInlineItemList(void *list) {
  * (gRingChallengeStrings + 0x20).  Its ring-set controller sub-object starts at +0x30
  * (constructed by constructRingSetController), so the fields below are that sub-object's
  * +0x18 .. +0x44; the same sub-object is what refreshRingSetMapMarker / resetRingSetModels /
- * fn_8016E06C / resetChallengeSetEntry are handed directly.
+ * activateSelectedRingSet / resetChallengeSetEntry are handed directly.
  *   +0x48  ring-set list: pointer to the array of 0x14-byte ring-set entries
  *   +0x50  map "mapgems.art" object the marker is drawn on
  *   +0x54  queue slot of the pending map marker, -1 when none (fn_8001B308 /
@@ -1478,7 +1478,7 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
 extern s32 fn_8016DD98(void *);
 extern s32 fn_8016DE08(void *);
 extern s32 fn_8016DE10(s32 *, s32);
-extern void fn_8016E06C(void *);
+extern void activateSelectedRingSet(void *);
 extern void resetRingSetModels(void *);
 extern void refreshRingSetMapMarker(void *);
 extern void fn_8016E118(void *);
@@ -1536,7 +1536,7 @@ extern void fn_8016E15C();
     fn_8016E118((u8 *) obj + 0x30);
     entryIdx = M2C_FIELD(obj, s32 *, 0x5C);
     if (entryIdx >= 0 && entryIdx < M2C_FIELD(obj, s32 *, 0x68)) {
-        fn_8016E06C((u8 *) obj + 0x30);
+        activateSelectedRingSet((u8 *) obj + 0x30);
         resetRingSetModels((u8 *) obj + 0x30);
         refreshRingSetMapMarker((u8 *) obj + 0x30);
     }
@@ -1702,7 +1702,7 @@ void resetRingSetModels(void *controller) {
 }
 
 #pragma scheduling invalid_target
-void fn_8016E06C(void *arg0) {
+void activateSelectedRingSet(void *arg0) {
     /* Activate the selected 0x14-byte item entry and enable each of its sub-handles. */
     u8 **baseSlot;
     s32 index = *(s32 *)((u8 *)arg0 + 0x2c);
@@ -3115,7 +3115,7 @@ extern "C" void fn_80170414(void *arg0) {
                             (*(s32 *)((char *)(arg0) + 0x5C)) = (s32) (temp_r4 + 1);
                             temp_r24 = fn_8016DD98((u8 *)arg0 + 0x30);
                             *(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) = temp_r24;
-                            fn_8016E06C((u8 *)arg0 + 0x30);
+                            activateSelectedRingSet((u8 *)arg0 + 0x30);
                         } else {
                             (*(u8 *)((char *)(arg0) + 0x78)) = 1U;
                             (*(u8 *)((char *)(arg0) + 0x79)) = 1U;
