@@ -2801,7 +2801,7 @@ extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
     f32 delta[3];
     void *cameraMatrix;
 
-    if (*(u32 *)((u8 *)model + 0x190) & 1) {
+    if (*(u32 *)((u8 *)model + 0x190) & OBS_OPT_FACING_TEST) {
         cameraMatrix = DrawList_getCurrentMatrix();
         posX = *(f32 *)((u8 *)matrix + 0x24);
         posY = *(f32 *)((u8 *)matrix + 0x28);
