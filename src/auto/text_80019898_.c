@@ -123,7 +123,7 @@ extern char *fn_80019898(const char *, const char *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma unroll off
-void fn_800199B8(const char *arg0) {
+void parseBootOptions(const char *arg0) {
     register unsigned int *entry;
     register char *result;
     register const char *name;
@@ -213,36 +213,36 @@ scan_stop:
     if (lbl_8055D5A0 & 0x24)
         lbl_8055D5A0 |= 1;
 }
-/* Return bit 0 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 0 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B3C(void) { return lbl_8055D5A0 & 1; }
 
 int fn_80019B48(void) {
-    /* Return bit 1 of the parsed command-line option mask: the "-model_test" flag set by fn_800199B8. */
+    /* Return bit 1 of the parsed command-line option mask: the "-model_test" flag set by parseBootOptions. */
     return (lbl_8055D5A0 >> 1) & 1;
 }
 
-/* Return bit 2 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 2 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B54(void) { return (lbl_8055D5A0 >> 2) & 1; }
 
-/* Return bit 3 of the startup-option flag word built by fn_800199B8:
+/* Return bit 3 of the startup-option flag word built by parseBootOptions:
    nonzero when the "-no_sound" switch is active. */
 int fn_80019B60(void) { return (lbl_8055D5A0 >> 3) & 1; }
 
-/* Return bit 6 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 6 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B6C(void) { return (lbl_8055D5A0 >> 6) & 1; }
 
-/* Return bit 7 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 7 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B78(void) { return (lbl_8055D5A0 >> 7) & 1; }
 
-/* Return bit 8 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 8 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B84(void) { return (lbl_8055D5A0 >> 8) & 1; }
 
-/* Return bit 12 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 12 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B90(void) { return (lbl_8055D5A0 >> 12) & 1; }
 
-/* Return bit 9 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 9 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B9C(void) { return (lbl_8055D5A0 >> 9) & 1; }
 
-/* Return bit 10 of the locale/language flag word assembled by fn_800199B8. */
+/* Return bit 10 of the locale/language flag word assembled by parseBootOptions. */
 int isBootOption400Set(void) { return (lbl_8055D5A0 >> 10) & 1; }
 

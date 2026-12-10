@@ -29,7 +29,7 @@ extern void queueResourceSetTocLoad(void);
 extern void releaseResourceSet(void);
 extern int  ResolveMenuSelectionByName(const char*);
 extern int  sprintf(char*, const char*, ...);
-extern void fn_800199B8(void);
+extern void parseBootOptions(void);
 extern int  fn_80028F94(char*, const char*, int);
 extern void fn_80265D48(void);
 extern void fn_80129BD4(void);
@@ -255,14 +255,14 @@ void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
     ResolveMenuSelectionByName(kDirectToTrackMenuName);
 }
 
-extern void fn_800199B8(void);
+extern void parseBootOptions(void);
 extern int fn_80028F94(char*, const char*, int);
 
 /* Globals of scanBootArguments:
  *   interludeOptionName  .data  "interlude" - boot option name, written "-interlude" or "/interlude"
  *   resPathPrefix  .sdata "res:"      - resource-path prefix, compared for but never used
  *   interludeModeFlag  .sbss              - boot flag, set to 1 once the interlude option was given
- * fn_800199B8 walks the option-name table at lbl_802FD528 (name, flag, handler) over the argument
+ * parseBootOptions walks the option-name table at lbl_802FD528 (name, flag, handler) over the argument
  * string and ORs the flags of the options it finds into lbl_8055D5A0. */
 #define INTERLUDE_OPT_LEN 9 /* strlen("interlude") */
 #define RES_PATH_PREFIX_LEN 4 /* strlen("res:") */
@@ -274,7 +274,7 @@ int scanBootArguments(char* args) {
     char* argPtr;
 
     if (args != NULL) {
-        fn_800199B8(); /* option table parser; the argument string is still in r3 */
+        parseBootOptions(); /* option table parser; the argument string is still in r3 */
         for (argPtr = args; *argPtr != '\0'; argPtr++) {
             switch (*argPtr) {
             case '-':
