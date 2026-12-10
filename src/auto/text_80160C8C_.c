@@ -3110,7 +3110,7 @@ extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
 extern char STR_ON_RACINGLINE[];
 extern char STR_BOUND_FORMAT;
-extern char lbl_8055A128;
+extern char STR_SPEED;
 extern float lbl_80561840;
 extern float lbl_8056186C;
 extern void *constructPathFollower(void *);
@@ -3122,7 +3122,7 @@ extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
 extern char STR_ON_RACINGLINE[];
 extern char STR_BOUND_FORMAT;
-extern char lbl_8055A128;
+extern char STR_SPEED;
 extern float lbl_80561840;
 extern float lbl_8056186C;
 #pragma opt_common_subs reset
@@ -3218,7 +3218,7 @@ extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
         fn_8013530C(obj, -1);
       }
       setupGroundCameraFrame(arg1, &pos, &dir);
-      speed = ((Obj2_648 *) obj2)->o8((char *) (&lbl_8055A128), lbl_80561848);
+      speed = ((Obj2_648 *) obj2)->o8((char *) (&STR_SPEED), lbl_80561848);
       scale = lbl_8056186C * speed;
       *((float *) (((char *) arg1) + 0x30)) = (*((float *) (((char *) arg1) + 0x18))) * scale;
       *((float *) (((char *) arg1) + 0x34)) = (*((float *) (((char *) arg1) + 0x1C))) * scale;
