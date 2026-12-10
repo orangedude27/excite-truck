@@ -684,11 +684,9 @@ void fn_801AEF28(Src *arg0)
 extern void fn_801AFA5C(int);
 extern void freeNewArrayBlock(void *);
 extern void fn_80128668();
-/* Heap-backed end-of-race tables allocated in fn_801AEF28 and released below. */
-#define gCarLapTable     lbl_8055E620
-#define gRaceResultTable lbl_8055E624
-#define gRecordMgr       lbl_8055E628
-#define gResultsReady    lbl_8055E635
+/* Heap-backed end-of-race tables: gCarLapTable, gRaceResultTable, gRecordMgr and
+   gResultsReady are named directly in symbols.txt; allocated by
+   createRaceResultTables and released by destroyRaceResultTables below. */
 #pragma scheduling invalid_target
 void fn_801AF598(void) {
     /* Tear down the heap-backed end-of-race tables allocated by fn_801AEF28:
