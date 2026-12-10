@@ -54,7 +54,7 @@ extern void ShutdownGameMenuSubsystems(void);
 extern void stopMusic(void);
 extern void fn_8020CA30(void);
 extern void fn_8020CA34(void);
-extern void fn_802063D8(void);
+extern void shutdownMusicManager(void);
 extern void initSoundSystem(void);
 
 extern void shutdownUiCompletely(void);
@@ -418,7 +418,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownLocaleData();
     shutdownNandSaveInterface();
     shutdownUIRenderer();
-    fn_802063D8();
+    shutdownMusicManager();
     fn_802C2B18();
     fn_80133144();
     ReleaseInitTableResources();

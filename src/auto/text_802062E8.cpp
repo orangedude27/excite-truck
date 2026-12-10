@@ -149,7 +149,7 @@ extern "C" int initSoundSystem(void) {
 #undef sSoundManager
 }
 #pragma scheduling on
-extern "C" void fn_802063D8(void) {
+extern "C" void shutdownMusicManager(void) {
     extern int lbl_8055ED80;
     struct Callback { virtual void slot0(int); };
     /* Flush sound work, notify the active manager if present, then clear and shut it down. */
