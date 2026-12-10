@@ -156,7 +156,7 @@ extern "C" int integerSquareRoot(void *rootOut, int square) {
 }
     #pragma scheduling on
 /* If value is a single set bit within bits 0-9, store its bit index through out and return 1; otherwise return 0. */
-extern "C" int fn_80297D90(void *out, int value) {
+extern "C" int singleBitIndex(void *out, int value) {
     int bit;
     for (bit = 0; bit < 10; bit++) {
         if ((1 << bit) == value) {
@@ -2106,7 +2106,7 @@ extern "C" void fn_8029B138(void* arg0, int arg1, float* arg2, float* arg3, floa
 
 extern "C" int RegisterTextureByName(int, int);
 extern "C" int integerSquareRoot(void*, int);
-extern "C" int fn_80297D90(void*, int);
+extern "C" int singleBitIndex(void*, int);
 extern "C" int Abend_Panic(const char*, ...);
 extern "C" int operatorNew(int, const char*);
 extern "C" int ExhaustTorchMan_init(void*);
@@ -2130,7 +2130,7 @@ extern "C" void initBackfireTextures(void* arg0) {
     char* p = (char*)arg0;
     *(int*)(p + 0x1E4) = RegisterTextureByName(lbl_8055CA84, 0); /* "bfface.tex" */
     *(int*)(p + 0x1E8) = RegisterTextureByName(lbl_8055CA88, 0); /* "bfedge.tex" */
-    if (integerSquareRoot(p + 0x1EC, 0x10) == 0 || fn_80297D90(p + 0x1F0, *(int*)(p + 0x1EC)) == 0) {
+    if (integerSquareRoot(p + 0x1EC, 0x10) == 0 || singleBitIndex(p + 0x1F0, *(int*)(p + 0x1EC)) == 0) {
         Abend_Panic(lbl_8034951C); /* "fire: numerical error with backfire textures" */
     }
     int v = *(int*)(p + 0x1F0);
