@@ -384,7 +384,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
 #pragma pop
 extern void *getSessionOwner(void);
 extern void applyPathSample(int, int, int, float, float, float);
-extern void fn_801B8054(int, int, float, float);
+extern void applyPathSampleMode1(int, int, float, float);
 extern float lbl_80562720;
 extern const float lbl_80562730;
 extern float lbl_80562734;
@@ -405,7 +405,7 @@ extern float lbl_80562734;
         heightSource = *(void **)((char *)sceneData + 0x20);
         baseHeight = lbl_80562734 + *(float *)((char *)heightSource + 0x1C);
         owner = getSessionOwner();
-        fn_801B8054((int)placement, (int)owner, lbl_80562708, (lbl_80562720 + baseHeight) + (float)startSlot * slotDistance);
+        applyPathSampleMode1((int)placement, (int)owner, lbl_80562708, (lbl_80562720 + baseHeight) + (float)startSlot * slotDistance);
     } else {
         owner = getSessionOwner();
         applyPathSample((int)placement, (int)owner, 0, lbl_80562708, (float)startSlot * slotDistance, lbl_80562708);
@@ -425,7 +425,7 @@ void fn_801B8048(int obj, int source, float offset, float interp) {
 }
 
 #pragma dont_inline applyPathSample
-void fn_801B8054(int obj, int source, float offset, float interp) {
+void applyPathSampleMode1(int obj, int source, float offset, float interp) {
     /* Position `obj` from `source` via the second (mode-1) interpolation path; the final angle is 0.0f. */
     applyPathSample(obj, source, 1, offset, interp, lbl_80562708);
 }

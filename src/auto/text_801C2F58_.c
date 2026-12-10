@@ -154,7 +154,7 @@ extern f32 cos(f32);
 extern f32 sin(f32);
 extern void setupGroundCameraFrame(s32, s32, f32 *);
 extern void *getSessionOwner(void);
-extern void fn_801B8054(s32, void *, f32, f32);
+extern void applyPathSampleMode1(s32, void *, f32, f32);
 extern void fn_80015A20(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
 extern f32 lbl_80562978;
@@ -375,7 +375,7 @@ extern f32 cos(f32);
 extern f32 sin(f32);
 extern void setupGroundCameraFrame(s32, s32, f32 *);
 extern void *getSessionOwner(void);
-extern void fn_801B8054(s32, void *, f32, f32);
+extern void applyPathSampleMode1(s32, void *, f32, f32);
 extern void fn_80015A20(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
 #pragma push
@@ -390,7 +390,7 @@ void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
         r = *(void **)((char *)r + 0x14);
     {
         f32 offset = (r != 0) ? *(f32 *)((char *)r + 0x1C) : lbl_80562970;
-        fn_801B8054(target, p, lbl_80562970, offset + yOffset);
+        applyPathSampleMode1(target, p, lbl_80562970, offset + yOffset);
     }
     values[0] = lbl_80562970;
     values[1] = zRotation;
