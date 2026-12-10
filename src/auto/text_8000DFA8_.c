@@ -2740,7 +2740,7 @@ s32 fn_8000EE54(s32 itemKind) {
 }
 
 #pragma dont_inline on
-f32 fn_8000EEC8(s32 regionId, f32 listHeight) {
+f32 getHudListTop(s32 regionId, f32 listHeight) {
     /* Top edge of a HUD list of the given total height inside layout region
      * regionId (negative: the whole screen, whose box is lbl_80350EC4 as
      * {top, left, right, bottom}, so fn_80011E90 is its vertical centre).
@@ -2773,7 +2773,7 @@ f32 fn_8000EEC8(s32 regionId, f32 listHeight) {
 void fn_8000EF74(register s32 arg0) {
     extern f32 fn_8000EDC0(s32);
     extern s32 fn_8000EE54(s32);
-    extern f32 fn_8000EEC8(s32, f32);
+    extern f32 getHudListTop(s32, f32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 fn_80011E70(void);
     u8 *root;
@@ -2801,7 +2801,7 @@ void fn_8000EF74(register s32 arg0) {
             i1++;
         }
         temp_f30 *= (f32)lbl_80558A90;
-        temp_f28 = fn_8000EEC8(arg0, temp_f30);
+        temp_f28 = getHudListTop(arg0, temp_f30);
         root2 = (u8 *)&lbl_803514A0;
         entry2 = root + 8;
         i1 = 0;
