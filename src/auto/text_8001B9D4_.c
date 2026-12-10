@@ -106,6 +106,21 @@ struct StatRecord {
     u8 inUse;                  /* +0x70: the record holds a contest */
 };
 
+/* One record of a settings/value list shown by the UI (buildRecordValueTable,
+ * selectBestRecordDisplay, populateTimesScreen); initRecordValue fills one in.
+ * Same layout as the RecordValue struct in text_80257284_.c. */
+typedef struct RecordValue {
+    s32 context;    /* +0x00: profile/archive the record belongs to (ident slot) */
+    s32 flags;      /* +0x04: record id, with its value format in bits 8-9 */
+    s32 recordSet;  /* +0x08: set whose entry name is looked up (contest record index) */
+    s32 entryIndex; /* +0x0C: entry within the record table */
+    u8 found;       /* +0x10: the record's config node has a value */
+    s32 nodeValue;  /* +0x14: value read straight from the config node */
+    void *entries;  /* +0x18: record table holding entryIndex */
+    s32 value;      /* +0x1C: value stored for the entry */
+    u8 changed;     /* +0x20: override flag, cleared on init */
+} RecordValue;
+
 /* Contest type word, ContestEntry+0x08; getSceneContestName gives the names the game's
  * data uses for them. */
 #define CONTEST_TYPE_EXCITE 0x00180302 /* "excite": ranked by a smaller value (a time) */
