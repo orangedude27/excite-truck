@@ -2706,7 +2706,7 @@ extern "C" void fn_801355C0(void *, void *, int, void *, int);
 extern "C" int fn_80135D60(void *, int);
 extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void setupGroundCameraFrame(void *, float *, float *);
-extern "C" char lbl_80330E04[];
+extern "C" char str_on_racingline[];
 struct Vec2_FFEC { float x; float y; };
 struct MathVec2_FFEC {
     float x;
@@ -2884,7 +2884,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
       inv = lbl_80561984 / len;
       dir.x = dir.x * inv;
       dir.y = dir.y * inv;
-      if (((Obj2_FFEC *) startPosObj)->o10(lbl_80330E04, 1) != 0)
+      if (((Obj2_FFEC *) startPosObj)->o10(str_on_racingline, 1) != 0)
       {
         constructPathFollower(followerObj);
         fn_80135D60(followerObj, ((Mgr_FFEC *) getSceneCallbackSingleton())->m1(0));
