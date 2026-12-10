@@ -175,7 +175,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     extern void fn_8022D7C4(void *, unsigned int);
     extern void fn_80236008(void *, s32, s32);
-    extern void fn_80236134(void *, s32, s32);
+    extern void addDynoTexEntry(void *, s32, s32);
     extern void fn_80236914(void);
     extern int filterExciteContestSoundEntry(int *);
     extern int fn_80249660(void);
@@ -412,7 +412,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
                     str += strlen(prefix);
                 }
                 boundedSprintf(sp34, 0x21, (const char *)&lbl_8055BFE0, str);
-                fn_80236134(arch, *(s32 *)(*(char **)p + i * 0x18), (s32)sp34);
+                addDynoTexEntry(arch, *(s32 *)(*(char **)p + i * 0x18), (s32)sp34);
             }
         }
     }
@@ -1493,7 +1493,7 @@ done:
 /* Build a sound-archive search result: set up its vtable, match array (capacity 10) and name pool, record every entry whose name equals searchName, then clear the current-selection fields. */ void *initSoundSearchResult(void *result, const char *searchName, void *entryTable) {
     extern char lbl_80343B70[];
     void fn_80236008(void *, s32, s32);
-    void fn_80236134(void *, s32, s32);
+    void addDynoTexEntry(void *, s32, s32);
     s32 fn_8024B178(s32);
     char *entry;
     s32 byteOffset, index;
@@ -1517,7 +1517,7 @@ done:
             matches = *(void ***)((char *)result + 0x18);
             *(s32 *)((char *)result + 0x1C) = matchCount + 1;
             matches[matchCount] = entry;
-            fn_80236134((char *)result + 0x4C, *(s32 *)entry, fn_8024B178(*(s32 *)entry));
+            addDynoTexEntry((char *)result + 0x4C, *(s32 *)entry, fn_8024B178(*(s32 *)entry));
         }
         byteOffset += 0x18;
         index++;

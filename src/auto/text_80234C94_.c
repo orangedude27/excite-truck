@@ -705,7 +705,7 @@ int countArtSetEntries(void *resourceSet) {
 }
 
 /* One dynotex pool entry (0x2C bytes): the texture name (up to 0x20 chars plus
-   NUL, appended by fn_80236134), the resolved texture slot id, and a caller value
+   NUL, appended by addDynoTexEntry), the resolved texture slot id, and a caller value
    used as the draw key by fn_802361E8. */
 typedef struct DynoTexEntry {
     char name[0x21];   /* 0x00 */
@@ -780,7 +780,7 @@ extern int RegisterTextureByName(const char *, int);
 /* If the name is valid, append a new 0x2C-byte entry to the pool: copy up to 0x21
  * bytes of the name (null-terminating on truncation), then store the resolved
  * resource id at +0x24 and the caller's value at +0x28. */
-void fn_80236134(void *namePool, int userValue, const char *name) {
+void addDynoTexEntry(void *namePool, int userValue, const char *name) {
     unsigned char character;
     char *cursor;
     int remaining;
