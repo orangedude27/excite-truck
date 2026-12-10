@@ -287,7 +287,7 @@ void loadSwfData(void *arg0, s32 arg1)
   }
 }
 #pragma pop
-#pragma cplusplus reset
+#pragma scheduling on
 s32 fn_8023964C(s32 state) {
     // Reset the timed frame-animator state at `state` and return the same handle.
     initAnimState((void *)state);
