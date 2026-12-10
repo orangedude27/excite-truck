@@ -759,13 +759,9 @@ extern s8 lbl_8055D614;
 extern s32 lbl_8055D618;
 extern s32 fn_80018FB4(void);
 void fn_8001FD4C(s8 enabled) {
-#define sCapExcitePoints lbl_8055D614
-#define sMaxExcitePoints lbl_8055D618
     /* Sets the excite-point cap flag and caches the MAX_EXCITE_POINTS unlockable value used by addAchievementCounterValue. */
-    sCapExcitePoints = enabled;
-    sMaxExcitePoints = fn_80018FB4();
-#undef sCapExcitePoints
-#undef sMaxExcitePoints
+    lbl_8055D614 = enabled;
+    lbl_8055D618 = fn_80018FB4();
 }
 
 #pragma dont_inline off
