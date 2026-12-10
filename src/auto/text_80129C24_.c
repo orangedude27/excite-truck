@@ -5,7 +5,7 @@ extern void fn_80129C64(int);
 
 #define RNG_STATE_SIZE 0x19C
 #define InitRngState fn_80129E34       /* initialize RNG state block with two seeds */
-#define IsDebugSeedOverrideEnabled fn_80019B3C /* lbl_8055D5A0 bit 0 */
+#define IsDebugSeedOverrideEnabled isDirectToTrackOptionSet /* lbl_8055D5A0 bit 0 */
 #define DebugPrintf Abend_Log
 #define sSeedLogFormat lbl_8032A5C0    /* "seed[%d]: %d, %d" */
 #define gRngStateBuffer lbl_804223F8   /* array of 0x19C-byte RNG state entries */
@@ -49,7 +49,7 @@ void fn_80129C60(void) {
 extern char lbl_804223F8[];
 #pragma pop
 extern int fn_80129E34(void *, int, int);
-extern int fn_80019B3C(void);
+extern int isDirectToTrackOptionSet(void);
 extern int Abend_Log(const char *, int, int, int);
 extern char lbl_8032A5C0[];
 extern float fn_8012A080(void *);

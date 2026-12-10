@@ -134,9 +134,9 @@ void parseBootOptions(const char *arg0) {
     register unsigned int *clear;
     register char *src;
     register int count;
-    register char *dst;
-    unsigned int i;
     register int c;
+    unsigned int i;
+    register char *dst;
     int flag;
     void *tableRoot;
     const unsigned short *table;
@@ -204,8 +204,8 @@ checked_char:
                         goto scan_next;
 scan_stop:
                     *dst = 0;
-                    ((void (*)(char *))entry[2])(buffer);
                 }
+                ((void (*)(char *))entry[2])(buffer);
             }
         }
         entry += 3;
@@ -214,7 +214,7 @@ scan_stop:
         lbl_8055D5A0 |= 1;
 }
 /* Return bit 0 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B3C(void) { return lbl_8055D5A0 & 1; }
+int isDirectToTrackOptionSet(void) { return lbl_8055D5A0 & 1; }
 
 int fn_80019B48(void) {
     /* Return bit 1 of the parsed command-line option mask: the "-model_test" flag set by parseBootOptions. */

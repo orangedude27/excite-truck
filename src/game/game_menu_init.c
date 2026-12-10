@@ -40,7 +40,7 @@ extern const u32 lbl_802ED680[10];
 extern int  fn_80019B6C(void);
 extern int  fn_80019B48(void);
 extern int  fn_80019B54(void);
-extern int  fn_80019B3C(void);
+extern int  isDirectToTrackOptionSet(void);
 extern void fn_8023B6B0(void);
 extern void fn_8024BE04(void);
 extern void fn_801E78A0(void);
@@ -437,7 +437,7 @@ int resolveMenuEntry(const char *menuName)
         fn_8024BE04();
     } else if (fn_80019B54() != 0) {
         ProbeEventMenus();
-    } else if (fn_80019B3C() != 0) {
+    } else if (isDirectToTrackOptionSet() != 0) {
         fn_800052F8();
     } else {
         fn_8023B6B0();

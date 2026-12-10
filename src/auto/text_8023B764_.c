@@ -92,7 +92,7 @@ void MSingle_EndEventFrame(s32 context) {
     fn_80244738();
     submitEventScreenRect();
     fn_80211F44();
-    if (fn_80019B3C() == 0) {
+    if (isDirectToTrackOptionSet() == 0) {
         initPlayerGroupEventEntries();
     }
     fn_8020A600();

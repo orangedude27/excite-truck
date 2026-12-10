@@ -1701,7 +1701,7 @@ extern "C" s32 fn_801B25B0(const s32 *arg0, const s32 *arg1) {
 }
 #pragma cplusplus off
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern int fn_80019B3C(void);
+extern int isDirectToTrackOptionSet(void);
 extern f32 fn_8013B650(int);
 extern void updateDeitySlot(void *);
 extern f32 fn_801B88BC(void);
@@ -1731,7 +1731,7 @@ extern "C" void fn_801B265C(void) {
     register f32 temp_f31;
 
     sRaceActiveFlag = 1;
-    if ((*(s32 *)((u8 *)__AXFXGetLfoSinTable_801769CC() + 0x10) & 1) || fn_80019B3C() != 0) {
+    if ((*(s32 *)((u8 *)__AXFXGetLfoSinTable_801769CC() + 0x10) & 1) || isDirectToTrackOptionSet() != 0) {
         if (lbl_8055E6B0 == 0) {
             lbl_8055E6B0 = 1;
             Abend_Log((const char *)&lbl_8055A8C0, lbl_80335BA8);

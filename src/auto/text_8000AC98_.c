@@ -965,7 +965,7 @@ void fn_8000BF10(int command, int outPtr) { handleSettingCommand(0, command, out
 
 extern char lbl_802FC02C[];
 extern float lbl_8055D0B4;
-extern int fn_80019B3C(void);
+extern int isDirectToTrackOptionSet(void);
 extern int fn_80019B78(void);
 extern int fn_800074C4(void);
 extern int fn_8000749C(void);
@@ -1004,7 +1004,7 @@ restart:
     fn_80206454();
     sGameLoopRunning = 1;
     if (isActive == 0) {
-        fn_80019B3C();
+        isDirectToTrackOptionSet();
     }
     requestPhysicsMode(0x10002, 0);
 

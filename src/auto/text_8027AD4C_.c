@@ -60,7 +60,7 @@ long *findContestEvent(long, long);
 long fn_8027C8B0(void);
 void Abend_Panic(char *, long);
 extern unsigned char gEventPathInitialized;
-long fn_80019B3C(void);
+long isDirectToTrackOptionSet(void);
 extern char lbl_80347A5C[];
 extern char lbl_8055C758;
 extern char lbl_8055C770;
@@ -586,7 +586,7 @@ void initPlayerGroupEventEntries(void) {
  * event-entry container of every slot of every player group in the global table
  * gEventPathGroups -- the three career slots at the head of a group and the two
  * challenge slots 0x2370 into it -- and clear the "table is loaded" flag the
- * initializer set.  Runs whenever the game is not in the state fn_80019B3C
+ * initializer set.  Runs whenever the game is not in the state isDirectToTrackOptionSet
  * reports (bit 0 of lbl_8055D5A0) or the table really was initialized. */
 void clearEventPathGroups(void) {
 #define PLAYER_GROUP_COUNT 4      /* the groups the table holds */
@@ -599,7 +599,7 @@ void clearEventPathGroups(void) {
     char *slot;
     unsigned int groupIndex;
     unsigned int slotIndex;
-    if (fn_80019B3C() == 0 || gEventPathInitialized != 0) {
+    if (isDirectToTrackOptionSet() == 0 || gEventPathInitialized != 0) {
         groupBase = gEventPathGroups;
         groupIndex = 0;
         do {

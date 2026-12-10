@@ -245,7 +245,7 @@ void loadModeResources(int modeId) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" int fn_80019B3C(void);
+extern "C" int isDirectToTrackOptionSet(void);
 extern int lbl_80558AFC;
 extern "C" char *strstr(const char *, const char *);
 extern "C" int fn_80012AB4(void *object) {
@@ -261,7 +261,7 @@ extern "C" int fn_80012AB4(void *object) {
     char *modeName;
     int isEnabled;
     const char *valueStr;
-    if (fn_80019B3C() != 0)
+    if (isDirectToTrackOptionSet() != 0)
         return 1;
     modeEntry = lookupModeInfoEntry(currentGameMode);
     modeName = *(char **)((char *)modeEntry + 4);
