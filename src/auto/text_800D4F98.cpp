@@ -5109,7 +5109,7 @@ extern "C" void* fn_800D55B0(void *self, s32 shouldDelete) {
     return 0;
 }
 #pragma pop
-extern "C" s32 fn_800D56FC(void *container, const char *name) {
+extern "C" s32 GetFont__Q36nw4hbm3lyt24MultiArcResourceAccessorFPc(void *container, const char *name) {
     /* Find an entry by name in the intrusive list rooted at container+0x14 and return its value at offset 0x88, or 0 if not found. */
     u8 *base = (u8 *)container;
     struct { u32 node; } nodeCursor;
