@@ -2597,7 +2597,7 @@ extern "C" s32 fn_8019EA7C(void* arg0, void* arg1) {
     return (u16)fn_8019E874(arg0, (void**)arg1, temp_r5, temp_f1, temp_f2, temp_f3, temp_f4) != 0;
 }
 #pragma use_lmw_stmw on
-extern "C" void fn_8019EB14(s32 baseRaw, s32 index) {
+extern "C" void byteSwapHierarchyNodes(s32 baseRaw, s32 index) {
     u8 *base = (u8 *)baseRaw;
     u32 offset = index * 8;
     u8 *node = base + offset;
@@ -2617,7 +2617,7 @@ extern "C" void fn_8019EB14(s32 baseRaw, s32 index) {
     if (*(u16 *)(node + 4) != 0) {
         s32 child;
         for (child = 0; child < 4; child++) {
-            fn_8019EB14(baseRaw, *(u16 *)(node + 4) + child);
+            byteSwapHierarchyNodes(baseRaw, *(u16 *)(node + 4) + child);
         }
     }
 }
@@ -6008,7 +6008,7 @@ extern "C" void fn_801A4538(void* resource) {
 }
 
 extern "C" s32 getResourceData(s32, s32*, s32, s32, s32, s32);
-extern "C" void fn_8019EB14(s32, s32);
+extern "C" void byteSwapHierarchyNodes(s32, s32);
 extern "C" void fn_801A4768(s32*, s32);
 extern "C" void fn_801A4780(s32*, s32);
 extern "C" void fn_801A4798(s32*, s32);
@@ -6043,7 +6043,7 @@ extern "C" void* fn_801A4548(s32 arg0) {
         for (s32 i=0; i<h->count2; i++) {
             Fn801A4548Swap2(h->shorts+i*2);
         }
-        fn_8019EB14(h->unk10, 0);
+        byteSwapHierarchyNodes(h->unk10, 0);
         for (s32 i=0; i<h->count; i++) {
             s32 q=*(s32*)(h->list+i*4);
             s32 a2 = q+0x4c;
