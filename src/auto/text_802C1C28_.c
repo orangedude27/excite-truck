@@ -246,7 +246,7 @@ void fn_802C20DC(int *handleSlot) {
 }
 
 /* Convert a world X/Y coordinate to a short road-opacity texture pixel index (coord/4 + 128). */
-short fn_802C2120(int coord) {
+short coordToRoadTexelIndex(int coord) {
     return (short)(((coord << 8) / 1024) + 0x80);
 }
 
@@ -317,8 +317,8 @@ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
         byteLow = ((value & 0xFF) << 8) | (value & 0xFF);
         byteHigh = ((value & 0xFF) << 24) | ((value & 0xFF) << 16);
         packedColor = byteLow | byteHigh;
-        texX = fn_802C2120(worldX);
-        texY = fn_802C2120(worldY);
+        texX = coordToRoadTexelIndex(worldX);
+        texY = coordToRoadTexelIndex(worldY);
         texture = (RoadOpacityTex *)roadOpacityTexture;
         texYCoord = texY;
         height = texture->height;
