@@ -47,7 +47,7 @@ extern "C" {
 __declspec(section ".sdata") extern char lbl_80559E20[];
 __declspec(section ".sdata") extern char lbl_80559E28[];
 __declspec(section ".sdata") extern char sArtSectionName[];
-__declspec(section ".sdata") extern char lbl_80559E34[];
+__declspec(section ".sdata") extern char sTextSectionName[];
 __declspec(section ".sdata") extern char sGartSectionName[];
 }
 extern "C" f32 sScreenOriginX;
@@ -888,7 +888,7 @@ extern "C" void createSaveObject(s32 arg0) {
             legacyTextCoords = (s8)((u32)value >> 31);
         }
         *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), sArtSectionName);
-        *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), lbl_80559E34);
+        *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), sTextSectionName);
         *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), sGartSectionName);
         *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
         fn_80146824(object);
@@ -1472,7 +1472,7 @@ extern "C" void fn_80146C1C(void **vtableSlot) {
 
 extern "C" char lbl_8032CEC8[];
 extern "C" char sArtSectionName[];
-extern "C" char lbl_80559E34[];
+extern "C" char sTextSectionName[];
 extern "C" __declspec(section ".sdata") char lbl_80559E50[];
 extern "C" __declspec(section ".sdata") char lbl_80559E58[];
 extern "C" __declspec(section ".sdata") char lbl_80559E60[];
@@ -1565,7 +1565,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     void **record = (void **)((u8 *)data + index * 8);
                     result0->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
-                    record[1] = ((ItemShort *)item)->get(lbl_80559E34);
+                    record[1] = ((ItemShort *)item)->get(sTextSectionName);
                 }
                 i++;
             }
