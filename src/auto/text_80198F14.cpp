@@ -4093,15 +4093,15 @@ check:
     if (index < *(s32*)((u8*)self + 0x174)) goto loop;
 }
 
-extern "C" void scaleCollisionGroup(void* self, f32 scale) {
-    f32* src = (f32*)((u8*)self + 0x64);
-    u8* entrySlot = (u8*)self;
+/* Scale the collision group: rescale its +0x170 factor into +0x178 and push each child's scaled 4-float vector (from +0x64) into the child's +0x24..0x30 fields, then scale the tail vector into the primary child. */ extern "C" void scaleCollisionGroup(void* group, f32 scale) {
+    f32* srcVectors = (f32*)((u8*)group + 0x64);
+    u8* entries = (u8*)group;
     s32 i = 0;
     volatile f32 tmp[3];
-    void* dst;
+    void* child;
 
     /* Scales this object's stored factors/vectors and per-entry values by the given scale. */
-    *(f32*)((u8*)self + 0x178) = *(f32*)((u8*)self + 0x170) * scale;
+    *(f32*)((u8*)group + 0x178) = *(f32*)((u8*)group + 0x170) * scale;
     goto check;
 
 loop:
@@ -4111,39 +4111,39 @@ loop:
     f32 z;
     f32 y;
     f32 x;
-    xRaw = src[0];
+    xRaw = srcVectors[0];
     i++;
-    yRaw = src[1];
+    yRaw = srcVectors[1];
     x = xRaw * scale;
-    zRaw = src[2];
-    dst = *(void**)(entrySlot + 0x24);
+    zRaw = srcVectors[2];
+    child = *(void**)(entries + 0x24);
     y = yRaw * scale;
     z = zRaw * scale;
-    *(f32*)((u8*)dst + 0x28) = x;
-    *(f32*)((u8*)dst + 0x2c) = y;
-    *(f32*)((u8*)dst + 0x30) = z;
+    *(f32*)((u8*)child + 0x28) = x;
+    *(f32*)((u8*)child + 0x2c) = y;
+    *(f32*)((u8*)child + 0x30) = z;
 
-    f32 w = src[3] * scale;
-    src += 4;
-    dst = *(void**)(entrySlot + 0x24);
-    entrySlot += 4;
+    f32 w = srcVectors[3] * scale;
+    srcVectors += 4;
+    child = *(void**)(entries + 0x24);
+    entries += 4;
     tmp[0] = x;
     tmp[1] = y;
     tmp[2] = z;
-    *(f32*)((u8*)dst + 0x24) = w;
+    *(f32*)((u8*)child + 0x24) = w;
 
 check:
-    if (i < *(s32*)((u8*)self + 0x174)) {
+    if (i < *(s32*)((u8*)group + 0x174)) {
         goto loop;
     }
 
-    dst = *(void**)((u8*)self + 0x17c);
-    f32 tailX = *(f32*)((u8*)self + 0x164) * scale;
-    f32 tailY = *(f32*)((u8*)self + 0x168) * scale;
-    f32 tailZ = *(f32*)((u8*)self + 0x16c) * scale;
-    *(f32*)((u8*)dst + 0x24) = tailX;
-    *(f32*)((u8*)dst + 0x28) = tailY;
-    *(f32*)((u8*)dst + 0x2c) = tailZ;
+    child = *(void**)((u8*)group + 0x17c);
+    f32 tailX = *(f32*)((u8*)group + 0x164) * scale;
+    f32 tailY = *(f32*)((u8*)group + 0x168) * scale;
+    f32 tailZ = *(f32*)((u8*)group + 0x16c) * scale;
+    *(f32*)((u8*)child + 0x24) = tailX;
+    *(f32*)((u8*)child + 0x28) = tailY;
+    *(f32*)((u8*)child + 0x2c) = tailZ;
 }
 
 __declspec(section ".data") extern void* lbl_80333968;
