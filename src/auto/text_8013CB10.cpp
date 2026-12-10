@@ -995,14 +995,6 @@ extern "C" void fn_8013E2AC(void *, void *);
 extern "C" f32 fn_8013E300(void *);
 #pragma push
 #pragma dont_inline off
-static inline PathNode *findValidNode_8013D8D0(PathGroup *group, int j, int dir) {
-    PathNode *result = 0;
-    for (int k = 1; k < group->count; k++) {
-        result = &group->nodes[(j + (group->count + k * dir)) % group->count];
-        if (!result->data[0x1e]) break;
-    }
-    return result;
-}
 static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *element, PathGroup *previous, const char *base) {
     if (previous) {
         int count = previous->count;
