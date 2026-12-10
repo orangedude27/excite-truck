@@ -46,7 +46,7 @@ extern "C" char lbl_8032D0FC[];
 extern "C" {
 __declspec(section ".sdata") extern char lbl_80559E20[];
 __declspec(section ".sdata") extern char lbl_80559E28[];
-__declspec(section ".sdata") extern char lbl_80559E30[];
+__declspec(section ".sdata") extern char sArtSectionName[];
 __declspec(section ".sdata") extern char lbl_80559E34[];
 __declspec(section ".sdata") extern char sGartSectionName[];
 }
@@ -887,7 +887,7 @@ extern "C" void createSaveObject(s32 arg0) {
             value = (value & 1) - half;
             legacyTextCoords = (s8)((u32)value >> 31);
         }
-        *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), lbl_80559E30);
+        *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), sArtSectionName);
         *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), lbl_80559E34);
         *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), sGartSectionName);
         *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
@@ -1471,7 +1471,7 @@ extern "C" void fn_80146C1C(void **vtableSlot) {
 }
 
 extern "C" char lbl_8032CEC8[];
-extern "C" char lbl_80559E30[];
+extern "C" char sArtSectionName[];
 extern "C" char lbl_80559E34[];
 extern "C" __declspec(section ".sdata") char lbl_80559E50[];
 extern "C" __declspec(section ".sdata") char lbl_80559E58[];
@@ -1606,7 +1606,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     void **record = (void **)((u8 *)data + index * 12);
                     result1->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
-                    record[1] = ((ItemShort *)item)->get(lbl_80559E30);
+                    record[1] = ((ItemShort *)item)->get(sArtSectionName);
                     record[2] = ((Item *)item)->get2(lbl_80559E58);
                 }
                 i++;
@@ -1648,7 +1648,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     void **record = (void **)((u8 *)data + index * 12);
                     result2->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
-                    record[1] = ((ItemShort *)item)->get(lbl_80559E30);
+                    record[1] = ((ItemShort *)item)->get(sArtSectionName);
                     record[2] = (void *)fn_801454E8(item, lbl_80559DFC);
                 }
                 i++;
