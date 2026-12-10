@@ -4547,7 +4547,7 @@ void fn_8011CD90(s32 objectBase, s32 bitReader, s32 workBuffer) {
     *(s32 *)(workBuffer + 0x180) = 0;
 }
 
-const u8 lbl_80561208[] = {0x04, 0x08, 0x0C, 0x20};
+const u8 bandRunLengths[] = {0x04, 0x08, 0x0C, 0x20};
 void decodeRunLengthBandBlock(void *arg0, void *arg1) {
     u32 *bits;
     u32 value, bitCount, available, count, code, len, s, w;
@@ -4607,7 +4607,7 @@ void decodeRunLengthBandBlock(void *arg0, void *arg1) {
                     else { value = next >> (s - bitCount); bits++; bitCount = bitCount + 32 - s; }
                 }
                 if (fw >= 12) {
-                    run = lbl_80561208[fw - 12];
+                    run = bandRunLengths[fw - 12];
                     fw = fill | (fill << 8);
                     fw |= fw << 16;
                     count -= run;
