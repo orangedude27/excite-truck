@@ -43,7 +43,7 @@ extern int OSReport(const char *, ...);
 extern char lbl_8034E370[];
 extern char lbl_80560061;
 extern int lbl_80560068;
-extern int lbl_805600A0;
+extern int pcmSampleBuffer;
 extern int lbl_805600A4;
 extern int lbl_805600B8;
 extern char lbl_80560062;
@@ -592,12 +592,12 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
 #pragma scheduling invalid_target
 /* Stream-buffer compaction: once the write cursor (lbl_805600B8) reaches the
  * high-water mark (lbl_805600A4), slide the unconsumed tail from the mark down
- * to the front of the buffer (lbl_805600A0) and rewind the cursor by that mark.
+ * to the front of the buffer (pcmSampleBuffer) and rewind the cursor by that mark.
  * The volatile read forces a fresh cursor load for the byte count. */
 void fn_802EAA08(void) {
     if (lbl_805600B8 >= lbl_805600A4) {
         int tailBytes = *(volatile int *)&lbl_805600B8 - lbl_805600A4;
-        memcpy((void *)lbl_805600A0, (void *)(lbl_805600A0 + lbl_805600A4), (unsigned int)tailBytes);
+        memcpy((void *)pcmSampleBuffer, (void *)(pcmSampleBuffer + lbl_805600A4), (unsigned int)tailBytes);
         lbl_805600B8 -= lbl_805600A4;
     }
 }
@@ -898,7 +898,7 @@ void fn_802EAB28(void) {
                                     }
                                     if (sync2 < 0) ((long (*)(char *, ...))Abend_Log)(base + 0x408);
                                     if (sync2 <= 0) {
-                                        long res = fn_800BDF4C(lbl_80560098, lbl_805600A0 + lbl_805600B8, buf + r21, 0x780, info[4], &sp8, 0);
+                                        long res = fn_800BDF4C(lbl_80560098, pcmSampleBuffer + lbl_805600B8, buf + r21, 0x780, info[4], &sp8, 0);
                                         if (res == 0) {
                                             lbl_805600B8 += info[4];
                                             off += sp8;
@@ -989,7 +989,7 @@ int fn_802EB7D4(void *arg0, int arg1, int arg2) {
             int i;
             int count = avail / (elem * 2);
             ((int *)&lbl_805600C0)[arg2] = 0;
-            src = (unsigned short *)(lbl_805600A0 + ((volatile int *)&lbl_805600B0)[arg2]);
+            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&lbl_805600B0)[arg2]);
             if (elem == 2) {
                 for (i = 0; i < count; i++) {
                     dst[i] = src[i * 2 + arg2];
@@ -1023,7 +1023,7 @@ int fn_802EB7D4(void *arg0, int arg1, int arg2) {
             int count = avail / (elem * 2);
             int countBytes = avail / elem;
             ((int *)&lbl_805600C0)[arg2] = 0;
-            src = (unsigned short *)(lbl_805600A0 + ((volatile int *)&lbl_805600B0)[arg2]);
+            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&lbl_805600B0)[arg2]);
             if (elem == 2) {
                 for (i = 0; i < count; i++) {
                     dst[i] = src[i * 2 + arg2];
@@ -1128,7 +1128,7 @@ void initMp3Music(void)
   mp3DecodeBuffer = (int) operatorNewArray(0xED80, ((char *) (&lbl_8034E260)) + 0x6BC);
   lbl_805600A4 = 0x47FC0;
   ((long (*)(char *, ...)) Abend_Log)(((char *) (&lbl_8034E260)) + 0x6C8, lbl_805600A4 / 1024);
-  lbl_805600A0 = (int) operatorNewArray(((lbl_805600A4 + 0x1200) * 2) - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
+  pcmSampleBuffer = (int) operatorNewArray(((lbl_805600A4 + 0x1200) * 2) - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
   lbl_805600AC = 0x1E000;
   lbl_805600A8 = (int) operatorNewArray((lbl_805600AC * 2) - lbl_805600AC, &lbl_8055D2E0);
   lbl_805600B8 = 0x2400;
@@ -1212,8 +1212,8 @@ extern void freeNewArrayBlock(int);
     fn_802E9DDC();
     freeNewArrayBlock(mp3DecodeBuffer);
     mp3DecodeBuffer = 0;
-    freeNewArrayBlock(lbl_805600A0);
-    lbl_805600A0 = 0;
+    freeNewArrayBlock(pcmSampleBuffer);
+    pcmSampleBuffer = 0;
     freeNewArrayBlock(lbl_805600A8);
     lbl_805600A8 = 0;
 }
