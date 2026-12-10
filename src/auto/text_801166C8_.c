@@ -4548,97 +4548,110 @@ void fn_8011CD90(s32 objectBase, s32 bitReader, s32 workBuffer) {
 }
 
 const u8 bandRunLengths[] = {0x04, 0x08, 0x0C, 0x20};
-void decodeRunLengthBandBlock(void *arg0, void *arg1) {
-    u32 *bits;
-    u32 value, bitCount, available, count, code, len, s, w;
-    u32 indexBits;
-    struct { u32 value; } maskStorage;
-    u8 *dst;
-    u32 fill;
-    u8 *lookup;
-    u8 *table;
-    
-    u8 run;
-    u32 fw;
-    if (*(u32 *)arg0 != *(u32 *)((u8 *)arg0 + 4)) return;
-    bitCount = *(u32 *)((u8 *)arg1 + 8);
-    available = *(u32 *)((u8 *)arg0 + 0x28);
-    bits = *(u32 **)((u8 *)arg1 + 4);
-    value = *(u32 *)arg1;
-    if (bitCount < available) {
+/* Decodes one block of a band (see the BandState8011 layout above decodeBandBlock),
+ * publishing the decoded range and advancing the bit reader.  Nothing happens while
+ * the previous block is still published ([start, end)).  The block opens with its
+ * byte count (countBits wide); a zero count only marks the band empty.  Then one
+ * selector bit: 0 decodes Huffman-coded bytes - symbols 0-11 emit a literal byte
+ * (symbol[] at band+0x10) and become the run fill value, symbols 12-15 repeat that
+ * fill for bandRunLengths[sym - 12] bytes (4/8/12/32), filled a word at a time once
+ * aligned; 1 fills the whole block with one 4-bit value via memset. */
+void decodeRunLengthBandBlock(void *band, void *reader) {
+    u32 *bits;                                   /* next input word */
+    u32 value, bitCount, countBits, count;      /* bit-reader state; bytes this block holds */
+    u32 code, len, entry, word;                 /* decode temporaries */
+    u32 indexBits;                              /* bits of a lookup index */
+    struct { u32 value; } maskStorage;          /* (32 - indexBits)-bit symbol-index mask */
+    u8 *out;                                    /* where the block is decoded to */
+    u32 fill;                                   /* last literal byte, spread to 0xMM MMMMMM for word fills */
+    u8 *lookup;                                 /* index -> coded entry (band+0x24) */
+    u8 *symbol;                                 /* value of each 4-bit symbol (band+0x10) */
+    u8 run;                                     /* bytes a fill symbol repeats */
+    u32 sym;                                    /* the decoded symbol byte */
+    if (*(u32 *)band != *(u32 *)((u8 *)band + 4)) return;
+    bitCount = *(u32 *)((u8 *)reader + 8);
+    countBits = *(u32 *)((u8 *)band + 0x28);
+    bits = *(u32 **)((u8 *)reader + 4);
+    value = *(u32 *)reader;
+    /* How many bytes this block holds, refilling the word buffer when short. */
+    if (bitCount < countBits) {
         u32 next = *bits++;
-        count = (value | (next << bitCount)) & (0xFFFFFFFFU >> (32 - available));
-        value = next >> (available - bitCount);
-        bitCount = bitCount + 32 - available;
+        count = (value | (next << bitCount)) & (0xFFFFFFFFU >> (32 - countBits));
+        value = next >> (countBits - bitCount);
+        bitCount = bitCount + 32 - countBits;
     } else {
-        count = value & (0xFFFFFFFFU >> (32 - available));
-        value >>= available;
-        bitCount -= available;
+        count = value & (0xFFFFFFFFU >> (32 - countBits));
+        value >>= countBits;
+        bitCount -= countBits;
     }
     if (count != 0) {
-        dst = *(u8 **)((u8 *)arg0 + 0x2C);
-        *(u8 **)arg0 = dst;
-        *(u8 **)((u8 *)arg0 + 4) = dst + count;
-        if (bitCount == 0) { w = *bits++; bitCount = 31; value = w >> 1; }
-        else { w = value; value >>= 1; bitCount--; }
-        if ((w & 1) == 0) {
-            dst = *(u8 **)((u8 *)arg0 + 0x2C);
-            table = (u8 *)arg0 + 0x10;
-            lookup = *(u8 **)((u8 *)arg0 + 0x24);
-            indexBits = *(u32 *)((u8 *)arg0 + 0x20);
+        out = *(u8 **)((u8 *)band + 0x2C);
+        *(u8 **)band = out;
+        *(u8 **)((u8 *)band + 4) = out + count;
+        /* The selector bit, refilling the buffer when it ran dry. */
+        if (bitCount == 0) { word = *bits++; bitCount = 31; value = word >> 1; }
+        else { word = value; value >>= 1; bitCount--; }
+        if ((word & 1) == 0) {
+            out = *(u8 **)((u8 *)band + 0x2C);
+            symbol = (u8 *)band + 0x10;
+            lookup = *(u8 **)((u8 *)band + 0x24);
+            indexBits = *(u32 *)((u8 *)band + 0x20);
             fill = 0;
             maskStorage.value = 0xFFFFFFFFU >> (32 - indexBits);
             while (count != 0) {
+                /* One Huffman symbol: indexBits of table index, then the code length. */
                 if (bitCount >= indexBits) {
                     code = value & maskStorage.value;
-                    s = lookup[code];
-                    len = s >> 4;
-                    code = s & 15;
-                    fw = table[code];
+                    entry = lookup[code];
+                    len = entry >> 4;
+                    code = entry & 15;
+                    sym = symbol[code];
                     value >>= len;
                     bitCount -= len;
                 } else {
                     u32 next = *bits;
                     code = (value | (next << bitCount)) & maskStorage.value;
-                    s = lookup[code];
-                    fw = table[s & 15];
-                    s >>= 4;
-                    if (bitCount >= s) { value >>= s; bitCount -= s; }
-                    else { value = next >> (s - bitCount); bits++; bitCount = bitCount + 32 - s; }
+                    entry = lookup[code];
+                    sym = symbol[entry & 15];
+                    entry >>= 4;
+                    if (bitCount >= entry) { value >>= entry; bitCount -= entry; }
+                    else { value = next >> (entry - bitCount); bits++; bitCount = bitCount + 32 - entry; }
                 }
-                if (fw >= 12) {
-                    run = bandRunLengths[fw - 12];
-                    fw = fill | (fill << 8);
-                    fw |= fw << 16;
+                if (sym >= 12) {
+                    /* Repeat the last literal byte for a coded run. */
+                    run = bandRunLengths[sym - 12];
+                    sym = fill | (fill << 8);
+                    sym |= sym << 16;
                     count -= run;
-                    if ((u32)dst & 3) {
+                    if ((u32)out & 3) {
                         do {
-                            *dst++ = fw;
+                            *out++ = sym;
                             run--;
                         } while (run != 0);
                         while (run >= 4) {
-                            *(u32 *)dst = fw;
-                            dst += 4;
+                            *(u32 *)out = sym;
+                            out += 4;
                             run -= 4;
                         }
                         while (run != 0) {
-                            *dst++ = fw;
+                            *out++ = sym;
                             run--;
                         }
                     } else {
                         do {
-                            *(u32 *)dst = fw;
-                            dst += 4;
+                            *(u32 *)out = sym;
+                            out += 4;
                             run -= 4;
                         } while (run != 0);
                     }
                 } else {
-                    *dst++ = fw;
-                    fill = fw;
+                    *out++ = sym;
+                    fill = sym;
                     count--;
                 }
             }
         } else {
+            /* One 4-bit value repeated over the whole block. */
             if (bitCount < 4) {
                 u32 next = *bits++;
                 code = (value | (next << bitCount)) & 15;
@@ -4647,14 +4660,16 @@ void decodeRunLengthBandBlock(void *arg0, void *arg1) {
             } else {
                 code = value & 15; value >>= 4; bitCount -= 4;
             }
-            memset(*(void **)((u8 *)arg0 + 0x2C), code, count);
+            memset(*(void **)((u8 *)band + 0x2C), code, count);
         }
     } else {
-        dst = *(u8 **)((u8 *)arg0 + 0x2C);
-        *(u8 **)((u8 *)arg0 + 4) = dst; *(u8 **)arg0 = dst + 4;
+        /* An empty block: publish nothing, but leave the band out of step so the
+         * next call knows there is nothing to keep. */
+        out = *(u8 **)((u8 *)band + 0x2C);
+        *(u8 **)((u8 *)band + 4) = out; *(u8 **)band = out + 4;
     }
-    *(u32 **)((u8 *)arg1 + 4) = bits;
-    *(u32 *)arg1 = value; *(u32 *)((u8 *)arg1 + 8) = bitCount;
+    *(u32 **)((u8 *)reader + 4) = bits;
+    *(u32 *)reader = value; *(u32 *)((u8 *)reader + 8) = bitCount;
 }
 
 void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
