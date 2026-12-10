@@ -1761,6 +1761,8 @@ extern "C" f32 fn_8013EFBC(f32 value) { return lbl_80561514 - value; }
 
 #pragma scheduling invalid_target
 extern "C" unsigned int checkZoneMasterMotion(const void *zoneMaster, int index) {
+    /* ZoneMaster vtable layout; only slots 17 (notify) and 23 (needsContinue)
+       are used here, the rest are unnamed placeholders. */
     class ZoneQuery {
     public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
@@ -1771,29 +1773,23 @@ extern "C" unsigned int checkZoneMasterMotion(const void *zoneMaster, int index)
         virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21();
         virtual void d22(); virtual void d23(); virtual int needsContinue();
     };
-#define kFloatEps        s_floatEpsilon
-#define StopEffects      applyEffectTimeline
-#define ShowContinueMenu showContinueMenu
-    /* RealName: CheckZoneMasterMotion. When the master's motion (+0x250) is
-       near zero, optionally notify it and stop its effects; otherwise just
-       notify it. Show the continue overlay if queried, and report whether its
-       event-state field (+0x134) is anything but 4. */
-    f32 magnitude = (f32)__fabs((f64)*(const f32 *)((const u8 *)zoneMaster + 0x250));
-    if (magnitude <= *(f32 *)&kFloatEps) {
+    /* When the master's speed (+0x250) is near zero, notify it only if its
+       notify flag (+0x13C) is set and stop its effect timeline (+0x140);
+       otherwise always notify. Show the continue overlay if the master asks,
+       and return whether its event state (+0x134) is anything but 4. */
+    f32 speed = (f32)__fabs((f64)*(const f32 *)((const u8 *)zoneMaster + 0x250));
+    if (speed <= *(f32 *)&s_floatEpsilon) {
         if (*(const u8 *)((const u8 *)zoneMaster + 0x13C) != 0)
             ((ZoneQuery *)zoneMaster)->notify(index);
-        s32 effectHandle = *(const s32 *)((const u8 *)zoneMaster + 0x140);
-        if (effectHandle != 0)
-            ((void (*)(s32, s32))StopEffects)(effectHandle, 0);
+        s32 effects = *(const s32 *)((const u8 *)zoneMaster + 0x140);
+        if (effects != 0)
+            ((void (*)(s32, s32))applyEffectTimeline)(effects, 0);
     } else {
         ((ZoneQuery *)zoneMaster)->notify(index);
     }
     if (((ZoneQuery *)zoneMaster)->needsContinue())
-        ShowContinueMenu();
+        showContinueMenu();
     return *(const s32 *)((const u8 *)zoneMaster + 0x134) != 4;
-#undef kFloatEps
-#undef StopEffects
-#undef ShowContinueMenu
 }
 #pragma scheduling on
 extern "C" s32 fn_8013F088(void *zoneMaster) {
