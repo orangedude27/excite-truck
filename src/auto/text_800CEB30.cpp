@@ -5171,13 +5171,13 @@ extern "C" s32 fn_800D1EA8(void *remoteSpk, s32 channel) {
     return (s32)((u32)(neg | value) >> 31);
 }
 
-extern void *lbl_8055DDBC;
+extern void *debugConsoleHead;
 extern "C" void __VprintfThunk(const char *, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void *, void *, const char *, void *);
 extern "C" void dbPrintf(const char *fmt, ...) {
     va_list vlist;
     va_start(vlist, fmt);
-    void *console = lbl_8055DDBC;
+    void *console = debugConsoleHead;
     if (console != 0) {
         Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void *)3, console, fmt, vlist);
     } else {
@@ -5250,15 +5250,15 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
     OSDisableInterrupts();
     viSetPreRetraceCallback(0);
     AIRegisterDMACallback_800591F0(0);
-    if (lbl_8055DDBC != 0) {
+    if (debugConsoleHead != 0) {
         fn_800D3634(0);
     }
     ((void (*)(s32 *))fn_800D1F7C)((s32 *)vlist);
-    if (lbl_8055DDBC != 0) {
-        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(lbl_8055DDBC, strings + 0x60, file, line);
-        Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void *)3, lbl_8055DDBC, msg, vlist);
-        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(lbl_8055DDBC, lbl_805597DC);
-        void *head = lbl_8055DDBC;
+    if (debugConsoleHead != 0) {
+        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(debugConsoleHead, strings + 0x60, file, line);
+        Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void *)3, debugConsoleHead, msg, vlist);
+        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(debugConsoleHead, lbl_805597DC);
+        void *head = debugConsoleHead;
         if (head == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(strings + 0x70, 0x1B2, strings + 0x7C);
         }
@@ -5267,17 +5267,17 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
         if (lines < 0) {
             lines = 0;
         }
-        head = lbl_8055DDBC;
+        head = debugConsoleHead;
         if (head == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(strings + 0x70, 0x22D, strings + 0x7C);
         }
         *(s32 *)((u8 *)head + 0x18) = lines;
-        head = lbl_8055DDBC;
+        head = debugConsoleHead;
         if (head == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(strings + 0x70, 0x1F1, strings + 0x7C);
         }
         ((u8 *)head)[0x22] = 1;
-        Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHead(lbl_8055DDBC);
+        Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHead(debugConsoleHead);
     } else {
         OSReport(strings + 0x60, file, line);
         __VprintfThunk(msg, vlist);
@@ -5289,7 +5289,7 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
 #pragma opt_tail_call on
 extern s32 lbl_8055DDD4;
 extern void* lbl_8055DDD4_ptr;
-extern void* lbl_8055DDBC;
+extern void* debugConsoleHead;
 extern "C" s32 fn_800D3F94(void*, s32, s32, s32);
 extern u32 lbl_80407BD8[];
 extern s32 lbl_8055DDC8;
@@ -5307,7 +5307,7 @@ extern "C" void Console_DrawDirectLines(void*, s32);
 extern "C" { DECL_SECTION(".sdata") extern const char sLineFormat[]; }
 extern "C" void CharWriter_Printf(s32, const char *, ...);
 extern "C" void db_DirectPrint(void *arg0, void *arg1, s32 arg2, const char *fmt, ...);
-extern void* lbl_8055DDBC;
+extern void* debugConsoleHead;
 extern "C" void fn_800D2098(const char *, s32, const char *, va_list);
 extern "C" void __VprintfThunk(const char*, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void*, void*, const char*, void*);
@@ -7613,13 +7613,13 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
     va_list vlist;
     va_start(vlist, msg);
 
-    void* console = lbl_8055DDBC;
+    void* console = debugConsoleHead;
     if (console != NULL) {
         Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(console, str + 0xA0, file, line);
-        Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void*)3, lbl_8055DDBC, msg, vlist);
-        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(lbl_8055DDBC, lbl_805597DC);
+        Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void*)3, debugConsoleHead, msg, vlist);
+        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(debugConsoleHead, lbl_805597DC);
 
-        msg = (const char*)lbl_8055DDBC;
+        msg = (const char*)debugConsoleHead;
         if (msg == NULL) {
             Panic__Q26nw4hbm2dbFPCciPCce(str + 0x70, 0x1B2, str + 0x7C);
         }
@@ -7633,7 +7633,7 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
         }
         *(s32*)((u8*)msg + 0x18) = lines;
 
-        msg = (const char*)lbl_8055DDBC;
+        msg = (const char*)debugConsoleHead;
         if (msg == NULL) {
             Panic__Q26nw4hbm2dbFPCciPCce(str + 0x70, 0x1F1, str + 0x7C);
         }

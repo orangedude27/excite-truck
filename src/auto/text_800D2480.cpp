@@ -3963,7 +3963,7 @@ extern "C" s32 fn_800D1E78(void *soundPlayer, s32 channel, s32 soundId);
 extern "C" s32 fn_800D1EA8(void *remoteSpk, s32 channel);
 
 
-extern void *lbl_8055DDBC;
+extern void *debugConsoleHead;
 extern "C" void __VprintfThunk(const char *, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void *, void *, const char *, void *);
 extern "C" void dbPrintf(const char *fmt, ...);
@@ -3992,7 +3992,7 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
 #pragma opt_tail_call on
 extern s32 lbl_8055DDD4;
 extern void* lbl_8055DDD4_ptr;
-extern void* lbl_8055DDBC;
+extern void* debugConsoleHead;
 extern "C" s32 fn_800D3F94(void*, s32, s32, s32);
 extern u32 lbl_80407BD8[];
 extern s32 lbl_8055DDC8;
@@ -4010,7 +4010,7 @@ extern "C" void Console_DrawDirectLines(void*, s32);
 extern "C" { DECL_SECTION(".sdata") extern const char sLineFormat[]; }
 extern "C" void CharWriter_Printf(s32, const char *, ...);
 extern "C" void db_DirectPrint(void *arg0, void *arg1, s32 arg2, const char *fmt, ...);
-extern void* lbl_8055DDBC;
+extern void* debugConsoleHead;
 extern "C" void fn_800D2098(const char *, s32, const char *, va_list);
 extern "C" void __VprintfThunk(const char*, va_list);
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void*, void*, const char*, void*);
@@ -6383,14 +6383,14 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
 /* Hides the shared on-screen debug console: clears ConsoleHead::visible, which
    Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHead checks before
    drawing. This is console.h's inline show/hide helper at line 0x1F1 -- the same
-   check nw4hbm::db::Warning uses when it sets visible to 1. lbl_8055DDBC is the
+   check nw4hbm::db::Warning uses when it sets visible to 1. debugConsoleHead is the
    console head; lbl_8031EA40 / lbl_8031EA4C are "console.h" and
    "Pointer must not be NULL (console)". */
 extern "C" void fn_800D2480(void) {
-    if (lbl_8055DDBC == NULL) {
+    if (debugConsoleHead == NULL) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031EA40, 0x1F1, lbl_8031EA4C);
     }
-    ((nw4hbm::db::detail::ConsoleHead *)lbl_8055DDBC)->visible = 0;
+    ((nw4hbm::db::detail::ConsoleHead *)debugConsoleHead)->visible = 0;
 }
 
 /* Prints the debug console's stored lines from its scroll position on: through the
@@ -6487,13 +6487,13 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
     va_list vlist;
     va_start(vlist, msg);
 
-    void* console = lbl_8055DDBC;
+    void* console = debugConsoleHead;
     if (console != NULL) {
         Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(console, str + 0xA0, file, line);
-        Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void*)3, lbl_8055DDBC, msg, vlist);
-        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(lbl_8055DDBC, lbl_805597DC);
+        Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void*)3, debugConsoleHead, msg, vlist);
+        Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(debugConsoleHead, lbl_805597DC);
 
-        msg = (const char*)lbl_8055DDBC;
+        msg = (const char*)debugConsoleHead;
         if (msg == NULL) {
             Panic__Q26nw4hbm2dbFPCciPCce(str + 0x70, 0x1B2, str + 0x7C);
         }
@@ -6507,7 +6507,7 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
         }
         *(s32*)((u8*)msg + 0x18) = lines;
 
-        msg = (const char*)lbl_8055DDBC;
+        msg = (const char*)debugConsoleHead;
         if (msg == NULL) {
             Panic__Q26nw4hbm2dbFPCciPCce(str + 0x70, 0x1F1, str + 0x7C);
         }
