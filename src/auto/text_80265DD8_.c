@@ -494,25 +494,25 @@ void SplineCursor_Advance(void *cursor, int timeValue, int hardReset, int resetS
   *((float *) (((char *) cursor) + 0xC)) = output;
 }
 
-void adjustCameraPositionAlongDirection(float *params, float *outPoint, float *basePoint, float *direction, int count) {
-    float dot;
-    float weight;
-    float factor;
+/* Offset a camera point along a direction by weight * (distance - 30.0): compute the distance from basePoint to the other point via PSQUATMultiply, scale the excess over lbl_8055C4C4 (30.0f) by cfg[3], and add direction*factor to basePoint. */ void adjustCameraPositionAlongDirection(float *cfg, float *out, float *base, float *dir, int otherPoint) {
+    float excess;
+    float cfgWeight;
+    float offset;
     float x;
     float y;
     float z;
 
     /* Compute outPoint = basePoint + direction * (params[3] * (PSQUATMultiply(basePoint, count) - 30.0)). */
-    dot = PSQUATMultiply(basePoint, count) - lbl_8055C4C4;
-    weight = params[3];
-    dot = dot - lbl_80563C20;
-    factor = lbl_80563C20 + weight * dot;
-    x = basePoint[0] + direction[0] * factor;
-    y = basePoint[1] + direction[1] * factor;
-    z = basePoint[2] + direction[2] * factor;
-    outPoint[0] = x;
-    outPoint[1] = y;
-    outPoint[2] = z;
+    excess = PSQUATMultiply(base, otherPoint) - lbl_8055C4C4;
+    cfgWeight = cfg[3];
+    excess = excess - lbl_80563C20;
+    offset = lbl_80563C20 + cfgWeight * excess;
+    x = base[0] + dir[0] * offset;
+    y = base[1] + dir[1] * offset;
+    z = base[2] + dir[2] * offset;
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
 }
 
 #pragma push
