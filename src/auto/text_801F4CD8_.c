@@ -1885,7 +1885,7 @@ static inline void swapEndian24Records(unsigned char *b, int count) {
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void swapArchiveEndian90(void *unused, unsigned char *p)
+/* Byte-swap the archive record block at p+0x2c: mirror the 16-byte header, swap 3 x 24-byte records, mirror the 12-byte tail. */ extern "C" void swapArchiveEndian90(void *unused, unsigned char *p)
 {
     unsigned char a;
     unsigned char b;
