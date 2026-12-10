@@ -8390,7 +8390,7 @@ extern "C" s32 fn_802268A0(void *arg0, s32 commandId) {
     return commandId == 0xD || (u32)commandId == 0x126 || (u32)commandId == 0x128;
 }
 
-extern "C" u32 fn_802268E8(void *arg0) {
+extern "C" u32 getCellDisplayState(void *arg0) {
     class Obj7 { public: virtual s32 f0(); virtual s32 f1(); virtual s32 f2(); virtual s32 f3(); virtual s32 f4(); virtual s32 f5(); virtual s32 f6(); virtual s32 f7(); };
     /* Compute a UI/state result from tracked/flag fields and a related object's vtable query. */
     s32 *trackedValue;
