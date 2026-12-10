@@ -18,7 +18,7 @@ extern unsigned char lbl_80488798_u8[];
 extern char lbl_8033A51C[];
 extern void Abend_Panic(const char *, ...);
 extern char lbl_8033A578[];
-int fn_801F196C(int, int);
+int wheelSlotOffset(int, int);
 extern void drawWheelInstance(void *, int, float);
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -1196,16 +1196,16 @@ int fn_801F17DC(void *arg0) {
 extern int gWheelEntryTable[64];
 extern char lbl_8033A544[];
 void Abend_Panic(const char *, ...);
-int fn_801F196C(int, int);
+int wheelSlotOffset(int, int);
 #pragma push
 #pragma small_data off
 #pragma pop
-int fn_801F196C();
+int wheelSlotOffset();
 /* Return the wheel-entry pointer held in the (car, wheel) slot table gWheelEntryTable for the current car/wheel indices. */
 #pragma push
 #pragma dont_inline on
 int getWheelEntry(void) {
-    return gWheelEntryTable[fn_801F196C()];
+    return gWheelEntryTable[wheelSlotOffset()];
 }
 #pragma pop
 #pragma push
@@ -1213,7 +1213,7 @@ int getWheelEntry(void) {
 #pragma small_data off
 void fn_801F1878(void *entry) {
     /* Register a wheel entry in the (car, wheel) slot table, warning if the slot is already occupied. */
-    int slotIndex = fn_801F196C(*(int *)((char *)entry + 8), *(int *)((char *)entry + 0xC));
+    int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8), *(int *)((char *)entry + 0xC));
 
     if (gWheelEntryTable[slotIndex] != 0) {
         Abend_Panic(
@@ -1230,7 +1230,7 @@ void fn_801F1878(void *entry) {
 /* Unregister a wheel entry from the (car, wheel) slot table, panicking if its
  * slot is already empty, then clear the slot. */
 int fn_801F18F0(void *entry) {
-    int slotIndex = fn_801F196C(*(int *)((char *)entry + 8),
+    int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8),
                                 *(int *)((char *)entry + 0xC));
     if (gWheelEntryTable[slotIndex] == 0) {
         Abend_Panic(lbl_8033A578,
@@ -1240,7 +1240,7 @@ int fn_801F18F0(void *entry) {
     gWheelEntryTable[slotIndex] = 0;
 }
 #pragma pop
-int fn_801F196C(int index, int base) {
+int wheelSlotOffset(int index, int base) {
     /* Compute the address offset for an element at index in a 4-byte stride table. */
     return base + index * 4;
 }
