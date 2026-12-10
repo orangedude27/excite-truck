@@ -1795,14 +1795,14 @@ extern "C" f32 getFramePlayerSpeed(void* player) {
     return *(f32*)((u8*)player + 0x25D4);
 }
 
-extern "C" void fn_80158F34(void**);
+extern "C" void noopTrackerPreHook(void**);
 extern "C" f32 emitBonusTrackerValue(void*, void*);
 /* Run a per-frame update for this object: apply a pre-hook, emit its current value when active,
  * and trigger an event for the selected entry under specific game-state conditions. */
 extern "C" void endAirBonus(void* self, void* context) {
     void* savedContext = context;
     s32 selectedValue;
-    fn_80158F34(&savedContext);
+    noopTrackerPreHook(&savedContext);
     if (*(f32*)((u8*)self + 0x25C) > lbl_80561754) {
         emitBonusTrackerValue(self, savedContext);
     }
@@ -1815,7 +1815,7 @@ extern "C" void endAirBonus(void* self, void* context) {
 }
 
 #pragma dont_inline on
-void fn_80158F34(void** contextPtr) {
+void noopTrackerPreHook(void** contextPtr) {
     /* Default empty per-frame pre-hook: leaves the caller's context pointer untouched. */
 }
 
@@ -2341,7 +2341,7 @@ check:
 // (player + 0x1F0 == 0x50) that is not a replay playback (isReplayPlayback()).
 extern "C" void fn_8015A538(void* tracker, void* player) {
     void* hookedPlayer = player;
-    fn_80158F34(&hookedPlayer);
+    noopTrackerPreHook(&hookedPlayer);
     if (*(s32*)((char*)tracker + 0x264) > 0) {
         fn_80158F34b((void*)tracker, *(void**)((char*)&hookedPlayer));
     }
@@ -3812,7 +3812,7 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
    last entry's id is valid and state/mode checks pass, triggers event 6. */
 extern "C" void fn_8015D270(void* self, void* param) {
     void* paramCopy = param;
-    fn_80158F34(&paramCopy);
+    noopTrackerPreHook(&paramCopy);
     if (*(s32*)((u8*)self + 0x264) > 0) {
         ((f32 (*)(void*, void*))fn_8015A368)(self, paramCopy);
     }
@@ -4824,7 +4824,7 @@ extern "C" void stopBonusTracker(Unk801577F0* tracker) {
 /* End the drift bonus tracker's current bonus: hand the built-up value to emitBonusTrackerValue, bank the last record's scored count into the "drift" lifetime counter for single-player (getRecordPlayerCount()==1) truck runs that are not replay playback (isReplayPlayback()), and stop the tracker's drift sound. */ extern "C" void endDriftBonus(void *tracker, void *player) {
     void *playerArg = player;
     s32 scoredCount;
-    fn_80158F34(&playerArg);
+    noopTrackerPreHook(&playerArg);
     if (*(f32 *)((u8 *)tracker + 0x25C) > 0.0f) {
         emitBonusTrackerValue(tracker, playerArg);
     }
