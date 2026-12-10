@@ -6,7 +6,7 @@
 void addAchievementCounterValue();
 s32 canRecordAchievements(void);
 extern s8 sCapExcitePoints;
-extern s32 lbl_8055D618;
+extern s32 sMaxExcitePoints;
 extern char lbl_802FE060[];
 
 /* One of the 8 lifetime counters (lbl_802FDF30): the short key a caller
@@ -512,7 +512,7 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
 
     if (canRecordAchievements()) {
         if (counterId == 0 && *(u8 *)&sCapExcitePoints != 0) {
-            limit = lbl_8055D618 - fn_8001F89C(counterId, getCurrentIdentSlot());
+            limit = sMaxExcitePoints - fn_8001F89C(counterId, getCurrentIdentSlot());
             clampedAmount = amount;
             if (limit < amount)
                 clampedAmount = limit;
@@ -744,12 +744,12 @@ s32 canRecordAchievements(void) {
 }
 
 extern s8 sCapExcitePoints;
-extern s32 lbl_8055D618;
+extern s32 sMaxExcitePoints;
 extern s32 fn_80018FB4(void);
 void fn_8001FD4C(s8 enabled) {
     /* Sets the excite-point cap flag and caches the MAX_EXCITE_POINTS unlockable value used by addAchievementCounterValue. */
     sCapExcitePoints = enabled;
-    lbl_8055D618 = fn_80018FB4();
+    sMaxExcitePoints = fn_80018FB4();
 }
 
 #pragma dont_inline off
