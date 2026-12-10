@@ -1359,14 +1359,14 @@ void fn_802335F0(u8 *text, s32 font, f32 x, f32 y) {
 #pragma push
 #pragma dont_inline on
 /* Draw text at (x, y) with default vertical scale, alpha, and no extra offset when the string is non-empty. */
-void drawText(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2) {
+void drawText(u8 *text, s32 font, s32 color, s32 lineSpacing, f32 x, f32 y, f32 z) {
     #pragma scheduling invalid_target
-    s32 sp8;
+    s32 colorValue;
 
-    sp8 = arg2;
-    debugHookTextColor(&sp8);
-    if ((s8)*arg0 != 0) {
-        fn_80232040(arg0, arg1, sp8, arg3, 0, farg0, farg1, f32OneAlt, farg2, f32OneAlt, lbl_8056368C);
+    colorValue = color;
+    debugHookTextColor(&colorValue);
+    if ((s8)*text != 0) {
+        fn_80232040(text, font, colorValue, lineSpacing, 0, x, y, f32OneAlt, z, f32OneAlt, lbl_8056368C);
     }
 }
 #pragma pop
