@@ -646,7 +646,7 @@ void fn_802EAB28(void) {
     extern char lbl_805587E0[];
     extern char lbl_805584A0;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
-    extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_8055D268, lbl_8055D26C;
+    extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_8055D268, pcmChannelCount;
     extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, lbl_805600B0, lbl_805600BC, lbl_805600C0, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
@@ -858,12 +858,12 @@ void fn_802EAB28(void) {
                         if (lbl_80560098 != 0) {
                             lbl_8055D25C = info[1];
                             lbl_8055D268 = info[2];
-                            if (lbl_8055D25C != lbl_8055D260 || lbl_8055D268 != lbl_8055D26C || (unsigned char)lbl_805600C9 != 0) {
+                            if (lbl_8055D25C != lbl_8055D260 || lbl_8055D268 != pcmChannelCount || (unsigned char)lbl_805600C9 != 0) {
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x504);
                                 while (*(int *)((char *)&lbl_805600C0 + 4) < 4 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
-                                lbl_8055D26C = lbl_8055D268;
+                                pcmChannelCount = lbl_8055D268;
                                 lbl_8055D264 = lbl_8055D25C;
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x528);
                                 while (lbl_8055D260 != lbl_8055D264 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
@@ -961,11 +961,11 @@ void fn_802EAB28(void) {
 #pragma pop
 extern int lbl_805600B0;
 extern int lbl_805600C0;
-extern int lbl_8055D26C;
+extern int pcmChannelCount;
 extern void *memset(void *, int, int);
 #pragma use_lmw_stmw off
 int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
-    int elem = *(volatile int *)&lbl_8055D26C;
+    int elem = *(volatile int *)&pcmChannelCount;
     int writePos = *(volatile int *)&lbl_805600B8;
     int bytes;
     int rem;
