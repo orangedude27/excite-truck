@@ -25,7 +25,7 @@ int operatorNewArray(int, int *);
 #pragma scheduling invalid_target
 /* Initialize the alarm-event queue: allocate the 0x500-byte buffer tagged
    "alarm_event" and reset the pending-event count to zero. */
-void fn_801B8B84(void) {
+void InitAlarmEventQueue(void) {
     s_alarmEventQueue = (void *)operatorNewArray(0x500, s_alarmEventTag);
     s_alarmEventCount = 0;
 }

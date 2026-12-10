@@ -1082,7 +1082,7 @@ extern void fn_801B52CC(void);
 extern void fn_801B5364(int, void *);
 extern void initPhobPools(void);
 extern void fn_801B8318(void);
-extern void fn_801B8B84(void);
+extern void InitAlarmEventQueue(void);
 extern void fn_801C1B9C(void);
 extern void fn_801C4AD0(void);
 extern void fn_801C4B10(void);
@@ -1168,7 +1168,7 @@ void fn_80178DD4(int arg0)
   fn_801A4E28();
   fn_801AFAC8();
   fn_801B06C8();
-  fn_801B8B84();
+  InitAlarmEventQueue();
   fn_801CEC80();
   fn_80181F30();
   fn_801DE0A4();
