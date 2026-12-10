@@ -38,7 +38,7 @@ extern int lbl_8055E5F0;
 extern char lbl_80335718[];
 extern char lbl_80335744[];
 extern char lbl_80335808[];
-extern void *lbl_80435628[];
+extern void *sFencePostTable[];
 extern void Abend_Panic(const char *, ...);
 extern void **fn_801A9700(void **);
 extern int gFrameCount;
@@ -1429,7 +1429,7 @@ void *fn_801AC330(void *object) {
     struct FencePost *post = (struct FencePost *)object;
     /* The module's globals: the posts placed in the level, how many there are, and the rope
      * solver ("ppsys") the fence strung between them is simulated by. */
-#define fencePostTable lbl_80435628
+#define fencePostTable sFencePostTable
 #define fencePostCount lbl_8055E5EC
 #define fenceRope lbl_8055E5F0
 
@@ -1498,7 +1498,7 @@ void initFencePole(void *self, void *config) {
     *(float *)((char *)self + 0x24C) = defaultValue;
     *(void **)((char *)self + 0x23C) = 0;
     if (hasPreviousPole) {
-        candidatePole = lbl_80435628[poleCount - 1];
+        candidatePole = sFencePostTable[poleCount - 1];
         if (PSVECSquareDistance((const Vec *)((char *)candidatePole + 0x60),
                                 (const Vec *)((char *)self + 0x60)) < fencePoleBindRangeSq) {
             *(void **)((char *)self + 0x23C) = candidatePole;
@@ -1576,7 +1576,7 @@ void fn_801AC544(void *arg0)
     float zero = lbl_8056247C;
     npoints = (nlinks = (nanchors = 0));
     {
-      void **iter = lbl_80435628;
+      void **iter = sFencePostTable;
       for (i = 0; i < lbl_8055E5EC; iter++, i++)
       {
         char *obj = *iter;
@@ -1847,7 +1847,7 @@ extern void appendEventRecord(int, void *, int);
     ((float *) paramTemplate)[11] = tailValue;
     ((float *) paramTemplate)[12] = fillValue;
     fn_801C2694(rope, (int *) points, (float *) paramTemplate, (float *) (paramTemplate + 0x28), (float *) (paramTemplate - (-0x1C)), (float *) (paramTemplate + 0x10), (float *) (paramTemplate + 4), markerValue, fillValue);
-    postPtr = (void **) lbl_80435628;
+    postPtr = (void **) sFencePostTable;
     postIndex = 0;
     zero = 0;
     while (postIndex < lbl_8055E5EC)
