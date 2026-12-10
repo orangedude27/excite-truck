@@ -99,7 +99,7 @@ int fn_801F0010(int modName, int wheel) {
 #undef InitWheelInstance
 }
 
-extern float lbl_80562F10;
+extern float inchesToMeters;
 extern float lbl_80562F14;
 extern float lbl_80562F18;
 extern char lbl_8033A400[];
@@ -179,11 +179,11 @@ extern "C" void readWheelModDimensions(void *out, void *source) {
     Fn801F0148VTable *object = (Fn801F0148VTable *)source;
 
     /* Read tire_diameter, rim_diameter, and width values via v7, scale them, and store results into out. */
-    value = object->v7((int)&lbl_8033A400) * lbl_80562F10;
+    value = object->v7((int)&lbl_8033A400) * inchesToMeters;
     *(float *)((char *)out + 0x18) = value * lbl_80562F14;
-    value = object->v7((int)&lbl_8033A410) * lbl_80562F10;
+    value = object->v7((int)&lbl_8033A410) * inchesToMeters;
     *(float *)((char *)out + 0x1C) = value * lbl_80562F14;
-    value = object->v7((int)&lbl_8055B0C0) * lbl_80562F10;
+    value = object->v7((int)&lbl_8055B0C0) * inchesToMeters;
     *(float *)((char *)out + 0x24) = lbl_80562F18;
     *(float *)((char *)out + 0x20) = value;
 }
@@ -553,7 +553,7 @@ extern "C" void initWheelMod(int wheel, const char *className) {
 #pragma pop
 
 #pragma pop
-extern float lbl_80562F10;
+extern float inchesToMeters;
 extern float lbl_80562F14;
 extern float lbl_80562F18;
 extern int lbl_8055B0C0;
