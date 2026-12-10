@@ -798,6 +798,8 @@ typedef struct RaceOverlay {
 #define FMT_STR           (&lbl_80558BA8)  /* "%s" */
 #define MSG_DAMAGE        (&lbl_80558BAC)  /* "DAMAGE": off-screen marker name */
 #define MSG_KILLED        (&lbl_80558BB4)  /* "KILLED": likewise, for a wrecked racer */
+#define MSG_RESET         (&lbl_80558BBC)  /* "reset": warning shown when the player is reset */
+#define MSG_WRONGWAY      (&lbl_802FCDB4)  /* "wrong_way": warning shown when driving the wrong way */
 
 extern s32 Sound_isActive(void);
 extern void drawCountdownTimer(void);
