@@ -81,7 +81,7 @@ s32 VFiPFCACHE_FlushAllCaches(void* p_vol) {
         return err;
     }
 
-    err = fn_800A8AD4(p_vol, *(void**)&((u8*)p_vol)[0x1634]);
+    err = fnFlushCachePageList_tmp(p_vol, *(void**)&((u8*)p_vol)[0x1634]);
     if (!err) {
         return 0;
     }
