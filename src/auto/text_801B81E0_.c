@@ -18,7 +18,7 @@ extern char arenaEventActive;
 extern int arenaEventId;
 extern float modeTimer;
 extern float defaultDamageFactor;
-extern float lbl_80562744;
+extern float zeroF32;
 #pragma cplusplus on
 struct Dummy_801B826C {
     virtual void d0();
@@ -215,7 +215,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     damageFactor = ((Dummy_801B826C *)object)->d10(sDamageFactor, defaultDamageFactor);
     arenaEventActive = 0;
     initContestEntryList();
-    modeTimer = lbl_80562744;
+    modeTimer = zeroF32;
 }
 #pragma dont_inline reset
 #pragma pop
@@ -228,23 +228,23 @@ extern "C" void fn_801B8318(void) {
 #pragma cplusplus on
 /* Shut down the current object: notify the system, invoke its vfunc (slot f0)
  * with 1 if present, then clear the global pointer and reset the float array at
- * lbl_80436D08 to lbl_80562744. */
+ * lbl_80436D08 to zeroF32. */
 extern "C" void fn_801B832C(void) {
     extern void clearContestEntries(void);
     extern float lbl_80436D08[];
-    extern float lbl_80562744;
+    extern float zeroF32;
     clearContestEntries();
     if (gArenaMaster != 0)
         ((Dummy_801B8318 *)gArenaMaster)->f0(1);
-    lbl_80436D08[0] = lbl_80562744;
+    lbl_80436D08[0] = zeroF32;
     gArenaMaster = 0;
-    lbl_80436D08[1] = lbl_80562744;
-    lbl_80436D08[2] = lbl_80562744;
-    lbl_80436D08[3] = lbl_80562744;
-    lbl_80436D08[4] = lbl_80562744;
-    lbl_80436D08[5] = lbl_80562744;
-    lbl_80436D08[6] = lbl_80562744;
-    lbl_80436D08[7] = lbl_80562744;
+    lbl_80436D08[1] = zeroF32;
+    lbl_80436D08[2] = zeroF32;
+    lbl_80436D08[3] = zeroF32;
+    lbl_80436D08[4] = zeroF32;
+    lbl_80436D08[5] = zeroF32;
+    lbl_80436D08[6] = zeroF32;
+    lbl_80436D08[7] = zeroF32;
 }
 #pragma cplusplus off
 void* getArenaMaster(void) {
@@ -263,7 +263,7 @@ extern "C" void fn_801B83A8(void) {
     #define gSharedFloats lbl_80436D08
     #define gStatusFlag arenaEventActive
     #define gTimer modeTimer
-    #define gZeroFloat lbl_80562744
+    #define gZeroFloat zeroF32
     #define RunGlobalUpdate fn_801619A8
 
     extern float gSharedFloats[];
@@ -301,7 +301,7 @@ void fn_801B8418(void) {
 extern "C" void fn_801B841C(void) {
     extern void fn_80161A18(void);
     extern float modeTimer;
-    extern float lbl_80562744;
+    extern float zeroF32;
     extern float lbl_80562748;
     struct Dummy {
         virtual void d0();
@@ -320,7 +320,7 @@ extern "C" void fn_801B841C(void) {
     if (((Dummy *)gArenaMaster)->d7() != 0)
         modeTimer += lbl_80562748;
     else
-        modeTimer = lbl_80562744;
+        modeTimer = zeroF32;
 }
 #pragma cplusplus off
 /* No operation. */
