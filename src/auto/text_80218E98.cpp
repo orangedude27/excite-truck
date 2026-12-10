@@ -380,7 +380,7 @@ extern "C" f32 lbl_80563504;
 extern "C" f32 lbl_80563510;
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void fn_8021D61C(void *);
-extern "C" u8 lbl_8033EB14[];
+extern "C" u8 memoryCardResourceVTable[];
 extern "C" char lbl_8055B87C;
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void drawFormattedText(s32, s32, s32, s32, s32, s32);
@@ -3383,7 +3383,7 @@ extern "C" void *fn_8021D6A0(void *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
 
     ((void *(*)(void *, s32, s32, s32, u8 *, s32, s32, s32, s32))initChoiceListWidget)(
         self, arg1, arg2, arg3, arg4, 8, 0, 0, zero);
-    *(void **)self = lbl_8033EB14;
+    *(void **)self = memoryCardResourceVTable;
     {
         s32 config[22] = {};
         config[0] = arg5;
@@ -3405,7 +3405,7 @@ extern "C" void *fn_8021D6A0(void *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
 extern "C" void *__dt__Q34Game10MemoryCard8ResourceFv(void *self, s32 shouldDelete) {
     /* Deleting destructor: restore the vtable, release the resource slot at +0x2C4, run the base destructor, and optionally delete. */
     if (self != 0) {
-        *(void **)self = lbl_8033EB14;
+        *(void **)self = memoryCardResourceVTable;
         fn_8022A8E4(*(s32 *)((u8 *)self + 0x2C4));
         fn_8021D300(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
