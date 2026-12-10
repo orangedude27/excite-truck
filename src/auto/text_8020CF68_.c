@@ -68,7 +68,7 @@ extern void fn_80206454(void);
 extern void Sound_start(void);
 extern void fn_80206444(void);
 extern float getEffectiveMasterVolume(void);
-extern float fn_8020A5F0(void);
+extern float getMusicVolumeSetting(void);
 extern int fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void updateUiAnimationClock(int);
@@ -275,7 +275,7 @@ void fn_8020D224(void) {
     value = getEffectiveMasterVolume(); /* mixer: the volume the effects play at */
     volEffects = value;
     volEffectsSaved = value;
-    value = fn_8020A5F0(); /* music: the volume the music plays at */
+    value = getMusicVolumeSetting(); /* music: the volume the music plays at */
     volMusic = value;
     volMusicSaved = value;
     if (fn_80265D64() == 0)

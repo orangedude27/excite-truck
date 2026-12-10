@@ -28,7 +28,7 @@ void* fn_8020A69C(void) {
 #include "types.h"
 
 extern f32 lbl_8055EDD8;
-/* Set the global music playback volume (the "Music" setting), read back by fn_8020A5F0. */
+/* Set the global music playback volume (the "Music" setting), read back by getMusicVolumeSetting. */
 void setMusicVolumeSetting(f32 volume) {
     lbl_8055EDD8 = volume;
 }
@@ -114,7 +114,7 @@ extern char lbl_8055B568;
 }
 
 /* Return the global music playback volume (the "Music" setting), set by setMusicVolumeSetting and used as the level music plays at. */
-f32 fn_8020A5F0(void) {
+f32 getMusicVolumeSetting(void) {
     return lbl_8055EDD8;
 }
 
@@ -146,7 +146,7 @@ extern void LoadFloatOption(int, void *, f32 *);
     f32 newVolume;
 
     /* Load the saved "music_volume" setting (current volume as default) and apply it. */
-    newVolume = fn_8020A5F0();
+    newVolume = getMusicVolumeSetting();
     fn_801331C4(4, (void *)lbl_8033C278, &newVolume);
     setMusicVolumeSetting(newVolume);
 }

@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int getEventContestEntry();
-extern float fn_8020A5F0(void);
+extern float getMusicVolumeSetting(void);
 extern void runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int lbl_802FA320[];
 extern char lbl_80342DC8[];
@@ -30,7 +30,7 @@ void fn_802445FC(int arg0, int arg1, int arg2) {
     text[7] = arg2;
     text[8] = 0;
     text[9] = 1000;
-    *(float *)&text[10] = fn_8020A5F0();
+    *(float *)&text[10] = getMusicVolumeSetting();
 
     vp = lbl_802FA320;
     v1 = vp[1];

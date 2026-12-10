@@ -97,7 +97,7 @@ extern char attractMovieName[];
 extern char demoIdxParamName[];
 extern char lbl_8034397C[];
 extern char songIdParamName;
-extern float fn_8020A5F0(void);
+extern float getMusicVolumeSetting(void);
 extern void fn_8023D704(s32);
 extern void fn_80129AFC(void);
 extern void ClearKeyHistory(void);
@@ -467,7 +467,7 @@ extern "C" void runKioskDemoSelection(void) {
     void *demoSubobject;
 
     if (lbl_8055F268 == 0) {
-        lbl_8055F264 = fn_8020A5F0();
+        lbl_8055F264 = getMusicVolumeSetting();
         lbl_8055F268 = 1;
     }
     lbl_8055F260 = 1;

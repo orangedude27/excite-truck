@@ -29,7 +29,7 @@ typedef unsigned long u32;
 typedef float f32;
 typedef double f64;
 
-extern f32 fn_8020A5F0(void);
+extern f32 getMusicVolumeSetting(void);
 extern void stopTrackMusic(void);
 extern void fn_8020C140(void);
 
@@ -121,7 +121,7 @@ void fn_8020C2AC(void) {
     void *o2;
 
     lbl_8055EE40 = 0;
-    lbl_8055EE48 = fn_8020A5F0();
+    lbl_8055EE48 = getMusicVolumeSetting();
     base = (s32 *)&sPreRaceTrackTable;
     f31val = lbl_805632DC;
     lbl_8055EE4C = lbl_805632F0;
@@ -284,7 +284,7 @@ extern "C" void musicPreRaceShutdown(void) {
     gMasterFade = kFullVolume;
     gFadeTarget = kFullVolume;
     gStartVolume = kFullVolume;
-    gMusicVolume = fn_8020A5F0();
+    gMusicVolume = getMusicVolumeSetting();
     gAudioActive = 0;
     gFeaturedTrackActive = 0;
     gTrackStartFrame = 0;
