@@ -61,7 +61,7 @@ extern void MRModel_ReleaseModel();
 extern void *s_waterQuadTable[];
 extern unsigned char lbl_8055CF70;
 extern int sWaterQuadCount;
-extern int lbl_8055CF6C;
+extern int sGenSurfModel;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Parses a 4-byte dotted decimal string into a packed integer, or falls back to hex parsing; returns defaultValue on failure. */
@@ -242,7 +242,7 @@ void fn_802BF160(void)
   register unsigned int m6;
   float elapsed;
   float rate;
-  if (lbl_8055CF6C == (-1))
+  if (sGenSurfModel == (-1))
   {
     return;
   }
@@ -310,7 +310,7 @@ void fn_802BF160(void)
     ((volatile float *) scratch)[7] = f4;
     DrawList_setAlpha(sampleAlphaCurve(f27, (int) m6));
     gxLoadTexMtx(0, (int) scratch);
-    fn_802C7040(lbl_8055CF6C);
+    fn_802C7040(sGenSurfModel);
     ++i;
     point += 3;
   }
@@ -331,9 +331,9 @@ void fn_802BF350(void) {
         }
     }
     if (fn_8012C33C(sGenSurfModPath) != 0) {
-        lbl_8055CF6C = mrModelCreateFromPath(sGenSurfModPath, 0, 0);
+        sGenSurfModel = mrModelCreateFromPath(sGenSurfModPath, 0, 0);
     } else {
-        lbl_8055CF6C = -1;
+        sGenSurfModel = -1;
     }
 }
 
@@ -357,11 +357,11 @@ extern "C" void fn_802BF40C(void) {
             s_waterQuadTable[i] = 0;
         }
     }
-    handle = lbl_8055CF6C;
+    handle = sGenSurfModel;
     sWaterQuadCount = 0;
     if (handle != -1) {
         MRModel_ReleaseModel(handle);
-        lbl_8055CF6C = -1;
+        sGenSurfModel = -1;
     }
 }
 #pragma cplusplus reset
