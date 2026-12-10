@@ -2712,7 +2712,7 @@ void fn_8006B26C_orphan(tBTM_VSC_CMPL *p_vsc_cmpl) {
     u8 packet[0x100];
 
     if (p_vsc_cmpl != 0) {
-        if (lbl_8055DC3A == lbl_8055DC39) {
+        if (lbl_8055DC3A_orphan == lbl_8055DC39_orphan) {
             wudInitSub();
             return;
         }
