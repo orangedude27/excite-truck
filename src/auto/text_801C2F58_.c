@@ -336,28 +336,28 @@ s32 parseInterludeWhoMask(char *who) {
 #pragma dont_inline reset
 
 #pragma auto_inline off
-s32 parseWhoListMask(s32 arg0) {
+s32 parseWhoListMask(s32 whoList) {
     /* Parse a space-separated list of "who" tokens into a combined player mask. */
-    char buf[0x100];
+    char copy[0x100];
     char *token;
-    char *p;
-    s32 result;
-    strcpy(buf, (char *)arg0);
-    token = buf;
-    p = token;
-    result = 0;
+    char *cursor;
+    s32 mask;
+    strcpy(copy, (char *)whoList);
+    token = copy;
+    cursor = token;
+    mask = 0;
     do {
         s32 isLastToken = 0;
         char c;
-        while ((c = *p) != ' ' && c != 0) p++;
+        while ((c = *cursor) != ' ' && c != 0) cursor++;
         if (c == 0) isLastToken = 1;
-        *p = 0;
-        result |= parseInterludeWhoMask(token);
+        *cursor = 0;
+        mask |= parseInterludeWhoMask(token);
         if (isLastToken) break;
-        p++;
-        token = p;
+        cursor++;
+        token = cursor;
     } while (1);
-    return result;
+    return mask;
 }
 #pragma scheduling invalid_target
 s32 fn_801C3A00(u32 playerMask) {
