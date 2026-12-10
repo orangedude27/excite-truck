@@ -8945,9 +8945,9 @@ extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask
 #pragma push
 #pragma opt_dead_assignments off
 /* Allocate and initialize a 0xED78-byte audio/decode context, then run device init. */
-extern "C" s32 initAudioStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Sets up the decode arena, allocates and zeroes a 0xED78-byte stream context from it, records the stream size, parses the MP3 stream header; returns the context, or NULL if the arena ran out. */ extern "C" s32 initAudioStream(s32 streamPtr, s32 streamSize, s32 arenaBuf, s32 arenaSize) {
     s32 *p;
-    initDecodeArena(arg2, arg3);
+    initDecodeArena(arenaBuf, arenaSize);
     p = (s32 *)allocFromArena(0xED78);
     ((void (*)(void *, s32, s32))fillMemory)(p, 0, 0xED78);
     p[1] = 0;
@@ -8964,8 +8964,8 @@ extern "C" s32 initAudioStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s32 *)((u8 *)p + 0x9E4) = 0;
     *(s32 *)((u8 *)p + 0x9E8) = 0;
     *(u16 *)((u8 *)p + 0x27C) = 0x400;
-    *(s32 *)((u8 *)p + 0x278) = arg1;
-    ((s32 (*)(void *, s32))parseAudioStreamHeader)(p, arg0);
+    *(s32 *)((u8 *)p + 0x278) = streamSize;
+    ((s32 (*)(void *, s32))parseAudioStreamHeader)(p, streamPtr);
     return (s32)p;
 }
 #pragma pop
