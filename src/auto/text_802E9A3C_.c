@@ -45,7 +45,7 @@ extern char lbl_80560061;
 extern int lbl_80560068;
 extern int pcmSampleBuffer;
 extern int lbl_805600A4;
-extern int lbl_805600B8;
+extern int pcmWritePos;
 extern char lbl_80560062;
 extern char lbl_80560063;
 extern char lbl_8034E95C[];
@@ -310,7 +310,7 @@ void fn_802E9EB8(void) {
     extern int lbl_8056007C;
     extern int lbl_805600CC;
     extern int lbl_805600B0;
-    extern int lbl_805600B8;
+    extern int pcmWritePos;
     extern int lbl_805600BC;
     extern char lbl_805600C9;
     extern char lbl_805600D2;
@@ -368,7 +368,7 @@ void fn_802E9EB8(void) {
             int *songId = (int *)&lbl_805600B0;
             int song;
             int i;
-            ((long (*)(char *, ...))Abend_Log)(strings + 0x1E8, lbl_805600B8, songId[0], songId[1]);
+            ((long (*)(char *, ...))Abend_Log)(strings + 0x1E8, pcmWritePos, songId[0], songId[1]);
             if (songId[0] != songId[1])
                 ((long (*)(char *, ...))Abend_Log)(strings + 0x208);
             song = songId[0];
@@ -590,15 +590,15 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Stream-buffer compaction: once the write cursor (lbl_805600B8) reaches the
+/* Stream-buffer compaction: once the write cursor (pcmWritePos) reaches the
  * high-water mark (lbl_805600A4), slide the unconsumed tail from the mark down
  * to the front of the buffer (pcmSampleBuffer) and rewind the cursor by that mark.
  * The volatile read forces a fresh cursor load for the byte count. */
 void fn_802EAA08(void) {
-    if (lbl_805600B8 >= lbl_805600A4) {
-        int tailBytes = *(volatile int *)&lbl_805600B8 - lbl_805600A4;
+    if (pcmWritePos >= lbl_805600A4) {
+        int tailBytes = *(volatile int *)&pcmWritePos - lbl_805600A4;
         memcpy((void *)pcmSampleBuffer, (void *)(pcmSampleBuffer + lbl_805600A4), (unsigned int)tailBytes);
-        lbl_805600B8 -= lbl_805600A4;
+        pcmWritePos -= lbl_805600A4;
     }
 }
 #pragma scheduling on
@@ -877,8 +877,8 @@ void fn_802EAB28(void) {
                             r22 = lbl_805600B0;
                             while (r21 + 1 <= r28) {
                                 long avail, sync2, j;
-                                if (lbl_805600B8 < r22) avail = r22 - lbl_805600B8;
-                                else avail = lbl_805600A4 - (lbl_805600B8 - r22);
+                                if (pcmWritePos < r22) avail = r22 - pcmWritePos;
+                                else avail = lbl_805600A4 - (pcmWritePos - r22);
                                 if (avail >= info[4] * 2) {
                                     sync2 = -1;
                                     j = 0;
@@ -898,9 +898,9 @@ void fn_802EAB28(void) {
                                     }
                                     if (sync2 < 0) ((long (*)(char *, ...))Abend_Log)(base + 0x408);
                                     if (sync2 <= 0) {
-                                        long res = fn_800BDF4C(lbl_80560098, pcmSampleBuffer + lbl_805600B8, buf + r21, 0x780, info[4], &sp8, 0);
+                                        long res = fn_800BDF4C(lbl_80560098, pcmSampleBuffer + pcmWritePos, buf + r21, 0x780, info[4], &sp8, 0);
                                         if (res == 0) {
-                                            lbl_805600B8 += info[4];
+                                            pcmWritePos += info[4];
                                             off += sp8;
                                             r21 += sp8;
                                             flag = 1;
@@ -914,7 +914,7 @@ void fn_802EAB28(void) {
                                         } else {
                                             off += sp8;
                                             r21 += sp8;
-                                            lbl_805600B8 += info[4];
+                                            pcmWritePos += info[4];
                                             flag = 1;
                                             fn_802EAA08();
                                             continue;
@@ -925,8 +925,8 @@ void fn_802EAB28(void) {
                                 }
                                 break;
                             }
-                            if (lbl_805600B8 <= r22) lbl_805600BC = lbl_805600A4 - (r22 - lbl_805600B8);
-                            else lbl_805600BC = lbl_805600B8 - r22;
+                            if (pcmWritePos <= r22) lbl_805600BC = lbl_805600A4 - (r22 - pcmWritePos);
+                            else lbl_805600BC = pcmWritePos - r22;
                         } else {
                             lbl_805600BC = zero;
                         }
@@ -966,7 +966,7 @@ extern void *memset(void *, int, int);
 #pragma use_lmw_stmw off
 int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
     int elem = *(volatile int *)&pcmChannelCount;
-    int writePos = *(volatile int *)&lbl_805600B8;
+    int writePos = *(volatile int *)&pcmWritePos;
     int bytes;
     int rem;
     int avail;
@@ -1135,7 +1135,7 @@ void initMp3Music(void)
   pcmSampleBuffer = (int) operatorNewArray(((lbl_805600A4 + 0x1200) * 2) - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
   lbl_805600AC = 0x1E000;
   mp3ChunkBuffer = (int) operatorNewArray((lbl_805600AC * 2) - lbl_805600AC, &lbl_8055D2E0);
-  lbl_805600B8 = 0x2400;
+  pcmWritePos = 0x2400;
   i = 0;
   off = 0;
   do
