@@ -551,7 +551,7 @@ void fn_801D98F0(void **listHead) {
 }
 
 #pragma use_lmw_stmw off
-int freeOmlModelSetList(int *listHead) {
+/* Frees every oml model set node: releases its variant mrmodel handles, zeroes its group/model bookkeeping, frees the node, then empties the list. (The redundant null checks are load-bearing for the match.) */ int freeOmlModelSetList(int *listHead) {
     register int *head = listHead;
     register int index;
     register int byteOffset;
