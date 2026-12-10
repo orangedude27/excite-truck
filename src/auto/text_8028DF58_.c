@@ -118,7 +118,7 @@ extern void fn_8028F2EC();
 extern int fn_8028F0C0(int *, int, int);
 extern void groupEmittersByTexture(int *, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern int lbl_8055F740;
+extern int gCurrentEmitter;
 extern unsigned char lbl_8055F744;
 extern int lbl_8055F748;
 extern int lbl_804B34B0_arr[];
@@ -135,10 +135,10 @@ typedef int lbl_804B34B0_t;
 void fn_8028DFB0(void) {
     /* Commit the current emitter from the primary sort list (lbl_804B34B0_arr):
        if it has entries, finalize/sort the list and record its first item as
-       the current one (lbl_8055F740), then clear the pending flag (lbl_8055F744). */
+       the current one (gCurrentEmitter), then clear the pending flag (lbl_8055F744). */
     if (*((int *)((char *)&lbl_804B34B0_arr[0] + 0x100)) > 0) {
         fn_8028F2EC();
-        lbl_8055F740 = lbl_804B34B0_arr[0];
+        gCurrentEmitter = lbl_804B34B0_arr[0];
     }
     lbl_8055F744 = 0;
 }
@@ -164,7 +164,7 @@ void fn_8028DFFC(void) {
 /* RealName: fn_8028E024 (commit current item from primary list) */
 void fn_8028E024(void) {
 #define primaryList lbl_804B34B0_arr
-#define currentItem lbl_8055F740
+#define currentItem gCurrentEmitter
 #define hasPendingItem lbl_8055F744
     /* If the primary list has items, finalize/sort it and remember its first item; clear pending flag. */
     if (*((int *)((char *)&primaryList[0] + 0x100)) > 0) {
@@ -222,7 +222,7 @@ void fn_8028DF58(void) {
     fn_8028ED74(p);
     p += 0x104;
     fn_8028EE1C(p);
-    lbl_8055F740 = 0;
+    gCurrentEmitter = 0;
     lbl_8055F744 = 1;
     lbl_8055F748 = 0;
 }
@@ -307,11 +307,11 @@ void drawEmittersByTexture(void) {
     int *entry;
     int currentSlot;
     int index;
-    if (lbl_8055F740 == 0) {
+    if (gCurrentEmitter == 0) {
         return;
     }
     savedState = fn_802C9A4C(lbl_80564420);
-    currentSlot = *(int *)((char *)lbl_8055F740 + 0xa4);
+    currentSlot = *(int *)((char *)gCurrentEmitter + 0xa4);
     DrawList_ResetAndBeginMode2(currentSlot);
     entry = &lbl_804B34B0;
     base = entry;
@@ -2177,5 +2177,5 @@ extern int lbl_804B34B0;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028F2EC();
-extern int lbl_8055F740;
+extern int gCurrentEmitter;
 extern unsigned char lbl_8055F744;
