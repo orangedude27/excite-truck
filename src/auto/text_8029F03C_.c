@@ -76,7 +76,7 @@ extern int fn_802A0720(int *, int);
 extern int handleEffectEvent(EffectEventParams *);
 extern void fn_802A002C(void);
 extern int GetRacerCount(void);
-extern void fn_8029FEF8(void);
+extern void registerTrackEffectObjects(void);
 extern void fn_8029FE00(void);
 extern void registerPartEmitters(void);
 extern int getSceneEntryCount(void);
@@ -107,7 +107,7 @@ void fn_8029F03C(void) {
 #define emitterNameCount lbl_8055F818
 #define emitterNameTable lbl_804B7770
 #define effectNameTable  lbl_804B6E70
-#define initTrackEffects fn_8029FEF8
+#define initTrackEffects registerTrackEffectObjects
 #define sortEffectRecords fn_8029FE00
 #define registerEmitters registerPartEmitters
 #define registerEventHandler Event_RegisterHandler
@@ -792,7 +792,7 @@ check:
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 /* Initialize track-effect entries by scanning scene objects for children named "trkeffect*". */
-extern "C" void fn_8029FEF8(void) {
+extern "C" void registerTrackEffectObjects(void) {
     Dummy_8029FEF8 *sceneObj;
     int objIndex = 0;
     int childIndex;
