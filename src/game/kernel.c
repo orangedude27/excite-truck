@@ -602,7 +602,7 @@ extern void fn_80127538(void);
 extern void fn_80129790(void);
 extern void Spu_Init(void);
 extern void initStrmBank(void);
-extern void fn_802EBE2C(void);
+extern void initMp3Music(void);
 extern void fn_802CF600(void);
 extern void initHomeButtonChannel2(void);
 extern void KERNEL_ReadStartupCalendar(void *);
@@ -659,7 +659,7 @@ int KERNEL_Init(void) {
     fn_80129790();
     Spu_Init();
     initStrmBank();
-    fn_802EBE2C();
+    initMp3Music();
     fn_802CF600();
     initHomeButtonChannel2();
     KERNEL_ReadStartupCalendar(&startTime);

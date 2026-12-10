@@ -1075,7 +1075,7 @@ int fn_802EBD40(void) {
 int fn_802EBE00(int request) {
 #define KERNEL_RESET_NOTIFY 1
 #define mp3WaitForAck fn_802EBD40
-    /* Reset callback registered in fn_802EBE2C: when the reset is actually on,
+    /* Reset callback registered in initMp3Music: when the reset is actually on,
      * run the MP3 routine that waits for the stream to acknowledge
      * (lbl_80560063), logging status and timing out after a few seconds. */
     if (request == KERNEL_RESET_NOTIFY) {
@@ -1086,7 +1086,7 @@ int fn_802EBE00(int request) {
 #undef KERNEL_RESET_NOTIFY
 }
 
-void fn_802EBE2C(void)
+void initMp3Music(void)
 {
   extern int lbl_8055D25C;
   extern int lbl_8055D260;
