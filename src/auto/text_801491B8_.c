@@ -4608,7 +4608,7 @@ finish:
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 /* If multiple entries exist, OR a vtable query over all and dispatch an action when any is set. */
-extern "C" void fn_80153C44(void *self, s32 id) {
+extern "C" void updateRaceEntryIfRaceActive(void *self, s32 id) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
