@@ -3826,22 +3826,32 @@ void fn_80151918(void *arg0, void *arg1) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" s32 handleBetamasterConfirmAction(void *arg0, s32 arg1, s32 arg2) {
-    register s32 entryCount;
-    register u8 *objectIter;
-    register s32 entryIndex;
+/* Betamaster's confirm (0x58) action handler: while the master is active (virtual slot 0x68), each racer's result state (+0x454, 0x240-byte slots) is forced to 4 (finished) when that player's config flag (entry +0xA84) is set or more than one racer races; otherwise a slot still in state 2 gets its pending byte (+0x460) raised. */
+extern "C" s32 handleBetamasterConfirmAction(void *master, s32 unused, s32 action) {
+    class Betamaster {
+    public:
+        virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+        virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+        virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+        virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+        virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+        virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+        virtual s32 active();
+    };
+    register s32 racerCount;
+    register u8 *slotIter;
+    register s32 slotIndex;
 
-    /* On event 0x58, updates per-entry state (+0x454/+0x460) using a flag byte at arg0 + index*0xC0 + 0xA84. */
-    if (arg2 == 0x58 && ((Dummy_80151984 *)arg0)->check() != 0) {
-        entryCount = GetRacerCount();
-        objectIter = (u8 *)arg0;
-        for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            if (*((u8 *)arg0 + getPlayerConfigLong(entryIndex) * 0xC0 + 0xA84) != 0 || entryCount > 1) {
-                *(s32 *)(objectIter + 0x454) = 4;
-            } else if (*(s32 *)(objectIter + 0x454) == 2) {
-                *(objectIter + 0x460) = 1;
+    if (action == 0x58 && ((Betamaster *)master)->active() != 0) {
+        racerCount = GetRacerCount();
+        slotIter = (u8 *)master;
+        for (slotIndex = 0; slotIndex < racerCount; slotIndex++) {
+            if (*((u8 *)master + getPlayerConfigLong(slotIndex) * 0xC0 + 0xA84) != 0 || racerCount > 1) {
+                *(s32 *)(slotIter + 0x454) = 4;
+            } else if (*(s32 *)(slotIter + 0x454) == 2) {
+                *(slotIter + 0x460) = 1;
             }
-            objectIter += 0x240;
+            slotIter += 0x240;
         }
     }
     return 0;
