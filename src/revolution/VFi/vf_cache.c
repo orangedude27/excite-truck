@@ -17,7 +17,7 @@ extern s32 VFiPFCACHE_DoReadNumSector(void* p_vol, void* p_cache, u8* p_buf,
                                       u32* p_num_success);
 extern s32 fn_800A8730(void* p_vol, void* p_cache, u8* p_buf, u32 sector,
                        u32 num_sector, u32* p_num_success);
-extern s32 fn_800A8AD4(void* p_vol, void* p_cache);
+extern s32 vfFlushCachePageList(void* p_vol, void* p_cache);
 
 s32 VFiPFCACHE_WriteFATSectorAndFreeIfNeeded(void* p_vol, u8* p_buf,
                                              u32 sector) {
