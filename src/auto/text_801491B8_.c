@@ -2868,28 +2868,29 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-/* Destructor: restores vtable, destroys owned objects at +0x125C/+0x1258, cleans the array at +4, and optionally deletes self when deleteFlag > 0. */
-extern "C" void *destroyNodePoolOwner(void *object, s32 deleteFlag) {
-    class VObj {
+/* Virtual destructor for the node-pool owner: restore the vtable, release the two owned SoundDash sounds (+0x125C, then +0x1258), delete the 16-node array at +4, and free self when deleteFlag > 0. */
+extern "C" void *destroyNodePoolOwner(void *self, s32 deleteFlag) {
+    /* Owned sound handle: virtual slot 0 releases the sound (argument 1 = release now). */
+    class SoundHandle {
     public:
-        virtual void d0(s32);
+        virtual void release(s32);
     };
-    if (object != 0) {
-        VObj *firstOwned = *(VObj **)((char *)object + 0x125C);
-        *(void **)object = lbl_8032E190;
-        if (firstOwned != 0) {
-            if (firstOwned != 0) firstOwned->d0(1);
+    if (self != 0) {
+        SoundHandle *ownedSound2 = *(SoundHandle **)((char *)self + 0x125C);
+        *(void **)self = lbl_8032E190;
+        if (ownedSound2 != 0) {
+            if (ownedSound2 != 0) ownedSound2->release(1);
         }
-        VObj *secondOwned = *(VObj **)((char *)object + 0x1258);
-        if (secondOwned != 0) {
-            if (secondOwned != 0) secondOwned->d0(1);
+        SoundHandle *ownedSound1 = *(SoundHandle **)((char *)self + 0x1258);
+        if (ownedSound1 != 0) {
+            if (ownedSound1 != 0) ownedSound1->release(1);
         }
-        __array_delete((char *)object + 4, (void *)fn_8014EFC0, 0x124, 0x10);
+        __array_delete((char *)self + 4, (void *)fn_8014EFC0, 0x124, 0x10);
         if (deleteFlag > 0) {
-            fn_80128668(object);
+            fn_80128668(self);
         }
     }
-    return object;
+    return self;
 }
 #pragma cplusplus reset
 
