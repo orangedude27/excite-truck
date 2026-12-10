@@ -20,7 +20,7 @@ extern int getGameMode(void);
 extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(int);
 extern char lbl_803454C8[];
-extern void *fn_8025D9D0(void *);
+extern void *initRecordDisplay(void *);
 extern int lbl_8055F2E8;
 extern char lbl_8055C114, lbl_8055C10C;
 extern char lbl_80344760[];
@@ -103,13 +103,13 @@ void fn_8025CE78(void)
     unloadModeResources();
     loadModeResourcesThunk(304);
   }
-  fn_8025D9D0(buf0);
-  fn_8025D9D0(buf1);
-  fn_8025D9D0(buf2);
-  fn_8025D9D0(buf3);
-  fn_8025D9D0(buf4);
-  fn_8025D9D0(buf5);
-  fn_8025D9D0(buf6);
+  initRecordDisplay(buf0);
+  initRecordDisplay(buf1);
+  initRecordDisplay(buf2);
+  initRecordDisplay(buf3);
+  initRecordDisplay(buf4);
+  initRecordDisplay(buf5);
+  initRecordDisplay(buf6);
   if (lbl_8055F2E8 == 0)
   {
     list = operatorNew(8, &lbl_8055C114);
@@ -528,7 +528,7 @@ void *fn_8025D96C(void *self, int shouldDelete)
 
 /* Initialize a UI/record object: clear its status fields, load the "caricona.art" art set into +0x434,
  * copy the (empty) default name into the 20-byte inline buffer at +4, and point the name fields at it. */
-void *fn_8025D9D0(void *self) {
+void *initRecordDisplay(void *self) {
 #pragma scheduling invalid_target
     char *defaultName;
     int remaining;
