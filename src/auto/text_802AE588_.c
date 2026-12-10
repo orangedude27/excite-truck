@@ -218,7 +218,7 @@ extern void fn_802879E4(int);
 extern void fn_801FA6B8(void);
 extern void submitModelBatch(void);
 extern void DrawList_resetAlpha(void);
-extern void fn_801FA738(void);
+extern void drawBatchedStaticGobs(void);
 void fn_802AE728(void) {
     /* Apply post-race/reset UI/view state: enable drawlist, scale camera by 1.1
        (lbl_80564B3C), toggle HUD/input modes, and run finalizers. */
@@ -230,7 +230,7 @@ void fn_802AE728(void) {
     fn_801FA6B8();
     submitModelBatch();
     DrawList_resetAlpha();
-    fn_801FA738();
+    drawBatchedStaticGobs();
 }
 
 #pragma scheduling on
