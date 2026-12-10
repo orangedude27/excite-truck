@@ -125,7 +125,7 @@ void fn_801AFDCC(void *arg0, void *arg1)
   f32 temp_f5;
   f32 zero;
   struct Object *allocated;
-  fn_8017B0F8();
+  initPhobBody();
   temp_f2 = *((volatile f32 *) (&lbl_80562580));
   temp_f0 = *((volatile f32 *) (((u8 *) arg1) + 0x1C));
   zero = *((volatile f32 *) (&lbl_80562578));

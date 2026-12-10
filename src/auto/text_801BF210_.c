@@ -746,7 +746,7 @@ void *fn_801C0180(void *self, int deleteFlag) {
         volatile struct Setup setup;
     };
     extern void *memset(void *, int, unsigned int);
-    extern void fn_8017B0F8(void *, void *);
+    extern void initPhobBody(void *, void *);
     extern void *operatorNew(int, void *);
     extern void *fn_801A25F8(void *, void *, int, void *, float);
     extern void appendMeasuredChild(void *, void *);
@@ -770,7 +770,7 @@ void *fn_801C0180(void *self, int deleteFlag) {
         frame.setup.third = next;
         frame.setup.fourth = next;
     }
-    fn_8017B0F8(obj, (void *)&frame.setup);
+    initPhobBody(obj, (void *)&frame.setup);
     {
         float f3 = lbl_805628B8;
         float f2 = lbl_805628D8;

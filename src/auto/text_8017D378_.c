@@ -16,7 +16,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 extern char sBallBodyVtable[];
 #pragma small_data on
 extern void *operatorNew(int, void *);
-extern void fn_8017B0F8(void);
+extern void initPhobBody(void);
 extern void updateNodeTransform(void *);
 extern void fn_8019EECC(void *, void *);
 extern void appendMeasuredChild(void *, void *);
@@ -208,7 +208,7 @@ extern "C" void setupBallBody(void *arg0, void *arg1) {
     char *obj;
     void *sub;
     float temp;
-    fn_8017B0F8();
+    initPhobBody();
     sq = *(float *)(b + 0x28) * *(float *)(b + 0x28); f30 = 0.0254f * *(float *)(b + 0x20); f31 = *(float *)(b + 0x2C); temp = 4.45f * *(float *)(b + 0x24) / 0.0254f; f5 = temp;
     v[0] = 0.0f;
     v[1] = 0.0f;

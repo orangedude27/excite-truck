@@ -307,7 +307,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 }
 #pragma pop
 void fn_801A9AB0(void *self, void *cfg) {
-    extern void fn_8017B0F8(void *, void *);
+    extern void initPhobBody(void *, void *);
     extern void updateNodeTransform(void *);
     extern void fn_8019EECC(void *, void *);
     extern double mslSqrt(float);
@@ -348,7 +348,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     unsigned char *p = (unsigned char *)self;
     unsigned char *c = (unsigned char *)cfg;
 
-    fn_8017B0F8(self, cfg);
+    initPhobBody(self, cfg);
     *(unsigned char *)(p + 0x221) = 0;
     *(unsigned char *)(p + 0x220) = 1;
     *(unsigned char *)(p + 0x222) = 0;

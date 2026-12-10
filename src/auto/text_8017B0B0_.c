@@ -42,7 +42,7 @@ void *fn_8017B0B0(void *arg0) {
 
 #pragma scheduling invalid_target
 /* Initializes this object: runs base init, clears state fields, applies config values at offsets +8/+C/+10/+14, then resets runtime data. */
-void fn_8017B0F8(void *self, float *config) {
+void initPhobBody(void *self, float *config) {
     fn_80179D94();
     *(int *)((char *)self + 0xD0) = 0;
     fn_8017B2D0(self, config[2], config[3], config[4], config[5]);

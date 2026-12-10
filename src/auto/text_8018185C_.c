@@ -585,7 +585,7 @@ extern void releaseValueFile(void *);
 extern void fn_80279F58(void *, void *);
 extern void *getCarSetupTweakMatrix(void *);
 extern void fn_8027A8B4(void *, void *);
-extern void fn_8017B0F8(void *, void *, float, float);
+extern void initPhobBody(void *, void *, float, float);
 extern void fn_801795D8(void *, int);
 extern int fn_801B2EDC(int, void *);
 extern void fn_801B86BC(int, void *);
@@ -713,7 +713,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(float *)(b + 0xC) = state.m1 / lbl_80561D58;
     *(float *)(b + 0x10) = state.m2 / lbl_80561D58;
     *(float *)(b + 0x14) = state.m3 / lbl_80561D58;
-    fn_8017B0F8(a, b, lbl_80561D58, state.m0);
+    initPhobBody(a, b, lbl_80561D58, state.m0);
     *(int *)(a + 0x270) = fn_801B2EDC(*(int *)(a + 0x1EC), a);
     fn_801795D8(a, *(int *)(a + 0x1EC));
     *(float *)(a + 0x5AC) = -(lbl_80561D48 * ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_8055A3D0, lbl_80561CAC));
