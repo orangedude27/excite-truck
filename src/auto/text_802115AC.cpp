@@ -672,7 +672,7 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 #pragma small_data on
 #pragma small_data off
-extern "C" void *fn_8021227C(void *arg0, const char *arg1, s32 arg2)
+extern "C" void *findLayoutNode(void *arg0, const char *arg1, s32 arg2)
 {
   char buf[0x100];
   if (arg1[0] == '#')
@@ -841,10 +841,10 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     type = *(s32 *)((char *)arg1 + 0);
     switch (type) {
     case 5: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 3);
         void *node;
         if (child != 0) {
-            void *child2 = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+            void *child2 = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
             node = operatorNew(0x368, strings + 0x2FC);
             if (node != 0) {
                 s32 value = child2 != 0 ? *(s32 *)((char *)child2 + 8) : 0;
@@ -853,7 +853,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                     *(s32 *)((char *)arg1 + 4), value, 0);
             }
         } else {
-            child = fn_8021227C(arg2, (char *)arg1 + 0x20, 7);
+            child = findLayoutNode(arg2, (char *)arg1 + 0x20, 7);
             node = operatorNew(0x2C4, lbl_8055B758);
             if (node != 0) node = (void *)initChoiceListWidget(node,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -867,9 +867,9 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *child = 0;
         void *node;
         if (*(u8 *)((char *)arg1 + 0x40) == '#') {
-            primary = fn_8021227C(arg2, (char *)arg1 + 0x41, 3);
+            primary = findLayoutNode(arg2, (char *)arg1 + 0x41, 3);
             if (primary == 0) {
-                child = fn_8021227C(arg2, (char *)arg1 + 0x41, 7);
+                child = findLayoutNode(arg2, (char *)arg1 + 0x41, 7);
                 if (child != 0) {
                     s32 v1 = fn_80212214(*(s32 *)((char *)arg1 + 0x9C));
                     s32 v2 = fn_80212214(*(s32 *)((char *)arg1 + 0xA0));
@@ -882,7 +882,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                     break;
                 }
             }
-            child = fn_8021227C(arg2, (char *)arg1 + 0x41, 2);
+            child = findLayoutNode(arg2, (char *)arg1 + 0x41, 2);
         }
         node = operatorNew(0x374, strings + 0x314);
         if (node != 0) {
@@ -895,7 +895,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 31: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x40, 0xD);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x40, 0xD);
         void *node = operatorNew(0x264, lbl_8055B770);
         if (node != 0) node = (void *)fn_8021B9AC(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF2C,
@@ -903,10 +903,10 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         results[0] = node; count = 1; break;
     }
     case 2: {
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 0);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 0);
         void *second = 0;
         if (*(u8 *)((char *)arg1 + 0x40) == '#')
-            second = fn_8021227C(arg2, (char *)arg1 + 0x41, 3);
+            second = findLayoutNode(arg2, (char *)arg1 + 0x41, 3);
         s32 value1 = first != 0 ? *(s32 *)((char *)first + 0xC) : 0;
         s32 value2 = second != 0 ? *(s32 *)((char *)second + 8) : (s32)((char *)arg1 + 0x40);
         s32 value3 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)fn_80212338;
@@ -936,8 +936,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 42: {
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 0);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 0);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         s32 value1 = first != 0 ? *(s32 *)((char *)first + 0xC) : 0;
         s32 value2 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)fn_80212338;
         s32 value3 = second != 0 ? *(s32 *)((char *)second + 8) : 0;
@@ -960,8 +960,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 33: {
         u32 index = *(u32 *)((char *)arg1 + 4) - 2;
         s32 enabled = index <= 3 && ((1u << index) & 0xD) != 0;
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 3);
         char *text = second != 0 ? *(char **)((char *)second + 8) : (char *)arg1 + 0x40;
         s32 extra = enabled ? (s32)((char *)arg1 + 0x20) :
             (first != 0 ? *(s32 *)((char *)first + 8) : 0);
@@ -984,7 +984,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 13: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 1);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 1);
         void *node = operatorNew(0x358, strings + 0x400);
         if (node != 0) node = (void *)fn_80219870(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -995,7 +995,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 14: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x25C, strings + 0x40C);
         if (node != 0) {
             void *inner = operatorNew(0xC, lbl_8055B798);
@@ -1013,7 +1013,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 15: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x25C, strings + 0x418);
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF4C;
@@ -1026,7 +1026,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 8: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         s32 text;
         s32 value;
         s32 flags;
@@ -1035,7 +1035,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             value = *(s32 *)((char *)child + 0xC);
             flags = *(s32 *)((char *)child + 0x10);
         } else {
-            child = fn_8021227C(arg2, (char *)arg1 + 0x20, 7);
+            child = findLayoutNode(arg2, (char *)arg1 + 0x20, 7);
             if (child != 0) {
                 text = *(s32 *)((char *)child + 8);
                 value = 0;
@@ -1074,7 +1074,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 18: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 9);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 9);
         f32 value1 = lbl_80563434;
         f32 value2 = lbl_80563450;
         if (child != 0) {
@@ -1118,7 +1118,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 6: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 9);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 9);
         void *node = operatorNew(0x2B4, lbl_8055B7A8);
         if (node != 0) node = (void *)fn_8021BD98(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -1129,7 +1129,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 7: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x2B4, strings + 0x44C);
         if (node != 0) node = (void *)fn_8021CEEC(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -1140,7 +1140,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 9: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xC);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xC);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             *(s32 *)((char *)data + 0x160);
         s32 mode = *(s32 *)((char *)arg1 + 4);
@@ -1176,7 +1176,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 49: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0x10);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0x10);
         fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
             *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
         void *node = operatorNew(0x26C, strings + 0x47C);
@@ -1187,7 +1187,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 10: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 7);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 7);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF4C;
         void *node;
         s32 size = *(s32 *)((char *)arg1 + 0x14);
@@ -1208,7 +1208,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 16: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x25C, strings + 0x48C);
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF54;
@@ -1226,7 +1226,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 27: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x25C, strings + 0x498);
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF54;
@@ -1239,7 +1239,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 11: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 3);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)data + 0x1A0);
         s32 color = child != 0 ? *(s32 *)((char *)child + 0xC) : 0x40;
@@ -1252,7 +1252,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 26: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 5);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 5);
         s32 index = 0;
         void *node;
         s32 *ref;
@@ -1283,7 +1283,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 35: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xA);
         void *node = operatorNew(0x258, strings + 0x4A4);
         if (node != 0) node = (void *)fn_80222BDC(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF24);
@@ -1291,9 +1291,9 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 23: {
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
-        void *third = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xB);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xA);
+        void *third = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xB);
         void *node = operatorNew(0x26C, lbl_8055B7D0);
         if (node != 0) node = (void *)constructListWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -1305,7 +1305,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 20: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xB);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xB);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)lbl_8033CAE8 + 0x380);
         void *node = operatorNew(0x260, strings + 0x4B0);
@@ -1329,7 +1329,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     case 21: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xB);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xB);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)lbl_8033CAE8 + 0x380);
         void *node = operatorNew(0x260, strings + 0x4C8);
@@ -1354,7 +1354,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 12: {
         extern char lbl_8055B7D8[];
-            void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 4);
+            void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 4);
         void *node = operatorNew(0x274, lbl_8055B7D8);
         if (node != 0) node = (void *)fn_8021F394(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -1365,8 +1365,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 36: {
         extern s32 lbl_8055EF28;
         extern s32 lbl_8055EF4C;
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xA);
         void *node = operatorNew(0x420, strings + 0x4E8);
         if (node != 0) node = (void *)fn_8021F394(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -1377,8 +1377,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 37: {
         extern s32 lbl_8055EF28;
         extern s32 lbl_8055EF4C;
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xA);
         void *node = operatorNew(0x424, &lbl_8055B7E0);
         if (node != 0) node = (void *)fn_802230A4(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
@@ -1388,14 +1388,14 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 38: {
         extern s32 lbl_8055EF30;
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xE);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xE);
         void *node = operatorNew(0x268, strings + 0x4F4);
         if (node != 0) node = (void *)ImageWidget_construct(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF30);
         results[0] = node; count = 1; break;
     }
     case 39: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 3);
         void *node;
         if (child != 0) {
             node = operatorNew(0x268, strings + 0x500);
@@ -1412,14 +1412,14 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         results[0] = node; count = 1; break;
     }
     case 43: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 3);
         void *node = operatorNew(0x2A0, &lbl_8055B7E8);
         if (node != 0) node = (void *)fn_80224B54(child != 0 ? *(s32 *)((char *)child + 8) : 0, arg1);
         results[0] = node; count = 1; break;
     }
     case 44: {
         extern s32 lbl_8055EF30;
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xE);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xE);
         void *node = operatorNew(0x284, strings + 0x530);
         if (node != 0) node = (void *)constructScrollList(child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF30, arg1);
         results[0] = node; count = 1; break;
@@ -1441,8 +1441,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 48: {
         extern s32 lbl_8055EF34;
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xF);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xF);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 3);
         s32 value = first != 0 ? *(s32 *)((char *)first + 8) : lbl_8055EF34;
         void *node = operatorNew(0x25C, strings + 0x568);
         if (node != 0) node = (void *)constructTopTabDisplay(node, value, arg1,
@@ -1455,8 +1455,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         results[0] = node; count = 1; break;
     }
     case 50: {
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 9);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 9);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x268, strings + 0x578);
         if (node != 0) {
             f32 height;
@@ -1473,15 +1473,15 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         results[0] = node; count = 1; break;
     }
     case 52: {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0x11);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0x11);
         void *node = operatorNew(0x24C, strings + 0x588);
         if (node != 0) node = (void *)fn_80228418(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : 0);
         results[0] = node; count = 1; break;
     }
     case 53: {
-        void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 0x12);
-        void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
+        void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 0x12);
+        void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x24C, strings + 0x594);
         if (node != 0) node = (void *)fn_8022855C(node, arg1,
             first != 0 ? *(s32 *)((char *)first + 8) : 0,
@@ -1495,8 +1495,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     }
     {
-        void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0x14);
-        if (child == 0) child = fn_8021227C(arg2, (char *)arg1 + 0x40, 0x14);
+        void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0x14);
+        if (child == 0) child = findLayoutNode(arg2, (char *)arg1 + 0x40, 0x14);
         for (i = 0; i < count; ++i) {
             if (child != 0) *(s32 *)((char *)results[i] + 0x240) = *(s32 *)((char *)child + 8);
             fn_802168EC(arg0, results[i], *(s32 *)((char *)arg1 + 0x88));

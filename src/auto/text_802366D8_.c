@@ -6,10 +6,10 @@
 /* This module's static record -- tag byte 0x31 at +0, next pointer at +4 -- which
  * fn_8000D838 pushes onto the static-record list headed by lbl_8055D450. */
 extern int lbl_8055F088;
-/* A record of the node-entry class fn_8021227C searches by name (+0x00) and type
+/* A record of the node-entry class findLayoutNode searches by name (+0x00) and type
  * (+0x04), 0x14 bytes wide: the name and three words, then the handle at +0x10,
  * the fields fn_80212340 releases when the entry goes away.  A record with no
- * name and type 0x7B is an empty one, and fn_8021227C stops the table there. */
+ * name and type 0x7B is an empty one, and findLayoutNode stops the table there. */
 extern unsigned int lbl_80498638[];
 /* The module's other static, brought up at 0x7F000000 (1.7e38 read as a float). */
 extern unsigned int lbl_8055F090;
@@ -24,7 +24,7 @@ extern int fn_8000D838(int *);
  * type 0x7B, no handle), which is also where a table of such entries ends, and
  * lbl_8055F090, set to 0x7F000000. */
 void fn_802366D8(void) {
-#define NODE_TYPE_EMPTY 0x7B /* type of an empty node entry; fn_8021227C stops the
+#define NODE_TYPE_EMPTY 0x7B /* type of an empty node entry; findLayoutNode stops the
                               * table it is walking when it reads it */
     s32 type;
     unsigned int *record;
