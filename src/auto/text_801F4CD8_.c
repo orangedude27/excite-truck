@@ -1806,42 +1806,46 @@ extern void *ResourceEntry_GetName(void *);
 extern void MlistAddDrawEntry(void *, int);
 extern char gUniformFabricDrawEntryVtable[];
 extern char gNonUniformFabricDrawEntryVtable[];
+#pragma scheduling invalid_target
 #pragma push
 #pragma use_lmw_stmw off
-void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
-    char *data = lbl_8033AC68;
-    void *temp_r30;
-    void *temp_r29;
-    void *sp8[0x1A];
-    void **allocated;
+/* Add a fabric entry for a mesh: look up the source object's parameter data, build the
+ * cloth setup buffer, register it with the uniform or non-uniform cloth group depending
+ * on the fabric's rigid flag, and lazily create a draw entry for the material list. */
+void addFabricEntry(void *mesh, void *source, void *mlist, int flags) {
+    char *strings = lbl_8033AC68;
+    void *paramObj;
+    void *name;
+    void *setup[0x1A];
+    void **drawEntry;
 
-    temp_r30 = ((void *(*)(void *))findParamObject)(arg1);
-    if (temp_r30 == 0) {
-        Abend_Panic(data + 0x80, arg1);
+    paramObj = ((void *(*)(void *))findParamObject)(source);
+    if (paramObj == 0) {
+        Abend_Panic(strings + 0x80, source);
     }
-    temp_r29 = ResourceEntry_GetName(*(void **)((char *)*(void **)((char *)arg0 + 8) + 4));
-    fn_801F7400(sp8, arg1, temp_r30);
+    name = ResourceEntry_GetName(*(void **)((char *)*(void **)((char *)mesh + 8) + 4));
+    fn_801F7400(setup, source, paramObj);
 
-    if ((getPropertyFlags(temp_r30) & 1) == 0) {
+    if ((getPropertyFlags(paramObj) & 1) == 0) {
         ((void (*)(void *, void *, void *, void *, int))addUniformFabric)(
-            gUniformClothGroup, sp8, temp_r29, temp_r30, arg3);
-        if (arg2 != 0 && gUniformFabricDrawEntry == 0) {
-            allocated = (void **)operatorNew(4, data + 0x240);
-            if (allocated != 0) {
-                *allocated = gUniformFabricDrawEntryVtable;
+            gUniformClothGroup, setup, name, paramObj, flags);
+        if (mlist != 0 && gUniformFabricDrawEntry == 0) {
+            drawEntry = (void **)operatorNew(4, strings + 0x240);
+            if (drawEntry != 0) {
+                *drawEntry = gUniformFabricDrawEntryVtable;
             }
-            gUniformFabricDrawEntry = allocated;
-            MlistAddDrawEntry(arg2, (int)allocated);
+            gUniformFabricDrawEntry = drawEntry;
+            MlistAddDrawEntry(mlist, (int)drawEntry);
         }
     } else {
-        addNonUniformFabric(gNonUniformClothGroup, (int)sp8, (int)temp_r29, temp_r30, arg3);
-        if (arg2 != 0 && gNonUniformFabricDrawEntry == 0) {
-            allocated = (void **)operatorNew(4, data + 0x254);
-            if (allocated != 0) {
-                *allocated = gNonUniformFabricDrawEntryVtable;
+        addNonUniformFabric(gNonUniformClothGroup, (int)setup, (int)name, paramObj, flags);
+        if (mlist != 0 && gNonUniformFabricDrawEntry == 0) {
+            drawEntry = (void **)operatorNew(4, strings + 0x254);
+            if (drawEntry != 0) {
+                *drawEntry = gNonUniformFabricDrawEntryVtable;
             }
-            gNonUniformFabricDrawEntry = allocated;
-            MlistAddDrawEntry(arg2, (int)allocated);
+            gNonUniformFabricDrawEntry = drawEntry;
+            MlistAddDrawEntry(mlist, (int)drawEntry);
         }
     }
 }
