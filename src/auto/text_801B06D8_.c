@@ -158,7 +158,7 @@ extern f32 s_floatEpsilon;
 
 extern s32 raycastGroundDown(f32 *, f32 *, s32, s32, s32, f32);
 extern void fn_801B8040(void *, void *, f32);
-extern f32 s_launchSpeedScale, s_groundProbeLift, s_groundSurfaceOffset, lbl_805625D4, lbl_805625D8;
+extern f32 s_launchSpeedScale, s_groundProbeLift, s_groundSurfaceOffset, s_launchLiftHeight, lbl_805625D8;
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void Deity_launchRequest(void *arg0, const void *arg1) {
@@ -203,7 +203,7 @@ extern "C" void Deity_launchRequest(void *arg0, const void *arg1) {
             obj->pos.y = s_groundSurfaceOffset + hitY;
         }
     }
-    finalPos = obj->pos.y + lbl_805625D4;
+    finalPos = obj->pos.y + s_launchLiftHeight;
     obj->vel.y = lbl_805625D8;
     obj->pos.y = finalPos;
 }
