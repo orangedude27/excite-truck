@@ -439,7 +439,7 @@ void gxReportGPStatus(void) {
     }
 }
 #pragma scheduling invalid_target
-/* Per-frame GX hang watchdog; calls gxReportGPStatus and OSPanic if the GP stalls. */ void fn_802CEF90(void) {
+/* Per-frame GX hang watchdog; calls gxReportGPStatus and OSPanic if the GP stalls. */ void gxWatchForHang(void) {
     /* GX hang watchdog: when the GP stays busy on the same GX thread for ten
      * consecutive checks, dump GP status and panic with a hang warning. */
     extern void GXGetGPStatus(char *, char *, char *, char *, char *);
@@ -530,7 +530,7 @@ void fn_802CF10C(void)
   int i;
   unsigned char *st;
   
-  fn_802CEF90();
+  gxWatchForHang();
   if (((int) lbl_8055FD44) == 0xFA0)
   {
     OSReport(lbl_8034BF80);
@@ -1482,62 +1482,75 @@ void gxSetDrawState(void* stateBlock) {
 
 #pragma push
 #pragma opt_lifetimes on
-int fn_802D0514(void *source) {
-    extern unsigned long lbl_8055FDAC;
-    extern void *gGxRecordTable;
-    register unsigned int *src;
-    register unsigned char *dst;
-    register unsigned char *aux;
-    int index;
-    int next;
-    int a;
-    int b;
-    int c;
-    index = (int)lbl_8055FDAC;
-    if (index >= 0x800) return 0;
-    src = (unsigned int *)source;
-    dst = (unsigned char *)gGxRecordTable + index * 0x4C;
-    a = src[0];
-    b = src[1];
-    next = index + 1;
-    lbl_8055FDAC = next;
-    *(unsigned int *)(dst + 0) = a;
-    c = src[2];
-    *(unsigned int *)(dst + 4) = b;
-    a = src[3];
-    *(unsigned int *)(dst + 8) = c;
-    b = src[4];
-    *(unsigned int *)(dst + 12) = a;
-    c = src[5];
-    *(unsigned int *)(dst + 16) = b;
-    a = src[6];
-    *(unsigned int *)(dst + 20) = c;
-    b = src[7];
-    *(unsigned int *)(dst + 24) = a;
-    c = src[8];
-    *(unsigned int *)(dst + 28) = b;
-    a = src[9];
-    *(unsigned int *)(dst + 32) = c;
-    b = src[10];
-    *(unsigned int *)(dst + 36) = a;
-    c = src[11];
-    *(unsigned int *)(dst + 40) = b;
-    *(unsigned int *)(dst + 44) = c;
-    aux = (unsigned char *)&lbl_804C97D0 - 1;
-    dst[0x30] = *++aux;
-    dst[0x31] = aux[1];
-    dst[0x32] = aux[2];
-    dst[0x33] = aux[3];
-    dst[0x34] = aux[4];
-    dst[0x35] = aux[5];
-    dst[0x36] = aux[6];
-    dst[0x37] = aux[7];
-    dst[0x38] = aux[8];
-    *(unsigned int *)(dst + 0x3C) = *(unsigned int *)(aux + 12);
-    *(unsigned int *)(dst + 0x40) = *(unsigned int *)(aux + 16);
-    *(unsigned int *)(dst + 0x44) = *(unsigned int *)(aux + 20);
-    *(float *)(dst + 0x48) = *(float *)(aux + 24);
-    return next;
+int fn_802D0514(const void *source)
+{
+  unsigned int b;
+  unsigned int __rise;
+  extern unsigned long lbl_8055FDAC;
+  extern void *gGxRecordTable;
+  register unsigned int *src;
+  register unsigned char *dst;
+  unsigned int a_1;
+  unsigned int a_2;
+  unsigned int a_3;
+  unsigned int a_4;
+  register unsigned char *aux;
+  int index;
+  int next;
+  unsigned char *temp;
+  unsigned int temp2;
+  
+  index = (int) lbl_8055FDAC;
+  if (index >= 0x800)
+  {
+    return 0;
+  }
+  temp = ((unsigned char *) gGxRecordTable) + (index * 0x4C);
+  src = (unsigned int *) source;
+  temp2 = src[0];
+  b = src[1];
+  dst = temp;
+  a_1 = temp2;temp2=0;
+  next = index + 1;
+  lbl_8055FDAC = next;
+  *((unsigned int *) (dst + 0)) = a_1;
+  index = src[2];
+  *((unsigned int *) (dst + 4)) = b;
+  a_2 = src[3];
+  *((unsigned int *) (dst + 8)) = index;
+  b = src[4];
+  *((unsigned int *) (dst + 12)) = a_2;
+  index = src[5];
+  *((unsigned int *) (dst + 16)) = b;
+  a_3 = src[6];
+  *((unsigned int *) (dst + 20)) = index;
+  b = src[7];
+  *((unsigned int *) (dst + 24)) = a_3;
+  index = src[8];
+  *((unsigned int *) (dst + 28)) = b;
+  a_4 = src[9];
+  *((unsigned int *) (dst + 32)) = index;
+  b = src[10];
+  *((unsigned int *) (dst + 36)) = a_4;
+  index = src[11];
+  *((unsigned int *) (dst + 40)) = b;
+  *((unsigned int *) (dst + 44)) = index;
+  aux = ((unsigned char *) (&lbl_804C97D0)) - 1;
+  dst[0x30] = *(++aux);
+  dst[0x31] = aux[1];
+  dst[0x32] = aux[2];
+  dst[0x33] = aux[3];
+  dst[0x34] = aux[4];
+  dst[0x35] = aux[5];
+  dst[0x36] = aux[6];
+  dst[0x37] = aux[7];
+  dst[0x38] = aux[8];
+  __rise = (unsigned short) (*((unsigned int *) (aux + 16)));
+  *((unsigned int *) (dst + 0x3C)) = *((unsigned int *) (aux + 12));
+  *((unsigned int *) (dst + 0x40)) = __rise;
+  *((unsigned int *) (dst + 0x44)) = *((unsigned int *) (aux + 20));
+  *((float *) (dst + 0x48)) = *((float *) (aux + 24));
+  return next;
 }
 #pragma pop
 void fn_802D0610(int arg0)
