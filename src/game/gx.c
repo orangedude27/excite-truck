@@ -701,7 +701,7 @@ void initGraphicsSubsystem(void) {
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
     extern void fn_802D8D1C(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), fn_802DACD4(void), fn_802D9C18(void), BoneHandleAlloc_init(void);
-    extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), createBlurTexture(void), drawLoadingScreen(void);
+    extern void fn_802CFF5C(void *), setRequestedBlendMode(unsigned short), fn_802D37E4(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
     extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
@@ -758,7 +758,7 @@ void initGraphicsSubsystem(void) {
     fn_80127468();
     BoneHandleAlloc_init();
     fn_802CFF5C((void *)0x17);
-    fn_802CFFA4(lbl_8055FD0A);
+    setRequestedBlendMode(lbl_8055FD0A);
     negative = -1;
     gGxDirtyStateMask = (void *)negative;
     size = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
@@ -877,7 +877,7 @@ void fn_802CF850(void) {
     extern void fn_802D0610(int);
     extern void fn_802CFF5C(void *);
     extern void fn_802CFF50(void);
-    extern void fn_802CFFA4(unsigned short);
+    extern void setRequestedBlendMode(unsigned short);
     extern void fn_802D9230(void);
     extern void setLightmapTexture(void);
     extern int VISetNextFrameBuffer(void *);
@@ -970,7 +970,7 @@ void fn_802CF850(void) {
     lbl_8055FD84 = 1;
     fn_802CFF5C((void *)0x17);
     fn_802CFF50();
-    fn_802CFFA4(lbl_8055FD0A);
+    setRequestedBlendMode(lbl_8055FD0A);
     if ((int)lbl_8055FE1C != 0) fn_802D9230();
     if (lbl_8055FE20 != 0) setLightmapTexture();
     lbl_8055FDB4 = 0;
@@ -1260,7 +1260,7 @@ int fn_802CFFA0(int size) {
 }
 #pragma dont_inline reset
 
-void fn_802CFFA4(unsigned short blendMode) {
+void setRequestedBlendMode(unsigned short blendMode) {
     /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
        The pipeline rebuild (fn_802D3144) compares this with the applied copy lbl_8055FD88. */
     lbl_8055FD86 = blendMode;

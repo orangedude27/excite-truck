@@ -158,7 +158,7 @@ typedef struct DrTexRecord {
     void *texelData;          /* at 0xD0: primary texture image */
     unsigned int texelSize;   /* at 0xD4: its size */
         void *srcClut;            /* at 0xD8: source RGBA8888 palette the CLUTs come from */
-    unsigned int blendMode;   /* at 0xDC: 16-bit GX blend mode applied when the record is bound (fn_802CFFA4) */
+    unsigned int blendMode;   /* at 0xDC: 16-bit GX blend mode applied when the record is bound (setRequestedBlendMode) */
     unsigned int stateFlags;  /* at 0xE0: render-state flags word OR'd over gxRenderStateFlags on bind;
                                  bit1 z source, bit2 z compare on, bit3 CPU-lit surface path (drgc_surf),
                                  bit6 force-alpha path, bit8 TEV alpha from the texture (GX_CA_TEXA) */
@@ -1008,7 +1008,7 @@ void fn_802D915C(void *record) {
 
 extern void drInvalidateVertexFormatCache(void);
 extern void fn_802CFF5C(void *);
-extern void fn_802CFFA4(unsigned int);
+extern void setRequestedBlendMode(unsigned int);
 extern void GXLoadTlut(void *, int);
 extern unsigned int gxRenderStateFlags;
 extern unsigned char gAlphaCompareRef;
@@ -1019,7 +1019,7 @@ extern unsigned int gGxDrawSyncCount;
     drInvalidateVertexFormatCache();
     lbl_8055FE18 = texture;
     fn_802CFF5C((void *)(*(unsigned int *)(tex + 0xE0) | (gxRenderStateFlags & ~0x14E)));
-    fn_802CFFA4(*(unsigned int *)(tex + 0xDC));
+    setRequestedBlendMode(*(unsigned int *)(tex + 0xDC));
     gAlphaCompareRef = *(unsigned char *)(tex + 0xE4);
     if (*(int *)(tex + 0x70) != 0) GXLoadTlut(tex + 0x64, 0);
     GXLoadTexObj(tex + 0x24, 0);
