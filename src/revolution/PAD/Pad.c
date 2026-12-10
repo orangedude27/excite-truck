@@ -138,8 +138,8 @@ void UpdateOrigin(s32 chan) {
     }
 }
 
+/* SI transfer callback: on success, refresh PAD origin/response and enable polling, then advance probing to the next pending channel. */
 void padProbeCallback(s32 chan, u32 status) {
-    /* SI transfer callback: on success, refresh PAD origin/response and enable polling, then advance probing to the next pending channel. */
     u32 response[2];
     s32 enabledChan;
 
@@ -154,7 +154,7 @@ void padProbeCallback(s32 chan, u32 status) {
     sProbeChan = __cntlzw(sProbeQueueMask);
     if (sProbeChan != 32) {
         sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
-        memset(&lbl_8038F080[sProbeChan * 12], 0, 12);
+        memset(PAD_ORIGIN(sProbeChan), 0, sizeof(PADStatus));
         SIGetTypeAsync(sProbeChan, padTypeCallback);
     }
 }
