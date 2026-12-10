@@ -814,7 +814,7 @@ s32 fn_8000639C(void) {
 }
 
 void fn_800063A4(void) {
-    /* Dispatch hook: run any pending timer-name actions queued in lbl_80437E24,
+    /* Dispatch hook: run any pending timer-name actions queued in sPendingBannerState,
      * via runPendingBannerMessages (reset the timer or invoke its two stored name callbacks). */
     runPendingBannerMessages();
 }

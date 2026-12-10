@@ -132,7 +132,7 @@ extern f32 lbl_8055E834;
 extern f32 lbl_8055F47C;
 extern s32 lbl_80499050[];
 extern s32 lbl_80438220[];
-extern s32 lbl_80437E24[];
+extern s32 sPendingBannerState[];
 extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
 extern s32 compareTimelineEntries(const void *, const void *);
@@ -162,7 +162,7 @@ extern f32 lbl_80562980;
 extern f32 lbl_80562994;
 extern f32 lbl_80562974;
 extern f32 lbl_805629C8;
-extern s32 lbl_80437E24[3];
+extern s32 sPendingBannerState[3];
 extern f32 s_floatEpsilon[];
 extern double mslSqrt(float);
 extern void fn_8012F57C(float *, float *, float *, float);
@@ -573,7 +573,7 @@ void fn_801C3D88(void *arg0) {
 void resetTypeTableSelection(void);
 void fn_801C4AD0(void) {
     /* Reset the debug overlay: clear the timeline, filter flags and pending
-     * timer (lbl_80437E24, -999 = inactive), reset the time base, then rescan
+     * timer (sPendingBannerState, -999 = inactive), reset the time base, then rescan
      * the event-type table via resetTypeTableSelection. */
     lbl_8055E7E9 = 0;
     lbl_8055E7E8 = 0;
@@ -583,8 +583,8 @@ void fn_801C4AD0(void) {
     lbl_8055E804 = 0;
     lbl_8055E808 = 0;
     lbl_8055E7E4 = lbl_80562970;
-    *(f32 *)&lbl_80437E24[2] = lbl_80562994;
-    *(s32 *)&lbl_80437E24[0] = 0;
+    *(f32 *)&sPendingBannerState[2] = lbl_80562994;
+    *(s32 *)&sPendingBannerState[0] = 0;
     resetTypeTableSelection();
 }
 
@@ -4102,19 +4102,19 @@ void runPendingBannerMessages(void) {
     const char *name1;
     const char *name0;
 
-    /* If the pending timer at lbl_80437E24[2] is active, either reset it when out of window relative to sCurrentGameTime, or trigger actions for the two stored string names. */
-    if (*(f32 *)&lbl_80437E24[2] >= lbl_80562970) {
-        if ((sCurrentGameTime < *(f32 *)&lbl_80437E24[2]) || ((sCurrentGameTime - *(f32 *)&lbl_80437E24[2]) > lbl_80562978)) {
-            *(f32 *)&lbl_80437E24[2] = lbl_80562994;
-            lbl_80437E24[0] = 0;
-            lbl_80437E24[1] = 0;
+    /* If the pending timer at sPendingBannerState[2] is active, either reset it when out of window relative to sCurrentGameTime, or trigger actions for the two stored string names. */
+    if (*(f32 *)&sPendingBannerState[2] >= lbl_80562970) {
+        if ((sCurrentGameTime < *(f32 *)&sPendingBannerState[2]) || ((sCurrentGameTime - *(f32 *)&sPendingBannerState[2]) > lbl_80562978)) {
+            *(f32 *)&sPendingBannerState[2] = lbl_80562994;
+            sPendingBannerState[0] = 0;
+            sPendingBannerState[1] = 0;
             return;
         }
-        name1 = (const char *)lbl_80437E24[1];
+        name1 = (const char *)sPendingBannerState[1];
         if (strlen(name1) != 0) {
             drawValueBanner(name1);
         }
-        name0 = (const char *)lbl_80437E24[0];
+        name0 = (const char *)sPendingBannerState[0];
         if (strlen(name0) != 0) {
             drawInterludeBanner(name0);
         }
