@@ -9,7 +9,7 @@ extern void fn_80116E54(void *, void *);
 extern void fn_801282EC(u32);
 extern void fn_801282F4(void);
 extern void *operatorNewArray(u32, void *);
-extern void *fn_802E0C04(u32);
+extern void *simpleHeapAlloc(u32);
 extern void fn_802E0D44(u32);
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
 extern int boundedSprintf(void *, int, const char *, ...);
@@ -781,7 +781,7 @@ extern void Abend_Panic(char *, ...);
 extern char lbl_8034BB28[];
 #pragma push
 #pragma optimization_level 3
-void *fn_802E0C04(u32 size) {
+void *simpleHeapAlloc(u32 size) {
     int needed;
     volatile int *head;
     char *link;
@@ -968,7 +968,7 @@ extern void fn_801176FC(s32, void *);
 
 /* InitSimpleHeap: register the best-fit alloc/free callbacks, allocate 0x600000 bytes of backing memory and a heap-head node, then link them into one aligned free block as the initial heap. */ void initSimpleHeap(void) {
     void *heapHead;
-    fn_80119214((void *)fn_802E0C04, (void *)fn_802E0D44);
+    fn_80119214((void *)simpleHeapAlloc, (void *)fn_802E0D44);
     fn_80116E54(&fn_8011A168, &lbl_8055D150);
     fn_801282EC(0x80);
     fn_801282F4();
@@ -1323,7 +1323,7 @@ extern void fn_801282F4(void);
 extern void *operatorNewArray(u32, void *);
 extern void operatorNew(void *, void *);
 extern void fn_801282F4(void);
-extern void *fn_802E0C04(u32);
+extern void *simpleHeapAlloc(u32);
 extern void fn_802E0D44(u32);
 extern char lbl_8034CBD0[];
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
