@@ -286,8 +286,6 @@ void fn_802C21C0(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
-#define roadOpacityTexHandle gRoadOpacityTexHandle
-#define roadOpacityTexture   gRoadOpacityTexture
     /* Plot one pixel of the road-opacity image: replicate value's low byte into a
      * packed RGBA word, store it in the texture buffer, then pack its low nibble
      * into the matching texel of the uploaded texture. */
@@ -303,13 +301,13 @@ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
     RoadOpacityTex *texture;
     int pixelIndex;
     int texObject;
-    if (roadOpacityTexture != 0) {
+    if (gRoadOpacityTexture != 0) {
         byteLow = ((value & 0xFF) << 8) | (value & 0xFF);
         byteHigh = ((value & 0xFF) << 24) | ((value & 0xFF) << 16);
         packedColor = byteLow | byteHigh;
         texX = coordToRoadTexelIndex(worldX);
         texY = coordToRoadTexelIndex(worldY);
-        texture = (RoadOpacityTex *)roadOpacityTexture;
+        texture = (RoadOpacityTex *)gRoadOpacityTexture;
         texYCoord = texY;
         height = texture->height;
         texXCoord = texX;
@@ -318,10 +316,8 @@ void plotRoadOpacityPixel(int worldX, int worldY, unsigned int value) {
         height = height - 1 - texYCoord;
         pixelIndex = height * width + texXCoord;
         pixels[pixelIndex] = packedColor;
-        texObject = ((int (*)(int))getTextureSlotTexObj)((int)roadOpacityTexHandle);
+        texObject = ((int (*)(int))getTextureSlotTexObj)((int)gRoadOpacityTexHandle);
         ((void (*)(void *, int, int, unsigned int))writeTexelNibble)((void *)texObject, texX, texY, packedColor);
     }
-#undef roadOpacityTexture
-#undef roadOpacityTexHandle
 }
 #pragma pop
