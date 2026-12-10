@@ -773,6 +773,7 @@ void fn_802CF600(void) {
     VISetBlack(0);
     VIFlush();
 }
+#pragma opt_propagation on
 #pragma dont_inline on
 /* No-op callback passed to the GX buffer manager during startup when it
  * creates gGxRecordTable over the display-list buffer; only a placeholder
