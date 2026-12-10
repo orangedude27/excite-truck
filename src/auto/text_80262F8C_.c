@@ -400,7 +400,7 @@ extern "C" void *fn_80263698(void *obj, s32 shouldDelete) {
 #pragma cplusplus off
 extern const u8 lbl_80346048[];
 extern f32 millisecondsPerSecond;
-extern f32 lbl_80563BE8;
+extern f32 halfFloat;
 extern f32 lbl_80563BEC;
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 RjoySetRumbleLevel(s32, f32, f32);
@@ -586,7 +586,7 @@ void updateControllerSpeakerMenuItem(void *self) {
 #define menuPageIndex activeMenuPage
 #define rumbleFullLevel oneFloat     /* 1.0f */
 #define rumbleSilentLevel lbl_80563BEC  /* 0.0f */
-#define rumblePulseSeconds lbl_80563BE8 /* 0.5f */
+#define rumblePulseSeconds halfFloat /* 0.5f */
     f32 nowMs = (f32)KERNEL_GetTimeMs();
     f32 rumbleLevelA;
     f32 rumbleLevelB;
