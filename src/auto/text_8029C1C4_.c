@@ -1678,7 +1678,7 @@ void fn_8029E8E0(float *arg0, int arg1) {
 extern void spawnWaterContactSplash(void *, void *, int);
 extern float lbl_805646A8;
 #pragma scheduling on
-void spawnWaterContactSplashesIfNear(void *area, void **__restrict targetRef) {
+/* If the target's XZ position is within the water area's radius (+0x30/+0x38 center, +0x3C radius), spawn a water contact splash at each of the target's 4 water-contact points whose flag at +0x9C (bit 3) is clear. */ void spawnWaterContactSplashesIfNear(void *area, void **__restrict targetRef) {
     /* If target (*targetRef) is within area's XZ radius, test each of its 4
      * 0x3C-byte entries (flag at +0x9C, bit 3 clear) against area via spawnWaterContactSplash. */
     void *target = *targetRef;
