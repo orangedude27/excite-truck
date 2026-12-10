@@ -34,7 +34,7 @@ extern void flushQueuedDrawing(void);
 
 extern s32 lbl_8055D400;
 extern u8 audioActiveFlag;
-extern u8 lbl_8055D405;
+extern u8 audioFlagB;
 extern u8 lbl_8055D406;
 extern u8 lbl_8055D407;
 extern s32 lbl_8055D408;
@@ -94,7 +94,7 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
     /* InitAudioState: store initial audio params, set active flags, and cache free audio slot. */
 #define sAudioParamA lbl_8055D408
 #define sAudioActiveFlag audioActiveFlag
-#define sAudioFlagB lbl_8055D405
+#define sAudioFlagB audioFlagB
 #define sAudioFlagC lbl_8055D406
 #define sAudioFlagD lbl_8055D407
 #define sAudioParamB lbl_8055D40C
@@ -133,7 +133,7 @@ void fn_8000CE60(void) {
     volatile u8 *activeFlag = &audioActiveFlag;
 
     *activeFlag = 0;
-    lbl_8055D405 = 0;
+    audioFlagB = 0;
     lbl_8055D407 = 0;
     lbl_8055D400 = 0;
     lbl_8055D408 = 0;
@@ -175,7 +175,7 @@ extern "C" void releasePauseMenuUiResources(void) {
     }
     releaseMixerVolumeHandle((s32)&menuVolumeHandle);
     audioActiveFlag = 0;
-    lbl_8055D405 = 0;
+    audioFlagB = 0;
     lbl_8055D407 = 0;
 }
 #pragma cplusplus off
@@ -273,7 +273,7 @@ extern "C" void fn_8000D1DC(void) {
     register s32 i, selected;
     register u8 *base = lbl_802FC058;
     register s32 *obj;
-    if (lbl_8055D405 != 0) {
+    if (audioFlagB != 0) {
         fn_8000C964();
         goto done;
     }
@@ -349,7 +349,7 @@ done:
 /* Handle menu/controller input: dispatch to the alternate handler when active, cycle/select the current slot for navigation keys, and run the confirm callback. */ extern "C" s32 handleMenuInput(s32 messageId) {
     /* Handle menu/controller input: dispatch to alternate handler when active,
        cycle/select the current slot for navigation keys, and run the confirm callback. */
-    if (lbl_8055D405 != 0) {
+    if (audioFlagB != 0) {
         return handleMenuInputAlternate(messageId);
     }
     if (lbl_8055D407 != 0) {
@@ -381,7 +381,7 @@ done:
     case 0x58:
     case 0xD:
         if (lbl_8055D400 == 3 && isChallengeTaskActive() == 0) {
-            lbl_8055D405 = 1;
+            audioFlagB = 1;
             lbl_8055D406 = 0;
         } else if (((s32 (*)(s32))fn_8000C840)(lbl_8055D400) != 0) {
             audioActiveFlag = 0;
@@ -457,7 +457,7 @@ s32 fn_8000C840(void) {
    set.  Returns 1 when the message was handled, 0 otherwise. */
 s32 handleMenuInputAlternate(s32 messageId) {
 #define sAudioActiveFlag audioActiveFlag
-#define sAudioFlagB lbl_8055D405
+#define sAudioFlagB audioFlagB
 #define sAudioFlagC lbl_8055D406
 #define sAudioParamA lbl_8055D408
 #define sAudioParamC lbl_8055D400
