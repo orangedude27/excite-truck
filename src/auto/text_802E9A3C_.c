@@ -647,7 +647,7 @@ void fn_802EAB28(void) {
     extern char lbl_805584A0;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
     extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_8055D268, pcmChannelCount;
-    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, pcmReadPos, lbl_805600BC, lbl_805600C0, lbl_805600CC;
+    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, pcmReadPos, lbl_805600BC, pcmUnderrunCount, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
     char *base;
@@ -860,7 +860,7 @@ void fn_802EAB28(void) {
                             lbl_8055D268 = info[2];
                             if (lbl_8055D25C != lbl_8055D260 || lbl_8055D268 != pcmChannelCount || (unsigned char)lbl_805600C9 != 0) {
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x504);
-                                while (*(int *)((char *)&lbl_805600C0 + 4) < 4 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
+                                while (*(int *)((char *)&pcmUnderrunCount + 4) < 4 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
                                 pcmChannelCount = lbl_8055D268;
@@ -960,7 +960,7 @@ void fn_802EAB28(void) {
 }
 #pragma pop
 extern int pcmReadPos;
-extern int lbl_805600C0;
+extern int pcmUnderrunCount;
 extern int pcmChannelCount;
 extern void *memset(void *, int, int);
 #pragma use_lmw_stmw off
@@ -972,23 +972,23 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
     int avail;
     if (((volatile int *)&pcmReadPos)[arg2] == writePos) {
         memset(arg0, 0, arg1);
-        ((volatile int *)&lbl_805600C0)[arg2] = ((volatile int *)&lbl_805600C0)[arg2] + 1;
+        ((volatile int *)&pcmUnderrunCount)[arg2] = ((volatile int *)&pcmUnderrunCount)[arg2] + 1;
         goto done;
     }
     if (((volatile int *)&pcmReadPos)[arg2] < writePos) {
         bytes = arg1 * elem;
         rem = writePos - ((volatile int *)&pcmReadPos)[arg2];
         avail = bytes < rem ? bytes : rem;
-        if (avail < bytes && ((volatile int *)&lbl_805600C0)[arg2] != 0) {
+        if (avail < bytes && ((volatile int *)&pcmUnderrunCount)[arg2] != 0) {
             memset(arg0, 0, arg1);
-            ((volatile int *)&lbl_805600C0)[arg2] = ((volatile int *)&lbl_805600C0)[arg2] + 1;
+            ((volatile int *)&pcmUnderrunCount)[arg2] = ((volatile int *)&pcmUnderrunCount)[arg2] + 1;
             return arg1;
         }
         {
             unsigned short *dst = (unsigned short *)arg0;
             unsigned short *src;
             int count = avail / (elem * 2);
-            ((volatile int *)&lbl_805600C0)[arg2] = 0;
+            ((volatile int *)&pcmUnderrunCount)[arg2] = 0;
             src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[arg2]);
             if (elem == 2) {
                 int i;
@@ -1012,9 +1012,9 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
         remTotal = lbl_805600A4 - (((volatile int *)&pcmReadPos)[arg2] - writePos);
         rem = lbl_805600A4 - ((volatile int *)&pcmReadPos)[arg2];
         avail = (arg1 * elem) < rem ? (arg1 * elem) : rem;
-        if (remTotal < (arg1 * elem) && ((volatile int *)&lbl_805600C0)[arg2] != 0) {
+        if (remTotal < (arg1 * elem) && ((volatile int *)&pcmUnderrunCount)[arg2] != 0) {
             memset(arg0, 0, arg1);
-            ((volatile int *)&lbl_805600C0)[arg2] = ((volatile int *)&lbl_805600C0)[arg2] + 1;
+            ((volatile int *)&pcmUnderrunCount)[arg2] = ((volatile int *)&pcmUnderrunCount)[arg2] + 1;
             return arg1;
         }
         {
@@ -1024,7 +1024,7 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
             int count;
             countBytes = avail / elem;
             count = avail / (elem * 2);
-            ((volatile int *)&lbl_805600C0)[arg2] = 0;
+            ((volatile int *)&pcmUnderrunCount)[arg2] = 0;
             src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[arg2]);
             if (elem == 2) {
                 int i;
