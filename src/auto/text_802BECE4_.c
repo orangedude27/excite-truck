@@ -319,7 +319,7 @@ void fn_802BF160(void)
   fn_802D3D80();
   fn_802C967C();
 }
-void initWaterSystem(void) {
+/* Fallback water init: loads water env config, allocates one water_quad per scene entry, logs "water: system is active", and caches the gen_surf.mod model handle (-1 if unavailable). */ void initWaterSystem(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
     int i;
     fn_802BEDFC();
