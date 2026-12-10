@@ -597,7 +597,7 @@ extern "C" void resetCarTableRecord(int);
 extern "C" void fn_80191084(int, int);
 extern "C" int fn_80191100(void *);
 #pragma cplusplus on
-extern "C" void fn_801902B4(void *arg0) {
+extern "C" void rebindHybridActiveDriver(void *arg0) {
     /* Refresh this object's active references and notify listeners/virtual slot 10. */
     class VTable {
     public:
@@ -1353,7 +1353,7 @@ extern "C" void fn_80191084(int hybridDriver, int newDriver) {
 #pragma cplusplus off
 /* Hybrid getter: returns the Hybrid's player input driver, the driver object its
  * constructor (createHybrid) stores at +0xC; the AI/game driver sits at +8.
- * fn_801902B4 and resetHybridDriver use it to hand the active driver (+0x10) back to
+ * rebindHybridActiveDriver and resetHybridDriver use it to hand the active driver (+0x10) back to
  * the input driver. */
 int fn_80191100(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
 
