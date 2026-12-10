@@ -3127,7 +3127,7 @@ extern float lbl_80561840;
 extern float lbl_8056186C;
 #pragma opt_common_subs reset
 #pragma cplusplus on
-extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
+extern "C" s32 setupCameraAtPlace(void *arg0, void *arg1, s32 arg2)
 {
   struct State
   {
