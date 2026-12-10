@@ -992,7 +992,7 @@ extern "C" void fn_8013DF24(void *, void *, void *);
 extern "C" void fn_8013E054(void *, void *, f32);
 extern "C" void fn_8013E19C(void *, f32);
 extern "C" void fn_8013E2AC(void *, void *);
-extern "C" f32 fn_8013E300(void *);
+extern "C" f32 vectorLength2D(void *);
 #pragma push
 #pragma dont_inline off
 static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *element, PathGroup *previous, const char *base) {
@@ -1008,7 +1008,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         );
         TPathValue *attr = (TPathValue *)element->attribute(&lbl_80559D38);
         TVec2 tangent = attr->vector(lbl_80559D40);
-        float scale = (2.0f * fn_8013E300(&tangent)) * getDifficultySettingFloat(base + 0x1c0);
+        float scale = (2.0f * vectorLength2D(&tangent)) * getDifficultySettingFloat(base + 0x1c0);
         for (int i = 0; i < group->count; i++) {
             fn_8013E2AC(&group->nodes[i], &previous->nodes[i]);
             fn_8013E19C(&group->nodes[i], scale);
@@ -1335,7 +1335,7 @@ extern "C" void fn_8013E2AC(void *destPtr, void *srcPtr) {
 #pragma dont_inline off
 extern "C" f64 mslSqrt(f32);
 #pragma scheduling on
-extern "C" f32 fn_8013E300(void * __restrict vec) {
+extern "C" f32 vectorLength2D(void * __restrict vec) {
     /* Return the length of the 2D vector {x, y} at vec (sqrt of x*x + y*y). */
     const f32 *p = (const f32 *)vec;
     f32 y = p[1];
