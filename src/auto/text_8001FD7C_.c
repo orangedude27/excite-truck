@@ -589,21 +589,22 @@ void drawLoadbackPicture(int arg0) {
 
 #pragma push
 #pragma scheduling invalid_target
-void getStatValueText(int arg0, unsigned char *arg1, int arg2) {
-    /* Look up a string/value for arg0 via getStatValueIndex(getCurrentIdentSlot(), arg0, s_stageIndex,
-     * s_difficultyType, -1). If found, copy it with fn_8001BA70; otherwise copy the
-     * fallback string at gStatFallbackText into the output buffer, truncating to arg2. */
+/* Format a stat type's display text into buf (at most bufSize bytes): look up the
+ * value index for statTypeId in the current profile/stage/difficulty context and,
+ * when found, write it with formatOptionValue (fn_8001BA70); otherwise copy the
+ * "---" fallback string, truncated to bufSize with the last byte NUL-ed. */
+void getStatValueText(int statTypeId, unsigned char *buf, int bufSize) {
     char ch;
     int remaining;
     unsigned char *dst;
     char *src;
     int index;
 
-    remaining = arg2;
-    dst = arg1;
-    index = getStatValueIndex(getCurrentIdentSlot(), arg0, s_stageIndex, s_difficultyType, -1);
+    remaining = bufSize;
+    dst = buf;
+    index = getStatValueIndex(getCurrentIdentSlot(), statTypeId, s_stageIndex, s_difficultyType, -1);
     if ((unsigned int)((s32)index + 0x10000) != 0xFFFF) {
-        fn_8001BA70(arg0, index, dst, remaining);
+        fn_8001BA70(statTypeId, index, dst, remaining);
         return;
     }
     src = gStatFallbackText;
