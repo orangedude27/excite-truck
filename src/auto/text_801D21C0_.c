@@ -781,22 +781,25 @@ extern "C" void fn_801D2A24(void *sceneObj_) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void readSoeventValueFile(void *arg0) {
-    /* Scan a global object list and apply event-object setup to each child whose name starts with "soevent". */
-    struct Dummy {
-        virtual char *fn8();
-        virtual Dummy *child(s32);
+extern "C" void readSoeventValueFile(void *valueFilePath) {
+    /* Open the scene-object value file at valueFilePath and, for each top-level
+     * child whose name starts with "soevent", initialize its event entry
+     * (fn_801D2A24); release the value file afterwards. */
+    struct ValueNode {
+        virtual char *getName();
+        virtual ValueNode *getChild(s32 index);
     };
-    Dummy *list = (Dummy *)getQuietValueFile();
+    struct ValueNode *list = (struct ValueNode *)
+        ((struct ValueNode *(*)(void *))getQuietValueFile)(valueFilePath);
     s32 index;
 
     if (list == NULL) {
         return;
     }
     index = 0;
-    while (list->child(index) != NULL) {
-        Dummy *child = list->child(index);
-        if (strncmp(child->fn8(), (char *)&sSoeventPrefix, 7) == 0) {
+    while (list->getChild(index) != NULL) {
+        struct ValueNode *child = list->getChild(index);
+        if (strncmp(child->getName(), (char *)&sSoeventPrefix, 7) == 0) {
             fn_801D2A24(child);
         }
         index++;
