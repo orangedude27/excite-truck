@@ -1202,9 +1202,12 @@ int fn_801F196C(int, int);
 #pragma pop
 int fn_801F196C();
 /* Return the wheel-entry pointer held in the (car, wheel) slot table lbl_80488798 for the current car/wheel indices. */
+#pragma push
+#pragma dont_inline on
 int fn_801F1848(void) {
     return lbl_80488798[fn_801F196C()];
 }
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw off
 #pragma small_data off
