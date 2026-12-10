@@ -568,26 +568,42 @@ extern "C" void dumpArtTable(void *table, s32 outputHandle) {
     File_writef(outputHandle, lbl_80559E14); /* "end\r\n" */
 }
 #pragma scheduling on
-extern "C" void dumpTextSizeTable(void *arg0, s32 outputHandle) {
-    /* Dump a table of 0x1C-byte entries (floats and ids) to the output handle using format strings from lbl_8032CEC8. */
-    char *formatBase = lbl_8032CEC8;
+extern "C" void dumpTextSizeTable(void *table, s32 outputHandle) {
+    /* Dump the level's "gart" table (TextSizeEntry entries collected by collectNamedTextSizeEntries)
+     * to the output handle: two header lines, one formatted line per entry with x, y, width, height,
+     * color, justification and id, then "end\r\n". */
+    struct TextSizeEntry {
+        s32 id;            /* +0x00 "name" */
+        f32 x;             /* +0x04 screen x */
+        f32 y;             /* +0x08 screen y */
+        s32 justification; /* +0x0C "elem_just" */
+        f32 width;         /* +0x10 "wid" pixel size */
+        f32 height;        /* +0x14 "hit" pixel size */
+        s32 color;         /* +0x18 "#rrggbb" color */
+    };
+    struct List {
+        TextSizeEntry *entries;
+        s32 count;
+    };
+    char *base = lbl_8032CEC8; /* format strings; "gart" block */
+    List *list = (List *)table;
     s32 offset;
     s32 index;
 
-    File_writef(outputHandle, formatBase + 0x170);
-    File_writef(outputHandle, formatBase + 0x180);
+    File_writef(outputHandle, base + 0x170);
+    File_writef(outputHandle, base + 0x180);
     index = 0;
     offset = 0;
-    while (index < *(s32 *)((u8 *)arg0 + 4)) {
-        u8 *entry = *(u8 **)arg0 + offset;
-        File_writef(outputHandle, formatBase + 0x1A8,
-            *(f32 *)(entry + 4), *(f32 *)(entry + 8),
-            *(f32 *)(entry + 0x10), *(f32 *)(entry + 0x14),
-            *(s32 *)(entry + 0x18), *(s32 *)(entry + 0xC), *(s32 *)entry);
+    while (index < list->count) {
+        TextSizeEntry *entry = (TextSizeEntry *)((u8 *)list->entries + offset);
+        File_writef(outputHandle, base + 0x1A8,
+            entry->x, entry->y,
+            entry->width, entry->height,
+            entry->color, entry->justification, entry->id);
         offset += 0x1C;
         index++;
     }
-    File_writef(outputHandle, lbl_80559E14);
+    File_writef(outputHandle, lbl_80559E14); /* "end\r\n" */
 }
 #pragma use_lmw_stmw off
 /* Prints table/list debug info via formatted output (File_writef): header lines, each entry's (field+4, field+0) values, then "end". */
