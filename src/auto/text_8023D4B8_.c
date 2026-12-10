@@ -426,7 +426,7 @@ extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern long UITable_ReadCellText(void *, int, int, int *);
 extern void fn_801A7A08(const char *, int, int);
 extern void fn_801808DC(void);
-extern void *fn_8023E440(void *, void *);
+extern void *initControlBindingEntry(void *, void *);
 extern void fn_8023E504(void *, int *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -476,7 +476,7 @@ extern "C" int fn_8023DD80(void) {
     table = (char **)gDefaultControls;
     fn_801A7974((char *)local + 0x10, (int)((char **)gDefaultControls)[index * 2], query);
     config = (char *)local + 0x38;
-    fn_8023E440((char *)local + 0x38, (char *)local + 0x10);
+    initControlBindingEntry((char *)local + 0x38, (char *)local + 0x10);
 
     *(volatile int *)((char *)local + 0x68) =
         (int)UITable_ReadCellText(lbl_8055F190, lbl_8055F194, 0, 0);
@@ -785,7 +785,7 @@ int fn_8023E3D8(int arg0, int arg1)
 }
 
 /* Initialize a component record and resolve its entry index by matching descriptor fields. */
-void *fn_8023E440(void *self, void *desc) {
+void *initControlBindingEntry(void *self, void *desc) {
     extern int fn_801A902C(void);
     extern int fn_801A9050(void *, int);
     extern void fn_8023E33C(void *);
