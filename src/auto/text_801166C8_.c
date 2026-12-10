@@ -3730,7 +3730,7 @@ void fn_8011BC48(void *block) {
     axfxFreeBlock(block);
 }
 
-s32 fn_8011BC4C(void *list, void *node) {
+s32 unlinkTickNode(void *list, void *node) {
     /* Remove a node from a singly-linked list rooted at offset 0x30; return 1 if removed. */
     void *current;
     void *next;
@@ -3890,7 +3890,7 @@ s32 unregisterTickListener(s32 arg0, s32 arg1, s32 arg2) {
     s32 save;
     if (arg0 != 0 && node != 0 && *(s32 *)((u8 *)node + 0x18) != 0 && *(s32 *)((u8 *)node + 0x14) != 0) {
         save = OSDisableInterrupts();
-        if (fn_8011BC4C((void *)arg0, node) != 0) {
+        if (unlinkTickNode((void *)arg0, node) != 0) {
             *(s32 *)(arg0 + 0x38) -= 1;
             if ((arg2 & 1) != 0 && *(s32 *)(arg0 + 0x30) == 0) {
                 fn_8011C364(arg0);
