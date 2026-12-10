@@ -554,6 +554,7 @@ extern int fn_802D0514(int);
     unsigned flagBase10 = *(int *)((char *)drawContext + 0x10);
     gDrawContext[objectIndex + flagBase18 + flagBase10 + 1] = 0;
 }
+#pragma pop
 
 #pragma push
 #pragma processor 750
@@ -578,6 +579,7 @@ int MlistIsObjectFlagged(void *object, int objectIndex) {
     flagIndex = flagIndex + offset10;
     return flags[flagIndex + 1] != 0;
 }
+#pragma pop
 
 extern char lbl_8034BBEC[];
 extern char lbl_804C1480[];
