@@ -41,7 +41,7 @@ extern void fn_801AFA20(void);
  *   +0x000  one { score, spare } f32 pair per competitor (Pair8)
  *   +0x040  lbl_80435780: the competitor table (CompetitorTable)
  * and it points at the tables the race allocates on the heap:
- *   lbl_8055E620 "CarLapTable"      8 slots, a LapResultTable (0x1F5 laps) each
+ *   gCarLapTable "CarLapTable"      8 slots, a LapResultTable (0x1F5 laps) each
  *   lbl_8055E624 "RaceResultTable"  { RaceResult *records; s32 count; }
  *   lbl_8055E628 "RecordMgr"        handle the stubbed event callbacks take.
  */
@@ -420,7 +420,7 @@ void fn_801AED68(void) {
     fn_801B878C();
 }
 
-extern void *lbl_8055E620;
+extern void *gCarLapTable;
 extern int getDeitySlotCount(void);
 extern int fn_801B3050(int);
 extern int fn_801B2ED4(void);
@@ -467,7 +467,7 @@ void fn_801AED74(void)
       offset += 0x1C;
     }
 
-    table = (int **) lbl_8055E620;
+    table = (int **) gCarLapTable;
     zero = 0;
     for (j = 0; (j & 0xFFu) < 8; j += 4)
     {
@@ -593,7 +593,7 @@ void fn_801AEF28(Src *arg0)
     memset(p, 0, 0x20);
     p[8] = 8;
   }
-  lbl_8055E620 = p;
+  gCarLapTable = p;
   q = (int *) operatorNew(8, lbl_80335990);
   if (q != 0)
   {
@@ -640,7 +640,7 @@ void fn_801AEF28(Src *arg0)
       (*dcount)++;
       if (fn_801AE600(id) != 0)
       {
-        int *r = (int *) lbl_8055E620;
+        int *r = (int *) gCarLapTable;
         int *t = (int *) operatorNew(8, lbl_803359AC);
         if (t != 0)
         {
@@ -701,7 +701,7 @@ void fn_801AF598(void) {
     int zero = 0;
     lbl_8055E635 = 0;
     fn_801AFA5C(recordMgr);
-    carLapTable = (int **)lbl_8055E620;
+    carLapTable = (int **)gCarLapTable;
     lbl_8055E628 = zero;
     if (carLapTable != 0) {
         slot = carLapTable;
@@ -721,7 +721,7 @@ void fn_801AF598(void) {
     {
         register int **raceResultTable;
         raceResultTable = (int **)lbl_8055E624;
-        lbl_8055E620 = 0;
+        gCarLapTable = 0;
         if (raceResultTable != 0) {
             freeNewArrayBlock((void *)*raceResultTable);
             *raceResultTable = 0;
@@ -781,9 +781,9 @@ void fn_801AF6FC(void)
     fn_801AE928();
   }
   fn_801AF65C();
-  for (entryCount = 0, entryOffset = 0; entryCount < (*((int *) (((char *) lbl_8055E620) + 0x20))); entryOffset += 4, entryCount++)
+  for (entryCount = 0, entryOffset = 0; entryCount < (*((int *) (((char *) gCarLapTable) + 0x20))); entryOffset += 4, entryCount++)
   {
-    int *entry = *((int **) (((char *) lbl_8055E620) + entryOffset));
+    int *entry = *((int **) (((char *) gCarLapTable) + entryOffset));
     if (entry != 0)
     {
       ((void (*)(int, int, int)) fn_801AFAB0)(lbl_8055E628, entry[0], entry[1]);
