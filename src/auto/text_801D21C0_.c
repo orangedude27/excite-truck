@@ -5,7 +5,7 @@
 #include <revolution/MTX/mtxtypes.h> /* Vec */
 
 extern u8 soeventClassTable[];
-extern s32 lbl_8055E930;
+extern s32 soeventClassCount;
 extern s32 fn_801D2BF4(s32 *, s32 *);
 extern void MRModel_ReleaseModel(s32);
 extern s32 binarySearchTable(s32 *, u8 *, s32, s32, s32 (*)(s32 *, s32 *));
@@ -56,7 +56,7 @@ void fn_801D2B94(void) {
     u8 *entry = soeventClassTable;
     s32 index = 0;
     s32 resourceHandle;
-    while (index < lbl_8055E930) {
+    while (index < soeventClassCount) {
         resourceHandle = *(s32 *)(entry + 0x6C);
         if (resourceHandle != -1) {
             MRModel_ReleaseModel(resourceHandle);
@@ -76,7 +76,7 @@ s32 fn_801D2BF4(s32 *lhsId, s32 *rhsId) {
 void fn_801D2C04(void) {
     /* Sort the soevent class table by id so id lookups can binary-search it. */
 #define sSoeventClassTable soeventClassTable
-#define sSoeventClassCount lbl_8055E930
+#define sSoeventClassCount soeventClassCount
 #define SoeventClassCompare fn_801D2BF4
     qsort(sSoeventClassTable, sSoeventClassCount, 0x4C4, SoeventClassCompare);
 #undef sSoeventClassTable
@@ -87,7 +87,7 @@ void fn_801D2C04(void) {
 s32 fn_801D2C20(s32 arg0) {
     /* Look up a soevent class entry by id in the sorted class table; returns 0 if the id is non-positive or not found. */
 #define sSoeventClassTable soeventClassTable
-#define sSoeventClassCount lbl_8055E930
+#define sSoeventClassCount soeventClassCount
 #define SoeventClassCompare fn_801D2BF4
     s32 sp8;
     sp8 = arg0;
@@ -323,7 +323,7 @@ typedef struct { u8 first[0x14]; u8 second[0x10]; u8 third[4]; } Blk801D21C0;
 #pragma opt_propagation off
 void fn_801D21C0(void) {
     register u8 *base = lbl_803382A8;
-    lbl_8055E930 = 0;
+    soeventClassCount = 0;
     readSoeventValueFile(base + 0x14 - 0x14);
     readSoeventValueFile(base + 0x14);
     readSoeventValueFile(base + 0x24);
@@ -487,7 +487,7 @@ typedef struct SoeventSpawn {
     /* 0x04 */ f32 bonus;       /* added to the time the spawn is due */
 } SoeventSpawn;
 
-/* One record of the soevent class table soeventClassTable (lbl_8055E930 of them,
+/* One record of the soevent class table soeventClassTable (soeventClassCount of them,
  * sorted by id; addSoeventFromSceneObj fills one from a 'soevent' scene object). */
 typedef struct SoeventClass {
     /* 0x00 */ s32 id;
@@ -743,7 +743,7 @@ extern "C" void readSpawnObject(void *spawnCfgArg, void *sceneObjArg) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
-/* Initializes the next event entry (stride 0x4C4 in soeventClassTable, indexed by lbl_8055E930) from a scene object: id, effect sub-object, and spawn sub-object. */
+/* Initializes the next event entry (stride 0x4C4 in soeventClassTable, indexed by soeventClassCount) from a scene object: id, effect sub-object, and spawn sub-object. */
 extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
     struct Dummy {
         virtual void v0();
@@ -769,12 +769,12 @@ extern "C" void addSoeventFromSceneObj(void *sceneObj_) {
         virtual void v58();
         virtual void *fn5C(u32);
     };
-    s32 *eventEntry = (s32 *)(soeventClassTable + lbl_8055E930 * 0x4C4);
+    s32 *eventEntry = (s32 *)(soeventClassTable + soeventClassCount * 0x4C4);
     Dummy *sceneObj = (Dummy *)sceneObj_;
     eventEntry[0] = sceneObj->fn1C((u32)&lbl_8055ABE0); /* "id" */
     fn_801D25BC(&eventEntry[1], sceneObj->fn5C((u32)&lbl_8055AC18)); /* "effect" */
     readSpawnObject(&eventEntry[12], sceneObj->fn5C((u32)&lbl_8055AC20)); /* "spawn" */
-    lbl_8055E930 += 1;
+    soeventClassCount += 1;
 }
 #pragma scheduling on
 #pragma cplusplus reset
