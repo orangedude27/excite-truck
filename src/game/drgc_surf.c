@@ -909,7 +909,7 @@ void fn_802D5838(void *arg0)
   }
 }
 #pragma pop
-void fn_802D5ACC(void *surface) {
+void drDrawSurfLayout20(void *surface) {
     struct DrawData {
         u8 pad0[0x20];
         void *array0;
@@ -1077,7 +1077,7 @@ void fn_802D5F88(s32 arg0) {
     case 6:
     case 8: if (fn_802DAC64()) drDrawSurfPosNormals(surface); else drDrawSurfPosNormalsMorph(surface); break;
     case 7: fn_802D5838(surface); break;
-    case 10: fn_802D5ACC(surface); break;
+    case 10: drDrawSurfLayout20(surface); break;
     case 11: fn_802D479C(surface); break;
     case 14: fn_802D4988(surface); break;
     case 12: fn_802D4C44(surface); break;
