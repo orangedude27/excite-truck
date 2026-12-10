@@ -386,27 +386,31 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   }
   ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), colorIndex);
 }
-/* Look up a named entry in a 0x48-byte stride table and return its value via getPictureWidth, or 0.0f if not found. */
-float getUIObjectPictureWidth(void *table, int name) {
+/* Look up a named UI object in the manager's table (0x48-byte UIObjectEntry
+ * records, case-insensitive) and return the width of the picture it shows via
+ * getPictureWidth, or 0.0f (lbl_80563AD0) when the name is not found. */
+float getUIObjectPictureWidth(void *mgr, const char *name) {
     int index = 0;
     int offset = 0;
-    int compareResult;
+    int result;
     goto check;
 loop:
-    compareResult = stricmp((const char *)(*(unsigned int *)((char *)table + 4) + offset), (const char *)name);
-    if (((unsigned int)__cntlzw(compareResult) >> 5)) {
+    result = stricmp((const char *)(*(unsigned int *)((char *)mgr + 4) + offset), name);
+    if (((unsigned int)__cntlzw(result) >> 5)) {
+        /* Match: stop scanning (both arms go to `found`; the split keeps the
+         * target's beq/b branch pair). */
         if (lbl_80563AD0) goto found;
         else goto found;
     }
     offset += 0x48;
     index++;
 check:
-    if (index < *(int *)((char *)table + 8)) goto loop;
+    if (index < *(int *)((char *)mgr + 8)) goto loop;
     index = -1;
 found:
     if (index >= 0) {
-        unsigned int entry = *(unsigned int *)((char *)table + 4) + index * 0x48;
-        return getPictureWidth(*(unsigned int *)(entry + 0x40), *(unsigned int *)(entry + 0x44));
+        UIObjectEntry *entry = (UIObjectEntry *)((char *)*(unsigned int *)((char *)mgr + 4) + index * 0x48);
+        return getPictureWidth((int)entry->art, entry->item);
     }
     return lbl_80563AD0;
 }
