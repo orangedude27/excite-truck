@@ -8624,9 +8624,12 @@ s32 fn_80078310(s32 callback)
 extern char lbl_80315F24[];
 #pragma opt_lifetimes reset
 void btm_qos_setup_complete(UINT8 status, UINT16 handle, FLOW_SPEC *p_flow) {
+    /* BTM_SetQoS completion: cancel the QoS-setup timer, take and clear the
+     * pending app callback, pack the event into tBTM_QOS_SETUP_CMPL, and run
+     * the callback. The flow fields are only present when p_flow is given. */
     tBTM_CMPL_CB *p_cb = *(tBTM_CMPL_CB **)(lbl_803C0F78 + 0x618);
     volatile tBTM_QOS_SETUP_CMPL qossu;
-    fn_80070F90(lbl_803C0F78 + 0x600);
+    btu_timer_remove(lbl_803C0F78 + 0x600);
     *(tBTM_CMPL_CB **)(lbl_803C0F78 + 0x618) = NULL;
     if (p_cb) {
         qossu.status = status;
@@ -8639,7 +8642,7 @@ void btm_qos_setup_complete(UINT8 status, UINT16 handle, FLOW_SPEC *p_flow) {
             qossu.flow.latency = p_flow->latency;
             qossu.flow.delay_variation = p_flow->delay_variation;
         }
-        if (*(volatile u8 *)(lbl_803C0F78 + 0x27C0) >= 5) {
+        if (*(volatile u8 *)(lbl_803C0F78 + 0x27C0) >= BTM_TRACE_LEVEL_DEBUG) {
             ((void (*)(u32, void *, u32))fn_80070954)(0xD0004, lbl_80315F24, p_flow->delay_variation);
         }
         (*p_cb)((void *)&qossu);
