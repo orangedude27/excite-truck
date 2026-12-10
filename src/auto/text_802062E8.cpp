@@ -603,16 +603,16 @@ skip:
     }
 }
 
-extern "C" void Sound3D_flushMixValues(void* arg0) {
+extern "C" void Sound3D_flushMixValues(void* sound3d) {
     /* Sound3D::flushMixValues -- vtable slot +0x10, the one every sound class
      * of this unit shares: hand each queued mix value whose dirty flag is set
      * to the VoiceSnd being played and clear the flag.  These three are the
      * mix values voicesnd.c calls unused2c/30/34: this build's sound library
      * ignores them, so storing them is all the send amounts to. */
-    Sound3D* self = (Sound3D*)arg0;
+    Sound3D* self = (Sound3D*)sound3d;
     if (self->unused2cDirty) {
         self->unused2cDirty = 0;
-        self->sound->setUnused2c(((Sound3D*)arg0)->unused2c);
+        self->sound->setUnused2c(((Sound3D*)sound3d)->unused2c);
     }
     if (self->unused30Dirty) {
         VoiceSnd* sound = self->sound;
