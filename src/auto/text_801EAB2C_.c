@@ -186,7 +186,7 @@ void fn_801EADD8(void *arg0) {
 #pragma use_lmw_stmw off
 /* Copies a model/command descriptor (src, 0x40 bytes) into both the base transform
    region (via fn_801EABA8) and the cached descriptor slot at dst + 0x3C..0x78. */
-void fn_801EAE68(void *dst, void *src) {
+void copyDescriptor(void *dst, void *src) {
     s32 w3C, w38, w34, half30, w2C, w28, w24, w20, w1C, w18, w14, w10, w0C, w08, w04, w00;
     fn_801EABA8(dst, src);
     w00 = *(volatile s32 *)((char *)src + 0x00);
