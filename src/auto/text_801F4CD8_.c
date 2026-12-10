@@ -1890,15 +1890,15 @@ extern "C" void fn_801F76F8(void *arg0, unsigned char *p)
     a = p[0x2c] & 0xFFFFFFFFu;
     p[0x2c] = p[0x3b];
     p[0x3b] = a;
-    a3_1 = p[0x2d];
+    a = p[0x2d];
     p[0x2d] = p[0x3a];
-    p[0x3a] = a3_1;
-    a_2 = p[0x2e];
+    p[0x3a] = a;
+    a = p[0x2e];
     p[0x2e] = p[0x39];
-    p[0x39] = a_2;
-    a_b2 = p[0x2f];
+    p[0x39] = a;
+    a = p[0x2f];
     p[0x2f] = p[0x38];
-    p[0x38] = a_b2;
+    p[0x38] = a;
     a = p[0x30];
     p[0x30] = p[0x37];
     p[0x37] = a;
@@ -1915,21 +1915,11 @@ extern "C" void fn_801F76F8(void *arg0, unsigned char *p)
     b = p[0x84] & 0xFFFFFFFFu;
     p[0x84] = p[0x8f];
     p[0x8f] = b;
-    b = p[0x85];
-    p[0x85] = p[0x8e];
-    p[0x8e] = b;
-    b = p[0x86];
-    p[0x86] = p[0x8d];
-    p[0x8d] = b;
-    b = p[0x87];
-    p[0x87] = p[0x8c];
-    p[0x8c] = b;
-    b = p[0x88];
-    p[0x88] = p[0x8b];
-    p[0x8b] = b;
-    b = p[0x89];
-    p[0x89] = p[0x8a];
-    p[0x8a] = b;
+    for (int i = 1; i < 6; i++) {
+        unsigned char t = p[0x84 + i];
+        p[0x84 + i] = p[0x8f - i];
+        p[0x8f - i] = t;
+    }
 }
 #pragma pop
 /* No-op stub. */
