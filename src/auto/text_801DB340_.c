@@ -19,7 +19,7 @@ extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
 extern int gGroundMinX;
 extern int gGroundMinZ;
-extern unsigned short lbl_80442708[];
+extern unsigned short gGroundTileIndex[];
 extern float terrainWeights[];
 extern double lbl_80562B78;
 extern int fn_801DB348();
@@ -101,7 +101,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     } else if (tileX >= 0x60 || tileZ >= 0x60) {
         node = 0;
     } else {
-        tile = ((unsigned short (*)[0x60])lbl_80442708)[tileX][tileZ];
+        tile = ((unsigned short (*)[0x60])gGroundTileIndex)[tileX][tileZ];
         if (tile == 0xFFFF) {
             node = 0;
         } else {
@@ -354,7 +354,7 @@ void fn_801DC32C(void *base)
   *((int *) (arg0 + 0x20)) += (int) arg0;
   *((int *) (arg0 + 0x28)) += (int) arg0;
   *((int *) (arg0 + 0x30)) += (int) arg0;
-  memset(lbl_80442708, -1, 0x4800);
+  memset(gGroundTileIndex, -1, 0x4800);
   gGroundMinZ = 0;
   gGroundMinX = 0;
   minX = 0;
@@ -428,7 +428,7 @@ void fn_801DC32C(void *base)
     {
       fn_802E317C(lbl_803393E0, (*((int *) (node + 0x808))) - gGroundMinX, (*((int *) (node + 0x80C))) - gGroundMinZ, 0x60, 0x60);
     }
-    ((unsigned short (*)[0x60]) lbl_80442708)[(*((int *) (node + 0x808))) - gGroundMinX][(*((int *) (node + 0x80C))) - gGroundMinZ] = i;
+    ((unsigned short (*)[0x60]) gGroundTileIndex)[(*((int *) (node + 0x808))) - gGroundMinX][(*((int *) (node + 0x80C))) - gGroundMinZ] = i;
   }
 
   for (i = 0; i < (*((int *) (arg0 + 0x1C))); i++)
@@ -843,7 +843,7 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
   }
   else
   {
-    tile = *((unsigned short *) ((((char *) lbl_80442708) + (tileX * 0xC0)) + (tileZ * 2)));
+    tile = *((unsigned short *) ((((char *) gGroundTileIndex) + (tileX * 0xC0)) + (tileZ * 2)));
     if (tile == 0xFFFF)
     {
       node = 0;
@@ -1139,7 +1139,7 @@ extern float groundHeightAt(void);
 }
 extern int gGroundMinX;
 extern int gGroundMinZ;
-extern unsigned short lbl_80442708[];
+extern unsigned short gGroundTileIndex[];
 extern float lbl_80562B64, lbl_80562B84;
 extern double lbl_80562B78;
 #pragma push
@@ -1191,7 +1191,7 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
     }
     return 0;
   }
-  tile = ((unsigned short (*)[0x60]) lbl_80442708)[tileX][tileZ];
+  tile = ((unsigned short (*)[0x60]) gGroundTileIndex)[tileX][tileZ];
   if ((tile == 0xFFFF) & 0xFFFFFFFFu)
   {
     node = 0;
@@ -1296,7 +1296,7 @@ float getGroundHeight(float worldX, float worldZ)
   }
   else
   {
-    tileId = ((unsigned short (*)[0x60])lbl_80442708)[mapX][mapZ];
+    tileId = ((unsigned short (*)[0x60])gGroundTileIndex)[mapX][mapZ];
     if (tileId == 0xFFFF)
     {
       node = 0;
