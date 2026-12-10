@@ -11,7 +11,7 @@ extern const char lbl_80348A40[];
 extern void fn_80288868(void *);
 extern signed char lbl_8055F6BC;
 extern unsigned int fn_80288870(void);
-extern void fn_802AB504(void);
+extern void shutdownStuntCarEffects(void);
 extern void fn_8029F0D0(void);
 extern void fn_802A7C24(void);
 extern void releaseLensFlareSystem(void);
@@ -256,7 +256,7 @@ void fn_80287800(s32 initOptions) {
 void fn_802878A8(void) {
     /* Shut down all game subsystems in order during teardown (counterpart to the init sequences
        in fn_80287914/fn_8028797C). */
-    fn_802AB504();
+    shutdownStuntCarEffects();
     fn_8029F0D0();
     fn_802A7C24();
     releaseLensFlareSystem();
@@ -323,7 +323,7 @@ extern void fn_802AB21C(void);
 extern void fn_8028DFB0(void);
 extern void fn_80288868(void *);
 extern signed char lbl_8055F6BC;
-extern void fn_802AB504(void);
+extern void shutdownStuntCarEffects(void);
 extern void fn_8029F0D0(void);
 extern void fn_802A7C24(void);
 extern void releaseLensFlareSystem(void);

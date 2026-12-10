@@ -896,7 +896,7 @@ void fn_802AB21C(void) {
 void fn_802AB500(void) {}
 
 /* Shutdown: unregister callbacks, destroy owned objects/buffers, and reset handles. */
-void fn_802AB504(void) {
+void shutdownStuntCarEffects(void) {
     extern void EventUnInstallHandler(void (*)(void));
     extern void freeNewArrayBlock(void *);
     extern void releaseTextureRef(int);
