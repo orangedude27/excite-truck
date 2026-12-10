@@ -95,7 +95,7 @@ extern "C" int getValueFile(int);
 extern "C" void Abend_Panic(int, ...);
 extern "C" void resetCarClassEntries(void);
 extern "C" void *findCarClassEntryByName(const char *);
-extern "C" char lbl_8032C4C0[];
+extern "C" char str_carclass_val[];
 extern "C" char lbl_8032C4D0[];
 extern "C" int lbl_8055E188;
 #pragma cplusplus on
@@ -110,7 +110,7 @@ extern "C" void loadCarClassObjects(void) {
     int objectIndex;
 
     resetCarClassEntries();
-    lbl_8055E188 = getValueFile((int)lbl_8032C4C0);
+    lbl_8055E188 = getValueFile((int)str_carclass_val);
     if (lbl_8055E188 != 0) {
         objectIndex = 0;
         goto get_object;
