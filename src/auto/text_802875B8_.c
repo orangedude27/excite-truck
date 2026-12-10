@@ -73,7 +73,7 @@ extern s32 findMRJTItemValue(s32, s32);
 extern s32 freeArrayWithCallback(s32, void *(*)(void *, s32));
 extern void *fn_80287C80(void *, s32);
 extern void Abend_Panic(const char *, ...);
-extern const char lbl_80348A4C[];
+extern const char sModelNoFeatureMsg[];
 #pragma cplusplus on
 struct Vec3i_80287F90 {
     s32 x, y, z;
@@ -590,7 +590,7 @@ extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict objectPtr, s32 
         virtual void f10();
         virtual Vec3i_80287F90 getNamedVector(const char *);
     };
-#define kUnsupportedModel lbl_80348A4C /* "efx: this model doesn't support '%s'" */
+#define kUnsupportedModel sModelNoFeatureMsg /* "efx: this model doesn't support '%s'" */
     /* RealName: GetModelEffectVector. Fetch the requested feature of a model
        interface and return that feature's named vector; panic if the model
        does not support the feature. */
@@ -640,7 +640,7 @@ extern "C" Vec3i_80287F90 fn_80287F90(void **arg1, s32 arg2, s32 arg3, s32 *src)
     s32 c;
     Ifc *obj = *(Ifc **)arg1;
     if (obj == 0 || obj->f0(arg2) == 0) {
-        Abend_Panic(lbl_80348A4C, arg2);
+        Abend_Panic(sModelNoFeatureMsg, arg2);
     }
     c = src[2];
     b = src[1];
