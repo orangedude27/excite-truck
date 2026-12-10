@@ -96,7 +96,7 @@ extern "C" void Abend_Panic(int, ...);
 extern "C" void resetCarClassEntries(void);
 extern "C" void *findCarClassEntryByName(const char *);
 extern "C" char str_carclass_val[];
-extern "C" char lbl_8032C4D0[];
+extern "C" char str_carclass_no_file[];
 extern "C" int lbl_8055E188;
 #pragma cplusplus on
 #pragma dont_inline on
@@ -130,7 +130,7 @@ get_object:
     }
     return;
 report_error:
-    Abend_Panic((int)lbl_8032C4D0);
+    Abend_Panic((int)str_carclass_no_file);
 }
 #pragma dont_inline off
 #pragma cplusplus off
