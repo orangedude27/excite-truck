@@ -4064,7 +4064,7 @@ extern "C" s32 fn_801D8ACC(void *effectPtr, void *valueReader) {
 
 /* No-op stub: the first of a run of four empty callbacks (fn_801D8B50,
  * fn_801D8B54, fn_801D8B58, fn_801D8B5C) between the timed-effect
- * initializers fn_801D8ACC and fn_801D8B60; does nothing in this build. */
+ * initializers fn_801D8ACC and initTimedEffectWithInterval; does nothing in this build. */
 void fn_801D8B50(void) {
 }
 
@@ -4078,14 +4078,14 @@ void fn_801D8B58(void) {
 
 /* No-op stub: the last of the run of four empty callbacks (fn_801D8B50,
  * fn_801D8B54, fn_801D8B58, fn_801D8B5C) between the timed-effect
- * initializers fn_801D8ACC and fn_801D8B60; does nothing in this build. */
+ * initializers fn_801D8ACC and initTimedEffectWithInterval; does nothing in this build. */
 void fn_801D8B5C(void) {
 }
 
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" int fn_801D8B60(void *effectPtr, void *valueReader) {
+extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
     extern char lbl_80339070[];
     extern char lbl_8055ACB8;
     extern char lbl_8055ACB0;
