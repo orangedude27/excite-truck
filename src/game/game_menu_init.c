@@ -53,7 +53,7 @@ extern void ShutdownGameMenuSubsystems(void);
 
 extern void stopMusic(void);
 extern void fn_8020CA30(void);
-extern void fn_8020CA34(void);
+extern void roadSoundTeardownStub(void);
 extern void shutdownMusicManager(void);
 extern void initSoundSystem(void);
 
@@ -399,7 +399,7 @@ int resolveMenuEntry(const char *menuName)
     fn_802E986C(0);
     shutdownUiCompletely();
     shutdownTipsOverlay();
-    fn_8020CA34();
+    roadSoundTeardownStub();
     fn_802789B0();
     shutdownUnlockManager();
     shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see fn_80019864) */

@@ -60,7 +60,7 @@ typedef struct RoadSndParamDir Dir_8020CA3C;
 /* Road-sound module start-up hook, empty in this build.  The bootstrap init
  * InitGameMenuSubsystems calls it once among the other subsystem starts (just after
  * fn_802789A8), and its teardown ShutdownGameMenuSubsystems calls the matching empty
- * shutdown hook fn_8020CA34; the third empty hook fn_8020CA38 is called by
+ * shutdown hook roadSoundTeardownStub; the third empty hook fn_8020CA38 is called by
  * fn_8000AA38 when it releases the sound/UI state.  Nothing to do here: the
  * road-sound container is built per owner by RoadSnd_createContainer and released by
  * fn_8020CC78, so the module keeps no global state to start up. */
@@ -73,13 +73,13 @@ void fn_8020CA30(void) {
  * among the other subsystem stops (between shutdownTipsOverlay and fn_802789B0).
  * Nothing to release here -- every road-sound container is destroyed by
  * fn_8020CC78 through its own vtable, so the module holds no global state. */
-void fn_8020CA34(void) {
+void roadSoundTeardownStub(void) {
 
 }
 
 /* Road-sound module release hook, empty in this build.  The third of this TU's
  * lifecycle stubs after the start-up hook fn_8020CA30 and the shutdown hook
- * fn_8020CA34: fn_8000AA38 calls it while tearing the sound/UI state down
+ * roadSoundTeardownStub: fn_8000AA38 calls it while tearing the sound/UI state down
  * (after releasing the sound block through fn_80129324 and resetting the
  * mixer through fn_80206518).  Nothing to give back: each road-sound
  * container is destroyed by fn_8020CC78 through its own vtable, so the
