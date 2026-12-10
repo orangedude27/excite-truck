@@ -128,7 +128,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" float randFloatInRange(int, float, float);
     extern "C" void fn_802994C0(void*, unsigned int);
     extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
-    extern float lbl_80564590;
+    extern float onePointZero;
     extern float lbl_805645B8;
     extern float lbl_805645BC;
     extern float lbl_8056459C;
@@ -178,7 +178,7 @@ extern "C" void fn_80297DC8(void *arg0)
   float f6 = lbl_8056459C;
   float f7 = lbl_80564598;
   float f8 = lbl_80564594;
-  float f9 = lbl_80564590;
+  float f9 = onePointZero;
   float tmpA[3];
   float tmpB[3];
   *((int *) (((char *) arg0) + 4)) = 0xC0;
@@ -856,19 +856,19 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     effectDesc.spawnRadiusX = lbl_805645C8;
     effectDesc.spawnHeight = lbl_805645C8;
     effectDesc.spawnRadiusZ = lbl_805645C8;
-    effectDesc.f00 = lbl_80564590;
-    effectDesc.f04 = lbl_80564590;
-    effectDesc.f08 = lbl_80564590;
-    effectDesc.spreadX = lbl_80564590;
-    effectDesc.spreadY = lbl_80564590;
-    effectDesc.spreadZ = lbl_80564590;
+    effectDesc.f00 = onePointZero;
+    effectDesc.f04 = onePointZero;
+    effectDesc.f08 = onePointZero;
+    effectDesc.spreadX = onePointZero;
+    effectDesc.spreadY = onePointZero;
+    effectDesc.spreadZ = onePointZero;
     effectDesc.spawnScale = lbl_805645CC;
     effectDesc.gravity = lbl_805645D0;
     effectDesc.drag = lbl_8056459C;
     effectDesc.sizeSpeed = lbl_80564594;
     effectDesc.size = lbl_80564598;
     effectDesc.alphaFade = lbl_805645B8;
-    effectDesc.alpha = lbl_80564590;
+    effectDesc.alpha = onePointZero;
     effectDesc.redFade = lbl_805645B0;
     effectDesc.greenFade = lbl_805645B0;
     effectDesc.blueFade = lbl_805645B0;
@@ -1030,7 +1030,7 @@ extern "C" void fn_80299544(void *arg0)
   float dt = readFrameTime();
   float f2, f4, f5, f6;
   char *p = (char *) arg0;
-  f5 = lbl_80564590;
+  f5 = onePointZero;
   f4 = lbl_8056459C;
   f6 = lbl_80564594;
   f2 = lbl_805645E0;
@@ -1155,7 +1155,7 @@ extern "C" void *fn_802997F4(void *slots, int id) {
 
 extern "C" void fn_802C8E00(int arg0, int arg1, float farg0, float farg1, float farg2, float farg3, float farg4);
 extern float lbl_805645E0;
-extern float lbl_80564590, lbl_8056459C, lbl_805645E0;
+extern float onePointZero, lbl_8056459C, lbl_805645E0;
 /* Draw up to four 0xC-byte elements of one 0x40-byte effect slot when the slot's
  * +0x3C alpha scaled by 255 is >= 1: each element's three floats go to fn_802C8E00
  * with the slot color (alpha << 24), a mirror sign that is -1 for elements 2-3,
@@ -1169,10 +1169,10 @@ extern "C" void drawEffectSlotElements(void *effects, int slotIndex) {
         do {
             float flagA;
             float flagB;
-            if (i & 1) flagA = lbl_80564590;
+            if (i & 1) flagA = onePointZero;
             else flagA = lbl_8056459C;
             if (i & 2) flagB = lbl_8056459C;
-            else flagB = lbl_80564590;
+            else flagB = onePointZero;
             int flip = i ^ 1;
             int flipHalf = flip >> 1;
             flip &= i;
@@ -1294,18 +1294,18 @@ void fn_80299A88(void *arg0, void *out, unsigned int unused, float scale) {
     int n;
     (void)arg0;
     clearEffectArgs(&init[0x68/4]);
-    *(int *)&init[0x6c/4] = 0xA0; init[0x70/4] = lbl_80564590; init[0x74/4] = lbl_80564590;
+    *(int *)&init[0x6c/4] = 0xA0; init[0x70/4] = onePointZero; init[0x74/4] = onePointZero;
     *(int *)&init[0x68/4] = 1;
     init[0x14/4] = lbl_805645E4; init[0x18/4] = lbl_805645E4; init[0x1c/4] = lbl_805645E4;
     init[0x78/4] = lbl_805645E4; init[0x7c/4] = lbl_805645E4; init[0x80/4] = lbl_805645E4;
-    init[8/4] = lbl_80564590; init[0xc/4] = lbl_80564590; init[0x10/4] = lbl_80564590;
-    init[0x84/4] = lbl_80564590; init[0x88/4] = lbl_80564590; init[0x8c/4] = lbl_80564590;
+    init[8/4] = onePointZero; init[0xc/4] = onePointZero; init[0x10/4] = onePointZero;
+    init[0x84/4] = onePointZero; init[0x88/4] = onePointZero; init[0x8c/4] = onePointZero;
     init[0x90/4] = lbl_8056459C; init[0x98/4] = lbl_805645A0;
     init[0xb8/4] = lbl_805645E8; init[0xbc/4] = lbl_805645EC;
     init[0xc0/4] = lbl_805645A8; init[0xc4/4] = lbl_805645AC;
     init[0xd8/4] = lbl_805645B0; init[0xd0/4] = lbl_805645B0; init[0xc8/4] = lbl_805645B0;
     init[0xdc/4] = lbl_805645B4; init[0xd4/4] = lbl_805645B4; init[0xcc/4] = lbl_805645B4;
-    init[0xe8/4] = lbl_80564590; *(int *)&init[0xec/4] = 0x40; ((unsigned char*)init)[0xf0]=1;
+    init[0xe8/4] = onePointZero; *(int *)&init[0xec/4] = 0x40; ((unsigned char*)init)[0xf0]=1;
     *(int *)&init[0xac/4] = 2; ((unsigned char*)init)[0xf1]=1;
     void *res = createParticleEffect(&init[0x68/4], lbl_803494F0, lbl_8055CA80);
     *(void**)out = res;
@@ -1316,7 +1316,7 @@ void fn_80299A88(void *arg0, void *out, unsigned int unused, float scale) {
     float one, neg, zero, s;
     s = (float)sin((double)(lbl_805645F4 / (float)count));
     neg = -s;
-    zero = lbl_8056459C; one = lbl_80564590;
+    zero = lbl_8056459C; one = onePointZero;
     float *p=(float*)unused;
     u32 *w = (u32 *)p;
     u32 w8,w7,w6,w5,w4,w3,w2,w1,w0;
@@ -1370,7 +1370,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
         previous[1] = lbl_8056459C;
         previous[2] = lbl_8056459C;
         while (i < *(int *)((char *)obj + 0x94)) {
-            float amount = randFloatInRange(0, lbl_8056459C, lbl_80564590);
+            float amount = randFloatInRange(0, lbl_8056459C, onePointZero);
             int count = *(int *)((char *)obj + 0x94);
             int nextIndex = (i + 1) % count;
             char *next = (char *)obj + nextIndex * 0xC;
@@ -1410,7 +1410,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
  * Initialize a 0x44-byte transform/state block to identity-like floats and invalid indices (-1). */
 extern "C" void fn_8029A114(void* state) {
     float zero = lbl_8056459C;
-    float one = lbl_80564590;
+    float one = onePointZero;
     volatile float scratch[3];
     *(volatile float *)((char *)state + 4) = zero;
     *(volatile float *)((char *)state + 0) = one;
@@ -1664,32 +1664,32 @@ extern float lbl_8056460C; /* 2.0f */
     *(int *)args.desc = 1;
     *(int *)(args.desc + 0x04) = 0x1F4;
     *(float *)(args.desc + 0x08) = lbl_80564598;
-    *(float *)(args.desc + 0x0C) = lbl_80564590;
+    *(float *)(args.desc + 0x0C) = onePointZero;
     args.scratch[3] = lbl_8056459C;
     args.scratch[4] = lbl_8056459C;
     args.scratch[5] = lbl_8056459C;
     *(float *)(args.desc + 0x10) = lbl_8056459C;
     *(float *)(args.desc + 0x14) = lbl_8056459C;
     *(float *)(args.desc + 0x18) = lbl_8056459C;
-    args.scratch[0] = lbl_80564590;
-    args.scratch[1] = lbl_80564590;
-    args.scratch[2] = lbl_80564590;
-    *(float *)(args.desc + 0x1C) = lbl_80564590;
-    *(float *)(args.desc + 0x20) = lbl_80564590;
-    *(float *)(args.desc + 0x24) = lbl_80564590;
+    args.scratch[0] = onePointZero;
+    args.scratch[1] = onePointZero;
+    args.scratch[2] = onePointZero;
+    *(float *)(args.desc + 0x1C) = onePointZero;
+    *(float *)(args.desc + 0x20) = onePointZero;
+    *(float *)(args.desc + 0x24) = onePointZero;
     *(float *)(args.desc + 0x30) = lbl_805645B8;
     *(float *)(args.desc + 0x34) = lbl_805645C0;
     *(int *)(args.desc + 0x44) = 2;
-    *(float *)(args.desc + 0x50) = lbl_80564590;
-    *(float *)(args.desc + 0x54) = lbl_80564590;
+    *(float *)(args.desc + 0x50) = onePointZero;
+    *(float *)(args.desc + 0x54) = onePointZero;
     *(float *)(args.desc + 0x58) = lbl_805645B8;
-    *(float *)(args.desc + 0x5C) = lbl_80564590;
+    *(float *)(args.desc + 0x5C) = onePointZero;
     *(float *)(args.desc + 0x70) = lbl_805645B8;
     *(float *)(args.desc + 0x68) = lbl_805645B8;
     *(float *)(args.desc + 0x60) = lbl_805645B8;
-    *(float *)(args.desc + 0x74) = lbl_80564590;
-    *(float *)(args.desc + 0x6C) = lbl_80564590;
-    *(float *)(args.desc + 0x64) = lbl_80564590;
+    *(float *)(args.desc + 0x74) = onePointZero;
+    *(float *)(args.desc + 0x6C) = onePointZero;
+    *(float *)(args.desc + 0x64) = onePointZero;
     *(float *)(args.desc + 0x80) = lbl_8056460C;
     *(int *)(args.desc + 0x84) = 0x40;
     args.desc[0x88] = 1;
@@ -1717,9 +1717,9 @@ extern "C" void* fn_8029A820(void *object, int shouldFree) {
 }
 
 /* Reset the float field (+0x24) of one 0x2C-byte slot in the global animation
- * table to its default value (lbl_80564590, 1.0f). */
+ * table to its default value (onePointZero, 1.0f). */
 extern "C" void fn_8029A890(void *slots, void *slotIndex) {
-    *(float *)((char *)slots + (int)slotIndex * 0x2C + 0x24) = lbl_80564590;
+    *(float *)((char *)slots + (int)slotIndex * 0x2C + 0x24) = onePointZero;
 }
 
 extern "C" void fn_8029A8A4(void *slots, void *slotIndex) {
@@ -1982,7 +1982,7 @@ extern "C" int ExhaustTorchMan_init(void *torches) {
     register float defaultSize;
     initBackfireTextures(torches);
     trackCount = getTrackCount();
-    defaultSize = lbl_80564590; /* 1.0f */
+    defaultSize = onePointZero; /* 1.0f */
     sizeSlot = torches;
     trackIndex = 0;
     while (trackIndex < trackCount) {
@@ -2078,7 +2078,7 @@ extern "C" void updateRaceEffectSlot(void* manager, int index, void* pose) {
         snapshot = GetCarSnapshot(index);
         transformPoint(slot + 0x24, (char*)pose + 0x24, snapshot);
         mat33Mul(slot, pose, snapshot);
-        float flicker = lbl_80564590 + randFloatBetween(lbl_80564620, lbl_805645EC);
+        float flicker = onePointZero + randFloatBetween(lbl_80564620, lbl_805645EC);
         float sizeScale = lbl_8056461C * *(float*)((char*)manager + index * 4 + 0x1C0);
         *(float*)(slot + 0x30) = sizeScale * flicker;
         *(unsigned char*)(slot + 0x34) = (unsigned char)randomIntBelow(0x10);
@@ -2134,7 +2134,7 @@ extern "C" void initBackfireTextures(void* arg0) {
         Abend_Panic(sBackfirePanicText); /* "fire: numerical error with backfire textures" */
     }
     int v = *(int*)(p + 0x1F0);
-    *(float*)(p + 0x1F8) = lbl_80564590 / (float)*(int*)(p + 0x1EC);
+    *(float*)(p + 0x1F8) = onePointZero / (float)*(int*)(p + 0x1EC);
     *(int*)(p + 0x1F4) = 0x10 - (v << 1);
 }
 
@@ -2527,7 +2527,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
         if (value < 0) {
             *(int *)(record + 4) = 2;
             *(float *)(record + 8) = ((const Args *)arg1)->rate;
-            *(float *)(record + 0xC) = randFloatBetween(lbl_80564598, lbl_80564590);
+            *(float *)(record + 0xC) = randFloatBetween(lbl_80564598, onePointZero);
             value = randomIntBelow(size);
             *(int *)(record + 0x10) = value;
             value = ((int *)lbl_802FA9F0)[value] % size;
@@ -2721,7 +2721,7 @@ extern "C" void createTorchFireEffect(void *effectOut) {
     float b4, b0, g, f, e, d, y, x, c;
     int one, size, size2, count;
     clearEffectArgs(argsBuffer + 0x18);
-    x = lbl_80564590;
+    x = onePointZero;
     one = 1;
     y = lbl_805645E4;
     size = 0xC0;
