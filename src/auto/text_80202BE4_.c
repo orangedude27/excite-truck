@@ -21,12 +21,12 @@ extern void releaseTextureRef(s32);
 extern void freeTextureSlot(void);
 extern void Texture_BindShadowMap(s32);
 extern void getTextureSlotTexObj(s32);
-extern void fn_802D050C(s32);
+extern void gxSetDrawState(s32);
 extern void gxSetBumpMapGfxState(s32);
 extern void fn_802D9230(void);
 extern void fn_80203B20();
 extern void fn_802D050C_var(void);
-#define fn_802D050C(...) fn_802D050C_var()
+#define gxSetDrawState(...) fn_802D050C_var()
 extern u32 fn_80202BE4(void);
 extern f32 lbl_805630DC;
 extern f32 lbl_805630E0;
@@ -776,7 +776,7 @@ void releaseCachedResources(void) {
     releaseTextureHandle(&lbl_8055ED00);
     releaseTextureHandle(&lbl_8055ED04);
     releaseTextureHandle(&lbl_8055ED0C);
-    ((void (*)(void *))fn_802D050C)(0);
+    ((void (*)(void *))gxSetDrawState)(0);
     gxSetBumpMapGfxState(0);
     resourceListBase = (struct lbl_8048897C_t *)((s32)&lbl_8048897C - 0x8000);
     resourceList = (struct lbl_8048897C_t *)((s32)resourceListBase + 0x8000);
@@ -789,7 +789,7 @@ void releaseCachedResources(void) {
     }
     resourceList->count = 0;
 }
-extern void fn_802D050C(void*);
+extern void gxSetDrawState(void*);
 void setupCarPreviewScreen(void) {
     /* Set up the screen before drawing a UI car preview: draw the shadow/SWL map
      * for this view, bind its environment texture into GX, then restore the
@@ -797,7 +797,7 @@ void setupCarPreviewScreen(void) {
     #define DrawShadowMap   fn_80203B20   /* renders the shadow/SWL-map overlay; uses the caller's live registers */
     #define GetTexSlotField getTextureSlotTexObj   /* reads field +0x28 of the texture-slot record at the given index */
     #define LoadEnvTexture  fn_802D9230   /* loads the environment texture object into GX */
-    #define SetDrawMode     fn_802D050C   /* stores the current draw mode (0 = normal) */
+    #define SetDrawMode     gxSetDrawState   /* stores the current draw mode (0 = normal) */
     #define ShadowMapSlot   lbl_8055ECFC  /* texture-slot index of the shadow/SWL map */
     #define EnvMapSlot      lbl_8055ED04  /* texture-slot index of the environment map */
 

@@ -1473,7 +1473,7 @@ extern void *lbl_8055FD54;
 extern void* fn_802D30F0(void);
 extern void gxLoadDefaultIndTexMtx(void);
 /* Set the global GX state block pointer (holds a GXTexObj at +0x24, read by gxGetIndirectTexObj); 0 clears it. */
-void fn_802D050C(void* stateBlock) {
+void gxSetDrawState(void* stateBlock) {
     lbl_8055FD54 = stateBlock;
 }
 
