@@ -178,12 +178,12 @@ float nextRngFloat(void *rngState) {
     {
         int n = state->index0 - 1;
         state->index0 = n;
-        if (n < 0) state->index0 = 96;
+        if (n < 0) state->index0 = RNG_LAST_INDEX;
     }
     {
         int n = state->index1 - 1;
         state->index1 = n;
-        if (n < 0) state->index1 = 96;
+        if (n < 0) state->index1 = RNG_LAST_INDEX;
     }
     {
         float t = state->acc - state->lag;
