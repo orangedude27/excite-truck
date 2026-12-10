@@ -9,7 +9,7 @@ extern int lbl_8055F3C4;
 extern void fn_80128668(void *);
 extern void hideActiveWindowGroup(int);
 extern void *ArtSetGet(void *, void *, void *);
-extern char lbl_80345694[];
+extern char sCarIconaArtFile[];
 extern int lbl_8055C3E0;
 extern double lbl_80563B68;
 extern float lbl_80563B58, lbl_80563B5C, lbl_80563B60;
@@ -538,7 +538,7 @@ void *initRecordDisplay(void *self) {
     *(volatile void **)((char *)self + 0x40C) = lbl_80345718;
     *(int *)((char *)self + 0x424) = 0;
     *((char *)self + 0x42C) = 0;
-    *(void **)((char *)self + 0x434) = ((void *(*)(const char *))ArtSetGet)(lbl_80345694);
+    *(void **)((char *)self + 0x434) = ((void *(*)(const char *))ArtSetGet)(sCarIconaArtFile);
     nameDst = (char *)self + 4;
     *(void **)self = (void *)&lbl_8055C3E0;
     defaultName = (char *)&lbl_8055C3E0;
