@@ -2723,6 +2723,29 @@ struct MathVec2_FFEC {
     static float LerpF(float a, float b, float t) {
         return a + t * (b - a);
     }
+    static s32 FindLongest(const MathVec2_FFEC *pts) {
+        s32 best = 2;
+        float bestLen = MathVec2_FFEC(pts[2].x - pts[0].x, pts[2].y - pts[0].y).LengthSq();
+        for (s32 i = 0; i < 2; i++) {
+            float d = MathVec2_FFEC(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
+            if (d > bestLen) {
+                bestLen = d;
+                best = i;
+            }
+        }
+        return best;
+    }
+    static void CalcMidDir(const MathVec2_FFEC *pts, s32 best, MathVec2_FFEC &pos, MathVec2_FFEC &dir) {
+        MathVec2_FFEC copy;
+        copy = MathVec2_FFEC(
+            LerpF(pts[best].x, pts[(best + 1) % 3].x, 0.5f),
+            LerpF(pts[best].y, pts[(best + 1) % 3].y, 0.5f)
+        );
+        pos.x = copy.x;
+        pos.y = copy.y;
+        dir.x = pts[(best + 2) % 3].x - copy.x;
+        dir.y = pts[(best + 2) % 3].y - copy.y;
+    }
 };
 struct ObjInner_FFEC {
     virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
@@ -2742,178 +2765,115 @@ struct Mgr_FFEC {
     virtual void m0(); virtual s32 m1(s32);
 };
 extern "C" float lbl_80561A10;
-#pragma cplusplus on
-extern "C" int fn_8016FFEC(void *arg0, void *arg1, int arg2) {
-struct Frame8016FFEC {
-    float f8, fC, f10, f14, f18, f1C;
-    float ret[2];
-    float d28[2];
-    float f30, f34, f38, f3C;
-    char sp40[16];
-    char stk50[16];
-    char sp60[16];
-    float pts[3][2];
-    char query[56];
-};
-struct Mgr {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20();
-    virtual void *make(void *);
-};
-struct Obj {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual float getf(void *, float);
-    virtual void v9();
-    virtual int test(void *, int, float, float, float);
-    virtual void v11(); virtual void v12();
-    virtual unsigned long long get2(void *);
-};
-struct Helper {
-    virtual void h0();
-    virtual int h1(int);
-};
-struct Frame8016FFEC s;
-void *obj;
-int i;
-float *p;
-int idx;
-int o1, o2;
-float sqf;
-float inv;
-float nx;
-void *manager;
-manager = *(void **)((char *)fn_8000AC38() + 0x20);
-if (manager != 0) {
-boundedSprintf(s.sp60, 0x10, lbl_80330DF4, arg2);
-obj = ((Mgr *)manager)->make(s.sp60);
-if (obj != 0) {
-p = (float *)s.pts;
-i = 0;
-s.f38 = lbl_80561980;
-s.f3C = lbl_80561980;
-s.f30 = lbl_80561980;
-s.f34 = lbl_80561980;
-do {
-boundedSprintf(s.sp40, 0x10, lbl_8055A270, i);
+#pragma push
+#pragma opt_dead_assignments off
+extern "C" s32 fn_8016FFEC(void *arg0, void *arg1, s32 arg2)
 {
-unsigned long long xy = ((Obj *)obj)->get2(s.sp40);
-((unsigned int *)s.ret)[0] = (unsigned int)(xy >> 32);
-((unsigned int *)s.ret)[1] = (unsigned int)xy;
-}
-{
-float b = s.ret[1];
-float a = s.ret[0];
-p[0] = a;
-p[1] = b;
-}
-p += 2;
-i += 1;
-} while (i < 3);
-idx = 2;
-{
-float dy20 = -(s.pts[0][1] - s.pts[2][1]);
-float dx20 = s.pts[2][0] - s.pts[0][0];
-float dx01 = s.pts[0][0] - s.pts[1][0];
-float dy01 = s.pts[0][1] - s.pts[1][1];
-float dxsq = dx20 * dx20;
-float len1 = dxsq + dy20 * dy20;
-float len2 = dx01 * dx01 + dy01 * dy01;
-s.f1C = dy20;
-s.f18 = dx20;
-s.f14 = dy01;
-s.f10 = dx01;
-if (len2 > len1) {
-    len1 = len2;
-    idx = 0;
-}
-{
-    float g = s.pts[1][1] - s.pts[2][1];
-    float h = s.pts[1][0] - s.pts[2][0];
-    s.f14 = g;
-    s.f10 = h;
-    if (h * h + g * g > len1) {
-        idx = 1;
+  struct State
+  {
+    void *node;
+    float frac;
+    s32 id;
+  };
+  char obj[0x38];
+  MathVec2_FFEC pts[3];
+  char place[0x10];
+  State state;
+  char bound[0x10];
+  MathVec2_FFEC pos;
+  MathVec2_FFEC dir;
+  MathVec2_FFEC copy;
+  void *obj2;
+  s32 i;
+  MathVec2_FFEC *p;
+  void *manager;
+  s32 best;
+  float bestLen;
+  float len;
+  float inv;
+  void *node;
+  float speed;
+  float scale;
+  manager = *((void **) (((char *) fn_8000AC38()) + 0x20));
+  if (manager != 0)
+  {
+    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(place, 0x10, lbl_80330DF4, arg2);
+    obj2 = ((ObjInner_FFEC *) manager)->i21(place);
+    if (obj2 != 0)
+    {
+      pos.x = lbl_80561980;
+      pos.y = lbl_80561980;
+      dir.x = lbl_80561980;
+      dir.y = lbl_80561980;
+      p = pts;
+      i = 0;
+      do
+      {
+        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(bound, 0x10, lbl_8055A270, i);
+        Vec2_FFEC ret = ((Obj2_FFEC *) obj2)->o13(bound);
+        p->x = ret.x;
+        p->y = ret.y;
+        p++;
+        i++;
+      }
+      while (i < 3);
+      best = 2;
+      bestLen = MathVec2_FFEC(pts[2].x - pts[0].x, pts[2].y - pts[0].y).LengthSq();
+      for (i = 0; i < 2; i++)
+      {
+        float d = MathVec2_FFEC(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
+        if (d > bestLen)
+        {
+          bestLen = d;
+          best = i;
+        }
+      }
+      {
+        s32 i1 = (best + 1) % 3;
+        copy = MathVec2_FFEC(
+          MathVec2_FFEC::LerpF(pts[best].x, pts[i1].x, 0.5f),
+          MathVec2_FFEC::LerpF(pts[best].y, pts[i1].y, 0.5f)
+        );
+        pos.x = copy.x;
+        pos.y = copy.y;
+        dir.x = pts[(best + 2) % 3].x - copy.x;
+        dir.y = pts[(best + 2) % 3].y - copy.y;
+      }
+      len = (float) ((double (*)(float)) mslSqrt)((dir.x * dir.x) + (dir.y * dir.y));
+      inv = lbl_80561984 / len;
+      dir.x = dir.x * inv;
+      dir.y = dir.y * inv;
+      if (((Obj2_FFEC *) obj2)->o10(lbl_80330E04, 1) != 0)
+      {
+        constructPathFollower(obj);
+        fn_80135D60(obj, ((Mgr_FFEC *) getSceneCallbackSingleton())->m1(0));
+        state.node = 0;
+        state.id = 0x2710;
+        state.frac = lbl_80561980;
+        fn_801355C0(obj, &pos, 0, &state, 0);
+        node = state.node;
+        pos.x = MathVec2_FFEC::LerpF(*((float *) node), *((float *) (*((void **) (((char *) node) + 0x14)))), state.frac);
+        pos.y = MathVec2_FFEC::LerpF(*((float *) (((char *) node) + 4)), *((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 4)), state.frac);
+        dir.x = MathVec2_FFEC::LerpF(*((float *) (((char *) node) + 8)), *((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 8)), state.frac);
+        dir.y = MathVec2_FFEC::LerpF(*((float *) (((char *) node) + 0xC)), *((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 0xC)), state.frac);
+        len = (float) ((double (*)(float)) mslSqrt)((dir.x * dir.x) + (dir.y * dir.y));
+        inv = lbl_80561984 / len;
+        dir.x = dir.x * inv;
+        dir.y = dir.y * inv;
+        ((void (*)(void *, s32)) fn_8013530C)(obj, -1);
+      }
+      setupGroundCameraFrame(arg1, &pos.x, &dir.x);
+      speed = ((Obj2_FFEC *) obj2)->o8(lbl_8055A278, lbl_80561980);
+      scale = lbl_80561A10 * speed;
+      *((float *) (((char *) arg1) + 0x30)) = (*((float *) (((char *) arg1) + 0x18))) * scale;
+      *((float *) (((char *) arg1) + 0x34)) = (*((float *) (((char *) arg1) + 0x1C))) * scale;
+      *((float *) (((char *) arg1) + 0x38)) = (*((float *) (((char *) arg1) + 0x20))) * scale;
+      return 1;
     }
+  }
+  return 0;
 }
-}
-o1 = (idx + 1) % 3;
-o2 = idx;
-{
-    float fraction = lbl_80561988;
-    float nextY = s.pts[o1][1];
-    float curX = s.pts[o2][0];
-    float nextX = s.pts[o1][0];
-    float curY = s.pts[o2][1];
-    float deltaX = fraction * (nextX - curX);
-    float deltaY = fraction * (nextY - curY);
-    o1 = (idx + 2) % 3;
-    s.fC = curY + deltaY;
-    s.f8 = curX + deltaX;
-}
-{
-double dd = *(double *)&s.f8;
-*(double *)s.d28 = dd;
-{
-float dx = s.pts[o1][0] - s.d28[0];
-float dy = s.pts[o1][1] - *((float *)&s.d28 + 1);
-s.f38 = s.d28[0];
-s.f3C = *((float *)&s.d28 + 1);
-s.f30 = dx;
-s.f34 = dy;
-sqf = (float)((double (*)(float))mslSqrt)(dx * dx + dy * dy);
-}
-}
-inv = lbl_80561984 / sqf;
-nx = s.f30 * inv;
-s.f30 = nx;
-s.f34 = s.f34 * inv;
-if (((Obj *)obj)->test(lbl_80330E04, 1, nx, inv, sqf) != 0) {
-constructPathFollower(s.query);
-fn_80135D60(s.query, ((Helper *)getSceneCallbackSingleton())->h1(0));
-{
-*(void **)s.stk50 = 0;
-*(int *)(s.stk50 + 8) = 0x2710;
-*(float *)(s.stk50 + 4) = lbl_80561980;
-fn_801355C0(s.query, &s.f38, 0, s.stk50, 0);
-{
-float tt = *(float *)(s.stk50 + 4);
-void *nd = *(void **)s.stk50;
-float v0 = *(float *)nd;
-float w0 = *(float *)(*(void **)((char *)nd + 0x14));
-s.f38 = v0 + tt * (w0 - v0);
-v0 = *((float *)nd + 1);
-w0 = *((float *)(*(void **)((char *)nd + 0x14)) + 1);
-s.f3C = v0 + tt * (w0 - v0);
-v0 = *((float *)nd + 2);
-s.f30 = v0 + tt * (*((float *)(*(void **)((char *)nd + 0x14)) + 2) - v0);
-w0 = *((float *)nd + 3);
-s.f34 = w0 + tt * (*((float *)(*(void **)((char *)nd + 0x14)) + 3) - w0);
-sqf = (float)((double (*)(float))mslSqrt)(s.f30 * s.f30 + s.f34 * s.f34);
-}
-}
-inv = lbl_80561984 / sqf;
-nx = s.f30 * inv;
-s.f30 = nx;
-s.f34 = s.f34 * inv;
-fn_8013530C(s.query, -1, nx, inv, sqf);
-}
-setupGroundCameraFrame(arg1, &s.f38, &s.f30);
-{
-float sc = lbl_80561A10 * ((Obj *)obj)->getf(lbl_8055A278, lbl_80561980);
-*(float *)((char *)arg1 + 0x30) = *(float *)((char *)arg1 + 0x18) * sc;
-*(float *)((char *)arg1 + 0x34) = *(float *)((char *)arg1 + 0x1C) * sc;
-*(float *)((char *)arg1 + 0x38) = *(float *)((char *)arg1 + 0x20) * sc;
-}
-return 1;
-}
-}
-return 0;
-}
+#pragma pop
 extern "C" s32 fn_80009C84(void);
 extern "C" u8 *getLocalizedText(const char *);
 extern "C" s32 fn_80141FA0(void);
