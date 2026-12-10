@@ -15,7 +15,7 @@ extern char lbl_8033677C[];
 extern char lbl_8033678C[];
 extern float lbl_8055A910;
 extern char arenaEventActive;
-extern int lbl_8055E74C;
+extern int arenaEventId;
 extern float lbl_8055E750;
 extern float lbl_80562740;
 extern float lbl_80562744;
@@ -200,7 +200,7 @@ struct Arg_801B826C {
 extern "C" void initArenaEvent(const Arg_801B826C *arg0)
 {
     int value = arg0->f3e8;
-    lbl_8055E74C = value;
+    arenaEventId = value;
     if (value & 0x200) {
         lbl_8055E744 = (void *)createArenaMaster((void *)arg0);
     } else {
