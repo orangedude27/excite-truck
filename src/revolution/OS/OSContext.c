@@ -432,7 +432,9 @@ asm void OSInitContext(register OSContext* ctx, register void* _srr0,
                        register void* stack) {
     // clang-format off
     nofralloc
-    
+
+    /* Store entry point, stack pointer (gpr[1]), srr1 = 0x9032 (user-mode state),
+       zero CR/XER and all remaining GPRs/GQRs, then tail-call OSClearContext. */
     stw _srr0, ctx->srr0
     stw stack, ctx->gprs[1]
 
