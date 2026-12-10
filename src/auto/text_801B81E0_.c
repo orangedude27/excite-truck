@@ -10,7 +10,7 @@ extern void *operatorNew(int, const char *);
 extern void *getContestSlotEntry(int);
 extern int createArenaMaster(void *);
 extern void initContestEntryList(void);
-extern char lbl_8033676C[];
+extern char sNullAmaster[];
 extern char lbl_8033677C[];
 extern char lbl_8033678C[];
 extern float damageFactor;
@@ -204,7 +204,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     if (value & 0x200) {
         gArenaMaster = (void *)createArenaMaster((void *)arg0);
     } else {
-        void *object = operatorNew(4, lbl_8033676C);
+        void *object = operatorNew(4, sNullAmaster);
         if (object != 0) {
             *((char **)object) = lbl_8033678C;
         }
