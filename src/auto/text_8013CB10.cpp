@@ -1037,14 +1037,15 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
     for (int j = 0; j < group->count; j++) {
         PathNode *node = &group->nodes[j];
         if (node->data[0x1e]) {
+            int count = group->count;
             PathNode *before = 0;
-            for (int k = 1; k < group->count; k++) {
-                before = &group->nodes[(group->count + (j - k)) % group->count];
+            for (int k = 1; k < count; k++) {
+                before = &group->nodes[(count + (j - k)) % count];
                 if (!before->data[0x1e]) break;
             }
             PathNode *after = 0;
-            for (int k = 1; k < group->count; k++) {
-                after = &group->nodes[((k + j) + group->count) % group->count];
+            for (int k = 1; k < count; k++) {
+                after = &group->nodes[(j + (count + k)) % count];
                 if (!after->data[0x1e]) break;
             }
             fn_8013DF24(node, before, after);
