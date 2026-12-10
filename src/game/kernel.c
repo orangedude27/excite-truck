@@ -603,7 +603,7 @@ extern void fn_80129790(void);
 extern void Spu_Init(void);
 extern void initStrmBank(void);
 extern void initMp3Music(void);
-extern void fn_802CF600(void);
+extern void initGraphicsSubsystem(void);
 extern void initHomeButtonChannel2(void);
 extern void KERNEL_ReadStartupCalendar(void *);
 extern void fn_802E27F0(void);
@@ -660,7 +660,7 @@ int KERNEL_Init(void) {
     Spu_Init();
     initStrmBank();
     initMp3Music();
-    fn_802CF600();
+    initGraphicsSubsystem();
     initHomeButtonChannel2();
     KERNEL_ReadStartupCalendar(&startTime);
     Abend_Log(KERNEL_DATE_FORMAT, startTime.month, startTime.day, startTime.year, startTime.weekDay);

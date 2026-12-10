@@ -690,7 +690,7 @@ void fn_802CF5FC(void) {
 #pragma dont_inline reset
 #pragma push
 #pragma opt_propagation off
-void fn_802CF600(void) {
+void initGraphicsSubsystem(void) {
     extern char gxMessageStrings[], lbl_8055D104;
     extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, gGxInitResult, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
@@ -977,7 +977,7 @@ void fn_802CF850(void) {
 }
 
 /* Reading names for the buffers the graphics shutdown below releases; every
- * one of them is allocated by fn_802CF600 (graphics init).
+ * one of them is allocated by initGraphicsSubsystem (graphics init).
  *   GX_XFB_BLOCK          frame-buffer block: [0] XFB base, [1] the buffer
  *                         currently being displayed (flipped on copy),
  *                         [2] width, [3] height, [4] buffers per frame (2)
@@ -1003,7 +1003,7 @@ void fn_802CF850(void) {
  * draw-sync alarm monitorDvdDriveAndPower, the AI DMA callback and the VI retrace callback,
  * reports the GX dynamic-data high-water mark and any visibility tests still in
  * use, blanks the screen over two retraces while waiting for GX to catch up,
- * then frees every buffer fn_802CF600 allocated and empties the frame-buffer
+ * then frees every buffer initGraphicsSubsystem allocated and empties the frame-buffer
  * block. */
 void gxShutdown(void) {
     extern void monitorDvdDriveAndPower(void);
