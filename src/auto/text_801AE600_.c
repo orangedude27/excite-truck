@@ -688,7 +688,7 @@ extern void fn_80128668();
    table, the record manager and the results-ready flag are allocated by the
    end-of-race setup pass and released by the teardown function below. */
 #pragma scheduling invalid_target
-void fn_801AF598(void) {
+void destroyRaceResultTables(void) {
     /* Tear down the heap-backed end-of-race tables allocated by fn_801AEF28:
        destroy the RecordMgr, free each of the 8 CarLapTables (their lap arrays
        and the table structs), then the table array, and finally the

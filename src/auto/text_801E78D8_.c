@@ -229,7 +229,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801B832C(void);
     extern void freeNewArrayBlock(void *);
     extern void fn_801DCE10(void);
-    extern void fn_801AF598(void);
+    extern void destroyRaceResultTables(void);
     extern void fn_801EA56C(void);
     extern void fn_801EA3B8(void);
     extern void fn_801FFB70(void);
@@ -300,7 +300,7 @@ void fn_801E7C1C(long sceneData) {
     worldStarted = 0;
     sceneEntryCount = 0;
     fn_8001255C(strings + MSG_GHOST_SAVE, PROGRESS_STEP);
-    fn_801AF598();
+    destroyRaceResultTables();
     fn_801EA56C();
     fn_801EA3B8();
     fn_801FFB70();
