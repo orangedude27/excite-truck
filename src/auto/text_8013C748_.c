@@ -17,13 +17,13 @@ void *findCarClassEntryByType();
 
 extern int lbl_8055E188;
 void releaseValueFile(int);
-void fn_8013C748(void);
+void resetCarClassEntries(void);
 #define CarClassManager lbl_8055E188   /* loaded "carclass.val" search manager */
-#define ClearClassCache fn_8013C748    /* clear cached objects in the class registry */
+#define ClearClassCache resetCarClassEntries    /* clear cached objects in the class registry */
 #define ReleaseLoaded   releaseValueFile    /* release a loaded resource */
 
 extern char lbl_8032C478[];
-void fn_8013C748(void) {
+void resetCarClassEntries(void) {
     #pragma scheduling invalid_target
     /* Clear the cached object pointer (+8) of every car-class registry entry in the
      * table at lbl_8032C478, stopping at the terminator entry whose name is null. */
@@ -93,7 +93,7 @@ void *getCarClassEntry(int classType) {
 #pragma cplusplus on
 extern "C" int getValueFile(int);
 extern "C" void Abend_Panic(int, ...);
-extern "C" void fn_8013C748(void);
+extern "C" void resetCarClassEntries(void);
 extern "C" void *findCarClassEntryByName(const char *);
 extern "C" char lbl_8032C4C0[];
 extern "C" char lbl_8032C4D0[];
@@ -109,7 +109,7 @@ extern "C" void loadCarClassObjects(void) {
     void *registryEntry;
     int objectIndex;
 
-    fn_8013C748();
+    resetCarClassEntries();
     lbl_8055E188 = getValueFile((int)lbl_8032C4C0);
     if (lbl_8055E188 != 0) {
         objectIndex = 0;
