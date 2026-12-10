@@ -159,7 +159,7 @@ extern u32 lbl_802FAFA0[];
 extern char lbl_8034EC58[];
 extern const char interludeOptionName[];
 DECL_SECTION(".sdata") extern const char resPathPrefix[];
-extern u8 lbl_8055F63C;
+extern u8 interludeModeFlag;
 extern const char kDirectToTrackMenuName[];
 extern const char kEventMenuNameFormat[];
 extern u32 lbl_8034EC40[];
@@ -262,14 +262,14 @@ extern int fn_80028F94(char*, const char*, int);
  * aliased here; read_data on each address shows the string it holds):
  *   interludeOptionName  .data  "interlude" - boot option name, written "-interlude" or "/interlude"
  *   resPathPrefix  .sdata "res:"      - resource-path prefix, compared for but never used
- *   lbl_8055F63C  .sbss              - boot flag, set to 1 once the interlude option was given
+ *   interludeModeFlag  .sbss              - boot flag, set to 1 once the interlude option was given
  * fn_800199B8 walks the option-name table at lbl_802FD528 (name, flag, handler) over the argument
  * string and ORs the flags of the options it finds into lbl_8055D5A0. */
 #define INTERLUDE_OPT_NAME interludeOptionName
 #define INTERLUDE_OPT_LEN 9 /* strlen("interlude") */
 #define RES_PATH_PREFIX resPathPrefix
 #define RES_PATH_PREFIX_LEN 4 /* strlen("res:") */
-#define sInterludeMode lbl_8055F63C
+#define sInterludeMode interludeModeFlag
 
 /* Boot option scan run by main() before anything else: hands the argument string to the option-name
  * table parser, then looks through it for "-interlude"/"/interlude" and turns on the interlude-mode
