@@ -469,23 +469,23 @@ struct ChunkType {
     int id;
 };
 
-int chunkTypeFromName(const char *typeName) {
+/* Look up a chunk type's id by name in gChunkTypes; panic if unknown. */ int chunkTypeFromName(const char *typeName) {
     /* The three ChunkType rows of gChunkTypes, copied off to our own frame. */
-    int table[6];
-    int *src = gChunkTypes;
-    int *dst = table;
-    struct ChunkType *entry = (struct ChunkType *)table;
+    int typeRows[6];
+    int *types = gChunkTypes;
+    int *row = typeRows;
+    struct ChunkType *entry = (struct ChunkType *)typeRows;
     unsigned int i = 0;
 
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst = *src;
+    *row++ = *types++;
+    *row++ = *types++;
+    *row++ = *types++;
+    *row++ = *types++;
+    *row++ = *types++;
+    *row = *types;
     do {
         if (strcmp(typeName, entry->name) == 0) {
-            return *(int *)((char *)table + 4 + (i << 3)); /* table[i]'s id */
+            return *(int *)((char *)typeRows + 4 + (i << 3)); /* table[i]'s id */
         }
         ++i;
         entry++;
