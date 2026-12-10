@@ -92,7 +92,7 @@ extern void fn_802B9B68(void);
 extern void fn_802BDBA8(void);
 extern void fn_802C2298(void);
 extern void fn_802BF350(void);
-extern void fn_802B58E0(void);
+extern void collectUMatSets(void);
 extern void *fn_802B59CC(void);
 extern void fn_802BEAB0(void);
 #pragma cplusplus on
@@ -299,7 +299,7 @@ void fn_802AE7C0(void) {
     fn_802C2298();
     if ((unsigned char)lbl_8055F980 == 0)
         fn_802BF350(); /* no swlmap texture: fall back */
-    fn_802B58E0();
+    collectUMatSets();
     {
         ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();
         lbl_8055CD78 = config->lookup(lbl_8034A02C, -1); /* "water_layer" */

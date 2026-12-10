@@ -3,7 +3,7 @@
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat, collectMaterialSets
-// (fn_802B58E0), getMaterialSet (fn_802B59A4), getGlobalParameters (fn_802B59CC).
+// (collectUMatSets), getMaterialSet (fn_802B59A4), getGlobalParameters (fn_802B59CC).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -25,7 +25,7 @@ extern void MRModel_ReleaseModel(int);
 /* UMat ("unified material") resource lists: an array of `count` entries.
  * s_umatArchives holds the archives loadUMatArchives opened (umat.val and the
  * "include" archives it pulls in); lbl_804BE4AC holds the
- * "unified_material_set" items fn_802B58E0 collected out of them. */
+ * "unified_material_set" items collectUMatSets collected out of them. */
 struct UMatList { void *entries; unsigned int count; };
 #define UMatArchives   s_umatArchives /* struct UMatList of archive managers */
 #define UMatSetList    lbl_804BE4AC /* struct UMatList of material sets */
@@ -303,7 +303,7 @@ extern "C" void fillUMatSet(void *, void *, void *);
 #pragma push
 #pragma use_lmw_stmw off
 /* Collect all "unified_material_set" items from loaded UMat archives into the material-set list. */
-extern "C" void fn_802B58E0(void) {
+extern "C" void collectUMatSets(void) {
     class ArchiveObj {
     public:
         virtual void f0();
