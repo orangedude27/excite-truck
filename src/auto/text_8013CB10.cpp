@@ -547,7 +547,6 @@ extern "C" f32 getCurrentGameTime(void) {
     /* Return the current game time (seconds played). */
     return GAME_TIME;
 }
-#pragma dont_inline off
 
 /* Return 1 if the object's virtual name equals the given name, 0 otherwise. */
 extern "C" s32 fn_8013CB44(const char *name, TObj10 *obj) {
