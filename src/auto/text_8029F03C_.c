@@ -780,7 +780,7 @@ check:
 
   extern void *getSceneObjectByIndex(int);
   extern void registerTrackEffect(void *);
-  extern char lbl_80349854[];
+  extern char gTrackEffectNamePrefix[];
   extern int strncmp(const char *, const char *, unsigned int);
   #pragma cplusplus on
       class Dummy_8029FEF8 {
@@ -802,7 +802,7 @@ extern "C" void registerTrackEffectObjects(void) {
         childIndex = 0;
         while (sceneObj->f1(childIndex) != 0) {
             childObj = (Dummy_8029FEF8 *)sceneObj->f1(childIndex);
-            if (strncmp(childObj->d0(), lbl_80349854, 9) == 0) {
+            if (strncmp(childObj->d0(), gTrackEffectNamePrefix, 9) == 0) {
                 registerTrackEffect(childObj);
             }
             childIndex++;
