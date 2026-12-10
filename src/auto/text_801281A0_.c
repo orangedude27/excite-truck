@@ -38,7 +38,7 @@ s32 alignUp(s32, s32);
 void Abend_Log(void *, void *, void *, ...);
 s32 Abend_Panic(void *, void *);
 void MemAllocRing(void *, void *, s32);
-void fn_802E3DF8(s32, void *, void *);
+void getMemoryArenaBounds(s32, void *, void *);
 void MemRingInit(void *, s32, s32);
 extern void *memset(void *, int, unsigned long);
 
@@ -91,8 +91,8 @@ int fn_8012820C(void) {
     heapPendingSize = 0;
     mem2Base = 0;
     mem2Size = 0;
-    fn_802E3DF8(0, &mem1Base, &mem1Size);
-    fn_802E3DF8(1, &mem2Base, &mem2Size);
+    getMemoryArenaBounds(0, &mem1Base, &mem1Size);
+    getMemoryArenaBounds(1, &mem2Base, &mem2Size);
     MemRingInit(&heapRingPrimary, mem1Base, mem1Size);
     MemRingInit(&heapRingSecondary, mem2Base, mem2Size);
     heapBufferHandle = mem1Base;
