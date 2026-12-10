@@ -3439,7 +3439,7 @@ u32 fn_80170FD4(void) {
 
 extern f32 lbl_80561A1C;
 extern s32 fn_802AE220(s32, s32);
-extern s32 fn_8001DFCC(void);
+extern s32 showContinueMenu(void);
 #pragma cplusplus on
 class Q70FDC {
 public:
@@ -3465,7 +3465,7 @@ extern "C" u32 fn_80170FDC(const void *self) {
             fn_802AE220(*(const s32 *)(bytes + 0xB8), 0);
     }
     if (((Q70FDC *)(void *)self)->query() != 0)
-        fn_8001DFCC();
+        showContinueMenu();
     status = *(const s32 *)(bytes + 0xAC);
     return (u32)((4 - status) | (status - 4)) >> 31;
 }

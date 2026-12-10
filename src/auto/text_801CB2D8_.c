@@ -2130,7 +2130,7 @@ extern unsigned char *getCarRecord();
 extern s32 *sStatHandler;
 extern void fn_801CBD48(void *, void *);
 extern void fn_802AE220(void *);
-extern void fn_8001DFCC(void);
+extern void showContinueMenu(void);
 // Initializes a 3-word descriptor with a fixed kind tag (3) and two caller values.
 void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
     Struct_801CE670 node;
@@ -2149,7 +2149,7 @@ void fn_801CE6F8(void) {
     if (state[0x2C8 / 4] != 0)
         ((void (*)(void *, void *))fn_802AE220)((void *)state[0x2C8 / 4], (void *)(state + 0x608 / 4));
     if (state[0x2C0 / 4] == 3)
-        fn_8001DFCC();
+        showContinueMenu();
 }
 
 /* RealName: StatManager_IsComplete (stat manager unavailable, or its block state has reached 3). */

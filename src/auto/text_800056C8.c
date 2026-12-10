@@ -963,7 +963,7 @@ extern void updateUiAnimationClock(s32);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void fn_80147940(void *, void *, void *, s32, ...);
 extern void drawEntryText(void *);
-extern void fn_8001DFCC(void);
+extern void showContinueMenu(void);
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
@@ -1058,7 +1058,7 @@ extern "C" void fn_800066B4(void *arg0) {
         drawEntryText(item);
     }
     }
-    fn_8001DFCC();
+    showContinueMenu();
 }
 #pragma pop
 /* Draw helpers for the awards list below. */

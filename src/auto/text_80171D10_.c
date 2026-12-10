@@ -2256,7 +2256,7 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
     extern int GetPlayerCarIndex(int);
     extern float getGameElapsedSeconds(void *);
     extern int fn_802AE220(int, int);
-    extern void fn_8001DFCC(void);
+    extern void showContinueMenu(void);
     extern float lbl_80561A44;
     float timeDelta;
     int inWindow;
@@ -2273,7 +2273,7 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
             fn_802AE220(*(int *)((char *)self + 0x1B8), 0);
     }
     if (((Query *)self)->query() != 0)
-        fn_8001DFCC();
+        showContinueMenu();
     {
         int status = *(int *)((char *)self + 0x1AC);
         return (unsigned int)((4 - status) | (status - 4)) >> 31;

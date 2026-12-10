@@ -4558,7 +4558,7 @@ u32 fn_80153AC8(void) {
         virtual void v23();
         virtual s32 method();
     };
-    extern void fn_8001DFCC(void);
+    extern void showContinueMenu(void);
     u8 *base = (u8 *)arg0;
     Dummy *obj = (Dummy *)arg0;
     s32 count = getRecordPlayerCount();
@@ -4584,7 +4584,7 @@ u32 fn_80153AC8(void) {
         }
         if (found != 0) fn_8014D840(target, (void *)lbl_8055E248);
     }
-    if (obj->method() != 0 && arg1 == 0) fn_8001DFCC();
+    if (obj->method() != 0 && arg1 == 0) showContinueMenu();
     s32 i;
     s32 result;
     for (i = 0; i < count; i++) {

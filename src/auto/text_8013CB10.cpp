@@ -1732,7 +1732,7 @@ extern "C" void fn_8013ED74(void *arg0) {
 extern "C" f32 lbl_80561510;
 extern "C" f32 lbl_80561514;
 extern "C" void fn_802AE220(int);
-extern "C" int fn_8001DFCC(void);
+extern "C" int showContinueMenu(void);
 extern "C" f32 fn_8013EFB0(f32 value) {
     /* Shift a screen X coordinate relative to the 320.0f centre line (half of the
      * 640-wide frame); counterpart of fn_8013EFBC's reflected 240.0f offset. */
@@ -1742,7 +1742,7 @@ extern "C" f32 fn_8013EFB0(f32 value) {
 extern f32 lbl_80561514;
 extern f32 lbl_80561510;
 extern void fn_802AE220(int);
-extern int fn_8001DFCC(void);
+extern int showContinueMenu(void);
 extern f32 lbl_805614A4;
 extern f32 lbl_805614AC;
 extern f32 lbl_80561530;
@@ -1773,7 +1773,7 @@ extern "C" unsigned int checkZoneMasterMotion(const void *zoneMaster, int index)
     };
 #define kFloatEps        s_floatEpsilon
 #define StopEffects      fn_802AE220
-#define ShowContinueMenu fn_8001DFCC
+#define ShowContinueMenu showContinueMenu
     /* RealName: CheckZoneMasterMotion. When the master's motion (+0x250) is
        near zero, optionally notify it and stop its effects; otherwise just
        notify it. Show the continue overlay if queried, and report whether its

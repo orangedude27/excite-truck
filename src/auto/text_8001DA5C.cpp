@@ -275,7 +275,7 @@ extern "C" void fn_8001DFA8(s32 playerIndex) {
 #pragma scheduling invalid_target
 /* Show the continue-prompt HUD overlay via its virtual apply; the two arguments
  * are placeholders and are ignored by the overlay. */
-extern "C" void fn_8001DFCC(void) {
+extern "C" void showContinueMenu(void) {
     ((CollisionEntry *)hudOverlays[OVERLAY_CONTINUE])->apply(9, 17);
 }
 #pragma scheduling on
