@@ -985,7 +985,7 @@ s32 fn_8014ACC4(void) { return 0; }
 
 /* Does nothing: the third of the five trivial callbacks laid out back to back at
  * fn_8014ACBC .. fn_8014ACD4 (two that answer 0, then three empty ones), just
- * before fn_8014ACD8, an entry of this file's big interface table betamasterVTable.
+ * before isRacerStillRacing, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code calls it by name, so it only ever runs through the
  * pointer table its entry sits in. */
 void fn_8014ACCC(void) {
@@ -994,7 +994,7 @@ void fn_8014ACCC(void) {
 
 /* Does nothing: one of the trivial callbacks in the run fn_8014ACBC ..
  * fn_8014ACD4 (two that answer 0 and three empty ones) that sits just before
- * fn_8014ACD8, an entry of this file's big interface table betamasterVTable.
+ * isRacerStillRacing, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code names it, so it runs only through the pointer
  * table its entry sits in. */
 void fn_8014ACD0(void) {
@@ -1003,7 +1003,7 @@ void fn_8014ACD0(void) {
 
 /* Does nothing: the last of the five trivial callbacks laid out back to back at
  * fn_8014ACBC .. fn_8014ACD4 (two that answer 0, then three empty ones). It sits
- * directly before fn_8014ACD8, slot 8 of this file's big interface table
+ * directly before isRacerStillRacing, slot 8 of this file's big interface table
  * betamasterVTable, but is not itself an entry of that table; nothing calls it by
  * name, so it only ever runs through whichever pointer table holds it. */
 void fn_8014ACD4(void) {
@@ -1011,7 +1011,7 @@ void fn_8014ACD4(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_8014ACD8(void *arg0, s32 arg1) {
+extern "C" s32 isRacerStillRacing(void *arg0, s32 arg1) {
     /* Return 1 when the racer for arg1 is active (state != 3, flags == 0) and arg0's float at +0x8D4 is not greater than at +0x8DC. */
     class Obj {
     public:
