@@ -9077,30 +9077,30 @@ extern "C" void fn_80227DE8(void *self) {
     return widget;
 }
 
-extern "C" void *destructTopTabDisplay(void *obj, s32 shouldFree) {
-    if (obj != 0) {
-        s32 resource0 = *(s32 *)((u8 *)obj + 0x250);
-        *(void **)obj = TopTabDisplayVTable;
-        if (resource0 != 0) {
-            releaseFontBlock((void *)resource0);
+/* TopTabDisplay destructor: release the font texture (+0x250) and top_tab/tab_box art sets (+0x254/+0x258), run the base widget destructor, and free self when deleteFlag is set. */ extern "C" void *destructTopTabDisplay(void *self, s32 deleteFlag) {
+    if (self != 0) {
+        s32 fontTexture = *(s32 *)((u8 *)self + 0x250);
+        *(void **)self = TopTabDisplayVTable;
+        if (fontTexture != 0) {
+            releaseFontBlock((void *)fontTexture);
         }
-        s32 resource1 = *(s32 *)((u8 *)obj + 0x254);
-        *(s32 *)((u8 *)obj + 0x250) = 0;
-        if (resource1 != 0) {
-            releaseArtSet((void *)resource1);
+        s32 topTabArt = *(s32 *)((u8 *)self + 0x254);
+        *(s32 *)((u8 *)self + 0x250) = 0;
+        if (topTabArt != 0) {
+            releaseArtSet((void *)topTabArt);
         }
-        s32 resource2 = *(s32 *)((u8 *)obj + 0x258);
-        *(s32 *)((u8 *)obj + 0x254) = 0;
-        if (resource2 != 0) {
-            releaseArtSet((void *)resource2);
+        s32 tabBoxArt = *(s32 *)((u8 *)self + 0x258);
+        *(s32 *)((u8 *)self + 0x254) = 0;
+        if (tabBoxArt != 0) {
+            releaseArtSet((void *)tabBoxArt);
         }
-        *(s32 *)((u8 *)obj + 0x258) = 0;
-        fn_8021915C(obj, 0);
-        if (shouldFree > 0) {
-            fn_80128668(obj);
+        *(s32 *)((u8 *)self + 0x258) = 0;
+        fn_8021915C(self, 0);
+        if (deleteFlag > 0) {
+            fn_80128668(self);
         }
     }
-    return obj;
+    return self;
 }
 
 extern "C" s32 fn_8022DD80(s32);
