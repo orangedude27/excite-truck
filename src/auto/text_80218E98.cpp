@@ -9524,7 +9524,7 @@ extern "C" void fn_80228DC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 extern "C" void fn_80218E98(void *, void *);
 extern "C" void fn_80218EBC(void *, void *);
 extern "C" void fn_80218EE0(void *, s32, s32, s32, s32);
-extern "C" void clipImageHalvesVertical(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" void clipImageHalvesVertical(s32 canvas, s32 image, s32 x, s32 y, s32 height, s32 unused) {
     /* Draw an image in two clipped pieces split vertically at the midpoint of arg4, saving/restoring the draw rectangle around each piece. */
     s32 savedRect;
     s32 imageWidth;
@@ -9532,17 +9532,17 @@ extern "C" void clipImageHalvesVertical(s32 arg0, s32 arg1, s32 arg2, s32 arg3, 
     s32 midY;
     u32 halfRounded;
 
-    gxCanvasSwitch(arg0);
-    fn_80218E98((void *)arg0, &savedRect);
-    imageWidth = gxGetImageWidth(arg1);
-    imageHeight = gxGetImageHeight(arg1);
-    halfRounded = (u32)arg4 >> 31;
-    halfRounded += (u32)arg4;
-    midY = arg3 + ((s32)halfRounded >> 1);
-    fn_80218EE0((void *)arg0, arg2, arg3, arg2 + imageHeight, midY);
-    fn_80218EBC((void *)arg0, &savedRect);
-    fn_80218EE0((void *)arg0, arg2, midY, arg2 + imageWidth, arg3 + arg4);
-    fn_80218EBC((void *)arg0, &savedRect);
+    gxCanvasSwitch(canvas);
+    fn_80218E98((void *)canvas, &savedRect);
+    imageWidth = gxGetImageWidth(image);
+    imageHeight = gxGetImageHeight(image);
+    halfRounded = (u32)height >> 31;
+    halfRounded += (u32)height;
+    midY = y + ((s32)halfRounded >> 1);
+    fn_80218EE0((void *)canvas, x, y, x + imageHeight, midY);
+    fn_80218EBC((void *)canvas, &savedRect);
+    fn_80218EE0((void *)canvas, x, midY, x + imageWidth, y + height);
+    fn_80218EBC((void *)canvas, &savedRect);
 }
 
 /* Pack a screen-grid position into a unique element id (1000 columns per row). */
