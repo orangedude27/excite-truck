@@ -348,7 +348,7 @@ void fn_8000B09C(int arg0) {
     fn_801E7DEC(arg0);
 }
 
-extern void fn_8017685C(int);
+extern void restartPhysicsPostRace(int);
 extern void fn_801AF6FC(void);
 extern void buildCompetitorSummary(void *);
 extern void *getCarRecord();
@@ -361,7 +361,7 @@ void fn_8000B150(void *arg0) {
     int i;
     int value;
 
-    fn_8017685C(1);
+    restartPhysicsPostRace(1);
     fn_801AF6FC();
     if (arg0 == 0)
         return;
