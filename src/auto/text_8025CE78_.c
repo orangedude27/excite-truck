@@ -534,7 +534,7 @@ void *fn_8025D96C(void *self, int shouldDelete)
 void *initRecordDisplay(void *display) {
 #pragma scheduling invalid_target
     char *defaultName;       /* source string being copied (the empty default name) */
-    int remaining;           /* copy budget: at most 0x14 (20) bytes */
+    int copyBudget;          /* copy budget: at most 0x14 (20) bytes */
     char *nameDst;           /* write cursor into the +0x4 inline name buffer */
     char *nameFieldDefault;  /* separate reload of the default name for the +0x18/+0x1C stores (scheduling) */
     *(volatile int *)((char *)display + 0x420) = 0;
@@ -545,10 +545,10 @@ void *initRecordDisplay(void *display) {
     nameDst = (char *)display + 4;
     *(void **)display = (void *)&sEmptyDefaultName;
     defaultName = (char *)&sEmptyDefaultName;
-    remaining = 0x14;
+    copyBudget = 0x14;
     goto copy;
     do {
-        if (--remaining <= 0) {
+        if (--copyBudget <= 0) {
             nameDst[-1] = 0;
             break;
         }
