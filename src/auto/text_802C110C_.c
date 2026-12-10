@@ -257,7 +257,7 @@ check:
     gTreeClassCount = 0;
 }
 extern int boundedSprintf(char *, int, const char *, ...);
-extern char lbl_8034AF14[];
+extern char efxEventIdFormat[];
 
 extern int gTreeClassCount;
 #pragma push
@@ -284,7 +284,7 @@ extern "C" int addTreeClass(void *modelObject) {
     i = 0;
     do {
         if (modelObject != NULL) {
-            boundedSprintf(paramName, 0x20, lbl_8034AF14, i + 1); /* "efx_event_id%d" */
+            boundedSprintf(paramName, 0x20, efxEventIdFormat, i + 1); /* "efx_event_id%d" */
             entry[0x40 / 4] = ((LevelObject *)modelObject)->getInt(paramName, -1);
         } else {
             entry[0x40 / 4] = -1;
