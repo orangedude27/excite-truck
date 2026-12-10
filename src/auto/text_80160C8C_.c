@@ -355,7 +355,7 @@ static inline s32 fn_80163F7C_method_read(void *obj, const char *key, s32 index,
 }
 #pragma cplusplus off
 
-extern s32 lbl_8055E300;
+extern s32 sCurrentContestEntry;
 extern unsigned char lbl_8032F858[];
 extern int sValueScreen;
 extern int lbl_8055A0F8;
@@ -477,7 +477,7 @@ extern "C" void buildContestEntries(void) {
     s32 lst;
     text = (char *)sUiNamePool;
     root = (Root *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
-    lbl_8055E300 = 0;
+    sCurrentContestEntry = 0;
     obj = operatorNew(0xC, text + 0x48);
     if (obj != 0) *(s32 *)obj = (s32)lbl_8032F790;
     idx = 0;
@@ -755,9 +755,9 @@ void initContestEntryList(void) {
     buildContestEntries();
     if (*(s32 *)(sItemRegistry + 4) > 1) {
         lbl_8055E304 = 0;
-        lbl_8055E300 = **(s32 **)sItemRegistry;
+        sCurrentContestEntry = **(s32 **)sItemRegistry;
     } else {
-        lbl_8055E300 = 0;
+        sCurrentContestEntry = 0;
         lbl_8055E304 = -1;
     }
     index = 0;
@@ -811,7 +811,7 @@ test_loop:
         goto loop;
     }
     *itemCount = 0;
-    lbl_8055E300 = 0;
+    sCurrentContestEntry = 0;
 }
 
 #pragma cplusplus on
@@ -911,7 +911,7 @@ extern "C" void fn_801619A8(void) {
     #define SELECTED_INDEX lbl_8055E304
     #define ENTRY_LIST_PTR *((char **)sItemRegistry)
     #define ENTRY_LIST_COUNT *(s32 *)(sItemRegistry + 4)
-    #define CURRENT_ENTRY lbl_8055E300
+    #define CURRENT_ENTRY sCurrentContestEntry
     #define ACTIVE_FLAG lbl_8055E2DD
 
     s32 selectedIndex = SELECTED_INDEX;
@@ -932,7 +932,7 @@ extern "C" void fn_801619A8(void) {
 #pragma cplusplus on
 extern "C" void fn_80161A18(void) {
     /* Advance the active challenge sub-task (the level-select menu or a
-     * StuntChallenge tutorial screen held in lbl_8055E300) one step via virtual
+     * StuntChallenge tutorial screen held in sCurrentContestEntry) one step via virtual
      * slot 0x1C; does nothing when no sub-task is active. */
     struct ChallengeSubTask {
         virtual void v0();
@@ -942,7 +942,7 @@ extern "C" void fn_80161A18(void) {
         virtual void v4();
         virtual void update();
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         subTask->update();
     }
@@ -967,14 +967,14 @@ extern "C" void fn_80161A38(s32 action, s32 index, s32 value) {
         virtual void v13();
         virtual void dispatch(s32, s32, s32);
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         subTask->dispatch(action, index, value);
     }
 }
 #pragma cplusplus on
 /* Draw the screen the challenge sub-task manager is showing.  Its current
- * sub-task (lbl_8055E300: the level-select menu at index 0 of the list at
+ * sub-task (sCurrentContestEntry: the level-select menu at index 0 of the list at
  * sItemRegistry, or one of the "StuntChallenge" tutorial screens made from that
  * configuration's "challenge" nodes) says with slot 0x24 whether its challenge
  * is over and its "finish_delay" has run out; the manager then draws the
@@ -1006,7 +1006,7 @@ extern "C" s32 fn_80161A70(void) {
         virtual s32 draw(s32);  /* the running view: timer / level list */
         virtual s32 drawResults(s32);  /* the results banner; the menu draws nothing */
     };
-#define current_subtask lbl_8055E300
+#define current_subtask sCurrentContestEntry
     if (current_subtask != 0) {
         if (((ChallengeSubTask *)current_subtask)->isOver() != 0) {
             return ((ChallengeSubTask *)current_subtask)->drawResults(0);
@@ -1017,7 +1017,7 @@ extern "C" s32 fn_80161A70(void) {
     return 0;
 }
 extern "C" void fn_80161AEC(void) {
-    /* Call virtual slot 0x4C on the active challenge sub-task (lbl_8055E300), if any,
+    /* Call virtual slot 0x4C on the active challenge sub-task (sCurrentContestEntry), if any,
        as part of the challenge subsystem's shutdown; the slot takes no arguments. */
     struct ChallengeSubTask {
         virtual void v0(); virtual void v1(); virtual void v2();
@@ -1027,7 +1027,7 @@ extern "C" void fn_80161AEC(void) {
         virtual void v12(); virtual void v13(); virtual void v14();
         virtual void v15(); virtual void v16(); virtual void call();
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         subTask->call();
     }
@@ -1039,8 +1039,8 @@ extern "C" int playNextDashSound(void);
 /* If the current subtask exists and reports completion (f10), clear the active flag
    (triggering playNextDashSound once on the transition) and report that it is done. */
 extern "C" s32 fn_80161B0C(void) {
-    if (lbl_8055E300 != 0 &&
-        ((Dummy_801638A0 *)lbl_8055E300)->f10() != 0) {
+    if (sCurrentContestEntry != 0 &&
+        ((Dummy_801638A0 *)sCurrentContestEntry)->f10() != 0) {
         if (lbl_8055E2DD == 0) {
             playNextDashSound();
         }
@@ -1067,7 +1067,7 @@ extern "C" f32 fn_80161B70(void) {
         virtual void v10();
         virtual f32 getValue();
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         return subTask->getValue();
     }
@@ -1081,7 +1081,7 @@ extern "C" s32 fn_80161B94(void) {
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual s32 v9();
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         return subTask->v9();
     }
@@ -1102,7 +1102,7 @@ extern "C" int fn_80161BB8(void) {
         virtual void v6();
         virtual int isOver();
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         return subTask->isOver();
     }
@@ -1129,7 +1129,7 @@ extern "C" s32 fn_80161BDC(s32 arg0, s32 arg1, s32 arg2) {
         virtual void v12();
         virtual s32 handle(s32, s32, s32);
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         return subTask->handle(arg0, arg1, arg2);
     }
@@ -1137,10 +1137,10 @@ extern "C" s32 fn_80161BDC(s32 arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus off
 void fn_80161C18(void) {
-    /* Invoke virtual slot 0x58 on the active challenge sub-task (lbl_8055E300), if
+    /* Invoke virtual slot 0x58 on the active challenge sub-task (sCurrentContestEntry), if
        any; for the level-select menu this is fn_801657DC, which sets up a view
        and starts message 0x15. */
-    void *subTask = (void *)lbl_8055E300;
+    void *subTask = (void *)sCurrentContestEntry;
     if (subTask != 0) {
 #pragma cplusplus on
         struct ChallengeSubTask {
@@ -1157,8 +1157,8 @@ void fn_80161C18(void) {
 }
 
 s32 isChallengeTaskActive(void) {
-    // Nonzero while a challenge sub-task is active; lbl_8055E300 holds its pointer.
-    return lbl_8055E300 != 0;
+    // Nonzero while a challenge sub-task is active; sCurrentContestEntry holds its pointer.
+    return sCurrentContestEntry != 0;
 }
 
 #pragma cplusplus on
@@ -1171,7 +1171,7 @@ extern "C" s32 fn_80161C4C(void) {
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual void v16(); virtual void v17(); virtual s32 v18();
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         return subTask->v18();
     }
@@ -1187,7 +1187,7 @@ extern "C" s32 fn_80161C70(void) {
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual void v16(); virtual void v17(); virtual void v18(); virtual s32 v19();
     };
-    ChallengeSubTask *subTask = (ChallengeSubTask *)lbl_8055E300;
+    ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
         return subTask->v19();
     }
@@ -3266,7 +3266,7 @@ extern s32 lbl_8055E4D0;
 #define car_count lbl_8055E4D0
 /* The challenge sub-task list (data pointer, count, capacity and an inline
  * array of pointers -- see initContestEntryList), and the entry the player picked, which
- * the manager makes its current sub-task (lbl_8055E300). */
+ * the manager makes its current sub-task (sCurrentContestEntry). */
 #define subtask_list sItemRegistry
 #define selected_subtask_index lbl_8055E304
 

@@ -308,7 +308,7 @@ extern void fn_801CDDCC(void);
    (bit 0x400) or an active challenge sub-task is holding the game in another mode. */
 void fn_801CB808(void) {
 #define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
-#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, lbl_8055E300 */
+#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
 #define StatManager_InitBlock fn_801CDDCC /* build the manager's stat block once tables are loaded */
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
     StatManager_InitBlock();
@@ -326,7 +326,7 @@ extern void fn_801CE6F8(void);
    keeps the stat manager off altogether. */
 void fn_801CB844(void) {
 #define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
-#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, lbl_8055E300 */
+#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
 #define StatManager_Update fn_801CE6F8 /* refresh the results panel; idle while the stat tables load */
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
     StatManager_Update();
@@ -344,7 +344,7 @@ s32 areAwardStatsReady(void) {
      * manager has a sub-task up, and otherwise the wait is over once the stat
      * manager has finished - its block state 3, or nothing loaded (fn_801CE75C). */
 #define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
-#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, lbl_8055E300 */
+#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
 #define StatManager_IsComplete fn_801CE75C
     if ((BootOptionBit_400() != 0) || (ChallengeSubTask_Active() != 0)) {
         return 1;
