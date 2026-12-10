@@ -424,7 +424,7 @@ struct CameraBlend {
  * defaultName when it has none, fills the next record from the camera's
  * parameters and remembers it as the house camera ("house") or the default
  * camera ("rddefault") one. */
-extern "C" void registerCameraEntry(void *camera, int defaultName) {
+/* Add a camera object's record to the cameraEntryTable: read its "name" parameter (fallbackName when absent), fill the next record via initCameraEntryFromConfig, and remember it as the house or rddefault camera by name. */ extern "C" void registerCameraEntry(void *camera, int fallbackName) {
     struct CameraParams {
         virtual void v0();
         virtual void v1();
@@ -433,11 +433,11 @@ extern "C" void registerCameraEntry(void *camera, int defaultName) {
         /* the object's parameter called key, or defaultValue when it has none */
         virtual char *getString(const char *key, int defaultValue);
     };
-    char *name = ((CameraParams *)camera)->getString(&cameraNameKey /* "name" */, defaultName);
-    int i = cameraEntryCount;
-    struct CameraEntry *entry = (struct CameraEntry *)&cameraEntryTable + i;
-    cameraEntryCount = i + 1;
-    initCameraEntryFromConfig(entry, camera, i + 1);
+    char *name = ((CameraParams *)camera)->getString(&cameraNameKey /* "name" */, fallbackName);
+    int entryIndex = cameraEntryCount;
+    struct CameraEntry *entry = (struct CameraEntry *)&cameraEntryTable + entryIndex;
+    cameraEntryCount = entryIndex + 1;
+    initCameraEntryFromConfig(entry, camera, entryIndex + 1);
     strncpy(entry->name, name, 0x10);
     if (stricmp(name, &houseCameraName /* "house" */) == 0) {
         houseCameraEntry = (int)entry;
