@@ -16,7 +16,7 @@ void fn_80128668(void *);
 int getCurrentIdentSlot(void);
 int getIdentSlotName(int);
 int isIdentSlotActive(int);
-int fn_8000DBAC(int);
+int isIdentSlotEmpty(int);
 void boundedSprintf(void *, int, const char *, ...);
 extern char lbl_80498A00[];
 extern int lbl_80498A48[];
@@ -91,7 +91,7 @@ void refreshIdentSlotDisplay(void) {
     int stateActive = 2;
     do {
         boundedSprintf(nameBuf, 0x12, lbl_8055C018, getIdentSlotName(slot));
-        if (fn_8000DBAC(slot) == 0 && slot == getCurrentIdentSlot()) {
+        if (isIdentSlotEmpty(slot) == 0 && slot == getCurrentIdentSlot()) {
             if (isIdentSlotActive(slot) != 0)
                 *stateBuf = stateActive;
             else
@@ -135,7 +135,7 @@ int fn_8024C550(void) {
 /* Selects a memory-card slot for use. If the slot is empty, shows the name-entry flow and creates/saves a new slot entry; otherwise selects the existing slot. */
 int fn_8024C578(int slot) {
     int result;
-    if (((int (*)(void))fn_8000DBAC)() != 0) {
+    if (((int (*)(void))isIdentSlotEmpty)() != 0) {
         /* Temporary 0x12-byte slot name/state buffer (matches slot record layout). */
         struct S { int w[4]; short h; } s;
         s.w[0] = 0;
@@ -213,7 +213,7 @@ extern int setActiveWindowMenuIndex();
 int fn_8024C6F4(void) {
     int confirmId;
     int needsCreate = 0;
-    if (((int (*)())fn_8000DBAC)() == 0 || ((int (*)(int, int, int))fn_80215214)(getLocalizedText(lbl_80343F68), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
+    if (((int (*)())isIdentSlotEmpty)() == 0 || ((int (*)(int, int, int))fn_80215214)(getLocalizedText(lbl_80343F68), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
         needsCreate = 1;
     }
     return needsCreate;
@@ -406,7 +406,7 @@ unsigned int fn_8024C768(void)
     flagDest = &lbl_8055F2D0;
 
     do {
-        if (fn_8000DBAC(slotIndex) != 0) {
+        if (isIdentSlotEmpty(slotIndex) != 0) {
             const char *src = (const char *)getLocalizedText(lbl_80343FA0);
             int count = 0x12;
             char *dst = nameDest;
@@ -611,7 +611,7 @@ extern char lbl_80343FC4[];
 extern char lbl_80343FF0[];
 #pragma scheduling reset
 int fn_8024CEF0(void) {
-    if (((int (*)(void))fn_8000DBAC)() != 0)
+    if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
     return ((int (*)(void *, void *, int))fn_80215214)(lbl_80343FF0 + 0, lbl_80343FC4 + 0, 0);
 }

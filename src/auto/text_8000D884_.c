@@ -195,7 +195,7 @@ int isIdentSlotActive(int slot) {
 }
 
 /* Return nonzero when IdentInfo slot 'slot' is unloaded / not ready (state 0). */
-int fn_8000DBAC(int slot) {
+int isIdentSlotEmpty(int slot) {
 #define gIdentInfoSlots identSlots
     return *(int *)((char *)gIdentInfoSlots + slot * 0x18 + 4) == 0;
 #undef gIdentInfoSlots
