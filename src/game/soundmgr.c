@@ -439,7 +439,7 @@ extern void* memmove(void*, const void*, unsigned long);
         if (((LoopItem *)sound)->f7() == 3) {
             item = *(void **)((char *)slotCursor + 0x94);
             if (item != 0)
-                ((LoopItem_80207E70 *)item)->f0(1);
+                ((LoopItem *)item)->f0(1);
             newCount = *(signed long *)((char *)mgr + 0x114) - 1;
             *(signed long *)((char *)mgr + 0x114) = newCount;
             memmove(holeSlot, nextSlot, (unsigned long)(newCount - index) * 4);
