@@ -1026,7 +1026,7 @@ int *fn_802B320C(int *basePtr, int index) {
 extern char lbl_8034A3BC[];
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
-void fn_802B321C(int *outList, int *outLayer, int *layers, int layerIndex)
+void getTweakers(int *outList, int *outLayer, int *layers, int layerIndex)
 {
     /* GetTweakers: fill the output work list with the tweaker records of the
      * requested layer and hand back that layer's payload pointer; report the

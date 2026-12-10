@@ -75,7 +75,7 @@ extern s32 lbl_8055FA40;
 extern s32 fn_802B5D2C(const char *, s32);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
 extern s32 fn_802B59A4(s32);
-extern s32 fn_802B321C(s32, void **, s32, s32);
+extern s32 getTweakers(s32, void **, s32, s32);
 extern s32 fn_802B3F0C(s32);
 extern void fn_80128668(void*);
 extern const char lbl_8055CE48[];
@@ -148,7 +148,7 @@ s32 fn_802B5B74(void *arg0) {
     workspace[2] = 0x10;
     workspace[1] = 0;
     object = ((void *(*)(void))fn_802B5B6C)();
-    ((void (*)(void *, s32, s32, s32))fn_802B321C)(
+    ((void (*)(void *, s32, s32, s32))getTweakers)(
         workspace, 0, *(s32 *)((u8 *)object + 8), lbl_8055FA40);
 
     result = 0;
@@ -221,7 +221,7 @@ void fn_802B5CCC(void) {
     u8 *matSet;
 
     matSet = (u8 *)((void *(*)(void))fn_802B5B6C)();
-    fn_802B321C(0, (void **)&layerState, *(s32 *)(matSet + 8), objectIndex);
+    getTweakers(0, (void **)&layerState, *(s32 *)(matSet + 8), objectIndex);
     *(signed char *)layerState = (unsigned int)__cntlzw(*layerState) >> 5;
     matSet = (u8 *)((void *(*)(void))fn_802B5B6C)();
     fn_802B32E0(*(s32 *)(matSet + 8));
@@ -1811,7 +1811,7 @@ extern "C" void fn_802B7D4C(void) {
     state = 0;
     workspace[2] = 16;
     workspace[0] = (s32)&workspace[3];
-    fn_802B321C((s32)workspace, (void **)&state, *(s32 *)((u8 *)object + 8), lbl_8055FA40);
+    getTweakers((s32)workspace, (void **)&state, *(s32 *)((u8 *)object + 8), lbl_8055FA40);
     status = base + 0x338;
     if (*state != 0) status = lbl_8055CEB8;
 
@@ -1908,7 +1908,7 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
   work.capacity = 0x10;
   work.count = 0;
   new_var = (s32 *) (((u8 *) temp_r3) + 8);
-  ((void (*)(void *, s32, s32, s32)) fn_802B321C)(&work.items, 0, *new_var, lbl_8055FA40);
+  ((void (*)(void *, s32, s32, s32)) getTweakers)(&work.items, 0, *new_var, lbl_8055FA40);
   temp_r6 = *((s32 **) ((((u8 *) (&work)->items) + (temp_r29 * 0xC)) + 4));
   temp_r4 = *temp_r6;
   var_r0 = 0x80;
