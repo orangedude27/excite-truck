@@ -1666,26 +1666,31 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
 #pragma scheduling reset
 #pragma opt_propagation on
 #pragma opt_lifetimes on
-void MRModel_SubmitInstanceWithTexture(int arg0, const float *arg1, int arg2) {
-    struct LocalResult {
+void MRModel_SubmitInstanceWithTexture(int instanceId, const float *transform, int textureSlot) {
+    /* Transform the instance's stored world position (group list +0x20) by the
+     * caller's 3x4 matrix, view-cull the result with the instance's tolerance
+     * (+0x1C), then submit every group for drawing under the given texture
+     * slot: batched display entries when gModelBatchActive, otherwise an
+     * immediate mode-2 draw-list pass. */
+    struct CullResult {
         unsigned char status;
         unsigned char padding[3];
-        float scalar;
-        float vector[3];
+        float depth;
+        float point[3];
     } local;
-    void *entry;
-    void *node;
-    float *rot;
+    void *groups;
+    void *displayNode;
+    float *viewPos;
     float *out;
     const float *input;
-    int a2 = arg2;
-    const float *a1 = arg1;
-    void *inst = MRModel_GetInstance(arg0);
-    rot = (float *)((char *)*(void * volatile *)((char *)inst + 4) + 0x20);
-    out = local.vector;
-    entry = *(void **)((char *)inst + 4);
-    input = a1;
-    if (out == rot) {
+    int slot = textureSlot;
+    const float *xform = transform;
+    void *instance = MRModel_GetInstance(instanceId);
+    viewPos = (float *)((char *)*(void * volatile *)((char *)instance + 4) + 0x20);
+    out = local.point;
+    groups = *(void **)((char *)instance + 4);
+    input = xform;
+    if (out == viewPos) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
         m3 = input[3];
@@ -1697,9 +1702,9 @@ void MRModel_SubmitInstanceWithTexture(int arg0, const float *arg1, int arg2) {
         m6 = input[6];
         m7 = input[7];
         m8 = input[8];
-        x = rot[0];
-        y = rot[1];
-        z = rot[2];
+        x = viewPos[0];
+        y = viewPos[1];
+        z = viewPos[2];
         out[0] = z * m6 + (x * m0 + y * m3);
         out[1] = z * m7 + (x * m1 + y * m4);
         out[2] = z * m8 + (x * m2 + y * m5);
@@ -1715,11 +1720,11 @@ void MRModel_SubmitInstanceWithTexture(int arg0, const float *arg1, int arg2) {
         m12 = input[5];
         m02 = input[2];
         m22 = input[8];
-        out[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
-        y = rot[1];
-        out[1] = rot[2] * m21 + (rot[0] * m01 + y * m11);
-        y = rot[1];
-        out[2] = rot[2] * m22 + (rot[0] * m02 + y * m12);
+        out[0] = viewPos[2] * m20 + (viewPos[0] * m00 + viewPos[1] * m10);
+        y = viewPos[1];
+        out[1] = viewPos[2] * m21 + (viewPos[0] * m01 + y * m11);
+        y = viewPos[1];
+        out[2] = viewPos[2] * m22 + (viewPos[0] * m02 + y * m12);
     }
     {
         float tx = out[0] + input[9];
@@ -1729,22 +1734,22 @@ void MRModel_SubmitInstanceWithTexture(int arg0, const float *arg1, int arg2) {
         out[1] = ty;
         out[2] = tz;
     }
-    if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)inst + 4) + 0x1C), local.vector, &local.status, &local.scalar)) {
+    if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)instance + 4) + 0x1C), local.point, &local.status, &local.depth)) {
         if ((u8)gModelBatchActive != 0) {
-            int i_a1;
-            node = MRModel_FindDisplayNode(a2);
-            a1 = (const float *)fn_802D0514((void *)a1);
-            for (i_a1 = 0; i_a1 < *(int *)entry; i_a1++) {
-                char *item = *(char **)((char *)entry + 4) + i_a1 * 0x10;
-                ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(item, node, (int)a1, -1, local.status);
+            int i;
+            displayNode = MRModel_FindDisplayNode(slot);
+            xform = (const float *)fn_802D0514((void *)xform);
+            for (i = 0; i < *(int *)groups; i++) {
+                char *group = *(char **)((char *)groups + 4) + i * 0x10;
+                ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(group, displayNode, (int)xform, -1, local.status);
             }
         } else {
             int i;
-            DrawList_beginMode2Draw(a2, (void *)a1);
+            DrawList_beginMode2Draw(slot, (void *)xform);
             fn_802DB2BC(local.status);
-            for (i = 0; i < *(int *)entry; i++) {
-                char *item = *(char **)((char *)entry + 4) + i * 0x10;
-                fn_802D6B08(*(int *)(item + 0xC));
+            for (i = 0; i < *(int *)groups; i++) {
+                char *group = *(char **)((char *)groups + 4) + i * 0x10;
+                fn_802D6B08(*(int *)(group + 0xC));
             }
             DrawList_RestoreNormalMode();
         }
