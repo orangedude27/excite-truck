@@ -13,7 +13,7 @@ extern void initContestEntryList(void);
 extern char lbl_8033676C[];
 extern char lbl_8033677C[];
 extern char lbl_8033678C[];
-extern float lbl_8055A910;
+extern float damageFactor;
 extern char arenaEventActive;
 extern int arenaEventId;
 extern float modeTimer;
@@ -212,7 +212,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     }
     void *manager = getContestSlotEntry(arg0->f3e4);
     void *object = *((void **)((char *)manager + 0x20));
-    lbl_8055A910 = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
+    damageFactor = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
     arenaEventActive = 0;
     initContestEntryList();
     modeTimer = lbl_80562744;
@@ -465,14 +465,14 @@ extern "C" void fn_801B86A4(void *object) {
     ((Dummy_801B8318 *)lbl_8055E744)->f41(object);
 }
 #pragma cplusplus on
-/* Forward to a virtual handler, scale the float at +0x50 by lbl_8055A910, then call fn_8027DED8 with the original value. */
+/* Forward to a virtual handler, scale the float at +0x50 by damageFactor, then call fn_8027DED8 with the original value. */
 extern "C" void fn_801B86BC(int arg0, void *arg1) {
-    extern float lbl_8055A910;
+    extern float damageFactor;
     extern void fn_8027DED8(int, void *, float);
     register float value;
     ((Dummy_801B8318 *)lbl_8055E744)->f43(arg0, arg1);
     value = *(float *)((char *)arg1 + 0x50);
-    *(float *)((char *)arg1 + 0x50) = value * lbl_8055A910;
+    *(float *)((char *)arg1 + 0x50) = value * damageFactor;
     fn_8027DED8(arg0, arg1, value);
 }
 #pragma cplusplus on
