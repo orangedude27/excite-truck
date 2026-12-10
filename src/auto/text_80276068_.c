@@ -994,7 +994,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern double sin(double);
     extern void buildEulerRotationMatrix(void *, const void *);
     extern void mat33Mul(void *, void *, void *);
-    extern void fn_80020434(void *, void *);
+    extern void buildTipsViewMatrix(void *, void *);
     extern double fn_8002EF30(double);
     extern double fn_8002EFB0(double, double);
     extern int fn_80178CA4(void);
@@ -1031,7 +1031,7 @@ void fn_80277A14(void *arg0, int arg1) {
     sp8 = 0;
     fn_8026A51C(&lbl_804A0C60[arg1], &sp8, arg1);
     if (fn_801B89F8() != 0) {
-        fn_80020434((char *)arg0 + 0x58, (char *)arg0 + 0xBC);
+        buildTipsViewMatrix((char *)arg0 + 0x58, (char *)arg0 + 0xBC);
         return;
     }
 

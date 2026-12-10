@@ -448,7 +448,7 @@ void fn_80020430(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-int fn_80020434(void* arg0, float* arg1) {
+int buildTipsViewMatrix(void* arg0, float* arg1) {
     float out1[2], out2[2];
     float mat[12];
     float var_f1;
@@ -539,7 +539,7 @@ int fn_80020434(void* arg0, float* arg1) {
     *arg1 = var_f1;
 }
 #pragma pop
-extern int fn_80020434(void*, float*);
+extern int buildTipsViewMatrix(void*, float*);
 extern int Camera_SetViewMatrix(void*, int, float);
 extern int queuePlayerGameOverride(int, int);
 /* Update timed overlay state and, while active, draw it and trigger sound 0x15. */
@@ -555,7 +555,7 @@ void updateTimedOverlayState(void) {
         lbl_8055D644 = 0;
     }
     if (lbl_8055D644 != 0) {
-        fn_80020434(&overlayData, &overlayScale);
+        buildTipsViewMatrix(&overlayData, &overlayScale);
         Camera_SetViewMatrix(&overlayData, 0, overlayScale);
         queuePlayerGameOverride(0x15, -1);
     }

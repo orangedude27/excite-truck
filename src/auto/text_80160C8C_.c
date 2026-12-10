@@ -2829,7 +2829,7 @@ int fn_80164468(void *object) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80020434(int *, float *);
+extern "C" void buildTipsViewMatrix(int *, float *);
 extern "C" void Camera_SetViewMatrix(int *, int, float);
 extern "C" void queuePlayerGameOverride(int, int);
 #pragma cplusplus on
@@ -2840,7 +2840,7 @@ extern "C" void fn_80164480(void *arg0) {
 
     if (((Dummy_801638A0 *)arg0)->f7() != 0) {
         if ((sCurrentGameTime - *((float *)((char *)arg0 + 0xC))) > lbl_80561868) {
-            fn_80020434(sp10, &sp8);
+            buildTipsViewMatrix(sp10, &sp8);
             Camera_SetViewMatrix(sp10, 0, sp8);
             queuePlayerGameOverride(0x15, -1);
             return;
@@ -3604,7 +3604,7 @@ void fn_801657DC(void) {
     int viewData[12];
     float viewScale;
 
-    fn_80020434(viewData, &viewScale);
+    buildTipsViewMatrix(viewData, &viewScale);
     Camera_SetViewMatrix(viewData, 0, viewScale);
     queuePlayerGameOverride(0x15, -1);
 }
