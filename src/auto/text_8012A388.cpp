@@ -122,7 +122,7 @@ extern "C" void *findResourceEntry(char *arg0, s32 *arg1, u32 arg2);
 extern "C" void PumpSystemTasks(void);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
-extern "C" const char lbl_8032AB78[];
+extern "C" const char sBadReadMsg[];
 extern "C" u8 gLoadRetryFlag;
 extern "C" void *gResourceSetList;
 extern "C" s32 releaseResourceRef(void *, void *, s32);
@@ -1581,7 +1581,7 @@ extern "C" s32 fn_8012C33C(char *path) {
 extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s32 outFirstUse, s32 outNewRequest) {
 #define sLoadRetryFlag   gLoadRetryFlag
 #define ResourceGetInner ResourceGetEntry
-#define badReadMsg       lbl_8032AB78 /* "ResourceGet(%s): BAD READ, retrying" */
+#define badReadMsg       sBadReadMsg /* "ResourceGet(%s): BAD READ, retrying" */
 #define pumpTasks        PumpSystemTasks
     s32 result;
     s32 attempt;
@@ -3700,7 +3700,7 @@ extern "C" void *fn_8012C9C8(void) {
 }
   
   extern "C" void PumpSystemTasks(void);
-  extern "C" const char lbl_8032AB78[];
+  extern "C" const char sBadReadMsg[];
   extern "C" u8 gLoadRetryFlag;
   extern "C" s32 lbl_8055E00C;
   extern "C" void **lbl_8055E010;
