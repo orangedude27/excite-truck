@@ -221,9 +221,9 @@ void *fn_8017D688(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #pragma ppc_psq_save off
-extern "C" void setupBallBody(void *arg0, void *arg1) {
-    char *a = (char *)arg0;
-    char *b = (char *)arg1;
+extern "C" void setupBallBody(void *body, void *params) {
+    char *a = (char *)body;
+    char *b = (char *)params;
     float v[3];
     float pos[3];
     float f31, f30, f29, f5, sq;
@@ -241,7 +241,7 @@ extern "C" void setupBallBody(void *arg0, void *arg1) {
     *(float *)(a + 0x60) = pos[0];
     *(float *)(a + 0x64) = pos[1];
     *(float *)(a + 0x68) = pos[2];
-    updateNodeTransform(arg0);
+    updateNodeTransform(body);
     *(unsigned char *)(a + 0x1FD) = *(unsigned char *)(b + 0x30);
     *(float *)(a + 0x224) = *(float *)(b + 0x34);
     *(float *)(a + 0x228) = *(float *)(b + 0x38);
@@ -252,7 +252,7 @@ extern "C" void setupBallBody(void *arg0, void *arg1) {
         float vy = v[1];
         float vx = v[0];
         *(void **)(obj + 0xC) = a + 0x3C;
-        *(void **)(obj + 4) = arg0;
+        *(void **)(obj + 4) = body;
         *(int *)(obj + 8) = 0;
         *(int *)(obj + 0x18) = 0x53504852;
         *(float *)(obj + 0x10) = f29;
@@ -272,16 +272,16 @@ extern "C" void setupBallBody(void *arg0, void *arg1) {
         *(float *)(obj + 0x28) = vx;
         *(float *)(obj + 0x2C) = vy;
         *(float *)(obj + 0x30) = vz;
-        if (arg0 != 0) fn_8019EECC(arg0, obj + 0x28);
+        if (body != 0) fn_8019EECC(body, obj + 0x28);
     }
     ((VObj_8017D6E0 *)obj)->f40(0x3E9);
-    appendMeasuredChild(arg0, obj);
+    appendMeasuredChild(body, obj);
     *(char *)(a + 0x1E8) = 1;
     *(char *)(a + 0x1E9) = 0;
-    sub = arg0;
+    sub = body;
     *(char *)(a + 0x1FC) = 1;
     *(char *)(a + 0x1FE) = 0;
-    if (arg0 != 0) sub = a + 0x1EC;
+    if (body != 0) sub = a + 0x1EC;
     fn_801D0C58(sub, *(int *)(a + 0x1F8), 0);
     {
         *(float *)(a + 0x200) = *(float *)(a + 0x60);
