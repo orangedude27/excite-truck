@@ -98,7 +98,7 @@ extern void applyMorphGroupWeight(void *, float);
 extern void fireActionSequenceGroup(s32);
 extern void fn_801D77E8(s32);
 extern void fn_801D77EC(s32);
-extern void fn_801D7874(s32);
+extern void addCollectableToEvent(s32);
 
 extern void fn_80128668(void*);
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
@@ -136,9 +136,9 @@ void fn_801D90F8(s32 userData) {
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8 next door):
  * the callback is handed the group's +0x4 field, so back the pointer up to the
- * group's start before calling fn_801D7874. */
+ * group's start before calling addCollectableToEvent. */
 void fn_801D9100(s32 userData) {
-    fn_801D7874(userData - 4);
+    addCollectableToEvent(userData - 4);
 }
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8): back the

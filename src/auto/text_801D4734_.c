@@ -1391,7 +1391,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
      * event's group a random throw.
      *
      * While the event is ready (state 1), each obstacle collected in its list
-     * (+0x70, count +0x74 -- fn_801D7874 appends the nodes whose "group_id"
+     * (+0x70, count +0x74 -- addCollectableToEvent appends the nodes whose "group_id"
      * matches the event's own, read into +0x0C by fn_801D5BBC) gets a direction
      * drawn at random between "dir1" (+0x3C) and "dir2" (+0x48) and a speed
      * drawn between "speed1" (+0x60) and "speed2" (+0x64); both draws come from
@@ -2850,7 +2850,7 @@ void fn_801D77EC(void *list, unsigned int item) {
 #pragma cplusplus on
 extern "C" char lbl_803385D0[];
 #pragma cplusplus on
-extern "C" void fn_801D7874(void *event, void *collectable) {
+extern "C" void addCollectableToEvent(void *event, void *collectable) {
 #define kGroupIdKey lbl_803385D0
     struct Collectable {
         virtual void *getObstacle();
