@@ -692,7 +692,7 @@ void fn_802CF5FC(void) {
 #pragma opt_propagation off
 void initGraphicsSubsystem(void) {
     extern char gxMessageStrings[], lbl_8055D104;
-    extern int lbl_8055FD7C, gBlackFrameCountdown, gViFrameCount, gGxPrevDrawSyncCount, gGxInitResult, lbl_8055FD40;
+    extern int lbl_8055FD7C, gBlackFrameCountdown, gViFrameCount, gGxPrevDrawSyncCount, gGxInitResult, gGxTimeoutTimeMs;
     extern unsigned char gFadeMode;
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
@@ -772,7 +772,7 @@ void initGraphicsSubsystem(void) {
     GXLoadLightObjIndx(gxDrawDoneCallback);
     fn_802D37E4();
     createBlurTexture();
-    lbl_8055FD40 = negative;
+    gGxTimeoutTimeMs = negative;
     fn_80127468();
     addBgCallback(monitorDvdDriveAndPower, &lbl_8055D104);
     drawLoadingScreen();
@@ -1139,7 +1139,7 @@ int HomeMenu_drawUIAndFlush(void) {
     extern int gGxPrevDrawSyncCount;
     extern int lbl_8055FD38;
     extern unsigned char lbl_8055FD34;
-    extern int lbl_8055FD40;
+    extern int gGxTimeoutTimeMs;
     extern char lbl_8034C058[];
     extern void HomeMenu_setupGXForOverlay(void);
     extern int KERNEL_GetTimeMs(void);
@@ -1177,7 +1177,7 @@ int HomeMenu_drawUIAndFlush(void) {
             gxReportGPStatus();
             GXReinit();
             gxSetPerformanceMetrics(1);
-            lbl_8055FD40 = KERNEL_GetTimeMs();
+            gGxTimeoutTimeMs = KERNEL_GetTimeMs();
             break;
         }
     }
