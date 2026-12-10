@@ -404,10 +404,10 @@ extern "C" void resetRaceSubsystems(void) {
     };
     extern void redrawBoostAreas(void);
     extern void fn_802A1548(void);
-    extern void *fn_801B83A0(void);
+    extern void *getArenaMaster(void);
     redrawBoostAreas();
     fn_802A1548();
-    ((ArenaMaster *)fn_801B83A0())->postRaceReset();
+    ((ArenaMaster *)getArenaMaster())->postRaceReset();
 }
 #pragma cplusplus off
 void fn_80287A6C(s32 mode) {

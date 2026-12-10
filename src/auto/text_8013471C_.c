@@ -24,7 +24,7 @@ extern void *fn_801792F8(void);
   extern void *fn_80134FF8(void);
   extern void *fn_801350C0(void);
   extern void *fn_801A520C(void *, void *);
-  extern void *fn_801B83A0(void);
+  extern void *getArenaMaster(void);
   extern void *constructAIDriver(void *);
   extern void Abend_Log(const char *, ...);
   extern const char lbl_8032BC50[];
@@ -593,7 +593,7 @@ extern "C" void *fn_80134EC8(s32 arenaType)
         virtual void vfunc56();
         virtual s32 GetArenaDriver();
     };
-    void *provider = fn_801B83A0();
+    void *provider = getArenaMaster();
     s32 driver = ((ArenaProviderVTable *)provider)->GetArenaDriver();
     if (driver == 0) {
         switch (arenaType) {

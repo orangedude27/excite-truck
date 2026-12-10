@@ -1522,7 +1522,7 @@ int fn_80162260(void) {
 extern f64 mslSqrt(f32);
 extern f32 PSVECSquareDistance(void *, void *);
 extern s32 fn_80139B5C(void *, s32);
-extern void *fn_801B83A0(void);
+extern void *getArenaMaster(void);
 extern f32 lbl_80561840, lbl_80561850, lbl_80561854, lbl_80561858;
 extern f32 s_floatEpsilon[];
 #pragma push
@@ -1598,7 +1598,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
         if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
             fn_80276DC8(0);
             for (resetCarIndex=0,resetCarTable=gCarTable;resetCarIndex<getDeitySlotCount();resetCarTable++,resetCarIndex++) {
-                Dummy_801638A0 *manager=(Dummy_801638A0 *)fn_801B83A0();
+                Dummy_801638A0 *manager=(Dummy_801638A0 *)getArenaMaster();
                 manager->f35((void *)*resetCarTable,resetCarIndex);
             }
         }
@@ -2027,7 +2027,7 @@ done:
         if ((f32)__fabs(*(f32 *)(mgr + 0x8C)) <= *(f32 *)&s_floatEpsilon) {
             fn_80276DC8(0);
             for (index = 0, introCarTable = gCarTable; index < getDeitySlotCount(); introCarTable++, index++) {
-                void *manager = fn_801B83A0();
+                void *manager = getArenaMaster();
                 ((State_80162BA8 *)manager)->f37(*introCarTable, index);
             }
         }
@@ -2489,7 +2489,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
             fn_80276DC8(0);
             for (carIndex=0,resetCarTable=gCarTable;carIndex<getDeitySlotCount();resetCarTable++,carIndex++) {
-                Dummy_801638A0 *manager=(Dummy_801638A0 *)fn_801B83A0();
+                Dummy_801638A0 *manager=(Dummy_801638A0 *)getArenaMaster();
                 manager->f35((void *)*resetCarTable,carIndex);
             }
         }

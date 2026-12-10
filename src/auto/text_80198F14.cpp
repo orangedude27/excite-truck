@@ -129,7 +129,7 @@ extern f32 lbl_80562318;
 extern f32 lbl_8056235C, lbl_80562360, lbl_80562364, lbl_80562368;
 extern f32 lbl_80562370;
 extern f32 lbl_8056232C;
-extern "C" void** fn_801B83A0(void);
+extern "C" void** getArenaMaster(void);
 extern "C" f32 fn_8018AE7C(void*);
 extern "C" void cutTreeOnHit(void**, s32);
 
@@ -586,11 +586,11 @@ extern "C" void fn_80199870(void* car, u32 key = 0) {
 
 extern f32 s_floatZero, lbl_805622D4, lbl_805622DC, s_floatOne, lbl_805622E8, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
 extern f32 fn_8018AE7C(void*);
-extern void **fn_801B83A0();
+extern void **getArenaMaster();
 extern void cutTreeOnHit(void**, s32);
 extern "C" f32 __fabsf(f32);
 #pragma dont_inline on
-extern "C" void **fn_801B83A0();
+extern "C" void **getArenaMaster();
 #pragma dont_inline on
 #pragma scheduling invalid_target
 extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_raw, s32 arg4_raw, s32 arg5_raw, f32 farg0, f32 farg1, f32 farg2)
@@ -706,7 +706,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
 
       if (var_r0 != 0)
       {
-        ((Fn80199894GlobalVTab *) fn_801B83A0())->Call(temp_r29, temp_r26, arg1);
+        ((Fn80199894GlobalVTab *) getArenaMaster())->Call(temp_r29, temp_r26, arg1);
       }
     }
   }

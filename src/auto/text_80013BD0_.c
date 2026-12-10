@@ -811,7 +811,7 @@ extern void fn_8001A1F4(s32, f32, f32, f32, f32);
 extern void fn_8001DF84(s32);
 extern s32 getOrdinalText(s32);
 extern s32 fn_80144F2C(void);
-extern void *fn_801B83A0(void);
+extern void *getArenaMaster(void);
 extern void fn_801D490C(void);
 extern void fn_801DF93C(s32);
 extern s32 fn_801E7E34(void);
@@ -845,7 +845,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
         virtual void v2();
         virtual void onRacerChanged();
     };
-    /* The arena-event master fn_801B83A0 hands out; slot 0xA8 is its "show me"
+    /* The arena-event master getArenaMaster hands out; slot 0xA8 is its "show me"
      * question, answered here instead of drawing the race readouts. */
     class ArenaMaster {
     public:
@@ -873,7 +873,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
         }
         overlay->racerIndex = gSession->racerIndex;
         if (fn_8026B0C0(gSession->playerIndex) != 0) {
-            obj = fn_801B83A0();
+            obj = getArenaMaster();
             if (((ArenaMaster *)obj)->v20() != 0) {
                 fn_801DF93C(gSession->playerIndex);
             }

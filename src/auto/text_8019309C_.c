@@ -941,7 +941,7 @@ static inline float Cross2D_80194324(float ax, float ay, float bx, float by) {
 }
 #pragma cplusplus on
 extern "C" int isTipsOverlayShown(void);
-extern "C" void *fn_801B83A0(void);
+extern "C" void *getArenaMaster(void);
 extern "C" void fn_80194324(void *arg0) {
     AIDriver *p = (AIDriver *)arg0;
     int flag;
@@ -971,7 +971,7 @@ extern "C" void fn_80194324(void *arg0) {
         }
         if (!flag) {
             if (p->stuckTimer >= limit) {
-                ((Vt_80194324 *)fn_801B83A0())->v41((void *)p->carIndex);
+                ((Vt_80194324 *)getArenaMaster())->v41((void *)p->carIndex);
                 p->stuckTimer = lbl_80562144;
             }
         }

@@ -25,7 +25,7 @@ extern s32 queuePlayerGameOverride(s32, s32);
 
 extern s32 fn_80128668(void);
 extern s32 hasArenaOverlay(void); /* nonzero while the arena overlay is active */
-extern void *fn_801B83A0(void); /* the global arena-event master object */
+extern void *getArenaMaster(void); /* the global arena-event master object */
 extern void *lbl_8055D350; /* session state: [7] player index, +0x10 time window, +0x30 HUD object */
 extern f32 lbl_8056011C; /* zero, pooled as a read-only float constant */
 extern s32 GetPlayerCarIndex(void);
@@ -692,10 +692,10 @@ extern "C" void updateCarImpairedStatus(void *playerState) {
         }
     } else {
         if (hasArenaOverlay() != 0) {
-            VTable *master = (VTable *)fn_801B83A0();
+            VTable *master = (VTable *)getArenaMaster();
             s32 answer = master->v23();
             if (answer != 0) {
-                VTable *master2 = (VTable *)fn_801B83A0();
+                VTable *master2 = (VTable *)getArenaMaster();
                 answer = master2->v21(((s32 *)lbl_8055D350)[7]);
                 s32 impaired = (answer == 0);
                 *(s8 *)((s8 *)playerState + 0x14) = impaired;
@@ -746,7 +746,7 @@ extern "C" void fn_80006254(s32 playerData, s32 eventParam) {
             virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
             virtual void f20(); virtual void f21(); virtual void f22(s32);
         };
-        void *master = fn_801B83A0();
+        void *master = getArenaMaster();
         ((MasterVTable *)master)->f22(eventParam);
     }
 }
@@ -1220,7 +1220,7 @@ extern "C" void fn_80006D9C(void) {
      * SessionState * instead moves it to r30 and the strings to r31, which is
      * not what the original does. */
     u8 *session;
-    /* The current mode's master object: fn_801B83A0 returns the instance
+    /* The current mode's master object: getArenaMaster returns the instance
      * fn_801B81E0 created for the running mode.  Only its slot-0xF8 hook is
      * called here, so the 60 slots before it are placeholders. */
     struct ModeMaster {
@@ -1256,7 +1256,7 @@ extern "C" void fn_80006D9C(void) {
     fn_80005C88();                        /* build the HUD overlay managers */
     fn_80011A5C(SESSION->playerCount);    /* the count shutdownGameManagers walks later */
     fn_8001DB54();
-    ((ModeMaster *)fn_801B83A0())->hook();
+    ((ModeMaster *)getArenaMaster())->hook();
     resetHudOverlays();                        /* the overlays to their starting state */
 }
 #pragma pop
@@ -1299,7 +1299,7 @@ extern void *memset(void *, int, unsigned int);
         virtual void v1() = 0;
         virtual void v2() = 0;
     };
-    /* The current mode's master object: fn_801B83A0 returns the instance
+    /* The current mode's master object: getArenaMaster returns the instance
      * fn_801B81E0 created for the running mode (a ZoneMaster in zone mode).
      * Only its slot-0xF8 hook is called here, so the slots before it are
      * placeholders. */
@@ -1369,7 +1369,7 @@ extern void *memset(void *, int, unsigned int);
     };
     void *manager;
 
-    ((ModeMaster *)fn_801B83A0())->hook();
+    ((ModeMaster *)getArenaMaster())->hook();
     cleanupRaceOverlays();
 
     {
@@ -1886,8 +1886,8 @@ extern "C" void drawContinuePrompt(void *object) {
      * prompt near the bottom-right of the screen: 132 left of the layout
      * box's right edge, 95 below its bottom edge -- a small backing first
      * (fn_8000FBE8), then the text at 0.6 scale. */
-    if (((ArenaEventMasterUi *)fn_801B83A0())->slot64() == 0) return;
-    if (((ArenaEventMasterUi *)fn_801B83A0())->slot68() == 0) return;
+    if (((ArenaEventMasterUi *)getArenaMaster())->slot64() == 0) return;
+    if (((ArenaEventMasterUi *)getArenaMaster())->slot68() == 0) return;
     if (((ArenaEventMasterUi *)object)->f12() != 0) return;
     xPos = fn_80011E44() - lbl_805601A0;
     yPos = lbl_805601A4 + fn_80011E60();

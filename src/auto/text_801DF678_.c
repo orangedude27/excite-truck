@@ -598,7 +598,7 @@ extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void dispatchBetaraceEvent(int, int, float);
 extern int fn_80009C84(void);
 extern float PSVECDotProduct(void *, void *);
-extern void *fn_801B83A0(void);
+extern void *getArenaMaster(void);
 extern double __fabs(double);
 extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, sCurrentGameTime;
 extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C68, lbl_80562C6C, lbl_80562C70, lbl_80562C74;
@@ -608,7 +608,7 @@ extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void dispatchBetaraceEvent(int, int, float);
 extern int fn_80009C84(void);
 extern float PSVECDotProduct(void *, void *);
-extern void *fn_801B83A0(void);
+extern void *getArenaMaster(void);
 extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, sCurrentGameTime;
 extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C68, lbl_80562C6C, lbl_80562C70, lbl_80562C74;
 #pragma push
@@ -724,7 +724,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
             }
         }
         if (changed != 0) {
-            FxIface *o = (FxIface *)fn_801B83A0();
+            FxIface *o = (FxIface *)getArenaMaster();
             o->notify(i, *(int *)(vehicle + 0x26A4));
         }
     }

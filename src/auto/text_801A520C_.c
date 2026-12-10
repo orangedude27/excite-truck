@@ -22,7 +22,7 @@ extern int gControllerConfig[];
 extern void claimWallContact(void *, unsigned int, void *, void *);
 extern void Abend_Log(const char *, ...);
 int fn_801E9E30(void *, int *, int *);
-void *fn_801B83A0(void);
+void *getArenaMaster(void);
 void fn_80265D3C(void *);
 void destroyCarObject(void *, int);
 void fn_80128668(void *);
@@ -246,7 +246,7 @@ extern "C" void checkTruckGroundContact(void *arg0) {
         *(int *)((char *)arg0 + 0x2700) = 0;
     }
     if (*(int *)((char *)arg0 + 0x2700) > 10) {
-        obj = fn_801B83A0();
+        obj = getArenaMaster();
         ((Obj *)obj)->f41(*(int *)((char *)arg0 + 0x1EC));
         *(int *)((char *)arg0 + 0x2700) = 0;
     }

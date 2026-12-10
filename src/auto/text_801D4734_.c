@@ -3296,7 +3296,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
     extern int getRecordPlayerCount(void);
     extern int fn_80139B5C(int, int);
     extern void *getDeitySlot(int);
-    extern void *fn_801B83A0(void);
+    extern void *getArenaMaster(void);
     extern char lbl_80339018[];
     extern char lbl_8055AD34;
     extern char lbl_8055AD40;
@@ -3304,7 +3304,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
     /* The 0x80-byte per-racer slot getDeitySlot returns: get() (vtable +0x8) hands
      * out the racer's property record, whose +0x4 int is the racer property. */
     struct DeitySlot { virtual void *v0(); virtual void *v1(); virtual void *get(); };
-    /* The arena-event master object fn_801B83A0 returns; run() (vtable +0xA8)
+    /* The arena-event master object getArenaMaster returns; run() (vtable +0xA8)
      * tells it that a racer is inside the kill bound. */
     struct ArenaEventMaster {
         virtual void v0();
@@ -3369,7 +3369,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
                 if (insideKillBound != 0) {
                     deitySlot = (DeitySlot *)getDeitySlot(objectIndex);
                     racerProperty = *(int *)((char *)deitySlot->get() + 4);
-                    arenaMaster = (ArenaEventMaster *)fn_801B83A0();
+                    arenaMaster = (ArenaEventMaster *)getArenaMaster();
                     arenaMaster->run(objectIndex, racerProperty);
                 }
                 ((void (*)(const char *, ...))Abend_Log)(

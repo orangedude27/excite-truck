@@ -247,7 +247,7 @@ extern "C" void fn_801B832C(void) {
     lbl_80436D08[7] = lbl_80562744;
 }
 #pragma cplusplus off
-void* fn_801B83A0(void) {
+void* getArenaMaster(void) {
     /* lbl_8055E744 is the global master object (the arena-event master), created
      * by fn_801B81E0 and cleared on shutdown; return it. */
     #define gGlobalObject lbl_8055E744

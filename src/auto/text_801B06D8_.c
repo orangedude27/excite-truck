@@ -3,7 +3,7 @@ extern void fn_8018AF04(void *);
 extern char lbl_80335A94[];
 extern s32 gFrameCount;
 typedef s32 M2C_UNK;
-extern void *fn_801B83A0(void);
+extern void *getArenaMaster(void);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern void *getSceneCallbackSingleton(void);
 extern void *operatorNew(s32, const char *);
@@ -880,7 +880,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                 *(s32 *)(state + 0x28) = 3;
                 fn_8018B0D0(resource, 3);
 
-                ((Manager *)fn_801B83A0())->complete(
+                ((Manager *)getArenaMaster())->complete(
                     *(s32 *)(state + 0x5C), *(s32 *)(state + 8));
 
                 fn_801CB55C(*(s32 *)(state + 0x60), *(s32 *)(state + 8));
@@ -1315,7 +1315,7 @@ extern "C" void fn_801B1B30(void *arg0) {
         temp_r3_8 = (*(s32 *)((char *)(arg0) + 0x14)) - 1;
         (*(s32 *)((char *)(arg0) + 0x14)) = (s32) (temp_r3_8 & ((s32) (-temp_r3_8 & ~temp_r3_8) >> 0x1F));
     }
-    object = (void *)fn_801B83A0();
+    object = (void *)getArenaMaster();
     if (((H *)object)->f55() != 0) {
         fn_801B14E4(arg0);
     }
@@ -1373,7 +1373,7 @@ extern s32 *fn_801769D8(u8);
 extern s32 operatorNewArray(s32, void *);
 extern void *constructNewArray(void *, void *, s32, s32);
 extern void *fn_800081F0(void);
-extern void *fn_801B83A0(void);
+extern void *getArenaMaster(void);
 extern void *fn_8013C9F4(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -1421,7 +1421,7 @@ extern void *fn_8013C9F4(s32);
             pool, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, slotCount);
     __AXFXGetLfoSinTable_801769CC();
     sDeitySlotCutoff = fn_800081F0();
-    manager = ((InitObject *)fn_801B83A0())->initialize();
+    manager = ((InitObject *)getArenaMaster())->initialize();
     sSubtaskManager = manager;
     if (manager == 0) {
         manager = fn_8013C9F4(0);

@@ -1602,7 +1602,7 @@ extern void fn_80190E6C(void);
 extern int fn_801C5B60(void);
 extern void fn_80196A9C(void);
 extern void fn_801C56AC(void);
-extern void **fn_801B83A0(void);
+extern void **getArenaMaster(void);
 extern void fn_801BEDA8(void *, void *, void *, void *, void *);
 extern void fn_80183E7C(void *);
 extern void fn_801ADB44(void *, void *);
@@ -1697,7 +1697,7 @@ void updateVehiclePhysics(void) {
     if (fn_801C5B60()) return;
     fn_80196A9C();
     fn_801C56AC();
-    r18 = fn_801B83A0();
+    r18 = getArenaMaster();
     ((void (*)(void *))(*(void ***)r18)[0xC8 / 4])(r18);
     frame.sp78 = 0;
     fn_801BEDA8(&frame.sp88, &frame.sp84, &frame.sp80, &frame.sp7c, &frame.sp78);
@@ -2320,7 +2320,7 @@ struct CarProgress {
     virtual void v1() {}
     virtual void *getRecord() { return 0; }
 };
-/* The arena-event master fn_801B83A0 returns (lbl_8055E744).  MWCC keeps two
+/* The arena-event master getArenaMaster returns (lbl_8055E744).  MWCC keeps two
  * reserved words above the first declared virtual, so slotCC is the vtable slot
  * at 0xCC, the master's answer about the car of a given element index. */
 struct ArenaMaster {
@@ -2355,7 +2355,7 @@ extern "C" int fn_80189BDC(void *truck) {
             }
         }
     }
-    void *amaster = (void *)fn_801B83A0();
+    void *amaster = (void *)getArenaMaster();
     return ((ArenaMaster *)amaster)->slotCC(*(int *)((char *)truck + 0x1EC));
 }
 #undef CAR_TAG_TRAILER
@@ -2368,7 +2368,7 @@ typedef float f32;
 extern int lbl_8055E918;
 extern f32 lbl_80561CD0;
 int fn_801C2BF8(int, f32 *);
-void **fn_801B83A0(void);
+void **getArenaMaster(void);
 int fn_801BF1B8(int, int);
 extern f32 lbl_80561CAC;
 #pragma dont_inline fn_80189C64

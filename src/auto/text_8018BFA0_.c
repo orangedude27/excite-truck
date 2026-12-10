@@ -1072,7 +1072,7 @@ void propagateForceAlongLinks(void *carBase, int boneIndex, float *force, int sk
 }
 #pragma pop
 #pragma cplusplus on
-extern "C" void *fn_801B83A0(void);
+extern "C" void *getArenaMaster(void);
 extern "C" int dispatchChallengeSubTask(int, int, int);
 extern "C" int resetSlipRecord(int);
 #pragma cplusplus reset
@@ -1082,7 +1082,7 @@ extern "C" void resetTruckSlipState(void *truck) {
     /* Reset this truck's slip/skid runtime state: notify the mode master and the
      * active challenge sub-task, reinit the truck's slip record in the effect
      * manager, and clear its cached slip fields, timers and racer-property id. */
-    /* The current game mode's master object (fn_801B83A0); slot 0xA4 is its
+    /* The current game mode's master object (getArenaMaster); slot 0xA4 is its
      * per-truck hook, called here while the truck's slip state is cleared. */
     class ModeMaster {
     public:
@@ -1106,7 +1106,7 @@ extern "C" void resetTruckSlipState(void *truck) {
     int deityRaw;
     register float zero;
     register float half;
-    master = (void *)fn_801B83A0();
+    master = (void *)getArenaMaster();
     ((ModeMaster *)master)->v39(truck);
     dispatchChallengeSubTask(0, *(int *)((char *)truck + 0x1EC), 0);
     resetSlipRecord(*(int *)((char *)truck + 0x1EC));

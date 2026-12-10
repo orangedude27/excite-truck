@@ -64,7 +64,7 @@ extern void DBPrintf_801797A8(const char *, ...);
 extern int fn_80190CD0(float, float, float);
 extern int fn_80190D38(float, float, float);
 extern int fn_80190E00(void *);
-extern void *fn_801B83A0(void);
+extern void *getArenaMaster(void);
 extern s32 fn_80190368(s32);
 extern s32 isTileClearAtPosition(void *);
 extern s32 fn_801796C4(void);
@@ -96,7 +96,7 @@ extern char lbl_80332E94[], lbl_80332EA0[];
 #pragma inline off(fn_8018FC38)
 #pragma cplusplus on
 extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
-extern "C" void *fn_801B83A0(void);
+extern "C" void *getArenaMaster(void);
 extern "C" unsigned char lbl_8055E522;
 extern "C" void *operatorNew(s32, const void *);
 extern "C" void fn_801912B4(void *);
@@ -109,7 +109,7 @@ extern "C" char lbl_80332E70[];
 extern "C" char lbl_80332E80[];
 extern "C" char lbl_8055A470[7];
 /* Builds the local player's car for a race.
- * The current game mode's master object (fn_801B83A0, one of the masters chosen by
+ * The current game mode's master object (getArenaMaster, one of the masters chosen by
  * fn_801B81E0 from the mode id in the session settings record) says which driver
  * object drives the car; when it has none, one is made here: an AI driver
  * ("AIDriver", fn_80134E90) for modes flagged 0x100 or for the 0x180201 mode,
@@ -186,7 +186,7 @@ extern "C" void createLocalPlayerCar(void) {
     void *session = __AXFXGetLfoSinTable_801769CC();
     void *hybrid;
     void *driver;
-    driver = (void *)((ModeMaster *)fn_801B83A0())->getDriver();
+    driver = (void *)((ModeMaster *)getArenaMaster())->getDriver();
     lbl_8055E522 = (unsigned char)((((unsigned int *)session)[1] >> 8) & 1);
     if (((unsigned int *)session)[1] == 0x180304) lbl_8055E522 = 0;
     if (driver == 0) {
@@ -849,7 +849,7 @@ extern "C" void fn_80190388(void *arg0)
         self[0x24] = 0;
     }
     sp8 = 0;
-    mgr = fn_801B83A0();
+    mgr = getArenaMaster();
     ret = ((ModeMaster *)mgr)->lookup(*(int *)(self + 0x1C), &sp8);
     if (ret != 0) {
         int flag = (sp8 == 0);
