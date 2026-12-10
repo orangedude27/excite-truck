@@ -297,19 +297,21 @@ void fn_8001BC28(void *record, s32 value) {
 
 #pragma push
 #pragma small_data off
-/* Initialize a resource/track record: store ids, resolve backing data and count, and cache a derived value. */
-void *initRecordValue(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *base = (u8 *)arg0;
-    s32 count;
-    *(s32 *)(base + 0) = arg1;
-    *(s32 *)(base + 0xC) = arg4;
-    *(s32 *)(base + 4) = arg2;
-    *(s32 *)(base + 8) = arg3;
-    count = getContestName(arg3);
-    if (count != 0) {
+/* Fill in one RecordValue: store the context/id/set/index, resolve the contest name
+ * for the record set, get (or create) its stat-record table, read the config node's
+ * value into the record, and cache the value stored for entryIndex. */
+void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s32 entryIndex) {
+    u8 *base = (u8 *)recordArg;
+    s32 contestName;
+    *(s32 *)(base + 0) = context;
+    *(s32 *)(base + 0xC) = entryIndex;
+    *(s32 *)(base + 4) = flags;
+    *(s32 *)(base + 8) = recordSet;
+    contestName = getContestName(recordSet);
+    if (contestName != 0) {
         *(void **)(base + 0x18) =
-            ((void *(*)(s32, s32, s32))ensureStatRecord)(*(s32 *)(base + 0), *(s32 *)(base + 4), count);
-        *(u8 *)(base + 0x10) = getConfigValue(*(s32 *)(base + 4), (const char *)count, base + 0x14);
+            ((void *(*)(s32, s32, s32))ensureStatRecord)(*(s32 *)(base + 0), *(s32 *)(base + 4), contestName);
+        *(u8 *)(base + 0x10) = getConfigValue(*(s32 *)(base + 4), (const char *)contestName, base + 0x14);
     } else {
         *(void **)(base + 0x18) = &gEmptyStatTableSentinel;
         *(u8 *)(base + 0x10) = 0;
@@ -317,7 +319,7 @@ void *initRecordValue(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     *(s32 *)(base + 0x1C) =
         *(s32 *)((u8 *)*(void **)(base + 0x18) + *(s32 *)(base + 0xC) * 0xC + 8);
     *(u8 *)(base + 0x20) = 0;
-    return arg0;
+    return recordArg;
 }
 #pragma pop
 s32 statValueIsSet(void *arg0) {
