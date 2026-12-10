@@ -2367,7 +2367,7 @@ void fn_8014E704(void) {
 
 extern void freeNewArrayBlock(s32);
 extern void *betamasterInstance;
-extern s32 lbl_80559F40;
+extern s32 sPuddleTag;
 #pragma cplusplus on
 extern "C" s32 fn_8014E708(s32 index) {
     struct BonusEntryObj {
@@ -2401,7 +2401,7 @@ void fn_8014E740(void *arg0, f32 arg1) {
     u32 zero;
     manager = betamasterInstance;
     if (manager != 0) {
-        puddleEntry = (void *)operatorNew(0x14, &lbl_80559F40);
+        puddleEntry = (void *)operatorNew(0x14, &sPuddleTag);
         if (puddleEntry != 0) {
             posX = *(f32 *)((u8 *)arg0 + 0);
             zero = 0;
@@ -6731,7 +6731,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
                 pos.y = fn_801EA0E8(sum.x, z);
                 pos.x = sum.x;
                 pos.z = z;
-                void *alloc = (void *)operatorNew(0x14, &lbl_80559F40);
+                void *alloc = (void *)operatorNew(0x14, &sPuddleTag);
                 if (alloc != 0) {
                     ((f32 *)alloc)[0] = pos.x;
                     ((f32 *)alloc)[1] = pos.y;
