@@ -179,7 +179,7 @@ public:
 // A frame-driven "player" over a list of records: mData (0x08) holds mCount
 // (0x0C) records of 0x38 bytes, starting 0x14 into the object (10 at most;
 // RingTracker_create builds one).  Each record starts with three s32 counters
-// (+0x00, +0x04, +0x08), an f32 at +0x0C and the f32 value fn_801589A8 reads
+// (+0x00, +0x04, +0x08), an f32 at +0x0C and the f32 value getScaledRecordValue reads
 // at +0x10.  The tail holds the progress a record must pass to play (0x24C),
 // the gain applied to its value (0x250), seconds since the last reset (0x258),
 // the three progress counters advanced by speed * one frame (0x25C, 0x260,
@@ -705,7 +705,7 @@ struct ValueObject {
 
 /* One 0x38-byte stunt record of a bonus tracker's table: loadBonusStuntTable loads it
    from a stunt value entry, fn_80158824 / fn_80158A84 clear it again, and
-   fn_801589A8 reads the points back out of it. */
+   getScaledRecordValue reads the points back out of it. */
 struct StuntRecord {
     s32 counter0;    /* 0x00: the three counters a played record keeps */
     s32 counter4;    /* 0x04 */
@@ -1587,7 +1587,7 @@ extern "C" void flushBonusTrackerIfProgress(void* player) {
 
 #pragma push
 #pragma processor 750
-extern "C" f32 fn_801589A8(Unk801577F0* self, s32 index) {
+extern "C" f32 getScaledRecordValue(Unk801577F0* self, s32 index) {
     /* Returns the record value for index, scaled by a 1x/2x factor when the
        AXFX LFO state flag 0x200000 and this object's enable flags (0x271/0x270)
        are set; returns 0 when the index is out of range or the flags are off. */
