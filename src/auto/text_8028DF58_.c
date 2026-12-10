@@ -105,7 +105,7 @@ extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
 extern void appendToList(void *, int);
 extern void noopPostCreateHook(int, int);
-extern float lbl_80564424;
+extern float sEmitFullSpread;
 extern void fn_8028FB98(void *, int, float *, float);
 extern float lbl_8055F738;
 extern unsigned char lbl_8055F73C;
@@ -447,9 +447,9 @@ void fn_8028E528(int emitter) {
 
 #pragma pop
 /* Emit particles from `emitter` at position `pos` around `basePos`, using the
- * full spread of 1.0 (lbl_80564424). A fixed-argument wrapper for fn_8028FB98. */
+ * full spread of 1.0 (sEmitFullSpread). A fixed-argument wrapper for fn_8028FB98. */
 void fn_8028E584(void *emitter, int pos, float *basePos) {
-    fn_8028FB98(emitter, pos, basePos, lbl_80564424);
+    fn_8028FB98(emitter, pos, basePos, sEmitFullSpread);
 }
 
 extern void fn_8028FAE4(void *, int, float *, float);
@@ -523,7 +523,7 @@ extern "C" void fn_8028E654(void *arg0, void *arg1) {
     };
     extern int fn_8028E594(void);
     extern char lbl_80348CE0[];
-    extern float lbl_80564420, lbl_80564424;
+    extern float lbl_80564420, sEmitFullSpread;
     extern int lbl_8055C8F0, lbl_8055C8F8, lbl_8055C900, lbl_8055C908, lbl_8055C910;
     register char *base = lbl_80348CE0;
     register Obj *obj = (Obj *)arg1;
@@ -567,7 +567,7 @@ extern "C" void fn_8028E654(void *arg0, void *arg1) {
     *(float *)(out + 0x5C) = (float)obj->v28(base + 0x15C, lbl_80564420);
     *(float *)(out + 0x78) = (float)obj->v28(base + 0x16C, lbl_80564420);
     *(float *)(out + 0x7C) = (float)obj->v28(base + 0x17C, lbl_80564420);
-    *(float *)(out + 0x3C) = (float)obj->v28(base + 0x190, lbl_80564424);
+    *(float *)(out + 0x3C) = (float)obj->v28(base + 0x190, sEmitFullSpread);
     *(float *)(out + 0x40) = (float)obj->v28(base + 0x1A0, lbl_80564420);
     if (obj->vC(base + 0x1AC) != 0 || obj->vC(base + 0x1B8) != 0) {
         float v = (float)obj->v28(base + 0x1AC, lbl_80564420);
@@ -1024,14 +1024,14 @@ void *__dt__Q34nw4r2ef6EffectFv_8028F5A8(void *effect, int shouldDelete) {
 }
 
 extern double fn_8002EFB4(double, double);
-extern float lbl_80564424, lbl_80564430, lbl_80564434, lbl_80564438;
+extern float sEmitFullSpread, lbl_80564430, lbl_80564434, lbl_80564438;
 extern double lbl_80564428;
 #pragma push
 #pragma processor 750
 void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
 {
   extern double fn_8002EFB4(double, double);
-  extern float lbl_80564424;
+  extern float sEmitFullSpread;
   extern float lbl_80564430;
   extern float lbl_80564434;
   extern float lbl_80564438;
@@ -1058,23 +1058,23 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
       if (1)
       {
       }
-      x = lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424));
+      x = sEmitFullSpread - ((((lbl_80564434 * d) / lbl_80564430) - sEmitFullSpread) * (((lbl_80564434 * d) / lbl_80564430) - sEmitFullSpread));
     }
   }
   else
   {
     d = -d;
-    x = -(lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424)));
+    x = -(sEmitFullSpread - ((((lbl_80564434 * d) / lbl_80564430) - sEmitFullSpread) * (((lbl_80564434 * d) / lbl_80564430) - sEmitFullSpread)));
   }
   d2 = (bits.f = ((float) fn_8002EFB4(lbl_80564438 + angle, 6.283185307179586)) - lbl_80564430);
   if (!((bits.u & 0xFFFFFFFFFFFFFFFFu) & 0x80000000))
   {
-    y = lbl_80564424 - ((((lbl_80564434 * d2) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d2) / lbl_80564430) - lbl_80564424));
+    y = sEmitFullSpread - ((((lbl_80564434 * d2) / lbl_80564430) - sEmitFullSpread) * (((lbl_80564434 * d2) / lbl_80564430) - sEmitFullSpread));
   }
   else
   {
     d2 = -d2;
-    y = -(lbl_80564424 - ((((lbl_80564434 * d2) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d2) / lbl_80564430) - lbl_80564424)));
+    y = -(sEmitFullSpread - ((((lbl_80564434 * d2) / lbl_80564430) - sEmitFullSpread) * (((lbl_80564434 * d2) / lbl_80564430) - sEmitFullSpread)));
   }
   a = matrix[0][0];
   b = matrix[1][0];
@@ -1148,8 +1148,8 @@ void advanceEmitterPlayback(int playbackState, float timeNow) {
     float threshold;
     int cursor, activeCount, totalCount, i, j;
 
-    if (*phase >= lbl_80564424 - s_floatEpsilon) {
-        *phase = *phase - lbl_80564424;
+    if (*phase >= sEmitFullSpread - s_floatEpsilon) {
+        *phase = *phase - sEmitFullSpread;
     }
     cursor = *(int *)(p + 0x90);
     *phase = *phase + *(float *)(p + 0xC);
@@ -1248,7 +1248,7 @@ void fn_8028FAE4(void *emitter, int posA, float *basePos, float angle) {
         computeEmitPosition(generatedPos, basePos,
                     (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
-                    *(float *)((char *)emitter + 0x28), lbl_80564424);
+                    *(float *)((char *)emitter + 0x28), sEmitFullSpread);
         appendParticleEntry(emitter, posA, generatedPos, lbl_80564420, angle);
     }
 }
@@ -1263,7 +1263,7 @@ void fn_8028FAE4(void *emitter, int posA, float *basePos, float angle) {
  * fields, scaled by `spread`, and forward it with appendParticleEntry. */
 void fn_8028FB98(void *emitter, int posA, float *basePos, float spread) {
     extern void appendParticleEntry(void *, int, float *, float, float);
-    extern float lbl_80564424;
+    extern float sEmitFullSpread;
     extern float s_floatEpsilon;
     extern float lbl_80564420;
     float generatedPos[2];
@@ -1278,7 +1278,7 @@ void fn_8028FB98(void *emitter, int posA, float *basePos, float spread) {
                     (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
                     *(float *)((char *)emitter + 0x28), spread);
-        appendParticleEntry(emitter, posA, generatedPos, lbl_80564420, lbl_80564424);
+        appendParticleEntry(emitter, posA, generatedPos, lbl_80564420, sEmitFullSpread);
     }
 }
 
@@ -1304,11 +1304,11 @@ void emitJitteredEffectEntry(void *emitter, int param, float *basePos, float ang
     if (shouldEmit != 0) {
         computeEmitPosition(pos, basePos, (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
-                    *(float *)((char *)emitter + 0x28), lbl_80564424);
+                    *(float *)((char *)emitter + 0x28), sEmitFullSpread);
         range = *(float *)((char *)emitter + 0x2C);
         appendParticleEntry(emitter, param, pos,
                     angleOffset + randFloatBetween(-range, range),
-                    lbl_80564424);
+                    sEmitFullSpread);
     }
 }
 #pragma scheduling on
@@ -1372,7 +1372,7 @@ void initEffectFromArgs(void *effectOut, void *createArgs, int unused) {
 
     period = args->period;
     effect = (EfEffect *)effectOut;
-    invPeriod = lbl_80564424;
+    invPeriod = sEmitFullSpread;
     mode = args->mode;
     invPeriod = invPeriod / period;
     emitterCount = args->emitterCount;
@@ -1457,7 +1457,7 @@ void initEffectFromArgs(void *effectOut, void *createArgs, int unused) {
     }
     {
         float temp = effect->blend;
-        float clamped = (lbl_80564424 < temp) ? lbl_80564424 : temp;
+        float clamped = (sEmitFullSpread < temp) ? sEmitFullSpread : temp;
         clamped = (clamped > lbl_80564420) ? clamped : lbl_80564420;
         effect->blend = clamped;
     }
@@ -1528,7 +1528,7 @@ void appendParticleEntry(void *emitterPtr, int basePosAddr, float *generatedPos,
     emitter->tail = (emitter->tail + 1) % emitter->cap;
 }
 #pragma cplusplus reset
-extern float lbl_80564424, lbl_80564448, lbl_8056444C, lbl_80564450, lbl_80564454, lbl_80564458;
+extern float sEmitFullSpread, lbl_80564448, lbl_8056444C, lbl_80564450, lbl_80564454, lbl_80564458;
 extern float lbl_8056445C;
 typedef struct { float x, y, z; unsigned int color; float u, v; } EfVtx;
 typedef struct { float m[9]; } EfMtx3;
@@ -1589,7 +1589,7 @@ void fn_80290160(void *arg0, void *arg1, void *arg2, float farg0)
   h = g * f;
   i = *((volatile float *) (&lbl_80564450));
   j = e * d;
-  k = *((volatile float *) (&lbl_80564424));
+  k = *((volatile float *) (&sEmitFullSpread));
   l = f * d;
   m = h * d;
   n = *((volatile float *) (((char *) arg0) + 0x30));
@@ -1843,7 +1843,7 @@ int __repair_phase_g;
 
   buf.count = 0;
   half = lbl_8056444C;
-  c1 = lbl_80564424;
+  c1 = sEmitFullSpread;
   c0 = lbl_80564420;
   c255 = lbl_8056445C;
   p = (char *) arg1;
@@ -2016,7 +2016,7 @@ void fn_80290FC4(void *arg0, void *arg1, int arg2)
     buf.idx[(i * 6) + 5] = (i * 4) + 3;
   }
 
-  k2 = lbl_80564424;
+  k2 = sEmitFullSpread;
   k1 = lbl_8056444C;
   k7 = lbl_80564468;
   k6 = lbl_80564464;
