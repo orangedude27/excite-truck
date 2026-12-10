@@ -152,7 +152,7 @@ extern s32 decodeBase64(void*, s32, const char*);
 __declspec(section ".sdata") extern char lbl_80559B24[7]; /* "%f, %f" */
 __declspec(section ".sdata") extern char lbl_80559B2C[], lbl_80559B38[], lbl_80559B40[], lbl_80559B48[];
 extern char lbl_8032B818[]; /* "Bad vector value \"%s\" for \"%s\" i" */
-extern char lbl_8032B840[]; /* "Bad real64 value \"%s\" for \"%s\" i" */
+extern char strBadReal64Value[]; /* "Bad real64 value \"%s\" for \"%s\" i" */
 #pragma push
 #pragma scheduling invalid_target
 /* Non-PC stub: logs "Attempt to call ValueFileLoadHumanReadable() from
@@ -827,7 +827,7 @@ extern "C" float getFloatProperty(void *arg0, s32 arg1) {
         p[0] = p[3]; p[3] = t0;
         p[1] = p[2]; p[2] = t1;
     } else {
-        Abend_Panic(lbl_8032B840, (long)name, arg1, ((Dummy*)arg0)->f0());
+        Abend_Panic(strBadReal64Value, (long)name, arg1, ((Dummy*)arg0)->f0());
     }
     return value;
 }
@@ -1098,6 +1098,6 @@ s32 fn_80132E34(s32 object, s32 deleteFlag) {
 
 extern void Abend_Panic(const char*, ...);
 extern char lbl_80559B24[];
-extern char lbl_8032B818[], lbl_8032B840[];
+extern char lbl_8032B818[], strBadReal64Value[];
 typedef struct { void** vtable; } Unk80132BD0;
 
