@@ -1073,13 +1073,13 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
 }
 static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStringInt20 *settings, int lapId, const char *base) {
     if (settings) {
-        group->pad[1] = settings->v20(&sMStr, lapId);
-        group->pad[2] = settings->v20(&sFlagStr, 10);
+        group->cfg.mode = settings->v20(&sMStr, lapId);
+        group->cfg.flag = settings->v20(&sFlagStr, 10);
     } else {
-        group->pad[1] = lapId;
-        group->pad[2] = 10;
+        group->cfg.mode = lapId;
+        group->cfg.flag = 10;
     }
-    group->pad[2] = (s32)((f32)group->pad[2] * getDifficultySettingFloat(base + 0x200));
+    group->cfg.flag = (s32)((f32)group->cfg.flag * getDifficultySettingFloat(base + 0x200));
 }
 static inline void allocPathData_8013D8D0(PathData *data, int n, const char *tag) {
     data->count = n;
