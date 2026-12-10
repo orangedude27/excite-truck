@@ -953,34 +953,10 @@ extern float randFloatInRange(int, float, float);
 #pragma processor 750
 #pragma scheduling invalid_target
 void computeEmitPosition(float *arg0, const float *arg1, const float *arg2, const float *arg3, float farg0, float farg1) {
-    float t0 = arg2[0];
-    float h0 = randFloatInRange(0, -t0, t0);
-    float a0 = arg1[0];
-    float c0 = arg3[0];
-    float n1 = arg2[1];
-    float x = a0 * c0 + farg1 * h0;
-    float h1;
-    float a1;
-    float c1;
-    float n2;
-    float y;
-    float h2;
-    float a2;
-    float c2;
-    float z;
-    arg0[0] = x;
-    h1 = randFloatInRange(0, -n1, n1);
-    a1 = arg1[1];
-    c1 = arg3[1];
-    n2 = arg2[2];
-    y = a1 * c1 + farg1 * h1;
-    arg0[1] = y;
-    h2 = randFloatInRange(0, -n2, n2);
-    a2 = arg1[2];
-    c2 = arg3[2];
-    z = a2 * c2 + farg1 * h2;
+    arg0[0] = arg1[0] * arg3[0] + farg1 * randFloatInRange(0, -arg2[0], arg2[0]);
+    arg0[1] = arg1[1] * arg3[1] + farg1 * randFloatInRange(0, -arg2[1], arg2[1]);
+    arg0[2] = arg1[2] * arg3[2] + farg1 * randFloatInRange(0, -arg2[2], arg2[2]);
     arg0[1] += farg1 * farg0;
-    arg0[2] = z;
 }
 #pragma scheduling on
 #pragma pop
