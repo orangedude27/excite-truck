@@ -958,7 +958,7 @@ void drFreeTexture(void *texObj) {
      * free its two CLUT allocations and its slot/resource handle, then clear it
      * from whichever of the three cached active-texture slots points at it. */
     if (tex->bindCount != 0 &&
-        (unsigned int)(gGxPrevDrawSyncCount - tex->lastBoundFrame) >= 0xFFFFFF00U) {
+        (unsigned int)(gGxPrevDrawSyncCount - tex->lastBoundFrame) >= DRTEX_RECENT_BIND_AGE) {
         gxDrawSyncAlarm();
     }
     if (tex->rgbClut != 0) {
