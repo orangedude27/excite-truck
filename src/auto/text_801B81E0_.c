@@ -12,7 +12,7 @@ extern int createArenaMaster(void *);
 extern void initContestEntryList(void);
 extern char sNullAmaster[];
 extern char sDamageFactor[];
-extern char lbl_8033678C[];
+extern char nullAmasterVtable[];
 extern float damageFactor;
 extern char arenaEventActive;
 extern int arenaEventId;
@@ -96,7 +96,7 @@ struct Dummy_801B8318 {
               /* The arena-event "master" object gArenaMaster points at.  initArenaEvent picks it
  * by the arena event id at +0x3E8: createArenaMaster builds a ZoneMaster (0x180201) or
  * one of the other event masters, and an event that needs none gets the
- * "null_amaster" null object with the empty vtable lbl_8033678C.  MWCC keeps two
+ * "null_amaster" null object with the empty vtable nullAmasterVtable.  MWCC keeps two
  * empty words (offset-to-top, type info) ahead of the first method, so d0 is the
  * slot at vtable+0x08 (the destructor) and d8 the one at vtable+0x28. */
 typedef struct ArenaMaster Dummy_801B851C; /* the old placeholder name */
@@ -206,7 +206,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     } else {
         void *object = operatorNew(4, sNullAmaster);
         if (object != 0) {
-            *((char **)object) = lbl_8033678C;
+            *((char **)object) = nullAmasterVtable;
         }
         gArenaMaster = object;
     }
@@ -802,7 +802,7 @@ int fn_801B8A8C(int object, int deleteFlag) {
 /* Default boolean method for the arena-event master: reports true (1). */
 int fn_801B8ACC(void) { return 1; }
 
-/* Null arena-event master ("null_amaster", vtable lbl_8033678C slot +0x10):
+/* Null arena-event master ("null_amaster", vtable nullAmasterVtable slot +0x10):
  * no-op virtual method. */
 void fn_801B8AD4(void) {
 
@@ -812,14 +812,14 @@ void fn_801B8AD8(void) {
     /* No-op stub. */
 }
 
-/* Null arena-event master virtual method (lbl_8033678C slot +0x20): reports true (1). */
+/* Null arena-event master virtual method (nullAmasterVtable slot +0x20): reports true (1). */
 int fn_801B8ADC(void) { return 1; }
 
-/* Null arena-event master virtual method (vtable lbl_8033678C slot +0x24).
+/* Null arena-event master virtual method (vtable nullAmasterVtable slot +0x24).
  * The "null_amaster" has no event data, so it reports a zero/false status. */
 int fn_801B8AE4(void) { return 0; }
 
-/* Null arena-event master virtual method (vtable lbl_8033678C): no-op. */
+/* Null arena-event master virtual method (vtable nullAmasterVtable): no-op. */
 void fn_801B8AEC(void) {
 
 }
@@ -867,17 +867,17 @@ int fn_801B8B08(void) {
 }
 
 /* Default "yes" method of the arena-event master ("amaster") classes: reports 1
- * without reading the object.  The "null_amaster" (vtable lbl_8033678C) uses
+ * without reading the object.  The "null_amaster" (vtable nullAmasterVtable) uses
  * the same one-instruction shape for its slots +0x28 / +0x2C (fn_801B8B40 and
  * fn_801B8B48), where the real event masters answer with fn_801B8A20 and
  * fn_801B8A44. */
 int fn_801B8B38(void) { return 1; }
 
-/* Null arena-event master virtual method ("null_amaster" vtable lbl_8033678C,
+/* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
  * slot +0x28): reports true (1) as its default boolean result. */
 int fn_801B8B40(void) { return 1; }
 
-/* Null arena-event master virtual method ("null_amaster" vtable lbl_8033678C,
+/* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
  * slot +0x2C): reports true (1) as its default boolean result. */
 int fn_801B8B48(void) { return 1; }
 
