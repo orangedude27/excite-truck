@@ -1318,10 +1318,10 @@ void fn_801F1AD0(void *arg0) {
 #undef obj
 }
 
+#pragma dont_inline off
 void copyTransformFields(void);
 int fn_801F1848(void);
 
-#pragma scheduling invalid_target
 void fn_801F1B1C(void *arg0, void *arg1) {
     float v17;
     unsigned char flag;
