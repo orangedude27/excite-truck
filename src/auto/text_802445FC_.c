@@ -120,7 +120,7 @@ void fn_802447C4(void *fadeState) {
 }
 
 #pragma scheduling invalid_target
-void fn_802447FC(void *fadeState) {
+void updateRaceMusicFade(void *fadeState) {
     /* Advance a race music fade-out: +0x20 is the fade start time (ms), +0x24
      * its duration, +0x28 the starting volume. Scale that volume by a linear
      * factor falling from 1 to 0 over the duration, set the player music volume,
