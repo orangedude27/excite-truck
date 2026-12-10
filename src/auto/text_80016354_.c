@@ -912,29 +912,29 @@ void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotReco
 /* 'Drvr' resource callback: clear the 0x960-byte sVehicleSlotTable, then for every
  * vehicle in sVehicleList that is not borrowing another vehicle's data (flags +0xA0
  * bit 2), fill its four slot color records via getVehicleSlotRecord/fillVehicleSlotColor. */
-void refreshVehicleSlotColors(void) {
-    int entryOffset;
-    int entryIndex;
+/* Clear the vehicle slot color table, then refill slot colors for every non-borrowing vehicle in the driver list. */ void refreshVehicleSlotColors(void) {
+    int offset;
+    int count;
     void *entry;
-    int slotIndex;
+    int slot;
 
     memset(sVehicleSlotTable, 0, 0x960);
-    entryIndex = 0;
-    entryOffset = 0;
+    count = 0;
+    offset = 0;
     goto loop_test;
 loop_body:
-    entry = sVehicleList + entryOffset;
+    entry = sVehicleList + offset;
     if ((*(int *)((char *)entry + 0xA0) & 2) == 0) {
-        slotIndex = 0;
+        slot = 0;
         do {
-            fillVehicleSlotColor(entry, slotIndex, getVehicleSlotRecord(entry, slotIndex));
-            slotIndex++;
-        } while (slotIndex < 4);
+            fillVehicleSlotColor(entry, slot, getVehicleSlotRecord(entry, slot));
+            slot++;
+        } while (slot < 4);
     }
-    entryOffset += 0xA8;
-    entryIndex++;
+    offset += 0xA8;
+    count++;
 loop_test:
-    if (entryIndex < (int)sVehicleCount) {
+    if (count < (int)sVehicleCount) {
         goto loop_body;
     }
 }
