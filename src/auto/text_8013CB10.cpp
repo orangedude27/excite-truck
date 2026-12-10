@@ -1092,14 +1092,10 @@ static inline void allocPathData_8013D8D0(PathData *data, int n, const char *tag
 #pragma dont_inline off
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     PathData *data = (PathData *)out;
-    int n = fn_8013DDD4((TObjC *)document, (const char *)zoneHudLayout + 0x1a8);
-    data->count = n;
-    data->groups = (PathGroup *)constructNewArray(
-        operatorNewArray(n * 0x14 + 0x10, (const char *)zoneHudLayout + 0x1b4),
-        0,
-        (void (*)())fn_8013E33C,
-        0x14,
-        n
+    allocPathData_8013D8D0(
+        data,
+        fn_8013DDD4((TObjC *)document, (const char *)zoneHudLayout + 0x1a8),
+        (const char *)zoneHudLayout + 0x1b4
     );
     const char *base = (const char *)zoneHudLayout;
     int index = 0;
