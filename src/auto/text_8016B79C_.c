@@ -3455,21 +3455,21 @@ public:
  * virtual callback; otherwise fire it only when the flag at +0xB4 is set, and evaluate
  * the effect timeline stored at +0xB8 when one is assigned. Show the continue menu while
  * the object is still active, then return 1 unless its state at +0xAC equals 4. */
-extern "C" u32 updateDeadlineCallbackState(const void *self) {
-    s32 status;
-    const u8 *bytes = (const u8 *)self;
-    if ((sCurrentGameTime - *(const f32 *)(bytes + 0xA0)) < 2.25f) {
+/* Fire the countdown object's virtual callback when its deadline (+0xA0) is under 2.25s away (else only if the +0xB4 flag is set, plus its +0xB8 effect timeline), show the continue menu while active, and return 1 unless its +0xAC state equals 4. */ extern "C" u32 updateDeadlineCallbackState(const void *self) {
+    s32 stateValue;
+    const u8 *objBytes = (const u8 *)self;
+    if ((sCurrentGameTime - *(const f32 *)(objBytes + 0xA0)) < 2.25f) {
         ((CountdownObject *)(void *)self)->callback();
     } else {
-        if (*(const u8 *)(bytes + 0xB4) != 0)
+        if (*(const u8 *)(objBytes + 0xB4) != 0)
             ((CountdownObject *)(void *)self)->callback();
-        if (*(const s32 *)(bytes + 0xB8) != 0)
-            applyEffectTimeline(*(const s32 *)(bytes + 0xB8), 0);
+        if (*(const s32 *)(objBytes + 0xB8) != 0)
+            applyEffectTimeline(*(const s32 *)(objBytes + 0xB8), 0);
     }
     if (((CountdownObject *)(void *)self)->isActive() != 0)
         showContinueMenu();
-    status = *(const s32 *)(bytes + 0xAC);
-    return (u32)((4 - status) | (status - 4)) >> 31;
+    stateValue = *(const s32 *)(objBytes + 0xAC);
+    return (u32)((4 - stateValue) | (stateValue - 4)) >> 31;
 }
 #pragma cplusplus reset
 
