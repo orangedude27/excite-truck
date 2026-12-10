@@ -157,7 +157,7 @@ extern void fn_800218F8(void);
 extern u32 lbl_8055890C;
 extern u32 lbl_802FAFA0[];
 extern char lbl_8034EC58[];
-extern const char lbl_802FAFD4[];
+extern const char interludeOptionName[];
 DECL_SECTION(".sdata") extern const char lbl_80558910[];
 extern u8 lbl_8055F63C;
 extern const char kDirectToTrackMenuName[];
@@ -260,12 +260,12 @@ extern int fn_80028F94(char*, const char*, int);
 
 /* Names for scanBootArguments's globals (the project can't rename the game's symbols yet, so they are
  * aliased here; read_data on each address shows the string it holds):
- *   lbl_802FAFD4  .data  "interlude" - boot option name, written "-interlude" or "/interlude"
+ *   interludeOptionName  .data  "interlude" - boot option name, written "-interlude" or "/interlude"
  *   lbl_80558910  .sdata "res:"      - resource-path prefix, compared for but never used
  *   lbl_8055F63C  .sbss              - boot flag, set to 1 once the interlude option was given
  * fn_800199B8 walks the option-name table at lbl_802FD528 (name, flag, handler) over the argument
  * string and ORs the flags of the options it finds into lbl_8055D5A0. */
-#define INTERLUDE_OPT_NAME lbl_802FAFD4
+#define INTERLUDE_OPT_NAME interludeOptionName
 #define INTERLUDE_OPT_LEN 9 /* strlen("interlude") */
 #define RES_PATH_PREFIX lbl_80558910
 #define RES_PATH_PREFIX_LEN 4 /* strlen("res:") */
