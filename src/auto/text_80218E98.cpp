@@ -617,7 +617,7 @@ extern "C" s32 lbl_8055FBDC;
 extern f32 lbl_80563500;
 
 /* Save the drawing object's clip rectangle -- the four words left/top/right/bottom
- * at +0x14 -- into the caller's savedRect buffer (fn_80218EBC restores it). */
+ * at +0x14 -- into the caller's savedRect buffer (restoreCanvasClipRect restores it). */
 extern "C" void saveCanvasClipRect(void *obj, void *savedRect) {
     s32 bottom, right, top, left;
     volatile s32 *clip = (volatile s32 *)((u8 *)obj + 0x14);
@@ -632,7 +632,7 @@ extern "C" void saveCanvasClipRect(void *obj, void *savedRect) {
     save[3] = bottom;
 }
 
-extern "C" void fn_80218EBC(void *drawObj, void *savedRect) {
+extern "C" void restoreCanvasClipRect(void *drawObj, void *savedRect) {
     /* Restore a drawing object's clip rectangle (the four s32 words at +0x14) from a saved buffer; inverse of saveCanvasClipRect. */
     s32 bottom, right, top, left;
     volatile s32 *src = (volatile s32 *)savedRect;
@@ -649,7 +649,7 @@ extern "C" void fn_80218EBC(void *drawObj, void *savedRect) {
 
 /* Clip the drawing object's rectangle to the one given: the object keeps only the part
  * it shares with (left, top, right, bottom) -- the later of the two left and top edges,
- * the earlier of the two right and bottom ones. saveCanvasClipRect and fn_80218EBC save and
+ * the earlier of the two right and bottom ones. saveCanvasClipRect and restoreCanvasClipRect save and
  * restore these same four words around a clipped draw. */
 extern "C" void fn_80218EE0(void *arg0, s32 left, s32 top, s32 right, s32 bottom) {
     /* the object's clip rectangle, the four words at +0x14 */
@@ -9510,13 +9510,13 @@ extern "C" void clipImageHalvesHorizontal(s32 arg0, s32 arg1, s32 arg2, s32 arg3
     halfRounded += (u32)arg4;
     midX = arg2 + ((s32)halfRounded >> 1);
     fn_80218EE0((void *)arg0, arg2, arg3, midX, arg3 + imageHeight);
-    fn_80218EBC((void *)arg0, &savedRect);
+    restoreCanvasClipRect((void *)arg0, &savedRect);
     fn_80218EE0((void *)arg0, midX, arg3, arg2 + arg4, arg3 + imageHeight);
-    fn_80218EBC((void *)arg0, &savedRect);
+    restoreCanvasClipRect((void *)arg0, &savedRect);
 }
 
 extern "C" void saveCanvasClipRect(void *, void *);
-extern "C" void fn_80218EBC(void *, void *);
+extern "C" void restoreCanvasClipRect(void *, void *);
 extern "C" void fn_80218EE0(void *, s32, s32, s32, s32);
 /* Switch to the canvas, then intersect its clip rect with the top and bottom halves of the image region at (x,y) of size width x height (split at half of height), saving/restoring the clip around each piece; the ROM keeps no draw call, so only the canvas switch persists. */ extern "C" void clipImageHalvesVertical(s32 canvas, s32 image, s32 x, s32 y, s32 height, s32 unused) {
     /* Draw an image in two clipped pieces split vertically at the midpoint of arg4, saving/restoring the draw rectangle around each piece. */
@@ -9534,9 +9534,9 @@ extern "C" void fn_80218EE0(void *, s32, s32, s32, s32);
     halfRounded += (u32)height;
     midY = y + ((s32)halfRounded >> 1);
     fn_80218EE0((void *)canvas, x, y, x + imageHeight, midY);
-    fn_80218EBC((void *)canvas, &savedRect);
+    restoreCanvasClipRect((void *)canvas, &savedRect);
     fn_80218EE0((void *)canvas, x, midY, x + imageWidth, y + height);
-    fn_80218EBC((void *)canvas, &savedRect);
+    restoreCanvasClipRect((void *)canvas, &savedRect);
 }
 
 /* Pack a screen-grid position into a unique element id (1000 columns per row). */
