@@ -919,36 +919,41 @@ extern float sound3DDefaultRadius;
 extern char sound3DVtable;
 __declspec(section ".rodata") extern char sound3DVtable;
 #pragma scheduling invalid_target
-extern "C" void *initSound3D(void *arg0, int arg1, int arg2, int arg3, int arg4) {
-    /* Initialize sound object: set vtable/default fields, acquire sound handle, and cache its value. */
-    ObjIface80207218 *soundHandle;
+#undef initSoundBase
+extern "C" void *initSound3D(void *object, int soundName, int soundClass, int position, int velocity) {
+    /* Sound3D constructor: run the shared sound-base init, install the Sound3D
+     * vtable and defaults (radius, position/velocity pointers), ask the sound
+     * manager for a voice, register the object with the manager, and cache the
+     * voice's initial value. */
+    ObjIface80207218 *voice;
     float value;
-    float defaultRadius;
+    float radius;
     void *vtable;
 
-    initSoundBase();
+    initSoundBase(object, soundName, soundClass);
     value = *(volatile float *)&lbl_805631FC;
     vtable = &sound3DVtable;
-    defaultRadius = *(volatile float *)&sound3DDefaultRadius;
-    *(volatile void **)arg0 = vtable;
-    *(float *)((char *)arg0 + 0x68) = value;
-    *(float *)((char *)arg0 + 0x6C) = defaultRadius;
-    *(char *)((char *)arg0 + 0x64) = 1;
-    *(int *)((char *)arg0 + 0x70) = arg3;
-    *(int *)((char *)arg0 + 0x74) = arg4;
-    soundHandle = (ObjIface80207218 *)SoundMgr_playSoundStub(lbl_8055ED80, arg1, arg2, value);
-    *(ObjIface80207218 **)((char *)arg0 + 0xC) = soundHandle;
-    if (soundHandle != 0)
-        SoundMgr_registerSoundStub(lbl_8055ED80, arg0);
-    soundHandle = *(ObjIface80207218 **)((char *)arg0 + 0xC);
-    if (soundHandle != 0)
-        value = soundHandle->get();
+    radius = *(volatile float *)&sound3DDefaultRadius;
+    *(volatile void **)object = vtable;
+    *(float *)((char *)object + 0x68) = value;
+    *(float *)((char *)object + 0x6C) = radius;
+    *(char *)((char *)object + 0x64) = 1;
+    *(int *)((char *)object + 0x70) = position;
+    *(int *)((char *)object + 0x74) = velocity;
+    voice = (ObjIface80207218 *)SoundMgr_playSoundStub(lbl_8055ED80, soundName, soundClass, value);
+    *(ObjIface80207218 **)((char *)object + 0xC) = voice;
+    if (voice != 0)
+        SoundMgr_registerSoundStub(lbl_8055ED80, object);
+    voice = *(ObjIface80207218 **)((char *)object + 0xC);
+    if (voice != 0)
+        value = voice->get();
     else
         value = lbl_805631FC;
-    *(float *)((char *)arg0 + 0x24) = value;
-    return arg0;
+    *(float *)((char *)object + 0x24) = value;
+    return object;
 }
 #pragma scheduling on
+#define initSoundBase() initSoundBase(arg0, arg1, arg2)
 #define SOUND_DEFAULT_VALUE lbl_805631FC  /* .sdata2: pooled 0.0f, default for sound parameters */
 extern "C" f32 fn_802072DC(void) {
     /* Return the shared default sound-parameter value (0.0f). */
