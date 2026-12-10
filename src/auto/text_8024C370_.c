@@ -82,7 +82,9 @@ void *fn_8024C3FC(void *object, int deleteFlag) {
 #pragma scheduling 603
 __declspec(section ".sdata") extern char fmt_percent_s[];
 void refreshIdentSlotDisplay(void) {
-    /* Refresh per-slot name/state arrays from slot info and the currently selected slot. */
+    /* Rebuild the menu's slot display: copy each of the 4 IdentInfo slot names into
+     * gIdentSlotNames, and set gIdentSlotStates to 2 for the selected slot when it is
+     * active, 1 for the selected slot otherwise, and 0 for every other slot. */
     char *nameBuf = gIdentSlotNames;
     int *stateBuf = gIdentSlotStates;
     int slot = 0;
