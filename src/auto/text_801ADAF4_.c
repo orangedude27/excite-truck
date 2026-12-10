@@ -58,9 +58,9 @@ static inline void xf(f32 *out, f32 *in, u8 *m) {
         out[1] = o1;
         out[2] = o2;
     } else {
-        out[0] = F(m, 0x54) * in[2] + (F(m, 0x48) * in[1] + F(m, 0x3C) * in[0]);
-        out[1] = F(m, 0x58) * in[2] + (F(m, 0x4C) * in[1] + F(m, 0x40) * in[0]);
-        out[2] = F(m, 0x5C) * in[2] + (F(m, 0x50) * in[1] + F(m, 0x44) * in[0]);
+        out[0] = in[2] * F(m, 0x54) + (in[0] * F(m, 0x3C) + in[1] * F(m, 0x48));
+        out[1] = in[2] * F(m, 0x58) + (in[0] * F(m, 0x40) + in[1] * F(m, 0x4C));
+        out[2] = in[2] * F(m, 0x5C) + (in[0] * F(m, 0x44) + in[1] * F(m, 0x50));
     }
 }
 
