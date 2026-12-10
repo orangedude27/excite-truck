@@ -84,7 +84,7 @@ int fn_80202248(int modelPath) {
 #pragma push
 #pragma dont_inline on
 /* If the handle at *handle is valid (not -1), release it via MRModel_ReleaseModel and reset to -1. */
-void fn_802022A0(int *handle) {
+void releaseModelHandle(int *handle) {
     int handleValue = *handle;
     if (handleValue != -1) {
         MRModel_ReleaseModel(handleValue);
@@ -238,7 +238,7 @@ void shutdownModPool(void) {
     extern int lbl_8055ECCC;
     extern int lbl_8055ECD0;
     extern int gSelectedModelIds[];
-    extern void fn_802022A0(int *);
+    extern void releaseModelHandle(int *);
     extern void modPoolReleaseLoadedSlot(int);
     extern int modPoolDestroy(int);
     extern int freeNewArrayBlock(int);
@@ -246,8 +246,8 @@ void shutdownModPool(void) {
     int entryIndex;
 
     /* Release this object's resources: clear two slots, destroy per-entry handles, free the entry buffer, and reset state. */
-    fn_802022A0(&lbl_8055ECD0);
-    fn_802022A0(&lbl_8055ECCC);
+    releaseModelHandle(&lbl_8055ECD0);
+    releaseModelHandle(&lbl_8055ECCC);
     entryIndex = 0;
     entryOffset = 0;
     goto test;
@@ -447,7 +447,7 @@ int fn_802CE850(int);
 void modPoolReleaseLoadedSlot(int);
 int modPoolDestroy(int);
 int freeNewArrayBlock(int);
-void fn_802022A0(int *);
+void releaseModelHandle(int *);
 void *getSceneState(void);
 int fn_802C9C58(int);
 void beginModelBatch(void);
