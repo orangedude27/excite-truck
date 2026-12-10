@@ -120,22 +120,22 @@ void fn_802447C4(void *fadeState) {
 }
 
 #pragma scheduling invalid_target
-void updateRaceMusicFade(void *fadeState) {
+/* Advance the race music fade-out: scale the start volume (+0x28) by a linear factor falling from 1 to 0 over the duration (+0x24, started at +0x20), set the player music volume, and request the finished fade once time is up unless the Home menu is open. */ void updateRaceMusicFade(void *fade) {
     /* Advance a race music fade-out: +0x20 is the fade start time (ms), +0x24
      * its duration, +0x28 the starting volume. Scale that volume by a linear
      * factor falling from 1 to 0 over the duration, set the player music volume,
      * and mark the fade finished (result 0) once time is up, unless the Home menu
      * is open. */
-    float factor;
+    float fadeFactor;
     int elapsedMs;
     float blend;
-    elapsedMs = KERNEL_GetTimeMs() - *(int *)((char *)fadeState + 0x20);
+    elapsedMs = KERNEL_GetTimeMs() - *(int *)((char *)fade + 0x20);
     blend = sFadeZero;
-    factor = sFadeOne - ((float)elapsedMs / (float)*(int *)((char *)fadeState + 0x24));
-    blend = blend > factor ? blend : factor;
-    setMusicVolumeSetting(*(float *)((char *)fadeState + 0x28) * blend);
-    if (elapsedMs > *(int *)((char *)fadeState + 0x24) && HomeMenu_isActive() == 0) {
-        requestFadeResult(fadeState, 0);
+    fadeFactor = sFadeOne - ((float)elapsedMs / (float)*(int *)((char *)fade + 0x24));
+    blend = blend > fadeFactor ? blend : fadeFactor;
+    setMusicVolumeSetting(*(float *)((char *)fade + 0x28) * blend);
+    if (elapsedMs > *(int *)((char *)fade + 0x24) && HomeMenu_isActive() == 0) {
+        requestFadeResult(fade, 0);
     }
 }
 void fn_802448BC(void *fadeState) {
