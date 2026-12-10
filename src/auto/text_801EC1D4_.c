@@ -1089,7 +1089,7 @@ void fn_801EDD68(void *vehicleRender) {
                 *(long *)((char *)vehicleRender + 0x3C), (char *)vehicleRender + 0x4D4);
 }
 
-extern void fn_801EABA8(void *, void *);
+extern void copyTransformFields(void *, void *);
 extern void fn_801F0F78(long, long, void *, float);
 extern float lbl_80562E90;
 extern float __fabsf(float);
@@ -1109,7 +1109,7 @@ extern float __fabsf(float);
     float scale;
     float scaled4, scaled5, scaled6, scaled7, scaled8, copied1, copied0, copied2;
 
-    fn_801EABA8(effect, *(void **)((char *)effect + 0x3C));
+    copyTransformFields(effect, *(void **)((char *)effect + 0x3C));
     scale = *(float *)((char *)data + 0x2D0);
     *(float *)((char *)effect + 0x4D0) = scale;
     if ((float)__fabs((double)(scale - 1.0f)) <= s_floatEpsilon[0]) {

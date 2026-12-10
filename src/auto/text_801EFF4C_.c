@@ -1315,7 +1315,7 @@ void fn_801F1AD0(void *arg0) {
 #undef obj
 }
 
-void fn_801EABA8(void);
+void copyTransformFields(void);
 int fn_801F1848(void);
 
 #pragma scheduling invalid_target
@@ -1326,7 +1326,7 @@ void fn_801F1B1C(void *arg0, void *arg1) {
     short v16;
     int v12, v11, v10, v9, v8, v7, v6;
     register int v1, v2, v3, v4, v5;
-    ((void (*)(void *, void *))fn_801EABA8)(arg0, arg1);
+    ((void (*)(void *, void *))copyTransformFields)(arg0, arg1);
     flag = *(volatile unsigned char *)((char *)arg1 + 0x40);
     v1 = *(volatile int *)((char *)arg1 + 0x00);
     v2 = *(volatile int *)((char *)arg1 + 0x04);

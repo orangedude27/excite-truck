@@ -24,7 +24,7 @@ public:
     virtual void m6(int);
 };
 #pragma cplusplus off
-extern void fn_801EABA8(void *, void *);
+extern void copyTransformFields(void *, void *);
 extern void fn_801EAB80(void*, s32);
 extern u8 lbl_80339E3C[];
 
@@ -74,7 +74,7 @@ extern "C" void fn_801EAB90(void *obj, int value) {
     int offset = *(int *)((char *)obj + 0x34);
     ((Dummy_801EAB90 *)obj)->m6(value + offset);
 }
-void fn_801EABA8(void *arg0, void *arg1) {
+void copyTransformFields(void *arg0, void *arg1) {
     s32 l, k, j, i, h, g, f, e, d, c, b, a;
     s16 m;
 
@@ -185,10 +185,10 @@ void fn_801EADD8(void *arg0) {
 
 #pragma use_lmw_stmw off
 /* Copies a model/command descriptor (src, 0x40 bytes) into both the base transform
-   region (via fn_801EABA8) and the cached descriptor slot at dst + 0x3C..0x78. */
+   region (via copyTransformFields) and the cached descriptor slot at dst + 0x3C..0x78. */
 void copyDescriptor(void *dst, void *src) {
     s32 w3C, w38, w34, half30, w2C, w28, w24, w20, w1C, w18, w14, w10, w0C, w08, w04, w00;
-    fn_801EABA8(dst, src);
+    copyTransformFields(dst, src);
     w00 = *(volatile s32 *)((char *)src + 0x00);
     w04 = *(volatile s32 *)((char *)src + 0x04);
     w08 = *(volatile s32 *)((char *)src + 0x08);
@@ -253,7 +253,7 @@ float fn_801EAF64(void *obj) {
 
 extern void *DrawList_getCurrentMatrix(void);
 extern float PSVECDotProduct(float *, float *, float);
-extern void fn_801EABA8(void *, void *);
+extern void copyTransformFields(void *, void *);
 extern void fn_802DAC54(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
