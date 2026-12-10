@@ -1800,15 +1800,15 @@ extern "C" void updateEmitterPhaseJittered(const void *particleSystem, const voi
     /* Advance an emitter's looping 0..1 phase, firing the particle emitter with a
      * random angle offset when the phase passes the wrap point, then wrapping and
      * incrementing it. */
-    s32 trackIndex = *((s32 *) (((char *) emitter) + 0x28));
+    s32 trackIndex = *((const s32 *) (((const char *) emitter) + 0x28));
     f32 *phase = (f32 *) (((char *) particleSystem) + (trackIndex << 2));
     s32 shouldEmit = phase[2] > (1.0f - s_floatEpsilon);
     if (shouldEmit)
     {
         f32 angleOffset = randFloatBetween(-3.14159274f, 3.14159274f);
-        emitEffectEntryJittered(*((s32 *) (((char *) particleSystem) + 4)), (f32 *) emitter, (f32 *) (((char *) emitter) + 0xC), angleOffset);
+        emitEffectEntryJittered(*((const s32 *) (((const char *) particleSystem) + 4)), (f32 *) emitter, (f32 *) (((const char *) emitter) + 0xC), angleOffset);
     }
-    trackIndex = *((s32 *) (((char *) emitter) + 0x28));
+    trackIndex = *((const s32 *) (((const char *) emitter) + 0x28));
     phase = (f32 *) (((char *) particleSystem) + (trackIndex << 2));
     if (phase[2] > (1.0f - s_floatEpsilon))
     {
