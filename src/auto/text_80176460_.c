@@ -255,17 +255,17 @@ void stepPhysicsState(void) {
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
-/* Initialize physics: seal the init stream with a sentinel and log how much of it was used, pump the state machine until it leaves the init state (abort after 10 ticks), then enter state 3, arm the fade-in and notify listeners. */ void initPhysicsModule(void) {
-    s32 ticks;
+/* Physics module init: enter state INIT, seal the debug stream with a -1 sentinel and log how much it used, pump the state machine until it leaves init (panic after 10 spins), then state 3, arm the fade-in, open the "physics" mixer volume and notify listeners. */ /* Initialize physics: seal the init stream with a sentinel and log how much of it was used, pump the state machine until it leaves the init state (abort after 10 ticks), then enter state 3, arm the fade-in and notify listeners. */ void initPhysicsModule(void) {
+    s32 spinCount;
     sPhysicsState = 1;
     MemStreamPtr_writeWord(sPhysicsDebugStream, -1);
     Abend_Log(sPhysicsDebugStrings, MemStreamPtr_tell(sPhysicsDebugStream), 0x10000);
-    ticks = 0;
+    spinCount = 0;
     goto loop_test;
 loop_body:
     stepPhysicsStateMachine();
-    ticks++;
-    if (ticks >= 10) Abend_Panic(lbl_803315C8);
+    spinCount++;
+    if (spinCount >= 10) Abend_Panic(lbl_803315C8);
 loop_test:
     if (sPhysicsState == 1) goto loop_body;
     sPhysicsState = 3;
