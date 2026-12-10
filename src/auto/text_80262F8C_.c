@@ -21,7 +21,7 @@ extern void drawTextIntArgs(s32 style, s32 x, s32 y, s32 w, s32 h, s32 param5, s
 extern s32 releaseFontBlock(s32);
 extern const u8 lbl_80346324[];
 extern const u8 lbl_80346120[];
-extern f32 lbl_80563BD4;
+extern f32 oneFloat;
 s32 fn_80262F8C(s32 ptr, s32 count) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) {
@@ -189,7 +189,7 @@ void fn_8026311C(void) {
     p = createSoundObject((void *)lbl_80346270, 0);
     s.sp68 = (s32 *)p;
     if (p != 0) {
-        f32 vf = lbl_80563BD4;
+        f32 vf = oneFloat;
         if (vf != *(f32 *)((char *)p + 8)) {
             *((s8 *)p + 0x4D) = 1;
             *(f32 *)((char *)p + 8) = vf;
@@ -210,7 +210,7 @@ void fn_8026311C(void) {
     p = createSoundObject((void *)lbl_80346270, 0);
     s.sp9C = (s32 *)p;
     if (p != 0) {
-        f32 vf = lbl_80563BD4;
+        f32 vf = oneFloat;
         if (vf != *(f32 *)((char *)p + 8)) {
             *((s8 *)p + 0x4D) = 1;
             *(f32 *)((char *)p + 8) = vf;
@@ -584,7 +584,7 @@ void updateControllerSpeakerMenuItem(void *self) {
        level (1.0), then silence (0.0); mirrors whether this item's page (id at +0x20)
        is the active menu page into the selected flags at +0x1C/+0x29. */
 #define menuPageIndex activeMenuPage
-#define rumbleFullLevel lbl_80563BD4     /* 1.0f */
+#define rumbleFullLevel oneFloat     /* 1.0f */
 #define rumbleSilentLevel lbl_80563BEC  /* 0.0f */
 #define rumblePulseSeconds lbl_80563BE8 /* 0.5f */
     f32 nowMs = (f32)KERNEL_GetTimeMs();
