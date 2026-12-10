@@ -701,12 +701,12 @@ int fn_80235FD8(void *resourceSet) {
 }
 
 extern void *operatorNewArray(int, void *, int);
-extern char lbl_803408CC[];
+extern char sDynoTexVtable[];
 extern int lbl_8055B9F8;
-/* Initializes an object with vtable lbl_803408CC: stores the element count, allocates an array of arg1 entries (0x2C bytes each, tagged "dynotex"), and sets the initial size/state/flag fields. */
+/* Initializes an object with vtable sDynoTexVtable: stores the element count, allocates an array of arg1 entries (0x2C bytes each, tagged "dynotex"), and sets the initial size/state/flag fields. */
 void *fn_80236008(void *arg0, int arg1, int arg2) {
     *(int *)((char *)arg0 + 8) = arg1;
-    *(void **)arg0 = lbl_803408CC;
+    *(void **)arg0 = sDynoTexVtable;
     *(void **)((char *)arg0 + 4) = operatorNewArray(arg1 * 0x2C, &lbl_8055B9F8, arg2);
     *(int *)((char *)arg0 + 0xC) = 0;
     *(int *)((char *)arg0 + 0x10) = -2;
@@ -720,7 +720,7 @@ void *destroyDynoTexPool(void *object, int deleteFlag) {
     int i;
     int mode;
     if (object != 0) {
-        *(void **)object = lbl_803408CC;
+        *(void **)object = sDynoTexVtable;
         i = 0;
         offset = 0;
         while (i < *(int *)((char *)object + 0xC)) {
