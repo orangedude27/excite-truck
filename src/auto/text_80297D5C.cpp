@@ -78,7 +78,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void* fn_8029A820(void*, int);
     extern "C" int fn_8029C024(int*);
     extern "C" int fn_80287E20(void *, const char *);
-    extern "C" void* fn_80287ED0(float*, s32, const char*, const char*);
+    extern "C" void* getModelEffectVector(float*, s32, const char*, const char*);
     extern "C" void fn_80287F90(float*, s32, const char*, const char*, float*, float, float, void*);
     extern "C" void* constructNewArray(void*, void(*)(), s32, s32, s32);
     extern "C" void* operatorNewArray(u32, void*);
@@ -2895,7 +2895,7 @@ extern "C" void* fn_802988A4(void* arg0) {
             float t2C;
             float t30;
             float t34;
-            ((void(*)(void*, void*, int, int))fn_80287ED0)((void*)&frame.sp2C, info, (int)&lbl_8055CA90, (int)&lbl_8055CA98);
+            ((void(*)(void*, void*, int, int))getModelEffectVector)((void*)&frame.sp2C, info, (int)&lbl_8055CA90, (int)&lbl_8055CA98);
             {
                 char* dest = (char*)*(void**)arg0 + off;
                 t2C = frame.sp2C;

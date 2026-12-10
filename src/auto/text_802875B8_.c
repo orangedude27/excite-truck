@@ -575,7 +575,7 @@ extern "C" void fn_80287E80(void **objectPtr, s32 nameSource) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" Vec3i_80287F90 fn_80287ED0(void **__restrict objectPtr, s32 featureId, const char *name) {
+extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict objectPtr, s32 featureId, const char *name) {
     struct ModelInterface {
         virtual void *getFeature(s32);
         virtual void f1();

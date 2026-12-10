@@ -411,7 +411,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
 }
 
 extern int fn_80287E20();
-extern void fn_80287ED0(float *, void *, int, int);
+extern void getModelEffectVector(float *, void *, int, int);
 extern int lbl_8055C884, lbl_8055C88C;
 extern float f_0_0, lbl_80564278;
 #pragma push
@@ -427,7 +427,7 @@ extern float f_0_0, lbl_80564278;
     while (trackIndex < getTrackCount()) {
         void *track = (void *)getNoteTrack(trackIndex);
         if (fn_80287E20(track, &lbl_8055C884)) {
-            fn_80287ED0(armVec, track, (int)&lbl_8055C884, (int)&lbl_8055C88C);
+            getModelEffectVector(armVec, track, (int)&lbl_8055C884, (int)&lbl_8055C88C);
             out[0] = armVec[0];
             out[1] = armVec[1];
             out[2] = armVec[2];
