@@ -118,30 +118,32 @@ extern void fn_80135B24(void *, float);
 extern void samplePathAtDistance(void *, float);
 #pragma push
 #pragma processor 750
-void applyPathSample(int arg0, int arg1, int arg2, float farg0, float farg1, float farg2) {
-    /* Compute an interpolated track/sample triple from arg1 via one of two helpers, then apply it with arg0/farg0/farg2. */
-    struct Triple {
-        int first;
-        float second;
-        int third;
+void applyPathSample(int placement, int pathFollower, int startType, float heightOffset, float distance, float angle) {
+    /* Sample the path follower at `distance` - the wrapping sampler when startType is 0,
+       the raw follower sampler otherwise - then apply the resulting {node, fraction, tag}
+       sample to `placement` with heightOffset and angle via fn_801B7760. */
+    struct PathSample {
+        void *node;
+        float fraction;
+        int tag;
     };
-    struct Triple slots[3];
-    (void)arg1;
-    slots[2].first = 0;
-    slots[2].third = 0x2710;
-    slots[2].second = 0.0f;
-    if (arg2 != 0) {
-        ((void (*)(void *, void *, float))fn_80135B24)(&slots[1], (void *)arg1, farg1);
-        slots[2].first = slots[1].first;
-        slots[2].second = slots[1].second;
-        slots[2].third = slots[1].third;
+    struct PathSample samples[3];
+    (void)pathFollower;
+    samples[2].node = 0;
+    samples[2].tag = 0x2710;
+    samples[2].fraction = 0.0f;
+    if (startType != 0) {
+        ((void (*)(void *, void *, float))fn_80135B24)(&samples[1], (void *)pathFollower, distance);
+        samples[2].node = samples[1].node;
+        samples[2].fraction = samples[1].fraction;
+        samples[2].tag = samples[1].tag;
     } else {
-        ((void (*)(void *, void *, float))samplePathAtDistance)(&slots[0], (void *)arg1, farg1);
-        slots[2].first = slots[0].first;
-        slots[2].second = slots[0].second;
-        slots[2].third = slots[0].third;
+        ((void (*)(void *, void *, float))samplePathAtDistance)(&samples[0], (void *)pathFollower, distance);
+        samples[2].node = samples[0].node;
+        samples[2].fraction = samples[0].fraction;
+        samples[2].tag = samples[0].tag;
     }
-    fn_801B7760(arg0, (int)&slots[2], farg0, farg2);
+    fn_801B7760(placement, (int)&samples[2], heightOffset, angle);
 }
 #pragma pop
 
