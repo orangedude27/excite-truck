@@ -287,33 +287,33 @@ s32 fn_8023967C(s32 object, s32 deleteFlag) {
 }
 
 /* Advances a frame index on a timed object when its rate timer elapses, clamping or wrapping within min/max bounds. */
-void advanceAnimationFrame(void *state) {
-    s32 now;
+/* Advance an animation's current frame when its timer elapses: frame++ gated by 1000/frameRate ms since the last update, clamped to [min,max] or wrapped to min when looping; +4 enables, +5 wraps. */ void advanceAnimationFrame(void *anim) {
+    s32 nowMs;
     u32 nextFrame;
     u32 maxFrame;
     u32 minFrame;
     u32 frameRate;
 
-    if (*(u32 **)((u8 *)state + 0x14) != 0 && *((u8 *)state + 4) != 0) {
-        now = KERNEL_GetTimeMs();
-        frameRate = **(u32 **)((u8 *)state + 0x14);
-        if ((u32)(now - *(s32 *)state) >= 1000U / frameRate) {
-            maxFrame = *(u32 *)((u8 *)state + 0x10);
-            nextFrame = *(u32 *)((u8 *)state + 8) + 1;
-            *(u32 *)((u8 *)state + 8) = nextFrame;
+    if (*(u32 **)((u8 *)anim + 0x14) != 0 && *((u8 *)anim + 4) != 0) {
+        nowMs = KERNEL_GetTimeMs();
+        frameRate = **(u32 **)((u8 *)anim + 0x14);
+        if ((u32)(nowMs - *(s32 *)anim) >= 1000U / frameRate) {
+            maxFrame = *(u32 *)((u8 *)anim + 0x10);
+            nextFrame = *(u32 *)((u8 *)anim + 8) + 1;
+            *(u32 *)((u8 *)anim + 8) = nextFrame;
             if (nextFrame > maxFrame) {
-                if (*((u8 *)state + 5) != 0) {
-                    *(u32 *)((u8 *)state + 8) = *(u32 *)((u8 *)state + 0xC);
+                if (*((u8 *)anim + 5) != 0) {
+                    *(u32 *)((u8 *)anim + 8) = *(u32 *)((u8 *)anim + 0xC);
                 } else {
-                    *(u32 *)((u8 *)state + 8) = maxFrame;
+                    *(u32 *)((u8 *)anim + 8) = maxFrame;
                 }
             } else {
-                minFrame = *(u32 *)((u8 *)state + 0xC);
+                minFrame = *(u32 *)((u8 *)anim + 0xC);
                 if (nextFrame < minFrame) {
-                    *(u32 *)((u8 *)state + 8) = minFrame;
+                    *(u32 *)((u8 *)anim + 8) = minFrame;
                 }
             }
-            *(s32 *)state = now;
+            *(s32 *)anim = nowMs;
         }
     }
 }
