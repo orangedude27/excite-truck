@@ -48,7 +48,7 @@ __declspec(section ".sdata") extern char lbl_80559E20[];
 __declspec(section ".sdata") extern char lbl_80559E28[];
 __declspec(section ".sdata") extern char lbl_80559E30[];
 __declspec(section ".sdata") extern char lbl_80559E34[];
-__declspec(section ".sdata") extern char lbl_80559E3C[];
+__declspec(section ".sdata") extern char sGartSectionName[];
 }
 extern "C" f32 sScreenOriginX;
 extern "C" f32 sScreenOriginY;
@@ -889,7 +889,7 @@ extern "C" void createSaveObject(s32 arg0) {
         }
         *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), lbl_80559E30);
         *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), lbl_80559E34);
-        *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), lbl_80559E3C);
+        *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), sGartSectionName);
         *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
         fn_80146824(object);
     }
