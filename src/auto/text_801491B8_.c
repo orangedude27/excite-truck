@@ -6593,7 +6593,7 @@ extern "C" void fn_8014FB7C(void *arg0) {
     } while (i >= 0);
 }
 extern "C" f32 sBonusScoreValue;
-extern "C" f32 lbl_805616D4, lbl_805616D8, lbl_805616DC;
+extern "C" f32 kBonusScoreDefault, lbl_805616D8, lbl_805616DC;
 extern "C" s32 sBound0Key;
 extern "C" void *sTriggerTag;
 extern "C" void *sBoundKeyFormat;
@@ -6631,7 +6631,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
     u8 *strings;
     s32 i;
     f32 f1v;
-    sBonusScoreValue = lbl_805616D4;
+    sBonusScoreValue = kBonusScoreDefault;
     strings = lbl_8032D358;
     getResourceValue(&sp10p, strings + 0xAB0, &sInfoKey);
     {
