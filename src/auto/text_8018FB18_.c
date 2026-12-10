@@ -1238,9 +1238,9 @@ extern "C" void DBPrintf_801797A8(const char *, ...);
 extern "C" char lbl_80332EDC[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void dispatchHybridEvent(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    /* Dispatch a virtual event call to the current target, warning once if it hits the fallback object. */
-    class Dummy {
+extern "C" void dispatchHybridEvent(void *hybrid, s32 value1, s32 value2, s32 eventType, s32 value4) {
+    /* Virtual method 13 (byte offset 0x3C) of the target object, with four int arguments. */
+    class Target {
     public:
         virtual void v0();
         virtual void v1();
@@ -1257,17 +1257,21 @@ extern "C" void dispatchHybridEvent(void *arg0, s32 arg1, s32 arg2, s32 arg3, s3
         virtual void v12();
         virtual void v13(s32, s32, s32, s32);
     };
-    void *currentTarget = *(void **)((u8 *)arg0 + 0x10);
+    /* Dispatches a Hybrid's event (virtual method 13) to its current target object at
+       +0x10. If that target is the session object at +0xC, warnings are enabled and
+       not yet issued, and the event type is not 1, prints the one-shot "Hit object!"
+       debug warning with the object's name string from +0x28. */
+    void *currentTarget = *(void **)((u8 *)hybrid + 0x10);
 
     if (currentTarget != 0) {
-        if (currentTarget == *(void **)((u8 *)arg0 + 0xC) &&
+        if (currentTarget == *(void **)((u8 *)hybrid + 0xC) &&
             hybridWarnEnabled != 0 &&
             hybridWarnIssued == 0 &&
-            arg3 != 1) {
+            eventType != 1) {
             hybridWarnIssued = 1;
-            DBPrintf_801797A8((const char *)*(void **)((u8 *)arg0 + 0x28), lbl_80332EDC);
+            DBPrintf_801797A8((const char *)*(void **)((u8 *)hybrid + 0x28), lbl_80332EDC); /* "Hit object!" */
         }
-        ((Dummy *)*(void **)((u8 *)arg0 + 0x10))->v13(arg1, arg2, arg3, arg4);
+        ((Target *)*(void **)((u8 *)hybrid + 0x10))->v13(value1, value2, eventType, value4);
     }
 }
 #pragma use_lmw_stmw reset
