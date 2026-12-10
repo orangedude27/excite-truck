@@ -3103,7 +3103,7 @@ struct BonusDisplay {
 // category -- "air", "drift", "ccall", "360", "throw", "jmpcmb", "carhit",
 // "crash" and "ring" -- and implements the tracker interface itself by handing
 // every call to the trackers in its array (fn_8015E2C8, fn_8015E4CC, fn_8015E568,
-// fn_8015E5F4, fn_8015E674, fn_8015E778, fn_8015E80C, fn_8015EA24, fn_8015EB28).
+// fn_8015E5F4, broadcastEventWithCounterSound, fn_8015E778, fn_8015E80C, fn_8015EA24, fn_8015EB28).
 struct ArrayTracker {
     void* mVtable;                        // 0x00 vtable of the group (sArrayTrackerVTable variant)
     BonusTracker** mTrackers;             // 0x04 array; == &mInlineTrackers while it fits
@@ -4456,7 +4456,7 @@ extern "C" void fn_8015E5F4(ArrayTracker* group, s32 value) {
 }
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_8015E674(void *arg0, int arg1) {
+extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
     struct A {
         virtual void v0();
         virtual void v1();
