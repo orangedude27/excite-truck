@@ -3801,7 +3801,7 @@ extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *volumeState) {
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 /* Open a file by path on the current VF volume, returning status and filling file info on success. */
-extern "C" s32 openFileByPath(void *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 openFileByPath(void *path, s32 flags, s32 info) {
     void *vol;
     s32 result;
 
@@ -3814,9 +3814,9 @@ extern "C" s32 openFileByPath(void *arg0, s32 arg1, s32 arg2) {
         *(s32 *)((u8 *)vol + 0x1F80) = result;
         return result;
     }
-    result = getEntryInfoFromPath(vol, (s32)arg0, arg1, (void *)arg2);
+    result = getEntryInfoFromPath(vol, (s32)path, flags, (void *)info);
     if (result != 0) {
-        *(s32 *)((u8 *)arg2 + 8) = 0;
+        *(s32 *)((u8 *)info + 8) = 0;
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)vol + 0x1F80) = result;
     }
