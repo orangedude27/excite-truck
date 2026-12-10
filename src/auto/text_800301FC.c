@@ -36,7 +36,7 @@ extern void OSRestoreInterrupts(s32);
 extern void OSSleepThread(void *);
 extern void AIStopDMA(void);
 extern void __DSPHandler(void *);
-extern volatile u32 lbl_8055D778;
+extern volatile u32 AXOutFrameTimeHi;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
 extern u32 AXOutDspState;
@@ -1397,7 +1397,7 @@ void fn_80031ED4(void) {
     if ((s32)AXOutDspState == 0) {
         time = OSGetTime();
         lbl_8055D77C = (u32)time;
-        lbl_8055D778 = (u32)(time >> 32);
+        AXOutFrameTimeHi = (u32)(time >> 32);
     }
     if (AXOutDspState == 1U) {
         AXOutDspState = 0;
@@ -1416,7 +1416,7 @@ void fn_80031ED4(void) {
 extern s32 lbl_8055D770;
 extern s32 lbl_8055D76C;
 extern s32 lbl_8055D760;
-extern volatile u32 lbl_8055D778;
+extern volatile u32 AXOutFrameTimeHi;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
 extern u32 AXOutDspState;
@@ -1441,11 +1441,11 @@ void fn_80031F9C(void) {
      * __AXDSPTask + 0x2C, between __AXDSPInitCallback_80031F90 and
      * __AXDSPDoneCallback, and the DSP interrupt runs it when the audio task
      * resumes on the DSP.  Names this build lost: AXOutDspState is
-     * __AXOutDspReady, lbl_8055D778/7C the time stamp fn_80031ED4
+     * __AXOutDspReady, AXOutFrameTimeHi/7C the time stamp fn_80031ED4
      * (__AXOutAiCallback) takes when it asserts the task, and
      * AXOutNewFrame() is __AXOutNewFrame(). */
 #define __AXOutDspReady       AXOutDspState
-#define __AXDSPAssertTimeHi   lbl_8055D778
+#define __AXDSPAssertTimeHi   AXOutFrameTimeHi
 #define __AXDSPAssertTimeLo   lbl_8055D77C
 #define AX_OUT_DSP_IDLE       0U  /* nothing pending */
 #define AX_OUT_DSP_UP         1U  /* DSP task is up: the AI callback runs the frame */
