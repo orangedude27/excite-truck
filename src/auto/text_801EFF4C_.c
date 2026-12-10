@@ -1345,7 +1345,7 @@ struct Obj_801F1B1C {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801F1B1C(Obj_801F1B1C *obj, const Desc_801F1B1C *src) {
+extern "C" void initWheelObject(Obj_801F1B1C *obj, const Desc_801F1B1C *src) {
     ((void (*)(void *, const void *))copyTransformFields)(obj, src);
     obj->desc = *src;
     if (src->flag != 0) {
