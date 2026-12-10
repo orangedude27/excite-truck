@@ -1971,7 +1971,7 @@ s32 fn_80007A84(s32 object, s32 shouldDestroy) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80007AC4(void *arg0) {
+extern "C" void initResultsOverlay(void *arg0) {
     class Obj {
     public:
         virtual void v0();
