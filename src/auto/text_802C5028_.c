@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern int lbl_8055FBB0;
 extern unsigned short lbl_8055FBB8, lbl_8055FBBA, lbl_8055FBBC;
-extern int lbl_8055FBC0, lbl_8055FBC4, lbl_8055FBC8, lbl_8055FBCC;
+extern int gTextColorShadow, lbl_8055FBC4, lbl_8055FBC8, lbl_8055FBCC;
 extern int lbl_8055FBD0, lbl_8055FBD4, lbl_8055FBD8, lbl_8055FBDC;
 extern int lbl_8055FBE0, lbl_8055FBE4, lbl_8055FBE8, lbl_8055FBEC;
 extern int lbl_8055FBF0, lbl_8055FBF4, lbl_8055FBF8, lbl_8055FBFC;
@@ -29,7 +29,7 @@ void fn_802C5028(void) {
     lbl_8055FBE8 = 0x07E003E0;
     lbl_8055FBBA = 0x0405;
     lbl_8055FBBC = 0x0401;
-    lbl_8055FBC0 = 0;
+    gTextColorShadow = 0;
     lbl_8055FBEC = 0x07FF03FF;
     lbl_8055FBF0 = 0xF8007C00;
     lbl_8055FBF4 = 0xF81F7C1F;

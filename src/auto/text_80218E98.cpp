@@ -594,7 +594,7 @@ extern f32 highlightFadeSeconds;
 extern int lbl_8033F6E0[];
 extern "C" char lbl_8033EBA0[];
 extern "C" char lbl_8033F658[];
-extern "C" s32 lbl_8055FBC0;
+extern "C" s32 gTextColorShadow;
 
 extern "C" void updateWidgetFadeTimers(void *);
 #pragma push
@@ -3414,7 +3414,7 @@ checked:
 extern "C" void drawSelectedMenuEntry(void *arg0, s32 arg1) {
     /* Set the active gx canvas, then if this object's linked selection id
        (+0x2BC) matches the expected id (+0x2C0), draw the object's horizontal
-       span via gxCanvasFillRect using vf28() as width and global lbl_8055FBC0
+       span via gxCanvasFillRect using vf28() as width and global gTextColorShadow
        (sbss, purpose unclear). Finally forward to fn_802195DC. */
     gxCanvasSwitch(arg1);
     s32 *selectionIdPtr = *(s32 **)((u8 *)arg0 + 0x2BC);
@@ -3422,7 +3422,7 @@ extern "C" void drawSelectedMenuEntry(void *arg0, s32 arg1) {
         s32 left = *(s32 *)((u8 *)arg0 + 4);
         s32 top = *(s32 *)((u8 *)arg0 + 8);
         s32 width = ((VfObj *)arg0)->vf28();
-        gxCanvasFillRect(left, top, left + width, *(s32 *)((u8 *)arg0 + 0x10), lbl_8055FBC0);
+        gxCanvasFillRect(left, top, left + width, *(s32 *)((u8 *)arg0 + 0x10), gTextColorShadow);
     }
     fn_802195DC(arg0, arg1);
 }
@@ -4195,7 +4195,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
     sprintf(labelBuffer, (const char *)&lbl_8055B884, *(s32 *)((u8 *)widget + 0x250),
             labelText != 0 ? labelText : (char *)&lbl_8055B88C);
     fn_802C4F58(*(s32 *)((u8 *)widget + 4) + 1,
-                *(s32 *)((u8 *)widget + 8) + 1, labelBuffer, lbl_8055FBC0);
+                *(s32 *)((u8 *)widget + 8) + 1, labelBuffer, gTextColorShadow);
 }
 
 #pragma scheduling invalid_target
@@ -5887,7 +5887,7 @@ extern "C" void fn_80221F9C(void *arg0, s32 arg1) {
     var_r22 = 0;
     temp_r23 = *(s32 *)((u8 *)arg0 + 8);
     var_r31 = 0;
-    temp_r30 = lbl_8055FBC0;
+    temp_r30 = gTextColorShadow;
     temp_r29 = lbl_8055FBFC;
     temp_r28 = lbl_8055FBF8;
     goto outer_check;
