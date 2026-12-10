@@ -6,7 +6,7 @@ static GXFifoObj DisplayListFifo;
 static GXData __savedGXdata;
 static GXFifoObj OldCPUFifo;
 
-void GXBeginDisplayList(void* list, u32 size) {
+/* Start a display list: flush dirty GX state, optionally save GX data, point the DisplayListFifo at the list buffer and switch the CPU FIFO to it. */ void GXBeginDisplayList(void* list, u32 size) {
     GXFifoObjImpl* impl = (GXFifoObjImpl*)&DisplayListFifo;
 
     if (gxdt->gxDirtyFlags != 0) {
