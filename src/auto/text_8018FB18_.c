@@ -473,7 +473,7 @@ extern "C" unsigned char lbl_8055E521;
 #pragma cplusplus on
 /* Query the current status/result flags for this object, combining subobject state
  * and applying additional flags when local conditions (at +0x34, lbl_8055E521) hold. */
-extern "C" int fn_801901F0(void *self) {
+extern "C" int queryHybridStatus(void *self) {
     class VT1 {
     public:
         virtual int d0(void );
