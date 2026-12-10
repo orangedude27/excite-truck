@@ -2787,7 +2787,7 @@ struct Mgr_FFEC {
 extern "C" float lbl_80561A10;
 #pragma push
 #pragma opt_dead_assignments off
-extern "C" s32 fn_8016FFEC(void *arg0, void *arg1, s32 arg2)
+extern "C" s32 setupStartPosCamera(void *arg0, void *arg1, s32 arg2)
 {
   struct State
   {
