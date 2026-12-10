@@ -40,7 +40,7 @@ extern char lbl_802FC414[];
 extern s32 lbl_8055D49C;
 extern f32 gFloatHalf;
 extern f32 gFloatHundred;
-extern f32 lbl_805602C4;
+extern f32 gSplitTopBlendLow;
 extern f32 lbl_805602C0;
 extern f32 getScreenLayoutTop(void);
 extern f32 getScreenLayoutVerticalCentre(void);
@@ -129,7 +129,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern f32 getLayoutRegionSplitTop(s32);
   extern f32 getLayoutRegionTop(s32);
   extern f32 gFloatHundred;
-  extern f32 lbl_805602C4;
+  extern f32 gSplitTopBlendLow;
   extern f32 lbl_805602C0;
 extern s32 createSoundObject(void *, s32);
 extern void fn_801310B4(void *, s32, s32);
@@ -2758,7 +2758,7 @@ f32 getHudListTop(s32 regionId, f32 listHeight) {
     }
     if (regionId < 0) top = getScreenLayoutVerticalCentre();
     else {
-        scaledTop = lbl_805602C4 * getLayoutRegionTop(regionId); /* 0.2f */
+        scaledTop = gSplitTopBlendLow * getLayoutRegionTop(regionId); /* 0.2f */
         scaledAltTop = getLayoutRegionSplitTop(regionId) * lbl_805602C0; /* 0.8f */
         top = scaledAltTop + scaledTop;
     }
