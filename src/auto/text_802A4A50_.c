@@ -608,7 +608,7 @@ special:
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling on
+#pragma scheduling 603
 void fn_802A53B0(void *arg0, s32 arg1) {
     f32 sp38[3];
     f32 sp2C[3];
