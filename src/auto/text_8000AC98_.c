@@ -350,7 +350,7 @@ void fn_8000B09C(int arg0) {
 
 extern void fn_8017685C(int);
 extern void fn_801AF6FC(void);
-extern void fn_801AF92C(void *);
+extern void buildCompetitorSummary(void *);
 extern void *getCarRecord();
 extern int Abend_Log();
 extern unsigned char lbl_8055D3D5;
@@ -365,7 +365,7 @@ void fn_8000B150(void *arg0) {
     fn_801AF6FC();
     if (arg0 == 0)
         return;
-    fn_801AF92C(arg0);
+    buildCompetitorSummary(arg0);
     *(unsigned char *)((char *)arg0 + 0xE) = lbl_8055D3D5;
     if (lbl_8055D3D5 == 0) {
         lbl_8055D3E8++;

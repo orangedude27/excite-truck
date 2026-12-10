@@ -862,7 +862,7 @@ void *getRaceResultByIndex(int index) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Populate a competitor summary buffer with count and per-entry result ids/states (skipped if blocked). */
-void fn_801AF92C(void *output) {
+void buildCompetitorSummary(void *output) {
     void *base = output;
     char *entry;
     int count;
