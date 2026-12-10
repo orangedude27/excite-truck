@@ -316,7 +316,7 @@ extern void fn_80206228(void);
 extern void teardownUiResources(void);
 extern void fn_801CB8C0(void);
 extern void fn_80238920(void);
-extern void fn_801E8820(void (*)(void));
+extern void clearShutdownHook(void (*)(void));
 extern void endRaceEntry(int);
 extern char lbl_802FBEC8[];
 #pragma scheduling invalid_target
@@ -344,7 +344,7 @@ extern char lbl_802FBEC8[];
     teardownUiResources();
     fn_801CB8C0();
     fn_80238920();
-    fn_801E8820(fn_8000AEC4);
+    clearShutdownHook(fn_8000AEC4);
     endRaceEntry(sceneData);
 }
 
