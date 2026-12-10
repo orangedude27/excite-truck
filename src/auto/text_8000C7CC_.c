@@ -147,7 +147,7 @@ void fn_8000CE60(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8000CEF0(void) {
+extern "C" void releasePauseMenuUiResources(void) {
     /* Release owned UI objects/resources and reset associated state flags. */
     class Object {
     public:
