@@ -11,7 +11,7 @@ extern float lbl_8049FD58_float_dummy;
 #define gCameraBlends lbl_8049FD58
 #define gBlendTime    sCurrentGameTime
 #define BLEND_NONE    lbl_80564054
-extern void *fn_80276A44();
+extern void *findCameraEntryByName();
 extern void fn_8026A4A0(int, void *, float *);
 extern void fn_80276098(void *, void *, float, float, float, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -365,7 +365,7 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
 #pragma dont_inline on
 /* Find a camera/entry record by case-insensitively matching its name at offset
  * 0x38 in a table of 0x48-byte entries; return the matching entry or 0. */
-void *fn_80276A44(void *name) {
+void *findCameraEntryByName(void *name) {
     unsigned char *entry = &cameraEntryTable;
     int i = 0;
     goto check;
@@ -395,7 +395,7 @@ struct CameraEntry {
     float rot[3][3];       /* camera rotation matrix */
     float pos[3];          /* camera position */
     float fov;             /* field of view, the "fov" parameter */
-    char name[16];         /* fn_80276A44 looks records up by this name */
+    char name[16];         /* findCameraEntryByName looks records up by this name */
 };
 
 /* One running blend between two cameras, of the four at lbl_8049FD58 (0x50
@@ -553,7 +553,7 @@ void getCurrentCameraTransform(u32 *outTransform, f32 *outFov) {
  * fov as the target scale); without, it copies the record over the current
  * camera and cancels whatever blend record 0 was running. */
 void fn_80276CB0(char *name, int blend) {
-    struct CameraEntry *entry = (struct CameraEntry *)fn_80276A44(name);
+    struct CameraEntry *entry = (struct CameraEntry *)findCameraEntryByName(name);
 
     if (entry == 0)
         entry = (struct CameraEntry *)pDefaultCamera;
@@ -571,7 +571,7 @@ void fn_80276D3C(int unused, int mode) {
     /* Dispatch to either initialize/copy a 0x48-byte entry or apply a transformed setup. */
     unsigned char transformParams[0x38];
     float scale;
-    unsigned char *entry = (unsigned char *)fn_80276A44((void *)unused);
+    unsigned char *entry = (unsigned char *)findCameraEntryByName((void *)unused);
     if (mode == 1) {
         fn_8026A4A0(0, transformParams, &scale);
         fn_80276098(transformParams, entry + 4, scale, *(float *)(entry + 0x34), lbl_80564060, 0, 0x22);
@@ -955,7 +955,7 @@ int getCameraEntryTransform(void *name, void *outCamera, float *outParam) {
      * and trailing float into the caller's outputs; return whether it was found. */
     struct Matrix { unsigned int words[9]; };
     struct Vector { unsigned int words[3]; };
-    unsigned char *entry = (unsigned char *)fn_80276A44(name);
+    unsigned char *entry = (unsigned char *)findCameraEntryByName(name);
     if (entry != 0) {
         *(struct Matrix *)outCamera = *(struct Matrix *)(entry + 4);
         *(struct Vector *)((unsigned char *)outCamera + 0x24) = *(struct Vector *)(entry + 0x28);
