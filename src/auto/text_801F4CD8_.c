@@ -45,7 +45,7 @@ extern char lbl_8033AD94[];
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_8055EC18;
-extern void *lbl_8055EC14;
+extern void *gNonUniformClothGroup;
 extern void *gUniformClothGroup;
 extern void *lbl_8055EC1C;
 extern void *lbl_8055EC20;
@@ -92,7 +92,7 @@ void fn_801F4CD8(void) {
     if (allocated != 0) {
         allocated = fn_801F6D20(allocated);
     }
-    lbl_8055EC14 = allocated;
+    gNonUniformClothGroup = allocated;
 
     allocated = operatorNew(0x124, poolData + 0x70);
     if (allocated != 0) {
@@ -107,8 +107,8 @@ void fn_801F4D64(void) {
     /* Destroy the cloth subsystem pools/buffers and clear their global pointers/state. */
     fn_801F70D0(lbl_8055EC18, 1);
     lbl_8055EC18 = 0;
-    fn_801F6D60(lbl_8055EC14, 1);
-    lbl_8055EC14 = 0;
+    fn_801F6D60(gNonUniformClothGroup, 1);
+    gNonUniformClothGroup = 0;
     fn_801F6A08(gUniformClothGroup, 1);
     gUniformClothGroup = 0;
     lbl_8055EC1C = 0;
@@ -1627,8 +1627,8 @@ void fn_801F73E8(void) { fn_801F6B98(gUniformClothGroup); }
 
 extern void simulateManualClothGroup();
 /* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
- * 0x54-stride cloth group held in lbl_8055EC14; fn_801F73F8 is its draw twin. */
-void fn_801F73F0(void) { simulateManualClothGroup(lbl_8055EC14); }
+ * 0x54-stride cloth group held in gNonUniformClothGroup; fn_801F73F8 is its draw twin. */
+void fn_801F73F0(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 
 #pragma dont_inline on
 /* Draws every entry of a list of 0x54-byte grid meshes (count at +0x2A0)
@@ -1650,9 +1650,9 @@ void fn_801F6EC0(void *list) {
 }
 #pragma dont_inline reset
 /* Draw the manual cloth group: fn_801F6EC0 walks the 0x54-byte ClothEntry
- * array in lbl_8055EC14 (entry count at +0x2A0) and draws each entry whose
+ * array in gNonUniformClothGroup (entry count at +0x2A0) and draws each entry whose
  * active flag (+0x38, set by the simulation pass fn_801F73F0) is set. */
-void fn_801F73F8(void) { fn_801F6EC0((ClothEntry *)lbl_8055EC14); }
+void fn_801F73F8(void) { fn_801F6EC0((ClothEntry *)gNonUniformClothGroup); }
 
 extern char lbl_8033AD7C[], lbl_8033AD88[];
 extern float lbl_80562FB8;
@@ -1834,7 +1834,7 @@ void addFabricEntry(void *arg0, void *arg1, void *arg2, int arg3) {
             MlistAddDrawEntry(arg2, (int)allocated);
         }
     } else {
-        addNonUniformFabric(lbl_8055EC14, (int)sp8, (int)temp_r29, temp_r30, arg3);
+        addNonUniformFabric(gNonUniformClothGroup, (int)sp8, (int)temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC20 == 0) {
             allocated = (void **)operatorNew(4, data + 0x254);
             if (allocated != 0) {
