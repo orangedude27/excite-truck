@@ -47,7 +47,7 @@ extern void resetHudOverlays(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 lbl_8055D348;
 extern f32 lbl_8055D34C;
-extern void fn_80005C20(void);
+extern void updateHudFrameDelta(void);
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
@@ -427,7 +427,7 @@ void fn_80005B70(void) {
 /* Hud_UpdateFrameDelta: sample the frame timer, compute delta seconds since the
  * last HUD tick (clamped to >= 0), store it in lbl_8055D34C, and save the
  * current tick in lbl_8055D348. lbl_80560124 is 1000.0f (ticks-per-second). */
-void fn_80005C20(void) {
+void updateHudFrameDelta(void) {
     f32 deltaSeconds;
     f32 clampedDeltaSeconds;
     s32 currentTickMs;
@@ -1623,7 +1623,7 @@ extern "C" void updateSessionCarInfo(void) {
     char viewMatrix[0x28];
     u32 *session;
     u32 **sessionPtr;
-    fn_80005C20();
+    updateHudFrameDelta();
     fn_80230B5C(viewMatrix);
     DrawList_loadMatrix(viewMatrix);
     setCameraProjection(lbl_80560130, lbl_80560124, lbl_8056019C);
@@ -1645,7 +1645,7 @@ extern "C" void updateSessionCarInfo(void) {
 /* Per-frame selection-menu overlay: activates the HUD overlay object at lbl_8034EEB8+0x5C (state 3, recording its start tick), stores the selected mode (0..2), then draws and flushes it. */ void updateSelectionOverlay(s32 mode) {
     s32 *overlay;
     s32 startTick;
-    fn_80005C20();
+    updateHudFrameDelta();
     overlay = (s32 *)*(u32 *)((u8 *)lbl_8034EEB8 + 0x5C);
     if (overlay[2] != 3) {
         overlay[2] = 3;
