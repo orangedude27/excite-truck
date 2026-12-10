@@ -22,7 +22,7 @@ extern "C" void *fn_8022DB50(void *, const char *, const char *, s32, s32);
 extern "C" void *fn_8022DCC4(void *, s32 *, s32, s32);
 extern "C" s32 createSoundObject(const char *, s32);
 extern u8 lbl_8033CAE8[];
-extern "C" unsigned char lbl_80490558[];
+extern "C" unsigned char gUiSoundGroups[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *lbl_8055B6B0;
 extern "C" int lbl_8055EF40;
@@ -238,7 +238,7 @@ extern "C" s32 screenToViewportRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern float lbl_80563450;
 extern "C" float getEffectiveMasterVolume(void);
 extern "C" int lbl_8055EF5C;
-extern "C" unsigned char lbl_80490558[];
+extern "C" unsigned char gUiSoundGroups[];
 extern "C" char *lbl_8055B6B0;
 
 extern "C" s32 fn_80128668(void);
@@ -388,11 +388,11 @@ extern "C" void fn_80211690(s32 arg0) {
         lbl_8055EF24 = 0;
         lbl_8055EF28 = 0;
     }
-    memset(lbl_80490558, 0, 0xC0);
+    memset(gUiSoundGroups, 0, 0xC0);
     if (arg0 == 1) {
-        Ent18 *e = (Ent18 *)lbl_80490558;
+        Ent18 *e = (Ent18 *)gUiSoundGroups;
         const char *s = base + 0x1D8;
-        ((Ent18 *)lbl_80490558)[0].name = base + 0x1E8; e[0].f = lbl_80563438; memset(e[0].v, 0, 0x10);
+        ((Ent18 *)gUiSoundGroups)[0].name = base + 0x1E8; e[0].f = lbl_80563438; memset(e[0].v, 0, 0x10);
         e[2].name = s;            e[2].f = lbl_80563438; memset(e[2].v, 0, 0x10);
         e[3].name = base + 0x1F4; e[3].f = lbl_80563438; memset(e[3].v, 0, 0x10);
         e[1].name = base + 0x200; e[1].f = lbl_8056343C; memset(e[1].v, 0, 0x10);
@@ -401,9 +401,9 @@ extern "C" void fn_80211690(s32 arg0) {
         e[6].name = s;            e[6].f = lbl_80563438; memset(e[6].v, 0, 0x10);
         e[7].name = s;            e[7].f = lbl_80563438; memset(e[7].v, 0, 0x10);
     } else {
-        Ent18 *e = (Ent18 *)lbl_80490558;
+        Ent18 *e = (Ent18 *)gUiSoundGroups;
         const char *s = base + 0x238;
-        ((Ent18 *)lbl_80490558)[0].name = base + 0x228; e[0].f = lbl_80563438; memset(e[0].v, 0, 0x10);
+        ((Ent18 *)gUiSoundGroups)[0].name = base + 0x228; e[0].f = lbl_80563438; memset(e[0].v, 0, 0x10);
         e[2].name = s;            e[2].f = lbl_80563438; memset(e[2].v, 0, 0x10);
         e[3].name = s;            e[3].f = lbl_80563438; memset(e[3].v, 0, 0x10);
         e[1].name = s;            e[1].f = lbl_80563438; memset(e[1].v, 0, 0x10);
@@ -413,7 +413,7 @@ extern "C" void fn_80211690(s32 arg0) {
         e[7].name = base + 0x264; e[7].f = lbl_80563438; memset(e[7].v, 0, 0x10);
     }
     {
-        Ent18 *e = (Ent18 *)lbl_80490558;
+        Ent18 *e = (Ent18 *)gUiSoundGroups;
         for (i = 0; i < 8; i++, e++) {
             if (e->name != 0) {
                 for (j = 0; j < 4; j++)
@@ -461,7 +461,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     int i;
     int heapBytesInUse;
 
-#define s_soundSlots      lbl_80490558 /* 8 x {name, f32, 4 sound objects} = 0xC0 bytes */
+#define s_soundSlots      gUiSoundGroups /* 8 x {name, f32, 4 sound objects} = 0xC0 bytes */
 #define s_artSets         lbl_80490528 /* 3 x 4 art sets loaded by name, 0 when not loaded */
 #define s_heapBytesAtInit lbl_8055EF18 /* heap in use when fn_80211690 set the UI up */
 
@@ -2063,7 +2063,7 @@ extern "C" void playUiSound(s32 groupIndex) {
         lbl_8055EF5C = 0;
     }
     entryOffset = groupIndex * 0x18;
-    table = (struct Entry *)lbl_80490558;
+    table = (struct Entry *)gUiSoundGroups;
     object = table[groupIndex].objects[slotIndex];
     if (object == 0)
         return;
