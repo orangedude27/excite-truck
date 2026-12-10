@@ -2787,7 +2787,7 @@ struct Mgr_FFEC {
 extern "C" float lbl_80561A10;
 #pragma push
 #pragma opt_dead_assignments off
-extern "C" s32 setupStartPosCamera(void *arg0, void *arg1, s32 arg2)
+extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPosIndex)
 {
   struct State
   {
@@ -2825,17 +2825,17 @@ extern "C" s32 setupStartPosCamera(void *arg0, void *arg1, s32 arg2)
       AssignMid(dst, x, y);
     }
   };
-  char obj[0x38];
+  char followerObj[0x38];
   MathVec2_FFEC pts[3];
-  char place[0x10];
+  char placeName[0x10];
   State state;
-  char bound[0x10];
+  char boundName[0x10];
   MathVec2_FFEC pos;
   MathVec2_FFEC dir;
   MathVec2_FFEC copy;
-  void *obj2;
-  s32 i;
-  MathVec2_FFEC *p;
+  void *startPosObj;
+  s32 boundIdx;
+  MathVec2_FFEC *pt;
   void *manager;
   s32 best;
   float bestLen;
@@ -2847,26 +2847,26 @@ extern "C" s32 setupStartPosCamera(void *arg0, void *arg1, s32 arg2)
   manager = *((void **) (((char *) fn_8000AC38()) + 0x20));
   if (manager != 0)
   {
-    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(place, 0x10, lbl_80330DF4, arg2);
-    obj2 = ((ObjInner_FFEC *) manager)->i21(place);
-    if (obj2 != 0)
+    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(placeName, 0x10, lbl_80330DF4, startPosIndex);
+    startPosObj = ((ObjInner_FFEC *) manager)->i21(placeName);
+    if (startPosObj != 0)
     {
       pos.x = lbl_80561980;
       pos.y = lbl_80561980;
       dir.x = lbl_80561980;
       dir.y = lbl_80561980;
-      p = pts;
-      i = 0;
+      pt = pts;
+      boundIdx = 0;
       do
       {
-        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(bound, 0x10, lbl_8055A270, i);
-        Vec2_FFEC ret = ((Obj2_FFEC *) obj2)->o13(bound);
-        p->x = ret.x;
-        p->y = ret.y;
-        p++;
-        i++;
+        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(boundName, 0x10, lbl_8055A270, boundIdx);
+        Vec2_FFEC ret = ((Obj2_FFEC *) startPosObj)->o13(boundName);
+        pt->x = ret.x;
+        pt->y = ret.y;
+        pt++;
+        boundIdx++;
       }
-      while (i < 3);
+      while (boundIdx < 3);
       best = H::FindLongest(pts);
       {
         s32 i1 = (best + 1) % 3;
@@ -2884,14 +2884,14 @@ extern "C" s32 setupStartPosCamera(void *arg0, void *arg1, s32 arg2)
       inv = lbl_80561984 / len;
       dir.x = dir.x * inv;
       dir.y = dir.y * inv;
-      if (((Obj2_FFEC *) obj2)->o10(lbl_80330E04, 1) != 0)
+      if (((Obj2_FFEC *) startPosObj)->o10(lbl_80330E04, 1) != 0)
       {
-        constructPathFollower(obj);
-        fn_80135D60(obj, ((Mgr_FFEC *) getSceneCallbackSingleton())->m1(0));
+        constructPathFollower(followerObj);
+        fn_80135D60(followerObj, ((Mgr_FFEC *) getSceneCallbackSingleton())->m1(0));
         state.node = 0;
         state.id = 0x2710;
         state.frac = lbl_80561980;
-        fn_801355C0(obj, &pos, 0, &state, 0);
+        fn_801355C0(followerObj, &pos, 0, &state, 0);
         node = state.node;
         pos.x = MathVec2_FFEC::LerpF(*((float *) node), *((float *) (*((void **) (((char *) node) + 0x14)))), state.frac);
         pos.y = MathVec2_FFEC::LerpF(*((float *) (((char *) node) + 4)), *((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 4)), state.frac);
@@ -2901,14 +2901,14 @@ extern "C" s32 setupStartPosCamera(void *arg0, void *arg1, s32 arg2)
         inv = lbl_80561984 / len;
         dir.x = dir.x * inv;
         dir.y = dir.y * inv;
-        ((void (*)(void *, s32)) fn_8013530C)(obj, -1);
+        ((void (*)(void *, s32)) fn_8013530C)(followerObj, -1);
       }
-      setupGroundCameraFrame(arg1, &pos.x, &dir.x);
-      speed = ((Obj2_FFEC *) obj2)->o8(lbl_8055A278, lbl_80561980);
+      setupGroundCameraFrame(camFrame, &pos.x, &dir.x);
+      speed = ((Obj2_FFEC *) startPosObj)->o8(lbl_8055A278, lbl_80561980);
       scale = lbl_80561A10 * speed;
-      *((float *) (((char *) arg1) + 0x30)) = (*((float *) (((char *) arg1) + 0x18))) * scale;
-      *((float *) (((char *) arg1) + 0x34)) = (*((float *) (((char *) arg1) + 0x1C))) * scale;
-      *((float *) (((char *) arg1) + 0x38)) = (*((float *) (((char *) arg1) + 0x20))) * scale;
+      *((float *) (((char *) camFrame) + 0x30)) = (*((float *) (((char *) camFrame) + 0x18))) * scale;
+      *((float *) (((char *) camFrame) + 0x34)) = (*((float *) (((char *) camFrame) + 0x1C))) * scale;
+      *((float *) (((char *) camFrame) + 0x38)) = (*((float *) (((char *) camFrame) + 0x20))) * scale;
       return 1;
     }
   }
