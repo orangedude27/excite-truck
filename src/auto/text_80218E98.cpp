@@ -7325,7 +7325,7 @@ extern "C" void fn_80224328(void *self) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void *fn_8022435C(u8 *self, s32 initial, u8 *resource,
+extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
                              s32 length, s32 *link) {
     char name[0x100];
 
@@ -7396,7 +7396,7 @@ extern "C" void fn_8022455C(void *arg0) {
 extern "C" double sin(double);
 
 /* --- Intensity fade ----------------------------------------------------
- * fn_8022435C builds one of these (vtable lbl_8033E248) from a resource whose
+ * constructIntensityFade builds one of these (vtable lbl_8033E248) from a resource whose
  * +0x9C word gives the fade rate, its sign picking the mode.  fn_80224864
  * starts a fade when the effect starts or stops playing, updateIntensityFade runs it
  * every frame and renderIntensityFade hands the value to the effect slot at +0x284,
@@ -7404,7 +7404,7 @@ extern "C" double sin(double);
  * uses are named; the ones around them belong to the functions here.
  */
 typedef struct IntensityFade {
-    u8 header[0x248];  /* the object this is part of, see fn_8022435C */
+    u8 header[0x248];  /* the object this is part of, see constructIntensityFade */
     s32 mode;          /* 0x248: 0 fades in/out of 0.0, 1 of 0.1 */
     f32 startTime;     /* 0x24C: getActiveTimeSeconds() time the current fade began at */
     u8 pad_250[0x10];
