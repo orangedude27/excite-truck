@@ -3408,19 +3408,22 @@ next_slot:
 }
 #pragma pop
 
-/* Reads bytes from the current buffered stream chunk if available; advances read position on success. */
-extern "C" s32 readResourceStream(void *stream, void *dst, s32 length) {
-    s32 pos = *(s32 *)((u8 *)stream + 0x28);
+/* Reads `length` bytes from a ResourceStream if a READY slot's chunk covers the
+   boundary: 0 when the read would reach the file's limit or no ready chunk holds
+   the boundary; otherwise copies out of that slot's buffer, advances the boundary
+   and returns 1. */
+extern "C" s32 readResourceStream(ResourceStream *stream, void *dst, s32 length) {
+    s32 pos = stream->boundary;
+    ResourceStreamEntry *slot;
     s32 i;
-    if (pos + length >= *(s32 *)((u8 *)stream + 0x24)) return 0;
-    for (i = 0; i < 2; i++) {
-        u8 *slot = (u8 *)stream + 4 + i * 0x10;
+    if (pos + length >= stream->limit) return 0;
+    for (i = 0, slot = stream->entries; i < STREAM_SLOT_COUNT; i++, slot++) {
         s32 start;
-        if (*(s32 *)(slot + 0xC) != 2) continue;
-        start = *(s32 *)(slot + 8);
-        if (pos >= start && pos < start + *(s32 *)stream) {
-            memcpy(dst, (u8 *)*(void **)slot + (pos - start), length);
-            *(s32 *)((u8 *)stream + 0x28) += length;
+        if (slot->state != STREAM_SLOT_READY) continue;
+        start = slot->position;
+        if (pos >= start && pos < start + stream->size) {
+            memcpy(dst, (u8 *)slot->buffer + (pos - start), length);
+            stream->boundary += length;
             return 1;
         }
     }
