@@ -289,7 +289,7 @@ extern char *strncpy(char *, const char *, unsigned int);
 extern char lbl_80349348[], lbl_80349354[];
 extern void fn_80296D24(void);
 #pragma use_lmw_stmw off
-void fn_80296838(void *obj) {
+void destroyFlipBook(void *obj) {
     int offset;
     int i;
     int entryPtr;
@@ -359,7 +359,7 @@ void *arg0;
         }
         link = (void **)((char *)*link + 0x20);
     }
-    fn_80296838(arg0);
+    destroyFlipBook(arg0);
 
     #undef gObjectListHead
 }
@@ -491,7 +491,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
             releaseValueFile(iterator);
         }
         if (valid == 0) {
-            fn_80296838(book);
+            destroyFlipBook(book);
             book = 0;
         }
     }
