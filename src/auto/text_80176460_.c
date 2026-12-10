@@ -51,7 +51,7 @@ void fn_8013A208(void);
 extern s32 lbl_8055E3CC;
 extern u32 lbl_8055E3F8;
 extern s32 lbl_8055E3E0;
-extern s32 lbl_8055E3F4;
+extern s32 sPhysicsState;
 extern u8 lbl_8055E3EC;
 extern char lbl_80331604[];
 extern void Abend_Log(const char *, ...);
@@ -193,7 +193,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   ((u32 *) (base + 0x18))[3] = p3;
   ((u32 *) (base + 0x18))[4] = p4;
   strcpy(((char *) base) + 0x30, arg1);
-  lbl_8055E3F4 = zero;
+  sPhysicsState = zero;
   lbl_8055E3BD = one;
   lbl_8055E3C0 = zero;
   lbl_8055E3D4 = zero;
@@ -236,7 +236,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
 /* Shuts down the physics module: unregisters its update callback, clears state, runs subsystem shutdown steps, frees the physics heap/work buffers, resets scene timing, and marks the module inactive. */
 void fn_801765B8(void) {
     fn_801777C0();
-    lbl_8055E3F4 = 0;
+    sPhysicsState = 0;
     fn_801D0BF4();
     fn_801B6614();
     fn_801AE5AC();
@@ -257,7 +257,7 @@ void stepPhysicsState(void) {
 #pragma scheduling invalid_target
 /* Initialize physics: seal the init stream with a sentinel and log how much of it was used, pump the state machine until it leaves the init state (abort after 10 ticks), then enter state 3, arm the fade-in and notify listeners. */ void fn_80176614(void) {
     s32 ticks;
-    lbl_8055E3F4 = 1;
+    sPhysicsState = 1;
     MemStreamPtr_writeWord(lbl_8055E3E0, -1);
     Abend_Log(sPhysicsDebugStrings, MemStreamPtr_tell(lbl_8055E3E0), 0x10000);
     ticks = 0;
@@ -267,8 +267,8 @@ loop_body:
     ticks++;
     if (ticks >= 10) Abend_Panic(lbl_803315C8);
 loop_test:
-    if (lbl_8055E3F4 == 1) goto loop_body;
-    lbl_8055E3F4 = 3;
+    if (sPhysicsState == 1) goto loop_body;
+    sPhysicsState = 3;
     fn_80176DE0();
     lbl_8055E3F0 = fn_802090D4((s32)&lbl_8055A2F8);
     fn_8017779C();
@@ -279,7 +279,7 @@ extern s32 fn_80209110(s32 *);
 void fn_801766C4(void) {
     /* Pump the physics/scene state machine until it reaches state 8, then release lbl_8055E3F0. */
     s32 i = 0;
-    lbl_8055E3F4 = 7;
+    sPhysicsState = 7;
     goto check_state;
 loop:
     stepPhysicsStateMachine();
@@ -287,7 +287,7 @@ loop:
     if (i >= 10)
         Abend_Panic(lbl_803315E8);
 check_state:
-    if (lbl_8055E3F4 != 8)
+    if (sPhysicsState != 8)
         goto loop;
     fn_80209110(&lbl_8055E3F0);
 }
@@ -348,7 +348,7 @@ void restartPhysicsPostRace(s32 arg0) {
 
     if (arg0 != 3) {
         __AXDSPInitCallback_801769E0();
-        lbl_8055E3F4 = 5;
+        sPhysicsState = 5;
         i = 0;
         goto first_test;
     first_body:
@@ -358,7 +358,7 @@ void restartPhysicsPostRace(s32 arg0) {
             Abend_Panic(lbl_803316EC);
         }
     first_test:
-        if (lbl_8055E3F4 == 5) {
+        if (sPhysicsState == 5) {
             goto first_body;
         }
     }
@@ -812,7 +812,7 @@ s32 *fn_80176C0C(register s32 *dst, const s32 *src) {
 }
 #pragma scheduling on
 #pragma dont_inline on
-/* Promotes the pending PhysicsCommand (sPendingCommand / lbl_804303D4) into the active command slot (lbl_804303C8), resets the pending command to PHYS_MODE_NONE, runs physics world reset (fn_80179320), and advances the physics state machine (lbl_8055E3F4) to state 3. */
+/* Promotes the pending PhysicsCommand (sPendingCommand / lbl_804303D4) into the active command slot (lbl_804303C8), resets the pending command to PHYS_MODE_NONE, runs physics world reset (fn_80179320), and advances the physics state machine (sPhysicsState) to state 3. */
 void fn_80176C4C(void) {
     if (*(volatile s32 *)sPendingCommand != PHYS_MODE_NONE) {
         ((s32 *)lbl_804303C8)[0] = *(s32 *)sPendingCommand;
@@ -823,20 +823,20 @@ void fn_80176C4C(void) {
         memset(sPendingCommand + 2, 0, 1);
     }
     fn_80179320();
-    lbl_8055E3F4 = 3;
+    sPhysicsState = 3;
 }
-/* Updates the physics/system state each tick: consumes a pending command (if set), dispatches the current state (lbl_8055E3F4) to its handler(s), logs unknown states, and applies deferred flags. */
-/* One tick of the physics state machine: runs the pending car-state pair swap, dispatches the current state (lbl_8055E3F4) to its handler, panics on an unknown state, then applies the deferred scene-change flags. */ void stepPhysicsStateMachine(void) {
+/* Updates the physics/system state each tick: consumes a pending command (if set), dispatches the current state (sPhysicsState) to its handler(s), logs unknown states, and applies deferred flags. */
+/* One tick of the physics state machine: runs the pending car-state pair swap, dispatches the current state (sPhysicsState) to its handler, panics on an unknown state, then applies the deferred scene-change flags. */ void stepPhysicsStateMachine(void) {
     fn_802E4C14(1);
     if (lbl_80430418 != 0) {
         u8 *pending = (u8 *)&lbl_80430418;
         swapCarStatePairTmp(*(u32 *)(pending + 4), *(u32 *)(pending + 8));
         lbl_80430418 = 0;
     }
-    switch ((u32)lbl_8055E3F4) {
+    switch ((u32)sPhysicsState) {
         case 0:
             ((void (*)(s32))fn_80178DD4)(lbl_8055E3DC);
-            lbl_8055E3F4 = 2;
+            sPhysicsState = 2;
             break;
         case 1:
             fn_8017952C();
@@ -847,14 +847,14 @@ void fn_80176C4C(void) {
         case 3:
             fn_80179110();
             fn_8017952C();
-            lbl_8055E3F4 = 6;
+            sPhysicsState = 6;
             break;
         case 4:
             fn_8017952C();
             break;
         case 5:
             globalShutdown();
-            lbl_8055E3F4 = 8;
+            sPhysicsState = 8;
             break;
         case 6:
         case 7:
@@ -864,7 +864,7 @@ void fn_80176C4C(void) {
     }
     goto check_flags;
 log_state:
-    Abend_Panic(lbl_80331810, *(volatile s32 *)&lbl_8055E3F4);
+    Abend_Panic(lbl_80331810, *(volatile s32 *)&sPhysicsState);
 check_flags:
     if (*(u8 *)&lbl_8055E3D4 != 0) {
         fn_801B235C();
