@@ -357,7 +357,7 @@ extern "C" float fn_801452E0(void *propertySource, const char *propertyName) {
 
 extern "C" f32 lbl_805615E0;
 extern "C" s32 keyWid;
-extern "C" s32 lbl_80559DE4;
+extern "C" s32 keyHit;
 extern "C" s32 lbl_80559DE8;
 extern "C" s32 lbl_80559DEC;
 extern "C" s32 lbl_80559DF0;
@@ -372,7 +372,7 @@ extern "C" void fn_80145438(void *outEntry, void *propertySource) {
     V *obj = (V *)propertySource;
     initBasicTextEntry(outEntry, propertySource);
     *(f32 *)((u8 *)outEntry + 0x10) = obj->f7((const char *)&keyWid); /* "wid" */
-    *(f32 *)((u8 *)outEntry + 0x14) = obj->f7((const char *)&lbl_80559DE4); /* "hit" */
+    *(f32 *)((u8 *)outEntry + 0x14) = obj->f7((const char *)&keyHit); /* "hit" */
     *(f32 *)((u8 *)outEntry + 0x18) = fn_801452E0(propertySource, (const char *)&lbl_80559DE8); /* "u0" */
     *(f32 *)((u8 *)outEntry + 0x20) = fn_801452E0(propertySource, (const char *)&lbl_80559DEC); /* "u1" */
     *(f32 *)((u8 *)outEntry + 0x1C) = fn_801452E0(propertySource, (const char *)&lbl_80559DF0); /* "v0" */
@@ -426,7 +426,7 @@ extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) 
     PropertySet *props = (PropertySet *)propertySource;
     initBasicTextEntry(entry, propertySource);
     entry->width = props->getFloat((const char *)&keyWid);  /* "wid" */
-    entry->height = props->getFloat((const char *)&lbl_80559DE4); /* "hit" */
+    entry->height = props->getFloat((const char *)&keyHit); /* "hit" */
     entry->color = parseColorProp(propertySource, keyColor);     /* "color" */
 }
 
