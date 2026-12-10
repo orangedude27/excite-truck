@@ -87,18 +87,18 @@ void *loadPoolCreate(void *self, s32 count, s32 stride) {
 void loadPoolPoll(LoadPool *pool, s32 unused) {
     s32 i;
     LoadPoolEntry *entry;
-    s32 result;
-    s32 value;
+    s32 status;
+    s32 size;
     for (i = 0; i < pool->count; i++) {
         entry = (LoadPoolEntry *)((char *)pool->entries + i * 0x18);
         if (entry->state == 1) {
-            value = 0;
-            result = completeStreamRead(entry->obj, &value);
-            if (result != 0) {
+            size = 0;
+            status = completeStreamRead(entry->obj, &size);
+            if (status != 0) {
                 entry->state = 2;
                 loadPoolReleaseObject(entry->obj);
                 entry->obj = 0;
-                if (entry->cb != 0) entry->cb((void *)result, (void *)value, entry->unk10);
+                if (entry->cb != 0) entry->cb((void *)status, (void *)size, entry->unk10);
             }
         }
     }
