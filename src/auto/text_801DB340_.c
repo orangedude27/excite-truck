@@ -941,13 +941,13 @@ static inline float fabsf_msl(float x) { return fabs_msl(x); }
 /* Queue one pending ground entry at world (x, z): probe every one of the 75
  * terrain overlay layers (each alone, the others zeroed), keep the 3 whose
  * height deltas are largest, and store the caller's value adjusted from the
- * current height to the layer-free base height. fn_801DD808 later flushes
+ * current height to the layer-free base height. flushPendingGroundEntries later flushes
  * the queue with the live weights. When no layer affects the point (all
  * deltas within float epsilon), the taken slot is released right away. */
 extern "C" void queueGroundLayerInfluence(float *value, int flag, float x, float z)
 {
     /* One 0x20-byte slot of the pending queue (pendingEntries): the float
-     * fn_801DD808 accumulates into, the base height, and the 3 terrain
+     * flushPendingGroundEntries accumulates into, the base height, and the 3 terrain
      * layers with the largest influence. */
     struct Slot {
         float *value;
@@ -1042,7 +1042,7 @@ extern "C" void queueGroundLayerInfluence(float *value, int flag, float x, float
 
 extern int fn_801DC9B0(void);
 extern int fn_801DCA60(void);
-void fn_801DD808(void) {
+void flushPendingGroundEntries(void) {
     /* Write out computed float values for each 0x20-byte entry by combining a base
        value with three indexed terms from terrainWeights. */
     unsigned char *entry = pendingEntries;

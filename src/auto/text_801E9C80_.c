@@ -239,6 +239,6 @@ void fn_801EA1E0(s32 value, s32 flag) { ((void (*)(s32, s32))queueGroundLayerInf
 
 /* Thunk: apply pending accumulated values to all active entries. */
 void fn_801EA1F0(void) {
-    fn_801DD808();
+    flushPendingGroundEntries();
 }
 
