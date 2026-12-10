@@ -911,25 +911,25 @@ extern "C" int lbl_80349AB0[];
 extern "C" void fn_8028E584(void*, void*);
 extern "C" s32 getTrackCount(void*);
 #pragma scheduling invalid_target
-extern "C" void updateTrailEmitterPhase(void* particleSystem, const void* emitter) {
+/* Advance a trail emitter's looping 0..1 phase by 0.1, spawning particles via the emission callback when the phase nears the cycle end, then wrap and advance again. */ extern "C" void updateTrailEmitterPhase(void* particleSystem, const void* emitter) {
     /* Advance an emitter's looping 0..1 phase, firing the emission callback and
      * wrapping the phase when it reaches the end of the cycle. */
     f32 wrapPoint = 1.0f;
     s32 trackIndex = *(const s32*)((const char*)emitter + 0x28);
     f32* phase = (f32*)((char*)particleSystem + (trackIndex << 4) + 0x20);
     f32 wrapThreshold = wrapPoint - s_floatEpsilon;
-    f32 currentPhase = *phase;
-    int shouldEmit = currentPhase > wrapThreshold;
-    if (shouldEmit) {
+    f32 phaseValue = *phase;
+    int emitNow = phaseValue > wrapThreshold;
+    if (emitNow) {
         ((void (*)(void*, void*, void*))fn_8028E584)(
             *(void**)((char*)particleSystem + 0xC), (void*)emitter, (char*)emitter + 0xC);
     }
     trackIndex = *(const s32*)((const char*)emitter + 0x28);
     phase = (f32*)((char*)particleSystem + (trackIndex << 4) + 0x20);
     f32 wrapThreshold2 = 1.0f - s_floatEpsilon;
-    f32 phase2 = *phase;
-    if (phase2 > wrapThreshold2) {
-        *phase = phase2 - 1.0f;
+    f32 phaseValue2 = *phase;
+    if (phaseValue2 > wrapThreshold2) {
+        *phase = phaseValue2 - 1.0f;
     }
     *phase += 0.1f;
 }
