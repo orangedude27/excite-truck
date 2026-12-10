@@ -3181,28 +3181,18 @@ extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
         i++;
       }
       while (i < 3);
-      best = 2;
-      bestLen = MathVec2_648(pts[2].x - pts[0].x, pts[2].y - pts[0].y).LengthSq();
-      for (i = 0; i < 2; i++)
-      {
-        float d = MathVec2_648(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
-        if (d > bestLen)
-        {
-          bestLen = d;
-          best = i;
-        }
-      }
+      best = MathVec2_648::FindLongest(pts);
       {
         s32 i1 = (best + 1) % 3;
-        s32 i2 = (best + 2) % 3;
-        copy = MathVec2_648(
+        MathVec2_648::AssignMidWrap(
+          copy,
           MathVec2_648::LerpF(pts[best].x, pts[i1].x, 0.5f),
           MathVec2_648::LerpF(pts[best].y, pts[i1].y, 0.5f)
         );
         pos.x = copy.x;
         pos.y = copy.y;
-        dir.x = pts[i2].x - copy.x;
-        dir.y = pts[i2].y - copy.y;
+        dir.x = pts[(best + 2) % 3].x - copy.x;
+        dir.y = pts[(best + 2) % 3].y - copy.y;
       }
       len = (float) mslSqrt((dir.x * dir.x) + (dir.y * dir.y));
       inv = lbl_80561840 / len;
