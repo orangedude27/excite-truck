@@ -160,45 +160,54 @@ extern s32 raycastGroundDown(f32 *, f32 *, s32, s32, s32, f32);
 extern void fn_801B8040(void *, void *, f32);
 extern f32 lbl_805625C8, lbl_805625CC, lbl_805625D0, lbl_805625D4, lbl_805625D8;
 #pragma scheduling 603
-void fn_801B07B4(void *arg0, void *arg1) {
-    volatile s32 sp20;
-    f32 sp1C;
-    void * volatile sp18;
-    volatile s32 sp14, sp10, spC;
-    volatile f32 sp8;
-    f32 x, scale, angle, finalPos;
-    u32 flag;
-    register void *first;
+#pragma cplusplus on
+extern "C" void fn_801B07B4(void *arg0, const void *arg1) {
+    struct Cursor {
+        void *node;
+        f32 dist;
+        s32 flags;
+    };
+    struct Vec3 {
+        f32 x, y, z;
+    };
+    struct Obj {
+        u8 pad0[0x18];
+        struct Vec3 dir;
+        struct Vec3 pos;
+        struct Vec3 vel;
+        s32 unk3C;
+    };
+    struct Cursor cursor;
+    struct Obj *obj;
+    f32 x, scale, finalPos;
+    s32 container;
 
-    sp18 = *(void **)arg1;
-    sp1C = *(f32 *)((u8 *)arg1 + 4);
-    sp20 = *(s32 *)((u8 *)arg1 + 8);
-    while ((first = sp18, ((s32 (*)(void *, void *))marchRayUntilHit)(first, (u8 *)first + 8)))
-        sp18 = *(void **)((u8 *)sp18 + 0x14);
-    fn_801B8040(arg0, (void *)&sp18, lbl_805625BC);
-    x = *(f32 *)((u8 *)arg0 + 0x18);
-    scale = lbl_805625C8;
-    *(f32 *)((u8 *)arg0 + 0x30) = x * scale;
-    *(f32 *)((u8 *)arg0 + 0x34) = *(f32 *)((u8 *)arg0 + 0x1C) * scale;
-    *(volatile s32 *)((u8 *)arg0 + 0x3C) = 0;
-    *(f32 *)((u8 *)arg0 + 0x38) = *(f32 *)((u8 *)arg0 + 0x20) * scale;
-    flag = *(volatile s32 *)&lbl_8055E670;
-    sp10 = *(s32 *)((u8 *)arg0 + 0x28);
-    spC = *(s32 *)((u8 *)arg0 + 0x24);
-    sp14 = *(s32 *)((u8 *)arg0 + 0x2C);
-    if (flag && pointInContainer(*(f32 *)(void *)&spC, *(f32 *)(void *)&sp14)) {
-        angle = *(f32 *)(void *)&sp10;
-        *(f32 *)(void *)&sp10 = angle + lbl_805625CC;
-        if (raycastGroundDown((f32 *)(void *)&spC, (f32 *)(void *)&sp8, 0, 0, 0,
-                        angle))
-            *(f32 *)((u8 *)arg0 + 0x28) = lbl_805625D0 + *(f32 *)(void *)&sp8;
+    cursor = *(const struct Cursor *)arg1;
+    obj = (struct Obj *)arg0;
+    while (((s32 (*)(void *, void *))marchRayUntilHit)(cursor.node, (u8 *)cursor.node + 8)) {
+        cursor.node = *(void **)((u8 *)cursor.node + 0x14);
     }
-    finalPos = *(f32 *)((u8 *)arg0 + 0x28) + lbl_805625D4;
-    *(f32 *)((u8 *)arg0 + 0x34) = lbl_805625D8;
-    *(f32 *)((u8 *)arg0 + 0x28) = finalPos;
+    fn_801B8040(obj, &cursor, lbl_805625BC);
+    x = obj->dir.x;
+    scale = lbl_805625C8;
+    obj->vel.x = x * scale;
+    obj->vel.y = obj->dir.y * scale;
+    obj->vel.z = obj->dir.z * scale;
+    obj->unk3C = 0;
+    struct Vec3 pos = obj->pos;
+    f32 hitY;
+    container = lbl_8055E670;
+    if (container != 0 && ((s32 (*)(s32, f32, f32))pointInContainer)(container, pos.x, pos.z)) {
+        pos.y += lbl_805625CC;
+        if (((s32 (*)(struct Vec3 *, f32 *, s32, s32, s32))raycastGroundDown)(&pos, &hitY, 0, 0, 0)) {
+            obj->pos.y = lbl_805625D0 + hitY;
+        }
+    }
+    finalPos = obj->pos.y + lbl_805625D4;
+    obj->vel.y = lbl_805625D8;
+    obj->pos.y = finalPos;
 }
-#pragma scheduling on
-#pragma dont_inline on
+#pragma cplusplus off
 /* Forward distance from a base position to a target on a wrapped coordinate:
  * add the wrap span when the target lies behind the base, then subtract the base. */
 u32 fn_801B08E8(u32 basePos, u32 targetPos, s32 wrapSpan) {
