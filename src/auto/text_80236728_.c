@@ -263,8 +263,8 @@ int fn_8023695C(char *name) { return getTrailStatus(name); }
  * Picks the .val file the ValFileAnimList loader (fn_80236A5C) opens: copies
  * the name into the 100-byte global buffer lbl_80498664, truncating it to fit
  * (always NUL-terminated).  A null name is ignored; the buffer keeps whatever
- * name was set last.  fn_80236A5C only builds its default "a_<index>.val"
- * name when this buffer is still empty, and clears it again when it is done,
+ * name was set last.  fn_80236A5C only builds its default "a_<name>.val"
+ * name (via buildDefaultValFileName) when this buffer is still empty, and clears it again when it is done,
  * so a caller such as the credits screen (fn_80236910("a_credits.val")) can
  * point the loader at another file. */
 void fn_80236960(char *fileName) {
