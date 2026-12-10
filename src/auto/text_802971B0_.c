@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef signed int s32;
 __declspec(section ".sdata") extern char lbl_8055CA40[];
-__declspec(section ".sdata") extern char *lbl_8055CA38[];
+__declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
 extern char lbl_80349384[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
@@ -92,9 +92,9 @@ extern "C" void *createSeqNodeElement(void *node) {
     void *element = 0;
     char *typeName = ((Dummy *)node)->v3(lbl_8055CA40);
 
-    /* Create the FlipBookElem handler when the node's "name" is "FlipBookElem" (lbl_8055CA38 factory/name pair); otherwise log the unrecognized type. */
-    if (stricmp(lbl_8055CA38[1], typeName) == 0) {
-        element = ((void *(*)(void *))lbl_8055CA38[0])(node);
+    /* Create the FlipBookElem handler when the node's "name" is "FlipBookElem" (gFlipBookFactoryPair factory/name pair); otherwise log the unrecognized type. */
+    if (stricmp(gFlipBookFactoryPair[1], typeName) == 0) {
+        element = ((void *(*)(void *))gFlipBookFactoryPair[0])(node);
         handled = 1;
     }
     if (handled == 0) {
@@ -106,7 +106,7 @@ extern "C" void *createSeqNodeElement(void *node) {
 #pragma cplusplus reset
 #pragma scheduling on
 __declspec(section ".sdata") extern char lbl_8055CA40[];
-__declspec(section ".sdata") extern char *lbl_8055CA38[];
+__declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
 extern char lbl_80349384[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
@@ -369,7 +369,7 @@ extern s32 fn_80296D2C(s32);
 extern s32 getFlipBookDuration(s32);
 extern float lbl_80564578;
 __declspec(section ".sdata") extern char lbl_8055CA40[];
-__declspec(section ".sdata") extern char *lbl_8055CA38[];
+__declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
 extern char lbl_80349384[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
