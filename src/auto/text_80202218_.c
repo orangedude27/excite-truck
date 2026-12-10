@@ -242,31 +242,33 @@ void shutdownModPool(void) {
     extern void modPoolReleaseLoadedSlot(int);
     extern int modPoolDestroy(int);
     extern int freeNewArrayBlock(int);
-    int entryOffset;
-    int entryIndex;
+    int byteOffset;
+    int index;
 
-    /* Release this object's resources: clear two slots, destroy per-entry handles, free the entry buffer, and reset state. */
-    releaseModelHandle(&lbl_8055ECD0);
-    releaseModelHandle(&lbl_8055ECCC);
-    entryIndex = 0;
-    entryOffset = 0;
+    /* Tear down the modpool system built by fn_802023D4: release the two cached model
+     * handles, release every loaded slot, destroy the pool manager, free the position
+     * table and reset this frame's selected-model count. */
+    releaseModelHandle(&sSecondaryModelHandle);
+    releaseModelHandle(&sPrimaryModelHandle);
+    index = 0;
+    byteOffset = 0;
     goto test;
 loop:
-    modPoolReleaseLoadedSlot(*(int *)((char *)lbl_8055ECC4 + entryOffset + 12));
-    entryOffset += 0x10;
-    entryIndex += 1;
+    modPoolReleaseLoadedSlot(*(int *)((char *)gModpoolEntries + byteOffset + 12));
+    byteOffset += 0x10;
+    index += 1;
 test:
-    if (entryIndex < lbl_8055ECC0)
+    if (index < gModpoolCount)
         goto loop;
-    if (lbl_8055ECC0 > 0) {
+    if (gModpoolCount > 0) {
         modPoolDestroy(gModelPool);
         gModelPool = 0;
-        if (lbl_8055ECC4 != 0)
-            freeNewArrayBlock(lbl_8055ECC4 - 0x10);
-        lbl_8055ECC4 = 0;
+        if (gModpoolEntries != 0)
+            freeNewArrayBlock(gModpoolEntries - 0x10);
+        gModpoolEntries = 0;
     }
-    lbl_8055ECC0 = 0;
-    gSelectedModelIds[0x20] = 0;
+    gModpoolCount = 0;
+    gSelectedModelIds[0x20] = 0; /* struct ModelIdList.count */
 }
 
 void fn_8020268C(void) {
