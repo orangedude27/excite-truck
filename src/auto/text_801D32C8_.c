@@ -221,7 +221,7 @@ extern void *sPhobPool[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Select a phob object from the global pool: return the first slot whose vtable check reports free, otherwise reset and reuse the slot with the smallest timestamp at +0x224. */
-extern "C" int acquirePhobObject(void) {
+/* Return a free phob object from the global pool, or the least-recently-used one (smallest +0x224 timestamp) after resetting its motion state. */ extern "C" int acquirePhobObject(void) {
     struct PhobPoolObject {
         virtual void f0();
         virtual void f1();
