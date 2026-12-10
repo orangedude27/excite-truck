@@ -97,7 +97,7 @@ void initSmokeSystems(void) {
     if (allocResult) allocResult = initMiscSmokeMgr(allocResult);
     lbl_8055F6E0 = (void *)allocResult;
     allocResult = (int)operatorNew(0xa8, smokeData + 0x30);
-    if (allocResult) allocResult = fn_802894B4(allocResult);
+    if (allocResult) allocResult = initExhaustSmokeMgr(allocResult);
     sExhaustSmokeMgr = allocResult;
     allocResult = (int)operatorNew(8, smokeData + 0x44);
     lastAlloc = allocResult;
@@ -690,7 +690,7 @@ int createEngineFireSmoke(int smokeOwner) {
 }
 #pragma pop
 void createLightExhaustSmoke(void *);
-int fn_802894B4(int manager) {
+int initExhaustSmokeMgr(int manager) {
     /* Construct the "exhaust smoke man" manager (name at lbl_80348A90+0x30).
      * createLightExhaustSmoke and createDarkExhaustSmoke create its "light exhaust" and "dark exhaust"
      * effects, storing their handles at +0xA0/+0xA4; fn_80289554 (-> fn_8028967C)
