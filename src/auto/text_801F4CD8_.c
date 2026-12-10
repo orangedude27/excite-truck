@@ -58,7 +58,7 @@ extern char *lbl_8033AC9C[5];
 extern char lbl_8033AD08[];
 extern int stricmp(const char *, const char *);
 extern void decodeBase64(void *, void *, void *);
-extern void fn_801F7160(void *);
+extern void simulateFabricGroup(void *);
 extern void fn_801F7220(void *);
 extern void *findParamObject(void);
 extern void Abend_Panic(const char *, ...);
@@ -115,9 +115,9 @@ void fn_801F4D64(void) {
     lbl_8055EC20 = 0;
 }
 
-/* Run one wind/simulation pass (fn_801F7160) over the global cloth group held in lbl_8055EC18. */
+/* Run one wind/simulation pass (simulateFabricGroup) over the global cloth group held in lbl_8055EC18. */
 void fn_801F4DC4(void) {
-    fn_801F7160(lbl_8055EC18);
+    simulateFabricGroup(lbl_8055EC18);
 }
 
 /* Draw every 0x48-byte ClothEntry in the global cloth group (fn_801F7220 calls fn_801F6880 on each). */
@@ -1529,7 +1529,7 @@ extern void getWindVector(float *);
 #pragma push
 #pragma processor 750
 /* Apply the current wind force to each cloth entry, then step and draw it. */
-void fn_801F7160(void *clothGroup) {
+void simulateFabricGroup(void *clothGroup) {
     float sp[6];
     float offset, scale;
     void *entry;
