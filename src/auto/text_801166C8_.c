@@ -3938,24 +3938,24 @@ check:
         goto yield;
 }
 
-void releaseTickObject(void *alarm) {
-    /* Release a reference to a periodic alarm: decrement its use count, and
-     * when it reaches zero while the alarm is not yet armed, arm a periodic
-     * alarm (frequency at +0x3C) and mark it armed. Interrupts stay disabled
-     * across the update. */
-    if (alarm != 0) {
+void releaseTickObject(void *tick) {
+    /* Release a reference to a tick object: decrement its use count, and when it
+     * reaches zero while idle (state 0), arm its periodic alarm (period in ms at
+     * +0x3C) and mark it idle/armed (state 1). Interrupts stay disabled across
+     * the update. */
+    if (tick != 0) {
         BOOL interruptState = OSDisableInterrupts();
-        s32 refCount = *(volatile s32 *)((u8 *)alarm + 4);
-        *(volatile s32 *)((u8 *)alarm + 4) = refCount - 1;
-        if (*(volatile s32 *)((u8 *)alarm + 4) == 0) {
-            if (*(volatile s32 *)alarm == 0) {
+        s32 refCount = *(volatile s32 *)((u8 *)tick + 4);
+        *(volatile s32 *)((u8 *)tick + 4) = refCount - 1;
+        if (*(volatile s32 *)((u8 *)tick + 4) == 0) {
+            if (*(volatile s32 *)tick == 0) {
                 u64 startTime = (u64)OSGetTime();
-                u32 alarmPeriod = (0x3E8U / *(u32 *)((u8 *)alarm + 0x3C)) *
+                u32 alarmPeriod = (0x3E8U / *(u32 *)((u8 *)tick + 0x3C)) *
                                   (*(volatile u32 *)0x800000F8 / 4U / 1000U);
                 ((void (*)(void *, u64, u64, void (*)(s32)))OSSetPeriodicAlarm)(
-                    (u8 *)alarm + 8, startTime, (u64)alarmPeriod, workManagerAlarmHandler);
+                    (u8 *)tick + 8, startTime, (u64)alarmPeriod, workManagerAlarmHandler);
             }
-            *(s32 *)alarm = 1;
+            *(s32 *)tick = 1;
         }
         OSRestoreInterrupts(interruptState);
     }
