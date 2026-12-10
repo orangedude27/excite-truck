@@ -738,7 +738,7 @@ int fn_80178604(void *header) {
 #pragma scheduling on
 #pragma dont_inline on
 /* Load an object from a stream into *outObject when its header type matches expectedType. */
-int fn_80178678(void *stream, void **outObject, int expectedType) {
+int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
     int dataSize;
     void *buffer;
     int savedPos;
@@ -1060,7 +1060,7 @@ extern void fn_8012F43C(void *);
 extern void fn_8012F418(void *);
 extern int initLineSampler(int, int, int);
 extern int fn_80137C74(void);
-extern int fn_80178678(void *, void **, int);
+extern int loadStreamObjectOfType(void *, void **, int);
 extern void fn_80179320(void);
 extern void fn_8017D2CC(int);
 extern void fn_80181FEC(void);
@@ -1211,7 +1211,7 @@ void fn_80178DD4(int arg0)
   do
   {
     fn_8012F43C((void *) var_r26_2);
-    while (fn_80178678((void *) var_r26_2, &object, var_r27_2) != 0)
+    while (loadStreamObjectOfType((void *) var_r26_2, &object, var_r27_2) != 0)
     {
       if (object != (4 * 0))
       {
