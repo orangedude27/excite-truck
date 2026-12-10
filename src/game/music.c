@@ -139,7 +139,7 @@ s32 operatorNewArray(s32, void*);
 s32 setFloatOption(s32, void*, f32);
 s32 fn_8013365C(void*, void*);
 s32 registerIdentCallback(void*);
-extern void fn_8020A03C(s32, s32);
+extern void handleMusicVolumeEvent(s32, s32);
 extern void LoadFloatOption(int, void *, f32 *);
 #pragma dont_inline on
 /* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ /* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ void fn_80209FFC(void) {
@@ -258,7 +258,7 @@ void initMusicSystem(void) {
     setFloatOption(4, (void *)VOLUME_KEY, defaultVolume);
     volumeCallback = (void *)fn_80209FFC;
     MUSIC_CB_HANDLE = fn_8013365C((void *)&MUSIC_CB_NAME, volumeCallback);
-    registerIdentCallback((void *)fn_8020A03C);
+    registerIdentCallback((void *)handleMusicVolumeEvent);
 #undef MUSIC_CB_HANDLE
 #undef MUSIC_CB_NAME
 #undef VOLUME_KEY
@@ -356,7 +356,7 @@ extern const char lbl_8033C288[];
 /* Music event 3 exports the local volume, 1/2 import it, and 0 applies default. */
 #pragma cplusplus on
 /* Handles music volume events by syncing the global and per-player music volume settings. */
-extern "C" void fn_8020A03C(s32 musicObj, s32 event) {
+extern "C" void handleMusicVolumeEvent(s32 musicObj, s32 event) {
 #define CONFIG_KEY_MUSIC_VOLUME     lbl_8033C278
 #define CONFIG_KEY_PLAYER_MUSIC_VOL lbl_8033C288
 #define OPTIONS_SECTION_SOUND       4
