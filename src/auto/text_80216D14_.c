@@ -67,7 +67,7 @@ struct UiMenuGroup {
     unsigned char gap1[0x3FC];
     int widgetCount;   /* 0x430 */
     unsigned char gap2[4];
-    void (*afterUpdateCb)(void);      /* 0x438: run by fn_8021734C after updating every widget */
+    void (*afterUpdateCb)(void);      /* 0x438: run by updateUiGroupWidgetsAndNotify after updating every widget */
     void (*beforeWidgetsCb)(void);    /* 0x43C: run by fn_802173F8 before its widget walk */
     void (*notifyCb)(void *, void *); /* 0x440: fn_8021747C calls it with two arguments */
     unsigned char gap3[4];
@@ -247,7 +247,7 @@ extern void fn_80128668(void *);
 }
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_8021734C(void *menuGroup) {
+extern "C" void updateUiGroupWidgetsAndNotify(void *menuGroup) {
     register char *entry = (char *)menuGroup;
     register char *self = (char *)menuGroup;
     register int i = 0;

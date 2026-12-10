@@ -540,7 +540,7 @@ extern void gxResetFrameCopyState(s32);
 extern void fn_80127A84(void *, void *, void *);
 extern void fn_801282E8(void);
 extern void appendUiAnimeNode(void);
-extern void fn_8021734C(void *);
+extern void updateUiGroupWidgetsAndNotify(void *);
 extern void fn_8021747C(void *, s32, f32 *, f32);
 extern void fn_80236674(void);
 extern void updateUiAnimationClock(s32);
@@ -578,7 +578,7 @@ s32 fn_802168F0(void *arg0) {
     sPrimaryUiGroup = arg0;
     sp[1] = lbl_80563458;
     appendUiAnimeNode();
-    fn_8021734C(arg0);
+    updateUiGroupWidgetsAndNotify(arg0);
     fn_8021747C(arg0, 0, sp, lbl_80563458);
     fn_801282E8();
     lbl_8055EF70 = 0;
