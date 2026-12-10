@@ -81,29 +81,29 @@ void *fn_8024C3FC(void *object, int deleteFlag) {
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 __declspec(section ".sdata") extern char fmt_percent_s[];
-void refreshIdentSlotDisplay(void) {
+/* Rebuild the driver menu's ident-slot display: copy the 4 IdentInfo slot names and set each state to 2 (active), 1 (available) for the selected slot, else 0. */ void refreshIdentSlotDisplay(void) {
     /* Rebuild the menu's slot display: copy each of the 4 IdentInfo slot names into
      * gIdentSlotNames, and set gIdentSlotStates to 2 for the selected slot when it is
      * active, 1 for the selected slot otherwise, and 0 for every other slot. */
-    char *nameBuf = gIdentSlotNames;
-    int *stateBuf = gIdentSlotStates;
+    char *slotName = gIdentSlotNames;
+    int *slotState = gIdentSlotStates;
     int slot = 0;
-    int stateNone = 0;
-    int stateAvailable = 1;
-    int stateActive = 2;
+    int STATE_NONE = 0;
+    int STATE_AVAILABLE = 1;
+    int STATE_ACTIVE = 2;
     do {
-        boundedSprintf(nameBuf, 0x12, fmt_percent_s, getIdentSlotName(slot));
+        boundedSprintf(slotName, 0x12, fmt_percent_s, getIdentSlotName(slot));
         if (isIdentSlotEmpty(slot) == 0 && slot == getCurrentIdentSlot()) {
             if (isIdentSlotActive(slot) != 0)
-                *stateBuf = stateActive;
+                *slotState = STATE_ACTIVE;
             else
-                *stateBuf = stateAvailable;
+                *slotState = STATE_AVAILABLE;
         } else {
-            *stateBuf = stateNone;
+            *slotState = STATE_NONE;
         }
         slot++;
-        nameBuf += 0x12;
-        stateBuf++;
+        slotName += 0x12;
+        slotState++;
     } while (slot < 4);
 }
 #pragma pop
