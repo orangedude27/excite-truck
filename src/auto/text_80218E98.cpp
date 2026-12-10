@@ -2474,20 +2474,20 @@ extern "C" __declspec(align(32)) char lbl_8033EF68[];
    class' vtable and the readout itself - the f32 to watch, the sprintf format to
    print it with and the scale/offset that turn it into the shown number - starts
    watching the value through addWidgetNotifyData and prints it once. */
-extern "C" void *constructFloatTextReadout(void *object, s32 x, s32 y, void *value, const char *format,
+extern "C" void *constructFloatTextReadout(void *widgetObj, s32 x, s32 y, void *value, const char *format,
                              s32 style, f32 scale, f32 offset) {
-    TextReadoutWidget *widget = (TextReadoutWidget *)object;
+    TextReadoutWidget *widget = (TextReadoutWidget *)widgetObj;
 
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, x, y, 0, style, 0, 0);
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(widgetObj, x, y, 0, style, 0, 0);
     widget->value = value;
-    *(void **)object = lbl_8033EF68;
+    *(void **)widgetObj = lbl_8033EF68;
     widget->scale = scale;
     widget->offset = offset;
     widget->format = format;
     widget->text[0] = 0;
-    addWidgetNotifyData(object, 0, value, 4);
-    refreshTextReadout(object);
-    return object;
+    addWidgetNotifyData(widgetObj, 0, value, 4);
+    refreshTextReadout(widgetObj);
+    return widgetObj;
 }
 
 #pragma dont_inline on
