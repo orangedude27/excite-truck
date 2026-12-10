@@ -4110,34 +4110,34 @@ extern "C" s32 OptionList_handleKey(void *widget, s32 key) {
 #pragma pop
 
 /* Clamp the visible range at widget+0x248 so it stays within bounds and includes the current index at widget+0x25C. */
-extern "C" void clampOptionListScroll(void *widget) {
-    s32 maxVisible;
+/* Scroll the option-list window (total rows, rows per page, top row) so the selected index at widget+0x25C stays inside the visible page. */ extern "C" void clampOptionListScroll(void *widget) {
+    s32 maxTopRow;
     s32 maxVisible2;
-    s32 rangeBase;
-    s32 clampedCount;
-    void *rangeReload;
-    s32 currentIndex2;
-    s32 currentIndex;
-    void *range;
+    s32 rowsPerPage;
+    s32 newTopRow;
+    void *windowReload;
+    s32 selectedIndex2;
+    s32 selectedIndex;
+    void *window;
 
-    range = *(void **)((u8 *)widget + 0x248);
-    if (range != 0) {
-        rangeBase = *(s32 *)((u8 *)range + 4);
-        currentIndex = **(s32 **)((u8 *)widget + 0x25C);
-        if (currentIndex > (rangeBase + *(s32 *)((u8 *)range + 8)) - 1) {
-            clampedCount = (currentIndex - rangeBase) + 1;
-            *(s32 *)((u8 *)range + 8) = clampedCount;
-            maxVisible = *(s32 *)range - *(s32 *)((u8 *)range + 4);
-            if (clampedCount > maxVisible) *(s32 *)((u8 *)range + 8) = maxVisible;
-            if (*(s32 *)((u8 *)range + 8) < 0) *(s32 *)((u8 *)range + 8) = 0;
+    window = *(void **)((u8 *)widget + 0x248);
+    if (window != 0) {
+        rowsPerPage = *(s32 *)((u8 *)window + 4);
+        selectedIndex = **(s32 **)((u8 *)widget + 0x25C);
+        if (selectedIndex > (rowsPerPage + *(s32 *)((u8 *)window + 8)) - 1) {
+            newTopRow = (selectedIndex - rowsPerPage) + 1;
+            *(s32 *)((u8 *)window + 8) = newTopRow;
+            maxTopRow = *(s32 *)window - *(s32 *)((u8 *)window + 4);
+            if (newTopRow > maxTopRow) *(s32 *)((u8 *)window + 8) = maxTopRow;
+            if (*(s32 *)((u8 *)window + 8) < 0) *(s32 *)((u8 *)window + 8) = 0;
         }
-        rangeReload = *(void **)((u8 *)widget + 0x248);
-        currentIndex2 = **(s32 **)((u8 *)widget + 0x25C);
-        if (currentIndex2 < *(s32 *)((u8 *)rangeReload + 8)) {
-            *(s32 *)((u8 *)rangeReload + 8) = currentIndex2;
-            maxVisible2 = *(s32 *)rangeReload - *(s32 *)((u8 *)rangeReload + 4);
-            if (currentIndex2 > maxVisible2) *(s32 *)((u8 *)rangeReload + 8) = maxVisible2;
-            if (*(s32 *)((u8 *)rangeReload + 8) < 0) *(s32 *)((u8 *)rangeReload + 8) = 0;
+        windowReload = *(void **)((u8 *)widget + 0x248);
+        selectedIndex2 = **(s32 **)((u8 *)widget + 0x25C);
+        if (selectedIndex2 < *(s32 *)((u8 *)windowReload + 8)) {
+            *(s32 *)((u8 *)windowReload + 8) = selectedIndex2;
+            maxVisible2 = *(s32 *)windowReload - *(s32 *)((u8 *)windowReload + 4);
+            if (selectedIndex2 > maxVisible2) *(s32 *)((u8 *)windowReload + 8) = maxVisible2;
+            if (*(s32 *)((u8 *)windowReload + 8) < 0) *(s32 *)((u8 *)windowReload + 8) = 0;
         }
     }
 }
