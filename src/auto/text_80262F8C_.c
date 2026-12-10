@@ -583,36 +583,28 @@ void updateControllerSpeakerMenuItem(void *self) {
        the start time at +0x2C it drives the selected controller's rumble at full
        level (1.0), then silence (0.0); mirrors whether this item's page (id at +0x20)
        is the active menu page into the selected flags at +0x1C/+0x29. */
-#define menuPageIndex activeMenuPage
-#define rumbleFullLevel oneFloat     /* 1.0f */
-#define rumbleSilentLevel zeroPointZero  /* 0.0f */
-#define rumblePulseSeconds halfFloat /* 0.5f */
     f32 nowMs = (f32)KERNEL_GetTimeMs();
     f32 rumbleLevelA;
     f32 rumbleLevelB;
     s32 controllerIndex;
 
-    if (nowMs / millisecondsPerSecond - *(f32 *)((u8 *)self + 0x2C) < rumblePulseSeconds) {
-        rumbleLevelA = rumbleFullLevel;
-        rumbleLevelB = rumbleSilentLevel;
+    if (nowMs / millisecondsPerSecond - *(f32 *)((u8 *)self + 0x2C) < halfFloat) {
+        rumbleLevelA = oneFloat;
+        rumbleLevelB = zeroPointZero;
         controllerIndex = *(s32 *)((u8 *)self + 0x24);
         ((s32 (*)(s32, f32, f32))RjoySetRumbleLevel)(controllerIndex, rumbleLevelA, rumbleLevelB);
     } else {
         ((s32 (*)(s32, f32, f32))RjoySetRumbleLevel)(
-            *(s32 *)((u8 *)self + 0x24), rumbleSilentLevel, rumbleSilentLevel);
+            *(s32 *)((u8 *)self + 0x24), zeroPointZero, zeroPointZero);
     }
 
-    if (menuPageIndex == *(s32 *)((u8 *)self + 0x20)) {
+    if (activeMenuPage == *(s32 *)((u8 *)self + 0x20)) {
         *(s32 *)((u8 *)self + 0x1C) = 1;
         *((u8 *)self + 0x29) = 1;
     } else {
         *(s32 *)((u8 *)self + 0x1C) = 0;
         *((u8 *)self + 0x29) = 0;
     }
-#undef menuPageIndex
-#undef rumbleFullLevel
-#undef rumbleSilentLevel
-#undef rumblePulseSeconds
 }
 #pragma pop
 extern const u8 lbl_80346280[];
