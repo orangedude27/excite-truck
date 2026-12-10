@@ -4456,8 +4456,11 @@ extern "C" void fn_8015E5F4(ArrayTracker* group, s32 value) {
 }
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
-    struct A {
+extern "C" void broadcastEventWithCounterSound(ArrayTracker* group, s32 event) {
+    /* Forwards the event to vtable slot 0x24 of every tracker in the group's array, then
+     * advances the group's counter-sound indicator: the same two-sound toggle
+     * BonusGroup_scoreRacer runs after summing a racer's score. */
+    struct Entry {
         virtual void v0();
         virtual void v1();
         virtual void v2();
@@ -4466,37 +4469,39 @@ extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
         virtual void v5();
         virtual void v6();
         virtual void v7();
-        virtual void call(int);
+        virtual void notify(s32);   /* slot 0x24: what the group forwards here */
     };
-    int offset = 0;
-    int i = 0;
-    while (i < *(int *)((char *)arg0 + 8)) {
-        A *item = *(A **)((char *)*(void **)((char *)arg0 + 4) + offset);
-        item->call(arg1);
+    s32 offset = 0;
+    s32 i = 0;
+    while (i < group->mCount) {
+        Entry* item = *(Entry**)((u8*)group->mTrackers + offset);
+        item->notify(event);
         offset += 4;
         i += 1;
     }
-    void *state = *(void **)((char *)arg0 + 0x50);
-    void *obj = *(void **)state;
-    if (obj != 0) {
-        if (*(int *)((char *)state + 8) == 0) {
-            *(char *)((char *)obj + 0x4a) = 0;
-            *(char *)((char *)obj + 0x4b) = 1;
-            *(char *)((char *)obj + 0x49) = 1;
+    /* Counter-sound holder: +0 current sound, +4 the other sound, +8 "used once",
+     * +0xC the previous used state; the sounds' flags live at +0x49..+0x4C. */
+    void* state = group->mCounterSound;
+    void* current = *(void**)state;
+    if (current != 0) {
+        if (*(s32*)((u8*)state + 8) == 0) {
+            *(u8*)((u8*)current + 0x4a) = 0;
+            *(u8*)((u8*)current + 0x4b) = 1;
+            *(u8*)((u8*)current + 0x49) = 1;
         } else {
-            obj = *(void **)((char *)state + 4);
-            if (obj != 0 && *(int *)((char *)state + 0xc) == 0) {
-                *(char *)((char *)obj + 0x49) = 1;
-                *(char *)((char *)obj + 0x4b) = 0;
-                *(char *)((char *)obj + 0x4a) = 0;
+            void* previous = *(void**)((u8*)state + 4);
+            if (previous != 0 && *(s32*)((u8*)state + 0xc) == 0) {
+                *(u8*)((u8*)previous + 0x49) = 1;
+                *(u8*)((u8*)previous + 0x4b) = 0;
+                *(u8*)((u8*)previous + 0x4a) = 0;
             }
-            void *cur = *(void **)state;
-            *(char *)((char *)cur + 0x4a) = 1;
-            *(char *)((char *)cur + 0x4c) = 0;
+            void* currentAgain = *(void**)state;
+            *(u8*)((u8*)currentAgain + 0x4a) = 1;
+            *(u8*)((u8*)currentAgain + 0x4c) = 0;
         }
     }
-    *(int *)((char *)state + 0xc) = *(int *)((char *)state + 8);
-    *(int *)((char *)state + 8) = 1;
+    *(s32*)((u8*)state + 0xc) = *(s32*)((u8*)state + 8);
+    *(s32*)((u8*)state + 8) = 1;
 }
 #pragma pop
 /* Broadcast a 3-argument (s32, s32, f32) call to each active child entry when this container is enabled. */
