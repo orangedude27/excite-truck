@@ -1702,28 +1702,28 @@ void resetRingSetModels(void *controller) {
 }
 
 #pragma scheduling invalid_target
-void activateSelectedRingSet(void *arg0) {
+/* Activate the ring-set controller's selected ring set: mark the 0x14-byte entry active, reset its timer and counter, then enable each of its gem objects. */ void activateSelectedRingSet(void *controller) {
     /* Activate the selected 0x14-byte item entry and enable each of its sub-handles. */
-    u8 **baseSlot;
-    s32 index = *(s32 *)((u8 *)arg0 + 0x2c);
-    if (index < *(s32 *)((u8 *)arg0 + 0x3c)) {
-        s32 i = 0;
-        u8 *item;
-        s32 offset;
-        baseSlot = *(u8 ***)((u8 *)arg0 + 0x18);
-        item = *baseSlot + index * 0x14;
-        item[9] = 1;
-        i = 0;
-        *(f32 *)(item + 0xc) = sCurrentGameTime;
-        offset = 0;
-        *(volatile s32 *)(item + 0x10) = 0;
-        while (i < *(s32 *)(*(u8 **)item + 4)) {
-            s32 value = *(s32 *)(*(u8 **)*(u8 **)item + offset + 4);
-            if (value != 0) {
-                setPooledObjectFlag((void *)value, 1);
+    u8 **setListRef;
+    s32 setIndex = *(s32 *)((u8 *)controller + 0x2c);
+    if (setIndex < *(s32 *)((u8 *)controller + 0x3c)) {
+        s32 gemIndex = 0;
+        u8 *ringSet;
+        s32 gemByteOffset;
+        setListRef = *(u8 ***)((u8 *)controller + 0x18);
+        ringSet = *setListRef + setIndex * 0x14;
+        ringSet[9] = 1;
+        gemIndex = 0;
+        *(f32 *)(ringSet + 0xc) = sCurrentGameTime;
+        gemByteOffset = 0;
+        *(volatile s32 *)(ringSet + 0x10) = 0;
+        while (gemIndex < *(s32 *)(*(u8 **)ringSet + 4)) {
+            s32 gemRecord = *(s32 *)(*(u8 **)*(u8 **)ringSet + gemByteOffset + 4);
+            if (gemRecord != 0) {
+                setPooledObjectFlag((void *)gemRecord, 1);
             }
-            offset += 0x44;
-            i += 1;
+            gemByteOffset += 0x44;
+            gemIndex += 1;
         }
     }
 }
