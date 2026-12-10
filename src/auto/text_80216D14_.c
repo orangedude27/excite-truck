@@ -1406,7 +1406,7 @@ void fn_80218A34(void *group, int bitIndex) {
     }
 }
 /* Sets a group disable-mask bit and disables/enqueues refresh for affected widgets. */
-void UiGroup_DisableSoundGroup(void *group, int bitIndex) {
+/* Add the sound-group bit to the group's disabled mask at +0x468; if the bit was new, disable every widget whose +0x238 soundMask intersects it (clearing +0x1B enabled, and setting +0x234 to queue a refresh when it is shown). */ void UiGroup_DisableSoundGroup(void *group, int bitIndex) {
     char *widgetSlot;
     void *widget;
     int index, one = 1, zero = 0;
