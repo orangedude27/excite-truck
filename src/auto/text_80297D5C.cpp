@@ -2104,7 +2104,7 @@ extern "C" void fn_8029B138(void* arg0, int arg1, float* arg2, float* arg3, floa
     *arg5 = minV - *(float*)((char*)arg0 + 0x1F8);
 }
 
-extern "C" int RegisterTextureByName(int, int);
+extern "C" int RegisterTextureByName(const char*, int);
 extern "C" int integerSquareRoot(void*, int);
 extern "C" int singleBitIndex(void*, int);
 extern "C" int Abend_Panic(const char*, ...);
@@ -2117,12 +2117,12 @@ extern "C" int EventUnInstallHandler(void*);
 extern "C" int fn_8029C190(void*);
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void*, int);
 extern "C" int fn_8029BFF8(void*);
-extern int sBffaceTexName;
-extern int sBfedgeTexName;
+extern const char* sBffaceTexName;
+extern const char* sBfedgeTexName;
 extern const char sBackfirePanicText[];
 extern const char lbl_80349550[];
 extern double lbl_805645F8;
-extern int sBffaceTexName, sBfedgeTexName;
+extern const char* sBffaceTexName, *sBfedgeTexName;
 extern const char sBackfirePanicText[], lbl_80349550[];
 #pragma dont_inline on
 /* Initializes backfire texture handles, validates size/shift params, and caches derived constants. */
