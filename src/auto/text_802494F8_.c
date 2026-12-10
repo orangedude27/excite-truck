@@ -1,7 +1,7 @@
 extern void *memset(void *, int, unsigned int);
 extern void *soundEntryTable;
 extern int MRollBothControllersReady(void);
-extern unsigned char lbl_8055F290;
+extern unsigned char gControllersReadyCheck;
 static inline int find_sound_entry_inline(int *key) {
     void *table = soundEntryTable;
     int i;
@@ -105,7 +105,7 @@ int fn_80249660(void) { return 1; }
 int updateWindowMenuTitle(int *outResult) {
     /* Copy a language-selected location string into gWindowTextBuffer and optionally set a failure result. */
     extern char *lbl_802FA4C8[3];
-    extern unsigned char lbl_8055F290;
+    extern unsigned char gControllersReadyCheck;
     extern unsigned char *gWindowTextBuffer;
     extern int MRollBothControllersReady(void);
     char *strings[3];
@@ -135,7 +135,7 @@ copy2:
     if ((signed char)c2 != 0)
         goto decrement2;
 done2:
-    if (lbl_8055F290 != 0 && MRollBothControllersReady() == 0) {
+    if (gControllersReadyCheck != 0 && MRollBothControllersReady() == 0) {
         *(volatile int *)outResult = -1;
         return 1;
     }
@@ -285,7 +285,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     if (arg3 != 0 && MRollBothControllersReady() == 0) {
         return 0;
     }
-    lbl_8055F290 = (u8)arg3;
+    gControllersReadyCheck = (u8)arg3;
     block = operatorNew(0xC0C, &lbl_8055BF38);
     if (block != 0) {
         *(void **)block = (char *)block + 0xC;
@@ -647,7 +647,7 @@ static inline s32 find_archive_index(void *record, s32 count) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
-    extern unsigned char lbl_8055F290;
+    extern unsigned char gControllersReadyCheck;
     extern const char *getEventEnvironName(s32);
     int zero = 0;
     register void *object;
@@ -703,7 +703,7 @@ outer_body:
                 }
                 tableIndex = -1;
 table_found:
-                if (lbl_8055F290 != 0 && tableIndex >= 0) {
+                if (gControllersReadyCheck != 0 && tableIndex >= 0) {
                     *(int *)((char *)object +
                              *(int *)((char *)object + 0x14) * (unsigned short)0xC + 0x28) =
                         *(int *)(*(char **)table + tableIndex * 0x18 + 4);
