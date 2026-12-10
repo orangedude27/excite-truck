@@ -309,7 +309,7 @@ void fn_802E9EB8(void) {
     extern int lbl_80560070;
     extern int lbl_8056007C;
     extern int lbl_805600CC;
-    extern int lbl_805600B0;
+    extern int pcmReadPos;
     extern int pcmWritePos;
     extern int lbl_805600BC;
     extern char lbl_805600C9;
@@ -365,7 +365,7 @@ void fn_802E9EB8(void) {
 
     if ((unsigned char)lbl_805600D1 != 0 || lbl_8055D264 != lbl_8055D260) {
         if (lbl_805600BC >= 0x23FE0 || (unsigned char)lbl_805600D1 == 0) {
-            int *songId = (int *)&lbl_805600B0;
+            int *songId = (int *)&pcmReadPos;
             int song;
             int i;
             ((long (*)(char *, ...))Abend_Log)(strings + 0x1E8, pcmWritePos, songId[0], songId[1]);
@@ -647,7 +647,7 @@ void fn_802EAB28(void) {
     extern char lbl_805584A0;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
     extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_8055D268, pcmChannelCount;
-    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, lbl_805600B0, lbl_805600BC, lbl_805600C0, lbl_805600CC;
+    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, pcmReadPos, lbl_805600BC, lbl_805600C0, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
     char *base;
@@ -874,7 +874,7 @@ void fn_802EAB28(void) {
                                 lbl_805600C9 = zero;
                             }
                             sp8 = 0;
-                            r22 = lbl_805600B0;
+                            r22 = pcmReadPos;
                             while (r21 + 1 <= r28) {
                                 long avail, sync2, j;
                                 if (pcmWritePos < r22) avail = r22 - pcmWritePos;
@@ -959,7 +959,7 @@ void fn_802EAB28(void) {
     lbl_80560063 = 1;
 }
 #pragma pop
-extern int lbl_805600B0;
+extern int pcmReadPos;
 extern int lbl_805600C0;
 extern int pcmChannelCount;
 extern void *memset(void *, int, int);
@@ -970,14 +970,14 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
     int bytes;
     int rem;
     int avail;
-    if (((volatile int *)&lbl_805600B0)[arg2] == writePos) {
+    if (((volatile int *)&pcmReadPos)[arg2] == writePos) {
         memset(arg0, 0, arg1);
         ((volatile int *)&lbl_805600C0)[arg2] = ((volatile int *)&lbl_805600C0)[arg2] + 1;
         goto done;
     }
-    if (((volatile int *)&lbl_805600B0)[arg2] < writePos) {
+    if (((volatile int *)&pcmReadPos)[arg2] < writePos) {
         bytes = arg1 * elem;
-        rem = writePos - ((volatile int *)&lbl_805600B0)[arg2];
+        rem = writePos - ((volatile int *)&pcmReadPos)[arg2];
         avail = bytes < rem ? bytes : rem;
         if (avail < bytes && ((volatile int *)&lbl_805600C0)[arg2] != 0) {
             memset(arg0, 0, arg1);
@@ -989,7 +989,7 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
             unsigned short *src;
             int count = avail / (elem * 2);
             ((volatile int *)&lbl_805600C0)[arg2] = 0;
-            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&lbl_805600B0)[arg2]);
+            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[arg2]);
             if (elem == 2) {
                 int i;
                 for (i = 0; i < count; i++) {
@@ -1001,16 +1001,16 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
                     dst[i] = src[i];
                 }
             }
-            ((volatile int *)&lbl_805600B0)[arg2] += avail;
-            if (((volatile int *)&lbl_805600B0)[arg2] >= lbl_805600A4) {
-                ((volatile int *)&lbl_805600B0)[arg2] = 0;
+            ((volatile int *)&pcmReadPos)[arg2] += avail;
+            if (((volatile int *)&pcmReadPos)[arg2] >= lbl_805600A4) {
+                ((volatile int *)&pcmReadPos)[arg2] = 0;
             }
             goto done;
         }
     } else {
         int remTotal;
-        remTotal = lbl_805600A4 - (((volatile int *)&lbl_805600B0)[arg2] - writePos);
-        rem = lbl_805600A4 - ((volatile int *)&lbl_805600B0)[arg2];
+        remTotal = lbl_805600A4 - (((volatile int *)&pcmReadPos)[arg2] - writePos);
+        rem = lbl_805600A4 - ((volatile int *)&pcmReadPos)[arg2];
         avail = (arg1 * elem) < rem ? (arg1 * elem) : rem;
         if (remTotal < (arg1 * elem) && ((volatile int *)&lbl_805600C0)[arg2] != 0) {
             memset(arg0, 0, arg1);
@@ -1025,7 +1025,7 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
             countBytes = avail / elem;
             count = avail / (elem * 2);
             ((volatile int *)&lbl_805600C0)[arg2] = 0;
-            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&lbl_805600B0)[arg2]);
+            src = (unsigned short *)(pcmSampleBuffer + ((volatile int *)&pcmReadPos)[arg2]);
             if (elem == 2) {
                 int i;
                 for (i = 0; i < count; i++) {
@@ -1037,9 +1037,9 @@ int readPcmStreamSamples(void *arg0, int arg1, int arg2) {
                     dst[i] = src[i];
                 }
             }
-            ((volatile int *)&lbl_805600B0)[arg2] += avail;
-            if (((volatile int *)&lbl_805600B0)[arg2] >= lbl_805600A4) {
-                ((volatile int *)&lbl_805600B0)[arg2] = 0;
+            ((volatile int *)&pcmReadPos)[arg2] += avail;
+            if (((volatile int *)&pcmReadPos)[arg2] >= lbl_805600A4) {
+                ((volatile int *)&pcmReadPos)[arg2] = 0;
                 if (arg1 > countBytes) {
                     readPcmStreamSamples((char *)arg0 + countBytes, arg1 - countBytes, arg2);
                 }
@@ -1099,7 +1099,7 @@ void initMp3Music(void)
   extern int mp3DecodeBuffer;
   extern int mp3ChunkBuffer;
   extern int lbl_805600AC;
-  extern int lbl_805600B0;
+  extern int pcmReadPos;
   extern char lbl_8055D2D8;
   extern char lbl_8055D2E0;
   extern char lbl_8055D2E8;
@@ -1140,7 +1140,7 @@ void initMp3Music(void)
   off = 0;
   do
   {
-    *((volatile int *) (((char *) (&lbl_805600B0)) + off)) = 0;
+    *((volatile int *) (((char *) (&pcmReadPos)) + off)) = 0;
     *((volatile int *) (((char *) (&spuStreamSlots)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, readPcmStreamSamples, i);
     *((volatile int *) (((char *) (&spuChannelSlots)) + off)) = spuChannelAllocate();
     if (i == 0)
