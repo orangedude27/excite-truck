@@ -65,7 +65,7 @@ struct Gui80204 {
 /* Tune Dash: true while the 3.5-second (3500 ms) intro/lockout window is still
  * active, i.e. the elapsed time since the screen's timestamp (getGuiElapsedMs)
  * is below 3500 ms. */
-int fn_8020437C(void) {
+int isTuneDashIntroActive(void) {
     return getGuiElapsedMs() < 3500;
 }
 #pragma push
@@ -152,7 +152,7 @@ extern "C" int fn_802044E8(void) {
  DrawList_loadMatrix(matrix);
  setCameraProjection(lbl_80563168, lbl_80563170, lbl_80563188);
  ((Gui80204 *)lbl_8055ED44)->v5();
- result = fn_8020437C();
+ result = isTuneDashIntroActive();
  if (result) {
   if (lbl_8055ED40 >= 0 && lbl_8055ED40 < lbl_8055ED3C) {
    a = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B428);
@@ -213,7 +213,7 @@ int handleTuneDashKey(int key) {
     };
     int row;
     struct Entry *entry;
-    if (fn_8020437C() != 0) {
+    if (isTuneDashIntroActive() != 0) {
         if (key == 0x127)
             goto edit_record;
         if (key >= 0x127)
