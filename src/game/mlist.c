@@ -138,7 +138,7 @@ extern char lbl_8034BBC0[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-extern "C" void MlistSort(void *arg0) {
+/* Build the mlist draw order: register a texture handle per material, sort materials by MlistCompareMaterialRecords, reverse each material's item run, sort draw entries by virtual sort key, then compute the mat/entry ranges of the five priority groups and set the built flag (+8 |= 2). */ extern "C" void MlistSort(void *arg0) {
     struct MlistMaterial {
         char name[0x10];
         int texHandle;
