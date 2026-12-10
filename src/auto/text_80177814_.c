@@ -802,7 +802,7 @@ int fn_801787B4(void *arg0)
     extern float lbl_80561B5C;
     extern float lbl_80561B68;
     extern float lbl_80561B6C;
-    extern float lbl_8055E460;
+    extern float animLerpFraction;
     extern double lbl_80561B70;
     char *tbl = sMessagePool;
     s32 result;
@@ -848,14 +848,14 @@ int fn_801787B4(void *arg0)
         }
         vi = (s32)var;
         if (lbl_8055E3BD == 0) {
-            lbl_8055E460 += (float)w / (float)(vi < 1 ? 1 : vi);
+            animLerpFraction += (float)w / (float)(vi < 1 ? 1 : vi);
         }
-        ip = (s32)lbl_8055E460;
-        lbl_8055E460 -= (float)ip;
+        ip = (s32)animLerpFraction;
+        animLerpFraction -= (float)ip;
         *((u8 *)p + 0x14) = 1;
         return lbl_8055E3BD ? 1 : ip;
     }
-    lbl_8055E460 = lbl_80561B6C;
+    animLerpFraction = lbl_80561B6C;
     flag = ((s_optionFlags & 1) != 0 && (s_optionFlags & 0x600) != 0) ? 1 : 0;
     if (flag != 0) {
         *((u8 *)p + 0x14) = 1;
@@ -1430,7 +1430,7 @@ void* fn_80179318(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 void fn_80179320(void) {
-    extern float lbl_8055E460;
+    extern float animLerpFraction;
     float initial = 1.0f;
     register int offset;
     register char *base = (char *)lbl_80430590;
@@ -1441,7 +1441,7 @@ void fn_80179320(void) {
     char *bytes;
 
     gRotationSweepIndex = 0;
-    lbl_8055E460 = initial;
+    animLerpFraction = initial;
     lbl_8055E44C = 0;
     lbl_8055E458 = 0;
     fn_80177990();
@@ -1730,7 +1730,7 @@ extern void copyLengthPrefixedVector(void *, void *);
 extern "C" void *updateRaceStateBuffer(void) {
     extern int raceCarCount;
     extern void *activeRacerCount;
-    extern float lbl_8055E460;
+    extern float animLerpFraction;
     extern float lbl_80561B6C;
     extern float sCurrentGameTime;
     class Element {
@@ -1790,7 +1790,7 @@ extern "C" void *updateRaceStateBuffer(void) {
         float top;
         float diff;
         float center;
-        top = lbl_8055E460;
+        top = animLerpFraction;
         bottom = lbl_80561B6C;
         scale = lbl_80561B60;
         diff = top - bottom;
@@ -1816,7 +1816,7 @@ extern "C" void *updateRaceStateBuffer(void) {
 }
 #pragma pop
 extern float lbl_80561B6C;
-extern float lbl_8055E460;
+extern float animLerpFraction;
 extern char s_floatEpsilon[];
 #pragma push
 #pragma opt_common_subs on
@@ -1832,12 +1832,12 @@ void fn_80179AF4(void *arg0, int arg1)
     float v[12];
   };
   extern char s_floatEpsilon[];
-  extern float lbl_8055E460;
+  extern float animLerpFraction;
   extern float lbl_80561B6C;
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
   float base = lbl_80561B6C;
-  float top = lbl_8055E460;
+  float top = animLerpFraction;
   float delta = top - base;
   float temp2;
   if (((float) __fabs((double) delta)) <= (*((float *) s_floatEpsilon)))

@@ -44,7 +44,7 @@ extern f32 lbl_8055A2F4;
 extern s32 gFrameCount;
 extern f32 sCurrentGameTime;
 extern f32 lbl_80561B20;
-extern f32 lbl_8055E460;
+extern f32 animLerpFraction;
 extern f32 lbl_80561B1C;
 extern s32 lbl_8055E3C0;
 void fn_8013A208(void);
@@ -693,10 +693,10 @@ char isPhysicsReady(void) {
 
 extern void* lbl_8055A2F0;
 void fn_80176A00(s32 mode) {
-    /* Set the mode at lbl_8055A2F0; when it becomes 1, reset the interpolation factor at lbl_8055E460 to 1.0. */
+    /* Set the mode at lbl_8055A2F0; when it becomes 1, reset the interpolation factor at animLerpFraction to 1.0. */
     *(volatile s32*)&lbl_8055A2F0 = mode;
     if (*(volatile s32*)&lbl_8055A2F0 == 1) {
-        lbl_8055E460 = lbl_80561B1C;
+        animLerpFraction = lbl_80561B1C;
     }
 }
 

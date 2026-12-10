@@ -782,7 +782,7 @@ void fn_8018CB3C(char *arg0) {
     } while (var_r18 < 0x11);
 }
 
-extern float lbl_80561FC8, lbl_80561FCC, lbl_80561FD8, lbl_80561FDC, lbl_80561FE0, lbl_80561FE4, lbl_80561FE8, lbl_8055E460;
+extern float lbl_80561FC8, lbl_80561FCC, lbl_80561FD8, lbl_80561FDC, lbl_80561FE0, lbl_80561FE4, lbl_80561FE8, animLerpFraction;
 extern float lbl_80561FD0, lbl_80561FD4;
 __declspec(section ".data") extern float s_floatEpsilon;
 #pragma scheduling 603
@@ -857,7 +857,7 @@ void fn_8018DA5C(char *arg0, char *arg1)
   {
     typedef struct { float m[9]; } Mtx33_8018;
     typedef struct { Mtx33_8018 rot; Vec_8018 pos; } Transform8018;
-    float blend = lbl_8055E460;
+    float blend = animLerpFraction;
     float one = 1.0f;
     char *table = (char *) lbl_80332840;
     char *entry = arg0 + 0x152c;

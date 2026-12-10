@@ -527,7 +527,7 @@ extern "C" void updatePhobMotionState(void *phob) {
 }
 #pragma cplusplus reset
 #pragma pop
-extern float lbl_8055E460;
+extern float animLerpFraction;
 extern char s_floatEpsilon[];
 #pragma processor 750
 #pragma scheduling on
@@ -538,7 +538,7 @@ void fn_801D3CB8(void *arg0, char *arg1) {
     char *out = arg1 + off;
     unsigned int w8, w9a, w9b, w11;
     g.a = lbl_80562AAC;
-    g.blend = lbl_8055E460;
+    g.blend = animLerpFraction;
     if ((float)fabs((double)(g.blend - g.a)) <= *(float *)s_floatEpsilon) {
         *(struct E8 *)out = *(struct E8 *)((char *)arg0 + 0x70);
         w8 = *(unsigned int *)((char *)arg0 + 0x90);

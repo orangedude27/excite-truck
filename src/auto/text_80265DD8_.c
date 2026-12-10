@@ -1160,7 +1160,7 @@ extern float fn_801B8950(int), PSVECDotProduct(void *, void *);
 extern double fn_8002EF30(float), fabs(double);
 extern int gFrameCount;
 extern char lbl_8055F480;
-extern float lbl_8055E460, lbl_80563C68, lbl_80563C70, lbl_80563C74, lbl_80563C78, lbl_80563C7C;
+extern float animLerpFraction, lbl_80563C68, lbl_80563C70, lbl_80563C74, lbl_80563C78, lbl_80563C7C;
  #pragma push
  #pragma inline auto
  extern double fn_8002EF30(float), __fabs(double);
@@ -1239,7 +1239,7 @@ void fn_802678E8(void *arg0, int arg1)
   fn_8020655C(&frame.object, arg1);
   if ((*((int *) (p + 0x10))) != 0x11)
   {
-    float scale = lbl_8055E460;
+    float scale = animLerpFraction;
     float *cur = (float *) (p + 0x58);
     float *prev = (float *) (p + 0x88);
     float *out = (float *) (&frame.transform);

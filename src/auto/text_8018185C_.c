@@ -48,7 +48,7 @@ extern float lbl_80561CF4, lbl_80561CF8, lbl_80561CFC, lbl_80561D00, lbl_80561D0
 extern float lbl_80561D08, lbl_80561D0C, lbl_80561D10, lbl_80561D14, lbl_80561D18;
 extern float lbl_80561D1C, lbl_80561D20, lbl_80561D24, lbl_80561D28, lbl_80561D2C;
 extern float lbl_80561D30, lbl_80561D34;
-extern float lbl_8055E460, lbl_80561CCC, lbl_80561D9C, lbl_80561EF8;
+extern float animLerpFraction, lbl_80561CCC, lbl_80561D9C, lbl_80561EF8;
 extern int gFrameCount;
 extern unsigned char lbl_8055E4F5;
 extern double mslSqrt(float);
@@ -1891,7 +1891,7 @@ void fn_80188E2C(void *arg0, void *arg1)
   dst = a1 + (*((int *) (a0 + 8)));
   memset(dst, 0, 0xFA8u);
   base = a1 + (*((int *) (a0 + 8)));
-  t = lbl_8055E460;
+  t = animLerpFraction;
   if (((float) __fabs((double) (t - lbl_80561CD0))) <= s_floatEpsilon)
   {
     int *bp = (int *) base;
@@ -2056,9 +2056,9 @@ void fn_80188E2C(void *arg0, void *arg1)
       float oy = *((float *) (s + 0x1C));
       float x2 = dx + ox;
       float y2;
-      float ix = dx + (lbl_8055E460 * (x2 - dx));
-      float iy = dy + (lbl_8055E460 * ((dy + oy) - dy));
-      float iz = dz + (lbl_8055E460 * ((dz + (*((float *) (s + 0x14)))) - dz));
+      float ix = dx + (animLerpFraction * (x2 - dx));
+      float iy = dy + (animLerpFraction * ((dy + oy) - dy));
+      float iz = dz + (animLerpFraction * ((dz + (*((float *) (s + 0x14)))) - dz));
       float dv;
       *((float *) (w + 0x00)) = ix;
       *((float *) (w + 0x04)) = iy;
@@ -2081,7 +2081,7 @@ void fn_80188E2C(void *arg0, void *arg1)
       *((float *) (w + 0x28)) = *((float *) (s + 0x14));
       *((float *) (w + 0x2C)) = *((float *) (s + 0x18));
       *((float *) (w + 0x30)) = *((float *) (s + 0x00));
-      f1 = lbl_8055E460;
+      f1 = animLerpFraction;
       *((float *) (w + 0x34)) = (*((float *) (s + 0x08))) + (f3 * ((*((float *) (s + 0x00))) * (f1 - f5)));
       *((float *) (w + 0x38)) = *((float *) (s + 0x68));
       *((float *) (w + 0x3C)) = *((float *) (s + 0x44));

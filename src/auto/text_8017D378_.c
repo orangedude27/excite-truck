@@ -845,11 +845,11 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
 }
 void fn_8017E764(void *arg0, int arg1)
 {
-  extern float lbl_8055E460;
+  extern float animLerpFraction;
   extern float floatOnePointZero;
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
-  float delta = lbl_8055E460 - ((0, floatOnePointZero));
+  float delta = animLerpFraction - ((0, floatOnePointZero));
   if (((float) __fabs((0, (double) delta))) <= s_floatEpsilon)
   {
     struct Rot { float m[9]; };
@@ -877,12 +877,12 @@ void fn_8017E764(void *arg0, int arg1)
       float b4 = b[4];
       float a5 = a[5];
       float b5 = b[5];
-      tmp[(i * 6) + (0 & 0xFFFFFFFFu)] = (0, b0 + (lbl_8055E460 * (a0 - b0)));
-      tmp[(i * 6) + 1] = b1 + (lbl_8055E460 * (a1 - b1));
-      tmp[(i * 6) + 2] = b2 + (lbl_8055E460 * (a2 - b2));
-      tmp[(i * 6) + 3] = b3 + (lbl_8055E460 * (a3 - b3));
-      tmp[(i * 6) + 4] = b4 + (lbl_8055E460 * (a4 - b4));
-      tmp[(i * 6) + 5] = b5 + (lbl_8055E460 * (a5 - b5));
+      tmp[(i * 6) + (0 & 0xFFFFFFFFu)] = (0, b0 + (animLerpFraction * (a0 - b0)));
+      tmp[(i * 6) + 1] = b1 + (animLerpFraction * (a1 - b1));
+      tmp[(i * 6) + 2] = b2 + (animLerpFraction * (a2 - b2));
+      tmp[(i * 6) + 3] = b3 + (animLerpFraction * (a3 - b3));
+      tmp[(i * 6) + 4] = b4 + (animLerpFraction * (a4 - b4));
+      tmp[(i * 6) + 5] = b5 + (animLerpFraction * (a5 - b5));
       a += 6;
       b += 6;
     }

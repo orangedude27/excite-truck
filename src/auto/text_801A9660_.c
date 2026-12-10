@@ -1749,7 +1749,7 @@ void updateFencePost(void *post) {
     }
 }
 #pragma pop
-extern float s_floatEpsilon, lbl_8055E460, lbl_805624AC;
+extern float s_floatEpsilon, animLerpFraction, lbl_805624AC;
 struct Pair_801ACB30 { int a, b; };
 static inline void transform_801ACB30(const float *m, const float *src, float *dst) {
     if (dst == src) {
@@ -1768,7 +1768,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 void fn_801ACB30(void *arg0, int arg1) {
     char *p = (char *)arg0;
     float *out = (float *)(arg1 + *(int *)(p + 8));
-    register float t = lbl_8055E460 - lbl_805624AC;
+    register float t = animLerpFraction - lbl_805624AC;
     float tmp[12], st[3], st2[3];
     struct Pair_801ACB30 *sp, *dp;
     int j, k;

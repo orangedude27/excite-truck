@@ -1119,12 +1119,12 @@ void fn_801C0E60(float *out, float *lhs, float *rhs) {
 void fn_801C0E94(void *arg0, int arg1)
 {
   extern float lbl_805628BC;
-  extern float lbl_8055E460;
+  extern float animLerpFraction;
   extern char s_floatEpsilon[];
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
   float base = lbl_805628BC;
-  float top = lbl_8055E460;
+  float top = animLerpFraction;
   float delta = top - base;
   if (((float) fabs(delta)) <= (*((float *) s_floatEpsilon)))
   {
@@ -1162,12 +1162,12 @@ void fn_801C0E94(void *arg0, int arg1)
       float b3 = b[3];
       float b4 = b[4];
       float b5 = b[5];
-      tmp[i].v[0] = b0 + (lbl_8055E460 * (a0 - b0));
-      tmp[i].v[1] = b1 + (lbl_8055E460 * (a1 - b1));
-      tmp[i].v[2] = b2 + (lbl_8055E460 * (a2 - b2));
-      tmp[i].v[3] = b3 + (lbl_8055E460 * (a3 - b3));
-      tmp[i].v[4] = b4 + (lbl_8055E460 * (a4 - b4));
-      tmp[i].v[5] = b5 + (lbl_8055E460 * (a5 - b5));
+      tmp[i].v[0] = b0 + (animLerpFraction * (a0 - b0));
+      tmp[i].v[1] = b1 + (animLerpFraction * (a1 - b1));
+      tmp[i].v[2] = b2 + (animLerpFraction * (a2 - b2));
+      tmp[i].v[3] = b3 + (animLerpFraction * (a3 - b3));
+      tmp[i].v[4] = b4 + (animLerpFraction * (a4 - b4));
+      tmp[i].v[5] = b5 + (animLerpFraction * (a5 - b5));
       a += 6;
       b += 6;
     }

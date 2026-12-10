@@ -6,7 +6,7 @@
 #include <math.h>
 
 typedef struct { f32 v[12]; } Blend12;
-extern f32 lbl_8055E460, s_floatEpsilon[];
+extern f32 animLerpFraction, s_floatEpsilon[];
 extern f32 PSVECDotProduct(void *, void *);
 
 extern void *sEffectCount;
@@ -196,7 +196,7 @@ void fn_801AFF64(void *arg0, int arg1) {
     struct WordPair { unsigned int a, b; };
     unsigned char *src = (unsigned char *)arg0;
     unsigned char *dst = (unsigned char *)arg1 + *(unsigned int *)(src + 8);
-    float t = lbl_8055E460;
+    float t = animLerpFraction;
     if ((float)fabs(t - 1.0f) <= s_floatEpsilon[0]) {
         struct WordPair *s = (struct WordPair *)(src + 0x70);
         struct WordPair *d = (struct WordPair *)dst;

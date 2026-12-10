@@ -243,7 +243,7 @@ s32 *fn_80167874(s32 type) {
 extern double cos(float);
 extern double sin(float);
 extern int gFrameCount;
-extern float lbl_8055E460;
+extern float animLerpFraction;
 extern float lbl_80561918, lbl_8056191C, lbl_80561920, lbl_80561924, lbl_80561928;
 extern double lbl_80561930;
 #pragma push
@@ -252,7 +252,7 @@ extern double lbl_80561930;
 #pragma optimize_for_size off
 /* Rebuilds the 16-entry spin-matrix table at gSpinMatrixTable. Entry i holds a
    Y-axis rotation by 2*pi*(phase + i/16) -- 22.5 degrees apart -- where phase
-   advances with the frame timer (gFrameCount + lbl_8055E460). The trailing
+   advances with the frame timer (gFrameCount + animLerpFraction). The trailing
    translate[] of each entry is left for updatePickups to fill per object. */
 /* Rebuilds the 16-entry Y-axis spin-matrix table at gSpinMatrixTable, one 22.5-degree step apart, with the phase advancing with the frame timer. */ void rebuildSpinMatrixTable(void) {
     extern unsigned char gSpinMatrixTable[];
@@ -269,7 +269,7 @@ extern double lbl_80561930;
     int i;
     mtx = (struct SpinMatrix *)gSpinMatrixTable;
     i = 0;
-    frac = lbl_8055E460;
+    frac = animLerpFraction;
     whole = (float)gFrameCount;
     step = lbl_80561920;
     twoPi = lbl_8056191C;
