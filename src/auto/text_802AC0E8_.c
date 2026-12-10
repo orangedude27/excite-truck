@@ -1152,22 +1152,22 @@ void fn_802AE118(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw off
 /* Update each active entry's accumulated and previous time from the current time value. */
-void advanceAnimPlayer(void *arg0) {
+/* Advance an animation player's channels to the current game time: refresh each active channel's accumulated/previous time, then eval channels flagged to update. */ void advanceAnimPlayer(void *player) {
     extern float sCurrentGameTime;
     extern void fn_802AD414(void *, float);
-    int offset = 0;
-    int i = 0;
-    unsigned char *entry;
-    *(float *)((char *)arg0 + 4) = sCurrentGameTime;
-    while (i < *(int *)(*(char **)arg0 + 4)) {
-        entry = (unsigned char *)*(char **)*(char **)arg0 + offset;
-        if (entry[0x69]) {
-            *(float *)(entry + 0x6c) = *(float *)(entry + 0x6c) + (*(float *)((char *)arg0 + 4) - *(float *)(entry + 0x70));
-            *(float *)(entry + 0x70) = *(float *)((char *)arg0 + 4);
+    int byteOffset = 0;
+    int channel = 0;
+    unsigned char *chan;
+    *(float *)((char *)player + 4) = sCurrentGameTime;
+    while (channel < *(int *)(*(char **)player + 4)) {
+        chan = (unsigned char *)*(char **)*(char **)player + byteOffset;
+        if (chan[0x69]) {
+            *(float *)(chan + 0x6c) = *(float *)(chan + 0x6c) + (*(float *)((char *)player + 4) - *(float *)(chan + 0x70));
+            *(float *)(chan + 0x70) = *(float *)((char *)player + 4);
         }
-        if (entry[0x68]) fn_802AD414(*(void **)(entry + 0x64), *(float *)((char *)arg0 + 4) - *(float *)(entry + 0x6c));
-        offset += 0x74;
-        i++;
+        if (chan[0x68]) fn_802AD414(*(void **)(chan + 0x64), *(float *)((char *)player + 4) - *(float *)(chan + 0x6c));
+        byteOffset += 0x74;
+        channel++;
     }
 }
 #pragma pop
