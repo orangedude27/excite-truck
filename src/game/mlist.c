@@ -92,13 +92,13 @@ int MlistTestEntryCullRadius(void *__restrict entry, float *view, float baseRadi
 int MlistCompareMaterialRecords(const void *arg0, const void *arg1) {
     register char *a = (char *)arg0;
     char *b = (char *)arg1;
-    int x = fn_802CAFC8(*(int *)(a + 0x10));
-    int y = fn_802CAFC8(*(int *)(b + 0x10));
+    int x = getTextureSlotFilter(*(int *)(a + 0x10));
+    int y = getTextureSlotFilter(*(int *)(b + 0x10));
     if (x != y) {
         return x - y;
     }
-    x = fn_802CAFF0(*(int *)(a + 0x10));
-    y = fn_802CAFF0(*(int *)(b + 0x10));
+    x = TextureSlot_getWrapMode(*(int *)(a + 0x10));
+    y = TextureSlot_getWrapMode(*(int *)(b + 0x10));
     if (x != y) {
         return x - y;
     }
