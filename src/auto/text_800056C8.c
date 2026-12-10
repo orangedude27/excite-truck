@@ -390,8 +390,8 @@ void fn_80005B70(void) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline on
-/* Draw a PA-timing hint when the locale flag is set: read the 'pa_sample_request_t' deadline from the audio object and show 'Please trigger PA' or '%.1f seconds til grab' against the session clock. */ extern "C" void drawPaTimingHint(void) {
-    class LfoValue {
+extern "C" void drawPaTimingHint(void) {
+    class PaSampleValue {
     public:
         virtual void method0() = 0;
         virtual void method1() = 0;
@@ -408,18 +408,18 @@ void fn_80005B70(void) {
     extern void drawUiLabel(const char *, s32);
     extern f32 kPaHintWindowSeconds;
     char message[0x20];
-    f32 targetTime, currentTime;
-    void *object;
-    u8 *base = lbl_802FB0C8;
+    f32 deadlineTime, sessionTime;
+    void *sampleObject;
+    u8 *strings = lbl_802FB0C8;
     if (isPaHintOptionSet() != 0) {
-        object = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
-        targetTime = ((LfoValue *)object)->getValue((char *)base + 0x24);
-        currentTime = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
-        if (currentTime > targetTime) {
-            if (currentTime - targetTime < kPaHintWindowSeconds)
-                drawUiLabel((char *)base + 0x38, 0);
+        sampleObject = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        deadlineTime = ((PaSampleValue *)sampleObject)->getValue((char *)strings + 0x24);
+        sessionTime = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
+        if (sessionTime > deadlineTime) {
+            if (sessionTime - deadlineTime < kPaHintWindowSeconds)
+                drawUiLabel((char *)strings + 0x38, 0);
         } else {
-            sprintf(message, (char *)base + 0x4C, targetTime - currentTime);
+            sprintf(message, (char *)strings + 0x4C, deadlineTime - sessionTime);
             drawUiLabel(message, 0);
         }
     }
