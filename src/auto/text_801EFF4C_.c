@@ -103,7 +103,7 @@ extern float inchesToMeters;
 extern float diameterToRadius;
 extern float lbl_80562F18;
 extern char sKeyTireDiameter[];
-extern char lbl_8033A410[];
+extern char sKeyRimDiameter[];
 extern int lbl_8055B0C0;
 extern void *MRModel_LoadModel(void);
 extern int MRModel_ReleaseResource(void *);
@@ -181,7 +181,7 @@ extern "C" void readWheelModDimensions(void *out, void *source) {
     /* Read tire_diameter, rim_diameter, and width values via v7, scale them, and store results into out. */
     value = object->v7((int)&sKeyTireDiameter) * inchesToMeters;
     *(float *)((char *)out + 0x18) = value * diameterToRadius;
-    value = object->v7((int)&lbl_8033A410) * inchesToMeters;
+    value = object->v7((int)&sKeyRimDiameter) * inchesToMeters;
     *(float *)((char *)out + 0x1C) = value * diameterToRadius;
     value = object->v7((int)&lbl_8055B0C0) * inchesToMeters;
     *(float *)((char *)out + 0x24) = lbl_80562F18;
