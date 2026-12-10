@@ -193,6 +193,7 @@ extern void fn_801B8A84(s32);
 extern s32 getDeitySlotCount(void);
 extern s32 isArenaEventActive(void);
 extern s32 gCarTable[];
+#define CAR_TYPE_RACER 0x50 /* racer/player vehicle type carried at +0x1F0 of a car */
 extern void fn_801B8A7C(void);
 extern s32 lbl_8032E030[];
 extern s32 lbl_8032E048[];
