@@ -2534,23 +2534,23 @@ extern void fn_80128684(void);
 extern void queueAndWaitForResourceSet(void *);
 extern void fn_8012BF24(void *);
 extern void fn_80128678(void);
-void loadSelectedInterludeFile(void) {
+/* Debug-menu callback: ask fn_8013181C for the dir/name of the selected interlude file ("intrlude.txt"), build a "%s/%s" path, load its resource set and report on the console line; the load branch is dead on this platform because fn_8013181C is a stub that always returns 0. */ void loadSelectedInterludeFile(void) {
     /* Load the selected interlude file from the debug menu: query path/name parts, build the file path, load it, and report status. */
     char filePath[256];
-    char *debugStrings = lbl_80336B00;
-    char *fileName = debugStrings + 0x4fc;
-    char *dirName = debugStrings + 0x50c;
+    char *stringPool = lbl_80336B00;
+    char *nameOut = stringPool + 0x4fc;
+    char *dirOut = stringPool + 0x50c;
 
-    if (fn_8013181C(debugStrings + 0x51c, dirName, fileName) != 0) {
-        sprintf(filePath, lbl_8055AA68, fileName, dirName);
+    if (fn_8013181C(stringPool + 0x51c, dirOut, nameOut) != 0) {
+        sprintf(filePath, lbl_8055AA68, nameOut, dirOut);
         fn_80128684();
-        queueAndWaitForResourceSet(fileName);
+        queueAndWaitForResourceSet(nameOut);
         fn_801C3D88(filePath);
-        fn_8012BF24(fileName);
+        fn_8012BF24(nameOut);
         fn_80128678();
-        sprintf(sDebugConsoleLine, debugStrings + 0x52c);
+        sprintf(sDebugConsoleLine, stringPool + 0x52c);
     } else {
-        sprintf(sDebugConsoleLine, debugStrings + 0x544);
+        sprintf(sDebugConsoleLine, stringPool + 0x544);
     }
 }
 
