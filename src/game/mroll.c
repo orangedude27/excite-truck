@@ -60,7 +60,7 @@ typedef struct MRollPlayerSlot {
 #pragma scheduling invalid_target
 /* Looks up the nth active player-info slot in g_MRollPlayerSlots and returns
  * its stored fields (and id); aborts on a bad index. */
-/* Looks up the nth active player-info slot in g_MRollPlayerSlots and returns its stored fields (and id); aborts on a bad index. */ void fn_8023FE60(s32 playerIndex, s32 *outField2, s32 *outField3, s32 *outId) {
+/* Looks up the nth active player-info slot in g_MRollPlayerSlots and returns its stored fields (and id); aborts on a bad index. */ void MRoll_getPlayerInfo(s32 playerIndex, s32 *outField2, s32 *outField3, s32 *outId) {
     register s32 *cursor = (s32 *)gMRollPlayerSlots; /* g_MRollPlayerSlots */
     register s32 activeCount = 0;
     register s32 slotIndex = 0;
@@ -996,10 +996,10 @@ extern s32 MRoll_getActivePlayerCount(void);
 s32 fn_802411CC(void) { MRoll_getActivePlayerCount(); }
 #pragma dont_inline reset
 
-extern void fn_8023FE60();
-/* Wrapper for fn_8023FE60: looks up the active mroll player slot for a driver
+extern void MRoll_getPlayerInfo();
+/* Wrapper for MRoll_getPlayerInfo: looks up the active mroll player slot for a driver
  * index and writes that slot's vehicle/track params through the out pointers. */
-void fn_802411D0(void) { fn_8023FE60(); }
+void fn_802411D0(void) { MRoll_getPlayerInfo(); }
 
 #pragma dont_inline MRollBothControllersReady
 /* Return nonzero when both player controller ports (0 and 1) report connected. */
