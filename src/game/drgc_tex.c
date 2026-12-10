@@ -341,124 +341,83 @@ void fn_802D78D4(void *arg0, void *arg1, unsigned int arg2, unsigned int arg3)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *drCreatePaletteTexture(void *arg0, void *arg1)
-{
-  int palBytes;
-  void *obj = arg0;
-  int isCi4;
-  int width;
-  char __repair_width_1;
-  int height;
-  char *texData;
-  int count;
-  char *dst;
-  unsigned char ch;
-  int size;
-  char *name = (char *) arg1;
-  unsigned int type;
-  void *texture;
-  unsigned long long fmt;
-  type = *((unsigned int *) obj);
-  isCi4 = 1;
-  if ((type != 0) && (type != 0x40))
-  {
-    isCi4 = 0;
-  }
-  texture = *((void **) (((char *) obj) + 0x30));
-  switch ((unsigned int) texture)
-  {
-    case 0:
-      texture = drAllocTexSlot(name);
-      break;
+void *drCreatePaletteTexture(void *arg0, void *arg1) {
+    int count;
+    int loopCount;
+    int palBytes;
+    int palSrc;
+    char *dst;
+    int width;
+    int height;
+    char *texData;
+    unsigned char ch;
+    int size;
+    unsigned int type;
+    char *name = (char *)arg1;
+    void *obj = arg0;
+    int isCi4 = 1;
+    void *texture;
 
-    default:
-      break;
+    type = *(unsigned int *)obj;
+    if (type != 0 && type != 0x40) {
+        isCi4 = 0;
+    }
+    texture = *(void **)((char *)obj + 0x30);
+    texture = texture != 0 ? texture : drAllocTexSlot(name);
 
-  }
-
-  count = 0x20;
-  dst = (char *) texture;
-  goto copy_char;
-  count_down:
-  count--;
-
-  if (count > 0)
-  {
+    loopCount = 0x20;
+    dst = (char *)texture;
     goto copy_char;
-  }
-  dst[-1] = 0;
-  goto copied_name;
-  copy_char:
-  ch = (unsigned char) (*name);
-
-  name++;
-  *dst = (char) ch;
-  dst++;
-  if (((signed char) ch) != 0)
-  {
-    goto count_down;
-  }
-  copied_name:
-  count = 0x100;
-
-  if (isCi4 != 0)
-  {
-    count = 0x10;
-  }
-  width = *((int *) (*((char **) (((char *) obj) + 0x2C))));
-  fn_801282EC(0x20);
-  palBytes = count * 2;
-  *((void **) (((char *) texture) + 0x70)) = operatorNewArray((void *) palBytes, lbl_8034C4DC);
-  fn_801282EC(0x20);
-  dst = (char *) operatorNewArray((void *) palBytes, lbl_8034C4E8);
-  *((void **) (((char *) texture) + 0xC4)) = dst;
-  *((char *) (((char *) texture) + 0xCC)) = 1;
-  *((int *) (((char *) texture) + 0xD8)) = width;
-  *((int *) (((char *) texture) + 0x74)) = palBytes;
-  fn_802D78D4(*((void **) (((char *) texture) + 0x70)), dst, width, count);
-  DCFlushRange(*((void **) (((char *) texture) + 0x70)), *((unsigned int *) (((char *) texture) + 0x74)));
-  GXInitTlutObj(((char *) texture) + 0x64, *((void **) (((char *) texture) + 0x70)), 1, (unsigned short) count);
-  *((int *) (((char *) texture) + 0xC8)) = palBytes;
-  DCFlushRange(*((void **) (((char *) texture) + 0xC4)), palBytes);
-  GXInitTlutObj(((char *) texture) + 0xB8, *((void **) (((char *) texture) + 0xC4)), 0, (unsigned short) count);
-  __repair_width_1 = *((int *) (((char *) obj) + 0x24));
-  height = *((int *) (((char *) obj) + 0x28));
-  if (isCi4 != 0)
-  {
-    fmt = 8;
-  }
-  else
-  {
-    fmt = 9;
-  }
-  GXGetTexBufferSize((unsigned short) __repair_width_1, (unsigned short) height, fmt, 0, 1);
-  texData = *((char **) (((char *) obj) + 0x2C));
-  dst = *((char **) (texData + 4));
-  *((char **) (((char *) texture) + 0xD0)) = dst;
-  size = (__repair_width_1 * height) / ((isCi4 != 0) + 1);
-  *((int *) (((char *) texture) + 0xD4)) = size;
-  DCFlushRange(dst, size);
-  if (isCi4 == 0)
-  {
-    fmt = 9;
-  }
-  else
-  {
-    fmt = 8;
-  }
-  GXInitTexObjCI(((char *) texture) + 0x24, *((void **) (texData + 4)), (unsigned short) __repair_width_1, (unsigned short) height, fmt, 1, 1, 0, 0);
-  if (isCi4 == 0)
-  {
-    fmt = 9;
-  }
-  else
-  {
-    fmt = 8;
-  }
-  GXInitTexObjCI(((char *) texture) + 0x78, *((void **) (texData + 4)), (unsigned short) __repair_width_1, (unsigned short) height, fmt, 1 & 0xFFFFFFFF, 1, 0, 1);
-  GXInvalidateTexAll();
-  drApplyTexDescState(texture, obj);
-  return texture;
+count_down:
+    loopCount--;
+    if (loopCount > 0) {
+        goto copy_char;
+    }
+    dst[-1] = 0;
+    goto copied_name;
+copy_char:
+    ch = (unsigned char)*name;
+    name++;
+    *dst = (char)ch;
+    dst++;
+    if ((signed char)ch != 0) {
+        goto count_down;
+    }
+copied_name:
+    count = 0x100;
+    if (isCi4 != 0) {
+        count = 0x10;
+    }
+    palSrc = *(int *)(*(char **)((char *)obj + 0x2C));
+    fn_801282EC(0x20);
+    palBytes = count * 2;
+    *(void **)((char *)texture + 0x70) = operatorNewArray((void *)palBytes, lbl_8034C4DC);
+    fn_801282EC(0x20);
+    dst = (char *)operatorNewArray((void *)palBytes, lbl_8034C4E8);
+    *(void **)((char *)texture + 0xC4) = dst;
+    *((char *)texture + 0xCC) = 1;
+    *(int *)((char *)texture + 0xD8) = palSrc;
+    *(int *)((char *)texture + 0x74) = palBytes;
+    fn_802D78D4(*(void **)((char *)texture + 0x70), dst, palSrc, count);
+    DCFlushRange(*(void **)((char *)texture + 0x70), *(unsigned int *)((char *)texture + 0x74));
+    GXInitTlutObj((char *)texture + 0x64, *(void **)((char *)texture + 0x70), 1, (unsigned short)count);
+    *(int *)((char *)texture + 0xC8) = palBytes;
+    DCFlushRange(*(void **)((char *)texture + 0xC4), palBytes);
+    GXInitTlutObj((char *)texture + 0xB8, *(void **)((char *)texture + 0xC4), 0, (unsigned short)count);
+    width = *(int *)((char *)obj + 0x24);
+    height = *(int *)((char *)obj + 0x28);
+    GXGetTexBufferSize((unsigned short)width, (unsigned short)height, (unsigned int)(isCi4 ? (void *)8 : (void *)9), 0, 1);
+    texData = *(char **)((char *)obj + 0x2C);
+    dst = *(char **)(texData + 4);
+    *(char **)((char *)texture + 0xD0) = dst;
+    size = (width * height) / ((isCi4 != 0) + 1);
+    *(int *)((char *)texture + 0xD4) = size;
+    DCFlushRange(dst, size);
+    GXInitTexObjCI((char *)texture + 0x24, *(void **)(texData + 4), (unsigned short)width, (unsigned short)height, (int)(isCi4 ? (void *)8 : (void *)9), 1, 1, 0, 0);
+    GXInitTexObjCI((char *)texture + 0x78, *(void **)(texData + 4), (unsigned short)width, (unsigned short)height, (int)(isCi4 ? (void *)8 : (void *)9), 1, 1, 0, 1);
+    GXInvalidateTexAll();
+    drApplyTexDescState(texture, obj);
+    return texture;
 }
 #pragma pop
 
