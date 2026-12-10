@@ -34,7 +34,7 @@ s32 fn_80214BE4(s32, s32);
 void Abend_Log(void *);
 void setDisplayMode(s32);
 void NullMixerSetSoundMode(void);
-extern s32 lbl_8055F144, pendingDisplayMode, lbl_8055F14C, appliedDisplayMode, lbl_8055F154;
+extern s32 pendingSoundMode, pendingDisplayMode, lbl_8055F14C, appliedDisplayMode, lbl_8055F154;
 extern char lbl_8055BB48[];
 __declspec(section ".sdata") extern char lbl_8055BB48[];
 #pragma scheduling invalid_target
@@ -42,7 +42,7 @@ s32 settingsMenuTick(s32 allowAdjust) {
     /* Settings-menu tick: when allowed, nudge the 0..70 value lbl_8055F154 up/down
        by 5 (down when the active menu index is 2), clamping to 0..70 and notifying
        the UI on change; then propagate changed display-mode (pendingDisplayMode/appliedDisplayMode)
-       and sound-mode (lbl_8055F144/lbl_8055F14C) settings to their handlers. */
+       and sound-mode (pendingSoundMode/lbl_8055F14C) settings to their handlers. */
     s32 newValue, currentValue, delta, decrease;
     if (allowAdjust) {
         decrease = (u32)(getActiveWindowMenuIndex() - 2) == 0;
@@ -69,8 +69,8 @@ s32 settingsMenuTick(s32 allowAdjust) {
             setDisplayMode(pendingDisplayMode);
         }
     }
-    if (lbl_8055F144 != lbl_8055F14C) {
-        lbl_8055F14C = lbl_8055F144;
+    if (pendingSoundMode != lbl_8055F14C) {
+        lbl_8055F14C = pendingSoundMode;
         NullMixerSetSoundMode();
     }
     return 0;
@@ -198,9 +198,9 @@ void fn_8023C55C(void *arg0) {
     pendingDisplayMode = fn_802C83C4();
     appliedDisplayMode = pendingDisplayMode;
     constructStringMultiSequence(obj1, (s32)&pendingDisplayMode, getLocalizedText(base + 0x10), getLocalizedText(base + 0x24), 0);
-    lbl_8055F144 = fn_802090CC();
-    lbl_8055F14C = lbl_8055F144;
-    constructStringMultiSequence(obj2, (s32)&lbl_8055F144, getLocalizedText(base + 0x38), getLocalizedText(base + 0x44), getLocalizedText(base + 0x54), 0);
+    pendingSoundMode = fn_802090CC();
+    lbl_8055F14C = pendingSoundMode;
+    constructStringMultiSequence(obj2, (s32)&pendingSoundMode, getLocalizedText(base + 0x38), getLocalizedText(base + 0x44), getLocalizedText(base + 0x54), 0);
 
     data[0] = (s32)lbl_8055BB50;
     data[1] = 0x10;
