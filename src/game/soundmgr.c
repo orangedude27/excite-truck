@@ -601,7 +601,7 @@ extern "C" signed long fn_8020815C(void *arg0) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Comparator for insertion-sorting positional sounds: returns nonzero when lhs ranks ahead of rhs by priority score (field_68). ENGINE/TIRESQUEAL voices of the same class owned by the camera's subject (the player's truck) are ranked first. */ extern "C" signed long SoundMgr_comparePriority(SoundMgrObj* lhsObj, SoundMgrObj* rhsObj) {
+/* Comparator for insertion-sorting positional sounds: returns nonzero when lhs ranks ahead of rhs by priority score (priorityScore). ENGINE/TIRESQUEAL voices of the same class owned by the camera's subject (the player's truck) are ranked first. */ extern "C" signed long SoundMgr_comparePriority(SoundMgrObj* lhsObj, SoundMgrObj* rhsObj) {
     float rhsScore = rhsObj->priorityScore;
     float lhsScore = lhsObj->priorityScore;
     unsigned long lhsHigherScore = lhsScore > rhsScore;
