@@ -24,7 +24,7 @@ extern char lbl_80489258[];
 /* Mixer volume-handle table (bss lbl_80489258): up to 8 named volume handles.
  * A sound subsystem opens one with fn_802090D4(name) to scale the master
  * volume, sets its value with setSoundGroupVolume and gives it back with
- * fn_80209110; fn_80208A18 multiplies the handles that have a name (an empty
+ * releaseMixerVolumeHandle; fn_80208A18 multiplies the handles that have a name (an empty
  * name means the slot is free) and shutdownMixer dumps the ones still held at
  * shutdown ("mixer: "%s" never destroyed their volume handle").
  * The number of slots in use is the int at +0x40. */
@@ -427,7 +427,7 @@ void *fn_802090D4(int name) {
 /* Releases a volume handle: frees its slot (dropping free slots from the end
  * of the table), recomputes the master volume and clears the caller's pointer
  * so releasing it twice does nothing. */
-/* Release a mixer volume handle: free its table slot, drop unused slots from the end, recompute the effective master volume, and null the caller's pointer so double-release is a no-op. */ void fn_80209110(void **handle) {
+/* Release a mixer volume handle: free its table slot, drop unused slots from the end, recompute the effective master volume, and null the caller's pointer so double-release is a no-op. */ void releaseMixerVolumeHandle(void **handle) {
     if (*handle != 0) {
         ((struct MixerVolumeHandle *)*handle)->name = 0;
         while (MIXER_VOLUME_HANDLE_COUNT > 0) {

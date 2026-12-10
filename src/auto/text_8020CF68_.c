@@ -74,7 +74,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 extern void updateUiAnimationClock(int);
 extern void *fn_802090D4(void *);
 extern void *createSaveObject(void *);
-extern void fn_80209110(void *);
+extern void releaseMixerVolumeHandle(void *);
 #pragma cplusplus on
 class Dummy_8020D1C8 {
 public:
@@ -241,7 +241,7 @@ extern "C" void fn_8020D1C8(void) {
         }
         lbl_8055EEA0 = 0;
     }
-    fn_80209110(&lbl_8055EE74);
+    releaseMixerVolumeHandle(&lbl_8055EE74);
     lbl_8055EE7C = 0;
     lbl_8055EE80 = 0;
 }

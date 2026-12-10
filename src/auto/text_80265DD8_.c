@@ -1111,7 +1111,7 @@ extern "C" void fn_8026785C(void) {
     extern void EventUnInstallHandler(void *);
     extern void fn_80278288(void);
     extern void fn_802733F0(void);
-    extern void fn_80209110(void *);
+    extern void releaseMixerVolumeHandle(void *);
     extern int fn_8026A554(int *);
     extern void *lbl_8055F490;
     extern int lbl_8055F494;
@@ -1128,7 +1128,7 @@ extern "C" void fn_8026785C(void) {
             soundObject->destroy(1);
         lbl_8055F490 = 0;
     }
-    fn_80209110((void *)&lbl_8055F494);
+    releaseMixerVolumeHandle((void *)&lbl_8055F494);
 }
 #pragma cplusplus reset
 #pragma pop
@@ -1143,7 +1143,7 @@ extern void fn_802735F4(int, int);
 extern void EventUnInstallHandler(void *);
 extern void fn_80278288(void);
 extern void fn_802733F0(void);
-extern void fn_80209110(void *);
+extern void releaseMixerVolumeHandle(void *);
 extern float sCurrentGameTime;
 /* Thunk: return the camera/state record at the given index from the sCameras
  * table by forwarding to fn_80267EE4. */

@@ -26,7 +26,7 @@ extern char sEffectsVolumeKey[];
 extern void *gPopupSound;
 extern char gPopupTable[];
 extern void releaseTextureRef(void);
-extern void fn_80209110(void *);
+extern void releaseMixerVolumeHandle(void *);
 extern void releaseValueFile(void);
 extern int lbl_8055ADF0, lbl_8055ADF4, gPopupId;
 extern float gDefaultEffectsVolume;
@@ -380,7 +380,7 @@ extern "C" void shutdownPopups(void) {
         rowPtr += 0x1C;
     } while (rowIndex < 9);
 
-    fn_80209110((void *)&lbl_8055E9EC);
+    releaseMixerVolumeHandle((void *)&lbl_8055E9EC);
     popupObject = (PopupObject *)gPopupSound;
     if (popupObject != 0) {
         if (popupObject != 0)

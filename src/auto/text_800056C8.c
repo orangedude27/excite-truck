@@ -1271,7 +1271,7 @@ extern void fn_8000FB44(void);
 extern void fn_800120BC(void);
 extern void fn_8000F158(void);
 extern void fn_80020430(void);
-extern void fn_80209110(void *);
+extern void releaseMixerVolumeHandle(void *);
 extern void *memset(void *, int, unsigned int);
 #pragma cplusplus on
 /* shutdownGameManagers - tear the game's managers down (the reverse of fn_80006D9C).
@@ -1447,7 +1447,7 @@ loop_test:
     }
 
     memset(lbl_8034EEB8, 0, 0x64);        /* the whole table is empty now */
-    fn_80209110(&dashboardVolumeHandle);           /* the subsystems fn_80006D9C started */
+    releaseMixerVolumeHandle(&dashboardVolumeHandle);           /* the subsystems fn_80006D9C started */
     fn_8000FB44();
     fn_800120BC();
     fn_8000F158();

@@ -967,7 +967,7 @@ void trackMusicUpdate(unsigned char mute) {
  
 extern long createSaveObject(void *);
 extern long fn_802090D4(void *);
-extern long fn_80209110(void *);
+extern long releaseMixerVolumeHandle(void *);
 #pragma cplusplus on
 struct Dummy_80210904 {
       virtual void f1(long);
@@ -1003,7 +1003,7 @@ extern "C" void destroyTrackMusicResource(void) {
 #define sTrackMusicHandle lbl_8055EEF0
 #define sTrackMusicResource lbl_8055EED4
 
-    fn_80209110(&sTrackMusicHandle);
+    releaseMixerVolumeHandle(&sTrackMusicHandle);
     struct Dummy_80210904 *musicResource = (struct Dummy_80210904 *)sTrackMusicResource;
     if (musicResource != 0) {
         musicResource->f1(1);

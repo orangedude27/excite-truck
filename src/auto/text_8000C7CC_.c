@@ -48,7 +48,7 @@ extern s32 menuVolumeHandle;
 void fn_802066C8(void*, u32);
 void fn_80128668(void*);
 s32 fn_8000CCB8(void);
-void fn_80209110(s32);
+void releaseMixerVolumeHandle(s32);
 
 // Externs for fn_8000CE60
 extern u8 lbl_802FC058[];
@@ -173,7 +173,7 @@ extern "C" void releasePauseMenuUiResources(void) {
             p->release(1);
         menuSaveObject = NULL;
     }
-    fn_80209110((s32)&menuVolumeHandle);
+    releaseMixerVolumeHandle((s32)&menuVolumeHandle);
     lbl_8055D404 = 0;
     lbl_8055D405 = 0;
     lbl_8055D407 = 0;
