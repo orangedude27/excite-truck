@@ -39,7 +39,7 @@ extern void initPlayerGroupEventEntries(void);
 extern int getGamePadState(void);
 extern void fn_80127434(void);
 extern int isBootOption400Set(void);
-extern void fn_8027B77C(void);
+extern void clearEventPathGroups(void);
 extern void retireSingleMovie(void);
 extern char lbl_803412D8[];
 extern char lbl_803412EC[];
@@ -82,7 +82,7 @@ void fn_8023B6B0(void) {
     } else {
         fn_8023B640();
     }
-    fn_8027B77C();
+    clearEventPathGroups();
     retireSingleMovie();
 }
 #pragma dont_inline off

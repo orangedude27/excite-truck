@@ -588,7 +588,7 @@ void initPlayerGroupEventEntries(void) {
  * challenge slots 0x2370 into it -- and clear the "table is loaded" flag the
  * initializer set.  Runs whenever the game is not in the state fn_80019B3C
  * reports (bit 0 of lbl_8055D5A0) or the table really was initialized. */
-void fn_8027B77C(void) {
+void clearEventPathGroups(void) {
 #define PLAYER_GROUP_COUNT 4      /* the groups the table holds */
 #define PLAYER_GROUP_SIZE  0x3B10 /* one group: five 0xBD0 slots */
 #define GROUP_SLOT_SIZE    0xBD0  /* one event-entry slot (fn_8027B60C's container) */

@@ -33,7 +33,7 @@ extern s32 Difficulty_ReadBool(s32, s32, s32);
 extern void HomeMenu_setMode(s32);
 extern void fn_802445FC(s32, s32, s32);
 extern void stopMusic(void);
-extern void fn_8027B77C(void);
+extern void clearEventPathGroups(void);
 extern void shutdownUiCompletely(void);
 extern void setupContestTrack(void *, s32, s32);
 extern void fn_80018318(void *, s32);
@@ -76,7 +76,7 @@ void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
     fn_802445FC(arg1, arg2, arg3);
     fn_8023B77C();
     stopMusic();
-    fn_8027B77C();
+    clearEventPathGroups();
     shutdownUiCompletely();
     setupContestTrack(context, arg1, arg2);
     fn_80018318((u8 *)context + 0x3F8, arg1);
