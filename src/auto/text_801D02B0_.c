@@ -4,6 +4,7 @@
   extern char lbl_8055E8C0;
       extern char lbl_80338098[];
   extern char lbl_802F9940[];
+#define sSurfaceTypeTable lbl_802F9940 /* 13 {name,value} surface-type pairs */
   extern char lbl_8033819C[];
   extern int stricmp(const char *, const char *);
   extern int Abend_Panic(const char *, ...);
