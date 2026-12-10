@@ -952,11 +952,11 @@ extern float randFloatInRange(int, float, float);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void computeEmitPosition(float *arg0, const float *arg1, const float *arg2, const float *arg3, float farg0, float farg1) {
-    arg0[0] = arg1[0] * arg3[0] + farg1 * randFloatInRange(0, -arg2[0], arg2[0]);
-    arg0[1] = arg1[1] * arg3[1] + farg1 * randFloatInRange(0, -arg2[1], arg2[1]);
-    arg0[2] = arg1[2] * arg3[2] + farg1 * randFloatInRange(0, -arg2[2], arg2[2]);
-    arg0[1] += farg1 * farg0;
+/* Build a 3D emit position: basePos scaled per axis, plus a random offset in [-jitter, +jitter] scaled by spread, with spread*yBias added to Y. */ void computeEmitPosition(float *out, const float *basePos, const float *jitter, const float *scale, float yBias, float spread) {
+    out[0] = basePos[0] * scale[0] + spread * randFloatInRange(0, -jitter[0], jitter[0]);
+    out[1] = basePos[1] * scale[1] + spread * randFloatInRange(0, -jitter[1], jitter[1]);
+    out[2] = basePos[2] * scale[2] + spread * randFloatInRange(0, -jitter[2], jitter[2]);
+    out[1] += spread * yBias;
 }
 #pragma scheduling on
 #pragma pop
