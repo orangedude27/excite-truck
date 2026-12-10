@@ -597,8 +597,11 @@ extern "C" void resetCarTableRecord(int);
 extern "C" void fn_80191084(int, int);
 extern "C" int fn_80191100(void *);
 #pragma cplusplus on
-extern "C" void rebindHybridActiveDriver(void *arg0) {
-    /* Refresh this object's active references and notify listeners/virtual slot 10. */
+extern "C" void rebindHybridActiveDriver(void *hybrid) {
+    /* Deactivate the Hybrid's active driver, hand control back to the player
+     * input driver (routed briefly through the game/AI driver when the two
+     * differ), reset this car's sCarTable record when the +0x38 dirty flag is
+     * set, then notify the object through virtual slot 0x30 (f10). */
     class VTable {
     public:
         virtual void f0();
@@ -611,29 +614,29 @@ extern "C" void rebindHybridActiveDriver(void *arg0) {
         virtual void f7();
         virtual void f8();
         virtual void f9();
-        virtual void f10();
+        virtual void f10(); /* machine slot 0x30: two hidden vtable entries precede f0 */
     };
-    unsigned int selectedRef;
-    unsigned int primaryRef;
+    unsigned int inputDriver;
+    unsigned int gameDriver;
     VTable *obj;
-    int (*callback)(void *);
+    int (*getInputDriver)(void *);
 
-    fn_80191084((int)arg0, 0);
-    fn_801B6650(*(int *)((char *)arg0 + 0x20));
-    callback = (int (*)(void *))fn_80191100;
-    selectedRef = callback(arg0);
-    primaryRef = *(unsigned int *)((char *)arg0 + 8);
-    if (selectedRef != primaryRef) {
-        fn_80191084((int)arg0, primaryRef);
+    fn_80191084((int)hybrid, 0);
+    fn_801B6650((int)((Hybrid *)hybrid)->racerObject);
+    getInputDriver = (int (*)(void *))fn_80191100;
+    inputDriver = getInputDriver(hybrid);
+    gameDriver = *(unsigned int *)((char *)hybrid + 8);
+    if (inputDriver != gameDriver) {
+        fn_80191084((int)hybrid, gameDriver);
     } else {
-        fn_80191084((int)arg0, *(unsigned int *)((char *)arg0 + 0xC));
+        fn_80191084((int)hybrid, *(unsigned int *)((char *)hybrid + 0xC));
     }
-    fn_80191084((int)arg0, selectedRef);
-    if (*(unsigned char *)((char *)arg0 + 0x38) != 0) {
-        *(unsigned char *)((char *)arg0 + 0x38) = 0;
-        resetCarTableRecord(*(int *)((char *)arg0 + 0x28));
+    fn_80191084((int)hybrid, inputDriver);
+    if (((Hybrid *)hybrid)->carRecordDirty != 0) {
+        ((Hybrid *)hybrid)->carRecordDirty = 0;
+        resetCarTableRecord(((Hybrid *)hybrid)->carIndex);
     }
-    obj = (VTable *)arg0;
+    obj = (VTable *)hybrid;
     obj->f10();
 }
 #pragma cplusplus off
