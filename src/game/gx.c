@@ -2923,12 +2923,21 @@ extern void GXSetupWaterBumpTevPipelineA(void);
 extern void GXResetWaterBumpTevPipelineA(void);
 #pragma cplusplus on
 extern "C" void gxApplyRenderRequest(void) {
+    /* Layout of the 16-byte gRenderRequest block (see its header comment). */
     struct RenderReq {
-        bool f0;
-        int f4;
-        bool f8, f9, fA, fB, fC, fD;
+        bool pending;       /* +0x00: request pending, cleared once applied */
+        int mode;           /* +0x04: pipeline mode (0 = scene default) */
+        bool texStage1;     /* +0x08: add a second, modulated texture stage (GX_TEXMAP1) */
+        bool detailPass;    /* +0x09: detail pass, base texture * texture 3 */
+        bool indirectStage; /* +0x0A: add the indirect (bump) texture stage */
+        bool unkB;          /* +0x0B: undocumented request byte */
+        bool texMtx0;       /* +0x0C: texcoord0 through GX_TEXMTX0 instead of GX_IDENTITY */
+        bool alphaBlendIndirect; /* +0x0D: alpha blend + indirect stage (default pipeline bump pass) */
     };
     int diff;
+    /* Apply the pending render request: if it differs from the applied copy, run the
+     * previous pipeline's reset callback, rebuild the GX TEV pipeline for the new
+     * mode, record the request as applied, then refresh the view transform. */
     if (*(unsigned char *)&sSkipRenderStateSync == 0) {
         diff = memcmp(gAppliedRenderRequest, gRenderRequest, 0x10);
         if ((((unsigned int)((0 - diff) | diff)) >> 31) != 0) {
@@ -2983,7 +2992,7 @@ extern "C" void gxApplyRenderRequest(void) {
             default:
                 break;
             }
-            ((RenderReq *)gRenderRequest)->f0 = false;
+            ((RenderReq *)gRenderRequest)->pending = false;
             *(RenderReq *)gAppliedRenderRequest = *(RenderReq *)gRenderRequest;
         }
     }
