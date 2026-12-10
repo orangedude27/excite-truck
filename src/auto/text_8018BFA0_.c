@@ -1091,7 +1091,7 @@ public:
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_8018E330(void *state) {
+extern "C" void resetTruckSlipState(void *state) {
     /* Reset this object's runtime state: register with the manager, reinit linked resources, and clear cached fields/timers. */
     void *manager;
     void *linkedObject;
@@ -1370,7 +1370,7 @@ extern float lbl_80562034;
     if (fn_80189BDC(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6) != 0) {
         0;
         if ((__fabsf(M2C_FIELD(arg0, float *, 0x2690)) <= s_floatEpsilon) && (((M2C_FIELD(arg0, float *, 0x4C) < lbl_80561F74) && (arg5 != 0x6D)) || (arg5 == 0x3E7))) {
-            fn_8018E330(arg0);
+            resetTruckSlipState(arg0);
         }
         if (arg5 == 0x73) {
             var_r4 = 1;
@@ -1422,7 +1422,7 @@ block_11:
                         var_f22 = temp_f1_2 * lbl_8055A460;
                     }
                     if ((((arg4 >= 0) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > s_floatEpsilon)) || (!(var_f22 < lbl_80562008) && ((arg4 >= 0) || !(M2C_FIELD(arg0, float *, 0x25D4) < lbl_8056200C) || !(var_f22 < lbl_80562010)))) && (((unsigned int) (M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) + 0xFFE80000) != 0x304U) || ((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) || (arg4 < 0))) {
-                        fn_8018E330(arg0);
+                        resetTruckSlipState(arg0);
                         goto block_43;
                     }
                 }
