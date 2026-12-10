@@ -3391,45 +3391,45 @@ void fn_801C9830(void) {
 
 extern void fn_801C855C(void);
 /* Initializes/reloads state, finds the first 0xFF terminator in the byte table to set the active count, and clears the selection index. */
-void resetTypeTableSelection(void) {
-    u8 *tablePtr;
-    s32 tempIndex1;
-    s32 tempIndex2;
-    s32 tempIndex3;
-    s32 tempIndex4;
-    s32 scanCount;
-    s32 index;
+/* Rebuilds the debug action menu, selects the first 0xFF (free) slot of the byte table, and closes any open text input. */ void resetTypeTableSelection(void) {
+    u8 *table;
+    s32 slotPlus1;
+    s32 slotPlus2;
+    s32 slotPlus3;
+    s32 slotPlus4;
+    s32 scan;
+    s32 slotIndex;
 
     fn_801C855C();
-    tablePtr = (u8 *)lbl_80337474;
-    index = 0;
-    for (scanCount = 0; scanCount < 11; scanCount++) {
-        if (tablePtr[0] == 0xFF) {
-            sSelectedSlot = index;
+    table = (u8 *)lbl_80337474;
+    slotIndex = 0;
+    for (scan = 0; scan < 11; scan++) {
+        if (table[0] == 0xFF) {
+            sSelectedSlot = slotIndex;
             break;
         } else {
-            tempIndex1 = index + 1;
-            if (tablePtr[1] == 0xFF) {
-                sSelectedSlot = tempIndex1;
+            slotPlus1 = slotIndex + 1;
+            if (table[1] == 0xFF) {
+                sSelectedSlot = slotPlus1;
                 break;
             } else {
-                tempIndex2 = tempIndex1 + 1;
-                if (tablePtr[2] == 0xFF) {
-                    sSelectedSlot = tempIndex2;
+                slotPlus2 = slotPlus1 + 1;
+                if (table[2] == 0xFF) {
+                    sSelectedSlot = slotPlus2;
                     break;
                 } else {
-                    tempIndex3 = tempIndex2 + 1;
-                    if (tablePtr[3] == 0xFF) {
-                        sSelectedSlot = tempIndex3;
+                    slotPlus3 = slotPlus2 + 1;
+                    if (table[3] == 0xFF) {
+                        sSelectedSlot = slotPlus3;
                         break;
                     } else {
-                        tempIndex4 = tempIndex3 + 1;
-                        if (tablePtr[4] == 0xFF) {
-                            sSelectedSlot = tempIndex4;
+                        slotPlus4 = slotPlus3 + 1;
+                        if (table[4] == 0xFF) {
+                            sSelectedSlot = slotPlus4;
                             break;
                         } else {
-                            tablePtr += 5;
-                            index = tempIndex4 + 1;
+                            table += 5;
+                            slotIndex = slotPlus4 + 1;
                         }
                     }
                 }
