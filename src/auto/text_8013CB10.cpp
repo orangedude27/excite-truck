@@ -389,7 +389,7 @@ public:
 extern "C" void *operatorNewArray(s32, const char *);
 extern "C" void *constructNewArray(void *, void (*)(), void (*)(), s32, s32);
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" char sConfigStr, sZoneArrTagStr, lbl_80559D38, lbl_80559D44, lbl_80559D4C, lbl_80559D50;
+extern "C" char sConfigStr, sZoneArrTagStr, sZoneStr, lbl_80559D44, lbl_80559D4C, lbl_80559D50;
 extern "C" f32 lbl_805614C4;
 
 // Quaternion and Vec types for vector/quaternion math
@@ -1006,7 +1006,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             0x24,
             count
         );
-        TPathValue *attr = (TPathValue *)element->attribute(&lbl_80559D38);
+        TPathValue *attr = (TPathValue *)element->attribute(&sZoneStr);
         TVec2 tangent = attr->vector(lbl_80559D40);
         float scale = (2.0f * vectorLength2D(&tangent)) * getDifficultySettingFloat(base + 0x1c0);
         for (int i = 0; i < group->count; i++) {
@@ -1014,7 +1014,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             fn_8013E19C(&group->nodes[i], scale);
         }
     } else {
-        int count = countEntriesNamed((TObj60 *)element, &lbl_80559D38);
+        int count = countEntriesNamed((TObj60 *)element, &sZoneStr);
         group->count = count;
         group->nodes = (PathNode *)constructNewArray(
             operatorNewArray(count * 0x24 + 0x10, &lbl_80559D44),
@@ -1029,7 +1029,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         int used = 0;
         while (element->child(j) != 0) {
             TPathElement *node = (TPathElement *)element->child(j);
-            if (elementHasName(&lbl_80559D38, (TObj10 *)node)) {
+            if (elementHasName(&sZoneStr, (TObj10 *)node)) {
                 fn_8013E054(&group->nodes[used], node, scale);
                 used++;
             }
