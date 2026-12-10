@@ -3108,7 +3108,7 @@ extern s32 fn_80135D60(void *, s32);
 extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
-extern char lbl_8032FBA8[];
+extern char STR_ON_RACINGLINE[];
 extern char lbl_8055A120;
 extern char lbl_8055A128;
 extern float lbl_80561840;
@@ -3120,7 +3120,7 @@ extern s32 fn_80135D60(void *, s32);
 extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
-extern char lbl_8032FBA8[];
+extern char STR_ON_RACINGLINE[];
 extern char lbl_8055A120;
 extern char lbl_8055A128;
 extern float lbl_80561840;
@@ -3198,7 +3198,7 @@ extern "C" s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       inv = lbl_80561840 / len;
       dir.x = dir.x * inv;
       dir.y = dir.y * inv;
-      if (((Obj2_648 *) obj2)->o10(lbl_8032FBA8, 1) != 0)
+      if (((Obj2_648 *) obj2)->o10(STR_ON_RACINGLINE, 1) != 0)
       {
         constructPathFollower(obj);
         fn_80135D60(obj, ((Mgr_648 *) getSceneCallbackSingleton())->m1(0));
