@@ -54,7 +54,7 @@ void fn_80230090(void) {
     fn_802365D8(); fn_80236728();
 }
 
-void fn_80230114(void) {
+void shutdownUIRenderer(void) {
     /* Shut down the rendering/UI subsystem built by fn_80230090: drop the
        current UI node, return the UIContext to its pool, clear the uiAnime
        started flag, then flush the art, background-quad and font caches. */

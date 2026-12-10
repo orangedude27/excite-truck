@@ -65,7 +65,7 @@ extern void fn_802789A8(void);
 extern void fn_802789AC(void);
 extern void fn_802789B0(void);
 extern void fn_80230090(void);
-extern void fn_80230114(void);
+extern void shutdownUIRenderer(void);
 extern void fn_80232230(void);
 extern void shutdownArtSetRecords(void);
 extern void KERNEL_GetTimeMs(void);
@@ -417,7 +417,7 @@ int resolveMenuEntry(const char *menuName)
     resetProgressStateBlock();
     shutdownLocaleData();
     shutdownNandSaveInterface();
-    fn_80230114();
+    shutdownUIRenderer();
     fn_802063D8();
     fn_802C2B18();
     fn_80133144();
