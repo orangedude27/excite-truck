@@ -938,87 +938,103 @@ extern float s_floatEpsilon[];
 #pragma inline_depth(8)
 static inline double fabs_msl(double x) { return __fabs(x); }
 static inline float fabsf_msl(float x) { return fabs_msl(x); }
+/* Queue one pending ground entry at world (x, z): probe every one of the 75
+ * terrain overlay layers (each alone, the others zeroed), keep the 3 whose
+ * height deltas are largest, and store the caller's value adjusted from the
+ * current height to the layer-free base height. fn_801DD808 later flushes
+ * the queue with the live weights. When no layer affects the point (all
+ * deltas within float epsilon), the taken slot is released right away. */
 extern "C" void queueGroundLayerInfluence(float *value, int flag, float x, float z)
 {
+    /* One 0x20-byte slot of the pending queue (pendingEntries): the float
+     * fn_801DD808 accumulates into, the base height, and the 3 terrain
+     * layers with the largest influence. */
     struct Slot {
         float *value;
         float base;
         struct {
-            int index;
+            int layer;
             float weight;
-        } entries[3];
+        } layers[3];
     };
     Slot *slot;
-    float saved[75];
-    float before;
-    float base;
-    float delta;
+    float savedWeights[75];
+    float heightWithLayers;
+    float baseHeight;
+    float layerDelta;
     int i, j;
-    int count;
-    int any;
+    int fillCount;
+    int hasInfluence;
 
+    /* Take the next queue slot. */
     {
         int depth = (int)pendingEntryCount;
         pendingEntryCount = (void *)(depth + 1);
         slot = (Slot *)(pendingEntries + depth * 0x20);
     }
     slot->value = value;
-    before = ((float (*)(float, float))groundHeightAt)(x, z);
+    heightWithLayers = ((float (*)(float, float))groundHeightAt)(x, z);
 
+    /* Zero every overlay weight so groundHeightAt returns the layer-free
+       base height; the old weights are saved for the restore below. */
     for (i = 0; i < 75; i++) {
-        saved[i] = terrainWeights[i];
+        savedWeights[i] = terrainWeights[i];
         terrainWeights[i] = 0.0f;
     }
 
-    base = ((float (*)(float, float))groundHeightAt)(x, z);
+    baseHeight = ((float (*)(float, float))groundHeightAt)(x, z);
     if (flag == 0) {
-        before = base;
+        heightWithLayers = baseHeight;
     }
-    slot->base = base + (*value - before);
+    /* The caller's value, shifted from the current height to the base one. */
+    slot->base = baseHeight + (*value - heightWithLayers);
 
-    count = 0;
+    fillCount = 0;
     for (i = 0; i < 3; i++) {
-        slot->entries[i].index = count;
-        slot->entries[i].weight = 0.0f;
+        slot->layers[i].layer = fillCount;
+        slot->layers[i].weight = 0.0f;
     }
 
+    /* Enable one layer at a time and measure its height delta; keep the 3
+       largest |deltas|, replacing the smallest when the entry set is full. */
     for (flag = 0; flag < 75; flag++) {
         terrainWeights[flag] = 1.0f;
-        delta = ((float (*)(float, float))groundHeightAt)(x, z) - base;
-        if (!(fabsf_msl(delta) <= s_floatEpsilon[0])) {
-            if (count >= 3) {
+        layerDelta = ((float (*)(float, float))groundHeightAt)(x, z) - baseHeight;
+        if (!(fabsf_msl(layerDelta) <= s_floatEpsilon[0])) {
+            if (fillCount >= 3) {
                 int smallest = -1;
                 float minimum = 0.0f;
                 for (j = 0; j < 3; j++) {
-                    if (smallest < 0 || fabsf_msl(slot->entries[j].weight) < fabsf_msl(minimum)) {
+                    if (smallest < 0 || fabsf_msl(slot->layers[j].weight) < fabsf_msl(minimum)) {
                         smallest = j;
-                        minimum = slot->entries[j].weight;
+                        minimum = slot->layers[j].weight;
                     }
                 }
-                if (fabsf_msl(slot->entries[smallest].weight) < fabsf_msl(delta)) {
-                    slot->entries[smallest].weight = delta;
-                    slot->entries[smallest].index = flag;
+                if (fabsf_msl(slot->layers[smallest].weight) < fabsf_msl(layerDelta)) {
+                    slot->layers[smallest].weight = layerDelta;
+                    slot->layers[smallest].layer = flag;
                 }
-            } else if (count < 3) {
-                slot->entries[count].index = flag;
-                slot->entries[count].weight = delta;
-                count++;
+            } else if (fillCount < 3) {
+                slot->layers[fillCount].layer = flag;
+                slot->layers[fillCount].weight = layerDelta;
+                fillCount++;
             }
         }
         terrainWeights[flag] = 0.0f;
     }
 
     for (i = 0; i < 75; i++) {
-        terrainWeights[i] = saved[i];
+        terrainWeights[i] = savedWeights[i];
     }
 
-    any = 0;
+    hasInfluence = 0;
     for (i = 0; i < 3; i++) {
-        if (!(fabsf_msl(slot->entries[i].weight) <= s_floatEpsilon[0])) {
-            any = 1;
+        if (!(fabsf_msl(slot->layers[i].weight) <= s_floatEpsilon[0])) {
+            hasInfluence = 1;
         }
     }
-    if (!any) {
+    if (!hasInfluence) {
+        /* No layer touches this point: release the slot just taken. */
         pendingEntryCount = (void *)((int)pendingEntryCount - 1);
     }
 }
