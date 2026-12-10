@@ -1976,7 +1976,7 @@ s32 fn_802B825C(s32 deltaIndex) {
 #pragma scheduling 750
 /* Adjust the selected item's upper value by the step for deltaIndex, clamping it
  * between the item's lower value and 10.0f, and mark it dirty if it changes. */
-s32 fn_802B8310(s32 deltaIndex) {
+s32 adjustSelectedDebugValue(s32 deltaIndex) {
     struct Result {
         s32 pad[2];
         float *values;
