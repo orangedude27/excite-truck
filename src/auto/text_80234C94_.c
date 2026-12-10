@@ -371,14 +371,14 @@ extern void DrawList_beginMode2Draw(int, int);
 #pragma processor 750
 /* Draws a picture from an art set by index at (x, y, z), or logs if the index is not found. */
 void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
-    void *pictureNode;
+    ArtPicture *picture;
     if (pictureIndex < 0) return;
-    pictureNode = ((void *(*)(void *, int))getArtPicture)((void *)artSet, pictureIndex);
-    if (pictureNode == 0) {
+    picture = getArtPicture((ArtSet *)artSet, pictureIndex);
+    if (picture == 0) {
         Abend_Log(sArtPictureNotFoundMsg, pictureIndex, artSet);
         return;
     }
-    drawPictureScaled(artSet, pictureIndex, -1, x, y, z, *(float *)((char *)pictureNode + 0x14), *(float *)((char *)pictureNode + 0x10));
+    drawPictureScaled(artSet, pictureIndex, -1, x, y, z, picture->width, picture->height);
 }
 
 #pragma push
