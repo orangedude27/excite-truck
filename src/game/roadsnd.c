@@ -151,14 +151,14 @@ static inline void sound3dRelease(void *p, int v) { ((Sound3DObj *)p)->release(v
 #pragma cplusplus reset
 #pragma scheduling invalid_target
 /* Road-sound container destructor: install its vtable, release the Sound3D object held by each active 0x24-byte entry, and optionally free the container. */ void *RoadSnd_destroyContainer(void *container, int shouldFree) {
-    void *entry;
+    void *entryPtr;
     int entryIndex;
     if (container != 0) {
         *(void **)container = lbl_8033C650;
-        entry = container;
+        entryPtr = container;
         entryIndex = 0;
         while (entryIndex < *(int *)((char *)container + 8)) {
-            void *soundObject = *(void **)((char *)entry + 0xC);
+            void *soundObject = *(void **)((char *)entryPtr + 0xC);
             if (soundObject == 0) {
                 goto next;
             }
@@ -167,7 +167,7 @@ static inline void sound3dRelease(void *p, int v) { ((Sound3DObj *)p)->release(v
             }
             sound3dRelease(soundObject, 1);
         next:
-            entry = (char *)entry + 0x24;
+            entryPtr = (char *)entryPtr + 0x24;
             entryIndex++;
         }
         if (shouldFree > 0) {
