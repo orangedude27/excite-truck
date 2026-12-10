@@ -656,7 +656,7 @@ found:
 }
 
 /* Find the named entry (table at +0xD9C, count at +0xDA0, stride 0x2C) and mark its object active (+0x4A=1, +0x4C=0). */
-/* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C) and mark its object active (+0x4A=1, +0x4C=0). */ void fn_80258F94(void *root, const char *name) {
+/* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C) and mark its object active (+0x4A=1, +0x4C=0). */ void activateNamedSound(void *root, const char *name) {
     int index = 0;
     int offset = 0;
     unsigned int entry;
