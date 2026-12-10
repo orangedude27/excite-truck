@@ -20,7 +20,7 @@ int isIdentSlotEmpty(int);
 void boundedSprintf(void *, int, const char *, ...);
 extern char gIdentSlotNames[];
 extern int gIdentSlotStates[];
-extern char lbl_8055C018[];
+extern char fmt_percent_s[];
 /* Intentionally empty handler for the corresponding menu/dialog selection (case 13):
  * selecting it has no side effects. */
 void fn_8024C370(void) {}
@@ -80,7 +80,7 @@ void *fn_8024C3FC(void *object, int deleteFlag) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-__declspec(section ".sdata") extern char lbl_8055C018[];
+__declspec(section ".sdata") extern char fmt_percent_s[];
 void refreshIdentSlotDisplay(void) {
     /* Refresh per-slot name/state arrays from slot info and the currently selected slot. */
     char *nameBuf = gIdentSlotNames;
@@ -90,7 +90,7 @@ void refreshIdentSlotDisplay(void) {
     int stateAvailable = 1;
     int stateActive = 2;
     do {
-        boundedSprintf(nameBuf, 0x12, lbl_8055C018, getIdentSlotName(slot));
+        boundedSprintf(nameBuf, 0x12, fmt_percent_s, getIdentSlotName(slot));
         if (isIdentSlotEmpty(slot) == 0 && slot == getCurrentIdentSlot()) {
             if (isIdentSlotActive(slot) != 0)
                 *stateBuf = stateActive;
