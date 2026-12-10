@@ -25,7 +25,7 @@ int fn_80257FB8(void) {
 }
 #pragma pop
 
-__declspec(section ".sdata") extern int lbl_8055F370;
+__declspec(section ".sdata") extern int gSavedMenuIndex;
 extern void setActiveWindowMenuIndex(int);
 extern void hideActiveWindowGroup(int);
 extern void disableActiveWindowGroup(int);
@@ -35,7 +35,7 @@ extern void showActiveWindowGroup(int);
 void updateChallengeProgressUI(void) {
     /* Update per-track UI elements based on the current playback position/width progress. */
     int total, count, accum, i, width;
-    setActiveWindowMenuIndex(lbl_8055F370);
+    setActiveWindowMenuIndex(gSavedMenuIndex);
     total = getTutorialLevel();
     count = countTutorialContests();
     accum = 0;
@@ -58,10 +58,10 @@ void updateChallengeProgressUI(void) {
 }
 #pragma pop
 extern int getActiveWindowMenuIndex(void);
-extern int lbl_8055F370;
-/* Cache the active UI window's menu index (getActiveWindowMenuIndex) into the global at lbl_8055F370. */
+extern int gSavedMenuIndex;
+/* Cache the active UI window's menu index (getActiveWindowMenuIndex) into the global at gSavedMenuIndex. */
 int fn_80258104(void) {
-    lbl_8055F370 = getActiveWindowMenuIndex();
+    gSavedMenuIndex = getActiveWindowMenuIndex();
     return 0;
 }
 
@@ -105,10 +105,10 @@ void fn_8025812C(void) {
 
     lbl_8055F368 = fn_80257FB8();
     current = getCurrentIdentSlot();
-    if (((int *)&lbl_8055F370)[1] != current) {
+    if (((int *)&gSavedMenuIndex)[1] != current) {
         int old = *(volatile int *)&lbl_8055F368;
-        ((volatile int *)&lbl_8055F370)[1] = current;
-        *(volatile int *)&lbl_8055F370 = old;
+        ((volatile int *)&gSavedMenuIndex)[1] = current;
+        *(volatile int *)&gSavedMenuIndex = old;
     }
 
     args.entries[0].value = (void *)updateChallengeProgressUI;
@@ -165,7 +165,7 @@ void fn_8025812C(void) {
         if (result != -1) {
             fn_80161F10(result);
             current = fn_80257FB8();
-            if (current != previous) lbl_8055F370 = current;
+            if (current != previous) gSavedMenuIndex = current;
         }
     } while (result != -1);
 }

@@ -4,11 +4,11 @@
 extern void fn_8000D838(void *);
 extern int lbl_80498E68[];
 extern int lbl_8055F360;
-__declspec(section ".sdata") extern int lbl_8055F370;
+__declspec(section ".sdata") extern int gSavedMenuIndex;
 extern void fn_8000D838(void *);
 extern int lbl_8055F360;
 extern int lbl_80498E68[];
-__declspec(section ".sdata") extern int lbl_8055F370;
+__declspec(section ".sdata") extern int gSavedMenuIndex;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void fn_802582FC(void) {
@@ -22,8 +22,8 @@ void fn_802582FC(void) {
     state[2] = 0;
     state[3] = 0;
     state[4] = 0;
-    lbl_8055F370 = -1;
-    sentinels = &lbl_8055F370;
+    gSavedMenuIndex = -1;
+    sentinels = &gSavedMenuIndex;
     sentinels[1] = -1;
 }
 
