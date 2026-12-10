@@ -61,7 +61,7 @@ extern void fn_8011A330(void *);
 void AXFXSetHooks_8011FFB8();
 void fn_80120084();
 extern void *gAxfxAllocHook;
-extern void *lbl_8055DEFC;
+extern void *gAxfxFreeHook;
 extern void dispatchBgTasksOnAlarm(void*);
 extern void dispatchBgTasksIfDue(void*);
 extern s32 fn_8011A7CC(DVDFileInfo *);
@@ -5430,7 +5430,7 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
 
 extern void *lbl_8055DEF0;
 extern void *gAxfxAllocHook;
-extern void *lbl_8055DEFC;
+extern void *gAxfxFreeHook;
 extern u32 lbl_8055DEF4;
 extern void **lbl_80559948;
 extern u32 *lbl_8055994C;
@@ -5462,7 +5462,7 @@ void *fn_8011FF2C(s32 baseSize) {
    AXFX allocator (axfxAllocBlock) and deallocator (fn_80120084). */
 void AXFXSetHooks_8011FFB8(void *allocHook, void *freeHook) {
     gAxfxAllocHook = allocHook;
-    lbl_8055DEFC = freeHook;
+    gAxfxFreeHook = freeHook;
 }
 
 extern void *malloc(u32);
@@ -5493,7 +5493,7 @@ got_memory:
     result += offset;
     *((u8 *)result - 1) = offset;
     *((u8 *)result - 2) = mode;
-    if (mode == 3) *(void **)(result - 8) = lbl_8055DEFC;
+    if (mode == 3) *(void **)(result - 8) = gAxfxFreeHook;
     return (void *)result;
 }
 
@@ -5506,7 +5506,7 @@ typedef void (*FreeHook)(void *block);
  * That allocator leaves a small header just below the pointer it returns:
  *   -1 : bytes it added to the raw block to reach the alignment
  *   -2 : allocation mode -- 3 = custom allocator hook gAxfxAllocHook, 0 = malloc
- *   -8 : the free hook (lbl_8055DEFC) that was installed when the block was
+ *   -8 : the free hook (gAxfxFreeHook) that was installed when the block was
  *        allocated, stored there only for mode 3
  * Subtracting the first of those gets back to the raw block, which goes back to
  * whichever allocator owns it. */
