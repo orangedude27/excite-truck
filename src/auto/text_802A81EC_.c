@@ -38,7 +38,7 @@ extern f32 sCurrentGameTime;
 
 extern s32 gModelGroupRegistry[];
 extern f32 sFrameDelta;
-extern f32 lbl_8055F8D8;
+extern f32 sLastGameTime;
 extern f32 lbl_80564954;
 
 s32 fn_802A8A34(void* ptr);
@@ -321,11 +321,11 @@ void fn_802A8978(void) {
     f32 currentTime;
 
     currentTime = sCurrentGameTime;
-    sFrameDelta = currentTime - lbl_8055F8D8;
-    if (currentTime < lbl_8055F8D8) {
+    sFrameDelta = currentTime - sLastGameTime;
+    if (currentTime < sLastGameTime) {
         sFrameDelta = lbl_80564954;
     }
-    lbl_8055F8D8 = currentTime;
+    sLastGameTime = currentTime;
     for (objectIndex = 0, objectOffset = 0; objectIndex < ((s32 *)&gModelGroupRegistry)[1]; objectOffset += 4, objectIndex++) {
         object = *(u8 **)((u32)gModelGroupRegistry[0] + objectOffset);
         fn_802A8A4C((s32)object, (s32)(object + 0x60));
