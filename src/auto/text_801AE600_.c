@@ -954,7 +954,7 @@ void fn_801AFAB4(void) {
 
 /* Stubbed RecordMgr callback.  Once the race results are ranked, reportLapCompetitorPlacing reports
  * the finishing placing of the competitor the race keeps lap times for (id 0x50) as
- * (gRecordMgr, rank); this build ignores both arguments. */
+ * (record manager, rank); this build ignores both arguments. */
 void recordPlacingCallback(int recordMgr, int rank) {
 
 }
