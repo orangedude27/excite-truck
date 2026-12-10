@@ -1010,7 +1010,7 @@ int fn_801F1394(int *object, int transform) {
     int *elementBase = *(int **)object;
     int *element = elementBase + elementIndex;
 
-    fn_802C70AC(*(int *)((char *)element + 0x28), transform, 0, frameFlags);
+    MRModel_SubmitInstanceAt(*(int *)((char *)element + 0x28), transform, 0, frameFlags);
 }
 #pragma optimization_level 3
 void fn_801F13F4(int *arg0, float arg1, float arg2) {
@@ -1168,7 +1168,7 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
             int sideIndex = wheel->side;
             modelIndex = lod->slowRemap[sideIndex];
         }
-        fn_802C70AC(modelIndex, worldMatrix, 0, fn_801F1978(wheel->state));
+        MRModel_SubmitInstanceAt(modelIndex, worldMatrix, 0, fn_801F1978(wheel->state));
     }
 }
 

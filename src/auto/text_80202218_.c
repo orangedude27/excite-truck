@@ -40,7 +40,7 @@ extern float lbl_805630A0;
 extern unsigned char sRequestedPosition[];
 extern void MRModel_ReleaseModel(int);
 
-/* Model transform handed to fn_802C70AC: a 3x3 basis stored as three column
+/* Model transform handed to MRModel_SubmitInstanceAt: a 3x3 basis stored as three column
  * Vecs, followed by the translation. */
 struct ModelTransform {
     Vec basis[3];
@@ -400,7 +400,7 @@ void drawModPoolWaveModels(void) {
     extern float getGameTimeSeconds(void);
     extern double mslFmod();
     extern int fn_802C7A3C(float, float, float); /* tail call to queueBoneVec3 */
-    extern void fn_802C70AC(int, float *, int, int);
+    extern void MRModel_SubmitInstanceAt(int, float *, int, int);
     float timeValue;
     int *base, *entry;
     int waveRecord, index;
@@ -425,7 +425,7 @@ void drawModPoolWaveModels(void) {
     index = 0;
     goto test;
 loop:
-    fn_802C70AC(*entry, transform, waveRecord, 8);
+    MRModel_SubmitInstanceAt(*entry, transform, waveRecord, 8);
     entry++;
     index++;
 test:
@@ -442,7 +442,7 @@ extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
 extern double lbl_805630A8;
 extern double mslFmod(double);
 extern int fn_802C7A3C(float, float, float);
-extern void fn_802C70AC(int, float *, int, int);
+extern void MRModel_SubmitInstanceAt(int, float *, int, int);
 int fn_802CE850(int);
 void modPoolReleaseLoadedSlot(int);
 int modPoolDestroy(int);

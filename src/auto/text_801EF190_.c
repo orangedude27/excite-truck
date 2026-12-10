@@ -212,7 +212,7 @@ extern float lbl_80562EE4, lbl_80562F04, lbl_80562F08, lbl_80562F0C;
 extern float GetWheelTireRadius(void **);
 extern void fn_801EF53C(void *, Matrix801EF *, void *);
 extern int fn_802C7A34(int, Vec801EF *, int);
-extern void fn_802C70AC(void *, Matrix801EF *, int, int);
+extern void MRModel_SubmitInstanceAt(void *, Matrix801EF *, int, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -244,7 +244,7 @@ void fn_801EFC90(void **arg0, const void *arg1, void **arg2)
   offsets[1].y = lbl_80562EE4;
   offsets[1].z = lbl_80562EE4;
   n = fn_802C7A34(1, offsets, 2);
-  fn_802C70AC(*((void **) (*arg0)), &base, n, -1);
+  MRModel_SubmitInstanceAt(*((void **) (*arg0)), &base, n, -1);
   fn_801EF53C(((char *) (*arg0)) + 4, &left, ((char *) arg2[0]) + 0x18);
   fn_801EF53C(((char *) (*arg0)) + 0x28, &right, ((char *) arg2[1]) + 0x18);
 }

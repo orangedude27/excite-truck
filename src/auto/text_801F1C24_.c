@@ -1053,7 +1053,7 @@ void fn_801F3280(void *obj, int value) {
 extern float lbl_80562F64, lbl_80562F70;
 extern double cos(double);
 extern float fn_801E8738(int);
-extern void fn_802C70AC(int, void *, int, int);
+extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 
 /* One of the 32 direction planes of the sky dome: the normal and the angle
  * around it the plane covers. */
@@ -1131,7 +1131,7 @@ void updateSkyPlaneMask(struct Sky *sky) {
             sky->planeCount = 0x20;
             mask = -1;
         }
-        fn_802C70AC(sky->resource->model, sky->matrix, -1, mask);
+        MRModel_SubmitInstanceAt(sky->resource->model, sky->matrix, -1, mask);
     }
 }
 #pragma pop
@@ -2167,7 +2167,7 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
             highPhase = (float)fn_8002EFB4(local.scaledHigh, lbl_80562FA0);
             waveHandle = fn_802C7A3C((float)fn_8002EFB4(local.scaledLow, lbl_80562FA0),
                                      highPhase, lbl_80562FA8);
-            fn_802C70AC(entry[1], local.values, waveHandle, -1);
+            MRModel_SubmitInstanceAt(entry[1], local.values, waveHandle, -1);
         }
         entry += 4;
         index++;

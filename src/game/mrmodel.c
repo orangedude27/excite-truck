@@ -57,13 +57,13 @@ extern int fn_802C9638(void *, unsigned char *, float);
  * MRModel_GetInstance(id) returns base + id * 0x10, one ModelInstance.  Its groups are
  * the GroupEntry records listed by the {count, items} header at +0x04; the
  * instance's own 4x3 world matrix and view tolerance follow that header at
- * +0x1C and +0x20 (fn_802C70AC transforms a caller's matrix into them).  Each
+ * +0x1C and +0x20 (MRModel_SubmitInstanceAt transforms a caller's matrix into them).  Each
  * group holds the ModelElements of the model that belong to it, and an element
  * keeps one display-node pointer per instance from +0x14.  fn_802C53C4 links a
  * display entry into a node's list and fn_802C5720 sorts those entries and
  * submits them; gModelBatchActive says whether the caller is batching the submits
  * (beginModelBatch sets it, submitModelBatch clears it), and lbl_8055D008 is the mask of
- * group bits the caller wants drawn (fn_802C70AC and fn_802C7458 set it per
+ * group bits the caller wants drawn (MRModel_SubmitInstanceAt and fn_802C7458 set it per
  * call). */
 struct GroupList;
 struct ElementList;
@@ -1470,7 +1470,7 @@ void DrawModelInstance(int instanceId) {
 }
 
 #pragma opt_propagation reset
-void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
+void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
     extern int fn_802D0514(void *);
     struct LocalResult {
         unsigned char status;
@@ -1639,7 +1639,7 @@ extern float PSVECSquareDistance(const float *, const float *);
 
 /* Apply a caller-supplied 3x4 world transform to a model instance, with the default draw entry id and the all-groups mask. */
 void MRModel_SetInstanceTransform(int instanceId, void *transform) {
-    fn_802C70AC(instanceId, transform, -1, -1);
+    MRModel_SubmitInstanceAt(instanceId, transform, -1, -1);
 }
 
 /* Draw a model instance with a temporary group mask: test its stored transform

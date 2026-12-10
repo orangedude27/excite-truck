@@ -411,7 +411,7 @@ extern "C" s32 isArenaEventActive(void);
   extern "C" u8 *getRegisteredObject(s32);
   extern "C" u32 fn_8013D148(u8 *, f32);
   extern "C" void *fn_802C6C34(s32);
-  extern "C" void fn_802C70AC(s32, void *, s32, s32);
+  extern "C" void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
   
   // user virtuals start at vtable offset 0x8 (two destructor slots first)
 class TObj4C {
@@ -2517,7 +2517,7 @@ extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2) {
     m[2].y = s7;
     m[2].z = s8;
     m[3].y = p[8];
-    fn_802C70AC(*(u32*)((u8*)arg0 + 0xB4), m, -1, arg2);
+    MRModel_SubmitInstanceAt(*(u32*)((u8*)arg0 + 0xB4), m, -1, arg2);
 }
 
 #pragma scheduling reset

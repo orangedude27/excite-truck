@@ -147,7 +147,7 @@ extern "C" {
 extern s32 lbl_8055B1C8;
 s32 fn_80204014(s32, s32, s32, void *);
 void *DrawList_getCurrentMatrix(void);
-void fn_802C70AC(s32, void *, s32, s32);
+void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
 f32 PSVECDotProduct(const f32 *, const f32 *);
 }
 
@@ -2248,13 +2248,13 @@ extern "C" void fn_80203FF8(void);
 #pragma pop
 extern "C" void fn_801E75C8(s32, void *);
 extern "C" u32 fn_801F7A0C(void);
-extern "C" void fn_802C70AC(s32, void *, s32, s32);
+extern "C" void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
 extern "C" void *staticGobListDrawLast;
 extern "C" void *sStageAnimList;
 extern "C" u8 lbl_8055EC40;
 #pragma scheduling invalid_target
 /* Submit each active GOB-list node's model for drawing (view-culled), then draw the model of every animation node whose type byte matches the global flag. */ extern "C" void drawModelNodes(void) {
-    /* Iterates two global lists: for each active node in the first list triggers fn_802C70AC when enabled, and for each node in the second list matching lbl_8055EC40's second byte calls fn_801E75C8. */
+    /* Iterates two global lists: for each active node in the first list triggers MRModel_SubmitInstanceAt when enabled, and for each node in the second list matching lbl_8055EC40's second byte calls fn_801E75C8. */
     void *gobNode;
     void *animNode;
     gobNode = staticGobListDrawLast;
@@ -2262,7 +2262,7 @@ extern "C" u8 lbl_8055EC40;
         if (*((u8 *)gobNode + 0x41) == 0 &&
             *((u8 *)gobNode + 0x40) != 0 &&
             fn_801F7A0C() != 0) {
-            fn_802C70AC(*(s32 *)gobNode, *(void **)((u8 *)gobNode + 0x34) ? *(void **)((u8 *)gobNode + 0x34) : (u8 *)gobNode + 4, -1, -0xF);
+            MRModel_SubmitInstanceAt(*(s32 *)gobNode, *(void **)((u8 *)gobNode + 0x34) ? *(void **)((u8 *)gobNode + 0x34) : (u8 *)gobNode + 4, -1, -0xF);
         }
         gobNode = *(void **)((u8 *)gobNode + 0x44);
     }
@@ -2284,7 +2284,7 @@ extern "C" u8 lbl_8055EC40;
 #define ModelBeginBatch     beginModelBatch  /* start a batched submit run */
 #define ModelFlushBatch     submitModelBatch  /* submit the 9 sort groups and end the run */
 #define ModelFinishBatch    fn_802C7AD4  /* ModelFlushGroup(9): the last group, then reset */
-#define ModelDraw           fn_802C70AC  /* draw a model instance at a world matrix */
+#define ModelDraw           MRModel_SubmitInstanceAt  /* draw a model instance at a world matrix */
 #define GOB_DRAW_LIST       lbl_8055EC48 /* head of the batched GOB list */
 #define GOB_GROUP_MASK      (-0xF)       /* draw groups to keep: all but the first four */
 
@@ -2327,12 +2327,12 @@ extern "C" void fn_801FA618(void) {
 }
 
 #pragma scheduling on
-/* Walk the staticGobList node list and trigger fn_802C70AC for active, unblocked nodes. */
+/* Walk the staticGobList node list and trigger MRModel_SubmitInstanceAt for active, unblocked nodes. */
 extern "C" void fn_801FA6B8(void) {
     void *node = staticGobList;
     while (node != 0) {
         if (*((u8 *)node + 0x41) == 0 && *((u8 *)node + 0x40) != 0 && fn_801F7A0C() != 0) {
-            fn_802C70AC(*(s32 *)node, *(void **)((u8 *)node + 0x34) ? *(void **)((u8 *)node + 0x34) : (u8 *)node + 4, -1, -0xF);
+            MRModel_SubmitInstanceAt(*(s32 *)node, *(void **)((u8 *)node + 0x34) ? *(void **)((u8 *)node + 0x34) : (u8 *)node + 4, -1, -0xF);
         }
         node = *(void **)((u8 *)node + 0x44);
     }
@@ -2817,7 +2817,7 @@ extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
     } else {
         drawFlags = -0xF;
     }
-    fn_802C70AC(*(s32 *)((u8 *)model + 0x74), matrix, -1, drawFlags);
+    MRModel_SubmitInstanceAt(*(s32 *)((u8 *)model + 0x74), matrix, -1, drawFlags);
 }
 #pragma use_lmw_stmw reset
 extern "C" void fn_801FB40C(void *sender, s32 code, void *target) {

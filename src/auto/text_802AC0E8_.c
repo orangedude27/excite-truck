@@ -681,7 +681,7 @@ extern void fn_8012F57C(float *, void *, void *, float);
 extern void DrawList_setAlpha(void);
 extern void DrawList_resetAlpha(void);
 extern void MRModel_SetInstanceTransform(int, float *);
-extern void fn_802C70AC(int, float *, int, int);
+extern void MRModel_SubmitInstanceAt(int, float *, int, int);
 extern int drawTextf(int, unsigned int, int, float *, char *, int, ...);
 #pragma push
 #pragma processor 750
@@ -879,7 +879,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
             }
             else
             {
-              fn_802C70AC(*((int *) (c + 0xC)), m, -1, 1 << r);
+              MRModel_SubmitInstanceAt(*((int *) (c + 0xC)), m, -1, 1 << r);
             }
           }
           DrawList_resetAlpha();

@@ -5,7 +5,7 @@
 extern char lbl_80488228[];
 extern void fn_802DAC54(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
-extern void fn_802C70AC(int, void *, int, int);
+extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern u8 lbl_80339E18[];
 extern void *memset(void *, int, unsigned int);
 
@@ -165,7 +165,7 @@ void *fn_801EAD6C(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x70) = -1;
     return arg0;
 }
-/* Dispatch a model/command request: if enabled (+0x70 != -1), build an optional parameter pair from +0x78 and submit via fn_802C70AC. */
+/* Dispatch a model/command request: if enabled (+0x70 != -1), build an optional parameter pair from +0x78 and submit via MRModel_SubmitInstanceAt. */
 void fn_801EADD8(void *arg0) {
     s32 value;
     s32 sp[2];
@@ -180,7 +180,7 @@ void fn_801EADD8(void *arg0) {
         sp[1] = -0x100;
         value = fn_802C7A40(1, lbl_80488228, 0x50, 1, sp, 2);
     }
-    fn_802C70AC(*(s32 *)((char *)arg0 + 0x70), (char *)arg0 + 4, value, *(s32 *)((char *)arg0 + 0x74));
+    MRModel_SubmitInstanceAt(*(s32 *)((char *)arg0 + 0x70), (char *)arg0 + 4, value, *(s32 *)((char *)arg0 + 0x74));
 }
 
 #pragma use_lmw_stmw off
@@ -256,7 +256,7 @@ extern float PSVECDotProduct(float *, float *, float);
 extern void fn_801EABA8(void *, void *);
 extern void fn_802DAC54(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
-extern void fn_802C70AC(int, void *, int, int);
+extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void fn_801EAB2C(void*);

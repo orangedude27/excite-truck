@@ -641,7 +641,7 @@ void UpdateMenuPreviewDrawState(void *arg0) {
     extern s32 fn_80147C50(s32, s32, float);
     extern void fn_8018BF44(s32 *);
     extern void fn_801F1394(s32, void *);
-    extern void fn_802C70AC(s32, void *, s32, s32);
+    extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
     extern s32 fn_802C7A40(s32, void *, s32, s32, s32 *, s32);
     extern void *memset(void *, int, unsigned long);
     extern void fn_802543FC(void *);
@@ -690,7 +690,7 @@ void UpdateMenuPreviewDrawState(void *arg0) {
     fn_8018BF44(&sp8);
     drawFlags = sp8 | 0x10000000;
     sp8 = drawFlags;
-    fn_802C70AC(*(s32 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 0x598, previewHandle, drawFlags);
+    MRModel_SubmitInstanceAt(*(s32 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 0x598, previewHandle, drawFlags);
     previewHandle = (s32)((u8 *)arg0 + 0x5D8);
     slotIndex = 0;
     do {
@@ -739,7 +739,7 @@ void fn_802543FC(void *arg0)
 {
   extern void *DrawList_getCurrentMatrix(void);
   extern s32 fn_802C7A34(s32, void *, s32);
-  extern void fn_802C70AC(s32, void *, s32, s32);
+  extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
   extern float lbl_80563A04;
   extern float lbl_80563A10;
   struct Vec3 { float x, y, z; };
@@ -799,7 +799,7 @@ void fn_802543FC(void *arg0)
       *((float *) (point + 0x44)) = zero;
     }
     index = fn_802C7A34(1, base + 0x48, *((s32 *) (base + 0x34)));
-    fn_802C70AC(*((s32 *) (base + 0x28)), vertices, index, *((s32 *) (base + 0x38)));
+    MRModel_SubmitInstanceAt(*((s32 *) (base + 0x28)), vertices, index, *((s32 *) (base + 0x38)));
   }
 }
 #pragma scheduling on
@@ -2105,7 +2105,7 @@ extern void fn_802ABE58(void *, float *, s32 *, float); /* level -> scale + colo
 extern void fn_80253CA4(void *, void *, float *, void *); /* the four wheels */
 extern void fn_802569DC(void *, s32, float);
 extern void MRModel_SetInstanceTransform(s32, void *);    /* set a model's transform */
-extern void fn_802C70AC(s32, void *, s32, s32); /* set a model's transform */
+extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32); /* set a model's transform */
 extern void fn_802AEB3C(void *);
 extern void fn_802B016C(void);
 extern s32 fn_802C9C8C(s32);             /* start drawing to the screen */
@@ -2188,7 +2188,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
             *(float *)(frame + 0x7c) = model->modelMtx[3][2];
             MRModel_SetInstanceTransform(model->modelIndex, mtx);
         } else {
-            fn_802C70AC(model->modelIndex, mtx, 0, 1);
+            MRModel_SubmitInstanceAt(model->modelIndex, mtx, 0, 1);
         }
     }
 
@@ -2252,7 +2252,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
         *(float *)(frame + 0x44) = lbl_80563A04;
         *(float *)(frame + 0x48) = lbl_80563A04;
         *(float *)(frame + 0x4c) = lbl_80563A04;
-        fn_802C70AC(model->modelIndex, frame + 0x20, 0, 2);
+        MRModel_SubmitInstanceAt(model->modelIndex, frame + 0x20, 0, 2);
     }
 
     if (model->tinted != 0)

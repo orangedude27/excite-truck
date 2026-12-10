@@ -92,7 +92,7 @@ typedef struct { f32 f[9]; s32 w[3]; } Blk8016A438;
 extern f32 getGameTimeSeconds(void);
 extern void DrawList_setAlpha(f32);
 extern void DrawList_resetAlpha(void);
-extern void fn_802C70AC(s32, f32*, s32, s32);
+extern void MRModel_SubmitInstanceAt(s32, f32*, s32, s32);
 extern f32 lbl_80561960;
 extern f32 lbl_80561970;
 extern f32 lbl_80561974;
@@ -340,7 +340,7 @@ void fn_8016A438(void)
         blk.f[8] *= scale;
         if ((*((u8 *) (rec + 0x3D))) != 0)
         {
-          fn_802C70AC(*((s32 *) ((*((char **) (rec + 8))) + 0x20)), blk.f, -1, 4);
+          MRModel_SubmitInstanceAt(*((s32 *) ((*((char **) (rec + 8))) + 0x20)), blk.f, -1, 4);
           if (((now - (*((f32 *) (rec + 0x40)))) > c7c) && ((*((u8 *) (rec + 0x3C))) != 0))
           {
             *((u8 *) (rec + 0x3C)) = 0;
@@ -349,7 +349,7 @@ void fn_8016A438(void)
         }
         else
         {
-          fn_802C70AC(*((s32 *) ((*((char **) (rec + 8))) + 0x20)), blk.f, -1, 2);
+          MRModel_SubmitInstanceAt(*((s32 *) ((*((char **) (rec + 8))) + 0x20)), blk.f, -1, 2);
         }
         DrawList_resetAlpha();
       }

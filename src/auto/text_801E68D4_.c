@@ -25,7 +25,7 @@ extern s32 lbl_80487CC0[8];
 extern s32 fn_801E5E24(s32, void*, s32, void*);
 extern void transformPoint(void*, void*, s32);
 extern void mat33Mul(void*, void*, s32);
-extern void fn_802C70AC(s32, void*, s32, s32);
+extern void MRModel_SubmitInstanceAt(s32, void*, s32, s32);
 extern void Abend_Panic(const char*, ...);
 extern char lbl_80339A20[]; /* "anim: release_buffer: unknown buffer %p" */
 #pragma scheduling invalid_target
@@ -553,7 +553,7 @@ void fn_801E75C8(void* node, s32 param) {
                              *(s32*)((u8*)node + 8), sp + 0x30);
     transformPoint(sp + 0x24, sp + 0x54, param);
     mat33Mul(sp, sp + 0x30, param);
-    fn_802C70AC(*(s32*)node, sp, temp_r31, -1);
+    MRModel_SubmitInstanceAt(*(s32*)node, sp, temp_r31, -1);
 }
 #pragma scheduling reset
 s32 fn_801E7650(void *arg0) {

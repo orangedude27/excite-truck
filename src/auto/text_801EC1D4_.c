@@ -8,7 +8,7 @@ typedef struct { float values[12]; } PartPose;
 typedef struct { float rot[9]; } PartPoseRot;
 typedef struct { float pos[3]; } PartPosePos;
 extern void fn_802E317C(const char *, ...);
-extern void fn_802C70AC(int, void *, int, int);
+extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern int fn_802C7A34(int, void *, int, float);
 extern float *DrawList_getCurrentMatrix();
 extern float lbl_80562E98;
@@ -685,7 +685,7 @@ void drawVehicleParts(void *vehicleRender) {
     extern void drawLeftoverVehicleParts(void *);
     extern void fn_802DAC54(void);
     extern int fn_802C7A40(int, void *, int, int, void *, int);
-    extern void fn_802C70AC(int, void *, int, int);
+    extern void MRModel_SubmitInstanceAt(int, void *, int, int);
     extern float lbl_80562E94, lbl_80562E98;
     extern unsigned char lbl_8055E614;
     extern long lbl_8055EBC0;
@@ -699,7 +699,7 @@ void drawVehicleParts(void *vehicleRender) {
     #define SetDrawScale    fn_801ECC70     /* this model's scale for the pass */
     #define ResetPartKeys   fn_802DAC54     /* start the part-key arena over */
     #define NewPartKey      fn_802C7A40     /* a key: a part name and two words */
-    #define DrawPart        fn_802C70AC     /* a part, with its pose and its bits */
+    #define DrawPart        MRModel_SubmitInstanceAt     /* a part, with its pose and its bits */
     #define DrawLeftOver    drawLeftoverVehicleParts     /* what the pass leaves over */
 
     struct PartName { char name[12]; };
@@ -906,10 +906,10 @@ void drawLeftoverVehicleParts(void *self) {
             {
                 int handle = fn_802C7A34(1, *(char **)((char *)self + 0x3C) + 0xE30, *(int *)((char *)self + 0x494), scale);
                 if (*(int *)((char *)self + 0x3F8) <= 1 && !(*(unsigned short *)(*(char **)((char *)self + 0x3C) + 0x6E) & 0x20)) {
-                    fn_802C70AC(*(int *)((char *)self + 0x488), (char *)self + 0x4A0, handle, *(int *)((char *)self + 0x498));
+                    MRModel_SubmitInstanceAt(*(int *)((char *)self + 0x488), (char *)self + 0x4A0, handle, *(int *)((char *)self + 0x498));
                     return;
                 }
-                fn_802C70AC(*(int *)((char *)self + 0x488), (char *)self + 4, handle, *(int *)((char *)self + 0x49C));
+                MRModel_SubmitInstanceAt(*(int *)((char *)self + 0x488), (char *)self + 4, handle, *(int *)((char *)self + 0x49C));
             }
         }
     }
@@ -1024,7 +1024,7 @@ void fn_801ED718(void *arg0)
   }
   if (((char) lbl_8055AFC8) == 0)
   {
-    fn_802C70AC(*((int *) (o + 0x178)), o + 4, 0, 5);
+    MRModel_SubmitInstanceAt(*((int *) (o + 0x178)), o + 4, 0, 5);
   }
   else
   {
@@ -1060,8 +1060,8 @@ void fn_801ED718(void *arg0)
     big[20].z = big[1].z;
     fn_801EC714(o + 0x3D8, &big[4].x, &big[5].x);
     res = ((int (*)(int, void *, int))fn_802C7A34)(1, &big[1], 0x16);
-    fn_802C70AC(*((int *) (o + 0x178)), o + 4, res, -1);
-    fn_802C70AC(*((int *) (*((char **) (o + 0x16C)) + 4)), o + 4, 0, *((int *) (*((char **) (o + 0x3C)) + 0x29C)) & ~0x20060);
+    MRModel_SubmitInstanceAt(*((int *) (o + 0x178)), o + 4, res, -1);
+    MRModel_SubmitInstanceAt(*((int *) (*((char **) (o + 0x16C)) + 4)), o + 4, 0, *((int *) (*((char **) (o + 0x3C)) + 0x29C)) & ~0x20060);
   }
   applyRotationCurve(o + 0x18C, (long) (o + 4));
   applyRotationCurve(o + 0x1E0, (long) (o + 4));
