@@ -300,7 +300,7 @@ test:
 /* Draw all emitters in the primary list, batching by texture slot (+0xa4):
  * switch the material only when the slot changes, wrapped in a save/restore
  * of the graphics state. */
-void fn_8028E240(void) {
+void drawEmittersByTexture(void) {
     register float savedState;
     int *base;
     int textureSlot;
