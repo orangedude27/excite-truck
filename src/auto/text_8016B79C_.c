@@ -2795,6 +2795,36 @@ extern "C" s32 fn_8016FFEC(void *arg0, void *arg1, s32 arg2)
     float frac;
     s32 id;
   };
+  struct H
+  {
+    static float EdgeLenSq(const MathVec2_FFEC *pts, s32 i)
+    {
+      return MathVec2_FFEC(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
+    }
+    static s32 FindLongest(const MathVec2_FFEC *pts)
+    {
+      s32 best = 2;
+      float bestLen = MathVec2_FFEC(pts[2].x - pts[0].x, pts[2].y - pts[0].y).LengthSq();
+      for (s32 i = 0; i < 2; i++)
+      {
+        float d = EdgeLenSq(pts, i);
+        if (d > bestLen)
+        {
+          bestLen = d;
+          best = i;
+        }
+      }
+      return best;
+    }
+    static void AssignMid(MathVec2_FFEC &dst, float x, float y)
+    {
+      dst = MathVec2_FFEC(x, y);
+    }
+    static void AssignMidWrap(MathVec2_FFEC &dst, float x, float y)
+    {
+      AssignMid(dst, x, y);
+    }
+  };
   char obj[0x38];
   MathVec2_FFEC pts[3];
   char place[0x10];
@@ -2837,10 +2867,11 @@ extern "C" s32 fn_8016FFEC(void *arg0, void *arg1, s32 arg2)
         i++;
       }
       while (i < 3);
-      best = MathVec2_FFEC::FindLongest(pts);
+      best = H::FindLongest(pts);
       {
         s32 i1 = (best + 1) % 3;
-        copy = MathVec2_FFEC(
+        H::AssignMidWrap(
+          copy,
           MathVec2_FFEC::LerpF(pts[best].x, pts[i1].x, 0.5f),
           MathVec2_FFEC::LerpF(pts[best].y, pts[i1].y, 0.5f)
         );
