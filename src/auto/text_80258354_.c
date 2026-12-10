@@ -657,7 +657,7 @@ found:
 
 /* UIObjects: find the named sound in the manager's sound table (+0xD9C, count +0xDA0,
  * stride 0x2C) and mark its sound object active (+0x4A=1, +0x4C=0). */
-void activateNamedSound(void *mgr, const char *name) {
+/* Find the named sound in the UIObjects manager's sound table (+0xD9C, stride 0x2C) and mark its sound object active (+0x4A=1, +0x4C=0). */ void activateNamedSound(void *mgr, const char *name) {
     int index = 0;
     int offset = 0;
     unsigned int entry;
