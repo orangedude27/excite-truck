@@ -4,7 +4,7 @@
 #include <types.h>
 #include <stdarg.h>
 extern void Text_drawWordWrapped();
-extern f32 gHudBarWidth, gHudBarHeight, lbl_80560258, lbl_8056025C, lbl_80560260, gFloatOne;
+extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, lbl_8056025C, lbl_80560260, gFloatOne;
 extern s32 lbl_80558AA4;
 extern s32 lbl_802FC2A8[];
 static inline void setRange(s32 *p, s32 a, s32 b) {
@@ -2367,7 +2367,7 @@ s32 fn_8000DFC0(s32 index) {
 /* Geometry of the 89 x 17 pixel HUD bar box used by the results/HUD row lists. */
 #define HUD_BAR_WIDTH     gHudBarWidth /* 89.0f: full bar width */
 #define HUD_BAR_HEIGHT    gHudBarHeight /* 17.0f: bar height */
-#define HUD_BAR_PCT_SCALE lbl_80560258 /* 2.55f: 0..100 percent -> 0..255 alpha */
+#define HUD_BAR_PCT_SCALE gHudBarAlphaScale /* 2.55f: 0..100 percent -> 0..255 alpha */
 #define HUD_BAR_HALF      lbl_8056025C /* 0.5f */
 #define HUD_BAR_FULL      lbl_80560260 /* 100.0f: percent denominator */
 #define HUD_ROW_MARKER    9            /* row type whose bar carries a fade marker */
@@ -2405,7 +2405,7 @@ void drawHudBarRow(const void *entry, s32 barColor, f32 x, f32 y) {
         -1, 0x14, (const char *)&lbl_80558AA4, entry,
         gFloatOne, x + HUD_BAR_WIDTH * HUD_BAR_HALF, y);
 }
-extern f32 gHudBarWidth, gHudBarHeight, lbl_80560258, lbl_8056025C, lbl_80560260, gFloatOne, lbl_80560270;
+extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, lbl_8056025C, lbl_80560260, gFloatOne, lbl_80560270;
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
@@ -2414,7 +2414,7 @@ void drawHudList1Bar(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     s32 count = p[13];
     if (count > 0 && p[14] == 9) {
         ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-            (u32)(((s32)(lbl_80560258 * (f32)count) << 24) | 0x00FDB300),
+            (u32)(((s32)(gHudBarAlphaScale * (f32)count) << 24) | 0x00FDB300),
             arg2, arg3 + gHudBarHeight * lbl_8056025C,
             gHudBarWidth, gHudBarHeight);
     }
