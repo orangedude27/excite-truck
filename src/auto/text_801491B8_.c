@@ -3851,7 +3851,7 @@ void drawPuddleBeams(register void *arg0) {
     extern s32 getCurrentPlayerIndex(void);
     extern s32 GetPlayerCarIndex(s32);
     extern void fn_801E41D8(void *, void *, s32, f32);
-    extern s32 lbl_8055E230;
+    extern s32 puddleBeamColor;
     struct Vec3 {
         f32 x, y, z;
     };
@@ -3874,7 +3874,7 @@ void drawPuddleBeams(register void *arg0) {
             animateColors = *(f32 *)(stateEntry + 7) == 1.0f;
         }
     }
-    color = lbl_8055E230;
+    color = puddleBeamColor;
     for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x224); i++) {
         struct Item *item = (*(struct Item ***)((u8 *)arg0 + 0x220))[i];
         if (item->active != 0) {

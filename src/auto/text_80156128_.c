@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_8055E228;
-extern int lbl_8055E230;
+extern int puddleBeamColor;
 extern int lbl_8055E234;
 extern int lbl_8055E254;
 extern int lbl_8042FC70[];
@@ -16,7 +16,7 @@ void fn_80156128(void) {
     int *p;
     fn_8000D838(&lbl_8055E228);
     p = lbl_8042FC70 + 1;
-    lbl_8055E230 = 0xFFFF0000;
+    puddleBeamColor = 0xFFFF0000;
     lbl_8042FC70[0] = 0;
     v = 0x7B;
     lbl_8042FC70[1] = v;
