@@ -2409,26 +2409,31 @@ extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHun
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
-void drawHudList1Bar(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    const s32 *p = (const s32 *)arg0;
-    s32 count = p[13];
-    if (count > 0 && p[14] == 9) {
+/* Case-9 bar of HUD list 1 (lbl_80351214): when the entry's type (+0x38) is 9 and
+ * its marker percent (+0x34) is positive, lay a full-width 0xFDB300 tint quad with
+ * alpha 2.55*marker behind the bar, then a white bar for the secondary value (+0x30)
+ * and the caller's colored bar for the primary value (+0x2C), each 89*value/100 wide
+ * and 17 tall, and finally a "%s" label 4px inside the bar's left edge. */
+void drawHudList1Bar(const void *entry, s32 barColor, f32 x, f32 y) {
+    const s32 *p = (const s32 *)entry;
+    s32 marker = p[13];
+    if (marker > 0 && p[14] == 9) {
         ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-            (u32)(((s32)(gHudBarAlphaScale * (f32)count) << 24) | 0x00FDB300),
-            arg2, arg3 + gHudBarHeight * gFloatHalf,
+            (u32)(((s32)(gHudBarAlphaScale * (f32)marker) << 24) | 0x00FDB300),
+            x, y + gHudBarHeight * gFloatHalf,
             gHudBarWidth, gHudBarHeight);
     }
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-        (u32)-1, arg2, arg3 + gHudBarHeight * gFloatHalf,
+        (u32)-1, x, y + gHudBarHeight * gFloatHalf,
         ((f32)p[12] * gHudBarWidth) / gFloatHundred,
         gHudBarHeight);
     ((void (*)(u32, f32, f32, f32, f32))drawSolidQuad)(
-        (u32)arg1, arg2, arg3 + gHudBarHeight * gFloatHalf,
+        (u32)barColor, x, y + gHudBarHeight * gFloatHalf,
         ((f32)p[11] * gHudBarWidth) / gFloatHundred,
         gHudBarHeight);
     ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
-        -1, 0x11, (const char *)&lbl_80558AA4, arg0,
-        gFloatOne, gUiTextInset + arg2, arg3);
+        -1, 0x11, (const char *)&lbl_80558AA4, entry,
+        gFloatOne, gUiTextInset + x, y);
 }
 #pragma pop
 /* Returns an ARGB color value for the given color index. */
