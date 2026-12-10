@@ -1476,7 +1476,7 @@ void **fn_801AC3AC(void **obj, int shouldFree) {
 
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
-void fn_801AC454(void *self, void *config) {
+void initFencePole(void *self, void *config) {
     extern float lbl_805624EC;
     extern char lbl_80335728[];
     int poleCount;
