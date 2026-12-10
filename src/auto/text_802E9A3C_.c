@@ -647,7 +647,7 @@ void fn_802EAB28(void) {
     extern char lbl_805584A0;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
     extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_8055D268, lbl_8055D26C;
-    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, lbl_805600A8, lbl_805600AC, lbl_805600B0, lbl_805600BC, lbl_805600C0, lbl_805600CC;
+    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, lbl_805600B0, lbl_805600BC, lbl_805600C0, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
     char *base;
@@ -725,7 +725,7 @@ void fn_802EAB28(void) {
             }
         }
         if (curNode != 0) {
-            unsigned char *buf = (unsigned char *)lbl_805600A8;
+            unsigned char *buf = (unsigned char *)mp3ChunkBuffer;
             long chunk = consumed - off;
             if (chunk < 0x780) ((long (*)(char *, ...))Abend_Log)(base + 0x360);
             r28 = lbl_805600AC;
@@ -1093,7 +1093,7 @@ void initMp3Music(void)
   extern int lbl_8055D264;
   extern int spuStreamSlots;
   extern int mp3DecodeBuffer;
-  extern int lbl_805600A8;
+  extern int mp3ChunkBuffer;
   extern int lbl_805600AC;
   extern int lbl_805600B0;
   extern char lbl_8055D2D8;
@@ -1130,7 +1130,7 @@ void initMp3Music(void)
   ((long (*)(char *, ...)) Abend_Log)(((char *) (&lbl_8034E260)) + 0x6C8, lbl_805600A4 / 1024);
   pcmSampleBuffer = (int) operatorNewArray(((lbl_805600A4 + 0x1200) * 2) - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
   lbl_805600AC = 0x1E000;
-  lbl_805600A8 = (int) operatorNewArray((lbl_805600AC * 2) - lbl_805600AC, &lbl_8055D2E0);
+  mp3ChunkBuffer = (int) operatorNewArray((lbl_805600AC * 2) - lbl_805600AC, &lbl_8055D2E0);
   lbl_805600B8 = 0x2400;
   i = 0;
   off = 0;
@@ -1179,7 +1179,7 @@ void initMp3Music(void)
   addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
 }
 
-extern int spuStreamSlots, mp3DecodeBuffer, lbl_805600A8;
+extern int spuStreamSlots, mp3DecodeBuffer, mp3ChunkBuffer;
 extern void spuChannelStop(int);
 extern void spuChannelRelease(int);
 extern void Spu_freeStreamBuffer(int);
@@ -1214,8 +1214,8 @@ extern void freeNewArrayBlock(int);
     mp3DecodeBuffer = 0;
     freeNewArrayBlock(pcmSampleBuffer);
     pcmSampleBuffer = 0;
-    freeNewArrayBlock(lbl_805600A8);
-    lbl_805600A8 = 0;
+    freeNewArrayBlock(mp3ChunkBuffer);
+    mp3ChunkBuffer = 0;
 }
 
 /* Get the number of music tracks found by the last music dash (gMusicDashSongCount). */
