@@ -29,6 +29,13 @@ typedef struct Hybrid {
     /* 0x08 */ void *gameDriver;  /* AI / park driver made by fn_80134E90 & co. */
     /* 0x0C */ void *inputDriver; /* player input driver (fn_801912B4) */
     /* 0x10 */ void *activeDriver;
+    /* 0x14 */ char pad14[0x0C];
+    /* 0x20 */ void *racerObject;    /* racer this hybrid drives (see initCarParameters) */
+    /* 0x24 */ char pad24[0x04];
+    /* 0x28 */ s32 carIndex;         /* index into sCarTable (lbl_804A16E8); 0x10000 when created */
+    /* 0x2C */ char pad2C[0x0C];
+    /* 0x38 */ u8 carRecordDirty;    /* set by createHybrid; cleared by rebindHybridToInputDriver */
+    /* 0x39 */ char pad39[0x03];
 } Hybrid;
 #define VCALL0(o, off, ret) ((ret (*)(void *))((VObj318 *)(o))->vtbl[(off) / 4])(o)
 extern void fn_801B6650(int);
