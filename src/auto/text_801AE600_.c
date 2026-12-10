@@ -285,7 +285,7 @@ extern void markRaceResultTookPart(unsigned short *, int);
 extern void computeRaceResultSpeed(void *);
 extern int getRealCarRecordCount(void);
 extern double __fabs(double);
-int fn_801AEA64(float a, float b) {
+int compareFloatsWithEpsilon(float a, float b) {
 #define gZeroEpsilon s_floatEpsilon
     /* Three-way compare for qsort: values within the zero epsilon are equal, otherwise ordered by magnitude. */
     float diff = a - b;
@@ -315,7 +315,7 @@ int compareRaceResultsByPlacing(const void *left, const void *right) {
             short rightRankKey = rightResult->f16;
             short leftRankKey = leftResult->f16;
             if (leftRankKey == rightRankKey) {
-                return fn_801AEA64(leftResult->time, rightResult->time);
+                return compareFloatsWithEpsilon(leftResult->time, rightResult->time);
             }
             return leftRankKey - rightRankKey;
         }
@@ -350,7 +350,7 @@ int fn_801AEB58(const void *a, const void *b) {
         scoreA = lbl_80562570;
     if (scoreB < raceTimeMinimum)
         adjustedB = lbl_80562570;
-    return fn_801AEA64(scoreA, adjustedB);
+    return compareFloatsWithEpsilon(scoreA, adjustedB);
 }
 #pragma dont_inline reset
 #pragma pop
@@ -403,7 +403,7 @@ extern signed char lbl_8055E634;
 extern void fn_801B8778(void);
 extern void fn_801B878C(void);
 extern float fn_801AF9EC(int, float *);
-extern int fn_801AEA64(float, float);
+extern int compareFloatsWithEpsilon(float, float);
 extern void *getRaceResultByIndex(int);
 /* Set the global arena-event flag (lbl_8055E634) to 1/true, then notify the
  * arena-event master via fn_801B8778 (its f46 virtual call). */
