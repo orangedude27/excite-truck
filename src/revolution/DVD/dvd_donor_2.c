@@ -463,6 +463,7 @@ static BOOL CheckCancel(u32 resume) {
     return FALSE;
 }
 
+/* After a fatal-error code is stored to NAND (from cbForStateGettingError), resume the drive at the retry point. */
 static void cbForStoreErrorCode3(s32 result, s32 arg1) {
 #pragma unused(result)
 #pragma unused(arg1)
