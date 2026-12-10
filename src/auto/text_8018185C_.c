@@ -1559,7 +1559,7 @@ extern void fn_801C56AC(void);
 extern void **getArenaMaster(void);
 extern void fn_801BEDA8(void *, void *, void *, void *, void *);
 extern void fn_80183E7C(void *);
-extern void fn_801ADB44(void *, void *);
+extern void updateVehicleNodeForces(void *, void *);
 extern void fn_8017C7C8(void *, float *, float *);
 extern float PSVECDotProduct(const void *, const void *);
 extern void PSVECNormalize(const void *, void *);
@@ -1669,7 +1669,7 @@ void updateVehiclePhysics(void) {
         if (*(float *)((char *)r18 + 0x4C) < f18) {
             node = *(void **)((char *)r18 + 0xD0);
             while (node != 0) {
-                fn_801ADB44(node, r18);
+                updateVehicleNodeForces(node, r18);
                 node = *(void **)node;
             }
             fn_8017C7C8(r18, (float *)frame.first, (float *)frame.second);

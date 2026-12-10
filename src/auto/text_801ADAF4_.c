@@ -162,7 +162,7 @@ void fn_801ADB3C(void *subObject) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
+extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
     struct ObjVtbl {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

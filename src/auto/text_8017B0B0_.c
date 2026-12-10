@@ -377,7 +377,7 @@ extern float PSVECMag(const void *);
 extern void PSVECNormalize(const void *, void *);
 extern double sin(double);
 extern double cos(double);
-extern void fn_801ADB44(void *, void *);
+extern void updateVehicleNodeForces(void *, void *);
 #pragma push
 #pragma processor 750
 #pragma scheduling 750
@@ -434,7 +434,7 @@ float __repair_temp_f3_1;
     (*(float *)((char *)(arg0) + 0x138)) = temp_f3;
     var_r29 = (*(void **)((char *)(arg0) + 0xD0));
     while (var_r29 != 0) {
-        fn_801ADB44(var_r29, arg0);
+        updateVehicleNodeForces(var_r29, arg0);
         var_r29 = *var_r29;
     }
     temp_r3 = (*(int *)((char *)(arg0) + 0x24));
