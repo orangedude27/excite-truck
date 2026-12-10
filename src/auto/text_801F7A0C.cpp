@@ -2787,9 +2787,10 @@ extern "C" void reflectPlacementOnLoad(void *obj, void *placement, void *source)
 
 #pragma use_lmw_stmw off
 extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
-    /* Pick model draw flags: when facing checks are enabled, test the object's
-       position against its facing direction relative to the camera to mark it
-       behind (0x10) or in front (0x20), then submit the draw with those flags. */
+    /* Pick model draw flags: when the obstacle's facing-test option (OBS_OPT_FACING_TEST)
+       is set, compare the object's position against its facing direction relative to the
+       camera to mark it behind (0x10) or in front (0x20), then submit the draw with those
+       flags; otherwise submit with no facing flags (-0xF). */
     s32 isBehind;
     s32 drawFlags;
     f32 camZ;
