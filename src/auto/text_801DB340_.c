@@ -937,6 +937,7 @@ extern float s_floatEpsilon[];
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline double fabs_msl(double x) { return __fabs(x); }
+static inline float fabsf_msl(float x) { return fabs_msl(x); }
 extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
 {
     struct Slot {
@@ -985,18 +986,18 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
         float absDelta;
         terrainWeights[flag] = 1.0f;
         delta = ((float (*)(float, float))fn_801DCF0C)(x, z) - base;
-        absDelta = (float)fabs(delta);
+        absDelta = (float)fabs_msl(delta);
         if (!(absDelta <= s_floatEpsilon[0])) {
             if (count >= 3) {
                 int smallest = -1;
                 float minimum = 0.0f;
                 for (j = 0; j < 3; j++) {
-                    if (smallest < 0 || (float)fabs(minimum) > (float)fabs(slot->entries[j].weight)) {
+                    if (smallest < 0 || (float)fabs_msl(slot->entries[j].weight) < (float)fabs_msl(minimum)) {
                         smallest = j;
                         minimum = slot->entries[j].weight;
                     }
                 }
-                if ((float)fabs(delta) > (float)fabs(slot->entries[smallest].weight)) {
+                if ((float)fabs_msl(slot->entries[smallest].weight) < (float)fabs_msl(delta)) {
                     slot->entries[smallest].weight = delta;
                     slot->entries[smallest].index = flag;
                 }
@@ -1015,7 +1016,7 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
 
     any = 0;
     for (i = 0; i < 3; i++) {
-        if (!((float)fabs(slot->entries[i].weight) <= s_floatEpsilon[0])) {
+        if (!((float)fabs_msl(slot->entries[i].weight) <= s_floatEpsilon[0])) {
             any = 1;
         }
     }
