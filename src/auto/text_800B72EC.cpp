@@ -3197,7 +3197,7 @@ extern "C" s32 pfkReleaseSemaphore(s32 arg0) {
 extern "C" s32 NANDGetType(char *);
 extern "C" s32 NANDOpen(void *, void *, s32);
 extern "C" s32 formatNandFatImage(void *);
-extern "C" s32 fiPrepare(s32 arg0, void *fileState, s32 retryMode) {
+extern "C" s32 fiPrepare(s32 fileId, void *fileState, s32 retryMode) {
     /* Open or prepare a NAND-backed file state: check NAND path/type, open if needed, optionally force retry, and store arg0 on success. */
     s32 result = NANDGetType((char *)&lbl_80405D18);
     if (result != 0)
@@ -3227,11 +3227,11 @@ retry:
     result = formatNandFatImage(fileState);
     if (result != 0)
         goto done;
-    *(s32 *)fileState = arg0;
+    *(s32 *)fileState = fileId;
     goto done;
 
 success:
-    *(s32 *)fileState = arg0;
+    *(s32 *)fileState = fileId;
     result = 0;
 done:
     return result;
