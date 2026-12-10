@@ -1323,35 +1323,36 @@ void copyTransformFields(void);
 int fn_801F1848(void);
 #pragma push
 #pragma cplusplus on
-struct SubMtx_801F1B1C {
+struct WheelMtx {
     float m[3][4];
 };
-struct BaseDesc_801F1B1C {
-    SubMtx_801F1B1C mtx;
+struct WheelDesc {
+    WheelMtx mtx;
     short s30;
-};
-struct Desc_801F1B1C : BaseDesc_801F1B1C {
-    int w34;
-    int w38;
+    int carId;
+    int wheelId;
     float f3C;
-    unsigned char flag;
+    unsigned char hasEntry;
 };
-struct Obj_801F1B1C {
+struct WheelObject {
     int pad[15];
-    Desc_801F1B1C desc;
+    WheelDesc desc;
     int handle;
 };
 #pragma pop
 
 #pragma push
 #pragma cplusplus on
-extern "C" void initWheelObject(Obj_801F1B1C *obj, const Desc_801F1B1C *src) {
-    ((void (*)(void *, const void *))copyTransformFields)(obj, src);
-    obj->desc = *src;
-    if (src->flag != 0) {
-        obj->handle = ((int (*)(int, int))fn_801F1848)(src->w34, src->w38);
+/* Initialize a wheel object from a descriptor: copy the transform fields and the
+ * descriptor, then resolve the wheel-entry handle from the (car, wheel) slot
+ * table when the descriptor's hasEntry flag is set. */
+extern "C" void initWheelObject(WheelObject *wheel, const WheelDesc *desc) {
+    ((void (*)(void *, const void *))copyTransformFields)(wheel, desc);
+    wheel->desc = *desc;
+    if (desc->hasEntry != 0) {
+        wheel->handle = ((int (*)(int, int))fn_801F1848)(desc->carId, desc->wheelId);
     } else {
-        obj->handle = 0;
+        wheel->handle = 0;
     }
 }
 #pragma pop
