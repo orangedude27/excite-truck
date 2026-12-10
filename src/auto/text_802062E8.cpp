@@ -966,7 +966,7 @@ extern "C" f32 fn_802072DC(void) {
 /* Initialize a sound object: set its vtable and default fields, acquire a
  * VoiceSnd handle from the sound manager, register it, and cache the sound's
  * initial parameter value. */
-extern "C" void *initSoundObject(void *object, int soundName, int soundClass) {
+/* Plain "Sound" object constructor: base sound init, install the Sound vtable and default fields, get a voice from the sound manager, register, cache its initial parameter value at +0x24. */ extern "C" void *initSoundObject(void *object, int soundName, int soundClass) {
     void *vtable;
     float cachedValue;
     void *voiceSnd;
