@@ -46,7 +46,7 @@ int DrawList_isOutsideScene(void);
 int Abend_Log(const char *, int);
 int MRModel_LoadModel(int);
 int fn_802C6DC4(int, int, int, int);
-void fn_802C6C38(int);
+void MRModel_ReleaseInstance(int);
 extern float *DrawList_getGlobalDrawDirection(void);
 extern float lbl_80564EF4;
 extern int fn_802C9638(void *, unsigned char *, float);
@@ -1247,7 +1247,7 @@ void fn_802C6C30(void) { }
 void *fn_802C6C34(int instanceId) { return (void *)MRModel_GetInstanceGroupList(instanceId); }
 
 #pragma scheduling invalid_target
-void fn_802C6C38(int modelId) {
+void MRModel_ReleaseInstance(int modelId) {
     u8 *instance = (u8 *)MRModel_GetInstance(modelId);
     s32 groupOff, elementOff, groupIndex;
     u8 *group;
@@ -1301,7 +1301,7 @@ void MRModel_ReleaseModel(int modelHandle) {
         return;
     }
     groupList = MRModel_GetInstanceGroupList();
-    fn_802C6C38(modelHandle);
+    MRModel_ReleaseInstance(modelHandle);
     MRModel_ReleaseResource(groupList);
 }
 
@@ -1441,9 +1441,9 @@ void mrModelCreateFromPath(void *modelPath, int variantIdx, int createFlags) {
 }
 
 /* Thunk: release the model instance with the given id by forwarding to
- * fn_802C6C38, which drops its refcount and frees its display nodes at zero. */
+ * MRModel_ReleaseInstance, which drops its refcount and frees its display nodes at zero. */
 void fn_802C703C(int modelId) {
-    fn_802C6C38(modelId);
+    MRModel_ReleaseInstance(modelId);
 }
 
 int DrawList_isOutsideScene(void);
