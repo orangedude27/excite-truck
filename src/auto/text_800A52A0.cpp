@@ -8834,8 +8834,12 @@ extern "C" void fn_800A53E8(void *volume) { *(u16 *)((u8 *)volume + 0x1F8C) = (u
 #pragma push
 #pragma dont_inline on
 extern "C" s32 openVolumeDevice(void *volume) {
-    /* Install the device's two callbacks, prepare the device, and on a retriable
-       device error cache it and ask the caller to retry. */
+    /* Open a volume's device: install the two media-change callbacks, prepare the
+       device, and on a retriable failure (VF_DEV_FAILED) cache the device's error
+       code in the VF instance and the volume and answer VF_ERR_DEVICE_RETRY so the
+       caller can retry.  The volume's fields stay offset casts on purpose (see the
+       VF_VOL_* defines); the callbacks[] array and the installDeviceCallbacks cast
+       are what the match needs. */
     void *callbacks[2];
     s32 status;
     s32 deviceError;
@@ -8849,11 +8853,11 @@ extern "C" s32 openVolumeDevice(void *volume) {
     status = prepareDevice(*(void **)((u8 *)volume + 0x1FBC));
     if (status != 0) {
         clearDeviceCallbacks(*(void **)((u8 *)volume + 0x1FBC));
-        if (status == 0x15) {
+        if (status == VF_DEV_FAILED) {
             deviceError = getDeviceValue(*(void **)((u8 *)volume + 0x1FBC));
-            *(s32 *)((u8 *)vfManagerBlock + 0x44) = deviceError;
-            *(s32 *)((u8 *)volume + 0x1F84) = deviceError;
-            return 0x1000;
+            VF_LAST_DEVICE_ERROR = deviceError;
+            *(s32 *)((u8 *)volume + 0x1F84) = deviceError; /* for the volume's retry handler */
+            return VF_ERR_DEVICE_RETRY;
         }
         return -1;
     }
