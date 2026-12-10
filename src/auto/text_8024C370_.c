@@ -8,7 +8,7 @@ int fn_8024CEF0(void);
 extern int selectIdentSlot(int);
 extern void fn_8000DA80(void);
 extern char *getIdentName(int); /* per-slot display name, 0x12 bytes */
-extern void fn_8000DA1C(void *);
+extern void nameCurrentIdentSlot(void *);
 extern int fn_802E8D84(void);
 extern void fn_802E7128(void);
 void releaseFontBlock(void *);
@@ -148,7 +148,7 @@ int selectIdentSlotForUse(int slot) {
         if (showNameEnterDialog(&s, 0x12) != 0) {
             selectIdentSlot(slot);
             fn_8000DA80();
-            fn_8000DA1C(&s);
+            nameCurrentIdentSlot(&s);
             writeMemCardSaveImage();
             refreshIdentSlotDisplay();
             result = 1;
@@ -648,7 +648,7 @@ void fn_8024CF60(void) {
     if (fn_8024CF38(&slot) != 0) {
         selectIdentSlot(slot);              /* make this identity the current one */
         fn_8000DA80();                  /* clear its registered save blocks */
-        fn_8000DA1C(getIdentName(slot)); /* mark it in use, named after the slot */
+        nameCurrentIdentSlot(getIdentName(slot)); /* mark it in use, named after the slot */
         if (fn_802E8D84() != 0)
             fn_802E7128();              /* build and write the memory-card image */
     }
