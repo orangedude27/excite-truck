@@ -505,7 +505,7 @@ extern "C" void loadValueFileIntoTable(long arg0, long *arg1, signed char arg2)
 #pragma push
 #pragma scheduling invalid_target
 /* Destroy all elements in the container, free its storage handle, and reset it. */
-void fn_8027B60C(void *container) {
+void destroyValueFileTable(void *container) {
     int elementOffset;
     int index;
     if (*(int *)((char *)container + 4) != 0) {
@@ -591,7 +591,7 @@ void initPlayerGroupEventEntries(void) {
 void clearEventPathGroups(void) {
 #define PLAYER_GROUP_COUNT 4      /* the groups the table holds */
 #define PLAYER_GROUP_SIZE  0x3B10 /* one group: five 0xBD0 slots */
-#define GROUP_SLOT_SIZE    0xBD0  /* one event-entry slot (fn_8027B60C's container) */
+#define GROUP_SLOT_SIZE    0xBD0  /* one event-entry slot (destroyValueFileTable's container) */
 #define CAREER_SLOT_COUNT  3      /* the slots at the head of a group */
 #define CHALLENGE_SLOTS    0x2370 /* where a group's challenge slots start */
 #define CHALLENGE_COUNT    2      /* the slots there */
@@ -606,7 +606,7 @@ void clearEventPathGroups(void) {
             slot = groupBase;
             slotIndex = 0;
             do {
-                fn_8027B60C(slot); /* the group's career slots */
+                destroyValueFileTable(slot); /* the group's career slots */
                 slotIndex++;
                 slot += GROUP_SLOT_SIZE;
             } while (slotIndex < CAREER_SLOT_COUNT);
@@ -616,7 +616,7 @@ void clearEventPathGroups(void) {
                 challengeSlot = groupBase + CHALLENGE_SLOTS;
                 challengeIndex = 0;
                 do {
-                    fn_8027B60C(challengeSlot); /* and its challenge slots */
+                    destroyValueFileTable(challengeSlot); /* and its challenge slots */
                     challengeIndex++;
                     challengeSlot += GROUP_SLOT_SIZE;
                 } while (challengeIndex < CHALLENGE_COUNT);

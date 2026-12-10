@@ -29,7 +29,7 @@ extern char lbl_80347CA8[];
 extern char lbl_80347CC0[];
 extern char lbl_80347CF8[];
 extern char gEventPathGroups[];
-extern void *fn_8027B60C(void *);
+extern void *destroyValueFileTable(void *);
 extern void __array_delete(void *, void *, int, int);
 extern void *fn_8027D280(void *, int);
 extern int getGameMode(void);
@@ -97,7 +97,7 @@ void *fn_8027D304(void *arg0, int arg1) {
     struct Local *object = (struct Local *)arg0;
     if (arg0 != 0) {
         object->vtable = lbl_80347CA8;
-        fn_8027B60C(object);
+        destroyValueFileTable(object);
         if (&object->field_08 != 0) {
             __array_delete((char *)object + 0x14, fn_8027D39C, 0x1F4, 6);
             if (&object->field_08 != 0) {
