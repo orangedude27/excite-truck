@@ -3847,53 +3847,45 @@ extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-void fn_80151A40(void *arg0) {
+void fn_80151A40(register void *arg0) {
     extern s32 getCurrentPlayerIndex(void);
-    extern s32 fn_801E41D8(s32 *, s32 *, s32, s32, f32);
+    extern s32 GetPlayerCarIndex(s32);
+    extern void fn_801E41D8(void *, void *, s32, f32);
     extern s32 lbl_8055E230;
-    extern f32 lbl_805616FC;
-    register s32 self = getCurrentPlayerIndex();
-    register unsigned index = GetPlayerCarIndex(self);
-    unsigned int entry_base = (s32)arg0 + index * 0xC0 + 0x9E4;
-    s32 *check = (s32 *)entry_base;
-    register s32 offset;
-    u32 global_value;
-    f32 y_offset;
+    struct Vec3 {
+        f32 x, y, z;
+    };
+    struct Item {
+        struct Vec3 pos;
+        f32 width;
+        u8 active;
+    };
+    s32 index = GetPlayerCarIndex(getCurrentPlayerIndex());
+    s32 *stateEntry = (s32 *)(index * 0xC0 + (s32)arg0 + 0x9E4);
+    s32 color;
     s32 i;
-    if (check == 0 || check[1] == 0) return;
-    switch (check[1]) {
-    case 1:
-        ;
-    }
-    global_value = lbl_8055E230;
-    i = 0;
-    y_offset = lbl_805616FC;
-    offset = 0;
-    while (i < *(s32 *)((s32)arg0 + 0x224)) {
-        s32 item = *(s32 *)(*(s32 *)((s32)arg0 + 0x220) + offset);
-        if (*((u8 *)item + 0x10) != 0) {
-            s32 second[3];
-            s32 first[3];
-            s32 x = *(s32 *)(item + 0);
-            u32 y = *(s32 *)(item + 4);
-            register f32 y_minus;
-            register f32 y_plus;
-            first[1] = y;
-            first[0] = (unsigned short)x;
-            y_minus = ((f32 *)first)[1] - y_offset;
-            first[2] = *(s32 *)(item + 8);
-            x = *(s32 *)(item + 0);
-            y = *(s32 *)(item + 4);
-            second[1] = y;
-            second[0] = (int)x;
-            y_plus = ((f32 *)second)[1] + y_offset;
-            second[2] = *(s32 *)(item + 8);
-            ((f32 *)first)[1] = y_minus;
-            ((f32 *)second)[1] = y_plus;
-            fn_801E41D8(first, second, global_value, x, *(f32 *)(item + 0xC));
+    s32 animateColors;
+    if (stateEntry != 0) {
+        if (stateEntry[1] == 0) {
+            animateColors = 0;
+        } else if (stateEntry[1] == 1) {
+            animateColors = 1;
+        } else {
+            animateColors = *(f32 *)(stateEntry + 7) == 1.0f;
         }
-        offset += 4;
-        i++;
+    }
+    color = lbl_8055E230;
+    for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x224); i++) {
+        struct Item *item = (*(struct Item ***)((u8 *)arg0 + 0x220))[i];
+        if (item->active != 0) {
+            struct Vec3 to;
+            struct Vec3 from;
+            from = item->pos;
+            to = item->pos;
+            from.y -= 0.75f;
+            to.y += 0.75f;
+            fn_801E41D8(&from, &to, color, item->width);
+        }
     }
 }
 
