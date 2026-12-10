@@ -681,7 +681,7 @@ void createRaceResultTables(Src *arg0)
   }
 }
 #pragma pop
-extern void fn_801AFA5C(int);
+extern void deleteRecordMgr(int);
 extern void freeNewArrayBlock(void *);
 extern void fn_80128668();
 /* Heap-backed end-of-race tables: gCarLapTable (the car-lap-table slot array),
@@ -700,7 +700,7 @@ void destroyRaceResultTables(void) {
     int recordMgr = gRecordMgr;
     int zero = 0;
     gResultsReady = 0;
-    fn_801AFA5C(recordMgr);
+    deleteRecordMgr(recordMgr);
     carLapTable = (int **)gCarLapTable;
     gRecordMgr = zero;
     if (carLapTable != 0) {
@@ -926,7 +926,7 @@ void fn_801AFA20(void) {
 #pragma scheduling on
 /* RecordMgr deleting destructor: forward to the CodeWarrior deleting-destructor helper
  * with deleteFlag = 1 so it frees the object during end-of-race teardown. */
-void fn_801AFA5C(int recordMgr) { fn_801AFA70(recordMgr, 1); }
+void deleteRecordMgr(int recordMgr) { fn_801AFA70(recordMgr, 1); }
 
 extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
