@@ -321,7 +321,7 @@ extern void fn_801E7DEC(int);
 extern char lbl_802FBEC8[];
 #pragma scheduling invalid_target
 /* Initialize subsystems and register per-slot callbacks/handlers during startup. */
-void fn_8000B09C(int arg0) {
+void shutdownGameSession(int arg0) {
     int *entry;
     int i;
 
@@ -1061,7 +1061,7 @@ state_check:
     if (arg1 != 0) {
         ((Interface *)arg1)->finish();
     }
-    fn_8000B09C((int)arg0);
+    shutdownGameSession((int)arg0);
 }
 #pragma cplusplus reset
 #pragma pop

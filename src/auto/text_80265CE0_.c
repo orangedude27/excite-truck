@@ -75,7 +75,7 @@ int fn_80265D6C(void) { return 0; }
    the other subsystem hooks; this build leaves it empty. */
 void fn_80265D74(void) {}
 
-/* No-op stub: called during startup subsystem initialization in fn_8000B09C;
+/* No-op stub: called during startup subsystem initialization in shutdownGameSession;
    this build leaves it empty. */
 void fn_80265D78(void) {}
 
