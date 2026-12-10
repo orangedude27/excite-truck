@@ -146,12 +146,11 @@ void fn_8020CA38(void) {
 #pragma pop
 
 #pragma cplusplus on
-struct CC78_Item { virtual void s0(int); };
-static inline void CC78_call(void *p, int v) { ((CC78_Item *)p)->s0(v); }
+struct Sound3DObj { virtual void release(int); };
+static inline void sound3dRelease(void *p, int v) { ((Sound3DObj *)p)->release(v); }
 #pragma cplusplus reset
 #pragma scheduling invalid_target
-/* Destroys a road-sound container: installs its vtable, calls slot 0(v=1) on each active 0x24-byte entry's object, and optionally frees the container. */
-/* Road-sound container destructor: install its vtable, release the object held by each active 0x24-byte entry, and optionally free the container. */ void *RoadSnd_destroyContainer(void *container, int shouldFree) {
+/* Road-sound container destructor: install its vtable, release the Sound3D object held by each active 0x24-byte entry, and optionally free the container. */ void *RoadSnd_destroyContainer(void *container, int shouldFree) {
     void *entry;
     int entryIndex;
     if (container != 0) {
@@ -166,7 +165,7 @@ static inline void CC78_call(void *p, int v) { ((CC78_Item *)p)->s0(v); }
             if (soundObject == 0) {
                 goto next;
             }
-            CC78_call(soundObject, 1);
+            sound3dRelease(soundObject, 1);
         next:
             entry = (char *)entry + 0x24;
             entryIndex++;
