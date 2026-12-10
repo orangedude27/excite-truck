@@ -118,6 +118,25 @@ typedef struct Unk801B3398 {
     s32 unk_0x34;
 } Unk801B3398;
 
+/* Replay collision-event payload (0x38 bytes): twelve raw float words
+   (four V3s, see Ev38_801B34DC) followed by the object id and kind. */
+typedef struct CollisionEventPayload {
+    s32 w00;
+    s32 w04;
+    s32 w08;
+    s32 w0C;
+    s32 w10;
+    s32 w14;
+    s32 w18;
+    s32 w1C;
+    s32 w20;
+    s32 w24;
+    s32 w28;
+    s32 w2C;
+    s32 id;
+    s32 kind;
+} CollisionEventPayload;
+
 #pragma scheduling invalid_target
 #pragma dont_inline on
 s32 fn_801B32C8(void *arg0, s32 arg1)
