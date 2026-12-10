@@ -39,7 +39,7 @@ void Abend_Log(void *, void *, void *, ...);
 s32 Abend_Panic(void *, void *);
 void MemAllocRing(void *, void *, s32);
 void fn_802E3DF8(s32, void *, void *);
-void fn_80128714(void *, s32, s32);
+void MemRingInit(void *, s32, s32);
 extern void *memset(void *, int, unsigned long);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -93,8 +93,8 @@ int fn_8012820C(void) {
     mem2Size = 0;
     fn_802E3DF8(0, &mem1Base, &mem1Size);
     fn_802E3DF8(1, &mem2Base, &mem2Size);
-    fn_80128714(&heapRingPrimary, mem1Base, mem1Size);
-    fn_80128714(&heapRingSecondary, mem2Base, mem2Size);
+    MemRingInit(&heapRingPrimary, mem1Base, mem1Size);
+    MemRingInit(&heapRingSecondary, mem2Base, mem2Size);
     heapBufferHandle = mem1Base;
     return 1;
     #undef memBeginTag
@@ -511,7 +511,7 @@ void fn_801286A0(void *block, s32 size) {
 }
 #pragma scheduling on
 /* Initializes a memory-region descriptor; when a base address is provided logs its range, otherwise aborts if a nonzero size was requested. */
-void fn_80128714(void *arg0, s32 arg1, s32 arg2) {
+void MemRingInit(void *arg0, s32 arg1, s32 arg2) {
     s32 *region = (s32 *)arg0;
     char *strings = gMemDebugStrings; /* MemAlloc string table */
     s32 zero = 0;
