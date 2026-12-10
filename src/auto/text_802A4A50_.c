@@ -594,7 +594,7 @@ special:
 }
 
 #pragma push
-#pragma processor reset
+#pragma processor gekko
 #pragma use_lmw_stmw off
 #pragma scheduling reset
 void fn_802A53B0(void *arg0, s32 arg1) {
