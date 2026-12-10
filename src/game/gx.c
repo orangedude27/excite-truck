@@ -17,7 +17,7 @@ extern void DCInvalidateRange(void *, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 extern unsigned long lbl_8055FD44;
 extern int gViFrameCount;
-extern unsigned char lbl_8055FD50;
+extern unsigned char gFadeMode;
 #pragma dont_inline fn_802D2ED8
 #pragma dont_inline GXReinit
 #pragma dont_inline gxLoadTexMtx1
@@ -542,7 +542,7 @@ void fn_802CF10C(void)
   {
     return;
   }
-  if (lbl_8055FD50 == 0)
+  if (gFadeMode == 0)
   {
     if (st[1] == 0)
     {
@@ -582,7 +582,7 @@ void fn_802CF10C(void)
     DCInvalidateRange((void *) fbBase, (fb[2] * fb[3]) * 2);
     {
       int r5 = (((unsigned) gViFrameCount) >> 2) & 1;
-      if (lbl_8055FD50 != 0)
+      if (gFadeMode != 0)
       {
         for (; r5 < fb[3]; r5 += 2)
         {
@@ -693,7 +693,7 @@ void fn_802CF5FC(void) {
 void initGraphicsSubsystem(void) {
     extern char gxMessageStrings[], lbl_8055D104;
     extern int lbl_8055FD7C, gBlackFrameCountdown, gViFrameCount, gGxPrevDrawSyncCount, gGxInitResult, lbl_8055FD40;
-    extern unsigned char lbl_8055FD50;
+    extern unsigned char gFadeMode;
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
     extern unsigned long lbl_8055FDAC;
@@ -717,7 +717,7 @@ void initGraphicsSubsystem(void) {
     lbl_8055FD7C = zero;
     gBlackFrameCountdown = 3;
     gViFrameCount = zero;
-    lbl_8055FD50 = zero;
+    gFadeMode = zero;
     gGxPrevDrawSyncCount = -0x259;
     gGxDrawSyncCount = -0x258;
     gCurrentRenderMode = (void *)zero;
@@ -3639,7 +3639,7 @@ void fn_802D3DAC(void) {
 extern unsigned long tileCaptureIndex;
 __declspec(section ".data") extern unsigned char lbl_804C5710[4];
 extern int gViFrameCount;
-extern unsigned char lbl_8055FD50;
+extern unsigned char gFadeMode;
 extern float lbl_80564F90;
 /* Clear the indirect-texture / bump-pass request flag (render request +0x0D) so
    buildDefaultTevPipeline leaves that stage disabled; pairs with fn_802D3DF8. */
@@ -3654,7 +3654,7 @@ extern int lbl_804C5710_int;
 /* Reset the framebuffer copy/fade state: set the fade mode, zero the frame counter, and clear both pending-copy flags. */ void gxResetFrameCopyState(unsigned char fadeMode) {
     unsigned char *copyState;
     copyState = lbl_804C5710;
-    lbl_8055FD50 = fadeMode;
+    gFadeMode = fadeMode;
     gViFrameCount = 0;
     copyState[1] = 0;
     copyState[0] = 0;
@@ -3702,14 +3702,14 @@ extern void fn_802D2ED8(int, int);
 extern unsigned long tileCaptureIndex;
 extern unsigned char lbl_804C5710[4];
 extern int gViFrameCount;
-extern unsigned char lbl_8055FD50;
+extern unsigned char gFadeMode;
 extern unsigned char lbl_8055FD60;
 extern float lbl_80564F90;
 extern int GXSetDstAlpha(int, int);
 extern unsigned long tileCaptureIndex;
 extern unsigned char lbl_804C5710[4];
 extern int gViFrameCount;
-extern unsigned char lbl_8055FD50;
+extern unsigned char gFadeMode;
 extern unsigned char gAlphaCompareAppliedRef;
 extern unsigned char sGxResetRegisterPending;
 extern char sGxResetCallbackName;
