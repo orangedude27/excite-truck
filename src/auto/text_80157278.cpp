@@ -4710,31 +4710,31 @@ extern "C" s32 fn_80159338(void) {
     return 3;
 }
 
-extern "C" void *DriftTracker_destroy(void *object, s32 deleting) {
+/* Drift bonus tracker destructor: reset the vtable, destroy the owned child at +0x278, clear the embedded list (+8/+C/+10), and free the tracker when deleteFlag > 0. */ extern "C" void *DriftTracker_destroy(void *tracker, s32 deleteFlag) {
     /* Destructor: reset vtable, destroy owned child at +0x278, clear embedded list (+8/+C/+10), and optionally free. */
     struct Child { virtual void destroy(s32); };
-    if (object) {
-        Child *child = *(Child **)((u8 *)object + 0x278);
-        *(void **)object = lbl_8032F0E8;
+    if (tracker) {
+        Child *child = *(Child **)((u8 *)tracker + 0x278);
+        *(void **)tracker = lbl_8032F0E8;
         if (child) {
             if (child) child->destroy(1);
         }
-        if (object) {
-            if (object) {
-                if ((u32)object + 8 != 0) {
-                    if ((u32)object + 8 != 0) {
-                        if ((u32)object + 8 != 0) {
-                            *(u32 *)((u8 *)object + 8) = 0;
-                            *(u32 *)((u8 *)object + 0xC) = 0;
-                            *(u32 *)((u8 *)object + 0x10) = 0;
+        if (tracker) {
+            if (tracker) {
+                if ((u32)tracker + 8 != 0) {
+                    if ((u32)tracker + 8 != 0) {
+                        if ((u32)tracker + 8 != 0) {
+                            *(u32 *)((u8 *)tracker + 8) = 0;
+                            *(u32 *)((u8 *)tracker + 0xC) = 0;
+                            *(u32 *)((u8 *)tracker + 0x10) = 0;
                         }
                     }
                 }
             }
         }
-        if (deleting > 0) fn_80128668(object);
+        if (deleteFlag > 0) fn_80128668(tracker);
     }
-    return object;
+    return tracker;
 }
 
 /* Reset this object's state and notify/reset its linked object if present. */
