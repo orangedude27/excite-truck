@@ -10,11 +10,11 @@ extern float lbl_805640DC;
 extern float lbl_805640E0;
 extern float lbl_805640E4;
 
-void fn_802793B0(int arg0);
+void resetCarTableRecord(int arg0);
 /* Reset all four 0xA0-byte records in the global table to their defaults by
  * initializing each one in turn. */
 void fn_80279370(void) {
-#define InitEntry fn_802793B0
+#define InitEntry resetCarTableRecord
     int index;
 
     index = 0;
@@ -32,7 +32,7 @@ void fn_802793AC(void) {}
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Initialize one 0xA0-byte entry in lbl_804A16E8 with default float values. */
-void fn_802793B0(int index) {
+void resetCarTableRecord(int index) {
     unsigned char *entry = lbl_804A16E8 + index * 0xA0;
     *(unsigned char *)(entry + 0x00) = 0;
     *(float *)(entry + 0x28) = lbl_805640D8;

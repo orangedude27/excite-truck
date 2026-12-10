@@ -39,7 +39,7 @@ typedef struct Hybrid {
 } Hybrid;
 #define VCALL0(o, off, ret) ((ret (*)(void *))((VObj318 *)(o))->vtbl[(off) / 4])(o)
 extern void fn_801B6650(int);
-extern void fn_802793B0(int);
+extern void resetCarTableRecord(int);
 
 extern int fn_80191100(void *);
 
@@ -589,10 +589,10 @@ extern "C" void fn_801902A0(void *self) {
 #pragma pop
 
 extern void fn_801B6650(int);
-extern void fn_802793B0(int);
+extern void resetCarTableRecord(int);
 #pragma cplusplus on
 extern "C" void fn_801B6650(int);
-extern "C" void fn_802793B0(int);
+extern "C" void resetCarTableRecord(int);
 #pragma cplusplus on
 extern "C" void fn_80191084(int, int);
 extern "C" int fn_80191100(void *);
@@ -631,7 +631,7 @@ extern "C" void fn_801902B4(void *arg0) {
     fn_80191084((int)arg0, selectedRef);
     if (*(unsigned char *)((char *)arg0 + 0x38) != 0) {
         *(unsigned char *)((char *)arg0 + 0x38) = 0;
-        fn_802793B0(*(int *)((char *)arg0 + 0x28));
+        resetCarTableRecord(*(int *)((char *)arg0 + 0x28));
     }
     obj = (VTable *)arg0;
     obj->f10();
