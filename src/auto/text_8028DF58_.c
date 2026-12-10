@@ -300,11 +300,11 @@ test:
 /* Draw all emitters in the primary list, batching by texture slot (+0xa4):
  * switch the material only when the slot changes, wrapped in a save/restore
  * of the graphics state. */
-void drawEmittersByTexture(void) {
+/* Draw every emitter in the primary list, batching by texture slot (+0xA4): switch the material only when the slot changes. */ void drawEmittersByTexture(void) {
     register float savedState;
-    int *base;
+    int *list;
     int textureSlot;
-    int *entry;
+    int *item;
     int currentSlot;
     int index;
     if (gCurrentEmitter == 0) {
@@ -313,22 +313,22 @@ void drawEmittersByTexture(void) {
     savedState = fn_802C9A4C(lbl_80564420);
     currentSlot = *(int *)((char *)gCurrentEmitter + 0xa4);
     DrawList_ResetAndBeginMode2(currentSlot);
-    entry = &gPrimaryEmitterList;
-    base = entry;
-    index = (int)(base - base);
+    item = &gPrimaryEmitterList;
+    list = item;
+    index = (int)(list - list);
     goto test;
 loop:
-    textureSlot = *(int *)((char *)*entry + 0xa4);
+    textureSlot = *(int *)((char *)*item + 0xa4);
     if (textureSlot != currentSlot) {
         DrawList_RestoreNormalMode();
         DrawList_ResetAndBeginMode2(textureSlot);
         currentSlot = textureSlot;
     }
-    drawEmitterParticles(*entry);
-    entry++;
+    drawEmitterParticles(*item);
+    item++;
     index++;
 test:
-    if (index < base[64]) goto loop;
+    if (index < list[64]) goto loop;
     DrawList_RestoreNormalMode();
     fn_802C9A4C(savedState);
 }
