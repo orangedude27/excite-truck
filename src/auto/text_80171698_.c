@@ -237,20 +237,26 @@ __declspec(section ".sdata") extern char lbl_8055A294[];
 extern f32 lbl_80561A34;
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void loadTechDemoActZones(void *arg0) {
+extern "C" void loadTechDemoActZones(void *master) {
+    /* For every scene node named "actzone", append one 0x28-byte actzone entry to
+       the tech demo master (+8 entries, +0xC count): its action sequence from
+       "act_seq", its lap threshold from "lap", its should_draw flag from
+       "should_draw", its "bound" triangle, and a cleared fired flag; then probe
+       ground positions at the two endpoints of the triangle's longest edge.
+       Finally logs how many actzones were loaded. */
     class Node {
     public:
-        virtual const char *m0();
+        virtual const char *getType();
         virtual void m1();
         virtual void m2();
-        virtual void m3(const char *);
+        virtual void setActSeqField(const char *);
         virtual void m4();
         virtual void m5();
-        virtual int m6(const char *, int);
+        virtual s32 getInt(const char *, s32);
         virtual void m7();
         virtual void m8();
         virtual void m9();
-        virtual char m10(const char *, int);
+        virtual char getByte(const char *, s32);
         virtual void m11();
         virtual void m12();
         virtual void m13();
@@ -261,7 +267,7 @@ extern "C" void loadTechDemoActZones(void *arg0) {
         virtual void m18();
         virtual void m19();
         virtual void m20();
-        virtual void m21(const char *);
+        virtual void loadBound(const char *);
     };
     class Mgr {
     public:
@@ -287,7 +293,7 @@ extern "C" void loadTechDemoActZones(void *arg0) {
         virtual void m19();
         virtual void m20();
         virtual void m21();
-        virtual Node *get(int);
+        virtual Node *getItem(s32);
     };
     struct Vec2 {
         f32 x;
@@ -303,35 +309,35 @@ extern "C" void loadTechDemoActZones(void *arg0) {
         s32 pad4;
         Vec2 pts[1];
     };
-    Poly2D *p;
+    Poly2D *bound;
     int j, k;
-    char *e;
-    int n;
-    f32 *o;
+    char *entry;
+    int slot;
+    f32 *probe;
     Mgr *mgr = *(Mgr **)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
     int i = 0;
-    f32 y = lbl_80561A34;
+    f32 probeY = lbl_80561A34;
     Node *node;
-    while ((node = mgr->get(i)) != 0) {
-        if (strcmp(node->m0(), lbl_8055A280) == 0) {
-            n = *(int *)((char *)arg0 + 0xC);
-            char *base = *(char **)((char *)arg0 + 8);
-            *(int *)((char *)arg0 + 0xC) = n + 1;
-            e = base + n * 0x28;
-            node->m3(lbl_8055A288);
-            *(int *)(e + 0x1C) = fn_801D4888();
-            *(char *)(e + 0x25) = node->m10(lbl_80330F18, 1);
-            *(int *)(e + 0x20) = node->m6(lbl_8055A290, 0);
-            node->m21(lbl_8055A294);
-            p = (Poly2D *)readNumberedIntPairs();
-            *(Poly2D **)(e + 0x18) = p;
+    while ((node = mgr->getItem(i)) != 0) {
+        if (strcmp(node->getType(), lbl_8055A280) == 0) {
+            slot = *(int *)((char *)master + 0xC);
+            char *base = *(char **)((char *)master + 8);
+            *(int *)((char *)master + 0xC) = slot + 1;
+            entry = base + slot * 0x28;
+            node->setActSeqField(lbl_8055A288);
+            *(int *)(entry + 0x1C) = fn_801D4888();
+            *(char *)(entry + 0x25) = node->getByte(lbl_80330F18, 1);
+            *(int *)(entry + 0x20) = node->getInt(lbl_8055A290, 0);
+            node->loadBound(lbl_8055A294);
+            bound = (Poly2D *)readNumberedIntPairs();
+            *(Poly2D **)(entry + 0x18) = bound;
             k = 2;
-            *(char *)(e + 0x24) = 0;
+            *(char *)(entry + 0x24) = 0;
             {
-                Vec2 d0(p->pts[0].x - p->pts[2].x, p->pts[0].y - p->pts[2].y);
+                Vec2 d0(bound->pts[0].x - bound->pts[2].x, bound->pts[0].y - bound->pts[2].y);
                 f32 bestLen = d0.LengthSq();
                 for (int m = 0; m < 2; m++) {
-                    Vec2 d1(p->pts[m].x - p->pts[m + 1].x, p->pts[m].y - p->pts[m + 1].y);
+                    Vec2 d1(bound->pts[m].x - bound->pts[m + 1].x, bound->pts[m].y - bound->pts[m + 1].y);
                     f32 d = d1.LengthSq();
                     if (d > bestLen) {
                         bestLen = d;
@@ -340,22 +346,22 @@ extern "C" void loadTechDemoActZones(void *arg0) {
                 }
             }
             {
-                char sp8[8];
-                invalidateIndex(sp8);
-                o = (f32 *)e;
+                char probeCtx[8];
+                invalidateIndex(probeCtx);
+                probe = (f32 *)entry;
                 for (j = 0; j < 2; j++) {
-                    f32 *q = (f32 *)(*(char **)(e + 0x18) + ((k + j) % 3) * 8);
-                    o[0] = q[2];
-                    o[1] = y;
-                    o[2] = q[3];
-                    probeGroundSurface(sp8, o);
-                    o += 3;
+                    f32 *q = (f32 *)(*(char **)(entry + 0x18) + ((k + j) % 3) * 8);
+                    probe[0] = q[2];
+                    probe[1] = probeY;
+                    probe[2] = q[3];
+                    probeGroundSurface(probeCtx, probe);
+                    probe += 3;
                 }
             }
         }
         i++;
     }
-    Abend_Log(lbl_80330F24, *(int *)((char *)arg0 + 0xC));
+    Abend_Log(lbl_80330F24, *(int *)((char *)master + 0xC));
 }
 #pragma processor reset
 #pragma pop
