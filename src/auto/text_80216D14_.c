@@ -16,7 +16,7 @@ struct Pair80216 { unsigned int a, b; };
     ((float *)(DD))[14] = (SF)[14];
 struct UiRenderMatrix { int w[12]; };
 extern int findWidgetIndex(void *, void *);
-extern int fn_802368B4(int);
+extern int markUiAnimeFlag(int);
 #pragma cplusplus on
 struct Fn8021734CEntry {
     virtual void m0();
@@ -264,7 +264,7 @@ loop:
         object = *(Fn8021734CEntry **)(entry + 0x30);
         source = *(void **)((char *)object + 0x240);
         value = source ? *(long *)source : *(long *)((char *)object + 0x23C);
-        fn_802368B4(value);
+        markUiAnimeFlag(value);
     }
     entry += 4;
     i++;
@@ -303,7 +303,7 @@ void fn_80217478(void) {
 
 }
 
-extern int fn_802368B4(int);
+extern int markUiAnimeFlag(int);
 extern void suppressUiKeySound(void);
 void fn_8021747C(void *menuGroup, void *callbackArg0, void *callbackArg1) {
     /* Invoke the menu group's notification callback (menuGroup+0x440) with two arguments, if set. */

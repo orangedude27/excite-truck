@@ -174,7 +174,7 @@ void fn_80236848(void) {
     node->next = 0;
 }
 
-void fn_802368B4(int flagIndex) {
+void markUiAnimeFlag(int flagIndex) {
     /* Set the indexed flag byte on the current uiAnime tail node if it is clear. */
 #define sUiAnimeTail lbl_8055F0C0
     if (((unsigned char *)sUiAnimeTail)[flagIndex] == 0) {
