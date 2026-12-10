@@ -16,7 +16,7 @@ extern char lbl_8034BF80[];
 extern void DCInvalidateRange(void *, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 extern unsigned long lbl_8055FD44;
-extern int lbl_8055FD4C;
+extern int gViFrameCount;
 extern unsigned char lbl_8055FD50;
 #pragma dont_inline fn_802D2ED8
 #pragma dont_inline GXReinit
@@ -537,8 +537,8 @@ void fn_802CF10C(void)
   }
   st = lbl_804C5710;
   lbl_8055FD44++;
-  lbl_8055FD4C++;
-  if (lbl_8055FD4C < 5)
+  gViFrameCount++;
+  if (gViFrameCount < 5)
   {
     return;
   }
@@ -566,13 +566,13 @@ void fn_802CF10C(void)
   }
   if (st[1] != 0)
   {
-    if (((lbl_8055FD4C % 60) != 0) && ((lbl_8055FD4C % 60) != 45))
+    if (((gViFrameCount % 60) != 0) && ((gViFrameCount % 60) != 45))
     {
       return;
     }
   }
   else
-    if ((lbl_8055FD4C % 2) != 0)
+    if ((gViFrameCount % 2) != 0)
   {
     return;
   }
@@ -581,7 +581,7 @@ void fn_802CF10C(void)
     unsigned char *fbBase = (unsigned char *) fb[1];
     DCInvalidateRange((void *) fbBase, (fb[2] * fb[3]) * 2);
     {
-      int r5 = (((unsigned) lbl_8055FD4C) >> 2) & 1;
+      int r5 = (((unsigned) gViFrameCount) >> 2) & 1;
       if (lbl_8055FD50 != 0)
       {
         for (; r5 < fb[3]; r5 += 2)
@@ -606,7 +606,7 @@ void fn_802CF10C(void)
     if (st[1] != 0)
     {
       int *sti = (int *) st;
-      if (((lbl_8055FD4C % 60) + 1) < (30 + 1))
+      if (((gViFrameCount % 60) + 1) < (30 + 1))
       {
         int off = 0;
         int count = sti[3];
@@ -692,7 +692,7 @@ void fn_802CF5FC(void) {
 #pragma opt_propagation off
 void initGraphicsSubsystem(void) {
     extern char gxMessageStrings[], lbl_8055D104;
-    extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, gGxPrevDrawSyncCount, gGxInitResult, lbl_8055FD40;
+    extern int lbl_8055FD7C, lbl_8055FD48, gViFrameCount, gGxPrevDrawSyncCount, gGxInitResult, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
@@ -716,7 +716,7 @@ void initGraphicsSubsystem(void) {
     int size;
     lbl_8055FD7C = zero;
     lbl_8055FD48 = 3;
-    lbl_8055FD4C = zero;
+    gViFrameCount = zero;
     lbl_8055FD50 = zero;
     gGxPrevDrawSyncCount = -0x259;
     gGxDrawSyncCount = -0x258;
@@ -1869,7 +1869,7 @@ extern void GXCopyDisp(void *, int);
 extern void fn_802D09E8(void);
 extern void gxMarkAllStateDirty(void);
 void fn_802D0C98(void) {
-    extern int lbl_8055FD48, lbl_8055FD4C;
+    extern int lbl_8055FD48, gViFrameCount;
     extern unsigned int lbl_8055FD74;
     extern unsigned char lbl_8055D0C4;
     extern void *gCurrentRenderMode;
@@ -1878,7 +1878,7 @@ void fn_802D0C98(void) {
     int temp_r30 = 0;
     unsigned char *display;
 
-    lbl_8055FD4C = temp_r30;
+    gViFrameCount = temp_r30;
     GXSetZMode(1, 3, 1);
     GXSetColorUpdate(1);
     fn_802D09E8();
@@ -3638,7 +3638,7 @@ void fn_802D3DAC(void) {
 
 extern unsigned long tileCaptureIndex;
 __declspec(section ".data") extern unsigned char lbl_804C5710[4];
-extern int lbl_8055FD4C;
+extern int gViFrameCount;
 extern unsigned char lbl_8055FD50;
 extern float lbl_80564F90;
 /* Clear the indirect-texture / bump-pass request flag (render request +0x0D) so
@@ -3655,7 +3655,7 @@ extern int lbl_804C5710_int;
     unsigned char *copyState;
     copyState = lbl_804C5710;
     lbl_8055FD50 = fadeMode;
-    lbl_8055FD4C = 0;
+    gViFrameCount = 0;
     copyState[1] = 0;
     copyState[0] = 0;
 }
@@ -3701,14 +3701,14 @@ extern int GXLoadPosMtxImm(void *, int);
 extern void fn_802D2ED8(int, int);
 extern unsigned long tileCaptureIndex;
 extern unsigned char lbl_804C5710[4];
-extern int lbl_8055FD4C;
+extern int gViFrameCount;
 extern unsigned char lbl_8055FD50;
 extern unsigned char lbl_8055FD60;
 extern float lbl_80564F90;
 extern int GXSetDstAlpha(int, int);
 extern unsigned long tileCaptureIndex;
 extern unsigned char lbl_804C5710[4];
-extern int lbl_8055FD4C;
+extern int gViFrameCount;
 extern unsigned char lbl_8055FD50;
 extern unsigned char gAlphaCompareAppliedRef;
 extern unsigned char sGxResetRegisterPending;
