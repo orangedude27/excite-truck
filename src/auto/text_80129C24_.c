@@ -104,7 +104,7 @@ float randFloatInRange(int rngSlot, float minValue, float maxValue) {
 #pragma dont_inline off
 #pragma pop
 extern double fn_8002EFB4(double, double);
-extern float lbl_8056125C, lbl_80561298, lbl_80561260, lbl_80561270, lbl_80561288, lbl_8056129C, lbl_805612A8, lbl_805612AC, lbl_805612B0, lbl_805612B4;
+extern float lbl_8056125C, rngOne, lbl_80561260, lbl_80561270, lbl_80561288, lbl_8056129C, lbl_805612A8, lbl_805612AC, lbl_805612B0, lbl_805612B4;
 extern double lbl_80561268, lbl_80561278, lbl_80561280, lbl_80561290, lbl_805612A0;
 #pragma push
 #pragma processor 750
@@ -159,7 +159,7 @@ int fn_80129E34(void *arg0, int arg1, int arg2)
 }
 #pragma pop
 extern float lbl_8056125C;
-extern float lbl_80561298;
+extern float rngOne;
 /* Advance one RNG state block by a subtract-with-borrow step and return the next
  * float in [0,1): difference the two table cursors (wrapping negatives back into
  * range), decrement both cursors, update the second-stage accumulator, then return
@@ -172,7 +172,7 @@ float nextRngFloat(void *rngState) {
     float *value1 = &state->table[index1];
     float delta = *value0 - *value1;
     if (delta < 0.0f)
-        delta = lbl_80561298 + delta;
+        delta = rngOne + delta;
     *value0 = delta;
     {
         int n = state->index0 - 1;
@@ -195,7 +195,7 @@ float nextRngFloat(void *rngState) {
     {
         float result = delta - state->acc;
         if (result < 0.0f)
-            return lbl_80561298 + result;
+            return rngOne + result;
         return result;
     }
 }
