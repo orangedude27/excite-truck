@@ -210,7 +210,7 @@ struct FIter60 {
     void *vtbl; // 0x60
 };
 
-extern u8 lbl_8033B468[];
+extern u8 sPlacedObjInitVT[];
 extern const f32 gZero;
 extern const f32 lbl_80563000;
 extern "C" void *memset(void *, s32, u32);
@@ -855,7 +855,7 @@ extern "C" int sprintf(char *, const char *, ...);
     u8 *object = (u8 *)operatorNew(0x168, (void *)lbl_8055B2E4);
     char resourceName[0x20];
     if (object != 0) {
-        *(void **)(object + 0x108) = lbl_8033B468;
+        *(void **)(object + 0x108) = sPlacedObjInitVT;
         *(s32 *)(object + 0x78) = 0;
         *(f32 *)(object + 0x7C) = gZero;
         *(f32 *)(object + 0x80) = gZero;
@@ -904,7 +904,7 @@ extern "C" void *createSoundDI(void) {
     if (obj) {
         f32 b = lbl_80563000;
         f32 a = gZero;
-        obj->w108 = lbl_8033B468;
+        obj->w108 = sPlacedObjInitVT;
         obj->w78 = 0;
         obj->f7c = a;
         obj->f80 = a;
@@ -1327,7 +1327,7 @@ extern "C" void *fn_801F92AC(F92Obj *obj) {
     /* Initialize an F92Obj with default fields, zeroed name buffers, and sentinel index. */
     f32 defaultMin = lbl_80563000;
     f32 defaultMax = gZero;
-    obj->w108 = lbl_8033B468;
+    obj->w108 = sPlacedObjInitVT;
     obj->w78 = 0;
     obj->f7c = defaultMax;
     obj->f80 = defaultMax;
