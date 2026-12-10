@@ -1220,7 +1220,7 @@ int fn_80289F54(int arg0) {
     }
 }
 #pragma scheduling invalid_target
-void updateRadiatorSmokeTrack(int **smokeMan, int trackIndex, int state) {
+/* For one radiator-smoke track: while state 3 and no slot is active, pick a random 0x18-byte work slot and emit smoke from it (transformed by the car snapshot); leaving state 3 releases the active slot. */ void updateRadiatorSmokeTrack(int **smokeMan, int trackIndex, int state) {
     /* For one radiator-smoke track: state 3 picks/reuses a 0x18-byte work slot and transforms it to emit smoke; other states release the slot. */
     char *track = (char *)*smokeMan + trackIndex * 0x68;
     int slotCount;
