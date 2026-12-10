@@ -2434,7 +2434,7 @@ extern double ceil(double);
 extern f32 lbl_80559EB0;
 extern f32 lbl_805616D0;
 extern s32 lbl_80559F48;
-extern s32 lbl_80559F4C;
+extern s32 sInfoKey;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -2498,7 +2498,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
 
         resource = getQuietValueFile(pathBuffer);
         if (resource != 0) {
-            resourceEntry = ((ResourceInterface *)resource)->next((char *)&lbl_80559F4C);
+            resourceEntry = ((ResourceInterface *)resource)->next((char *)&sInfoKey);
             value = ((ResourceInterface *)resourceEntry)->value(
                 (char *)(strings + 0x5F4));
             releaseValueFile(resource);
@@ -6633,7 +6633,7 @@ extern "C" void loadTriggerAndPuddleData(s32 arg0) {
     f32 f1v;
     lbl_8055E24C = lbl_805616D4;
     strings = lbl_8032D358;
-    getResourceValue(&sp10p, strings + 0xAB0, &lbl_80559F4C);
+    getResourceValue(&sp10p, strings + 0xAB0, &sInfoKey);
     {
         EvalObj *o = (EvalObj *)sp10p;
         if (o != 0) {
