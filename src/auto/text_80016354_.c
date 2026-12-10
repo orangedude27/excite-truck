@@ -875,7 +875,7 @@ void fn_8001766C(int arg0)
   base[0x410 + offset8] = 0;
 }
 #pragma processor reset
-void fillVehicleSlotColor(const void *arg0, int slotIndex, void *arg2) {
+void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotRecord) {
     /* Fill a vehicle's slot record with the color index chosen for one of its
      * four slots: use the preferred color offset by the slot when set, or else
      * derive it from the vehicle number. */
@@ -891,8 +891,8 @@ void fillVehicleSlotColor(const void *arg0, int slotIndex, void *arg2) {
         int colorIndex2;   /* +0x04 kept equal to colorIndex here */
         signed char flag;  /* +0x08 cleared with the record */
     };
-    const struct VehicleInfo *vehicle = arg0;
-    struct VehicleSlot *slot = arg2;
+    const struct VehicleInfo *vehicle = vehicleInfo;
+    struct VehicleSlot *slot = slotRecord;
     int preferredColor;
     int colorIndex;
     int colorCount;
