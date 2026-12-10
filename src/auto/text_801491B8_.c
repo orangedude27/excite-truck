@@ -1810,7 +1810,7 @@ extern "C" void fn_8014D700(void *context, s32 param) {
 }
 
 #pragma push
-extern "C" void fn_8014D794(void *state, void *context) {
+extern "C" void applyRaceResultSlotEffect(void *state, void *context) {
     /* When state's active flag (+0xA0) is clear, apply mode-specific parameters to context's target object (+8). */
     getGameTimeSeconds();
     if (*(u8 *)((u8 *)state + 0xA0) == 0) {
@@ -4571,7 +4571,7 @@ u32 fn_80153AC8(void) {
         u8 *entry2 = base + GetPlayerCarIndex(arg1) * 0xC0;
         u8 *target2 = entry2 + 0x9E4;
         if (target2 != 0 && arg1 >= 0 && (u32)arg1 < 2U) {
-            fn_8014D794(target2, base + arg1 * 0x240 + 0x454);
+            applyRaceResultSlotEffect(target2, base + arg1 * 0x240 + 0x454);
         }
     } else {
         fn_8014D6EC(target);
