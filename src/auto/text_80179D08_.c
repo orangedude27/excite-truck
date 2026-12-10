@@ -616,7 +616,7 @@ extern f32 mslSqrt(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80561BA0, lbl_80561BA4;
 extern const char lbl_80331BF8[], lbl_80331C04[], sBaseShapeVtable[], sBoxShapeVtable[];
 #pragma dont_inline appendMeasuredChild
-void fn_8017AD08(void *dst, void *src) {
+void setupBoxCollisionVolume(void *dst, void *src) {
 #pragma scheduling on
 #pragma dont_inline on
 #pragma optimization_level 3
