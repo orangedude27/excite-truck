@@ -63,20 +63,24 @@ s32 beginMeshPass(void) {
 #pragma scheduling on
 /* Appends a vertex to the active mesh buffer and emits a triangle index strip when requested, flushing if buffers fill. */
 s32 addMeshVertex(s32 color, s32 emitTriangle, f32 x, f32 y, f32 z, f32 u, f32 v) {
-    Unk801E4E44Vertex* vertex;
+    struct MeshVertex {
+        f32 x, y, z;
+        s32 color;
+        f32 u, v;
+    } *vertex;
     s32 vertexCount;
-    vertex = &batchVertices[batchVertexCount++];
+    vertex = (struct MeshVertex *)&batchVertices[batchVertexCount++];
     vertex->x = x;
     vertex->y = y;
     vertex->z = z;
-    vertex->unk_0x10 = u;
-    vertex->unk_0x14 = v;
-    vertex->unk_0xC = color;
+    vertex->u = u;
+    vertex->v = v;
+    vertex->color = color;
     vertexCount = batchVertexCount;
     if (emitTriangle && vertexCount > 2) {
-        lbl_80487B18[batchIndexCount++] = vertexCount - 3;
-        lbl_80487B18[batchIndexCount++] = vertexCount - 2;
-        lbl_80487B18[batchIndexCount++] = vertexCount - 1;
+        sMeshIndices[batchIndexCount++] = vertexCount - 3;
+        sMeshIndices[batchIndexCount++] = vertexCount - 2;
+        sMeshIndices[batchIndexCount++] = vertexCount - 1;
     }
     if (vertexCount == 60 || batchIndexCount == 174) flushMeshBatch();
     return 0;
