@@ -1819,7 +1819,7 @@ extern "C" long getContestGrade(long arg0) {
     long gradeId = getDifficultyProperty(sGradeTableProp,
                                *(long *)((char *)(long)gEventPathOracle + 0xB01C), -1);
     void *courseManager = getContestSlotEntry(*(long *)((char *)entry + 4));
-    Fn8027CFB4List *gradeTable = *(Fn8027CFB4List **)((char *)courseManager + 0x20);
+    ContestStageProps *gradeTable = *(ContestStageProps **)((char *)courseManager + 0x20);
     char gradeInfo[0x18];
     long i;
     readGradeInfo(gradeInfo, gradeTable->lookup(gradeId));
