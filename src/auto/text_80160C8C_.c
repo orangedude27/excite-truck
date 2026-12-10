@@ -3037,6 +3037,25 @@ s32 fn_80164894(s32 base, void *out, s32 index) {
 
 #pragma cplusplus on
 struct Vec2_648 { float x; float y; };
+struct MathVec2_648 {
+    float x;
+    float y;
+    MathVec2_648() {}
+    MathVec2_648(float x_, float y_) : x(x_), y(y_) {}
+    MathVec2_648 &operator=(const MathVec2_648 &o) {
+        *(double *)this = *(const double *)&o;
+        return *this;
+    }
+    MathVec2_648 operator-(const MathVec2_648 &o) const {
+        return MathVec2_648(x - o.x, y - o.y);
+    }
+    float LengthSq() const {
+        return x * x + y * y;
+    }
+    static MathVec2_648 Lerp(const MathVec2_648 &a, const MathVec2_648 &b, float t) {
+        return MathVec2_648(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y));
+    }
+};
 struct ObjInner_648 {
     virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
     virtual void i4(); virtual void i5(); virtual void i6(); virtual void i7();
