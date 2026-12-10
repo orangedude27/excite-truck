@@ -3175,16 +3175,23 @@ extern "C" void fn_8021CEAC(void *self) {
 
 extern char lbl_8033ECB8[];
 extern "C" void refreshIntTextReadout(void *);
-// Initialize a UI text/value object: run base setup, install vtable/fields, store source data, then refresh display.
-extern "C" void *constructIntTextReadout(void *object, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y) {
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, arg1, arg2, 0, arg5, 0, 0);
-    *(s32 *)((u8 *)object + 0x25C) = arg3;
+/* Builds the integer text-readout widget (vtable lbl_8033ECB8): after the base menu
+   text widget's box it installs this class' vtable and the readout itself - the s32 to
+   watch, the sprintf format and the scale/offset that turn the watched value into the
+   shown whole number - starts watching the value through addWidgetNotifyData and
+   prints it once through refreshIntTextReadout. */
+extern "C" void *constructIntTextReadout(void *object, s32 x, s32 y, s32 value, s32 format,
+                                         s32 style, f32 scale, f32 offset) {
+    TextReadoutWidget *widget = (TextReadoutWidget *)object;
+
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, x, y, 0, style, 0, 0);
+    widget->value = (void *)value;
     *(void **)object = lbl_8033ECB8;
-    *(f32 *)((u8 *)object + 0x254) = x;
-    *(f32 *)((u8 *)object + 0x258) = y;
-    *(s32 *)((u8 *)object + 0x260) = arg4;
-    *(u8 *)((u8 *)object + 0x264) = 0;
-    addWidgetNotifyData(object, 0, (void *)arg3, 4);
+    widget->scale = scale;
+    widget->offset = offset;
+    widget->format = (const char *)format;
+    widget->text[0] = 0;
+    addWidgetNotifyData(object, 0, (void *)value, 4);
     refreshIntTextReadout(object);
     return object;
 }
