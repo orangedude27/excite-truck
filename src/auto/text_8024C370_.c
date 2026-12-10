@@ -135,8 +135,8 @@ int fn_8024C550(void) {
 }
 #pragma scheduling 603
 /* Selects a memory-card slot for use. If the slot is empty, shows the name-entry flow and creates/saves a new slot entry; otherwise selects the existing slot. */
-int selectIdentSlotForUse(int slot) {
-    int result;
+/* Select a memory-card ident slot for use: if the slot is empty, run the name-entry dialog, create and save the slot (nameCurrentIdentSlot + clearIdentSlots + writeMemCardSaveImage), refresh the display; otherwise just select the existing slot. */ int selectIdentSlotForUse(int slotIndex) {
+    int ok;
     if (((int (*)(void))isIdentSlotEmpty)() != 0) {
         /* Temporary 0x12-byte slot name/state buffer (matches slot record layout). */
         struct S { int w[4]; short h; } s;
@@ -146,23 +146,23 @@ int selectIdentSlotForUse(int slot) {
         s.w[3] = 0;
         s.h = 0;
         if (showNameEnterDialog(&s, 0x12) != 0) {
-            selectIdentSlot(slot);
+            selectIdentSlot(slotIndex);
             clearIdentSlots();
             nameCurrentIdentSlot(&s);
             writeMemCardSaveImage();
             refreshIdentSlotDisplay();
-            result = 1;
+            ok = 1;
         } else {
-            result = 0;
+            ok = 0;
         }
     } else {
         /* gSelectedIdentSlotName: pointer to the selected slot's name within gIdentSlotNames (0x12 bytes per slot). */
-        gSelectedIdentSlotName = (int)(gIdentSlotNames + slot * 0x12);
-        selectIdentSlot(slot);
+        gSelectedIdentSlotName = (int)(gIdentSlotNames + slotIndex * 0x12);
+        selectIdentSlot(slotIndex);
         refreshIdentSlotDisplay();
-        result = 1;
+        ok = 1;
     }
-    return result;
+    return ok;
 }
 #pragma scheduling reset
 
