@@ -1343,7 +1343,7 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
 
 extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
 extern void fn_8017B164(void *);
-void fn_801AC184(void *arg0) {
+void reinitFencePost(void *arg0) {
     int saved1EC, saved1F8, saved1F4, saved1F0, saved1EC_copy, saved1FC, saved200, saved204, saved208, saved20C, saved210, saved214;
     /* Reinitializes object state: calls setup helpers, copies 12 ints from +0x1EC..+0x218 to +0x3C..+0x68, forwards a subset to updateNodeTransform, finalizes, and propagates flags (+0x223, +0x234<-+0x235). */
     activateObstacle(arg0);
@@ -1564,7 +1564,7 @@ void fn_801AC544(void *arg0)
   int temp;
   float temp2;
   float temp3;
-  fn_801AC184(arg0);
+  reinitFencePost(arg0);
   temp = *((int *) (((char *) arg0) + 0x250));
   if ((temp == (lbl_8055E5EC - 1)) && (lbl_8055E5F0 != 0))
   {
