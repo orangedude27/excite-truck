@@ -781,7 +781,7 @@ void initContestEntryList(void) {
 extern int setIntOption(int, int, int);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_801616FC(void) {
+void clearContestEntries(void) {
     /* Apply a stored option value, invoke and reset each item in the global object list, then clear its count and current selection. */
     register s32 *itemCount;
     register s32 itemOffset;

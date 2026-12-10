@@ -230,10 +230,10 @@ extern "C" void fn_801B8318(void) {
  * with 1 if present, then clear the global pointer and reset the float array at
  * lbl_80436D08 to lbl_80562744. */
 extern "C" void fn_801B832C(void) {
-    extern void fn_801616FC(void);
+    extern void clearContestEntries(void);
     extern float lbl_80436D08[];
     extern float lbl_80562744;
-    fn_801616FC();
+    clearContestEntries();
     if (lbl_8055E744 != 0)
         ((Dummy_801B8318 *)lbl_8055E744)->f0(1);
     lbl_80436D08[0] = lbl_80562744;
