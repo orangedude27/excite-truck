@@ -1587,24 +1587,34 @@ extern "C" void flushBonusTrackerIfProgress(void* player) {
 
 #pragma push
 #pragma processor 750
-extern "C" f32 getScaledRecordValue(Unk801577F0* self, s32 index) {
-    /* Returns the record value for index, scaled by a 1x/2x factor when the
-       AXFX LFO state flag 0x200000 and this object's enable flags (0x271/0x270)
-       are set; returns 0 when the index is out of range or the flags are off. */
-    struct V { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void e(); virtual void f(); virtual void g(); virtual void h(); virtual void i(); virtual void j(); virtual void k(); virtual void l(); virtual void m(); virtual void n(); virtual void o(); virtual void p(); virtual void q(); virtual s32 count(s32); };
-    f32 value;
+extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
+    /* Returns the f32 value (+0x10) of record `recordIndex`, or 0.0 when the index is
+       out of range.  When the shared AXFX state word carries flag 0x200000, the value is
+       scaled by 2.0x while the mode-1 enable flag (0x270) is set, by 1.0x while the
+       mode-0 flag (0x271) is set, and forced to 0.0 when neither is set. */
+    struct RecordVtable {
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+        virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+        virtual void v16();
+        virtual s32 GetRecordCount(s32);  /* vtable slot 0x4c: records held by the player */
+    };
+    f32 recordValue;
     f32 scale;
-    if (index >= ((V*)self)->count(index)) value = *(f32*)(*(u8**)((u8*)self + 8) + index * 0x38 + 0x10);
-    else value = lbl_80561754; /* 0.0f */
+    if (recordIndex >= ((RecordVtable*)player)->GetRecordCount(recordIndex))
+        recordValue = *(f32*)(player->mData + recordIndex * 0x38 + 0x10);
+    else
+        recordValue = lbl_80561754; /* 0.0f */
     if ((*((u32*)__AXFXGetLfoSinTable_801769CC() + 1) & 0x200000) != 0) {
-        if (*((u8*)self + 0x271) != 0) {
-            if (*((u8*)self + 0x270) != 0) scale = lbl_80561758; /* 2.0f */
+        if (*((u8*)player + 0x271) != 0) {  /* mode-0 enable flag */
+            if (*((u8*)player + 0x270) != 0) scale = lbl_80561758; /* 2.0f, mode-1 flag */
             else scale = lbl_80561750; /* 1.0f */
-            return value * scale;
+            return recordValue * scale;
         }
         return lbl_80561754; /* 0.0f */
     }
-    return value;
+    return recordValue;
 }
 #pragma pop
 /* Return nonzero when the car's +0x2620 state flag is 0 (car idle/stopped). */
