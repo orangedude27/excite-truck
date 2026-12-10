@@ -536,17 +536,17 @@ extern void GXBegin(int, int, unsigned short);
  * In the second mode (gCpuLightMode) the list is replayed once more with colour
  * writes off and the Z test and Z write on, so the batch also fills the Z
  * buffer it was blended over. */
-/* DrawLitBillboardBatch: apply the lighting pipeline, blend mode and position array for one batch, then replay its triangle-fan list; in the second mode replay it again with color writes off to fill the Z buffer. */ void drawLitBillboardBatch(void* positions, s32 posCount, u16* list, s32 size, s32 first,
-                 s32 light) {
+/* Draw one batch of CPU-lit billboards: set up the light pass, blend mode and position array, replay the triangle-fan list; in the second mode replay it again with color writes off to fill the Z buffer. */ /* DrawLitBillboardBatch: apply the lighting pipeline, blend mode and position array for one batch, then replay its triangle-fan list; in the second mode replay it again with color writes off to fill the Z buffer. */ void drawLitBillboardBatch(void* positions, s32 posCount, u16* fanList, s32 entryCount, s32 firstLight,
+                 s32 lightIndex) {
     setupCpuLightPass(gCpuLightMode);
-    setCpuLightBlendMode(first);
+    setCpuLightBlendMode(firstLight);
     bindCpuLightPositionArray((int)positions, posCount);
-    replayTriangleFanList(list, size);
+    replayTriangleFanList(fanList, entryCount);
     if (gCpuLightMode != 0) {
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
         GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
         GXSetColorUpdate(GX_DISABLE);
-        replayTriangleFanList(list, size);
+        replayTriangleFanList(fanList, entryCount);
         GXSetColorUpdate(GX_ENABLE);
     }
 }
