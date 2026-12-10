@@ -4150,30 +4150,30 @@ __declspec(section ".data") extern void* sCapsuleShapeVtable;
 extern f32 floatThreePointThreeFive;
 #pragma push
 #pragma small_data off
-extern "C" void* initCapsuleShape(void* self, void* unused, s32 doSwap) {
-    u8 b24;
-    u8 b28;
-    u8 b25;
-    u8 b29;
-    ((void(*)(void*,s32,s32))initBaseShape)(self, (s32)unused, doSwap);
-    *(void**)self = &sCapsuleShapeVtable;
-    if (doSwap != 0) {
-        b24 = *(u8*)((u8*)self + 0x24);
-        b25 = *(u8*)((u8*)self + 0x25);
-        b28 = *(u8*)((u8*)self + 0x28);
-        b29 = *(u8*)((u8*)self + 0x29);
-        *(u8*)((u8*)self + 0x24) = *(u8*)((u8*)self + 0x27);
-        *(u8*)((u8*)self + 0x27) = b24;
-        *(u8*)((u8*)self + 0x25) = *(u8*)((u8*)self + 0x26);
-        *(u8*)((u8*)self + 0x26) = b25;
-        *(u8*)((u8*)self + 0x28) = *(u8*)((u8*)self + 0x2B);
-        *(u8*)((u8*)self + 0x2B) = b28;
-        *(u8*)((u8*)self + 0x29) = *(u8*)((u8*)self + 0x2A);
-        *(u8*)((u8*)self + 0x2A) = b29;
-        if (*(s32*)((u8*)self + 0x20) == 0x3EB)
-            *(f32*)((u8*)self + 0x24) += floatThreePointThreeFive;
+/* Capsule shape constructor: run the shared base-shape init, install the capsule vtable, and when the data came from a file (byteSwap) reverse the radius (+0x24) and half-height (+0x28) floats; subtype 0x3EB shapes then grow the radius by 3.35. */ extern "C" void* initCapsuleShape(void* shape, void* owner, s32 byteSwap) {
+    u8 byte24;
+    u8 byte28;
+    u8 byte25;
+    u8 byte29;
+    ((void(*)(void*,s32,s32))initBaseShape)(shape, (s32)owner, byteSwap);
+    *(void**)shape = &sCapsuleShapeVtable;
+    if (byteSwap != 0) {
+        byte24 = *(u8*)((u8*)shape + 0x24);
+        byte25 = *(u8*)((u8*)shape + 0x25);
+        byte28 = *(u8*)((u8*)shape + 0x28);
+        byte29 = *(u8*)((u8*)shape + 0x29);
+        *(u8*)((u8*)shape + 0x24) = *(u8*)((u8*)shape + 0x27);
+        *(u8*)((u8*)shape + 0x27) = byte24;
+        *(u8*)((u8*)shape + 0x25) = *(u8*)((u8*)shape + 0x26);
+        *(u8*)((u8*)shape + 0x26) = byte25;
+        *(u8*)((u8*)shape + 0x28) = *(u8*)((u8*)shape + 0x2B);
+        *(u8*)((u8*)shape + 0x2B) = byte28;
+        *(u8*)((u8*)shape + 0x29) = *(u8*)((u8*)shape + 0x2A);
+        *(u8*)((u8*)shape + 0x2A) = byte29;
+        if (*(s32*)((u8*)shape + 0x20) == 0x3EB)
+            *(f32*)((u8*)shape + 0x24) += floatThreePointThreeFive;
     }
-    return self;
+    return shape;
 }
 #pragma pop
 extern f32 s_floatZero, lbl_805622D4, s_floatOne;
