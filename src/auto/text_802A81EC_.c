@@ -43,7 +43,7 @@ extern f32 sDefaultFrameDelta;
 
 s32 getRecordArrayCount(void* ptr);
 s32 getRecordArrayElement(s32 *arg0, s32 arg1);
-void fn_802A8978(void);
+void updateModelGroupMovement(void);
 void fn_802A81EC(void);
 
 /* No-op constructor callback passed to the array-construction helper for each 0x1C-byte
@@ -313,7 +313,7 @@ void fn_802A86A4(void)
 #pragma pop
 
 /* Updates the global frame delta from the current time and runs per-object and child updates for all entries in gModelGroupRegistry. */
-void fn_802A8978(void) {
+void updateModelGroupMovement(void) {
     u8 *object;
     s32 childIndex;
     s32 objectOffset;
