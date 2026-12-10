@@ -1515,7 +1515,7 @@ void fn_8017431C(int arg0, int arg1)
   extern int fn_802B04D4(float *);
   extern float fn_801DCF48(void *, float, float);
   extern void fn_8018AF04();
-  extern void fn_801E9DC4(short *);
+  extern void invalidateIndex(short *);
   extern void setupGroundCameraFrame(void *, void *, float *);
   extern void PSVECNormalize(float *, float *);
   extern float lbl_80561A44;
@@ -1546,7 +1546,7 @@ void fn_8017431C(int arg0, int arg1)
     obj = (char *) fn_8017960C(arg1);
     fn_8018AF04();
     cam.mark = -1;
-    fn_801E9DC4(&cam.mark);
+    invalidateIndex(&cam.mark);
     cam.zero = 0;
     p = (float *) (obj + 0x60);
     cam.m = *((Mat3f *) (obj + 0x3C));

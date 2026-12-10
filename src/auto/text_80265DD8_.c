@@ -1013,7 +1013,7 @@ void Camera_ResetSlots(void) {
     extern float lbl_8055F48C;
     extern void fn_802733C8(void);
     extern int getCurrentCameraTransform(int, int);
-    extern void fn_801E9DC4(int *);
+    extern void invalidateIndex(int *);
     extern void setSoundGroupVolume(int, float);
     extern void fn_80268B94(int);
     extern void fn_80270484(void);
@@ -1066,7 +1066,7 @@ void Camera_ResetSlots(void) {
             matrix[11] = zero;
             getCurrentCameraTransform((int)cam->helperMatA, (int)cam->helperMatB);
         }
-        fn_801E9DC4(&cam->unk1EC);
+        invalidateIndex(&cam->unk1EC);
         cam->viewMatrix[0] = one;
         cam->viewMatrix[1] = zero;
         cam->viewMatrix[2] = zero;
@@ -1358,7 +1358,7 @@ extern void mat33Mul(void *, void *, void *);
 extern int lbl_8055F4A0;
 extern int lbl_8055F4A4;
 extern int lbl_8055F4A8;
-extern void fn_801E9DC4(int *);
+extern void invalidateIndex(int *);
 /* Tail-call wrapper for getEventRegionFlags: forwards the incoming event type (passed
  * in the first argument by callers) to compute its region/track flags. */
 void fn_80267EE0(void) {
@@ -1725,7 +1725,7 @@ void fn_80268B94(int frameIndex) {
 #define sSearchHint lbl_8055F4A8
     sFromKey = frameIndex;
     sToKey = frameIndex;
-    fn_801E9DC4(&sSearchHint);
+    invalidateIndex(&sSearchHint);
 #undef sFromKey
 #undef sToKey
 #undef sSearchHint
@@ -1913,11 +1913,11 @@ void fn_80268E94(void *arg0, int arg1)
   float freq;
   float t;
   float weight;
-  float mag;
-  float x;
-  float y;
   float z;
+  float y;
+  float mag;
   float sn;
+  float x;
   float cs;
   float one;
   int valid;
@@ -1959,22 +1959,19 @@ void fn_80268E94(void *arg0, int arg1)
         strength = (*((float *) (((char *) arg0) + 0x154))) * weight;
         if (strength > lbl_80563CA0)
         {
-          float a1, sn1, r1, z1;
-          float a2, sn2, r2, y1;
-          float a3, sn3, r3, x1;
-          freq = lbl_80563CA4;
-          a1 = lbl_80563CA8 * (lbl_80563CAC * elapsed);
-          sn1 = sin(a1 * freq);
-          r1 = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
-          z1 = strength * (r1 + (sn1 * lbl_80563CB8));
-          a2 = lbl_80563C50 * (lbl_80563CAC * elapsed);
-          sn2 = sin(a2 * freq);
-          r2 = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
-          y1 = strength * (r2 + (sn2 * lbl_80563CB8));
-          a3 = lbl_80563CAC * elapsed;
-          sn3 = sin(a3 * freq);
-          r3 = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
-          x1 = strength * (r3 + (sn3 * lbl_80563CB8));
+          float f = lbl_80563CA4;
+          float s, y1, z1, s3, x1, r;
+          freq = lbl_80563CA8 * (lbl_80563CAC * elapsed);
+          s = sin(freq * f);
+          r = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
+          z1 = strength * (r + (s * lbl_80563CB8));
+          freq = lbl_80563C50 * (lbl_80563CAC * elapsed);
+          s = sin(freq * f);
+          r = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
+          y1 = strength * (r + (s * lbl_80563CB8));
+          s3 = sin(f * (lbl_80563CAC * elapsed));
+          r = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
+          x1 = strength * (r + (s3 * lbl_80563CB8));
           v[1] = y1;
           v[2] = z1;
           v[0] = x1;
@@ -1982,21 +1979,27 @@ void fn_80268E94(void *arg0, int arg1)
           if (mag > lbl_80563C40)
           {
             float scale = lbl_80563C2C / mag;
+            float xx, yy, zz, ox, oy;
             x = scale * v[0];
             y = scale * v[1];
             z = scale * v[2];
             sn = sin(mag);
             cs = cos(mag);
             one = lbl_80563C2C - cs;
-            rot[0] = cs + (one * (x * x));
-            rot[4] = cs + (one * (y * y));
-            rot[8] = cs + (one * (z * z));
-            rot[1] = (y * (one * x)) + (sn * z);
-            rot[3] = (y * (one * x)) - (sn * z);
-            rot[2] = (z * (one * x)) - (sn * y);
-            rot[6] = (z * (one * x)) + (sn * y);
-            rot[5] = (z * (one * y)) + (sn * x);
-            rot[7] = (z * (one * y)) - (sn * x);
+            xx = x * x;
+            yy = y * y;
+            zz = z * z;
+            ox = one * x;
+            oy = one * y;
+            rot[0] = cs + (one * xx);
+            rot[1] = (y * ox) + (sn * z);
+            rot[2] = (z * ox) - (sn * y);
+            rot[3] = (y * ox) - (sn * z);
+            rot[4] = cs + (one * yy);
+            rot[5] = (z * oy) + (sn * x);
+            rot[6] = (z * ox) + (sn * y);
+            rot[7] = (z * oy) - (sn * x);
+            rot[8] = cs + (one * zz);
           }
           else
           {
@@ -2008,7 +2011,7 @@ void fn_80268E94(void *arg0, int arg1)
             float *out = (float *) (((char *) arg0) + 0x58);
             float *a = (float *) (((char *) arg0) + 0x58);
             float *b = rot;
-            float t0, t1, t2, t3, t4, t5, t6, t7, t8;
+            float t0, t3, t6, t1, t4, t7, t2, t5, t8;
             if ((out == a) || (out == b))
             {
               t0 = dotProduct3(b[0], a[0], b[3], a[1], b[6], a[2]);
@@ -2110,7 +2113,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg) {
         *(unsigned char *)(p + 0x138) = 1;
     }
     if (*(unsigned char *)(p + 0x138) != 0)
-        fn_801E9DC4((int *)(p + 0x1ec));
+        invalidateIndex((int *)(p + 0x1ec));
     *(float *)(p + 0x40) = *(float *)(p + 0xe4);
     *(float *)(p + 0x44) = *(float *)(p + 0xe8);
     *(float *)(p + 0x48) = *(float *)(p + 0xec);

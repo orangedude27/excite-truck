@@ -3007,7 +3007,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern s32 mrModelCreateFromPath(void *, s32, s32);
     extern void fn_801EA140(void *);
     extern void fn_801EA1E0(void *, s32, f32, f32);
-    extern void fn_801E9DC4(void *);
+    extern void invalidateIndex(void *);
     extern void fn_801E9E30(void *, void *);
     extern void *getSessionOwner(void);
     extern void MRModel_GetBoundingBoxArray(s32, f32 *);
@@ -3218,7 +3218,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         *(f32 *)(self + 0x24) = sum.x;
         *(f32 *)(self + 0x28) = 0.0f;
         *(f32 *)(self + 0x2C) = sum.y;
-        fn_801E9DC4(self + 0x30);
+        invalidateIndex(self + 0x30);
         fn_801E9E30(self + 0x30, self + 0x24);
         *(f32 *)(self + 0xBC) = 0.0f;
         *(u32 *)(self + 0x3C) = 0xFF00FF00;

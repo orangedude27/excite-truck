@@ -3812,7 +3812,7 @@ extern void *fn_801E8718(s32);
 extern void DrawList_loadMatrix(void *);
 extern void fn_801EA478(s32);
 extern void fn_801E3FC8(void *, s32, f32);
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern f32 fn_801E9DDC(void *, f32, f32);
 typedef struct DebugTimelineEntry {
     f32 time; /* +0x0 */
@@ -3993,7 +3993,7 @@ void fn_801CA67C(void)
         case 4:
             if (copy.field214 == 0) {
                 f32 vecA[3];
-                fn_801E9DC4(&groundIndex0);
+                invalidateIndex(&groundIndex0);
                 vecA[0] = copy.field21C;
                 vecA[1] = lbl_80562970;
                 vecA[2] = copy.field220;
@@ -4004,7 +4004,7 @@ void fn_801CA67C(void)
         case 5:
             if (copy.field214 == 2) {
                 f32 vecB[3];
-                fn_801E9DC4(&groundIndex1);
+                invalidateIndex(&groundIndex1);
                 vecB[0] = copy.field220;
                 vecB[1] = lbl_80562970;
                 vecB[2] = copy.field224;

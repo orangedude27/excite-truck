@@ -1891,7 +1891,7 @@ int fn_801D67E8(int effect) {
 #pragma scheduling invalid_target
 void updateTrackEffectASE(void *arg0) {
     extern int gFrameCount;
-    extern void fn_801E9DC4(void *);
+    extern void invalidateIndex(void *);
     extern void fn_801796CC(int, void *, int);
     struct MessageData {
         float values[6];
@@ -1912,7 +1912,7 @@ void updateTrackEffectASE(void *arg0) {
         messageData.values[3] = *(float *)((char *)arg0 + 0x20);
         messageData.values[4] = *(float *)((char *)arg0 + 0x24);
         messageData.values[5] = *(float *)((char *)arg0 + 0x28);
-        fn_801E9DC4((char *)&messageData + 0x18);
+        invalidateIndex((char *)&messageData + 0x18);
         messageData.unk1C = *(int *)((char *)arg0 + 0x2C);
         fn_801796CC(10, messageData.values, 0x20);
         if (elapsedTicks >= *(int *)((char *)arg0 + 8)) {

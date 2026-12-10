@@ -21,7 +21,7 @@ __declspec(section ".sdata") extern char lbl_8055CB38[];
 __declspec(section ".sdata") extern char lbl_8055CB40[];
 __declspec(section ".sdata") extern char lbl_8055CB48[];
 struct Vec3_8029FB00 { float x, y, z; };
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern char lbl_80349890[];
 __declspec(section ".sdata") extern char lbl_8055CB50[];
 __declspec(section ".sdata") extern char lbl_8055CB58[];
@@ -658,7 +658,7 @@ done:
         *(float *)(entry + 0x18) = z;
     }
 
-    fn_801E9DC4(entry + 0x2c);
+    invalidateIndex(entry + 0x2c);
 
     if (foundId == lbl_8055F818) {
         const char *src;

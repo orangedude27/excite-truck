@@ -1368,7 +1368,7 @@ void* fn_8026DDD0(void) {
     return lbl_8055F4E0;
 }
 
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern char lbl_80346A70[];
 extern f32 lbl_80563E18;
 extern void Abend_Log(const char *, ...);
@@ -1475,7 +1475,7 @@ void fn_8026DDD8(s32 arg0) {
             }
         }
         lbl_8055F4E0 = (void *)arg0;
-        fn_801E9DC4(lbl_8049A168 + 0x4c);
+        invalidateIndex(lbl_8049A168 + 0x4c);
     }
 }
 #pragma pop

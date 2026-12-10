@@ -516,7 +516,7 @@ extern void *fn_802678E4(int);
 extern float fn_802704E0(int, float);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern float PSVECMag(void *);
 extern double sin(double);
 extern double cos(double);
@@ -784,7 +784,7 @@ void fn_80276DC8(int arg0)
   PSVECNormalize(&v_right, &v_right);
   PSVECCrossProduct(&v_right, &v_up, &v_fwd);
   PSVECNormalize(&v_fwd, &v_fwd);
-  fn_801E9DC4((int *) (((char *) dst) + 0x1EC));
+  invalidateIndex((int *) (((char *) dst) + 0x1EC));
   input.x = lbl_80564068 * lbl_802FA818[3];
   input.y = lbl_80564068 * lbl_802FA818[4];
   input.z = lbl_80564068 * lbl_802FA818[5];

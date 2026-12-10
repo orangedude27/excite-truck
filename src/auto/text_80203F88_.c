@@ -194,7 +194,7 @@ extern float lbl_80563154;
 extern float lbl_80563158;
 extern char lbl_8033BAD8[];
 extern void PSVECNormalize(void *, void *);
-extern void fn_801E9DC4(short *);
+extern void invalidateIndex(short *);
 extern int fn_801E9E78(void *, void *, int, int);
 extern void Abend_Log(const char *, ...);
 extern double __fabs(double);
@@ -267,7 +267,7 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, f32 *m, s32 screenX, 
         pos.y = py;
         pos.z = pz;
 
-        fn_801E9DC4(context);
+        invalidateIndex(context);
         noHit = (fn_801E9E78(context, &pos, (s32)&hit, (s32)&info) == 0);
         if (noHit == 0) {
             if (pos.y > orig.y) {

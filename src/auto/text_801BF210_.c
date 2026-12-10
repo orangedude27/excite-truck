@@ -61,7 +61,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern int fn_8017EAFC(int);
   extern int fn_8017EB04(int);
   extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
-  extern void fn_801E9DC4(void);
+  extern void invalidateIndex(void);
   extern void fn_801C256C(int, int, int, int);
   extern void GXInitLightAttnA_80144B44(void *, float, float, float);
   extern float fn_801C0178(void);
@@ -184,7 +184,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x118, lbl_805628B8, lbl_805628B8, lbl_805628B8);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x124, lbl_805628B8, lbl_805628B8, lbl_805628B8);
     fn_801BFEB4((long) found);
-    fn_801E9DC4();
+    invalidateIndex();
     ((void (*)(void *)) fn_801BFEB0)(frame.spE0);
     ((void (*)(void *)) fn_801BFEB0)(&frame.spE0[5]);
     ((void (*)(void *)) fn_801BFEB0)(&frame.spE0[10]);

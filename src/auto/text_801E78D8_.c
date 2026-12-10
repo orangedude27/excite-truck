@@ -1303,7 +1303,7 @@ done:
 
 extern int sprintf(char *, const char *, ...);
 extern char lbl_804881E8[];
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern void fn_801EEEB0(void *, void *);
 extern void fn_801EC750(void *, void *);
 void fn_801E8F10(long arg0) {
@@ -1347,7 +1347,7 @@ void fn_801E8F10(long arg0) {
         ctx.w1 = e[2];
         ctx.w0 = e[0];
         memset((void *)ctx.pad, 0, 0x50);
-        fn_801E9DC4((char *)&ctx + 0x58);
+        invalidateIndex((char *)&ctx + 0x58);
         if (p->tag == 0x53) {
             res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1C0);
             if (res) ((void (*)(int, void *, void *))fn_801EEEB0)(res, (void *)&ctx, p);

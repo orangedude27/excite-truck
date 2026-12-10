@@ -446,7 +446,7 @@ extern "C" void fn_801A69F4(void *arg0, float *arg1)
 #pragma ppc_psq_save reset
 #pragma cplusplus reset
 #pragma pop
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void fn_801A6C14(void *arg0)
@@ -463,13 +463,12 @@ extern "C" void fn_801A6C14(void *arg0)
   } data;
   float *matrix;
   unsigned char temp_b2;
-    unsigned char __repair_temp_b2_1;
   unsigned char temp_b1;
   float temp_f7;
+  float temp_f6;
   float temp_f10;
   float temp_f10_2;
   float temp_f11;
-  float temp_f12;
   float temp_f1;
   float temp_f1_2;
   float temp_f1_3;
@@ -481,7 +480,6 @@ extern "C" void fn_801A6C14(void *arg0)
   float temp_f4_2;
   float temp_f5;
   float temp_f5_2;
-  float temp_f6;
   float temp_f6_2;
   float temp_f7_2;
   float temp_f8;
@@ -492,14 +490,15 @@ extern "C" void fn_801A6C14(void *arg0)
   void *temp_r4_2;
   void *temp_r4_3;
   void *temp_r4_4;
+  float temp_f12;
   void *temp_r4_5;
   matrix = data.matrix;
   data.tag = -1;
   temp_r4 = *((void **) (((char *) arg0) + 0x2700));
-  temp_f8 = *((const float *) (((char *) temp_r4) + 0x2A));
   temp_f2 = *((const float *) (((char *) temp_r4) + 0x2E));
-  temp_f3 = temp_f8 + temp_f8;
+  temp_f8 = *((const float *) (((char *) temp_r4) + 0x2A));
   temp_f1 = *((const float *) (((char *) temp_r4) + 0x32));
+  temp_f3 = temp_f8 + temp_f8;
   temp_f12 = temp_f2 + temp_f2;
   temp_f7 = *((const float *) (((char *) temp_r4) + 0x36));
   temp_f11 = temp_f1 + temp_f1;
@@ -507,24 +506,24 @@ extern "C" void fn_801A6C14(void *arg0)
   temp_f1_2 = temp_f1 * temp_f11;
   temp_f10 = temp_f3 * temp_f7;
   temp_f9 = temp_f2 * temp_f11;
-  data.matrix[0] = 1.0f - (temp_f4 + temp_f1_2);
+  matrix[0] = 1.0f - (temp_f4 + temp_f1_2);
   temp_f10_2 = temp_f7 * temp_f12;
   temp_f6 = temp_f8 * temp_f11;
   temp_f9_2 = temp_f7 * temp_f11;
-  __repair_temp_f8_temp_f3 = temp_f8 * temp_f3;
-  data.matrix[4] = 1.0f - (__repair_temp_f8_temp_f3 + temp_f1_2);
+  ;
+  matrix[4] = 1.0f - ((temp_f8 * temp_f3) + temp_f1_2);
   temp_f7_2 = temp_f8 * temp_f12;
-  temp_f5_2 = temp_f6 + temp_f10_2;
-  temp_f3_2 = temp_f6 - temp_f10_2;
+  ;
+  ;
   temp_f6_2 = temp_f7_2 - temp_f9_2;
-  data.matrix[7] = temp_f9 - temp_f10;
-  temp_f4_2 = temp_f7_2 + temp_f9_2;
-  data.matrix[6] = temp_f5_2;
-  data.matrix[3] = temp_f6_2;
-  data.matrix[1] = temp_f4_2;
-  data.matrix[2] = temp_f3_2;
-  data.matrix[5] = temp_f9 + temp_f10;
-  data.matrix[8] = 1.0f - (__repair_temp_f8_temp_f3 + temp_f4);
+  matrix[7] = temp_f9 - temp_f10;
+  ;
+  matrix[6] = temp_f6 + temp_f10_2;
+  matrix[3] = temp_f6_2;
+  matrix[1] = temp_f7_2 + temp_f9_2;
+  matrix[2] = temp_f6 - temp_f10_2;
+  matrix[5] = (temp_f2 * temp_f11) + temp_f10;
+  matrix[8] = 1.0f - ((temp_f8 * temp_f3) + temp_f4);
   temp_r4_2 = *((void **) (((char *) arg0) + 0x2700));
   data.vec[0] = *((const float *) (((char *) temp_r4_2) + 0x1E));
   data.vec[1] = *((const float *) (((char *) temp_r4_2) + 0x22));
@@ -534,7 +533,7 @@ extern "C" void fn_801A6C14(void *arg0)
   data.zero[1] = 0.0f;
   data.zero[2] = 0.0f;
   data.count = 0;
-  fn_801E9DC4(&data.tag);
+  invalidateIndex(&data.tag);
   ((Fn801A6C14Dispatch *) arg0)->d21(matrix);
   temp_r4_3 = *((void **) (((char *) arg0) + 0x2700));
   *((int *) (((char *) temp_r4_3) + 0x9A)) = (int) (*((const int *) (((char *) temp_r4_3) + 0)));
@@ -550,9 +549,9 @@ extern "C" void fn_801A6C14(void *arg0)
   *((unsigned char *) (((char *) temp_r4_3) + 0xB7)) = temp_b1;
   *((unsigned char *) (((char *) temp_r4_3) + 0xB8)) = temp_b2;
   temp_b1 = *((const unsigned char *) (((char *) temp_r4_3) + 0x1F));
-  __repair_temp_b2_1 = *((const unsigned char *) (((char *) temp_r4_3) + 0x20));
+  temp_b2 = *((const unsigned char *) (((char *) temp_r4_3) + 0x20));
   *((unsigned char *) (((char *) temp_r4_3) + 0xB9)) = temp_b1;
-  *((unsigned char *) (((char *) temp_r4_3) + 0xBA)) = __repair_temp_b2_1;
+  *((unsigned char *) (((char *) temp_r4_3) + 0xBA)) = temp_b2;
   temp_b1 = *((const unsigned char *) (((char *) temp_r4_3) + 0x21));
   temp_b2 = *((const unsigned char *) (((char *) temp_r4_3) + 0x22));
   *((unsigned char *) (((char *) temp_r4_3) + 0xBB)) = temp_b1;

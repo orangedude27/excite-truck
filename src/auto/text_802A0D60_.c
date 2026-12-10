@@ -297,7 +297,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
 
 extern double fn_8002F208(double);
 extern double mslSqrt(double);
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern s32 fn_802A0FBC(void);
 extern void findDecalTrackCrossing(float *, float *);
 extern void initZoneLiteDisplay(void);
@@ -332,7 +332,7 @@ void fn_802A1290(void) {
         lbl_8055F860[1] = lbl_8055F858[1];
         lbl_8055F860[0] = lbl_8055F858[1];
         lbl_8055F860[1] = -lbl_8055F858[0];
-        fn_801E9DC4(sp8);
+        invalidateIndex(sp8);
         a = sz * lbl_805646EC;
         b = lbl_805646EC * (lbl_80564718 * sz);
         d = a - b;

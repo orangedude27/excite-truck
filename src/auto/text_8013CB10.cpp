@@ -400,7 +400,7 @@ typedef struct Quaternion { f32 x, y, z, w; } Quaternion;
 extern "C" void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 extern "C" void PSVECNormalize(const Vec* in, Vec* out);
 
-extern "C" void fn_801E9DC4(s16 *);
+extern "C" void invalidateIndex(s16 *);
 
 extern "C" char lbl_80559D40[4];
 extern "C" char lbl_80559D58[7];
@@ -1194,7 +1194,7 @@ extern "C" void fn_8013E054(void *outPtr, void *objPtr, f32 angle) {
     temp2 = negAngle * d;
     *(f32 *)(out + 0x0) = a + temp2;
     *(f32 *)(out + 0x14) = b + nc * angle;
-    fn_801E9DC4((s16 *)(out + 0x1C));
+    invalidateIndex((s16 *)(out + 0x1C));
     register u8 flag = ((u8 (*)(void *, const char *))(*(void ***)objPtr)[0xC / 4])(objPtr, lbl_80559D60);
     *(u8 *)(out + 0x1E) = flag;
     if (flag) {
@@ -1265,7 +1265,7 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
 extern "C" void fn_8013E2AC(void *destPtr, void *srcPtr) {
     /* A path node as fn_8013E054 builds it: the two 3D points of the road's edges at
        this node (their y is the constant at lbl_805614A4), a short written through
-       fn_801E9DC4, a flag byte read off the node's source element and, when that flag
+       invalidateIndex, a flag byte read off the node's source element and, when that flag
        is set, the element's value. */
     struct Node {
         u32 edge[6]; /* 0x00 two x/y/z points, kept as words so they copy untouched */

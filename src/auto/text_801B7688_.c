@@ -263,7 +263,7 @@ void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
     arg0[3] = a.x; arg0[4] = a.y; arg0[5] = a.z;
     arg0[6] = b.x; arg0[7] = b.y; arg0[8] = b.z;
 }
-void fn_801E9DC4(void *, float *, float *);
+void invalidateIndex(void *, float *, float *);
 int fn_801E9E30(void *, float *);
 void fn_801E9E78(void *, float *, float *, int *);
 void fn_801B7BA8(float *, float *, float *);
@@ -342,7 +342,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   pts[6] = v.x;
   pts[7] = lbl_80562708;
   pts[8] = v.y;
-  ((void (*)(void *)) fn_801E9DC4)(((char *) arg0) + 0x40);
+  ((void (*)(void *)) invalidateIndex)(((char *) arg0) + 0x40);
   failed = 0;
   for (i = 0, p = pts; i < 3; i++, p += 3)
   {
@@ -367,7 +367,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   }
   else
   {
-    ((void (*)(void *)) fn_801E9DC4)(((char *) arg0) + 0x40);
+    ((void (*)(void *)) invalidateIndex)(((char *) arg0) + 0x40);
     fn_801E9E78(((char *) arg0) + 0x40, &xf.p.x, normal, &sp8);
   }
   fn_801B7BA8(xf.m.m, normal, arg2);

@@ -221,7 +221,7 @@ extern "C" s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern "C" void *getContestSlotEntry(s32);
 extern "C" void *readNumberedIntPairs(void);
 extern "C" s32 fn_801D4888(void);
-extern "C" void fn_801E9DC4(void *);
+extern "C" void invalidateIndex(void *);
 extern "C" void fn_801E9E30(void *, void *);
 extern "C" void Abend_Log(void *, ...);
 extern "C" int strcmp(const char *, const char *);
@@ -327,7 +327,7 @@ extern "C" void fn_80171A80(void *arg0) {
             v[0] = p[4] - p[6];
             if (v[0] * v[0] + v[1] * v[1] > d1)
                 k = 1;
-            fn_801E9DC4(sp8);
+            invalidateIndex(sp8);
             o = (f32 *)e;
             for (j = 0; j < 2; j++) {
                 f32 *q = (f32 *)(*(char **)(e + 0x18) + ((k + j) % 3) * 8);

@@ -112,7 +112,7 @@ void destroyVehiclePools(void) {
 extern void *memset(void *, int, unsigned long);
 extern double cos(double);
 extern double sin(double);
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern void fn_801BDA70(void);
 extern void fn_801BDA74(int, float *);
 extern int lbl_8055E78C, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A4;
@@ -139,7 +139,7 @@ void fn_801BD808(void) {
     memset(o29, 0, 0x1F0);
     memset(o28, 0, 0x190);
     memset(o27, 0, 0x14);
-    fn_801E9DC4(o27);
+    invalidateIndex(o27);
     z = lbl_80562838;
     {
         float two, eps, hz, m33, m23, m13, m03;
@@ -586,7 +586,7 @@ void fn_801BE400(int index, float *m, float scale)
   }
   while (ctr != 0);
   memset(p4, 0, 0x14);
-  fn_801E9DC4(p4);
+  invalidateIndex(p4);
   vehiclePoolsReady = 1;
 }
 #pragma pop

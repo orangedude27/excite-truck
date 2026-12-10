@@ -745,7 +745,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   extern void *__AXFXGetLfoSinTable_801769CC();
   extern void *getDeitySlot(int);
   extern int fn_801E9E30(void *, void *);
-  extern void fn_801E9DC4(void *);
+  extern void invalidateIndex(void *);
   extern double mslSqrt(float);
   extern float lbl_80561C30;
   extern float lbl_80561C34;
@@ -792,7 +792,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     sp3C[2] += jr[2];
     out[0] = sp3C[0];
     out[1] = sp3C[2];
-    fn_801E9DC4(arg2);
+    invalidateIndex(arg2);
     return;
   }
   veh = getDeitySlot(*((int *) (((char *) arg0) + 0x1F8)));
@@ -824,7 +824,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   query[0] = out[0];
   query[1] = lbl_80561BE0;
   query[2] = out[1];
-  fn_801E9DC4(arg2);
+  invalidateIndex(arg2);
   if (fn_801E9E30(arg2, query) == 0)
   {
     float z0 = lbl_80561BE0;
@@ -840,7 +840,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     }
     out[0] += bd2[0] * z0;
     out[1] += bd2[1] * z0;
-    fn_801E9DC4(arg2);
+    invalidateIndex(arg2);
   }
 }
 void fn_8017E764(void *arg0, int arg1)

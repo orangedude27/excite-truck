@@ -57,7 +57,7 @@ s32 probeContact(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
 s32 resolveGroundSurface(void *, void *, s32, s32, s32, s32);
 extern f32 lbl_80562E2C;
 /* Reset a 16-bit index/value to -1 (the invalid-index sentinel). */
-void fn_801E9DC4(s16 *index) { *index = -1; }
+void invalidateIndex(s16 *index) { *index = -1; }
 
 /* Alternate tail-call entry point for the ground-height query: branches straight
  * to fn_801E9DDC with the caller's registers untouched, so callers pass the same
@@ -80,7 +80,7 @@ void fn_801E9DD8(void) {
    the ground lookup resolveGroundSurface (which resolves the tile under the point and
    interpolates its height) and returns the resulting Y; 0.0f when the query fails.
    outGroundIndex is the caller's optional 16-bit ground-info field, which the
-   lookup clears before sampling (fn_801E9DC4 resets the same field to -1);
+   lookup clears before sampling (invalidateIndex resets the same field to -1);
    fn_801EA0E8 is this query with no field to clear. */
 f32 fn_801E9DDC(void *outGroundIndex, f32 x, f32 z) {
     f32 queryPos[3];

@@ -19,7 +19,7 @@ static inline void MtxMulVec3(f32 *m, f32 *src, f32 *dst) {
 }
 
 extern void fn_80128668(void *);
-extern void fn_801E9DC4(void *);
+extern void invalidateIndex(void *);
 extern s32 lbl_80331C70[16];
 extern f32 lbl_80561B78;
 extern f32 lbl_80561B7C;
@@ -91,7 +91,7 @@ void *fn_80179D08(void *object) {
     *(f32 *)((u8 *)object + 0x64) = zeroF;
     *(f32 *)((u8 *)object + 0x68) = zeroF;
     updateNodeTransform(object);
-    fn_801E9DC4((u8 *)object + 0x6C);
+    invalidateIndex((u8 *)object + 0x6C);
     return object;
 }
 #pragma scheduling on
@@ -115,7 +115,7 @@ void setObjectBlockSize(void *object, s32 blockSize) {
 
 /* Initializes an object state block from a source descriptor: stores source pointer/id, clears counters/flags, sets float fields to defaults (0 or 1), and initializes a subobject at +0x6C. */
 void fn_80179D94(void *arg0, void *arg1) {
-#define InitSubObject_0x6C fn_801E9DC4
+#define InitSubObject_0x6C invalidateIndex
     f32 b;
     f32 a;
     s32 zero;
@@ -183,7 +183,7 @@ check:
     *(s32 *)((u8 *)object + 0xB8) = g; *(s32 *)((u8 *)object + 0xBC) = h;
     *(s32 *)((u8 *)object + 0xC0) = j; *(s32 *)((u8 *)object + 0xC4) = k;
     *(s32 *)((u8 *)object + 0xC8) = l; *(s32 *)((u8 *)object + 0xCC) = m;
-    fn_801E9DC4((u8 *)object + 0x6C);
+    invalidateIndex((u8 *)object + 0x6C);
     return;
 }
 #pragma cplusplus reset
