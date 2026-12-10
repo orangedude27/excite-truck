@@ -1437,8 +1437,21 @@ void fn_80194FC8(void *driver) {
     fn_8013B744(*(int *)((unsigned char *)driver + 0x290));
 }
 
-void fn_80194FD0(AIDriver *o, float *out, float dt)
+#pragma cplusplus on
+extern "C" void fn_80194FD0(AIDriver *o, float *out, float dt)
 {
+  class ControllerObj
+  {
+  public:
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void call(float *, float *, int *);
+  };
+  struct V2
+  {
+    float x;
+    float y;
+  };
   AIConfig *cfg = o->config;
   AIPathSample b2;
   AIPathSample a2;
@@ -1454,17 +1467,14 @@ void fn_80194FD0(AIDriver *o, float *out, float dt)
   float q0_3[2];
   float p1_3[2];
   float p0_3[2];
-  struct V2
-  {
-    float x;
-    float y;
-  } v28;
+  V2 v28;
   float r_2[2];
   float r_3[2];
   float info[2];
-  struct V2 v8;
+  V2 v8;
   float f31;
   float f30;
+  float vb;
   float t;
   float ret;
   float k;
@@ -1475,8 +1485,17 @@ void fn_80194FD0(AIDriver *o, float *out, float dt)
   s0.t = 0.0f;
   advancePathFollower(o->pathFollower, 0, 0, 0, &s0, cfg->lookaheadBase + (cfg->lookaheadScale * o->speed));
   {
-    void *x = P80194FD0(o->pathFollower, 0x2C);
-    ret = ((Fn931AC) fn_801931AC)(x, s0.node, s0.node->next, s0.node->param24 + (s0.t * (s0.node->next->param24 - s0.node->param24)), cfg->lookaheadParam60, cfg->lookaheadParam64, F80194FD0(x, 0x14));
+    void *x;
+    float a;
+    float b;
+    float t0;
+    float d;
+    b = s0.node->next->param24;
+    a = ((AIPathNode * volatile &)s0.node)->param24;
+    x = P80194FD0(o->pathFollower, 0x2C);
+    t0 = s0.t;
+    d = F80194FD0(x, 0x14);
+    ret = ((float (*)(float, float, float, float)) fn_801931AC)(a + (t0 * (b - a)), cfg->lookaheadParam60, cfg->lookaheadParam64, d);
   }
   out[3] = o->speedScale * ret;
   t = out[3] * o->speed;
@@ -1496,37 +1515,62 @@ void fn_80194FD0(AIDriver *o, float *out, float dt)
     advancePathFollower(&o->currFollowerPad[0], p1_2, q1_2, &r_2[1], &b2, f30);
     if ((out + 2) != 0)
     {
+      float temp;
       k = (f31 - o->crossStartTime) / 1.5f;
-      out[2] = (k * (r_2[1] - r_2[0])) + r_2[0];
+      temp = r_2[1];
+      out[2] = (k * (temp - r_2[0])) + r_2[0];
     }
     if (out != 0)
     {
-      k = (f31 - o->crossStartTime) / 1.5f;
-      v8.y = p0_2[1] + (k * (p1_2[1] - p0_2[1]));
-      v8.x = p0_2[0] + (k * (p1_2[0] - p0_2[0]));
+      float x0;
+      float x1;
+      float y0;
+      float y1;
+      float t2;
+      t2 = (f31 - o->crossStartTime) / lbl_805621C0;
+      y1 = p1_2[1];
+      y0 = p0_2[1];
+      x1 = p1_2[0];
+      x0 = p0_2[0];
+      v8.y = y0 + (t2 * (y1 - y0));
+      v8.x = x0 + (t2 * (x1 - x0));
       *((double *) (&v28)) = *((double *) (&v8));
       out[0] = v28.x;
       out[1] = v28.y;
     }
     if (&o->pathSlope != 0)
     {
-      AIPathNode *eb = b2.node;
-      float va;
-      float vb;
-      k = (f31 - o->crossStartTime) / 1.5f;
-      vb = eb->param2C + (b2.t * (eb->next->param2C - eb->param2C));
-      va = a2.node->param2C + (a2.t * (a2.node->next->param2C - a2.node->param2C));
-      o->pathSlope = va + (k * (vb - va));
+      AIPathNode *first = b2.node;
+      AIPathNode *left = first->next;
+      AIPathNode *right = a2.node->next;
+      {
+        float nextA = left->param2C;
+        float baseA = first->param2C;
+        float deltaA = nextA - baseA;
+        float scaleA = b2.t;
+        float baseB, nextB, scaleB, valueA, valueB, fraction;
+        nextB = right->param2C;
+        baseB = ((AIPathNode * volatile &)a2.node)->param2C;
+        scaleB = a2.t;
+        valueA = baseA + (scaleA * deltaA);
+        valueB = baseB + (scaleB * (nextB - baseB));
+        fraction = (f31 - o->crossStartTime) / lbl_805621C0;
+        o->pathSlope = valueB + (fraction * (valueA - valueB));
+      }
     }
   }
-  else
-    if (&o->pathSlope != 0)
+  else if (&o->pathSlope != 0)
   {
     sc.node = 0;
     sc.limit = 0x2710;
     sc.t = 0.0f;
     advancePathFollower(&o->currFollowerPad[0], out, 0, out + 2, &sc, f30);
-    o->pathSlope = sc.node->param2C + ((sc.node->next->param2C - sc.node->param2C) * sc.t);
+    float a;
+    float t;
+    float b = sc.node->next->param2C;
+    a = ((AIPathNode * volatile &)sc.node)->param2C;
+    t = sc.t;
+    o->pathSlope = a + (t * (b - a));
   }
   else
   {
@@ -1545,69 +1589,76 @@ void fn_80194FD0(AIDriver *o, float *out, float dt)
     b3.node = 0;
     b3.limit = 0x2710;
     b3.t = 0.0f;
-    advancePathFollower(&o->prevFollowerPad[0], p0_3, q0_3, &r_3[0], &a3, lbl_805621F0 * f30);
-    advancePathFollower(&o->currFollowerPad[0], p1_3, q1_3, &r_3[1], &b3, lbl_805621F0 * f30);
+    advancePathFollower(&o->prevFollowerPad[0], p0_3, q0_3, &r_3[0], &a3, 0.65f * f30);
+    advancePathFollower(&o->currFollowerPad[0], p1_3, q1_3, &r_3[1], &b3, 0.65f * f30);
     if ((out + 2) != 0)
     {
+      float temp;
       k = (f31 - o->crossStartTime) / 1.5f;
-      out[2] = r_3[0] + (k * (r_3[1] - r_3[0]));
+      temp = r_3[1];
+      out[2] = (k * (temp - r_3[0])) + r_3[0];
     }
   }
   else
   {
-    advancePathFollower(&o->currFollowerPad[0], 0, 0, out + 2, 0, lbl_805621F0 * f30);
+    advancePathFollower(&o->currFollowerPad[0], 0, 0, out + 2, 0, 0.65f * f30);
   }
   out[2] = out[2] * ((Fn94FC8) fn_80194FC8)(o);
   if (o->activeState != 0)
   {
-    float top = lbl_8056217C + o->activeStartTime;
-    float u = (o->currentTime - o->activeStartTime) / (top - o->activeStartTime);
+    float top = 10.0f + o->activeStartTime;
+    float cur = o->currentTime;
+    float u = (cur - o->activeStartTime) / (top - o->activeStartTime);
     float w = 1.0f;
     w = (w < u) ? (w) : (u);
     w = (w > 0.0f) ? (w) : (0.0f);
-    out[2] = out[2] * (1.0f + (w * lbl_805621F4));
+    float scale = lbl_80562144 + (w * lbl_80562140);
+    out[2] = out[2] * (lbl_80562140 + (scale * lbl_805621F4));
   }
   ret = ((Fn948B0) fn_801948B0)(o, 0, dt);
   out[0] = out[0] + (o->rightDirX * ret);
   out[1] = out[1] + (o->rightDirY * ret);
   if (o->aiMode == 3)
   {
-    float top = lbl_805621F8 + o->mode3StartTime;
-    float u = (o->currentTime - o->mode3StartTime) / (top - o->mode3StartTime);
+    float top = 12.0f + o->mode3StartTime;
+    float cur = o->currentTime;
+    float u = (cur - o->mode3StartTime) / (top - o->mode3StartTime);
     float w = 1.0f;
     w = (w < u) ? (w) : (u);
     w = (w > 0.0f) ? (w) : (0.0f);
-    out[2] = out[2] * (1.0f + (w * (-0.3f)));
+    out[2] = out[2] * (1.0f + (w * lbl_805621FC));
   }
   ok = ((s_optionFlags & 1) && (s_optionFlags & 0x20)) ? 1 : 0;
-  if ((ok != 0) && (o->ignoreCarId != (-1)))
+  if (ok != 0)
   {
-    unsigned char *tbl = (unsigned char *) defaultProxer;
-    void *ent = *((void **) ((((*((unsigned char **) (tbl + 0x10))) + (o->carIndex * (*((int *) (tbl + 0xC))))) + (o->ignoreCarId * 4)) + 0x18));
-    if (F80194FD0(ent, 0x18) < 2500.0f)
+    if (o->ignoreCarId != (-1))
     {
-      AIVehicle *veh = (AIVehicle *)getRegisteredObject();
-      fn_80137788(ent, o->carIndex, info);
-      if (info[1] > 0.0f)
+      struct PT { unsigned char pad[0xC]; int stride; unsigned char *base; };
+      PT *tbl = (PT *) defaultProxer;
+      void **row = (void **) (tbl->base + (o->carIndex * tbl->stride) + 0x18);
+      void *ent = row[o->ignoreCarId];
+      if (F80194FD0(ent, 0x18) < 2500.0f)
       {
-        out[0] = veh->pos[0];
-        out[1] = veh->pos[2];
-        out[2] = veh->speed25CC + 22.2222f;
-      }
-      else
-      {
-        float z = veh->speed25CC - lbl_80562160;
-        z = (z > lbl_80562160) ? (z) : (lbl_80562160);
-        out[2] = z;
+        AIVehicle *veh = ((AIVehicle *(*)(int))getRegisteredObject)(o->ignoreCarId);
+        fn_80137788(ent, o->carIndex, info);
+        if (info[1] > 0.0f)
+        {
+          out[0] = veh->pos[0];
+          out[1] = veh->pos[2];
+          out[2] = ((0, veh->speed25CC)) + (80.0f / 3.6f);
+        }
+        else
+        {
+          float z = veh->speed25CC - (16.0f / 3.6f);
+          z = (z > (16.0f / 3.6f)) ? (z) : (16.0f / 3.6f);
+          out[2] = z;
+        }
       }
     }
   }
-  {
-    void ***ctl = (void ***) o->controller;
-    ((void (*)(void *, float *, float *, void *)) (*ctl)[10])(ctl, out, out + 2, &o->flags);
-  }
+  ((ControllerObj *)o->controller)->call(out, out + 2, &o->flags);
 }
-
+#pragma cplusplus reset
 /* Compute a trajectory sample position and offset it by the object's local translation scaled by its current scale. */
 void fn_801955F0(void *obj, float *outPos) {
     float scale;
