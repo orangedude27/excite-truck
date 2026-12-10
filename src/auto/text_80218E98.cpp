@@ -6175,7 +6175,7 @@ extern "C" void fn_80222800(void *resource, s32 x, s32 y, s32 *outX, s32 *outY, 
 }
 #pragma pop
 /* CollisionSpace constructor (image flavor): install the vtable, load the image art
- * by name via gxGetImageArt, and store width/height as floats — the given size when
+    * by name via gxGetImageArt, and store width/height as floats -- the given size when
  * both are positive, otherwise the art's own dimensions. Paired with
  * __dt__14CollisionSpaceFv_80222998, which restores the same vtable. */
 extern "C" void *constructCollisionSpace(void *space, s32 name, s32 width, s32 height) {
