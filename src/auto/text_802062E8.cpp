@@ -928,7 +928,7 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
      * vtable and defaults (radius, position/velocity pointers), ask the sound
      * manager for a voice, register the object with the manager, and cache the
      * voice's initial value. */
-    ObjIface80207218 *voice;
+    SoundVoiceIface *voice;
     float value;
     float radius;
     void *vtable;
@@ -943,11 +943,11 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
     *(char *)((char *)object + 0x64) = 1;
     *(int *)((char *)object + 0x70) = position;
     *(int *)((char *)object + 0x74) = velocity;
-    voice = (ObjIface80207218 *)SoundMgr_playSoundStub(lbl_8055ED80, soundName, soundClass, value);
-    *(ObjIface80207218 **)((char *)object + 0xC) = voice;
+    voice = (SoundVoiceIface *)SoundMgr_playSoundStub(lbl_8055ED80, soundName, soundClass, value);
+    *(SoundVoiceIface **)((char *)object + 0xC) = voice;
     if (voice != 0)
         SoundMgr_registerSoundStub(lbl_8055ED80, object);
-    voice = *(ObjIface80207218 **)((char *)object + 0xC);
+    voice = *(SoundVoiceIface **)((char *)object + 0xC);
     if (voice != 0)
         value = voice->get();
     else
