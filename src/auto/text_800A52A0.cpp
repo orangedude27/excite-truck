@@ -1476,7 +1476,10 @@ extern "C" s32 fn_800A6298(void *object, u16 *outValue) {
 }
 
 #pragma dont_inline on
-/* Run step 0 of this operation: check cancel, invoke target vtable slot 0, report errors, then advance step. */
+/* Step a pending device operation: at step 0, run the operation's target device handler
+   (vtable slot 0 of the object at +4) under the operation's semaphore (+0x14), recording a
+   nonzero result at +0x2C; return 0x14 on semaphore error, 0x15 on handler failure, else
+   advance the step counter (+0xC) and return 0. Called by prepareDevice. */
 extern "C" s32 stepOperation(void *operation) {
     s16 step = *(s16 *)((u8 *)operation + 0xC);
     s32 status;
