@@ -9077,7 +9077,7 @@ extern "C" void fn_80227DE8(void *self) {
     return widget;
 }
 
-extern "C" void *fn_80227F5C(void *obj, s32 shouldFree) {
+extern "C" void *destructTopTabDisplay(void *obj, s32 shouldFree) {
     if (obj != 0) {
         s32 resource0 = *(s32 *)((u8 *)obj + 0x250);
         *(void **)obj = lbl_8033DF30;
