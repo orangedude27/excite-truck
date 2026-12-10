@@ -572,7 +572,7 @@ extern "C" void *lbl_8055DD94;
 extern "C" u32 lbl_8055DD90;
 #define gArenaEnd lbl_8055DD90    /* start + size - 4: high-water mark for bump allocations */
 #define gArenaCursor lbl_8055DD94 /* next free address, rounded up to a 4-byte boundary */
-extern "C" void fn_800C4BD8(s32 *, s32, u32);
+extern "C" void fillMemory(s32 *, s32, u32);
 extern "C" void initDecodeArena(s32, s32);
 extern "C" void *allocFromArena(s32);
 extern "C" u32 lbl_802EEF40[];
@@ -18488,7 +18488,7 @@ extern "C" s32 initAudioStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *p;
     initDecodeArena(arg2, arg3);
     p = (s32 *)allocFromArena(0xED78);
-    ((void (*)(void *, s32, s32))fn_800C4BD8)(p, 0, 0xED78);
+    ((void (*)(void *, s32, s32))fillMemory)(p, 0, 0xED78);
     p[1] = 0;
     p[2] = 0;
     p[3] = 0;
@@ -18910,7 +18910,7 @@ extern "C" void fn_800C4BD0(void *newCursor) {
 
 #pragma optimize_for_size on
 #pragma unroll off
-extern "C" void fn_800C4BD8(s32 *p, s32 value, u32 size) {
+extern "C" void fillMemory(s32 *p, s32 value, u32 size) {
     u8 *b = (u8 *)p;
     u32 blocks;
     u32 blocks2;

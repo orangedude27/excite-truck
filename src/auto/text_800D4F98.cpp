@@ -522,7 +522,7 @@ extern "C" void *lbl_8055DD94;
 extern "C" u32 lbl_8055DD90;
 #define gArenaEnd lbl_8055DD90    /* start + size - 4: high-water mark for bump allocations */
 #define gArenaCursor lbl_8055DD94 /* next free address, rounded up to a 4-byte boundary */
-extern "C" void fn_800C4BD8(s32 *, s32, u32);
+extern "C" void fillMemory(s32 *, s32, u32);
 extern "C" void initDecodeArena(s32, s32);
 extern "C" void *allocFromArena(s32);
 extern "C" u32 lbl_802EEF40[];
@@ -3323,7 +3323,7 @@ extern "C" void fn_800C4BD0(void *newCursor);
 
 #pragma optimize_for_size on
 #pragma unroll off
-extern "C" void fn_800C4BD8(s32 *p, s32 value, u32 size);
+extern "C" void fillMemory(s32 *p, s32 value, u32 size);
 
 #pragma unroll reset
 #pragma optimize_for_size reset
