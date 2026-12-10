@@ -58,27 +58,28 @@ typedef struct MRollPlayerSlot {
 } MRollPlayerSlot;
 
 #pragma scheduling invalid_target
-/* Looks up the nth active player-info slot in g_MRollPlayerSlots and returns
- * its stored fields (and id); aborts on a bad index. */
-/* Looks up the nth active player-info slot in g_MRollPlayerSlots and returns its stored fields (and id); aborts on a bad index. */ void MRoll_getPlayerInfo(s32 playerIndex, s32 *outField2, s32 *outField3, s32 *outId) {
-    register s32 *cursor = (s32 *)gMRollPlayerSlots; /* g_MRollPlayerSlots */
+/* Looks up the nth active player-info slot in gMRollPlayerSlots and writes its
+ * field2/field3/id through the given out pointers (a null pointer skips that field);
+ * panics if fewer than playerIndex + 1 slots are active. */
+void MRoll_getPlayerInfo(s32 playerIndex, s32 *outField2, s32 *outField3, s32 *outId) {
+    register MRollPlayerSlot *slot = (MRollPlayerSlot *)gMRollPlayerSlots;
     register s32 activeCount = 0;
     register s32 slotIndex = 0;
-    for (; slotIndex < 2; cursor += 4, slotIndex++) {
-        if (cursor[0] < 0) continue;
+    for (; slotIndex < 2; slot++, slotIndex++) {
+        if (slot->id < 0) continue;
         if (activeCount == playerIndex) {
             if (outField2 != 0) {
-                register s32 *table = (s32 *)gMRollPlayerSlots;
-                table += slotIndex * 4;
-                *outField2 = table[2];
+                register MRollPlayerSlot *table = (MRollPlayerSlot *)gMRollPlayerSlots;
+                table += slotIndex;
+                *outField2 = table->field2;
             }
             if (outField3 != 0) {
-                register s32 *table = (s32 *)gMRollPlayerSlots;
-                table += slotIndex * 4;
-                *outField3 = table[3];
+                register MRollPlayerSlot *table = (MRollPlayerSlot *)gMRollPlayerSlots;
+                table += slotIndex;
+                *outField3 = table->field3;
             }
             if (outId != 0)
-                *outId = *(s32 *)((char *)gMRollPlayerSlots + slotIndex * 16);
+                *outId = ((MRollPlayerSlot *)gMRollPlayerSlots)[slotIndex].id;
             return;
         }
         activeCount++;
