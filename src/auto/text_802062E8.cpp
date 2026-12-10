@@ -953,6 +953,7 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
     return object;
 }
 #pragma scheduling on
+/* fn_802072E4 writes its first three arguments through this macro. */
 #define initSoundBase() initSoundBase(arg0, arg1, arg2)
 #define SOUND_DEFAULT_VALUE lbl_805631FC  /* .sdata2: pooled 0.0f, default for sound parameters */
 extern "C" f32 fn_802072DC(void) {
