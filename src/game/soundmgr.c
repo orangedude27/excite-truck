@@ -32,12 +32,16 @@ extern int __cntlzw(unsigned int);
 
 typedef struct SoundMgrObj {
     char pad0[0x10];
-    signed long field_10; /* owning object index (Camera.subject = player truck) */
+    signed long ownerIndex; /* owning object index (Camera.subject = player truck) */
     char pad14[0x30];
-    signed long field_44; /* sound class (SndClass) */
+    signed long sndClass;   /* sound class (SndClass) */
     char pad48[0x20];
-    float field_68;       /* priority score; higher ranks first in the class list */
+    float priorityScore;    /* priority score; higher ranks first in the class list */
 } SoundMgrObj;
+/* temporary bridge while renaming use sites */
+#define field_10 ownerIndex
+#define field_44 sndClass
+#define field_68 priorityScore
 
 typedef struct SoundMgr {
     char pad0[0x8];
