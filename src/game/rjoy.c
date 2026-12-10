@@ -96,7 +96,7 @@ int fn_802E77B8(void) { return 0; }
 #pragma push
 #pragma scheduling invalid_target
 #pragma processor 750
-/* Shapes one Wii Remote tilt/stick axis into the steering value fn_802E7DDC stores
+/* Shapes one Wii Remote tilt/stick axis into the steering value convertControllerInput stores
  * in its input record: the dead-zone response RjoyDeadZoneResponse() is sampled twice, with
  * the axis pushed RJOY_KNEE toward and away from zero, and the two samples averaged,
  * which rounds that response's hard dead-zone corner into a soft knee. The result is
@@ -353,7 +353,7 @@ extern float lbl_8056518C, lbl_80565190, lbl_80565194, lbl_80565198;
 #pragma dont_inline on
 #pragma paired off
 #pragma paired_single off
-void fn_802E7DDC(void *arg0, void * __restrict arg1)
+void convertControllerInput(void *arg0, void * __restrict arg1)
 {
   int temp;
   typedef struct 
@@ -596,7 +596,7 @@ void rjoyPollControllers(void) {
                 record[0x630] = WPADGetDeviceHandle(channel);
                 if (HomeMenu_isActive() == 0)
                     ((void (*)(int, int))RjoyUpdateRumble)(channel, 0x3091);
-                fn_802E7DDC(record, record + 0xC8);
+                convertControllerInput(record, record + 0xC8);
             }
         } else if (record[0xC4] == 0 && record[0] != 0) {
             record[0] = 0;
