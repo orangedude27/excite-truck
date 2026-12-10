@@ -531,7 +531,7 @@ extern "C" void fn_80211F44(void) { fn_80211690(1); }
  * bootstrap. The non-zero argument takes shutdownUISubsystem's full-release path,
  * which also frees the two menu-arrow art sets and the 3x4 table of loaded
  * fonts (a zero argument there only drops two entries of that table). */
-extern "C" void fn_80211F4C(void) { shutdownUISubsystem(1); }
+extern "C" void shutdownUiCompletely(void) { shutdownUISubsystem(1); }
 
 extern "C" int fn_80211F54(void) {
     /* True while the UI subsystem set up by fn_80211690 has no mode active (its mode flag is still 0). */

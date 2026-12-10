@@ -57,7 +57,7 @@ extern void fn_8020CA34(void);
 extern void fn_802063D8(void);
 extern void initSoundSystem(void);
 
-extern void fn_80211F4C(void);
+extern void shutdownUiCompletely(void);
 extern void fn_80211F44(void);
 extern void fn_8021031C(void);
 
@@ -401,7 +401,7 @@ int resolveMenuEntry(const char *menuName)
     fn_802E9878(0);
     fn_802E9874(0);
     fn_802E986C(0);
-    fn_80211F4C();
+    shutdownUiCompletely();
     fn_800218F8();
     fn_8020CA34();
     fn_802789B0();
