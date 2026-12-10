@@ -382,15 +382,30 @@ struct ArtEntry {
 };
 /* Initializes a textured/text entry from property keys: base fields via initBasicTextEntry, width/height via virtual getter (slot 0x24), and UV bounds via fn_801452E0. */
 extern "C" void fillArtEntry(void *outEntry, void *propertySource) {
-    class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual f32 f7(const char *); };
-    V *obj = (V *)propertySource;
+    /* Fills one 0x28-byte "art" entry from a level element's property set: the common
+       id/x/y/justification via initBasicTextEntry, then the "wid"/"hit" pixel size
+       through the vtable slot 0x24 float getter, and the u0/v0/u1/v1 texture UV
+       bounds that fn_801452E0 parses (floats, or "num/den" fractions). */
+    class PropertySet {
+    public:
+        virtual void f0();
+        virtual void f1();
+        virtual void f2();
+        virtual void f3();
+        virtual void f4();
+        virtual void f5();
+        virtual void f6();
+        virtual f32 getFloat(const char *); /* vtable slot 0x24: float property */
+    };
+    ArtEntry *entry = (ArtEntry *)outEntry;
+    PropertySet *props = (PropertySet *)propertySource;
     initBasicTextEntry(outEntry, propertySource);
-    *(f32 *)((u8 *)outEntry + 0x10) = obj->f7((const char *)&keyWid); /* "wid" */
-    *(f32 *)((u8 *)outEntry + 0x14) = obj->f7((const char *)&keyHit); /* "hit" */
-    *(f32 *)((u8 *)outEntry + 0x18) = fn_801452E0(propertySource, (const char *)&keyU0); /* "u0" */
-    *(f32 *)((u8 *)outEntry + 0x20) = fn_801452E0(propertySource, (const char *)&keyU1); /* "u1" */
-    *(f32 *)((u8 *)outEntry + 0x1C) = fn_801452E0(propertySource, (const char *)&keyV0); /* "v0" */
-    *(f32 *)((u8 *)outEntry + 0x24) = fn_801452E0(propertySource, (const char *)&keyV1); /* "v1" */
+    entry->width = props->getFloat((const char *)&keyWid);
+    entry->height = props->getFloat((const char *)&keyHit);
+    entry->u0 = fn_801452E0(propertySource, (const char *)&keyU0);
+    entry->u1 = fn_801452E0(propertySource, (const char *)&keyU1);
+    entry->v0 = fn_801452E0(propertySource, (const char *)&keyV0);
+    entry->v1 = fn_801452E0(propertySource, (const char *)&keyV1);
 }
 
 #pragma push
