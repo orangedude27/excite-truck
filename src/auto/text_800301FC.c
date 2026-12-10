@@ -37,7 +37,7 @@ extern void OSSleepThread(void *);
 extern void AIStopDMA(void);
 extern void __DSPHandler(void *);
 extern volatile u32 AXOutFrameTimeHi;
-extern volatile u32 lbl_8055D77C;
+extern volatile u32 AXOutFrameTimeLo;
 extern volatile u32 lbl_8055D784;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
@@ -1396,7 +1396,7 @@ void fn_80031ED4(void) {
     u64 time;
     if ((s32)AXOutDspState == 0) {
         time = OSGetTime();
-        lbl_8055D77C = (u32)time;
+        AXOutFrameTimeLo = (u32)time;
         AXOutFrameTimeHi = (u32)(time >> 32);
     }
     if (AXOutDspState == 1U) {
@@ -1417,7 +1417,7 @@ extern s32 lbl_8055D770;
 extern s32 lbl_8055D76C;
 extern s32 lbl_8055D760;
 extern volatile u32 AXOutFrameTimeHi;
-extern volatile u32 lbl_8055D77C;
+extern volatile u32 AXOutFrameTimeLo;
 extern volatile u32 lbl_8055D784;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
@@ -1446,7 +1446,7 @@ void fn_80031F9C(void) {
      * AXOutNewFrame() is __AXOutNewFrame(). */
 #define __AXOutDspReady       AXOutDspState
 #define __AXDSPAssertTimeHi   AXOutFrameTimeHi
-#define __AXDSPAssertTimeLo   lbl_8055D77C
+#define __AXDSPAssertTimeLo   AXOutFrameTimeLo
 #define AX_OUT_DSP_IDLE       0U  /* nothing pending */
 #define AX_OUT_DSP_UP         1U  /* DSP task is up: the AI callback runs the frame */
 #define AX_OUT_DSP_W4_TASK    2U  /* task asserted: waiting for the DSP to take it */
