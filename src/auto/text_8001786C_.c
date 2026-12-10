@@ -25,7 +25,7 @@ typedef struct DriverInfo {
 } DriverInfo;
 
 /* One vehicle record (stride 0xA8): the fixed base table lbl_80357960 followed
- * by the ones read from the DAV data (lbl_8055D544). */
+ * by the ones read from the DAV data (sVehicleList). */
 typedef struct VehicleInfo {
     /* 0x00 */ s32 unk_0x00;
     /* 0x04 */ s32 number;         /* unique vehicle number */
