@@ -3574,7 +3574,7 @@ struct EmbeddedTrackEffectAse {
     extern char lbl_8055ACB0; /* "length" */
     extern char lbl_8055ACB8; /* "delay" */
     extern char lbl_8055AD48; /* "effect" */
-    extern int fn_8029F3BC(char *); /* an emitter name's id, -1 when the table has none */
+    extern int findEmitterIdByName(char *); /* an emitter name's id, -1 when the table has none */
 #define TICKS_PER_SECOND 59.94f /* the value files' seconds-to-ticks scale */
     EmbeddedTrackEffectAse *effect = (EmbeddedTrackEffectAse *)arg0;
     ValueTable *table = (ValueTable *)arg1;
@@ -3586,7 +3586,7 @@ struct EmbeddedTrackEffectAse {
     int delayFrames = (int)delayTicks;
     effect->length = lengthFrames;
     effect->delay = delayFrames;
-    int effectId = fn_8029F3BC(table->getEffectName(&lbl_8055AD48, lengthFrames));
+    int effectId = findEmitterIdByName(table->getEffectName(&lbl_8055AD48, lengthFrames));
     effect->effectId = effectId;
     if (effectId < 0) return 0;
     effect->state = TIMED_EFFECT_READY;

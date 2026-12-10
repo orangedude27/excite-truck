@@ -61,7 +61,7 @@ extern int stricmp(const char *, const char *);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 extern int loadParticleEmitter(void);
 extern int getChunkSys(void);
-extern int fn_8029F3BC(unsigned char *);
+extern int findEmitterIdByName(unsigned char *);
 extern char lbl_8034983C[];
 extern char lbl_80349848[];
 extern int gEmitterRecordAllocator[];
@@ -308,7 +308,7 @@ check:
 #pragma push
 #pragma scheduling invalid_target
 /* Look up a 0x24-byte name table entry by case-insensitive string and return its id at +0x20, or -1 if not found. */
-int fn_8029F3BC(unsigned char *name) {
+int findEmitterIdByName(unsigned char *name) {
     unsigned char *entry = lbl_804B7770;
     int index = 0;
     while (index < gEmitterRecordAllocator[1]) {
@@ -352,7 +352,7 @@ copy:
     if ((signed char)c != 0)
         goto decrement;
 lookup:
-    id = fn_8029F3BC(nameBuf);
+    id = findEmitterIdByName(nameBuf);
     table = gEmitterRecordAllocator;
     i = 0;
     offset = 0;
