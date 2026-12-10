@@ -109,7 +109,7 @@ extern void releaseWhiteTextureAndSphereModel(void);
 extern void fn_80245118(void);
 extern void shutdownNandSaveInterface(void);
 extern void InitMenuVideoMode(int);
-extern void fn_802C2B18(void);
+extern void shutdownDrawAndTextureState(void);
 extern void fn_8027DAF4(void);
 extern void fn_80007F40(void);
 extern void shutdownRaceEventSubsystem(void);
@@ -419,7 +419,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownNandSaveInterface();
     shutdownUIRenderer();
     shutdownMusicManager();
-    fn_802C2B18();
+    shutdownDrawAndTextureState();
     fn_80133144();
     ReleaseInitTableResources();
     fn_8000D878();

@@ -94,7 +94,7 @@ extern int GX_IsXFBSet(void);
 extern void InitMenuVideoMode(int);
 extern void gxResetFrameCopyState(int);
 extern void showDriveStatusMessage(void *);
-extern void fn_802C2B18(void);
+extern void shutdownDrawAndTextureState(void);
 #pragma opt_propagation off
 /* Monitors DVD drive and power-button state: handles reset requests, shows drive warnings, tears down graphics on framebuffer loss, and performs final cleanup once the drive is idle. */ void monitorDvdDriveAndPower(void) {
     extern unsigned char lbl_8055FFB4;
@@ -168,7 +168,7 @@ extern void fn_802C2B18(void);
     if (lbl_8055FE48 != 0 && lbl_8055FE3C == 0) {
         Abend_Log(msgBase + 0x240);
         lbl_8055FE48 = 0;
-        fn_802C2B18();
+        shutdownDrawAndTextureState();
     }
     OSEnableInterrupts();
 }

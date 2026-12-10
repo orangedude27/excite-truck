@@ -76,7 +76,7 @@ void InitMenuVideoMode(void) {
 
 /* Tears down the animation streaming buffers, drawlists, joint pool and texture
  * system during global shutdown (paired with the init sequence in InitMenuVideoMode). */
-void fn_802C2B18(void) {
+void shutdownDrawAndTextureState(void) {
     fn_801E69EC();
     DrawList_UnregisterCallbackAndShutdown();
     fn_801E2F68();
