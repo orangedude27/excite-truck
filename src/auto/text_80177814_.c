@@ -1718,121 +1718,100 @@ static int s_fn80179824_vec2[0x1004 / 4];
 #pragma pop
 
 #pragma push
-#pragma dont_inline on
-void *fn_80179824(void) {
-    extern int fn_8026A368();
-    extern void fn_802678E8();
-    extern void fn_801B2D28();
-    extern void populateDamageCarSlots();
-    extern void fn_801B848C();
-    extern void fn_801E1EA4();
-    extern void fn_80176C0C();
+extern int fn_801CF050();
+extern int fn_8026A368(int);
+extern void fn_802678E8(void *, int);
+extern void fillRaceStateSnapshot(void *);
+extern void populateDamageCarSlots(void *);
+extern void fn_801B848C(void *);
+extern void fn_801E1EA4(void *);
+extern void fn_80176C0C(void *, void *);
+#pragma cplusplus on
+extern "C" void *fn_80179824(void) {
     extern int lbl_8055E440;
-    extern float lbl_8055E460;
     extern void *lbl_8055E444;
+    extern float lbl_8055E460;
     extern float lbl_80561B6C;
     extern float sCurrentGameTime;
-    register int *tbl = lbl_80430590;
-    register char *p = (char *)gameStateBlock;
-    char *arg;
-    char *q;
-    int *e;
+    class Element {
+    public:
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5();
+        virtual void v6();
+        virtual void v7();
+        virtual void v8(void *);
+    };
+    struct CarSlot {
+        char pad0[0x6c];
+        int f6c;
+        int f70;
+        char pad74[0xe0 - 0x74];
+    };
+    struct GameState {
+        float time;
+        CarSlot cars[4];
+        StateSub16 sub384;
+        int count394;
+        int step398;
+        char pad39c[0x57c - 0x39c];
+        StateSub20 sub57c;
+        char pad590[0xdb4 - 0x590];
+        float weights[75];
+        char dataEe0[0x1ee4 - 0xee0];
+        char data1ee4[0x2ee8 - 0x1ee4];
+        char racerBlock[4];
+    };
+    GameState *p = (GameState *)gameStateBlock;
+    void *arg;
     int k, i;
-    *(int *)(p + 0x398) = lbl_8055E448;
-    arg = p + 0x2ee8;
-    *(int *)(p + 0x394) = lbl_8055E440;
-    *(int *)(p + 0x388) = tbl[1];
-    *(int *)(p + 0x384) = tbl[0];
-    *(int *)(p + 0x38c) = tbl[2];
-    *(int *)(p + 0x390) = tbl[3];
-    if (fn_801CF050(&lbl_80430590[0]) == 0 || (int)fn_801781C0(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
-        *(int *)(p + 0x394) = 1;
+
+    p->step398 = lbl_8055E448;
+    arg = p->racerBlock;
+    p->count394 = lbl_8055E440;
+    p->sub384 = s_fn80179824_sub0;
+    if (fn_801CF050() == 0 || ((int (*)(int))fn_801781C0)(fn_8026A368(0)) != 0 || isReplayMode() != 0) {
+        p->count394 = 1;
     }
-    lbl_8055E444 = *(void **)(p + 0x394);
-    q = p + 4;
-    e = tbl + 4;
-    for (i = 0; i < lbl_8055E440; i++, q += 0xe0) {
-        fn_802678E8(q, i);
-        *(int *)(q + 0x70) = e[0];
-        *(int *)(q + 0x6c) = e[1];
-        e += 2;
+    lbl_8055E444 = (void *)p->count394;
+    for (i = 0; i < lbl_8055E440; i++) {
+        CarSlot *car = &p->cars[i];
+        fn_802678E8(car, i);
+        car->f70 = s_fn80179824_events[i][0];
+        car->f6c = s_fn80179824_events[i][1];
     }
     fn_80206550((int)lbl_8055E444);
     {
         float scale;
         float bottom;
         float top;
-        float center;
         float diff;
+        float center;
         top = lbl_8055E460;
         bottom = lbl_80561B6C;
         scale = lbl_80561B60;
-        center = sCurrentGameTime;
         diff = top - bottom;
-        *(float *)p = center + scale * diff;
+        center = sCurrentGameTime;
+        scale *= diff;
+        p->time = scale + center;
     }
     for (k = 0; k < registeredElementCount; k++) {
-        void **o = ((void ***)registeredElements)[k];
-        ((void (*)(void *, void *))(((void **)*o)[10]))(o, arg);
+        ((Element *)registeredElements[k])->v8(arg);
     }
-    fn_801B2D28(p);
+    fillRaceStateSnapshot(p);
     populateDamageCarSlots(p);
     fn_801B848C(p);
-    {
-        int *t = tbl + 12;
-        *(int *)(p + 0x57c) = t[0];
-        *(int *)(p + 0x580) = t[1];
-        *(float *)(p + 0x584) = ((float *)t)[2];
-        *(float *)(p + 0x588) = ((float *)t)[3];
-        *(float *)(p + 0x58c) = ((float *)t)[4];
-        fn_801E1EA4(p, t);
+    p->sub57c = s_fn80179824_sub30;
+    fn_801E1EA4(p);
+    for (i = 0; i < 75; i++) {
+        p->weights[i] = s_fn80179824_weights[i];
     }
-    {
-        float *s = (float *)(tbl + 17);
-        char *dst = p;
-        int idx = 0;
-        int n;
-        for (n = 0; n < 3; n++) {
-            idx += 0x18;
-            *(float *)(dst + 0xdb4) = s[0];
-            *(float *)(dst + 0xdb8) = s[1];
-            *(float *)(dst + 0xdbc) = s[2];
-            *(float *)(dst + 0xdc0) = s[3];
-            *(float *)(dst + 0xdc4) = s[4];
-            *(float *)(dst + 0xdc8) = s[5];
-            *(float *)(dst + 0xdcc) = s[6];
-            *(float *)(dst + 0xdd0) = s[7];
-            *(float *)(dst + 0xdd4) = s[8];
-            *(float *)(dst + 0xdd8) = s[9];
-            *(float *)(dst + 0xddc) = s[10];
-            *(float *)(dst + 0xde0) = s[11];
-            *(float *)(dst + 0xde4) = s[12];
-            *(float *)(dst + 0xde8) = s[13];
-            *(float *)(dst + 0xdec) = s[14];
-            *(float *)(dst + 0xdf0) = s[15];
-            *(float *)(dst + 0xdf4) = s[16];
-            *(float *)(dst + 0xdf8) = s[17];
-            *(float *)(dst + 0xdfc) = s[18];
-            *(float *)(dst + 0xe00) = s[19];
-            *(float *)(dst + 0xe04) = s[20];
-            *(float *)(dst + 0xe08) = s[21];
-            *(float *)(dst + 0xe0c) = s[22];
-            *(float *)(dst + 0xe10) = s[23];
-            s += 0x18;
-            dst += 0x60;
-        }
-        {
-            int off = idx * 4;
-            char *dp = p + off;
-            char *sp = (char *)(tbl + 17) + off;
-            *(float *)(dp + 0xdb4) = *(float *)sp;
-            *(float *)(dp + 0xdb8) = *(float *)(sp + 4);
-            *(float *)(dp + 0xdbc) = *(float *)(sp + 8);
-        }
-    }
-    fn_80176C0C(p + 0xee0, tbl + 0xb8);
-    fn_80176C0C(p + 0x1ee4, tbl + 0x4b9);
-    tbl[0x4b9] = 0;
+    fn_80176C0C(p->dataEe0, s_fn80179824_vec1);
+    fn_80176C0C(p->data1ee4, s_fn80179824_vec2);
+    s_fn80179824_vec2[0] = 0;
     return p;
 }
 #pragma pop
