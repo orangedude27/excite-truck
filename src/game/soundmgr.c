@@ -606,15 +606,15 @@ extern "C" signed long fn_8020815C(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw off
 /* Comparator for insertion-sorting positional sounds: returns nonzero when lhs ranks ahead of rhs by priority score (field_68). ENGINE/TIRESQUEAL voices of the same class owned by the camera's subject (the player's truck) are ranked first. */ extern "C" signed long SoundMgr_comparePriority(SoundMgrObj* lhsObj, SoundMgrObj* rhsObj) {
-    float rhsScore = rhsObj->field_68;
-    float lhsScore = lhsObj->field_68;
+    float rhsScore = rhsObj->priorityScore;
+    float lhsScore = lhsObj->priorityScore;
     unsigned long lhsHigherScore = lhsScore > rhsScore;
-    signed long sndClass = lhsObj->field_44;
+    signed long sndClass = lhsObj->sndClass;
 
-    if (sndClass == rhsObj->field_44 && (unsigned long)(sndClass - 3) <= 1) {
+    if (sndClass == rhsObj->sndClass && (unsigned long)(sndClass - 3) <= 1) {
         signed long subjectIdx = getCameraSubject(0);
-        signed long rhsOwnedBySubject = subjectIdx == rhsObj->field_10;
-        return subjectIdx == lhsObj->field_10 || (!rhsOwnedBySubject && lhsHigherScore);
+        signed long rhsOwnedBySubject = subjectIdx == rhsObj->ownerIndex;
+        return subjectIdx == lhsObj->ownerIndex || (!rhsOwnedBySubject && lhsHigherScore);
     }
     return lhsHigherScore;
 }
