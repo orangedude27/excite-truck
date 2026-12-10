@@ -791,8 +791,8 @@ void fn_801B42D0(void *owner) {
     *(s32 *)((u8 *)owner + 0x5BC) = 0;
 }
 #pragma pop
-/* Clear the 16 recent-collision records at +0x31C: object, key, and play time (-5.0f = never). */
-/* Clear the 16 recent-collision records at collisionManager+0x31C: object, key, and play time (-5.0f = never). */ void resetCollisionSoundHistory(void *collisionManager) {
+/* Clear the 16 recent-collision records at collisionManager+0x31C: object, key, and play time (-5.0f = never). */
+void resetCollisionSoundHistory(void *collisionManager) {
     struct CollisionRecord {
         s32 object;
         s32 key;
