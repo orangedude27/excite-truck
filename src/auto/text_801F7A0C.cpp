@@ -936,7 +936,7 @@ extern "C" void *fn_801F861C(void) {
 #define OBS_KEY_DEFAULT_PROPS (base + 0x154)  /* "default_properties" */
 
 /* The obstacle's option word, at +0x190 of the object. */
-#define OBS_OPT_FACING_TEST   0x1   /* turn to face the camera (fn_801FB354) */
+#define OBS_OPT_FACING_TEST   0x1   /* turn to face the camera (drawObstacleInstance) */
 #define OBS_OPT_NOT_FLOATER   0x4   /* its "type" is neither "floater" nor "gfx" (fn_801F88F4) */
 #define OBS_OPT_FACING_X      0x20  /* "facing_x_test" */
 #define OBS_OPT_FABRIC        0x40  /* "fabric": cloth, with its effect name at +0x194 */
@@ -2786,7 +2786,7 @@ extern "C" void reflectPlacementOnLoad(void *obj, void *placement, void *source)
 }
 
 #pragma use_lmw_stmw off
-extern "C" void fn_801FB354(void *__restrict model, void *matrix) {
+extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
     /* Pick model draw flags: when facing checks are enabled, test the object's
        position against its facing direction relative to the camera to mark it
        behind (0x10) or in front (0x20), then submit the draw with those flags. */
