@@ -2438,14 +2438,14 @@ extern "C" void fn_8021BD48(void *widget, s32 textStyle) {
 #undef DrawFormattedText
 }
 
-/* Text readout widget (0x2B4 bytes), built by fn_8021CEEC (vtable lbl_8033ECB8,
+/* Text readout widget (0x2B4 bytes), built by constructIntTextReadout (vtable lbl_8033ECB8,
  * UI layout node type 7, alloc tag lbl_8033CAE8 + 0x44C) and by constructFloatTextReadout
  * (vtable lbl_8033EF68).  The base widget (constructUiWidgetBase / constructMenuTextWidget) keeps its box
  * at +0x04/+0x08 (left/top) and +0x10, the values it watches at +0x30 (stride 0x10,
  * count +0x230, added by addWidgetNotifyData), a text scroll offset at +0x244/+0x248, a draw
  * style at +0x250 and a redraw request at +0x234.  This class adds the readout
  * itself: the value to show, the sprintf format to print it with, the scale/offset
- * that turn the value into the shown number, and the text.  fn_8021CEEC's class
+ * that turn the value into the shown number, and the text.  constructIntTextReadout's class
  * reads the watched value as an s32 and prints it rounded to the nearest whole,
  * constructFloatTextReadout's reads it as an f32 and prints the raw value beside it. */
 struct TextReadoutWidget {
@@ -3176,7 +3176,7 @@ extern "C" void fn_8021CEAC(void *self) {
 extern char lbl_8033ECB8[];
 extern "C" void fn_8021CF9C(void *);
 // Initialize a UI text/value object: run base setup, install vtable/fields, store source data, then refresh display.
-extern "C" void *fn_8021CEEC(void *object, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y) {
+extern "C" void *constructIntTextReadout(void *object, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y) {
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, arg1, arg2, 0, arg5, 0, 0);
     *(s32 *)((u8 *)object + 0x25C) = arg3;
     *(void **)object = lbl_8033ECB8;
