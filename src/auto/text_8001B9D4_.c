@@ -1383,7 +1383,7 @@ void fn_8001D484(void *entries, s32 count, s32 (*transform)(s32), s32 unused) {
 /* Apply a pointer-relocation callback to record pointers in the statistics buffer
  * (lbl_8055D5CC): fix up all entries in each of the four per-slot tables and
  * their associated record blocks, then the shared trailing block at +0x36B10. */
-void fn_8001D528(void *arg0) {
+void relocateStatRecordPointers(void *arg0) {
     s32 slotOffset;
     u8 *entryPtr;
     s32 slotIndex;
@@ -1411,17 +1411,17 @@ loop_outer_528:
 }
 #pragma scheduling reset
 extern s32 fn_8001D464(s32);
-extern void fn_8001D528(void *);
-/* Relocate the statistics record pointers after the "Stat" section is read from the memory card: add the string archive's base address to every saved offset (fn_8001D528 applies fn_8001D464). */
+extern void relocateStatRecordPointers(void *);
+/* Relocate the statistics record pointers after the "Stat" section is read from the memory card: add the string archive's base address to every saved offset (relocateStatRecordPointers applies fn_8001D464). */
 void fn_8001D5D8(void) {
-    fn_8001D528(fn_8001D464);
+    relocateStatRecordPointers(fn_8001D464);
 }
 
 extern s32 fn_8001D474(s32);
 /* Before writing the Stat section to the memory card, subtract the string
    archive base from every stored record pointer, turning pointers into offsets. */
 void fn_8001D5E4(void) {
-#define sApplyFixupToSlots fn_8001D528
+#define sApplyFixupToSlots relocateStatRecordPointers
 #define sPointerToArchiveOffset fn_8001D474
     sApplyFixupToSlots(sPointerToArchiveOffset);
 #undef sPointerToArchiveOffset
