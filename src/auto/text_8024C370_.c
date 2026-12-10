@@ -81,7 +81,7 @@ void *fn_8024C3FC(void *object, int deleteFlag) {
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 __declspec(section ".sdata") extern char lbl_8055C018[];
-void fn_8024C464(void) {
+void refreshIdentSlotDisplay(void) {
     /* Refresh per-slot name/state arrays from slot info and the currently selected slot. */
     char *nameBuf = lbl_80498A00;
     int *stateBuf = lbl_80498A48;
@@ -112,7 +112,7 @@ void fn_8024C464(void) {
 int fn_8024C524(void) {
     fn_802E712C();
     fn_802E6CA8();
-    fn_8024C464();
+    refreshIdentSlotDisplay();
     return 0;
 }
 #pragma dont_inline reset
@@ -128,7 +128,7 @@ int fn_80215214(void *, void *, int);
 int fn_8024C550(void) {
     /* Menu "save" action: write the save image to the memory card, then rebuild the per-slot name/state arrays shown in the menu. */
     writeMemCardSaveImage();
-    fn_8024C464();
+    refreshIdentSlotDisplay();
     return 0;
 }
 #pragma scheduling 603
@@ -148,7 +148,7 @@ int fn_8024C578(int slot) {
             fn_8000DA80();
             fn_8000DA1C(&s);
             writeMemCardSaveImage();
-            fn_8024C464();
+            refreshIdentSlotDisplay();
             result = 1;
         } else {
             result = 0;
@@ -157,7 +157,7 @@ int fn_8024C578(int slot) {
         /* lbl_8055F2C4: pointer to the selected slot's name within lbl_80498A00 (0x12 bytes per slot). */
         lbl_8055F2C4 = (int)(lbl_80498A00 + slot * 0x12);
         selectIdentSlot(slot);
-        fn_8024C464();
+        refreshIdentSlotDisplay();
         result = 1;
     }
     return result;
@@ -336,7 +336,7 @@ unsigned int fn_8024C768(void)
   args[3] = *((volatile int *) (((char *) lbl_802FA538) + 0xC));
   args[4] = *((volatile int *) (((char *) lbl_802FA538) + 0x10));
   args[1] = (int) (&args[5]);
-  ((void (*)(char *, int, int, int, char *, char *, int, int)) fn_8024C464)(lbl_8055B860, 6, 5, 4, (base + 0x60) + 0xC, (base + 0x18) + 0x36, 0x1B, 2);
+  ((void (*)(char *, int, int, int, char *, char *, int, int)) refreshIdentSlotDisplay)(lbl_8055B860, 6, 5, 4, (base + 0x60) + 0xC, (base + 0x18) + 0x36, 0x1B, 2);
   if (((signed char) lbl_8055F2CA) == 0)
   {
     lbl_8055F2CC = 1;
