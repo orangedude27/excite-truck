@@ -114,7 +114,7 @@ struct NamedItemTable80145FEC {
 
 extern "C" f32 lbl_805615F0;
 extern "C" f32 lbl_8055D020;
-extern "C" s32 fn_80144F40(const char *text, void *table) {
+extern "C" s32 matchStringFlags(const char *text, void *table) {
     /* Returns the bitwise OR of each table entry's flags whose pattern string
        appears anywhere in text. The table is terminated by an entry with a
        null pattern pointer. */
@@ -464,7 +464,7 @@ extern "C" void fillExtendedTextEntry(void *outEntry, void *propertySource) {
     TextEntry *entry = (TextEntry *)outEntry;
     PropertySet *props = (PropertySet *)propertySource;
     initBasicTextEntry(outEntry, propertySource);
-    entry->styleFlags = fn_80144F40(props->getString(keyJust), (void *)(strings + 0x10)); /* "just" */
+    entry->styleFlags = matchStringFlags(props->getString(keyJust), (void *)(strings + 0x10)); /* "just" */
     entry->scale = props->getFloat(keyScale); /* "scale" */
     entry->color = fn_801454E8(propertySource, keyColor); /* "color" */
     entry->nameRef = props->compareStrings(strings + 0x5C, strings + 0x70); /* "default_text" vs "XXX BADTEXT XXX" */
