@@ -303,7 +303,7 @@ extern "C" void fn_801308F8(char *, s32, s32);
 extern "C" void setUiText(void *, const char *, ...);
 extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
-extern "C" s32 fn_801609C4(s32);
+extern "C" s32 getGradeRank(s32);
 extern "C" s32 fn_80160A90(void);
 extern "C" s32 fn_800167F4(s32);
 extern "C" s32 fn_80204CF0(void);
@@ -365,7 +365,7 @@ extern "C" u32 lbl_80558D00;
         colorRow = *(volatile s32 *)((u8 *)pane + 0x18);
         drawArtPanel(layout->select(strings + 0x1CC /* "score_star_art" */),
                     colorRow, texHandle);
-        fn_801609C4(score);
+        getGradeRank(score);
         pane = (PaneData *)layout->getPane((const char *)&lbl_80558D00 /* "score" */);
         if (pane != 0) {
             s32 tempW8;
@@ -590,7 +590,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
     u32 color;
     f32 t;
 
-    value = fn_801609C4(slotId);
+    value = getGradeRank(slotId);
     if (GetRacerCount() == 2) {
         layout = (PaneContainer *)betalyt2Layout;
     } else {

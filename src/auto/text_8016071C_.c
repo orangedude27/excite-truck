@@ -183,7 +183,7 @@ int getStatTableValue(int index) {
 #pragma dont_inline off
 
 /* Returns a rank index for value using the active handler if present, otherwise scans the 5-entry bounds table. */
-int fn_801609C4(int value) {
+int getGradeRank(int value) {
     int index;
     int *boundPtr;
     if (activeGradeHandler != 0)

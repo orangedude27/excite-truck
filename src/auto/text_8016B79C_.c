@@ -65,7 +65,7 @@ extern s32 gRingChallengeMaster;
 extern s32 isChallengeTaskActive(void);
 extern s32 isArenaEventActive(void);
 extern u8 *getLocalizedText(const char *);
-extern s32 fn_801609C4(s32);
+extern s32 getGradeRank(s32);
 int operatorNewArray(int, int);
 extern char lbl_80330B7C[];
 extern char lbl_80330B8C[];
@@ -392,7 +392,7 @@ typedef struct CrushRoundState8016B964 {
     }
     formatGroupedInt(round->totalText, 0x14, totalScore);
     formatGroupedInt(round->scoreText, 0x14, totalScore - timeBonus);
-    if (fn_801609C4(totalScore) != -1) {
+    if (getGradeRank(totalScore) != -1) {
         /* the grade for this score, as the ranking helper left it */
         rankText = __AXGetStackHead();
         rankDst = (u8 *)round->rankText; rankRoom = 0xA;
@@ -2919,7 +2919,7 @@ extern "C" s32 fn_80141FA0(void);
 extern "C" void fn_80142B60(s32);
 extern "C" void fn_80144C54(s32);
 extern "C" s32 fn_8015A404(s32);
-extern "C" s32 fn_801609C4(s32);
+extern "C" s32 getGradeRank(s32);
 extern "C" s32 isChallengeTaskActive(void);
 extern "C" s32 activateNearbyRecords(void);
 extern "C" s32 countGroupEntriesPassed(void *, s32);
@@ -3239,7 +3239,7 @@ loop_80:
                 }
                 temp_f0 = (*(f32 *)((char *)(p) + 0x38));
                 temp_r23_3 = (*(s32 *)((char *)(p) + 0x60));
-                fn_801CB5DC(var_r26, temp_r23_3 + (s32) temp_f0, fn_801609C4(temp_r23_3 + (s32) temp_f0));
+                fn_801CB5DC(var_r26, temp_r23_3 + (s32) temp_f0, getGradeRank(temp_r23_3 + (s32) temp_f0));
                 fn_801CB648(var_r26, 1, (*(f32 *)((char *)(p) + 0x38)));
                 (*(u8 *)((char *)(p) + 0x9C)) = 0U;
             }

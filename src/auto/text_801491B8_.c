@@ -42,7 +42,7 @@ extern void fn_802ADFF4(s32, s32);
 extern void fn_802AE02C(s32, s32);
 extern void fn_802AE0B8(s32, s32);
 extern void advanceAnimPlayer(s32);
-extern s32 fn_801609C4(s32);
+extern s32 getGradeRank(s32);
 extern s32 boundedSprintf(void *, s32, ...);
 extern void Abend_Log(void *, ...);
 extern void resetAnimPlayer(void *);
@@ -612,7 +612,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
         boundedSprintf(self + 0x225, 0x14, value != 0 ? lbl_80559F04 : lbl_80559F08, value);
     }
     {
-        s32 value = fn_801609C4(valueDelta);
+        s32 value = getGradeRank(valueDelta);
         if (value != -1) StrCopyN80149658(self + 0x81, __AXGetStackHead(value), 10);
         else StrCopyN80149658(self + 0x81, lbl_80559F0C, 10);
     }
@@ -724,7 +724,7 @@ extern "C" void fn_80149CEC(void *state, const void *owner) {
 #pragma pop
 #pragma dont_inline reset
 extern f32 fn_80149F00(void *, void *);
-extern s32 fn_801609C4(s32);
+extern s32 getGradeRank(s32);
 /* Update a sound-debug readout: derive a phase index from the sound's frame, pick the frame/voice value, flag a voice sub-object on change, and store the extent and its band. */ void updateSoundDebugReadout(void *state, void *sound, s32 arg2) {
     /* Update a sound-debug readout: derive a phase index from the sound's frame, pick the
        frame/voice value (live rate when more than one player, otherwise a table lookup),
@@ -779,7 +779,7 @@ extern s32 fn_801609C4(s32);
     }
     *(int *)((char *)state + 0x24) = words[0] + words[8];
     *(int *)((char *)state + 0x1C) = (int)extent;
-    *(int *)((char *)state + 0x30) = fn_801609C4(*(int *)((char *)state + 0x24));
+    *(int *)((char *)state + 0x30) = getGradeRank(*(int *)((char *)state + 0x24));
 }
 
 #define SOUND_DBG_ZERO lbl_80561648 /* 0.0f, the shared sound-debug zero constant */
@@ -1240,7 +1240,7 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     if (frame >= lbl_80561648) frame = lbl_8056163C + frame;
     else frame = frame - lbl_8056163C;
     frameIndex = (s32)frame;
-    value = fn_801609C4(frameIndex);
+    value = getGradeRank(frameIndex);
     status = isChallengeTaskActive();
     if (status == 0 && lbl_8055E4D0 > 1 &&
         frameIndex > *(s32 *)((u8 *)arg0 + 0x24) &&
@@ -3513,7 +3513,7 @@ void fn_80150BDC(void *arg0) {
                     if (*(u8 *)(r28 + 0xA0) == 0) fn_8014DB94(r28);
                 } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
                     played = 1;
-                    if (fn_801609C4((s32)*(f32 *)(r28 + 0x14)) == 0 && *(u8 *)(b + 0x8F4) != 0) {
+                    if (getGradeRank((s32)*(f32 *)(r28 + 0x14)) == 0 && *(u8 *)(b + 0x8F4) != 0) {
                         fn_801688B4(1);
                         *(s8 *)(r31p + 0x8F8) = 1;
                     }

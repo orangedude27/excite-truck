@@ -531,7 +531,7 @@ int fn_80131318();                              /* extern */
 void boundedSprintf(void *, int, void *, float); /* extern */
 void buildMessageEntry(void **, int, int, char *, double, ...);
 void hudSetEntryText(void *, const char *, ...);
-int fn_801609C4(int);                               /* extern */
+int getGradeRank(int);                               /* extern */
 /* fn_802ADFF4/fn_802AE02C/fn_802AE0B8 (ArtAnimManager start/pause/resume) are
    declared where they are used, with their real (manager, cue) signature. */
 void advanceAnimPlayer(void *);                           /* extern */
@@ -686,7 +686,7 @@ extern void fn_801CB648(int, int, float);
         }
         formatGroupedInt(round->totalText, 0x14, totalScore);
         formatGroupedInt(round->scoreText, 0x14, totalScore - timeBonus);
-        if (fn_801609C4(totalScore) != -1) {
+        if (getGradeRank(totalScore) != -1) {
             rankText = __AXGetStackHead();
             rankDst = (unsigned char *) round->rankText;
             rankRoom = 0xA;
@@ -1264,7 +1264,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                         }
                         if (*(unsigned char *)(e + 1) != 0) {
                             fn_801CB5DC(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
-                                        fn_801609C4(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
+                                        getGradeRank(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
                             fn_801CB648(i, 1, (float)*(int *)(e + 4));
                         }
                     }
@@ -1364,7 +1364,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                     }
                     if (*(unsigned char *)(e + 1) != 0) {
                         fn_801CB5DC(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
-                                    fn_801609C4(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
+                                    getGradeRank(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
                         fn_801CB648(i, 1, (float)*(int *)(e + 4));
                     }
                 }

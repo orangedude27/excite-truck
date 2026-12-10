@@ -532,7 +532,7 @@ extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" void initLocalizedMessage(void *, void *);
 extern "C" void fn_80131318(void *);
-extern "C" int fn_801609C4(s32);
+extern "C" int getGradeRank(s32);
 extern "C" char *__AXGetStackHead(void);
 extern "C" void fn_802ADFF4(s32, s32);
 extern "C" void fn_802AE02C(s32, s32);
@@ -2671,7 +2671,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define formatTimeMMSS formatTime
 #define loadMessage initLocalizedMessage
 #define refreshMessage fn_80131318
-#define rankIndexForScore fn_801609C4
+#define rankIndexForScore getGradeRank
 #define animStart fn_802ADFF4
 #define animPause fn_802AE02C
 #define animResume fn_802AE0B8
@@ -3104,7 +3104,7 @@ extern "C" void fn_80141574(char *arg0) {
                         *(s32 *)(e + 0x114) = v;
                         s32 tot = *(s32 *)(e + 0x10C) + v;
                         *(s32 *)(e + 0x10C) = tot;
-                        fn_801CB5DC(i, tot, fn_801609C4(tot));
+                        fn_801CB5DC(i, tot, getGradeRank(tot));
                         fn_801CB648(i, 1, *(f32 *)(e + 0x108));
                         if (*(u8 *)(e + 0x118) != 0)
                             fn_80141C84(self, i);
