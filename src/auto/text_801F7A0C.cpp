@@ -91,7 +91,7 @@ extern void *staticGobListDrawLast;
 __declspec(section ".sdata") extern char lbl_8055B398[];
 __declspec(section ".sdata") extern char lbl_8055B3A0[];
 extern u8 lbl_8033B588[];
-extern const float lbl_80562FF0;
+extern const float gZero;
 extern "C" void *mrModelCreateFromPath(void *, int, int);
 extern "C" void *DrawList_getGlobalDrawDirection(void);
 extern "C" void fn_8029798C(void *, void *, u32, f32, f32);
@@ -211,7 +211,7 @@ struct FIter60 {
 };
 
 extern u8 lbl_8033B468[];
-extern const f32 lbl_80562FF0;
+extern const f32 gZero;
 extern const f32 lbl_80563000;
 extern "C" void *memset(void *, s32, u32);
 
@@ -373,7 +373,7 @@ extern const f32 lbl_80562FF4;
 extern "C" void fn_801F7A14(void *basis) {
     f32 cross[3];
     ((void (*)(void *, void *, void *))PSVECCrossProduct)(basis, (u8 *)basis + 0xC, cross);
-    if (PSVECDotProduct(cross, (f32 *)((u8 *)basis + 0x18)) < lbl_80562FF0) {
+    if (PSVECDotProduct(cross, (f32 *)((u8 *)basis + 0x18)) < gZero) {
         ((f32 *)basis)[0] *= lbl_80562FF4;
         ((f32 *)basis)[1] *= lbl_80562FF4;
         ((f32 *)basis)[2] *= lbl_80562FF4;
@@ -524,7 +524,7 @@ extern "C" void fn_801F7E20(void *arg0, void *arg1) {
         *(f32 *)(obj + 0x28) = value;
         MRModel_ReleaseResource(temp);
     } else {
-        *(f32 *)(obj + 0x28) = lbl_80562FF0;
+        *(f32 *)(obj + 0x28) = gZero;
     }
     *(f32 *)(obj + 0x28) =
         ((F7E20VTable *)arg0)->apply(lbl_8033AFDC, *(f32 *)(obj + 0x28));
@@ -575,7 +575,7 @@ extern "C" s32 buildPlacementMatrix(void *placement, void *node, s32 parentTrans
         fn_801F7B10(placement, (void *)localFrame, (s32)&lbl_8055B2A0); /* "frame64" */
     } else {
         /* No local frame: the identity 3x4 matrix, one on the diagonal. */
-        f32 zero = lbl_80562FF0;
+        f32 zero = gZero;
         f32 one = lbl_80562FFC;
         volatile f32 *matrix = (volatile f32 *)placement;
         matrix[1] = zero;
@@ -710,7 +710,7 @@ extern "C" s32 fn_801F812C(const char *typeName) {
 #pragma push
 #pragma small_data on
 #pragma pop
-extern "C" const f32 lbl_80562FF0;
+extern "C" const f32 gZero;
 extern "C" s32 fn_801F815C(const char *typeName) {
     /* Non-zero when typeName names the "sound" object type, compared case-insensitively. */
     return stricmp(typeName, lbl_8055B2C4) == 0;
@@ -857,8 +857,8 @@ extern "C" int sprintf(char *, const char *, ...);
     if (object != 0) {
         *(void **)(object + 0x108) = lbl_8033B468;
         *(s32 *)(object + 0x78) = 0;
-        *(f32 *)(object + 0x7C) = lbl_80562FF0;
-        *(f32 *)(object + 0x80) = lbl_80562FF0;
+        *(f32 *)(object + 0x7C) = gZero;
+        *(f32 *)(object + 0x80) = gZero;
         *(s32 *)(object + 0x104) = 0;
         *(s32 *)(object + 0x24) = 0;
         *(s32 *)(object + 0x20) = 0;
@@ -903,7 +903,7 @@ extern "C" void *fn_801F861C(void) {
     F92Obj *obj = (F92Obj *)operatorNew(0x10C, &lbl_8055B2F8);
     if (obj) {
         f32 b = lbl_80563000;
-        f32 a = lbl_80562FF0;
+        f32 a = gZero;
         obj->w108 = lbl_8033B468;
         obj->w78 = 0;
         obj->f7c = a;
@@ -1260,7 +1260,7 @@ typeChecked:
         void *model = (void *)mgr->get(lbl_8055B2A8);
         res = (void *)MRModel_LoadModel(model);
         memcpy(dest + 0x58, (u8 *)res + 0x2C, 0x1C);
-        *(f32 *)(dest + 0x70) = mgr->getFD(base + 0x1D8, lbl_80562FF0);
+        *(f32 *)(dest + 0x70) = mgr->getFD(base + 0x1D8, gZero);
         ((void (*)(void *))MRModel_ReleaseResource)(res);
         break;
     }
@@ -1273,7 +1273,7 @@ typeChecked:
     case 22:
         *(f32 *)(dest + 0x58) = mgr->getF(lbl_8055B328);
         *(f32 *)(dest + 0x5C) = mgr->getF(lbl_8055B348);
-        *(f32 *)(dest + 0x60) = lbl_8056300C * mgr->getFD(base + 0x1EC, lbl_80562FF0);
+        *(f32 *)(dest + 0x60) = lbl_8056300C * mgr->getFD(base + 0x1EC, gZero);
         break;
     case 16:
     {
@@ -1326,7 +1326,7 @@ extern "C" void fn_801F92A8(void) {
 extern "C" void *fn_801F92AC(F92Obj *obj) {
     /* Initialize an F92Obj with default fields, zeroed name buffers, and sentinel index. */
     f32 defaultMin = lbl_80563000;
-    f32 defaultMax = lbl_80562FF0;
+    f32 defaultMax = gZero;
     obj->w108 = lbl_8033B468;
     obj->w78 = 0;
     obj->f7c = defaultMax;
@@ -2008,7 +2008,7 @@ extern "C" void fn_801FA010(void **listHead) {
     while (node != 0) {
         next = *(void **)((char *)node + 0x68);
         if (node != 0) {
-            startAnimPlayer(*(void **)((char *)node + 0x30), 0, lbl_80562FF0);
+            startAnimPlayer(*(void **)((char *)node + 0x30), 0, gZero);
             itemPtr = node;
             for (index = 0; index < *(s32 *)((char *)node + 0x54); index++) {
                 fn_801E6CC4(*(void **)((char *)itemPtr + 0x34));
@@ -2094,9 +2094,9 @@ extern "C" s32 randomIntInRange(s32, s32, s32);
                 clipIndex = randomIntInRange(0, 0, clipCount);
                 startAnimPlayer(*(s32 *)((char *)groupNode + 0x30),
                             *(s32 *)((char *)groupNode + 0x34 + clipIndex * 4),
-                            lbl_80562FF0);
+                            gZero);
             } else {
-                startAnimPlayer(*(s32 *)((char *)groupNode + 0x30), 0, lbl_80562FF0);
+                startAnimPlayer(*(s32 *)((char *)groupNode + 0x30), 0, gZero);
             }
         }
         groupNode = *(void **)((char *)groupNode + 0x68);
@@ -2119,9 +2119,9 @@ extern "C" void fn_801FA298(void) {
 inline void fn_801FA2C4_setAnim(u8 *p, s32 mode) {
     typedef s32 (*Fn3)(s32, s32, s32);
     if (mode == 1)
-        startAnimPlayer(*(void **)(p + 0x30), 0, lbl_80562FF0);
+        startAnimPlayer(*(void **)(p + 0x30), 0, gZero);
     else
-        startAnimPlayer(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)randomIntInRange)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), lbl_80562FF0);
+        startAnimPlayer(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)randomIntInRange)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), gZero);
 }
 extern "C" f32 readFrameTime(void);
 extern "C" u8 *fn_801E8718(s32);
@@ -2189,9 +2189,9 @@ extern "C" void fn_80203FF8(void);
                      * clip at all, any other state picks one at random */
                     if (stateStopped != 1) {
                         s32 clip = ((s32 (*)(s32, s32, s32))randomIntInRange)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
-                        startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), gZero);
                     } else
-                        startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), statePlaying, gZero);
                 }
                 break;
             case 1:
@@ -2202,9 +2202,9 @@ extern "C" void fn_80203FF8(void);
                     *(s32 *)(node + 0x60) = statePlaying;
                     if (statePlaying != 1) {
                         s32 clip = ((s32 (*)(s32, s32, s32))randomIntInRange)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
-                        startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), gZero);
                     } else
-                        startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
+                        startAnimPlayer(*(void **)(node + 0x30), statePlaying, gZero);
                 }
                 break;
             }
@@ -2216,9 +2216,9 @@ extern "C" void fn_80203FF8(void);
             s32 state2 = *(s32 *)(node + 0x60);
             if (state2 != 1) {
                 s32 clip = ((s32 (*)(s32, s32, s32))randomIntInRange)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
-                startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
+                startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), gZero);
             } else
-                startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
+                startAnimPlayer(*(void **)(node + 0x30), statePlaying, gZero);
         }
     }
     {
@@ -2684,7 +2684,7 @@ extern "C" void fn_801FAAC4(char *dest, void *mgr) {
         void *modeName = ((FAAMgr *)mgr)->get(lbl_8055B2A8);
         void *model = (void *)MRModel_LoadModel(modeName);
         memcpy(dest + 0x58, (u8 *)model + 0x2C, 0x1C);
-        *(f32 *)(dest + 0x70) = ((FAAMgr *)mgr)->getFD(keyBase + 0x1D8, lbl_80562FF0);
+        *(f32 *)(dest + 0x70) = ((FAAMgr *)mgr)->getFD(keyBase + 0x1D8, gZero);
         ((void (*)(void *))MRModel_ReleaseResource)(model);
         break;
     }
@@ -2697,7 +2697,7 @@ extern "C" void fn_801FAAC4(char *dest, void *mgr) {
     case 22:
         *(f32 *)(dest + 0x58) = ((FAAMgr *)mgr)->getF(lbl_8055B328);
         *(f32 *)(dest + 0x5C) = ((FAAMgr *)mgr)->getF(lbl_8055B348);
-        *(f32 *)(dest + 0x60) = lbl_8056300C * ((FAAMgr *)mgr)->getFD(keyBase + 0x1EC, lbl_80562FF0);
+        *(f32 *)(dest + 0x60) = lbl_8056300C * ((FAAMgr *)mgr)->getFD(keyBase + 0x1EC, gZero);
         break;
     case 16:
     {
@@ -2812,7 +2812,7 @@ extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
         delta[1] = posY - camY;
         camZ = *(f32 *)((u8 *)cameraMatrix + 0x2C);
         delta[2] = posZ - camZ;
-        isBehind = PSVECDotProduct(delta, (const f32 *)((u8 *)matrix + 0x18)) < lbl_80562FF0;
+        isBehind = PSVECDotProduct(delta, (const f32 *)((u8 *)matrix + 0x18)) < gZero;
         drawFlags = (isBehind ? 0x10 : 0x20) | 1;
     } else {
         drawFlags = -0xF;
@@ -2881,7 +2881,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
         count = *(s32 *)(self + 0x104);
         mask = 0xFFFFFFFFu;
         if (count > 0) {
-            f32 lim = lbl_80562FF0;
+            f32 lim = gZero;
             f32 *pts = (f32 *)(self + 0x84);
             f32 *m = (f32 *)(obj + 4);
             for (i = 0; i < count; i++) {
@@ -2929,7 +2929,7 @@ needZero:
         count = *(s32 *)(self + 0x104);
         mask = 0xFFFFFFFFu;
         if (count > 0) {
-            f32 lim = lbl_80562FF0;
+            f32 lim = gZero;
             f32 *pts = (f32 *)(self + 0x84);
             f32 *m = (f32 *)(obj + 4);
             for (i = 0; i < count; i++) {
@@ -2971,8 +2971,8 @@ branchB:
             fn_801EAC44(obj, self + 0x10c, self + 0x61);
             *(void **)obj = lbl_8033B588;
             *(s32 *)(obj + 0x44) = -1;
-            *(f32 *)(obj + 0x48) = lbl_80562FF0;
-            *(f32 *)(obj + 0x4c) = lbl_80562FF0;
+            *(f32 *)(obj + 0x48) = gZero;
+            *(f32 *)(obj + 0x4c) = gZero;
             fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)fn_801FBD0C : (void *)fn_801FBD04);
             *(void **)(obj + 0x40) = fp;
             if (*(s32 *)(self + 0x78) != 0) {
@@ -3027,7 +3027,7 @@ extern "C" s32 fn_801FBD0C(void *object) {
     toObject[1] = objectY - cameraY;
     cameraZ = *(f32 *)((u8 *)camera + 0x2C);
     toObject[2] = objectZ - cameraZ;
-    isFacingCamera = PSVECDotProduct(toObject, (const f32 *)((u8 *)object + 0x18)) < lbl_80562FF0;
+    isFacingCamera = PSVECDotProduct(toObject, (const f32 *)((u8 *)object + 0x18)) < gZero;
     flags = 0x20;
     if (isFacingCamera) flags = 0x10;
     return flags | 1;
@@ -3056,7 +3056,7 @@ extern "C" s32 fn_801FBD94(void *object) {
     toObject[1] = objectY - cameraY;
     cameraZ = *(f32 *)((u8 *)camera + 0x2C);
     toObject[2] = objectZ - cameraZ;
-    isFacingCamera = PSVECDotProduct(toObject, (const f32 *)object) < lbl_80562FF0;
+    isFacingCamera = PSVECDotProduct(toObject, (const f32 *)object) < gZero;
     flags = 0x20;
     if (isFacingCamera) flags = 0x10;
     return flags | 1;
@@ -3144,7 +3144,7 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
     if (obj != 0) {
         f32 value, zero, x;
         value = lbl_80563014;
-        zero = lbl_80562FF0;
+        zero = gZero;
         *(volatile void **)obj = sBaseShapeVtable;
         *(volatile s32 *)((u8 *)obj + 0xC) = 0;
         *(volatile s32 *)((u8 *)obj + 4) = 0;
@@ -3307,9 +3307,9 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
                 unsigned index = randomIntInRange(0, 0, *(s32 *)((u8 *)object + 0x54));
                 volatile s32 *entries = (volatile s32 *)((u8 *)object + index * 4);
                 startAnimPlayer(*(void **)((u8 *)object + 0x30),
-                            entries[0x34 / 4], lbl_80562FF0);
+                            entries[0x34 / 4], gZero);
             } else {
-                startAnimPlayer(*(void **)((u8 *)object + 0x30), 0, lbl_80562FF0);
+                startAnimPlayer(*(void **)((u8 *)object + 0x30), 0, gZero);
             }
         }
         register u32 zero = 0;
@@ -3413,9 +3413,9 @@ extern "C" void fn_801FC654(void *unused, s32 value, void *object) {
     #undef gResourceManager
 }
 
-/* Return the zero float constant (lbl_80562FF0) used as a default throughout this subsystem. */
+/* Return the zero float constant (gZero) used as a default throughout this subsystem. */
 extern "C" f32 fn_801FC664(void) {
-    return lbl_80562FF0;
+    return gZero;
 }
 
 extern "C" void fn_801FC66C(void) {
@@ -3498,11 +3498,11 @@ extern "C" void fn_802C7AE0(s32, void *, s32);
     threshold = *((f32 *) (((u8 *) node) + 0x4C));
     pastThresh = distance - threshold;
     startVal = *((f32 *) fadePtr);
-    fadeT = (pastThresh - lbl_80562FF0) / s_extrudeFadeSeconds;
+    fadeT = (pastThresh - gZero) / s_extrudeFadeSeconds;
     fade = lbl_80562FFC;
     fade = (fade < fadeT) ? (fade) : (fadeT);
-    fade = (fade > lbl_80562FF0) ? (fade) : (lbl_80562FF0);
-    extrude = startVal + (fade * (lbl_80562FF0 - startVal));
+    fade = (fade > gZero) ? (fade) : (gZero);
+    extrude = startVal + (fade * (gZero - startVal));
   }
   else
   {
